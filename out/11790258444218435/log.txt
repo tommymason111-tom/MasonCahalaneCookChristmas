@@ -1,0 +1,26 @@
+L1 8s -1.28,-4.62 h0.520 lift 0.90 desk 0.00 table 0.00 front 0.24
+L1 8s -1.28,-3.96 h0.520 lift 0.90 desk 0.00 table 0.00 front 0.24
+L1 8s -1.28,-3.30 h0.520 lift 0.90 desk 0.00 table 0.00 front 0.24
+L1 8s -2.51,-1.47 h0.520 lift 0.90 desk 0.00 table 0.00 front 0.24
+L1 8s -3.14,-1.47 h0.520 lift 0.90 desk 0.00 table 0.00 front 0.24
+L1 8s -3.76,-1.47 h0.520 lift 0.90 desk 0.00 table 0.00 front 0.24
+L1 8s -4.60,-2.30 h0.550 lift 0.90 desk 0.00 table 0.00 front 0.26
+L1 8s 2.81,-9.46 h0.585 lift 0.90 desk 0.00 table 0.00 front 0.26
+L1 8s 2.81,-8.69 h0.585 lift 0.90 desk 0.00 table 0.00 front 0.26
+L1 8s 2.45,-5.35 h0.600 lift 1.75 desk 0.00 table 0.00 front 0.25
+L1 8s 3.71,-5.35 h0.600 lift 1.75 desk 0.00 table 0.00 front 0.25
+L1 8s 3.08,-4.17 h0.475 lift 1.75 desk 0.00 table 0.00 front 0.23
+L1 8s -7.18,-5.81 h0.496 lift 0.90 desk 0.34 table 0.74 front 0.17
+L1 8s -7.27,-12.94 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -5.51,-12.94 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -7.27,-12.36 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -5.51,-12.36 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -7.27,-11.79 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -5.51,-11.79 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -7.27,-11.22 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -5.51,-11.22 h0.515 lift 0.90 desk 0.34 table 0.76 front 0.23
+L1 8s -6.39,-10.52 h0.515 lift 0.90 desk 0.36 table 0.76 front 0.23
+L1 8s -0.83,-16.69 h0.452 lift 0.10 desk 0.00 table 0.00 front 0.34
+L1 8s -0.83,-16.03 h0.452 lift 0.10 desk 0.00 table 0.00 front 0.34
+L1 8s -0.83,-15.37 h0.452 lift 0.10 desk 0.00 table 0.00 front 0.34
+L1 8s no errors

@@ -1,8 +1,0 @@
-uiz 8s in sandybayroam
-uiz 11s SAYS sharper: strips could not be checked
-uiz 15s no 
-uiz 16s   390x844 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump
-uiz 25s   375x667 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump
-uiz 27s   667x375 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump
-uiz 30s   844x390 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump
-uiz 33s PROBLEMS 1 warning sharper: strips could not be checked
