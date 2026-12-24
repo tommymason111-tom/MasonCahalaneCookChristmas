@@ -1,8 +1,0 @@
-s1-iphone 10s old in
-s1-iphone 14s SAYS sharper: strips could not be checked
-s1-iphone 39s new in
-s1-iphone 50s lounge {"old":{"x":8.57,"z":-3.18,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":8.57,"z":-3.18,"npc":["len","ivy"],"cast":8,"bar":"away","tris":2,"calls":1}}
-s1-iphone 50s old 15 spots; charli:idle jimmy:idle joan:idle karen:idle lisa:idle michael:idle paul:idle sophie:idle
-s1-iphone 51s new 15 spots; charli:idle jimmy:idle joan:idle karen:idle lisa:idle michael:idle paul:idle sophie:idle
-s1-iphone 99s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
-s1-iphone 99s PROBLEMS 1 warning sharper: strips could not be checked
