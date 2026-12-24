@@ -1,2 +1,296 @@
 pgN 40s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
 pgN 40s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgN 116s 0s TOAST Nan's on the way over. You break!
+0s    joan rest 15.40,1.80 want 7.30,10.00
+0s OBJ You break. Hit it hard!
+6s joan SAYS I've had a chocolate. I'm ready.
+6s SHOT me first red potted - 
+6s TOAST Nan's go.
+6s   turn 1 shots 1 cols / left {"red":7,"yellow":7} win 
+7s OBJ Nan's go.
+8s    joan walk 7.40,10.09 want 6.06,11.62
+10s    joan aim 6.06,11.62 want 6.06,11.62
+13s    joan stood 6.06,11.62 want 6.06,11.62
+16s SHOT joan first yellow potted - 
+16s TOAST Your go.
+16s   turn 0 shots 1 cols / left {"red":7,"yellow":7} win 
+16s    joan rest 6.06,11.62 want 6.06,11.62
+17s OBJ Your go. Pot a red or a yellow.
+19s SHOT me first red potted red 
+19s TOAST You're reds! Another shot. Pot the rest of your reds, then the black.
+19s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+21s OBJ Your go. You're reds, 6 left.
+25s SHOT me first red potted - 
+25s TOAST Nan's go.
+25s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+26s OBJ Nan's go: yellows, 7 left.
+27s    joan walk 6.88,11.69 want 6.41,9.62
+29s    joan aim 6.41,9.62 want 6.41,9.62
+32s    joan stood 6.41,9.62 want 6.41,9.62
+36s SHOT joan first yellow potted - 
+36s TOAST Your go.
+36s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+36s    joan rest 6.41,9.62 want 6.41,9.62
+36s joan SAYS Oh, it nearly kissed it.
+37s OBJ Your go. You're reds, 6 left.
+42s SHOT me first yellow potted - 
+42s TOAST Foul! You hit a yellow first. Nan gets two shots.
+42s   turn 1 shots 2 cols red/yellow left {"red":6,"yellow":7} win 
+42s joan SAYS Two? Ooh, you are kind.
+43s joan SAYS conduct
+44s OBJ Nan's go: yellows, 7 left. Two shots.
+45s    joan walk 7.30,9.97 want 4.64,10.55
+49s    joan aim 4.64,10.55 want 4.64,10.55
+52s    joan stood 4.64,10.55 want 4.64,10.55
+54s SHOT joan first yellow potted yellow 
+54s TOAST Nan pots one. Nan goes again.
+54s   turn 1 shots 2 cols red/yellow left {"red":6,"yellow":6} win 
+55s OBJ Nan's go: yellows, 6 left. Two shots.
+56s    joan walk 4.64,10.55 want 6.15,8.81
+59s    joan aim 6.15,8.81 want 6.15,8.81
+62s    joan stood 6.15,8.81 want 6.15,8.81
+64s SHOT joan first yellow potted - 
+64s TOAST Nan has one more shot.
+64s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+65s OBJ Nan's go: yellows, 6 left.
+66s    joan walk 6.15,8.81 want 5.67,8.87
+67s    joan aim 5.67,8.87 want 5.67,8.87
+70s    joan stood 5.67,8.87 want 5.67,8.87
+73s SHOT joan first yellow potted yellow 
+73s TOAST Nan pots one. Nan goes again.
+73s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+73s joan SAYS leaflets
+74s OBJ Nan's go: yellows, 5 left.
+75s    joan walk 5.67,8.87 want 5.72,8.90
+75s    joan aim 5.72,8.90 want 5.72,8.90
+79s    joan stood 5.72,8.90 want 5.72,8.90
+79s SHOT joan first yellow potted yellow 
+79s TOAST Nan pots one. Nan goes again.
+79s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":4} win 
+80s OBJ Nan's go: yellows, 4 left.
+81s    joan walk 5.72,8.90 want 6.36,11.00
+84s    joan aim 6.36,11.00 want 6.36,11.00
+88s    joan stood 6.36,11.00 want 6.36,11.00
+89s SHOT joan first red potted - 
+89s TOAST Foul! Nan hit a red first. You get two shots.
+89s   turn 0 shots 2 cols red/yellow left {"red":6,"yellow":4} win 
+89s    joan rest 6.36,11.00 want 6.36,11.00
+89s joan SAYS Oops! Your go, sweetheart. Have two.
+91s OBJ Your go. You're reds, 6 left. Two shots.
+95s SHOT me first red potted red 
+95s TOAST Good pot! Another shot.
+95s   turn 0 shots 2 cols red/yellow left {"red":5,"yellow":4} win 
+96s OBJ Your go. You're reds, 5 left. Two shots.
+98s SHOT me first red potted red WHITE IN
+98s TOAST Foul! The white went in. Nan gets two shots.
+98s   turn 1 shots 2 cols red/yellow left {"red":4,"yellow":4} win 
+100s OBJ Nan's go: yellows, 4 left. Two shots.
+100s    joan walk 6.88,11.69 want 5.02,8.76
+104s    joan aim 5.02,8.76 want 5.02,8.76
+107s    joan stood 5.02,8.76 want 5.02,8.76
+109s SHOT joan first yellow potted - 
+109s TOAST Nan has one more shot.
+109s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+109s joan SAYS Never mind. It was nearly.
+110s OBJ Nan's go: yellows, 4 left.
+119s SHOT joan first yellow potted - 
+119s TOAST Your go.
+119s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+120s joan SAYS Never mind. It was nearly.
+120s OBJ Your go. You're reds, 4 left.
+123s SHOT me first red potted - 
+123s TOAST Nan's go.
+123s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+124s OBJ Nan's go: yellows, 4 left.
+132s SHOT joan first yellow potted yellow 
+132s TOAST Nan pots one. Nan goes again.
+132s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+132s joan SAYS I'm having a chocolate for that.
+133s OBJ Nan's go: yellows, 3 left.
+144s SHOT joan first yellow potted - 
+144s TOAST Your go.
+144s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+145s joan SAYS Oh, it nearly kissed it.
+145s OBJ Your go. You're reds, 4 left.
+147s SHOT me first red potted red 
+147s TOAST Good pot! Another shot.
+147s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":3} win 
+148s joan SAYS Oh, well DONE, darling!
+148s OBJ Your go. You're reds, 3 left.
+151s SHOT me first red potted red 
+151s TOAST Good pot! Another shot.
+151s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":3} win 
+151s OBJ Your go. You're reds, 2 left.
+156s SHOT me first red potted red 
+156s TOAST Good pot! Another shot.
+156s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":3} win 
+157s joan SAYS Aren't you clever!
+157s OBJ Your go. You're reds, 1 left.
+163s SHOT me first  potted - 
+163s TOAST Foul! You didn't hit anything. Nan gets two shots.
+163s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":3} win 
+163s joan SAYS Two? Ooh, you are kind.
+165s OBJ Nan's go: yellows, 3 left. Two shots.
+174s SHOT joan first yellow potted - 
+174s TOAST Nan has one more shot.
+174s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":3} win 
+174s joan SAYS Never mind. It was nearly.
+175s OBJ Nan's go: yellows, 3 left.
+183s SHOT joan first yellow potted - 
+183s TOAST Your go.
+183s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":3} win 
+184s OBJ Your go. You're reds, 1 left.
+186s SHOT me first red potted red WHITE IN
+186s TOAST Foul! The white went in. Nan gets two shots.
+186s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+188s OBJ Nan's go: yellows, 3 left. Two shots.
+199s SHOT joan first  potted - 
+199s TOAST Foul! Nan didn't hit anything. You get two shots.
+199s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+199s joan SAYS Oops! Your go, sweetheart. Have two.
+201s OBJ Your go. Pot the black to win! Two shots. Move the white if you like: behind the line.
+201s white put down -0.31 -0.66
+206s joan SAYS lovely
+206s SHOT me first yellow potted - 
+206s TOAST Foul! You hit a yellow first. Nan gets two shots.
+206s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+207s joan SAYS Two? Ooh, you are kind.
+208s OBJ Nan's go: yellows, 3 left. Two shots.
+219s SHOT joan first black potted - 
+219s TOAST Foul! Nan hit the black first. You get two shots.
+219s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+219s joan SAYS Oops! Your go, sweetheart. Have two.
+221s OBJ Your go. Pot the black to win! Two shots. Move the white if you like: behind the line.
+221s white put down 0.18 -0.70
+225s SHOT me first black potted black 
+225s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":3} win 0
+226s TOAST You win! You potted the black. Get in!
+226s OBJ 
+227s joan SAYS You were lovely to watch, darling.
+230s OBJ Nan breaks.
+240s SHOT joan first red potted red 
+240s TOAST Nan's reds! So you're yellows. Nan's go, still.
+240s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":7} win 
+242s OBJ Nan's go: reds, 6 left.
+253s SHOT joan first yellow potted - 
+253s TOAST Foul! Nan hit a yellow first. You get two shots.
+253s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":7} win 
+254s joan SAYS Oops! Your go, sweetheart. Have two.
+255s OBJ Your go. You're yellows, 7 left. Two shots.
+257s SHOT me first yellow potted yellow 
+257s TOAST Good pot! Another shot.
+257s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":6} win 
+258s OBJ Your go. You're yellows, 6 left. Two shots.
+259s SHOT me first yellow potted yellow 
+259s TOAST Good pot! Another shot.
+259s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":5} win 
+260s joan SAYS Oh, well DONE, darling!
+260s OBJ Your go. You're yellows, 5 left. Two shots.
+265s SHOT me first yellow potted yellow 
+265s TOAST Good pot! Another shot.
+265s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":4} win 
+266s OBJ Your go. You're yellows, 4 left. Two shots.
+271s SHOT me first yellow potted - 
+271s TOAST One more shot.
+271s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":4} win 
+272s OBJ Your go. You're yellows, 4 left.
+277s SHOT me first yellow potted yellow 
+277s TOAST Good pot! Another shot.
+277s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":3} win 
+277s OBJ Your go. You're yellows, 3 left.
+282s joan SAYS lovely
+284s SHOT me first yellow potted yellow 
+284s TOAST Good pot! Another shot.
+284s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":2} win 
+285s joan SAYS Oh, well DONE, darling!
+285s OBJ Your go. You're yellows, 2 left.
+289s SHOT me first yellow potted - 
+289s TOAST Nan's go.
+289s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":2} win 
+290s OBJ Nan's go: reds, 6 left.
+300s SHOT joan first  potted - 
+300s TOAST Foul! Nan didn't hit anything. You get two shots.
+300s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":2} win 
+302s OBJ Your go. You're yellows, 2 left. Two shots.
+305s SHOT me first yellow potted yellow 
+305s TOAST Good pot! Another shot.
+305s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":1} win 
+305s OBJ Your go. You're yellows, 1 left. Two shots.
+308s SHOT me first yellow potted yellow 
+308s TOAST Just the black now! Pot it to win.
+308s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":0} win 
+308s joan SAYS Oh, well DONE, darling!
+308s OBJ Your go. Pot the black to win! Two shots.
+313s SHOT me first black potted - 
+313s TOAST One more shot.
+313s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":0} win 
+313s OBJ Your go. Pot the black to win!
+317s SHOT me first black potted - 
+317s TOAST Nan's go.
+317s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":0} win 
+318s OBJ Nan's go: reds, 6 left.
+325s SHOT joan first red potted red WHITE IN
+325s TOAST Foul! The white went in. You get two shots.
+325s   turn 0 shots 2 cols yellow/red left {"red":5,"yellow":0} win 
+325s joan SAYS Oops! Your go, sweetheart. Have two.
+327s OBJ Your go. Pot the black to win! Two shots. Move the white if you like: behind the line.
+327s white put down 0.15 -0.69
+332s SHOT me first black potted - 
+332s TOAST One more shot.
+332s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":0} win 
+333s OBJ Your go. Pot the black to win!
+336s SHOT me first black potted - 
+336s TOAST Nan's go.
+336s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":0} win 
+337s OBJ Nan's go: reds, 5 left.
+347s SHOT joan first red potted red 
+347s TOAST Nan pots one. Nan goes again.
+347s   turn 1 shots 1 cols yellow/red left {"red":4,"yellow":0} win 
+347s joan SAYS Oh! It went in! Did you see?
+348s OBJ Nan's go: reds, 4 left.
+358s SHOT joan first red potted - 
+358s TOAST Your go.
+358s   turn 0 shots 1 cols yellow/red left {"red":4,"yellow":0} win 
+358s joan SAYS Oh, it nearly kissed it.
+359s OBJ Your go. Pot the black to win!
+361s SHOT me first  potted - WHITE IN
+361s TOAST Foul! The white went in. Nan gets two shots.
+361s   turn 1 shots 2 cols yellow/red left {"red":4,"yellow":0} win 
+361s joan SAYS Two? Ooh, you are kind.
+363s OBJ Nan's go: reds, 4 left. Two shots.
+370s joan SAYS leaflets
+370s SHOT joan first red potted red 
+370s TOAST Nan pots one. Nan goes again.
+370s   turn 1 shots 2 cols yellow/red left {"red":3,"yellow":0} win 
+371s joan SAYS Oh! It went in! Did you see?
+371s OBJ Nan's go: reds, 3 left. Two shots.
+380s SHOT joan first red potted - 
+380s TOAST Nan has one more shot.
+380s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":0} win 
+381s OBJ Nan's go: reds, 3 left.
+385s joan SAYS conduct
+387s SHOT joan first red potted - 
+387s TOAST Your go.
+387s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":0} win 
+388s OBJ Your go. Pot the black to win!
+392s SHOT me first black potted - 
+392s TOAST Nan's go.
+392s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":0} win 
+393s OBJ Nan's go: reds, 3 left.
+403s SHOT joan first red potted red 
+403s TOAST Nan pots one. Nan goes again.
+403s   turn 1 shots 1 cols yellow/red left {"red":2,"yellow":0} win 
+404s OBJ Nan's go: reds, 2 left.
+415s SHOT joan first red potted - 
+415s TOAST Your go.
+415s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":0} win 
+415s joan SAYS Never mind. It was nearly.
+416s OBJ Your go. Pot the black to win!
+422s SHOT me first black potted black 
+422s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":0} win 0
+423s TOAST You win! You potted the black. Get in!
+423s OBJ 
+423s joan SAYS You were lovely to watch, darling.
+pgN 116s {"frames":2,"shots":56,"mine":30,"picked":true,"t":425.96666666678993,"inTable":0,"farOff":0.05,"longest":10.6,"slowest":403.9,"name":"joan","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":2}","skill":"{\"tommy\":{\"at\":1.65,\"n\":2}}","who":{"at":["7.4","-0.5"],"state":"idle","own":["room","personalityPose","walkMul"],"stick":false,"shot":false,"inside":true,"later":"5.55"}}}
+pgN 116s page errors 0
+pgN 116s PROBLEMS 1 warning sharper: strips could not be checked
