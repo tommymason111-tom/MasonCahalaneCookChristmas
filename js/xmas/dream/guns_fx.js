@@ -54,6 +54,7 @@ const FRAG = `
     gl_FragColor = vec4( gl_FragColor.rgb * a, a * ( 1.0 - vAdd ) );
   }`;
 
+const LIE = 24;      // (how long an empty case lies there: seconds)
 export class Fx {
   // scene; ground(x, z): how high the ground is there; near(p): how far off you are
   constructor(scene, { ground, sound = null } = {}) {
@@ -65,7 +66,7 @@ export class Fx {
     const bit = () => ({ o: -1, on: false, p: V(), v: V(), d: V(0, 1, 0), s: 0, grow: 0, len: 0, rot: 0, spin: 0, r: 1, g: 1, b: 1, a: 1, r2: 1, g2: 1, b2: 1, t: 0, life: 1, cell: 0, add: 0, how: 0, drag: 0, fall: 0, fade: 0, still: false, pop: 0, pull: 0, keep: false }); this.P = Array.from({ length: MOST }, bit); this.Q = Array.from({ length: PINS }, bit); this.at = 0; this.then = null; this.carry = V();      // (carry: how fast what's making the flash is going itself: a car)
     // the shells: brass ones and red ones
     const prof = [[0, 0], [0.0052, 0], [0.0052, 0.0014], [0.0043, 0.002], [0.0049, 0.003], [0.0048, 0.0150], [0.0040, 0.0160], [0.0036, 0.0160]].map(([x, y]) => new THREE.Vector2(x, y - 0.008)); this.shellGeo = new THREE.LatheGeometry(prof, 9); this.shellMat = new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, emissive: 0x2a1a04 });
-    this.S = Array.from({ length: 48 }, () => ({ on: false, p: V(), v: V(), q: new THREE.Quaternion(), ax: V(1, 0, 0), w: 0, t: 0, k: 1, hits: 0 })); this.sAt = 0; const I = this.shells = new THREE.InstancedMesh(this.shellGeo, this.shellMat, this.S.length); I.name = 'dream shells'; I.count = 0; I.frustumCulled = false; I.visible = false; I.userData.live = true; I.instanceMatrix.setUsage(THREE.DynamicDrawUsage); for (let i = 0; i < this.S.length; i++) I.setColorAt(i, _c.set(0xffffff)); scene.add(I);
+    this.S = Array.from({ length: 64 }, () => ({ on: false, p: V(), v: V(), q: new THREE.Quaternion(), ax: V(1, 0, 0), w: 0, t: 0, k: 1, hits: 0 })); this.sAt = 0; const I = this.shells = new THREE.InstancedMesh(this.shellGeo, this.shellMat, this.S.length); I.name = 'dream shells'; I.count = 0; I.frustumCulled = false; I.visible = false; I.userData.live = true; I.instanceMatrix.setUsage(THREE.DynamicDrawUsage); for (let i = 0; i < this.S.length; i++) I.setColorAt(i, _c.set(0xffffff)); scene.add(I);
   }
   // one bit of something (reuses the oldest if there are none left). Whoever asks fills it in
   one(cell, p, s, life) { let q = null; for (let i = 0; i < 12; i++) { q = this.P[this.at = (this.at + 1) % MOST]; if (!q.on) break; } while (q.keep) q = this.P[this.at = (this.at + 1) % MOST]; return this.fill(q, cell, p, s, life); }
@@ -116,10 +117,10 @@ export class Fx {
       const o = n * 4, al = q.a * (q.fade ? 1 - Math.max(0, (u - q.fade) / (1 - q.fade)) : q.still ? 1 : 1 - u * u), m = q.r2 === null ? 0 : Math.min(1, u * 1.5); a[o] = q.p.x; a[o + 1] = q.p.y; a[o + 2] = q.p.z; a[o + 3] = q.s; d[o] = q.d.x; d[o + 1] = q.d.y; d[o + 2] = q.d.z; d[o + 3] = q.how === 0 ? q.pull : q.len;
       c[o] = m ? q.r + (q.r2 - q.r) * m : q.r; c[o + 1] = m ? q.g + (q.g2 - q.g) * m : q.g; c[o + 2] = m ? q.b + (q.b2 - q.b) * m : q.b; c[o + 3] = al; h[o] = q.cell; h[o + 1] = q.rot; h[o + 2] = m ? q.add * (1 - m) : q.add; h[o + 3] = q.how; q.o = n++; }
     this.geo.instanceCount = n; this.mesh.visible = n > 0; if (n) for (const k in this.A) { const A = this.A[k]; A.clearUpdateRanges(); A.addUpdateRange(0, n * 4); A.needsUpdate = true; } this.n = n;
-    let m = 0, top = 0; for (let i = 0; i < this.S.length; i++) { const s = this.S[i]; if (!s.on) { _m.makeScale(0, 0, 0); this.shells.setMatrixAt(i, _m); continue; } top = i + 1; m++; s.t += dt; if (s.t > 7) { s.on = false; continue; }
+    let m = 0, top = 0; for (let i = 0; i < this.S.length; i++) { const s = this.S[i]; if (!s.on) { _m.makeScale(0, 0, 0); this.shells.setMatrixAt(i, _m); continue; } top = i + 1; m++; s.t += dt; if (s.t > LIE) { s.on = false; continue; }
       if (s.w > 0 || s.v.lengthSq() > 0.001) { s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); const g = (this.ground ? this.ground(s.p.x, s.p.z) : 0) + 0.006 * s.k; if (s.p.y < g && s.v.y < 0) { s.p.y = g; s.hits++; const hard = -s.v.y; if (hard > 0.7 && s.hits < 4) { s.v.y = hard * rnd(0.45, 0.3); s.v.x *= 0.6; s.v.z *= 0.6; s.w *= 0.7; if (this.sound && s.hits === 1 && Math.random() < 0.6) this.sound('tinkle', s.p, 0.5); } else { s.v.set(0, 0, 0); s.w = 0; s.ax.set(rnd(1, -1), 0, rnd(1, -1)).normalize(); s.q.setFromUnitVectors(UP, s.ax); } }
         if (s.w > 0) { _r.setFromAxisAngle(s.ax, s.w * dt); s.q.premultiply(_r); } }
-      const k = s.k * Math.min(1, (7 - s.t) * 2); _m.compose(s.p, s.q, _s.set(k, k, k)); this.shells.setMatrixAt(i, _m); }
+      const k = s.k * Math.min(1, (LIE - s.t) * 2); _m.compose(s.p, s.q, _s.set(k, k, k)); this.shells.setMatrixAt(i, _m); }
     this.shells.count = top; this.shells.visible = m > 0; if (top) this.shells.instanceMatrix.needsUpdate = true;
   }
   clear() { for (const L of [this.P, this.Q]) for (const q of L) { q.on = q.keep = false; q.o = -1; } for (const s of this.S) s.on = false; this.geo.instanceCount = 0; this.mesh.visible = false; this.shells.count = 0; this.shells.visible = false; this.shake = 0; }
