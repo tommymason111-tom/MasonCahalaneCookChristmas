@@ -1,0 +1,4 @@
+TIPEtewkes 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+TIPEtewkes 3s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+TIPEtewkes 5s {"cls":"keys ready","xm":true}
+TIPEtewkes 5s no errors
