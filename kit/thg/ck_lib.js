@@ -1,6 +1,6 @@
 // (shared by the last look over the story: ck_*.js) phone sizes, what's on top of what, pictures of the page as it's seen
 const fs = require('fs'), S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad';
-module.exports.S = S;
+module.exports.S = S; try { fs.mkdirSync(S + '/ckw', { recursive: true }); } catch (e) {}
 module.exports.sized = (o, w, h) => ({ ...o, fresh: async () => { const pg = await o.fresh(); await pg.setViewportSize({ width: w, height: h }); return pg; } });
 module.exports.put = (pg) => pg.evaluate(() => { window.CK = {
   L: ['stick', 'btn-sit', 'btn-eat', 'btn-throw', 'btn-grab', 'btn-jump', 'btn-sprint', 'btn-zoom', 'btn-emote', 'btn-fire', 'btn-swap', 'btn-away', 'btn-pause', 'nh-act', 'satnav', 'glovebox', 'dream-stars', 'hud-obj', 'hud-toast', 'hud-hangry', 'hangry-hint', 'gun-wheel'],
