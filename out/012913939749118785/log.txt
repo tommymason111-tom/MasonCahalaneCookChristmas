@@ -4,3 +4,11 @@ VO_qt2 21s    +5525 ms: 61 ms step, sent nothing big
 VO_qt2 21s    +10668 ms: 66 ms step, sent 2MB 1020x636 HTMLCanvasElement 4ms [Look.render look.js 138 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45629/js/xmas main.js 199]
 VO_qt2 21s    came in, after the press: lisa -0.7, joan -0.1, charli 0.1, karen 0.2, paul 0.4, michael 0.5, sophie 0.6, jimmy 0.7
 VO_qt2 21s    marks {"photos":3327,"ready":9306,"family":7545,"in-lisa":7548,"in-joan":7911,"in-charli":8473,"in-karen":8726,"in-paul":8833,"in-michael":8955,"in-sophie":9068,"in-jimmy":9168,"photos-late":9274,"details":9291,"all-in":9305}
+VO_qt2 39s visit 2: ready at 6270 ms, pressed -418 ms on, everybody in at 417 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 178 MB, longest step 61 ms, over 60: 1, longest task 84
+VO_qt2 39s    +8823 ms: 61 ms step, sent nothing big
+VO_qt2 39s    came in, after the press: lisa -0.7, joan -0.5, charli -0.2, karen 0.0, paul 0.2, michael 0.2, sophie 0.3, jimmy 0.4
+VO_qt2 57s visit 3: ready at 5746 ms, pressed -349 ms on, everybody in at 349 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 183 MB, longest step 64 ms, over 60: 1, longest task 90
+VO_qt2 57s    +7693 ms: 64 ms step, sent nothing big
+VO_qt2 57s    came in, after the press: lisa -0.8, joan -0.6, charli -0.3, karen -0.1, paul 0.0, michael 0.1, sophie 0.3, jimmy 0.4
+VO_qt2 57s    marks {"photos":2494,"ready":5746,"family":4352,"in-lisa":4353,"in-joan":4564,"in-charli":4788,"in-karen":5075,"in-paul":5244,"in-michael":5408,"in-sophie":5542,"in-jimmy":5651,"photos-late":5736,"details":5737,"all-in":5746}
+VO_qt2 57s PROBLEMS 1 warning sharper: strips could not be checked
