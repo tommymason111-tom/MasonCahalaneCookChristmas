@@ -1,6 +1,0 @@
-AST 15s kind 2 h0.550 (4.83, -2.50) yaw 1.57 lip 0.245 | tommy bob -0.167 shift 0.044
-AST 16s kind 5 h0.475 (7.38, -3.21) yaw 0.52 | tommy bob -0.222 shift -0.060
-AST 18s kind 6 h0.765 (1.25, -2.06) yaw 3.14 | tommy bob 0.073 shift -0.052
-AST 19s kind 7 h0.505 (1.74, 1.90) yaw 1.57 | tommy bob -0.192 shift -0.012
-AST 20s kind 1 h0.483 (1.83, -6.31) yaw 1.57 | tommy bob -0.214 shift -0.045
-AST 20s PROBLEMS 1 warning sharper: strips could not be checked
