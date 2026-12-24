@@ -1,0 +1,27 @@
+SM_s2 21s visit 1: ready at 8592 ms, pressed 1180 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 10 s after 418 MB, longest step 191 ms, over 60: 8, longest task 398
+SM_s2 21s    +143 ms: 70 ms step, sent nothing big
+SM_s2 21s    +1349 ms: 102 ms step, sent nothing big
+SM_s2 21s    +2208 ms: 191 ms step, sent nothing big
+SM_s2 21s    +4032 ms: 85 ms step, sent nothing big
+SM_s2 21s    +4135 ms: 121 ms step, sent nothing big
+SM_s2 21s    +5989 ms: 87 ms step, sent nothing big
+SM_s2 21s    +8023 ms: 132 ms step, sent nothing big
+SM_s2 21s    +9954 ms: 102 ms step, sent nothing big
+SM_s2 21s    came in, after the press: lisa 2.2, joan 4.1, charli 6.0, karen 8.0, paul 10.0
+SM_s2 21s    marks {"photos":5131,"ready":8592,"family":8711,"in-lisa":8712,"in-joan":11237,"in-charli":13408,"in-karen":15309,"in-paul":17080,"in-michael":19189}
+SM_s2 40s visit 2: ready at 7340 ms, pressed 1294 ms on, everybody in at 9208 (from the press), sent before ready 618 MB, between ready and the press 321 MB, in the 10 s after 424 MB, longest step 137 ms, over 60: 5, longest task 427
+SM_s2 40s    +36 ms: 72 ms step, sent nothing big
+SM_s2 40s    +1920 ms: 137 ms step, sent 2MB 1024x512 HTMLCanvasElement 5ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:35415/js/xmas main.js 199]
+SM_s2 40s    +3945 ms: 132 ms step, sent nothing big
+SM_s2 40s    +5336 ms: 64 ms step, sent nothing big
+SM_s2 40s    +5412 ms: 121 ms step, sent nothing big
+SM_s2 40s    came in, after the press: lisa -0.6, joan -0.5, charli -0.3, karen 0.3, paul 0.8, michael 2.1, sophie 4.1, jimmy 5.5
+SM_s2 57s visit 3: ready at 6576 ms, pressed 1182 ms on, everybody in at 1168 (from the press), sent before ready 594 MB, between ready and the press 377 MB, in the 10 s after 562 MB, longest step 118 ms, over 60: 4, longest task 328
+SM_s2 57s    +22 ms: 83 ms step, sent nothing big
+SM_s2 57s    +2756 ms: 67 ms step, sent nothing big
+SM_s2 57s    +4305 ms: 118 ms step, sent nothing big
+SM_s2 57s    +6677 ms: 98 ms step, sent nothing big
+SM_s2 57s    came in, after the press: lisa -0.6, joan -0.4, charli -0.2, karen -0.0, paul 0.4, michael 0.6, sophie 0.9, jimmy 1.1
+SM_s2 57s    marks {"photos":4727,"ready":6576,"family":6710,"in-lisa":6715,"in-joan":6850,"in-charli":7030,"in-karen":7186,"in-paul":7270,"in-michael":7383,"in-sophie":7475,"in-jimmy":7587,"photos-late":8788,"details":8919,"all-in":8926}
+SM_s2 57s PROBLEMS 18 warning [.WebGL-0x1b4401f20000] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x1b44031b0800] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
