@@ -29,7 +29,7 @@ export class Worn {
   start() { this.key = ''; this.bright = 4; this.k = 0; this.fresh = true; this.asked = this.made; }
   // the stars on your wrist too, and what the buttons do while there's a gun in your hand
   wrist(S) { const u = this.ui; if (!u) return; const T = this.tag || (this.tag = { key: '', top: (g, w) => { g.save(); g.translate(8, 5); strip(g, w - 12, 22, this.show_.S); g.restore(); return 29; }, keys: null }), G = this.d.guns || {}; u.mine = T; const n = G.have ? G.have.length : 0, h = Math.round(S.health * 10), car = !!(this.d.o.driving && this.d.o.driving.driving); if (T.s === S.stars && T.h === h && T.g === G.holding && T.n === n && T.car === car) return; T.car = car; T.s = S.stars; T.h = h; T.g = G.holding; T.n = n; T.key = `${S.stars} ${h} ${G.holding || ''} ${n} `;
-    T.keys = G.holding ? [['Right trigger', 'fire'], ...(n > 1 ? [['Right stick up', 'swap guns']] : []), ['B', 'put it away'], ['Left stick', car ? 'drive' : 'walk'], ...(car ? [['A or X', 'get out']] : []), ['Y', 'menu']] : null; }
+    T.keys = G.holding ? [['Right trigger', 'fire'], ...(n > 1 ? [['Right stick up', 'swap guns']] : []), ['B', 'weapon wheel'], ['Left stick', car ? 'drive' : 'walk'], ...(car ? [['A or X', 'get out']] : []), ['Y', 'menu']] : null; }
   update(dt, S) { if (!this.made) { if (!this.asked) { this.asked = true; this.ready(); } return; }      // (it began on a screen, and the headset's gone on since)
     // red
     const w = this.wash.material, s = this.side.material; w.opacity = S.red; this.wash.visible = S.red > 0.004; s.opacity = Math.min(0.85, S.side * 0.8); this.side.visible = S.side > 0.01; if (this.side.visible) { this.d.o.camera.getWorldQuaternion(_q).invert(); this.side.quaternion.setFromUnitVectors(UP, _d.copy(S.from).applyQuaternion(_q)); }
@@ -41,10 +41,17 @@ export class Worn {
   jolt(n) { for (const h of ['left', 'right']) { const X = controllerOf(h); if (X) buzz(X, clamp(0.35 + n * 2, 0, 1), 90); } }
   hide() { if (!this.made) return; this.strip.visible = this.wash.visible = this.side.visible = false; const u = this.d.o.app.ui; if (u && this.tag && u.mine === this.tag) u.mine = null; }
 
+  // (you got away with it: the same card, with the score on it and a way to put it away. Made when it's wanted, and let go of after)
+  final() { const S = this.show_, T = S.tally; if (!T) return this.card; if (this.end && this.endOf === T) return this.end; this.drop(); this.endOf = T; const n = (v) => v.toLocaleString('en-GB'), won = S.win, row = won ? T.lines.length : 0;
+    const go = { x: 60, w: 800, it: { name: "GO BACK TO NAN'S", icon: 'home', color: V.RED }, fn: () => S.wake() }, H0 = won ? 0.90 : 0.86, B = won ? [{ ...go, y: 604, h: 118 }, { x: 60, w: 800, y: 738, h: 100, it: { name: 'STAY ON THE BEACH', icon: 'beach', color: V.GREEN }, fn: () => S.close() }] : [{ ...go, y: 648, h: 144 }];
+    this.end = new Panel({ w: 0.92, h: H0, buttons: B, draw: (g, w) => { V.holly(g, 118, 88, 1.7, -0.4); V.holly(g, w - 118, 88, 1.7, 0.4); moon(g, w / 2, 102, 58); g.fillStyle = V.RED; V.fit(g, 'WHAT A WEIRD', w / 2, 212, w - 150, 92, V.TITLE, 700); V.fit(g, won ? 'DREAM AGAIN' : 'DREAM', w / 2, 304, w - 150, 92, V.TITLE, 700); g.fillStyle = V.INK; V.fit(g, n(T.score), w / 2, 398, w - 200, 84, V.TITLE, 700); g.fillStyle = '#6d4d3e'; V.fit(g, T.rec && T.score ? 'Your best yet!' : `Best ${n(T.best)}`, w / 2, 456, w - 200, 34, V.TEXT, 600);
+      if (won) T.lines.forEach(([k, v], i) => { const c = i % 2, x = c ? w / 2 + 24 : 84, y = 504 + Math.floor(i / 2) * 36, q = w / 2 - 108; g.fillStyle = '#6d4d3e'; V.fit(g, k, x, y, q * 0.6, 28, V.TEXT, 500, 'left'); g.fillStyle = V.INK; V.fit(g, n(v), x + q, y, q * 0.38, 28, V.TEXT, 700, 'right'); }); else V.fit(g, "That's the last time you have cheese before bed.", w / 2, 560, w - 130, 34, V.TEXT, 500); void row; } });
+    this.end.stay = !won; if (won) this.end.onB = () => S.close(); return this.end; }
+  drop() { if (this.end) { const u = this.d.o.app.ui; if (u && u.open === this.end) u.shut(); this.end.root.removeFromParent(); this.end.dispose(); } this.end = this.endOf = null; }
   canShow() { return !!(this.ui && this.ui.W); }
-  show() { const u = this.ui; this.panel(); if (this.card.root.parent !== u.root) { u.root.add(this.card.root); u.warm(); } if (u.open !== this.card) { u.shut(); u.show(this.card); } }
-  shut() { const u = this.d.o.app.ui; if (u && this.card && u.open === this.card) u.shut(); }
-  stop() { this.shut(); this.hide(); this.asked = false; if (this.card) this.card.root.removeFromParent(); }
+  show() { const u = this.ui, P = this.final(); if (P.root.parent !== u.root) { u.root.add(P.root); u.warm(); } if (u.open !== P) { u.shut(); u.show(P); } }
+  shut() { const u = this.d.o.app.ui; if (u && u.open && (u.open === this.card || u.open === this.end)) u.shut(); }
+  stop() { this.shut(); this.drop(); this.hide(); this.asked = false; if (this.card) this.card.root.removeFromParent(); }
   dispose() { this.stop(); if (!this.made) return; this.made = false; if (this.card) this.card.dispose(); this.card = null; for (const m of [this.strip, this.wash, this.side]) { m.removeFromParent(); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); } }
 }
 // the moon with its nightcap on
