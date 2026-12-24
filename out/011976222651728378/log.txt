@@ -1,0 +1,30 @@
+st_iphone 102s standing | 18 | 0 | 14.5 | 9.7 | 1300K | picture Sprite 1152K | 
+st_iphone 102s standing | 29 | 0 | 6.3 | 10.1 | 627K | shape by itself 356K; picture Mesh 256K | 
+st_iphone 102s off to it | 41 | 0 | 6.9 | 13.8 | 4231K | shape by itself 1737K; picture SkinnedMesh 1232K; picture Sprite 1152K | 
+st_iphone 102s off to it | 77 | 0 | 25.3 | 15.2 | 462K | shape by itself 189K; picture Mesh 256K | MADE Mesh (MeshLambertMaterial), Mesh (ShaderMaterial)
+st_iphone 102s off to it | 78 | 0 | 12.4 | 66.8 | 234K | shape by itself 153K | MADE Mesh (MeshBasicMaterial), Mesh (ShaderMaterial)
+st_iphone 102s off to it | 79 | 0 | 22.1 | 16.7 | 190K | shape by itself 172K | MADE Mesh (things)
+st_iphone 102s off to it | 80 | 0 | 36.7 | 19.5 | 181K | shape by itself 164K | MADE Mesh (MeshLambertMaterial)
+st_iphone 102s off to it | 82 | 0 | 13.3 | 8.1 | 432K | shape by itself 416K | 
+st_iphone 102s off to it | 84 | 0 | 16.4 | 12.2 | 196K | shape by itself 180K | MADE Mesh (MeshLambertMaterial)
+st_iphone 102s off to it | 86 | 0 | 17.8 | 17.7 | 332K | shape getting ready 175K | MADE Mesh (MeshPhongMaterial)
+st_iphone 102s off to it | 88 | 0 | 14.7 | 9 | 627K | shape by itself 610K | 
+st_iphone 102s off to it | 90 | 0 | 11.8 | 9.9 | 524K | shape by itself 378K | MADE Mesh (MeshBasicMaterial)
+st_iphone 102s off to it | 92 | 0 | 11.2 | 8.6 | 438K | shape by itself 406K | 
+st_iphone 102s off to it | 93 | 0 | 11.7 | 4.8 | 405K | shape by itself 389K | 
+st_iphone 102s off to it | 94 | 0 | 11.7 | 11.4 | 326K | shape by itself 291K | MADE Points (PointsMaterial)
+st_iphone 102s off to it | 95 | 0 | 10.6 | 5.9 | 467K | shape by itself 162K; shape getting ready 289K | 
+st_iphone 102s off to it | 99 | 0 | 10.2 | 6.8 | 1591K | shape by itself 1423K | 
+st_iphone 102s off to it | 100 | 0 | 5.4 | 55.7 | 17263K | shape by itself 765K; picture Mesh 16384K | 
+st_iphone 102s off to it | 117 | 2 | 4.5 | 6 | 182K | shape by itself 162K | 
+st_iphone 102s off to it | 118 | 1 | 5.8 | 7.1 | 462K | shape by itself 446K | 
+st_iphone 102s off to it | 129 | 2 | 5.8 | 5.2 | 410K | shape by itself 333K | 
+st_iphone 102s off to it | 132 | 1 | 5.1 | 25 | 3362K | shape by itself 811K; picture extra Lisa's scanner 2534K | MADE extra Lisa's scanner (MeshStandardMaterial)
+st_iphone 102s off to it | 150 | 1 | 12.8 | 3.7 | 537K | shape by itself 437K | 
+st_iphone 102s off to it | 154 | 1 | 12.7 | 21.4 | 1722K | shape by itself 168K; picture extra wrapping paper 1536K | MADE extra wrapping paper (MeshStandardMaterial)
+st_iphone 102s off to it | 166 | 1 | 12.1 | 11.5 | 1960K | shape by itself 1926K | MADE loose-batch (MeshPhongMaterial)
+st_iphone 102s off to it | 175 | 3 | 6.5 | 15.5 | 272K | shape by itself 234K | MADE Charli's suitcase (MeshBasicMaterial)
+st_iphone 102s off to it | 185 | 3 | 4.1 | 5.9 | 496K | shape by itself 408K | 
+st_iphone 102s {"early":"street","worst":{"standing":25,"off to it":56.1,"round it":15,"beside it":8.1},"most":{"standing":1300,"off to it":17263,"round it":183,"beside it":187},"shown":{"shown":3,"whole":2},"n":399}
+st_iphone 102s PROBLEMS 7 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: useProgram: program not valid
