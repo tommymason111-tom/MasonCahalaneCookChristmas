@@ -1,0 +1,10 @@
+hitT 22s 
+captur T1 v9 went 0.97 turned -0.02 left 0.2 in 0  its 0  rest false blk -1 dents 2
+captur T2 v22 went 0.89 turned -0.08 left 0.1 in 0  its 0  rest false blk -1 dents 2
+captur T3 v36 went 2.01 turned -0.00 left 0.2 in 0  its 0  rest true blk 0 dents 6
+juke T1 v9 went 6.75 turned 0.00 left 3.2 in 0  its 0  rest false blk -1 dents 2
+juke T2 v22 went 12.01 turned -0.27 left 2.5 in 0  its 0  rest false blk -2 dents 7
+juke T3 v36 went 11.56 turned 2.17 left 15.3 in 0  its 0  rest true blk 4 dents 4
+homes runs 90 worst in 0   stuck 0 ms 9.7 live 3 knocks 377
+captur:0.000 ecosport:0.000 juke:0.000 live 0 dents 0
+hitT 22s no errors
