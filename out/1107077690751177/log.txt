@@ -1,0 +1,5 @@
+GIVE 40s up {"state":"here","ms":509,"worst":0,"over40":0}
+GIVE 43s pointed {"ok":true,"L":[{"d":0.95,"i":3,"hot":3,"seen":true,"ng":true,"got":"pinacolada","want":"pinacolada","held":[null,null]},{"d":1.4,"i":9,"hot":9,"seen":true,"ng":true,"got":"hotchocolate","want":"hotchocolate","held":[null,null]}]}
+GIVE 65s given {"made":true,"here":["Cyril 1 6.5 -6","Queenie 1 5 -6.4","Olive 1 9.9 3.6","Marge 1 10.5 4.8","Clive 1 4 8.5","Norman 1 4.2 11.8"],"who":"Cyril","at":[6.5,-6],"stillHeld":true,"taken":true,"hand":false,"said":["speak drink","Cheers! Your round's my favourite round."],"gone":true,"back":0,"left":0,"ok":true}
+GIVE 68s cold {"open":true,"held":true,"ro":null,"drunk":true,"wait":23,"queued":[],"ok":true}
+GIVE 68s PROBLEMS 1 warning sharper: strips could not be checked
