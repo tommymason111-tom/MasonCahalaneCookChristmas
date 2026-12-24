@@ -1,0 +1,3 @@
+PV 19s console sharper: strips could not be checked
+PV 21s up {"state":"here","ms":2560,"worst":6.8,"over40":0}
+PV 22s 1there {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[],"racks":[true,true,false],"handles":"30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,104,104,104,104,104,104,104"}
