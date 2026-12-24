@@ -1,0 +1,6 @@
+// t_dc_tk.js (cars): Tewkes Road still has its own parked cars
+const kit = require('../floorw/kit2.js'), fs = require('fs');
+module.exports = async (o) => { const { log } = o, pg = await kit.open({ ...o, place: 'tewkes' });
+  const r = await pg.evaluate(async () => { const T = XM.THREE, B = XM.renderer, TH = await import('./js/things.js'), have = {}; for (const n of [1, 2, 3, 4]) for (const f of ['', '-far']) have[n + f] = TH.has('pc-car-' + n + f); const W = 700, H = 380, cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H; const g = cv.getContext('2d'); B.setSize(W, H, false); B.setPixelRatio(1); const C = new T.PerspectiveCamera(55, W / H, 0.05, 900), z = XM.room.roads[0], zz = (z.z0 + z.z1) / 2;
+    for (const [i, x0, look] of [[0, -4, -14], [1, 12, 24]]) { C.position.set(x0, 1.7, zz); C.lookAt(look, 0.8, zz + 1); C.updateMatrixWorld(true); if (window.__draw) window.__draw.on = true; B.setRenderTarget(null); B.render(XM.scene, C); g.drawImage(B.domElement, i * W, 0, W, H); if (window.__draw) window.__draw.on = false; } return { have, u: cv.toDataURL('image/jpeg', 0.86) }; }).catch(e => ({ err: String(e.stack || e).slice(0, 500) }));
+  if (r.err) { log(r.err); return; } fs.writeFileSync(process.env.WORK + '/../dcars/tk.jpg', Buffer.from(r.u.split(',')[1], 'base64')); log(JSON.stringify(r.have)); };

@@ -1,0 +1,4 @@
+const kit = require('../floorw/kit2.js'), fs = require('fs');
+module.exports = async (o) => { const { log, args } = o, pg = await kit.open({ ...o, place: 'sandybay' });
+  const r = await pg.evaluate(async () => { const u = (p) => new URL(p, location.href).href, { FOODS } = await import(u('./js/config.js')), F = await import(u('./js/foods.js')), T = await import(u('./js/things.js')), out = [], THREE = XM.THREE; for (const [k, d] of Object.entries(FOODS)) { let s = '?', e = F.EXTRA_MESH[k] ? 'MODEL' : ''; try { const o = new F.Item(k).obj, B = new THREE.Box3().setFromObject(o); s = B.getSize(new THREE.Vector3()).toArray().map(v => (v * 100).toFixed(1)).join('x'); } catch (x) { s = 'ERR'; } out.push([k, e, s, d.label, d.prop ? 'prop' : '', d.drink ? 'drink' : ''].join(' | ')); } return out; });
+  fs.writeFileSync(__dirname + '/out/xm_foods.txt', r.join('\n')); log('ok'); };

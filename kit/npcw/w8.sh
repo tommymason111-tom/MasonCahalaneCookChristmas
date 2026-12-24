@@ -1,0 +1,2 @@
+# w8.sh secs log… : waits till any of these has newly ENDED, then shows them
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; T=$1; shift; E=$(($(date +%s)+T)); while [ $(date +%s) -lt $E ]; do for f in "$@"; do [ -f $S/npcw/$f.log ] && grep -q ENDED $S/npcw/$f.log && [ ! -f $S/npcw/$f.seen ] && { touch $S/npcw/$f.seen; echo "== $f"; grep -v "shoulders\|strips" $S/npcw/$f.log | tail -n 12 | cut -c1-3000; exit; }; done; sleep 3; done; echo nothing yet; date

@@ -1,0 +1,11 @@
+// the worlds helper's test bits: a house opened, the extras in, W.go (stand somewhere looking at something), W.pic (a picture through your eyes, or from anywhere)
+const kit = require('../floorw/kit2.js'), fs = require('fs'), path = require('path');
+module.exports.open = async (o, place, mode = 'roam') => { const pg = await kit.open({ ...o, place, mode }); pg.on('pageerror', e => o.log('PAGE ERROR', String(e.stack || e).slice(0, 500)));
+  await pg.evaluate(async () => { for (let i = 0; i < 600 && !(XM.game.extras && XM.game.extras.all.length); i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 2500)); if (XM.details) XM.details.finish(); if (window.__draw) window.__draw.on = false; for (let i = 0; i < 6; i++) XM.sim(1 / 30);
+    const T = XM.THREE, P = XM.player; window.W = { SAID: [], run(secs, st = 1 / 30, f = null) { for (let t = 0; t < secs; t += st) { XM.sim(st); f && f(t); } },
+      go(x, z, tx, tz, pitch = -0.15) { P.rig.position.x += x - P.head.x; P.rig.position.z += z - P.head.z; P.flatYaw = Math.atan2(-(tx - x), -(tz - z)) - P.rig.rotation.y; P.flatPitch = pitch; XM.sim(1 / 60); XM.sim(1 / 60); },
+      pic(cw = 900, ch = 560, from = null, at = null, fov = 70) { const B = XM.renderer, C = from ? new T.PerspectiveCamera(fov, cw / ch, 0.05, 900) : XM.camera; const was = window.__draw && window.__draw.on; if (window.__draw) window.__draw.on = true; const asp = C.aspect; if (from) { C.position.set(...from); C.lookAt(...at); C.updateMatrixWorld(true); } else { C.aspect = cw / ch; C.fov = fov; } C.updateProjectionMatrix(); B.setPixelRatio(1); B.setSize(cw, ch, false); B.setRenderTarget(null); B.render(XM.scene, C); B.render(XM.scene, C); const u = B.domElement.toDataURL('image/jpeg', 0.92); if (!from) { C.aspect = asp; C.updateProjectionMatrix(); } if (window.__draw) window.__draw.on = was; return u; } };
+    const h = XM.game.hud, t0 = h.toast.bind(h); h.toast = (t, s) => { W.SAID.push(t); t0(t, s); }; });
+  return pg; };
+const OUT = module.exports.OUT = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/xw'; fs.mkdirSync(OUT, { recursive: true });
+module.exports.save = (n, u) => fs.writeFileSync(path.join(OUT, n + '.jpg'), Buffer.from(u.split(',')[1], 'base64'));
