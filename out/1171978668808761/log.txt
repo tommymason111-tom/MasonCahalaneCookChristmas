@@ -1,0 +1,1 @@
+vrS4 25s ready {"at":[0.14999999999999858,8.25],"cast":"lisa,joan,tommy,karen,paul,michael,sophie,jimmy","sc":[1.43,1.613,-4.6],"wr":[7.444193743586329,0.697,-3.7184176268659743]}
