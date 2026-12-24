@@ -2,12 +2,27 @@
 # middle of the dash. Made with carsin.py's parts (read that first), in their own run: nothing of the other three's is made here.
 #
 #   run.sh gtin.py bmw-in            the real thing            run.sh gtin.py -e bmw-in      only looks at it from the driver's seat (nothing baked)
-import base, carsin
+import base, carsin, gt
 from carsin import *
 from carsin import _absd
 from carspec import ROUND
 THINGS.clear()
 IV = '#ddd2bf'      # (the leather)
+SKIN = lambda _s=[]: _s[0] if _s else _s.append(gt.Body(*gt.SHAPES['bmw']())) or _s[0]      # (its outside, to keep the inside within)
+
+
+def tuck(o, by=0.014):
+    """its roof runs a long way back, drawing in all the while: anything that would come out through it is brought back in under it"""
+    B = SKIN(); P = pts(o)
+    for _ in range(4):
+        f = B.f(np.abs(P[:, 0]), P[:, 1], P[:, 2]) + by; m = (f > 0.0005) & (P[:, 2] > 0.4) & (np.abs(P[:, 1]) < 2.35)
+        if not m.any(): break
+        P[m] -= B.normal(P[m]) * f[m][:, None]
+    setpts(o, P)
+def finer(name, shape, n, m):
+    """one of carsin's sheets again with more squares to it, so it can follow the roof"""
+    o = bpy.data.objects[name]; G = pts(o).reshape(*shape, 3); bpy.data.objects.remove(o); a, b = np.linspace(0, shape[0] - 1, n), np.linspace(0, shape[1] - 1, shape[1] if not m else m)
+    q = lambda G, t: np.stack([G[min(int(i), len(G) - 2)] * (1 - (i - min(int(i), len(G) - 2))) + G[min(int(i), len(G) - 2) + 1] * (i - min(int(i), len(G) - 2)) for i in t]); return q(q(G, a).swapaxes(0, 1), b).swapaxes(0, 1)
 
 
 # ================================================================ its pictures
@@ -88,6 +103,11 @@ def bmw_in():
     # its middle pillars lean back as they go up (and the belts hang off them)
     for o in list(bpy.context.scene.collection.objects):
         if o.type == 'MESH' and o.name.startswith(('bpil', 'dring', 'belta', 'tong')): P = pts(o); P[:, 1] += np.interp(P[:, 2], [0, 1.058, 1.455, 2], [-0.083, -0.083, 0.080, 0.080]); setpts(o, P)
+    # nothing of it out through the outside: behind the back doors, round the back window, the mirror's foot
+    for sg in (-1, 1): sheet('dpil%d' % sg, finer('dpil%d' % sg, (3, 4), 7, 7), M['pil'])
+    sheet('gate', finer('gate', (5, 3), 9, 0), M['pilb'])
+    for o in list(bpy.context.scene.collection.objects):
+        if o.type == 'MESH' and o.data.vertices: tuck(o, 0.014 if o.name.startswith(('dpil', 'gate', 'qtr')) else 0.004)
     places(s)
 
 

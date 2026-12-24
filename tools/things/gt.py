@@ -162,7 +162,7 @@ def bmw_bits(B):
     same(mesh('sunroof', np.concatenate([V, rim]), [f if (lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))(*(P2[q] for q in f)) > 0 else f[::-1] for f in F] + [[i, m + i, m + (i + 1) % k, (i + 1) % k] for i in range(k)], mat('sunroof', '#07080a', .97, texel=.35), 40))
     X = np.array([-.468, -.456, -.425, -.30, -.15, 0, .15, .30, .425, .456, .468]); hi = np.array([.010, .040, .058, .064, .067, .068, .067, .064, .058, .040, .010]); Q = []
     for x, h in zip(X, hi): y = -.080 + .045 * (abs(x) / .468) ** 2; z = B.top(abs(x), y)[2]; t = min(z + h + .034 * (abs(x) / .468) ** 2 * (h > .02), 1.569); Q += [(x, y, z - .006), (x, y + .016, t - .004), (x, y + .026, t), (x, y + .040, t - .006), (x, y + .034, z - .006)]
-    same(mesh('deflector', Q, [[i * 5 + j, i * 5 + 5 + j, i * 5 + 6 + j, i * 5 + 1 + j] for i in range(10) for j in range(4)] + [[4, 3, 2, 1, 0], [50, 51, 52, 53, 54]], mat('deflector', '#08080a', .93, texel=.45), 40))
+    same(mesh('deflector', Q, [[i * 5 + j, i * 5 + 5 + j, i * 5 + 6 + j, i * 5 + 1 + j] for i in range(10) for j in range(4)] + [[0, 1, 2, 3, 4], [54, 53, 52, 51, 50]], mat('deflector', '#08080a', .93, texel=1.15), 40))
     for sx in (-1, 1): same(tube(f'arm{sx}r', [(sx * .458, -.03, B.top(.458, -.03)[2] + .052), (sx * .458, .12, B.top(.458, .12)[2] + .036), (sx * .458, .27, B.top(.458, .27)[2] + .004)], .009, mat('arms', '#0c0c0d', .5, texel=.3), 4, 2, 1, 1))
     p = B.top(0, 1.27); tube('fin', [(0, 1.17, p[2] + .026), (0, 1.24, p[2] + .036), (0, 1.300, p[2] + .044), (0, 1.322, p[2] - .012)], [.004, .017, .013, .014], paint, 12, 6, 4, 1, flat=1.5)
     # blue brakes; the two pipes, square-cut, let into the black under the bumper
