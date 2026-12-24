@@ -9,8 +9,8 @@ import { Stickers, WIDE, TALL } from './stickers.js';
 import { gun, showOn, LEAN, NOSE } from './scanner_shapes.js';
 import { PRICES, KEPT, MORE, cellOf, uvOf, drawSheet } from './scanner_prices.js';
 
-// where she left it: [x, the top it's lying on, z, which way it points]
-const SPOT = { sandybay: [10.342, 1.0753, 3.964, 0.6], tewkes: [-3.994, 0.9198, -9.052, 0.6] };
+// where she left it: [x, the top it's lying on, z, which way it points]. (Sandy Bay: by the sink. Tewkes Road: by the bread bin, under what it says about her staff discount)
+const SPOT = { sandybay: [1.43, 1.5795, -4.60, -1.2], tewkes: [-1.83, 0.9198, -7.90, 2.75] };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _o = V(), _d = V(), _a = V(), _b = V(), _n = V(), _x = V(), _y = V(), _e = V(), _q = new THREE.Quaternion(), ray = new THREE.Ray(), HIT = { d: 0, nx: 0, ny: 0, nz: 0 }, UP = V(0, 1, 0), rnd = (a, b) => a + Math.random() * (b - a), pick = (L, was) => { let x; do x = L[Math.floor(Math.random() * L.length)]; while (L.length > 1 && x === was); return x; };
 const FAR = 9, GAP = 0.3, LOOSE = 14;      // (as far as it reaches; how quickly it'll go again; how many stickers there can be on the walls and in the air)
 const SOUND = {      // (a till's beep and the label coming out; it landing; and everybody done)

@@ -9,7 +9,7 @@ import { KEYS } from '../hud.js';
 import { TILE, ROLL, BOX, PAPERS, bitsOf, paperTex, tagTex, rollGeo, coreGeo, boxGeo, ribbonGeo, ribbonFor, nameOn } from './wrap_shapes.js';
 
 // where it's been left: [x, how high its middle is, z, which way it lies]
-const SPOT = { sandybay: [0, 0.036, 0, 0.5], tewkes: [0, 0.036, 0, 0.5] };
+const SPOT = { sandybay: [7.32, 0.697, -3.68, 0.3], tewkes: [-3.76, 0.046, -2.16, -0.35] };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _c = V(), UP = V(0, 1, 0), _g = new THREE.Vector2(), _h = new THREE.Vector2(), TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a)), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const FULL = 4.9, NEAR = 1.6, GONE = 3.1, LASTS = 20, COLS = 60, TAIL = 9, CORE = 0.30, POSE = { thumb: 0.42, index: 0.62, middle: 0.66, ring: 0.68, pinky: 0.70 };      // (nearly all the way round them, in radians; how near it sticks from, and how far off it comes away; how long they're a present)
 const called = (id) => (id === 'joan' ? 'Nan' : FAMILY[id] ? FAMILY[id].name : 'Somebody'), pick = (L) => L[Math.floor(Math.random() * L.length)];
