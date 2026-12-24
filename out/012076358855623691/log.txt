@@ -1,0 +1,2 @@
+bingoph 16s SAYS sharper: strips could not be checked
+bingoph 28s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":13187}
