@@ -116,7 +116,7 @@ export class Player {
           h.sel = h.sq = false;
           if (!h.isHand) this.attachControllerHand(h); },
         off: () => { this.release(h, true); h.source = null; h.tracked = false; },
-        down: (k) => { if (this.claim && this.claim(h, k)) { h[k] = true; return; } if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
+        down: (k) => { if ((this.claim && this.claim(h, k)) || (this.mine && this.mine(h, k))) { h[k] = true; return; } if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
         up: (k) => { h[k] = false; if (!h.grabbing) this.release(h); },
       };
     });
