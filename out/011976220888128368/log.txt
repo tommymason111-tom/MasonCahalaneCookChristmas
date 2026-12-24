@@ -1,0 +1,25 @@
+st_quest 139s standing | 28 | 0 | 6.4 | 9.5 | 626K | shape by itself 355K; picture Mesh 256K | 
+st_quest 139s off to it | 41 | 0 | 16.3 | 16.2 | 3112K | shape by itself 1770K; picture SkinnedMesh 1232K | 
+st_quest 139s off to it | 77 | 0 | 16.3 | 8.1 | 432K | shape by itself 415K | 
+st_quest 139s off to it | 82 | 0 | 19.2 | 15.1 | 634K | shape by itself 615K | 
+st_quest 139s off to it | 83 | 0 | 33.2 | 14.5 | 460K | shape by itself 188K; picture Mesh 256K | MADE Mesh (MeshLambertMaterial), Mesh (ShaderMaterial)
+st_quest 139s off to it | 84 | 0 | 17.3 | 24.5 | 461K | shape by itself 380K | MADE Mesh (MeshBasicMaterial), Mesh (ShaderMaterial)
+st_quest 139s off to it | 85 | 0 | 17.3 | 41.7 | 328K | shape by itself 182K | MADE Mesh (MeshBasicMaterial), Mesh (things)
+st_quest 139s off to it | 86 | 0 | 31.2 | 65.9 | 1313K | shape by itself 721K; picture Mesh 256K; shape parked cars: insides 289K | MADE Mesh (MeshLambertMaterial)
+st_quest 139s off to it | 89 | 2 | 95.2 | 8 | 202K | shape by itself 179K | 
+st_quest 139s off to it | 90 | 1 | 17.4 | 14.5 | 196K | shape by itself 179K | MADE Mesh (MeshLambertMaterial)
+st_quest 139s off to it | 92 | 1 | 17.4 | 19.4 | 172K | shape by itself 155K | MADE Mesh (MeshPhongMaterial)
+st_quest 139s off to it | 100 | 1 | 13.6 | 20.4 | 342K | shape by itself 293K | MADE Points (PointsMaterial)
+st_quest 139s off to it | 102 | 1 | 22.8 | 7.8 | 515K | shape by itself 423K | 
+st_quest 139s off to it | 104 | 1 | 13.4 | 14 | 494K | shape by itself 395K | 
+st_quest 139s off to it | 105 | 2 | 13.9 | 6.5 | 448K | shape by itself 428K | 
+st_quest 139s off to it | 106 | 1 | 9.2 | 53.2 | 18279K | shape by itself 1623K; shape details things 256K; picture Mesh 16384K | 
+st_quest 139s off to it | 109 | 2 | 6.5 | 8.9 | 425K | shape by itself 365K | 
+st_quest 139s off to it | 123 | 2 | 4.3 | 6.4 | 528K | shape by itself 433K | 
+st_quest 139s off to it | 134 | 1 | 7.1 | 30.9 | 3376K | shape by itself 825K; picture extra Lisa's scanner 2534K | MADE extra Lisa's scanner (MeshStandardMaterial)
+st_quest 139s off to it | 159 | 3 | 4.2 | 26 | 2149K | shape by itself 524K; picture extra wrapping paper 1536K | MADE extra wrapping paper (MeshStandardMaterial)
+st_quest 139s off to it | 171 | 3 | 5.5 | 6.8 | 1940K | shape by itself 1919K | 
+st_quest 139s off to it | 172 | 1 | 12.3 | 10.4 | 171K | shape by itself 153K | MADE loose-batch (MeshPhongMaterial)
+st_quest 139s {"early":"street","worst":{"standing":26.3,"off to it":95.2,"round it":37.7,"beside it":18.6},"most":{"standing":626,"off to it":18279,"round it":190,"beside it":234},"shown":{"shown":3,"whole":2},"n":399}
+st_quest 139s PROBLEMS 7 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: useProgram: program not valid
