@@ -1,0 +1,2 @@
+xrt3 8s ["xr true",{"n":40,"tilt":0,"yawPerSec":170.71,"nudgeCm":1.2,"nudgeStepCm":0.42,"worstIn":0,"stuck":0,"msMean":0.15,"msMost":202.6,"over8":3,"of":4040,"knocks":372,"live":0,"pulses":0},"after 0",["D.update 203"]]
+xrt3 8s no errors
