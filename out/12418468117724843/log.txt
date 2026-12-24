@@ -1,2 +1,0 @@
-sfxTW 9s ["xr true",{"n":40,"tilt":0,"yawPerSec":170.71,"nudgeCm":1.2,"nudgeStepCm":0.42,"worstIn":0,"stuck":0,"msMean":0.15,"msMost":257.7,"over8":3,"of":4040,"knocks":372,"live":0,"pulses":0},"after 0"]
-sfxTW 9s no errors
