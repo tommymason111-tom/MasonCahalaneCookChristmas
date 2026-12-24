@@ -560,7 +560,7 @@ export class Player {
     if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r0, this.floorY || 0, this.flatMode ? 0.2 : 0.12, over)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
     this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z;
     // raised floors (the Oysterfleet's top-left seating area): step up and down smoothly
-    const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0; if (over && !this.room?.park?.pool?.near(cx, cz, 1.4) && over.settle(cx, cz, fy)) return;      // (in the air, or stood on a table)
+    const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0; if (over) { if (this.room?.park?.pool?.near(cx, cz, 1.4)) over.perch = over.held = null; else if (over.settle(cx, cz, fy)) return; }      // (in the air, or stood on a table. By the pool, its own way in and out)
     const f0 = this.floorY || 0, pool = this.room?.park?.pool?.foot(f0, fy) ?? null, f1 = pool !== null ? pool : Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;      // (pool: in and out of the water, gently: levels/park_pool.js)
     if (f1 !== f0) { this.rig.position.y += f1 - f0; this.floorY = f1; }
   }
