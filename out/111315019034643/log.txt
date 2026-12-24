@@ -1,0 +1,4 @@
+mem-quest-tewkes-hangry-again 46s 0 {"MB":51.3,"buf":189.7,"els":4184,"jsl":141,"geo":603,"tex":322,"bodies":97,"joints":0,"items":30,"nodes":2902,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 50s 1 {"MB":53,"buf":189.9,"els":4185,"jsl":143,"geo":603,"tex":325,"bodies":97,"joints":0,"items":30,"nodes":2903,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 53s 2 {"MB":53.4,"buf":190.4,"els":4185,"jsl":143,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2904,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 56s 3 {"MB":54,"buf":190.7,"els":4185,"jsl":143,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2903,"ls":38,"iv":3,"prog":133}
