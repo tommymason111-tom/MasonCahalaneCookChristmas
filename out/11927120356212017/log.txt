@@ -1,0 +1,13 @@
+MA 14s kind 6 joan: down: 42.8mm@6 skirt7_4, 41.9mm@7 skirt5_4, 31.4mm@10 skirt2_3 | sat: 6.7mm@153 21, 6.5mm@152 21, 6.1mm@154 21 | up: 111.9mm@20 44, 95.2mm@19 44, 52.4mm@0 39
+MA 16s kind 6 sophie: down: 35.0mm@3 skirt9_4, 32.8mm@4 skirt8_2, 30.6mm@5 skirt5_3 | sat: 3.3mm@289 2, 3.2mm@216 2, 2.7mm@79 2 | up: 80.6mm@34 43, 63.3mm@53 skirt5_2, 60.5mm@25 kneeR2
+MA 17s kind 6 lisa: down: 34.1mm@3 skirt0_4, 30.6mm@18 skirt3_4, 26.5mm@4 skirt8_3 | sat: 3.5mm@299 2, 2.8mm@56 2, 2.6mm@137 2 | up: 67.3mm@114 44, 62.6mm@115 44, 48.9mm@81 43
+MA 19s kind 6 karen: down: 33.4mm@12 skirt0_0, 29.8mm@10 skirt10_0, 29.0mm@11 skirt10_0 | sat: 14.5mm@56 16, 11.2mm@57 16, 7.9mm@58 16 | up: 73.2mm@114 toesR, 69.4mm@115 toesR, 57.1mm@62 patellaL
+MA 20s kind 6 jimmy: down: 13.7mm@3 ankleL2, 13.1mm@29 2, 6.5mm@4 thighRollR | sat: 6.5mm@178 24, 6.2mm@166 24, 6.2mm@167 24 | up: 72.6mm@88 toesL, 66.3mm@113 44, 60.3mm@114 44
+MA 21s kind 6 michael: down: 29.2mm@3 toesL, 12.8mm@29 2, 6.9mm@4 uArmRollR | sat: 6.6mm@66 36, 6.4mm@65 36, 6.2mm@55 36 | up: 530.0mm@22 thighRollL, 471.4mm@21 thighRollR, 395.0mm@79 thighRollL
+MA 23s kind 2 joan: down: 39.3mm@3 skirt1_3, 27.7mm@0 21, 22.3mm@9 skirt8_4 | sat: 18.0mm@134 21, 11.3mm@135 21, 11.2mm@231 17 | up: 105.2mm@72 43, 87.3mm@53 43, 79.7mm@52 43
+MA 24s kind 2 sophie: down: 49.3mm@3 skirt1_4, 46.9mm@4 skirt1_4, 25.3mm@1 skirt5_3 | sat: 5.9mm@164 33, 5.8mm@163 33, 5.4mm@153 33 | up: 155.5mm@49 toesL, 128.3mm@50 toesL, 73.6mm@80 skirt0_2
+MA 25s kind 2 lisa: down: 34.5mm@17 skirt9_4, 34.0mm@13 skirt8_4, 32.7mm@3 skirt0_4 | sat: 9.9mm@192 20, 9.9mm@191 20, 9.8mm@193 20 | up: 143.3mm@100 44, 128.1mm@99 44, 77.0mm@145 43
+MA 26s kind 2 karen: down: 46.2mm@12 skirt10_0, 38.8mm@13 skirt10_0, 30.3mm@3 toesR | sat: 7.7mm@78 16, 7.6mm@77 16, 7.2mm@76 16 | up: 164.6mm@98 toesR, 157.0mm@97 toesR, 99.4mm@58 toesL
+MA 27s kind 2 jimmy: down: 25.5mm@3 33, 13.4mm@28 2, 11.8mm@4 33 | sat: 5.4mm@155 24, 5.3mm@40 33, 5.3mm@147 24 | up: 103.1mm@70 toesL, 98.4mm@69 43, 65.0mm@88 toesL
+MA 28s kind 2 michael: never sat
+MA 28s PROBLEMS 2 warning sharper: strips could not be checked
