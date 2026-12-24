@@ -1605,6 +1605,7 @@ export class Ragdoll {
     const mul = (x) => new THREE.Vector3(C[0][0] * x.x + C[0][1] * x.y + C[0][2] * x.z, C[1][0] * x.x + C[1][1] * x.y + C[1][2] * x.z, C[2][0] * x.x + C[2][1] * x.y + C[2][2] * x.z);
     const eig = (seed, not) => { let x = seed.clone(); for (let it = 0; it < 60; it++) { if (not) x.addScaledVector(not, -x.dot(not)); x = mul(x).normalize(); } if (not) { x.addScaledVector(not, -x.dot(not)).normalize(); } return x; };
     const along = eig(armDir.clone().add(new THREE.Vector3(0.1, 0.05, 0.02)).normalize()); if (along.dot(armDir) < 0) along.negate();
+    const FA = this.fingerMarks && this.fingerMarks[name] && this.fingerMarks[name].a; if (FA) along.set(FA[0], FA[1], FA[2]).normalize();      // (told which way it points, where it's known: the dream's people. A short wide hand with its thumb out spreads further across than along, and was hung sideways)
     let width = eig(new THREE.Vector3(0.3, 0.2, 1).normalize(), along), palm = new THREE.Vector3().crossVectors(along, width).normalize();
     // which way the palm faces: in towards the body (arms down) or down (arms out)
     const inward = new THREE.Vector3(-Math.sign(hc.x) || 1, 0, 0);
