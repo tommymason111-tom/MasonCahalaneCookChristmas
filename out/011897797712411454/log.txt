@@ -5,3 +5,5 @@ TIPVS 40s none again {"drawMs":11.3,"draws":430,"tris":2275772,"updateMs":0,"wor
 TIPVS 40s six again {"drawMs":10.1,"draws":442,"tris":2470250,"updateMs":0.1,"worst":1.6,"k":0.99,"two":3,"lights":2,"softened":38}
 TIPVS 40s after {"softened":0,"root":false,"ring":false,"late":{"sofar":14,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","SpriteMaterial Sprite","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","MeshLambertMaterial SkinnedMesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
 TIPVS 64s e0 true true [ null, null, null ]
+TIPVS 72s e6 true true [ 'lisa', 'joan', 'tommy' ]
+TIPVS 72s PROBLEMS 1 warning sharper: strips could not be checked
