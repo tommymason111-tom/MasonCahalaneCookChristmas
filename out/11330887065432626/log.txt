@@ -1,0 +1,119 @@
+pc-sandybay-fling 30s in
+pc-sandybay-fling 52s page {"again":"function","world":true,"keys":["switchTo","busy","waiting","hall","pick","times","pause","onChip","setPiece","readout","takeMeBack","again","comfort","ui","renderer","world","menu"]}
+pc-sandybay-fling 53s cast lisa joan tommy karen paul michael sophie jimmy 
+pc-sandybay-fling 55s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.teddy (eval at evaluate (:311:30), <anonymous>:19:181)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 55s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.nudge (eval at evaluate (:311:30), <anonymous>:11:310)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 58s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at eval (eval at evaluate (:311:30), <anonymous>:22:261)
+    at async <anonymous>:337:30
+pc-sandybay-fling 58s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 58s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 58s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 59s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 59s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at eval (eval at evaluate (:311:30), <anonymous>:22:261)
+    at async <anonymous>:337:30
+pc-sandybay-fling 59s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 59s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 59s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 59s ERR TypeError: Cannot read properties of undefined (reading 'on')
+    at Wardrobe.tap (http://localhost:35279/js/xmas/extras/wardrobe.js?v=d9c99668e3:87:39)
+    at Extras.tap (http://localhost:35279/js/xmas/extras/extras.js?v=0f65a49f28:58:58)
+    at Object.onTap (http://localhost:35279/js/xmas/main.js?v=c26be7a90a:505:26)
+    at HTMLCanvasElement.endLook (http://localhost:35279/js/touch.js?v=b5b89960dd:133:59)
+    at Object.tap (eval at evaluate (:311:30), <anonymous>:13:134)
+    at Object.taps (eval at evaluate (:311:30), <anonymous>:15:241)
+    at async eval (eval at evaluate (:311:30), <anonymous>:22:251)
+    at async <anonymous>:337:30
+pc-sandybay-fling 69s   it ended at 113 s: 🏆 FLING THE FAMILY 🚀 Furthest fling: Jimmy — 17.5 m Paul: 4.8 m Tommy: 2.2 m Karen: 1.9 m Total: 29.7 m Nan: "You'll be clearing that lawn up." ↻ Play again �
+pc-sandybay-fling 69s   did grabbed sophie 2, grabbed lisa 1, teddy 4, nudge 2, grabbed tommy 2, grabbed jimmy 2, taps 3, grabbed michael 2, no fight 1, grabbed karen 2, jump 3
+pc-sandybay-fling 69s   said 📏 Nan: 1.7 m / 🎮 Jimmy is up next! / 📏 Jimmy: 17.5 m · NEW LEADER! 🏆 / 🙋 Paul is up next! / 📏 Lisa didn't reach the line! Run right up to it and THROW. / Get right up to Paul to grab them! / 📏 Tommy didn't reach the line! Run right up to it and THROW / 📏 Sophie: 0.9 m / 📏 Paul: 4.8 m / 🛒 Lisa is up next! / 📏 Michael didn't reach the line! Run right up to it and THR / Nobody in front of you! / 📏 Tommy: 2.2 m / Get right up to Lisa to grab them! / 📏 Michael: 0.6 m / 📏 Karen didn't reach the line! Run right up to it and THROW / 📏 Lisa: 0.0 m / 🍷 Karen is up next! / Get right up to Karen to grab them! / 📏 Karen: 1.9 m
+pc-sandybay-fling 69s   most items 35
+pc-sandybay-fling 83s picture played light 114 black 0.01
+pc-sandybay-fling 84s again: nodes 2381 2387 bodies 97 97 joints 0 0 items 36 36 geo 405 418 tex 233 233 els 2211 2302 heap 342 295 | in the house: Mesh 102>104, Mesh (hid) 47>45, Group (hid) 46>47 | page: same | listeners: same | timers: 0 | body same
+pc-sandybay-fling 84s not as it was (233): scene.children x539>x540 | lisa.speakPri 0>4 | lisa.hits 0>3 | lisa.rag.turnAheadF 1470>4733 | lisa.gait.frame 1470>4733 | lisa.gait.curlF 1470>4733 | joan.hits 0>3 | joan.rag.turnAheadF 1435>4586 | joan.gait.frame 1435>4586 | joan.gait.curlF 1435>4586 | tommy.gest null>{} | tommy.rag.turnAheadF 1397>4112 | tommy.rag.armLate null>undefined | tommy.gait.frame 1397>4112 | tommy.gait.curlF 1397>4112 | karen.speakPri 0>4 | karen.hits 0>3 | karen.rag.turnAheadF 1361>4545 | karen.gait.frame 1361>4545 | karen.gait.curlF 1361>4545 | paul.youLookAt 48.8085999999962>null | paul.gest null>{} | paul.rag.turnAheadF 1325>4699 | paul.gait.frame 1325>4699 | paul.gait.curlF 1325>4699 | michael.youLookAt 48.60859999999621>null | michael.rag.turnAheadF 1292>4470 | michael.rag.armLate null>undefined | michael.gait.frame 1292>4470 | michael.gait.curlF 1292>4470 | sophie.rag.turnAheadF 1254>4431 | sophie.gait.frame 1254>4431 | sophie.gait.curlF 1254>4431 | jimmy.wasFar false>true | jimmy.youLookAt 46.64>169.71 | jimmy.waveCool 82.75>181.82 | jimmy.rag.turnAheadF 1219>4514 | jimmy.gait.frame 1219>4514 | jimmy.gait.curlF 1219>4514 | teddy.yaw -2.03>-14.59 | teddy.wagPh 231.67>774.4 | teddy.idle stand>sniff | teddy.idleT 0.41>5.08 | teddy.path x14>x13 | teddy.petCool -49.09>-170.29 | teddy.petT -49.09>-170.29 | teddy.play.off 58.09>179.29 | teddy.play.pawT -49.09>-170.29 | teddy.play.feedT -49.09>-170.29 | teddy.play.noT -49.09>-170.29 | teddy.play.sayT -49.09>-170.29 | teddy.play.tapT 58.09>179.29 | teddy.play.clapT -49.09>-170.29 | teddy.play.eyeing -49.09>-170.29 | habits.now 47.25>164.25 | x-statues.rest 0>135.27 | park.rows x27>x28 | park.many x17>x19 | park.lots x13>x15 | park.blades x3612>x4546 | park.next 49.11>170.44 | player.gripWorld undefined>null | player.bobPh undefined>0.7980725405529581 | player.extraCurl undefined>null | player.extraPose undefined>null | player.reachT undefined>null | player.swingT undefined>null | player.swingP undefined>1 | player.settleT undefined>null | player.jumpV undefined>0 | player.jumpY undefined>0 | lisa.voicePending undefined>false | lisa.bubbleWait undefined>false | lisa.gest undefined>{} | lisa.attackProps undefined>x0 | lisa.handProp undefined>null | lisa.guitar undefined>null | lisa.oasisKit undefined>null | lisa.bbq undefined>null | lisa.bbqFood undefined>null | lisa.strumming undefined>0 | lisa.jig undefined>0 | lisa.filming undefined>0 | lisa.landed undefined>front | lisa.getUpDur undefined>2.1 | lisa.upAt undefined>141.27136895535327 | lisa.wasFar undefined>true | lisa.waveAt undefined>3.0375727569741526 | lisa.waveCool undefined>196.93969069827452 | lisa.rag.flung undefined>false | lisa.rag.blendDur undefined>0.63 | lisa.rag.blendT undefined>0.6333333333333333 | joan.attackProps undefined>x0 | joan.handProp undefined>null | joan.guitar undefined>null | joan.oasisKit undefined>null | joan.bbq undefined>null | joan.bbqFood undefined>null | joan.strumming undefined>0 | joan.jig undefined>0 | joan.filming undefined>0 | joan.landed undefined>back | joan.getUpDur undefined>1.3 | joan.upAt undefined>100.26005327196737 | joan.wasFar undefined>false | joan.waveAt undefined>0 | joan.waveCool undefined>209.81311105596808 | joan.rag.flung undefined>false | joan.rag.blendDur undefined>0.39 | joan.rag.blendT undefined>0.39999999999999997 | tommy.attackProps undefined>x0 | tommy.handProp undefined>null | tommy.guitar undefined>null | tommy.oasisKit undefined>null | tommy.bbq undefined>null | tommy.bbqFood undefined>null | tommy.strumming undefined>0 | tommy.jig undefined>0 | tommy.filming undefined>0 | tommy.landed undefined>side | tommy.getUpDur undefined>2.1 | tommy.upAt undefined>115.84204165430373 | tommy.wasFar undefined>true | tommy.waveAt undefined>2.3997875499930794 | tommy.waveCool undefined>203.8530867832768 | tommy.rag.flung undefined>false | tommy.rag.blendDur undefined>0.63 | tommy.rag.blendT undefined>0.6333333333333333 | karen.voicePending undefined>false | karen.bubbleWait undefined>false | karen.wasFar undefined>true | karen.waveAt undefined>3.892828019201994 | karen.waveCool undefined>183.6276474018153 | karen.attackProps undefined>x0 | karen.handProp undefined>null | karen.guitar undefined>null | karen.oasisKit undefined>null | karen.bbq undefined>null | karen.bbqFood undefined>null | karen.strumming undefined>0 | karen.jig undefined>0 | karen.filming undefined>0 | karen.landed undefined>side | karen.getUpDur undefined>2.1 | karen.upAt undefined>161.93125315927747 | karen.gest undefined>{} | karen.rag.armLate undefined>null | karen.rag.flung undefined>false | karen.rag.blendDur undefined>0.63 | karen.rag.blendT undefined>0.6333333333333333 | paul.wasFar undefined>true | paul.waveAt undefined>3.3598132415816995 | paul.waveCool undefined>168.44638846938636 | paul.attackProps undefined>x0 | paul.handProp undefined>null | paul.guitar undefined>null | paul.oasisKit undefined>null | paul.bbq undefined>null | paul.bbqFood undefined>null | paul.strumming undefined>0 | paul.jig undefined>0 | paul.filming undefined>0 | paul.landed undefined>side | paul.getUpDur undefined>2.1 | paul.upAt undefined>80.79783155189617 | paul.rag.flung undefined>false | paul.rag.blendDur undefined>0.63 | paul.rag.blendT undefined>0.6333333333333333 | michael.wasFar undefined>true | michael.waveAt undefined>3.5105490874750847 | michael.attackProps undefined>x0 | michael.handProp undefined>null | michael.guitar undefined>null | michael.oasisKit undefined>null | michael.bbq undefined>null | michael.bbqFood undefined>null | michael.strumming undefined>0 | michael.jig undefined>0 | michael.filming undefined>0 | michael.landed undefined>side | michael.getUpDur undefined>2.1 | michael.upAt undefined>113.70393343062038 | michael.waveCool undefined>163.84139793177525 | michael.rag.flung undefined>false | michael.rag.blendDur undefined>0.63 | michael.rag.blendT undefined>0.6333333333333333 | sophie.waveCool undefined>196.44068306799213 | sophie.attackProps undefined>x0 | sophie.handProp undefined>null | sophie.guitar undefined>null | sophie.oasisKit undefined>null | sophie.bbq undefined>null | sophie.bbqFood undefined>null | sophie.strumming undefined>0 | sophie.jig undefined>0 | sophie.filming undefined>0 | sophie.landed undefined>back | sophie.getUpDur undefined>2.1 | sophie.upAt undefined>72.52800923140404 | sophie.gest undefined>{} | sophie.rag.flung undefined>false | sophie.rag.blendDur undefined>0.63 | sophie.rag.blendT undefined>0.6333333333333333 | jimmy.attackProps undefined>x0 | jimmy.handProp undefined>null | jimmy.guitar undefined>null | jimmy.oasisKit undefined>null | jimmy.bbq undefined>null | jimmy.bbqFood undefined>null | jimmy.strumming undefined>0 | jimmy.jig undefined>0 | jimmy.filming undefined>0 | jimmy.landed undefined>back | jimmy.getUpDur undefined>2.1 | jimmy.upAt undefined>53.87696263486237 | jimmy.rag.flung undefined>false | jimmy.rag.blendDur undefined>0.63 | jimmy.rag.blendT undefined>0.6333333333333333 | teddy.wspot undefined>{} | teddy.atSpot undefined>false | teddy.sniffT undefined>0 | teddy.lostT undefined>0 | teddy.wleft undefined>2 | teddy.fetchState undefined>bring | teddy.fetchLimit undefined>11.582643064710279 | teddy.bringLimit undefined>12.91678174671885 | teddy.mouthT undefined>128.69912395983172 | teddy.food undefined>null | teddy.sniffedNo undefined>null | teddy.eatT undefined>null | teddy.chompN undefined>7 | teddy.bspot undefined>{} | teddy.fedHere undefined>false
+pc-sandybay-fling 89s picture again light 115 black 0
