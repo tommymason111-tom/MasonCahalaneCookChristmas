@@ -7,6 +7,7 @@
 //   - in the test room: its board (testroom.js), and a button for it on Y's card
 // One set for as long as the page is open: whichever house you're in borrows it (join), so nothing's made again
 import * as THREE from 'three';
+import { Follow } from './follow.js';
 import * as V from './vrcards.js';
 import { box, merged, fairy } from './vrhall.js';
 import { FAMILY } from './family.js';
@@ -67,10 +68,11 @@ export function best(key, me, s, t, low) { let B = {}; try { B = JSON.parse(loca
   if (s != null && (!mine || (low ? s < mine.s : s > mine.s))) { if (mine) Object.assign(mine, { s, t }); else L.push({ me, s, t }); L.sort((a, b) => (low ? a.s - b.s : b.s - a.s)); try { localStorage.setItem(BOARD, JSON.stringify(B)); } catch (e) {} } return L.map((r, i) => ({ ...r, n: i + 1 })); }
 
 const btns = (list, x, y, w, h, gap) => list.map(([name, icon, color, fn], i) => ({ x, y: y + i * (h + gap), w, h, it: { name, icon, color }, fn }));
+const _hm = new THREE.Matrix4();
 export class HouseUi {
   // A: { comfort, music(on?), resume(), next(), change(), back(), again(), height() }
   constructor(renderer, A) {
-    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.test = null; this.y = true; this.notes = []; this.last = performance.now(); this.task = ''; this.H = null;
+    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.test = null; this.y = true; this.notes = []; this.hang = new Follow(); this.last = performance.now(); this.task = ''; this.H = null;
     this.here = art().then(() => this.make()).catch(e => console.warn('headset cards', e));
   }
   // Y's card. extra: one more button on it, under Resume
@@ -160,8 +162,15 @@ export class HouseUi {
   doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · ').replace(/^FLING THE FAMILY · /, '').replace(/ \((\d+) of (\d+)\)$/, ' · $1 of $2'); if (s === this.task) return; this.task = s; const k = s.replace(/[\d.]+/g, ''); if (k === this.taskK) return; this.taskK = k; if (s && !/ in [\d.]+ m$/.test(s) && !(this.H && this.open)) { this.notes = []; this.note.t = Math.min(this.note.t, 0.01); this.say(s.replace(/ · \d+ of \d+$/, ''), 3); } }
   tick(dt) {
     const N = this.note; if (N.t > 0) { N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
-    if (N.t <= 0 && this.notes.length && !this.open) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; N.fresh = true; }
-    if (N.m.visible) { const e = this.eye(_v), d = this.gap(e, _u.x, _u.z, 1.6, 0.33); _w.set(e.x + _u.x * d, e.y - 0.34 * d, e.z + _u.z * d); if (N.fresh || N.m.position.distanceTo(_w) > 1.5) { N.fresh = false; N.m.position.copy(_w); } else N.m.position.lerp(_w, Math.min(1, dt * 3)); N.m.scale.setScalar(d / 1.6); N.m.up.set(0, 1, 0); N.m.lookAt(e.x, e.y, e.z); }
+    if (N.t <= 0 && this.notes.length && !this.open) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; this.hang.fresh(); }
+  }
+  // the last thing before the picture, when you and the car have moved: what floats goes with you (follow.js)
+  late() {
+    const w = this.W; if (!this.made || !w || !w.player) return; const t = performance.now(), dt = Math.min(0.1, (t - (this.lateT || t)) / 1000), p = w.player, N = this.note; this.lateT = t;
+    if (N.m.visible) { let d = 1.6; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6, 0.33); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); }
+    // (a card that's up while things are still going on, the car still rolling: it's carried along as well)
+    const P = this.open; if (!P || P === this.board || w.isPaused()) { this.heldP = null; return; } p.rig.updateMatrixWorld(true); if (this.heldP !== P) { this.heldP = P; P.root.updateMatrix(); this.heldM = (this.heldM || new THREE.Matrix4()).copy(p.rig.matrixWorld).invert().multiply(P.root.matrix); return; }
+    _hm.multiplyMatrices(p.rig.matrixWorld, this.heldM).decompose(P.root.position, P.root.quaternion, P.root.scale);
   }
   // (mine: { key, top(g, W), keys }: the dream's own few lines at the top of it, and its buttons)
   wristTick() {
