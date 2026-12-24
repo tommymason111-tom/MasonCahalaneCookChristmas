@@ -17,6 +17,7 @@ import { SQUAD, SquadMember } from '../squad.js';
 import { Gait } from '../gait.js';
 import { mergeMaterialGroups, atlasSigns, settleMaterials, sortByShader } from '../perf.js';
 import { bothEyesAtOnce } from '../stereo.js';
+import { Far } from '../farcopy.js';
 import { Walls } from '../occlude.js';
 import * as quality from '../quality.js';
 import { buildSandyBay } from '../levels/sandybay.js';
@@ -264,6 +265,14 @@ for (const _ of foodBits()) await step();
 const cast = []; player.cast = cast;
 const gameStub = { running: true };
 const spots0 = (room.tommySpots || []).slice(), inside = room.indoors && room.nav ? room.nav.sampleSpots(240).filter(s => room.indoors(s.x, s.y)) : [];
+// (every clear place to stand in the house, about a metre apart: the few above run out before all eight are in, and two of them stood in one spot)
+const roomy = (() => { const n = room.nav, out = []; if (!n || !n.free || !room.indoors) return out; const X = n.nx, F = n.free, wide = [], snug = [];
+  const clear = (k, r) => { const i = k % X, j = Math.floor(k / X); if (i < r || j < r || i >= X - r || j >= n.nz - r) return false; for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (!F[k + b * X + a]) return false; return true; };
+  for (let k = 0; k < F.length; k++) { if (!F[k]) continue; const c = n.center(k); if (room.indoors(c.x, c.y) && clear(k, 1)) (clear(k, 2) ? wide : snug).push(k); }
+  // (a snugger place only counts if you can walk to it from an open one)
+  const got = new Uint8Array(F.length), Q = wide.slice(); for (const k of Q) got[k] = 1; for (let q = 0; q < Q.length && Q.length < 20000; q++) for (const m of [Q[q] - 1, Q[q] + 1, Q[q] - X, Q[q] + X]) if (F[m] && !got[m]) { got[m] = 1; Q.push(m); }
+  for (const L of [wide, snug.filter(k => got[k])]) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } for (const k of L) { const p = n.center(k); if (out.length < 40 && out.every(o => o.distanceTo(p) > 0.9)) out.push(p.clone()); } }
+  return out; })();
 const spots = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).sort(() => Math.random() - 0.5);      // (everyone starts in the house: it's cold out)
 lp(66); await breath();      // (the house is built)
 // GET IN SOONER: you're let into the house as soon as it's built and you're in it. The family come in once you're there, one
@@ -360,7 +369,7 @@ game.carrier = carrier;
 player.releaseExtra = (h) => h.extra && h.extra.teddy ? teddy.play.letGo(h) : loose && loose.releaseVR(h);
 game.modeNow = () => mode;
 game.life = life;
-window.XM = { stereo, physics, get driving() { return driving; }, get dream() { return dream; }, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
+window.XM = { stereo, physics, get far() { return farCopies; }, get driving() { return driving; }, get dream() { return dream; }, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
 let details = null;      // (the little details: built once everyone's here, a few milliseconds a frame while you play: bringIn() below)
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
@@ -550,7 +559,7 @@ player.onSitButton = () => toggleSit();
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
 await step(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 // (a secret, at Sandy Bay: dream/dream.js)
-let dream = null; const wakeDream = () => { if (dream || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; player.claim = (h, k) => SEL.mode === 'roam' && d.press(h, k); }).catch(e => console.warn('dream', e)); };
+let farCopies = null; let dream = null; const wakeDream = () => { if (dream || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; player.claim = (h, k) => SEL.mode === 'roam' && d.press(h, k); }).catch(e => console.warn('dream', e)); };
 // a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
 const _dr = new THREE.Ray();
 const _dbox = new THREE.Box3(), _dpt = new THREE.Vector3();
@@ -689,7 +698,7 @@ function restartInPlace() { if (dream) dream.stop(); if (driving) driving.quit(t
   // the food: all put out fresh
   for (const it of items.items.slice()) if (!it.heldBy) items.remove(it); items.respawnQueue.length = 0; spreadFood();
   // everyone: on their feet, back about the house
-  seatClaims.clear(); const sp = (inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5);
+  seatClaims.clear(); const sp = []; for (const L of [(inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5), roomy]) for (const s of L) if (Math.hypot(room.start.x - s.x, room.start.z - s.y) > 1.2 && sp.every(o => Math.hypot(o.x - s.x, o.y - s.y) > 0.9)) sp.push(s);
   cast.forEach((c, i) => { const s = sp[i % Math.max(1, sp.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
     onFeet(c, s.x, s.y, Math.random() * 6);
   });
@@ -926,6 +935,7 @@ function frame(simDt) {
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
   hud.update(dt, mode);
   quality.frame && quality.frame(simDt, false, camera);
+  if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (simDt == null) look.render(scene, camera);
 }
 
@@ -943,7 +953,8 @@ function unseen(x, z) { if (waiting()) return true; const cam = viewCam(); if (!
 function freeSpot() { const list = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5);
   // (clear of everyone already in, and of the spots just given to the people still on their way in: two never arrive in one spot)
   const clear = (s) => !cast.some(c => Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.y) < 0.8) && !spotsGiven.some(g => Math.hypot(g.x - s.x, g.y - s.y) < 0.8) && Math.hypot(player.head.x - s.x, player.head.z - s.y) > 1.5;
-  const s = list.find(s => clear(s) && unseen(s.x, s.y)) || list.find(clear) || list.find(s => unseen(s.x, s.y)) || list[0] || { x: room.start.x, y: room.start.z - 2 };
+  const more = SEL.mode === 'fling' ? [] : roomy, most = (L) => { let b = null, bd = -1; for (const s of L) { const d = Math.min(...cast.map(c => Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.y)), ...spotsGiven.slice(-3).map(g => Math.hypot(g.x - s.x, g.y - s.y)), 9); if (d > bd) { bd = d; b = s; } } return b; };
+  const hid = (s) => clear(s) && unseen(s.x, s.y), s = list.find(hid) || more.find(hid) || list.find(clear) || more.find(clear) || most([...list, ...more]) || { x: room.start.x, y: room.start.z - 2 };      // (nowhere clear at all: the spot furthest from anybody)
   spotsGiven.push(s); if (spotsGiven.length > 12) spotsGiven.shift(); return s; }
 const spotsGiven = [];
 const stage = new THREE.Scene();
@@ -1074,6 +1085,7 @@ async function dispose() {
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
   tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
+  tidy('far', () => { if (farCopies) farCopies.dispose(); farCopies = null; });
   quality.detach(); nextHouse();
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; FLOOR.up = 0.02; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());

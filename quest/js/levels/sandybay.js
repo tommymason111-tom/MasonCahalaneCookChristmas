@@ -1406,6 +1406,7 @@ export async function buildSandyBay(scene, sel = {}) {
     room.skyRefs = { sky, sunSprite: sp, clouds }; }
   // raised floors: the home, the L of decking, the decking stairs, the deck's back stairs, the back door's steps
   const inHome = (x, z) => x > HX0 && x < HX1 && z > HZ0 && z < HZ1;
+  scene.userData.home = [HX0 - 0.3, HX1 + 0.3, HZ0 - 0.3, HZ1 + 0.3];      // (her walls: from far off, what's behind them is worked out on a chart of just the house: occlude.js)
   const stepH = (d) => FL * (3 - Math.min(2, Math.floor(d / 0.3))) / 4;
   room.floorAt = (x, z) => {
     if (inHome(x, z)) return FL;

@@ -132,6 +132,11 @@ function updateLods(camPos) {
     if (i !== q.cur) { q.cur = i; rag.mesh.geometry = q.levels[i].geo; }
   }
 }
+// somebody's lighter shape for a long way off, and how far off that is (farcopy.js). A change of tier makes their levels again: it's put back the next time it's asked
+export function farShape(rag, base, geo, far) {
+  const q = rag.qlod; if (!q || q.base !== base || !q.levels || !q.levels.length) return; const L = q.levels, end = L[L.length - 1]; if (end.kind === 'far') { L[L.length - 2].far = far; return; }
+  if (end.geo.index.count <= geo.index.count) return; geo.userData.keep = true; end.far = far; L.push({ kind: 'far', far: Infinity, geo });
+}
 // leaving a house (main.js): nobody in it is anybody's any more
 export function detach() { for (const rag of RAGS) { const q = rag.qlod; if (q) for (const g of [q.base, q.sub, q.shadow, ...q.dec.values()]) if (g) g.userData.keep = false; } RAGS.clear(); relevel = []; SHADOW_SIG = SH.sig = NaN; SH.still.length = SH.moving.length = 0; if (SH.kept) { SH.kept.dispose(); SH.kept = null; } if (BLOB) { BLOB.removeFromParent(); BLOB = null; } R = null; W.last = 0; W.list.length = 0; W.sum = 0; }
 // a tier change mid-game: each person's levels remade, one person at a time (a lighter model takes a few ms to make)
@@ -430,9 +435,10 @@ const _sm = [], STILL = 45;      // (a thing's part of the house again once it's
 const SH = { still: [], moving: [], kept: null, sig: NaN, was: new WeakMap(), n: 0 }, NONE = [];
 const kindRank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0);
 // where a caster is, as a number: any move, turn, new shape, or a copy moved within it, changes it
+// (its lighter copy for a long way off (farcopy.js) counts as the same shape: finer than the shadow's own dots, so the house's part isn't drawn again for it)
 function whereIs(o) {
   const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position;
-  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + g.id * 0.37 + (p ? p.version || 0 : 0) * 5.9;
+  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + (g.userData.as || g.id) * 0.37 + (p ? p.version || 0 : 0) * 5.9;
   if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
   if (o.morphTargetInfluences) for (const v of o.morphTargetInfluences) h += v * 5.3;
   if (o.isInstancedMesh) h += o.instanceMatrix.version * 7.7 + o.count * 0.53;
