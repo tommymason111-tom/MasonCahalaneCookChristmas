@@ -4,3 +4,25 @@ ui2-insets 37s SAYS sharper: strips could not be checked
 ui2-insets 86s dream:guns:stars:toast:hint on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-drive ui-gun ui-guns ui-guns2
 ui2-insets 87s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
 ui2-insets 87s     OVER: hud-toast x hint 162x31 [16,293,374,377] [114,293,276,324] ; btn-eat* x btn-sit* 76x70 [182,734,258,810] [176,708,272,804]
+ui2-insets 101s   375x667 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 101s     OVER: hud-toast x hint 162x31 [16,253,359,335] [107,253,268,284] ; btn-eat* x btn-sit* 76x58 [167,569,243,645] [161,531,257,627]
+ui2-insets 103s   667x375 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 103s     OVER: hud-obj x stick* 130x3 [12,185,391,220] [24,217,154,347] ; hud-toast x stick* 81x67 [74,228,594,295] [24,217,154,347] ; hud-toast x btn-eat* 76x18 [74,228,594,295] [459,277,535,353] ; hud-toast x btn-sit* 96x56 [74,228,594,295] [441,239,537,335] ; hud-toast x hint 162x31 [74,228,594,295] [253,228,414,259] ; hud-toast x btn-fire* 47x56 [74,228,594,295] [547,239,643,335] ; btn-eat* x btn-sit* 76x58 [459,277,535,353] [441,239,537,335]
+ui2-insets 105s   844x390 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 105s     OVER: hud-obj x glovebox* 24x22 [233,51,611,86] [587,64,687,108] ; hud-toast x hint 162x31 [162,94,682,161] [341,94,503,125] ; hud-toast x btn-away* 100x36 [162,94,682,161] [479,125,579,169] ; hud-toast x glovebox* 95x14 [162,94,682,161] [587,64,687,108] ; btn-eat* x btn-sit* 76x58 [601,292,677,368] [583,254,679,350]
+ui2-insets 107s dream:guns:foot:stars:toast:dials on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-gun ui-guns ui-guns2 ui-noeat
+ui2-insets 108s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 108s     OVER: btn-jump* x btn-away* 58x14 [200,650,264,714] [158,620,258,664]
+ui2-insets 109s   375x667 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 111s   667x375 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 111s     OVER: hud-toast x btn-sit* 51x34 [74,94,594,161] [543,127,643,171] ; btn-jump* x btn-away* 64x32 [461,193,525,257] [435,181,535,225]
+ui2-insets 113s   844x390 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 113s     OVER: btn-jump* x btn-away* 64x15 [603,208,667,272] [577,179,677,223]
+ui2-insets 114s PROBLEMS 9 warning sharper: strips could not be checked
+   dream:guns:stars:toast:hint 390x844 2 over
+   dream:guns:stars:toast:hint 375x667 2 over
+   dream:guns:stars:toast:hint 667x375 7 over
+   dream:guns:stars:toast:hint 844x390 5 over
+   dream:guns:foot:stars:toast:dials 390x844 1 over
+   dream:guns:foot:stars:toast:dials 667x375 2 over
+   dream:guns:foot:stars:toast:dials 844x390 1 over
