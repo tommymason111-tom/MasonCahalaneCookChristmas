@@ -9,12 +9,12 @@
 //   C.floor(x, z, y)               the highest thing under a place
 // IN THE HEADSET whatever your empty hand points at is lit the way everything else is (reach.js's ring and line), and the trigger or the grip uses it. Food, loose things, doors and
 // Teddy come first. ON A SCREEN it's a tap (or the button, while you're looking at it).
-//   each class: constructor(C), async load(), update(dt), and if it wants them press(h, k), tap(ray), word, sit(), reset(), dispose()
+//   each class: constructor(C), async load(), update(dt), and if it wants them press(h, k), tap(ray), word, sit(), dim(k) (the lights: 1 on, less off), reset(), dispose()
 import * as THREE from 'three';
 import { sfx } from '../audio.js';
 import { Lift } from './club_lift.js';
 
-const WHAT = ['darts', 'telly', 'chairs'];
+const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights', 'juke'];
 const V = () => new THREE.Vector3(), _o = V(), _d = V(), _p = V(), _q = V(), _w = V(), _c = V(), _quat = new THREE.Quaternion(), AIM = { s: null, t: 0, at: V() };
 const free = (h) => h.tracked && !h.isHand && h.ctrl && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
 export { free };
@@ -63,8 +63,8 @@ export class ClubThings {
   // (ray: a real one. Somebody nearer than it, and it's them you tapped)
   tap(ray) { if (this.calm) return false; for (const it of this.parts) if (it.tap && it.tap(ray)) return true; const A = this.ray(ray.origin, ray.direction).pick(0.012); if (!A) return false; const s = A.s, at = A.at.clone(); if (this.someone(this.local(ray.origin, V()), at, 0.02)) return false; return this.use(s, at, null, 'tap'); }
   seatBy() { const h = this.g.player.head; for (const s of this.club.seats()) if (Math.hypot(s.x - h.x, s.z - h.z) < 1.25) return true; return false; }
-  get word() { if (this.calm || this.xr) return null; for (const it of this.parts) { const w = it.word; if (w) return w; } const s = this.look; return s && (!s.on || s.on()) && !this.seatBy() ? (typeof s.word === 'function' ? s.word() : s.word) : null; }
-  sit() { if (!this.word) return false; for (const it of this.parts) if (it.word) return it.sit(); return this.use(this.look, this.lookAt, null, 'button'); }
+  get word() { if (this.calm || this.xr) return null; for (const it of this.parts) { const w = it.word; if (typeof w === 'string' && w) return w; } const s = this.look; return s && (!s.on || s.on()) && !this.seatBy() ? (typeof s.word === 'function' ? s.word() : s.word) : null; }
+  sit() { if (!this.word) return false; for (const it of this.parts) if (typeof it.word === 'string' && it.word) return it.sit(); return this.use(this.look, this.lookAt, null, 'button'); }
   reset() { for (const it of this.parts) if (it.reset) try { it.reset(); } catch (e) { console.warn('clubhouse', e); } this.over = [null, null]; this.look = null; }
   dispose() { this.dead = true; for (const it of this.parts) try { it.dispose && it.dispose(); } catch (e) { console.warn('clubhouse', e); } this.parts.length = 0; this.spots.length = 0; this.lift.dispose(); }
 }
