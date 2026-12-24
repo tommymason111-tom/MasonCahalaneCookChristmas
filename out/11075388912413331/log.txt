@@ -1,0 +1,14 @@
+ph_sb 13s in
+ph_sb 13s homes [[["nantub","4.50","1.210","-3.40","1.253"],["selectbox","6.32","1.100","-1.14","1.145"],["celebtub","6.59","1.100","-1.00","1.148"]],[["selectbox","-0.47,1.71,-4.07",true],["qstreet","9.98,1.12,4.12",true],["qstreet","4.46,1.32,-3.4",true],["qstreet","4.55,1.32,-3.4",true],["nantub","4.5,1.25,-3.4",true],["selectbox","6.32,1.14,-1.14",true],["celebtub","6.59,1.15,-1",true]]]
+ph_sb 14s at ["celebtub","1.41"] {"btn":"OPEN","off":false,"hidden":false,"held":null,"arm":null,"open":[],"lids":0,"bits":0,"toast":[]}
+ph_sb 23s pic celebtub_shut
+ph_sb 23s  E {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:41"],"lids":1,"bits":0,"toast":[]}
+ph_sb 25s pic celebtub_pop
+ph_sb 26s  E {"btn":"EAT","off":false,"hidden":false,"held":"celebration","arm":null,"open":["celebtub:40"],"lids":1,"bits":0,"toast":[]}
+ph_sb 28s pic celebtub_one
+ph_sb 30s  E (eat) {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:40"],"lids":1,"bits":1,"toast":[]}
+ph_sb 30s at ["nantub","1.27"] {"btn":"OPEN","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:40"],"lids":1,"bits":1,"toast":[]}
+ph_sb 36s pic nantub_shut
+ph_sb 36s  E {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:40","nantub:89"],"lids":2,"bits":1,"toast":[]}
+ph_sb 38s pic nantub_pop
+ph_sb 39s  E {"btn":"EAT","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["celebtub:40","nantub:88"],"lids":2,"bits":1,"toast":["paul: Were they on offer? I'm coming to look."]}
