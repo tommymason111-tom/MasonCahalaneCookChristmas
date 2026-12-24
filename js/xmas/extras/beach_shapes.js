@@ -33,7 +33,7 @@ async function skyPicture() {
   for (let k = 0; k < 15; k++) { const x = (k + r() * 0.8) / 15 * W, base = H - 20 - r() * r() * 105, big = 0.5 + r() * 0.95, n = 12 + (r() * 9 | 0), L = []; for (let i = 0; i < n; i++) { const u = (i + 0.5) / n * 2 - 1, up = Math.pow(1 - u * u, 0.8); L.push([x + u * 66 * big + r() * 6, base - up * 26 * big * (0.45 + r() * 0.75), (9 + up * 15) * big * (0.75 + r() * 0.5)]); }
     for (const [X, Y, s] of L) puff(X, Y + s * 0.42, s, '178,199,222', 0.30); for (const [X, Y, s] of L) puff(X, Y, s, '236,242,250', 0.42); for (const [X, Y, s] of L) puff(X + s * 0.20, Y - s * 0.30, s * 0.74, '255,253,246', 0.6); if (k % 4 === 3) await step(); }
   for (let k = 0; k < 9; k++) { const x = r() * W, y = 20 + r() * 80, l = 50 + r() * 90; for (let i = 0; i < 12; i++) puff(x + (r() - 0.5) * l * 2, y + (r() - 0.5) * 7, 7 + r() * 13, '255,255,255', 0.07); }
-  return tex(c, true);
+  const p = tex(c, true); p.generateMipmaps = false; p.minFilter = THREE.LinearFilter; return p;      // (no smaller copies of it: they'd leave a line down the sky where its two ends meet)
 }
 // what's written on things: 1024 x 512. [x, y, w, h] in the picture
 export const ART = { bar: [0, 0, 640, 150], home: [0, 160, 440, 200], tag: [450, 160, 190, 250], stickers: [650, 0, 374, 374], ices: [0, 370, 440, 142], peep: [650, 384, 374, 128] };
@@ -147,7 +147,8 @@ void main() {
   // foam: along its edge, and little waves rolling in
   float fo = texture2D(pic, q * 0.55 + vec2(0.0, t * 0.03)).r, edge = 1.0 - smoothstep(0.0, 0.026 + 0.03 * n, d); float w = fract(vO * 0.135 + t * 0.075 + n * 0.32), roll = smoothstep(0.90, 0.985, w) * (1.0 - smoothstep(0.985, 1.0, w)) * (1.0 - smoothstep(4.5, 11.0, vO)) * smoothstep(0.02, 0.08, d); float foam = clamp(edge * (0.35 + fo * 0.9) + roll * (0.25 + fo * 1.1), 0.0, 1.0) ; c = mix(c, vec3(1.0), foam * 0.92); a = max(a, foam * 0.9);
   c = mix(c, vec3(0.66, 0.87, 0.94), smoothstep(48.0, 96.0, far) * 0.75); a = mix(a, 1.0, smoothstep(30.0, 50.0, far)); gl_FragColor = vec4(c, a);
-  gl_FragColor.rgb = pow(gl_FragColor.rgb, vec3(2.2)); #include <colorspace_fragment>
+  gl_FragColor.rgb = pow(gl_FragColor.rgb, vec3(2.2));
+  #include <colorspace_fragment>
 }`;
 function sea() {
   const xs = [], zs = []; for (let x = -92; x < -26; x += 6) xs.push(x); for (let x = -26; x <= 26; x += 1) xs.push(x); for (let x = 32; x <= 92; x += 6) xs.push(x); for (const z of [-94, -86, -78, -70, -62, -54, -46, -40, -34, -29, -25, -22]) zs.push(z); for (let z = -20; z <= -3; z += 0.5) zs.push(z);
@@ -161,7 +162,8 @@ const SKYV = `varying vec3 vN; void main() { vN = position; vec4 p = projectionM
 const SKYF = `precision highp float; uniform sampler2D pic; uniform vec3 sun; uniform float t; varying vec3 vN;
 void main() { vec3 d = normalize(vN); float h = d.y; vec3 c = mix(vec3(0.70, 0.89, 0.95), vec3(0.36, 0.71, 0.92), smoothstep(0.0, 0.22, h)); c = mix(c, vec3(0.13, 0.46, 0.82), smoothstep(0.15, 0.85, h));
   float s = max(dot(d, sun), 0.0); c += vec3(1.0, 0.86, 0.55) * (pow(s, 24.0) * 0.16 + pow(s, 220.0) * 0.35); float e = asin(clamp(h, -1.0, 1.0)) / 0.72; if (e > 0.0 && e < 1.0) { vec4 k = texture2D(pic, vec2(atan(d.x, d.z) / 6.2831853 + t * 0.00035, e)); c = mix(c, k.rgb, k.a * smoothstep(0.0, 0.03, e) * (1.0 - smoothstep(0.86, 1.0, e))); }
-  c = mix(c, vec3(1.0, 0.99, 0.93), smoothstep(0.9991, 0.9995, s)); c = mix(c, vec3(0.50, 0.80, 0.90), smoothstep(0.0, -0.03, h)); gl_FragColor = vec4(pow(min(c, 1.0), vec3(2.2)), 1.0); #include <colorspace_fragment>
+  c = mix(c, vec3(1.0, 0.99, 0.93), smoothstep(0.9991, 0.9995, s)); c = mix(c, vec3(0.50, 0.80, 0.90), smoothstep(0.0, -0.03, h)); gl_FragColor = vec4(pow(min(c, 1.0), vec3(2.2)), 1.0);
+  #include <colorspace_fragment>
 }`;
 
 // ---------------------------------------------------------------- the sandcastle, a bit more of it each time
