@@ -1,2 +1,17 @@
 CTT2 29s SAYS sharper: strips could not be checked
 CTT2 34s in {"club":"here","C":true,"parts":["darts","telly"],"ms":7042}
+CTT2 57s 
+sets [[[5.76,1.92,-9.74],[0,0,1],1.64,0.91],[[6.52,1.86,13.34],[0,0,-1],1.6,0.89],[[4.79,2.02,-4.07],[0.91,-0.1,0.4],0.79,0.35],[[3.79,2.15,-6.72],[0.81,-0.1,0.58],0.7,0.39]]
+word null
+on [true,false,false,false] ch 0 null
+ch 1
+ch 4 Michael and the Weather
+bar [4,false,1,2]
+painted in 2 s, three on 20
+looking away 0
+word null
+off [true,false,true,true]
+on again, same one 5
+reset [false,false,false,false]
+CTT2 57s errors 0
+CTT2 57s PROBLEMS 1 warning sharper: strips could not be checked
