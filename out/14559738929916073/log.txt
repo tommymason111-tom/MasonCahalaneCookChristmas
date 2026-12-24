@@ -1,3 +1,0 @@
-JH2 8s {"job":"ready flat playing ui-grabmode ui-noeat ui-nothrow","vis":"flex","size":[64,64],"hit":"btn-jump","over":[],"all":[["stick",24,581,130,130],["btn-sprint",36,495,100,44],["btn-zoom",306,545,100,44],["btn-sit",306,491,100,44],["btn-grab",214,633,84,84],["btn-jump",224,557,64,64]]}
-JH2 9s {"up":0.74,"eyes":0.74,"secs":0.77,"down":true}
-JH2 9s no errors
