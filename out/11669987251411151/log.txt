@@ -1,6 +1,0 @@
-CTK1 25s SAYS sharper: strips could not be checked
-CTK1 32s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights"],"ms":7734}
-CTK1 63s 
-
-CTK1 63s errors 0
-CTK1 63s PROBLEMS 1 warning sharper: strips could not be checked
