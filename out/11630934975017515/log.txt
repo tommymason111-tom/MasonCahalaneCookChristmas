@@ -14,3 +14,5 @@ sb-shower | the bath's shower | sb-bath | flow:98 temp:98 | -1.1,2.65,0.62
 sb-basin | the bathroom basin | sb-basin | mix:32 | -4.08,1.75,2.1
 p5 40s console sharper: strips could not be checked
 p5 41s cold {"k":1,"heat":0.01,"drop":0.175,"land":0.118,"lv":0.0047,"film":1,"live":true,"u":"1/-1.00"} sa_the-en-suite-basin_1cold.jpg
+p5 46s long {"k":1,"heat":0,"drop":0.175,"land":0.108,"lv":0.0241,"film":1,"live":true,"u":"1/-1.00"} sa_the-en-suite-basin_2long.jpg
+p5 46s PROBLEMS 1 warning sharper: strips could not be checked
