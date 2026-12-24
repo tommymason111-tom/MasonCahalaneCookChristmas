@@ -1,0 +1,3 @@
+pgA 17s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
+pgA 17s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgA 17s SAYS sharper: strips could not be checked
