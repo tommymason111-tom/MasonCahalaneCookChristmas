@@ -1,0 +1,19 @@
+CTG2 11s SAYS sharper: strips could not be checked
+CTG2 17s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":6248}
+CTG2 71s 
+word null
+over ["bingo","bingo"] null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 16 calls 49 s; a line at 14 dabs 8 paints 27
+20 One score / 60 Five dozen / 22 Two little ducks / 17 Dancing queen / 83 Time for tea / 32 Buckle my shoe / 24 Two dozen / 1 Kelly's eye / 3 Cup of tea / 85 Staying alive / 30 Flirty thirty / 82 Straight on through
+again play 0
+a thousand games: won 631 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+SAID Bingo! Press to play
+CTG2 71s errors 0
+CTG2 71s PROBLEMS 1 warning sharper: strips could not be checked
