@@ -1,7 +1,0 @@
-chof7 57s 53 START nansgame
-57 CUT nansgame at meet -1 by jimmy: down false mode anim talkIn true life none active false seated false state idle habit fv_game
-57 GAVE UP nansgame jimmy 7.16 off idle shifts 3, tommy 0.17 off idle shifts 3
-{"looks":13,"chose":1,"started":1}
-sat 67% of the time
-joan sat life none inactive 12; lisa too far off 12; tommy FREE 12; karen too far off 12; sophie too far off 10; michael sat(soon) anim idle lean life sit 8; jimmy too far off 8; charli FREE 6; charli too far off 6; michael sat(soon) anim idle siplean life sit 4; jimmy FREE 4; sophie FREE 2
-chof7 57s no errors
