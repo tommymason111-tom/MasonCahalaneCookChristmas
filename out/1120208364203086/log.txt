@@ -1,0 +1,34 @@
+perfQT 36s 
+stage 9 xr true
+runs 14 | pictures with a knock: n 33 middle 8.2 95% 26.0 most 26.9 | the rest: n 1087 middle 7.2 95% 14.6 most 71.0
+{"drawn":{"n":24,"most":2.0999999998603016,"first":2.1}}
+slow ones [[8,27,"drawn",26.9,9.8]]
+drawn | 20 | 8 | O.ahead 1, O.update 1, update 1, D.update 5, thump 1, meet 4
+drawn | 7 | 4 | D.update 1, meet 1
+drawn | 12 | 6 | D.update 2, meet 1
+drawn | 6 | 3 | 
+drawn | 6 | 3 | 
+drawn | 8 | 3 | D.update 1
+drawn | 8 | 5 | D.update 2
+drawn | 7 | 4 | D.update 2, meet 1
+drawn | 7 | 4 | 
+drawn | 8 | 3 | 
+drawn | 11 | 5 | D.update 1
+drawn | 27 | 10 | D.update 2, meet 2
+drawn | 14 | 6 | D.update 2, meet 2
+drawn | 13 | 5 | 
+drawn | 10 | 5 | D.update 1
+drawn | 7 | 4 | 
+drawn | 8 | 4 | update 2, slide 2, D.update 2, meet 2
+drawn | 9 | 4 | 
+drawn | 8 | 4 | update 1, D.update 2
+drawn | 5 | 3 | D.update 1
+drawn | 14 | 7 | D.update 1
+drawn | 11 | 5 | D.update 1
+drawn | 14 | 4 | 
+drawn | 6 | 2 | 
+new shaders: Mesh/MeshLambertMaterial ; sat nav/MeshBasicMaterial+Mesh/MeshBasicMaterial ; Mesh/MeshStandardMaterial ; Mesh/MeshPhongMaterial
+1 13 - ms 71 draw 64 textures 5 shapes 14 shaders 118,119 : sat nav/MeshBasicMaterial ; Mesh/MeshStandardMaterial
+shaders made 4 textures 56 over 24
+draws 162, without what is down 162, kinds down 0
+perfQT 36s no errors
