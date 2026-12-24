@@ -1,0 +1,8 @@
+pr_q 52s 97 getting ready drawn things position,normal,uv 3
+pr_q 52s 98 getting ready drawn things position,normal,uv 3
+pr_q 52s 99 getting ready drawn things position,normal,uv 3
+pr_q 52s 100 getting ready drawn things position,normal,uv 3
+pr_q 52s 101 getting ready drawn things position,normal,uv 120426
+pr_q 52s 102 getting ready drawn things position,normal,uv 120426
+pr_q 52s {"L":6,"built":true,"n":123}
+pr_q 52s PROBLEMS 1 warning sharper: strips could not be checked
