@@ -13,6 +13,9 @@ const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _q = new THRE
 const SHOUT = ['GROUP SELFIE! Everybody in!', 'GROUP SELFIE! Squeeze up, squeeze up!', 'Everybody, over here! GROUP SELFIE!'], READY = ['Silly faces! After three!', 'Everybody say SPROUTS!', 'Closer! Closer! Pull a face!'], LOVE = ["That's the best one EVER. Straight in the group chat!", "Oh my God, look at us! I'm printing that.", "I love it. I love all of you. Again!", "That's my new background. Sorry, girls!"];
 const COMING = { joan: ['Wait for me, my loves!', 'Ooh, is my hair alright?'], paul: ['Budge up! No charge!'], karen: ['Shoes off the rug! Oh, never mind, coming!'], lisa: ['Hang on, hang on! Bring Teddy!'], michael: ["I'm coming, I'm coming!"], jimmy: ["I'll go at the back, shall I?"], charli: ['Get my good side!'], tommy: ['Leave a gap for me!'] };
 
+// the picture on the pop-up: her phone, with a squash of grins on it
+const ICON = (g, S) => { g.save(); g.beginPath(); g.arc(S / 2, S / 2, S * 0.5, 0, 7); g.clip(); const k = g.createLinearGradient(0, 0, 0, S); k.addColorStop(0, '#ff9ac0'); k.addColorStop(1, '#d6467f'); g.fillStyle = k; g.fillRect(0, 0, S, S); g.translate(S / 2, S / 2); g.rotate(-0.1); const w = S * 0.74, h = S * 0.46, r = S * 0.06, box = (x, y, W, H, R) => { g.beginPath(); g.moveTo(x + R, y); g.arcTo(x + W, y, x + W, y + H, R); g.arcTo(x + W, y + H, x, y + H, R); g.arcTo(x, y + H, x, y, R); g.arcTo(x, y, x + W, y, R); g.closePath(); }; g.fillStyle = '#fff'; g.fillRect(-S * 0.03, h / 2, S * 0.06, S * 0.4); g.fillStyle = '#23242c'; box(-w / 2, -h / 2 - S * 0.04, w, h, r); g.fill(); g.fillStyle = '#8fd6f2'; box(-w / 2 + S * 0.035, -h / 2 - S * 0.005, w - S * 0.07, h - S * 0.07, r * 0.5); g.fill(); g.save(); g.clip();
+  for (const [x, y, q, c] of [[-0.2, 0.02, 0.115, '#ffd23e'], [0.2, 0.03, 0.115, '#ffc02e'], [0, 0.0, 0.14, '#ffe067']]) { g.fillStyle = c; g.beginPath(); g.arc(x * S, y * S, q * S, 0, 7); g.fill(); g.fillStyle = '#4a2c10'; for (const e of [-1, 1]) { g.beginPath(); g.arc((x + e * q * 0.36) * S, (y - q * 0.25) * S, q * 0.13 * S, 0, 7); g.fill(); } g.beginPath(); g.arc(x * S, (y + q * 0.1) * S, q * 0.52 * S, 0, Math.PI); g.closePath(); g.fill(); } g.restore(); g.restore(); };
 // (you look right through the middle of it, so its back and the cameras on it are only there from behind: whatever of them you'd see from the front is left out)
 function seeThrough(geo) { const p = geo.attributes.position, I = geo.index.array, L = [], A = V(), B = V(), C = V(); for (let i = 0; i < I.length; i += 3) { A.fromBufferAttribute(p, I[i]); B.fromBufferAttribute(p, I[i + 1]); C.fromBufferAttribute(p, I[i + 2]); let mine = true; for (const q of [A, B, C]) if (Math.abs(q.x) > W / 2 + 0.0008 || Math.abs(q.y - UP) > H / 2 + 0.0008 || q.z > -0.003) mine = false; if (mine) { B.sub(A); C.sub(A); B.cross(C).normalize(); if (B.z > -0.5) continue; } L.push(I[i], I[i + 1], I[i + 2]); } geo.setIndex(L); }
 
@@ -33,7 +36,7 @@ export default class Selfie {
     this.draw('love'); const e = new THREE.Euler(0, s[3], 0), at = [s[0], s[1] + 0.0925, s[2]];
     this.held = new Held(this.E, { name: "Sophie's phone", mesh: m, mass: 0.25, at, quat: new THREE.Quaternion().setFromEuler(e), lean: 8, curl: { thumb: 0.62, index: 0.86, middle: 0.86, ring: 0.88, pinky: 0.9 }, word: () => (this.state === 'off' ? 'SELFIE' : ''), go: () => this.start(), took: (h) => this.took(h), left: () => this.left() });
     if (!document.getElementById('xs-css')) { const st = document.createElement('style'); st.id = 'xs-css'; st.textContent = '#btn-eat[data-l="SELFIE"] { --bc: rgba(214,70,120,0.92); --glow: #ff8ab8; } #btn-eat[data-l="SELFIE"]::before { content: "🤳"; }'; document.head.appendChild(st); }
-    await this.E.ready(m); this.film = null;
+    await this.E.ready(m); shot.visible = false; this.film = null;
   }
   // the little screen
   draw(what) { if (this.shown === what) return; this.shown = what; const c = this.cv, g = c.getContext('2d'), w = c.width, h = c.height; g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -42,7 +45,7 @@ export default class Selfie {
     else if (what !== 'none') { const [n, green] = what.split(':'); g.strokeStyle = green ? '#3dff7a' : '#ffffff'; g.lineWidth = 9; g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 7; for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const X = x ? w - 16 : 16, Y = y ? h - 16 : 16, a = x ? -1 : 1, b = y ? -1 : 1; g.beginPath(); g.moveTo(X + a * 42, Y); g.lineTo(X, Y); g.lineTo(X, Y + b * 34); g.stroke(); } if (n) { g.fillStyle = '#fff'; g.font = `700 ${n.length > 1 ? 30 : 118}px Fredoka, sans-serif`; g.fillText(n, w / 2, h / 2 + 4); } }
     this.tex.needsUpdate = true; }
 
-  took() { this.draw('dark'); this.draw(':'); this.up = 0; if (!this.told) { this.told = true; this.E.tell('🤳', "SOPHIE'S PHONE", 'Hold it up for a group selfie!', 3.5); } }
+  took() { this.draw('dark'); this.draw(':'); this.up = 0; if (!this.told) { this.told = true; this.E.tell(ICON, "SOPHIE'S PHONE", 'Hold it up for a group selfie!', 3.5); } }
   left() { this.raise = 0; if (this.state !== 'off') this.E.stop(this); this.clearShot(); this.draw('love'); }
   clearShot() { this.shot.material.map = this.blank; this.shot.visible = false; if (this.film) { this.film.dispose(); this.film = null; } }
 
@@ -52,7 +55,7 @@ export default class Selfie {
     if (this.state !== 'off' || !this.held || !this.held.ready || this.E.calm) return false; const g = this.g, L = g.cast.filter(c => this.free(c)); if (!L.length || !g.life) return false; this.clearShot(); this.film0(); this.state = 'come'; this.t = 0; this.who = []; this.n = 0; this.taken++;
     const boss = L.find(c => c.id === 'sophie') || L.find(c => c.id === 'charli') || L[0]; this.boss = boss; boss.say(pick(SHOUT), 5); sfx('notify', this.mesh.position, 0.8);
     this.line(L); let chat = 0; for (const r of this.who) { const c = r.c; g.life.release(c); if (c.habit) g.life.habits.stop(c); c.active = false; c.life = { k: 'none', until: 1e12 }; c.nextMove = 1e9; c.path = null; if (c !== boss && COMING[c.id] && chat < 2 && Math.random() < 0.5) { chat++; r.say = 0.9 + chat * 1.1; } r.st = 'up'; r.wait = 0.15 + Math.random() * 0.45 + (c === boss ? 0 : 0.2); }
-    this.E.run(this, 40, { icon: '🤳', title: 'GROUP SELFIE!', line: 'Hold it up while they squeeze in', secs: 3 }); this.draw(':'); return true;
+    this.E.run(this, 40, { icon: ICON, title: 'GROUP SELFIE!', line: 'Hold it up while they squeeze in', secs: 3 }); this.draw(':'); return true;
   }
   // two rows of them (three if it's tight), short ones at the front, where there's floor for it: straight in front of you if it'll go
   line(L) {
