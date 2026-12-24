@@ -1,3 +1,0 @@
-xv 27s in
-xv 50s party {"tip":[-0.028,-0.037,-0.071],"hint":0,"poked":[32,0.74,1],"on":true,"held":[null,false,null,false],"far":0.16,"sel":true,"held2":[false,false,false,false,true],"trigger":true,"left":0,"told":["Party time! | Everybody dance! Press the button again to stop.","Party over! | Press it again for another go."]}
-xv 50s PROBLEMS 1 warning sharper: strips could not be checked
