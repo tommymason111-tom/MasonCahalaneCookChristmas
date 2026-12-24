@@ -1,0 +1,7 @@
+xc 13s pad {"at":[-0.62,0.925,-4.94],"size":[0.129,0.114,0.16],"zones":["lounge"],"aimed":true,"eye":[0.73,1.57,-4.58]}
+xc 18s FAILED page.evaluate: TypeError: lh.use is not a function
+    at updateTouchUI (http://localhost:42775/js/xmas/main.js?v=bc6d0a7c82:660:98)
+    at frame (http://localhost:42775/js/xmas/main.js?v=bc6d0a7c82:958:65)
+    at Object.sim (http://localhost:42775/js/xmas/main.js?v=bc6d0a7c82:379:359)
+    at window
+xc 18s PROBLEMS 1 warning sharper: strips could not be checked
