@@ -1,0 +1,15 @@
+voI 12s SAYS sharper: strips could not be checked
+voI 100s visit 1 to sandybay: 920 things, 1894881 triangles, 145 pictures worn, shapes on the chip 460, pictures 272
+voI 172s visit 1 to tewkes: 1039 things, 1488472 triangles, 161 pictures worn, shapes on the chip 450, pictures 256 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+voI 267s visit 2 to sandybay: 937 things, 1911986 triangles, 151 pictures worn, shapes on the chip 474, pictures 278
+voI 267s    against the first visit, bits of 256 gone dark / changed: deck-0 2/8, road-0 0/5, garden-4.2 0/2, deck-2.1 0/0, deck-4.2 0/0, garden-0 0/0
+voI 339s visit 2 to tewkes: 1037 things, 1486073 triangles, 158 pictures worn, shapes on the chip 457, pictures 252 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+voI 339s    against the first visit, bits of 256 gone dark / changed: gardenroom-4.2 0/9, gardenroom-2.1 0/8, gardenStart-2.1 0/5, gardenroom-0 0/3, garden-0 0/1, gardenStart-0 0/1
+voI 427s visit 3 to sandybay: 940 things, 1909454 triangles, 148 pictures worn, shapes on the chip 463, pictures 273
+voI 427s    against the first visit, bits of 256 gone dark / changed: deck-0 2/10, road-0 0/8, garden-4.2 0/2, street-2.1 0/1, deck-2.1 0/0, deck-4.2 0/0
+voI 489s visit 3 to tewkes: 1033 things, 1483889 triangles, 157 pictures worn, shapes on the chip 455, pictures 252 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+voI 489s    against the first visit, bits of 256 gone dark / changed: gardenroom-4.2 0/14, gardenroom-2.1 0/6, gardenroom-0 0/3, gardenStart-4.2 0/2, utility-0 0/0, utility-2.1 0/0
+voI 489s PROBLEMS 13 warning sharper: strips could not be checked
+   visit 1 tewkes: no shape 
+   visit 2 tewkes: no shape 
+   visit 3 tewkes: no shape 
