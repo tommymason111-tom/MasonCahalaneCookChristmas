@@ -1,0 +1,30 @@
+PN_t2 21s visit 1: ready at 7289 ms, pressed 1036 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 12 s after 450 MB, longest step 143 ms, over 60: 8, longest task 284
+PN_t2 21s    +1599 ms: 114 ms step, sent nothing big
+PN_t2 21s    +1734 ms: 124 ms step, sent nothing big
+PN_t2 21s    +3674 ms: 61 ms step, sent nothing big
+PN_t2 21s    +3751 ms: 107 ms step, sent nothing big
+PN_t2 21s    +5891 ms: 91 ms step, sent nothing big
+PN_t2 21s    +6003 ms: 127 ms step, sent nothing big
+PN_t2 21s    +8291 ms: 143 ms step, sent nothing big
+PN_t2 21s    +10700 ms: 113 ms step, sent nothing big
+PN_t2 21s    marks {"photos":4056,"ready":7289,"family":7384,"in-lisa":7385,"in-joan":10053,"in-charli":12072,"in-karen":14324,"in-paul":16612,"in-michael":19016}
+PN_t2 41s visit 2: ready at 6285 ms, pressed 1105 ms on, everybody in at 11884 (from the press), sent before ready 554 MB, between ready and the press 108 MB, in the 12 s after 614 MB, longest step 144 ms, over 60: 7, longest task 320
+PN_t2 41s    +10 ms: 98 ms step, sent nothing big
+PN_t2 41s    +2724 ms: 65 ms step, sent nothing big
+PN_t2 41s    +3284 ms: 144 ms step, sent nothing big
+PN_t2 41s    +5825 ms: 72 ms step, sent nothing big
+PN_t2 41s    +5918 ms: 105 ms step, sent nothing big
+PN_t2 41s    +8145 ms: 69 ms step, sent nothing big
+PN_t2 41s    +8229 ms: 105 ms step, sent nothing big
+PN_t2 62s visit 3: ready at 8113 ms, pressed 1152 ms on, everybody in at 5896 (from the press), sent before ready 554 MB, between ready and the press 68 MB, in the 12 s after 638 MB, longest step 117 ms, over 60: 9, longest task 183
+PN_t2 62s    +13 ms: 70 ms step, sent nothing big
+PN_t2 62s    +6758 ms: 63 ms step, sent nothing big
+PN_t2 62s    +7471 ms: 70 ms step, sent nothing big
+PN_t2 62s    +7959 ms: 75 ms step, sent nothing big
+PN_t2 62s    +8300 ms: 101 ms step, sent nothing big
+PN_t2 62s    +9340 ms: 64 ms step, sent nothing big
+PN_t2 62s    +9964 ms: 117 ms step, sent nothing big
+PN_t2 62s    +10360 ms: 64 ms step, sent 16MB 2048x2048 ImageBitmap 36ms, 1MB 2048x128 HTMLCanvasElement 2ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 | inStrips sharper.js 77]
+PN_t2 62s    +10798 ms: 75 ms step, sent nothing big
+PN_t2 62s    marks {"photos":4948,"ready":8113,"family":8217,"in-lisa":8219,"in-joan":9811,"in-charli":10495,"in-karen":11459,"in-paul":12100,"in-michael":12996,"in-sophie":13645,"in-jimmy":14311,"photos-late":14928,"details":15150,"all-in":15160}
+PN_t2 62s no errors
