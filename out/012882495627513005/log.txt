@@ -1,0 +1,32 @@
+SM_s1 19s visit 1: ready at 7051 ms, pressed 1117 ms on, everybody in at NaN (from the press), sent before ready 594 MB, between ready and the press 57 MB, in the 10 s after 482 MB, longest step 139 ms, over 60: 10, longest task 302
+SM_s1 19s    +46 ms: 61 ms step, sent nothing big
+SM_s1 19s    +1565 ms: 87 ms step, sent nothing big
+SM_s1 19s    +1666 ms: 139 ms step, sent nothing big
+SM_s1 19s    +2829 ms: 71 ms step, sent nothing big
+SM_s1 19s    +3347 ms: 115 ms step, sent nothing big
+SM_s1 19s    +4787 ms: 61 ms step, sent nothing big
+SM_s1 19s    +4864 ms: 137 ms step, sent nothing big
+SM_s1 19s    +6464 ms: 79 ms step, sent nothing big
+SM_s1 19s    +7862 ms: 83 ms step, sent nothing big
+SM_s1 19s    +9282 ms: 72 ms step, sent nothing big
+SM_s1 19s    came in, after the press: lisa 1.7, joan 3.3, charli 5.0, karen 6.5, paul 7.9, michael 9.3
+SM_s1 19s    marks {"photos":4304,"ready":7051,"family":7097,"in-lisa":7098,"in-joan":9158,"in-charli":11078,"in-karen":12597,"in-paul":14171,"in-michael":15586,"in-sophie":16976}
+SM_s1 37s visit 2: ready at 6498 ms, pressed 1148 ms on, everybody in at 7175 (from the press), sent before ready 618 MB, between ready and the press 353 MB, in the 10 s after 426 MB, longest step 159 ms, over 60: 5, longest task 460
+SM_s1 37s    +34 ms: 70 ms step, sent nothing big
+SM_s1 37s    +1796 ms: 71 ms step, sent nothing big
+SM_s1 37s    +1884 ms: 159 ms step, sent 2MB 1024x512 HTMLCanvasElement 4ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45643/js/xmas main.js 199]
+SM_s1 37s    +3331 ms: 67 ms step, sent nothing big
+SM_s1 37s    +3426 ms: 104 ms step, sent nothing big
+SM_s1 37s    came in, after the press: lisa -0.6, joan -0.4, charli -0.2, karen 0.0, paul 0.7, michael 0.9, sophie 2.1, jimmy 3.4
+SM_s1 55s visit 3: ready at 6793 ms, pressed 1044 ms on, everybody in at 1527 (from the press), sent before ready 618 MB, between ready and the press 241 MB, in the 10 s after 694 MB, longest step 89 ms, over 60: 4, longest task 321
+SM_s1 55s    +38 ms: 65 ms step, sent nothing big
+SM_s1 55s    +4447 ms: 89 ms step, sent nothing big
+SM_s1 55s    +6393 ms: 66 ms step, sent nothing big
+SM_s1 55s    +8661 ms: 72 ms step, sent nothing big
+SM_s1 55s    came in, after the press: lisa -0.3, joan -0.1, charli 0.3, karen 0.5, paul 0.8, michael 1.0, sophie 1.2, jimmy 1.4
+SM_s1 55s    marks {"photos":4888,"ready":6793,"family":6941,"in-lisa":6943,"in-joan":7095,"in-charli":7341,"in-karen":7451,"in-paul":7598,"in-michael":7713,"in-sophie":7871,"in-jimmy":8044,"photos-late":9229,"details":9354,"all-in":9364}
+SM_s1 55s PROBLEMS 43 warning [.WebGL-0x10dc02138600] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x10dc003bfc00] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x10dc003bfc00] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
+   warning [.WebGL-0x10dc003c0200] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x10dc003c0200] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
