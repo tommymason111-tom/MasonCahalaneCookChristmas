@@ -132,7 +132,9 @@ export class Tubs {
   // ---------------------------------------------------------------- a phone or a computer
   get hand() { return this.p.flatMode ? this.p.flatHolder : null; }
   // the tub you're looking at, close by, with nothing in your hand
-  aimed(lidOnly = false) { const c = this.p.camera; c.getWorldPosition(_u); c.getWorldDirection(_w); let best = null, bs = 0.93; for (const it of this.g.items.items) { if (!TUB[it.type] || it.heldBy || it.dead || (lidOnly && !(this.on(it) && this.on(it).D.lid === lidOnly.variant))) continue; _v.subVectors(it.pos, _u); const d = _v.length(); if (d > 1.7) continue; const s = _v.dot(_w) / d; if (s > bs) { bs = s; best = it; } } return best && this.p.canGrabNow(this.p.head, best.pos) ? best : null; }
+  aimed(lidOnly = false) { const c = this.p.camera; c.getWorldPosition(_u); c.getWorldDirection(_w); let best = null, bs = 0.93; for (const it of this.g.items.items) { if (!TUB[it.type] || it.heldBy || it.dead || (lidOnly && !(this.on(it) && this.on(it).D.lid === lidOnly.variant))) continue; _v.subVectors(it.pos, _u); const d = _v.length(); if (d > 1.7) continue; const s = _v.dot(_w) / d; if (s > bs) { bs = s; best = it; } } return best && this.clear(best) ? best : null; }
+  // (nothing in the way of it: its middle, or the lid)
+  clear(it) { return this.p.canGrabNow(this.p.head, it.pos) || this.p.canGrabNow(this.p.head, _v.copy(it.pos).add({ x: 0, y: 0.09, z: 0 })); }
   busy() { const g = this.g; return !!((g.loose && g.loose.held) || (g.carrier && g.carrier.who) || (g.teddy && g.teddy.play.holding) || this.p.drive); }
   // what the button says (main.js asks ten times a second): '' if it's nothing to do with a tub
   word(held) {
@@ -152,7 +154,7 @@ export class Tubs {
   one(T, mine, again = false) { const f = this.hand, s = this.take(T); if (!s) return; if (mine && !again) { f.held = null; this.arm.held = T.it; T.it.heldBy = this.arm; T.back = 0; } s.heldBy = f; f.held = s; s.resting = false; this.p.reachFrom && this.p.reachFrom(s.pos); this.g.sfx('pickup', null, 0.4); this.rustle(0.6); if (s.empties) this.emptied(s); else this.tell('take', T.it); }
   // a click on the one in your hand, or on an open one stood by you
   tap(ray) { const f = this.hand; if (!f || this.g.modeId === 'fling' || this.busy()) return false; const hit = (it, r) => { const al = _v.subVectors(it.pos, ray.origin).dot(ray.direction); return al > 0 && ray.distanceSqToPoint(it.pos) < r * r ? al : 0; };
-    if (isTub(f.held)) return hit(f.held, 0.13) ? this.act() : false; if (f.held) return this.radar.tap(ray, f.held); for (const T of this.open) if (!T.it.heldBy && hit(T.it, 0.1) && T.it.pos.distanceTo(this.p.head) < 2.2 && this.p.canGrabNow(this.p.head, T.it.pos) && T.n > 0) { this.one(T, false); return true; } return false; }
+    if (isTub(f.held)) return hit(f.held, 0.13) ? this.act() : false; if (f.held) return this.radar.tap(ray, f.held); for (const T of this.open) if (!T.it.heldBy && hit(T.it, 0.1) && T.it.pos.distanceTo(this.p.head) < 2.2 && this.clear(T.it) && T.n > 0) { this.one(T, false); return true; } return false; }
   // under your arm: low on the left of the picture, tipped so you can see in
   carry(dt) {
     const it = this.arm.held; if (!it) return; if (it.dead || it.heldBy !== this.arm) { this.arm.held = this.arm.at = null; return; } const p = this.p, f = this.hand, c = p.camera;
@@ -181,7 +183,7 @@ export class Tubs {
     const g = this.g, p = this.p, I = g.items; this.carry(dt); this.radar.update(dt); this.price.update(dt);
     // first time you've one in your hands
     if (TOLD < 1) { const xr = !p.flatMode, has = xr ? p.hands.some(h => h.tracked && isTub(h.held)) : isTub(p.flatHolder && p.flatHolder.held); if (has && g.modeId !== 'fling') { TOLD = 1; g.hud.toast(xr ? 'Take hold of the lid with your other hand, and pull' : KEYS ? 'E (or click the tub) to open it' : 'OPEN takes the lid off', 4.5); } }
-    if (!p.flatMode) p.hands.forEach((h, i) => { const n = !!(h.tracked && !h.held && !h.extra && !h.heldPart && this.at(h)); if (n && !this.near[i]) h.pulse(0.18, 14); this.near[i] = n; });      // (a tick when your hand's at a lid, or in a tub)
+    if (!p.flatMode && (this.wait = (this.wait || 0) - dt) < 0) { this.wait = 0.05; for (let i = 0; i < p.hands.length; i++) { const h = p.hands[i]; const n = !!(h.tracked && !h.held && !h.extra && !h.heldPart && this.at(h)); if (n && !this.near[i]) h.pulse(0.18, 14); this.near[i] = n; } }      // (a tick when your hand's at a lid, or in a tub)
     for (let i = this.open.length - 1; i >= 0; i--) { const T = this.open[i], it = T.it; T.t += dt;
       if (T.stuck) { if (!T.lid || T.lid.heldBy !== T.stuck.h) { const n = T.n; T.stuck = null; this.shutUp(T); T.n = n; } continue; }      // (let go before it was off: it's still on)
       // tipped up, or flung: out they come
