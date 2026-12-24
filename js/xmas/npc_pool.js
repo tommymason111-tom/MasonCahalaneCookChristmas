@@ -18,7 +18,10 @@ const edge = (x, z, nx, nz, a, b) => { let e = 9; if (nx) e = Math.min(e, (a + M
 const ROUND = 0.4, CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => [x * (OA + ROUND), z * (OB + ROUND)]);
 function across(a, b) { const m = 0.26, X = OA + m, Z = OB + m; for (let i = 1; i < 12; i++) { const t = i / 12; if (Math.abs(a[0] + (b[0] - a[0]) * t) < X && Math.abs(a[1] + (b[1] - a[1]) * t) < Z) return true; } return false; }
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-export function round(a, b) { if (!across(a, b)) return [b]; let best = null, l = 1e9; for (let i = 0; i < 4; i++) { const p = CORNERS[i]; if (across(a, p)) continue; if (!across(p, b)) { const d = far(a, p) + far(p, b); if (d < l) { l = d; best = [p, b]; } continue; } for (const j of [(i + 1) % 4, (i + 3) % 4]) { const q = CORNERS[j]; if (across(q, b)) continue; const d = far(a, p) + far(p, q) + far(q, b); if (d < l) { l = d; best = [p, q, b]; } } } return best || [b]; }
+// (stood right up at it: a step back from it first, or the last step in)
+const off = (p) => Math.max(Math.abs(p[0]) - OA, Math.abs(p[1]) - OB), clear = (p) => (off(p) > 0.27 ? null : Math.abs(p[0]) - OA > Math.abs(p[1]) - OB ? [Math.sign(p[0]) * (OA + ROUND), p[1]] : [p[0], Math.sign(p[1]) * (OB + ROUND)]);
+export function round(a, b) { const a1 = clear(a), b1 = clear(b), L = way(a1 || a, b1 || b); if (a1) L.unshift(a1); if (b1) L.push(b); return L; }
+function way(a, b) { if (!across(a, b)) return [b]; let best = null, l = 1e9; for (let i = 0; i < 4; i++) { const p = CORNERS[i]; if (across(a, p)) continue; if (!across(p, b)) { const d = far(a, p) + far(p, b); if (d < l) { l = d; best = [p, b]; } continue; } for (const j of [(i + 1) % 4, (i + 3) % 4]) { const q = CORNERS[j]; if (across(q, b)) continue; const d = far(a, p) + far(p, q) + far(q, b); if (d < l) { l = d; best = [p, q, b]; } } } return best || [b]; }
 
 export class PoolGame {
   constructor(N) { this.N = N; this.next = 0; this.wait = 3; this.who = null; this.left = 0; }
@@ -44,9 +47,9 @@ export class PoolGame {
   pick(pool, c) {
     const W = pool.up.length - 1; if (pool.up[W] !== 2) return null; const wx = pool.x[W], wz = pool.z[W], me = this.at(c.pos), club = this.N.g.room.park.club; let best = null, bs = 1e9; const left = this.count(pool);
     for (let i = 0; i < W + 12; i++) { let nx, nz, k = 0; if (i < W) { if (pool.up[i] !== 2 || (i === 7 && left > 1)) continue; nx = pool.x[i] - wx; nz = pool.z[i] - wz; } else { const a = (i - W) / 12 * Math.PI * 2; nx = Math.sin(a); nz = Math.cos(a); k = 3; }
-      const l = Math.hypot(nx, nz); if (l < 0.04) continue; nx /= l; nz /= l; const e = edge(wx, wz, nx, nz, OA, OB); if (e > 0.98) continue; const b = e + 0.34, st = [wx - nx * b + nz * 0.13, wz - nz * b - nx * 0.13], q = clubWorld(st[0] + POOL.x, st[1] + POOL.z), at = { x: q[0], z: q[1] }; club.push(at, 0.2); if (Math.hypot(at.x - q[0], at.z - q[1]) > 0.1) continue;
+      const l = Math.hypot(nx, nz); if (l < 0.04) continue; nx /= l; nz /= l; const e = edge(wx, wz, nx, nz, OA, OB); if (e > 0.98) continue; const b = e + 0.34, st = [wx - nx * b + nz * 0.13, wz - nz * b - nx * 0.13], q = clubWorld(st[0] + POOL.x, st[1] + POOL.z), at = { x: q[0], z: q[1] }; if (off(st) < 0.18) continue; club.push(at, 0.2); if (Math.hypot(at.x - q[0], at.z - q[1]) > 0.1) continue;
       const s = k + far(me, st) * 0.6 + Math.max(0, e - 0.5) * 3 + Math.random() * 1.2; if (s < bs) { bs = s; best = { nx, nz, l, st }; } }
-    if (!best) return null; const off = (Math.random() - 0.5) * (c.P.turn ? 0.09 : 0.035), C = Math.cos(off), S = Math.sin(off), nx = best.nx * C - best.nz * S, nz = best.nx * S + best.nz * C, e = edge(wx, wz, nx, nz, HA, HB), tilt = clamp(Math.atan2(POOL.rail + 0.02 - POOL.bed - POOL.white, Math.max(0.03, e)), 0.05, 0.6), yaw = Math.atan2(nx, nz) + CLUB.ry, w = clubWorld(wx + POOL.x, wz + POOL.z);
+    if (!best) return null; const miss = (Math.random() - 0.5) * (c.P.turn ? 0.09 : 0.035), C = Math.cos(miss), S = Math.sin(miss), nx = best.nx * C - best.nz * S, nz = best.nx * S + best.nz * C, e = edge(wx, wz, nx, nz, HA, HB), tilt = clamp(Math.atan2(POOL.rail + 0.02 - POOL.bed - POOL.white, Math.max(0.03, e)), 0.05, 0.6), yaw = Math.atan2(nx, nz) + CLUB.ry, w = clubWorld(wx + POOL.x, wz + POOL.z);
     return { stage: 'walk', t: 0, u: 0, tries: 0, n: [nx, nz], stand: best.st, yaw, v: left > 14 ? 3.6 : 1.3 + Math.min(1, best.l) * 1.1 + Math.random() * 0.5, w: new THREE.Vector3(w[0], POOL.bed + POOL.white, w[1]), dir: new THREE.Vector3(Math.sin(yaw) * Math.cos(tilt), -Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)) };
   }
 }
