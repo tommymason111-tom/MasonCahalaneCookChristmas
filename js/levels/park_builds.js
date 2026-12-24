@@ -15,6 +15,7 @@ import { LAYERS, material, water, glass, sunny } from './park_mat.js';
 import { canAstc } from '../famtex.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { step } from '../pace.js';
+import { unzip } from '../sharper.js';      // (off to the side: a couple of megabytes opened out was a twentieth of a second's stop)
 
 /*<builds>*/const FILE = "6616a623", LIST = [
   {"id":"clubhouse","x":-269.46,"z":72.61,"ry":-0.187,"r":20.1,"solids":[{"x":-254.702,"z":76.156,"w":1.88,"d":0.215,"ry":-0.187,"y1":0.9},{"x":-255.096,"z":78.239,"w":1.88,"d":0.215,"ry":-0.187,"y1":0.9},{"x":-286.056,"z":63.771,"w":1.2,"d":0.95,"ry":-1.7578,"y1":1.2},{"x":-285.759,"z":62.198,"w":1.2,"d":0.95,"ry":-1.7578,"y1":1.2},{"x":-261.012,"z":64.133,"w":13.45,"d":0.2,"ry":-0.187,"y1":3.0},{"x":-265.362,"z":87.125,"w":13.45,"d":0.2,"ry":-0.187,"y1":3.0},{"x":-255.425,"z":70.243,"w":0.2,"d":9.73,"ry":-0.187,"y1":3.0},{"x":-257.929,"z":83.478,"w":0.2,"d":9.73,"ry":-0.187,"y1":3.0},{"x":-255.878,"z":75.058,"w":0.7,"d":0.1,"ry":-0.187,"y1":3.0},{"x":-256.592,"z":78.831,"w":0.7,"d":0.1,"ry":-0.187,"y1":3.0},{"x":-255.719,"z":75.561,"w":0.2,"d":1.03,"ry":-0.187,"y1":3.0},{"x":-256.26,"z":78.42,"w":0.2,"d":1.03,"ry":-0.187,"y1":3.0},{"x":-269.942,"z":74.351,"w":0.3,"d":23.2,"ry":-0.187,"y1":3.0}],"doors":[{"x":14.07,"z":0.88,"s":1},{"x":14.07,"z":2.72,"s":-1}],"triangles":{"near":17428,"nearglass":57,"far":3292,"leaf":214,"leafglass":2}},
@@ -36,7 +37,7 @@ export const buildById = Object.fromEntries(BUILDS.map(b => [b.id, b]));
 
 const BASE = './assets/park/', sheet = { value: null }; let fetched = null, IN = null, SIGN = null, WATER = null, gen = 0;
 const get = async (f, v) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(BASE + f + '?v=' + v); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
-const open = async (blob) => { const buf = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
+const open = async (blob) => { const buf = await unzip(blob), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
 export function startBuilds() { if (fetched) return; const f = canAstc() ? 'builds.sheet.tex' : 'builds.webp'; fetched = [get('builds.tex', FILE), get(f, SHEETS[f] || 0)]; for (const p of fetched) p.catch(() => {}); }
 export function loadBuilds() {
   return IN || (IN = (async () => { try { const g = gen; startBuilds(); const [a, b] = fetched, pic = picture(b).catch(e => { console.warn('park signs', e); return null; }), F = await open(await a), now = F.list.layers.map(l => LAYERS[l] ? LAYERS[l].index : 0);

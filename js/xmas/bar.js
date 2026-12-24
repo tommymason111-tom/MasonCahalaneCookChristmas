@@ -8,7 +8,7 @@
 // NOTHING OF IT'S THERE TILL YOU ARE: it's all fetched and shaped, a bit a picture, as you come up to the clubhouse, and let go of when you've gone. While it's there the bar's own still ones
 // (the blender, the shaker, the scoop, the fridge's doors) are put out of sight: club.work(false).
 import * as THREE from 'three';
-import { step as breather } from '../pace.js';
+import { step as breather } from '../pace.js'; import { early } from '../early.js';
 import { CLUB, BAR, clubLocal } from '../levels/clubspec.js';
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _p = new THREE.Vector3(), IN = 17, OUT = 30;
 // how far you are from behind (or in front of) the bar, on the ground
@@ -23,7 +23,7 @@ export class Bar {
   // come up to it: everything, a bit at a time
   async build() {
     this.state = 'making'; const gen = ++this.gen, step = async () => { await breather(); if (gen !== this.gen || this.dead) throw null; }; let kit = null, ui = null;
-    try { const [S, N, K, T, X] = await Promise.all([import('./bar_set.js'), import('./bar_menu.js'), import('./bar_make.js'), import('./bar_pint.js'), import('./bar_more.js')]); await step(); this.Make = K.Make; kit = this.kit = new S.Kit(this.g); this.g.scene.add(kit.root); kit.root.visible = false; await kit.build(step); ui = this.ui = new N.Ui(this); await ui.build(step); await this.stock(step); const T0 = new T.Pumps(this); this.pumps = T0; await T0.build(step); const X0 = new X.More(T0); await X0.build(step); this.more = X0; kit.root.visible = true; if (this.club && this.club.work) this.club.work(false); this.state = 'here'; }
+    try { const [S, N, K, T, X] = await Promise.all([import('./bar_set.js'), import('./bar_menu.js'), import('./bar_make.js'), import('./bar_pint.js'), import('./bar_more.js')]); await step(); this.Make = K.Make; kit = this.kit = new S.Kit(this.g); this.g.scene.add(kit.root); kit.root.visible = false; await kit.build(step); ui = this.ui = new N.Ui(this); await ui.build(step); await this.stock(step); const T0 = new T.Pumps(this); this.pumps = T0; await T0.build(step); const X0 = new X.More(T0); await X0.build(step); this.more = X0; await early(kit.root, [], () => gen === this.gen && !this.dead); if (gen !== this.gen || this.dead) throw null; kit.root.visible = true; if (this.club && this.club.work) this.club.work(false); this.state = 'here'; }
     catch (e) { if (e) console.warn('the bar', e); if (kit && this.kit === kit || !e) this.drop(); if (e && !this.dead) this.state = 'broken'; }
   }
   drop() { this.gen++; if (this.M) { this.M.quit(null); this.M = null; } if (this.pumps) { this.pumps.dispose(); this.pumps = this.more = null; } for (const s of this.shop) { const it = s.it; if (it && !it.dead && !it.heldBy && it.remoteOwner === 'bar') this.g.items.remove(it); } this.shop = []; for (const D of this.done.splice(0)) this.gone(D); if (this.ui) this.ui.dispose(); if (this.kit) this.kit.dispose(); this.ui = this.kit = null; if (this.club && this.club.work) this.club.work(true); this.state = 'away'; }

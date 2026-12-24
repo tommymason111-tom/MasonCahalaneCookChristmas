@@ -23,7 +23,7 @@ import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, gl
 import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
-import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
+import { step, onLeave } from '../pace.js'; import { unzip } from '../sharper.js'; import { PHONE } from '../quality.js';
 import { waterMaterial } from './outdoor.js';
 import { shade, SUN } from './outsun.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
@@ -163,7 +163,7 @@ export class Park {
     this.plates = new THREE.Mesh(new THREE.BufferGeometry(), mat); this.plates.name = 'park: numbers'; this.plates.userData.live = true; this.plates.userData.park = true; this.plates.raycast = () => {}; this.plates.frustumCulled = false; this.plates.visible = false; this.plates.matrixAutoUpdate = false; this.root.add(this.plates); this.plated = ''; }
 
   // ---- the far view: the ground past the squares and the streets beyond the park, one drawing; every home, tree and car there is
-  async distance() { const b = await farBlob(), buf = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); if (this.dead) return; await step(); const n = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), V = H.v; let at = 4 + n; const take = (T, len) => { const a = new T(buf, at, len); at += (a.byteLength + 3) & ~3; return a; }; await step();
+  async distance() { const b = await farBlob(), buf = await unzip(b); if (this.dead) return; await step(); const n = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), V = H.v; let at = 4 + n; const take = (T, len) => { const a = new T(buf, at, len); at += (a.byteLength + 3) & ~3; return a; }; await step();
     const P = take(Int16Array, V * 3), N = take(Int8Array, V * 3), L = take(Uint8Array, V * 2), I = take(Uint32Array, H.i), p = new Float32Array(V * 3), nm = new Int8Array(V * 4), uv = new Float32Array(V * 2), c = new Uint8Array(V * 4), lp = new Uint8Array(V * 4);
     for (let q = 0; q < V; q++) { if (!(q % 9000) && q) await step(); const a = q * 3, l = LAYER[L[q * 2]] || PLAIN, s = Math.max(0, Math.min(255, L[q * 2 + 1] * 2 - 1)), x = p[a] = P[a] * 0.05, y = p[a + 1] = P[a + 1] * 0.01, z = p[a + 2] = P[a + 2] * 0.05, up = N[a + 1] > 60; for (let k = 0; k < 3; k++) { nm[q * 4 + k] = N[a + k]; c[q * 4 + k] = l.col ? s * l.col[k] : s; } c[q * 4 + 3] = 255; lp[q * 4] = l.index; lp[q * 4 + 1] = l.part || 0; uv[q * 2] = (up ? x : x + z) / l.metres; uv[q * 2 + 1] = (up ? z : y) / l.metres; }
     if (this.dead) return; const g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(lp, 4); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nm, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); g.setAttribute('lay', new THREE.InterleavedBufferAttribute(ib, 1, 0)); g.setAttribute('part', new THREE.InterleavedBufferAttribute(ib, 1, 1)); 

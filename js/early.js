@@ -1,14 +1,18 @@
 // READY BEFORE IT'S SEEN. Something big that's made while you're playing used to be drawn the moment it was there: the picture that first had it in waited while its shaders were made, and
 // took all its pictures and shapes at once.
 //   earlyFor(game)               the house you're in (main.js): its renderer, camera and scene
-//   await early(o, pics, on)     o: what's been made, not showing yet. Its shaders are made off to the side; then its pictures (pics), and then its shapes, go to the graphics chip, one to a
-//                                picture. on(): is it still wanted?
+//   await early(o, pics, on)     o: what's been made, not showing yet. Its shaders are made off to the side; then its pictures (and pics: any its own shaders have), and then its shapes,
+//                                go to the graphics chip, one to a picture. on(): is it still wanted?
 import * as THREE from 'three';
 import { picture, onLeave } from './pace.js';
+const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
 let G = null; export const earlyFor = (game) => { G = game; }; onLeave(() => { G = null; });
 export async function early(o, pics = [], on = () => true) {
-  if (!G) return; const { renderer, camera, scene } = G; await renderer.compileAsync(o, camera, scene).catch(() => {}); for (const t of pics) { if (!on()) return; renderer.initTexture(t); await picture(); }
-  // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture)
-  const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
-  for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const q = new THREE.Mesh(g, m), n = g.drawRange.count; q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; g.drawRange.count = 0; scene.add(q); try { await picture(); } finally { q.removeFromParent(); g.drawRange.count = n; } }
+  if (!G) return; const { renderer, camera, scene } = G; await renderer.compileAsync(o, camera, scene).catch(() => {});
+  { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
+  for (const t of pics) { if (!on()) return; renderer.initTexture(t); await picture(); }
+  // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
+  const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isBatchedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
+  for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
+    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } }      // (emptied first: or its numbers would go from the chip with it)
 }
