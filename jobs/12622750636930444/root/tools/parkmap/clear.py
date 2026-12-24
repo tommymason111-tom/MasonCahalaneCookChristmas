@@ -20,6 +20,8 @@ LINE = [
 ]
 # a road that isn't one: it stops here
 STOP = [((-267.9, 133.6), (-245.4, 45.2), [(-261.0, 126.3), (-259.4, 123.0)], (-256.2, 101.0))]      # the clubhouse's terrace, tables, fences and all. (The way round it's the one above)
+# a road that carries on off the edge of the map: from its far end, the junction it comes from, and the last spot a car can be on it. The rest's a road of its own with a 1 after it: it's drawn, and you're never sent along it
+AWAY = [((-577.1, 268.6), (-477.8, 106.5), (-552.6, 223.0)), ((-540.8, 78.4), (-477.8, 106.5), (-524.3, 88.7)), ((-463.6, -259.1), (-477.8, 106.5), (-461.0, -239.8))]
 
 def clear(D):
     N, E, was = D['nodes'], D['edges'], [tuple(n) for n in D['nodes']]
@@ -30,6 +32,11 @@ def clear(D):
     flat = lambda P: [round(float(v), 1) for p in P for v in p]
     for a, b, P in LINE: e, on = road(a, b); e[4] = flat(P if on else P[::-1])
     for a, b, P, end in STOP: e, on = road(a, b); N.append(flat([end])); e[0], e[1], e[4] = node(a), len(N) - 1, flat(P)
+    for a, b, p in AWAY:
+        e, on = road(a, b); L = [N[e[0]]] + [e[4][i:i + 2] for i in range(0, len(e[4]), 2)] + [N[e[1]]]; L = L if on else L[::-1]
+        def off(k): (ax, az), (bx, bz) = L[k], L[k + 1]; t = min(1, max(0, ((p[0] - ax) * (bx - ax) + (p[1] - az) * (bz - az)) / math.dist(L[k], L[k + 1]) ** 2)); return math.dist(p, (ax + (bx - ax) * t, az + (bz - az) * t))
+        k = min(range(len(L) - 1), key=off); assert off(k) < 1, f'{p} is {off(k):.1f} m off its road'
+        N.append(flat([p])); n = len(N) - 1; E.append([node(a), n, e[2], e[3], flat(L[1:k + 1]), 1]); mid = L[k + 1:-1]; e[0], e[1], e[4] = (n, node(b), flat(mid)) if on else (node(b), n, flat(mid[::-1]))
     for a, b in MOVE: N[node(a)] = flat([b])
     return D
 
