@@ -1,0 +1,2 @@
+npcvr 0s FAILED Unexpected token '^'
+npcvr 0s no errors
