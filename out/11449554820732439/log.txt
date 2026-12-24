@@ -1,0 +1,4 @@
+ck-snow2 47s details [18,2]
+ck-snow2 77s ready true cops true in 29660 ms
+ck-snow2 78s {"found":1,"of":2,"out":[{"at":[15.07,3.32],"first":9.33,"least":0.44,"moved":6.09,"back":0,"kids":"Group"}]}
+ck-snow2 78s PROBLEMS 1 warning sharper: strips could not be checked
