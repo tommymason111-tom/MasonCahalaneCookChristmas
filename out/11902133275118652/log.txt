@@ -1,2 +1,0 @@
-t2_iphone 27s {"pics":4,"n":{"d2":{"new":[281,634039,2.3,1,1],"old":[283,614339,3.6]},"side":{"new":[195,522637,2.7,2,2],"old":[192,474179,1.5]}},"cars":6,"car":["pc-car-1",-12.32,3.4100000000000006],"ready":[125,631,[[1,false,false],[2,false,false],[4,false,false]]]}
-t2_iphone 27s no errors
