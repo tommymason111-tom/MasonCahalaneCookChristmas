@@ -1,0 +1,5 @@
+X1 17s kind 0 h0.520 (-1.28, -4.62) yaw -1.57 lip 0.24 | sophie bob -0.202 shift 0.030 | jimmy bob -0.246 shift -0.012
+X1 20s kind 7 h0.515 (-7.27, -12.94) yaw 1.57 | sophie bob -0.167 shift 0.110 | jimmy bob -0.231 shift -0.035
+X1 22s kind 3 h0.585 (2.81, -9.46) yaw -1.57 lip 0.26 | sophie bob -0.128 shift 0.169 | jimmy bob -0.181 shift 0.025
+X1 23s kind 9 h0.452 (-0.88, -16.69) yaw -1.57 edge 0.337 | sophie bob -0.249 shift 0.067 | jimmy bob -0.291 shift 0.082
+X1 23s PROBLEMS 1 warning sharper: strips could not be checked
