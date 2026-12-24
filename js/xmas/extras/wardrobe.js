@@ -11,7 +11,7 @@ import { FLAKE, squares, plain } from './snowfall.js';
 import { Wood, breath, ground, EDGE, LAMP, DOOR, LODGE } from './wood_look.js';
 import { Folks } from './wood_folk.js';
 
-const V = () => new THREE.Vector3(), _v = V(), _o = V(), _d = V(), ray2 = new THREE.Ray(), box = new THREE.Box3(), still = () => {}, NEAR = 2.3, BLOWN = 34;
+const V = () => new THREE.Vector3(), _v = V(), _w = V(), _o = V(), _d = V(), ray2 = new THREE.Ray(), box = new THREE.Box3(), still = () => {}, NEAR = 2.3, BLOWN = 34;
 // the draught: flakes blowing out between the coats, drifting down and gone (uN: the way out from them, uBox: how wide, how tall, the floor)
 const BLOW = `attribute vec4 iS; uniform vec3 uAt, uBox; uniform vec2 uN; uniform float uT, uK; varying vec2 vU; varying vec3 vK;
   void main() { float life = 2.0 + 1.8 * iS.y, t = fract( uT / life + iS.w ), s = t * life; vec3 p = uAt; p.xz += vec2( uN.y, - uN.x ) * ( ( iS.x - 0.5 ) * uBox.x * ( 0.75 + 0.8 * t ) + 0.05 * sin( s * 3.0 + iS.w * 40.0 ) ) + uN * ( 0.95 * ( 1.0 - exp( - s * 1.1 ) ) * ( 0.45 + 0.9 * iS.y ) - 0.05 );
@@ -31,7 +31,8 @@ export default class Wardrobe {
     this.P = { root: W.root, ground, bounds: EDGE, blocks: solid, flats: [[-30, 30, -34, 12, 1]], start: { x: 0, z: 2.45, yaw: 0 }, light: { sun: [1.05, 1.1, 1.4], dir: [-0.36, 0.7, -0.84], sky: [1.2, 1.32, 1.75], under: [0.85, 0.85, 1.05], haze: 0x2f4678 }, update: (dt) => this.there(dt), tap: (ray) => this.tap(ray), here: () => this.here(), left: () => this.left() };
     this.A = Away.of(E); await this.A.prepare(this.P); if (E.dead) return; { const B = this.P.room.outer; this.P.room.bounds = { ...B, x0: B.x0 - 60, x1: B.x1 + 60, z0: B.z0 - 60, z1: B.z1 + 60 }; }      // (the family can be stood further off than you can walk: alone())
     // a tap on the coats, when you're stood at them
-    const base = this.base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.can() && this.at && this.d < 1.5) { const c = this.at, h = this.hits(c, ray); if (h < Math.min(reach, 2.2)) { let shut = false; for (const q of R.doors || []) if (q !== c.door && q.rayHit && q.rayHit(ray) < h - 0.05) shut = true; if (!shut) { this.go(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
+    const base = this.base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.can() && this.at && this.d < 1.5) { const c = this.at, h = this.hits(c, ray); if (h < Math.min(reach, 2.2)) { let shut = false; for (const q of R.doors || []) if (q !== c.door && q.rayHit && q.group) { const t = q.rayHit(ray); if (t < h - 0.05 && box.setFromObject(q.group).expandByScalar(0.02).containsPoint(ray.at(t, _w))) shut = true; }      // (only if the hit's really on that door: some answer for one across the house)
+      if (!shut) { this.go(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
   }
   // where there are coats: those the house says hang in the open (room.coats), and what's behind any wardrobe door, once it's open
   find() {
