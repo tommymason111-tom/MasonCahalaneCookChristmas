@@ -1,1 +1,4 @@
 ck-Ph390 34s 390x844 own car {"to":"Nan's house","over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","btn-eat 280,708 96x96","satnav 10,12 176x48","hud-toast 16,206 358x63","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}
+ck-Ph390 41s 390x844 tag tapped {"to":"Clubhouse","says":"80 m\nClubhouse\n⇄","over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","btn-eat 280,708 96x96","satnav 10,12 145x48","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}
+ck-Ph390 43s 390x844 big one tapped {"to":"Nan's house"}
+ck-Ph390 43s 390x844 GET OUT tapped {"out":true,"tag":false,"over":{"bad":[],"at":["stick 12,686 130x130","btn-sit 266,596 100x44","btn-grab 190,738 84x84","btn-jump 200,662 64x64","btn-sprint 26,600 100x44","btn-zoom 266,650 100x44"]}}
