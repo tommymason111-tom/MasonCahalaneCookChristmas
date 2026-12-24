@@ -31,7 +31,7 @@ export class PoolGame {
   stop() { const c = this.who; this.who = null; if (c) { c.shot = null; c.crouchK = 0; } this.wait = 2.5; }
   yours(pool) { return pool.cue.mode === 'hand' || pool.d < 0.75; }
   update(dt, pool) {
-    const c = this.who; if (!pool || !pool.balls.visible || this.off) { if (c) this.stop(); return; }      // (off: you're having a proper game: poolgame.js)
+    const c = this.who; if (!pool || !pool.balls.visible) { if (c) this.stop(); return; }
     if (c) { const s = c.shot; if (c.gone || c.down || c.have || !s || c.faded < 1 || (s.stage !== 'back' && s.u < HIT && this.yours(pool)) || (s.t += dt) > 22) { this.stop(); return; }
       if (s.stage === 'walk') { if (c.state === 'walk') return; const p = this.at(c.pos); if (far(p, s.stand) > 0.22) { if (++s.tries > 2) { this.stop(); return; } this.go(c, s.stand); return; } s.stage = 'aim'; s.u = 0; }
       if (s.stage === 'aim') { c.faceYaw = s.yaw; c.nextMove = 9; if (Math.abs(Math.atan2(Math.sin(s.yaw - c.rag.yaw), Math.cos(s.yaw - c.rag.yaw))) > 0.2 && s.u < 0.05) return; const was = s.u; s.u += dt;
@@ -59,12 +59,11 @@ const drawn = (u) => (u < 1 ? 0.05 : u < HIT - 0.55 ? 0.05 + 0.05 * (1 - Math.co
 // the cue along the shot, its tip just behind the white
 export function cue(s, mesh) { mesh.quaternion.setFromUnitVectors(UP, s.dir); mesh.position.copy(s.w).addScaledVector(s.dir, -LONG - POOL.white - drawn(s.u)); }
 // bent over it: the left hand on the cloth with the cue over it, the right one on the butt
-function arm(r, side, T, k, px, py, dir) {
+function arm(r, side, T, k, px, py) {
   const u = r.parts['uArm' + side], l = r.parts['lArm' + side], ud = u.def, b = u.body, A = ud.a.distanceTo(ud.b), B = l.def.a.distanceTo(l.def.b) * 0.8; _q.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w); _s.copy(ud.center).sub(ud.a).applyQuaternion(_q); _s.set(b.position.x - _s.x, b.position.y - _s.y, b.position.z - _s.z);      // (the shoulder, where it was a moment ago)
-  if (dir) for (let i = 0; i < 12 && T.distanceTo(_s) > (A + B) * 0.97; i++) T.addScaledVector(dir, -0.04);      // (too far to stretch: further back along the cue)
   _d.subVectors(T, _s).applyQuaternion(_r.setFromAxisAngle(UP, -r.yaw)); const d = Math.min((A + B) * 0.995, Math.max(0.12, _d.length())); _d.normalize(); const c = clamp((A * A + d * d - B * B) / (2 * A * d), -1, 1); _p.set(px, py, 0).addScaledVector(_d, -(_d.x * px + _d.y * py)).normalize(); _e.copy(_d).multiplyScalar(A * c).addScaledVector(_p, A * Math.sqrt(1 - c * c));
   _t.copy(_d).multiplyScalar(d).sub(_e); for (const [n, v] of [['uArm' + side, _e], ['lArm' + side, _t]]) { _q.copy(r.pose[n]); r.aim(n, v.x, v.y, v.z); if (k < 1) r.pose[n].copy(_q.slerp(r.pose[n], k)); }
 }
 const _T = V();
 export function pose(c, s) { const r = c.rag, k = down(s); if (!(k > 0)) { c.crouchK = 0; return; } c.crouchK = 0.1 * k; r.pose.chest.premultiply(_q.setFromAxisAngle(X1, 0.98 * k)); const back = drawn(s.u);
-  arm(r, 'L', _T.copy(s.w).addScaledVector(s.dir, -0.27).setY(Math.max(POOL.bed + 0.045, s.w.y - s.dir.y * 0.27 - 0.012)), k, 0.5, -1, s.dir); arm(r, 'R', _T.copy(s.w).addScaledVector(s.dir, -1.08 - back), k, -0.35, 1); }
+  arm(r, 'L', _T.copy(s.w).addScaledVector(s.dir, -0.27).setY(POOL.bed + 0.045), k, 0.5, -1); arm(r, 'R', _T.copy(s.w).addScaledVector(s.dir, -1.08 - back), k, -0.35, 1); }
