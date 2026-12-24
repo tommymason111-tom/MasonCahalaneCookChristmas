@@ -3,3 +3,5 @@ VRD 33s up {"state":"here","ms":2834,"worst":0,"over40":0}
 VRD 36s espressomartini menu {"pose":true,"ng":true,"picked":"espressomartini","noGrabAfter":false}
 VRD 61s espressomartini end {"id":"espressomartini","held":true,"full":0.86,"on":["beans"],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
 VRD 63s mojito menu {"pose":true,"ng":true,"picked":"mojito","noGrabAfter":false}
+VRD 87s mojito end {"id":"mojito","held":true,"full":0.77,"on":["mint","limewedge","straw"],"lev":[0.77,0.77,0.77],"dead":true,"sips":6}
+VRD 89s latte menu {"pose":true,"ng":true,"picked":"latte","noGrabAfter":false}
