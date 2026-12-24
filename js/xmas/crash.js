@@ -23,7 +23,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.Mat
 const _a = V(), _b = V(), _m = new THREE.Matrix4(), SA = { ux: 0, uz: 0, w: 0 }, SB = { ux: 0, uz: 0, w: 0 };
 const CELL = 8, REACH = CELL * 0.7072 + 3.3, LIVE = 9, HOP = 0.3;
 // the neighbours' cars (their size: dream/stolen.py), and how heavy everybody's is
-const PARKED = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, kg: 1080 }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, kg: 1350 }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, kg: 1550 }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, kg: 940 } }, KG = { captur: 1280, ecosport: 1300, juke: 1250, bmw: 1870 };
+const PARKED = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, kg: 1080 }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, kg: 1350 }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, kg: 1550 }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, kg: 940 } }, KG = { captur: 1280, ecosport: 1300, juke: 1250 };
 const kindOf = (id) => PARKED[(id || '').replace('-far', '')] || PARKED['pc-car-1'];
 const kg = (b) => b.crew ? 1800 : KG[b.id] || (b.C && b.C.kg) || (b.M ? kindOf(b.id).kg : 1200);
 // (Tewkes Road's front gardens, up to and between the houses; and the bungalows further along, that are only drawn: tewkes_street.js. In metres, as they come out)
@@ -76,10 +76,10 @@ export class Crash {
     const near = f0 < 3.4 || !P || this.home(x, z), Q = near ? this.cell(x, z) : null;
     if (near) { for (const t of Q.L) if (!t.gone && t.y1 > up && !(t.door && t.door.open > 0.3) && lap(x, z, s, c, hw, hl, t, t.x, t.z, t.s, t.c, t.hw, t.hl)) { H.kind = t.kind; H.o = null; } for (const t of Q.O) if (!t.gone && t.y1 > up && round(x, z, s, c, hw, hl, t, t.x, t.z, t.r)) { H.kind = 'post'; H.o = null; }
       if (up < 1.4) for (const e of Q.C) if (!e.taken && !e.live && !e.gone) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } } }
-    // (and any that's been shoved out into the open, where the map says there's nothing near)
-    if (!near && up < 1.4 && this.shifts) for (const e of this.shifts) if (!e.live && !e.taken && Math.abs(e.x - x) < 5.5 && Math.abs(e.z - z) < 5.5) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } }
     if (up < 1.4) { for (const o of this.live) this.car(b, o, 'loose', x, z, s, c, hw, hl); const me = b.crew ? D.now : null; for (const o of D.cars) if (o !== me) this.car(b, o, 'car', x, z, s, c, hw, hl); if (b !== D.now) { const K = this.police(); if (K) for (const o of K) if (o.on && !(b.shove > 0)) this.car(b, o, 'police', x, z, s, c, hw, hl); } }
     if (b.adrift && !b.crew) for (const p of this.g.cast) { const r = p.rag && p.rag.root; if (!r || p.active === false) continue; const dx = r.x - x, dz = r.z - z; if (dx * dx + dz * dz < 9 && round(x, z, s, c, hw, hl, p, r.x, r.z, 0.34)) { H.kind = 'person'; H.o = null; } }
+    // (and any that's been shoved out into the open, where the map says there's nothing near)
+    if (!near && up < 1.4 && this.shifts) for (const e of this.shifts) if (!e.live && !e.taken && Math.abs(e.x - x) < 5.5 && Math.abs(e.z - z) < 5.5) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } }
     if (!P || f0 < 3.4 && up < 0.5) this.other(x, z, s, c, hw, hl, Q); return H.kind ? H : null; }
   car(b, o, kind, x, z, s, c, hw, hl) { const dx = o.x - x, dz = o.z - z; if (o === b || dx * dx + dz * dz > 38 || o.hid) return; if (lap(x, z, s, c, hw, hl, o, o.x, o.z, Math.sin(o.ry), Math.cos(o.ry), o.C.W / 2, o.C.L / 2)) { H.kind = kind; H.o = o; } }
   home(x, z) { for (const r of this.D.roads) if (x > r.x0 - 9 && x < r.x1 + 9 && z > r.z0 - 14 && z < r.z1 + 14) return true; return false; }
@@ -202,4 +202,5 @@ export class Crash {
   unshift(e) { const w = e.was0; if (w) { e.x = w.x; e.z = w.z; e.s = w.s; e.c = w.c; e.y = w.y; } e.shifted = false; }
   dispose() { if (this.dead) return; try { this.mend(); } catch (e) { console.warn('crash', e); } this.dead = true; this.over.dispose(); if (this.dents) this.dents.dispose(); if (this.bits) { this.bits.dispose(); this.spray.dispose(); } if (this.alarms) this.alarms.dispose(); this.cells.clear(); }
 }
+KG.bmw = 1870;      // (Paul's: a big one)
 const TRIM = [0x17181a, 0x232427, 0x101113, 0xd9e2e4, 0x2b2c30, 0xb9c4c8], GLASS = [0xe6f0f2, 0xcfdde0, 0xf4f8f8], REDS = [0xc02a22, 0x8e1a16, 0xe6f0f2];
