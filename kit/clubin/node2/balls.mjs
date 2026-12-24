@@ -19,12 +19,12 @@ export const kindOf = (i) => (i === WHITE ? 'white' : i === BLACK ? 'black' : i 
 export const HOLES = [-1, 1].flatMap(z => [-1, 1].map(x => [x * (HA + 0.012), z * (HB + 0.012), 0.052])).concat([-1, 1].map(x => [x * (HA + 0.043), 0, 0.049]));      // (as clubin_left.py cuts them)
 const JAW = 0.048, JAWS = [-1, 1].flatMap(x => [-1, 1].flatMap(z => [[x * (HA + JAW), z * (0.049 + JAW)], [x * (HA + JAW), z * (HB - 0.06 - JAW)], [x * (HA - 0.06 - JAW), z * (HB + JAW)]]));      // the rounded ends of the cushions
 const G = 9.81, SLIDE = 0.2 * G, ROLL = 0.15, DRAG = 0.035, TWIST = 11, BOUNCE = 0.95, GRIP = 0.045, RUBBER = 0.8, RUB = 0.17, NOSE = 0.24, IN = 0.87, DROP = 0.13, R = (i) => (i === WHITE ? POOL.white : POOL.ball), M = (i) => (i === WHITE ? (POOL.white / POOL.ball) ** 3 : 1);
-const RS = Float64Array.from({ length: N }, (_, i) => R(i)), MS = Float64Array.from({ length: N }, (_, i) => M(i)), F = () => new Float64Array(N);
+const RS = Float64Array.from({ length: N }, (_, i) => R(i)), MS = Float64Array.from({ length: N }, (_, i) => M(i)), F = () => new Float64Array(N), PACK = new Uint8Array(N * 2);
 
 export class Balls {
   constructor() { for (const k of ['x', 'z', 'y', 'vx', 'vz', 'vy', 'wx', 'wy', 'wz']) this[k] = F(); this.up = new Uint8Array(N); this.felt = new Uint8Array(N); this.moving = false; this.shot = null; this.hear = null; this.seen = {}; this.rack(); }      // (up: 2 on the table, 1 dropping, 0 gone)
   rack() {
-    const r = POOL.ball, D = [0, 8, 1, 2, BLACK, 9, 10, 3, 11, 4, 5, 12, 6, 13, 14]; let k = 0; this.clear(); for (let row = 0; row < 5; row++) for (let i = 0; i <= row; i++) { const b = D[k++]; this.x[b] = (i - row / 2) * (r * 2 + 0.0005) + (Math.random() - 0.5) * 0.0003; this.z[b] = FOOT + (row - 2) * (r * 1.7321 + 0.0005) + (Math.random() - 0.5) * 0.0003; }
+    const r = POOL.ball, D = [0, 8, 1, 2, BLACK, 9, 10, 3, 11, 4, 5, 12, 6, 13, 14]; let k = 0; this.clear(); for (let row = 0; row < 5; row++) for (let i = 0; i <= row; i++) { const b = D[k++]; this.x[b] = (i - row / 2) * (r * 2 + 0.0002) + (Math.random() - 0.5) * 0.0002; this.z[b] = FOOT + (row - 2) * (r * 1.7321 + 0.0002) + (Math.random() - 0.5) * 0.0002; }
     this.x[WHITE] = 0.05; this.z[WHITE] = HEAD - 0.03; this.y.fill(0); this.up.fill(2); this.shot = null;
   }
   clear() { for (const k of ['vx', 'vz', 'vy', 'wx', 'wy', 'wz']) this[k].fill(0); this.moving = false; }
@@ -69,10 +69,19 @@ export class Balls {
   }
   // two balls: along the line between their middles, with a bit of grip where they touch
   knock(i, j) {
-    const { x, z, vx, vz, wx, wy, wz } = this; let nx = x[j] - x[i], nz = z[j] - z[i]; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; const w = (vx[i] - vx[j]) * nx + (vz[i] - vz[j]) * nz, im = 1 / MS[i] + 1 / MS[j]; if (this.shot && !this.shot.first && (i === WHITE || j === WHITE)) this.shot.first = kindOf(i === WHITE ? j : i); if (w <= 0) return;
+    const { x, z, vx, vz, wx, wy, wz } = this; let nx = x[j] - x[i], nz = z[j] - z[i]; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; const w = (vx[i] - vx[j]) * nx + (vz[i] - vz[j]) * nz, im = 1 / MS[i] + 1 / MS[j]; if (this.shot && !this.shot.first && (i === WHITE || j === WHITE)) this.shot.first = kindOf(i === WHITE ? j : i); if (w <= 0) return; if (w > 0.25 && this.crowd(i, j)) return;
     const e = w > 0.12 ? BOUNCE : BOUNCE * Math.max(0.1, w / 0.12), J = (1 + e) * w / im, ri = RS[i], rj = RS[j], st = (vx[i] - vx[j]) * nz - (vz[i] - vz[j]) * nx + ri * wy[i] + rj * wy[j], sy = ri * (wz[i] * nx - wx[i] * nz) + rj * (wz[j] * nx - wx[j] * nz), s = Math.hypot(st, sy), q = s > 1e-9 ? Math.min(GRIP * J, s / (3.5 * im)) / s : 0, qt = q * st, qy = q * sy;
     vx[i] -= (nx * J + nz * qt) / MS[i]; vz[i] -= (nz * J - nx * qt) / MS[i]; vx[j] += (nx * J + nz * qt) / MS[j]; vz[j] += (nz * J - nx * qt) / MS[j];
     for (let k = i, n = 0; n < 2; n++, k = j) { const c = 2.5 / (MS[k] * RS[k]); wy[k] -= c * qt; wz[k] -= c * qy * nx; wx[k] += c * qy * nz; } if (this.hear) this.hear('ball', w, i);
+  }
+  // a ball hit into others it's touching (the break, most of all): they all push on each other at once, as springy as real ones are, a few millionths of a second at a time. (One knock after another would send it all out through a single ball)
+  crowd(a, b) {
+    const { x, z, vx, vz, up } = this, C = PACK, near = 0.0009; let n = 0; C[n++] = a; C[n++] = b; for (let k = 0; k < n; k++) for (let j = 0; j < N; j++) { if (up[j] !== 2) continue; let had = false; for (let q = 0; q < n; q++) if (C[q] === j) had = true; if (had) continue; const i = C[k], dx = x[j] - x[i], dz = z[j] - z[i], S = RS[i] + RS[j] + near; if (dx * dx + dz * dz < S * S) C[n++] = j; } if (n < 3) return false;
+    if (this.hear) this.hear('ball', Math.hypot(vx[a] - vx[b], vz[a] - vz[b]), a); const dt = 6e-6; let quiet = 0;
+    for (let s = 0; s < 900 && quiet < 40; s++) { let any = false;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { const i = C[p], j = C[q], dx = x[j] - x[i], dz = z[j] - z[i], S = RS[i] + RS[j], d2 = dx * dx + dz * dz; if (d2 >= S * S) continue; const l = Math.sqrt(d2), nx = dx / l, nz = dz / l, d = S - l, w = (vx[i] - vx[j]) * nx + (vz[i] - vz[j]) * nz, f = 9.4e9 * d * Math.sqrt(d) * (w > 0 ? 1 : BOUNCE * BOUNCE) * dt; any = true; vx[i] -= nx * f / MS[i]; vz[i] -= nz * f / MS[i]; vx[j] += nx * f / MS[j]; vz[j] += nz * f / MS[j]; }
+      for (let p = 0; p < n; p++) { const i = C[p]; x[i] += vx[i] * dt; z[i] += vz[i] * dt; } quiet = any ? 0 : quiet + 1; }
+    return true;
   }
   // off a cushion (nx, nz: into it). Its nose is a bit above the ball's middle, which takes most of the roll off it
   bounce(i, nx, nz) {
