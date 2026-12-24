@@ -1,0 +1,5 @@
+playS 52s details ready true
+playS 52s doors swung 45, bar s2 😤 HANGRY!, stick there 1200 of 1200
+playS 52s arrow false bubble true
+playS 52s lost places 0
+playS 52s PROBLEMS 1 warning sharper: strips could not be checked
