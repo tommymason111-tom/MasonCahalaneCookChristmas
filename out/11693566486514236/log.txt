@@ -8,3 +8,23 @@ mpc 54s soda before {"do":"🥤 ADD COLA","at":"559,550,161,52","act":"","at2":"
 mpc 57s soda after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"White rum and cola","booze":true,"full":0.94,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 154
 mpc 62s drunk {"do":"🥤 POUR COLA","at":"555,550,171,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
 mpc 62s coffee before {"do":"☕ MAKE A COFFEE","at":"535,550,210,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+mpc 64s coffee after {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 47
+mpc 66s milk before {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 69s milk after {"do":"","at":"","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 70
+mpc 70s till before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 70s till after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.57,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 11
+mpc 71s till2 before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 71s till2 after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 10
+mpc 73s wash before {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 73s wash after {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 22
+mpc 74s wash2 before {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 77s wash2 after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 60
+mpc 78s blender before {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 78s blender after {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 5
+mpc 79s towel before {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 79s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'width')
+    at uploadTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25207:82)
+    at WebGLTextures.setTexture2D (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:24790:5)
+    at SingleU
+mpc 79s PROBLEMS 2 warning sharper: strips could not be checked
+   soda: White rum and cola
