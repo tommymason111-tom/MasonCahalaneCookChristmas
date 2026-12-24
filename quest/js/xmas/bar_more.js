@@ -3,7 +3,7 @@
 //   the soda                    hold a glass under a nozzle: cola, lemonade, orange or tonic, till you take it away
 //   the coffee machine          a mug under a spout and press its button (orange: coffee, blue: hot water); swing its black handles for fresh coffee; hold the milk jug (or the mug) up to the steam pipe
 //   the ice                     the scoop: tip it over a glass, dip it in the box for some more
-//   the till                    touch its screen, or pull the drawer. The glasswasher: open it, slide your glass in, shut it. The bell: pull its rope for last orders
+//   the till                    touch its screen, or pull the drawer. The glasswasher: open it, slide your glass in, shut it. The bell: pull its rope for last orders. The blender's green button. The bar towel: give the bar a wipe
 // On a screen: look at one and there's a button for it. Whatever you've mixed gets its proper name (bar_pint.js, called), and it's yours to drink or give away.
 //
 //   const X = new More(pumps); await X.build(step)     X.update(dt)     X.word(), X.press(): the button for what you're looking at     X.hint(P, at): what to do with that glass     X.dispose()
@@ -20,6 +20,7 @@ const at = (u, w, y) => v3(11.65 - w, y, -0.76 - u), TOP = 1.035;      // (u, w:
 const OPT = ['vodka', 'gin', 'white rum', 'dark rum', 'whisky', 'brandy', 'tequila', 'orange liqueur'], SODA = ['cola', 'lemonade', 'orange', 'tonic'], DOSE = 1.1;
 const BELL = v3(5.86, 1.08, -3.62), TOWER = { u: 4.62, w: 7.79 }, WASH = { x: 4.1525, z: -0.76 - 4.175, w: 0.62, y0: 0.42, y1: 0.86 };
 const BELLS = ['Last orders? It\'s only just gone dinner!', 'Same again please, darling!', 'Ooh, is it free now?', 'Who rang that? I was nearly asleep.', 'It\'s Christmas Day. The bar NEVER shuts.', 'I\'ll have a sherry, if you\'re up.', 'Time, ladies and gentlemen, please!', 'Mine\'s a half!'], ENOUGH = ['All right, all right, we heard you!', 'It\'s a bell, not a drum kit!', 'Somebody take that rope away.'];
+const TOWEL = v3(5.82, 1.0815, -3.02), WIPED = ['Spotless! Karen would be proud.', 'You missed a bit. Only joking!', 'Ooh, I can see my face in that.', 'You can come round mine next.'], BLEND = ['That woke me up!', 'Is there anything IN that?', 'I thought that was my hip.'];
 const TILL = ['Put it on the tab, love. We never look at the tab.', 'Careful, that\'s the bingo money.', 'It\'s on the house. It\'s Christmas.', 'No sale! Shut it before Paul sees.', 'Three pounds forty and a button. Business is booming.'];
 
 export class More {
@@ -38,6 +39,7 @@ export class More {
     // ---- the glasswasher's front, under the counter by the till: a steel box with a dark inside, its lights along the top
     const W = WASH, mid = (W.y0 + W.y1) / 2; L.push(P(slab(0.014, 0.33, W.w, 0.004, 2), S, 1.35, [W.x + 0.008, 0.25, W.z]), P(slab(0.018, 0.075, W.w, 0.005, 2), S, 1.5, [W.x + 0.01, 0.903, W.z]), P(slab(0.004, 0.022, 0.2, 0.002, 1), K, 0.8, [W.x + 0.02, 0.905, W.z + 0.1]), P(new THREE.PlaneGeometry(W.w - 0.01, W.y1 - W.y0), 0x0b0d10, 0.15, [W.x + 0.002, mid, W.z], [0, H, 0])); for (const s of [-1, 1]) L.push(P(slab(0.012, W.y1 - W.y0, 0.014, 0.003, 1), S, 1.4, [W.x + 0.007, mid, W.z + s * (W.w / 2 - 0.007)]), P(slab(0.004, 0.004, W.w - 0.06, 0.001, 1), S, 0.9, [W.x + 0.004, mid + s * 0.09, W.z])); await step();
     const G = join(L); R.add(this.mesh(G, 'soda, bell and glasswasher')); await step();
+    { const w = this.towel = this.kit.put('towel', this.mesh(join([P(slab(0.2, 0.011, 0.15, 0.005, 3), 0xf3ead6, 0.12, [0, 0.0058, 0]), P(slab(0.196, 0.009, 0.144, 0.0042, 3), 0xf7efdd, 0.12, [0.001, 0.0152, 0.001]), ...[-0.06, 0.06].map(x => P(slab(0.02, 0.0012, 0.1445, 0.0005, 1), 0x1f5fae, 0.12, [x, 0.0197, 0.001])), ...[-0.041, 0.041].map(x => P(slab(0.005, 0.0012, 0.1445, 0.0005, 1), 0xc22a2f, 0.12, [x, 0.0197, 0.001]))]), 'the bar towel'), null, [TOWEL.x, TOWEL.y, TOWEL.z]); w.o.rotation.set(0, H + 0.12, 0); w.hq.copy(w.o.quaternion); w.at = { h: 0.02, r: 0.05, lies: true, hold: [0, 0.02, 0] }; w.name = ['the bar towel', 'on the bar']; R.add(w.o); this.rub = { s: 0, snd: 0, was: v3(), job: 0 }; }
     this.bell(step); await step(); this.till(); await step(); await this.washer(step);
     // ---- the coffee machine: two spouts, their buttons (bar_set.js's own), the black handles, the steam pipe
     const near = (tip) => { const p = v3(...SPOT[tip]); return p; }; this.coffee = this.out(DRINKS.coffee, near('tip1'), { type: 'coffee', dy: 0.004, S: { tray: SPOT.spout1[1] }, drain: SPOT.spout1[1], r: 0.19, quiet: true, B: this.kit.coffeeB, tall: 0.13 }); this.water = this.out(DRINKS['hot water'], near('tip2'), { type: 'water', dy: 0.004, S: { tray: SPOT.spout1[1] }, drain: SPOT.spout1[1], r: 0.19, B: this.kit.waterB, tall: 0.13 });
@@ -95,8 +97,8 @@ export class More {
     this.t += dt; const T = this.T, h = T.head; if ((this.due -= dt) <= 0) { this.due = 0.25; this.near = T.near || Math.hypot(h.x - BELL.x, h.z - BELL.z) < 2; if (this.near3 && this.near3.parent === null) this.lost(); if (!this.near3 && this.near && this.bar.club && this.bar.club.state === 'here') { this.arms(); } }
     for (let i = this.queue.length - 1; i >= 0; i--) if (this.t > this.queue[i].t) { const q = this.queue.splice(i, 1)[0]; if (!q.c.down && q.c.say) q.c.say(q.s, 3.5); }
     this.doors(dt); this.swing(dt); this.puff(dt); if (!this.near && !this.job && !T.live.length && !T.running) { this.look = null; return; }
-    if (this.vr) { this.look = null; if (this.near) { this.hands(dt); this.scoop(dt); } } else this.flat(dt);
-    this.pours(dt); }
+    if (this.vr) { this.look = null; if (this.near) { this.hands(dt); this.scoop(dt); this.cloth(dt); } } else this.flat(dt);
+    this.pours(dt); this.whizz(dt); }
   // the bottles, the soda, the coffee and the steam: when each of them's running
   pours(dt) {
     const T = this.T; for (const t of T.outs) { if (t.by === 'job') continue; const P = T.live.find(q => q.tap === t && q.w > 0.9), it = P && P.it, v = P && P.v;
@@ -142,6 +144,19 @@ export class More {
     if (_b.y > 0.45 && _c.y > -0.62) return; if (Math.abs(_a.x - SPOT.scoop[0]) < 0.2 && Math.abs(_a.z - SPOT.scoop[2]) < 0.22 && _a.y < 1.26) return; this.iceIn = false; if (I) I.visible = false; let G = null, bd = 0.15; for (const P of T.live) { if (!P.o.parent || P.v.id === 'pot') continue; P.o.updateWorldMatrix(true, false); _d.set(0, P.v.d.h, 0).applyMatrix4(P.o.matrixWorld); this.root.worldToLocal(_d); const q = Math.hypot(_d.x - _a.x, _d.z - _a.z); if (_d.y < _a.y + 0.1 && q < bd) { bd = q; G = P; } } if (G) this.ice(G); else this.sfx('spill', _a, 0.4); }
   ice(P) { P.v.ice(5); P.v.surge = 1; P.v.was = -9; if (P.v.bits) still(P.v.bits); this.sfx('ice_in', P.o.position, 0.8); }
 
+  // ---------------------------------------------------------------- THE BAR TOWEL: rubbed along the bar; on a screen it does it by itself. THE BLENDER: its green button, any time
+  cloth(dt) {
+    const S = this.towel, U = this.rub, it = S.it; if (this.bar.M) { if (it) this.kit.fly(S); return; } if (!it) { if (!this.kit.flying.some(f => f.P === S) && Math.hypot(this.T.head.x - S.home.x, this.T.head.z - S.home.z) < 1.8) this.kit.offer(S).stick = false; return; } if (it.dead) { this.kit.free(S); this.root.add(S.o); this.kit.fly(S, S.home, S.hq, 0); return; }
+    this.root.worldToLocal(_a.copy(it.obj.position)); if (!it.heldBy) { U.off = (U.off || 0) + dt; if (_a.distanceTo(S.home) > 0.2 ? U.off > 2 : Math.hypot(this.T.head.x - S.home.x, this.T.head.z - S.home.z) > 2.4) { U.off = 0; this.kit.fly(S); } return; }
+    U.off = 0; it.remoteOwner = null; it.shelf = false; const v = _a.distanceTo(U.was) / Math.max(dt, 0.001); U.was.copy(_a); const y = _a.x > 5.6 && _a.x < 6.35 && _a.z > -8.4 && _a.z < 2.8 ? 1.08 : _a.x > 3.4 && _a.x < 4.25 ? TOP : 0; if (y && _a.y - y < 0.13 && _a.y > y - 0.06 && v > 0.12) this.rubbed(dt, it.heldBy); }
+  rubbed(dt, h) { const U = this.rub; if ((U.snd -= dt) <= 0) { U.snd = 0.3; this.sfx('wipe', this.towel.it ? U.was : this.towel.o.position, 0.5); h && h.pulse && h.pulse(0.2, 25); } U.s += dt; if (U.s > 2.6) { U.s = -14; this.sfx('ding', U.was, 0.4); this.T.speak(pick(WIPED)); } }
+  wipe() { const U = this.rub; if (U.job > 0 || this.kit.flying.some(f => f.P === this.towel)) return; U.job = 2; }
+  whizz(dt) {
+    const U = this.rub, W = this.towel, G = this.kit.part('jug'), B = this.kit.blendB; if (U.job > 0) { U.job -= dt; const k = 2 - U.job, z = Math.sin(k * 5.2) * 0.3 * Math.min(1, k * 2, U.job * 3); W.o.position.set(W.home.x + Math.sin(k * 10.4) * 0.035, W.home.y, W.home.z - 0.05 * Math.min(1, U.job * 3) + z); U.was.copy(W.o.position); this.rubbed(dt * 1.6, null); if (U.job <= 0) { W.o.position.copy(W.home); } }
+    if (!G || !B) return; if (this.whz > 0) { this.whz -= dt; if (this.bar.M || G.it || this.whz <= 0) { this.whz = 0; if (!G.it) { G.o.position.copy(G.home); G.o.quaternion.copy(G.hq); } if (!this.bar.M) this.T.speak(pick(BLEND)); return; } G.o.position.set(G.home.x + Math.sin(this.t * 91) * 0.0013, G.home.y, G.home.z + Math.cos(this.t * 83) * 0.0013); return; }
+    if (this.vr && this.near && !this.bar.M && !G.it && this.pressed(B.position, B.userData)) this.blend(); }
+  blend() { const G = this.kit.part('jug'); if (this.whz > 0 || G.it || this.bar.M || this.kit.flying.some(f => f.P === G)) return; this.whz = 2.5; this.sfx('toggle', G.home, 0.5); this.sfx('blender', G.home, 0.8); }
+
   // ---------------------------------------------------------------- the words for a glass that's in your hand
   hint(P, arrow) {
     const h = this.T.head, id = P.v.id; if (id === 'pot') { if (P.v.full < 0.05) return null; const s = this.steam.spout; if (P.v.foam > 0.15) return Math.abs(h.z - s.z) < 2.2 ? (arrow.set(4.07, 1.2, -6.76), ['Tip it into a mug', 'Lovely and frothy, that.', 'Milk']) : null; arrow.copy(s); return ['Hold it up to the steam pipe', 'On the left of the coffee machine. It\'ll go all frothy.', 'Milk']; }
@@ -157,7 +172,7 @@ export class More {
   seen() {
     const p = this.g.player, h = this.T.head, f = p.flatHolder, it = f && f.held, P = it && it.bar && this.T.live.includes(it.bar) ? it.bar : null, busy = it && !P && it.stick; this.root.getWorldQuaternion(_q).invert(); _b.copy(p.fwd).setY(0).applyQuaternion(_q).normalize(); const yaw = Math.atan2(_b.x, _b.z); let b = null, bd = 0.42;
     const see = (q, reach, o) => { const dx = q.x - h.x, dz = q.z - h.z, d = Math.hypot(dx, dz); if (d > reach) return; let a = Math.atan2(dx, dz) - yaw; a = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) * Math.min(1.2, d) + (o.bias || 0); if (a < bd) { bd = a; b = o; } };
-    see(BELL, 1.7, { lab: '🔔 RING THE BELL', act: () => this.ring(1) }); if (h.x > 5.66 || h.x < 3.6) return b; const full = P && P.v.full * P.v.fill > 0.88, put = P && P.v.full > 0.02 ? 'ADD ' : 'POUR ';
+    see(BELL, 1.7, { lab: '🔔 RING THE BELL', act: () => this.ring(1) }); see(this.towel.home, 1.6, { bias: 0.05, lab: '🧽 WIPE THE BAR', act: () => this.wipe() }); if (h.x > 5.66 || h.x < 3.6) return b; see(this.kit.blendB.position, 1.7, { lab: '🌀 WHIZZ THE BLENDER', act: () => this.blend() }); const full = P && P.v.full * P.v.fill > 0.88, put = P && P.v.full > 0.02 ? 'ADD ' : 'POUR ';
     if (!busy && !full) { for (const t of this.optics) see(t.spout, 2.3, { t, lab: '🥃 ' + put + t.beer.name.toUpperCase(), act: () => this.start(t) }); for (const t of this.soda) see(t.spout, 1.7, { t, lab: '🥤 ' + put + t.beer.name.toUpperCase(), act: () => this.start(t) }); const cof = P && P.v.parts.coffee > 0.05; if (cof && !(P.v.parts.milk > 0.05)) see(this.coffee.spout, 1.9, { lab: '🥛 ADD FROTHY MILK', act: () => this.start(this.steam) }); else if (!cof && (!P || P.v.d.h <= 0.13)) see(this.coffee.spout, 1.9, { lab: '☕ MAKE A COFFEE', act: () => this.start(this.coffee) }); if (P && !P.v.cubes && P.v.id !== 'mug') see(_a.set(...SPOT.scoop), 1.9, { lab: '🧊 ADD ICE', act: () => { this.ice(P); this.g.player.flatHolder && this.sfx('clink', null, 0.3); } }); }
     if (this.tillD) see(this.screen, 1.6, { lab: this.tillD.target > 0.5 ? 'SHUT THE TILL' : '💷 OPEN THE TILL', act: () => this.tillD.toggle() }); if (this.washD) see(_a.set(WASH.x, 0.7, WASH.z - 0.16), 1.6, { bias: 0.12, lab: this.washD.target > 0.5 ? '🫧 SHUT IT: WASH THEM' : '🫧 OPEN THE GLASSWASHER', act: () => this.washD.toggle() }); return b; }
   word() { return !this.vr && !this.job && !this.bar.M && !this.T.F && this.look ? this.look.lab : ''; }
@@ -177,5 +192,5 @@ export class More {
 
   lost() { for (const h of this.g.player.hands) if (h._more) { h._more = null; if (h.own && h.own.more) h.own = null; } for (const A of this.A || []) { if (A.mesh) A.mesh.removeFromParent(); A.mesh = null; A.tri = []; A.k = 0; } this.near3 = null; }
   dispose() {
-    this.dead = true; this.stop(); for (const h of this.g.player.hands) { h._more = null; if (h.own && h.own.more) h.own = null; } for (const A of this.A || []) { if (A.k) this.turn(A, 0); if (A.mesh) A.mesh.removeFromParent(); } this.queue.length = 0; for (const o of this.made) o.dispose(); }
+    this.dead = true; this.stop(); if (this.towel && this.towel.it) this.kit.free(this.towel); for (const h of this.g.player.hands) { h._more = null; if (h.own && h.own.more) h.own = null; } for (const A of this.A || []) { if (A.k) this.turn(A, 0); if (A.mesh) A.mesh.removeFromParent(); } this.queue.length = 0; for (const o of this.made) o.dispose(); }
 }
