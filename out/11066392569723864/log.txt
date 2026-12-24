@@ -1,0 +1,12 @@
+scanH 33s {"at":[1.43,1.613,-4.6],"sets":8,"spots":["joan420","lisa420","charli420","karen420","paul420","michael420","sophie420","jimmy418"],"cast":8,"extras":["scanner","wrap"]}
+scanH 36s {"held":true,"word":"BEEP","noeat":false,"t":[[2.4,35],[0.6,85],[0.9,33],[0.5,30],[0.5,15],[0.4,122],[0.5,17],[2.3,25],[4.1,17],[0.4,7],[0.4,6],[0.4,7],[0.3,6],[0.4,6],[0.3,6],[0.8,8],[0.4,7],[0.3,6],[0.3,6],[0.3,3],[0.4,5],[0.4,5],[0.3,5],[0.7,5],[0.4,13],[2.7,8],[0.7,15],[0.3,7],[0.3,6],[0.3,7],[7.5,7],[0.6,32]],"count":[["jimmy",4],["sophie",1]],"on":[["joan",""],["lisa",""],["charli",""],["karen",""],["paul",""],["michael",""],["sophie","uLegR"],["jimmy","uArmR,chest,uArmL,uLegL"]],"said":["LISA'S SCANNER! | Click on somebody to see what they cost."],"air":["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],"bubbles":["-0.0","0.0","3.5","0.0","0.0","0.0","0.0","3.7"]}
+scanH 37s {"walls":["wall -18.6,1.1,-24.7 n0.5,0.0,0.9","wall -17.8,1.0,-25.1 n0.5,0.0,0.9","wall -20.1,0.7,-23.6 n0.6,0.0,0.8","wall -19.9,0.8,-23.7 n0.6,0.0,0.8","wall -19.7,0.7,-23.9 n0.6,0.0,0.8","wall -19.4,0.7,-24.1 n0.6,0.0,0.8","wall -19.0,0.6,-24.4 n0.6,0.0,0.8","wall -18.3,0.6,-24.9 n0.5,0.0,0.9","wall -19.3,1.1,-24.1 n0.6,0.0,0.8","wall -20.4,0.9,-23.3 n0.6,0.0,0.8","wall -24.6,0.3,-19.6 n0.8,0.0,0.6","miss -19.5,0.0,-20.2 n0.0,1.0,0.0","wall -16.8,0.0,-21.2 n0.0,1.0,0.0","wall -17.5,0.0,-23.8 n0.0,1.0,0.0"],"dog":[[-18.13,0.23,-23.26]]}
+scanH 37s {"thrown":[-17.65,0.03,-23.23],"hand":[0,0,0],"beam":false,"home":[1.43,1.613,-4.6],"left":[0,0,0,0,1],"again":[null,null,[1.43,1.613,-4.6],true,"EAT",false]}
+scanH 38s {"home":[7.44,0.7,-3.72],"stuck":false,"word":"EAT","half":null,"worst":"11"}
+scanH 38s {"on":[],"said":[],"hidden":false,"active":true,"at":"3.0"}
+scanH 38s wrap FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'b')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:243)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+scanH 38s PROBLEMS 2 warning sharper: strips could not be checked
+   wrap
