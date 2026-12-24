@@ -1,0 +1,15 @@
+ui1-no 40s SAYS sharper: strips could not be checked
+ui1-no 46s in sandybayroam
+ui1-no 73s bar:pop:toast bar here near true
+ui1-no 74s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 88s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 90s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 92s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 94s bar:making:toast:ask:dials bar here near true
+ui1-no 95s   390x844 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 103s   375x667 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 103s     OVER: hud-toast x ask-yes* 96x9 [16,206,359,288] [85,279,181,333] ; hud-toast x ask-no* 96x9 [16,206,359,288] [195,279,291,333]
+ui1-no 104s   667x375 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 104s     OVER: hud-toast x bar-card* 231x59 [126,10,542,69] [311,8,591,165]
+ui1-no 106s   844x390 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 106s     OVER: hud-toast x bar-card* 192x59 [214,10,630,69] [438,8,768,150]
