@@ -1,0 +1,10 @@
+fz_3 19s console sharper: strips could not be checked
+fz_3 34s up {"state":"here","ms":16039,"worst":59.4,"over40":2,"head":1.62}
+fz_3 35s pinacolada 0 glass | Get the big curvy glass | took
+fz_3 35s pinacolada 0 glass | Stand it on the black mat | stood
+fz_3 36s pinacolada 1 ice | Lift the lid off the ice | opened
+fz_3 36s pinacolada 1 ice | Pick up the ice scoop | took
+fz_3 36s pinacolada 1 ice | Push the scoop into the ice | scooped 7
+fz_3 37s pinacolada 1 ice | Tip it into the blender | tipped 3,3
+fz_3 38s pinacolada 1 ice | Tip it into the blender | tipped 0,7
+fz_3 38s pinacolada 2 optic | Pick up the blender jug | took

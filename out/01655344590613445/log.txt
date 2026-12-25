@@ -1,0 +1,13 @@
+pl_a3_s_20_menu 45s RESULT v1 sandybay 20 Mbps menu 1500: title 588 pressed 6642 ready 21171 (14529 after) in 24752 (18110 after) all 25076 | MB down by ready 48.3 by in 60.2 files 275 total 105.3 | busy 5778 worst 1915 after ready worst 139
+pl_a3_s_20_menu 45s  marks menu-done 5192 | models-in 5202 | go 6638 | level 13147 | atlas 17031 | spawns 17448 | photos 17542 | warmup 17880 | warm-tex 19002 | warm-refl 20085 | warm-geo 20085 | warm-frame 20852 | waiting 21015 | chosen 21015 | ready 21017 | family 21111 | in-lisa 21112 | in-joan 21750 | in-tommy 22146 | in-karen 22587 | in-paul 22945 | in-michael 23494 | in-sophie 23905 | in-jimmy 24277 | photos-late 24742
+pl_a3_s_20_menu 45s  while choosing: busy 131 stops [[1541,71]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a3_s_20_menu 45s  long 371+167 13068+397 14929+1915 17031+327 17553+450 18215+545 19256+413 20071+227 20298+211
+pl_a3_s_20_menu 46s  gpu {"shaders":154,"texs":282,"geos":437,"heap":343,"peak":0,"now":0}
+pl_a3_s_20_menu 46s  asked for before ready: ready 11: 12.7; family 18: 12.0; things 6: 11.2; park 8: 10.4; js 211: 2.4; surfaces 2: 1.7; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a3_s_20_menu 60s RESULT v2 sandybay 20 Mbps menu 1500: title 652 pressed 6792 ready 8221 (1429 after) in 10982 (4190 after) all 11120 | MB down by ready 0.0 by in 0.0 files 3 total 6.1 | busy 2285 worst 215 after ready worst 116
+pl_a3_s_20_menu 60s  marks menu-done 870 | models-in 874 | level 1649 | atlas 6059 | spawns 6427 | photos 6529 | go 6785 | warmup 6910 | warm-tex 7210 | warm-refl 7452 | warm-geo 7452 | warm-frame 7950 | waiting 8079 | chosen 8079 | ready 8081 | family 8174 | in-lisa 8175 | in-joan 8795 | in-tommy 9264 | in-karen 9540 | in-paul 9842 | in-michael 10091 | in-sophie 10375 | in-jimmy 10709 | photos-late 10949 | details 10972 | all-in 10981
+pl_a3_s_20_menu 60s  while choosing: busy 1541 stops [[654,80],[743,111],[985,106],[1533,138],[2195,90],[2805,127],[3135,71],[6146,215],[6574,83],[6787,180]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a3_s_20_menu 60s  long 6146+215 6787+180 7561+203
+pl_a3_s_20_menu 60s  gpu {"shaders":101,"texs":203,"geos":310,"heap":287,"peak":0,"now":0}
+pl_a3_s_20_menu 60s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_a3_s_20_menu 61s PROBLEMS 1 warning sharper: strips could not be checked
