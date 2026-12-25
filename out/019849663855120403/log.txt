@@ -1,0 +1,6 @@
+td 22s karen:tewkes:hangry (got ready: sandybay): IN after 11.0 s, 8 there; 137 shaders
+td 22s    bulbs: 0:0 1242:0.29 1287:0.3 1355:0.42 6045:0.5 6707:0.59 7084:0.63 7195:0.68 7615:0.72 7675:0.76 7982:0.81 8329:0.85 8362:0.95 10822:1
+td 22s    atlas 1177 | spawns 1288 | photos 1315 | light 1696 | warmup 1696 | warm-tex 4217 | warm-refl 5135 | warm-geo 5135 | warm-frame 6035 | ready 6045 | family 6054 | in-joan 6055 | in-lisa 6272 | in-tommy 6699 | in-charli 7056 | in-paul 7166 | in-michael 7599 | in-sophie 7672 | in-jimmy 7964 | photos-late 8282 | details 8291 | all-in 8297 | ready 8297 | left-done 9292 | walls 9360 | sent 9787 | rehearsed 10995
+td 25s    3 s later: 8 there, all in: true
+td 25s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
