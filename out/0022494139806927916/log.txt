@@ -1,0 +1,25 @@
+fb1 12s SAYS sharper: strips could not be checked
+fb1 45s 1 OLD in tier medium warmed undefined stages 0 astc true
+fb1 56s SAYS hero, pictures foe Error: not made from this foe_col.webp
+    at packed (http://localhost:37193/js/xmas/hero/foe_shape.js?v=c730936490:29:266)
+    at async pics (http://localhost:37193/js/xmas/hero/foe_shape.js?v=c730936490:32:59)
+    at async Promise.all (index 1)
+    at async Object.shape (http://localhost:37193/js/xmas/hero/foe_shape.js?v=c730936490:36:28)
+    at async Foes.load (http://localhost:37193/js/xmas/hero/foe.js?v=31c0db8d92:39:15)
+    at async http://localhost:37193/js/xmas/hero/raid.js?v=174cdc3ae7:53:85
+fb1 95s SAYS hero, pictures army_foot Error: not made from this army_foot_col.webp
+    at packed (http://localhost:37193/js/xmas/hero/foe_shape.js?v=c730936490:29:266)
+    at async pics (http://localhost:37193/js/xmas/hero/foe_shape.js?v=c730936490:32:59)
+    at async Promise.all (index 1)
+    at async Object.shape (http://localhost:37193/js/xmas/hero/army_foot_shape.js?v=1daedaf591:12:41)
+    at async Squad.load (http://localhost:37193/js/xmas/hero/foe.js?v=31c0db8d92:39:15)
+    at async Squad.load (http://localhost:37193/js/xmas/hero/army_foot.js?v=0f8cbedf4a:19:18)
+    at async Army.load (http://localho
+fb1 126s SAYS hero, pictures army Error: not made from this army_col.webp
+    at packed (http://localhost:37193/js/xmas/hero/foe_shape.js?v=c730936490:29:266)
+    at async pics (http://localhost:37193/js/xmas/hero/foe_shape.js?v=c730936490:32:59)
+    at async Promise.all (index 1)
+    at async shape (http://localhost:37193/js/xmas/hero/army_air_shape.js?v=3cf2a9801e:13:28)
+    at async Air.load (http://localhost:37193/js/xmas/hero/army_air.js?v=487dd472e7:42:28)
+    at async Army.load (http://localhost:37193/js/xmas/hero/army.js?v=8d395700d5:22:70)
+    at async http://localhost:37193/js/xmas/hero/raid.js?v=
