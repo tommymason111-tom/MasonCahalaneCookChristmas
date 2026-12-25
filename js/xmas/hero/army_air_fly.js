@@ -19,10 +19,12 @@ export function start(A, f, x, z) {
 export function fly(A, f, dt) { if (f.ride) { f.ride.pilot(A, f, dt); return; } f.sT += dt; f.cool -= dt; const M = f.mind; f.wob *= Math.exp(-dt * 1.6); if (M.st === 'reel' || M.st === 'lost' || M.st === 'blind') f.wob = Math.max(f.wob, 0.5); if (f.kind === 'heli') heli(A, f, dt); else if (f.kind === 'jet') jet(A, f, dt); else truck(A, f, dt); }
 
 // ---------------------------------------------------------------- THE HELICOPTER
+// (where it's to stop and let them down: looked for a few goes a picture, and it's still on its way round meanwhile)
+function over(A, f) { const R = A.H.raid; if (!R.mine()) return null; if (!f.seek) { f.seekAt = new THREE.Vector3(); f.seek = A.seek(f.seekAt, 2.6, 7, 14); } const g = f.seek.next(); if (!g.done) return null; const p = g.value ? f.seekAt : f.pos; f.seek = null; return f.hover = { x: p.x, z: p.z }; }
 function heli(A, f, dt) {
   const H = A.H, e = H.eye, p = f.pos, v = f.vel, R = H.raid, x = p.x - e.x, z = p.z - e.z, d = Math.hypot(x, z) || 1, up = R.up; let tx, ty, tz, sp = 13, look = Math.atan2(-x, -z); f.ready = false;
   if (f.st === 'leave') { tx = p.x + x / d * 40; tz = p.z + z / d * 40; ty = Math.max(p.y, e.y + 26); sp = 26; look = Math.atan2(x, z); if (d > 150) { A.gone(f, 'left'); return; } }
-  else if (f.waits && (f.asked || f.hover || (d < 20 && (f.hover = A.spot(_a, 2.6, 7, 14) ? { x: _a.x, z: _a.z } : { x: p.x, z: p.z })))) { tx = f.asked ? f.to.x : f.hover ? f.hover.x : p.x; tz = f.asked ? f.to.z : f.hover ? f.hover.z : p.z; const g = under(A, f, tx, tz, 2.6, dt); ty = Math.max(H.body.floor(tx, tz) + 7.2, g + 4.2); const near = Math.hypot(tx - p.x, tz - p.z); f.ready = near < 1.6 && Math.abs(ty - p.y) < 1.4; sp = Math.min(22, 3 + near * 0.9); if (f.st !== 'hover') set(f, 'hover'); }
+  else if (f.waits && (f.asked || f.hover || (d < 20 && over(A, f)))) { tx = f.asked ? f.to.x : f.hover ? f.hover.x : p.x; tz = f.asked ? f.to.z : f.hover ? f.hover.z : p.z; const g = under(A, f, tx, tz, 2.6, dt); ty = Math.max(H.body.floor(tx, tz) + 7.2, g + 4.2); const near = Math.hypot(tx - p.x, tz - p.z); f.ready = near < 1.6 && Math.abs(ty - p.y) < 1.4; sp = Math.min(22, 3 + near * 0.9); if (f.st !== 'hover') set(f, 'hover'); }
   else {
     if (f.st === 'hover') { set(f, 'round'); f.lowT = rnd(4, 7); } if (f.st === 'come' && d < 26) { set(f, 'round'); boom('swoosh', p, 0.6); }
     // (now and then down it comes, right in front of him: that's his chance)
