@@ -83,13 +83,15 @@ export class Mic {
     const c = this.ctx, wake = () => { if (c.state === 'interrupted' && !document.hidden) c.resume().catch(() => {}); }; if (this.open !== null) { this.open = null; wake(); if (APPLE) setTimeout(wake, 900); } }      // (an iPhone's own word for it. Paused, it's 'suspended', and that's left alone)
 }
 
-// ON A HEADSET'S TITLE PAGE: one line of writing, and the browser's question with it. The once: after that it's only there to be tapped, and once they've said yes or no it's gone
-export function titleNote(under, now = false) {      // (now: they've come out of VR for it)
-  const o = document.getElementById('nan-mic'); if (!under || (o && !now)) return; if (o) o.remove(); const n = document.createElement('div'); n.id = 'nan-mic'; n.className = 'tag'; n.style.cssText = 'margin-top:10px;min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center'; n.hidden = true; under.appendChild(n);
-  const say = (t) => { n.textContent = t; n.hidden = !t; n.style.display = t ? 'flex' : 'none'; }, out = () => document.body.classList.contains('in-vr');      // (in there already: it can't be seen)
-  const go = async () => { say('🎤 Tap Allow, so you can talk to Nan'); put('xm_nanasked', '1'); const r = await ask(); say(r === 'yes' ? '👂 Nan can hear you: in Free Roam, walk up to her and just talk' : r === 'ask' ? '🎤 Tap here if you\'d like to talk to Nan' : r === 'no' ? 'That\'s fine. If you change your mind, it\'s in Settings: Talk to Nan' : ''); };
+// ON A HEADSET'S TITLE PAGE: one line of writing along the bottom (moving nothing), and the browser's question with it. The once: after that it's only there to be tapped, and once they've said
+// yes or no it's gone. (now: they've come out of VR for it, so it's asked again)
+export function titleNote(now = false) {
+  const o = document.getElementById('nan-mic'); if (o && !now) return; if (o) o.remove(); const n = document.createElement('button'), out = () => document.body.classList.contains('in-vr'); n.id = 'nan-mic'; n.type = 'button'; n.hidden = true;      // (out: in there already, and it can't be seen)
+  n.innerHTML = '<style>#nan-mic { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); transform: translateX(-50%); z-index: 54; max-width: 92vw; min-height: 44px; padding: 8px 20px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.35); background: rgba(14,26,56,0.94); color: #fff; font: 700 15px/1.3 var(--fb, sans-serif); box-shadow: 0 6px 18px rgba(0,0,0,0.4); } #nan-mic[hidden], body.in-vr #nan-mic, body:has(#settings:not([hidden])) #nan-mic, body:not(:has(#sc-title:not([hidden]))):not(:has(#ready-screen:not([hidden]))) #nan-mic { display: none; }</style><span></span>'; document.body.appendChild(n);
+  let gone = 0; const say = (t, secs = 0) => { clearTimeout(gone); n.lastChild.textContent = t; n.hidden = !t; if (secs) gone = setTimeout(() => n.remove(), secs * 1000); }, tap = '🎤 Tap here if you\'d like to talk to Nan';
+  const go = async () => { say('🎤 Tap Allow, so you can talk to Nan'); put('xm_nanasked', '1'); const r = await ask(); if (r === 'yes') say('👂 Nan can hear you now. In Free Roam, walk up to her and just talk', 9); else if (r === 'ask') say(tap); else if (r === 'no') say('That\'s fine. If you change your mind, it\'s in Settings: Talk to Nan', 9); else n.remove(); };
   n.addEventListener('click', () => { if (state() === 'ask') go(); });
-  allowed().then(s => { if (s !== 'ask' || !wanted() || out()) return; if (!now && get('xm_nanasked') === '1') say('🎤 Tap here if you\'d like to talk to Nan'); else { say('🎤 Tap Allow, so you can talk to Nan'); setTimeout(() => { if (!out()) go(); }, 400); } });
+  allowed().then(s => { if (s !== 'ask' || !wanted() || out()) { n.remove(); return; } if (!now && get('xm_nanasked') === '1') say(tap); else go(); });
 }
 // THE SWITCH IN SETTINGS: gives what to say under it, if anything
 export async function flip(on) {

@@ -4,7 +4,7 @@
 // ElevenLabs agent (its brief, voice and limits are in Tommy's ElevenLabs account: "Nan (Christmas Day game, test page)"). What you say goes up as you say
 // it; what she says comes back as sound, played from where she's stood, with her bubble, her mouth and her hands going as they do for any line.
 // It's a line of its own, not one of the written ones: voices.js still never makes a voice on the fly.
-//   the ear      green: the mic's live. Gone: it's shut (or, on the floor or in your arms, hearing nothing), and nothing's being sent
+//   the ear      green: the mic's live (faint: it's open, and the line's still being got). Gone: it's shut (or, on the floor or in your arms, hearing nothing), and nothing's being sent
 // NOTHING TO PRESS (the owner): you just talk. B on the right controller (B or T on a keyboard, or the label by her on a phone) only turns her ears off and on, for a noisy room.
 // The browser has to be told yes to the microphone first, once (nanmic.js): on a phone or a computer that's asked when you first press "Talk to Nan" by her, never before.
 // KNOCK HER OVER (or pick her up, or throw her) and she's still on the line: she's told what's happened ([GAME] ...) and says something about it, in her own voice, and she's listening
@@ -44,19 +44,19 @@ const LOOKS = `#nan-chip { position: fixed; left: 0; top: 0; z-index: 5; display
 export class NanTalk {
   constructor(g) {
     this.g = g; this.st = 'off'; this.dwell = 0; this.awayT = 0; this.wait = 0; this.seen = now(); this.met = false; this.loud = 0; this.bWas = true; this.on = wanted(); this.told = false; this.log = []; this.q = []; this.qi = this.qs = 0; this.own = 0; this.lookT = 0; this.able = this.clear = false;
-    this.g.talk = this; allowed(); this.makeEar(); if (!g.renderer.xr.isPresenting) this.makeChip();
+    this.g.talk = this; allowed(); this.todo = [() => this.makeEar(), () => { try { g.renderer.initTexture(this.ear.material.map); } catch (e) {} }]; if (!g.renderer.xr.isPresenting) this.todo.push(() => this.makeChip());      // (a piece a picture, so walking up to her never costs one)
     this.hid = () => { if (document.hidden) this.end('hidden'); }; document.addEventListener('visibilitychange', this.hid); addEventListener('pagehide', this.hid2 = () => this.end('gone'));
     this.key = (e) => { if ((e.code === 'KeyB' || e.code === 'KeyT') && !e.repeat && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '') && this.close && !document.body.classList.contains('paused')) this.toggle(); }; addEventListener('keydown', this.key);
     this.ears = () => { this.on = wanted(); if (!this.on) this.end('switched off'); }; addEventListener('xm-nanears', this.ears);      // (Settings)
     this.size = () => { this.W = innerWidth; this.H = innerHeight; }; this.size(); addEventListener('resize', this.size);
     // (come out of the headset because she couldn't hear you: here's the question)
-    this.out = () => { if (this.told === 'xr') setTimeout(() => { if (!this.dead && state() === 'ask') titleNote(document.querySelector('#ready-screen .panel'), true); }, 500); }; g.renderer.xr.addEventListener('sessionend', this.out);
+    this.out = () => { if (this.told === 'xr') setTimeout(() => { if (!this.dead && state() === 'ask') titleNote(true); }, 500); }; g.renderer.xr.addEventListener('sessionend', this.out);
   }
   get ok() { return state(); }      // (asked each time: a house is often built before the browser's been told yes)
   nan() { const c = this.g.who('joan'); return c && c.rag && c.rag.mesh && c.rag.group.visible ? c : null; }
 
   update(dt) {
-    this.seen = now(); if (this.wait > 0) this.wait -= dt;
+    this.seen = now(); if (this.wait > 0) this.wait -= dt; if (this.todo.length) { this.todo.shift()(); return; }
     const c = this.nan(), p = this.g.player, off = this.st === 'off'; if (this.owed && c && !this.c && c.life && c.life.k === 'none' && !c.active) { c.active = true; this.owed = false; }
     if (!c || this.g.modeId !== 'roam' || p.drive || (this.g.dream && this.g.dream.on)) { if (!off) this.end('no nan'); this.close = false; this.chip(c); return; }
     if (off && Math.abs(c.rag.root.x - p.head.x) + Math.abs(c.rag.root.z - p.head.z) > 13) { this.close = false; this.flat = 99; this.chip(c); return; }      // (nowhere near her)
@@ -168,7 +168,7 @@ export class NanTalk {
     ws.onopen = () => { if (!live()) return; const [who, note] = WHO[this.g.me] || ['darling', '']; const hi = (this.hi || pick(other() ? (this.met ? CALM.again : CALM.hello) : this.met ? AGAIN : HELLO)).replace('NAME', who); this.met = true;
       ws.send(JSON.stringify({ type: 'conversation_initiation_client_data', dynamic_variables: { opening: hi, who, who_note: note, house: this.g.room && this.g.room.park ? 'your park home at Sandy Bay' : 'your old family house, where Karen and Lisa grew up' } })); };
     ws.onmessage = (e) => { if (!live()) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } this.got(m); if (m.type === 'conversation_initiation_metadata') { clearTimeout(late); bad = 0; up.then(() => { if (live() && this.st === 'opening' && mic.open) { this.st = 'on'; this.g.sfx('notify', null, 0.35); } }); } };
-    ws.onclose = (e) => { clearTimeout(late); if (!live()) return; this.note('closed ' + e.code + ' ' + e.reason); if (this.st === 'opening' || (e.code !== 1000 && e.code !== 1005)) this.fail(/quota|credit|limit|exceed|payment/i.test(e.reason) ? 'limit' : 'line'); else this.drain(); };
+    ws.onclose = (e) => { clearTimeout(late); if (!live()) return; this.note('closed ' + e.code + ' ' + e.reason); if (this.st === 'opening' || (e.code !== 1000 && e.code !== 1005)) this.fail(/quota|credit|limit|exceed|payment/i.test(e.reason) && !/concurren/i.test(e.reason) ? 'limit' : 'line'); else this.drain(); };
   }
   // (she's said goodbye, or nobody's said anything for a while: whatever she's in the middle of saying is heard out first)
   drain(why = 'done', then = null) { const n = this.n; if (this.mic) this.mic.stop(); this.mic = null; this.st = 'bye'; setTimeout(() => { if (this.n === n && this.st === 'bye') { this.end(why); if (then) then(); } }, this.left() * 1000 + 300); }
@@ -218,11 +218,11 @@ export class NanTalk {
   // ---------------- the ear by her head (you're being heard), and the label on a screen ----------------
   makeEar() {
     const k = document.createElement('canvas'); k.width = k.height = 128; const x = k.getContext('2d'); x.fillStyle = '#1f9d55'; x.beginPath(); x.arc(64, 64, 58, 0, 7); x.fill(); x.lineWidth = 7; x.strokeStyle = '#fff'; x.stroke(); x.font = '68px "Apple Color Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('👂', 64, 70);
-    const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; const E = this.ear = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false })); E.renderOrder = 999; E.userData.live = true; E.visible = false;      // (the very kind of thing a speech bubble is, so its shader's been there all along; its picture's sent now)
-    const R = this.g.renderer; try { R.initTexture(t); R.compile(E, this.g.camera, this.g.scene); } catch (e) {} this.g.scene.add(E);
+    const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; const E = this.ear = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false })); E.renderOrder = 999; E.userData.live = true; E.visible = false;      // (the very kind of thing a speech bubble or a name is, so its shader's been there all along)
+    this.g.scene.add(E);
   }
   show(c, xr) {
-    const on = (this.st === 'on' || this.st === 'opening') && !this.floor; if (!on) { this.ear.visible = false; return; }
+    const on = !!this.mic && this.mic.open && !this.floor; if (!on) { this.ear.visible = false; return; }
     const p = this.g.player; c.headPos(_h); _d.set(-p.fwd.z, 0, p.fwd.x).normalize(); const E = this.ear, s = this.st === 'opening' ? 0.1 : 0.13 + Math.min(0.05, this.loud * 0.6);      // (it grows as you talk: you can see she's hearing you)
     E.visible = true; E.material.opacity = this.st === 'opening' ? 0.45 : this.left() > 0 ? 0.55 : 1; E.scale.setScalar(E.scale.x > 0.5 ? s : E.scale.x + (s - E.scale.x) * 0.3); E.position.set(_h.x + _d.x * 0.25, _h.y + 0.08, _h.z + _d.z * 0.25);
   }
@@ -238,7 +238,7 @@ export class NanTalk {
       else if (!this.on) { if (this.byMe && !refused() && this.flat < 2.8 && this.look > 0.6) s = '🔇 Nan can’t hear you'; }      // (turned off just now. Turned off before, or no said to the microphone? Not a word: it's in Settings)
       else if (this.clear && this.fit && !this.none && this.ok === 'ask') { s = '💬 Talk to Nan'; k = 'ask'; }
     }
-    if (!s && !this.chipS) return; const b = this.btn || (this.makeChip(), this.btn);
+    if (this.dead || (!s && !this.chipS)) return; const b = this.btn || (this.makeChip(), this.btn);
     if (s !== this.chipS) { this.chipS = s; b.hidden = !s; if (s) { this.lab.textContent = s; b.className = k; } this.px = this.py = -999; } if (!s || !c) return;
     // by her: over her middle, and kept off the edges, the words along the top and the buttons along the bottom
     c.headPos(_h); _h.y -= 0.5; const cam = this.g.camera; _d.copy(_h).applyMatrix4(cam.matrixWorldInverse); const back = _d.z > -0.05; _h.project(cam); const W = this.W, H = this.H, m = Math.min(130, W * 0.36), x = Math.max(m, Math.min(W - m, back ? W / 2 : (_h.x * 0.5 + 0.5) * W)), y = Math.max(150, Math.min(H - (H > W ? 330 : 150), back ? H : (0.5 - _h.y * 0.5) * H));

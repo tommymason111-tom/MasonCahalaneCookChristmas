@@ -469,8 +469,8 @@ function wakeNpc() { if (room.indoors && room.indoors(player.head.x, player.head
 // A PROPER GAME OF POOL (poolgame.js): fetched once you're by the clubhouse's table
 let pool = null, poolAsked = false;
 function wakePool() { poolAsked = true; import('./poolgame.js').then(m => { if (!W.dead) pool = game.pool = XM.pool = new m.PoolMatch(game); }).catch(e => console.warn('the pool game', e)); }
-// TALK TO NAN, out loud (nantalk.js): fetched the first time you're near her in Free Roam. Whatever stops the game (paused, the headset off, the menu, Next Player, starting again) shuts the line and the microphone there and then
-let talk = null, talkAsked = false; const quiet = (why) => { if (talk) talk.end(why); };
+// TALK TO NAN, out loud (nantalk.js): fetched the first time you're near her in Free Roam, once you've been in a few seconds (arriving has enough to do). Whatever stops the game (paused, the headset off, the menu, Next Player, starting again) shuts the line and the microphone there and then
+let talk = null, talkAsked = false, talkT = 0; const quiet = (why) => { if (talk) talk.end(why); };
 function wakeTalk() { const n = who('joan'); if (!n || Math.hypot(n.rag.root.x - player.head.x, n.rag.root.z - player.head.z) > 7) return; talkAsked = true; import('./nantalk.js').then(m => { if (!W.dead) talk = XM.talk = new m.NanTalk(game); }).catch(e => console.warn('nan talk', e)); }
 // thrown things hit people (light ones shove, hard ones knock them flat); sweets thrown to Nan are caught and eaten
 function hits() {
@@ -982,7 +982,7 @@ function frame(simDt) {
       if (d < 0.8 && !(dz && (dz.busy(cast[i]) || dz.busy(cast[j])))) { const w = cast[i].squeezing() ? cast[i] : cast[j].squeezing() ? cast[j] : null; if (w) { w.squeeze(w === cast[i] ? cast[j] : cast[i], dt); continue; } }      // (held up where there's only room for one: shoulder to shoulder, and past)
       if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / d, k = dz && dz.busy(cast[i]) ? 0 : dz && dz.busy(cast[j]) ? p : p / 2; a.root.x -= dx * k; a.root.z -= dy * k; b.root.x += dx * (p - k); b.root.z += dy * (p - k); } }
   }
-  if (talk) talk.update(dt0); else if (!talkAsked && XM.allIn && SEL.mode === 'roam') wakeTalk();
+  if (talk) talk.update(dt0); else if (!talkAsked && XM.allIn && SEL.mode === 'roam' && (talkT += dt0) > 3) wakeTalk();
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
   // (the little details you can press with a hand right at them. The doors are reach.js's: a handle that's lit up)
   if (xr && room.doorHands) { tapHands.length = 0; for (const h of player.hands) { h._doorWas = true; if (h.door || h.extra || h.heldPart) h._detWas = true; else tapHands.push(h); } pressHigh(player, details, tapHands); room.doorHands(tapHands); }
