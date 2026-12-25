@@ -1,0 +1,1 @@
+j_a2 87s along perdot 3.552 small 179 ms 341 draws 1059945 triangles; without the shadow picture 341 1059945
