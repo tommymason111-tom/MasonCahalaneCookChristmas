@@ -1,9 +1,10 @@
-syold 31s 1_sandybay clicked 17381 bytes {"at":"sandybay","frame":1713,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-syold 53s 2_tewkes clicked 16123 bytes {"at":"tewkes","frame":3468,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-syold 94s FAILED page.screenshot: Target crashed 
-Call log:
-[2m  - taking page screenshot[22m
-[2m  - waiting for fonts to load...[22m
-[2m  - fonts loaded[22m
-
-syold 94s PROBLEMS 1 CRASH
+syold 32s 1_sandybay clicked 17381 bytes {"at":"sandybay","frame":2290,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+syold 49s 2_tewkes clicked 16123 bytes {"at":"tewkes","frame":5584,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+syold 65s 3_sandybay clicked 17381 bytes {"at":"sandybay","frame":10092,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+syold 81s 4_tewkes clicked 16123 bytes {"at":"tewkes","frame":15583,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+syold 96s 5_sandybay clicked 17381 bytes {"at":"sandybay","frame":20663,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+syold 96s errors 0
+syold 96s PROBLEMS 1 warning see in TypeError: Cannot read properties of undefined (reading 'r')
+    at box (http://localhost:43811/js/things.js?v=f2899f4c61:144:162)
+    at Module.dress (http://localhost:43811/js/things.js?v=f2899f4c61:145:206)
+   
