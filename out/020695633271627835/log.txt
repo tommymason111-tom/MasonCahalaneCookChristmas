@@ -1,1 +1,10 @@
 gl_ce_s 0s old files js/lightfeet.js js/xmas/main.js js/xmas/teddy.js
+gl_ce_s 63s old programs 167, pictures 358, shapes 454, in the air -
+gl_ce_s 63s new programs 168, pictures 359, shapes 454, in the air -
+gl_ce_s 130s kitchen        old: 254 draws 670418 tris, js 4.00 ms, chip 395.9 ms, step 3.00 (slow ones 6.40) ms; new: 256 draws 675769 tris, js 4.20 ms, chip 404.9 ms, step 3.40 (slow ones 5.20) ms; chip 2.3%
+gl_ce_s 168s worktop        old: 183 draws 554011 tris, js 3.50 ms, chip 329.2 ms, step 3.20 (slow ones 5.50) ms; new: 189 draws 554207 tris, js 3.40 ms, chip 334.5 ms, step 3.70 (slow ones 6.40) ms; chip 1.6%
+gl_ce_s 200s table          old: 221 draws 665195 tris, js 2.90 ms, chip 320.5 ms, step 2.00 (slow ones 3.20) ms; new: 227 draws 671629 tris, js 3.00 ms, chip 315.0 ms, step 2.40 (slow ones 3.80) ms; chip -1.7%
+gl_ce_s 200s ALTOGETHER     old: 219.3 draws 629875 tris, js 3.47 ms, chip 348.5 ms, step 2.73 (slow ones 5.03) ms; new: 224.0 draws 633868 tris, js 3.53 ms, chip 351.5 ms, step 3.17 (slow ones 5.13) ms; chip 0.8%
+gl_ce_s 200s old programs 173
+gl_ce_s 201s new programs 174
+gl_ce_s 201s PROBLEMS 1 warning sharper: strips could not be checked
