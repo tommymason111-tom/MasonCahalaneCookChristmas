@@ -50,3 +50,38 @@ d_hand3 80s shirley 5 drop |  | waiting
 d_hand3 80s shirley 5 drop | Put the long spoon down first | let go left
 d_hand3 81s shirley 5 drop | Pick up a slice of lime | took
 d_hand3 82s shirley 5 drop | Put it on the edge of the glass | dropped
+d_hand3 82s shirley 5 drop | Pick up a cherry | took
+d_hand3 83s shirley 5 drop | Drop it on the top | dropped
+d_hand3 83s shirley 6  | There you are: a Shirley Temple! | took
+d_hand3 83s shirley MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":0.99,"on":["limeslice","cherry"],"cubes":7,"worst":40.7,"over40":1,"avg":6.1,"frames":1265}
+d_hand3 86s latte 0 brew | Get a tall latte glass | took
+d_hand3 86s latte 0 brew | Stand it under the left-hand spout | stood
+d_hand3 86s latte 0  | Press the orange button | pressed
+d_hand3 89s latte 0  | Here it comes... | waited
+d_hand3 89s latte 0  | Here it comes... | waited
+d_hand3 90s latte 0  | Here it comes... | waited
+d_hand3 91s latte 0  | Here it comes... | waited
+d_hand3 91s latte 0 brew | Pick up the coffee | took
+d_hand3 91s latte 0 brew | Back on the brown mat with it | stood
+d_hand3 92s latte 1 pour | Pick up the milk | took
+d_hand3 93s latte 1 pour | Tip it over the steel milk jug | half 0.50
+d_hand3 94s latte 1 pour | Keep pouring... | poured
+d_hand3 94s latte 2 steam |  | waiting
+d_hand3 94s latte 2 steam | Pick up the steel milk jug | took
+d_hand3 95s latte 2 steam | Hold it up to the thin steam pipe | up to the pipe
+d_hand3 96s latte 2 steam | Turn the steam tap | turned
+d_hand3 97s latte 2 steam | Up and down, nice and gently | steaming 0.55
+d_hand3 98s latte 2 steam | Up and down, nice and gently | steamed 0.00
+d_hand3 100s latte 3 strain |  | half 0.51
+d_hand3 100s latte 3 strain | Keep pouring... | poured
+d_hand3 100s latte 4 drop |  | waiting
+d_hand3 100s latte 4 drop | Put the steel milk jug down first | let go left
+d_hand3 101s latte 4 drop | Pick up the spoon | took
+d_hand3 102s latte 4 drop | Dip the spoon in the sugar | dipped true
+d_hand3 103s latte 4 drop | Tip it into the glass | tipped
+d_hand3 103s latte 5 stir | Put the spoon of sugar down first | let go left
+d_hand3 104s latte 5 stir | Pick up the spoon | took
+d_hand3 106s latte 5 stir | Put the spoon in the glass | stirred 0.00
+d_hand3 106s latte 6  | There you are: a latte! | took
+d_hand3 106s latte MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":0.86,"on":[],"cubes":0,"worst":53.6,"over40":2,"avg":6.8,"frames":1326}
+d_hand3 107s PROBLEMS 2 warning sharper: strips could not be checked
