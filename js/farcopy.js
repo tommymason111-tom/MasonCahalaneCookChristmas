@@ -46,11 +46,12 @@ export class Far {
   }
   next() {
     if (this.dead) return; const r = this.todo.shift(); if (!r) { this.stop(); return; } const g = r.near, had = this.same.get(g); if (had) { r.far = had; this.next(); return; }
-    this.now = r; const P = g.attributes.position.array.slice(), I = g.index ? new Uint32Array(g.index.array) : null, X = I ? [] : Object.keys(g.attributes).filter(k => k !== 'position').map(k => g.attributes[k].array.slice()); this.worker.postMessage([++this.n, P, I, X, OUT / r.size], [P.buffer, ...(I ? [I.buffer] : X.map(a => a.buffer))]);
+    this.now = r; const T = g.userData.twin, cut = (a) => T ? a.array.slice(T[0] * a.itemSize, (T[0] + T[1]) * a.itemSize) : a.array.slice(), P = cut(g.attributes.position), I = g.index ? new Uint32Array(g.index.array) : null, X = I ? [] : Object.keys(g.attributes).filter(k => k !== 'position').map(k => cut(g.attributes[k])); this.worker.postMessage([++this.n, P, I, X, OUT / r.size], [P.buffer, ...(I ? [I.buffer] : X.map(a => a.buffer))]);
   }
   got([n, out]) {
     const r = this.now; if (this.dead || n !== this.n || !r) return; const g = r.near; this.now = null;
-    if (out && out.length && out.length < r.n * 3 * 0.75) { const f = new THREE.BufferGeometry(); for (const [k, a] of Object.entries(g.attributes)) f.setAttribute(k, a); f.setIndex(new THREE.BufferAttribute(g.attributes.position.count > 65535 ? out : new Uint16Array(out), 1)); f.boundingBox = g.boundingBox; f.boundingSphere = g.boundingSphere; Object.assign(f.userData, g.userData, { shared: true, as: g.id }); r.far = f; this.same.set(g, f); this.made++; }
+    if (out && out.length && out.length < r.n * 3 * 0.75) { const T = g.userData.twin; if (T) for (let i = 0; i < out.length; i++) out[i] += T[0];      // (twin.js: only its plain part was sent)
+      const f = new THREE.BufferGeometry(); for (const [k, a] of Object.entries(g.attributes)) f.setAttribute(k, a); f.setIndex(new THREE.BufferAttribute(g.attributes.position.count > 65535 ? out : new Uint16Array(out), 1)); f.boundingBox = g.boundingBox; f.boundingSphere = g.boundingSphere; Object.assign(f.userData, g.userData, { shared: true, as: g.id }); r.far = f; this.same.set(g, f); this.made++; }
     setTimeout(() => this.next(), 30);
   }
   stop() { if (this.worker) { this.worker.terminate(); this.worker = null; } this.todo = []; this.now = null; }

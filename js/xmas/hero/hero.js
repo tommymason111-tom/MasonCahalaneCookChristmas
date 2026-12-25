@@ -66,7 +66,7 @@ class Hand {
 
 export class Hero {
   constructor(g, o) {
-    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.busy = null; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = null; this.lits = new Map(); this.waits = new Map(); this.stick = { x: 0, z: 0 }; this.noises = null; this.card = new Card(this); this.screen = new Screen(this); this.trunk = new Trunk(this);
+    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.busy = null; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = null; this.lits = new Map(); this.waits = new Map(); this.tones = new WeakMap(); this.stick = { x: 0, z: 0 }; this.noises = null; this.card = new Card(this); this.screen = new Screen(this); this.trunk = new Trunk(this);
     // (the dream's asked first, then us, then the little surprises: player.js wire.down)
     const P = g.player, was = P.claim, H = this; this.claim = P.claim = (h, k) => !!(was && was(h, k)) || (!H.dead && H.pressed(h, k)); this.wasClaim = was; }
   get xr() { return this.o.renderer.xr.isPresenting; }
@@ -75,17 +75,18 @@ export class Hero {
   can(id) { return !!WHO[id] && !this.busy && !this.calm && this.g.modeId === 'roam'; }
   // chosen on the wrist, on the screen, or at the trunk
   pick(id) { if (id === this.on) return; this.wear(id).then(y => { if (!y && !this.dead) { this.card.turned(); this.screen.turned(); } }); this.card.turned(); this.screen.turned(); }
-  get moves() { return this.info ? this.info.moves : []; }
+  // (his moves. One that doesn't work in the headset yet, vr: false, isn't on the wrist)
+  get moves() { const I = this.info, x = !!this.xr; if (this.mvOf !== I || this.mvXr !== x) { this.mvOf = I; this.mvXr = x; this.mv = !I ? [] : x ? I.moves.filter(m => m.vr !== false) : I.moves; } return this.mv || (this.mv = []); }
 
   // ---------------------------------------------------------------- into a suit, and out of it
   async wear(id) {
-    if (!WHO[id] || this.dead) return false; if (this.on === id || this.busy === id) return true; if (this.g.modeId !== 'roam' || this.calm) return false; const mine = this.busy = id;
+    if (!WHO[id] || this.dead) return false; if (this.on === id || this.busy === id) return true; if (this.g.modeId !== 'roam' || this.calm) return false; const mine = this.busy = id, T = this.took = [], t0 = performance.now(), lap = (n) => T.push(n + ' ' + Math.round(performance.now() - t0));      // (how long each bit of it took: for looking at)
     try {
-      const [m, fx, no, sm, su, sa] = await Promise.all([FILES[id](), import('./fx.js'), import('./noise.js'), import('./smash.js'), import('./suit.js'), import('./say.js')]); const gone = () => this.dead || this.busy !== mine; if (gone()) return false;
+      const [m, fx, no, sm, su, sa] = await Promise.all([FILES[id](), import('./fx.js'), import('./noise.js'), import('./smash.js'), import('./suit.js'), import('./say.js')]); const gone = () => this.dead || this.busy !== mine; if (gone()) return false; lap('files');
       if (!this.fx) { const f = new fx.Fx(this); await f.load(); if (gone()) { f.dispose(); return false; } this.fx = f; this.noises = no; } if (!this.smash) { this.smash = new sm.default(this); this.smash.load().catch(e => console.warn('hero smash', e)); }      // (every wall in the place gone through, a sliver a picture: he needn't wait for it, a punch does)
        if (!this.suit) this.suit = new su.default(this); if (!this.lines) { this.lines = new sa.default(this); await this.lines.load(); } if (gone()) return false;
-      const so = this.g.solid; for (let i = 0; so && !so.done && i < 900; i++) { so.tick(this.xr ? 2 : 6); await picture(); if (gone()) return false; }      // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
-      await this.suit.load(id); const h = new m.default(this); await h.load(); await this.card.pics.ahead(id, m.default.info.moves); if (gone()) return false;
+      lap('effects'); const so = this.g.solid; for (let i = 0; so && !so.done && i < 900; i++) { so.tick(this.xr ? 2 : 6); await picture(); if (gone()) return false; }      // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
+      lap('solid'); await this.suit.load(id); lap('suit'); const h = new m.default(this); await h.load(); lap('moves'); await this.card.pics.ahead(id, m.default.info.moves); lap('pictures'); if (gone()) return false;
       if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; return false; }
       this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); h.on(); this.lines.on(id); this.flash(id); this.say('on'); this.busy = null; this.card.turned(); this.screen.turned(); return true;
     } catch (e) { console.warn('hero ' + id, e); return false; } finally { if (this.busy === mine) this.busy = null; } }
@@ -105,7 +106,9 @@ export class Hero {
   move(dt) { if (this.on) this.body.move(dt); }
   update(dt) {
     this.t += dt; if (this.on && (this.calm || this.g.modeId !== 'roam')) { const D = this.o.driving, w = this.g.player.scale < 0.5 ? "You're too small for the suit: it's off" : D && D.driving ? "You can't drive in the suit: it's off" : "The suit's off for now"; this.off(); if (this.o.hud && this.o.hud.toast) this.o.hud.toast(w, 3); } this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); if (!this.on) return;
-    this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); this.reach(dt); this.guard(this.who, 'update', dt); this.guard(this.smash, 'update', dt); this.guard(this.suit, 'update', dt); this.guard(this.lines, 'update', dt); this.fx.update(dt); }
+    this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); this.reach(dt); this.guard(this.who, 'update', dt); this.guard(this.smash, 'update', dt); this.guard(this.suit, 'update', dt); this.guard(this, 'shade', dt); this.guard(this.lines, 'update', dt); this.fx.update(dt); }
+  // (his own bare hands, out in full sun: they bleached nearly white held up in front of the sky. They keep their colour: eased down outdoors, and back again in the house)
+  shade(dt) { const S = this.suit && this.suit.S; if (!S || !S.skins || !S.skins.size) return; const R = this.g.room, e = this.eye, out = R.indoors && R.indoors(e.x, e.z) && e.y < 3.2 ? 0 : 1; this.sun = this.sun == null ? out : this.sun + (out - this.sun) * Math.min(1, dt * 2.5); for (const m of S.skins.values()) { let c = this.tones.get(m); if (!c) this.tones.set(m, c = m.color.clone()); m.color.copy(c).multiplyScalar(1 - (S.J.bare && S.J.bare.skin ? 0.1 : 0.38) * this.sun); } }
   // (one that goes wrong says so once, and never stops the game)
   guard(it, f, a, b) { if (!it || !it[f]) return undefined; try { return it[f](a, b); } catch (e) { if (!it.bad) { it.bad = true; console.warn('hero ' + f, e); } return undefined; } }
 

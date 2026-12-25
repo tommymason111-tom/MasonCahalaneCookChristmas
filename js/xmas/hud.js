@@ -26,6 +26,7 @@ export class Hud {
       <div id="hud-toast"></div>
       <div id="hud-pausemenu" hidden><div class="pm"><div class="pm-ico">⏸️</div><h2>Paused</h2><div class="pm-sub" id="pm-sub"></div>
         <button class="primary" data-p="resume">▶ Back to Nan's</button>
+        <button data-p="big" hidden>🥧 Go back to normal size</button>
         <button class="row on" data-p="music"><span class="lbl">🎵 Carols</span><span class="sw"></span></button>
         <button class="row on" data-p="mute"><span class="lbl">🔈 Sound</span><span class="sw"></span></button>
         <button class="row on" data-p="headbob"><span class="lbl">🚶 Head bob</span><span class="sw"></span></button>
@@ -80,6 +81,7 @@ export class Hud {
     { const c = count(); m.querySelector('[data-p="book"] em').textContent = `${c.n} of ${c.all}`; }
     { const b = m.querySelector('[data-p="hero"]'), w = act.heroOn ? act.heroOn() : ''; b.hidden = !w; if (w) b.textContent = w; }      // (Jimmy's powers: hero/screen.js)
     if (act.where) $('#pm-sub').textContent = act.where();
+    m.querySelector('[data-p="big"]').hidden = !act.big;      // (only while you're tiny: extras/mincepie.js)
     const hb = m.querySelector('[data-p="headbob"]'); if (hb) { hb.hidden = !act.headBob; if (act.headBob) hb.classList.toggle('on', !!act.headBob()); }      // (the view's gentle bob and sway as you walk: off for comfort)
     m.onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const k = b.dataset.p;
       if (k === 'resume') $('#hud-pause').click(); else if (k === 'book') openBook(); else if (k === 'headbob') { if (act.headBob) b.classList.toggle('on', !!act.headBob(!act.headBob())); } else if (k === 'music') { b.classList.toggle('on', !!act.music()); } else if (k === 'mute') { this.muted = !this.muted; act.mute(this.muted); b.classList.toggle('on', !this.muted); b.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound'; } else act[k](); };

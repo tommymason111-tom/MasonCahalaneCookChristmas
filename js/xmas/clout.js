@@ -8,12 +8,13 @@
 //                            and it'd carry on well inside them. That's the whole difference, and it's the same for a slow slap as a quick one. (A really quick one that's pulled at the last
 //                            moment counts too.) A hand that's been resting on them has to come away before it can hit them, letting go or drawing back isn't a smack, an open hand held out low is for shaking, and both hands
 //                            going to the same person together is a hug. Not just after that hand's let go of something, nor in the middle of a handshake
+// (With your fist already shut, a slower one does: nobody goes to shake hands like that.)
 // One swing's one hit: that hand's got to come away again first.
 import * as THREE from 'three';
 import { swing } from './swing.js';
 const V = () => new THREE.Vector3(), _p = V(), _l = V(), _s = V(), _d = V(), _a = V(), _sh = V(), _hv = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix3(), _i = new THREE.Matrix4();
 // (how fast it has to be, metres a second, for how far off the outside of them the middle of your hand is as it goes by)
-const AT = [[0.05, 0.95], [0.07, 1.6], [0.12, 2], [0.2, 2.4], [0.27, 3]], FAR = AT[4][0], IN = 0.13, LATE = 0.08, TOP = 1.9, NEAR = 2.3, HUG = 2.6, HELD = 2.6;      // (IN: how far inside them it'd stop, to be a hit. TOP: this quick a moment ago, and it's a hit though it's pulled; NEAR: and though it stopped just short. HUG: quicker than anybody hugs. HELD: or than anybody holds a hand out)
+const AT = [[0.05, 0.95], [0.07, 1.6], [0.12, 2], [0.2, 2.4], [0.27, 3]], FAR = AT[4][0], IN = 0.13, LATE = 0.08, TOP = 1.9, NEAR = 2.3, HUG = 2.6, HELD = 2.3, GRAZE = 1.6;      // (IN: how far inside them it'd stop, to be a hit. TOP: this quick a moment ago, and it's a hit though it's pulled; NEAR: and though it stopped just short. HUG: quicker than anybody hugs. HELD: or than anybody holds a hand out. GRAZE: slower than this along the side of them's only brushing past)
 const need = (g) => { if (g <= AT[0][0]) return AT[0][1]; for (let i = 1; i < AT.length; i++) if (g <= AT[i][0]) { const a = AT[i - 1], b = AT[i]; return a[1] + (b[1] - a[1]) * (g - a[0]) / (b[0] - a[0]); } return 1e9; };
 // how far a point is off the outside of one of their bits: a ball (the head), a box (the chest, the hips), or a stick with round ends (arms and legs)
 function off(p, at) {
@@ -56,17 +57,19 @@ export class Clout {
     // (your elbow: back towards your shoulder from your hand, whichever way you're holding the controller)
     p.rig.localToWorld(_sh.copy(p.camera.position).setY(p.camera.position.y - 0.42));
     // (coming back towards you, and not flung: that's your hand on its way home, whoever's arm it brushes)
-    let who = null, part = null, bg = 9, thru = false; if (v < 3 && _p.subVectors(_sh, _a).normalize().dot(_d) > 0.55) { S.inW = S.inG = null; return; }
+    let who = null, part = null, bg = 9, thru = false; const fist = S.shut > 0.15, home = _p.subVectors(_sh, _a).normalize().dot(_d); if (home > 0.55 && (v < 3 || S.rest)) { S.inW = S.inG = null; return; }
     for (const c of this.o.everyone()) { if (c === S.who || !c.rag) continue; const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - _a.x) > 1.6 || Math.abs(r.z - _a.z) > 1.6 || Math.abs(r.y - _a.y) > 1.7) continue; if (this.o.leave && this.o.leave(c, h, v)) continue;
       const g0 = nearest(c, _a, k).g; let g = 9, q = null; for (let j = 1; j <= n; j++) { nearest(c, _p.copy(_a).addScaledVector(_d, len * j / n), k); if (near.g < g) { g = near.g; q = near.p; } }
       const to = (g0 - g) / len; if (Math.min(g, g0) < 0.34) { S.by = c; S.byT = t; }      // (to: how straight it's coming at them: 1 right at them, 0 along beside them)
-      if (S.rest === c ? g < 0.12 && v < 3.4 : g < 0.05 && v < 0.3) { S.rest = c; S.inW = null; continue; } else if (S.rest === c) S.rest = null;
-      // (however slowly: it's gone in one side of them and it's a good hand's width further on, so it went right through)
-      if (g > 0.05) { if (S.inW === c) S.inW = null; if (S.inG === c && g > 0.08) S.inG = null; } else if (g0 > 0.05) { if (S.inW !== c) { S.inW = c; S.inT = t; S.inn.copy(S.at); } } else if (t - S.inT > 0.45) { if (S.inW === c) S.inW = null; } else if (S.inW === c && v > 0.6 && !thru && S.inn.distanceTo(S.at) > 0.15) { thru = true; bg = -1; who = c; part = q; }
-      if (thru || to < 0.12) continue; if (S.shut < 0.03 && S.top < HELD && _d.y < 0.5 && _a.y < c.rag.parts.chest.body.position.y - 0.1 * k) continue;      // (an open hand, lower than their chest and not that quick: it's being held out to shake, or to give them something. Only right through them's a hit)
+      if (S.rest === c ? g < 0.12 && v < (home > 0 ? 3.4 : 2.4) : g < 0.05 && v < 0.3) { S.rest = c; S.inW = null; continue; } else if (S.rest === c) S.rest = null;
+      // (an open hand, lower than their chest and not that quick: it's being held out to shake, or to give them something. Only a long way through them's a hit)
+      const held = S.shut < 0.03 && S.top < HELD && _d.y < 0.5 && _a.y < c.rag.parts.chest.body.position.y - 0.1 * k;
+      // (however slowly: it's gone in one side of them and it's a good hand's width further on and not stopping, so it went right through)
+      if (g > 0.05) { if (S.inW === c) S.inW = null; if (S.inG === c && g > 0.08) S.inG = null; } else if (g0 > 0.05) { if (S.inW !== c) { S.inW = c; S.inT = t; S.inn.copy(S.at); } } else if (t - S.inT > 0.45) { if (S.inW === c) S.inW = null; } else if (S.inW === c && v > 0.6 && S.stop > 0.15 && !thru && S.inn.distanceTo(S.at) > (held ? 0.24 : 0.15)) { thru = true; bg = -1; who = c; part = q; }
+      if (thru || held || to < 0.12) continue;
       if (g > 0.09 && to > 0.3) { _p.lerp(_sh, Math.min(0.45, 0.17 * k / (_p.distanceTo(_sh) || 1))); nearest(c, _p, k); if (near.g + 0.05 < g) { g = near.g + 0.05; q = near.p; } }      // (your forearm)
-      const quick = g <= 0.05 ? S.top >= TOP : g <= 0.16 && S.top >= NEAR; if (v < need(g) * (quick ? 0.55 : 1)) continue;
-      if (g <= 0.05) { if (S.inG !== c) { S.inG = c; S.inL = 0; } S.inL += len; if (!(quick || v > 2.4) && (S.inL < LATE || S.stop < IN * (S.shut > 0.12 ? 0.6 : 1) + g)) continue; }      // (it's there: and, if it's a slow one, it has been for a couple of pictures)
+      const quick = g <= 0.05 ? S.top >= (fist ? 1.4 : TOP) : g <= 0.16 && S.top >= NEAR; if (v < need(g) * (quick ? 0.55 : 1)) continue;
+      if (g <= 0.05) { if (to < 0.5 && v < (fist ? 0.9 : GRAZE)) continue; if (S.inG !== c) { S.inG = c; S.inL = 0; } S.inL += len; if (!(quick || v > 2.4) && (S.inL < LATE || S.stop < IN * (S.shut > 0.12 ? 0.6 : 1) + g)) continue; }      // (it's there: and, if it's a slow one, it has been for a couple of pictures)
       else if (to > 0.5 && v < 3.2 && S.stop > g + 0.02) continue;      // (not yet, but it's on its way in: see where it's stopping when it gets there)
       else if ((g > 0.14 && to < 0.45) || v < 1.7 || (v < S.top * 0.76 && !quick) || (v < 2.4 && !quick && S.stop < 0.3)) continue;      // (going by, or pulled just short of them)
       if (g < bg) { bg = g; who = c; part = q; } }

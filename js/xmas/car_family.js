@@ -38,6 +38,11 @@ export class CarFamily {
     me.v *= 0.93; this.D.bump(soft ? 0.7 : Math.min(2.6, 1.3 + w * 0.08)); G.sfx(soft ? 'tackle' : 'bonk', c.pos, soft ? 0.5 : 0.9); G.words.show(pick(soft ? ['OOF!', 'WHOOPS!', 'OOPS!'] : ['BONK!', 'BOSH!', 'WALLOP!', 'WHOOPS!', 'BOINK!']), c.headPos(V()).add({ x: 0, y: 0.35, z: 0 }), '#ffd400', 0.26, 1.1);
     if (first) { if (!soft) c.say(c.banks.launched ? 'launched' : 'Waaaaaah!', 6); c.pendingLine = pick(AFTER[c.id] || ["I'm all right!"]); }
   }
+  // thrown clear of a car that's gone up (dream/guns_cars.js), from (x, z), this fast. Up again in a minute, and none the worse
+  fling(c, x, z, vx, vy, vz) {
+    const G = this.g, r = c.rag, H = G.life; if (H && c.habit) H.habits.stop(c); let S = this.L.get(c); if (!S) { S = { c, back: [] }; this.L.set(c, S); if (!c.sandy) this.free(S); } S.hitT = this.t; S.air = 0.01; S.rideT = 0; S.up = 0; r.placeAt(x, z, Math.atan2(vx, vz));
+    if (c.state !== 'ko') c.knockOut('hit'); else if (r.mode !== 'ragdoll') r.setMode('ragdoll', 0); c.state = 'ko'; c.stateT = 0; r.flung = true; r.shove(vx, vy, vz); G.sfx('tackle', c.pos, 0.6); c.say(c.banks.launched ? 'launched' : 'Waaaaaah!', 6); c.pendingLine = pick(AFTER[c.id] || ["I'm all right!"]);
+  }
   // out of Nan's fence for a bit
   free(S) {
     const c = S.c, r = c.rag, room = this.g.room, P = room.park; if (!P || !P.push) return; const near = r.constrain, me = { x: r.root.x, z: r.root.z }; S.back.push(own(c, 'room'), own(r, 'constrain'));

@@ -23,8 +23,8 @@ void main() { float t = uT - iA.w, l = iV.w, e = t / l; vP = position.xy; vR = v
   m.xy += position.xy * big; gl_Position = projectionMatrix * m; vA = near * min( 1.0, t * 16.0 ) * ( 1.0 - smoothstep( 0.30, 1.0, e ) ); vL = 0.86 + 0.14 * fract( s * 7.7 ); vS = ( viewMatrix * vec4( uSun, 0.0 ) ).xyz; }`,
       fragmentShader: /* glsl */`uniform sampler2D uTex; uniform vec3 uLight; varying vec2 vP, vR; varying float vA, vL, vH; varying vec3 vS;
 void main() { vec4 c = texture2D( uTex, vP * 0.5 + 0.5 ); float a = c.a * vA * smoothstep( -0.02, 0.24, vH ); if ( a < 0.006 ) discard;
-  vec2 q = c.rg * 2.0 - 1.0; q = vec2( q.x * vR.x + q.y * vR.y, - q.x * vR.y + q.y * vR.x ) * 0.92; vec3 n = vec3( q, sqrt( max( 0.05, 1.0 - dot( q, q ) ) ) ); float lit = dot( n, vS ) * 0.62 + q.y * 0.16 + 0.34, deep = smoothstep( 0.05, 0.6, c.b );
-  vec3 k = mix( vec3( 0.27, 0.30, 0.37 ), vec3( 0.99, 0.995, 1.0 ), smoothstep( -0.06, 0.98, lit ) * ( 0.42 + 0.58 * deep ) ) * vL; gl_FragColor = vec4( uLight * k, a );
+  vec2 q = c.rg * 2.0 - 1.0; q = vec2( q.x * vR.x + q.y * vR.y, - q.x * vR.y + q.y * vR.x ) * 0.92; vec3 n = vec3( q, sqrt( max( 0.05, 1.0 - dot( q, q ) ) ) ); float lit = dot( n, vS ) * 0.46 + q.y * 0.24 + 0.50, deep = smoothstep( 0.05, 0.6, c.b );
+  vec3 k = mix( vec3( 0.36, 0.39, 0.47 ), vec3( 0.99, 0.995, 1.0 ), smoothstep( -0.06, 0.98, lit ) * ( 0.42 + 0.58 * deep ) ) * vL; gl_FragColor = vec4( uLight * k, a );
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }` });

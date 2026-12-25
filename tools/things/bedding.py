@@ -12,9 +12,17 @@ def loop(t, w, d, z, r, rad, stuff, cy=0.0, n=4): O, K = rrect(w, d, r, n); t.co
 def castors(t, w, d, h, cy=0.0):
     for sx in (-1, 1):
         for sy in (-1, 1): x, y = sx * (w / 2 - 0.08), cy + sy * (d / 2 - 0.10); t.turned([(x, y, h * 0.55), (x, y, h)], [0.007, 0.007], Stuff('metal', '#9a9da2'), 4); t.turned([(x + k, y, h * 0.42) for k in (-0.011, 0.011)], [h * 0.42, h * 0.42], Stuff('gloss', '#232325'), 8, (True, True), A=(0, 0, 1))
-def drape(t, C, stuff, la=None, lb=None, lift=0.0, flat=0.0, fn=None, uvk=1.0, tint=None, turn=False, at=None):
+def drape(t, C, stuff, la=None, lb=None, lift=0.0, flat=0.0, fn=None, uvk=1.0, tint=None, turn=False, at=None, corners=False):
     """a sheet of cloth lying as C says: its lines across (la) and down (lb)"""
-    A, B = np.meshgrid(np.array(la if la is not None else C.la, 'f8'), np.array(lb if lb is not None else C.lb, 'f8')); f = fn or (lambda a, b: C.P(a, b, lift, flat)); F = lambda a, b: f(a.ravel(), b.ravel()).reshape(a.shape + (3,)); e = 0.022; lo, hi = B.min(), B.max(); N = unit(np.cross(F(A + e, B) - F(A - e, B), F(A, np.maximum(B - e, lo)) - F(A, np.minimum(B + e, hi)))); uv = np.stack([A, B] if not turn else [B, A], -1) * uvk; t.grid(F(A, B), uv + np.array(at or (0, 0)), stuff, N, tint=tint, at=(0, 0) if at else None)
+    A, B = np.meshgrid(np.array(la if la is not None else C.la, 'f8'), np.array(lb if lb is not None else C.lb, 'f8')); f = fn or (lambda a, b: C.P(a, b, lift, flat)); F = lambda a, b: f(a.ravel(), b.ravel()).reshape(a.shape + (3,)); e = 0.022; lo, hi = B.min(), B.max(); N = lambda A, B: unit(np.cross(F(A + e, B) - F(A - e, B), F(A, np.maximum(B - e, lo)) - F(A, np.minimum(B + e, hi))))
+    if not corners: uv = np.stack([A, B] if not turn else [B, A], -1) * uvk; t.grid(F(A, B), uv + np.array(at or (0, 0)), stuff, N(A, B), tint=tint, at=(0, 0) if at else None); return
+    # (a patterned one: round the two hanging corners each side's own pattern goes on to the middle of the corner, where they meet as they would at a seam. Going by the flat cloth it was squeezed to stripes there)
+    M = np.abs(A) <= C.hwi + 1e-9; ia = np.where(M[0])[0]; ib = np.where(B[:, 0] <= C.BL + 1e-9)[0]; put = lambda A, B, uv: t.grid(F(A, B), uv * uvk, stuff, N(A, B), tint=tint)
+    q = slice(ia[0], ia[-1] + 1); put(A[:, q], B[:, q], np.stack([A[:, q], B[:, q]], -1))
+    for q in (slice(0, ia[0] + 1), slice(ia[-1], A.shape[1])): r = slice(0, ib[-1] + 1); put(A[r, q], B[r, q], np.stack([A[r, q], B[r, q]], -1))
+    l = np.array(C.lines); g = np.arange(len(l)); fr = np.linspace(0, 1, 4); G, K = np.meshgrid(g, fr, indexing='ij'); far = l[G]; near = np.interp(G * K, g, l); R = np.where(far < C.R * 1.6, np.minimum(far, C.R), C.R + 0.012); arc = K * math.pi / 4 * R
+    for s in (-1, 1):
+        for side in (0, 1): a, b = (far, near) if side else (near, far); a_, b_ = s * (C.hwi + a), C.BL + b; uv = np.stack([a_, C.BL + arc] if side else [s * (C.hwi + arc), b_], -1); w = 1 if (s > 0) == bool(side) else -1; put(a_[:, ::w], b_[:, ::w], uv[:, ::w])
 def hem(t, C, off, r, stuff, k=1):
     """a line of piping round a duvet's hem, `off` up from it"""
     q = C.D - off; A, B = C.hwi + q, C.BL + q; L = np.array(C.lb)[2:]; L = L[L <= C.BL + 1e-6]; a_ = np.array([v for v in C.la if abs(v) <= C.hwi + 1e-6]); c5 = lambda p, q: list(np.linspace(p, q, 6)[1:])
@@ -28,22 +36,24 @@ def strip(t, C, y0, y1, stuff, lift, down=None, flat=0.0, wob=0.004, ny=3, turn=
 def lying(t, at, rot, w, h, thick, stuff, pipe, seed, n=8, nb=3, uvk=1.0, pr=0.0045):
     with t.at(*at, *rot):
         with t.at(rx=-90): t.pillow(w, h, thick, stuff, pipe, n, nb, seed=seed, pr=pr, pinch=0.030, uvk=uvk, pts=3.0, pc=3, full=0.50, corner=0.09)
-def tufted(t, w, z0, z1, y, stuff, nx, dz, deep, edge, btn, zb, r=0.014):
+def tufted(t, w, z0, z1, y, stuff, nx, dz, deep, edge, btn, zb, r=0.014, foot=False):
     """a buttoned headboard's padded front, facing -y: nx diamonds across, their rows dz apart, pleated from button to button; down to zb (below there it's behind the bed)"""
-    X, Z = w / 2 - edge, z1 - edge; dx = 2 * X / nx; ny = math.ceil((Z - zb) / dz); g = np.array([0, 0.13, 0.87, 1.0]); q, p = np.meshgrid(g, g, indexing='ij'); m = t.J[stuff.tile]['m'][0] * stuff.big; at = lambda i, j: np.array((-X + i * dx / 2, Z - j * dz))
+    X, Z = w / 2 - edge, z1 - edge; dx = 2 * X / nx; Zf = z0 + edge; dz = (Z - Zf) / round((Z - Zf) / dz) if foot else dz; ny = round((Z - Zf) / dz) if foot else math.ceil((Z - zb) / dz); g = np.array([0, 0.13, 0.87, 1.0]); q, p = np.meshgrid(g, g, indexing='ij'); m = t.J[stuff.tile]['m'][0] * stuff.big; at = lambda i, j: np.array((-X + i * dx / 2, Z - j * dz))
     H = lambda a, b: (np.clip(np.sin(math.pi * np.clip(a, 0, 1)), 0, 1) * np.clip(np.sin(math.pi * np.clip(b, 0, 1)), 0, 1)) ** 0.42
     for j in range(-1, ny):
         for i in range(-1 + (j % 2 == 0), 2 * nx, 2):      # (one diamond: its top, its two sides, its foot. At the border it's half a one)
             i0 = i + (1 if j % 2 == 0 else 0) - (1 if j % 2 == 0 else 0); T, L, R, B = at(i + 1, j), at(i, j + 1), at(i + 2, j + 1), at(i + 1, j + 2); c = lambda v: np.array((min(max(v[0], -X), X), min(v[1], Z))); mid = (T + B) / 2
             if mid[0] < -X - 1e-6 or mid[0] > X + 1e-6 or mid[1] > Z + 1e-6: continue
             if j == -1: T = np.array((mid[0], Z))
+            if foot and j == ny - 1: B = np.array((mid[0], Zf))
             if i == -1: L = np.array((-X, mid[1]))
             if i == 2 * nx - 1: R = np.array((X, mid[1]))
             f = lambda a, b: (T[None, None] * ((1 - a) * (1 - b))[..., None] + R[None, None] * (a * (1 - b))[..., None] + L[None, None] * ((1 - a) * b)[..., None] + B[None, None] * (a * b)[..., None]); G_ = lambda a, b: np.concatenate([f(a, b)[..., :1], (y + deep * (1 - H(a, b)))[..., None], f(a, b)[..., 1:]], -1); e = 0.06; A = lambda v: np.clip(v, 0.03, 0.97)
             half = T[1] == Z and j == -1 or L[0] == -X and i == -1 or R[0] == X and i == 2 * nx - 1; N = unit(np.cross(G_(A(p) + e * 0.5, A(q)) - G_(A(p) - e * 0.5, A(q)), G_(A(p), A(q) - e * 0.5) - G_(A(p), A(q) + e * 0.5))); P = G_(p, q); N = np.where(N[..., 1:2] > 0, -N, N); t.grid(P, P[..., [0, 2]], stuff, N)
     ed = [(0.0, 0.032), (0.003, 0.009), (0.014, 0.0), (edge - 0.012, 0.0), (edge - 0.002, 0.010), (edge, deep)]; ed = np.array(ed); hh = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ed, axis=0), axis=1))]; T_ = unit(np.gradient(ed, axis=0)); xs = np.linspace(-1, 1, 5)      # (a plain roll round the outside of it)
     t.grid([[(x * (w / 2 - i), y + d, z1 - i) for i, d in ed] for x in xs], [[(h, x * w / 2) for h in hh] for x in xs], stuff, [[(0, -k[0], k[1] * -1 if False else -k[1]) for k in T_]] * 5)
-    for s in (-1, 1): zs = np.linspace(0, 1, 4); t.grid([[(s * (w / 2 - i), y + d, z0 + (z1 - i - z0) * z) for i, d in ed] for z in zs], [[(h, z * (z1 - z0)) for h in hh] for z in zs], stuff, [[(-s * k[1], -k[0], 0) for k in T_]] * 4)
+    if foot: t.grid([[(x * (w / 2 - i), y + d, z0 + i) for i, d in ed] for x in xs], [[(h, x * w / 2) for h in hh] for x in xs], stuff, [[(0, -k[0], -k[1]) for k in T_]] * 5)
+    for s in (-1, 1): zs = np.linspace(0, 1, 4); t.grid([[(s * (w / 2 - i), y + d, z0 + (i if foot else 0) + (z1 - i - z0 - (i if foot else 0)) * z) for i, d in ed] for z in zs], [[(h, z * (z1 - z0)) for h in hh] for z in zs], stuff, [[(-s * k[1], -k[0], 0) for k in T_]] * 4)
     for j in range(0, ny):
         for i in range((j + 1) % 2, 2 * nx + 1, 2):
             v = at(i, j)

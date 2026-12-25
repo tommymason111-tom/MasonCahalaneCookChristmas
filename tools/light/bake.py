@@ -131,7 +131,7 @@ def LIGHTS(m):
         p = l['p']
         t = H.get('lamps', {}).get(i, {}); dn = H.get('down')
         if dn and abs(l['s'] - dn['s']) < 1e-4:
-            if inside(m, p[0], p[2]): o.append(dict(p=[p[0], p[1] - 0.03, p[2]], c=dn['c'], w=dn['w'], r=dn['r'], lot='lamps', spot=(dn['angle'], dn['blend'])))
+            if inside(m, p[0], p[2]): o.append(dict(p=[p[0], p[1] - 0.03, p[2]], c=dn['c'], w=t.get('w', dn['w']), r=dn['r'], lot='lamps', spot=(dn['angle'], dn['blend'])))
             continue
         if x0 < p[0] < x1 and z0 < p[2] < z1 and p[1] < 2.15 + FLOOR and l['s'] >= 0.02 and np.linalg.norm(at - p, axis=1).min() > 0.6: o.append(dict(p=p, c=l['c'], w=t.get('w', 7.0 if l['s'] > 0.025 else 2.5), r=l['s'], lot='tables'))
     o += [dict(q) for q in H.get('more', [])]

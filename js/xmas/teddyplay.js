@@ -163,7 +163,7 @@ export class Play {
 
   // ---------------- a cuddle ----------------
   lift(h, hands) {
-    const td = this.td, H = this.hold, P = this.g.player; if (!this.free) return; if (this.F.on) this.F.off(); this.enter('held'); this.noPaw(); this.pose = null; this.rolled = 0; this.holding = true; this.spit(false); H.flat = !hands; H.hands[0] = H.hands[1] = null; H.k = 0; H.t = 0; H.down = 0; H.lick = 2.2; H.from.set(td.x, this.B.root.position.y, td.z); H.yaw0 = td.yaw; H.x = td.x; H.y = H.from.y; H.z = td.z; H.yaw = td.yaw;
+    const td = this.td, H = this.hold, P = this.g.player; if (!this.free || P.scale < 0.5) return; if (this.F.on) this.F.off(); this.enter('held'); this.noPaw(); this.pose = null; this.rolled = 0; this.holding = true; this.spit(false); H.flat = !hands; H.hands[0] = H.hands[1] = null; H.k = 0; H.t = 0; H.down = 0; H.lick = 2.2; H.from.set(td.x, this.B.root.position.y, td.z); H.yaw0 = td.yaw; H.x = td.x; H.y = H.from.y; H.z = td.z; H.yaw = td.yaw;
     if (hands) { this.take(h); for (const o of hands) if (o !== h) { const S = this.hand[hands.indexOf(o)]; if (S.on && o.grabbing && !o.held && !o.extra) this.take(o); } }
     // (across you, whichever way round he was already, with his face towards you)
     const f = P.fwd, yaw = atan2(f.x, f.z); H.side = wrap(td.yaw - yaw) > 0 ? 1 : -1; this.mid(H.p); this.g.sfx('aww', td.pos, 0.3); td.happyT = 4; for (const S of this.hand) S.held = 0; this.tell('down', 'Let go and Teddy goes back down on his feet', 4);
