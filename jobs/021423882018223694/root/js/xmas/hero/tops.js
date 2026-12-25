@@ -31,7 +31,7 @@ export class Tops {
     const P = this.P, R = this.room; this.what = 'ground'; if (!P) return (R.floorAt ? R.floorAt(x, z) : 0) || 0; let y = P.ground(x, z), seen = null;
     for (const b of P.stops.at(x, z)) { if (b.home) { if (b.home === seen) continue; seen = b.home; const m = this.home(b.home.d); if (!m) continue; const dx = x - b.home.x, dz = z - b.home.z, h = m.at(dx * b.c - dz * b.s, dx * b.s + dz * b.c); if (h > y) { y = h; this.what = 'home'; } continue; }
       if (b.y1 <= y || (b.car && b.car.gone)) continue; const dx = x - b.x, dz = z - b.z, u = dx * b.c - dz * b.s, v = dx * b.s + dz * b.c; if (u < b.x0 || u > b.x1 || v < b.z0 || v > b.z1) continue; y = b.y1; this.what = b.car ? 'car' : 'wall'; }
-    if (P.field('walk', x, z) !== null && P.last) for (const b of P.last.s.boxes) { if (b.y1 <= y) continue; const dx = x - b.x, dz = z - b.z; if (dx * dx + dz * dz > b.r * b.r || Math.abs(dx * b.c - dz * b.s) > b.w / 2 || Math.abs(dx * b.s + dz * b.c) > b.d / 2) continue; y = b.y1; this.what = 'post'; this.post = b; }
+    if (P.field('walk', x, z) !== null && P.last) for (const b of P.last.s.boxes) { if (b.y1 <= y) continue; const dx = x - b.x, dz = z - b.z; if (dx * dx + dz * dz > b.r * b.r || Math.abs(dx * b.c - dz * b.s) > b.w / 2 || Math.abs(dx * b.s + dz * b.c) > b.d / 2) continue; y = b.y1; this.what = 'post'; }
     if (P.built) for (const b of P.built) { if ((b.x - x) ** 2 + (b.z - z) ** 2 > b.r * b.r) continue; for (const m of this.build(b)) { const h = m.at(x, z); if (h > y + 0.05) { y = h; this.what = 'building'; } } }
     if (trees) for (const t of this.near(x, z)) if ((t.x - x) ** 2 + (t.z - z) ** 2 < t.trunk * t.trunk && t.y + t.h * 0.6 > y) { y = t.y + t.h * 0.6; this.what = 'tree'; this.tree = t; }
     return y; }

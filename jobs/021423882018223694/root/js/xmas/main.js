@@ -607,7 +607,7 @@ function updateZoom(dt) {
   // sprinting: the view widens a touch (a gentle kick, eased; off with HEAD BOB)
   const runK = player.sprint && player.flatMove && Math.hypot(player.flatMove.x, player.flatMove.z) > 0.3 && player.headBob !== false && !player.seated ? 1 : 0;
   zoom.run = (zoom.run || 0) + (runK - (zoom.run || 0)) * Math.min(1, dt * 4);
-  const fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(zoom.base * (1 + 0.07 * zoom.run + 0.13 * (player.rush || 0)) / 2)) / zoom.k));
+  const fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(zoom.base * (1 + 0.07 * zoom.run) / 2)) / zoom.k));
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
   player.zoomK = zoom.k;
 }
