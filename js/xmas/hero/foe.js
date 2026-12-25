@@ -17,7 +17,7 @@
 //   F.muzzle(f, out)  the end of the arm it points      F.eye(f, out)  its eye      F.chest(f, out)
 //   F.onDone = (f, how) 'cut' | 'smash' | 'left'      F.onStep = (f, foot, k)      F.onCut = (f, part, point)      F.list (the live ones), F.pieces      F.leave(f): gone, nothing said but onDone 'left'
 //   F.update(dt), F.clear(), F.dispose()
-//   A SET OF SOMETHING ELSE   new Foes(H, { kinds, shape, name, most (slots), tris (all of them together), bits (what's lying about), flesh })      kinds: like KINDS (each also eye, chest, muzzle [x, y, z], poses, aims, grip: foe_move.js); shape: async () => as foe_shape.js's.
+//   A SET OF SOMETHING ELSE   new Foes(H, { kinds, shape, name, most (slots), tris (all of them together), bits (what's lying about), crowd (how many on their feet at once), flesh })      kinds: like KINDS (each also eye, chest, muzzle [x, y, z], poses, aims, grip: foe_move.js); shape: async () => as foe_shape.js's.
 //             flesh: people. No sparks, smoke, glow or wires: F.spray(point, dir, n) is red drops. Lose anything and that's them done, at once (being held by you, when you let go)
 import * as THREE from 'three';
 import { KINDS } from './foe_rig.js'; import { Batch } from './foe_mesh.js'; import { shape } from './foe_shape.js'; import { begin, move, wrap } from './foe_move.js'; import { Piece } from './foe_bits.js'; import { Loose } from './foe_loose.js';
@@ -30,7 +30,7 @@ class Robot {
   constructor(kind, K, x, z, yaw) { this.K = K; this.kind = kind; this.name = K.name; this.tall = K.tall; this.pos = V().set(x, 0, z); this.vel = V(); this.yaw = yaw; this.pose = K.flies ? 'fly' : 'stand'; this.alive = true; this.piece = this.own = false; this.slow = 1; this.has = { head: true, armL: true, armR: true, legL: true, legR: true }; this.slot = new Int16Array(K.n).fill(-1); this.P = K.parts.map(V); this.Q = K.parts.map(Q); this.open = new Float32Array(K.n); this.pull = new Float32Array(K.n); this.fwd = V(); this.lookAt = this.target = null; this.t = 0; this.eyeK = 0; this.hot = 0; this.mid = V(); this.r = K.r; this.lod = 0; this.d2 = 0; this.blind = 0; this.crawls = this.grab = false; this.air = null; this.hopT = 0; this.spark = 0; this.dead = 0; } }
 
 export class Foes {
-  constructor(H, set = {}) { this.H = H; this.set = { kinds: KINDS, shape, tris: TRIS, bits: BITS, flesh: false, ...set }; this.list = []; this.pieces = Array.from({ length: PIECES + 2 }, () => new Piece()); this.t = 10; this.n = 0; this.onDone = this.onStep = this.onCut = this.onHit = null; this.res = { f: null, part: '', limb: '', point: V(), dist: 0, i: 0 }; this.B = null; this.beams = new Map(); this.strokes = []; this.order = []; this.R = H.g.room; this.dead = false; }
+  constructor(H, set = {}) { this.H = H; this.set = { kinds: KINDS, shape, tris: TRIS, bits: BITS, crowd: MOST, flesh: false, ...set }; this.list = []; this.pieces = Array.from({ length: PIECES + 2 }, () => new Piece()); this.t = 10; this.n = 0; this.onDone = this.onStep = this.onCut = this.onHit = null; this.res = { f: null, part: '', limb: '', point: V(), dist: 0, i: 0 }; this.B = null; this.beams = new Map(); this.strokes = []; this.order = []; this.R = H.g.room; this.dead = false; }
   // (what's underfoot: the top of a rug, a deck, a step)
   floor(x, z) { const R = this.R; return (R.floorTop ? R.floorTop(x, z) : R.floorAt ? R.floorAt(x, z) : 0) || 0; }
   // the first solid thing that way, or null
@@ -41,7 +41,7 @@ export class Foes {
 
   // ---------------------------------------------------------------- one more of them
   spawn(kind, x, z, yaw = 0) {
-    if (!this.B || !this.set.kinds[kind] || this.list.length >= MOST) return null; const f = new Robot(kind, this.set.kinds[kind], x, z, yaw), K = f.K; f.pos.y = this.floor(x, z) + (K.flies ? 2 : 0);
+    if (!this.B || !this.set.kinds[kind] || this.list.length >= this.set.crowd) return null; const f = new Robot(kind, this.set.kinds[kind], x, z, yaw), K = f.K; f.pos.y = this.floor(x, z) + (K.flies ? 2 : 0);
     for (let i = 0; i < K.n; i++) { let s = this.B.take(kind, i); if (s < 0) { this.oldest(true); s = this.B.take(kind, i); } f.slot[i] = s; } this.bind(f); begin(f, this); move(f, 1 / 60, this); this.list.push(f); this.look(f); return f; }
   // (what each bit of it hangs off, for the soft joints)
   bind(o) { if (!this.B.shape.soft) return; const K = o.K; for (let i = 0; i < K.n; i++) if (o.slot[i] >= 0) { const u = K.parts[i].up; this.B.link(o.slot[i], u >= 0 ? o.slot[u] : -1); } }
