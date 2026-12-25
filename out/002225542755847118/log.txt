@@ -1,8 +1,0 @@
-fs1 57s ready on mighty powers true broke false
-fs1 57s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 1, first winnie, teddy true, crowds none
-fs1 74s ready sunny, neighbours winnie
-fs1 75s sun ball winnie: 2 pieces, off at uLegL
-fs1 87s sunbeam winnie: YES after 0.18 2 pieces, off at lArmR
-fs1 88s the family lisa whole, joan whole, tommy whole, charli whole, karen whole, paul whole, michael whole, sophie whole
-fs1 88s suit off in bits 0
-fs1 88s no errors
