@@ -15,8 +15,6 @@ export class Solid {
   constructor(scene, skip) { this.scene = scene; this.skip = skip; this.done = false; this.job = this.build(); this.t = 0; this.mark = 0; this.gaps = []; }
   // (a hole's been knocked through here: hero/smash.js. n: which way the wall faces (0 x, 2 z), d0..d1 from one side of it to the other, has(along, up))
   gap(x, y, z) { for (const h of this.gaps) { const d = h.n ? z : x; if (d > h.d0 && d < h.d1 && h.has(h.n ? x : z, y)) return true; } return false; }
-  // (a telephone wire, or an aerial: long, and no thicker than your finger, and up over your head. Nobody's stopped by one, or stands on it: they go through it, on the end of a line or flying. hero/body.js)
-  wire(v) { const ax = v[3] - v[0], ay = v[4] - v[1], az = v[5] - v[2], bx = v[6] - v[0], by = v[7] - v[1], bz = v[8] - v[2], l = Math.max(ax * ax + ay * ay + az * az, bx * bx + by * by + bz * bz); if (l < 0.09) return false; const x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx; return x * x + y * y + z * z < l * 0.0006; }
   // a bit more sorting, for this many milliseconds. True once it's ready
   tick(ms) { if (this.done) return true; const end = performance.now() + ms; do { if (this.job.next().done) { this.done = true; this.job = null; break; } } while (performance.now() < end); return this.done; }
   // (the cheap houses along Tewkes Road, a row of them made in one go: each one's as solid as the ones done properly. Nothing smaller than a house counts)
@@ -39,7 +37,7 @@ export class Solid {
         let lx = 1e9, ly = 1e9, lz = 1e9, hx = -1e9, hy = -1e9, hz = -1e9;
         for (let k = 0; k < 3; k++) { const j = ia ? ia[i + k] : i + k, a = pa ? pa[j * 3] : P.getX(j), b = pa ? pa[j * 3 + 1] : P.getY(j), c = pa ? pa[j * 3 + 2] : P.getZ(j), x = e[0] * a + e[4] * b + e[8] * c + e[12], y = e[1] * a + e[5] * b + e[9] * c + e[13], z = e[2] * a + e[6] * b + e[10] * c + e[14]; v[k * 3] = x; v[k * 3 + 1] = y; v[k * 3 + 2] = z;
           if (x < lx) lx = x; if (x > hx) hx = x; if (y < ly) ly = y; if (y > hy) hy = y; if (z < lz) lz = z; if (z > hz) hz = z; }
-        if (hy < LOW || ly > TOP || (ly > 2.7 && this.wire(v))) continue; const X0 = Math.max(0, Math.floor((lx - x0) / CELL)), X1 = Math.min(nx - 1, Math.floor((hx - x0) / CELL)), Y0 = Math.max(0, Math.floor((ly - LOW) / CELL)), Y1 = Math.min(ny - 1, Math.floor((hy - LOW) / CELL)), Z0 = Math.max(0, Math.floor((lz - z0) / CELL)), Z1 = Math.min(nz - 1, Math.floor((hz - z0) / CELL)); if (X1 < X0 || Y1 < Y0 || Z1 < Z0) continue;
+        if (hy < LOW || ly > TOP) continue; const X0 = Math.max(0, Math.floor((lx - x0) / CELL)), X1 = Math.min(nx - 1, Math.floor((hx - x0) / CELL)), Y0 = Math.max(0, Math.floor((ly - LOW) / CELL)), Y1 = Math.min(ny - 1, Math.floor((hy - LOW) / CELL)), Z0 = Math.max(0, Math.floor((lz - z0) / CELL)), Z1 = Math.min(nz - 1, Math.floor((hz - z0) / CELL)); if (X1 < X0 || Y1 < Y0 || Z1 < Z0) continue;
         for (let k = 0; k < 3; k++) { V[nt * 9 + k * 3] = cl((v[k * 3] - cx) * Q); V[nt * 9 + k * 3 + 1] = cl(v[k * 3 + 1] * Q); V[nt * 9 + k * 3 + 2] = cl((v[k * 3 + 2] - cz) * Q); }
         side[nt] = sd === THREE.DoubleSide ? 0 : (sd === THREE.BackSide) !== flip ? -1 : 1;
         for (let a = X0; a <= X1; a++) for (let b = Y0; b <= Y1; b++) for (let c = Z0; c <= Z1; c++) { const k = a + nx * (c + nz * b), o = used >> 14; if (o >= tri.length) { tri.push(new Int32Array(16384)); next.push(new Int32Array(16384)); } tri[o][used & 16383] = nt; next[o][used & 16383] = head[k]; head[k] = used++; }
