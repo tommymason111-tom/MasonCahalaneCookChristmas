@@ -28,7 +28,7 @@ import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Fling, Carry } from './games.js';
-import { shapesAhead } from './favprops.js';
+import { shapesAhead } from './favprops.js'; import { flamesAhead } from '../levels/fittings.js';
 import { Hangry, cleanSpawns, rescueFood, boxNext, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js'; import { MusicFollow } from './music_follow.js';
@@ -242,7 +242,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
-await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood();
+await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
 lit.start(SEL.place); if (AHEAD && (hid() || W.early)) lit.ahead(step); PM('level');      // (its light's sent to the chip while the rooms are being worked out)
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
@@ -395,7 +395,7 @@ const seats = {
 };
 game.seats = seats;
 let mode = null;
-if (SEL.mode === 'hangry') { await shapesAhead(still); }      // (what they hand you: made one at a time, before it's all put together)
+if (SEL.mode === 'hangry') { await shapesAhead(step); }      // (what they hand you: made a bit at a time, before it's all put together)
 await step(); if (SEL.mode === 'hangry') mode = new Hangry(game);
 else if (SEL.mode === 'fling') mode = new Fling(game);
 await step();
@@ -622,6 +622,8 @@ player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if ((drivi
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
+// (the cars' shapes, unpacked one at a time first: each is a good few thousand corners)
+for (const c of room.cars || []) for (const [n, how] of [['', null], ['-in', null], ['-steer', null], ['-wheel', { mid: true }]]) { things.parts(c.id + n, how); await step(); }
 await still(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 const seein = room.seein = room.park || room.parked ? new SeeIn({ scene, renderer, camera, room }) : null;
 // (a secret, at Sandy Bay: dream/dream.js)
@@ -1209,7 +1211,7 @@ if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map
 let decided = false; function makeSure(last) { if (!last) return; decided = true; if (game.sure) { game.sure(SEL.mode === 'roam'); game.sure = null; } }
 async function settle(p, last = false) {
   SEL.test = !!p.test; if (p.mode === SEL.mode) { makeSure(last); return; } const roam = SEL.mode === 'roam' || p.mode === 'roam'; if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode;
-  if (p.mode === 'hangry') { const had = new Set(scene.children); await shapesAhead(still); mode = new Hangry(game); const mine = scene.children.filter(o => !had.has(o)); for (const o of mine) { settleMaterials(o); scene.remove(o); stage.add(o); } if (mine.length) await Promise.race([shadersFor(stage), sleep(2000)]); for (const o of mine) if (o.parent === stage) { stage.remove(o); scene.add(o); }
+  if (p.mode === 'hangry') { const had = new Set(scene.children); await shapesAhead(step); mode = new Hangry(game); const mine = scene.children.filter(o => !had.has(o)); for (const o of mine) { settleMaterials(o); scene.remove(o); stage.add(o); } if (mine.length) await Promise.race([shadersFor(stage), sleep(2000)]); for (const o of mine) if (o.parent === stage) { stage.remove(o); scene.add(o); }
     const j = who('joan'); if (j && greeters && greeters.includes('joan')) { const s = freeSpot(); onFeet(j, s.x, s.y, Math.random() * 6); try { j.rag.sync(); } catch (e) {} } }
   else hud.objective('');
   makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (roam && extras) { extras.dispose(); extras = game.extras = null; calmly(wakeExtras, 1500, () => W.dead); }      // (some of the surprises are only there in Free Roam)

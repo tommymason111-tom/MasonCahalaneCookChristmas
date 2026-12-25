@@ -39,7 +39,7 @@ const HOMES = {
 };
 // the big things pick their places first (a game board, the toaster, a lamp), before the small ones that fit in anywhere
 // (and the ones that take longest to make: in the headset's hallway each of these has a picture to itself, when you're stood still)
-const LONG = new Set(['R14', 'R5', 'R25', 'R19', 'R6', 'R24', 'R9', 'R12', 'M42', 'M23', 'M38', 'M43', 'M8', 'M65', 'M30', 'M32', 'M51', 'M53', 'M6', 'M52', 'M81', 'M82', 'M12', 'M44']);
+const LONG = new Set(['R5', 'R25', 'R19', 'R6', 'R24', 'R9', 'R12', 'M42', 'M23', 'M38', 'M43', 'M8', 'M65', 'M30', 'M32', 'M51', 'M53', 'M6', 'M52', 'M81', 'M82', 'M12', 'M44']);
 const BIG = ['M66', 'M53', 'M46', 'M13', 'M42', 'M67', 'M22', 'M43', 'M63', 'M36', 'M14', 'M16', 'M58', 'M38'];
 const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
@@ -118,7 +118,8 @@ export function initDetails(game) {
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
-    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; const J = () => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }; J.big = 1 + BIG.indexOf(id) || 99; J.long = LONG.has(id); jobs.push(J); };
+    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; const J = () => { const t1 = performance.now(); D.lastPos = null; D.cur = id; const end = (r) => { if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); D.times[id] = Math.round(performance.now() - t1); }, bad = (e) => { console.warn('detail ' + id, e); D.note(id, name, false, e.message); D.times[id] = Math.round(performance.now() - t1); };
+      try { const r = fn(); if (r && typeof r.next === 'function') return (function* () { try { end(yield* r); } catch (e) { bad(e); } })(); end(r); } catch (e) { bad(e); } }; J.big = 1 + BIG.indexOf(id) || 99; J.long = LONG.has(id); jobs.push(J); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
