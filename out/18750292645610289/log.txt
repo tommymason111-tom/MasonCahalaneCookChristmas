@@ -1,2 +1,0 @@
-SBC 14s parts 5321
-SBC 14s PROBLEMS 1 warning sharper: strips could not be checked
