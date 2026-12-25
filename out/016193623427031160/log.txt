@@ -1,4 +1,0 @@
-e2_f 35s kinds things,lamp,snap,hedge,sign
-e2_f 35s NOT nothing to hit
-e2_f 35s 0 pictures
-e2_f 35s PROBLEMS 1 no hit
