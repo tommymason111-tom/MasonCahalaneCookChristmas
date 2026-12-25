@@ -1,0 +1,4 @@
+await sim(0.5);
+console.log(await ev(() => XM.cast.map(c => { const r = c.rag, g = r.mesh.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, P = g.attributes.position, hi = r.defs.findIndex(d => d.name === 'head'), kH = r.height / 1.68, A = r.defs[hi].a;
+  let face = 0, notHead = 0, minY = 9; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (Math.hypot(x - A.x, z - A.z) > 0.12 * kH || z < A.z + 0.02 * kH || y < A.y - 0.005 * kH) continue; face++; let w = 0; for (let j = 0; j < 4; j++) if (si.getComponent(i, j) === hi) w += sw.getComponent(i, j); if (w < 0.999) { notHead++; minY = Math.min(minY, y); } }
+  return c.id + ' face ' + face + ' notHead ' + notHead + ' neckY ' + A.y.toFixed(3) + (notHead ? ' lowest ' + minY.toFixed(3) : ''); }).join('\n')));
