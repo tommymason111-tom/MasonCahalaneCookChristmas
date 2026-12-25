@@ -1,0 +1,12 @@
+{
+ "what": "the squad on foot: shapes and pictures",
+ "make": "node tools/army/make.mjs, then tools/army/paint.py",
+ "files": [
+  "assets/hero/army_foot.bin",
+  "assets/hero/army_foot_*.webp"
+ ],
+ "from": [
+  "tools/army/*"
+ ],
+ "since": "b05ae8fd4"
+}
