@@ -1,0 +1,24 @@
+pk1 9s SAYS built ahead TypeError: room.park.over is not a function
+    at makeWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:674:52)
+    at async buildWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:236:50)
+    at async chosen (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1528:97)
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:34
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:1
+pk1 12s SAYS built TypeError: room.park.over is not a function
+    at makeWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:674:52)
+    at async buildWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:236:50)
+    at async chosen (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1528:97)
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:34
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:1
+pk1 26s SAYS built ahead TypeError: room.park.over is not a function
+    at makeWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:674:52)
+    at async buildWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:236:50)
+    at async chosen (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1528:97)
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:34
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:1
+pk1 39s SAYS built TypeError: room.park.over is not a function
+    at makeWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:674:52)
+    at async buildWorld (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:236:50)
+    at async chosen (http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1528:97)
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:34
+    at async http://localhost:38757/js/xmas/main.js?v=c15bac2fd8:1491:1

@@ -1,3 +1,0 @@
-rmt__next 10s SAYS sharper: strips could not be checked
-rmt__next 58s {"no":"no trunk: solid true at null"}
-rmt__next 58s PROBLEMS 1 warning sharper: strips could not be checked
