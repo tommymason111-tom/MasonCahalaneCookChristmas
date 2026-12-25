@@ -1,0 +1,11 @@
+ny_fcs 77s old programs 161, pictures 357, shapes 459, in the air -
+ny_fcs 77s new programs 159, pictures 355, shapes 454, in the air -
+ny_fcs 132s step       LIVE    155 draws 701755 tris, js 0.00 ms, chip 0.0 ms  shaders 163
+ny_fcs 132s step       day     153 draws 703433 tris, js 0.00 ms, chip 0.0 ms NaN% shaders 165
+ny_fcs 132s step       night   154 draws 706017 tris, js 0.00 ms, chip 0.0 ms NaN% shaders 165
+ny_fcs 132s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+ny_fcs 132s PROBLEMS 10 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+   warning sharpen michael TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:34571/js/sharper.js?v=af8f9258bd:33:113)
+    at async sharpen (http://localhost:34571/js/famtex.js?v=2ed
