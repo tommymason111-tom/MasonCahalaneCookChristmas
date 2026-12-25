@@ -1,0 +1,3 @@
+Rold4 32s first load: most 1282 MB at 5.4s (page 546, gpu 534, net 76, browser 103); page alone most 584, gpu 534; at the end 1282 (page 546)
+Rold4 32s first play: most 3729 MB at 31.3s (page 916, gpu 2399, net 91, browser 303); page alone most 1020, gpu 2428; at the end 3729 (page 916)
+Rold4 32s ready 5475 all in 6506
