@@ -1,0 +1,19 @@
+dw3 35s run: 1
+dw3 45s lounge_a draws 206 triangles 907089 listed 420
+dw3 47s lounge_b draws 288 triangles 823128 listed 580
+dw3 48s lounge_c draws 213 triangles 628125 listed 434
+dw3 50s lounge_d draws 296 triangles 1123655 listed 598
+dw3 51s kitchen_a draws 245 triangles 1034694 listed 498
+dw3 52s kitchen_b draws 280 triangles 812731 listed 564
+dw3 53s kitchen_c draws 261 triangles 717313 listed 530
+dw3 54s kitchen_d draws 274 triangles 1081923 listed 556
+dw3 56s redBedroom_a draws 309 triangles 1131918 listed 624
+dw3 57s redBedroom_b draws 163 triangles 508915 listed 330
+dw3 58s redBedroom_c draws 287 triangles 822951 listed 574
+dw3 59s redBedroom_d draws 178 triangles 558329 listed 364
+dw3 60s yellowBedroom_a draws 264 triangles 1072254 listed 530
+dw3 61s yellowBedroom_b draws 169 triangles 550813 listed 342
+dw3 62s yellowBedroom_c draws 310 triangles 901847 listed 620
+dw3 63s yellowBedroom_d draws 177 triangles 576249 listed 362
+dw3 63s memory {"geometries":479,"textures":355}
+dw3 63s PROBLEMS 1 warning sharper: strips could not be checked
