@@ -14,3 +14,6 @@ ti_pc4 343s before round 2 from the first moment to the start button 56.4 s, fro
 ti_pc4 376s before round 2 in the game: {"playing":"keys ready flat playing ui-grabmode ui-noeat ui-nothrow","running":0,"menu":"none","snow":"none"}
 ti_pc4 382s after round 2 visit 1 {"shown":3552,"press":450,"picture":173,"which":"wide.avif","titleKB":417,"titleFiles":13,"fromDevice":0,"gapMiddle":33,"gap95":117,"pictures":54,"moving":14,"tap":{"moves":21,"next":113}}
 ti_pc4 395s after round 2 visit 2 {"shown":340,"press":593,"picture":284,"which":"wide.avif","titleKB":417,"titleFiles":13,"fromDevice":0,"gapMiddle":33,"gap95":100,"pictures":56,"moving":14,"tap":{"moves":42,"next":122}}
+ti_pc4 443s after round 2 from the first moment to the start button 51.8 s, from LET'S GO 43.1 s
+ti_pc4 495s after round 2 in the game: {"playing":"keys ready flat playing","running":0,"menu":"none","snow":"none"}
+ti_pc4 525s no errors
