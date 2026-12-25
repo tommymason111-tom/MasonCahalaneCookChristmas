@@ -1,0 +1,6 @@
+q1_glow 2s 
+q1_glow 12s 
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /tmp/pyfar/bin/python3 -m pip install --upgrade pip
+
+q1_glow 12s python there after 12 s, cores 4
