@@ -1,0 +1,23 @@
+a6quest 20s full 64
+a6quest 20s {"most":"11 samplers "}
+a6quest 20s in
+a6quest 27s street 6563 draws 146 triangles 246765
+a6quest 28s streetw 1254 draws 143 triangles 231997
+a6quest 33s front 5119 draws 362 triangles 1039226
+a6quest 35s fronte 1423 draws 367 triangles 1052914
+a6quest 36s garden 1206 draws 176 triangles 463738
+a6quest 37s gardenh 1373 draws 358 triangles 975298
+a6quest 38s deck 1261 draws 245 triangles 611581
+a6quest 40s side 1247 draws 238 triangles 706016
+a6quest 41s gate 1327 draws 288 triangles 860149
+a6quest 42s win 1461 draws 174 triangles 521441
+a6quest 44s sun 1201 draws 167 triangles 488514
+a6quest 45s close 1347 draws 121 triangles 204562
+a6quest 47s hedge 1468 draws 146 triangles 357226
+a6quest 48s down 1396 draws 317 triangles 919403
+a6quest 50s pave 1647 draws 319 triangles 952647
+a6quest 51s tarmac 1199 draws 127 triangles 209208
+a6quest 52s lawn 1535 draws 160 triangles 305437
+a6quest 54s wall 1531 draws 332 triangles 965066
+a6quest 55s pond 1281 draws 142 triangles 299232
+a6quest 55s PROBLEMS 1 warning sharper: strips could not be checked
