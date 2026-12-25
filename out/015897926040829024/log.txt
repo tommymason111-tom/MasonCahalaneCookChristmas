@@ -1,4 +1,0 @@
-iw_quest 43s ok Barry (0 to the side): past after 25 s, stood 18.5 s, closest 0.88 m; -4.2 w, -1.3 w, 0.0h i, 0.0h i, -0.0h i, -0.0h i, -0.0h i, 0.0 w, 0.1 i, 0.7h i, 0.8h i, 0.8h i, 1.7 w; 3.0 Merry Christmas, Tommy! Nine thousand and four. Ni | 9.5 I'm not lost. I'm ahead. | 17.5 I did the washing-up on the spot yesterday. Four h
-iw_quest 43s ok Des (0.3 to the side): past after 28 s, stood 18.5 s, closest 0.91 m; -4.4 w, -2.6h i, -2.6h i, -2.6h i, -2.6 w, -2.6h i, -2.6h i, -2.6h i, -2.6 w, -0.8 w, -0.0 i, -0.0 i, 0.0 w, 1.5 w, 3.4 w; 2.0 Joan does a proper cup of tea. You could stand up  | 8.5 I've been sent out from under everybody's feet. It
-iw_quest 43s ok Dot CAR in it -0.10 (-0.3 to the side): past after 9.5 s, stood 4 s, closest 9.00 m; -4.1 w, -0.4 w, 0.9 w, 0.9 w, 1.1 w; 
-iw_quest 43s no errors
