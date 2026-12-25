@@ -7,8 +7,8 @@
 //   shadeStats()           how many pictures: nothing to do, drawn, the house again, the loose things again; and how many things are in each
 import * as THREE from 'three';
 
-const STILL = 45, UP_TO = 1024, SMALL = 3000, NONE = [], LOOSE = /^(loose|mover|door)-batch$/;      // (STILL: a thing's put away with the rest once it's been still for this many pictures)
-const S = { scene: null, was: null, house: [], loose: [], moving: [], old: [], K: [null, null], hs: NaN, hl: NaN, hm: NaN, pics: 0, n: 0, turn: 0 }, N = { skips: 0, draws: 0, house: 0, loose: 0 }, swapped = [], lent = [];
+const STILL = 45, UP_TO = 1024, SMALL = 3000, CALM = 90, NONE = [], LOOSE = /^(loose|mover|door)-batch$/;      // (STILL: a thing's put away with the rest once it's been still for this many pictures)
+const S = { scene: null, was: null, house: [], loose: [], moving: [], old: [], K: [null, null], hs: NaN, hl: NaN, hm: NaN, calm: 0, fresh: 0, n: 0, turn: 0 }, N = { skips: 0, draws: 0, house: 0, loose: 0 }, swapped = [], lent = [];
 let raw = null;
 export const before = (renderer) => { raw = renderer.shadowMap.render; };
 export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loose.length, moving: S.moving.length });
@@ -25,17 +25,17 @@ function whereIs(o) {
   return h;
 }
 const big = (g) => (g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0) > SMALL * 3;
-// everything that casts one: the house's, what could move but isn't, and what's moving. A thing that's ever moved is one of the second lot for good; so's any small thing that's turned up since, or gone and come back
+// everything that casts one: the house's, what could move but isn't, and what's moving. A thing that's ever moved is one of the second lot for good; so's any small thing that's the live sort, or that's turned up since, or gone and come back
 let hs = 0, hl = 0, hm = 0;
 function each(o) {
   if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return;
-  const h = whereIs(o); let w = S.was.get(o); if (!w) S.was.set(o, w = { h, t: STILL, loose: LOOSE.test(o.name) || (S.pics > 60 && !big(o.geometry)), seen: 0 }); else if (w.h !== h) { w.h = h; w.t = 0; w.loose = true; } else if (w.t < STILL) w.t++; w.seen = S.turn;
-  if (o.isSkinnedMesh || w.t < STILL || o.customDepthMaterial) hm += h * (1 + S.moving.push(o) * 1e-3);      // (a plant in the wind sways in its own shader: it's always on the move)
-  else if (w.loose) hl += h * (1 + S.loose.push(o) * 1e-3); else hs += h * (1 + S.house.push(o) * 1e-3);
+  const h = whereIs(o); let w = S.was.get(o); if (!w) { const B = big(o.geometry); S.fresh += B ? 9 : 1; S.was.set(o, w = { h, t: STILL, loose: LOOSE.test(o.name) || (o.userData.live && !B), late: !B, seen: 0 }); } else if (w.h !== h) { w.h = h; w.t = 0; w.loose = true; } else if (w.t < STILL) w.t++; w.seen = S.turn;
+  if (w.late && S.settle) w.late = false; if (o.isSkinnedMesh || w.t < STILL || o.customDepthMaterial) hm += h * (1 + S.moving.push(o) * 1e-3);      // (a plant in the wind sways in its own shader: it's always on the move)
+  else if (w.loose || w.late) hl += h * (1 + S.loose.push(o) * 1e-3); else hs += h * (1 + S.house.push(o) * 1e-3);
 }
 function sort(scene, light) {
-  if (S.scene !== scene) { S.scene = scene; S.was = new WeakMap(); S.hs = S.hl = S.hm = NaN; S.pics = 0; } S.pics++; S.turn++; const H = S.house, O = S.old, had = O.length = H.length; for (let i = 0; i < had; i++) O[i] = H[i];
-  H.length = S.loose.length = S.moving.length = 0; hs = hl = hm = 0; scene.traverseVisible(each);
+  if (S.scene !== scene) { S.scene = scene; S.was = new WeakMap(); S.hs = S.hl = S.hm = NaN; S.calm = 0; } S.settle = S.calm === CALM; S.fresh = 0; S.turn++; const H = S.house, O = S.old, had = O.length = H.length; for (let i = 0; i < had; i++) O[i] = H[i];
+  H.length = S.loose.length = S.moving.length = 0; hs = hl = hm = 0; scene.traverseVisible(each); if (S.fresh > 3) S.calm = 0; else S.calm++;      // (calm: a good while since a lot of things, or anything big, turned up: the house is all here, and what's come in ones and twos goes in with it, once)
   const l = light.matrixWorld.elements, c = light.shadow.camera.projectionMatrix.elements, t = light.target.matrixWorld.elements;
   hs += H.length * 1e6 + l[12] * 11.3 + l[13] * 12.7 + l[14] * 13.9 + t[12] * 15.1 + t[13] * 16.3 + t[14] * 17.9 + c[0] * 19.7 + c[5] * 21.1 + c[10] * 23.3 + c[12] * 25.7 + c[13] * 27.1; hl += S.loose.length * 1e6; hm += S.moving.length * 1e6;
   if (hs !== S.hs) for (let i = 0; i < had; i++) { const o = O[i], w = S.was.get(o); if (w && w.seen !== S.turn && !big(o.geometry)) w.loose = true; }      // (gone: if it's ever back, it's one that comes and goes)
