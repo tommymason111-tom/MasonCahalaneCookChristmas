@@ -3,3 +3,27 @@ y3 16s   says gave up on fir-street.tex?v=42d567915d
 y3 17s never answered: fir-street.tex?v=42d567915d
 y3 19s   says gave up waiting for what the house is made of
 y3 24s   says gave up on fir-street.tex?v=42d567915d
+y3 25s never answered: fir-street.tex?v=42d567915d
+y3 32s   says gave up on fir-street.tex?v=42d567915d
+y3 33s never answered: fir-street.tex?v=42d567915d
+y3 40s   says gave up on fir-street.tex?v=42d567915d
+y3 42s karen:tewkes:hangry (got ready: sandybay): IN after 30.3 s, 8 there; 0 shaders
+y3 42s    bulbs: 0:0 11893:0.29 12001:0.3 12159:0.42 12805:0.6 28049:0.81 28081:0.85 28101:0.95 29932:1
+y3 42s    CARD-play -5182 | atlas -4204 | spawns -4060 | photos -3971 | CARD-karen -3554 | light -2849 | warmup -2849 | family-ahead -2848 | details -2848 | CARD-tewkes -1972 | warm-tex -1795 | warm-refl -1792 | CARD-hangry -404 | go -228 | level 8077 | atlas 11879 | spawns 12021 | photos 12141 | light 12769 | warmup 12769 | family-ahead 12769 | details 12769 | warm-tex 16632 | warm-refl 26461 | warm-geo 26461 | warm-frame 27960 | made 27995 | waiting 27995 | chosen 27995 | family 27995 | in-joan 27996 | in-lisa 27998 | in-tommy 28017 | in-charli 28027 | in-paul 28028 | in-michael 28029 | in-sophie 28029 | in-jimmy 28030 | photos-late 28063 | all-in 28065 | ready 28065 | ready 28071 | left-done 28109 | walls 28274 | sent 28584 | nearly 30328 | rehearsed 30328
+y3 42s   says the spruce Error: gone quiet: ./assets/things/fir-street.tex?v=42d567915d
+    at http://localhost:40719/js/line.js?v=cd49f8177c:46:266
+y3 45s    3 s later: 8 there, all in: true
+y3 45s PROBLEMS 10 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:40719/js/pace.js?v=9fb8ce0737:33:43)
+    at turn (http://localhost:40719/js/pace.js?v=9fb8ce0737:34:144)
+    at async warmUp (http://localhost:40719/js/
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:40719/js/pace.js?v=9fb8ce0737:33:43)
+    at step (http://localhost:40719/js/pace.js?v=9fb8ce0737:39:32)
+    at another (http://localhost:40719/js/pace.
+   warning gave up on fir-street.tex?v=42d567915d
+   warning gave up waiting for what the house is made of
+   warning the spruce Error: gone quiet: ./assets/things/fir-street.tex?v=42d567915d
+    at http://localhost:40719/js/line.js?v=cd49f8177c:46:266
