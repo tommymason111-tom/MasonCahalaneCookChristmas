@@ -75,7 +75,7 @@ export default class Scanner {
   throw(a) { const L = this.air; if (L.length >= LOOSE) { const i = L.findIndex(q => q.done); L.splice(i < 0 ? 0 : i, 1); } a.t = 0; a.pos = a.from.clone(); a.dur = Math.max(0.1, Math.min(0.32, a.from.distanceTo(a.to) / 17)); a.roll = rnd(-0.2, 0.2); a.done = false; a.x = V(1, 0, 0); a.y = V(0, 1, 0); a.nn = a.n ? a.n.clone() : V(0, 0, 1); a.k1 = 0.5; if (a.kind === 'miss') { a.v = a.to.clone().sub(a.from).setLength(6).add(V(0, 0.8, 0)); a.dur = 9; a.y0 = null; } L.push(a); this.dirty = true; }
   landed(a) {
     a.done = true; const g = this.g;
-    if (a.kind === 'person') { const c = a.c; if (!c.rag || c.rag !== a.s.rag || !c.rag.group.visible) return this.drop(a); a.s.stick(a.k, a.cell, a.tilt); this.drop(a); noise(a.to, SOUND.stick); this.held.buzz(0.35, 25); if (!c.down && c.flinch) c.flinch(_a.subVectors(a.to, a.from).setY(0).normalize().multiplyScalar(0.5), 0.3);
+    if (a.kind === 'person') { const c = a.c; if (!c.rag || c.rag !== a.s.rag || !c.rag.group.visible) return this.drop(a); a.s.stick(a.k, a.cell, a.tilt); this.E.found('scanner'); this.drop(a); noise(a.to, SOUND.stick); this.held.buzz(0.35, 25); if (!c.down && c.flinch) c.flinch(_a.subVectors(a.to, a.from).setY(0).normalize().multiplyScalar(0.5), 0.3);
       if (a.word) g.words.show(a.word, c.headPos ? c.headPos(_a).add(_b.set(0, 0.34, 0)) : a.to, '#ffe11a', 0.24, 1.3, 'beep');
       const now = g.modeNow && g.modeNow(), busy = now && now.dz && now.dz.busy && now.dz.busy(c);      // (somebody they're busy with, in Nan's Hangry: they're left to say that)
       if (a.says && !busy && !(c.speakT > 0.6 && Math.random() < 0.5)) { if (c.say(a.says, 4)) this.said = a.says; }

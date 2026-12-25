@@ -50,7 +50,7 @@ export default class Cheats {
     this.pad = new Pad(this.E, { name: "Jimmy's controller", mesh: m, mass: 0.28, at: m.position.toArray(), quat: m.quaternion.clone(), lean: LEAN, handle: { out: w * 0.39, down: w * 0.21, back: w * 0.05, splay: 18 }, word: () => (this.up || !this.pad || !this.pad.flat ? ' ' : 'CHEATS'), go: (ray, hand) => this.go(ray, hand), took: (hd) => this.took(hd), left: () => this.left() });
     const e = this.pad.e, use = e.use; e.use = { get word() { const q = use.word; return q === ' ' ? '' : q; }, go: (ray) => use.go(ray) }; const claim = this.p.claim; this.p.claim = (hd, k) => (!this.gone && this.hot >= 0 && hd !== this.h && !hd.isHand) || !!(claim && claim(hd, k)); }
   go(ray, hand) { if (ray) return false; if (hand) { if (this.hot >= 0) this.hit(LIST[this.hot].id, hand); return true; } this.show(true); return true; }
-  took(h) { this.h = h; if (this.pad.flat) this.show(true); else this.card(); if (!this.told) { this.told = true; this.E.tell('🎮', "Jimmy's controller!", this.pad.flat ? 'Pick a cheat. Any cheat.' : 'Point at a cheat with your other hand, and pull the trigger.', 3.6); const j = this.g.who && this.g.who('jimmy'); if (j && !j.down && j.rag && j.rag.mesh && this.E.near(j.rag.root.x, j.rag.root.z, 7)) j.say('Oi, is that my controller? ...Go on then.', 2); } }
+  took(h) { this.h = h; if (this.pad.flat) this.show(true); else this.sheet(); if (!this.told) { this.told = true; this.E.tell('🎮', "Jimmy's controller!", this.pad.flat ? 'Pick a cheat. Any cheat.' : 'Point at a cheat with your other hand, and pull the trigger.', 3.6); const j = this.g.who && this.g.who('jimmy'); if (j && !j.down && j.rag && j.rag.mesh && this.E.near(j.rag.root.x, j.rag.root.z, 7)) j.say('Oi, is that my controller? ...Go on then.', 2); } }
   left() { this.h = null; this.show(false); if (this.P) { this.P.root.visible = false; this.pt.hide(); } this.hot = -1; }
 
   // ---------------------------------------------------------------- the card: on the page
@@ -67,7 +67,7 @@ export default class Cheats {
   marks() { if (this.cv && this.up) LIST.forEach((c, i) => { const g = this.cv[i].getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 604, 144); g.scale(2, 2); button(g, 302, 72, c, this.C[c.id].on); }); if (this.P) this.P.marks(); }
 
   // ---------------------------------------------------------------- the card: in the headset, over the controller
-  card() {
+  sheet() {      // (not card(): extras.js calls that on everything here when Y's menu comes up)
     if (!this.P) { const f = (c, i) => ({ x: 20, y: 74 + i * 84, w: 320, h: 76, it: { name: c.name }, isOn: () => this.C[c.id].on, fn: () => this.hit(c.id, true), paint: (g, W, H, on) => button(g, W, H, c, on) }); this.P = new Panel({ w: 0.36, h: 0.342, buttons: LIST.map(f), draw: (g, W) => { g.fillStyle = V.RED; V.fit(g, "Jimmy's cheats", W / 2, 44, 300, 46, V.TITLE, 700); } }); this.pt = new Pointer(); this.g.scene.add(this.P.root, this.pt.root); this.in = [true, true, true]; }
     this.P.marks(); this.P.root.visible = true; this.pt.hide(); this.hot = -1; }
   inHand(dt) {
@@ -78,7 +78,7 @@ export default class Cheats {
 
   // ---------------------------------------------------------------- the cheats
   hit(id) {
-    if (this.E.calm || this.t - (this.last || -9) < 0.25) return; this.last = this.t; const X = this.C[id], c = X.c; if (X.on) { this.tune([79, 72, 67]); this.E.stop(X); this.marks(); return; } this.tune([72, 76, 79, 84, 88]); this.turn(id, true); this.E.run(X, LONG, { icon: c.icon, title: c.name[0] + c.name.slice(1).toLowerCase() + '!', line: c.line, over: c.over, fade: 1.5, secs: 2.8 }); this.marks(); if (this.up) this.hideT = 1.1; }
+    if (this.E.calm || this.t - (this.last || -9) < 0.25) return; this.last = this.t; const X = this.C[id], c = X.c; if (X.on) { this.tune([79, 72, 67]); this.E.stop(X); this.marks(); return; } this.tune([72, 76, 79, 84, 88]); this.turn(id, true); this.E.run(X, LONG, { icon: c.icon, title: c.name[0] + c.name.slice(1).toLowerCase() + '!', line: c.line, over: c.over, fade: 1.5, secs: 2.8 }); this.E.found('cheats'); this.marks(); if (this.up) this.hideT = 1.1; }
   tune(N) { const b = fxBus(); if (!b || b.ctx.state !== 'running') return; const c = b.ctx, o = c.createGain(); o.gain.value = 0.05; o.connect(b.out); N.forEach((m, i) => { const s = c.createOscillator(), g = c.createGain(), t = c.currentTime + 0.02 + i * 0.065; s.type = 'square'; s.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(1, t); g.gain.setTargetAtTime(0, t + 0.05, 0.02); s.connect(g).connect(o); s.start(t); s.stop(t + 0.2); }); setTimeout(() => o.disconnect(), 900); }
   // on or off. How things fall and bounce changes there and then; heads grow and people leave the floor bit by bit (update)
   turn(id, on) {

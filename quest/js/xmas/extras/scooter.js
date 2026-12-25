@@ -98,7 +98,7 @@ export default class Scooters {
     for (const s of SPOTS) { if (this.dead) return; const c = new Scooter({ ...s, blocks: [] }, E, K, this); c.barred = !!this.bar; if (!this.list.length) { await E.ready(c.group); if (this.dead) { c.dispose(); return; } } this.list.push(c); this.D.cars.push(c); this.D.leave(c); await rest(); }
     things.sharpen(E.o.renderer, { pace: rest }).catch(() => {});
   }
-  rode() { const n = this.rides++; this.E.tell('🔥', 'Souped-up scooter!', n ? '' : 'Keep going flat out: nothing in the park\'s faster', n ? 2.5 : 5); }
+  rode() { const n = this.rides++; this.E.found('scooter'); this.E.tell('🔥', 'Souped-up scooter!', n ? '' : 'Keep going flat out: nothing in the park\'s faster', n ? 2.5 : 5); }
   flatOut() { this.E.tell('🏁', 'FLAT OUT!', '96 miles an hour on a mobility scooter', 4); }
   dispose() { this.dead = true; const D = this.D; for (const c of this.list) { if (D) { if (D.now === c) D.quit(); const i = D.cars.indexOf(c); if (i >= 0) { try { D.take(c); } catch (e) {} D.cars.splice(i, 1); } } c.dispose(); } this.list.length = 0; if (this.K) this.K.dispose(); this.K = null; if (this.going) things.drop('scooter'); }
 }

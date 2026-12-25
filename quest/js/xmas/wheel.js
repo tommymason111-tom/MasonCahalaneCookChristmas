@@ -6,7 +6,7 @@
 //               Left trigger: brake, and once you've stopped, back. The middle of the wheel's the horn
 //   THE SWITCH  clipped on the air vent to the right of the wheel, two big buttons with the one that's on lit up: touch it with a finger, or point and pull the
 //               trigger (that only when you're all but stopped, so honking at someone never changes it). It's remembered on that headset
-//   THE CARD    what does what, in front of you as you get in and whenever you change it. It goes once you set off
+//   THE CARD    what does what, up as you get in and whenever you change it. Off to your left, over the empty seat, so you can see out of the windscreen. It goes once you set off
 //
 // Driving (drive.js) owns it: into(car) and out(); each picture read() (what the hands and triggers say), rim() (how far round the wheel's drawn), then update()
 // once the car and you have moved (the hands put on the rim, the switch, the card). takes(hand): this trigger pull isn't the horn's.
@@ -19,6 +19,8 @@ const KEY = 'xm_wheel', LOCK = 2.0, RATIO = 2.6, NEAR = 0.095, FAR = 0.25, clamp
 // each wheel's rim, about its hub (carsin.py): how big, and how far down its flat bottom is; and where its switch goes, in the car's own frame
 const RIM = { captur: { R: 0.1645, flat: 0.138 }, ecosport: { R: 0.1695 }, juke: { R: 0.1645, flat: 0.128 }, bmw: { R: 0.166 } };
 export const SWITCH = { captur: [-0.654, 1.004, 0.390], ecosport: [-0.644, 1.012, 0.385], juke: [-0.654, 1.006, 0.390], bmw: [-0.665, 0.985, 0.450] };
+// where the card is from your eyes: how far round towards the other seat, how far down, how far off, and how big it's drawn. (Left of the sat nav, above the turbo lever, in front of the far pillar)
+const SIDE = { round: 0.855, down: 0.157, far: 0.8, k: 0.81 };
 const SW = { w: 0.132, h: 0.094, bw: 0.122, bh: 0.041, y: 0.0225 };
 // a fist round the rim, in the hand model's own frame (worked out from its bones: the line the fingers close round, the middle of it, which way the knuckles point). The left one: the right's its mirror
 const FIST = { left: {}, right: {} }; { const a = new THREE.Vector3(0.105, -0.848, 0.52).normalize(), f = new THREE.Vector3(0, -0.522, -0.851); f.addScaledVector(a, -f.dot(a)).normalize(); for (const [k, m] of [['left', 1], ['right', -1]]) { const F = FIST[k], x = new THREE.Vector3(m, 1, 1); F.at = new THREE.Vector3(0.0096, -0.046, 0.0197).multiply(x); F.a = a.clone().multiply(x); F.f = f.clone().multiply(x); F.n = m > 0 ? new THREE.Vector3().crossVectors(F.a, F.f) : new THREE.Vector3().crossVectors(F.f, F.a); F.inv = new THREE.Matrix4().makeBasis(F.a, F.n, F.f).transpose(); } }
@@ -50,7 +52,7 @@ export class Wheel {
     if (!car.steerG) return; this.out(); this.car = car; this.R = RIM[car.C.like || car.id] || RIM.captur; this.turn = car.rim.rotation.z; this.off = 0; this.idle = 9; for (const A of Object.values(this.arms)) A.own = 'let';      // (a trigger that's down already has to be let go of first)
     for (const A of Object.values(this.arms)) (A.elbow = A.elbow || new THREE.Vector3()).set(car.C.eye[0] - car.C.steer[0] + (A.side === 'left' ? 0.22 : -0.22), car.C.eye[1] - car.C.steer[1] - 0.5, car.C.eye[2] - car.C.steer[2]).applyQuaternion(_q.copy(car.steerG.quaternion).invert());
     if (!this.sw) this.make(); const e = car.C.eye, s = car.C.switch || SWITCH[car.id] || SWITCH.captur; this.sw.position.set(...s); this.sw.quaternion.setFromRotationMatrix(_m.lookAt(_v.set(...e), _p.set(...s), THREE.Object3D.DEFAULT_UP)); car.body.add(this.sw); this.paint();
-    this.card.position.set(e[0], e[1] - 0.015, e[2] + 0.57); this.card.rotation.set(0, Math.PI, 0); car.body.add(this.card); this.tell(this.told ? 9 : 14); this.told = true;
+    { const g = e[0] > 0 ? -1 : 1, q = SIDE.far * Math.cos(SIDE.down); this.card.position.set(e[0] + g * Math.sin(SIDE.round) * q, e[1] - Math.sin(SIDE.down) * SIDE.far, e[2] + Math.cos(SIDE.round) * q); this.card.quaternion.setFromRotationMatrix(_m.lookAt(_v.set(...e), this.card.position, THREE.Object3D.DEFAULT_UP)); this.card.scale.setScalar(SIDE.k); } car.body.add(this.card); this.tell(this.told ? 9 : 14); this.told = true;
   }
   out() { if (!this.car) return; this.letGo(true); this.car.rim.rotation.z = this.car.st * RATIO; this.car = null; this.sw.removeFromParent(); this.card.removeFromParent(); const p = this.D.g.player; if (p.handPose === this.poses) p.handPose = null; }
   dispose() { this.out(); if (!this.sw) return; for (const o of [this.sw, this.card]) o.traverse(q => { if (q.isMesh) { q.geometry.dispose(); if (q.material.map) q.material.map.dispose(); q.material.dispose(); } }); this.sw = this.card = null; }

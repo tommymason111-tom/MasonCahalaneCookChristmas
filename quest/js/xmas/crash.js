@@ -18,6 +18,7 @@ import { Over } from './crash_over.js';
 import { carBlocks } from '../levels/stand.js';
 import { sfx } from '../audio.js';
 import { shade, SUN } from '../levels/outsun.js';
+import { under } from '../levels/park_mat.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rnd = (a, b) => a + Math.random() * (b - a);
 const _a = V(), _b = V(), _m = new THREE.Matrix4(), SA = { ux: 0, uz: 0, w: 0 }, SB = { ux: 0, uz: 0, w: 0 };
@@ -227,12 +228,12 @@ export class Crash {
 
   // ---------------------------------------------------------------- each picture
   update(dt) {
-    if (this.dead) return; this.t += dt; this.give = GIVE; this.rest = -1; { const b = this.D.now, K = this.k0; if (b) { K.x = b.kx || 0; K.z = b.kz || 0; K.w = b.kw || 0; } } if (this.D.now) { this.warm(); this.soon(); this.wedged(this.D.now, dt); } if (this.daze > 0) this.daze -= dt;
+    if (this.dead) return; this.t += dt; under(this.D.now); this.give = GIVE; this.rest = -1; { const b = this.D.now, K = this.k0; if (b) { K.x = b.kx || 0; K.z = b.kz || 0; K.w = b.kw || 0; } } if (this.D.now) { this.warm(); this.soon(); this.wedged(this.D.now, dt); } if (this.daze > 0) this.daze -= dt;
     for (let i = this.L.length - 1; i >= 0; i--) { const o = this.L[i]; if (o.e && o.e.taken) { this.drop(o); continue; } if (o === this.D.now || !this.live.includes(o) && !this.D.cars.includes(o)) { o.adrift = false; this.L.splice(i, 1); continue; } let on = false; if (o.adrift) { if (o.kx || o.kz || o.kw) { on = true; this.slide(o, dt); if (o.e) { this.wrote(o); } } else if ((o.restT = (o.restT || 0) + dt) > 0.12) this.stood(o); else on = true; o.set(dt); } if (o.rk && this.rock(o)) on = true; if (!on && !o.adrift) this.L.splice(i, 1); }
     if (this.live.length) for (const L of this.live) if (L.e && L.e.taken) { this.drop(L); break; }      // (somebody's driven off in it: the dream)
     if (this.suns) for (const q of this.suns) if (q.job) { if (q.job.next().done) q.job = null; break; }
     if (this.todo.length) { const f = this.todo.shift(); try { f(); } catch (e) { console.warn('crash', e); } }
-    this.over.update(dt); if (this.bits) { this.bits.update(dt); this.spray.update(dt); } if (this.alarms && this.alarms.L.length) this.alarms.update(dt, this.g.player.head); if (this.scr.k > 0 || this.scrape.on) { this.scrape.set(this.scr.p, this.scr.k); this.scr.k = 0; }
+    this.over.update(dt); if (this.bits) { this.bits.car = this.spray.car = this.D.now; this.bits.update(dt); this.spray.update(dt); } if (this.alarms && this.alarms.L.length) this.alarms.update(dt, this.g.player.head); if (this.scr.k > 0 || this.scrape.on) { this.scrape.set(this.scr.p, this.scr.k); this.scr.k = 0; }
     this.dtOf = dt; }
   // rocking on its springs. (In the headset hardly at all, for the one you're in)
   rock(b, xr = false) { const R = b.rk; if (!R) return false; const dt = Math.min(0.04, this.dtOf || 0.014); R.av += (-150 * R.a - 7.5 * R.av) * dt; R.a += R.av * dt; R.rv += (-150 * R.r - 7.5 * R.rv) * dt; R.r += R.rv * dt; const k = xr ? 0.25 : 1; b.body.rotation.x = R.a * k; b.body.rotation.z = (b === this.D.now ? xr ? 0 : -(b.roll || 0) : 0) + R.r * k; if (Math.abs(R.a) + Math.abs(R.r) + (Math.abs(R.av) + Math.abs(R.rv)) * 0.08 < 0.0012) { b.body.rotation.x = 0; b.rk = null; return false; } return true; }
@@ -250,7 +251,7 @@ export class Crash {
     if (this.alarms) this.alarms.stop(); for (const L of [...this.live]) { const B = this.R.blockers || []; if (L.blocks) { for (const b of L.blocks) { const i = B.indexOf(b); if (i >= 0) B.splice(i, 1); } this.D.map(L.blocks); } if (L.first && L.first.length) { B.push(...L.first); this.D.map(L.first); } if (L.horns) L.horns.taken = false; if (L.undo) for (const f of L.undo.reverse()) f(); if (L.t0) L.t0.gone = false; const t = L.e; this.drop(L); if (t) this.unshift(t); } if (this.shifts) { for (const e of this.shifts) this.unshift(e); this.shifts.length = 0; }
     this.over.mend(); if (this.dents) for (const c of [...this.dents.of.keys()]) this.dents.mend(c); if (this.bits) { this.bits.clear(); this.spray.clear(); } this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.daze = 0; this.scrape.stop(); this.cells.clear(); this.clubs.clear(); if (!this.P) this.D.walls = null; if (this.P) { this.P.dirty = true; if (this.P.stops) this.P.stops.forget(); } }
   unshift(e) { const w = e.was0; if (w) { e.x = w.x; e.z = w.z; e.s = w.s; e.c = w.c; e.y = w.y; } e.shifted = false; }
-  dispose() { if (this.dead) return; try { this.mend(); } catch (e) { console.warn('crash', e); } this.dead = true; this.over.dispose(); if (this.dents) this.dents.dispose(); if (this.bits) { this.bits.dispose(); this.spray.dispose(); } if (this.alarms) this.alarms.dispose(); this.cells.clear(); }
+  dispose() { if (this.dead) return; try { this.mend(); } catch (e) { console.warn('crash', e); } this.dead = true; under(null); this.over.dispose(); if (this.dents) this.dents.dispose(); if (this.bits) { this.bits.dispose(); this.spray.dispose(); } if (this.alarms) this.alarms.dispose(); this.cells.clear(); }
 }
 KG.bmw = 1870;      // (Paul's: a big one)
 const TRIM = [0x17181a, 0x232427, 0x101113, 0xd9e2e4, 0x2b2c30, 0xb9c4c8], GLASS = [0xe6f0f2, 0xcfdde0, 0xf4f8f8], REDS = [0xc02a22, 0x8e1a16, 0xe6f0f2];

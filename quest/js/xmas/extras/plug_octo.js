@@ -13,15 +13,18 @@ export const ARMS = [0.62, -0.62, 1.42, -1.42, 2.2, -2.2, Math.PI];
 const clamp = THREE.MathUtils.clamp, damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Octo {
-  constructor(things) {
+  constructor(things) { if (things) for (const _ of this.build(things)); }
+  // (the same a piece at a time, with a breather between: await Octo.slowly(things, step))
+  static async slowly(things, step) { const o = new Octo(null); for (const _ of o.build(things)) await step(); return o; }
+  *build(things) {
     const part = (id) => things.parts(id)[0], mat = part('pl-octo')[1], bones = [], L = [], bone = (p, x = 0, y = 0, z = 0) => { const b = new THREE.Bone(); b.position.set(x, y, z); if (p) p.add(b); bones.push(b); return b; };
     const root = this.root = bone(null), head = this.head = bone(root); this.eyes = [-1, 1].map(s => bone(head, s * EYE[0], EYE[1], EYE[2])); this.lids = [-1, 1].map(s => { const b = bone(head, s * EYE[0], EYE[1], EYE[2]); b.rotation.y = s * 0.16; return b; });
     this.arms = ARMS.map((a, i) => { const base = new THREE.Group(); base.rotation.y = a; base.position.set(Math.sin(a) * BASE, 0, Math.cos(a) * BASE); root.add(base); const B = []; let p = base; for (let j = 0; j < N; j++) { p = bone(p, 0, j ? SEG : 0, 0); B.push(p); } return { a, base, B, ph: i * 1.7, d: 0.6, h: 0.3, t: a, k: 0, wave: 0, curl: 0.5 }; });
-    root.updateMatrixWorld(true);
+    root.updateMatrixWorld(true); yield;
     // (each piece wears its own bone; an arm's shared out along its length between the two nearest)
     const put = (id, to, by) => { const g = part(id)[0].clone(), n = g.attributes.position.count, P = g.attributes.position, I = new Uint8Array(n * 4), W = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const [a, b, w] = by(P.getY(i)); I[i * 4] = a; I[i * 4 + 1] = b; W[i * 4] = 1 - w; W[i * 4 + 1] = w; } g.setAttribute('skinIndex', new THREE.BufferAttribute(I, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(W, 4)); g.applyMatrix4(to.matrixWorld); L.push(g); };
-    put('pl-octo', head, () => [1, 0, 0]); this.eyes.forEach((b, i) => put('pl-eye', b, () => [2 + i, 0, 0])); this.lids.forEach((b, i) => put('pl-lid', b, () => [4 + i, 0, 0]));
-    this.arms.forEach((A, i) => put('pl-arm', A.base, (y) => { const f = clamp(y / SEG - 0.5, 0, N - 1), j = Math.min(N - 2, Math.floor(f)), b = FIRST + i * N + j; return [b, b + 1, f - j]; }));
+    put('pl-octo', head, () => [1, 0, 0]); yield; this.eyes.forEach((b, i) => put('pl-eye', b, () => [2 + i, 0, 0])); this.lids.forEach((b, i) => put('pl-lid', b, () => [4 + i, 0, 0]));
+    for (const [i, A] of this.arms.entries()) { put('pl-arm', A.base, (y) => { const f = clamp(y / SEG - 0.5, 0, N - 1), j = Math.min(N - 2, Math.floor(f)), b = FIRST + i * N + j; return [b, b + 1, f - j]; }); yield; }
     const g = this.geo = mergeGeometries(L, false); for (const q of L) q.dispose(); const m = this.mesh = new THREE.SkinnedMesh(g, mat); m.name = 'somebody down there'; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.userData.live = true; m.add(root); this.skel = new THREE.Skeleton(bones); m.bind(this.skel, new THREE.Matrix4());
     this.t = 0; this.up = 0; this.yaw = this.pitch = 0; this.look = { yaw: 0, pitch: 0 }; this.blink = 1.5; this.shut = 0; this.happy = 0; this.tip = new THREE.Vector3();
   }

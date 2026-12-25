@@ -7,7 +7,7 @@ import { EXTRA_MESH } from '../foods.js';
 import { addHoldSpecs } from '../hold.js';
 import { Opener } from '../levels/sandybay_garden.js';
 import { CLUB } from '../levels/clubspec.js';
-import { thing, Vessel, KIND, mats, letGo, button, isThing } from './bar_things.js';
+import { thing, Vessel, KIND, mats, matsSlow, letGo, button, isThing, inR } from './bar_things.js';
 import { SPOT, FRIDGE, NAMES } from './bar_spots.js';
 
 const V3 = THREE.Vector3, H = Math.PI / 2, nY = [0, -1, 0], X = [1, 0, 0], Z = [0, 0, 1], nZ = [0, 0, -1];
@@ -23,15 +23,20 @@ const gripOf = (P) => { const a = P.at; if (P.v && P.v.d.jug) return [0.108, 0.1
 // what's always out, and which way up. (turned to face you, over the counter: +z of it towards the aisle)
 const OUT = ['coffeeliq', 'advocaat', 'grenadine', 'syrup', 'limejuice', 'coconut', 'redwine', 'orange', 'pineapple', 'lemonade', 'tonic', 'soda', 'ginger', 'milk', 'cream', 'cocoatin', 'teatin', 'mallowjar', 'spicejar', 'beanjar', 'sugarbowl', 'bowl', 'base', 'blendlid', 'shakerlid', 'muddler', 'barspoon', 'scoop', 'spoon',
   'mint', 'limewedge', 'lemonslice', 'limeslice', 'orangeslice', 'pinewedge', 'cherry', 'beans', 'teabag', 'cocoaspoon', 'sugarspoon', 'mallows', 'cinnamon', 'umbrella', 'straw', 'strawberry', 'berries', 'orangehot'];
-const POSE = { muddler: [H, H, 0], barspoon: [H, H, 0], scoop: [0.42, H + 0.35, 0], mint: [0.1, 0.4, 0.1], pinewedge: [-1.2, H, 0], limewedge: [-0.7, 0.9, 0], cinnamon: [H, H + 0.3, 0], teabag: [-1.35, H, 0], umbrella: [0.2, 0.6, 0.25], straw: [0.15, 1, 0.1], bowl: [0, 0.4, 0], lemonslice: [0.1, H, 0.1], limeslice: [0.12, 0.7, 0.1], orangeslice: [0.1, 1.1, 0.1], coconut: [0, H - 0.1, 0], orangehot: [0, 0, 0], pineapple: [0, H + 0.08, 0], tonic: [0, H - 0.12, 0] };
+const POSE = { muddler: [H, H, 0], barspoon: [H, H, 0], jug: [0, H / 2, 0], scoop: [0, Math.PI - 0.15, 0], mint: [0.1, 0.4, 0.1], pinewedge: [-1.2, H, 0], limewedge: [-0.7, 0.9, 0], cinnamon: [H, H + 0.3, 0], teabag: [-1.35, H, 0], umbrella: [0.2, 0.6, 0.25], straw: [0.15, 1, 0.1], bowl: [0, 0.4, 0], lemonslice: [0.1, H, 0.1], limeslice: [0.12, 0.7, 0.1], orangeslice: [0.1, 1.1, 0.1], coconut: [0, H - 0.1, 0], orangehot: [0, 0, 0], pineapple: [0, H + 0.08, 0], tonic: [0, H - 0.12, 0] };
 const HOMES = { shakerlid: 'tinlid', pinewedge: 'pinewedge' };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _p = new V3(), _s = new V3(), ONE = new V3(1, 1, 1);
 
+const _lm = new THREE.Matrix4(), _ls = new THREE.Vector3();
 export class Kit {
-  constructor(g) { this.g = g; this.P = new Map(); this.flying = []; this.made = []; this.doors = []; const R = this.root = new THREE.Group(); R.name = 'behind the bar'; R.position.set(CLUB.x, 0, CLUB.z); R.rotation.y = CLUB.ry; R.userData.live = true; R.updateMatrixWorld(true); }
+  constructor(g) { this.g = g; this.P = new Map(); this.flying = []; this.made = []; this.doors = []; const R = this.root = new THREE.Group(); R.name = 'behind the bar'; R.position.set(CLUB.x, 0, CLUB.z); R.rotation.y = CLUB.ry; R.userData.live = true; R.updateMatrixWorld(true);
+    // (the gold line on a glass: pour up to here)
+    const L = this.line = new THREE.Mesh(new THREE.TorusGeometry(1, 0.036, 8, 48), new THREE.MeshBasicMaterial({ color: 0xffc62e, transparent: true, opacity: 0.95, depthTest: false })); L.name = 'the line'; L.geometry.rotateX(Math.PI / 2); L.renderOrder = 6; L.matrixAutoUpdate = false; L.visible = false; L.userData.live = true; L.raycast = () => {}; this.made.push(L.geometry, L.material); R.add(L); }
+  // the line round that glass, that full (m: where the glass is, in the bar's own frame)
+  mark(G, full, on = true, m = null) { const L = this.line; L.visible = on; if (!on) return; const d = G.v.d, y = d.y0 + (d.y1 - d.y0) * Math.max(0, Math.min(0.97, full)), r = inR(d, y) + (d.steel || d.col ? -0.001 : 0.0022); if (!m) { G.o.updateMatrix(); m = G.o.matrix; } L.matrix.copy(m).multiply(_lm.makeTranslation(0, y, 0)).scale(_ls.set(r, r * 0.7, r)); L.matrixWorldNeedsUpdate = true; }
   // a few at a time (step: a breather, so nothing's held up)
   async build(step) {
-    const R = this.root, own = []; mats(); await step(); for (const id of ['strawberry', 'scoopice']) { thing(id); await step(); }
+    const R = this.root, own = []; await matsSlow(step); for (const id of ['strawberry', 'scoopice']) { thing(id); await step(); }
     for (const id of OUT) { const o = thing(id === 'orangehot' ? 'orangeslice' : id); o.userData.id = id; this.P.set(id, this.put(id, o, null)); own.push(o); await step(); }
     // the ones that never move, and what they stand on: the tray, the brown mat, the front racks in the fridge, the cherries' dish, the straws' beaker
     const flat = (w, h, d, col, at, gl = 0.3) => { const g = new THREE.BoxGeometry(w, h, d), n = g.attributes.position.count, c = new THREE.Color(col), C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('aGl', new THREE.BufferAttribute(new Float32Array(n).fill(gl), 1)); const u = g.attributes.uv; for (let i = 0; i < n; i++) u.setXY(i, this.white[0], this.white[1]); const m = new THREE.Mesh(g, mats().solid); m.position.set(...at); this.made.push(g); return m; };
@@ -49,12 +54,12 @@ export class Kit {
   }
   put(id, o, v, at = SPOT[HOMES[id] || id]) { const r = POSE[id] || [0, H, 0]; o.rotation.set(r[0], r[1], r[2], 'YXZ'); o.position.set(...at); o.updateMatrix(); return { id, o, v, at: o.userData.at, home: o.position.clone(), hq: o.quaternion.clone(), it: null, ix: -1, ...{ name: NAMES[id] } }; }
   async batch(own, still, step) { const all = [...own, ...still]; let nv = 0, ni = 0; const seen = new Set(); for (const o of all) if (!seen.has(o.geometry)) { seen.add(o.geometry); nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; }
-    const B = this.bm = new THREE.BatchedMesh(all.length, nv, ni, mats().solid), G = new Map(); let n = 0; B.name = 'bar things'; B.frustumCulled = false; B.sortObjects = false; for (const o of all) { let g = G.get(o.geometry); if (g === undefined) { G.set(o.geometry, g = B.addGeometry(o.geometry)); if (++n % 8 === 0) await step(); } const i = B.addInstance(g); B.setMatrixAt(i, o.matrix); const P = this.P.get(o.userData.id); if (P && P.o === o) P.ix = i; } this.root.add(B); }
+    const B = this.bm = new THREE.BatchedMesh(all.length, nv, ni, mats().solid), G = new Map(); let n = 0; B.name = 'bar things'; B.frustumCulled = false; B.sortObjects = false; for (const o of all) { let g = G.get(o.geometry); if (g === undefined) { G.set(o.geometry, g = B.addGeometry(o.geometry)); if (++n % 2 === 0) await step(); } const i = B.addInstance(g); B.setMatrixAt(i, o.matrix); const P = this.P.get(o.userData.id); if (P && P.o === o) P.ix = i; } this.root.add(B); this.geo = G; }
   part(id) { return this.P.get(id); }
   // a glass (fresh each drink)
   glass(kind, at) { const v = new Vessel(kind), P = this.put('glass', v.root, v, at); P.name = NAMES[kind]; this.root.add(v.root); return P; }
   // on its own two feet: out of the batch, a mesh you can move
-  loose(P, on = true) { if (P.ix >= 0) { this.bm.setVisibleAt(P.ix, !on); if (on) { if (!P.o.parent) this.root.add(P.o); } else P.o.removeFromParent(); } }
+  loose(P, on = true) { if (P.ix >= 0) { this.bm.setVisibleAt(P.ix, !on && !P.hid); if (on) { if (!P.o.parent) this.root.add(P.o); } else P.o.removeFromParent(); } }
   // there for the taking: it's a thing in the game now, lit up and picked up like any other
   offer(P) {
     if (P.it) return P.it; const g = this.g, I = g.items; this.flying = this.flying.filter(f => f.P !== P); this.loose(P); const o = P.o; o.updateWorldMatrix(true, false); const G = gripOf(P), q = o.getWorldQuaternion(new THREE.Quaternion()), at = new V3(...G).applyMatrix4(o.matrixWorld);
@@ -63,7 +68,7 @@ export class Kit {
   free(P) { const it = P.it; if (!it) return; const g = this.g, p = g.player; P.it = null; for (const h of p.hands) if (h.held === it) h.held = null; const f = p.flatHolder; if (f && f.held === it) { f.held = null; p.lowerHand && p.lowerHand(); } this.root.updateMatrixWorld(true); if (it.obj.parent) it.obj.updateMatrixWorld(true); this.root.attach(P.o); it.bar = null; it.stick = false; it.onPlace = null; it.remoteOwner = null; if (it.halo) it.halo.visible = true; if (!it.dead) g.items.remove(it); }
   // through the air to where it goes: up a bit and over
   fly(P, to = P.home, q = P.hq, secs = 0.5, then = null) { this.free(P); this.flying = this.flying.filter(f => f.P !== P); if (secs <= 0) { P.o.position.copy(to); P.o.quaternion.copy(q); if (then) then(); return; } this.flying.push({ P, a: P.o.position.clone(), qa: P.o.quaternion.clone(), b: to.clone(), qb: q.clone(), t: 0, secs: secs + P.o.position.distanceTo(to) * 0.12, then }); }
-  goHome(P, secs = 0.5) { this.fly(P, P.home, P.hq, secs, () => this.loose(P, false)); }
+  goHome(P, secs = 0.5) { P.rest = null; this.fly(P, P.home, P.hq, secs, () => this.loose(P, false)); }
   update(dt) { for (let i = this.flying.length - 1; i >= 0; i--) { const f = this.flying[i], o = f.P.o; f.t += dt; const u = Math.min(1, f.t / f.secs), e = u * u * (3 - 2 * u); o.position.lerpVectors(f.a, f.b, e); o.position.y += Math.sin(Math.PI * e) * Math.min(0.12, 0.04 + f.a.distanceTo(f.b) * 0.1); o.quaternion.slerpQuaternions(f.qa, f.qb, e); if (u >= 1) { this.flying.splice(i, 1); if (f.then) f.then(); } } }
 
   // THE TALL FRIDGE'S DOORS: glass in thin dark frames, a long steel handle each by the middle, hung at the outside edges
@@ -74,7 +79,7 @@ export class Kit {
       const F = [box(0.024, h, 0.034, 0.012, h / 2, k * 0.017), box(0.024, h, 0.034, 0.012, h / 2, k * (L - 0.017)), box(0.024, 0.04, L, 0.012, 0.02, k * L / 2), box(0.024, 0.04, L, 0.012, h - 0.02, k * L / 2)]; for (const g of F) { const m = new THREE.Mesh(g, dark); this.made.push(g); G.add(m); }
       const gg = box(0.006, h - 0.07, L - 0.06, 0.012, h / 2, k * L / 2), pane = new THREE.Mesh(gg, this.pane || (this.pane = new THREE.MeshLambertMaterial({ color: 0xdfeef4, transparent: true, opacity: 0.16, depthWrite: false }))); pane.renderOrder = 4; this.made.push(gg); G.add(pane);
       const hg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.024, 0.62, 0], [0.052, 0.64, 0], [0.052, 0.92, 0], [0.052, 1.18, 0], [0.024, 1.2, 0]].map(p => new V3(p[0], p[1], k * (L - 0.028))), false, 'centripetal'), 28, 0.008, 10), hm = new THREE.Mesh(hg, this.steel || (this.steel = new THREE.MeshLambertMaterial({ color: 0xc9ccd1, emissive: 0x2a2c30 }))); this.made.push(hg); G.add(hm); G.userData.live = true; G.traverse(o => { o.userData.live = true; });
-      this.root.add(G); G.updateMatrixWorld(true); const bx = new THREE.Box3(new V3(0, 0, Math.min(0, k * L)), new V3(0.06, h, Math.max(0, k * L))), d = new Opener(G, { name: 'clubhouse fridge', axis: 'y', angle: k * -1.75, box: bx, handle: new V3(0.052, 0.91, k * (L - 0.028)), auto: 14, noSweep: true }); d.side = s; D.push(d); this.doors.push(d); } this.made.push(this.pane, this.steel); const rc = this.g.player.reach; if (rc) rc.todo = null; }
+      this.root.add(G); G.updateMatrixWorld(true); const bx = new THREE.Box3(new V3(0, 0, Math.min(0, k * L)), new V3(0.06, h, Math.max(0, k * L))), d = new Opener(G, { name: 'clubhouse fridge', axis: 'y', angle: k * 1.42, box: bx, handle: new V3(0.052, 0.91, k * (L - 0.028)), auto: 14, noSweep: true }); d.side = s; D.push(d); this.doors.push(d); } this.made.push(this.pane, this.steel); const rc = this.g.player.reach; if (rc) rc.todo = null; }
   // the door a thing's behind (or null)
   doorOf(P) { const h = P.home; if (h.x > FRIDGE.x || Math.abs(h.z - FRIDGE.z) > FRIDGE.W || h.y > 1.8) return null; return this.doors.find(d => (h.z - FRIDGE.z) * d.side > 0) || null; }
   dispose() {

@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { feelFor } from './foods.js';
 import { nearBlockers, NEAR_SAFE } from './perf.js';
 import { Leap } from './jump.js';
+import { Lean } from './xmas/lean.js';
 import { Belly } from './belly.js';
 import * as CANNON from 'cannon-es';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
@@ -92,6 +93,7 @@ export class Player {
     this.scene = scene;
     this.camera = camera;
     this.leap = new Leap(this);      // (jumping, and what you can jump over: jump.js)
+    this.lean = new Lean(this);      // (in the headset: leaning over things never moves the room: xmas/lean.js)
     this.rig = new THREE.Group();
     this.rig.position.set(0.05, 0, 0.45);
     this.rig.add(camera);
@@ -289,7 +291,7 @@ export class Player {
     if (xr) {
       for (const h of this.hands) this.updateHand(h, dt, t);
       if (this.reach) this.reach.update(dt);      // (what each hand's pointing at or touching: lit up, and what a press takes)
-      this.hop(dt); if (!this.stunned && !this.menuLock && !this.emoteLock) this.locomotion(dt, this.fx.slow > 0 ? 0.45 : 1);     // (not while a menu's open)
+      this.hop(dt); if (!this.stunned && !this.menuLock && !this.emoteLock) this.locomotion(dt, this.fx.slow > 0 ? 0.45 : 1); else this.lean.see(false, false);     // (not while a menu's open)
     } else {
       for (const h of this.hands) { if (h.body) h.body.position.set(0, -10, 0); if (h.ctrlHand) h.ctrlHand.root.visible = false; }
       if (this.reach && this.reach.on) this.reach.update(dt);
@@ -517,7 +519,7 @@ export class Player {
       const ab = !!(gp.buttons[4] && gp.buttons[4].pressed), k = 'abHeld' + h.handedness;      // X (left): sit down in the seat you're by, or get in the car. A (right): jump. Sat down or driving, either one's up and out
       if (ab && !this[k]) { if (h.handedness === 'right' && !this.seat && !this.seatAnim && !this.drive) this.onJumpButton && this.onJumpButton(); else if (!(this.jumpY > 0)) this.onSitButton && this.onSitButton(); h.pulse && h.pulse(0.4, 50); } this[k] = ab;
     }
-    if (this.drive) { this.drive.stick(mx, mz); this.snapReady = false; return; }      // (driving: xmas/drive.js)
+    if (this.drive) { this.drive.stick(mx, mz); this.snapReady = false; this.lean.forget(); return; }      // (driving: xmas/drive.js)
     if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp(); if (this.noWalk) mx = mz = 0;      // (noWalk: hopping from spot to spot instead: xmas/vrhouse.js)
     if (this.seat || this.seatAnim) { mx = 0; mz = 0; }
     const F = this.comfort && this.comfort.F;      // (how you like to walk in the headset: xmas/vrcomfort.js)
@@ -525,7 +527,7 @@ export class Player {
       _v.set(this.fwd.x, 0, this.fwd.z).normalize();
       _v2.crossVectors(_v, UP);       // right
       const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.pace || 1) * (this.stride || 1) * (this.sprint ? (F ? F.run : 2.1) : 1) * (this.ghost ? 1.25 : 1) * (F ? F.speed : 1);
-      this.rig.position.addScaledVector(_v, -mz * sp).addScaledVector(_v2, mx * sp);
+      this.rig.position.addScaledVector(_v, -mz * sp).addScaledVector(_v2, mx * sp); this.lean.stick = true;
     }
     if (this.snapReady && Math.abs(turn) > 0.7) {
       this.snapReady = false;
@@ -536,7 +538,9 @@ export class Player {
 
   // Keep Ronnie's head inside the room and out of the furniture.
   clampHead() {
-    if (this.seat || this.seatAnim) return;      // (sat in a seat, or getting in or out of it: the seat is inside the sofa)
+    if (this.seat || this.seatAnim) { this.lean.forget(); return; }      // (sat in a seat, or getting in or out of it: the seat is inside the sofa)
+    if (!this.flatMode) { this.lean.step(); if (!this.ghost) this.footing(this.lean.x, this.lean.z, this.leap.on ? this.leap : null); return; }      // (in the headset the stick's stopped by things and your real head never is: xmas/lean.js)
+    this.lean.lost = true;
     this.rig.updateMatrixWorld(true);
     this.camera.getWorldPosition(_v);
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.getWorldQuaternion(new THREE.Quaternion())); _v.addScaledVector(f, -this.zoomLean); }   // (ignore the darts lean-in)
@@ -549,7 +553,6 @@ export class Player {
       if (b.park) continue;                                     // (out in the park, further down: these are only near enough for the family's own way about)
       if (b.soft) continue;                                     // small things (chairs, lamps, plants, decorations) never stop you: you slide past
       if (b.door) { const dd = this.room && this.room.doors && this.room.doors.find(x => x.blk === b); if (dd && /fridge|freezer|oven|dishwasher|washer|microwave|cupboard|drawer|wardrobe|larder|cabinet|unit/i.test(dd.name || '')) continue; }      // (an open appliance or cupboard door's clear space: you stand in front of it to get things out)
-      if (!this.flatMode && !((b.y1 ?? 1) > 1.6)) continue;   // in VR only walls stop you (you can lean over tables)
       const nx = THREE.MathUtils.clamp(cx, b.x0, b.x1), nz = THREE.MathUtils.clamp(cz, b.z0, b.z1);
       const dx = cx - nx, dz = cz - nz, d = Math.hypot(dx, dz), r = d < r0 && over ? over.near(b, r0, cx, cz, 'house') : r0;
       if (d < r) { if (d < 1e-4) { cz = b.z1 + r; } else { cx = nx + dx / d * r; cz = nz + dz / d * r; } if (Math.abs(cx - sx) > NEAR_SAFE || Math.abs(cz - sz) > NEAR_SAFE) far = true; }
@@ -557,8 +560,11 @@ export class Player {
     let far = false;
     if (this.room) { push(nearBlockers(this.room, sx, sz));      // (only the furniture near you: perf.js; the whole lot if you were ever pushed further than that covers)
       if (far) { cx = sx; cz = sz; push(this.room.blockers || []); } }
-    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r0, Math.max(this.floorY || 0, this.under || 0), this.flatMode ? 0.2 : 0.12, over)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
+    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r0, Math.max(this.floorY || 0, this.under || 0), 0.2, over)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
     this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z;
+    this.footing(cx, cz, over);
+  }
+  footing(cx, cz, over) {
     // raised floors (the Oysterfleet's top-left seating area): step up and down smoothly
     const fy = this.under = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0; if (over) { if (this.room?.park?.pool?.near(cx, cz, 1.4)) over.perch = over.held = null; else if (over.settle(cx, cz, fy)) return; }      // (in the air, or stood on a table. By the pool, its own way in and out)
     const f0 = this.floorY || 0, pool = this.room?.park?.pool?.foot(f0, fy) ?? null, f1 = pool !== null ? pool : Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;      // (pool: in and out of the water, gently: levels/park_pool.js)
@@ -839,7 +845,7 @@ export class Player {
     this.wristTex = new THREE.CanvasTexture(this.wristCanvas);
     this.wristTex.colorSpace = THREE.SRGBColorSpace;
     this.wristTex.generateMipmaps = false; this.wristTex.minFilter = THREE.LinearFilter;
-    const mat = new THREE.MeshBasicMaterial({ map: this.wristTex, transparent: true, toneMapped: false });
+    const mat = new THREE.MeshBasicMaterial({ map: this.wristTex, transparent: true, depthWrite: false, toneMapped: false });      // (it's blank in this game: writing its depth cut a square out of any smoke behind it)
     this.wrist = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.075), mat);
     this.wrist.renderOrder = 5;
     this.wristParent = null;

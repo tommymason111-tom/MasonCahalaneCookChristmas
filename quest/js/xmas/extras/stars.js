@@ -92,7 +92,7 @@ export default class Stars {
     if (!this.quick && t < 30) { E.o.camera.getWorldDirection(_d); this.away = _d.y < 0.05 ? this.away + dt : 0; if (this.away > 9) this.t = 30.4; }
     const q = this.quick ? this.fast : 1; for (const k in WHEN) { const W = WHEN[k]; K.u[k].value = q * (t < W[2] ? ss(W[0], W[1], t) : 1 - ss(W[2], W[3], t)); } K.u.uT.value = t; if (this.quick) return;
     while (this.n < TUNE.length && TUNE[this.n][0] <= t) { if (TUNE[this.n][0] > t - 0.5) K.bells.note(TUNE[this.n][1]); this.n++; }
-    if (!this.said && t >= SAY) { this.said = true; K.bells.woof(560, 0.1); K.bells.woof(600, 0.36, 0.8); K.bells.woof(250, 1.5, 0.9); E.tell('⭐', 'Max and Archie', 'Good boys, both of them. Still keeping an eye on everybody.', 7); }
+    if (!this.said && t >= SAY) { this.said = true; K.bells.woof(560, 0.1); K.bells.woof(600, 0.36, 0.8); K.bells.woof(250, 1.5, 0.9); E.found('stars'); E.tell('⭐', 'Max and Archie', 'Good boys, both of them. Still keeping an eye on everybody.', 7); }
     if (t >= END) this.E.stop(this);
   }
   gone() { this.t = -1; this.up = 0; this.quick = false; const K = this.kit; if (K) { K.o.removeFromParent(); K.bells.stop(); } }

@@ -1,9 +1,12 @@
 // THE WEAPON WHEEL (dream/guns.js): all six guns round a wheel, and PUT AWAY at the bottom of it. Everything goes on as it was while it's open.
 //
 //   a headset   B on the right controller, with a gun in that hand (or empty, if you've any): it opens by the hand, each gun really there and turning. Tilt your hand towards one, or push the
-//               stick: a click in your hand each time that changes. The trigger or B takes it; B with nothing chosen shuts it again
-//   a phone     hold SWAP: slide your finger towards one and let go, or let go first and then tap one. (A tap on SWAP is the next one, as ever)
+//               stick: a click in your hand each time that changes. The trigger or B takes it; B with nothing chosen shuts it again. Or keep B held down, and let go of it on the one you want
+//   a phone     hold SWAP (GUNS, with nothing in your hand): slide your finger towards one and let go, or let go first and then tap one. (A tap on SWAP is the next one, as ever)
 //   a computer  hold Q: move the mouse towards one and let go, or click it. (A tap of Q is the next one)
+//
+// IT NEVER STAYS UP BY ITSELF. What opened it is watched (held(): the button, the finger, the key), and it's shut when that's let go of; and left up on purpose, to be tapped, it only waits so long (IDLE) with nothing
+// happening on it. It's shut at once by pausing, a menu, the page being put away, getting in or out of a car, being knocked down, the guns being put by, and the whole thing ending: with nothing to fade it, it's just gone (shut(true)).
 //
 // Made once, as the guns are got ready: opening it makes nothing. In the headset it's drawn in front of whatever's there (a wall, a dashboard), so it can always be read.
 import * as THREE from 'three';
@@ -11,9 +14,12 @@ import * as LOOK from './guns_look.js';
 import * as C from '../vrcards.js';
 import { quiet } from '../vrparts.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, TAU = Math.PI * 2;
+// (wheel: you've had it open. So you know how, and guns_tip.js needn't say)
+export const USED = { wheel: false };
 export const ORDER = ['pistol', 'ak', 'shotgun', 'rpg', 'minigun', 'raygun'];      // (clockwise, from the bottom left)
 const L = [...ORDER, 'away'], N = L.length, STEP = TAU / N, at = (i) => -Math.PI / 2 - (i + 1) * STEP;      // (where the middle of each is, anticlockwise from the right)
 const R0 = 0.058, R1 = 0.172, MID = 0.119, TILT = 0.30, FROM = 0.40;      // (metres; how far a hand's tilted to be at the edge of it, in radians; and how far out counts as choosing one)
+const IDLE = { hand: 8, held: 12, left: 5 };      // (seconds with nothing chosen or changed: up by your hand; a button or a key that's still down, as far as we know; and let go of, waiting for a tap)
 const SHORT = { pistol: 'PISTOL', ak: 'AK-47', shotgun: 'SHOTGUN', rpg: 'ROCKET', minigun: 'MINIGUN', raygun: 'RAY GUN', away: 'PUT AWAY' }, WIDE = { pistol: 0.058, ak: 0.098, shotgun: 0.096, rpg: 0.098, minigun: 0.092, raygun: 0.066 };
 const which = (x, y) => { if (Math.hypot(x, y) < FROM) return -1; let a = (-Math.PI / 2 - Math.atan2(y, x)) / STEP - 1; a = ((Math.round(a) % N) + N) % N; return a; };
 
@@ -31,7 +37,9 @@ const over = (o) => Object.assign(new THREE.MeshBasicMaterial({ toneMapped: fals
 const _a = V(), _b = V(), _e = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _eu = new THREE.Euler();
 
 export class Wheel {
-  constructor(G) { this.G = G; this.open = false; this.hot = -1; this.k = 0; this.t = 0; this.x = this.y = 0; this.bx = this.by = 0; this.yaw = this.pit = 0; this.g = null; this.page = null; this.flat = false; }
+  constructor(G) { this.G = G; this.open = false; this.hot = -1; this.k = 0; this.t = 0; this.x = this.y = 0; this.bx = this.by = 0; this.yaw = this.pit = 0; this.g = null; this.page = null; this.flat = false; this.still = 0; this.car = false; this.downB = false; }
+  // (on show at all: open, or on its way out)
+  get out() { return this.open || !!(this.g && this.g.visible); }
   // ---------------------------------------------------------------- made once
   make() {
     if (this.g) return this.g; const g = this.g = quiet(new THREE.Group()); g.name = 'weapon wheel'; const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; { const q = c.getContext('2d'); card(q, 1024 / 352); }
@@ -48,7 +56,7 @@ export class Wheel {
   // ---------------------------------------------------------------- the headset's
   aim(h) { h.ctrl.updateWorldMatrix(true, false); const e = h.ctrl.matrixWorld.elements; _a.set(-e[8], -e[9], -e[10]).normalize().applyQuaternion(_q.copy(this.G.p.rig.quaternion).invert()); this.hy = Math.atan2(-_a.x, -_a.z); this.hp = Math.asin(clamp(_a.y, -1, 1)); }
   show(h) {
-    const G = this.G, p = G.p; this.make(); const g = this.g, c = p.camera; this.open = true; this.flat = false; this.hot = -1; this.k = 0; this.t = 0; this.x = this.y = this.bx = this.by = 0; this.aim(h); this.yaw = this.hy; this.pit = this.hp; p.noTurn = true;
+    const G = this.G, p = G.p; this.make(); const g = this.g, c = p.camera; this.open = USED.wheel = true; this.flat = false; this.hot = -1; this.k = 0; this.t = this.still = 0; this.car = !!G.driving; this.downB = true; this.x = this.y = this.bx = this.by = 0; this.aim(h); this.yaw = this.hy; this.pit = this.hp; p.noTurn = true;
     // just above and beyond the hand; but never off to one side of what you can see, nor too close, nor too far away to read
     c.updateWorldMatrix(true, false); _e.setFromMatrixPosition(c.matrixWorld); _b.set(0, 0, -1).transformDirection(c.matrixWorld); const vy = Math.atan2(-_b.x, -_b.z), vp = clamp(Math.asin(clamp(_b.y, -1, 1)), -0.6, 0.5); _a.setFromMatrixPosition(h.ctrl.matrixWorld); { const e = h.ctrl.matrixWorld.elements; _b.set(-e[8], 0, -e[10]).normalize(); } _a.addScaledVector(_b, 0.20); _a.y += 0.17; _a.sub(_e); const d = clamp(_a.length(), 0.46, 0.62); _a.normalize();
     let y = Math.atan2(-_a.x, -_a.z) - vy; y = Math.atan2(Math.sin(y), Math.cos(y)); y = vy + clamp(y, -0.36, 0.36); const q = vp + clamp(Math.asin(clamp(_a.y, -1, 1)) - vp, -0.34, 0.06); _a.set(-Math.sin(y) * Math.cos(q), Math.sin(q), -Math.cos(y) * Math.cos(q)).multiplyScalar(d).add(_e);
@@ -57,14 +65,19 @@ export class Wheel {
   pad(h, v, five, sx, sy, was) {
     this.aim(h); let dy = this.hy - this.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); const l = Math.hypot(sx, sy);
     if (l > 0.45) { this.bx = sx / l * 0.72; this.by = -sy / l * 0.72; this.yaw = this.hy; this.pit = this.hp; dy = 0; } let x = this.bx - dy / TILT, y = this.by + (this.hp - this.pit) / TILT; const r = Math.hypot(x, y); if (r > 1) { x /= r; y /= r; } this.x += (x - this.x) * 0.55; this.y += (y - this.y) * 0.55;
-    const i = which(this.x, this.y); if (i !== this.hot) { this.hot = i; if (i >= 0) { if (h.pulse) h.pulse(0.45, 18); this.G.sfx.play('click', null, 0.35); } }
-    if (this.wait) { if (v < 0.3) this.wait = false; } else if (v > 0.45) { this.wait = true; this.take(h); return; } if (five && !was) this.take(h); }
+    const i = which(this.x, this.y); if (i !== this.hot) { this.hot = i; this.still = 0; if (i >= 0) { if (h.pulse) h.pulse(0.45, 18); this.G.sfx.play('click', null, 0.35); } }
+    if (this.wait) { if (v < 0.3) this.wait = false; } else if (v > 0.45) { this.wait = true; this.take(h); return; }
+    // (B held down since it opened, and let go of now: that one, if one's chosen, and either way it's shut. A quick press of B leaves it up)
+    if (this.downB) { if (!five) { this.downB = false; if (this.t > 0.45) { if (this.hot >= 0) this.take(h); this.shut(); } } return; } if (five && !was) this.take(h); }
   take(h) { const i = this.hot, G = this.G; if (i < 0) { this.shut(); if (!G.holding && h) G.next(0); return; } const id = L[i]; if (id !== 'away' && !G.can(id)) { G.say('two', "That one needs both hands: when you're out of the car", 3); if (h && h.pulse) h.pulse(0.2, 120); return; } this.shut(); if (h && h.pulse) h.pulse(0.7, 45); G.choose(id); }
-  shut() { if (!this.open) return; this.open = false; this.wait = true; this.G.p.noTurn = false; if (this.page) this.page.classList.remove('on'); if (!this.flat) this.G.sfx.play('click', null, 0.25); this.flat = false; }
+  // now: gone this instant, not faded (there may be no more pictures of ours to fade it in: we're paused, or it's all over)
+  shut(now = false) { if (now && this.g && this.g.visible) { this.g.visible = false; this.g.removeFromParent(); this.k = 0; } if (!this.open) return; this.open = false; this.wait = true; this.downB = false; this.G.p.noTurn = false; if (this.page) this.page.classList.remove('on'); if (!this.flat && !now) this.G.sfx.play('click', null, 0.25); if (this.flat && this.G.keys) this.G.keys.held = false; this.flat = false; }      // (still down, whatever it is? its coming up won't be for anything, then)
+  // is there anything keeping it up? (every picture, whichever way it was opened)
+  kept(dt) { const G = this.G, p = G.p; if (!!G.driving !== this.car || p.knock || p.stunned) return false; this.still += dt; if (!this.flat) return this.still < IDLE.hand; const K = G.keys; return this.still < (K && K.held ? IDLE.held : IDLE.left); }
 
   // ---------------------------------------------------------------- each picture
   update(dt, ok) {
-    if (this.open && !ok) this.shut(); const g = this.g; if (!g || this.flat) return; if (!this.open) { if (g.visible) { this.k -= dt / 0.09; if (this.k <= 0) { g.visible = false; g.removeFromParent(); } else g.scale.setScalar(Math.max(0.01, this.k)); } return; }
+    if (this.open && (!ok || !this.kept(dt))) this.shut(); const g = this.g; if (!g || this.flat) return; if (!this.open) { if (g.visible) { this.k -= dt / 0.09; if (this.k <= 0) { g.visible = false; g.removeFromParent(); } else g.scale.setScalar(Math.max(0.01, this.k)); } return; }
     this.t += dt; this.k = Math.min(1, this.k + dt / 0.13); g.scale.setScalar(1 - Math.pow(1 - this.k, 3) + 0.0001); const car = !!this.G.driving; this.off.visible = this.tag.visible = car; this.lit.visible = this.hot >= 0; if (this.hot >= 0) this.lit.rotation.z = at(this.hot); this.dot.position.set(this.x * R1 * 0.92, this.y * R1 * 0.92, 0.035); this.rim.position.copy(this.dot.position);
     // (side on, swinging slowly round one way and then the other: so you can always tell which it is)
     for (const q of this.guns) { const hot = this.hot === q.i; q.big += ((hot ? 1.22 : 1) - q.big) * Math.min(1, dt * 14); const k = q.k * q.big; _q.setFromEuler(_eu.set(0.10, -Math.PI / 2 + Math.sin(this.t * 0.9 + q.i * 0.7) * 0.75, 0, 'XYZ')); q.m.quaternion.copy(_q); q.m.scale.setScalar(k); q.m.position.copy(q.p).sub(_a.copy(q.mid).multiplyScalar(k).applyQuaternion(_q)); } }
@@ -76,8 +89,8 @@ export class Wheel {
     for (let i = 0; i < N; i++) { const x = 50 + Math.cos(at(i)) * 33.5, y = 50 - Math.sin(at(i)) * 33.5; h += `<button type="button" role="menuitem" data-i="${i}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%">${L[i] === 'away' ? '' : `<i style="background-position:${(i % 2) * 100}% ${(i >> 1) * 50}%"></i>`}<b>${SHORT[L[i]]}</b><u>when you get out</u></button>`; } h += '<p></p>'; P.innerHTML = h; this.bits = [...P.querySelectorAll('[data-i]')]; this.word = P.querySelector('p'); (document.getElementById('touch') || document.body).ownerDocument.body.appendChild(P);
     // (a tap on it: that one; on the middle, or off it altogether: shut)
     P.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (!this.open) return; const r = P.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2; this.point(x, y); this.take(null); }); P.addEventListener('contextmenu', (e) => e.preventDefault()); return P; }
-  unroll(word) { if (this.open) return; this.paper(); this.open = this.flat = true; this.hot = -1; this.x = this.y = 0; this.word.textContent = word; this.page.classList.toggle('car', !!this.G.driving); this.mark(); this.page.classList.add('on'); this.G.sfx.play('click', null, 0.4); }
-  point(x, y) { const i = which(x, y); if (i !== this.hot) { this.hot = i; this.mark(); if (i >= 0) { this.G.sfx.play('click', null, 0.25); this.G.buzz(8); } } }
+  unroll(word) { if (this.open) return; this.paper(); this.open = this.flat = USED.wheel = true; this.hot = -1; this.x = this.y = this.still = 0; this.car = !!this.G.driving; this.word.textContent = word; this.page.classList.toggle('car', !!this.G.driving); this.mark(); this.page.classList.add('on'); this.G.sfx.play('click', null, 0.4); }
+  point(x, y) { const i = which(x, y); if (i !== this.hot) { this.hot = i; this.still = 0; this.mark(); if (i >= 0) { this.G.sfx.play('click', null, 0.25); this.G.buzz(8); } } }
   // (moved by so much: a mouse that's hidden, or a finger that's on the button; k: how many dots it is to the edge)
   slide(dx, dy, k) { this.x += dx / k; this.y -= dy / k; const r = Math.hypot(this.x, this.y); if (r > 1) { this.x /= r; this.y /= r; } this.point(this.x, this.y); }
   mark() { for (const b of this.bits) b.classList.toggle('hot', +b.dataset.i === this.hot); }

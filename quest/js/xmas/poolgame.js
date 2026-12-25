@@ -44,9 +44,12 @@ export class PoolMatch {
     T.onPlay = () => this.play(); T.onBack = () => { this.down = false; if (this.on) this.ask(); }; T.onCue = () => { if (!this.on && !this.loose && !this.cards.on && this.mode !== 'hangry') this.ask(); }; this.ways = this.ways || new Ways(this.club); this.board = new Board(T.group); this.chalk(); }
   // PLAY POOL's been pressed
   play() { this.down = true; if (this.mode === 'hangry' || this.loose || this.on) { this.T.view(true); if (this.st === 'swap') this.next(); return; } this.down = false; this.ask(); }
-  note(t, s = 3) { this.g.hud.toast(t, s); }
+  note(t, s = 3) { this.g.hud.tip('pool-news', { title: 'Pool', line: t, flat: t }, s); }
   // what you're on, along the top (your wrist, in the headset). Fling has its own up there
-  say(t) { this.line = t; if (this.mode === 'fling') return; const put = () => { if (t !== this.line) return; if (t || this.said) this.g.hud.objective(t); this.said = !!t; }; if (t && this.xr && this.long) this.q.push([1.8, put]); else put(); this.long = false; }      // (long: the headset's one note at a time, and there's a foul to read first)
+  say(t) { this.line = t; if (this.mode === 'fling') return; const put = () => { if (t !== this.line) return; if (this.xr && this.g.wrist) this.wrist(t); else if (t || this.said) this.g.hud.objective(t); this.said = !!t; }; if (t && this.xr && this.long) this.q.push([1.8, put]); else put(); this.long = false; }      // (long: the headset's one note at a time, and there's a foul to read first)
+
+  // (on your left wrist: a buzz when it's come round to you. The board by the table has it as well: club_boards.js)
+  wrist(t) { const w = this.g.wrist; if (!t) { w.hide('pool'); return; } const me = this.st === 'you', S = t.split('. '), n = me && S.length > 1 ? 2 : 1; w.show('pool', { title: 'Pool', line: S.slice(0, n).join('. ').replace(/\.$/, ''), small: S.slice(n).join('. ') || this.why || (me ? 'Point, hold the trigger, let go' : ''), quiet: !me }); }
 
   // ---------------------------------------------------------------- who are you playing?
   here(id) { const N = this.g.npc, c = N && N.on.find(q => q.P.id === id); return c && c.faded === 1 && !c.down ? c : null; }
@@ -70,7 +73,7 @@ export class PoolMatch {
       if (g.npc) g.npc.game.off = true; this.rival = S[1] = new Rival(this, c, npc ? 'npc' : 'family'); this.rival.come(); if (npc) this.chat('come', 1, 0.6); else this.note(`${this.names[1]}'s on the way over. You break!`, 3.5); }
     this.down = !this.xr; this.loose = false; T.game = this; T.onShot = (s) => this.after(s); T.wrong = (i) => this.wrong(i); T.who = () => this.whereabouts(); this.skill = read(SKILL)[g.me] || null; this.rack(); }
   // set them up. Whoever lost the last one breaks
-  rack() { const T = this.T; if (!this.sides) return; this.cards.hide(); this.q.length = 0; if (this.rival && this.rival.busy) this.rival.rest(); this.f = new Frame({ breaks: this.first }); T.hand(false); T.rack(); T.can('-'); this.st = 'told'; this.t = 0.4; this.news = this.foulT = ''; this.fouled = this.inHand = false; this.chalk(); this.down = !this.xr; if (this.down) T.view(true); }      // (down over it: BACK, then START AGAIN, had left you stood up)
+  rack() { const T = this.T; if (!this.sides) return; this.cards.hide(); this.q.length = 0; if (this.rival && this.rival.busy) this.rival.rest(); this.f = new Frame({ breaks: this.first }); T.hand(false); T.rack(); T.can('-'); this.st = 'told'; this.t = 0.4; this.news = this.foulT = this.why = ''; this.fouled = this.inHand = false; this.chalk(); this.down = !this.xr; if (this.down) T.view(true); }      // (down over it: BACK, then START AGAIN, had left you stood up)
   // where whoever's go it is is stood, or going to (the table's metres): the view keeps out of their way. null: you, or nobody
   whereabouts() { const R = this.rival, p = R && (R.sh ? R.p : R.stage === 'stood' ? R.at() : null); if (!p) return null; _w[0] = p[0] - POOL.x; _w[1] = p[1] - POOL.z; return _w; }
   wrong(i) { const f = this.f; if (!f || f.win !== null) return false; const on = f.on(), c = colour(i); return on === 'any' ? f.broken && c === 'black' : c !== on; }
@@ -88,7 +91,7 @@ export class PoolMatch {
 
   // it's stopped rolling: what's that mean?
   after(s) {
-    const f = this.f, T = this.T; if (!f || !this.sides || f.win !== null) return; const by = f.turn, p = this.sides[by], r = f.shot(s), W = told(f, r, s, this.names); T.can('-'); this.inHand = false; this.fouled = !!r.foul; this.foulT = r.foul ? W.big : ''; this.news = [W.big, W.line].filter(Boolean).join(' '); this.long = r.win === null && !!(r.foul || r.took || r.last); if (this.news && r.win === null) this.note(this.news, r.foul || r.took ? 4 : 2.6);
+    const f = this.f, T = this.T; if (!f || !this.sides || f.win !== null) return; const by = f.turn, p = this.sides[by], r = f.shot(s), W = told(f, r, s, this.names); T.can('-'); this.inHand = false; this.fouled = !!r.foul; this.foulT = r.foul ? W.big : ''; this.news = [W.big, W.line].filter(Boolean).join(' '); this.why = r.foul ? this.news : ''; this.long = r.win === null && !!(r.foul || r.took || r.last); if (this.news && r.win === null) this.note(this.news, r.foul || r.took ? 4 : 2.6);
     if (r.rerack) T.rack(); if (r.foul && r.win === null) this.g.sfx('aww', null, 0.35); else if (r.mine && p.me && r.win === null) this.g.sfx('ding', null, 0.4);
     if (this.rival && r.win === null) { if (p.me) { if (r.foul) this.chat('two', 0.7); else if (r.mine) this.chat('nice', r.mine > 1 ? 1 : 0.4); } else this.chat(r.foul ? 'foul' : r.mine ? 'pot' : 'miss', r.foul ? 0.8 : 0.55); }
     this.st = 'told'; this.t = r.win !== null ? 0.8 : r.foul || r.took ? 2 : f.turn === by && p.me ? 0.5 : 1.1; this.chalk(); }

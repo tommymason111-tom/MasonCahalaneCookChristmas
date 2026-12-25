@@ -1,19 +1,22 @@
 // THE NEIGHBOURS: made-up people about the park and in the clubhouse (npc_people.js says who they are and what they say). They're the same kind of thing as the
 // family (a SquadMember: the same walk, seats, hands and ragdoll), so they can be grabbed, dragged, flung, clouted and handed things just as the family can.
 //
-//   npc = new Neighbours(g, o)      g: main.js's game; o: { mode(), car() }
+//   npc = new Neighbours(g, o)      g: main.js's game; o: { mode(), car(), cars(): the family's, wherever they've been left, bump(v): the car you're in has hit something }
 //   npc.update(dt)                  every picture (main.js, after the family)
 //   npc.on, npc.all                 whichever of them are here just now; and them and the family together (for whatever can be done to anybody)
 //   npc.canGive(it), npc.give(it)   somebody in front of you who'd take what you're holding (their name); and it's handed over
 //   npc.bang(at, loud)              a loud noise: they jump
+//   npc.walkers                     whoever's out for a walk round the park (walkers.js): the same people, but on the move. And npc.cars(): anybody the car you're in runs into
 //
 // NOBODY'S THERE TILL YOU ARE. While you're in the house there's nobody and nothing's worked out. Out of doors, twice a second, whoever's place is near you is fetched, one at a
-// time, and fades in; past sixty metres they're gone again, memory and all. Five at once at the most on a phone or a headset (six in the clubhouse, where there's nothing else to draw).
+// time, and fades in; past sixty metres they're gone again, memory and all. Six at once at the most on a phone or a headset, whoever's out walking and all.
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { SquadMember, SQUAD } from '../squad.js';
 import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../ragdoll.js';
 import { Item } from '../foods.js';
+import { pintSoon } from '../pint.js';
+import { shapeSoon } from './moves.js';
 import { quality } from '../quality.js';
 import * as famtex from '../famtex.js';
 import { sfx } from '../audio.js';
@@ -23,6 +26,9 @@ import { CLUB, clubWorld, PEOPLE as CLUBSPOTS } from '../levels/clubspec.js';
 import { FAMILY } from './family.js';
 import { PEOPLE, STREET, TALKS } from './npc_people.js';
 import { PoolGame, pose as over, cue as along, down } from './npc_pool.js';
+import { sipOf } from './sips.js';
+import { Walkers } from './walkers.js'; import { ANYBODY } from './walkers_people.js'; import { ride, scoop } from './bonnet.js';
+import { ouch, loadOuch } from './ouch.js'; import { join } from './npcvoice.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _h = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const AT = './assets/folk/', IN = 42, OUT = 60, pace = () => (Ragdoll.pace ? Ragdoll.pace() : null), rnd = (a, b) => a + Math.random() * (b - a), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), pick = (L) => L[Math.floor(Math.random() * L.length)];
@@ -55,18 +61,19 @@ class Local extends SquadMember {
     const L = Ragdoll.prototype.loadModel; let coming = null; Ragdoll.prototype.loadModel = function (u) { return (coming = L.call(this, u)); };
     try { super(N.g.scene, N.g.room, N.g.physics, P.id, [spot.x, spot.z, spot.yaw], N.g); } finally { Ragdoll.prototype.loadModel = L; }
     this.coming = coming; this.rag.ownLevels = true; this.N = N; this.P = P; this.home = spot; this.neighbour = true; this.active = true; this.state = 'idle'; this.cfg.chatterEvery = 1e9; this.cfg.ownLook = true; this.cfg.gestures = P.hands ?? 0.7; this.cfg.koTime = 2.4;
-    this.faded = 1; this.fadeTo = 1; this.lod = 0; this.far = null; this.late = 0; this.waveT = 0; this.holdT = 0; this.jumpT = 0; this.saidT = 0; this.nextMove = rnd(3, 9); this.met = 0; this.off = 99; this.see = null; this.solid = null; this.have = null;
+    this.faded = 1; this.fadeTo = 1; this.lod = 0; this.far = null; this.late = 0; this.waveT = 0; this.holdT = 0; this.jumpT = 0; this.flewT = this.boings = 0; this.saidT = 0; this.nextMove = rnd(3, 9); this.met = 0; this.off = 99; this.see = null; this.solid = null; this.have = null;
     // their own way about: the house's walking grid stops at Nan's plot, so out here they go straight, kept out of whatever's solid by the park, as you are
     const room = N.g.room, park = room.park, own = this.room = Object.create(room); own.nav = null; if (park) own.bounds = N.bounds; const near = this.rag.constrain, me = { x: spot.x, z: spot.z };
     this.rag.constrain = (root) => { if (this.seated || this.glide || this.fixed) return; const b = room.bounds; if (root.x > b.x0 && root.x < b.x1 && root.z > b.z0 && root.z < b.z1) near(root); if (park) { const g = park.good; park.good = me; park.push(root, 0.22); park.good = g; } };      // (good: the park's note of where YOU last stood)
     for (const q of this.rag.list) q.body.local = true; this.mem = N.memory(P.id); this.tag = tagOf(P.name, P.color); N.g.scene.add(this.tag);
     if (P.prop === 'cue') { this.cue = new THREE.Mesh(cueShape(), cueMat()); this.cue.castShadow = true; N.g.scene.add(this.cue); } else if (P.prop) { this.prop = new Item(P.prop === 'tea' ? 'coffee' : P.prop).obj; this.prop.scale.setScalar(1); N.g.scene.add(this.prop); }
-    this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this);
+    { const R = this.rag, was = R.animate; R.animate = (...a) => { this.cup(a[0]); return was.apply(R, a); }; }
+    this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this); join(this);
   }
   // ---- words
-  line(bank) { const L = this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }
+  line(bank) { const L = bank === 'up' && this.how === 'car' && (this.P.lines.ran ? Math.random() < 0.6 && this.P.lines.ran : ANYBODY.ran) || this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }
   fill(t, who = '') { return t.replace(/\{you\}/g, this.N.you).replace(/\{who\}/g, who); }
-  speak(bank, pri = 3, who = '') { const L = this.P.lines[bank]; if (!L || !L.length) return false; const ok = this.say(this.fill(this.pickFrom(L), who), pri); if (ok) this.saidT = this.N.t; return ok; }
+  speak(bank, pri = 3, who = '') { const L = this.P.lines[bank] || (bank === 'back' || bank === 'shot') && ANYBODY[bank]; if (!L || !L.length) return false; const ok = this.say(this.fill(this.pickFrom(L), who), pri); if (ok) this.saidT = this.N.t; return ok; }
   // ---- sat down: the clubhouse's seats aren't the house's, so how high they are comes with the place (Neighbours.seat)
   sitAt(s) { this.rag.placeAt(s.x, s.z, s.yaw); this.seated = true; this.faceYaw = s.yaw; this.life = { k: 'npc', seat: { x: s.x, z: s.z, who: this } }; }
   seatHere() { const s = this.home; return s.info || (s.info = { h: s.h, table: s.h > 0.7 ? 1.08 : s.h > 0.48 ? 0.74 : 0, seat: null, front: s.front || 0.2 }); }
@@ -104,23 +111,44 @@ class Local extends SquadMember {
   // ---- knocked about: remembered (and told to the others: Neighbours.happened)
   knockOut(line) { super.knockOut(line); this.pendingLine = 'up'; this.lost(); }
   grabbed(p) { this.lost(); super.grabbed(p); }
-  released() { if (this.gone) return; super.released(); if (this.pendingLine) this.pendingLine = 'up'; }
-  slap(p, at, v) { const r = super.slap(p, at, v); if (r) this.N.happened('hit', this); return r; }
-  hitBy(p, at, i, veg) { const r = super.hitBy(p, at, i, veg); this.N.happened('hit', this); return r; }
+  released() { if (this.gone) return; super.released(); if (this.pendingLine) this.pendingLine = 'up'; if (this.rag.mode === 'ragdoll' && this.rag.speed() > 4) { this.air = 0.01; ouch(this, 'wah'); } }
+  slap(p, at, v) { const r = super.slap(p, at, v); if (r) { ouch(this, 'ow'); this.N.happened('hit', this); } return r; }
+  hitBy(p, at, i, veg) { const r = super.hitBy(p, at, i, veg); ouch(this, this.down ? 'oof' : 'ow', this.down ? 1 : 0.7); this.N.happened('hit', this); return r; }
+  // stung by a shot that hasn't finished them (power: how much of one of them it is, as it is with the police): a yelp, and they're still stood there. false: that's them done for
+  stung(dir, power) { if (this.t - (this.stungT ?? -99) > 12) this.hp = 1; this.stungT = this.t; this.hp -= power; if (this.hp <= 0) return false; this.flinch(dir, 0.5 + power * 0.6); this.jumpT = Math.max(this.jumpT, 0.4); ouch(this, 'ow'); if (this.speakT <= 0 && Math.random() < 0.6) this.N.later(0.5, () => { if (!this.gone && !this.down) this.speak('shot', 5); }); this.N.happened('hit', this); return true; }
+  // sent flying: by a car, or by something going bang (v: how fast, and which way. how: 'car' | 'blast' | 'bounce' | 'shot'). Over they go, whatever they were at, and they're up again after with something to say about it.
+  // Unless that's them done for (out): then they lie there seeing stars, as the police do, till they go in a puff; and they're back where they belong in a bit (Neighbours.putAway)
+  launch(v, how = 'car', out = false) { if (this.gone || this.state === 'grabbed' || this.faded < 0.5) return false; const r = this.rag, first = !(this.state === 'ko' && this.flewT > 0); this.lost(); if (first) this.knockOut('hit'); else { this.state = 'ko'; if (r.mode !== 'ragdoll') r.setMode('ragdoll', 0); } this.stateT = 0; this.flewT = 6; this.how = how; if (out && !this.out) { this.out = true; this.outT = 0; } if (first || !(this.air > 0)) { this.air = 0.01; ouch(this, how === 'shot' ? 'oof' : Math.hypot(v.x, v.y, v.z) > 6 ? 'wah' : 'oof'); } r.flung = how !== 'shot'; this.boings = how === 'bounce' ? 3 : 0;
+    if (v.car) { scoop(r, v.car, v.w, v.g, v.m); this.rideT = 0; this.rideK = v.m; } else r.shove(v.x, v.y, v.z); const l = Math.hypot(v.x, v.z) || 1, k = Math.min(1, Math.hypot(v.x, v.y, v.z) / 9) * (how === 'shot' ? 0.4 : 1), top = how === 'car' ? r.parts.chest : r.parts.head, p = top.body.position; if (!v.car) r.hit(top, _a.set(p.x, p.y, p.z), _b.set(v.x / l * 22 * k, 10 * k, v.z / l * 22 * k));
+    if (first) { if (how !== 'shot' && this.rag.mesh) this.showLine(this.fill(this.pickFrom(this.P.lines.launched || ['Waaaaaah!'])), 6, 0); this.pendingLine = this.out ? null : 'up'; this.N.happened('flung', this); } return true; }
   lost() { if (this.have) this.N.drop(this); this.waveT = this.holdT = 0; this.shot = null; this.crouchK = 0; }
   // ---- every picture
   update(dt, ctx) {
-    this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); super.update(dt, ctx); const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
+    this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); super.update(dt, ctx); if (this.rideT > 0 && this.bubble) this.bubble.material.opacity = 0; else if (this.bubble && this.bubble.material.opacity === 0) this.bubble.material.opacity = 1; const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
+    // (nobody starts getting up while they're still going through the air; a ray gun's lot come back up a few times first)
+    if (this.flewT > 0) { this.flewT -= dt; const r = this.rag, q = r.parts.pelvis.body; if (this.state !== 'ko') { this.flewT = 0; this.boings = 0; } else { if (r.speed() > 1.6) this.stateT = Math.min(this.stateT, 0.9); if (this.boings > 0 && this.stateT > 0.2 && q.velocity.y < 0.4 && q.position.y - (F ? F(p.x, p.z) || 0 : 0) < 0.36) { const k = [0.42, 0.62, 0.85][--this.boings]; sfx('boing', p, 0.4 + k * 0.5); for (const b of r.list) { b.body.velocity.y = Math.max(b.body.velocity.y, 6 * k); b.body.velocity.x *= 0.9; b.body.velocity.z *= 0.9; } } } }
+    // (coming down: a thud, whatever's on the ground flying up, and an oof; then a groan or two, lying there; and a grunt getting up)
+    { const r = this.rag, q = r.parts.pelvis.body; if (this.state === 'ko' && r.mode === 'ragdoll') { if (this.air > 0) { this.air += dt; const y = q.position.y - (F ? F(p.x, p.z) || 0 : 0), v = r.speed(); if (this.air > 0.22 && (y < 0.34 || y < 0.6 && v < 2)) { const hard = Math.min(1, 0.35 + v / 9); this.air = 0; this.moanT = rnd(0.8, 1.5); sfx('body_fall', q.position, hard); this.N.g.crumbs.burst(_h.set(q.position.x, q.position.y - 0.15, q.position.z), DUST, Math.round(6 + 12 * hard), 0.8 + hard); if (hard > 0.5) ouch(this, 'oof', 0.9); } } else if (this.moanT > 0 && (this.moanT -= dt) <= 0) { ouch(this, 'groan'); this.moanT = this.out && this.outT < 2 ? rnd(2.2, 3) : 0; } }
+      else { if (this.moanT !== undefined && this.state === 'recover') { this.moanT = undefined; ouch(this, 'up'); } this.air = 0; } }
+    if (this.out) { if (this.state !== 'ko' || this.rag.mode !== 'ragdoll') { this.out = this.leaving = false; if (this.fadeTo === 0) this.fadeTo = 1; } else { this.outT += dt; this.stateT = Math.min(this.stateT, 1.2); if (!this.leaving && (this.outT > 4.6 && this.rag.speed() < 0.5 || this.outT > 9)) { this.leaving = true; this.fadeTo = 0; sfx('ph_poof', p, 0.6); this.N.g.crumbs.burst(_h.set(p.x, p.y + 0.15, p.z), PUFF, 16, 1.3); } } }
     if (this.settle !== undefined && this.state === 'idle' && !this.down) { this.faceYaw = this.settle ?? null; this.settle = undefined; }
     // (flying, being carried or lying there: kept out of the homes, the walls and the hedges, a part at a time, as anything thrown out here is)
     const K = this.N.g.room.park; if (K && this.rag.mode === 'ragdoll') for (const q of this.rag.list) K.bounce(q.body.position, q.body.velocity, Math.min(0.14, (q.radius || 0.08) * 0.8));
-    if (this.cue) this.placeCue(); const H = this.have; if (H) { H.t += dt; const it = H.it; this.rag.grip('lArmR', _a); it.pos.lerp(_a, Math.min(1, 0.12 + H.t * 1.5)); if (it.obj.position !== it.pos) it.obj.position.copy(it.pos); if (H.eat && H.t > 2.3 && !H.bit) { H.bit = true; const h = this.headPos(_h); sfx(it.def.drink ? 'gulp' : 'chomp', h, 0.8); if (!it.def.drink) this.N.g.crumbs.burst(h, ['#d9a35c', '#fff1cf'], 8, 0.8); } if (H.t > (H.eat ? 3.2 : 4.5)) this.N.finish(this); }
+    if (this.cue) this.placeCue(); const H = this.have; if (H) { H.t += dt; const it = H.it; const Q = H.eat && it.def.drink && this._sip && this._sip.m === it.obj ? this._sip : null, k = Math.min(1, 0.12 + H.t * 1.5); if (Q) { _b.copy(it.pos); _q.copy(it.obj.quaternion); Q.place(); if (k < 1) { it.obj.position.lerpVectors(_b, _c.copy(it.obj.position), k); it.obj.quaternion.copy(_q.slerp(it.obj.quaternion, k)); } if (it.obj.position !== it.pos) it.pos.copy(it.obj.position); } else { this.rag.grip('lArmR', _a); it.pos.lerp(_a, k); if (it.obj.position !== it.pos) it.obj.position.copy(it.pos); } if (H.eat && H.t > (Q ? 2.7 : 2.3) && !H.bit) { H.bit = true; const h = this.headPos(_h); sfx(it.def.drink ? 'gulp' : 'chomp', h, 0.8); if (!it.def.drink) this.N.g.crumbs.burst(h, ['#d9a35c', '#fff1cf'], 8, 0.8); } if (H.t > (Q ? 5 : H.eat ? 3.2 : 4.5)) this.N.finish(this); }
   }
   // the cue: stood on its end in the hand, or down along the shot
   placeCue() { const c = this.cue, R = this.rag.grip('lArmR', _a), f = FLOOR.at ? FLOOR.at(R.x, R.z) || 0 : 0, k = down(this.shot); c.visible = !this.down && this.faded > 0.5; if (k > 0) along(this.shot, c); if (k >= 1) return; _b.set(R.x, Math.max(f + 0.01, R.y - 1.12), R.z); _q.setFromAxisAngle(X1, 0.03); if (k > 0) { c.position.lerp(_b, 1 - k); c.quaternion.slerp(_q, 1 - k); } else { c.position.copy(_b); c.quaternion.copy(_q); } }
   // ---- what's drawn of them
   fade(k) { if (k === this.faded) return; this.faded = k; const m = this.rag.mesh; if (m && this.see) { m.material = k < 1 ? this.see : this.solid; this.see.opacity = k; m.visible = k > 0.01; } const on = k > 0.5; if (this.prop) this.prop.visible = on; if (this.cue) this.cue.visible = on; this.fx.children[0].material.opacity = k; if (!on) { this.bubble.visible = false; this.tag.visible = false; } }
-  placeProp(dt, ctx) { if (this.prop && this.have) { this.prop.visible = false; return; } super.placeProp(dt, ctx); if (this.prop && (this.faded < 0.5 || this.down)) this.prop.visible = false; }
+  // A CUP IN THE HAND, theirs or one you've given them: held level in front of them, and a proper mouthful now and then (sips.js); the fingers and the thumb go round it
+  cup(dt = 1 / 60) {
+    const r = this.rag, hp = r.handPose && r.handPose.lArmR, H = this.have, it = H && H.eat && H.it.def.drink ? H.it.obj : null, own = !H && this.prop && this.P.prop === 'tea' ? this.prop : null, m = it || own; if (!hp || !r.handAxes || !r.handAxes.lArmR || !m && !this._sip) return;
+    const S = sipOf(this), on = !!m && !this.down && r.mode === 'anim' && this.faded > 0; if (on && m !== S.m) { S.lift = S.tip = 0; S.take(m); } this.gripK = clamp((this.gripK || 0) + (on ? 5 : -7) * dt, 0, 1);
+    if (!on) { if (S.lift > 0) S.let(); if (!this.gripK) return; } const k = this.gripK, z = S.R && S.R.th < 0.02 ? 1.5 : 1; hp.curl = hp.mid = 0.5 * k * z; hp.thumb = 0.42 * k; hp.opp = 0.35 * k; if (!on) return;
+    // (when: one they've been given, as soon as they've got it; their own tea, every so often, but never while they're talking, walking or waving)
+    let want = false; if (it) want = H.t > 0.9 && H.t < 3.5; else if (this.state !== 'idle' || this.speakT > 0 || this.waveT > 0 || this.holdT > 0.02) this.sipIn = Math.max(this.sipIn || 0, 1.2); else { this.sipIn = (this.sipIn ?? rnd(1, 6)) - dt; want = this.sipIn < 0; if (this.sipIn < -2.7) this.sipIn = rnd(4, 9); }
+    S.step(dt, want, it ? clamp(H.t / 0.6, 0, 1) : k * (1 - clamp(this.holdT * 3, 0, 1))); this.sip = S.lift; }
+  placeProp(dt, ctx) { if (this.prop && this.have) { this.prop.visible = false; return; } super.placeProp(dt, ctx); if (this.prop && this.P.prop === 'tea' && this.prop.visible && this._sip && this._sip.m === this.prop) this._sip.place(); if (this.prop && (this.faded < 0.5 || this.down)) this.prop.visible = false; }
   level(i) { if (i === this.lod || !this.far) return; this.lod = i; this.rag.mesh.geometry = this.far[i]; }
   dispose() {
     if (this.gone) return; this.gone = true; if (this.have) this.N.drop(this); const r = this.rag, w = this.N.g.physics.world; this.state = 'ko'; for (const k of w.constraints.slice()) if (r.list.some(p => p.body === k.bodyA || p.body === k.bodyB)) w.removeConstraint(k);      // (whoever's got hold of them lets go)
@@ -132,13 +160,13 @@ class Local extends SquadMember {
 }
 
 // ---------------------------------------------------------------- ALL OF THEM
-const NEAR = [1.9, 5.5, 13], _L = [];
+const NEAR = [1.9, 5.5, 13], _L = [], DUST = ['#8d8371', '#a89c86', '#6f6757'], PUFF = ['#ffffff', '#f4f1e6', '#ffe9a8'];
 export class Neighbours {
   constructor(g, o) {
-    this.g = g; this.o = o; this.t = 0; this.on = []; this.all = []; this.mem = new Map(); this.shapes = new Map(); this.due = this.lodDue = 0; this.inT = 0; this.busy = null; this.run = {}; this.quiet = 0; this.talkDue = 12; this.scare = 0; this.scene2 = null; this.shots = 1e9; this.was = V(); this.speed = 0; this.ctx = { head: null, mouth: null, fwd: null };
+    this.g = g; this.o = o; this.t = 0; this.on = []; this.kept = []; this.all = []; loadOuch(); this.mem = new Map(); this.shapes = new Map(); this.due = this.lodDue = 0; this.inT = 0; this.busy = null; this.run = {}; this.quiet = 0; this.talkDue = 12; this.scare = 0; this.scene2 = null; this.shots = 1e9; this.was = V(); this.speed = 0; this.ctx = { head: null, mouth: null, fwd: null };
     const park = g.room.park, b = g.room.bounds; this.bounds = park && park.outer ? { ...b, x0: park.outer.x0, x1: park.outer.x1, z0: park.outer.z0, z1: park.outer.z1 } : b; if (park) this.fences();
     this.who = (park ? PEOPLE : STREET).map(P => ({ P, spot: this.spotOf(P), about: Math.random() < (P.odds ?? 1), roll: rnd(120, 260), wait: 0 }));
-    const me = FAMILY[g.me]; this.you = me ? (g.me === 'joan' ? 'Joan' : me.name) : 'you'; LIVE = this; this.game = new PoolGame(this);
+    const me = FAMILY[g.me]; this.you = me ? (g.me === 'joan' ? 'Joan' : me.name) : 'you'; LIVE = this; this.game = new PoolGame(this); this.walkers = park ? new Walkers(this) : null;
   }
   // The house's physics has a wall right round Nan's plot, going on for ever each way: two hundred metres off, by the pool, somebody falling over would be on the wrong side of
   // it, and thrown back towards the house. So those walls (not the ground) are nothing to do with the neighbours
@@ -159,22 +187,24 @@ export class Neighbours {
     const A = this.all; let n = 0; for (const c of g.cast) A[n++] = c; for (const c of on) if (c.faded >= 1 && c.fadeTo >= 1) A[n++] = c; A.length = on.length ? n : 0; if (on.length) { if (g.player.cast === g.cast) g.player.cast = A; } else if (g.player.cast === A) g.player.cast = g.cast; if (!on.length) return;
     const G = g.dream && g.dream.guns, shots = G ? G.fired | 0 : 0; if (shots > this.shots) this.bang(h); this.shots = shots;      // (the secret bit: they jump at it)
     const X = this.ctx; X.head = h; X.mouth = g.player.mouth || h; X.fwd = g.player.fwd; this.quiet = Math.max(0, this.quiet - dt); this.scare = Math.max(0, this.scare - dt); if ((this.lodDue -= dt) <= 0) this.levels();
-    for (let i = on.length - 1; i >= 0; i--) { const c = on[i]; if (c.fadeTo !== c.faded) { c.fade(c.fadeTo > c.faded ? Math.min(1, c.faded + dt * 1.6) : Math.max(0, c.faded - dt * 1.6)); if (c.faded === 0 && c.fadeTo === 0) { this.drop1(c); continue; } }
+    for (let i = on.length - 1; i >= 0; i--) { const c = on[i]; if (c.fadeTo !== c.faded) { c.fade(c.fadeTo > c.faded ? Math.min(1, c.faded + dt * 1.6) : Math.max(0, c.faded - dt * 1.6)); if (c.faded === 0 && c.fadeTo === 0) { if (c.leaving) this.putAway(c); else this.drop1(c); continue; } }
       // (behind you, or well off: worked out every third picture, with the time saved up, as the family are)
       const dx = c.pos.x - h.x, dz = c.pos.z - h.z, d = c.off = Math.hypot(dx, dz), f = X.fwd, seen = d < 3 || !f || (dx * f.x + dz * f.z) / (d * (Math.hypot(f.x, f.z) || 1)) > 0.25; c.late += dt; if (!c.down && c.rag.mode === 'anim' && !c.have && (!seen || d > 22) && ++c.skip % 3 && c.late < 0.15) continue; const k = Math.min(0.12, c.late); c.late = 0; c.skip = 0; c.update(k, X); if (!c.down) this.mind(c, k, h, d);
       const hd = c.headPos(_h), v = c.tag; v.visible = c.faded === 1 && !c.bubble.visible && d < 9 && d > 0.6; if (v.visible) v.position.set(hd.x, hd.y + 0.27, hd.z); }
+    if (this.walkers) this.walkers.update(dt); this.cars(dt);
     const CL = g.room.park && g.room.park.club; if (CL) this.game.update(dt, CL.near ? CL.pool : null); this.hands(h); this.chats(dt, h);
   }
   // twice a second: who should be here?
   think(h) {
-    const g = this.g, R = g.room, roam = this.o.mode() === 'roam'; if (!roam) { if (this.on.length || this.busy) this.clear(); return; }
-    if (R.indoors && R.indoors(h.x, h.z)) { this.inT += 0.5; if (this.inT > 15 && (this.on.length || this.busy)) this.tidy(R); return; } this.inT = 0;
-    const club = R.park && R.park.club, inClub = !!(club && club.near && club.inside(h.x, h.z)), most = this.lite ? (inClub ? 6 : 5) : 9; _L.length = 0;
-    for (const w of this.who) { const s = w.spot, c = w.c; w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : 0); if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
-      if (c) { const d = Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
-      else if (!w.about || w.wait > 0 || w.d > (s.club ? 26 : IN) || (s.club && !(club && club.near && club.inside(s.x, s.z)))) continue; let i = 0; while (_L[i] && _L[i].d - (_L[i].c ? 4 : 0) <= w.d - (c ? 4 : 0)) i++; _L.splice(i, 0, w); }
+    const g = this.g, R = g.room, roam = this.o.mode() === 'roam'; if (!roam) { if (this.on.length || this.kept.length || this.busy) this.clear(); return; }
+    if (R.indoors && R.indoors(h.x, h.z)) { this.inT += 0.5; if (this.inT > 15 && (this.on.length || this.kept.length || this.busy)) this.tidy(R); return; } this.inT = 0;
+    const club = R.park && R.park.club, inClub = !!(club && club.near && club.inside(h.x, h.z)), W = this.walkers, most = (this.lite ? inClub || W && !(g.dream && g.dream.on) ? 6 : 5 : W ? 12 : 9); _L.length = 0; if (W) W.think(h);
+    if (this.kept.length) this.returns(h, inClub);
+    for (const w of this.who) { const s = w.spot, c = w.c; if (c && (c.kept || c.leaving)) continue; w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : 0); if (w.out) { if (w.rest) { if (c && !c.down) c.fadeTo = 0; continue; } if (!inClub) w.d = Math.min(w.d, 14); } if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
+      if (c) { const d = w.out ? 0 : Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
+      else if (!w.about || w.wait > 0 || w.d > (s.club ? 26 : IN) || (w.out && s.x > 9e5) || (s.club && !(club && club.near && club.inside(s.x, s.z)))) continue; let i = 0; while (_L[i] && _L[i].d - (_L[i].c ? 4 : 0) <= w.d - (c ? 4 : 0)) i++; _L.splice(i, 0, w); }
     _L.forEach((w, i) => { const c = w.c; if (c) { if (i >= most && !c.down && !c.have && (c.off > 5 || inClub)) c.fadeTo = 0; else if (i < most && c.fadeTo === 0 && c.faded > 0) c.fadeTo = 1; } });
-    if (!this.busy && this.speed < 9) for (let i = 0; i < Math.min(most, _L.length); i++) if (!_L[i].c) { if (this.on.length < most) this.bring(_L[i]); break; }
+    if (!this.busy && this.speed < 9) for (let i = 0; i < Math.min(most, _L.length); i++) if (!_L[i].c) { if (this.on.length + this.kept.length < most) this.bring(_L[i]); break; }
   }
   // sat at the clubhouse: on the very chair or stool that's there, at its measured height (the clubhouse's own list: levels/clubin.js), so nobody floats over it or sinks in
   seat(s) { if (!s.club || !s.h || s.real) return; const K = this.g.room.park && this.g.room.park.club; let b = null, bd = 0.45; for (const q of K ? K.seats() : []) { const d = Math.hypot(q.x - s.x, q.z - s.z); if (d < bd) { bd = d; b = q; } } if (b) { s.x = b.x; s.z = b.z; s.yaw = b.yaw; s.h = b.h; s.front = b.front; s.info = null; s.real = true; } }
@@ -183,7 +213,7 @@ export class Neighbours {
     const run = this.run, g = this.g, P = w.P, url = AT + P.m + '.glb', gone = () => this.run !== run; this.busy = P; let c = null;
     try {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return; regions(G); await pace(); if (gone()) return;
-      this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
+      if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return; } this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       c.faded = 0.99; c.fade(0); c.fadeTo = 1; c.skip = 0; c.rag.group.visible = c.fx.visible = true; w.c = c; c.w = w; this.on.push(c); famtex.settle(url, g.renderer, pace).catch(() => {});
     } catch (e) { if (this.run === run) this.busy = null; if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }
@@ -196,13 +226,19 @@ export class Neighbours {
     c.far = S.L.map(ix => { const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setAttribute('color', col); x.setIndex(ix); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; x.userData.keep = true; return x; }); m.geometry = c.far[0]; c.lod = 0; c.level(Math.min(2, c.far.length - 1));
     c.solid = dyed(m.material); const f = m.material.clone(); f.onBeforeCompile = m.material.onBeforeCompile; f.customProgramCacheKey = m.material.customProgramCacheKey; f.alphaHash = true; c.see = f;
   }
+  // done for, and gone in a puff: kept by, out of sight and out of everybody's way, so they've not to be fetched and dressed all over again
+  putAway(c) { for (const L of [this.on, this.all]) { const i = L.indexOf(c); if (i >= 0) L.splice(i, 1); } if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; c.kept = true; c.backIn = rnd(14, 24); c.out = c.leaving = false; c.pendingLine = null; c.updateStars(false, c.pos); const r = c.rag; r.setMode('anim'); r.flung = false; for (const q of r.list) { q.body.velocity.setZero(); q.body.angularVelocity.setZero(); q.body.position.y -= 80; q.body.aabbNeedsUpdate = true; } r.group.visible = c.fx.visible = false; c.tag.visible = c.bubble.visible = false; this.kept.push(c); }
+  // back again, right as rain: at home if they've a home, or along the road if they were out for a walk. When you're not looking, if you'll look the other way for a second
+  returns(h, inClub) { const R = this.g.room, club = R.park && R.park.club, f = this.g.player.fwd, fl = Math.hypot(f.x, f.z) || 1; for (let i = this.kept.length - 1; i >= 0; i--) { const c = this.kept[i], w = c.w, s = c.home; c.backIn -= 0.5; if (!w || !w.out && Math.hypot(s.x - h.x, s.z - h.z) > OUT || s.club && !(club && club.near)) { this.drop1(c); continue; } if (c.backIn > 0 || w.rest) continue;
+      if (w.out) { if (!this.walkers.place(w, h)) continue; } else { const dx = s.x - h.x, dz = s.z - h.z, d = Math.hypot(dx, dz); if (d < 1.2 || (c.backIn > -9 && d < 26 && (dx * f.x + dz * f.z) / (d * fl) > 0.2)) continue; }
+      this.kept.splice(i, 1); c.kept = false; c.mem.back = true; c.hp = 1; c.met = 0; c.flewT = c.boings = c.air = 0; c.moanT = undefined; c.how = null; c.path = null; c.state = 'idle'; c.stateT = 0; c.speakT = 0; c.late = 0; c.seated = false; c.faceYaw = null; c.settle = undefined; c.nextMove = 4; c.rag.group.visible = c.fx.visible = true; if (w.out) this.walkers.put(w); else { c.rag.placeAt(s.x, s.z, s.yaw); if (s.h) c.sitAt(s); c.fadeTo = 1; } this.on.push(c); return; } }
   // gone: and if nobody else has that model, the model too
-  drop1(c) { const i = this.on.indexOf(c); if (i >= 0) this.on.splice(i, 1); const j = this.all.indexOf(c); if (j >= 0) this.all.splice(j, 1); if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; if (c.w) { c.w.c = null; c.w = null; } const m = c.P.m; c.dispose(); this.release(m); }
-  release(m) { const S = this.shapes.get(m); if (!S || this.on.some(c => c.P.m === m) || (this.busy && this.busy.m === m)) return;      // (nor while somebody else who has it is on their way in: they'd arrive with no pictures, and nothing else could be drawn)
+  drop1(c) { const i = this.on.indexOf(c); if (i >= 0) this.on.splice(i, 1); const l = this.kept.indexOf(c); if (l >= 0) this.kept.splice(l, 1); const j = this.all.indexOf(c); if (j >= 0) this.all.splice(j, 1); if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; if (c.w) { c.w.c = null; c.w = null; } const m = c.P.m; c.dispose(); this.release(m); }
+  release(m) { const S = this.shapes.get(m); if (!S || this.on.some(c => c.P.m === m) || this.kept.some(c => c.P.m === m) || (this.busy && this.busy.m === m)) return;      // (nor while somebody else who has it is on their way in: they'd arrive with no pictures, and nothing else could be drawn)
     this.shapes.delete(m); S.g0.userData.keep = false; S.g0.dispose(); forgetModel(S.url); }
   // (you've been indoors a while: everybody outside's let go. Not anybody you've brought in with you)
-  tidy(R) { this.run = {}; this.busy = null; for (let i = this.on.length - 1; i >= 0; i--) { const c = this.on[i]; if (!c.down && !R.indoors(c.pos.x, c.pos.z)) this.drop1(c); } for (const m of [...this.shapes.keys()]) this.release(m); }
-  clear() { this.run = {}; this.busy = null; while (this.on.length) this.drop1(this.on[0]); for (const m of [...this.shapes.keys()]) this.release(m); this.all.length = 0; const p = this.g.player; if (p.cast === this.all) p.cast = this.g.cast; }
+  tidy(R) { this.run = {}; this.busy = null; while (this.kept.length) this.drop1(this.kept[0]); for (let i = this.on.length - 1; i >= 0; i--) { const c = this.on[i]; if (!c.down && !R.indoors(c.pos.x, c.pos.z)) this.drop1(c); } for (const m of [...this.shapes.keys()]) this.release(m); }
+  clear() { this.run = {}; this.busy = null; while (this.kept.length) this.drop1(this.kept[0]); while (this.on.length) this.drop1(this.on[0]); for (const m of [...this.shapes.keys()]) this.release(m); this.all.length = 0; const p = this.g.player; if (p.cast === this.all) p.cast = this.g.cast; }
   dispose() { this.clear(); if (LIVE === this) LIVE = null; }
   // how much of each is drawn: only the nearest in full (the police's own sums: folk.js)
   levels() {
@@ -214,15 +250,30 @@ export class Neighbours {
   // ---------------------------------------------------------------- WHAT'S ON THEIR MIND: you
   mind(c, dt, h, d) {
     const M = c.mem, in_ = c.home.club, far = in_ ? 5 : 7.5, car = this.o.car && this.o.car(), me = this.g.me; if (M.sore > 0 && this.t - M.soreT > 75) M.sore = 0;
-    if (car) { const f = this.g.player.fwd, sp = this.speed; if (d < 3.4 && sp > 1.5 && this.t - (c.dodge || -9) > 4 && !c.seated) { c.dodge = this.t; c.speak('car', 5); const s = Math.sign((c.pos.x - h.x) * f.z - (c.pos.z - h.z) * f.x) || 1; c.faceYaw = null; c.goTo(c.pos.x + f.z * s * 1.9, c.pos.z - f.x * s * 1.9, 1.7); } else if (d < 16 && this.t - (c.waved || -99) > 25) { c.waved = this.t; c.wave(); this.look(c, h, 3); if (this.quiet <= 0 && c.speak('wave', 3)) this.quiet = 4; } return; }
+    if (car) { const f = this.g.player.fwd, sp = this.speed; if (Math.abs(car.v) > 3) { if (!c.seated && this.coming(c, car)) return; } else if (d < 3.4 && sp > 1.5 && this.t - (c.dodge || -9) > 4 && !c.seated) { c.dodge = this.t; c.speak('car', 5); const s = Math.sign((c.pos.x - h.x) * f.z - (c.pos.z - h.z) * f.x) || 1; c.faceYaw = null; c.goTo(c.pos.x + f.z * s * 1.9, c.pos.z - f.x * s * 1.9, 1.7); } else if (d < 16 && this.t - (c.waved || -99) > 25) { c.waved = this.t; c.wave(); this.look(c, h, 3); if (this.quiet <= 0 && c.speak('wave', 3)) this.quiet = 4; } return; }
     if (d < far) { M.seen = this.t; if (!(c.lookUntil > c.t && c.lookAt !== h)) { c.lookAt = h; c.lookUntil = c.t + 0.6; } }
     if (d > far + 3) c.met = c.met && this.t - c.met < 30 ? c.met : 0;      // (well off for a while: they'll say hello again)
     if (c.state !== 'idle' && c.state !== 'walk' || c.have || c.faded < 1) return;
-    if (d < far && !c.met && this.quiet <= 0 && c.speakT <= 0) { const sore = M.sore > 0, bank = sore ? 'wary' : me === 'joan' && c.P.lines.joan ? 'joan' : M.met ? 'again' : 'hello'; if (c.speak(bank, 3)) { c.met = this.t; if (sore) M.warned = true; else { M.met = true; c.wave(); } this.quiet = 3.4; if (c.state === 'walk' && d < 4.5 && !in_) { c.state = 'idle'; c.stateT = 0; c.path = null; } if (c.home.way || c.atHome) c.nextMove = Math.max(c.nextMove, 7); } return; }
+    if (d < far && !c.met && this.quiet <= 0 && c.speakT <= 0) { const sore = M.sore > 0, bank = M.back ? 'back' : sore ? 'wary' : me === 'joan' && c.P.lines.joan ? 'joan' : M.met ? 'again' : 'hello'; if (c.speak(bank, 3)) { c.met = this.t; M.back = false; if (sore) M.warned = true; else { M.met = true; c.wave(); } this.quiet = 3.4; if (c.state === 'walk' && d < 4.5 && !in_) { c.state = 'idle'; c.stateT = 0; c.path = null; } if (c.home.way || c.atHome) c.nextMove = Math.max(c.nextMove, 7); } return; }
     if (d < 2.7) { if (c.home.way || c.atHome) c.nextMove = Math.max(c.nextMove, 3); if (!c.seated && c.home.way) c.faceYaw = null; if (c.speakT <= 0 && this.quiet <= 0 && this.t - c.saidT > (c.more || 5)) { const bank = M.sore > 0 && !M.warned ? 'wary' : me !== 'joan' && Math.random() < 0.34 ? 'nan' : 'chat'; if (c.speak(bank, 3)) { M.warned = M.warned || bank === 'wary'; c.more = rnd(4.5, 9); this.quiet = 2; } } }
     // (something in your hand, held out near them: a hand comes out for it)
     const it = this.held(), want = !!it && d < (c.seated ? 1.5 : 1.9) && this.facing(c, h) > 0.75; c.holdT = clamp(c.holdT + (want ? dt * 2.4 : -dt * 3), 0, 1);
   }
+  // the car's coming straight at them: one in seven has the sense to jump for it, and the rest stand there with their arms up
+  coming(c, car) { const s = Math.sin(car.ry), k = Math.cos(car.ry), g = Math.sign(car.v), dx = c.pos.x - car.x, dz = c.pos.z - car.z, lx = dx * k - dz * s, tti = ((dx * s + dz * k) * g - car.C.L / 2) / Math.abs(car.v); if (tti < 0 || tti > 1.5 || Math.abs(lx) > car.C.W / 2 + 0.7 || c.down) return false;
+    if (this.t - (c.sawT || -9) > 4) { c.sawT = this.t; c.jumpy = Math.random() < 0.15; this.look(c, this.g.player.head, 1.6); c.speakT = 0; c.speak('car', 5); if (!c.jumpy && c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; if (c.w) c.w.hold = 1.6; } }
+    if (tti < 0.95 && !(c.dodging > this.t)) { if (c.jumpy) { const m = Math.sign(lx) || 1; c.dodging = this.t + 1.3; c.faceYaw = null; c.jumpT = 0.4; c.goTo(c.pos.x + k * m * 2.6, c.pos.z - s * m * 2.6, 3.4); } else if (c.jumpT <= 0) c.jumpT = 0.5; } return true; }
+  // THE CAR YOU'RE IN, AND ANYBODY IN FRONT OF IT: over the bonnet they go if you're shifting, flat on their back if you're only rolling, out of the way if it's barely moving, and nobody's ever under it. They're up again after with
+  // something to say. (The family the same: car_family.js)
+  cars(dt) {
+    // (a car that's been left somewhere: nobody walks through it)
+    const L = this.o.cars && this.o.cars(); if (L) for (const o of L) for (const c of this.on) { const dx = c.pos.x - o.x, dz = c.pos.z - o.z; if (dx * dx + dz * dz > 9 || c.seated || c.rag.mode !== 'anim' || c.state === 'grabbed') continue; const s = Math.sin(o.ry), k = Math.cos(o.ry), lx = dx * k - dz * s, lz = dx * s + dz * k, a = o.C.W / 2 + 0.24 - Math.abs(lx), b = o.C.L / 2 + 0.24 - Math.abs(lz); if (a <= 0 || b <= 0) continue; const q = Math.min(1, dt * 14), r = c.rag.root; if (a < b) { const n = a * q * (Math.sign(lx) || 1); r.x += k * n; r.z -= s * n; } else { const n = b * q * (Math.sign(lz) || 1); r.x += s * n; r.z += k * n; } }
+    const me = this.o.car && this.o.car(); if (!me) { this.carV = 0; return; } const s = Math.sin(me.ry), k = Math.cos(me.ry), C = me.C, v = me.v, w = Math.max(Math.abs(v), (this.carV || 0) - 12 * dt), g = Math.sign(v) || this.carG || 1, far = w * Math.min(dt, 0.12); this.carV = w; this.carG = g;      // (w: how fast it was going, even if it's just been stopped dead by something. far: how far it's come since the last picture, so nobody's ever jumped over)
+    for (const c of this.on) { if (c.faded < 0.5 || c.state === 'grabbed' || c.gone) continue; const dx = c.pos.x - me.x, dz = c.pos.z - me.z; if (dx * dx + dz * dz > 25 + far * 9) continue; const lx = dx * k - dz * s, lz = dx * s + dz * k, inside = Math.abs(lx) < C.W / 2 + 0.28 && Math.abs(lz) < C.L / 2 + 0.3;
+      const met = inside ? lz * g > 0 : Math.abs(lx) < C.W / 2 + 0.28 && lz * g <= -C.L / 2 && lz * g > -C.L / 2 - 0.3 - far;
+      if (met && w > 0.9 && c.pos.y < 1.5 && !(c.rag.mode === 'ragdoll' && (w < 3.2 || c.rideT > 0 || c.rag.parts.pelvis.body.position.y - (me.y || 0) > 0.6)) && this.t - (c.ranT || -9) > 0.7) { c.ranT = this.t; const m = Math.sign(lx) || 1, soft = w < 1.8, p = 1.4 + w * 0.7, side = m * (0.12 + 0.3 * Math.random()), q = soft ? _c.set((s * g + k * side) * p, 0.7 + w * 0.35, (k * g - s * side) * p) : { x: s * g * w, y: 2.4, z: k * g * w, car: me, w, g, m }; if (c.launch(q, 'car')) { me.v *= 0.93; this.o.bump && this.o.bump(soft ? 0.7 : Math.min(2.6, 1.3 + w * 0.08)); this.g.sfx(soft ? 'tackle' : 'bonk', c.pos, soft ? 0.5 : 0.9); this.g.words.show(pick(soft ? ['OOF!', 'WHOOPS!', 'OOPS!'] : ['BONK!', 'BOSH!', 'WALLOP!', 'WHOOPS!', 'BOINK!']), c.headPos(V()).add({ x: 0, y: 0.35, z: 0 }), '#ffd400', 0.26, 1.1); } }
+      if (c.rag.mode === 'ragdoll') ride(c, c.rag, me, dt, () => { this.g.sfx('body_fall', c.pos, 0.8); this.g.sfx('hit_metal', c.pos, 0.35); });
+      else if (inside && !c.seated) { const m = Math.sign(lx) || 1, n = (C.W / 2 + 0.3 - Math.abs(lx)) * m, z = Math.abs(lz) > C.L / 2 - 0.35 && w < 0.5 ? (C.L / 2 + 0.3 - Math.abs(lz)) * Math.sign(lz) : 0, r = c.rag.root, q = Math.min(1, dt * 12); if (z) { r.x += s * z * q; r.z += k * z * q; } else { r.x += k * n * q; r.z -= s * n * q; } } } }
   look(c, at, s) { c.lookAt = at; c.lookUntil = c.t + s; }
   facing(c, h) { const f = this.g.player.fwd, x = c.pos.x - h.x, z = c.pos.z - h.z; return (x * f.x + z * f.z) / ((Math.hypot(x, z) || 1) * (Math.hypot(f.x, f.z) || 1)); }
   // ---- something's happened to one of them: remembered, and the others have something to say about it

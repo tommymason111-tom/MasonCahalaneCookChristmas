@@ -8,6 +8,7 @@
 // a double or a treble counts as its number. Your fewest darts are remembered on the device.
 // Nobody gets hit: with somebody in the way it's not thrown, and if they walk in front of one it drops at their feet.
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { POSES } from './grips.js';
 import { free } from './club_things.js';
 import { slate, write, line } from './chalk.js';
@@ -23,6 +24,7 @@ export function scoreAt(r, u) {
   const n = ORDER[(Math.round(Math.atan2(r, u) / (Math.PI / 10)) + 20) % 20], m = d >= 162 ? 2 : d >= 99 && d <= 107 ? 3 : 1; return { v: n * m, n, m, name: (m === 3 ? 'Treble ' : m === 2 ? 'Double ' : '') + n };
 }
 // the scoring, by itself (no pictures): throw(score) says what happened
+export const ROUND = ORDER;
 export class Score {
   constructor(kind) { this.kind = kind; this.new(); }
   new() { this.left = this.was = +this.kind || 0; this.next = 1; this.darts = 0; this.turn = []; this.totals = []; this.sums = []; this.over = false; this.top = 0; }
@@ -77,17 +79,18 @@ class Boards {
     const g = this.g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U), 2)); g.setIndex(I); g.computeBoundingSphere(); g.userData.keep = true;
     const m = this.mesh = new THREE.Mesh(g, this.mat = new THREE.MeshBasicMaterial({ map: t, color: 0xd8d2c6, toneMapped: false })); m.name = 'clubhouse: the darts blackboards'; m.userData.live = m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.visible = false; club.group.add(m); m.updateMatrixWorld(true);
   }
-  draw(S, best) {
-    const g = this.x, Y = '#f0d878', W = '#eeebe2', P = '#e9a3a3'; g.fillStyle = '#5a3a20'; g.fillRect(0, 0, 512, 768); g.fillStyle = 'rgba(255,220,170,0.10)'; for (let i = 0; i < 40; i++) g.fillRect(0, i * 19 + (i * 7) % 11, 512, 2); slate(g, 22, 22, 468, 724, 5); slate(g, 512, 0, 512, 544, 9);
+  draw(S, best) { for (const _ of this.drawing(S, best)); }
+  *drawing(S, best) {
+    const g = this.x, Y = '#f0d878', W = '#eeebe2', P = '#e9a3a3'; g.fillStyle = '#5a3a20'; g.fillRect(0, 0, 512, 768); g.fillStyle = 'rgba(255,220,170,0.10)'; for (let i = 0; i < 40; i++) g.fillRect(0, i * 19 + (i * 7) % 11, 512, 2); slate(g, 22, 22, 468, 724, 5); yield; slate(g, 512, 0, 512, 544, 9); yield;
     // the score
     const k = S.kind, num = +k; if (num) { write(g, k, 256, 104, 64, { align: 'center', c: Y }); line(g, [[150, 122], [362, 118]], { c: Y, w: 4 }); const T = S.totals.slice(-5), n = T.length; T.forEach((v, i) => { const y = 176 + i * 62 + (5 - Math.min(5, n)) * 0, last = i === n - 1; const sum = S.sums[S.sums.length - n + i]; write(g, sum === 'bust' ? 'bust' : sum, 60, y, 36, { c: sum === 'bust' ? P : W, seed: i + S.sums.length }); if (!last || S.over) { write(g, v, 452, y, 36, { align: 'right', seed: i + 9 }); if (!last) line(g, [[350, y - 10], [458, y - 24]], { w: 3.5, seed: i }); } else write(g, v, 452, y, 36, { align: 'right' }); });
       line(g, [[70, 500], [444, 495]], { w: 3 }); if (S.over) { write(g, 'Game shot!', 256, 590, 62, { align: 'center', c: Y, fit: 420 }); write(g, `in ${S.darts} darts`, 256, 668, 46, { align: 'center' }); } else { write(g, S.left, 256, 666, 140, { align: 'center' }); write(g, S.left <= 60 ? `${S.left} to win` : 'to go', 256, 726, 36, { align: 'center', c: Y }); if (best && !S.darts) write(g, `best so far: ${best} darts`, 256, 230, 34, { align: 'center', c: '#b9bdb6', fit: 420 }); } }
     else if (k === 'clock') { write(g, 'Round the clock', 256, 98, 46, { align: 'center', c: Y, fit: 430 }); line(g, [[70, 116], [442, 112]], { c: Y, w: 4 }); if (S.over) { write(g, 'All the way', 256, 330, 62, { align: 'center', c: Y, fit: 420 }); write(g, 'round!', 256, 420, 62, { align: 'center', c: Y }); write(g, `in ${S.darts} darts`, 256, 540, 46, { align: 'center' }); }
       else { write(g, 'hit the', 256, 190, 40, { align: 'center' }); write(g, S.next === 21 ? 'bull' : S.next, 256, 400, S.next === 21 ? 130 : 170, { align: 'center', w: 13 }); for (let i = 1; i <= 21; i++) { const c = (i - 1) % 7, r = Math.floor((i - 1) / 7), x = 72 + c * 61, y = 520 + r * 74; write(g, i === 21 ? 'B' : i, x, y, 34, { align: 'center', c: i < S.next ? '#8d918c' : W, seed: i }); if (i < S.next) line(g, [[x - 20, y - 4], [x + 20, y - 28]], { w: 3.5, c: Y, seed: i }); } } }
     else { write(g, 'Just a throw', 256, 100, 50, { align: 'center', c: Y, fit: 430 }); line(g, [[90, 118], [422, 114]], { c: Y, w: 4 }); const T = S.sums.slice(-6); if (!T.length) { write(g, 'three darts', 256, 330, 50, { align: 'center' }); write(g, 'off you go', 256, 410, 50, { align: 'center' }); } T.forEach((v, i) => write(g, v, 256, 196 + i * 70, 48, { align: 'center', c: v >= 100 ? Y : W, seed: i + S.sums.length })); if (S.top) { line(g, [[70, 620], [444, 615]], { w: 3 }); write(g, `best ${S.top}`, 256, 704, 56, { align: 'center', c: Y }); } }
-    // the games
+    yield;      // the games
     write(g, 'GAMES', 640, 60, 38, { align: 'center', c: Y }); [['501', 0], ['301', 1], ['clock', 2], ['free', 3]].forEach(([q, i]) => { const y = 138 + i * 112, on = q === k, o = { align: 'center', c: on ? Y : W, fit: 216, seed: i + 2 }; if (+q) write(g, q, 640, y + 16, 58, o); else { const [a, b] = q === 'clock' ? ['round', 'the clock'] : ['just', 'a throw']; write(g, a, 640, y - 2, 36, o); write(g, b, 640, y + 42, 36, o); } if (on) line(g, [[528, y - 46], [752, y - 50], [748, y + 56], [532, y + 58], [528, y - 46]], { c: Y, w: 4, seed: i }); });
-    // this turn
+    yield;      // this turn
     write(g, 'THIS GO', 896, 60, 34, { align: 'center', c: Y }); for (let i = 0; i < 3; i++) { const s = S.turn[i], y = 150 + i * 92; write(g, `${i + 1}.`, 784, y, 34, { c: '#9aa09a' }); if (s && s.name) write(g, s.v === 50 ? 'bull' : s.m > 1 ? (s.m === 3 ? 'T' : 'D') + s.n : s.v || 'miss', 1008, y, 52, { align: 'right', fit: 170, c: s.m === 3 || s.v === 50 ? Y : W, seed: i + s.v }); }
     line(g, [[784, 370], [1008, 366]], { w: 3 }); const sum = S.turn.reduce((a, q) => a + q.v, 0); if (S.turn.length) write(g, sum, 1008, 440, 58, { align: 'right' }); const go = num ? S.over ? 'game shot!' : `${S.left} to go` : k === 'clock' ? S.over ? 'all done!' : S.next === 21 ? 'the bull' : `next: ${S.next}` : S.top ? `best ${S.top}` : ''; if (go) write(g, go, 896, 516, 40, { align: 'center', c: Y, fit: 224 }); this.t.needsUpdate = true;
   }
@@ -99,7 +102,7 @@ const gauss = () => { let a = 0; for (let i = 0; i < 5; i++) a += Math.random() 
 export default class {
   constructor(C) { this.C = C; this.D = Array.from({ length: N }, () => ({ st: 'left', p: V(), d: V(), v: V(), a: V(), b: V(), t: 0, T: 1, roll: 0, s: null })); this.on = false; this.idle = 0; this.hand = null; this.aim = V(); this.lock = { on: false, t: 0, move: 0, else: 0, ago: 9, at: V(), aim: V(), R: 0.05 }; this.near = false; this.wait = 0; this.kind = '501'; this.best = {}; try { this.best = JSON.parse(localStorage.getItem('xm_darts') || '{}') || {}; if (GAMES[this.best.kind]) this.kind = this.best.kind; } catch (e) { /* no store */ } this.S = new Score(this.kind); this.gone = 0; }
   async load() {
-    const C = this.C; this.left = C.lift.find('end', PULL); this.set = new Darts(C.club); await new Promise(r => setTimeout(r, 0)); this.boards = new Boards(C.club); this.chalk(); await C.E.ready(this.boards.mesh); this.boards.mesh.visible = true;
+    const C = this.C; this.left = await C.lift.finds('end', PULL); if (!C.lift.ok) return; await step(); this.set = new Darts(C.club); await step(); this.boards = new Boards(C.club); await step(); for (const _ of this.boards.drawing(this.S, this.best[this.kind])) await step(); if (!C.lift.ok) return; await C.E.ready(this.boards.mesh); this.boards.mesh.visible = true;
     // the ring on the board: a gold one, with a dot in it
     const g = this.ringG = new THREE.RingGeometry(0.84, 1, 40, 1), r = this.ring = new THREE.Mesh(g, this.ringM = new THREE.MeshBasicMaterial({ color: 0xffd34a, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false, toneMapped: false })); r.name = 'where the dart\'s going'; r.rotation.y = Math.PI; r.renderOrder = 6; r.userData.live = true; r.raycast = () => {}; r.visible = false; C.group.add(r); const d = this.dot = new THREE.Mesh(this.dotG = new THREE.CircleGeometry(0.0035, 14), this.ringM); d.rotation.y = Math.PI; d.renderOrder = 6; d.userData.live = true; d.raycast = () => {}; d.visible = false; C.group.add(d); await C.E.ready(r);
     const list = (kind, i) => C.spot({ at: [LIST.x, LIST.y + LIST.h / 2 - (138 + i * 112 + 4) / 544 * LIST.h, 13.36], half: [0.125, 0.052, 0.02], far: 4.4, size: 0.1, noRing: false, word: `PLAY ${GAMES[kind].toUpperCase()}`, use: () => { this.game(kind); } }); ['501', '301', 'clock', 'free'].forEach(list);
@@ -107,12 +110,12 @@ export default class {
   }
   chalk() { this.boards.draw(this.S, this.best[this.kind]); }
   get inZone() { const m = this.C.me; return m.z > 8.4 && m.z < 13.2 && Math.abs(m.x - BX) < 2; }
-  game(kind) { this.kind = kind; this.S = new Score(kind); this.best.kind = kind; this.keep(); this.chalk(); this.C.say('tap', LIST.x, LIST.y, 13.3, 0.6); if (this.on) this.home(0.2); this.C.hint(kind === 'clock' ? 'Round the clock: hit 1, then 2, up to 20, then the bull' : kind === 'free' ? 'Just a throw: three darts, best score you can' : `${kind}: get down to 0 exactly`, 4); }
+  game(kind) { this.kind = kind; this.S = new Score(kind); this.best.kind = kind; this.keep(); this.chalk(); this.C.say('tap', LIST.x, LIST.y, 13.3, 0.6); if (this.on) this.home(0.2); this.last = ''; if (!this.C.xr) this.C.hint(kind === 'clock' ? 'Round the clock: hit 1, then 2, up to 20, then the bull' : kind === 'free' ? 'Just a throw: three darts, best score you can' : `${kind}: get down to 0 exactly`, 4); }      // (in the headset it's on your wrist, and for everybody on the board next to it: club_boards.js)
   keep() { try { localStorage.setItem('xm_darts', JSON.stringify(this.best)); } catch (e) { /* no store */ } }
   // the first dart: the three in the board are yours
   start() { this.idle = 0; if (this.on) return; this.on = true; if (this.left) this.left.hide(true); this.D.forEach((d, i) => { const [r, u, t] = LEFT[i]; d.p.set(BX - r, BY + u, FACE + 0.006); d.d.set(-t * 0.35, -0.1, 1).normalize(); d.st = 'in'; d.roll = i; d.t = 9; }); this.set.mesh.visible = true; this.draw(); this.home(0.28);
     const xr = this.C.xr, p = this.C.g.player; if (!xr) { p.flatDrop && p.flatDrop(); const L = this.C.g.loose; if (L && L.held) L.drop(); const z = this.C.E.o.zoom; if (z && z.goal < 1.1) { this.zoomed = z.goal = innerWidth < innerHeight ? 1.45 : 2; } }
-    if (!this.told) { this.told = true; this.C.E.tell('🎯', 'Darts', xr ? 'Keep squeezing and aim. Flick it, and let go' : 'Tap the board where you want it to go', 5); } }
+    this.last = ''; if (!this.told && !xr) { this.told = true; this.C.E.tell('🎯', 'Darts', 'Tap the board where you want it to go', 5); } }
   // and nobody's playing any more: back in the board as they were
   stop() { if (!this.on) return; this.on = false; this.letGo(); if (this.left) this.left.hide(false); this.set.mesh.visible = false; this.ring.visible = this.dot.visible = false; this.D.forEach(d => { d.st = 'left'; }); const z = this.C.E.o.zoom; if (z && this.zoomed && Math.abs(z.goal - this.zoomed) < 0.01) z.goal = 1; this.zoomed = 0; }
   letGo() { const h = this.hand; this.hand = null; if (h && h.extra === HELD) { h.extra = null; h.extraCurl = null; h.extraPose = null; } const p = this.C.g.player; if (this.posed) { p.extraPose = null; this.posed = false; } }
@@ -190,7 +193,7 @@ export default class {
     const S = this.S, o = S.throw(s), C = this.C; d.s = s; this.chalk(); let t = s.m >= 2 || s.v === 25 ? s.name + (s.v === 50 ? '' : '!') : s.v ? s.name : s.name;
     if (o.won) { C.say('victory', BX, BY, 13, 0.7); const b = this.best[this.kind], n = S.darts, top = !b || n < b; if (top) { this.best[this.kind] = n; this.keep(); } C.E.tell('🏆', this.kind === 'clock' ? 'All the way round!' : 'Game shot!', `${n} darts${top && b ? ': your best yet' : ''}`, 5); this.chalk(); }
     else if (o.bust) { C.say('aww', BX, BY, 13, 0.5); t = `Bust! Back to ${S.left}`; } else if (o.ton === 180) { C.say('oneeighty', BX, BY, 13, 0.9); C.E.tell('🎯', 'One hundred and EIGHTY!', '', 4); t = ''; } else if (o.hit) { C.say('ding', BX, BY, 13, 0.5); t = S.next === 21 ? 'Just the bull now!' : `Yes! Now ${S.next}`; } else if (o.last) t = this.kind === 'clock' ? `${t}. Still after ${S.next === 21 ? 'the bull' : S.next}` : +this.kind ? `${o.sum}. ${S.left} to go` : `${o.sum}${o.sum === S.top && S.sums.length > 1 ? ': your best yet!' : ''}`;
-    if (t && !o.won) C.hint(t, 1.8); if (o.last || o.won) { this.wait = o.won ? 4 : 1.9; for (const q of this.D) if (q.st === 'you') { q.p.set(0, 0, 0); } } }
+    this.last = o.won ? 'Game shot!' : t; if (t && !o.won && !C.xr) C.hint(t, 1.8); if (o.last || o.won) { this.wait = o.won ? 4 : 1.9; for (const q of this.D) if (q.st === 'you') { q.p.set(0, 0, 0); } } }
   reset() { this.stop(); }
   dim(k) { if (this.boards) this.boards.mat.color.setHex(0xd8d2c6).multiplyScalar(k); }
   dispose() { this.stop(); if (this.set) this.set.dispose(); if (this.boards) this.boards.dispose(); if (this.ring) { this.ring.removeFromParent(); this.dot.removeFromParent(); this.ringG.dispose(); this.dotG.dispose(); this.ringM.dispose(); } }

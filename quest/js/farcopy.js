@@ -20,6 +20,7 @@ export class Far {
   // a picture (head: where you're looking from; cast: the family)
   step(head, cast) {
     if (this.dead || ++this.tick % 3) return; const H = this.scene.userData.home; if (!H) return;
+    if (this.raw) { this.sizes(cast); return; }
     if (!this.list) { if (Math.hypot(Math.max(0, H[0] - head.x, head.x - H[1]), Math.max(0, H[2] - head.z, head.z - H[3])) < START) return; if (!this.begin(cast)) { this.dead = true; return; } }
     const far = this.reach(); let one = this.on;
     for (const r of this.list) { const o = r.o; if (!r.far || r.gone) continue; if (o.geometry !== r.near && o.geometry !== r.far) { r.gone = true; continue; }      // (changed for something else: leave it be)
@@ -32,12 +33,16 @@ export class Far {
   begin(cast) {
     try { const u = URL.createObjectURL(new Blob([WORK(import.meta.resolve('meshoptimizer/simplifier'))], { type: 'text/javascript' })); this.worker = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 10000); } catch (e) { return false; }
     this.worker.onerror = () => this.stop(); this.worker.onmessage = (e) => this.got(e.data);
-    const W = this.scene.userData.walls, walls = new Set(W ? W.srcs.map(s => s.o) : []), L = this.list = []; this.same = new Map();      // (what counts as a wall for hiding things behind stays as it is: occlude.js)
+    const W = this.scene.userData.walls, walls = new Set(W ? W.srcs.map(s => s.o) : []), L = this.raw = []; this.list = []; this.same = new Map();      // (what counts as a wall for hiding things behind stays as it is: occlude.js)
     this.scene.traverse(o => { const g = o.geometry; if (!o.isMesh || o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh || !g || /^park/.test(o.name) || o.userData.live || walls.has(o) || g.groups.length || g.drawRange.count !== Infinity || Object.keys(g.morphAttributes).length || g.isInstancedBufferGeometry) return;
       const P = g.attributes.position, A = Object.values(g.attributes), n = P ? (g.index ? g.index.count : P.count) / 3 : 0; if (n < BIG || !o.parent || !plain(P) || (g.index ? !g.index.array : !A.every(plain))) return; for (let p = o; p; p = p.parent) if (/^park/.test(p.name)) return;
-      if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingBox) g.computeBoundingBox(); L.push({ o, near: g, far: null, n, size: o.matrixWorld.getMaxScaleOnAxis(), off: o.parent === this.scene ? 1 : 3 }); });
+      L.push({ o, near: g, far: null, n, size: o.matrixWorld.getMaxScaleOnAxis(), off: o.parent === this.scene ? 1 : 3 }); }); return true;
+  }
+  // (how big each one is, a couple of thousandths of a second's worth at a time, and then they're started on)
+  sizes(cast) {
+    const L = this.list, t = performance.now(); while (this.raw.length) { const r = this.raw.shift(), g = r.near; if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingBox) g.computeBoundingBox(); L.push(r); if (performance.now() - t > 1.5) return; } this.raw = null;
     for (const c of cast) { const q = c.rag && c.rag.qlod, g = q && q.base; if (g && g.index && g.index.array && plain(g.attributes.position)) this.rags.push({ rag: c.rag, near: g, far: null, n: g.index.count / 3, size: 1 }); }
-    this.todo = [...L, ...this.rags].sort((a, b) => b.n - a.n); this.next(); return true;
+    this.todo = [...L, ...this.rags].sort((a, b) => b.n - a.n); this.next();
   }
   next() {
     if (this.dead) return; const r = this.todo.shift(); if (!r) { this.stop(); return; } const g = r.near, had = this.same.get(g); if (had) { r.far = had; this.next(); return; }
@@ -50,5 +55,5 @@ export class Far {
   }
   stop() { if (this.worker) { this.worker.terminate(); this.worker = null; } this.todo = []; this.now = null; }
   stats() { const L = this.list || [], A = [...L, ...this.rags], s = (a, f) => Math.round(a.reduce((t, r) => t + f(r), 0)); return { made: this.made, of: A.length, shown: this.shown, reach: +this.reach().toFixed(1), things: s(L, r => r.n), lighter: s(L, r => r.far ? r.far.index.count / 3 : r.n), people: s(this.rags, r => r.n), peopleLighter: s(this.rags, r => r.far ? r.far.index.count / 3 : r.n), working: !!this.worker }; }
-  dispose() { this.dead = true; this.stop(); for (const r of this.list || []) if (r.far && r.o.geometry === r.far) r.o.geometry = r.near; this.list = []; this.rags = []; }
+  dispose() { this.dead = true; this.raw = null; this.stop(); for (const r of this.list || []) if (r.far && r.o.geometry === r.far) r.o.geometry = r.near; this.list = []; this.rags = []; }
 }

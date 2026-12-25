@@ -1,4 +1,4 @@
-// KAREN'S SHINY FLOOR. Her mop's stood in the kitchen with a bucket of suds. Pick it up and it goes where you point it (or where you look, on a screen);
+// KAREN'S SHINY FLOOR. A mop's stood in the kitchen with a bucket of suds. Pick it up and it goes where you point it (or where you look, on a screen);
 // wherever it's been the floor's wet, and once most of the kitchen's done the whole of it GLEAMS. Then everybody who walks in slides across it with their
 // arms going round, sits down with a bump, slides a bit further and gets up laughing: nobody's hurt. (Michael never goes over: years of icy doorsteps. Nan
 // doesn't slip at all: she stops at the edge and has something kind to say.) On a screen you slide a bit yourself; never in the headset. After a minute and
@@ -62,8 +62,8 @@ export default class Shiny {
     const g = this.g, room = g.room, L = this.E.o.loose, at = PLACE[room.placeId || 'sandybay'], z = this.K; if (g.modeId !== 'roam' || !L || !at || !z || !room.nav) return;
     const mop = new THREE.Mesh(EXTRA_GEO.fvmop ? EXTRA_GEO.fvmop() : merge([part(cyl(0.0125, 0.0125, 1.2, 12), 0x2f7fc4, [0, 0.68, 0]), part(cyl(0.09, 0.12, 0.07, 18), 0xf4f1e8, [0, 0.04, 0])]), vcPhong), pail = new THREE.Mesh(bucket(), vcPhong), fl = (x, y) => this.floor(x, y);
     const y = fl(at.x, at.z), lean = 0.131; mop.position.set(at.x, y + 0.125, at.z); mop.quaternion.setFromAxisAngle(Y, at.yaw).multiply(_q.setFromAxisAngle(X, -lean)); pail.position.set(at.x, y + 0.002, at.z); pail.rotation.y = at.yaw + 0.5;
-    for (const m of [mop, pail]) { m.castShadow = m.receiveShadow = true; g.scene.add(m); } mop.name = "Karen's mop"; pail.name = 'Bucket of suds';
-    room.loose.push({ mesh: mop, kind: 'object', name: "Karen's mop", mass: 0.6 }, { mesh: pail, kind: 'object', name: 'Bucket of suds', mass: 0.9 }); L.refresh();
+    for (const m of [mop, pail]) { m.castShadow = m.receiveShadow = true; g.scene.add(m); } mop.name = 'Mop'; pail.name = 'Bucket of suds';
+    room.loose.push({ mesh: mop, kind: 'object', name: 'Mop', mass: 0.6 }, { mesh: pail, kind: 'object', name: 'Bucket of suds', mass: 0.9 }); L.refresh();
     this.things = [mop, pail].map(m => { const e = L.list.find(o => o.mesh === m); return e && { e, p: m.position.clone(), q: m.quaternion.clone(), up: m.position.y - y }; }).filter(Boolean); const e = this.e = this.things[0] && this.things[0].e; if (!e || !e.shape) return;
     e.restQ = new THREE.Quaternion().setFromAxisAngle(X, 1.5); e.scrub = (ask) => this.scrub(ask); this.grip = e.shape.centre.clone(); this.grip.y += e.shape.size.y * 0.12;      // (put down, it lies on the floor; and how far up the pole your hand goes: grips.js)
     this.sheet(z); await this.E.ready(this.mesh); this.live = true;
@@ -118,7 +118,7 @@ export default class Shiny {
   // ---------------------------------------------------------------- mopping
   // (its head on the floor where the controller, or the middle of the screen, points; the pole up through your hand: as she hands it you in Nan's Hangry, favours.js)
   mop(dt, h) {
-    const e = this.e, o = e.mesh, p = this.g.player, flat = !h; if (!this.held) { this.held = true; this.haveF = false; this.ready = 0.45; if (!this.told) { this.told = true; this.E.tell('🧽', "Karen's mop!", 'Go over the kitchen floor with it till it gleams', 4.5); } } this.ready -= dt; if (!this.known) this.survey(); else if (this.face < 6) this.round();
+    const e = this.e, o = e.mesh, p = this.g.player, flat = !h; if (!this.held) { this.held = true; this.haveF = false; this.ready = 0.45; if (!this.told) { this.told = true; this.E.tell('🧽', 'A mop!', 'Go over the kitchen floor with it till it gleams', 4.5); } } this.ready -= dt; if (!this.known) this.survey(); else if (this.face < 6) this.round();
     if (flat) { p.camera.getWorldPosition(_a); p.camera.getWorldDirection(_b); } else { h.ctrl.getWorldPosition(_a); _b.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); }
     _h.copy(this.grip).applyQuaternion(o.quaternion).add(o.position);      // (your hand, round the pole)
     const fl = this.floor(this.haveF ? this.F.x : _a.x, this.haveF ? this.F.z : _a.z), l = Math.hypot(_b.x, _b.z) || 1; let d = _b.y < -0.05 ? (fl - _a.y) / _b.y * l : 9; this.down = d < 2.3; d = clamp(d, flat ? 0.75 : 0.22, flat ? 1.6 : 1.25);

@@ -526,8 +526,9 @@ export class Character {
         if (this.quietT > (this.cfg.chatterEvery || 16) && this.speakT <= 0) this.say('chatter', 1);
         break;
       case 'walk': {
-        if (this.pathLater && this.walkGoal && this.room.nav && !this.room.nav.busy) { const g = this.walkGoal; this.pathLater = false;
-          this.path = this.room.nav.path(pos.x, pos.z, g.x, g.z); if (this.path && this.path.length) { this.walkLimit = this.stateT + 8 + routeLen(pos, this.path, g.x, g.z) * 2.2 / Math.max(0.4, this.walkSpeed || 0.9); this.moveTarget = this.path.shift(); } }
+        const later = this.pathLater && this.walkGoal && this.room.nav ? this.room.nav.ask(this, pos.x, pos.z, this.walkGoal.x, this.walkGoal.z) : undefined;
+        if (later !== undefined) { const g = this.walkGoal; this.pathLater = false;
+          this.path = later; if (this.path && this.path.length) { this.walkLimit = this.stateT + 8 + routeLen(pos, this.path, g.x, g.z) * 2.2 / Math.max(0.4, this.walkSpeed || 0.9); this.moveTarget = this.path.shift(); } }
         _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z);
         let d = _v2.length();
         if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z); d = _v2.length(); }   // next waypoint (and straight on to it: a frame missed here was a hitch in the walk at every corner)
@@ -734,8 +735,9 @@ export class Character {
     const dist = Math.hypot(gx - pos.x, gz - pos.z);
     if (dist <= stopAt) { this.chase = null; return dist; }
     c.t -= dt;
-    if (c.t <= 0 || !c.path || !c.path.length) { if (nav && nav.busy && c.path && c.path.length) c.t = 0.03;      // (path finding's had its time this frame: keep to the route we've got, look again in a moment)
-      else { c.t = 0.45; c.path = nav ? nav.path(pos.x, pos.z, gx, gz) : null; if (!c.path || !c.path.length) c.path = [new THREE.Vector2(gx, gz)]; } }
+    if (c.t <= 0 || !c.path || !c.path.length) { const has = c.path && c.path.length, way = nav ? nav.ask(this, pos.x, pos.z, ...(nav.job && nav.job.who === this ? [nav.job.x1, nav.job.z1] : [gx, gz])) : null;      // (one half looked for: carry on with that one, though they've moved a step since)
+      if (way === undefined) { if (has) c.t = 0; else c.path = [new THREE.Vector2(gx, gz)]; }      // (path finding's had its time this frame: keep to the route we've got, look again in a moment)
+      else { c.t = 0.45; c.path = way; if (!c.path || !c.path.length) c.path = [new THREE.Vector2(gx, gz)]; } }
     let wp = c.path[0]; while (c.path.length > 1 && Math.hypot(wp.x - pos.x, wp.y - pos.z) < 0.25) { c.path.shift(); wp = c.path[0]; }
     _v2.set(wp.x - pos.x, 0, wp.y - pos.z); if (_v2.lengthSq() < 1e-6) _v2.set(gx - pos.x, 0, gz - pos.z);
     _v2.normalize(); this.steer(_v2, pos);
@@ -874,8 +876,8 @@ export class Character {
   goTo(x, z, speed = 0.9, after = null) {
     // big levels: follow a path round the furniture
     const nav = this.room.nav, pos = this.pos;
-    this.pathLater = !!(nav && nav.busy);      // (path finding's had its time this frame: straight at it for now, the route next frame)
-    this.path = nav && !this.pathLater ? nav.path(pos.x, pos.z, x, z) : null;
+    const way = nav ? nav.ask(this, pos.x, pos.z, x, z) : null; this.pathLater = way === undefined;      // (path finding's had its time this frame, or it's a long way round: straight at it for now, the route in a frame or a few)
+    this.path = way || null;
     if (this.path && this.path.length) { this.walkLimit = 8 + routeLen(pos, this.path, x, z) * 2.2 / Math.max(0.4, speed); this.moveTarget = this.path.shift(); }
     else { this.moveTarget = new THREE.Vector2(x, z); this.walkLimit = 8 + Math.hypot(x - pos.x, z - pos.z) * 2.2 / Math.max(0.4, speed); }
     if (!this.keepTrip) this.trip = null;      // (a new walk replaces any unfinished one, except a step aside or a fetch: see noteTrip)

@@ -6,6 +6,7 @@
 // (the tree, the bushes) or a glow of light. The doors that open are asked separately (main.js): they're wherever they are now.
 import * as THREE from 'three';
 
+export const FLAT = new Float64Array(9);      // (handed over in here: nine numbers given to a function are nine little things made and thrown away, for every face looked at, for every sweet in the air)
 const CELL = 0.5, TOP = 4.5, LOW = -0.6, _box = new THREE.Box3(), _m = new THREE.Matrix4();
 // how big a shape is, a few hundred corners at a time (three's own way does it in one go: 10 ms and more for a whole wall of the house)
 function* boxOf(g) { const p = g.attributes.position, b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { b.expandByPoint(v.fromBufferAttribute(p, i)); if (i % 400 === 399) yield; } g.boundingBox = b; }
@@ -54,7 +55,7 @@ export class Solid {
       if (tx < ty && tx < tz) { t = tx; tx += ax; i += si; } else if (ty < tz) { t = ty; ty += ay; j += sj; } else { t = tz; tz += az; k += sk; } }
     return hit;
   }
-  // every still face that's flat and looking up, over x0..x1, z0..z1 and between those heights: f(its three corners). For the floor (floortop.js)
+  // every still face that's flat and looking up, over x0..x1, z0..z1 and between those heights: f(), with its three corners in FLAT (x, y, z each). For the floor (floortop.js)
   flats(x0, z0, x1, z1, y0, y1, f) {
     const { nx, ny, nz, cx, cz, head, next, tri, V, side, seen } = this, U = 1 / this.Q, mark = ++this.mark, ci = (v, n) => Math.min(n - 1, Math.max(0, v));
     if (x1 < this.x0 || z1 < this.z0 || x0 > this.x0 + nx * CELL || z0 > this.z0 + nz * CELL) return;
@@ -62,6 +63,6 @@ export class Solid {
       for (let q = head[i + nx * (k + nz * j)]; q >= 0; q = next[q >> 14][q & 16383]) { const T = tri[q >> 14][q & 16383]; if (seen[T] === mark) continue; seen[T] = mark; const o = T * 9, ay = V[o + 1] * U, by = V[o + 4] * U, cy = V[o + 7] * U;
         if ((ay < y0 && by < y0 && cy < y0) || (ay > y1 && by > y1 && cy > y1)) continue; const ax = V[o] * U + cx, az = V[o + 2] * U + cz, bx = V[o + 3] * U + cx, bz = V[o + 5] * U + cz, ex = V[o + 6] * U + cx, ez = V[o + 8] * U + cz;
         const px = bx - ax, py = by - ay, pz = bz - az, rx = ex - ax, ry = cy - ay, rz = ez - az, X = py * rz - pz * ry, Y = pz * rx - px * rz, Z = px * ry - py * rx, s = side[T]; if ((s === 0 ? Math.abs(Y) : Y * s) < 0.9 * Math.sqrt(X * X + Y * Y + Z * Z) || Y === 0) continue;
-        f(ax, ay, az, bx, by, bz, ex, cy, ez); }
+        FLAT[0] = ax; FLAT[1] = ay; FLAT[2] = az; FLAT[3] = bx; FLAT[4] = by; FLAT[5] = bz; FLAT[6] = ex; FLAT[7] = cy; FLAT[8] = ez; f(); }
   }
 }

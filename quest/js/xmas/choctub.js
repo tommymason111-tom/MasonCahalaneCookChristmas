@@ -8,7 +8,7 @@
 // swapped for one with nothing on top and a heap inside, one drawing, a sweet fewer each time (setDrawRange).
 import * as THREE from 'three';
 import { FOODS } from '../config.js';
-import { EXTRA_MESH } from '../foods.js';
+import { EXTRA_MESH, outline } from '../foods.js';
 import { fxBus } from '../audio.js';
 import { addHoldSpecs } from '../hold.js';
 import * as things from '../things.js';
@@ -52,7 +52,7 @@ let TOLD = 0;      // (how it's done: said the first time you've a tub in your h
 function toMouth(h, p) { const t = p && p.flatMode ? p.flatEatT : -1; if (t > 0.12 && this.heldBy === p.flatHolder) this.obj.position.lerp(p.mouth, Math.min(1, (t - 0.12) / 0.16) * 0.85); }
 export class Tubs {
   // the shapes made first, a tub at a time (they take a moment: never while you're playing)
-  static async make(g) { for (const k of ['selectbox', 'nantub', ...(things.has('celebtub') ? ['celebtub'] : [])]) { await ready(k); await step(); } for (let i = 0; i < 6; i++) miniBar(i); wrapper(); for (let i = 0; i < 3; i++) EXTRA_MESH.chlid(i); await step(); FOODS.celebtub.hidden = !things.has('celebtub'); return new Tubs(g); }
+  static async make(g) { for (const k of ['selectbox', 'nantub', ...(things.has('celebtub') ? ['celebtub'] : [])]) { await ready(k); await step(); outline(k); await step(); } for (let i = 0; i < 6; i++) { miniBar(i); outline('minihero', i); } wrapper(); outline('sweetwrap'); await step(); for (let i = 0; i < 3; i++) { EXTRA_MESH.chlid(i); outline('chlid', i); await step(); } await step(); FOODS.celebtub.hidden = !things.has('celebtub'); return new Tubs(g); }
   constructor(g) {
     this.g = g; this.p = g.player; this.open = []; this.lids = []; this.bits = []; this.pool = { selectbox: [], nantub: [], celebtub: [] }; this.arm = { isArm: true, held: null, pulse() {} }; this.heard = null; this.wait = 0; this.near = [false, false]; this.homeT = 1; this.homes = [];
     const I = g.items, rm = I.remove.bind(I); I.remove = (it) => { if (it.tub) this.forget(it); if (it.onPlace && (it.type === 'chlid' || it.fromTub)) it.onPlace = null; it.fromTub = false; rm(it); };
@@ -62,12 +62,13 @@ export class Tubs {
   // ---- where they live: Nan's tin on her little table, and (Sandy Bay) the two on the coffee table, which were ornaments till now
   setOut() {
     const g = this.g, R = g.room, L = g.loose, s = R.stash, t = s && s.tin; if (t && things.has('heroes')) { const h = 2 * HALF * BIG * t.k; this.homes.push({ type: 'nantub', x: s.x + (t.dx || 0), z: s.z, top: t.top, ry: t.ry, k: t.k }); this.home(this.homes[0]);
-      for (const it of g.items.items) if (it.type === 'qstreet' && it.resting && Math.hypot(it.pos.x - s.x, it.pos.z - s.z) < 0.13) { it.pos.y = t.top + h + it.radius * 0.55; it.prev.copy(it.pos); it.upY = null; it.up = true; } }
+      for (const it of g.items.items) if (it.type === 'qstreet' && it.resting && Math.hypot(it.pos.x - s.x, it.pos.z - s.z) < 0.13) { it.pos.y = t.top + h + it.radius; it.prev.copy(it.pos); it.upY = null; it.up = true; } }
     if (L) for (const [re, type] of [[/Heroes tub/, 'selectbox'], [/tub of Celebrations/, 'celebtub']]) { const e = L.list.find(q => re.test(q.name || '')); if (!e || (type === 'celebtub' && FOODS.celebtub.hidden)) continue;
       const c = L.centreOf(e, V()), ry = _e.setFromQuaternion(e.mesh.getWorldQuaternion(_q), 'YXZ').y; L.unbatch(e); e.mesh.removeFromParent(); L.list.splice(L.list.indexOf(e), 1); const i = R.loose.indexOf(e); if (i >= 0) { R.loose.splice(i, 1); L.n = R.loose.length; }
       const o = { type, x: c.x, z: c.z, top: c.y - e.halfY, ry, k: 1 }; this.homes.push(o); this.home(o); }
   }
-  home(o) { const it = this.spawn(o.type, _v.set(o.x, o.top, o.z)); if (o.k !== 1) it.setSize(o.k); stand(it, { x: o.x, z: o.z, top: o.top }); it.pos.y = o.top + (o.type === 'celebtub' ? 0.0475 : HALF * BIG * o.k) + 0.0005; it.prev.copy(it.pos); it.obj.rotation.set(0, o.ry, 0); it.spawnScale = 1; it.obj.scale.setScalar(1); it.shelf = true; o.it = it; return it; }
+  // (stood like any other food: stand() has its middle a ball's radius up, and foods.js lowers what's drawn till its own bottom's on the table. Put at its real height as well, it went down twice)
+  home(o) { const it = this.spawn(o.type, _v.set(o.x, o.top, o.z)); if (o.k !== 1) it.setSize(o.k); stand(it, { x: o.x, z: o.z, top: o.top }); it.obj.rotation.set(0, o.ry, 0); it.spawnScale = 1; it.obj.scale.setScalar(1); it.shelf = true; o.it = it; return it; }
   spawn(type, at, vel = null, v = null) { const I = this.g.items, was = I.__nhNoGuard; I.__nhNoGuard = true; try { return I.spawn(type, at, vel, v); } finally { I.__nhNoGuard = was; } }
 
   // ---- opening and shutting
@@ -182,7 +183,7 @@ export class Tubs {
   update(dt) {
     const g = this.g, p = this.p, I = g.items; this.carry(dt); this.radar.update(dt); this.price.update(dt);
     // first time you've one in your hands
-    if (TOLD < 1) { const xr = !p.flatMode, has = xr ? p.hands.some(h => h.tracked && isTub(h.held)) : isTub(p.flatHolder && p.flatHolder.held); if (has && g.modeId !== 'fling') { TOLD = 1; g.hud.toast(xr ? 'Take hold of the lid with your other hand, and pull' : KEYS ? 'E (or click the tub) to open it' : 'OPEN takes the lid off', 4.5); } }
+    if (TOLD < 1) { const xr = !p.flatMode, has = xr ? p.hands.some(h => h.tracked && isTub(h.held)) : isTub(p.flatHolder && p.flatHolder.held); if (has && g.modeId !== 'fling') { TOLD = 1; g.hud.tip('tub', { title: 'The chocolates', line: 'Pull the lid off with your other hand', small: 'Squeeze the side button to hold it', flat: KEYS ? 'E (or click the tub) to open it' : 'OPEN takes the lid off' }, 4.5); } }
     if (!p.flatMode && (this.wait = (this.wait || 0) - dt) < 0) { this.wait = 0.05; for (let i = 0; i < p.hands.length; i++) { const h = p.hands[i]; const n = !!(h.tracked && !h.held && !h.extra && !h.heldPart && this.at(h)); if (n && !this.near[i]) h.pulse(0.18, 14); this.near[i] = n; } }      // (a tick when your hand's at a lid, or in a tub)
     for (let i = this.open.length - 1; i >= 0; i--) { const T = this.open[i], it = T.it; T.t += dt;
       if (T.stuck) { if (!T.lid || T.lid.heldBy !== T.stuck.h) { const n = T.n; T.stuck = null; this.shutUp(T); T.n = n; } continue; }      // (let go before it was off: it's still on)

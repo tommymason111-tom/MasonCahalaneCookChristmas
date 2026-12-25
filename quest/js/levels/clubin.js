@@ -6,7 +6,7 @@
 //   update(dt, x, z)             every picture, with where you are (the game's metres): fetches it as you come, shows it, lets it go when you're well away
 //   near                         it's being shown
 //   inside(x, z, m)              are you in the room (or its porch)? m: how much past its walls still counts
-//   push(at, r)                  keeps you in the room, out of its walls, tables, bars and stools; bounce(p, v, r) the same for what's thrown
+//   push(at, r, lo)              keeps you in the room, out of its walls, tables, bars and stools; bounce(p, v, r) the same for what's thrown
 //   top(x, z, y)                 the highest thing at x, z no higher than y (a table, a bar, a seat, the floor), for things to land on
 //   pool                         the pool table's balls and cue (clubpool.js), while it's here
 //   work(on)                     shows or hides what a drink's made with (the fridge's doors, the blender, the shaker, the scoop): someone else has working ones
@@ -96,6 +96,7 @@ async function shape(F, r) {      // (a bit at a time: you're driving up to it)
 }
 
 // ---------------------------------------------------------------- it
+const facing = (p, nx, nz) => { p.nx = nx; p.nz = nz; return true; };      // (out(): which way what it was in faces)
 export class ClubInside {
   constructor(root, spec = CLUB) {
     this.near = false; this.state = 'away'; this.pool = null; this.gen = 0; this.pieces = []; this.t = 0; this.again = 0; const g = this.group = new THREE.Group(); g.name = 'the clubhouse, inside'; g.position.set(spec.x, 0, spec.z); g.rotation.y = spec.ry; g.updateMatrixWorld(true); g.matrixAutoUpdate = false; g.visible = false; g.userData.live = g.userData.park = true; root.add(g);
@@ -130,22 +131,26 @@ export class ClubInside {
   // ---- what's solid
   solids() { return this.things.filter(b => b.y0 < 0.6).map(b => ({ x: CLUB.x + b.x * C + b.z * N, z: CLUB.z - b.x * N + b.z * C, w: b.hw * 2, d: b.hd * 2, ry: b.ry + CLUB.ry, y1: b.y1 })); }
   // (p: { a, b } in the building's own metres, moved out of anything solid lower than y; true if it was in something)
-  out(p, r, y) { let hit = false; const n = (nx, nz) => { p.nx = nx; p.nz = nz; hit = true; };
-    for (const q of this.things) { if (y > q.y1 - 0.02 || y < q.y0 - 0.02) continue; const dx = p.a - q.x, dz = p.b - q.z; if (dx * dx + dz * dz > (q.r + r) ** 2) continue; const u = dx * q.c - dz * q.s, w = dx * q.s + dz * q.c, cu = Math.min(q.hw, Math.max(-q.hw, u)), cw = Math.min(q.hd, Math.max(-q.hd, w)), eu = u - cu, ew = w - cw, d = Math.hypot(eu, ew); if (d >= r) continue; let nu, nw, k;
+  out(p, wide, y, lo = wide) { let hit = false; const W = wide;
+    for (const q of this.things) { if (y > q.y1 - 0.02 || y < q.y0 - 0.02) continue; const r = q.y1 > 1.6 ? W : lo, dx = p.a - q.x, dz = p.b - q.z; if (dx * dx + dz * dz > (q.r + r) ** 2) continue; const u = dx * q.c - dz * q.s, w = dx * q.s + dz * q.c, cu = Math.min(q.hw, Math.max(-q.hw, u)), cw = Math.min(q.hd, Math.max(-q.hd, w)), eu = u - cu, ew = w - cw, d = Math.hypot(eu, ew); if (d >= r) continue; let nu, nw, k;
       if (d > 1e-5) { nu = eu / d; nw = ew / d; k = r - d; } else if (q.hw - Math.abs(u) < q.hd - Math.abs(w)) { nu = Math.sign(u || 1); nw = 0; k = q.hw - Math.abs(u) + r; } else { nu = 0; nw = Math.sign(w || 1); k = q.hd - Math.abs(w) + r; }
-      const X = nu * q.c + nw * q.s, Z = -nu * q.s + nw * q.c; p.a += X * k; p.b += Z * k; n(X, Z); }
-    const way = D.w / 2 - r;
+      const X = nu * q.c + nw * q.s, Z = -nu * q.s + nw * q.c; p.a += X * k; p.b += Z * k; p.nx = X; p.nz = Z; hit = true; }
+    const r = W, way = D.w / 2 - r;
     if (p.a > P.x1 - r && Math.abs(p.b - D.z) < D.w / 2) {      // (the doorway: between its posts; shut in your face if the doors are)
-      if (!(DOORS.length && DOORS[0].open > 0.3)) { p.a = P.x1 - r; n(-1, 0); } else if (p.a > P.x1 - 0.02 && Math.abs(p.b - D.z) > way) { const q = Math.sign(p.b - D.z); p.b = D.z + q * way; n(0, -q); } }
+      if (!(DOORS.length && DOORS[0].open > 0.3)) { p.a = P.x1 - r; hit = facing(p, -1, 0); } else if (p.a > P.x1 - 0.02 && Math.abs(p.b - D.z) > way) { const q = Math.sign(p.b - D.z); p.b = D.z + q * way; hit = facing(p, 0, -q); } }
     else if (p.a > R.x1 - r && p.b > P.z0 && p.b < P.z1) {      // (the porch)
-      if (p.a > P.x1 - r) { p.a = P.x1 - r; n(-1, 0); } if (p.a > R.x1) { if (p.b < P.z0 + r) { p.b = P.z0 + r; n(0, 1); } if (p.b > P.z1 - r) { p.b = P.z1 - r; n(0, -1); } } }
-    else { if (p.a > R.x1 - r) { p.a = R.x1 - r; n(-1, 0); } if (p.b < R.z0 + r) { p.b = R.z0 + r; n(0, 1); } if (p.b > R.z1 - r) { p.b = R.z1 - r; n(0, -1); }
-      if (p.a < BACK + r) { p.a = BACK + r; n(1, 0); } }
+      if (p.a > P.x1 - r) { p.a = P.x1 - r; hit = facing(p, -1, 0); } if (p.a > R.x1) { if (p.b < P.z0 + r) { p.b = P.z0 + r; hit = facing(p, 0, 1); } if (p.b > P.z1 - r) { p.b = P.z1 - r; hit = facing(p, 0, -1); } } }
+    else { if (p.a > R.x1 - r) { p.a = R.x1 - r; hit = facing(p, -1, 0); } if (p.b < R.z0 + r) { p.b = R.z0 + r; hit = facing(p, 0, 1); } if (p.b > R.z1 - r) { p.b = R.z1 - r; hit = facing(p, 0, -1); }
+      if (p.a < BACK + r) { p.a = BACK + r; hit = facing(p, 1, 0); } }
     return hit; }
   roof(x, z) { const a = this.local(x, z)[0], H = CLUB.ceil; return a > H.beam[0] - 0.15 && a < H.beam[1] + 0.15 ? H.beamY : Math.min(H.joist, a < H.beam[0] ? H.back : H.front); }      // (what's over your head when you jump: ../jump.js)
-  push(at, r = 0.22) { const [a, b] = this.local(at.x, at.z), p = { a, b }; let hit = false; for (let i = 0; i < 3 && this.out(p, r, 0.3); i++) hit = true; if (hit) { at.x = CLUB.x + p.a * C + p.b * N; at.z = CLUB.z - p.a * N + p.b * C; } return hit; }
+  push(at, r = 0.22, lo = r) { const [a, b] = this.local(at.x, at.z), p = { a, b }; let hit = false; for (let i = 0; i < 3 && this.out(p, r, 0.3, lo); i++) hit = true; if (hit) { at.x = CLUB.x + p.a * C + p.b * N; at.z = CLUB.z - p.a * N + p.b * C; } return hit; }
+  // your real head's gone from (ax, az), stood in the room, to (bx, bz), eyes y up: 0 nothing in the way of it, 1 something tall is, 2 and you'd be looking at the inside of it (xmas/lean.js)
+  past(ax, az, bx, bz, y) { const [a, b] = this.local(ax, az), [u, v] = this.local(bx, bz); if (v < R.z0 || v > R.z1 || u < BACK) return 2; if (u > R.x1) { const shut = !(DOORS.length && DOORS[0].open > 0.3); if (v < P.z0 || v > P.z1 || (u > P.x1 && (shut || Math.abs(v - D.z) > D.w / 2))) return 2; }
+    for (const q of this.things) { if (!(q.y1 > 1.6) || y > q.y1 || y < q.y0) continue; const deep = q.hw > 0.5 ? 0.4 : 0; let t0 = 0, t1 = 1; for (let i = 0; i < 2; i++) { const s = (e, f) => i ? (e - q.x) * q.s + (f - q.z) * q.c : (e - q.x) * q.c - (f - q.z) * q.s, h = i ? q.hd : q.hw, p = s(a, b), d = s(u, v) - p; if (Math.abs(d) < 1e-9) { if (Math.abs(p) > h) t1 = -1; continue; } const m = (-h - p) / d, n = (h - p) / d; t0 = Math.max(t0, Math.min(m, n)); t1 = Math.min(t1, Math.max(m, n)); }      // (deep: the tall fridge, whose doors open: you can put your head in it)
+      if (t0 < t1) return (1 - t0) * Math.hypot(u - a, v - b) > deep ? 2 : 1; } return 0; }
   bounce(q, v, r) { const [a, b] = this.local(q.x, q.z), p = { a, b, nx: 0, nz: 0 }; if (!this.out(p, r, q.y)) return false; q.x = CLUB.x + p.a * C + p.b * N; q.z = CLUB.z - p.a * N + p.b * C; const nx = p.nx * C + p.nz * N, nz = -p.nx * N + p.nz * C, n = v.x * nx + v.z * nz; if (n < 0) { v.x -= nx * n * 1.4; v.z -= nz * n * 1.4; } return true; }
-  top(x, z, y = 9) { const [a, b] = this.local(x, z); let h = R.floor; for (const q of this.things) { if (q.y1 <= h || q.y1 > y) continue; const dx = a - q.x, dz = b - q.z; if (Math.abs(dx * q.c - dz * q.s) < q.hw && Math.abs(dx * q.s + dz * q.c) < q.hd) h = q.y1; } return h; }
+  top(x, z, y = 9) { const X = x - CLUB.x, Z = z - CLUB.z, a = X * C - Z * N, b = X * N + Z * C, L = this.things; let h = R.floor; for (let i = 0; i < L.length; i++) { const q = L[i]; if (q.y1 <= h || q.y1 > y) continue; const dx = a - q.x, dz = b - q.z; if (Math.abs(dx * q.c - dz * q.s) < q.hw && Math.abs(dx * q.s + dz * q.c) < q.hd) h = q.y1; } return h; }
   // its chairs and stools, to sit on (as main.js has them), once it's here: how high each cushion really is over the floor, and how far in front of you it stops (both measured off the shapes themselves), and a stool's rail, to put your feet on (seating.js)
   seats() { return this.state !== 'here' ? NONE : this.chairs || (this.chairs = SEATS.map(([x, z, yaw, h], i) => ({ front: h < 0.43 ? 0.17 : h === 0.445 ? 0.14 : 0.215, rung: h > 0.7 ? RAIL : null, x: CLUB.x + x * C + z * N, z: CLUB.z - x * N + z * C, yaw: yaw + CLUB.ry, h, id: 'club' + i }))); }
   // room.drawnOn with the clubhouse's tables, bars and floor in it, for things thrown and dropped (it goes round the one it's given)
