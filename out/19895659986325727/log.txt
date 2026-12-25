@@ -4,3 +4,10 @@ g12 53s palmp draws 109 triangles 257926
 g12 56s posyp draws 136 triangles 367402
 g12 57s planterp draws 113 triangles 288170
 g12 59s statue draws 115 triangles 468833
+g12 60s posyc draws 120 triangles 368577
+g12 62s rough draws 107 triangles 471174
+g12 69s bedvase draws 279 triangles 744857
+g12 69s tree2 draws 112 triangles 284270
+g12 71s hallv draws 164 triangles 501794
+g12 71s memory {"geometries":496,"textures":341}
+g12 71s PROBLEMS 1 warning sharper: strips could not be checked
