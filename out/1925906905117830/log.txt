@@ -1,0 +1,10 @@
+a2.3 14s in {"park":"hi","out":false,"sky":true,"bad":[],"programs":160}
+a2.3 24s v far draws 113 triangles 275407 
+a2.3 27s v reception draws 92 triangles 211921 
+a2.3 30s v club draws 127 triangles 415401 
+a2.3 32s v prom draws 78 triangles 182017 
+a2.3 40s v sky draws 334 triangles 935976 
+a2.3 44s car {"id":"captur","was":[-12.1,3.9],"now":[-40,11.2,1.5707963267948966],"eye":[-40.21,1.2649999999999997,11.565]}
+a2.3 50s v car draws 398 triangles 996350 at -40.21,1.26,11.56
+a2.3 50s memory {"geometries":568,"textures":381}
+a2.3 50s PROBLEMS 1 warning sharper: strips could not be checked
