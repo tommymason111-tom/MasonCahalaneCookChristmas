@@ -10,7 +10,7 @@ export const wrap = (a) => a - Math.round(a / (2 * PI)) * 2 * PI;
 export const J = { crouch: 0, lean: 1, bend: 2, twist: 3, side: 4, nod: 5, shake: 6, L: 7, R: 12, n: 17 }, UP = 0, OUT = 1, TURN = 2, ELB = 3, WRI = 4;      // (L and R: that arm's: up in front, out to the side, turned, elbow, wrist)
 const arm = (g, a, up, out, turn, elb, wri = 0) => { g[a] = up; g[a + 1] = out; g[a + 2] = turn; g[a + 3] = elb; g[a + 4] = wri; };
 // what each pose asks of them. t: how long it's been in it, s: how fast it's going, w: the swing of the walk (-1 to 1), T: the time
-const POSES = {
+export const POSES = {
   stand(g, t, s, w, T) { const b = sin(T * 1.9) * 0.5; g[0] = 0.13 + b * 0.02; g[2] = 0.1 + b * 0.03; g[3] = sin(T * 0.7) * 0.06; arm(g, 7, 0.1 + b * 0.03, 0.2, 0, 0.42); arm(g, 12, 0.06 - b * 0.03, 0.22, 0, 0.5); return 9; },
   walk(g, t, s, w) { g[0] = 0.12; g[1] = 0.05 + 0.03 * s; g[2] = 0.12; g[3] = 0.17 * w; g[4] = -0.05 * w; arm(g, 7, 0.1 - 0.5 * w, 0.16, 0, 0.5 - 0.22 * w); arm(g, 12, 0.1 + 0.5 * w, 0.16, 0, 0.5 + 0.22 * w); return 12; },
   run(g, t, s, w) { g[0] = 0.2; g[1] = 0.2 + 0.02 * s; g[2] = 0.2; g[3] = 0.3 * w; g[4] = -0.07 * w; arm(g, 7, 0.15 - 0.95 * w, 0.2, 0, 1.35 - 0.3 * w); arm(g, 12, 0.15 + 0.95 * w, 0.2, 0, 1.35 + 0.3 * w); return 15; },
@@ -33,7 +33,8 @@ const POSES = {
   // (flung: everything trailing)
   flung(g, t, s, w, T) { g[2] = -0.35 + 0.1 * sin(T * 5); g[4] = 0.15 * sin(T * 4); g[5] = -0.3; arm(g, 7, 2.1 + 0.4 * sin(T * 6), 0.8, 0, 0.35); arm(g, 12, 2.0 + 0.4 * sin(T * 7 + 1), 0.8, 0, 0.35); return 8; },
   down(g, t, s, w, T) { g[2] = 0.1 * sin(T * 6); arm(g, 7, 0.9 + 0.3 * sin(T * 7), 1.1, 0, 0.6); arm(g, 12, 0.9 + 0.3 * sin(T * 8), 1.1, 0, 0.6); return 9; },
-  up(g) { g[0] = 0.7; g[2] = 0.75; arm(g, 7, 1.0, 0.3, 0, 0.3); arm(g, 12, 1.0, 0.3, 0, 0.3); return 10; },
+  // (sits up on its hands with its feet under it, rocks forward, and stands)
+  up(g, t) { if (t < 0.62) { g[0] = 2.25; g[1] = 0.15; g[2] = 0.75; g[5] = -0.3; arm(g, 7, -0.75, 0.35, 0, 0.35); arm(g, 12, -0.75, 0.35, 0, 0.35); return 11; } g[0] = 0.5; g[1] = 0.12; g[2] = 0.42; arm(g, 7, 0.7, 0.25, 0, 0.6); arm(g, 12, 0.5, 0.25, 0, 0.8); return 8.5; },
 };
 
 export function begin(f, F) {
@@ -57,7 +58,8 @@ export function move(f, dt, F) {
   // (its feet off the ground: dropped in, leaping, held up. If nobody's moving it up or down, it falls)
   let up = false; if (!K.flies && !f.tip) { const fl = F.floor(f.pos.x, f.pos.z), h = f.pos.y - fl; if (h > 0.15 || (f.fall && h > 0)) { up = true; if (!f.air && !f.grab) { if (Math.abs(f.pos.y - f.yWas) < 1e-5) { f.fall = (f.fall || 0) - 9.8 * dt; f.pos.y = Math.max(fl, f.pos.y + f.fall * dt); } else f.fall = Math.min(-0.01, (f.pos.y - f.yWas) / dt); } } if (!up || f.pos.y <= fl + 0.001) { if (f.aloft && !f.air && !f.grab) { const hard = clamp(-(f.fall || 0) / 9, 0.15, 1.3); f.cv[0] += 9 * hard; f.cv[2] += 5 * hard; f.hipY = fl + K.hip * (1 - 0.3 * hard); for (const l of f.legs) { l.t = -1; l.p.y = F.floor(l.p.x, l.p.z); } if (hard > 0.3) F.thud(f, Math.min(1, hard)); } up = false; f.fall = 0; if (!f.air && !f.grab) f.pos.y = fl; } } f.aloft = up; f.yWas = f.pos.y;
   let pose = f.pose; const loose = f.air || f.grab || up; if (f.air) pose = 'flung'; else if (f.grab) pose = 'held'; else if (f.tip) pose = f.tip.up ? 'up' : 'down'; else if (f.crawls) pose = 'crawl'; else if (!f.has.head) pose = 'blunder'; else if (!K.flies && pose !== 'held' && !(f.has.legL && f.has.legR)) pose = pose === 'wind' || pose === 'swing' || pose === 'aim' || pose === 'fire' || pose === 'jeer' ? pose : 'hop'; if (K.flies && (pose === 'walk' || pose === 'run' || pose === 'stand' || pose === 'leave')) pose = 'fly';
-  if (pose !== f.poseWas) { f.poseWas = pose; f.poseT = 0; } f.poseT += dt; const w = K.flies ? 0 : f.crawls ? sin(f.phase) : f.gait || 0; g.fill(0); let k = (POSES[pose] || POSES.stand).call(POSES, g, f.poseT, s, w, T) * K.spring;
+  if (pose !== f.poseWas) { f.poseWas = pose; f.poseT = 0; } f.poseT += dt; const w = K.flies ? 0 : f.crawls ? sin(f.phase) : f.gait || 0; g.fill(0); let k = ((K.poses && K.poses[pose]) || POSES[pose] || POSES.stand).call(POSES, g, f.poseT, s, w, T) * K.spring;
+  const aims = pose === 'aim' || pose === 'fire' || (K.aims && K.aims.includes(pose)); if (K.grip && aims) g[3] = -0.6;      // (side on behind a gun that takes two hands)
   if (f.kind === 'big') { g[7 + OUT] += 0.12; g[12 + OUT] += 0.12; g[7 + ELB] += 0.1; g[12 + ELB] += 0.1; } if (f.crawls) f.phase += (1.2 + s * 5) * dt;
   { const z = 0.62, n = dt > 0.02 ? 2 : 1, h = dt / n; for (let j = 0; j < n; j++) for (let i = 0; i < J.n; i++) { cv[i] += ((g[i] - c[i]) * k * k - 2 * z * k * cv[i]) * h; c[i] += cv[i] * h; } }
   // knocked: it slides back, and its feet catch it up
@@ -78,14 +80,15 @@ export function move(f, dt, F) {
   // the head: round to what it's looking at, as far as its neck goes
   if (f.slot[at.head] >= 0) { let ty = 0, tp = 0; const L = f.lookAt || F.H.eye; place(f, at.head, _h); if (L && f.pose !== 'leave' && !f.tip) { _a.subVectors(L, _h); _a.y -= 0.15; _a.applyQuaternion(_s.copy(tq).invert()); ty = clamp(Math.atan2(_a.x, _a.z), -1.25, 1.25); tp = clamp(-Math.atan2(_a.y, Math.hypot(_a.x, _a.z)), -0.75, 0.6); if (abs(Math.atan2(_a.x, _a.z)) > 2.6) ty *= 0.3; } const kk = Math.min(1, dt * 9 * K.spring); f.headY += (ty - f.headY) * kk; f.headP += (tp - f.headP) * kk; hang(f, at.head, _q.setFromAxisAngle(Y, f.headY + c[J.shake] + (f.dizzy || 0) * sin(T * 21) * 0.2).multiply(_r.setFromAxisAngle(X, f.headP + c[J.nod]))); }
   // the arms
-  const aims = pose === 'aim' || pose === 'fire'; f.aimW += ((aims ? 1 : 0) - f.aimW) * Math.min(1, dt * 9); const gun = f.has.armR ? 'R' : 'L';
+  f.aimW += ((aims ? 1 : 0) - f.aimW) * Math.min(1, dt * 9); const gun = f.has.armR ? 'R' : 'L';
   for (const S of ['L', 'R']) { const u = at['uarm' + S]; if (f.slot[u] < 0) continue; const j = S === 'L' ? J.L : J.R, q = S === 'L' ? 1 : -1, src = aims && gun === 'L' ? (S === 'L' ? J.R : J.L) : j;
     hang(f, u, _q.setFromAxisAngle(Y, c[src + TURN] * q).multiply(_r.setFromAxisAngle(Z, c[src + OUT] * q)).multiply(_r.setFromAxisAngle(X, -c[src + UP])));
     if (S === gun && f.aimW > 0.02 && !f.tip) { const L = f.target || F.H.eye, el = c[src + ELB]; _k.subVectors(L, P[u]); _k.y -= 0.25; _k.normalize(); limb(_a.copy(P[u]), _b.copy(P[u]).add(_k), _c.copy(Y).addScaledVector(_k, -Y.dot(_k)), _s); _s.multiply(_r.setFromAxisAngle(X, el * 0.5)); Qs[u].slerp(_s, f.aimW); }
     const e = at['farm' + S]; if (f.slot[e] < 0) continue; hang(f, e, _q.setFromAxisAngle(X, -Math.max(0.02, c[src + ELB]))); const h = at['hand' + S]; if (f.slot[h] < 0) continue; hang(f, h, _q.setFromAxisAngle(X, -c[src + WRI]).multiply(_r.setFromAxisAngle(Y, 0.2 * q))); }
+  if (K.grip) grip(f, dt, F, pose, sy, cy);
   // the legs, or the jets
   if (K.flies) for (let i = 0; i < 2; i++) { const S = i ? 'R' : 'L', j = at['jet' + S]; if (f.slot[j] < 0) continue; const vf = f.mv.x * sy + f.mv.z * cy, goal = clamp(vf * 0.1, -0.5, 0.95) + (f.pose === 'held' ? sin(T * 15 + i) * 0.4 : 0) - f.pitchD * 0.4; f.jetP[i] += (goal - f.jetP[i]) * Math.min(1, dt * 7); hang(f, j, _q.setFromAxisAngle(X, f.jetP[i]).multiply(_r.setFromAxisAngle(Z, (i ? -1 : 1) * (0.1 + 0.05 * sin(T * 2.3 + i))))); }
-  else for (const l of f.legs) { const S = l.i ? 'R' : 'L', th = at['thigh' + S], sh = at['shin' + S], ft = at['foot' + S]; if (f.slot[th] < 0) continue; place(f, th, P[th]); const dangling = f.tip || f.crawls || loose || !legOn(f, l.i);
+  else for (const l of f.legs) { const S = l.i ? 'R' : 'L', th = at['thigh' + S], sh = at['shin' + S], ft = at['foot' + S]; if (f.slot[th] < 0) continue; place(f, th, P[th]); const dangling = (f.tip && !f.tip.up) || f.crawls || loose || !legOn(f, l.i);
     if (dangling) { const w2 = f.grab ? 0.35 + 0.6 * sin(T * 13 + l.i * 2.6) : up && !f.air ? 0.45 + 0.12 * sin(T * 5 + l.i * 2.4) : f.air ? -0.35 + 0.3 * sin(T * 6 + l.i * 2) : f.crawls ? 0.25 * sin(f.phase + l.i * PI) : 0.25; hang(f, th, _q.setFromAxisAngle(X, -w2 - (f.tip ? 0.3 + 0.35 * sin(T * 8 + l.i * 2) : 0.05)).multiply(_r.setFromAxisAngle(Z, 0.1 * l.k))); if (f.slot[sh] >= 0) hang(f, sh, _q.setFromAxisAngle(X, f.grab ? 0.7 + 0.5 * sin(T * 13 + l.i * 2.6 + 1.2) : f.tip ? 0.7 + 0.35 * sin(T * 7 + l.i) : 0.5)); if (f.slot[ft] >= 0) hang(f, ft, _q.identity()); l.p.set(f.pos.x + cy * K.wide * l.k, fy, f.pos.z - sy * K.wide * l.k); l.t = -1; l.yaw = f.yawD; continue; }
     _h.copy(l.p); _h.y += K.sole; _q.setFromAxisAngle(Y, l.yaw).multiply(_r.setFromAxisAngle(X, l.pitch)); if (l.pitch) { _h.y += abs(sin(l.pitch)) * K.sole * 1.3; } const FQ = _FQ.copy(_q); bones(P[th], _HP.copy(_h), K.thigh, K.shin, _FW.set(sin((l.yaw + f.yawD) / 2) + cy * 0.12 * l.k, 0, cos((l.yaw + f.yawD) / 2) - sy * 0.12 * l.k), Qs[th], Qs[sh]); place(f, sh, P[sh]); place(f, ft, P[ft]); Qs[ft].copy(FQ); }
 
@@ -94,6 +97,15 @@ export function move(f, dt, F) {
   // ---- over it goes, all of a piece, about its feet
   if (f.tipA) { _q.setFromAxisAngle(f.tipAxis, f.tipA); _HP.set(f.pos.x, fy, f.pos.z); const up = abs(sin(f.tipA)) * 0.17 * (K.hip ? K.hip / 0.9 : 0.6) + (f.tipY || 0); for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { P[i].sub(_HP).applyQuaternion(_q).add(_HP); P[i].y += up; Qs[i].premultiply(_q); } }
 }
+// TWO HANDS ON A GUN (a kind's `grip`: { fore: [x, y, z] where the left hand goes, in the right hand's own space, the barrel being its -y; carry: [x, y, z] where the right hand is, off the chest, when it's only being carried; out: how far from the shoulder when it's
+// aimed; off: [poses with no hands on it] }). Aiming (`aims` on the kind: which poses are), it points at f.target; otherwise it's across the chest, muzzle down. Firing, it kicks (the elbow's number does it)
+const _G = V(), _GD = V(), _GT = V(), _GL = V(), _GK = V(), _g1 = Q(), _g2 = Q(), NONE = ['jeer', 'stagger', 'held', 'flung', 'down', 'up', 'blunder', 'crawl', 'hop'];
+function grip(f, dt, F, pose, sy, cy) {
+  const K = f.K, at = K.at, P = f.P, Qs = f.Q, G = K.grip, u = at.uarmR, e = at.farmR, h = at.handR; if (!(f.slot[u] >= 0 && f.slot[e] >= 0 && f.slot[h] >= 0)) return; const on = !(G.off || NONE).includes(pose) && !f.tip && !f.air; f.gripW = (f.gripW || 0) + ((on ? 1 : 0) - (f.gripW || 0)) * Math.min(1, dt * 10); const w = f.gripW, a = f.aimW; if (w < 0.02) return;
+  _G.fromArray(G.carry || [-0.13, 0.1, 0.24]).applyQuaternion(Qs[at.torso]).add(P[at.torso]); _GD.set(sy * 0.62 + cy * 0.68, -0.62, cy * 0.62 - sy * 0.68).normalize();
+  if (a > 0.01) { const L = f.target || F.H.eye; _GT.subVectors(L, P[u]); if (!f.target) _GT.y -= 0.25; _GT.normalize(); const kick = clamp((f.c[J.R + ELB] - 0.12) * 0.09, 0, 0.08); _GK.copy(P[u]).addScaledVector(_GT, (G.out || 0.2) - kick); _GK.y -= 0.045; _GK.x += cy * 0.07; _GK.z -= sy * 0.07; _G.lerp(_GK, a); _GD.lerp(_GT, a).normalize(); }
+  _GL.set(-cy * 0.75, -0.7, sy * 0.75); bones(P[u], _G, K.upper, K.fore, _GL, _g1, _g2); Qs[u].slerp(_g1, w); place(f, e, P[e]); Qs[e].slerp(_g2, w); place(f, h, P[h]); limb(_G.set(0, 0, 0), _GT.copy(_GD), _GL.set(0, 1, 0), _g1); Qs[h].slerp(_g1, w);
+  const u2 = at.uarmL, e2 = at.farmL, h2 = at.handL; if (!(f.slot[u2] >= 0 && f.slot[e2] >= 0 && f.slot[h2] >= 0)) return; _G.fromArray(G.fore).applyQuaternion(Qs[h]).add(P[h]); _GL.set(cy * 0.6, -0.8, -sy * 0.6); bones(P[u2], _G, K.upper, K.fore, _GL, _g1, _g2); Qs[u2].slerp(_g1, w); place(f, e2, P[e2]); Qs[e2].slerp(_g2, w); place(f, h2, P[h2]); hang(f, h2, _q.setFromAxisAngle(X, -0.25)); }
 const _FQ = Q(), _HP = V(), _FW = V();
 // (where a part's joint is; and the part itself, turned like that)
 function place(f, i, out) { const p = f.K.parts[i]; out.set(p.at[0], p.at[1], p.at[2]); if (f.open[i]) { const k = f.open[i] * GAP * (f.kind === 'big' ? 1.6 : 1), id = p.limb; if (id === 'body' || id === 'head') out.y += k; else if (id[0] === 'a') out.x += k * (p.at[0] > 0 ? 1 : -1); else { out.y -= k; out.x += k * 0.25 * (p.at[0] > 0 ? 1 : -1); } } return out.applyQuaternion(f.Q[p.up]).add(f.P[p.up]); }
