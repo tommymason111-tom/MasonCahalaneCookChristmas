@@ -1,0 +1,191 @@
+plb2quest 82s hero 48645 ms, on mighty, army true, round run
+plb2quest 116s burst 
+  jet smash (out) 5.0 ms: onDone 1.6/1 | bang 1.2/1 | bail 1.1/1 | divide 0.7/2 | audio make 0.6/44 | crew.out 0.6/1 | bit 0.4/3 | piece.settle 0.3/3 | audio start 0.2/38 | fx.bang 0.2/1 | share 0.1/1 | B.take 0.1/8 | onBail 0.0/1 | audio connect 0.0/44
+  heli smash (out) 3.6 ms: bang 1.1/1 | onDone 1.0/1 | audio make 0.9/44 | bit 0.6/2 | piece.settle 0.5/2 | bail 0.4/1 | crew.out 0.3/2 | divide 0.3/1 | audio connect 0.2/44 | fx.bang 0.2/1 | fresh 0.1/2 | onBail 0.1/1 | place 0.1/1 | B.copy 0.1/1
+  truck smash (out) 2.8 ms: onDone 0.8/1 | bang 0.7/1 | audio make 0.4/44 | piece.settle 0.4/2 | bit 0.4/2 | divide 0.4/1 | crew.out 0.3/2 | bail 0.3/1 | audio connect 0.2/44 | fx.bang 0.1/1 | onBail 0.0/1 | B.take 0.0/15 | audio start 0.0/37 | place 0.0/1
+  jet smash (out) 1.7 ms: bang 0.7/1 | onDone 0.5/1 | audio make 0.2/38 | bit 0.2/2 | fx.bang 0.2/1 | divide 0.1/1 | piece.settle 0.1/2 | fresh 0.1/2 | audio connect 0.1/38 | bail 0.0/1 | place 0.0/1 | B.take 0.0/1 | B.copy 0.0/1 | audio start 0.0/34
+  heli smash (out) 2.3 ms: bang 1.0/1 | audio make 0.7/38 | onDone 0.6/1 | divide 0.4/1 | fx.bang 0.2/1 | piece.settle 0.2/2 | bit 0.2/2 | B.copy 0.1/1 | bail 0.0/1 | place 0.0/1 | B.take 0.0/1 | fresh 0.0/2 | audio start 0.0/34 | unrope 0.0/1
+  truck smash (out) 4.2 ms: onDone 2.3/1 | audio make 1.4/62 | bang 0.9/1 | divide 0.7/1 | audio connect 0.6/62 | fx.bang 0.2/1 | bail 0.1/1 | piece.settle 0.1/2 | bit 0.1/2 | place 0.0/1 | B.take 0.0/1 | B.copy 0.0/1 | fresh 0.0/2 | audio start 0.0/53
+  jet smash (out) 5.6 ms: audio make 3.2/33 | bail 3.2/1 | crew.out 2.9/1 | onDone 1.6/1 | audio connect 0.3/33 | divide 0.3/2 | bit 0.2/3 | bang 0.2/1 | share 0.1/1 | fx.bang 0.1/1 | onBail 0.0/1 | B.take 0.0/8 | audio start 0.0/30 | fresh 0.0/3
+  heli smash (out) 2.1 ms: bang 0.7/1 | onDone 0.7/1 | audio make 0.7/57 | crew.out 0.4/2 | bail 0.4/1 | piece.settle 0.1/2 | bit 0.1/2 | fx.bang 0.1/1 | B.take 0.1/15 | divide 0.1/1 | unrope 0.1/1 | onBail 0.0/1 | audio connect 0.0/57 | audio start 0.0/50
+  truck smash (out) 3.2 ms: onDone 1.5/1 | audio make 1.0/68 | bang 0.8/1 | bail 0.4/1 | audio connect 0.3/68 | crew.out 0.3/2 | bit 0.3/2 | divide 0.2/1 | B.copy 0.1/1 | piece.settle 0.1/2 | fx.bang 0.1/1 | audio start 0.1/57 | onBail 0.0/1 | B.take 0.0/15
+  jet smash (out) 1.7 ms: onDone 0.8/1 | audio make 0.7/62 | bang 0.6/1 | piece.settle 0.1/2 | bit 0.1/2 | fx.bang 0.1/1 | bail 0.0/1 | place 0.0/1 | B.take 0.0/1 | B.copy 0.0/1 | divide 0.0/1 | fresh 0.0/2 | audio start 0.0/54 | unrope 0.0/1
+  heli smash (out) 1.2 ms: bang 0.5/1 | onDone 0.3/1 | divide 0.2/1 | bit 0.1/2 | fx.bang 0.1/1 | audio make 0.1/38 | audio connect 0.1/38 | bail 0.0/1 | place 0.0/1 | B.take 0.0/1 | B.copy 0.0/1 | fresh 0.0/2 | piece.settle 0.0/2 | audio start 0.0/34
+  truck smash (out) 1.3 ms: bang 0.7/1 | audio make 0.4/38 | divide 0.3/1 | onDone 0.3/1 | audio connect 0.3/38 | fx.bang 0.1/1 | bail 0.0/1 | place 0.0/1 | B.take 0.0/1 | B.copy 0.0/1 | fresh 0.0/2 | piece.settle 0.0/2 | bit 0.0/2 | audio start 0.0/33
+plb2quest 146s round 2546 pictures, 2 hit, st run, there: truck+jet+walker+shield
+plb2quest 147s THROWN AWAY 371.3 KB a picture
+  BY FILE
+    three.module.js 72.19
+     44.10
+    ragdoll.js 24.01
+    foe_bits.js 14.20
+    rig.js 13.93
+    gait.js 10.98
+    foe_move.js 10.09
+    park_near.js 9.76
+    quality.js 9.69
+    BufferGeometryUtils.js 9.20
+    traffic.js 8.00
+    floortop.js 7.20
+    motion.js 7.05
+    foods.js 6.85
+    reach.js 6.46
+    crowd.js 6.42
+    __iwer.js 5.99
+    occlude.js 4.74
+    shoulders.js 4.65
+    teddybody.js 4.58
+    character.js 4.52
+    foe.js 3.80
+    park.js 3.52
+    segment.js 3.25
+    scoot.js 2.98
+    crash.js 2.83
+    tops.js 2.81
+    details_25b.js 2.75
+    blades.js 2.70
+    lightfeet.js 2.68
+    army_air.js 2.42
+    stereo.js 2.29
+    details_25.js 2.26
+    round.js 2.00
+    npc.js 1.89
+    foe_loose.js 1.82
+    hands.js 1.68
+    stroll.js 1.58
+    teddy.js 1.56
+    details_more3.js 1.54
+  BY FUNCTION ITSELF
+    setValueV3f@three.module.js:18439:20 15.78
+    next@:0:-1 13.73
+    setValueM4@three.module.js:18564:19 10.90
+    touch@foe_bits.js:38:7 10.35
+    getParameters@three.module.js:20650:23 9.57
+    mergeVertices@BufferGeometryUtils.js:597:22 9.19
+    move@foe_move.js:52:20 9.05
+    @quality.js:452:24 8.41
+    skinLowPoints@ragdoll.js:71:22 7.86
+    fine@rig.js:424:15 6.32
+    make@floortop.js:17:15 6.03
+    find@reach.js:142:6 5.36
+    hypot@:0:-1 4.76
+    gather@park_near.js:19:8 4.27
+    join@:0:-1 4.17
+    refineSkin@rig.js:345:26 4.07
+    top@park_near.js:32:5 3.62
+    update1@foods.js:730:9 3.46
+    XRRigidTransform@__iwer.js:2833:15 3.39
+    advance@gait.js:238:9 3.28
+    draw@crowd.js:229:6 3.15
+    set@:0:-1 3.10
+    @ragdoll.js:1942:49 3.02
+    look@shoulders.js:36:6 2.72
+    _loadModel@ragdoll.js:487:18 2.67
+    one@blades.js:53:5 2.66
+    sort@:0:-1 2.56
+    fingers@motion.js:309:9 2.42
+    fromBufferAttribute@three.module.js:4645:20 2.36
+    copies@occlude.js:176:8 2.35
+    pose@motion.js:166:6 2.35
+    key@ragdoll.js:504:99 2.34
+    update@character.js:480:8 2.31
+    step@teddybody.js:166:6 2.23
+    look@stereo.js:30:15 2.16
+    getX@three.module.js:10190:5 2.13
+    road@traffic.js:67:6 2.04
+    clone@three.module.js:4060:6 2.03
+    clone@three.module.js:3470:6 2.03
+    solveLegs@gait.js:584:11 2.01
+    weldIds@segment.js:21:23 1.97
+    filter@:0:-1 1.88
+    push@park.js:251:6 1.83
+    get alphaTest@three.module.js:9290:14 1.70
+    at@tops.js:30:4 1.67
+    solidifyPieces@ragdoll.js:1675:16 1.67
+    @details_25.js:494:27 1.63
+    person@lightfeet.js:26:22 1.63
+    cullBounds@ragdoll.js:1989:12 1.63
+    weldWeights@ragdoll.js:1187:13 1.62
+    values@:0:-1 1.61
+    sortOpaque@three.module.js:33675:19 1.55
+    getProgramCacheKeyParameters@three.module.js:21018:38 1.54
+    getY@three.module.js:10210:5 1.50
+    replace@:0:-1 1.48
+    update@rig.js:916:8 1.47
+    begin@occlude.js:93:7 1.45
+    step@scoot.js:33:6 1.43
+    getPose@__iwer.js:3997:11 1.41
+    update@foe_loose.js:21:8 1.39
+    shape@foe_bits.js:23:7 1.38
+    update@hands.js:121:8 1.36
+    cars@npc.js:290:6 1.35
+    live@crowd.js:219:6 1.33
+    abs@:0:-1 1.33
+    floorDrawn@ragdoll.js:1981:12 1.27
+    probe@crash.js:81:7 1.25
+    push@:0:-1 1.25
+    naturalShoulders@shoulders.js:110:38 1.23
+    initTexture@three.module.js:24920:21 1.19
+  WITH WHAT IT CALLS
+    (root)@:0:-1 371.26
+    onDeviceFrame@__iwer.js:6134:27 298.06
+    onAnimationFrame@three.module.js:27797:27 297.25
+    loop@:1:144 291.67
+    @main.js:231:65 291.58
+    tick@main.js:221:13 291.56
+    frame@main.js:1032:14 291.50
+    render@look.js:136:8 81.63
+    R.render@early.js:16:60 81.63
+    renderer.render@stereo.js:87:29 81.63
+    renderer.render@lightvol.js:56:59 81.61
+    WebGLRenderer.render@three.module.js:29998:25 81.61
+    @:0:-1 70.78
+    update@hero.js:131:8 67.33
+    update@raid.js:137:8 60.75
+    _loadModel@ragdoll.js:487:18 59.26
+    renderer.renderBufferDirect@stereo.js:69:41 51.93
+    WebGLRenderer.renderBufferDirect@three.module.js:29609:37 49.81
+    update@character.js:480:8 43.27
+    renderScene@three.module.js:30298:22 43.26
+    renderObjects@three.module.js:30446:24 43.26
+    renderObject@three.module.js:30469:23 43.26
+    update@foe.js:172:8 38.07
+    setProgram@three.module.js:30647:21 36.06
+    Brawl.N.update@brawl.js:55:36 34.84
+    update@npc.js:196:8 34.84
+    updateCast@main.js:1009:19 33.46
+    c.update@ouch.js:99:13 33.21
+    guard@hero.js:137:7 32.44
+    sm.render@quality.js:503:23 26.80
+    step@foe_bits.js:30:6 23.65
+    update@army_foot.js:79:8 19.22
+    refineSkin@rig.js:345:26 19.11
+    touch@foe_bits.js:38:7 19.02
+    base@quality.js:502:43 17.99
+    WebGLShadowMap.render@three.module.js:22381:24 17.99
+    renderObject@three.module.js:22640:22 17.97
+    update@round.js:48:8 17.12
+    update@army_air.js:221:8 16.91
+    next@:0:-1 16.76
+    setValueV3f@three.module.js:18439:20 15.78
+    getProgram@three.module.js:30500:21 15.62
+    update@player.js:280:8 15.03
+    update@traffic.js:131:8 14.69
+    move@foe_move.js:52:20 13.83
+    look@stereo.js:30:15 13.58
+    sync@ragdoll.js:1919:6 12.49
+    update@gait.js:176:8 11.50
+    update@details.js:156:10 11.22
+    setValueM4@three.module.js:18564:19 10.90
+    drive@traffic.js:52:7 10.76
+    fine@rig.js:424:15 10.34
+    update@npc.js:137:8 10.07
+    floor@foe.js:35:7 9.84
+    mergeVertices@BufferGeometryUtils.js:597:22 9.70
+    getParameters@three.module.js:20650:23 9.63
+    setIdlePose@character.js:321:13 9.45
+    update1@foods.js:730:9 8.69
+    shadowSig@quality.js:450:18 8.64
+    make@floortop.js:17:15 8.58
+plb2quest 147s PICTURES middle 10.8, heap up 355.9 KB a picture, 28 times it was cleared
+plb2quest 147s no errors
