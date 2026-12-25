@@ -1,0 +1,4 @@
+KpnQ 29s in
+KpnQ 40s shed 11125
+KpnQ 45s ensuite 5372
+KpnQ 45s PROBLEMS 1 warning sharper: strips could not be checked
