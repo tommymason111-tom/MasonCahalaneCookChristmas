@@ -41,3 +41,6 @@ n9_sandybay 123s sheds_b draws 146 triangles 367383
 n9_sandybay 125s drive_a draws 329 triangles 1011216
 n9_sandybay 128s drive_b draws 226 triangles 636206
 n9_sandybay 130s front_a draws 322 triangles 997063
+n9_sandybay 132s front_b draws 326 triangles 955481
+n9_sandybay 132s programs after 154
+n9_sandybay 133s PROBLEMS 3 warning sharper: strips could not be checked
