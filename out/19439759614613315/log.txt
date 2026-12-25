@@ -1,0 +1,58 @@
+fq7 32s {"q":"medium","build":"medium","doors":["the bathroom door","the spare room door","Grandad's office door","the en-suite door","the box room door","the garden room door (left)","the garden room door (right)","Grandad's door","the sideboard","a sideboard drawer","a cupboard","the oven","the microwave","the fridge","a drawer","Nan's wardrobe","the cupboard over the bed","a wardrobe","the wardrobe","the bathroom cabinet","the washing machine","the tumble dryer","the oak cupboard","the drinks fridge","Grandad's toolbox","Grandad's shed"]}
+fq7 39s k_wide draws 202 triangles 534537 
+fq7 42s k_wide2 draws 300 triangles 683114 
+fq7 45s k_oven draws 179 triangles 532953 
+fq7 47s k_oven40 draws 163 triangles 518138 
+fq7 49s k_ovenopen draws 175 triangles 534831 the oven 0, the microwave 1.5
+fq7 51s k_fridge draws 181 triangles 530098 
+fq7 53s k_fridgeopen draws 201 triangles 538316 the fridge -1.4
+fq7 56s k_fridge40 draws 169 triangles 516135 
+fq7 57s k_sink draws 151 triangles 371319 
+fq7 59s k_sink40 draws 146 triangles 369449 
+fq7 61s k_east draws 210 triangles 505866 
+fq7 63s k_kettle40 draws 169 triangles 337708 
+fq7 64s k_toast40 draws 177 triangles 360539 
+fq7 66s k_bread40 draws 189 triangles 389210 
+fq7 67s k_door40 draws 190 triangles 402584 
+fq7 69s k_base40 draws 204 triangles 473774 
+fq7 70s k_ceil draws 143 triangles 375539 
+fq7 72s u_wide draws 313 triangles 725149 
+fq7 74s u_washer draws 223 triangles 601852 
+fq7 76s u_washer40 draws 217 triangles 508985 
+fq7 77s u_dryer draws 190 triangles 482905 
+fq7 79s u_washopen draws 240 triangles 599503 the washing machine -1.8
+fq7 80s g_wide draws 120 triangles 264897 
+fq7 81s g_drinks draws 117 triangles 241085 
+fq7 83s g_drinks40 draws 110 triangles 214901 
+fq7 84s g_drinksopen draws 118 triangles 241035 the drinks fridge -1.6
+fq7 85s g_tv draws 118 triangles 226419 
+fq7 86s g_french draws 123 triangles 307086 
+fq7 87s g_french40 draws 115 triangles 283983 
+fq7 89s l_wide draws 276 triangles 658251 
+fq7 90s l_tv draws 246 triangles 593318 
+fq7 92s l_tv40 draws 184 triangles 534558 
+fq7 93s l_win draws 145 triangles 371420 
+fq7 95s l_win40 draws 138 triangles 359084 
+fq7 97s l_rad draws 137 triangles 360182 
+fq7 98s l_rad40 draws 130 triangles 350077 
+fq7 100s b_door draws 223 triangles 571639 
+fq7 101s b_door40 draws 229 triangles 619539 
+fq7 102s s_switch draws 160 triangles 413092 
+fq7 104s s_socket draws 154 triangles 332418 
+fq7 105s n_win draws 158 triangles 281742 
+fq7 107s n_win40 draws 158 triangles 280584 
+fq7 108s d_wide draws 144 triangles 382106 
+fq7 109s f_carpet draws 147 triangles 460307 
+fq7 110s f_wall draws 199 triangles 439464 
+fq7 111s x_fire draws 180 triangles 439785 
+fq7 112s x_fire40 draws 150 triangles 391585 
+fq7 114s x_thermo draws 162 triangles 511134 
+fq7 115s x_sock draws 172 triangles 548965 
+fq7 117s x_rad draws 158 triangles 489056 
+fq7 118s x_rad40 draws 143 triangles 401708 
+fq7 119s x_radb draws 199 triangles 387278 
+fq7 120s x_carpet30 draws 120 triangles 323567 
+fq7 121s x_wall30 draws 182 triangles 435713 
+fq7 121s x_pend draws 165 triangles 502769 
+fq7 121s memory {"geometries":507,"textures":364}
+fq7 121s PROBLEMS 1 warning sharper: strips could not be checked
