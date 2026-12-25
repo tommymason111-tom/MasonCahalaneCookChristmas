@@ -1,0 +1,5 @@
+(() => { const out = [], D = HAND(), J = JSON.stringify;
+ for (const deg of [24]) for (const r of [0.004, 0.0075, 0.0115, 0.016]) { const s = Math.sin(deg * Math.PI / 180), c = Math.cos(deg * Math.PI / 180); let b = null; const rod = (x, y) => (p) => { const px = p[0] - x, py = p[1] - y, pz = p[2] - 0.033, t = px * s - pz * c; return Math.hypot(px - t * s, py, pz + t * c) - r; };
+  for (let x = -0.006; x <= 0.03; x += 0.003) { let y = -0.02; for (; y < 0.05; y += 0.0007) { const f = rod(x, y); let m = 1; for (const p of D.palm) m = Math.min(m, f(p)); if (m >= -0.002) break; } const q = fit(rod(x, y), { nothumb: true, from: 0.1 }); if (Math.min(q.index, q.middle, q.ring, q.pinky) < 0.3) continue; if (!b || q.sc > b.sc) b = { sc: q.sc, x, y }; }
+  if (!b) { out.push(r + ' none'); continue; } const q = fit(rod(b.x, b.y), { over: true, goal: [b.x + 0.028, null, 0.0], pull: 20, from: 0.1 }); out.push(deg + ' ' + r + ' ' + J([+b.x.toFixed(4), +b.y.toFixed(4)]) + J(q)); }
+ return out.join('\n'); })()
