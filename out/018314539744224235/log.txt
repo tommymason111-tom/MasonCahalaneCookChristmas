@@ -1,0 +1,2 @@
+stopiphone 109s {"slow":["32 0 45.7 family 5","130 0 57.2 family 5 park 1.6"],"first":{"n":133,"game":18.7,"draw":9.5,"cars":4.9,"nextDraw":13.9},"early":true,"worst":{"standing":45.7,"off to it":57.2,"round it":17.4,"beside it":30.1},"most":{"standing":1007,"off to it":2938,"round it":2200,"beside it":95},"shown":{"shown":4,"whole":1},"n":292}
+stopiphone 109s PROBLEMS 1 warning sharper: strips could not be checked

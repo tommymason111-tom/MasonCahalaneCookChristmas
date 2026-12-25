@@ -1,0 +1,7 @@
+over_tewkes_pc 41s house 0.95 high 0.3 deep {"n":2,"over":0,"down":2,"side":0.05,"up":0.089}
+over_tewkes_pc 41s house 0.80 high 1.0 deep {"n":2,"over":0,"down":2,"side":0.049,"up":0.084}
+over_tewkes_pc 41s house 0.88 high 0.7 deep {"n":3,"over":0,"down":3,"side":0.048,"up":0.089}
+over_tewkes_pc 41s house 0.90 high 0.5 deep {"n":1,"over":0,"down":1,"side":0.048,"up":0.064}
+over_tewkes_pc 41s house 0.50 high 0.8 deep {"n":2,"over":0,"down":2,"side":0.05,"up":0.087}
+over_tewkes_pc 41s house 0.74 high 1.0 deep {"n":1,"over":0,"down":1,"side":0.048,"up":0.08}
+over_tewkes_pc 41s the rest worst {"side":0.001,"up":0.009,"at":["-8.0","-16.6","0.00","0.00","-0.009"],"sat":["-7.96","-16.55","0.00","0.00","house 0.86 walk -1"]}
