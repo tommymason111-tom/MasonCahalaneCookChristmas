@@ -1,0 +1,95 @@
+flJ7 8s SAYS sharper: strips could not be checked
+flJ7 12s jump high 11.6 at 1.8 s, in all 4.1 s, comes down at -4.1 went 0  landed height/speed 5.4/12.2 9/6.3 10.7/3.2 11.5/1 11.5/1.2 10.5/3.4 8.5/6.7 5.2/8.5 2.3/5.9 0.4/4.2
+flJ7 15s with the stick high 11.6 at 1.8 s, in all 4.2 s, comes down at -4.1 went 28.3  landed height/speed 5.4/12.9 9/9 10.7/8.1 11.5/8 11.5/8.3 10.5/9 8.5/10.7 5.5/11.5 2.6/9.2 0.6/6.6
+flJ7 19s twice more in the air high 28 at 4.7 s, in all 8.4 s, comes down at -4.1 went 0  landed height/speed 5.4/12.2 9/6.3 10.7/3.2 11.5/14.3 16/8.4 18.2/4.1 19.4/1.9 19.6/0.3 24/9.4 26.5/4.2 27.7/2 28/0.2 27.4/2.4 25.9/5.1 23/9 18.6/12.9 13.2/13.6 8/11.5 4.2/7.8 1.7/5.3 0/0
+flJ7 22s a fist at the top high 11.6 at 1.8 s, in all 4.9 s, comes down at 0 went 28 slowest once flying 3.6  height/speed 5.4/12.2 9/6.3 10.7/3.2 11.5/1 11.5/1.9 11.3/13.1 11.3/22 11.3/22 11.3/22 11.4/22 11.4/22 11.4/22
+flJ7 24s a fist straight away high 6.1 at 3.3 s, in all 3.3 s, comes down at 0 went 24.8 slowest once flying 19.2  height/speed 15/17.2 15.6/22 15.6/22 15.6/22 15.7/22 15.7/22 15.7/22 15.7/22
+flJ7 25s front step indoors false open above false up walk up by 0.2
+flJ7 25s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 25s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 25s kitchen indoors false open above true up swing up by 0
+flJ7 25s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 25s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 25s lounge indoors false open above true up swing up by 0
+flJ7 25s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 25s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 25s both fists at the wall NaN/0.1 holes 0 from [null,null] to [null,0.1,null]
+flJ7 25s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 26s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 26s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 26s one fist [null,"k NaN","len NaN","top NaN","showing",true,"fov",100]
+flJ7 26s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 26s flat out [null,"k NaN","len NaN","top NaN","showing",true,"fov",100]
+flJ7 26s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.sim (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:434:390)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+flJ7 26s held straight at the edge for 12 s: slowest null [null,"k NaN","len NaN","top NaN","showing",true,"fov",100]
+flJ7 26s PROBLEMS 12 warning sharper: strips could not be checked
+   error SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:39951/js/audio.js?v=be35a2250c:95:17)
+    at frame (http://localhost:39951/js/xmas/main.js?v=a92cebbefc:1097:3)
+    at Object.si
