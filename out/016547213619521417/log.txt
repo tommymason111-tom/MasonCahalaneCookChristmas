@@ -1,0 +1,4 @@
+iw_quest 37s ok Geoff (0 to the side): past after 32 s, stood 23.5 s, closest 0.87 m; -4.3 w, -4.2h i, -4.2h i, -4.2h i, -3.6 w, -2.3h i, -2.3h i, -2.3h i, -2.3h i, -2.3h i, -1.8 w, 0.2 i, 0.2 i, 0.8 i, 0.8 i, 1.0 w, 3.4 w; 0.0 Merry Christmas, Tommy! Is this Bayside? I've been | 9.0 She said turn left at the gnome. There's eleven gn | 15.0 All these homes look the same. Mine's the white on
+iw_quest 37s ok Maureen (0.3 to the side): past after 31 s, stood 23.5 s, closest 0.87 m; -4.3 w, -4.2h i, -4.1 w, -2.4h i, -2.4h i, -2.4h i, -2.4h i, -2.4h i, -2.4h i, -2.4h i, -0.9 w, 0.1 i, 0.2 w, 0.8 i, 0.8 i, 1.9 w; 5.5 Last year's Christmas cards. They were in the iron | 11.5 Everybody's getting one this year. Even him with t
+iw_quest 37s ok Barry CAR in it 0.01 (-0.3 to the side): past after 17 s, stood 6 s, closest 9.00 m; -4.3 w, -1.5 w, -1.2 w, -1.2 w, -0.9 i, -0.9 w, 1.0 w, 1.6 i, 2.1 w; 
+iw_quest 37s no errors
