@@ -1,0 +1,13 @@
+fbk1 0s python there after 0 s, cores 4
+fbk1 21s 
+fbk1 21s back ft-oven-door.npz 33095
+fbk1 21s back ft-oven-door_c.png 53084
+fbk1 21s back ft-oven-door_n.png 103805
+fbk1 21s back ft-oven-in.npz 30365
+fbk1 21s back ft-oven-in_c.png 85234
+fbk1 21s back ft-oven-in_n.png 87309
+fbk1 21s back v__ft-oven-door.png 98344
+fbk1 21s back v_ft-oven-door.png 33264
+fbk1 21s back v_ft-oven-in.png 65115
+fbk1 21s done in 21 s
+fbk1 21s no errors
