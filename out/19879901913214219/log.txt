@@ -1,0 +1,2 @@
+dbg 31s {"plants":true,"lots":null,"near":[["op-baytree",36.45,-24.15,null,null,1,null,false]],"many":[["op-planter-far:0",0,false,0],["op-palm-2:0",0,false,0],["op-palm-1:0",0,false,0],["op-baytree:0",0,false,0]]}
+dbg 31s PROBLEMS 1 warning sharper: strips could not be checked
