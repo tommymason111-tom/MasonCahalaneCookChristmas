@@ -8,6 +8,7 @@ import { PHONE } from '../quality.js';
 import { matrixOf } from '../levels/stand.js';
 import { careful } from './blackbox.js';
 import { step } from '../pace.js';
+import { inStrips, picInStrips, packedInStrips } from '../sharper.js';
 
 const SET = { tewkes: 'hungtk', sandybay: 'hungsb' }, FOR = { 'tl-coats': 'hung-hall', 'tl-hung-nan': 'hung-nan', 'tl-hung-mix': 'hung-mix', 'sc-robe': 'hung-robe' };
 const rest = (ms = 40) => new Promise(r => setTimeout(r, ms)), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _m = new THREE.Matrix4();
@@ -35,7 +36,7 @@ export class Hung {
   async load() {
     const set = SET[this.g.room.placeId || 'sandybay']; if (!set || (PHONE && careful())) return; for (let i = 0; i < 90;) { const d = this.details(); if (this.dead) return; if (d && d.ready) break; if (!d) i++; await rest(500); }      // (however long they take: they're worked out from the house as it was built)
     await things.extra(set, PHONE); if (this.dead) return; await rest(); const mat = Object.values(FOR).filter(id => things.has(id)).map(id => things.parts(id)[0][1])[0]; if (!mat) return;
-    for (const t of [mat.map, mat.normalMap]) { this.R.initTexture(t); await rest(); if (this.dead) return; }
+    for (const t of [mat.map, mat.normalMap]) { if (!await inStrips(this.R, t, () => rest()) && !await picInStrips(this.R, t, () => rest(), () => 2) && !await packedInStrips(this.R, t, () => rest())) this.R.initTexture(t); await rest(); if (this.dead) return; }
     // where the plain ones are
     const R = this.g.room, found = [], L = [], W = []; this.g.scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o.geometry.index && things.isThing(o.material)) { if (o.userData.stood) L.push(o); else if (o.parent && o.parent.name === 'in the wardrobe') W.push(o); } });
     const pair = (id) => FOR[id] && things.has(id) && things.has(FOR[id]) ? things.parts(id)[0] : null, look = async () => { await rest(8); return this.dead; };

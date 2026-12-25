@@ -47,12 +47,14 @@ export function fitGlow(m, w, h, z = 0.002, e = 0.032) { const k = w + ' ' + h +
 // left), it: { name, icon, color, sub }, fn, isOn?, paint?(g, W, H, on) }]: with isOn it's one of a few to choose from, and shows whether it's the one
 export class Panel {
   // hangs: a real card in the hallway (thick, gilt, lit like the rest), not a flat one drawn over a house
-  constructor({ w, h, draw, buttons, order = 9000, px = V.PX, hangs = false }) {
+  // slow: its buttons aren't painted till fill(rest) is called, one at a time with a rest before each
+  constructor({ w, h, draw, buttons, order = 9000, px = V.PX, hangs = false, slow = false }) {
     this.root = new THREE.Group(); this.w = w; this.h = h; this.draw = draw; this.px = px; this.order = order; this.root.visible = false; this.hot = -1; this.hangs = hangs;
     this.tex = (hangs ? V.print : V.paint)(w, h, (g, W, H) => this.print(g, W, H), px); this.card = hangs ? V.cardMesh(this.tex, w, h, { shape: V.roundRectShape(w, h, 0.012) }) : sheet(this.tex, w, h, { order }); if (hangs) this.card.position.z = -0.0034; this.root.add(this.card);
     this.glow = glow(order + 1); this.root.add(this.glow);
-    this.things = buttons.map((b) => this.button(b)); this.root.traverse(quiet); this.marks();
+    this.todo = slow ? buttons.slice() : []; this.things = slow ? [] : buttons.map((b) => this.button(b)); this.root.traverse(quiet); this.marks();
   }
+  async fill(rest) { while (this.todo.length) { await rest(); this.things.push(this.button(this.todo.shift())); } this.root.traverse(quiet); this.marks(); return this; }
   button(b) { const w = this.w, h = this.h, px = this.px, order = this.order, bw = b.w / 1000, bh = b.h / 1000, o = new THREE.Group(); o.position.set((b.x + b.w / 2) / 1000 - w / 2, h / 2 - (b.y + b.h / 2) / 1000, 0.004);
       const face = (on) => { const m = sheet(V.paint(bw, bh, (g, W, H) => (b.paint ? b.paint(g, W, H, on) : b.isOn ? choice(g, W, H, b.it, on) : V.BOX.button(g, 0, 0, W, H, b.it, false)), px), bw, bh, { order: order + 2, r: Math.min(bh * 0.22, 0.012) }); o.add(m); return m; };
       const no = face(false), yes = b.isOn ? face(true) : null; this.root.add(o); return { o, w: bw, h: bh, fn: b.fn, isOn: b.isOn, no, yes, pop: 0 };
@@ -147,7 +149,7 @@ export function howCard(g, W, H, i, { done = false, dots = true } = {}) {
 
 // ---------------- comfort: how you walk, turn and sit, and the music ----------------
 // (the same card in the hallway and in a house. A: { comfort, music(on?), done(), height() })
-export function comfortPanel(A, order = 9000, hangs = false) {
+export function comfortPanel(A, order = 9000, hangs = false, slow = false) {
   const C = A.comfort, W = 860, rows = [
     ['Moving', [['Walk', () => !C.hop, () => C.setHop(false)], ['Hop', () => C.hop, () => C.setHop(true)]]],
     ['Speed', [['Gentle', () => C.feel === 'gentle', () => C.setFeel('gentle')], ['Middle', () => C.feel === 'middle', () => C.setFeel('middle')], ['Quick', () => C.feel === 'quick', () => C.setFeel('quick')]]],
@@ -157,7 +159,7 @@ export function comfortPanel(A, order = 9000, hangs = false) {
   const y0 = 176, rh = 134, bh = 112, x0 = 256, x1 = W - 44, bs = []; let P = null;
   rows.forEach(([, list], r) => { const n = list.length, bw = (x1 - x0 - (n - 1) * 14) / n; list.forEach(([name, isOn, fn], i) => bs.push({ x: x0 + i * (bw + 14), y: y0 + r * rh, w: bw, h: bh, it: { name }, isOn, fn: () => { fn(); P.marks(); } })); });
   const H = y0 + rows.length * rh + 150; bs.push({ x: 44, y: H - 154, w: W - 88, h: 112, it: { name: 'Done', icon: 'back', color: V.RED }, fn: () => A.done() });
-  P = new Panel({ w: W / 1000, h: H / 1000, order, hangs, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4); V.holly(g, W - 150, 98, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Comfort', W / 2, 92, 420, 104, V.TITLE, 700); g.fillStyle = V.INK; rows.forEach(([t], r) => V.fit(g, t, 48, y0 + r * rh + bh / 2 + 3, x0 - 66, 46, V.TEXT, 600, 'left')); } });
+  P = new Panel({ w: W / 1000, h: H / 1000, order, hangs, slow, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4); V.holly(g, W - 150, 98, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Comfort', W / 2, 92, 420, 104, V.TITLE, 700); g.fillStyle = V.INK; rows.forEach(([t], r) => V.fit(g, t, 48, y0 + r * rh + bh / 2 + 3, x0 - 66, 46, V.TEXT, 600, 'left')); } });
   return P;
 }
 export { V };

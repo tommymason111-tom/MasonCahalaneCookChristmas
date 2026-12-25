@@ -46,11 +46,20 @@ export function anchors(D) {
 const inBath = (D, x, z) => { const B = D._baths || (D._baths = Object.entries(D.room.zones || {}).filter(([k]) => /bath|ensuite|wc|loo|toilet|shower/i.test(k)).map(([, q]) => q));      // (the bathrooms, found once: this is asked for every spot tried)
   for (const q of B) if (x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) return true; return false; };
 const home = (D) => { const H = D.homes[D.cur]; if (!H) return null; const [x, y, z, ry = 0] = H; delete D.homes[D.cur]; return { x, y: y ?? floorY(D, x, z), z, ry }; };
+// (the map's own place(), for a spot either side of a wall, and the same one it'd find. It tries tens of thousands of places, and nearly all of them are the wrong height, or the floor when it's a top that's wanted: that's known from the one square
+//  under its middle, before anything's asked about which room it's in. Asked the other way about, one ornament held up three pictures of the headset's hallway)
+function seek(M, x, z, w, d, h, o) {
+  const { top, floor, nx, nz, x0, z0, cell } = M, { rad, ry, step, phase, lo, hi, inside } = o, tries = [ry, ry + Math.PI / 2];
+  for (let r = 0; r <= rad + 1e-6; r += step) { const n = r === 0 ? 1 : Math.max(6, Math.round(TAU * r / step));
+    for (let k = 0; k < n; k++) { const a = k / n * TAU + phase, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, i = Math.floor((px - x0) / cell), j = Math.floor((pz - z0) / cell); if (i < 0 || j < 0 || i >= nx || j >= nz) continue;
+      const c = j * nx + i, y = top[c], up = Math.abs(y - floor[c]); if (y < lo || y > hi || (o.floorOnly && up > 0.02) || (o.notFloor && up < 0.05) || (inside && !inside(px, pz))) continue;
+      for (const t of tries) { const at = M.fits(px, pz, w, d, t, h, o); if (at != null) { M.mark(px, pz, w, d, t); return { x: px, y: at, z: pz, ry: t }; } } } }
+  return null; }
 export function spot(D, list, w, d, h, o = {}) {
   // (a place of its own in this house, kept clear for it: details.js HOMES: one spot each)
   const H = home(D); if (H) return H;
   for (const a of list) { if (!a) continue; const [x, z, rad = 1] = a; const fy = floorY(D, x, z);
-    const s = D.map.place(x, z, w, d, h, { rad: o.rad ?? rad, ry: o.ry ?? Math.random() * TAU, turns: true, phase: Math.random() * 6, margin: o.margin ?? 0.01, step: rad > 1.5 ? 0.07 : 0.05, notFloor: !o.floor, floorOnly: !!o.floor, lo: o.lo != null ? fy + o.lo : -9, hi: o.hi != null ? fy + o.hi : 99, inside: o.outdoor ? o.inside : (xx, zz) => D.room.indoors(xx, zz) && !inBath(D, xx, zz) && (!o.inside || o.inside(xx, zz)), tol: o.tol ?? 0.01, bed: o.bed, anySide: true });
+    const s = seek(D.map, x, z, w, d, h, { rad: o.rad ?? rad, ry: o.ry ?? Math.random() * TAU, turns: true, phase: Math.random() * 6, margin: o.margin ?? 0.01, step: rad > 1.5 ? 0.07 : 0.05, notFloor: !o.floor, floorOnly: !!o.floor, lo: o.lo != null ? fy + o.lo : -9, hi: o.hi != null ? fy + o.hi : 99, inside: o.outdoor ? o.inside : (xx, zz) => D.room.indoors(xx, zz) && !inBath(D, xx, zz) && (!o.inside || o.inside(xx, zz)), tol: o.tol ?? 0.01, bed: o.bed, anySide: true });
     if (s) return s; }
   // the room it belongs in is full: the nearest other room with a free surface (the bedrooms, the spare room...)
   if (o.anywhere === false) return null;

@@ -23,7 +23,7 @@ import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, gl
 import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
-import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
+import { step, slowly, onLeave } from '../pace.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
 import { waterMaterial } from './outdoor.js';
 import { shade, SUN } from './outsun.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
@@ -177,7 +177,7 @@ export class Park {
     const J = new Uint32Array(H.i); let o = 0; this.farCells = {}; for (const u of U) { J.set(u.src, o); u.a = o; u.n = u.src.length; o += u.n; u.src = null; if (u.k !== null) this.farCells[u.k] = u; } this.farU = U; this.farI = J; g.setIndex(new THREE.BufferAttribute(J.slice(), 1));
     g.boundingBox = new THREE.Box3(new THREE.Vector3(-1500, -2, -1500), new THREE.Vector3(1500, 12, 1500)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
     const m = this.farM = new THREE.Mesh(g, [PM.material()]); m.name = 'park: the far view'; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 1; this.root.add(m); for (const k of this.sq.keys()) this.farOut(k, true);
-    this.homes = H.homes.map(h => home(...h)); this.away = new Set(H.trees.map(t => /tree|^pk/.test(TREES[t[3]]) ? 'tree' : /shrub/.test(TREES[t[3]]) ? 'shrub' : 'grass')); this.trees(H.trees.map(([x, z, k, n, tint, y]) => ({ x, z, y, k, tint, ry: (tint * 2.4) % 6.28, kind: grown(TREES[n], tint) })));      // (every tree there is)
+    this.homes = H.homes.map(h => home(...h)); this.away = new Set(H.trees.map(t => /tree|^pk/.test(TREES[t[3]]) ? 'tree' : /shrub/.test(TREES[t[3]]) ? 'shrub' : 'grass')); await slowly(this.treesBit(H.trees.map(([x, z, k, n, tint, y]) => ({ x, z, y, k, tint, ry: (tint * 2.4) % 6.28, kind: grown(TREES[n], tint) })))); if (this.dead) return;      // (every tree there is)
     this.cars = H.cars.map(([x, z, ry, tint]) => { const t = thing('car', x, z, ry, 1, tint)[0]; t.lv = 1; return t; });
     this.dyed = { posy: new Dyed(this.root, posy(), true), tuft: new Dyed(this.root, tuft(), true), mown: new Dyed(this.root, mown(), true), car: new Dyed(this.root, farCar()) }; this.dirty = true; }
   farOut(k, out) { const c = this.farCells && this.farCells[k]; if (!c) return; c.out = out; const { a, n } = c, i = this.farM.geometry.index; if (out) i.array.fill(0, a, a + n); else i.array.set(this.farI.subarray(a, a + n), a); i.addUpdateRange(a, n); i.needsUpdate = true; }
@@ -279,7 +279,8 @@ export class Park {
     const d = this.stops.top(x, z); return d === null ? this.ground(x, z) : d; }      // (or a neighbour's deck)
   ground(x, z) { const s = this.sq.get(K(Math.floor(x / CELL + 0.5), Math.floor(z / CELL + 0.5))), P = MAP.pave, y = s && s.up ? s.high(x, z) : this.shore && this.shore.on(x, z) ? this.shore.y(x, z) : 0; return P && x > P.b[0] && x < P.b[2] && z > P.b[1] && z < P.b[3] && within(P.p, x, z) ? y + P.h : y; }      // (up on the pavement by the black gates)
   // (every tree there is, and any more there are round the house: greens_sandybay.js)
-  trees(L) { this.wood = L; this.forest.set(this.more ? [...L, ...this.more] : L); this.dirty = true; }
+  trees(L) { for (const _ of this.treesBit(L)); }
+  *treesBit(L) { this.wood = L; yield* this.forest.setting(this.more ? [...L, ...this.more] : L); this.dirty = true; }
   // (what the ground is at a spot: 0 not grass, 1 a bit rough, 2 mown, 3 long. ownGrass: the mown grass round your feet is drawn another way: js/blades.js)
   kindAt(x, z) { const s = this.sq.get(K(Math.floor(x / CELL + 0.5), Math.floor(z / CELL + 0.5))); return s ? s.kind[Math.max(0, Math.min(CELL - 1, Math.floor(z - s.z + HALF))) * CELL + Math.max(0, Math.min(CELL - 1, Math.floor(x - s.x + HALF)))] : 0; }
   grassy(x, z) { const s = this.sq.get(K(Math.floor(x / CELL + 0.5), Math.floor(z / CELL + 0.5))); return !!s && s.kind[Math.max(0, Math.min(CELL - 1, Math.floor(z - s.z + HALF))) * CELL + Math.max(0, Math.min(CELL - 1, Math.floor(x - s.x + HALF)))] > 0; }
