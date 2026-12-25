@@ -1,3 +1,21 @@
 vis_iphone 15s SAYS sharper: strips could not be checked
 vis_iphone 16s SAYS sharper: strips could not be checked
 vis_iphone 17s SAYS sharper: strips could not be checked
+vis_iphone 77s visit 1 to sandybay: 972 things, 2046347 triangles, 166 pictures worn, shapes on the chip 453, pictures 302
+vis_iphone 145s visit 1 to tewkes: 1051 things, 1839296 triangles, 170 pictures worn, shapes on the chip 463, pictures 283 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vis_iphone 175s visit 2 to sandybay: 964 things, 2038633 triangles, 163 pictures worn, shapes on the chip 441, pictures 300
+vis_iphone 175s    against the first visit, bits of 256 gone dark / changed: redBedroom-0 101/211, bedrooms-4.2 95/219, ensuite-4.2 94/179, hall-0 92/210, hall-4.2 89/201, ensuite-2.1 89/195
+vis_iphone 237s visit 2 to tewkes: 1057 things, 1840300 triangles, 172 pictures worn, shapes on the chip 469, pictures 286 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vis_iphone 237s    against the first visit, bits of 256 gone dark / changed: ensuite-0 111/233, ensuite-2.1 105/229, bed-2.1 102/190, dining-4.2 101/205, ensuite-4.2 101/197, bed-0 98/194
+vis_iphone 288s visit 3 to sandybay: 954 things, 2027616 triangles, 160 pictures worn, shapes on the chip 442, pictures 294
+vis_iphone 288s    against the first visit, bits of 256 gone dark / changed: redBedroom-0 101/211, bedrooms-4.2 95/219, ensuite-4.2 94/179, hall-0 92/210, hall-4.2 89/201, ensuite-2.1 89/195
+vis_iphone 354s visit 3 to tewkes: 1058 things, 1840676 triangles, 172 pictures worn, shapes on the chip 466, pictures 284 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vis_iphone 354s    against the first visit, bits of 256 gone dark / changed: ensuite-0 111/233, ensuite-2.1 105/229, bed-2.1 102/190, dining-4.2 101/205, ensuite-4.2 101/197, bed-0 98/194
+vis_iphone 354s PROBLEMS 19 warning sharper: strips could not be checked
+   visit 1 tewkes: no shape 
+   visit 2 sandybay: redBedroom-0 has gone dark
+   visit 2 tewkes: no shape 
+   visit 2 tewkes: ensuite-0 has gone dark
+   visit 3 sandybay: redBedroom-0 has gone dark
+   visit 3 tewkes: no shape 
+   visit 3 tewkes: ensuite-0 has gone dark
