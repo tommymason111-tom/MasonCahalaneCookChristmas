@@ -1,0 +1,24 @@
+againquest 27s 0 {"MB":58.9,"buf":280,"els":4458,"jsl":133,"geo":550,"tex":357,"bodies":108,"joints":0,"items":35,"nodes":2840,"ls":39,"iv":3,"prog":159}
+againquest 29s 1 {"MB":62.8,"buf":285.5,"els":4471,"jsl":136,"geo":550,"tex":360,"bodies":130,"joints":0,"items":36,"nodes":2980,"ls":39,"iv":3,"prog":173}
+againquest 31s 2 {"MB":64.7,"buf":287.5,"els":4474,"jsl":132,"geo":550,"tex":361,"bodies":130,"joints":0,"items":37,"nodes":3107,"ls":39,"iv":3,"prog":173}
+againquest 34s 3 {"MB":67.2,"buf":296.4,"els":4483,"jsl":136,"geo":550,"tex":368,"bodies":141,"joints":0,"items":36,"nodes":3166,"ls":39,"iv":3,"prog":181}
+againquest 36s 4 {"MB":68.9,"buf":307.1,"els":4488,"jsl":134,"geo":550,"tex":372,"bodies":141,"joints":0,"items":35,"nodes":3289,"ls":39,"iv":3,"prog":187}
+againquest 38s 5 {"MB":66.8,"buf":298.3,"els":4494,"jsl":136,"geo":550,"tex":372,"bodies":152,"joints":0,"items":34,"nodes":3411,"ls":39,"iv":3,"prog":188}
+againquest 40s 6 {"MB":67.2,"buf":287,"els":4500,"jsl":138,"geo":550,"tex":376,"bodies":152,"joints":0,"items":34,"nodes":3499,"ls":39,"iv":3,"prog":189}
+againquest 42s 7 {"MB":68.1,"buf":279.9,"els":4500,"jsl":134,"geo":550,"tex":376,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 43s 8 {"MB":68.8,"buf":277.9,"els":4500,"jsl":134,"geo":550,"tex":376,"bodies":152,"joints":0,"items":37,"nodes":3507,"ls":39,"iv":3,"prog":189}
+againquest 45s 9 {"MB":69.1,"buf":278,"els":4500,"jsl":133,"geo":550,"tex":376,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 47s 10 {"MB":69.2,"buf":278.1,"els":4500,"jsl":135,"geo":550,"tex":376,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 49s 11 {"MB":69.4,"buf":278.2,"els":4500,"jsl":135,"geo":550,"tex":376,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 50s 12 {"MB":69.4,"buf":280.4,"els":4500,"jsl":134,"geo":550,"tex":377,"bodies":152,"joints":0,"items":33,"nodes":3498,"ls":39,"iv":3,"prog":189}
+againquest 52s 13 {"MB":69.7,"buf":278.4,"els":4500,"jsl":131,"geo":550,"tex":377,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 54s 14 {"MB":69.8,"buf":278.5,"els":4500,"jsl":133,"geo":550,"tex":377,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 56s 15 {"MB":69.9,"buf":278.6,"els":4500,"jsl":133,"geo":550,"tex":377,"bodies":152,"joints":0,"items":37,"nodes":3507,"ls":39,"iv":3,"prog":189}
+againquest 57s 16 {"MB":70.1,"buf":278.6,"els":4500,"jsl":135,"geo":550,"tex":377,"bodies":152,"joints":0,"items":37,"nodes":3507,"ls":39,"iv":3,"prog":189}
+againquest 59s 17 {"MB":70.2,"buf":278.7,"els":4500,"jsl":136,"geo":550,"tex":377,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 61s 18 {"MB":70.5,"buf":278.7,"els":4500,"jsl":138,"geo":550,"tex":377,"bodies":152,"joints":0,"items":34,"nodes":3500,"ls":39,"iv":3,"prog":189}
+againquest 62s 19 {"MB":70.4,"buf":278.8,"els":4500,"jsl":133,"geo":550,"tex":377,"bodies":152,"joints":0,"items":34,"nodes":3500,"ls":39,"iv":3,"prog":189}
+againquest 64s 20 {"MB":70.4,"buf":278.9,"els":4500,"jsl":136,"geo":550,"tex":377,"bodies":152,"joints":0,"items":36,"nodes":3505,"ls":39,"iv":3,"prog":189}
+againquest 64s again: heap 62.8 > 70.4 MB, buffers 285.5 > 278.9, geo 550 > 550, tex 360 > 377, bodies 130 > 152, listeners 136 > 136, elements 4471 > 4500, over 19
+againquest 64s scene: Group 168>174, Sprite (hid) 64>75, loose-batch 4>5, Mesh (hid) 57>60, Sprite 6>5, Group (hid) 52>59, extra Jimmy's controller 0>1, extra Lisa's scanner 0>1, extra wrapping paper 0>1, Mop (hid) 0>1, Bucket of suds (hid) 0>1, shiny floor (hid) 0>1, Charli's suitcase 0>1, extra Phone 0>1, scooter 0>2, scooter (hid) 0>3
+againquest 64s PROBLEMS 1 bodies grow
