@@ -1,0 +1,10 @@
+rfd2 7s SAYS sharper: strips could not be checked
+rfd2 64s in, s 62 on mighty, warmed going, tier undefined
+rfd2 119s lawn: 173 pictures, 24 ways round (head really at 0 45 -45), at 2.0 -10.4: food 48, left out 38; kinds drawn 6.0 of 23.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfd2 119s kitchen: 161 pictures, 24 ways round (head really at 0 45 -45), at 2.0 -1.1: food 48, left out 37; kinds drawn 8.5 of 23.3 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfd2 119s CHECK OF THE CHECK (sorted as if he faced the other way): it noticed 364 wrong (must not be 0)
+rfd2 119s biggest left out 0.14 m round; wrong ones: none; sorting the food took 0.10 ms, most 0.30
+rfd2 119s phone in hand: every true, 14 pictures, left out 0
+rfd2 119s put away: every false
+rfd2 119s all said, s 119
+rfd2 119s PROBLEMS 1 warning sharper: strips could not be checked
