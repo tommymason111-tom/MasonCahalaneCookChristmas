@@ -1,1 +1,18 @@
 bingoph 11s SAYS sharper: strips could not be checked
+bingoph 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":9988}
+bingoph 56s 
+word null
+tap true word null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 18 calls 60 s; a line at 7 dabs 6 paints 27
+78 Heaven's gate / 27 Gateway to heaven / 47 Four and seven / 64 Red raw / 38 Christmas cake / 12 One dozen / 15 Young and keen / 90 Top of the shop / 75 Strive and strive / 68 Saving grace / 4 Knock at the door / 16 Sweet sixteen
+again play 0
+a thousand games: won 619 calls each 21.5 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingoph 56s errors 0
+bingoph 56s PROBLEMS 1 warning sharper: strips could not be checked
