@@ -1,0 +1,13 @@
+f1quest 23s full 72
+f1quest 23s {"most":"11 samplers "}
+f1quest 23s in
+f1quest 29s street 6209 draws 144 triangles 240761
+f1quest 30s streetw 1223 draws 141 triangles 225993
+f1quest 36s front 5755 draws 351 triangles 972262
+f1quest 37s fronte 1346 draws 356 triangles 985146
+f1quest 39s spruce 1331 draws 274 triangles 612078
+f1quest 40s kerb 1338 draws 231 triangles 692940
+f1quest 41s kerbl 1315 draws 169 triangles 319907
+f1quest 43s bed 1449 draws 134 triangles 232482
+f1quest 44s road 1215 draws 132 triangles 216407
+f1quest 44s PROBLEMS 1 warning sharper: strips could not be checked
