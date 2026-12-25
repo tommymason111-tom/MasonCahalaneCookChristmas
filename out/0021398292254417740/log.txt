@@ -1,0 +1,12 @@
+foA2 28s in {"ok":true,"ms":1134,"bad":[],"hero":true,"verts":960,"prog":2}
+foA2 36s line {"calls":1,"tris":480,"slots":"40+0","left":3}
+foA2 39s walk {"calls":1,"tris":180,"slots":"15+0","left":1}
+foA2 42s swing {"calls":1,"tris":360,"slots":"30+0","left":2}
+foA2 44s burn {"alive":true,"has":{"head":true,"armL":true,"armR":true,"legL":true,"legR":true},"calls":1,"tris":180,"slots":"15+0","left":1}
+foA2 48s arm {"c":true,"has":{"head":true,"armL":false,"armR":true,"legL":true,"legR":true},"calls":2,"tris":192,"slots":"14+2","left":1}
+foA2 51s half {"c":true,"calls":2,"tris":192,"slots":"14+2","left":0}
+foA2 54s down {"at":["0.06,0.17,0.6 still","0.83,0.16,0.83 still"],"calls":2,"tris":192,"slots":"14+2","left":0}
+foA2 57s middle {"c":true,"calls":2,"tris":216,"slots":"12+6","left":0}
+foA2 59s five {"calls":1,"tris":840,"slots":"70+0","left":5}
+foA2 59s errors [0,154]
+foA2 59s no errors
