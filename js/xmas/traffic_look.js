@@ -54,9 +54,10 @@ function softs() {
       else { vec2 lo = - box.zw, hi = box.zw, D = vec2( 0.0 ); if ( at.w < 1.5 ) { D = vec2( sun.x * box.y - sun.y * box.x, sun.x * box.x + sun.y * box.y ); lo += min( D, vec2( 0.0 ) ) - 0.4; hi += max( D, vec2( 0.0 ) ) + 0.4; } else { lo = vec2( - box.z, 0.0 ); hi = vec2( box.z, box.w ); }
         vP = mix( lo, hi, q ); vB = at.w < 1.5 ? vec4( box.zw, D ) : vec4( box.zw, - 1.0, - 99.0 ); p = viewMatrix * vec4( at.x + vP.x * box.y + vP.y * box.x, at.y, at.z - vP.x * box.x + vP.y * box.y, 1.0 ); }
       gl_Position = projectionMatrix * p; }`,
-    fragmentShader: `varying vec2 vP; varying vec4 vT; varying vec4 vB; float sh( float k ) { return 1.0 - linearToOutputTexel( vec4( vec3( k ), 1.0 ) ).r; }
-      void main() { if ( vB.x == 0.0 ) { float d = dot( vP, vP ); if ( d > 1.0 ) discard; float k = pow( 1.0 - d, 3.0 ), h = smoothstep( 0.16, 0.02, d ); vec3 c = vT.rgb * ( k * 0.42 + h * 1.25 ); gl_FragColor = vec4( linearToOutputTexel( vec4( c, 1.0 ) ).rgb, 0.0 ); return; }
-        if ( vB.w < - 90.0 ) { float v = vP.y / vB.y, w = 0.55 + vP.y * 0.17, a = vP.x + 0.5, b = vP.x - 0.5; float k = ( exp( - a * a / ( w * w ) * 1.6 ) + exp( - b * b / ( w * w ) * 1.6 ) ) * smoothstep( 0.0, 0.10, v ) * pow( 1.0 - v, 1.6 ); gl_FragColor = vec4( linearToOutputTexel( vec4( vT.rgb * k, 1.0 ) ).rgb, 0.0 ); return; }
+    fragmentShader: `varying vec2 vP; varying vec4 vT; varying vec4 vB; vec4 lit( vec3 c ) { return vec4( linearToOutputTexel( vec4( c + 0.05, 1.0 ) ).rgb - linearToOutputTexel( vec4( vec3( 0.05 ), 1.0 ) ).rgb, 0.0 ); }      // (light on top of a darkish road: the same to look at whether it's added up as light, or, straight to the headset, as finished colours)
+      float sh( float k ) { return 1.0 - linearToOutputTexel( vec4( vec3( k ), 1.0 ) ).r; }
+      void main() { if ( vB.x == 0.0 ) { float d = dot( vP, vP ); if ( d > 1.0 ) discard; float k = pow( 1.0 - d, 3.0 ), h = smoothstep( 0.16, 0.02, d ); vec3 c = vT.rgb * ( k * 0.42 + h * 1.25 ); gl_FragColor = lit( c ); return; }
+        if ( vB.w < - 90.0 ) { float v = vP.y / vB.y, w = 0.55 + vP.y * 0.17, a = vP.x + 0.5, b = vP.x - 0.5; float k = ( exp( - a * a / ( w * w ) * 1.6 ) + exp( - b * b / ( w * w ) * 1.6 ) ) * smoothstep( 0.0, 0.10, v ) * pow( 1.0 - v, 1.6 ); gl_FragColor = lit( vT.rgb * k ); return; }
         vec2 r = vB.xy - vec2( 0.1 ), D = vB.zw; vec2 q = abs( vP ) - r + 0.28; float under = 1.0 - smoothstep( - 0.42, 0.34, length( max( q, 0.0 ) ) + min( max( q.x, q.y ), 0.0 ) - 0.28 );
         vec2 e = r - 0.08, i = 1.0 / ( D + vec2( 1e-4 ) ), a = ( vP - e ) * i, b = ( vP + e ) * i, lo = min( a, b ), hi = max( a, b ); float t0 = max( max( lo.x, lo.y ), 0.0 ), t1 = min( min( hi.x, hi.y ), 1.0 ), thrown = smoothstep( 0.0, 0.34, ( t1 - t0 ) * length( D ) );
         float k = ( 1.0 - vT.x * under ) * ( 1.0 - vT.y * thrown ); gl_FragColor = vec4( 0.0, 0.0, 0.0, sh( k ) ); }` });
@@ -107,9 +108,9 @@ export class Look {
   soft(c, d, n, day) {
     const s = Math.sin(c.ry), k = Math.cos(c.ry), C = c.C, y = c.y; if (d < 80) n = this.one(n, c.x, y + 0.03, c.z, 1, s, k, C.W / 2, C.L / 2, c.apart ? 0 : 0.72, 0.62 * day.sun, 0);      // (one that's been knocked has the family cars' own shadow under it)
     const [P, Q] = C.lamps, e = this.o.camera ? _p : null, fwd = (e.x - c.x) * s + (e.z - c.z) * k, nt = day.night, on = c.on; if (d > 120 || !on) return n;
-    if (nt > 0.15) n = this.one(n, c.x + s * (C.L / 2 - 0.1), y + 0.035, c.z + k * (C.L / 2 - 0.1), 2, s, k, 3.2, 13, 0.62 * nt, 0.55 * nt, 0.42 * nt);
+    if (nt > 0.15) n = this.one(n, c.x + s * (C.L / 2 - 0.1), y + 0.035, c.z + k * (C.L / 2 - 0.1), 2, s, k, 3.2, 13, 0.17 * nt, 0.15 * nt, 0.115 * nt);
     const blink = c.ind && (c.t % 0.72) < 0.4 ? 1 : 0; for (const g of SIDES) {
-      if (fwd > -0.5) { const v = this.spot(c, g * P[0], P[2], P[1]), b = 0.16 + 1.24 * nt, z = 0.12 + 0.23 * nt; if (d < 90) n = this.one(n, v.x, v.y, v.z, 0, z, 0, 0, 0, b, b * 0.93, b * 0.78); if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * (P[0] + 0.10), P[2] - 0.08, P[1] - 0.03); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } }
+      if (fwd > -0.5) { const v = this.spot(c, g * P[0], P[2], P[1]), b = 0.16 + 0.95 * nt, z = 0.12 + 0.12 * nt; if (d < 90) n = this.one(n, v.x, v.y, v.z, 0, z, 0, 0, 0, b, b * 0.93, b * 0.78); if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * (P[0] + 0.10), P[2] - 0.08, P[1] - 0.03); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } }
       if (fwd < 0.5) { const b = Math.max(c.brake, 0.45 * nt); if (b > 0.05) { const v = this.spot(c, g * Q[0], Q[2], Q[1]); n = this.one(n, v.x, v.y, v.z, 0, 0.12 + 0.08 * c.brake + 0.06 * nt, 0, 0, 0, 1.35 * b, 0.05 * b, 0.03 * b); } if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * Q[0], Q[2] - 0.01, Q[1] - 0.1); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } } }
     if (c.rev && fwd < 0.5) { const v = this.spot(c, 0.45, Q[2] - 0.02, Q[1] - 0.12); n = this.one(n, v.x, v.y, v.z, 0, 0.11, 0, 0, 0, 0.8, 0.8, 0.78); } return n; }
 
