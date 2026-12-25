@@ -1,0 +1,8 @@
+td_new 32s here {"secs":0,"pic":[4096,false],"points":31041,"tris":4999,"at":{"x":0.14999999999999858,"z":2.5500000000000007,"y":0.65}}
+td_new 53s SAYS gave up on hungsb_c.webp?v=5abdbb364f
+td_new 54s SAYS gave up on hungsb_n.webp?v=42db83072c
+td_new 58s held [true,[-0.12,1.56,3.35],[[-0.1,1.8,3.36],[0.3,1.83,3.34]]]
+td_new 62s lisa [true,[0.11,1.46,2.6]]
+td_new 66s after {"moved":5.99,"mode":"follow","y":0.66,"badShaders":0,"lost":[],"people":[]}
+td_new 66s PROBLEMS 2 warning gave up on hungsb_c.webp?v=5abdbb364f
+   warning gave up on hungsb_n.webp?v=42db83072c
