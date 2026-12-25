@@ -23,3 +23,12 @@ over_sandybay_pc 47s table [["stood 0.46",0,true],["stood 0.76",0,true],["stood 
 over_sandybay_pc 47s lounger [["slid off",7,null],["slid off",7,null],["slid off",8,null],["slid off",7,null],["slid off",7,null],["slid off",7,null],["slid off",8,null],["slid off",7,null]]
 over_sandybay_pc 47s cafe table [["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",6,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",6,null],["slid off",8,null]]
 over_sandybay_pc 47s on top worst {"side":0.058,"up":0.087,"at":["-254.0","58.1","0.00","0.00","-0.087"],"sat":["-254.53","58.56","0.32","0.00","wall 9"]}
+over_sandybay_pc 60s tall things 280 run and jumped at 1832 times {"club":133,"home":18,"garden":7,"house":122}
+over_sandybay_pc 60s jolt tall [0.34,-232.1,102.11,-231.76,102.08,"jump 0.57","floor 0.00","at a club 2.32","","",[["club","",2.2,0.22],["club","",1.6,0.34],["club","",1.6,0.34],["club","",2.32,0.22]]]
+over_sandybay_pc 60s tall worst {"side":0.338,"up":0.108,"at":["-5.0","3.1","0.00","0.00","-0.108"],"sat":["-231.76","102.08","0.57","0.00","at a club 2.32"]}
+over_sandybay_pc 61s indoors: jumps 80 highest 0.74 pictures 2786 with your eyes through a ceiling or a lintel 6
+over_sandybay_pc 61s roof worst {"side":0.05,"up":0.096,"at":["-8.6","2.5","0.00","0.65","-0.096"],"sat":["-1.21","-1.47","0.00","0.65","indoors"]}
+over_sandybay_pc 69s random walks 252 jumps 969 stuck 0 ended up stood on a table 1
+over_sandybay_pc 69s random worst {"side":0.11,"up":0.13,"at":["102.0","59.4","0.00","-1.58","-0.130"],"sat":["-175.02","121.46","0.64","0.00","random 99"]}
+over_sandybay_pc 69s finished over,on,tall,roof,random,tallwalk,dbg,spot
+over_sandybay_pc 69s no errors
