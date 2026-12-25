@@ -1,9 +1,0 @@
-ny_b2 31s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":158}
-ny_b2 49s h tw_step draws 214 triangles 583493 mid 214,583501 {"walls":534,"near":48,"from":81,"asked":111,"hid":15,"ready":true}
-ny_b2 49s v tw_step draws 113 triangles 206490 
-ny_b2 72s h tw_across draws 595 triangles 2051937 mid 583,2079699 {"walls":534,"near":45,"from":81,"asked":347,"hid":69,"ready":true}
-ny_b2 72s v tw_across draws 343 triangles 821452 
-ny_b2 85s h tw_back draws 285 triangles 1020023 mid 289,1039227 {"walls":534,"near":48,"from":81,"asked":166,"hid":39,"ready":true}
-ny_b2 85s v tw_back draws 177 triangles 393828 
-ny_b2 85s memory {"geometries":515,"textures":378}
-ny_b2 85s PROBLEMS 1 warning sharper: strips could not be checked
