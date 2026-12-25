@@ -1,0 +1,7 @@
+aap3 14s SAYS sharper: strips could not be checked
+aap3 15s SAYS sharper: strips could not be checked
+aap3 42s ready on mighty powers true broke false xr false 430x739
+aap3 45s truck grab GRAB showed at 5.1 s, pressed 0.7 s later: top GRAB; held true; buttons RIP/THROW; truck stop at 3.6 m up 2.3 put 14.493508898021492 state held in list true spent false face 0.79
+aap3 46s truck throw THROW top THROW: 0.6 s, truck stop DONE doomed fuse at 14.2 m up 4.3, crew out 2
+aap3 46s lost none
+aap3 46s PROBLEMS 2 warning sharper: strips could not be checked
