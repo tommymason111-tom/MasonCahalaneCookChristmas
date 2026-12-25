@@ -1,1 +1,13 @@
 B_cp 17s SAYS sharper: strips could not be checked
+B_cp 46s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+B_cp 64s club {"on":["olive idle 1.0 1.9m","marge idle 1.0 3.1m","clive walk 1.0 7.8m","cyril idle 1.0 8.3m","queenie idle 1.0 9.4m","norman idle 1.0 10.9m"],"club":"here"}
+B_cp 72s club BEFORE: nothing going on pictures handed over: 1024x128 2048k x4
+B_cp 72s club BEFORE: nothing going on (161 pictures, processor slowed 1x)
+   picture: middle 16.1 95th 27.8 99th 34.6 most 34.9 | over 8 161 over 11 151 over 16 81 over 33 3 | 8 more than usual 15
+   draws 275 most 275, triangles 1378k most 1378k, shapes 662>662, pictures 420>420, programs 208>208, bits of food 44>44 (most 44, moving at once 0), bodies 251>251 contacts most 0, to the chip: pictures 12.8 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+B_cp 72s club BEFORE: nothing going on PROCESSOR TIME (158 pictures; thread clock true)
+   picture: middle 14.7 95th 19.2 99th 21 most 21.4 | over 8 158 over 11 152 over 16 52 over 33 0 | 8 more than usual 0
+   and side work: middle 14.8 95th 19.3 99th 21.4 most 21.6 | over 8 158 over 11 153 over 16 54 over 33 0 | 8 more than usual 0
+   every piece of work: middle 12.2 95th 18.3 99th 20.4 most 21.4 | over 8 159 over 11 153 over 16 52 over 33 0 | 8 more than usual 0
+   garbage: 2 stops over 1 ms, most 2.7, 0 a picture
+   longest: 21.4  | 21  | 20.4  | 19.8  | 19.5  | 19.5  | 19.2  | 19.2  | 18.9  | 18.6 
