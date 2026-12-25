@@ -1,0 +1,16 @@
+hrlastq 30s in [true,true,"[\"left:MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+MeshBasicMaterial\",\"right:MeshStandardMaterial+MeshStandardMaterial\"]"]
+hrlastq 33s menu {"open":true,"now":"hero"}
+hrlastq 49s mighty ["mighty",5205,"effects 72, moves 395, suit 1749, pictures 4499, solid 5169",["left:suit: his own hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: his own hand+suit: arm"]]
+hrlastq 50s mighty move ["mighty walk 3.3,0,-12.1 0","mighty fly 3.3,3,-15.6 4.4"]
+hrlastq 58s mighty down mighty walk 3.3,0.5,-16.3 0
+hrlastq 60s tinsel ["tinsel",1477,"effects 0, solid 7, suit 908, pictures 1374, moves 1438",["left:suit: hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: hand+suit: arm"]]
+hrlastq 61s tinsel move ["tinsel walk 3.3,0,-12.1 0","tinsel swing 2.6,3.8,-9.4 10.7"]
+hrlastq 69s tinsel down tinsel walk 0.8,4.1,-2.2 0
+hrlastq 70s snow ["snow",1325,"effects 0, solid 88, suit 819, pictures 889, moves 1286",["left:suit: his own hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: his own hand+suit: arm"]]
+hrlastq 72s snow move ["snow walk 3.3,0,-12.1 0","snow walk 3.3,0,-13.6 0"]
+hrlastq 72s snow down snow walk 3.3,0,-13.6 0
+hrlastq 73s sunny ["sunny",915,"effects 22, solid 22, moves 210, suit 481, pictures 878",["left:suit: hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: hand+suit: arm"]]
+hrlastq 75s sunny move ["sunny walk 3.3,0,-12.1 0","sunny fly 3.3,3,-15.6 4.4"]
+hrlastq 83s sunny down sunny walk 3.3,0.5,-16.3 0
+hrlastq 83s off [null,false,["left:MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial","right:MeshStandardMaterial+MeshStandardMaterial"]]
+hrlastq 83s no errors
