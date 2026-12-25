@@ -482,6 +482,9 @@ function wakeNpc() { if (room.indoors && room.indoors(player.head.x, player.head
 // A PROPER GAME OF POOL (poolgame.js): fetched once you're by the clubhouse's table
 let pool = null, poolAsked = false;
 function wakePool() { poolAsked = true; import('./poolgame.js').then(m => { if (!W.dead) pool = game.pool = XM.pool = new m.PoolMatch(game); }).catch(e => console.warn('the pool game', e)); }
+// TALK TO NAN, out loud (nantalk.js): fetched the first time you're near her in Free Roam, once you've been in a few seconds (arriving has enough to do). Whatever stops the game (paused, the headset off, the menu, Next Player, starting again) shuts the line and the microphone there and then
+let talk = null, talkAsked = false, talkT = 0; const quiet = (why) => { if (talk) talk.end(why); };
+function wakeTalk() { const n = who('joan'); if (!n || Math.hypot(n.rag.root.x - player.head.x, n.rag.root.z - player.head.z) > 7) return; talkAsked = true; import('./nantalk.js').then(m => { if (!W.dead) talk = XM.talk = new m.NanTalk(game); }).catch(e => console.warn('nan talk', e)); }
 // thrown things hit people (light ones shove, hard ones knock them flat); sweets thrown to Nan are caught and eaten
 function hits() {
   for (let i = items.items.length - 1; i >= 0; i--) {
@@ -752,8 +755,8 @@ const plays = (p) => p.me === ME && p.place === SEL.place && (p.mode === SEL.mod
 function playHere(m) { SEL.test = false; SEL.mode = game.modeId = m; replay(); if (player.flatMode) touch.show(true); else startFlat(); }
 // (developer mode on a phone or computer: the test room's Nan's Hangry, begun where you're stood. Already in Nan's Hangry: that one does)
 function testHere() { if (SEL.mode === 'hangry') return true; if (SEL.mode === 'fling' || ME === 'joan') return false; if (mode && mode.dispose) mode.dispose(); SEL.test = true; SEL.mode = game.modeId = 'hangry'; mode = window.XM.mode = new Hangry(game); hud.setMode('hangry'); wantStart = false; startMode(); return true; }
-function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); if (on && dream) dream.hush(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
-function restartInPlace() { if (fight) fight.stop(true); if (pool) pool.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
+function setPaused(on) { paused = on; if (on) quiet('paused'); if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); if (on && dream) dream.hush(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function restartInPlace() { quiet('again'); if (fight) fight.stop(true); if (pool) pool.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
@@ -948,6 +951,7 @@ function windTick(dt) {
   _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
 }
 function frame(simDt) {
+  if (extras && extras.inside) return extras.inside.frame(simDt, paused || held);      // (Tommy's headset: the house is asleep while it's on you. extras/headset.js)
   const dt0 = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1), pace = extras ? extras.pace : 1, dt = pace === 1 ? dt0 : Math.min(0.06, dt0 * pace);      // (developer mode's slow motion; the dream's. pace: a sugar rush, everything going faster but the clock on it, and you in a headset: extras/sugar.js)
   if (!(paused || held) || simDt != null) band.update(dt0); carols.update();
   const xr = renderer.xr.isPresenting;
@@ -1000,6 +1004,7 @@ function frame(simDt) {
       if (d < 0.8 && !(dz && (dz.busy(cast[i]) || dz.busy(cast[j])))) { const w = cast[i].squeezing() ? cast[i] : cast[j].squeezing() ? cast[j] : null; if (w) { w.squeeze(w === cast[i] ? cast[j] : cast[i], dt); continue; } }      // (held up where there's only room for one: shoulder to shoulder, and past)
       if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / d, k = dz && dz.busy(cast[i]) ? 0 : dz && dz.busy(cast[j]) ? p : p / 2; a.root.x -= dx * k; a.root.z -= dy * k; b.root.x += dx * (p - k); b.root.z += dy * (p - k); } }
   }
+  if (talk) talk.update(dt0); else if (!talkAsked && XM.allIn && SEL.mode === 'roam' && (talkT += dt0) > 3) wakeTalk();
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
   // (the little details you can press with a hand right at them. The doors are reach.js's: a handle that's lit up)
   if (xr && room.doorHands) { tapHands.length = 0; for (const h of player.hands) { h._doorWas = true; if (h.door || h.extra || h.heldPart) h._detWas = true; else tapHands.push(h); } pressHigh(player, details, tapHands); room.doorHands(tapHands); }
@@ -1200,10 +1205,10 @@ function recentred() { if (driving && driving.driving) { driving.place(true, tru
 // (sat or stood, changed in the menu, or someone else has the headset on: measured again)
 function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += (APP.comfort.measure(renderer.xr.getCamera().position.y) - was) * player.scale; player.resetHandHistory(); }); }
 function comfortTick(dt) { const C = APP.comfort; C.update(dt); if (!paused && !held && !W.place && C.stood(renderer.xr.getCamera().position.y, dt)) heightAgain(); }
-function outOfVR() { if (extras) extras.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
+function outOfVR() { quiet('out of vr'); if (extras) extras.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
 // the headset's come off for a moment (or its own menu's up): everything stops just as it is, and carries on when it's back
 let held = false;
-function hold(on) { if (held === on) return; held = on; if (on && driving) driving.wheel.letGo(true); if (!on) { clock.getDelta(); player.syncHands(); } }
+function hold(on) { if (held === on) return; held = on; if (on) quiet('held'); if (on && driving) driving.wheel.letGo(true); if (!on) { clock.getDelta(); player.syncHands(); } }
 
 // ---------------- leaving: everything in this house put away ----------------
 // (the people, the physics, the game, the sounds, the timers and the screen's bits of it; what's on the graphics chip goes next, in switchTo)
@@ -1217,6 +1222,7 @@ async function dispose() {
   tidy('fight', () => { if (fight) fight.dispose(); fight = game.fight = null; }); tidy('game', () => mode && mode.dispose && mode.dispose());
   tidy('pool', () => { if (pool) pool.dispose(); pool = game.pool = null; });
   tidy('neighbours', () => { if (npc) npc.dispose(); npc = game.npc = null; });
+  tidy('talk', () => { if (talk) talk.dispose(); talk = game.talk = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
   tidy('hung', () => { if (hung) hung.dispose(); hung = null; });
   tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('notes', () => { if (notes) notes.dispose(); notes = game.notes = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort && APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
