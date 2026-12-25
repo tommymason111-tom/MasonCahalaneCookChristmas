@@ -4,3 +4,11 @@ q1_glow 12s
 [notice] To update, run: /tmp/pyfar/bin/python3 -m pip install --upgrade pip
 
 q1_glow 12s python there after 12 s, cores 4
+q1_glow 255s [   0.6] house 314009
+[   0.6] lit by ['glow'] 454
+[ 107.1] flat things lit (1080, 2048, 3)
+[ 241.2] air lit 207566
+q1_glow 255s back glow_1_air.npy 7472504
+q1_glow 255s back glow_1_flat.npy 13271168
+q1_glow 255s done in 255 s
+q1_glow 255s no errors
