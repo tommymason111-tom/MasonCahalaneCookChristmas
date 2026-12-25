@@ -1,0 +1,12 @@
+fB6 35s {"q":"medium","build":"medium","doors":["shed 1","shed 2","drinks fridge","the sideboard","a kitchen cupboard","a drawer","a wall cupboard","the dishwasher","the oven","the freezer's door","the fridge's door","the living room door","the airing cupboard","the back door","the front door","the vanity cupboard","the wardrobe","a bedside drawer","the red bedroom door","the yellow bedroom door","the en-suite door","the bathroom door","the French doors"]}
+fB6 53s k_wide draws 255 triangles 695926 
+fB6 56s k_fridge draws 232 triangles 650855 
+fB6 59s k_fridge40 draws 252 triangles 682289 
+fB6 62s x_fridgeside draws 236 triangles 747215 
+fB6 64s f_carpet draws 137 triangles 399475 
+fB6 65s f_wood draws 155 triangles 774272 
+fB6 65s f_herr draws 169 triangles 590714 
+fB6 66s f_wall draws 158 triangles 413234 
+fB6 68s f_bath draws 160 triangles 635217 
+fB6 68s memory {"geometries":476,"textures":347}
+fB6 68s PROBLEMS 1 warning sharper: strips could not be checked
