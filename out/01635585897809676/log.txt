@@ -11,3 +11,16 @@ B_cp 72s club BEFORE: nothing going on PROCESSOR TIME (158 pictures; thread cloc
    every piece of work: middle 12.2 95th 18.3 99th 20.4 most 21.4 | over 8 159 over 11 153 over 16 52 over 33 0 | 8 more than usual 0
    garbage: 2 stops over 1 ms, most 2.7, 0 a picture
    longest: 21.4  | 21  | 20.4  | 19.8  | 19.5  | 19.5  | 19.2  | 19.2  | 18.9  | 18.6 
+B_cp 86s club first go ["pistol: down at once 0","shotgun: down at once 0","ak: down at once 0"]
+B_cp 86s CLUB FIRST GO pictures handed over: 1024x128 2048k x20
+B_cp 86s CLUB FIRST GO (292 pictures, processor slowed 1x)
+   picture: middle 18.1 95th 29.6 99th 39.7 most 57.6 | over 8 292 over 11 290 over 16 201 over 33 8 | 8 more than usual 33
+   draws 283 most 285, triangles 1386k most 1389k, shapes 662>672, pictures 420>420, programs 208>208, bits of food 44>44 (most 44, moving at once 0), bodies 251>251 contacts most 0, to the chip: pictures 41.6 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 2.5 ms
+B_cp 86s CLUB FIRST GO PROCESSOR TIME (291 pictures; thread clock true)
+   picture: middle 16.7 95th 21.1 99th 23.5 most 30.2 | over 8 291 over 11 290 over 16 176 over 33 0 | 8 more than usual 1
+   and side work: middle 16.9 95th 21.3 99th 23.8 most 30.3 | over 8 291 over 11 291 over 16 186 over 33 0 | 8 more than usual 1
+   every piece of work: middle 0.4 95th 20.4 99th 22.3 most 30.2 | over 8 292 over 11 291 over 16 176 over 33 0 | 8 more than usual 1
+   garbage: 4 stops over 1 ms, most 2.8, 0 a picture
+   longest: 30.2 pistol shot 1 at olive 2.2m +1 | 25.1 shotgun shot 2 at olive 2.1m +696 | 23.5 ak shot 1 at olive 2.1m +0 | 22.6 take out shotgun +570 | 22.5 shotgun shot 1 at olive 2.1m +0 | 22.4 pistol shot 2 at olive 2.2m +1309 | 22.3 take out pistol +391 | 22 shotgun shot 2 at olive 2.1m +294 | 21.9 pistol shot 2 at olive 2.2m +750 | 21.8 take out ak +625
+B_cp 86s club first go by shot: take out pistol: mid 16.9 most 29.6 | pistol shot 1: mid 27 most 36 | pistol shot 2: mid 18.6 most 36.6 | take out shotgun: mid 15.9 most 30.6 | shotgun shot 1: mid 18 most 31.2 | shotgun shot 2: mid 18.6 most 34.7 | take out ak: mid 18.5 most 40 | ak shot 1: mid 18.3 most 57.6
+B_cp 86s PROBLEMS 1 warning sharper: strips could not be checked
