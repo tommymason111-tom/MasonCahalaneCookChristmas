@@ -1,0 +1,20 @@
+FXTAP 15s in {"at":[1.47,0.64,-2.82],"phone":[-3.13,0.5275,-3.38]}
+FXTAP 15s case tapped {"x":215,"y":361,"over":"CANVAS"}
+FXTAP 15s went [true,"there",32]
+FXTAP 15s walk 2.78
+FXTAP 15s home tapped {"x":215,"y":363,"over":"CANVAS"}
+FXTAP 15s back [false,"shut","0.00",true]
+FXTAP 16s to phone ["0.52",null]
+FXTAP 16s phone tapped {"x":215,"y":373,"over":"CANVAS"}
+FXTAP 16s got ["Phone","SELFIE",339,632,38,"flex"]
+FXTAP 16s SELFIE tapped {"x":358,"y":651}
+FXTAP 16s come ["come","count",135,true]
+FXTAP 16s snap ["done",56,true]
+FXTAP 17s selfie again [true,"come"]
+FXTAP 18s restart in selfie {"before":{"away":false,"selfie":"come","case":"shut"},"ms":9,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+FXTAP 18s beach again true
+FXTAP 19s restart at beach {"before":{"away":true,"selfie":"off","case":"there"},"ms":3,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+FXTAP 19s mid fade [false,true,"going"]
+FXTAP 21s restart mid fade {"before":{"away":false,"selfie":"off","case":"going"},"ms":1,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+FXTAP 21s closing {"on":true,"after":false,"dark":null,"mine":null,"loose":false,"tap":"(ray, reach = 3) => { if (this.can() && "}
+FXTAP 21s PROBLEMS 1 warning sharper: strips could not be checked
