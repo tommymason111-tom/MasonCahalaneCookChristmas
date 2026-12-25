@@ -36,7 +36,7 @@ export class Foes {
   // the first solid thing that way, or null
   ahead(from, dir, far) { const B = this.H.body; this.hitO = this.hitO || {}; try { return B && B.ray ? B.ray(from, dir, far, this.hitO) : null; } catch (e) { return null; } }
   async load() {
-    const s = await this.set.shape(); if (this.dead) { s.dispose(); return; } const B = this.B = new Batch(s, this.set.most, this.set), G = new THREE.Group(); G.add(B.whole, B.cut); this.strokes = Array.from({ length: B.most }, () => null); this.loose = new Loose(this); if (this.H.ready) await this.H.ready(G); if (this.dead) { this.drop(); return; } B.whole.visible = B.cut.visible = false; this.H.g.scene.add(B.whole, B.cut); this.loaded = true; }
+    const s = await this.set.shape(this.H); if (this.dead) { s.dispose(); return; } const B = this.B = new Batch(s, this.set.most, this.set), G = new THREE.Group(); G.add(B.whole, B.cut); this.strokes = Array.from({ length: B.most }, () => null); this.loose = new Loose(this); if (this.H.ready) await this.H.ready(G); if (this.dead) { this.drop(); return; } B.whole.visible = B.cut.visible = false; this.H.g.scene.add(B.whole, B.cut); this.loaded = true; }
   drop() { if (this.B) { this.B.dispose(); this.B = null; } }
 
   // ---------------------------------------------------------------- one more of them

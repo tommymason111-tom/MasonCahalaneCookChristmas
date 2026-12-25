@@ -32,7 +32,7 @@ export class Loose {
     for (const e of src) {
       if (!e || !e.mesh || e.kind === 'food' || this.list.includes(e)) continue;
       e.mesh.updateMatrixWorld(true); solidBox(e.mesh, _b); if (_b.isEmpty()) continue;      // (its solid part: not a candle's glow)
-      const size = _b.getSize(new THREE.Vector3()); e.size = Math.max(size.x, size.y, size.z); e.halfY = size.y / 2;
+      const size = _b.getSize(new THREE.Vector3()); e.size = Math.max(size.x, size.y, size.z); e._k = null; e.halfY = size.y / 2;
       e.centre = _b.getCenter(new THREE.Vector3()); e.cLocal = e.mesh.worldToLocal(e.centre.clone()); e.mass = e.mass || 0.3; e.vel = null; e.spin = null; e.restQ = null;
       e.mesh.traverse(o => { o.userData.live = true; });
       if (e.keepsake && !e.homePose) e.homePose = { pos: e.mesh.position.clone(), quat: e.mesh.quaternion.clone(), parent: e.mesh.parent };      // (a KEEPSAKE (the memorial photos): looked at, never thrown; let go, it goes back here)

@@ -20,6 +20,7 @@ import { steamer } from './details_fx.js';
 import { looseBy, worldPos, coffeeTable, sinkTap, windowPanes, inZone, wallsAround, tableTop } from './details_find.js';
 import { HABITS } from './habits.js';
 
+const _feet = [];
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _c = new THREE.Color(), _s = new THREE.Vector3(1, 1, 1);
 export const pick = (a, r = Math.random) => a[Math.floor(r() * a.length)];
 
@@ -144,10 +145,10 @@ function treeLights(D) {
   const apply = (t) => {
     const still = MODES[mode] === 'STEADY' || MODES[mode] === 'OFF'; if (still && !dirty) return; if (!still && (skip++ % 2)) return; dirty = false;      // (a steady pattern's written once; a moving one 30 times a second)
     let sum = 0;
-    for (const b of bulbs) { const k = bright(b, t); sum += k; _c.copy(b.c).multiplyScalar(k); b.m.setColorAt(b.i, _c); }
-    for (const m of meshes) m.instanceColor.needsUpdate = true;
+    for (let i = 0; i < bulbs.length; i++) { const b = bulbs[i], k = bright(b, t), a = b.m.instanceColor.array, o = b.i * 3; sum += k; a[o] = b.c.r * k; a[o + 1] = b.c.g * k; a[o + 2] = b.c.b * k; }      // (straight into the list: what setColorAt does)
+    for (let i = 0; i < meshes.length; i++) meshes[i].instanceColor.needsUpdate = true;
     const avg = sum / bulbs.length;
-    for (const h of halos) h.g.attributes.iColor.setXYZ(h.i, h.c[0] * avg, h.c[1] * avg, h.c[2] * avg);
+    for (let i = 0; i < halos.length; i++) { const h = halos[i], a = h.g.attributes.iColor.array, o = h.i * 3; a[o] = h.c[0] * avg; a[o + 1] = h.c[1] * avg; a[o + 2] = h.c[2] * avg; }
     for (const q of spans) { q.r.start = q.s; q.r.count = q.n; if (!q.a.updateRanges.includes(q.r)) q.a.updateRanges.push(q.r); q.a.needsUpdate = true; }
     D.treeGlow = avg;
   };
@@ -492,8 +493,8 @@ function wrapping(D) {
   let bim = null; if (balls.length) { bim = new THREE.InstancedMesh(ballGeo, real ? real[0][1] : new THREE.MeshLambertMaterial({ flatShading: true }), balls.length); bim.userData.details = true; bim.frustumCulled = false; bim.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(bim);      // (all of them in one draw)
     balls.forEach((b, i) => { b.m.updateMatrix(); bim.setMatrixAt(i, b.m.matrix); bim.setColorAt(i, b.col); }); bim.computeBoundingSphere(); }
   if (balls.length) D.tick((dt) => {
-    const feet = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)]; const td = D.game.teddy; if (td) feet.push({ x: td.x, z: td.z });
-    for (const b of balls) { for (const f of feet) { const dx = b.m.position.x - f.x, dz = b.m.position.z - f.z, d = Math.hypot(dx, dz); if (d < 0.22 && d > 1e-3) { const k = (0.22 - d) * 9; if (Math.hypot(b.vx, b.vz) < 0.3) D.snd('rustle', b.m.position, 0.35); b.vx += dx / d * k; b.vz += dz / d * k; } }
+    const feet = _feet, cast = D.game.cast, td = D.game.teddy; let nf = 0; feet[nf++] = D.player.head; if (cast) for (let i = 0; i < cast.length; i++) feet[nf++] = cast[i].rag.root; if (td) feet[nf++] = td;      // (one list, filled again: a new one every picture was thrown away again)
+    for (let q = 0; q < balls.length; q++) { const b = balls[q]; for (let j = 0; j < nf; j++) { const f = feet[j], dx = b.m.position.x - f.x, dz = b.m.position.z - f.z, d = Math.hypot(dx, dz); if (d < 0.22 && d > 1e-3) { const k = (0.22 - d) * 9; if (Math.hypot(b.vx, b.vz) < 0.3) D.snd('rustle', b.m.position, 0.35); b.vx += dx / d * k; b.vz += dz / d * k; } }
       const sp = Math.hypot(b.vx, b.vz); if (sp < 0.005) continue;
       const nx = b.m.position.x + b.vx * dt, nz = b.m.position.z + b.vz * dt, i = M.idx(nx, nz);
       if (i < 0 || !M.isFloor(i) || M.picked(i) || Math.abs(M.top[i] - b.y) > 0.01) { b.vx *= -0.4; b.vz *= -0.4; continue; }      // (they bounce off the presents and the other pickups)

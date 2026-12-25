@@ -38,7 +38,7 @@ function* faces(mesh, src, planes) {
 function* join(planes, out) {
   const keys = [...planes.keys()];
   for (const k of keys) { yield; const m = /^(\d)([+-])(-?\d+)$/.exec(k), nb = planes.get(m[1] + m[2] + (+m[3] + 1)), all = planes.get(k).concat(nb || []); all.sort((a, b) => a.c - b.c);
-    for (let i = 0; i < all.length;) { let j = i + 1; while (j < all.length && all[j].c - all[i].c <= GAP) j++; const L = all.slice(i, j); i = j; if (nb && L.every(f => nb.includes(f))) continue;
+    for (let i = 0; i < all.length;) { yield; let j = i + 1; while (j < all.length && all[j].c - all[i].c <= GAP) j++; const L = all.slice(i, j); i = j; if (nb && L.every(f => nb.includes(f))) continue;
       const uniq = (l) => { const s = l.slice().sort((a, b) => a - b), o = [s[0]]; for (const v of s) if (v - o[o.length - 1] > GAP) o.push(v); return o; }, near = (l, v) => { let b = 0; for (let n = 1; n < l.length; n++) if (Math.abs(l[n] - v) < Math.abs(l[b] - v)) b = n; return b; };
       const U = uniq(L.flatMap(f => [f.u0, f.u1])), V = uniq(L.flatMap(f => [f.w0, f.w1])), nu = U.length - 1, nv = V.length - 1; if (nu < 1 || nv < 1) continue;
       const put = (u0, u1, w0, w1, fs) => { if (u1 - u0 < 0.5 || w1 - w0 < 0.5 || (u1 - u0) * (w1 - w0) < 0.8) return; const d = L[0].d; out.push({ x: L[0].x, d, c: d > 0 ? L[0].c : L[L.length - 1].c, u0: u0 + TINY, u1: u1 - TINY, w0: w0 + TINY, w1: w1 - TINY, srcs: [...new Set(fs.map(f => f.src))], n: 0 }); };      // (its plane: the furthest back of them)
@@ -70,9 +70,14 @@ const LOTS = /^(loose|mover|door)-batch$/, _box = new THREE.Box3(), NOBODY = [],
 // how much bigger than it is a thing's box is taken to be. A handle set right into a wall's face, and a panel drawn a touch nearer than it is so
 // it doesn't flicker on its door (polygonOffset), can both show at the very edge of the wall they're on. And a shader of its own may move it: a leaf in the wind
 const room = (m, own) => own ? 0.15 : m.polygonOffset ? 0.06 : 0.012;
+// put away: shrunk to nothing. (Not simply one with no volume: ice.js keeps which shape a flat piece is where its height would go, so all of it came out as nothing, and none was ever drawn in the headset)
+const away = (e) => Math.abs(e[0]) + Math.abs(e[1]) + Math.abs(e[2]) + Math.abs(e[4]) + Math.abs(e[5]) + Math.abs(e[6]) + Math.abs(e[8]) + Math.abs(e[9]) + Math.abs(e[10]) < 3e-5;
 const shown = (o) => { for (; o; o = o.parent) { if (!o.visible) return false; if (o.isScene) return true; } return false; };
 // (told whenever an attribute's really sent to the chip, as well as whoever was being told already)
 const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = function () { was.call(this); f(); }; };
+// (two lists of numbers, the same as far as n? And one written over the other)
+function alike(A, d, n) { for (let i = 0; i < n; i++) if (A[i] !== d[i]) return false; return true; }
+function over(A, d, n) { for (let i = 0; i < n; i++) d[i] = A[i]; }
 export class Walls {
   constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1;
     this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N), v0: -1, v1: 1, v2: -1, v3: 1 })); this.box = null; }
@@ -93,24 +98,24 @@ export class Walls {
   begin(eyes, near, scene) {
     if (this.on) this.copies(scene);
     this.ready = this.done && this.on && this.walls.length > 0; this.hid = this.asked = 0; if (!this.ready) return; this.nw = Math.max(0.06, near * 1.1);
-    for (const s of this.srcs) { const o = s.o, e = o.matrixWorld.elements, f = s.e; s.ok = shown(o) && o.material === s.m && o.geometry === s.g && s.g.attributes.position.version === s.v && s.m.visible && !s.m.transparent && s.m.opacity >= 1 && s.m.depthWrite && e[12] === f[12] && e[13] === f[13] && e[14] === f[14] && e[0] === f[0] && e[10] === f[10] && e[8] === f[8]; }
+    for (let _i1 = 0, _n1 = this.srcs; _i1 < _n1.length; _i1++) { const s = _n1[_i1]; const o = s.o, e = o.matrixWorld.elements, f = s.e; s.ok = shown(o) && o.material === s.m && o.geometry === s.g && s.g.attributes.position.version === s.v && s.m.visible && !s.m.transparent && s.m.opacity >= 1 && s.m.depthWrite && e[12] === f[12] && e[13] === f[13] && e[14] === f[14] && e[0] === f[0] && e[10] === f[10] && e[8] === f[8]; }
     const a = eyes[0].at;
     // (the walls that take up most of the view from about here: looked out again as you move. Only which are asked, never what the answer is)
-    if (this.at.distanceToSquared(a) > 0.09 || ++this.n > 200) { this.n = 0; this.at.copy(a); const E = [a.x, a.y, a.z]; for (const w of this.walls) { const d = (E[w.x] - w.c) * w.d; if (d < -0.3 || (w.x === 1 && w.d > 0 && w.c < 1.2)) { w.k = 0; continue; }      // (nothing's under the ground floor)
+    if (this.at.distanceToSquared(a) > 0.09 || ++this.n > 200) { this.n = 0; this.at.copy(a); const E = [a.x, a.y, a.z]; for (let _i2 = 0, _n2 = this.walls; _i2 < _n2.length; _i2++) { const w = _n2[_i2]; const d = (E[w.x] - w.c) * w.d; if (d < -0.3 || (w.x === 1 && w.d > 0 && w.c < 1.2)) { w.k = 0; continue; }      // (nothing's under the ground floor)
         const p = (w.x + 1) % 3, q = (w.x + 2) % 3, u = E[p], v = E[q], du = Math.max(0, w.u0 - u, u - w.u1), dv = Math.max(0, w.w0 - v, v - w.w1), D = Math.max(0.4, d); const r = D * D + du * du + dv * dv; w.k = Math.min(9, w.u1 - w.u0) * Math.min(9, w.w1 - w.w0) * D / (r * Math.sqrt(r)); }
       const B = this.box; if (B && Math.hypot(Math.max(0, B[0] - a.x, a.x - B[3]), Math.max(0, B[2] - a.z, a.z - B[5])) > 12) for (const w of this.walls) if (w.home) w.k *= 8;      // (well away from the house: its own walls first)
       let top = 0; for (const w of this.walls) if (w.k > top) top = w.k; const least = Math.min(0.01, top * 0.02); this.near = this.walls.filter(w => w.k > least).sort((x, y) => y.k - x.k).slice(0, 48); }
     const P = scene.userData.blocks; if (this.massAt !== this.at.x + this.at.z || this.massN !== (P ? P.n : 0)) { this.massAt = this.at.x + this.at.z; this.massN = P ? P.n : 0; this.block(P, a); } const mass = this.behind = P && this.mass.length && shown(P.root) ? this.mass : NOBODY;
     for (let k = 0; k < 2; k++) { const e = this.eye[k], A = eyes[k].proj.elements, B = eyes[k].view.elements; e.at[0] = eyes[k].at.x; e.at[1] = eyes[k].at.y; e.at[2] = eyes[k].at.z;
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) e.m[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
-      this.closeUp(e); e.far.fill(0); for (const w of this.near) this.lay(w, e); for (const h of mass) if (h.on === P.n && h.row.m && h.row.m.visible) this.mound(h, e); }
+      this.closeUp(e); e.far.fill(0); for (let i = 0; i < this.near.length; i++) this.lay(this.near[i], e); for (let i = 0; i < mass.length; i++) { const h = mass[i]; if (h.on === P.n && h.row.m && h.row.m.visible) this.mound(h, e); } }
   }
   // THE PARK'S OTHER HOMES hide things as well. From across the park there are two or three rows of them between you and Nan's, and everything in her house was drawn behind them. Each counts as a
   // shape a hand's width inside its walls and roof, and only hides what's further off than its furthest corner. Only the ones that are drawn, and only
   // once you're well away from the house (scene.userData.blocks, from park.js: { root, list, n }: n goes up each time it's looked at what's in view, and a home's own `on` is the last time it was). These are the ones worth asking: in the way of the house first, then whatever takes up most of the view
   block(P, a) {
     const B = this.box, L = this.mass = []; if (!P || !B || Math.hypot(Math.max(0, B[0] - a.x, a.x - B[3]), Math.max(0, B[2] - a.z, a.z - B[5])) < 12) return;
-    const hx = (B[0] + B[3]) / 2 - a.x, hz = (B[2] + B[5]) / 2 - a.z, D = Math.hypot(hx, hz); for (const h of P.list) { const dx = h.x - a.x, dz = h.z - a.z, d = Math.hypot(dx, dz), on = (dx * hx + dz * hz) / D; h.way = on > 0 && on < D - 12 && Math.abs(dx * hz - dz * hx) / D < h.r + 12 ? 1 + 8 / Math.max(4, d) : d < 120 ? 8 / Math.max(4, d) : 0; if (h.way > 0.08) L.push(h); }
+    const hx = (B[0] + B[3]) / 2 - a.x, hz = (B[2] + B[5]) / 2 - a.z, D = Math.hypot(hx, hz); for (let _i3 = 0, _n3 = P.list; _i3 < _n3.length; _i3++) { const h = _n3[_i3]; const dx = h.x - a.x, dz = h.z - a.z, d = Math.hypot(dx, dz), on = (dx * hx + dz * hz) / D; h.way = on > 0 && on < D - 12 && Math.abs(dx * hz - dz * hx) / D < h.r + 12 ? 1 + 8 / Math.max(4, d) : d < 120 ? 8 / Math.max(4, d) : 0; if (h.way > 0.08) L.push(h); }
     L.sort((x, y) => y.way - x.way); if (L.length > 20) L.length = 20; }
   // one of them on to one eye's chart: the outline round its corners, all of it as far off as the furthest. (Eight for its walls, down past the ground it's stood on, and four up inside its roof)
   mound(h, e) {
@@ -134,14 +139,14 @@ export class Walls {
     const sx = 2 / (x1 - x0), sy = 2 / (y1 - y0), ox = -(x0 + x1) / 2 * sx, oy = -(y0 + y1) / 2 * sy; for (let c = 0; c < 16; c += 4) { m[c] = m[c] * sx + m[c + 3] * ox; m[c + 1] = m[c + 1] * sy + m[c + 3] * oy; }
     e.v0 = ox - sx; e.v1 = ox + sx; e.v2 = oy - sy; e.v3 = oy + sy;
   }
-  faces(w, e) { if ((e.at[w.x] - w.c) * w.d < 0.01) return false; for (const s of w.srcs) if (!s.ok) return false; return true; }
+  faces(w, e) { if ((e.at[w.x] - w.c) * w.d < 0.01) return false; const L = w.srcs; for (let i = 0; i < L.length; i++) if (!L[i].ok) return false; return true; }
   // one wall on to one eye's chart: each square it covers all of gets how far away it is there (1 / distance, the furthest in that square)
   lay(w, e) {
     if (!this.faces(w, e)) return; const m = e.m, x = w.x, p = (x + 1) % 3, q = (x + 2) % 3, nw = this.nw; let n = 0, inn = 0;
     P3[x] = w.c; for (let i = 0; i < 4; i++) { P3[p] = i === 1 || i === 2 ? w.u1 : w.u0; P3[q] = i > 1 ? w.w1 : w.w0; vx[i] = m[0] * P3[0] + m[4] * P3[1] + m[8] * P3[2] + m[12]; vy[i] = m[1] * P3[0] + m[5] * P3[1] + m[9] * P3[2] + m[13]; vw[i] = m[3] * P3[0] + m[7] * P3[1] + m[11] * P3[2] + m[15]; if (vw[i] >= nw) inn++; }
     if (!inn) return;
     // (edges, in order round it: w0, u1, w1, u0. Is each up against another wall whose face you can see?)
-    for (let i = 0; i < 4; i++) { const M = w.meet[i === 0 ? 0 : i === 1 ? 3 : i === 2 ? 1 : 2]; let shut = !!M; if (M) for (const o of M) if (!this.faces(o, e)) { shut = false; break; } ve[i] = shut ? 1 : 0; }
+    for (let i = 0; i < 4; i++) { const M = w.meet[i === 0 ? 0 : i === 1 ? 3 : i === 2 ? 1 : 2]; let shut = !!M; if (M) for (let k = 0; k < M.length; k++) if (!this.faces(M[k], e)) { shut = false; break; } ve[i] = shut ? 1 : 0; }
     let X = vx, Y = vy, W = vw, F = ve; n = 4;
     if (inn < 4) { n = 0; for (let i = 0; i < 4; i++) { const j = (i + 1) & 3, a = vw[i] >= nw, b = vw[j] >= nw; if (a) { tx[n] = vx[i]; ty[n] = vy[i]; tw[n] = vw[i]; te[n++] = ve[i]; } if (a !== b) { const t = (nw - vw[i]) / (vw[j] - vw[i]); tx[n] = vx[i] + (vx[j] - vx[i]) * t; ty[n] = vy[i] + (vy[j] - vy[i]) * t; tw[n] = nw; te[n++] = a ? 0 : ve[i]; } } X = tx; Y = ty; W = tw; F = te; }
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let i = 0; i < n; i++) { const a = px[i] = (X[i] / W[i] * 0.5 + 0.5) * N, b = py[i] = (Y[i] / W[i] * 0.5 + 0.5) * N; if (a < x0) x0 = a; if (a > x1) x1 = a; if (b < y0) y0 = b; if (b > y1) y1 = b; }
@@ -173,18 +178,19 @@ export class Walls {
   // (what's on the chip is whatever was sent last, and that isn't always from here: a picture drawn the ordinary way in between (a phone's
   //  camera, the game on a screen before you put the headset on) sends its own. So it's noted each time anything's really sent, by whoever.
   //  Going by our own count alone, the next moves were taken for old news and never sent: food you threw stayed hanging in the air)
+  // (owed: it's changed since the chip last had it, as it was behind a wall. It's still to be sent, however many times it comes out the same after that)
   copies(scene) {
     if (!this.inst || ++this.instN > 90) { this.instN = 0; const L = this.inst = []; scene.traverse(o => { if (o.isInstancedMesh) L.push(o); }); }
-    for (const o of this.inst) { const a = o.instanceMatrix, n = o.count * 16; let r = this.sent.get(o); if (!r) { this.sent.set(o, r = { v: a.version, at: a.version, d: a.array.slice(0, Math.min(n, 4096)), n, boxes: null, c: null, cv: 0, cat: 0 }); onSent(a, () => { r.at = a.version; if (a.version !== r.v) r.n = -1; }); continue; }
-      if (r.v !== a.version || r.n !== n) { const A = a.array, d = r.d; let same = r.n === n && n <= d.length; for (let i = 0; same && i < n; i++) if (A[i] !== d[i]) same = false;
-        if (same) a.version = r.at; else { r.v = a.version; r.n = n; r.boxes = null; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else for (let i = 0; i < n; i++) d[i] = A[i]; } else r.d = NONE; } }
-      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; } else if (c.version !== r.cv) { const A = c.array, d = r.c; let same = m <= d.length; for (let i = 0; same && i < m; i++) if (A[i] !== d[i]) same = false; if (same) c.version = r.cat; else { r.cv = c.version; for (let i = 0; i < m && i < d.length; i++) d[i] = A[i]; } } } }
+    for (let ii = 0, IL = this.inst; ii < IL.length; ii++) { const o = IL[ii], a = o.instanceMatrix, n = o.count * 16; let r = this.sent.get(o); if (!r) { this.sent.set(o, r = { v: a.version, at: a.version, d: a.array.slice(0, Math.min(n, 4096)), n, boxes: null, c: null, cv: 0, cat: 0, owed: false, cowed: false }); onSent(a, () => { r.at = a.version; r.owed = false; if (a.version !== r.v) r.n = -1; }); continue; }
+      if (r.v !== a.version || r.n !== n) { const A = a.array, d = r.d; const same = r.n === n && n <= d.length && alike(A, d, n);
+        if (same) { if (r.owed) r.v = a.version; else a.version = r.at; } else { r.v = a.version; r.n = n; r.boxes = null; r.owed = true; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else over(A, d, n); } else r.d = NONE; } }
+      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; r.cowed = false; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; r.cowed = true; } else if (c.version !== r.cv) { const A = c.array, d = r.c; const same = m <= d.length && alike(A, d, m); if (same) { if (r.cowed) r.cv = c.version; else c.version = r.cat; } else { r.cv = c.version; r.cowed = true; over(A, d, Math.min(m, d.length)); } } } }
   }
   hidesCopies(o, own) {
     const n = o.count, r = this.sent.get(o); if (!n) return true; if (!r || n > 64 || !(o.instanceMatrix.array)) return false; const e = o.matrixWorld.elements;
     if (!r.boxes || r.g !== o.geometry || r.e12 !== e[12] || r.e13 !== e[13] || r.e14 !== e[14] || r.e0 !== e[0] || r.e8 !== e[8] || r.e5 !== e[5]) { const g = o.geometry; if (!g.boundingBox) { if (!g.attributes.position.array) return false; g.computeBoundingBox(); }
-      r.g = g; r.e12 = e[12]; r.e13 = e[13]; r.e14 = e[14]; r.e0 = e[0]; r.e8 = e[8]; r.e5 = e[5]; const B = r.boxes = []; for (let i = 0; i < n; i++) { o.getMatrixAt(i, _m); if (Math.abs(_m.determinant()) < 1e-15) continue; _m.premultiply(o.matrixWorld); const b = new THREE.Box3().copy(g.boundingBox).applyMatrix4(_m); b.expandByScalar(room(o.material, own)); B.push(b); } }
-    for (const b of r.boxes) if (!this.hidesBox(b)) return false; return true;
+      r.g = g; r.e12 = e[12]; r.e13 = e[13]; r.e14 = e[14]; r.e0 = e[0]; r.e8 = e[8]; r.e5 = e[5]; const B = r.boxes = r.kept || (r.kept = []), more = room(o.material, own); let k = 0; for (let i = 0; i < n; i++) { o.getMatrixAt(i, _m); if (away(_m.elements)) continue; _m.premultiply(o.matrixWorld); const b = B[k] || (B[k] = new THREE.Box3()); k++; b.copy(g.boundingBox).applyMatrix4(_m); b.expandByScalar(more); } r.nb = k; }      // (the same boxes used over again: the food on the table moves a hair most pictures, and forty new ones each time was a lot to clear away)
+    const B = r.boxes; for (let i = 0; i < r.nb; i++) if (!this.hidesBox(B[i])) return false; return true;
   }
   // is this thing behind a wall, or out of sight altogether? (anything it can't be sure of: no)
   hides(o, m) {
@@ -195,7 +201,7 @@ export class Walls {
   // (all the loose things in the house are a drawing or two, and so are its doors: gone altogether when you're across the park and every one of them's behind somebody's home. Their boxes are only put together again when one's moved)
   hidesLot(o, r) {
     const t = o._matricesTexture, I = o._instanceInfo; if (!t || !I || I.length > 900) return false; const e = o.matrixWorld.elements; let same = r.g === o.geometry && r.v === t.version && r.n === I.length; for (let i = 0; same && i < 16; i++) if (r.e[i] !== e[i]) same = false;
-    if (!same) { r.g = o.geometry; r.v = t.version; r.n = I.length; for (let i = 0; i < 16; i++) r.e[i] = e[i]; r.b.makeEmpty(); for (let i = 0; i < I.length; i++) { if (I[i].active === false) continue; o.getMatrixAt(i, _m); if (Math.abs(_m.determinant()) < 1e-15) continue; const b = o.getBoundingBoxAt(I[i].geometryIndex, _box); if (b) r.b.union(b.applyMatrix4(_m)); } if (!r.b.isEmpty()) r.b.applyMatrix4(o.matrixWorld).expandByScalar(0.15); }
+    if (!same) { r.g = o.geometry; r.v = t.version; r.n = I.length; for (let i = 0; i < 16; i++) r.e[i] = e[i]; r.b.makeEmpty(); for (let i = 0; i < I.length; i++) { if (I[i].active === false) continue; o.getMatrixAt(i, _m); if (away(_m.elements)) continue; const b = o.getBoundingBoxAt(I[i].geometryIndex, _box); if (b) r.b.union(b.applyMatrix4(_m)); } if (!r.b.isEmpty()) r.b.applyMatrix4(o.matrixWorld).expandByScalar(0.15); }
     return !r.b.isEmpty() && this.hidesBox(r.b);
   }
   look(o, m, r) {

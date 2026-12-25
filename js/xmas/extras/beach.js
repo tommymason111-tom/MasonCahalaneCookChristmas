@@ -24,8 +24,8 @@ const DO = { michael: ['wave'], sophie: ['selfie', 'photo', 'wave'], charli: ['w
 
 export class Beach {
   constructor(E, back) { this.E = E; this.g = E.g; this.back = back; this.t = 0; }      // (back: take them home)
-  async load(A, words, home) {
-    const E = this.E, D = this.D = await B.beach(words), P = this.P = { root: D.root, ground: B.ground, bounds: { x0: -17, x1: 17, z0: B.LIMIT, z1: 11.6 }, blocks: [], flats: [[-26, 26, -5.2, 26, B.SAND]], start: { x: B.AT.start[0], z: B.AT.start[1], yaw: 0 }, light: { ...B.LIGHT, dir: B.SUN.toArray(), at: [0, -1.5], haze: 0xc6e6ee }, seats: [],
+  async load(A, words, home, M = null) {
+    const E = this.E, D = this.D = await B.beach(words, M), P = this.P = { root: D.root, ground: B.ground, bounds: { x0: -17, x1: 17, z0: B.LIMIT, z1: 11.6 }, blocks: [], flats: [[-26, 26, -5.2, 26, B.SAND]], start: { x: B.AT.start[0], z: B.AT.start[1], yaw: 0 }, light: { ...B.LIGHT, dir: B.SUN.toArray(), at: [0, -1.5], haze: 0xc6e6ee }, seats: [],
       update: (dt, A) => this.update(dt, A), tap: (ray, far) => this.tap(ray, far), here: (A) => this.here(A), left: () => this.left() };
     // (the bottom shelves away under the water: a stair of flat bits is near enough for anybody who's been knocked over)
     for (let z = -5.2; z > B.LIMIT - 1; z -= 0.8) P.flats.push([-26, 26, z - 0.8, z, Math.max(0.06, Math.min(B.ground(-8, z - 0.4), B.ground(6, z - 0.4)))]);

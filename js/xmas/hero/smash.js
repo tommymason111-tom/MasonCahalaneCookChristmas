@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { Walls } from './smash_wall.js';
 import { Bits, Dust, outline, SLOTS, COL } from './smash_bits.js';
 import { Lift, ON } from './smash_lift.js';
-import { early } from '../../early.js'; import { picture, step } from '../../pace.js';
+import { open as shelf, shut } from './shelf.js'; import { early } from '../../early.js'; import { picture, step } from '../../pace.js';
 import { sfx } from '../../audio.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _p = V(), _r = V(), _u = V(), rnd = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, PAD = 0.28;
@@ -28,7 +28,7 @@ export default class Smash {
 
   // (behind the spin into the suit: which triangles are near which wall, and its shapes and the one new shader on the chip)
   async load() {
-    if (this.walls) return; const W = this.walls = new Walls(this.g), J = W.build(); let t = performance.now(); while (!this.dead && !J.next().done) if (performance.now() - t > 0.6) { await step(); t = performance.now(); } if (this.dead) return; await picture();
+    if (this.walls) return; const W = this.walls = new Walls(this.g), id = 'walls-' + this.R.placeId; await shelf(id); const J = W.build(); let t = performance.now(); while (!this.dead && !J.next().done) if (performance.now() - t > 0.6) { await step(); t = performance.now(); } shut(id); if (this.dead) return; await picture();
     const m = this.paint(); if (!m) { this.walls.runs = []; return; } this.bits = new Bits(this.scene, m); await picture(); this.dust = new Dust(this.scene); await picture(); if (this.dead) return; await early(this.bits.mesh, [], () => !this.dead); await early(this.dust.mesh, [], () => !this.dead); this.ready = !this.dead; }
   // (the house's own plain coloured material: whichever of its shapes has the most in it)
   paint() { let best = null, n = 0; for (const r of this.walls.runs) for (const o of r.tris.keys()) { const m = o.material, g = o.geometry, a = g.attributes; if (m.isMeshLambertMaterial && m.vertexColors && !m.transparent && !m.map && a.color && a.color.itemSize === 3 && !g.index && a.position.count > n) { n = a.position.count; best = m; } } return best; }

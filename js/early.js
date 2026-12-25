@@ -4,9 +4,11 @@
 //   await early(o, pics, on)     o: what's been made, not showing yet. Its shaders are made off to the side; then its pictures (and pics: any its own shaders have), and then its shapes,
 //                                go to the graphics chip, one to a picture. on(): is it still wanted?
 //   await shaders(o, on)         only the first bit of that
-//   await inParts(o, on)         a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
+//                                (first, for either: a function that says if somebody's waiting for it now. It goes in front of the rest; first.turn: what it waits for the next picture with, if not pace.js's; first.room(mb): the same, but it may carry straight on if there's room in this one)
+//   await ahead(g, pics, on, first)  a shape's numbers and its pictures to the chip, side by side: while its shaders are being made, say. inParts() of anything made of that shape waits for it, and sends nothing twice
+//   await inParts(o, on, first)  a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
 import * as THREE from 'three';
-import { picture, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
+import { picture as turn, favour, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
 let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer); };
 // (one asker at a time, in the order they asked: but one that's being waited for this very moment, first(), goes in front, and whoever's in the middle of a lot of them lets it by)
@@ -26,7 +28,7 @@ function quick(R) {
 }
 // just the shaders of it (true: they're made, and it's still wanted)
 export async function shaders(o, on = () => true, first = NO) {
-  if (!G) return false; const { renderer, camera, scene } = G;
+  if (!G) return false; const { renderer, camera, scene } = G, picture = first.room || first.turn || (() => (T.L.some(r => r.first()) ? favour() : turn()));      // (his suit's waiting for whoever's in the middle of theirs? They're let through quicker, so it's sooner his turn)
   // (one shader to a picture: the see-through cars have eight between them, and all at once they were over a tenth of a second. Whoever's asking: they wait for each other, or four things asked for together are four in the one picture)
   { const S = new Map(), Q = T, w = mine(Q, first), next = () => go(Q); if (w) await w; if (!on() || !G || G.scene !== scene) { next(); return false; }
     try { o.traverse(m => { for (const x of [].concat(m.material || [])) { const k = [x.uuid, m.type, !!m.isBatchedMesh, !!m.instanceColor, m.receiveShadow, m.geometry && Object.keys(m.geometry.attributes).sort()].join(); if (!S.has(k)) S.set(k, m); } });
@@ -37,20 +39,28 @@ export async function shaders(o, on = () => true, first = NO) {
   return on() && !!G && G.scene === scene;
 }
 // (a shape's lists of numbers, up to half a megabyte of them to a picture. By a stand-in that's never seen: nothing's drawn of it, so there's no shader wanted either, but its numbers have gone)
-async function sendOff(g, ok) {
+async function sendOff(g, ok, picture = turn, most = 524288) {
   const { scene } = G, b = new THREE.BufferGeometry(), m = new THREE.MeshBasicMaterial(), q = new THREE.Mesh(b, m), L = Object.keys(g.attributes), big = (k) => { const a = g.attributes[k]; return ((a.data ? a.data.array : a.array) || L).byteLength || 0; }; m.visible = false; b.boundingSphere = new THREE.Sphere(); q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {};
-  try { while (L.length) { if (!ok()) return; const now = {}; let n = 0; do { n += big(L[0]); now[L[0]] = g.attributes[L.shift()]; } while (L.length && n + big(L[0]) < 524288); b.attributes = now; scene.add(q); await picture(); } } finally { q.removeFromParent(); b.attributes = {}; b.dispose(); m.dispose(); } }
-export async function inParts(o, on = () => true) {
-  if (!G) return; const { scene } = G, ok = () => on() && !!G && G.scene === scene; await sendOff(o.geometry, ok);
-  if (!ok() || o._multiDrawCount) return; const was = [o.visible, o.frustumCulled, o.castShadow, o.parent]; o.visible = true; o.frustumCulled = false; try { for (const s of was[2] ? [false, true] : [false]) { if (!ok()) return; o.castShadow = s; scene.add(o); await picture(); } } finally { [o.visible, o.frustumCulled, o.castShadow] = was; if (was[3] !== scene) { o.removeFromParent(); if (was[3]) was[3].add(o); } } }
+  try { while (L.length) { if (!ok()) return; const now = {}; let n = 0; do { n += big(L[0]); now[L[0]] = g.attributes[L.shift()]; } while (L.length && n + big(L[0]) < most); b.attributes = now; scene.add(q); await picture(); } } finally { q.removeFromParent(); b.attributes = {}; b.dispose(); m.dispose(); } }
+// (what's gone already, or on its way: two drawings of the same lot, whole and cut, sent it all twice, and each bit of it waits its turn with everybody else's. SEEN: and the shadow's shader's been used)
+const GONE = new WeakMap(), SEEN = new WeakSet();
+export function ahead(g, pics, on = () => true, first = NO) {
+  if (!G) return null; const { scene, renderer } = G, ok = () => on() && !!G && G.scene === scene, picture = first.turn || turn, strip = first.room ? () => first.room(1) : picture;
+  const p = Promise.all([sendOff(g, ok, picture, 1048576), ...pics.map(async (t) => { await strip(); if (ok() && !await picInStrips(renderer, t, strip, () => 1, 5e5) && !await packedInStrips(renderer, t, strip)) renderer.initTexture(t); })]); GONE.set(g, p); return p; }
+export async function inParts(o, on = () => true, first = NO) {
+  if (!G) return; const { scene } = G, picture = first.turn || turn, ok = () => on() && !!G && G.scene === scene; if (!GONE.has(o.geometry)) GONE.set(o.geometry, sendOff(o.geometry, ok, picture)); await GONE.get(o.geometry); const shade = o.customDepthMaterial, again = shade && SEEN.has(shade); if (shade) SEEN.add(shade);
+  if (!ok() || o._multiDrawCount) return; const was = [o.visible, o.frustumCulled, o.castShadow, o.parent]; o.visible = true; o.frustumCulled = false; try { for (const s of was[2] && !again ? [false, true] : [false]) { if (!ok()) return; o.castShadow = s; scene.add(o); await picture(); } } finally { [o.visible, o.frustumCulled, o.castShadow] = was; if (was[3] !== scene) { o.removeFromParent(); if (was[3]) was[3].add(o); } } }
 export async function early(o, pics = [], on = () => true, first = NO) {
-  if (!await shaders(o, on, first)) return; const { renderer, scene } = G;
+  if (!await shaders(o, on, first)) return; const { renderer, scene } = G, picture = first.turn || turn, room = first.room || picture, strip = first.room ? () => first.room(1) : picture;
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
-  for (const t of pics) { if (!on()) return; if (!await picInStrips(renderer, t, picture, () => 1, 5e5) && !await packedInStrips(renderer, t, picture)) renderer.initTexture(t); await picture(); }      // (a big one: a strip a picture)
+  for (const t of pics) { if (!on()) return; if (!await picInStrips(renderer, t, strip, () => 1, 5e5) && !await packedInStrips(renderer, t, strip)) renderer.initTexture(t); await room(); }      // (a big one: a strip a picture)
   // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
   const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isBatchedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
-  for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
-    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } }      // (emptied first: or its numbers would go from the chip with it)
+  // (the little ones a few to a picture, up to half a megabyte of them: there can be dozens)
+  const all = [...L], big = (g) => { let n = g.index ? g.index.array.byteLength : 0; for (const k in g.attributes) { const a = g.attributes[k]; n += ((a.data ? a.data.array : a.array) || all).byteLength || 0; } return n; };
+  while (all.length) { if (!on() || !G || G.scene !== scene) return; const now = []; let n = 0; do { const [g, m] = all.shift(), b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); n += big(g); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
+    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); now.push(q); } while (all.length && now.length < 5 && n + big(all[0][0]) < 524288);
+    try { await picture(); } finally { for (const q of now) { const b = q.geometry; q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } } }      // (emptied first: or its numbers would go from the chip with it)
   // (lots of the same thing, or something with bones: the same, but its numbers only. They used to go the moment the first of them was seen)
-  { const S = new Set(); o.traverse(m => { if (m.isMesh && (m.isInstancedMesh || m.isSkinnedMesh) && m.geometry.attributes.position) S.add(m.geometry); }); for (const g of S) { if (!on() || !G || G.scene !== scene) return; await sendOff(g, () => on() && !!G && G.scene === scene); } }
+  { const S = new Set(); o.traverse(m => { if (m.isMesh && (m.isInstancedMesh || m.isSkinnedMesh) && m.geometry.attributes.position) S.add(m.geometry); }); for (const g of S) { if (!on() || !G || G.scene !== scene) return; await sendOff(g, () => on() && !!G && G.scene === scene, picture); } }
 }

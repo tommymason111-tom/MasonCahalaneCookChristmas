@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import AT from './greenpage.js'; import { NIGHT } from './nightly.js';
 
-const N = 160, CELL = 0.1, LOTS = [[3.8, 1250], [10, 1600]];      // (how big each patch is that repeats, and how many tufts are in it)
+export const CELL = 0.1; const N = 160, LOTS = [[3.8, 1250], [10, 1600]];      // (how big each patch is that repeats, and how many tufts are in it)
 // (the park's own ground, just as levels/park_mat.js colours it and lights it, spot by spot: its light and dark patches, the long shadows, the moon's blue and the lamps after dark. So blades out there are always the colour of what they're standing on)
 const PARK = `uniform sampler2D uWear, tGlow; uniform vec4 uGlowAt; uniform float uDark, uLampsOn;
 vec3 park( vec3 p, vec3 c ) { vec2 q = p.xz, A = textureLod( uWear, q * 0.0217, 0.0 ).rg, B = textureLod( uWear, q * 0.173 + 0.37, 2.5 ).rg; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 ), up;
@@ -50,7 +50,7 @@ export class Lawn {
   tone() { this.kinds.forEach((k, i) => { const c = k.of && k.of.color; if (!c || k.was === c.r + c.g + c.b) return; k.was = c.r + c.g + c.b; const v = this.mat.uniforms.uKind.value[i]; v.set(k.colour[0] * c.r * k.k[0], k.colour[1] * c.g * k.k[1], k.colour[2] * c.b * k.k[2], k.h); }); }
   // (on a screen the creases and corners are shaded from how far off everything is (look.js), which put a dark smudge round every tuft: there they're painted on after the ground and leave no mark of how far off they are)
   over(r) { const vr = r.xr.isPresenting; this.mat.depthWrite = vr; this.mesh.renderOrder = vr ? -1 : 1; }
-  one(i, j) { const o = this.o, D = this.data; o.kind = 0; o.y = 0; this.ground((i + 0.5) * CELL, (j + 0.5) * CELL, o); const k = ((((j % N) + N) % N) * N + (((i % N) + N) % N)) * 4, y = Math.round((o.y + 8) * 4000), a = y >> 8, b = y & 255; if (D[k] === o.kind && (!o.kind || (D[k + 1] === a && D[k + 2] === b))) return false; D[k] = o.kind; D[k + 1] = a; D[k + 2] = b; return true; }
+  one(i, j) { const o = this.o, D = this.data; o.kind = 0; o.y = 0; this.ground(i, j, o); const k = ((((j % N) + N) % N) * N + (((i % N) + N) % N)) * 4, y = Math.round((o.y + 8) * 4000), a = y >> 8, b = y & 255; if (D[k] === o.kind && (!o.kind || (D[k + 1] === a && D[k + 2] === b))) return false; D[k] = o.kind; D[k + 1] = a; D[k + 2] = b; return true; }
   // (the map goes with you: what's come into it since is looked up, and a couple of rows of the rest are looked at again each time, for bits of the park that have only just come)
   // (in: you're indoors, or over the roof: it still keeps up with you, so there isn't all of it to look up at once, in one picture, as you come out)
   follow(x, z, in_ = false) { const i0 = Math.floor(x / CELL) - N / 2, j0 = Math.floor(z / CELL) - N / 2; let new_ = false; if (this.x === null || Math.abs(i0 - this.x) > 2 || Math.abs(j0 - this.z) > 2) { const a = this.x, b = this.z; this.x = i0; this.z = j0; for (let j = j0; j < j0 + N; j++) for (let i = i0; i < i0 + N; i++) { if (a !== null && i >= a && i < a + N && j >= b && j < b + N) { i = a + N - 1; continue; } if (this.one(i, j)) new_ = true; } }
