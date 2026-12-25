@@ -1,0 +1,5 @@
+b18.1 30s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":false,"sky":false,"bad":[],"programs":154}
+b18.1 88s h road draws 549 triangles 2172808 mid 545,2195422 {"walls":627,"near":48,"from":35,"asked":360,"hid":92,"ready":true}
+b18.1 88s v road draws 349 triangles 906259 
+b18.1 112s h kerb draws 467 triangles 2002652 mid 467,2002656 {"walls":627,"near":48,"from":35,"asked":281,"hid":52,"ready":true}
+b18.1 112s v kerb draws 301 triangles 829435 
