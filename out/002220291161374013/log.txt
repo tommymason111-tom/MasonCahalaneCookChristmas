@@ -1,0 +1,1 @@
+cap7 40s ready {"a":"on mighty powers true broke false","n":12,"ok":true,"grids":["captur:true:51861","ecosport:true:65390","juke:true:63049","bmw:true:55323"],"stage":5,"bad":[]}
