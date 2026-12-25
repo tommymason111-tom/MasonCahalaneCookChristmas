@@ -97,7 +97,7 @@ export class Hero {
   // ---------------------------------------------------------------- each picture. move: before the player's own (player.js), so your hands and what's in them are where you've got to; update: after it
   move(dt) { if (this.on) this.body.move(dt); }
   update(dt) {
-    this.t += dt; if (this.on && (this.calm || this.g.modeId !== 'roam')) this.off(); this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); if (!this.on) return;
+    this.t += dt; if (this.on && (this.calm || this.g.modeId !== 'roam')) { const D = this.o.driving, w = this.g.player.scale < 0.5 ? "You're too small for the suit: it's off" : D && D.driving ? "You can't drive in the suit: it's off" : "The suit's off for now"; this.off(); if (this.o.hud && this.o.hud.toast) this.o.hud.toast(w, 3); } this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); if (!this.on) return;
     this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); this.reach(dt); this.guard(this.who, 'update', dt); this.guard(this.smash, 'update', dt); this.guard(this.suit, 'update', dt); this.guard(this.lines, 'update', dt); this.fx.update(dt); }
   // (one that goes wrong says so once, and never stops the game)
   guard(it, f, a, b) { if (!it || !it[f]) return undefined; try { return it[f](a, b); } catch (e) { if (!it.bad) { it.bad = true; console.warn('hero ' + f, e); } return undefined; } }

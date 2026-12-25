@@ -22,7 +22,7 @@ export default class Snow {
     { id: 'vanish', name: 'VANISH', big: true, hold: true, how: { vr: 'Point where you want to be, hold the trigger, and let go', phone: 'Hold VANISH, look where you want to be, and let go', pc: 'Hold it, look where you want to be, and let go' } },
     { id: 'swap', name: 'SWAP', big: true, secs: 1, how: { vr: 'Point at somebody and squeeze the grip', phone: 'Look at somebody and tap SWAP', pc: 'Look at somebody and press it' } },
     { id: 'hat', name: 'HAT', big: true, secs: 1, how: { vr: 'Reach up to your head and squeeze the grip. Then put your other hand in the hat, squeeze, and pull', phone: 'Tap HAT and see what comes out', pc: 'Press it and see what comes out' } },
-    { id: 'skip', name: 'SKIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } }] };
+    { id: 'skip', name: 'SKIP', press: false, how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } }] };
 
   constructor(H) { this.H = H; this.B = H.body; this.t = 0; this.by = null; this.to = V(); this.good = false; this.row = 0; this.rowT = 0; this.skips = 0; this.look = 0; this.seen = null; this.smoke = null; this.hat = new Hat(H, this); this.folk = new Folk(H, 40); this.held = []; this.trailT = 0; }
   async load() {
