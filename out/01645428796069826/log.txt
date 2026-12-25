@@ -1,3 +1,22 @@
 vr 11s SAYS sharper: strips could not be checked
 vr 18s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":7891}
 vr 31s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+vr 44s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.2,0.9,8.6","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5","norman stood 4.1,1,11.8"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+ok  400 shots from inside stay inside out 0 by the door or far 0
+NOT pistol knocks them over marge cross on them true true down 0 up to 0.96
+ok  ak knocks them over marge cross on them true true down 1 up to 0.96
+ok  shotgun knocks them over olive cross on them true true down 1 up to 0.97
+ok  minigun knocks them over clive cross on them true true down 1 up to 0.97
+ok  raygun knocks them over cyril cross on them false false down 2 up to 2.06
+ok  rpg knocks them over norman cross on them true true down 1 up to 1.91
+ok  everybody up again 4.4 s ["queenie walk 6.1,0.7,-8.8","marge idle 10.6,0.7,4.7","olive idle 9.9,0.7,3.7"]
+said ["marge: I've knitted forty-one jumpers this year. Everybody's getting one. No, you can't choose.","clive: Norman! Was that your knee?","cyril: Not me. I've only had the one.","queenie: That's not the coffee machine again?","norman: Thunder. I should've said.","olive: Is that my cue?","olive: Leave Marge alone, you great wardrobe!","clive: Norman! Was that your knee?","clive: Oi! That's a foul on Olive!","cyril: Not me. I've only had the one.","norman: I say, that's a bit much. Are you alright, Clive?","queenie: That's not the coffee machine again?","queenie: Cyril! You flew LOVELY!","norman: Thunder. I should've said."]
+counted for the police 0 ,, ,,
+ok  nobody in the family can be hit 8 looked at
+ok  a bang at Nan's does nothing to them ["idle","idle","idle","idle","idle","idle","idle","idle"]
+9 ok, 1 not ["pistol knocks them over"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+vr 44s errors 0
+vr 44s PROBLEMS 1 warning sharper: strips could not be checked
