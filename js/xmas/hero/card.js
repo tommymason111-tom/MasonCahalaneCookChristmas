@@ -6,6 +6,8 @@ const SOFT = '#6d4d3e', ROWS = 4, W0 = 196;
 // the badges, and the little pictures of the moves (suit.js draws them): once each, kept. (also for the screen's: screen.js)
 export class Pics { constructor(H) { this.H = H; this.b = new Map(); this.m = new Map(); this.S = null; this.v = 0; }
   async start() { if (this.S || this.going) return; this.going = true; try { this.S = await import('./suit.js'); for (const id of offered()) { if (this.H.dead) return; await picture(); const c = this.S.badge(id); if (c) { c.key = id; this.b.set(id, c); this.v++; } } } catch (e) { console.warn('hero badges', e); } }
+  // (his moves' pictures, before he's in the suit: one a picture)
+  async ahead(id, moves) { await this.start(); for (const m of moves) { if (this.H.dead) return; await picture(); this.move(id, m.id); } }
   badge(id) { return this.b.get(id) || null; }
   move(id, m) { const k = id + '/' + m; let c = this.m.get(k); if (c === undefined && this.S) { try { c = this.S.pic(id, m) || null; } catch (e) { c = null; } this.m.set(k, c); } return c || null; } }
 
@@ -21,7 +23,9 @@ export class Card {
     if (this.w !== w) { this.w = w; this.up = false; this.pics.start(); } this.t += dt;
     // (what's lit, and how ready each is: drawn again only when that's changed)
     let s = this.pics.v; if (this.page === 'moves' || this.page === 'one') { const L = H.moves; for (let i = 0; i < L.length; i++) s = (s * 23 + (H.isLit(L[i].id) ? 11 : 0) + Math.round((H.waits.has(L[i].id) ? H.waits.get(L[i].id) : 1) * 10)) % 1000003; } else if (H.busy) s += 7; if (s !== this.sig) { this.sig = s; this.again(); }
-    if (!this.up) { this.up = true; const first = !this.shown; this.shown = true; w.show('hero', { title: H.on ? H.me().name : HEAD, line: H.on ? 'moves' : 'choose', base: true, quiet: !first, mark: this.pics.badge(H.on) || null, paint: this.paint, tap: this.tap, over: this.over }); this.again(); } }
+    if (!this.up) { this.up = true; const first = !this.shown; this.shown = true; w.show('hero', { title: H.on ? H.me().name : HEAD, line: H.on ? 'moves' : 'choose', base: true, quiet: !first, mark: this.pics.badge(H.on) || null, paint: this.paint, tap: this.tap, over: this.over }); this.again(); }
+    // (a passing tip doesn't cover what he can do while he's got a suit on. Something he's in the middle of, a game of pool, does)
+    const N = w.now; if (H.on && N && N.id !== 'hero' && N.left != null) w.raise('hero'); }
 
   // ---------------------------------------------------------------- the drawing, in thousandths of a metre
   hit(x, y, w, h, f) { this.hits.push({ x, y, w, h, f }); return this.hits.length - 1 === this.hot; }
@@ -29,17 +33,17 @@ export class Card {
   head(g, w, text, id) { g.fillStyle = V.RED; const b = id && this.pics.badge(id); if (b) g.drawImage(b, 9, 7, 21, 21); V.fit(g, text, b ? 34 : 12, 17.5, w - (b ? 46 : 24) - (this.right || 0), 18, V.TITLE, 700, 'left'); g.strokeStyle = 'rgba(150,100,50,0.35)'; g.lineWidth = 0.6; g.beginPath(); g.moveTo(11, 30); g.lineTo(w - 11, 30); g.stroke(); }
   draw(g, w, h) { this.hits.length = 0; this.right = 0; const p = this.page; return p === 'usual' ? this.usual(g, w, h) : p === 'one' && this.H.on ? this.big(g, w, h) : p === 'moves' && this.H.on ? this.moves(g, w, h) : this.choose(g, w, h); }
   choose(g, w, h) {
-    const H = this.H, L = offered(), rh = 23.6, gap = 1.6, tall = Math.min(h, 33 + L.length * (rh + gap) + (H.on ? 17 : 0) + 15); V.paper(g, w, tall, { r: 8, inset: 3.2 }); this.right = 44; this.head(g, w, HEAD); this.right = 0; this.pill(g, w - 52, 10.5, 42, 14, 'Buttons', '#7a5a3a', () => this.go('usual')); let y = 32.6;
+    const H = this.H, L = offered(), rh = H.on ? 21.4 : 23.6, gap = 1.6, tall = Math.min(h, 33 + L.length * (rh + gap) + (H.on ? 17 : 0) + 12); V.paper(g, w, tall, { r: 8, inset: 3.2 }); this.right = 44; this.head(g, w, HEAD); this.right = 0; this.pill(g, w - 52, 10.5, 42, 14, 'Buttons', '#7a5a3a', () => this.go('usual')); let y = 32.6;
     for (const id of L) { const W = WHO[id], me = id === H.on, wait = id === H.busy, hot = this.hit(9, y, w - 18, rh, () => { if (me) this.go('moves'); else if (H.can(id)) H.pick(id); }); g.fillStyle = W.row || W.colours[0]; V.rr(g, 9, y, w - 18, rh, 5); g.fill(); if (hot || me || wait) { g.strokeStyle = '#ffd36b'; g.lineWidth = 1.8; V.rr(g, 9.9, y + 0.9, w - 19.8, rh - 1.8, 4.3); g.stroke(); }
-      const b = this.pics.badge(id); if (b) g.drawImage(b, 12, y + 1.8, 20, 20); g.fillStyle = '#ffffff'; V.fit(g, W.name, 37, y + 8.6, w - 52, 14.5, V.TEXT, 700, 'left'); g.fillStyle = 'rgba(255,255,255,0.92)'; V.fit(g, wait ? 'Getting ready…' : `${W.power}, ${W.credit}${me ? ' (on now)' : ''}`, 37, y + 18.2, w - 52, 7.6, V.TEXT, 500, 'left'); y += rh + gap; }
+      const b = this.pics.badge(id); if (b) g.drawImage(b, 12, y + rh / 2 - 9.5, 19, 19); g.fillStyle = '#ffffff'; V.fit(g, W.name, 37, y + rh * 0.35, w - 52, rh * 0.57, V.TEXT, 700, 'left'); g.fillStyle = 'rgba(255,255,255,0.92)'; V.fit(g, wait ? 'Getting ready…' : `${W.power}, ${W.credit}${me ? ' (on now)' : ''}`, 37, y + rh * 0.785, w - 52, 7.6, V.TEXT, 500, 'left'); y += rh + gap; }
     if (H.on) { this.pill(g, 9, y + 1, (w - 22) / 2, 14, 'Back', '#1f5a3c', () => this.go('moves')); this.pill(g, 9 + (w - 22) / 2 + 4, y + 1, (w - 22) / 2, 14, 'Take it off', V.RED, () => H.off()); y += 17; }
-    g.fillStyle = SOFT; words(g, NOTE, w / 2, y + 0.6, w - 26, 11, 5.2, { weight: 500, mid: true }); return tall; }
+    g.fillStyle = SOFT; V.fit(g, NOTE, w / 2, y + 3.4, w - 22, 5.4, V.TEXT, 500); return tall; }
   moves(g, w, h) {
     const H = this.H, W = H.me(), A = H.moves, n = Math.min(ROWS, A.length), rh = 23, tall = Math.min(h, 33 + n * (rh + 1.4) + 21); V.paper(g, w, tall, { r: 8, inset: 3.2 }); this.head(g, w, W.name, H.on); let y = 32.6; if (this.from >= A.length) this.from = 0;
     for (const m of A.slice(this.from, this.from + ROWS)) { const lit = H.isLit(m.id), hot = this.hit(9, y, w - 18, rh, () => { this.one = m; this.go('one'); }), k = H.waits.has(m.id) ? H.waits.get(m.id) : 1; g.fillStyle = lit ? '#ffdf8a' : hot ? '#fff2cc' : 'rgba(120,80,40,0.09)'; V.rr(g, 9, y, w - 18, rh, 5); g.fill(); if (lit) { g.strokeStyle = '#d9901a'; g.lineWidth = 1.4; g.stroke(); }
       if (k < 0.99) { g.save(); V.rr(g, 9, y, w - 18, rh, 5); g.clip(); g.fillStyle = 'rgba(60,40,30,0.16)'; g.fillRect(9 + (w - 18) * k, y, (w - 18) * (1 - k), rh); g.restore(); }
       const p = this.pics.move(H.on, m.id); if (p) g.drawImage(p, 11, y + 1.5, 20, 20); g.fillStyle = V.INK; V.fit(g, m.name, 35, y + 6.6, w - 48, 10.6, V.TEXT, 700, 'left'); g.fillStyle = SOFT; words(g, m.how.vr, 35, y + 11.6, w - 48, rh - 12.2, 6.7, { most: 2, weight: 500, align: 'left' }); y += rh + 1.4; }
-    const more = A.length > ROWS, bw = (w - 18 - (more ? 8 : 4)) / (more ? 3 : 2); let x = 9; y += 1.2; this.pill(g, x, y, bw, 14.5, 'Change', '#1f5a3c', () => this.go('choose')); x += bw + 4; if (more) { this.pill(g, x, y, bw, 14.5, `More ${Math.floor(this.from / ROWS) + 1}/${Math.ceil(A.length / ROWS)}`, '#7a5a3a', () => { this.from += ROWS; if (this.from >= A.length) this.from = 0; this.go('moves'); }); x += bw + 4; } this.pill(g, x, y, bw, 14.5, 'Take it off', V.RED, () => H.off()); return tall; }
+    const more = A.length > ROWS, bw = (w - 18 - (more ? 8 : 4)) / (more ? 3 : 2); let x = 9; y = tall - 20.2; this.pill(g, x, y, bw, 14.5, 'Change', '#1f5a3c', () => this.go('choose')); x += bw + 4; if (more) { this.pill(g, x, y, bw, 14.5, `More ${Math.floor(this.from / ROWS) + 1}/${Math.ceil(A.length / ROWS)}`, '#7a5a3a', () => { this.from += ROWS; if (this.from >= A.length) this.from = 0; this.go('moves'); }); x += bw + 4; } this.pill(g, x, y, bw, 14.5, 'Take it off', V.RED, () => H.off()); return tall; }
   big(g, w, h) {
     const H = this.H, m = this.one, tall = 128; if (!m) return this.moves(g, w, h); V.paper(g, w, tall, { r: 8, inset: 3.2 }); this.head(g, w, m.name, H.on); const p = this.pics.move(H.on, m.id); if (p) g.drawImage(p, 11, 36, 62, 62); g.fillStyle = V.INK; words(g, m.how.vr, 79 + (w - 90) / 2, 35, w - 90, 66, 15.5, { most: 5, mid: true }); this.pill(g, w / 2 - 34, 105, 68, 15.5, 'All the moves', '#1f5a3c', () => this.go('moves')); return tall; }
   // (what every button does, and what you're playing: the watch's own card, still there)

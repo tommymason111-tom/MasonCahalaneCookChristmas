@@ -2,6 +2,7 @@
 // a quick summary → in. Resolves window.xmasMenu with { me, place, mode }.
 // Quick start for testing: ?go=1&me=tommy&place=sandybay&mode=roam
 import { FAMILY, TEAMS } from './family.js';
+import './hero/fan.js';      // (Jimmy's a superhero fan: it says so on his card)
 import { last as lastClosed } from './blackbox.js';
 import { openBook, count as inBook } from './book.js';
 
