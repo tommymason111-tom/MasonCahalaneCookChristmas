@@ -1,0 +1,3 @@
+FRSS 31s first load: most 1521 MB at 5.9s (page 660, gpu 624, net 82, browser 132); page alone most 662, gpu 624; at the end 1521 (page 660)
+FRSS 31s first play: most 3726 MB at 18.0s (page 883, gpu 2425, net 94, browser 303); page alone most 1074, gpu 2425; at the end 3640 (page 866)
+FRSS 31s ready 5909 all in 6139
