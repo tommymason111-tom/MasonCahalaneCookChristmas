@@ -1,1 +1,3 @@
 X2x 13s SAYS sharper: strips could not be checked
+X2x 72s medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"9.7","first bad guy":"9.7","army":"25.2","five":"25.6"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 5989; pictures 1502, usual 13.8 one in 100 23.3
+X2x 72s PROBLEMS 1 warning sharper: strips could not be checked
