@@ -1,0 +1,18 @@
+bingoph 7s SAYS sharper: strips could not be checked
+bingoph 14s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":7554}
+bingoph 44s 
+word null
+tap true word null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 23 calls 77 s; a line at 11 dabs 8 paints 34
+33 All the threes / 55 Snakes alive / 17 Dancing queen / 31 Get up and run / 36 Three dozen / 8 Garden gate / 30 Flirty thirty / 90 Top of the shop / 25 Christmas Day! / 23 The Lord's my shepherd / 29 Rise and shine / 20 One score
+again play 0
+a thousand games: won 632 calls each 21.7 about 72 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingoph 44s errors 0
+bingoph 44s PROBLEMS 1 warning sharper: strips could not be checked
