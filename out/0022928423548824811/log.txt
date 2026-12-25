@@ -6,3 +6,7 @@ B2a 56s new GARDEN 20 s, turning pictures 1455 usual 5.6 one in 20 8.6 one in 10
 B2a 96s new SUIT AND FIGHT 40 s, turning suit on 11 ms, bad 3 pictures 2809 usual 5.8 one in 20 9.2 one in 100 11.3 worst 24 21 17 over 13.9 0.3% over 25 0 | gaps one in 100 33.2 worst 53
 B2a 113s old in 148 shaders, quality medium, headset true, version 2.128.0
 B2a 113s old opened after 16.2 s
+B2a 133s old FIRST 20 s, turning pictures 1454 usual 5.6 one in 20 8.5 one in 100 11.7 worst 21 19 18 over 13.9 0.3% over 25 0 | gaps one in 100 32.2 worst 51
+B2a 153s old GARDEN 20 s, turning pictures 1622 usual 4.8 one in 20 6.9 one in 100 8.1 worst 18 11 10 over 13.9 0.1% over 25 0 | gaps one in 100 25.1 worst 43
+B2a 193s old SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 2927 usual 5.5 one in 20 9.4 one in 100 11.6 worst 21 20 18 over 13.9 0.4% over 25 0 | gaps one in 100 32.5 worst 42
+B2a 193s PROBLEMS 1 warning sharper: strips could not be checked
