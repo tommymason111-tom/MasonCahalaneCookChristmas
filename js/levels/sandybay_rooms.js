@@ -5,6 +5,7 @@
 // Vertex-coloured pieces go into the Kit (merged); the textured and the shiny ones (oak doors, curtain fabric, tiles,
 // mirrors, chrome) go into the level's Bag by key, one draw each for the whole house. Built at floor level (y = 0).
 import * as THREE from 'three';
+import { louvres } from './joinery.js';
 import { step } from '../pace.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph } from '../geo.js';
@@ -41,12 +42,20 @@ const local = (g, x, y, z, rot) => xf(g, [x, y, z], rot || [0, 0, 0]);
 // AN OAK INTERNAL DOOR (Palermo style: light oak veneer, a groove down each side and seven across between them, a
 // brushed chrome lever on a round rose each side, three chrome hinges), hinged at (hx, hz), its leaf running at angle
 // ang (radians in x-z: 0 = +x, PI/2 = +z) from the hinge, w wide
+// (the leaf: its edges just taken off, and its lines cut in as V grooves: one down each side, seven across between them)
+function grooved(w, h, t) { const T = t / 2, r = 0.002, e = 0.0036, b = 0.0008, dp = 0.0030, xa = 0.13 * w, xb = 0.87 * w, y0 = 0.15, y1 = h - 0.15, pos = [], nor = [], uv = [], hu = w * 7.3 % 1;
+  const quad = (A, side) => { const u = [0, 1, 2].map(i => A[1][i] - A[0][i]), v = [0, 1, 2].map(i => A[3][i] - A[0][i]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n); for (const i of [0, 1, 2, 0, 2, 3]) { const p = A[i]; pos.push(...p); nor.push(n[0] / l, n[1] / l, n[2] / l); uv.push(side === 1 ? p[2] + hu : p[0] + hu, side === 2 ? p[2] + 0.4 : p[1]); } };
+  for (const s of [1, -1]) { const Q = (a, c, z0, z1, z2, z3) => { const A = [[a[0], a[1], s * z0], [c[0], a[1], s * z1], [c[0], c[1], s * z2], [a[0], c[1], s * z3]]; quad(s > 0 ? A : [A[1], A[0], A[3], A[2]], 0); }, F = (x0, ya, x1, yb) => Q([x0, ya], [x1, yb], T, T, T, T);
+    F(r, r, xa - e, h - r); F(xb + e, r, w - r, h - r); F(xa - e, r, xb + e, y0); F(xa - e, y1, xb + e, h - r);
+    for (const x of [xa, xb]) { Q([x - e, y0], [x - b, y1], T, T - dp, T - dp, T); Q([x + b, y0], [x + e, y1], T - dp, T, T, T - dp); }
+    for (let i = 0; i < 8; i++) { const a = y0 + (y1 - y0) * i / 8, c = y0 + (y1 - y0) * (i + 1) / 8; F(xa + e, a + (i ? e : 0), xb - e, c - (i < 7 ? e : 0)); if (i) { Q([xa + e, a - e], [xb - e, a - b], T, T, T - dp, T - dp); Q([xa + e, a + b], [xb - e, a + e], T - dp, T - dp, T, T); } }
+    const O = [[0, 0], [w, 0], [w, h], [0, h]], I = [[r, r], [w - r, r], [w - r, h - r], [r, h - r]]; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, A = [[...O[i], s * (T - r)], [...O[j], s * (T - r)], [...I[j], s * T], [...I[i], s * T]]; quad(s > 0 ? A : [A[1], A[0], A[3], A[2]], 0); } }
+  const R = T - r; quad([[0, 0, -R], [0, 0, R], [0, h, R], [0, h, -R]], 1); quad([[w, 0, R], [w, 0, -R], [w, h, -R], [w, h, R]], 1); quad([[0, h, R], [w, h, R], [w, h, -R], [0, h, -R]], 2); quad([[0, 0, -R], [w, 0, -R], [w, 0, R], [0, 0, R]], 2);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return g; }
 export function oakDoor({ k, W }, hx, hz, ang, w, { h = 2.03, t = 0.04, turn = false } = {}) {
-  const M = basis(hx, hz, ang), G = 0x7a5426, REAL = has(DOORSET);
-  { const g = new THREE.BoxGeometry(w, h, t); g.translate(w / 2, h / 2, 0); g.applyMatrix4(M); bag(W, 'oakDoor', g); }
-  for (const s of [-1, 1]) { const nz = s * (t / 2 + 0.0012);
-    for (const u of [0.13, 0.87]) P(k, new THREE.BoxGeometry(0.007, h - 0.3, 0.002).translate(u * w, h / 2, nz), G, M);
-    for (let i = 1; i <= 7; i++) P(k, new THREE.BoxGeometry(0.74 * w, 0.007, 0.002).translate(w / 2, 0.15 + (h - 0.3) * i / 8, nz), G, M);
+  const M = basis(hx, hz, ang), G = 0x5a3c18, REAL = has(DOORSET);
+  { const g = grooved(w, h, t); g.applyMatrix4(M); bag(W, 'oakDoor', g); P(k, new THREE.BoxGeometry(w - 0.008, h - 0.008, t - 0.0056).translate(w / 2, h / 2, 0), G, M); }      // (and the dark line down in the bottom of its grooves)
+  for (const s of [-1, 1]) {
     if (REAL) continue;      // (its levers and hinges: doorSet below)
     // the lever on its rose (and a thumb-turn / escutcheon under it)
     const ux = w - 0.07;
@@ -192,8 +201,7 @@ export function slidingCupboard({ k }, xw, xf, z0, z1, h, wallCol, { open = fals
   for (let i = 0; i < n; i++) { const zc = z0 + len * ((open && i === 2 ? 1 : i) + 0.5) / n, x = xf - d * (i === 1 ? 0.045 : 0.012) + (open && i === 2 ? d * 0.03 : 0), py = (h - 0.11) / 2 + 0.02, ph = h - 0.11;
     k.box(0.018, ph, pw - 0.05, x, py, zc, PAN);
     for (const s of [-1, 1]) k.box(0.028, ph, 0.028, x + d * 0.005, py, zc + s * (pw / 2 - 0.014), AL);
-    k.box(0.028, 0.028, pw, x + d * 0.005, ph + 0.006, zc, AL); k.box(0.028, 0.028, pw, x + d * 0.005, 0.034, zc, AL); k.box(0.024, 0.026, pw - 0.03, x + d * 0.004, 1.52, zc, AL);
-    k.box(0.004, ph - 0.1, pw * 0.16, x + d * 0.011, py, zc - pw * 0.18, 0xf4f4f2); }
+    k.box(0.028, 0.028, pw, x + d * 0.005, ph + 0.006, zc, AL); k.box(0.028, 0.028, pw, x + d * 0.005, 0.034, zc, AL); k.box(0.024, 0.026, pw - 0.03, x + d * 0.004, 1.52, zc, AL); }
 }
 // what's in the cupboard's open bay (the last third, by the front door): a shelf (hats, a scarf folded, Nan's leaflets,
 // the post), a chrome rail of coats on hangers (Nan's long black puffer, a red mac, a camel coat, a grey fleece), boots
@@ -321,10 +329,10 @@ export function tileBand({ W, T }, axis, c, a0, a1, side, { y1 = 1.2, key = 'til
     run(t, a1); }
 }
 // a grey aluminium venetian blind in a window (axis 'x' = window along x at z = c, d = the room side), mostly down
-export function venetian({ k }, axis, c, a0, a1, yTop, yBot, d, { col = 0xa3a8ad } = {}) {
+export function venetian({ k }, axis, c, a0, a1, yTop, yBot, d, { col = 0xa3a8ad } = {}) { c += d * 0.052;      // (clear of the window's frame and its handles)
   const w = a1 - a0 - 0.02, m = (a0 + a1) / 2, B = (ww, hh, t, a, y, off, cl, rx = 0) => axis === 'x' ? k.box(ww, hh, t, a, y, c + d * off, cl, { rot: [d * rx, 0, 0] }) : k.box(t, hh, ww, c + d * off, y, a, cl, { rot: [0, 0, -d * rx] });
   B(w + 0.01, 0.04, 0.045, m, yTop - 0.02, 0.025, 0xb4b8bc);
-  for (let y = yTop - 0.06; y > yBot; y -= 0.024) B(w, 0.0025, 0.025, m, y, 0.025, col, 0.35);
+  { const ys = []; for (let y = yTop - 0.06; y > yBot; y -= 0.024) ys.push(y); louvres(k, axis, c + d * 0.025, m - w / 2, m + w / 2, ys, d, { col }); }
   B(w, 0.02, 0.03, m, yBot - 0.01, 0.025, 0x9aa0a6);
   for (const u of [-0.32, 0.32]) B(0.003, yTop - yBot, 0.003, m + u * w, (yTop + yBot) / 2, 0.012, 0xdedede);
   B(0.004, 0.75, 0.004, m + w * 0.45, yTop - 0.4, 0.045, 0xe8e8e8); B(0.008, 0.6, 0.008, m - w * 0.45, yTop - 0.35, 0.045, 0xc8ccd0);
