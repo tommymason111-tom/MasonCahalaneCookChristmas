@@ -1,0 +1,21 @@
+outph 9s SAYS sharper: strips could not be checked
+outph 15s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7306}
+outph 28s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+outph 45s 
+seat true club23 club23
+ok  the chair you're sat on stays sat true moved 0.147 {"chairsOut":7,"moved":7,"tipped":7,"bitsFlying":2,"bitsAway":13,"broken":1,"tables":7,"swaying":18,"down":["olive","marge"]}
+ok  walking about in what's landed went 17.6 m; walls met 0 [12.9,1.6,3.2] way out true
+doors open 1.5 a shot at them from outside ends [6.13,1.05,1.8] wall
+ok  open: in it goes [6.13,1.05,1.8]
+ok  shut: it stops [14.15,1.37,1.8]
+out of doors: 6
+ok  a neighbour outside hettie
+ok  blast outside up by 0.6 went 0.9 m; up again after 3.4
+ok  bounce outside up by 0.7 went 6.7 m; up again after 4.5
+ok  found by a shot 5.85
+ok  shot outside up by 0 went 0.7 m; up again after 2.4
+restart before {"chairsOut":3,"moved":11,"tipped":11,"bitsFlying":3,"bitsAway":12,"broken":0,"tables":10,"swaying":18,"down":[]} same things false
+9 ok, 0 not []
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+outph 45s errors 0
+outph 45s PROBLEMS 1 warning sharper: strips could not be checked
