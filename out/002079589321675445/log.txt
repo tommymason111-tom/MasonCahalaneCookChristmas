@@ -1,0 +1,8 @@
+Vpic_questsbout 18s in
+Vpic_questsbout 30s deck_out 12106
+Vpic_questsbout 31s deck_rail 1420
+Vpic_questsbout 33s front 1846
+Vpic_questsbout 36s back 2733
+Vpic_questsbout 38s through 1788
+Vpic_questsbout 40s door_in 2306
+Vpic_questsbout 40s PROBLEMS 1 warning sharper: strips could not be checked

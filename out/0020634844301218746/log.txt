@@ -1,5 +1,0 @@
-Ntvq2 50s {"before":false,"got":false,"near":true,"d":2.4040798641734598,"keep":true}
-Ntvq2 54s {"out":["quiz"],"pictures":434,"painted":92,"sent":91,"both":0,"paintMs":[2.6,0.3],"otherMs":[1.4,0]}
-Ntvq2 59s {"n":20697,"worst":["5.6 0 1 goodnight 0.3 cut","5.5 0 0 queues 1.6 ","4.5 0 1 nearly 25.1 ","4.3 0 1 ghosts 0.3 cut","3.8 0 0 pigeons 22.6 ","3.8 0 0 bodge 23.8 ","3.7 0 1 duchess 24.7 ","3.2 0 1 bargain 8.8 ","3 0 1 pigeons 0.3 cut","3 0 1 away 0.3 cut"],"p99":0.6,"p95":0.2,"mean":0.039}
-Ntvq2 59s errors 1
-Ntvq2 60s PROBLEMS 1 warning sharper: strips could not be checked
