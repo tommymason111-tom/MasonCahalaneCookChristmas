@@ -1,0 +1,9 @@
+rb_s2 8s SAYS sharper: strips could not be checked
+rb_s2 51s ready-made: {} agent Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36
+rb_s2 51s fetched: 
+rb_s2 51s cracks: lit 0 different 0 most 0 | lit 0 different 0 most 0 | lit 0 different 0 most 0
+rb_s2 51s behind the coats: lit 0 different 0 most 0 | lit 0 different 0 most 0 | lit 0 different 0 most 0
+rb_s2 51s going fast: lit 0 different 0 most 0 | lit 0 different 0 most 0 | lit 0 different 0 most 0
+rb_s2 51s snowing: lit 0 different 0 most 0 | lit 0 different 0 most 0
+rb_s2 51s snow lying: lit 0 different 0 most 0 | lit 0 different 0 most 0
+rb_s2 51s PROBLEMS 1 warning sharper: strips could not be checked
