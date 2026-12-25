@@ -1,2 +1,0 @@
-sph 18s {"ms":6.5,"ms2":5.7,"cast":"lisa 7.7,-2.4 | joan 6.0,-1.9 | charli 7.5,1.9 | karen 4.3,0.4 | paul 6.4,-2.7 | michael 1.3,-1.0 | sophie 7.0,-2.4 | jimmy 5.9,-3.1","extras":null,"again":3.7}
-sph 18s PROBLEMS 1 warning sharper: strips could not be checked
