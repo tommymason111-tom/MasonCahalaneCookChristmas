@@ -1,0 +1,26 @@
+mumA 89s 26.6 michael: That's Mum. She borrowed next door's. [null]
+mumA 89s --- 58.3 RINGS (remote) 
+mumA 89s 58.9 michael: Hang on. That's my mum. [ringing]
+mumA 89s 60.1 paul: chatter [ringing]
+mumA 89s 62.7 michael: Hello, Mum! Yes, it's me. [talk]
+mumA 89s 67.3 michael: Which button have you pressed? [talk]
+mumA 89s 68.5 tommy: chatter [talk]
+mumA 89s 70.8 charli: Aww! Hello, Michael's mum! [talk]
+mumA 89s 74.1 michael: That was Charli, Mum. ...She says haven't you grown. [talk]
+mumA 89s 75.9 sophie: chatter [talk]
+mumA 89s 79.9 michael: And what's it doing now? [talk]
+mumA 89s 82.4 joan: chatter [talk]
+mumA 89s 84.7 jimmy: chatter [talk]
+mumA 89s 85.4 michael: Is it on at the wall, Mum? [talk]
+mumA 89s 89.5 karen: chatter [talk]
+mumA 89s 90.4 paul: Nineteen quid to Krakow! I've found you one. [talk]
+mumA 89s 91.0 michael: There you are! No, YOU fixed it. I only asked. [talk]
+mumA 89s 95.1 charli: Dad, that takes off at four in the morning. [talk]
+mumA 89s 97.0 michael: All right, Mum. Love you. Bye. Bye. Bye-bye. Bye. [talk]
+mumA 89s 99.8 paul: You're not paying for the SLEEP, are you? [talk]
+mumA 89s 103.5 tommy: chatter [putaway]
+mumA 89s --- 104.2 over: 45.8 s, next in 262, 0 phones out, armLate false lookOv null talkIn false
+mumA 89s 104.4 charli: It goes from Aberdeen. [null]
+mumA 89s talking 39 s, nearest he came to you 1.98 m, in a doorway 0.0 s, frames wrong 0; update 8.8 us a frame, worst 5.90 ms; people: 
+mumA 89s slow ones (ms): 5.9 null/undefined/undefined   0.1 | 2.2 talk/saying/-1 talk her 66.0 | 1.4 talk/say/4 talk saying 97.0 | 1.2 null/undefined/undefined   0.1 | 1.1 talk/say/2 talk saying 85.4
+mumA 89s no errors
