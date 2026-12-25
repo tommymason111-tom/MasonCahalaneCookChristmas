@@ -1,0 +1,3 @@
+// the counter from straight above and from where you stand, to see what's where. ba_top.js LABEL
+module.exports = async (o) => { const pg = await require('./ba_kit.js').up(o, { pics: true }), V = o;
+  for (const [n, f, a] of [['top1', [3.95, 2.0, -1.45], [3.92, 1.03, -1.4501]], ['top2', [3.95, 2.0, -2.45], [3.92, 1.03, -2.4501]], ['top3', [3.95, 2.0, -3.5], [3.92, 1.03, -3.5001]], ['top4', [3.95, 2.0, -6.9], [3.92, 1.03, -6.9001]], ['eye1', [4.75, 1.62, -1.7], [3.85, 1.05, -1.6]], ['eye2', [4.75, 1.62, -2.6], [3.85, 1.05, -2.6]], ['eye4', [4.75, 1.62, -6.9], [3.85, 1.05, -6.9]]]) await pg.snap(n, `EYES({ W: 1100, HH: 800, fov: 52, from: W(${f}), at: W(${a}) })`); };
