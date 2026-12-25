@@ -1,0 +1,4 @@
+N2sh1 18s in: 153 shaders
+N2sh1 58s 204 after 40 s, 202 different, 10.1 MB of words
+N2sh1 58s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
