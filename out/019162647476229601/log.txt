@@ -1,2 +1,0 @@
-LsmP 28s {"ms":9.5,"ms2":8.3,"cast":"lisa -2.3,-7.4 | joan -2.2,-5.9 | charli -2.9,-4.4 | karen -2.8,-6.5 | paul -6.1,-15.3 | michael -4.0,-4.5 | sophie 3.0,-13.4 | jimmy -5.2,-15.8","extras":null,"again":6}
-LsmP 28s no errors
