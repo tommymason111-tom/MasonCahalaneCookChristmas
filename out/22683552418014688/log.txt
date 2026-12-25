@@ -1,0 +1,194 @@
+plg_now 14s BEFORE SAYS sharper: strips could not be checked
+plg_now 155s BEFORE quiet 120 s, xr true, ready: sugar 26.1, mincepie 33.5, party 45.5, globe 46.9, wardrobe 52.2, telly 52.8, cheats 53.1, scanner 61.5, wrap 64.5, shiny 65.2 | places in: none
+  longest pieces: 74.8 scanner_shapes.js:32<scanner.js:28<extras.js:36
+    12.7 antics_props.js:113<antics.js:41
+    10.8 antics_props.js:113<antics.js:41
+    10.8 beach_shapes.js:111<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+    10.5 antics_props.js:113<antics.js:41<antics.js:273<main.js:1081<main.js:227
+    9.9 antics_props.js:113<antics.js:41
+    9.7 wardrobe.js:26<wardrobe.js:57<trunk.js:13
+    8.6 beach_shapes.js:112<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+    8.3 wardrobe.js:57<trunk.js:13
+    8.1 beach_shapes.js:117<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+    8.0 beach_shapes.js:27<beach_shapes.js:29<beach_shapes.js:222<beach_shapes.js:225<beach.js:28
+    7.9 antics_props.js:113<antics.js:41
+    7.8 scanner_shapes.js:36<scanner.js:28<extras.js:36
+    7.5 beach_shapes.js:134<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+    7.2 antics_props.js:113<antics.js:41
+    7.1 scanner_shapes.js:35<scanner.js:28<extras.js:36
+    6.7 beach_shapes.js:135<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+    6.4 beach_shapes.js:111<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+    6.4 beach_shapes.js:117<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+    6.1 antics_props.js:113<antics.js:41
+    6.1 wardrobe.js:58<trunk.js:13
+    5.6 antics_props.js:113<antics.js:41
+    5.6 antics_props.js:113<antics.js:41
+    5.2 beach_shapes.js:134<beach_shapes.js:224<beach.js:28<suitcase.js:34<extras.js:36
+  the page held up longest: 1804@54.9 708@54.2 409@58.0 393@56.7 156@68.7 129@12.1 120@57.1 120@9.2 118@53.8 116@33.1 107@12.0 105@57.3 102@1.5 100@60.3
+plg_now 155s BEFORE THE GADGETS ALL TOLD 1012 ms of the page, of 74.5 s it was busy
+plg_now 155s BEFORE BY FILE, ms with all it calls 
+    321 xmas/extras/extras.js
+    256 xmas/extras/beach_shapes.js
+    251 xmas/antics_props.js
+    174 xmas/extras/wood_look.js
+    123 xmas/extras/scanner.js
+    108 xmas/hero/trunk.js
+    92 xmas/extras/stickers.js
+    72 xmas/dream/leap_shape.js
+    58 xmas/extras/scanner_shapes.js
+    53 xmas/extras/wardrobe.js
+    49 xmas/extras/mincepie.js
+    48 xmas/dream/dream.js
+    45 xmas/extras/scanner_prices.js
+    39 xmas/extras/shiny.js
+    39 xmas/extras/wrap.js
+    35 xmas/extras/party.js
+    33 xmas/extras/popup.js
+    33 xmas/extras/wood_sounds.js
+    31 xmas/dream/steal.js
+    30 xmas/antics.js
+    29 xmas/extras/wrap_shapes.js
+    28 xmas/extras/suitcase.js
+    24 xmas/extras/telly.js
+    9 xmas/extras/globe.js
+    9 xmas/extras/sugar.js
+    7 xmas/extras/cheats.js
+    5 xmas/extras/away.js
+    5 xmas/extras/beach.js
+    2 xmas/extras/held.js
+    2 xmas/extras/mincepie_shapes.js
+    1 xmas/extras/snowfall.js
+plg_now 155s BEFORE BY FUNCTION 
+    250 xmas/antics_props.js ahead:113
+    177 xmas/extras/extras.js update:52
+    121 xmas/extras/scanner.js load:25
+    110 xmas/extras/wood_look.js snowy:180
+    99 xmas/hero/trunk.js find:18
+    91 xmas/extras/stickers.js find:19
+    84 xmas/extras/extras.js load:34
+    72 xmas/extras/extras.js ready:74
+    64 xmas/antics_props.js P:45
+    58 xmas/extras/beach_shapes.js cells:27
+    55 xmas/extras/scanner_shapes.js gun:26
+    54 xmas/extras/stickers.js seg:21
+    52 xmas/extras/beach_shapes.js further:109
+    51 xmas/extras/wood_look.js toLine:24
+    50 xmas/antics_props.js :20
+    48 xmas/extras/wood_look.js ground:28
+    47 xmas/extras/scanner_shapes.js slab:16
+    47 xmas/antics_props.js fit:16
+    46 xmas/extras/beach_shapes.js things:115
+    44 xmas/hero/trunk.js hit:20
+    42 xmas/extras/scanner_prices.js drawSheet:29
+    42 xmas/dream/dream.js update:54
+    38 xmas/extras/shiny.js load:61
+    38 xmas/extras/wrap.js load:28
+    37 xmas/extras/scanner_prices.js fit:27
+    35 xmas/extras/party.js load:31
+    35 xmas/extras/wood_look.js build:147
+    34 xmas/extras/mincepie.js update:134
+    32 xmas/extras/wood_sounds.js one:20
+    30 xmas/extras/wood_sounds.js pump:19
+    29 xmas/dream/steal.js update:32
+    29 xmas/extras/beach_shapes.js sand:129
+    28 xmas/extras/popup.js update:67
+    27 xmas/antics_props.js glove:103
+    27 xmas/extras/suitcase.js load:24
+    26 xmas/extras/mincepie.js look:170
+    26 xmas/antics_props.js case:71
+    26 xmas/extras/beach_shapes.js beach:221
+    24 xmas/extras/beach_shapes.js bush:98
+    24 xmas/hero/trunk.js clear:36
+    23 xmas/extras/wardrobe.js shine:75
+    22 xmas/extras/mincepie.js place:187
+    22 xmas/extras/wardrobe.js update:126
+    22 xmas/dream/leap_shape.js leaf:39
+    21 xmas/extras/telly.js load:14
+    21 xmas/extras/party.js button:40
+    21 xmas/antics_props.js trolley:88
+    21 xmas/dream/leap_shape.js v:30
+    21 xmas/hero/trunk.js flood:36
+    20 xmas/extras/shiny.js bucket:229
+    20 xmas/antics_props.js pad:102
+    20 xmas/extras/wood_look.js path:25
+    19 xmas/dream/steal.js onFoot:48
+    18 xmas/antics.js get:39
+    18 xmas/antics_props.js vac:56
+    17 xmas/extras/beach_shapes.js palm:61
+    16 xmas/extras/beach_shapes.js sandPicture:28
+    16 xmas/dream/leap_shape.js turned:59
+    15 xmas/extras/beach_shapes.js bumps:25
+    14 xmas/extras/mincepie.js load:42
+    14 xmas/antics_props.js bar:88
+    14 xmas/antics_props.js :26
+    14 xmas/dream/leap_shape.js ball:64
+    13 xmas/extras/wood_look.js trees:169
+    13 xmas/extras/telly.js hook:20
+    13 xmas/dream/leap_shape.js row:60
+    12 xmas/extras/beach_shapes.js made:222
+    12 xmas/antics.js update:272
+    12 xmas/extras/wrap_shapes.js :25
+    12 xmas/extras/wrap_shapes.js tagTex:24
+    12 xmas/antics_props.js drone:64
+    11 xmas/extras/beach_shapes.js shore:10
+    11 xmas/antics_props.js :31
+    10 xmas/extras/beach_shapes.js rock:96
+    10 xmas/extras/beach_shapes.js seaPicture:29
+    9 xmas/dream/steal.js find:61
+    9 xmas/extras/beach_shapes.js caseShapes:206
+    9 xmas/extras/party.js makingBall:64
+    9 xmas/extras/party.js tint:42
+    9 xmas/extras/sugar.js update:26
+    9 xmas/extras/wood_look.js breath:18
+    8 xmas/extras/popup.js fade:97
+    8 xmas/extras/beach_shapes.js art:222
+    7 xmas/dream/leap_shape.js quad:35
+    7 xmas/extras/beach_shapes.js castle:177
+    7 xmas/extras/wardrobe.js :76
+    7 xmas/extras/wrap_shapes.js loop:48
+    7 xmas/extras/wrap_shapes.js ribbonGeo:46
+    7 xmas/extras/beach_shapes.js halfCase:190
+    7 xmas/extras/beach_shapes.js writing:41
+plg_now 155s BEFORE WHERE IT GOES 
+    66 xmas/extras/extras.js update:52 <- update
+    54 xmas/extras/beach_shapes.js cells:27 <- cells
+    51 xmas/extras/wood_look.js toLine:24 <- toLine
+    48 xmas/antics_props.js P:45 <- P
+    46 xmas/antics_props.js fit:16 <- measureText
+    46 xmas/extras/wood_look.js snowy:180 <- snowy
+    41 xmas/hero/trunk.js hit:20 <- hits
+    37 xmas/extras/scanner_prices.js fit:27 <- measureText
+    32 xmas/extras/extras.js ready:74 <- texSubImage2D
+    30 xmas/hero/trunk.js find:18 <- find
+    28 xmas/extras/wood_sounds.js one:20 <- fetch
+    28 xmas/extras/stickers.js find:19 <- find
+    26 xmas/extras/extras.js ready:74 <- traverse
+    23 xmas/extras/wood_look.js build:147 <- build
+    21 xmas/hero/trunk.js flood:36 <- flood
+    20 xmas/extras/popup.js update:67 <- update
+    18 xmas/extras/stickers.js seg:21 <- seg
+    18 xmas/dream/leap_shape.js v:30 <- v
+    15 xmas/extras/scanner_shapes.js slab:16 <- dot
+    15 xmas/extras/wardrobe.js update:126 <- update
+    14 xmas/extras/beach_shapes.js sand:129 <- sand
+    13 xmas/extras/wood_look.js trees:169 <- trees
+    12 xmas/extras/wardrobe.js shine:75 <- shine
+    12 xmas/dream/dream.js update:54 <- update
+    11 xmas/extras/stickers.js seg:21 <- distanceTo
+    11 xmas/extras/stickers.js seg:21 <- length
+    11 xmas/extras/beach_shapes.js shore:10 <- shore
+    11 xmas/dream/leap_shape.js leaf:39 <- leaf
+    11 xmas/extras/mincepie.js place:187 <- place
+    11 xmas/extras/beach_shapes.js sandPicture:28 <- sandPicture
+    11 xmas/extras/scanner_shapes.js slab:16 <- toCreasedNormals
+    10 xmas/dream/steal.js update:32 <- update
+    10 xmas/antics_props.js ahead:113 <- step
+    10 xmas/antics.js update:272 <- update
+    9 xmas/extras/beach_shapes.js bumps:25 <- bumps
+    9 xmas/dream/steal.js find:61 <- find
+    9 xmas/extras/scanner_shapes.js slab:16 <- slab
+    9 xmas/extras/sugar.js update:26 <- update
+    9 xmas/antics_props.js ahead:113 <- getX
+    9 xmas/dream/leap_shape.js row:60 <- row
+plg_now 155s BEFORE fetched ready/jimmy.38daa2d627.bin 1086K, family/astc/jimmy.lo.tex 715K, family/astc/jimmy.glb 478K, family/astc/tommy.hi.tex 5814K, family/astc/lisa.hi.tex 7674K, parked/see3.tex 369K, folk/astc/hazel.lo.tex 1023K, folk/astc/hazel.glb 261K, voices/dot.bin 269K, voices/dot_rude.bin 115K, ready/hazel.792e3e6e3a.bin 422K, family/astc/charli.hi.tex 7156K, things/scooter.geo.tex 261K, things/scooter.lo.tex 500K, folk/astc/basil.lo.tex 1074K, folk/astc/basil.glb 296K, voices/barry.bin 286K, voices/barry_rude.bin 122K, ready/basil.5e0342a2f8.bin 563K, theme/mighty.opus 579K, things/hungsb.geo.tex 87K, things/hungsb.lo.tex 1137K, theme/tinsel.opus 523K, folk/astc/myrtle.hi.tex 1356K, theme/snow.opus 676K, folk/astc/hazel.hi.tex 1159K, sounds/ouch/m_blurgh1.mp3 6K, theme/sunny.opus 642K, sounds/ouch/m_gasp1.mp3 6K, folk/astc/jasmine.lo.tex 1110K, folk/astc/jasmine.glb 261K, sounds/ouch/m_long1.mp3 13K, sounds/ouch/m_shriek1.mp3 5K, sounds/ouch/m_yelp1.mp3 5K, voices/ivy.bin 472K, voices/ivy_rude.bin 123K, folk/astc/basil.hi.tex 1381K, ready/jasmine.6ac1aa1a2f.bin 444K, suits/mighty.geo 326K, sounds/ouch/n_ooh1.mp3 6K, suits/mighty.tex 3367K, sounds/ouch/n_up1.mp3 10K, sounds/ouch/n_whee1.mp3 12K, sounds/ouch/w_blurgh1.mp3 5K, sounds/ouch/w_gasp1.mp3 4K, suits/tinsel.geo 410K, sounds/ouch/w_long1.mp3 14K, suits/tinsel.tex 3577K, sounds/ouch/w_shriek1.mp3 4K, sounds/ouch/w_yelp1.mp3 2K, sounds/ouch/m_blurgh2.mp3 6K, suits/snow.geo 321K, folk/crowd/core_myrtle.bin 546K, folk/crowd/park_myrtle.bin 97K, sounds/ouch/m_long2.mp3 12K, suits/snow.tex 2944K, sounds/ouch/m_up2.mp3 11K, ready/myrtle.eb950d22f1.bin 453K, sounds/ouch/m_wah2.mp3 16K, sounds/ouch/m_yelp2.mp3 6K, suits/sunny.geo 326K, sounds/ouch/n_ooh2.mp3 5K, suits/sunny.tex 3323K, sounds/ouch/w_blurgh2.mp3 6K, sounds/ouch/w_gasp2.mp3 4K, sounds/ouch/w_up2.mp3 13K, sounds/ouch/w_wah2.mp3 12K, folk/astc/jasmine.hi.tex 1250K, sounds/ouch/w_yelp2.mp3 2K, family/astc/jimmy.hi.tex 5470K, sounds/ouch/m_groan3.mp3 14K, sounds/ouch/m_oof3.mp3 3K, suits/trunk.geo 191K, suits/trunk.webp 320K, folk/crowd/core_alder.bin 530K, folk/crowd/park_alder.bin 86K, sounds/ouch/m_ow3.mp3 6K, sounds/ouch/m_wah3.mp3 12K, folk/astc/alder.lo.tex 1129K, folk/astc/alder.glb 280K, sounds/ouch/m_yelp3.mp3 2K, sounds/ouch/n_ooh3.mp3 4K, folk/astc/alder.hi.tex 1308K, surfaces/both.hi.tex 1817K, sounds/ouch/w_groan3.mp3 13K, ready/alder.183e9a3102.bin 485K, sounds/ouch/w_oof3.mp3 2K, surfaces/finish.hi.tex 580K, sounds/ouch/w_ow3.mp3 4K, surfaces/mirrors_sb.hi.tex 2378K, sounds/ouch/w_wah3.mp3 13K, sounds/ouch/w_yelp3.mp3 3K, surfaces/sandybay.hi.tex 11103K, sounds/ouch/m_groan4.mp3 9K, sounds/ouch/m_oof4.mp3 5K, sounds/ouch/m_wah4.mp3 11K, sounds/ouch/m_yelp4.mp3 2K, suits/tinsel.geo 410K, suits/tinsel.tex 3577K, sounds/ouch/n_ooh4.mp3 3K, sounds/ouch/w_groan4.mp3 12K, sounds/ouch/w_oof4.mp3 5K, sounds/ouch/w_ow4.mp3 8K, things/greens.hi.tex 707K, sounds/ouch/w_wah4.mp3 8K, things/firs.hi.tex 311K, things/cars.hi.tex 10408K, sounds/ouch/w_yelp4.mp3 3K, sounds/ouch/m_oof5.mp3 12K, sounds/ouch/m_wah5.mp3 10K, sounds/ouch/n_ooh5.mp3 3K, light/tewkes_sky.webp 56K, sounds/ouch/w_groan5.mp3 9K, sounds/ouch/w_wah5.mp3 7K, sounds/ouch/w_yelp5.mp3 5K, things/both.hi.tex 20786K, parked/see2.tex 345K, suits/snow.geo 321K, suits/snow.tex 2944K, parked/see4.tex 367K, folk/crowd/core_hazel.bin 520K, folk/crowd/park_hazel.bin 103K, parked/see1.tex 370K, ready/hazel.792e3e6e3a.bin 422K, things/seatssb.hi.tex 5346K, folk/crowd/round_hazel.bin 131K, folk/crowd/stroll_hazel.bin 177K, folk/crowd/family_hazel.bin 198K, things/sandybay.hi.tex 28283K, folk/crowd/round_basil.bin 134K, folk/crowd/stroll_basil.bin 132K, folk/crowd/family_basil.bin 193K, sounds/teddy/bark1.mp3 4K, sounds/teddy/bark2.mp3 4K, folk/crowd/core_basil.bin 537K, sounds/teddy/bark3.mp3 4K, sounds/teddy/barks.mp3 11K, folk/crowd/park_basil.bin 89K, sounds/teddy/barks2.mp3 6K, sounds/teddy/yip.mp3 5K, sounds/teddy/growl1.mp3 13K, sounds/teddy/growl2.mp3 13K, ready/basil.5e0342a2f8.bin 563K, sounds/teddy/whine.mp3 9K, sounds/teddy/pant.mp3 17K, sounds/teddy/sniff.mp3 10K, teddy/teddy.hi.tex 3328K, folk/crowd/round_myrtle.bin 136K, folk/crowd/stroll_myrtle.bin 238K, things/scooter.hi.tex 1253K, things/hungsb.hi.tex 3246K, park/park.hi.tex 23378K, folk/crowd/round_jasmine.bin 137K, folk/crowd/stroll_jasmine.bin 234K, folk/crowd/family_jasmine.bin 196K, ready/jasmine.6ac1aa1a2f.bin 444K, folk/crowd/core_jasmine.bin 538K, folk/crowd/park_jasmine.bin 99K, light/sandybay_out.hi.lit 144K, park/builds.tex 895K, park/builds.sheet.tex 226K, folk/crowd/core_rowan.bin 514K, folk/crowd/park_rowan.bin 151K, folk/astc/rowan.lo.tex 1134K, folk/astc/rowan.glb 288K, folk/astc/rowan.hi.tex 1401K, ready/rowan.b58df7652e.bin 515K, sounds/wood/through.mp3 20K, sounds/wood/f1.mp3 23K, sounds/wood/wood.mp3 71K, sounds/wood/bleat.mp3 7K, sounds/wood/f2.mp3 42K, sounds/wood/lampon.mp3 15K, sounds/wood/ice.mp3 13K, sounds/wood/f14.mp3 20K, sounds/wood/m1.mp3 29K, sounds/wood/b1.mp3 26K, wood/wood.bin 1468K, sounds/wood/sledge.mp3 28K, sounds/wood/f3.mp3 26K, sounds/wood/f5.mp3 25K, sounds/wood/q1.mp3 20K, sounds/wood/q2.mp3 32K, sounds/wood/q3.mp3 34K, sounds/wood/blizzard.mp3 21K, sounds/wood/splat.mp3 5K, sounds/wood/f6.mp3 20K, sounds/wood/q4.mp3 19K, sounds/wood/q5.mp3 21K, sounds/wood/q6.mp3 18K, sounds/wood/m2.mp3 19K, sounds/wood/b3.mp3 16K, sounds/wood/roar.mp3 37K, sounds/wood/snowfall.mp3 12K, suits/sunny.geo 326K, suits/sunny.tex 3323K, sounds/wood/q7.mp3 45K, sounds/wood/flee.mp3 32K, sounds/wood/snort.mp3 9K, sounds/wood/l1.mp3 38K, sounds/wood/l2.mp3 42K, sounds/wood/rumble.mp3 23K, sounds/wood/bloom.mp3 40K, sounds/wood/l4.mp3 31K, sounds/wood/m3.mp3 27K, sounds/wood/f7.mp3 24K, sounds/wood/b7.mp3 10K, sounds/wood/f8.mp3 26K, sounds/wood/l6.mp3 23K, sounds/wood/l5.mp3 30K, sounds/wood/b2.mp3 18K, sounds/wood/q8.mp3 17K, sounds/wood/b4.mp3 34K, sounds/wood/b5.mp3 24K, sounds/wood/b6.mp3 23K, sounds/wood/f10.mp3 33K, sounds/wood/f11.mp3 23K, sounds/wood/f12.mp3 23K, sounds/wood/f13.mp3 20K, sounds/wood/f4.mp3 27K, sounds/wood/f9.mp3 26K, sounds/wood/l10.mp3 29K, sounds/wood/l3.mp3 32K, sounds/wood/l7.mp3 40K, sounds/wood/l8.mp3 33K, sounds/wood/l9.mp3 35K, sounds/wood/m4.mp3 36K, sounds/wood/m5.mp3 20K, sounds/wood/m6.mp3 28K, sounds/wood/q10.mp3 23K, sounds/wood/q9.mp3 23K, folk/crowd/stroll_alder.bin 212K, folk/crowd/family_alder.bin 198K, folk/crowd/family_rowan.bin 179K
+plg_now 156s BEFORE which {} tier medium
