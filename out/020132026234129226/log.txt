@@ -1,0 +1,2 @@
+JetapSp 52s [{"d":1.1,"hit":["Tommy's headset",1.39],"dist":1.45,"in":true,"can":true,"v":[0,0],"held":false,"hint":[""]},{"d":0.8,"hit":["Tommy's headset",1.2],"dist":0.79,"in":true,"can":true,"v":[0,0],"held":true,"hint":[""]}]
+JetapSp 52s no errors
