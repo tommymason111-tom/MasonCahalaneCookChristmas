@@ -8,7 +8,7 @@
 //   WHIRL    both hands up in the air and both triggers: smoke all round the room, and everything's back where it lives
 //   HAT      reach up to your head and squeeze: snow_hat.js
 // In a headset it's one clean change of view: no rush, nothing goes dark, and you're still facing the same way.
-import * as THREE from 'three';
+import * as THREE from 'three'; import { picture } from '../../pace.js';
 import { Smoke, spotMat, trailGeo, trailMat } from './snow_look.js'; import { Hat } from './snow_hat.js'; import { Folk, thing } from './folk.js'; import { More } from './snow_more.js'; import { spot } from './spot.js';
 import { fxBus } from '../../audio.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _go = V(), clamp = THREE.MathUtils.clamp;
@@ -34,9 +34,10 @@ export default class Snow {
     this.mark = new THREE.Mesh(this.mg = new THREE.CircleGeometry(1, 48), this.mm = spotMat()); this.string = new THREE.Mesh(this.sg = trailGeo(), this.sm = trailMat()); for (const [m, n] of [[this.mark, 'the spot'], [this.string, 'the string']]) { m.name = 'vanishing: ' + n; m.visible = false; m.userData.live = true; m.raycast = () => {}; m.renderOrder = 10; S.add(m); } this.string.frustumCulled = false; this.mark.rotation.x = -Math.PI / 2;
     // (and one for whoever's about to be swapped)
     this.who = this.mark.clone(); this.who.scale.setScalar(0.55); this.who.visible = false; S.add(this.who);
-    await this.hat.load(); const all = new THREE.Group(); for (const m of [K.mesh, this.mark, this.string]) { const q = new THREE.Mesh(m.geometry, m.material); q.frustumCulled = false; all.add(q); } await this.H.ready(all); all.clear(); }
+    await picture(); this.hat.build(); await picture(); const all = new THREE.Group(); for (const m of [K.mesh, this.mark, this.string]) { const q = new THREE.Mesh(m.geometry, m.material); q.frustumCulled = false; all.add(q); } await this.H.ready(all); all.clear(); this.rest = this.hat.ready(); }      // (the smoke he goes in first; rest: what's in his hat, after it)
   on() { this.live = true; this.pace = this.H.g.player.speedMul; this.H.g.player.speedMul = QUICK; this.smoke.puff(this.B.pos, 1, true); poof(0.7); }
-  off() { this.live = false; if (this.H.g.player.speedMul === QUICK) this.H.g.player.speedMul = this.pace || 1; this.by = null; for (const [c, t] of this.held) this.folk.free(c); this.held = []; this.hat.off(); this.more.off(); for (const m of [this.mark, this.string, this.who]) if (m) m.removeFromParent(); for (const o of [this.mg, this.mm, this.sg, this.sm]) o && o.dispose(); if (this.smoke) this.smoke.dispose(); }
+  off() { this.live = false; if (this.H.g.player.speedMul === QUICK) this.H.g.player.speedMul = this.pace || 1; this.by = null; for (const [c, t] of this.held) this.folk.free(c); this.held = []; this.hat.off(); this.more.off(); for (const m of [this.mark, this.string, this.who]) if (m) m.visible = false; if (this.smoke) { this.smoke.till = 0; this.smoke.mesh.visible = false; } }
+  dispose() { this.hat.dispose(); for (const m of [this.mark, this.string, this.who]) if (m) m.removeFromParent(); for (const o of [this.mg, this.mm, this.sg, this.sm]) o && o.dispose(); if (this.smoke) this.smoke.dispose(); }
 
   press(h, k) {
     if (k === 'trigger') { const high = (q) => q.here && q.palm.y > this.H.eye.y + 0.12; if (high(h) && high(this.H.hands[1 - h.i]) && !this.hat.by) { this.up[h.i] = true; if (this.up[1 - h.i]) { this.up[0] = this.up[1] = false; this.more.storm(); } return true; } this.by = h; this.look = 0; this.find(); return true; } if (this.hat.dips(h)) return this.hat.pull(h); if (this.hat.reach(h)) return this.hat.doff(h); if (this.H.raid.now && this.H.raid.now.grip(h, h.palm, h.aim)) return true; const c = this.folk.aimed(h); if (c) return this.swap(c, h); const q = thing(this.H, h.palm, h.aim); return q ? this.more.steal(q, h) : false; }
