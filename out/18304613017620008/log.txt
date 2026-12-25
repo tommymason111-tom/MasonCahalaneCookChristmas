@@ -1,0 +1,6 @@
+try2 3s 
+try2 17s 
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /tmp/pyfar/bin/python3 -m pip install --upgrade pip
+
+try2 17s python there after 17 s, cores 4
