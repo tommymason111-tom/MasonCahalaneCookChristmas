@@ -1,1 +1,165 @@
 fe_b 15s console sharper: strips could not be checked
+fe_b 28s up {"state":"here","ms":13702,"worst":15.7,"over40":0,"head":1.62}
+fe_b 29s daiquiri 0 glass | Get the big curvy glass |  hand |  
+fe_b 30s daiquiri 0 glass | Stand it on the black mat |  hand | glass 
+fe_b 31s daiquiri 1 ice | Lift the lid off the ice |  hand |  
+fe_b 31s daiquiri 1 ice | Pick up the ice scoop |  hand |  
+fe_b 33s daiquiri 1 ice | Push the scoop into the ice |  hand | scoop 
+fe_b 33s daiquiri 1  | Tip the ice into the blender | auto  | scoop (waiting)
+fe_b 33s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 33s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 33s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 34s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 34s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 34s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 34s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 35s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 35s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 35s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 35s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 35s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 36s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 36s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 36s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 36s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 36s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 37s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 37s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 37s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 37s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 38s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 38s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 38s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 38s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 38s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 39s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 39s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 39s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 39s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 40s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 40s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 40s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 40s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 40s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 41s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 41s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 41s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 41s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 41s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 42s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 42s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 42s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 42s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 43s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 43s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 43s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 43s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 43s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 44s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 44s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 44s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 44s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 45s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 45s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 45s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 45s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 46s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 46s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 46s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 46s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 46s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 47s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 47s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 47s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 47s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 48s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 48s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 48s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 48s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 49s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 49s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 49s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 49s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 50s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 50s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 50s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 50s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 50s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 51s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 51s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 51s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 51s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 52s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 52s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 52s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 52s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 52s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 53s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 53s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 53s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 53s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 54s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 54s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 54s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 54s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 54s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 55s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 55s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 55s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 55s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 56s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 56s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 56s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 56s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 56s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 57s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 57s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 57s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 57s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 58s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 58s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 58s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 58s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 58s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 59s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 59s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 59s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 59s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 60s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 60s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 60s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 60s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 60s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 61s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 61s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 61s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 61s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 61s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 62s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 62s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 62s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 62s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 63s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 63s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 63s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 63s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 64s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 64s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 64s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 64s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 65s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 65s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 65s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 65s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 66s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 66s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 66s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 66s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 67s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 67s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 67s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 67s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 68s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 68s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
+fe_b 68s daiquiri 2 drop | Pick up a strawberry |  hand |  
+fe_b 68s daiquiri 2 drop | Lift the lid off the strawberries |  hand |  
