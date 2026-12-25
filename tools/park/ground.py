@@ -11,7 +11,7 @@ def stones(s, n, rad, seed, layers=4, deep=0.003, squash=(0.65, 1.0), how=5, dom
         for m in range(5): a = ca0[j] + m * 2 * np.pi / 5; e = np.maximum(e, (u * np.cos(a) + v * np.sin(a)) / cut[j, m])
         h = np.where(e < 1, z[j] + R[j] * dome * (np.maximum(0, 1 - e ** how)) ** 0.5 + (tx[j] * u + ty[j] * v) * R[j] * dome, -1); m = h > top; top = np.where(m, h, top); who = np.where(m, j, who); far = np.where(m, e, far)
     return top.astype(F), who, far.astype(F), n
-ROADC = np.array([0.112, 0.105, 0.096], F)      # (what the road reflects on the whole, worn grey: the paint's lies on exactly the same)
+ROADC = np.array([0.196, 0.186, 0.174], F)      # (what the road reflects on the whole, worn grey: the paint's lies on exactly the same)
 def _road(s):
     """8 to 14 mm stones rolled into black, worn bare on top; some sunk or gone; grit and dust in between -> colours, heights"""
     top, who, e, n = stones(s, 50000, (0.0046, 0.0082), 502); r = np.random.default_rng(503); pick = lambda a: a.astype(F)[who]; kind = r.random(n)
@@ -20,7 +20,7 @@ def _road(s):
     c = lay(bit, base[who] * (tone * (1 + 0.09 * f))[..., None], sat(wear)); h = np.where(top > -0.5, np.where(sunk, top * 0.35, top), 0); h = s.blur(np.maximum(h, 0.0006 + 0.0003 * g), 0.0008) + f * 0.00006
     # (evened out, so where it comes round again doesn't show)
     y = c.mean(-1); big = s.blur(y, 0.18); c = c * (1 + 0.8 * (y.mean() / big - 1))[..., None]; return c * (ROADC / c.reshape(-1, 3).mean(0)), h, b, m, f, g
-def tarmac(): s = Sheet(2.5, 2.5, 1024, seed=501); c, h, *_ = _road(s); return s.out(c, h, 0.10, k=0.8)
+def tarmac(): s = Sheet(2.5, 2.5, 1024, seed=501); c, h, *_ = _road(s); return s.out(c, h, 0.02, k=0.8)
 def paint():      # (on that very road. Along the bottom half metre a double yellow line, the kerb below it, with the grit that's washed into the gutter; above that a white 5 in an oval, its top to the right)
     s = Sheet(2.5, 2.5, 1024, seed=501); road, h, b, m, f, g = _road(s); u, v = s.x, 2.5 - s.y; wob = s.noise(0.25, slope=1.6) * 0.0016 + s.noise(0.02, slope=1.2) * 0.0009
     band = lambda c, w: step(w / 2 + 0.003, w / 2 - 0.003, np.abs(v - c + wob)); yellow = np.maximum(band(0.13, 0.078), band(0.31, 0.078)); q = np.hypot((u - 1.25 + wob) / 1.12, (v - 1.5 + wob) / 0.8); ring = step(1.0, 0.994, q) * step(0.868, 0.874, q); N = s.W
@@ -30,12 +30,12 @@ def paint():      # (on that very road. Along the bottom half metre a double yel
     pts = s.points(300); d, i = s.near(pts, 2, s.x + s.noise(0.05) * 0.006, s.y + s.noise(0.06) * 0.006); crack = step(0.0022, 0.0008, d[..., 1] - d[..., 0]) * step(0.4, 1.2, s.noise(0.3)); worn = worn * (1 - 0.8 * crack); k = np.maximum(yellow, white) * worn
     Y, W = rgb('#d3a93f') * np.array([1, 1, 0.9], F), rgb('#cfccc2'); dirt = sat(0.93 - 0.07 * m - 0.05 * f - 0.05 * b)[..., None]; c = lay(road, np.where((white > yellow)[..., None], W, Y) * dirt, k)
     gut = step(0.105, 0.0, v + 0.018 * s.noise(0.3) + 0.010 * m); silt = rgb((92, 82, 66)) * (1 + 0.22 * g + 0.18 * f)[..., None]; c = lay(c, silt, gut * 0.80); c = c * (1 - 0.35 * step(0.035, 0.0, v))[..., None]
-    h = h * (1 - 0.45 * k) + 0.0011 * k + gut * (0.0012 + 0.0005 * g); return s.out(c, h, 0.10 * (1 - gut * 0.7) + 0.06 * k, k=0.8)
+    h = h * (1 - 0.45 * k) + 0.0011 * k + gut * (0.0012 + 0.0005 * g); return s.out(c, h, 0.02, k=0.8)
 def kerb():      # two kerbstones and a bit of 0.915 m each, laid along: rubbed concrete with its fine grit showing, pits, their ends rounded off, a joint gone dark, a run of rust and rain here and there
     s = Sheet(1.83, 1.83, 1024, seed=701); b, m, k, f = s.noise(0.4, slope=1.8, lo=0.9), s.noise(0.07, slope=1.5), s.noise(0.02, slope=1.2), s.grain(0.0045); q = s.points(110000); r = np.random.default_rng(702); d, i = s.near(q, 1); j = i[..., 0]; n = len(q); R = r.uniform(0.0008, 0.0038, n).astype(F)[j]; st = step(R, R * 0.6, d[..., 0]); tone = r.normal(1, 0.28, n).astype(F)[j]; L = 0.915; u = np.mod(s.x, L); who = (s.x // L).astype(int)
     c = rgb((176, 171, 160)) * (1 + 0.06 * b + 0.07 * m + 0.05 * k + 0.05 * f)[..., None] * np.array([1.03, 0.96], F)[who][..., None]; c = lay(c, rgb((156, 146, 131)) * tone[..., None], st * 0.8); pits = s.dots(3000, 0.0055); c = lay(c, rgb((88, 84, 76)), sat(pits) * 0.8); stain = step(0.6, 2.2, s.noise(0.05, 0.35, slope=1.5) + 0.5 * m); c = lay(c, rgb((120, 113, 99)), stain * 0.45); c = lay(c, rgb((98, 104, 78)), step(0.9, 2.4, m + 0.7 * b) * 0.35)
     e = np.minimum(u, L - u) + 0.0014 * k + 0.0008 * f; chip = step(1.0, 2.0, s.noise(0.03, slope=1.2)) * 0.008; gap = step(0.0050 + chip, 0.0022 + chip * 0.8, e); c = lay(c, rgb((52, 48, 41)) * (1 + 0.2 * f)[..., None], gap); c = c * (1 - 0.25 * np.exp(-np.maximum(e, 0) / 0.012))[..., None]
-    return s.out(c, -gap * 0.0060 - step(0.014, 0.0, e) * 0.0014 - sat(pits) * 0.0015 + st * 0.0003 + f * 0.00012 + m * 0.0002, 0.06, k=0.8, mean=(0.465, 0.433, 0.378))
+    return s.out(c, -gap * 0.0060 - step(0.014, 0.0, e) * 0.0014 - sat(pits) * 0.0015 + st * 0.0003 + f * 0.00012 + m * 0.0002, 0.06, k=0.8, mean=(0.392, 0.366, 0.320))
 def slabs():      # sixteen 600 mm paving slabs with a faint riven face, each its own colour; sand and moss in the joints, a chipped corner or two, rain stains, black spots of lichen
     s = Sheet(2.4, 2.4, 1024, seed=811); P = 0.6; X, Y = s.x // P, s.y // P; id = (Y * 4 + X).astype(int); r = np.random.default_rng(812); pick = lambda a: np.asarray(a, F)[id]; b, m, k, f, g = s.noise(0.5, slope=1.8, lo=0.9), s.noise(0.09, slope=1.5), s.noise(0.02, slope=1.2), s.grain(0.0042), s.grain(0.009)
     ox, oy = r.uniform(0, 2.4, 16), r.uniform(0, 2.4, 16); riv = s.shift(s.noise(0.20, 0.09, slope=1.7), pick(ox), pick(oy)); own = s.shift(s.noise(0.45, slope=1.7), pick(oy), pick(ox)); lx, ly = s.x - X * P, s.y - Y * P; wob = 0.0012 * k + 0.0008 * f; e = np.minimum(np.minimum(lx, P - lx), np.minimum(ly, P - ly)) + wob + pick(r.uniform(-0.0012, 0.0014, 16)); cx, cy = np.minimum(lx, P - lx), np.minimum(ly, P - ly); knock = pick(np.where(r.random(16) < 0.3, r.uniform(0.012, 0.03, 16), 0)) * ((lx < P / 2) & (ly < P / 2)); chip = step(knock, knock - 0.006, cx + cy + 0.006 * k) * (knock > 0)
