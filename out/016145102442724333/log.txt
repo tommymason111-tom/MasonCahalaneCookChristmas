@@ -1,1 +1,35 @@
 vr 14s SAYS sharper: strips could not be checked
+vr 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7919}
+vr 34s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+vr 66s 
+folk 6
+bits 117 chairs ready 41 few at once true
+rocket 1 calm 4 at it 44.4 {"fly3":13.3,"fx.update":0.4,"dream":14,"npc.update":7.6,"loose":3.2,"chairs.update":0.6,"bits.update":7.8,"extras":8.6,"cast":0.4,"scorch":0.5,"boom":2.7,"bits":1.6,"chairs":3.9,"club":5.6,"folk+club":10,"knock":0.3} next [34.3,19,11.9,10.2,18.8] after: middle 6.6 most 34.3 {"chairsOut":3,"moved":11,"tipped":11,"bitsFlying":1,"bitsAway":9,"broken":0,"tables":8,"swaying":19,"down":["olive","cyril","queenie"]}
+   way out true hot false
+rocket 2 calm 3.4 at it 14.7 {"fly3":5.3,"dream":5.5,"npc.update":0.4,"loose":1.7,"bits.update":0.7,"extras":1,"boom":0.4,"bits":0.6,"chairs":1,"club":1.9,"folk+club":4.8} next [15.2,7.8,6.7,8.6,7] after: middle 5.1 most 15.2 {"chairsOut":0,"moved":22,"tipped":22,"bitsFlying":9,"bitsAway":45,"broken":27,"tables":8,"swaying":18,"down":["queenie"]}
+   way out true hot false
+rocket 3 calm 3 at it 13.5 {"fly3":2.7,"dream":2.8,"npc.update":0.9,"loose":1.9,"bits.update":0.6,"extras":0.7,"boom":0.3,"bits":0.4,"chairs":0.7,"club":1.1,"folk+club":2.1} next [11.4,10.6,11.6,6.2,5] after: middle 4.9 most 13.1 {"chairsOut":3,"moved":32,"tipped":32,"bitsFlying":1,"bitsAway":63,"broken":30,"tables":17,"swaying":19,"down":["olive","marge"]}
+   way out true hot false
+rocket 4 calm 2.3 at it 7.1 {"fly3":2,"dream":2.1,"npc.update":0.8,"loose":1.2,"bits.update":0.3,"extras":0.5,"chairs":0.4,"club":0.6,"folk+club":1.6} next [10.4,4.3,8.6,3.3,2.8] after: middle 3.3 most 10.4 {"chairsOut":2,"moved":36,"tipped":36,"bitsFlying":5,"bitsAway":73,"broken":38,"tables":17,"swaying":19,"down":["clive","norman"]}
+   way out true hot false
+rocket 5 calm 2.3 at it 6.1 {"fly3":1,"dream":1.2,"loose":1.4,"bits.update":2,"extras":2.1,"boom":0.3,"chairs":0.3,"club":0.6,"folk+club":0.6} next [3.8,6.8,2.3,2.9,3.9] after: middle 3.4 most 7.9 {"chairsOut":1,"moved":38,"tipped":38,"bitsFlying":0,"bitsAway":78,"broken":39,"tables":17,"swaying":12,"down":[]}
+   way out true hot false
+rocket 6 calm 2.7 at it 14.4 {"fly3":6.5,"dream":6.7,"npc.update":1,"loose":0.7,"bits.update":0.6,"extras":0.7,"boom":0.3,"bits":0.5,"chairs":0.4,"club":0.9,"folk+club":6.2} next [6.7,7.7,9,5.2,4.3] after: middle 3.3 most 12.7 {"chairsOut":6,"moved":8,"tipped":8,"bitsFlying":1,"bitsAway":13,"broken":0,"tables":10,"swaying":18,"down":["cyril","queenie"]}
+   way out true hot false
+rocket 7 calm 3.2 at it 16.5 {"fly3":9.2,"dream":9.5,"npc.update":1.6,"loose":1.1,"bits.update":0.3,"extras":0.5,"bits":1.4,"chairs":0.4,"club":1.8,"folk+club":9} next [6.8,7.4,10.6,4.7,3.2] after: middle 5.2 most 13.4 {"chairsOut":0,"moved":27,"tipped":27,"bitsFlying":6,"bitsAway":29,"broken":2,"tables":17,"swaying":18,"down":["norman","marge"]}
+   way out true hot false
+rocket 8 calm 2.8 at it 9.4 {"fly3":1.4,"dream":1.6,"npc.update":1,"loose":0.4,"bits.update":4.1,"extras":4.2,"boom":0.3,"club":0.3,"folk+club":1.1} next [4.2,9.4,8.4,12.9,8] after: middle 4.4 most 12.9 {"chairsOut":2,"moved":30,"tipped":30,"bitsFlying":0,"bitsAway":30,"broken":2,"tables":18,"swaying":19,"down":["marge","olive"]}
+   way out true hot false
+rocket 9 calm 2.7 at it 9.2 {"fly3":1.5,"dream":1.7,"npc.update":0.4,"loose":0.5,"bits.update":4.5,"extras":4.6,"chairs":0.3,"club":0.3,"folk+club":1.1} next [4.6,8.9,3.9,4.5,3.5] after: middle 3.3 most 8.9 {"chairsOut":3,"moved":34,"tipped":34,"bitsFlying":0,"bitsAway":30,"broken":2,"tables":18,"swaying":18,"down":["queenie"]}
+   way out true hot false
+rocket 10 calm 2.9 at it 6.7 {"fly3":1.6,"dream":1.7,"loose":2.5,"bits":0.3,"club":0.7,"folk+club":1.4} next [4.2,7.1,2.6,3.5,3.1] after: middle 3.1 most 10 {"chairsOut":0,"moved":39,"tipped":39,"bitsFlying":8,"bitsAway":64,"broken":30,"tables":18,"swaying":18,"down":["queenie"]}
+   way out true hot false
+heap 421.4 -> 429.1 geometries/textures/programs 459/359/189 -> 459/359/190 most a picture took 44.4 more a picture while it flies 1.6
+ok   all back after a restart: chairs out of place 0 bits 0
+ok   shut in by nine tables: let through false still solid 0
+and off {"chairsOut":4,"moved":10,"tipped":10,"bitsFlying":4,"bitsAway":9,"broken":0,"tables":8,"swaying":19,"down":["olive"]}
+gone true true away solid put right 0
+ok   come back: all there again 117 41 [] 0 not solid 0 {"chairsOut":0,"moved":0,"tipped":0,"bitsFlying":0,"bitsAway":0,"broken":0,"tables":0,"swaying":0,"down":[]}
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+vr 66s errors 0
+vr 66s PROBLEMS 1 warning sharper: strips could not be checked
