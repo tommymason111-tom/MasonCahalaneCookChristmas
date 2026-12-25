@@ -9,7 +9,7 @@
 // a door's handle REALLY is (many only know the middle of the door) is found from its own mesh, a door a picture.
 import * as THREE from 'three';
 import { foodSize } from '../foods.js';
-import { more, onIt } from './stretch.js';      // (up high: your hand takes it from that bit further off)
+import { more, onIt, aside } from './stretch.js';      // (up high: your hand takes it from that bit further off)
 
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 const _o = V(), _d = V(), _w = V(), _c = V(), _l = V(), _ld = V(), _h = V(), _u = V(), _s = V(), _e = V(), _q = Q(), _q1 = Q(), _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _b = new THREE.Box3(), _hit = V(), _ray = new THREE.Ray();
@@ -148,7 +148,7 @@ export class Reach {
     let wall = 1e9;
     for (const D of this.doors) { this.where(D); _w.subVectors(D.mid, _o); const D2 = _w.lengthSq(); if (D2 > (7 + D.size) * (7 + D.size)) continue;
       let hb = null, hd = 1e9; for (const H of D.handles) { const q = H.w.distanceToSquared(p.head); if (q < hd) { hd = q; hb = H; } }      // (the side you're on)
-      let c = 1e9, near = false; const gap = hb.w.distanceTo(h.pos), nr = 0.24 + more(p, hb.w.y); if (gap < nr) { c = gap / nr * 0.5; near = true; }
+      let c = 1e9, near = false; const gap = hb.w.distanceTo(h.pos), nr = 0.24 + more(p, hb.w.y); if (gap < nr) { c = gap / nr * 0.5 + (gap > 0.24 ? aside(p, h, hb.w) : 0); near = true; }
       if (ptr) { _w.subVectors(hb.w, _o); const al = _w.dot(_d); if (al > 0.05 && al < 2.8) { const off = Math.sqrt(Math.max(0, _w.lengthSq() - al * al)), tol = 0.13 + al * 0.05; if (off < tol) c = Math.min(c, off / tol * 0.45 + al * 0.06); }
         // (the door itself, anywhere on its front, will do; and of two handles close together, the one whose front you're pointing at)
         _ray.origin.copy(_o).applyMatrix4(D.inv); _ray.direction.copy(_o).add(_d).applyMatrix4(D.inv).sub(_ray.origin).normalize(); _b.copy(D.box).expandByScalar(0.008); const hit = _ray.intersectBox(_b, _hit); if (hit) { const t = hit.applyMatrix4(D.root.matrixWorld).distanceTo(_o); if (t < wall) wall = t; if (t < 2.4) c = Math.min(c - 0.15, 0.62 + t * 0.06); } }
@@ -170,7 +170,7 @@ export class Reach {
       _w.subVectors(e._cw, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), R = e.size * 0.75 + 0.1; if (D2 > (4 + R) * (4 + R)) continue; const dh = e._cw.distanceTo(h.pos); let c = 1e9, gap = 9, near = false;
       const off2 = D2 - al * al, ray = ptr && al > 0 && off2 < (R + al * 0.02) * (R + al * 0.02); if (!ray && dh > R + more(p, e._cw.y)) continue;
       const hx = e.shape.size.x / 2, hy = e.shape.size.y / 2, hz = e.shape.size.z / 2, cn = e.shape.centre; _m.copy(m.matrixWorld).invert();
-      const nr = 0.08 + more(p, e._cw.y); if (dh < R + 0.02 + nr) { _l.copy(h.pos).applyMatrix4(_m).multiply(e._ws).sub(cn); gap = Math.hypot(Math.max(0, Math.abs(_l.x) - hx), Math.max(0, Math.abs(_l.y) - hy), Math.max(0, Math.abs(_l.z) - hz)); if (gap < nr) { near = true; c = gap / nr * 0.6 + 0.1 + (al > Math.sqrt(D2) * 0.4 ? 0 : 0.9); } }
+      const nr = 0.08 + more(p, e._cw.y); if (dh < R + 0.02 + nr) { _l.copy(h.pos).applyMatrix4(_m).multiply(e._ws).sub(cn); gap = Math.hypot(Math.max(0, Math.abs(_l.x) - hx), Math.max(0, Math.abs(_l.y) - hy), Math.max(0, Math.abs(_l.z) - hz)); if (gap < nr) { near = true; c = gap / nr * 0.6 + 0.1 + (al > Math.sqrt(D2) * 0.4 ? 0 : 0.9) + (gap > 0.08 ? aside(p, h, e._cw) : 0); } }
       if (ray) { const k = 0.015 + al * 0.012; _l.copy(_o).applyMatrix4(_m).multiply(e._ws).sub(cn); _ld.copy(_o).add(_d).applyMatrix4(_m).multiply(e._ws).sub(cn).sub(_l); _ray.origin.copy(_l); _ray.direction.copy(_ld).normalize(); _b.min.set(-hx - k, -hy - k, -hz - k); _b.max.set(hx + k, hy + k, hz + k);
         const hit = _b.containsPoint(_l) ? _hit.copy(_l) : _ray.intersectBox(_b, _hit); if (hit) { const t = hit.distanceTo(_l); if (t < 3.6 && t < wall + 0.02) { const e2 = k * 0.2; _b.min.set(-hx - e2, -hy - e2, -hz - e2); _b.max.set(hx + e2, hy + e2, hz + e2); const on = _b.containsPoint(_l) || _ray.intersectsBox(_b), q = (on ? 0.02 : 0.3) + t * 0.06 + Math.min(1, Math.sqrt(Math.max(0, off2)) / R) * 0.1 + Math.min(0.16, e.size * 0.2);      // (on: the beam's really on it, not just by it. A satsuma before the bowl it's in)
           if (q < c) c = q; } } }
