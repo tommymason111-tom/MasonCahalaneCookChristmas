@@ -11,10 +11,12 @@ let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer)
 //  once, and remembered for a third of a second: which of them are on is still asked each time)
 function quick(R) {
   if (!R || R.__quick) return; R.__quick = true; const real = R.compile; let of = null, at = 0, L = [];
+  // (and a shader's one thing for the screen and another for a picture that's got more done to it after (look.js: phones and computers). They were all asked for as if for the screen, so none of them was any use and they were made again, all at once, the moment they were first seen. So: whatever the house was last drawn into)
+  let to = null; const draw = R.render; R.render = function (s, c) { if (G && s === G.scene) to = this.getRenderTarget(); return draw.call(this, s, c); };
   R.compile = function (o, cam, into = null) {
     if (!into || into === o || !into.isScene || !G || G.scene !== into) return real.call(this, o, cam, into); const t = performance.now(); if (of !== into || t - at > 330) { of = into; at = t; L = []; into.traverse(q => { if (q.isLight) L.push(q); }); }
     into.traverseVisible = (f) => { for (const l of L) { let q = l; while (q && q !== into && q.visible) q = q.parent; if (q === into && into.visible) f(l); } };
-    try { return real.call(this, o, cam, into); } finally { delete into.traverseVisible; if (!G) { L = []; of = null; } }
+    const was = this.getRenderTarget, T = to; if (T && !this.xr.isPresenting) this.getRenderTarget = () => T; try { return real.call(this, o, cam, into); } finally { this.getRenderTarget = was; delete into.traverseVisible; if (!G) { L = []; of = null; } }
   };
 }
 export async function early(o, pics = [], on = () => true) {
@@ -23,6 +25,8 @@ export async function early(o, pics = [], on = () => true) {
   { const S = new Map(); o.traverse(m => { for (const x of [].concat(m.material || [])) { const k = [x.uuid, m.type, !!m.isBatchedMesh, !!m.instanceColor, m.receiveShadow, m.geometry && Object.keys(m.geometry.attributes).sort()].join(); if (!S.has(k)) S.set(k, m); } });
     for (const m of S.values()) { const n = renderer.info.programs.length; try { renderer.compile({ traverse(f) { f(m); }, traverseVisible() {} }, camera, scene); } catch (e) {} if (renderer.info.programs.length > n) await picture(); if (!on() || !G || G.scene !== scene) return; } }
   await renderer.compileAsync(o, camera, scene).catch(() => {});
+  // (and what each shader calls its bits: asked the first time it's drawn, otherwise, all of them in the one picture)
+  { const S = new Set(); o.traverse(m => { for (const x of [].concat(m.material || [])) S.add(x); }); for (const m of S) for (const p of [...(renderer.properties.get(m).programs || new Map()).values()]) { if (!on() || !G || G.scene !== scene) return; if (!p.program || !p.isReady()) continue; const t0 = performance.now(); p.getUniforms(); p.getAttributes(); if (performance.now() - t0 > 0.5) await picture(); } }
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
   for (const t of pics) { if (!on()) return; renderer.initTexture(t); await picture(); }
   // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
