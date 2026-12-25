@@ -1,0 +1,18 @@
+dpq2 85s decor is there, nothing up far away: true
+dpq2 85s 62 m to 30 m off: club here, decorations up at step 167
+dpq2 85s up: true after 17 s, room shown by then: true
+dpq2 85s walked in: near true, slowest step 35 ms
+dpq2 85s drawings 6, solid things 13
+dpq2 85s in at the doors: clear
+dpq2 85s by the windows, tables to tree: clear
+dpq2 85s by the windows, tables to chair: clear
+dpq2 85s along the bar: 6 of 61 BLOCKED
+dpq2 85s to the pool table: clear
+dpq2 85s along the beam to the darts: clear
+dpq2 85s the buffet is solid: true, the tree: true, the chair: true
+dpq2 85s chair on the list: true, 0.85 m off
+dpq2 85s can it be picked up as a loose chair: false
+dpq2 85s sat: false eyes 1.62
+dpq2 85s gone away: club here, decorations true, solid 164 to 164
+dpq2 85s back: true, solid 164
+dpq2 85s no errors
