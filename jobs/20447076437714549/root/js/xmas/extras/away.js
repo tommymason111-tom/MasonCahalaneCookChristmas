@@ -6,9 +6,8 @@
 // and you and everybody where you were stood, facing the same way.
 //
 //   const A = Away.of(E)
-//   await A.prepare(place, breath)  in your load(): ground, solid things and shaders all worked out ahead, so nothing stops when you go (breath: asked now and then, to stop for the next picture)
-//   A.go(place, { done, wait })   true if you're on your way. Then place.here(A) (put the people where you want them: A.stand, A.sit), and done()
-//                                 (wait: it isn't quite made yet. Asked once it's dark, every picture: the place, null (not yet: it stays dark), or false (it's not coming: the light's back, and you've gone nowhere))
+//   await A.prepare(place)        in your load(): ground, solid things and shaders all worked out ahead, so nothing stops when you go
+//   A.go(place, { done })         true if you're on your way. Then place.here(A) (put the people where you want them: A.stand, A.sit), and done()
 //   A.home({ now, done })         back again (now: this instant, no fade: a restart, the headset coming off). place.left(A) first
 //   A.on                          the place you're at, or null           A.busy   on the way
 //
@@ -27,7 +26,7 @@ import { FLOOR } from '../../ragdoll.js';
 import { NavGrid } from '../../nav.js';
 import { SUNNY } from '../../levels/outsun.js';
 
-const V = () => new THREE.Vector3(), _v = V(), _w = V(), OUT = 0.32, HOLD = 0.12, BACK = 0.55, LONG = 15;      // (seconds: down to dark, dark, and up again. LONG: as long as it'll ever wait in the dark)
+const V = () => new THREE.Vector3(), _v = V(), _w = V(), OUT = 0.32, HOLD = 0.12, BACK = 0.55;      // (seconds: down to dark, dark, and up again)
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Away {
@@ -36,13 +35,13 @@ export class Away {
   get xr() { return this.g.renderer.xr.isPresenting; }
 
   // ---------------------------------------------------------------- ahead of time
-  async prepare(P, breath = () => {}) {
+  async prepare(P) {
     const R = this.g.room, B = R.outer || R.bounds, X = P.x = Math.round(B.x1) + 700 + 500 * this.n++, Z = P.z = Math.round((B.z0 + B.z1) / 2) + 40; P.root.position.set(X, 0, Z); P.root.userData.live = true; P.root.updateMatrixWorld(true);
     const mv = (b) => ({ ...b, x0: b.x0 + X, x1: b.x1 + X, z0: b.z0 + Z, z1: b.z1 + Z }), at = (x, z) => P.ground(x - X, z - Z), bounds = { ...mv(P.bounds), y1: 60 }, blockers = (P.blocks || []).map(mv);
     // (what's true of the house while you're there: anything the game asks its room about)
     const F = P.room = { bounds, outer: bounds, blockers, colliders: blockers.map(b => ({ min: new THREE.Vector3(b.x0, at((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) - 0.05, b.z0), max: new THREE.Vector3(b.x1, b.y1, b.z1) })), nav: null, floorAt: at, floorTop: at, floorUnder: at, drawnOn: (x, z, y, deep = 6) => { const f = at(x, z); return f <= y && f >= y - deep ? f : -Infinity; },
       spawns: [], fixedSpawns: [], doors: [], indoors: () => false, start: { x: P.start.x + X, z: P.start.z + Z, yaw: P.start.yaw }, update: (dt) => { if (P.update) P.update(dt, this); }, doorTap: (ray, reach) => !!(P.tap && P.tap(ray, reach || 3)), doorHands: () => {}, __bgrid: undefined, __sweep: undefined, __nhReach: undefined, floorSeen: false };
-    await breath(); F.nav = new NavGrid({ bounds, blockers }); await breath();
+    F.nav = new NavGrid({ bounds, blockers });
     if (R.park) F.park = Object.create(R.park, { push: { value: () => false }, bounce: { value: () => {} }, pool: { value: R.park.pool ? Object.create(R.park.pool, { foot: { value: () => null }, floor: { value: () => null }, near: { value: () => false } }) : null }, club: { value: R.park.club ? Object.create(R.park.club, { near: { value: false }, inside: { value: () => false } }) : null }, clear: { value: () => 9 }, grassy: { value: () => false } });      // (the park's own edges and water aren't here)
     P.seat = (P.seats || []).map(s => ({ ...s, x: s.x + X, z: s.z + Z })); this.places.push(P);
     await this.E.ready(P.root); P.ready = true;
@@ -50,9 +49,9 @@ export class Away {
   local(x, z, out = _w) { return out.set(x - this.x, 0, z - this.z); }
 
   // ---------------------------------------------------------------- there
-  go(P, { done, wait } = {}) {
-    if ((!wait && !(P && P.ready)) || this.on || this.busy || this.E.calm) return false; this.busy = true; for (const [o, s] of [...this.E.on]) if (s.kind === 'size') this.E.stop(o);      // (your own size first: nobody goes through the wardrobe as big as a mince pie)
-    this.cover(() => { this.busy = false; if (wait && !(P = wait())) return; try { this.leave(P); } catch (e) { console.warn('away', e); if (this.log) this.back(); return; } if (done) done(); }, wait && (() => wait() === null)); return true;
+  go(P, { done } = {}) {
+    if (!P || !P.ready || this.on || this.busy || this.E.calm) return false; this.busy = true; for (const [o, s] of [...this.E.on]) if (s.kind === 'size') this.E.stop(o);      // (your own size first: nobody goes through the wardrobe as big as a mince pie)
+    this.cover(() => { this.busy = false; try { this.leave(P); } catch (e) { console.warn('away', e); if (this.log) this.back(); return; } if (done) done(); }); return true;
   }
   // (one thing changed, and how to change it back)
   put(o, k, v) { if (!o) return; const d = Object.getOwnPropertyDescriptor(o, k); this.log.push(() => { if (d) Object.defineProperty(o, k, d); else delete o[k]; }); Object.defineProperty(o, k, { value: v, writable: true, configurable: true, enumerable: true }); }
@@ -145,14 +144,13 @@ export class Away {
   unhide() { const H = this.hid; for (const o of H) o.visible = true; H.length = 0; }
 
   // ---------------------------------------------------------------- the dark
-  cover(fn, hold = null) {      // (hold(): true, and it stays dark)
-    if (this.xr) { const T = this.todo = { fn, hold, s: 0 }; this.E.o.app.comfort.blink(() => { if (this.todo !== T) return; if (hold && hold()) { T.dark = true; return; } this.todo = null; fn(); }, { out: OUT, hold: HOLD, back: BACK }); return; }
-    this.todo = { fn, hold, s: 0, t: 0 };
+  cover(fn) {
+    if (this.xr) { const T = this.todo = { fn }; this.E.o.app.comfort.blink(() => { if (this.todo !== T) return; this.todo = null; fn(); }, { out: OUT, hold: HOLD, back: BACK }); return; }
+    this.todo = { fn, t: 0 };
   }
   dim(k) { this.k = k; if (!this.sheet) { if (!k) return; const d = this.sheet = document.createElement('div'); d.id = 'away-dark'; d.style.cssText = 'position:fixed;inset:0;background:#0b0a10;pointer-events:none;z-index:6;opacity:0;visibility:hidden'; document.body.appendChild(d); } this.sheet.style.visibility = k > 0 ? 'visible' : 'hidden'; this.sheet.style.opacity = k.toFixed(3); }
   update(dt) {
-    const T = this.todo; if (T && T.dark) { this.E.o.app.comfort.cut({ hold: T.hold() ? 0.3 : HOLD, back: BACK }); if ((T.s += dt) > LONG || !T.hold()) { this.todo = null; T.fn(); } }
-    if (T && T.t !== undefined) { T.t += dt; if (T.t < OUT) this.dim(T.t / OUT); else if (T.fn && T.hold && T.hold() && (T.s += dt) < LONG) { this.dim(1); T.t = OUT; } else if (T.fn) { this.dim(1); const f = T.fn; T.fn = null; T.t = OUT; f(); } else if (T.t > OUT + HOLD) { const k = 1 - (T.t - OUT - HOLD) / BACK; this.dim(Math.max(0, k)); if (k <= 0) this.todo = null; } }
+    const T = this.todo; if (T && T.t !== undefined) { T.t += dt; if (T.t < OUT) this.dim(T.t / OUT); else if (T.fn) { this.dim(1); const f = T.fn; T.fn = null; T.t = OUT; f(); } else if (T.t > OUT + HOLD) { const k = 1 - (T.t - OUT - HOLD) / BACK; this.dim(Math.max(0, k)); if (k <= 0) this.todo = null; } }
     if (this.on && this.E.calm) this.home({ now: true });
   }
   dispose() { this.home({ now: true }); if (this.sheet) { this.sheet.remove(); this.sheet = null; } this.places.length = 0; this.keep.clear(); this.before.clear(); this.house = []; }

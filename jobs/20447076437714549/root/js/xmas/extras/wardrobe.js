@@ -3,8 +3,6 @@
 // wood by a lamp post, and somebody's coming to see who left the door open (wood_look.js: the wood; wood_folk.js: who lives there, and what happens). Home is back through the wardrobe.
 // It's all said out loud (wood_sounds.js, wood_play.js), and there's something for you to do: warm the lamp, throw snowballs, stroke the lion.
 //   in the headset: a hand pushed in through the coats, or walk into them (the stick)      anywhere else: walk into them, or tap them
-// Nobody's ever held up by it: only the light through the cracks is made as you come in, a few lines of its picture at a time. The wood's made in the background, a thousandth and a half of a second of each
-// picture (wood_look.js breath), and not begun till you've been in for a while (LATER) or you're on your way to it (CLOSE). Get there first and you're in the dark among the coats for the moment it takes.
 // Free Roam only (Nan's dinner won't wait). It's shut while anybody's in a car, or the secret mode's on (E.calm)
 import * as THREE from 'three';
 import { sfx } from '../../audio.js';
@@ -12,15 +10,14 @@ import { snd } from '../details_sound.js';
 import { FAMILY } from '../family.js';
 import { Away } from './away.js';
 import { FLAKE, squares, plain } from './snowfall.js';
-import { Wood, breath, hurry, ground, EDGE, LAMP, DOOR, LODGE } from './wood_look.js';
+import { Wood, breath, ground, EDGE, LAMP, DOOR, LODGE } from './wood_look.js';
 import { Folks } from './wood_folk.js';
 import { WoodSounds } from './wood_sounds.js';
-import { picture } from '../../pace.js';
 
 // which wardrobe, in each house: the red bedroom's, the pair in the corner of the spare room (whichever of its doors are within half a metre of here, across the floor), and how bright its light is (it's up against black mirrors at Sandy Bay)
 const WAY = { 'Sandy Bay': { at: [-8.84, -4.3], big: 1.45 }, 'Tewkes Road': { at: [0.34, -6.07], big: 1 } };
 const SOFT = 0.75;      // (how bright the light through the cracks is: there to be spotted, not shouting)
-const V = () => new THREE.Vector3(), _v = V(), _w = V(), _o = V(), _d = V(), ray2 = new THREE.Ray(), box = new THREE.Box3(), still = () => {}, NEAR = 2.3, SEEN = 7.5, CLOSE = 6, LATER = 20, BLOWN = 34, _q = new THREE.Quaternion(), clamp = (v, a, b) => Math.max(a, Math.min(b, v));      // (NEAR: how close you're stood in front of them. SEEN: how far off the light can be seen from. CLOSE, LATER: when the wood's begun, metres and seconds)
+const V = () => new THREE.Vector3(), _v = V(), _w = V(), _o = V(), _d = V(), ray2 = new THREE.Ray(), box = new THREE.Box3(), still = () => {}, NEAR = 2.3, SEEN = 7.5, BLOWN = 34, _q = new THREE.Quaternion(), clamp = (v, a, b) => Math.max(a, Math.min(b, v));      // (NEAR: how close you're stood in front of them. SEEN: how far off the light can be seen from)
 // the draught: flakes blowing out between the coats, drifting down and gone (uN: the way out from them, uBox: how wide, how tall, the floor)
 const BLOW = `attribute vec4 iS; uniform vec3 uAt, uBox; uniform vec2 uN; uniform float uT, uK; varying vec2 vU; varying vec3 vK;
   void main() { float life = 2.0 + 1.8 * iS.y, t = fract( uT / life + iS.w ), s = t * life; vec3 p = uAt; p.xz += vec2( uN.y, - uN.x ) * ( ( iS.x - 0.5 ) * uBox.x * ( 0.75 + 0.8 * t ) + 0.05 * sin( s * 3.0 + iS.w * 40.0 ) ) + uN * ( 0.95 * ( 1.0 - exp( - s * 1.1 ) ) * ( 0.45 + 0.9 * iS.y ) - 0.05 );
@@ -31,34 +28,18 @@ const ICON = (g, S) => { g.save(); g.beginPath(); g.arc(S / 2, S / 2, S * 0.5, 0
   const l = g.createRadialGradient(S * 0.52, S * 0.32, 0, S * 0.52, S * 0.32, S * 0.34); l.addColorStop(0, 'rgba(255,220,130,0.95)'); l.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = l; g.fillRect(0, 0, S, S); g.fillStyle = '#10181c'; g.fillRect(S * 0.500, S * 0.42, S * 0.04, S * 0.44); g.beginPath(); g.moveTo(S * 0.43, S * 0.22); g.lineTo(S * 0.61, S * 0.22); g.lineTo(S * 0.57, S * 0.43); g.lineTo(S * 0.47, S * 0.43); g.fill(); g.fillStyle = '#ffe08a'; g.beginPath(); g.moveTo(S * 0.455, S * 0.245); g.lineTo(S * 0.585, S * 0.245); g.lineTo(S * 0.555, S * 0.41); g.lineTo(S * 0.485, S * 0.41); g.fill(); g.fillStyle = '#10181c'; g.beginPath(); g.moveTo(S * 0.52, S * 0.12); g.lineTo(S * 0.63, S * 0.225); g.lineTo(S * 0.41, S * 0.225); g.fill();
   g.fillStyle = '#fff'; for (const [x, y, r] of [[0.2, 0.2, 0.02], [0.33, 0.5, 0.017], [0.7, 0.13, 0.017], [0.82, 0.42, 0.022], [0.68, 0.6, 0.018], [0.14, 0.62, 0.02], [0.36, 0.1, 0.014]]) { g.beginPath(); g.arc(S * x, S * y, S * r, 0, 7); g.fill(); } g.restore(); };
 
-// a picture straight from its numbers (a canvas to draw it on took a hundredth of a second to be had, all in one piece)
-const soft = (D, w, h) => { const t = new THREE.DataTexture(D, w, h); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; };
-
 export default class Wardrobe {
-  constructor(E) { this.E = E; this.g = E.g; this.ways = []; this.k = 0; this.push = 0; this.told = -1e9; this.t = 0; this.puff = 0; this.armed = true; this.in = [0, 0]; this.leaks = []; this.peek = 0; this.been = 0; this.goes = 0; this.begun = this.sent = false; }
+  constructor(E) { this.E = E; this.g = E.g; this.ways = []; this.k = 0; this.push = 0; this.told = -1e9; this.t = 0; this.puff = 0; this.armed = true; this.in = [0, 0]; this.leaks = []; this.peek = 0; }
   async load() {
-    const g = this.g, R = g.room; if (g.modeId !== 'roam') return; this.find(); if (!this.ways.length) return; this.S = new WoodSounds(); this.A = Away.of(this.E); await this.shine(); await this.crack();
+    const g = this.g, R = g.room, E = this.E; if (g.modeId !== 'roam') return; this.find(); if (!this.ways.length) return; const S = this.S = new WoodSounds(); S.fetch(); await this.shine(); await this.crack();
+    const ua = navigator.userAgent, phone = /iPhone|iPad|Android(?!.*(Quest|Oculus))/i.test(ua) && !/Quest|OculusBrowser/i.test(ua), small = phone || /Quest|OculusBrowser/i.test(ua), W = this.W = new Wood(small); await W.build(); if (E.dead) return; const F = this.F = new Folks(W, { snd: S, name: (FAMILY[g.me] || {}).name || 'friend', small: phone, get narrow() { return !g.renderer.xr.isPresenting && innerWidth < innerHeight; }, merry: () => E.tell('🦁', 'MERRY CHRISTMAS FROM THE WOOD!', 'Stay and chat, or throw some more snowballs. Home is back through the wardrobe', 6), ask: (what) => this.ask(what), buzz: (k, ms) => { if (g.renderer.xr.isPresenting) for (const q of g.player.hands) if (q.source && q.pulse) q.pulse(k, ms); } }); await F.build(breath);
+    const l = LODGE, solid = [...W.blocks, { x0: LAMP[0] - 0.26, x1: LAMP[0] + 0.26, z0: LAMP[1] - 0.26, z1: LAMP[1] + 0.26, y1: 4.3 }, { x0: l[0] - 1.9, x1: l[0] + 1.35, z0: l[1] - 1.7, z1: l[1] + 1.2, y1: 3 }];
+    this.P = { root: W.root, ground, bounds: EDGE, blocks: solid, flats: [[-30, 30, -34, 12, 1]], start: { x: 0, z: 2.45, yaw: 0 }, light: { sun: [1.05, 1.1, 1.4], dir: [-0.36, 0.7, -0.84], sky: [1.2, 1.32, 1.75], under: [0.85, 0.85, 1.05], haze: 0x2f4678 }, update: (dt) => this.there(dt), tap: (ray) => this.tap(ray), here: () => this.here(), left: () => this.left() };
+    this.A = Away.of(E); await this.A.prepare(this.P); if (E.dead) return; { const B = this.P.room.outer; this.P.room.bounds = { ...B, x0: B.x0 - 60, x1: B.x1 + 60, z0: B.z0 - 60, z1: B.z1 + 60 }; }      // (the family can be stood further off than you can walk: alone())
     // a tap on the coats, when you're stood at them
     const base = this.base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.can() && this.at && this.d < 1.5) { const c = this.at, h = this.hits(c, ray); if (h < Math.min(reach, 2.2)) { let shut = false; for (const q of R.doors || []) if (q !== c.door && q.rayHit && q.group) { const t = q.rayHit(ray); if (t < h - 0.05 && box.setFromObject(q.group).expandByScalar(0.02).containsPoint(ray.at(t, _w))) shut = true; }      // (only if the hit's really on that door: some answer for one across the house)
       if (!shut) { this.go(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
   }
-  // THE WOOD ITSELF, on the side
-  begin() { if (this.begun) return; this.begun = true; this.lost = false; this.make().catch(e => { if (this.E.dead) return; console.warn('the wood', e); this.lost = true; this.P = null; if (this.W) this.W.dispose(); this.W = this.F = null; if (++this.goes < 3) { this.begun = false; this.been = 0; } }).finally(() => hurry(false)); }      // (it couldn't be had: another go in a while)
-  async make() {
-    const g = this.g, E = this.E, S = this.S; await picture(); S.fetch(); await picture(); if (E.dead) return;
-    const ua = navigator.userAgent, phone = /iPhone|iPad|Android(?!.*(Quest|Oculus))/i.test(ua) && !/Quest|OculusBrowser/i.test(ua), small = phone || /Quest|OculusBrowser/i.test(ua), W = this.W = new Wood(small); await W.build(); if (E.dead) return; const F = this.F = new Folks(W, { snd: S, name: (FAMILY[g.me] || {}).name || 'friend', small: phone, get narrow() { return !g.renderer.xr.isPresenting && innerWidth < innerHeight; }, merry: () => E.tell('🦁', 'MERRY CHRISTMAS FROM THE WOOD!', 'Stay and chat, or throw some more snowballs. Home is back through the wardrobe', 6), ask: (what) => this.ask(what), buzz: (k, ms) => { if (g.renderer.xr.isPresenting) for (const q of g.player.hands) if (q.source && q.pulse) q.pulse(k, ms); } }); await F.build(breath); if (E.dead) return;
-    const l = LODGE, solid = [...W.blocks, { x0: LAMP[0] - 0.26, x1: LAMP[0] + 0.26, z0: LAMP[1] - 0.26, z1: LAMP[1] + 0.26, y1: 4.3 }, { x0: l[0] - 1.9, x1: l[0] + 1.35, z0: l[1] - 1.7, z1: l[1] + 1.2, y1: 3 }];
-    const P = { root: W.root, ground, bounds: EDGE, blocks: solid, flats: [[-30, 30, -34, 12, 1]], start: { x: 0, z: 2.45, yaw: 0 }, light: { sun: [1.05, 1.1, 1.4], dir: [-0.36, 0.7, -0.84], sky: [1.2, 1.32, 1.75], under: [0.85, 0.85, 1.05], haze: 0x2f4678 }, update: (dt) => this.there(dt), tap: (ray) => this.tap(ray), here: () => this.here(), left: () => this.left() };
-    await this.A.prepare(P, breath); if (E.dead) return; { const B = P.room.outer; P.room.bounds = { ...B, x0: B.x0 - 60, x1: B.x1 + 60, z0: B.z0 - 60, z1: B.z1 + 60 }; } this.P = P;      // (the family can be stood further off than you can walk: alone())
-  }
-  // its shapes to the graphics chip, one to a picture, once you're near enough to be going (five megabytes: the first picture there had the lot to wait for, or they'd be there for nothing). By a stand-in with the same numbers in it, none of which is drawn (early.js)
-  async send() {
-    this.sent = null; const L = new Set(), S = this.g.scene; this.W.root.traverse(o => { if (o.geometry && !o.isSprite) L.add(o.geometry); });
-    for (const g of L) { if (this.E.dead) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, this.glow.material); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = new THREE.Sphere(); b.setDrawRange(0, 0); q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; S.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } }
-    this.sent = true;
-  }
-  // somewhere to go: the wood, null (it's not ready yet), or false (it's not coming)
-  place() { return this.lost ? false : this.P && this.sent ? this.P : null; }
   // what's behind the one wardrobe's doors, once they're open
   find() {
     const R = this.g.room, nav = R.nav, L = this.ways, Y = WAY[R.name]; if (!Y) return;
@@ -69,16 +50,16 @@ export default class Wardrobe {
   // the lamp post's light coming between the coats: behind them, in streaks out through the gaps, and spilt on the floor in front, so there's something to see from across the hall (it's a tint as much as a light, or
   // it'd not show at all against a white cupboard by day). One mesh: fit() lays its three pieces out for whichever coats they are
   async shine() {
-    const D = new Uint8Array(256 * 128 * 4), r = [0.13, 0.31, 0.44, 0.60, 0.73, 0.88], wide = [0.030, 0.045, 0.025, 0.050, 0.028, 0.040], much = [0.6, 0.9, 0.7, 1, 0.75, 0.6]; for (let y = 0; y < 128; y++) { await breath(); for (let x = 0; x < 256; x++) { const u = (x % 128 + 0.5) / 128, v = (y + 0.5) / 128, d = Math.min(1, Math.hypot(u - 0.5, v - 0.5) * 2), soft = (1 - d) * (1 + 0.45 * d); let a = soft; if (x > 127) { a = 0; r.forEach((m, i) => { const w = wide[i], e = (u - m - (v - 0.5) * 0.05 * (i - 2.5)) / w; a += much[i] * Math.exp(-e * e); }); a = Math.min(1, a * 0.95 + 0.12) * Math.sin(Math.PI * v) * Math.pow(Math.sin(Math.PI * u), 0.6); } const o = ((127 - y) * 256 + x) * 4; D[o] = D[o + 1] = D[o + 2] = 255; D[o + 3] = Math.round(255 * Math.min(1, a)); } } await breath();
-    this.tex = soft(D, 256, 128); await breath(); const t = this.tex, g = new THREE.BufferGeometry(), uv = []; for (const x0 of [0, 0.5, 0]) uv.push(x0 + 0.004, 0, x0 + 0.496, 0, x0 + 0.496, 1, x0 + 0.004, 1); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(36), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); const col = []; for (const [k, r, g, b] of [[1, 1.62, 0.76, 0.20], [0.50, 1.80, 1.02, 0.42], [1, 1.60, 0.68, 0.16]]) for (let i = 0; i < 4; i++) col.push(r, g, b, k); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.setIndex([0, 1, 2, 0, 2, 3, 8, 9, 10, 8, 10, 11, 4, 5, 6, 4, 6, 7]);
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128; const q = c.getContext('2d'), D = q.createImageData(256, 128), r = [0.13, 0.31, 0.44, 0.60, 0.73, 0.88], wide = [0.030, 0.045, 0.025, 0.050, 0.028, 0.040], much = [0.6, 0.9, 0.7, 1, 0.75, 0.6]; for (let y = 0; y < 128; y++) for (let x = 0; x < 256; x++) { const u = (x % 128 + 0.5) / 128, v = (y + 0.5) / 128, d = Math.min(1, Math.hypot(u - 0.5, v - 0.5) * 2), soft = (1 - d) * (1 + 0.45 * d); let a = soft; if (x > 127) { a = 0; r.forEach((m, i) => { const w = wide[i], e = (u - m - (v - 0.5) * 0.05 * (i - 2.5)) / w; a += much[i] * Math.exp(-e * e); }); a = Math.min(1, a * 0.95 + 0.12) * Math.sin(Math.PI * v) * Math.pow(Math.sin(Math.PI * u), 0.6); } const o = (y * 256 + x) * 4; D.data[o] = D.data[o + 1] = D.data[o + 2] = 255; D.data[o + 3] = Math.round(255 * Math.min(1, a)); } q.putImageData(D, 0, 0);
+    const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.BufferGeometry(), uv = []; for (const x0 of [0, 0.5, 0]) uv.push(x0 + 0.004, 0, x0 + 0.496, 0, x0 + 0.496, 1, x0 + 0.004, 1); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(36), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); const col = []; for (const [k, r, g, b] of [[1, 1.62, 0.76, 0.20], [0.50, 1.80, 1.02, 0.42], [1, 1.60, 0.68, 0.16]]) for (let i = 0; i < 4; i++) col.push(r, g, b, k); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.setIndex([0, 1, 2, 0, 2, 3, 8, 9, 10, 8, 10, 11, 4, 5, 6, 4, 6, 7]);
     const m = this.glow = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ name: 'the light behind the coats', map: t, vertexColors: true, transparent: true, opacity: 0, premultipliedAlpha: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide })); m.name = 'a draught'; m.userData.live = true; m.raycast = () => {}; m.visible = false; m.frustumCulled = false; const iS = new Float32Array(BLOWN * 4); for (let i = 0; i < iS.length; i++) iS[i] = Math.random(); this.B = { uAt: { value: V() }, uBox: { value: V() }, uN: { value: new THREE.Vector2(1, 0) }, uT: { value: 0 }, uK: { value: 0 } }; this.blow = plain(new THREE.Mesh(squares([['iS', iS]], BLOWN), new THREE.ShaderMaterial({ name: 'draught', uniforms: this.B, vertexShader: BLOW, fragmentShader: FLAKE, transparent: true, depthWrite: false, toneMapped: false })), 4); m.add(this.blow); this.g.scene.add(m); await this.E.ready(m);
   }
   // THE LIGHT THROUGH THE CRACKS: a shut door with the light behind it. A bright line down each edge with a glow either side of it, thin blades of it standing out into the room, and a fan of it along the
   // floor. One little mesh a door, laid out from the door itself the first time it's found shut, and gone as it opens
   async crack() {
-    const D = new Uint8Array(128 * 128 * 4), S = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-    for (let y = 0; y < 128; y++) { await breath(); for (let x = 0; x < 128; x++) { const v = (y + 0.5) / 128, u = (x % 64 + 0.5) / 64, ends = S(0, 0.10, v) * S(0, 0.10, 1 - v), m = (u - 0.5) * 2, a = x < 64 ? Math.exp(-m * m * 9) * (1 - S(0.8, 1, Math.abs(m))) * ends * (0.86 + 0.14 * Math.sin(v * 21 + 1)) : Math.pow(1 - u, 1.7) * S(0, 0.34, v) * S(0, 0.34, 1 - v), o = ((127 - y) * 128 + x) * 4; D[o] = D[o + 1] = D[o + 2] = 255; D[o + 3] = Math.round(255 * clamp(a, 0, 1)); } } await breath();
-    const t = this.tex2 = soft(D, 128, 128); await breath(); for (const w of this.ways) this.leaks.push({ door: w.door, out: [w.nx, w.nz], f: w.f, big: WAY[this.g.room.name].big });
+    const c = document.createElement('canvas'); c.width = 128; c.height = 128; const q = c.getContext('2d'), D = q.createImageData(128, 128), S = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+    for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const v = (y + 0.5) / 128, u = (x % 64 + 0.5) / 64, ends = S(0, 0.10, v) * S(0, 0.10, 1 - v), m = (u - 0.5) * 2, a = x < 64 ? Math.exp(-m * m * 9) * (1 - S(0.8, 1, Math.abs(m))) * ends * (0.86 + 0.14 * Math.sin(v * 21 + 1)) : Math.pow(1 - u, 1.7) * S(0, 0.34, v) * S(0, 0.34, 1 - v), o = (y * 128 + x) * 4; D.data[o] = D.data[o + 1] = D.data[o + 2] = 255; D.data[o + 3] = Math.round(255 * clamp(a, 0, 1)); } q.putImageData(D, 0, 0);
+    const t = this.tex2 = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; for (const w of this.ways) this.leaks.push({ door: w.door, out: [w.nx, w.nz], f: w.f, big: WAY[this.g.room.name].big });
     for (const L of this.leaks) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(48 * 3), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(48 * 2), 2)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(48 * 4), 4)); const ix = []; for (let i = 0; i < 48; i += 4) ix.push(i, i + 1, i + 2, i, i + 2, i + 3); g.setIndex(ix);
       const m = L.mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ name: 'light through the cracks', map: t, vertexColors: true, transparent: true, opacity: 0, premultipliedAlpha: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide })); m.name = 'light through the cracks'; m.userData.live = true; m.raycast = () => {}; m.visible = false; m.frustumCulled = false; L.k = 0; this.g.scene.add(m); await this.E.ready(m); }
   }
@@ -114,18 +95,15 @@ export default class Wardrobe {
     const want = c && can ? (0.72 + 0.28 * clamp((4 - bd) / 2.5, 0, 1)) * clamp((SEEN - bd) / 1.5, 0, 1) : 0; if (c && want) this.fit(c); this.k += clamp(want - this.k, -dt * 1.5, dt * 0.9); if (this.k < 0.004) { if (G.visible) G.visible = false; return; }
     G.visible = true; G.material.opacity = 0.86 * this.k * (0.86 + 0.10 * Math.sin(this.t * 1.3) + 0.04 * Math.sin(this.t * 3.7)); this.B.uT.value = this.t; this.B.uK.value = this.k * clamp((6.2 - bd) / 2, 0, 1); this.blow.visible = this.B.uK.value > 0.01;
   }
-  can() { const A = this.A; return !!A && !A.on && !A.busy && !this.E.calm && !this.g.G.over; }
-  near(h, r) { for (const c of this.ways) if (Math.hypot(h.x - c.x, h.z - c.z) < r && Math.abs(h.y - c.f - 1.4) < 1.3) return true; return false; }
+  can() { const A = this.A; return !!A && !!this.P && this.P.ready && !A.on && !A.busy && !this.E.calm && !this.g.G.over; }
   // how far along a ray it meets the coats
   hits(c, ray) { const a = Math.abs(c.nx) > 0.5; box.min.set(c.x - (a ? c.d : c.w) / 2 - (a ? c.nx * c.d / 2 : 0), c.f + c.y0, c.z - (a ? c.w : c.d) / 2 - (a ? 0 : c.nz * c.d / 2)); box.max.set(c.x + (a ? c.d : c.w) / 2 - (a ? c.nx * c.d / 2 : 0), c.f + c.y1 + 0.05, c.z + (a ? c.w : c.d) / 2 - (a ? 0 : c.nz * c.d / 2)); const p = ray.intersectBox(box, _v); return p ? p.distanceTo(ray.origin) : Infinity; }
 
   update(dt) {
-    if (!this.ways.length || !this.A) return; this.t += dt; const p = this.g.player, h = p.head, A = this.A; if (!this.begun ? !this.E.calm && ((this.been += dt) > LATER || this.near(h, CLOSE)) : this.sent === false && this.P && this.near(h, CLOSE)) { if (this.begun) this.send(); else this.begin(); }
-    hurry(A.busy && !this.place());      // (stood in the dark, waiting for it)
-    if (A.on || A.busy) { if (this.glow.visible) this.glow.visible = false; for (const L of this.leaks) L.mesh.visible = false; return; }
+    if (!this.P) return; this.t += dt; const p = this.g.player, h = p.head, A = this.A; if (A.on || A.busy) { if (this.glow.visible) this.glow.visible = false; for (const L of this.leaks) L.mesh.visible = false; return; }
     // the nearest you're stood in front of
     const can = this.can(); this.light(dt, h, can); this.leak(dt, h, can); let at = null, bd = NEAR; for (const c of this.ways) { const dx = h.x - c.x, dz = h.z - c.z; if (dx * dx + dz * dz > 9) continue; const n = dx * c.nx + dz * c.nz, s = Math.abs(dx * c.nz - dz * c.nx); if (n < -0.3 || s > c.w / 2 + 0.7 || Math.abs(h.y - c.f - 1.4) > 1) continue; if (c.door && !c.door.isOpen) continue; const d = Math.hypot(Math.max(0, n), Math.max(0, s - c.w / 2)); if (d < bd) { bd = d; at = c; } }
-    if (at && at !== this.at) this.S.ahead(!!this.F && this.F.done); this.at = at; this.d = bd; if (!at) { this.armed = true; this.push = 0; return; }
+    if (at && at !== this.at) this.S.ahead(this.F.done); this.at = at; this.d = bd; if (!at) { this.armed = true; this.push = 0; return; }
     if (bd > 1.1) this.armed = true; if (!can) return;
     // the draught: a flake or two blows out, and if you stop there you're told
     if ((this.puff -= dt) < 0) { this.puff = 1.6 + Math.random() * 2.4; sfx('gust', _v.set(at.x, at.f + 1.3, at.z), 0.10); }
@@ -138,7 +116,7 @@ export default class Wardrobe {
   }
 
   // ---------------------------------------------------------------- through you go
-  go() { const c = this.at; if (!c || !this.can()) return; this.begin(); if (this.P && this.sent === false) this.send(); if (!this.A.go(null, { wait: () => { if (this.P && this.sent === false) this.send(); return this.place(); } })) return; this.S.open(!!this.F && this.F.done); this.armed = false; this.push = this.in[0] = this.in[1] = 0; _v.set(c.x, c.f + 1.3, c.z); sfx('rustle', _v, 0.8); snd('rustle', _v, 1); for (const q of this.g.player.hands) q.pulse && q.pulse(0.6, 90); }
+  go() { const c = this.at; if (!c || !this.can()) return; if (!this.A.go(this.P)) return; this.F.snd.open(this.F.done); this.armed = false; this.push = this.in[0] = this.in[1] = 0; _v.set(c.x, c.f + 1.3, c.z); sfx('rustle', _v, 0.8); snd('rustle', _v, 1); for (const q of this.g.player.hands) q.pulse && q.pulse(0.6, 90); }
   here() { const A = this.A; this.alone(); this.W.arrive(A.x, A.z); this.F.arrive(); this.gust = 2; this.back = 0; this.kick = 0; this.told = 1e9;      // (you know about the draught now)
     this.E.found('wardrobe'); this.E.tell(ICON, 'BACK OF THE WARDROBE!', 'You pushed through the coats, and there\'s a WOOD. Home is back through the wardrobe behind you.', 4); snd('windchime', null, 0.5); if (!this.F.snd.fx('through', null, 0.7)) sfx('gust', null, 0.3); }
   // what they'd like you to do, and how
