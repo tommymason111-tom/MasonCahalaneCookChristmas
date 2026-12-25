@@ -1,0 +1,8 @@
+pl_mb_5 25s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_mb_5 25s RESULT v1 sandybay 20 Mbps menu 1500: title 368 pressed 6400 ready 20408 (14008 after) in 22717 (16317 after) all 22891 | MB down by ready 45.1 by in 50.4 files 275 total 62.6 | busy 2997 worst 996 after ready worst 86
+pl_mb_5 25s  marks menu-done 6395 | models-in 6397 | level 14870 | atlas 18040 | spawns 18258 | photos 18293 | warmup 18463 | warm-tex 18957 | warm-refl 19445 | warm-geo 19449 | warm-frame 20159 | ready 20311 | family 20380 | in-lisa 20380 | in-joan 20780 | in-tommy 21237 | in-karen 21504 | in-paul 21709 | in-michael 21978 | in-sophie 22190 | in-jimmy 22439 | photos-late 22694
+pl_mb_5 25s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_mb_5 25s  long 14829+176 16904+996 18040+173 18295+262 18577+232 18989+295 19535+184
+pl_mb_5 25s  gpu {"shaders":102,"texs":199,"geos":338,"heap":279,"peak":[478,"xm:all-in"],"now":462}
+pl_mb_5 25s  asked for before ready: ready 12: 13.8; family 18: 12.0; things 6: 11.2; park 8: 10.4; js 210: 2.4; surfaces 2: 1.7; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_mb_5 26s no errors
