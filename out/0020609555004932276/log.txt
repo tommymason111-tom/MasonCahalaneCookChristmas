@@ -1,0 +1,2 @@
+NsiphoneT 19s {"ms":7.5,"ms2":6.6,"cast":"joan 3.5,-11.9 | lisa -2.8,-5.0 | charli 3.4,-12.7 | karen -0.9,-15.4 | paul -2.3,-5.7 | michael -2.3,-11.8 | sophie -3.1,-5.5 | jimmy -1.7,-5.3","extras":null,"again":7.1}
+NsiphoneT 19s PROBLEMS 1 warning sharper: strips could not be checked

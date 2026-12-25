@@ -8,3 +8,5 @@ C_cost_sb 170s    without its halos and air: old 229.3 new 223.7 -2.4%
 C_cost_sb 170s far            old: 109 draws 272169 tris, js 2.80 ms, chip 211.4 ms; new: 106 draws 272439 tris, js 2.50 ms, chip 194.7 ms; chip -7.9%
 C_cost_sb 218s    without its halos and air: old 446.8 new 410.7 -8.1%
 C_cost_sb 218s lounge_a       old: 208 draws 766124 tris, js 3.30 ms, chip 361.1 ms; new: 212 draws 771770 tris, js 4.10 ms, chip 389.9 ms; chip 8.0%
+C_cost_sb 271s    without its halos and air: old 474.6 new 432.0 -9.0%
+C_cost_sb 271s lounge_b       old: 306 draws 746916 tris, js 4.90 ms, chip 443.1 ms; new: 300 draws 743780 tris, js 4.90 ms, chip 420.3 ms; chip -5.1%
