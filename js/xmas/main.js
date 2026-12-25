@@ -69,7 +69,7 @@ import { Reach } from './reach.js';      // (the headset: what each hand's point
 import { tick as chalk } from './board.js';      // (the chalkboards: a line of writing a picture)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
-import { swing } from './swing.js';
+import { Clout } from './clout.js';      // (your hands in the headset: what's a smack and what isn't)
 import { practise } from './practise.js';      // (a pile-up of people nobody sees, so the first one you make isn't slow)
 import { ahead, sameHouse } from './ahead.js';      // (a phone: the house got ready while you choose)
 import { shadersAhead } from '../shaderahead.js'; import * as chipLoad from '../chipload.js'; import * as line from '../line.js';      // (what's fetched first, and what waits)
@@ -510,15 +510,10 @@ function hits() {
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }
 }
-// VR: swinging a hand into someone
-function slaps() {
-  for (const h of player.hands) {
-    const sw = swing(h, player.rig, G.time); if (!h.tracked || h.held || h.heldPart || sw.speed < 1.4) continue;      // (your own swing, not your walking: swing.js)
-    for (const c of everyone()) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
-      const res = c.slap(part, h.pos, sw.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : sw.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); showHit(words, hw, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); h.pulse(1, 80); }
-      break; }
-  }
-}
+// VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
+const clout = new Clout(player, { everyone, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
+  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, at, hw.vol); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
+player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
 const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -571,13 +566,9 @@ const touch = useTouch({
     if (lh) { if (lh.d > reach) { touch.hint('Too far — walk closer'); return; } loose.grab(lh.e); return; }
     if (part) {
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
-      if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
-      const pos = part.body.position; _b.set(pos.x, pos.y, pos.z);
-      const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
-      if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; sfx(hw.sfx, _b, hw.vol); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
-      return;
+      hitPerson(c, part, ray); return;
     }
-    if (!best) return;
+    if (!best) { const m = justMissed(ray, reach + (mode && mode.tapReach || 0)); if (!m) return; hitPerson(m.c, m.part, ray); return; }      // (nothing right under it: whoever it only just missed)
     if (bd > reach) { touch.hint('Too far — walk closer'); return; }
     loose && loose.held && loose.drop();
     if (!player.canGrabNow(player.head, best.pos)) { touch.hint("Can't reach it from here"); return; }
@@ -742,6 +733,17 @@ function startFlat() {
   startMode();
 }
 
+// (a tap or a click on somebody; and who it only just missed: a finger's a fat thing to aim with. Within a hand's width of the outside of them, and only when there's nothing else there)
+function hitPerson(c, part, ray) {
+  if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
+  const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
+  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; sfx(hw.sfx, _b, hw.vol); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
+}
+function justMissed(ray, reach) {
+  let got = null, bg = 0.16;
+  for (const c of everyone()) { const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - ray.origin.x) > reach + 1 || Math.abs(r.z - ray.origin.z) > reach + 1) continue; for (const p of c.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z); const along = _a.subVectors(_b, ray.origin).dot(ray.direction); if (along < 0 || along > reach) continue; const g = Math.sqrt(ray.distanceSqToPoint(_b)) - p.radius; if (g < bg) { bg = g; got = { c, part: p }; } } }
+  return got && player.canGrabNow(player.head, got.part.body.position) ? got : null;      // (not through a wall)
+}
 game.touch = touch;
 function fitCamera() {
   const aspect = window.innerWidth / window.innerHeight; camera.aspect = aspect;
@@ -999,7 +1001,7 @@ function frame(simDt) {
   if (!room.floorSeen && XM.allIn && (solid.done || (!hushed() && !(xr && late())))) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
-  hits(); if (xr) slaps();
+  hits(); if (xr) clout.update(dt, G.time);
   physics.step(dt, xr && player.hands.some(h => h.heldPart));      // (one step a picture, only while you've got hold of somebody: landing, lying about and flying are as they always were)
   keepInside();
   if (room.nav) room.nav.spent = 0;
