@@ -1,2 +1,3 @@
 Qnosandybay 14s ok    title page: nothing asked {"asks":0,"note":"","xr":true}
 Qnosandybay 15s ok    PLAY IN VR, pressed once {"vr":{"ok":true,"asked":1,"waits":0,"inn":1},"asks":0}
+Qnosandybay 48s ok    by Nan, looking at her: asked the once {"st":{"odd":"7.5,0,1.9 anim idle sit sat you 7.6,0.8","st":"off","on":false,"able":false,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":0,"log":"","see":"1 1.1 sat fit sees","bub":0},"where":["in VR"],"asks":1,"toast":"","ls":["no","1"]}
