@@ -17,3 +17,10 @@ b3_quest 138s front {"eye":[1.2,1.6,6.44],"faces":[[44,116,188],[30,76,104]],"wa
 b3_quest 145s porch {"eye":[0.1,2.25,4],"faces":[[49,139,186],[34,102,181]],"wall":[9,135,188],"floor":[57,87,211],"ceil":[8,77,210],"thing":[1,20,215],"all":[9,97,192],"burnt":0,"black":8.6,"dim":17}
 b3_quest 150s back_door {"eye":[0.4,1.93,-6.2],"faces":[[44,104,146],[42,93,120]],"wall":[27,228,242],"floor":[154,168,210],"ceil":[26,168,208],"thing":[16,178,226],"all":[33,190,241],"burnt":0,"black":2.9,"dim":4.4}
 b3_quest 156s deck_front {"eye":[7,2.25,4.3],"faces":[[41,99,187],[57,148,195]],"wall":[19,169,185],"floor":[51,92,165],"ceil":[7,67,215],"thing":[9,71,208],"all":[18,139,184],"burnt":0,"black":3.7,"dim":9}
+b3_quest 162s dining {"eye":[2.4,2.25,1],"faces":[[39,87,128],[54,99,139]],"wall":[9,130,217],"floor":[101,166,207],"ceil":[121,181,215],"thing":[34,118,232],"all":[12,140,217],"burnt":0.2,"black":5.2,"dim":8.3}
+b3_quest 168s kitchen_far {"eye":[2,2.25,-4],"faces":[[58,120,162],[48,99,150]],"wall":[28,127,214],"floor":[73,163,207],"ceil":[23,172,204],"thing":[28,101,237],"all":[28,132,227],"burnt":0.2,"black":2.4,"dim":5.4}
+b3_quest 174s walkway {"eye":[-3,1.6,-6.6],"faces":[[46,112,148],[42,100,129]],"wall":[37,234,237],"floor":[121,168,211],"ceil":[31,162,205],"thing":[46,204,237],"all":[61,206,236],"burnt":0,"black":0.5,"dim":2.3}
+b3_quest 174s PROBLEMS 2 warning sharper: strips could not be checked
+   warning gave up on park.hi.tex?v=fc5a2cc5
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
