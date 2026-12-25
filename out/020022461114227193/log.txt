@@ -20,3 +20,27 @@ Ph1n1b 56s    choosing: 453 pictures, gap middle 19 1in20 46 worst 109, over 50:
 Ph1n1b 56s    lights: 327 pictures, gap middle 21 1in20 55 worst 91, over 50: 19 over 100: 0; own middle 1.0
 Ph1n1b 56s    house: 94 pictures, gap middle 31 1in20 49 worst 66, over 50: 3 over 100: 0; own middle 16.2
 Ph1n1b 56s    own in the house, each half second: 19.6 16.7 14.9 15.9 16.7 17.8
+Ph1n1b 82s NEW karen:tewkes:hangry: button at 3 s, title 1500 ms, last card at 9502; IN 9327 ms after the last card, 8 there
+Ph1n1b 82s    TITLE: 1502 ms, fair 962 (ran 854, stood in line 540; graphics ran 998, in line 629)
+Ph1n1b 82s    CARDS: 9533 ms, fair 7408 (ran 4780, stood in line 2125; graphics ran 5472, in line 3628)
+Ph1n1b 82s    AFTER THE LAST: 9290 ms, fair 8253 (ran 4653, stood in line 1037; graphics ran 5941, in line 2422)
+Ph1n1b 82s    FIRST SECONDS: 3103 ms, fair 2944 (ran 1848, stood in line 159; graphics ran 1540, in line 391)
+Ph1n1b 82s    231 shaders; early 34,107; rehearsed 115.6 40.7 40.9 17.6 52.2 33.2 20.2 16.8 18.8 19.6 22.7 17.9 20.3 23.3 25.6 25.2 26.6 20.9 16.2 34.8 16.8 15.3 21.9 56.7 35.2 26.9
+Ph1n1b 82s    marks: menu-done -3942, models-in -3936, hall -3794, hall-made -3658, level -2256, hall-hands -2161, hall-up -1551, vr-click 9, vr-session 11, hall-all 55, atlas 2173, spawns 2337, photos 2462, light 3833, warmup 3833, family-ahead 3835, details 3835, warm-tex 5090, warm-refl 6350, warm-geo 6350, warm-frame 6352, level 7077, go 9207, atlas 9428, spawns 9517, photos 9580, light 9861, warmup 9862, family-ahead 9862, details 9862, warm-tex 14132, warm-refl 16048, warm-geo 16048, warm-frame 16927, made 16945, waiting 16946, chosen 16946, family 16946, in-joan 16947, in-lisa 16949, in-tommy 16950, in-charli 16951, in-paul 16956, in-michael 16967, in-sophie 16968, in-jimmy 16969, photos-late 16969, all-in 16971, ready 16972, ready 16976, left-done 17012, walls 17083, sent 17353, nearly 18778, rehearsed 18778, vr-frame 18789
+Ph1n1b 82s    choosing: 508 pictures, gap middle 17 1in20 38 worst 112, over 50: 9 over 100: 1; own middle 1.2
+Ph1n1b 82s    lights: 519 pictures, gap middle 17 1in20 29 worst 91, over 50: 5 over 100: 0; own middle 0.9
+Ph1n1b 82s    house: 137 pictures, gap middle 21 1in20 29 worst 78, over 50: 1 over 100: 0; own middle 10.5
+Ph1n1b 82s    own in the house, each half second: 10.6 9.6 10.1 10.3 10.3 12.8
+Ph1n1b 112s OLD karen:tewkes:hangry: button at 4 s, title 1500 ms, last card at 9998; IN 10022 ms after the last card, 8 there
+Ph1n1b 112s    TITLE: 1503 ms, fair 796 (ran 710, stood in line 707; graphics ran 878, in line 711)
+Ph1n1b 112s    CARDS: 9988 ms, fair 6468 (ran 3879, stood in line 3520; graphics ran 5056, in line 5283)
+Ph1n1b 112s    AFTER THE LAST: 9990 ms, fair 6518 (ran 4014, stood in line 3472; graphics ran 5705, in line 5718)
+Ph1n1b 112s    FIRST SECONDS: 3135 ms, fair 2293 (ran 1376, stood in line 842; graphics ran 1051, in line 1103)
+Ph1n1b 112s    223 shaders; early 96,130; rehearsed 164.2 59 50 15.1 34.2 14.7 30.7 24.3 24.5 20.5 25 18 21.4 19.8 27 24 20.3 17.8 14.9 14.4 12.8 11.5 22.9 23.8 19.8 18.8
+Ph1n1b 112s    marks: menu-done -5196, models-in -5188, hall -4964, hall-made -4709, begun -3432, files -3431, level -3387, hall-hands -2422, hall-up -1600, vr-click 18, vr-session 21, hall-all 114, atlas 2631, spawns 2933, photos 3112, light 5535, warmup 5536, family-ahead 5536, details 5549, compiled 6207, linked 6235, warm-tex 6236, changed 6620, warm-refl 6638, put-away 6643, cleared 6675, begun 6675, files 7636, level 7665, go 9604, atlas 11742, spawns 11878, photos 11993, light 12460, warmup 12460, family-ahead 12460, details 12463, compiled 15106, linked 15173, warm-tex 15333, warm-refl 17217, warm-geo 17355, warm-frame 17974, made 17983, waiting 17986, chosen 17986, family 17988, in-joan 17988, in-lisa 17992, in-tommy 17993, in-charli 18011, in-paul 18015, in-michael 18033, in-sophie 18045, in-jimmy 18047, photos-late 18047, all-in 18091, ready 18092, ready 18101, left-done 18117, walls 18233, sent 18585, nearly 19893, rehearsed 19895, vr-frame 19902
+Ph1n1b 112s    choosing: 425 pictures, gap middle 20 1in20 51 worst 148, over 50: 22 over 100: 5; own middle 1.4
+Ph1n1b 112s    lights: 362 pictures, gap middle 24 1in20 57 worst 165, over 50: 28 over 100: 3; own middle 1.1
+Ph1n1b 112s    house: 80 pictures, gap middle 35 1in20 58 worst 93, over 50: 12 over 100: 0; own middle 17.3
+Ph1n1b 112s    own in the house, each half second: 19.1 21.6 17.1 14.2 20.2 18.0
+Ph1n1b 112s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
