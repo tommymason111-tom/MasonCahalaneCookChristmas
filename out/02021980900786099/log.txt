@@ -1,0 +1,5 @@
+Jjpf 129s family plain: 0 of 40 counted, 0 counted twice, 0 hit somebody else
+Jjpf 129s by kind [tried, counted, twice] {"give":[6,0,0],"pat":[2,0,0],"past":[7,0,0],"turn":[2,0,0],"wave":[7,0,0],"hug":[2,0,0],"away":[1,0,0],"stepin":[4,0,0],"holdnear":[3,0,0],"grab":[2,0,0],"shake":[2,0,0],"eat":[1,0,0],"reach":[1,0,0]}
+Jjpf 129s wrongly []
+Jjpf 129s ko 0 who ["tommy","joan","jimmy","lisa","michael","karen"]
+Jjpf 129s no errors
