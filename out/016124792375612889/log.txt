@@ -1,0 +1,5 @@
+ro_a 50s NOT 1.2 m/s Pam: not hit, car went 1.2 m; worst 80 ms; said ["Merry Christmas! Mind the bumps!","You've lost a mark!"]
+ro_a 50s ok 2 m/s Pam: hit at 2.9/1.3, 0.1 m up, 1.9 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.2 m; worst 21 ms; said ["You've lost a mark!","up"]
+ro_a 50s ok 5 m/s Barry: hit at 4.4/3.5, 0.7 m up, 9.4 m along, deepest in the car 0.00, up again after 5.5 s, car went 8.8 m; worst 23 ms; said ["I was mid-STEP!","up"]
+ro_a 50s ok 13.4 m/s Pam: hit at 11.9/5.1, 1.4 m up, 17.7 m along, deepest in the car 0.00, up again after 5.4 s, car went 25.0 m; worst 27 ms; said ["You've lost a mark!","up"]
+ro_a 50s PROBLEMS 1 1 wrong
