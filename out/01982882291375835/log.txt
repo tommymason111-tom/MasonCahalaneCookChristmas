@@ -3,3 +3,9 @@ le1 7s   says 6.9 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not
 le1 8s title's button at 7.6 s, 37.2 MB
 le1 10s   says 9.4 sharper: strips could not be checked
 le1 12s last card at 12.0 s, 58.5 MB
+le1 47s chip: {"links":137,"mb":343,"busy":17.8,"behind":1.9} ready ext false
+le1 47s IN after 34.9 s, 139.5 MB
+le1 47s steps menu-done -4.9, models-in -4.9, hall -4.7, hall-made -3.8, hall-hands -0.7, hall-up -0.1, vr-click 0.0, vr-session 0.0, hall-all 0.2, level 0.8, go 3.6, level 7.5, level 12.2, atlas 18.3, spawns 18.4, photos 18.5, light 19.2, warmup 19.2, warm-tex 27.0, warm-refl 28.8, warm-geo 28.8, warm-frame 30.3, ready 30.4, family 30.4, in-lisa 30.4, in-joan 30.6, in-charli 30.8, in-karen 31.0, in-paul 31.1, in-michael 31.2, in-sophie 31.4, in-jimmy 31.5, photos-late 31.7, details 31.7, all-in 31.7, ready 31.7, left-done 35.0, walls 35.2, sent 36.6, rehearsed 39.0, vr-frame 39.0
+le1 47s still coming: 
+le1 49s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
