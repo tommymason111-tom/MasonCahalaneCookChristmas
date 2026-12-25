@@ -1,0 +1,8 @@
+F1q 3s SAYS sharper: strips could not be checked
+F1q 12s through the door 3.9 s after the last card
+F1q 12s everybody in 4.0 s
+F1q 78s minute {"xr":true,"ticks":3818,"on":4,"drawn":1,"when":[[129,"off/-/-/----"],[3531,"off/-/-/---t"],[5868,"off/-/off/bm-t"],[6902,"coming/-/coming/bm-t"],[8079,"coming/-/coming/bmvt"],[21442,"coming/-/on/bmvt"],[26042,"on/-/on/bmvt"]],"out":32,"sorry":[0,0],"round":{"scooters":4,"strolls":7},"moving":24,"stops":6,"worst":[[26204,80,[]],[28427,68,[]],[28967,61,[]],[26772,58,[]],[1470,51,[]],[21853,51,["1 js/xmas/extras/beach_shapes.js:27:188 < js/xmas/extras/beach_shapes.js:29:129 < js/xmas/extras/beach_shapes.js:219:154"]]]}
+F1q 87s club {"s":8,"party":"on","crowd":32,"christmas":true,"bar":"here","lost":0,"people":[],"cars":"captur:parts+part ecosport:parts+part juke:parts+part bmw:parts+part scooter:parts scooter:parts scooter:parts scooter:parts scooter:parts pc-car-2: pc-car-2: pc-car-2: pc-car-4: pc-car-1:"}
+F1q 88s again {"again":8,"nowhere":false,"lost":0}
+F1q 88s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
