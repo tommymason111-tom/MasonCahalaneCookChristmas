@@ -36,3 +36,5 @@ sf_pc2 52s   meant -5.0 10.0 8.7 going 0.0 look -0.9 0.2 -0.3
 sf_pc2 53s   0.3 s on: going 0.0 at -0.1 1.1 16.7
 sf_pc2 55s  landed 0.0 m off, up to 1.1 floor 0.0 state idle
 sf_pc2 57s  up again idle anim after 0.3 at -0.1 16.7 was at -0.1 16.7 waiting to go home 0 said: Ooh, he's a big lad, isn't he?
+sf_pc2 58s off: left 0 line false errors 
+sf_pc2 58s no errors
