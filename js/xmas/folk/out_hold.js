@@ -4,10 +4,12 @@
 // Where each one's middle is, and which way up: at the end of it, by its name.
 import * as THREE from 'three';
 const V = () => new THREE.Vector3(), _a = V(), TAU = Math.PI * 2, { sin, cos, PI, floor, abs, sign, min, max, hypot } = Math, hash = (x, y = 0) => { const s = sin(x * 127.1 + y * 311.7) * 43758.5453; return s - floor(s); };
+// (a colour as the chip wants it: worked out once each, not once for every corner that's that colour. Turning them over was a third of the time a dog took)
+const LIN = new Map(), _k = new THREE.Color(), lin = (c) => { if (typeof c !== 'number') { _k.set(c); return [_k.r, _k.g, _k.b]; } let q = LIN.get(c); if (!q) { if (LIN.size > 6000) LIN.clear(); _k.set(c); LIN.set(c, q = [_k.r, _k.g, _k.b]); } return q; };
 export class Shape {
   constructor() { this.p = []; this.c = []; this.i = []; this.k = new THREE.Color(); }
   // a surface, u and v from 0 to 1: at(u, v, out) says where, col(u, v) what colour
-  sheet(nu, nv, at, col) { const o = this.p.length / 3, f = typeof col === 'function' ? col : () => col; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { at(i / nu, j / nv, _a); this.p.push(_a.x, _a.y, _a.z); this.k.set(f(i / nu, j / nv)); this.c.push(this.k.r, this.k.g, this.k.b); } const w = nv + 1; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = o + i * w + j; this.i.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); } return this; }
+  sheet(nu, nv, at, col) { const o = this.p.length / 3, f = typeof col === 'function' ? col : () => col; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { at(i / nu, j / nv, _a); this.p.push(_a.x, _a.y, _a.z); const k = lin(f(i / nu, j / nv)); this.c.push(k[0], k[1], k[2]); } const w = nv + 1; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = o + i * w + j; this.i.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); } return this; }
   box(x, y, z, w, h, d, hex, rx = 0, ry = 0, rz = 0) { const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)); for (const [n, a, b] of [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]]]) for (const s of [-1, 1]) this.sheet(1, 1, (u, v, o) => { u = (u - 0.5) * s; v -= 0.5; o.set(w * (n[0] * s * 0.5 + a[0] * u + b[0] * v), h * (n[1] * s * 0.5 + a[1] * u + b[1] * v), d * (n[2] * s * 0.5 + a[2] * u + b[2] * v)).applyQuaternion(q); o.x += x; o.y += y; o.z += z; }, hex); return this; }
   // turned on a lathe: L [[how wide, how high] ...]
   turn(x, y, z, L, col, n = 14) { return this.sheet(n, L.length - 1, (u, v, o) => { const [r, h] = L[Math.round(v * (L.length - 1))], a = -u * TAU; o.set(x + cos(a) * r, y + h, z + sin(a) * r); }, col); }
