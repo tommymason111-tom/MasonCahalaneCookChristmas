@@ -1,0 +1,10 @@
+FC3 69s sound running
+FC3 76s in: hettie packs 48 + 12 (87 KB)
+FC3 80s --- slap 3 -> slap goes 2  fist
+FC3 80s     0.91 hettie OUT LOUD 1.8 s: You AGAIN? Oh, sod off!
+FC3 80s       heard: -0.01/0.37/said_hettie  -0.01/0.37/said_hettie  -0.00/0.61/ouch_ow  0.12/0.37/ouch_ow  0.26/0.37/ouch_ow  1.17/0.37/said_hettie  1.48/0.37/said_hettie
+FC3 81s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+FC3 81s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+FC3 100s --- slap 4 -> slap goes 3  fist
+FC3 100s     0.88 hettie OUT LOUD 1.2 s: What the FUCK was that for?!
+FC3 100s       heard: -0.00/0.70/ouch_ow  0.88/1.18/ouch_ow  20.03/0.37/said_hettie
