@@ -1,0 +1,9 @@
+B_cost_tw 50s old programs 120, pictures 244, shapes 297, in the air -
+B_cost_tw 50s new programs 84, pictures 219, shapes 291, in the air 607
+B_cost_tw 87s    without its halos and air: old 198.8 new 175.1 -11.9%
+B_cost_tw 87s step           old: 98 draws 178199 tris, js 4.80 ms, chip 217.0 ms; new: 98 draws 178507 tris, js 5.80 ms, chip 5.8 ms; chip -97.3%
+B_cost_tw 117s    without its halos and air: old 0.0 new 0.0 NaN%
+B_cost_tw 117s street         old: 151 draws 292970 tris, js 6.20 ms, chip 344.9 ms; new: 151 draws 301490 tris, js 4.60 ms, chip 339.8 ms; chip -1.5%
+B_cost_tw 118s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+B_cost_tw 118s PROBLEMS 31 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

@@ -1,2 +1,0 @@
-KsiphoneS 36s {"ms":18.4,"ms2":13.2,"cast":"lisa 1.2,-2.1 | joan 5.2,1.8 | charli 7.2,-0.2 | karen 4.8,-1.9 | paul 7.7,-2.2 | michael 7.0,-2.4 | sophie 7.7,0.5 | jimmy 4.8,-1.2","extras":null,"again":10.9}
-KsiphoneS 36s PROBLEMS 2 warning sharper: strips could not be checked
