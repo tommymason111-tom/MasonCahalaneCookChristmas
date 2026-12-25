@@ -1,3 +1,0 @@
-Fqueenie 38s getting queenie
-Fqueenie 58s {"ready":true,"err":"Error: queenie never came\n    at Object.get (eval at evaluate (:311:30), <anonymous>:3:735)\n    at async eval (eval at evaluate (:311:30), <anonymous>:1:79)\n    at async <anonymous>:337:30"}
-Fqueenie 58s no errors

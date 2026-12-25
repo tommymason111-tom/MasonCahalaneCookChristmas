@@ -15,3 +15,6 @@ ny_gv 136s time ["night",0.55,1,1,["ready",1,true]]
 ny_gv 155s h tw_din night draws 338 triangles 1403467 mid 339,1433455 {"walls":534,"near":48,"from":81,"asked":201,"hid":45,"ready":true}
 ny_gv 155s v tw_din night draws 247 triangles 653517 
 ny_gv 155s time ["night",0.55,1,1,["ready",1,true]]
+ny_gv 177s h tw_liv night draws 377 triangles 1327128 mid 378,1343784 {"walls":534,"near":48,"from":81,"asked":197,"hid":21,"ready":true}
+ny_gv 177s v tw_liv night draws 212 triangles 532897 
+ny_gv 178s time ["day",0,0,0,["ready",0,true]]
