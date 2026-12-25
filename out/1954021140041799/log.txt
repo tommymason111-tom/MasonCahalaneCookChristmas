@@ -1,2 +1,0 @@
-GSMS 23s {"ms":12.3,"ms2":9.3,"cast":"lisa 7.9,0.3 | joan 0.8,-0.2 | charli 7.6,1.0 | karen 10.8,-8.0 | paul 8.3,1.2 | michael 5.6,-0.5 | sophie 1.7,0.7 | jimmy 8.0,4.0","extras":null,"again":8.6}
-GSMS 23s PROBLEMS 2 warning sharper: strips could not be checked
