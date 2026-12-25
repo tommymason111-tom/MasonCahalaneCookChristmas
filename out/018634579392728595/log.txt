@@ -1,4 +1,0 @@
-iw_quest 65s ok Pam (0 to the side): past after 35 s, stood 25.5 s, closest 0.89 m; -4.5 w, -4.2h i, -4.2 w, -4.2h i, -4.1 w, -2.5h i, -2.5h i, -2.5h i, -2.5h i, -2.5h i, -2.5h i, -2.4h i, -2.4h i, -2.4 w, -0.5 w, 0.2 w, 0.5 w, 2.3 w; 9.5 Number fourteen's gone for all blue. I gave it a s | 15.5 First prize is a ham. It's always a ham. | 21.5 You lose a mark if it flashes. You lose two if it 
-iw_quest 65s ok Geoff (0.3 to the side): past after 25 s, stood 16.5 s, closest 0.90 m; -4.3 w, -4.1h i, -4.1h i, -4.1h i, -3.6 w, -2.3h i, -2.3h i, -2.3h i, -2.3 w, -0.5 w, 0.2 w, 0.4 w, 2.4 w; 9.0 I had dinner at your nan's by mistake once. Best m
-iw_quest 65s ok Barry CAR in it -0.15 (-0.3 to the side): past after 9 s, stood 2.5 s, closest 9.00 m; -4.3 w, -1.6 w, 0.5 i, 0.5 i, 1.8 w; 
-iw_quest 65s no errors
