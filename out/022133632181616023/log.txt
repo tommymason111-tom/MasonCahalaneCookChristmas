@@ -1,0 +1,41 @@
+rd_sb 44s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,reel,launch,rip
+rd_sb 45s --- heli stood at 14.0,1.6,12.0 grounded true
+rd_sb 46s here after 1.9 at 10.2,8.8,-9.2 round 22.7 m
+rd_sb 46s ring true
+rd_sb 59s fired from 20.2 m they were doing 18.5
+rd_sb 60s caught true
+rd_sb 61s   1.0 me 15.4,2.6,12.9 @3.6 on: line 7.8/8.0 it 15.7,11.1,6.7 @12.0 round over roofs 2.5
+rd_sb 63s   2.0 me 17.6,4.4,14.9 @6.8 on: line 9.5/8.0 it 18.5,16.9,13.9 @7.5 round over roofs 4.4
+rd_sb 64s   3.0 me 19.8,10.2,16.8 @3.9 on: line 7.7/8.0 it 20.7,20.9,17.1 @4.4 round over roofs 10.2
+rd_sb 64s   4.0 me 22.3,10.9,19.5 @4.9 on: line 8.0/8.0 it 24.3,21.7,20.9 @7.2 round over roofs 9.4
+rd_sb 65s   5.0 me 26.6,10.9,25.0 @9.6 on: line 8.2/8.0 it 29.5,20.9,28.9 @11.6 round over roofs 10.9
+rd_sb 66s   6.0 me 32.8,9.9,35.7 @14.9 on: line 8.4/8.0 it 32.5,19.9,41.0 @13.2 round over roofs 5.3
+rd_sb 67s   7.0 me 35.5,9.5,51.9 @17.8 on: line 9.1/8.0 it 30.1,19.7,54.0 @13.5 round over roofs 5.3
+rd_sb 69s   8.0 me 28.2,11.4,67.7 @17.6 on: line 9.1/8.0 it 22.1,20.6,64.7 @13.6 round over roofs 4.6
+rd_sb 70s   9.0 me 13.9,12.1,76.6 @16.7 on: line 8.7/8.0 it 10.2,21.2,71.3 @13.7 round over roofs 12.1
+rd_sb 70s   10.0 me -2.5,11.2,77.5 @16.4 on: line 8.7/8.0 it -3.4,21.7,72.9 @13.9 round over roofs 11.2
+rd_sb 71s   11.0 me -17.5,11.4,72.3 @15.5 on: line 8.5/8.0 it -17.4,22.8,70.6 @15.0 round over roofs 11.4
+rd_sb 72s   12.0 me -30.6,12.9,65.5 @14.1 on: line 8.2/8.0 it -30.2,24.4,64.9 @13.7 round over roofs 13.8
+rd_sb 74s   13.0 me -41.0,15.6,57.5 @13.3 on: line 8.5/8.0 it -38.4,26.2,54.1 @13.9 round over roofs 9.2
+rd_sb 75s   14.0 me -46.2,18.5,45.0 @14.6 on: line 8.4/8.0 it -42.6,27.9,40.9 @14.1 round over roofs 18.5
+rd_sb 76s   15.0 me -46.3,19.1,29.6 @16.4 on: line 8.4/8.0 it -42.8,29.3,26.9 @14.1 round over roofs 19.1
+rd_sb 77s   16.0 me -41.9,19.3,13.6 @16.4 on: line 8.3/8.0 it -39.1,30.4,13.4 @14.1 round over roofs 19.3
+rd_sb 77s   17.0 me -34.2,20.0,0.1 @14.8 on: line 8.1/8.0 it -31.4,30.9,1.7 @13.9 round over roofs 20.0
+rd_sb 78s   18.0 me -23.0,21.0,-8.8 @14.5 on: line 8.7/8.0 it -19.2,30.8,-5.3 @14.3 round over roofs 21.0
+rd_sb 78s   19.0 me -8.8,20.0,-12.7 @15.3 on: line 8.1/8.0 it -5.8,30.2,-10.2 @14.3 round over roofs 17.7
+rd_sb 79s   20.0 me 6.7,17.9,-13.2 @15.9 on: line 8.2/8.0 it 8.3,29.1,-11.7 @14.2 round over roofs 16.3
+rd_sb 80s   21.0 me 21.9,16.5,-11.1 @14.9 on: line 8.2/8.0 it 22.0,27.6,-8.7 @14.1 round over roofs 16.5
+rd_sb 80s ride most speeding up 15.9 at 0.2 fastest 18.0 highest 21.1 nearest it came to his face 6.6 lowest over roofs 2.6 at 15.4,2.6,13.0 view turned 0.0000 | ride ms 0.073 worst sim 35.2 over 12: 16
+rd_sb 83s   22.0 me 36.0,15.2,-4.8 @14.2 on: line 8.7/8.0 it 35.2,25.7,-1.4 @13.8 round over roofs 14.6
+rd_sb 83s   23.0 me 46.8,12.9,3.8 @13.5 on: line 8.3/8.0 it 48.3,23.9,1.7 @13.8 round over roofs 12.9
+rd_sb 84s   24.0 me 59.2,13.2,7.8 @14.1 on: line 8.8/8.0 it 62.2,22.1,1.0 @14.2 round over roofs 13.2
+rd_sb 84s hauled right: W 0.5,0.0,-0.9 its way turned 63.7
+rd_sb 85s   25.0 me 75.2,12.1,3.2 @16.7 on: line 8.5/7.0 it 75.5,20.6,-4.0 @10.5 round over roofs 12.1
+rd_sb 85s   26.0 me 86.3,11.2,-5.9 @11.0 on: line 6.6/3.0 it 81.5,19.6,-5.4 @3.4 round over roofs 8.1
+rd_sb 86s   27.0 me 89.2,14.5,-10.1 @3.6 on: line 12.7/3.0 it 81.0,19.1,-0.5 @8.2 round over roofs 10.1
+rd_sb 87s wound in: line 16.7 / 3.0 near false
+rd_sb 88s winding in most speeding up 15.4 at 24.8 fastest 16.7 highest 17.1 nearest it came to his face 6.1 lowest over roofs 7.9 at 87.8,11.9,-7.9 view turned 0.0000 | ride ms 0.053 worst sim 9.9 over 12: 0
+rd_sb 88s   28.0 me 84.9,17.2,-4.7 @12.8 on: line 16.7/3.0 it 74.5,19.2,8.0 @12.5 round over roofs 16.6
+rd_sb 89s let go: on false was 14.6 now -9.7,1.9,11.8
+rd_sb 90s FAILED page.evaluate: Target crashed 
+rd_sb 90s PROBLEMS 1 CRASH

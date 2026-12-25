@@ -1,0 +1,41 @@
+fr1 11s SAYS sharper: strips could not be checked
+fr1 12s SAYS sharper: strips could not be checked
+fr1 18s ready on mighty powers true broke false
+fr1 18s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 1, first winnie, teddy true, crowds none
+fr1 28s CLAP, STAMP 
+    winnie: over went 12.1 m, up 2.0, on feet 5.6 s, back NOT, soot 0 stars [>thrown>back] "I'm not a bloody parcel, you git!"
+    tommy: over went 2.0 m, up 0.3, on feet 4.5 s, back NOT, soot 0 stars [>thrown>back] "Timber! I'm the timber!" "Ten out of ten for the landing."
+    michael: over went 1.7 m, up 0.4, on feet 4.5 s, back 4.5, soot 0 [>thrown>back] "PARDON?" "Return to sender!"
+    joan: stood went 6.0 m, up 0.0, on feet - s, back NOT, soot 0 [] ""
+   stamp
+    winnie: over went 3.3 m, up 1.1, on feet 5.7 s, back NOT, soot 0 stars [>thrown>back] "I'll be having a word with your mum, Jimmy." "What the fuck? I'm in my SLIPPERS!" "I've lost a bloody slipper now!"
+    tommy: over went 0.6 m, up 0.4, on feet 4.3 s, back 4.3, soot 0 stars [>thrown>back] "Ten out of ten for the landing."
+    michael: over went 0.8 m, up 0.2, on feet 4.4 s, back 4.4, soot 0 [>thrown>back] "First class, that was!"
+    joan: stood went 4.1 m, up 0.2, on feet - s, back NOT, soot 0 [] "Mind my hair, my love, I've only just had it done!"
+fr1 35s LIFT and throw Tommy grabbed
+    tommy: over went 1.6 m, up 1.2, on feet 5.4 s, back 6.5, soot 0 stars [>thrown>back] "grabbed" "Ten out of ten for the landing."
+fr1 41s FLYING into one 25 m/s
+    winnie: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 [] "I'll be having a word with your mum, Jimmy."
+    tommy: stood went 1.6 m, up 0.0, on feet - s, back NOT, soot 0 [] "SuperJim has left the building! And the ground!"
+    michael: stood went 0.2 m, up 0.0, on feet - s, back 0.0, soot 0 [] "First class, this one. Catch!" "Signed for! Lovely."
+    joan: stood went 3.4 m, up 0.0, on feet - s, back NOT, soot 0 [] ""
+fr1 42s into Jimtry sunny
+fr1 49s SUNBEAM on each 
+    winnie: over went 0.5 m, up 0.0, on feet 3.7 s, back 3.7, soot 1 frizz BAD under the floor [>hop] ""
+    tommy: stood went 1.6 m, up 0.1, on feet - s, back 3.4, soot 0 [>run>back] ""
+    michael: stood went 1.0 m, up 0.0, on feet - s, back 0.0, soot 0 [>run>back] ""
+    joan: stood went 0.5 m, up 0.0, on feet - s, back 0.0, soot 0 [] ""
+fr1 56s SUN BALL 
+    tommy: over went 3.8 m, up 1.1, on feet 4.6 s, back 6.5, soot 1 frizz stars [>thrown>back] "Jim! Warn me next time!"
+    michael: over went 1.7 m, up 0.2, on feet 4.6 s, back NOT, soot 1 frizz [>thrown>back] "Gale force! I've delivered in worse!" "First class, that was!"
+    joan: stood went 0.9 m, up 0.0, on feet - s, back 0.0, soot 1 [] "Mind my hair, my love, I've only just had it done!" "How's your mum, Michael love?"
+fr1 57s CHARGE 
+    tommy: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    michael: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    joan: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] ""
+fr1 73s ... and after 
+    tommy: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    michael: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    joan: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] "" left over 1
+fr1 73s suit off patches out 0 people 0
+fr1 73s PROBLEMS 2 warning sharper: strips could not be checked
