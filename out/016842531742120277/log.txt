@@ -1,0 +1,2 @@
+lg2_r4n 12s SAYS sharper: strips could not be checked
+lg2_r4n 29s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
