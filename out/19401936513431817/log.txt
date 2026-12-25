@@ -45,3 +45,14 @@ fq5 110s d_wide draws 146 triangles 415750
 fq5 111s f_carpet draws 147 triangles 493553 
 fq5 112s f_wall draws 197 triangles 448110 
 fq5 113s x_fire draws 193 triangles 487396 
+fq5 115s x_fire40 draws 155 triangles 424421 
+fq5 116s x_thermo draws 162 triangles 543632 
+fq5 117s x_sock draws 173 triangles 589673 
+fq5 119s x_rad draws 159 triangles 522324 
+fq5 120s x_rad40 draws 144 triangles 434968 
+fq5 122s x_radb draws 188 triangles 398278 
+fq5 122s x_carpet30 draws 122 triangles 359261 
+fq5 123s x_wall30 draws 187 triangles 448163 
+fq5 124s x_pend draws 164 triangles 539163 
+fq5 124s memory {"geometries":503,"textures":366}
+fq5 124s PROBLEMS 1 warning sharper: strips could not be checked
