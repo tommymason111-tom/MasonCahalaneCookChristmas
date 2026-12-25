@@ -50,11 +50,12 @@ export class Flight {
       this.t += dt; const top = two ? F.flat * this.top : F.fast; this.pace = this.pace < top ? Math.min(top, this.pace + (two ? 64 : 30) * dt) : Math.max(top, this.pace - 40 * dt);
       // (your hand's never quite still: the way he's going follows it smoothly. An arm that's bent is a bit slower, never a stop)
       this.dir.lerp(_d, 1 - Math.exp(-dt * lerp(12, 8, clamp(sp / 80, 0, 1)))); if (this.dir.lengthSq() < 0.02) this.dir.copy(_d); this.dir.normalize(); _d.copy(this.dir); this.e += (lerp(0.66, 1, sm((out - 0.08) / 0.4)) - this.e) * Math.min(1, dt * 5); let w = this.want = this.e * this.pace;
-      const u = B.under, hop = two ? 1.2 : 2.4; if (u < hop && _d.y > -0.3) { _d.y = Math.max(_d.y, (two ? 0.28 : 0.6) * (1 - u / hop)); _d.normalize(); }      // (off the ground with your arm out level: up a couple of metres first. Both, and he's away low and straight)
+      const u = B.under, hop = two ? 1.2 : 2.4, low = two && u < 1.6 && _d.y < 0.3 && B.wall(_v.set(_d.x, 0, _d.z)); if (low) { _d.y = clamp(_d.y, 0.01, 0.06); _d.normalize(); }      // (both fists at a wall of Nan's from close by: straight at it, not up. body.js wall)
+      else if (u < hop && _d.y > -0.3) { _d.y = Math.max(_d.y, (two ? 0.28 : 0.6) * (1 - u / hop)); _d.normalize(); }      // (off the ground with your arm out level: up a couple of metres first. Both, and he's away low and straight)
       _v.copy(_d).multiplyScalar(w);
       // coming down at the ground: a shallow one levels out, all its speed kept; a steep one's a landing, and it eases off as the ground comes up
       if (_d.y < -0.35) { const h = Math.hypot(_v.x, _v.z), m = 5 + u * 5, k = Math.min(1, m / (h || 1), (2.6 + u * 1.9) / -_v.y); _v.multiplyScalar(k); } else if (_v.y < 0) { const m = 1.5 + u * 1.6; if (-_v.y > m) { const h = Math.hypot(_v.x, _v.z), q = Math.sqrt(Math.max(0, w * w - m * m)) / (h || 1); _v.set(_v.x * q, -m, _v.z * q); } }
-      B.set(_v, 26 + sp * 0.35); B.guide = true; if (set && !up) this.launch(_d); }
+      B.set(_v, 26 + sp * 0.35); B.guide = true; if (set && !up) this.launch(_d, low); }
     // let go: he glides on, bearing round to where you're looking, slower and lower; and then body.js has him, down to his feet
     else { this.want = 0; const q = Math.hypot(v.x, v.z); if (up && B.air === 'fly' && !this.sat) { if (!this.gl) { this.gl = true; this.gs = q; } this.gs = Math.min(this.gs * Math.exp(-dt * 0.5) - 3 * dt, 3 + B.under * 3.2, q + 6);
         if (this.gs > 3) { _s.set(look.x, 0, look.z); if (_s.lengthSq() < 0.01) _s.set(v.x, 0, v.z); _s.normalize(); _d.set(v.x, 0, v.z).normalize().lerp(_s, 1 - Math.exp(-dt * 6)); if (_d.lengthSq() < 0.05) _d.copy(_s); _d.normalize(); this.dir.copy(_d); B.set(_v.copy(_d).multiplyScalar(this.gs).setY(-Math.min(8, 1.1 + B.under * 0.4) * sm(this.loose / 1.4)), 16); B.guide = true; } } else this.gs = 0; }
@@ -68,7 +69,7 @@ export class Flight {
     if (air) { this.high = Math.max(this.high, B.under); this.vy = Math.min(v.y, this.vy * 0.92); } if (B.grounded && this.flew && !on) { if (this.high > 2 && !this.thud) this.land(1); this.flew = this.thud = false; this.high = 0; this.vy = 0; }
     this.was = sp; this.ahead(v, sp); this.sky.snd.wind(air || this.leaping ? sp : 0); }
   // off the ground: a shove, a ring of air round his feet, and he's gone
-  launch(d) { const H = this.H, B = H.body, p = _p.copy(B.pos), Q = this.sky.B; p.y += 0.06; B.grounded = false; if (!B.inside) { _s.copy(d); _s.y = Math.max(0.7, _s.y); B.vel.addScaledVector(_s.normalize(), 6); Q.ring(p, _s.set(0, 1, 0), { r0: 0.3, r1: 4.2, life: 0.6, wide: 0.4, a: 0.6 }); Q.dust(p, _s, 9, 0.8); this.sky.snd.burst(20); } if (H.xr) for (const h of H.hands) H.buzz(h, 0.5, 80); }
+  launch(d, low) { const H = this.H, B = H.body, p = _p.copy(B.pos), Q = this.sky.B; p.y += 0.06; B.grounded = false; if (!B.inside) { _s.copy(d); _s.y = low ? 0.05 : Math.max(0.7, _s.y); B.vel.addScaledVector(_s.normalize(), 6); Q.ring(p, _s.set(0, 1, 0), { r0: 0.3, r1: 4.2, life: 0.6, wide: 0.4, a: 0.6 }); Q.dust(p, _s, 9, 0.8); this.sky.snd.burst(20); } if (H.xr) for (const h of H.hands) H.buzz(h, 0.5, 80); }
   // THE GREAT JUMP (mighty.js, sunny.js: jump): straight up like a rocket, high metres of it, a moment at the top to look round, and down in his own time. The stick carries him along; again in the air is another push; a fist out (or FLY) and he's flying from there
   bound(high) {
     const H = this.H, B = H.body, p = H.g.player, v = B.vel; if (p.seat || p.seatAnim || p.drive || p.menuLock || p.stunned) return false; if (this.on && !this.hover) return true; if (B.inside || this.leapT < 0.3) return !B.inside; const up = B.air !== 'walk' && !B.grounded; if (!up) B.stood(); else high *= 0.7;
