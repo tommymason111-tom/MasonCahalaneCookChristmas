@@ -1,3 +1,11 @@
 LP7 29s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":132}
 LP7 58s h ts_pot draws 434 triangles 1486981 mid 434,1486985 {"walls":534,"near":48,"from":81,"asked":289,"hid":84,"ready":true}
 LP7 58s v ts_pot draws 290 triangles 700328 
+LP7 84s h ts_door draws 447 triangles 2125362 mid 447,2125362 {"walls":534,"near":48,"from":81,"asked":309,"hid":100,"ready":true}
+LP7 84s v ts_door draws 311 triangles 718902 
+LP7 101s h ts_left draws 290 triangles 1080941 mid 290,1080945 {"walls":534,"near":48,"from":81,"asked":186,"hid":54,"ready":true}
+LP7 101s v ts_left draws 234 triangles 621262 
+LP7 123s h ts_path draws 487 triangles 1893313 mid 488,1920745 {"walls":534,"near":48,"from":81,"asked":324,"hid":91,"ready":true}
+LP7 123s v ts_path draws 335 triangles 834909 
+LP7 123s memory {"geometries":518,"textures":375}
+LP7 123s PROBLEMS 1 warning sharper: strips could not be checked
