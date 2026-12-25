@@ -1,5 +1,5 @@
 // the book of surprises in the headset: the hallway's first screen, and Y's menu in the house. bk_vr.js LABEL place
-const kit = require('../mt/kit.js'), fs = require('fs'), OUT = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/n4pics/';
+const kit = require('../mt/kit.js'), fs = require('fs'), OUT = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/n4pics/'; fs.mkdirSync(OUT, { recursive: true });
 module.exports = async ({ fresh, url, log, bad, args }) => { const place = args[0] || 'sandybay', pg = await fresh(); pg.on('pageerror', e => { bad.push('page'); log('PAGE ERROR', String(e.stack || e).slice(0, 400)); });
   const shot = async (n, o) => { const d = await pg.evaluate(async (o) => { const f = !window.XM; if (f) window.XM = { player: { camera: { near: 0.05, far: 200 } } }; try { return await K.see(o); } finally { if (f) delete window.XM; } }, { W: 1400, H: 1150, ...o }); fs.writeFileSync(OUT + n + '.jpg', Buffer.from(d.split(',')[1], 'base64')); };
   const S = async (n, f, a) => { try { const r = await pg.evaluate(f, a); log(n + (r && r.ok === false ? ' NOT ' : ' ') + JSON.stringify(r)); if (r && r.ok === false) bad.push(n); return r; } catch (e) { bad.push(n); log(n + ' FAILED ' + String(e.message).slice(0, 500)); } };
