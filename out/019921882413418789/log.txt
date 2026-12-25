@@ -1,0 +1,2 @@
+s7pc 30s ready
+s7pc 36s in
