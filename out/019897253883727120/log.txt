@@ -1,0 +1,11 @@
+sb3 3s   says 3.1 Failed to load resource: the server responded with a status of 404 (Not Found)
+sb3 9s   says 8.8 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+sb3 13s title's button at 12.2 s, 51.6 MB
+sb3 15s   says 14.2 sharper: strips could not be checked
+sb3 19s last card at 19.0 s, 76.6 MB
+sb3 60s chip: {"links":187,"mb":360,"busy":23.9,"behind":0.4} ready ext false
+sb3 60s IN after 40.8 s, 123.1 MB
+sb3 60s steps menu-done -9.1, models-in -9.1, hall -8.8, hall-made -8.0, hall-hands -3.6, level -1.5, hall-up -0.1, vr-click 0.0, vr-session 0.0, hall-all 0.2, go 5.7, level 11.2, atlas 23.7, spawns 24.0, photos 24.3, light 29.1, warmup 29.1, family-ahead 29.1, details 29.2, warm-tex 36.8, warm-refl 39.8, warm-geo 40.6, warm-frame 42.0, made 42.0, waiting 42.0, chosen 42.0, family 42.0, in-joan 42.0, in-lisa 42.0, in-charli 42.0, in-karen 42.1, in-paul 42.1, in-michael 42.1, in-sophie 42.1, in-jimmy 42.1, photos-late 42.2, all-in 42.2, ready 42.2, ready 42.2, left-done 42.5, walls 42.9, sent 43.9, nearly 47.0, rehearsed 47.0, vr-frame 47.0
+sb3 60s still coming: 
+sb3 62s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
