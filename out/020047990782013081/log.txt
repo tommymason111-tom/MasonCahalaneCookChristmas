@@ -1,0 +1,11 @@
+newiphonesandybay 13s in
+newiphonesandybay 29s lounge {"eye":[6.45,2.25,0.15],"faces":[[37,82,129],[38,87,134]],"wall":[20,154,196],"floor":[63,156,192],"ceil":[157,169,212],"thing":[23,145,188],"all":[40,160,199],"burnt":0,"black":0.6,"dim":3.4}
+newiphonesandybay 36s kitchen {"eye":[2.05,2.25,-1.1],"faces":[[30,68,95],[33,71,97]],"wall":[6,92,214],"floor":[57,149,228],"ceil":[154,181,219],"thing":[9,87,244],"all":[7,126,226],"burnt":0.4,"black":5.8,"dim":12.5}
+newiphonesandybay 42s hall {"eye":[-2.7,2.25,-0.4],"faces":[[30,72,117],[42,98,161]],"wall":[99,179,230],"floor":[88,134,219],"ceil":[136,178,201],"thing":[59,162,221],"all":[99,177,223],"burnt":0.6,"black":0.3,"dim":0.4}
+newiphonesandybay 49s corridor {"eye":[0.2,2.25,1.4],"faces":[[208,214,216],[65,127,170]],"wall":[76,223,255],"floor":[42,88,212],"ceil":[94,162,196],"thing":[8,100,227],"all":[46,202,255],"burnt":15.8,"black":1.8,"dim":2.7}
+newiphonesandybay 56s bathroom {"eye":[-2.52,2.25,1.51],"faces":[[42,100,159],[49,104,149]],"wall":[76,159,212],"floor":[128,172,225],"ceil":[159,181,192],"thing":[26,196,247],"all":[77,168,220],"burnt":0,"black":0,"dim":1.6}
+newiphonesandybay 62s redBedroom {"eye":[-6.6,2.25,-3.9],"faces":[[31,76,107],[45,107,150]],"wall":[85,161,211],"floor":[97,140,159],"ceil":[134,181,205],"thing":[87,190,246],"all":[93,167,228],"burnt":0.1,"black":0.1,"dim":0.3}
+newiphonesandybay 68s ensuite {"eye":[-3.05,2.25,-3.55],"faces":[[164,175,180],[40,96,164]],"wall":[72,115,170],"floor":[84,148,158],"ceil":[142,158,173],"thing":[28,151,205],"all":[73,125,172],"burnt":0,"black":0,"dim":0.7}
+newiphonesandybay 74s yellowBedroom {"eye":[-6.6,2.25,2.1],"faces":[[50,97,148],[40,87,121]],"wall":[27,140,193],"floor":[91,144,201],"ceil":[19,166,194],"thing":[18,202,240],"all":[25,150,224],"burnt":0,"black":1.2,"dim":8.4}
+newiphonesandybay 80s deck {"eye":[5,2.25,4.4],"faces":[[41,143,206],[37,104,197]],"wall":[27,145,151],"floor":[30,45,87],"ceil":[8,18,155],"thing":[11,20,165],"all":[15,112,150],"burnt":0,"black":3.6,"dim":9.5}
+newiphonesandybay 85s garden {"eye":[0.4,1.6,-8],"faces":[[22,51,83],[23,59,106]],"wall":[30,162,254],"floor":[101,166,210],"ceil":[15,86,180],"thing":[40,156,202],"all":[36,164,254],"burnt":3.9,"black":0.2,"dim":2.7}
