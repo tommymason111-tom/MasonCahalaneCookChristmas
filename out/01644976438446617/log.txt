@@ -22,3 +22,11 @@ pl_b1_t_20_go 39s  long 10740+984 11893+235 12216+233 12682+649 13681+327
 pl_b1_t_20_go 39s  gpu {"shaders":141,"texs":261,"geos":470,"heap":246,"peak":0,"now":0}
 pl_b1_t_20_go 39s  asked for before ready: ready 11: 12.3; things 6: 11.5; family 16: 10.7; js 210: 2.4; surfaces 2: 2.3; teddy 2: 1.2; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
 pl_b1_t_20_go 39s  cached [["xm-assets-1",28],["xm-scripts-1",261]] sw true
+pl_b1_t_20_go 47s RESULT v2 tewkes 20 Mbps go: ready 3438 in 4993 all 5163 | MB down by ready 0.0 by in 0.0 files 2 total 7.9 | busy 1882 worst 970 after ready worst 72
+pl_b1_t_20_go 47s  marks menu-done 415 | models-in 419 | level 848 | atlas 1957 | spawns 2222 | photos 2274 | warmup 2425 | warm-tex 2604 | warm-refl 2788 | warm-geo 2788 | warm-frame 3203 | ready 3279 | family 3322 | in-lisa 3323 | in-joan 3751 | in-tommy 3967 | in-karen 4124 | in-paul 4309 | in-michael 4504 | in-sophie 4671 | in-jimmy 4825 | photos-late 4988
+pl_b1_t_20_go 47s  F2 76-126 0.0 version.json | 399-449 0.0 assets/voices/manifest.json | 6063-0 7.9 assets/family/astc/lisa.hi.tex
+pl_b1_t_20_go 47s  long 813+970 1957+203 2286+214 2860+162
+pl_b1_t_20_go 47s  gpu {"shaders":92,"texs":219,"geos":395,"heap":228,"peak":0,"now":0}
+pl_b1_t_20_go 47s  asked for before ready: other 1: 0.0; voices 1: 0.0
+pl_b1_t_20_go 47s  cached [["xm-assets-1",56],["xm-scripts-1",261]] sw true
+pl_b1_t_20_go 48s PROBLEMS 1 warning sharper: strips could not be checked
