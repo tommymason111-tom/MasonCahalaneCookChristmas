@@ -1,0 +1,2 @@
+signs 35s {"signs":59,"falls":114,"left standing (car stopped or missed)":0,"not lying down":0,"through a wall":9,"bad":["Bayside -168.87,-124.41 way 0 home","Beach Walk Road 196.4,116.06 way 3 home","Clearwater Drive -79.37,216.64 way 3 home","Coastal Drive -93.14,287.82 way 3 home","Mermaid Way -73.18,190.32 way 3 home","Neptune Way 164,237.36 way 4 home","Neptune Way 164,237.36 way 5 home","Pebble Road -56.14,-37.59 way 4 home","Wave Road 72.32,13.8 way 4 home"]}
+signs 35s PROBLEMS 2 warning sharper: strips could not be checked

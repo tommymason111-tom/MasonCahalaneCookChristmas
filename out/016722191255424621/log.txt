@@ -1,0 +1,26 @@
+pgleave 55s 
+  here: club here true hooked true me true
+  SLOW michael ready -1 n 426 you/rest/0 told/rest/1 think/rest/1 them/walk/1 them/aim/1
+michael down over it after 426 stick false shown false
+buttons ▶ Back to Nan's|🎵 Carols|🔈 Sound|🚶 Head bob|↻ Restart|🏠 Menu
+STARTED AGAIN: as they were shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands false on false score false card 
+stick shown true
+a bit later: at Nan's true walk none
+  here: club here true hooked true me true
+  SLOW jimmy ready -1 n 423 you/rest/0 told/rest/1 think/rest/1 them/walk/1 them/aim/1
+jimmy 423
+OFF A LONG WAY: as they were shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands false on false score false card 
+at Nan's myself: club near false
+  here: club here true hooked true me true
+jimmy 394
+knocked over: down true stage aim at 14.2,2.5
+played it after 549 frames; down false st told
+asked true Carry on|Start this one again|Pack up
+packed up: leaving 1
+PACKED UP: as they were shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands false on false score false card false
+sophie 434 on true st them You,Sophie aim
+sat at the bar end 40 s: game true ended after -1 d 16.5
+out on the terrace 420 false
+two of us:  swap true Pot a red or a yellow.
+stopped false false turn 
+michael 420
