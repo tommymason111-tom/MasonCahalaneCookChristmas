@@ -932,7 +932,7 @@ async function getReady() {
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
     await Promise.race([bringing, without]); await getOn(() => !W.enough, SLICE); PM('left-done');
     // (which walls hide what's worked out here, before the door opens: occlude.js)
-    if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead && !W.enough) { w.work(scene, Math.min(waiting() && !APP.wait.choosing ? 12 : 4, SLICE())); await step(); } } PM('walls');
+    if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead && !W.enough) { w.work(scene, Math.min(waiting() && !APP.wait.choosing ? 12 : 4, SLICE())); await step(); } PM('faces'); stereo.bits.list(scene); while (!W.dead && !W.enough && !stereo.bits.work(Math.min(waiting() && !APP.wait.choosing ? 12 : 4, SLICE()))) await step(); } PM('walls');
     if (SEL.test && APP.ui && APP.ui.made && APP.ui.W) try { const { TestRoom } = await import('./testroom.js'); if (!W.dead) await TestRoom.make(APP.ui, game); } catch (e) { console.warn('test room', e); }      // (its board: in with the rest, so it's drawn ahead too)
     await quality.readyShadows(step); if (sharps.length) await Promise.race([Promise.all(sharps), orOver(W, W.early ? 4000 : 600)]);
     await drawAside((fn) => into(aside, fn), SLICE, restChip); await stoodStill(); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
