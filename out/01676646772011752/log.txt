@@ -1,0 +1,7 @@
+pl_a8_houset 40s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_a8_houset 40s RESULT v1 tewkes 20 Mbps menu 1500: title 514 pressed 6582 ready 13725 (7143 after) in 19326 (12744 after) all 19647 | MB down by ready 28.7 by in 42.5 files 251 total 84.0 | busy 4416 worst 1554 after ready worst 122
+pl_a8_houset 40s  marks menu-done 5126 | models-in 5127 | go 6576 | level 8465 | atlas 10125 | spawns 10471 | photos 10538 | warmup 10725 | warm-tex 11143 | warm-refl 12393 | warm-geo 12397 | warm-frame 13461 | waiting 13599 | chosen 13599 | ready 13602 | family 13693 | in-lisa 13694 | in-joan 14215 | in-tommy 14796 | in-karen 15238 | in-paul 15579 | in-michael 16342 | in-sophie 17192 | in-jimmy 18441 | photos-late 19315
+pl_a8_houset 40s  while choosing: busy 142 stops [[5153,82]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a8_houset 40s  long 310+172 8383+1554 10125+256 10542+317 11142+652 12386+311 12698+212
+pl_a8_houset 40s  gpu {"shaders":139,"texs":252,"geos":470,"heap":244,"peak":0,"now":0}
+pl_a8_houset 40s  asked for before ready: things 6: 11.5; family 8: 5.7; ready 5: 5.1; js 211: 2.4; surfaces 2: 2.3; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
