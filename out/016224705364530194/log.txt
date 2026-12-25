@@ -22,3 +22,5 @@ l2_club 112s DRIVE PROCESSOR TIME (1021 pictures; thread clock true)
    every piece of work: middle 0.2 95th 16.7 99th 18.9 most 31.5 | over 8 1024 over 11 987 over 16 226 over 33 0 | 8 more than usual 6
    garbage: 21 stops over 1 ms, most 22.9, 0.1 a picture
    longest: 31.5 gc 22.9 at the door +166 | 28.5  | 24.2 away - npc 3 +714 | 23.7 away - npc 5 +317 | 23.6 drive off +1062 | 23  | 22 away - npc 5 +238 | 21.9 away - npc 5 +356 | 21.9 inside +376 | 21.6 away - npc 5 +391
+l2_club 115s back home: away
+l2_club 115s PROBLEMS 1 warning sharper: strips could not be checked
