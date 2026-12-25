@@ -1,0 +1,3 @@
+const { NavGrid: B } = await import('./' + process.argv[2] + '.mjs'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const W = 60, D = 70, bl = []; for (let i = 0; i < 260; i++) { const x = r() * W, z = r() * D, l = r() < 0.5; bl.push({ x0: x, x1: x + (l ? r() * 6 : 0.2 + r()), z0: z, z1: z + (l ? 0.2 : r() * 5) }); }
+const b = new B({ bounds: { x0: 0, x1: W, z0: 0, z1: D }, blockers: bl }); const o = []; for (const p of [[2, 2, 57, 66], [57, 3, 4, 66], [30, 2, 30, 68], [2, 40, 57, 30], [5, 5, 50, 60], [4, 4, 12, 9]]) { const t = performance.now(), x = b.path(...p); o.push(TT.toFixed(1) + '(' + IT + ') of ' + (performance.now() - t).toFixed(1) + '/' + (x && x.length)); } console.log(process.argv[2], o.join('  '));

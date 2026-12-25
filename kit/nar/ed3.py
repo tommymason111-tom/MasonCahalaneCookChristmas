@@ -1,0 +1,11 @@
+p='js/xmas/extras/wood_folk.js'; t=open(p).read()
+def r(a,b,n=1):
+    global t; assert t.count(a)==n,(a[:70],t.count(a)); t=t.replace(a,b)
+r("HOLD = 11.5;      // (HOLD: how far back between the trees he waits, metres short of the clearing)","HOLD = 11.5, NIGH = 4.4;      // (how far short of the clearing he waits, back between the trees: till he roars, and then till she's out of his way)")
+r("this.hold = true; this.dawnV","this.hold = HOLD; this.dawnV"); r("this.rest = true; this.hold = false; faun.put(2.0","this.rest = true; this.hold = 0; faun.put(2.0")
+r("wait = this.hold && this.lionAt > w.L - HOLD; L.v = near(L.v, wait ? 0 : this.hold ? 1.7 : 2.3, 4, dt);","wait = this.hold && this.lionAt > w.L - this.hold; L.v = near(L.v, wait ? 0 : this.hold === HOLD ? 1.7 : 2.4, 4, dt);")
+r("this.dawnTo = 0.35; yield () => !sled.G.visible || sled.s > sled.from + 9.5; this.hold = false; yield () => this.lionAt === null; yield () => lion.still || by(lion, 3.6);","this.dawnTo = 0.35; T = this.t; yield () => !sled.G.visible || sled.s > sled.from + 6.5 || this.t > T + 4; this.hold = 0; yield () => this.lionAt === null; T = this.t; yield () => lion.still || by(lion, 3.9) || this.t > T + 3;")
+r("this.later(0.5, () => this.noise('snort'","this.ouch = this.t + 9; this.later(1.0, () => { if (this.hold) this.hold = NIGH; }); this.later(0.5, () => this.noise('snort'")
+r("if ((D && this.t > this.ouch && (D.t > 2 || yours)) || free)","if (this.t > this.ouch && ((D && (D.t > 2 || yours)) || free))")
+r("yield quiet; yield 11; T = this.t;","yield quiet; yield 7; T = this.t;")
+open(p,'w').write(t)

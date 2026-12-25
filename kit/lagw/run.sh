@@ -1,0 +1,3 @@
+#!/bin/bash
+# run.sh TREE OUT DEV KEY NOPROF test.js args...
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; D=$1; n=$2; export DEV=$3 KEY=$4 NOPROF=$5; [ "$KEY" = - ] && unset KEY; s=$6; shift 6; TO=600 FIRST=1 PRE=1 bash $S/far/far.sh nodraw $S/t/$D $s $n "$@" > $S/lagw/$n.txt 2>&1; echo "exit $?" >> $S/lagw/$n.txt

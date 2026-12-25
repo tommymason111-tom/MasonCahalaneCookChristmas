@@ -1,0 +1,6 @@
+// a person's measurements, old whole way against new steps, on made-up bodies: must match exactly
+import fs from 'fs'; const [,, A, B] = process.argv, get = (p, re) => { const s = fs.readFileSync(p + '/js/xmas/moves.js', 'utf8'), i = s.search(re), j = s.indexOf('export const front', i); return s.slice(i, j); };
+const pre = 'const NX = 20, NY = 48, clamp = (v, a, b) => Math.max(a, Math.min(b, v));\n', old = new Function(pre + get(A, /^function shape\(r\)/m) + '\nreturn shape;')(), neu = new Function(pre + get(B, /^function shape\(r\)/m).replace(/export /g, '') + '\nreturn shape;')();
+let bad = 0; for (let t = 0; t < 40; t++) { const n = 30000, a = new Float32Array(n * 3), H = 1.5 + Math.random() * 0.5; for (let i = 0; i < n; i++) { a[i * 3] = (Math.random() - 0.5) * 0.7; a[i * 3 + 1] = Math.random() * H * 1.02 - 0.01; a[i * 3 + 2] = (Math.random() - 0.5) * 0.4; }
+  const P = { array: a, itemSize: 3, count: n, getX: i => a[i * 3], getY: i => a[i * 3 + 1], getZ: i => a[i * 3 + 2] }, r = () => ({ height: H, mesh: { geometry: { attributes: { position: P } } }, parts: { uArmL: { def: { a: { x: 0.17, y: H * 0.82 } } } } }); const x = old(r()), y = neu(r()); for (const k of ['f', 's', 'b']) for (let i = 0; i < x[k].length; i++) if (x[k][i] !== y[k][i]) bad++; }
+console.log('40 bodies, different figures:', bad);
