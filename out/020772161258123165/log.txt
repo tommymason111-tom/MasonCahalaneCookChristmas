@@ -3,3 +3,8 @@ _p5 26s {"run":22,"before":{"geo":-96590548,"nav":-566319634,"blockers":-9136763
 _p5 40s {"hole":{"kind":"frame","a":-5.1,"hw":0.68,"n":34,"look":{"faces":[[0.8549926280975342,0.7605245113372803,0.715693473815918],[0.8549926280975342,0.7605245113372803,0.715693473815918]],"out":-1},"rims":2067,"side":1,"job":false,"shapes":9},"punchMs":21.7,"worstStep":24,"sim":[13.5,17.1,17.1,13.6,15.8,20.2,13.5,30.7,36.9,15.9,12,18.3],"TM":{"at":0.1,"spot":0.1,"nav":0.4,"way":9.3,"shake":0.5,"bang":11.1,"rim":4.8,"burst":1.8,"show":0.1,"hidden":0.3},"left":"done"}
 _p5 44s {"done":true,"worst":24,"cost1":[1,1,0],"dust":false,"lumps":false,"shapes":[[116160,390,1,""],[9371,9371,1,"i"],[29436,4725,1,""],[6376,6376,1,"i"],[1707,2364,1,""],[204,204,1,""],[1296,1509,1,""],[246,360,1,""],[345,444,1,""]]}
 _p5 48s {"path":2,"sweep":false,"above":true,"solid":false,"walk":true}
+_p5 55s {"diff":["gone","gone","gone","gone","gone","gone"],"nd":6,"healMs":2.8,"after":{"geo":1427846668,"nav":-566319634,"blockers":-913676346,"nb":439,"colliders":2037868132,"nc":342,"gaps":0},"cost2":[1,1,0]}
+_p5 57s {"run":29,"before":{"geo":1014363354,"nav":-566319634,"blockers":-913676346,"nb":439,"colliders":2037868132,"nc":342,"gaps":0},"cost0":[1,1,0]}
+_p5 62s {"hole":{"kind":"frame","a":-7,"hw":0.68,"n":36,"look":{"faces":[null,null],"out":1},"rims":2100,"side":-1,"job":false,"shapes":6},"punchMs":2,"worstStep":9.4,"sim":[23.5,14.8,9.8,7.7,3.9,4.6,4.9,4.6,6.1,14.8,3.3,6.5],"TM":{},"left":"done"}
+_p5 65s {"done":true,"worst":9.4,"cost1":[1,1,0],"dust":false,"lumps":false,"shapes":[[6713,6713,1,"i"],[24180,2424,1,""],[1707,2343,1,""],[1296,1440,1,""],[246,354,1,""],[345,507,1,""]]}
+_p5 70s {"path":2,"sweep":false,"above":true,"solid":false,"walk":true}
