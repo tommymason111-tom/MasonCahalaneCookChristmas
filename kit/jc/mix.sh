@@ -1,0 +1,4 @@
+#!/bin/bash
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; tag=$1; W=${2:-t/joincheck}
+A=(mix:party,mix:party+fight,mix:party+selfie,mix:party+beach mix:fight+beach,mix:ask+beach,mix:selfie+beach,mix:beach+jump+slap+begin mix:sit+beach,mix:sugar+moon+bounce+big+party,mix:moon+beach+big,mix:hold+beach mix:wood+jump+slap+begin,mix:party+wood,mix:fight+wood,mix:telly+party+ask mid:beach,mid:wood,mid:party+selfie,mid:sugar+moon+bounce+big,mid:telly+globe+party mix:carry+beach,mix:party+drive+out,mix:moon+drive+out,mix:beer+beach+jump,mix:selfie+fight mix:sugar+party+moon+steal)
+for d in ${DEVS:-iphone pc quest}; do for p in ${PL:-sandybay tewkes}; do i=0; for a in "${A[@]}"; do TO=1500 DEV=$d bash $S/crew.sh nodraw $S/$W t_jc_clash.js mx-$d-$p-$i $p $a > $S/jc/o/mix_${tag}_${d}_${p}_$i.txt 2>&1 & i=$((i+1)); done; done; done; wait
