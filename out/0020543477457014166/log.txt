@@ -2,3 +2,13 @@ Khsi 20s SAYS sharper: strips could not be checked
 Khsi 21s SAYS sharper: strips could not be checked
 Khsi 34s made tris 9558
 Khsi 35s before {"geo":379,"tex":277,"at":[5.2272325618910775,1.217,1.748013923204704]}
+Khsi 55s taken true PUT IT ON
+Khsi 59s on true 203 ms
+Khsi 60s in {"ok":true,"ms":242,"tris":13901,"at":[5.549999999999997,0.65,0.75],"calls":5,"tri":15245,"folk":"joan 3.3,-0.4 michael 1.3,-9.9 lisa 6.1,-6.6 jimmy 9.8,-5.9 karen 6.8,-2.4 paul 4.1,-11.6 charli -1.7,-6.9 tommy 3.1,-9.1"}
+Khsi 71s game {"took":143,"threw":131,"fed":112,"score":70085,"full":90,"state":"over","time":0,"best":70085,"err":[]}
+Khsi 73s two {"lab":"PUT IT ON","ok":true,"tris":3943,"calls":5,"tri":5265}
+Khsi 75s three {"ok":true,"tris":786,"calls":4,"tri":904}
+Khsi 77s up {"out":[true,"2 4.58,-0.13",true,"1 4.58,-0.13",true,"home"],"at1":[4.58,-0.13,-1.88],"geo":25,"tex":13,"moved":[0,0,0],"cls":"ready flat playing ui-grabmode ui-nothrow ui-noeat","spin":true}
+Khsi 92s again [[-1,0,true],[0,0,true]]
+Khsi 94s done {"spin":false,"lost":0,"people":[],"state":"off"}
+Khsi 94s PROBLEMS 2 warning sharper: strips could not be checked
