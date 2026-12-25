@@ -1,3 +1,0 @@
-rmv_tewkes 9s SAYS sharper: strips could not be checked
-rmv_tewkes 84s {"m":" solid after 18.0 looked for 7.4,  at {\"x\":0.7243906250000021,\"y\":0,\"z\":-8.950000000000003,\"yaw\":1.5707963267948966,\"sc\":11,\"from\":[0.85,-8.95,1]},  solid true, trunk plain 1024, trunk: suits plain 0, picture {\"u\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQE","k":1,"secs":"59.7"}
-rmv_tewkes 84s PROBLEMS 1 warning sharper: strips could not be checked
