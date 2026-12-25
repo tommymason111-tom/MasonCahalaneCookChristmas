@@ -1,0 +1,44 @@
+cfi3 13s SAYS sharper: strips could not be checked
+cfi3 123s quiet 3396 pictures, up to 0 bad; ms a picture: game 4.96 (usual 4.40, 1in20 8.9, worst 30 31 33 44), of it raid.update 0.00 (usual 0.00, 1in20 0.0, worst 0 0 0 0); draw 8.28 (usual 7.70, 1in20 13.9, worst 25 27 40 42); first six, raid/game: 0/30 0/14 0/12 0/6 0/5 0/6 warmed going
+cfi3 127s before 157 pictures, up to 0 bad; ms a picture: game 5.03 (usual 4.70, 1in20 8.8, worst 9 10 10 12), of it raid.update 0.00 (usual 0.00, 1in20 0.0, worst 0 0 0 0); draw 8.27 (usual 8.20, 1in20 11.3, worst 12 12 13 13); first six, raid/game: 0/8 0/5 0/5 0/5 0/5 0/3
+cfi3 132s the first 5 s 142 pictures, up to 6 bad; ms a picture: game 9.26 (usual 8.40, 1in20 17.0, worst 19 19 19 21), of it raid.update 0.83 (usual 0.50, 1in20 2.5, worst 3 4 4 6); draw 11.57 (usual 10.70, 1in20 19.0, worst 23 25 28 34); first six, raid/game: 0/21 0/9 1/13 4/14 1/8 3/10
+cfi3 132s a long raid.update: 6.7 ms
+    6.736 hero/foe.js:172 update
+    5.140 hero/foe_mesh.js:147 add
+    5.140 hero/foe.js:188 put
+    5.140 hero/foe.js:183 draw
+    1.596 hero/foe_move.js:52 move
+    1.596 hero/army_foot.js:80 update
+    0.715 lib/build/three.module.js:4136 subVectors
+cfi3 132s a long raid.update: 4.8 ms
+    4.430 xmas/lean.js:29 house
+    4.430 xmas/lean.js:23 stop
+    4.430 hero/raid.js:83 solid
+    4.430 hero/raid_mind.js:39 slide
+    4.430 hero/raid_mind.js:31 walk
+    4.430 hero/army_mind.js:27 update
+    0.414 hero/foe.js:190 close
+    0.414 hero/army_foot.js:53 close
+    0.414 hero/foe.js:183 draw
+    0.414 hero/foe.js:172 update
+    0.414 hero/army_foot.js:80 update
+cfi3 132s a long raid.update: 4.0 ms
+    3.351 hero/raid.js:99 lawning
+    3.351 hero/raid.js:109 arrive
+    3.027 hero/raid.js:85 open
+    2.013 hero/tops.js:30 near
+    2.013 hero/tops.js:32 at
+    2.013 hero/body.js:135 top
+    1.315 hero/tops.js:29 wood
+    0.345 hero/tops.js:44 hit
+    0.345 hero/tops.js:43 ray
+    0.345 hero/body.js:136 ray
+    0.325 quiet.js:7 two
+    0.325 quiet.js:12 hypot
+    0.324 hero/round.js:67 lead
+cfi3 132s a long raid.update: 3.9 ms
+    3.875 hero/foe_move.js:112 place
+    3.875 hero/foe_move.js:113 hang
+    3.875 hero/foe_move.js:52 move
+    3.875 hero/foe.js:172 update
+cfi3 147s till they are all there 549 pictures, up to 8 bad; ms a picture: game 6.47 (usual 5.70, 1in20 11.5, worst 16 17 17 39), of it raid.update 0.84 (usual 0.60, 1in20 1.9, worst 5 6 6 7); draw 8.58 (usual 7.90, 1in20 14.6, worst 20 21 25 26); first six, raid/game: 1/7 1/4 1/7 1/6 1/7 1/6

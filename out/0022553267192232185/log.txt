@@ -1,3 +1,0 @@
-W2m 12s SAYS sharper: strips could not be checked
-W2m 112s medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"67.7","first bad guy":"67.7"}; now 3 bad, round run, broke false, warmed going, stages shaders 6896, files 0, mighty 0, tinsel 18517; pictures 3047, usual 13.5 one in 100 34.2
-W2m 112s PROBLEMS 1 warning sharper: strips could not be checked
