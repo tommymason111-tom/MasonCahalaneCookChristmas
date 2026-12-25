@@ -52,7 +52,7 @@ export default class Snow {
   vanish(to, h = null, small = false) {
     const H = this.H, B = this.B, from = _a.copy(B.pos), v = _b.copy(B.vel); if (small) { this.smoke.puff(from, 0.62); B.place(to.x, to.y, to.z); B.vel.copy(v); this.smoke.puff(B.pos, 0.6, true); poof(0.45, true); return true; }
     const from0 = from.clone(); this.smoke.puff(from, 1.12); _go.copy(v); if (!B.jumpTo(to)) return false; if (B.own) { const h = Math.hypot(_go.x, _go.z), k = h > 3.2 ? 3.2 / h : 1; B.vel.set(_go.x * k, clamp(_go.y, -2, 3), _go.z * k); }      // (he comes out of it still going the way he was, a few steps' worth: not stood to attention)
-    this.smoke.puff(B.pos, 1, true); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = ROW; this.skips = 0; poof(1, this.row % 2 > 0); if (h) H.buzz(h, 0.7, 60); H.did('vanish'); if (H.raid.now) H.raid.now.vanished(B.pos); if (H.folk) { H.folk.along(from0, B.pos); H.folk.hit(B.pos, null, 'kick', 1, { r: 1.25 }); }
+    this.smoke.puff(B.pos, 1, true); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = ROW; this.skips = 0; poof(1, this.row % 2 > 0); if (h) H.buzz(h, 0.7, 60); H.did('vanish'); if (H.raid.now) H.raid.now.vanished(B.pos); if (H.cars) H.cars.bang(B.pos, 1.5, 0.5); if (H.folk) { H.folk.along(from0, B.pos); H.folk.hit(B.pos, null, 'kick', 1, { r: 1.25 }); }
     // (one, two, three)
     if (this.row === 3) { this.row = 0; this.rowT = 0; const l = Math.hypot(H.look.x, H.look.z) || 1; _a.set(H.eye.x + H.look.x / l * 2.4, H.eye.y + 0.35, H.eye.z + H.look.z / l * 2.4); if (H.g.words) H.g.words.show('HAT TRICK!', _a, '#efeaff', 0.5, 1.8); this.smoke.puff(_a.setY(_a.y - 1), 0.8); poof(0.6, true); for (const q of H.hands) H.buzz(q, 0.8, 120); H.say('combo'); } return true; }
   // on through the air
