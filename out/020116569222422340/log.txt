@@ -4,3 +4,10 @@ JdiT 26s before {"geo":403,"tex":271,"at":[-4.5746115464386605,0.607000000000000
 JdiT 39s taken true PUT IT ON
 JdiT 41s on true 183 ms
 JdiT 41s in {"ok":true,"ms":216,"tris":14038,"at":[-4.250000000000002,0,-3.2500000000000036],"calls":6,"tri":15120,"folk":"joan 0.0,0.0 michael 0.0,0.0 lisa 0.0,0.0 sophie 0.0,0.0 jimmy 0.0,0.0 karen 0.0,0.0 paul 0.0,0.0 charli 0.0,0.0"}
+JdiT 58s game {"took":108,"threw":94,"fed":71,"score":44540,"full":86,"state":"over","time":0,"best":44540,"err":[]}
+JdiT 60s two {"lab":"PUT IT ON","ok":true,"tris":3708,"calls":5,"tri":4766}
+JdiT 61s three {"ok":true,"tris":786,"calls":4,"tri":898}
+JdiT 64s up {"out":[true,"2 -0.93,-2.43",true,"1 -0.43,-12.68",true,"home"],"at1":[-0.43,-12.68,2.23],"geo":22,"tex":12,"moved":[0,0,0],"cls":"ready flat playing ui-grabmode ui-nothrow ui-noeat","spin":true}
+JdiT 72s again [[-1,1,true],[0,0,true]]
+JdiT 73s done {"spin":false,"lost":0,"people":[],"state":"off"}
+JdiT 73s PROBLEMS 1 warning sharper: strips could not be checked
