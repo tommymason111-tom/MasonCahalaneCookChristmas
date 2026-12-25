@@ -1,2 +1,0 @@
-SMS 16s {"ms":6.2,"ms2":4.9,"cast":"lisa 6.4,-2.6 | joan 0.6,-3.1 | charli -5.9,-3.8 | karen 7.4,-3.2 | paul -1.4,-0.6 | michael 1.2,-2.1 | sophie 5.9,-3.3 | jimmy -6.8,-3.5","extras":null,"again":4}
-SMS 16s PROBLEMS 1 warning sharper: strips could not be checked
