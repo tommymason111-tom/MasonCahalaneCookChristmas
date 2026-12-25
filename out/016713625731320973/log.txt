@@ -1,0 +1,67 @@
+ga_3 13s console sharper: strips could not be checked
+ga_3 26s up {"state":"here","ms":14123,"worst":36.3,"over40":0,"head":1.62}
+ga_3 27s shirley 0 glass | Get a tall glass |  hand |  
+ga_3 29s shirley 0 glass | Stand it on the black mat |  hand | glass 
+ga_3 29s shirley 1 ice | Lift the lid off the ice |  hand |  
+ga_3 29s shirley 1 ice | Pick up the ice scoop |  hand |  
+ga_3 31s shirley 1 ice | Push the scoop into the ice |  hand | scoop 
+ga_3 31s shirley 1  | Tip the ice into the glass | auto  | scoop (waiting)
+ga_3 31s shirley 2 pour | Pick up the grenadine (the red syrup) |  hand |  
+ga_3 33s shirley 2 pour | Tip it over the glass |  hand | grenadine 
+ga_3 33s shirley 2  | Pour it into the glass | auto  | grenadine (waiting)
+ga_3 34s shirley 3 pour | Open the tall fridge |  hand |  
+ga_3 34s shirley 3 pour | Pick up the ginger ale |  hand |  
+ga_3 36s shirley 3 pour | Take the top off |  hand | ginger 
+ga_3 36s shirley 3  | Pour it into the glass | auto  | ginger (waiting)
+ga_3 37s shirley 4 stir | Pick up the long spoon |  hand |  
+ga_3 38s shirley 4 stir | Put the spoon in the glass |  hand | barspoon 
+ga_3 38s shirley 4  | Stir it round | auto  | barspoon (waiting)
+ga_3 40s shirley 5 drop | Pick up a slice of lime |  hand |  
+ga_3 41s shirley 5 drop | Put it on the edge of the glass |  hand | limeslice 
+ga_3 41s shirley 5 drop | Pick up a cherry |  hand |  
+ga_3 43s shirley 5 drop | Drop it on the top |  hand | cherry 
+ga_3 43s shirley 6  | There you are: a Shirley Temple! | auto  |  (waiting)
+ga_3 44s shirley EASY {"made":true,"secs":27,"full":0.74,"on":["limeslice","cherry"],"cubes":6,"held":[null,"barDrink_w36"],"worst":20}
+ga_3 45s gandt 0 glass | Get the big round gin glass |  hand |  
+ga_3 46s gandt 0 glass | Stand it on the black mat |  hand | glass 
+ga_3 47s gandt 1 ice | Lift the lid off the ice |  hand |  
+ga_3 47s gandt 1 ice | Pick up the ice scoop |  hand |  
+ga_3 49s gandt 1 ice | Push the scoop into the ice |  hand | scoop 
+ga_3 49s gandt 1  | Tip the ice into the glass | auto  | scoop (waiting)
+ga_3 49s gandt 2 optic | Pick up the glass |  hand |  
+ga_3 51s gandt 2 optic | Push it up under the gin |  hand | glass 
+ga_3 51s gandt 2  | Hold it up under the gin | auto  | glass (waiting)
+ga_3 52s gandt 3 pour | Open the tall fridge |  hand |  
+ga_3 52s gandt 3 pour | Pick up the tonic water |  hand |  
+ga_3 54s gandt 3 pour | Take the top off |  hand | tonic 
+ga_3 54s gandt 3  | Pour it into the glass | auto  | tonic (waiting)
+ga_3 54s gandt 4 drop | Pick up a slice of lemon |  hand |  
+ga_3 56s gandt 4 drop | Drop it on the top |  hand | lemonslice 
+ga_3 56s gandt 5 stir | Pick up the long spoon |  hand |  
+ga_3 58s gandt 5 stir | Put the spoon in the glass |  hand | barspoon 
+ga_3 58s gandt 5  | Stir it round | auto  | barspoon (waiting)
+ga_3 59s gandt 6  | There you are: a gin and tonic! | auto  |  (waiting)
+ga_3 60s gandt EASY {"made":true,"secs":24,"full":0.66,"on":["lemonslice"],"cubes":7,"held":[null,"barDrink_stem"],"worst":16.4}
+ga_3 60s sunrise 0 glass | Get a tall glass |  hand |  
+ga_3 62s sunrise 0 glass | Stand it on the black mat |  hand | glass 
+ga_3 62s sunrise 1 ice | Lift the lid off the ice |  hand |  
+ga_3 62s sunrise 1 ice | Pick up the ice scoop |  hand |  
+ga_3 64s sunrise 1 ice | Push the scoop into the ice |  hand | scoop 
+ga_3 64s sunrise 1  | Tip the ice into the glass | auto  | scoop (waiting)
+ga_3 64s sunrise 2 optic | Pick up the glass |  hand |  
+ga_3 66s sunrise 2 optic | Push it up under the tequila |  hand | glass 
+ga_3 66s sunrise 2  | Hold it up under the tequila | auto  | glass (waiting)
+ga_3 67s sunrise 3 pour | Open the tall fridge |  hand |  
+ga_3 67s sunrise 3 pour | Pick up the orange juice |  hand |  
+ga_3 69s sunrise 3 pour | Tip it over the glass |  hand | orange 
+ga_3 69s sunrise 3  | Pour it into the glass | auto  | orange (waiting)
+ga_3 70s sunrise 4 pour | Pick up the grenadine (the red syrup) |  hand |  
+ga_3 71s sunrise 4 pour | Tip it over the glass |  hand | grenadine 
+ga_3 72s sunrise 4  | Pour it into the glass | auto  | grenadine (waiting)
+ga_3 73s sunrise 5 drop | Pick up a slice of orange |  hand |  
+ga_3 74s sunrise 5 drop | Put it on the edge of the glass |  hand | orangeslice 
+ga_3 75s sunrise 5 drop | Pick up a cherry |  hand |  
+ga_3 76s sunrise 5 drop | Drop it on the top |  hand | cherry 
+ga_3 76s sunrise 6  | There you are: a tequila sunrise! | auto  |  (waiting)
+ga_3 77s sunrise EASY {"made":true,"secs":27,"full":0.91,"on":["orangeslice","cherry"],"cubes":6,"held":[null,"barDrink_w36"],"worst":16.5}
+ga_3 77s PROBLEMS 1 warning sharper: strips could not be checked
