@@ -9,3 +9,25 @@ Pq2n1b 34s    choosing: 275 pictures, gap middle 35 1in20 92 worst 179, over 50:
 Pq2n1b 34s    lights: 315 pictures, gap middle 23 1in20 59 worst 132, over 50: 22 over 100: 3; own middle 1.6
 Pq2n1b 34s    house: 83 pictures, gap middle 35 1in20 52 worst 61, over 50: 5 over 100: 0; own middle 18.6
 Pq2n1b 34s    own in the house, each half second: 22.1 18.8 15.0 19.5 16.8 19.2
+Pq2n1b 55s OLD karen:sandybay:hangry: button at 4 s, title 1500 ms, last card at 9848; IN 1625 ms after the last card, 8 there
+Pq2n1b 55s    TITLE: 1505 ms, fair 1013 (ran 960, stood in line 492; graphics ran 1108, in line 405)
+Pq2n1b 55s    CARDS: 9840 ms, fair 7762 (ran 4389, stood in line 2078; graphics ran 7862, in line 4095)
+Pq2n1b 55s    AFTER THE LAST: 1596 ms, fair 1454 (ran 1014, stood in line 142; graphics ran 695, in line 292)
+Pq2n1b 55s    FIRST SECONDS: 3181 ms, fair 2154 (ran 1364, stood in line 1027; graphics ran 990, in line 1124)
+Pq2n1b 55s    153 shaders; early 91; rehearsed 114.7 54.7 33.8 21.7 28 32.4 22.8 15 13.4 14.1 15.4 11.8 14.3 13.8 25.5 18.6 22.9 15.7 14.2 15.1 12.1 16 26.7 22.4 25.5 16.9
+Pq2n1b 55s    marks: menu-done -5158, models-in -5153, hall -5048, hall-made -4495, begun -3536, files -3535, level -3481, hall-hands -2366, hall-up -1608, vr-click 5, vr-session 7, hall-all 90, atlas 1325, spawns 1528, photos 1706, light 3704, warmup 3705, family-ahead 3705, details 3718, compiled 5301, linked 5333, warm-tex 5334, warm-refl 8437, warm-geo 8491, warm-frame 9340, made 9357, waiting 9357, chosen 9357, family 9358, in-joan 9359, in-lisa 9362, in-tommy 9363, go 9553, in-charli 9773, in-paul 9778, in-michael 9782, in-sophie 9803, in-jimmy 9804, photos-late 9805, all-in 9858, ready 9864, ready 9870, left-done 9920, walls 10071, sent 10245, nearly 11350, rehearsed 11350, vr-frame 11355
+Pq2n1b 55s    choosing: 442 pictures, gap middle 19 1in20 47 worst 125, over 50: 17 over 100: 2; own middle 1.8
+Pq2n1b 55s    lights: 55 pictures, gap middle 28 1in20 57 worst 101, over 50: 4 over 100: 1; own middle 1.4
+Pq2n1b 55s    house: 64 pictures, gap middle 43 1in20 73 worst 100, over 50: 20 over 100: 0; own middle 26.0
+Pq2n1b 55s    own in the house, each half second: 25.1 28.9 29.7 22.5 28.1 29.5
+Pq2n1b 85s NEW karen:sandybay:hangry: button at 5 s, title 1500 ms, last card at 10099; IN 9478 ms after the last card, 8 there
+Pq2n1b 85s    TITLE: 1503 ms, fair 839 (ran 689, stood in line 664; graphics ran 802, in line 769)
+Pq2n1b 85s    CARDS: 10154 ms, fair 6163 (ran 3462, stood in line 3991; graphics ran 5622, in line 6699)
+Pq2n1b 85s    AFTER THE LAST: 9415 ms, fair 6391 (ran 2951, stood in line 3024; graphics ran 5795, in line 6256)
+Pq2n1b 85s    FIRST SECONDS: 3178 ms, fair 2234 (ran 1411, stood in line 944; graphics ran 1000, in line 1263)
+Pq2n1b 85s    153 shaders; early 50; rehearsed 177 78 52.6 28.1 32.5 42.6 31.3 54.5 17.1 15.5 23.6 17.3 19 18.4 37.2 24.2 35.9 21 17.4 17.1 15.4 19.3 22.1 63.3 43.3 39.7
+Pq2n1b 85s    marks: menu-done -5936, models-in -5924, hall -5625, hall-made -5458, begun -4111, files -4110, level -4065, hall-hands -2716, hall-up -1651, vr-click 7, vr-session 14, hall-all 94, atlas 3315, spawns 3632, photos 3912, light 6089, warmup 6089, family-ahead 6090, details 6090, compiled 6649, linked 6699, warm-tex 6699, go 9767, warm-refl 13624, warm-geo 13624, warm-frame 16057, made 16075, waiting 16075, chosen 16076, family 16077, in-joan 16078, in-lisa 16085, in-tommy 16119, in-charli 16578, in-paul 16606, in-michael 16607, in-sophie 16609, in-jimmy 16612, photos-late 16613, all-in 16656, ready 16657, ready 16662, left-done 16721, walls 16962, sent 17636, nearly 19316, rehearsed 19316, vr-frame 19320
+Pq2n1b 85s    choosing: 301 pictures, gap middle 30 1in20 69 worst 133, over 50: 42 over 100: 3; own middle 2.6
+Pq2n1b 85s    lights: 282 pictures, gap middle 27 1in20 74 worst 148, over 50: 43 over 100: 6; own middle 1.7
+Pq2n1b 85s    house: 61 pictures, gap middle 45 1in20 76 worst 120, over 50: 25 over 100: 2; own middle 24.1
+Pq2n1b 85s    own in the house, each half second: 32.1 34.2 29.1 21.0 23.5 18.5

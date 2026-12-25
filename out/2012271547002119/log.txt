@@ -12,3 +12,28 @@ gl_z_sandybay 116s v bathroom_1 draws 216 triangles 632595
 gl_z_sandybay 118s v redBedroom_0 draws 365 triangles 1266368
 gl_z_sandybay 120s v redBedroom_1 draws 180 triangles 497839
 gl_z_sandybay 121s v ensuite_0 draws 359 triangles 1241461
+gl_z_sandybay 123s v ensuite_1 draws 214 triangles 616487
+gl_z_sandybay 125s v yellowBedroom_0 draws 337 triangles 1257104
+gl_z_sandybay 126s v yellowBedroom_1 draws 187 triangles 529082
+gl_z_sandybay 128s v bedrooms_0 draws 327 triangles 1201132
+gl_z_sandybay 130s v bedrooms_1 draws 205 triangles 544662
+gl_z_sandybay 132s v deck_0 draws 344 triangles 1225118
+gl_z_sandybay 134s v deck_1 draws 363 triangles 1138335
+gl_z_sandybay 137s v garden_0 draws 376 triangles 1293392
+gl_z_sandybay 139s v garden_1 draws 358 triangles 1113496
+gl_z_sandybay 140s v lawn_0 draws 332 triangles 1151073
+gl_z_sandybay 142s v lawn_1 draws 289 triangles 806909
+gl_z_sandybay 144s v sheds_0 draws 385 triangles 1303772
+gl_z_sandybay 146s v sheds_1 draws 157 triangles 389632
+gl_z_sandybay 148s v drive_0 draws 353 triangles 1223121
+gl_z_sandybay 149s v drive_1 draws 243 triangles 660491
+gl_z_sandybay 151s v green_0 draws 346 triangles 1160670
+gl_z_sandybay 153s v green_1 draws 375 triangles 1113871
+gl_z_sandybay 155s v front_0 draws 336 triangles 1240141
+gl_z_sandybay 157s v front_1 draws 356 triangles 1116371
+gl_z_sandybay 159s v road_0 draws 385 triangles 1137094
+gl_z_sandybay 160s v road_1 draws 393 triangles 928033
+gl_z_sandybay 160s programs 181
+gl_z_sandybay 160s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
