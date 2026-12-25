@@ -1,1 +1,34 @@
 lg2_c_questroadn 12s SAYS sharper: strips could not be checked
+lg2_c_questroadn 37s there 193 programs, used 99
+lg2_c_questroadn 57s ANS 
+out pistol | WAS THERE | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | differs: 
+out raygun | WAS THERE | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | differs: 
+NAMES LOOKED UP LATE
+UP
+out pistol | texSubImage2D | 4k |  | 2.5 ms | MeshDepthMaterial  teddy SkinnedMesh teddy   light
+shot pistol | texSubImage2D | 14212k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 5330k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot shotgun | texSubImage2D | 4k |  | 1.6 ms | MeshDepthMaterial  teddy SkinnedMesh teddy   light
+shot shotgun | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot shotgun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot shotgun | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot shotgun | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 258k | 600x110 HTMLCanvasElement | 1.5 ms | MeshBasicMaterial   Mesh headset cards   light
+shot ak | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 1777k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 0k |  | 2.8 ms | MeshLambertMaterial  door-batch Mesh   batch light+sh
+shot minigun | texSubImage2D | 258k | 600x110 HTMLCanvasElement | 1.2 ms | MeshBasicMaterial   Mesh headset cards   light
+out rpg | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 5330k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 5330k |  | 0.5 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+lg2_c_questroadn 57s PROBLEMS 1 warning sharper: strips could not be checked
