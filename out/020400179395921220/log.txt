@@ -1,0 +1,8 @@
+W5w 16s extras ["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny","suitcase","selfie"]
+W5w 16s made 851
+W5w 16s ways [["the wardrobe",-8.84,-4.3,1,0,1.31,0.65]]
+W5w 16s stood {"x":-7.89,"z":-4.29,"y":2.22,"yaw":1.57}
+W5w 16s near false
+W5w 16s hint ["POP THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"]
+W5w 16s there {"on":false,"at":[-8.61,-4.29,2.24],"fwd":[-0.99,-0.1,0],"said":[],"folk":[["lisa",0,0],["joan",8,0],["charli",6,-4]],"drawn":0}
+W5w 16s PROBLEMS 1 warning sharper: strips could not be checked
