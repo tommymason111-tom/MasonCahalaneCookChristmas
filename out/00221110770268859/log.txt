@@ -1,0 +1,2 @@
+rll_sandybay 9s SAYS sharper: strips could not be checked
+rll_sandybay 131s in, s 79 on mighty, warmed done, waited 52 s, shaders 218, shapes 549, pictures 458, tier undefined, raid true army true
