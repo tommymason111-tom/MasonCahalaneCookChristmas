@@ -1,0 +1,65 @@
+tld2 67s onBeforeRender function (r, sc, cam, ...a) { if (before) before.call(this, r, sc, cam, ...a); try { items.syncDraw(cam); } catch (e) {} }
+bg colour fog true env false
+things 251, never left out 68, lights 8, tops 134
+Group | 1 | 71k | nc0 |  | SkinnedMesh:70887s
+teddy | 2 | 56k | nc0 |  | Mesh:2t teddy:55947s
+Group | 91 | 41k | nc7 |  | Mesh:2 Mesh:2 Mesh:2 Mesh:2 Mesh:2 Mesh:2t! Mesh:2t! Mesh:2 Mesh:1168+
+loose-batch | 1 | 41k | nc0 | live | loose-batch:40532b66
+stood | 1 | 29k | nc0 |  | stood:29423
+stood | 1 | 27k | nc0 |  | stood:27276
+stood | 1 | 26k | nc0 |  | stood:25741
+details things | 1 | 26k | nc0 |  | details things:25636
+mover-batch | 1 | 24k | nc1 | live | mover-batch:23888b102!
+stood | 1 | 24k | nc0 |  | stood:23686
+stood | 1 | 23k | nc0 |  | stood:23269
+Group | 8 | 21k | nc8 |  | l_handMeshNode:9043s! Mesh:1040t! Mesh:560! Mesh:572! Mesh:56! Mesh:26! r_handMeshNode:9043s! Mesh:1040t!
+stood | 1 | 20k | nc0 |  | stood:20385
+stood | 1 | 16k | nc0 |  | stood:16428
+stood | 1 | 15k | nc0 |  | stood:14638
+mover-batch | 1 | 12k | nc1 | live | mover-batch:12465b62!
+stood | 1 | 12k | nc0 |  | stood:11562
+stood | 1 | 10k | nc0 |  | stood:10056
+stood | 1 | 9k | nc0 |  | stood:8926
+stood | 1 | 8k | nc0 |  | stood:8366
+stood | 1 | 8k | nc0 |  | stood:8315t
+stood | 1 | 8k | nc0 |  | stood:7754
+details things | 1 | 7k | nc0 |  | details things:7150
+stood | 1 | 7k | nc0 |  | stood:6625
+loose-batch | 1 | 6k | nc0 | live | loose-batch:6482b10
+stood | 1 | 6k | nc0 |  | stood:6122
+stood | 1 | 6k | nc0 |  | stood:5930
+stood | 1 | 4k | nc0 |  | stood:4262
+details vc:all | 1 | 2k | nc0 |  | details vc:all:2468
+Group | 2 | 2k | nc0 |  | Mesh:1028+ Mesh:1257t
+Group | 2 | 2k | nc0 |  | Mesh:1028+ Mesh:1257t
+stood | 1 | 2k | nc0 |  | stood:2176
+windy stood | 1 | 2k | nc0 |  | windy stood:2164
+food batch | 1 | 2k | nc1 |  | food batch:2016!
+mover-batch | 1 | 2k | nc1 | live | mover-batch:1903b14!
+Group | 1 | 2k | nc1 |  | the sky:1760!
+Group | 1 | 2k | nc0 |  | Mesh:1728
+Group | 1 | 2k | nc0 |  | Mesh:1717
+car ecosport | 1 | 2k | nc1 | live | Mesh:1712!
+car bmw | 1 | 2k | nc1 | live | Mesh:1710!
+Group | 2 | 2k | nc0 |  | Mesh:1420+ Mesh:288t
+car juke | 1 | 2k | nc1 | live | Mesh:1660!
+Group | 2 | 2k | nc0 |  | Mesh:1028+ Mesh:520t
+stood | 1 | 1k | nc0 |  | stood:1492
+Group | 2 | 1k | nc0 |  | Mesh:1196+ Mesh:240t
+food batch | 1 | 1k | nc1 |  | food batch:1420!
+Group | 2 | 1k | nc0 |  | Mesh:392+ Mesh:1020t
+Group | 3 | 1k | nc0 |  | Mesh:1372 Sprite:2t Mesh:2t
+car captur | 1 | 1k | nc1 | live | Mesh:1315!
+food batch | 1 | 1k | nc1 |  | food batch:1257t!
+Group | 1 | 1k | nc0 |  | Mesh:1249
+Group | 1 | 1k | nc0 |  | Mesh:1249
+food batch | 1 | 1k | nc1 |  | food batch:1249!
+details things | 1 | 1k | nc0 |  | details things:1202t
+Group | 1 | 1k | nc0 |  | Mesh:1200
+food batch | 1 | 1k | nc1 |  | food batch:1200!
+food batch | 1 | 1k | nc1 |  | food batch:1196!
+Group | 1 | 1k | nc0 |  | Mesh:1180
+food batch | 1 | 1k | nc1 |  | food batch:1180!
+Group | 1 | 1k | nc0 |  | Mesh:1160
+walls true true,true,81
+tld2 67s no errors
