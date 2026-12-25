@@ -1,0 +1,8 @@
+// a profile cut into stretches of time after the first picture: self time by function, and time by what the frame was doing (first function under frame())
+const fs = require('fs');
+module.exports = (p, mt, R, label, CUTS = [[0, 2], [2, 5], [5, 10], [10, 25]]) => { const N = new Map(p.nodes.map(n => [n.id, n])); for (const n of p.nodes) for (const c of n.children || []) N.get(c).parent = n;
+  const nav = mt.NavigationStart * 1e6, name = (n) => { const f = n.callFrame, u = f.url.split('?')[0].split('/').slice(-1)[0]; return `${f.functionName || '(anon)'} ${u}:${f.lineNumber + 1}`; };
+  let t = p.startTime; const S = p.samples.map((id, i) => { t += p.timeDeltas[i]; return [id, (t - nav) / 1000 - R.t0, p.timeDeltas[i + 1] ? p.timeDeltas[i + 1] / 1000 : 0]; });
+  const skip = new Set(['(idle)', '(root)']); for (const [a, b] of CUTS) { const self = {}, inc = {}; let tot = 0; const fr = R.rows.filter(r => r[0] >= R.t0 + a * 1e3 && r[0] < R.t0 + b * 1e3).length || 1;
+    for (const [id, at, d] of S) { if (at < a * 1e3 || at >= b * 1e3) continue; const n = N.get(id); if (skip.has(n.callFrame.functionName)) continue; tot += d; const k = name(n); self[k] = (self[k] || 0) + d; const seen = new Set(); for (let m = n; m; m = m.parent) { const k2 = name(m); if (!seen.has(k2)) { seen.add(k2); inc[k2] = (inc[k2] || 0) + d; } } }
+    const top = (o, n) => Object.entries(o).sort((x, y) => y[1] - x[1]).slice(0, n).map(([k, v]) => `${(v / fr).toFixed(2)} ${k}`); console.log(`== ${label} ${a}-${b}s: ${fr} pictures, ${(tot / fr).toFixed(1)} ms busy each (ms a picture)\n SELF ${top(self, 22).join(' | ')}\n WITH ALL UNDER IT ${top(inc, 60).join(' | ')}`); } };
