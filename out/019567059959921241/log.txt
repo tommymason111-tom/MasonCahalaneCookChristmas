@@ -20,3 +20,14 @@ Pe8r3b 76s    choosing: 129 pictures, gap middle 30 1in20 100 worst 214, over 50
 Pe8r3b 76s    lights: 648 pictures, gap middle 31 1in20 94 worst 336, over 50: 133 over 100: 28; own middle 3.5
 Pe8r3b 76s    house: 33 pictures, gap middle 84 1in20 156 worst 194, over 50: 33 over 100: 9; own middle 49.5
 Pe8r3b 76s    own in the house, each half second: 53.7 44.6 65.9 41.9 48.6 73.1
+Pe8r3b 121s NEW karen:sandybay:hangry: button at 2 s, title 0 ms, last card at 4980; IN 33426 ms after the last card, 8 there
+Pe8r3b 121s    TITLE: 2 ms, fair 2 (ran 2, stood in line 0; graphics ran 0, in line 0)
+Pe8r3b 121s    CARDS: 4977 ms, fair 4144 (ran 3875, stood in line 833; graphics ran 2562, in line 1482)
+Pe8r3b 121s    AFTER THE LAST: 33392 ms, fair 26209 (ran 23942, stood in line 7183; graphics ran 16457, in line 12083)
+Pe8r3b 121s    FIRST SECONDS: 3206 ms, fair 3166 (ran 2981, stood in line 40; graphics ran 813, in line 109)
+Pe8r3b 121s    160 shaders; early 87
+Pe8r3b 121s    marks: menu-done -2300, models-in -2297, hall -2164, hall-made -2047, hall-hands -767, level -585, hall-up -189, vr-click 11, vr-session 18, hall-all 60, go 4399, atlas 10612, spawns 11096, photos 11421, light 14677, warmup 14677, family-ahead 14678, details 14708, warm-tex 22225, warm-refl 26595, warm-geo 26595, warm-frame 29327, made 29357, waiting 29357, chosen 29357, family 29361, in-joan 29364, in-lisa 29372, in-tommy 29398, in-charli 30498, in-paul 30506, in-michael 30508, in-sophie 30509, in-jimmy 30519, photos-late 30815, all-in 30997, ready 31001, ready 31019, left-done 31844, walls 32701, sent 34383, nearly 38189, rehearsed 38189, vr-frame 38212
+Pe8r3b 121s    choosing: 126 pictures, gap middle 31 1in20 85 worst 290, over 50: 25 over 100: 5; own middle 4.5
+Pe8r3b 121s    lights: 736 pictures, gap middle 36 1in20 112 worst 347, over 50: 214 over 100: 46; own middle 3.7
+Pe8r3b 121s    house: 42 pictures, gap middle 67 1in20 101 worst 202, over 50: 41 over 100: 3; own middle 42.9
+Pe8r3b 121s    own in the house, each half second: 43.8 50.1 51.6 43.7 43.0 36.8
