@@ -1,0 +1,26 @@
+# softview.py out.png id "cam x,y,z>x,y,z@lens" ...      : what the game will be given, lit softly in Blender: each camera a picture side by side (SPP=24 THR=1 SIZE=640x560; ids joined with + stand 0.7 m apart)
+import bpy, sys, os, json, math
+import numpy as np
+from mathutils import Vector
+WORK = os.environ.get('THINGS_WORK') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work'); out, ids, *cams = sys.argv[1:]; W, H = map(int, os.environ.get('SIZE', '640x560').split('x'))
+bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.render.threads_mode = 'FIXED'; s.render.threads = int(os.environ.get('THR', '1')); s.cycles.samples = int(os.environ.get('SPP', '24')); s.cycles.use_denoising = True; s.view_settings.view_transform = 'Standard'; s.cycles.max_bounces = 3; s.render.resolution_x, s.render.resolution_y = W, H
+def material(pic):
+    m = bpy.data.materials.new(pic); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links; b = n['Principled BSDF']; f = os.path.join(WORK, 'out', pic); c = n.new('ShaderNodeTexImage'); c.image = bpy.data.images.load(f + '_c.png'); k = n.new('ShaderNodeTexImage'); k.image = bpy.data.images.load(f + '_n.png'); k.image.colorspace_settings.name = 'Non-Color'; a = n.new('ShaderNodeVertexColor'); a.layer_name = 'a'; mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; l.new(c.outputs[0], mx.inputs[6]); l.new(a.outputs[0], mx.inputs[7]); l.new(mx.outputs[2], b.inputs['Base Color'])
+    p = n.new('ShaderNodeSeparateColor'); l.new(k.outputs[0], p.inputs[0]); q = n.new('ShaderNodeCombineColor'); inv = n.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1; l.new(p.outputs[1], inv.inputs[1]); l.new(p.outputs[0], q.inputs[0]); l.new(inv.outputs[0], q.inputs[1]); q.inputs[2].default_value = 0.95; nm = n.new('ShaderNodeNormalMap'); l.new(q.outputs[0], nm.inputs['Color']); l.new(nm.outputs[0], b.inputs['Normal'])
+    gt = n.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.5; l.new(p.outputs[2], gt.inputs[0]); l.new(gt.outputs[0], b.inputs['Metallic']); r = n.new('ShaderNodeMath'); r.operation = 'MULTIPLY_ADD'; r.inputs[1].default_value = -1.9; r.inputs[2].default_value = 0.96; sub = n.new('ShaderNodeMath'); sub.operation = 'MULTIPLY_ADD'; sub.inputs[1].default_value = -0.55; l.new(gt.outputs[0], sub.inputs[0]); l.new(p.outputs[2], sub.inputs[2]); l.new(sub.outputs[0], r.inputs[0]); l.new(r.outputs[0], b.inputs['Roughness']); return m
+mats = {}
+for j, i in enumerate(ids.split('+')):
+    i, *at = i.split('@'); D = np.load(os.path.join(WORK, 'out', i + '.npz')); J = json.loads(str(D['meta'])); v = D['v']; me = bpy.data.meshes.new(i); I = D['i'].reshape(-1, 3); me.from_pydata([(p[0], -p[2], p[1]) for p in v], [], I.tolist()); u = me.uv_layers.new(name='u'); u.data.foreach_set('uv', np.c_[v[:, 6], 1 - v[:, 7]][I.ravel()].astype('f').ravel()); a = np.ones((len(v), 4), 'f'); 
+    if 'a' in D: a[:, :3] = D['a'] / 255.
+    ca = me.color_attributes.new('a', 'BYTE_COLOR', 'POINT'); ca.data.foreach_set('color_srgb', a.ravel()); me.normals_split_custom_set_from_vertices(np.c_[v[:, 3], -v[:, 5], v[:, 4]].astype('f')); o = bpy.data.objects.new(i, me); s.collection.objects.link(o); pic = J.get('pic') or i; mats[pic] = mats.get(pic) or material(pic); me.materials.append(mats[pic])
+    x, y, r = ([float(q) for q in at[0].split(',')] + [0, 0, 0])[:3] if at else (j * 0.7, 0, 0); o.location = (x, y, 0); o.rotation_euler = (0, 0, math.radians(r))
+fl = bpy.data.meshes.new('f'); fl.from_pydata([(-9, -9, 0), (9, -9, 0), (9, 9, 0), (-9, 9, 0)], [], [(0, 1, 2, 3)]); fo = bpy.data.objects.new('f', fl); s.collection.objects.link(fo); fm = bpy.data.materials.new('f'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.62, 0.52, 0.40, 1); fl.materials.append(fm)
+w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; bg = w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value = (0.95, 0.97, 1, 1); bg.inputs[1].default_value = 0.55
+for e, sz, at in ((60, 1.2, (-2.2, -1.6, 2.4)), (16, 0.5, (1.8, 1.4, 1.9))): L = bpy.data.lights.new('l', 'AREA'); L.energy = e; L.size = sz; o = bpy.data.objects.new('l', L); s.collection.objects.link(o); o.location = at; o.rotation_euler = (Vector((0, 0, 0.4)) - o.location).to_track_quat('-Z', 'Y').to_euler()
+cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); s.camera = co; from PIL import Image; pics = []
+cam.clip_start = 0.01
+for n, c in enumerate(cams):
+    p, lens = c.split('@'); a, b = [Vector([float(q) for q in z.split(',')]) for z in p.split('>')]; co.location = a; co.rotation_euler = (b - a).to_track_quat('-Z', 'Y').to_euler(); cam.angle = math.radians(float(lens)); s.render.filepath = f'{out}.{n}.png'; bpy.ops.render.render(write_still=True); pics.append(Image.open(s.render.filepath).convert('RGB').copy()); os.unlink(s.render.filepath)
+k = int(os.environ.get('COLS', '3')); P = Image.new('RGB', (W * min(k, len(pics)), H * ((len(pics) + k - 1) // k)))
+for n, p in enumerate(pics): P.paste(p, (n % k * W, n // k * H))
+P.save(out)
