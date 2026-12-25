@@ -3,11 +3,11 @@
 // every light there is. tools/light/bake.py puts it in Blender and works out where the light goes.
 //   dump(XM, box) -> { meta, tris }     tris: one record of 24 bytes a triangle: nine 16-bit numbers (its corners, in fifteen-hundredths of a millimetre steps of the box), its colour (3 bytes, square roots), what it is (1), its mesh (2)
 const CUT = 1, BASIC = 2, CLEAR = 4, TWO = 8;      // (what it is: cut out by its picture; lit by itself; see-through; seen from both sides)
-export async function dump(XM, { x0, x1, y0, y1, z0, z1 }) {
+export async function dump(XM, { x0, x1, y0, y1, z0, z1, also = null }) {      // (also: anything else stood about by name, like the parked cars out of doors)
   const T = XM.THREE, R = XM.renderer, scene = XM.scene, room = XM.room, meshes = [], recs = [], V = T.Vector3, a = new V(), b = new V(), c = new V(), m4 = new T.Matrix4(), col = new T.Color(); scene.updateMatrixWorld(true);
   const q = (v, lo, hi) => Math.max(0, Math.min(65535, Math.round((v - lo) / (hi - lo) * 65535)));
   const skip = (o) => { for (let p = o; p; p = p.parent) { if (p.isSkinnedMesh || p.isSprite || p.isPoints || (p.userData && (p.userData.live || p.userData.loose || p.userData.ragdoll)) || !p.visible) return true; } return false; };
-  const roots = scene.children.filter(o => o === room.world || /^(stood|signs|windy|the tree$)/.test(o.name)), other = scene.children.filter(o => !roots.includes(o)).map(o => o.name || o.type);
+  const roots = scene.children.filter(o => o === room.world || /^(stood|signs|windy|the tree$)/.test(o.name) || (also && also.test(o.name))), other = scene.children.filter(o => !roots.includes(o)).map(o => o.name || o.type);
   // each triangle's own colour, off its picture: drawn as one dot each
   const W = 2048, ask = new Map();
   const add = (o, matrix, tint, g, mat, start, count, mi) => { const P = g.attributes.position, U = g.attributes.uv, C = mat.vertexColors && g.attributes.color, I = g.index, end = Math.min(start + count, I ? I.count : P.count); let n = 0;

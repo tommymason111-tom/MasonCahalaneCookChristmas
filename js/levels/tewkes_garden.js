@@ -158,7 +158,8 @@ export async function buildGarden(C, H) {
       const m = k.texBox(L + 0.2, h, 0.2, (ax + bx) / 2, h / 2, (az + bz) / 2, BR, { tile: 0.6 }); m.rotation.y = ang; k.boxRec.pop(); if (!KE) k.box(L + 0.26, 0.05, 0.28, (ax + bx) / 2, h + 0.025, (az + bz) / 2, 0xc8c0b0, { rot: [0, ang, 0] }); }
     k.blockers.push({ x0: x0 - 0.1, x1: x1 + 0.1, z0: z0 - 0.1, z1: z1 + 0.1, y1: h + 0.05, hard: true }); k.colliders.push({ min: new THREE.Vector3(x0, 0, z0), max: new THREE.Vector3(x1, h - 0.1, z1) });
     const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))), wg = new THREE.ShapeGeometry(sh); wg.rotateX(-PI / 2);
-    const water = new THREE.Mesh(wg, new THREE.MeshPhongMaterial({ color: 0x2a4a44, transparent: true, opacity: 0.78, shininess: 120, specular: 0x88aaaa, depthWrite: false })); water.position.y = h - 0.08; C.scene.add(water); water.renderOrder = 2; water.userData.keep = true;
+    const water = new THREE.Mesh(wg, new THREE.MeshPhongMaterial({ color: 0x2a4a44, transparent: true, opacity: 0.78, shininess: 120, specular: 0x88aaaa, depthWrite: false })); water.position.y = h - 0.08; C.scene.add(water); water.renderOrder = 2; water.userData.keep = true; water.userData.lying = true;      // (lying: it's lit like the ground, and as wet as can be: lightout.js)
+   
     { const fg = new THREE.ShapeGeometry(sh); fg.rotateX(-PI / 2); const fm = new THREE.Mesh(fg, new THREE.MeshLambertMaterial({ color: 0x1a2a22 })); fm.position.y = 0.06; C.scene.add(fm); }
     // the koi (orange, white and gold), swimming slow circles
     const fish = []; const KC = [0xff7a1a, 0xf4f0e8, 0xffb020, 0xe84a1a, 0xf8f4ec, 0xff9a3a];

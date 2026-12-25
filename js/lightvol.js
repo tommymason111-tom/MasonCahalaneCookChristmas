@@ -5,14 +5,14 @@
 //   - the boxes of light: every 12 cm of the air in every room, how much light there is and what colour, coming from each of the six ways. Everything else is lit from these: the
 //     furniture, the family, your hands, the food and whatever's thrown, wherever it goes
 // They take the place of the even light from all round and the five nearest lamps that three.js worked out for every dot (which is most of what a dot cost), so it's no more work for the chip. The
-// sun's still the sun: its shadows are drawn as you play. Out of doors, and wherever there's no file or it isn't here yet, everything's lit exactly as it was.
+// sun's still the sun: its shadows are drawn as you play. Out of doors has files of its own (lightout.js); wherever there's no file or it isn't here yet, everything's lit exactly as it was.
 //   install(renderer)     once, before anything's drawn
 //   start(place)          ask for a house's file (with everything else the house is asking for)
 //   dress(scene, room)    where each flat surface is on the light pictures (once the house is built and nothing more will be joined up)
 //   use(scene, room)      this is the house on show; put(seconds): the light's faded up when it's come
 //   forget()              the house is being put away
 import * as THREE from 'three'; import './levels/outsun.js';      // (outsun.js first: its own change to the same code is underneath this one)
-import { fetch } from './line.js'; import { LIGHT } from './lightpacks.js'; import * as feet from './lightfeet.js';
+import { fetch } from './line.js'; import { LIGHT } from './lightpacks.js'; import * as feet from './lightfeet.js'; import * as out from './lightout.js'; const { OUT_PARS, OUT_AIR, OUT_FLAT } = out;
 export const OFF = (() => { try { return new URLSearchParams(location.search).get('lit') === '0'; } catch (e) { return false; } })();
 
 // ---------------------------------------------------------------- in the shaders
@@ -21,28 +21,30 @@ C.shadowmap_pars_vertex += '\nattribute vec2 xmLm; varying vec2 vXmLm;\n'; C.sha
 // (xmA: the block's corner, how much of this light there is. xmB: one over its size, how many layers. xmC: how bright the boxes, and the pictures; how far off the surface it's looked up; how much relief)
 C.bsdfs += `
 #define XM_LIGHT
-uniform sampler3D xmVol; uniform sampler2D xmPic; uniform vec4 xmA, xmB, xmC; varying vec2 vXmLm;
+uniform sampler3D xmVol; uniform sampler2D xmPic; uniform vec4 xmA, xmB, xmC; varying vec2 vXmLm; vec3 xmShine = vec3( 0.0 ), xmTint = vec3( 1.0 );
 vec4 xmFrom( const in vec3 q, const in float way ) { return texture( xmVol, vec3( q.xz, ( way + clamp( q.y, 0.5 / xmB.w, 1.0 - 0.5 / xmB.w ) ) / 6.0 ) ); }
-`;
+${OUT_PARS}`;
 put('lights_fragment_begin', 'IncidentLight directLight;', `IncidentLight directLight;
 float xmHere = 0.0; vec3 xmLight = vec3( 0.0 ); float xmSun = 1.0; bool xmPeople = false; vec3 xmDim = vec3( 0.0 );
 #ifdef XM_LIGHT
-if ( xmA.w > 0.0 ) { mat3 xmT = transpose( mat3( viewMatrix ) ); vec3 xmN = xmT * geometryNormal, xmF = xmT * nonPerturbedNormal, xmQ = ( xmT * ( - vViewPosition - viewMatrix[ 3 ].xyz ) + xmF * xmC.z - xmA.xyz ) * xmB.xyz;
-  bool xmFlat = vXmLm != vec2( 0.0 ); if ( xmFlat || all( lessThan( abs( xmQ - 0.5 ), vec3( 0.5 ) ) ) ) { vec4 s = vec4( 0.0 );
+if ( xmA.w > 0.0 || xmE.w > 0.0 ) { mat3 xmT = transpose( mat3( viewMatrix ) ); vec3 xmN = xmT * geometryNormal, xmF = xmT * nonPerturbedNormal, xmW = xmT * ( - vViewPosition - viewMatrix[ 3 ].xyz ), xmQ = ( xmW + xmF * xmC.z - xmA.xyz ) * xmB.xyz;
+  bool xmFlat = vXmLm != vec2( 0.0 ), xmRoom = xmA.w > 0.0 && all( lessThan( abs( xmQ - 0.5 ), vec3( 0.5 ) ) ), xmOut = vXmLm.y < 0.0; if ( xmFlat || xmRoom || xmE.w > 0.0 ) { vec4 s = vec4( 0.0 ); vec3 w = xmN * xmN, xmO = vec3( 0.0 ); float xmK = xmA.w, o = 0.0; w *= step( 0.02, w );
     // (from the boxes: the ways it hardly faces at all aren't looked up, so most things take one look or two)
-    if ( ! xmFlat || vXmLm.x > 0.0 ) { vec3 w = xmN * xmN; w *= step( 0.02, w ); if ( w.x > 0.0 ) s += w.x * xmFrom( xmQ, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) s += w.y * xmFrom( xmQ, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) s += w.z * xmFrom( xmQ, xmN.z < 0.0 ? 5.0 : 4.0 ); s /= w.x + w.y + w.z; }
+    if ( ! xmOut && ( xmFlat ? vXmLm.x > 0.0 : xmRoom ) ) { if ( w.x > 0.0 ) s += w.x * xmFrom( xmQ, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) s += w.y * xmFrom( xmQ, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) s += w.z * xmFrom( xmQ, xmN.z < 0.0 ? 5.0 : 4.0 ); s /= w.x + w.y + w.z; }
+${OUT_AIR}
     // (a flat thing: one look at its picture. Its own bumps and brush marks catch it as they would light from above and a bit to one side. If the sun gets to it that's on the picture already:
     // only somebody standing in the way is worked out as you play, and there it's no lighter than the air round it)
-    if ( xmFlat ) { vec3 p = texture2D( xmPic, abs( vXmLm ) ).rgb * ( xmC.y * clamp( 1.0 + xmC.w * dot( xmN - xmF, vec3( 0.32, 0.70, 0.26 ) ), 0.4, 1.7 ) ); xmSun = 0.0; xmPeople = vXmLm.x > 0.0; xmDim = mix( p, min( p, s.rgb * xmC.x ), min( 1.0, s.a * 2.02 ) ) * xmA.w; s = vec4( p, 1.0 ); }
+${OUT_FLAT}
+    else if ( xmFlat ) { vec3 p = texture2D( xmPic, abs( vXmLm ) ).rgb * ( xmC.y * clamp( 1.0 + xmC.w * dot( xmN - xmF, vec3( 0.32, 0.70, 0.26 ) ), 0.4, 1.7 ) ); xmSun = 0.0; xmPeople = vXmLm.x > 0.0; xmDim = mix( p, min( p, s.rgb * xmC.x + xmO ), min( 1.0, s.a * 2.02 + o ) ) * xmA.w; s = vec4( p, 1.0 ); }
     // (anything else: how much of the sun gets to where it is comes with the air)
-    else { float a = s.a; s.a = min( 1.0, a * 2.02 ); s.rgb *= xmC.x; xmSun = a < 0.5 ? 1.0 - s.a : clamp( ( a - 0.51 ) * 2.1, 0.0, 1.0 ); }
-    s *= xmA.w; xmHere = s.a; xmLight = s.rgb; xmSun = mix( 1.0, xmSun, xmA.w ); } }
+    else { float a = s.a; s.a = min( 1.0, a * 2.02 ); s.rgb = s.rgb * xmC.x + xmO; xmSun = a < 0.5 ? 1.0 - s.a : clamp( ( a - 0.51 ) * 2.1, 0.0, 1.0 ); s.a = min( 1.0, s.a + o ); }
+    s *= xmK; xmHere = s.a; xmLight = s.rgb; xmSun = mix( 1.0, xmSun, xmK ); } }
 #endif`);
 // (the lamps near you: only where there's none of this light, but shiny things still catch the glint of them)
 C.lights_fragment_begin = C.lights_fragment_begin.replace(/(#if \( NUM_POINT_LIGHTS > 0 \) && defined\( RE_Direct \))([\s\S]*?#pragma unroll_loop_end)(\s*#endif)/, (m, a, b, c) => `${a}\n\t#if defined( PHONG ) || defined( STANDARD )\n\t{\n\t#else\n\tif ( xmHere < 0.99 ) {\n\t#endif${b}\n\treflectedLight.directDiffuse *= 1.0 - xmHere; }${c}`)
   // (nor the sun, where it never gets to: that's sixteen looks at its shadow picture saved for nearly every dot indoors)
-  .replace(/(#if \( NUM_DIR_LIGHTS > 0 \) && defined\( RE_Direct \))([\s\S]*?#pragma unroll_loop_end)(\s*#endif)/, (m, a, b, c) => `${a}\n\tif ( xmSun > 0.0 || xmPeople ) {${b.replace(/RE_Direct\( directLight/, 'if ( xmPeople ) { float q = dot( directLight.color, vec3( 1.0 ) ) / max( dot( directionalLight.color, vec3( 1.0 ) ), 1e-4 ); xmLight = mix( xmDim, xmLight, clamp( q, 0.0, 1.0 ) ); }\n\t\tdirectLight.color *= xmSun;\n\t\tRE_Direct( directLight')}\n\t}${c}`)
-  .replace(/#if defined\( RE_IndirectSpecular \)\s*vec3 radiance/, (m) => `#if defined( RE_IndirectDiffuse )\n\tirradiance = irradiance * ( 1.0 - xmHere ) + xmLight;\n#endif\n${m}`);
+  .replace(/(#if \( NUM_DIR_LIGHTS > 0 \) && defined\( RE_Direct \))([\s\S]*?#pragma unroll_loop_end)(\s*#endif)/, (m, a, b, c) => `${a}\n\tif ( xmSun > 0.0 || xmPeople ) {${b.replace(/RE_Direct\( directLight/, 'if ( xmPeople ) { float q = dot( directLight.color, vec3( 1.0 ) ) / max( dot( directionalLight.color, vec3( 1.0 ) ), 1e-4 ); xmLight = mix( xmDim, xmLight, clamp( q, 0.0, 1.0 ) ); }\n\t\tdirectLight.color *= xmSun;\n#ifdef XM_LIGHT\n\t\tdirectLight.color *= xmTint;\n#endif\n\t\tRE_Direct( directLight')}\n\t}${c}`)
+  .replace(/#if defined\( RE_IndirectSpecular \)\s*vec3 radiance/, (m) => `#if defined( RE_IndirectDiffuse )\n\tirradiance = irradiance * ( 1.0 - xmHere ) + xmLight;\n#endif\n#ifdef XM_LIGHT\n\treflectedLight.directDiffuse += xmShine;\n#endif\n${m}`);
 if (C.lights_fragment_begin.split('xmHere').length < 6 || !C.lights_fragment_begin.includes('directLight.color *= xmSun')) console.warn('lightvol: the lighting code has changed');
 
 // ---------------------------------------------------------------- on the chip. (The two pictures stay in two places of their own that three.js never gets as far as, so nothing's
@@ -52,11 +54,12 @@ export function install(renderer) { const gl = S.gl = renderer.getContext(); S.r
   gl.useProgram = (p) => { real(p); if (p && p.xmVer !== S.ver) tell(p); };
   const draw = renderer.render; renderer.render = function (scene, cam) { const on = scene === S.scene && S.amount > 0; if (on !== S.on && (on || lamps(scene))) { S.on = on; changed(); }      // (a picture of something else with lights of its own: it's lit by them. The flat sheets the finishing touches are drawn with have none, and nothing's handed over for those)
     return draw.call(this, scene, cam); };
-  bind(null, null); }
+  bind(null, null); out.install(S); }
 const lamps = (s) => { const c = s.children; if (c) for (let i = 0; i < c.length; i++) if (c[i].isLight) return true; return false; };
+S.changed = () => changed(); S.bind = (unit, kind, t) => { const st = S.r.state; S.r.initTexture(t); st.activeTexture(S.gl.TEXTURE0 + unit); st.bindTexture(kind, S.r.properties.get(t).__webglTexture); st.activeTexture(S.gl.TEXTURE0); };
 function changed() { S.ver++; S.A[3] = S.on ? S.amount : 0; S.r.state.useProgram(null); }
 function tell(p) { const gl = S.gl; let u = p.xmAt; if (!u) { const a = (n) => gl.getUniformLocation(p, n); u = p.xmAt = { v: a('xmVol'), p: a('xmPic'), A: a('xmA'), B: a('xmB'), C: a('xmC') }; if (u.p) gl.uniform1i(u.p, UNIT); if (u.v) gl.uniform1i(u.v, UNIT + 1); }
-  p.xmVer = S.ver; if (!u.A) return; gl.uniform4fv(u.A, S.A); gl.uniform4fv(u.B, S.B); gl.uniform4fv(u.C, S.C); }
+  p.xmVer = S.ver; if (!u.A) return; gl.uniform4fv(u.A, S.A); gl.uniform4fv(u.B, S.B); gl.uniform4fv(u.C, S.C); if (S.more) S.more(p, gl); }      // (more: out of doors)
 let none = null;
 function bind(pic, vol) { const r = S.r, gl = S.gl, st = r.state; if (!none) { none = [new THREE.DataTexture(new Uint8Array(4), 1, 1), new THREE.Data3DTexture(new Uint8Array(4), 1, 1, 1)]; for (const t of none) { t.userData.keep = true; t.needsUpdate = true; } }
   [[pic || none[0], gl.TEXTURE_2D], [vol || none[1], gl.TEXTURE_3D]].forEach(([t, kind], i) => { r.initTexture(t); st.activeTexture(gl.TEXTURE0 + UNIT + i); st.bindTexture(kind, r.properties.get(t).__webglTexture); }); st.activeTexture(gl.TEXTURE0); }
@@ -92,7 +95,7 @@ const WORK = () => `${opened}\n${blockOf}\n${matcher}\nlet M = null; onmessage =
 function helper() { if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return null; let w; try { const u = URL.createObjectURL(new Blob([WORK()], { type: 'text/javascript' })); w = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 5000); } catch (e) { return null; }
   const wait = new Map(); let n = 0; w.onmessage = ({ data: d }) => { const p = wait.get(d.n); wait.delete(d.n); if (p) d.err ? p[1](new Error(d.err)) : p[0](d.r); }; w.onerror = (e) => { for (const p of wait.values()) p[1](new Error('helper: ' + (e.message || ''))); wait.clear(); }; w.onmessageerror = w.onerror;
   return { ask: (d, move) => new Promise((a, b) => { d.n = d.buf ? 0 : ++n; wait.set(d.n, [a, b]); w.postMessage(d, move || []); }), end: () => { w.terminate(); for (const p of wait.values()) p[1](new Error('put away')); wait.clear(); } }; }
-export function start(place) { if (OFF || !LIGHT[place] || (F && F.place === place)) return; if (F && F.w) F.w.end(); const f = F = { place, w: null }; f.in = (async () => { const r = await fetch(`./assets/light/${place}.lit?v=${LIGHT[place]}`); if (!r.ok) throw new Error('not there: ' + r.status); const buf = await r.arrayBuffer(); f.near = true; let d = null;
+export function start(place) { if (OFF) return; out.start(place); if (!LIGHT[place] || (F && F.place === place)) return; if (F && F.w) F.w.end(); const f = F = { place, w: null }; f.in = (async () => { const r = await fetch(`./assets/light/${place}.lit?v=${LIGHT[place]}`); if (!r.ok) throw new Error('not there: ' + r.status); const buf = await r.arrayBuffer(); f.near = true; let d = null;
     if (F !== f) throw new Error('put away'); if ((f.w = helper())) try { d = await f.w.ask({ buf }); d.match = (q) => f.w.ask({ q }); } catch (e) { if (F !== f) throw e; console.warn('light: on its own', e); f.w.end(); f.w = null; }
     if (!d) { const o = await opened(buf); d = { j: o.j, pic: o.pic, vol: blockOf(o.j, o.boxes, o.there) }; const m = matcher(o.j); d.match = async (q) => m(q); }      // (a structured copy went over, so it's still here)
     f.done = true; return d; })(); f.in.catch(e => { if (F === f) { console.warn('light', place, e); F = null; } }); }
@@ -102,9 +105,12 @@ function block({ j, vol }) { const [nx, ny, nz] = j.n, t = new THREE.Data3DTextu
 export async function use(scene, room, { step = null, fade = 0 } = {}) { const f = F; if (OFF || !f || !S.r) return false; let d; try { d = await f.in; } catch (e) { return false; } if (F !== f || f.used) return false; f.used = true; const { j } = d, T0 = performance.now(); if (step) await step();
   const pic = new THREE.Texture(d.pic); pic.colorSpace = THREE.SRGBColorSpace; pic.flipY = false; pic.generateMipmaps = false; pic.minFilter = pic.magFilter = THREE.LinearFilter; pic.needsUpdate = true; pic.userData.keep = true; S.r.initTexture(pic); d.pic.close && d.pic.close(); if (step) await step(); const vol = block(d); S.r.initTexture(vol); vol.image.data = null; if (F !== f) { pic.dispose(); vol.dispose(); return false; }
   drop(); S.pic = pic; S.vol = vol; bind(pic, vol); const b = j.box; S.A.set([b[0], b[2], b[4]]); S.B.set([1 / (b[1] - b[0]), 1 / (b[3] - b[2]), 1 / (b[5] - b[4]), j.n[1]]); S.C.set([j.vol.k, j.pic.k, j.push ?? 0.05, j.relief ?? 1]); S.info = j; S.scene = scene; S.want = 1; S.fade = fade; S.amount = fade ? 0 : 1; S.on = false; changed(); feet.ready(scene); S.times.use = Math.round(performance.now() - T0); return true; }
-export function tick(dt, people, floorAt) { if (S.scene && people) feet.update(S.scene, people, floorAt, S.amount); if (S.amount === S.want) return; S.amount = S.fade ? Math.min(S.want, S.amount + dt / S.fade) : S.want; if (S.on) changed(); }
+// out of doors: now if its file's here already, or faded up when it comes
+export async function outside(scene, { step = null, fade = 0 } = {}) { if (OFF || !S.r) return; const go = (o) => out.use(S, scene, o).then(ok => { if (ok && !S.scene) { S.scene = scene; S.on = false; } return ok; }).catch(e => console.warn('light out of doors', e)); if (out.here()) await go({ step, fade }); else go({ step, fade: 0.8 }); }
+export const sharpen = (r, o) => out.sharpen(r, o);
+export function tick(dt, people, floorAt, cars = null) { out.tick(dt); if (S.scene && people) feet.update(S.scene, people, floorAt, S.amount, cars, out.amount()); if (S.amount === S.want) return; S.amount = S.fade ? Math.min(S.want, S.amount + dt / S.fade) : S.want; if (S.on) changed(); }
 function drop() { if (S.pic) { bind(null, null); S.pic.dispose(); S.vol.dispose(); S.pic = S.vol = null; } }
-export function forget() { feet.forget(); S.scene = null; S.amount = S.want = 0; S.on = false; if (S.r) { changed(); drop(); } if (F && F.w) F.w.end(); F = null; }
+export function forget() { feet.forget(); out.forget(); S.scene = null; S.amount = S.want = 0; S.on = false; if (S.r) { changed(); drop(); } if (F && F.w) F.w.end(); F = null; }
 export const inside = (p) => S.amount > 0.5 && !!S.info && ((b) => p.x > b[0] && p.x < b[1] && p.y < b[3] && p.z > b[4] && p.z < b[5])(S.info.box);      // (somewhere lit by this)
 export const now = () => S;
 // ---------------------------------------------------------------- every shape in the house shown to the matcher, a few megabytes at a time, and what comes back put with it. (dress(root, step): how many triangles are on the pictures)
