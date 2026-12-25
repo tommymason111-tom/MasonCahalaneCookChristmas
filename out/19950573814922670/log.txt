@@ -1,2 +1,0 @@
-sm_iphone_sandybay 18s {"ms":10.2,"ms2":5.6,"cast":"lisa 2.3,-0.9 | joan 10.0,-6.7 | charli 6.4,-2.8 | karen 11.1,-10.1 | paul 6.8,0.2 | michael 6.1,0.6 | sophie 6.5,-1.9 | jimmy 8.1,1.2","extras":null,"again":4.4}
-sm_iphone_sandybay 18s PROBLEMS 2 warning sharper: strips could not be checked
