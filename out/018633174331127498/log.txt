@@ -1,0 +1,8 @@
+exit 6s in {"vr":true,"hall":true,"menus":"start","world":false,"title":true,"ready":false,"load":false,"cls":"in-vr playing"}
+exit 6s out at the start {"vr":false,"hall":false,"menus":false,"world":false,"title":true,"ready":false,"load":false,"cls":""}
+exit 12s picked {"vr":true,"hall":true,"menus":null,"world":false,"title":false,"ready":false,"load":true,"cls":"in-vr playing"}
+exit 12s out while loading {"vr":false,"hall":false,"menus":false,"world":false,"title":false,"ready":false,"load":true,"cls":""}
+exit 22s loaded {"vr":false,"hall":false,"menus":false,"world":true,"title":false,"ready":true,"load":false,"cls":"ready"}
+exit 30s in the house {"vr":true,"hall":false,"menus":false,"world":true,"title":false,"ready":false,"load":false,"cls":"ready in-vr playing"} {"me":"paul","place":"tewkes","mode":"roam","test":false}
+exit 30s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

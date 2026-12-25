@@ -1,0 +1,10 @@
+hall2 38s visit 1: picked to in 17.6 s
+hall2 41s visit 1: click to first picture 22 ms
+hall2 41s v1 0 first 3s: 121 pictures, gap middle 23.7 1in20 56 worst 252; own middle 1.4 1in20 6.0 worst 40; between middle 22.3 1in20 52
+hall2 41s v1 1 start: 146 pictures, gap middle 19.5 1in20 56 worst 110; own middle 0.9 1in20 5.2 worst 29; between middle 18.8 1in20 55
+hall2 41s v1 2 who: 116 pictures, gap middle 28.7 1in20 57 worst 180; own middle 1.1 1in20 7.2 worst 15; between middle 26.8 1in20 55
+hall2 41s v1 3 house: 131 pictures, gap middle 20.2 1in20 66 worst 140; own middle 1.1 1in20 5.8 worst 24; between middle 19.1 1in20 65
+hall2 41s v1 4 what: 123 pictures, gap middle 23.3 1in20 52 worst 103; own middle 1.2 1in20 4.2 worst 84; between middle 21.9 1in20 49
+hall2 41s v1 5 lights: 490 pictures, gap middle 24.6 1in20 84 worst 199; own middle 1.1 1in20 6.8 worst 142; between middle 23.1 1in20 79
+hall2 41s v1 6 in: 21 pictures, gap middle 96.8 1in20 215 worst 237; own middle 47.7 1in20 90.8 worst 94; between middle 56.6 1in20 124
+hall2 41s longest: 252(40) vr-session>hall-all +0.0, 199(1) warm-tex>warm-geo +23.5, 191(142) rehearsed>vr-frame +33.8, 184(85) sent>sent +31.3, 180(7) warmup>warmup +7.9, 177(1) walls>sent +31.1, 140(1) in-joan>in-joan +25.0, 140(1) warm-tex>warm-geo +11.4, 134(47) warmup>warmup +21.4, 125(1) warmup>warmup +20.8, 123(3) level>level +19.0, 117(5) sent>sent +31.6, 115(1) ready>ready +29.2, 113(1) sent>sent +32.5, 111(1) warmup>warmup +21.8, 110(2) photos>photos +6.6, 104(1) sent>sent +33.2, 103(1) go>go +17.1, 101(1) level>level +16.5, 99(1) hall-all>hall-all +1.3, 98(3) sent>sent +33.6, 98(1) sent>sent +32.6
