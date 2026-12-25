@@ -1,7 +1,0 @@
-Rnew5 31s first load: most 1531 MB at 5.8s (page 668, gpu 625, net 78, browser 137); page alone most 674, gpu 625; at the end 1531 (page 668)
-Rnew5 31s first play: most 3635 MB at 17.8s (page 809, gpu 2412, net 91, browser 303); page alone most 1025, gpu 2412; at the end 3550 (page 791)
-Rnew5 31s ready 5902 all in 6102
-Rnew5 65s second load: most 1539 MB at 5.1s (page 649, gpu 635, net 103, browser 131); page alone most 925, gpu 635; at the end 1539 (page 649)
-Rnew5 65s second play: most 3634 MB at 16.6s (page 841, gpu 2393, net 91, browser 289); page alone most 1010, gpu 2393; at the end 3621 (page 850)
-Rnew5 65s ready 5189 all in 5391
-Rnew5 65s PROBLEMS 1 warning sharper: strips could not be checked
