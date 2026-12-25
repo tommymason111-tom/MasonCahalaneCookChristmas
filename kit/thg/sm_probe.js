@@ -1,5 +1,5 @@
 // sm_probe.js LABEL place : what the walls of a house are made of (for hero/smash.js)
-const L = require('./jc_lib.js'); module.exports = async (o) => { const [label, place = 'sandybay'] = o.args; const pg = await L.open(o, { place, mode: 'roam', me: 'jimmy' });
+const L = require('./jc_lib.js'); module.exports = async (o) => { const [place = 'sandybay'] = o.args; const pg = await L.open(o, { place, mode: 'roam', me: 'jimmy' });
   const r = await pg.evaluate(async () => { const X = XM, T = X.THREE, out = { home: X.scene.userData.home, bounds: X.room.bounds, start: X.room.start, zones: X.room.zones }; await J.run(3);
     const B = X.room.blockers; out.nb = B.length; const H = X.scene.userData.home; const f = (v) => v == null ? v : +v.toFixed(3); out.thin = B.filter(b => !b.soft && !b.door && !b.park && (b.y1 ?? 9) > 1.8 && Math.min(b.x1 - b.x0, b.z1 - b.z0) < 0.45 && Math.max(b.x1 - b.x0, b.z1 - b.z0) > 0.8 && b.x0 > H[0] - 12 && b.x1 < H[1] + 12 && b.z0 > H[2] - 12 && b.z1 < H[3] + 12).map(b => [f(b.x0), f(b.x1), f(b.z0), f(b.z1), f(b.y0), f(b.y1), b.hard ? 'H' : ''].join(','));
     const mats = new Map(); const nm = (m) => { if (!mats.has(m)) mats.set(m, mats.size); return mats.get(m); }; const L = []; const bx = new T.Box3();
