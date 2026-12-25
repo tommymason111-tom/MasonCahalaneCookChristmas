@@ -1,0 +1,10 @@
+ovS 15s the oven: tapped true open true; shut box 3.349,1.274,-1.903 > 3.456,1.808,-1.357; open box 2.901,1.253,-1.903 > 3.443,1.411,-1.357; handle 3.346,1.765,-1.63 > 2.944,1.297,-1.63
+ovS 15s    DROPPED DOWN flat: 0.157 thick, sticks out 0.45 m
+ovS 15s    tapped again from above: true
+ovS 15s    shut again, back where it was
+ovS 15s the oven: tapped true open true; shut box 3.323,1.804,-1.903 > 3.456,2.168,-1.357; open box 3.07,1.783,-1.903 > 3.443,1.925,-1.357; handle 3.346,2.125,-1.63 > 3.113,1.811,-1.63
+ovS 15s    DROPPED DOWN flat: 0.141 thick, sticks out 0.25 m
+ovS 15s    tapped again from above: true
+ovS 15s    shut again, back where it was
+ovS 33s errors 0 
+ovS 33s PROBLEMS 1 warning sharper: strips could not be checked
