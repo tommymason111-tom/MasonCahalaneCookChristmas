@@ -1,0 +1,70 @@
+rb_p4 6s SAYS sharper: strips could not be checked
+rb_p4 109s WINDOW 0: 697 drawings of the scene, 5.11 worked out again each, by 39 materials, shaders 218 > 219
+   5.04 MeshLambertMaterial "park" versions 1 0 side 0 t0 : batched/c4 park: homes across the road, and lights rt:1024 x695, batched/c4 park: homes and cars further off rt:1024 x695, batched/c4 park: red1 near rt:1024 x647, batched/c4 park: blue2 near rt:1024 x547, batched/c4 park: blue1 near rt:1024 x466, batched/c4 park: yellow1 near rt:1024 x461
+   0.01 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ^headset cards rt:1024 x2, mesh/c3 ^extra wrapping paper rt:1024 x1, mesh ? rt:1024 x1
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh extra wrapping paper rt:1024 x1, mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ^headset cards rt:1024 x1, mesh ? rt:1024 x1
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ^headset cards rt:1024 x1, mesh ? rt:1024 x1
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ^headset cards rt:1024 x1, mesh ? rt:1024 x1
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ^headset cards rt:1024 x1, mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ^headset cards rt:1024 x1, mesh ? rt:1024 x1
+   0.00 SpriteMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x2
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh the note rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t0 : instanced+col ? rt:1024 x1
+   0.00 MeshPhongMaterial "" versions 1 0 side 0 t0 : mesh/c3 ? rt:1024 x1
+   0.00 MeshPhongMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x1
+   0.00 SpriteMaterial "" versions 1 0 side 0 t1 : mesh pie glint rt:1024 x1
+   0.00 MeshLambertMaterial "things" versions 1 0 side 2 t0 : instanced ^car captur rt:1024 x1
+   0.00 MeshStandardMaterial "trunk" versions 1 0 side 0 t0 : mesh ? rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 MeshLambertMaterial "in the mirror: MeshLambertMaterial" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh/c3 getting ready rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 MeshLambertMaterial "in the mirror: MeshLambertMaterial" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 MeshLambertMaterial "traffic: paint" versions 1 0 side 2 t0 : batched+col traffic: further off rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 MeshLambertMaterial "in the mirror: MeshLambertMaterial" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 SpriteMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 SpriteMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+rb_p4 123s WINDOW 1: 752 drawings of the scene, 5.45 worked out again each, by 10 materials, shaders 219 > 217
+   5.44 MeshLambertMaterial "park" versions 1 0 side 0 t0 : batched/c4 park: yellow1 near rt:1024 x749, batched/c4 park: homes across the road, and lights rt:1024 x749, batched/c4 park: homes and cars further off rt:1024 x749, batched/c4 park: red1 near rt:1024 x534, batched/c4 park: blue1 near rt:1024 x482, batched/c4 park: blue2 near rt:1024 x389, batched/c4 park: red2 near rt:1024 x343
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh ^headset cards rt:1024 x1, skinned/c4 ? rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 MeshLambertMaterial "in the mirror: MeshLambertMaterial" versions 1 0 side 2 t0 : skinned/morph in the mirror rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/c4 ? rt:1024 x1
+   0.00 SpriteMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshLambertMaterial "park: lamp glass" versions 1 0 side 2 t1 : mesh park: lamp glass rt:1024 x1
+rb_p4 136s WINDOW 2: 727 drawings of the scene, 5.33 worked out again each, by 8 materials, shaders 218 > 222
+   5.32 MeshLambertMaterial "park" versions 1 0 side 0 t0 : batched/c4 park: homes across the road, and lights rt:1024 x726, batched/c4 park: homes and cars further off rt:1024 x726, batched/c4 park: red1 near rt:1024 x611, batched/c4 park: yellow1 near rt:1024 x498, batched/c4 park: red2 near rt:1024 x422, batched/c4 park: blue1 near rt:1024 x415, batched/c4 park: blue2 near rt:1024 x277
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x2, mesh/c3 getting ready rt:1024 x1
+   0.00 MeshPhongMaterial "" versions 1 0 side 0 t0 : mesh ^headset cards rt:1024 x1, batched/c3 loose-batch rt:1024 x1
+   0.00 ShaderMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh ? rt:1024 x1
+   0.00 SpriteMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ^car bmw rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 1 side 2 t1 : mesh ^car bmw rt:1024 x1
+rb_p4 150s WINDOW 3: 765 drawings of the scene, 5.45 worked out again each, by 20 materials, shaders 223 > 230
+   5.39 MeshLambertMaterial "park" versions 1 0 side 0 t0 : batched/c4 park: red1 near rt:1024 x762, batched/c4 park: blue1 near rt:1024 x762, batched/c4 park: homes across the road, and lights rt:1024 x762, batched/c4 park: homes and cars further off rt:1024 x762, batched/c4 park: blue2 near rt:1024 x632, batched/c4 park: yellow1 near rt:1024 x447
+   0.01 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x10
+   0.01 MeshStandardMaterial "" versions 1 0 side 2 t0 : mesh ^headset cards rt:1024 x4, mesh ? rt:1024 x1
+   0.01 MeshPhysicalMaterial "" versions 1 1 side 0 t0 : mesh ^headset cards rt:1024 x4
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:1024 x2
+   0.00 ShaderMaterial "hero going fast" versions 1 0 side 2 t1 : mesh ? rt:1024 x2
+   0.00 MeshPhysicalMaterial "" versions 1 1 side 2 t0 : mesh ? rt:1024 x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 1 t0 : mesh ? rt:1024 x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 2 t0 : mesh ? rt:1024 x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ^headset cards rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshLambertMaterial "trunk: suits" versions 1 0 side 2 t0 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh/c4 ^Charli's suitcase rt:1024 x1
+   0.00 MeshLambertMaterial "" versions 1 1 side 2 t1 : mesh ? rt:1024 x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 2 t1 : mesh ? rt:1024 x1
+rb_p4 150s PROBLEMS 1 warning sharper: strips could not be checked
