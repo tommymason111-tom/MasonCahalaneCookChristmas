@@ -3,7 +3,7 @@
 //
 //   new Near(P)              P: the park. It looks after itself: the boxes round a spot are got together the first time you're there, and again when there's more of the park in
 //   near.at(x, z)            the boxes round there: { x, z, c, s, x0, x1, z0, z1 (its own frame), y1, base, floor, steps, car }
-//   near.push(at, r, up, rc, over)   keeps at { x, z } r metres off every one of them (over: but for what you're jumping over, jump.js). up: how high you're stood already. A deck or a step that's no more than a stride up doesn't stop you: you're on it
+//   near.push(at, r, up, rc, over, lo)   keeps at { x, z } r metres off every one of them (over: but for what you're jumping over, jump.js. lo: how near you may stand to what's low, in the headset). up: how high you're stood already. A deck or a step that's no more than a stride up doesn't stop you: you're on it
 //   near.top(x, z)           how high the deck or the step is that's there (null: neither)
 const C = 8, REACH = 1.2, STRIDE = 0.36, TREAD = 0.28, _u = [0, 0];
 // (how wide and long each of the parked ones is, and where its roof begins and ends; dream/stolen.py)
@@ -22,9 +22,9 @@ export class Near {
     const cars = P.cars || [...P.sq.values()].flatMap(s => s.things.filter(t => CARS[t.id])); for (const t of cars) { const S = CARS[t.id], K = t.stood || t; if (S && !far(K, 14)) put({ x: K.x, z: K.z, c: K.c, s: K.s, x0: -S[0] / 2, x1: S[0] / 2, z0: -S[1] / 2, z1: S[1] / 2, y1: 1.5, base: 0, car: t }); }
     const seen = new Set(); for (const s of P.sq.values()) for (const b of s.sol || []) { const k = Math.round(b.x * 20) + ',' + Math.round(b.z * 20); if (far(b, 24) || seen.has(k)) continue; seen.add(k); put(b); }
     return out; }
-  push(at, r = 0.22, up = 0, rc = r, over = null) {
+  push(at, r = 0.22, up = 0, rc = r, over = null, lo = r) {
     const L = this.at(at.x, at.z); if (!L.length) return false; let any = false;
-    for (let go = 0; go < 4; go++) { let moved = false; for (const b of L) { let x0 = b.x0, x1 = b.x1, R = r; if (b.car) { if (b.car.gone) continue; R = rc; const a = b.car.ajar; if (a < 0) x0 += 0.42; else if (a > 0) x1 -= 0.42; }      // (driven off; or its door's open, and there's room to lean in)
+    for (let go = 0; go < 4; go++) { let moved = false; for (const b of L) { let x0 = b.x0, x1 = b.x1, R = b.y1 > 1.6 || b.home ? r : lo; if (b.car) { if (b.car.gone) continue; R = rc; const a = b.car.ajar; if (a < 0) x0 += 0.42; else if (a > 0) x1 -= 0.42; }      // (driven off; or its door's open, and there's room to lean in)
         const [u, v] = local(b, at.x, at.z), nu = Math.min(x1, Math.max(x0, u)), nv = Math.min(b.z1, Math.max(b.z0, v)), eu = u - nu, ev = v - nv, d = Math.hypot(eu, ev); if (d >= R - 1e-4) continue; const y = b.floor || b.steps ? high(b, nu, nv) - STRIDE : 0; if (y && y <= up) continue; if (over && !b.car) { R = over.near(b, R, at.x, at.z, 'near', y); if (d >= R - 1e-4) continue; }
         let a, e; if (d > 1e-5) { a = nu + eu / d * R; e = nv + ev / d * R; } else { const l = u - x0, q = x1 - u, f = v - b.z0, g = b.z1 - v, m = Math.min(l, q, f, g); a = m === l ? x0 - R : m === q ? x1 + R : u; e = m === l || m === q ? v : m === f ? b.z0 - R : b.z1 + R; }
         at.x = b.x + a * b.c + e * b.s; at.z = b.z - a * b.s + e * b.c; moved = any = true; } if (!moved) break; }
