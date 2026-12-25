@@ -1,0 +1,20 @@
+cdB 10s pic start
+cdB 13s start: 5 cards pointed at, []
+cdB 14s pic start_play
+cdB 15s help > how (right)
+cdB 17s pic how
+cdB 19s pic how3
+cdB 20s 0 > start (left)
+cdB 21s comfort > comfort (right)
+cdB 25s comfort: 12 cards pointed at, []
+cdB 26s pic comfort
+cdB 27s 11 > start (right)
+cdB 28s book > book (right)
+cdB 29s pic book
+cdB 29s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'things')
+    at Object.things (eval at evaluate (:311:30), <anonymous>:7:178)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:9)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonym
+cdB 29s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
