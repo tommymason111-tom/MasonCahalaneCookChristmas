@@ -1,0 +1,19 @@
+co1 38s ["captur wipe0:54 wipe1:54 doorF:1074+49g+610 doorF2:1074+49g+718 doorR:762+49g+607 doorR2:762+49g+607 boot:1252+107g bonnet:411+10g shelf:40","ecosport wipe0:54 wipe1:54 doorF:1145+44g+252 doorF2:1145+44g+288 doorR:800+37g+611 doorR2:800+37g+611 boot:1496+80g bonnet:644 shelf:40","juke wipe0:54 wipe1:54 doorF:1067+42g+676 doorF2:1067+42g+784 doorR:648+34g+500 doorR2:648+34g+500 boot:1819+109g bonnet:549+20g shelf:40","bmw wipe0:54 wipe1:54 doorF:793+31g+611 doorF2:793+31g+719 doorR:651+61g+607 doorR2:651+61g+607 boot:1900+236g bonnet:637 shelf:56"]
+co1 82s 
+captur back as made true busy false behind: boot front: bonnet back doors: doorR doorR2 driver: ""
+ecosport back as made true busy false behind: boot front: bonnet back doors: doorR doorR2 driver: ""
+juke back as made true busy false behind: boot front: bonnet back doors: doorR doorR2 driver: ""
+bmw back as made true busy false behind: boot front: bonnet back doors: doorR doorR2 driver: ""
+captur in true door 0.80
+  door now 0.00 window true 1.00
+  v 3.4 sweeps 3 wiper 0.37 dive 0.0034
+  dented: boot jam
+  out true door 0.00 window 1
+  as made true boot opens true
+bmw in true door 0.80
+  door now 0.00 window true 1.00
+  v 3.4 sweeps 3 wiper 0.37 dive 0.0034
+  dented: boot jam
+  out true door 0.00 window 1
+  as made true boot opens true
+co1 82s PROBLEMS 1 warning sharper: strips could not be checked
