@@ -1,1 +1,2 @@
 C2a 9s old SAYS sharper: strips could not be checked
+C2a 127s old in ice true food 30 neighbours 1 walls true hide undefined shaders 210 tier undefined garden 3.3,-12.1
