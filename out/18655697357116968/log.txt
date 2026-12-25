@@ -1,1 +1,7 @@
 tr_sp_d 0s python there after 0 s, cores 4
+tr_sp_d 279s [ core 760 608
+[ done {'core': [-0.2, 0.2, 0.0, 0.32]}
+tr_sp_d 279s back core.exr 5512001
+tr_sp_d 279s back sprigs.json 32
+tr_sp_d 279s done in 278 s
+tr_sp_d 279s no errors
