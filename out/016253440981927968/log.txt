@@ -1,2 +1,47 @@
 b5_it 9s SAYS sharper: strips could not be checked
 b5_it 19s in {"homes":["nantub 4.50,1.21,-3.40","selectbox 6.32,1.10,-1.14","celebtub 6.59,1.10,-1.00"],"cast":8,"npc":true,"items":37}
+b5_it 30s BEFORE: stood by it pictures handed over: compressedTexSubImage2D 116k x36, compressedTexSubImage2D 457k x16, compressedTexSubImage2D 230k x8, compressedTexSubImage2D 58k x8, compressedTexSubImage2D 166k x7, compressedTexSubImage2D 42k x7, compressedTexSubImage2D 914k x6, texSubImage2D 64k x2, compressedTexSubImage2D 115k x2, compressedTexSubImage2D 30k x2, compressedTexSubImage2D 86k x1, compressedTexSubImage2D 342k x1
+b5_it 30s BEFORE: stood by it (170 pictures, processor slowed 1x)
+   picture: middle 18.6 95th 33.6 99th 46.5 most 61 | over 8 170 over 11 169 over 16 124 over 33 11 | 8 more than usual 21
+   draws 360 most 362, triangles 1780k most 1860k, shapes 420>425, pictures 280>287, programs 147>149, bits of food 37>37 (most 37, moving at once 0), bodies 152>152 contacts most 0, to the chip: pictures 16.7 MB most 0.16, shapes 0.0 MB most 0.00, asked the chip about programs most 1.7 ms
+b5_it 30s BEFORE: stood by it PROCESSOR TIME (167 pictures; thread clock true)
+   picture: middle 16.9 95th 20.3 99th 21.3 most 22.1 | over 8 167 over 11 167 over 16 114 over 33 0 | 8 more than usual 0
+   and side work: middle 17.6 95th 20.9 99th 22.5 most 22.6 | over 8 167 over 11 167 over 16 128 over 33 0 | 8 more than usual 0
+   every piece of work: middle 0.3 95th 18.8 99th 20.4 most 22.1 | over 8 168 over 11 168 over 16 114 over 33 0 | 8 more than usual 0
+   garbage: 5 stops over 1 ms, most 3.3, 0.1 a picture
+   longest: 22.1  | 21.3  | 21.1  | 20.8  | 20.6  | 20.4  | 20.3  | 20.3  | 20.3  | 20.2 
+b5_it 56s eat {"goes":31,"taken":31,"say":["open true"],"sweets":{"celebration":1,"qstreet":3,"celebtub":1,"chlid":1,"sweetwrap":5}}
+b5_it 56s EAT pictures handed over: texSubImage2D 384k x4, texSubImage2D 1152k x3
+b5_it 56s EAT (603 pictures, processor slowed 1x)
+   picture: middle 17.2 95th 29.1 99th 34.9 most 38.6 | over 8 603 over 11 596 over 16 380 over 33 12 | 8 more than usual 71
+   draws 372 most 379, triangles 1832k most 1959k, shapes 425>432, pictures 286>283, programs 149>147, bits of food 37>43 (most 48, moving at once 2), bodies 152>97 contacts most 0, to the chip: pictures 64.2 MB most 1.28, shapes 0.0 MB most 0.00, asked the chip about programs most 1.8 ms
+b5_it 56s EAT PROCESSOR TIME (602 pictures; thread clock true)
+   picture: middle 17.5 95th 21.8 99th 25.2 most 33 | over 8 602 over 11 602 over 16 476 over 33 1 | 8 more than usual 7
+   and side work: middle 17.8 95th 22.3 99th 25.3 most 33.2 | over 8 602 over 11 602 over 16 488 over 33 1 | 8 more than usual 8
+   every piece of work: middle 1.3 95th 20.6 99th 23.1 most 33 | over 8 603 over 11 603 over 16 476 over 33 1 | 8 more than usual 7
+   garbage: 16 stops over 1 ms, most 2.5, 0.1 a picture
+   longest: 33 eat 3 +112 | 32.4 gc 1  take 12 +130 | 28.9 open +16 | 26.2 eat 15 +155 | 25.4 eat 1 +212 | 25.3 eat 5 +36 | 25.2 eat 4 +82 | 25.1 gc 2.5 MinorGC V8.GCScavenger  take 0 +9 | 24.4 eat 8 +136 | 24.3 eat 1 +125
+b5_it 56s eat first quarter: middle 17.5 95th 29.7  last quarter: 21.7 32.7
+b5_it 81s throw {"goes":42,"taken":42,"say":[],"sweets":{"celebration":1,"qstreet":3,"celebtub":1,"chlid":1,"minihero":38}}
+b5_it 81s THROW pictures handed over: texSubImage2D 1152k x5, texSubImage2D 64k x2, texSubImage2D 384k x2
+b5_it 81s THROW (580 pictures, processor slowed 1x)
+   picture: middle 18 95th 30.4 99th 35.9 most 46.7 | over 8 580 over 11 565 over 16 365 over 33 12 | 8 more than usual 72
+   draws 375 most 379, triangles 1803k most 1920k, shapes 432>433, pictures 284>289, programs 147>147, bits of food 39>80 (most 81, moving at once 4), bodies 97>97 contacts most 0, to the chip: pictures 63.6 MB most 1.67, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+b5_it 81s THROW PROCESSOR TIME (579 pictures; thread clock true)
+   picture: middle 15.9 95th 20.8 99th 23.6 most 25.7 | over 8 579 over 11 579 over 16 280 over 33 0 | 8 more than usual 0
+   and side work: middle 16.1 95th 21.3 99th 23.7 most 27 | over 8 579 over 11 579 over 16 295 over 33 0 | 8 more than usual 1
+   every piece of work: middle 12 95th 19.7 99th 22.9 most 30.7 | over 8 581 over 11 581 over 16 281 over 33 0 | 8 more than usual 1
+   garbage: 12 stops over 1 ms, most 2.9, 0 a picture
+   longest: 30.7 (side)  | 25.7 throw 3 +346 | 25.6 take 20 +35 | 24.5 take 27 +54 | 23.8 throw 27 +129 | 23.7 throw 16 +143 | 23.6 take 10 +51 | 23.6 throw 9 +41 | 23.4 throw 29 +47 | 23.2 take 10 +101
+b5_it 81s throw first quarter: middle 20.4 95th 31.5  last quarter: 15.2 27.1
+b5_it 89s AFTER: stood there, them lying about pictures handed over: texSubImage2D 1152k x1
+b5_it 89s AFTER: stood there, them lying about (210 pictures, processor slowed 1x)
+   picture: middle 14.5 95th 27.7 99th 37.4 most 38.7 | over 8 210 over 11 178 over 16 79 over 33 4 | 8 more than usual 26
+   draws 367 most 370, triangles 1699k most 1701k, shapes 433>433, pictures 289>289, programs 147>147, bits of food 80>76 (most 83, moving at once 3), bodies 97>97 contacts most 0, to the chip: pictures 21.8 MB most 1.28, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+b5_it 89s AFTER: stood there, them lying about PROCESSOR TIME (209 pictures; thread clock true)
+   picture: middle 12.5 95th 16.8 99th 17.4 most 17.6 | over 8 209 over 11 178 over 16 21 over 33 0 | 8 more than usual 0
+   and side work: middle 12.6 95th 16.8 99th 17.4 most 17.7 | over 8 209 over 11 180 over 16 22 over 33 0 | 8 more than usual 0
+   every piece of work: middle 11.2 95th 16.4 99th 17.2 most 17.6 | over 8 210 over 11 179 over 16 22 over 33 0 | 8 more than usual 0
+   garbage: 3 stops over 1 ms, most 2.2, 0 a picture
+   longest: 17.6  | 17.4  | 17.4  | 17.2  | 17  | 17  | 17  | 16.9  | 16.9  | 16.9 (side) 
+b5_it 89s PROBLEMS 1 warning sharper: strips could not be checked
