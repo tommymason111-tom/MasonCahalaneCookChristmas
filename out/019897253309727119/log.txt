@@ -2,3 +2,43 @@ sb1 1s   says Failed to load resource: the server responded with a status of 404
 sb1 4s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
 sb1 5s button there: {"asked":18,"there":16,"made":137,"early":137,"left":137,"spare":123}
 sb1 6s   says sharper: strips could not be checked
+sb1 8s 3 s on: {"asked":71,"there":67,"made":206,"early":206,"left":68,"spare":142}
+sb1 10s   says warm: compile Error: called off
+    at CALLED_OFF (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhost:33397/js/xmas/main.js?v=8283f1abcd:884:196)
+sb1 10s   says warm: textures Error: called off
+    at CALLED_OFF (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:33:71)
+    at restChip (http://localhost:33397/js/xmas/main.js?v
+sb1 12s last card: {"asked":112,"there":101,"made":207,"early":207,"left":67,"spare":138}
+sb1 18s IN after 6.2 s
+sb1 18s in: {"asked":235,"there":187,"made":207,"early":207,"left":67,"spare":61}
+sb1 48s 30 s in: {"asked":284,"there":234,"made":244,"early":207,"left":16,"spare":51}
+sb1 48s steps menu-done -7.1, models-in -7.1, hall -7.0, hall-made -6.9, level -5.5, hall-hands -4.0, hall-up -3.1, atlas -0.7, spawns -0.6, photos -0.6, vr-click 0.0, vr-session 0.0, hall-all 0.0, light 1.8, warmup 1.8, family-ahead 1.8, details 1.8, warm-tex 2.2, warm-refl 2.2, level 2.8, go 3.0, atlas 4.5, spawns 4.6, photos 4.7, light 5.1, warmup 5.1, family-ahead 5.1, details 5.1, warm-tex 6.8, warm-refl 7.8, warm-geo 8.3, warm-frame 8.6, made 8.7, waiting 8.7, chosen 8.7, family 8.7, in-joan 8.7, in-lisa 8.7, in-charli 8.7, in-karen 8.7, in-paul 8.7, in-michael 8.7, in-sophie 8.7, in-jimmy 8.7, photos-late 8.7, all-in 8.7, ready 8.7, ready 8.7, left-done 8.7, walls 8.8, sent 9.0, nearly 10.0, rehearsed 10.0, vr-frame 10.0
+sb1 48s 13 not there:
+sb1 48s    MeshLambertMaterial  20088 51114 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb1 48s    MeshLambertMaterial  20069 51095 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb1 48s    MeshBasicMaterial  17950 14178 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb1 48s    MeshBasicMaterial  17931 14159 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb1 48s    MeshBasicMaterial  17823 13646 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb1 48s    MeshPhongMaterial  20084 51572 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb1 48s    MeshBasicMaterial  17823 17216 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb1 48s    MeshBasicMaterial  17804 17197 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb1 48s    MeshLambertMaterial  20088 51682 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb1 48s    MeshBasicMaterial  17873 17248 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb1 48s    MeshLambertMaterial  20122 51698 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb1 48s    MeshLambertMaterial  21207 56554 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb1 48s    MeshLambertMaterial  21229 56576 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb1 48s gl error 0
+sb1 48s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhost:33397/js/
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:33397/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:33397/js/pace.
