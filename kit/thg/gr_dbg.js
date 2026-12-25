@@ -1,0 +1,8 @@
+const K = require('./wl_kit.js'), fs = require('fs');
+module.exports = async (o) => { const { log } = o, S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad';
+  await o.ctx.addInitScript({ content: fs.readFileSync(S + '/mt/over.js', 'utf8') }); const pg = await K.open(o, 'sandybay');
+  log(JSON.stringify(await pg.evaluate(async () => { const R = XM.renderer, T = XM.THREE, gl = R.getContext(), out = []; const rd = (w, h) => { const px = new Uint8Array(w * h * 4); const pb = gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pb); let s = 0; for (const v of px) s += v; return [s / px.length, gl.getError(), pb && 'pb']; };
+    out.push(['own', Object.getOwnPropertyNames(gl).slice(0, 40), R.render.toString().slice(0, 200)]);
+    const rt = new T.WebGLRenderTarget(64, 64), cam = new T.PerspectiveCamera(80, 1, 0.05, 500); cam.position.set(2, 1.6, 12); cam.lookAt(2, 1, 0); cam.updateMatrixWorld(true);
+    while (gl.getError()); R.setRenderTarget(rt); R.setClearColor(0xff0000, 1); R.clear(); out.push(['clear', rd(64, 64)]); R.setClearColor(0, 0); R.clear(); out.push(['clear0', rd(64, 64)]); R.render(XM.scene, cam); out.push(['plain', rd(64, 64)]); R.state.reset(); R.setRenderTarget(null); R.setRenderTarget(rt); R.render(XM.scene, cam); out.push(['after reset', rd(64, 64)]);
+    R.setRenderTarget(null); const v = window.__over(64, 64, [2, 1.6, 12], [2, 1, 0], 80); delete v.heat; out.push(v, gl.getError()); return out; }))); };
