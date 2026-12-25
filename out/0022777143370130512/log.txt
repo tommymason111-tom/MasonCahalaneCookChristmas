@@ -1,7 +1,0 @@
-hd1 12s SAYS sharper: strips could not be checked
-hd1 127s in {"walls":621,"near":48,"from":36,"asked":256,"hid":67,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
-hd1 253s front from 1.20,1.62,6.44 facing 0.20: 10 dots wrong (0 by themselves), 61 things left out; with all of them put back 0
-      10 dots: no name (Mesh, 4 corners, MeshLambertMaterial) box 1.05,1.93,0.78 to 1.18,2.57,1.66; behind z=2.86+ x 1.03..1.81 y 0.00..3.06 of no name joined 1010
-hd1 253s looked 47 of 146 ways, 1 with something wrong
-hd1 253s    1 times: no name (Mesh, 4 corners, MeshLambertMaterial)
-hd1 253s PROBLEMS 1 warning sharper: strips could not be checked
