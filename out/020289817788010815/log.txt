@@ -1,0 +1,6 @@
+gl_quest_sandybay 156s live "no glue: sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny"
+gl_quest_sandybay 156s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'S')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:27)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+gl_quest_sandybay 156s no errors
