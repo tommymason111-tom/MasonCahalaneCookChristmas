@@ -5,3 +5,11 @@ QneverT 49s ok    the game carries on {"was":93,"f":315,"st":"off","toast":"","a
 QneverT 51s       B {"on":true,"st":"off","asks":1,"toast":""}
 QneverT 54s ok    out of VR {"ready":true,"note":"🎤 Tap Allow, so you can talk to Nan","asks":1,"where":["in VR"],"st":"off","line":0,"mic":0}
 QneverT 55s ok    ENTER VR again {"vr":{"ok":true,"asked":2,"waits":0,"inn":2},"cls":"playing ready in-vr"}
+QneverT 63s ok    title page, next visit {"asks":0,"note":"🎤 Tap here if you'd like to talk to Nan","ls":[null,"1"]}
+QneverT 63s ok    PLAY IN VR, next visit {"ok":true,"asked":1,"waits":0,"inn":1}
+QneverT 63s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:45159/js/pace.js?v=42bbadff5d:30:43)
+    at turn (http://localhost:45159/js/pace.js?v=42bbadff5d:31:144)
+    at async warmUp (http://localhost:45159/js
