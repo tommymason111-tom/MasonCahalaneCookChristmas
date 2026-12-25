@@ -5,6 +5,7 @@
 // doorway that works out, for each point on it, where your eye's line would land in a little room behind (its back wall's painted: art, below). It costs nothing with the door shut.
 // A door stops at anybody who's in its way.
 import * as THREE from 'three';
+import { step } from '../pace.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), TAU = Math.PI * 2, F = '"Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif';
 const box = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, word = (g, s, x, y, px, c, w = 999) => { g.font = `700 ${px}px ${F}`; const m = g.measureText(s).width; if (m > w) g.font = `700 ${px * w / m}px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(s, x, y); };
@@ -39,8 +40,8 @@ void main() { vec3 d = normalize( vP - vE ), t = ( mix( uLo, uHi, step( vec3( 0.
 }`;
 export default class {
   constructor(C) { this.C = C; this.all = []; }
-  load() {
-    const C = this.C; for (const D of DOORS) { const part = C.lift.find(D.piece, { lo: D.lo, hi: D.hi }); if (!part) continue; const [hx, hz] = D.hinge, grp = new THREE.Group(); grp.name = 'clubhouse: a door'; grp.position.set(hx, 0, hz); const shut = D.ax ? 0 : Math.PI / 2; grp.rotation.y = shut; grp.userData.live = grp.userData.park = true; C.group.add(grp); const m = part.make(), K = new THREE.Matrix4().makeRotationY(-shut).multiply(new THREE.Matrix4().makeTranslation(-hx, 0, -hz)), l = m.geometry.attributes.light.array; for (let i = 0; i < l.length; i += 4) for (let j = 0; j < 3; j++) l[i + j] = Math.max(l[i + j], 46 - j * 2); m.matrix.copy(K); grp.add(m);      // (shut: how it's turned to begin with: reach.js expects a door to go along x from its hinge. Its back was never seen, so it was never lit)
+  async load() {
+    const C = this.C; for (const D of DOORS) { const part = await C.lift.finds(D.piece, { lo: D.lo, hi: D.hi }); if (!C.lift.ok) return; if (!part) continue; await step(); const [hx, hz] = D.hinge, grp = new THREE.Group(); grp.name = 'clubhouse: a door'; grp.position.set(hx, 0, hz); const shut = D.ax ? 0 : Math.PI / 2; grp.rotation.y = shut; grp.userData.live = grp.userData.park = true; C.group.add(grp); const m = part.make(), K = new THREE.Matrix4().makeRotationY(-shut).multiply(new THREE.Matrix4().makeTranslation(-hx, 0, -hz)), l = m.geometry.attributes.light.array; for (let i = 0; i < l.length; i += 4) for (let j = 0; j < 3; j++) l[i + j] = Math.max(l[i + j], 46 - j * 2); m.matrix.copy(K); grp.add(m);      // (shut: how it's turned to begin with: reach.js expects a door to go along x from its hinge. Its back was never seen, so it was never lit)
       grp.updateMatrixWorld(true);
       const d = { D, K, part, group: grp, name: D.name, angle: shut, closed: shut, openA: shut + D.open, target: shut, openFor: 0, sheet: null, toggle() { this.target = Math.abs(this.target - this.closed) < 0.05 ? this.openA : this.closed; return this; }, open() { this.target = this.openA; }, close() { this.target = this.closed; }, rayHit: () => Infinity }; this.all.push(d);
       C.spot({ key: 'door ' + D.id, at: [(D.lo[0] + D.hi[0]) / 2, 1, (D.lo[2] + D.hi[2]) / 2], half: [(D.hi[0] - D.lo[0]) / 2, 1, (D.hi[2] - D.lo[2]) / 2], far: 3.2, size: 0.3, word: () => d.target !== d.closed ? 'SHUT' : 'OPEN', on: () => !C.xr, use: () => { d.toggle(); } }); }

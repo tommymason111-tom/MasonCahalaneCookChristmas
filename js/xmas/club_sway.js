@@ -21,7 +21,7 @@ const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _m = new THRE
 export default class {
   constructor(C) { this.C = C; this.all = []; this.going = new Set(); this.hands = [0, 1].map(() => ({ p: V(), v: V(), ok: false })); }
   async load() {
-    const C = this.C; let n = 0; for (const T of THINGS) { const part = C.lift.find(T.piece, { lo: T.lo, hi: T.hi }); if (!(++n % 3)) await new Promise(r => setTimeout(r, 0)); if (!C.lift.ok) return; if (!part) { console.warn('clubhouse: nothing at', T.id, T.at); continue; } const e = { T, part, x: 0, y: 0, vx: 0, vy: 0, rest: 0, said: 0, top: V().set(...T.top), at: V().set(...T.at), wat: C.world(...T.at) }; this.all.push(e);
+    const C = this.C; for (const T of THINGS) { const part = await C.lift.finds(T.piece, { lo: T.lo, hi: T.hi }); if (!C.lift.ok) return; if (!part) { console.warn('clubhouse: nothing at', T.id, T.at); continue; } const e = { T, part, x: 0, y: 0, vx: 0, vy: 0, rest: 0, said: 0, top: V().set(...T.top), at: V().set(...T.at), wat: C.world(...T.at) }; this.all.push(e);
       if (T.id === 'lamp') continue; const crooked = () => Math.abs(e.rest) > 0.01; e.spot = C.spot({ key: 'sway ' + T.id, at: T.at, half: T.half, far: T.how === 'nail' || T.wall ? 2.6 : 3, size: Math.min(0.2, T.r), word: T.how === 'nail' ? () => crooked() ? 'STRAIGHTEN' : 'PICTURE' : null, use: (at, h) => { this.push(e, at, h); } }); }
   }
   // (a lamp's been switched: club_lights.js)

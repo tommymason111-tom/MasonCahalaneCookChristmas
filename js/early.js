@@ -6,7 +6,17 @@
 import * as THREE from 'three';
 import { picture, onLeave } from './pace.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
-let G = null; export const earlyFor = (game) => { G = game; }; onLeave(() => { G = null; });
+let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer); }; onLeave(() => { G = null; });
+// (ASKING FOR A SHADER went through everything there is, every time, looking for what lights are on: thousands of things, for each one of them. The lights are looked for
+//  once, and remembered for a third of a second: which of them are on is still asked each time)
+function quick(R) {
+  if (!R || R.__quick) return; R.__quick = true; const real = R.compile; let of = null, at = 0, L = [];
+  R.compile = function (o, cam, into = null) {
+    if (!into || into === o || !into.isScene || !G || G.scene !== into) return real.call(this, o, cam, into); const t = performance.now(); if (of !== into || t - at > 330) { of = into; at = t; L = []; into.traverse(q => { if (q.isLight) L.push(q); }); }
+    into.traverseVisible = (f) => { for (const l of L) { let q = l; while (q && q !== into && q.visible) q = q.parent; if (q === into && into.visible) f(l); } };
+    try { return real.call(this, o, cam, into); } finally { delete into.traverseVisible; if (!G) { L = []; of = null; } }
+  };
+}
 export async function early(o, pics = [], on = () => true) {
   if (!G) return; const { renderer, camera, scene } = G;
   // (one shader to a picture: the see-through cars have eight between them, and all at once they were over a tenth of a second)
