@@ -1,7 +1,0 @@
-wpcn 19s extras ["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner"]
-wpcn 19s ways [["the wardrobe",-8.84,-4.3,1,0,1.31,0.65]]
-wpcn 19s stood {"x":-7.89,"z":-4.29,"y":2.22,"yaw":1.57}
-wpcn 19s near false
-wpcn 19s hint ["POP THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"]
-wpcn 19s there {"on":false,"at":[-8.61,-4.29,2.24],"fwd":[-0.99,-0.1,0],"said":[],"folk":[["lisa",6,-2],["joan",2,1],["charli",1,-1]],"drawn":0}
-wpcn 19s PROBLEMS 1 warning sharper: strips could not be checked
