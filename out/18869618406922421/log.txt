@@ -1,1 +1,7 @@
 oA_sun_flat_2 0s python there after 0 s, cores 4
+oA_sun_flat_2 91s [   1.1] house 370636
+[   1.1] lit by [] 0
+oA_sun_flat_2 91s back back_flat_2.npz 2143310
+oA_sun_flat_2 91s back sun_flat_2.npz 138249
+oA_sun_flat_2 91s done in 90 s
+oA_sun_flat_2 91s no errors
