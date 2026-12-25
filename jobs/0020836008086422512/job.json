@@ -1,0 +1,1 @@
+{"id": "0020836008086422512", "root": "/dev/shm/joina", "script": "thg/t_smoke.js", "args": ["G5i", "tewkes", "roam"], "TO": 400, "env": {"DEV": "iphone"}}
