@@ -1,4 +1,0 @@
-E1t 130s going down {"keys":["DAY","TIMES","dream","hold","mixed","on","set","tick","now"],"st":[0.55,1,1],"shaders":[196,203],"rooms":true,"lamps":true,"stops":0,"worst":[]}
-E1t 134s people [[],[],8]
-E1t 134s again {"again":8,"nowhere":false,"night":true}
-E1t 134s no errors

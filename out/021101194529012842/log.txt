@@ -1,2 +1,0 @@
-pr1 240s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-pr1 240s no errors
