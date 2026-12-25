@@ -1,7 +1,0 @@
-Lw_T2 31s T2 ok: charli tewkes hangry, in 8150 ms; there at once 8; {"me":"charli","SEL":["charli","tewkes","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"jimmy joan karen lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe","det":[1,null],"kids":391,"light":0,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":215,"tex":371,"geo":511,"obj":""}
-Lw_T2 31s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   warning tubs Error: called off
-    at CALLED_OFF (http://localhost:40949/js/pace.js?v=8dcf9f3c2e:30:43)
-    at turn (http://localhost:40949/js/pace.js?v=8dcf9f3c2e:31:144)
-    at async step (http://localhost:40949/js/pace.js?v=8

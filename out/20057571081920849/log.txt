@@ -3,3 +3,13 @@ ny_b1 66s h sb_step draws 317 triangles 1495226 mid 317,1495226 {"walls":627,"ne
 ny_b1 66s v sb_step draws 168 triangles 735503 
 ny_b1 93s h road draws 581 triangles 2350056 mid 555,2392264 {"walls":627,"near":48,"from":35,"asked":360,"hid":90,"ready":true}
 ny_b1 93s v road draws 357 triangles 960265 
+ny_b1 106s h drive draws 378 triangles 1457477 mid 382,1476681 {"walls":627,"near":48,"from":35,"asked":227,"hid":42,"ready":true}
+ny_b1 106s v drive draws 300 triangles 799827 
+ny_b1 121s h over draws 285 triangles 1167115 mid 286,1239879 {"walls":627,"near":48,"from":35,"asked":155,"hid":18,"ready":true}
+ny_b1 121s v over draws 162 triangles 582857 
+ny_b1 130s h reception draws 151 triangles 559796 mid 155,559856 {"walls":627,"near":48,"from":35,"asked":88,"hid":16,"ready":true}
+ny_b1 130s v reception draws 84 triangles 230568 
+ny_b1 149s h sky draws 480 triangles 2080603 mid 482,2122297 {"walls":627,"near":48,"from":35,"asked":288,"hid":55,"ready":true}
+ny_b1 149s v sky draws 335 triangles 913827 
+ny_b1 149s memory {"geometries":554,"textures":379}
+ny_b1 149s PROBLEMS 1 warning sharper: strips could not be checked
