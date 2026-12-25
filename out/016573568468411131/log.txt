@@ -1,1 +1,83 @@
 fe_b 15s console sharper: strips could not be checked
+fe_b 25s up {"state":"here","ms":10940,"worst":13.2,"over40":0,"head":1.62}
+fe_b 25s pinacolada 0 glass | Get the big curvy glass |  hand |  
+fe_b 27s pinacolada 0 glass | Stand it on the black mat |  hand | glass 
+fe_b 27s pinacolada 1 ice | Lift the lid off the ice |  hand |  
+fe_b 27s pinacolada 1 ice | Pick up the ice scoop |  hand |  
+fe_b 29s pinacolada 1 ice | Push the scoop into the ice |  hand | scoop 
+fe_b 29s pinacolada 1  | Tip the ice into the blender | auto  | scoop (waiting)
+fe_b 29s pinacolada 2 optic | Pick up the blender jug |  hand |  
+fe_b 31s pinacolada 2 optic | Push it up under the white rum |  hand | jug 
+fe_b 31s pinacolada 2  | Hold it up under the white rum | auto  | jug (waiting)
+fe_b 32s pinacolada 3 pour | Pick up the coconut cream |  hand |  
+fe_b 34s pinacolada 3 pour | Tip it over the blender |  hand | coconut 
+fe_b 34s pinacolada 3  | Pour it into the blender | auto  | coconut (waiting)
+fe_b 34s pinacolada 4 pour | Open the tall fridge |  hand |  
+fe_b 35s pinacolada 4 pour | Pick up the pineapple juice |  hand |  
+fe_b 36s pinacolada 4 pour | Tip it over the blender |  hand | pineapple 
+fe_b 36s pinacolada 4  | Pour it into the blender | auto  | pineapple (waiting)
+fe_b 37s pinacolada 5 lid | Pick up the blender's lid |  hand |  
+fe_b 39s pinacolada 5 lid | Put the lid on the blender |  hand | blendlid 
+fe_b 39s pinacolada 5  | Press the green button |   |  
+fe_b 39s pinacolada 5  | Stand back: it's noisy |   |  (waiting)
+fe_b 41s pinacolada 6 strain | Pull the lid off |  hand |  
+fe_b 42s pinacolada 6 strain | Pick up the blender jug |  hand | blendlid 
+fe_b 46s pinacolada 6 strain | Pour it into the glass |  hand | jug 
+fe_b 46s pinacolada 6  | Pour it into the glass | auto  | jug (waiting)
+fe_b 47s pinacolada 7 drop | Pick up a wedge of pineapple |  hand |  
+fe_b 49s pinacolada 7 drop | Put it on the edge of the glass |  hand | pinewedge 
+fe_b 49s pinacolada 7 drop | Pick up a little umbrella |  hand |  
+fe_b 51s pinacolada 7 drop | Drop it into the glass |  hand | umbrella 
+fe_b 51s pinacolada 8  | There you are: a piña colada! | auto  |  (waiting)
+fe_b 51s pinacolada EASY {"made":true,"secs":43,"full":0.86,"on":["pinewedge","umbrella"],"cubes":0,"held":[null,"barDrink_w36"],"worst":32.5}
+fe_b 52s snowball 0 glass | Get a tall glass |  hand |  
+fe_b 54s snowball 0 glass | Stand it on the black mat |  hand | glass 
+fe_b 54s snowball 1 ice | Lift the lid off the ice |  hand |  
+fe_b 54s snowball 1 ice | Pick up the ice scoop |  hand |  
+fe_b 56s snowball 1 ice | Push the scoop into the ice |  hand | scoop 
+fe_b 56s snowball 1  | Tip the ice into the glass | auto  | scoop (waiting)
+fe_b 56s snowball 2 pour | Pick up the advocaat (the yellow one) |  hand |  
+fe_b 58s snowball 2 pour | Tip it over the glass |  hand | advocaat 
+fe_b 58s snowball 2  | Pour it into the glass | auto  | advocaat (waiting)
+fe_b 59s snowball 3 pour | Pick up the lime juice |  hand |  
+fe_b 61s snowball 3 pour | Tip it over the glass |  hand | limejuice 
+fe_b 61s snowball 3  | Pour it into the glass | auto  | limejuice (waiting)
+fe_b 61s snowball 4 pour | Open the tall fridge |  hand |  
+fe_b 61s snowball 4 pour | Pick up the lemonade |  hand |  
+fe_b 63s snowball 4 pour | Take the top off |  hand | lemonade 
+fe_b 63s snowball 4  | Pour it into the glass | auto  | lemonade (waiting)
+fe_b 64s snowball 5 stir | Pick up the long spoon |  hand |  
+fe_b 65s snowball 5 stir | Put the spoon in the glass |  hand | barspoon 
+fe_b 66s snowball 5  | Stir it round | auto  | barspoon (waiting)
+fe_b 67s snowball 6 drop | Pick up a cherry |  hand |  
+fe_b 68s snowball 6 drop | Put it on the edge of the glass |  hand | cherry 
+fe_b 68s snowball 7  | There you are: a snowball! | auto  |  (waiting)
+fe_b 69s snowball EASY {"made":true,"secs":28,"full":0.8,"on":["cherry"],"cubes":5,"held":[null,"barDrink_w36"],"worst":18.7}
+fe_b 70s espressomartini 0 glass | Get a cocktail glass |  hand |  
+fe_b 71s espressomartini 0 glass | Stand it on the black mat |  hand | glass 
+fe_b 71s espressomartini 1 ice | Lift the lid off the ice |  hand |  
+fe_b 72s espressomartini 1 ice | Pick up the ice scoop |  hand |  
+fe_b 73s espressomartini 1 ice | Push the scoop into the ice |  hand | scoop 
+fe_b 73s espressomartini 1  | Tip the ice into the shaker | auto  | scoop (waiting)
+fe_b 74s espressomartini 2 optic | Pick up the shaker |  hand |  
+fe_b 75s espressomartini 2 optic | Push it up under the vodka |  hand | tin 
+fe_b 75s espressomartini 2  | Hold it up under the vodka | auto  | tin (waiting)
+fe_b 76s espressomartini 3 pour | Pick up the coffee liqueur |  hand |  
+fe_b 78s espressomartini 3 pour | Tip it over the shaker |  hand | coffeeliq 
+fe_b 78s espressomartini 3  | Pour it into the shaker | auto  | coffeeliq (waiting)
+fe_b 79s espressomartini 4 brew | Get the little coffee cup |  hand |  
+fe_b 80s espressomartini 4 brew | Stand it under the left-hand spout |  hand | cup 
+fe_b 81s espressomartini 4  | Here it comes... | auto  | cup (waiting)
+fe_b 84s espressomartini 5 strain |  |  hand | cup 
+fe_b 84s espressomartini 5  | Pour it into the shaker | auto  | cup (waiting)
+fe_b 85s espressomartini 6 lid | Pick up the shaker's lid |  hand |  
+fe_b 86s espressomartini 6 lid | Put the lid on the shaker |  hand | shakerlid 
+fe_b 87s espressomartini 6  | Pick up the shaker |   |  
+fe_b 88s espressomartini 6  | SHAKE IT! |   | tin 
+fe_b 90s espressomartini 7 strain | Pull the lid off |  hand | tin 
+fe_b 90s espressomartini 7  | Pour it into the glass | auto  | tin (waiting)
+fe_b 91s espressomartini 7 drop | Pick up three coffee beans |  hand |  
+fe_b 93s espressomartini 7 drop | Drop them on the top |  hand | beans 
+fe_b 93s espressomartini 8  | There you are: an espresso martini! | auto  |  (waiting)
+fe_b 93s espressomartini EASY {"made":true,"secs":39,"full":0.86,"on":["beans"],"cubes":0,"held":[null,"barDrink_stem"],"worst":15.8}
+fe_b 93s PROBLEMS 1 warning sharper: strips could not be checked
