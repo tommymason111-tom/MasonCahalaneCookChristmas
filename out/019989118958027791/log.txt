@@ -1,7 +1,0 @@
-LmkQ 19s tommy roam: ready-made, 3417 ms, key fin|map tewkes|146.10f5gnwmicdt|a900865828.6b399e5c37.93673dbc9c
-LmkQ 36s karen hangry: ready-made, 3732 ms, key fin|map tewkes|146.10f5gnwmicdt|a900865828.6b399e5c37.93673dbc9c
-LmkQ 55s joan roam: ready-made, 4486 ms, key fin|map tewkes|146.10f5gnwmicdt|a900865828.6b399e5c37.93673dbc9c
-LmkQ 73s jimmy fling: ready-made, 2221 ms, key fin|map tewkes fling|156.1gga39n1laak34|a900865828.6b399e5c37.93673dbc9c
-LmkQ 96s lisa fling: ready-made, 2809 ms, key fin|map tewkes fling|156.1gga39n1laak34|a900865828.6b399e5c37.93673dbc9c
-LmkQ 96s the ready-made map is used every time
-LmkQ 96s PROBLEMS 1 warning sharper: strips could not be checked
