@@ -1,0 +1,2 @@
+Ssb_q 30s {"ms":11.8,"ms2":4.7,"cast":"lisa 6.1,-0.0 | joan 1.7,0.7 | charli 6.3,0.9 | karen 4.8,-1.9 | paul 2.0,-0.7 | michael 10.6,-6.6 | sophie 10.1,-6.1 | jimmy 7.4,0.5","extras":null,"again":5.4}
+Ssb_q 30s no errors
