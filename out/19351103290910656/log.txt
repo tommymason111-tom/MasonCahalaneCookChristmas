@@ -1,0 +1,13 @@
+fbx1 0s python there after 0 s, cores 4
+fbx1 50s 
+fbx1 50s back sf-fridge-door.npz 19715
+fbx1 50s back sf-fridge-door_c.png 90210
+fbx1 50s back sf-fridge-door_n.png 119140
+fbx1 50s back sf-fridge-in.npz 51612
+fbx1 50s back sf-fridge-in_c.png 287332
+fbx1 50s back sf-fridge-in_n.png 325202
+fbx1 50s back v__sf-fridge-in.png 116616
+fbx1 50s back v_sf-fridge-door.png 46359
+fbx1 50s back v_sf-fridge-in.png 70092
+fbx1 50s done in 50 s
+fbx1 50s no errors
