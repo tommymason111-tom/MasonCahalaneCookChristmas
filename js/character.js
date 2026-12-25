@@ -802,6 +802,7 @@ export class Character {
   }
 
   updateStars(on, head) {
+    if (this.id === 'michael') on = false;      // (never round his)
     this.stars.forEach((s, i) => {
       s.visible = on;
       if (!on) return;

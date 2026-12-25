@@ -4,7 +4,7 @@
 // IN THE HEADSET: nothing flashes over and over, a bang's bright for a quarter of a second and never all you can see; and any bit of it within a couple of metres of your eyes fades right out.
 import * as THREE from 'three';
 const MOST = 460, N = 14, rnd = (a, b) => a + Math.random() * (b - a), V = () => new THREE.Vector3(), _v = V(), clamp = THREE.MathUtils.clamp;
-const SMOKE = 0, FIRE = 1, GLOW = 2, DISC = 3, FLAME = 4, RING = 5, FOAM = 6, STREAK = 7;
+const SMOKE = 0, FIRE = 1, GLOW = 2, DISC = 3, FLAME = 4, RING = 5, FOAM = 6, STREAK = 7, CONE = 8;
 // (cloudy noise, the same on every side: four lots of it, each finer than the last, in one small picture)
 function cloud() { const n = 128, D = new Uint8Array(n * n * 4), lat = (c, s) => { const g = new Float32Array(c * c); let q = s; for (let i = 0; i < g.length; i++) { q = (q * 16807) % 2147483647; g[i] = q / 2147483647; } return (x, y) => { const u = x * c / n, v = y * c / n, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, p = a * a * (3 - 2 * a), r = b * b * (3 - 2 * b), at = (i, j) => g[(j % c) * c + (i % c)]; return (at(i, j) * (1 - p) + at(i + 1, j) * p) * (1 - r) + (at(i, j + 1) * (1 - p) + at(i + 1, j + 1) * p) * r; }; };
   const L = [0, 1].map(k => [4, 8, 16, 32].map((c, i) => lat(c, 7 + i * 31 + k * 977))); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = (y * n + x) * 4; for (let k = 0; k < 2; k++) { const s = L[k][0](x, y) * 0.5 + L[k][1](x, y) * 0.27 + L[k][2](x, y) * 0.15 + L[k][3](x, y) * 0.08; D[o + k] = clamp((s - 0.5) * 1.7 + 0.5, 0, 1) * 255; } D[o + 2] = L[0][3](x, y) * 255; D[o + 3] = 255; }
@@ -27,6 +27,7 @@ void main() { float k = vK.x, age = vK.y, sd = vK.z, r = length( vP ); vec4 o = 
   else if ( k < 4.5 ) { float t = vP.y * 0.5 + 0.5, w = mix( 0.62, 0.14, t ), x = abs( vP.x ) / w, c = smoothstep( 1.0, 0.0, x ), n = texture2D( uN, vec2( vP.x * 0.3 + sd, t * 0.6 - uT * 3.0 ) ).r; float dia = 0.75 + 0.45 * cos( t * 26.0 - 0.6 ) * smoothstep( 0.75, 0.05, t ), b = c * c * ( 1.0 - t ) * ( 0.6 + 0.8 * n ) * smoothstep( 0.0, 0.05, t ); o.rgb = ( vC.rgb * b * dia * 1.5 + vec3( 1.0, 0.96, 0.9 ) * pow( c, 5.0 ) * pow( 1.0 - t, 2.5 ) * 1.4 ) * vC.a; }
   else if ( k < 5.5 ) { float q = smoothstep( 0.6, 0.93, r ) * smoothstep( 1.0, 0.95, r ); o = vec4( vC.rgb * uSky, 0.6 ) * q * vC.a * ( 1.0 - age ); }
   else if ( k < 6.5 ) { if ( r > 1.0 ) discard; float n = texture2D( uN, vP * 0.34 + sd ).r, e = smoothstep( 0.18, 0.34, 1.0 - r * r + ( n - 0.5 ) * 0.5 ); vec3 q = vec3( vP, sqrt( max( 0.0, 1.0 - r * r ) ) ); o.a = e * vC.a; o.rgb = vC.rgb * uSky * ( 0.72 + 0.32 * q.y + 0.35 * ( n - 0.5 ) ) * o.a; }
+  else if ( k > 7.5 ) { float t = vP.y * 0.5 + 0.5, c = smoothstep( 1.0, 0.25, abs( vP.x ) / mix( 0.07, 1.0, t ) ); o.rgb = vC.rgb * vC.a * c * mix( 1.0, 0.3, t ) * smoothstep( 1.0, 0.9, t ); }
   else { float x = 1.0 - abs( vP.x ), y = 1.0 - abs( vP.y ); o.rgb = vC.rgb * vC.a * x * x * smoothstep( 0.0, 0.5, y ); }
   gl_FragColor = o * vN; }`;
 export class Boom {
@@ -57,6 +58,8 @@ export class Boom {
   put(k, x, y, z, s, r, g, b, a, dx = 0, dy = 1, dz = 0, len = 0, sd = 0) { if (this.stay >= 64) return; const o = this.stay++ * 13, S = this.S; S[o] = k; S[o + 1] = x; S[o + 2] = y; S[o + 3] = z; S[o + 4] = s; S[o + 5] = r; S[o + 6] = g; S[o + 7] = b; S[o + 8] = a; S[o + 9] = dx; S[o + 10] = dy; S[o + 11] = dz; S[o + 12] = len + sd * 1e-4; }
   disc(p, n, r, a) { this.put(DISC, p.x, p.y, p.z, r, 1, 1, 1, a, n.x, n.y, n.z, 0); }
   flame(p, d, len, wide, a, r = 1.6, g = 0.62, b = 0.22) { this.put(FLAME, p.x, p.y, p.z, wide, r, g, b, a, d.x, d.y, d.z, len); }
+  // (a searchlight, from p along d: how long, how wide at the far end)
+  cone(p, d, len, wide, a, r = 1, g = 0.97, b = 0.86) { this.put(CONE, p.x, p.y, p.z, wide, r, g, b, a, d.x, d.y, d.z, len); }
   lamp(p, s, r, g, b, a = 1) { this.put(GLOW, p.x, p.y, p.z, s, r, g, b, a); }
 
   update(dt) {
