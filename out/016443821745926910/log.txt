@@ -7,3 +7,5 @@ nx_vr 20s a sweet {"n":82,"at":"sweet","held":"minihero","n2":81,"eaten":true,"a
 nx_vr 22s several [["minihero","minihero","minihero"],78]
 nx_vr 24s tip it up {"was":78,"left":34,"bits":26}
 nx_vr 27s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 39s radar {"asks":["ask","9.6","0.91"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"sit"],"said":["lisa: Did you get home all right last Saturday? You never texted.","joan: That's MY tin, darling! I'd know that pop anywhere.","🍫📡 Nan heard that from 5 metres away","tommy: I've put the big text on for you, Nan. Bigger. Bigger. Okay, that's one word a screen.","sophie: I did, Mum! I sent you a thumbs up.","joan: Is there a Twirl in there? No rush. Well, a bit of a rush.","lisa: A THUMB? That could've been anybody's thumb!","joan: Mmm! Merry Christmas, sweetheart.","karen: People pay me to clean, Mum. You get it free. Lift your feet.","sophie: Whose thumb would it BE?","karen: Right. Who wants a coaster?","lisa: I don't know, do I? I was up till two. TEDDY was up till two."]}
+nx_vr 39s PROBLEMS 1 warning sharper: strips could not be checked
