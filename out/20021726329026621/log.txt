@@ -1,0 +1,4 @@
+dkA 31s dusk ["ffb774","ffffff","f4c1b5","ffcebc"]
+dkA 68s full 240
+dkA 68s {"most":"11 samplers "}
+dkA 68s in
