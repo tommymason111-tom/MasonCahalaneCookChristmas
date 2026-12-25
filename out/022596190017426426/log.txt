@@ -1,5 +1,0 @@
-csw3 14s SAYS sharper: strips could not be checked
-csw3 74s medium tewkes undefined WAITING 47: usual 18.9, one in 20 39.3, slowest 38 38 39 39 40 43 AFTER 755: usual 15.3, one in 20 29.2, slowest 48 48 50 51 74 76
-shaders 3 42.5-47.1, ready robots: this way -5.4-0.2, ready robots: bolts -5.4-0.3, ready the rest of the ground 0.0-0.4, shaders 3 #define USE_BATCHING 0.7-0.7, ready clatterjacks -3.3-0.7, first robots 0.7-0.8, robots -6.0-0.8, shaders 3 #define USE_BATCHING 5.3-5.3, ready army 4.6-5.3, ready Mesh 5.2-5.4, ready army: under their boots 5.3-5.5, ready Mesh 5.4-5.5, ready army: tracers 5.5-5.6, first 5.6-5.6, shaders 3 #define USE_BATCHING 12.4-12.4, ready clatterjacks 10.6-12.5, ready army: fire and smoke 24.0-24.1, first 24.1-24.1, army and all 0.8-24.1
-suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"0.8","first bad guy":"0.8","army":"5.6","five":"6.0","machines":"24.1"}; now 8 bad, round run, broke false, warmed going, stages files 0, mighty 0, bad guys 30083; pictures 1289, usual 15.4 one in 100 41.8
-csw3 74s PROBLEMS 1 warning sharper: strips could not be checked
