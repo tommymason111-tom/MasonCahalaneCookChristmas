@@ -1,1 +1,2 @@
 co_ni1 17s SAYS sharper: strips could not be checked
+co_ni1 27s {"cx":-267.1,"cz":81.8,"came":4,"cast":8,"xr":false}

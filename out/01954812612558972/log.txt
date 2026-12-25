@@ -42,3 +42,5 @@ Pe7r1b 104s    choosing: 132 pictures, gap middle 25 1in20 80 worst 204, over 50
 Pe7r1b 104s    lights: 541 pictures, gap middle 32 1in20 84 worst 172, over 50: 102 over 100: 12; own middle 1.8
 Pe7r1b 104s    house: 56 pictures, gap middle 47 1in20 100 worst 152, over 50: 25 over 100: 2; own middle 20.5
 Pe7r1b 104s    own in the house, each half second: 30.3 23.0 31.7 44.2 16.4 13.0
+Pe7r1b 104s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
