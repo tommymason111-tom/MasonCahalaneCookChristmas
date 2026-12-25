@@ -1,0 +1,5 @@
+ro_pc 42s ok 2 m/s Barry: hit at 3.0/1.4, 0.1 m up, 2.1 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 31 ms; said ["I was mid-STEP!","up"]
+ro_pc 42s ok 6 m/s Pam: hit at 5.3/3.7, 0.7 m up, 10.7 m along, deepest in the car 0.00, up again after 6.1 s, car went 11.7 m; worst 44 ms; said ["You've lost a mark!","up"]
+ro_pc 42s ok 10 m/s Barry: hit at 9.2/4.5, 0.9 m up, 11.1 m along, deepest in the car 0.00, up again after 5.3 s, car went 30.0 m; worst 49 ms; said ["I was mid-STEP!","up"]
+ro_pc 42s ok 13.4 m/s Pam: hit at 11.9/5.1, 1.4 m up, 15.2 m along, deepest in the car 0.00, up again after 4.8 s, car went 26.6 m; worst 10 ms; said ["You've lost a mark!","up"]
+ro_pc 42s no errors
