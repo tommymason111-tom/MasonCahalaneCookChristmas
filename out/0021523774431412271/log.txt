@@ -1,0 +1,26 @@
+V1t 40s ready on mighty powers true broke false
+V1t 48s arrives   hits 0
+V1t 57s SAYS SIM TypeError: Cannot read properties of undefined (reading 'f')
+    at Raid.mid (http://localhost:38769/js/xmas/hero/raid.js?v=36df596fde:44:27)
+    at RD.mid (eval at evaluate (:311:30), <anonymous>:10:21)
+    at J.run.fine (eval at evaluate (:311:30), <anonymous>:1:70)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:88)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27918:36)
+    at Object.onAnimationFrame [as callback] (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+    at onDeviceFrame (http://localhost:38769/__i
+V1t 57s hits you hits 0 hp 1.00 text ""
+V1t 58s arm off 1.4 s walker:tied hp 2.0 off armR d 3.0 y 0.0
+V1t 60s head off 1.2 s walker:tied hp 2.0 off head,armR d 3.2 y 0.0 > walker:reel DONE hp 2.0 off head,armR d 1.9 y 0.0 {"sever":2,"cut":2} 
+V1t 61s in half 2.1 s big:tied DONE hp 6.0 off armL d 3.7 y 0.0 {"sever":2,"cut":2} 
+V1t 63s . ok
+V1t 64s rip body true k 0.56
+V1t 66s ripped walker:held DONE hp 2.0 off  d 0.9 y 0.2 arm in hand false
+V1t 83s launch on it true walker:roped hp 2.0 off  d 4.2 y 0.7
+V1t 84s launched flew 27.3 m, 3.8 high: walker:thrown DONE hp -7.0 off  d 31.5 y -0.6 {"hold:true":1,"fling":1,"smash":1} ground at 18.2 m/s 
+V1t 85s spent true "Suit run down: back in 5" walker:jeer hp 2.0 off  d 3.0 y 0.0 > spent false hp 1 walker:reel hp 2.0 off  d 3.9 y 0.0
+V1t 109s a whole one most 4 hp 1.00 then 4.1 s of eyes: beaten 4 left 0 text "8 robots beaten" next in 46 s hits 0
+V1t 109s lost none
+V1t 109s PROBLEMS 1 error SIM TypeError: Cannot read properties of undefined (reading 'f')
+    at Raid.mid (http://localhost:38769/js/xmas/hero/raid.js?v=36df596fde:44:27)
+    at RD.mid (eval at evaluate (:311:30), <anonymous>:10:21)
+    at J.run
