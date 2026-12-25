@@ -1,0 +1,10 @@
+tewkes 18s in xr false
+tewkes 22s time 1 mighty whole true fly:y*3.7 eyes:y*10.2 clap:y*2.9 bang:no0.9 punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at 0.0,-18.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 25s time 1 tinsel whole true swing:y*3.7 zip:y*7.2 parcel:no12.5 bauble:y* yank:no dress:no | walk | showing cord: the spot,cord: it sticks there,glue: a splat | after off nothing (0 before) head 1.77 at 0.0,-45.4 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 38s time 1 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke,vanishing: flags | after off nothing (0 before) head 1.77 at 0.0,-53.3 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 42s time 1 sunny whole true fly:y*9.7 throw:y*27.2 charge:y*13.1 beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers,sun hero: sunflowers | after off nothing (0 before) head 1.57 at -0.1,-125.0 ground -0.20 floorY -0.20 own false air walk rise 0.00
+tewkes 44s time 2 mighty whole true fly:y*9.7 eyes:y*26.6 clap:y*12.6 bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.55 at -0.3,-195.3 ground -0.22 floorY -0.22 own false air walk rise 0.00
+tewkes 45s time 2 tinsel whole true swing:y*0.9 zip:y*6.3 parcel:no bauble:y* yank:no dress:no | walk | showing cord: the spot,glue: a splat | after off nothing (0 before) head 1.55 at -0.3,-205.7 ground -0.22 floorY -0.22 own false air walk rise 0.00
+tewkes 46s time 2 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.55 at -0.3,-213.6 ground -0.22 floorY -0.22 own false air walk rise 0.00
+tewkes 48s time 2 sunny whole true fly:y*9.3 throw:y*27.2 charge:y*13.3 beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers,sun hero: sunflowers | after off nothing (0 before) head 0.97 at 63.0,-239.1 ground -0.80 floorY -0.80 own false air walk rise 0.00
+tewkes 48s no errors
