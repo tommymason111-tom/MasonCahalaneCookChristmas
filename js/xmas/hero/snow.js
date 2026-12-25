@@ -70,6 +70,8 @@ export default class Snow {
     for (let i = this.held.length - 1; i >= 0; i--) { const q = this.held[i], p = q[0]; q[1] -= dt; p.slapCool = 0.2; if (q[1] <= 0 || p.down || !p.rag || p.rag.mode !== 'anim' || p.state === 'grabbed') { this.held.splice(i, 1); this.folk.free(p); } else p.active = false; }
     // (a few flakes off his hands when they're quick, and off him when he is)
     if ((this.trailT -= dt) <= 0) { this.trailT = 0.05; for (const h of H.hands) if (H.xr && h.here && h.vel.length() > 1.3) this.smoke.flakes(h.palm, 1, 0.03, 0.05, 1.2); if (B.own && B.vel.length() > 4) this.smoke.flakes(_a.copy(B.pos).setY(B.pos.y + 0.6), 1, 0.3, 0.1, 1.6); }
+    // (about to go: a wisp of smoke off the fingers of the hand that's pointing)
+    if (this.by && this.by.here && (this.wispT = (this.wispT || 0) - dt) <= 0) { this.wispT = 0.07; const p = _a.copy(this.by.palm).addScaledVector(this.by.aim, 0.1); for (let i = 0; i < 2; i++) this.smoke.one(p.x + rnd(-0.03, 0.03), p.y, p.z + rnd(-0.03, 0.03), rnd(-0.08, 0.08), rnd(0.15, 0.4), rnd(-0.08, 0.08), rnd(0.5, 0.9), 0.02, rnd(0.06, 0.13), 0); }
     this.hat.update(dt); this.more.update(dt); this.smoke.update(dt); }
 }
-const V1 = V(), to = V(), HIT = {}, UP = V().set(0, 1, 0);
+const rnd = (a, b) => a + Math.random() * (b - a), V1 = V(), to = V(), HIT = {}, UP = V().set(0, 1, 0);
