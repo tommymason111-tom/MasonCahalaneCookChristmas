@@ -16,3 +16,21 @@ mv5p_tewkes 68s SAYS built ReferenceError: still is not defined
     at async Promise.all (index 1)
     at async makeWorld (http://localhost:42729/js/xmas/main.js?v=f784d8a845:1164:123)
     at async buildWorld (http://localhost:42729/js/xma
+mv5p_tewkes 86s SAYS built ahead ReferenceError: still is not defined
+    at http://localhost:42729/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:42729/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:42729/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:42729/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:42729/js/xmas/main.js?v=f784d8a845:1104:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:42729/js/xmas/main.js?v=f784d8a845:1164:123)
+    at async buildWorld (http://localhost:42729/
+mv5p_tewkes 98s SAYS built ReferenceError: still is not defined
+    at http://localhost:42729/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:42729/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:42729/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:42729/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:42729/js/xmas/main.js?v=f784d8a845:1104:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:42729/js/xmas/main.js?v=f784d8a845:1164:123)
+    at async buildWorld (http://localhost:42729/js/xma
