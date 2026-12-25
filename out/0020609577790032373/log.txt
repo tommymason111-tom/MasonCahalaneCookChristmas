@@ -1,4 +1,0 @@
-Ntvq 39s FAILED page.evaluate: TypeError: T.fetch is not a function
-    at eval (eval at evaluate (:311:30), <anonymous>:3:28)
-    at async <anonymous>:337:30
-Ntvq 39s PROBLEMS 1 warning sharper: strips could not be checked
