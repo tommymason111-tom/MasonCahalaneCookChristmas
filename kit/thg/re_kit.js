@@ -1,7 +1,7 @@
 // the pretend headset for the reaching tests: FR(n) steps n pictures of a 72nd; HEAD(dx,dz,dy) leans the real head by so much in the world's x and z; STICK; TO(x,z,yaw); HN hands
 const O = require('../whl/open.js');
 module.exports.open = async (o, place = 'sandybay') => { const { log } = o, pg = await O.open(o, place); pg.on('console', m => { if (/warn|error/.test(m.type())) log('console', m.text().slice(0, 260)); });
-  await pg.evaluate(async () => { const T = XM.THREE, P = XM.player, V = T.Vector3, Q = T.Quaternion; window.__draw && (__draw.on = false); K.hands(); let n = 0, wake = null; XM.renderer.setAnimationLoop(() => { if (wake) { XM.sim(1 / 72); window.EACH && EACH(); if (--n <= 0) { const w = wake; wake = null; w(); } } });
+  await pg.evaluate(async () => { const T = XM.THREE, P = XM.player, V = T.Vector3, Q = T.Quaternion; window.__draw && (__draw.on = false); K.hands(); let n = 0, wake = null; XM.renderer.setAnimationLoop(() => { if (wake) { XM.sim(1 / 72); XM.renderer.xr.updateCamera(XM.camera); window.EACH && EACH(); if (--n <= 0) { const w = wake; wake = null; w(); } } });
     const fr = window.FR = (k = 1) => new Promise(r => { n = k; wake = r; }), rigq = () => { P.rig.updateMatrixWorld(true); return P.rig.getWorldQuaternion(new Q()); }; window.SPEC = await import('./js/levels/clubspec.js'); window.Wt = (ms) => new Promise(r => setTimeout(r, ms));
     window.EYE = () => { P.rig.updateMatrixWorld(true); return XM.camera.getWorldPosition(new V()); };
     window.YAW = () => Math.atan2(-P.fwd.x, -P.fwd.z);
