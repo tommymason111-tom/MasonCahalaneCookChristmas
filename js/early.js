@@ -8,7 +8,7 @@
 //   await ahead(g, pics, on, first)  a shape's numbers and its pictures to the chip, side by side: while its shaders are being made, say. inParts() of anything made of that shape waits for it, and sends nothing twice
 //   await inParts(o, on, first)  a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
 import * as THREE from 'three';
-import { picture as turn, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
+import { picture as turn, favour, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
 let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer); };
 // (one asker at a time, in the order they asked: but one that's being waited for this very moment, first(), goes in front, and whoever's in the middle of a lot of them lets it by)
@@ -28,7 +28,7 @@ function quick(R) {
 }
 // just the shaders of it (true: they're made, and it's still wanted)
 export async function shaders(o, on = () => true, first = NO) {
-  if (!G) return false; const { renderer, camera, scene } = G, picture = first.room || first.turn || turn;
+  if (!G) return false; const { renderer, camera, scene } = G, picture = first.room || first.turn || (() => (T.L.some(r => r.first()) ? favour() : turn()));      // (his suit's waiting for whoever's in the middle of theirs? They're let through quicker, so it's sooner his turn)
   // (one shader to a picture: the see-through cars have eight between them, and all at once they were over a tenth of a second. Whoever's asking: they wait for each other, or four things asked for together are four in the one picture)
   { const S = new Map(), Q = T, w = mine(Q, first), next = () => go(Q); if (w) await w; if (!on() || !G || G.scene !== scene) { next(); return false; }
     try { o.traverse(m => { for (const x of [].concat(m.material || [])) { const k = [x.uuid, m.type, !!m.isBatchedMesh, !!m.instanceColor, m.receiveShadow, m.geometry && Object.keys(m.geometry.attributes).sort()].join(); if (!S.has(k)) S.set(k, m); } });
