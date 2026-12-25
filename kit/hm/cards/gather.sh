@@ -1,0 +1,1 @@
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; cd $S/t/cards; cp $S/hm/farm/cf?/*.npy $S/hm/cards/made/ 2>/dev/null; ls $S/hm/cards/made | grep -v bk_ | tr '\n' ' '; $S/bl/venv/bin/python tools/cards/pack.py tools/cards/tmp $S/hm/cards/made assets/menu/cards 2>&1 | grep -v CUEW | tail -20
