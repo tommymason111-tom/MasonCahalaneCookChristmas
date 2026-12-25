@@ -23,14 +23,14 @@ vec4 fRead( int i, int k ) { int j = i * ${EACH} + k; return texelFetch( fSlot, 
 attribute vec4 soft;
 #endif
 `;
-// (a soft joint: this much of it turns with what it hangs off, about the joint)
+// (a soft joint: this much of it turns with what it hangs off, about the joint. Kept as far from the joint as it was, or a sleeve goes thin where it bends)
 const SOFT = `
 #ifdef FOE_SOFT
 mat3 fRel = mat3( 1.0 ); float fW = 0.0; if ( batchingMatrix[ 2 ].w > 0.5 ) { fRel = transpose( mat3( batchingMatrix ) ) * mat3( getBatchingMatrix( batchingMatrix[ 2 ].w - 1.0 ) ); fW = soft.x; }
 #endif
 `, BEND = `
 #ifdef FOE_SOFT
-transformed = mix( transformed, fRel * transformed, fW );
+{ float fL = length( transformed ); transformed = mix( transformed, fRel * transformed, fW ); transformed *= fL / max( length( transformed ), 1e-5 ); }
 #endif
 `, BENDN = `#include <beginnormal_vertex>
 #ifdef FOE_SOFT
@@ -87,7 +87,7 @@ float fAO = vColor.a; vec3 fShine = texture2D( roughnessMap, vRoughnessMapUv ).r
 #ifdef FOE_CUT
 if ( fCap > 0.5 ) { float e = 0.0; vec3 nB = normalize( cross( dFdx( vL ), dFdy( vL ) ) ); float deep = abs( dot( vL - fP, nB ) ); e = 1.0 - clamp( deep / 0.05, 0.0, 1.0 ); vec3 c; float m, r, l; fInside( fP.xz + fP.y * 0.02, e, fP.x + fP.y + fP.z, c, m, r, l ); diffuseColor.rgb = c; metalnessFactor = m; roughnessFactor = r; fAO = 0.75; totalEmissiveRadiance = vec3( 0.0 );
 #ifdef FOE_FLESH
-  { float v = fHash( floor( fP.xz * 150.0 + fP.y * 70.0 ) ), w = 0.5 + 0.5 * sin( fP.x * 90.0 + sin( fP.z * 70.0 + fP.y * 40.0 ) * 2.0 ); diffuseColor.rgb = mix( vec3( 0.1, 0.002, 0.002 ), vec3( 0.2, 0.006, 0.005 ), w * 0.7 + v * 0.3 ) * ( e > 0.84 ? 0.35 : 1.0 ); metalnessFactor = 0.85; roughnessFactor = 0.5 + 0.2 * v; }
+  { float v = fHash( floor( fP.xz * 150.0 + fP.y * 70.0 ) ), w = 0.5 + 0.5 * sin( fP.x * 90.0 + sin( fP.z * 70.0 + fP.y * 40.0 ) * 2.0 ); diffuseColor.rgb = mix( vec3( 0.1, 0.002, 0.002 ), vec3( 0.2, 0.006, 0.005 ), w * 0.7 + v * 0.3 ) * ( e > 0.84 ? 0.35 : 1.0 ); metalnessFactor = 0.5; roughnessFactor = 0.92 + 0.08 * v; fAO = 0.45; }
 #endif
   normal = normalize( mat3( vR0, vR1, vR2 ) * fN ); float hot = FOE_HOT * ( 0.74 * exp( - fAge * 1.7 ) + 0.27 * exp( - fAge * 0.62 ) ), n = 0.8 + 0.2 * fHash( floor( fP.xz * 160.0 + fP.y * 90.0 ) ); hot *= n * ( 0.46 + 0.62 * e * e - 0.24 * l ); diffuseColor.rgb *= 1.0 - 0.9 * smoothstep( 0.02, 0.3, hot ); totalEmissiveRadiance += fHeat( hot ) * smoothstep( 4.2, 2.6, fAge ); }
 else { if ( ! gl_FrontFacing ) { diffuseColor.rgb *= 0.12; } float hot = 0.6 * exp( - fEdgeAge * 1.5 ) + 0.42 * exp( - fEdgeAge * 0.55 ); float w = exp( - fEdge * 62.0 ); totalEmissiveRadiance += fHeat( FOE_HOT * hot * w * 1.05 ) * smoothstep( 4.4, 3.0, fEdgeAge ); float burnt = smoothstep( 0.045, 0.004, fEdge ) * step( fEdgeAge, 90.0 ); diffuseColor.rgb = mix( diffuseColor.rgb, FOE_STAIN, 0.82 * burnt ); roughnessFactor = mix( roughnessFactor, 0.85, burnt * 0.7 ); }
