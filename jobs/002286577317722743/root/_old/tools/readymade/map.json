@@ -1,0 +1,33 @@
+{
+ "what": "Sandy Bay in squares",
+ "make": "tools/parkmap/make.py, then bundle.py",
+ "files": [
+  "assets/park/near.sqs",
+  "assets/park/rest.sqs"
+ ],
+ "from": [
+  "tools/parkmap/make.py",
+  "tools/parkmap/bundle.py",
+  "tools/parkmap/lay.py",
+  "tools/parkmap/land.py",
+  "tools/parkmap/dress.py",
+  "tools/parkmap/club.py",
+  "tools/parkmap/fit.py",
+  "tools/parkmap/bound.py"
+ ],
+ "made": {
+  "assets/park/near.sqs": "8b0267ed7a",
+  "assets/park/rest.sqs": "6019585f22"
+ },
+ "was": {
+  "tools/parkmap/make.py": "d4c0eafbd7",
+  "tools/parkmap/bundle.py": "b5546ed392",
+  "tools/parkmap/lay.py": "4f51e7a0cd",
+  "tools/parkmap/land.py": "715b26a5f1",
+  "tools/parkmap/dress.py": "2ceac159da",
+  "tools/parkmap/club.py": "4911b2ec41",
+  "tools/parkmap/fit.py": "8a65c594e8",
+  "tools/parkmap/bound.py": "c326dfe031"
+ },
+ "same": "one more thing in the roads' list is stepped over"
+}
