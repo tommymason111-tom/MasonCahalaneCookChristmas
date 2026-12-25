@@ -1,0 +1,7 @@
+mri4 10s SAYS sharper: strips could not be checked
+mri4 11s SAYS sharper: strips could not be checked
+mri4 19s ready {"ok":true,"ms":12077,"n":{"ensuite":["-1.28 1.5 -9.57 0.79 0.58"],"spare":["2.64 1.45 -2.59 0.66 0.7"],"hall":["1.15 1.5 -0.6 0.46 0.66"],"bath":["2.75 1.52 -2.42 0.51 0.6"],"study":["-8.21 1.6 -4.62 1.1 0.72"]},"tw":9,"stand":1.46,"s":0.9921174232128296,"eyeB":[-0.008,1.467,0.078]}
+mri4 20s spare:hold:1.5 {"name":"spare","pose":"hold","panes":"2.64 -2.59","on":"spare","bits":4,"away":3,"spent":0.35,"tris":36750,"picks":"35338 392 1020","n":3,"waiting":0,"who":[],"s":0.992,"eyeOff":0.004,"handOff":[null,0.165],"bob":0.01,"root":[2.67,0,-4.21],"head":[2.64,1.46,-4.09],"up":0}
+mri4 31s bath:cost:1.1 {"name":"bath","pose":"cost","panes":"2.75 -2.42","on":"bath","bits":3,"away":2.2,"spent":0.43,"tris":36750,"picks":"35338 392 1020","n":3,"waiting":0,"who":[],"s":0.992,"eyeOff":0.004,"handOff":[null,0.165],"bob":0.01,"root":[2.76,0,-1.24],"head":[2.75,1.46,-1.32],"up":0}
+mri4 39s cost bath {"pageWith":3.8,"pageWithout":3.4,"sendWith":5.4,"sendWithout":5.4,"glass":0.3,"ofThatYou":0.3,"tris":36750}
+mri4 40s PROBLEMS 2 warning sharper: strips could not be checked
