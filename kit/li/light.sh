@@ -4,7 +4,7 @@
 #   assets/light/<place>.lit and js/lightpacks.js, and nothing else. How it's going, and what's wrong if it stops: $S/li/light_<place>.log (the last line says DONE or STOPPED)
 S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; P=$1; R=$2; Q=${3:-final}; T=lt_$P; PY=$S/bl/venv/bin/python; W=$R/tools/light/work; G=$S/li/light_$P.log; exec > $G 2>&1; stop() { echo "STOPPED: $*"; exit 1; }; say() { echo "$(date +%H:%M:%S) $*"; }
 [ -f $R/tools/light/bake.py ] || stop "no tools/light in $R"
-case $P in tewkes) BOX="-24 24 -0.6 7 -32 22";; sandybay) BOX="-40 40 -0.6 9 -32 32";; *) stop "which house?";; esac
+case $P in tewkes) BOX="-24 24 -0.6 7 -32 22";; sandybay) BOX="-20 20 -0.6 7 -20 18";; *) stop "which house?";; esac
 if [ -z "$SKIPDUMP" ]; then
 say "writing the house down"; rm -f $S/li/dump/$P.*; mkdir -p $W; (cd $S/vrwork; OUT=dump DEV=pc NODE_PATH=$(npm root -g) WORK=$S/vrwork ROOT=$R NODRAW=1 NOTRACK=1 timeout 280 node run.cjs $S/li/t_dump.js dump $P $BOX) | cut -c1-200; [ -f $S/li/dump/$P.0.bin ] || stop "the house wasn't written down"
 rm -f $W/$P.*; cp $S/li/dump/$P.* $W/; fi
