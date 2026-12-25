@@ -1,2 +1,4 @@
 T1h 7s SAYS sharper: strips could not be checked
 T1h 74s in {"walls":534,"near":48,"from":81,"asked":285,"hid":116,"ready":true} home undefined
+T1h 170s FAILED page.evaluate: Target page, context or browser has been closed
+T1h 170s PROBLEMS 1 warning sharper: strips could not be checked
