@@ -155,7 +155,7 @@ def big_fridge():
     for q, (xa, xb, dz) in enumerate(((0.1055, 0.4115, 0.050), (-0.4115, 0.0745, 0.0))):
         prof = [(xa, Y0)] + [(xa + R - R * math.cos(a), Y1 - R + R * math.sin(a)) for a in np.linspace(0, math.pi / 2, 7)] + [(xb - R + R * math.sin(a), Y1 - R + R * math.cos(a)) for a in np.linspace(0, math.pi / 2, 7)] + [(xb, Y0)]; lo = [prof[0]] + [prof[i] for i in (1, 4, 7, 8, 11, 14)] + [prof[-1]]
         def wrap_(nm, L): V = [(x, y, z) for z in (Z0, Z1) for x, y in L]; n = len(L); return mesh(nm, V, [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], P, 50)
-        a_, b_ = wrap_(f'lin{q}', prof), wrap_(f'linl{q}', lo); a_.data.flip_normals(); b_.data.flip_normals(); LOW[a_.name] = b_; xm, w = (xa + xb) / 2, xb - xa
+        a_, b_ = wrap_(f'lin{q}', prof), wrap_(f'linl{q}', lo); LOW[a_.name] = b_; xm, w = (xa + xb) / 2, xb - xa
         box(f'lf{q}', (w, Y1 - Y0, 0.004), P, (xm, (Y0 + Y1) / 2, Z0 - 0.002), r=0); box(f'lt{q}', (w, Y1 - Y0, 0.004), P, (xm, (Y0 + Y1) / 2, Z1 + 0.002), r=0)
         slab(f'duct{q}', rrect(w * 0.42, 1.36, 0.024, 5), 0.012, P, (xm, Y1 - 0.006, 0.98), bevel=0.005)
         for z in (0.62, 1.02, 1.42):
@@ -168,7 +168,7 @@ def big_fridge():
 
 # its two doors: x 0 the middle of the door, y 0 the front of the case (its outside is -y: 0.032 in front), z 0 the floor. Long steel-grey bars by the join; ice and water in the freezer's. The racks and what's in them are stood in as they were
 def bdoor(s, disp):      # s: which side its handle is
-    BK = MBLACK(); P = PLAST('bdwhite', '#eef3f5', 0.55); GK = mat('gasket', make=lambda n: dict(col=n.mix('#6b7175', '#474c50', n.noise(0.02, 3)), gloss=0.3)); HN = STEEL('bdbar', '#7a7d80', 2, 0.60, 0.8); W, Z0, Z1 = 0.4440, 0.0200, 1.7700; zc, h = (Z0 + Z1) / 2, Z1 - Z0
+    BK = MBLACK(); P = PLAST('bdwhite', '#eef3f5', 0.55); GK = mat('gasket', make=lambda n: dict(col=n.mix('#6b7175', '#474c50', n.noise(0.02, 3)), gloss=0.3)); HN = STEEL('bdbar', '#7a7d80', 2, 0.60, 0.8); W, Z0, Z1 = 0.4460, 0.0200, 1.7700; zc, h = (Z0 + Z1) / 2, Z1 - Z0
     if disp:      # (the hole for the ice and water)
         dz = 1.165; frame('leaf', 0.190, 0.300, 0.010, W, h, 0.010, 0.046, BK, (0, -0.0090, zc), cz=dz - zc, bevel=0.0060)
         GB = BLACKG('dgloss', '#0a0b0d'); box('nb', (0.196, 0.004, 0.306), GB, (0, 0.0120, dz), r=0)
@@ -179,6 +179,7 @@ def bdoor(s, disp):      # s: which side its handle is
         for x in (-0.040, 0.040): box(f'pdl{x}', (0.044, 0.008, 0.070), PLAST('pdl', '#2b2e31', 0.6), (x, -0.0010, dz - 0.0150), (12, 0, 0), r=0.004, lo=1); cyl(f'spt{x}', 0.0085, 0.0070, 0.022, mat('pdl'), (x, -0.0120, dz + 0.0560), seg=28, lo=8, bevel=0.0015)
         slab('drip', rrect(0.176, 0.036, 0.004, 2), 0.005, mat('pdl'), (0, -0.0110, dz - 0.1445), (90, 0, 0), bevel=0.001); [onto(box(f'dr{i}', (0.0050, 0.026, 0.002), mat('odk', '#020203', 0.1), (-0.072 + i * 0.016, -0.0110, dz - 0.1416), r=0.001)) for i in range(10)]
     else: slab('leaf', rrect(W, h, 0.010, 3), 0.046, BK, (0, -0.0090, zc), bevel=0.0060)
+    if not disp: box('flap', (0.0190, 0.0030, h - 0.030), BK, (W / 2 + 0.0015, 0.0162, zc), r=0)      # (a black flap behind the join, so nothing white shows down the crack)
     # the bar: a flat one, its edges round, on two feet
     hx = s * (W / 2 - 0.047); slab('hbar', rrect(0.027, 0.700, 0.010, 4), 0.014, HN, (hx, -0.0760, 1.050), bevel=0.0048, seg=4)
     for z in (0.735, 1.365): box(f'hf{z}', (0.017, 0.042, 0.034), HN, (hx, -0.0500, z), r=0.004, lo=1); onto(torus(f'hr{z}', 0.0125, 0.0010, DKS, (hx, -0.0322, z), (90, 0, 0), 32, 8))
