@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { fist, HOLD } from '../wheel.js';
 import { sign } from '../drive.js';
 import { sfx } from '../../audio.js';
+import { early } from '../../early.js';
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, ONE = new THREE.Quaternion();
 // each of the four: how wide, long and high, where its handle is and the middle of its window (stolen.py says)
 const KIND = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, handle: [-0.878, 0.872, -0.115], win: [-0.7355, 1.146, 0.09] }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, handle: [-0.914, 0.85, 0.03], win: [-0.755, 1.125, 0.219] }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, handle: [-0.937, 0.965, -0.095], win: [-0.812, 1.267, 0.148] }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, handle: [-0.83, 0.872, 0.005], win: [-0.702, 1.162, 0.188] } };
@@ -81,8 +82,8 @@ export class Steal {
       if (this.spare && this.spare !== T) this.unready(this.spare); const car = T.spare = new K.C.Stolen(M, T, this.d.g); this.spare = T; car.group.visible = false; if (!T.then) await wait(); if (T.spare !== car) return; this.D.nav.fit(car); car.by = undefined; car.near(0); this.warm(car); if (T.then) this.real(T); }
     catch (e) { console.warn('steal', e); } finally { T.asked = false; } }
   unready(T) { if (T.spare) { T.spare.dispose(this.D.nav); T.spare = null; } if (this.spare === T) this.spare = null; }
-  // (what they're drawn with, built off to the side)
-  warm(car) { const { renderer: R, camera } = this.d.o, G = this.d.g.scene; try { if (this.warmed) return; this.warmed = true; const W = new THREE.Group(), q = new THREE.PlaneGeometry(0.01, 0.01); for (const m of this.K.C.extras()) W.add(new THREE.Mesh(q, m)); R.compileAsync(car.group, camera, G); R.compileAsync(W, camera, G); R.compileAsync(this.K.shards.m, camera, G); } catch (e) { console.warn('steal', e); } }
+  // (what they're drawn with, built off to the side, a bit a picture; and its pictures and shapes sent to the chip: they were all sent in the picture you sat down in it)
+  warm(car) { const { renderer: R, camera } = this.d.o, G = this.d.g.scene; try { const on = () => !this.dead && (car.T.spare === car || car.T.car === car), mine = early(car.group, [], on).catch(() => {}); if (this.warmed) return; this.warmed = true; const W = new THREE.Group(), q = new THREE.PlaneGeometry(0.01, 0.01); for (const m of this.K.C.extras()) W.add(new THREE.Mesh(q, m)); mine.then(() => { if (this.dead) return; R.compileAsync(W, camera, G); R.compileAsync(this.K.shards.m, camera, G); }).catch(() => {}); } catch (e) { console.warn('steal', e); } }
   // you've laid a hand on it: that's it now, not the parked one. then(car), at once if it's ready
   real(T, then = T.then) {
     if (T.car) { then && then(T.car); return; } if (!T.spare) { T.then = then; this.fetch(T); return; } const car = T.car = T.spare; T.spare = T.then = null; if (this.spare === T) this.spare = null; if (T.far.taken) { car.dispose(this.D.nav); T.car = null; return; }

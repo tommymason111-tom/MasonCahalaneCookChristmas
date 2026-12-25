@@ -45,7 +45,7 @@ export class Cars {
   constructor(G) { this.G = G; this.d = G.d; this.L = []; this.q = []; this.sick = []; this.decoys = []; this.S = new Map(); this.junk = null; this.t = 0; this.hootT = 0; this.gone = new THREE.MeshBasicMaterial({ visible: false, transparent: true }); this.K.before = () => this.stop(); }
   get D() { return this.d.o.driving; }
   get K() { return this.D.crash; }
-  get ground() { return this.d.g.room.park.ground; }
+  get ground() { return this.K.ground; }
 
   // ---------------------------------------------------------------- which car, and how near
   off(o, P) { const s = o.s ?? Math.sin(o.ry), c = o.c ?? Math.cos(o.ry), C = o.C || o.dims, dx = P.x - o.x, dz = P.z - o.z, a = Math.max(0, Math.abs(dx * c - dz * s) - C.W / 2), b = Math.max(0, Math.abs(dx * s + dz * c) - C.L / 2), y = P.y - (o.y || 0), e = Math.max(0, y - (C.H || 1.5), -y); return Math.sqrt(a * a + b * b + e * e); }

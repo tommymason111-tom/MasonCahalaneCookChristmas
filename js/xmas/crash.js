@@ -73,7 +73,7 @@ export class Crash {
     for (const t of this.boxes) put(t); if (!P) return out;
     const turned = (h, c, s, b, y1, kind, more) => { const u = (b.x0 + b.x1) / 2, v = (b.z0 + b.z1) / 2; return { x: h.x + u * c + v * s, z: h.z - u * s + v * c, c, s, hw: (b.x1 - b.x0) / 2, hl: (b.z1 - b.z0) / 2, y1, kind, ...more }; };
     for (const h of P.homes || [...P.sq.values()].flatMap(s => s.homes)) { if (far(h, h.r + 12)) continue; const c = Math.cos(h.ry), s = Math.sin(h.ry), L = h.d.solids || []; for (const b of L.length ? L : [{ x0: -h.d.size[0] / 2, x1: h.d.size[0] / 2, z0: -h.d.size[1] / 2, z1: h.d.size[1] / 2 }]) if ((b.y0 || 0) < 1.2 && (b.y1 ?? 3) > 0.2) put(turned(h, c, s, b, b.y1 ?? 3, 'home', { h })); }
-    for (const e of P.cars || []) if (!far(e.was0 || e, 14) || !far(e, 14)) { if (!e.was0) { const K = kindOf(e.id); e.was0 = { x: e.x, z: e.z, c: e.c, s: e.s, y: e.y || 0, hw: K.W / 2, hl: K.L / 2 }; } out.C.push(e); }
+    for (const e of P.cars || []) if (!far(e.was0 || e, 14) || !far(e, 14)) { this.parked0(e); out.C.push(e); }
     const seen = new Set(), key = (b) => Math.round(b.x * 20) + ',' + Math.round(b.z * 20); for (const s of P.sq.values()) { if (Math.abs(s.x - x) > 60 || Math.abs(s.z - z) > 60) continue;
       for (const b of s.sol || []) { if (far(b, 30) || seen.has(b.id || key(b))) continue; seen.add(b.id || key(b)); if (!b.t) b.t = turned(b, b.c, b.s, b, b.y1, 'garden', { sol: b, sq: s }); put(b.t); }
       for (const p of s.posts) { if (far(p, REACH + 1) || seen.has(key(p))) continue; seen.add(key(p)); if (!p.t) p.t = { x: p.x, z: p.z, r: p.r, y1: 1, kind: 'post', post: p, sq: s }; out.O.push(p.t); }
@@ -199,8 +199,9 @@ export class Crash {
   chat(x, z) { if (this.t < this.lineT) return; let who = null, bd = 16; for (const p of this.g.cast) { const r = p.rag && p.rag.root; if (!r || p.active === false || p.down || !LINES[p.id]) continue; const d = Math.hypot(r.x - x, r.z - z); if (d < bd) { bd = d; who = p; } } if (!who) return; this.lineT = this.t + rnd(12, 20); const L = who.id === 'paul' && this.D.now && this.D.now.id === 'bmw' ? HIS : LINES[who.id]; who.say(L[Math.floor(Math.random() * L.length)], 3); }
 
   // ---------------------------------------------------------------- a parked car, hit for the first time: out of the park's picture, and one of its own from now on
+  parked0(e) { if (e.was0) return; const K = kindOf(e.id); e.was0 = { x: e.x, z: e.z, c: e.c, s: e.s, y: e.y || 0, hw: K.W / 2, hl: K.L / 2 }; }      // (where it was)
   wake(e) {
-    if (e.live) return e.live; const P = this.P; let L = null;
+    if (e.live) return e.live; const P = this.P; let L = null; if (P) this.parked0(e);
     const see = P && this.R.seein && this.R.seein.pieces(e.id); if (P) { const lot = P.lot(e.id, false); if (!lot) return null; L = new Loose(e.id, e.x, e.y || 0, e.z, Math.atan2(e.s, e.c)); L.floor = this.ground; L.e = e; const add = (l, col) => this.tinted(L, l, col); if (see) this.clear(L, see, e.col, add); else add(lot, e.col); e.live = L; e.g = 0; P.dirty = true; if (!(this.suns || (this.suns = [])).some(q => q.e === e)) { const q = { e, x: e.was0.x, z: e.was0.z, s: e.was0.s, c: e.was0.c, y: e.was0.y || 0 }; q.job = this.sunny(q); this.suns.push(q); }
       for (const s of P.sq.values()) for (const t of s.things) if (t.id === 'pc-reindeer' && !t.taken && Math.hypot(t.x - e.x, t.z - e.z) < 0.35) { const h = P.lot(t.id, false); if (h) { t.taken = true; L.horns = t; const n = L.out.children.length; add(h, t.col); L.hornsM = L.out.children.slice(n); } } this.ends(L); }
     else { L = this.street(e); if (!L) { e.kind = 'house'; return null; } }
