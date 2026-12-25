@@ -1,0 +1,31 @@
+cuwhackE 114s 
+clive true norman true in there: wilf,geoff,clive,norman
+playing You v Clive you
+one hand: norman lArmL 8 true | state you shots 0
+  said: nothing
+the trigger held down all through it: norman chest 8 true | state you shots 0
+both hands on it, the grip held: norman chest 8 true | state you shots 0
+the other way, quite gently: norman lArmR 5.88 true | state you shots 0   {21 ms}
+   sweeps 31 nearest 0.08 front hand on false all hits [{"id":"norman","cue":true,"part":"lArmR","s":5.88,"r":true,"what":"pool cue"}] cool -0.011111111111111252
+up over your head and down: norman head 7.54 true | state you shots 0
+Clive: clive uArmL 8 true | state you shots 0
+  said: norman: Outlook: unsettled, with a chance of you.
+pulled right back with the trigger down, and then swung round instead: nobody hit | state you shots 0
+  (it was pulled to 0.75)
+whose go: clive them
+Clive in the middle of his own go: clive uArmL 8 true | state them shots 1
+  said: norman: I was a weatherman. It'll be dark later. / clive: Careful, Charli. I've got a stick. / norman: Joan clapped when I missed. She said it was for trying. / clive: OI! Wrong end and wrong ball! / clive: Careful, Charli. I've got a stick. / norman: I like the clicky noise. I don't really mind who wins. / clive: Norman's won one game since 1994 and he's had it framed. / norman: Clive says it's the angles. I just hit it and say sorry. / clive: Safety shot. Very advanced. | then you
+over by the bar, 5.37 m off: cue in hand true game on true
+somebody at the bar (marge): marge uArmR 8 true | state you shots 1
+  said: clive: Your nan potted the black off the break once. She thought it was a liquorice. / norman: Your nan gave me a chocolate once. An orange one. I've never forgotten it. / clive: My granddaughter knitted this. She's forty. She's still learning. / norman: I won once. Third of May, 1994. A Tuesday. / clive: Leave them be. We've a game on.
+Nan is here true 
+cue in hand true on true You,Nan
+   Nan down: slap at SquadMember.slap (js/character.js:237:56) < at hit (js/xmas/ouch.js:92:77) < at c.slap (js/xmas/ouch.js:93:22) < at hit (js/xmas/main.js:521:187) < at K.o.hit (eval at evaluate (:311:30), <anonymous>:3:198)
+   Nan 0.75 m off, speakT 0.00 ko had 
+   Nan 1.57 m off, speakT 3.91 walk had 
+   Nan 1.44 m off, speakT 1.86 walk had 
+    [{"id":"joan","cue":false,"part":"lArmL","s":5.75,"r":true},{"id":"joan","cue":false,"part":"chest","s":3.07,"r":true}]
+six swings at Nan: 2 hits; she said marge: I've cancelled your jumper. / joan: I've had a chocolate. I'm ready. / clive: That was IN!
+left with false,false
+33 of 33 right; slowest picture 0.0 ms, average 3.9, over 13.9: 0
+cuwhackE 114s PROBLEMS 1 warning sharper: strips could not be checked
