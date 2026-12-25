@@ -1,7 +1,0 @@
-HRSS 32s first load: most 1524 MB at 7.0s (page 671, gpu 615, net 78, browser 137); page alone most 671, gpu 615; at the end 1524 (page 671)
-HRSS 32s first play: most 3759 MB at 21.2s (page 898, gpu 2437, net 94, browser 310); page alone most 1038, gpu 2455; at the end 3687 (page 875)
-HRSS 32s ready 7152 all in 7367
-HRSS 67s second load: most 1550 MB at 5.4s (page 739, gpu 555, net 101, browser 134); page alone most 988, gpu 614; at the end 1531 (page 664)
-HRSS 67s second play: most 3661 MB at 18.7s (page 889, gpu 2396, net 77, browser 284); page alone most 917, gpu 2397; at the end 3644 (page 896)
-HRSS 67s ready 5741 all in 5880
-HRSS 67s PROBLEMS 1 warning sharper: strips could not be checked
