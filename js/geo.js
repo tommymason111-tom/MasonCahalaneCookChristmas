@@ -1,6 +1,7 @@
 // Geometry helpers. Lots of coloured primitives get merged into ONE mesh with
 // vertex colours — that keeps draw calls tiny, which is what keeps the Quest at 72fps.
 import * as THREE from 'three';
+import './sunside.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
