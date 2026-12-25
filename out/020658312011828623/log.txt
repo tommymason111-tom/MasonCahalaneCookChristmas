@@ -1,2 +1,7 @@
-k6q 33s FAILED page.waitForFunction: Target crashed 
-k6q 33s PROBLEMS 1 CRASH
+k6q 33s vr true
+k6q 43s look never opened {"made":true,"worn":true,"L":["hero","teddy"]}
+k6q 54s press no hits
+k6q 59s by hand mighty
+k6q 60s one {"hits":0,"page":"moves","calls":321}
+k6q 61s off {"on":null,"page":"choose","L":["hero","teddy"]}
+k6q 61s no errors
