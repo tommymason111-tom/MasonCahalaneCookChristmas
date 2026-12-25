@@ -18,6 +18,7 @@ import { canAstc } from '../famtex.js';
 import { sharper, unzip } from '../sharper.js';
 import { careful } from './blackbox.js';
 import { SMALL_DEVICE } from '../letgo.js';
+import { bonesMoved } from '../turns.js';
 import { fetch } from '../line.js';      // (each in its turn)
 
 const TAU = Math.PI * 2, { sin, cos, abs, min, max, hypot, atan2, exp, sqrt, acos, random } = Math;
@@ -122,7 +123,7 @@ class Bones extends THREE.Skeleton {
   constructor(n) { const b = new THREE.Bone(); super([b]); this.boneMatrices = new Float32Array(this.side(n) ** 2 * 4); this.n = n; this.boneTexture = null; }
   side(n) { return Math.ceil(sqrt(n * 4) / 4) * 4; }
   computeBoneTexture() { const s = this.side(this.n), t = new THREE.DataTexture(this.boneMatrices, s, s, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; this.boneTexture = t; return this; }
-  update() { if (this.boneTexture) this.boneTexture.needsUpdate = true; }
+  update() { bonesMoved(this); }
 }
 
 export class Body {

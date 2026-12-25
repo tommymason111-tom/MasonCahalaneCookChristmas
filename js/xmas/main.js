@@ -20,7 +20,7 @@ import { passBy, rest } from '../still.js';
 import { SQUAD, SquadMember } from '../squad.js';
 import { Gait } from '../gait.js';
 import { mergeMaterialGroups, atlasSigns, settleMaterials, sortByShader } from '../perf.js';
-import { bothEyesAtOnce } from '../stereo.js';
+import { bothEyesAtOnce } from '../stereo.js'; import { inTurns } from '../turns.js';
 import { Far } from '../farcopy.js';
 import { Walls } from '../occlude.js';
 import * as quality from '../quality.js';
@@ -160,7 +160,7 @@ renderer.xr.setReferenceSpaceType('local-floor');
 renderer.xr.setFoveation(1); sortByShader(renderer);
 // (asking the chip whether each shader has a mistake in it makes everything wait for the answer: only in developer mode, where someone would read it)
 try { renderer.debug.checkShaderErrors = sessionStorage.getItem('xm_dev') === '1'; } catch (e) { renderer.debug.checkShaderErrors = false; }
-const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext());
+inTurns(renderer); const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext());
 // (the headset: the house's shaders, started from here on, long before the house wants them: shaderahead.js)
 const pickNow = () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick);      // (a phone has its own list, made behind the title page and the loading screen)
 const AHEADS = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick).place, how: () => (APP.lost || APP.away ? 'no' : window.XM && XM.allIn && !APP.busy && !waiting() ? 'in' : waiting() ? (renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : !APP.wait.choosing ? 'go' : APP.gotReady ? 'idle' : APP.wait.steady.moving ? 'hall' : 'still') : renderer.xr.isPresenting ? 'go' : 'title') }) : quality.PHONE && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => pickNow().place, how: () => (APP.lost || document.hidden ? 'no' : window.XM && XM.allIn && !APP.busy ? 'in' : 'title'), list: PHONELIST, blind: true, mode: () => pickNow().mode, busy: () => document.getElementById('menu').hidden, also: () => { const p = pickNow(); return p.me === 'jimmy' && p.mode === 'roam' ? [2, 3] : null; } }) : null; APP_API.shaders = AHEADS;
