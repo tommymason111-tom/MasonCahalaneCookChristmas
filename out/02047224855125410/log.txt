@@ -1,0 +1,16 @@
+LhallT 38s visit 1: picked to in 13.2 s
+LhallT 40s visit 1: click to first picture 84 ms
+LhallT 40s v1 0 first 3s: 85 pictures, gap middle 38.0 1in20 67 worst 180; own middle 4.5 1in20 13.9 worst 49; between middle 32.9 1in20 62
+LhallT 40s v1 1 start: 106 pictures, gap middle 31.9 1in20 60 worst 104; own middle 1.3 1in20 7.1 worst 11; between middle 30.4 1in20 59
+LhallT 40s v1 2 who: 111 pictures, gap middle 28.7 1in20 67 worst 107; own middle 1.5 1in20 7.5 worst 9; between middle 27.0 1in20 62
+LhallT 40s v1 3 house: 109 pictures, gap middle 29.3 1in20 72 worst 100; own middle 1.4 1in20 5.7 worst 11; between middle 26.6 1in20 70
+LhallT 40s v1 4 what: 80 pictures, gap middle 35.4 1in20 78 worst 137; own middle 1.4 1in20 9.9 worst 78; between middle 30.3 1in20 73
+LhallT 40s v1 5 lights: 456 pictures, gap middle 23.2 1in20 60 worst 149; own middle 1.1 1in20 5.6 worst 66; between middle 21.6 1in20 59
+LhallT 40s v1 6 in: 75 pictures, gap middle 30.2 1in20 51 worst 67; own middle 14.9 1in20 26.2 worst 36; between middle 13.9 1in20 29
+LhallT 40s longest: 180(49) vr-session>hall-all +0.1, 149(30) sent>sent +28.2, 137(2) begun>begun +14.5, 107(3) photos>photos +8.3, 104(1) hall-all>hall-all +4.3, 103(29) warm-geo>warm-geo +26.0, 101(1) sent>sent +28.0, 100(1) warm-tex>warm-tex +12.8, 97(5) details>details +21.5, 96(5) photos>photos +10.2, 94(2) begun>begun +14.4, 94(66) rehearsed>vr-frame +29.6, 93(6) hall-all>hall-all +6.5, 90(6) details>details +22.4, 89(1) sent>sent +28.5, 88(3) warm-tex>warm-tex +13.5, 87(2) details>details +10.8, 84(6) warm-geo>warm-geo +25.9, 84(0) atlas>atlas +6.7, 83(5) sent>sent +29.0, 83(6) atlas>atlas +19.8, 82(2) hall-all>hall-all +0.3
+LhallT 41s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:39081/js/pace.js?v=33d9be3916:35:43)
+    at step (http://localhost:39081/js/pace.js?v=33d9be3916:42:32)
+    at feed (http://localhost:39081/js/pace.js?
