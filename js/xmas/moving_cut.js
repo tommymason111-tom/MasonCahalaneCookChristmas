@@ -8,10 +8,12 @@
 //     .park()        it's stopped somewhere else (a lid left up): the room's own is put where the copy's got to and drawn again, so it's back to costing nothing. False if it can't be
 import * as THREE from 'three';
 const _a = new THREE.Vector3(), no = () => {};
+// (its full shape: from right across the park a headset has a lighter copy of it up, with the same corners and a list of its own. farcopy.js)
+export const full = (m) => { const F = globalThis.XM && globalThis.XM.far, r = F && F.list && F.list.find(q => q.o === m); return r ? r.near : m.geometry; };
 // (it can take a few thousandths of a second for a big thing, so it's done a bit at a time while you're walking up to it: cutting() stops for breath, cutOut() does the lot)
 export function cutOut(...a) { const w = cutting(...a); let r = w.next(); while (!r.done) r = w.next(); return r.value; }
 export function* cutting(m, from, to, back, boxes, at, parent, paint, slice = false) {
-  const g = m.geometry, I = g.index; if (!I) return null; const ix = I.array, P = g.attributes.position, seek = (v) => { let a = 0, b = ix.length; while (a < b) { const c = (a + b) >> 1; if (ix[c] < v) a = c + 1; else b = c; } return a; }, a0 = seek(from), a1 = seek(to), e = 0.0012;
+  const g = full(m), I = g.index; if (!I) return null; const ix = I.array, P = g.attributes.position, seek = (v) => { let a = 0, b = ix.length; while (a < b) { const c = (a + b) >> 1; if (ix[c] < v) a = c + 1; else b = c; } return a; }, a0 = seek(from), a1 = seek(to), e = 0.0012;
   // which of its corners are in one of the boxes, and only whole pieces of the model (one that's partly in is what this is fixed to)
   const n = to - from, inn = new Uint8Array(n), par = new Int32Array(n), root = (a) => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; }, key = new Map(), x0 = P.getX(from), y0 = P.getY(from), z0 = P.getZ(from);
   for (let i = 0; i < n; i++) { if (i % 256 === 255) yield; _a.fromBufferAttribute(P, from + i); const k = ((Math.round((_a.x - x0) * 8000) + 65536) * 131072 + Math.round((_a.y - y0) * 8000) + 65536) * 131072 + Math.round((_a.z - z0) * 8000) + 65536, had = key.get(k); if (had === undefined) { key.set(k, i); par[i] = i; } else par[i] = had; _a.applyMatrix4(back); for (const b of boxes) if (_a.x >= b[0] - e && _a.y >= b[1] - e && _a.z >= b[2] - e && _a.x <= b[3] + e && _a.y <= b[4] + e && _a.z <= b[5] + e) { inn[i] = 1; break; } }
