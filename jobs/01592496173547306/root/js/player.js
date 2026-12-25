@@ -839,7 +839,7 @@ export class Player {
     this.wristTex = new THREE.CanvasTexture(this.wristCanvas);
     this.wristTex.colorSpace = THREE.SRGBColorSpace;
     this.wristTex.generateMipmaps = false; this.wristTex.minFilter = THREE.LinearFilter;
-    const mat = new THREE.MeshBasicMaterial({ map: this.wristTex, transparent: true, depthWrite: false, toneMapped: false });      // (it's blank in this game: writing its depth cut a square out of any smoke behind it)
+    const mat = new THREE.MeshBasicMaterial({ map: this.wristTex, transparent: true, toneMapped: false });
     this.wrist = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.075), mat);
     this.wrist.renderOrder = 5;
     this.wristParent = null;
