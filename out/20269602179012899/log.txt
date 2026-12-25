@@ -1,5 +1,0 @@
-cuwristZ 41s 
-on the wrist: [["Both hands","Other hand near the front of the cue","Hold the trigger, pull back, let go"]]   {18 ms}
-open false 0.00   {23 ms}
-playing Clive: [["Both hands","Other hand near the front of the cue","Hold the trigger, pull back, let go"],["Pool","You break. Hit it hard!","Hold the trigger, pull back, let go"]]
-cuwristZ 41s PROBLEMS 1 warning sharper: strips could not be checked
