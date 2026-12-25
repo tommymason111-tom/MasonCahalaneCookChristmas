@@ -7,12 +7,15 @@
 //   ZIP      point at any spot, near or far, and squeeze the grip: straight there, up and over whatever's between, and stood on top of it
 //   CLIMB    hands on a wall and squeeze: tinsel_climb.js
 //   FLIP     jump, in the air: up he goes again, head over heels with tinsel whirling round him. (In a headset you never go over yourself, only the tinsel does; on a screen you see the whole world go round)
+//   YANK     point at something to eat or drink and pull the trigger: it's whipped into your hand
+//   BAUBLES  point anywhere downwards and pull the trigger: a bauble bomb. Whoever's near when it bursts is done up like a tree (tinsel_more.js, and the yank, and dressing a room)
+//   DRESS    both arms straight out to the sides, and both triggers: the whole room's dressed, or the car you're looking at
 //   PARCEL   point at somebody and pull the trigger: round and round them it goes, and there's a bow
 // In the headset you're moved through the air smoothly and never turned or tipped.
 import * as THREE from 'three';
 import { Rope, plan, HOLD } from './tinsel_rope.js';
 import { tinselGeo, ropeMat, coilMat, baubleGeo, baubleTex } from './tinsel_look.js';
-import { Parcels } from './tinsel_parcel.js'; import { Climb } from './tinsel_climb.js';
+import { Parcels } from './tinsel_parcel.js'; import { Climb } from './tinsel_climb.js'; import { spot } from './spot.js'; import { More } from './tinsel_more.js';
 import { fxBus } from '../../audio.js'; import { KINDS } from '../../levels/park_treeshape.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _p = { x: 0, y: 0, z: 0 }, _d = { x: 0, y: 0, z: 0, fx: 0, fz: 0 }, _hit = { d: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0 }, clamp = THREE.MathUtils.clamp, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -53,36 +56,43 @@ class Sound {
 
 export default class Tinsel {
   static info = { id: 'tinsel', moves: [
-    { id: 'swing', name: 'SWING', big: true, hold: true, how: { vr: 'Point up and ahead, and hold the trigger. Let go on the way up!', phone: 'Hold SWING. Let go on the way up!', pc: 'Hold it down. Let go on the way up!' } },
-    { id: 'zip', name: 'ZIP', big: true, how: { vr: 'Point at any spot and squeeze the grip', phone: 'Look at any spot and tap ZIP', pc: 'Look at any spot and press it' } },
-    { id: 'climb', name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
-    { id: 'flip', name: 'FLIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } },
-    { id: 'parcel', name: 'PARCEL', big: true, secs: 1.2, how: { vr: 'Point at somebody and pull the trigger', phone: 'Look at somebody and tap PARCEL', pc: 'Look at somebody and press it' } },
-    { id: 'reel', name: 'PULL IN', how: { vr: 'Squeeze the grip as you swing, to go faster', phone: 'Push the stick forwards as you swing', pc: 'Hold W as you swing, to go faster' } }] };
+    { id: 'swing', key: 'X', name: 'SWING', big: true, hold: true, how: { vr: 'Point up and ahead, and hold the trigger. Let go on the way up!', phone: 'Hold SWING. Let go on the way up!', pc: 'Hold it down. Let go on the way up!' } },
+    { id: 'zip', key: 'C', name: 'ZIP', big: true, how: { vr: 'Point at any spot and squeeze the grip', phone: 'Look at any spot and tap ZIP', pc: 'Look at any spot and press it' } },
+    { id: 'climb', press: false, name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
+    { id: 'flip', press: false, name: 'FLIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } },
+    { id: 'parcel', key: 'V', name: 'PARCEL', big: true, secs: 1.2, how: { vr: 'Point at somebody and pull the trigger', phone: 'Look at somebody and tap PARCEL', pc: 'Look at somebody and press it' } },
+    { id: 'bauble', name: 'BAUBLE BOMB', key: 'B', secs: 0.5, how: { vr: 'Point down at the ground, or at a table, and pull the trigger', phone: 'Look where you want it and tap', pc: 'Look where you want it and press B' } },
+    { id: 'yank', name: 'YANK', key: 'G', how: { vr: 'Point at something to eat or drink and pull the trigger', phone: 'Look at something to eat or drink and tap', pc: 'Look at something to eat or drink and press G' } },
+    { id: 'dress', name: 'DRESS IT UP', key: 'H', secs: 2, how: { vr: 'Arms straight out to the sides, and both triggers: the room, or the car in front of you', phone: 'In a room, or looking at a parked car', pc: 'In a room, or looking at a parked car' } },
+    { id: 'reel', press: false, name: 'PULL IN', how: { vr: 'Squeeze the grip as you swing, to go faster', phone: 'Push the stick forwards as you swing', pc: 'Hold W as you swing, to go faster' } }] };
 
-  constructor(H) { this.H = H; this.rope = new Rope(); this.plan = { x: 0, y: 0, z: 0, L: 0, hx: 0, hz: 0, low: 0 }; this.by = null; this.keep = V(); this.first = true; this.lean = { reel: 0, sx: 0, sz: 0 }; this.t = 0; this.hook = V(); this.high = V(); this.real = 0; this.zipping = null; this.sound = new Sound(); this.climb = new Climb(H, this); this.cur = [null, null]; this.flips = 0; this.spin = 0; this.hoopT = 0; this.aimT = 0; this.aimI = 1; this.buzzT = 0; this.fell = 0;
+  constructor(H) { this.H = H; this.rope = new Rope(); this.plan = { x: 0, y: 0, z: 0, L: 0, hx: 0, hz: 0, low: 0 }; this.by = null; this.keep = V(); this.first = true; this.lean = { reel: 0, sx: 0, sz: 0 }; this.t = 0; this.hook = V(); this.high = V(); this.real = 0; this.zipping = null; this.sound = new Sound(); this.climb = new Climb(H, this); this.more = new More(H, this); this.wide = [false, false]; this.cur = [null, null]; this.flips = 0; this.spin = 0; this.hoopT = 0; this.aimT = 0; this.aimI = 1; this.buzzT = 0; this.fell = 0;
     const B = this.B = H.body, T = this; this.world = { get outer() { return H.g.room.outer || H.g.room.bounds; }, top(x, z) { return T.indoors ? B.floor(x, z) : B.top(x, z); } }; this.tick = (p, v, dt) => this.step(p, v, dt); }
   async load() {
     const H = this.H, S = H.g.scene; this.geo = tinselGeo(2600, 90, 46); this.bg = baubleGeo(); this.bm = new THREE.MeshStandardMaterial({ map: this.bt = baubleTex(), roughness: 0.28, metalness: 0.35 }); this.lines = []; for (let i = 0; i < MANY; i++) { const l = new Line(this.geo, this.bg, this.bm); this.lines.push(l); S.add(l.mesh, l.bauble); }
     // where it'd go: a small ring of foil on the spot
     { const g = new THREE.RingGeometry(0.16, 0.2, 40), c = this.mark = new THREE.Mesh(g, this.mm = new THREE.MeshBasicMaterial({ color: 0xdff7e8, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); c.visible = false; c.renderOrder = 12; c.userData.live = true; c.name = 'tinsel: the spot'; c.raycast = () => {}; S.add(c); }
-    this.parcels = new Parcels(H, this); await this.parcels.load();
+    this.parcels = new Parcels(H, this); await this.parcels.load(); await this.more.load();
     { const m = this.hoop = new THREE.Mesh(this.parcels.geo, this.hm = coilMat()); this.hm.uniforms.uTurns.value = 2.2; m.visible = false; m.frustumCulled = false; m.userData.live = true; m.name = 'tinsel: a flip'; m.raycast = () => {}; S.add(m); }
     const all = new THREE.Group(); all.add(...[this.lines[0].mesh, this.lines[0].bauble, this.mark, this.hoop].map(m => { const q = new THREE.Mesh(m.geometry, m.material); q.frustumCulled = false; return q; })); await H.ready(all); all.clear(); }
   on() { this.live = true; }
-  off() { this.live = false; this.let(true); this.zipping = null; if (this.B.rope === this.tick) this.B.rope = null; this.sound.stop(); this.climb.free(); if (this.lines) for (const l of this.lines) { l.gone(); l.mesh.removeFromParent(); l.bauble.removeFromParent(); } for (const m of [this.mark, this.hoop]) if (m) m.removeFromParent(); this.parcels && this.parcels.off();
+  off() { this.live = false; this.let(true); this.zipping = null; if (this.B.rope === this.tick) this.B.rope = null; this.sound.stop(); this.climb.free(); this.more.off(); if (this.lines) for (const l of this.lines) { l.gone(); l.mesh.removeFromParent(); l.bauble.removeFromParent(); } for (const m of [this.mark, this.hoop]) if (m) m.removeFromParent(); this.parcels && this.parcels.off();
     for (const o of [this.geo, this.bg, this.bm, this.bt, this.mm, this.hm, this.mark && this.mark.geometry, ...(this.lines || []).map(l => l.mat)]) if (o) o.dispose(); }
   get indoors() { const R = this.H.g.room, P = this.B.pos; return !!(R.indoors && R.indoors(P.x, P.z)) && P.y - this.B.floor(P.x, P.z) < 2.6; }
 
   // ---------------------------------------------------------------- what's pressed
   press(h, k) {
-    if (k === 'grip' && this.by !== h && this.climb.grab(h)) return true; if (k === 'trigger') { const c = this.parcels.aimed(h); if (c) { this.parcels.wrap(c, h); return true; } this.swing(h); return true; }
+    if (k === 'grip' && this.by !== h && this.climb.grab(h)) return true; if (k === 'trigger') { 
+      // (both arms straight out to the sides is dressing the place: it waits for the other trigger. In the air, everything's a swing)
+      if (!this.flying) { if (this.sideways(h) && this.sideways(this.H.hands[1 - h.i])) { this.wide[h.i] = true; if (this.wide[1 - h.i]) { this.wide[0] = this.wide[1] = false; this.more.all(h); } return true; } const c = this.parcels.aimed(h); if (c) { this.parcels.wrap(c, h); return true; } const it = this.more.thing(h.palm, h.aim); if (it) return this.more.yank(it, h); if (h.aim.y < -0.12) return this.more.bomb(h, h.palm, h.aim); } else { const c = h.aim.y < 0.1 && this.parcels.aimed(h, h.palm, h.aim, 0.03); if (c) { this.parcels.wrap(c, h); return true; } }
+      this.swing(h); return true; }
     if (this.by === h) { this.lean.reel = 1; this.H.lit('reel', true); return true; } this.zip(h, h.palm, h.aim); return true; }
-  release(h, k) { if (k === 'grip' && this.climb.drop(h)) return; if (k === 'trigger') { if (this.by === h) this.let(); } else if (this.by === h || this.lean.reel) { this.lean.reel = 0; this.H.lit('reel', false); } }
+  sideways(h) { const L = this.H.look, l = Math.hypot(L.x, L.z) || 1; return h.here && h.out > 0.6 && Math.abs(h.dir.y) < 0.4 && (h.dir.x * L.x + h.dir.z * L.z) / l < 0.4 && (-L.z * h.dir.x + L.x * h.dir.z) * (h.i ? 1 : -1) > 0; }
+  release(h, k) { this.wide[h.i] = this.wide[h.i] && k !== 'trigger'; if (k === 'grip' && this.climb.drop(h)) return; if (k === 'trigger') { if (this.by === h) this.let(); } else if (this.by === h || this.lean.reel) { this.lean.reel = 0; this.H.lit('reel', false); } }
   button(id, down) {
     const H = this.H, h = H.hands[this.turn ? 0 : 1];
     if (id === 'flip') return down ? this.flip() : true; if (id === 'swing') { if (down) { this.turn = !this.turn; this.swing(h); } else this.let(); return true; }
-    if (!down) return true; if (id === 'zip') return this.zip(H.hands[1], H.eye, H.look); if (id === 'parcel') { const c = this.parcels.aimed(H.hands[1], H.eye, H.look, 0.35); if (!c) return false; this.parcels.wrap(c, H.hands[1]); return true; } return false; }
+    if (!down) return true; if (id === 'zip') return this.zip(H.hands[1], H.eye, H.look); if (id === 'parcel') { const c = this.parcels.aimed(H.hands[1], H.eye, H.look, 0.35); if (!c) return false; this.parcels.wrap(c, H.hands[1]); return true; } if (id === 'bauble') return this.more.bomb(H.hands[1], _b.copy(H.hands[1].palm), H.look); if (id === 'yank') { const it = this.more.thing(H.eye, H.look); return it ? this.more.yank(it, H.hands[1]) : false; } if (id === 'dress') return this.more.all(null); return false; }
 
   // a line for that hand: a spare one, or whichever's been left hanging longest
   shoot(h, to) { const old = this.cur[h.i]; if (old && old.on) old.drop(); let l = this.lines.find(q => q.free); if (!l) { l = null; for (const q of this.lines) if (!q.on && (!l || q.t < l.t)) l = q; } if (!l) return null; if (l.mode) l.gone(); l.shoot(h, to); return this.cur[h.i] = l; }
@@ -133,12 +143,7 @@ export default class Tinsel {
     let up = clamp(far * 0.07, 0.35, 3); for (let i = 1; i < 14; i++) { const e = i / 14, y = this.world.top(P.x + (to.x - P.x) * e, P.z + (to.z - P.z) * e) + 0.5 - (P.y + (to.y - P.y) * e), b = 4 * e * (1 - e); if (y > up * b) up = Math.min(14, y / b); }
     this.zipping = { x0: P.x, y0: P.y, z0: P.z, x1: to.x, y1: to.y, z1: to.z, up, t: 0, T: clamp(0.5 + far / 21, 0.6, 2.6), h, stuck: 0 }; this.hook.set(to.x, to.y + 0.25, to.z); this.shoot(h, this.hook); this.real = 1;
     if (B.air !== 'swing' || B.grounded) { B.push(_a.set(0, 1, 0)); B.mode('swing'); } B.grounded = false; B.rope = this.tick; this.first = true; this.flying = true; this.keep.set(0, 0.5, 0); H.buzz(h, 0.7, 50); this.sound.bells(true, 1.2, 7); H.noise('zip', null, 0.7); H.did('zip'); return true; }
-  // where that'd put you: on top of what's pointed at
-  spot(from, way, out) {
-    const c = this.B.ray(from, way, FAR, _hit); if (c) out.set(c.x, c.y, c.z); else if (way.y < 0.35 && !this.indoors) { out.copy(from).addScaledVector(way, 26); out.y = this.world.top(out.x, out.z); } else return null;
-    if (c && Math.abs(c.ny) < 0.5) { const y = this.world.top(c.x - c.nx * 0.55, c.z - c.nz * 0.55); if (!this.indoors && y > c.y - 0.3 && y - c.y < 9) { out.set(c.x - c.nx * 0.55, y, c.z - c.nz * 0.55); } else { out.x += c.nx * 0.5; out.z += c.nz * 0.5; out.y = this.world.top(out.x, out.z); } }
-    else { if (c && c.ny < -0.5) { out.x -= way.x * 0.4; out.z -= way.z * 0.4; } out.y = Math.max(this.world.top(out.x, out.z), this.B.floor(out.x, out.z)); }
-    const O = this.world.outer; if (O) { out.x = clamp(out.x, O.x0 + 1, O.x1 - 1); out.z = clamp(out.z, O.z0 + 1, O.z1 - 1); } return out; }
+  spot(from, way, out) { return spot(this.H, from, way, FAR, out); }
   zoom(P, v, dt) { const Z = this.zipping; Z.t += dt; const e1 = clamp(Z.t / Z.T, 0, 1), e = e1 * e1 * e1 * (e1 * (e1 * 6 - 15) + 10), k = 1 / Math.max(dt, 1e-3) * Math.min(1, dt * 14 + ease(Z.t * 4)); _a.set(Z.x0 + (Z.x1 - Z.x0) * e, Z.y0 + (Z.y1 - Z.y0) * e + Z.up * 4 * e * (1 - e) + 0.02, Z.z0 + (Z.z1 - Z.z0) * e); v.set((_a.x - P.x) * k, (_a.y - P.y) * k, (_a.z - P.z) * k); const l = v.length(); if (l > 44) v.multiplyScalar(44 / l);
     if (_a.distanceTo(P) > 2.2) Z.stuck += dt; if (Z.t >= Z.T || Z.stuck > 0.3) { this.zipping = null; if (Z.stuck > 0.3) v.multiplyScalar(0.3); else v.set(0, -0.5, 0); this.rope.kick = 0; { const l = this.cur[Z.h.i]; if (l) l.drop(); } this.H.buzz(Z.h, 0.4, 40); } }
 
@@ -155,7 +160,7 @@ export default class Tinsel {
       // (what it's caught on's low, or you've come up to it: the tinsel whips on up to a bauble)
       if (this.real === 1 && this.rope.t > 0.3) { const dy = this.hook.y - H.eye.y, d = this.hook.distanceTo(H.eye); if (dy < d * 0.2 || d < 3) { this.real = 0.99; const l = this.cur[h.i]; if (l) l.pop(this.high); } } if (this.real > 0 && this.real < 1) this.real = Math.max(0, this.real - dt * 4); if (this.real < 1 && this.cur[h.i]) this.cur[h.i].end.lerpVectors(this.high, this.hook, ease(this.real));
       if (this.rope.ripe) { if ((this.buzzT -= dt) <= 0) { this.buzzT = 0.11; H.buzz(h, this.ripeSaid ? 0.45 : 0.8, 35); this.ripeSaid = true; } } }
-    for (const l of this.lines) l.update(dt, this.t, this.rope.on || this.zipping ? this.rope.on ? this.rope.taut : 1 : 0.4); this.whirl(dt); this.aiming(dt); this.parcels.update(dt); }
+    for (const l of this.lines) l.update(dt, this.t, this.rope.on || this.zipping ? this.rope.on ? this.rope.taut : 1 : 0.4); this.whirl(dt); this.aiming(dt); this.parcels.update(dt); this.more.update(dt); }
   // where a squeeze would zip you to, while your arm's held out at something (a hand at a time, a dozen times a second)
   aiming(dt) {
     const H = this.H, m = this.mark; if ((this.aimT -= dt) > 0) return; this.aimT = 0.08; const xr = H.xr; let h = H.hands[this.aimI], ok = (!this.flying || !this.rope.on) && !this.climb.on; if (xr) { const o = H.hands[1 - this.aimI], good = (q) => q.here && q.out > 0.55 && !q.full && !q.trigger && !q.grip; if (!good(h)) { if (good(o)) { this.aimI = 1 - this.aimI; h = o; } else ok = false; } } else ok = ok && this.flying !== true;
