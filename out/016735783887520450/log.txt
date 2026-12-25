@@ -1,0 +1,18 @@
+d_easy4 22s console sharper: strips could not be checked
+d_easy4 49s up {"state":"here","ms":27648,"worst":44.7,"over40":1,"head":1.62}
+d_easy4 52s hotchocolate 0 glass | Get a red mug |  hand |  
+d_easy4 54s hotchocolate 1 drop | Open the hot chocolate tin |  hand |  
+d_easy4 54s hotchocolate 1  | Tip it into the mug | auto  | cocoaspoon (waiting)
+d_easy4 56s hotchocolate 2 pour | Pick up the milk |  hand |  
+d_easy4 56s hotchocolate 2  | Pour it into the steel milk jug | auto  | milk (waiting)
+d_easy4 60s hotchocolate 3 steam | Pick up the steel milk jug |  hand |  
+d_easy4 60s hotchocolate 3  | Hold it up to the steam pipe | auto  | pot (waiting)
+d_easy4 65s hotchocolate 4 strain |  |  hand |  
+d_easy4 67s hotchocolate 4 strain | Pick up the steel milk jug |  hand |  
+d_easy4 67s hotchocolate 4  | Pour it into the mug | auto  | pot (waiting)
+d_easy4 70s hotchocolate 5 stir | Pick up the spoon |  hand |  
+d_easy4 71s hotchocolate 5  | Stir it round | auto  | spoon (waiting)
+d_easy4 74s hotchocolate 6 drop | Pick up the squirty cream |  hand |  
+d_easy4 74s hotchocolate 6  | Squirt it all over the top | auto  | cream (waiting)
+d_easy4 77s hotchocolate 6 drop | Lift the lid off the marshmallows |  hand |  
+d_easy4 77s hotchocolate 6  | Float them on the top | auto  | mallows (waiting)

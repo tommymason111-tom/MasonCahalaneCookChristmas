@@ -1,1 +1,60 @@
 d_hand1 18s console sharper: strips could not be checked
+d_hand1 42s up {"state":"here","ms":24949,"worst":65.1,"over40":1,"head":1.62}
+d_hand1 43s espressomartini 0 glass | Get a cocktail glass | took
+d_hand1 44s espressomartini 0 glass | Stand it on the black mat | stood
+d_hand1 45s espressomartini 1 ice | Lift the lid off the ice | opened
+d_hand1 45s espressomartini 1 ice | Pick up the ice scoop | took
+d_hand1 60s espressomartini 1 ice | Push the scoop into the ice | scooped 7
+d_hand1 62s espressomartini 1 ice | Tip it into the shaker | tipped 3,3
+d_hand1 63s espressomartini 1 ice | Lovely! That's plenty | tipped 0,5
+d_hand1 63s espressomartini 2 optic | Pick up the shaker | took
+d_hand1 66s espressomartini 2 optic | Push it up under the vodka | measured
+d_hand1 66s espressomartini 3 pour |  | waiting
+d_hand1 66s espressomartini 3 pour | Put the ice scoop down first | let go left
+d_hand1 66s espressomartini 3 pour | Pick up the coffee liqueur | took
+d_hand1 68s espressomartini 3 pour | Tip it over the shaker | half 0.50
+d_hand1 69s espressomartini 3 pour | Keep pouring... | poured
+d_hand1 69s espressomartini 4 brew |  | waiting
+d_hand1 69s espressomartini 4 brew | Put the coffee liqueur down first | let go left
+d_hand1 70s espressomartini 4 brew | Get the little coffee cup | took
+d_hand1 70s espressomartini 4 brew | Stand it under the left-hand spout | stood
+d_hand1 71s espressomartini 4  | Press the orange button | pressed
+d_hand1 73s espressomartini 4  | Here it comes... | waited
+d_hand1 74s espressomartini 4  | Here it comes... | waited
+d_hand1 74s espressomartini 4  | Here it comes... | waited
+d_hand1 75s espressomartini 4  | Here it comes... | waited
+d_hand1 75s espressomartini 5 strain | Pick up the little coffee | took
+d_hand1 77s espressomartini 5 strain | Pour it into the shaker | half 0.51
+d_hand1 77s espressomartini 5 strain | Keep pouring... | poured
+d_hand1 77s espressomartini 6 lid |  | waiting
+d_hand1 77s espressomartini 6 lid | Put the little coffee cup down first | let go left
+d_hand1 78s espressomartini 6 lid | Pick up the shaker's lid | took
+d_hand1 79s espressomartini 6 lid | Put the lid on the shaker | lid true
+d_hand1 79s espressomartini 6  | Pick up the shaker | took
+d_hand1 80s espressomartini 6  | SHAKE IT! | shook 0.20
+d_hand1 81s espressomartini 6  | SHAKE IT! | shook 0.42
+d_hand1 82s espressomartini 6  | SHAKE IT! | shook 0.64
+d_hand1 82s espressomartini 6  | SHAKE IT! | shook 0.86
+d_hand1 83s espressomartini 6  | SHAKE IT! | shook 0.00
+d_hand1 84s espressomartini 7 strain |  | half 0.00
+d_hand1 85s espressomartini 7 strain | Pull the lid off | off
+d_hand1 86s espressomartini 7 strain | Keep pouring... | poured
+d_hand1 86s espressomartini 7 drop |  | waiting
+d_hand1 87s espressomartini 7 drop | Pick up three coffee beans | took
+d_hand1 88s espressomartini 7 drop | Drop them on the top | dropped
+d_hand1 88s espressomartini 8  | There you are: an espresso martini! | took
+d_hand1 88s espressomartini MADE {"M":false,"done":1,"held":[null,"barDrink_stem"],"full":0.86,"on":["beans"],"cubes":0,"worst":57.5,"over40":1,"avg":7.2,"frames":2086}
+d_hand1 91s mojito 0 glass | Get a tall glass | took
+d_hand1 91s mojito 0 glass | Stand it on the black mat | stood
+d_hand1 91s mojito 1 drop | Pick up a sprig of mint | took
+d_hand1 92s mojito 1 drop | Drop it into the glass | dropped
+d_hand1 93s mojito 1 drop | Pick up a wedge of lime | took
+d_hand1 94s mojito 1 drop | Drop it into the glass | dropped
+d_hand1 94s mojito 2 pour | Pick up the sugar syrup | took
+d_hand1 95s mojito 2 pour | Tip it over the glass | half 0.50
+d_hand1 96s mojito 2 pour | Keep pouring... | poured
+d_hand1 96s mojito 3 muddle |  | waiting
+d_hand1 97s mojito 3 muddle | Pick up the wooden masher | took
+d_hand1 98s mojito 3 muddle | Put the masher in the glass | squashed 0.00
+d_hand1 99s mojito 4 ice | Lift the lid off the ice | opened
+d_hand1 99s mojito 4 ice | Pick up the ice scoop | took
