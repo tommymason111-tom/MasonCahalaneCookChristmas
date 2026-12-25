@@ -1,0 +1,2 @@
+import {nearestFirst} from '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/ride/js/nearest.js';
+let bad=0,n=0;for(let k=0;k<4000;k++){const m=(Math.random()*(k%7?300:3000))|0,L=Array.from({length:m},(_,i)=>({d:k%3?Math.random()*50:Math.round(Math.random()*20),i}));const A=L.slice().sort((p,q)=>p.d-q.d),B=L.slice();B.push({d:-5});nearestFirst(B,m);n+=m;for(let i=0;i<m;i++)if(A[i]!==B[i]){bad++;break}}console.log(n,'things in 4000 lists,',bad,'lists different');
