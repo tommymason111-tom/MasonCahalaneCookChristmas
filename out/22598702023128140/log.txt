@@ -1,0 +1,13 @@
+plg_q 11s AFTER SAYS sharper: strips could not be checked
+plg_q 28s AFTER the door 
+plg_q 28s AFTER in hero true warmed undefined t 1.1 xr true in false
+plg_q 148s AFTER QUIET warmed going after 120.0 s, 4327 pictures, usual 14.4, over 13.9: 2424, slowest 53.0@22620(game 30.0 draw 23.0 tx 16) 50.6@59203(game 22.5 draw 28.1 tx 19 geo 2) 49.5@105502(game 40.0 draw 9.5 tx 17) 48.0@39836(game 9.5 draw 38.5 tx 18) 47.8@77228(game 9.6 draw 38.2 tx 19) 44.5@59247(game 31.8 draw 12.7 tx 19) 43.0@77344(game 20.5 draw 22.5 tx 19) 42.7@2492(game 27.8 draw 14.9 tx 17), began at 0.8 s, gaps over 25: 2220, longest gaps 96@100051 92@34540 88@39836 87@20070 84@59305 82@19847, army false, shaders 333 > 366, stages shaders 6546, files 0, mighty 0, tinsel 52843
+plg_q 148s AFTER longest pieces 513.8 brawl.js:58<brawl.js:56<brawl.js:35 | 478.6 piccache.js:128<ragdoll.js:494<ragdoll.js:484 | 432.1 made.js:22<antics_props.js:113<antics.js:41 | 407.5 moves.js:64<life.js:247<main.js:1073 | 313.4 fleet.js:27<round.js:55 | 287.4 piccache.js:128<ragdoll.js:494<ragdoll.js:484 | 244.2 snow_look.js:10<snow_look.js:7<snow.js:33 | 74.7 antics_props.js:113<antics.js:41<antics.js:273 | 63.9 moves.js:64<life.js:247<main.js:1073 | 47.9 moves.js:64<life.js:247<main.js:1073 | 20.9 moves.js:64<life.js:247<main.js:1073 | 5.5 fleet.js:27<fleet.js:28<round.js:55 | 5.1 brawl_things.js:30<brawl.js:58 | 4.6 fleet.js:30<round.js:55
+plg_q 148s AFTER the suits, seconds since the hero file woke  | asks MeshStandardMaterial 38.6-58.3, suit: ahead 65.9-77.1, suit: ahead 89.2-102.4
+plg_q 148s AFTER what was slow at the chip 17.8s 7 ms ,,,MeshPhongMaterial,Mesh,43992,0 tx, | 19.9s 7 ms ,loose-batch,,things: glass,Mesh,2686,1 tx, | 34.5s 6 ms ,park: thing,park,the park plants,Mesh,153,0 tx, | 36.2s 6 ms ,the house plants,,the house plants,Mesh,1188,0 tx, | 40.5s 6 ms ,food batch,,things,Mesh,804,0 tx,1024/1024 | 78s 7 ms ,park: yellow1 near,park,park,Mesh,9743,0 tx, | 78.1s 5 ms ,,,MeshLambertMaterial,Mesh,4752,0 tx,512/512 | 104s 6 ms ,,,MeshPhongMaterial,Mesh,99,0 tx,
+plg_q 148s AFTER the walls, pieces over 2 ms 
+plg_q 148s AFTER his own calls over 1.5 ms 
+plg_q 148s AFTER kept geometries 488 pictures 400 programs 181
+plg_q 148s AFTER which {"tricks":true} tier undefined extras sugar mincepie party globe
+plg_q 170s BEFORE the door 
+plg_q 170s BEFORE in hero true warmed undefined t 1.1 xr true in false
