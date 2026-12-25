@@ -1,0 +1,14 @@
+# how much light falls on the walls, floor and ceiling of each room, from the light file itself: python roomlight.py <game folder> <place>
+import sys,json,struct,io,numpy as np; from PIL import Image
+R,P=sys.argv[1:3]; d=open(f'{R}/assets/light/{P}.lit','rb').read(); n=struct.unpack('<I',d[:4])[0]; j=json.loads(d[4:4+n]); b=d[4+n:]; p=j['pic']; im=np.asarray(Image.open(io.BytesIO(b[p['at']:p['at']+p['len']])).convert('RGB'))/255.; E=np.where(im<=.04045,im/12.92,((im+.055)/1.055)**2.4)*p['k']; L=E@[.3,.55,.15]
+S='/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad'; m=json.load(open(f'{S}/t/fir/tools/light/work/{P}.json' if P=='tewkes' else f'{S}/t/tewkes/tools/light/work/{P}.json')); print(j['box'], p['k'], 'rects', len(m['rects']))
+for r in m['rects']:
+    q=[float(v) for v in r[-4:]]; o={'wall':[], 'floor':[], 'ceil':[]}; col=[]
+    for c in j['charts']:
+        ax,sg,at=c[:3]; u0,v0,u1,v1,x,y,w,h=c[7:15]; a,bb=[z for z in range(3) if z!=ax]; s=L[y:y+h,x:x+w]; pos={ax:np.full((h,w),at+sg*.03), a:np.broadcast_to(u0+(np.arange(w)+.5)/w*(u1-u0),(h,w)), bb:np.broadcast_to((v0+(np.arange(h)+.5)/h*(v1-v0))[:,None],(h,w))}
+        k=(pos[0]>q[0])&(pos[0]<q[2])&(pos[2]>q[1])&(pos[2]<q[3]); 
+        if not k.any(): continue
+        t='wall' if ax!=1 else ('floor' if at<.35 else 'ceil' if sg<0 and at>1.9 else None)
+        if t: o[t].append(s[k]); col.append(E[y:y+h,x:x+w][k])
+    c=np.concatenate(col).mean(0) if col else np.zeros(3)
+    print(f"{str(r[0]) if isinstance(r[0],str) else '':14}", [round(v,2) for v in q], {k:([round(float(z),2) for z in np.percentile(np.concatenate(v),[5,50,95])] if v else None) for k,v in o.items()}, 'colour', (c/max(c.max(),1e-6)).round(2).tolist())
