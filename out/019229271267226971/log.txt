@@ -1,1 +1,10 @@
 lt_sandybay_sky_2 0s python there after 0 s, cores 4
+lt_sandybay_sky_2 123s [   2.9] thin 31155 milky 0
+[   2.9] house 497965
+[   2.9] lit by ['sky'] 15
+[  75.9] flat things lit (800, 2048, 3)
+[ 121.3] air lit 192619
+lt_sandybay_sky_2 123s back sky_2_air.npz 2596689
+lt_sandybay_sky_2 123s back sky_2_flat.npz 2004591
+lt_sandybay_sky_2 123s done in 122 s
+lt_sandybay_sky_2 123s no errors
