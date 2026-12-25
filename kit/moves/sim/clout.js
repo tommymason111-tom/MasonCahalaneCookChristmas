@@ -8,6 +8,7 @@
 //                            and it'd carry on well inside them. That's the whole difference, and it's the same for a slow slap as a quick one. (A really quick one that's pulled at the last
 //                            moment counts too.) A hand that's been resting on them has to come away before it can hit them, letting go or drawing back isn't a smack, an open hand held out low is for shaking, and both hands
 //                            going to the same person together is a hug. Not just after that hand's let go of something, nor in the middle of a handshake
+// (With your fist already shut, a slower one does: nobody goes to shake hands like that.)
 // One swing's one hit: that hand's got to come away again first.
 import * as THREE from 'three';
 import { swing } from './swing.js';
@@ -56,7 +57,7 @@ export class Clout {
     // (your elbow: back towards your shoulder from your hand, whichever way you're holding the controller)
     p.rig.localToWorld(_sh.copy(p.camera.position).setY(p.camera.position.y - 0.42));
     // (coming back towards you, and not flung: that's your hand on its way home, whoever's arm it brushes)
-    let who = null, part = null, bg = 9, thru = false; const home = _p.subVectors(_sh, _a).normalize().dot(_d); if (home > 0.55 && (v < 3 || S.rest)) { S.inW = S.inG = null; return; }
+    let who = null, part = null, bg = 9, thru = false; const fist = S.shut > 0.15, home = _p.subVectors(_sh, _a).normalize().dot(_d); if (home > 0.55 && (v < 3 || S.rest)) { S.inW = S.inG = null; return; }
     for (const c of this.o.everyone()) { if (c === S.who || !c.rag) continue; const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - _a.x) > 1.6 || Math.abs(r.z - _a.z) > 1.6 || Math.abs(r.y - _a.y) > 1.7) continue; if (this.o.leave && this.o.leave(c, h, v)) continue;
       const g0 = nearest(c, _a, k).g; let g = 9, q = null; for (let j = 1; j <= n; j++) { nearest(c, _p.copy(_a).addScaledVector(_d, len * j / n), k); if (near.g < g) { g = near.g; q = near.p; } }
       const to = (g0 - g) / len; if (Math.min(g, g0) < 0.34) { S.by = c; S.byT = t; }      // (to: how straight it's coming at them: 1 right at them, 0 along beside them)
@@ -67,8 +68,8 @@ export class Clout {
       if (g > 0.05) { if (S.inW === c) S.inW = null; if (S.inG === c && g > 0.08) S.inG = null; } else if (g0 > 0.05) { if (S.inW !== c) { S.inW = c; S.inT = t; S.inn.copy(S.at); } } else if (t - S.inT > 0.45) { if (S.inW === c) S.inW = null; } else if (S.inW === c && v > 0.6 && S.stop > 0.15 && !thru && S.inn.distanceTo(S.at) > (held ? 0.24 : 0.15)) { thru = true; bg = -1; who = c; part = q; }
       if (thru || held || to < 0.12) continue;
       if (g > 0.09 && to > 0.3) { _p.lerp(_sh, Math.min(0.45, 0.17 * k / (_p.distanceTo(_sh) || 1))); nearest(c, _p, k); if (near.g + 0.05 < g) { g = near.g + 0.05; q = near.p; } }      // (your forearm)
-      const quick = g <= 0.05 ? S.top >= (S.shut > 0.15 ? 1.2 : TOP) : g <= 0.16 && S.top >= NEAR; if (v < need(g) * (quick ? 0.55 : 1)) continue;
-      if (g <= 0.05) { if (to < 0.5 && v < (S.shut > 0.15 ? 0.9 : GRAZE)) continue; if (S.inG !== c) { S.inG = c; S.inL = 0; } S.inL += len; if (!(quick || v > 2.4) && (S.inL < LATE || S.stop < IN * (S.shut > 0.12 ? 0.6 : 1) + g)) continue; }      // (it's there: and, if it's a slow one, it has been for a couple of pictures)
+      const quick = g <= 0.05 ? S.top >= (fist ? 1.4 : TOP) : g <= 0.16 && S.top >= NEAR; if (v < need(g) * (quick ? 0.55 : 1)) continue;
+      if (g <= 0.05) { if (to < 0.5 && v < (fist ? 0.9 : GRAZE)) continue; if (S.inG !== c) { S.inG = c; S.inL = 0; } S.inL += len; if (!(quick || v > 2.4) && (S.inL < LATE || S.stop < IN * (S.shut > 0.12 ? 0.6 : 1) + g)) continue; }      // (it's there: and, if it's a slow one, it has been for a couple of pictures)
       else if (to > 0.5 && v < 3.2 && S.stop > g + 0.02) continue;      // (not yet, but it's on its way in: see where it's stopping when it gets there)
       else if ((g > 0.14 && to < 0.45) || v < 1.7 || (v < S.top * 0.76 && !quick) || (v < 2.4 && !quick && S.stop < 0.3)) continue;      // (going by, or pulled just short of them)
       if (g < bg) { bg = g; who = c; part = q; } }
