@@ -1,2 +1,3 @@
 Kcquest 52s built
 Kcquest 92s console gave up on lisa.hi.tex
+Kcquest 114s 0 tewkes picture 22604 turned 30674 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":234,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":497,"textures":337}}
