@@ -1,0 +1,9 @@
+duskquest 12s dusk ["ffb36e","ffcebc","ffd7c5"]
+duskquest 25s full 73
+duskquest 25s {"most":"11 samplers "}
+duskquest 25s in
+duskquest 33s street 7887 draws 146 triangles 242477
+duskquest 34s streetw 1373 draws 144 triangles 227709
+duskquest 42s front 7194 draws 363 triangles 1027139
+duskquest 43s fronte 1571 draws 367 triangles 1040011
+duskquest 43s PROBLEMS 1 warning sharper: strips could not be checked
