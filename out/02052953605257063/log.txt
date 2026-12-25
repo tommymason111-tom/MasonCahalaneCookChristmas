@@ -20,3 +20,14 @@ y1Ta 93s    choosing: 337 pictures, gap middle 28 1in20 64 worst 155, over 50: 3
 y1Ta 93s    lights: 494 pictures, gap middle 28 1in20 70 worst 154, over 50: 63 over 100: 5; own middle 1.8
 y1Ta 93s    house: 87 pictures, gap middle 34 1in20 50 worst 110, over 50: 3 over 100: 1; own middle 17.2
 y1Ta 93s    own in the house, each half second: 18.3 18.9 17.1 18.3 15.2 17.4
+y1Ta 124s NEW karen:tewkes:hangry: button at 3 s, title 1500 ms, last card at 10049; IN 12922 ms after the last card, 8 there
+y1Ta 124s    TITLE: 1506 ms, fair 1324 (ran 1181, stood in line 182; graphics ran 1380, in line 202)
+y1Ta 124s    CARDS: 10056 ms, fair 6933 (ran 4311, stood in line 3123; graphics ran 7246, in line 5250)
+y1Ta 124s    AFTER THE LAST: 12862 ms, fair 9852 (ran 6167, stood in line 3010; graphics ran 9901, in line 5144)
+y1Ta 124s    FIRST SECONDS: 3269 ms, fair 2146 (ran 1319, stood in line 1123; graphics ran 976, in line 1398)
+y1Ta 124s    196 shaders; early 88,116; rehearsed 169.5 88.3 59.8 33.5 29.5 38.8 25.6 31.1 22.5 24.9 24.1 24.9 26.9 21 53.2 29.5 63.5 32.7 27.9 33.6 29.7 20.1 21.5 37.8 52.8 41.5
+y1Ta 124s    marks: menu-done -4373, models-in -4367, hall -4284, hall-made -4054, begun -2770, files -2769, level -2716, hall-hands -2258, hall-up -1628, vr-click 5, vr-session 8, hall-all 15, atlas 2232, spawns 2474, photos 2679, light 6349, warmup 6350, family-ahead 6351, details 6351, changed 6532, warm-tex 6542, warm-refl 6557, put-away 6567, cleared 6670, begun 6670, files 7679, level 7820, go 9657, atlas 12297, spawns 12410, photos 12535, light 13210, warmup 13211, family-ahead 13211, details 13211, compiled 16038, linked 16070, warm-tex 16074, warm-refl 17379, warm-geo 17379, warm-frame 19981, made 19999, waiting 19999, chosen 19999, family 20001, in-joan 20001, in-lisa 20006, in-tommy 20018, in-charli 20040, in-paul 20041, in-michael 20045, in-sophie 20046, in-jimmy 20076, photos-late 20078, all-in 20115, ready 20115, ready 20134, left-done 20172, walls 20370, sent 20874, nearly 22881, rehearsed 22885, vr-frame 22895
+y1Ta 124s    choosing: 352 pictures, gap middle 26 1in20 67 worst 212, over 50: 28 over 100: 1; own middle 2.4
+y1Ta 124s    lights: 429 pictures, gap middle 26 1in20 63 worst 144, over 50: 45 over 100: 4; own middle 1.7
+y1Ta 124s    house: 45 pictures, gap middle 61 1in20 106 worst 122, over 50: 37 over 100: 5; own middle 36.8
+y1Ta 124s    own in the house, each half second: 56.0 36.9 37.0 28.2 34.3 43.3

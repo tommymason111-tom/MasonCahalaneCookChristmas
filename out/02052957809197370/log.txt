@@ -1,0 +1,16 @@
+Zfling 51s visit 1: picked to in 27.7 s
+Zfling 54s visit 1: click to first picture 52 ms
+Zfling 54s v1 0 first 3s: 65 pictures, gap middle 41.2 1in20 109 worst 344; own middle 5.6 1in20 14.7 worst 40; between middle 35.5 1in20 99
+Zfling 54s v1 1 start: 110 pictures, gap middle 27.8 1in20 56 worst 72; own middle 1.7 1in20 6.6 worst 8; between middle 25.0 1in20 54
+Zfling 54s v1 2 who: 112 pictures, gap middle 29.1 1in20 64 worst 88; own middle 2.0 1in20 5.8 worst 12; between middle 26.1 1in20 59
+Zfling 54s v1 3 house: 114 pictures, gap middle 26.1 1in20 68 worst 111; own middle 2.0 1in20 7.0 worst 11; between middle 23.2 1in20 61
+Zfling 54s v1 4 what: 62 pictures, gap middle 46.1 1in20 128 worst 149; own middle 2.5 1in20 9.5 worst 93; between middle 41.8 1in20 128
+Zfling 54s v1 5 lights: 547 pictures, gap middle 41.0 1in20 113 worst 223; own middle 1.8 1in20 8.4 worst 69; between middle 38.1 1in20 105
+Zfling 54s v1 6 in: 25 pictures, gap middle 89.7 1in20 163 worst 168; own middle 43.2 1in20 71.0 worst 82; between middle 42.5 1in20 97
+Zfling 54s longest: 344(40) vr-session>hall-all +0.1, 223(7) atlas>atlas +26.5, 174(2) details>details +32.3, 174(2) level>level +18.0, 170(12) details>compiled +34.0, 163(2) details>details +29.1, 161(2) details>details +30.5, 152(4) linked>linked +34.3, 149(15) level>level +16.0, 149(8) level>level +15.8, 146(8) level>level +20.8, 144(8) level>level +23.3, 140(15) level>level +17.9, 138(8) level>level +15.2, 135(1) warm-geo>warm-geo +36.8, 134(1) level>level +26.0, 131(8) warm-geo>warm-geo +38.6, 131(2) spawns>spawns +27.1, 130(2) details>details +32.0, 130(1) warm-geo>warm-geo +37.0, 128(0) level>put-away +16.7, 127(29) sent>sent +41.6
+Zfling 55s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:33971/js/pace.js?v=33d9be3916:35:43)
+    at step (http://localhost:33971/js/pace.js?v=33d9be3916:42:32)
+    at feed (http://localhost:33971/js/pace.js?
