@@ -1,0 +1,21 @@
+trfQ 107s at the door 0.1 3.7 road 6.8 lane 53
+trfQ 107s 0 0:road -67.1,106.6 v6.8 | 1:out 21,93.9 v0
+trfQ 107s 1 0:road -104.2,49.7 v5.1 | 1:road 46,102.9 v6 | 2:road 93.6,36.2 v6 | 3:road -31,-34.4 v0 | 4:road 82.6,102.8 v2.2
+trfQ 107s 2 0:road -15.2,36.8 v6.8 | 1:road 136.1,102.6 v6 | 2:road 130.1,17.4 v6 | 3:road -85.4,-52.3 v6.1 | 4:road 177.6,102.4 v6.2
+trfQ 107s 3 0:road 86.3,36.3 v6.8 | 1:road 189.1,83.3 v5.5 | 2:road 66.7,-14.4 v5.5 | 3:road -28.3,-74.9 v6.1 | 4:road 213.2,59.3 v4.5
+trfQ 107s cars 5 most moving 5 ways {"road":5414,"out":1267} overlaps {} people inside {} biggest jump 0 counts {"frights":0,"hits":0,"homes":0,"outs":4} ms each picture 0.221 worst 9.1 near/far {"near":0,"far":2}
+trfQ 107s L.show times 1800 all 81.7 each 0.0454 long ones 6 8.2 5.9 5.7 2.9 2.7 2.4
+trfQ 107s X.probe times 133 all 22.8 each 0.1714 long ones 2 5 4.3
+trfQ 107s T.scan times 1187 all 18.1 each 0.0152 long ones 2 4.2 1.9
+trfQ 107s T.shadows times 10 all 12.2 each 1.2200 long ones 2 5.9 4.5
+trfQ 107s L.join times 1800 all 10.3 each 0.0057 long ones 1 4.8
+trfQ 107s X.shaded times 2 all 10.1 each 5.0500 long ones 2 5.1 5
+trfQ 107s T.who times 450 all 10.0 each 0.0222 long ones 0 
+trfQ 107s T.free2 times 305 all 9.5 each 0.0311 long ones 1 3.6
+trfQ 107s W.drive times 26 all 9.2 each 0.3538 long ones 1 4.2
+trfQ 107s W.leg times 50 all 6.0 each 0.1200 long ones 1 1.6
+trfQ 107s T.sound times 1800 all 3.4 each 0.0019 long ones 0 
+trfQ 107s T.plan times 164 all 2.9 each 0.0177 long ones 0 
+trfQ 107s T.shoves times 915 all 2.8 each 0.0031 long ones 0 
+trfQ 107s T.try1 times 82 all 1.9 each 0.0232 long ones 0 
+trfQ 107s no errors

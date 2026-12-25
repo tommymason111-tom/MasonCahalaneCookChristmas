@@ -1,0 +1,2 @@
+r6 24s SAYS sharper: strips could not be checked
+r6 41s there [ 'on', true, 9, true, 213 ]
