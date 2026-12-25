@@ -1,9 +1,0 @@
-wh_quest 43s {"i":4,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"len","speed":0,"on":[],"spots":6,"wait":0}
-wh_quest 43s {"i":9,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"pam","speed":0,"on":[],"spots":6,"wait":0}
-wh_quest 43s {"i":14,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"pam","speed":0,"on":[],"spots":6,"wait":0}
-wh_quest 43s {"i":19,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"geoff","speed":0,"on":["pam:1.0@29"],"spots":6,"wait":0}
-wh_quest 43s {"i":24,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"geoff","speed":0,"on":["pam:1.0@31"],"spots":6,"wait":0}
-wh_quest 43s {"i":29,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"dot","speed":0,"on":["pam:1.0@34","geoff:1.0@16"],"spots":6,"wait":0}
-wh_quest 43s {"i":34,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"dot","speed":0,"on":["pam:1.0@35","geoff:1.0@17"],"spots":6,"wait":0}
-wh_quest 43s {"i":39,"head":["-273.6","75.5"],"want":["-273.6","75.5"],"near":false,"inside":false,"indoors":false,"busy":"harold","speed":0,"on":["pam:1.0@33","geoff:1.0@19","dot:1.0@19"],"spots":6,"wait":0}
-wh_quest 43s no errors
