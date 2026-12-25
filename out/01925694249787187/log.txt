@@ -1,0 +1,17 @@
+s1quest 12s in
+s1quest 27s lounge_a 14215
+s1quest 32s lounge_b 5034
+s1quest 35s lounge_c 3389
+s1quest 37s kitchen_a 2238
+s1quest 40s kitchen_b 2336
+s1quest 43s dining 2992
+s1quest 45s hall 1786
+s1quest 47s entry 2021
+s1quest 48s red 1583
+s1quest 50s red_b 1650
+s1quest 52s yellow 1840
+s1quest 54s yellow_b 2441
+s1quest 56s bath 1452
+s1quest 57s ensuite 1721
+s1quest 59s tree 1948
+s1quest 59s PROBLEMS 1 warning sharper: strips could not be checked
