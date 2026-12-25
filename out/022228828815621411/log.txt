@@ -1,0 +1,18 @@
+rdh 34s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,reel,launch,rip
+rdh 35s --- heli stood at 14.0,1.6,12.0 grounded true
+rdh 36s here after 2.1 at 11.0,8.9,-9.5 round 22.9 m
+rdh 36s ring true
+rdh 49s fired from 20.4 m they were doing 18.5
+rdh 49s caught true
+rdh 51s   1.0 me 15.4,2.6,14.8 @7.7 on: line 9.1/8.0 it 16.1,11.0,6.8 @12.1 round over roofs 2.6
+rdh 52s   2.0 me 17.7,6.4,19.3 @4.4 on: line 8.4/8.0 it 18.6,16.5,14.2 @7.1 round over roofs 6.4
+rdh 53s   3.0 me 20.1,9.0,19.6 @2.7 on: line 7.9/8.0 it 21.3,19.9,17.9 @5.4 round over roofs 9.0
+rdh 54s   4.0 me 23.2,10.1,20.5 @5.3 on: line 8.2/8.0 it 25.8,20.5,23.3 @9.3 round over roofs 5.5
+rdh 55s   5.0 me 28.8,11.2,27.1 @12.3 on: line 8.5/8.0 it 30.8,20.0,33.3 @12.6 round over roofs 11.2
+rdh 56s   6.0 me 34.6,9.9,40.8 @17.4 on: line 8.7/8.0 it 31.9,19.5,46.2 @13.4 round over roofs 7.0
+rdh 56s   7.0 me 33.4,10.0,59.1 @18.9 on: line 9.4/8.0 it 27.1,20.3,58.7 @13.6 round over roofs 11.6
+rdh 57s LINE FROM HIS HAND: start of the line to the palm 0.0 cm, to where the controller is now 5.2 cm (palm to controller 5.2 cm), going 17.5 m/s =  24.3 cm a picture
+rdh 58s FAILED page.evaluate: ReferenceError: o is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:18:808)
+    at async <anonymous>:337:30
+rdh 58s no errors
