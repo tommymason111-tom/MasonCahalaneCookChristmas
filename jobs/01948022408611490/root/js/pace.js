@@ -8,10 +8,6 @@
 //   whilePlaying(fn, ms)   what step() does when nobody's set a pace and you're in and playing: fn() gives the wait for the next picture (or null: straight on)
 //                     and ms how much of each picture a job on the side can have. The clubhouse, the beach in a suitcase and the like are made then, and with
 //                     no pace set each went through in one go, up to a fifth of a second of it, between one picture and the next
-//                     (more than one job at a time? They share the one slice of each picture between them, whoever's waited longest first. So the graphics chip's
-//                     shaders, a few a picture, the family and the little details all get on side by side: ages went on waiting for one before the next was begun)
-//   await stepOn()    step(), for work that hands the chip next to nothing: it doesn't stop because somebody else has given it enough
-//   await another()   the next picture whatever's left of this one's slice (or, with nothing to keep moving, straight on)
 //   await picture()   playing: the next picture, however little of this one's been used (for what the graphics chip's handed). Any other time it's step()
 //   callOff(true)     somebody's changed their mind: the job stops where it is (its next step() throws), till callOff(false)
 //   later(fn, ms)     setTimeout for something that belongs to this house: forgotten if you've left it by then
@@ -22,18 +18,15 @@ let next = null, slice = 12, t0 = 0, play = null, bit = 3;
 export const whilePlaying = (fn, ms = 3) => { play = fn; bit = ms; };
 // (playing: they take turns, whoever's waited longest first, and share the one bit of each picture between them. They used to be let go together, and then each had a bit of its own)
 const Q = []; let going = false, ch = null; const now = () => performance.now(), rest = () => new Promise(r => { if (!ch) ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });      // (rest: till the one that's been let go has got to its next step())
-const most = () => (next ? (typeof slice === 'function' ? slice() : slice) : bit);
-const turns = async () => { going = true; try { while (Q.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); let n = Q.length; do { Q.shift()(); await rest(); } while (--n > 0 && Q.length && now() - t0 < most()); } } finally { going = false; } };
+const turns = async () => { going = true; try { while (Q.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); let n = Q.length; do { Q.shift()(); await rest(); } while (--n > 0 && now() - t0 < bit); } } finally { going = false; } };
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
 let off = false; export function callOff(on) { off = on; }
 const CALLED_OFF = () => { if (off) throw new Error('called off'); };
 const turn = async () => { await new Promise(r => { Q.push(r); if (!going) turns(); }); CALLED_OFF(); };
 export const picture = () => (!next && play && play() ? turn() : step());
-export const another = () => (next || (play && play()) ? turn() : step());
-export const step = () => go(false), stepOn = () => go(true);
-async function go(on) { CALLED_OFF(); const t = now(), S = self.__steps; if (S) S.push([seg || t, t, new Error().stack]); const mine = !next && play && play();
-  if ((!next && !mine) || (t - t0 < most() && (on || !full()))) { if (S) seg = now(); return; }
-  await turn(); if (S) seg = now(); }
+export async function step() { CALLED_OFF(); const t = now(), S = self.__steps; if (S) S.push([seg || t, t, new Error().stack]); const mine = !next && play && play();
+  if ((!next && !mine) || (t - t0 < (mine ? bit : typeof slice === 'function' ? slice() : slice) && !full())) { if (S) seg = now(); return; }
+  if (mine) { await turn(); if (S) seg = now(); return; } await next(); CALLED_OFF(); t0 = seg = now(); }
 let seg = 0;      // (window.__steps = []: how long each piece was between one step() and the next, and where, for finding the long ones)
 
 let house = 0; const leaving = [];

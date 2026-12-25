@@ -9,6 +9,8 @@ import { quicker } from './physfast.js';      // (the same sums, with none of th
 // collide with each other, but a character's own limbs don't jam together).
 export const GROUP = { STATIC: 1, RAGDOLL: 2, HAND: 4, CHARS: 0x7ff0, LLEG: 1 << 15, RLEG: 1 << 16 };
 let nextChar = 0;
+// (somebody who's only here for a moment (xmas/practise.js) doesn't use up a turn: the family's are one after another, so no two of them share one)
+export function outOfTurn(n, make) { const was = nextChar; nextChar = n; try { return make(); } finally { nextChar = was; } }
 export function characterGroup() { const g = 1 << (4 + (nextChar++ % 11)); return { group: g, mask: GROUP.STATIC | GROUP.HAND | (GROUP.CHARS & ~g) }; }
 
 // A house that's done with: cannon keeps a pile of old "these two are touching" notes to use again, shared by every world there'll ever be, and each
