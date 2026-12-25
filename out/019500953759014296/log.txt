@@ -1,0 +1,17 @@
+Xlighttohangry 27s tohangry ok: tommy sandybay hangry, in 5988 ms; there at once 8; {"me":"tommy","SEL":["tommy","sandybay","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan karen lisa michael paul sophie","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner shiny sugar suitcase telly wardrobe wrap","det":[1,null],"kids":580,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":165,"tex":370,"geo":499,"obj":""}
+Xlighttohangry 56s fling ok: sophie sandybay fling, in 9641 ms; there at once 8; {"me":"sophie","SEL":["sophie","sandybay","fling"],"mode":"fling","hangryOK":true,"modeOn":"Fling","ids":"charli jimmy joan karen lisa michael paul tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party sugar telly wardrobe","det":[1,null],"kids":540,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":132,"tex":346,"geo":512,"obj":""}
+Xlighttohangry 89s toroam2 ok: joan sandybay roam, in 10504 ms; there at once 8; {"me":"joan","SEL":["joan","sandybay","roam"],"mode":"roam","hangryOK":true,"modeOn":null,"ids":"charli jimmy karen lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":true,"ex":"globe mincepie party sugar telly wardrobe","det":[1,null],"kids":592,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":159,"tex":354,"geo":487,"obj":""}
+Xlighttohangry 89s PROBLEMS 10 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:42533/js/pace.js?v=38d22b1d50:29:43)
+    at turn (http://localhost:42533/js/pace.js?v=38d22b1d50:30:89)
+    at async warmUp (http://localhost:42533/js/x
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:42533/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:42533/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:42533/js/pace.js?v=
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:42533/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:42533/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:42533/js/pace.js?v=3
