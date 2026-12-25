@@ -1,0 +1,2 @@
+for (let k = 0; k < 150; k++) { await sim(0.2); await new Promise(r => setTimeout(r, 1000)); const ok = await ev(() => (XM.cast || []).some(c => c.id === 'sophie' && c.rag.modelLoaded) && XM.allIn); if (ok) break; }
+console.log(await ev(() => { const c = XM.cast.find(q => q.id === 'sophie'), out = []; c.rag.group.traverse(o => { if (o.isMesh) out.push([o.type, o.name, o.geometry.attributes.position.count, o === c.rag.mesh, o.skeleton ? o.skeleton.bones.length : 0, o.visible].join(' ')); }); return out.join('\n'); }));
