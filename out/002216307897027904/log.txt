@@ -1,0 +1,15 @@
+flm_vr 60s has H S F btn k heat at told X K L strong true tricks true
+flm_vr 61s   reaches 0.3
+flm_vr 61s   hit: how hard 0.7 reach 0.4
+flm_vr 61s   reaches 0.4
+flm_vr 61s a slow punch
+flm_vr 61s   reaches 1
+flm_vr 61s   hit: how hard 1.5 reach 1
+flm_vr 61s   reaches 1
+flm_vr 62s a quick one
+flm_vr 62s   clap how hard 1.2 done true
+flm_vr 62s a soft clap
+flm_vr 63s   clap how hard 1.4 done true
+flm_vr 63s a hard clap
+flm_vr 63s done
+flm_vr 63s no errors

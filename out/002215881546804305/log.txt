@@ -1,0 +1,9 @@
+cap1 13s SAYS sharper: strips could not be checked
+cap1 13s SAYS sharper: strips could not be checked
+cap1 26s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:51861","ecosport:true:65390","juke:true:63049","bmw:true:55323"],"stage":5,"bad":[]}
+cap1 49s fam {"id":"ecosport","n":1.5666666666666682,"L":[{"id":"ecosport","dose":1.5,"slot":0,"o":true,"C":true,"halves":["-3.37,0.75,8.31","-4.57,0.29,9.16"],"up":false,"flat":0,"segs":250,"many":["52269+6717","17718+13146","40530+1380"]}],"hit":["ecosport",3.51],"top":1041,"count":{"cut":1,"up":0,"worst":6.868190244050793},"progs":169}
+cap1 57s famcut {"L":[{"id":"ecosport","dose":1.53,"slot":0,"o":true,"C":true,"halves":["-3.46,0.51,7.09","-4.57,0.28,9.15"],"up":false,"flat":0,"segs":250,"many":["52269+6717","17718+13146","40530+1380"]}],"hit":["ecosport",3.75],"top":1042,"count":{"cut":1,"up":0,"worst":6.625213718235189},"progs":169}
+cap1 66s famup {"said":2765,"L":[{"id":"ecosport","dose":2.53,"slot":-1,"o":true,"C":true,"halves":["-2.86,0.71,6.12","-6.83,1.06,9.56"],"up":true,"flat":0,"segs":250,"many":["52269+6717","17718+13146","40530+1380"]}],"hit":null,"top":1063,"count":{"cut":1,"up":1,"worst":7.091344826268165},"progs":176}
+cap1 72s punch {"ok":true,"was":[21.72,20.52],"now":["pc-car-3,22.26,20.14,up 1.17,-2.83"],"L":[{"id":"pc-car-3","dose":0,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",1.33],"top":0,"count":{"cut":1,"up":1,"worst":10.601124369534364},"progs":182}
+cap1 77s clap {"r":true,"now":["pc-car-3,22.31,20.65,up 1.45,-3.09"],"L":[{"id":"pc-car-3","dose":0,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",1.33],"top":0,"count":{"cut":1,"up":1,"worst":9.401789354859027},"progs":186}
+cap1 86s post {"at":[41.7,47.94],"gone":true,"over":1}
