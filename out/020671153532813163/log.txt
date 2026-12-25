@@ -9,3 +9,15 @@ fkdiag 49s 1 ERR Error: page.evaluate: ReferenceError: LG is not defined
 fkdiag 63s 2 ERR Error: page.evaluate: ReferenceError: LG is not defined
     at eval (eval at evaluate (:311:30), <anonymous>:2:272)
     at async <anonymous>:337:30
+fkdiag 67s 3 ERR Error: page.evaluate: ReferenceError: LG is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:272)
+    at async <anonymous>:337:30
+fkdiag 71s 4 ERR Error: page.evaluate: ReferenceError: LG is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:272)
+    at async <anonymous>:337:30
+fkdiag 75s 5 ERR Error: page.evaluate: ReferenceError: LG is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:272)
+    at async <anonymous>:337:30
+fkdiag 79s 6 ERR Error: page.evaluate: ReferenceError: LG is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:272)
+    at async <anonymous>:337:30
