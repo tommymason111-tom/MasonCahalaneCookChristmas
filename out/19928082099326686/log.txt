@@ -1,7 +1,0 @@
-c2.1 19s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
-c2.1 51s h over draws 288 triangles 1121096 mid 288,1121096 {"walls":630,"near":48,"from":36,"asked":152,"hid":17,"ready":true}
-c2.1 51s v over draws 159 triangles 570815 
-c2.1 66s h x_cover draws 303 triangles 1055812 mid 303,1055812 {"walls":630,"near":48,"from":36,"asked":163,"hid":17,"ready":true}
-c2.1 66s v x_cover draws 133 triangles 485807 
-c2.1 66s memory {"geometries":489,"textures":368}
-c2.1 66s PROBLEMS 1 warning sharper: strips could not be checked
