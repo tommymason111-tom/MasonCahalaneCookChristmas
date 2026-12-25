@@ -8,3 +8,13 @@ cb9 90s captur tail draws 125 triangles 452905
 cb9 93s ecosport f34 draws 190 triangles 652125
 cb9 95s ecosport side draws 166 triangles 559136
 cb9 97s ecosport r34 draws 140 triangles 576042
+cb9 99s ecosport grille draws 148 triangles 473345
+cb9 102s ecosport wheel draws 290 triangles 828719
+cb9 105s ecosport tail draws 133 triangles 487686
+cb9 107s juke f34 draws 188 triangles 635419
+cb9 108s juke side draws 165 triangles 543338
+cb9 111s juke r34 draws 140 triangles 563246
+cb9 114s juke grille draws 150 triangles 457986
+cb9 118s juke wheel draws 290 triangles 822317
+cb9 121s juke tail draws 131 triangles 462072
+cb9 121s PROBLEMS 1 warning sharper: strips could not be checked
