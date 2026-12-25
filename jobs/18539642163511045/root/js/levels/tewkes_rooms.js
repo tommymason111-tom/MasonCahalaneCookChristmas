@@ -33,6 +33,10 @@ import { dogPhotoTex } from '../portraits.js';
 import * as PT from '../portraits.js';
 import { CEIL, IT, WT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN } from './tewkes_plan.js';
 import { CREAM, WHITE, CHROME } from './tewkes_house.js';
+import { mirror } from './tewkes_mirrors.js';
+import { mark, KIND } from '../finish.js';
+
+const glassOf = (...a) => mirror(...a) || new THREE.MeshLambertMaterial({ map: TX.mirrorTex() });      // (a mirror's glass)
 
 const MAHOG = 0x3a1a14, OAKL = 0xc8a676, CREAMU = 0xeee8d2, BLACK = 0x18181a, LAMPC = 0xffe6b8, BRASS = 0xc9a24a;
 
@@ -89,7 +93,7 @@ export async function buildRooms(C, H) {
   k.box(TVW + 0.03, TVH + 0.03, 0.05, TVX, TVY, nZ + 0.035, 0x121214); k.box(0.3, 0.2, 0.03, TVX, TVY, nZ + 0.012, 0x222222);
   const scr = { x: TVX, y: TVY, z: nZ + 0.062 };
   await step();
-  { const m = new THREE.Mesh(new THREE.PlaneGeometry(TVW, TVH), new THREE.MeshBasicMaterial({ color: 0x0a0b0d })); m.position.set(scr.x, scr.y, scr.z); await step(); C.scene.add(m); m.userData.tv = { w: TVW, h: TVH }; }
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(TVW, TVH), mirror('lounge', [scr.x, scr.y, scr.z], 0, TVW, TVH, 0.055)); m.position.set(scr.x, scr.y, scr.z); await step(); C.scene.add(m); m.userData.tv = { w: TVW, h: TVH }; }
   k.box(0.9, 0.07, 0.08, TVX, 1.12, nZ + 0.045, 0x1a1a1c); for (let i = 0; i < 30; i++) k.box(0.02, 0.05, 0.004, TVX - 0.42 + i * 0.029, 1.12, nZ + 0.087, 0x2a2a2c);
   k.cyl(0.004, 0.004, 0.45, TVX - 0.1, 0.98, nZ + 0.02, 0x111111, 4);                     // the cable down the wall
   // the mahogany sideboard: two cupboards, three drawers between, brass drop handles, a rope-edge top
@@ -281,7 +285,7 @@ export async function buildRooms(C, H) {
     // turntable), a cupboard on top. The oven and the microwave are hinged on the left
     { const z0t = zT - TW, z1t = zT, DK = 0x1a1a1c;
       R(kW, z0t, fR, z0t + 0.018, 2.22, 1.11, CREAMU); R(kW, z1t - 0.018, fR, z1t, 2.22, 1.11, CREAMU); R(kW, z0t, kW + 0.018, z1t, 2.22, 1.11, CREAMU);
-      for (const [y, h] of [[0.11, 0.02], [0.81, 0.04], [1.40, 0.1], [1.885, 0.03], [2.21, 0.02]]) R(kW, z0t, fR, z1t, h, y, y === 1.40 ? 0x101012 : CREAMU);
+      for (const [y, h] of [[0.11, 0.02], [0.81, 0.04], [1.40, 0.1], [1.885, 0.03], [2.21, 0.02]]) y === 1.40 ? R(kW + 0.004, z0t + 0.003, fR, z1t - 0.003, h, y, 0x101012) : R(kW, z0t, fR, z1t, h, y, CREAMU);      // (the black one between the ovens stops just inside the housing's sides, or it showed through them)
       k.blockers.push({ x0: kW, x1: fR + 0.04, z0: z0t, z1: z1t, y1: 2.22, hard: true }); k.colliders.push({ min: new THREE.Vector3(kW, 0, z0t), max: new THREE.Vector3(fR, 2.22, z1t) });
       k.box(0.62, 0.05, TW + 0.04, (kW + fR) / 2 + 0.01, 2.245, zT - TW / 2, 0xe6dec4);
       // inside the oven: black enamel, two racks, the roasting tin and the turkey; inside the microwave: the glass turntable, a pudding
@@ -405,7 +409,7 @@ export async function buildRooms(C, H) {
       if (!TOP) F.r(0.62, 0.1, 0.5, 0, 0.83, 0.02, 0xfbfbfb, 0.04); if (!TOP) { const g = new THREE.CylinderGeometry(0.17, 0.15, 0.012, 20); g.scale(1, 1, 0.8); F.g(g, 0xe4e8ea, 0, 0.885, 0.05); }
       if (!TOP) { F.b(0.05, 0.16, 0.05, 0, 0.96, -0.17, CHROME); F.b(0.04, 0.03, 0.1, 0, 1.02, -0.12, CHROME); } instead(k, 'tl-ens-soaps', [x0 + 0.095, 0.88, vz, PI / 2], () => { F.cy(0.03, 0.03, 0.1, -0.2, 0.93, -0.14, 0xf4f0e6, 10); F.cy(0.03, 0.035, 0.14, 0.22, 0.95, -0.14, 0xe8f0f4, 10); });
       F.block(0.62, 0.5, 0.85, { soft: true }); F.collide(0.6, 0.46, 0, 0.88); await step();
-      Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.72, 0.58, x0 + 0.006, 1.5, vz, PI / 2); await step(); for (let i = 1; i < 3; i++) k.box(0.004, 0.58, 0.003, x0 + 0.008, 1.5, vz - 0.36 + i * 0.24, 0xd8dce0);
+      Q.add(glassOf('ensuite', [x0 + 0.006, 1.5, vz], PI / 2, 0.72, 0.58), 0.72, 0.58, x0 + 0.006, 1.5, vz, PI / 2); await step(); for (let i = 1; i < 3; i++) k.box(0.004, 0.58, 0.003, x0 + 0.008, 1.5, vz - 0.36 + i * 0.24, 0xd8dce0);
       if (!stand(k, 'tl-shaving-mirror', x0 + 0.14, 1.58, vz + 0.46, PI / 2)) { k.box(0.03, 0.08, 0.08, x0 + 0.015, 1.55, vz + 0.46, CHROME); k.cyl(0.08, 0.08, 0.015, x0 + 0.14, 1.58, vz + 0.46, 0xc8d4dc, 16); k.box(0.12, 0.012, 0.012, x0 + 0.07, 1.58, vz + 0.46, CHROME); }
       if (stand(k, 'tl-mirror-light', x0 + 0.06, 1.86, vz, PI / 2)) for (const s of [-1, 1]) k.halo(x0 + 0.1, 1.86, vz + s * 0.14, 0.42, 0xfff4e0); else { k.box(0.12, 0.03, 0.6, x0 + 0.06, 1.86, vz, 0xf4f4f4); k.lamp(x0 + 0.08, 1.845, vz, 0xfff4e0, 0.03, false); } }
     // the walk-in shower across the end: a frameless glass panel, the square thermostatic valve, a handheld on a riser, a tiled niche; a grey mosaic stripe down the wall
@@ -490,9 +494,9 @@ export async function buildRooms(C, H) {
       // (each curtain its own little mesh hung from the pole, so it can stir in a draught: room.anchors.curtains)
       for (const [z, s2] of [[za + 0.2, 1], [zb - 0.2, -1]]) { 
         C.late && C.late.push({ x0: xf - 0.1, x1: x1, z0: z - 0.2, z1: z + 0.2, y0: 0.34, y1: 2.3, hard: true, hung: true });      // (your eye stops at the curtain, not in it)
-        const m = new THREE.Mesh(pleated(0.42, 1.85), vcLambert); m.position.set(xf, 2.195, z); m.castShadow = true; m.userData.keep = true; C.scene.add(m); (out.curtains = out.curtains || []).push({ mesh: m, w: 0.5, h: 1.85 }); } }
+        const m = new THREE.Mesh(mark(pleated(0.42, 1.85), KIND.cloth), vcLambert); m.position.set(xf, 2.195, z); m.castShadow = true; m.userData.keep = true; C.scene.add(m); (out.curtains = out.curtains || []).push({ mesh: m, w: 0.5, h: 1.85 }); } }
     // a white chest of drawers on the hall wall with a mirror over it, a vase of winter flowers, a little Christmas card
-    { const cx = 2.4; openDrawers(cx, z1 - 0.26, PI, { w: 1.25, d: 0.5, h: 0.9, col: 0xf6f6f2 }); await step(); Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.6, 0.7, cx, 1.45, z1 - 0.012, PI); if (!stand(k, 'tl-mirror-silver', cx, 1.45, z1, PI)) k.box(0.66, 0.76, 0.02, cx, 1.45, z1 - 0.004, 0xd8d8dc);
+    { const cx = 2.4; openDrawers(cx, z1 - 0.26, PI, { w: 1.25, d: 0.5, h: 0.9, col: 0xf6f6f2 }); await step(); Q.add(glassOf('spare', [cx, 1.45, z1 - 0.012], PI, 0.6, 0.7), 0.6, 0.7, cx, 1.45, z1 - 0.012, PI); if (!stand(k, 'tl-mirror-silver', cx, 1.45, z1, PI)) k.box(0.66, 0.76, 0.02, cx, 1.45, z1 - 0.004, 0xd8d8dc);
       loose('object', "a vase of winter flowers", 0.9, () => { k.cyl(0.05, 0.04, 0.22, cx - 0.25, 1.04, z1 - 0.2, 0xe8f0f4, 10); for (let i = 0; i < 5; i++) k.parts.push(part(sph(0.03, 8, 6), [0xc62828, 0xf4f4f4, 0xc62828, 0x2e7d32, 0xf4f4f4][i], [cx - 0.25 + Math.cos(i * 1.3) * 0.05, 1.2 + (i % 2) * 0.04, z1 - 0.2 + Math.sin(i * 1.3) * 0.05])); });
       k.label('card', 0.11, 0.15, [cx + 0.2, 0.99, z1 - 0.2], [0, PI + 0.2, 0], { tex: TX.cardTex(4) }); k.spawns.push(new THREE.Vector3(cx + 0.05, 0.96, z1 - 0.22)); } await step();
     wsign('z', x1, -1, -2.75, 1.55, 0.4, 0.26, 'SPARE ROOM. TOWELS ON THE BED. WI-FI PASSWORD: NAN1234 (JIMMY SET IT UP)', { bg: '#fffaf0', fg: '#2a2a2a', border: '#c8a050', size: 40 });
@@ -524,7 +528,7 @@ export async function buildRooms(C, H) {
       F.block(0.62, 0.4, 0.47, { soft: true }); }); await step();      // (not a seat for the family: the open front door stands a foot in front of it, so anyone sat there had their knees at the door)
       loose('object', "Nan's shoes", 0.6, () => { for (const dz of [-0.08, 0.08]) { const r = [0, dz * 2, 0], sx = Math.sin(dz * 2), cs = Math.cos(dz * 2), at = (lz) => [cx - 0.02 + sx * lz, cz + dz + cs * lz];
         k.box(0.09, 0.03, 0.26, cx - 0.02, 0.015, cz + dz, 0x1a0e08, { rot: r }); k.box(0.085, 0.05, 0.12, ...((p) => [p[0], 0.055, p[1]])(at(0.07)), 0x2a1a10, { rot: r }); k.box(0.08, 0.035, 0.1, ...((p) => [p[0], 0.045, p[1]])(at(-0.06)), 0x2a1a10, { rot: r }); k.box(0.07, 0.008, 0.06, ...((p) => [p[0], 0.072, p[1]])(at(-0.01)), 0x3a2414, { rot: r }); } });
-      Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.42, 0.66, x1 - 0.012, 1.5, cz + 0.07, -PI / 2); if (!stand(k, 'tl-mirror-gilt', x1, 1.5, cz + 0.07, -PI / 2)) k.box(0.02, 0.72, 0.48, x1 - 0.01, 1.5, cz + 0.07, 0xc9a24a); }
+      Q.add(glassOf('hall', [x1 - 0.012, 1.5, cz + 0.07], -PI / 2, 0.42, 0.66), 0.42, 0.66, x1 - 0.012, 1.5, cz + 0.07, -PI / 2); if (!stand(k, 'tl-mirror-gilt', x1, 1.5, cz + 0.07, -PI / 2)) k.box(0.02, 0.72, 0.48, x1 - 0.01, 1.5, cz + 0.07, 0xc9a24a); }
     if (!stand(k, 'tl-hall-mat', 0, 0, z1 - 0.4)) { k.box(0.9, 0.012, 0.55, 0, 0.012, z1 - 0.4, 0x5a4a32); await step(); k.label('WIPE YOUR FEET', 0.65, 0.26, [0, 0.02, z1 - 0.4], [-PI / 2, 0, 0], { bg: '#5a4a32', fg: '#d8c8a0', border: null, size: 60 }); } await step();
     photo('x', z1, -1, -0.77, 1.5, 0.28, 0.24, ['karen', 'paul'], 'studio', 'Karen & Paul'); photo('x', z0, 1, -0.64, 1.6, 0.36, 0.3, ['lisa', 'michael'], 'beach', 'Lisa & Michael'); await step();
     wsign('x', z1, -1, -0.65, 2.2, 0.6, 0.1, 'SHUT THAT DOOR! WERE YOU BORN IN A BARN?', { bg: '#fff8e7', fg: '#222', border: null, size: 44 }); await step();
@@ -560,7 +564,7 @@ export async function buildRooms(C, H) {
       { const p2 = new THREE.CylinderGeometry(0.1, 0.075, 0.3, 14, 1, false, -PI / 2, PI); k.parts.push(part(p2, 0xfafafa, [bxp, top - 0.3, bz])); }   // the half pedestal over the trap
       k.cyl(0.018, 0.022, 0.12, bxp, top + 0.06, bz + 0.055, CHROME, 10); { const sp = new THREE.CylinderGeometry(0.012, 0.012, 0.1, 8); sp.rotateX(PI / 2); k.parts.push(part(sp, CHROME, [bxp, top + 0.11, bz + 0.1])); } k.box(0.08, 0.012, 0.02, bxp, top + 0.125, bz + 0.05, CHROME, { rot: [0, 0.4, 0] });
       k.cyl(0.05, 0.04, 0.012, bxp + 0.15, top + 0.006, bz + 0.05, 0xf4f4f2, 12); { const g = new THREE.SphereGeometry(0.035, 10, 6); g.scale(1, 0.45, 0.7); k.parts.push(part(g, 0xf0c8d8, [bxp + 0.15, top + 0.025, bz + 0.05])); } k.cyl(0.025, 0.025, 0.1, bxp - 0.15, top + 0.05, bz + 0.05, 0x2a6ab8, 8); });
-      Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.46, 0.6, bxp, 1.52, bz + 0.016, 0); if (!stand(k, 'tl-bath-mirror', bxp, 1.52, bz)) { k.box(0.5, 0.64, 0.02, bxp, 1.52, bz + 0.008, 0xd8dce0); k.box(0.44, 0.03, 0.1, bxp, 1.2, bz + 0.05, 0xf4f4f2); }   // the mirror over it, a glass shelf
+      Q.add(glassOf('bath', [bxp, 1.52, bz + 0.016], 0, 0.46, 0.6), 0.46, 0.6, bxp, 1.52, bz + 0.016, 0); if (!stand(k, 'tl-bath-mirror', bxp, 1.52, bz)) { k.box(0.5, 0.64, 0.02, bxp, 1.52, bz + 0.008, 0xd8dce0); k.box(0.44, 0.03, 0.1, bxp, 1.2, bz + 0.05, 0xf4f4f2); }   // the mirror over it, a glass shelf
       k.blockers.push({ x0: bxp - 0.25, x1: bxp + 0.25, z0: bz, z1: bz + 0.3, y1: 0.9, soft: true }); k.colliders.push({ min: new THREE.Vector3(bxp - 0.22, top - 0.16, bz), max: new THREE.Vector3(bxp + 0.22, top, bz + 0.25) }); }
     fluffyMat(k, 0.5, 0.022, 0.8, bx0 - 0.4, 0.012, -1.1, 0xe8dcc8);
     if (!stand(k, 'tl-towel-beige', 1.45, 1.15, z1 - 0.05, PI)) { const g = new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6); g.rotateZ(PI / 2); k.parts.push(part(g, CHROME, [1.45, 1.15, z1 - 0.05])); for (const dx of [-0.25, 0.25]) k.box(0.02, 0.02, 0.05, 1.45 + dx, 1.15, z1 - 0.025, CHROME); k.box(0.45, 0.5, 0.06, 1.45, 0.92, z1 - 0.06, 0xe8d8c0); }   // the towel rail on the front wall (not in the doorway)
@@ -646,7 +650,7 @@ export async function buildRooms(C, H) {
       k.colliders.push({ min: new THREE.Vector3(xa, 0, za), max: new THREE.Vector3(x1, 1.8, zb) }); k.blockers.push({ x0: xa, x1, z0: za, z1: zb, y1: 1.8 }); await step();
       k.label('ATLAS OF BRITAIN · DIY MANUAL (1978) · THE AA BOOK OF THE ROAD · WISDEN', 0.5, 0.06, [xa - 0.01, 1.72, (za + zb) / 2], [0, -PI / 2, 0], { bg: '#e8d8b0', fg: '#3a2a1a', border: null, size: 40 }); await step(); }
     instead(k, 'tl-filing', [x0 + 0.23, 0, z1 - 0.25, PI / 2], () => { R(x0, z1 - 0.5, x0 + 0.46, z1, 1.0, 0.5, 0x8a8c90, { block: true, collide: true }); for (let i = 0; i < 3; i++) { k.box(0.012, 0.28, 0.42, x0 + 0.466, 0.18 + i * 0.32, z1 - 0.25, 0x9a9ca0); k.box(0.015, 0.03, 0.12, x0 + 0.48, 0.28 + i * 0.32, z1 - 0.25, 0x5a5c60); } });
-    { const mz = -4.2; Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 1.0, 0.72, x0 + 0.03, 1.6, mz, PI / 2); if (!stand(k, 'tl-mirror-bevel', x0 + 0.02 / 1.1, 1.6, mz, PI / 2)) for (const [w, h, dy, dz] of [[0.06, 0.86, 0, -0.56], [0.06, 0.86, 0, 0.56], [0.06, 0.06, 0.4, 0], [0.06, 0.06, -0.4, 0]]) k.box(0.03, dz ? h : 0.08, dz ? 0.1 : 1.2, x0 + 0.02, 1.6 + dy, mz + dz, 0xd8dee4); }
+    { const mz = -4.2; Q.add(glassOf('study', [x0 + 0.03, 1.6, mz], PI / 2, 1.0, 0.72), 1.0, 0.72, x0 + 0.03, 1.6, mz, PI / 2); if (!stand(k, 'tl-mirror-bevel', x0 + 0.02 / 1.1, 1.6, mz, PI / 2)) for (const [w, h, dy, dz] of [[0.06, 0.86, 0, -0.56], [0.06, 0.86, 0, 0.56], [0.06, 0.06, 0.4, 0], [0.06, 0.06, -0.4, 0]]) k.box(0.03, dz ? h : 0.08, dz ? 0.1 : 1.2, x0 + 0.02, 1.6 + dy, mz + dz, 0xd8dee4); }
     standPhoto(x0 + 0.25, DH, z0 + 0.95, PI / 2, 0.2, 0.16, ['joan'], 'beach', 'Joan · Canvey, 1972 (on his desk for fifty years)', 0x8a6a3a); await step();
     wsign('x', z0, 1, x0 + 0.75, 1.45, 0.62, 0.3, "GRANDAD'S OFFICE\nROBERT COOK\nPLEASE DON'T MOVE ANYTHING.\nHE KNEW WHERE EVERYTHING WAS.", { bg: '#f4ecd8', fg: '#2a1a08', border: '#8a6a3a', size: 44, board: 0x7a5232 }); await step();
     pendant((x0 + x1) / 2 + 0.3, (z0 + z1) / 2, { light: 2.0 });
@@ -706,7 +710,7 @@ export async function buildRooms(C, H) {
       fill(k, 'z', za + 0.03, zb - 0.03, 0.46, xa + 0.03, xb - 0.04, ['tk-teaset', 'tk-glasses'], 'crockery'); await step(); fill(k, 'z', za + 0.03, zb - 0.03, 0.0185, xa + 0.03, xb - 0.04, ['tk-linen', 'tk-plates'], 'linen');
       instead(k, 'tk-vase', [(xa + xb) / 2, 0.8825, za + 0.12, 0], () => k.cyl(0.05, 0.04, 0.2, (xa + xb) / 2, 0.98, za + 0.12, 0xd8c8a8, 10));
       const TVW = 1.45, TVH = 0.82, tvz = (za + zb) / 2; k.box(0.05, TVH + 0.03, TVW + 0.03, gx0 + 0.035, 1.68, tvz, 0x121214);
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(TVW, TVH), new THREE.MeshBasicMaterial({ color: 0x0a0b0d })); m.position.set(gx0 + 0.062, 1.68, tvz); m.rotation.y = PI / 2; C.scene.add(m); m.userData.tv = { w: TVW, h: TVH };
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(TVW, TVH), mirror('garden', [gx0 + 0.062, 1.68, tvz], PI / 2, TVW, TVH, 0.055)); m.position.set(gx0 + 0.062, 1.68, tvz); m.rotation.y = PI / 2; C.scene.add(m); m.userData.tv = { w: TVW, h: TVH };
       k.box(0.09, 0.07, 0.95, (xa + xb) / 2 + 0.05, 0.92, tvz, 0x1a1a1c); k.spawns.push(new THREE.Vector3((xa + xb) / 2, 0.92, zb - 0.12)); }
     instead(k, 'tk-leafart', [tx, 1.7, gz0 + 0.002, 0], () => { const wx = tx, wy = 1.7, wz = g.z0 + 0.08; stick(k, new THREE.Vector3(wx - 0.6, wy - 0.25, wz), new THREE.Vector3(wx + 0.6, wy + 0.2, wz), 0.01, 0.006, 0x3a2a1a, 4); for (let i = 0; i < 14; i++) { const t = i / 13, x = wx - 0.6 + t * 1.2, y = wy - 0.25 + t * 0.45 + (i % 2 ? 0.1 : -0.1); stick(k, new THREE.Vector3(x, wy - 0.25 + t * 0.45, wz), new THREE.Vector3(x + 0.05, y, wz + 0.01), 0.005, 0.004, 0x3a2a1a, 3); const lf = new THREE.SphereGeometry(0.05, 6, 4); lf.scale(1.6, 0.8, 0.2); k.parts.push(part(lf, [0xc89a3a, 0x8a5a2a, 0xa8743a, 0x6a3a1a][i % 4], [x + 0.06, y, wz + 0.02], [0, 0, (i % 2 ? 0.6 : -0.6)])); } });   // the metal leaf-and-branch wall art
     { const lx = gx1 - 0.9, LN = has('tk-lantern'), lz = LN ? gz0 + 0.034 : g.z0 + 0.09; if (LN) stand(k, 'tk-lantern', lx, 1.94, lz + 0.03, 0); else k.box(0.12, 0.2, 0.08, lx, 2.0, lz, 0x2a2a2a); k.lamp(lx, 1.94, lz + 0.03, 0xffe6b8, LN ? 0.028 : 0.04); }       // a wall light
