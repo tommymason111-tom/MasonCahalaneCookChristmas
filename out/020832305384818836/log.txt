@@ -1,0 +1,2 @@
+ny_hs 34s in {"little":[true,0,99,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":153}
+ny_hs 34s time ["day",0,0,0,["wait",0,false]]
