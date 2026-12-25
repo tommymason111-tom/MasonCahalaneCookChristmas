@@ -1,1 +1,21 @@
 mpi5 12s SAYS sharper: strips could not be checked
+mpi5 19s ready {"secs":29,"at":{"x":6.116249999999999,"y":1.1,"z":-1},"tree":{"x":8.402499999999998,"z":-4.265},"found":21,"sofas":2,"S0":"[1,1,null,null,null,null,0.05,0,\"mine,canReach,canReachVR\",false,false,false,false,null]"}
+mpi5 19s eat [2,"small",0.30135368004154045,1.1900621936344402]
+mpi5 30s small ["small","0.0331","eye 0.0520","big true",[7.35,0.734,-4.05],true,"near 0.004","biggest drop 0.054"]
+mpi5 32s walk up ["joan","steps 17","gap 0.019","lLegL","they moved 0.266","walk","aim joan"]
+mpi5 37s grab ["grabbed","who joan","fastest 4.6","head y 0.94","head from me 1.41"]
+mpi5 41s drag ["I went 0.10","they went 0.15","fastest 0.9","nan 0","held true"]
+mpi5 46s throw ["ko","still held false","speed 2.3","went 0.07","after 9s idle anim"]
+mpi5 47s food ["aim roastie","off 0.032","held true","from me 0.080","y 0.029"]
+mpi5 49s food eat ["bites by itself 1","after EAT 0","small"]
+mpi5 50s thing ["a pillar candle","0.15","aim true","held true","middle from me 0.067","y 0.077"]
+mpi5 52s thing thrown [true,"0.22","phase small"]
+mpi5 58s still small after 60s ["small","0.0331","left Infinity"]
+mpi5 58s menu [false,50,"🥧 Go back to normal size"]
+mpi5 65s back ["up","paused false","0.71,0.72,0.75,0.81,0.96,1.25,1.68,2.12,2.22,2.22",null,"same false","[1,1,1,null,null,null,0.05,0,\"mine,canReach,canReachVR\",false,false,false,false,null]","button gone true"]
+mpi5 66s massive ["small"]
+mpi5 71s to it ["steps 90","off 0.073","up on the plate 0.0029","aim mincepie",true]
+mpi5 72s eat it ["held true"]
+mpi5 74s grow [3,"up",0.2157431617526863]
+mpi5 77s grown [null,"same false","[1,1,1,null,null,null,0.05,0,\"mine,canReach,canReachVR\",false,false,false,false,null]","extras on 0","bodies nan 0","free 1"]
+mpi5 79s PROBLEMS 1 warning sharper: strips could not be checked
