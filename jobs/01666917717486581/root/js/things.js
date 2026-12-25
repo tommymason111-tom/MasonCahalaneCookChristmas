@@ -3,7 +3,7 @@
 // each house's own; every solid thing in a file wears the same material, so however many there are they're drawn together (loose.js, foods.js).
 //
 //   load(place)          fetch and unpack them (both houses' and this one's); start() begins the fetching early
-//   pictures()           (a phone) the house is begun as soon as their shapes are here, and their pictures come while it's built: wait for this before anything's drawn
+//   pictures()           (a phone) the house is begun as soon as their shapes are here, and their pictures come while it's built: wait for this before anything's drawn (main.js, warm-tex)
 //   has(id) / size(id)   is there one, and how big is it, in metres
 //   parts(id, how)       its shapes and materials: [[shape, material], ...] (the solid part, then its glass if it has any), standing with the middle
 //                        of its bottom at nought, facing +Z. how: { k: bigger, turn: [x, y, z] (radians), mid: true (nought at its middle), at: [x, y, z] }
