@@ -1,0 +1,5 @@
+W1a 6s SAYS sharper: strips could not be checked
+W1a 17s new in 148 shaders, quality medium, headset true, version 2.128.0
+W1a 17s new opened after 16.5 s
+W1a 37s new FIRST 20 s, turning pictures 1363 usual 5.8 one in 20 9.7 one in 100 12.6 worst 21 20 19 over 13.9 0.6% over 25 0 | gaps one in 100 39.7 worst 70
+W1a 57s new GARDEN 20 s, turning pictures 1553 usual 4.3 one in 20 7.6 one in 100 10.8 worst 25 19 18 over 13.9 0.6% over 25 1 | gaps one in 100 34.5 worst 87
