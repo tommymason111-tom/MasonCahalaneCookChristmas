@@ -1,0 +1,10 @@
+Z1a 11s SAYS sharper: strips could not be checked
+Z1a 26s new in 148 shaders, quality medium, headset true, version 2.128.0
+Z1a 26s new opened after 26.3 s
+Z1a 46s new FIRST 20 s, turning pictures 721 usual 13.0 one in 20 21.8 one in 100 28.1 worst 34 33 32 over 13.9 41.3% over 25 18 | gaps one in 100 74.1 worst 110
+Z1a 66s new GARDEN 20 s, turning pictures 819 usual 11.0 one in 20 18.0 one in 100 22.9 worst 36 26 25 over 13.9 21.2% over 25 4 | gaps one in 100 52.5 worst 66
+Z1a 107s new SUIT AND FIGHT 40 s, turning suit on 9 ms, bad 8 pictures 1449 usual 13.4 one in 20 24.5 one in 100 32.9 worst 60 42 39 over 13.9 45.5% over 25 65 | gaps one in 100 66.1 worst 88
+Z1a 129s old in 153 shaders, quality medium, headset true, version 2.125.0
+Z1a 129s old opened after 22.2 s
+Z1a 149s old FIRST 20 s, turning pictures 771 usual 12.8 one in 20 20.2 one in 100 25.4 worst 40 36 29 over 13.9 38.8% over 25 8 | gaps one in 100 54.6 worst 97
+Z1a 169s old GARDEN 20 s, turning pictures 869 usual 10.4 one in 20 17.4 one in 100 22.5 worst 35 31 29 over 13.9 16.5% over 25 5 | gaps one in 100 50.9 worst 72
