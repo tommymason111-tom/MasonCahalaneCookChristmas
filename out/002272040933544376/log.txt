@@ -1,2 +1,14 @@
 lv1 10s SAYS sharper: strips could not be checked
 lv1 88s in {"walls":621,"near":48,"from":36,"asked":267,"hid":75,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+lv1 240s WRONG walking through, picture 1: 42 dots (as things were: 0; the next picture of it: 0) from -0.10,1.60,12.00
+lv1 240s WRONG walking through, picture 13: 5 dots (as things were: 0; the next picture of it: 0) from -0.10,1.60,5.46
+lv1 240s WRONG walking through, picture 21: 4 dots (as things were: 0; the next picture of it: 4) from -0.22,1.60,2.64
+lv1 240s WRONG walking through, picture 29: 11 dots (as things were: 0; the next picture of it: 11) from -0.07,1.60,0.39
+lv1 240s WRONG walking through, picture 35: 9 dots (as things were: 0; the next picture of it: 0) from 0.86,1.60,-1.13
+lv1 240s WRONG walking through, picture 36: 7 dots (as things were: 0; the next picture of it: 0) from 1.05,1.60,-1.37
+lv1 240s walking through: 36 pictures, 6 wrong (most dots 42; as things were most 0)
+lv1 240s a door: shed 1: 18 pictures, 0 wrong (most dots 0; as things were most 0)
+lv1 240s a door: shed 2: 18 pictures, 0 wrong (most dots 0; as things were most 0)
+lv1 240s a door: the freezer's door: 18 pictures, 0 wrong (most dots 3; as things were most 0)
+lv1 240s ALL: 90 pictures looked at, 6 wrong; {"made":146,"pieces":2936,"waiting":0,"asked":874}
+lv1 240s PROBLEMS 1 warning sharper: strips could not be checked
