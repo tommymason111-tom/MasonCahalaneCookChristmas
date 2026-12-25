@@ -1,0 +1,996 @@
+b_sandybay 4s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+b_sandybay 19s programs 141 memory {"geometries":398,"textures":263}
+b_sandybay 20s deck draws 251 triangles 880301
+b_sandybay 20s       10 20 Mesh|Basic||0|
+b_sandybay 20s       7 143 Mesh|Lambert||2|
+b_sandybay 20s       3 7488 food batch|things: glass||3|
+b_sandybay 20s       2 756 details things|things: glass||3|
+b_sandybay 20s       1 992 Mesh|Basic||-98|
+b_sandybay 20s       1 2 Sprite|Sprite||-97|
+b_sandybay 20s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 20s       1 2 teddy|Basic||0|
+b_sandybay 20s       1 2 Mesh|Phong||0|
+b_sandybay 20s       1 2938 loose-batch|things: glass||0|
+b_sandybay 20s       1 1202 under the tree|under the tree||1|
+b_sandybay 20s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 20s       1 640 Mesh|Shader||2|x320
+b_sandybay 20s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 20s       1 327 car bmw|things: glass||3|
+b_sandybay 20s       1 293 car juke|things: glass||3|
+b_sandybay 20s       1 16055 stood|things: glass||3|
+b_sandybay 20s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 20s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 20s       1 78 Mesh|Basic||4|
+b_sandybay 20s       1 26 Mesh|Shader||4|
+b_sandybay 20s       1 40 Mesh|Shader||6|x20
+b_sandybay 20s       1 2 extra Phone|Basic||7|
+b_sandybay 20s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 21s road draws 359 triangles 977627
+b_sandybay 21s       14 120 Mesh|Basic||0|
+b_sandybay 21s       9 153 Mesh|Lambert||2|
+b_sandybay 21s       4 1202 details things|things: glass||3|
+b_sandybay 21s       3 222 Mesh|Phong||0|
+b_sandybay 21s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 21s       3 7488 food batch|things: glass||3|
+b_sandybay 21s       2 4 Mesh|Lambert||0|
+b_sandybay 21s       1 992 Mesh|Basic||-98|
+b_sandybay 21s       1 2 Sprite|Sprite||-97|
+b_sandybay 21s       1 2 teddy|Basic||0|
+b_sandybay 21s       1 3274 loose-batch|things: glass||0|
+b_sandybay 21s       1 672 Mesh|things: glass||0|
+b_sandybay 21s       1 1202 under the tree|under the tree||1|
+b_sandybay 21s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 21s       1 640 Mesh|Shader||2|x320
+b_sandybay 21s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 21s       1 16055 stood|things: glass||3|
+b_sandybay 21s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 21s       1 327 car bmw|things: glass||3|
+b_sandybay 21s       1 293 car juke|things: glass||3|
+b_sandybay 21s       1 281 car ecosport|things: glass||3|
+b_sandybay 21s       1 78 Mesh|Basic||4|
+b_sandybay 21s       1 26 Mesh|Shader||4|
+b_sandybay 21s       1 2 car ecosport|Basic||4|
+b_sandybay 21s       1 30 Mesh|Shader||6|x15
+b_sandybay 21s       1 2 extra Phone|Basic||7|
+b_sandybay 21s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 21s along draws 322 triangles 995433
+b_sandybay 21s       13 118 Mesh|Basic||0|
+b_sandybay 21s       8 151 Mesh|Lambert||2|
+b_sandybay 21s       4 1202 details things|things: glass||3|
+b_sandybay 21s       3 222 Mesh|Phong||0|
+b_sandybay 21s       3 7488 food batch|things: glass||3|
+b_sandybay 21s       1 992 Mesh|Basic||-98|
+b_sandybay 21s       1 2 Sprite|Sprite||-97|
+b_sandybay 21s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 21s       1 2 teddy|Basic||0|
+b_sandybay 21s       1 3274 loose-batch|things: glass||0|
+b_sandybay 21s       1 672 Mesh|things: glass||0|
+b_sandybay 21s       1 2 Mesh|Lambert||0|
+b_sandybay 21s       1 1202 under the tree|under the tree||1|
+b_sandybay 21s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 21s       1 640 Mesh|Shader||2|x320
+b_sandybay 21s       1 327 car bmw|things: glass||3|
+b_sandybay 21s       1 293 car juke|things: glass||3|
+b_sandybay 21s       1 16055 stood|things: glass||3|
+b_sandybay 21s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 21s       1 281 car ecosport|things: glass||3|
+b_sandybay 21s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 21s       1 78 Mesh|Basic||4|
+b_sandybay 21s       1 26 Mesh|Shader||4|
+b_sandybay 21s       1 28 Mesh|Shader||6|x14
+b_sandybay 21s       1 2 extra Phone|Basic||7|
+b_sandybay 21s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 21s step draws 148 triangles 624348
+b_sandybay 21s       3 7488 food batch|things: glass||3|
+b_sandybay 21s       1 992 Mesh|Basic||-98|
+b_sandybay 21s       1 2 Sprite|Sprite||-97|
+b_sandybay 21s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 21s       1 1308 park: the park's gates, signs|park: the park's gates, signs||2|
+b_sandybay 21s       1 115 Mesh|Lambert||2|
+b_sandybay 21s       1 640 Mesh|Shader||2|x320
+b_sandybay 21s       1 327 car bmw|things: glass||3|
+b_sandybay 21s       1 293 car juke|things: glass||3|
+b_sandybay 21s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 21s       1 281 car ecosport|things: glass||3|
+b_sandybay 21s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 21s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 21s       1 78 Mesh|Basic||4|
+b_sandybay 21s       1 26 Mesh|Shader||4|
+b_sandybay 21s       1 40 Mesh|Shader||6|x20
+b_sandybay 21s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 22s back draws 337 triangles 988919
+b_sandybay 22s       12 116 Mesh|Basic||0|
+b_sandybay 22s       8 151 Mesh|Lambert||2|
+b_sandybay 22s       4 1202 details things|things: glass||3|
+b_sandybay 22s       3 222 Mesh|Phong||0|
+b_sandybay 22s       3 7488 food batch|things: glass||3|
+b_sandybay 22s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 22s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 22s       2 4 Mesh|Lambert||0|
+b_sandybay 22s       1 992 Mesh|Basic||-98|
+b_sandybay 22s       1 2 Sprite|Sprite||-97|
+b_sandybay 22s       1 2 teddy|Basic||0|
+b_sandybay 22s       1 3274 loose-batch|things: glass||0|
+b_sandybay 22s       1 672 Mesh|things: glass||0|
+b_sandybay 22s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 22s       1 1202 under the tree|under the tree||1|
+b_sandybay 22s       1 1308 park: the park's gates, signs|park: the park's gates, signs||2|
+b_sandybay 22s       1 640 Mesh|Shader||2|x320
+b_sandybay 22s       1 327 car bmw|things: glass||3|
+b_sandybay 22s       1 293 car juke|things: glass||3|
+b_sandybay 22s       1 281 car ecosport|things: glass||3|
+b_sandybay 22s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 22s       1 16055 stood|things: glass||3|
+b_sandybay 22s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 22s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 22s       1 78 Mesh|Basic||4|
+b_sandybay 22s       1 26 Mesh|Shader||4|
+b_sandybay 22s       1 32 Mesh|Shader||6|x16
+b_sandybay 22s       1 2 extra Phone|Basic||7|
+b_sandybay 22s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 22s far draws 105 triangles 273097
+b_sandybay 22s       3 7488 food batch|things: glass||3|
+b_sandybay 22s       1 992 Mesh|Basic||-98|
+b_sandybay 22s       1 2 Sprite|Sprite||-97|
+b_sandybay 22s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 22s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 22s       1 640 Mesh|Shader||2|x320
+b_sandybay 22s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 22s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 22s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 22s       1 26 Mesh|Shader||6|x13
+b_sandybay 22s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 22s prom draws 70 triangles 188996
+b_sandybay 22s       3 7488 food batch|things: glass||3|
+b_sandybay 22s       1 992 Mesh|Basic||-98|
+b_sandybay 22s       1 2 Sprite|Sprite||-97|
+b_sandybay 22s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 22s       1 640 Mesh|Shader||2|x320
+b_sandybay 22s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 22s       1 16 Mesh|Shader||6|x8
+b_sandybay 22s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 23s club draws 104 triangles 379706
+b_sandybay 23s       3 7488 food batch|things: glass||3|
+b_sandybay 23s       1 992 Mesh|Basic||-98|
+b_sandybay 23s       1 2 Sprite|Sprite||-97|
+b_sandybay 23s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 23s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 23s       1 640 Mesh|Shader||2|x320
+b_sandybay 23s       1 2 park: pool water|park: pool water||3|
+b_sandybay 23s       1 3884 parked cars: glass|things: glass||3|
+b_sandybay 23s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 23s       1 6 Mesh|Shader||6|x3
+b_sandybay 23s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 24s sun draws 313 triangles 871705
+b_sandybay 24s       12 116 Mesh|Basic||0|
+b_sandybay 24s       8 151 Mesh|Lambert||2|
+b_sandybay 24s       3 7488 food batch|things: glass||3|
+b_sandybay 24s       3 1188 details things|things: glass||3|
+b_sandybay 24s       2 142 Mesh|Phong||0|
+b_sandybay 24s       1 992 Mesh|Basic||-98|
+b_sandybay 24s       1 2 Sprite|Sprite||-97|
+b_sandybay 24s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 24s       1 2524 loose-batch|things: glass||0|
+b_sandybay 24s       1 2 Mesh|Lambert||0|
+b_sandybay 24s       1 2 teddy|Basic||0|
+b_sandybay 24s       1 672 Mesh|things: glass||0|
+b_sandybay 24s       1 1202 under the tree|under the tree||1|
+b_sandybay 24s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 24s       1 640 Mesh|Shader||2|x320
+b_sandybay 24s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 24s       1 16055 stood|things: glass||3|
+b_sandybay 24s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 24s       1 327 car bmw|things: glass||3|
+b_sandybay 24s       1 293 car juke|things: glass||3|
+b_sandybay 24s       1 78 Mesh|Basic||4|
+b_sandybay 24s       1 26 Mesh|Shader||4|
+b_sandybay 24s       1 2 car juke|Basic||4|
+b_sandybay 24s       1 10 Mesh|Shader||6|x5
+b_sandybay 24s       1 2 extra Phone|Basic||7|
+b_sandybay 24s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 24s lounge_a draws 231 triangles 828913
+b_sandybay 24s       8 16 Mesh|Basic||0|
+b_sandybay 24s       7 143 Mesh|Lambert||2|
+b_sandybay 24s       3 7488 food batch|things: glass||3|
+b_sandybay 24s       2 756 details things|things: glass||3|
+b_sandybay 24s       1 992 Mesh|Basic||-98|
+b_sandybay 24s       1 2 Sprite|Sprite||-97|
+b_sandybay 24s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 24s       1 2 Mesh|Phong||0|
+b_sandybay 24s       1 2 teddy|Basic||0|
+b_sandybay 24s       1 984 loose-batch|things: glass||0|
+b_sandybay 24s       1 1202 under the tree|under the tree||1|
+b_sandybay 24s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 24s       1 640 Mesh|Shader||2|x320
+b_sandybay 24s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 24s       1 327 car bmw|things: glass||3|
+b_sandybay 24s       1 293 car juke|things: glass||3|
+b_sandybay 24s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 24s       1 16055 stood|things: glass||3|
+b_sandybay 24s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 24s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 24s       1 78 Mesh|Basic||4|
+b_sandybay 24s       1 26 Mesh|Shader||4|
+b_sandybay 24s       1 22 Mesh|Shader||6|x11
+b_sandybay 24s       1 2 extra Phone|Basic||7|
+b_sandybay 24s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 25s lounge_b draws 325 triangles 799430
+b_sandybay 25s       13 118 Mesh|Basic||0|
+b_sandybay 25s       9 153 Mesh|Lambert||2|
+b_sandybay 25s       4 8 Mesh|Basic|ADD|0|
+b_sandybay 25s       3 7488 food batch|things: glass||3|
+b_sandybay 25s       2 4 Mesh|Lambert||0|
+b_sandybay 25s       2 142 Mesh|Phong||0|
+b_sandybay 25s       2 1152 details things|things: glass||3|
+b_sandybay 25s       1 992 Mesh|Basic||-98|
+b_sandybay 25s       1 2 Sprite|Sprite||-97|
+b_sandybay 25s       1 2 Sprite|Sprite|ADD|0|
+b_sandybay 25s       1 672 Mesh|things: glass||0|
+b_sandybay 25s       1 2 teddy|Basic||0|
+b_sandybay 25s       1 2524 loose-batch|things: glass||0|
+b_sandybay 25s       1 2 pie glint|Sprite|ADD|0|
+b_sandybay 25s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 25s       1 1202 under the tree|under the tree||1|
+b_sandybay 25s       1 640 Mesh|Shader||2|x320
+b_sandybay 25s       1 810 Mesh|things: glass||3|
+b_sandybay 25s       1 16055 stood|things: glass||3|
+b_sandybay 25s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 25s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 25s       1 26 Mesh|Shader||4|
+b_sandybay 25s       1 78 Mesh|Basic||4|
+b_sandybay 25s       1 36 Mesh|Shader||6|x18
+b_sandybay 25s       1 2 extra Phone|Basic||7|
+b_sandybay 25s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 25s kitchen_a draws 293 triangles 923205
+b_sandybay 25s       10 20 Mesh|Basic||0|
+b_sandybay 25s       7 143 Mesh|Lambert||2|
+b_sandybay 25s       3 6 Sprite|Sprite||0|
+b_sandybay 25s       3 7488 food batch|things: glass||3|
+b_sandybay 25s       2 756 details things|things: glass||3|
+b_sandybay 25s       1 992 Mesh|Basic||-98|
+b_sandybay 25s       1 2 Sprite|Sprite||-97|
+b_sandybay 25s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 25s       1 2 Mesh|Phong||0|
+b_sandybay 25s       1 2 teddy|Basic||0|
+b_sandybay 25s       1 1734 loose-batch|things: glass||0|
+b_sandybay 25s       1 672 Mesh|things: glass||0|
+b_sandybay 25s       1 2 Sprite|Sprite|ADD|0|
+b_sandybay 25s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 25s       1 1202 under the tree|under the tree||1|
+b_sandybay 25s       1 640 Mesh|Shader||2|x320
+b_sandybay 25s       1 327 car bmw|things: glass||3|
+b_sandybay 25s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 25s       1 293 car juke|things: glass||3|
+b_sandybay 25s       1 281 car ecosport|things: glass||3|
+b_sandybay 25s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 25s       1 16055 stood|things: glass||3|
+b_sandybay 25s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 25s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 25s       1 78 Mesh|Basic||4|
+b_sandybay 25s       1 26 Mesh|Shader||4|
+b_sandybay 25s       1 24 Mesh|Shader||6|x12
+b_sandybay 25s       1 2 extra Phone|Basic||7|
+b_sandybay 25s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 26s kitchen_b draws 323 triangles 804149
+b_sandybay 26s       9 110 Mesh|Basic||0|
+b_sandybay 26s       7 149 Mesh|Lambert||2|
+b_sandybay 26s       4 8 Mesh|Basic|ADD|0|
+b_sandybay 26s       3 6 Sprite|Sprite||0|
+b_sandybay 26s       3 7488 food batch|things: glass||3|
+b_sandybay 26s       2 4 Mesh|Lambert||0|
+b_sandybay 26s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 26s       2 142 Mesh|Phong||0|
+b_sandybay 26s       2 1152 details things|things: glass||3|
+b_sandybay 26s       1 992 Mesh|Basic||-98|
+b_sandybay 26s       1 2 Sprite|Sprite||-97|
+b_sandybay 26s       1 2 Sprite|Sprite|ADD|0|
+b_sandybay 26s       1 672 Mesh|things: glass||0|
+b_sandybay 26s       1 2 teddy|Basic||0|
+b_sandybay 26s       1 1540 loose-batch|things: glass||0|
+b_sandybay 26s       1 1202 under the tree|under the tree||1|
+b_sandybay 26s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 26s       1 640 Mesh|Shader||2|x320
+b_sandybay 26s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 26s       1 810 Mesh|things: glass||3|
+b_sandybay 26s       1 16055 stood|things: glass||3|
+b_sandybay 26s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 26s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 26s       1 26 Mesh|Shader||4|
+b_sandybay 26s       1 78 Mesh|Basic||4|
+b_sandybay 26s       1 44 Mesh|Shader||6|x22
+b_sandybay 26s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 26s hall_a draws 333 triangles 975436
+b_sandybay 26s       15 122 Mesh|Basic||0|
+b_sandybay 26s       7 143 Mesh|Lambert||2|
+b_sandybay 26s       3 6 Sprite|Sprite||0|
+b_sandybay 26s       3 1188 details things|things: glass||3|
+b_sandybay 26s       3 7488 food batch|things: glass||3|
+b_sandybay 26s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 26s       2 142 Mesh|Phong||0|
+b_sandybay 26s       1 992 Mesh|Basic||-98|
+b_sandybay 26s       1 2 Sprite|Sprite||-97|
+b_sandybay 26s       1 2 teddy|Basic||0|
+b_sandybay 26s       1 3274 loose-batch|things: glass||0|
+b_sandybay 26s       1 2 Sprite|Sprite|ADD|0|
+b_sandybay 26s       1 672 Mesh|things: glass||0|
+b_sandybay 26s       1 2 Mesh|Lambert||0|
+b_sandybay 26s       1 2 Charli's suitcase|Lambert||0|
+b_sandybay 26s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 26s       1 1202 under the tree|under the tree||1|
+b_sandybay 26s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 26s       1 640 Mesh|Shader||2|x320
+b_sandybay 26s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 26s       1 327 car bmw|things: glass||3|
+b_sandybay 26s       1 293 car juke|things: glass||3|
+b_sandybay 26s       1 281 car ecosport|things: glass||3|
+b_sandybay 26s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 26s       1 16055 stood|things: glass||3|
+b_sandybay 26s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 26s       1 78 Mesh|Basic||4|
+b_sandybay 26s       1 26 Mesh|Shader||4|
+b_sandybay 26s       1 50 Mesh|Shader||6|x25
+b_sandybay 26s       1 26 Mesh|Shader|ADD|6|x13
+b_sandybay 26s       1 2 extra Phone|Basic||7|
+b_sandybay 27s hall_b draws 219 triangles 645467
+b_sandybay 27s       3 125 Mesh|Lambert||2|
+b_sandybay 27s       3 7488 food batch|things: glass||3|
+b_sandybay 27s       2 4 Mesh|Basic||0|
+b_sandybay 27s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 27s       2 4 Mesh|Lambert||0|
+b_sandybay 27s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 27s       1 992 Mesh|Basic||-98|
+b_sandybay 27s       1 2 Sprite|Sprite||-97|
+b_sandybay 27s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 27s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 27s       1 640 Mesh|Shader||2|x320
+b_sandybay 27s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 27s       1 305 car captur|things: glass||3|
+b_sandybay 27s       1 432 details things|things: glass||3|
+b_sandybay 27s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 27s       1 16055 stood|things: glass||3|
+b_sandybay 27s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 27s       1 26 Mesh|Shader||4|
+b_sandybay 27s       1 78 Mesh|Basic||4|
+b_sandybay 27s       1 28 Mesh|Shader||6|x14
+b_sandybay 27s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 27s       0 0 loose-batch|things: glass||0|
+b_sandybay 27s corridor_a draws 205 triangles 834387
+b_sandybay 27s       3 6 Sprite|Sprite||0|
+b_sandybay 27s       3 127 Mesh|Lambert||2|
+b_sandybay 27s       3 7488 food batch|things: glass||3|
+b_sandybay 27s       2 4 Mesh|Basic||0|
+b_sandybay 27s       1 992 Mesh|Basic||-98|
+b_sandybay 27s       1 2 Sprite|Sprite||-97|
+b_sandybay 27s       1 750 loose-batch|things: glass||0|
+b_sandybay 27s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 27s       1 640 Mesh|Shader||2|x320
+b_sandybay 27s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 27s       1 327 car bmw|things: glass||3|
+b_sandybay 27s       1 293 car juke|things: glass||3|
+b_sandybay 27s       1 281 car ecosport|things: glass||3|
+b_sandybay 27s       1 36 details things|things: glass||3|
+b_sandybay 27s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 27s       1 16055 stood|things: glass||3|
+b_sandybay 27s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 27s       1 78 Mesh|Basic||4|
+b_sandybay 27s       1 26 Mesh|Shader||4|
+b_sandybay 27s       1 40 Mesh|Shader||6|x20
+b_sandybay 27s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 28s corridor_b draws 291 triangles 762084
+b_sandybay 28s       6 104 Mesh|Basic||0|
+b_sandybay 28s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 28s       3 125 Mesh|Lambert||2|
+b_sandybay 28s       3 7488 food batch|things: glass||3|
+b_sandybay 28s       2 4 Mesh|Lambert||0|
+b_sandybay 28s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 28s       1 992 Mesh|Basic||-98|
+b_sandybay 28s       1 2 Sprite|Sprite||-97|
+b_sandybay 28s       1 140 Mesh|Phong||0|
+b_sandybay 28s       1 2 Sprite|Sprite|ADD|0|
+b_sandybay 28s       1 672 Mesh|things: glass||0|
+b_sandybay 28s       1 2 teddy|Basic||0|
+b_sandybay 28s       1 336 loose-batch|things: glass||0|
+b_sandybay 28s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 28s       1 640 Mesh|Shader||2|x320
+b_sandybay 28s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 28s       1 432 details things|things: glass||3|
+b_sandybay 28s       1 16055 stood|things: glass||3|
+b_sandybay 28s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 28s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 28s       1 26 Mesh|Shader||4|
+b_sandybay 28s       1 78 Mesh|Basic||4|
+b_sandybay 28s       1 40 Mesh|Shader||6|x20
+b_sandybay 28s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 28s bathroom_a draws 255 triangles 899159
+b_sandybay 28s       11 22 Mesh|Basic||0|
+b_sandybay 28s       7 143 Mesh|Lambert||2|
+b_sandybay 28s       3 6 Sprite|Sprite||0|
+b_sandybay 28s       3 7488 food batch|things: glass||3|
+b_sandybay 28s       2 756 details things|things: glass||3|
+b_sandybay 28s       1 992 Mesh|Basic||-98|
+b_sandybay 28s       1 2 Sprite|Sprite||-97|
+b_sandybay 28s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 28s       1 2 Mesh|Phong||0|
+b_sandybay 28s       1 2 teddy|Basic||0|
+b_sandybay 28s       1 1734 loose-batch|things: glass||0|
+b_sandybay 28s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 28s       1 1202 under the tree|under the tree||1|
+b_sandybay 28s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 28s       1 640 Mesh|Shader||2|x320
+b_sandybay 28s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 28s       1 327 car bmw|things: glass||3|
+b_sandybay 28s       1 293 car juke|things: glass||3|
+b_sandybay 28s       1 281 car ecosport|things: glass||3|
+b_sandybay 28s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 28s       1 16055 stood|things: glass||3|
+b_sandybay 28s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 28s       1 78 Mesh|Basic||4|
+b_sandybay 28s       1 26 Mesh|Shader||4|
+b_sandybay 28s       1 52 Mesh|Shader||6|x26
+b_sandybay 28s       1 44 Mesh|Shader|ADD|6|x22
+b_sandybay 28s       1 2 extra Phone|Basic||7|
+b_sandybay 28s bathroom_b draws 209 triangles 598000
+b_sandybay 28s       3 7488 food batch|things: glass||3|
+b_sandybay 28s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 28s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 28s       2 117 Mesh|Lambert||2|
+b_sandybay 28s       1 992 Mesh|Basic||-98|
+b_sandybay 28s       1 2 Sprite|Sprite||-97|
+b_sandybay 28s       1 2 Mesh|Basic||0|
+b_sandybay 28s       1 2 Mesh|Lambert||0|
+b_sandybay 28s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 28s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 28s       1 640 Mesh|Shader||2|x320
+b_sandybay 28s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 28s       1 305 car captur|things: glass||3|
+b_sandybay 28s       1 14 details things|things: glass||3|
+b_sandybay 28s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 28s       1 16055 stood|things: glass||3|
+b_sandybay 28s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 28s       1 26 Mesh|Shader||4|
+b_sandybay 28s       1 78 Mesh|Basic||4|
+b_sandybay 28s       1 44 Mesh|Shader||6|x22
+b_sandybay 28s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 28s       0 0 loose-batch|things: glass||0|
+b_sandybay 29s redBedroom_a draws 372 triangles 1030656
+b_sandybay 29s       18 128 Mesh|Basic||0|
+b_sandybay 29s       8 151 Mesh|Lambert||2|
+b_sandybay 29s       4 1202 details things|things: glass||3|
+b_sandybay 29s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 29s       3 6 Sprite|Sprite||0|
+b_sandybay 29s       3 222 Mesh|Phong||0|
+b_sandybay 29s       3 7488 food batch|things: glass||3|
+b_sandybay 29s       2 4 Mesh|Lambert||0|
+b_sandybay 29s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 29s       1 992 Mesh|Basic||-98|
+b_sandybay 29s       1 2 Sprite|Sprite||-97|
+b_sandybay 29s       1 2 teddy|Basic||0|
+b_sandybay 29s       1 3274 loose-batch|things: glass||0|
+b_sandybay 29s       1 672 Mesh|things: glass||0|
+b_sandybay 29s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 29s       1 1202 under the tree|under the tree||1|
+b_sandybay 29s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 29s       1 640 Mesh|Shader||2|x320
+b_sandybay 29s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 29s       1 327 car bmw|things: glass||3|
+b_sandybay 29s       1 293 car juke|things: glass||3|
+b_sandybay 29s       1 281 car ecosport|things: glass||3|
+b_sandybay 29s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 29s       1 16055 stood|things: glass||3|
+b_sandybay 29s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 29s       1 78 Mesh|Basic||4|
+b_sandybay 29s       1 26 Mesh|Shader||4|
+b_sandybay 29s       1 40 Mesh|Shader||6|x20
+b_sandybay 29s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 29s       1 2 extra Phone|Basic||7|
+b_sandybay 29s redBedroom_b draws 166 triangles 458858
+b_sandybay 29s       3 7488 food batch|things: glass||3|
+b_sandybay 29s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 29s       2 117 Mesh|Lambert||2|
+b_sandybay 29s       1 992 Mesh|Basic||-98|
+b_sandybay 29s       1 2 Sprite|Sprite||-97|
+b_sandybay 29s       1 2 Mesh|Basic||0|
+b_sandybay 29s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 29s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 29s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 29s       1 640 Mesh|Shader||2|x320
+b_sandybay 29s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 29s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 29s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 29s       1 26 Mesh|Shader||4|
+b_sandybay 29s       1 78 Mesh|Basic||4|
+b_sandybay 29s       1 58 Mesh|Shader||6|x29
+b_sandybay 29s       1 52 Mesh|Shader|ADD|6|x26
+b_sandybay 29s ensuite_a draws 353 triangles 992123
+b_sandybay 29s       16 124 Mesh|Basic||0|
+b_sandybay 29s       8 151 Mesh|Lambert||2|
+b_sandybay 29s       4 1202 details things|things: glass||3|
+b_sandybay 29s       3 6 Sprite|Sprite||0|
+b_sandybay 29s       3 222 Mesh|Phong||0|
+b_sandybay 29s       3 7488 food batch|things: glass||3|
+b_sandybay 29s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 29s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 29s       1 992 Mesh|Basic||-98|
+b_sandybay 29s       1 2 Sprite|Sprite||-97|
+b_sandybay 29s       1 2 teddy|Basic||0|
+b_sandybay 29s       1 3274 loose-batch|things: glass||0|
+b_sandybay 29s       1 672 Mesh|things: glass||0|
+b_sandybay 29s       1 2 Sprite|Sprite|ADD|0|
+b_sandybay 29s       1 2 Mesh|Lambert||0|
+b_sandybay 29s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 29s       1 1202 under the tree|under the tree||1|
+b_sandybay 29s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 29s       1 640 Mesh|Shader||2|x320
+b_sandybay 29s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 29s       1 327 car bmw|things: glass||3|
+b_sandybay 29s       1 293 car juke|things: glass||3|
+b_sandybay 29s       1 281 car ecosport|things: glass||3|
+b_sandybay 29s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 29s       1 16055 stood|things: glass||3|
+b_sandybay 29s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 29s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 29s       1 78 Mesh|Basic||4|
+b_sandybay 29s       1 26 Mesh|Shader||4|
+b_sandybay 29s       1 66 Mesh|Shader||6|x33
+b_sandybay 29s       1 68 Mesh|Shader|ADD|6|x34
+b_sandybay 29s       1 2 extra Phone|Basic||7|
+b_sandybay 30s ensuite_b draws 202 triangles 565789
+b_sandybay 30s       3 6 Mesh|Basic||0|
+b_sandybay 30s       3 125 Mesh|Lambert||2|
+b_sandybay 30s       3 7488 food batch|things: glass||3|
+b_sandybay 30s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 30s       2 4 Mesh|Lambert||0|
+b_sandybay 30s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 30s       1 992 Mesh|Basic||-98|
+b_sandybay 30s       1 2 Sprite|Sprite||-97|
+b_sandybay 30s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 30s       1 640 Mesh|Shader||2|x320
+b_sandybay 30s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 30s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 30s       1 16055 stood|things: glass||3|
+b_sandybay 30s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 30s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 30s       1 26 Mesh|Shader||4|
+b_sandybay 30s       1 78 Mesh|Basic||4|
+b_sandybay 30s       1 54 Mesh|Shader||6|x27
+b_sandybay 30s       1 80 Mesh|Shader|ADD|6|x40
+b_sandybay 30s       0 0 loose-batch|things: glass||0|
+b_sandybay 30s yellowBedroom_a draws 329 triangles 1006118
+b_sandybay 30s       14 28 Mesh|Basic||0|
+b_sandybay 30s       7 143 Mesh|Lambert||2|
+b_sandybay 30s       4 1202 details things|things: glass||3|
+b_sandybay 30s       3 6 Sprite|Sprite||0|
+b_sandybay 30s       3 7488 food batch|things: glass||3|
+b_sandybay 30s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 30s       2 82 Mesh|Phong||0|
+b_sandybay 30s       1 992 Mesh|Basic||-98|
+b_sandybay 30s       1 2 Sprite|Sprite||-97|
+b_sandybay 30s       1 2 teddy|Basic||0|
+b_sandybay 30s       1 2938 loose-batch|things: glass||0|
+b_sandybay 30s       1 672 Mesh|things: glass||0|
+b_sandybay 30s       1 2 Charli's suitcase|Lambert||0|
+b_sandybay 30s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 30s       1 1202 under the tree|under the tree||1|
+b_sandybay 30s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 30s       1 640 Mesh|Shader||2|x320
+b_sandybay 30s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 30s       1 327 car bmw|things: glass||3|
+b_sandybay 30s       1 293 car juke|things: glass||3|
+b_sandybay 30s       1 281 car ecosport|things: glass||3|
+b_sandybay 30s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 30s       1 16055 stood|things: glass||3|
+b_sandybay 30s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 30s       1 78 Mesh|Basic||4|
+b_sandybay 30s       1 26 Mesh|Shader||4|
+b_sandybay 30s       1 54 Mesh|Shader||6|x27
+b_sandybay 30s       1 82 Mesh|Shader|ADD|6|x41
+b_sandybay 30s       1 2 extra Phone|Basic||7|
+b_sandybay 31s yellowBedroom_b draws 181 triangles 509193
+b_sandybay 31s       3 7488 food batch|things: glass||3|
+b_sandybay 31s       2 4 Mesh|Basic||0|
+b_sandybay 31s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 31s       2 117 Mesh|Lambert||2|
+b_sandybay 31s       1 992 Mesh|Basic||-98|
+b_sandybay 31s       1 2 Sprite|Sprite||-97|
+b_sandybay 31s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 31s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 31s       1 640 Mesh|Shader||2|x320
+b_sandybay 31s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 31s       1 305 car captur|things: glass||3|
+b_sandybay 31s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 31s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 31s       1 26 Mesh|Shader||4|
+b_sandybay 31s       1 78 Mesh|Basic||4|
+b_sandybay 31s       1 52 Mesh|Shader||6|x26
+b_sandybay 31s       1 74 Mesh|Shader|ADD|6|x37
+b_sandybay 31s bedrooms_a draws 317 triangles 983907
+b_sandybay 31s       11 22 Mesh|Basic||0|
+b_sandybay 31s       7 143 Mesh|Lambert||2|
+b_sandybay 31s       4 1202 details things|things: glass||3|
+b_sandybay 31s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 31s       3 6 Sprite|Sprite||0|
+b_sandybay 31s       3 7488 food batch|things: glass||3|
+b_sandybay 31s       2 82 Mesh|Phong||0|
+b_sandybay 31s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 31s       1 992 Mesh|Basic||-98|
+b_sandybay 31s       1 2 Sprite|Sprite||-97|
+b_sandybay 31s       1 2 teddy|Basic||0|
+b_sandybay 31s       1 2070 loose-batch|things: glass||0|
+b_sandybay 31s       1 672 Mesh|things: glass||0|
+b_sandybay 31s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 31s       1 2 Mesh|Lambert||0|
+b_sandybay 31s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 31s       1 640 Mesh|Shader||2|x320
+b_sandybay 31s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 31s       1 327 car bmw|things: glass||3|
+b_sandybay 31s       1 293 car juke|things: glass||3|
+b_sandybay 31s       1 281 car ecosport|things: glass||3|
+b_sandybay 31s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 31s       1 16055 stood|things: glass||3|
+b_sandybay 31s       1 305 car captur|things: glass||3|
+b_sandybay 31s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 31s       1 78 Mesh|Basic||4|
+b_sandybay 31s       1 26 Mesh|Shader||4|
+b_sandybay 31s       1 56 Mesh|Shader||6|x28
+b_sandybay 31s       1 46 Mesh|Shader|ADD|6|x23
+b_sandybay 31s       1 2 extra Phone|Basic||7|
+b_sandybay 31s bedrooms_b draws 195 triangles 516204
+b_sandybay 31s       3 6 Mesh|Basic||0|
+b_sandybay 31s       3 7488 food batch|things: glass||3|
+b_sandybay 31s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 31s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 31s       2 117 Mesh|Lambert||2|
+b_sandybay 31s       1 992 Mesh|Basic||-98|
+b_sandybay 31s       1 2 Sprite|Sprite||-97|
+b_sandybay 31s       1 2 Mesh|Lambert||0|
+b_sandybay 31s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 31s       1 640 Mesh|Shader||2|x320
+b_sandybay 31s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 31s       1 16055 stood|things: glass||3|
+b_sandybay 31s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 31s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 31s       1 26 Mesh|Shader||4|
+b_sandybay 31s       1 78 Mesh|Basic||4|
+b_sandybay 31s       1 54 Mesh|Shader||6|x27
+b_sandybay 31s       1 18 Mesh|Shader|ADD|6|x9
+b_sandybay 31s       0 0 loose-batch|things: glass||0|
+b_sandybay 32s deck_a draws 348 triangles 988422
+b_sandybay 32s       16 124 Mesh|Basic||0|
+b_sandybay 32s       8 151 Mesh|Lambert||2|
+b_sandybay 32s       3 6 Sprite|Sprite||0|
+b_sandybay 32s       3 1188 details things|things: glass||3|
+b_sandybay 32s       3 7488 food batch|things: glass||3|
+b_sandybay 32s       2 142 Mesh|Phong||0|
+b_sandybay 32s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 32s       1 992 Mesh|Basic||-98|
+b_sandybay 32s       1 2 Sprite|Sprite||-97|
+b_sandybay 32s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 32s       1 2 teddy|Basic||0|
+b_sandybay 32s       1 3274 loose-batch|things: glass||0|
+b_sandybay 32s       1 672 Mesh|things: glass||0|
+b_sandybay 32s       1 2 Mesh|Lambert||0|
+b_sandybay 32s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 32s       1 1202 under the tree|under the tree||1|
+b_sandybay 32s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 32s       1 640 Mesh|Shader||2|x320
+b_sandybay 32s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 32s       1 327 car bmw|things: glass||3|
+b_sandybay 32s       1 293 car juke|things: glass||3|
+b_sandybay 32s       1 281 car ecosport|things: glass||3|
+b_sandybay 32s       1 16055 stood|things: glass||3|
+b_sandybay 32s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 32s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 32s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 32s       1 78 Mesh|Basic||4|
+b_sandybay 32s       1 26 Mesh|Shader||4|
+b_sandybay 32s       1 74 Mesh|Shader||6|x37
+b_sandybay 32s       1 24 Mesh|Shader|ADD|6|x12
+b_sandybay 32s       1 2 extra Phone|Basic||7|
+b_sandybay 32s deck_b draws 361 triangles 894454
+b_sandybay 32s       19 130 Mesh|Basic||0|
+b_sandybay 32s       9 153 Mesh|Lambert||2|
+b_sandybay 32s       4 1202 details things|things: glass||3|
+b_sandybay 32s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 32s       3 222 Mesh|Phong||0|
+b_sandybay 32s       3 6 Sprite|Sprite||0|
+b_sandybay 32s       3 7488 food batch|things: glass||3|
+b_sandybay 32s       2 4 Mesh|Lambert||0|
+b_sandybay 32s       1 992 Mesh|Basic||-98|
+b_sandybay 32s       1 2 Sprite|Sprite||-97|
+b_sandybay 32s       1 672 Mesh|things: glass||0|
+b_sandybay 32s       1 3274 loose-batch|things: glass||0|
+b_sandybay 32s       1 2 teddy|Basic||0|
+b_sandybay 32s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 32s       1 1202 under the tree|under the tree||1|
+b_sandybay 32s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 32s       1 640 Mesh|Shader||2|x320
+b_sandybay 32s       1 1444 parked cars: glass|things: glass||3|
+b_sandybay 32s       1 305 car captur|things: glass||3|
+b_sandybay 32s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 32s       1 16055 stood|things: glass||3|
+b_sandybay 32s       1 281 car ecosport|things: glass||3|
+b_sandybay 32s       1 293 car juke|things: glass||3|
+b_sandybay 32s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 32s       1 26 Mesh|Shader||4|
+b_sandybay 32s       1 78 Mesh|Basic||4|
+b_sandybay 32s       1 36 Mesh|Shader||6|x18
+b_sandybay 32s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 32s       1 2 extra Phone|Basic||7|
+b_sandybay 33s garden_a draws 383 triangles 1054185
+b_sandybay 33s       20 132 Mesh|Basic||0|
+b_sandybay 33s       9 153 Mesh|Lambert||2|
+b_sandybay 33s       4 1202 details things|things: glass||3|
+b_sandybay 33s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 33s       3 222 Mesh|Phong||0|
+b_sandybay 33s       3 6 Sprite|Sprite||0|
+b_sandybay 33s       3 7488 food batch|things: glass||3|
+b_sandybay 33s       2 4 Mesh|Lambert||0|
+b_sandybay 33s       1 992 Mesh|Basic||-98|
+b_sandybay 33s       1 2 Sprite|Sprite||-97|
+b_sandybay 33s       1 2 teddy|Basic||0|
+b_sandybay 33s       1 3274 loose-batch|things: glass||0|
+b_sandybay 33s       1 672 Mesh|things: glass||0|
+b_sandybay 33s       1 1202 under the tree|under the tree||1|
+b_sandybay 33s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 33s       1 140 park: lamp glass|park: lamp glass||2|
+b_sandybay 33s       1 640 Mesh|Shader||2|x320
+b_sandybay 33s       1 327 car bmw|things: glass||3|
+b_sandybay 33s       1 293 car juke|things: glass||3|
+b_sandybay 33s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 33s       1 16055 stood|things: glass||3|
+b_sandybay 33s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 33s       1 281 car ecosport|things: glass||3|
+b_sandybay 33s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 33s       1 1352 parked cars: glass|things: glass||3|
+b_sandybay 33s       1 78 Mesh|Basic||4|
+b_sandybay 33s       1 26 Mesh|Shader||4|
+b_sandybay 33s       1 32 Mesh|Shader||6|x16
+b_sandybay 33s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 33s       1 2 extra Phone|Basic||7|
+b_sandybay 33s garden_b draws 350 triangles 868704
+b_sandybay 33s       16 124 Mesh|Basic||0|
+b_sandybay 33s       7 149 Mesh|Lambert||2|
+b_sandybay 33s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 33s       3 222 Mesh|Phong||0|
+b_sandybay 33s       3 6 Sprite|Sprite||0|
+b_sandybay 33s       3 7488 food batch|things: glass||3|
+b_sandybay 33s       3 1166 details things|things: glass||3|
+b_sandybay 33s       2 4 Mesh|Lambert||0|
+b_sandybay 33s       1 992 Mesh|Basic||-98|
+b_sandybay 33s       1 2 Sprite|Sprite||-97|
+b_sandybay 33s       1 672 Mesh|things: glass||0|
+b_sandybay 33s       1 3274 loose-batch|things: glass||0|
+b_sandybay 33s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 33s       1 1202 under the tree|under the tree||1|
+b_sandybay 33s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 33s       1 140 park: lamp glass|park: lamp glass||2|
+b_sandybay 33s       1 640 Mesh|Shader||2|x320
+b_sandybay 33s       1 1020 parked cars: glass|things: glass||3|
+b_sandybay 33s       1 305 car captur|things: glass||3|
+b_sandybay 33s       1 281 car ecosport|things: glass||3|
+b_sandybay 33s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 33s       1 16055 stood|things: glass||3|
+b_sandybay 33s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 33s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 33s       1 26 Mesh|Shader||4|
+b_sandybay 33s       1 78 Mesh|Basic||4|
+b_sandybay 33s       1 28 Mesh|Shader||6|x14
+b_sandybay 33s       1 28 Mesh|Shader|ADD|6|x14
+b_sandybay 33s       1 2 extra Phone|Basic||7|
+b_sandybay 33s lawn_a draws 329 triangles 909540
+b_sandybay 33s       16 124 Mesh|Basic||0|
+b_sandybay 33s       8 151 Mesh|Lambert||2|
+b_sandybay 33s       3 6 Sprite|Sprite||0|
+b_sandybay 33s       3 1188 details things|things: glass||3|
+b_sandybay 33s       3 7488 food batch|things: glass||3|
+b_sandybay 33s       2 142 Mesh|Phong||0|
+b_sandybay 33s       1 992 Mesh|Basic||-98|
+b_sandybay 33s       1 2 Sprite|Sprite||-97|
+b_sandybay 33s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 33s       1 2524 loose-batch|things: glass||0|
+b_sandybay 33s       1 672 Mesh|things: glass||0|
+b_sandybay 33s       1 2 Mesh|Lambert||0|
+b_sandybay 33s       1 1202 under the tree|under the tree||1|
+b_sandybay 33s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 33s       1 140 park: lamp glass|park: lamp glass||2|
+b_sandybay 33s       1 640 Mesh|Shader||2|x320
+b_sandybay 33s       1 327 car bmw|things: glass||3|
+b_sandybay 33s       1 293 car juke|things: glass||3|
+b_sandybay 33s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 33s       1 16055 stood|things: glass||3|
+b_sandybay 33s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 33s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 33s       1 1352 parked cars: glass|things: glass||3|
+b_sandybay 33s       1 78 Mesh|Basic||4|
+b_sandybay 33s       1 26 Mesh|Shader||4|
+b_sandybay 33s       1 32 Mesh|Shader||6|x16
+b_sandybay 33s       1 18 Mesh|Shader|ADD|6|x9
+b_sandybay 33s       1 2 extra Phone|Basic||7|
+b_sandybay 33s       1 2 Sprite|Sprite||12|
+b_sandybay 34s lawn_b draws 279 triangles 736232
+b_sandybay 34s       7 106 Mesh|Basic||0|
+b_sandybay 34s       3 125 Mesh|Lambert||2|
+b_sandybay 34s       3 7488 food batch|things: glass||3|
+b_sandybay 34s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 34s       2 4 Mesh|Lambert||0|
+b_sandybay 34s       1 992 Mesh|Basic||-98|
+b_sandybay 34s       1 2 Sprite|Sprite||-97|
+b_sandybay 34s       1 672 Mesh|things: glass||0|
+b_sandybay 34s       1 140 Mesh|Phong||0|
+b_sandybay 34s       1 336 loose-batch|things: glass||0|
+b_sandybay 34s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 34s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 34s       1 140 park: lamp glass|park: lamp glass||2|
+b_sandybay 34s       1 640 Mesh|Shader||2|x320
+b_sandybay 34s       1 1020 parked cars: glass|things: glass||3|
+b_sandybay 34s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 34s       1 305 car captur|things: glass||3|
+b_sandybay 34s       1 432 details things|things: glass||3|
+b_sandybay 34s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 34s       1 16055 stood|things: glass||3|
+b_sandybay 34s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 34s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 34s       1 26 Mesh|Shader||4|
+b_sandybay 34s       1 78 Mesh|Basic||4|
+b_sandybay 34s       1 28 Mesh|Shader||6|x14
+b_sandybay 34s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 34s sheds_a draws 387 triangles 1056447
+b_sandybay 34s       18 128 Mesh|Basic||0|
+b_sandybay 34s       8 151 Mesh|Lambert||2|
+b_sandybay 34s       4 1202 details things|things: glass||3|
+b_sandybay 34s       3 6 Sprite|Sprite||0|
+b_sandybay 34s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 34s       3 222 Mesh|Phong||0|
+b_sandybay 34s       3 7488 food batch|things: glass||3|
+b_sandybay 34s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 34s       2 4 Mesh|Lambert||0|
+b_sandybay 34s       1 992 Mesh|Basic||-98|
+b_sandybay 34s       1 2 Sprite|Sprite||-97|
+b_sandybay 34s       1 3274 loose-batch|things: glass||0|
+b_sandybay 34s       1 672 Mesh|things: glass||0|
+b_sandybay 34s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 34s       1 1202 under the tree|under the tree||1|
+b_sandybay 34s       1 1308 park: the park's gates, signs|park: the park's gates, signs||2|
+b_sandybay 34s       1 140 park: lamp glass|park: lamp glass||2|
+b_sandybay 34s       1 640 Mesh|Shader||2|x320
+b_sandybay 34s       1 327 car bmw|things: glass||3|
+b_sandybay 34s       1 293 car juke|things: glass||3|
+b_sandybay 34s       1 281 car ecosport|things: glass||3|
+b_sandybay 34s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 34s       1 16055 stood|things: glass||3|
+b_sandybay 34s       1 305 car captur|things: glass||3|
+b_sandybay 34s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 34s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 34s       1 1352 parked cars: glass|things: glass||3|
+b_sandybay 34s       1 78 Mesh|Basic||4|
+b_sandybay 34s       1 26 Mesh|Shader||4|
+b_sandybay 34s       1 32 Mesh|Shader||6|x16
+b_sandybay 34s       1 2 extra Phone|Basic||7|
+b_sandybay 34s       0 0 Mesh|Shader|ADD|6|x0
+b_sandybay 34s sheds_b draws 149 triangles 367874
+b_sandybay 34s       3 6 Mesh|Basic||0|
+b_sandybay 34s       3 7488 food batch|things: glass||3|
+b_sandybay 34s       1 992 Mesh|Basic||-98|
+b_sandybay 34s       1 2 Sprite|Sprite||-97|
+b_sandybay 34s       1 24 light through the cracks|light through the cracks||0|
+b_sandybay 34s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 34s       1 2 Mesh|Lambert||2|
+b_sandybay 34s       1 140 park: lamp glass|park: lamp glass||2|
+b_sandybay 34s       1 640 Mesh|Shader||2|x320
+b_sandybay 34s       1 1352 parked cars: glass|things: glass||3|
+b_sandybay 34s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 34s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 34s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 34s       1 28 Mesh|Shader||6|x14
+b_sandybay 34s       1 26 Mesh|Shader|ADD|6|x13
+b_sandybay 35s drive_a draws 338 triangles 1009665
+b_sandybay 35s       12 24 Mesh|Basic||0|
+b_sandybay 35s       8 151 Mesh|Lambert||2|
+b_sandybay 35s       4 1202 details things|things: glass||3|
+b_sandybay 35s       3 6 Sprite|Sprite||0|
+b_sandybay 35s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 35s       3 7488 food batch|things: glass||3|
+b_sandybay 35s       2 82 Mesh|Phong||0|
+b_sandybay 35s       2 4 Mesh|Lambert||0|
+b_sandybay 35s       1 992 Mesh|Basic||-98|
+b_sandybay 35s       1 2 Sprite|Sprite||-97|
+b_sandybay 35s       1 2 teddy|Basic||0|
+b_sandybay 35s       1 2070 loose-batch|things: glass||0|
+b_sandybay 35s       1 672 Mesh|things: glass||0|
+b_sandybay 35s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 35s       1 1308 park: the park's gates, signs|park: the park's gates, signs||2|
+b_sandybay 35s       1 140 park: lamp glass|park: lamp glass||2|
+b_sandybay 35s       1 640 Mesh|Shader||2|x320
+b_sandybay 35s       1 327 car bmw|things: glass||3|
+b_sandybay 35s       1 293 car juke|things: glass||3|
+b_sandybay 35s       1 281 car ecosport|things: glass||3|
+b_sandybay 35s       1 1352 parked cars: glass|things: glass||3|
+b_sandybay 35s       1 305 car captur|things: glass||3|
+b_sandybay 35s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 35s       1 16055 stood|things: glass||3|
+b_sandybay 35s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 35s       1 12 park: red2 glass|park: glass||3|
+b_sandybay 35s       1 78 Mesh|Basic||4|
+b_sandybay 35s       1 26 Mesh|Shader||4|
+b_sandybay 35s       1 30 Mesh|Shader||6|x15
+b_sandybay 35s       1 30 Mesh|Shader|ADD|6|x15
+b_sandybay 35s       1 2 extra Phone|Basic||7|
+b_sandybay 35s drive_b draws 230 triangles 635133
+b_sandybay 35s       5 10 Mesh|Basic||0|
+b_sandybay 35s       3 125 Mesh|Lambert||2|
+b_sandybay 35s       3 7488 food batch|things: glass||3|
+b_sandybay 35s       2 4 Mesh|Basic|ADD|0|
+b_sandybay 35s       2 4 Mesh|Lambert||0|
+b_sandybay 35s       2 4 Charli's suitcase|Lambert||0|
+b_sandybay 35s       1 992 Mesh|Basic||-98|
+b_sandybay 35s       1 2 Sprite|Sprite||-97|
+b_sandybay 35s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 35s       1 640 Mesh|Shader||2|x320
+b_sandybay 35s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 35s       1 16055 stood|things: glass||3|
+b_sandybay 35s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 35s       1 305 car captur|things: glass||3|
+b_sandybay 35s       1 26 Mesh|Shader||4|
+b_sandybay 35s       1 78 Mesh|Basic||4|
+b_sandybay 35s       1 2 car captur|Basic||4|
+b_sandybay 35s       1 30 Mesh|Shader||6|x15
+b_sandybay 35s       1 30 Mesh|Shader|ADD|6|x15
+b_sandybay 35s       0 0 loose-batch|things: glass||0|
+b_sandybay 35s front_a draws 327 triangles 992243
+b_sandybay 35s       18 128 Mesh|Basic||0|
+b_sandybay 35s       7 143 Mesh|Lambert||2|
+b_sandybay 35s       4 1202 details things|things: glass||3|
+b_sandybay 35s       3 222 Mesh|Phong||0|
+b_sandybay 35s       3 6 Sprite|Sprite||0|
+b_sandybay 35s       3 7488 food batch|things: glass||3|
+b_sandybay 35s       1 992 Mesh|Basic||-98|
+b_sandybay 35s       1 2 Sprite|Sprite||-97|
+b_sandybay 35s       1 2 Mesh|Basic|ADD|0|
+b_sandybay 35s       1 2 teddy|Basic||0|
+b_sandybay 35s       1 3274 loose-batch|things: glass||0|
+b_sandybay 35s       1 672 Mesh|things: glass||0|
+b_sandybay 35s       1 1202 under the tree|under the tree||1|
+b_sandybay 35s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 35s       1 640 Mesh|Shader||2|x320
+b_sandybay 35s       1 327 car bmw|things: glass||3|
+b_sandybay 35s       1 293 car juke|things: glass||3|
+b_sandybay 35s       1 16055 stood|things: glass||3|
+b_sandybay 35s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 35s       1 281 car ecosport|things: glass||3|
+b_sandybay 35s       1 8 park: blue2 glass|park: glass||3|
+b_sandybay 35s       1 78 Mesh|Basic||4|
+b_sandybay 35s       1 26 Mesh|Shader||4|
+b_sandybay 35s       1 38 Mesh|Shader||6|x19
+b_sandybay 35s       1 30 Mesh|Shader|ADD|6|x15
+b_sandybay 35s       1 2 extra Phone|Basic||7|
+b_sandybay 36s front_b draws 338 triangles 949398
+b_sandybay 36s       13 118 Mesh|Basic||0|
+b_sandybay 36s       8 151 Mesh|Lambert||2|
+b_sandybay 36s       4 1202 details things|things: glass||3|
+b_sandybay 36s       3 6 Mesh|Basic|ADD|0|
+b_sandybay 36s       3 222 Mesh|Phong||0|
+b_sandybay 36s       3 6 Sprite|Sprite||0|
+b_sandybay 36s       3 7488 food batch|things: glass||3|
+b_sandybay 36s       2 4 Mesh|Lambert||0|
+b_sandybay 36s       1 992 Mesh|Basic||-98|
+b_sandybay 36s       1 2 Sprite|Sprite||-97|
+b_sandybay 36s       1 672 Mesh|things: glass||0|
+b_sandybay 36s       1 1086 loose-batch|things: glass||0|
+b_sandybay 36s       1 2 teddy|Basic||0|
+b_sandybay 36s       1 6 Mesh|Shader|ADD|1|x3
+b_sandybay 36s       1 154 park: gate signs|park: gate signs||2|
+b_sandybay 36s       1 640 Mesh|Shader||2|x320
+b_sandybay 36s       1 1444 parked cars: glass|things: glass||3|
+b_sandybay 36s       1 305 car captur|things: glass||3|
+b_sandybay 36s       1 281 car ecosport|things: glass||3|
+b_sandybay 36s       1 1312 Mesh|Shader|ADD|3|x656
+b_sandybay 36s       1 16055 stood|things: glass||3|
+b_sandybay 36s       1 293 car juke|things: glass||3|
+b_sandybay 36s       1 327 car bmw|things: glass||3|
+b_sandybay 36s       1 36 park: yellow1 glass|park: glass||3|
+b_sandybay 36s       1 26 Mesh|Shader||4|
+b_sandybay 36s       1 78 Mesh|Basic||4|
+b_sandybay 36s       1 32 Mesh|Shader||6|x16
+b_sandybay 36s       1 18 Mesh|Shader|ADD|6|x9
+b_sandybay 36s programs after 156
+b_sandybay 36s PROBLEMS 1 warning sharper: strips could not be checked
