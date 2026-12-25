@@ -1,0 +1,11 @@
+Po4r1a 60s OLD karen:tewkes:hangry: button at 8 s, title 0 ms, last card at 4738; IN 43223 ms after the last card, 8 there
+Po4r1a 60s    TITLE: 3 ms, fair 3 (ran 3, stood in line 0; graphics ran 1, in line 12)
+Po4r1a 60s    CARDS: 4672 ms, fair 2570 (ran 1257, stood in line 2102; graphics ran 2361, in line 3346)
+Po4r1a 60s    AFTER THE LAST: 43223 ms, fair 25368 (ran 11405, stood in line 17855; graphics ran 27289, in line 60868)
+Po4r1a 60s    FIRST SECONDS: 3273 ms, fair 2119 (ran 1259, stood in line 1154; graphics ran 1131, in line 1763)
+Po4r1a 60s    151 shaders; early ; rehearsed 258.5 228.8 188.8 89.7 95.7 73.6 78.8 26.2 74.7 37.7 43.7 45.5 49.8 60.6 102.3 70.5 82.6 66.7 61.6 41.3 72.3 43.6 28.4 57.2 42.4 19
+Po4r1a 60s    marks: menu-done -7187, models-in -7170, hall -6911, hall-made -6193, level -5332, hall-hands -2234, hall-up -106, vr-click 22, vr-session 32, hall-all 118, level 3825, go 4145, level 5262, atlas 15780, spawns 16203, photos 16316, light 18350, warmup 18350, warm-tex 25336, warm-refl 29520, warm-geo 29522, warm-frame 31956, ready 31980, family 32006, in-joan 32007, in-lisa 32538, in-tommy 33322, in-charli 33710, in-paul 34493, in-michael 35244, in-sophie 35838, in-jimmy 36793, photos-late 37316, details 37586, all-in 37604, ready 37605, left-done 41441, walls 42700, sent 44053, rehearsed 47737, vr-frame 47740
+Po4r1a 60s    choosing: 102 pictures, gap middle 36 1in20 107 worst 168, over 50: 34 over 100: 9; own middle 3.0
+Po4r1a 60s    lights: 764 pictures, gap middle 43 1in20 143 worst 327, over 50: 291 over 100: 95; own middle 2.3
+Po4r1a 60s    house: 42 pictures, gap middle 70 1in20 103 worst 148, over 50: 35 over 100: 3; own middle 37.3
+Po4r1a 60s    own in the house, each half second: 57.8 28.0 36.2 39.3 36.8 33.0

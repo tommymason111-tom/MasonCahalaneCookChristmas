@@ -1,1 +1,17 @@
 s8quest 39s in
+s8quest 74s lounge_a 35235
+s8quest 83s lounge_b 8529
+s8quest 86s lounge_c 3243
+s8quest 90s kitchen_a 3937
+s8quest 94s kitchen_b 3819
+s8quest 98s dining 3947
+s8quest 101s hall 2363
+s8quest 103s entry 2791
+s8quest 106s red 2133
+s8quest 109s red_b 3312
+s8quest 111s yellow 2024
+s8quest 114s yellow_b 2957
+s8quest 116s bath 2099
+s8quest 119s ensuite 2736
+s8quest 121s tree 2409
+s8quest 121s PROBLEMS 1 warning sharper: strips could not be checked
