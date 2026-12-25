@@ -1,3 +1,0 @@
-b3_club_pistol 17s SAYS sharper: strips could not be checked
-b3_club_pistol 600s FAILED page.evaluate: Target page, context or browser has been closed
-b3_club_pistol 600s PROBLEMS 1 warning sharper: strips could not be checked
