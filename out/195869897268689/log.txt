@@ -1,7 +1,0 @@
-a9.2 27s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":165}
-a9.2 51s v boards draws 213 triangles 657365 
-a9.2 58s v back draws 346 triangles 1127522 
-a9.2 63s v wall draws 309 triangles 1043453 
-a9.2 67s v steps draws 369 triangles 1173073 
-a9.2 67s memory {"geometries":508,"textures":371}
-a9.2 67s PROBLEMS 1 warning sharper: strips could not be checked
