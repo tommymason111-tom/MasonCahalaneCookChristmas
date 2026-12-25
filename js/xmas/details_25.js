@@ -535,7 +535,7 @@ function phones(D) {
       if (p.buzz > 0) { p.buzz -= dt; const on = (p.buzz % 0.55) > 0.23; p.g.position.x = p.sp.x + (on ? (Math.random() - 0.5) * 0.002 : 0); p.g.position.z = p.sp.z + (on ? (Math.random() - 0.5) * 0.002 : 0); if (on) p.g.rotation.y += (Math.random() - 0.5) * 0.02; }
       if (p.lit > 0) { p.lit -= dt; const k = clamp(p.lit, 0, 1); p.screen.material.color.setScalar(0.06 + 0.94 * k); } }
   }, new THREE.Vector3(list[0].sp.x, list[0].sp.y, list[0].sp.z), 14);
-  for (const p of list) D.taps.add({ pos: new THREE.Vector3(p.sp.x, p.sp.y + 0.01, p.sp.z), r: 0.1, onTap: () => { light(p, p.msg || '(no new messages)'); toast(D, '📱 ' + p.name + '\'s phone: ' + (p.msg || 'no new messages') + (p.name === 'Lisa' ? ' (Teddy\'s the wallpaper, obviously)' : ''), 3.5); } });
+  for (const p of list) D.taps.add({ pos: new THREE.Vector3(p.sp.x, p.sp.y + 0.01, p.sp.z), r: 0.1, onTap: () => { light(p, p.msg || '(no new messages)'); toast(D, '📱 ' + (p.name === 'Sophie' ? 'Phone: ' : p.name + '\'s phone: ') + (p.msg || 'no new messages') + (p.name === 'Lisa' ? ' (Teddy\'s the wallpaper, obviously)' : ''), 3.5); } });
   D.phones = list;
   return true;
 }
