@@ -1,0 +1,22 @@
+GRa 32s in {"park":"hi","kinds":[[0.159,0.3046,0.0272,0.056],[0.1351,0.3046,0.0249,0.036],[0.13,0.242,0.0437,0.054]]}
+GRa 32s time ["day",0,0]
+GRa 60s front day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":771638,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 60s time ["night",1,1]
+GRa 74s front night {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":796328,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 74s time ["day",0,0]
+GRa 89s over day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1010828,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 89s time ["dusk",0.7,0.9]
+GRa 103s console gave up on hazel.hi.tex
+GRa 103s over dusk {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1030296,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 103s time ["night",1,1]
+GRa 118s over night {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1031144,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 118s time ["day",0,0]
+GRa 134s feet day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1003200,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 134s time ["day",0,0]
+GRa 142s back day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":393487,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 142s time ["night",1,1]
+GRa 149s back night {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":449173,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 149s time ["day",0,0]
+GRa 163s fly day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1143670,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 163s PROBLEMS 2 warning sharper: strips could not be checked
+   warning gave up on hazel.hi.tex
