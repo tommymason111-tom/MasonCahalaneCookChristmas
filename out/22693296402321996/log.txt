@@ -7,3 +7,12 @@ plg_tr 161s sandybay the same place every time: false, floor 38570 squares
   new: 11507 ms in all with the waiting; ways round walked 3, 711.0 ms (with any waiting), longest 709.2; -3.4499999999999993,0.65,-4.595499999999998,0,-3.533775804720503
   old: 11036 ms in all with the waiting; ways round walked 2, 20.0 ms, longest 13.1; -3.4499999999999993,0.65,-4.595499999999998,0,-3.533775804720503
   new: 9245 ms in all with the waiting; ways round walked 3, 1.8 ms (with any waiting), longest 0.7; -3.4499999999999993,0.65,-4.595499999999998,0,-3.533775804720503
+plg_tr 238s tewkes the same place every time: true, floor 12250 squares
+  stood at {"x":0.7243906250000021,"y":0,"z":-8.950000000000003,"yaw":1.5707963267948966,"sc":11,"at":11000000,"n":2}
+  old: 3633 ms in all with the waiting; ways round walked 3, 2.8 ms, longest 2.1; 0.7243906250000021,0,-8.950000000000003,1.5707963267948966,11
+  new: 2998 ms in all with the waiting; ways round walked 3, 0.8 ms (with any waiting), longest 0.3; 0.7243906250000021,0,-8.950000000000003,1.5707963267948966,11
+  old: 2883 ms in all with the waiting; ways round walked 3, 0.7 ms, longest 0.3; 0.7243906250000021,0,-8.950000000000003,1.5707963267948966,11
+  new: 2699 ms in all with the waiting; ways round walked 3, 1.0 ms (with any waiting), longest 0.4; 0.7243906250000021,0,-8.950000000000003,1.5707963267948966,11
+  old: 2602 ms in all with the waiting; ways round walked 3, 1.0 ms, longest 0.4; 0.7243906250000021,0,-8.950000000000003,1.5707963267948966,11
+  new: 3015 ms in all with the waiting; ways round walked 3, 0.5 ms (with any waiting), longest 0.2; 0.7243906250000021,0,-8.950000000000003,1.5707963267948966,11
+plg_tr 238s PROBLEMS 1 warning sharper: strips could not be checked
