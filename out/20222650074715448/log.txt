@@ -1,0 +1,25 @@
+RL1 7s sound running
+RL1 8s SAYS sharper: strips could not be checked
+RL1 9s in: hettie packs 48 + 12 (87 KB)
+RL1 11s --- slap 1 -> slap goes 1  fist
+RL1 11s     0 hettie OUT LOUD 2.5 s: Coo-ee! Merry Christmas! You must be one of Joan's lot!
+RL1 11s     0.75 hettie OUT LOUD 1.1 s: Bugger off, you horror!
+RL1 11s       heard: -0.00/0.61/ouch_ow  0.75/1.10/ouch_ow  1.00/0.37/said_hettie  1.79/0.37/said_hettie  2.05/0.37/said_hettie
+RL1 14s --- slap 2 -> slap goes 2  fist
+RL1 14s     0.79 hettie OUT LOUD 1.2 s: What the FUCK was that for?!
+RL1 14s       heard: 0.00/0.67/ouch_ow  0.12/0.37/ouch_ow
+RL1 17s --- slap 3 -> slap goes 3  fist
+RL1 17s     0.76 hettie OUT LOUD 1.8 s: Three times! You absolute arse!
+RL1 17s       heard: 0.00/0.62/ouch_ow  0.33/0.37/ouch_ow
+RL1 30s --- slap 4 -> slap goes 4  fist
+RL1 30s     0.8 hettie OUT LOUD 1.3 s: I've a whole fucking page on you!
+RL1 30s     10.9 hettie OUT LOUD 2.0 s: I'll tell the whole park, you bastard!
+RL1 30s       heard: 0.00/0.67/ouch_ow  0.50/0.37/ouch_ow  0.80/1.31/ouch_ow  1.05/0.37/said_hettie  10.90/1.96/said_hettie  11.61/0.37/said_hettie  12.71/0.37/said_hettie
+RL1 34s --- slap 5 -> slap goes 5  fist
+RL1 34s     0.76 hettie OUT LOUD 1.3 s: I've a whole fucking page on you!
+RL1 34s     2.28 hettie OUT LOUD 1.5 s: Bloody hell! I saw stars!
+RL1 34s       heard: -0.00/0.61/ouch_ow  0.33/0.37/ouch_ow  0.76/1.31/ouch_ow  2.76/0.37/said_hettie  3.05/0.37/said_hettie
+RL1 39s --- slap 6 -> slap goes 6  fist
+RL1 39s     0.81 hettie OUT LOUD 2.0 s: I'll tell the whole park, you bastard!
+RL1 39s     2.95 hettie OUT LOUD 1.2 s: I'm writing that down, you git!
+RL1 39s       heard: 0.00/0.67/ouch_ow  2.95/1.24/said_hettie  3.47/0.37/said_hettie
