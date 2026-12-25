@@ -1,0 +1,10 @@
+flO 21s mesh - tris 956
+flO 21s mesh - tris 60
+flO 21s mesh - tris 2
+flO 21s mesh - tris 612
+flO 21s tap front true
+flO 21s open true t 1
+flO 21s tap at the note from above true
+flO 21s open false t 0
+flO 21s tap on the note, shut true open? false target 1
+flO 21s PROBLEMS 1 warning sharper: strips could not be checked
