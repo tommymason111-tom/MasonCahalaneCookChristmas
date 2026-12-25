@@ -1,7 +1,0 @@
-SCmqt 19s tommy roam: ready-made, 3947 ms, key fin|map tewkes|145.1ernyek1rgy1f7|b81df1f7f8.6b399e5c37.93673dbc9c
-SCmqt 34s karen hangry: ready-made, 3624 ms, key fin|map tewkes|145.1ernyek1rgy1f7|b81df1f7f8.6b399e5c37.93673dbc9c
-SCmqt 50s joan roam: ready-made, 3364 ms, key fin|map tewkes|145.1ernyek1rgy1f7|b81df1f7f8.6b399e5c37.93673dbc9c
-SCmqt 69s jimmy fling: ready-made, 2354 ms, key fin|map tewkes fling|155.1f1w86p1d9po4z|b81df1f7f8.6b399e5c37.93673dbc9c
-SCmqt 88s lisa fling: ready-made, 2948 ms, key fin|map tewkes fling|155.1f1w86p1d9po4z|b81df1f7f8.6b399e5c37.93673dbc9c
-SCmqt 88s the ready-made map is used every time
-SCmqt 88s PROBLEMS 1 warning sharper: strips could not be checked
