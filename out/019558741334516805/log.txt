@@ -1,0 +1,2 @@
+co_oi1 10s SAYS sharper: strips could not be checked
+co_oi1 19s {"cx":-267.1,"cz":81.7,"came":4,"cast":8,"xr":false}
