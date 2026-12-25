@@ -1,0 +1,25 @@
+Nnv3 2s   says 2.1 Failed to load resource: the server responded with a status of 404 (Not Found)
+Nnv3 3s   never answered 3.0 tp://localhost:40557/assets/things/both.geo.tex?v=2df2103e57
+Nnv3 5s   says 5.3 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Nnv3 6s title's button at 6.2 s, 29.4 MB
+Nnv3 7s   says 6.5 sharper: strips could not be checked
+Nnv3 10s last card at 9.6 s, 40.6 MB
+Nnv3 10s   says 10.0 gave up on both.geo.tex?v=2df2103e57
+Nnv3 10s   failed 10.0 http://localhost:40557/assets/things/both.geo.tex?v=2df2103e57 net::ERR_ABORTED
+Nnv3 11s   never answered 10.5 tp://localhost:40557/assets/things/both.geo.tex?v=2df2103e57
+Nnv3 18s   says 17.5 gave up on both.geo.tex?v=2df2103e57
+Nnv3 18s   failed 17.5 http://localhost:40557/assets/things/both.geo.tex?v=2df2103e57 net::ERR_ABORTED
+Nnv3 19s   never answered 18.5 tp://localhost:40557/assets/things/both.geo.tex?v=2df2103e57
+Nnv3 23s   says 22.9 gave up waiting for what the house is made of
+Nnv3 26s   says 25.6 gave up on both.geo.tex?v=2df2103e57
+Nnv3 26s   failed 25.6 http://localhost:40557/assets/things/both.geo.tex?v=2df2103e57 net::ERR_ABORTED
+Nnv3 27s   never answered 27.1 tp://localhost:40557/assets/things/both.geo.tex?v=2df2103e57
+Nnv3 31s   says 30.8 tubs TypeError: Cannot read properties of null (reading '0')
+    at http://localhost:40557/js/xmas/chocshapes.js?v=67ea42f27e:77:188
+    at Array.map (<anonymous>)
+    at making (http://localhost:40557/js/xmas/chocshapes.js?v=67ea42f27e:77:139)
+    at making.n
+Nnv3 34s   says 34.1 gave up on both.geo.tex?v=2df2103e57
+Nnv3 34s   failed 34.1 http://localhost:40557/assets/things/both.geo.tex?v=2df2103e57 net::ERR_ABORTED
+Nnv3 36s   says 36.1 things both Error: gone quiet: ./assets/things/both.geo.tex?v=2df2103e57
+    at http://localhost:40557/js/line.js?v=cd49f8177c:46:266
