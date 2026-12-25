@@ -55,7 +55,43 @@ export function quicker(world) {
     if (abs(t1 * R[1] - t0 * R[4]) > a0 * Q[4] + a1 * Q[1] + b0 * Q[8] + b2 * Q[6] + E) return true;
     return abs(t1 * R[2] - t0 * R[5]) > a0 * Q[5] + a1 * Q[2] + b0 * Q[7] + b1 * Q[6] + E;
   }
-  const boxes = function (si, sj, xi, xj, qi, qj, bi, bj, rsi, rsj, justTest) { if (gap(si.halfExtents, sj.halfExtents, xi, xj, qi, qj)) return; return box.call(this, si, sj, xi, xj, qi, qj, bi, bj, rsi, rsj, justTest); };
+  // ...and if there isn't: which way are they pushed apart, and where do they touch? cannon-es asked every corner of both boxes about each of the fifteen directions, turning
+  // each direction into each box's own frame first (four fifths of what two people in a heap cost). The numbers above already say it: how far they overlap along each. The
+  // shallowest of them's the way out; then the face of the second box that's nearest is cut down to what's over the nearest face of the first, as cannon-es does it, in the
+  // same order, to the same points (checked against its own on half a million pairs: tools/tests/boxes.mjs)
+  const FACE = [[3, 2, 1, 0], [4, 5, 6, 7], [5, 4, 0, 1], [2, 3, 7, 6], [0, 4, 7, 3], [1, 2, 6, 5]], SX = [-1, 1, 1, -1, -1, 1, 1, -1], SY = [-1, -1, 1, 1, -1, -1, 1, 1], SZ = [-1, -1, -1, -1, 1, 1, 1, 1], AX = [2, 2, 1, 1, 0, 0], SG = [-1, 1, -1, 1, -1, 1];      // (the faces as cannon-es numbers them: -z +z -y +y -x +x; which axis each is on, and which way)
+  let P0 = new Float64Array(48), P1 = new Float64Array(48);
+  const touch = function (si, sj, xi, xj, qi, qj, bi, bj) {
+    const ea = si.halfExtents, eb = sj.halfExtents, a0 = ea.x, a1 = ea.y, a2 = ea.z, b0 = eb.x, b1 = eb.y, b2 = eb.z, dx = xj.x - xi.x, dy = xj.y - xi.y, dz = xj.z - xi.z;
+    const t0 = dx * A[0] + dy * A[3] + dz * A[6], t1 = dx * A[1] + dy * A[4] + dz * A[7], t2 = dx * A[2] + dy * A[5] + dz * A[8];
+    let min = Infinity, nx = 0, ny = 0, nz = 0, d;
+    // (the faces' own directions, z y x as cannon-es takes them: the first of two the same wins)
+    for (let i = 2; i >= 0; i--) { d = (i === 0 ? a0 : i === 1 ? a1 : a2) + b0 * abs(R[i * 3]) + b1 * abs(R[i * 3 + 1]) + b2 * abs(R[i * 3 + 2]) - abs(i === 0 ? t0 : i === 1 ? t1 : t2); if (d < 0) return; if (d < min) { min = d; nx = A[i]; ny = A[3 + i]; nz = A[6 + i]; } }
+    for (let j = 2; j >= 0; j--) { d = (j === 0 ? b0 : j === 1 ? b1 : b2) + a0 * abs(R[j]) + a1 * abs(R[3 + j]) + a2 * abs(R[6 + j]) - abs(t0 * R[j] + t1 * R[3 + j] + t2 * R[6 + j]); if (d < 0) return; if (d < min) { min = d; nx = C[j]; ny = C[3 + j]; nz = C[6 + j]; } }
+    // (an edge of one across an edge of the other)
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const u = i === 0 ? 1 : i === 1 ? 2 : 0, w = i === 0 ? 2 : i === 1 ? 0 : 1, lu = -R[w * 3 + j], lw = R[u * 3 + j], len = Math.sqrt(lu * lu + lw * lw); if (len < 1e-6) continue;
+      const j1 = j === 0 ? 1 : j === 1 ? 2 : 0, j2 = j === 0 ? 2 : j === 1 ? 0 : 1, eu = u === 0 ? a0 : u === 1 ? a1 : a2, ew = w === 0 ? a0 : w === 1 ? a1 : a2, tu = u === 0 ? t0 : u === 1 ? t1 : t2, tw = w === 0 ? t0 : w === 1 ? t1 : t2;
+      d = (eu * abs(lu) + ew * abs(lw) + (j1 === 0 ? b0 : j1 === 1 ? b1 : b2) * abs(R[i * 3 + j2]) + (j2 === 0 ? b0 : j2 === 1 ? b1 : b2) * abs(R[i * 3 + j1]) - abs(tu * lu + tw * lw)) / len; if (d < 0) return;
+      if (d < min) { min = d; const p = lu / len, q = lw / len; nx = A[u] * p + A[w] * q; ny = A[3 + u] * p + A[3 + w] * q; nz = A[6 + u] * p + A[6 + w] * q; } }
+    if (dx * nx + dy * ny + dz * nz > 0) { nx = -nx; ny = -ny; nz = -nz; }
+    // the second box's face that looks most that way, its corners out in the world; and the first's that looks most the other way
+    let fb = 0, best = -Infinity, fa = 0, least = Infinity; for (let f = 0; f < 6; f++) { const k = AX[f], s = SG[f]; d = s * (C[k] * nx + C[3 + k] * ny + C[6 + k] * nz); if (d > best) { best = d; fb = f; } d = s * (A[k] * nx + A[3 + k] * ny + A[6 + k] * nz); if (d < least) { least = d; fa = f; } }
+    let n = 4, I = P0, O = P1; for (let k = 0; k < 4; k++) { const v = FACE[fb][k], x = SX[v] * b0, y = SY[v] * b1, z = SZ[v] * b2; I[k * 3] = C[0] * x + C[1] * y + C[2] * z + xj.x; I[k * 3 + 1] = C[3] * x + C[4] * y + C[5] * z + xj.y; I[k * 3 + 2] = C[6] * x + C[7] * y + C[8] * z + xj.z; }
+    // cut back by each of the four faces round it
+    for (let f = 0; f < 6; f++) { const k = AX[f]; if (k === AX[fa]) continue; if (n < 2) return; const s = SG[f], px = s * A[k], py = s * A[3 + k], pz = s * A[6 + k], pc = -(k === 0 ? a0 : k === 1 ? a1 : a2) - (px * xi.x + py * xi.y + pz * xi.z);
+      let m = 0, l = (n - 1) * 3, lx = I[l], ly = I[l + 1], lz = I[l + 2], dl = px * lx + py * ly + pz * lz + pc;
+      for (let v = 0; v < n; v++) { const x = I[v * 3], y = I[v * 3 + 1], z = I[v * 3 + 2], dv = px * x + py * y + pz * z + pc;
+        if (dl < 0 !== dv < 0) { const g = dl / (dl - dv); O[m++] = lx + (x - lx) * g; O[m++] = ly + (y - ly) * g; O[m++] = lz + (z - lz) * g; if (dv < 0) { O[m++] = x; O[m++] = y; O[m++] = z; } } else if (dv < 0) { O[m++] = x; O[m++] = y; O[m++] = z; }
+        lx = x; ly = y; lz = z; dl = dv; }
+      n = m / 3; const w = I; I = O; O = w; }
+    // and whatever of it's behind that face is where they touch
+    const k = AX[fa], s = SG[fa], fx = s * A[k], fy = s * A[3 + k], fz = s * A[6 + k], fc = -(k === 0 ? a0 : k === 1 ? a1 : a2) - (fx * xi.x + fy * xi.y + fz * xi.z), ha = si.convexPolyhedronRepresentation, hb = sj.convexPolyhedronRepresentation, pa = bi.position, pb = bj.position; let made = 0;
+    for (let v = 0; v < n; v++) { const x = I[v * 3], y = I[v * 3 + 1], z = I[v * 3 + 2]; d = fx * x + fy * y + fz * z + fc; if (d > 1e-6) continue;
+      if (!made++) { ha.material = si.material; hb.material = sj.material; ha.collisionResponse = si.collisionResponse; hb.collisionResponse = sj.collisionResponse; }
+      const r = this.createContactEquation(bi, bj, ha, hb, si, sj); r.ni.set(-nx, -ny, -nz); r.ri.set(x - fx * d - pa.x, y - fy * d - pa.y, z - fz * d - pa.z); r.rj.set(x - pb.x, y - pb.y, z - pb.z);
+      this.result.push(r); this.createFrictionEquationsFromContact(r, this.frictionResult); }
+  };
+  const boxes = function (si, sj, xi, xj, qi, qj, bi, bj, rsi, rsj, justTest) { if (gap(si.halfExtents, sj.halfExtents, xi, xj, qi, qj)) return; if (justTest || this.enableFrictionReduction) return box.call(this, si, sj, xi, xj, qi, qj, bi, bj, rsi, rsj, justTest); touch.call(this, si, sj, xi, xj, qi, qj, bi, bj); };
   np.boxBox = boxes;
 
   // ---- who touched whom
