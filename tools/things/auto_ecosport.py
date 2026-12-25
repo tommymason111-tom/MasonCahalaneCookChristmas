@@ -22,7 +22,7 @@ def ford(K, at, M, w, d=.008):      # (the blue oval)
     a = np.arange(28) / 28 * 2 * np.pi; f = svg('oval', 512, 210, '<ellipse cx="256" cy="105" rx="256" ry="105" fill="#d9dcde"/><ellipse cx="256" cy="105" rx="241" ry="91" fill="#0b2f7c"/><ellipse cx="256" cy="105" rx="226" ry="79" fill="none" stroke="#dfe3e6" stroke-width="5"/><text x="250" y="142" text-anchor="middle" font-family="Kaushan Script" font-size="122" fill="#f3f5f6">Ford</text>')
     O = np.stack([np.cos(a) * w / 2, np.sin(a) * w * .205], 1); K.many(slab(O, d, M, at, .0025), 'satinchrome', two=False, k=2.6, smooth=40, paint=[picture(f, 0, 0, w, w * .41, g=.92)])
 def car(tex=1024, thin=1.):
-    f = solid(); K = Auto('ecosport', SP, f, (.900, 2.012, .47), tex); K.thin = thin; K.stuff.update(paint=('#070709', .97, 0, 1), clad=('#1a1b1d', .30, 0, .8), lampblack=('#0b0c0e', .85, 0, 1.3), silverlip=('#94989b', .62, 0, .8), bowl=('#b9bfc4', .92, 1, 1.3), drl=('#e4eef8', .9, 0, .8), lens=('#8d959c', .92, 0, 1.3), rlamp=('#7c090e', .9, 0, 1.5), brake=('#77797c', .6, 1, .7), chrome=('#cfd3d6', .93, 1, 1)); y0 = K.S2 + K.SL - K.SR; SY = lambda y: y + y0
+    f = solid(); K = Auto('ecosport', SP, f, (.900, 2.012, .47), tex); K.thin = thin; K.grime = (.15, .30); K.stuff.update(paint=('#070709', .97, 0, 1), clad=('#1a1b1d', .30, 0, .8), lampblack=('#0b0c0e', .85, 0, 1.3), silverlip=('#94989b', .62, 0, .8), bowl=('#b9bfc4', .92, 1, 1.3), drl=('#e4eef8', .9, 0, .8), lens=('#8d959c', .92, 0, 1.3), rlamp=('#7c090e', .9, 0, 1.5), brake=('#77797c', .6, 1, .7), chrome=('#cfd3d6', .93, 1, 1)); y0 = K.S2 + K.SL - K.SR; SY = lambda y: y + y0
     Sd = lambda L: K.at('s', L); Fr = lambda L: K.at('f', L); Bk = lambda L: K.at('b', L); FL = lambda L: np.array([(K.at('f', x, min(z, .90))[0], z) for x, z in L]); SL_ = lambda L: np.array([(K.at('s', y, min(z, .90))[0], z) for y, z in L]); E = K.SM + .01
     arch = lambda c, r, a0=-.26: np.array([(SY(c) + r * math.cos(t), WR + r * math.sin(t)) for t in np.linspace(a0, math.pi - a0, 40)])
     def flare(q):
@@ -102,7 +102,11 @@ def car(tex=1024, thin=1.):
     K.many([(V, Q, F[:, ::-1]) for V, Q, F in loft(np.array(R_), True, (True, True))], 'paint', two=False, smooth=40, k=.8); K.many(boxy((.24, .008, .012), .001, None, (0, 1.900, 1.503)), 'red', two=False, k=.8)
     fl = rounded(Sd([(1.450, 1.000), (1.610, 1.005), (1.600, .870), (1.462, .866)]), .022, 3); fb = Polygon(fl).buffer(.028).envelope      # (the fuel flap)
     if W.contains(fb): W = W.difference(fb); K.sheet(fb, 'paint', side=1, d=.12, paint=[gap(fl, .0045, True)]); K.sheet(fb, 'paint', side=-1, d=.12)
-    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .062, .120), .014, turn(rx=k * 14), (SP['track'] + .026, c - k * .108, WR + .034)), 'brake', smooth=30, k=.8, far=False)
+    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .062, .120), .014, turn(rx=k * 14), (SP['track'] + .026, c - k * .108, WR + .034)), 'brake', part='calF' if k < 0 else '', smooth=30, k=.8, far=False); K.moves['calF'] = dict(at=(SP['track'], AF, WR), ax=(0, 0, 1), to=0, two=True)      # (the front ones turn with their wheels)
+    # ---- what opens: the doors, the back door (hinged at the side, its spare wheel and all), the bonnet; and what's under them
+    K.doors_(); K.boot_([(0, .632), (.40, .638), (.565, .652), (.592, .70), (.600, .97), (.576, 1.055), (.645, 1.112), (.655, 1.17), (.625, 1.30), (.600, 1.452), (.575, 1.486), (0, 1.492)], (.640, 1.80, 1.0), (0, 0, -1), 82)
+    K.bonnet_(np.array([(.735, -.870), (.764, -1.02), (.778, -1.22), (.768, -1.43), (.735, -1.62), (.690, -1.76)]), lambda x: -.98 + .28 * np.asarray(x) ** 2, np.concatenate([[(0, .941)], FL([(.20, .944), (.40, .963), (.62, .974), (.80, .990)])]), (0, -.92, 1.0), lamps=[LP])
+    K.engine(-1.80, -1.06); K.load(1.10, 1.76, .48, .60, .640, [('box', -.22, 1.50, 6), ('cream', .18, 1.58, -10), ('blue', .16, 1.32, 18), ('red', -.22, 1.22, 0)])
     for c in (AF, AR): wells(K, c, RA[0], low=.20)
     K.many(tube([(.42, 1.60, .27), (.42, 1.86, .275), (.42, 1.955, .262)], [.026, .026, .025], 10), 'steel', two=False, smooth=60, k=.7, far=False); under(K, [(0, .58, -1.83, 1.86, .225, .28), (.56, .84, AF + .36, AR - .36, .225, .225)]); return K, W, TOP, dict(Sd=Sd, Fr=Fr, Bk=Bk, SY=SY, arch=arch)
 def wheel():

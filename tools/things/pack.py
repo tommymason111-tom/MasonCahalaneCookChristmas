@@ -63,6 +63,7 @@ def main():
             if P2(i): ii = np.concatenate([ii.astype('u4'), D[i]['i2'].astype('u4') + len(v)]); uv = np.concatenate([uv, on(D[i]['v2'], P2(i))]); v = np.concatenate([v[:, :8], D[i]['v2']])
             things[i] = dict(size=M[i]['size'], s=shape(v, ii, uv, a=D[i]['a'] if 'a' in D[i] else None)); 
             if 'l' in D[i]: things[i]['s']['l'] = put(D[i]['l'].astype('u1')); things[i]['s']['o'] = 153      # (the inside of a car: how much daylight gets to each corner (cabin.py), and how much of the sun does, through the glass)
+            if 'moves' in M[i]: things[i]['mv'] = M[i]['moves']      # (what opens or turns: where, about what, how far, and which corners are its own. js/xmas/car_parts.js)
             if 'gv' in D[i]: things[i]['g'] = shape(D[i]['gv'], D[i]['gi'], col=True)
         new = os.path.join(WORK, 'new-' + S + ('-%d' % os.getpid() if QUICK else '')); os.makedirs(new, exist_ok=True)      # (made to one side, and all swapped in together: the shapes never go with another pack's pictures)
         n1 = write(os.path.join(new, S + '.geo.tex'), dict(w=W, h=H, **({'dyed': 1} if any('a' in t['s'] for t in things.values()) else {}), things=things), blobs); C.save(os.path.join(new, S + '_c.webp'), quality=94, method=0 if QUICK else 6); N.save(os.path.join(new, S + '_n.webp'), quality=95, method=0 if QUICK else 6)

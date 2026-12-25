@@ -111,6 +111,8 @@ Nan's Captur, Karen's EcoSport, Jimmy's Juke and Paul's BMW 630d GT are parked o
 walk up to one and press DRIVE (headset: A or X by the door). Forward to go, back to stop and reverse, sideways to steer, and the
 same button gets you out. The sat nav takes you to Nan's or the clubhouse. Knock into
 things and they move. The car stops for people, and goes straight through Teddy.
+Tap the boot, the bonnet or a back door (headset: squeeze it, or point and press the trigger) and it opens; again and it shuts. Your own door
+shuts behind you as you get in and out, and sat in the car a tap on a side window winds it down (`js/xmas/car_parts.js`).
 
 ### People out for a walk, and running into them
 
@@ -126,6 +128,14 @@ on the left, slowing for the bends, giving way at the junctions, stopping for an
 they go is `traffic_ways.js`, what they look like `traffic_look.js`). Come at one fast and it brakes, hoots and swerves on to the grass, and there's a fist shaken. Hit it and it
 crumples and spins as yours does, then drives off grumbling. Each is one of the park's own (`park.cars`), borrowed and put back; the drivers are made by
 `tools/things/drivers.mjs`.
+
+### Out and about round the park
+
+Also in Free Roam, once you've been outside a few seconds (`js/xmas/round/`): the neighbours on their mobility scooters (`scoot.js` drives them, `fleet.js` draws them), going
+along the roads, racing each other, or doing laps of the clubhouse's car park; and others on foot (`stroll.js`): with a stick, a walking frame, a shopping trolley, in couples, and a
+grown-up family with a football (`family.js`). `ways.js` is how all of them find their way along the roads, `people.js` who they are, `round.js` who's out just now (three or four
+scooters and five people in the headset). They stop for you, go round what's parked, and give way to moving cars; cars give way to them. How they're stood and sat is baked like the clubhouse's crowd
+(`tools/crowd/moves_round.js`, `moves_stroll.js`, `moves_family.js`). `js/xmas/kinds.js` says who's what: how strong, whether they'd stand up to you, and who they're with.
 
 ## Code map
 

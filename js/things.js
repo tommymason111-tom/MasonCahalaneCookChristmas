@@ -18,7 +18,7 @@ import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
 import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
-import { sharper, unzip } from './sharper.js';
+import { sharper, unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
 import * as spruce from './streetfir.js'; import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 import * as greens from './greens.js';      // (the hedges, shrubs, pots and house plants, grown a leaf at a time)
 
@@ -113,8 +113,9 @@ export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m =
 
 // ---------------------------------------------------------------- fetching and unpacking
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)
-const get = async (u) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
-async function unpack(blob, big = false) { const buf = await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
+const get = (u) => once(u, async () => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; });
+const unpack = (blob, big = false) => (big ? unpackOne(blob, big) : unzipped(blob, () => unpackOne(blob, !PHONE)));      // (off to one side, but for a phone)
+async function unpackOne(blob, big) { const buf = await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const LINEAR = Uint16Array.from({ length: 256 }, (_, i) => { const c = i / 255; return Math.round((c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4) * 65535); });
 function shape(F, r) {
   const P = new Uint16Array(F.buf, F.at + r.p, r.n * 3), K = new Int8Array(F.buf, F.at + r.k, r.n * 3), I = r.n < 65536 ? new Uint16Array(F.buf, F.at + r.i, r.t * 3) : new Uint32Array(F.buf, F.at + r.i, r.t * 3), p = new Float32Array(r.n * 3), k = new Float32Array(r.n * 3), g = new THREE.BufferGeometry();
@@ -144,6 +145,8 @@ function open(name, early = false) {      // (early: a phone's house can be begu
 function plain(t) { t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.generateMipmaps = true; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.userData.keep = true; t.needsUpdate = true; return t; }
 let onStreet = ''; async function street(place) { if (place !== 'sandybay' && place !== 'tewkes' || onStreet === place) return; onStreet = place; try { const t = plain(new THREE.Texture(await createImageBitmap(await get(at('street_' + place + '.webp')), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))); if (onStreet !== place) return; const was = STREET.value; STREET.value = t; was.dispose(); } catch (e) { onStreet = ''; console.warn('things', e); } }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place, ...(ALSO[place] || [])] : [])];
+// (another house's, fetched and unzipped and no more: spare.js)
+export async function ready(place) { if (!canAstc()) return; for (const n of names(place)) for (const f of ['.geo.tex', '.lo.tex']) await unpack(await get(at(n + f))); await firs.ready(place); await spruce.ready(place); }
 export function start(place) { try { for (const n of names(place)) open(n, true); street(place); firs.start(place); spruce.start(place); greens.start(place); } catch (e) { console.warn('things', e); } }
 // (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
 export const extra = (name, small = false) => { const S = open(name); if (small) S.small = true; return S.in; };      // (small: its half-size pictures will do, here: never the full ones, and the page's own copy goes once they're on the chip)
@@ -163,7 +166,7 @@ export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); retu
 const _m = new THREE.Matrix4(), _e = new THREE.Euler(), _b = new THREE.Box3(), _c = new THREE.Vector3();
 export function parts(id, how = null) {
   const t = T.get(id); if (!t) return null; const key = id + (how ? JSON.stringify(how) : ''), had = MADE.get(key); if (had) return had.list;
-  const raw = t.raw || (t.raw = [[shape(t.F, t.r.s), t.set.mat], ...(t.r.g ? [[shape(t.F, t.r.g), clear(t.set.car)]] : [])]); let list = raw;
+  const raw = t.raw || (t.raw = [[shape(t.F, t.r.s), t.set.mat], ...(t.r.g ? [[shape(t.F, t.r.g), clear(t.set.car)]] : [])]); if (t.r.mv) raw.forEach(([g], i) => { g.userData.mv = t.r.mv; g.userData.pane = i > 0; }); let list = raw;      // (mv: what opens on it: xmas/car_parts.js)
   if (how) { list = raw.map(([g, m]) => [g.clone(), m]); const go = () => { for (const [g] of list) g.applyMatrix4(_m); };
     if (how.k) { _m.makeScale(how.k, how.k, how.k); go(); } if (how.turn) { _m.makeRotationFromEuler(_e.set(...how.turn)); go(); }
     if (how.mid) { _b.makeEmpty(); for (const [g] of list) { g.computeBoundingBox(); _b.union(g.boundingBox); } _b.getCenter(_c); _m.makeTranslation(-_c.x, -_c.y, -_c.z); go(); }
