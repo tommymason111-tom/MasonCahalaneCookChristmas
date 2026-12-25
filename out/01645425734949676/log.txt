@@ -1,6 +1,0 @@
-wk_iphone 23s here Hettie Pam* Des* Barry* of Pam,Des,Barry
-wk_iphone 23s Pam: walked 103 m in 119.5 s, stood still 27.5 s (longest 13), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 1, not about 0.5 s
-wk_iphone 23s Des: walked 127 m in 117.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 4, not about 2.5 s
-wk_iphone 23s Barry: walked 179 m in 119 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 1, not about 1 s
-wk_iphone 23s worst step 22.3 ms, on 4
-wk_iphone 23s PROBLEMS 1 warning sharper: strips could not be checked
