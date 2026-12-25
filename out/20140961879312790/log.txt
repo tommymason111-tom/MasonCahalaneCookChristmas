@@ -3,3 +3,18 @@ ny_a3 32s time ["day",0,0,0]
 ny_a3 48s h tw_step day draws 220 triangles 606012 mid 220,606024 {"walls":534,"near":48,"from":81,"asked":114,"hid":15,"ready":true}
 ny_a3 48s v tw_step day draws 118 triangles 236863 
 ny_a3 48s time ["gold",0.265,0,0]
+ny_a3 58s h tw_step gold draws 223 triangles 674352 mid 223,674364 {"walls":534,"near":48,"from":81,"asked":117,"hid":15,"ready":true}
+ny_a3 58s v tw_step gold draws 122 triangles 282864 
+ny_a3 58s time ["sunset",0.325,0.12,0.1]
+ny_a3 69s h tw_step sunset draws 223 triangles 688686 mid 224,705342 {"walls":534,"near":48,"from":81,"asked":117,"hid":15,"ready":true}
+ny_a3 69s v tw_step sunset draws 121 triangles 296936 
+ny_a3 69s time ["after",0.36,0.36,0.5]
+ny_a3 79s h tw_step after draws 221 triangles 688682 mid 221,688686 {"walls":534,"near":48,"from":81,"asked":116,"hid":15,"ready":true}
+ny_a3 79s v tw_step after draws 120 triangles 296938 
+ny_a3 79s time ["dusk",0.395,0.7,0.9]
+ny_a3 89s h tw_step dusk draws 220 triangles 688222 mid 223,690758 {"walls":534,"near":48,"from":81,"asked":117,"hid":15,"ready":true}
+ny_a3 89s v tw_step dusk draws 121 triangles 297978 
+ny_a3 89s time ["night",0.55,1,1]
+ny_a3 99s h tw_step night draws 220 triangles 688214 mid 220,688222 {"walls":534,"near":48,"from":81,"asked":117,"hid":15,"ready":true}
+ny_a3 99s v tw_step night draws 121 triangles 297980 
+ny_a3 99s time ["night",0.55,1,1]
