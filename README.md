@@ -107,6 +107,13 @@ walk up to one and press DRIVE (headset: A or X by the door). Forward to go, bac
 same button gets you out. The sat nav takes you to Nan's or the clubhouse. Knock into
 things and they move. The car stops for people, and goes straight through Teddy.
 
+### People out for a walk, and running into them
+
+Three people (five on a computer) stroll round Sandy Bay's roads at a time, out of seven (`js/xmas/walkers_people.js`): along the edge, over to the
+other side now and then, round the corners, stopping for a chat, and round anybody or any car in their way (`js/xmas/walkers.js`). They're neighbours like
+the rest (`js/xmas/npc.js`). Drive into any of them faster than a crawl and they go over the bonnet, then get up and say what they think of it; about one in
+three jumps clear. The family are left alone: the car stops for them.
+
 ## Code map
 
 ```
