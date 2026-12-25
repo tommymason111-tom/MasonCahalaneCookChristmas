@@ -767,7 +767,7 @@ export async function buildRooms(C, H) {
 function stickLamp(k, x, y, z) {
   const g1 = new THREE.CylinderGeometry(0.01, 0.01, 0.32, 6); g1.rotateZ(0.35); k.parts.push(part(g1, 0x1a1a1a, [x + 0.05, y + 0.16, z]));
   const g2 = new THREE.CylinderGeometry(0.01, 0.01, 0.3, 6); g2.rotateZ(-1.1); k.parts.push(part(g2, 0x1a1a1a, [x - 0.02, y + 0.36, z]));
-  k.parts.push(part(new THREE.ConeGeometry(0.07, 0.12, 12, 1, true), 0x1a1a1a, [x - 0.15, y + 0.38, z], [0, 0, 0.6])); k.lamp(x - 0.17, y + 0.33, z, 0xffe6b8, 0.03);
+  k.parts.push(part(new THREE.ConeGeometry(0.07, 0.12, 12, 1, true), 0x1a1a1a, [x - 0.15, y + 0.38, z], [0, 0, 0.6])); if (has('desk-lamp')) k.lamp(x - 0.089, y + 0.398, z, 0xffe6b8, 0.026); else k.lamp(x - 0.17, y + 0.33, z, 0xffe6b8, 0.03);      // (its bulb: up in the shade of the one that takes its place (xmas/remade.js))
 }
 // what's on Grandad's computer: his game of Solitaire, a good way through, and whose high score it is
 function solitaireTex() {
