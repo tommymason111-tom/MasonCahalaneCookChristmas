@@ -1,0 +1,56 @@
+cfi4 8s SAYS sharper: strips could not be checked
+cfi4 110s quiet 3517 pictures, up to 0 bad; ms a picture: game 4.89 (usual 4.40, 1in20 8.6, worst 24 28 31 34), of it raid.update 0.02 (usual 0.00, 1in20 0.1, worst 1 1 1 2); draw 7.63 (usual 7.10, 1in20 12.3, worst 25 26 27 30); first six, raid/game: 0/7 0/3 0/5 0/3 0/7 0/3 warmed going
+cfi4 114s before 163 pictures, up to 0 bad; ms a picture: game 4.85 (usual 4.30, 1in20 8.2, worst 12 13 14 19), of it raid.update 0.02 (usual 0.00, 1in20 0.1, worst 0 0 0 0); draw 9.13 (usual 8.70, 1in20 13.7, worst 17 17 18 19); first six, raid/game: 0/3 0/4 0/4 0/3 0/5 0/4
+cfi4 120s the first 5 s 152 pictures, up to 5 bad; ms a picture: game 9.91 (usual 8.20, 1in20 19.3, worst 27 29 35 41), of it raid.update 1.08 (usual 0.80, 1in20 3.1, worst 5 5 6 8); draw 10.55 (usual 9.60, 1in20 19.1, worst 22 22 30 39); first six, raid/game: 2/19 2/26 8/23 4/13 1/14 1/10
+cfi4 120s a long raid.update: 8.9 ms
+    8.259 (garbage)
+    0.333 hero/army.js:8 V
+    0.333 hero/army.js:35 onFoot
+    0.333 hero/army.js:58 update
+    0.328 lib/build/three.module.js:3563 setFromAxisAngle
+    0.328 hero/foe_move.js:52 move
+    0.328 hero/foe.js:172 update
+    0.328 hero/army_foot.js:80 update
+cfi4 120s a long raid.update: 7.9 ms
+    3.761 hero/army_air.js:214 update
+    2.535 hero/army.js:58 update
+    2.209 hero/army.js:41 machine
+    1.935 hero/army_air.js:182 self
+    1.623 hero/army_foot.js:80 update
+    1.559 hero/army_air.js:53 spawn
+    0.638 hero/army_air_fly.js:19 fly
+    0.325 hero/army_air.js:35 Machine
+    0.324 hero/army_air_fly.js:13 start
+    0.320 hero/army_air.js:78 place
+    0.320 hero/army_air_sound.js:15 set
+    0.318 hero/army_air_sound.js:8 start
+    0.318 hero/army_air_boom.js:72 update
+    0.269 hero/foe_mesh.js:132 take
+    0.269 hero/army_air.js:56 take
+cfi4 120s a long raid.update: 5.7 ms
+    5.334 hero/army_air.js:182 self
+    5.334 hero/army_air.js:214 update
+    1.612 hero/army_air.js:78 place
+    0.321 hero/foe_move.js:52 move
+    0.321 hero/foe.js:172 update
+    0.321 hero/army_foot.js:80 update
+cfi4 120s a long raid.update: 4.5 ms
+    1.917 hero/army.js:35 onFoot
+    1.917 hero/army.js:58 update
+    1.898 hero/army_air.js:182 self
+    1.898 hero/army_air.js:214 update
+    1.606 hero/army.js:38 man
+    1.578 hero/army_air_sound.js:15 set
+    0.648 hero/foe.js:172 update
+    0.648 hero/army_foot.js:80 update
+    0.640 hero/foe_move.js:52 move
+    0.632 hero/foe.js:43 spawn
+    0.632 hero/army_foot.js:26 spawn
+    0.439 hero/raid_mind.js:16 Mind
+    0.439 hero/army_mind.js:17 Trooper
+    0.326 hero/foe.js:183 draw
+    0.318 lib/build/three.module.js:328 clamp
+    0.314 hero/foe.js:30 Robot
+    0.215 hero/raid.js:118 places
+    0.215 hero/raid.js:44 add
+cfi4 135s till they are all there 588 pictures, up to 8 bad; ms a picture: game 5.90 (usual 5.60, 1in20 9.0, worst 14 15 16 17), of it raid.update 0.90 (usual 0.80, 1in20 1.7, worst 3 4 6 10); draw 8.24 (usual 7.70, 1in20 12.7, worst 17 18 21 23); first six, raid/game: 1/6 1/5 1/6 1/6 1/9 1/5
