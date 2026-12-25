@@ -1,0 +1,24 @@
+aac2 11s SAYS sharper: strips could not be checked
+aac2 95s ready on mighty powers true broke false xr true quality undefined programs 203
+aac2 130s turn about 
+nobody: 10.8 ms a picture (game 4.5, drawing 6.4; mean 10.98, one in ten over 13.4), 232 draws, 573k triangles; there: 0 machines 0 on foot, army draws 0+0 0 tris; all of the raid 0.05
+THE LOT: 11.6 ms a picture (game 5.1, drawing 6.4; mean 11.92, one in ten over 15.4), 244 draws, 650k triangles; there: 4 machines 6 on foot, army draws 44+0 21072 tris; all of the raid 0.78, who comes, their shots 0.03, six on foot: bodies 0.26, machines 0.40, machines: drawing list 0.04, machines: flying 0.23, machines: fire and smoke 0.05
+nobody: 10.2 ms a picture (game 4.2, drawing 5.9; mean 10.42, one in ten over 13), 230 draws, 571k triangles; there: 0 machines 0 on foot, army draws 0+0 0 tris; all of the raid 0.04
+THE LOT: 12.2 ms a picture (game 5.2, drawing 6.8; mean 11.98, one in ten over 14.2), 244 draws, 650k triangles; there: 4 machines 6 on foot, army draws 44+0 21072 tris; all of the raid 0.66, who comes, their shots 0.03, six on foot: bodies 0.23, machines 0.33, machines: drawing list 0.03, machines: flying 0.20, machines: fire and smoke 0.03
+nobody: 11 ms a picture (game 4.7, drawing 6.4; mean 11.16, one in ten over 13.6), 230 draws, 571k triangles; there: 0 machines 0 on foot, army draws 0+0 0 tris; all of the raid 0.04
+THE LOT: 12.2 ms a picture (game 5.3, drawing 6.9; mean 12.2, one in ten over 14.8), 244 draws, 650k triangles; there: 4 machines 6 on foot, army draws 44+0 21072 tris; all of the raid 0.64, who comes, their shots 0.02, six on foot: bodies 0.23, machines 0.32, machines: drawing list 0.03, machines: flying 0.20, machines: fire and smoke 0.03
+dearer by (all = game, drawing): 0.80 = game 0.60 = game 0.00 | 2.00 = game 1.00 = game 0.90 | 1.20 = game 0.60 = game 0.50
+aac2 162s each 
+nobody: 10.6 ms a picture (game 4.5, drawing 6.1; mean 10.6, one in ten over 13), 228 draws, 561k triangles; there: 0 machines 0 on foot, army draws 0+0 0 tris; all of the raid 0.03
+heli: 11.5 ms a picture (game 4.8, drawing 6.8; mean 11.58, one in ten over 13.9), 238 draws, 563k triangles; there: 1 machines 0 on foot, army draws 9+0 10278 tris; all of the raid 0.17, machines 0.13, machines: drawing list 0.02, machines: flying 0.08
+   heli dearer by 0.90 (game 0.30, drawing 0.70)
+nobody: 11.4 ms a picture (game 4.7, drawing 6.6; mean 11.46, one in ten over 13.8), 236 draws, 576k triangles; there: 0 machines 0 on foot, army draws 0+0 0 tris; all of the raid 0.04
+jet: 11.4 ms a picture (game 4.6, drawing 6.8; mean 11.49, one in ten over 14.2), 254 draws, 714k triangles; there: 2 machines 0 on foot, army draws 24+0 10512 tris; all of the raid 0.27, machines 0.23, machines: drawing list 0.03, machines: flying 0.12, machines: fire and smoke 0.02
+   jet dearer by 0.00 (game -0.10, drawing 0.20)
+nobody: 10.8 ms a picture (game 4.1, drawing 6.6; mean 10.67, one in ten over 12.8), 250 draws, 696k triangles; there: 0 machines 0 on foot, army draws 0+0 0 tris; all of the raid 0.03
+truck: 11.6 ms a picture (game 4.4, drawing 7; mean 11.54, one in ten over 14.3), 254 draws, 708k triangles; there: 1 machines 0 on foot, army draws 11+0 5548 tris; all of the raid 0.18, machines 0.14, machines: drawing list 0.03, machines: flying 0.09
+   truck dearer by 0.80 (game 0.30, drawing 0.40)
+nobody: 11.1 ms a picture (game 4.4, drawing 6.6; mean 11.33, one in ten over 14.9), 248 draws, 694k triangles; there: 0 machines 0 on foot, army draws 0+0 0 tris; all of the raid 0.04
+foot: 11.7 ms a picture (game 4.8, drawing 6.6; mean 11.46, one in ten over 14.1), 260 draws, 767k triangles; there: 0 machines 6 on foot, army draws 0+0 0 tris; all of the raid 0.33, who comes, their shots 0.03, six on foot: bodies 0.24
+   foot dearer by 0.60 (game 0.40, drawing 0.00)
+aac2 162s PROBLEMS 1 warning sharper: strips could not be checked
