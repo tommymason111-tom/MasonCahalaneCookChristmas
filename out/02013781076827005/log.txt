@@ -1,1 +1,44 @@
 RDA0 0s python there after 0 s, cores 4
+RDA0 551s [r] 1.11 MB assets/ready/jimmy.307864b718.bin 5
+[r] 1.52 MB assets/ready/joan.11d0ddecae.bin 5
+[r] 1.02 MB assets/ready/karen.ecee7ab669.bin 5
+[r] 1.33 MB assets/ready/lisa.7840932e55.bin 5
+[r] 1.69 MB assets/ready/map-sandybay.9af876bf64.bin 1
+[r] 1.72 MB assets/ready/map-sandybay-fling.e5a381dc75.bin 1
+[r] 1.77 MB assets/ready/map-sandybay-fling-phone.02fd392fae.bin 1
+[r] 1.75 MB assets/ready/map-sandybay-phone.520b900d66.bin 1
+[r] 1.89 MB assets/ready/map-tewkes.d5ee2c995a.bin 1
+[r] 1.93 MB assets/ready/map-tewkes-fling.ae43428038.bin 1
+[r] 1.93 MB assets/ready/map-tewkes-fling-phone.a13cb644ed.bin 1
+[r] 1.89 MB assets/ready/map-tewkes-phone.f08bddcee6.bin 1
+[r] 0.91 MB assets/ready/mensah.198a5fec77.bin 2
+[r] 0.92 MB assets/ready/michael.96cd9a1349.bin 5
+[r] 0.46 MB assets/ready/myrtle.eb950d22f1.bin 2
+[r] 1.30 MB assets/ready/paul.3be0f21dae.bin 5
+[r] 1.11 MB assets/ready/photos-sandybay.4ba497338a.bin 26
+[r] 1.11 MB assets/ready/photos-sandybay-phone.9b1805286d.bin 26
+[r] 0.69 MB assets/ready/photos-tewkes.8d41647070.bin 14
+[r] 0.69 MB assets/ready/photos-tewkes-phone.ae1a7ddb23.bin 14
+[r] 0.97 MB assets/ready/potts.d2eb527e9b.bin 2
+[r] 0.95 MB assets/ready/rao.b5e554fae3.bin 2
+[r] 0.53 MB assets/ready/rowan.b58df7652e.bin 2
+[r] 0.94 MB assets/ready/small.0736c3357f.bin 2
+[r] 1.36 MB assets/ready/sophie.1051ed0d61.bin 5
+[r] 0.92 MB assets/ready/tan.3c2f7d1e42.bin 2
+[r] 0.94 MB assets/ready/tommy.c51496051a.bin 5
+[r] 37.2 MB in 34
+[r] stamped 2.98.2 400 modules
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] 
+[code] 0
+RDA0 551s back ready.tar 38277120
+RDA0 551s done in 551 s
+RDA0 551s no errors
