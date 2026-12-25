@@ -1,0 +1,7 @@
+rsslight2 40s first load: most 1413 MB at 14.1s (page 590, gpu 625, net 67, browser 117); page alone most 677, gpu 630; at the end 1409 (page 578)
+rsslight2 40s first play: most 3415 MB at 35.9s (page 718, gpu 2340, net 72, browser 271); page alone most 854, gpu 2341; at the end 3403 (page 725)
+rsslight2 40s ready 14413 all in 15048
+rsslight2 78s second load: most 1568 MB at 9.1s (page 731, gpu 625, net 88, browser 111); page alone most 956, gpu 625; at the end 1568 (page 731)
+rsslight2 78s second play: most 3423 MB at 27.2s (page 775, gpu 2298, net 78, browser 259); page alone most 984, gpu 2299; at the end 3406 (page 781)
+rsslight2 78s ready 9211 all in 9647
+rsslight2 79s PROBLEMS 1 warning sharper: strips could not be checked

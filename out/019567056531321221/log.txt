@@ -20,3 +20,14 @@ Pe8n3b 104s    choosing: 281 pictures, gap middle 33 1in20 93 worst 183, over 50
 Pe8n3b 104s    lights: 619 pictures, gap middle 35 1in20 122 worst 388, over 50: 153 over 100: 51; own middle 3.9
 Pe8n3b 104s    house: 20 pictures, gap middle 138 1in20 290 worst 290, over 50: 20 over 100: 19; own middle 77.9
 Pe8n3b 104s    own in the house, each half second: 74.5 193.4 73.3 77.9 73.8 99.4
+Pe8n3b 166s NEW karen:sandybay:hangry: button at 4 s, title 1500 ms, last card at 10852; IN 41423 ms after the last card, 8 there
+Pe8n3b 166s    TITLE: 1505 ms, fair 1229 (ran 1202, stood in line 276; graphics ran 1215, in line 316)
+Pe8n3b 166s    CARDS: 10882 ms, fair 9464 (ran 8721, stood in line 1418; graphics ran 6584, in line 2671)
+Pe8n3b 166s    AFTER THE LAST: 41173 ms, fair 28166 (ran 25893, stood in line 13007; graphics ran 19759, in line 18551)
+Pe8n3b 166s    FIRST SECONDS: 3374 ms, fair 2393 (ran 2224, stood in line 981; graphics ran 467, in line 913)
+Pe8n3b 166s    160 shaders; early 85
+Pe8n3b 166s    marks: menu-done -5406, models-in -5398, hall -5168, hall-made -4928, level -3584, hall-hands -2332, hall-up -1606, vr-click 14, vr-session 20, hall-all 34, go 10377, atlas 11931, spawns 12320, photos 12735, light 17115, warmup 17115, family-ahead 17130, details 17198, warm-tex 29688, warm-refl 36226, warm-geo 36226, warm-frame 38594, made 38618, waiting 38618, chosen 38618, family 38623, in-joan 38625, in-lisa 38638, in-tommy 38672, in-charli 40160, in-paul 40610, in-michael 40617, in-sophie 40630, in-jimmy 41155, photos-late 41156, all-in 41202, ready 41204, ready 41221, left-done 41941, walls 43517, sent 46590, nearly 51687, rehearsed 51687, vr-frame 51705
+Pe8n3b 166s    choosing: 349 pictures, gap middle 28 1in20 58 worst 119, over 50: 27 over 100: 4; own middle 4.6
+Pe8n3b 166s    lights: 659 pictures, gap middle 49 1in20 160 worst 335, over 50: 317 over 100: 99; own middle 5.1
+Pe8n3b 166s    house: 24 pictures, gap middle 119 1in20 159 worst 201, over 50: 24 over 100: 17; own middle 67.0
+Pe8n3b 166s    own in the house, each half second: 55.5 96.4 85.1 37.8 84.8 66.9
