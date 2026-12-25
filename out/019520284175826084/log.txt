@@ -1,0 +1,14 @@
+cm_ni2 9s SAYS sharper: strips could not be checked
+cm_ni2 38s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":false}
+cm_ni2 55s stood: 140 pictures; work middle 9.3 1in20 16.2 worst 33; gap middle 20 1in20 36 worst 62; over 20 ms of work: 2
+cm_ni2 55s grab: 96 pictures; work middle 9.8 1in20 14.7 worst 23; gap middle 18 1in20 22 worst 32; over 20 ms of work: 2
+cm_ni2 55s thrown: 485 pictures; work middle 8.9 1in20 12.5 worst 26; gap middle 17 1in20 22 worst 36; over 20 ms of work: 1
+cm_ni2 55s after: 146 pictures; work middle 9.0 1in20 12.1 worst 25; gap middle 18 1in20 22 worst 36; over 20 ms of work: 1
+cm_ni2 55s physics alone, ms a step: grab average 0.58 1in100 2.2 worst 3.8; thrown average 0.57 1in100 1.4 worst 7.0; after average 0.56 1in100 1.4 worst 12.3
+cm_ni2 55s stood: 261 steps; worst: 2.0 ms (0 sums, 0 touching, solving 0.0), 0.9 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0); most sums 0
+cm_ni2 55s grab: 163 steps; worst: 3.8 ms (177 sums, 9 touching, solving 1.1), 2.2 ms (165 sums, 5 touching, solving 0.5), 1.9 ms (174 sums, 8 touching, solving 0.6), 1.6 ms (174 sums, 8 touching, solving 0.5), 1.4 ms (153 sums, 1 touching, solving 0.5); most sums 177
+cm_ni2 55s thrown: 780 steps; worst: 7.0 ms (177 sums, 9 touching, solving 2.0), 2.6 ms (165 sums, 5 touching, solving 0.0), 2.5 ms (195 sums, 15 touching, solving 0.8), 1.5 ms (243 sums, 31 touching, solving 0.7), 1.5 ms (210 sums, 20 touching, solving 0.5); most sums 279
+cm_ni2 55s after: 243 steps; worst: 12.3 ms (222 sums, 24 touching, solving 11.1), 1.5 ms (207 sums, 19 touching, solving 0.7), 1.4 ms (213 sums, 21 touching, solving 0.3), 1.4 ms (222 sums, 24 touching, solving 0.6), 1.1 ms (177 sums, 9 touching, solving 0.3); most sums 225
+cm_ni2 55s nearest two 0.65 m apart, furthest from the middle 0.98
+cm_ni2 55s most down at once 3 of the family; most of the others down at once 0
+cm_ni2 55s PROBLEMS 1 warning sharper: strips could not be checked
