@@ -1,0 +1,12 @@
+_x1 27s {"posts":102,"out":[{"x":8.09,"z":13.7,"how":"things","sound":"clank","kg":24},{"x":-17.05,"z":4.99,"how":"things","sound":"leaves","kg":60},{"x":-20.5,"z":6.15,"how":"things","sound":"pot","kg":60},{"x":24.79,"z":-19.36,"how":"lamp","sound":"clank","kg":70}]}
+_x1 28s {"i":0,"how":"things","ms":4.8,"held":[8,2.39,13.58],"me":[7.47,1.77,12.92],"said":[]}
+_x1 35s {"mid":[8.92,3.34,14.74],"end":[7.12,0.1,12.37],"moving":0}
+_x1 37s {"i":1,"how":"things","ms":1.9,"held":[-16.9,2.38,4.98],"me":[-16.05,1.77,4.91],"said":[]}
+_x1 40s {"mid":[-23.05,3.33,5.47],"end":[-36.8,0.41,6.86],"moving":1}
+_x1 42s {"i":2,"how":"things","ms":5,"held":[-20.35,2.26,6.13],"me":[-19.51,1.77,6.03],"said":[]}
+_x1 44s {"mid":[-26.48,3.21,6.89],"end":[-40.96,0.47,9.13],"moving":1}
+_x1 46s {"i":3,"how":"lamp","ms":4.6,"held":[24.4,2.92,-19.41],"me":[24.06,1.77,-18.68],"said":["lamp"]}
+_x1 49s {"mid":[28.92,3.87,-23.61],"end":[31.19,0.12,-25.58],"moving":1}
+_x1 51s {"back":0,"stomp":true,"ms":1.7,"flying":8,"said":["lamp","stomp"]}
+_x1 62s {"gotA":true,"gotB":true,"me":[-10.7,1.81,3.9],"over":{"x":-0.23,"z":0,"up":2.06,"a":-0.02,"ry":0},"shook":["car.shake:captur"],"turned":{"x":-0.22,"z":0,"up":2.07,"a":0,"ry":0.83},"still":true,"gone":true,"mid":{"x":-2.6,"z":0.19,"up":2.18,"a":0,"ry":0.85},"end":{"x":-1.84,"z":1.47,"up":0,"a":0,"ry":-0.22},"said":["car.shake:captur","car.throw:captur"],"home":[0,0,0]}
+_x1 62s no errors
