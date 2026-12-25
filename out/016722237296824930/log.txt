@@ -1,0 +1,21 @@
+cartaps 9s by pc-car-3
+cartaps 20s by a car [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","BREAK IN"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+cartaps 21s tap 211,340
+cartaps 21s ok a tap cracks it
+cartaps 24s cracked [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","BREAK IN"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+cartaps 26s ok another breaks it, and the door opens
+cartaps 29s broken, open [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","DRIVE"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+cartaps 31s ok DRIVE gets in
+cartaps 44s in it, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+cartaps 45s ok GLOVE BOX opens it
+cartaps 52s glove box, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+cartaps 53s tap in 269,427
+cartaps 53s ok a tap on the pistol takes it
+cartaps 55s ok and looks back
+cartaps 59s taken, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","290,622,366,698","HORN"],["btn-sit","206,622,282,698","GET OUT"],["btn-fire","270,708,366,804","FIRE"],["btn-swap","182,746,258,822","SWAP"],["btn-away","182,570,282,614","PUT AWAY"]]
+cartaps 60s by pc-car-1
+cartaps 73s by another, on its side [["hud-pause","784,10,832,58","❚❚"],["btn-sprint","166,318,266,362","🏃 SPRINT"],["btn-zoom","720,196,820,240","🔍 ZOOM"],["btn-sit","720,142,820,186","BREAK IN"],["btn-jump","638,208,702,272","JUMP"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","720,92,820,136","PUT AWAY"]]
+cartaps 79s yanking [["hud-pause","784,10,832,58","❚❚"],["btn-sprint","166,318,266,362","🏃 SPRINT"],["btn-zoom","720,196,820,240","🔍 ZOOM"],["btn-sit","720,142,820,186","PULL!"],["btn-jump","638,208,702,272","JUMP"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","720,92,820,136","PUT AWAY"]]
+cartaps 81s ok BREAK IN opens it in 5
+cartaps 84s ok in the second
+cartaps 90s in it, on its side [["hud-pause","784,10,832,58","❚❚"],["btn-eat","744,168,820,244","HORN"],["btn-sit","660,168,736,244","GET OUT"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","552,184,652,228","PUT AWAY"],["glovebox","39,178,139,222","#glovebox{position:fixed"]]
