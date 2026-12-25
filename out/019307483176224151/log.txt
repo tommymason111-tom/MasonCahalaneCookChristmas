@@ -1,7 +1,0 @@
-oQc 44s {"cx":-263.3,"cz":67.2,"came":0,"cast":8,"xr":true}
-oQc 65s stood: 182 pictures; work middle 5.8 1in20 14.6 worst 74; gap middle 11 1in20 48 worst 148; over 20 ms of work: 4
-oQc 65s grab: 92 pictures; work middle 10.4 1in20 67.3 worst 256; gap middle 18 1in20 67 worst 258; over 20 ms of work: 34
-oQc 65s thrown: 682 pictures; work middle 7.7 1in20 26.8 worst 100; gap middle 13 1in20 35 worst 144; over 20 ms of work: 102
-oQc 65s after: 240 pictures; work middle 6.1 1in20 21.2 worst 104; gap middle 13 1in20 26 worst 104; over 20 ms of work: 17
-oQc 65s most down at once 3 of the family; others down at the end 0
-oQc 65s no errors
