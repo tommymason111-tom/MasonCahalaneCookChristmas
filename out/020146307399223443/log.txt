@@ -1,0 +1,9 @@
+JfsS 72s step 0: touching 1476: 1476 person ~ person (0.36 m)
+JfsS 72s step 1: touching 1291: 1291 person ~ person (0.32 m)
+JfsS 72s step 2: touching 985: 985 person ~ person (0.23 m)
+JfsS 72s step 3: touching 839: 839 person ~ person (1.08 m)
+JfsS 72s step 4: touching 472: 472 person ~ person (0.26 m)
+JfsS 72s step 5: touching 403: 403 person ~ person (0.20 m)
+JfsS 72s step 6: touching 257: 257 person ~ person (0.41 m)
+JfsS 72s step 7: touching 249: 249 person ~ person (0.31 m)
+JfsS 72s no errors
