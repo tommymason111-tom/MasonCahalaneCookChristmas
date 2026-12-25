@@ -1,0 +1,12 @@
+FC7 14s sound running
+FC7 15s SAYS sharper: strips could not be checked
+FC7 16s in: hettie packs 48 + 12 (87 KB)
+FC7 21s --- light -> slap  goes   sore 1
+FC7 21s     0.01 hettie OUT LOUD 2.3 s: Joan! Merry Christmas, love! Blind's up, kettle's on!
+FC7 21s       heard: -0.05/0.37/said_hettie  -0.00/0.67/ouch_ow
+FC7 26s --- light -> slap  goes   sore 2
+FC7 26s     4.73 hettie OUT LOUD 3.5 s: I saw that coming, Joan. I see EVERYTHING coming. Except that.
+FC7 26s       heard: 0.00/0.62/ouch_ow  1.54/0.37/said_hettie
+FC7 34s --- food -> turkeyleg  goes   sore 3
+FC7 34s     4.58 hettie OUT LOUD 1.7 s: I'll be telling your nan about that!
+FC7 34s       heard: 0.08/0.66/ouch_oof
