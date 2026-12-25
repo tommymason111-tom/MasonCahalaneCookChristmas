@@ -1,0 +1,6 @@
+z3 2s never answered: jimmy.lo.tex
+z3 2s never answered: jimmy.glb
+z3 9s   says gave up on jimmy.lo.tex
+z3 9s   says gave up on jimmy.glb
+z3 10s never answered: jimmy.lo.tex
+z3 10s never answered: jimmy.glb
