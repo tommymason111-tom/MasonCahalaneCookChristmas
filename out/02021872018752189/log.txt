@@ -1,3 +1,0 @@
-Nw_fling 28s fling ok: sophie sandybay fling, in 7113 ms; there at once 8; {"me":"sophie","SEL":["sophie","sandybay","fling"],"mode":"fling","hangryOK":true,"modeOn":"Fling","ids":"charli jimmy joan karen lisa michael paul tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"undefined","det":[1,null],"kids":533,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":142,"tex":325,"geo":509,"obj":""}
-Nw_fling 28s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
