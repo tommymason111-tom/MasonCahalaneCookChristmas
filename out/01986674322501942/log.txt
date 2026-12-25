@@ -9,3 +9,16 @@ sa3 10s   says tubs Error: called off
     at async ready (http://localhost:40167/js/xmas/chocshapes.js?v=67ea42f27e:69:88)
     at async Tubs.make (http://localhost:40167/js/xm
 sa3 11s last card: {"asked":19,"there":15,"made":58,"early":51,"left":206}
+sa3 31s IN after 19.7 s
+sa3 31s in: {"asked":139,"there":76,"made":119,"early":51,"left":88}
+sa3 61s 30 s in: {"asked":171,"there":100,"made":140,"early":51,"left":59}
+sa3 61s 2 not there:
+sa3 61s    MeshLambertMaterial  21207 56554 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sa3 61s    MeshLambertMaterial  21229 56576 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sa3 61s gl error 0
+sa3 61s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:40167/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:40167/js/pace.js?v=196c22db0b:29:73)
+    at async ready (http://localhost:40167/js/xmas/chocsh
