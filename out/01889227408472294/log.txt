@@ -1,0 +1,13 @@
+FhallT 121s not in
+FhallT 121s visit 1: picked to in 100.5 s
+FhallT 124s visit 1: click to first picture 21 ms
+FhallT 124s v1 0 first 3s: 133 pictures, gap middle 21.9 1in20 51 worst 195; own middle 2.3 1in20 6.9 worst 33; between middle 19.0 1in20 47
+FhallT 124s v1 1 start: 149 pictures, gap middle 21.2 1in20 49 worst 72; own middle 1.1 1in20 2.9 worst 8; between middle 19.8 1in20 49
+FhallT 124s v1 2 who: 84 pictures, gap middle 37.8 1in20 76 worst 113; own middle 1.5 1in20 7.5 worst 11; between middle 35.3 1in20 70
+FhallT 124s v1 3 house: 115 pictures, gap middle 28.4 1in20 65 worst 192; own middle 1.3 1in20 6.1 worst 8; between middle 26.2 1in20 64
+FhallT 124s v1 4 what: 120 pictures, gap middle 22.9 1in20 55 worst 94; own middle 1.4 1in20 7.0 worst 10; between middle 20.4 1in20 50
+FhallT 124s v1 5 lights: 4508 pictures, gap middle 19.5 1in20 40 worst 228; own middle 1.4 1in20 6.0 worst 17; between middle 17.5 1in20 38
+FhallT 124s v1 6 in: 140 pictures, gap middle 16.6 1in20 28 worst 65; own middle 1.1 1in20 4.4 worst 6; between middle 15.3 1in20 27
+FhallT 124s longest: 228(2) warm-tex>warm-geo +24.0, 195(20) vr-session>hall-all +0.0, 192(1) warm-tex>warm-geo +13.7, 133(1) in-tommy>in-tommy +27.3, 123(1) in-tommy>in-tommy +26.4, 117(2) in-lisa>in-lisa +25.9, 116(1) warm-tex>warm-tex +23.4, 116(4) all-in>all-in +37.4, 114(1) in-charli>in-charli +28.1, 113(1) photos>photos +7.7, 113(4) in-sophie>in-sophie +31.0, 110(1) in-sophie>in-sophie +30.8, 107(1) in-tommy>in-tommy +26.5, 101(1) all-in>all-in +35.1, 101(1) photos>photos +7.3, 97(1) in-michael>in-michael +30.0, 94(2) level>level +15.1, 94(3) warm-tex>warm-tex +23.5, 94(14) warmup>warmup +22.0, 92(1) all-in>all-in +40.3, 91(9) all-in>all-in +39.2, 91(1) warm-tex>warm-tex +23.2
+FhallT 124s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
