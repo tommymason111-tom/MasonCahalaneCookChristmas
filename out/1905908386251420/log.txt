@@ -2,3 +2,10 @@ a7quest 23s full 68
 a7quest 23s {"most":"11 samplers "}
 a7quest 23s in
 a7quest 31s sun 7389 draws 163 triangles 470497
+a7quest 36s down 5014 draws 312 triangles 881479
+a7quest 37s tarmac 1189 draws 125 triangles 209478
+a7quest 38s lawn 1251 draws 122 triangles 211271
+a7quest 40s pond 1314 draws 141 triangles 281270
+a7quest 41s fence 1257 draws 127 triangles 223412
+a7quest 42s walk 1466 draws 126 triangles 219056
+a7quest 42s PROBLEMS 1 warning sharper: strips could not be checked
