@@ -3,3 +3,8 @@ dn2 52s streetw perdot 5.859 small 92 ms 144 draws 227703 triangles; without the
 dn2 72s front perdot 5.316 small 163 ms 347 draws 722222 triangles; without the shadow picture 347 722222
 dn2 87s fronte perdot 5.163 small 168 ms 347 draws 730262 triangles; without the shadow picture 347 730262
 dn2 101s garden perdot 5.349 small 133 ms 165 draws 430624 triangles; without the shadow picture 165 430624
+dn2 116s gardenh perdot 5.493 small 159 ms 328 draws 677606 triangles; without the shadow picture 328 677606
+dn2 132s win perdot 7.157 small 135 ms 171 draws 445353 triangles; without the shadow picture 171 445353
+dn2 145s up perdot 5.272 small 85 ms 135 draws 221068 triangles; without the shadow picture 135 221068
+dn2 157s along perdot 4.664 small 75 ms 131 draws 211007 triangles; without the shadow picture 131 211007
+dn2 157s PROBLEMS 1 warning sharper: strips could not be checked
