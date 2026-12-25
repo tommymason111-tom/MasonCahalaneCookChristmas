@@ -3,7 +3,7 @@
 //
 // HOW EACH OF YOU USES IT
 //
-//   EVERYBODY   H.on 'tinsel' | 'mighty' | 'snow' | 'sunny' | null      H.wear(id) (a promise: he's in it)      H.off()      H.who the hero that's on (your class), H.info its `info`, H.me(id) what each is called (who.js)
+//   EVERYBODY   H.on 'tinsel' | 'mighty' | 'snow' | 'sunny' | null      H.wear(id) (a promise: he's in it)      H.off()      H.who the hero that's on (your class), H.info its `info`, H.me(id) what each is called (WHO, below)
 //               H.xr in the headset?   H.eye, H.look where you see from and which way (THREE.Vector3: read, don't keep)   H.calm true: not now (a card's up, in a car, tiny, the secret mode, Narnia)
 //               H.g the game (main.js: player, cast, room, scene, life, items, physics, npc, dream...), H.o { driving, camera, renderer, hud, app, touch, loose }
 //               H.ready(mesh)  its shaders and pictures got to the graphics chip ahead (await it in load(), never in play)     H.buzz(hand, strength, ms)
@@ -15,7 +15,7 @@
 //               On a phone or a computer both are there too, in front of you and pointing where you look, and trigger/grip are whatever button(id) says.
 //
 //   A HERO (SWING: tinsel.js, snow.js. SKY: mighty.js, sunny.js. The files are here to be filled in: they're yours)
-//     static info = { id, moves: [{ id, name, how: { vr, phone, pc }, big: true (one of the big buttons), hold: true (it's held down, not tapped), secs (how long till it's ready again) }] }      (the name, the colours and the badge are in who.js)
+//     static info = { id, moves: [{ id, name, how: { vr, phone, pc }, big: true (one of the big buttons), hold: true (it's held down, not tapped), secs (how long till it's ready again) }] }      (the name, the colours and the badge are in WHO, below)
 //     constructor(H)        nothing heavy: it's made each time the suit goes on
 //     async load()          its shapes and pictures, made and sent to the chip (H.ready), behind the spin into the suit
 //     on(), off()           he's in it; it's coming off: everything of yours put back this instant
@@ -30,7 +30,7 @@
 //     B.pos your feet, B.vel, B.grounded, B.air 'walk' | 'fly' | 'swing', B.under how far down the ground (or roof) is, B.last what it last ran into { x, y, z, nx, ny, nz, hard, t }
 //     B.push(v)             a shove: up off the ground if there's any up in it (he falls as things fall: 'swing')
 //     B.set(v, k)           'fly': go at v (m/s), getting there no quicker than k m/s a second (14). Call it every picture you're flying. Stop calling it and he slows, comes down gently and is stood up
-//     B.set(v)              when it's 'swing': the speed is that, now.          B.mode('fly' | 'swing' | 'walk')      B.jumpTo(pos, yaw) somewhere else at once (JIMVISIBLE), made safe: gives back where he really ended up, or null
+//     B.set(v)              when it's 'swing': the speed is that, now.          B.mode('fly' | 'swing' | 'walk')      B.jumpTo(pos, yaw) somewhere else at once (the vanisher), made safe: gives back where he really ended up, or null
 //     B.rope = (pos, vel, dt) => {}     'swing': called each little step after the falling and before the walls: change pos and vel to hang him on something (pos is his feet; H.eye goes along)
 //     B.ray(from, dir, far, out)        the first solid thing that way: out { d, x, y, z, nx, ny, nz } or null: roofs, walls, trees, lamp posts, the ground.   B.top(x, z) the top of whatever's there
 //     It never goes through anything solid, slows down before the edges of the map and as the ground comes up, and the headset's view is never tipped. Speeds: B.FLY { easy 8, fast 30, flat 90 } (indoors and at Tewkes Road, less: B.most)
@@ -38,14 +38,23 @@
 //   SMASH       smash.js is yours: `export default class Smash { constructor(H), async load(), on(), off(), update(dt), punch(pos, dir, power), lift(hand), drop(hand), throw(hand, v), stomp(power) }`. It's H.smash while a suit's on.
 //               The house being shut calls dispose(): put every wall back
 //   SUITS       suit.js is yours: `export default class Suit { constructor(H), async load(id), on(id), off(), update(dt), glow(k), pose(name) }`, H.suit while one's on, and beside it: badge(id) a canvas, 256 square; pic(id, move) a canvas, 128 square;
-//               async trunk(H) { obj, open(k) 0 to 1 the lid and the rail, suits: [a mesh or group for each, in who.js's order] }. trunk.js puts it in the house and works it
+//               async trunk(H) { obj, open(k) 0 to 1 the lid and the rail, suits: [a mesh or group for each, in ORDER] }. trunk.js puts it in the house and works it
 //   LINES       say.js is yours: `export default class Say { constructor(H), async load(), on(id), off(id), update(dt), say(moment, o), dispose() }`: H.say(moment, o) comes to you, from everybody. Moments so far: on, off, up, fast, land, leap, wall, roof, edge
 //               and each move's own id as it's done; o { who, pos } if there's somebody it's about
 //   H.fx        fx.js: ring(pos, dir, size, hue), dust(pos, n, size), sparks(pos, dir, n, hue), snow(pos, n, size), glow(pos, size, hue, secs), gust(pos, dir). H.noise(id, pos, k) noise.js: whoosh, thump, zip, pop, boom, hum...: list at the top of it
 import * as THREE from 'three';
 import { Body } from './body.js';
-import { WHO, ORDER } from './who.js';
 import { shaders } from '../../early.js'; import { picture } from '../../pace.js';
+
+// THE FOUR, in the order you're offered them: what they're called, their colours and the badge each has. All Jimmy's own: nobody else's names, shapes or colours come near them.
+// THE NAMES ARE ONLY HERE (they may change): anywhere else says H.me(id).name, and none's ever drawn into a picture. ready: he can be picked (one that isn't finished isn't offered)
+export const WHO = {
+  tinsel: { id: 'tinsel', name: 'THE TINSELATOR', short: 'Tinselator', does: 'Swings on tinsel', colours: ['#1f5a3a', '#dfe6ea', '#c77b3a'], icon: '🎄', badge: 'a bauble with a zigzag' },
+  mighty: { id: 'mighty', name: 'MIGHTY JIM', short: 'Mighty Jim', does: 'Flies, strong as ten, laser eyes', colours: ['#6e1a2c', '#f3e7cd', '#7a4a26'], icon: '🧨', badge: 'a cracker going bang' },
+  snow: { id: 'snow', name: 'JIMVISIBLE', short: 'Jimvisible', does: 'Vanishes, and turns up somewhere else', colours: ['#35235c', '#f6f7ff', '#a9b6e6'], icon: '❄️', badge: 'a snowflake with half of it missing' },
+  sunny: { id: 'sunny', name: 'JIMSHINE', short: 'Jimshine', does: 'Powered by the sun', colours: ['#fffdf5', '#f28c1e', '#ffd36b'], icon: '🌅', badge: 'half a sun over a rooftop' },
+};
+export const ORDER = ['tinsel', 'mighty', 'snow', 'sunny'];
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = V().set(0, 1, 0), KEYS = [['trigger', 'sel'], ['grip', 'sq']];
 const FILES = { tinsel: () => import('./tinsel.js'), mighty: () => import('./mighty.js'), snow: () => import('./snow.js'), sunny: () => import('./sunny.js') };
@@ -70,6 +79,7 @@ export class Hero {
     try {
       const [m, fx, no, sm, su, sa] = await Promise.all([FILES[id](), import('./fx.js'), import('./noise.js'), import('./smash.js'), import('./suit.js'), import('./say.js')]); const gone = () => this.dead || this.busy !== mine; if (gone()) return false;
       if (!this.fx) { const f = new fx.Fx(this); await f.load(); if (gone()) { f.dispose(); return false; } this.fx = f; this.noises = no; } if (!this.smash) { this.smash = new sm.default(this); await this.smash.load(); } if (!this.suit) this.suit = new su.default(this); if (!this.lines) { this.lines = new sa.default(this); await this.lines.load(); } if (gone()) return false;
+      const so = this.g.solid; for (let i = 0; so && !so.done && i < 900; i++) { so.tick(this.xr ? 2 : 6); await picture(); if (gone()) return false; }      // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
       await this.suit.load(id); const h = new m.default(this); await h.load(); if (gone()) return false;
       if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; return false; }
       this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); h.on(); this.lines.on(id); this.say('on'); this.card(); return true;
@@ -118,6 +128,7 @@ export class Hero {
   isLit(id) { return (this.lits.get(id) || 0) > this.t; }
   wait(id, k) { this.waits.set(id, k); }
   say(m, o) { if (this.lines) this.guard(this.lines, 'say', m, o); }
+  hum(kind) { return this.noises ? this.noises.hum(kind) : { set() {}, stop() {} }; }
   noise(id, pos = null, k = 1) { if (this.noises) try { this.noises.noise(id, pos, k); } catch (e) { /* no sound: never mind */ } }
   card() { const w = this.g.wrist, W = this.me(); if (!w || !W) return; const m = this.moves[0]; w.show('hero', { title: W.name, line: m ? `${m.name}: ${m.how.vr}` : W.name, small: '', quiet: true }); }
 
@@ -126,6 +137,7 @@ export class Hero {
   clear() { this.off(); }
   dispose() { this.off(); this.dead = true; for (const it of [this.smash, this.suit, this.lines, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }
 }
-export { WHO, ORDER, UP };
+export { UP };
+export const offered = () => ORDER.filter(id => WHO[id].ready);
 // (?hero=mighty: straight into it, for tests)
 export function open(g, o) { const H = new Hero(g, o), id = new URLSearchParams(location.search).get('hero'); if (id && WHO[id]) H.wear(id); return H; }
