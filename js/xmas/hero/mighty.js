@@ -16,9 +16,10 @@ export default class Flyer {
     { id: 'leap', name: 'GREAT JUMP', press: false, how: { vr: 'Outdoors, press A. Again in the air goes higher', phone: 'Outdoors, tap JUMP. Again in the air goes higher', pc: 'Outdoors, press Space. Again in the air goes higher' } },
   ] };
   constructor(H) { this.H = H; this.S = null; this.F = null; this.btn = false; this.k = 0; this.heat = 0; this.at = V(); this.told = 0; }
-  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 0.95 }); this.X = new Strong(this.H, this.S); this.K = new Tricks(this.H, this.S); this.L = new Bender(this.H, this.S); await this.L.load(); }
+  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 0.95 }); this.X = new Strong(this.H, this.S); this.K = new Tricks(this.H, this.S); this.L = new Bender(this.H, this.S); this.rest = this.S.rest.then(() => (this.L ? this.L.load() : null)).then(() => { if (this.L && this.H.who === this) this.L.on(); }); }
   on() { this.S.start(); this.L.on(); }
-  off() { this.btn = false; this.k = 0; if (this.K) this.K.off(); if (this.L) { this.L.dispose(); this.L = null; } if (this.X) this.X.off(); if (this.F) this.F.off(); if (this.S) this.S.stop(); }
+  off() { this.btn = false; this.k = 0; if (this.K) this.K.off(); if (this.L) this.L.off(); if (this.X) this.X.off(); if (this.F) this.F.off(); if (this.S) this.S.stop(); }
+  dispose() { if (this.L) this.L.dispose(); this.L = null; }      // (the house is shut: hero.js. He's only made once)
   // THE HEADSET. The triggers are for the eyes and the fists. Something right by your hand (a handle, a sweet) still comes first (hero.js asks); a grip with your arm down is still an ordinary grip
   press(h, k) { if (this.F.air) return true; if (this.L.press(h, k) || this.X.press(h, k)) return true; if (k === 'trigger') return !this.handy(h); return h.out > 0.4 && h.dir.y > -0.5 && !this.handy(h); }
   handy(h) { const a = h.raw && h.raw.aim; return !!(a && a.near); }

@@ -23,10 +23,11 @@ export default class SunHero {
     { id: 'leap', name: 'GREAT JUMP', press: false, how: { vr: 'Outdoors, press A. Again in the air goes higher', phone: 'Outdoors, tap JUMP. Again in the air goes higher', pc: 'Outdoors, press Space. Again in the air goes higher' } },
   ] };
   constructor(H) { this.H = H; this.S = this.F = this.T = null; this.E = 0.7; this.shown = -1; this.flat = false; this.balls = Array.from({ length: BALLS }, () => ({ p: V(), v: V(), t: 0, on: false, k: 1 })); this.grow = [0, 0]; this.btn = { charge: false, beam: false }; this.bk = 0; this.trail = 0; this.acc = 0; this.wasFull = false; this.palm = V(); this.lampT = 0; this.heat = 0; this.petals = 0; }
-  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 1.1 }); this.T = new Things(this.H, this.S); this.X = new Strong(this.H, this.S); await early(this.T.root, [], () => !this.H.dead); }
+  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 1.1 }); this.T = new Things(this.H, this.S); this.X = new Strong(this.H, this.S); this.rest = Promise.all([early(this.T.root, [], () => !this.H.dead), this.S.rest]); }
   on() {
     this.S.start(); const E = this.H.g.extras; if (E && E.all) { this.pie = { id: 'sunhero', ate: (def) => this.ate(def) }; E.all.push(this.pie); this.of = E; } }
-  off() { this.btn.charge = this.btn.beam = false; this.grow[0] = this.grow[1] = 0; for (const b of this.balls) b.on = false; if (this.X) this.X.off(); if (this.F) this.F.off(); if (this.S) this.S.stop(); if (this.T) { this.T.dispose(); this.T = null; } if (this.of) { const i = this.of.all.indexOf(this.pie); if (i >= 0) this.of.all.splice(i, 1); this.of = null; } const w = this.H.g.wrist; if (w) w.how('hero', null); }
+  off() { this.btn.charge = this.btn.beam = false; this.grow[0] = this.grow[1] = 0; for (const b of this.balls) b.on = false; if (this.X) this.X.off(); if (this.F) this.F.off(); if (this.S) this.S.stop(); if (this.T) this.T.clear(); if (this.of) { const i = this.of.all.indexOf(this.pie); if (i >= 0) this.of.all.splice(i, 1); this.of = null; } const w = this.H.g.wrist; if (w) w.how('hero', null); }
+  dispose() { if (this.T) this.T.dispose(); this.T = null; }
   // (something hot, and he's bright again: a mince pie, a cup of tea, gravy...)
   ate(def) { if (/pie|tea|coffee|chocolate|soup|gravy|pudding|roast|turkey|mulled|pizza/i.test(def.name || def.id || '')) { this.add(0.3); this.S.snd.bloom(); this.H.say('topup'); } }
 
