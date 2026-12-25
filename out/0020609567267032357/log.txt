@@ -1,0 +1,3 @@
+Ntvi 12s SAYS sharper: strips could not be checked
+Ntvi 12s SAYS sharper: strips could not be checked
+Ntvi 23s in {"shown0":5,"early":[false,null,true],"after":[false,"quiz"],"at":[2.5559918329290507,true],"size":[1.27,0.71],"word":"CHANNEL","U":["btn-eat:CHANNEL","btn-sprint:🏃 SPRINT","btn-zoom:🔍 ZOOM","btn-grab:THROW","btn-jump:JUMP"],"hooks":["the TV remote","the other remote"]}
