@@ -19,3 +19,7 @@ list: the clock true clock
 clock at 2 ["4","13","6"]
 button true free
 SAID [🎯 Darts | Tap the board where you want it to go] / 20 / 20 / 85. 416 to go / 20 / 20 / 60. 356 to go / Treble 5! / Treble 1! / 38. 318 to go / 20 / Treble 20! / 100. 218 to go / 20 / 20 / 100. 118 to go / Treble 20! / Bust! Back to 118 / 20 / Treble 20! / Bust! Back to 118 / Round the clock: hit 1, then 2, up to 20, then the bull / 20 / Yes! Now 2 / 18. Still after 2 / 4 / 13 / 6. Still after 2 / Just a throw: three darts, best score you can
+CTD2 54s 
+walked off: on false baked back true zoom 1
+CTD2 54s errors 0
+CTD2 54s PROBLEMS 1 warning sharper: strips could not be checked
