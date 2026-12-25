@@ -1,2 +1,20 @@
 lv10 11s SAYS sharper: strips could not be checked
 lv10 125s in {"walls":621,"near":48,"from":36,"asked":239,"hid":62,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+lv10 275s the light: gold, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: gold, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: sunset, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: sunset, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: dusk, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: dusk, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: night, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: night, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: 0.7, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: 0.7, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: 0.9, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: 0.9, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: dawn, that picture: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: dawn, a bit after: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: day, that picture: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s the light: day, a bit after: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv10 275s ALL: 60 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":151,"pieces":2952,"waiting":0,"asked":0}
+lv10 275s PROBLEMS 1 warning sharper: strips could not be checked
