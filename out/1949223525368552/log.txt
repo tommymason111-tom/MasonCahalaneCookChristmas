@@ -1,0 +1,2 @@
+wii 19s {"ready":true,"waited":0,"on":true,"built":0,"names":[],"pic":"data:image/jpeg;base64,/9j/4AA","home":true}
+wii 19s PROBLEMS 1 warning sharper: strips could not be checked
