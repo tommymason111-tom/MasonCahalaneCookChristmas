@@ -1,9 +1,0 @@
-q1_lamps 0s python there after 0 s, cores 4
-q1_lamps 57s [   0.6] house 314009
-[   0.6] lit by ['lamps'] 16
-[  24.0] flat things lit (1080, 2048, 3)
-[  55.7] air lit 207566
-q1_lamps 57s back lamps_1_air.npy 7472504
-q1_lamps 57s back lamps_1_flat.npy 13271168
-q1_lamps 57s done in 56 s
-q1_lamps 57s no errors
