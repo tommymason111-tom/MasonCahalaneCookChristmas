@@ -1,1 +1,11 @@
 csb2 11s in xr false
+csb2 14s SAYS sharper: strips could not be checked
+csb2 15s time 1 mighty whole true fly:y*3.7 eyes:y*9.8 clap:y*2.6 bang:no0.8 punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77
+csb2 19s time 1 tinsel whole true swing:y*7.7 zip:y*6.4 parcel:no15.9 bauble:y* yank:no dress:no | walk | showing cord: the spot,glue: a splat | after off nothing (0 before) head 1.77
+csb2 21s time 1 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.77
+csb2 24s time 1 sunny whole true fly:y*10.3 throw:y*21.6 charge:y*6.6 beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers | after off nothing (0 before) head 1.57
+csb2 25s time 2 mighty whole true fly:y*10.2 eyes:y*26.4 clap:y*11.8 bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.55
+csb2 27s time 2 tinsel whole true swing:y*4.4 zip:y*8.4 parcel:no bauble:y* yank:no dress:no | walk | showing cord: the spot,glue: a splat | after off nothing (0 before) head 1.55
+csb2 28s time 2 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.55
+csb2 29s time 2 sunny whole true fly:y*9.6 throw:y*27.2 charge:y*12.7 beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers,sun hero: sunflowers | after off nothing (0 before) head 0.95
+csb2 29s PROBLEMS 1 warning sharper: strips could not be checked
