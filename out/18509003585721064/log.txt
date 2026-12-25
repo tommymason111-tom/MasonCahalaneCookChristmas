@@ -1,0 +1,9 @@
+tsM3 33s mirrors lounge ensuite spare hall bath study garden
+tsM3 54s lounge taken
+tsM3 67s ensuite taken
+tsM3 82s spare taken
+tsM3 97s hall taken
+tsM3 107s bath taken
+tsM3 117s study taken
+tsM3 125s garden taken
+tsM3 125s PROBLEMS 2 warning sharper: strips could not be checked
