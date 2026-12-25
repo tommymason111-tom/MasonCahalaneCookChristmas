@@ -507,7 +507,7 @@ function hits() {
     if ((mode && mode.onHitWith && mode.onHitWith(c, it)) || (tubs && tubs.radar.caught(c, it))) continue;      // (Feed Nan: she catches it)
     _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
     if (game.feel) game.feel('food', it.vel.length(), it.type, part);
-    const res = c.hitBy(part, it.pos, _a, false);
+    const res = c.hitBy(part, it.pos, _a, false, it);
     { const hw = hitWord(res === 'ko' ? 'heavy' : it.vel.length() * it.def.mass > 1.5 ? 'medium' : 'light', it.type); sfx(hw.sfx, it.pos, hw.vol); showHit(words, hw, it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); }
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }

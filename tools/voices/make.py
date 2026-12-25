@@ -1,9 +1,10 @@
 # Asks for the lines in table.json, once each and never twice: a mark's left in <out>/log before each one's sent, so nothing that might have been charged for is ever sent again.
 #   python3 tools/voices/make.py <out> <how many credits it may have spent in all> [--first] [who ...]      (--first: only each person's first line, to see what they cost)
+# (TABLE=rude.json in front of it: the swearing instead, tools/voices/rude.mjs. Give it an <out> of its own.)
 # There's no key in here: it goes out through something that puts one on. <out>/spent.txt is the running total, and it stops before going over.
 import sys, os, json, re, urllib.request, urllib.error, threading
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(H + '/table.json')); C = json.load(open(H + '/cast.json')); D, CAP = sys.argv[1], int(sys.argv[2]); A = sys.argv[3:]; MODEL = 'eleven_turbo_v2_5'
+H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(H + '/' + os.environ.get('TABLE', 'table.json'))); C = json.load(open(H + '/cast.json')); D, CAP = sys.argv[1], int(sys.argv[2]); A = sys.argv[3:]; MODEL = 'eleven_turbo_v2_5'
 NAMES = re.compile(r"\b(tommy|charli|karen|paul|lisa|michael|sophie|jimmy|joan|robert|rob|cook|masons?|cahalanes?|tasha|teddy|max|archie|ronnie|sandy bay|tewkes|canvey|southend)\b|[{}\d]", re.I)
 for d in ('raw', 'log'): os.makedirs(f'{D}/{d}', exist_ok=True)
 RARE = ['shot', 'back', 'bang', 'inside', 'tree', 'dark', 'juke', 'fan', 'bells', 'gift']      # (asked for last: if it runs out, it's these that go without)
