@@ -10,3 +10,15 @@ OCl2 102s hettie   mug     wobble | 0.00s ow/ow w_ow1 (0.69s x1.05)  | said 0.96
 OCl2 110s hettie   fling   ko | 0.00s wah/wah w_wah (1.81s x1.03), 1.43s oof/oof w_oof2 (0.65s x1.00), 2.36s groan/groan w_groan1 (1.64s x1.01) | landed 1.40s | said 0.01s "I haven't been picked up since the dance at " 0.52s "Wheeeee! I mean, STOP IT!" 5.07s "I'll be telling your nan about that!"
 OCl2 114s dot      tap     slap | 0.00s ow/tap w_yelp2 (0.31s x1.02)  | said 
 OCl2 117s dot      tap     slap | 0.00s ow/tap w_ow2 (0.75s x1.06)  | said 
+OCl2 125s dot      wallop  ko | 0.00s ow/shriek w_ow3 (0.63s x1.03), 1.17s groan/groan w_groan4 (1.88s x1.03)  | said 4.52s "Personal best!" 7.51s "I'll walk over here, thank you."
+OCl2 129s dot      pie     wobble | 0.00s ow/mush w_gasp1 (0.66s x1.05)  | said 
+OCl2 133s dot      mug     wobble | 0.00s ow/ow w_long1 (2.27s x1.03)  | said 1.82s "Do you mind?"
+OCl2 141s dot      fling   ko | 0.00s wah/wah w_wah2 (1.89s x0.99), 2.42s up/up w_up (1.36s x1.02) | landed 1.33s | said 0.01s "I was WALKING there!" 0.52s "Elbows IIIIIN!" 5.07s "And that's how you do a corner!"
+OCl2 145s maureen  tap     slap | 0.00s ow/tap w_gasp2 (0.64s x0.97)  | said 0.52s "Charming!"
+OCl2 149s maureen  tap     slap | 0.00s ow/tap w_yelp4 (0.45s x0.98)  | said 0.36s "Charming!"
+OCl2 156s maureen  wallop  ko | 0.00s ow/shriek w_yelp5 (0.86s x0.91), 1.10s groan/groan w_groan3 (2.37s x0.92)  | said 4.53s "Where's my cards? Oh. Everywhere."
+OCl2 160s maureen  pie     wobble | 0.00s ow/mush w_blurgh2 (1.11s x0.94)  | said 
+OCl2 164s maureen  mug     wobble | 0.00s ow/ow w_ow4 (1.34s x0.98)  | said 
+OCl2 172s maureen  fling   ko | 0.00s wah/wah w_wah3 (2.27s x0.94), 1.30s oof/oof w_oof3 (0.25s x0.95), 1.81s groan/groan w_groan2 (1.87s x0.95), 2.28s groan/groan w_groan4 (2.00s x0.96) | landed 1.30s | said 0.01s "I was WALKING there!" 0.50s "Special deliveryyyyy!" 5.02s "Where's my cards? Oh. Everywhere."
+OCl2 172s noises 27 different ones 23 same twice running 0 most at once 1
+OCl2 172s no errors

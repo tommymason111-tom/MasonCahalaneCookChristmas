@@ -1,3 +1,29 @@
 n7_sandybay 6s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
 n7_sandybay 25s programs 145 memory {"geometries":387,"textures":267}
 n7_sandybay 41s deck draws 249 triangles 873872
+n7_sandybay 45s road draws 349 triangles 967806
+n7_sandybay 47s along draws 320 triangles 991208
+n7_sandybay 49s step draws 151 triangles 633877
+n7_sandybay 51s back draws 334 triangles 992544
+n7_sandybay 52s far draws 108 triangles 296481
+n7_sandybay 54s prom draws 72 triangles 188896
+n7_sandybay 56s club draws 106 triangles 395570
+n7_sandybay 58s sun draws 326 triangles 873967
+n7_sandybay 61s wroof draws 251 triangles 654768
+n7_sandybay 63s wlounge draws 185 triangles 586126
+n7_sandybay 64s wred draws 186 triangles 546260
+n7_sandybay 67s lounge_a draws 255 triangles 825749
+n7_sandybay 69s lounge_b draws 317 triangles 790742
+n7_sandybay 72s kitchen_a draws 311 triangles 920414
+n7_sandybay 74s kitchen_b draws 308 triangles 776836
+n7_sandybay 75s hall_a draws 340 triangles 979079
+n7_sandybay 77s hall_b draws 213 triangles 618941
+n7_sandybay 79s corridor_a draws 224 triangles 858648
+n7_sandybay 81s corridor_b draws 273 triangles 732049
+n7_sandybay 83s bathroom_a draws 267 triangles 902574
+n7_sandybay 84s bathroom_b draws 203 triangles 594599
+n7_sandybay 87s redBedroom_a draws 358 triangles 1020507
+n7_sandybay 89s redBedroom_b draws 161 triangles 454073
+n7_sandybay 91s ensuite_a draws 357 triangles 995253
+n7_sandybay 93s ensuite_b draws 197 triangles 560968
+n7_sandybay 95s yellowBedroom_a draws 329 triangles 999219
