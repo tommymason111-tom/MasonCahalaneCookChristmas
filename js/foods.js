@@ -523,6 +523,10 @@ function haloLayer(scene) {
   im.count = 0; im.frustumCulled = false; im.renderOrder = 2; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.name = 'food halos'; im.raycast = () => {};      // (never in the way of a pointer)
   scene.add(im); return im;
 }
+// (how long it's been about, and how long it's been still: a hundred and more of them a picture, each on its own so nothing's wrapped up. AGE: how long this picture is)
+const AGE = new Float64Array(2); function older(it) { it.age += AGE[0]; } function rested(it) { it.restTime += AGE[0]; }
+// (which of a shape's near and far versions, from _bc, where you're looking from, and AGE[1], how far you're zoomed in, to _bp, where it is)
+function whichOf(lv) { const d = _bp.distanceTo(_bc) / AGE[1]; let pick = lv[0].object; for (let k = 0; k < lv.length; k++) if (d >= lv[k].distance) pick = lv[k].object; return pick; }
 export class Item {
   constructor(type, v = 0) {
     this.type = type;
@@ -586,6 +590,16 @@ export class ItemManager {
     this.floor = (x, z) => (room.floorUnder ? room.floorUnder(x, z) : room.floorAt ? room.floorAt(x, z) || 0 : 0);      // (the floor as it's drawn: floortop.js)
     this.lots = []; this.batches = new Map();      // food shape -> { im (one instanced draw for every bit of food with that shape), n }
   }
+  // (one shape of a food, for syncDraw)
+  oneDrawn(c) {
+    if (!c.visible) return;      // (a shape hidden for a moment: a fresh Guinness while its stand-in settles, barstations.js)
+    let m = null;
+    if (c.isLOD) { c.autoUpdate = false; const lv = c.levels; c.getWorldPosition(_bp); const pick = whichOf(lv); for (let k = 0; k < lv.length; k++) lv[k].object.visible = false; m = pick; }
+    else if (c.isMesh && !c.isInstancedMesh) m = c;
+    if (m && m.geometry && isThing(m.material)) { m.updateWorldMatrix(true, false); this.inBatch(m); for (let k = 0; k < m.children.length; k++) { const g = m.children[k]; if (g.isMesh && isThing(g.material) && g.visible) { g.updateMatrixWorld(); this.inBatch(g); } } return; }      // (one modelled from a photo, its glass on it: the same, by its own material)
+    if (!m || m.material !== vcLambert || !m.geometry) { if (c.isLOD && m) m.visible = true; return; }      // (any other kind of material: drawn as it was)
+    m.updateWorldMatrix(true, false); this.inBatch(m);      // (not drawn itself: moved to a layer no camera draws. It used to be hidden, which the check above then took for 'hidden for a moment', so a plain-shaped food (no near/far versions: the pudding, the selection box...) vanished for good after the first picture, on the table and in your hand)
+  }
   // EVERY BIT OF FOOD WITH THE SAME SHAPE IN ONE DRAW: it was a draw each (~120 in the pub, ~160 in Lidl, each costing
   // the phone or headset the same however small the food); now it's one per kind of shape (~25-30). Called just before
   // the picture's drawn (scene.onBeforeRender: everything's in its final place by then, for whichever camera's
@@ -593,20 +607,11 @@ export class ItemManager {
   // not drawn itself. The close-up / far-away detail is picked the same way the LOD did (HI_NEAR from the camera).
   syncDraw(camera) {
     const B = this.lots, IT = this.items; for (let i = 0; i < B.length; i++) B[i].n = 0;
-    const cam = _bc.setFromMatrixPosition(camera.matrixWorld), zoom = camera.zoom || 1;
+    _bc.setFromMatrixPosition(camera.matrixWorld); AGE[1] = camera.zoom || 1;
     for (let i = 0; i < IT.length; i++) {
       const it = IT[i], o = it.obj; if (it.dead || !o.parent) continue;
       let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) continue;
-      for (let j = 0; j < o.children.length; j++) { const c = o.children[j];
-        if (!c.visible) continue;      // (a shape hidden for a moment: a fresh Guinness while its stand-in settles, barstations.js)
-        let m = null;
-        if (c.isLOD) { c.autoUpdate = false; const lv = c.levels; c.getWorldPosition(_bp); const d = _bp.distanceTo(cam) / zoom; let pick = lv[0].object;
-          for (let k = 0; k < lv.length; k++) if (d >= lv[k].distance) pick = lv[k].object; for (let k = 0; k < lv.length; k++) lv[k].object.visible = false; m = pick; }
-        else if (c.isMesh && !c.isInstancedMesh) m = c;
-        if (m && m.geometry && isThing(m.material)) { m.updateWorldMatrix(true, false); this.inBatch(m); for (let k = 0; k < m.children.length; k++) { const g = m.children[k]; if (g.isMesh && isThing(g.material) && g.visible) { g.updateMatrixWorld(); this.inBatch(g); } } continue; }      // (one modelled from a photo, its glass on it: the same, by its own material)
-        if (!m || m.material !== vcLambert || !m.geometry) { if (c.isLOD && m) m.visible = true; continue; }      // (any other kind of material: drawn as it was)
-        m.updateWorldMatrix(true, false); this.inBatch(m);      // (not drawn itself: moved to a layer no camera draws. It used to be hidden, which the check above then took for 'hidden for a moment', so a plain-shaped food (no near/far versions: the pudding, the selection box...) vanished for good after the first picture, on the table and in your hand)
-      }
+      for (let j = 0; j < o.children.length; j++) this.oneDrawn(o.children[j]);
     }
     for (let i = 0; i < B.length; i++) { const b = B[i]; if (!b.im) continue; b.im.count = b.n; b.im.visible = b.n > 0; if (b.n) b.im.instanceMatrix.needsUpdate = true; }
   }
@@ -748,10 +753,10 @@ export class ItemManager {
       if (r.t <= 0) { this.respawnQueue.splice(i, 1); this.spawn(r.type, this.freeSpawn()); this.onSpawn && this.onSpawn(r.type); }
     }
     const b = this.room.outer ? Object.assign(this._edge || (this._edge = {}), this.room.outer) : this.room.bounds, PK = this.room.park, g = TUNING.gravity;
-    if (this.room.outer) b.y1 = this.room.bounds.y1;      // (the same one filled in again: a copy was made and thrown away every picture)
+    AGE[0] = dt; if (this.room.outer) b.y1 = this.room.bounds.y1;      // (the same one filled in again: a copy was made and thrown away every picture)
     for (let i = this.items.length - 1; i >= 0; i--) {
       const it = this.items[i];
-      it.age += dt; if (!it.feel) it.feel = feelFor(it.type, it.def);
+      older(it); if (!it.feel) it.feel = feelFor(it.type, it.def);
       if (it.sqA) squashStep(it, dt);
       standOn(it, dt);
       if (it.settleTo) { if (it.heldBy || !it.resting) it.settleTo = null; else { const r = it.obj.rotation, k = Math.min(1, dt * 16); r.x += (it.settleTo[0] - r.x) * k; r.z += (it.settleTo[1] - r.z) * k;
@@ -762,7 +767,7 @@ export class ItemManager {
       if ((it.netMirror && !it.ownedHere) || it.remoteOwner) continue;      // (multiplayer: whoever owns it moves it: the host, or whoever grabbed it last)
       if (it.resting) {
         if (it.top && it.top.guess && this.room.floorSeen) { it.resting = false; it.top = null; it.vel.set(0, 0, 0); continue; }      // (it came down before the house's shapes were known: looked at again now they are)
-        it.restTime += dt;
+        rested(it);
         if ((it.def.veg || it.empty || it.temp) && it.restTime > 6 && !it.shelf) this.remove(it);
         continue;
       }

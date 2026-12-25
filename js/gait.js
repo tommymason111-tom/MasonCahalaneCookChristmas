@@ -234,6 +234,23 @@ export class Gait {
     if (this.hard) { this.ph = 0.05; this.vx = this.vz = this.vb = 0; this.idleW = 1; this.moveW = 0; this.hard = false; }
   }
 
+  // (WOBBLY: the lurches, and the near falls. On its own, as it's hardly ever anybody's: in with the rest, each new bit of it had the browser start again at making everybody's walk quick)
+  unsteady(dt, wob) {
+    const r = this.r, c = this.c, root = r.root;
+      this.lurchT = (this.lurchT == null ? 2 + Math.random() * 4 : this.lurchT) - dt * this.moveW;
+      if (this.lurchT <= 0) { this.lurchT = 2.5 + Math.random() * 4; this.lurchV = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.5) * wob; }
+      // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
+      // a staggered catch-step or two, and he's back. He never goes over on his own
+      this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
+      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand || c.habit.d.mv);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down. Nor half way through a wave, or a look at his watch: they'd be cut off short)
+      if (this.nfT <= 0 && holding) this.nfT = 2 + Math.random() * 4;      // (and not the moment it's down either)
+      if (this.nfT <= 0 && !this.nf && !holding && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
+      if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
+        else if (this.nf < 0.55 && dt > 0) { const p = 0.75 * (1 - this.nf / 0.55), y = r.yaw;      // (pitched over: the body carried a step or two sideways and on, the feet catch up)
+          root.x += (Math.cos(y) * this.nfSide * 0.8 + Math.sin(y) * 0.45) * p * dt; root.z += (-Math.sin(y) * this.nfSide * 0.8 + Math.cos(y) * 0.45) * p * dt; } }
+      // (a spring: kicks over, overshoots a touch on the way back, settles)
+      if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
+  }
   // ---- moving on: speed, the phase, the feet ----
   advance(dt) {
     this.dtLast = dt; this.dropPrev = this.dropFinal || 0;      // (how far the hips were lowered last frame, as it was drawn)
@@ -282,19 +299,7 @@ export class Gait {
     this.wt = (this.wt || 0) + dt;
     if (wob > 0) {
       f *= 1 + 0.1 * wob * Math.sin(this.wt * 1.7) * Math.sin(this.wt * 0.63 + 1);
-      this.lurchT = (this.lurchT == null ? 2 + Math.random() * 4 : this.lurchT) - dt * this.moveW;
-      if (this.lurchT <= 0) { this.lurchT = 2.5 + Math.random() * 4; this.lurchV = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.5) * wob; }
-      // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
-      // a staggered catch-step or two, and he's back. He never goes over on his own
-      this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
-      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand || c.habit.d.mv);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down. Nor half way through a wave, or a look at his watch: they'd be cut off short)
-      if (this.nfT <= 0 && holding) this.nfT = 2 + Math.random() * 4;      // (and not the moment it's down either)
-      if (this.nfT <= 0 && !this.nf && !holding && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
-      if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
-        else if (this.nf < 0.55 && dt > 0) { const p = 0.75 * (1 - this.nf / 0.55), y = r.yaw;      // (pitched over: the body carried a step or two sideways and on, the feet catch up)
-          root.x += (Math.cos(y) * this.nfSide * 0.8 + Math.sin(y) * 0.45) * p * dt; root.z += (-Math.sin(y) * this.nfSide * 0.8 + Math.cos(y) * 0.45) * p * dt; } }
-      // (a spring: kicks over, overshoots a touch on the way back, settles)
-      if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
+      this.unsteady(dt, wob);
     }
     if (lk > 0) f *= 1 - 0.12 * lk;
     if (c.quick > 0) f *= 1 + 0.28 * clamp(c.quick, 0, 1);

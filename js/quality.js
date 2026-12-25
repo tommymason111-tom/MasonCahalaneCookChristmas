@@ -436,11 +436,12 @@ const SH = { still: [], moving: [], kept: null, sig: NaN, was: new WeakMap(), n:
 const kindRank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0);
 // where a caster is, as a number: any move, turn, new shape, or a copy moved within it, changes it
 // (its lighter copy for a long way off (farcopy.js) counts as the same shape: finer than the shadow's own dots, so the house's part isn't drawn again for it)
+const HB = new Float64Array(1); function boneAt(m) { HB[0] += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; }
 function whereIs(o) {
   const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position;
   let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + (g.userData.as || g.id) * 0.37 + (p ? p.version || 0 : 0) * 5.9;
-  if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
-  if (o.morphTargetInfluences) for (const v of o.morphTargetInfluences) h += v * 5.3;
+  if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; HB[0] = h; for (let i = 0; i < b.length; i++) boneAt(b[i].matrixWorld.elements); h = HB[0]; }
+  const M = o.morphTargetInfluences; if (M) for (let i = 0; i < M.length; i++) h += M[i] * 5.3;
   if (o.isInstancedMesh) h += o.instanceMatrix.version * 7.7 + o.count * 0.53;
   if (o.isBatchedMesh) h += (o._matricesTexture ? o._matricesTexture.version : 0) * 7.7 + (o._visibilityChanged ? ++SH.n : 0);
   return h;

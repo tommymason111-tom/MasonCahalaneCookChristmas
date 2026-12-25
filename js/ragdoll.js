@@ -305,6 +305,27 @@ export function thumbSwing(T, palm, to) { const d = T.j.clone().sub(T.c), n = pa
 export function thumbRoll(T, palm, to) { const d = T.j.clone().sub(T.c).normalize(); return new THREE.Vector3().crossVectors(d, palm).dot(to.clone().sub(T.j)) >= 0 ? d : d.negate(); }
 export const THUMB_ROLL = 0.8;      // (the roll that comes with the swing across, per radian: a saddle joint turns as it swings)
 
+// (a part's place put straight on its bone; and one bone of a hand, curled at the knuckles as posed, from _hm on. Each a piece of its own, asked hundreds of times a picture, so the browser soon has them quick and nothing's wrapped up on the way)
+function onto(b, bone) { const p = b.position, q = b.quaternion, P = bone.position, R = bone.quaternion, S = bone.scale; P.x = p.x; P.y = p.y; P.z = p.z; R._x = q.x; R._y = q.y; R._z = q.z; R._w = q.w; R._onChangeCallback(); S.x = S.y = S.z = 1; }
+function finger(eb, ax, hp) {
+    // (each finger on a re-cut hand bends about its own line at its own joints (handAxes.f), and takes hp.index / .ring / .pinky
+    //  when they're set, else the curl; the thumb takes hp.thumb, else most of the curl, up to a little over half closed)
+    const F = ax.f && (eb.kind === 'middle' ? ax.f.middle : eb.kind === 'fingers' ? ax.f[eb.finger || 'index'] : null), sg0 = eb.seg || 0;
+    if (eb.kind === 'thumb' && ax.thumb) { const T = ax.thumb, c = hp.thumb != null ? hp.thumb : Math.min(0.6, 0.75 * (hp.curl || 0));
+      if (hp.opp && T.opp) { TURN[0] = hp.opp; bend(_hm, T.c, T.opp); }      // (OPPOSITION: the whole thumb swung across in front of the palm, towards the fingers, about the base of the thumb)
+      if (hp.swing && T.sw) { TURN[0] = hp.swing; bend(_hm, T.c, T.sw); TURN[0] = hp.swing * THUMB_ROLL; bend(_hm, T.c, T.roll); }      // (and across the palm towards the fingertips, rolling its pad round to face them)
+      if (c) { TURN[0] = c * 0.5; bend(_hm, T.c, T.bend); if (sg0 >= 1) { TURN[0] = c * 0.6; bend(_hm, T.k, T.bend); } if (sg0 >= 2) { TURN[0] = c * 0.8; bend(_hm, T.j, T.bend); } } }
+    const curl = eb.kind === 'fingers' ? (F && hp[eb.finger] != null ? hp[eb.finger] : hp.curl) : eb.kind === 'middle' ? hp.mid : 0;
+    if (curl && F) { const a = curl * 1.55;
+      TURN[0] = a * 0.55; bend(_hm, F.k, F.bend);
+      if (sg0 >= 1) { TURN[0] = a * 0.7; bend(_hm, F.j2, F.bend); }
+      if (sg0 >= 2) { TURN[0] = a * 0.5; bend(_hm, F.j3, F.bend); } }
+    // (the knuckle takes about half the curl, each further joint a bit more, so a closing hand wraps round, not folds flat)
+    else if (curl) { const sg = eb.seg || 0, a = curl * 1.55 * ax.curlSign;
+      TURN[0] = sg ? a * 0.55 : a * (ax.joint2 ? 0.55 : 1); bend(_hm, ax.knuckle, ax.width);
+      if (sg >= 1) { TURN[0] = a * 0.7; bend(_hm, ax.joint2, ax.width); }
+      if (sg >= 2) { TURN[0] = a * 0.5; bend(_hm, ax.joint3, ax.width); } }
+}
 export class Ragdoll {
   constructor(scene, physics, bodyOpts = {}) {
     this.scene = scene;
@@ -1918,8 +1939,7 @@ export class Ragdoll {
   sync() {
     if (!this.bones) return;
     // (all of this straight from one to the other: each number handed over to be set was wrapped up first, thousands a picture with everybody in)
-    for (let i = 0; i < this.list.length; i++) { const b = this.list[i].body, bone = this.bones[i], p = b.position, q = b.quaternion, P = bone.position, R = bone.quaternion, S = bone.scale;
-      P.x = p.x; P.y = p.y; P.z = p.z; R._x = q.x; R._y = q.y; R._z = q.z; R._w = q.w; R._onChangeCallback(); S.x = S.y = S.z = 1; }
+    for (let i = 0; i < this.list.length; i++) onto(this.list[i].body, this.bones[i]);
     // getting fatter (players in multiplayer, as they go up the stages): the belly and waist swell, mostly forwards,
     // the hips and thighs thicken; 0 = as they are, 1 = the biggest
     // (plus a wobble when a heavy body lands on each step: gait.js)
@@ -1946,23 +1966,7 @@ export class Ragdoll {
         shift(_hm, c); apart(_hm, bone); continue; }
       if (was !== name) { was = name; stand(_hw, b.position, b.quaternion, c); if (ax && hp && hp.q.w < 0.99999) about(_hw, ax.wrist, hp.q); } _hm.copy(_hw);
       if (ax && hp) {
-        // (each finger on a re-cut hand bends about its own line at its own joints (handAxes.f), and takes hp.index / .ring / .pinky
-        //  when they're set, else the curl; the thumb takes hp.thumb, else most of the curl, up to a little over half closed)
-        const F = ax.f && (eb.kind === 'middle' ? ax.f.middle : eb.kind === 'fingers' ? ax.f[eb.finger || 'index'] : null), sg0 = eb.seg || 0;
-        if (eb.kind === 'thumb' && ax.thumb) { const T = ax.thumb, c = hp.thumb != null ? hp.thumb : Math.min(0.6, 0.75 * (hp.curl || 0));
-          if (hp.opp && T.opp) { TURN[0] = hp.opp; bend(_hm, T.c, T.opp); }      // (OPPOSITION: the whole thumb swung across in front of the palm, towards the fingers, about the base of the thumb)
-          if (hp.swing && T.sw) { TURN[0] = hp.swing; bend(_hm, T.c, T.sw); TURN[0] = hp.swing * THUMB_ROLL; bend(_hm, T.c, T.roll); }      // (and across the palm towards the fingertips, rolling its pad round to face them)
-          if (c) { TURN[0] = c * 0.5; bend(_hm, T.c, T.bend); if (sg0 >= 1) { TURN[0] = c * 0.6; bend(_hm, T.k, T.bend); } if (sg0 >= 2) { TURN[0] = c * 0.8; bend(_hm, T.j, T.bend); } } }
-        const curl = eb.kind === 'fingers' ? (F && hp[eb.finger] != null ? hp[eb.finger] : hp.curl) : eb.kind === 'middle' ? hp.mid : 0;
-        if (curl && F) { const a = curl * 1.55;
-          TURN[0] = a * 0.55; bend(_hm, F.k, F.bend);
-          if (sg0 >= 1) { TURN[0] = a * 0.7; bend(_hm, F.j2, F.bend); }
-          if (sg0 >= 2) { TURN[0] = a * 0.5; bend(_hm, F.j3, F.bend); } }
-        // (the knuckle takes about half the curl, each further joint a bit more, so a closing hand wraps round, not folds flat)
-        else if (curl) { const sg = eb.seg || 0, a = curl * 1.55 * ax.curlSign;
-          TURN[0] = sg ? a * 0.55 : a * (ax.joint2 ? 0.55 : 1); bend(_hm, ax.knuckle, ax.width);
-          if (sg >= 1) { TURN[0] = a * 0.7; bend(_hm, ax.joint2, ax.width); }
-          if (sg >= 2) { TURN[0] = a * 0.5; bend(_hm, ax.joint3, ax.width); } }
+        finger(eb, ax, hp);
       }
       // a hand that's hidden (a gesture hand stands in for it) shrinks away into the wrist, not the middle of the arm
       if (this.handHide[name]) shrink(_hm, ax ? ax.wrist : part.def.b);
