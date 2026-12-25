@@ -1,0 +1,2 @@
+FX 3s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+FX 20s {"ms":9675,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[269,269]}
