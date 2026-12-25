@@ -1,0 +1,10 @@
+e2piphone 4s ready
+e2piphone 9s in
+e2piphone 14s living_a 5513
+e2piphone 16s living_b 2049
+e2piphone 18s kitchen_b 1897
+e2piphone 20s dining_a 1498
+e2piphone 21s hall 1353
+e2piphone 22s spare 1329
+e2piphone 24s nan 1290
+e2piphone 24s PROBLEMS 2 warning sharper: strips could not be checked
