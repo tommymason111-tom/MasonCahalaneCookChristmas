@@ -1,8 +1,0 @@
-sl3 17s in: 134 shaders
-sl3 58s 179 after 40 s, 177 different, 8.6 MB of words
-sl3 58s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   warning things Error: called off
-    at CALLED_OFF (http://localhost:42219/js/pace.js?v=196c22db0b:24:43)
-    at step (http://localhost:42219/js/pace.js?v=196c22db0b:29:73)
-    at async standAll (http://localhost:42219/js/levels
