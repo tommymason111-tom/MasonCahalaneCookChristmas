@@ -13,7 +13,7 @@ import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../../ragdoll.js';
 import { quality } from '../../quality.js';
 import * as famtex from '../../famtex.js';
 import { babble } from '../../audio.js';
-import { onLeave } from '../../pace.js'; import { join, said } from '../npcvoice.js';
+import { onLeave } from '../../pace.js'; import { join, said } from '../npcvoice.js'; import { cop } from '../rude.js';
 
 const V = () => new THREE.Vector3(), Qt = () => new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _p = V(), _s = V(), _s2 = V(), _q = Qt(), _q2 = Qt(), _q3 = Qt(), _qy = Qt(), _m = new THREE.Matrix4(), _h = V();
@@ -105,7 +105,7 @@ class Folk extends Character {
   lookAt(p) { this.look = p; }
   hand(s = 'R') { const r = this.rag, i = (r.extraBones || []).findIndex(e => e.kind === 'hand' && e.name === 'lArm' + s); return i < 0 ? r.bones[r.list.indexOf(r.parts['lArm' + s])] : r.bones[r.defs.length + i]; }
   gripAt(s = 'R') { const f = this.fist(s); return { pos: f.pos, quat: f.q }; }
-  say(k, force = false) { const L = this.bank[k]; if (!L) return super.say(k, force === false ? null : force); if (!force && clock < quietTill) return false; const t = this.pickFrom(L); quietTill = clock + 2.4 + t.length * 0.03; if (said(this, t, (d) => { quietTill = Math.max(quietTill, clock + d + 0.6); this.showLine(t, 3, d); })) return true; this.showLine(t, 3); if (this.g.camera && this.headPos(_h).distanceTo(this.g.camera.getWorldPosition(_a)) < 30) babble(_h, Math.min(14, 4 + Math.floor(t.length / 8)), this.P.pitch); return true; }
+  say(k, force = false) { const L = cop(this, k) || this.bank[k]; if (!L) return super.say(k, force === false ? null : force); if (!force && clock < quietTill) return false; const t = this.pickFrom(L); quietTill = clock + 2.4 + t.length * 0.03; if (said(this, t, (d) => { quietTill = Math.max(quietTill, clock + d + 0.6); this.showLine(t, 3, d); })) return true; this.showLine(t, 3); if (this.g.camera && this.headPos(_h).distanceTo(this.g.camera.getWorldPosition(_a)) < 30) babble(_h, Math.min(14, 4 + Math.floor(t.length / 8)), this.P.pitch); return true; }
   show(on) { this.shown = on; const r = this.rag; r.group.visible = on; this.fx.visible = on; if (!on) { this.bubble.visible = false; this.speakT = 0; for (const s of this.stars) s.visible = false; } else this.fade(1); }
   fade(k) { if (k === this.faded) return; this.faded = k; const m = this.rag.mesh, f = this.see; if (m) { m.material = k < 1 ? f : this.solid; m.visible = k > 0.01; } if (f) f.opacity = k; this.fx.children[0].material.opacity = k; }
   // how much of them is drawn (folk.levels): the same points, fewer triangles

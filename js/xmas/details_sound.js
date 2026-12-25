@@ -149,6 +149,8 @@ const LOOPS = {
     const l = ctx.createOscillator(); l.frequency.value = 0.5; const lg = ctx.createGain(); lg.gain.value = 0.35; l.connect(lg); lg.connect(k2.gain); return [o, s, l]; },
   fire: (ctx, g) => { const s = ctx.createBufferSource(); s.buffer = B.noise; s.loop = true; s.playbackRate.value = 0.3; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 400; s.connect(f); f.connect(g); return [s]; },
 };
+// (more of them, from elsewhere: moving_sound.js)
+export const more = (f, l) => { Object.assign(S, f({ tone, noise, bell, bend, hz })); if (l) Object.assign(LOOPS, l({ noise: () => B.noise })); };
 const LOUD = new Set();      // (the ones sounding now)
 onLeave(() => { for (const l of LOUD) l.end(); LOUD.clear(); });      // (left this house: its fridge stops humming)
 export function loop(kind) {
