@@ -30,13 +30,13 @@ const wrap = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI)
 
 // ---------------------------------------------------------------- the things they hand you (real items, so your hands hold them like anything else)
 const P = (label, radius, mass) => ({ label, chonk: 0, bites: 1, radius, mass, prop: true, hidden: true });
-Object.assign(FOODS, { fvmop: P("Karen's mop", 0.05, 0.6), fvcam: P("Sophie's phone", 0.05, 0.2), fvphone: P("Nan's phone", 0.05, 0.2), fvlights: P('Fairy lights', 0.04, 0.2), fvpad: P("Jimmy's game", 0.06, 0.3),
+Object.assign(FOODS, { fvmop: P('Mop', 0.05, 0.6), fvcam: P('Phone', 0.05, 0.2), fvphone: P("Nan's phone", 0.05, 0.2), fvlights: P('Fairy lights', 0.04, 0.2), fvpad: P("Jimmy's game", 0.06, 0.3),
   fvball: P("Teddy's ball", 0.034, 0.06), fvremote: P('The telly remote', 0.045, 0.12), fvlead: P("Teddy's lead", 0.045, 0.1), fvcards: P('Christmas cards', 0.06, 0.05) });
 Object.assign(EXTRA_GEO, {
   // (stood on its head: the origin's where it meets the floor)
   fvmop() { const p = [part(cyl(0.0125, 0.0125, 1.2, 12), 0x2f7fc4, [0, 0.68, 0]), part(sph(0.016, 10, 8), 0xf2f2f2, [0, 1.285, 0]), part(cyl(0.02, 0.03, 0.09, 12), 0xf2f2f2, [0, 0.085, 0]), part(box(0.24, 0.022, 0.085), 0x2f7fc4, [0, 0.04, 0])];
     for (let i = 0; i < 15; i++) for (const s of [-1, 0, 1]) p.push(part(new THREE.CapsuleGeometry(0.0085, 0.034, 3, 6), (i + s) % 3 ? 0xf4f1e8 : 0xd9e6f2, [-0.119 + i * 0.017, 0.018, s * 0.034 + (i % 2) * 0.006], [s * 0.5, 0, (i - 7) * 0.03])); return merge(p); },
-  // (Sophie's phone, held sideways: you see through the middle of it. The front (what you look at) is +Z)
+  // (the phone, held sideways: you see through the middle of it. The front (what you look at) is +Z)
   fvcam() { const W = 0.19, H = 0.108, t = 0.007, d = 0.009, c = 0x24262c, r = 0xe8a7b8; return merge([part(box(W, t, d), c, [0, H / 2 - t / 2, 0]), part(box(W, t, d), c, [0, -H / 2 + t / 2, 0]), part(box(t * 1.6, H, d), c, [-W / 2 + t * 0.8, 0, 0]), part(box(t * 1.6, H, d), c, [W / 2 - t * 0.8, 0, 0]),
     part(box(W + 0.006, 0.004, d + 0.004), r, [0, H / 2 + 0.001, 0]), part(box(W + 0.006, 0.004, d + 0.004), r, [0, -H / 2 - 0.001, 0]), part(box(0.004, H + 0.006, d + 0.004), r, [-W / 2 - 0.001, 0, 0]), part(box(0.004, H + 0.006, d + 0.004), r, [W / 2 + 0.001, 0, 0])]); },
   fvphone() { return merge([part(box(0.09, 0.176, 0.01), 0x6a3fa0), part(box(0.082, 0.168, 0.0105), 0x15151a, [0, 0, 0.0004])]); },
@@ -81,7 +81,7 @@ export class FavourKit {
     const sh = (k) => { const s = new THREE.Shape(); [[-0.09, 0.026], [0, 0.026], [0, 0.062], [0.085, 0], [0, -0.062], [0, -0.026], [-0.09, -0.026]].forEach(([x, y], i) => { const a = x + (x < 0 ? -k : x > 0.05 ? k * 1.5 : 0), b = y + Math.sign(y) * k; i ? s.lineTo(a, b) : s.moveTo(a, b); }); return new THREE.ShapeGeometry(s); };
     const arrow = () => { const a = new THREE.Group(), o = new THREE.Mesh(sh(0.011), dark), i = new THREE.Mesh(sh(0), gold); o.renderOrder = 40; i.renderOrder = 41; for (const m of [o, i]) { m.frustumCulled = false; m.raycast = () => {}; } a.add(o, i); return add(a); };
     this.mark = arrow(); this.side = arrow();
-    // Sophie's phone: the corners of the picture (green when she's in it), the flash, and the picture you took
+    // the phone: the corners of the picture (green when she's in it), the flash, and the picture you took
     this.cornersM = flat({ color: 0xffffff, transparent: true, opacity: 0.95, side: THREE.DoubleSide }); { const p = [], W = 0.072, H = 0.038, l = 0.018, t = 0.0024; for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const a = new THREE.PlaneGeometry(l, t); a.translate(sx * (W - l / 2), sy * H, 0); const b = new THREE.PlaneGeometry(t, l); b.translate(sx * W, sy * (H - l / 2), 0); p.push(a, b); }
       const n = p.length, P0 = new Float32Array(n * 12), I = []; p.forEach((q, i) => { P0.set(q.attributes.position.array, i * 12); for (const k of q.index.array) I.push(k + i * 4); }); const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P0, 3)); G.setIndex(I); this.corners = add(new THREE.Mesh(G, this.cornersM)); }
     this.flash = add(new THREE.Mesh(new THREE.PlaneGeometry(0.168, 0.094), flat({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })));
@@ -176,7 +176,7 @@ const TASK = {
     line: (f) => `Scrub the footprints: ${f.left || (f.prints || []).length} to go`, how: (f) => (f.vr ? 'Point the mop at one and rub back and forth' : 'Rub over the footprints, or tap them') },
 
   // SOPHIE: you see her through the phone; the corners go green when she's in the picture
-  sophie: { item: 'fvcam', ask: 'Take her phone', near: 7, btn: '📸 SNAP!', btnOn: (f) => !(f.snaps > 1), away: true,
+  sophie: { item: 'fvcam', ask: 'Take the phone', near: 7, btn: '📸 SNAP!', btnOn: (f) => !(f.snaps > 1), away: true,
     start(f) { const k = f.kit; k.on(k.corners, f.it, 0.006); k.on(k.flash, f.it, 0.0055); k.flash.material.opacity = 0; f.snaps = 0; f.hold('fv_pose', { n: 0 }); k.load(); f.c.say(pick(['Get my good side!', 'Is it on? Go on, then!']), 5); },
     // (on a screen: brought up close to look at the picture you took)
     place(f, h, p) { const u = f.seeT = p.flatMode && f.snaps > 1 ? Math.min(1, (f.seeT || 0) + 0.05) : 0, k = u * u * (3 - 2 * u), near = p.camera.aspect < 0.8 ? 0.3 : 0.2; f.up(h, p, 0.45 + (near - 0.45) * k, 0.02 * (1 - k), 0, 0.115); },

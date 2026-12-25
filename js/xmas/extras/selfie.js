@@ -1,4 +1,4 @@
-// SOPHIE'S GROUP SELFIE. Her phone's been left on its little pink stand (SPOT), flashing: somebody's liked her picture. Pick it up and hold it up, and she shouts for everybody: they all come running and
+// SOPHIE'S GROUP SELFIE. A phone's been left on a little pink stand (SPOT), flashing: somebody's liked a picture. Pick it up and hold it up, and she shouts for everybody: they all come running and
 // squeeze in, short ones at the front, pulling faces (selfie_poses.js). The corners go green, three, two, one, and it's a real picture of the lot of you, there on her phone for as long as you're holding it.
 //   in the headset: hold it up in front of you, or pull the trigger      anywhere else: the SELFIE button, a tap, a click
 // Then they all go back to what they were doing. (It's one of the house's loose things: held.js. The picture's taken the way Sophie's other one is: favours.js, `snap`)
@@ -39,7 +39,7 @@ export default class Selfie {
     const cv = this.cv = document.createElement('canvas'); cv.width = 344; cv.height = 194; const T = this.tex = new THREE.CanvasTexture(cv); T.colorSpace = THREE.SRGBColorSpace; T.generateMipmaps = false; T.minFilter = THREE.LinearFilter; const face = this.face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: T, transparent: true, depthWrite: false, toneMapped: false, fog: false })); face.position.set(0, UP, 0.0035); face.renderOrder = 7; m.add(face);
     this.blank = new THREE.DataTexture(new Uint8Array([20, 20, 24, 255]), 1, 1); this.blank.needsUpdate = true; const shot = this.shot = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: this.blank, toneMapped: false, fog: false })); shot.material.customProgramCacheKey = () => 'sophies-picture'; shot.material.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', 'diffuseColor *= sRGBTransferEOTF( texture2D( map, vMapUv ) );'); }; shot.position.set(0, UP, 0.002); m.add(shot);      // (kept the way a screen shows it: see favours.js, snap)
     this.draw('love'); const e = new THREE.Euler(0, s[3], 0), at = [s[0], s[1] + 0.0925, s[2]];
-    this.held = new Held(this.E, { name: "Sophie's phone", mesh: m, mass: 0.25, at, quat: new THREE.Quaternion().setFromEuler(e), lean: 8, curl: { thumb: 0.62, index: 0.86, middle: 0.86, ring: 0.88, pinky: 0.9 }, word: () => (this.state === 'off' ? 'SELFIE' : ''), go: () => this.start(), took: (h) => this.took(h), left: () => this.left() });
+    this.held = new Held(this.E, { name: 'Phone', mesh: m, mass: 0.25, at, quat: new THREE.Quaternion().setFromEuler(e), lean: 8, curl: { thumb: 0.62, index: 0.86, middle: 0.86, ring: 0.88, pinky: 0.9 }, word: () => (this.state === 'off' ? 'SELFIE' : ''), go: () => this.start(), took: (h) => this.took(h), left: () => this.left() });
     if (!document.getElementById('xs-css')) { const st = document.createElement('style'); st.id = 'xs-css'; st.textContent = '#btn-eat[data-l="SELFIE"] { --bc: rgba(214,70,120,0.92); --glow: #ff8ab8; } #btn-eat[data-l="SELFIE"]::before { content: "🤳"; }'; document.head.appendChild(st); }
     const p = this.E.ready(m); face.visible = shot.visible = false; await p; face.visible = true; this.film = null; this.done0 = true;      // (its screen's not drawn till its shader's made)
   }
@@ -50,7 +50,7 @@ export default class Selfie {
     else if (what !== 'none') { const [n, green] = what.split(':'); g.strokeStyle = green ? '#3dff7a' : '#ffffff'; g.lineWidth = 9; g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 7; for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const X = x ? w - 16 : 16, Y = y ? h - 16 : 16, a = x ? -1 : 1, b = y ? -1 : 1; g.beginPath(); g.moveTo(X + a * 42, Y); g.lineTo(X, Y); g.lineTo(X, Y + b * 34); g.stroke(); } if (n) { g.fillStyle = '#fff'; g.font = `700 ${n.length > 1 ? 30 : 118}px Fredoka, sans-serif`; g.fillText(n, w / 2, h / 2 + 4); } }
     this.tex.needsUpdate = true; }
 
-  took() { this.draw('dark'); this.draw(':'); this.up = 0; if (!this.told) { this.told = true; this.E.tell(ICON, "SOPHIE'S PHONE", 'Hold it up for a group selfie!', 3.5); } }
+  took() { this.draw('dark'); this.draw(':'); this.up = 0; if (!this.told) { this.told = true; this.E.tell(ICON, 'A PHONE!', 'Hold it up for a group selfie!', 3.5); } }
   left() { this.raise = 0; if (this.state !== 'off') this.E.stop(this); this.clearShot(); this.draw('love'); }
   clearShot() { this.shot.material.map = this.blank; this.shot.visible = false; if (this.film) { this.film.dispose(); this.film = null; } }
 
