@@ -9,7 +9,7 @@ const G = 9.8, HEAD = 0.14, WIDE = 0.24, STEP = 0.2, QUICK = 1.55, LEAP = 7.6, L
 export const FLY = { easy: 14, fast: 46, flat: 100 };      // (m/s: setting off, one fist, both: flight.js)
 
 export class Body {
-  constructor(H) { this.H = H; this.FLY = FLY; this.pos = V(); this.vel = V(); this.grounded = true; this.air = 'walk'; this.rise = 0; this.under = 0; this.own = false; this.live = false; this.want = V(); this.asked = false; this.k = 14; this.rope = null; this.last = { x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, hard: 0, t: 99 }; this.was = V(); this.fresh = true; this.eyeUp = 1.6; this.tops = null; this.loose = 0; this.rustle = 0; this.guide = this.led = this.burst = false; this.easy = 0; this.easyG = 14.7;      // (easy: one of the great jumps, and how fast the stick carries him: quick up, a moment at the top, softly down. flight.js bound)
+  constructor(H) { this.H = H; this.FLY = FLY; this.pos = V(); this.vel = V(); this.grounded = true; this.air = 'walk'; this.rise = 0; this.under = 0; this.own = false; this.live = false; this.want = V(); this.asked = false; this.k = 14; this.rope = null; this.last = { x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, hard: 0, t: 99 }; this.was = V(); this.fresh = true; this.eyeUp = 1.6; this.tops = null; this.loose = 0; this.rustle = 0; this.guide = this.led = false; this.easy = 0; this.easyG = 14.7;      // (easy: one of the great jumps, and how fast the stick carries him: quick up, a moment at the top, softly down. flight.js bound)
     this.climb = this.capped = this.hitN = this.rose = this.round = 0; this.turned = false; }
   get p() { return this.H.g.player; }
   get room() { return this.H.g.room; }
@@ -17,7 +17,7 @@ export class Body {
   // the fastest he may go just here
   get most() { if (this.inside) return 4; const flat = this.room.park ? FLY.flat : 16; return this.under > 14 ? flat : Math.min(flat, 14 + 16 * clamp(this.under / 6, 0, 1) + (flat - 30) * clamp((this.under - 6) / 8, 0, 1)); }
   // the fastest he may FLY just here. (By how far up he is off the land, not off whatever's under him: a roof going by isn't a reason to slow down)
-  get swift() { if (this.inside) return this.burst ? 8 : 5; const h = this.pos.y - this.floor(this.pos.x, this.pos.z), k = clamp(h / (this.room.park ? 14 : 8), 0, 1), s = k * k * (3 - 2 * k); return this.room.park ? 26 + (FLY.flat * 1.15 - 26) * s : 13 + 9 * s; }
+  get swift() { if (this.inside) return 5; const h = this.pos.y - this.floor(this.pos.x, this.pos.z), k = clamp(h / (this.room.park ? 14 : 8), 0, 1), s = k * k * (3 - 2 * k); return this.room.park ? 26 + (FLY.flat * 1.15 - 26) * s : 13 + 9 * s; }
   get ceiling() { return this.room.park ? 130 : 45; }
 
   // ---------------------------------------------------------------- a suit's on, or it's off
@@ -33,6 +33,8 @@ export class Body {
   mode(m) { this.take(); this.air = m === 'fly' ? 'fly' : 'swing'; }      // (walk: let go, and he'll be on his feet when he's down)
   push(v) { this.take(); if (this.air === 'walk') this.air = 'swing'; this.vel.add(v); if (v.y > 0) this.grounded = false; }
   set(v, k = 14) { this.easy = 0; if (this.air === 'swing' && this.rope) { this.vel.copy(v); return; } if (this.air !== 'fly') this.mode('fly'); this.want.copy(v); this.k = k; this.asked = true; }
+  // is it open above him? (not indoors, nor under the porch or the eaves)
+  sky() { const P = this.pos, S = this.H.g.solid; if (this.inside) return false; if (!S || !S.done || P.y > SKY) return true; _a.set(P.x, P.y + this.eyeUp - 0.15, P.z); _d.set(P.x, _a.y + 1, P.z); return !S.hits(_a, _d, 7, _o); }
   // the big leap: up, and the way you're walking
   leap() {
     const p = this.p; if (p.seat || p.seatAnim || p.drive || p.menuLock || p.stunned || !this.grounded || this.air === 'fly' || p.jumpY > 0) return false; this.stood(); this.steer(_d); const up = this.inside ? 3.6 : this.H.xr ? LEAP_VR : LEAP, on = this.inside ? 2 : 6.5;
@@ -72,13 +74,11 @@ export class Body {
   // over the top of what's in front: a roof, a wall, a tree. Where it is and how high's looked at a few places a picture, further ahead the faster he's going, and he starts up in good time, his speed kept
   lift(d, l, most, dt) {
     const P = this.pos, v = this.vel, h = Math.hypot(d.x, d.z), up = d.y / (h || 1), S = this.ups || (this.ups = Array.from({ length: 9 }, () => ({ x: 0, z: 0, h: 0, t: 9 }))); for (const s of S) s.t += dt; if (h < 1) { this.rose = 0; return; } const hx = d.x / h, hz = d.z / h, f = this.floor(P.x, P.z), y = P.y; let need = -9;
-    if (this.aimed(f)) { this.rose = 0; return; } if (l > most + 2 && up > -0.14 && y - f < (this.room.park ? 14 : 5)) need = 0.17;      // (too low to go as fast as that: up a bit)
+    if (l > most + 2 && up > -0.14 && y - f < (this.room.park ? 14 : 5)) need = 0.17;      // (too low to go as fast as that: up a bit)
     if (y < SKY + 1 && up > -0.55) {
       const far = 3 + Math.min(most * 1.1, Math.max(h, Math.hypot(v.x, v.z))) * 1.4; this.upN = ((this.upN || 0) + 1) % 4; for (const i of [0, 1 + this.upN * 2, 2 + this.upN * 2]) { const s = S[i], q = i ? far * Math.pow(i / 8, 1.3) : 1.6; s.x = P.x + hx * q; s.z = P.z + hz * q; s.h = this.roof(s.x, s.z); s.t = 0; }
       if (this.capped <= 0) for (const s of S) { if (s.t > 0.4) continue; const x = s.x - P.x, z = s.z - P.z, q = x * hx + z * hz; if (q < 0.7 || Math.abs(x * hz - z * hx) > 1.5 + q * 0.08) continue; const n = (s.h + 1.2 - y) / Math.max(0.9, q - 2.5); if (n > need && s.h > f + 0.7) need = n; } }
     const w = need > up ? Math.min(2.6, need) - up : 0; this.rose = (this.rose || 0) + (w - (this.rose || 0)) * Math.min(1, dt * (w > this.rose ? 16 : 4)); if (this.rose > 0.01) { d.y = h * (up + this.rose); d.multiplyScalar(l / d.length()); } }
-  // (both fists pointed at a wall of Nan's, below its roof: he means to go through it. smash.js)
-  aimed(f) { const P = this.pos, S = this.H.g.solid, w = this.want, l = w.length(); if (!this.burst || !S || !S.done || !this.H.smash || !this.H.smash.ready || Math.abs(P.x) > 46 || Math.abs(P.z) > 46 || P.y - f > 6 || w.y > 0.34 * l || w.y < -0.6 * l) return false; _a.set(P.x, P.y + 1.1, P.z); _e.copy(_a).addScaledVector(w, 1 / l); if (!S.hits(_a, _e, 26, _o) || Math.abs(_o.ny) > 0.4 * Math.hypot(_o.nx, _o.ny, _o.nz)) return false; const q = (_o.d + 0.5) / l; return this.roof(P.x + w.x * q, P.z + w.z * q) > P.y + 1.1 + w.y * q + 0.9; }
   // the top of whatever's there: ground, roofs, trees with their leaves on, Nan's own house
   roof(x, z) { const S = this.H.g.solid, T = this.tops; let h = this.floor(x, z); if (T && T.P) { h = Math.max(h, T.at(x, z)); for (const t of T.near(x, z)) if ((t.x - x) ** 2 + (t.z - z) ** 2 < (t.r + 0.4) ** 2 && t.y + t.h > h) h = t.y + t.h; } if (S && S.done && Math.abs(x) < 45 && Math.abs(z) < 45 && h < 8.3) { _a.set(x, 8.4, z); _e.set(x, 0, z); if (S.hits(_a, _e, 8.4 - h, _o)) h = Math.max(h, 8.4 - _o.d); } return h; }
   // round he comes at the edge of the map, and level at the top of the sky: turned, never stopped. (Which way he's going, not which way you're looking)
@@ -87,12 +87,13 @@ export class Body {
     if (d.y > 0) { const k = sm(1 - (this.ceiling - P.y - 1) / (10 + d.y * 0.7)); if (k > 0) { d.y *= 1 - k; let h = Math.hypot(d.x, d.z); if (h < 0.2 * l) { d.x = this.H.look.x; d.z = this.H.look.z; h = Math.hypot(d.x, d.z) || 1; } const q = Math.sqrt(Math.max(0, l * l - d.y * d.y)) / h; d.x *= q; d.z *= q; } }
     // (the edge is a big rounded square, so there's always a way along it and no corner to be caught in: the nearer it, the more he's turned along it, whichever way round he's already going)
     const h = Math.hypot(d.x, d.z); if (!B || h < 1) return; const W = (B.x1 - B.x0) / 2 - 2, D = (B.z1 - B.z0) / 2 - 2, r = Math.min(W, D) * 0.75, m = Math.min(r, 8 + Math.max(h, Math.hypot(v.x, v.z))), px = P.x - (B.x0 + B.x1) / 2, pz = P.z - (B.z0 + B.z1) / 2, qx = Math.max(0, Math.abs(px) - W + r) * Math.sign(px), qz = Math.max(0, Math.abs(pz) - D + r) * Math.sign(pz), q = Math.hypot(qx, qz), k = q > 0 ? sm(1 - (r - q) / m) : 0;
-    if (k <= 0) { this.round = 0; this.turned = false; return; } const nx = qx / q, nz = qz / q, most = k > 0.94 ? -0.2 * h : h * (1 - k), o = d.x * nx + d.z * nz; if (o <= most) return; const a = d.z * nx - d.x * nz, c = v.z * nx - v.x * nz; if (!this.round || a * this.round < -0.5 * h) this.round = Math.abs(a) > 0.15 * h ? Math.sign(a) : Math.sign(c) || 1; const g = this.round * Math.sqrt(h * h - most * most); d.x = nx * most - nz * g; d.z = nz * most + nx * g; if (!this.turned && k > 0.3) { this.turned = true; this.H.say('edge'); } }
+    if (k <= 0) { this.round = 0; this.turned = false; return; } const nx = this.ox = qx / q, nz = this.oz = qz / q, most = k > 0.94 ? -0.2 * h : h * (1 - k), o = d.x * nx + d.z * nz; if (o <= most) return; const a = d.z * nx - d.x * nz, c = v.z * nx - v.x * nz; if (!this.round || a * this.round < -0.5 * h) this.round = Math.abs(a) > 0.15 * h ? Math.sign(a) : Math.sign(c) || 1; const g = this.round * Math.sqrt(h * h - most * most); d.x = nx * most - nz * g; d.z = nz * most + nx * g; if (!this.turned && k > 0.3) { this.turned = true; this.H.say('edge'); } }
   // he's swung round to it, his speed kept, rather than stopped and set off again; quicker the slower he's going
   swing(d, dt) {
     const v = this.vel, s = v.length(), w = d.length(); if (s < 5 || w < 2) { d.sub(v); const m = this.k * dt, l = d.length(); if (l > m) d.multiplyScalar(m / l); v.add(d); return; }
     _a.copy(v).divideScalar(s); _b.copy(d).divideScalar(w); const c = clamp(_a.dot(_b), -1, 1), a = Math.acos(c), e = this.round ? 1.7 : 1, t = Math.min(a * (1 - Math.exp(-dt * 10 * e)), clamp(100 / s, 1.4, 4.5) * e * dt);      // (e: brisker where he's being turned at the edge)
-     if (a > 1e-3) { _x.crossVectors(_a, _b); if (_x.lengthSq() < 1e-4) _x.set(0, 1, 0); _a.applyAxisAngle(_x.normalize(), t); } v.copy(_a).multiplyScalar(s + clamp(w - s, -this.k * 1.4 * dt, this.k * dt)); }
+     if (a > 1e-3) { _x.crossVectors(_a, _b); if (_x.lengthSq() < 1e-4) _x.set(0, 1, 0); if (this.round && a > 1.6) _x.set(0, v.x * this.oz - v.z * this.ox < 0 ? -1 : 1, 0);      // (right round at the edge: by way of the middle of the map, never by way of the edge)
+      _a.applyAxisAngle(_x.normalize(), t); } v.copy(_a).multiplyScalar(s + clamp(w - s, -this.k * 1.4 * dt, this.k * dt)); }
   // (round a lamp post or a tree trunk, not stopped by it)
   slip(x, z, r) { const P = this.pos, v = this.vel, R = r + WIDE; let dx = P.x - x, dz = P.z - z, d = Math.hypot(dx, dz); if (d >= R) return; const h = Math.hypot(v.x, v.z); if (d < 0.02) { dx = -v.z; dz = v.x; d = h || 1; } dx /= d; dz /= d; P.x = x + dx * R; P.z = z + dz * R; const n = v.x * dx + v.z * dz; if (n >= 0 || h < 0.1) return; let a = v.x - dx * n, b = v.z - dz * n, t = Math.hypot(a, b); if (t < 0.15 * h) { a = -dz; b = dx; t = 1; } v.x = a / t * h; v.z = b / t * h; }
 

@@ -20,6 +20,7 @@ export default class SunHero {
     ...STRONG_MOVES,
     { id: 'flat', name: 'FLAT OUT', press: false, how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
     { id: 'hover', name: 'HOVER', press: false, how: { vr: 'Flying: open your hands and hold both arms out', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
+    { id: 'leap', name: 'GREAT JUMP', press: false, how: { vr: 'Outdoors, press A. Again in the air goes higher', phone: 'Outdoors, tap JUMP. Again in the air goes higher', pc: 'Outdoors, press Space. Again in the air goes higher' } },
   ] };
   constructor(H) { this.H = H; this.S = this.F = this.T = null; this.E = 0.7; this.shown = -1; this.flat = false; this.balls = Array.from({ length: BALLS }, () => ({ p: V(), v: V(), t: 0, on: false, k: 1 })); this.grow = [0, 0]; this.btn = { charge: false, beam: false }; this.bk = 0; this.trail = 0; this.acc = 0; this.wasFull = false; this.palm = V(); this.lampT = 0; this.heat = 0; this.petals = 0; }
   async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 1.1 }); this.T = new Things(this.H, this.S); this.X = new Strong(this.H, this.S); await early(this.T.root, [], () => !this.H.dead); }

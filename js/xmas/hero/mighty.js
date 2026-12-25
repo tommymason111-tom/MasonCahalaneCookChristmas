@@ -13,6 +13,7 @@ export default class Flyer {
     ...TRICK_MOVES, ...STRONG_MOVES, BEND_MOVE,
     { id: 'flat', name: 'FLAT OUT', press: false, how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
     { id: 'hover', name: 'HOVER', press: false, how: { vr: 'Flying: open your hands and hold both arms out', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
+    { id: 'leap', name: 'GREAT JUMP', press: false, how: { vr: 'Outdoors, press A. Again in the air goes higher', phone: 'Outdoors, tap JUMP. Again in the air goes higher', pc: 'Outdoors, press Space. Again in the air goes higher' } },
   ] };
   constructor(H) { this.H = H; this.S = null; this.F = null; this.btn = false; this.k = 0; this.heat = 0; this.at = V(); this.told = 0; }
   async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 0.95 }); this.X = new Strong(this.H, this.S); this.K = new Tricks(this.H, this.S); this.L = new Bender(this.H, this.S); await this.L.load(); }
