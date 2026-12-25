@@ -1,0 +1,3 @@
+f2_pc 27s playing at 0.0 s; cars known 213
+f2_pc 27s nearest car 18 m off; driving there 0.0, everybody in 18.1, breaking in ready 2.3, offered 2.3
+f2_pc 27s no errors
