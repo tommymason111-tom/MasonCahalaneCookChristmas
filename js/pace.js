@@ -4,6 +4,7 @@
 //                     hallway while it's done, stop for the next picture if this slice has had its time. With nothing to
 //                     keep moving (a phone's or computer's loading screen) it never stops, exactly as before
 //                     (or if this job's just handed the graphics chip something and it's had enough for one picture: chipload.js. A job that's all sums doesn't stop for that)
+//                     (and nobody who's feeding the chip has a go at all while it's still busy with the last shader: chipFree())
 //   setPace(fn, ms)   fn: the wait for the next picture (null: there's nothing to keep moving), ms: a slice (or a function that says)
 //   whilePlaying(fn, ms)   what step() does when nobody's set a pace and you're in and playing: fn() gives the wait for the next picture (or null: straight on)
 //                     and ms how much of each picture a job on the side can have. The clubhouse, the beach in a suitcase and the like are made then, and with
@@ -13,17 +14,19 @@
 //                     feeding the chip goes first, as that's soon done and it's got on with meanwhile; if that's taken all there was, the others go first next time)
 //   await another()   the next picture whatever's left of this one's slice (or, with nothing to keep moving, straight on)
 //   await picture()   playing: the next picture, however little of this one's been used (for what the graphics chip's handed). Any other time it's step()
+//   await still()     before a job that's long and can't be cut up: when whoever's in the headset's hallway isn't turning their head (steady.js), and at the start of a picture's slice. Any other time, straight on
+//   whenStill(fn)     fn() says if they are
 //   callOff(true)     somebody's changed their mind: the job stops where it is (its next step() throws), till callOff(false)
 //   later(fn, ms)     setTimeout for something that belongs to this house: forgotten if you've left it by then
 //   nextHouse()       you're leaving: everything still waiting in later() is forgotten
 //   onLeave(fn)       something kept in a file's own store that belongs to one house: fn puts it back as it started
-import { full, given } from './chipload.js';
+import { full, given, chipFree } from './chipload.js';
 let next = null, slice = 12, t0 = 0, play = null, bit = 3;
 export const whilePlaying = (fn, ms = 3) => { play = fn; bit = ms; };
 // (playing: they take turns, whoever's waited longest first, and share the one bit of each picture between them. They used to be let go together, and then each had a bit of its own)
 const Q = [], C = []; let going = false, passed = false, ch = null; const now = () => performance.now(), rest = () => new Promise(r => { if (!ch) ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });      // (rest: till the one that's been let go has got to its next step())
 const most = () => (next ? (typeof slice === 'function' ? slice() : slice) : bit);
-const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const L = passed ? [...Q.splice(0), ...C.splice(0)] : [...C.splice(0), ...Q.splice(0)]; passed = false; do { const r = L.shift(); r(); await rest(); } while (L.length && now() - t0 < most());
+const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const c0 = !w || chipFree() ? C.splice(0) : [], L = passed ? [...Q.splice(0), ...c0] : [...c0, ...Q.splice(0)]; passed = false; while (L.length) { const r = L.shift(); r(); await rest(); if (now() - t0 >= most()) break; }
   if (L.length) { const c = L.filter(r => r.chip), q = L.filter(r => !r.chip); C.unshift(...c); Q.unshift(...q); passed = q.length > 0; } } } finally { going = false; } };
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
 let off = false; export function callOff(on) { off = on; }
@@ -31,6 +34,8 @@ const CALLED_OFF = () => { if (off) throw new Error('called off'); };
 const turn = async (chip = false) => { await new Promise(r => { r.chip = chip; (chip ? C : Q).push(r); if (!going) turns(); }); had = given(); CALLED_OFF(); }; let had = 0;
 export const picture = () => (!next && play && play() ? turn() : step());
 export const another = () => (next || (play && play()) ? turn(true) : step());
+let calmNow = null; export const whenStill = (fn) => { calmNow = fn; };
+export async function still() { if (!next || !calmNow) return step(); do await turn(); while (!calmNow()); }
 export async function step() { CALLED_OFF(); const t = now(), S = self.__steps; if (S) S.push([seg || t, t, new Error().stack]); const mine = !next && play && play();
   const fed = given() !== had && full(); had = given(); if ((!next && !mine) || (t - t0 < most() && !fed)) { if (S) seg = now(); return; }
   await turn(fed); if (S) seg = now(); }
