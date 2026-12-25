@@ -11,7 +11,7 @@ const BANG = ['Who ordered the FIREWORKS?', 'Ooh! Do it again! No. Don\'t.', 'I 
 const TWO = ['{who}! You flew LOVELY!', 'Wave to {who}! They\'re still coming down!', '{who} and me, we\'re thinking of joining the circus.'];
 const IN = ['{you}! INDOORS?', 'Did anybody see where my drink went?', 'That\'s one way to clear a room!', 'Best seat in the house, that was. Where\'s it gone?', 'Right. Who\'s putting all this back?', 'That\'s coming out of the raffle money!', 'Next round\'s on YOU, {you}.', 'I\'ve just seen the top of the wardrobe. We haven\'t GOT a wardrobe.'];
 export class Folk {
-  constructor(G) { this.G = G; this.d = G.d; this.who = new WeakMap(); this.t = 0; this.up = new Set(); this.best = null; this.said = []; }
+  constructor(G) { this.G = G; this.d = G.d; this.who = new WeakMap(); this.t = 0; this.up = new Set(); this.best = null; this.said = []; this.todo = []; this.now = false; }
   get on() { const N = this.d.g.npc; return N && N.on || NONE; }
   can(c) { return !c.gone && !(c.faded < 0.5) && c.state !== 'grabbed' && !!(c.launch && c.rag && c.rag.root) && !this.G.hits.nans(c.pos); }
   card(c) { let k = this.who.get(c); if (!k) this.who.set(c, k = { folk: true, c, t: -9, hit: (h) => this.hit(c, h) }); return k; }
@@ -28,13 +28,15 @@ export class Folk {
   hit(c, { point, dir, power = 1, kind = 'bullet' }) { if (!this.can(c)) return; const K = this.card(c), down = c.state === 'ko'; if (down && this.t - K.t < 0.16) return; K.t = this.t; const l = Math.hypot(dir.x, dir.z) || 1, p = kind === 'pellet', v = (p ? 1.9 + 1.4 * Math.min(2.25, power) : 1.8 + 1.3 * power) * (down ? 0.4 : 1); if (c.launch(_w.set(dir.x / l * v, (p ? 1.9 : 1.2) * (down ? 0.4 : 1), dir.z / l * v), 'shot') && !down) { this.up.add(c); if (this.G.fx && point) this.G.fx.stars(point, 5, 0.09); } }
   blast(P, r, power, kind) {
     if (this.G.hits.nans(P)) return; const I = this.G.club, inn = I.in(P), L = []; for (const c of this.on) { if (!this.can(c)) continue; const q = c.rag.parts.pelvis.body.position; if (I.club && I.club.inside(q.x, q.z) !== inn) continue; const x = q.x - P.x, z = q.z - P.z, d = Math.hypot(x, q.y - P.y, z), R = inn && kind === 'blast' ? r + 1 : r; if (d > R) continue; const k = clamp(power * (1 - 0.75 * d / R), 0.6, 1.7), l = Math.hypot(x, z), a = Math.random() * 6.28, f = (kind === 'bounce' ? 6.5 : 5.2) * k * (inn ? 0.85 : 1), up = (kind === 'bounce' ? 5.4 * Math.sqrt(k) + 1 : 5.6 * Math.sqrt(k)) * (inn ? 0.8 : 1);
-      if (c.launch(_w.set((l > 0.05 ? x / l : Math.sin(a)) * f, up, (l > 0.05 ? z / l : Math.cos(a)) * f), kind)) { this.up.add(c); L.push([d, c]); } }
-    if (L.length) { L.sort((a, b) => a[0] - b[0]); this.best = { c: L[0][1], who: L[1] && L[1][1], inn, t: 0 }; } I.blast(P, kind); }
+      L.push([d, c, (l > 0.05 ? x / l : Math.sin(a)) * f, up, (l > 0.05 ? z / l : Math.cos(a)) * f]); }
+    // (it gets to the nearest first, and one to a picture after that: they're not all done in the one that's got the bang in it as well)
+    if (L.length) { L.sort((a, b) => a[0] - b[0]); L.forEach(([, c, x, y, z], i) => { const go = () => { if (this.can(c) && c.launch(_w.set(x, y, z), kind)) this.up.add(c); }; if (i) this.later(go); else go(); }); this.best = { c: L[0][1], who: L[1] && L[1][1], inn, t: 0 }; } I.blast(P, kind); }
+  later(fn) { this.todo.push(fn); this.now = false; }
   line(b) { const L = b.inn ? BANG.concat(IN, IN) : BANG.slice(); if (b.who && !b.who.gone) L.push(...TWO); const F = L.filter(s => !this.said.includes(s)), s = pick(F.length ? F : L); this.said.push(s); if (this.said.length > 8) this.said.shift(); return s; }
   update(dt) {
-    this.t += dt; const I = this.G.club; if (this.up.size) { const club = I.club; for (const c of this.up) { if (c.gone || c.state !== 'ko') { this.up.delete(c); continue; } if (club && c.rag.mode === 'ragdoll' && club.inside(c.pos.x, c.pos.z)) for (const q of c.rag.list) { const b = q.body, top = club.roof(b.position.x, b.position.z) - 0.1; if (b.position.y > top) { b.position.y = top; if (b.velocity.y > 0) b.velocity.y *= -0.3; } } } }      // (nobody goes up through the ceiling)
+    this.t += dt; if (this.todo.length) { if (this.now) this.todo.shift()(); else this.now = true; } const I = this.G.club; if (this.up.size) { const club = I.club; for (const c of this.up) { if (c.gone || c.state !== 'ko') { this.up.delete(c); continue; } if (club && c.rag.mode === 'ragdoll' && club.inside(c.pos.x, c.pos.z)) for (const q of c.rag.list) { const b = q.body, top = club.roof(b.position.x, b.position.z) - 0.1; if (b.position.y > top) { b.position.y = top; if (b.velocity.y > 0) b.velocity.y *= -0.3; } } } }      // (nobody goes up through the ceiling)
     // whoever was nearest has something to say about it, once they're up
     const b = this.best; if (b) { b.t += dt; const c = b.c; if (c.gone || b.t > 14) this.best = null; else if (c.state !== 'ko' && !c.down && b.t > 0.6) { this.best = null; if (c.say && c.faded === 1) c.say(c.fill(this.line(b), b.who ? b.who.name : ''), 3.6); } else if (c.pendingLine) c.pendingLine = null; } }
-  reset() { this.up.clear(); this.best = null; }
+  reset() { this.up.clear(); this.best = null; this.todo.length = 0; }
 }
 const NONE = [];
