@@ -1,13 +1,9 @@
-const K = require('./wl_kit.js');
-module.exports = async (o) => { const { log } = o; const pg = await K.open(o, 'sandybay');
+const K = require('./wl_kit.js'), fs = require('fs');
+module.exports = async (o) => { const { log } = o, S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad'; const pg = await K.open(o, 'sandybay');
   const r = await pg.evaluate(async () => { if (window.__hi) await window.__hi; const T = XM.THREE, V = (x, y, z) => new T.Vector3(x, y, z), out = [];
-    for (const c of XM.cast) { c.rag.group.visible = false; }
     const ds = XM.room.doors.filter(d => /oven/i.test(d.name) && !/cupboard|drawer/i.test(d.name)); const d = ds.sort((a, b) => b.group.getWorldPosition(V()).y - a.group.getWorldPosition(V()).y)[0];
-    const box = () => { const b = new T.Box3(); d.group.updateMatrixWorld(true); d.group.traverse(q => { if (q.isMesh) { q.geometry.computeBoundingBox(); b.union(q.geometry.boundingBox.clone().applyMatrix4(q.matrixWorld)); } }); return b; };
-    d.group.traverse(q => { if (q.isMesh) out.push('mesh ' + (q.name || '-') + ' ' + JSON.stringify(q.geometry.boundingBox || 0)); });
-    const b0 = box(); out.push('t ' + d.t + ' target ' + d.target);
-    for (let round = 0; round < 3; round++) { const before = XM.room.doors.map(q => q.target); const from = V(2.3, 2.5, -1.63), ray = new T.Ray(from, b0.getCenter(V()).sub(from).normalize()); out.push('tap front ' + XM.room.doorTap(ray, 3)); for (let i = 0; i < 60; i++) XM.sim(1 / 30);
-      out.push('open? ' + d.isOpen + ' t ' + d.t + ' changed: ' + XM.room.doors.filter((q, i) => q.target !== before[i]).map(q => q.name + '@' + q.group.position.toArray().map(n => n.toFixed(2))).join(' | '));
-      const b1 = box(), f2 = b1.getCenter(V()); f2.y += 1; const mid = XM.room.doors.map(q => q.target), ray2 = new T.Ray(f2, V(0, -1, 0)); out.push('hits from above: ' + XM.room.doors.map(q => [q.name, q.rayHit(ray2)]).filter(q => q[1] < 3).map(q => q.join(' ')).join(' | ')); out.push('tap above ' + XM.room.doorTap(ray2, 3) + ' target now ' + d.target);
-      for (let i = 0; i < 90; i++) { XM.sim(1 / 30); if (i % 15 === 0) out.push('  t ' + d.t.toFixed(3) + ' tg ' + d.target); } out.push('changed: ' + XM.room.doors.filter((q, i) => q.target !== mid[i]).map(q => q.name).join(' | ')); const b2 = box(); out.push('max off ' + b2.max.distanceTo(b0.max).toFixed(3) + ' isOpen ' + d.isOpen); }
+    d.group.traverse(q => { if (q.isMesh) out.push('mesh ' + (q.name || '-') + ' tris ' + (q.geometry.index ? q.geometry.index.count : q.geometry.attributes.position.count) / 3); });
+    const b0 = d.group.getWorldPosition(V()), from = V(2.3, 2.5, -1.4), ray = new T.Ray(from, V(b0.x, b0.y + 0.12, -1.4).sub(from).normalize()); out.push('tap front ' + XM.room.doorTap(ray, 3)); for (let i = 0; i < 45; i++) XM.sim(1 / 30); out.push('open ' + d.isOpen + ' t ' + d.t);
+    const h = d.handle(), up = new T.Ray(V(h.x, h.y + 0.8, h.z), V(0, -1, 0)); out.push('tap at the note from above ' + XM.room.doorTap(up, 3)); for (let i = 0; i < 60; i++) XM.sim(1 / 30); out.push('open ' + d.isOpen + ' t ' + d.t);
+    const m = V(2.3, 2.5, -1.63), hh = d.handle(), ry = new T.Ray(m, hh.clone().sub(m).normalize()); out.push('tap on the note, shut ' + XM.room.doorTap(ry, 3) + ' open? ' + d.isOpen + ' target ' + d.target);
     return out; }); for (const l of r) log(l); };
