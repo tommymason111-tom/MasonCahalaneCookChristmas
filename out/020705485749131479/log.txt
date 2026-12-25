@@ -1,0 +1,9 @@
+gl_a2_t 36s in
+gl_a2_t 55s lounge -2.98,1.16,-3.78 floor 0.009 light 0.532
+gl_a2_t 57s hall 0.00,1.16,-1.20 floor 0.009 light 0.546
+gl_a2_t 59s dining -6.97,1.16,-11.11 floor 0.009 light 0.555
+gl_a2_t 61s kitchen -2.82,1.16,-8.99 floor 0.009 light 0.640
+gl_a2_t 62s bed 2.34,1.16,-9.24 floor 0.009 light 0.789
+gl_a2_t 64s ensuite -0.29,1.16,-10.02 floor 0.009 light 1.080
+gl_a2_t 65s bed2 2.00,1.17,-5.00 floor 0.018 light 0.472
+gl_a2_t 67s bath 3.02,1.16,-1.20 floor 0.009 light 0.666
