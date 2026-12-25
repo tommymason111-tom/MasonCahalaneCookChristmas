@@ -70,7 +70,10 @@ rnd = rng.random((h, w, 1)); P8 = np.clip(srgb(np.clip(B / kp, 0, 1)) * 255 + rn
 # ---------------- the air
 air = pl['air']; nx, ny, nz = [int(v) for v in pl['size']]; G = np.zeros((6, nx, ny, nz, 3), 'f4'); G[:, air] = np.moveaxis(total('air'), 1, 0); dist = pl['dist'].astype('f4')
 # (a gap with something close on both sides, between a coat and the wall or two things on a shelf: what's there takes the light of the room in front, not what little gets down the gap)
-tight = air & ((dist[0] + dist[1] < 0.3) | (dist[4] + dist[5] < 0.3)); ai0 = air; air = air & ~tight; print('gaps', int(tight.sum()))
+tight = air & ((dist[0] + dist[1] < 0.3) | (dist[4] + dist[5] < 0.3))
+if META.get('tree') and any(q['name'] == 'the tree' for q in META['meshes']):      # (nor in the tree: how much of the room gets in to each sprig's the tree's own)
+    b = H['box']; X, Y, Z = np.meshgrid(*[b[2 * i] + (np.arange(n) + 0.5) * (b[2 * i + 1] - b[2 * i]) / n for i, n in enumerate((nx, ny, nz))], indexing='ij'); tight |= air & (np.hypot(X - META['tree']['x'], Z - META['tree']['z']) < 0.66 * np.clip(1.1 - Y / 2.3, 0, 1)) & (Y > 0.25)
+ai0 = air; air = air & ~tight; print('gaps', int(tight.sum()))
 def grow(g, k, n, size=3):
     k = k.copy()
     for _ in range(n):
