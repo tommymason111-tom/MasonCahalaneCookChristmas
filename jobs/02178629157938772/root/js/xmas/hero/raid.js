@@ -19,7 +19,7 @@
 import * as THREE from 'three';
 import { picture } from '../../pace.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _g = { x: 0, z: 0 }, HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-const ARMY = true;      // (true once army.js is there: then it's all 'bad guys', not just robots)
+const ARMY = false;      // (true once army.js is there: then it's all 'bad guys', not just robots)
 // (on every hero's list of moves: hero.js)
 const HOW = (vr, phone, pc) => ({ vr, phone, pc }), ONE = ARMY ? 'bad guy' : 'bad robot';
 export const RIP = { id: 'rip', name: ARMY ? 'RIP ONE APART' : 'RIP A ROBOT', press: false, how: HOW(`Squeeze one hand on a ${ONE}, and pull an arm, a leg or the head off with the other. Both hands on the body: in half`, `Right by a ${ONE}: tap GRAB, then RIP or THROW`, `Right by a ${ONE}: press R, then R to rip or T to throw`) };
