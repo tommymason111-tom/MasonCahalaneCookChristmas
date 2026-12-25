@@ -1,0 +1,4 @@
+Jc2np 7s title {"asks":0,"title":true,"ls":[null,null]}
+Jc2np 8s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[429,164,423,46],"ear":"flex"}
+Jc2np 9s switch 1 {"cls":"setrow row","say":"","ls":"0","asks":0,"open":0}
+Jc2np 9s switch 2 {"cls":"setrow row","say":"The microphone's blocked for this page. Allow it in your browser's settings, then try again.","ls":"no","asks":1,"open":0}
