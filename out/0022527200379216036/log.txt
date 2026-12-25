@@ -1,0 +1,2 @@
+sandybay 132s 15 suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"53.8","first bad guy":"53.8"}; now 3 bad, round run, broke false, warmed going, stages shaders 6125, files 0, mighty 1, tinsel 38052; pictures 4153, usual 14.0 one in 100 27.9
+sandybay 132s no errors
