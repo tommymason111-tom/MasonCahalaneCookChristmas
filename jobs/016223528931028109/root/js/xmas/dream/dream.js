@@ -50,7 +50,7 @@ export class Dream {
     this.stars = Math.min(5, 1 + Math.floor(this.heat / 3 + 1e-6)); return this.stars - was; }
 
   update(dt) { if (this.dead) return; const D = this.o.driving, now = D && D.now; this.t += dt; if (this.steal) this.steal.update(dt);
-    if (this.phase === 'stolen' && now && now.stolen && Math.abs(now.v) > 1.2 && (!window.XM || XM.allIn)) this.start();      // (not ready yet, or the family are still arriving, and it's them you're to fetch: it begins as soon as they are)
+    if (this.phase === 'stolen' && now && now.stolen && Math.abs(now.v) > 1.2) this.start();      // (not ready yet: it begins as soon as it is)
     if (!this.show) return; const a = this.at; if (this._was && dt > 0) this._v.subVectors(a, this._was).divideScalar(dt); (this._was || (this._was = V())).copy(a);
     if (this.phase === 'on') { this.hurtT += dt; if (this.lost) this.top = Math.min(1, this.top + dt * 0.02); if (this.hurtT > 5) this.health = Math.max(this.health, Math.min(this.top, this.health + dt * 0.08));      // (top: half of every knock stays with you till you've lost them, so it's never a drive about for ever)
       this.chase(dt); }
