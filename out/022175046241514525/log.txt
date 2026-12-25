@@ -1,0 +1,5 @@
+ph_s1_night 15s IN 100 made
+ph_s1_night 23s set up: links 125, night 1
+ph_s1_night 55s round the house: lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road; waited 32 s, links 170 > 174, glass true details true
+ph_s1_night 62s mirrors: 11 panes, 9 new
+ph_s1_night 62s things in hand: , 0 new
