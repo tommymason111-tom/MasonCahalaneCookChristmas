@@ -1,0 +1,57 @@
+plg_look 7s SAYS sharper: strips could not be checked
+plg_look 43s SAYS extras scanner ReferenceError: Cannot access 'made' before initialization
+    at Scanner.load (http://localhost:34995/js/xmas/extras/scanner.js?v=44c41402d5:27:15)
+    at Extras.load (http://localhost:34995/js/xmas/extras/extras.js?v=1c8ff802b4:36:210)
+plg_look 126s before wait 106 s, {} sugar mincepie party globe wardrobe telly cheats wrap shiny suitcase phone scooter plug headset trunk true
+plg_look 126s before put ok
+plg_look 126s before headset drawn
+plg_look 126s before FAIL scanner page.evaluate: TypeError: Cannot read properties of undefined (reading 'mesh')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:116)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/pl_look.js:21:148)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f1
+plg_look 126s before FAIL sheet page.evaluate: TypeError: Cannot read properties of undefined (reading 'tex')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:143)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/pl_look.js:21:148)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12
+plg_look 127s before tricksheet drawn
+plg_look 127s before tricks drawn
+plg_look 128s before suitcase drawn
+plg_look 138s before words drawn
+plg_look 138s before beach drawn
+plg_look 139s before beach2 drawn
+plg_look 140s before trunk drawn
+plg_look 193s SAYS extras scanner ReferenceError: Cannot access 'made' before initialization
+    at Scanner.load (http://localhost:34995/js/xmas/extras/scanner.js?v=44c41402d5:27:15)
+    at Extras.load (http://localhost:34995/js/xmas/extras/extras.js?v=1c8ff802b4:36:210)
+plg_look 211s after wait 41 s, {"tricks":true,"trunk":true,"suitcase":true,"headset":true} sugar mincepie party globe wardrobe telly cheats wrap shiny suitcase phone scooter plug headset trunk true
+plg_look 211s after put ok
+plg_look 212s after headset drawn
+plg_look 212s after FAIL scanner page.evaluate: TypeError: Cannot read properties of undefined (reading 'mesh')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:116)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/pl_look.js:21:148)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f1
+plg_look 212s after FAIL sheet page.evaluate: TypeError: Cannot read properties of undefined (reading 'tex')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:143)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/pl_look.js:21:148)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12
+plg_look 213s after tricksheet drawn
+plg_look 214s after tricks drawn
+plg_look 215s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+plg_look 215s after suitcase drawn
+plg_look 216s after words drawn
+plg_look 217s after beach drawn
+plg_look 217s after beach2 drawn
+plg_look 218s after trunk drawn
+plg_look 219s PROBLEMS 4 warning sharper: strips could not be checked
+   warning extras scanner ReferenceError: Cannot access 'made' before initialization
+    at Scanner.load (http://localhost:34995/js/xmas/extras/scanner.js?v=44c41402d5:27:15)
+    at Extras.load (http://localhost:34995/js/xmas/extra
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

@@ -1,0 +1,5 @@
+O2t 17s SAYS sharper: strips could not be checked
+O2t 34s old in 139 shaders, quality medium, headset true, version 2.121.0
+O2t 34s old opened after 34.1 s
+O2t 54s old FIRST 20 s, turning pictures 674 usual 15.0 one in 20 25.3 one in 100 34.0 worst 87 51 48 over 13.9 60.7% over 25 35 | gaps one in 100 74.1 worst 123
+O2t 74s old GARDEN 20 s, turning pictures 712 usual 13.5 one in 20 24.9 one in 100 33.8 worst 55 47 42 over 13.9 47.1% over 25 35 | gaps one in 100 73.9 worst 110
