@@ -1,0 +1,359 @@
+hrstrong1 65s ahead {"warmed":"done","ms":29718,"textures":[350,375],"sky":true}
+hrstrong1 67s on ["mighty",1328,"effects 0, solid 1, moves 312, suit 576, pictures 1309","walls ready true"]
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s stamp {"a":[null,0,0],"b":[null,0,0],"lit":false,"grounded":true,"at":[null,null,null]}
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s SAYS SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (http://localhost:42103/js/xmas/main.js?v=155c775095:419:359)
+    at loop (eval at evaluate (:311:30), <
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s CON SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.forEach (<anonymous>)
+    at Reach.update (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:193:13)
+    at Player.update (http://localhost:42103/js/player.js?v=e8a0a55601:293:34)
+    at frame (http://localhost:42103/js/xmas/main.js?v=155c775095:1014:46)
+    at Object.sim (htt
+hrstrong1 67s punch [[15,0,0,false],[17,0,0,false],[22,0,0,false],[23,0,0,false]]
+hrstrong1 67s FAILED page.evaluate: TypeError: this.ranges[(intermediate value)(intermediate value)(intermediate value)] is not iterable (cannot read property undefined)
+    at Tree.look (http://localhost:42103/js/firs.js?v=97922d0712:116:405)
+    at M.onBeforeRender (http://localhost:42103/js/firs.js?v=97922d0712:94:86
+hrstrong1 67s PROBLEMS 21 error SIM TypeError: Cannot read properties of null (reading 'w')
+    at Reach.find (http://localhost:42103/js/xmas/reach.js?v=a06acd5806:152:49)
+    at http://localhost:42103/js/xmas/reach.js?v=a06acd5806:196:24
+    at Array.
