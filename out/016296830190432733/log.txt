@@ -1,3 +1,0 @@
-dti 27s drove 810 m at 9: people in front 1.4 on average, nobody in front 12% of the time (longest 1.5 s), most at once 3; put down again 38, of those close by 0; hit without trying 2
-dti 27s step 3.5 ms in the middle, 99 in 100 under 12.7, worst 62.1; geometries/textures 276/195 371/236 369/247 368/251 368/251 368/251
-dti 27s PROBLEMS 1 warning sharper: strips could not be checked
