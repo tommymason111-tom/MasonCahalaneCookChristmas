@@ -48,8 +48,8 @@ Object.assign(EXTRA_GEO, {
   fvlead() { return merge([part(new THREE.TorusGeometry(0.036, 0.0055, 8, 22), 0xd0202a, [0, 0, 0], [0, 0, 0], [1, 1.25, 1]), part(box(0.018, 0.02, 0.014), 0xa81820, [0, -0.047, 0]), part(cyl(0.004, 0.004, 0.02, 8), 0xc8ccd2, [0, -0.06, 0])]); },
   fvcards() { return merge([part(box(0.165, 0.115, 0.003), 0xf6efe0, [0.006, -0.006, -0.005], [0, 0, 0.06]), part(box(0.165, 0.115, 0.003), 0xfbf6ea), part(box(0.167, 0.012, 0.0032), 0xc02a30, [0, 0.053, 0])]); },
 });
-addHoldSpecs({ fvmop: { axis: [0, 1, 0], up: [0, 0, 1], at: [0, 1.0, 0], r: 0.0125 }, fvcam: { rest: [0, -0.054, 0], fwd: [0, 0, -1] }, fvphone: { rest: [0, -0.06, 0], fwd: [0, 0, -1] }, fvpad: { rest: [0, -0.045, 0], fwd: [0, 0, -1] }, fvcards: { rest: [0, -0.05, 0], fwd: [0, 0, -1] },
-  fvlights: { axis: [0, 0, 1], up: [0, 1, 0], at: [0, -0.02, 0], r: 0.014 }, fvball: { r: 0.033 }, fvremote: { rest: [0, -0.009, 0.03], fwd: [0, 0, -1] }, fvlead: { axis: [1, 0, 0], up: [0, 1, 0], at: [0, 0.045, 0], r: 0.008 } });
+addHoldSpecs({ fvmop: { axis: [0, 1, 0], up: [0, 0, 1], at: [0, 1.0, 0], r: 0.0125 }, fvcam: { card: 0.012, at: [0.098, 0, 0] }, fvphone: { card: 0.01, at: [0.045, -0.02, 0] }, fvpad: { card: 0.02, at: [0.098, -0.005, 0] }, fvcards: { card: 0.009, at: [0.085, -0.012, -0.0025] },
+  fvlights: { axis: [0, 0, 1], up: [0, 1, 0], at: [0, -0.02, 0], r: 0.014 }, fvball: { r: 0.033 }, fvremote: { lay: 0.044, axis: [0, 0, 1], up: [0, 1, 0], at: [0, 0, 0.025] }, fvlead: { axis: [1, 0, 0], up: [0, 1, 0], at: [0, 0.045, 0], r: 0.008 } });
 
 // ---------------------------------------------------------------- how they stand: holding it out to you, and Sophie's poses
 // (somebody with a walking stick in their right hand holds out their left: the stick keeps hold of the right arm whatever the pose says, so
