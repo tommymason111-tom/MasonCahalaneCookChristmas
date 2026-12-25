@@ -1,0 +1,6 @@
+Hs1 4s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Hs1 7s SAYS sharper: strips could not be checked
+Hs1 30s IN after 14.1 s, 152 made, null
+Hs1 36s set up: links 161, night 1, xr true
+Hs1 58s round the house: lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road; waited 22 s, links 172 > 179, glass true details true
+Hs1 268s mirror: hall: usual 27.8, slowest 132544.3 (no. 86: made 6.6 game 34464.2 draw 98073.5), 14987.5 (no. 85: made 0.0 game 1217.8 draw 13769.7), 1582.1 (no. 84: made 0.0 game 621.8 draw 960.3), after 10.7 on hall
