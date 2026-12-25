@@ -1,0 +1,8 @@
+backT 9s -27.1,3.3: gave 11, put back 11, all as it was
+backT 9s 27.1,3.3: gave 8, put back 8, all as it was
+backT 9s 4.6,17.8: gave 6, put back 6, all as it was
+backT 9s -26.4,7.3: gave 10, put back 10, all as it was
+backT 9s -17.6,2.4: gave 4, put back 4, all as it was
+backT 9s about: 15 more gave, heaps 166/348 moving 0 recs 15
+backT 9s 39 hits gave; drove 216 s; in what's solid: {}; walked through 0, not 0
+backT 9s no errors
