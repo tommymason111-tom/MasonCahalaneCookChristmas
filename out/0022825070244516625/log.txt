@@ -6,3 +6,7 @@ X2c 68s old GARDEN 20 s, turning pictures 907 usual 10.0 one in 20 17.1 one in 1
 X2c 108s old SUIT AND FIGHT 40 s, turning suit on 12 ms, bad 3 pictures 1963 usual 10.0 one in 20 16.7 one in 100 22.5 worst 39 36 34 over 13.9 13.2% over 25 13 | gaps one in 100 45.7 worst 68
 X2c 125s new in 148 shaders, quality medium, headset true, version 2.128.0
 X2c 125s new opened after 17.1 s
+X2c 145s new FIRST 20 s, turning pictures 1529 usual 5.4 one in 20 8.7 one in 100 12.3 worst 19 19 18 over 13.9 0.5% over 25 0 | gaps one in 100 31.9 worst 44
+X2c 165s new GARDEN 20 s, turning pictures 1707 usual 4.9 one in 20 6.5 one in 100 7.6 worst 15 10 10 over 13.9 0.1% over 25 0 | gaps one in 100 23.6 worst 45
+X2c 205s new SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 3241 usual 5.5 one in 20 7.4 one in 100 8.6 worst 20 20 19 over 13.9 0.2% over 25 0 | gaps one in 100 23.7 worst 33
+X2c 205s PROBLEMS 1 warning sharper: strips could not be checked
