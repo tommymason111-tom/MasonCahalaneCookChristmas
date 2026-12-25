@@ -8,17 +8,17 @@
 //   still         you're stood still enough for a job that can't be cut up (after three seconds of moving about it has to be done anyway)
 //   ms(own, hz)   how much of the processor's time there is in it, after the hallway's own
 //   mb            how much can go to the graphics chip in it (megabytes)
-//   none          nothing at all for the chip in this one: you're moving. While there are cards still to pick (choosing) there's no hurry, so that goes on for six seconds together. Once you've picked
-//                 the last of them you're waiting for the door, and somebody who looks about the whole time would wait for ever: so after half a second of it, a little every few pictures
+//   none          nothing at all for the chip in this one: there are cards still to pick, you're moving, and one's just been late. (It was nothing for as long as you were moving. Then all of it was left till after
+//                 the last card, for anybody who never stood still, and they waited half a minute for the door. A quarter of a megabyte in each picture is a fraction of a thousandth of a second: it's the big pieces that show)
 //   choosing      are there cards still to pick? (vrwait.js says)
 //   out           how many shaders may be being made at once
 //   apart         how many pictures there have to be between one shader and the next
 //   shader()      one's been begun
 //   usual         how long a picture takes here with nothing at all going on behind it. Late means later than that: a headset that's a bit behind whatever we do isn't helped by holding back, and whoever's in it would wait for ever
 //   waited(t)     how long it is since the last card (or 0). The longer that is, the more each picture's given: a door that opens beats a perfect hallway
-const LEAST = 0.25, MOST = 6, HOLD = 3000, PATIENT = 6000, WAITING = 300;
+const LEAST = 0.25, MOST = 6, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export class Steady {
-  constructor() { this.stir = 0; this.was = null; this.mbs = 1.5; this.fine = 0; this.lateAt = -1e9; this.late = this.rested = false; this.quiet = 0; this.held = 0; this.free = 0; this.choosing = true; this.pickedAt = 0; this.tookAt = 0; this.usual = 0; this.idle = true; this.since = 99; this.dear = 0; this.n = { pictures: 0, late: 0, held: 0, dear: 0 }; }
+  constructor() { this.stir = 0; this.was = null; this.mbs = 2; this.fine = 0; this.lateAt = -1e9; this.late = this.rested = false; this.quiet = 0; this.held = 0; this.free = 0; this.choosing = true; this.pickedAt = 0; this.tookAt = 0; this.usual = 0; this.idle = true; this.since = 99; this.dear = 0; this.n = { pictures: 0, late: 0, held: 0, dear: 0 }; }
   // just come in (or been away): nothing at all for a moment
   hush(t, ms = 1100) { this.quiet = t + ms; this.was = null; this.stir = 0; }
   picture(t, gap, hz, head, hands = [], idle = false) {
@@ -36,18 +36,18 @@ export class Steady {
   }
   get moving() { return this.stir > 1; }
   shader() { this.since = 0; }
-  // (one at a time: whoever's told yes says so with took(). Moving about the whole time: one every so often, or it'd never be done. Often once you've picked your last card, and oftener the longer that is)
-  get still() { if (!this.moving) return true; const t = performance.now(), w = this.waited(t); return t - Math.max(this.held || t, this.tookAt) > (this.choosing ? HOLD : w < 3000 ? 500 : 120); }
+  // (one at a time: whoever's told yes says so with took(). Moving about the whole time: one every so often, or it'd never be done. Often, once you've picked your last card)
+  get still() { if (!this.moving) return true; const t = performance.now(), [first, then] = this.choosing ? [1500, 300] : [250, 60]; return this.held > 0 && t - this.held > first && t - this.tookAt > then; }
   took() { this.tookAt = performance.now(); }
   waited(t = performance.now()) { return this.pickedAt ? t - this.pickedAt : 0; }
-  get none() { if (!this.moving) return false; const t = performance.now(), m = this.held ? t - this.held : 0; if (this.choosing) return !(m > PATIENT && this.since > 40); const w = this.waited(t); return w < 3000 && (m < WAITING || this.n.pictures % 2 > 0); }
-  get mb() { if (this.choosing) return this.moving ? LEAST / 4 : this.mbs; const w = this.waited(), least = LEAST * (w < 3000 ? 1 : w < 6000 ? 2 : 4); return Math.max(least, this.moving ? Math.min(2, this.mbs / 2) : this.mbs); }
+  get none() { return this.choosing && this.moving && performance.now() - this.lateAt < 60; }
+  get mb() { if (this.choosing) return this.moving ? clamp(this.mbs / 4, LEAST, 0.5) : clamp(this.mbs, 1, MOST); const more = this.waited() > 3000 ? 2 : 1; return this.moving ? clamp(this.mbs / 2, more, 3) : clamp(this.mbs, 2 * more, MOST); }
   // (a shader's made by the browser's other half, the one that hands the pictures over, so on some headsets everything waits while it is. Where they've turned out dear: fewer, further apart)
-  get apart() { const w = this.waited(); return w > 6000 ? 1 : this.dear > 0.5 ? 6 : this.moving ? 4 : 1; }
-  // (and how many may be being made at once: the browser's other half has more than one pair of hands. One, till you've picked your last card; two after, if you're still)
-  get out() { return this.choosing || this.moving ? 1 : 2; }
-  // (sums fit in what's left of a picture once the hallway's drawn, whatever your head's doing: only the picture after one that was late gets less. Still choosing and moving about: half)
-  ms(own, hz) { const m = Math.min(8, Math.max(2.5, 1000 / Math.min(hz, 1000 / Math.max(1, this.usual)) - own - 4)); return performance.now() - this.lateAt < 100 || (this.moving && this.choosing) ? Math.max(2, m / 2) : m; }
+  get apart() { const dear = this.dear > 0.5; return this.choosing ? (dear ? 6 : this.moving ? 3 : 1) : dear && this.waited() < 6000 ? 2 : 1; }
+  // (and how many may be being made at once: the browser's other half has more than one pair of hands. One, while you're picking cards and moving about; more once you're waiting for the door)
+  get out() { return !this.choosing ? 3 : this.moving ? 1 : 2; }
+  // (sums fit in what's left of a picture once the hallway's drawn. Moving about: a little less, and less again just after one that was late)
+  ms(own, hz) { const m = clamp(1000 / Math.min(hz, 1000 / Math.max(1, this.usual)) - own - (this.moving ? 4.5 : 3), 2.5, 9); return this.moving && performance.now() - this.lateAt < 100 ? Math.max(2, m / 2) : m; }
   rest(t) {
     if (t < this.quiet) return true; if (this.late && !this.rested) { this.rested = true; return true; } this.rested = false;
     if (this.moving) { if (!this.held) this.held = t; this.free = 0; this.n.held++; } else if (++this.free > 30) this.held = 0; return false;
