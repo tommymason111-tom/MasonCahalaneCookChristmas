@@ -454,7 +454,7 @@ function pullCracker(it) {
 
 // THE NEIGHBOURS (npc.js): fetched the first time you're out of doors in Free Roam, and nothing at all till then
 let npc = null, npcAsked = false; const everyone = () => (npc && npc.all.length ? npc.all : cast);
-function wakeNpc() { if (room.indoors && room.indoors(player.head.x, player.head.z)) return; npcAsked = true; import('./npc.js').then(m => { if (!W.dead) npc = game.npc = XM.npc = new m.Neighbours(game, { mode: () => SEL.mode, car: () => driving && driving.driving ? driving.now : null }); }).catch(e => console.warn('neighbours', e)); }
+function wakeNpc() { if (room.indoors && room.indoors(player.head.x, player.head.z)) return; npcAsked = true; import('./npc.js').then(m => { if (!W.dead) npc = game.npc = XM.npc = new m.Neighbours(game, { mode: () => SEL.mode, car: () => driving && driving.driving ? driving.now : null, cars: () => driving ? driving.cars : null, bump: (v) => driving && driving.bump(v) }); }).catch(e => console.warn('neighbours', e)); }
 // A PROPER GAME OF POOL (poolgame.js): fetched once you're by the clubhouse's table
 let pool = null, poolAsked = false;
 function wakePool() { poolAsked = true; import('./poolgame.js').then(m => { if (!W.dead) pool = game.pool = XM.pool = new m.PoolMatch(game); }).catch(e => console.warn('the pool game', e)); }

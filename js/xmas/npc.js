@@ -1,14 +1,15 @@
 // THE NEIGHBOURS: made-up people about the park and in the clubhouse (npc_people.js says who they are and what they say). They're the same kind of thing as the
 // family (a SquadMember: the same walk, seats, hands and ragdoll), so they can be grabbed, dragged, flung, clouted and handed things just as the family can.
 //
-//   npc = new Neighbours(g, o)      g: main.js's game; o: { mode(), car() }
+//   npc = new Neighbours(g, o)      g: main.js's game; o: { mode(), car(), cars(): the family's, wherever they've been left, bump(v): the car you're in has hit something }
 //   npc.update(dt)                  every picture (main.js, after the family)
 //   npc.on, npc.all                 whichever of them are here just now; and them and the family together (for whatever can be done to anybody)
 //   npc.canGive(it), npc.give(it)   somebody in front of you who'd take what you're holding (their name); and it's handed over
 //   npc.bang(at, loud)              a loud noise: they jump
+//   npc.walkers                     whoever's out for a walk round the park (walkers.js): the same people, but on the move. And npc.cars(): anybody the car you're in runs into
 //
 // NOBODY'S THERE TILL YOU ARE. While you're in the house there's nobody and nothing's worked out. Out of doors, twice a second, whoever's place is near you is fetched, one at a
-// time, and fades in; past sixty metres they're gone again, memory and all. Five at once at the most on a phone or a headset (six in the clubhouse, where there's nothing else to draw).
+// time, and fades in; past sixty metres they're gone again, memory and all. Six at once at the most on a phone or a headset, whoever's out walking and all.
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { SquadMember, SQUAD } from '../squad.js';
@@ -23,6 +24,7 @@ import { CLUB, clubWorld, PEOPLE as CLUBSPOTS } from '../levels/clubspec.js';
 import { FAMILY } from './family.js';
 import { PEOPLE, STREET, TALKS } from './npc_people.js';
 import { PoolGame, pose as over, cue as along, down } from './npc_pool.js';
+import { Walkers } from './walkers.js'; import { ANYBODY } from './walkers_people.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _h = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const AT = './assets/folk/', IN = 42, OUT = 60, pace = () => (Ragdoll.pace ? Ragdoll.pace() : null), rnd = (a, b) => a + Math.random() * (b - a), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), pick = (L) => L[Math.floor(Math.random() * L.length)];
@@ -64,7 +66,7 @@ class Local extends SquadMember {
     this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this);
   }
   // ---- words
-  line(bank) { const L = this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }
+  line(bank) { const L = bank === 'up' && this.how === 'car' && (this.P.lines.ran ? Math.random() < 0.6 && this.P.lines.ran : ANYBODY.ran) || this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }
   fill(t, who = '') { return t.replace(/\{you\}/g, this.N.you).replace(/\{who\}/g, who); }
   speak(bank, pri = 3, who = '') { const L = this.P.lines[bank]; if (!L || !L.length) return false; const ok = this.say(this.fill(this.pickFrom(L), who), pri); if (ok) this.saidT = this.N.t; return ok; }
   // ---- sat down: the clubhouse's seats aren't the house's, so how high they are comes with the place (Neighbours.seat)
@@ -144,7 +146,7 @@ export class Neighbours {
     this.g = g; this.o = o; this.t = 0; this.on = []; this.all = []; this.mem = new Map(); this.shapes = new Map(); this.due = this.lodDue = 0; this.inT = 0; this.busy = null; this.run = {}; this.quiet = 0; this.talkDue = 12; this.scare = 0; this.scene2 = null; this.shots = 1e9; this.was = V(); this.speed = 0; this.ctx = { head: null, mouth: null, fwd: null };
     const park = g.room.park, b = g.room.bounds; this.bounds = park && park.outer ? { ...b, x0: park.outer.x0, x1: park.outer.x1, z0: park.outer.z0, z1: park.outer.z1 } : b; if (park) this.fences();
     this.who = (park ? PEOPLE : STREET).map(P => ({ P, spot: this.spotOf(P), about: Math.random() < (P.odds ?? 1), roll: rnd(120, 260), wait: 0 }));
-    const me = FAMILY[g.me]; this.you = me ? (g.me === 'joan' ? 'Joan' : me.name) : 'you'; LIVE = this; this.game = new PoolGame(this);
+    const me = FAMILY[g.me]; this.you = me ? (g.me === 'joan' ? 'Joan' : me.name) : 'you'; LIVE = this; this.game = new PoolGame(this); this.walkers = park ? new Walkers(this) : null;
   }
   // The house's physics has a wall right round Nan's plot, going on for ever each way: two hundred metres off, by the pool, somebody falling over would be on the wrong side of
   // it, and thrown back towards the house. So those walls (not the ground) are nothing to do with the neighbours
@@ -169,16 +171,17 @@ export class Neighbours {
       // (behind you, or well off: worked out every third picture, with the time saved up, as the family are)
       const dx = c.pos.x - h.x, dz = c.pos.z - h.z, d = c.off = Math.hypot(dx, dz), f = X.fwd, seen = d < 3 || !f || (dx * f.x + dz * f.z) / (d * (Math.hypot(f.x, f.z) || 1)) > 0.25; c.late += dt; if (!c.down && c.rag.mode === 'anim' && !c.have && (!seen || d > 22) && ++c.skip % 3 && c.late < 0.15) continue; const k = Math.min(0.12, c.late); c.late = 0; c.skip = 0; c.update(k, X); if (!c.down) this.mind(c, k, h, d);
       const hd = c.headPos(_h), v = c.tag; v.visible = c.faded === 1 && !c.bubble.visible && d < 9 && d > 0.6; if (v.visible) v.position.set(hd.x, hd.y + 0.27, hd.z); }
+    if (this.walkers) this.walkers.update(dt); this.cars(dt);
     const CL = g.room.park && g.room.park.club; if (CL) this.game.update(dt, CL.near ? CL.pool : null); this.hands(h); this.chats(dt, h);
   }
   // twice a second: who should be here?
   think(h) {
     const g = this.g, R = g.room, roam = this.o.mode() === 'roam'; if (!roam) { if (this.on.length || this.busy) this.clear(); return; }
     if (R.indoors && R.indoors(h.x, h.z)) { this.inT += 0.5; if (this.inT > 15 && (this.on.length || this.busy)) this.tidy(R); return; } this.inT = 0;
-    const club = R.park && R.park.club, inClub = !!(club && club.near && club.inside(h.x, h.z)), most = this.lite ? (inClub ? 6 : 5) : 9; _L.length = 0;
-    for (const w of this.who) { const s = w.spot, c = w.c; w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : 0); if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
-      if (c) { const d = Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
-      else if (!w.about || w.wait > 0 || w.d > (s.club ? 26 : IN) || (s.club && !(club && club.near && club.inside(s.x, s.z)))) continue; let i = 0; while (_L[i] && _L[i].d - (_L[i].c ? 4 : 0) <= w.d - (c ? 4 : 0)) i++; _L.splice(i, 0, w); }
+    const club = R.park && R.park.club, inClub = !!(club && club.near && club.inside(h.x, h.z)), W = this.walkers, most = (this.lite ? inClub || W && !(g.dream && g.dream.on) ? 6 : 5 : W ? 12 : 9); _L.length = 0; if (W) W.think(h);
+    for (const w of this.who) { const s = w.spot, c = w.c; w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : 0); if (w.out) { if (w.rest) { if (c && !c.down) c.fadeTo = 0; continue; } if (!inClub) w.d = Math.min(w.d, 14); } if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
+      if (c) { const d = w.out ? 0 : Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
+      else if (!w.about || w.wait > 0 || w.d > (s.club ? 26 : IN) || (w.out && s.x > 9e5) || (s.club && !(club && club.near && club.inside(s.x, s.z)))) continue; let i = 0; while (_L[i] && _L[i].d - (_L[i].c ? 4 : 0) <= w.d - (c ? 4 : 0)) i++; _L.splice(i, 0, w); }
     _L.forEach((w, i) => { const c = w.c; if (c) { if (i >= most && !c.down && !c.have && (c.off > 5 || inClub)) c.fadeTo = 0; else if (i < most && c.fadeTo === 0 && c.faded > 0) c.fadeTo = 1; } });
     if (!this.busy && this.speed < 9) for (let i = 0; i < Math.min(most, _L.length); i++) if (!_L[i].c) { if (this.on.length < most) this.bring(_L[i]); break; }
   }
@@ -220,7 +223,7 @@ export class Neighbours {
   // ---------------------------------------------------------------- WHAT'S ON THEIR MIND: you
   mind(c, dt, h, d) {
     const M = c.mem, in_ = c.home.club, far = in_ ? 5 : 7.5, car = this.o.car && this.o.car(), me = this.g.me; if (M.sore > 0 && this.t - M.soreT > 75) M.sore = 0;
-    if (car) { const f = this.g.player.fwd, sp = this.speed; if (d < 3.4 && sp > 1.5 && this.t - (c.dodge || -9) > 4 && !c.seated) { c.dodge = this.t; c.speak('car', 5); const s = Math.sign((c.pos.x - h.x) * f.z - (c.pos.z - h.z) * f.x) || 1; c.faceYaw = null; c.goTo(c.pos.x + f.z * s * 1.9, c.pos.z - f.x * s * 1.9, 1.7); } else if (d < 16 && this.t - (c.waved || -99) > 25) { c.waved = this.t; c.wave(); this.look(c, h, 3); if (this.quiet <= 0 && c.speak('wave', 3)) this.quiet = 4; } return; }
+    if (car) { const f = this.g.player.fwd, sp = this.speed; if (Math.abs(car.v) > 3) { if (!c.seated && this.coming(c, car)) return; } else if (d < 3.4 && sp > 1.5 && this.t - (c.dodge || -9) > 4 && !c.seated) { c.dodge = this.t; c.speak('car', 5); const s = Math.sign((c.pos.x - h.x) * f.z - (c.pos.z - h.z) * f.x) || 1; c.faceYaw = null; c.goTo(c.pos.x + f.z * s * 1.9, c.pos.z - f.x * s * 1.9, 1.7); } else if (d < 16 && this.t - (c.waved || -99) > 25) { c.waved = this.t; c.wave(); this.look(c, h, 3); if (this.quiet <= 0 && c.speak('wave', 3)) this.quiet = 4; } return; }
     if (d < far) { M.seen = this.t; if (!(c.lookUntil > c.t && c.lookAt !== h)) { c.lookAt = h; c.lookUntil = c.t + 0.6; } }
     if (d > far + 3) c.met = c.met && this.t - c.met < 30 ? c.met : 0;      // (well off for a while: they'll say hello again)
     if (c.state !== 'idle' && c.state !== 'walk' || c.have || c.faded < 1) return;
@@ -229,6 +232,22 @@ export class Neighbours {
     // (something in your hand, held out near them: a hand comes out for it)
     const it = this.held(), want = !!it && d < (c.seated ? 1.5 : 1.9) && this.facing(c, h) > 0.75; c.holdT = clamp(c.holdT + (want ? dt * 2.4 : -dt * 3), 0, 1);
   }
+  // the car's coming straight at them: one in three has the sense to jump for it, and the rest stand there with their arms up
+  coming(c, car) { const s = Math.sin(car.ry), k = Math.cos(car.ry), g = Math.sign(car.v), dx = c.pos.x - car.x, dz = c.pos.z - car.z, lx = dx * k - dz * s, tti = ((dx * s + dz * k) * g - car.C.L / 2) / Math.abs(car.v); if (tti < 0 || tti > 1.5 || Math.abs(lx) > car.C.W / 2 + 0.7 || c.down) return false;
+    if (this.t - (c.sawT || -9) > 4) { c.sawT = this.t; c.jumpy = Math.random() < 0.34; this.look(c, this.g.player.head, 1.6); c.speakT = 0; c.speak('car', 5); if (!c.jumpy && c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; if (c.w) c.w.hold = 1.6; } }
+    if (tti < 0.95 && !(c.dodging > this.t)) { if (c.jumpy) { const m = Math.sign(lx) || 1; c.dodging = this.t + 1.3; c.faceYaw = null; c.jumpT = 0.4; c.goTo(c.pos.x + k * m * 2.6, c.pos.z - s * m * 2.6, 3.4); } else if (c.jumpT <= 0) c.jumpT = 0.5; } return true; }
+  // THE CAR YOU'RE IN, AND ANYBODY IN FRONT OF IT: over the bonnet they go if you're shifting, out of the way if you're only creeping, and nobody's ever under it. They're up again after with
+  // something to say. (The family are left alone: the car stops for them, drive.js hold())
+  cars(dt) {
+    const me = this.o.car && this.o.car(); if (!me) return; const s = Math.sin(me.ry), k = Math.cos(me.ry), C = me.C, v = me.v, w = Math.abs(v), g = Math.sign(v) || 1;
+    for (const c of this.on) { if (c.faded < 0.5 || c.state === 'grabbed' || c.gone) continue; const dx = c.pos.x - me.x, dz = c.pos.z - me.z; if (dx * dx + dz * dz > 25) continue; const lx = dx * k - dz * s, lz = dx * s + dz * k, inside = Math.abs(lx) < C.W / 2 + 0.28 && Math.abs(lz) < C.L / 2 + 0.3;
+      if (inside && w > 3.2 && lz * g > 0 && c.pos.y < 1.5 && this.t - (c.ranT || -9) > 0.7) { c.ranT = this.t; const m = Math.sign(lx) || 1, p = Math.min(15, w * 0.85), side = m * (0.12 + 0.3 * Math.random()), up = c.rag.mode === 'ragdoll' ? 2.6 : Math.min(6.2, 2.6 + 0.22 * p); if (c.launch(_c.set((s * g + k * side) * p, up, (k * g - s * side) * p), 'car')) { me.v *= 0.93; this.o.bump && this.o.bump(1.6); this.g.sfx('bonk', c.pos, 0.9); this.g.words.show(pick(['BONK!', 'BOSH!', 'WALLOP!', 'WHOOPS!', 'BOINK!']), c.headPos(V()).add({ x: 0, y: 0.35, z: 0 }), '#ffd400', 0.26, 1.1); } }
+      if (c.rag.mode === 'ragdoll') for (const q of c.rag.list) this.off_(me, s, k, q.body.position, q.body.velocity, q.radius || 0.08);
+      else if (inside && !c.seated) { const m = Math.sign(lx) || 1, n = (C.W / 2 + 0.3 - Math.abs(lx)) * m, z = Math.abs(lz) > C.L / 2 - 0.35 && w < 0.5 ? (C.L / 2 + 0.3 - Math.abs(lz)) * Math.sign(lz) : 0, r = c.rag.root, q = Math.min(1, dt * 12); if (z) { r.x += s * z * q; r.z += k * z * q; } else { r.x += k * n * q; r.z -= s * n * q; } } } }
+  // (one part of somebody who's flying or lying there: on top of the car it slides off, beside it it's pushed clear)
+  off_(o, s, c, p, v, r) { const dx = p.x - o.x, dz = p.z - o.z, lx = dx * c - dz * s, lz = dx * s + dz * c, a = o.C.W / 2 - 0.06 + r - Math.abs(lx), b = o.C.L / 2 - 0.06 + r - Math.abs(lz); if (a <= 0 || b <= 0) return; const y = p.y - (o.y || 0), top = lz > 0.8 ? 1.0 : 1.55, mx = Math.sign(lx || 1), mz = Math.sign(lz || 1); if (y > top + r) return;
+    if (y > top - 0.3 && v.y < 0.5) { p.y = (o.y || 0) + top + r; if (v.y < 0) v.y *= -0.2; v.x += mx * c * 0.12; v.z -= mx * s * 0.12; return; }
+    const by = a < b, d = Math.min(by ? a : b, 0.12), nx = by ? mx * c : mz * s, nz = by ? -mx * s : mz * c, n = v.x * nx + v.z * nz, go = by ? 0.6 : Math.max(0.6, o.v * mz); p.x += nx * d; p.z += nz * d; if (n < go) { v.x += nx * (go - n); v.z += nz * (go - n); } }
   look(c, at, s) { c.lookAt = at; c.lookUntil = c.t + s; }
   facing(c, h) { const f = this.g.player.fwd, x = c.pos.x - h.x, z = c.pos.z - h.z; return (x * f.x + z * f.z) / ((Math.hypot(x, z) || 1) * (Math.hypot(f.x, f.z) || 1)); }
   // ---- something's happened to one of them: remembered, and the others have something to say about it
