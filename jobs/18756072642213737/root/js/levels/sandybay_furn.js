@@ -2,6 +2,8 @@
 // merged by the Kit). Everything's built at floor level (y = 0); the house lifts the lot on to its raised floor.
 // Faces: ry is the way a piece faces (0 = toward +z), as the Kit's chairs (theirs: 0 = toward -z; noted where used).
 import * as THREE from 'three';
+import { archway } from './joinery.js';
+import { ARCH } from './sandybay_looks.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph, cyl } from '../geo.js';
 import { mould } from './frame.js';
@@ -414,12 +416,7 @@ export function towelRail(k, axis, c, a, d, { w = 0.5, y0 = 0.25, h = 1.1, towel
 }
 // a white door lining and architrave round an inner doorway (both faces of a wall t thick): axis 'x' = the wall runs along
 // x at z = c; s0..s1 the opening, top the lintel
-export function architrave(k, axis, c, s0, s1, top, t = 0.1, { col = WHITE } = {}) {
-  const B = (ww, hh, dd, aa, y, off) => axis === 'x' ? k.box(ww, hh, dd, aa, y, c + off, col) : k.box(dd, hh, ww, c + off, y, aa, col);
-  B(0.02, top, t + 0.004, s0 + 0.01, top / 2, 0); B(0.02, top, t + 0.004, s1 - 0.01, top / 2, 0); B(s1 - s0, 0.02, t + 0.004, (s0 + s1) / 2, top - 0.01, 0);   // the lining
-  for (const side of [-1, 1]) { const off = side * (t / 2 + 0.008);
-    B(0.07, top + 0.07, 0.016, s0 - 0.035, (top + 0.07) / 2, off); B(0.07, top + 0.07, 0.016, s1 + 0.035, (top + 0.07) / 2, off); B(s1 - s0 + 0.14, 0.07, 0.016, (s0 + s1) / 2, top + 0.035, off); }
-}
+export function architrave(k, axis, c, s0, s1, top, t = 0.1, { col = WHITE } = {}) { archway(k, axis, c, s0, s1, top, t, col, ARCH); }
 // a white socket (double) or light switch on a wall face (axis 'x' = the wall along x at z = c, d = the room side)
 export function socket(k, axis, c, a, y, d, { sw = false, dbl = true } = {}) {
   const B = (ww, hh, t, aa, yy, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, yy, c + d * off, col) : k.box(t, hh, ww, c + d * off, yy, aa, col);
