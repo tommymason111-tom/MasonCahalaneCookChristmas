@@ -1,2 +1,20 @@
 n4m 16s SAYS sharper: strips could not be checked
 n4m 27s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":12941}
+n4m 41s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+n4m 49s 
+folk ["barry stood -9.7,0.9,-28.3","olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5"]
+SAID 🔒 Locked. Click the window to smash it, or press C to yank the door / Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+n4m 50s 
+bang outside, somebody in there {"n":312,"hit":24} the other way {"n":312,"hit":24} both in there, and safe {"n":312,"safe":0} ms 0.005 0.30
+in there ["olive","marge","clive","cyril","queenie"]
+real people in there, bangs outside 115 thrown 23
+and in there 4
+things in there before {"chairsOut":3,"moved":0,"tipped":0,"bitsFlying":9,"bitsAway":9,"broken":0,"tables":8,"swaying":12,"down":["olive"]} after 40 bangs outside {"chairsOut":9,"moved":11,"tipped":11,"bitsFlying":3,"bitsAway":23,"broken":4,"tables":11,"swaying":19,"down":["olive","marge"]}
+police shots at somebody in there 300 went through 0
+arm through a wall {"n":600,"poked":12,"wrong":0}
+n4m 64s 
+facing it 1.00
+cars driven at it {"n":48,"cars":0,"through":0,"deepest":0}
+SAID 🚗 SOMEBODY'S CAR / 🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family / Left click fires, right click aims. X puts it away / Tap Q for the next gun, hold it for the wheel / Want to go faster? Press T for TURBO / Ten seconds out of their sight and you've lost them / You can get out and run for it: C
+n4m 64s errors 0
+n4m 64s PROBLEMS 1 warning sharper: strips could not be checked
