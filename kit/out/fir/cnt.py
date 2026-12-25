@@ -1,2 +1,2 @@
-import json,sys
-j=json.load(open('tools/things/sets_out.json')); print(str(j)[:300])
+import gzip,struct,json
+b=gzip.open('assets/things/tewkes.geo.tex').read(); n=struct.unpack('<I',b[:4])[0]; j=json.loads(b[4:4+n]); r=j['things']['out-spruce']; print(str(r)[:600])
