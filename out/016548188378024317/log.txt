@@ -1,0 +1,8 @@
+n_barq 11s SAYS sharper: strips could not be checked
+n_barq 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":10631}
+n_barq 39s 
+bar here board true
+wrist {"t":"Mojito","l":"Get a tall glass","s":"On the cloth with the clean glasses. Reach out (or point at it) and squeeze.","n":1,"of":8}
+put away false null
+n_barq 39s errors 0
+n_barq 39s PROBLEMS 1 warning sharper: strips could not be checked
