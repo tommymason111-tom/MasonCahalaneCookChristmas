@@ -9,19 +9,20 @@ import { canAstc } from './famtex.js';
 import { antialias } from './quality.js';
 import PACKS from './thingpacks.js';
 import { fetch } from './line.js';      // (each in its turn)
-import { sharper, unzip } from './sharper.js';
+import { sharper, unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
 import { makeWindy, windWeights, windDepth } from './wind.js';
 import { careful } from './xmas/blackbox.js';
 
 const BASE = './assets/things/', at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : ''), FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, ID = 'out-spruce', LIGHT = [1.62, 1.55, 1.12];
-const get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(at(f)); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } } throw err; };
-const open = async (blob) => { const buf = await unzip(blob), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }, levels = (F) => F.j.levels.map(([width, height, k, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + F.j.at[k], l) }));
+const get = (f) => once(at(f), async () => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(at(f)); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } } throw err; });
+const open = (blob) => unzipped(blob, async () => { const buf = await unzip(blob), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }), levels = (F) => F.j.levels.map(([width, height, k, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + F.j.at[k], l) }));
 let P = null, ON = null;      // (what's been fetched: its shape and its pictures; the one that's up)
 const setUp = (t) => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.userData.keep = true; t.needsUpdate = true; return t; };
 export function start(place) { if (place !== 'tewkes' || P) return; const me = P = { F: null, t: null }, small = canAstc();
   me.in = (async () => { const F = await open(await get('fir-street.tex')); if (small) { const lv = me.lo = levels(F); me.block = F.j.block; me.t = setUp(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[me.block])); if (!careful()) me.hi = 'later'; } me.F = F; })();
   me.pic = small ? me.in : (async () => { await me.in; me.t = setUp(new THREE.Texture(await createImageBitmap(await get('fir-street.webp'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))); })();
   me.in.catch(e => { console.warn('the spruce', e); if (P === me) P = null; }); me.pic.catch(() => {}); }
+export const ready = async (place) => { if (place !== 'tewkes' || !canAstc()) return; for (const f of ['fir-street.tex']) await open(await get(f)); };      // (another house's, fetched and unzipped and no more: spare.js)
 export const load = async (place) => { ON = null; if (place !== 'tewkes') return; start(place); if (P) await Promise.race([P.in.catch(() => {}), new Promise(r => setTimeout(r, 9000))]); };      // (nine seconds at most: then it's the tree there was before)
 export const has = (id) => id === ID && !!(P && P.F);
 export const pictures = async () => { const me = P, on = ON; if (!on || on.t) return; if (me) await me.pic.catch(() => {}); if (me && me.t) { on.t = me.t; on.mesh.material.map = on.mesh.customDepthMaterial.map = me.t; on.mesh.material.needsUpdate = on.mesh.customDepthMaterial.needsUpdate = true; on.old.fine(); } else { on.mesh.removeFromParent(); on.old.back(); if (ON === on) ON = null; } };
