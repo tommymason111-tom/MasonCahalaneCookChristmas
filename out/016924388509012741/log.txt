@@ -1,0 +1,11 @@
+nx_vr 11s in
+nx_vr 11s start [2.85,2.25,-0.75]
+nx_vr 13s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":77}
+nx_vr 14s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 16s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 18s a sweet {"n":77,"at":"sweet","held":"minihero","n2":76,"eaten":true,"after":0,"wrap":1}
+nx_vr 19s several [["minihero","minihero","minihero"],73]
+nx_vr 22s tip it up {"was":73,"left":29,"bits":26}
+nx_vr 23s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 33s radar {"asks":["ask","5.5","0.88"],"taken":[true,"ta","nibble","0.3"],"after":["",null,"wander"],"said":["joan: Is that my tin? Wait for me!","karen: I did three houses this week. Three. And then I came home and did mine.","sophie: Jimmy, stop playing on your phone. Oh, it's a Switch. Same thing.","joan: I shouldn't, really. But I will, if you're offering.","joan: Mmm! Merry Christmas, sweetheart.","michael: Here he is! Hand."]}
+nx_vr 33s PROBLEMS 1 warning sharper: strips could not be checked
