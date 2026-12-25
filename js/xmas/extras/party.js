@@ -30,26 +30,27 @@ export default class Party {
 
   async load() {
     if (!this.at) return; const g = this.g, A = this.at; this.song = new Song(this.E.o.carols);
-    this.button(); await this.E.ready(this.btn); if (this.gone) return; for (const _ of this.makingBall()) { await picture(); if (this.gone) return; } await new Promise(r => setTimeout(r, 30)); if (this.gone) return; this.makeSpots(); await picture(); if (this.gone) return;
+    for (const _ of this.button()) { await picture(); if (this.gone) return; } await this.E.ready(this.btn); if (this.gone) return; for (const _ of this.makingBall()) { await picture(); if (this.gone) return; } await new Promise(r => setTimeout(r, 30)); if (this.gone) return; this.makeSpots(); await picture(); if (this.gone) return;
     for (const o of [this.rig, this.spots]) { o.visible = true; const p = this.E.ready(o); o.visible = false; await p; if (this.gone) return; }
     const Z = A.room, lights = (g.room.kitLights && g.room.kitLights.lights) || []; this.lounge = lights.filter(L => { const p = L.l.position; return !L.flicker && !L.only && p.x > Z.x0 - 0.3 && p.x < Z.x1 + 0.3 && p.z > Z.z0 - 0.3 && p.z < Z.z1 + 0.3; }); this.amb = g.scene.children.find(o => o.isAmbientLight);
     this.press = new Press(g.room, { at: new THREE.Vector3(A.btn[0], A.btn[1], A.btn[2]).addScaledVector(this.out, 0.012 * BIG), out: this.out, r: 0.078 * BIG, deep: 0.036 * BIG, reach: 4, tap: 0.12, player: g.player, live: () => !this.E.calm, on: () => this.hit() });
   }
 
   // ---------------------------------------------------------------- the button
-  button() {
+  // (a piece to a picture: all of it at once was one late picture just after you'd come in)
+  *button() {
     const A = this.at, B = this.btn = new THREE.Group(); B.position.set(A.btn[0], A.btn[1], A.btn[2]); B.rotation.y = A.btn[3]; B.scale.setScalar(BIG); this.out = new THREE.Vector3(Math.sin(A.btn[3]), 0, Math.cos(A.btn[3]));
     const tint = (geo, c) => { const n = geo.attributes.position.count, a = new Float32Array(n * 3), q = new THREE.Color(c); for (let i = 0; i < n; i++) q.toArray(a, i * 3); geo.setAttribute('color', new THREE.BufferAttribute(a, 3)); geo.deleteAttribute('uv'); return geo.index ? geo.toNonIndexed() : geo; };
     // the plate: brushed gold with round corners and a bevel, a black well in the middle of it, a chrome ring, and a screw in each corner
     const S = 0.098, R = 0.022, s = new THREE.Shape(); s.moveTo(-S + R, -S); s.lineTo(S - R, -S); s.absarc(S - R, -S + R, R, -Math.PI / 2, 0); s.lineTo(S, S - R); s.absarc(S - R, S - R, R, 0, Math.PI / 2); s.lineTo(-S + R, S); s.absarc(-S + R, S - R, R, Math.PI / 2, Math.PI); s.lineTo(-S, -S + R); s.absarc(-S + R, -S + R, R, Math.PI, Math.PI * 1.5);
-    const plate = new THREE.ExtrudeGeometry(s, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 3, curveSegments: 8 }); plate.translate(0, 0, 0.004);
+    const plate = new THREE.ExtrudeGeometry(s, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 3, curveSegments: 8 }); plate.translate(0, 0, 0.004); yield;
     const parts = [tint(plate, 0xd8a63e)], round = (P, n) => { const q = new THREE.LatheGeometry(P.map(p => new THREE.Vector2(p[0], p[1])), n); q.rotateX(Math.PI / 2); return q; };
-    parts.push(tint(round([[0.0865, 0.0155], [0.084, 0.024], [0.079, 0.0275], [0.0745, 0.024], [0.0715, 0.014]], 48), 0xf2f2f6), tint(round([[0.072, 0.0165], [0.0001, 0.0165]], 32), 0x1a0508));
+    parts.push(tint(round([[0.0865, 0.0155], [0.084, 0.024], [0.079, 0.0275], [0.0745, 0.024], [0.0715, 0.014]], 48), 0xf2f2f6), tint(round([[0.072, 0.0165], [0.0001, 0.0165]], 32), 0x1a0508)); yield;
     for (const x of [-1, 1]) for (const y of [-1, 1]) { const q = round([[0.0062, 0], [0.004, 0.003], [0.0001, 0.0035]], 14); q.translate(x * 0.083, y * 0.083, 0.0158); parts.push(tint(q, 0xf4e2b0)); const c = new THREE.BoxGeometry(0.009, 0.0014, 0.0008); c.rotateZ(x * y * 0.7); c.translate(x * 0.083, y * 0.083, 0.0195); parts.push(tint(c, 0x6a4a14)); }
-    B.add(new THREE.Mesh(mergeGeometries(parts), new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a7a5a })));
+    B.add(new THREE.Mesh(mergeGeometries(parts), new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a7a5a }))); yield;
     // the dome: red plastic with a lamp behind it, and what it is written on it
-    const P = [[0.0705, -0.012], [0.0705, 0.006], [0.0685, 0.0115]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; P.push([0.0675 * Math.cos(a) + 0.0001, 0.0125 + 0.0125 * Math.sin(a)]); } const dome = round(P, 48); { const p = dome.attributes.position, u = dome.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, 0.5 + p.getX(i) / 0.142, 0.5 + p.getY(i) / 0.142); }
-    const c = document.createElement('canvas'); c.width = c.height = 512; { const g = c.getContext('2d'); g.scale(2, 2); this.face(g); } const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const P = [[0.0705, -0.012], [0.0705, 0.006], [0.0685, 0.0115]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; P.push([0.0675 * Math.cos(a) + 0.0001, 0.0125 + 0.0125 * Math.sin(a)]); } const dome = round(P, 48); { const p = dome.attributes.position, u = dome.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, 0.5 + p.getX(i) / 0.142, 0.5 + p.getY(i) / 0.142); } yield;
+    const c = document.createElement('canvas'); c.width = c.height = 512; { const g = c.getContext('2d'); g.scale(2, 2); this.face(g); } const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; yield;
     this.domeM = new THREE.MeshPhongMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.35, shininess: 120, specular: 0x9a8080 }); this.dome = new THREE.Mesh(dome, this.domeM); this.dome.position.z = 0.018; B.add(this.dome);
     // little bulbs all the way round it, chasing each other when you're near
     const n = 16, I = this.bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0046, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }), n), m = new THREE.Matrix4(); for (let i = 0; i < n; i++) { const a = i / n * TAU + TAU / 32, e = 0.0915; m.makeTranslation(Math.cos(a) * e, Math.sin(a) * e, 0.0165); I.setMatrixAt(i, m); I.setColorAt(i, _c.setHex(0x6a4a20)); } I.computeBoundingSphere(); B.add(I);
