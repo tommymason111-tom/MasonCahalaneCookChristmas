@@ -602,6 +602,8 @@ function hero(anim) {
 // each person's face (rendered from their own 3D model: tools/faces.html), over their emoji in case it doesn't load
 const face = (id) => `<img class="face" src="./assets/faces/${id}.png" alt="" draggable="false" onerror="this.remove()">${FAMILY[id].emoji}`;
 const card = (x, on, extra = '', i = 0, txt = x.desc) => `<button class="bc deal${on ? ' sel' : ''}${extra ? ' off' : ''}" data-id="${x.id}" style="--i:${i}" ${extra}><span class="art">${ART[x.id] || ''}</span><span class="txt"><b>${x.ico} ${x.name}</b>${x.sub ? `<u>${x.sub}</u>` : ''}<i>${txt}</i></span></button>`;
+// (each house's own photo over its little drawing, the same one as on the headset's cards: fetched once this screen's up, and the drawing stays if it can't be)
+PLACES.forEach(p => { ART[p.id] += `<img class="pic" src="./assets/menu/${p.id}.jpg" alt="" decoding="async" draggable="false" onload="this.classList.add('in')" onerror="this.remove()">`; });
 function drawWhere() { $('#where-list').innerHTML = PLACES.map((p, i) => card(p, p.id === sel.place, '', i)).join(''); }
 function drawWhat() {
   $('#what-list').innerHTML = MODES.map((m, i) => { const off = m.noJoan && sel.me === 'joan';
