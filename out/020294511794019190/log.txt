@@ -1,0 +1,6 @@
+fvL_pc 42s built
+fvL_pc 60s 0 sandybay picture 31824 turned 38384 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":199,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":308,"textures":217}}
+fvL_pc 118s 1 tewkes picture 33475 turned 42294 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":599,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":344,"textures":220}}
+fvL_pc 130s 2 sandybay picture 43534 turned 42806 moves {"at":"sandybay","pointed":[560,320,""],"look":true,"frame":1003,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":275,"textures":216}}
+fvL_pc 162s 3 tewkes picture 42806 turned 42806 THE SAME: STUCK {"at":"tewkes","pointed":[560,320,""],"look":true,"frame":1565,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":319,"textures":228}}
+fvL_pc 194s 4 sandybay picture 43534 turned 42806 moves {"at":"sandybay","pointed":[560,320,""],"look":true,"frame":2013,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":277,"textures":215}}
