@@ -1,0 +1,8 @@
+fb4 13s FAILED page.evaluate: TypeError: RM.fire.update is not a function
+    at room.update (http://localhost:42809/js/levels/tewkes.js?v=f0ac5ef7a5:327:145)
+    at room.update (http://localhost:42809/js/levels/sandybay_garden.js?v=360b88813c:121:35)
+    at frame (http://localhost:42809/js/xmas/main.js?v=1052ed19
+fb4 13s PROBLEMS 53 warning sharper: strips could not be checked
+   error frame TypeError: RM.fire.update is not a function
+    at room.update (http://localhost:42809/js/levels/tewkes.js?v=f0ac5ef7a5:327:145)
+    at room.update (http://localhost:42809/js/levels/sandybay_garden.js?v=360b88813c:
