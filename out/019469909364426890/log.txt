@@ -1,6 +1,0 @@
-Wlightoff 13s   off: headset off: page shows  body 
-Wlightoff 32s off ok: karen sandybay hangry, in 11720 ms; there at once 8; {"me":"karen","SEL":["karen","sandybay","hangry"],"mode":"hangry","modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":null,"det":[1,null],"kids":548,"light":8,"bodies":null,"xr":false,"cls":"hangry-on ready","progs":150,"tex":339,"geo":434,"obj":""}
-Wlightoff 48s   offlast: headset off: page shows  body 
-Wlightoff 67s offlast ok: karen tewkes hangry, in 13713 ms; there at once 8; {"me":"karen","SEL":["karen","tewkes","hangry"],"mode":"hangry","modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":null,"det":[1,null],"kids":422,"light":0,"bodies":null,"xr":true,"cls":"hangry-on ready in-vr playing nh-on","progs":156,"tex":371,"geo":533,"obj":""}
-Wlightoff 68s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
