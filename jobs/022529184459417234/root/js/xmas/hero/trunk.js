@@ -6,7 +6,7 @@ import { offered, ORDER } from './hero.js'; import { picture } from '../../pace.
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _o = { d: 0, nx: 0, ny: 0, nz: 0 }, W = 0.92, D = 0.54, TOP = 1.45, clamp = THREE.MathUtils.clamp;
 // what the way it faces is called in the grid: from the wall, out into the room
 // (where it was found, in each house: stood where, and which of these ways. Empty one of them to have it looked for again)
-const SPOTS = {};
+const SPOTS = { sandybay: [-2.85, 2.25, 2], tewkes: [0.85, -8.95, 1] };
 const WAYS = [[0, 1, 0], [1, 0, Math.PI / 2], [0, -1, Math.PI], [-1, 0, -Math.PI / 2]];
 
 export class Trunk {
