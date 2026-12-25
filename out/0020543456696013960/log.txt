@@ -1,0 +1,7 @@
+Kciphone 8s SAYS sharper: strips could not be checked
+Kciphone 10s 0 {"MB":46.2,"buf":214.5,"els":4484,"jsl":101,"geo":407,"tex":258,"bodies":97,"joints":0,"items":30,"nodes":2646,"ls":42,"iv":12,"prog":108}
+Kciphone 22s 1 sandybay {"MB":69,"buf":452.3,"els":4671,"jsl":97,"geo":263,"tex":206,"bodies":108,"joints":0,"items":37,"nodes":2551,"ls":42,"iv":12,"prog":181}
+Kciphone 31s 2 tewkes {"MB":73.3,"buf":430.2,"els":4689,"jsl":100,"geo":290,"tex":210,"bodies":97,"joints":0,"items":30,"nodes":2635,"ls":42,"iv":12,"prog":198}
+Kciphone 31s house: heap 73.3 > 73.3 MB, buffers 430.2 > 430.2, geo 290 > 290, tex 210 > 210, bodies 97 > 97, listeners 100 > 100, elements 4689 > 4689, over 0
+Kciphone 31s scene: 
+Kciphone 31s PROBLEMS 1 warning sharper: strips could not be checked
