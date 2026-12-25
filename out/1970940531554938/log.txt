@@ -1,0 +1,13 @@
+dw2 35s run: 1
+dw2 47s lounge_a draws 227 triangles 915215 listed 462
+dw2 49s lounge_b draws 306 triangles 824121 listed 616
+dw2 50s lounge_c draws 224 triangles 635777 listed 456
+dw2 52s lounge_d draws 325 triangles 1126446 listed 656
+dw2 54s kitchen_a draws 279 triangles 1043931 listed 566
+dw2 55s kitchen_b draws 295 triangles 813322 listed 594
+dw2 56s kitchen_c draws 278 triangles 728065 listed 564
+dw2 57s kitchen_d draws 306 triangles 1087482 listed 620
+dw2 59s redBedroom_a draws 334 triangles 1134238 listed 674
+dw2 60s redBedroom_b draws 172 triangles 517719 listed 348
+dw2 61s redBedroom_c draws 303 triangles 825601 listed 606
+dw2 63s redBedroom_d draws 187 triangles 565773 listed 382
