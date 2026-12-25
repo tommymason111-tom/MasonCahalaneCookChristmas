@@ -7,3 +7,6 @@ O2t 114s old SUIT AND FIGHT 40 s, turning suit on 10 ms, bad 3 pictures 1609 usu
 O2t 133s new in 153 shaders, quality medium, headset true, version 2.125.0
 O2t 133s new opened after 18.2 s
 O2t 153s new FIRST 20 s, turning pictures 845 usual 11.2 one in 20 17.8 one in 100 21.8 worst 33 31 28 over 13.9 19.4% over 25 4 | gaps one in 100 53.7 worst 62
+O2t 173s new GARDEN 20 s, turning pictures 931 usual 10.4 one in 20 15.9 one in 100 20.2 worst 44 35 30 over 13.9 10.6% over 25 4 | gaps one in 100 46.8 worst 65
+O2t 213s new SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 0 pictures 1732 usual 11.7 one in 20 16.9 one in 100 20.5 worst 35 28 27 over 13.9 21.9% over 25 3 | gaps one in 100 47.7 worst 73
+O2t 213s PROBLEMS 1 warning sharper: strips could not be checked
