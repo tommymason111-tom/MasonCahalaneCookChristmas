@@ -1,3 +1,23 @@
 pc 14s SAYS sharper: strips could not be checked
 pc 16s SAYS sharper: strips could not be checked
 pc 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8813}
+pc 35s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+pc 50s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4.1,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.4","norman stood 4.1,1,11.8"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+ok  400 shots from inside stay inside out 0 by the door or far 0
+NOT pistol knocks them over marge cross on them true true down 0 up to 0.96
+ok  ak knocks them over marge cross on them true true down 1 up to 0.96
+ok  shotgun knocks them over olive cross on them true true down 1 up to 0.96
+NOT minigun knocks them over clive cross on them true true down 0 up to 0.96
+ok  raygun knocks them over clive cross on them true true down 2 up to 2.22
+ok  rpg knocks them over queenie cross on them true true down 2 up to 2.12
+ok  everybody up again 4.3 s ["norman idle 4.1,1,11.8","marge idle 10.5,0.7,4.7"]
+said ["marge: I do the bingo here on Thursdays. Legs eleven. Not mine, I stopped at two.","olive: Is that my cue?","olive: Leave Marge alone, you great wardrobe!","clive: Norman! Was that your knee?","clive: Oi! That's a foul on Olive!","cyril: Not me. I've only had the one.","clive: Merry Christmas! You play? Winner stays on. I'm the winner.","marge: Good as new. Bit of a squeak in the knee.","norman: That's one way to clear a room!","cyril: Not me. I've only had the one."]
+counted for the police 0 ,, ,,
+ok  nobody in the family can be hit 8 looked at
+ok  a bang at Nan's does nothing to them ["idle","idle","idle","walk","idle","idle","idle","idle"]
+8 ok, 2 not ["pistol knocks them over","minigun knocks them over"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+pc 50s errors 0
+pc 50s PROBLEMS 2 warning sharper: strips could not be checked

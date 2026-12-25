@@ -1,0 +1,4 @@
+ft_pc 15s start {"i":0,"t":"Get the big round gin glass","lab":"PICK IT UP","k":0,"full":0,"held":null,"yaw":1.38,"px":[1595.3,296.2,1],"drag":false,"line":false}
+ft_pc 16s glass taken by a tap {"i":0,"t":"Stand it on the black mat","lab":"PUT IT DOWN","k":0,"full":0,"held":"glass","yaw":1.38,"px":[-127.5,383.2,1],"drag":false,"line":false}
+ft_pc 16s and put down {"i":1,"t":"Get some ice with the ice scoop","lab":"PICK IT UP","k":0,"full":0,"held":null,"yaw":1.38,"px":[-128.6,422,1],"drag":false,"line":false}
+ft_pc 25s dragging {"i":1,"t":"Tip the ice into the glass","lab":"TIP IT IN","k":0,"full":0,"held":"scoop","yaw":1.19,"px":[1187.1,218.7,1],"drag":true,"line":false}
