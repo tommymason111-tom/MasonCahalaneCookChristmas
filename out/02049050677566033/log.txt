@@ -1,3 +1,4 @@
 phNa 15s SAYS sharper: strips could not be checked
 phNa 16s SAYS sharper: strips could not be checked
 phNa 16s SAYS sharper: strips could not be checked
+phNa 34s in {"stand":[6.46,1.19,-1.31],"hint":["btn-sprint","btn-zoom","btn-grab","btn-jump"]}
