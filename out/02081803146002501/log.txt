@@ -1,4 +1,0 @@
-SKYgo 74s not in a suit yet false roam 1 null
-SKYgo 79s tried again false null ["hero mighty Error: mighty.geo 404\n    at get (http://localhost:43885/js/xmas/hero/suit.js:51:126)\n    at async unpack (http://localhost:43885/js/xmas/hero/suit.js:50:68)\n    at async Promise.all (index 0)\n    at async make (http://localhost:43885/js/xmas/hero/suit.js:58:27)"]
-SKYgo 79s NOT in a suit true null
-SKYgo 79s no errors
