@@ -1,4 +1,4 @@
-// THE SWINGING ITSELF, as plain sums (no pictures, no three.js: it can be tried out by itself). THE TINSELATOR (tinsel.js) does what this says.
+// THE SWINGING ITSELF, as plain sums (no pictures, no three.js: it can be tried out by itself). SWINGING (tinsel.js) does what this says.
 //
 //   A ROPE'S A REAL PENDULUM: you go round the place it hangs from, quicker the lower you are, and quicker still if you pull yourself in. What makes it work for somebody who's never done it:
 //     plan()     finds where it hangs from: ahead of the way you're pointing, and high enough that the bottom of the swing clears every roof and tree on the way, and the ground.
@@ -34,17 +34,17 @@ export function plan(p, v, dir, world, out) {
 }
 
 export class Rope {
-  constructor() { this.on = false; this.x = this.y = this.z = 0; this.want = this.d = 10; this.t = 0; this.hx = 0; this.hz = -1; this.owed = this.kick = 0; this.ripe = this.done = this.back = false; this.angle = 0; this.taut = 0; this.sp = 0; this.row = 0; this.pull = 0; }
-  hold(p, v, q) { this.on = true; this.back = this.ripe = this.done = false; this.x = q.x; this.y = q.y; this.z = q.z; this.hx = q.hx; this.hz = q.hz; this.want = q.L; this.d = Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z); this.t = this.owed = this.kick = this.taut = this.pull = 0; this.sp = Math.hypot(v.x, v.y, v.z); this.angle = Math.atan2((p.x - q.x) * q.hx + (p.z - q.z) * q.hz, q.y - p.y); this.row++; }
+  constructor() { this.on = false; this.x = this.y = this.z = 0; this.want = this.d = 10; this.t = 0; this.hx = 0; this.hz = -1; this.owed = this.kick = 0; this.ripe = this.done = this.back = false; this.angle = 0; this.taut = 0; this.sp = 0; this.row = 0; this.pull = 0; this.best = S.BEST; this.G = S.G; this.clear = CLEAR; }
+  hold(p, v, q) { this.on = true; this.back = this.ripe = this.done = false; this.x = q.x; this.y = q.y; this.z = q.z; this.hx = q.hx; this.hz = q.hz; this.want = q.L; this.d = Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z); this.t = this.owed = this.kick = this.taut = this.pull = 0; this.sp = Math.hypot(v.x, v.y, v.z); this.angle = Math.atan2((p.x - q.x) * q.hx + (p.z - q.z) * q.hz, q.y - p.y); this.row++; this.best = q.best || S.BEST; this.G = q.G || S.G; this.clear = q.clear || CLEAR; }
 
   // one picture of it: v is changed, and you go v * dt. o: { reel 0..1 pulling yourself in, sx, sz the way you'd like to lean (0, 0: none) }
   swing(p, v, dt, world, o) {
     this.t += dt; const soft = ease(this.t / 0.4); let nx = p.x - this.x, ny = p.y - this.y, nz = p.z - this.z; const d = this.d = Math.hypot(nx, ny, nz) || 1e-3; nx /= d; ny /= d; nz /= d;
-    v.y -= S.G * dt;
+    v.y -= this.G * dt;
     // the push, along the way you're going round (or, hanging still, the way you pointed): only till you're going well, and only forwards
     let tx = this.hx, ty = 0, tz = this.hz, q = tx * nx + tz * nz; tx -= nx * q; ty -= ny * q; tz -= nz * q; q = Math.hypot(tx, ty, tz) || 1; tx /= q; ty /= q; tz /= q;
     let along = v.x * tx + v.y * ty + v.z * tz; const out = (p.x - this.x) * this.hx + (p.z - this.z) * this.hz; this.angle = Math.atan2(out, this.y - p.y);      // (0: straight down; less than that, still on the way there; more: on the way up and out)
-    if (along > -2 && this.angle < 0.5) { const f = clamp(along / S.BEST, 0, 1), a = (10 + 5 * Math.min(this.row, 3)) * (1 - f * f) * soft * dt; v.x += tx * a; v.y += ty * a; v.z += tz * a; }
+    if (along > -2 && this.angle < 0.5) { const f = clamp(along / this.best, 0, 1), a = this.best / S.BEST * (10 + 5 * Math.min(this.row, 3)) * (1 - f * f) * soft * dt; v.x += tx * a; v.y += ty * a; v.z += tz * a; }
     if (o.sx || o.sz) { const k = o.sx * -this.hz + o.sz * this.hx, a = clamp(k, -1, 1) * 9 * soft * dt; v.x += -this.hz * a; v.z += this.hx * a; }      // (leaning to one side)
     // how long it is. Longer than it should be at the bottom: taken in. Shorter: paid out, no quicker than's comfortable. And as much shorter as you pull
     this.pull += ((o.reel ? S.REEL * o.reel : 0) - this.pull) * Math.min(1, dt * 7); if (this.want > S.SHORT) this.want = Math.max(S.SHORT, this.want - this.pull * dt);
@@ -54,7 +54,7 @@ export class Rope {
     along = v.x * tx + v.y * ty + v.z * tz; if (this.owed > 0.01) { const g = Math.min(this.owed, 26 * dt), s = along >= -1 ? 1 : -1; this.owed -= g; v.x += tx * g * s; v.y += ty * g * s; v.z += tz * g * s; }
     let sp = Math.hypot(v.x, v.y, v.z); if (sp > S.MOST) { const k = 1 - Math.min(1, dt * 4) * (1 - S.MOST / sp); v.x *= k; v.y *= k; v.z *= k; sp *= k; } this.sp = sp;
     // (would the way round take you through a roof? Up a bit, in good time)
-    let lift = 0; for (const t of LOOK) { const a = along * t / d; if (a > 1.6 || a < -1.6) break; const c = Math.cos(a), s = Math.sin(a), y = this.y + d * (ny * c + ty * s), need = world.top(this.x + d * (nx * c + tx * s), this.z + d * (nz * c + tz * s)) + HOLD + CLEAR * 0.6; if (y < need) lift = Math.max(lift, 2.4 * (need - y) / (t * t)); } if (lift) v.y += Math.min(lift, 70) * dt;
+    let lift = 0; for (const t of LOOK) { const a = along * t / d; if (a > 1.6 || a < -1.6) break; const c = Math.cos(a), s = Math.sin(a), y = this.y + d * (ny * c + ty * s), need = world.top(this.x + d * (nx * c + tx * s), this.z + d * (nz * c + tz * s)) + HOLD + this.clear * 0.6; if (y < need) lift = Math.max(lift, 2.4 * (need - y) / (t * t)); } if (lift) v.y += Math.min(lift, 70) * dt;
     this.ripe = v.y > 0 && this.t > 0.35 && this.angle > 0.62 && along > 3; this.done = this.angle > 1.45 && this.t > 0.6 && along > 0;      // (done: right round to level with where it hangs from. Any further and you'd be over the top: it lets go by itself)
     if (this.angle > 0.2 && along < -1) this.back = true; else if (this.angle < -0.2 && along > 1) this.back = false; }
   // letting go: your own speed, and a bit more up and on if it was a good moment (0 to 1), over the next moment, not all at once
