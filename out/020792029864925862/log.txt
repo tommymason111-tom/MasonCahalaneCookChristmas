@@ -1,0 +1,4 @@
+ny_gtq 39s daytime                {"from":0.02,"to":0.029,"whole":{"mid":3.9,"p95":10.1,"p99":13.8,"worst":24.1},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":2.4},"where":[[215,2.4,"wait"]],"rooms":["wait","wait",0]}
+ny_gtq 43s daytime again          {"from":0.029,"to":0.037,"whole":{"mid":2.9,"p95":6.1,"p99":8.2,"worst":12.1},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":2.8},"where":[[216,2.8,"wait"]],"rooms":["wait","wait",0]}
+ny_gtq 47s a minute in            {"from":0.049,"to":0.058,"whole":{"mid":2.7,"p95":5.2,"p99":7.4,"worst":11},"clock":{"mid":0,"p95":0.1,"p99":0.2,"worst":0.7},"where":[],"rooms":["wait","wait",0]}
+ny_gtq 55s the night's file comes {"from":0.27,"to":0.286,"whole":{"mid":2.7,"p95":4.9,"p99":7.1,"worst":12},"clock":{"mid":0,"p95":0.2,"p99":0.4,"worst":2.2},"where":[[631,2.2,"ready"]],"rooms":["wait","ready",0.051]}

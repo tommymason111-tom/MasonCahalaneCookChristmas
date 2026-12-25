@@ -18,3 +18,16 @@ ny_gv 155s time ["night",0.55,1,1,["ready",1,true]]
 ny_gv 177s h tw_liv night draws 377 triangles 1327128 mid 378,1343784 {"walls":534,"near":48,"from":81,"asked":197,"hid":21,"ready":true}
 ny_gv 177s v tw_liv night draws 212 triangles 532897 
 ny_gv 178s time ["day",0,0,0,["ready",0,true]]
+ny_gv 193s h tw_shed day draws 227 triangles 567621 mid 227,567629 {"walls":534,"near":48,"from":81,"asked":128,"hid":23,"ready":true}
+ny_gv 193s v tw_shed day draws 157 triangles 289624 
+ny_gv 195s time ["night",0.55,1,1,["ready",1,true]]
+ny_gv 208s h tw_shed night draws 236 triangles 592089 mid 239,594625 {"walls":534,"near":48,"from":81,"asked":132,"hid":21,"ready":true}
+ny_gv 208s v tw_shed night draws 160 triangles 272326 
+ny_gv 208s time ["night",0.55,1,1,["ready",1,true]]
+ny_gv 226s h tw_gard night draws 397 triangles 1464163 mid 397,1464175 {"walls":534,"near":48,"from":81,"asked":350,"hid":160,"ready":true}
+ny_gv 226s v tw_gard night draws 345 triangles 793934 
+ny_gv 227s time ["day",0,0,0,["ready",0,true]]
+ny_gv 242s h tw_gard day draws 386 triangles 1382606 mid 386,1382614 {"walls":534,"near":48,"from":81,"asked":344,"hid":160,"ready":true}
+ny_gv 242s v tw_gard day draws 342 triangles 796063 
+ny_gv 242s memory {"geometries":549,"textures":392}
+ny_gv 242s PROBLEMS 1 warning sharper: strips could not be checked
