@@ -1,0 +1,16 @@
+b5quest 18s in
+b5quest 29s living_a 11032
+b5quest 32s living_b 3442
+b5quest 35s kitchen_a 2521
+b5quest 38s kitchen_b 2940
+b5quest 40s dining_a 2237
+b5quest 43s dining_b 2658
+b5quest 45s hall 2130
+b5quest 47s inner 2444
+b5quest 50s bath 2223
+b5quest 52s spare 2150
+b5quest 54s nan 2044
+b5quest 56s study 2018
+b5quest 58s util 2502
+b5quest 61s garden_room 2031
+b5quest 61s PROBLEMS 1 warning sharper: strips could not be checked

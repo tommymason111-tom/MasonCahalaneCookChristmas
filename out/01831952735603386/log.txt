@@ -1,7 +1,0 @@
-floor_6 0s python there after 0 s, cores 4
-floor_6 430s [   9.4] built
-[ 427.8] lit floor 2048 9 covered 1.0
-floor_6 430s back floor.npz 915
-floor_6 430s back floor.pic.npz 20822831
-floor_6 430s done in 430 s
-floor_6 430s no errors
