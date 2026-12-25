@@ -1,2 +1,0 @@
-Jfpd 14s captur 390x844 {"nav":[98,441,166,522],"buttons":[],"canvas":[576,730],"notches":[[99,550],[91,567],[83,586]],"knob":[131,488],"plate":[101,526,120,624],"stick":[12,686,142,816],"out":[176,708,272,804],"horn":[280,708,376,804],"tag":[10,12,155,60],"words":"50 m\nClubhouse\n⇄","jump":null,"strip":false,"to":1,"n":1,"z":"390x844"}
-Jfpd 21s no errors
