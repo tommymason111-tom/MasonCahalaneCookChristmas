@@ -1,0 +1,10 @@
+sl6 16s in: 119 shaders
+sl6 56s 137 after 40 s, 136 different, 7.0 MB of words
+sl6 56s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning park, the far view Error: called off
+    at CALLED_OFF (http://localhost:40659/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:40659/js/pace.js?v=196c22db0b:29:73)
+    at async Park.distance (http://localhos
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
