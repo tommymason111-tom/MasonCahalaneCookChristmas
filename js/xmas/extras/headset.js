@@ -41,9 +41,6 @@ export default class Headset {
   seat(on) { const l = this.g.life, s = SPOT[this.g.room.placeId], o = l && l.seats && l.seats.find(o => Math.hypot(o.x - s[0], o.z - s[2]) < 0.25); if (!o) return; if (!on) { if (o.who === TAKEN) o.who = null; return; } if (!o.who) o.who = TAKEN; else if (o.who !== TAKEN && o.who.life) o.who.life.until = 0; }
   // (a tap right on it: before anything else gets asked. The door it's next to thinks it's a bit wider than it is)
   tap(ray) { const H = this.held, p = this.g.player; if (!this.done || this.gone || !H || H.h || this.state !== 'off' || H.L.held || !p.flatMode || p.menuLock || p.handsOff) return false; const m = this.mesh; _s.center.copy(m.position); _s.radius = 0.17; if (!ray.intersectSphere(_s, _a) || _a.distanceTo(ray.origin) > 2.6 || !p.canGrabNow(p.head, m.position, _b3.setFromObject(m))) return false; H.L.grab(H.e); return true; }
-  // the chair it's on is one you can pick up: then it's on the floor, and so are they
-  chair() { const s = SPOT[this.g.room.placeId], L = this.held.L; if (this.under === undefined) { this.under = null; let bd = 0.4; for (const e of L.list) if (e !== this.held.e && e.size > 0.6 && e.home) { const d = Math.hypot(e.home.x - s[0], e.home.z - s[2]); if (d < bd) { bd = d; this.under = e; } } } const c = this.under; return !c || !(c.heldBy || L.held === c || c.vel || L.centreOf(c, _a).distanceToSquared(c.home) > 0.004); }
-  fall(all) { const L = this.held.L, e = this.held.e, s = SPOT[this.g.room.placeId], l = this.g.life, o = l && l.seats && l.seats.find(o => o.who === TAKEN); if (o) o.who = this.under && (this.under.heldBy || L.held === this.under || this.under.vel) ? 'gone' : null; if (this.down && !all) return; if (all) { L.take(e); e.vel = V(0, 0.3, 0); e.spin = V(0.4, 0.6, 0.2); L.flying.add(e); } if (this.down) return; const R = this.g.room, at = R.floorTop || R.floorAt, w = V(); this.drops = this.pair.children.map(c => { c.getWorldPosition(w); return { c, y: ((at ? at.call(R, w.x, w.z) : 0) || 0) + 0.004 - s[1], v: 0.3 }; }); this.down = true; }
   took(h) { this.up = 0; this.near = -0.4; this.fetch(); if (!this.told) { this.told = true; const p = this.g.player; this.E.tell('🥽', this.g.me === 'tommy' ? 'YOUR HEADSET!' : "TOMMY'S HEADSET!", p.flatMode ? 'It\'s still switched on...' : 'It\'s still switched on... Bring it up to your eyes.', 4); } }
   left() { this.up = 0; }
   // (what's inside it, fetched while it's in your hand)
@@ -59,21 +56,20 @@ export default class Headset {
   async enter() {
     let M = null; try { M = await this.fetch(); } catch (e) { console.warn('headset', e); } if (this.state !== 'in' || this.E.dead) return;
     if (!M) { this.state = 'off'; this.lens(false); this.g.player.flatMode || this.E.o.app.comfort.cut(); this.E.tell('🪫', 'FLAT BATTERY', "Tommy's had it all night. Try again in a bit.", 3.5); return; }
-    this.E.pop.clear(); this.E.found(this.id); this.held.home(); if (this.down || !this.chair()) this.fall(true); const I = new M.Inside(this); this.E.inside = I; I.start(); this.lens(false); }
+    this.E.pop.clear(); this.E.found(this.id); this.held.home(); const I = new M.Inside(this); this.E.inside = I; I.start(); this.lens(false); }
   // (inside.js: it's off again, and you're back. The very same place, the very same moment)
   out() { this.E.inside = null; this.state = 'off'; this.t = 0; if (this.g.player.flatMode) this.lens(false); this.topped(); }
   // straight out of it, whatever's going on: a new game, out of the headset, the house closing
   stop() { const I = this.E.inside; if (I) { I.stop(); this.E.inside = null; } if (this.state !== 'off') { this.state = 'off'; const c = this.E.o.app.comfort; if (!this.g.player.flatMode && c && c.on) c.cut(); } if (this.mask) { this.mask.remove(); this.mask = null; } }
   off() { this.stop(); }
-  reset() { this.stop(); if (this.spin) this.unspin(); if (this.held && !this.gone) { this.held.home(); this.near = 0; } if (this.pair) for (const c of this.pair.children) c.position.y = 0; this.drops = null; this.down = false; }
+  reset() { this.stop(); if (this.spin) this.unspin(); if (this.held && !this.gone) { this.held.home(); this.near = 0; } }
 
   // a little top, stood spinning on the chair where the headset is. It goes on a bit longer than it should, and then it isn't there
-  topped() { const M = this.E.dead ? null : this.code; if (M) M.then(m => { if (this.E.dead || this.state !== 'off' || this.gone || this.down || !m.top) return; if (this.spin) this.unspin(); const s = SPOT[this.g.room.placeId], t = this.spin = m.top(); t.mesh.position.set(-0.03, 0, 0.165).applyAxisAngle(UP, s[3]).add(_a.set(s[0], s[1] + 0.001, s[2])); t.mesh.scale.setScalar(0.034); this.g.scene.add(t.mesh); this.spinT = 0; }).catch(() => {}); }
+  topped() { const M = this.E.dead ? null : this.code; if (M) M.then(m => { if (this.E.dead || this.state !== 'off' || this.gone || !m.top) return; if (this.spin) this.unspin(); const s = SPOT[this.g.room.placeId], t = this.spin = m.top(); t.mesh.position.set(-0.03, 0, 0.165).applyAxisAngle(UP, s[3]).add(_a.set(s[0], s[1] + 0.001, s[2])); t.mesh.scale.setScalar(0.034); this.g.scene.add(t.mesh); this.spinT = 0; }).catch(() => {}); }
   unspin() { const t = this.spin; this.spin = null; if (t) { t.mesh.removeFromParent(); t.dispose(); } }
 
   update(dt) {
-    if (!this.done) { if (!this.made && this.roam) this.late(); return; } if (this.roam === !!this.gone) this.put(this.roam); if (this.gone) return; const p = this.g.player, H = this.held, m = this.mesh; if (this.state === 'off') H.update(dt); const h = H.h, home = !h && m.position.distanceToSquared(H.at0) < 0.01; if (!this.down && !this.chair()) this.fall(home); if (!this.down) this.seat(home);
-    if (this.drops) { let n = 0; for (const d of this.drops) { d.v -= 9.8 * dt; d.c.position.y = Math.max(d.y, d.c.position.y + d.v * dt); if (d.c.position.y > d.y) n++; } if (!n) this.drops = null; }
+    if (!this.done) { if (!this.made && this.roam) this.late(); return; } if (this.roam === !!this.gone) this.put(this.roam); if (this.gone) return; const p = this.g.player, H = this.held, m = this.mesh; if (this.state === 'off') H.update(dt); const h = H.h, home = !h && m.position.distanceToSquared(H.at0) < 0.01; this.seat(home);
     if (this.spin) { this.spinT += dt; this.spin.update(dt, this.spinT); if (this.spinT > 9) this.unspin(); }
     // the light in it: every so often, and only if you're about
     this.glowT -= dt; if (this.glowT < -2.6) this.glowT = 8 + Math.random() * 9; const near = _a.copy(m.position).distanceToSquared(p.head) < 81, k = h ? 0.62 + 0.08 * Math.sin(this.t * 5) : this.glowT < 0 && near ? Math.sin(-this.glowT / 2.6 * Math.PI) ** 2 * 0.45 : 0, w = this.glow; this.t += dt; if ((w.visible = k > 0.01)) w.material.opacity = k;
