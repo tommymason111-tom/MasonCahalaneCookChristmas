@@ -1,6 +1,0 @@
-Z2v 8s old SAYS sharper: strips could not be checked
-Z2v 86s old in ice true food 37 neighbours 3 walls true hide undefined shaders 229 tier undefined garden -5.7,-10.4
-Z2v 174s new SAYS gave up on sandybay.hi.tex?v=8b181f54a4
-Z2v 210s FAILED page.evaluate: Target page, context or browser has been closed
-Z2v 210s PROBLEMS 2 warning sharper: strips could not be checked
-   warning gave up on sandybay.hi.tex?v=8b181f54a4
