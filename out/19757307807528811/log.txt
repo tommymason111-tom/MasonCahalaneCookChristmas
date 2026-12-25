@@ -7,3 +7,9 @@ a16.2 86s h back draws 544 triangles 2463118 mid 548,2482330 {"walls":630,"near"
 a16.2 86s v back draws 344 triangles 1093596 
 a16.2 102s h wall draws 356 triangles 1574382 mid 358,1575338 {"walls":630,"near":48,"from":36,"asked":288,"hid":114,"ready":true}
 a16.2 102s v wall draws 306 triangles 1012741 
+a16.2 111s h reception draws 153 triangles 522337 mid 153,522337 {"walls":630,"near":48,"from":36,"asked":88,"hid":15,"ready":true}
+a16.2 111s v reception draws 84 triangles 228666 
+a16.2 115s car {"id":"captur","was":[-12.1,3.9],"now":[-40,11.2,1.5707963267948966],"eye":[-40.21,1.2649999999999997,11.565]}
+a16.2 118s v car draws 395 triangles 953889 at -40.21,1.26,11.56
+a16.2 118s memory {"geometries":547,"textures":386}
+a16.2 118s PROBLEMS 1 warning sharper: strips could not be checked
