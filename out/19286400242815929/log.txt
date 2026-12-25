@@ -1,2 +1,0 @@
-gd 15s [["mask was",true],["autoClear off, clear by hand",178.5,0],["and reset",178.5,0],["reset, then clear",178.5,0],["cleared",0],["reset, clear by gl",178.5,0]]
-gd 15s PROBLEMS 1 warning sharper: strips could not be checked
