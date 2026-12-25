@@ -91,13 +91,11 @@ export class Hero {
   // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
   async sorted(gone) { const so = this.g.solid; for (let i = 0; so && !so.done && i < 900; i++) { so.tick(this.xr ? 2 : 6); await picture(); if (gone()) return; } }
   // GOT READY AHEAD, once he's in and it's quiet, a bit a picture, so the first change is as quick as the rest: all four suits' files fetched (not opened: only the one he's in is ever kept), and the shaders and little pictures made
-  // (on a headset their shaders are on the list that comes with the game, but nobody makes them till they're wanted, one at a time with a breather between: shaderahead.js. what: 2 the suits, 3 whoever comes for him)
-  shaders(what) { const A = this.o.shaders; return A ? A.want(what, true) : null; }
   async warm() {
     const ids = offered(), quiet = async () => { while (!this.dead && (this.busy || this.calm)) await new Promise(r => setTimeout(r, 400)); return !this.dead; };
     try {
-      const M = {}; for (const id of ids) { M[id] = (await FILES[id]()).default; if (!await quiet()) return; } const su = await import('./suit.js'); su.fetched(ids); await this.shaders(2); if (!await quiet()) return; await this.base(); if (!await quiet()) return;
-      const sk = await import('./sky.js'); await sk.Sky.of(this); if (!await quiet()) return; await this.suit.ahead(ids); for (const id of ids) if (M[id].ahead) await M[id].ahead(); for (const id of ids) { if (!await quiet()) return; await this.card.pics.ahead(id, M[id].info.moves); } if (this.xr) await this.round.ready(); this.warmed = 'done'; this.shaders(3);      // (and whoever comes for him: theirs are there before he's got a suit on)
+      const M = {}; for (const id of ids) { M[id] = (await FILES[id]()).default; if (!await quiet()) return; } const su = await import('./suit.js'); su.fetched(ids); await this.base(); if (!await quiet()) return;
+      const sk = await import('./sky.js'); await sk.Sky.of(this); if (!await quiet()) return; await this.suit.ahead(ids); for (const id of ids) { if (!await quiet()) return; await this.card.pics.ahead(id, M[id].info.moves); } if (this.xr) await this.round.ready(); this.warmed = 'done';
     } catch (e) { console.warn('hero, ahead', e); } }
   async wear(id) {
     if (!WHO[id] || this.dead) return false; if (this.on === id || this.busy === id) return true; if (this.g.modeId !== 'roam' || this.calm) return false; const mine = this.busy = id, T = this.took = [], t0 = performance.now(), lap = (n) => T.push(n + ' ' + Math.round(performance.now() - t0));      // (how long each bit of it took: for looking at)

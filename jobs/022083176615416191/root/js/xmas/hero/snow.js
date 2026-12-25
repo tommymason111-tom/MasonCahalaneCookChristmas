@@ -9,7 +9,7 @@
 //   HAT      reach up to your head and squeeze: snow_hat.js
 // In a headset it's one clean change of view: no rush, nothing goes dark, and you're still facing the same way.
 import * as THREE from 'three';
-import { step } from '../../pace.js'; import { Smoke, billows, spotMat, trailGeo, trailMat } from './snow_look.js'; import { Hat } from './snow_hat.js'; import { Folk, thing } from './folk.js'; import { More } from './snow_more.js'; import { spot } from './spot.js';
+import { Smoke, spotMat, trailGeo, trailMat } from './snow_look.js'; import { Hat } from './snow_hat.js'; import { Folk, thing } from './folk.js'; import { More } from './snow_more.js'; import { spot } from './spot.js';
 import { fxBus } from '../../audio.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), clamp = THREE.MathUtils.clamp;
 const FAR = 60, ROW = 2.6, SKIPS = 3, QUICK = 1.3;
@@ -28,10 +28,9 @@ export default class Snow {
     { id: 'storm', name: 'WHIRLWIND', key: 'G', secs: 3.5, how: { vr: 'Both hands up in the air and both triggers: everything goes back where it lives', phone: 'Tap, and everything goes back where it lives', pc: 'Press G, and everything goes back where it lives' } },
     { id: 'skip', press: false, name: 'SKIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } }] };
 
-  static ahead() { return billows(); }      // (what's slow to work out, done while he's still in his jumper: hero.js warm)
   constructor(H) { this.H = H; this.B = H.body; this.t = 0; this.by = null; this.to = V(); this.good = false; this.row = 0; this.rowT = 0; this.skips = 0; this.look = 0; this.seen = null; this.smoke = null; this.hat = new Hat(H, this); this.folk = new Folk(H, 40); this.more = new More(H, this); this.up = [false, false]; this.held = []; this.trailT = 0; }
   async load() {
-    await billows(); await step(); if (this.H.dead) return; const S = this.H.g.scene, K = this.smoke = new Smoke(this.H.g); K.puff2 = (p) => K.billows(p, 13, 0.85, 1.15); S.add(K.mesh);
+    const S = this.H.g.scene, K = this.smoke = new Smoke(this.H.g); K.puff2 = (p) => K.billows(p, 13, 0.85, 1.15); S.add(K.mesh);
     this.mark = new THREE.Mesh(this.mg = new THREE.CircleGeometry(1, 48), this.mm = spotMat()); this.string = new THREE.Mesh(this.sg = trailGeo(), this.sm = trailMat()); for (const [m, n] of [[this.mark, 'the spot'], [this.string, 'the string']]) { m.name = 'vanishing: ' + n; m.visible = false; m.userData.live = true; m.raycast = () => {}; m.renderOrder = 10; S.add(m); } this.string.frustumCulled = false; this.mark.rotation.x = -Math.PI / 2;
     // (and one for whoever's about to be swapped)
     this.who = this.mark.clone(); this.who.scale.setScalar(0.55); this.who.visible = false; S.add(this.who);

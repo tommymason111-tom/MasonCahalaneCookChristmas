@@ -1,17 +1,14 @@
 // VANISHING (snow.js): what it looks like. The smoke: big, thick and rolling, silver and white; the ring of it turning on the ground where you'll come out, and the thin stream of it that leads there. Every billow's worked out on
 // the graphics chip from when and where it began, so a puff costs one small write and one drawing, however much there is of it.
-import * as THREE from 'three'; import { step } from '../../pace.js';
+import * as THREE from 'three';
 const rnd = (a, b) => a + Math.random() * (b - a), MANY = 480;
 // one lump of smoke: lots of round bits heaped together. Which way each bit of it faces (red and green), how deep in a crease it is (blue), how thick (alpha): so the light falls on it from where the sun is, whichever way up it's rolled
-// (worked out a row or two at a time, ahead, and only the once: all in one go it stopped everything for a tenth of a second, every time he got into the suit)
-let LUMP = null, lumping = null; export const billows = () => lumping || (lumping = lump().catch(e => { lumping = null; throw e; }));
-async function lump() {
-  const n = 160, im = { data: new Uint8ClampedArray(n * n * 4) }, B = []; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * 0.36, k = 0.055 + r() * 0.085 + (0.36 - d) * 0.16; B.push([0.5 + Math.cos(a) * d, 0.5 + Math.sin(a) * d, k, (0.36 - d) * 0.55 + r() * 0.06]); }
-  for (let y = 0; y < n; y++) { await step(); for (let x = 0; x < n; x++) { const u = (x + 0.5) / n, v = 1 - (y + 0.5) / n; let nx = 0, ny = 0, w = 0, top = 0, thick = 0; for (const [bx, by, br, bz] of B) { const dx = (u - bx) / br, dy = (v - by) / br, q = 1 - dx * dx - dy * dy; if (q <= 0) continue; const z = bz + Math.sqrt(q) * br, k = Math.exp(z * 46); nx += dx * k; ny += dy * k; w += k; top = Math.max(top, z); thick += (1 - thick) * Math.min(1, q * 1.5) * 0.8; }
-    const o = (y * n + x) * 4, e = Math.max(0, 1 - Math.hypot(u - 0.5, v - 0.5) * 2.03); im.data[o] = 127.5 + 127 * (w ? nx / w : 0); im.data[o + 1] = 127.5 + 127 * (w ? ny / w : 0); im.data[o + 2] = 255 * Math.min(1, top / 0.36); im.data[o + 3] = 255 * Math.min(1, thick * Math.min(1, e * 4)); } }
+function billow() {
+  const n = 160, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n), B = []; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * 0.36, k = 0.055 + r() * 0.085 + (0.36 - d) * 0.16; B.push([0.5 + Math.cos(a) * d, 0.5 + Math.sin(a) * d, k, (0.36 - d) * 0.55 + r() * 0.06]); }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = (x + 0.5) / n, v = 1 - (y + 0.5) / n; let nx = 0, ny = 0, w = 0, top = 0, thick = 0; for (const [bx, by, br, bz] of B) { const dx = (u - bx) / br, dy = (v - by) / br, q = 1 - dx * dx - dy * dy; if (q <= 0) continue; const z = bz + Math.sqrt(q) * br, k = Math.exp(z * 46); nx += dx * k; ny += dy * k; w += k; top = Math.max(top, z); thick += (1 - thick) * Math.min(1, q * 1.5) * 0.8; }
+    const o = (y * n + x) * 4, e = Math.max(0, 1 - Math.hypot(u - 0.5, v - 0.5) * 2.03); im.data[o] = 127.5 + 127 * (w ? nx / w : 0); im.data[o + 1] = 127.5 + 127 * (w ? ny / w : 0); im.data[o + 2] = 255 * Math.min(1, top / 0.36); im.data[o + 3] = 255 * Math.min(1, thick * Math.min(1, e * 4)); }
   // (where there's none of it, it still faces you: or the edges come out dark)
-  for (let i = 0; i < n * n; i++) if (im.data[i * 4 + 3] < 2) im.data[i * 4 + 3] = 1; LUMP = new Uint8Array(im.data.buffer); }
-function billow() { const n = 160, t = new THREE.DataTexture(LUMP, n, n, THREE.RGBAFormat); t.flipY = false; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }
+  for (let i = 0; i < n * n; i++) if (im.data[i * 4 + 3] < 2) im.data[i * 4 + 3] = 1; g.putImageData(im, 0, 0); const t = new THREE.DataTexture(new Uint8Array(im.data.buffer.slice(0)), n, n, THREE.RGBAFormat); t.flipY = false; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }
 
 export class Smoke {
   constructor(g3) {
