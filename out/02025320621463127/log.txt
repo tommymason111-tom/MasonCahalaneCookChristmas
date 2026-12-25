@@ -1,0 +1,6 @@
+gl_quest 60s live "no glue at all"
+gl_quest 61s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'S')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:27)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+gl_quest 61s no errors
