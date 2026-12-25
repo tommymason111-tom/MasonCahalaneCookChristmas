@@ -19,7 +19,7 @@
 import * as THREE from 'three';
 import { audioCtx, chatBus, turnDown, HEAR_RANGE } from '../audio.js';
 import { Character } from '../character.js';
-import { Mic, line, other, state, allowed, ask, pending, certain, wanted, want, refused, resting, rest, ready, titleNote } from './nanmic.js';
+import { Mic, line, other, state, allowed, ask, pending, certain, wanted, want, refused, resting, rest, ready, titleNote, askedYet, askedNow } from './nanmic.js';
 
 const NEAR = 1.9, FAR = 3.2, LOOK = 0.9, AWAY = 0.45, DWELL = 0.8, MOST = 300, TAIL = 0.35, BIT = 32000;      // (metres, how squarely you're looking at her, seconds. BIT: how much of her voice is unpacked in one go, three quarters of a second of it)
 const SILENCE = 'A'.repeat(4267) + '=';      // (a tenth of a second of nothing: 3200 noughts)
@@ -43,14 +43,14 @@ const LOOKS = `#nan-chip { position: fixed; left: 0; top: 0; z-index: 5; display
 
 export class NanTalk {
   constructor(g) {
-    this.g = g; this.st = 'off'; this.dwell = 0; this.awayT = 0; this.wait = 0; this.seen = now(); this.met = false; this.loud = 0; this.bWas = true; this.on = wanted(); this.told = false; this.log = []; this.q = []; this.qi = this.qs = 0; this.own = 0; this.lookT = 0; this.able = this.clear = false;
+    this.g = g; this.st = 'off'; this.dwell = 0; this.awayT = 0; this.wait = 0; this.seen = now(); this.met = false; this.loud = 0; this.bWas = true; this.on = wanted(); this.told = false; this.log = []; this.q = []; this.qi = this.qs = 0; this.own = 0; this.lookT = this.askT = 0; this.able = this.clear = false;
     this.g.talk = this; allowed(); this.todo = [() => this.makeEar(), () => { try { g.renderer.initTexture(this.ear.material.map); } catch (e) {} }]; if (!g.renderer.xr.isPresenting) this.todo.push(() => this.makeChip());      // (a piece a picture, so walking up to her never costs one)
     this.hid = () => { if (document.hidden) this.end('hidden'); }; document.addEventListener('visibilitychange', this.hid); addEventListener('pagehide', this.hid2 = () => this.end('gone'));
     this.key = (e) => { if ((e.code === 'KeyB' || e.code === 'KeyT') && !e.repeat && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '') && this.close && !document.body.classList.contains('paused')) this.toggle(); }; addEventListener('keydown', this.key);
     this.ears = () => { this.on = wanted(); if (!this.on) this.end('switched off'); }; addEventListener('xm-nanears', this.ears);      // (Settings)
     this.size = () => { this.W = innerWidth; this.H = innerHeight; }; this.size(); addEventListener('resize', this.size);
     // (come out of the headset because she couldn't hear you: here's the question)
-    this.out = () => { if (this.told === 'xr') setTimeout(() => { if (!this.dead && state() === 'ask') titleNote(true); }, 500); }; g.renderer.xr.addEventListener('sessionend', this.out);
+    this.out = () => { if (this.told === 'xr') setTimeout(() => { if (!this.dead && state() === 'ask') titleNote(pending()); }, 500); }; g.renderer.xr.addEventListener('sessionend', this.out);
   }
   get ok() { return state(); }      // (asked each time: a house is often built before the browser's been told yes)
   nan() { const c = this.g.who('joan'); return c && c.rag && c.rag.mesh && c.rag.group.visible ? c : null; }
@@ -69,7 +69,7 @@ export class NanTalk {
       const free = this.able && fit && !(c.life && c.life.k === 'fight') && !this.held(p) && now() - this.own > 1.6;      // (own: she's in the middle of one of her written lines)
       // (she's just been knocked about, and she's up: she has something to say about it, wherever you're looking)
       if (free && hurt && flat < 9 && this.wait <= 1.5) { this.hurt = 0; this.dwell = 0; this.begin(c, pick(other() ? CALM.hurt : HURT)); }
-      else if (!(free && flat < NEAR && look > LOOK)) { this.dwell = 0; if (look < 0.8 || flat > NEAR + 0.2) this.fresh = true; else if (xr && this.on && flat < NEAR && look > LOOK && state() === 'ask') this.tellXR(); }
+      else if (!(free && flat < NEAR && look > LOOK)) { this.dwell = 0; if (look < 0.8 || flat > NEAR + 0.2) { this.fresh = true; this.askT = 0; } else if (xr && !this.told && this.on && fit && flat < NEAR && look > LOOK && state() === 'ask' && !this.held(p) && (this.askT += dt) > DWELL) { this.askT = 0; if (this.sees()) this.askXR(); } }
       else if (!this.fresh && Math.hypot(p.head.x - this.atX, p.head.z - this.atZ) > 0.35) this.fresh = true;
       else if (this.fresh !== false && this.wait <= 0 && (this.dwell += dt) > DWELL) { if (this.sees()) { this.dwell = 0; this.begin(c); } else this.dwell = DWELL - 0.4; }
     } else if (!fit) this.floored(c, dt);
@@ -87,26 +87,30 @@ export class NanTalk {
   sort(off) { const a = audioCtx(), up = this.on && !(this.g.hud && this.g.hud.muted) && !!a && a.state === 'running'; this.may = this.on && resting() <= 0; this.able = up && this.may && state() === 'yes'; if (!off) { if (this.g.hud && this.g.hud.muted) this.end('muted'); return; }
     this.clear = this.close && this.may && this.flat < 2.8 && this.look > 0.6 && (this.able || state() === 'ask') && this.sees(); if (this.able && this.clear) ready(a).catch(() => {}); }
   sees() { const c = this.nan(), p = this.g.player; return !!c && (!p.canReach || p.canReach(c.headPos(_h))); }
-  press() { let b = false; for (const h of this.g.player.hands || []) if (h.handedness === 'right' && h.source && !h.isHand && h.source.gamepad) { const q = h.source.gamepad.buttons[5]; b = !!(q && q.pressed); } if (b && !this.bWas && this.close && !(this.g.vr && this.g.vr.open)) this.toggle(); this.bWas = b; }
+  // (the one time B's not hers: something else of yours opens with it then, dream/guns.js)
+  get lent() { const D = this.g.dream; return !!D && (D.on || (D.phase === 'stolen' && !!D.guns && D.guns.have.length > 0)); }
+  press() { let b = false; for (const h of this.g.player.hands || []) if (h.handedness === 'right' && h.source && !h.isHand && h.source.gamepad) { const q = h.source.gamepad.buttons[5]; b = !!(q && q.pressed); } if (b && !this.bWas && this.close && !this.lent && !(this.g.vr && this.g.vr.open)) this.toggle(); this.bWas = b; }
 
   toggle() {
     if (this.ok !== 'yes') { this.getMic(); return; }
     want(!this.on); this.fresh = true; this.byMe = true; this.lookT = 0; this.g.sfx('notify', null, 0.4);      // (want: and this.on with it, by 'xm-nanears')
     this.g.hud.toast(this.on ? '👂 Nan can hear you: just talk' : '🔇 Nan can’t hear you now', 2.5);
   }
-  // (the browser hasn't been told yes yet: on a screen it asks now. In a headset it can't be seen, so it has to be done on the title page)
+  // (the browser hasn't been told yes yet: it asks now. It may be that in a headset the question can't be seen from in there: so if there's no answer in a while, it's said how else, and it's waiting when they come out)
   async getMic() {
-    if (this.asking) return; this.asking = true;
+    const xr = this.g.renderer.xr.isPresenting, how = () => { if (!this.dead && this.g.renderer.xr.isPresenting) this.g.hud.toast('🎤 To talk to Nan, come out of VR and say yes there', 6); }; let late = 0;
+    if (this.asking) { if (xr) how(); return; } this.asking = true;
     try {
       const s = await allowed(); if (this.dead) return; if (s === 'yes') { if (!this.on) this.toggle(); return; }
-      if (this.g.renderer.xr.isPresenting) { this.told = false; this.tellXR(true); return; }
-      const q = s === 'no' ? 'no' : await ask(true); this.lookT = 0; if (this.dead) return;
-      if (q === 'yes') { const c = this.nan(); this.fresh = true; this.sort(true); if (c && this.st === 'off' && this.able && this.flat < FAR && c.rag.mode === 'anim' && !c.down && !document.body.classList.contains('paused')) this.begin(c); }
+      if (xr && s !== 'no') { this.told = 'xr'; askedNow(); this.g.hud.toast('🎤 Say yes to the microphone, and Nan can hear you', 6); late = setTimeout(how, 8000); }
+      const q = s === 'no' ? 'no' : await ask(true); clearTimeout(late); this.lookT = 0; if (this.dead) return;
+      if (q === 'yes') { const c = this.nan(); this.fresh = true; this.sort(true); if (c && xr === this.g.renderer.xr.isPresenting && this.st === 'off' && this.able && this.flat < FAR && c.rag.mode === 'anim' && !c.down && !document.body.classList.contains('paused')) this.begin(c); }
       else if (s === 'no') this.g.hud.toast('🎤 The microphone’s blocked. You can allow it in your browser’s settings', 4); else if (q === 'none') { this.none = true; this.g.hud.toast('🎤 No microphone found on this one', 3); }
-    } finally { this.asking = false; }
+      else if (q === 'ask') how();      // (waved away, or it was never shown)
+    } finally { clearTimeout(late); this.asking = false; }
   }
-  // (in the headset, and never answered: said the once, on this device)
-  tellXR(asked = false) { if (this.told) return; this.told = 'xr'; try { if (!asked && localStorage.getItem('xm_nantold') === '1') return; localStorage.setItem('xm_nantold', '1'); } catch (e) {} this.g.hud.toast('🎤 Want to talk to Nan? Come out of VR and tap Allow', 6); }
+  // (in the headset, stood by her and looking at her, and the browser's not been told: asked the once, on this device. After that it's B, or the line on the title page)
+  askXR() { if (this.told) return; this.told = 'xr'; if (!askedYet()) this.getMic(); }
 
   // ---------------- being knocked about ----------------
   // her written lines go through here while you're near her: one about being hit is said in her own voice instead, and she doesn't chatter in the made-up one while there's a real one to be had

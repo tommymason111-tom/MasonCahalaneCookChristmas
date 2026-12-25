@@ -574,7 +574,7 @@ const touch = useTouch({
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
       hitPerson(c, part, ray); return;
     }
-    if (!best) { const m = missed(ray, reach + (mode && mode.tapReach || 0)); if (!m) return; hitPerson(m.c, m.part, ray); return; }      // (nothing right under it: whoever it only just missed)
+    if (!best) { const m = justMissed(ray, reach + (mode && mode.tapReach || 0)); if (!m) return; hitPerson(m.c, m.part, ray); return; }      // (nothing right under it: whoever it only just missed)
     if (bd > reach) { touch.hint('Too far — walk closer'); return; }
     loose && loose.held && loose.drop();
     if (!player.canGrabNow(player.head, best.pos)) { touch.hint("Can't reach it from here"); return; }
@@ -745,7 +745,7 @@ function hitPerson(c, part, ray) {
   const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); if (game.feel) game.feel('slap', 0, '', part); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
   if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
 }
-function missed(ray, reach) {
+function justMissed(ray, reach) {
   let got = null, bg = 0.16;
   for (const c of smackable()) { const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - ray.origin.x) > reach + 1 || Math.abs(r.z - ray.origin.z) > reach + 1) continue; for (const p of c.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z); const along = _a.subVectors(_b, ray.origin).dot(ray.direction); if (along < 0 || along > reach) continue; const g = Math.sqrt(ray.distanceSqToPoint(_b)) - p.radius; if (g < bg) { bg = g; got = { c, part: p }; } } }
   return got && player.canGrabNow(player.head, got.part.body.position) ? got : null;      // (not through a wall)

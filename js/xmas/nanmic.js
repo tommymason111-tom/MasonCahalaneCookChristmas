@@ -1,7 +1,8 @@
 // TALK TO NAN, the microphone's side of it (the conversation itself: nantalk.js).
 // THERE'S NO BUTTON TO TALK (the owner: you just walk up and talk). But the browser has to be told yes to the microphone once, and when it's asked depends on what you're playing on:
 //   a phone or a computer   never as the page opens. Only when you first go to talk to Nan: a tap on "Talk to Nan" by her (or T or B), and the browser asks then
-//   a headset               on the title page, once, as it can't be seen from in there. The game never waits for the answer: the question's on its own, and PLAY IN VR is nothing to do with it
+//   a headset               the same: by Nan, once, in there (nantalk.js). NEVER as the title page opens: a browser asks one thing at a time, so on a first visit the question about VR would be waiting behind this one,
+//                           and PLAY IN VR would seem to do nothing. No answer from in there? You're told to come out and say yes, and there's a line on the title page to tap from then on (VR's been said yes to by that time)
 // SAID NO? Then it's as if none of this was here, and it isn't asked again: Settings, TALK TO NAN, turns it on (or off) any time.
 //   allowed()     has this browser said yes to the microphone? ('yes', 'ask' or 'no')      state(): the same, as last heard, straight away
 //   ask(keep)     have the browser ask. (keep: they're off to talk to her this second, so the microphone's handed straight over (Mic) instead of being shut and opened again)
@@ -83,15 +84,16 @@ export class Mic {
     const c = this.ctx, wake = () => { if (c.state === 'interrupted' && !document.hidden) c.resume().catch(() => {}); }; if (this.open !== null) { this.open = null; wake(); if (APPLE) setTimeout(wake, 900); } }      // (an iPhone's own word for it. Paused, it's 'suspended', and that's left alone)
 }
 
-// ON A HEADSET'S TITLE PAGE: one line of writing in the corner across from the settings (moving nothing, over nothing), and the browser's question with it. The once: after that it's only there to be tapped, and once they've said
-// yes or no it's gone. (now: they've come out of VR for it, so it's asked again)
+// ON A HEADSET'S TITLE PAGE: one line of writing in the corner across from the settings (moving nothing, over nothing), to be tapped. Only once they've been asked by Nan and never answered, and once they've said yes or no it's
+// gone. (now: they've come out of VR with the question still up, so it's said what it's for)
+export const askedYet = () => get('xm_nanasked') === '1', askedNow = () => put('xm_nanasked', '1');
 export function titleNote(now = false) {
   const o = document.getElementById('nan-mic'); if (o && !now) return; if (o) o.remove(); const n = document.createElement('button'), out = () => document.body.classList.contains('in-vr'); n.id = 'nan-mic'; n.type = 'button'; n.hidden = true;      // (out: in there already, and it can't be seen)
-  n.innerHTML = '<style>#nan-mic { position: fixed; left: calc(env(safe-area-inset-left) + 14px); top: calc(env(safe-area-inset-top) + 42px); z-index: 54; max-width: calc(100vw - 96px); text-align: left; min-height: 44px; padding: 8px 20px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.35); background: rgba(14,26,56,0.94); color: #fff; font: 700 15px/1.3 var(--fb, sans-serif); box-shadow: 0 6px 18px rgba(0,0,0,0.4); } #nan-mic[hidden], body.in-vr #nan-mic, body:has(#settings:not([hidden])) #nan-mic, body:not(:has(#sc-title:not([hidden]))):not(:has(#ready-screen:not([hidden]))) #nan-mic { display: none; }</style><span></span>'; document.body.appendChild(n);
+  n.innerHTML = '<style>#nan-mic { position: fixed; left: calc(env(safe-area-inset-left) + 14px); top: calc(env(safe-area-inset-top) + 42px); z-index: 54; max-width: min(330px, calc(100vw - 96px)); text-align: left; min-height: 44px; padding: 8px 20px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.35); background: rgba(14,26,56,0.94); color: #fff; font: 700 15px/1.3 var(--fb, sans-serif); box-shadow: 0 6px 18px rgba(0,0,0,0.4); } #nan-mic[hidden], body.in-vr #nan-mic, body:has(#settings:not([hidden])) #nan-mic, body:not(:has(#sc-title:not([hidden]))):not(:has(#ready-screen:not([hidden]))) #nan-mic { display: none; }</style><span></span>'; document.body.appendChild(n);
   let gone = 0; const say = (t, secs = 0) => { clearTimeout(gone); n.lastChild.textContent = t; n.hidden = !t; if (secs) gone = setTimeout(() => n.remove(), secs * 1000); }, tap = '🎤 Tap here if you\'d like to talk to Nan';
-  const go = async () => { say('🎤 Tap Allow, so you can talk to Nan'); put('xm_nanasked', '1'); const r = await ask(); if (r === 'yes') say('👂 Nan can hear you now. In Free Roam, walk up to her and just talk', 9); else if (r === 'ask') say(tap); else if (r === 'no') say('That\'s fine. If you change your mind, it\'s in Settings: Talk to Nan', 9); else n.remove(); };
+  const go = async () => { say('🎤 Tap Allow, so you can talk to Nan'); askedNow(); const r = await ask(); if (r === 'yes') say('👂 Nan can hear you now. In Free Roam, walk up to her and just talk', 9); else if (r === 'ask') say(tap); else if (r === 'no') say('That\'s fine. If you change your mind, it\'s in Settings: Talk to Nan', 9); else n.remove(); };
   n.addEventListener('click', () => { if (state() === 'ask') go(); });
-  allowed().then(s => { if (s !== 'ask' || !wanted() || out()) { n.remove(); return; } if (!now && get('xm_nanasked') === '1') say(tap); else go(); });
+  allowed().then(s => { if (s !== 'ask' || !wanted() || out()) { n.remove(); return; } if (now) go(); else if (askedYet()) say(tap); else n.remove(); });
 }
 // THE SWITCH IN SETTINGS: gives what to say under it, if anything
 export async function flip(on) {
