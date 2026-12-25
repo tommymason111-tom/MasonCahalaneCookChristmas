@@ -7,3 +7,19 @@ F1t 85s joan aimed at joan on the line true took true
 F1t 89s  swung: off their feet idle line 4.8 m off, fastest 2.0
 F1t 89s  let go: speed 0.1 state idle hand 0.8 meant 13.8
 F1t 92s  landed 1.7 m off, went up to 1.1 now at 18.1 1.1 10.6 floor 0.0 state walk
+F1t 99s  up again walk anim after 9.0 at 13.0 -2.9 was at 19.0 12.0 waiting to go home 0 said: Jimmy!
+F1t 99s hettie aimed at hettie on the line true took true
+F1t 102s  swung: off their feet grabbed line 3.8 m off, fastest 16.0
+F1t 103s  let go: speed 12.1 state ko hand 0.8 meant 12.3
+F1t 107s  landed 18.3 m off, went up to 6.1 now at -9.3 1.1 20.0 floor 0.0 state recover
+F1t 109s  up again walk anim after 1.7 at -9.2 19.9 was at 2.7 13.7 waiting to go home 0 said: I haven't been picked up since the dance at the pier! / Wheeeee! I mean, STOP IT! / Flung about like a bloody cushion! / NOT THE FACE!
+F1t 110s len aimed at len on the line true took true
+F1t 113s  swung: off their feet grabbed line 3.9 m off, fastest 16.1
+F1t 113s  let go: speed 13.7 state ko hand 0.8 meant 13.8
+F1t 117s  landed 21.6 m off, went up to 5.6 now at 6.0 1.2 -7.9 floor 0.0 state recover
+F1t 118s  up again idle anim after 1.7 at 6.0 -7.9 was at 22.7 -7.5 waiting to go home 0 said: Hold very tight please! / Express serviiiiice! / That's no bloody way to travel!
+F1t 118s tommy  nobody can point at them
+F1t 118s Teddy: line on him true
+F1t 120s  he moved 0.0 Lisa up true
+F1t 121s off: left 0 line false errors 
+F1t 121s no errors
