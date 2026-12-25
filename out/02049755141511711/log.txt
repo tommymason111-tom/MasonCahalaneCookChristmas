@@ -10,3 +10,5 @@ cost2_sandybay 245s    without its halos and air: old 439.5 new 446.5 1.6%
 cost2_sandybay 245s wlounge        old: 179 draws 648960 tris, js 3.20 ms, chip 434.5 ms; new: 183 draws 654675 tris, js 3.20 ms, chip 451.6 ms; chip 3.9%
 cost2_sandybay 297s    without its halos and air: old 458.4 new 455.1 -0.7%
 cost2_sandybay 297s lounge_a       old: 217 draws 772154 tris, js 3.70 ms, chip 457.7 ms; new: 218 draws 775535 tris, js 3.40 ms, chip 467.5 ms; chip 2.1%
+cost2_sandybay 350s    without its halos and air: old 463.2 new 452.3 -2.4%
+cost2_sandybay 350s lounge_b       old: 311 draws 744762 tris, js 4.10 ms, chip 458.8 ms; new: 305 draws 748451 tris, js 4.30 ms, chip 474.1 ms; chip 3.3%
