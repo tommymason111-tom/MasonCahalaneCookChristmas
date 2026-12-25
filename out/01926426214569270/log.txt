@@ -1,0 +1,18 @@
+f1pc 20s ready
+f1pc 26s in
+f1pc 34s living_a 8454
+f1pc 38s living_b 3547
+f1pc 41s kitchen_a 3156
+f1pc 45s kitchen_b 3891
+f1pc 48s dining_a 2810
+f1pc 51s dining_b 3195
+f1pc 56s hall 4076
+f1pc 58s inner 2319
+f1pc 61s bath 2651
+f1pc 63s spare 2088
+f1pc 65s nan 2755
+f1pc 68s study 2022
+f1pc 70s util 2210
+f1pc 72s garden_room 2076
+f1pc 74s tree 2184
+f1pc 74s no errors
