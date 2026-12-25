@@ -4,7 +4,7 @@
 //   grow()    makes them. S: always there; N: only close to; I: indoors
 import * as THREE from 'three';
 import { V, U, rnd, reseed, shade, hedge, bush, trunk, Bed, OUTDOORS, daylight } from './greens.js';
-import { SUN, SUNNY, shade as LONG } from './levels/outsun.js'; import { WEAR } from './levels/park_mat.js';
+import { SUN, SUNNY, shade as LONG } from './levels/outsun.js';
 import { none, low, bits, lumps, crown } from './greens_bits.js';
 import { plan } from './blades.js';
 
@@ -57,14 +57,13 @@ function fern(scene, I, gone) { let m = null; scene.traverse(o => { if (o.isMesh
 
 // WHAT'S GRASS (js/blades.js): her front lawn, the artificial grass round the back (shorter, and all one height), and the park's own out past them
 const FLAT = /^(lawn|turf|paving|slab|tarmac|kerb|gravel|tng)/;
-// (a picture's colour on the whole. k: a blade's roots are dark, so a bit more of it than the ground. MOWN: the park's lawns, as its map tints them: tools/parkmap/land.py's 2.05, 1.3 and 1.15 times the picture)
-const MOWN = [0.1294 * 2.05 * 1.06, 0.2415 * 1.3 * 1.03, 0.0446 * 1.15 * 1.2];
+// (a picture's colour on the whole. k: a blade catches a bit more light than the picture of it does)
 const shown = (m) => { const t = m && m.map; let k = t && t.userData.mean; if (!k && t && t.image) { const q = document.createElement('canvas'); q.width = q.height = 1; const g = q.getContext('2d', { willReadFrequently: true }); try { g.drawImage(t.image, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data, a = new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace); k = [a.r, a.g, a.b]; } catch (e) { k = null; } } return k || [0.15, 0.36, 0.027]; };
 function ground(room, scene, boxes) { const L = [], M = [null, null], B = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }; scene.traverse(o => { const k = o.isMesh && o.userData.bag; if (!k || !FLAT.test(k)) return; const n = k === 'lawn' ? 1 : k === 'turf' ? 2 : 0; L.push([o, n]); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); if (n) { M[n - 1] = o.material; const b = o.geometry.boundingBox; B.x0 = Math.min(B.x0, b.min.x); B.x1 = Math.max(B.x1, b.max.x); B.z0 = Math.min(B.z0, b.min.z); B.z1 = Math.max(B.z1, b.max.z); o.material.map && (o.material.map.userData.grass = false); } });
   const G = plan(B, 0.1, L), K = G.kind, W = G.W, bay = room.park; for (let i = 0; i < K.length; i++) if (K[i]) { const x = G.x0 + (i % W + 0.5) * 0.1, z = G.z0 + ((i / W | 0) + 0.5) * 0.1; if (room.floorAt(x, z) > 0.02 || boxes.some(b => x > b[0] - 0.02 && x < b[1] + 0.02 && z > b[2] - 0.02 && z < b[3] + 0.02)) K[i] = 0; }
   const in_ = K.slice(); for (let i = 0; i < K.length; i++) if (K[i] && !(K[i - 1] && K[i + 1] && K[i - W] && K[i + W])) in_[i] = 0;      // (a hand's breadth in from every edge)
   if (bay) bay.ownGrass = true; const at = (x, z) => bay.kindAt(x, z);
-  return { G, kinds: [{ of: M[0], colour: shown(M[0]), k: [1.05, 1.05, 1.06], h: 0.060 }, { of: M[1], colour: shown(M[1]), k: [1.07, 1.06, 1.07], h: 0.038 }, { colour: MOWN, h: 0.060 }], wear: WEAR, ground(x, z, o) { const i = G.at(x, z); if (i >= 0) { o.kind = in_[i]; o.y = G.top[i]; return; } if (bay && at(x, z) === 2 && at(x - 0.6, z) === 2 && at(x + 0.6, z) === 2 && at(x, z - 0.6) === 2 && at(x, z + 0.6) === 2) { o.kind = 3; o.y = bay.height(x, z); } } }; }
+  return { G, kinds: [{ of: M[0], colour: shown(M[0]), k: [0.91, 0.96, 0.89], h: 0.068 }, { of: M[1], colour: shown(M[1]), k: [0.94, 0.98, 0.91], h: 0.038 }, { colour: [0.164, 0.225, 0.028], h: 0.065 }], ground(x, z, o) { const i = G.at(x, z); if (i >= 0) { o.kind = in_[i]; o.y = G.top[i]; return; } if (bay && at(x, z) === 2 && at(x - 0.6, z) === 2 && at(x + 0.6, z) === 2 && at(x, z - 0.6) === 2 && at(x, z + 0.6) === 2) { o.kind = 3; o.y = bay.height(x, z); } } }; }
 // (along every edge of it: longer grass the mower can't get at against a wall, a post or a hedge, a few blades hanging over a path; and last autumn's leaves blown in under the hedges and into the corners)
 function edges(N, G, boxes, room) { const { W, H, kind: K } = G; reseed(9091); const tall = (x, z) => room.floorAt(x, z) > 0.1 || boxes.some(b => x > b[0] && x < b[1] && z > b[2] && z < b[3]);
   for (let v = 1; v < H - 1; v++) for (let u = 1; u < W - 1; u++) { const i = v * W + u; if (!K[i]) continue; const x = G.x0 + (u + 0.5) * 0.1, z = G.z0 + (v + 0.5) * 0.1; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { if (K[i + a + b * W]) continue; const wall = tall(x + a * 0.12, z + b * 0.12), real = K[i] === 1; if (rnd() > (wall ? 0.62 : 0.42)) continue; const f = V(-a, 0, -b), y = G.top[i]; N.sprig(wall && real ? (rnd() < 0.4 ? 'gr0' : 'gr2') : 'gr2', V(x + a * (wall ? 0.035 : 0.03) + (b ? U(-0.05, 0.05) : 0), y - 0.004, z + b * (wall ? 0.035 : 0.03) + (a ? U(-0.05, 0.05) : 0)), V((wall ? -a : a) * U(0.15, 0.6), 1, (wall ? -b : b) * U(0.15, 0.6)).normalize(), f, wall ? U(0.55, 0.95) * (real ? 1 : 0.6) : U(0.4, 0.7), { back: true, rows: 2, droop: 0.02, foot: 0.6, tint: shade([0.70, 1.0, 0.42], 0.14, 0.06), open: 0.95, out: V(0, 1, 0), sway: [0.10, 0.3, 0.8], gone: U(3.2, 5.5) }); } }
