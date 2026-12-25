@@ -1,5 +1,0 @@
-exec(open('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/fo/ed.py').read().split("sub('cars_hot.js'")[0])
-sub('cars.js',[
-("import { step } from '../../pace.js';","import { step, picture } from '../../pace.js';"),
-("  async load() { await this.B.load(); if (this.dead) return; await this.fire.load(); if (this.dead) return; this.sky = await Sky.of(this.H); this.ok = true; let t = performance.now(); while (!this.dead && this.tend(1.5)) { await step(); if (performance.now() - t > 9000) break; } }","  // (after the suit: nothing here's ever what he's waiting for)\n  async load() { const free = async () => { while (!this.dead && this.H.busy) await picture(); return !this.dead; }; if (!await free()) return; await this.B.load(); if (!await free()) return; await this.fire.load(); if (!await free()) return; this.sky = await Sky.of(this.H); this.ok = true; const t = performance.now(); while (await free() && this.tend(1.5)) { await step(); if (performance.now() - t > 9000) break; } }"),
-])
