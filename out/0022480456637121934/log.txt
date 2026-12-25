@@ -1,0 +1,3 @@
+tewkes 10s SAYS sharper: strips could not be checked
+tewkes 24s old in 140 shaders, quality medium, headset true, version 2.121.0
+tewkes 24s old opened after 23.9 s
