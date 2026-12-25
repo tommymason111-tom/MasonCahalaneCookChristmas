@@ -1,0 +1,4 @@
+phLc 11s SAYS sharper: strips could not be checked
+phLc 12s SAYS sharper: strips could not be checked
+phLc 12s SAYS sharper: strips could not be checked
+phLc 31s in {"stand":[6.46,1.19,-1.31],"hint":["btn-sprint","btn-zoom","btn-grab","btn-jump"]}
