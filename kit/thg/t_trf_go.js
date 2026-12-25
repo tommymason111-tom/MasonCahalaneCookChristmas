@@ -1,6 +1,6 @@
 // the neighbours out in their cars. args: LABEL what secs (what: go, stand, dodge, hit, theft)
 const L = require('./jc_lib.js');
-module.exports = async (o) => { const { log, args } = o, [lab, what = 'go', secs = '90'] = args, pg = await L.open(o, { place: 'sandybay', mode: 'roam', extra: process.env.XTRA || '' });
+module.exports = async (o) => { const { log, args } = o, [what = 'go', secs = '90'] = args, lab = (process.env.DEV || 'pc') + (process.env.TAG || ''), pg = await L.open(o, { place: 'sandybay', mode: 'roam', extra: process.env.XTRA || '' });
   const r = await pg.evaluate(async ([what, secs]) => { const out = { log: [], pics: [] }, say = (...a) => out.log.push(a.join(' ')), f1 = (v) => +(+v).toFixed(1); for (let i = 0; i < 60 && !XM.traffic; i++) { await J.run(0.5); await J.w(60); } const T = XM.traffic; if (!T) { say('NO TRAFFIC'); return out; } const D = T.D, X = D.crash, h = XM.player.head;
     // out on the road by the house, looking down it
     const W = T.W, home = { x: h.x, z: h.z }; let near = null, nd = 1e9; for (const d of W.all) { const l = W.lane(d); for (let i = 4; i < l.n - 4; i++) { const q = Math.hypot(l.x[i] - home.x, l.z[i] - home.z); if (q < nd) { nd = q; near = { d, i, l }; } } } const n = near, nx = n.l.x[n.i] + n.l.tz[n.i] * 3.4, nz = n.l.z[n.i] - n.l.tx[n.i] * 3.4; say('at the door', f1(home.x), f1(home.z), 'road', f1(nd), 'lane', n.d); J.at(nx, nz, Math.atan2(-n.l.tx[n.i], -n.l.tz[n.i])); await J.run(0.3);
