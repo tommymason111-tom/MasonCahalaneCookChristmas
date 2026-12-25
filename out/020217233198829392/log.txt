@@ -1,0 +1,65 @@
+Lhouseq 2s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 2s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 2s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 5s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 6s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:46563/js/xmas/main.js?v=4a79b82280:194:200
+Lhouseq 67s 0 {"MB":84,"buf":235.9,"els":4569,"jsl":134,"geo":549,"tex":368,"bodies":261,"joints":0,"items":29,"nodes":3127,"ls":40,"iv":3,"prog":175}
+Lhouseq 122s 1 sandybay {"MB":116.2,"buf":355.7,"els":4744,"jsl":136,"geo":404,"tex":305,"bodies":204,"joints":0,"items":37,"nodes":2524,"ls":40,"iv":13,"prog":237}
+Lhouseq 182s 2 tewkes {"MB":107.2,"buf":265.1,"els":4571,"jsl":134,"geo":549,"tex":352,"bodies":258,"joints":0,"items":31,"nodes":3138,"ls":40,"iv":3,"prog":264}
+Lhouseq 231s 3 sandybay {"MB":120.7,"buf":371.3,"els":4749,"jsl":135,"geo":403,"tex":312,"bodies":214,"joints":0,"items":37,"nodes":2523,"ls":40,"iv":11,"prog":245}
+Lhouseq 292s 4 tewkes {"MB":109.2,"buf":271.7,"els":4570,"jsl":134,"geo":544,"tex":349,"bodies":211,"joints":0,"items":31,"nodes":3132,"ls":40,"iv":3,"prog":264}
+Lhouseq 292s house: heap 107.2 > 109.2 MB, buffers 265.1 > 271.7, geo 549 > 544, tex 352 > 349, bodies 258 > 211, listeners 134 > 134, elements 4571 > 4570, over 1
+Lhouseq 292s scene: Sprite (hid) 55>57, food batch 26>24, Sprite 5>3, Group (hid) 60>59, details things 6>5
+Lhouseq 292s PROBLEMS 1491 PAGEERR Cannot read properties of null (reading 'getExtension')
+   error frame TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82
+   error SIM TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:46563/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:46563/js/chipload.js?v=8290fe879a:24:82)
+
+   warning the door: open without waiting any longer for people
+   heap grows 2.0 MB a time
