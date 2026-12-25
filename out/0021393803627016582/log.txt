@@ -1,0 +1,27 @@
+rdpc2 34s ready on mighty powers true broke false
+rdpc2 37s first 0.3 drop 4.8m, 1.7 land 4.8m, 2.8 look 4.8m, 4.1 come 4.8m, 4.1 go 4.8m, 5.5 wind 1.3m, 7.5 swing 1.3m, 8.0 back 1.3m, 9.3 come 2.8m, 9.3 hold 2.8m, 11.3 go 2.8m, 12.2 wind 1.3m, 14.1 swing 1.3m, 14.6 back 1.3m, 15.9 come 2.8m, 16.0 hold 2.8m, 17.9 go 2.8m, 18.7 wind 1.3m, 20.6 swing 1.3m, 21.2 back 1.3m, 22.5 come 2.8m, 22.5 hold 2.8m | hits on you 3 hp 0.91 nearest 1.33 text "1 robot left" bar "1 LEFT" shown true
+rdpc2 45s laser walker:reel DONE hp 2.0 off  d 2.8 y 0.0 {"sever":1,"cut":1} count 1 met true text "1 robot beaten"
+rdpc2 48s wave most 4 at once 2 hits 9 hp 1.00 spent false {"walker:drop":42,"walker:land":44,"walker:look":78,"walker:leap":56,"walker:come":175,"walker:go":137,"flyer:drop":40,"walker:wind":116,"flyer:land":16,"big:leap":35,"walker:swing":64,"flyer:look":36,"walker:back":129,"big:land":22,"flyer:come":216,"big:look":39,"flyer:aim":44,"big:come":59,"flyer:fire":13,"big:go":79,"walker:hold":13,"big:wind":42,"big:swing":6,"walker:jeer":300,"flyer:jeer":150,"big:jeer":150,"walker:reel":80,"big:reel":33} | walker:reel hp 2.0 off  d 3.7 y 0.0 | walker:reel hp 2.0 off  d 3.5 y 0.0 | flyer:come hp 1.0 off  d 6.2 y 5.3 | big:come hp 6.0 off  d 1.5 y 0.0
+rdpc2 55s punch walker:reel hp 1.0 off  d 2.1 y 0.0  >  walker:reel hp 1.0 off  d 2.7 y 0.0 beaten 0 {"push":1}
+rdpc2 56s clap walker:come DONE hp 0.2 off  d 2.9 y 0.0  >  walker:come DONE hp 0.2 off  d 2.9 y 0.0 beaten 1 {"smash":1}
+rdpc2 56s bang big:reel hp 4.2 off  d 3.3 y 0.0  >  big:hold hp 4.2 off  d 3.9 y 0.0 beaten 0 {"push":1}
+rdpc2 57s stomp walker:reel hp 1.0 off  d 2.9 y 0.0  >  walker:reel hp 1.0 off  d 3.4 y 0.0 beaten 0 {"push":1}
+rdpc2 58s ram walker:leap DONE hp 0.3 off  d 15.3 y 1.8  >  walker:leap DONE hp 0.3 off  d 15.3 y 1.8 beaten 1 {"smash":1}
+rdpc2 58s grab GRAB/ ; RIP/THROW ; walker:held hp 2.0 off  d 1.3 y 0.3 ; walker:held hp 2.0 off armR d 1.3 y 0.3 ; walker:held hp 2.0 off armL,armR d 1.3 y 0.3 ; walker:held DONE hp 2.0 off head,armL,armR d 1.3 y 0.3 ; thrown walker:thrown DONE hp -7.0 off  d 4.0 y -0.5 ; walker:thrown DONE hp -7.0 off  d 4.0 y -0.5 {"hold:true":2,"rip:armR":1,"rip:armL":1,"rip:head":1,"hold:false":1,"fling":2,"smash":1}
+rdpc2 61s tie walker:tied hp 2.0 off  d 4.9 y 0.0  >  walker:tied hp 2.0 off  d 4.9 y 0.0 beaten 0 {}
+rdpc2 61s launch walker:thrown hp 2.0 off  d 7.2 y 5.7  >  walker:thrown DONE hp -7.0 off  d 41.9 y -0.7 beaten 1 {"hold:true":1,"fling":1,"smash":1}
+rdpc2 62s yank walker:reel hp 0.9 off  d 4.1 y 0.0  >  walker:reel hp 0.9 off  d 3.5 y 0.0 beaten 0 {"push":1}
+rdpc2 62s glue walker:come hp 2.0 off  d 4.6 y 0.0  >  walker:stuck hp 2.0 off  d 4.2 y 0.0 beaten 0 {}
+rdpc2 62s zip walker:hold hp 2.0 off  d 4.2 y 0.0  >  walker:come hp 2.0 off  d 4.3 y 0.0 beaten 0 {}
+rdpc2 64s vanish walker:come DONE hp 0.4 off  d 0.5 y 0.0  >  walker:come DONE hp 0.4 off  d 0.5 y 0.0 beaten 1 {"smash":1}
+rdpc2 65s swap walker:lost hp 2.0 off  d 4.5 y 0.0  >  walker:lost hp 2.0 off  d 4.5 y 0.0 beaten 0 {}
+rdpc2 65s steal walker:reel hp 2.0 off armR d 5.1 y 0.0  >  walker:come hp 2.0 off armR d 4.7 y 0.0 beaten 0 {"rip:armR":1}
+rdpc2 65s hat walker:blind hp 2.0 off  d 4.5 y 0.0  >  walker:blind hp 2.0 off  d 4.6 y 0.0 beaten 0 {}
+rdpc2 67s ball walker:come DONE hp 0.4 off  d 5.2 y 0.0  >  walker:come DONE hp 0.4 off  d 5.2 y 0.0 beaten 1 {"smash":1}
+rdpc2 67s ball big big:reel hp 3.6 off  d 5.6 y 0.0  >  big:come hp 3.6 off  d 5.1 y 0.0 beaten 0 {"push":1}
+rdpc2 67s beam walker:reel DONE hp 2.0 off  d 5.2 y 0.0  >  walker:reel DONE hp 2.0 off  d 5.2 y 0.0 beaten 1 {"sever":1,"cut":1}
+rdpc2 68s ball flyer flyer:come hp 1.0 off  d 6.1 y 2.4  >  flyer:come DONE hp -0.6 off  d 6.1 y 2.4 beaten 1 {"smash":1}
+rdpc2 69s beaten spent true "Suit run down: back in 5" y 6.8 > y 0.4 walker:jeer hp 2.0 off  d 2.1 y 0.0 press undefined > spent false hp 1 y 0.0
+rdpc2 70s off walker:leave hp 2.0 off  d 4.0 y 4.2 flyer:leave hp 1.0 off  d 5.0 y 12.7 then 0; suit off: 1 then 0 now null on null
+rdpc2 70s lost none
+rdpc2 70s no errors
