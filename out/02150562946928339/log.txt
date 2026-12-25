@@ -1,0 +1,18 @@
+skT 25s in {"little":[true,0,102,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":141}
+skT 33s time ["night",0.55,1,1,["ready",1,true]]
+skT 56s h tw_starg night draws 246 triangles 596924 mid 246,596932 {"walls":534,"near":48,"from":81,"asked":129,"hid":21,"ready":true}
+skT 56s v tw_starg night draws 109 triangles 238951 
+skT 56s time ["night",0.55,1,1,["ready",1,true]]
+skT 69s h tw_starm night draws 218 triangles 634492 mid 218,634496 {"walls":534,"near":48,"from":81,"asked":114,"hid":17,"ready":true}
+skT 69s v tw_starm night draws 96 triangles 208634 
+skT 69s time ["night",0.55,1,1,["ready",1,true]]
+skT 84s h tw_stargw night draws 249 triangles 731784 mid 251,750924 {"walls":534,"near":48,"from":81,"asked":133,"hid":23,"ready":true}
+skT 84s v tw_stargw night draws 123 triangles 243108 
+skT 84s time ["night",0.55,1,1,["ready",1,true]]
+skT 97s h tw_starmw night draws 215 triangles 587928 mid 216,615364 {"walls":534,"near":48,"from":81,"asked":114,"hid":17,"ready":true}
+skT 97s v tw_starmw night draws 107 triangles 280633 
+skT 99s time ["day",0,0,0,["ready",0,true]]
+skT 111s h tw_starmw day draws 203 triangles 502646 mid 203,502650 {"walls":534,"near":48,"from":81,"asked":108,"hid":17,"ready":true}
+skT 111s v tw_starmw day draws 101 triangles 221038 
+skT 111s memory {"geometries":506,"textures":411}
+skT 111s PROBLEMS 1 warning sharper: strips could not be checked
