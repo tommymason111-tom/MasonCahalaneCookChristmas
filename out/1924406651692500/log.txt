@@ -1,0 +1,19 @@
+sa0 35s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+sa0 45s lounge_a draws 224 triangles 881378
+sa0 48s lounge_b draws 310 triangles 785553
+sa0 49s lounge_c draws 219 triangles 617169
+sa0 52s lounge_d draws 334 triangles 1078812
+sa0 53s kitchen_a draws 276 triangles 1005628
+sa0 54s kitchen_b draws 297 triangles 753469
+sa0 56s kitchen_c draws 285 triangles 718624
+sa0 57s kitchen_d draws 314 triangles 1051415
+sa0 59s redBedroom_a draws 338 triangles 1059664
+sa0 60s redBedroom_b draws 164 triangles 501851
+sa0 61s redBedroom_c draws 308 triangles 769626
+sa0 63s redBedroom_d draws 182 triangles 573789
+sa0 64s yellowBedroom_a draws 294 triangles 1010238
+sa0 65s yellowBedroom_b draws 177 triangles 546433
+sa0 66s yellowBedroom_c draws 342 triangles 852427
+sa0 68s yellowBedroom_d draws 185 triangles 595711
+sa0 68s memory {"geometries":501,"textures":344}
+sa0 68s PROBLEMS 1 warning sharper: strips could not be checked
