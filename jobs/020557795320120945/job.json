@@ -1,0 +1,1 @@
+{"id": "020557795320120945", "root": "/dev/shm/jc", "script": "thg/jn_chairs.js", "args": ["CGout", "cgout", "out", "600", "folk"], "TO": 600, "env": {"DEV": "quest"}}
