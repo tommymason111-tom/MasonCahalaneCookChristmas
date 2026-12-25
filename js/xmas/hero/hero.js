@@ -44,7 +44,7 @@
 //   H.raid      raid.js: the bad robots that come for him. H.raid.now is what his powers do to them (raid_powers.js) while there are any about, null when there aren't: a line apiece in your own file. H.raid.spent: his suit's run down, nothing works
 //   H.fx        fx.js: ring(pos, dir, size, hue), dust(pos, n, size), sparks(pos, dir, n, hue), smoke(pos, n, size), glow(pos, size, hue, secs), gust(pos, dir). H.noise(id, pos, k) noise.js: whoosh, thump, zip, pop, boom, hum...: list at the top of it
 import * as THREE from 'three';
-import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid } from './raid.js';
+import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js';
 import { shaders } from '../../early.js'; import { picture } from '../../pace.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
@@ -79,7 +79,7 @@ export class Hero {
   // chosen on the wrist, on the screen, or at the trunk
   pick(id) { if (id === this.on) return; this.wear(id).then(y => { if (!y && !this.dead) { this.card.turned(); this.screen.turned(); } }); this.card.turned(); this.screen.turned(); }
   // (his moves. One that doesn't work in the headset yet, vr: false, isn't on the wrist)
-  get moves() { const I = this.info, x = !!this.xr; if (this.mvOf !== I || this.mvXr !== x) { this.mvOf = I; this.mvXr = x; this.mv = !I ? [] : x ? I.moves.filter(m => m.vr !== false) : I.moves; } return this.mv || (this.mv = []); }
+  get moves() { const I = this.info, x = !!this.xr; if (this.mvOf !== I || this.mvXr !== x) { this.mvOf = I; this.mvXr = x; this.mv = !I ? [] : [...(x ? I.moves.filter(m => m.vr !== false) : I.moves), ...(I.id === 'tinsel' ? [LAUNCH, RIP] : [RIP])]; } return this.mv || (this.mv = []); }
 
   // ---------------------------------------------------------------- into a suit, and out of it
   // what all four of them need, once

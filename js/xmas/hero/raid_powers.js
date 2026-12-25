@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { din } from './raid_sound.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _d = V(), _n = V(), UP = V().set(0, 1, 0), HIT = {}, clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), LIMB = ['armR', 'armL', 'head'], LIMBS = ['armR', 'armL', 'head', 'legR', 'legL'], H_buzz = (H, h) => H.buzz(h, 1, 110);
 export class Powers {
-  constructor(R) { this.R = R; this.H = R.H; this.wait = [0, 0]; this.rushT = 0; this.lines = []; this.held = this.club = this.roped = null; this.flung = []; this.out = { f: null, part: null, point: V(), dist: 0 }; this.t = 0; }
+  constructor(R) { this.R = R; this.H = R.H; this.wait = [0, 0]; this.rushT = 0; this.lines = []; this.held = this.club = this.roped = this.zipped = null; this.flung = []; this.out = { f: null, part: null, point: V(), dist: 0 }; this.t = 0; }
   get F() { return this.R.F; }
   async load() {
     // (which way there's one you can't see: a small arrow, low down in front of you, never in the way of what you're looking at)
@@ -35,7 +35,7 @@ export class Powers {
   // a punch on a screen: whatever's in front of him
   hit(from, dir, power = 1, reach = 1.9) {
     if (this.R.shots.swat(_a.copy(this.H.eye).addScaledVector(this.H.look, 1.1), 1.35)) return true; let M = null, bd = 1e9; for (const q of this.R.L) { if (!q.f.alive || q.st === 'leave' || q.st === 'held') continue; this.R.mid(q, _a).sub(from); const y = Math.abs(_a.y); _a.y = 0; const d = _a.length(); if (d > reach + q.K.r + 0.35 || y > 1.6) continue; if ((_a.x * dir.x + _a.z * dir.z) / (d * (Math.hypot(dir.x, dir.z) || 1) || 1) < 0.55) continue; if (d < bd) { bd = d; M = q; } }
-    if (!M) return false; this.R.mid(M, _b); return this.punch(M.f, 'torso', _b, _c.copy(dir), power); }
+    if (!M) return false; this.R.mid(M, _b); return this.punch(M.f, 'torso', _b, _c.copy(dir), this.strong() && !this.H.xr ? power * 1.7 : power); }
 
   // ---------------------------------------------------------------- a beam on one: it glows along the line, and comes off there (foe.js)
   // (key: which beam it is, one line for each. far: how far it got. wide: 1 the eyes, more the sun. It sends their shots pop as well, and cuts up what's lying about)
@@ -88,7 +88,7 @@ export class Powers {
   hug() { const M = this.reachable(); if (!M) return false; this.take(M, null, 'body'); this.H.did('lift'); this.H.lit('lift', true); return true; }
   tear() { const q = this.held; if (!q || q.auto > 0) return false; const h = q.M.f.has || {}, n = this.F.ray(this.H.eye, this.H.look, 3.2); let p = n && n.f === q.M.f ? this.limb(n.part) : 'body'; if (p === 'body' || h[p] === false) p = LIMBS.find(k => h[k] !== false); if (!p) return false; q.part = p; q.auto = 1e-3; return true; }
   tearing(q, dt) { q.auto += dt; q.k = Math.min(1, q.auto / 0.5); this.strain(q, dt); if (q.auto < 0.5) return false; q.auto = 0; this.off(q, null); return false; }
-  hurl() { const q = this.held, H = this.H; if (!q) return false; const M = q.M; this.letGo(M); H.did('lift'); this.throw(M, _a.copy(H.look).multiplyScalar(15).setY(H.look.y * 15 + 3)); return true; }
+  hurl() { const q = this.held, H = this.H; if (!q) return false; const M = q.M; this.letGo(M); H.did('lift'); this.throw(M, _a.copy(H.look).multiplyScalar(15).setY(Math.max(H.look.y, 0.05) * 15 + 4)); return true; }
   lift() { return this.held ? this.hurl() : this.hug(); }
 
   // ---------------------------------------------------------------- THE LINE ON ONE (SpiderJim): hold the trigger and it stays on. Swing your arm and off its feet it goes, round on the end of it; let go, and it's launched. Only a tap: tied up
@@ -121,7 +121,8 @@ export class Powers {
   // (thrown at one: at its feet)
   foot(from, way, out) { const M = this.aim(from, way, 24, 0.12); if (!M || M.fly) return false; out.copy(M.f.pos); return true; }
   // (pointed right at one: straight at it, feet first)
-  zip(from, way, out) { const M = this.aim(from, way, 60, 0.05); if (!M) return null; out.copy(M.f.pos); if (M.fly) out.y -= 0.6; return out; }
+  zip(from, way, out) { const M = this.aim(from, way, 60, 0.05); if (!M) return null; out.copy(M.f.pos); if (M.fly) out.y -= 0.6; this.zipped = M; return out; }
+  zipping() { const M = this.zipped, Z = this.H.who && this.H.who.zipping, p = M.f.pos, P = this.H.body.pos; if (!Z || !M.f.alive) { this.zipped = null; return; } Z.x1 = p.x; Z.y1 = p.y - (M.fly ? 0.6 : 0); Z.z1 = p.z; if (Math.hypot(p.x - P.x, p.z - P.z) > 1.35 || Math.abs(p.y - P.y) > 2) return; this.zipped = null; for (const h of this.H.hands) this.H.buzz(h, 1, 150); this.punch(M.f, 'torso', this.R.mid(M, _b), _c.set(p.x - P.x, 0.2, p.z - P.z), 2.2); this.H.say('raid.ram'); }
 
   // ---------------------------------------------------------------- smoke (snow.js)
   vanished(to) { for (const M of this.R.L) { if (!M.f.alive) continue; const d = Math.hypot(M.f.pos.x - to.x, M.f.pos.z - to.z); if (d < 1.15 && Math.abs(M.f.pos.y - to.y) < 2.2) { _c.set(M.f.pos.x - to.x, 0.3, M.f.pos.z - to.z); if (d < 0.05) _c.set(this.H.look.x, 0.3, this.H.look.z); this.punch(M.f, 'torso', this.R.mid(M, _b), _c, 1.6); this.H.say('raid.boo'); } else M.lost(M.kind === 'big' ? 1.4 : 2.4); } }
@@ -140,7 +141,7 @@ export class Powers {
 
   // ---------------------------------------------------------------- once a picture, while there are any
   update(dt) {
-    const H = this.H, R = this.R, B = H.body, F = this.F; this.t += dt; if (this.held) this.carrying(dt); if (this.roped) this.roping(dt); if (this.club) this.clubbing(dt); for (let i = this.flung.length - 1; i >= 0; i--) { const q = this.flung[i], n = q.P.pos && F.near(q.P.pos, 0.42); q.t += dt; if (n && n.f && n.f.alive && this.live(n.f)) { this.punch(n.f, n.part, n.point, _d.copy(H.look), 1.6); q.t = 9; } if (q.t > 1.6) this.flung.splice(i, 1); } for (const M of R.L) { if (M.st === 'thrown' && !M.f.own && M.t > 0.2) M.reel(0.4); if (M.cord) this.cords(M, dt); }
+    const H = this.H, R = this.R, B = H.body, F = this.F; this.t += dt; if (this.held) this.carrying(dt); if (this.roped) this.roping(dt); if (this.zipped) this.zipping(); if (this.club) this.clubbing(dt); for (let i = this.flung.length - 1; i >= 0; i--) { const q = this.flung[i], n = q.P.pos && F.near(q.P.pos, 0.42); q.t += dt; if (n && n.f && n.f.alive && this.live(n.f)) { this.punch(n.f, n.part, n.point, _d.copy(H.look), 1.6); q.t = 9; } if (q.t > 1.6) this.flung.splice(i, 1); } for (const M of R.L) { if (M.st === 'thrown' && !M.f.own && M.t > 0.2) M.reel(0.4); if (M.cord) this.cords(M, dt); }
     for (let i = this.lines.length - 1; i >= 0; i--) { const q = this.lines[i]; q.t -= dt; if (q.l.on && q.l.hand === q.h) { R.mid(q.M, q.l.end); if (q.t <= 0) q.l.drop(); } if (q.t <= 0) this.lines.splice(i, 1); }
     if (this.capM) { const M = this.capM, c = this.cap; if (!M.f.alive || M.f.has.head === false) this.unhat(M); else { const y = M.fly ? 0.5 : M.K.tall * 0.93; c.position.set(M.f.pos.x, M.f.pos.y + y, M.f.pos.z); c.rotation.set(Math.PI, M.f.yaw, 0.08 * Math.sin(this.t * 5)); c.scale.setScalar(M.kind === 'big' ? 1.6 : 1.15); } }
     if (H.on && !R.spent) {
@@ -156,6 +157,6 @@ export class Powers {
   // the arrow: only while there's one that's after you and you can't see it
   point(dt) { const R = this.R, H = this.H, m = this.arrow; let b = null, bs = 1e9; const lx = H.look.x, lz = H.look.z, l = Math.hypot(lx, lz) || 1; if (H.on && !R.spent) for (const M of R.L) { if (!M.f.alive || M.out && M.st !== 'drop' || M.st === 'wait') continue; const x = M.f.pos.x - H.eye.x, z = M.f.pos.z - H.eye.z, d = Math.hypot(x, z) || 1; if ((x * lx + z * lz) / d / l > (H.xr ? 0.62 : 0.8)) continue; const s = d - (M.busy ? 30 : 0); if (s < bs) { bs = s; b = M; } }
     if (!b) { m.visible = false; return; } m.visible = true; const x = b.f.pos.x - H.eye.x, z = b.f.pos.z - H.eye.z; m.position.set(H.eye.x + lx / l * 1.5, H.eye.y - (H.xr ? 0.62 : 0.5), H.eye.z + lz / l * 1.5); m.rotation.set(0, Math.atan2(x, z), 0); m.scale.setScalar(1 + 0.12 * Math.sin(this.t * 9)); m.material.color.setHex(b.busy ? 0xff4a22 : 0xffa040); }
-  clear() { if (this.held) this.letGo(this.held.M); if (this.club) { this.club.h.strong = false; this.club.P.held = false; this.club.P.throw(_a.set(0, 0, 0)); this.club = null; } if (this.roped) { const q = this.roped; this.roped = null; if (q.l && q.l.on) q.l.drop(); if (q.M.f.alive) { this.F.hold(q.M.f, false); q.M.reel(0.8); } } this.flung.length = 0; for (const q of this.lines) if (q.l.on) q.l.drop(); this.lines.length = 0; if (this.arrow) this.arrow.visible = false; if (this.cap) { this.cap.visible = false; this.cap.removeFromParent(); this.cap = null; } if (this.capM) this.capM.hat = false; this.capM = null; }
+  clear() { this.zipped = null; if (this.held) this.letGo(this.held.M); if (this.club) { this.club.h.strong = false; this.club.P.held = false; this.club.P.throw(_a.set(0, 0, 0)); this.club = null; } if (this.roped) { const q = this.roped; this.roped = null; if (q.l && q.l.on) q.l.drop(); if (q.M.f.alive) { this.F.hold(q.M.f, false); q.M.reel(0.8); } } this.flung.length = 0; for (const q of this.lines) if (q.l.on) q.l.drop(); this.lines.length = 0; if (this.arrow) this.arrow.visible = false; if (this.cap) { this.cap.visible = false; this.cap.removeFromParent(); this.cap = null; } if (this.capM) this.capM.hat = false; this.capM = null; }
   dispose() { this.clear(); if (this.arrow) { this.arrow.removeFromParent(); this.arrow.geometry.dispose(); this.arrow.material.dispose(); this.arrow = null; } }
 }
