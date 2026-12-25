@@ -4,7 +4,6 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ORDER } from './who.js'; import { badge as drawBadge, how as badges } from './badges.js';
 import { step } from '../../pace.js'; import { open as shelf, made } from './shelf.js'; import { short } from '../../piccache.js'; import { canAstc } from '../../famtex.js';
-import { made } from '../made.js';
 const W = 0.9, HI = 0.42, D = 0.5, WALL = 0.016, GAP = 0.215, YAW = 0.9, S = 1024;
 // (the trunk's own picture. Each bit of it: x, y, wide, high, in dots)
 const BIT = { front: [0, 0, 1024, 478], top: [0, 478, 1024, 400], wood: [4, 882, 500, 138], lining: [516, 882, 244, 138], brass: [772, 882, 116, 138], hide: [900, 882, 120, 138] };
@@ -58,7 +57,6 @@ function railing() {
 
 // (what the shapes are made with, and from: all of it made beforehand, and only read in: shelf.js)
 const HOW = [on, flat, box, rod, JSON.stringify([W, HI, D, WALL, GAP, YAW, S, BIT])];
-export const MAKE = { shell, lidded, railing };
 export async function trunk(H, unpack, picture) {
   const [F, two] = await Promise.all([unpack('trunk.geo'), packed(unpack), shelf('trunk')]), map = two ? two[1] : await picture('trunk.webp'), J = F.js, o = F.b.byteOffset + F.o, A = (C, k, n) => new C(F.b.buffer.slice(o + J.at[k], o + J.at[k] + n * C.BYTES_PER_ELEMENT)), pos = A(Uint16Array, 'pos', J.n * 3), P = new Float32Array(J.n * 3), nrm = A(Int8Array, 'nrm', J.n * 4), uv = A(Uint16Array, 'uv', J.n * 2), ix = A(Uint16Array, 'ix', J.tris * 3); for (let i = 0; i < P.length; i++) { const c = i % 3; P[i] = J.lo[c] + pos[i] / 65535 * (J.hi[c] - J.lo[c]); }
   await step(); const obj = new THREE.Group(), old = new THREE.MeshStandardMaterial({ map: two ? two[0] : await paint(), roughness: 0.72, metalness: 0 }), worn = new THREE.MeshLambertMaterial({ map, color: 0xe6e6e6, side: THREE.DoubleSide }), mesh = (g, to = obj) => { const m = new THREE.Mesh(g, old); m.receiveShadow = true; to.add(m); return m; }; old.name = 'trunk'; worn.name = 'trunk: suits';
