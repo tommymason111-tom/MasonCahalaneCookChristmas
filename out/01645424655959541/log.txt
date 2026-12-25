@@ -1,2 +1,14 @@
 blindsph 16s SAYS sharper: strips could not be checked
 blindsph 25s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":10717}
+blindsph 58s 
+blinds 10
+tap true null
+half way 0.36
+down 1
+tap true null
+up 0 other 1 true
+reset true false
+all ten at once, a picture 0.225 ms
+left 0
+blindsph 58s errors 0
+blindsph 58s PROBLEMS 1 warning sharper: strips could not be checked
