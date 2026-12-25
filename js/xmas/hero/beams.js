@@ -13,7 +13,8 @@
 import * as THREE from 'three';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _v = V(), _c = new THREE.Color(), rnd = (a, b) => a + Math.random() * (b - a), BEAMS = 6, GLOWS = 24, BITS = 420, MARKS = 260, RINGS = 10;
 // (warm as a toaster's bars; sunlight; and what's in the middle of each: nearly white)
-export const LOOKS = { eyes: { w: 0.017, mid: 0xfff0d2, col: 0xff7a1c, from: 0.42, a: 1 }, palm: { w: 0.075, mid: 0xfffbe8, col: 0xffb52e, from: 0.10, a: 0.95 }, hug: { w: 0.05, mid: 0xffffff, col: 0xffd98a, from: 0.1, a: 0.7 } };
+// (w: half as wide as its bright middle. near: how much of your view that may ever take up at the end by you, or it's a sheet of light across your face. from: how far along before it's fully there)
+export const LOOKS = { eyes: { w: 0.02, col: 0xff6a14, from: 0.5, near: 0.03, a: 1 }, palm: { w: 0.075, col: 0xffb52e, from: 0.10, near: 0.085, a: 0.95 }, hug: { w: 0.05, col: 0xffd98a, from: 0.1, a: 0.7 } };
 
 // the four little pictures the bits are made of: a puff with wisps in it, a scrap of paper, a soft dot, a four-pointed star. How thick it is, and nothing else, is read
 let ATLAS = null;
@@ -29,12 +30,12 @@ function atlas() {
 const MIX = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation, side: THREE.DoubleSide };
 const END = '#include <colorspace_fragment>\n}', NOISE = 'float h1(float n){ return fract(sin(n) * 43758.5453); } float n1(float x){ float i = floor(x), f = fract(x); return mix(h1(i), h1(i + 1.0), f * f * (3.0 - 2.0 * f)); }\n';
 
-const BEAM_V = `attribute vec4 iA; attribute vec4 iB; attribute vec4 iC; attribute vec4 iD; varying vec2 vP; varying vec4 vC; varying vec4 vD; varying float vL;
+const BEAM_V = `attribute vec4 iA; attribute vec4 iB; attribute vec4 iC; attribute vec4 iD; varying vec3 vP; varying vec4 vC; varying vec4 vD; varying float vL;
   void main() { vec3 a = (modelViewMatrix * vec4(iA.xyz, 1.0)).xyz, b = (modelViewMatrix * vec4(iB.xyz, 1.0)).xyz, d = b - a; float l = length(d); d /= max(l, 1e-4); vec3 p = mix(a, b, position.y + 0.5);
     // (turned to face you; and never thinner than you could see, however far off it's got)
-    vec3 s = cross(d, normalize(p)); s = length(s) > 1e-4 ? normalize(s) : vec3(1.0, 0.0, 0.0); float w = max(iA.w, -p.z * 0.0011); p += s * position.x * 2.0 * w * 5.0 + d * position.y * w * 1.5; vP = vec2(position.x * 10.0, position.y + 0.5); vL = l; vC = iC; vD = iD; gl_Position = projectionMatrix * vec4(p, 1.0); }`;
-const BEAM_F = `uniform float T; varying vec2 vP; varying vec4 vC; varying vec4 vD; varying float vL;\n${NOISE}
-  void main() { float m = vP.y * vL, f = n1(m * 5.0 - T * 34.0 + vD.w * 40.0) * 0.3 + n1(m * 1.1 - T * 11.0) * 0.25, x = abs(vP.x), core = 1.0 - smoothstep(0.42 + f * 0.35, 1.0 + f * 0.3, x), glow = exp(-x * x * 0.30) * (0.55 + f * 0.5) * (1.0 - smoothstep(3.6, 5.0, x));
+    vec3 s = cross(d, normalize(p)); s = length(s) > 1e-4 ? normalize(s) : vec3(1.0, 0.0, 0.0); float w = max(min(iA.w, length(p) * iB.w), -p.z * 0.0018); p += s * position.x * 2.0 * w * 5.0 + d * position.y * w * 1.5; vP = vec3(position.x * 10.0 * w, position.y + 0.5, w); vL = l; vC = iC; vD = iD; gl_Position = projectionMatrix * vec4(p, 1.0); }`;
+const BEAM_F = `uniform float T; varying vec3 vP; varying vec4 vC; varying vec4 vD; varying float vL;\n${NOISE}
+  void main() { float m = vP.y * vL, f = n1(m * 5.0 - T * 34.0 + vD.w * 40.0) * 0.3 + n1(m * 1.1 - T * 11.0) * 0.25, x = abs(vP.x / vP.z), core = 1.0 - smoothstep(0.42 + f * 0.35, 1.0 + f * 0.3, x), glow = exp(-x * x * 0.30) * (0.55 + f * 0.5) * (1.0 - smoothstep(3.6, 5.0, x));
     float k = smoothstep(0.0, vD.x + 0.02, m) * smoothstep(0.0, 0.05, vL - m + 0.03) * vC.w; vec3 c = vC.rgb * glow + vec3(1.0, 0.95, 0.84) * core; gl_FragColor = vec4(c * k, clamp(core * 0.9 + glow * 0.45, 0.0, 1.0) * k * 0.8);
   ${END}`;
 
@@ -89,7 +90,7 @@ export class Beams {
   get pics() { return [atlas()]; }
   col(c) { let q = this.cols.get(c); if (!q) { _c.set(c); this.cols.set(c, q = [_c.r, _c.g, _c.b]); } return q; }
   // ---------------------------------------------------------------- beams: only there while they're asked for
-  beam(i, a, b, o = LOOKS.eyes, k = 1) { if (this.on >= BEAMS) return; const L = this.beams, c = this.col(o.col); L.set(0, this.on, a.x, a.y, a.z, o.w * (o.grow || 1)); L.set(1, this.on, b.x, b.y, b.z, 0); L.set(2, this.on, c[0], c[1], c[2], o.a * k); L.set(3, this.on, o.from, 0, 0, i * 0.37); L.touch(this.on); this.on++; }
+  beam(i, a, b, o = LOOKS.eyes, k = 1) { if (this.on >= BEAMS) return; const L = this.beams, c = this.col(o.col); L.set(0, this.on, a.x, a.y, a.z, o.w * (o.grow || 1)); L.set(1, this.on, b.x, b.y, b.z, o.near || 9); L.set(2, this.on, c[0], c[1], c[2], o.a * k); L.set(3, this.on, o.from, 0, 0, i * 0.37); L.touch(this.on); this.on++; }
   glow(p, size, col = 0xffb52e, a = 1) { if (this.shine >= GLOWS) return; const L = this.glows, c = this.col(col), i = this.shine++; L.set(0, i, p.x, p.y, p.z, size); L.set(1, i, c[0], c[1], c[2], a); L.touch(i); }
   // ---------------------------------------------------------------- what they leave behind them
   mark(i, p, n, w = 0.014, stay = 8) {
@@ -102,8 +103,8 @@ export class Beams {
   sparks(p, n, many = 5, col = 0xffb347) { SPARK.col = col; for (let i = 0; i < many; i++) { _v.set(n.x + rnd(-0.9, 0.9), n.y + rnd(-0.4, 1.1), n.z + rnd(-0.9, 0.9)).multiplyScalar(rnd(0.5, 2.2)); SPARK.life = rnd(0.2, 0.55); this.puff(p, _v, SPARK); } }
   steam(p, k = 1, col = 0xf4f7fa) { STEAM.col = col; STEAM.s1 = 0.16 * k; _v.set(rnd(-0.1, 0.1), rnd(0.2, 0.5), rnd(-0.1, 0.1)); this.puff(p, _v, STEAM); }
   dust(p, n, many = 8, k = 1, col = 0xe9e4da) { DUST.col = col; for (let i = 0; i < many; i++) { const a = (i + Math.random()) / many * 6.283; _v.set(Math.cos(a) * 3.2 * k, rnd(0.2, 1.1), Math.sin(a) * 3.2 * k).addScaledVector(n, rnd(0, 0.6)); DUST.s1 = rnd(0.5, 0.9) * k; this.puff(p, _v, DUST); } }
-  // (bits of coloured paper, flung out and fluttering down)
-  confetti(p, dir, many = 24, k = 1) { for (let i = 0; i < many; i++) { PAPER.col = PAPERS[i % PAPERS.length]; PAPER.life = rnd(1.6, 3.2); PAPER.s0 = PAPER.s1 = rnd(0.03, 0.065); _v.set(dir.x + rnd(-0.9, 0.9), dir.y + rnd(-0.3, 1), dir.z + rnd(-0.9, 0.9)).multiplyScalar(rnd(2, 8) * k); this.puff(p, _v, PAPER); } }
+  // (light bits flung out and fluttering down: grass and leaves, or whatever colours you say)
+  confetti(p, dir, many = 24, k = 1, cols = LEAVES) { for (let i = 0; i < many; i++) { PAPER.col = cols[i % cols.length]; PAPER.life = rnd(1.6, 3.2); PAPER.s0 = PAPER.s1 = rnd(0.03, 0.065); _v.set(dir.x + rnd(-0.9, 0.9), dir.y + rnd(-0.3, 1), dir.z + rnd(-0.9, 0.9)).multiplyScalar(rnd(2, 8) * k); this.puff(p, _v, PAPER); } }
   // ---------------------------------------------------------------- rings of air
   ring(p, n, { r0 = 0.3, r1 = 3, life = 0.8, wide = 0.25, a = 0.6, go = 0 } = {}) { const L = this.rings, T = this.T.value, i = L.next(T, life); L.set(0, i, p.x, p.y, p.z, T); L.set(1, i, n.x, n.y, n.z, life); L.set(2, i, r0, r1, wide, a); L.set(3, i, go, 0, 0, 0); }
   // ----------------------------------------------------------------
@@ -112,5 +113,5 @@ export class Beams {
   clear() { this.on = this.shine = 0; for (const l of this.lots) { l.top = l.at = 0; l.end = 0; l.lo = 1e9; l.hi = -1; l.g.instanceCount = 0; l.mesh.visible = false; } for (const q of this.trail) q.on = false; }
   dispose() { for (const l of this.lots) l.dispose(); this.sq.dispose(); this.rg.dispose(); this.all.removeFromParent(); if (ATLAS) { ATLAS.dispose(); ATLAS = null; } }
 }
-const PAPERS = [0xc8203a, 0xf3e7cd, 0x2f8f4e, 0xf0b32c, 0x3a6fc4], PAPER = { life: 2, s0: 0.05, s1: 0.05, a: 1, col: 0, drag: 2.2, rise: -0.75, wob: 0.12, shape: 1, glow: 0 }, SPARK = { life: 0.4, s0: 0.022, s1: 0.004, a: 1, col: 0xffb347, drag: 1.2, rise: -7, shape: 2, glow: 1 },
+const LEAVES = [0x5f8f3a, 0x7fae4a, 0xb9a25a, 0x4c7a34, 0x9c7a45], PAPER = { life: 2, s0: 0.05, s1: 0.05, a: 1, col: 0, drag: 2.2, rise: -0.75, wob: 0.12, shape: 1, glow: 0 }, SPARK = { life: 0.4, s0: 0.022, s1: 0.004, a: 1, col: 0xffb347, drag: 1.2, rise: -7, shape: 2, glow: 1 },
   STEAM = { life: 1.4, s0: 0.03, s1: 0.16, a: 0.30, col: 0xf4f7fa, drag: 1.2, rise: 0.25, wob: 0.05 }, DUST = { life: 1.1, s0: 0.12, s1: 0.8, a: 0.34, col: 0xe9e4da, drag: 2.8, rise: 0.1, wob: 0.03 };

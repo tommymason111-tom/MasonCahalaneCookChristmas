@@ -1,10 +1,10 @@
 // THE FLYER ('mighty': hero.js says how a hero's made, and what he's called): flies fist first (flight.js), as strong as anything (H.smash), and has laser eyes. Half a 1930s strongman, half an airman.
 //   FLY          a fist held out in front, squeezed: the way your arm points, further out is faster. Both: flat out. Palms down: hover
 //   THE CLAP and the BIG BANG are in tricks.js; punching, lifting and throwing in strong.js
-//   LASER EYES   look at it and hold both triggers (a button on a screen): two beams, warm as a toaster's bars. They light candles, toast bread, and leave a glowing line that cools. On somebody it's only ever their hat that's singed
+//   LASER EYES   look at it and hold both triggers (a button on a screen): two beams, warm as a toaster's bars. They toast bread, burst melons, and leave a glowing line that cools. On somebody it's only ever their hat that's singed
 import * as THREE from 'three';
 import { Sky, LOOKS, UP } from './sky.js'; import { Flight } from './flight.js'; import { Strong, STRONG_MOVES } from './strong.js'; import { Tricks, TRICK_MOVES } from './tricks.js'; import { Bender, BEND_MOVE } from './bender.js';
-const V = () => new THREE.Vector3(), _r = V(), _u = V(), _l = V(), _a = V(), _b = V(), _s = V(), clamp = THREE.MathUtils.clamp;
+const V = () => new THREE.Vector3(), _r = V(), _u = V(), _l = V(), _a = V(), _b = V(), _s = V(), HOT = 0xff8a30, clamp = THREE.MathUtils.clamp;
 
 export default class Flyer {
   static info = { id: 'mighty', moves: [
@@ -23,7 +23,7 @@ export default class Flyer {
   handy(h) { const a = h.raw && h.raw.aim; return !!(a && a.near); }
   release(h, k) { this.L.release(h, k); this.X.release(h, k); }
   button(id, down) { if (id === 'fly') return this.F.button(down); if (id === 'eyes') { this.btn = down; return true; } return this.L.button(id, down) || this.K.button(id, down) || this.X.button(id, down); }
-  update(dt) { this.F.update(dt); const A = this.F.on && !this.F.hover; this.S.arms.want(A && this.F.two ? 'fist' : null, A ? 'fist' : null); this.L.update(dt); if (!this.L.hand) this.X.update(dt, this.F); this.K.update(dt, this.F); this.eyes(dt); this.S.update(dt); }
+  update(dt) { this.F.update(dt); const A = this.F.on && !this.F.hover, C = this.X.up ? 'sky' : null; this.S.arms.want(A && this.F.two ? 'fist' : C, A && !C ? 'fist' : C); this.L.update(dt); if (!this.L.hand) this.X.update(dt, this.F); this.K.update(dt, this.F); this.eyes(dt); this.S.update(dt); }
 
   landed(hard) { this.F.land(hard); }
 
@@ -36,7 +36,7 @@ export default class Flyer {
     // (where you're looking, followed a touch smoothly: your head's never quite still)
     if (this.fresh) { this.at.copy(H.look); this.fresh = false; } this.at.lerp(H.look, 1 - Math.exp(-dt * 26)).normalize(); const d = this.at, R = S.cast(H.eye, d, 130);
     // out of your own eyes: a bit below where you see from, and set off a little way in front, or you'd be looking down the middle of them
-    _r.crossVectors(d, UP); if (_r.lengthSq() < 1e-4) _r.set(1, 0, 0); _r.normalize(); _u.crossVectors(_r, d); for (const s of [-1, 1]) { _a.copy(H.eye).addScaledVector(_r, 0.034 * s).addScaledVector(_u, -0.028); S.B.beam(s < 0 ? 0 : 1, _a, _b.copy(R.p).addScaledVector(_r, 0.006 * s), LOOKS.eyes, this.k); }
-    if (this.k > 0.6 && R.what) { S.warm(R, dt); if (R.what === 'solid') { S.B.mark(0, R.p, R.n, clamp(0.010 + R.d * 0.0012, 0.012, 0.06)); this.heat += dt * 26; while (this.heat > 1) { this.heat -= 1; S.B.sparks(R.p, R.n, 1, Math.random() < 0.5 ? 0xffb347 : 0xffe2a0); if (Math.random() < 0.10) S.B.steam(R.p, 0.8, 0xcfcac4); } } else S.B.lift(0); } else S.B.lift(0);
+    _r.crossVectors(d, UP); if (_r.lengthSq() < 1e-4) _r.set(1, 0, 0); _r.normalize(); _u.crossVectors(_r, d); for (const s of [-1, 1]) { _a.copy(H.eye).addScaledVector(_r, 0.06 * s).addScaledVector(_u, -0.065); S.B.beam(s < 0 ? 0 : 1, _a, _b.copy(R.p).addScaledVector(_r, 0.006 * s), LOOKS.eyes, this.k); }
+    if (this.k > 0.6 && R.what) { S.warm(R, dt); S.B.glow(_b.copy(R.p).addScaledVector(R.n, 0.03), 0.11 + R.d * 0.014, HOT, 0.85 * this.k); if (R.what === 'solid') { S.B.mark(0, R.p, R.n, clamp(0.014 + R.d * 0.002, 0.016, 0.08)); this.heat += dt * 26; while (this.heat > 1) { this.heat -= 1; S.B.sparks(R.p, R.n, 1, Math.random() < 0.5 ? 0xffb347 : 0xffe2a0); if (Math.random() < 0.10) S.B.steam(R.p, 0.8, 0xcfcac4); } } else S.B.lift(0); } else S.B.lift(0);
     S.snd.sizzle(R.what && R.d < 14 ? this.k * (1 - R.d / 16) : 0); if (H.xr && (this.told += dt) > 0.12) { this.told = 0; for (const h of H.hands) H.buzz(h, 0.08, 20); } }
 }

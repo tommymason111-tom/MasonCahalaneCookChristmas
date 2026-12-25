@@ -40,7 +40,7 @@ export default class SunHero {
   add(n) { this.E = clamp(this.E + n, 0, FULL); }
 
   update(dt) {
-    const H = this.H, S = this.S; this.charge(dt); this.F.no = this.flat; this.F.update(dt); if (!this.flat) this.X.update(dt, this.F); const A = this.F.on && !this.F.hover, Q = this.charging ? 'sky' : this.beaming ? 'palm' : null; S.arms.want(A && this.F.two ? 'fist' : A ? null : Q, A ? 'fist' : Q); if (!H.xr) for (const h of H.hands) if (S.arms.k[h.i] > 0.5) S.arms.palm(h.i, h.palm); this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
+    const H = this.H, S = this.S; this.charge(dt); this.F.no = this.flat; this.F.update(dt); if (!this.flat) this.X.update(dt, this.F); const A = this.F.on && !this.F.hover, C = this.X.up ? 'sky' : null, Q = this.charging || C ? 'sky' : this.beaming ? 'palm' : null; S.arms.want(A && this.F.two ? 'fist' : A ? C : Q, A && !C ? 'fist' : Q); if (!H.xr) for (const h of H.hands) if (S.arms.k[h.i] > 0.5) S.arms.palm(h.i, h.palm); this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
   // ---------------------------------------------------------------- filling up, and running out
   charge(dt) {
     const H = this.H, S = this.S, xr = H.xr, [l, r] = H.hands, out = this.T.out(H.body.pos.x, H.body.pos.z); let on = this.btn.charge; if (xr) on = [l, r].every(h => h.here && !h.full && !h.trigger && !h.grip && !this.X.busy && h.dir.y > 0.55 && h.out > 0.35);
