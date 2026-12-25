@@ -30,3 +30,4 @@ fvN_quest 891s 4 sandybay picture 25192 turned 30427 moves {"at":"sandybay","poi
 fvN_quest 1020s console the door: open without waiting any longer for getting ready
 fvN_quest 1036s console gave up on myrtle.lo.tex
 fvN_quest 1048s console gave up on myrtle.lo.tex
+fvN_quest 1048s console gave up on myrtle.hi.tex

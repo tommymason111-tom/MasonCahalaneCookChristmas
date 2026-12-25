@@ -1,5 +1,0 @@
-h4 265s locals plain: 5 of 100 counted, 0 counted twice, 0 hit somebody else
-h4 265s by kind [tried, counted, twice] {"past":[15,0,0],"grab":[5,1,0],"reach":[15,1,0],"pat":[6,0,0],"stepin":[7,0,0],"wave":[8,0,0],"point":[6,0,0],"hug":[9,1,0],"away":[8,2,0],"holdnear":[5,0,0],"give":[6,0,0],"turn":[5,0,0],"shake":[4,0,0],"eat":[1,0,0]}
-h4 265s wrongly [["grab","hettie",[1,1.55,"chest","slap"],0,1.53],["hug","hettie",[1,1.55,"chest","slap"],0,1.77],["away","hettie",[1,1.55,"lArmR","slap"],-0.006,2.29],["reach","hettie",[1,1.55,"lArmL","slap"],-0.005,2.43],["away","hettie",[1,1.55,"uArmL","slap"],-0.012,3.2]]
-h4 265s ko 0 who ["hettie"]
-h4 265s no errors
