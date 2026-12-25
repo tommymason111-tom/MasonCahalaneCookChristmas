@@ -1,7 +1,0 @@
-upd1 153s jimmy:sandybay:roam NOT in after 90 s
-upd1 167s VISIT 1 A: 398 asked for, 397 came down, 74.1 MB; to the title (till 7.7 s) 365 = 47.7 MB [things 12: 15.0, park 5: 9.5, hall 10: 7.7, ready 4: 4.3, scripts 283: 3.0, surfaces 5: 2.1, family 2: 1.6, teddy 2: 1.2, faces 9: 1.1, menu 24: 1.0, hands 2: 0.9, shader list 1: 0.1, fonts 3: 0.1, photos 1: 0.1, index.html 1: 0.0, version.json 1: 0.0] | title (till 9.5 s) 10 = 7.2 MB [family 4: 3.0, ready 2: 2.6, park 2: 1.0, light 2: 0.6] | lobby 22 = 19.1 MB [ready 6: 7.4, family 10: 6.3, park 1: 5.1, photos 2: 0.2, light 1: 0.1, scripts 1: 0.1, surfaces 1: 0.0] | door 0 = 0.0 MB [] | inside 0 = 0.0 MB []
-upd1 167s FAILED page.evaluate: ReferenceError: XM is not defined
-    at eval (eval at evaluate (:311:30), <anonymous>:1:78)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-upd1 167s no errors
