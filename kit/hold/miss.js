@@ -1,1 +1,0 @@
-mods.then(() => { const seen = new Set([...FOODA, ...FOODB, ...FAV].map(x => String(Array.isArray(x) ? x[0] : x).replace(/^\w+:/, ''))); return Object.keys(L.CFG.FOODS).filter(k => !seen.has(k)).join(' ') + ' || ' + seen.size + ' ' + [...seen].slice(0, 5); })
