@@ -172,3 +172,59 @@ fe_b 60s shirley 3 pour | Pick up the ginger ale |  hand |
 fe_b 60s shirley 3 pour | Open the tall fridge |  hand |  
 fe_b 60s shirley 3 pour | Pick up the ginger ale |  hand |  
 fe_b 60s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 61s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 61s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 61s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 61s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 62s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 62s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 62s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 62s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 62s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 63s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 63s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 63s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 63s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 64s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 64s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 64s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 64s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 64s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 65s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 65s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 65s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 65s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 65s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 66s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 66s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 66s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 66s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 67s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 67s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 67s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 67s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 67s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 68s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 68s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 68s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 68s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 69s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 69s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 69s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 69s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 69s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 70s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 70s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 70s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 70s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 70s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 71s shirley EASY {"made":false,"secs":87,"cubes":0,"held":[null,null],"worst":17.3}
+fe_b 72s latte 0 brew | Get a tall latte glass |  hand |  
+fe_b 73s latte 0 brew | Stand it under the left-hand spout |  hand | glass 
+fe_b 73s latte 0  | Here it comes... | auto  |  (waiting)
+fe_b 75s latte 0 brew |  |  hand |  
+fe_b 77s latte 0 brew | Back on the brown mat with it |  hand | glass 
+fe_b 77s latte 1 pour | Pick up the milk |  hand |  
+fe_b 78s latte 1 pour | Tip it over the steel milk jug |  hand | milk 
+fe_b 79s latte 1  | Pour it into the steel milk jug | auto  | milk (waiting)
+fe_b 79s latte 2 steam | Pick up the steel milk jug |  hand |  
