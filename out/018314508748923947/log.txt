@@ -5,3 +5,5 @@ TIPVS 54s none again {"drawMs":12.3,"draws":430,"tris":2306216,"updateMs":0,"wor
 TIPVS 54s six again {"drawMs":11.8,"draws":440,"tris":2490846,"updateMs":0.1,"worst":1,"k":0.99,"two":3,"lights":2,"softened":41}
 TIPVS 54s after {"softened":0,"root":false,"ring":false,"late":{"sofar":16,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","MeshStandardMaterial left wrist: the watch","MeshStandardMaterial Mesh","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","MeshBasicMaterial Mesh","MeshLambertMaterial SkinnedMesh","SpriteMaterial Sprite","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
 TIPVS 94s e0 true true [ null, null, null ]
+TIPVS 102s e6 true true [ 'lisa', 'joan', 'tommy' ]
+TIPVS 102s PROBLEMS 1 warning sharper: strips could not be checked
