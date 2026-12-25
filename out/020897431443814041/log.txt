@@ -1,0 +1,12 @@
+L5againi 8s SAYS sharper: strips could not be checked
+L5againi 10s 0 {"MB":55.9,"buf":311,"els":4614,"jsl":102,"geo":379,"tex":259,"bodies":130,"joints":0,"items":36,"nodes":2823,"ls":42,"iv":13,"prog":120}
+L5againi 13s 1 {"MB":61.4,"buf":361.2,"els":4636,"jsl":110,"geo":379,"tex":268,"bodies":163,"joints":0,"items":36,"nodes":3212,"ls":47,"iv":12,"prog":125}
+L5againi 16s 2 {"MB":64.8,"buf":349.7,"els":4649,"jsl":111,"geo":379,"tex":289,"bodies":163,"joints":0,"items":36,"nodes":3264,"ls":47,"iv":11,"prog":137}
+L5againi 18s 3 {"MB":67.3,"buf":355.5,"els":4655,"jsl":110,"geo":379,"tex":293,"bodies":163,"joints":0,"items":34,"nodes":3303,"ls":47,"iv":11,"prog":142}
+L5againi 21s 4 {"MB":72.2,"buf":385.5,"els":4666,"jsl":110,"geo":379,"tex":304,"bodies":163,"joints":0,"items":34,"nodes":3367,"ls":47,"iv":11,"prog":156}
+L5againi 24s 5 {"MB":72.6,"buf":423.4,"els":4682,"jsl":111,"geo":379,"tex":312,"bodies":163,"joints":0,"items":34,"nodes":3427,"ls":47,"iv":11,"prog":172}
+L5againi 24s again: heap 61.4 > 72.6 MB, buffers 361.2 > 423.4, geo 379 > 379, tex 268 > 312, bodies 163 > 163, listeners 110 > 111, elements 4636 > 4682, over 4
+L5againi 24s scene: Group 174>175, Mesh 88>92, Sprite (hid) 79>80, loose-batch 5>6, Mesh (hid) 44>57, Sprite 7>6, Group (hid) 50>58, broken (hid) 3>4, a tap's handle (hid) 0>10, the clock going 0>1, the windmill and the vane (hid) 0>1, something moved (hid) 0>2, traffic: further off (hid) 0>1, traffic: shadows and lamps (hid) 0>1, traffic: drivers (hid) 0>1, traffic: out (hid) 0>1, traffic: inn (hid) 0>1, traffic: glass (hid) 0>1, snow (hid) 0>1, the tiny mince pie 0>1, a draught (hid) 0>1, light through the cracks (hid) 0>1, extra Jimmy's controller 0>1, extra Lisa's scanner 0>1, extra wrapping paper 0>1, Mop (hid) 0>1, Bucket of suds (hid) 0>1, shiny floor (hid) 0>1, Charli's suitcase 0>1, extra Phone 0>1, scooter 0>2, headset controllers 0>1, extra Tommy's headset 0>1, scooter (hid) 0>3, a little tube (hid) 0>1, glue strings (hid) 0>1
+L5againi 24s PROBLEMS 3 warning sharper: strips could not be checked
+   heap grows 2.8 MB a time
+   textures grow 11.0 a time
