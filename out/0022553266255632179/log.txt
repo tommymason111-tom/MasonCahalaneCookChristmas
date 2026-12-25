@@ -6,3 +6,5 @@ S1q 87s time 1 sunny whole true fly:y*0.8 throw:y*0.5 charge:y* beam:y* punch:y*
 S1q 93s time 2 mighty whole true fly:y*0.5 eyes:y*0.5 clap:y* bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at -0.0,-7.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
 S1q 97s time 2 tinsel whole true swing:y* zip:no parcel:no bauble:y* yank:no dress:y* | walk | showing cord: strung,glue: a splat | after off nothing (0 before) head 1.77 at -0.0,-7.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
 S1q 102s time 2 snow whole true vanish:y swap:no hat:y* steal:no storm:y* | walk | showing hero: specks,vanishing: smoke,vanishing: flags | after off nothing (0 before) head 1.77 at -0.0,-7.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1q 107s time 2 sunny whole true fly:y*0.5 throw:y*0.5 charge:y* beam:y* punch:y* lift:no stomp:y* | walk | showing  | after off nothing (0 before) head 1.77 at -0.0,-7.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1q 107s no errors
