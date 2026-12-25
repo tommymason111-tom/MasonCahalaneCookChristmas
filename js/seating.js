@@ -81,7 +81,7 @@ function howToSit(c, info, W) {
 // the legs (and hips) for sitting on a seat: returns the bob (hip height) and how far back the hips sit
 export function sitLegs(c, info, t) {
   const r = c.rag, P = r.parts, kid = c.rp && c.rp.kind === 'kid', W0 = c._sit || (c._sit = {});
-  const W = W0.r === r && W0.h === info.h && W0.front === info.front && W0.table === info.table && W0.desk === info.desk && W0.lift === info.lift && W0.lip === info.lip && W0.edge === info.edge && W0.rung === info.rung ? W0 : howToSit(c, info, W0), si = Math.sin(W.a), co = Math.cos(W.a), out = 0.07;
+  const W = W0.r === r && W0.h === info.h && W0.front === info.front && W0.table === info.table && W0.desk === info.desk && W0.lift === (info.lift || 0) && W0.lip === info.lip && W0.edge === info.edge && W0.rung === info.rung ? W0 : howToSit(c, info, W0), si = Math.sin(W.a), co = Math.cos(W.a), out = 0.07;      // (lift || 0: the neighbours' seats and the cars' don't say one, and without that it was all worked out again for every picture)
   r.aim('uLegL', out, -si, co); r.aim('uLegR', -out, -si, co); const sz = W.sz + (kid && W.dangle ? Math.sin(t * 3.1 + (c.idPhase || 0)) * 0.22 : 0);      // (a kid's legs swing)
   r.aim('lLegL', 0.02, W.sy, sz); r.aim('lLegR', -0.02, W.sy, sz * (kid ? 0.9 : 1)); r.pose.pelvis.identity();
   // (what their clothes lie on, and hang down in front of: seatCloth. It stays where it is for a moment when they get up)
