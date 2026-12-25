@@ -31,3 +31,6 @@ d_easy1 53s mojito 2 pour | Pick up the sugar syrup |  hand |
 d_easy1 54s mojito 2  | Pour it into the glass | auto  | syrup (waiting)
 d_easy1 56s mojito 3 muddle | Pick up the wooden masher |  hand |  
 d_easy1 56s mojito 3  | Squash it: up and down | auto  | muddler (waiting)
+d_easy1 59s mojito 4 ice | Lift the lid off the ice |  hand |  
+d_easy1 60s mojito 4 ice | Pick up the ice scoop |  hand |  
+d_easy1 60s mojito 4  | Tip the ice into the glass | auto  | scoop (waiting)

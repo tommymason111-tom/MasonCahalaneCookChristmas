@@ -11,3 +11,5 @@ d_off 30s Pick up the sugar syrup | took
 d_off 31s Tip it over the glass | half 0.50
 d_off 31s Keep pouring... | poured
 d_off 33s headset off {"h0":[null,"bar_w36"],"shown":true,"flat":true,"pres":false,"M":true,"H":true,"i":3,"t":""}
+d_off 37s the rest {"L":["3 Pick up the wooden masher","3 Squash it: up and down","4 Get some ice with the ice scoop","4 Tip the ice into the glass","5 Pick up the glass","5 Hold it up under the white rum","6 Open the tall fridge","6 Pick up the soda water","6 Pour it into the glass","7 Pick up the long spoon","7 Stir it round","7 Pick up a stripy straw","7 Pop it in the glass","8 There you are: a mojito!"],"made":true,"full":0.79,"on":["mint","limewedge","straw"],"held":true}
+d_off 37s PROBLEMS 2 warning sharper: strips could not be checked
