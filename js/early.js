@@ -6,7 +6,7 @@
 //   await shaders(o, on)         only the first bit of that
 //   await inParts(o, on)         a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
 import * as THREE from 'three';
-import { picture, onLeave } from './pace.js'; import { picInStrips } from './sharper.js';
+import { picture, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
 let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer); };
 // (one asker at a time, in the order they asked: but one that's being waited for this very moment, first(), goes in front, and whoever's in the middle of a lot of them lets it by)
@@ -46,7 +46,7 @@ export async function inParts(o, on = () => true) {
 export async function early(o, pics = [], on = () => true, first = NO) {
   if (!await shaders(o, on, first)) return; const { renderer, scene } = G;
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
-  for (const t of pics) { if (!on()) return; if (!await picInStrips(renderer, t, picture, () => 1, 5e5)) renderer.initTexture(t); await picture(); }      // (a big one: a strip a picture)
+  for (const t of pics) { if (!on()) return; if (!await picInStrips(renderer, t, picture, () => 1, 5e5) && !await packedInStrips(renderer, t, picture)) renderer.initTexture(t); await picture(); }      // (a big one: a strip a picture)
   // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
   const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isBatchedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
   for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
