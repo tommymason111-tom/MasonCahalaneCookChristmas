@@ -1,2 +1,9 @@
 rk2 3s   says 2.5 Failed to load resource: the server responded with a status of 404 (Not Found)
 rk2 7s   says 6.9 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+rk2 8s title's button at 7.7 s, 37.2 MB
+rk2 10s   says 9.3 sharper: strips could not be checked
+rk2 10s   says 9.5 park, the far view Error: called off
+    at CALLED_OFF (http://localhost:32871/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:32871/js/pace.js?v=196c22db0b:29:73)
+    at async Park.distance (http://localhost:32871/js/levels/park.js?v=ac9242861c:1
+rk2 12s last card at 12.2 s, 59.6 MB
