@@ -52,7 +52,7 @@
 import { PHONE } from '../../quality.js'; import { picInStrips, packedInStrips } from '../../sharper.js';
 import * as THREE from 'three';
 import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js'; import { Round } from './round.js'; import { Theme } from './theme.js'; import { Radio } from './radio.js';
-import { shaders, inParts } from '../../early.js'; import { picture, step } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js';
+import { shaders, inParts } from '../../early.js'; import { picture } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
 // THE WORDS ARE ONLY HERE (they may change): anywhere else says H.me(id).name, and none's ever drawn into a picture. ready: he can be picked (one that isn't finished isn't offered)
@@ -87,7 +87,7 @@ export class Hero {
       await this.turn(); if (at !== this.pn) { at = this.pn; t0 = performance.now(); sent = 0; } sent += mb; };
     this.wanted.turn = this.turn; this.wanted.room = this.room; this.strip = () => this.room(1);
     // (and in the middle of a long job: on with it, till this picture's had enough)
-    let had = 0; this.bite = async () => { if (!this.soon) return step(); if (performance.now() - had < 3) return undefined; await this.turn(); had = performance.now(); return undefined; }; }
+    this.bite = async () => { if (at === this.pn && performance.now() - t0 < (this.soon ? 3 : 1.5)) return; await this.turn(); if (at !== this.pn) { at = this.pn; t0 = performance.now(); sent = 0; } }; }
   get xr() { return this.o.renderer.xr.isPresenting; }
   // (everybody's in and it's settled down: time to get things ready. The menu's there before that: it's here as soon as you are)
   get still() { return !this.o.still || this.o.still(); }

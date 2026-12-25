@@ -30,7 +30,7 @@ export default class Snow {
 
   constructor(H) { this.H = H; this.B = H.body; this.t = 0; this.by = null; this.to = V(); this.good = false; this.row = 0; this.rowT = 0; this.skips = 0; this.look = 0; this.seen = null; this.smoke = null; this.hat = new Hat(H, this); this.folk = new Folk(H, 40); this.more = new More(H, this); this.up = [false, false]; this.held = []; this.trailT = 0; }
   async load() {
-    await billows(this.H.bite); await this.H.room(); if (this.H.dead) return; const S = this.H.g.scene, K = this.smoke = new Smoke(this.H.g); K.puff2 = (p) => K.billows(p, 13, 0.85, 1.15); S.add(K.mesh);
+    await billows(); if (this.H.dead) return; const S = this.H.g.scene, K = this.smoke = new Smoke(this.H.g); K.puff2 = (p) => K.billows(p, 13, 0.85, 1.15); S.add(K.mesh);
     this.mark = new THREE.Mesh(this.mg = new THREE.CircleGeometry(1, 48), this.mm = spotMat()); this.string = new THREE.Mesh(this.sg = trailGeo(), this.sm = trailMat()); for (const [m, n] of [[this.mark, 'the spot'], [this.string, 'the string']]) { m.name = 'vanishing: ' + n; m.visible = false; m.userData.live = true; m.raycast = () => {}; m.renderOrder = 10; S.add(m); } this.string.frustumCulled = false; this.mark.rotation.x = -Math.PI / 2;
     // (and one for whoever's about to be swapped)
     this.who = this.mark.clone(); this.who.scale.setScalar(0.55); this.who.visible = false; S.add(this.who);
