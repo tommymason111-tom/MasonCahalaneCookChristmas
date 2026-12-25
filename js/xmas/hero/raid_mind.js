@@ -53,7 +53,7 @@ export class Mind {
       // (it looks one way, and the other, and there you are)
       case 'look': this.pose('stand'); this.still(dt); if (this.t < 0.9) f.yaw = turn(f.yaw + Math.cos(this.t * 7) * 1.6 * dt); else this.face(this.way, 5, dt); if (this.t > 1.3) { R.spotted(this); this.set('come'); } return;
       case 'come': case 'hold': case 'wait': return this.come(dt);
-      case 'go': { this.pose(this.d > 3 ? 'run' : 'walk'); this.face(this.way, 6, dt); this.walk(this.H.eye.x, this.H.eye.z, this.d > 3 ? this.K.run : this.K.walk * 1.35, dt); if (R.up || R.inside) return this.set('come'); if (this.d < this.K.reach + 0.15) { this.set('wind'); this.din('wind', p, 0.9); R.warn(this); } else if (this.t > 5 || this.stop > 0.9) { this.set('back'); this.cool = 1; } return; }
+      case 'go': { this.pose(this.d > 3 ? 'run' : 'walk'); this.face(this.way, 6, dt); this.walk(this.H.eye.x, this.H.eye.z, this.d > 3 ? this.K.run : this.K.walk * 1.35, dt); if (R.up || R.inside) return this.set('come'); if (this.d < this.K.reach + 0.15) { this.foil = 0; this.set('wind'); this.din('wind', p, 0.9); R.warn(this); } else if (this.t > 5 || this.stop > 0.9) this.foiled(); return; }
       case 'wind': { this.pose('wind'); this.still(dt); const T = this.K.wind * R.slack * (this.easy ? 1.5 : 1); if (this.t < T - 0.24) this.face(this.way, 3.2, dt); if (this.t >= T) { this.set('swing'); this.pose('swing'); this.din('swipe', p, 0.9); } return; }
       case 'swing': this.pose('swing'); this.still(dt); if (!this.shot && this.t > 0.15) { this.shot = true; R.strike(this); } if (this.t > 0.5 && this.st === 'swing') { this.set('back'); this.cool = rnd(2, 3.6) * R.slack; } return;
       case 'back': this.pose('walk'); this.face(this.way, 3, dt); this.place(_b); this.walk(_b.x, _b.z, this.K.walk, dt); if (this.t > 1.3) this.set('come'); return;
@@ -72,6 +72,8 @@ export class Mind {
       case 'leave': this.pose('leave'); this.vy = Math.min(16, (this.vy || 0) + 11 * dt); if (this.t > 0.5) p.y += this.vy * dt; f.vel.set(0, 0, 0); return;
     } }
   still(dt) { const v = this.f.vel, k = Math.exp(-dt * 9); v.x *= k; v.z *= k; v.y = 0; this.f.pos.y += (this.floor(this.f.pos.x, this.f.pos.z) - this.f.pos.y) * Math.min(1, dt * 12); }
+  // couldn't get to you (a fence, a car): round from somewhere else; and if that's no good, it throws something
+  foiled() { const n = this.foil = (this.foil || 0) + 1; this.stop = 0; this.cool = 1; if (n > 1 && this.armed && !this.R.up && this.clear()) { this.set('aim'); this.din('charge', this.f.pos, 0.4); this.R.warn(this); return; } if (this.R.under < 5 && this.pace === 1 && this.leap()) return; this.set('back'); }
   // is there nobody else in the way of it?
   clear() { const p = this.f.pos, e = this.H.eye; for (let i = 1; i < 9; i++) { const u = i / 9; _d.set(p.x + (e.x - p.x) * u, 0, p.z + (e.z - p.z) * u); if (this.R.folk(_d, 0.8)) return false; } return true; }
 
@@ -86,8 +88,8 @@ export class Mind {
     else { this.st = 'hold'; this.pose('stand'); this.still(dt); this.face(this.way, 4, dt); }
     if (this.cool > 0 || !R.mayGo(this) || this.d > ring + 3) return; if (R.up) { if (!this.armed || R.under > 26) return; this.set('aim'); R.took(this); this.din('charge', p, 0.4); return; }
     if (this.K.heavy && this.armed && this.d > 3 && Math.random() < 0.6 && this.clear()) { this.set('aim'); R.took(this); this.din('wind', p, 1); R.warn(this); return; } this.stop = 0; this.set('go'); R.took(this); R.warn(this); }
-  // a great jump, down in front of you (never right on top of you)
-  leap(to = null) { const R = this.R, p = this.f.pos, e = this.H.eye; if (to) this.to.copy(to); else { let ok = false; for (let i = 0; i < 9 && !ok; i++) { const a = R.front + this.off + (i & 1 ? 1 : -1) * i * 0.22, r = this.K.ring + 1.2 + (i > 4 ? 1.5 : 0); _b.set(e.x + Math.sin(a) * r, 0, e.z + Math.cos(a) * r); if (R.open(_b.x, _b.z)) { this.to.copy(_b); ok = true; } } if (!ok) { this.stop = 0; return false; } } this.to.y = this.floor(this.to.x, this.to.z); this.from.copy(p); const d = Math.hypot(this.to.x - p.x, this.to.z - p.z); this.T = clamp(d / 10, 0.8, 1.9); this.high = clamp(d * 0.24, 2.2, 6.5); this.set('leap'); this.t = -0.38; this.din('charge', p, 0.4); return true; }
+  // a great jump, down in front of you (never right on top of you). In a small garden: anywhere near him there's room
+  leap(to = null) { const R = this.R, p = this.f.pos, e = this.H.eye; if (to) this.to.copy(to); else { let ok = false; for (let i = 0; i < 9 && !ok; i++) { const a = R.front + this.off + (i & 1 ? 1 : -1) * i * 0.22, r = this.K.ring + 1.2 + (i > 4 ? 1.5 : 0); _b.set(e.x + Math.sin(a) * r, 0, e.z + Math.cos(a) * r); if (R.open(_b.x, _b.z)) { this.to.copy(_b); ok = true; } } if (!ok && !(ok = R.spot(2.8, 6.5, this.to))) { this.stop = 0; return false; } } this.to.y = this.floor(this.to.x, this.to.z); this.from.copy(p); const d = Math.hypot(this.to.x - p.x, this.to.z - p.z); this.T = clamp(d / 10, 0.8, 1.9); this.high = clamp(d * 0.24, 2.2, 6.5); this.set('leap'); this.t = -0.38; this.din('charge', p, 0.4); return true; }
 
   // ---------------------------------------------------------------- the flyer: keeps its distance, a bit above you, and never through a roof
   wing(dt) {
