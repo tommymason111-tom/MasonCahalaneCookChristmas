@@ -3,3 +3,9 @@ c3.1 49s h x_lamp draws 230 triangles 618790 mid 230,618790 {"walls":630,"near":
 c3.1 49s v x_lamp draws 111 triangles 256267 
 c3.1 73s h x_fence draws 265 triangles 999084 mid 265,999088 {"walls":630,"near":48,"from":36,"asked":145,"hid":18,"ready":true}
 c3.1 73s v x_fence draws 145 triangles 472303 
+c3.1 123s h x_tyre draws 577 triangles 2262812 mid 581,2282016 {"walls":630,"near":48,"from":36,"asked":369,"hid":84,"ready":true}
+c3.1 123s v x_tyre draws 356 triangles 941727 
+c3.1 140s h x_plinth draws 245 triangles 728854 mid 247,729810 {"walls":630,"near":48,"from":36,"asked":132,"hid":13,"ready":true}
+c3.1 140s v x_plinth draws 121 triangles 268291 
+c3.1 140s memory {"geometries":514,"textures":387}
+c3.1 140s PROBLEMS 1 warning sharper: strips could not be checked
