@@ -1,0 +1,9 @@
+// mv_roam.js LABEL place me mins : Free Roam left to itself: who does what to whom, how often, and that everybody's themselves again afterwards. You walk about among them, looking at whoever's nearest
+const L = require('./jc_lib.js');
+module.exports = async (o) => { const { log, args } = o, [place = 'sandybay', me = 'charli', mins = '5'] = args; const pg = await L.open(o, { place, mode: 'roam', me });
+  const r = await pg.evaluate(async (mins) => { const w = J.w, G = XM.game, out = []; for (let i = 0; i < 400 && !(XM.antics && XM.antics.ready); i++) { await J.run(0.2); await w(20); } const A = XM.antics; if (!A || !A.ready) return { fail: 'never ready' }; if (J.xr) await J.hands();
+    let t = 0; const go = A.go; A.go = function (id, by, to, x) { const r = go.call(this, id, by, to, x); out.push([+t.toFixed(0), id, by.id, to.id || 'nobody', r ? 1 : 0]); return r; }; let most = 0, stuck = [];
+    for (; t < mins * 60; t += 0.25) { if (Math.round(t * 4) % 48 === 0) { const c = XM.cast.filter(q => !q.seated && !q.down)[Math.floor(t / 12) % 8] || XM.cast[0], r = c.rag.root; J.by(r.x + 0.4, r.z + 2.2, 0); const y = Math.atan2(-(r.x - XM.player.head.x), -(r.z - XM.player.head.z)); J.at(XM.player.head.x, XM.player.head.z, y); } await J.run(0.25); most = Math.max(most, A.L.length); }
+    A.go = go; A.aiT = 1e9; await J.run(8); for (const c of XM.cast) if (c.life && c.life.k === 'antic' || (c.habit && c.habit.d === undefined) || !c.active && !c.seated) stuck.push([c.id, c.life && c.life.k, c.active, c.state]);
+    return { out, most, stuck, left: [A.L.length, A.T.length], shown: XM.scene.children.filter(c => /^trick /.test(c.name) && c.visible).length }; }, +mins);
+  if (r.fail) { log('FAIL ' + r.fail); await pg.close(); return; } log(r.out.length + ' in ' + mins + ' minutes, most at once ' + r.most); log(JSON.stringify(r.out)); log('stuck ' + JSON.stringify(r.stuck) + ' left ' + r.left + ' shown ' + r.shown); await pg.close(); };
