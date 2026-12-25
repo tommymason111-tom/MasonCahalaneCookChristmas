@@ -1,0 +1,46 @@
+rle2 9s SAYS sharper: strips could not be checked
+rle2 39s in it mighty far view true homes true
+rle2 50s VOID 0 m up, 42 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 250 draws 823k, with it all 167 draws 602k
+rle2 51s VOID 0 m up, 42 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 154 draws 397k, with it all 167 draws 567k
+rle2 53s VOID 0 m up, 42 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 144 draws 376k, with it all 157 draws 546k
+rle2 54s VOID 0 m up, 62 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 245 draws 780k, with it all 154 draws 523k
+rle2 55s VOID 0 m up, 62 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 245 draws 780k, with it all 154 draws 523k
+rle2 56s VOID 0 m up, 62 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 141 draws 360k, with it all 154 draws 530k
+rle2 57s VOID 0 m up, 85 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 1; 140 draws 353k, with it all 153 draws 522k
+rle2 57s VOID 0 m up, 85 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 141 draws 353k, with it all 154 draws 523k
+rle2 58s VOID 0 m up, 85 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 140 draws 353k, with it all 153 draws 522k
+rle2 59s VOID 0 m up, -42 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 141 draws 354k, with it all 154 draws 524k
+rle2 60s VOID 0 m up, -42 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 140 draws 353k, with it all 153 draws 522k
+rle2 61s VOID 0 m up, -42 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 141 draws 363k, with it all 148 draws 520k
+rle2 62s VOID 0 m up, -62 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 134 draws 343k, with it all 147 draws 513k
+rle2 62s VOID 0 m up, -62 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 134 draws 343k, with it all 147 draws 513k
+rle2 63s VOID 0 m up, -62 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 134 draws 340k, with it all 147 draws 510k
+rle2 64s VOID 0 m up, -85 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 65s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+rle2 65s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+rle2 65s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+rle2 65s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+rle2 65s VOID 0 m up, -85 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 134 draws 340k, with it all 147 draws 510k
+rle2 66s VOID 0 m up, -85 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 134 draws 338k, with it all 147 draws 508k
+rle2 67s VOID 30 m up, 42 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 68s VOID 30 m up, 42 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 69s VOID 30 m up, 42 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 134 draws 338k, with it all 147 draws 508k
+rle2 70s VOID 30 m up, 62 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 244 draws 783k, with it all 146 draws 508k
+rle2 70s VOID 30 m up, 62 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 71s VOID 30 m up, 62 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 72s VOID 30 m up, 85 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 134 draws 338k, with it all 147 draws 508k
+rle2 73s VOID 30 m up, 85 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 74s VOID 30 m up, 85 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 246 draws 784k, with it all 146 draws 508k
+rle2 75s VOID 30 m up, -42 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 1; 133 draws 338k, with it all 146 draws 508k
+rle2 75s VOID 30 m up, -42 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 76s VOID 30 m up, -42 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 1; 133 draws 338k, with it all 146 draws 508k
+rle2 77s VOID 30 m up, -62 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 133 draws 338k, with it all 146 draws 508k
+rle2 78s VOID 30 m up, -62 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 1; 133 draws 338k, with it all 146 draws 508k
+rle2 79s VOID 30 m up, -62 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 247 draws 801k, with it all 147 draws 525k
+rle2 80s VOID 30 m up, -85 yaw 20 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 1; 134 draws 355k, with it all 147 draws 525k
+rle2 81s VOID 30 m up, -85 yaw 140 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 1; 134 draws 355k, with it all 147 draws 525k
+rle2 82s VOID 30 m up, -85 yaw 260 (really 0, facing 0, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 250 draws 804k, with it all 147 draws 525k
+rle2 82s TEST FAILED: hardly a view was what was asked for
+rle2 82s ALL, void 36 of 36: 0 of 0 just the same; draws NaN for NaN, triangles NaNk for NaNk; pictures of the most different: 
+rle2 82s PROBLEMS 5 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

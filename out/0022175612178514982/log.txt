@@ -1,0 +1,21 @@
+C1p 33s has H T F S E shown flat balls grow btn bk trail acc wasFull palm lampT heat petals X pie of charging wasOn beaming sl strong true tricks false
+C1p 33s punches, stood still, 0.2 s apart
+C1p 33s   hit: how hard 1 reach 1.5
+C1p 33s 0 true
+C1p 33s   hit: how hard 1 reach 1.5
+C1p 33s 1 true
+C1p 33s   hit: how hard 1 reach 1.5
+C1p 33s 2 true
+C1p 33s   hit: how hard 1 reach 1.5
+C1p 33s 3 true
+C1p 34s stamp true
+C1p 34s   ball at 16.8 m/s
+C1p 34s ball, stood true
+C1p 36s flying at 38
+C1p 36s   hit: how hard 2 reach 2.7
+C1p 36s punch, flying true
+C1p 36s   ball at 51.5 m/s
+C1p 36s ball, flying true
+C1p 37s speed before and after them 38 38
+C1p 37s done
+C1p 37s no errors
