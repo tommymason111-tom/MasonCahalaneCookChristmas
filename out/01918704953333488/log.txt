@@ -1,0 +1,15 @@
+LgP 32s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+LgP 42s lounge_a draws 283 triangles 742277
+LgP 46s lounge_b draws 279 triangles 827045
+LgP 48s lounge_c draws 334 triangles 942391
+LgP 50s lounge_d draws 258 triangles 673278
+LgP 52s hall_a draws 201 triangles 624980
+LgP 54s hall_b draws 332 triangles 851387
+LgP 57s hall_c draws 287 triangles 902110
+LgP 59s hall_d draws 201 triangles 615370
+LgP 61s utility_a draws 374 triangles 932133
+LgP 63s utility_b draws 175 triangles 436653
+LgP 65s utility_c draws 327 triangles 846758
+LgP 67s utility_d draws 185 triangles 432571
+LgP 67s memory {"geometries":452,"textures":266}
+LgP 67s PROBLEMS 2 warning sharper: strips could not be checked
