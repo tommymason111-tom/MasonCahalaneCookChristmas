@@ -1,0 +1,1 @@
+(() => { L.HOLD.addHoldSpecs({ bar_tool: { tool: 1, axis: [0,0,1], up: [0,1,0], at: [0,0,0], r: 0.0075 } }); return sheet(["bar:scoop","food:cokezero","food:beer","food:mincepie","food:prosecco","food:pudding"],{vr:true,views:["eye","in"]}); })()
