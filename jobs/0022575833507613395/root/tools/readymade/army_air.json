@@ -1,0 +1,15 @@
+{
+ "what": "helicopters, jets and trucks: shapes and pictures",
+ "make": "node tools/army/air/make.mjs, then tools/army/air/paint.py",
+ "files": [
+  "assets/hero/army.bin",
+  "assets/hero/army_col.webp",
+  "assets/hero/army_nrm.webp",
+  "assets/hero/army_orm.webp"
+ ],
+ "from": [
+  "tools/army/air/*",
+  "js/xmas/hero/army_air_kinds.js"
+ ],
+ "since": "66033a622"
+}
