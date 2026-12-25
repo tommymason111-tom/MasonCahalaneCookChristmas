@@ -11,3 +11,10 @@ cb10 73s ecosport r34 draws 140 triangles 576688
 cb10 76s ecosport grille draws 148 triangles 473977
 cb10 78s ecosport wheel draws 287 triangles 828167
 cb10 80s ecosport tail draws 133 triangles 488318
+cb10 82s juke f34 draws 191 triangles 636953
+cb10 83s juke side draws 165 triangles 546692
+cb10 85s juke r34 draws 140 triangles 563898
+cb10 87s juke grille draws 150 triangles 458622
+cb10 89s juke wheel draws 287 triangles 821755
+cb10 91s juke tail draws 131 triangles 462702
+cb10 91s PROBLEMS 1 warning sharper: strips could not be checked
