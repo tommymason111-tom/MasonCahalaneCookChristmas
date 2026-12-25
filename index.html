@@ -617,7 +617,9 @@
   }
 }
   </script>
-  <link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(min-aspect-ratio: 1/1)" imagesrcset="./assets/title/wide_s.avif 1600w, ./assets/title/wide.avif 2560w" imagesizes="max(100vw, 170vh)"><link rel="preload" as="image" fetchpriority="high" type="image/avif" media="not all and (min-aspect-ratio: 1/1)" imagesrcset="./assets/title/tall_s.avif 900w, ./assets/title/tall.avif 1290w" imagesizes="max(100vw, 46vh)">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <!-- (the one picture this screen needs, and only that one: named by the screen itself, so what's asked for early is what's shown) -->
+  <link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(max-aspect-ratio: 999/1000) and (max-resolution: 2.1dppx)" href="./assets/title/tall_s.avif"><link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(max-aspect-ratio: 999/1000) and (min-resolution: 2.11dppx)" href="./assets/title/tall.avif"><link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(min-aspect-ratio: 1/1) and (max-width: 1650px) and (max-resolution: 1.1dppx), (min-aspect-ratio: 1/1) and (max-width: 800px) and (max-resolution: 2.1dppx)" href="./assets/title/wide_s.avif"><link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(min-aspect-ratio: 1/1) and (min-width: 1650.1px), (min-aspect-ratio: 1/1) and (min-width: 800.1px) and (min-resolution: 1.11dppx), (min-aspect-ratio: 1/1) and (min-resolution: 2.11dppx)" href="./assets/title/wide.avif">
   <link rel="preload" as="image" href="./assets/title/sign_red.webp"><link rel="preload" as="image" href="./assets/title/leaf.webp"><link rel="preload" as="image" href="./assets/title/ribbon.webp">
   <!-- scripts -->
   <link rel="modulepreload" href="./js/xmas/menu.js?v=24b7ca3c41">
@@ -918,7 +920,6 @@
       document.addEventListener('DOMContentLoaded', unzoom);
     })();
   </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0b1430">
   <title>Christmas Day at Nan's</title>
   <script>
@@ -1571,7 +1572,7 @@
   <div id="snowfx"><b><i class="s1"></i><i class="s2"></i><i class="s3"></i></b></div>
   <div id="menu">
     <div id="scene" aria-hidden="true"><div class="pic">
-      <picture><source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset="./assets/title/wide_s.avif 1600w, ./assets/title/wide.avif 2560w" sizes="max(100vw, 170vh)"><source media="(min-aspect-ratio: 1/1)" srcset="./assets/title/wide.webp"><source type="image/avif" srcset="./assets/title/tall_s.avif 900w, ./assets/title/tall.avif 1290w" sizes="max(100vw, 46vh)"><img src="./assets/title/tall.webp" alt="" decoding="async" draggable="false"></picture>
+      <picture><source media="(min-aspect-ratio: 1/1) and (max-width: 1650px) and (max-resolution: 1.1dppx), (min-aspect-ratio: 1/1) and (max-width: 800px) and (max-resolution: 2.1dppx)" type="image/avif" srcset="./assets/title/wide_s.avif"><source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset="./assets/title/wide.avif"><source media="(max-aspect-ratio: 999/1000) and (max-resolution: 2.1dppx)" type="image/avif" srcset="./assets/title/tall_s.avif"><source media="(min-aspect-ratio: 1/1)" srcset="./assets/title/wide.webp"><source type="image/avif" srcset="./assets/title/tall.avif"><img src="./assets/title/tall.webp" alt="" fetchpriority="high" decoding="async" draggable="false"></picture>
       <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i></div></div>
     <div class="lights"><i></i></div>
     <button id="cog" aria-label="Settings" title="Settings">⚙️</button>
