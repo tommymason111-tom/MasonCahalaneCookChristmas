@@ -21,6 +21,7 @@ import { build25b } from './details_25b.js';
 import { buildMore1 } from './details_more1.js';
 import { buildMore2 } from './details_more2.js';
 import { buildMore3 } from './details_more3.js';
+import { still } from './moving_bits.js';
 // (released in batches: the first twenty-five, then the hundred more in three parts)
 // THE OWNER ASKED FOR THESE OFF (both houses): paper hats on people's heads (R21), the garden gnome (M90), litter outside (the leaves
 // skittering about, M91; the paper aeroplane in the hedge, M97), puddles (M84), the washing line (M83), the bird feeder and its blue tits
