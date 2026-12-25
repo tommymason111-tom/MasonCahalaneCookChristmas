@@ -1,0 +1,25 @@
+pr3 6s {"work":586,"most":16}
+pr3 6s making them 5.8 0.9 0.6 0.7 0.3 0.4 0.2
+pr3 6s round 1: in all 85 middle 0.8 worst 2.8 2.9 3.5 4.3 4.7 15.9
+pr3 6s round 2: in all 50 middle 0.4 worst 1.7 2 2.3 2.4 3.7 8.4
+pr3 6s round 3: in all 22 middle 0.3 worst 0.7 0.7 0.7 0.7 0.8 1.1
+pr3 6s round 4: in all 22 middle 0.3 worst 0.7 0.7 0.7 0.9 0.9 1.1
+pr3 6s round 5: in all 21 middle 0.3 worst 0.6 0.6 0.7 0.9 1.1 1.6
+pr3 6s round 6: in all 19 middle 0.3 worst 0.5 0.5 0.6 0.7 0.7 0.7
+pr3 6s round 7: in all 50 middle 0.6 worst 1.4 1.6 1.7 1.8 2.4 9.4
+pr3 6s round 8: in all 31 middle 0.4 worst 1 1 1.3 1.4 1.4 1.9
+pr3 6s round 9: in all 21 middle 0.3 worst 0.6 0.6 0.7 0.8 1 1.5
+pr3 6s round 10: in all 21 middle 0.3 worst 0.6 0.6 0.7 0.9 1 1
+pr3 6s round 11: in all 19 middle 0.3 worst 0.5 0.5 0.5 0.6 0.6 0.9
+pr3 6s round 12: in all 16 middle 0.2 worst 0.4 0.5 0.5 0.5 0.5 0.5
+pr3 6s round 13: in all 29 middle 0.4 worst 1 1.1 1.2 1.3 1.5 1.5
+pr3 6s round 14: in all 22 middle 0.3 worst 0.5 0.5 0.5 0.6 0.8 1.8
+pr3 6s round 15: in all 22 middle 0.3 worst 0.6 0.6 0.7 0.8 0.8 1
+pr3 6s round 16: in all 35 middle 0.4 worst 1.2 1.3 1.4 1.5 1.9 4.1
+pr3 6s round 17: in all 24 middle 0.3 worst 0.7 0.7 0.7 0.7 1 1.7
+pr3 6s round 18: in all 25 middle 0.3 worst 0.6 0.7 0.7 0.8 0.9 1.6
+pr3 6s round 19: in all 23 middle 0.3 worst 0.5 0.6 0.6 0.7 0.8 1.1
+pr3 6s round 20: in all 21 middle 0.3 worst 0.5 0.6 0.6 0.6 0.6 0.7
+pr3 6s SELF 268 world.solver.solve physfast.js:108 | 53 measureText :0 | 52 setFromBufferAttribute three.module.js:4728 | 49 (garbage collector) :0 | 45 BufferAttribute three.module.js:9992 | 43 Float32BufferAttribute three.module.js:10589 | 37 applyNormalMatrix three.module.js:10129 | 34 getUv RoundedBoxGeometry.js:8 | 33 angleTo three.module.js:4493 | 32 fillText :0 | 31 fastPart geo.js:35 | 30 Uint16BufferAttribute three.module.js:10406 | 28 copy three.module.js:10045 | 28 fillRect :0 | 27 shape things.js:91 | 26 mergeAttributes BufferGeometryUtils.js:302 | 26 (anon) outdoor.js:153 | 25 (anon) sandybay.js:668 | 23 texSubImage2D :0 | 22 internalStep cannon-es.js:12553 | 21 P favprops.js:67 | 21 drawImage :0 | 21 world.solver.solve physics.js:106 | 20 buildSandyBay sandybay.js:128
+pr3 6s TOTAL 566 go practise.js:11 | 529 step physics.js:117 | 523 step cannon-es.js:12508 | 517 internalStep cannon-es.js:12553 | 454 (anon) sandybay.js:668 | 348 world.solver.solve physics.js:106 | 329 makeWorld main.js:215 | 324 world.solver.solve physfast.js:108 | 181 shapesAhead favprops.js:168 | 179 shape favprops.js:165 | 159 RoundedBoxGeometry RoundedBoxGeometry.js:43 | 138 instead stand.js:42 | 133 standAll stand.js:78 | 128 buildSandyBay sandybay.js:128 | 112 P favprops.js:67 | 112 grassTufts outdoor.js:144 | 110 canvasTex textures.js:9 | 106 loose sandybay.js:177 | 97 rbox sandybay_rooms.js:16 | 95 clone three.module.js:11576 | 91 capture sandybay.js:147 | 84 getUv RoundedBoxGeometry.js:8 | 82 applyMatrix4 three.module.js:10728 | 78 (anon) main.js:1345 | 77 work vrmenu.js:45 | 76 make vrmenu.js:47 | 76 ahead vrmenu.js:132 | 69 label kit.js:180 | 67 intersectObjects three.module.js:52424 | 67 intersect three.module.js:52446
+pr3 6s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
