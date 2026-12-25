@@ -1,1 +1,13 @@
 ttl_fw4 0s python there after 0 s, cores 4
+ttl_fw4 1147s [   0.1] go
+[   1.3] house
+[   1.8] door
+[   3.6] tree
+[   5.2] firs
+[  10.6] all there 8159
+[  35.4] lights seen 332 of 682
+[1145.3] drawn 2560 1504 30 4
+ttl_fw4 1147s back lights.json 11483
+ttl_fw4 1147s back wide_4.exr 14937366
+ttl_fw4 1147s done in 1147 s
+ttl_fw4 1147s no errors
