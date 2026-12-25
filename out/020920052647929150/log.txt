@@ -1,8 +1,0 @@
-ft 45s in it: tinsel calm false
-ft 45s stood at 14.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
-ft 45s home 24.9 -1.1 walls off: 0.00 0.00 none 0.42 eaves 0.0
-ft 53s at the wall 28.9 -5.5 n 0.0 -1.0 facing 0.0 1.0 own false
-ft 54s hand 0.4 off my eye; wall that way 0.11 home 1.6 out of doors true q 28.92 -5.11 me 28.92 -5.53
-ft 59s climbed: 0.6 swing, 1.2 swing, 1.8 swing, no grip 3.2 swing hop, no grip 3.2 walk | now 3.2 top 3.2 grounded true furthest in one picture 0.06
-ft 61s off: rope  own false left in the scene 0
-ft 61s no errors
