@@ -17,9 +17,13 @@ export class Aim {
     const R = this.G.p.rig.quaternion; _r.copy(R).invert().multiply(q);      // (as you're sat or stood: a car going round a corner isn't your hand shaking)
     if (this.fresh) { this.fresh = false; this.q.copy(_r); return q; } const a = this.q.angleTo(_r), [lo, hi] = QUICK[id] || QUICK.pistol; if (a > 0.6) this.q.copy(_r); else this.q.slerp(_r, 1 - Math.exp(-dt * (lo + (hi - lo) * Math.min(1, a / 0.03)))); return q.copy(R).multiply(this.q);
   }
+  // what a look found: where the ring goes, and what colour it is
+  read(A, d, range) { this.d = A.d; this.far = A.d >= range - 1; this.p.copy(A.point); this.n.copy(A.normal); this.who = !!A.who; this.folk = !!(A.who && A.who.folk); this.car = !A.who && A.what === 'car'; if (A.who && A.helped) this.to.subVectors(A.dir, d); else this.to.set(0, 0, 0); }
+  // a shot's gone off in this picture. A: what it found, if it looked along the very same line (then that does for the ring as well); null if it went a touch to one side: the ring's own look waits for the next picture, so there's hardly ever the two of them in one
+  shot(A, d, range) { if (A) { this.read(A, d, range); this.tick = 1; this.told = true; } else this.busy = true; }
   // o, d: from where, and which way (a headset: the end of the gun; a screen: your eye). muz: the end of the gun
   update(o, d, muz, dt, xr, wide, range) {
-    const G = this.G, fx = G.fx; if (this.tick++ % 3 === 0 || !this.line) { const A = G.hits.aim(o, d, range, wide); this.d = A.d; this.far = A.d >= range - 1; this.p.copy(A.point); this.n.copy(A.normal); this.who = !!A.who; this.folk = !!(A.who && A.who.folk); this.car = !A.who && A.what === 'car'; if (A.who && A.helped) this.to.subVectors(A.dir, d); else this.to.set(0, 0, 0); }
+    const G = this.G, fx = G.fx; if (this.told) this.told = false; else if (this.tick % 3 === 0 && this.busy && !this.late && this.line) this.late = true; else if (this.tick++ % 3 === 0 || !this.line) { this.late = false; this.read(G.hits.aim(o, d, range, wide), d, range); } this.busy = false;
     this.off.lerp(this.to, 1 - Math.exp(-dt * 16)); _d.copy(d).add(this.off).normalize(); let t = this.d; if (!this.far) { const c = _d.dot(this.n); if (Math.abs(c) > 0.05) { const u = _p.subVectors(this.p, o).dot(this.n) / c; if (u > this.d * 0.75 && u < this.d * 1.33) t = u; } } else t = Math.min(t, 70);
     _p.copy(o).addScaledVector(_d, t); this.k += ((this.who || this.car ? 1 : 0) - this.k) * (1 - Math.exp(-dt * 22)); if (this.who || this.car) this.c = this.who && !this.folk ? HIT : CAR; const k = this.k, C = this.c || HIT, r = 1 + (C[0] - 1) * k, g = 1 + (C[1] - 1) * k, b = 0.96 + (C[2] - 0.96) * k;
     if (xr) { if (!this.ring) this.ring = fx.hold(11, _p, 0.03); const R = this.ring, c = G.p.camera; _e.setFromMatrixPosition(c.matrixWorld); const D = _e.distanceTo(_p), f = 0.98 - 0.3 * Math.min(1, D / 35);      // (a bit this side of what it's on, more the further off that is: or the road would hide the bottom of it)
@@ -27,6 +31,6 @@ export class Aim {
     if (!this.line) this.line = fx.hold(14, muz, 0.006); const L = this.line, l = _e.subVectors(_p, muz).length(); L.how = 1; L.p.copy(muz); L.d.copy(_e).divideScalar(l || 1); L.len = Math.max(0.05, Math.min(l * 0.96, 13)); L.s = xr ? 0.0065 : 0.005; L.rot = 0; L.add = 0.45; fx.col(L, r, g, b, (xr ? 0.5 : 0.28) + 0.15 * k);
   }
   // (put away, or not yet in your hand)
-  none() { const fx = this.G.fx; if (this.ring) this.ring = fx.free(this.ring); if (this.line) this.line = fx.free(this.line); this.off.set(0, 0, 0); this.to.set(0, 0, 0); this.k = 0; this.who = this.folk = this.car = false; }
+  none() { const fx = this.G.fx; if (this.ring) this.ring = fx.free(this.ring); if (this.line) this.line = fx.free(this.line); this.off.set(0, 0, 0); this.to.set(0, 0, 0); this.k = 0; this.who = this.folk = this.car = this.told = this.busy = this.late = false; }
 }
 const HIT = [0.18, 1, 0.12], CAR = [1, 0.78, 0.10];
