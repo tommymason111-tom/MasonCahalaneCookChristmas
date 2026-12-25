@@ -89,17 +89,17 @@ export default class Tinsel {
 
   // ---------------------------------------------------------------- what's pressed
   press(h, k) {
-    if (k === 'grip' && this.by !== h && (this.climb.grab(h) || this.climb.missed(h))) return true; if (k === 'trigger') { 
+    if (k === 'grip' && this.by !== h && (this.climb.grab(h) || this.climb.missed(h))) return true; if (k === 'trigger') { const Q = this.H.raid.now; if (Q && Q.rope(h, h.palm, h.aim, this.flying ? 0.03 : 0.08)) return true;
       // (both arms straight out to the sides is roping the place: it waits for the other trigger. In the air, everything's a swing)
       if (!this.flying) { if (this.sideways(h) && this.sideways(this.H.hands[1 - h.i])) { this.wide[h.i] = true; if (this.wide[1 - h.i]) { this.wide[0] = this.wide[1] = false; this.more.all(h); } return true; } const c = this.parcels.aimed(h); if (c) { this.parcels.wrap(c, h); return true; } const it = h.aim.y < 0.3 && this.more.thing(h.palm, h.aim); if (it) return this.more.yank(it, h); if (h.aim.y < -0.12) return this.more.bomb(h, h.palm, h.aim); } else { const c = h.aim.y < 0.1 && this.parcels.aimed(h, h.palm, h.aim, 0.03); if (c) { this.parcels.wrap(c, h); return true; } }
       this.swing(h); return true; }
     if (this.by === h) { this.lean.reel = 1; this.H.lit('reel', true); return true; } this.zip(h, h.palm, h.aim); return true; }
   sideways(h) { const L = this.H.look, l = Math.hypot(L.x, L.z) || 1; return h.here && h.out > 0.6 && Math.abs(h.dir.y) < 0.4 && (h.dir.x * L.x + h.dir.z * L.z) / l < 0.4 && (-L.z * h.dir.x + L.x * h.dir.z) * (h.i ? 1 : -1) > 0; }
-  release(h, k) { this.wide[h.i] = this.wide[h.i] && k !== 'trigger'; if (k === 'grip' && this.climb.drop(h)) return; if (k === 'trigger') { if (this.by === h) this.let(); } else if (this.by === h || this.lean.reel) { this.lean.reel = 0; this.H.lit('reel', false); } }
+  release(h, k) { if (k === 'trigger' && this.H.raid.P && this.H.raid.P.unrope(h)) return; this.wide[h.i] = this.wide[h.i] && k !== 'trigger'; if (k === 'grip' && this.climb.drop(h)) return; if (k === 'trigger') { if (this.by === h) this.let(); } else if (this.by === h || this.lean.reel) { this.lean.reel = 0; this.H.lit('reel', false); } }
   button(id, down) {
     const H = this.H, h = H.hands[this.turn ? 0 : 1];
     if (id === 'flip') return down ? this.flip() : true; if (id === 'swing') { if (down) { this.turn = !this.turn; this.swing(h); } else this.let(); return true; }
-    if (!down) return true; if (id === 'zip') return this.zip(H.hands[1], H.eye, H.look); if (id === 'parcel') { const c = this.parcels.aimed(H.hands[1], H.eye, H.look, 0.35); if (!c) return false; this.parcels.wrap(c, H.hands[1]); return true; } if (id === 'bauble') return this.more.bomb(H.hands[1], _b.copy(H.hands[1].palm), H.look); if (id === 'yank') { const it = this.more.thing(H.eye, H.look); return it ? this.more.yank(it, H.hands[1]) : false; } if (id === 'dress') return this.more.all(null); return false; }
+    if (id === 'parcel' && !down && H.raid.P && H.raid.P.unrope(H.hands[1])) return true; if (!down) return true; if (id === 'zip') return this.zip(H.hands[1], H.eye, H.look); const Q = H.raid.now; if (Q && ((id === 'parcel' && Q.rope(H.hands[1], H.eye, H.look, 0.25)) || (id === 'yank' && Q.yank(H.hands[1], H.eye, H.look, 0.2)))) return true; if (id === 'parcel') { const c = this.parcels.aimed(H.hands[1], H.eye, H.look, 0.35); if (!c) return false; this.parcels.wrap(c, H.hands[1]); return true; } if (id === 'bauble') return this.more.bomb(H.hands[1], _b.copy(H.hands[1].palm), H.look); if (id === 'yank') { const it = this.more.thing(H.eye, H.look); return it ? this.more.yank(it, H.hands[1]) : false; } if (id === 'dress') return this.more.all(null); return false; }
 
   // a line for that hand: a spare one, or whichever's been left hanging longest
   shoot(h, to) { const old = this.cur[h.i]; if (old && old.on) old.drop(); let l = this.lines.find(q => q.free); if (!l) { l = null; for (const q of this.lines) if (!q.on && (!l || q.t < l.t)) l = q; } if (!l) return null; if (l.mode) l.gone(); l.shoot(h, to); return this.cur[h.i] = l; }
@@ -145,7 +145,7 @@ export default class Tinsel {
 
   // ---------------------------------------------------------------- the zip: straight there, and stood on it
   zip(h, from, way) {
-    const H = this.H, B = this.B, to = this.spot(from, way, _c); if (!to) { H.buzz(h, 0.15, 20); return false; } const P = B.pos, far = Math.hypot(to.x - P.x, to.y - P.y, to.z - P.z); if (far < 1.6) return false; if (this.by) this.let(true); this.climb.free(); this.flips = 0; this.rope.on = false;
+    const H = this.H, B = this.B, Q = H.raid.now, to = (Q && Q.zip(from, way, _c)) || this.spot(from, way, _c); if (!to) { H.buzz(h, 0.15, 20); return false; } const P = B.pos, far = Math.hypot(to.x - P.x, to.y - P.y, to.z - P.z); if (far < 1.6) return false; if (this.by) this.let(true); this.climb.free(); this.flips = 0; this.rope.on = false;
     // (over whatever's in the way: how high it has to bend to clear it)
     let up = clamp(far * 0.07, 0.35, 3); for (let i = 1; i < 14; i++) { const e = i / 14, y = this.world.top(P.x + (to.x - P.x) * e, P.z + (to.z - P.z) * e) + 0.5 - (P.y + (to.y - P.y) * e), b = 4 * e * (1 - e); if (y > up * b) up = Math.min(14, y / b); }
     this.zipping = { x0: P.x, y0: P.y, z0: P.z, x1: to.x, y1: to.y, z1: to.z, up, t: 0, T: clamp(0.5 + far / 21, 0.6, 2.6), h, stuck: 0 }; this.hook.set(to.x, to.y + 0.25, to.z); this.shoot(h, this.hook); this.real = 1;
