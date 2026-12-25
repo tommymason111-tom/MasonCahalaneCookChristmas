@@ -1,0 +1,6 @@
+vco 19s tommy:tewkes:roam (got ready: sandybay): IN after 9.2 s, 8 there; 0 shaders
+vco 19s    bulbs: 0:0 2216:0.3 2273:0.42 4706:0.45 4739:0.5 5252:0.59 5618:0.63 5739:0.68 6093:0.72 6395:0.76 6497:0.81 6968:0.85 7001:0.95 9024:1
+vco 19s    warm-refl 102 | warm-geo 102 | warm-frame 241 | level 636 | atlas 2163 | spawns 2223 | photos 2260 | light 2355 | warmup 2356 | warm-tex 3659 | warm-refl 4251 | warm-geo 4251 | warm-frame 4706 | ready 4721 | family 4727 | in-lisa 4728 | in-joan 4879 | in-charli 5238 | in-karen 5616 | in-paul 5731 | in-michael 6082 | in-sophie 6365 | in-jimmy 6486 | photos-late 6933 | details 6934 | all-in 6940 | ready 6941 | left-done 7813 | walls 7862 | sent 8121 | rehearsed 9151
+vco 22s    3 s later: 8 there, all in: true
+vco 22s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
