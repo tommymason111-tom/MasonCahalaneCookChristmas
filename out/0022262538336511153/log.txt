@@ -1,0 +1,28 @@
+tewkes 12s SAYS sharper: strips could not be checked
+tewkes 12s SAYS sharper: strips could not be checked
+tewkes 12s SAYS sharper: strips could not be checked
+tewkes 27s ready on mighty powers true broke false
+tewkes 27s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 5, first hettie, teddy true, crowds 1
+tewkes 27s into Jimtry sunny
+tewkes 35s SUNBEAM on each 
+    hettie: over went 3.6 m, up 0.4, on feet 3.8 s, back NOT, soot 1 frizz stars [>hop>thrown>back] "Ooh, is it the seaside?" "Flung about like a bloody cushion!"
+    tommy: over went 3.3 m, up 0.3, on feet 5.3 s, back 7.0, soot 1 frizz stars [>hop>thrown>back] "I was hot already, mate. You didn't need to do that." "My BUM! Jim! My actual BUM!"
+    michael: over went 3.6 m, up 0.3, on feet 5.9 s, back 8.2, soot 1 frizz [>hop>thrown>back] "Ooh! Hot off the press!" "wobble" "POST! ...Oh. It's Christmas Day. It's a leaflet."
+    joan: stood went 9.9 m, up 0.0, on feet - s, back NOT, soot 1 [] "Is there something on my nose, my love?"
+tewkes 41s SUN BALL 
+    hettie: over went 1.0 m, up 0.0, on feet 2.0 s, back 2.0, soot 0 BAD under the floor [] ""
+    tommy: over went 1.2 m, up 0.3, on feet 4.7 s, back 4.7, soot 1 frizz stars [>thrown>back] "Out of office: ON." "AGAIN! I wasn't ready!"
+    michael: over went 2.5 m, up 0.2, on feet 3.5 s, back NOT, soot 1 frizz [>thrown>back] "Special delivery!"
+    joan: stood went 5.2 m, up 0.0, on feet - s, back NOT, soot 1 [] "Jimmy, darling, not indoors."
+tewkes 42s CHARGE 
+    des: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    tommy: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    michael: stood went 0.3 m, up 0.3, on feet - s, back 0.0, soot 0 frizz [] ""
+    joan: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] "I've gone all tingly, darling!"
+tewkes 67s ... and after 
+    des: stood went 0.6 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] "I've been sent out from under everybody's feet. It's the bes"
+    tommy: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    michael: stood went 1.5 m, up 0.3, on feet - s, back NOT, soot 0 frizz [] ""
+    joan: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] "I've gone all tingly, darling!" left over 0
+tewkes 67s suit off patches out 0 people 0
+tewkes 67s PROBLEMS 3 warning sharper: strips could not be checked
