@@ -55,7 +55,7 @@ export class Turbo {
   hit(ray) { _ray.copy(ray).applyMatrix4(_m.copy(this.G.matrixWorld).invert()); for (const B of BOXES) { const at = _ray.intersectBox(B, _v); if (at) return true; } return false; }
   // (drive.js, a trigger that'd be the horn's: true if it's the lever's)
   takes(h) { if (!this.car) return false; if (this.holds(h)) return true; const A = this.arm(h); if (A && A.near) return true; if (!this.point(h)) return false; this.next(h); return true; }
-  tap(ray) { if (!this.car || !this.hit(ray)) return false; this.next(); return true; }
+  tap(ray) { if (!this.car) return false; if (!this.hit(ray)) return !!(this.car.parts && this.car.parts.inside(ray)); this.next(); return true; }      // (not the lever: a side window, perhaps, and it winds down: car_parts.js)
 
   // ---------------------------------------------------------------- a phone: a thumb pulls it
   // where each notch's number is on the screen, and whether a finger's on the lever itself

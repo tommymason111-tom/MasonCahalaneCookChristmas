@@ -108,7 +108,7 @@ export class Driving {
   get driving() { return !!this.now; }
   // the one you're stood by (its nearest side), if there is one
   by(max = 1.15) { const h = this.g.player.head; let best = null, bd = max; for (const c of this.cars) { if (c.barred) continue; if (c.wreck) continue; const s = Math.sin(c.ry), k = Math.cos(c.ry), dx = h.x - c.x, dz = h.z - c.z, lx = dx * k - dz * s, lz = dx * s + dz * k, d = Math.hypot(Math.max(0, Math.abs(lx) - c.C.W / 2), Math.max(0, Math.abs(lz) - c.C.L / 2)); if (d < bd) { bd = d; best = c; } } return best; }
-  tap(ray, reach) { if (this.now) return !!(this.now.parts && this.now.parts.inside(ray)); let best = null, bd = reach; for (const c of this.cars) { if (c.barred) continue; const d = c.wreck ? Infinity : c.rayHit(ray); if (d < bd) { bd = d; best = c; } } if (!best) return false; if (!this.opens(best, best.parts && best.parts.tap(ray, this.g.player.head, reach))) this.getIn(best); return true; }
+  tap(ray, reach) { if (this.now) return false; let best = null, bd = reach; for (const c of this.cars) { if (c.barred) continue; const d = c.wreck ? Infinity : c.rayHit(ray); if (d < bd) { bd = d; best = c; } } if (!best) return false; if (!this.opens(best, best.parts && best.parts.tap(ray, this.g.player.head, reach))) this.getIn(best); return true; }
   // (what came of trying to open some part of it: false, it wasn't one)
   opens(car, was) { if (was === 'jam') this.say('It\'s bent: it won\'t open!'); return !!was; }
 
