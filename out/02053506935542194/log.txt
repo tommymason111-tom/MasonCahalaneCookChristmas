@@ -3,3 +3,7 @@ cbP1 80s grab {"near":{"full":false,"state":"pint","down":false,"home":0,"hid":f
 cbP1 80s slap {"near":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false}}
 cbP1 84s food {"what":"turkeyleg","before":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false},"full":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false},"then":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false},"others":"0 looking","after":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false}}
 cbP1 86s bang {"ducked":0,"still":0,"away":[]}
+cbP1 92s walk {"n":934,"mid":4.7,"p99":11.4,"worst":30.8,"nan":0,"fulls":4,"people":[],"lost":[]}
+cbP1 93s again {"crowds":0,"tex":401,"geo":515,"bodies":97}
+cbP1 114s in again {"on":true,"tex":429,"geo":515,"progs":206,"bodies":229}
+cbP1 114s no errors
