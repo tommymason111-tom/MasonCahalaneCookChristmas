@@ -1,3 +1,0 @@
-r3_c 44s ok 4 m/s Geoff: hit at 4.0/2.4, 0.6 m up, 5.1 m along, deepest in the car 0.00, up again after 5.1 s, car went 6.5 m; worst 30 ms; said ["Are you going to the shop?","up"]
-r3_c 44s ok 13 m/s Barry: hit at 12.8/2.4, 0.8 m up, 10.6 m along, deepest in the car 0.00, up again after 5.1 s, car went 16.4 m; worst 60 ms; said ["I was mid-STEP!","up"]
-r3_c 44s no errors

@@ -1,0 +1,21 @@
+over_tewkes_quest 12s house 0.95 high 0.3 deep {"n":4,"over":0,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.80 high 1.0 deep {"n":2,"over":0,"down":2,"side":0.045,"up":0.044}
+over_tewkes_quest 12s house 0.88 high 0.7 deep {"n":6,"over":0,"down":6,"side":0.045,"up":0.044}
+over_tewkes_quest 12s house 0.90 high 0.5 deep {"n":2,"over":0,"down":2,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.50 high 0.8 deep {"n":2,"over":0,"down":2,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.74 high 1.0 deep {"n":1,"over":0,"down":1,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.86 high 0.7 deep {"n":1,"over":0,"down":1,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.3 deep {"n":4,"over":4,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.5 deep {"n":3,"over":3,"down":3,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.6 deep {"n":4,"over":4,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.8 deep {"n":4,"over":4,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.9 deep {"n":8,"over":8,"down":8,"side":0.044,"up":0.044}
+over_tewkes_quest 12s the rest worst {"side":0.044,"up":0.044,"at":["-3.8","6.1","0.04","0.00","0.044"],"sat":["-4.69","6.09","0.00","0.00","house 0.4 walk -1"]}
+over_tewkes_quest 32s tall things 270 run and jumped at 1662 times {"house":270}
+over_tewkes_quest 32s tall worst {"side":0.13,"up":0.09,"at":["-0.0","-11.5","0.00","0.14","0.090"],"sat":["-5.65","-4.02","0.50","0.00","at a house 2.40"]}
+over_tewkes_quest 34s indoors: jumps 80 highest 0.53 pictures 3399 with your eyes through a ceiling or a lintel 0
+over_tewkes_quest 34s roof worst {"side":0.045,"up":0.059,"at":["-5.3","-13.8","0.00","0.00","-0.059"],"sat":["3.93","-10.63","0.37","0.00","indoors"]}
+over_tewkes_quest 47s random walks 210 jumps 811 stuck 0 ended up stood on a table 0
+over_tewkes_quest 47s random worst {"side":0.096,"up":0.066,"at":["-4.3","-17.1","0.00","0.12","0.066"],"sat":["-1.76","10.96","0.00","0.00","random 168"]}
+over_tewkes_quest 47s finished over,on,tall,roof,random,tallwalk,dbg,spot
+over_tewkes_quest 47s no errors
