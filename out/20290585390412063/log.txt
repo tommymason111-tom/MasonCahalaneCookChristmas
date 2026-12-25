@@ -1,7 +1,0 @@
-sandybay 17s in
-sandybay 17s FAILED page.evaluate: TypeError: Cannot convert undefined or null to object
-    at Object.entries (<anonymous>)
-    at eval (eval at evaluate (:311:30), <anonymous>:2:44)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-sandybay 17s PROBLEMS 1 warning sharper: strips could not be checked
