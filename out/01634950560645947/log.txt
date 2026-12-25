@@ -1,0 +1,5 @@
+fa_i 37s road at -25.5,7.8 run 12.6
+fa_i 37s ok  12 m/s joan: on the car 0.90 s, 1.3 m up, 16.7 m along, deepest 0.00, up after 4.6, back after 4.6; worst 86 ms; said ["Wheeeeee! Oh my goodness!","Wheee! Not again though, darling."]
+fa_i 37s ok  6 m/s paul: on the car 0.42 s, 1.1 m up, 5.8 m along, deepest 0.00, up after 4.6, back after 4.6; worst 23 ms; said ["KAAAAREN—","That'll polish out. Me, I mean."]
+fa_i 37s ok  9 m/s jimmy: on the car 1.02 s, 1.4 m up, 11.1 m along, deepest 0.00, up after 5.5, back after 5.5; worst 59 ms; said ["RAGE QUIIIIT—","That's going in the highlights."]
+fa_i 37s no errors
