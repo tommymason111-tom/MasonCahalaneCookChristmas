@@ -1,1 +1,9 @@
 PCa 49s in {"tier":["ultra","ultra",null],"details":true,"n":0,"start":[0,null,1.16],"bounds":{"x0":-14.3,"x1":14.850000000000001,"z0":-18.700000000000003,"z1":18.700000000000003,"y1":9},"cars":[["captur",5,3.5,true],["ecosport",-4,10,true],["juke",10.3,10,true],["bmw",-9.4,10,true]],"fx":["r","enabled","size","opts","cam","quad","scene","m","rt","stats","after","rich","up","down","aoA","aoB"],"loose":"Group,Group,stood,stood,the tree,under the tree,stood,stood,stood,stood,stood,stood,stood,stood,stood,stood,stood,stood,in a wardrobe,in a wardrobe,stood,in a wardrobe,in a wardrobe,stood,stood,stood,stood,stood,stood,stood,stood,stood,windy stood,stood,windy stood,windy stood,windy stood,the big spruce,windy stood,stood,stood,stood,windy stood,stood,stood,windy stood,stood,windy stood,stood,windy stood,windy stood,stood,stood,windy stood,stood,windy stood,stood,stood,windy stood,windy stood,stood,stood,windy stood,stood,stood,stood,stood,stood,stood,windy stood,windy stood,windy stood,windy stood,windy stood,windy stood,signs,signs,signs,signs,signs,signs,signs,signs,grass tufts,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Mesh,teddy,loose-batch,loose-batch,lo"}
+PCa 64s old 1 1 1152 14.5 s
+PCa 69s st0 1 1 1152 4.8 s
+PCa 74s st1 1 1 1152 4.9 s
+PCa 78s st2 1 1 1152 4.5 s
+PCa 83s st3 1 1 1152 4.6 s
+PCa 87s st4 1 1 1152 4.4 s
+PCa 92s top 1 1 1152 4.9 s
+PCa 92s no errors
