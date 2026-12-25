@@ -1,0 +1,21 @@
+Pah1S 1s   says Failed to load resource: the server responded with a status of 404 (Not Found)
+Pah1S 5s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Pah1S 7s button there: {"asked":18,"there":16,"made":127,"early":127,"left":147,"spare":113}
+Pah1S 8s   says sharper: strips could not be checked
+Pah1S 11s 4 s on: {"asked":19,"there":17,"made":225,"early":225,"left":49,"spare":210}
+Pah1S 15s last card: {"asked":65,"there":61,"made":225,"early":225,"left":49,"spare":167}
+Pah1S 24s IN after 9.1 s
+Pah1S 24s in: {"asked":155,"there":144,"made":225,"early":225,"left":49,"spare":96}
+Pah1S 54s 30 s in: {"asked":197,"there":186,"made":242,"early":225,"left":30,"spare":71}
+Pah1S 54s steps menu-done -9.7, models-in -9.7, hall -9.5, hall-made -9.3, begun -8.0, files -8.0, level -7.8, hall-hands -5.4, hall-up -4.2, vr-click 0.0, vr-session 0.0, hall-all 0.1, atlas 3.2, spawns 3.3, photos 3.4, go 3.5, light 5.1, warmup 5.1, family-ahead 5.1, details 5.1, compiled 5.2, linked 5.3, warm-tex 5.3, warm-refl 9.2, warm-geo 10.0, warm-frame 10.8, made 10.8, waiting 10.8, chosen 10.8, family 10.8, in-joan 10.8, in-lisa 10.8, in-charli 10.8, in-karen 10.8, in-paul 10.8, in-michael 10.8, in-sophie 10.8, in-jimmy 10.8, photos-late 10.8, all-in 10.9, ready 10.9, ready 10.9, left-done 10.9, walls 11.2, sent 11.4, nearly 12.9, rehearsed 12.9, vr-frame 12.9
+Pah1S 54s 7 not there:
+Pah1S 54s    MeshLambertMaterial  20088 51114 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+Pah1S 54s    MeshBasicMaterial  17950 14178 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Pah1S 54s    MeshBasicMaterial  17931 14159 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Pah1S 54s    MeshBasicMaterial  17823 13646 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Pah1S 54s    MeshPhongMaterial  20084 51572 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Pah1S 54s    MeshBasicMaterial  17823 17216 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Pah1S 54s    MeshBasicMaterial  17804 17197 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Pah1S 54s gl error 0
+Pah1S 54s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
