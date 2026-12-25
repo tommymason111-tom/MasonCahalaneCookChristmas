@@ -6,3 +6,7 @@ A1a 64s new GARDEN 20 s, turning pictures 1053 usual 7.5 one in 20 15.7 one in 1
 A1a 104s new SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 3 pictures 2116 usual 7.9 one in 20 13.7 one in 100 17.9 worst 50 28 26 over 13.9 4.3% over 25 3 | gaps one in 100 41.5 worst 110
 A1a 125s old in 150 shaders, quality medium, headset true, version 2.128.0
 A1a 125s old opened after 20.2 s
+A1a 145s old FIRST 20 s, turning pictures 970 usual 8.8 one in 20 18.3 one in 100 27.5 worst 38 35 33 over 13.9 11.5% over 25 16 | gaps one in 100 59.0 worst 79
+A1a 165s old GARDEN 20 s, turning pictures 1017 usual 7.8 one in 20 15.5 one in 100 19.9 worst 39 31 25 over 13.9 7.6% over 25 3 | gaps one in 100 52.6 worst 86
+A1a 205s old SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 3 pictures 2007 usual 8.4 one in 20 17.8 one in 100 23.6 worst 44 40 40 over 13.9 13.9% over 25 15 | gaps one in 100 52.9 worst 130
+A1a 205s PROBLEMS 1 warning sharper: strips could not be checked
