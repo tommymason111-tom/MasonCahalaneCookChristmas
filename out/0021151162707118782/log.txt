@@ -1,6 +1,0 @@
-L8vB 23s in {"little":[true,0,102,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":139}
-L8vB 23s time ["day",0,0,0,["wait",0,false]]
-L8vB 50s h tw_liv day draws 303 triangles 824750 mid 303,824754 {"walls":534,"near":48,"from":81,"asked":161,"hid":22,"ready":true}
-L8vB 50s v tw_liv day draws 177 triangles 401770 
-L8vB 50s memory {"geometries":485,"textures":362}
-L8vB 50s PROBLEMS 1 warning sharper: strips could not be checked
