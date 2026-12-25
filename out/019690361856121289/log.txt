@@ -1,0 +1,2 @@
+HSMS 13s {"ms":6,"ms2":3.8,"cast":"lisa 1.9,-0.8 | joan 6.9,0.4 | charli 4.3,0.1 | karen 1.2,-2.1 | paul 4.8,-1.9 | michael 6.2,-0.2 | sophie 1.2,-0.2 | jimmy 8.1,-0.0","extras":null,"again":3.6}
+HSMS 13s PROBLEMS 2 warning sharper: strips could not be checked
