@@ -1,2 +1,0 @@
-sm_quest_tewkes 74s {"ms":23.8,"ms2":28.5,"cast":"lisa -2.2,-11.7 | joan -2.7,-4.0 | charli -1.5,-12.5 | karen -4.6,-16.4 | paul -1.9,-4.5 | michael -3.1,-4.7 | sophie 2.8,-8.7 | jimmy -2.8,-14.0","extras":null,"again":21.6}
-sm_quest_tewkes 74s no errors

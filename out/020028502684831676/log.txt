@@ -1,0 +1,1 @@
+szold 74s 1_sandybay clicked 106906 bytes {"at":"sandybay","draw":true,"frame":243,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
