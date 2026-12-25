@@ -5,7 +5,7 @@
 // Everything's made in the quiet after the suit goes on, a bit at a time (raid.js's load), and nothing's drawn or worked out till they come.
 import * as THREE from 'three';
 import { Squad } from './army_foot.js'; import { Trooper } from './army_mind.js'; import { ArmyShots } from './army_shots.js'; import { sound } from './army_sound.js'; import { ARMY, FOR, HAIL, GIVE, RUN } from './army_lines.js'; import { SAY } from './lines.js';
-const V = () => new THREE.Vector3(), _a = V(), _b = V(), _p = V(), rnd = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, MOST = 6, AIR = false;      // (AIR: true once army_air.js is there)
+const V = () => new THREE.Vector3(), _a = V(), _b = V(), _p = V(), rnd = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, MOST = 6;
 // each go they have: what they come in, who's in it, and who comes on foot
 const GOES = [
   { by: ['truck'], in: ['shield', 'swat', 'swat'], foot: ['shield'], toast: 'C.A.P.E.! It\'s the squad, and they\'re after YOU' },
@@ -19,7 +19,7 @@ export class Army {
   fresh() { this.due.length = 0; this.t = 0; this.go = false; this.goT = 0; this.signal = null; this.sigT = 0; this.drum = 0; this.hailT = 0; this.had = 0; this.lost_ = 0; this.said = 0; this.talkT = 3; this.boss = null; this.on = false; this.lastGo = -9; }
   async load() {
     Object.assign(SAY, ARMY); const S = this.S = new Squad(this.R); await S.load(); if (this.H.dead) return; const N = this.shots = new ArmyShots(this); await N.load(); if (this.H.dead) return; S.swat = (p, r) => N.swat(p, r); S.zap = (o, d, far) => N.burn(o, d, far); S.catch = (h) => N.take(h); this.R.join(S); S.onStep = (f, l, k) => { if (f.d2 < 160) sound('step', l.p, Math.min(0.6, 0.3 + k * 0.2), 0.05); };
-    if (AIR) try { const A = new (await import('./army_air.js')).Air(this.H); await A.load(); if (this.H.dead) { A.dispose(); return; } this.air = A; this.R.join(A); const d = A.onDone; A.onDone = (f, how) => { for (const s of A.seats(f)) if (s.who && s.who.alive) this.tumble(s.who); if (d) d(f, how); }; A.onBail = (f, seats) => this.bail(f, seats); } catch (e) { console.warn('hero, army in the air', e); this.air = null; } }
+    try { const A = new (await import('./army_air.js')).Air(this.H); await A.load(); if (this.H.dead) { A.dispose(); return; } this.air = A; this.R.join(A); const d = A.onDone; A.onDone = (f, how) => { for (const s of A.seats(f)) if (s.who && s.who.alive) this.tumble(s.who); if (d) d(f, how); }; A.onBail = (f, seats) => this.bail(f, seats); } catch (e) { console.warn('hero, army in the air', e); this.air = null; } }
 
   // ---------------------------------------------------------------- whose turn is it: theirs, then the robots', then theirs
   turn() {
