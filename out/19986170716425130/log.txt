@@ -1,0 +1,7 @@
+q6qwave 8s title {"note":"🎤 Tap here if you'd like to talk to Nan","hid":false,"asks":1,"title":true,"ls":[null,"1"]}
+q6qwave 9s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[301,164,422,46],"ear":"flex"}
+q6qwave 77s by her {"t":false,"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 2 sat fit sees","bub":0},"toast":"","told":"xr"}
+q6qwave 81s after {"s":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 2 sat fit sees","bub":0},"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 2 sat fit sees","bub":0},"ls":[null,null],"toast":"","lines":[[56.6,"Hello, my darlings! Merry Christmas! Com","off"]]}
+q6qwave 90s later, walked up again {"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 2 sat fit sees","bub":0},"more":0,"lines":[[56.6,"Hello, my darlings! Merry Christmas! Com","off"]]}
+q6qwave 93s knocked, as ever {"r":true,"lines":[[82,"Ooh! Careful, darling!","off"]]}
+q6qwave 93s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
