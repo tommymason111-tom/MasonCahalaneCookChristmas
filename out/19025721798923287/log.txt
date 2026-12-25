@@ -1,0 +1,8 @@
+fbk1 0s python there after 0 s, cores 4
+fbk1 21s 
+fbk1 21s back ft-drinks.npz 24645
+fbk1 21s back ft-drinks_c.png 134020
+fbk1 21s back ft-drinks_n.png 144185
+fbk1 21s back v_ft-drinks.png 79127
+fbk1 21s done in 21 s
+fbk1 21s no errors
