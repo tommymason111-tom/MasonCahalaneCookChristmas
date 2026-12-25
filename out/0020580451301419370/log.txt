@@ -1,4 +1,0 @@
-KpoQ 33s in
-KpoQ 42s shed 9749
-KpoQ 48s ensuite 5373
-KpoQ 48s PROBLEMS 1 warning sharper: strips could not be checked
