@@ -1,0 +1,9 @@
+HvrS 39s visit 1: picked to in 20.9 s; pictures looked at 94; [ms in | in the house | all of them ready to draw | still to come | why not]
+HvrS 39s    0 ms: 8|8|0|
+HvrS 39s    how far from you (m): lisa 4.2, joan 5, charli 5.4, karen 8.1, paul 7.3, michael 9.1, sophie 8.9, jimmy 9.3
+HvrS 40s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:41433/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:41433/js/pace.js?v=196c22db0b:29:73)
+    at async standAll (http://localhost:41433/js/levels
