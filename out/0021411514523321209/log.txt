@@ -1,0 +1,8 @@
+rdph 10s SAYS sharper: strips could not be checked
+rdph 10s SAYS sharper: strips could not be checked
+rdph 19s ready on mighty powers true broke false
+rdph 20s in {"0":"302,605,410,713","1":"208,631,290,713","2":"320,509,402,591","bar":"hid","go":"299,74,416,118","g":"222,389,310,477","h":"hid","jump":"232,555,296,619","sit":"hid"}
+rdph 20s grab walker:held hp 2.0 off  d 1.3 y 0.3 throw at 318,403
+rdph 21s card BAD ROBOTS: ON
+rdph 21s switch BAD ROBOTS: OFF kept 0 then BAD ROBOTS: ON 1
+rdph 21s PROBLEMS 2 warning sharper: strips could not be checked
