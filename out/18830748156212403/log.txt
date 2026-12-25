@@ -1,0 +1,2 @@
+trKnew 12s {"placed":98,"skipped":["M14 the washing-up waiting by the sink: no room by the sink","R17 wind chimes: nowhere on the deck to hang them","M28 Charli's holiday fridge magnets: no fridge doors to stick them to","M65 party popper streamers on the table: no clear surface for it"]}
+trKnew 12s PROBLEMS 1 warning sharper: strips could not be checked
