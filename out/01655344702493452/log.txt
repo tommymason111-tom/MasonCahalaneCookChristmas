@@ -1,0 +1,13 @@
+pl_a3_t_20_menu 39s RESULT v1 tewkes 20 Mbps menu 1500: title 380 pressed 6405 ready 16168 (9763 after) in 18194 (11789 after) all 18306 | MB down by ready 37.3 by in 44.0 files 266 total 94.6 | busy 2471 worst 992 after ready worst 91
+pl_a3_t_20_menu 39s  marks menu-done 4957 | models-in 4958 | go 6402 | level 13084 | atlas 14202 | spawns 14429 | photos 14475 | warmup 14606 | warm-tex 14766 | warm-refl 15373 | warm-geo 15374 | warm-frame 15974 | waiting 16078 | chosen 16078 | ready 16078 | family 16136 | in-lisa 16137 | in-joan 16467 | in-tommy 16830 | in-karen 17032 | in-paul 17231 | in-michael 17457 | in-sophie 17654 | in-jimmy 17939 | photos-late 18176
+pl_a3_t_20_menu 39s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a3_t_20_menu 39s  long 13032+992 14202+193 14477+208 14766+432 15350+183
+pl_a3_t_20_menu 39s  gpu {"shaders":141,"texs":259,"geos":467,"heap":248,"peak":0,"now":0}
+pl_a3_t_20_menu 39s  asked for before ready: family 18: 12.0; things 6: 11.5; ready 10: 11.2; js 211: 2.4; surfaces 2: 2.3; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a3_t_20_menu 51s RESULT v2 tewkes 20 Mbps menu 1500: title 413 pressed 6463 ready 6594 (131 after) in 9580 (3117 after) all 9898 | MB down by ready 0.0 by in 0.0 files 3 total 5.5 | busy 1111 worst 277 after ready worst 116
+pl_a3_t_20_menu 51s  marks menu-done 559 | models-in 565 | level 1015 | atlas 3075 | spawns 3427 | photos 3465 | warmup 3744 | warm-tex 4261 | warm-refl 5035 | warm-geo 5035 | warm-frame 6005 | waiting 6141 | go 6435 | chosen 6435 | ready 6452 | family 6547 | in-lisa 6550 | in-joan 7239 | in-tommy 7650 | in-karen 8025 | in-paul 8289 | in-michael 8541 | in-sophie 8832 | in-jimmy 9162 | photos-late 9526
+pl_a3_t_20_menu 51s  while choosing: busy 1061 stops [[478,73],[3120,256],[3708,90],[5029,97],[5126,277],[6057,75],[6460,86]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a3_t_20_menu 51s  long 3120+256 5126+277
+pl_a3_t_20_menu 52s  gpu {"shaders":87,"texs":211,"geos":363,"heap":217,"peak":0,"now":0}
+pl_a3_t_20_menu 52s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_a3_t_20_menu 53s PROBLEMS 1 warning sharper: strips could not be checked
