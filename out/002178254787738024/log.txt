@@ -1,0 +1,9 @@
+aap2 10s SAYS sharper: strips could not be checked
+aap2 10s SAYS sharper: strips could not be checked
+aap2 30s ready on mighty powers true broke false xr false 430x739
+aap2 34s jet grab GRAB showed at 5.0 s, pressed 0.7 s later: top GRAB; held true; buttons RIP/THROW; jet pass at 2.5 m up 2.7 face 0.76
+aap2 36s jet throw THROW top THROW: 2.9 s, jet turn DONE doomed fuse at 47.8 m up 5.5, crew out 1
+aap2 59s truck grab GRAB showed at NEVER, pressed 0.0 s later: null; held false; buttons /; truck stop at 7.6 m up 1.2 face 5.22
+aap2 59s truck throw not held
+aap2 59s lost none
+aap2 59s PROBLEMS 2 warning sharper: strips could not be checked
