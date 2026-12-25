@@ -1,1 +1,3 @@
 sandybay 11s SAYS sharper: strips could not be checked
+sandybay 106s asked 2152 times, let go of 1, pictures that failed to draw 0, neighbours 10 with pictures gone 0, {"round":"on sorry 0","porch":"coming sorry 0"} 
+sandybay 106s PROBLEMS 1 warning sharper: strips could not be checked
