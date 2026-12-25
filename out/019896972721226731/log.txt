@@ -1,0 +1,6 @@
+rl5 3s   says 2.4 Failed to load resource: the server responded with a status of 404 (Not Found)
+rl5 6s   says 6.1 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+rl5 7s title's button at 6.9 s, 33.6 MB
+rl5 8s   says 7.6 sharper: strips could not be checked
+rl5 11s   never answered 10.3 ://localhost:37711/assets/things/tewkes.geo.tex?v=ee731e262a
+rl5 12s last card at 11.5 s, 58.0 MB
