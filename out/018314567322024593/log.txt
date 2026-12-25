@@ -7,3 +7,10 @@ cartaps 35s ok another breaks it, and the door opens
 cartaps 38s broken, open [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","DRIVE"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
 cartaps 41s ok DRIVE gets in
 cartaps 63s in it, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+cartaps 65s ok GLOVE BOX opens it
+cartaps 68s glove box, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+cartaps 69s tap in 269,427
+cartaps 69s ok a tap on the pistol takes it
+cartaps 71s ok and looks back
+cartaps 74s taken, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","290,622,366,698","HORN"],["btn-sit","206,622,282,698","GET OUT"],["btn-fire","270,708,366,804","FIRE"],["btn-swap","182,746,258,822","SWAP"],["btn-away","182,570,282,614","PUT AWAY"]]
+cartaps 76s by pc-car-1
