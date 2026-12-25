@@ -1,0 +1,6 @@
+gloff_quest 44s ready {"live":true,"err":"","taps":7}
+gloff_quest 46s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+    at Quaternion.copy (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:3478:24)
+    at Loose.place (http://localhost:39019/js/xmas/loose.js?v=b540f67c98:164:23)
+    at window.on (eval at evaluate (:311:30),
+gloff_quest 46s no errors
