@@ -1,0 +1,13 @@
+pl_a2_t_roam 33s RESULT v1 tewkes 0 Mbps menu 1500: title 374 pressed 6444 ready 9664 (3220 after) in 12634 (6190 after) all 12937 | MB down by ready 74.8 by in 74.8 files 290 total 192.9 | busy 2551 worst 472 after ready worst 139
+pl_a2_t_roam 33s  marks menu-done 4986 | models-in 4989 | level 5370 | go 6437 | atlas 6817 | spawns 7107 | photos 7154 | warmup 7523 | warm-tex 7943 | warm-refl 8702 | warm-geo 8703 | warm-frame 9467 | waiting 9577 | chosen 9577 | ready 9579 | family 9637 | in-joan 9638 | in-lisa 10025 | in-tommy 10502 | in-karen 10658 | in-paul 10999 | in-michael 11374 | in-sophie 11817 | in-jimmy 12235 | photos-late 12627
+pl_a2_t_roam 33s  while choosing: busy 117 stops [] played as [{"me":"charli","place":"tewkes","mode":"hangry","test":false},"joan lisa tommy karen paul michael sophie jimmy",1.57,false,"Hangry","?sw=1"]
+pl_a2_t_roam 33s  long 6458+351 6817+229 7158+470 7943+472 8692+202 8895+219
+pl_a2_t_roam 33s  gpu {"shaders":132,"texs":272,"geos":461,"heap":273,"peak":0,"now":0}
+pl_a2_t_roam 33s  asked for before ready: things 12: 20.0; ready 14: 16.1; park 9: 15.5; family 18: 12.0; surfaces 3: 3.8; js 211: 2.4; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a2_t_roam 46s RESULT v2 tewkes 0 Mbps menu 1500: title 365 pressed 6470 ready 6641 (171 after) in 9268 (2798 after) all 9549 | MB down by ready 0.0 by in 0.0 files 3 total 0.2 | busy 1043 worst 213 after ready worst 104
+pl_a2_t_roam 46s  marks menu-done 475 | models-in 477 | level 806 | atlas 2888 | spawns 3204 | photos 3247 | warmup 3897 | warm-tex 4559 | warm-refl 5381 | warm-geo 5381 | warm-frame 6306 | waiting 6411 | go 6419 | chosen 6419 | warm-tex 6478 | warm-refl 6479 | warm-geo 6479 | warm-frame 6533 | ready 6576 | family 6650 | in-lisa 6651 | in-joan 7112 | in-tommy 7489 | in-karen 7800 | in-paul 8085 | in-michael 8367 | in-sophie 8661 | in-jimmy 8884 | photos-late 9234
+pl_a2_t_roam 46s  while choosing: busy 805 stops [[2939,213],[3830,125],[5378,79],[5458,173]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a2_t_roam 46s  long 2939+213 5458+173
+pl_a2_t_roam 46s  gpu {"shaders":93,"texs":217,"geos":373,"heap":222,"peak":0,"now":0}
+pl_a2_t_roam 46s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_a2_t_roam 47s PROBLEMS 1 warning sharper: strips could not be checked
