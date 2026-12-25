@@ -1,2 +1,36 @@
 lg2_first6road 16s SAYS sharper: strips could not be checked
 lg2_first6road 50s there 162 programs, used 104
+lg2_first6road 74s ANS 
+turning 210 | WAS THERE | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | differs: 
+turning 255 | NEW | park: signs | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light | differs: 
+out pistol | WAS THERE | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | differs: 
+out raygun | WAS THERE | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | differs: 
+shot minigun | WAS THERE | ShaderMaterial | ShaderMaterial  gun red hot Mesh gun gn_mini_barrels   light | differs: 
+NAMES LOOKED UP LATE
+turning 210 | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | was there | used 4 | basic,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,0,
+turning 255 | park: signs | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light | new | used 1 | lambert,highp,srgb,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,4,0
+UP
+turning 255 | texSubImage2D | 10659k |  | 0.3 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+turning 255 | compressedTexSubImage2D | 657k |  | 0.2 ms | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light
+turning 255 | compressedTexSubImage2D | 166k |  | 0.0 ms | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light
+turning 255 | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+turning 255 | texSubImage2D | 3553k |  | 0.4 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+turning 285 | texSubImage2D | 9k |  | 1.7 ms | MeshDepthMaterial   SkinnedMesh    light
+out pistol | texSubImage2D | 10659k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out pistol | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out pistol | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot shotgun | texSubImage2D | 10659k |  | 0.3 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot shotgun | texSubImage2D | 1777k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot shotgun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out raygun | texSubImage2D | 9k |  | 1.1 ms | MeshLambertMaterial   SkinnedMesh    light
+shot raygun | texSubImage2D | 10659k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 1777k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 10659k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out minigun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 10659k |  | 0.3 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 1777k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+lg2_first6road 74s PROBLEMS 1 warning sharper: strips could not be checked
