@@ -22,6 +22,8 @@ import * as famtex from '../famtex.js';
 import { sfx } from '../audio.js';
 import { onLeave } from '../pace.js';
 import { SMALL_DEVICE } from '../letgo.js';
+import { giveData } from '../piccache.js';
+import { FOLK_EYES } from './folk_eyes.js';      // (where each of their eyes are, found beforehand: it was a stop of its own as each one first came in)
 import { CLUB, clubWorld, PEOPLE as CLUBSPOTS } from '../levels/clubspec.js';
 import { FAMILY } from './family.js';
 import { PEOPLE, STREET, TALKS } from './npc_people.js';
@@ -213,7 +215,7 @@ export class Neighbours {
     const run = this.run, g = this.g, P = w.P, url = AT + P.m + '.glb', gone = () => this.run !== run; this.busy = P; let c = null;
     try {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return; regions(G); await pace(); if (gone()) return;
-      if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return; } this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
+      if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return; } this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; if (c.rag.finKey && c.rag.rig && c.rag.rig.lids) { giveData('eyes|' + c.rag.finKey, FOLK_EYES[P.m]); c.rag.rig.lids.set(0); await pace(); } await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       c.faded = 0.99; c.fade(0); c.fadeTo = 1; c.skip = 0; c.rag.group.visible = c.fx.visible = true; w.c = c; c.w = w; this.on.push(c); famtex.settle(url, g.renderer, pace).catch(() => {});
     } catch (e) { if (this.run === run) this.busy = null; if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }
