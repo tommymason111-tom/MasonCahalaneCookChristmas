@@ -1,0 +1,17 @@
+newquestsandybay 46s in
+newquestsandybay 69s lounge {"eye":[6.45,2.25,0.15],"faces":[[44,80,121],[42,89,129]],"wall":[42,161,207],"floor":[80,166,219],"ceil":[160,180,212],"thing":[45,167,219],"all":[56,169,215],"burnt":0,"black":0.5,"dim":2.3}
+newquestsandybay 77s kitchen {"eye":[2.05,2.25,-1.1],"faces":[[31,68,95],[34,71,95]],"wall":[4,100,199],"floor":[64,167,217],"ceil":[130,187,226],"thing":[11,83,222],"all":[5,130,215],"burnt":0.1,"black":8,"dim":12.4}
+newquestsandybay 84s hall {"eye":[-2.7,2.25,-0.4],"faces":[[43,84,113],[49,94,152]],"wall":[75,168,211],"floor":[78,119,211],"ceil":[129,170,198],"thing":[49,172,209],"all":[78,167,210],"burnt":0,"black":0.8,"dim":2.2}
+newquestsandybay 91s corridor {"eye":[0.2,2.25,1.4],"faces":[[71,124,164],[69,139,175]],"wall":[92,208,235],"floor":[42,65,212],"ceil":[73,166,196],"thing":[2,46,227],"all":[44,205,235],"burnt":0,"black":2.1,"dim":2.5}
+newquestsandybay 97s bathroom {"eye":[-2.52,2.25,1.51],"faces":[[52,105,143],[49,95,150]],"wall":[80,160,214],"floor":[120,183,217],"ceil":[158,189,199],"thing":[26,198,232],"all":[80,165,215],"burnt":0,"black":0,"dim":1}
+newquestsandybay 103s redBedroom {"eye":[-6.6,2.25,-3.9],"faces":[[42,110,149],[57,94,128]],"wall":[85,165,210],"floor":[122,155,176],"ceil":[139,183,201],"thing":[85,203,235],"all":[92,174,215],"burnt":0.2,"black":0.1,"dim":0.3}
+newquestsandybay 109s ensuite {"eye":[-3.05,2.25,-3.55],"faces":[[44,98,154],[30,65,94]],"wall":[78,129,184],"floor":[82,148,173],"ceil":[87,169,194],"thing":[28,145,210],"all":[77,132,185],"burnt":0,"black":0.3,"dim":1}
+newquestsandybay 115s yellowBedroom {"eye":[-6.6,2.25,2.1],"faces":[[174,175,176],[42,88,118]],"wall":[32,156,210],"floor":[96,157,210],"ceil":[26,190,206],"thing":[52,211,226],"all":[32,169,220],"burnt":0,"black":0.3,"dim":4.2}
+newquestsandybay 120s deck {"eye":[5,2.25,4.4],"faces":[[36,112,187],[45,136,193]],"wall":[16,147,180],"floor":[39,51,94],"ceil":[7,29,173],"thing":[8,36,165],"all":[11,144,179],"burnt":0,"black":4.7,"dim":13.7}
+newquestsandybay 126s garden {"eye":[0.4,1.6,-8],"faces":[[26,58,89],[28,63,119]],"wall":[32,180,236],"floor":[102,169,206],"ceil":[8,122,191],"thing":[44,186,218],"all":[38,170,231],"burnt":0,"black":0.5,"dim":2}
+newquestsandybay 131s lawn {"eye":[2,1.6,-10.36],"faces":[[46,133,191],[36,126,187]],"wall":[28,41,73],"floor":[96,114,177],"ceil":null,"thing":[37,90,153],"all":[33,106,176],"burnt":0,"black":0,"dim":2.3}
+newquestsandybay 137s sheds {"eye":[-6.8,1.6,-10.5],"faces":[[26,57,89],[36,126,187]],"wall":[16,95,224],"floor":[116,134,157],"ceil":[3,46,95],"thing":[5,34,183],"all":[10,93,224],"burnt":0,"black":2.8,"dim":11.3}
+newquestsandybay 142s drive {"eye":[-10.2,1.6,-3],"faces":[[28,63,121],[47,137,192]],"wall":[65,145,150],"floor":[125,161,207],"ceil":[11,124,138],"thing":[5,96,195],"all":[73,146,202],"burnt":0,"black":0.4,"dim":2.3}
+newquestsandybay 148s front {"eye":[1.2,1.6,6.44],"faces":[[37,127,187],[26,58,89]],"wall":[4,33,88],"floor":[57,103,147],"ceil":null,"thing":[9,57,115],"all":[6,69,136],"burnt":0,"black":8,"dim":16.5}
+newquestsandybay 149s FAILED page.evaluate: Target page, context or browser has been closed
+newquestsandybay 149s PROBLEMS 1 warning sharper: strips could not be checked
