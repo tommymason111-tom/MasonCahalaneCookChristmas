@@ -11,7 +11,7 @@ const STILL = 45, UP_TO = 1024, SMALL = 3000, CALM = 90, NONE = [], LOOSE = /^(l
 const S = { scene: null, was: null, house: [], loose: [], moving: [], old: [], K: [null, null], hs: NaN, hl: NaN, hm: NaN, calm: 0, fresh: 0, n: 0, turn: 0 }, N = { skips: 0, draws: 0, house: 0, loose: 0 }, swapped = [], lent = [];
 let raw = null;
 export const before = (renderer) => { raw = renderer.shadowMap.render; };
-export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loose.length, moving: S.moving.length });
+export const shadeStats = () => ({ ...N, inHouse: S.house.length, inLoose: S.loose.length, moving: S.moving.length, lists: S });
 
 const rank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0), byRank = (a, b) => rank(a) - rank(b);
 // where it is, as a number: any move, turn, new shape, or one of a lot moved within it, changes it (as quality.js has it)
