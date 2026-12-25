@@ -1,8 +1,8 @@
-# The army's one picture, painted by sums: colour, bumps (normal), and glow/roughness/metal, 2048 square. where.json (make.mjs writes it) says where everything is on it.   python3 tools/army/paint.py
+# The army's one picture, painted by sums: colour, bumps (normal), and glow/roughness/metal, 2048 square. where.json (make.mjs writes it) says where everything is on it.   python3 tools/army/air/paint.py
 #   Each side of a machine is painted flat, in metres, by the shapes' own measurements (shapes.mjs): its panels, rivets, windows, lettering, and the dirt it's picked up.
 import numpy as np, json, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-HERE = os.path.dirname(os.path.abspath(__file__)); W = json.load(open(HERE + '/where.json')); N = W['SIZE']; OUT = sys.argv[1] if len(sys.argv) > 1 else HERE + '/../../assets/hero'; SS = 3
+HERE = os.path.dirname(os.path.abspath(__file__)); W = json.load(open(HERE + '/where.json')); N = W['SIZE']; OUT = sys.argv[1] if len(sys.argv) > 1 else HERE + '/../../../assets/hero'; SS = 3
 col = np.full((N, N, 3), .1, np.float32); hgt = np.zeros((N, N), np.float32); rough = np.full((N, N), .6, np.float32); metal = np.zeros((N, N), np.float32); glow = np.zeros((N, N), np.float32)
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf'; FONT = FONT if os.path.exists(FONT) else '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 def noise(h, w, cell, seed, octs=4, k=.5, wrap=False):
