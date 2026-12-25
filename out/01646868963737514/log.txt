@@ -1,1 +1,16 @@
 j_vop 10s packs asked for before anybody's about: 0
+j_vop 33s sound: running
+j_vop 33s ok  6 in: hettie des barry maureen len ivy
+j_vop 33s ok  packs here: hettie des barry maureen len ivy, 2.23 MB
+j_vop 33s ok  42 lines spoken
+j_vop 33s ok  from saying it to hearing it (ms): middle 5, longest 17
+j_vop 33s ok  hit by a car in the middle of it: was talking true, and after false
+j_vop 33s ok  and once they're up: Did you get your licence in a cracker? (state idle)
+j_vop 33s     slapped: ouch_ow > said_hettie, the words 511 ms on: Do you MIND?
+j_vop 33s     hettie told to say "Good as new. Bit of a squeak in the knee.": "I'm back! Had a sit down and a cup of tea."
+j_vop 33s     hettie told to say "Who ordered the FIREWORKS?": "Well! THAT blew the cobwebs out!"
+j_vop 33s     hettie told to say "OW! That STINGS!": "Oi! That's my good cardigan!"
+j_vop 33s ok  6 told to talk at once: 3 heard (whoever's within 16 m), longest gap between pictures 34 ms
+j_vop 33s ok  everybody gone: 0 packs kept, 0 talking
+j_vop 33s packs fetched: 6 
+j_vop 33s PROBLEMS 1 warning sharper: strips could not be checked
