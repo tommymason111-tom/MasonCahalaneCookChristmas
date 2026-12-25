@@ -6,7 +6,7 @@ def show(name,L,cx,cz,reach):
             g=f(ox,oz)
             if g[0]>0: T.append((round(min(g[0],.4)-.03*math.hypot(ox,oz),2),round(float(ox),1),round(float(oz),1),round(g[0],2),g[1]))
     T.sort(reverse=True); print(name,'now',f(0,0),len(T),T[:6])
-ch=[(-86.4,7.5,.3),(-86.75,6.75,.3),(-86.2,8.35,.3),(-86.6,9.15,.3),(-84.55,8.0,.3)]
+P5=[(float(a),float(b)) for a,b in re.findall(r'\{ x: (-?[\d.]+), z: (-?[\d.]+), yaw',src)]
 show('choir',ch,-86,8,9); show('pair',[(-98.9,57,.3),(-98.6,58.25,.3)],-98.7,57.6,9)
 for h in ('five',):
     X,Z,r=HOUSES[h]; p=Plot(X-12,Z+3)
