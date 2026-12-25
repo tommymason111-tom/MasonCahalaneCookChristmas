@@ -5,3 +5,15 @@ c1 104s   round it {"slow":{"most":160.1,"at":11,"usual":5.1,"n":123},"live":[{"
 c1 106s   another at the wreck {"w":true,"a":-360,"y":0.01,"still":true,"x":-89.42,"z":37.69,"adrift":false,"harm":0,"into":0} 2s
 c1 112s   gone off, and back {"left":0,"wreck":false,"live":false,"x":0,"z":0,"field":true,"shifts":false,"suns":false} 4s
 c1 114s C one of the police [[-15.895012690636475,71.18250425422092],true,"drive",8,true] 2s
+c1 117s   rocket 1 {"hp":5.32,"mode":"drive","rockets":1,"singed":true,"slow":{"most":11.7,"at":10,"usual":3.8,"n":27},"on":true,"x":-20.9718439922294,"z":72.7389361422582} 0s
+c1 120s    close to {"list":6,"same":false,"was":true,"col":"bfbfbf","type":"MeshLambertMaterial","vis":[true,false,false],"dents":true} 2s
+c1 123s    off again 1 0s
+c1 124s   rocket 2 {"hp":2.65,"mode":"drive","rockets":2,"singed":true,"slow":{"most":5.5,"at":5,"usual":3.6,"n":27},"on":true,"x":-18.53092392861023,"z":73.42409799476461} 0s
+c1 127s    close to {"list":6,"same":false,"was":true,"col":"7c7c7c","type":"MeshLambertMaterial","vis":[true,false,false],"dents":true} 2s
+c1 130s    off again 1 0s
+c1 130s   rocket 3 {"hp":-0.03,"mode":"dead","rockets":0,"singed":false,"slow":{"most":5.4,"at":8,"usual":3,"n":27},"on":true,"x":-17.889205455176185,"z":74.64262821489122} 0s
+c1 134s   over {"on":true,"mode":"dead","a":274,"still":true,"y":0.25} 1s
+c1 136s   used again {"w":false,"flip":false,"mat":true,"pane":true,"pos":[0,0,0],"wh":[0,0,0]} 0s
+c1 138s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
