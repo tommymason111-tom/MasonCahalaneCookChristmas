@@ -1,6 +1,0 @@
-trDnopics 15s {"tree":false,"under":false,"short":[317607,"Infinity"],"on":["a chocolate coin off the tree","a chocolate snowman off the tree","a chocolate star off the tree","a chocolate bell off the tree","a chocolate Santa off the tree","a chocolate coin off the tree","a chocolate snowman off the tree","a chocolate star off the tree","a chocolate bell off the tree"],"off":[[true,5],[true,5.52],[true,5.07],[true,5.63],[true,5.02],[true,5.8],[true,5.19],[true,5.48],[true,5.17]],"fairy":"fairy lights"}
-trDnopics 15s PROBLEMS 2 warning the tree TypeError: Failed to fetch
-    at now (http://localhost:45481/js/line.js?v=f1a168768e:36:58)
-    at http://localhost:45481/js/line.js?v=f1a168768e:37:46
-    at async get (http://localhost:45481/js/firs.js:23:83)
-   warning sharper: strips could not be checked
