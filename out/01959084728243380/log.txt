@@ -1,0 +1,4 @@
+ctop 22s as it stands: 0 different of 40000 (950 on something)
+ctop 22s chairs moved: 0 different of 40000 (962 on something)
+ctop 22s a look: 0.225 against 0.500 microseconds, 151 things
+ctop 22s no errors
