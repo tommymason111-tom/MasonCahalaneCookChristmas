@@ -1,0 +1,7 @@
+wo_t 15s extras ["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny"]
+wo_t 15s ways [["the wardrobe",0.32,-5.08,1,0,0.65,0],["the wardrobe",0.32,-4.42,1,0,0.65,0]]
+wo_t 15s stood {"x":1.27,"z":-5.08,"y":1.57,"yaw":1.57}
+wo_t 15s near false
+wo_t 15s hint ["POP THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"]
+wo_t 15s there {"on":false,"at":[0.51,-5.08,1.59],"fwd":[-0.99,-0.1,0],"said":[],"folk":[["lisa",-5,-16],["joan",-6,-5],["charli",-7,-13]],"drawn":0}
+wo_t 15s PROBLEMS 1 warning sharper: strips could not be checked

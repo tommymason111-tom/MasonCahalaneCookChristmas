@@ -1,0 +1,6 @@
+pl_a2_t_fling 33s RESULT v1 tewkes 0 Mbps menu 1500: title 354 pressed 6388 ready 9436 (3048 after) in 12259 (5871 after) all 12382 | MB down by ready 74.8 by in 74.8 files 290 total 210.0 | busy 2303 worst 562 after ready worst 80
+pl_a2_t_fling 33s  marks menu-done 4941 | models-in 4943 | level 5269 | go 6385 | atlas 6748 | spawns 7074 | photos 7163 | warmup 7531 | warm-tex 7785 | warm-refl 8546 | warm-geo 8548 | warm-frame 9268 | waiting 9367 | chosen 9367 | ready 9369 | family 9409 | in-joan 9414 | in-lisa 9843 | in-tommy 10225 | in-karen 10542 | in-paul 10852 | in-michael 11218 | in-sophie 11579 | in-jimmy 11915 | photos-late 12230
+pl_a2_t_fling 33s  while choosing: busy 51 stops [] played as [{"me":"charli","place":"tewkes","mode":"hangry","test":false},"joan lisa tommy karen paul michael sophie jimmy",1.57,false,"Hangry","?sw=1"]
+pl_a2_t_fling 33s  long 6407+332 6748+269 7180+440 7784+562 8530+179 8710+193
+pl_a2_t_fling 33s  gpu {"shaders":133,"texs":270,"geos":459,"heap":230,"peak":0,"now":0}
+pl_a2_t_fling 33s  asked for before ready: things 12: 20.0; ready 14: 16.1; park 9: 15.5; family 18: 12.0; surfaces 3: 3.8; js 211: 2.4; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
