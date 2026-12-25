@@ -11,3 +11,7 @@ poolring 59s ok {"h":4,"off":0,"hit":0,"rings":0,"len":0.332,"fade":0.15}
 poolring 59s ok {"h":4,"off":0.35,"hit":0,"rings":0,"len":0.353,"fade":0.15}
 poolring 59s ok {"h":5,"off":0,"hit":0,"rings":0,"len":0.332,"fade":0.15}
 poolring 59s ok {"h":5,"off":0.35,"hit":0,"rings":0,"len":0.353,"fade":0.15}
+poolring 64s pic ring
+poolring 66s pic ringtop
+poolring 66s errs 0
+poolring 66s no errors
