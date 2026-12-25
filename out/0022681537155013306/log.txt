@@ -7,3 +7,6 @@ Y1a 114s new SUIT AND FIGHT 40 s, turning suit on 15 ms, bad 7 pictures 1365 usu
 Y1a 137s old in 152 shaders, quality medium, headset true, version 2.125.0
 Y1a 137s old opened after 22.0 s
 Y1a 157s old FIRST 20 s, turning pictures 709 usual 14.5 one in 20 21.4 one in 100 29.1 worst 38 32 31 over 13.9 55.1% over 25 13 | gaps one in 100 62.9 worst 77
+Y1a 177s old GARDEN 20 s, turning pictures 822 usual 11.1 one in 20 18.7 one in 100 22.5 worst 35 32 30 over 13.9 23.1% over 25 6 | gaps one in 100 58.3 worst 64
+Y1a 217s old SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 0 pictures 1705 usual 11.4 one in 20 19.0 one in 100 23.3 worst 31 29 29 over 13.9 23.5% over 25 8 | gaps one in 100 50.8 worst 64
+Y1a 217s PROBLEMS 1 warning sharper: strips could not be checked
