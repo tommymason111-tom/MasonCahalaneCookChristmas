@@ -1,0 +1,5 @@
+K4questtewkes 10s SAYS sharper: strips could not be checked
+K4questtewkes 39s ready {"place":true,"half":0.66,"clear":[-0.41,0.39],"doors":2,"c":[0.32,-6.39,1,0],"xr":true}
+K4questtewkes 40s OK  shut: walking at it {"nearest":0.18,"on":false,"ok":true}
+K4questtewkes 61s OK  open, stood looking in {"said":["THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"],"on":false,"ok":true}
+K4questtewkes 61s OK  walking past the open door, close by {"t":[[0.36,0.44],[0.36,1.01]],"ok":true}
