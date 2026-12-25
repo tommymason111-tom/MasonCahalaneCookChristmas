@@ -1,0 +1,17 @@
+d1 104s family swings: 94 of 100 counted, 2 counted twice, 0 hit somebody else
+d1 104s by kind [tried, counted, twice] {"slap":[38,37,2],"chop":[15,14,0],"jab":[27,25,0],"back":[12,12,0],"upper":[8,6,0]}
+d1 104s   0.8-1.5 m/s: 11 of 13
+d1 104s   1.5-2.2 m/s: 12 of 13
+d1 104s   2.2-3.2 m/s: 29 of 31
+d1 104s   3.2-5 m/s: 42 of 43
+d1 104s   nearest -1..0.03 m: 17 of 19
+d1 104s   nearest 0.03..0.09 m: 28 of 29
+d1 104s   nearest 0.09..0.16 m: 28 of 28
+d1 104s   nearest 0.16..0.25 m: 20 of 21
+d1 104s   nearest 0.25..9 m: 1 of 3
+d1 104s   open: 61 of 65, took hold of them 0, of something else 0
+d1 104s   fist: 13 of 15, took hold of them 1, of something else 0
+d1 104s   late: 20 of 20, took hold of them 3, of something else 0
+d1 104s missed [["upper",2.4,0.258,4.6,"joan"],["jab",1.7,0.322,0,"tommy"],["upper",3.1,0.219,0,"joan"],["slap",0.9,-0.054,1.46,"lisa"],["jab",1.1,0.041,1.82,"joan"],["chop",3.7,0.022,8.18,"michael"]]
+d1 104s ko 17 who ["tommy","joan","jimmy","lisa","michael","karen"]
+d1 104s no errors

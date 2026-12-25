@@ -1,5 +1,0 @@
-tld2 46s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'count')
-    at eval (eval at evaluate (:311:30), <anonymous>:4:359)
-    at Mesh.traverseVisible (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7777:3)
-    at Group.traverseVisible (https://cdn.jsdelivr.net/npm
-tld2 46s no errors
