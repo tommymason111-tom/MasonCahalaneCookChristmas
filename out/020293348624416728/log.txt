@@ -1,0 +1,15 @@
+Qnotewkes 12s ok    title page: nothing asked {"asks":0,"note":"","xr":true}
+Qnotewkes 12s ok    PLAY IN VR, pressed once {"vr":{"ok":true,"asked":1,"waits":0,"inn":1},"asks":0}
+Qnotewkes 51s ok    by Nan, looking at her: asked the once {"st":{"odd":"-1.3,0,-4.6 anim idle sit sat you -2.5,-4.5","st":"off","on":false,"able":false,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":0,"log":"","see":"1 1.2 sat fit sees","bub":0},"where":["in VR"],"asks":1,"toast":"","ls":["no","1"]}
+Qnotewkes 60s ok    the game carries on {"was":270,"f":531,"st":"off","toast":"","asks":1}
+Qnotewkes 62s       B {"on":false,"st":"off","asks":1,"toast":""}
+Qnotewkes 65s ok    out of VR {"ready":true,"note":"","asks":1,"where":["in VR"],"st":"off","line":0,"mic":0}
+Qnotewkes 65s ok    ENTER VR again {"vr":{"ok":true,"asked":2,"waits":0,"inn":2},"cls":"playing ready in-vr"}
+Qnotewkes 73s ok    title page, next visit {"asks":0,"note":"","ls":["no","1"]}
+Qnotewkes 73s ok    PLAY IN VR, next visit {"ok":true,"asked":1,"waits":0,"inn":1}
+Qnotewkes 73s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:37301/js/pace.js?v=42bbadff5d:30:43)
+    at turn (http://localhost:37301/js/pace.js?v=42bbadff5d:31:144)
+    at async warmUp (http://localhost:37301/js

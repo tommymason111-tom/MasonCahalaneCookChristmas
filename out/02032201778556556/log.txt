@@ -1,0 +1,3 @@
+K3questtewkes 16s SAYS sharper: strips could not be checked
+K3questtewkes 51s ready {"place":true,"half":0.66,"clear":[-0.41,0.39],"doors":2,"c":[0.32,-6.39,1,0],"xr":true}
+K3questtewkes 52s OK  shut: walking at it {"nearest":0.18,"on":false,"ok":true}

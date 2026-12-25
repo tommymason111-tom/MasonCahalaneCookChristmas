@@ -1,6 +1,0 @@
-ctw 35s {"cars":[["captur",5,3.52,0],["ecosport",-3.96,9.97,1.57],["juke",10.34,9.97,1.57],["bmw",-9.41,9.97,1.57]]}
-ctw 46s bmw f34 draws 171 triangles 410561
-ctw 47s bmw r34 draws 109 triangles 193054
-ctw 47s PROBLEMS 39 warning WebGL: INVALID_OPERATION: useProgram: program not valid
-   warning WebGL: INVALID_OPERATION: getUniformLocation: program not linked
-   warning sharper: strips could not be checked
