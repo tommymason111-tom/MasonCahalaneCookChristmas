@@ -1,6 +1,6 @@
 import io,contextlib,re,json,math,numpy as np
 with contextlib.redirect_stdout(io.StringIO()): exec(open('plots.py').read())
-D={h.get('id',k):h for k,h in (homes['homes'].items() if isinstance(homes['homes'],dict) else enumerate(homes['homes']))}
+D={h['id']:h for h in json.load(open('homes.json'))}
 R={'op-tree':.55,'op-shrub':.55,'op-palm':.5,'op-grass':.4,'op-baytree':.4,'op-planter':.45,'op-rose':.35,'posy':.3,'pk-':.6,'op-bistro':.5,'op-bench':.8,'op-bin':.35,'op-bollard':.15,'statue':.4}
 def round_(x,z,r=14):
     O=[];C=[];Hs=[]
@@ -19,6 +19,8 @@ def round_(x,z,r=14):
                 X,Z=i*64+h[0],j*64+h[1]
                 if math.hypot(X-x,Z-z)>r+12: continue
                 for b in D[h[3]].get('solids',[]): Hs.append((X,Z,h[2],b['x0'],b['x1'],b['z0'],b['z1'],'home'))
+                P=D[h[3]].get('path')
+                if P: Hs.append((X,Z,h[2],P['x']-.7,P['x']+.7,P['z']-1,P['z']+3,'path'))
     for p,X,Z,w,d,ry,y1,*_ in SOL: Hs.append((X,Z,ry,-w/2,w/2,-d/2,d/2,'deck'))
     return O,C,Hs
 def boxd(x,z,B):
