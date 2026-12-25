@@ -1,3 +1,0 @@
-rmw_tewkes 15s SAYS sharper: strips could not be checked
-rmw_tewkes 85s {"m":" solid after 17.1 looked for 8.5,  at {\"x\":0.7243906250000021,\"y\":0,\"z\":-8.950000000000003,\"yaw\":1.5707963267948966,\"sc\":11,\"from\":[0.85,-8.95,1]},  solid true, trunk plain 1024, trunk: suits plain 0","k":1,"secs":"50.4"}
-rmw_tewkes 85s PROBLEMS 1 warning sharper: strips could not be checked
