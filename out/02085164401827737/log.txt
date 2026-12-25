@@ -1,0 +1,5 @@
+SKYgo2 46s in mighty xr true
+SKYgo2 46s FAILED page.evaluate: ReferenceError: hero is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:11:181)
+    at async <anonymous>:337:30
+SKYgo2 46s no errors
