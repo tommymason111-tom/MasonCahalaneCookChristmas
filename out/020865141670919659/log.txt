@@ -1,9 +1,0 @@
-st_iphone 13s SAYS sharper: strips could not be checked
-st_iphone 13s SAYS sharper: strips could not be checked
-st_iphone 15s SAYS sharper: strips could not be checked
-st_iphone 24s mighty {"on":"mighty","busy":null,"calm":false,"ms":6691,"mat":"suit: his own hand","big":[1.2,1,1.2]}
-st_iphone 44s tinsel {"on":"tinsel","busy":null,"calm":false,"ms":2432,"mat":"suit: hand","big":[1,0,1]}
-st_iphone 51s snow {"on":"snow","busy":null,"calm":false,"ms":2184,"mat":"suit: his own hand","big":[1,0,1]}
-st_iphone 57s sunny {"on":"sunny","busy":null,"calm":false,"ms":1337,"mat":"suit: hand","big":[1,0,1]}
-st_iphone 64s off {"on":null,"shrinking":true,"after":false,"suited":false,"scale":1}
-st_iphone 68s PROBLEMS 3 warning sharper: strips could not be checked
