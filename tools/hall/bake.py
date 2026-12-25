@@ -55,7 +55,7 @@ def bake(objs, name, src=None, dist=0.05):
     mats = {s.material for o in list(objs) + list(src or []) for s in o.material_slots if s.material}; nodes = []
     for m in mats: n = m.node_tree.nodes.new('ShaderNodeTexImage'); m.node_tree.nodes.active = n; n.select = True; nodes.append(n)
     b = S.render.bake; b.view_from = 'ACTIVE_CAMERA'; b.margin = 6; b.margin_type = 'EXTEND'; b.use_clear = False
-    for suf, kind, spp in (('', dict(type='COMBINED'), SPP), ('_c', dict(type='DIFFUSE', pass_filter={'COLOR'}), 4))[:1 if S.cycles.seed else 2]:
+    for suf, kind, spp in (('', dict(type='COMBINED'), SPP), ('_c', dict(type='DIFFUSE', pass_filter={'COLOR'}), 4))[1 if os.environ.get('COLOURS') else 0:1 if S.cycles.seed else 2]:
         im = bpy.data.images.new(name + suf, PX, PX, float_buffer=True, alpha=True); im.colorspace_settings.name = 'Linear Rec.709'; im.generated_color = (0, 0, 0, 0); S.cycles.samples = spp
         for n in nodes: n.image = im
         pick(objs[0], *(src or objs)); bpy.context.view_layer.objects.active = objs[0]; more = dict(use_selected_to_active=True, cage_extrusion=dist, max_ray_distance=dist * 2) if src else {}

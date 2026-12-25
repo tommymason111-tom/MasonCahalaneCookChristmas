@@ -17,6 +17,14 @@ def fill(a, m):
     for c, k in lv[-2::-1]: h, w = k.shape; u = np.repeat(np.repeat(up, 2, 0), 2, 1); u = np.pad(u, ((0, max(0, h - u.shape[0])), (0, max(0, w - u.shape[1])), (0, 0)), 'edge')[:h, :w]; up = u * (1 - k[..., None]) + c
     return up
 def got(n): f = [f'{LIT}/{n}.npz'] + sorted(glob.glob(f'{LIT}/*_0/{n}.npz')) + sorted(glob.glob(f'{LIT}/*/{n}.npz')); return np.load(next(x for x in f if os.path.exists(x)))
+def touch(name, s, k):
+    """the wood of the coat rail and the table's two ends with its grain along it (_c2: the colours again after it was put right), and the bar between the front door's panes lit like the rest of that door (a lamp there had faced the door, not the room)"""
+    z = [got(q) for q in (('things', 'door') if name == 'things' else (name,))]; P, N, on = map(sum_, zip(*[EV.places(q['p'], q['tri'], q['uv'], s.shape[1]) for q in z])); x, y, d = P[..., 0], P[..., 1], P[..., 2]; f = f'{LIT}/{name}_c2.pic.npz'; on = on > 0
+    if os.path.exists(f) and k is not None: n = np.clip(np.load(f)['a'].astype('f4')[..., :3], 0, 1); w = on & (((np.abs(y - 1.5825) < 0.05) & (d > 1.655) & (np.abs(np.abs(x) - 1.145) < 0.53) & (np.abs(n - k).max(-1) > 0.004)) if name == 'walls' else ((np.abs(y - 0.745) < 0.052) & (x > 0.4) & (np.abs(np.abs(d + 1.30) - 0.49) < 0.0102) & (np.abs(N[..., 2]) > 0.9))); print('wood', int(w.sum())); q = n / np.maximum(k, 0.02); s = np.where(w[..., None], s * np.clip(q, 0.2, 5), s); k = np.where(w[..., None], n, k)
+    if name == 'walls':
+        flat = on & (np.abs(d - 1.67) < 0.006) & (np.abs(N[..., 2]) > 0.9); bar = on & (np.abs(x) < 0.325) & (y > 0.972) & (y < 1.908) & (d > 1.655) & (d < 1.6812); rail = flat & (np.abs(x) < 0.3) & (((y > 0.90) & (y < 0.965)) | ((y > 1.925) & (y < 1.99))); print('bar', int(bar.sum()), 'like', int(rail.sum()))
+        if bar.any() and rail.any(): c = s.mean(0)[rail & (y < 1.4)].mean(0), s.mean(0)[rail & (y > 1.4)].mean(0); u = ((y - 0.94) / 1.02)[..., None]; v = c[0] * (1 - u) + c[1] * u; j = 1 + (rng.random(s.shape).astype('f4') - 0.5) * 0.02; s = np.where(bar[..., None], v * j, s)
+    return s, k
 sum_ = lambda a: sum(a[1:], a[0].astype('f4'))
 def load(name):
     """all the computers' goes at it, together"""
@@ -24,6 +32,7 @@ def load(name):
     s = np.stack([a[..., :3] for a in A]); hi = s.max(-1).argmax(0)
     if len(A) > 3:      # (a stray spark that only one of them saw is left out)
         l = s.max(-1); top = np.take_along_axis(s, hi[None, ..., None], 0)[0]; rest = (s.sum(0) - top) / (len(A) - 1); odd = np.take_along_axis(l, hi[None], 0)[0] > 4 * rest.max(-1) + 0.05; np.put_along_axis(s, hi[None, ..., None], np.where(odd[..., None], rest, top)[None], 0); print(name, len(A), 'goes, sparks', round(float(odd[m].mean()), 4))
+    if name != 'floor': s, k = touch(name, s, k)
     k = np.ones(s.shape[1:], 'f4') if k is None else np.clip(k, 0, 1)
     raw = clean(np.minimum(fill(s.mean(0), m), 40), fill(k, m))
     if len(A) < 3 or name == 'floor': return raw, m
