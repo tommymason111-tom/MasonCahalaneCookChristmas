@@ -1,5 +1,0 @@
-ro_pc 49s ok 2 m/s Barry: not hit, car went 2.3 m; worst 66 ms; said ["Merry Christmas! Mind the bumps!","I was mid-STEP!"]
-ro_pc 49s ok 6 m/s Barry: hit at 5.3/3.7, 0.6 m up, 6.4 m along, deepest in the car 0.00, up again after 4.9 s, car went 10.2 m; worst 25 ms; said ["I was mid-STEP!","That's NOT a steeeeep!","up"]
-ro_pc 49s ok 10 m/s Geoff: hit at 8.9/4.5, 0.9 m up, 11.2 m along, deepest in the car 0.02, up again after 5.0 s, car went 25.5 m; worst 15 ms; said ["Are you going to the shop?","I can see my houuuuse!","up"]
-ro_pc 49s ok 13.4 m/s Barry: hit at 11.9/5.1, 1.3 m up, 16.8 m along, deepest in the car 0.00, up again after 5.9 s, car went 20.5 m; worst 11 ms; said ["I was mid-STEP!","That's NOT a steeeeep!","up"]
-ro_pc 49s no errors
