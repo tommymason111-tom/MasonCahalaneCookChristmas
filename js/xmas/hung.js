@@ -16,8 +16,10 @@ const rest = (ms = 40) => new Promise(r => setTimeout(r, ms)), _a = new THREE.Ve
 // where a shape that was stood there (M: how) is in a merged one: the first of its corners, or -1
 // (there are a hundred thousand corners to go through, just after you've come in: a few thousand, and it asks whether this picture's had enough)
 async function stoodAt(P, old, M) {
-  const a = old.attributes.position, n = a.count, q = P.array, T = [0, n - 1, n >> 1, n >> 2, 1].map(i => [i * 3, ..._a.fromBufferAttribute(a, i).applyMatrix4(M).toArray()]);
-  for (let j = 0, e = (P.count - n) * 3; j <= e; j += 3) { if (j % 12288 === 12285) await step(); let ok = true; for (const [i, x, y, z] of T) if (Math.abs(q[j + i] - x) > 2e-3 || Math.abs(q[j + i + 1] - y) > 2e-3 || Math.abs(q[j + i + 2] - z) > 2e-3) { ok = false; break; } if (ok) return j / 3; } return -1; }
+  const a = old.attributes.position, n = a.count, q = P.array, T = Float64Array.from([0, n - 1, n >> 1, n >> 2, 1].flatMap(i => [i * 3, ..._a.fromBufferAttribute(a, i).applyMatrix4(M).toArray()]));
+  for (let j = 0, e = (P.count - n) * 3; j <= e; j += 3) { if (j % 12288 === 12285) await step(); if (stands(q, j, T)) return j / 3; } return -1; }
+// (is it this one? T: five of its corners, four numbers each: which it is, and where that should be)
+function stands(q, j, T) { for (let k = 0; k < 20; k += 4) { const o = j + T[k]; if (Math.abs(q[o] - T[k + 1]) > 2e-3 || Math.abs(q[o + 1] - T[k + 2]) > 2e-3 || Math.abs(q[o + 2] - T[k + 3]) > 2e-3) return false; } return true; }
 // the same, when how it was stood isn't written down anywhere (what's in Nan's wardrobe at Sandy Bay): found by its shape, whichever way it's turned. [the first of its corners, where it stands], or null
 async function find(P, old) {
   const p = old.attributes.position.array, n = old.attributes.position.count, q = P.array;
