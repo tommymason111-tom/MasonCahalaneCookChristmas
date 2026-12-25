@@ -6,6 +6,7 @@
 //   looking down -z, the living-room door 3.3 m ahead); k is how far it's got, 0 to 1
 import * as THREE from 'three';
 import { Hall, HALL } from './vrhall.js';
+import { LifeHall, here } from './vrhall_life.js';
 import { Menus, bulbs } from './vrmenu.js';
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { handsIn, handsIdle, handsReady, controllerOf } from '../player.js';
@@ -21,12 +22,16 @@ export function standAt(renderer, rig, x, y, z, yaw) {
 export class Waiting {
   constructor(renderer, comfort = null, A = {}) {
     this.r = renderer; this.comfort = comfort; const pm = new THREE.PMREMGenerator(renderer), sky = roomEnvTex(); this.env = pm.fromEquirectangular(sky); pm.dispose(); sky.dispose();
-    this.hall = new Hall({ env: this.env.texture }); this.scene = this.hall.scene;
+    this.hall = this.build(); this.scene = this.hall.scene;
     this.rig = new THREE.Group(); this.cam = new THREE.PerspectiveCamera(70, 1, 0.05, 120); this.cam.position.y = 1.6; this.rig.add(this.cam); this.scene.add(this.rig); this.rig.position.set(YOU.x, 0, YOU.z);
     this.group = new THREE.Group(); this.group.position.set(YOU.x, 0, YOU.z); this.scene.add(this.group);
     this.on = false; this.k = 0; this.words = ''; this.own = 4; this.flick = false; this.quiet = this.gap = 0; this.undress = null; this.setPiece(bulbs);
     this.menus = new Menus(this, { ...A, comfort, put: (blink) => { if (blink && comfort) comfort.blink(() => { this.place = true; }); else if (this.r.xr.isPresenting) this.stand(); } });
   }
+  // (as it'd really look, if that's come; the plain one if it hasn't)
+  build() { return here() ? new LifeHall({ env: this.env.texture, soft: !!this.r.getContextAttributes().antialias }) : new Hall({ env: this.env.texture }); }
+  // it's come after all, and nobody's in here: it takes the plain one's place, with whatever was in that
+  better() { if (this.hall.life || this.on || !here()) return false; this.hall = this.build(); this.scene = this.hall.scene; this.scene.add(this.rig, this.group); this.setPiece(bulbs); return true; }
   setPiece(make) { if (this.piece) this.piece.dispose(); this.piece = make(this.hall, this.group); }
   // (you're stood in it, facing the living-room door, from the next picture on)
   show(words) { if (this.undress) this.undress(); this.wait(words); this.on = true; this.place = true; handsIn(this.rig, this.r); this.last = performance.now(); }
