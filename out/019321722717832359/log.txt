@@ -1,0 +1,7 @@
+sBiphone 12s ready
+sBiphone 16s in
+sBiphone 30s lounge_b 13686
+sBiphone 32s kitchen_a 2118
+sBiphone 34s hall 2048
+sBiphone 36s entry 1975
+sBiphone 36s PROBLEMS 1 warning sharper: strips could not be checked
