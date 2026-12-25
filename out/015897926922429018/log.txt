@@ -1,5 +1,0 @@
-ro_quest 50s ok 2 m/s Pam: not hit, car went 2.3 m; worst 77 ms; said ["Merry Christmas! Mind the bumps!","You've lost a mark!"]
-ro_quest 50s ok 6 m/s Geoff: hit at 5.3/3.7, 0.7 m up, 5.8 m along, deepest in the car 0.00, up again after 4.6 s, car went 7.8 m; worst 43 ms; said ["Are you going to the shop?","I can see my houuuuse!","up"]
-ro_quest 50s ok 10 m/s Pam: hit at 8.8/4.5, 1.0 m up, 10.4 m along, deepest in the car 0.00, up again after 4.9 s, car went 27.8 m; worst 17 ms; said ["You've lost a mark!","Ten out of teeeeen!","up"]
-ro_quest 50s ok 13.4 m/s Des: hit at 11.9/5.1, 1.4 m up, 16.2 m along, deepest in the car 0.00, up again after 5.2 s, car went 47.8 m; worst 11 ms; said ["Careful! Hot drink!","Mind the teeeeea!","up"]
-ro_quest 50s no errors
