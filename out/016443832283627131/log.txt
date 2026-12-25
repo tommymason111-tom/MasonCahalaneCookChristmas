@@ -13,3 +13,6 @@ PV 52s 10mine {"live":1,"held":"bar_w36","tilt":0,"w":0,"tap":null,"beer":0.91,"
 PV 59s 11drunk {"lev":[[2,0.6],[4,0.2],[6,0],[6,0]],"live":0,"held":null,"card":null,"pull":"","done":[]}
 PV 62s 12one {"live":1,"held":null,"tilt":0,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Pull the handle towards you","pull":"","done":[],"stood":"bitter"}
 PV 68s 13bitter {"live":1,"held":null,"tilt":0,"w":0,"tap":null,"beer":0.8,"foam":0.15,"full":1,"over":0,"card":"Let go! It's full","pull":"bitter 1.00","done":[]}
+PV 71s 14took {"live":1,"held":"bar_w36","tilt":0,"w":0,"tap":null,"beer":0.82,"foam":0.15,"full":1,"over":0,"card":"The perfect pint!","pull":"","done":["Pint of bitter 0"]}
+PV 71s frames {"max":41.20000000298023,"over":1,"n":3085}
+PV 71s PROBLEMS 1 warning sharper: strips could not be checked
