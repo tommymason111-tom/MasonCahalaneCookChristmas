@@ -1,1 +1,328 @@
 rdh2 10s SAYS sharper: strips could not be checked
+rdh2 165s in, s 74 on mighty, warmed done, waited 91 s, shaders 254, shapes 581, pictures 518, tier medium medium, raid true army true
+rdh2 252s SEE lawn {"x0":-6.15,"x1":10.15,"z0":-13,"z1":-7.715}, home -9.7025,9.4225,-5.364999999999999,3.1649999999999996, start {"x":0.06799999999999995,"z":3.6149999999999998,"yaw":0}
+rdh2 252s SEEN garden 3.14: from 2.0,1.6,-10.4 looking -0.00,0.00,1.00: drawn 512 draws 2169k; of that really seen 294 draws 1521k; left out by the walls 81. {"walls":621,"near":48,"from":36,"asked":335,"hid":81,"ready":true} unanswered 0 
+  WHY asking 242.0 ms, all 340 walls laid 0.6 ms, its own 48 laid 0.2 ms 
+    as drawn 512 draws 2169k; every sort asked 398 draws 1718k; and a bit at a time 382 draws 949k; with every wall 360 draws 1563k; every wall, a bit at a time 348 draws 788k
+    40 draws 480k: gone: asked 4/51k, bits 10/371k, all walls 4/51k, both 10/378k  stood | things [plain]
+    6 draws 113k: gone: asked 0/0k, bits 0/89k, all walls 0/0k, both 0/93k  park: the far view < park | park [own always]
+    108 draws 137k: gone: asked 6/0k, bits 6/78k, all walls 20/0k, both 20/78k  ? | Lambert [plain]
+    6 draws 115k: gone: asked 2/57k, bits 2/57k, all walls 2/75k, both 2/75k  loose-batch | things batch [batch]
+    2 draws 71k: gone: asked 0/0k, bits 0/0k, all walls 2/71k, both 2/71k  park: trees, far < park | park: far trees [own always]
+    6 draws 80k: gone: asked 0/0k, bits 0/57k, all walls 0/0k, both 0/58k  details things | things [plain]
+    32 draws 68k: gone: asked 22/56k, bits 22/56k, all walls 22/56k, both 22/56k  food batch | things inst [own always]
+    2 draws 55k: gone: asked 0/0k, bits 0/52k, all walls 0/0k, both 0/54k  Christmas round the park: road < park | the park's decorations [shader]
+    2 draws 33k: gone: asked 0/19k, bits 0/19k, all walls 2/33k, both 2/33k  loose-batch | Phong batch [batch]
+    2 draws 35k: gone: asked 0/0k, bits 0/30k, all walls 0/0k, both 0/31k  Christmas round the park: back < park | the park's decorations [shader]
+    2 draws 33k: gone: asked 0/0k, bits 0/26k, all walls 0/0k, both 0/26k  stood | things: glass [plain]
+    10 draws 45k: gone: asked 0/0k, bits 0/22k, all walls 0/0k, both 0/23k  park ground | park [plain]
+    2 draws 32k: gone: asked 0/15k, bits 0/15k, all walls 0/21k, both 0/21k  park: red1 far < park | park inst [own always]
+    4 draws 41k: gone: asked 2/21k, bits 2/21k, all walls 2/21k, both 2/21k  door-batch | things batch [batch]
+    2 draws 29k: gone: asked 0/15k, bits 0/15k, all walls 0/19k, both 0/19k  park: red2 far < park | park inst [own always]
+    4 draws 25k: gone: asked 0/18k, bits 0/18k, all walls 0/18k, both 0/18k  ? | Basic inst [copies]
+    2 draws 16k: gone: asked 0/0k, bits 2/16k, all walls 2/16k, both 2/16k  park: trees < park | park: trees [own always]
+    4 draws 30k: gone: asked 0/0k, bits 0/16k, all walls 0/0k, both 0/16k  ? | Phong [plain]
+    6 draws 14k: gone: asked 4/12k, bits 4/12k, all walls 4/12k, both 4/12k  food batch | things: glass inst [own always]
+    2 draws 12k: gone: asked 0/11k, bits 0/11k, all walls 0/12k, both 0/12k  park: far car < park | park inst [own always]
+    8 draws 14k: gone: asked 0/0k, bits 2/10k, all walls 2/6k, both 2/11k  park ground < park | park [plain]
+    2 draws 11k: gone: asked 0/0k, bits 0/1k, all walls 0/0k, both 0/11k  park: street lamps < park | park [own always]
+    4 draws 15k: gone: asked 0/0k, bits 0/11k, all walls 0/0k, both 0/11k  suit: sleeve < wrist < Armature < Scene | suit: arm [own always]
+    6 draws 10k: gone: asked 6/10k, bits 6/10k, all walls 6/10k, both 6/10k  ? | things inst [own always]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  car bmw | things [plain]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  park: blue1 near < park | park inst [own always]
+    2 draws 15k: gone: asked 0/9k, bits 0/9k, all walls 0/10k, both 0/10k  park: yellow1 far < park | park inst [own always]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  park: yellow1 near < park | park inst [own always]
+    2 draws 10k: gone: asked 0/8k, bits 0/8k, all walls 0/9k, both 0/9k  park: green1 far < park | park inst [own always]
+    2 draws 8k: gone: asked 0/0k, bits 2/8k, all walls 0/0k, both 2/8k  Christmas round the park: road, lights < park | fairy lights and candles [shader]
+    2 draws 9k: gone: asked 0/6k, bits 0/6k, all walls 0/8k, both 0/8k  park: blue2 far < park | park inst [own always]
+    2 draws 11k: gone: asked 0/0k, bits 0/6k, all walls 0/0k, both 0/8k  the plants | the plants [shader]
+    4 draws 12k: gone: asked 2/8k, bits 2/8k, all walls 2/8k, both 2/8k  ? | Lambert inst [copies]
+    2 draws 9k: gone: asked 0/6k, bits 0/6k, all walls 0/7k, both 0/7k  park: green2 far < park | park inst [own always]
+  UNSEEN AND STILL DRAWN whatever
+    62.1k of 62.1k person <neighbour: paul> | Lambert skin
+    19.8k of 112.9k own always park: the far view < park | park
+    11.0k of 32.1k own always park: red1 far < park | park inst
+    9.3k of 9.3k own always park: blue2 near < park | park inst
+    6.2k of 32.6k plain stood | things: glass
+    5.8k of 10.0k plain car ecosport | things
+    5.5k of 15.2k own always park: yellow1 far < park | park inst
+    4.2k of 35.3k shader Christmas round the park: back < park | the park's decorations
+    3.8k of 3.8k copies 160 ? | Lambert inst
+    2.9k of 8.6k copies 6 balloons < something to aim at | Physical inst
+    2.5k of 10.1k own always food batch | things: glass inst
+    2.4k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    2.4k of 2.4k own always food batch | things inst
+    2.4k of 9.4k own always food batch | things inst
+    2.3k of 9.3k own always food batch | things inst
+    2.2k of 8.8k own always food batch | things inst
+rdh2 252s SEEN garden 2.36: from 2.0,1.6,-10.4 looking -0.71,0.00,0.71: drawn 446 draws 1951k; of that really seen 258 draws 1421k; left out by the walls 44. {"walls":621,"near":48,"from":36,"asked":267,"hid":44,"ready":true} unanswered 0 
+  WHY asking 55.8 ms, all 340 walls laid 0.5 ms, its own 48 laid 0.2 ms 
+    as drawn 446 draws 1951k; every sort asked 368 draws 1562k; and a bit at a time 356 draws 799k; with every wall 350 draws 1435k; every wall, a bit at a time 342 draws 697k
+    36 draws 409k: gone: asked 4/34k, bits 6/326k, all walls 6/65k, both 6/332k  stood | things [plain]
+    78 draws 137k: gone: asked 2/0k, bits 2/88k, all walls 10/0k, both 10/90k  ? | Lambert [plain]
+    6 draws 132k: gone: asked 0/0k, bits 0/84k, all walls 0/0k, both 0/85k  park: the far view < park | park [own always]
+    2 draws 71k: gone: asked 0/0k, bits 0/0k, all walls 2/71k, both 2/71k  park: trees, far < park | park: far trees [own always]
+    6 draws 80k: gone: asked 0/0k, bits 2/63k, all walls 0/0k, both 2/66k  details things | things [plain]
+    32 draws 68k: gone: asked 22/56k, bits 22/56k, all walls 22/56k, both 22/56k  food batch | things inst [own always]
+    6 draws 79k: gone: asked 2/48k, bits 2/48k, all walls 2/50k, both 2/50k  loose-batch | things batch [batch]
+    2 draws 55k: gone: asked 0/0k, bits 0/45k, all walls 0/0k, both 0/46k  Christmas round the park: road < park | the park's decorations [shader]
+    2 draws 35k: gone: asked 0/0k, bits 0/35k, all walls 0/0k, both 0/35k  Christmas round the park: back < park | the park's decorations [shader]
+    2 draws 33k: gone: asked 0/0k, bits 0/32k, all walls 0/0k, both 0/32k  stood | things: glass [plain]
+    2 draws 29k: gone: asked 0/0k, bits 0/25k, all walls 0/0k, both 0/25k  ? | Phong [plain]
+    4 draws 25k: gone: asked 0/22k, bits 0/22k, all walls 0/23k, both 0/23k  ? | Basic inst [copies]
+    10 draws 46k: gone: asked 0/0k, bits 0/22k, all walls 0/0k, both 0/22k  park ground | park [plain]
+    2 draws 24k: gone: asked 0/22k, bits 0/22k, all walls 0/22k, both 0/22k  park: red1 far < park | park inst [own always]
+    2 draws 24k: gone: asked 0/22k, bits 0/22k, all walls 0/22k, both 0/22k  park: red2 far < park | park inst [own always]
+    4 draws 37k: gone: asked 0/21k, bits 0/21k, all walls 0/21k, both 0/21k  door-batch | things batch [batch]
+    2 draws 18k: gone: asked 0/0k, bits 2/18k, all walls 2/18k, both 2/18k  park: trees < park | park: trees [own always]
+    2 draws 18k: gone: asked 0/14k, bits 0/14k, all walls 0/14k, both 0/14k  park: yellow1 far < park | park inst [own always]
+    6 draws 14k: gone: asked 4/12k, bits 4/12k, all walls 4/12k, both 4/12k  food batch | things: glass inst [own always]
+    2 draws 13k: gone: asked 0/11k, bits 0/11k, all walls 0/11k, both 0/11k  park: blue2 far < park | park inst [own always]
+    2 draws 11k: gone: asked 0/0k, bits 0/1k, all walls 0/0k, both 0/11k  park: street lamps < park | park [own always]
+    8 draws 22k: gone: asked 0/0k, bits 0/8k, all walls 0/0k, both 0/10k  park ground < park | park [plain]
+    2 draws 9k: gone: asked 2/9k, bits 2/9k, all walls 2/9k, both 2/9k  park: blue2 near < park | park inst [own always]
+    2 draws 13k: gone: asked 0/9k, bits 0/9k, all walls 0/9k, both 0/9k  tin cans < something to aim at | Physical inst [copies]
+    2 draws 10k: gone: asked 0/8k, bits 0/8k, all walls 0/9k, both 0/9k  park: far car < park | park inst [own always]
+    2 draws 8k: gone: asked 0/0k, bits 2/8k, all walls 0/0k, both 2/8k  Christmas round the park: road, lights < park | fairy lights and candles [shader]
+    2 draws 9k: gone: asked 0/8k, bits 0/8k, all walls 0/8k, both 0/8k  park: green1 far < park | park inst [own always]
+    6 draws 10k: gone: asked 2/7k, bits 2/7k, all walls 2/7k, both 2/7k  ? | things inst [own always]
+    4 draws 15k: gone: asked 0/0k, bits 0/7k, all walls 0/0k, both 0/7k  suit: sleeve < wrist < Armature < Scene | suit: arm [own always]
+    2 draws 10k: gone: asked 0/7k, bits 0/7k, all walls 0/7k, both 0/7k  melons < something to aim at | Physical inst [copies]
+    2 draws 7k: gone: asked 2/7k, bits 2/7k, all walls 2/7k, both 2/7k  park: thing < park | the park plants inst [shader]
+    2 draws 7k: gone: asked 0/0k, bits 2/7k, all walls 0/0k, both 2/7k  Christmas round the park: back, lights < park | fairy lights and candles [shader]
+    2 draws 11k: gone: asked 0/0k, bits 0/6k, all walls 0/0k, both 0/6k  the grass | the grass [shader]
+    2 draws 8k: gone: asked 0/0k, bits 0/6k, all walls 0/0k, both 0/6k  details vc:all | Lambert [plain]
+  UNSEEN AND STILL DRAWN whatever
+    47.5k of 132.5k own always park: the far view < park | park
+    9.6k of 55.2k shader Christmas round the park: road < park | the park's decorations
+    5.4k of 10.0k plain car ecosport | things
+    4.5k of 13.4k copies 6 tin cans < something to aim at | Physical inst
+    4.4k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    4.3k of 18.2k own always park: yellow1 far < park | park inst
+    3.8k of 3.8k copies 160 ? | Lambert inst
+    3.8k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    3.7k of 3.7k plain park: gates, from afar < park: the gates < park | park
+    2.5k of 5.9k own always ? | things inst
+    2.5k of 10.1k own always food batch | things: glass inst
+    2.4k of 2.4k own always food batch | things inst
+    2.4k of 9.4k own always food batch | things inst
+    2.3k of 9.3k own always food batch | things inst
+    2.2k of 8.8k own always food batch | things inst
+    2.2k of 11.0k plain park ground | park
+rdh2 252s SEEN garden 3.93: from 2.0,1.6,-10.4 looking 0.71,0.00,0.71: drawn 432 draws 2025k; of that really seen 212 draws 1099k; left out by the walls 63. {"walls":621,"near":48,"from":36,"asked":277,"hid":63,"ready":true} unanswered 0 
+  WHY asking 33.1 ms, all 340 walls laid 0.5 ms, its own 48 laid 0.2 ms 
+    as drawn 432 draws 2025k; every sort asked 330 draws 1482k; and a bit at a time 318 draws 825k; with every wall 314 draws 1461k; every wall, a bit at a time 302 draws 791k
+    22 draws 318k: gone: asked 2/16k, bits 2/260k, all walls 2/16k, both 2/263k  stood | things [plain]
+    68 draws 136k: gone: asked 4/0k, bits 4/87k, all walls 10/0k, both 10/87k  ? | Lambert [plain]
+    6 draws 100k: gone: asked 0/0k, bits 0/78k, all walls 0/0k, both 0/80k  park: the far view < park | park [own always]
+    2 draws 71k: gone: asked 2/71k, bits 2/71k, all walls 2/71k, both 2/71k  park: trees, far < park | park: far trees [own always]
+    32 draws 68k: gone: asked 32/68k, bits 32/68k, all walls 32/68k, both 32/68k  food batch | things inst [own always]
+    4 draws 65k: gone: asked 0/0k, bits 0/58k, all walls 0/0k, both 0/58k  details things | things [plain]
+    6 draws 50k: gone: asked 0/37k, bits 0/37k, all walls 0/40k, both 0/40k  loose-batch | things batch [batch]
+    6 draws 39k: gone: asked 6/39k, bits 6/39k, all walls 6/39k, both 6/39k  scooters out and about | things inst [own always]
+    2 draws 55k: gone: asked 0/0k, bits 0/35k, all walls 0/0k, both 0/39k  Christmas round the park: road < park | the park's decorations [shader]
+    2 draws 33k: gone: asked 2/33k, bits 2/33k, all walls 2/33k, both 2/33k  loose-batch | Phong batch [batch]
+    2 draws 35k: gone: asked 0/0k, bits 0/30k, all walls 0/0k, both 0/31k  Christmas round the park: back < park | the park's decorations [shader]
+    2 draws 33k: gone: asked 0/0k, bits 0/29k, all walls 0/0k, both 0/29k  stood | things: glass [plain]
+    10 draws 46k: gone: asked 0/0k, bits 0/25k, all walls 0/0k, both 0/27k  park ground | park [plain]
+    2 draws 25k: gone: asked 2/25k, bits 2/25k, all walls 2/25k, both 2/25k  scooter | things [plain]
+    4 draws 24k: gone: asked 0/19k, bits 0/19k, all walls 0/19k, both 0/19k  ? | Basic inst [copies]
+    2 draws 29k: gone: asked 0/13k, bits 0/13k, all walls 0/17k, both 0/17k  park: red2 far < park | park inst [own always]
+    2 draws 32k: gone: asked 0/12k, bits 0/12k, all walls 0/17k, both 0/17k  park: red1 far < park | park inst [own always]
+    2 draws 16k: gone: asked 2/16k, bits 2/16k, all walls 2/16k, both 2/16k  park: trees < park | park: trees [own always]
+    6 draws 14k: gone: asked 6/14k, bits 6/14k, all walls 6/14k, both 6/14k  food batch | things: glass inst [own always]
+    6 draws 35k: gone: asked 0/0k, bits 0/14k, all walls 0/0k, both 0/14k  ? | Phong [plain]
+    2 draws 11k: gone: asked 2/11k, bits 2/11k, all walls 2/11k, both 2/11k  the grass | the grass [shader]
+    2 draws 11k: gone: asked 0/11k, bits 0/11k, all walls 0/11k, both 0/11k  park: far car < park | park inst [own always]
+    2 draws 14k: gone: asked 0/10k, bits 0/10k, all walls 0/11k, both 0/11k  park: yellow1 far < park | park inst [own always]
+    2 draws 11k: gone: asked 0/0k, bits 0/11k, all walls 0/0k, both 0/11k  park: street lamps < park | park [own always]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  car bmw | things [plain]
+    4 draws 12k: gone: asked 0/10k, bits 0/10k, all walls 0/10k, both 0/10k  door-batch | things batch [batch]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  crowd hazel 3 < crowd round the park | crowd hazel [own always]
+    2 draws 13k: gone: asked 0/9k, bits 0/9k, all walls 0/9k, both 0/9k  tin cans < something to aim at | Physical inst [copies]
+    2 draws 8k: gone: asked 0/0k, bits 2/8k, all walls 0/0k, both 2/8k  Christmas round the park: road, lights < park | fairy lights and candles [shader]
+    8 draws 14k: gone: asked 0/0k, bits 0/8k, all walls 2/2k, both 2/8k  park ground < park | park [plain]
+    2 draws 9k: gone: asked 0/7k, bits 0/7k, all walls 0/7k, both 0/7k  balloons < something to aim at | Physical inst [copies]
+    4 draws 15k: gone: asked 0/0k, bits 0/7k, all walls 0/0k, both 0/7k  suit: sleeve < wrist < Armature < Scene | suit: arm [own always]
+    2 draws 10k: gone: asked 0/7k, bits 0/7k, all walls 0/7k, both 0/7k  melons < something to aim at | Physical inst [copies]
+    2 draws 8k: gone: asked 0/6k, bits 0/6k, all walls 0/7k, both 0/7k  park: green1 far < park | park inst [own always]
+  UNSEEN AND STILL DRAWN whatever
+    70.9k of 70.9k person <neighbour: lisa> | Lambert skin
+    62.1k of 62.1k person <neighbour: paul> | Lambert skin
+    55.8k of 55.8k person <neighbour: charli> | Lambert skin
+    20.0k of 100.1k own always park: the far view < park | park
+    16.4k of 55.2k shader Christmas round the park: road < park | the park's decorations
+    14.2k of 31.6k own always park: red1 far < park | park inst
+    4.5k of 13.4k copies 6 tin cans < something to aim at | Physical inst
+    4.4k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    4.4k of 35.3k shader Christmas round the park: back < park | the park's decorations
+    4.0k of 8.0k own always park: green2 far < park | park inst
+    3.8k of 3.8k copies 160 ? | Lambert inst
+    3.8k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    3.6k of 3.6k plain ? | Phong
+    3.6k of 32.6k plain stood | things: glass
+    2.8k of 2.8k own always park: pink2 far < park | park inst
+    2.6k of 2.6k copies 16 ? | Basic inst
+rdh2 252s SEEN from the road: from -0.1,1.6,10.3 looking 0.00,0.00,-1.00: drawn 484 draws 2200k; of that really seen 232 draws 1154k; left out by the walls 90. {"walls":621,"near":48,"from":36,"asked":329,"hid":90,"ready":true} unanswered 0 
+  WHY asking 27.9 ms, all 320 walls laid 0.3 ms, its own 48 laid 0.2 ms 
+    as drawn 484 draws 2200k; every sort asked 324 draws 1571k; and a bit at a time 320 draws 894k; with every wall 314 draws 1567k; every wall, a bit at a time 310 draws 879k
+    40 draws 457k: gone: asked 6/38k, bits 8/323k, all walls 6/38k, both 8/330k  stood | things [plain]
+    2 draws 71k: gone: asked 2/71k, bits 2/71k, all walls 2/71k, both 2/71k  park: trees, far < park | park: far trees [own always]
+    6 draws 72k: gone: asked 0/0k, bits 0/67k, all walls 0/0k, both 0/67k  park: the far view < park | park [own always]
+    90 draws 123k: gone: asked 6/0k, bits 6/65k, all walls 10/0k, both 10/67k  ? | Lambert [plain]
+    6 draws 132k: gone: asked 4/66k, bits 4/66k, all walls 4/66k, both 4/66k  loose-batch | things batch [batch]
+    32 draws 68k: gone: asked 28/65k, bits 28/65k, all walls 28/65k, both 28/65k  food batch | things inst [own always]
+    2 draws 63k: gone: asked 0/0k, bits 0/63k, all walls 0/0k, both 0/63k  Christmas round the park: road < park | the park's decorations [shader]
+    10 draws 87k: gone: asked 0/0k, bits 0/44k, all walls 0/0k, both 0/44k  details things | things [plain]
+    2 draws 39k: gone: asked 2/39k, bits 2/39k, all walls 2/39k, both 2/39k  Christmas round the park: back < park | the park's decorations [shader]
+    6 draws 39k: gone: asked 6/39k, bits 6/39k, all walls 6/39k, both 6/39k  scooters out and about | things inst [own always]
+    4 draws 49k: gone: asked 2/28k, bits 2/28k, all walls 2/28k, both 2/28k  door-batch | things batch [batch]
+    2 draws 33k: gone: asked 0/0k, bits 0/28k, all walls 0/0k, both 0/28k  stood | things: glass [plain]
+    10 draws 46k: gone: asked 0/0k, bits 0/24k, all walls 0/0k, both 0/26k  park ground | park [plain]
+    2 draws 38k: gone: asked 0/0k, bits 0/24k, all walls 0/0k, both 0/24k  car ecosport | things [plain]
+    4 draws 29k: gone: asked 0/0k, bits 0/22k, all walls 0/0k, both 0/22k  ? | Phong [plain]
+    2 draws 20k: gone: asked 2/20k, bits 2/20k, all walls 2/20k, both 2/20k  car bmw | things inst [own always]
+    2 draws 20k: gone: asked 2/20k, bits 2/20k, all walls 2/20k, both 2/20k  car juke | things inst [own always]
+    2 draws 19k: gone: asked 2/19k, bits 2/19k, all walls 2/19k, both 2/19k  car ecosport | things inst [own always]
+    2 draws 33k: gone: asked 0/19k, bits 0/19k, all walls 0/19k, both 0/19k  loose-batch | Phong batch [batch]
+    4 draws 25k: gone: asked 0/16k, bits 0/16k, all walls 0/16k, both 0/16k  ? | Basic inst [copies]
+    6 draws 14k: gone: asked 4/12k, bits 4/12k, all walls 4/12k, both 4/12k  food batch | things: glass inst [own always]
+    2 draws 12k: gone: asked 2/12k, bits 2/12k, all walls 2/12k, both 2/12k  park: red1 near < park | park inst [own always]
+    4 draws 15k: gone: asked 0/0k, bits 0/11k, all walls 0/0k, both 0/11k  suit: sleeve < wrist < Armature < Scene | suit: arm [own always]
+    6 draws 10k: gone: asked 6/10k, bits 6/10k, all walls 6/10k, both 6/10k  ? | things inst [own always]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  park: blue1 near < park | park inst [own always]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  park: yellow1 near < park | park inst [own always]
+    4 draws 9k: gone: asked 4/9k, bits 4/9k, all walls 4/9k, both 4/9k  park: thing < park | the park plants inst [shader]
+    2 draws 9k: gone: asked 2/9k, bits 2/9k, all walls 2/9k, both 2/9k  the tree | the tree [shader]
+    2 draws 8k: gone: asked 0/0k, bits 2/8k, all walls 0/0k, both 2/8k  Christmas round the park: road, lights < park | fairy lights and candles [shader]
+    4 draws 12k: gone: asked 2/8k, bits 2/8k, all walls 2/8k, both 2/8k  ? | Lambert inst [copies]
+    6 draws 13k: gone: asked 0/7k, bits 0/7k, all walls 0/7k, both 0/7k  door-batch | Lambert batch [batch]
+    2 draws 7k: gone: asked 0/0k, bits 0/7k, all walls 0/0k, both 0/7k  park: street lamps < park | park [own always]
+    2 draws 10k: gone: asked 0/0k, bits 0/6k, all walls 0/0k, both 0/7k  the plants | the plants [shader]
+    2 draws 10k: gone: asked 0/7k, bits 0/7k, all walls 0/7k, both 0/7k  melons < something to aim at | Physical inst [copies]
+  UNSEEN AND STILL DRAWN whatever
+    70.9k of 70.9k person <neighbour: lisa> | Lambert skin
+    70.7k of 70.7k person <neighbour: joan> | Lambert skin
+    62.1k of 62.1k person <neighbour: paul> | Lambert skin
+    46.7k of 46.7k person <neighbour: tommy> | Lambert skin
+    45.4k of 45.4k person <neighbour: karen> | Lambert skin
+    41.7k of 41.7k person <neighbour: michael> | Lambert skin
+    14.5k of 33.3k batch loose-batch | Phong batch
+    10.0k of 10.0k person teddy < teddy | teddy skin
+    9.8k of 10.4k plain extra Lisa's scanner | Standard
+    8.8k of 9.6k own always crowd myrtle 3 < crowd round the park | crowd myrtle
+    8.2k of 9.6k own always crowd hazel 3 < crowd round the park | crowd hazel
+    8.2k of 9.6k own always crowd basil 3 < crowd round the park | crowd basil
+    8.0k of 45.2k plain ? | Lambert
+    5.0k of 72.4k own always park: the far view < park | park
+    4.8k of 32.6k plain stood | things: glass
+    3.8k of 3.8k copies 160 ? | Lambert inst
+rdh2 252s SEEN flying: from -25.8,9.7,-17.4 looking 0.00,0.00,-1.00: drawn 214 draws 645k; of that really seen 80 draws 315k; left out by the walls 20. {"walls":621,"near":48,"from":36,"asked":127,"hid":20,"ready":true} unanswered 0 
+  WHY asking 19.5 ms, all 365 walls laid 0.1 ms, its own 48 laid 0.0 ms 
+    as drawn 214 draws 645k; every sort asked 84 draws 258k; and a bit at a time 80 draws 177k; with every wall 90 draws 259k; every wall, a bit at a time 86 draws 180k
+    2 draws 71k: gone: asked 2/71k, bits 2/71k, all walls 2/71k, both 2/71k  park: trees, far < park | park: far trees [own always]
+    32 draws 68k: gone: asked 32/68k, bits 32/68k, all walls 32/68k, both 32/68k  food batch | things inst [own always]
+    2 draws 55k: gone: asked 2/55k, bits 2/55k, all walls 2/55k, both 2/55k  Christmas round the park: road < park | the park's decorations [shader]
+    6 draws 46k: gone: asked 0/0k, bits 0/37k, all walls 0/0k, both 0/37k  park: the far view < park | park [own always]
+    2 draws 35k: gone: asked 2/35k, bits 2/35k, all walls 2/35k, both 2/35k  Christmas round the park: back < park | the park's decorations [shader]
+    10 draws 47k: gone: asked 0/0k, bits 0/19k, all walls 0/0k, both 0/18k  park ground | park [plain]
+    2 draws 16k: gone: asked 2/16k, bits 2/16k, all walls 2/16k, both 2/16k  hero: going fast < hero: light and wind | hero going fast [shader]
+    6 draws 14k: gone: asked 6/14k, bits 6/14k, all walls 6/14k, both 6/14k  food batch | things: glass inst [own always]
+    2 draws 13k: gone: asked 2/13k, bits 2/13k, all walls 2/13k, both 2/13k  park: trees, near < park | park: trees [own always]
+    2 draws 11k: gone: asked 2/11k, bits 2/11k, all walls 2/11k, both 2/11k  the grass | the grass [shader]
+    4 draws 15k: gone: asked 0/0k, bits 0/11k, all walls 0/0k, both 0/11k  suit: sleeve < wrist < Armature < Scene | suit: arm [own always]
+    6 draws 10k: gone: asked 6/10k, bits 6/10k, all walls 6/10k, both 6/10k  ? | things inst [own always]
+    2 draws 10k: gone: asked 0/0k, bits 0/10k, all walls 0/0k, both 0/10k  park: street lamps < park | park [own always]
+    8 draws 12k: gone: asked 4/9k, bits 4/9k, all walls 2/8k, both 2/8k  park: thing < park | the park plants inst [shader]
+    2 draws 8k: gone: asked 2/8k, bits 2/8k, all walls 2/8k, both 2/8k  parked cars: insides | things batch [batch]
+    2 draws 8k: gone: asked 2/8k, bits 2/8k, all walls 2/8k, both 2/8k  Christmas round the park: road, lights < park | fairy lights and candles [shader]
+    2 draws 7k: gone: asked 2/7k, bits 2/7k, all walls 2/7k, both 2/7k  Christmas round the park: back, lights < park | fairy lights and candles [shader]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car bmw | things inst [own always]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car juke | things inst [own always]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car ecosport | things inst [own always]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car captur | things inst [own always]
+    4 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/4k, both 2/4k  park: lights < park | park inst [own always]
+    10 draws 14k: gone: asked 0/0k, bits 2/3k, all walls 0/0k, both 2/3k  park ground < park | park [plain]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  park: blue2 far < park | park inst [own always]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  park: red1 far < park | park inst [own always]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  the air | air [shader]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  park: sign posts < park | Lambert inst [copies]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  parked cars: glass | things: glass batch [batch]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  park: pc-car-2-far < park | things inst [own always]
+    2 draws 5k: gone: asked 0/3k, bits 0/3k, all walls 0/3k, both 0/3k  park: red2 mid < park | park inst [own always]
+    2 draws 7k: gone: asked 0/2k, bits 0/2k, all walls 0/2k, both 0/2k  park: red1 mid < park | park inst [own always]
+    2 draws 2k: gone: asked 2/2k, bits 2/2k, all walls 2/2k, both 2/2k  park: trees < park | park: trees [own always]
+    2 draws 2k: gone: asked 2/2k, bits 2/2k, all walls 2/2k, both 2/2k  park: reeds and shrubs < park | park: trees [own always]
+    2 draws 2k: gone: asked 2/2k, bits 2/2k, all walls 2/2k, both 2/2k  park: red2 far < park | park inst [own always]
+  UNSEEN AND STILL DRAWN whatever
+    20.5k of 20.5k batch parked cars: outsides | things batch
+    9.3k of 9.3k own always park: blue2 near < park | park inst
+    3.8k of 3.8k copies 160 ? | Lambert inst
+    2.4k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    2.2k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    1.4k of 1.4k shader park: thing < park | the park plants inst
+    0.8k of 0.8k shader park: thing < park | the park plants inst
+    0.5k of 0.5k own always park: statue-planter < park | things inst
+    0.2k of 0.3k plain park: the far shore < park | Basic
+    0.1k of 0.3k own always park: op-bollard-far < park | things inst
+    0.0k of 0.0k shader the plants | the plants
+    0.0k of 11.4k shader the grass | the grass
+    0.0k of 13.3k own always park: trees, near < park | park: trees
+    0.0k of 2.0k own always park: trees < park | park: trees
+    0.0k of 2.0k own always park: reeds and shrubs < park | park: trees
+    0.0k of 0.2k own always park: far car < park | park inst
+rdh2 252s SEEN flying 2: from 25.7,12.8,-29.8 looking 0.00,0.00,-1.00: drawn 204 draws 587k; of that really seen 56 draws 279k; left out by the walls 20. {"walls":621,"near":48,"from":36,"asked":122,"hid":20,"ready":true} unanswered 0 
+  WHY asking 16.4 ms, all 364 walls laid 0.1 ms, its own 48 laid 0.0 ms 
+    as drawn 204 draws 587k; every sort asked 76 draws 242k; and a bit at a time 74 draws 164k; with every wall 76 draws 242k; every wall, a bit at a time 74 draws 164k
+    2 draws 71k: gone: asked 2/71k, bits 2/71k, all walls 2/71k, both 2/71k  park: trees, far < park | park: far trees [own always]
+    32 draws 68k: gone: asked 32/68k, bits 32/68k, all walls 32/68k, both 32/68k  food batch | things inst [own always]
+    2 draws 47k: gone: asked 2/47k, bits 2/47k, all walls 2/47k, both 2/47k  Christmas round the park: road < park | the park's decorations [shader]
+    6 draws 45k: gone: asked 0/0k, bits 0/37k, all walls 0/0k, both 0/37k  park: the far view < park | park [own always]
+    2 draws 23k: gone: asked 2/23k, bits 2/23k, all walls 2/23k, both 2/23k  parked cars: insides | things batch [batch]
+    10 draws 42k: gone: asked 0/0k, bits 2/21k, all walls 0/0k, both 2/21k  park ground | park [plain]
+    2 draws 16k: gone: asked 2/16k, bits 2/16k, all walls 2/16k, both 2/16k  hero: going fast < hero: light and wind | hero going fast [shader]
+    6 draws 14k: gone: asked 6/14k, bits 6/14k, all walls 6/14k, both 6/14k  food batch | things: glass inst [own always]
+    6 draws 13k: gone: asked 6/13k, bits 6/13k, all walls 6/13k, both 6/13k  scooters out and about | things inst [own always]
+    2 draws 11k: gone: asked 2/11k, bits 2/11k, all walls 2/11k, both 2/11k  the grass | the grass [shader]
+    4 draws 15k: gone: asked 0/0k, bits 0/11k, all walls 0/0k, both 0/11k  suit: sleeve < wrist < Armature < Scene | suit: arm [own always]
+    6 draws 10k: gone: asked 6/10k, bits 6/10k, all walls 6/10k, both 6/10k  ? | things inst [own always]
+    2 draws 10k: gone: asked 0/0k, bits 2/10k, all walls 0/0k, both 2/10k  park: street lamps < park | park [own always]
+    2 draws 10k: gone: asked 2/10k, bits 2/10k, all walls 2/10k, both 2/10k  crowd hazel 3 < crowd round the park | crowd hazel [own always]
+    2 draws 8k: gone: asked 2/8k, bits 2/8k, all walls 2/8k, both 2/8k  Christmas round the park: road, lights < park | fairy lights and candles [shader]
+    4 draws 6k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  park: lights < park | park inst [own always]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car bmw | things inst [own always]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car juke | things inst [own always]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car ecosport | things inst [own always]
+    2 draws 5k: gone: asked 2/5k, bits 2/5k, all walls 2/5k, both 2/5k  car captur | things inst [own always]
+    6 draws 5k: gone: asked 4/3k, bits 4/3k, all walls 4/3k, both 4/3k  park: thing < park | the park plants inst [shader]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  the air | air [shader]
+    2 draws 3k: gone: asked 2/3k, bits 2/3k, all walls 2/3k, both 2/3k  park: sign posts < park | Lambert inst [copies]
+    2 draws 2k: gone: asked 2/2k, bits 2/2k, all walls 2/2k, both 2/2k  park: blue2 far < park | park inst [own always]
+    2 draws 2k: gone: asked 2/2k, bits 2/2k, all walls 2/2k, both 2/2k  park: trees < park | park: trees [own always]
+    2 draws 2k: gone: asked 2/2k, bits 2/2k, all walls 2/2k, both 2/2k  parked cars: glass | things: glass batch [batch]
+    2 draws 2k: gone: asked 2/2k, bits 2/2k, all walls 2/2k, both 2/2k  park: yellow1 mid < park | park inst [own always]
+    4 draws 1k: gone: asked 4/1k, bits 4/1k, all walls 4/1k, both 4/1k  ? | Shader [shader]
+    2 draws 1k: gone: asked 2/1k, bits 2/1k, all walls 2/1k, both 2/1k  park: pc-car-3-far < park | things inst [own always]
+    2 draws 1k: gone: asked 2/1k, bits 2/1k, all walls 2/1k, both 2/1k  park: pc-car-1-far < park | things inst [own always]
+    2 draws 1k: gone: asked 2/1k, bits 2/1k, all walls 2/1k, both 2/1k  park: red2 mid < park | park inst [own always]
+    2 draws 1k: gone: asked 2/1k, bits 2/1k, all walls 2/1k, both 2/1k  park: yellow1 far < park | park inst [own always]
+    2 draws 1k: gone: asked 2/1k, bits 2/1k, all walls 2/1k, both 2/1k  park: red1 far < park | park inst [own always]
+    2 draws 1k: gone: asked 2/1k, bits 2/1k, all walls 2/1k, both 2/1k  park: green1 far < park | park inst [own always]
+  UNSEEN AND STILL DRAWN whatever
+    19.9k of 19.9k batch parked cars: outsides | things batch
+    11.8k of 11.8k own always park: red1 near < park | park inst
+    3.8k of 3.8k copies 160 ? | Lambert inst
+    3.0k of 7.1k plain park ground | park
+    2.8k of 10.8k plain park ground | park
+    2.4k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    2.3k of 2.3k shader park: thing < park | the park plants inst
+    2.2k of 7.6k own always suit: sleeve < wrist < Armature < Scene | suit: arm
+    1.9k of 1.9k own always park: op-baytree < park | things inst
+    1.7k of 1.7k own always park: yellow2 mid < park | park inst
+    1.7k of 1.7k own always park: blue2 mid < park | park inst
+    0.5k of 0.5k plain park: street names < park | Lambert
+    0.2k of 0.3k plain park: the far shore < park | Basic
+    0.0k of 0.0k plain park ground < park | park
+    0.0k of 0.0k own always park: red2 glass < park | park: glass inst
+    0.0k of 0.0k plain park: numbers < park | Lambert
+rdh2 252s PROBLEMS 1 warning sharper: strips could not be checked
