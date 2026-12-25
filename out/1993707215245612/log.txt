@@ -1,0 +1,5 @@
+c3.1 22s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+c3.1 49s h x_lamp draws 230 triangles 618790 mid 230,618790 {"walls":630,"near":48,"from":36,"asked":122,"hid":15,"ready":true}
+c3.1 49s v x_lamp draws 111 triangles 256267 
+c3.1 73s h x_fence draws 265 triangles 999084 mid 265,999088 {"walls":630,"near":48,"from":36,"asked":145,"hid":18,"ready":true}
+c3.1 73s v x_fence draws 145 triangles 472303 
