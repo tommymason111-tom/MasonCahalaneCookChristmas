@@ -100,11 +100,16 @@ def build(layers):
     say('lit by', layers, len(bpy.data.lights)); return bpy, S, ob, m
 def LIGHTS(m):
     """every light there is indoors: where, what colour, how bright (watts), how big, and which lot it's in"""
-    x0, x1, y0, y1, z0, z1 = H['box']; o = []; own = json.load(open(f'{WORK}/{PLACE}.lights.json')) if os.path.exists(f'{WORK}/{PLACE}.lights.json') else {}
+    x0, x1, y0, y1, z0, z1 = H['box']; o = []; own = {str(k): v for k, v in H.get('lights', {}).items()}
     for i, l in enumerate(m['lights']):
         p = l['p']
         if not (x0 < p[0] < x1 and z0 < p[2] < z1): continue
-        t = own.get(str(i), {}); o.append(dict(p=t.get('p', p), c=t.get('c', l['c']), w=t.get('w', l['i'] * 9.0), r=t.get('r', 0.05), lot=t.get('lot', 'glow' if l['flicker'] else 'lamps')))
+        t = own.get(str(i), {})
+        if 'line' in t:
+            a, b, n = t['line']
+            for k in range(n): o.append(dict(p=[a[j] + (b[j] - a[j]) * k / (n - 1) for j in range(3)], c=l['c'], w=l['i'] * 9.0 / n, r=t['r'], lot='lamps'))
+            continue
+        o.append(dict(p=t.get('p', p), c=t.get('c', l['c']), w=t.get('w', l['i'] * 9.0), r=t.get('r', 0.05), lot=t.get('lot', 'glow' if l['flicker'] else 'lamps')))
     at = np.array([l['p'] for l in m['lights']]); own2 = own.get('tables', {})      # (the lamps on tables and by beds: the game's never had light from them, only the glow of the bulb)
     for i, l in enumerate(m['lamps']):
         p = l['p']

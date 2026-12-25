@@ -43,8 +43,9 @@ SUNF, SUNA = sunny(); print('the sun gets to', SUNF.sum(), 'of', len(L), 'flat t
 A = total('flat'); own = np.zeros((h, w), int); rng = np.random.default_rng(3); pal = rng.random((len(L) + 1, 3)).astype('f4'); pal[0] = 0
 F = np.zeros_like(A)
 for i, k in enumerate(L):      # (each on its own, so nothing spreads from one to the next)
-    s = np.s_[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1]; ok = np.zeros((k['h'] + 2, k['w'] + 2), bool); ok[1:-1, 1:-1] = mask[k['y']:k['y'] + k['h'], k['x']:k['x'] + k['w']]; F[s] = fill(A[s].copy(), ok, 60)[0]; own[s] = i + 1
+    s = np.s_[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1]; ok = np.zeros((k['h'] + 2, k['w'] + 2), bool); ok[1:-1, 1:-1] = mask[k['y']:k['y'] + k['h'], k['x']:k['x'] + k['w']]; F[s], ok = fill(A[s].copy(), ok, 12); F[s][~ok] = np.median(F[s][ok], 0); own[s] = i + 1      # (what can't be seen's the middling light of the rest: a hair of it can show at a join between two walls)
 B = clean(F, pal[own]) if not os.environ.get('RAW') else F; B = np.maximum(B, 0)
+ii = ndimage.distance_transform_edt(own == 0, return_distances=False, return_indices=True); B = B[ii[0], ii[1]]      # (and nowhere on the picture's black)
 kp = float(min(np.percentile(B[mask], 99.9), H.get('top', 5.0))); print('pictures', w, h, 'brightest', kp, 'middling', np.median(B[mask]).round(3), B[mask].mean(0).round(3))
 rnd = rng.random((h, w, 1)); P8 = np.clip(srgb(np.clip(B / kp, 0, 1)) * 255 + rnd, 0, 255).astype('u1')      # (a grain finer than one step, so big soft shades don't show their steps)
 # ---------------- the air
