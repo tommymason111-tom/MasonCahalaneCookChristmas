@@ -8,3 +8,13 @@ LlaneF 35s    choosing: 143 pictures, gap middle 24 1in20 62 worst 222, over 50:
 LlaneF 35s    lights: 546 pictures, gap middle 30 1in20 90 worst 355, over 50: 122 over 100: 20; own middle 1.9
 LlaneF 35s    house: 63 pictures, gap middle 44 1in20 70 worst 93, over 50: 21 over 100: 0; own middle 23.5
 LlaneF 35s    own in the house, each half second: 39.4 34.0 21.2 22.3 20.2 23.8
+LlaneF 63s NEW joan:sandybay:roam: button at 5 s, title 0 ms, last card at 3520; IN 15188 ms after the last card, 8 there
+LlaneF 63s    TITLE: 4 ms, fair 2 (ran 1, stood in line 2; graphics ran 4, in line 0)
+LlaneF 63s    CARDS: 3511 ms, fair 3426 (ran 2498, stood in line 85; graphics ran 3377, in line 326)
+LlaneF 63s    AFTER THE LAST: 15152 ms, fair 11753 (ran 7156, stood in line 3399; graphics ran 13152, in line 7563)
+LlaneF 63s    FIRST SECONDS: 3175 ms, fair 2551 (ran 1550, stood in line 624; graphics ran 1629, in line 1307)
+LlaneF 63s    142 shaders; early 68; rehearsed 194.6 86.1 37.9 51.4 48.7 30.8 30.8 36.3 25.2 20.5 24.8 18.3 21 19.9 48 34 27.6 27.8 20.7 57.1 37.3 26.2 38.7 48.9 33.5 28.3
+LlaneF 63s    choosing: 174 pictures, gap middle 18 1in20 36 worst 158, over 50: 5 over 100: 2; own middle 1.9
+LlaneF 63s    lights: 465 pictures, gap middle 26 1in20 74 worst 160, over 50: 79 over 100: 7; own middle 1.8
+LlaneF 63s    house: 56 pictures, gap middle 51 1in20 74 worst 109, over 50: 33 over 100: 1; own middle 27.4
+LlaneF 63s    own in the house, each half second: 26.5 30.3 32.3 29.6 23.3 27.9
