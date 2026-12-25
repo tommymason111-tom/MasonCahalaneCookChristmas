@@ -101,13 +101,13 @@ export class Hero {
     try {
       const [m] = await Promise.all([FILES[id](), this.base()]); const gone = () => this.dead || this.busy !== mine; if (gone()) return false;
       lap('effects'); const h = new m.default(this); await Promise.all([this.sorted(gone).then(() => lap('solid')), this.suit.load(id).then(() => lap('suit')), h.load().then(() => lap('moves')), this.card.pics.ahead(id, m.default.info.moves).then(() => lap('pictures'))]); if (gone()) return false;      // (all at once: each has its turn a picture at a time)
-      if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; return false; }
+      if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; this.body.off(); return false; }
       this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); h.on(); this.lines.on(id); this.flash(id); this.say('on'); this.busy = null; this.raid.start(); this.card.turned(); this.screen.turned(); return true;
     } catch (e) { console.warn('hero ' + id, e); return false; } finally { if (this.busy === mine) this.busy = null; } }
   // (quick: into another one, not back to his jumper)
   off(quick = false) {
     const id = this.on; if (!quick) this.busy = null; if (!id) return; if (!quick) this.say('off'); const last = quick || this.dead || !this.fx ? null : id; this.on = null; const h = this.who; this.who = this.info = null;
-    for (const [n, f] of [['hero', () => h.off()], ['smash', () => this.smash.off()], ['suit', () => this.suit.off()], ['lines', () => this.lines.off(id)], ['fx', () => this.fx.clear()], ['body', () => this.body.off()]]) try { f(); } catch (e) { console.warn('hero off ' + n, e); }
+    for (const [n, f] of [['hero', () => h.off()], ['smash', () => this.smash.off()], ['suit', () => this.suit.off()], ['lines', () => this.lines.off(id)], ['fx', () => this.fx.clear()], ['body', () => this.body.off(quick)]]) try { f(); } catch (e) { console.warn('hero off ' + n, e); }
     if (last) this.flash(last, 0.5); for (const q of this.hands) q.mine.trigger = q.mine.grip = false; if (!quick) this.guard(this.raid, 'stop', this.dead || this.calm || this.g.modeId !== 'roam'); this.card.turned(); this.screen.turned(); }
 
   // a flash of light and a gust in his own colour. (All below your eyes and round about you: it never whites out what you're looking at. k: how much of it)
@@ -164,7 +164,7 @@ export class Hero {
   async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; R.initTexture(t); await picture(); if (this.dead) return; } }
   // a new game, out of the headset: he's himself again
   clear() { this.off(); this.raid.clear(); }
-  dispose() { this.off(); this.dead = true; this.raid.dispose(); this.card.dispose(); this.screen.dispose(); this.trunk.dispose(); for (const it of [this.smash, this.suit, this.lines, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }
+  dispose() { this.off(); this.dead = true; this.body.off(); this.body.done(); this.raid.dispose(); this.card.dispose(); this.screen.dispose(); this.trunk.dispose(); for (const it of [this.smash, this.suit, this.lines, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }
 }
 export { UP };
 export const offered = () => ORDER.filter(id => WHO[id].ready);
