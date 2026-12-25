@@ -1,0 +1,6 @@
+n8_sandybay 7s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+n8_sandybay 26s programs 144 memory {"geometries":392,"textures":261}
+n8_sandybay 44s deck draws 252 triangles 883580
+n8_sandybay 47s road draws 357 triangles 978218
+n8_sandybay 49s along draws 325 triangles 1000838
+n8_sandybay 52s step draws 153 triangles 637584
