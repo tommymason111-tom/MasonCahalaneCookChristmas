@@ -155,6 +155,8 @@ export default class Tinsel {
     if (lost < 0.5 || L.t > 0.08 || sp < 1.5) return; const nx = -x / lost, nz = -z / lost; if (nx * L.nx + nz * L.nz < 0.6) return;
     const T = this.B.tops, f = this.B.floor(P.x, P.z), low = P.y - f < 1.05; if (!low && T && T.P) { const y = T.at(P.x - nx * 0.6, P.z - nz * 0.6), q = y > P.y ? T.what === 'tree' ? T.tree : T.what === 'post' ? T.post : null : null; if (q) { v.x = W.x; v.z = W.z; const d = Math.hypot(P.x - q.x, P.z - q.z); this.B.slip(q.x, q.z, Math.max(q.trunk || Math.max(q.w, q.d) / 2 || 0.1, d - 0.22)); return; } }
     let up = this.world.top(P.x - nx * 0.7, P.z - nz * 0.7) - P.y; if (low && up < 1.1) up = 1.15 - (P.y - f);
+    // (a wire, an aerial, the end of a branch: straight on through it)
+    else if (up < -60) up = 9; else if (up < 0) { const k = 0.5 / sp, X = P.x + W.x * k, Z = P.z + W.z * k; v.x = W.x; v.z = W.z; if (this.world.top(X, Z) < P.y) { P.x = X; P.z = Z; } return; }
     if (up < 2.4 && !this.indoors) { v.x = W.x; v.z = W.z; v.y = Math.max(v.y, Math.sqrt(26 * Math.max(0.1, up + 0.35))); } else { const s = Math.hypot(v.x, v.z); if (s > sp * 0.35) { const k = sp * 0.97 / s; v.x *= k; v.z *= k; v.x += nx * 0.6; v.z += nz * 0.6; } else { const b = Math.max(1.5, lost * 0.45); v.x += nx * b; v.z += nz * b; v.y = Math.max(v.y, Math.min(4, 1 + lost * 0.2)); } }
     if (this.t - this.ouch > 0.35 && lost > 3) { this.ouch = this.t; this.H.noise('thump', null, clamp(lost / 24, 0.12, 0.5)); for (const h of this.H.hands) this.H.buzz(h, 0.35, 40); } }
 

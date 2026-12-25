@@ -31,10 +31,10 @@ export function plan(p, v, dir, world, out, at = null) {
   const under = (d, L) => { let m = -1e9; for (let s = 1.6; s < d * 1.9 + 3; s += 1.6) { const f = Math.abs(s - d) / L, sag = f < 1 ? L * (1 - Math.sqrt(1 - f * f)) : L; for (let e = -1; e <= 1; e++) { const t = world.top(p.x + hx * s - hz * e * 1.1, p.z + hz * s + hx * e * 1.1); if (t - sag > m) m = t - sag; } } return Math.max(m, world.top(p.x + hx * d, p.z + hz * d)) + HOLD + CLEAR; };
   if (at) {
     // (round what it's stuck to, or round a point straight over that. How high over: so that the way down to the bottom starts from about where he is)
-    D = Math.hypot(at.x - p.x, at.z - p.z); L = clamp(D * 1.15, 11, S.LONG); low = under(D, L); const H = p.y + Math.max(0, v.y) * v.y / (2 * G) - low, u = D > 0.5 ? (v.x * (at.x - p.x) + v.z * (at.z - p.z)) / D : 0; out.x = at.x; out.z = at.z;
-    if (u < 4) { if (H > 1) L = clamp((D * D + H * H) / (2 * H), 11, S.LONG); y = low + L; }
+    D = Math.hypot(at.x - p.x, at.z - p.z); L = clamp(D * 1.15, 13, S.LONG); low = under(D, L); const H = p.y + Math.max(0, v.y) * v.y / (2 * G) - low, u = D > 0.5 ? (v.x * (at.x - p.x) + v.z * (at.z - p.z)) / D : 0; out.x = at.x; out.z = at.z;
+    if (u < 4) { if (H > 1) L = clamp((D * D + H * H) / (2 * H), 13, S.LONG); y = low + L; }
     // (already on his way to it: so that he comes on to the arc the way he's going, wherever he's got to by then)
-    else { y = low + L; for (let t = 0.1; t < Math.max(0, v.y) / G + 0.9; t += 0.08) { const a = Math.max(0, Math.atan2(G * t - v.y, u)), far = D - u * t, h = p.y + v.y * t - G * t * t / 2, l = far > 0 ? clamp(far / Math.max(0.05, Math.sin(a)), 11, S.LONG) : 11; if (t > 0.15 && h - l * (1 - Math.cos(a)) < low) break; L = l; y = Math.max(low + l, h + l * Math.cos(a)); if (far < 0) break; } }
+    else { y = low + L; for (let t = 0.1; t < Math.max(0, v.y) / G + 0.9; t += 0.08) { const a = Math.max(0, Math.atan2(G * t - v.y, u)), far = D - u * t, h = p.y + v.y * t - G * t * t / 2, l = far > 0 ? clamp(far / Math.max(0.05, Math.sin(a)), 13, S.LONG) : 13; if (t > 0.15 && h - l * (1 - Math.cos(a)) < low) break; L = l; y = Math.max(low + l, h + l * Math.cos(a)); if (far < 0) break; } }
     if (at.y > y) { y = at.y; L = Math.max(S.SHORT, y - Math.max(low, p.y - 25)); } }
   else {
     // (the sky: the longer he falls first the deeper the arc. Not so long that he'd wonder if it had caught, nor so far that there's no room left for the rest of it)
