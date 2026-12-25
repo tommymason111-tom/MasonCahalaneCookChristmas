@@ -1,0 +1,6 @@
+g3quest 18s full 34
+g3quest 19s {"most":"11 samplers "}
+g3quest 19s in
+g3quest 25s garden 6728 draws 169 triangles 435991
+g3quest 31s gardenh 6218 draws 363 triangles 981346
+g3quest 31s PROBLEMS 1 warning sharper: strips could not be checked
