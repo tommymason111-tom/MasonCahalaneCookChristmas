@@ -4,3 +4,8 @@ rl5 7s title's button at 6.9 s, 33.6 MB
 rl5 8s   says 7.6 sharper: strips could not be checked
 rl5 11s   never answered 10.3 ://localhost:37711/assets/things/tewkes.geo.tex?v=ee731e262a
 rl5 12s last card at 11.5 s, 58.0 MB
+rl5 102s NOT in after 90 s: STUCK, 101.3 MB
+rl5 102s steps menu-done -4.5, models-in -4.5, hall -4.3, hall-made -3.4, hall-hands -0.8, hall-up -0.0, vr-click 0.0, vr-session 0.0, hall-all 0.2, level 1.5, go 3.8
+rl5 102s still coming: ://localhost:37711/assets/things/tewkes.geo.tex?v=ee731e262a
+rl5 102s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
