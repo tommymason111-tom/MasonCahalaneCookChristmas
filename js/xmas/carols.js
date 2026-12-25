@@ -29,6 +29,7 @@ const BAND = {
 };
 const CHORD = { C: [48, 55, 60, 64], G: [43, 55, 59, 62], G7: [43, 53, 59, 62], F: [53, 53, 57, 60], D7: [50, 54, 57, 60], A7: [45, 55, 57, 61], Dm: [50, 53, 57, 62], Gm: [43, 55, 58, 62], C7: [48, 52, 58, 60], Bb: [46, 53, 58, 62] };      // (its lowest note, and three to pluck)
 const ORDER = Object.keys(TUNES);
+export const carol = (name) => ({ ...TUNES[name], ...BAND[name], chords: CHORD });      // (for the carol singers out by the road: folk/out_sound.js)
 // each written out in half beats: what's played there, the chord it's over, and where in the bar it is
 const SCORE = ORDER.map(name => { const T = TUNES[name], B = BAND[name], pick = (B.pick || 0) * 2, at = [], ch = []; let q = 0; for (const [m, b] of T.n) { at[q] = [m, b]; q += b * 2; } let c = pick; for (const s of B.ch.split(' ')) { const [, n, l] = /^([A-G]b?m?7?):?(\d)$/.exec(s), k = l * 2; for (let i = 0; i < k; i++) ch[c + i] = { c: CHORD[n], first: !i }; c += k; } return { name, bpm: T.bpm, len: q, at, ch, pick, bar: B.bar * 2, key: B.key || 0 }; });
 // (somebody's playing a tune of their own: the music box waits this many seconds, then carries on where it was)
