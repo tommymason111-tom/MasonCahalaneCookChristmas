@@ -2,3 +2,12 @@ cm 66s road perdot 4.693 small 220 ms 369 draws 1001304 triangles; without the s
 cm 79s along perdot 3.547 small 201 ms 334 draws 1093225 triangles; without the shadow picture 334 1093225
 cm 95s kerb perdot 5.305 small 226 ms 274 draws 900429 triangles; without the shadow picture 274 900429
 cm 109s drive perdot 4.223 small 166 ms 281 draws 755480 triangles; without the shadow picture 281 755480
+cm 124s deck perdot 4.777 small 201 ms 268 draws 926589 triangles; without the shadow picture 268 926589
+cm 140s back perdot 4.918 small 209 ms 349 draws 1096465 triangles; without the shadow picture 349 1096465
+cm 157s wall perdot 5.334 small 193 ms 296 draws 988680 triangles; without the shadow picture 296 988680
+cm 167s next perdot 3.273 small 110 ms 130 draws 350267 triangles; without the shadow picture 130 350267
+cm 177s pebble perdot 2.617 small 133 ms 194 draws 692901 triangles; without the shadow picture 194 692901
+cm 184s far perdot 2.167 small 80 ms 104 draws 256814 triangles; without the shadow picture 104 256814
+cm 184s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran
