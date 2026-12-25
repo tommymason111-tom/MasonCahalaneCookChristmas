@@ -1,2 +1,4 @@
 cost2_sandybay 47s old programs 140, pictures 267, shapes 392, in the air -
 cost2_sandybay 47s new programs 143, pictures 261, shapes 385, in the air 754
+cost2_sandybay 112s    without its halos and air: old 368.3 new 367.7 -0.2%
+cost2_sandybay 112s step           old: 146 draws 600092 tris, js 2.20 ms, chip 360.3 ms; new: 143 draws 601954 tris, js 2.50 ms, chip 357.3 ms; chip -0.8%

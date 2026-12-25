@@ -1,1 +1,34 @@
 hSsandybay 16s SAYS sharper: strips could not be checked
+hSsandybay 55s SAYS gave up on park.hi.tex?v=8f3e08c3
+hSsandybay 55s SAYS gave up on myrtle.lo.tex
+hSsandybay 66s SAYS gave up on see1.tex?v=b93784bd5e
+hSsandybay 78s SAYS gave up on myrtle.lo.tex
+hSsandybay 94s shed 1 +1: 0 of 131319 dots differ, a fresh one from another fresh one 0 (still 109, moving 9, whole house 0, bits 1)
+hSsandybay 94s shed 1 +2: 13 of 131352 dots differ, a fresh one from another fresh one 0 (still 108, moving 11, whole house 0, bits 2)
+hSsandybay 94s shed 1 +4: 19 of 131348 dots differ, a fresh one from another fresh one 0 (still 108, moving 11, whole house 0, bits 4)
+hSsandybay 94s shed 1 +7: 24 of 131363 dots differ, a fresh one from another fresh one 0 (still 108, moving 11, whole house 0, bits 7)
+hSsandybay 94s shed 1 +10: 29 of 131352 dots differ, a fresh one from another fresh one 0 (still 108, moving 11, whole house 0, bits 10)
+hSsandybay 94s shed 1 +14: 0 of 131319 dots differ, a fresh one from another fresh one 0 (still 108, moving 11, whole house 0, bits 12)
+hSsandybay 94s shed 1 +60: 0 of 131348 dots differ, a fresh one from another fresh one 0 (still 109, moving 10, whole house 0, bits 12)
+hSsandybay 94s shed 1 +130: 0 of 131351 dots differ, a fresh one from another fresh one 0 (still 109, moving 10, whole house 0, bits 12)
+hSsandybay 94s the sideboard +1: 0 of 131342 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 1)
+hSsandybay 94s the sideboard +2: 0 of 131322 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 2)
+hSsandybay 94s the sideboard +4: 0 of 131326 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 4)
+hSsandybay 94s the sideboard +7: 0 of 131332 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 7)
+hSsandybay 94s the sideboard +10: 0 of 131368 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 10)
+hSsandybay 94s the sideboard +14: 0 of 131356 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 11)
+hSsandybay 94s the sideboard +60: 0 of 131359 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 11)
+hSsandybay 94s the sideboard +130: 0 of 131346 dots differ, a fresh one from another fresh one 0 (still 109, moving 8, whole house 0, bits 11)
+hSsandybay 94s drinks fridge +1: 0 of 131326 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 1)
+hSsandybay 94s drinks fridge +2: 0 of 131316 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 2)
+hSsandybay 94s drinks fridge +4: 0 of 131325 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 4)
+hSsandybay 94s drinks fridge +7: 0 of 131326 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 7)
+hSsandybay 94s drinks fridge +10: 0 of 131321 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 10)
+hSsandybay 94s drinks fridge +14: 0 of 131323 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 12)
+hSsandybay 94s drinks fridge +60: 0 of 131304 dots differ, a fresh one from another fresh one 0 (still 108, moving 9, whole house 0, bits 12)
+hSsandybay 94s drinks fridge +130: 0 of 131330 dots differ, a fresh one from another fresh one 0 (still 109, moving 9, whole house 0, bits 0)
+hSsandybay 94s gl error 0
+hSsandybay 95s PROBLEMS 5 warning sharper: strips could not be checked
+   warning gave up on park.hi.tex?v=8f3e08c3
+   warning gave up on myrtle.lo.tex
+   warning gave up on see1.tex?v=b93784bd5e
