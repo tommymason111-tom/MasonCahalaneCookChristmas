@@ -1,1 +1,0 @@
-{"id": "20140961879312790", "root": "/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/night", "script": "thg/ny_views.js", "args": ["ny_a3", "out=a", "clean=0", "place=tewkes", "only=tw_step@day+gold+sunset+after+dusk+night,tw_moon@night+sunset"], "TO": 700, "env": {"DEV": "quest"}}
