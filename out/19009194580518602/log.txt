@@ -1,7 +1,0 @@
-LD95 19s first ready 6562 in 9789 MB by then 1.9 MB after 9 s 1.9 461 files [] {"three.module.js":1.3}
-LD95 19s heap 569
-LD95 36s second ready 5038 in 7769 MB by then 1.9 MB after 9 s 1.9 446 files [] 
-LD95 36s heap 560
-LD95 52s third ready 4911 in 7600 MB by then 1.9 MB after 9 s 1.9 445 files [] 
-LD95 52s heap 607
-LD95 52s PROBLEMS 1 warning sharper: strips could not be checked
