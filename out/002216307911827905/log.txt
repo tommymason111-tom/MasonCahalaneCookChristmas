@@ -1,6 +1,0 @@
-flm_ti 11s SAYS sharper: strips could not be checked
-flm_ti 17s MOVE walking: biggest change in a picture 0.9 m/s = 2% of flat out, at 0 s; speed coming in 0 least 0.9 most 4.5 going out 1 
-flm_ti 17s MOVE jump, walking: biggest change in a picture 1.7 m/s = 3% of flat out, at 0.1 s; speed coming in 1 least 0.3 most 3.7 going out 0.4 
-flm_ti 20s MOVE and down: biggest change in a picture 2.6 m/s = 5% of flat out, at 0.7 s; speed coming in 0.4 least 0 most 3.1 going out 0 ["touched down at",1.8,"along the ground, ran on",0.1,"m"]
-flm_ti 20s flow costs 0.0297 ms a picture
-flm_ti 20s PROBLEMS 1 warning sharper: strips could not be checked
