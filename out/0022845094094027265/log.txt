@@ -1,0 +1,37 @@
+lv5 6s SAYS sharper: strips could not be checked
+lv5 113s in {"walls":534,"near":48,"from":81,"asked":295,"hid":122,"ready":true} home undefined
+lv5 188s WRONG walking through, picture 13: 5 dots (as things were: 1; the next picture of it: 8) from -3.00,1.60,3.93: 0 REALLY MISSING, 5 pinpricks
+         pinprick eye 0 dot 0,75 was 11,6,2 now 30,20,18: no name -3.33,0.74,-0.30 then tewkes living -3.35,0.69,-0.58
+         pinprick eye 1 dot 2,90 was 32,28,18 now 92,90,98: mover-batch batch -3.76,0.35,-6.40 then mover-batch batch -3.76,0.34,-6.50
+         pinprick eye 1 dot 9,101 was 78,80,82 now 72,66,69: no name -3.57,0.97,-6.71 then no name -3.57,0.97,-6.72
+         pinprick eye 0 dot 0,103 was 69,33,11 now 40,49,58: tewkes living -4.02,1.11,-6.84 then tewkes living -4.03,1.11,-6.92
+         pinprick eye 0 dot 1,103 was 43,28,10 now 39,49,58: tewkes living -3.98,1.11,-6.84 then tewkes living -3.98,1.10,-6.92
+       8 dots, 53 things with some left out
+         1 dots: mover-batch (Mesh, 71664 corners, MeshLambertMaterial own shader)
+lv5 188s WRONG walking through, picture 20: 5 dots (as things were: 0; the next picture of it: 9) from -3.00,1.60,1.36: 0 REALLY MISSING, 5 pinpricks
+         pinprick eye 1 dot 0,146 was 2,2,2 now 182,172,159: tewkes living -4.93,1.59,-4.35 then tewkes living -4.96,1.59,-4.46
+         pinprick eye 0 dot 0,147 was 102,96,83 now 81,70,75: no name -4.93,1.62,-4.24 then tewkes living -4.96,1.62,-4.34
+         pinprick eye 0 dot 0,152 was 97,89,71 now 72,77,86: no name -4.93,1.80,-4.30 then tewkes living -4.96,1.80,-4.40
+         pinprick eye 0 dot 1,152 was 97,89,71 now 164,147,126: tewkes living -4.96,1.80,-4.48 then tewkes living -4.97,1.80,-4.50
+         pinprick eye 0 dot 2,152 was 97,89,71 now 160,146,124: tewkes living -4.96,1.81,-4.55 then tewkes living -4.97,1.81,-4.58
+       9 dots, 59 things with some left out
+         5 dots: tewkes dining (Mesh, 15054 corners, MeshLambertMaterial own shader)
+              piece 11 of 30: 4 dots: box -8.37,-0.03,-14.21 to -7.08,2.21,-13.96; behind z=-7.06+ x -8.38..-3.00 y 0.00..2.40 of tewkes util+tewkes kitchen joined 1000
+         3 dots: stood (Mesh, 3199 corners, MeshLambertMaterial things own shader)
+              piece 2 of 13: 3 dots: box 27.18,2.38,-10.99 to 27.33,2.46,-3.37; behind x=10.78- y 0.00..2.50 z -10.34..0.22 of no name joined 0010
+lv5 188s WRONG walking through, picture 22: 4 dots (as things were: 0; the next picture of it: 4) from -3.00,1.60,0.67: 0 REALLY MISSING, 4 pinpricks
+         pinprick eye 0 dot 255,102 was 23,21,18 now 83,79,90: no name -2.38,1.23,-0.30 then tewkes living -2.20,1.13,-0.58
+         pinprick eye 0 dot 256,158 was 52,63,55 now 121,112,101: tewkes living -2.44,1.63,-0.32 then no name -2.42,1.63,-0.36
+         pinprick eye 1 dot 255,158 was 19,19,19 now 85,83,90: no name -2.41,1.63,-0.30 then tewkes living -2.25,1.64,-0.58
+         pinprick eye 1 dot 4,161 was 3,3,3 now 95,90,90: no name -5.13,1.70,-0.30 then no name -10.56,1.95,-2.72
+       right again by the next picture
+lv5 188s WRONG walking through, picture 24: 6 dots (as things were: 2; the next picture of it: 6) from -3.00,1.60,-0.00: 0 REALLY MISSING, 6 pinpricks
+         pinprick eye 1 dot 258,144 was 2,2,2 now 102,99,91: tewkes living -4.26,1.07,-6.92 then tewkes util -4.26,1.07,-6.93
+         pinprick eye 1 dot 256,148 was 0,0,0 now 39,48,57: tewkes living -4.33,1.23,-6.86 then tewkes living -4.35,1.23,-6.92
+         pinprick eye 1 dot 259,148 was 0,0,0 now 41,50,59: tewkes living -4.25,1.24,-6.86 then no name -4.25,1.24,-6.86
+         pinprick eye 0 dot 238,164 was 103,103,92 now 6,6,6: tewkes living -3.15,1.62,-0.43 then tewkes living -5.08,1.90,-6.92
+         pinprick eye 1 dot 256,167 was 0,0,0 now 120,116,108: tewkes living -4.49,1.99,-6.92 then tewkes util -4.50,1.99,-6.93
+       right again by the next picture
+lv5 188s walking through: 27 pictures, 4 wrong (most dots 6; as things were most 4)
+lv5 188s ALL: 27 pictures looked at, 4 wrong, 0 dots of anything really missing; {"made":165,"pieces":2748,"waiting":0,"asked":0}
+lv5 188s PROBLEMS 1 warning sharper: strips could not be checked
