@@ -1,0 +1,20 @@
+over_sandybay_quest 21s the clubhouse wall by the cars 0.62 m none: 0/8 over, 1 down (up 0, most in a picture 0.044 along 0 up); walk: 7/7 over, 0 down (up 0.52, most in a picture 0.044 along 0.044 up); close: 7/7 over, 0 down (up 0.49, most in a picture 0.044 along 0.044 up); run: 7/7 over, 0 down (up 0.44, most in a picture 0.093 along 0.044 up)
+over_sandybay_quest 21s NOT over every time: the clubhouse wall by the cars walk
+over_sandybay_quest 21s NOT over every time: the clubhouse wall by the cars run
+over_sandybay_quest 21s NOT over every time: the clubhouse wall by the cars close
+over_sandybay_quest 21s the clubhouse wall by the cars worst {"side":0.093,"up":0.044,"at":["-253.1","57.9","0.04","0.00","0.044"],"sat":["-253.02","57.47","0.00","0.00","club 0.62 run -1"]}
+over_sandybay_quest 22s the other half of it 0.62 m none: 0/8 over, 0 down (up 0, most in a picture 0.044 along 0 up); walk: 8/8 over, 0 down (up 0.52, most in a picture 0.044 along 0.044 up); close: 8/8 over, 0 down (up 0.49, most in a picture 0.044 along 0.044 up); run: 8/8 over, 0 down (up 0.44, most in a picture 0.093 along 0.044 up)
+over_sandybay_quest 22s NOT over every time: the other half of it walk
+over_sandybay_quest 22s NOT over every time: the other half of it run
+over_sandybay_quest 22s NOT over every time: the other half of it close
+over_sandybay_quest 22s the other half of it worst {"side":0.093,"up":0.044,"at":["-244.8","59.5","0.04","0.00","0.044"],"sat":["-244.70","59.05","0.00","0.00","club 0.62 run -1"]}
+over_sandybay_quest 23s the wall by the road 0.55 m none: 0/8 over, 0 down (up 0, most in a picture 0.044 along 0 up); walk: 8/8 over, 0 down (up 0.52, most in a picture 0.044 along 0.044 up); close: 8/8 over, 0 down (up 0.48, most in a picture 0.044 along 0.044 up); run: 8/8 over, 0 down (up 0.44, most in a picture 0.093 along 0.044 up)
+over_sandybay_quest 23s NOT over every time: the wall by the road walk
+over_sandybay_quest 23s NOT over every time: the wall by the road run
+over_sandybay_quest 23s NOT over every time: the wall by the road close
+over_sandybay_quest 23s the wall by the road worst {"side":0.093,"up":0.044,"at":["-207.4","61.3","0.04","0.00","0.044"],"sat":["-207.38","60.80","0.00","0.00","club 0.55 run -1"]}
+over_sandybay_quest 23s the end of it 0.55 m none: 0/8 over, 0 down (up 0, most in a picture 0.044 along 0 up); walk: 8/8 over, 0 down (up 0.52, most in a picture 0.044 along 0.044 up); close: 8/8 over, 0 down (up 0.48, most in a picture 0.044 along 0.044 up); run: 8/8 over, 0 down (up 0.44, most in a picture 0.093 along 0.044 up)
+over_sandybay_quest 23s NOT over every time: the end of it walk
+over_sandybay_quest 23s NOT over every time: the end of it run
+over_sandybay_quest 23s NOT over every time: the end of it close
+over_sandybay_quest 23s the end of it worst {"side":0.093,"up":0.044,"at":["-202.4","61.4","0.04","0.00","0.044"],"sat":["-202.38","60.95","0.00","0.00","club 0.55 run -1"]}
