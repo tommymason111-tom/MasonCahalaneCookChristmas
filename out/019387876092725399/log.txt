@@ -1,0 +1,23 @@
+pp_yes 47s 1: picture middle 0.6 1in20 5.1 worst 14.4; step worst 13.7; touching most 21 + rubbing 42
+pp_yes 47s 2: picture middle 0.7 1in20 4.8 worst 7.1; step worst 5.8; touching most 41 + rubbing 82
+pp_yes 47s 3: picture middle 0.6 1in20 4.6 worst 7.1; step worst 6.5; touching most 27 + rubbing 54
+pp_yes 47s 4: picture middle 0.7 1in20 4.6 worst 5.2; step worst 4.8; touching most 34 + rubbing 68
+pp_yes 47s 5: picture middle 0.6 1in20 4.5 worst 6.5; step worst 6.4; touching most 31 + rubbing 62
+pp_yes 47s 6: picture middle 0.6 1in20 4.7 worst 5.9; step worst 5.2; touching most 26 + rubbing 52
+pp_yes 47s   1: 13.7 = near 0.1 touch 0.1 (boxes 41, 0.1) solve 0.2 (180 sums x16) move 0.0; dyn 33 at 65
+pp_yes 47s   1: 8.5 = near 0.1 touch 0.1 (boxes 34, 0.1) solve 0.1 (171 sums x16) move 0.0; dyn 33 at 96
+pp_yes 47s   3: 6.5 = near 0.0 touch 0.2 (boxes 97, 0.2) solve 6.1 (189 sums x16) move 0.0; dyn 33 at 500
+pp_yes 47s   5: 6.4 = near 0.0 touch 0.2 (boxes 39, 0.2) solve 6.1 (210 sums x16) move 0.0; dyn 33 at 1141
+pp_yes 47s   1: 6.2 = near 0.0 touch 0.2 (boxes 50, 0.1) solve 5.8 (165 sums x16) move 0.1; dyn 33 at 72
+pp_yes 47s   1: 5.8 = near 0.0 touch 0.1 (boxes 34, 0.1) solve 0.2 (192 sums x16) move 0.0; dyn 33 at 143
+pp_yes 47s   2: 5.8 = near 0.0 touch 0.4 (boxes 77, 0.4) solve 0.5 (273 sums x16) move 0.1; dyn 33 at 289
+pp_yes 47s   1: 5.6 = near 0.2 touch 5.2 (boxes 53, 5.1) solve 0.2 (177 sums x16) move 0.0; dyn 33 at 74
+pp_yes 47s   3: 5.5 = near 0.0 touch 0.1 (boxes 45, 0.0) solve 5.2 (165 sums x16) move 0.0; dyn 33 at 466
+pp_yes 47s   1: 5.2 = near 0.1 touch 0.1 (boxes 32, 0.0) solve 4.6 (198 sums x16) move 0.2; dyn 33 at 176
+pp_yes 47s   6: 5.2 = near 0.2 touch 4.4 (boxes 50, 4.4) solve 0.4 (210 sums x16) move 0.1; dyn 33 at 1144
+pp_yes 47s   1: 5.1 = near 0.1 touch 0.4 (boxes 48, 0.1) solve 4.2 (159 sums x16) move 0.1; dyn 33 at 82
+pp_yes 47s   2: 5.1 = near 0.0 touch 0.2 (boxes 48, 0.1) solve 4.6 (174 sums x16) move 0.0; dyn 33 at 229
+pp_yes 47s   1: 5.0 = near 4.6 touch 0.1 (boxes 39, 0.1) solve 0.2 (159 sums x16) move 0.0; dyn 33 at 22
+pp_yes 47s ALL: picture middle 0.6 1in20 4.7 1in100 5.8 worst 14.4; over 5 ms 29, over 10 ms 1 of 1098; physics in all 1099 ms, steps 1372
+pp_yes 47s joints apart at most 0.453 m, under the floor 0.000 m, fastest 11.9 m/s, all up after 0 s: yes
+pp_yes 47s no errors
