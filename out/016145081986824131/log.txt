@@ -15,3 +15,14 @@ poolph 39s let go {"moving":true,"v":"4.37"}
 poolph 41s pic 5_break
 poolph 44s shot {"by":"me","first":"red","potted":["red"],"ids":[1],"white":false,"cushion":11,"off":[],"time":4.73250000000004}
 poolph 44s after {"still":true,"mine":true,"yaw":"2.23","fresh":false}
+poolph 50s pic 6_next
+poolph 50s their go {"pow":true,"can":false,"strike":false}
+poolph 52s pic 7_theirs
+poolph 54s pic 7b_away
+poolph 54s watching from ["0.00","-1.00"]
+poolph 54s the white moved from 0.000,-0.579 ["-0.177","-0.548"]
+poolph 55s pic 8_hand
+poolph 55s back {"on":false,"mode":"rest","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","near":0.05,"pos":[0,1.57,0]}
+poolph 56s pic 9_back
+poolph 56s page errors 0
+poolph 56s no errors
