@@ -1,0 +1,4 @@
+X2q 8s SAYS sharper: strips could not be checked
+X2q 92s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"47.7","first bad guy":"47.7","army":"59.2","five":"59.6"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 5189; pictures 4605, usual 7.2 one in 100 12.8
+X2q 188s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"33.3","first bad guy":"33.3","army":"64.9","all warmed":"64.9","five":"65.0"}; now 5 bad, round run, broke false, warmed done, stages shaders 5243, files 0, mighty 0, tinsel 7609, snow 16789, sunny 5199, people and cars 8656, mighty the rest 0, tinsel the rest 3749, snow the rest 2930, sunny the rest 2905, bad guys 17820, solid 0, board 0; pictures 4318, usual 8.8 one in 100 16.6
+X2q 188s PROBLEMS 1 warning sharper: strips could not be checked
