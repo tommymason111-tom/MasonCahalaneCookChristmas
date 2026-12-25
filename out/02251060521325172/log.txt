@@ -1,0 +1,5 @@
+rmv_sandybay 15s SAYS sharper: strips could not be checked
+rmv_sandybay 112s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+rmv_sandybay 113s {"m":" solid after 19.0 looked for 15.8,  at {\"x\":-2.8500000000000014,\"y\":0.65,\"z\":2.394859375000002,\"yaw\":3.141592653589793,\"sc\":-6.418587091808769,\"from\":[-2.85,2.25,2]},  solid true, trunk plain 1024, trunk: suits plain 0, picture {\"u\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQE","k":1,"secs":"74.0"}
+rmv_sandybay 113s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
