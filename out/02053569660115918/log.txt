@@ -1,0 +1,2 @@
+lSi 14s {"ms":5.9,"ms2":4.4,"cast":"lisa 0.2,-0.4 | joan 2.0,-1.0 | charli 9.4,0.1 | karen 1.0,-0.0 | paul 8.1,0.5 | michael 7.7,-0.2 | sophie 0.7,-0.9 | jimmy 10.0,-1.3","extras":null,"again":3.6}
+lSi 14s PROBLEMS 2 warning sharper: strips could not be checked
