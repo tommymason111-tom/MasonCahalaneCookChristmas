@@ -1,0 +1,5 @@
+cbP1 79s in {"on":false,"tex":401,"geo":515,"progs":202,"bodies":229}
+cbP1 80s grab {"near":{"full":false,"state":"pint","down":false,"home":0,"hid":false}}
+cbP1 80s slap {"near":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false}}
+cbP1 84s food {"what":"turkeyleg","before":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false},"full":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false},"then":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false},"others":"0 looking","after":{"full":false,"state":"sitTea","down":false,"home":0,"hid":false}}
+cbP1 86s bang {"ducked":0,"still":0,"away":[]}

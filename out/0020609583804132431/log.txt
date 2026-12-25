@@ -1,0 +1,30 @@
+Nslap 42s sound running 44100
+Nslap 48s slaps in true
+Nslap 48s   fetched slap.js?v=a5d70d70c6 at 47.7 s
+Nslap 48s   fetched slaps.mp3?v=669d8f6a at 47.8 s
+Nslap 50s open chest 1.6 karen chest 1.78 slap | heard: ouch_ow:w_ow1 slap_body3 det:robin | 1.2 ms 0.26s x1.06, 58.9 ms 0.37s x1.00, 117.4 ms 0.62s x0.95 | word THWAP! k 0.08 vol 0.45
+Nslap 52s open head 2.4 karen chest 2.54 slap | heard: ouch_ow:w_ow2 slap_body2 det:gull | 0.2 ms 0.26s x0.99, 0.2 ms 0.95s x0.97, 125.2 ms 0.69s x0.98, 421.1 ms 0.37s x1.00 | word SMACK! k 0.29 vol 0.57
+Nslap 54s open chest 3.4 karen chest 3.19 slap | heard: ouch_ow:w_ow1 slap_body5 | 0.2 ms 0.26s x1.00, 0.2 ms 0.95s x0.98, 129.9 ms 0.62s x0.96 | word KER-SLAP! k 0.47 vol 0.68
+Nslap 55s open head 4.5 karen chest 2.98 slap | heard: ouch_ow:w_ow2 slap_body1 | 0.2 ms 0.26s x0.97, 0.3 ms 0.95s x0.96, 126.4 ms 0.69s x0.99 | word CLAP! k 0.41 vol 0.65
+Nslap 56s FIST chest 1.6 MISSED | heard:   | word  k 0.41 vol 0.65
+Nslap 58s open head 2.4 karen head 2.6 slap | heard: ouch_ow:w_ow1 slap_face5 det:drip | 0.2 ms 0.26s x1.01, 0.3 ms 0.95s x1.01, 105.7 ms 0.62s x0.95, 113.3 ms 1.00s x1.00 | word THWAP! k 0.31 vol 0.58
+Nslap 59s open chest 3.4 karen lArmL 3.41 ko | heard: ko ouch_ow:w_long1 slap_body3 | 0.6 ms 0.26s x0.96, 0.6 ms 0.95s x0.94, 114.6 ms 2.24s x0.94 | word WHAPPP! k 0.60 vol 0.76
+Nslap 59s open head 4.5 karen chest 2.98 slap | heard: ouch_ow:w_yelp1 slap_body1 | 0.1 ms 0.26s x1.01, 0.2 ms 0.95s x1.00, 101.9 ms 0.30s x0.99 | word SMACK! k 0.41 vol 0.65
+Nslap 61s open chest 1.6 karen chest 1.78 slap | heard: det:drip ouch_ow:w_gasp1 slap_body5 det:robin | 0.3 ms 0.26s x1.04, 70.8 ms 1.00s x1.00, 108.5 ms 0.59s x0.96 | word SLAP! k 0.08 vol 0.45
+Nslap 62s FIST head 2.4 karen chest 2.46 slap | heard: ouch_ow:w_oof1 slap | 0.5 ms 1.00s x0.78, 0.5 ms 1.00s x1.06, 110.0 ms 0.44s x0.96, 320.2 ms 0.37s x1.00 | word POW! k 0.08 vol 0.45
+Nslap 62s   punch: peak 0.24 loudest tenth -29.1 dB
+Nslap 62s   slap: peak 0.18 loudest tenth -35.3 dB
+Nslap 62s   ko: peak 0.14 loudest tenth -33.2 dB
+Nslap 62s   thwack: peak 0.16 loudest tenth -32.3 dB
+Nslap 62s   smash: peak 0.26 loudest tenth -25.0 dB
+Nslap 62s   face 1 how hard 0.1: peak 0.18 loudest tenth -28.7 dB
+Nslap 62s   face 2 how hard 0.5: peak 0.21 loudest tenth -23.6 dB
+Nslap 62s   face 3 how hard 1: peak 0.41 loudest tenth -19.3 dB
+Nslap 62s   face 4 how hard 1: peak 0.40 loudest tenth -18.5 dB
+Nslap 62s   face 5 how hard 1: peak 0.38 loudest tenth -18.8 dB
+Nslap 62s   body 1 how hard 0.1: peak 0.15 loudest tenth -27.6 dB
+Nslap 62s   body 2 how hard 0.5: peak 0.22 loudest tenth -22.8 dB
+Nslap 62s   body 3 how hard 1: peak 0.44 loudest tenth -19.1 dB
+Nslap 62s   body 4 how hard 1: peak 0.40 loudest tenth -18.8 dB
+Nslap 62s   body 5 how hard 1: peak 0.47 loudest tenth -17.3 dB
+Nslap 62s no errors
