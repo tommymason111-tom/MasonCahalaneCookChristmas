@@ -1,4 +1,0 @@
-sws 35s hedge dots changed %: by the wind in 0.8 s 1.1 by leaning in 0.8 and after 0 [0.6833333333333332,1.4833333333333347]
-sws 39s laurel dots changed %: by the wind in 0.8 s 13.2 by leaning in 8.7 and after 0 [1.9166666666666692,2.716666666666667]
-sws 44s grass dots changed %: by the wind in 0.8 s 0.5 by leaning in 1.4 and after 0 [3.1499999999999986,3.9499999999999957]
-sws 44s PROBLEMS 1 warning sharper: strips could not be checked

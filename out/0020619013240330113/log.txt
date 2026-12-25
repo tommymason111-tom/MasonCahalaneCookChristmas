@@ -1,0 +1,5 @@
+Nchq 81s built
+Nchq 117s console gave up on lisa.hi.tex
+Nchq 148s console gave up on lisa.hi.tex
+Nchq 159s console gave up on lisa.hi.tex
+Nchq 159s console gave up on myrtle.lo.tex

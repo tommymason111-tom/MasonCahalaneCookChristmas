@@ -1,0 +1,52 @@
+cbM2 115s new SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+cbM2 115s new SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+cbM2 115s new SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+cbM2 115s new SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+cbM2 115s new SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+cbM2 115s new SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 116s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36195/__iwer.js:6192:57)
+cbM2 130s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM2 130s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM2 130s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM2 130s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM2 130s new SAYS WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cbM2 130s new SAYS WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cbM2 133s new SAYS WebGL: INVALID_VALUE: texSubImage2D: The source data has been detached.
+cbM2 134s new SAYS WebGL: INVALID_VALUE: texSubImage2D: The source data has been detached.
+cbM2 135s new SAYS [.WebGL-0x367c01d2d600] GL_INVALID_VALUE: glTexStorage2D: One or more image dimensions are not positive.
+cbM2 135s new SAYS [.WebGL-0x367c01d2d600] GL_INVALID_OPERATION: glGenerateMipmap: Texture format does not support mipmap generation.
+cbM2 135s new SAYS [.WebGL-0x367c01d2d600] GL_INVALID_VALUE: glTexStorage2D: One or more image dimensions are not positive.
+cbM2 135s new SAYS [.WebGL-0x367c01d2d600] GL_INVALID_OPERATION: glGenerateMipmap: Texture format does not support mipmap generation.
+cbM2 135s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM2 170s FAILED page.evaluate: Target crashed 
+cbM2 170s PROBLEMS 38 warning WebGL: INVALID_OPERATION: useProgram: program not valid
+   warning WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+   PAGEERR Cannot read properties of null (reading '0')
+   warning WebGL: INVALID_OPERATION: delete: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+   warning WebGL: INVALID_VALUE: texSubImage2D: The source data has been detached.
+   warning [.WebGL-0x367c01d2d600] GL_INVALID_VALUE: glTexStorage2D: One or more image dimensions are not positive.
+   warning [.WebGL-0x367c01d2d600] GL_INVALID_OPERATION: glGenerateMipmap: Texture format does not support mipmap generation.
