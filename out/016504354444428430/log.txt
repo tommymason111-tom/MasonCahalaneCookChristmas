@@ -1,0 +1,2 @@
+fc_4 12s console sharper: strips could not be checked
+fc_4 14s console sharper: strips could not be checked
