@@ -1,0 +1,18 @@
+flS2 10s SAYS sharper: strips could not be checked
+flS2 12s on sunny outer {"x0":-47,"x1":47,"z0":-32,"z1":45} fly {"easy":12,"fast":38,"flat":56} blockers 345 turf 1 cast 8
+flS2 15s jump north from the road, over Nan's row top 11.4 secs 1.7 from [4,11] to [4,3.1,-24] nearest a roof 0
+flS2 17s jump south from the road top 11.6 secs 2 from [4,11] to [4,0,42.5] nearest a roof 99
+flS2 19s jump back from the south gardens top 11.6 secs 2.1 from [9,34.5] to [9,0,-9.6] nearest a roof 0.4
+flS2 21s jump along the road top 11.6 secs 2 from [-20,12] to [23,0,12] nearest a roof 99
+flS2 21s far houses [[-53.9,-44,-33.5,-23.2],[-49.5,-39.6,37.4,47.7],[-32.5,-22.6,37.4,47.7],[-15.4,-5.5,37.4,47.7],[18.7,28.6,37.4,47.7],[35.8,45.7,37.4,47.7]]
+flS2 21s walked at it 37.4 kept at 48 roof there 3.8 beyond any suit 0
+flS2 21s robots can land at 352 of 575 spots, 315 of them outside the usual ground
+flS2 21s out at the end on sunny outer wide at [38,0,12] head [38,1.6,12] blockers 347 sunk [[true,0,14]] shown true
+flS2 22s into another on tinsel outer wide at [38,0,12] head [38,1.6,12] blockers 347 sunk [[true,0,14]] shown true
+flS2 22s off, out at the end on null outer usual at [13.9,0,12.5] head [13.9,1.6,12.5] blockers 341 sunk [[true,-1,-2]] shown false
+flS2 23s in the air over the far gardens on sunny outer wide at [-30,10.8,36] head [-30,12.4,36] blockers 347 sunk [[true,0,14]] shown true
+flS2 23s off in the air on null outer usual at [-13.3,0,12.5] head [-13.3,1.6,12.5] blockers 341 sunk [[true,-1,-2]] shown false
+flS2 24s on again, on the road on sunny outer wide at [-13.3,0,12.5] head [-13.3,1.6,12.5] blockers 347 sunk [[true,0,14]] shown true
+flS2 24s off on the road on null outer usual at [-13.3,0,12.5] head [-13.3,1.6,12.5] blockers 341 sunk [[true,-1,-2]] shown false
+flS2 24s family [["lisa",2.9,-0.7],["joan",2.1,-9.3],["tommy",-7.8,-10.5],["charli",0.8,-13.4],["karen",1.3,-9.8],["paul",6.8,-8.7],["michael",-7.4,-9.7],["sophie",2,-1.5]]
+flS2 25s PROBLEMS 1 warning sharper: strips could not be checked
