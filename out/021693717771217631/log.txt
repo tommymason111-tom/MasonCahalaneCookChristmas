@@ -1,0 +1,7 @@
+mrq8 60s ready {"ok":true,"ms":27030,"n":{"ensuite":["-1.28 1.5 -9.57 0.79 0.58"],"spare":["2.64 1.45 -2.59 0.66 0.7"],"hall":["1.15 1.5 -0.6 0.46 0.66"],"bath":["2.75 1.52 -2.42 0.51 0.6"],"study":["-8.21 1.6 -4.62 1.1 0.72"]},"tw":9,"stand":1.600000023841858,"s":1.0872519868455137,"eyeB":[-0.008,1.467,0.078]}
+mrq8 60s spare:hangtrue:1.6 {"name":"spare","pose":"hangtrue","panes":"2.64 -2.59","on":"spare","bits":4,"away":3.12,"spent":0.32,"tris":35338,"picks":"35338","n":1,"waiting":0,"who":[],"s":1.11,"eyeOff":0,"handOff":[0,0],"bob":-0.01,"root":[2.38,0,-3.82],"head":[2.64,1.6,-4.19],"up":0}
+mrq8 80s bath:wavecost:1.2 {"name":"bath","pose":"wavecost","panes":"2.75 -2.42","on":"bath","bits":3,"away":2.32,"spent":0.32,"tris":35338,"picks":"35338","n":1,"waiting":0,"who":[],"s":1.11,"eyeOff":0,"handOff":[0,0],"bob":-0.01,"root":[2.46,0,-1.07],"head":[2.75,1.6,-1.22],"up":0}
+mrq8 86s drawn {"calls":222,"tris":838400}
+mrq8 90s cost bath {"pageWith":2.9,"pageWithout":2.8,"sendWith":5.8,"sendWithout":6.8,"glass":0.3,"ofThatYou":0.3,"tris":35338}
+mrq8 94s ensuite:familytrue:1.3 {"name":"ensuite","pose":"familytrue","panes":"-1.28 -9.57","on":"ensuite","bits":3,"away":2.52,"spent":0.56,"tris":52972,"picks":"35338 10632 7002","n":3,"waiting":1,"who":["teddy","lisa","tommy"],"s":1.11,"eyeOff":0,"handOff":[0,0],"bob":-0.01,"root":[0.06,0,-8.61],"head":[0.02,1.6,-9.57],"up":0}
+mrq8 105s no errors
