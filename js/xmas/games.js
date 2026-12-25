@@ -299,8 +299,9 @@ export class Fling {
     // the objective line: who's up, your speed (the power) and how far to the line
     const gap = -this.along(p.head);
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
-    if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
-    else if (c && !this.flying) g.hud.objective(`${xr ? `${called(c)}'s up: squeeze the side button to grab them` : `GRAB ${called(c)}!`} (${this.thrown.size + 1} of ${this.queue.length})`);
+    if (holding && xr) g.hud.objective(gap > -0.12 ? 'Run at the white line · Swing, and let go' : 'You\'re over the line! · Go back a bit');      // (on your wrist: only written on when it changes)
+    else if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
+    else if (c && !this.flying) g.hud.objective(`${xr ? `Grab ${called(c)} · Squeeze the side button by them` : `GRAB ${called(c)}!`} (${this.thrown.size + 1} of ${this.queue.length})`);
     if (!xr) g.touch && g.touch.setGrab(this.carry || g.player.flatHolder?.held ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {

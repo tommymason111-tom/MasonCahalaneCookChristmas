@@ -2,7 +2,7 @@
 // how something's done, right by the thing itself (bar_board.js behind the bar, club_boards.js by the darts, the pool table and the rest, home_notes.js at Nan's).
 //
 //   b = new Chalkboard({ into, at: [x, y, z], ry, w, h, name, px, frame, ledge, tilt, back })     at: the middle of its back, against the wall. It faces along ry (0: +z). tilt: leaning out
-//                                                                                               at the top, so it looks down at you; back: how far off the wall its top is then (two struts hold it)
+//                                                                                               at the top, so it looks down at you; back: how far off the wall its top is then (two struts hold it). legs: it's stood on the ground on legs, its middle that high
 //   b.write(key, jobs)     what's on it: a list of (g, W, H, b) => {}, each a bit of the writing (in millimetres from its top left corner). The same key again: nothing's done
 //   b.steps(key, S)        a list with the done ones ticked, and what to do now in big letters. S: { name, list, at (which one's now, from 0), now }
 //   b.howto(key, S)        S: { name, rows: [[big, small]...], foot }: how something's done, a few big lines
@@ -16,16 +16,20 @@ import { quiet } from './vrparts.js';
 
 export const CHALK = { white: '#eeebe2', yellow: '#f6d873', pink: '#f0a3a3', green: '#a6dba0', blue: '#a9d4f5', dim: '#8f958f' };
 const ALL = new Set();
-// (called once a picture by whoever has one: main.js) one bit of one board
+// (called once a picture by whoever has one: main.js) one bit of one board. Anything else that's written on the same way joins in: it has jobs, and step()
+export const join = (b) => ALL.add(b), leave = (b) => ALL.delete(b);
 export function tick() { for (const b of ALL) if (b.jobs.length) { b.step(); return; } }
 
 // a length of moulding: the outline of its end, run round the outside of the board and mitred at the corners
-function frame(w, h, wood, ledge, back, fat = 1) {
+function frame(w, h, wood, ledge, back, fat = 1, legs = 0, tilt = 0) {
   const P = [], N = [], C = [], I = [], c = new THREE.Color(), push = (a, b, d, e, col, k = 1) => { const u = b.clone().sub(a), v = e.clone().sub(a), n = u.cross(v).normalize(), i = P.length / 3; c.set(col); for (const [p, q] of [[a, 1], [b, 0.93], [d, 0.97], [e, 1.04]]) { P.push(p.x, p.y, p.z); N.push(n.x, n.y, n.z); C.push(c.r * k * q, c.g * k * q, c.b * k * q); } I.push(i, i + 1, i + 2, i, i + 2, i + 3); }, V = (x, y, z) => new THREE.Vector3(x, y, z);
   const S = 0.034, prof = [[0, 0], [0, 0.017], [0.006, 0.023], [0.014, 0.0245], [0.024, 0.021], [0.028, 0.0155], [S, 0.0135], [S, 0.0075]].map(p => p.map(v => v * fat)), at = (o, z) => [V(-w / 2 + o, h / 2 - o, z), V(w / 2 - o, h / 2 - o, z), V(w / 2 - o, -h / 2 + o, z), V(-w / 2 + o, -h / 2 + o, z)];      // (how far in from the edge, how far out from the wall)
   for (let i = 0; i < prof.length - 1; i++) { const A = at(...prof[i]), B = at(...prof[i + 1]); for (let s = 0; s < 4; s++) { const e = (s + 1) % 4; push(A[s], B[s], B[e], A[e], wood, (s % 2 ? 0.92 : 1) * (i === 3 ? 1.12 : i > 4 ? 0.72 : 1)); } }
   const box = (x, y, z, a, b, d, col, k = 1) => { const x0 = x - a / 2, x1 = x + a / 2, y0 = y - b / 2, y1 = y + b / 2, z0 = z - d / 2, z1 = z + d / 2; push(V(x0, y0, z1), V(x1, y0, z1), V(x1, y1, z1), V(x0, y1, z1), col, k); push(V(x0, y1, z1), V(x1, y1, z1), V(x1, y1, z0), V(x0, y1, z0), col, k * 1.1); push(V(x0, y0, z0), V(x1, y0, z0), V(x1, y0, z1), V(x0, y0, z1), col, k * 0.6); push(V(x1, y0, z1), V(x1, y0, z0), V(x1, y1, z0), V(x1, y1, z1), col, k * 0.85); push(V(x0, y0, z0), V(x0, y0, z1), V(x0, y1, z1), V(x0, y1, z0), col, k * 0.85); };
   if (back) for (const s of [-1, 1]) box(s * w * 0.36, h / 2 - 0.05, -back / 2, 0.022, 0.03, back, '#3a2b20');
+  // (stood on the grass: its own two sides carry on down to the ground, and two more go out behind it from the top. legs: how high its middle is)
+  if (legs) { const co = Math.cos(tilt), si = Math.sin(tilt), loc = (x, y, z) => V(x, y * co + z * si, z * co - y * si), bar = (a, b, r, col) => { const d = b.clone().sub(a).normalize(), X = V(r, 0, 0), Z = V(1, 0, 0).cross(d).setLength(r * 0.7), c = (p, i, j) => p.clone().addScaledVector(X, i).addScaledVector(Z, j), E = [[-1, 1], [1, 1], [1, -1], [-1, -1]]; for (let i = 0; i < 4; i++) { const [p, q] = E[i], [u, v] = E[(i + 1) % 4]; push(c(a, p, q), c(b, p, q), c(b, u, v), c(a, u, v), col, i ? 0.8 : 1); push(c(a, u, v), c(b, u, v), c(b, p, q), c(a, p, q), col, i ? 0.8 : 1); } };
+    const top = V(0, h / 2 - 0.06, -0.012), wt = top.y * si + top.z * co; for (const s of [-1, 1]) { const x = s * (w / 2 - 0.016); bar(V(x, h / 2 - 0.02, 0), V(x, -legs / co, 0), 0.016, wood); bar(V(x, top.y, top.z), loc(x, -legs, wt - 0.5), 0.014, wood); } box(0, -h / 2 - (legs / co - h / 2) * 0.5, 0, w - 0.05, 0.026, 0.012, wood, 0.9); }
   if (ledge) { const L = w * 0.62, y = -h / 2 + 0.002, X = L / 2; box(0, y, 0.041, L, 0.011, 0.05, wood); box(0, y + 0.009, 0.0635, L, 0.009, 0.006, wood, 0.95);
     // two sticks of chalk and the rubber (a felt pad on a wooden back)
     const stick = (x, z, l, r, col, a) => { const n = 9, co = Math.cos(a), si = Math.sin(a), Y = y + 0.0055 + r; for (let i = 0; i < n; i++) { const p = i / n * Math.PI * 2, q = (i + 1) / n * Math.PI * 2, f = (t, g) => V(x + co * t - si * Math.cos(g) * r, Y + Math.sin(g) * r, z + si * t + co * Math.cos(g) * r); push(f(-l / 2, p), f(-l / 2, q), f(l / 2, q), f(l / 2, p), col, 0.8 + 0.25 * Math.sin((p + q) / 2)); push(f(l / 2, p), f(l / 2, q), V(x + co * l / 2, Y, z + si * l / 2), V(x + co * l / 2, Y, z + si * l / 2), col, 0.9); push(f(-l / 2, q), f(-l / 2, p), V(x - co * l / 2, Y, z - si * l / 2), V(x - co * l / 2, Y, z - si * l / 2), col, 0.9); } };
@@ -34,10 +38,10 @@ function frame(w, h, wood, ledge, back, fat = 1) {
 }
 
 export class Chalkboard {
-  constructor({ into, at, ry = 0, w = 0.9, h = 0.7, name = 'a chalkboard', px = 900, frame: wood = '#6d4526', ledge = true, tilt = 0, back = 0, lit = null, seed = 3 }) {
+  constructor({ into, at, ry = 0, w = 0.9, h = 0.7, name = 'a chalkboard', px = 900, frame: wood = '#6d4526', ledge = true, tilt = 0, back = 0, legs = 0, lit = null, seed = 3 }) {
     this.w = w; this.h = h; this.jobs = []; this.key = null; this.seed = seed; const M = 0.034, iw = this.iw = w - M * 2, ih = this.ih = h - M * 2, G = this.root = new THREE.Group(); G.name = name; G.position.set(...at); G.rotation.order = 'YXZ'; G.rotation.set(tilt, ry, 0);
     const cv = this.cv = document.createElement('canvas'); cv.width = Math.round(iw * px); cv.height = Math.round(ih * px); this.g = cv.getContext('2d', { willReadFrequently: true }); this.k = px / 1000; const t = this.tex = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.keep = true;
-    const s = this.sheet = new THREE.Mesh(new THREE.PlaneGeometry(iw + 0.002, ih + 0.002), new THREE.MeshBasicMaterial({ map: t, color: 0xd8d2c6, toneMapped: false })); s.position.z = 0.0085; const f = this.wood = new THREE.Mesh(frame(w, h, wood, ledge, back), lit || new THREE.MeshLambertMaterial({ vertexColors: true })); this.own = !lit;
+    const s = this.sheet = new THREE.Mesh(new THREE.PlaneGeometry(iw + 0.002, ih + 0.002), new THREE.MeshBasicMaterial({ map: t, color: 0xd8d2c6, toneMapped: false })); s.position.z = 0.0085; const f = this.wood = new THREE.Mesh(frame(w, h, wood, ledge, back, 1, legs, tilt), lit || new THREE.MeshLambertMaterial({ vertexColors: true })); this.own = !lit;
     for (const o of [s, f]) { quiet(o); o.userData.park = true; o.geometry.userData.keep = true; o.raycast = () => {}; o.name = name; G.add(o); } into.add(G); G.updateMatrixWorld(true); G.matrixAutoUpdate = s.matrixAutoUpdate = f.matrixAutoUpdate = false; s.updateMatrix(); f.updateMatrix(); ALL.add(this); this.wipe(); }
   wipe() { const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); slate(g, 0, 0, this.cv.width, this.cv.height, this.seed); }
   // ---- writing on it
