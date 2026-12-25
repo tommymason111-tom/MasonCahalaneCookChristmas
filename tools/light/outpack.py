@@ -3,7 +3,7 @@
 # The weather's in the same pictures, since it costs nothing there: rain down the walls under the sills and splashed up from the ground, green in the damp corners, grit in the gutter, the damp
 # drying off the road in patches. How wet the ground is goes in the pictures' fourth part, and the game shines the sky in it.
 import sys, os, json, glob, io, struct, hashlib, math; import numpy as np; A = sys.argv[1:]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bpy; from out import *; from clean import clean; from PIL import Image, ImageDraw; from scipy import ndimage; from mathutils import Vector
-DIR = A[0]; ROOT = os.path.dirname(os.path.dirname(HERE)); opt = dict(a.split('=') for a in A[1:]); SKYK = float(opt.get('sky', 1.0)); SUNC = np.array([float(v) for v in opt.get('sun', '4.4,3.65,2.8').split(',')], 'f4'); QH, QL, QA = int(opt.get('qh', 80)), int(opt.get('ql', 70)), int(opt.get('qa', 82)); WEAR = float(opt.get('wear', 1))
+DIR = A[0]; ROOT = os.path.dirname(os.path.dirname(HERE)); opt = dict(a.split('=') for a in A[1:]); SKYK = float(opt.get('sky', 0.69)); SUNC = np.array([float(v) for v in opt.get('sun', '5.9,4.85,3.6').split(',')], 'f4'); QH, QL, QA = int(opt.get('qh', 80)), int(opt.get('ql', 70)), int(opt.get('qa', 82)); WEAR = float(opt.get('wear', 1))      # (sky, sun: how much of each, to go with sky.py's: a clear bright morning has a strong sun and a bluer, darker shade)
 srgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.power(np.maximum(v, 1e-9), 1 / 2.4) - 0.055); rng = np.random.default_rng(7)
 def got(name, part): L = sorted(glob.glob(f'{DIR}/{name}_{part}_*.npz')); print('  ', name, part, len(L), 'goes'); return sum(kept(f) for f in L) / len(L)
 def noise(shape, size, b=1.6, seed=0):
