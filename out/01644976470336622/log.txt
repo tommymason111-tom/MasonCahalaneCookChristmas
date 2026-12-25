@@ -29,3 +29,5 @@ pl_b1_s_50_menu 61s  long 6989+302 7705+1374 9079+165 9299+216 9649+644 11147+24
 pl_b1_s_50_menu 61s  gpu {"shaders":112,"texs":216,"geos":288,"heap":288,"peak":0,"now":0}
 pl_b1_s_50_menu 61s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
 pl_b1_s_50_menu 61s  cached [["xm-assets-1",61],["xm-scripts-1",257]] sw true
+pl_b1_s_50_menu 62s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
