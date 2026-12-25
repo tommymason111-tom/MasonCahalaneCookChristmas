@@ -19,16 +19,16 @@
  "made": {
   "assets/made/headset.bin": "adb6d37693",
   "assets/made/scanner.bin": "87338dd73f",
-  "assets/made/suitcase.bin": "9572a9d651",
+  "assets/made/suitcase.bin": "48e922d847",
   "assets/made/tricks.bin": "9ed28b34b9",
-  "assets/made/wood.bin": "fad2cfc556",
+  "assets/made/wood.bin": "4d534003da",
   "assets/made/headset.tex": "1db9e5e53a",
   "assets/made/scanner.tex": "dc726c215a",
   "assets/made/suitcase.tex": "b8c1843366",
   "assets/made/tricks.tex": "b180ebb36f"
  },
  "was": {
-  "tools/gadgets/make.mjs": "5a0c9bed5d",
+  "tools/gadgets/make.mjs": "4a24b7c9f0",
   "tools/gadgets/page.js": "4633109a09",
   "tools/gadgets/tex.py": "ccc585e337",
   "js/xmas/extras/headset_shapes.js": "ed422545f8",
