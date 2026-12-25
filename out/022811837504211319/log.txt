@@ -54,3 +54,504 @@ cfi4 120s a long raid.update: 4.5 ms
     0.215 hero/raid.js:118 places
     0.215 hero/raid.js:44 add
 cfi4 135s till they are all there 588 pictures, up to 8 bad; ms a picture: game 5.90 (usual 5.60, 1in20 9.0, worst 14 15 16 17), of it raid.update 0.90 (usual 0.80, 1in20 1.7, worst 3 4 6 10); draw 8.24 (usual 7.70, 1in20 12.7, worst 17 18 21 23); first six, raid/game: 1/6 1/5 1/6 1/6 1/9 1/5
+cfi4 147s stood there 387 pictures, up to 8 bad; ms a picture: game 7.31 (usual 6.80, 1in20 12.0, worst 21 21 26 28), of it raid.update 1.16 (usual 1.00, 1in20 2.4, worst 5 5 6 8); draw 10.73 (usual 10.10, 1in20 17.2, worst 23 23 25 28); first six, raid/game: 1/6 1/4 1/5 1/4 2/8 1/4
+cfi4 148s stood there, ms a picture; garbage 0.05. Begun by the game:
+    7.190 xmas/main.js:1046 frame
+    0.002 xmas/details.js:156 update
+    0.001 fx.js:45 update
+    0.001 foods.js:719 keepUp
+    0.001 xmas/drive.js:196 update
+    0.001 player.js:801 updateFace
+    0.001 xmas/taps.js:206 update
+    0.001 xmas/antics.js:272 update
+    0.001 player.js:280 update
+    0.001 xmas/main.js:223 wake
+    0.001 xmas/clout.js:36 update
+    0.001 evening.js:114 tick
+cfi4 148s all under raid.update
+    0.496 hero/foe.js:172 update
+    0.298 hero/foe_move.js:52 move
+    0.271 hero/army_air.js:214 update
+    0.241 hero/army_foot.js:80 update
+    0.171 hero/army_air.js:182 self
+    0.137 hero/foe_move.js:117 feet
+    0.115 hero/army_mind.js:27 update
+    0.112 hero/foe.js:167 stepped
+    0.091 hero/raid_mind.js:44 update
+    0.067 hero/army_sound.js:36 sound
+    0.062 hero/raid_sound.js:33 din
+    0.062 hero/raid_mind.js:31 walk
+    0.061 hero/army_air_sound.js:15 set
+    0.057 hero/army.js:22 S.onStep
+    0.053 hero/raid.js:60 F.onStep
+    0.049 hero/foe.js:183 draw
+    0.047 hero/army_air_fly.js:19 fly
+    0.043 xmas/floortop.js:41 top
+    0.043 hero/army_air_boom.js:72 update
+    0.042 hero/army_mind.js:44 range
+    0.041 xmas/floortop.js:29 thick
+    0.040 hero/raid_mind.js:80 come
+    0.039  createGain
+    0.036  setTargetAtTime
+    0.028 hero/raid_sound.js:13 step
+    0.027 hero/raid.js:82 folk
+    0.027 hero/raid_powers.js:154 update
+    0.027 hero/raid_mind.js:39 slide
+    0.026 hero/army.js:58 update
+    0.024 hero/army_air_sound.js:4 put
+    0.023 xmas/lean.js:23 stop
+    0.023 hero/raid.js:83 solid
+    0.022 hero/foe.js:180 breath
+    0.021 hero/foe_mesh.js:147 add
+    0.021 hero/army_sound.js:28 step
+    0.021 hero/army_air_shots.js:21 update
+    0.021 hero/raid_powers.js:173 point
+    0.019 hero/fx.js:26 glow
+    0.019 lib/build/three.module.js:8729 setStyle
+    0.018 hero/foe.js:35 floor
+    0.018 hero/foe.js:171 look
+    0.018 hero/round.js:67 lead
+    0.018 hero/army_air.js:78 place
+    0.017  createPanner
+    0.017 hero/army_air.js:199 trail
+    0.017  connect
+    0.017 hero/raid_sound.js:5 tone
+    0.016 hero/army_foot.js:32 look
+    0.016 xmas/floortop.js:19 make
+    0.016 hero/raid_sound.js:6 air
+    0.015 hero/army_air_fly.js:50 jet
+    0.015 xmas/lean.js:29 house
+    0.015 hero/army_air_fly.js:24 heli
+    0.014 hero/foe_move.js:112 place
+    0.014 hero/foe_move.js:113 hang
+    0.013 hero/army_shots.js:49 update
+    0.013 lib/build/three.module.js:3563 setFromAxisAngle
+    0.012 hero/foe_move.js:104 grip
+    0.011 hero/raid_mind.js:100 wing
+    0.011 hero/raid_sound.js:8 metal
+    0.010 hero/foe.js:149 self
+    0.010  setTimeout
+    0.010 hero/raid_mind.js:23 me
+    0.010  createOscillator
+    0.010 hero/army_sound.js:5 tone
+    0.010 hero/army_air.js:101 keep
+    0.009  createBiquadFilter
+    0.009 hero/army_air.js:219 draw
+    0.009 hero/foe_mesh.js:150 end
+    0.008 perf.js:176 nearBlockers
+    0.008 hero/raid.js:46 noise
+    0.008 hero/army_foot_moves.js:32 walk
+    0.008 hero/army_foot.js:25 boots
+    0.008 xmas/solid.js:64 flats
+    0.007 hero/foe_shape.js:18 at
+    0.007 hero/foe_move.js:46 bones
+    0.007 hero/army_foot.js:79 self
+    0.007 hero/army_air.js:99 gap
+    0.007 lib/build/three.module.js:3476 copy
+    0.007 hero/raid_mind.js:20 din
+cfi4 148s all of it
+    18.014  -
+    18.014 lib/build/three.module.js:13612 onAnimationFrame
+    18.014  (root)
+    10.801 early.js:21 R.render
+    10.795 stereo.js:88 renderer.render
+    10.789 lightvol.js:56 renderer.render
+    10.785 lib/build/three.module.js:29998 WebGLRenderer.render
+    10.047 lib/build/three.module.js:27797 onAnimationFrame
+    10.047 localhost:46375/__iwer.js:6134 onDeviceFrame
+    7.967 lib/build/three.module.js:29961 onAnimationFrame
+    7.213 xmas/main.js:439 sim
+    7.190 xmas/main.js:1046 frame
+    5.084 stereo.js:70 renderer.renderBufferDirect
+    4.954 occlude.js:196 hides
+    4.816 lib/build/three.module.js:30298 renderScene
+    4.808 lib/build/three.module.js:30446 renderObjects
+    4.713 lib/build/three.module.js:30469 renderObject
+    4.593 lib/build/three.module.js:29609 WebGLRenderer.renderBufferDirect
+    3.065 lib/build/three.module.js:30647 setProgram
+    2.801 xmas/main.js:1023 updateCast
+    2.728 character.js:480 update
+    2.724 xmas/ouch.js:99 c.update
+    2.289 lib/build/three.module.js:7811 updateMatrixWorld
+    2.126 still.js:29 scene.updateMatrixWorld
+    1.794 quality.js:503 sm.render
+    1.481 lib/build/three.module.js:30184 projectObject
+    1.395 hero/hero.js:157 update
+    1.260 lib/build/three.module.js:19366 upload
+    1.210 quality.js:471 drawCasters
+    1.209 quality.js:502 base
+    1.204 lib/build/three.module.js:22381 WebGLShadowMap.render
+    1.185 still.js:26 Ragdoll.sync
+    1.163 bodyquick.js:79 sync
+    1.139 lib/build/three.module.js:22640 renderObject
+    1.073  o.<computed>
+    1.065 hero/raid.js:151 update
+    1.009 lib/build/three.module.js:7803 updateMatrix
+    0.895 lib/build/three.module.js:19350 setValue
+    0.831 motion.js:282 F.update
+    0.790 lib/build/three.module.js:18104 update
+    0.750 rig.js:916 update
+    0.665 lib/build/three.module.js:15263 setup
+    0.552 lib/build/three.module.js:18794 setValueT1
+    0.548 quiet.js:40 T.setTexture2D
+    0.533 quality.js:459 sortCasters
+    0.508 lib/build/three.module.js:6301 multiplyMatrices
+    0.501 lib/build/three.module.js:7773 traverseVisible
+    0.501 player.js:280 update
+    0.496 hero/foe.js:172 update
+    0.464 lib/build/three.module.js:19240 setValue
+    0.444 gait.js:176 update
+    0.432 quiet.js:29 m4
+    0.419 stereo.js:42 f
+    0.415 stereo.js:94 scene.onBeforeRender
+    0.410 quiet.js:21 v3
+    0.398 lib/build/three.module.js:13833 update
+    0.394 character.js:321 setIdlePose
+    0.392 still.js:24 person
+    0.389 hemquick.js:6 Rig.hemStep
+    0.364 lib/build/three.module.js:7851 updateWorldMatrix
+    0.358 lib/build/three.module.js:17640 update
+    0.344 lib/build/three.module.js:15308 bindVertexArrayObject
+    0.341  bindVertexArray
+    0.338 stereo.js:31 look
+    0.333 xmas/details.js:156 update
+    0.329 lib/build/three.module.js:23648 bindTexture
+    0.326  uniformMatrix4fv
+    0.298 stereo.js:77 begin
+    0.298 hero/foe_move.js:52 move
+    0.295 extras/extras.js:52 update
+    0.292 occlude.js:98 begin
+    0.291 xmas/loose.js:230 update
+    0.288 xmas/loose.js:95 updateMovers
+    0.287 lib/build/three.module.js:27980 refreshMaterialUniforms
+    0.281 occlude.js:207 look
+    0.277 lib/build/three.module.js:24770 setTexture2D
+    0.271 hero/army_air.js:214 update
+    0.269 lib/build/three.module.js:13499 intersectsObject
+    0.265 quiet.js:34 send
+    0.256 lib/build/three.module.js:28060 refreshUniformsCommon
+    0.241 hero/army_foot.js:80 update
+    0.234  uniform3fv
+    0.228 xmas/reach.js:202 -
+    0.227 quality.js:461 -
+    0.220 xmas/reach.js:173 find
+    0.218 xmas/teddy.js:374 update
+    0.207 gait.js:255 advance
+    0.205  bindTexture
+    0.191 lib/build/three.module.js:13732 updateBuffer
+    0.187 lib/build/three.module.js:33215 update
+cfi4 148s themselves
+    1.172 lib/build/three.module.js:7811 updateMatrixWorld
+    1.009 lib/build/three.module.js:7803 updateMatrix
+    0.524 lib/build/three.module.js:30184 projectObject
+    0.508 lib/build/three.module.js:6301 multiplyMatrices
+    0.341  bindVertexArray
+    0.326  uniformMatrix4fv
+    0.274 lib/build/three.module.js:7773 traverseVisible
+    0.251 lib/build/three.module.js:30647 setProgram
+    0.249 lib/build/three.module.js:29609 WebGLRenderer.renderBufferDirect
+    0.243 lib/build/three.module.js:13499 intersectsObject
+    0.234  uniform3fv
+    0.226 character.js:480 update
+    0.207 lib/build/three.module.js:13833 update
+    0.205  bindTexture
+    0.193 lib/build/three.module.js:19350 setValue
+    0.182 lib/build/three.module.js:28060 refreshUniformsCommon
+    0.176 quiet.js:21 v3
+    0.168 lib/build/three.module.js:30469 renderObject
+    0.163 occlude.js:144 lay
+    0.162 rig.js:916 update
+    0.158 hemquick.js:6 Rig.hemStep
+    0.154 quality.js:439 whereIs
+    0.150  texSubImage2D
+    0.148 lib/build/three.module.js:19240 setValue
+    0.143 lib/build/three.module.js:7851 updateWorldMatrix
+    0.136 quiet.js:29 m4
+    0.128 lib/build/three.module.js:19366 upload
+    0.125 lib/build/three.module.js:21275 get
+    0.123 lib/build/three.module.js:7100 setFromQuaternion
+    0.115 lib/build/three.module.js:15320 getBindingState
+    0.112 lib/build/three.module.js:18104 update
+    0.108  bufferSubData
+    0.106 quiet.js:17 v1
+    0.104 lib/build/three.module.js:15387 needsUpdate
+    0.103 occlude.js:207 look
+    0.100 gait.js:255 advance
+    0.097 occlude.js:164 hidesBox
+    0.096 xmas/ouch.js:99 c.update
+    0.096 xmas/main.js:1046 frame
+    0.093 lib/build/three.module.js:30446 renderObjects
+    0.092 bodyquick.js:79 sync
+    0.087 hemquick.js:76 hangs
+    0.083 occlude.js:98 begin
+    0.079 lib/build/three.module.js:23490 setMaterial
+    0.077 hero/foe.js:172 update
+    0.076 lib/build/three.module.js:27951 refreshTransformUniform
+    0.074 hero/foe_move.js:52 move
+    0.074 lib/build/three.module.js:3476 copy
+    0.071  useProgram
+    0.070  activeTexture
+    0.070 lib/dist/cannon-es.js:12553 internalStep
+    0.070 xmas/floortop.js:29 thick
+    0.069 quality.js:461 -
+    0.066 extras/extras.js:52 update
+    0.066 ragdoll.js:1870 aim
+    0.065 xmas/reach.js:111 oneThing
+    0.064 lib/build/three.module.js:1648 convert
+    0.064 xmas/main.js:1023 updateCast
+    0.063  bindBuffer
+    0.062  uniform1fv
+cfi4 160s firing 367 pictures, up to 9 bad; ms a picture: game 7.56 (usual 6.60, 1in20 13.8, worst 20 21 23 46), of it raid.update 1.05 (usual 0.90, 1in20 2.1, worst 5 5 5 8); draw 11.88 (usual 10.70, 1in20 18.5, worst 27 28 33 33); first six, raid/game: 1/6 3/7 1/8 1/5 1/6 1/5
+cfi4 160s firing, ms a picture; garbage 0.14. Begun by the game:
+    7.363 xmas/main.js:1046 frame
+    0.005 xmas/main.js:223 wake
+    0.003 lightvol.js:123 inside
+    0.001 fx.js:45 update
+    0.001 xmas/antics.js:272 update
+    0.001 hero/body.js:57 move
+    0.001 xmas/main.js:1011 keepInside
+    0.001 hero/flow.js:18 update
+    0.001 physics.js:118 step
+    0.001 xmas/mumcalls.js:59 update
+    0.001 lib/build/three.module.js:6684 decompose
+    0.001 extras/extras.js:52 update
+    0.001 player.js:801 updateFace
+    0.001 xmas/brawl.js:55 Brawl.N.update
+    0.001 xmas/carols.js:79 update
+    0.001 xmas/main.js:1310 comfortTick
+    0.001 xmas/nantalk.js:58 update
+    0.001 xmas/loose.js:230 update
+cfi4 160s all under raid.update
+    0.423 hero/foe.js:172 update
+    0.265 hero/foe_move.js:52 move
+    0.206 hero/army_foot.js:80 update
+    0.189 hero/army_air.js:214 update
+    0.132 hero/army_air.js:182 self
+    0.126 hero/foe_move.js:117 feet
+    0.116 hero/raid_mind.js:44 update
+    0.104 hero/army_mind.js:27 update
+    0.098 hero/foe.js:167 stepped
+    0.082 hero/raid_mind.js:31 walk
+    0.065 hero/army_sound.js:36 sound
+    0.060 hero/army_air_sound.js:15 set
+    0.057 hero/raid_sound.js:33 din
+    0.055 hero/army.js:22 S.onStep
+    0.050 hero/foe.js:183 draw
+    0.047 hero/raid_mind.js:39 slide
+    0.043 hero/raid.js:60 F.onStep
+    0.042 hero/army_mind.js:44 range
+    0.042 hero/army_air_fly.js:19 fly
+    0.041 hero/raid_mind.js:80 come
+    0.040 xmas/lean.js:23 stop
+    0.039 hero/raid.js:83 solid
+    0.031  createGain
+    0.031  setTargetAtTime
+    0.028 hero/foe_mesh.js:147 add
+    0.028 xmas/floortop.js:41 top
+    0.028 xmas/lean.js:29 house
+    0.027 hero/raid_sound.js:13 step
+    0.026 hero/foe.js:171 look
+    0.024  createPanner
+    0.024 hero/army_air_sound.js:4 put
+    0.023 hero/raid_powers.js:154 update
+    0.022 xmas/floortop.js:29 thick
+    0.021 hero/army.js:58 update
+    0.021 hero/army_air_fly.js:50 jet
+    0.019 lib/build/three.module.js:3563 setFromAxisAngle
+    0.018 hero/raid_powers.js:173 point
+    0.018 hero/raid_sound.js:5 tone
+    0.017 hero/army_sound.js:28 step
+    0.016 hero/army_air_boom.js:72 update
+    0.016 hero/army_foot.js:32 look
+    0.015 hero/army_air.js:78 place
+    0.015 hero/foe_loose.js:21 update
+    0.015 hero/raid.js:46 noise
+    0.015 hero/raid_mind.js:100 wing
+    0.014 hero/army_sound.js:6 air
+    0.014 hero/army_air.js:219 draw
+    0.013 hero/raid.js:82 folk
+    0.013 hero/raid_sound.js:6 air
+    0.012 xmas/floortop.js:19 make
+    0.012 hero/round.js:67 lead
+    0.012 hero/foe_move.js:113 hang
+    0.012 hero/raid_mind.js:20 din
+    0.011 hero/army_air.js:61 reaching
+    0.010 hero/raid_sound.js:8 metal
+    0.010 hero/foe_shape.js:18 at
+    0.009 hero/foe_mesh.js:150 end
+    0.009  connect
+    0.009  createOscillator
+    0.009 hero/foe_move.js:112 place
+    0.009 hero/foe.js:180 breath
+    0.009 hero/foe_shape.js:18 all
+    0.009 hero/army_foot_shape.js:15 at
+    0.008 hero/foe.js:35 floor
+    0.008 xmas/solid.js:64 flats
+    0.007 hero/army_air.js:199 trail
+    0.007 perf.js:176 nearBlockers
+    0.007  setTimeout
+    0.007 lib/build/three.module.js:8633 set
+    0.007 hero/foe.js:149 self
+    0.007 hero/fx.js:26 glow
+    0.007 hero/army.js:41 machine
+    0.007 hero/army_air_fly.js:24 heli
+    0.006 hero/army_foot.js:25 boots
+    0.006  createBufferSource
+    0.006 lib/build/three.module.js:3787 multiplyQuaternions
+    0.006  createBiquadFilter
+    0.006 lib/build/three.module.js:8729 setStyle
+    0.006 hero/army_sound.js:5 tone
+    0.006 levels/tewkes.js:368 room.floorAt
+cfi4 160s all of it
+    19.356  -
+    19.356 lib/build/three.module.js:13612 onAnimationFrame
+    19.356  (root)
+    11.957 early.js:21 R.render
+    11.939 stereo.js:88 renderer.render
+    11.934 lightvol.js:56 renderer.render
+    11.927 lib/build/three.module.js:29998 WebGLRenderer.render
+    10.665 lib/build/three.module.js:27797 onAnimationFrame
+    10.665 localhost:46375/__iwer.js:6134 onDeviceFrame
+    8.691 lib/build/three.module.js:29961 onAnimationFrame
+    7.399 xmas/main.js:439 sim
+    7.363 xmas/main.js:1046 frame
+    6.049 stereo.js:70 renderer.renderBufferDirect
+    5.941 occlude.js:196 hides
+    5.622 lib/build/three.module.js:30298 renderScene
+    5.617 lib/build/three.module.js:30446 renderObjects
+    5.583 lib/build/three.module.js:29609 WebGLRenderer.renderBufferDirect
+    5.513 lib/build/three.module.js:30469 renderObject
+    3.707 lib/build/three.module.js:30647 setProgram
+    2.813 character.js:480 update
+    2.798 xmas/main.js:1023 updateCast
+    2.756 xmas/ouch.js:99 c.update
+    2.317 lib/build/three.module.js:7811 updateMatrixWorld
+    2.199 still.js:29 scene.updateMatrixWorld
+    1.998 quality.js:503 sm.render
+    1.569 lib/build/three.module.js:30184 projectObject
+    1.538 lib/build/three.module.js:19366 upload
+    1.491 hero/hero.js:157 update
+    1.433 quality.js:471 drawCasters
+    1.428 quality.js:502 base
+    1.427 lib/build/three.module.js:22381 WebGLShadowMap.render
+    1.350 lib/build/three.module.js:22640 renderObject
+    1.257 still.js:26 Ragdoll.sync
+    1.240 bodyquick.js:79 sync
+    1.123 lib/build/three.module.js:19350 setValue
+    0.998 lib/build/three.module.js:7803 updateMatrix
+    0.943  o.<computed>
+    0.920 hero/raid.js:151 update
+    0.861 lib/build/three.module.js:18104 update
+    0.856 motion.js:282 F.update
+    0.839 lib/build/three.module.js:15263 setup
+    0.817 quiet.js:40 T.setTexture2D
+    0.792 lib/build/three.module.js:18794 setValueT1
+    0.755 rig.js:916 update
+    0.601 lib/build/three.module.js:6301 multiplyMatrices
+    0.558 lib/build/three.module.js:19240 setValue
+    0.541 lib/build/three.module.js:23648 bindTexture
+    0.529 gait.js:176 update
+    0.512 quality.js:459 sortCasters
+    0.499 quiet.js:29 m4
+    0.497 stereo.js:42 f
+    0.495 quiet.js:21 v3
+    0.475 lib/build/three.module.js:13833 update
+    0.466 lib/build/three.module.js:7773 traverseVisible
+    0.456 lib/build/three.module.js:17640 update
+    0.454 lib/build/three.module.js:24770 setTexture2D
+    0.443 player.js:280 update
+    0.434 character.js:321 setIdlePose
+    0.426  uniformMatrix4fv
+    0.424 hero/foe.js:172 update
+    0.413 still.js:24 person
+    0.406 lib/build/three.module.js:15308 bindVertexArrayObject
+    0.400 stereo.js:31 look
+    0.400 hemquick.js:6 Rig.hemStep
+    0.399  bindVertexArray
+    0.381 stereo.js:94 scene.onBeforeRender
+    0.367 hero/hero.js:169 guard
+    0.362 lib/build/three.module.js:27980 refreshMaterialUniforms
+    0.360 xmas/loose.js:230 update
+    0.359 xmas/loose.js:95 updateMovers
+    0.357 lib/build/three.module.js:7851 updateWorldMatrix
+    0.353 quiet.js:34 send
+    0.327  bindTexture
+    0.322 xmas/details.js:156 update
+    0.318 stereo.js:77 begin
+    0.312 occlude.js:98 begin
+    0.305 lib/build/three.module.js:28060 refreshUniformsCommon
+    0.285 occlude.js:207 look
+    0.274  uniform3fv
+    0.265 hero/foe_move.js:52 move
+    0.245 lib/build/three.module.js:13499 intersectsObject
+    0.243 xmas/teddy.js:374 update
+    0.233 lib/build/three.module.js:13732 updateBuffer
+    0.218 hero/mighty.js:29 update
+    0.214 bodyquick.js:45 animate
+    0.211 gait.js:255 advance
+    0.207 lib/build/three.module.js:23490 setMaterial
+    0.206 lib/build/three.module.js:17791 render
+    0.206 hero/army_foot.js:80 update
+    0.196 lib/build/three.module.js:15320 getBindingState
+cfi4 160s themselves
+    1.168 lib/build/three.module.js:7811 updateMatrixWorld
+    0.998 lib/build/three.module.js:7803 updateMatrix
+    0.601 lib/build/three.module.js:6301 multiplyMatrices
+    0.576 lib/build/three.module.js:30184 projectObject
+    0.426  uniformMatrix4fv
+    0.399  bindVertexArray
+    0.327  bindTexture
+    0.274  uniform3fv
+    0.269 lib/build/three.module.js:7773 traverseVisible
+    0.258 lib/build/three.module.js:30647 setProgram
+    0.256 lib/build/three.module.js:29609 WebGLRenderer.renderBufferDirect
+    0.241 lib/build/three.module.js:28060 refreshUniformsCommon
+    0.239 lib/build/three.module.js:13833 update
+    0.226 lib/build/three.module.js:13499 intersectsObject
+    0.223 quiet.js:21 v3
+    0.204 lib/build/three.module.js:19350 setValue
+    0.188  texSubImage2D
+    0.185 character.js:480 update
+    0.173 rig.js:916 update
+    0.164  activeTexture
+    0.164 xmas/main.js:1046 frame
+    0.160 occlude.js:144 lay
+    0.154 quality.js:439 whereIs
+    0.151 quiet.js:17 v1
+    0.148  bufferSubData
+    0.147 lib/build/three.module.js:15387 needsUpdate
+    0.146 lib/build/three.module.js:19240 setValue
+    0.146 hemquick.js:6 Rig.hemStep
+    0.139 lib/build/three.module.js:15320 getBindingState
+    0.137 lib/build/three.module.js:7851 updateWorldMatrix
+    0.129 lib/build/three.module.js:30469 renderObject
+    0.127 bodyquick.js:79 sync
+    0.127 lib/build/three.module.js:19366 upload
+    0.124 lib/build/three.module.js:7100 setFromQuaternion
+    0.122  viewport
+    0.120 lib/build/three.module.js:18104 update
+    0.116 quiet.js:29 m4
+    0.115 gait.js:255 advance
+    0.111 lib/build/three.module.js:21275 get
+    0.110 occlude.js:207 look
+    0.108 occlude.js:164 hidesBox
+    0.097 xmas/floortop.js:29 thick
+    0.096 lib/build/three.module.js:30446 renderObjects
+    0.092  useProgram
+    0.083 lib/build/three.module.js:23490 setMaterial
+    0.081 hero/foe_move.js:52 move
+    0.079 occlude.js:98 begin
+    0.078 quiet.js:7 two
+    0.076 hemquick.js:76 hangs
+    0.076 xmas/loose.js:95 updateMovers
+    0.075 lib/build/three.module.js:3476 copy
+    0.069 xmas/ouch.js:99 c.update
+    0.069 lib/build/three.module.js:27951 refreshTransformUniform
+    0.068 lib/build/three.module.js:7221 test
+    0.068 perf.js:176 nearBlockers
+    0.067 lib/build/three.module.js:1648 convert
+    0.065 levels/tewkes.js:319 room.update
+    0.064 lib/build/three.module.js:18309 flatten
+    0.062 motion.js:282 F.update
+    0.061 lib/dist/cannon-es.js:12553 internalStep
+cfi4 160s PROBLEMS 1 warning sharper: strips could not be checked
