@@ -1,0 +1,11 @@
+// node run.cjs PAGE(query incl) SCRIPT.js [args]: opens a page of the worktree in a small browser and hands it to the script
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const root = process.env.ROOT || '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/suits', LIB = '/tmp/claude-0/-home-user/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/libs', types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.wasm': 'application/wasm' };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); const f = p.startsWith('/__w/') ? __dirname + p.slice(4) : root + p; fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); r.end(b); }); });
+srv.listen(0, async () => { let code = 0; const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); try {
+  const [W, H] = (process.env.SIZE || '900x1200').split('x').map(Number), pg = await b.newPage({ viewport: { width: W, height: H } });
+  await pg.route('https://cdn.jsdelivr.net/**', (rt) => { const m = rt.request().url().match(/(three|cannon-es|meshoptimizer)@[\d.]+\/(.*)$/), d = { three: 'three-0.170.0', 'cannon-es': 'cannon-es-0.20.0', meshoptimizer: 'meshoptimizer' }; return m ? rt.fulfill({ path: `${LIB}/${d[m[1]]}/package/${m[2]}`, contentType: 'text/javascript' }) : rt.abort(); });
+  pg.on('pageerror', e => console.log('ERR', (e.stack || String(e)).slice(0, 900))); pg.on('console', m => { const t = m.text(); if (!/GPU stall|404|parallel/.test(t)) console.log(m.type() + ': ' + t.slice(0, 1500)); });
+  await pg.goto(`http://localhost:${srv.address().port}/${process.argv[2]}`); await pg.waitForFunction(() => window.READY || window.FAILED, null, { timeout: 100000, polling: 200 }); const f = await pg.evaluate(() => window.FAILED); if (f) throw new Error(f);
+  await require(path.resolve(process.argv[3]))({ pg, args: process.argv.slice(4), fs, here: __dirname });
+ } catch (e) { console.log('FAILED', e.message.slice(0, 600)); code = 1; } await b.close(); srv.close(); process.exit(code); });
