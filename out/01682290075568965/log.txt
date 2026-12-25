@@ -1,0 +1,35 @@
+lg2_first5road 9s SAYS sharper: strips could not be checked
+lg2_first5road 31s there 163 programs, used 106
+lg2_first5road 51s ANS 
+out pistol | WAS THERE | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | differs: 
+out raygun | WAS THERE | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | differs: 
+shot minigun | WAS THERE | ShaderMaterial | ShaderMaterial  gun red hot Mesh gun gn_mini_barrels   light | differs: 
+NAMES LOOKED UP LATE
+UP
+out pistol | texSubImage2D | 10659k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out pistol | texSubImage2D | 1777k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out pistol | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 9k |  | 7.9 ms | MeshDepthMaterial   SkinnedMesh    light
+shot pistol | texSubImage2D | 9k |  | 2.2 ms | MeshDepthMaterial   SkinnedMesh    light
+shot pistol | texSubImage2D | 10659k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 1777k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 0k |  | 2.4 ms | MeshDepthMaterial  door-batch Mesh   batch light+sh
+out ak | texSubImage2D | 0k |  | 1.4 ms | MeshDepthMaterial  mover-batch Mesh   batch light+sh
+shot ak | texSubImage2D | 10659k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out raygun | texSubImage2D | 10659k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out raygun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out raygun | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 10659k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 1777k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 3553k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 10659k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 10659k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out rpg | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+lg2_first5road 51s PROBLEMS 1 warning sharper: strips could not be checked

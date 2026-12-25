@@ -1,9 +1,0 @@
-an_iphone_sandybay 25s kinds in: 1 2 3 stage 9
-an_iphone_sandybay 25s   kind 2 ready 1: ms 12 own 5 drawing 7, compile 3.6 | shapes 0 | shaders 138:lambert,highp,srgb,f 139:lambert,highp,srgb,f
-an_iphone_sandybay 25s   kind 2 ready 28: ms 18 own 4 drawing 14,  | shapes 1 | shaders 140:depth,highp,srgb-lin
-an_iphone_sandybay 25s   kind 2 ready 81: ms 8 own 4 drawing 4, compile 2.1 | shapes 0 | shaders 141:lambert,highp,srgb,f 142:41,42,highp,srgb,fal 143:43,44,highp,srgb,fal
-an_iphone_sandybay 25s kind 2 : quiet pictures most 15, getting ready 18 pictures, most 22; the knock 2.2 + its picture 15 = 17 ms
-an_iphone_sandybay 25s   kind 1 ready 25: ms 9 own 5 drawing 4, K.update 2.0, compile 1.0 | shapes 0 | shaders 145:45,46,highp,srgb,fal
-an_iphone_sandybay 25s kind 1 : quiet pictures most 11, getting ready 18 pictures, most 20; the knock 0.7 + its picture 12 = 13 ms
-an_iphone_sandybay 25s kind 3 : quiet pictures most 18, getting ready 18 pictures, most 23; the knock 0.5 + its picture 13 = 13 ms
-an_iphone_sandybay 25s PROBLEMS 1 warning sharper: strips could not be checked
