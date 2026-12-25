@@ -15,3 +15,4 @@ fvN_quest 333s console gave up on mirrors.hi.tex?v=a741bb902e
 fvN_quest 353s console gave up on sandybay.hi.tex?v=2b33c33f9a
 fvN_quest 359s 1 tewkes picture 22213 turned 31252 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":1114,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":371,"textures":318}}
 fvN_quest 360s console gave up on tewkes.hi.tex?v=1471cbb98f
+fvN_quest 504s console the door: open without waiting any longer for getting ready
