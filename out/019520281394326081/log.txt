@@ -1,0 +1,15 @@
+cm_ni1 8s SAYS sharper: strips could not be checked
+cm_ni1 8s SAYS sharper: strips could not be checked
+cm_ni1 36s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":false}
+cm_ni1 54s stood: 144 pictures; work middle 10.1 1in20 14.0 worst 22; gap middle 20 1in20 31 worst 39; over 20 ms of work: 2
+cm_ni1 54s grab: 83 pictures; work middle 12.0 1in20 15.1 worst 23; gap middle 21 1in20 27 worst 35; over 20 ms of work: 1
+cm_ni1 54s thrown: 405 pictures; work middle 11.7 1in20 16.4 worst 30; gap middle 21 1in20 27 worst 44; over 20 ms of work: 3
+cm_ni1 54s after: 126 pictures; work middle 11.7 1in20 16.1 worst 20; gap middle 21 1in20 27 worst 33; over 20 ms of work: 0
+cm_ni1 54s physics alone, ms a step: grab average 0.61 1in100 2.4 worst 2.6; thrown average 0.62 1in100 1.5 worst 4.6; after average 0.52 1in100 1.1 worst 1.1
+cm_ni1 54s stood: 267 steps; worst: 0.3 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.1), 0.2 ms (0 sums, 0 touching, solving 0.1), 0.2 ms (0 sums, 0 touching, solving 0.0); most sums 0
+cm_ni1 54s grab: 162 steps; worst: 2.6 ms (165 sums, 5 touching, solving 0.6), 2.4 ms (180 sums, 10 touching, solving 0.6), 1.5 ms (165 sums, 5 touching, solving 0.6), 1.5 ms (165 sums, 5 touching, solving 0.4), 1.5 ms (162 sums, 4 touching, solving 0.5); most sums 186
+cm_ni1 54s thrown: 778 steps; worst: 4.6 ms (204 sums, 18 touching, solving 0.2), 3.5 ms (189 sums, 13 touching, solving 0.2), 3.1 ms (216 sums, 22 touching, solving 0.2), 2.4 ms (192 sums, 14 touching, solving 1.8), 1.7 ms (234 sums, 28 touching, solving 0.3); most sums 288
+cm_ni1 54s after: 255 steps; worst: 1.1 ms (252 sums, 34 touching, solving 0.3), 1.1 ms (210 sums, 20 touching, solving 0.2), 1.1 ms (237 sums, 29 touching, solving 0.3), 1.0 ms (210 sums, 20 touching, solving 0.3), 1.0 ms (225 sums, 25 touching, solving 0.3); most sums 252
+cm_ni1 54s nearest two 0.64 m apart, furthest from the middle 0.97
+cm_ni1 54s most down at once 3 of the family; most of the others down at once 0
+cm_ni1 54s PROBLEMS 2 warning sharper: strips could not be checked
