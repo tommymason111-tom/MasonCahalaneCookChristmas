@@ -1,0 +1,15 @@
+O2q 60s in ["mighty","powers true","in false","count Starting in 3 150.0 0 x0 wave 0 wait 44.0 fight false L  due 0 mighty walk up 0.0","no board yet"]
+O2q 61s indoors [[-5.15,-17.050000000000004],"in true","wait Go outside to start 150.0 0 x0 wave 0 wait 40.0 fight false L  due 0 mighty walk up 0.0",null]
+O2q 62s outside [["0.0 waitGet ready","0.9 countStarting in 3","1.9 countStarting in 2","2.9 countStarting in 1","3.9 run"],"first down 2.9 s after go","run  147.1 0 x0 wave 1 wait -0.0 fight true L walker:land due 0 mighty walk up 0.0","round count,round count,round count,round count,round go"]
+O2q 64s beaten ["walker smash done +100 x1","next lot 5.6 s after","run  141.4 100 x0 wave 2 wait -0.0 fight true L  due 2 mighty walk up 0.0","theirs false","walker cut STILL UP +0 x0","walker smash done +100 x1","run  137.4 200 x1 wave 2 wait -0.0 fight true L walker:look due 0 mighty walk up 0.0"]
+O2q 73s another suit ["run  135.5 200 x1 wave 2 wait -0.0 fight true L walker:come due 0 mighty walk up 0.0","sunny","run  135.0 200 x1 wave 2 wait -0.0 fight true L walker:go due 0 sunny walk up 0.0"]
+O2q 76s THE ARMY army here after 7.2 s: truck more 4 | n 1 | score 15100 | 9 kinds | ["Clatterjack 4","Shield 1","Squad 3","Truck 1","Jet 2","Soldier 2","Helicopter 1","Whirrjack 1","Thumpjack 1"] | rows [["Jets",2],["Helicopter",1],["Clatterjacks",4],["Truck",1],["Thumpjack",1],["Others",7],["Best run","13 in a row"],["For style","+100"]]
+O2q 77s TIME about shield+heli+jet+truck+shield+soldier+squad | board up after 0.3 s | power 1 | score kept | arrow false | rows [["Jets",2],["Helicopter",1],["Clatterjacks",4],["Truck",1],["Thumpjack",1],["Others",7],["Best run","13 in a row"],["For style","+100"]] | New best!
+O2q 79s go again [["hot 0","beam true"],"count Starting in 3 150.0 0 x0 wave 2 wait 2.0 fight false L heli:come+jet:come+truck:come+shield:leave+soldier:leave+squad:leave due 0 sunny walk up 0.0"]
+O2q 80s AGAIN 6 still going; go after 2.1 s, first down 2.9 s after that, score 0, n 0, last lot gone by 5.0
+O2q 81s and again ["run  147.1 0 x0 wave 1 wait -0.0 fight true L truck:come+walker:land due 0 sunny walk up 0.0","end Time's up 0.0 0 x0 wave 1 wait 3.0 fight false L walker:leave due 0 sunny walk up 0.0","xr","Best so far: 15,100",[]]
+O2q 81s keep flying [["hot 1","beam true"],"off  150.0 0 x0 wave 1 wait 3.0 fight false L  due 0 sunny walk up 0.0"]
+O2q 82s switched on again ["off  150.0 0 x0 wave 1 wait 3.0 fight false L  due 0 sunny walk up 0.0","run  150.0 0 x0 wave 0 wait 1.3 fight false L  due 0 sunny walk up 0.0","end Time's up 0.0 0 x0 wave 0 wait 3.0 fight false L  due 0 sunny walk up 0.0","xr"]
+O2q 82s take it off [["0.12/2/120","0.07/2n/70","0.04/2n/40","0.024/2n/24","0.014/2n/14"],"off  150.0 0 x0 wave 0 wait 3.0 fight false L  due 0  walk up 0.0"]
+O2q 82s last [null,"off",true,"ready in-vr playing",0]
+O2q 82s no errors
