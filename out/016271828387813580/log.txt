@@ -1,1 +1,16 @@
 seGp 20s ready true cops true in 10172 ms
+seGp 21s ok    sat in it, nothing taken; out before you've driven off: all six, none in your hand  {"p":"stolen","h":[0,null],"have":6,"hold":null,"phase":"stolen","tip":{"words":"🔫 Hold GUNS to choose one","top":10,"bottom":51,"left":12,"right":269,"of":[430,739],"low":0.069},"over":[],"guns":true,"word":"GUNS","swap":false,"now":false}
+seGp 21s ok      said near the top, over nothing  [{"words":"🔫 Hold GUNS to choose one","top":10,"bottom":51,"left":12,"right":269,"of":[430,739],"low":0.069},[]]
+seGp 21s ok      the GUNS button's there
+seGp 23s ok      gone after a few seconds  5.75
+seGp 23s ok      not there in the car
+seGp 23s ok    out again, being chased: said again, under the stars, over nothing  [{"words":"🔫 Hold GUNS to choose one","top":111,"bottom":152,"left":12,"right":269,"of":[430,739],"low":0.205},[]]
+seGp 23s ok    paused: out of the way, and back after  [null,true]
+seGp 23s ok    the button held: the wheel, straight away, and the words gone  {"paused":null,"p2":true,"open":true,"tipGone":true,"hot":0,"hold":"pistol","shut":true,"swap":true,"down":false}
+seGp 23s ok      slid to one, let go: that one, and it shuts  "pistol"
+seGp 23s ok    put away, a tap: the same one out again  {"none":null,"last":"pistol","got":"pistol","w2":"PUT AWAY","off":null,"tip":null}
+seGp 23s ok      PUT AWAY still puts it away  ["PUT AWAY",null]
+seGp 23s ok    out again: you know now, so not said
+seGp 24s ok    put away altogether: none, and no button  {"have0":0,"cls":false,"owed":false,"tip":null}
+seGp 24s 13 looked at
+seGp 24s PROBLEMS 1 warning sharper: strips could not be checked
