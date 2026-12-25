@@ -1,1 +1,6 @@
 cf2 0s python there after 0 s, cores 4
+cf2 303s [   4.9] hall built
+[ 301.3] done help (630, 504, 3)
+cf2 303s back help.npy 1905248
+cf2 303s done in 303 s
+cf2 303s no errors
