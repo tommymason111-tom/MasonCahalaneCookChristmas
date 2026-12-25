@@ -1,0 +1,8 @@
+bt_new_a 33s nobody: 288 pictures, middle 10.8, 1 in 20 15.7, worst 26.4
+bt_new_a 33s turning up: 45 pictures, middle 11.4, 1 in 20 19.2, worst 25.7
+bt_new_a 33s there: 519 pictures, middle 10.4, 1 in 20 14.4, worst 19.9
+bt_new_a 33s just gone: 45 pictures, middle 11.3, 1 in 20 14.4, worst 14.9
+bt_new_a 33s who: sophie, joan, jimmy, karen, teddy, paul, charli, lisa, michael
+bt_new_a 33s slowest: 26 nobody ; 26 turning up karen; 23 turning up karen; 23 nobody ; 21 nobody 
+bt_new_a 33s new shaders: 10
+bt_new_a 33s PROBLEMS 1 warning sharper: strips could not be checked
