@@ -1,2 +1,7 @@
-cbK1 36s FAILED page.waitForFunction: Target crashed 
-cbK1 36s PROBLEMS 1 CRASH
+cbK1 42s {"on":true,"n":32,"sorry":0}
+cbK1 83s wrestle [["wrestle","wrestle",0.25,1.03],["wrestle","wrestle",0.251,1.03],["wrestle","wrestle",0.25,1.03],["wrestle","wrestle",0.248,1.03],["wrestle","wrestle",0.245,1.02],["wrestle","wrestle",0.245,1.02],["wrestle","wrestle",0.246,1.02],["wrestle","wrestle",0.249,1.03]]
+cbK1 83s couples [{"a":"cb_winston","held":0.15,"move":["lead","follow"]},{"a":"cb_frank","held":0.137,"move":["lead","follow"]}]
+cbK1 84s kiss {"who":"cb_val","t":1.3186666666666653}
+cbK1 89s toast queenie queenie cb_vince cb_sheila cb_roy cb_maeve cb_ken cb_babs
+cbK1 91s conga [["cb_maeve","congaFirst",0,9,2.7],["cb_winston","conga",0.62,9,3.3],["cb_val","conga",0.62,9,3.9],["cb_frank","conga",0.62,9,4.5],["cb_peggy","conga",0.62,9,5.1],["cb_glenda","conga",0.62,9,5.8],["cb_ken","conga",0.62,9,6.4]]
+cbK1 98s no errors
