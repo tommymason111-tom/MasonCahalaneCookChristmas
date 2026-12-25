@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import { SUN, LIGHTS as SUNLIT, shade } from './outsun.js';
 import { fetch } from '../line.js';      // (each in its turn)
-import { HAZE, CAB } from './park_mat.js';
+import { HAZE, CAB, hazy } from './park_mat.js';
 import { canAstc } from '../famtex.js';
 import { PHONE, antialias } from '../quality.js';
 import { WIND } from '../wind.js';
@@ -87,13 +87,13 @@ const EDGE = `#ifdef ALPHA_TO_COVERAGE
 #endif`;
 function make(far) {
   const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }); m.name = far ? 'park: far trees' : 'park: trees'; m.userData.eyeOwn = m.userData.keep = true; m.alphaTest = 0.5; m.alphaToCoverage = antialias(); m.forceSinglePass = true;
-  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms); const field = shade.pars.replace('uniform sampler2D osField;', 'uniform highp sampler2D osField;');
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms); hazy(sh, true); const field = shade.pars.replace('uniform sampler2D osField;', 'uniform highp sampler2D osField;');
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + field + HOWWIDE + (far ? FARV : VERT)).replace('#include <beginnormal_vertex>', (far ? FARPLACE : PLACE) + '\nvec3 objectNormal = pn;').replace('#include <begin_vertex>', 'vec3 transformed = pp;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLeaf; varying vec3 vTree, vSun; ' + (far ? field : '\n#define OS_SHADE\nfloat osShade( vec3 p ) { return p.x; }\n') + (far ? 'uniform sampler2D tFar, tFace; varying vec3 vR, vF, vUp; varying float vCome, vGlow;' : 'uniform sampler2D tLeaf;'))
       .replace('#include <map_fragment>', far ? `vec4 tx = texture2D( tFar, vLeaf ); { vec2 g = vLeaf * vec2( ${num(FARSHEET[0])}, ${num(FARSHEET[1])} ), w = fwidth( g ) / 3.5; g = floor( ( g + 1.7 * sin( g.yx * 0.9 ) ) / 3.5 ); float h = fract( 52.9829189 * fract( dot( g, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( h >= vCome ) discard; tx.rgb *= 1.0 + 0.5 * ( h - 0.5 ) * ( 1.0 - smoothstep( 0.35, 0.9, max( w.x, w.y ) ) ); } diffuseColor = vec4( tx.rgb * vTree, tx.a );` : 'vec4 tx = texture2D( tLeaf, vLeaf ); diffuseColor = vec4( tx.rgb * vTree, tx.a );')
       .replace('#include <alphatest_fragment>', EDGE).replace('#include <normal_fragment_begin>', far ? 'vec3 fc = texture2D( tFace, vLeaf ).xyz; float fSun = fc.z * vGlow; fc = fc * 2.0 - 1.0; fc.z = sqrt( max( 0.0, 1.0 - dot( fc.xy, fc.xy ) ) ); vec3 normal = normalize( vR * fc.x + vUp * fc.y + vF * fc.z ); vec3 nonPerturbedNormal = normal;' : 'vec3 normal = normalize( vNormal ); vec3 nonPerturbedNormal = normal;')      // (a leaf's as light from the back as from the front)
       .replace('#include <lights_lambert_pars_fragment>', LAMBERT).replace('#include <lights_fragment_begin>', far ? LIGHTS.replace('osShade( osP )', 'osShade( osP ) * fSun') : LIGHTS).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => far ? 'park-trees-far-10' : 'park-trees-11'; return m;
+  m.customProgramCacheKey = () => far ? 'park-trees-far-12' : 'park-trees-13'; return m;
 }
 // a lot of the same few corners, each lot at its own place
 function many(quads, room, stay) { const g = new THREE.InstancedBufferGeometry(), I = new Uint16Array(quads * 6); for (let i = 0; i < quads; i++) I.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6); g.setIndex(new THREE.BufferAttribute(I, 1)); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
