@@ -1,3 +1,9 @@
 a8.1 26s in {"little":[true,0,101,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":162}
 a8.1 48s v road draws 369 triangles 951682 
 a8.1 52s v along draws 334 triangles 1077852 
+a8.1 55s v kerb draws 309 triangles 911672 
+a8.1 59s v drive draws 311 triangles 816708 
+a8.1 62s v deck draws 267 triangles 914696 
+a8.1 66s v boards draws 216 triangles 695424 
+a8.1 66s memory {"geometries":501,"textures":373}
+a8.1 66s PROBLEMS 1 warning sharper: strips could not be checked
