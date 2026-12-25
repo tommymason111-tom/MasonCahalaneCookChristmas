@@ -1,0 +1,6486 @@
+{
+ "lines": [
+  {
+   "who": "hettie",
+   "bank": "hello",
+   "line": "Coo-ee! Merry Christmas! You must be one of Joan's lot!",
+   "id": "nxkqs2",
+   "say": "Coo-ee! Merry Christmas! You must be from over the road!"
+  },
+  {
+   "who": "hettie",
+   "bank": "hello",
+   "line": "Hello, {you}! I thought that was you. I'd know that walk anywhere.",
+   "id": "3l9fgo",
+   "say": "Hello! I thought that was you. I'd know that walk anywhere."
+  },
+  {
+   "who": "hettie",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}! I wasn't looking out of the window. I just happened to be stood at it.",
+   "id": "po6kkh",
+   "say": "Merry Christmas! I wasn't looking out of the window. I just happened to be stood at it."
+  },
+  {
+   "who": "hettie",
+   "bank": "again",
+   "line": "Back again? Lovely.",
+   "id": "sxjyig",
+   "say": "Back again? Lovely."
+  },
+  {
+   "who": "hettie",
+   "bank": "again",
+   "line": "Hello again, {you}! Nothing's happened since. I'd have seen.",
+   "id": "137uzvu",
+   "say": "Hello again! Nothing's happened since. I'd have seen."
+  },
+  {
+   "who": "hettie",
+   "bank": "chat",
+   "line": "I don't miss much from here. Nine cars yesterday. NINE.",
+   "id": "yy7du2",
+   "say": "I don't miss much from here. Nine cars yesterday. NINE."
+  },
+  {
+   "who": "hettie",
+   "bank": "chat",
+   "line": "I've got a turkey crown the size of a cushion and only me to eat it.",
+   "id": "8milx8",
+   "say": "I've got a turkey crown the size of a cushion and only me to eat it."
+  },
+  {
+   "who": "hettie",
+   "bank": "chat",
+   "line": "They said snow. I said rubbish. I've been right since 1986.",
+   "id": "rna3d3",
+   "say": "They said snow. I said rubbish. I've been right since nineteen eighty-six."
+  },
+  {
+   "who": "hettie",
+   "bank": "chat",
+   "line": "My tree's real. My snowman isn't. Don't tell him.",
+   "id": "kgah7i",
+   "say": "My tree's real. My snowman isn't. Don't tell him."
+  },
+  {
+   "who": "hettie",
+   "bank": "chat",
+   "line": "I'd never gossip. But if I did, you'd want to sit down.",
+   "id": "tvbb31",
+   "say": "I'd never gossip. But if I did, you'd want to sit down."
+  },
+  {
+   "who": "hettie",
+   "bank": "chat",
+   "line": "Whoever parked that blue car wants a medal. Or glasses.",
+   "id": "nejc8h",
+   "say": "Whoever parked that blue car wants a medal. Or glasses."
+  },
+  {
+   "who": "hettie",
+   "bank": "nan",
+   "line": "Your nan's got the best curtains on the whole road. I've told her so. From here.",
+   "id": "19hxnad",
+   "say": "Your nan's got the best curtains on the whole road. I've told her so. From here."
+  },
+  {
+   "who": "hettie",
+   "bank": "nan",
+   "line": "Joan and I have a system. If my blind's up, the kettle's on.",
+   "id": "1u5lrex",
+   "say": "Your nan and I have a system. If my blind's up, the kettle's on."
+  },
+  {
+   "who": "hettie",
+   "bank": "nan",
+   "line": "Ooh, your nan can put away a tin of chocolates. I've the greatest respect for her.",
+   "id": "rxpltj",
+   "say": "Ooh, your nan can put away a tin of chocolates. I've the greatest respect for her."
+  },
+  {
+   "who": "hettie",
+   "bank": "nan",
+   "line": "Has Joan had her dinner yet? Only I'd keep the chocolate handy.",
+   "id": "9mm0xc",
+   "say": "Has your nan had her dinner yet? Only, I'd keep the chocolate handy."
+  },
+  {
+   "who": "hettie",
+   "bank": "joan",
+   "line": "Joan! Merry Christmas, love! Blind's up, kettle's on!",
+   "id": "oyz3ef",
+   "say": "Merry Christmas, love! Blind's up, kettle's on!"
+  },
+  {
+   "who": "hettie",
+   "bank": "joan",
+   "line": "Joan, you look a picture. Is that the good cardigan?",
+   "id": "1i2km3h",
+   "say": "Ooh, you look a picture. Is that the good cardigan?"
+  },
+  {
+   "who": "hettie",
+   "bank": "joan",
+   "line": "I see you've got a houseful, Joan. I counted them all in.",
+   "id": "tduc3b",
+   "say": "I see you've got a houseful. I counted them all in."
+  },
+  {
+   "who": "hettie",
+   "bank": "wary",
+   "line": "I saw that coming, {you}. I see EVERYTHING coming. Except that.",
+   "id": "1t5qiqw",
+   "say": "I saw that coming. I see EVERYTHING coming. Except that."
+  },
+  {
+   "who": "hettie",
+   "bank": "wary",
+   "line": "You stay on your side of the road.",
+   "id": "1ry1zzm",
+   "say": "You stay on your side of the road."
+  },
+  {
+   "who": "hettie",
+   "bank": "wary",
+   "line": "I've written that down. I've got a little book.",
+   "id": "pym7q7",
+   "say": "I've written that down. I've got a little book."
+  },
+  {
+   "who": "hettie",
+   "bank": "forgive",
+   "line": "Oh, go on. All forgiven. It's Christmas.",
+   "id": "jpzyiz",
+   "say": "Oh, go on. All forgiven. It's Christmas."
+  },
+  {
+   "who": "hettie",
+   "bank": "forgive",
+   "line": "I've crossed it out of my little book.",
+   "id": "1vq8n00",
+   "say": "I've crossed it out of my little book."
+  },
+  {
+   "who": "hettie",
+   "bank": "up",
+   "line": "Well! In my own front garden!",
+   "id": "15pxccc",
+   "say": "Well! In my own front garden!"
+  },
+  {
+   "who": "hettie",
+   "bank": "up",
+   "line": "I'll be telling your nan about that!",
+   "id": "voairy",
+   "say": "I'll be telling your nan about that!"
+  },
+  {
+   "who": "hettie",
+   "bank": "up",
+   "line": "And me with my hair just set!",
+   "id": "3bmp63",
+   "say": "And me with my hair just set!"
+  },
+  {
+   "who": "hettie",
+   "bank": "hit",
+   "line": "Ooh! You little horror!",
+   "id": "vi95yi",
+   "say": "Ooh! You little horror!"
+  },
+  {
+   "who": "hettie",
+   "bank": "hit",
+   "line": "Oi! These are my good glasses! Well, they would be!",
+   "id": "3zix4k",
+   "say": "Oi! These are my good glasses! Well, they would be!"
+  },
+  {
+   "who": "hettie",
+   "bank": "slap",
+   "line": "Do you MIND?",
+   "id": "wfdcvu",
+   "say": "Do you MIND?"
+  },
+  {
+   "who": "hettie",
+   "bank": "slap",
+   "line": "I've been slapped by better than you, dear.",
+   "id": "y8olqi",
+   "say": "I've been slapped by better than you, dear."
+  },
+  {
+   "who": "hettie",
+   "bank": "grabbed",
+   "line": "Ooh! Put me DOWN, you daft thing!",
+   "id": "n1m0xy",
+   "say": "Ooh! Put me DOWN, you daft thing!"
+  },
+  {
+   "who": "hettie",
+   "bank": "grabbed",
+   "line": "Mind my hair! Mind my HAIR!",
+   "id": "xdjxa3",
+   "say": "Mind my hair! Mind my HAIR!"
+  },
+  {
+   "who": "hettie",
+   "bank": "grabbed",
+   "line": "I haven't been picked up since the dance at the pier!",
+   "id": "uucxy9",
+   "say": "I haven't been picked up since the dance at the pier!"
+  },
+  {
+   "who": "hettie",
+   "bank": "fed",
+   "line": "Ooh, for me? You ARE good.",
+   "id": "jdiywj",
+   "say": "Ooh, for me? You ARE good."
+  },
+  {
+   "who": "hettie",
+   "bank": "fed",
+   "line": "I shouldn't. Oh, go on then.",
+   "id": "mv8q5b",
+   "say": "I shouldn't. Oh, go on then."
+  },
+  {
+   "who": "hettie",
+   "bank": "drink",
+   "line": "Ooh, just a small one. That's not small. Never mind.",
+   "id": "1bomyfy",
+   "say": "Ooh, just a small one. That's not small. Never mind."
+  },
+  {
+   "who": "hettie",
+   "bank": "thing",
+   "line": "How thoughtful. What is it?",
+   "id": "tf5rbz",
+   "say": "How thoughtful. What is it?"
+  },
+  {
+   "who": "hettie",
+   "bank": "wave",
+   "line": "Coo-ee! Slow down, it's five miles an hour!",
+   "id": "k25hsw",
+   "say": "Coo-ee! Slow down, it's five miles an hour!"
+  },
+  {
+   "who": "hettie",
+   "bank": "car",
+   "line": "Ooh! Mind my toes!",
+   "id": "oitwr2",
+   "say": "Ooh! Mind my toes!"
+  },
+  {
+   "who": "hettie",
+   "bank": "oi",
+   "line": "I SAW that! Poor {who}!",
+   "id": "1ehsz6g",
+   "say": "I SAW that! Oh, you poor thing!"
+  },
+  {
+   "who": "hettie",
+   "bank": "bang",
+   "line": "Ooh! Was that the oven?",
+   "id": "j8f926",
+   "say": "Ooh! Was that the oven?"
+  },
+  {
+   "who": "ivy",
+   "bank": "hello",
+   "line": "Hello, darling! Merry Christmas! Are you eating enough?",
+   "id": "1wf3u25",
+   "say": "Hello, darling! Merry Christmas! Are you eating enough?"
+  },
+  {
+   "who": "ivy",
+   "bank": "hello",
+   "line": "One of Joan's! I can tell by the chin. Merry Christmas, {you}!",
+   "id": "1t6wlou",
+   "say": "I know whose YOU are! I can tell by the chin. Merry Christmas!"
+  },
+  {
+   "who": "ivy",
+   "bank": "again",
+   "line": "Hello, {you}! Hungry yet?",
+   "id": "1wi1h4x",
+   "say": "Hello! Hungry yet?"
+  },
+  {
+   "who": "ivy",
+   "bank": "again",
+   "line": "There you are again. You look cold. Are you cold?",
+   "id": "1e5syei",
+   "say": "There you are again. You look cold. Are you cold?"
+  },
+  {
+   "who": "ivy",
+   "bank": "chat",
+   "line": "I made a rum cake in September. It's nearly ready. Nobody light a match.",
+   "id": "etyjzi",
+   "say": "I made a rum cake in September. It's nearly ready. Nobody light a match."
+  },
+  {
+   "who": "ivy",
+   "bank": "chat",
+   "line": "I've wrapped everything. Even the bin.",
+   "id": "1oii3qc",
+   "say": "I've wrapped everything. Even the bin."
+  },
+  {
+   "who": "ivy",
+   "bank": "chat",
+   "line": "My son rang at six this morning. SIX. He wanted to know where my gravy boat was. He lives in Leeds.",
+   "id": "1hlp24f",
+   "say": "My son rang at six this morning. SIX! He wanted to know where my gravy boat was. He lives in Leeds."
+  },
+  {
+   "who": "ivy",
+   "bank": "chat",
+   "line": "Forty-one years a nurse. Nothing surprises me. Your driving comes close.",
+   "id": "cibr50",
+   "say": "Forty-one years a nurse. Nothing surprises me. Your driving comes close."
+  },
+  {
+   "who": "ivy",
+   "bank": "chat",
+   "line": "If you're standing still, you can carry something. That's my rule.",
+   "id": "22jm1k",
+   "say": "If you're standing still, you can carry something. That's my rule."
+  },
+  {
+   "who": "ivy",
+   "bank": "nan",
+   "line": "Your nan and me run the raffle. Nobody's ever won twice. Except your nan.",
+   "id": "18qq62q",
+   "say": "Your nan and me run the raffle. Nobody's ever won twice. Except your nan."
+  },
+  {
+   "who": "ivy",
+   "bank": "nan",
+   "line": "Joan's a good woman. Hungry, but good.",
+   "id": "9b0z6m",
+   "say": "Your nan's a good woman. Hungry, but good."
+  },
+  {
+   "who": "ivy",
+   "bank": "nan",
+   "line": "You look after that nan of yours. And bring back my big dish.",
+   "id": "19721a0",
+   "say": "You look after that nan of yours. And bring back my big dish."
+  },
+  {
+   "who": "ivy",
+   "bank": "joan",
+   "line": "Joan, darling! Merry Christmas! Have you eaten?",
+   "id": "620eec",
+   "say": "Darling! Merry Christmas! Have you eaten?"
+  },
+  {
+   "who": "ivy",
+   "bank": "joan",
+   "line": "Joan! I saved you the corner piece.",
+   "id": "iei7oj",
+   "say": "I saved you the corner piece!"
+  },
+  {
+   "who": "ivy",
+   "bank": "wary",
+   "line": "Hands behind your back, please.",
+   "id": "1sftyab",
+   "say": "Hands behind your back, please."
+  },
+  {
+   "who": "ivy",
+   "bank": "wary",
+   "line": "I've bandaged people for less than that, {you}.",
+   "id": "e19ji8",
+   "say": "I've bandaged people for less than that."
+  },
+  {
+   "who": "ivy",
+   "bank": "forgive",
+   "line": "Come here. Forgotten. Now eat something.",
+   "id": "1olrz89",
+   "say": "Come here. Forgotten. Now eat something."
+  },
+  {
+   "who": "ivy",
+   "bank": "up",
+   "line": "Nothing broken. I'd know.",
+   "id": "jqrnc0",
+   "say": "Nothing broken. I'd know."
+  },
+  {
+   "who": "ivy",
+   "bank": "up",
+   "line": "Right. Who taught you THAT?",
+   "id": "gck9ql",
+   "say": "Right. Who taught you THAT?"
+  },
+  {
+   "who": "ivy",
+   "bank": "hit",
+   "line": "Excuse me!",
+   "id": "10ylxr1",
+   "say": "Excuse me!"
+  },
+  {
+   "who": "ivy",
+   "bank": "hit",
+   "line": "Ow! That's going to need a cold flannel!",
+   "id": "1vyaf0q",
+   "say": "Ow! That's going to need a cold flannel!"
+  },
+  {
+   "who": "ivy",
+   "bank": "slap",
+   "line": "Cheeky!",
+   "id": "ejg2f3",
+   "say": "Cheeky!"
+  },
+  {
+   "who": "ivy",
+   "bank": "grabbed",
+   "line": "Put me down before one of us needs a nurse!",
+   "id": "14ryo8q",
+   "say": "Put me down before one of us needs a nurse!"
+  },
+  {
+   "who": "ivy",
+   "bank": "grabbed",
+   "line": "Bend your KNEES when you lift! Your knees!",
+   "id": "1mckuy2",
+   "say": "Bend your KNEES when you lift! Your knees!"
+  },
+  {
+   "who": "ivy",
+   "bank": "fed",
+   "line": "Lovely. Needs more nutmeg.",
+   "id": "w3vz62",
+   "say": "Lovely. Needs more nutmeg."
+  },
+  {
+   "who": "ivy",
+   "bank": "fed",
+   "line": "For me? Now, have YOU had one?",
+   "id": "2yt1e8",
+   "say": "For me? Now, have YOU had one?"
+  },
+  {
+   "who": "ivy",
+   "bank": "drink",
+   "line": "Your very good health, darling.",
+   "id": "1rf2r2o",
+   "say": "Your very good health, darling."
+  },
+  {
+   "who": "ivy",
+   "bank": "thing",
+   "line": "I'll put it with the others.",
+   "id": "3njgqb",
+   "say": "I'll put it with the others."
+  },
+  {
+   "who": "ivy",
+   "bank": "wave",
+   "line": "Seatbelt, darling!",
+   "id": "qaz7lf",
+   "say": "Seatbelt, darling!"
+  },
+  {
+   "who": "ivy",
+   "bank": "car",
+   "line": "EXCUSE me!",
+   "id": "8rjk1p",
+   "say": "EXCUSE me!"
+  },
+  {
+   "who": "ivy",
+   "bank": "oi",
+   "line": "{who}! Lie still, I'm a nurse!",
+   "id": "1pdgcl0",
+   "say": "Lie still! I'm a nurse!"
+  },
+  {
+   "who": "ivy",
+   "bank": "bang",
+   "line": "Is somebody hurt? I've got my kit!",
+   "id": "104fd51",
+   "say": "Is somebody hurt? I've got my kit!"
+  },
+  {
+   "who": "len",
+   "bank": "hello",
+   "line": "Alright, {you}. Merry Christmas. Mind the lawn.",
+   "id": "1l1nlrt",
+   "say": "Alright. Merry Christmas. Mind the lawn."
+  },
+  {
+   "who": "len",
+   "bank": "hello",
+   "line": "Morning! Or is it afternoon? It's Christmas, who knows.",
+   "id": "u7hrdg",
+   "say": "Morning! Or is it afternoon? It's Christmas, who knows."
+  },
+  {
+   "who": "len",
+   "bank": "again",
+   "line": "Alright. Still minding the lawn?",
+   "id": "1d5nima",
+   "say": "Alright. Still minding the lawn?"
+  },
+  {
+   "who": "len",
+   "bank": "again",
+   "line": "Oh, it's you. Good.",
+   "id": "2aakx",
+   "say": "Oh, it's you. Good."
+  },
+  {
+   "who": "len",
+   "bank": "chat",
+   "line": "Thirty-four years on the buses. Never late. Early, twice.",
+   "id": "lwkhuh",
+   "say": "Thirty-four years on the buses. Never late. Early, twice."
+  },
+  {
+   "who": "len",
+   "bank": "chat",
+   "line": "I've got six hundred lights on that roof. One's gone. I don't know which one.",
+   "id": "5ez5tt",
+   "say": "I've got six hundred lights on that roof. One's gone. I don't know which one."
+  },
+  {
+   "who": "len",
+   "bank": "chat",
+   "line": "She said get the big telly. So now we can't see out the window.",
+   "id": "dxpwas",
+   "say": "She said get the big telly. So now we can't see out the window."
+  },
+  {
+   "who": "len",
+   "bank": "chat",
+   "line": "That grass is cut to nineteen millimetres. Don't tell me it isn't.",
+   "id": "iymy9",
+   "say": "That grass is cut to nineteen millimetres. Don't tell me it isn't."
+  },
+  {
+   "who": "len",
+   "bank": "chat",
+   "line": "I like Christmas. Everybody goes in. It's lovely and quiet.",
+   "id": "21b31k",
+   "say": "I like Christmas. Everybody goes in. It's lovely and quiet."
+  },
+  {
+   "who": "len",
+   "bank": "chat",
+   "line": "New socks. Every year. I've got a room for them.",
+   "id": "p18azk",
+   "say": "New socks. Every year. I've got a room for them."
+  },
+  {
+   "who": "len",
+   "bank": "nan",
+   "line": "Your nan shouted \"bingo\" on the bus once. We all won.",
+   "id": "1evvqiw",
+   "say": "Your nan shouted, bingo! On the bus, once. We all won."
+  },
+  {
+   "who": "len",
+   "bank": "nan",
+   "line": "Joan? Diamond. She fixes my crossword over the hedge.",
+   "id": "18ueivb",
+   "say": "Your nan? Diamond. She fixes my crossword over the hedge."
+  },
+  {
+   "who": "len",
+   "bank": "joan",
+   "line": "Morning, Joan. Seven letters, \"Christmas bird\".",
+   "id": "11kqpbw",
+   "say": "Morning. Seven letters. Christmas bird."
+  },
+  {
+   "who": "len",
+   "bank": "joan",
+   "line": "Alright, Joan. Hedge is behaving itself.",
+   "id": "1mt2jtu",
+   "say": "Alright. Hedge is behaving itself."
+  },
+  {
+   "who": "len",
+   "bank": "wary",
+   "line": "That's your one, {you}. Everybody gets one.",
+   "id": "2vu9s",
+   "say": "That's your one. Everybody gets one."
+  },
+  {
+   "who": "len",
+   "bank": "wary",
+   "line": "Next stop, my good side.",
+   "id": "1ygnehg",
+   "say": "Next stop, my good side."
+  },
+  {
+   "who": "len",
+   "bank": "forgive",
+   "line": "All aboard again, then. No hard feelings.",
+   "id": "2nm5dt",
+   "say": "All aboard again, then. No hard feelings."
+  },
+  {
+   "who": "len",
+   "bank": "up",
+   "line": "Service will resume shortly.",
+   "id": "3sqn0",
+   "say": "Service will resume shortly."
+  },
+  {
+   "who": "len",
+   "bank": "up",
+   "line": "I'm up. I'm up. Did I flatten the grass?",
+   "id": "mnxffn",
+   "say": "I'm up. I'm up. Did I flatten the grass?"
+  },
+  {
+   "who": "len",
+   "bank": "hit",
+   "line": "Steady!",
+   "id": "1dj009i",
+   "say": "Steady!"
+  },
+  {
+   "who": "len",
+   "bank": "hit",
+   "line": "Ding ding! That's the bell!",
+   "id": "i908xe",
+   "say": "Ding ding! That's the bell!"
+  },
+  {
+   "who": "len",
+   "bank": "slap",
+   "line": "Wake up? I was awake!",
+   "id": "11d8m8d",
+   "say": "Wake up? I was awake!"
+  },
+  {
+   "who": "len",
+   "bank": "grabbed",
+   "line": "This is NOT a recognised stop!",
+   "id": "1blpspn",
+   "say": "This is NOT a recognised stop!"
+  },
+  {
+   "who": "len",
+   "bank": "grabbed",
+   "line": "Hold very tight please!",
+   "id": "aoiwd9",
+   "say": "Hold very tight please!"
+  },
+  {
+   "who": "len",
+   "bank": "fed",
+   "line": "Cheers. That's me done till tea.",
+   "id": "1mu5ojh",
+   "say": "Cheers. That's me done till tea."
+  },
+  {
+   "who": "len",
+   "bank": "fed",
+   "line": "Oh, now you're talking.",
+   "id": "1vpti7d",
+   "say": "Oh, now you're talking."
+  },
+  {
+   "who": "len",
+   "bank": "drink",
+   "line": "Ta. Down the hatch.",
+   "id": "tq7479",
+   "say": "Ta. Down the hatch."
+  },
+  {
+   "who": "len",
+   "bank": "thing",
+   "line": "That'll come in handy. In the shed.",
+   "id": "1hu9ux0",
+   "say": "That'll come in handy. In the shed."
+  },
+  {
+   "who": "len",
+   "bank": "wave",
+   "line": "Mirror! Signal!",
+   "id": "12jdbum",
+   "say": "Mirror! Signal!"
+  },
+  {
+   "who": "len",
+   "bank": "car",
+   "line": "Brakes, driver! BRAKES!",
+   "id": "1oe2k6d",
+   "say": "Brakes, driver! BRAKES!"
+  },
+  {
+   "who": "len",
+   "bank": "oi",
+   "line": "Oi! Leave {who} be!",
+   "id": "1pg45b1",
+   "say": "Oi! Leave them be!"
+  },
+  {
+   "who": "len",
+   "bank": "bang",
+   "line": "That'll be the fuse.",
+   "id": "2pky0k",
+   "say": "That'll be the fuse."
+  },
+  {
+   "who": "harold",
+   "bank": "hello",
+   "line": "Season's greetings! Harold. Chairman of the lights committee. There's one of us.",
+   "id": "j40011",
+   "say": "Season's greetings! Harold. Chairman of the lights committee. There's one of us."
+  },
+  {
+   "who": "harold",
+   "bank": "hello",
+   "line": "Ah! A visitor! Merry Christmas, {you}!",
+   "id": "dqakhm",
+   "say": "Ah! A visitor! Merry Christmas!"
+  },
+  {
+   "who": "harold",
+   "bank": "again",
+   "line": "Ah, {you}! Still admiring the lights, I see.",
+   "id": "6kd7t1",
+   "say": "Ah! Still admiring the lights, I see."
+  },
+  {
+   "who": "harold",
+   "bank": "chat",
+   "line": "I'm walking off a pudding. I've been walking since Tuesday.",
+   "id": "1deku3l",
+   "say": "I'm walking off a pudding. I've been walking since Tuesday."
+  },
+  {
+   "who": "harold",
+   "bank": "chat",
+   "line": "They wanted flashing. I said tasteful. We compromised. They flash.",
+   "id": "bypsi8",
+   "say": "They wanted flashing. I said tasteful. We compromised. They flash."
+  },
+  {
+   "who": "harold",
+   "bank": "chat",
+   "line": "Every bulb on this park has been round my kitchen table.",
+   "id": "u6i3ha",
+   "say": "Every bulb on this park has been round my kitchen table."
+  },
+  {
+   "who": "harold",
+   "bank": "chat",
+   "line": "I was told black tie. It's a clubhouse, I said. So I wore brown.",
+   "id": "wot6md",
+   "say": "I was told black tie. It's a clubhouse, I said. So I wore brown."
+  },
+  {
+   "who": "harold",
+   "bank": "chat",
+   "line": "If you see a duck in a scarf, that's one of mine.",
+   "id": "12v8lbm",
+   "say": "If you see a duck in a scarf, that's one of mine."
+  },
+  {
+   "who": "harold",
+   "bank": "nan",
+   "line": "Your nan proposed the motion for more chocolate. Carried unanimously. She was the only one there.",
+   "id": "11hum88",
+   "say": "Your nan proposed the motion for more chocolate. Carried unanimously. She was the only one there."
+  },
+  {
+   "who": "harold",
+   "bank": "nan",
+   "line": "Joan has a very firm handshake and an even firmer opinion about mint.",
+   "id": "1abfq1b",
+   "say": "Your nan has a very firm handshake, and an even firmer opinion about mint."
+  },
+  {
+   "who": "harold",
+   "bank": "joan",
+   "line": "Mrs Cook! Radiant as ever. The motion for chocolate is carried.",
+   "id": "1hcznk7",
+   "say": "Madam! Radiant as ever. The motion for chocolate is carried."
+  },
+  {
+   "who": "harold",
+   "bank": "wary",
+   "line": "I shall be raising this at the next meeting.",
+   "id": "15k1sng",
+   "say": "I shall be raising this at the next meeting."
+  },
+  {
+   "who": "harold",
+   "bank": "wary",
+   "line": "It'll be in the minutes, {you}.",
+   "id": "25939c",
+   "say": "It'll be in the minutes."
+  },
+  {
+   "who": "harold",
+   "bank": "forgive",
+   "line": "The committee has voted. You're forgiven. One for, none against.",
+   "id": "1vb7gzg",
+   "say": "The committee has voted. You're forgiven. One for, none against."
+  },
+  {
+   "who": "harold",
+   "bank": "up",
+   "line": "Point of order! That was UNCALLED for!",
+   "id": "11xcob7",
+   "say": "Point of order! That was UNCALLED for!"
+  },
+  {
+   "who": "harold",
+   "bank": "up",
+   "line": "My word. Is my tie straight?",
+   "id": "3k1zsy",
+   "say": "My word. Is my tie straight?"
+  },
+  {
+   "who": "harold",
+   "bank": "hit",
+   "line": "I say!",
+   "id": "1yj14aa",
+   "say": "I say!"
+  },
+  {
+   "who": "harold",
+   "bank": "hit",
+   "line": "Out of ORDER!",
+   "id": "7cq0nv",
+   "say": "Out of ORDER!"
+  },
+  {
+   "who": "harold",
+   "bank": "slap",
+   "line": "Good heavens!",
+   "id": "k9ag7",
+   "say": "Good heavens!"
+  },
+  {
+   "who": "harold",
+   "bank": "grabbed",
+   "line": "Unhand the chairman!",
+   "id": "palqk6",
+   "say": "Unhand the chairman!"
+  },
+  {
+   "who": "harold",
+   "bank": "grabbed",
+   "line": "I am WEARING a SUIT!",
+   "id": "w1k4y0",
+   "say": "I am WEARING a SUIT!"
+  },
+  {
+   "who": "harold",
+   "bank": "fed",
+   "line": "Seconded! Thank you.",
+   "id": "14gq1ey",
+   "say": "Seconded! Thank you."
+  },
+  {
+   "who": "harold",
+   "bank": "fed",
+   "line": "I'll have to declare this, you know.",
+   "id": "9gg3ug",
+   "say": "I'll have to declare this, you know."
+  },
+  {
+   "who": "harold",
+   "bank": "drink",
+   "line": "A toast! To the lights!",
+   "id": "1i665a8",
+   "say": "A toast! To the lights!"
+  },
+  {
+   "who": "harold",
+   "bank": "thing",
+   "line": "I accept this on behalf of the committee.",
+   "id": "1hp5svo",
+   "say": "I accept this on behalf of the committee."
+  },
+  {
+   "who": "harold",
+   "bank": "wave",
+   "line": "Splendid parking! Oh. You're still going.",
+   "id": "j2vn9n",
+   "say": "Splendid parking! Oh. You're still going."
+  },
+  {
+   "who": "harold",
+   "bank": "car",
+   "line": "Good LORD!",
+   "id": "1gyihsa",
+   "say": "Good LORD!"
+  },
+  {
+   "who": "harold",
+   "bank": "oi",
+   "line": "I witnessed that! Poor {who}!",
+   "id": "ls3hcj",
+   "say": "I WITNESSED that! You poor soul!"
+  },
+  {
+   "who": "harold",
+   "bank": "bang",
+   "line": "That had better not be my lights.",
+   "id": "1384e9o",
+   "say": "That had better not be my lights."
+  },
+  {
+   "who": "queenie",
+   "bank": "hello",
+   "line": "Merry Christmas, my love! What are you having?",
+   "id": "gbc77c",
+   "say": "Merry Christmas, my love! What are you having?"
+  },
+  {
+   "who": "queenie",
+   "bank": "hello",
+   "line": "Look what the reindeer dragged in! Merry Christmas, {you}!",
+   "id": "1gptsvg",
+   "say": "Look what the reindeer dragged in! Merry Christmas!"
+  },
+  {
+   "who": "queenie",
+   "bank": "again",
+   "line": "Same again, {you}?",
+   "id": "1e72wub",
+   "say": "Same again?"
+  },
+  {
+   "who": "queenie",
+   "bank": "again",
+   "line": "Back for more? Good. I get lonely.",
+   "id": "wxvowy",
+   "say": "Back for more? Good. I get lonely."
+  },
+  {
+   "who": "queenie",
+   "bank": "chat",
+   "line": "Help yourself behind the bar, love. I trust you. I don't trust Cyril.",
+   "id": "kanal1",
+   "say": "Help yourself behind the bar, love. I trust you. I don't trust Cyril."
+  },
+  {
+   "who": "queenie",
+   "bank": "chat",
+   "line": "I've pulled more pints than Santa's had mince pies.",
+   "id": "yhnw3p",
+   "say": "I've pulled more pints than Santa's had mince pies."
+  },
+  {
+   "who": "queenie",
+   "bank": "chat",
+   "line": "The coffee machine's French. You have to be nice to it.",
+   "id": "rl8kzx",
+   "say": "The coffee machine's French. You have to be nice to it."
+  },
+  {
+   "who": "queenie",
+   "bank": "chat",
+   "line": "If anybody asks, the sherry's off. If YOU ask, it's under the counter.",
+   "id": "13rvcku",
+   "say": "If anybody asks, the sherry's off. If YOU ask, it's under the counter."
+  },
+  {
+   "who": "queenie",
+   "bank": "chat",
+   "line": "I put an umbrella in everything. It's an Essex thing.",
+   "id": "v05k3m",
+   "say": "I put an umbrella in everything. It's an Essex thing."
+  },
+  {
+   "who": "queenie",
+   "bank": "chat",
+   "line": "Last orders is when I say. I haven't said it since 2009.",
+   "id": "ugxmhl",
+   "say": "Last orders is when I say. I haven't said it since two thousand and nine."
+  },
+  {
+   "who": "queenie",
+   "bank": "nan",
+   "line": "Your nan has a small sherry. Four of them.",
+   "id": "1n0uvar",
+   "say": "Your nan has a small sherry. Four of them."
+  },
+  {
+   "who": "queenie",
+   "bank": "nan",
+   "line": "Joan won the bingo on Thursday. She bought everybody a chocolate. ONE chocolate. Between us.",
+   "id": "vq5xkd",
+   "say": "Your nan won the bingo on Thursday. She bought everybody a chocolate. ONE chocolate. Between us."
+  },
+  {
+   "who": "queenie",
+   "bank": "joan",
+   "line": "Joan! Your sherry's poured. It was poured before you left the house.",
+   "id": "hbc61m",
+   "say": "Your sherry's poured. It was poured before you left the house."
+  },
+  {
+   "who": "queenie",
+   "bank": "joan",
+   "line": "Here she is! Everybody hide the Quality Street!",
+   "id": "17vrwfj",
+   "say": "Here she is! Everybody hide the Quality Street!"
+  },
+  {
+   "who": "queenie",
+   "bank": "wary",
+   "line": "You're on the squash, {you}. Orange. Weak.",
+   "id": "bzplka",
+   "say": "You're on the squash. Orange. Weak."
+  },
+  {
+   "who": "queenie",
+   "bank": "wary",
+   "line": "One more like that and you're barred. Again.",
+   "id": "slh7h6",
+   "say": "One more like that and you're barred. Again."
+  },
+  {
+   "who": "queenie",
+   "bank": "forgive",
+   "line": "You're un-barred. Merry Christmas.",
+   "id": "ncocx",
+   "say": "You're un-barred. Merry Christmas."
+  },
+  {
+   "who": "queenie",
+   "bank": "up",
+   "line": "Right. Who wants to be BARRED?",
+   "id": "1cers79",
+   "say": "Right. Who wants to be BARRED?"
+  },
+  {
+   "who": "queenie",
+   "bank": "up",
+   "line": "I've thrown out bigger than you, you know.",
+   "id": "1x6jngq",
+   "say": "I've thrown out bigger than you, you know."
+  },
+  {
+   "who": "queenie",
+   "bank": "hit",
+   "line": "Oi! Not behind MY bar!",
+   "id": "25c9zd",
+   "say": "Oi! Not behind my bar!"
+  },
+  {
+   "who": "queenie",
+   "bank": "hit",
+   "line": "Ow! That's your crisps cancelled!",
+   "id": "pukry2",
+   "say": "Ow! That's your crisps cancelled!"
+  },
+  {
+   "who": "queenie",
+   "bank": "slap",
+   "line": "I beg your PARDON?",
+   "id": "s50ljw",
+   "say": "I beg your PARDON?"
+  },
+  {
+   "who": "queenie",
+   "bank": "grabbed",
+   "line": "Who's minding the BAR?",
+   "id": "5fjld4",
+   "say": "Who's minding the bar?"
+  },
+  {
+   "who": "queenie",
+   "bank": "grabbed",
+   "line": "No lifting the landlady! There's a SIGN!",
+   "id": "d4exit",
+   "say": "No lifting the landlady! There's a SIGN!"
+  },
+  {
+   "who": "queenie",
+   "bank": "fed",
+   "line": "Staff perk! Ta, my love.",
+   "id": "sn3q69",
+   "say": "Staff perk! Ta, my love."
+  },
+  {
+   "who": "queenie",
+   "bank": "thing",
+   "line": "I'll put it behind the bar.",
+   "id": "1wukwmh",
+   "say": "I'll put it behind the bar."
+  },
+  {
+   "who": "queenie",
+   "bank": "oi",
+   "line": "Oi! Take it OUTSIDE! Sorry, {who}, love.",
+   "id": "x59s83",
+   "say": "Oi! Take it OUTSIDE! Sorry, my love."
+  },
+  {
+   "who": "queenie",
+   "bank": "bang",
+   "line": "That's not the coffee machine again?",
+   "id": "x07b86",
+   "say": "That's not the coffee machine again?"
+  },
+  {
+   "who": "cyril",
+   "bank": "hello",
+   "line": "Merry Christmas. I'd get up, but I've only just got comfy.",
+   "id": "1xvqudn",
+   "say": "Merry Christmas. I'd get up, but I've only just got comfy."
+  },
+  {
+   "who": "cyril",
+   "bank": "hello",
+   "line": "Ah, {you}! Pull up a stool! Not that one. That one's mine.",
+   "id": "1x83dzn",
+   "say": "Ah! Pull up a stool! Not that one. That one's mine."
+  },
+  {
+   "who": "cyril",
+   "bank": "again",
+   "line": "Still here. I live here, more or less.",
+   "id": "or1b7p",
+   "say": "Still here. I live here, more or less."
+  },
+  {
+   "who": "cyril",
+   "bank": "chat",
+   "line": "This is my first. Today. In this glass.",
+   "id": "1qawnuf",
+   "say": "This is my first. Today. In this glass."
+  },
+  {
+   "who": "cyril",
+   "bank": "chat",
+   "line": "I sold carpets for forty years. Lovely bit of Axminster, this. Don't spill anything.",
+   "id": "1rkak5d",
+   "say": "I sold carpets for forty years. Lovely bit of Axminster, this. Don't spill anything."
+  },
+  {
+   "who": "cyril",
+   "bank": "chat",
+   "line": "Best suit. It's Christmas, my wedding and any day with a pie.",
+   "id": "11xd26n",
+   "say": "Best suit. It's Christmas, my wedding and any day with a pie."
+  },
+  {
+   "who": "cyril",
+   "bank": "chat",
+   "line": "I had a hair once. We went everywhere together.",
+   "id": "bz0hyh",
+   "say": "I had a hair once. We went everywhere together."
+  },
+  {
+   "who": "cyril",
+   "bank": "chat",
+   "line": "Queenie says I'm part of the furniture. I said, which part? She said the leg that wobbles.",
+   "id": "7miyn9",
+   "say": "Queenie says I'm part of the furniture. I said, which part? She said the leg that wobbles."
+  },
+  {
+   "who": "cyril",
+   "bank": "chat",
+   "line": "I'm not asleep in the afternoons. I'm listening with my eyes shut.",
+   "id": "1xk0r08",
+   "say": "I'm not asleep in the afternoons. I'm listening with my eyes shut."
+  },
+  {
+   "who": "cyril",
+   "bank": "nan",
+   "line": "Your nan beat me at dominoes. I'd had them for sixty years. They were MY dominoes.",
+   "id": "jc35so",
+   "say": "Your nan beat me at dominoes. I'd had them for sixty years. They were my dominoes."
+  },
+  {
+   "who": "cyril",
+   "bank": "nan",
+   "line": "Joan told me my tie was \"brave\". I've been smiling ever since.",
+   "id": "1kv699p",
+   "say": "Your nan told me my tie was brave. I've been smiling ever since."
+  },
+  {
+   "who": "cyril",
+   "bank": "joan",
+   "line": "Joan! I've been practising my dominoes.",
+   "id": "1t0ryu7",
+   "say": "Ah! I've been practising my dominoes."
+  },
+  {
+   "who": "cyril",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan. No, I haven't seen the chocolates. What chocolates?",
+   "id": "w4m9ta",
+   "say": "Merry Christmas. No, I haven't seen the chocolates. What chocolates?"
+  },
+  {
+   "who": "cyril",
+   "bank": "wary",
+   "line": "Easy, {you}. It's the only suit I've got.",
+   "id": "40dzcg",
+   "say": "Easy. It's the only suit I've got."
+  },
+  {
+   "who": "cyril",
+   "bank": "wary",
+   "line": "I'll just hold my pint a bit closer.",
+   "id": "widhj9",
+   "say": "I'll just hold my pint a bit closer."
+  },
+  {
+   "who": "cyril",
+   "bank": "forgive",
+   "line": "Water under the bridge. Beer, if you're buying.",
+   "id": "183uov8",
+   "say": "Water under the bridge. Beer, if you're buying."
+  },
+  {
+   "who": "cyril",
+   "bank": "up",
+   "line": "Did anybody save the pint?",
+   "id": "1yileys",
+   "say": "Did anybody save the pint?"
+  },
+  {
+   "who": "cyril",
+   "bank": "up",
+   "line": "I've been thrown off better stools than that.",
+   "id": "10xqk4b",
+   "say": "I've been thrown off better stools than that."
+  },
+  {
+   "who": "cyril",
+   "bank": "hit",
+   "line": "Mind the PINT!",
+   "id": "1hpb7lm",
+   "say": "Mind the PINT!"
+  },
+  {
+   "who": "cyril",
+   "bank": "hit",
+   "line": "Oof! I felt that in my waistcoat!",
+   "id": "18c1piu",
+   "say": "Oof! I felt that in my waistcoat!"
+  },
+  {
+   "who": "cyril",
+   "bank": "slap",
+   "line": "Woke me up, that did!",
+   "id": "1be3ah3",
+   "say": "Woke me up, that did!"
+  },
+  {
+   "who": "cyril",
+   "bank": "grabbed",
+   "line": "Not the suit! NOT THE SUIT!",
+   "id": "y433qn",
+   "say": "Not the suit! NOT the SUIT!"
+  },
+  {
+   "who": "cyril",
+   "bank": "grabbed",
+   "line": "You'll do your back in! I've had a LUNCH!",
+   "id": "ngx204",
+   "say": "You'll do your back in! I've had a LUNCH!"
+  },
+  {
+   "who": "cyril",
+   "bank": "fed",
+   "line": "You're a good person. I've always said it.",
+   "id": "1dzuodh",
+   "say": "You're a good person. I've always said it."
+  },
+  {
+   "who": "cyril",
+   "bank": "fed",
+   "line": "Is there gravy?",
+   "id": "jpfptf",
+   "say": "Is there gravy?"
+  },
+  {
+   "who": "cyril",
+   "bank": "drink",
+   "line": "Now THAT is a Christmas present.",
+   "id": "t1rvk2",
+   "say": "Now THAT is a Christmas present."
+  },
+  {
+   "who": "cyril",
+   "bank": "drink",
+   "line": "Cheers! Your round's my favourite round.",
+   "id": "qwxwki",
+   "say": "Cheers! Your round's my favourite round."
+  },
+  {
+   "who": "cyril",
+   "bank": "thing",
+   "line": "Very nice. Does it open?",
+   "id": "9t3ymv",
+   "say": "Very nice. Does it open?"
+  },
+  {
+   "who": "cyril",
+   "bank": "oi",
+   "line": "Steady on! That's {who}! They've done nothing! Ever!",
+   "id": "1xuv8qa",
+   "say": "Steady on! They've done NOTHING! Ever!"
+  },
+  {
+   "who": "cyril",
+   "bank": "bang",
+   "line": "Not me. I've only had the one.",
+   "id": "h21qul",
+   "say": "Not me. I've only had the one."
+  },
+  {
+   "who": "marge",
+   "bank": "hello",
+   "line": "Merry Christmas! Sit down, sit down, you're making the place look untidy.",
+   "id": "14t3gh9",
+   "say": "Merry Christmas! Sit down, sit down, you're making the place look untidy."
+  },
+  {
+   "who": "marge",
+   "bank": "hello",
+   "line": "Ooh, it's {you}! Olive, it's {you}! Olive!",
+   "id": "wd9dfs",
+   "say": "Ooh, look who it is! Olive, look who it is! Olive!"
+  },
+  {
+   "who": "marge",
+   "bank": "again",
+   "line": "Hello again! You've just missed it. No, I don't know what it was either.",
+   "id": "17f00yv",
+   "say": "Hello again! You've just missed it. No, I don't know what it was either."
+  },
+  {
+   "who": "marge",
+   "bank": "chat",
+   "line": "I do the bingo here on Thursdays. Legs eleven. Not mine, I stopped at two.",
+   "id": "xsv3t2",
+   "say": "I do the bingo here on Thursdays. Legs eleven. Not mine, I stopped at two."
+  },
+  {
+   "who": "marge",
+   "bank": "chat",
+   "line": "I read tea leaves. This one says you're about to buy me a biscuit.",
+   "id": "1hjn9nx",
+   "say": "I read tea leaves. This one says you're about to buy me a biscuit."
+  },
+  {
+   "who": "marge",
+   "bank": "chat",
+   "line": "I've knitted forty-one jumpers this year. Everybody's getting one. No, you can't choose.",
+   "id": "kbpr4w",
+   "say": "I've knitted forty-one jumpers this year. Everybody's getting one. No, you can't choose."
+  },
+  {
+   "who": "marge",
+   "bank": "chat",
+   "line": "My glasses are for seeing. The chain's for style.",
+   "id": "kd6419",
+   "say": "My glasses are for seeing. The chain's for style."
+  },
+  {
+   "who": "marge",
+   "bank": "chat",
+   "line": "Was I a librarian? SHHH.",
+   "id": "1qqwcds",
+   "say": "Was I a librarian? Shhhh."
+  },
+  {
+   "who": "marge",
+   "bank": "chat",
+   "line": "I went in that pool in July. I'm still warming up.",
+   "id": "10hah5w",
+   "say": "I went in that pool in July. I'm still warming up."
+  },
+  {
+   "who": "marge",
+   "bank": "nan",
+   "line": "Joan sits just there. She has the seat nearest the biscuits. It's not an accident.",
+   "id": "a1iqxp",
+   "say": "Your nan sits just there. She has the seat nearest the biscuits. It's not an accident."
+  },
+  {
+   "who": "marge",
+   "bank": "nan",
+   "line": "Your nan's a demon at bingo. She doesn't need glasses, she can smell a full house.",
+   "id": "su6ve4",
+   "say": "Your nan's a demon at bingo. She doesn't need glasses, she can smell a full house."
+  },
+  {
+   "who": "marge",
+   "bank": "joan",
+   "line": "Joan! We've kept your seat! The one by the biscuits!",
+   "id": "1tm3vpx",
+   "say": "We've kept your seat! The one by the biscuits!"
+  },
+  {
+   "who": "marge",
+   "bank": "wary",
+   "line": "I'm watching you over the TOP of my glasses, {you}. That's the serious way.",
+   "id": "15lr1oz",
+   "say": "I'm watching you over the top of my glasses. That's the serious way."
+  },
+  {
+   "who": "marge",
+   "bank": "wary",
+   "line": "I've cancelled your jumper.",
+   "id": "wppn6h",
+   "say": "I've cancelled your jumper."
+  },
+  {
+   "who": "marge",
+   "bank": "forgive",
+   "line": "Your jumper's back on. It's got a robin.",
+   "id": "10plreb",
+   "say": "Your jumper's back on. It's got a robin."
+  },
+  {
+   "who": "marge",
+   "bank": "up",
+   "line": "I shall be writing a letter!",
+   "id": "1eg0c7n",
+   "say": "I shall be writing a letter!"
+  },
+  {
+   "who": "marge",
+   "bank": "up",
+   "line": "Well, THAT'S overdue!",
+   "id": "1laob95",
+   "say": "Well, THAT'S overdue!"
+  },
+  {
+   "who": "marge",
+   "bank": "hit",
+   "line": "SHHH! I mean, OW!",
+   "id": "1156udg",
+   "say": "Shhh! I mean, ow!"
+  },
+  {
+   "who": "marge",
+   "bank": "hit",
+   "line": "Not the glasses!",
+   "id": "yw7qwg",
+   "say": "Not the glasses!"
+  },
+  {
+   "who": "marge",
+   "bank": "slap",
+   "line": "I'd fine you for that!",
+   "id": "7xu435",
+   "say": "I'd fine you for that!"
+  },
+  {
+   "who": "marge",
+   "bank": "grabbed",
+   "line": "This is not how we treat LIBRARIANS!",
+   "id": "1v0vziw",
+   "say": "This is not how we treat LIBRARIANS!"
+  },
+  {
+   "who": "marge",
+   "bank": "grabbed",
+   "line": "Olive! OLIVE! I'm going UP!",
+   "id": "dwbvjm",
+   "say": "Olive! OLIVE! I'm going up!"
+  },
+  {
+   "who": "marge",
+   "bank": "fed",
+   "line": "Ooh, you shouldn't have! Is there two?",
+   "id": "91wfus",
+   "say": "Ooh, you shouldn't have! Is there two?"
+  },
+  {
+   "who": "marge",
+   "bank": "fed",
+   "line": "The tea leaves never lie!",
+   "id": "70otgt",
+   "say": "The tea leaves never lie!"
+  },
+  {
+   "who": "marge",
+   "bank": "drink",
+   "line": "Lovely. What's in it? No, don't tell me.",
+   "id": "towusd",
+   "say": "Lovely. What's in it? No, don't tell me."
+  },
+  {
+   "who": "marge",
+   "bank": "thing",
+   "line": "I'll file it under T, for thing.",
+   "id": "6zci57",
+   "say": "I'll file it under T, for thing."
+  },
+  {
+   "who": "marge",
+   "bank": "oi",
+   "line": "Put {who} DOWN! In the correct PLACE!",
+   "id": "5uplo3",
+   "say": "Put them DOWN! In the correct PLACE!"
+  },
+  {
+   "who": "marge",
+   "bank": "bang",
+   "line": "SHHH!",
+   "id": "1j3vjot",
+   "say": "Shhhh!"
+  },
+  {
+   "who": "olive",
+   "bank": "hello",
+   "line": "Hello, dear! Merry Christmas! Is it Christmas? It IS! I thought so!",
+   "id": "uuwcal",
+   "say": "Hello, dear! Merry Christmas! Is it Christmas? It is! I THOUGHT so!"
+  },
+  {
+   "who": "olive",
+   "bank": "hello",
+   "line": "Hello, {you}! Do you like my hair? It was meant to be silver.",
+   "id": "m7wmn1",
+   "say": "Hello! Do you like my hair? It was meant to be silver."
+  },
+  {
+   "who": "olive",
+   "bank": "again",
+   "line": "Oh, you came back! They always come back.",
+   "id": "bg1z33",
+   "say": "Oh, you came back! They always come back."
+  },
+  {
+   "who": "olive",
+   "bank": "chat",
+   "line": "It says \"lilac mist\" on the box. My hairdresser calls it \"an accident\".",
+   "id": "mkc7td",
+   "say": "It says lilac mist, on the box. My hairdresser calls it, an accident."
+  },
+  {
+   "who": "olive",
+   "bank": "chat",
+   "line": "I'm eighty-one and I've got more left in me than Marge's handbag.",
+   "id": "zt249i",
+   "say": "I'm eighty-one and I've got more left in me than Marge's handbag."
+  },
+  {
+   "who": "olive",
+   "bank": "chat",
+   "line": "I did the splits here at New Year. We had to move a table.",
+   "id": "1agka7d",
+   "say": "I did the splits here at New Year. We had to move a table."
+  },
+  {
+   "who": "olive",
+   "bank": "chat",
+   "line": "I used to be a dancer on the cruise ships. I've kicked a captain's hat off. Twice on purpose.",
+   "id": "1wj5mil",
+   "say": "I used to be a dancer on the cruise ships. I've kicked a captain's hat off. Twice on purpose."
+  },
+  {
+   "who": "olive",
+   "bank": "chat",
+   "line": "Marge cheats at snap. You didn't hear it from me. MARGE CHEATS AT SNAP.",
+   "id": "f172dt",
+   "say": "Marge cheats at snap. You didn't hear it from me. Marge CHEATS! At SNAP!"
+  },
+  {
+   "who": "olive",
+   "bank": "nan",
+   "line": "Your nan does a lovely cha-cha. She leads.",
+   "id": "1scl8n4",
+   "say": "Your nan does a lovely cha-cha. She leads."
+  },
+  {
+   "who": "olive",
+   "bank": "nan",
+   "line": "Joan and me tried to find somebody a boyfriend last week. He was a lamp post in a hat. Lovely posture.",
+   "id": "mboxji",
+   "say": "Your nan and me tried to find somebody a boyfriend last week. He was a lamp post in a hat. Lovely posture."
+  },
+  {
+   "who": "olive",
+   "bank": "joan",
+   "line": "Joan! Save me a dance! And a green triangle!",
+   "id": "10x36qq",
+   "say": "Save me a dance! And a green triangle!"
+  },
+  {
+   "who": "olive",
+   "bank": "wary",
+   "line": "I can kick higher than your head, you know, {you}.",
+   "id": "1jl0txg",
+   "say": "I can kick higher than your head, you know."
+  },
+  {
+   "who": "olive",
+   "bank": "forgive",
+   "line": "Give us a twirl and we'll say no more about it.",
+   "id": "1dojyjm",
+   "say": "Give us a twirl and we'll say no more about it."
+  },
+  {
+   "who": "olive",
+   "bank": "up",
+   "line": "Ta-daaa!",
+   "id": "1olo4rn",
+   "say": "Ta-daaa!"
+  },
+  {
+   "who": "olive",
+   "bank": "up",
+   "line": "And I STUCK the landing!",
+   "id": "k073m4",
+   "say": "And I STUCK the landing!"
+  },
+  {
+   "who": "olive",
+   "bank": "hit",
+   "line": "Ooh! That's not in the routine!",
+   "id": "3i6bzh",
+   "say": "Ooh! That's not in the routine!"
+  },
+  {
+   "who": "olive",
+   "bank": "hit",
+   "line": "Five, six, seven, OW!",
+   "id": "1pz0h2d",
+   "say": "Five, six, seven, ow!"
+  },
+  {
+   "who": "olive",
+   "bank": "slap",
+   "line": "Cheeky monkey!",
+   "id": "1ii0hr0",
+   "say": "Cheeky monkey!"
+  },
+  {
+   "who": "olive",
+   "bank": "grabbed",
+   "line": "Ooh, a LIFT! Point your toes!",
+   "id": "1gmvqbt",
+   "say": "Ooh, a LIFT! Point your toes!"
+  },
+  {
+   "who": "olive",
+   "bank": "grabbed",
+   "line": "Nobody's done this since the Mediterranean!",
+   "id": "dylm39",
+   "say": "Nobody's done this since the Mediterranean!"
+  },
+  {
+   "who": "olive",
+   "bank": "fed",
+   "line": "Ooh, a treat! Dancers have to eat, you know.",
+   "id": "toyx0e",
+   "say": "Ooh, a treat! Dancers have to eat, you know."
+  },
+  {
+   "who": "olive",
+   "bank": "drink",
+   "line": "Bottoms up! That's a dance term.",
+   "id": "8js4ii",
+   "say": "Bottoms up! That's a dance term."
+  },
+  {
+   "who": "olive",
+   "bank": "thing",
+   "line": "It's beautiful. I'll wear it.",
+   "id": "1mrwjvb",
+   "say": "It's beautiful. I'll wear it."
+  },
+  {
+   "who": "olive",
+   "bank": "oi",
+   "line": "Leave {who} alone, you great wardrobe!",
+   "id": "1mgeewy",
+   "say": "Leave them alone, you great wardrobe!"
+  },
+  {
+   "who": "olive",
+   "bank": "bang",
+   "line": "Is that my cue?",
+   "id": "1noifoo",
+   "say": "Is that my cue?"
+  },
+  {
+   "who": "clive",
+   "bank": "hello",
+   "line": "Merry Christmas! You play? Winner stays on. I'm the winner.",
+   "id": "1ln3n10",
+   "say": "Merry Christmas! You play? Winner stays on. I'm the winner."
+  },
+  {
+   "who": "clive",
+   "bank": "hello",
+   "line": "Alright, {you}! Watch this. Actually, don't watch. It puts me off.",
+   "id": "i6q971",
+   "say": "Alright! Watch this. Actually, don't watch. It puts me off."
+  },
+  {
+   "who": "clive",
+   "bank": "again",
+   "line": "Back to see the master? Norman's over there. I'm joking, it's me.",
+   "id": "1ni963x",
+   "say": "Back to see the master? Norman's over there. I'm joking, it's me."
+  },
+  {
+   "who": "clive",
+   "bank": "chat",
+   "line": "It's all in the angles. And blaming the table.",
+   "id": "jz5wwv",
+   "say": "It's all in the angles. And blaming the table."
+  },
+  {
+   "who": "clive",
+   "bank": "chat",
+   "line": "My granddaughter knitted this. She's forty. She's still learning.",
+   "id": "bpfcxi",
+   "say": "My granddaughter knitted this. She's forty. She's still learning."
+  },
+  {
+   "who": "clive",
+   "bank": "chat",
+   "line": "I was a plumber. I've always been good at getting things down a hole.",
+   "id": "10x64u9",
+   "say": "I was a plumber. I've always been good at getting things down a hole."
+  },
+  {
+   "who": "clive",
+   "bank": "chat",
+   "line": "Norman's won one game since 1994 and he's had it framed.",
+   "id": "17f3lka",
+   "say": "Norman's won one game since nineteen ninety-four, and he's had it framed."
+  },
+  {
+   "who": "clive",
+   "bank": "chat",
+   "line": "That wasn't a miss. That was a safety shot.",
+   "id": "10jk5wu",
+   "say": "That wasn't a miss. That was a safety shot."
+  },
+  {
+   "who": "clive",
+   "bank": "nan",
+   "line": "Your nan potted the black off the break once. She thought it was a liquorice.",
+   "id": "qf0odo",
+   "say": "Your nan potted the black off the break once. She thought it was a liquorice."
+  },
+  {
+   "who": "clive",
+   "bank": "nan",
+   "line": "Joan holds the pool cue like a rolling pin. Terrifying.",
+   "id": "1ic98gs",
+   "say": "Your nan holds the pool cue like a rolling pin. Terrifying."
+  },
+  {
+   "who": "clive",
+   "bank": "joan",
+   "line": "Joan! No. Not after last time. I've still got the dent.",
+   "id": "o21nto",
+   "say": "Oh no. Not after last time. I've still got the dent."
+  },
+  {
+   "who": "clive",
+   "bank": "wary",
+   "line": "Careful, {you}. I've got a stick.",
+   "id": "sif7hu",
+   "say": "Careful. I've got a stick."
+  },
+  {
+   "who": "clive",
+   "bank": "forgive",
+   "line": "We're square. Rack 'em up.",
+   "id": "1oyr5xl",
+   "say": "We're square. Rack 'em up."
+  },
+  {
+   "who": "clive",
+   "bank": "up",
+   "line": "That's a foul! Two shots to me!",
+   "id": "vybm75",
+   "say": "That's a foul! Two shots to me!"
+  },
+  {
+   "who": "clive",
+   "bank": "hit",
+   "line": "Foul! FOUL!",
+   "id": "karygj",
+   "say": "Foul! FOUL!"
+  },
+  {
+   "who": "clive",
+   "bank": "hit",
+   "line": "Ow! That's going in the pocket!",
+   "id": "1612hd0",
+   "say": "Ow! That's going in the pocket!"
+  },
+  {
+   "who": "clive",
+   "bank": "slap",
+   "line": "Oi, oi!",
+   "id": "6flz6w",
+   "say": "Oi, oi!"
+  },
+  {
+   "who": "clive",
+   "bank": "grabbed",
+   "line": "Both feet on the FLOOR! It's the RULES!",
+   "id": "5uh3tv",
+   "say": "Both feet on the FLOOR! It's the RULES!"
+  },
+  {
+   "who": "clive",
+   "bank": "grabbed",
+   "line": "Mind the CUE!",
+   "id": "1vsinus",
+   "say": "Mind the cue!"
+  },
+  {
+   "who": "clive",
+   "bank": "fed",
+   "line": "Cheers! Half-time already?",
+   "id": "zbpa54",
+   "say": "Cheers! Half-time already?"
+  },
+  {
+   "who": "clive",
+   "bank": "drink",
+   "line": "Now I'll miss EVERYTHING. Cheers!",
+   "id": "1xf2alz",
+   "say": "Now I'll miss EVERYTHING. Cheers!"
+  },
+  {
+   "who": "clive",
+   "bank": "thing",
+   "line": "Does it go in a pocket?",
+   "id": "1qtjkgg",
+   "say": "Does it go in a pocket?"
+  },
+  {
+   "who": "clive",
+   "bank": "oi",
+   "line": "Oi! That's a foul on {who}!",
+   "id": "utrzyg",
+   "say": "Oi! That's a FOUL, that is!"
+  },
+  {
+   "who": "clive",
+   "bank": "bang",
+   "line": "Norman! Was that your knee?",
+   "id": "8cbyu",
+   "say": "Norman! Was that your knee?"
+  },
+  {
+   "who": "clive",
+   "bank": "pot",
+   "line": "And THAT is how it's done!",
+   "id": "1fzecrx",
+   "say": "And THAT, is how it's done!"
+  },
+  {
+   "who": "clive",
+   "bank": "pot",
+   "line": "Thirty years of plumbing. Straight down the hole.",
+   "id": "hs1jhn",
+   "say": "Thirty years of plumbing. Straight down the hole."
+  },
+  {
+   "who": "clive",
+   "bank": "pot",
+   "line": "Did you see that? Tell Joan you saw that.",
+   "id": "3mnz82",
+   "say": "Did you see that? Tell your nan you saw that."
+  },
+  {
+   "who": "clive",
+   "bank": "miss",
+   "line": "The table's on a slope.",
+   "id": "1bi9n1z",
+   "say": "The table's on a slope."
+  },
+  {
+   "who": "clive",
+   "bank": "miss",
+   "line": "Safety shot. Very advanced.",
+   "id": "1rd4qn",
+   "say": "Safety shot. Very advanced."
+  },
+  {
+   "who": "clive",
+   "bank": "miss",
+   "line": "Somebody breathed.",
+   "id": "128q8ny",
+   "say": "Somebody breathed."
+  },
+  {
+   "who": "norman",
+   "bank": "hello",
+   "line": "Oh, hello. Merry Christmas. I'm not very good at this.",
+   "id": "1r6pckt",
+   "say": "Oh, hello. Merry Christmas. I'm not very good at this."
+  },
+  {
+   "who": "norman",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}. Don't mind Clive. Nobody does.",
+   "id": "1kbhxfu",
+   "say": "Merry Christmas. Don't mind Clive. Nobody does."
+  },
+  {
+   "who": "norman",
+   "bank": "again",
+   "line": "Hello again. It's nil nil. We've been here since ten.",
+   "id": "9sakyp",
+   "say": "Hello again. It's nil nil. We've been here since ten."
+  },
+  {
+   "who": "norman",
+   "bank": "chat",
+   "line": "I was a weatherman. It'll be dark later.",
+   "id": "1uijq67",
+   "say": "I was a weatherman. It'll be dark later."
+  },
+  {
+   "who": "norman",
+   "bank": "chat",
+   "line": "I like the clicky noise. I don't really mind who wins.",
+   "id": "qjxxne",
+   "say": "I like the clicky noise. I don't really mind who wins."
+  },
+  {
+   "who": "norman",
+   "bank": "chat",
+   "line": "I grow leeks. I brought photos. No? Another time.",
+   "id": "k0eezy",
+   "say": "I grow leeks. I brought photos. No? Another time."
+  },
+  {
+   "who": "norman",
+   "bank": "chat",
+   "line": "Clive says it's the angles. I just hit it and say sorry.",
+   "id": "39twrc",
+   "say": "Clive says it's the angles. I just hit it and say sorry."
+  },
+  {
+   "who": "norman",
+   "bank": "chat",
+   "line": "I won once. Third of May, 1994. A Tuesday.",
+   "id": "2zgmzz",
+   "say": "I won once. Third of May, nineteen ninety-four. A Tuesday."
+  },
+  {
+   "who": "norman",
+   "bank": "nan",
+   "line": "Your nan gave me a chocolate once. An orange one. I've never forgotten it.",
+   "id": "1t931mj",
+   "say": "Your nan gave me a chocolate once. An orange one. I've never forgotten it."
+  },
+  {
+   "who": "norman",
+   "bank": "nan",
+   "line": "Joan clapped when I missed. She said it was for trying.",
+   "id": "26rz6p",
+   "say": "Your nan clapped when I missed. She said it was for trying."
+  },
+  {
+   "who": "norman",
+   "bank": "joan",
+   "line": "Oh! Hello, Joan. I, er. I brought you a leek.",
+   "id": "1jucvb0",
+   "say": "Oh! Hello. I, er. I brought you a leek."
+  },
+  {
+   "who": "norman",
+   "bank": "wary",
+   "line": "Sorry. Was I in the way? I'm sorry.",
+   "id": "ngwqle",
+   "say": "Sorry. Was I in the way? I'm sorry."
+  },
+  {
+   "who": "norman",
+   "bank": "wary",
+   "line": "Outlook: unsettled, with a chance of you.",
+   "id": "1c2l8g7",
+   "say": "Outlook: unsettled, with a chance of you."
+  },
+  {
+   "who": "norman",
+   "bank": "forgive",
+   "line": "Brightening up now. I knew it would.",
+   "id": "1teb6jr",
+   "say": "Brightening up now. I knew it would."
+  },
+  {
+   "who": "norman",
+   "bank": "up",
+   "line": "Sorry! My fault, I expect.",
+   "id": "t7squt",
+   "say": "Sorry! My fault, I expect."
+  },
+  {
+   "who": "norman",
+   "bank": "up",
+   "line": "Scattered showers of ME.",
+   "id": "fdnmdw",
+   "say": "Scattered showers of me."
+  },
+  {
+   "who": "norman",
+   "bank": "hit",
+   "line": "Oh! Sorry!",
+   "id": "185iyvz",
+   "say": "Oh! Sorry!"
+  },
+  {
+   "who": "norman",
+   "bank": "hit",
+   "line": "Ow. That was well aimed, to be fair.",
+   "id": "1iom4r7",
+   "say": "Ow. That was well aimed, to be fair."
+  },
+  {
+   "who": "norman",
+   "bank": "grabbed",
+   "line": "Oh dear. Oh dear oh dear. Going up.",
+   "id": "sbzvgt",
+   "say": "Oh dear. Oh dear oh dear. Going up."
+  },
+  {
+   "who": "norman",
+   "bank": "grabbed",
+   "line": "Is this about the leeks?",
+   "id": "cxvewu",
+   "say": "Is this about the leeks?"
+  },
+  {
+   "who": "norman",
+   "bank": "fed",
+   "line": "For me? Really? Oh, that's made my year.",
+   "id": "80mogx",
+   "say": "For me? Really? Oh, that's made my year."
+  },
+  {
+   "who": "norman",
+   "bank": "drink",
+   "line": "Oh, that's kind. Just to here. Oh. All of it.",
+   "id": "8yz6pa",
+   "say": "Oh, that's kind. Just to here. Oh. All of it."
+  },
+  {
+   "who": "norman",
+   "bank": "thing",
+   "line": "Thank you. I'll treasure it.",
+   "id": "gfrdgi",
+   "say": "Thank you. I'll treasure it."
+  },
+  {
+   "who": "norman",
+   "bank": "oi",
+   "line": "I say, that's a bit much. Are you alright, {who}?",
+   "id": "n1m98e",
+   "say": "I say, that's a bit much. Are you all right?"
+  },
+  {
+   "who": "norman",
+   "bank": "bang",
+   "line": "Thunder. I should've said.",
+   "id": "10w0n3u",
+   "say": "Thunder. I should've said."
+  },
+  {
+   "who": "norman",
+   "bank": "pot",
+   "line": "Oh! It went in! Oh, I am sorry, Clive.",
+   "id": "1hu4njg",
+   "say": "Oh! It went in! Oh, I am sorry, Clive."
+  },
+  {
+   "who": "norman",
+   "bank": "pot",
+   "line": "Was that meant to happen?",
+   "id": "1myris",
+   "say": "Was that meant to happen?"
+  },
+  {
+   "who": "norman",
+   "bank": "pot",
+   "line": "Goodness. Somebody write that down.",
+   "id": "u7txsd",
+   "say": "Goodness. Somebody write that down."
+  },
+  {
+   "who": "norman",
+   "bank": "miss",
+   "line": "Sorry. Sorry, everyone.",
+   "id": "125l2w2",
+   "say": "Sorry. Sorry, everyone."
+  },
+  {
+   "who": "norman",
+   "bank": "miss",
+   "line": "Close! Well. It moved.",
+   "id": "qnp43k",
+   "say": "Close! Well. It moved."
+  },
+  {
+   "who": "norman",
+   "bank": "miss",
+   "line": "Your go, Clive. As usual.",
+   "id": "vsnuqn",
+   "say": "Your go, Clive. As usual."
+  },
+  {
+   "who": "pearl",
+   "bank": "hello",
+   "line": "Merry Christmas! Are you coming IN? It's only four degrees!",
+   "id": "1bbv2ls",
+   "say": "Merry Christmas! Are you coming in? It's only four degrees!"
+  },
+  {
+   "who": "pearl",
+   "bank": "hello",
+   "line": "Hello, {you}! I've just done ten lengths. This is my reward.",
+   "id": "8ylaq1",
+   "say": "Hello! I've just done ten lengths. This is my reward."
+  },
+  {
+   "who": "pearl",
+   "bank": "again",
+   "line": "You're back! With a towel, I hope!",
+   "id": "1tlysu8",
+   "say": "You're back! With a towel, I hope!"
+  },
+  {
+   "who": "pearl",
+   "bank": "chat",
+   "line": "I swim every Christmas morning. You can't feel your legs. It's wonderful.",
+   "id": "k6ibqm",
+   "say": "I swim every Christmas morning. You can't feel your legs. It's wonderful."
+  },
+  {
+   "who": "pearl",
+   "bank": "chat",
+   "line": "Reg holds the towel. He's very good at it. He's been training all year.",
+   "id": "11186gi",
+   "say": "Reg holds the towel. He's very good at it. He's been training all year."
+  },
+  {
+   "who": "pearl",
+   "bank": "chat",
+   "line": "The trick is not to think about it. That's the trick with most things.",
+   "id": "id4pm2",
+   "say": "The trick is not to think about it. That's the trick with most things."
+  },
+  {
+   "who": "pearl",
+   "bank": "chat",
+   "line": "I swam the Channel once. Well. I fell off the ferry.",
+   "id": "15slj07",
+   "say": "I swam the Channel once. Well. I fell off the ferry."
+  },
+  {
+   "who": "pearl",
+   "bank": "chat",
+   "line": "There's a proper ladder that end and steps this end. In you pop!",
+   "id": "q1f2pj",
+   "say": "There's a proper ladder that end and steps this end. In you pop!"
+  },
+  {
+   "who": "pearl",
+   "bank": "nan",
+   "line": "Your nan put one toe in and said a word I didn't know she knew. It was \"brr\".",
+   "id": "1nqaxtr",
+   "say": "Your nan put one toe in, and said a word I didn't know she knew. It was, brrr!"
+  },
+  {
+   "who": "pearl",
+   "bank": "nan",
+   "line": "I keep asking Joan to join me. She keeps saying she's just eaten. She HAS always just eaten.",
+   "id": "1wgattl",
+   "say": "I keep asking your nan to join me. She keeps saying she's just eaten. She HAS always just eaten."
+  },
+  {
+   "who": "pearl",
+   "bank": "joan",
+   "line": "Joan! Today's the day! No? Next year, then.",
+   "id": "1wk1tnu",
+   "say": "Today's the day! No? Next year, then."
+  },
+  {
+   "who": "pearl",
+   "bank": "wary",
+   "line": "I'd stay away from the edge if I were you, {you}. I'm just saying.",
+   "id": "162l4r",
+   "say": "I'd stay away from the edge if I were you. I'm just saying."
+  },
+  {
+   "who": "pearl",
+   "bank": "forgive",
+   "line": "All washed away. Now, are you coming in?",
+   "id": "mc32um",
+   "say": "All washed away. Now, are you coming in?"
+  },
+  {
+   "who": "pearl",
+   "bank": "up",
+   "line": "Bracing!",
+   "id": "xylcba",
+   "say": "Bracing!"
+  },
+  {
+   "who": "pearl",
+   "bank": "up",
+   "line": "Is that your BEST? The North Sea hits harder!",
+   "id": "5f4t8k",
+   "say": "Is that your BEST? The North Sea hits harder!"
+  },
+  {
+   "who": "pearl",
+   "bank": "hit",
+   "line": "Ooh! Refreshing!",
+   "id": "5z7mb8",
+   "say": "Ooh! Refreshing!"
+  },
+  {
+   "who": "pearl",
+   "bank": "hit",
+   "line": "Ow! Save it for the water!",
+   "id": "rbiiri",
+   "say": "Ow! Save it for the water!"
+  },
+  {
+   "who": "pearl",
+   "bank": "slap",
+   "line": "Flat hand! Good for front crawl!",
+   "id": "37m0fz",
+   "say": "Flat hand! Good for front crawl!"
+  },
+  {
+   "who": "pearl",
+   "bank": "grabbed",
+   "line": "Not in the DEEP end! I've just got DRY!",
+   "id": "t9qo2d",
+   "say": "Not in the DEEP end! I've just got dry!"
+  },
+  {
+   "who": "pearl",
+   "bank": "grabbed",
+   "line": "You'd make a good lifeguard!",
+   "id": "1t3mfl5",
+   "say": "You'd make a good lifeguard!"
+  },
+  {
+   "who": "pearl",
+   "bank": "fed",
+   "line": "Ooh, energy! Ta!",
+   "id": "2xc6ba",
+   "say": "Ooh, energy! Ta!"
+  },
+  {
+   "who": "pearl",
+   "bank": "drink",
+   "line": "Ooh, warm! I can feel my elbows!",
+   "id": "1hsl3ij",
+   "say": "Ooh, warm! I can feel my elbows!"
+  },
+  {
+   "who": "pearl",
+   "bank": "thing",
+   "line": "Will it float?",
+   "id": "4ep69d",
+   "say": "Will it float?"
+  },
+  {
+   "who": "pearl",
+   "bank": "oi",
+   "line": "Oi! No running, no bombing and leave {who} alone!",
+   "id": "2hvd9f",
+   "say": "Oi! No running, no bombing, and leave them alone!"
+  },
+  {
+   "who": "pearl",
+   "bank": "bang",
+   "line": "Somebody's done a belly flop!",
+   "id": "wd7cka",
+   "say": "Somebody's done a belly flop!"
+  },
+  {
+   "who": "reg",
+   "bank": "hello",
+   "line": "Merry Christmas. I'm on towels.",
+   "id": "1v9u01i",
+   "say": "Merry Christmas. I'm on towels."
+  },
+  {
+   "who": "reg",
+   "bank": "hello",
+   "line": "Alright, {you}. No, I'm not going in. I've got sense.",
+   "id": "1rtnspa",
+   "say": "Alright. No, I'm not going in. I've got sense."
+  },
+  {
+   "who": "reg",
+   "bank": "again",
+   "line": "Still on towels.",
+   "id": "p1jsxk",
+   "say": "Still on towels."
+  },
+  {
+   "who": "reg",
+   "bank": "chat",
+   "line": "Fifty years I've held that towel. Not the same towel.",
+   "id": "6p5i2o",
+   "say": "Fifty years I've held that towel. Not the same towel."
+  },
+  {
+   "who": "reg",
+   "bank": "chat",
+   "line": "I was a milkman. I know what cold is. Cold's four in the morning on a float with no doors.",
+   "id": "1e8ny63",
+   "say": "I was a milkman. I know what cold is. Cold's four in the morning on a float with no doors."
+  },
+  {
+   "who": "reg",
+   "bank": "chat",
+   "line": "She says it's warm once you're in. So's an oven.",
+   "id": "qezzi5",
+   "say": "She says it's warm once you're in. So's an oven."
+  },
+  {
+   "who": "reg",
+   "bank": "chat",
+   "line": "I've got my thermals on. And my other thermals.",
+   "id": "s1g8k2",
+   "say": "I've got my thermals on. And my other thermals."
+  },
+  {
+   "who": "reg",
+   "bank": "chat",
+   "line": "It's not the swimming. It's the telling everybody about it after.",
+   "id": "d9ty0n",
+   "say": "It's not the swimming. It's the telling everybody about it after."
+  },
+  {
+   "who": "reg",
+   "bank": "nan",
+   "line": "Your nan's got the right idea. Indoors, tin of chocolates, feet up.",
+   "id": "8pv23d",
+   "say": "Your nan's got the right idea. Indoors, tin of chocolates, feet up."
+  },
+  {
+   "who": "reg",
+   "bank": "nan",
+   "line": "Joan offered me a coffee cream. I knew something was up.",
+   "id": "1npz7nd",
+   "say": "Your nan offered me a coffee cream. I knew something was up."
+  },
+  {
+   "who": "reg",
+   "bank": "joan",
+   "line": "Joan. You had the right idea. Is it warm in yours?",
+   "id": "1a6np0d",
+   "say": "You had the right idea. Is it warm in yours?"
+  },
+  {
+   "who": "reg",
+   "bank": "wary",
+   "line": "I've got a wet towel, {you}, and I know how to flick it.",
+   "id": "1a1xu5p",
+   "say": "I've got a wet towel, and I know how to flick it."
+  },
+  {
+   "who": "reg",
+   "bank": "forgive",
+   "line": "Forget it. Hold this towel.",
+   "id": "h73161",
+   "say": "Forget it. Hold this towel."
+  },
+  {
+   "who": "reg",
+   "bank": "up",
+   "line": "Bit damp down there.",
+   "id": "1qa2nzi",
+   "say": "Bit damp down there."
+  },
+  {
+   "who": "reg",
+   "bank": "up",
+   "line": "I've been knocked over by a labrador. That was worse.",
+   "id": "7e4k9q",
+   "say": "I've been knocked over by a labrador. That was worse."
+  },
+  {
+   "who": "reg",
+   "bank": "hit",
+   "line": "Oi! Watch the towel!",
+   "id": "5skg2",
+   "say": "Oi! Watch the towel!"
+  },
+  {
+   "who": "reg",
+   "bank": "hit",
+   "line": "Mind the bottles!",
+   "id": "1wi06y6",
+   "say": "Mind the bottles!"
+  },
+  {
+   "who": "reg",
+   "bank": "slap",
+   "line": "That's curdled me, that has.",
+   "id": "p0tm5u",
+   "say": "That's curdled me, that has."
+  },
+  {
+   "who": "reg",
+   "bank": "grabbed",
+   "line": "If I end up in that pool there'll be TROUBLE!",
+   "id": "v7ldrp",
+   "say": "If I end up in that pool there'll be TROUBLE!"
+  },
+  {
+   "who": "reg",
+   "bank": "grabbed",
+   "line": "Careful! Contents may be SHAKEN!",
+   "id": "1tzdwd1",
+   "say": "Careful! Contents may be SHAKEN!"
+  },
+  {
+   "who": "reg",
+   "bank": "fed",
+   "line": "Cheers. Better than swimming.",
+   "id": "8fdj7b",
+   "say": "Cheers. Better than swimming."
+  },
+  {
+   "who": "reg",
+   "bank": "drink",
+   "line": "Hot? You're a lifesaver. Better than a lifeguard.",
+   "id": "1ij4qf5",
+   "say": "Hot? You're a lifesaver. Better than a lifeguard."
+  },
+  {
+   "who": "reg",
+   "bank": "thing",
+   "line": "I'll leave it on the step.",
+   "id": "lyecsv",
+   "say": "I'll leave it on the step."
+  },
+  {
+   "who": "reg",
+   "bank": "oi",
+   "line": "Oi! {who} never did anything to you!",
+   "id": "g1592o",
+   "say": "Oi! They never did anything to you!"
+  },
+  {
+   "who": "reg",
+   "bank": "bang",
+   "line": "Somebody's dropped a crate!",
+   "id": "1xey73s",
+   "say": "Somebody's dropped a crate!"
+  },
+  {
+   "who": "winnie",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}! Ooh, Tewkes Road's not been this busy since the Jubilee!",
+   "id": "ei57u3",
+   "say": "Merry Christmas! Ooh, this road's not been so busy since the Jubilee!"
+  },
+  {
+   "who": "winnie",
+   "bank": "hello",
+   "line": "Hello, love! You off in to see your nan? Wipe your feet!",
+   "id": "1qu5bal",
+   "say": "Hello, love! You off in to see your nan? Wipe your feet!"
+  },
+  {
+   "who": "winnie",
+   "bank": "again",
+   "line": "In and out, in and out. It's like Southend station over there.",
+   "id": "fhwb2l",
+   "say": "In and out, in and out. It's like a railway station over there."
+  },
+  {
+   "who": "winnie",
+   "bank": "chat",
+   "line": "I've lived opposite since the year dot. I know what time you have your tea.",
+   "id": "vkmdw7",
+   "say": "I've lived opposite since the year dot. I know what time you have your tea."
+  },
+  {
+   "who": "winnie",
+   "bank": "chat",
+   "line": "You're all growing up lovely. Even that tall one.",
+   "id": "9muba2",
+   "say": "You're all growing up lovely. Even that tall one."
+  },
+  {
+   "who": "winnie",
+   "bank": "chat",
+   "line": "I took in a parcel for number ten in 1998. I've still got it. It's a lamp now.",
+   "id": "1y7i6hf",
+   "say": "I took in a parcel for over the road in nineteen ninety-eight. I've still got it. It's a lamp now."
+  },
+  {
+   "who": "winnie",
+   "bank": "chat",
+   "line": "There'll be snow on the sea wall. I can feel it in my slippers.",
+   "id": "1cqajzu",
+   "say": "There'll be snow on the sea wall. I can feel it in my slippers."
+  },
+  {
+   "who": "winnie",
+   "bank": "chat",
+   "line": "I've got the good biscuits in. Nobody ever comes. They're very good biscuits.",
+   "id": "pwljno",
+   "say": "I've got the good biscuits in. Nobody ever comes. They're very good biscuits."
+  },
+  {
+   "who": "winnie",
+   "bank": "nan",
+   "line": "Your nan waters my tubs when I'm away. I've never been away. She just likes tubs.",
+   "id": "kdp7a1",
+   "say": "Your nan waters my tubs when I'm away. I've never been away. She just likes tubs."
+  },
+  {
+   "who": "winnie",
+   "bank": "nan",
+   "line": "Best neighbour I ever had, Joan. And I've had some corkers.",
+   "id": "16lzf12",
+   "say": "Best neighbour I ever had, your nan. And I've had some corkers."
+  },
+  {
+   "who": "winnie",
+   "bank": "joan",
+   "line": "Joan! Merry Christmas, love! You've got them all over, I see!",
+   "id": "7h7q85",
+   "say": "Merry Christmas, love! You've got them all over, I see!"
+  },
+  {
+   "who": "winnie",
+   "bank": "joan",
+   "line": "Joan, your tree looks smashing from here. I've got my chair facing it.",
+   "id": "v3fidz",
+   "say": "Your tree looks smashing from here. I've got my chair facing it."
+  },
+  {
+   "who": "winnie",
+   "bank": "wary",
+   "line": "I'll be having a word with your mum, {you}.",
+   "id": "1eagoth",
+   "say": "I'll be having a word with your mum."
+  },
+  {
+   "who": "winnie",
+   "bank": "forgive",
+   "line": "Bygones, love. Have a biscuit.",
+   "id": "mh1ln6",
+   "say": "Bygones, love. Have a biscuit."
+  },
+  {
+   "who": "winnie",
+   "bank": "up",
+   "line": "Well I never! And on Christmas Day!",
+   "id": "1l6qsr8",
+   "say": "Well I never! And on Christmas Day!"
+  },
+  {
+   "who": "winnie",
+   "bank": "hit",
+   "line": "Ooh, you rascal!",
+   "id": "1etmxyp",
+   "say": "Ooh, you rascal!"
+  },
+  {
+   "who": "winnie",
+   "bank": "hit",
+   "line": "Ow! In front of the whole STREET!",
+   "id": "127ifkp",
+   "say": "Ow! In front of the whole STREET!"
+  },
+  {
+   "who": "winnie",
+   "bank": "slap",
+   "line": "Cheeky so-and-so!",
+   "id": "spxmeq",
+   "say": "Cheeky so-and-so!"
+  },
+  {
+   "who": "winnie",
+   "bank": "grabbed",
+   "line": "Put me down! I'm in my SLIPPERS!",
+   "id": "1qxz17i",
+   "say": "Put me down! I'm in my SLIPPERS!"
+  },
+  {
+   "who": "winnie",
+   "bank": "grabbed",
+   "line": "What will the NEIGHBOURS say? I AM the neighbours!",
+   "id": "1wfxpqh",
+   "say": "What will the NEIGHBOURS say? I am the neighbours!"
+  },
+  {
+   "who": "winnie",
+   "bank": "fed",
+   "line": "Ooh, ta, love. I'll have it with my programme.",
+   "id": "18l0jyb",
+   "say": "Ooh, ta, love. I'll have it with my programme."
+  },
+  {
+   "who": "winnie",
+   "bank": "drink",
+   "line": "Just a drop! That'll do. Bit more.",
+   "id": "1twp3hx",
+   "say": "Just a drop! That'll do. Bit more."
+  },
+  {
+   "who": "winnie",
+   "bank": "thing",
+   "line": "I'll put it next to the lamp.",
+   "id": "1fw4gkg",
+   "say": "I'll put it next to the lamp."
+  },
+  {
+   "who": "winnie",
+   "bank": "wave",
+   "line": "Mind how you go!",
+   "id": "13hcae9",
+   "say": "Mind how you go!"
+  },
+  {
+   "who": "winnie",
+   "bank": "car",
+   "line": "Ooh!",
+   "id": "1kquxyo",
+   "say": "Ooh!"
+  },
+  {
+   "who": "winnie",
+   "bank": "oi",
+   "line": "Oi! Leave {who} alone!",
+   "id": "fc63d",
+   "say": "Oi! Leave them ALONE!"
+  },
+  {
+   "who": "winnie",
+   "bank": "bang",
+   "line": "Ooh! Was that my boiler?",
+   "id": "36yqum",
+   "say": "Ooh! Was that my boiler?"
+  },
+  {
+   "who": "barry",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}! Nine thousand and four. Nine thousand and five.",
+   "id": "tb0wwc",
+   "say": "Merry Christmas! Nine thousand and four. Nine thousand and five."
+  },
+  {
+   "who": "barry",
+   "bank": "again",
+   "line": "Eleven thousand and two. Hello again.",
+   "id": "1fr0ect",
+   "say": "Eleven thousand and two. Hello again."
+  },
+  {
+   "who": "barry",
+   "bank": "chat",
+   "line": "Eleven thousand steps and I've only been to the postbox.",
+   "id": "dnfafw",
+   "say": "Eleven thousand steps and I've only been to the postbox."
+  },
+  {
+   "who": "barry",
+   "bank": "chat",
+   "line": "My watch buzzes if I stop. So walk with me.",
+   "id": "1j841ia",
+   "say": "My watch buzzes if I stop. So walk with me."
+  },
+  {
+   "who": "barry",
+   "bank": "chat",
+   "line": "I did the washing-up on the spot yesterday. Four hundred steps.",
+   "id": "g8s2um",
+   "say": "I did the washing-up on the spot yesterday. Four hundred steps."
+  },
+  {
+   "who": "barry",
+   "bank": "chat",
+   "line": "I'm not lost. I'm ahead.",
+   "id": "qq2npz",
+   "say": "I'm not lost. I'm ahead."
+  },
+  {
+   "who": "barry",
+   "bank": "nan",
+   "line": "Joan gave me a mince pie at the gate. That's two laps, that is.",
+   "id": "174v8u8",
+   "say": "Your nan gave me a mince pie at the gate. That's two laps, that is."
+  },
+  {
+   "who": "barry",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan!",
+   "id": "l0qbw5",
+   "say": "Merry Christmas!"
+  },
+  {
+   "who": "barry",
+   "bank": "wary",
+   "line": "I'm keeping my eye on you, {you}.",
+   "id": "zwb56j",
+   "say": "I'm keeping my eye on you."
+  },
+  {
+   "who": "barry",
+   "bank": "forgive",
+   "line": "Oh, go on then. It's Christmas.",
+   "id": "1vuq0uh",
+   "say": "Oh, go on then. It's Christmas."
+  },
+  {
+   "who": "barry",
+   "bank": "up",
+   "line": "Did that count as steps?",
+   "id": "1i3xok4",
+   "say": "Did that count as steps?"
+  },
+  {
+   "who": "barry",
+   "bank": "up",
+   "line": "It says I've just gone UPSTAIRS.",
+   "id": "qwikv",
+   "say": "It says I've just gone UPSTAIRS."
+  },
+  {
+   "who": "barry",
+   "bank": "hit",
+   "line": "Oi!",
+   "id": "qujhks",
+   "say": "Oi!"
+  },
+  {
+   "who": "barry",
+   "bank": "slap",
+   "line": "Charming!",
+   "id": "s612uz",
+   "say": "Charming!"
+  },
+  {
+   "who": "barry",
+   "bank": "grabbed",
+   "line": "Put me down, I'm halfway round!",
+   "id": "1swg9ti",
+   "say": "Put me down, I'm halfway round!"
+  },
+  {
+   "who": "barry",
+   "bank": "fed",
+   "line": "Ooh. That's six hundred steps, that.",
+   "id": "nxqhbg",
+   "say": "Ooh. That's six hundred steps, that."
+  },
+  {
+   "who": "barry",
+   "bank": "drink",
+   "line": "Cheers! Just the job.",
+   "id": "l924z6",
+   "say": "Cheers! Just the job."
+  },
+  {
+   "who": "barry",
+   "bank": "thing",
+   "line": "Very kind. What do I do with it?",
+   "id": "13p25g",
+   "say": "Very kind. What do I do with it?"
+  },
+  {
+   "who": "barry",
+   "bank": "wave",
+   "line": "Merry Christmas! Mind the bumps!",
+   "id": "tdcypk",
+   "say": "Merry Christmas! Mind the bumps!"
+  },
+  {
+   "who": "barry",
+   "bank": "car",
+   "line": "I was mid-STEP!",
+   "id": "ddlvdr",
+   "say": "I was mid-STEP!"
+  },
+  {
+   "who": "barry",
+   "bank": "oi",
+   "line": "{who}! Are you all right?",
+   "id": "1f8ngsl",
+   "say": "Oh! Are you all right?"
+  },
+  {
+   "who": "barry",
+   "bank": "bang",
+   "line": "Fireworks? At this time of day?",
+   "id": "8hvqom",
+   "say": "Fireworks? At this time of day?"
+  },
+  {
+   "who": "barry",
+   "bank": "shot",
+   "line": "OW! That STINGS!",
+   "id": "17ui12u",
+   "say": "Ow! That STINGS!"
+  },
+  {
+   "who": "barry",
+   "bank": "back",
+   "line": "Right. Where was I?",
+   "id": "1tekqfl",
+   "say": "Right. Where was I?"
+  },
+  {
+   "who": "barry",
+   "bank": "ran",
+   "line": "My watch says I've just run a marathon!",
+   "id": "zxxe06",
+   "say": "My watch says I've just run a marathon!"
+  },
+  {
+   "who": "barry",
+   "bank": "ran",
+   "line": "It's asking if I've started a new activity!",
+   "id": "1besvsh",
+   "say": "It's asking if I've started a new activity!"
+  },
+  {
+   "who": "dot",
+   "bank": "hello",
+   "line": "Can't stop, {you}! Well, I can. Merry Christmas!",
+   "id": "8d1pr7",
+   "say": "Can't stop! Well, I can. Merry Christmas!"
+  },
+  {
+   "who": "dot",
+   "bank": "again",
+   "line": "Lapped you!",
+   "id": "gb61xb",
+   "say": "Lapped you!"
+  },
+  {
+   "who": "dot",
+   "bank": "again",
+   "line": "Still going, {you}!",
+   "id": "1ywulsx",
+   "say": "Still going!"
+  },
+  {
+   "who": "dot",
+   "bank": "chat",
+   "line": "Four laps before dinner, then I can have seconds. And thirds.",
+   "id": "1icb9as",
+   "say": "Four laps before dinner, then I can have seconds. And thirds."
+  },
+  {
+   "who": "dot",
+   "bank": "chat",
+   "line": "I overtook the milk float this morning. He tried to race me. He lost.",
+   "id": "1janag9",
+   "say": "I overtook the milk float this morning. He tried to race me. He lost."
+  },
+  {
+   "who": "dot",
+   "bank": "chat",
+   "line": "It's all in the elbows, {you}.",
+   "id": "7heio2",
+   "say": "It's all in the elbows."
+  },
+  {
+   "who": "dot",
+   "bank": "chat",
+   "line": "I've got a tune in my head that goes at exactly this speed.",
+   "id": "czjx65",
+   "say": "I've got a tune in my head that goes at exactly this speed."
+  },
+  {
+   "who": "dot",
+   "bank": "nan",
+   "line": "Your nan came with me once. As far as the biscuits.",
+   "id": "1sadphu",
+   "say": "Your nan came with me once. As far as the biscuits."
+  },
+  {
+   "who": "dot",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan!",
+   "id": "l0qbw5",
+   "say": "Merry Christmas!"
+  },
+  {
+   "who": "dot",
+   "bank": "wary",
+   "line": "I'll walk over here, thank you.",
+   "id": "1fz5i7t",
+   "say": "I'll walk over here, thank you."
+  },
+  {
+   "who": "dot",
+   "bank": "forgive",
+   "line": "Oh, go on then. It's Christmas.",
+   "id": "1vuq0uh",
+   "say": "Oh, go on then. It's Christmas."
+  },
+  {
+   "who": "dot",
+   "bank": "up",
+   "line": "Personal best!",
+   "id": "1xih414",
+   "say": "Personal best!"
+  },
+  {
+   "who": "dot",
+   "bank": "up",
+   "line": "And that's how you do a corner!",
+   "id": "1ob2p7i",
+   "say": "And that's how you do a corner!"
+  },
+  {
+   "who": "dot",
+   "bank": "hit",
+   "line": "Do you mind?",
+   "id": "1k6ned6",
+   "say": "Do you mind?"
+  },
+  {
+   "who": "dot",
+   "bank": "slap",
+   "line": "Charming!",
+   "id": "s612uz",
+   "say": "Charming!"
+  },
+  {
+   "who": "dot",
+   "bank": "grabbed",
+   "line": "I was WALKING there!",
+   "id": "6mg9xv",
+   "say": "I was WALKING there!"
+  },
+  {
+   "who": "dot",
+   "bank": "fed",
+   "line": "Ooh, lovely. Something for the walk.",
+   "id": "1cpc77d",
+   "say": "Ooh, lovely. Something for the walk."
+  },
+  {
+   "who": "dot",
+   "bank": "drink",
+   "line": "Drinks station! Lovely!",
+   "id": "6u5mrr",
+   "say": "Drinks station! Lovely!"
+  },
+  {
+   "who": "dot",
+   "bank": "thing",
+   "line": "Very kind. What do I do with it?",
+   "id": "13p25g",
+   "say": "Very kind. What do I do with it?"
+  },
+  {
+   "who": "dot",
+   "bank": "wave",
+   "line": "Merry Christmas! Mind the bumps!",
+   "id": "tdcypk",
+   "say": "Merry Christmas! Mind the bumps!"
+  },
+  {
+   "who": "dot",
+   "bank": "car",
+   "line": "OVERTAKE, then!",
+   "id": "1yqdul6",
+   "say": "OVERTAKE, then!"
+  },
+  {
+   "who": "dot",
+   "bank": "oi",
+   "line": "{who}! Are you all right?",
+   "id": "1f8ngsl",
+   "say": "Oh! Are you all right?"
+  },
+  {
+   "who": "dot",
+   "bank": "bang",
+   "line": "Fireworks? At this time of day?",
+   "id": "8hvqom",
+   "say": "Fireworks? At this time of day?"
+  },
+  {
+   "who": "dot",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!",
+   "id": "fmwd90",
+   "say": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "dot",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee.",
+   "id": "g14x3u",
+   "say": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "dot",
+   "bank": "ran",
+   "line": "Right. NOW I'm warmed up!",
+   "id": "5ajoh6",
+   "say": "Right. NOW I'm warmed up!"
+  },
+  {
+   "who": "dot",
+   "bank": "ran",
+   "line": "You'll have to do better than that to overtake ME!",
+   "id": "nahv2k",
+   "say": "You'll have to do better than that to overtake me!"
+  },
+  {
+   "who": "wilf",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}. You haven't seen a cat, have you?",
+   "id": "133c6pr",
+   "say": "Merry Christmas. You haven't seen a cat, have you?"
+  },
+  {
+   "who": "wilf",
+   "bank": "again",
+   "line": "Any sign of him?",
+   "id": "1pharcu",
+   "say": "Any sign of him?"
+  },
+  {
+   "who": "wilf",
+   "bank": "again",
+   "line": "Not a whisker.",
+   "id": "17n0r0c",
+   "say": "Not a whisker."
+  },
+  {
+   "who": "wilf",
+   "bank": "chat",
+   "line": "Biscuit, he's called. He answers to it. Well. He doesn't.",
+   "id": "eqr0iv",
+   "say": "Biscuit, he's called. He answers to it. Well. He doesn't."
+  },
+  {
+   "who": "wilf",
+   "bank": "chat",
+   "line": "He had a whole prawn ring last night. He's not lost. He's hiding.",
+   "id": "14pb2ch",
+   "say": "He had a whole prawn ring last night. He's not lost. He's hiding."
+  },
+  {
+   "who": "wilf",
+   "bank": "chat",
+   "line": "He was on the telly this morning. Not IN something. ON it.",
+   "id": "4kysaz",
+   "say": "He was on the telly this morning. Not in something. On it."
+  },
+  {
+   "who": "wilf",
+   "bank": "chat",
+   "line": "He'll be in the airing cupboard. He's always in the airing cupboard. I'd better go round once more.",
+   "id": "1islfx6",
+   "say": "He'll be in the airing cupboard. He's always in the airing cupboard. I'd better go round once more."
+  },
+  {
+   "who": "wilf",
+   "bank": "nan",
+   "line": "He sits outside your nan's when she's got the ham out. He's no fool.",
+   "id": "1ya9vuh",
+   "say": "He sits outside your nan's when she's got the ham out. He's no fool."
+  },
+  {
+   "who": "wilf",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan!",
+   "id": "l0qbw5",
+   "say": "Merry Christmas!"
+  },
+  {
+   "who": "wilf",
+   "bank": "wary",
+   "line": "I'll walk over here, thank you.",
+   "id": "1fz5i7t",
+   "say": "I'll walk over here, thank you."
+  },
+  {
+   "who": "wilf",
+   "bank": "forgive",
+   "line": "Oh, go on then. It's Christmas.",
+   "id": "1vuq0uh",
+   "say": "Oh, go on then. It's Christmas."
+  },
+  {
+   "who": "wilf",
+   "bank": "up",
+   "line": "Biscuit! Did you see that? He saw it.",
+   "id": "1mwga0z",
+   "say": "Biscuit! Did you see that? He saw it."
+  },
+  {
+   "who": "wilf",
+   "bank": "hit",
+   "line": "Do you mind?",
+   "id": "1k6ned6",
+   "say": "Do you mind?"
+  },
+  {
+   "who": "wilf",
+   "bank": "slap",
+   "line": "Charming!",
+   "id": "s612uz",
+   "say": "Charming!"
+  },
+  {
+   "who": "wilf",
+   "bank": "grabbed",
+   "line": "Put me down, I'm halfway round!",
+   "id": "1swg9ti",
+   "say": "Put me down, I'm halfway round!"
+  },
+  {
+   "who": "wilf",
+   "bank": "fed",
+   "line": "I'll save a bit for Biscuit. No I won't.",
+   "id": "u8wpyr",
+   "say": "I'll save a bit for Biscuit. No I won't."
+  },
+  {
+   "who": "wilf",
+   "bank": "drink",
+   "line": "Cheers! Just the job.",
+   "id": "l924z6",
+   "say": "Cheers! Just the job."
+  },
+  {
+   "who": "wilf",
+   "bank": "thing",
+   "line": "Very kind. What do I do with it?",
+   "id": "13p25g",
+   "say": "Very kind. What do I do with it?"
+  },
+  {
+   "who": "wilf",
+   "bank": "wave",
+   "line": "Merry Christmas! Mind the bumps!",
+   "id": "tdcypk",
+   "say": "Merry Christmas! Mind the bumps!"
+  },
+  {
+   "who": "wilf",
+   "bank": "car",
+   "line": "Mind the cat! Well, mind ME!",
+   "id": "ax1to6",
+   "say": "Mind the cat! Well, mind me!"
+  },
+  {
+   "who": "wilf",
+   "bank": "oi",
+   "line": "{who}! Are you all right?",
+   "id": "1f8ngsl",
+   "say": "Oh! Are you all right?"
+  },
+  {
+   "who": "wilf",
+   "bank": "bang",
+   "line": "Fireworks? At this time of day?",
+   "id": "8hvqom",
+   "say": "Fireworks? At this time of day?"
+  },
+  {
+   "who": "wilf",
+   "bank": "shot",
+   "line": "Is that LOADED?",
+   "id": "9ufjsk",
+   "say": "Is that LOADED?"
+  },
+  {
+   "who": "wilf",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea.",
+   "id": "1fs0nmt",
+   "say": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "wilf",
+   "bank": "ran",
+   "line": "Well, he won't come out NOW, will he?",
+   "id": "111e2j7",
+   "say": "Well, he won't come out now, will he?"
+  },
+  {
+   "who": "wilf",
+   "bank": "ran",
+   "line": "I bet that cat's laughing.",
+   "id": "qom9fd",
+   "say": "I bet that cat's laughing."
+  },
+  {
+   "who": "maureen",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}! This one's yours. No, it isn't. Sorry.",
+   "id": "nv3c9s",
+   "say": "Merry Christmas! This one's yours. No, it isn't. Sorry."
+  },
+  {
+   "who": "maureen",
+   "bank": "again",
+   "line": "Still going. I'm only up to the Gs.",
+   "id": "nkneh3",
+   "say": "Still going. I'm only up to the gees."
+  },
+  {
+   "who": "maureen",
+   "bank": "chat",
+   "line": "Last year's Christmas cards. They were in the ironing basket.",
+   "id": "5kdd52",
+   "say": "Last year's Christmas cards. They were in the ironing basket."
+  },
+  {
+   "who": "maureen",
+   "bank": "chat",
+   "line": "I've posted my shopping list to somebody. If you get one that says SPROUTS, that's mine.",
+   "id": "1bvje2j",
+   "say": "I've posted my shopping list to somebody. If you get one that says SPROUTS, that's mine."
+  },
+  {
+   "who": "maureen",
+   "bank": "chat",
+   "line": "Everybody's getting one this year. Even him with the wind chimes.",
+   "id": "tunfgl",
+   "say": "Everybody's getting one this year. Even him with the wind chimes."
+  },
+  {
+   "who": "maureen",
+   "bank": "chat",
+   "line": "I licked two hundred envelopes. My tea tastes of gum.",
+   "id": "kmvbez",
+   "say": "I licked two hundred envelopes. My tea tastes of gum."
+  },
+  {
+   "who": "maureen",
+   "bank": "nan",
+   "line": "Joan's is the big one with the robin. She said it was the best one. I've told everybody that.",
+   "id": "1utd3pp",
+   "say": "Your nan's is the big one with the robin. She said it was the best one."
+  },
+  {
+   "who": "maureen",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan!",
+   "id": "l0qbw5",
+   "say": "Merry Christmas!"
+  },
+  {
+   "who": "maureen",
+   "bank": "wary",
+   "line": "I'm keeping my eye on you, {you}.",
+   "id": "zwb56j",
+   "say": "I'm keeping my eye on you."
+  },
+  {
+   "who": "maureen",
+   "bank": "forgive",
+   "line": "Oh, go on then. It's Christmas.",
+   "id": "1vuq0uh",
+   "say": "Oh, go on then. It's Christmas."
+  },
+  {
+   "who": "maureen",
+   "bank": "up",
+   "line": "Where's my cards? Oh. Everywhere.",
+   "id": "3h5033",
+   "say": "Where's my cards? Oh. Everywhere."
+  },
+  {
+   "who": "maureen",
+   "bank": "hit",
+   "line": "Do you mind?",
+   "id": "1k6ned6",
+   "say": "Do you mind?"
+  },
+  {
+   "who": "maureen",
+   "bank": "slap",
+   "line": "Charming!",
+   "id": "s612uz",
+   "say": "Charming!"
+  },
+  {
+   "who": "maureen",
+   "bank": "grabbed",
+   "line": "I was WALKING there!",
+   "id": "6mg9xv",
+   "say": "I was WALKING there!"
+  },
+  {
+   "who": "maureen",
+   "bank": "fed",
+   "line": "Ooh, lovely. Something for the walk.",
+   "id": "1cpc77d",
+   "say": "Ooh, lovely. Something for the walk."
+  },
+  {
+   "who": "maureen",
+   "bank": "drink",
+   "line": "Cheers! Just the job.",
+   "id": "l924z6",
+   "say": "Cheers! Just the job."
+  },
+  {
+   "who": "maureen",
+   "bank": "thing",
+   "line": "Has it got a stamp on it?",
+   "id": "eta9pl",
+   "say": "Has it got a stamp on it?"
+  },
+  {
+   "who": "maureen",
+   "bank": "wave",
+   "line": "Merry Christmas! Mind the bumps!",
+   "id": "tdcypk",
+   "say": "Merry Christmas! Mind the bumps!"
+  },
+  {
+   "who": "maureen",
+   "bank": "car",
+   "line": "Oh! Mind my envelopes!",
+   "id": "vmvuah",
+   "say": "Oh! Mind my envelopes!"
+  },
+  {
+   "who": "maureen",
+   "bank": "oi",
+   "line": "{who}! Are you all right?",
+   "id": "1f8ngsl",
+   "say": "Oh! Are you all right?"
+  },
+  {
+   "who": "maureen",
+   "bank": "bang",
+   "line": "Fireworks? At this time of day?",
+   "id": "8hvqom",
+   "say": "Fireworks? At this time of day?"
+  },
+  {
+   "who": "maureen",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!",
+   "id": "g3ak7c",
+   "say": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "maureen",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie.",
+   "id": "1vxki08",
+   "say": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "maureen",
+   "bank": "ran",
+   "line": "Well, that's one way to deliver them!",
+   "id": "vnkjsy",
+   "say": "Well, that's one way to deliver them!"
+  },
+  {
+   "who": "maureen",
+   "bank": "ran",
+   "line": "That was FIRST CLASS, that was!",
+   "id": "1lwvhea",
+   "say": "That was FIRST CLASS, that was!"
+  },
+  {
+   "who": "geoff",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}! Is this Bayside? I've been up Bayside twice.",
+   "id": "c3zl8l",
+   "say": "Merry Christmas! Is this the right road? I've been up it twice."
+  },
+  {
+   "who": "geoff",
+   "bank": "again",
+   "line": "It's you again. So it's the same road again.",
+   "id": "1qmi4wn",
+   "say": "It's you again. So it's the same road again."
+  },
+  {
+   "who": "geoff",
+   "bank": "chat",
+   "line": "I went out for milk on the twenty-third.",
+   "id": "1q52r9j",
+   "say": "I went out for milk on the twenty-third."
+  },
+  {
+   "who": "geoff",
+   "bank": "chat",
+   "line": "All these homes look the same. Mine's the white one.",
+   "id": "1smsy96",
+   "say": "All these homes look the same. Mine's the white one."
+  },
+  {
+   "who": "geoff",
+   "bank": "chat",
+   "line": "She said turn left at the gnome. There's eleven gnomes.",
+   "id": "wzuerm",
+   "say": "She said turn left at the gnome. There's eleven gnomes."
+  },
+  {
+   "who": "geoff",
+   "bank": "chat",
+   "line": "I'm not asking for directions. I'm just telling you I'd take some.",
+   "id": "1iowfrx",
+   "say": "I'm not asking for directions. I'm just telling you I'd take some."
+  },
+  {
+   "who": "geoff",
+   "bank": "nan",
+   "line": "I had dinner at your nan's by mistake once. Best mistake I ever made.",
+   "id": "q41iym",
+   "say": "I had dinner at your nan's by mistake once. Best mistake I ever made."
+  },
+  {
+   "who": "geoff",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan!",
+   "id": "l0qbw5",
+   "say": "Merry Christmas!"
+  },
+  {
+   "who": "geoff",
+   "bank": "wary",
+   "line": "I'll walk over here, thank you.",
+   "id": "1fz5i7t",
+   "say": "I'll walk over here, thank you."
+  },
+  {
+   "who": "geoff",
+   "bank": "forgive",
+   "line": "Oh, go on then. It's Christmas.",
+   "id": "1vuq0uh",
+   "say": "Oh, go on then. It's Christmas."
+  },
+  {
+   "who": "geoff",
+   "bank": "up",
+   "line": "Right. Which way was I facing?",
+   "id": "2oh5im",
+   "say": "Right. Which way was I facing?"
+  },
+  {
+   "who": "geoff",
+   "bank": "hit",
+   "line": "Oi!",
+   "id": "qujhks",
+   "say": "Oi!"
+  },
+  {
+   "who": "geoff",
+   "bank": "slap",
+   "line": "Charming!",
+   "id": "s612uz",
+   "say": "Charming!"
+  },
+  {
+   "who": "geoff",
+   "bank": "grabbed",
+   "line": "I was WALKING there!",
+   "id": "6mg9xv",
+   "say": "I was WALKING there!"
+  },
+  {
+   "who": "geoff",
+   "bank": "fed",
+   "line": "Ooh, lovely. Something for the walk.",
+   "id": "1cpc77d",
+   "say": "Ooh, lovely. Something for the walk."
+  },
+  {
+   "who": "geoff",
+   "bank": "drink",
+   "line": "It's not milk, but it'll do.",
+   "id": "t978xe",
+   "say": "It's not milk, but it'll do."
+  },
+  {
+   "who": "geoff",
+   "bank": "thing",
+   "line": "Very kind. What do I do with it?",
+   "id": "13p25g",
+   "say": "Very kind. What do I do with it?"
+  },
+  {
+   "who": "geoff",
+   "bank": "wave",
+   "line": "Merry Christmas! Mind the bumps!",
+   "id": "tdcypk",
+   "say": "Merry Christmas! Mind the bumps!"
+  },
+  {
+   "who": "geoff",
+   "bank": "car",
+   "line": "Are you going to the shop?",
+   "id": "1g7hpvv",
+   "say": "Are you going to the shop?"
+  },
+  {
+   "who": "geoff",
+   "bank": "oi",
+   "line": "{who}! Are you all right?",
+   "id": "1f8ngsl",
+   "say": "Oh! Are you all right?"
+  },
+  {
+   "who": "geoff",
+   "bank": "bang",
+   "line": "Fireworks? At this time of day?",
+   "id": "8hvqom",
+   "say": "Fireworks? At this time of day?"
+  },
+  {
+   "who": "geoff",
+   "bank": "shot",
+   "line": "OW! That STINGS!",
+   "id": "17ui12u",
+   "say": "Ow! That STINGS!"
+  },
+  {
+   "who": "geoff",
+   "bank": "back",
+   "line": "Right. Where was I?",
+   "id": "1tekqfl",
+   "say": "Right. Where was I?"
+  },
+  {
+   "who": "geoff",
+   "bank": "ran",
+   "line": "Oh, I know where I am now!",
+   "id": "u0gb2p",
+   "say": "Oh, I know where I am now!"
+  },
+  {
+   "who": "geoff",
+   "bank": "ran",
+   "line": "You couldn't drop me at the shop, could you?",
+   "id": "pa0c4i",
+   "say": "You couldn't drop me at the shop, could you?"
+  },
+  {
+   "who": "pam",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}. I'm judging the lights. Don't tell anybody. Everybody knows.",
+   "id": "1uvpoji",
+   "say": "Merry Christmas. I'm judging the lights. Don't tell anybody. Everybody knows."
+  },
+  {
+   "who": "pam",
+   "bank": "again",
+   "line": "I've seen your hedge again. It's gone up a mark.",
+   "id": "11y4bmg",
+   "say": "I've seen your hedge again. It's gone up a mark."
+  },
+  {
+   "who": "pam",
+   "bank": "chat",
+   "line": "Number fourteen's gone for all blue. I gave it a six. Out of fifty.",
+   "id": "5fwxxq",
+   "say": "Number fourteen's gone for all blue. I gave it a six. Out of fifty."
+  },
+  {
+   "who": "pam",
+   "bank": "chat",
+   "line": "There's a snowman round there with a face like a tax letter.",
+   "id": "19nszam",
+   "say": "There's a snowman round there with a face like a tax letter."
+  },
+  {
+   "who": "pam",
+   "bank": "chat",
+   "line": "You lose a mark if it flashes. You lose two if it sings.",
+   "id": "d24vld",
+   "say": "You lose a mark if it flashes. You lose two if it sings."
+  },
+  {
+   "who": "pam",
+   "bank": "chat",
+   "line": "First prize is a ham. It's always a ham.",
+   "id": "pw8szd",
+   "say": "First prize is a ham. It's always a ham."
+  },
+  {
+   "who": "pam",
+   "bank": "nan",
+   "line": "Your nan offered me a chocolate. I can't be bribed. I had three.",
+   "id": "13frmnu",
+   "say": "Your nan offered me a chocolate. I can't be bribed. I had three."
+  },
+  {
+   "who": "pam",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan!",
+   "id": "l0qbw5",
+   "say": "Merry Christmas!"
+  },
+  {
+   "who": "pam",
+   "bank": "wary",
+   "line": "I'm keeping my eye on you, {you}.",
+   "id": "zwb56j",
+   "say": "I'm keeping my eye on you."
+  },
+  {
+   "who": "pam",
+   "bank": "forgive",
+   "line": "Oh, go on then. It's Christmas.",
+   "id": "1vuq0uh",
+   "say": "Oh, go on then. It's Christmas."
+  },
+  {
+   "who": "pam",
+   "bank": "up",
+   "line": "Lovely landing. Eight out of ten.",
+   "id": "fxa1ou",
+   "say": "Lovely landing. Eight out of ten."
+  },
+  {
+   "who": "pam",
+   "bank": "hit",
+   "line": "Do you mind?",
+   "id": "1k6ned6",
+   "say": "Do you mind?"
+  },
+  {
+   "who": "pam",
+   "bank": "slap",
+   "line": "Charming!",
+   "id": "s612uz",
+   "say": "Charming!"
+  },
+  {
+   "who": "pam",
+   "bank": "grabbed",
+   "line": "I was WALKING there!",
+   "id": "6mg9xv",
+   "say": "I was WALKING there!"
+  },
+  {
+   "who": "pam",
+   "bank": "fed",
+   "line": "Ooh, lovely. Something for the walk.",
+   "id": "1cpc77d",
+   "say": "Ooh, lovely. Something for the walk."
+  },
+  {
+   "who": "pam",
+   "bank": "drink",
+   "line": "Cheers! Just the job.",
+   "id": "l924z6",
+   "say": "Cheers! Just the job."
+  },
+  {
+   "who": "pam",
+   "bank": "thing",
+   "line": "Very kind. What do I do with it?",
+   "id": "13p25g",
+   "say": "Very kind. What do I do with it?"
+  },
+  {
+   "who": "pam",
+   "bank": "wave",
+   "line": "Merry Christmas! Mind the bumps!",
+   "id": "tdcypk",
+   "say": "Merry Christmas! Mind the bumps!"
+  },
+  {
+   "who": "pam",
+   "bank": "car",
+   "line": "You've lost a mark!",
+   "id": "1w1mkz1",
+   "say": "You've lost a mark!"
+  },
+  {
+   "who": "pam",
+   "bank": "oi",
+   "line": "{who}! Are you all right?",
+   "id": "1f8ngsl",
+   "say": "Oh! Are you all right?"
+  },
+  {
+   "who": "pam",
+   "bank": "bang",
+   "line": "No! No fireworks! That's against the rules!",
+   "id": "krrl8i",
+   "say": "No! No fireworks! That's against the rules!"
+  },
+  {
+   "who": "pam",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!",
+   "id": "g3ak7c",
+   "say": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "pam",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!",
+   "id": "gnk4p",
+   "say": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "pam",
+   "bank": "ran",
+   "line": "Your headlights get a two!",
+   "id": "1t6z7ir",
+   "say": "Your headlights get a two!"
+  },
+  {
+   "who": "pam",
+   "bank": "ran",
+   "line": "Minus fifty. For the WHOLE household!",
+   "id": "jkpak2",
+   "say": "Minus fifty. For the WHOLE household!"
+  },
+  {
+   "who": "des",
+   "bank": "hello",
+   "line": "Merry Christmas, {you}. Just taking my tea for a walk.",
+   "id": "1uotkxg",
+   "say": "Merry Christmas. Just taking my tea for a walk."
+  },
+  {
+   "who": "des",
+   "bank": "again",
+   "line": "Still warm!",
+   "id": "sifath",
+   "say": "Still warm!"
+  },
+  {
+   "who": "des",
+   "bank": "chat",
+   "line": "She's hoovering. So I'm out.",
+   "id": "897tvh",
+   "say": "She's hoovering. So I'm out."
+  },
+  {
+   "who": "des",
+   "bank": "chat",
+   "line": "I've been sent out from under everybody's feet. It's the best present I've had.",
+   "id": "t8ek7i",
+   "say": "I've been sent out from under everybody's feet. It's the best present I've had."
+  },
+  {
+   "who": "des",
+   "bank": "chat",
+   "line": "This is my third cup. I haven't been home for the other two.",
+   "id": "1j8umnx",
+   "say": "This is my third cup. I haven't been home for the other two."
+  },
+  {
+   "who": "des",
+   "bank": "chat",
+   "line": "I put the turkey in at six. Then I remembered to turn it on.",
+   "id": "1keb33c",
+   "say": "I put the turkey in at six. Then I remembered to turn it on."
+  },
+  {
+   "who": "des",
+   "bank": "nan",
+   "line": "Joan does a proper cup of tea. You could stand up in it.",
+   "id": "12l4u6l",
+   "say": "Your nan does a proper cup of tea. You could stand up in it."
+  },
+  {
+   "who": "des",
+   "bank": "joan",
+   "line": "Merry Christmas, Joan!",
+   "id": "l0qbw5",
+   "say": "Merry Christmas!"
+  },
+  {
+   "who": "des",
+   "bank": "wary",
+   "line": "I'll walk over here, thank you.",
+   "id": "1fz5i7t",
+   "say": "I'll walk over here, thank you."
+  },
+  {
+   "who": "des",
+   "bank": "forgive",
+   "line": "Oh, go on then. It's Christmas.",
+   "id": "1vuq0uh",
+   "say": "Oh, go on then. It's Christmas."
+  },
+  {
+   "who": "des",
+   "bank": "up",
+   "line": "Didn't spill a drop. Oh. I spilled every drop.",
+   "id": "1nbmpaa",
+   "say": "Didn't spill a drop. Oh. I spilled every drop."
+  },
+  {
+   "who": "des",
+   "bank": "hit",
+   "line": "Oi!",
+   "id": "qujhks",
+   "say": "Oi!"
+  },
+  {
+   "who": "des",
+   "bank": "slap",
+   "line": "Charming!",
+   "id": "s612uz",
+   "say": "Charming!"
+  },
+  {
+   "who": "des",
+   "bank": "grabbed",
+   "line": "Put me down, I'm halfway round!",
+   "id": "1swg9ti",
+   "say": "Put me down, I'm halfway round!"
+  },
+  {
+   "who": "des",
+   "bank": "fed",
+   "line": "Ooh, lovely. Something for the walk.",
+   "id": "1cpc77d",
+   "say": "Ooh, lovely. Something for the walk."
+  },
+  {
+   "who": "des",
+   "bank": "drink",
+   "line": "Ooh. That'll go nicely with this one.",
+   "id": "1no2j0j",
+   "say": "Ooh. That'll go nicely with this one."
+  },
+  {
+   "who": "des",
+   "bank": "thing",
+   "line": "Very kind. What do I do with it?",
+   "id": "13p25g",
+   "say": "Very kind. What do I do with it?"
+  },
+  {
+   "who": "des",
+   "bank": "wave",
+   "line": "Merry Christmas! Mind the bumps!",
+   "id": "tdcypk",
+   "say": "Merry Christmas! Mind the bumps!"
+  },
+  {
+   "who": "des",
+   "bank": "car",
+   "line": "Careful! Hot drink!",
+   "id": "1tr239m",
+   "say": "Careful! Hot drink!"
+  },
+  {
+   "who": "des",
+   "bank": "oi",
+   "line": "{who}! Are you all right?",
+   "id": "1f8ngsl",
+   "say": "Oh! Are you all right?"
+  },
+  {
+   "who": "des",
+   "bank": "bang",
+   "line": "Fireworks? At this time of day?",
+   "id": "8hvqom",
+   "say": "Fireworks? At this time of day?"
+  },
+  {
+   "who": "des",
+   "bank": "shot",
+   "line": "Is that LOADED?",
+   "id": "9ufjsk",
+   "say": "Is that LOADED?"
+  },
+  {
+   "who": "des",
+   "bank": "back",
+   "line": "Nine lives, me. That's three.",
+   "id": "q3b5e9",
+   "say": "Nine lives, me. That's three."
+  },
+  {
+   "who": "des",
+   "bank": "ran",
+   "line": "My TEA!",
+   "id": "bhdbpo",
+   "say": "My tea!"
+  },
+  {
+   "who": "des",
+   "bank": "ran",
+   "line": "That's going to need another teabag!",
+   "id": "1kz1eef",
+   "say": "That's going to need another teabag!"
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "Did you see what Queenie's done with the tinsel?",
+   "id": "1tzidzv",
+   "say": "Did you see what Queenie's done with the tinsel?"
+  },
+  {
+   "who": "olive",
+   "bank": "talk",
+   "line": "I thought it was a robbery.",
+   "id": "1xefkhb",
+   "say": "I thought it was a robbery."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "It's festive.",
+   "id": "5o2obc",
+   "say": "It's festive."
+  },
+  {
+   "who": "olive",
+   "bank": "talk",
+   "line": "It's FELONY tinsel, Marge.",
+   "id": "dbx66m",
+   "say": "It's FELONY tinsel, Marge."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "What did you get for Christmas?",
+   "id": "w3gtz3",
+   "say": "What did you get for Christmas?"
+  },
+  {
+   "who": "olive",
+   "bank": "talk",
+   "line": "Slippers.",
+   "id": "we8ozj",
+   "say": "Slippers."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "What did you ask for?",
+   "id": "1rfc514",
+   "say": "What did you ask for?"
+  },
+  {
+   "who": "olive",
+   "bank": "talk",
+   "line": "A motorbike.",
+   "id": "1orsnk2",
+   "say": "A motorbike."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "They're both for your feet, I suppose.",
+   "id": "1haqlfi",
+   "say": "They're both for your feet, I suppose."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "Snap!",
+   "id": "7sxsb8",
+   "say": "Snap!"
+  },
+  {
+   "who": "olive",
+   "bank": "talk",
+   "line": "We're not playing yet.",
+   "id": "1ogqrqc",
+   "say": "We're not playing yet."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "I'm practising.",
+   "id": "p536oo",
+   "say": "I'm practising."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "Do you think Joan'll bring the family in?",
+   "id": "k3nkhv",
+   "say": "Do you think she'll bring the family in?"
+  },
+  {
+   "who": "olive",
+   "bank": "talk",
+   "line": "I hope so. That tall one can reach the good biscuits.",
+   "id": "bc2er7",
+   "say": "I hope so. That tall one can reach the good biscuits."
+  },
+  {
+   "who": "marge",
+   "bank": "talk",
+   "line": "We'll have him sat by the cupboard.",
+   "id": "1e8cqmi",
+   "say": "We'll have him sat by the cupboard."
+  },
+  {
+   "who": "clive",
+   "bank": "talk",
+   "line": "You going to take that shot, Norman?",
+   "id": "aezl8h",
+   "say": "You going to take that shot, Norman?"
+  },
+  {
+   "who": "norman",
+   "bank": "talk",
+   "line": "I'm waiting for the weather to change.",
+   "id": "1l33tia",
+   "say": "I'm waiting for the weather to change."
+  },
+  {
+   "who": "clive",
+   "bank": "talk",
+   "line": "We're INDOORS.",
+   "id": "1aznt7b",
+   "say": "We're INDOORS."
+  },
+  {
+   "who": "norman",
+   "bank": "talk",
+   "line": "You say that.",
+   "id": "1eq3dce",
+   "say": "You say that."
+  },
+  {
+   "who": "clive",
+   "bank": "talk",
+   "line": "What's the score?",
+   "id": "1b0ojid",
+   "say": "What's the score?"
+  },
+  {
+   "who": "norman",
+   "bank": "talk",
+   "line": "Nil nil.",
+   "id": "dnsob3",
+   "say": "Nil nil."
+  },
+  {
+   "who": "clive",
+   "bank": "talk",
+   "line": "Who's winning?",
+   "id": "fg0z0q",
+   "say": "Who's winning?"
+  },
+  {
+   "who": "norman",
+   "bank": "talk",
+   "line": "The table.",
+   "id": "1u1rppu",
+   "say": "The table."
+  },
+  {
+   "who": "clive",
+   "bank": "talk",
+   "line": "That was IN!",
+   "id": "1xefuf7",
+   "say": "That was in!"
+  },
+  {
+   "who": "norman",
+   "bank": "talk",
+   "line": "It was in the air, Clive. Then it was in the tree.",
+   "id": "f5aimt",
+   "say": "It was in the air, Clive. Then it was in the tree."
+  },
+  {
+   "who": "queenie",
+   "bank": "talk",
+   "line": "You want a mince pie with that, Cyril?",
+   "id": "1lweecm",
+   "say": "You want a mince pie with that, Cyril?"
+  },
+  {
+   "who": "cyril",
+   "bank": "talk",
+   "line": "I'm watching my figure.",
+   "id": "16hd90f",
+   "say": "I'm watching my figure."
+  },
+  {
+   "who": "queenie",
+   "bank": "talk",
+   "line": "So am I. It's hard to miss.",
+   "id": "n87dux",
+   "say": "So am I. It's hard to miss."
+  },
+  {
+   "who": "cyril",
+   "bank": "talk",
+   "line": "Two, then.",
+   "id": "rkkxf4",
+   "say": "Two, then."
+  },
+  {
+   "who": "queenie",
+   "bank": "talk",
+   "line": "You've been on that stool since eleven.",
+   "id": "t2ffiw",
+   "say": "You've been on that stool since eleven."
+  },
+  {
+   "who": "cyril",
+   "bank": "talk",
+   "line": "Somebody's got to hold it down.",
+   "id": "10vapje",
+   "say": "Somebody's got to hold it down."
+  },
+  {
+   "who": "queenie",
+   "bank": "talk",
+   "line": "It's screwed to the floor.",
+   "id": "cnbsvl",
+   "say": "It's screwed to the floor."
+  },
+  {
+   "who": "cyril",
+   "bank": "talk",
+   "line": "You're welcome.",
+   "id": "4yxonm",
+   "say": "You're welcome."
+  },
+  {
+   "who": "cyril",
+   "bank": "talk",
+   "line": "Is it my round?",
+   "id": "11xn7sd",
+   "say": "Is it my round?"
+  },
+  {
+   "who": "queenie",
+   "bank": "talk",
+   "line": "It's been your round since August.",
+   "id": "73aotg",
+   "say": "It's been your round since August."
+  },
+  {
+   "who": "cyril",
+   "bank": "talk",
+   "line": "Ooh. Doesn't time fly.",
+   "id": "19oxyi1",
+   "say": "Ooh. Doesn't time fly."
+  },
+  {
+   "who": "pearl",
+   "bank": "talk",
+   "line": "Come on in, Reg!",
+   "id": "11706g8",
+   "say": "Come on in, Reg!"
+  },
+  {
+   "who": "reg",
+   "bank": "talk",
+   "line": "I'm on towels.",
+   "id": "10nneb7",
+   "say": "I'm on towels."
+  },
+  {
+   "who": "pearl",
+   "bank": "talk",
+   "line": "You've got two towels!",
+   "id": "1h0wt8b",
+   "say": "You've got two towels!"
+  },
+  {
+   "who": "reg",
+   "bank": "talk",
+   "line": "I'm on BOTH.",
+   "id": "12yryee",
+   "say": "I'm on BOTH."
+  },
+  {
+   "who": "pearl",
+   "bank": "talk",
+   "line": "It's lovely once you're numb.",
+   "id": "1vl1s7r",
+   "say": "It's lovely once you're numb."
+  },
+  {
+   "who": "reg",
+   "bank": "talk",
+   "line": "That's what you said about the opera.",
+   "id": "178ya71",
+   "say": "That's what you said about the opera."
+  },
+  {
+   "who": "hettie",
+   "bank": "talk",
+   "line": "Have you SEEN how they've parked over there?",
+   "id": "ekg4m9",
+   "say": "Have you SEEN how they've parked over there?"
+  },
+  {
+   "who": "ivy",
+   "bank": "talk",
+   "line": "I've seen better parking on the dodgems.",
+   "id": "ba1u1m",
+   "say": "I've seen better parking on the dodgems."
+  },
+  {
+   "who": "hettie",
+   "bank": "talk",
+   "line": "It's lovely to have a bit of life in the road.",
+   "id": "5lrw8v",
+   "say": "It's lovely to have a bit of life in the road."
+  },
+  {
+   "who": "clive",
+   "bank": "come",
+   "line": "Winner stays on. That'll be me, then.",
+   "id": "1rgeu49",
+   "say": "Winner stays on. That'll be me, then."
+  },
+  {
+   "who": "clive",
+   "bank": "come",
+   "line": "Stand back. You might learn something.",
+   "id": "1wuhy40",
+   "say": "Stand back. You might learn something."
+  },
+  {
+   "who": "clive",
+   "bank": "foul",
+   "line": "That doesn't count. Does that count?",
+   "id": "1rnggu1",
+   "say": "That doesn't count. Does that count?"
+  },
+  {
+   "who": "clive",
+   "bank": "foul",
+   "line": "I meant that. Two to you.",
+   "id": "1ivy4a8",
+   "say": "I meant that. Two to you."
+  },
+  {
+   "who": "clive",
+   "bank": "two",
+   "line": "Two shots! I'll only need the one.",
+   "id": "3c92bu",
+   "say": "Two shots! I'll only need the one."
+  },
+  {
+   "who": "clive",
+   "bank": "nice",
+   "line": "Fluke.",
+   "id": "ort9fk",
+   "say": "Fluke."
+  },
+  {
+   "who": "clive",
+   "bank": "nice",
+   "line": "Hmm. Not bad. Not bad.",
+   "id": "19q6dt9",
+   "say": "Hmm. Not bad. Not bad."
+  },
+  {
+   "who": "clive",
+   "bank": "win",
+   "line": "Put it on the board, Norman!",
+   "id": "1xr0lqp",
+   "say": "Put it on the board, Norman!"
+  },
+  {
+   "who": "clive",
+   "bank": "lose",
+   "line": "The table's on a slope. Ask anybody.",
+   "id": "1agp0zi",
+   "say": "The table's on a slope. Ask anybody."
+  },
+  {
+   "who": "clive",
+   "bank": "lose",
+   "line": "Well played. Don't tell Norman.",
+   "id": "cc4pja",
+   "say": "Well played. Don't tell Norman."
+  },
+  {
+   "who": "norman",
+   "bank": "come",
+   "line": "Oh! Me? Right. Lovely.",
+   "id": "ijldc9",
+   "say": "Oh! Me? Right. Lovely."
+  },
+  {
+   "who": "norman",
+   "bank": "come",
+   "line": "I'm not very good, I should warn you.",
+   "id": "1nfs5it",
+   "say": "I'm not very good, I should warn you."
+  },
+  {
+   "who": "norman",
+   "bank": "pot",
+   "line": "Oh! It went in! Sorry.",
+   "id": "1ooccfb",
+   "say": "Oh! It went in! Sorry."
+  },
+  {
+   "who": "norman",
+   "bank": "two",
+   "line": "Two? Well, if you're sure.",
+   "id": "1srycm3",
+   "say": "Two? Well, if you're sure."
+  },
+  {
+   "who": "norman",
+   "bank": "nice",
+   "line": "Oh, that was a good one.",
+   "id": "1x4mdkk",
+   "say": "Oh, that was a good one."
+  },
+  {
+   "who": "norman",
+   "bank": "nice",
+   "line": "Sunny spells for you, I think.",
+   "id": "1us2auk",
+   "say": "Sunny spells for you, I think."
+  },
+  {
+   "who": "norman",
+   "bank": "win",
+   "line": "I won? I'll have to write down the date.",
+   "id": "1op03xc",
+   "say": "I won? I'll have to write down the date."
+  },
+  {
+   "who": "norman",
+   "bank": "lose",
+   "line": "Well played. Outlook: very good.",
+   "id": "753gbu",
+   "say": "Well played. Outlook: very good."
+  },
+  {
+   "who": "hettie",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!",
+   "id": "fmwd90",
+   "say": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "hettie",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea.",
+   "id": "1fs0nmt",
+   "say": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "hettie",
+   "bank": "ran",
+   "line": "You could have just BEEPED!",
+   "id": "3vs0jh",
+   "say": "You could have just BEEPED!"
+  },
+  {
+   "who": "hettie",
+   "bank": "ran",
+   "line": "Did you get your licence in a cracker?",
+   "id": "1nvud4h",
+   "say": "Did you get your licence in a cracker?"
+  },
+  {
+   "who": "hettie",
+   "bank": "bang",
+   "line": "Well! THAT blew the cobwebs out!",
+   "id": "ksbw6c",
+   "say": "Well! THAT blew the cobwebs out!"
+  },
+  {
+   "who": "ivy",
+   "bank": "shot",
+   "line": "OW! That STINGS!",
+   "id": "17ui12u",
+   "say": "Ow! That STINGS!"
+  },
+  {
+   "who": "ivy",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie.",
+   "id": "1vxki08",
+   "say": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "ivy",
+   "bank": "ran",
+   "line": "It's five miles an hour, not fifty!",
+   "id": "1lkucjh",
+   "say": "It's five miles an hour, not fifty!"
+  },
+  {
+   "who": "ivy",
+   "bank": "ran",
+   "line": "Again? No. Once was plenty.",
+   "id": "dqmoif",
+   "say": "Again? No. Once was plenty."
+  },
+  {
+   "who": "ivy",
+   "bank": "bang",
+   "line": "I give that landing a nine.",
+   "id": "1985tmw",
+   "say": "I give that landing a nine."
+  },
+  {
+   "who": "len",
+   "bank": "shot",
+   "line": "Is that LOADED?",
+   "id": "9ufjsk",
+   "say": "Is that LOADED?"
+  },
+  {
+   "who": "len",
+   "bank": "back",
+   "line": "Right. Where was I?",
+   "id": "1tekqfl",
+   "say": "Right. Where was I?"
+  },
+  {
+   "who": "len",
+   "bank": "ran",
+   "line": "I had right of way!",
+   "id": "1p2ioka",
+   "say": "I had right of way!"
+  },
+  {
+   "who": "len",
+   "bank": "ran",
+   "line": "Nice car. I've seen all of it now.",
+   "id": "pmddn9",
+   "say": "Nice car. I've seen all of it now."
+  },
+  {
+   "who": "len",
+   "bank": "bang",
+   "line": "Who ordered the FIREWORKS?",
+   "id": "4qs9no",
+   "say": "Who ordered the FIREWORKS?"
+  },
+  {
+   "who": "harold",
+   "bank": "shot",
+   "line": "OW! That STINGS!",
+   "id": "17ui12u",
+   "say": "Ow! That STINGS!"
+  },
+  {
+   "who": "harold",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!",
+   "id": "gnk4p",
+   "say": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "harold",
+   "bank": "ran",
+   "line": "You could have just BEEPED!",
+   "id": "3vs0jh",
+   "say": "You could have just BEEPED!"
+  },
+  {
+   "who": "harold",
+   "bank": "ran",
+   "line": "Merry Christmas to you too!",
+   "id": "1knvk3h",
+   "say": "Merry Christmas to you too!"
+  },
+  {
+   "who": "harold",
+   "bank": "bang",
+   "line": "I felt that in my PAPER HAT!",
+   "id": "1e27wop",
+   "say": "I felt that in my PAPER hat!"
+  },
+  {
+   "who": "winnie",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!",
+   "id": "g3ak7c",
+   "say": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "winnie",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee.",
+   "id": "g14x3u",
+   "say": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "winnie",
+   "bank": "ran",
+   "line": "I've left a slipper on your bonnet!",
+   "id": "18il5ge",
+   "say": "I've left a slipper on your bonnet!"
+  },
+  {
+   "who": "winnie",
+   "bank": "ran",
+   "line": "Again? No. Once was plenty.",
+   "id": "dqmoif",
+   "say": "Again? No. Once was plenty."
+  },
+  {
+   "who": "winnie",
+   "bank": "bang",
+   "line": "Merry Christmas to you too, {you}!",
+   "id": "thdojg",
+   "say": "Merry Christmas to you too!"
+  },
+  {
+   "who": "pearl",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!",
+   "id": "g3ak7c",
+   "say": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "pearl",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!",
+   "id": "gnk4p",
+   "say": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "pearl",
+   "bank": "bang",
+   "line": "Ooh! Do it again! No. Don't.",
+   "id": "fnm7km",
+   "say": "Ooh! Do it again! No. Don't."
+  },
+  {
+   "who": "reg",
+   "bank": "shot",
+   "line": "Is that LOADED?",
+   "id": "9ufjsk",
+   "say": "Is that LOADED?"
+  },
+  {
+   "who": "reg",
+   "bank": "back",
+   "line": "Nine lives, me. That's three.",
+   "id": "q3b5e9",
+   "say": "Nine lives, me. That's three."
+  },
+  {
+   "who": "reg",
+   "bank": "bang",
+   "line": "{you}! Was that the pudding?",
+   "id": "1fjfuga",
+   "say": "Was that the pudding?"
+  },
+  {
+   "who": "queenie",
+   "bank": "shot",
+   "line": "OW! That STINGS!",
+   "id": "17ui12u",
+   "say": "Ow! That STINGS!"
+  },
+  {
+   "who": "queenie",
+   "bank": "back",
+   "line": "Right. Where was I?",
+   "id": "1tekqfl",
+   "say": "Right. Where was I?"
+  },
+  {
+   "who": "queenie",
+   "bank": "bang",
+   "line": "Who ordered the FIREWORKS?",
+   "id": "4qs9no",
+   "say": "Who ordered the FIREWORKS?"
+  },
+  {
+   "who": "queenie",
+   "bank": "inside",
+   "line": "That's coming out of the raffle money!",
+   "id": "q0ekv0",
+   "say": "That's coming out of the raffle money!"
+  },
+  {
+   "who": "queenie",
+   "bank": "fan",
+   "line": "Mind my hair, darling!",
+   "id": "z17jq1",
+   "say": "Mind my hair, darling!"
+  },
+  {
+   "who": "queenie",
+   "bank": "juke",
+   "line": "Turn it up, darling!",
+   "id": "1ilmoky",
+   "say": "Turn it up, darling!"
+  },
+  {
+   "who": "queenie",
+   "bank": "dark",
+   "line": "Has somebody not fed the meter?",
+   "id": "owp42y",
+   "say": "Has somebody not fed the meter?"
+  },
+  {
+   "who": "queenie",
+   "bank": "tree",
+   "line": "Hands off! That's for the raffle.",
+   "id": "hms8au",
+   "say": "Hands off! That's for the raffle."
+  },
+  {
+   "who": "queenie",
+   "bank": "bells",
+   "line": "It's Christmas Day. The bar NEVER shuts.",
+   "id": "h10g29",
+   "say": "It's Christmas Day. The bar NEVER shuts."
+  },
+  {
+   "who": "queenie",
+   "bank": "enough",
+   "line": "All right, all right, we heard you!",
+   "id": "11sdalj",
+   "say": "All right, all right, we heard you!"
+  },
+  {
+   "who": "queenie",
+   "bank": "gift",
+   "line": "For me? You're a star.",
+   "id": "1wivsg9",
+   "say": "For me? You're a star."
+  },
+  {
+   "who": "queenie",
+   "bank": "till",
+   "line": "Put it on the tab, love. We never look at the tab.",
+   "id": "rffk7e",
+   "say": "Put it on the tab, love. We never look at the tab."
+  },
+  {
+   "who": "queenie",
+   "bank": "till",
+   "line": "Careful, that's the bingo money.",
+   "id": "dcldle",
+   "say": "Careful, that's the bingo money."
+  },
+  {
+   "who": "queenie",
+   "bank": "till",
+   "line": "It's on the house. It's Christmas.",
+   "id": "1j8gwcd",
+   "say": "It's on the house. It's Christmas."
+  },
+  {
+   "who": "queenie",
+   "bank": "till",
+   "line": "No sale! Shut it before Paul sees.",
+   "id": "1nfrkz2",
+   "say": "No sale! Shut it before anybody sees."
+  },
+  {
+   "who": "queenie",
+   "bank": "till",
+   "line": "Three pounds forty and a button. Business is booming.",
+   "id": "1rbuwfh",
+   "say": "Three pounds forty and a button. Business is booming."
+  },
+  {
+   "who": "queenie",
+   "bank": "wiped",
+   "line": "Spotless! Karen would be proud.",
+   "id": "iz6ypc",
+   "say": "Spotless! You could eat your dinner off that."
+  },
+  {
+   "who": "queenie",
+   "bank": "wiped",
+   "line": "You missed a bit. Only joking!",
+   "id": "ugmsym",
+   "say": "You missed a bit. Only joking!"
+  },
+  {
+   "who": "queenie",
+   "bank": "wiped",
+   "line": "Ooh, I can see my face in that.",
+   "id": "1jbrem0",
+   "say": "Ooh, I can see my face in that."
+  },
+  {
+   "who": "queenie",
+   "bank": "wiped",
+   "line": "You can come round mine next.",
+   "id": "vqclwk",
+   "say": "You can come round mine next."
+  },
+  {
+   "who": "queenie",
+   "bank": "blend",
+   "line": "That woke me up!",
+   "id": "1lyipj4",
+   "say": "That woke me up!"
+  },
+  {
+   "who": "queenie",
+   "bank": "blend",
+   "line": "Is there anything IN that?",
+   "id": "i8gs2c",
+   "say": "Is there anything in that?"
+  },
+  {
+   "who": "queenie",
+   "bank": "blend",
+   "line": "I thought that was my hip.",
+   "id": "mt9ybo",
+   "say": "I thought that was my hip."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_froth",
+   "line": "More froth than pint, that! Tilt the glass, my love.",
+   "id": "8sn7yd",
+   "say": "More froth than pint, that! Tilt the glass, my love."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_froth",
+   "line": "You could shave with that. Tilt it next time!",
+   "id": "1eerb3k",
+   "say": "You could shave with that. Tilt it next time!"
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_half",
+   "line": "A half! Very sensible.",
+   "id": "3vdh3j",
+   "say": "A half! Very sensible."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_half",
+   "line": "Just a little one? Good for you.",
+   "id": "hr7uy8",
+   "say": "Just a little one? Good for you."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_good",
+   "line": "Now THAT is a pint. You're hired.",
+   "id": "1f5gfol",
+   "say": "Now THAT is a pint. You're hired."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_good",
+   "line": "Perfect! Have you done this before?",
+   "id": "1rrhtve",
+   "say": "Perfect! Have you done this before?"
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_good",
+   "line": "Look at that! That could go on the poster.",
+   "id": "1f3zwsg",
+   "say": "Look at that! That could go on the poster."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_cider",
+   "line": "Lovely drop of cider, that.",
+   "id": "1q0p644",
+   "say": "Lovely drop of cider, that."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_cider",
+   "line": "That's a proper glass of cider.",
+   "id": "9q72n1",
+   "say": "That's a proper glass of cider."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_shandy",
+   "line": "A shandy! Very sensible.",
+   "id": "90z7wh",
+   "say": "A shandy! Very sensible."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_shandy",
+   "line": "Lovely. That won't go to your head.",
+   "id": "skmf2o",
+   "say": "Lovely. That won't go to your head."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_snake",
+   "line": "A snakebite! I haven't seen one of those in years.",
+   "id": "1wvtsjd",
+   "say": "A snakebite! I haven't seen one of those in years."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_mix",
+   "line": "I don't know what that is, but I admire it.",
+   "id": "1aks9v9",
+   "say": "I don't know what that is, but I admire it."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_mix",
+   "line": "You've invented something there.",
+   "id": "1ragpkr",
+   "say": "You've invented something there."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_short",
+   "line": "Cheers! Down the hatch.",
+   "id": "10ez9d3",
+   "say": "Cheers! Down the hatch."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_short",
+   "line": "A little something to warm you up.",
+   "id": "yi3mlk",
+   "say": "A little something to warm you up."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_soft",
+   "line": "Good for you. Cheers!",
+   "id": "12qkpd7",
+   "say": "Good for you. Cheers!"
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_soft",
+   "line": "Nice and refreshing, that.",
+   "id": "2nsstb",
+   "say": "Nice and refreshing, that."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_coffee",
+   "line": "Ooh, that smells gorgeous.",
+   "id": "157h6u5",
+   "say": "Ooh, that smells gorgeous."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_coffee",
+   "line": "Proper coffee, that.",
+   "id": "1635wny",
+   "say": "Proper coffee, that."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_irish",
+   "line": "Ooh, now that'll warm your cockles.",
+   "id": "jqt1qp",
+   "say": "Ooh, now that'll warm your cockles."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_drain",
+   "line": "That's going down the drain, that is! Get a glass under it!",
+   "id": "1boorz6",
+   "say": "That's going down the drain, that is! Get a glass under it!"
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_drain",
+   "line": "Glass first, THEN pull! Bless you.",
+   "id": "1qhpude",
+   "say": "Glass first, THEN pull! Bless you."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_big",
+   "line": "That's a good big head on it. It'll settle.",
+   "id": "3mhaen",
+   "say": "That's a good big head on it. It'll settle."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_big",
+   "line": "Bit frothy. Still counts!",
+   "id": "gpcw93",
+   "say": "Bit frothy. Still counts!"
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_flat",
+   "line": "No head on it, but it'll taste the same. Straighten up a bit sooner.",
+   "id": "13lthyf",
+   "say": "No head on it, but it'll taste the same. Straighten up a bit sooner."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_lots",
+   "line": "Blimey. Are you sharing that?",
+   "id": "1gn0rjg",
+   "say": "Blimey. Are you sharing that?"
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_mixer",
+   "line": "Perfect. Just how I like it.",
+   "id": "hgkjz7",
+   "say": "Perfect. Just how I like it."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_mixer",
+   "line": "Lovely. I'll have what you're having.",
+   "id": "12mbepg",
+   "say": "Lovely. I'll have what you're having."
+  },
+  {
+   "who": "cyril",
+   "bank": "shot",
+   "line": "Is that LOADED?",
+   "id": "9ufjsk",
+   "say": "Is that LOADED?"
+  },
+  {
+   "who": "cyril",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea.",
+   "id": "1fs0nmt",
+   "say": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "cyril",
+   "bank": "bang",
+   "line": "I felt that in my PAPER HAT!",
+   "id": "1e27wop",
+   "say": "I felt that in my PAPER hat!"
+  },
+  {
+   "who": "cyril",
+   "bank": "inside",
+   "line": "Did anybody see where my drink went?",
+   "id": "1iek9cr",
+   "say": "Did anybody see where my drink went?"
+  },
+  {
+   "who": "cyril",
+   "bank": "fan",
+   "line": "Leave that on, my knees like it.",
+   "id": "1qf01ge",
+   "say": "Leave that on, my knees like it."
+  },
+  {
+   "who": "cyril",
+   "bank": "juke",
+   "line": "This takes me back.",
+   "id": "1nj4pyq",
+   "say": "This takes me back."
+  },
+  {
+   "who": "cyril",
+   "bank": "dark",
+   "line": "Is it bedtime already?",
+   "id": "pftv99",
+   "say": "Is it bedtime already?"
+  },
+  {
+   "who": "cyril",
+   "bank": "tree",
+   "line": "My money's on biscuits.",
+   "id": "26e30k",
+   "say": "My money's on biscuits."
+  },
+  {
+   "who": "cyril",
+   "bank": "bells",
+   "line": "Who rang that? I was nearly asleep.",
+   "id": "164cpqo",
+   "say": "Who rang that? I was nearly asleep."
+  },
+  {
+   "who": "cyril",
+   "bank": "enough",
+   "line": "It's a bell, not a drum kit!",
+   "id": "wuw557",
+   "say": "It's a bell, not a drum kit!"
+  },
+  {
+   "who": "cyril",
+   "bank": "gift",
+   "line": "Oh, cheers! That's lovely.",
+   "id": "ikb1lx",
+   "say": "Oh, cheers! That's lovely."
+  },
+  {
+   "who": "marge",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!",
+   "id": "fmwd90",
+   "say": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "marge",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee.",
+   "id": "g14x3u",
+   "say": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "marge",
+   "bank": "bang",
+   "line": "Well! THAT blew the cobwebs out!",
+   "id": "ksbw6c",
+   "say": "Well! THAT blew the cobwebs out!"
+  },
+  {
+   "who": "marge",
+   "bank": "inside",
+   "line": "Right. Who's putting all this back?",
+   "id": "1j6cir7",
+   "say": "Right. Who's putting all this back?"
+  },
+  {
+   "who": "marge",
+   "bank": "fan",
+   "line": "Who's feeling the cold, then?",
+   "id": "13wrqnc",
+   "say": "Who's feeling the cold, then?"
+  },
+  {
+   "who": "marge",
+   "bank": "juke",
+   "line": "Ooh, I love this one!",
+   "id": "17xnzpr",
+   "say": "Ooh, I love this one!"
+  },
+  {
+   "who": "marge",
+   "bank": "dark",
+   "line": "Very cosy. I can't see my crossword.",
+   "id": "c7f1pw",
+   "say": "Very cosy. I can't see my crossword."
+  },
+  {
+   "who": "marge",
+   "bank": "tree",
+   "line": "No peeking, you!",
+   "id": "177b3ax",
+   "say": "No peeking, you!"
+  },
+  {
+   "who": "marge",
+   "bank": "bells",
+   "line": "I'll have a sherry, if you're up.",
+   "id": "1hv1xvw",
+   "say": "I'll have a sherry, if you're up."
+  },
+  {
+   "who": "marge",
+   "bank": "enough",
+   "line": "Somebody take that rope away.",
+   "id": "7pmrjv",
+   "say": "Somebody take that rope away."
+  },
+  {
+   "who": "marge",
+   "bank": "gift",
+   "line": "Ooh, that's a proper one.",
+   "id": "cxeapp",
+   "say": "Ooh, that's a proper one."
+  },
+  {
+   "who": "marge",
+   "bank": "one",
+   "line": "Ooh, I only need one!",
+   "id": "1upd8ot",
+   "say": "Ooh, I only need one!"
+  },
+  {
+   "who": "marge",
+   "bank": "house",
+   "line": "HOUSE! That's me! Full house!",
+   "id": "y0srko",
+   "say": "HOUSE! That's me! Full house!"
+  },
+  {
+   "who": "olive",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!",
+   "id": "g3ak7c",
+   "say": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "olive",
+   "bank": "back",
+   "line": "Nine lives, me. That's three.",
+   "id": "q3b5e9",
+   "say": "Nine lives, me. That's three."
+  },
+  {
+   "who": "olive",
+   "bank": "bang",
+   "line": "Ooh! Do it again! No. Don't.",
+   "id": "fnm7km",
+   "say": "Ooh! Do it again! No. Don't."
+  },
+  {
+   "who": "olive",
+   "bank": "inside",
+   "line": "That's one way to clear a room!",
+   "id": "rqwn6",
+   "say": "That's one way to clear a room!"
+  },
+  {
+   "who": "olive",
+   "bank": "fan",
+   "line": "Ooh, that's better. Lovely and warm.",
+   "id": "v7lq51",
+   "say": "Ooh, that's better. Lovely and warm."
+  },
+  {
+   "who": "olive",
+   "bank": "juke",
+   "line": "Go on, have a dance.",
+   "id": "1vew25k",
+   "say": "Go on, have a dance."
+  },
+  {
+   "who": "olive",
+   "bank": "dark",
+   "line": "Ooh! Who turned the lights out?",
+   "id": "6jgblz",
+   "say": "Ooh! Who turned the lights out?"
+  },
+  {
+   "who": "olive",
+   "bank": "tree",
+   "line": "Ooh, that one rattles!",
+   "id": "w7buna",
+   "say": "Ooh, that one rattles!"
+  },
+  {
+   "who": "olive",
+   "bank": "bells",
+   "line": "Same again please, darling!",
+   "id": "1i4mzhh",
+   "say": "Same again please, darling!"
+  },
+  {
+   "who": "olive",
+   "bank": "gift",
+   "line": "For me? You're a star.",
+   "id": "1wivsg9",
+   "say": "For me? You're a star."
+  },
+  {
+   "who": "olive",
+   "bank": "one",
+   "line": "Ooh, I only need one!",
+   "id": "1upd8ot",
+   "say": "Ooh, I only need one!"
+  },
+  {
+   "who": "olive",
+   "bank": "house",
+   "line": "HOUSE! That's me! Full house!",
+   "id": "y0srko",
+   "say": "HOUSE! That's me! Full house!"
+  },
+  {
+   "who": "olive",
+   "bank": "beaten",
+   "line": "Again? You lucky thing!",
+   "id": "c81sgy",
+   "say": "Again? You lucky thing!"
+  },
+  {
+   "who": "clive",
+   "bank": "shot",
+   "line": "OW! That STINGS!",
+   "id": "17ui12u",
+   "say": "Ow! That STINGS!"
+  },
+  {
+   "who": "clive",
+   "bank": "back",
+   "line": "Right. Where was I?",
+   "id": "1tekqfl",
+   "say": "Right. Where was I?"
+  },
+  {
+   "who": "clive",
+   "bank": "bang",
+   "line": "I give that landing a nine.",
+   "id": "1985tmw",
+   "say": "I give that landing a nine."
+  },
+  {
+   "who": "clive",
+   "bank": "inside",
+   "line": "Next round's on YOU, {you}.",
+   "id": "1xgq7mr",
+   "say": "Next round's on YOU."
+  },
+  {
+   "who": "clive",
+   "bank": "juke",
+   "line": "Now THIS is music.",
+   "id": "mh2pq",
+   "say": "Now THIS is music."
+  },
+  {
+   "who": "clive",
+   "bank": "dark",
+   "line": "Has somebody not fed the meter?",
+   "id": "owp42y",
+   "say": "Has somebody not fed the meter?"
+  },
+  {
+   "who": "clive",
+   "bank": "tree",
+   "line": "Put it back, you'll set the others off!",
+   "id": "y45m14",
+   "say": "Put it back, you'll set the others off!"
+  },
+  {
+   "who": "clive",
+   "bank": "bells",
+   "line": "Mine's a half!",
+   "id": "16kdb63",
+   "say": "Mine's a half!"
+  },
+  {
+   "who": "clive",
+   "bank": "gift",
+   "line": "Ooh, that's a proper one.",
+   "id": "cxeapp",
+   "say": "Ooh, that's a proper one."
+  },
+  {
+   "who": "norman",
+   "bank": "shot",
+   "line": "Is that LOADED?",
+   "id": "9ufjsk",
+   "say": "Is that LOADED?"
+  },
+  {
+   "who": "norman",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie.",
+   "id": "1vxki08",
+   "say": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "norman",
+   "bank": "bang",
+   "line": "My cracker had a joke in it. That didn't.",
+   "id": "1xsb2q8",
+   "say": "My cracker had a joke in it. That didn't."
+  },
+  {
+   "who": "norman",
+   "bank": "inside",
+   "line": "Best seat in the house, that was. Where's it gone?",
+   "id": "lhydyw",
+   "say": "Best seat in the house, that was. Where's it gone?"
+  },
+  {
+   "who": "norman",
+   "bank": "juke",
+   "line": "Ooh, I love this one!",
+   "id": "17xnzpr",
+   "say": "Ooh, I love this one!"
+  },
+  {
+   "who": "norman",
+   "bank": "dark",
+   "line": "Is it bedtime already?",
+   "id": "pftv99",
+   "say": "Is it bedtime already?"
+  },
+  {
+   "who": "norman",
+   "bank": "tree",
+   "line": "It's always bath salts, that one.",
+   "id": "nxrhi6",
+   "say": "It's always bath salts, that one."
+  },
+  {
+   "who": "norman",
+   "bank": "bells",
+   "line": "Who rang that? I was nearly asleep.",
+   "id": "164cpqo",
+   "say": "Who rang that? I was nearly asleep."
+  },
+  {
+   "who": "norman",
+   "bank": "gift",
+   "line": "Oh, cheers! That's lovely.",
+   "id": "ikb1lx",
+   "say": "Oh, cheers! That's lovely."
+  },
+  {
+   "who": "potts",
+   "bank": "spot",
+   "line": "Oi! That's not your car!",
+   "id": "1rr6u7i",
+   "say": "Oi! That's not your car!"
+  },
+  {
+   "who": "potts",
+   "bank": "spot",
+   "line": "Stop! In the name of the, er, police!",
+   "id": "1hkx9bl",
+   "say": "Stop! In the name of the, er, police!"
+  },
+  {
+   "who": "potts",
+   "bank": "chase",
+   "line": "Slow DOWN! It's ten miles an hour in here!",
+   "id": "1lob24y",
+   "say": "Slow DOWN! It's ten miles an hour in here!"
+  },
+  {
+   "who": "potts",
+   "bank": "chase",
+   "line": "You'll wake the whole park!",
+   "id": "1p5e00k",
+   "say": "You'll wake the whole park!"
+  },
+  {
+   "who": "potts",
+   "bank": "shoot",
+   "line": "Stop right there!",
+   "id": "141vwvc",
+   "say": "Stop right there!"
+  },
+  {
+   "who": "potts",
+   "bank": "shoot",
+   "line": "Last warning! Well, second to last!",
+   "id": "w4usq",
+   "say": "Last warning! Well, second to last!"
+  },
+  {
+   "who": "potts",
+   "bank": "hit",
+   "line": "Ooh!",
+   "id": "1kquxyo",
+   "say": "Ooh!"
+  },
+  {
+   "who": "potts",
+   "bank": "hit",
+   "line": "That stings, that does!",
+   "id": "cwjtlf",
+   "say": "That stings, that does!"
+  },
+  {
+   "who": "potts",
+   "bank": "down",
+   "line": "Tell my sandwich I love it.",
+   "id": "khqovb",
+   "say": "Tell my sandwich I love it."
+  },
+  {
+   "who": "potts",
+   "bank": "down",
+   "line": "Going for a little lie down, Control.",
+   "id": "xv4xua",
+   "say": "Going for a little lie down, Control."
+  },
+  {
+   "who": "potts",
+   "bank": "lost",
+   "line": "Where'd they go?",
+   "id": "1avnfc",
+   "say": "Where'd they go?"
+  },
+  {
+   "who": "potts",
+   "bank": "lost",
+   "line": "Lost them, Control. Shall we get chips?",
+   "id": "1ijxzew",
+   "say": "Lost them, Control. Shall we get chips?"
+  },
+  {
+   "who": "mensah",
+   "bank": "spot",
+   "line": "There they are! Blue one! No, the OTHER one!",
+   "id": "1ie4t6w",
+   "say": "There they are! Blue one! No, the OTHER one!"
+  },
+  {
+   "who": "mensah",
+   "bank": "spot",
+   "line": "Control, I've got eyes on them. Both eyes.",
+   "id": "174jp3x",
+   "say": "Control, I've got eyes on them. Both eyes."
+  },
+  {
+   "who": "mensah",
+   "bank": "chase",
+   "line": "I skipped breakfast for this!",
+   "id": "19x6iu9",
+   "say": "I skipped breakfast for this!"
+  },
+  {
+   "who": "mensah",
+   "bank": "chase",
+   "line": "My knees! My poor knees!",
+   "id": "1e2huib",
+   "say": "My knees! My poor knees!"
+  },
+  {
+   "who": "mensah",
+   "bank": "shoot",
+   "line": "Hands where I can see them!",
+   "id": "up97ut",
+   "say": "Hands where I can see them!"
+  },
+  {
+   "who": "mensah",
+   "bank": "shoot",
+   "line": "Hold still a second, would you?",
+   "id": "p03aeo",
+   "say": "Hold still a second, would you?"
+  },
+  {
+   "who": "mensah",
+   "bank": "hit",
+   "line": "Oi! I only ironed this today!",
+   "id": "1kzhzhi",
+   "say": "Oi! I only ironed this today!"
+  },
+  {
+   "who": "mensah",
+   "bank": "hit",
+   "line": "Ow! Steady on!",
+   "id": "1p6n104",
+   "say": "Ow! Steady on!"
+  },
+  {
+   "who": "mensah",
+   "bank": "down",
+   "line": "Tell my sandwich I love it.",
+   "id": "khqovb",
+   "say": "Tell my sandwich I love it."
+  },
+  {
+   "who": "mensah",
+   "bank": "lost",
+   "line": "They were RIGHT here.",
+   "id": "1wvph72",
+   "say": "They were RIGHT here."
+  },
+  {
+   "who": "mensah",
+   "bank": "lost",
+   "line": "Lost them, Control. Shall we get chips?",
+   "id": "1ijxzew",
+   "say": "Lost them, Control. Shall we get chips?"
+  },
+  {
+   "who": "rao",
+   "bank": "spot",
+   "line": "Oi! That's not your car!",
+   "id": "1rr6u7i",
+   "say": "Oi! That's not your car!"
+  },
+  {
+   "who": "rao",
+   "bank": "spot",
+   "line": "That's them! That's the one with the driving!",
+   "id": "wg9cq6",
+   "say": "That's them! That's the one with the driving!"
+  },
+  {
+   "who": "rao",
+   "bank": "chase",
+   "line": "Come back here!",
+   "id": "1x9usfd",
+   "say": "Come back here!"
+  },
+  {
+   "who": "rao",
+   "bank": "chase",
+   "line": "Mind the flower beds!",
+   "id": "pxnn6e",
+   "say": "Mind the flower beds!"
+  },
+  {
+   "who": "rao",
+   "bank": "shoot",
+   "line": "Stop right there!",
+   "id": "141vwvc",
+   "say": "Stop right there!"
+  },
+  {
+   "who": "rao",
+   "bank": "shoot",
+   "line": "Hands where I can see them!",
+   "id": "up97ut",
+   "say": "Hands where I can see them!"
+  },
+  {
+   "who": "rao",
+   "bank": "hit",
+   "line": "Ooh!",
+   "id": "1kquxyo",
+   "say": "Ooh!"
+  },
+  {
+   "who": "rao",
+   "bank": "hit",
+   "line": "Ow! Steady on!",
+   "id": "1p6n104",
+   "say": "Ow! Steady on!"
+  },
+  {
+   "who": "rao",
+   "bank": "down",
+   "line": "I'm alright. I'll just lie here a minute.",
+   "id": "k6ggr8",
+   "say": "I'm alright. I'll just lie here a minute."
+  },
+  {
+   "who": "rao",
+   "bank": "lost",
+   "line": "They were RIGHT here.",
+   "id": "1wvph72",
+   "say": "They were RIGHT here."
+  },
+  {
+   "who": "rao",
+   "bank": "lost",
+   "line": "Have you looked behind that hedge?",
+   "id": "1jfnl47",
+   "say": "Have you looked behind that hedge?"
+  },
+  {
+   "who": "small",
+   "bank": "spot",
+   "line": "Control, I've got eyes on them. Both eyes.",
+   "id": "174jp3x",
+   "say": "Control, I've got eyes on them. Both eyes."
+  },
+  {
+   "who": "small",
+   "bank": "spot",
+   "line": "Stop! In the name of the, er, police!",
+   "id": "1hkx9bl",
+   "say": "Stop! In the name of the, er, police!"
+  },
+  {
+   "who": "small",
+   "bank": "chase",
+   "line": "I skipped breakfast for this!",
+   "id": "19x6iu9",
+   "say": "I skipped breakfast for this!"
+  },
+  {
+   "who": "small",
+   "bank": "chase",
+   "line": "Mind the flower beds!",
+   "id": "pxnn6e",
+   "say": "Mind the flower beds!"
+  },
+  {
+   "who": "small",
+   "bank": "shoot",
+   "line": "Stop right there!",
+   "id": "141vwvc",
+   "say": "Stop right there!"
+  },
+  {
+   "who": "small",
+   "bank": "shoot",
+   "line": "Hold still a second, would you?",
+   "id": "p03aeo",
+   "say": "Hold still a second, would you?"
+  },
+  {
+   "who": "small",
+   "bank": "hit",
+   "line": "That stings, that does!",
+   "id": "cwjtlf",
+   "say": "That stings, that does!"
+  },
+  {
+   "who": "small",
+   "bank": "hit",
+   "line": "Oi! I only ironed this today!",
+   "id": "1kzhzhi",
+   "say": "Oi! I only ironed this today!"
+  },
+  {
+   "who": "small",
+   "bank": "down",
+   "line": "Oof! Officer down! It's me! I'm the officer!",
+   "id": "10prknw",
+   "say": "Oof! Officer down! It's me! I'm the officer!"
+  },
+  {
+   "who": "small",
+   "bank": "lost",
+   "line": "Where'd they go?",
+   "id": "1avnfc",
+   "say": "Where'd they go?"
+  },
+  {
+   "who": "small",
+   "bank": "lost",
+   "line": "Have you looked behind that hedge?",
+   "id": "1jfnl47",
+   "say": "Have you looked behind that hedge?"
+  },
+  {
+   "who": "tan",
+   "bank": "spot",
+   "line": "There they are! Blue one! No, the OTHER one!",
+   "id": "1ie4t6w",
+   "say": "There they are! Blue one! No, the OTHER one!"
+  },
+  {
+   "who": "tan",
+   "bank": "spot",
+   "line": "That's them! That's the one with the driving!",
+   "id": "wg9cq6",
+   "say": "That's them! That's the one with the driving!"
+  },
+  {
+   "who": "tan",
+   "bank": "chase",
+   "line": "I'm too old for running!",
+   "id": "9psfdu",
+   "say": "I'm too old for running!"
+  },
+  {
+   "who": "tan",
+   "bank": "chase",
+   "line": "My knees! My poor knees!",
+   "id": "1e2huib",
+   "say": "My knees! My poor knees!"
+  },
+  {
+   "who": "tan",
+   "bank": "shoot",
+   "line": "Hands where I can see them!",
+   "id": "up97ut",
+   "say": "Hands where I can see them!"
+  },
+  {
+   "who": "tan",
+   "bank": "shoot",
+   "line": "Last warning! Well, second to last!",
+   "id": "w4usq",
+   "say": "Last warning! Well, second to last!"
+  },
+  {
+   "who": "tan",
+   "bank": "hit",
+   "line": "Ooh!",
+   "id": "1kquxyo",
+   "say": "Ooh!"
+  },
+  {
+   "who": "tan",
+   "bank": "hit",
+   "line": "That stings, that does!",
+   "id": "cwjtlf",
+   "say": "That stings, that does!"
+  },
+  {
+   "who": "tan",
+   "bank": "down",
+   "line": "I'm alright. I'll just lie here a minute.",
+   "id": "k6ggr8",
+   "say": "I'm alright. I'll just lie here a minute."
+  },
+  {
+   "who": "tan",
+   "bank": "lost",
+   "line": "Lost them, Control. Shall we get chips?",
+   "id": "1ijxzew",
+   "say": "Lost them, Control. Shall we get chips?"
+  },
+  {
+   "who": "tan",
+   "bank": "lost",
+   "line": "Not a peep. Kettle on?",
+   "id": "1xd50bi",
+   "say": "Not a peep. Kettle on?"
+  }
+ ],
+ "left": [
+  {
+   "who": "hettie",
+   "bank": "launched",
+   "line": "I can see my house from here!"
+  },
+  {
+   "who": "hettie",
+   "bank": "launched",
+   "line": "Wheeeee! I mean, STOP IT!"
+  },
+  {
+   "who": "ivy",
+   "bank": "launched",
+   "line": "Somebody tell my soooon!"
+  },
+  {
+   "who": "len",
+   "bank": "launched",
+   "line": "Express serviiiiice!"
+  },
+  {
+   "who": "harold",
+   "bank": "launched",
+   "line": "Meeting adjouuuurned!"
+  },
+  {
+   "who": "queenie",
+   "bank": "launched",
+   "line": "Time, gentlemen, pleeeease!"
+  },
+  {
+   "who": "queenie",
+   "bank": "drink",
+   "line": "On duty? Go on then."
+  },
+  {
+   "who": "cyril",
+   "bank": "launched",
+   "line": "Pint doooown!"
+  },
+  {
+   "who": "marge",
+   "bank": "launched",
+   "line": "Two little duuuucks!"
+  },
+  {
+   "who": "olive",
+   "bank": "launched",
+   "line": "And jazz haaaaands!"
+  },
+  {
+   "who": "clive",
+   "bank": "launched",
+   "line": "Corner pockeeeet!"
+  },
+  {
+   "who": "norman",
+   "bank": "slap",
+   "line": "Oh! Right. Yes. Sorry."
+  },
+  {
+   "who": "norman",
+   "bank": "launched",
+   "line": "High pressuuuure!"
+  },
+  {
+   "who": "pearl",
+   "bank": "launched",
+   "line": "CANNONBAAAALL!"
+  },
+  {
+   "who": "reg",
+   "bank": "launched",
+   "line": "Two piiiints!"
+  },
+  {
+   "who": "winnie",
+   "bank": "launched",
+   "line": "Mind the geraniuuuums!"
+  },
+  {
+   "who": "barry",
+   "bank": "joan",
+   "line": "Joan! House full, is it?"
+  },
+  {
+   "who": "barry",
+   "bank": "wary",
+   "line": "I'll walk over here, thank you."
+  },
+  {
+   "who": "barry",
+   "bank": "hit",
+   "line": "Do you mind?"
+  },
+  {
+   "who": "barry",
+   "bank": "grabbed",
+   "line": "I was WALKING there!"
+  },
+  {
+   "who": "barry",
+   "bank": "launched",
+   "line": "That's NOT a steeeeep!"
+  },
+  {
+   "who": "barry",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "barry",
+   "bank": "shot",
+   "line": "Is that LOADED?"
+  },
+  {
+   "who": "barry",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "barry",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "barry",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "barry",
+   "bank": "back",
+   "line": "Nine lives, me. That's three."
+  },
+  {
+   "who": "barry",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "barry",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "dot",
+   "bank": "joan",
+   "line": "Joan! House full, is it?"
+  },
+  {
+   "who": "dot",
+   "bank": "wary",
+   "line": "I'm keeping my eye on you, {you}."
+  },
+  {
+   "who": "dot",
+   "bank": "hit",
+   "line": "Oi!"
+  },
+  {
+   "who": "dot",
+   "bank": "grabbed",
+   "line": "Put me down, I'm halfway round!"
+  },
+  {
+   "who": "dot",
+   "bank": "launched",
+   "line": "Elbows IIIIIN!"
+  },
+  {
+   "who": "dot",
+   "bank": "shot",
+   "line": "OW! That STINGS!"
+  },
+  {
+   "who": "dot",
+   "bank": "shot",
+   "line": "Is that LOADED?"
+  },
+  {
+   "who": "dot",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "dot",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "dot",
+   "bank": "back",
+   "line": "Right. Where was I?"
+  },
+  {
+   "who": "dot",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "dot",
+   "bank": "back",
+   "line": "Nine lives, me. That's three."
+  },
+  {
+   "who": "dot",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "wilf",
+   "bank": "joan",
+   "line": "Joan! House full, is it?"
+  },
+  {
+   "who": "wilf",
+   "bank": "wary",
+   "line": "I'm keeping my eye on you, {you}."
+  },
+  {
+   "who": "wilf",
+   "bank": "hit",
+   "line": "Oi!"
+  },
+  {
+   "who": "wilf",
+   "bank": "grabbed",
+   "line": "I was WALKING there!"
+  },
+  {
+   "who": "wilf",
+   "bank": "launched",
+   "line": "Biscuuuuuit!"
+  },
+  {
+   "who": "wilf",
+   "bank": "shot",
+   "line": "OW! That STINGS!"
+  },
+  {
+   "who": "wilf",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "wilf",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "wilf",
+   "bank": "back",
+   "line": "Right. Where was I?"
+  },
+  {
+   "who": "wilf",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "wilf",
+   "bank": "back",
+   "line": "Nine lives, me. That's three."
+  },
+  {
+   "who": "wilf",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "wilf",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "maureen",
+   "bank": "joan",
+   "line": "Joan! House full, is it?"
+  },
+  {
+   "who": "maureen",
+   "bank": "wary",
+   "line": "I'll walk over here, thank you."
+  },
+  {
+   "who": "maureen",
+   "bank": "hit",
+   "line": "Oi!"
+  },
+  {
+   "who": "maureen",
+   "bank": "grabbed",
+   "line": "Put me down, I'm halfway round!"
+  },
+  {
+   "who": "maureen",
+   "bank": "launched",
+   "line": "Special deliveryyyyy!"
+  },
+  {
+   "who": "maureen",
+   "bank": "shot",
+   "line": "OW! That STINGS!"
+  },
+  {
+   "who": "maureen",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "maureen",
+   "bank": "shot",
+   "line": "Is that LOADED?"
+  },
+  {
+   "who": "maureen",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "maureen",
+   "bank": "back",
+   "line": "Right. Where was I?"
+  },
+  {
+   "who": "maureen",
+   "bank": "back",
+   "line": "Nine lives, me. That's three."
+  },
+  {
+   "who": "maureen",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "maureen",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "geoff",
+   "bank": "joan",
+   "line": "Joan! House full, is it?"
+  },
+  {
+   "who": "geoff",
+   "bank": "wary",
+   "line": "I'm keeping my eye on you, {you}."
+  },
+  {
+   "who": "geoff",
+   "bank": "hit",
+   "line": "Do you mind?"
+  },
+  {
+   "who": "geoff",
+   "bank": "grabbed",
+   "line": "Put me down, I'm halfway round!"
+  },
+  {
+   "who": "geoff",
+   "bank": "launched",
+   "line": "I can see my houuuuse!"
+  },
+  {
+   "who": "geoff",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "geoff",
+   "bank": "shot",
+   "line": "Is that LOADED?"
+  },
+  {
+   "who": "geoff",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "geoff",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "geoff",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "geoff",
+   "bank": "back",
+   "line": "Nine lives, me. That's three."
+  },
+  {
+   "who": "geoff",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "geoff",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "pam",
+   "bank": "joan",
+   "line": "Joan! House full, is it?"
+  },
+  {
+   "who": "pam",
+   "bank": "wary",
+   "line": "I'll walk over here, thank you."
+  },
+  {
+   "who": "pam",
+   "bank": "hit",
+   "line": "Oi!"
+  },
+  {
+   "who": "pam",
+   "bank": "grabbed",
+   "line": "Put me down, I'm halfway round!"
+  },
+  {
+   "who": "pam",
+   "bank": "launched",
+   "line": "Ten out of teeeeen!"
+  },
+  {
+   "who": "pam",
+   "bank": "shot",
+   "line": "OW! That STINGS!"
+  },
+  {
+   "who": "pam",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "pam",
+   "bank": "shot",
+   "line": "Is that LOADED?"
+  },
+  {
+   "who": "pam",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "pam",
+   "bank": "back",
+   "line": "Right. Where was I?"
+  },
+  {
+   "who": "pam",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "pam",
+   "bank": "back",
+   "line": "Nine lives, me. That's three."
+  },
+  {
+   "who": "pam",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "des",
+   "bank": "joan",
+   "line": "Joan! House full, is it?"
+  },
+  {
+   "who": "des",
+   "bank": "wary",
+   "line": "I'm keeping my eye on you, {you}."
+  },
+  {
+   "who": "des",
+   "bank": "hit",
+   "line": "Do you mind?"
+  },
+  {
+   "who": "des",
+   "bank": "grabbed",
+   "line": "I was WALKING there!"
+  },
+  {
+   "who": "des",
+   "bank": "launched",
+   "line": "Mind the teeeeea!"
+  },
+  {
+   "who": "des",
+   "bank": "shot",
+   "line": "OW! That STINGS!"
+  },
+  {
+   "who": "des",
+   "bank": "shot",
+   "line": "Oi! That's my good cardigan!"
+  },
+  {
+   "who": "des",
+   "bank": "shot",
+   "line": "Ooh! My sit-upon!"
+  },
+  {
+   "who": "des",
+   "bank": "back",
+   "line": "I'm back! Had a sit down and a cup of tea."
+  },
+  {
+   "who": "des",
+   "bank": "back",
+   "line": "Right. Where was I?"
+  },
+  {
+   "who": "des",
+   "bank": "back",
+   "line": "They've patched me up with sticky tape and a mince pie."
+  },
+  {
+   "who": "des",
+   "bank": "back",
+   "line": "Good as new. Bit of a squeak in the knee."
+  },
+  {
+   "who": "des",
+   "bank": "back",
+   "line": "It'll take more than THAT to miss Christmas dinner!"
+  },
+  {
+   "who": "norman",
+   "bank": "foul",
+   "line": "Oh dear. After you. Twice."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_flat",
+   "line": "Smooth as a pond, that. Lovely."
+  },
+  {
+   "who": "queenie",
+   "bank": "pint_lots",
+   "line": "Steady on! It's a long day."
+  }
+ ],
+ "sets": {
+  "fan": [
+   "v7lq51",
+   "z17jq1",
+   "13wrqnc",
+   "1qf01ge"
+  ],
+  "juke": [
+   "17xnzpr",
+   "1ilmoky",
+   "1nj4pyq",
+   "1vew25k",
+   "mh2pq"
+  ],
+  "dark": [
+   "6jgblz",
+   "c7f1pw",
+   "pftv99",
+   "owp42y"
+  ],
+  "tree": [
+   "hms8au",
+   "w7buna",
+   "177b3ax",
+   "26e30k",
+   "nxrhi6",
+   "y45m14"
+  ],
+  "bells": [
+   "mwtq4m",
+   "1i4mzhh",
+   "nzffpd",
+   "164cpqo",
+   "h10g29",
+   "1hv1xvw",
+   "1xgsccj",
+   "16kdb63"
+  ],
+  "enough": [
+   "11sdalj",
+   "wuw557",
+   "7pmrjv"
+  ],
+  "till": [
+   "rffk7e",
+   "dcldle",
+   "1j8gwcd",
+   "1nfrkz2",
+   "1rbuwfh"
+  ],
+  "wiped": [
+   "iz6ypc",
+   "ugmsym",
+   "1jbrem0",
+   "vqclwk"
+  ],
+  "blend": [
+   "1lyipj4",
+   "i8gs2c",
+   "mt9ybo"
+  ],
+  "gift": [
+   "ikb1lx",
+   "1wivsg9",
+   "cxeapp"
+  ],
+  "one": [
+   "1upd8ot"
+  ],
+  "house": [
+   "y0srko"
+  ],
+  "beaten": [
+   "c81sgy"
+  ],
+  "bang": [
+   "4qs9no",
+   "fnm7km",
+   "1e27wop",
+   "1985tmw",
+   "ksbw6c",
+   "1fjfuga",
+   "1xsb2q8",
+   "thdojg"
+  ],
+  "inside": [
+   "1vt4i0o",
+   "1iek9cr",
+   "rqwn6",
+   "lhydyw",
+   "1j6cir7",
+   "q0ekv0",
+   "1xgq7mr",
+   "shc7hh"
+  ],
+  "two": [
+   "1vnt441",
+   "azndnu",
+   "1n7hjnz"
+  ],
+  "shot": [
+   "17ui12u",
+   "fmwd90",
+   "9ufjsk",
+   "g3ak7c"
+  ],
+  "back": [
+   "1fs0nmt",
+   "1tekqfl",
+   "1vxki08",
+   "q3b5e9",
+   "g14x3u",
+   "gnk4p"
+  ],
+  "ran": [
+   "1p2ioka",
+   "3vs0jh",
+   "1lkucjh",
+   "1nvud4h",
+   "1knvk3h",
+   "svrydj",
+   "18il5ge",
+   "h47auh",
+   "pmddn9",
+   "dqmoif"
+  ],
+  "pint_froth": [
+   "8sn7yd",
+   "1eerb3k"
+  ],
+  "pint_big": [
+   "3mhaen",
+   "gpcw93"
+  ],
+  "pint_flat": [
+   "13lthyf",
+   "ixs0xl"
+  ],
+  "pint_half": [
+   "3vdh3j",
+   "hr7uy8"
+  ],
+  "pint_good": [
+   "1f5gfol",
+   "1rrhtve",
+   "1f3zwsg"
+  ],
+  "pint_cider": [
+   "1q0p644",
+   "9q72n1"
+  ],
+  "pint_shandy": [
+   "90z7wh",
+   "skmf2o"
+  ],
+  "pint_snake": [
+   "1wvtsjd"
+  ],
+  "pint_mix": [
+   "1aks9v9",
+   "1ragpkr"
+  ],
+  "pint_short": [
+   "10ez9d3",
+   "yi3mlk"
+  ],
+  "pint_lots": [
+   "1y0a7fn",
+   "1gn0rjg"
+  ],
+  "pint_mixer": [
+   "hgkjz7",
+   "12mbepg"
+  ],
+  "pint_soft": [
+   "12qkpd7",
+   "2nsstb"
+  ],
+  "pint_coffee": [
+   "157h6u5",
+   "1635wny"
+  ],
+  "pint_irish": [
+   "jqt1qp"
+  ],
+  "pint_drain": [
+   "1boorz6",
+   "1qhpude"
+  ]
+ },
+ "own": {
+  "bang": "bang",
+  "inside": "bang",
+  "two": "oi",
+  "shot": "hit",
+  "ran": "up"
+ }
+}
