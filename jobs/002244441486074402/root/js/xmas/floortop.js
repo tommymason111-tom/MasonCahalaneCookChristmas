@@ -14,10 +14,8 @@ import { FLAT as F } from './solid.js';
 const TILE = 0.5, N = 20, C = TILE / N, LOWER = 0.012, FEET = 0.035, THINGS = 0.1, STEP = 0.0005, NONE = 255;      // (kept as half millimetres above floorAt - LOWER; NONE: nothing drawn there)
 export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
   const at = room.floorAt || (() => 0), tiles = new Map(), Y = new Float32Array(N * N), lo = new Float32Array(N * N), hi = new Float32Array(N * N); let kT = NaN, last = null, open = false, todo = null;
-  // (away from the house and its garden none of its shapes come into it: nothing to work out)
-  const bare = new Uint8Array(N * N * 2).fill(NONE), away = (x, z) => solid.done && solid.nx > 0 && (x + TILE < solid.x0 || z + TILE < solid.z0 || x > solid.x0 + solid.nx * 0.5 || z > solid.z0 + solid.nz * 0.5);
   const make = (i, j) => {
-    const x0 = i * TILE, z0 = j * TILE; if (away(x0, z0)) return bare; const T = new Uint8Array(N * N * 2).fill(NONE); let ymin = 1e9, ymax = -1e9; lo.fill(-1e9); hi.fill(-1e9);
+    const x0 = i * TILE, z0 = j * TILE, T = new Uint8Array(N * N * 2).fill(NONE); let ymin = 1e9, ymax = -1e9; lo.fill(-1e9); hi.fill(-1e9);
     for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) { const y = Y[a + N * b] = at(x0 + (a + 0.5) * C, z0 + (b + 0.5) * C) || 0; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
     if (solid.nx) solid.flats(x0, z0, x0 + TILE, z0 + TILE, ymin - LOWER, ymax + THINGS, () => { const ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8];
       const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return;

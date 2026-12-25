@@ -21,10 +21,9 @@ export class Sky {
   dispose() { this.dead = true; this.arms.off(); this.kit.dispose(); this.snd.off(); this.rush.dispose(); this.B.dispose(); this.untoast(); this.hits = null; }
   start() { const K = this.g.room.park; if (K && K.buildings) K.buildings().catch(() => {});      /* (he'll be over the clubhouse in seconds: it can't wait its turn) */ this.on = true; this.arms.on(); this.kit.on(); }
   stop() { this.on = false; this.arms.off(); this.kit.off(); this.snd.off(); this.rush.stop(); this.B.clear(); this.untoast(); this.hot.clear(); this.hopT.clear(); }
-  update(dt) { this.t += dt; this.arms.shut(); this.B.update(dt); this.kit.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H) this.sort(p, !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))); }
+  update(dt) { this.t += dt; this.arms.shut(); this.B.update(dt); this.kit.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H && !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))) this.sort(p); }
   // (the park's own triangles, sorted a bit at a time while there's a suit on, so a beam ends on what you can see. As often as every other picture's spare time: guns_true.js says how much)
-  // (and what a beam's first look round wants, a square of the park at a time, then a few looks that nobody sees: the first beam was a picture that came very late, making all of it there and then)
-  sort(p, out) { const H = this.hits, T = H.true; this.odd = !this.odd; if (this.odd || T.bad) return; try { if (H.soon(p)) return; if (out && (this.tried = this.tried || 0) < 8) { const a = this.tried++ * 0.8; H.past(_a.copy(p), _b.set(Math.sin(a), -0.12, Math.cos(a)).normalize(), 120, H.H); return; } if (out) T.tick(p); } catch (e) { T.bad = true; console.warn('hero, sorting', e); } }
+  sort(p) { const T = this.hits.true; this.odd = !this.odd; if (this.odd || T.bad) return; try { T.tick(p); } catch (e) { T.bad = true; console.warn('hero, sorting', e); } }
 
   people(at, r) { const L = this.near || (this.near = []); L.length = 0; const N = this.g.npc, all = this.g.cast; const add = (c) => { if (!c.rag || !c.rag.mesh || c.gone || L.includes(c)) return; const q = c.rag.parts.pelvis.body.position; if (Math.abs(q.x - at.x) < r && Math.abs(q.z - at.z) < r && Math.abs(q.y - at.y) < r) L.push(c); }; for (const c of all) add(c); if (N) for (const c of N.all) add(c); return L; }
   // ---------------------------------------------------------------- what's that way?
