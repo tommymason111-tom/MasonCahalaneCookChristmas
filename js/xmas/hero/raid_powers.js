@@ -31,7 +31,7 @@ export class Powers {
 
   // ---------------------------------------------------------------- hit: knocked back, or to bits
   punch(f, part, point, dir, power = 1) {
-    const M = this.mind(f); if (!M || !f.alive) return false; const R = this.R, fx = this.H.fx; M.hp -= power < 0.9 ? 0.6 : power; _n.copy(dir); if (_n.lengthSq() < 0.01) _n.set(0, 0, 1); _n.normalize(); if (_n.y < 0.12) _n.y = 0.12; this.fleck(M, point || R.mid(M, _a), _n, 12);
+    const M = this.mind(f); if (!M || !f.alive) return false; const R = this.R, fx = this.H.fx; R.say(M, 'raid.hit'); M.hp -= power < 0.9 ? 0.6 : power; _n.copy(dir); if (_n.lengthSq() < 0.01) _n.set(0, 0, 1); _n.normalize(); if (_n.y < 0.12) _n.y = 0.12; this.fleck(M, point || R.mid(M, _a), _n, 12);
     if (M.hp <= 0.05 || (power >= 1.5 && !M.K.heavy)) { M.free(); this.din(M, 'wreck', f.pos, 1); M.F.smash(f, _n, 4 + 4 * power); if (fx) { fx.dust(R.mid(M, _a), 6, 0.8, '#8d8880'); fx.ring(_a, _n, 1.6, '#ffe0b0', 0.35, 0.4); } return true; }
     this.din(M, 'clank', f.pos, 1); M.reel(M.K.heavy ? 0.7 : 1.25); M.F.push(f, _n, (M.K.heavy ? 1.4 : 3) * (0.6 + power * 0.7)); return true; }
   // a punch on a screen: whatever's in front of him
@@ -72,7 +72,7 @@ export class Powers {
     if (q.b) { if (q.a === h) q.a = q.b; q.b = null; this.slack(q); return true; }
     const v = _a.copy(q.vt < 0.2 && q.v.lengthSq() > h.vel.lengthSq() ? q.v : h.vel), s = v.length(), M = q.M; this.letGo(M); if (s > 1.3) { v.multiplyScalar(clamp(s * 3.6, 6, 18) / s); v.y = Math.max(v.y, 0) + 2.2; this.throw(M, v); } else M.reel(0.9); return true; }
   slack(q) { q.k = 0; if (q.M.f.alive) q.M.F.tug(q.M.f, q.part === 'body' ? 'waist' : q.part, 0); }
-  throw(M, v) { M.set('thrown'); M.F.fling(M.f, v); this.din(M, 'swipe', M.f.pos, 1); this.R.say(M, 'raid.throw'); }
+  throw(M, v) { const B = this.H.body; if (B.own && !B.grounded) v.add(B.vel); M.set('thrown'); M.F.fling(M.f, v); this.din(M, 'swipe', M.f.pos, 1); this.R.say(M, 'raid.throw'); }
   letGo(M) { const q = this.held; if (q && q.M === M) { this.held = null; for (const h of [q.a, q.b]) if (h) h.strong = false; if (q.k) this.slack(q); if (M.f.alive) M.F.hold(M.f, false); this.H.lit('lift', false); this.R.v++; } M.hands = false; }
   carrying(dt) {
     const q = this.held, M = q.M, f = M.f, H = this.H, e = H.eye; q.t += dt; if (!f.alive) { this.letGo(M); return; } const mid = M.fly ? 0 : M.K.tall * 0.6;
@@ -171,6 +171,7 @@ export class Powers {
   cross(M) { const p = this.R.mid(M, _a), r = Math.min(M.K.r, 2.5); for (const o of this.R.L) { if (o.F === M.F || !o.f.alive || o.st === 'leave' || o.st === 'held') continue; if (this.R.mid(o, _b).distanceTo(p) > r + o.K.r * 0.8) continue; this.hit2(M.f, o.f, 9); return; } }
   // the arrow: only while there's one that's after you and you can't see it
   point(dt) { const R = this.R, H = this.H, m = this.arrow; let b = null, bs = 1e9; const lx = H.look.x, lz = H.look.z, l = Math.hypot(lx, lz) || 1; if (H.on && !R.spent) for (const M of R.L) { if (!M.f.alive || M.out && M.st !== 'drop' || M.st === 'wait') continue; const x = M.f.pos.x - H.eye.x, z = M.f.pos.z - H.eye.z, d = Math.hypot(x, z) || 1; if ((x * lx + z * lz) / d / l > (H.xr ? 0.62 : 0.8)) continue; const s = d - (M.busy ? 30 : 0); if (s < bs) { bs = s; b = M; } }
+    if (R.inside && R.round && R.round.leads) b = R.round.way;      // (they're all outside: this way out)
     if (!b) { m.visible = false; return; } m.visible = true; const x = b.f.pos.x - H.eye.x, z = b.f.pos.z - H.eye.z; m.position.set(H.eye.x + lx / l * 1.5, H.eye.y - (H.xr ? 0.62 : 0.5), H.eye.z + lz / l * 1.5); m.rotation.set(0, Math.atan2(x, z), 0); m.scale.setScalar(1 + 0.12 * Math.sin(this.t * 9)); m.material.color.setHex(b.busy ? 0xff4a22 : 0xffa040); }
   clear() { this.zipped = null; if (this.held) this.letGo(this.held.M); if (this.club) { this.club.h.strong = false; this.club.P.held = false; if (this.club.P.on !== false) this.club.P.throw(_a.set(0, 0, 0)); this.club = null; } if (this.roped) { const q = this.roped; this.roped = null; if (q.l && q.l.on) q.l.drop(); if (q.M.f.alive) { q.M.F.hold(q.M.f, false); q.M.reel(0.8); } } this.flung.length = 0; for (const q of this.lines) if (q.l.on) q.l.drop(); this.lines.length = 0; if (this.arrow) this.arrow.visible = false; if (this.cap) { this.cap.visible = false; this.cap.removeFromParent(); this.cap = null; } if (this.capM) this.capM.hat = false; this.capM = null; }
   dispose() { this.clear(); if (this.arrow) { this.arrow.removeFromParent(); this.arrow.geometry.dispose(); this.arrow.material.dispose(); this.arrow = null; } }
