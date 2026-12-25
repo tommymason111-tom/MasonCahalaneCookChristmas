@@ -1,8 +1,0 @@
-Fhouseq 28s 0 {"MB":53.7,"buf":206,"els":4473,"jsl":137,"geo":542,"tex":349,"bodies":108,"joints":0,"items":30,"nodes":3057,"ls":39,"iv":3,"prog":151}
-Fhouseq 85s 1 sandybay {"MB":66.7,"buf":271.5,"els":4516,"jsl":133,"geo":499,"tex":363,"bodies":119,"joints":0,"items":37,"nodes":2986,"ls":39,"iv":3,"prog":279}
-Fhouseq 131s 2 tewkes {"MB":65.4,"buf":228.5,"els":4488,"jsl":133,"geo":519,"tex":349,"bodies":108,"joints":0,"items":31,"nodes":3123,"ls":39,"iv":3,"prog":279}
-Fhouseq 179s 3 sandybay {"MB":69.8,"buf":272.3,"els":4517,"jsl":133,"geo":469,"tex":359,"bodies":119,"joints":0,"items":38,"nodes":2998,"ls":39,"iv":3,"prog":285}
-Fhouseq 224s 4 tewkes {"MB":67.2,"buf":229,"els":4490,"jsl":134,"geo":512,"tex":350,"bodies":108,"joints":0,"items":30,"nodes":3112,"ls":39,"iv":3,"prog":279}
-Fhouseq 224s house: heap 65.4 > 67.2 MB, buffers 228.5 > 229, geo 519 > 512, tex 349 > 350, bodies 108 > 108, listeners 133 > 134, elements 4488 > 4490, over 1
-Fhouseq 224s scene: Group 60>58, food batch 26>24, Group (hid) 59>60, details things 5>6
-Fhouseq 224s PROBLEMS 1 heap grows 1.8 MB a time

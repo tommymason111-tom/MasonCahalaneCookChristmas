@@ -1,1 +1,44 @@
 RDL 0s python there after 0 s, cores 4
+RDL 409s [r] 1.02 MB assets/ready/karen.c960ff61fa.bin 5
+[r] 1.33 MB assets/ready/lisa.a0e491b90b.bin 5
+[r] 1.51 MB assets/ready/map-sandybay.46ea3dd0cd.bin 1
+[r] 1.53 MB assets/ready/map-sandybay-fling.e53588ae6b.bin 1
+[r] 1.58 MB assets/ready/map-sandybay-fling-phone.d4b25ab193.bin 1
+[r] 1.56 MB assets/ready/map-sandybay-phone.58856bd34c.bin 1
+[r] 1.65 MB assets/ready/map-tewkes.dca9b0334c.bin 1
+[r] 1.68 MB assets/ready/map-tewkes-fling.379943ee07.bin 1
+[r] 1.68 MB assets/ready/map-tewkes-fling-phone.a1e87c9b0b.bin 1
+[r] 1.65 MB assets/ready/map-tewkes-phone.b2ea770326.bin 1
+[r] 0.91 MB assets/ready/mensah.198a5fec77.bin 2
+[r] 0.92 MB assets/ready/michael.f284647861.bin 5
+[r] 0.46 MB assets/ready/myrtle.eb950d22f1.bin 2
+[r] 1.30 MB assets/ready/paul.edb69972fd.bin 5
+[r] 1.14 MB assets/ready/photos-sandybay.9d87c69324.bin 26
+[r] 1.13 MB assets/ready/photos-sandybay-phone.46e8f95e0b.bin 26
+[r] 0.68 MB assets/ready/photos-tewkes.87c6cf2119.bin 14
+[r] 0.68 MB assets/ready/photos-tewkes-phone.8c3236c5f7.bin 14
+[r] 0.97 MB assets/ready/potts.d2eb527e9b.bin 2
+[r] 0.95 MB assets/ready/rao.b5e554fae3.bin 2
+[r] 0.53 MB assets/ready/rowan.b58df7652e.bin 2
+[r] 0.94 MB assets/ready/small.0736c3357f.bin 2
+[r] 1.36 MB assets/ready/sophie.245740dda2.bin 5
+[r] 0.92 MB assets/ready/tan.3c2f7d1e42.bin 2
+[r] 0.94 MB assets/ready/tommy.d4531517f6.bin 5
+[r] 35.5 MB in 34
+[r] stamped 2.96.2 379 modules
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE frame TypeError: Cannot read properties of undefined (reading 'width')
+[r]     at uploadTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25207:82)
+[r]     at WebGLTextures.setTexture2
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] exit 0
+RDL 409s back ready.tar 36597760
+RDL 409s done in 409 s
+RDL 409s no errors
