@@ -1,4 +1,0 @@
-iw_quest 41s ok Geoff (0 to the side): past after 34 s, stood 25.5 s, closest 0.88 m; -4.3 w, -4.2h i, -4.2h i, -4.2h i, -3.6 w, -2.3h i, -2.3h i, -2.3h i, -1.9 w, -0.6h i, -0.6h i, -0.3 w, 0.1 i, 0.1 i, 0.8 i, 0.7 i, 0.9 w, 3.3 w; 0.0 Merry Christmas, Tommy! Is this Bayside? I've been | 9.0 All these homes look the same. Mine's the white on | 16.5 I had dinner at your nan's by mistake once. Best m
-iw_quest 41s ok Maureen (0.3 to the side): past after 30.5 s, stood 23 s, closest 0.89 m; -4.3 w, -4.2h i, -4.2h i, -4.2h i, -3.2 w, -1.9h i, -1.9h i, -1.9h i, -1.9h i, -1.7 w, 0.1 i, 0.1 i, 0.7 i, 0.7 i, 0.8 w, 2.9 w; 8.5 Joan's is the big one with the robin. She said it 
-iw_quest 41s ok Barry CAR in it -0.17 (-0.3 to the side): past after 9.5 s, stood 3 s, closest 9.00 m; -4.3 w, -1.6 w, 0.5 i, 0.5 i, 1.4 w; 
-iw_quest 41s no errors

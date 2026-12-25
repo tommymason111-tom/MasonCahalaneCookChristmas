@@ -1,0 +1,15 @@
+pl_a9_tq1 43s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_a9_tq1 43s RESULT v1 tewkes 0 Mbps menu 1500: title 829 pressed 6947 ready 11602 (4655 after) in 21148 (14201 after) all 22993 | MB down by ready 123.0 by in 123.5 files 287 total 149.0 | busy 4035 worst 861 after ready worst 995
+pl_a9_tq1 43s  marks menu-done 883 | models-in 885 | hall 985 | hall-made 1607 | hall-hands 2244 | level 2579 | hall-up 3319 | hall-all 4515 | level 6030 | go 6944 | level 7330 | atlas 8283 | spawns 8464 | photos 8500 | warmup 8787 | warm-tex 8941 | warm-refl 10639 | warm-geo 10639 | warm-frame 11421 | ready 11510 | family 11570 | in-lisa 11571 | vr-click 11616 | vr-session 11618 | in-joan 12876 | in-tommy 14434 | in-karen 15286 | in-paul 16485 | in-michael 17617 | in-sophie 18697 | in-jimmy 19792 | photos-late 21127
+pl_a9_tq1 43s  while choosing: busy 664 stops [[1460,149],[2515,71],[2775,123],[5604,209]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a9_tq1 43s  long 5604+209 7297+861 8941+567 9513+166 9809+165 9979+196 10754+348 11700+316 12418+202 13246+297 13907+362 16083+264 16780+238 18976+185 19395+262 20074+187 21272+164 21745+203 22211+210 26028+995
+pl_a9_tq1 43s  gpu {"shaders":169,"texs":351,"geos":613,"heap":254,"peak":0,"now":0}
+pl_a9_tq1 43s  asked for before ready: things 12: 39.4; park 10: 34.6; family 9: 16.4; ready 13: 15.5; surfaces 3: 10.7; js 212: 2.6; teddy 3: 1.1; faces 9: 1.1; hands 2: 0.9; menu 5: 0.4; photos 3: 0.3; fonts 3: 0.1; other 2: 0.0; voices 1: 0.0
+pl_a9_tq1 62s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_a9_tq1 62s RESULT v2 tewkes 0 Mbps menu 1500: title 476 pressed 6693 ready 12484 (5791 after) in 15879 (9186 after) all 15979 | MB down by ready 0.0 by in 0.0 files 3 total 0.0 | busy 6318 worst 884 after ready worst 216
+pl_a9_tq1 62s  marks menu-done 628 | models-in 634 | hall 778 | hall-made 1681 | level 3540 | hall-hands 3971 | hall-up 5640 | go 6691 | atlas 7727 | spawns 8216 | photos 8430 | warmup 9000 | hall-all 9107 | warm-tex 9289 | warm-refl 11635 | warm-geo 11635 | warm-frame 12295 | ready 12383 | family 12450 | in-lisa 12450 | vr-click 12509 | vr-session 12510 | in-joan 12608 | in-tommy 12877 | in-karen 12976 | in-paul 13467 | in-michael 13694 | in-sophie 13936 | in-jimmy 14191 | photos-late 15875
+pl_a9_tq1 62s  while choosing: busy 2187 stops [[1148,533],[2159,548],[2747,91],[3010,100],[3412,130],[3964,80],[4491,201],[5484,81]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a9_tq1 62s  long 1148+533 2159+548 4491+201 6703+884 7727+394 8447+218 9328+269 9611+298 9915+208 10131+284 11249+321 12638+216 13046+159
+pl_a9_tq1 62s  gpu {"shaders":121,"texs":312,"geos":552,"heap":187,"peak":0,"now":0}
+pl_a9_tq1 62s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_a9_tq1 64s no errors
