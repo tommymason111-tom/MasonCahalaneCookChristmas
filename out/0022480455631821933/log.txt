@@ -7,3 +7,4 @@ sandybay 116s old SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 0 pictures 1770
 sandybay 142s new in 150 shaders, quality medium, headset true, version 2.125.0
 sandybay 142s new opened after 25.7 s
 sandybay 162s new FIRST 20 s, turning pictures 678 usual 14.2 one in 20 26.6 one in 100 38.2 worst 65 59 58 over 13.9 52.7% over 25 54 | gaps one in 100 73.1 worst 130
+sandybay 182s new GARDEN 20 s, turning pictures 877 usual 10.2 one in 20 18.3 one in 100 24.5 worst 49 31 28 over 13.9 16.9% over 25 8 | gaps one in 100 55.2 worst 103
