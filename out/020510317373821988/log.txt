@@ -1,0 +1,38 @@
+CEn 30s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":15368}
+CEn 44s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+CEn 52s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4.1,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5","norman stood 4.3,1,11.8"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+CEn 81s 
+people ["olive","marge","clive","cyril","queenie"]
+foods []
+loose []
+chairs 12 bits 0
+trials 400 {"wall 0":[134,0],"wall 1":[133,3],"wall 2":[133,0]}
+   wall 1 out to in by 8.17,1.23,-9.80 | started 8.18,-10.70 v 2.3 dt 1/15 pic 0
+        keep(0.15) from out 8.360,0.547,13.828 asked out 8.229,0.244,13.854 -> 0 out 8.229,0.244,13.854
+        place out 8.294,0.447,13.841 -> centre out 8.294,0.447,13.841
+        keep(0.15) from out 8.179,1.230,-10.704 asked out 7.920,1.226,-10.548 -> 0 out 7.920,1.226,-10.548
+        place in 8.054,1.226,-9.650 -> centre in 8.054,1.226,-9.650
+        clear out 8.294,0.447,13.841 -> out 8.294,0.447,13.841
+          bounce(0.25) in 8.054,1.226,-9.650 -> true in 8.170,1.226,-9.550
+        clear in 8.054,1.226,-9.650 -> in 8.170,1.226,-9.550
+   wall 1 out to in by 7.78,1.69,-9.80 | started 8.16,-10.51 v 3.9 dt 1/15 pic 1
+        keep(0.15) from out 8.164,1.680,-10.512 asked out 8.113,1.705,-10.250 -> 0 out 8.113,1.705,-10.250
+        place out 8.170,1.705,-10.150 -> centre out 8.170,1.705,-10.150
+        keep(0.15) from out 8.170,1.705,-10.150 asked out 7.833,1.705,-10.193 -> 0 out 7.833,1.705,-10.193
+        clear out 8.170,1.705,-10.150 -> out 7.833,1.705,-10.193
+        keep(0.15) from out 8.170,1.705,-10.150 asked out 7.782,1.686,-10.298 -> 0 out 7.782,1.686,-10.298
+        place in 7.745,1.686,-9.650 -> centre in 7.745,1.686,-9.650
+          bounce(0.25) in 7.745,1.686,-9.650 -> true in 7.745,1.686,-9.550
+        clear in 7.745,1.686,-9.650 -> in 7.745,1.686,-9.550
+   wall 1 out to in by 8.17,1.03,-9.80 | started 8.05,-10.53 v 2.5 dt 1/15 pic 0
+        keep(0.15) from out 8.053,0.966,-10.532 asked out 7.825,1.047,-10.365 -> 0 out 7.825,1.047,-10.365
+        place in 7.818,1.047,-9.650 -> centre in 7.818,1.047,-9.650
+          bounce(0.25) in 7.818,1.047,-9.650 -> true in 8.170,1.047,-9.550
+          bounce(0.15) in 8.205,1.047,-9.540 -> false in 8.205,1.047,-9.540
+        keep(0.15) from in 8.170,1.047,-9.550 asked in 8.205,1.047,-9.540 -> 1 in 8.205,1.047,-9.540
+        clear in 7.818,1.047,-9.650 -> in 8.205,1.047,-9.540
+CEn 81s errors 0
+CEn 81s PROBLEMS 1 warning sharper: strips could not be checked
