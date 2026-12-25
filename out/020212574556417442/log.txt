@@ -41,3 +41,5 @@ gl_und2_s 51s 0 without patches 36 draws 138 319422 a spade,FOOD cokezero,FOOD c
 gl_und2_s 52s 0 with patches 36 draws 139 319488 a spade,FOOD cokezero,FOOD cokezero,FOOD beercan,FOOD beercan,FOOD j20
 gl_und2_s 57s 1 without patches 88 draws 165 704830 a mug,a bottle,a glass,the TV remote,the other remote,a phone
 gl_und2_s 59s 1 with patches 87 draws 167 731031 a mug,a bottle,a glass,the TV remote,the other remote,a phone
+gl_und2_s 61s 2 without patches 86 draws 167 485931 a pillar candle,a vase of flowers,Max (photo),Grandad (photo),Archie (photo)
+gl_und2_s 62s 2 with patches 86 draws 169 531469 a pillar candle,a vase of flowers,Max (photo),Grandad (photo),Archie (photo)
