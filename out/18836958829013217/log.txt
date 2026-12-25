@@ -1,0 +1,2 @@
+trKnew 23s {"key":"fin|map tewkes|149.1olyvmu16razop|a900865828.6b399e5c37.d07e221164","kept":false,"placed":98,"skipped":["M14 the washing-up waiting by the sink: no room by the sink","R17 wind chimes: nowhere on the deck to hang them","M28 Charli's holiday fridge magnets: no fridge doors to stick them to","M65 party popper streamers on the table: no clear surface for it"]}
+trKnew 23s PROBLEMS 1 warning sharper: strips could not be checked
