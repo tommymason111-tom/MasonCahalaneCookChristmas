@@ -94,7 +94,7 @@
     "./js/lightoutpacks.js": "./js/lightoutpacks.js?v=fadff72a83",
     "./js/lightpacks.js": "./js/lightpacks.js?v=5c4f0863f6",
     "./js/lightvol.js": "./js/lightvol.js?v=a7ee1bd1eb",
-    "./js/line.js": "./js/line.js?v=bfeaae774e",
+    "./js/line.js": "./js/line.js?v=f1a168768e",
     "./js/look.js": "./js/look.js?v=dc0db70f15",
     "./js/modelines.js": "./js/modelines.js?v=acb69f33c2",
     "./js/motion.js": "./js/motion.js?v=b06599a53f",
@@ -128,7 +128,7 @@
     "./js/skysmall.js": "./js/skysmall.js?v=3cf714d5cf",
     "./js/squad.js": "./js/squad.js?v=644162fd8b",
     "./js/stereo.js": "./js/stereo.js?v=3cf90efa7a",
-    "./js/streetfir.js": "./js/streetfir.js?v=d59d6b9c11",
+    "./js/streetfir.js": "./js/streetfir.js?v=6f67605422",
     "./js/surfaces.js": "./js/surfaces.js?v=3f192ed519",
     "./js/surfpacks.js": "./js/surfpacks.js?v=52dbaed79e",
     "./js/sweep.js": "./js/sweep.js?v=10f39059b6",
@@ -331,8 +331,8 @@
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=c048a3e7fb",
     "./js/xmas/life.js": "./js/xmas/life.js?v=8b1ea2cd2e",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=36d73c7350",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=10cb54bade",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=18a005fdcc",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=1f3d02325f",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=261a52febb",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=51a8ee99c9",
     "./js/xmas/music_follow.js": "./js/xmas/music_follow.js?v=bee7d5a565",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
@@ -400,12 +400,12 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=18a005fdcc">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=261a52febb">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/book.js?v=20319f12a1">
   <link rel="modulepreload" href="./js/xmas/fingermarks.js?v=e0518f32c1">
-  <link rel="modulepreload" href="./js/xmas/main.js?v=10cb54bade">
+  <link rel="modulepreload" href="./js/xmas/main.js?v=1f3d02325f">
   <link rel="modulepreload" href="./js/xmas/ledger.js?v=c048a3e7fb">
   <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
   <link rel="modulepreload" href="./js/xmas/bar.js?v=c8704c3c3c">
@@ -475,7 +475,7 @@
   <link rel="modulepreload" href="./js/xmas/swing.js?v=f2db0be454">
   <link rel="modulepreload" href="./js/xmas/practise.js?v=6113f1f87c">
   <link rel="modulepreload" href="./js/xmas/ahead.js?v=574c092a91">
-  <link rel="modulepreload" href="./js/line.js?v=bfeaae774e">
+  <link rel="modulepreload" href="./js/line.js?v=f1a168768e">
   <link rel="modulepreload" href="./js/piccache.js?v=2c0ad73257">
   <link rel="modulepreload" href="./js/levels/clubspec.js?v=16bbf503d9">
   <link rel="modulepreload" href="./js/xmas/bar_board.js?v=493efc2cfb">
@@ -591,7 +591,7 @@
   <link rel="modulepreload" href="./js/lightpacks.js?v=5c4f0863f6">
   <link rel="modulepreload" href="./js/lightfeet.js?v=4cb7b8f862">
   <link rel="modulepreload" href="./js/thingpacks.js?v=61f8fe8a0d">
-  <link rel="modulepreload" href="./js/streetfir.js?v=d59d6b9c11">
+  <link rel="modulepreload" href="./js/streetfir.js?v=6f67605422">
   <link rel="modulepreload" href="./js/firs.js?v=816d2e9586">
   <link rel="modulepreload" href="./js/hallpacks.js?v=beb7f90e18">
   <link rel="modulepreload" href="./js/xmas/chalk.js?v=b9bcd17dc5">
@@ -661,7 +661,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.98.1';
+    window.GAME_BUILD = '2.98.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -1171,6 +1171,9 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%), var(--bc); }
     body.ui-drive #btn-grab, body.ui-drive #btn-throw, body.ui-drive #btn-zoom, body.ui-drive #btn-sprint, body.ui-drive #btn-jump { display: none !important; }
     #btn-sit.show { display: flex; } #btn-sit::before { content: '🪑'; font-size: 18px; margin: 0; } /* driving: GET OUT's as big as the horn, and next to it */ body.ui-drive #btn-sit { flex-direction: column; gap: 1px; border-radius: 50%; width: 96px; height: 96px; font-size: 14px; letter-spacing: 0.03em; border-width: 2px; right: max(130px, calc(env(safe-area-inset-right) + 106px)); bottom: max(40px, env(safe-area-inset-bottom)); } body.ui-drive #btn-sit::before { font-size: 28px; margin-bottom: 2px; } #btn-sit[data-l="STAND"]::before { content: '⬆️'; } #btn-sit[data-l="DRIVE"]::before { content: '🚗'; } #btn-sit[data-l="GET OUT"]::before { content: '🚪'; }
+    /* your own trick (Tommy's gadgets, Nan's bowling...): a gold pill beside SPRINT, saying which one's next */
+    #btn-trick { display: none; flex-direction: row; border-radius: 24px; font-size: 12.5px; letter-spacing: 0.03em; border-width: 1.5px; white-space: nowrap; left: calc(max(36px, calc(env(safe-area-inset-left) + 20px)) + 108px); bottom: max(200px, calc(env(safe-area-inset-bottom) + 180px)); width: 126px; height: 44px; --bc: rgba(200,120,0,0.85); --glow: #ffd400; background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0) 55%), var(--bc); }
+    #btn-trick.show { display: flex; } body.ui-drive #btn-trick, body.ui-fling #btn-trick { display: none; }
     /* Fling the Family: GRAB (THROW once you've got someone), JUMP and SPRINT, and nothing else */
     #btn-grab { display: none; }
     body.ui-fling #btn-eat, body.ui-fling #btn-throw, body.ui-fling #btn-zoom, body.ui-fling #btn-sit, body.ui-fling #btn-emote { display: none !important; }
@@ -1212,9 +1215,9 @@
     @media (max-height: 500px) { #hud-hangry { transform: scale(0.85); transform-origin: 0 0; } #hud-toast { top: max(58px, calc(env(safe-area-inset-top) + 48px)); } #hud-board { top: max(60px, calc(env(safe-area-inset-top) + 50px)); } }
     @media (max-width: 700px) { #hud-board { top: max(92px, calc(env(safe-area-inset-top) + 82px)); } }
     /* a small phone: the two round buttons clear of the joystick */
-    @media (max-width: 400px) { #stick { left: 12px; } body.ui-drive #btn-sit { right: 118px; } #btn-sprint { left: 26px; } #btn-eat { right: 14px; } #btn-throw, #btn-grab, body.ui-grabmode:not(.ui-fling) #btn-grab { right: 116px; } body.ui-fling #btn-grab { right: 12px; } #btn-jump { right: 126px; } body.ui-fling #btn-jump { right: 122px; } body.ui-fling #btn-sprint { right: 18px; left: auto; } }
+    @media (max-width: 400px) { #stick { left: 12px; } #btn-trick { left: 132px; } body.ui-drive #btn-sit { right: 118px; } #btn-sprint { left: 26px; } #btn-eat { right: 14px; } #btn-throw, #btn-grab, body.ui-grabmode:not(.ui-fling) #btn-grab { right: 116px; } body.ui-fling #btn-grab { right: 12px; } #btn-jump { right: 126px; } body.ui-fling #btn-jump { right: 122px; } body.ui-fling #btn-sprint { right: 18px; left: auto; } }
     /* a short phone on its side: SPRINT beside the joystick, not up among the words */
-    @media (orientation: landscape) and (max-height: 540px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } }
+    @media (orientation: landscape) and (max-height: 540px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } body:not(.keys) #btn-trick { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: calc(max(28px, env(safe-area-inset-bottom)) + 52px); } }
     @media (max-width: 480px) { body.keys.ui-drive #hud-toast { max-width: calc(100% - 210px); } }
     /* a phone on its side: what the game says goes along the top, no wider than the gap between the buttons. Driving, and in Fling the Family, it's between what's in the left corner (the sat nav, the board) and the pause button: so's a surprise's pop-up */
     @media (orientation: landscape) and (max-height: 500px) { body:not(.keys):not(.nh-on) #hud-toast { top: max(10px, env(safe-area-inset-top)); padding: 7px 14px; max-width: min(416px, calc(100% - 140px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
@@ -1236,8 +1239,9 @@
     /* a computer: no joystick (it's the keys), and every button says its own */
     body.keys #stick { display: none; } body.keys #btn-sprint { left: 24px; bottom: 28px; } body.keys.ui-fling #btn-sprint { left: auto; bottom: 160px; }
     body.keys .tbtn::after, body.keys.nh-do #nh-act::after { content: var(--key); font: 800 11px/1 var(--fb); letter-spacing: 0; word-spacing: 0; padding: 3px 6px; margin-top: 4px; border-radius: 5px; background: rgba(0,0,0,0.38); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); color: #fff; white-space: nowrap; }
+    body.keys #btn-trick { left: 168px; bottom: 28px; width: auto; padding: 0 14px; gap: 8px; } body.keys #btn-trick::after { margin: 0; }
     body.keys #btn-sprint::after, body.keys #btn-zoom::after, body.keys #btn-sit::after { margin: 0; } body.keys #btn-sprint, body.keys #btn-zoom, body.keys #btn-sit { width: auto; padding: 0 14px; } body.keys.ui-fling #btn-sprint { width: 92px; padding: 0; } body.keys.nh-do #nh-act::after { display: block; width: max-content; margin: 5px auto 0; }
-    #btn-eat { --key: 'E'; } #btn-throw, #btn-grab, #nh-act { --key: 'F'; } #btn-sprint { --key: 'Shift'; } #btn-zoom { --key: 'Z'; } #btn-sit { --key: 'C'; } #btn-jump { --key: 'Space'; }
+    #btn-eat { --key: 'E'; } #btn-throw, #btn-grab, #nh-act { --key: 'F'; } #btn-sprint { --key: 'Shift'; } #btn-zoom { --key: 'Z'; } #btn-sit { --key: 'C'; } #btn-jump { --key: 'Space'; } #btn-trick { --key: 'Q'; }
     #hint:not(.on) { display: none; }
     #hint { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(8,14,34,0.72); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 6px 16px rgba(0,0,0,0.3); font: 800 12.5px var(--fh); white-space: nowrap; animation: fadein 0.2s; }
 
@@ -1445,7 +1449,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=18a005fdcc"></script>
-  <script type="module" src="./js/xmas/main.js?v=10cb54bade"></script>
+  <script type="module" src="./js/xmas/menu.js?v=261a52febb"></script>
+  <script type="module" src="./js/xmas/main.js?v=1f3d02325f"></script>
 </body>
 </html>

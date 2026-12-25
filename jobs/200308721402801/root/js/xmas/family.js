@@ -36,7 +36,7 @@ export const FAMILY = {
   tommy: {
     name: 'Tommy', role: "Karen and Paul's son · marketing in London", team: 'mason', color: '#3a7bd5', voicePitch: 1.0, emoji: '😎',
     model: './assets/family/tommy.glb', modelBody: { shoulders: 'tommy', fingers: FINGERS.tommy, eyes: { L: [0.0303, 1.5532, 0.1012], R: [-0.0322, 1.5528, 0.0991] }, h: H.tommy, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, bind: bindFromMarks(H.tommy, { sh: [0.09, 0.787, -0.013], el: [0.252, 0.786, -0.025], ha: [0.501, 0.795, -0.009] }, { hipX: 0.056, hipY: 0.48, kneeY: 0.285, kneeX: 0.072, ankX: 0.077, kneeZ: -0.008, ankZ: -0.04, neckY: 0.85, headZ: -0.0024 }) },      // (his new model: Tripo body (T-pose) with his new head, stood up straight (it leant 7 degrees and was turned 6); eyes found on the new face)
-    blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Going out with Tasha.',
+    blurb: "Works in marketing in London. Loves a gadget: if there's a robot for it, he's bought it. Going out with Tasha.",
     banks: {
       greet: ['Merry Christmas, Nan! I got the early train. Well, the second train.', "Right, who's on the Prosecco? Cahalanes, I'm looking at you."],
       chatter: ["In London we'd call this a team-building exercise.", 'I do marketing, Nan. I could rebrand Christmas for you. "Nan-ta Claus."', 'Dad. DAD. It\'s not your turn.', "Jimmy, mate, you don't have to duck in EVERY doorway. Oh. You do.",
@@ -44,7 +44,8 @@ export const FAMILY = {
         "Dad's like a pop-up ad. You close him and he comes straight back.", 'Charli, where are you off to next? Is it somewhere I can pronounce?', 'Has anyone seen the Quality Street? Oh. Nan.',
         'Nan, give it here. You\'ve turned the torch on again.', 'Nan, you\'ve sent the whole family a voice note of your pocket. Again.', 'No, Nan, that\'s not WhatsApp, that\'s the calculator.',
         'Nan, you don\'t need to hold it up to your face to text. Okay, you do it your way.', 'Nan, you\'ve changed your phone to Spanish. How? HOW?', 'I\'ve put the big text on for you, Nan. Bigger. Bigger. Okay, that\'s one word a screen.',
-        'Nan, it\'s not broken, it\'s on silent. It\'s been on silent since August.', 'Nan, Maureen didn\'t ignore you, you sent it to Mum.'],
+        'Nan, it\'s not broken, it\'s on silent. It\'s been on silent since August.', 'Nan, Maureen didn\'t ignore you, you sent it to Mum.',
+        'I bought a gadget for that.', "Nan, I've got you a smart plug. It's cleverer than Dad.", "Tasha says no more gadgets. Tasha hasn't seen the new one.", "It's not a toy, it's a smart home device. It just happens to have a hat on.", 'There\'s an app for that. I\'ve got it. It needs charging.'],
       right: ['Easy. EASY.', "That's the London education, that.", 'Write it down, Charli. Big letters.'],
       wrong: ["That's what Dad said. I only wrote it because he wouldn't stop.", "Hang on, that's a badly worded question."],
       hit: ['Not the face, I\'ve got a Teams call on the 27th!', 'Oi!', 'I\'ve got work on Monday!'],

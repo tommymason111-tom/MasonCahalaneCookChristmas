@@ -43,7 +43,7 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 
 | | Who | |
 |---|---|---|
-| 😎 | **Tommy** | Karen and Paul's son. Marketing in London. Could rebrand Christmas. |
+| 😎 | **Tommy** | Karen and Paul's son. Marketing in London. Loves a gadget. Could rebrand Christmas. |
 | 📱 | **Charli** | Tommy's sister. Insurance in London; always off travelling. "I literally said that." |
 | 🍷 | **Karen** | Joan's daughter, Lisa's sister. Very tidy; cleans for people as her job. |
 | 🙋 | **Paul** | Karen's husband. Fixes everything on the cheap, loves a bargain, works for BT. Argues too. |

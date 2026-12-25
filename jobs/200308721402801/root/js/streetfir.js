@@ -22,7 +22,7 @@ export function start(place) { if (place !== 'tewkes' || P) return; const me = P
   me.in = (async () => { const F = await open(await get('fir-street.tex')); if (small) { const lv = me.lo = levels(F); me.block = F.j.block; me.t = setUp(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[me.block])); if (!careful()) me.hi = 'later'; } me.F = F; })();
   me.pic = small ? me.in : (async () => { await me.in; me.t = setUp(new THREE.Texture(await createImageBitmap(await get('fir-street.webp'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))); })();
   me.in.catch(e => { console.warn('the spruce', e); if (P === me) P = null; }); me.pic.catch(() => {}); }
-export const load = async (place) => { ON = null; if (place !== 'tewkes') return; start(place); if (P) await Promise.race([P.in.catch(() => {}), new Promise(r => setTimeout(r, 9000))]); };      // (nine seconds at most: then it's the tree there was before)
+export const load = async (place) => { ON = null; if (place !== 'tewkes') return; start(place); if (P) await P.in.catch(() => {}); };
 export const has = (id) => id === ID && !!(P && P.F);
 export const pictures = async () => { const me = P, on = ON; if (!on || on.t) return; if (me) await me.pic.catch(() => {}); if (me && me.t) { on.t = me.t; on.mesh.material.map = on.mesh.customDepthMaterial.map = me.t; on.mesh.material.needsUpdate = on.mesh.customDepthMaterial.needsUpdate = true; on.old.fine(); } else { on.mesh.removeFromParent(); on.old.back(); if (ON === on) ON = null; } };
 export function forget() { if (P && P.t) P.t.dispose(); if (ON) { ON.mesh.material.dispose(); ON.mesh.customDepthMaterial.dispose(); } P = ON = null; }
