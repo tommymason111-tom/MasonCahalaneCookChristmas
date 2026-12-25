@@ -1,6 +1,6 @@
 #!/bin/bash
 # go.sh: every check of the loading, on the far computers. ONLY="names". Results in $S/ld/chk/<name>.txt
-S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; Q=$S/t/${R:-light}; O=$S/ld/chk; cd $S; export FIRST=1
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; Q=$S/t/${R:-light}; O=$S/ld/${C:-chk}; cd $S; export FIRST=1
 q() { local n=$1 dev=$2; shift 2; [ -z "$ONLY" ] || [[ " $ONLY " == *" $n "* ]] || return 0; rm -f $O/$n.txt; (TO=${T:-400} DEV=$dev setsid nohup bash $S/far/far.sh nodraw $Q "$@" > $O/$n.txt 2>&1; echo "exit $?" >> $O/$n.txt) & }
 q vrS quest t_people_vr.js LvrS tommy:sandybay:roam 1
 q vrT quest t_people_vr.js LvrT karen:tewkes:hangry 1
