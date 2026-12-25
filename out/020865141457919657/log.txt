@@ -2,3 +2,5 @@ st_quest 55s mighty {"on":"mighty","busy":null,"calm":false,"ms":21340,"mat":"su
 st_quest 70s tinsel {"on":"tinsel","busy":null,"calm":false,"ms":2324,"mat":"suit: hand","big":[1,0,1]}
 st_quest 74s snow {"on":"snow","busy":null,"calm":false,"ms":1789,"mat":"suit: his own hand","big":[1,0,1]}
 st_quest 77s sunny {"on":"sunny","busy":null,"calm":false,"ms":1244,"mat":"suit: hand","big":[1,0,1]}
+st_quest 80s off {"on":null,"shrinking":true,"after":false,"suited":false,"scale":1}
+st_quest 81s no errors
