@@ -1,6 +1,0 @@
-visb 12s SAYS sharper: strips could not be checked
-visb 13s SAYS sharper: strips could not be checked
-visb 83s visit 1 to sandybay: 960 things, 2040051 triangles, 163 pictures worn, shapes on the chip 448, pictures 301
-visb 149s visit 1 to tewkes: 1054 things, 1779805 triangles, 164 pictures worn, shapes on the chip 466, pictures 278 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
-visb 149s PROBLEMS 6 warning sharper: strips could not be checked
-   visit 1 tewkes: no shape 
