@@ -1,0 +1,8 @@
+rdeyes2 40s ready on mighty powers true broke false
+rdeyes2 43s eyes on farmR walker after 1.1 s: walker:tied DONE hp 2.0 off  d 3.5 y 0.0 looked -0.18 > walker:tied DONE hp 2.0 off  d 3.5 y 0.0 {"sever":2,"cut":2} 
+rdeyes2 44s eyes on farmL walker after 1.5 s: walker:tied hp 2.0 off armL d 3.5 y 0.0 looked -0.18 > walker:tied DONE hp 2.0 off armL d 3.6 y 0.0 {"sever":2,"cut":2} 
+rdeyes2 46s eyes on head walker after 1.4 s: walker:tied hp 2.0 off head d 3.5 y 0.0 looked -0.04 > walker:reel DONE hp 2.0 off head d 2.8 y 0.0 {"sever":1,"cut":1} 
+rdeyes2 48s eyes on shinL walker after 2.0 s: walker:tied hp 2.0 off legR d 3.5 y 0.0 looked -0.35 > walker:tied DONE hp 2.0 off legR d 3.6 y 0.0 {"sever":2,"cut":2} 
+rdeyes2 50s eyes on torso big after 1.8 s: big:tied DONE hp 6.0 off  d 3.5 y 0.0 looked -0.10 > big:tied DONE hp 6.0 off  d 3.5 y 0.0 {"sever":1,"cut":1} 
+rdeyes2 50s lost none
+rdeyes2 50s no errors

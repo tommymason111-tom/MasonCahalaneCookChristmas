@@ -1,6 +1,0 @@
-pk4 8s old SAYS sharper: strips could not be checked
-pk4 23s old {"where":"kitchen","zones":"lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road","walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":225,"hid":32},"secs":2}
-pk4 47s new {"where":"kitchen","zones":"lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road","walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":224,"hid":35},"secs":2}
-pk4 75s kitchen OLD the game's step 5.39 (6.1 6.1 5.1 5.4 4.7) the drawing 9.04 (9.0 9.1 8.9 9.5 8.4) BOTH 14.43 ms; draws 418 triangles 2037k full neighbours 1
-pk4 75s kitchen NEW the game's step 5.08 (5.1 5.4 4.6 5.3 4.4) the drawing 7.76 (7.6 7.5 7.8 9.2 7.9) BOTH 12.83 ms; draws 398 triangles 1912k full neighbours 1
-pk4 76s PROBLEMS 1 warning sharper: strips could not be checked
