@@ -60,7 +60,7 @@ const MOVERS = new Set(['sb-loo', 'tk-loo', 'sc-looroll', 'tl-loo-roll', 'sc-tow
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '../sharper.js';
-import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
+import { countOn, setCap, full, fullOf, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
 import { step, slowly, still, whenStill, another, feed, picture, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
@@ -274,9 +274,22 @@ async function shadersFor(top) {
   for (const o of top.children.slice().flatMap(kindsIn(new Set()))) { if (W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); }
   for (let i = 0; i < 400 && names(); i++) await feed();
 }
+// (every picture a thing's got on, added to a set)
+const KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'], picsOf = (o, texs) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); for (const U of [m.uniforms, renderer.properties.has(m) && renderer.properties.get(m).uniforms]) if (U) for (const u in U) { const v = U[u] && U[u].value; if (v && v.isTexture) texs.add(v); } } return texs; };      // (and what's been worked into its shader: the park's ground, where the sun gets to)
+const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest) && !await numbersInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
+// (WHAT NOBODY CAN SEE YET. The headset's own cards (Y's, the comfort one, the surprises, the board at the end) and everybody's speech bubbles, still blank, were forty-odd megabytes of the hundred and fifty that went to the chip before
+//  the door would open. The cards are put by, and go up while you're still at the cards with everything else done, or a thin strip a picture once you've been in five seconds. Opened before that, one's simply sent as it's shown. A bubble's
+//  place on the chip is made when somebody first says something: paintaside.js)
+const PUTBY = new Set(), wearing = (o, texs) => { if (o.isSprite && !o.visible && o.userData.place) return; if (APP.ui && APP.ui.root && o.parent === APP.ui.root && !o.visible) { o.traverse(x => { const m = x.material; for (const q of m ? [].concat(m) : []) if (q && q.map && q.map.image instanceof HTMLCanvasElement && q.map.image.width * q.map.image.height > 60000) PUTBY.add(q.map); else if (q) picsOf(x, texs); }); return; } picsOf(o, texs); for (const c of o.children) wearing(c, texs); };
+async function putBy(on, rest) { for (const t of PUTBY) { if (!on()) return; PUTBY.delete(t); const p = renderer.properties.get(t); if (p.__webglTexture || !(t.version > 0)) continue; try { if (!await inStrips(renderer, t, rest, 0.3, 80000)) renderer.initTexture(t); } catch (e) { return; } await rest(); } }
+// (every picture the house has got on, a thing at a time: what's gone already isn't sent again. done: the things there's nothing left of to send)
+async function picsAhead(rest, done) { for (const o of scene.children.slice()) { if (done && done.has(o)) continue; const texs = new Set(); let all = true; wearing(o, texs); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; if (!(t.version > 0)) { all = false; continue; } const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead) return; if (full()) await rest(); } if (done && all) done.add(o); await step(); } }
 // (THE CHIP STARTS NOW, on a headset's first house: the walls and what's stood in the rooms have the shaders they'll keep, so they're built while the food, the family's things and
 // the rest are still being made. It used to sit there with nothing to do till the whole house was finished, and then have all hundred and fifty of them to get through. After the shadows are switched on, just above: that's in every one)
-let warming = false; const AHEADSH = !AHEAD || !W.settled ? null : (async () => { const each = kindsIn(new Set()); try { while (!warming && !W.dead) { for (const o of bits(scene).flatMap(each)) { if (warming || W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); if (names()) await feed(); } await another(); await sleep(30); } } catch (e) { if (!W.dead) console.warn('ahead: shaders', e); } })();
+let warming = false; const AHEADSH = !AHEAD || !W.settled ? null : (async () => { const each = kindsIn(new Set()), had = new WeakSet(); try { while (!warming && !W.dead) { for (const top of scene.children.slice()) { if (had.has(top)) continue; had.add(top); for (const o of bits(top).flatMap(each)) { if (warming || W.dead) return; renderer.compile(o, camera, scene); if (fullOf() === 'sh') await another(); else await step(); if (names()) await feed(); } await step(); } await step(); for (let i = 0; i < 6 && !warming && !W.dead; i++) await sleep(40); } } catch (e) { if (!W.dead) console.warn('ahead: shaders', e); } })();
+// (AND ITS PICTURES, as soon as they're hung up. They used to wait till the whole house was made and its shaders were done: ten seconds at the cards with next to nothing going to the chip, and then a hundred and fifty megabytes of them with the last card
+// in. So whatever's stood in the house with a picture on goes up while the rest is being made, a strip a picture of the hallway; and all of it's looked over once more when the house is finished: warmUp)
+const PICSUP = !AHEAD || !W.settled ? null : (async () => { const done = new WeakSet(); try { await sleep(0); while (!W.dead) { const last = warming; await picsAhead(feed, last ? null : done); if (last) return; for (let i = 0; i < 8 && !warming && !W.dead; i++) await sleep(50); } } catch (e) { if (!W.dead) console.warn('ahead: pictures', e); } })();
 room.camera = camera;
 room.start = room.start || { x: 0, z: 0, yaw: 0 };
 
@@ -847,16 +860,6 @@ const drawnAside = new WeakSet(), drawBytes = (g) => { let n = g.index && g.inde
 // that isn't drawn, and when it is they're there already)
 const onChip = new WeakSet(), shown = new THREE.Scene(), blank = new THREE.MeshBasicMaterial({ visible: false }); let one = null;
 const seen = (o, fn) => { fn(o); for (const c of o.children) if (c.visible) seen(c, fn); };
-// (every picture a thing's got on, added to a set)
-const KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'], picsOf = (o, texs) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); for (const U of [m.uniforms, renderer.properties.has(m) && renderer.properties.get(m).uniforms]) if (U) for (const u in U) { const v = U[u] && U[u].value; if (v && v.isTexture) texs.add(v); } } return texs; };      // (and what's been worked into its shader: the park's ground, where the sun gets to)
-const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest) && !await numbersInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
-// (WHAT NOBODY CAN SEE YET. The headset's own cards (Y's, the comfort one, the surprises, the board at the end) and everybody's speech bubbles, still blank, were forty-odd megabytes of the hundred and fifty that went to the chip before
-//  the door would open. The cards are put by, and go up while you're still at the cards with everything else done, or a thin strip a picture once you've been in five seconds. Opened before that, one's simply sent as it's shown. A bubble's
-//  place on the chip is made when somebody first says something: paintaside.js)
-const PUTBY = new Set(), wearing = (o, texs) => { if (o.isSprite && !o.visible && o.userData.place) return; if (APP.ui && APP.ui.root && o.parent === APP.ui.root && !o.visible) { o.traverse(x => { const m = x.material; for (const q of m ? [].concat(m) : []) if (q && q.map && q.map.image instanceof HTMLCanvasElement && q.map.image.width * q.map.image.height > 60000) PUTBY.add(q.map); else if (q) picsOf(x, texs); }); return; } picsOf(o, texs); for (const c of o.children) wearing(c, texs); };
-async function putBy(on, rest) { for (const t of PUTBY) { if (!on()) return; PUTBY.delete(t); const p = renderer.properties.get(t); if (p.__webglTexture || !(t.version > 0)) continue; try { if (!await inStrips(renderer, t, rest, 0.3, 80000)) renderer.initTexture(t); } catch (e) { return; } await rest(); } }
-// (every picture the house has got on, a thing at a time: what's gone already isn't sent again)
-async function picsAhead(rest) { const gone = new Set(); for (const o of scene.children.slice()) { const texs = new Set(); wearing(o, texs); for (const t of texs) { if (gone.has(t)) continue; gone.add(t); if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead) return; if (full()) await rest(); } await step(); } }
 // (and its pictures: whoever's come in since they were all sent, and what they're carrying, and the last of the little details. One lot went thirteen megabytes at once, the first time it was drawn)
 async function sendPics(o, rest) { const texs = new Set(); seen(o, x => picsOf(x, texs)); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead || W.enough) return; if (full()) await rest(); } }
 async function sendShapes(o, draw, rest) {
@@ -974,12 +977,12 @@ async function warmUp(again = false) {
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
   // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
-  // (a headset's first house: its pictures begin to go to the chip now, beside the shaders. They used to wait till every shader was made, and the shapes till every picture had gone: each of them alone, with most of every picture of the hallway to spare. The door opened seconds later for it)
-  const BESIDE = AHEAD && !!W.settled && !again, PIX = BESIDE ? picsAhead(yieldF).catch(e => { if (!W.dead) console.warn('warm: pictures', e); }) : null;
+  // (a headset's first house: the last look over its pictures (PICSUP), beside the shaders, and its shapes beside those. The shapes used to wait till every picture had gone, and those till every shader was made: each of them alone, with most of every picture of the hallway to spare)
+  const BESIDE = AHEAD && !!W.settled && !again, PIX = BESIDE ? PICSUP : null;
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     const each = kindsIn(new Set());
-    let t0 = performance.now(); for (const o of hid() || W.early ? bits(scene).flatMap(each) : bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long() || full()) { await yieldF(); t0 = performance.now(); } }
+    let t0 = performance.now(); for (const o of hid() || W.early ? bits(scene).flatMap(each) : bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long() || fullOf() === 'sh' || (full() && !BESIDE)) { await yieldF(); t0 = performance.now(); } }
     PM('compiled'); await Promise.race([renderer.compileAsync(scene, camera), orOver(W, 12000)]); PM('linked'); } catch (e) { console.warn('warm: compile', e); }
   if (lit.near()) await Promise.race([LIGHTIN, orOver(W, 2500)]);
   await by('the pictures of things', W, things.pictures());      // (a phone: they came while the house was being built. Nothing's been drawn, or given to the graphics chip, before this)
@@ -1200,8 +1203,11 @@ async function make(id, again = false, early = false) {      // (early: got read
   const pics = new Set(); c.rag.group.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap']) if (m[k] && bigPic(renderer, m[k])) pics.add(m[k]); });
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
   c.rag.group.traverse(o => { if (o.isBone && !o.children.length) o.visible = false; });      // (a bone's never drawn, and there are over a thousand of them between everyone: three.js needn't look through them for something to draw. They still move)
+  if (AHEAD && SIDE) sendUp(c.rag.group, sharp);
   return { c, held, pics, built: shadersFor(stage).catch(() => {}) };
 }
+// (and what they look like goes to the chip while they're stood waiting, one of them at a time, once their full-size pictures are on. Eight people's shapes and pictures used to be left till they were in the room, with the last card in and you waiting at the door)
+let sentUp = Promise.resolve(); function sendUp(g, sharp) { sentUp = sentUp.then(async () => { await Promise.race([sharp, sleep(3000)]); if (W.dead || !g.parent) return; const aside = asideTarget(); try { await sendPics(g, feed); if (!W.dead && !W.enough) await sendShapes(g, (fn) => into(aside, fn), feed); } finally { aside.dispose(); } }).catch(e => { if (!W.dead) console.warn('ahead: people', e); }); }
 async function arrive(id) {
   const m = made.get(id) || await make(id); made.delete(id); if (!m) return;
   const come = () => comeInto(id, m); if (!m.pics.size && !comers) return come();
@@ -1278,7 +1284,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); if (PUTBY.size) calmly(() => putBy(() => !W.dead, picture), 200, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); if (PUTBY.size) (async () => { while (!gone() && (!inSince || hushed())) await sleep(400); await putBy(() => !W.dead, picture); })(); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
