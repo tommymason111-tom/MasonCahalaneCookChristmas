@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 
 export const FLAT = new Float64Array(9);      // (handed over in here: nine numbers given to a function are nine little things made and thrown away, for every face looked at, for every sweet in the air)
-const CELL = 0.5, TOP = 4.5, LOW = -0.6, _box = new THREE.Box3(), _m = new THREE.Matrix4();
+const CELL = 0.5, TOP = 8.5, LOW = -0.6, _box = new THREE.Box3(), _m = new THREE.Matrix4();
 // how big a shape is, a few hundred corners at a time (three's own way does it in one go: 10 ms and more for a whole wall of the house)
 function* boxOf(g) { const p = g.attributes.position, b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { b.expandByPoint(v.fromBufferAttribute(p, i)); if (i % 400 === 399) yield; } g.boundingBox = b; }
 export class Solid {

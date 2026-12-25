@@ -10,19 +10,22 @@
 //   wrist.hide(id)                                          (several at once: the last one asked for is the one you see)
 //   wrist.how(id, k)                                        how far along it is, 0 to 1: a bar along the bottom (null: no bar). As often as you like: nothing's drawn again
 //   wrist.on                                                true while something's shown
+//   base: it stays underneath whatever else is asked for. paint(g, w, h): it draws itself, in a box w by h (thousandths of a metre), and says how tall it came out; mark: a canvas for the watch's own face; wrist.again(id): draw it again. tap(u, v): you've touched it
+//   there with a finger of your other hand (or pointed that hand at it from close to and squeezed); over(u, v): your finger's just off it there (null: it isn't): true if there's something there to press    (hero/card.js)
+//   wrist.finger                                            true while your other hand's at the card
 //
 // It's part of the headset's own cards (vrhouse.js), which have what's on it the rest of the time: what you're playing and which button does what, or the dream's own lines
 import * as THREE from 'three';
 import * as V from './vrcards.js';
 import { sheet, quiet, plain } from './vrparts.js';
-import { controllerOf, handsReady } from '../player.js';
+import { controllerOf, handsReady, fingerTip } from '../player.js';
 
 const W = 0.196, H = 0.157, PX = 3600, READ = 0.45, SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp, SEEN = 'xm_wrist', NUDGE = 'Look at your left wrist';      // (metres, dots to the metre; READ: how far off it's made to be read from)
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _n = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
 const say = (s) => plain(s).replace(/\bJoan\b/g, 'Nan');
 
 // words as big as they'll go in a box, over as many lines as it takes (most: no more than that). y: the top of the box. Gives back how tall they came out
-function words(g, s, x, y, w, h, z, { most = 2, weight = 600, font = V.TEXT, align = 'center', mid = false } = {}) {
+export function words(g, s, x, y, w, h, z, { most = 2, weight = 600, font = V.TEXT, align = 'center', mid = false } = {}) {
   let L; for (; ; z *= 0.95) { g.font = `${weight} ${z}px ${font}`; L = ['']; for (const q of s.split(' ')) { const t = L[L.length - 1], n = t ? t + ' ' + q : q; if (t && g.measureText(n).width > w) L.push(q); else L[L.length - 1] = n; } if (z < 5 || L.length <= most && L.length * z * 1.12 <= h && L.every(l => g.measureText(l).width <= w)) break; }
   const tall = L.length * z * 1.12, y0 = mid ? y + (h - tall) / 2 : y; g.textAlign = align; g.textBaseline = 'middle'; L.forEach((l, i) => g.fillText(l, x, y0 + (i + 0.54) * z * 1.12)); return tall; }
 
@@ -34,16 +37,17 @@ export class Wrist {
 
   // ---------------------------------------------------------------- what's asked for
   show(id, o) {
-    if (!o) return this.hide(id); const N = { id, title: say(o.title), line: say(o.line), small: say(o.small), step: o.step || 0, of: o.of || 0, pic: o.pic || null, face: o.face || '', hue: !!o.hue, k: null, left: o.secs || null }, i = this.L.findIndex(q => q.id === id), was = i >= 0 ? this.L[i] : null;
-    if (was && was.title === N.title && was.line === N.line && was.small === N.small && was.step === N.step && was.of === N.of && was.pic === N.pic && was.face === N.face && (i === this.L.length - 1 || o.keep)) { was.left = N.left; return; }
-    if (was) N.k = was.k; if (was && o.keep) this.L[i] = N; else { if (was) this.L.splice(i, 1); this.L.push(N); } if (this.now !== N) return;      // (keep: it's changed, but it doesn't come back on top of a newer one)
+    if (!o) return this.hide(id); const N = { id, title: say(o.title), line: say(o.line), small: say(o.small), step: o.step || 0, of: o.of || 0, pic: o.pic || null, face: o.face || '', hue: !!o.hue, k: null, left: o.secs || null, base: !!o.base, paint: o.paint || null, mark: o.mark || null, tap: o.tap || null, over: o.over || null }, i = this.L.findIndex(q => q.id === id), was = i >= 0 ? this.L[i] : null;
+    if (was && was.title === N.title && was.line === N.line && was.small === N.small && was.step === N.step && was.of === N.of && was.pic === N.pic && was.face === N.face && was.paint === N.paint && was.mark === N.mark && (i === this.L.length - 1 || o.keep)) { was.left = N.left; return; }
+    if (was) N.k = was.k; if (was && (o.keep || o.base)) this.L[i] = N; else if (N.base) this.L.unshift(N); else { if (was) this.L.splice(i, 1); this.L.push(N); } if (this.now !== N) return;      // (keep: it's changed, but it doesn't come back on top of a newer one)
     // (a number that's only counting isn't news)
     const n = (q) => q ? q.line.replace(/[\d.,:]+/g, '#') + q.step : ''; this.dirty = true; if (n(was) !== n(N) && !o.quiet) this.fresh();
   }
+  again(id) { const N = this.now; if (N && N.id === id) { this.dirty = true; } }
   hide(id) { const i = this.L.findIndex(q => q.id === id); if (i < 0) return; const top = i === this.L.length - 1; this.L.splice(i, 1); if (top) { this.dirty = true; if (!this.L.length) this.news = false; } }
   how(id, k) { const q = this.L.find(e => e.id === id); if (q) q.k = k == null ? null : clamp(k, 0, 1); }
   clear() { this.L = []; this.news = false; this.dirty = true; this.shut(); }
-  shut() { this.open = false; this.k = 0; this.wait = 0; if (this.made) this.card.visible = false; }
+  shut() { this.open = false; this.finger = false; this.k = 0; this.wait = 0; if (this.made) this.card.visible = false; }
   // there's something new to look at: a tiny buzz, and it glows till you have
   fresh() { this.news = true; this.newT = 0; this.askT = 0; }
   buzz(a, ms) { const p = this.ui.W && this.ui.W.player, h = p && p.hands && p.hands.find(q => q.handedness === 'left'); if (h && h.pulse) h.pulse(a, ms); }
@@ -86,8 +90,13 @@ export class Wrist {
     if (M.visible) { this.print(); const e = this.k * this.k * (3 - 2 * this.k), s = clamp(d / READ, 0.62, 1.2) * K, tall = (this.tall || H) * s;
       // over the wrist as you see it, clear of your hand, and a little nearer to you than it is
       _n.set(0, 1, 0).addScaledVector(_f.set(0, 1, 0).applyQuaternion(_q), 0.5); _n.addScaledVector(_b, -_n.dot(_b)).normalize(); _a.addScaledVector(_n, 0.038 * K + tall / 2 * e).addScaledVector(_b, 0.035 * K); const r = p.rig; r.updateWorldMatrix(true, false); r.worldToLocal(_a); if (this.k < 0.3 && !this.wasUp) this.at.copy(_a); else this.at.lerp(_a, 1 - Math.exp(-dt * 22)); this.wasUp = true;      // (steadied against you, not the room: it doesn't shake with your hand, or trail as you walk)
-      M.position.copy(this.at); r.localToWorld(M.position); _b.subVectors(_c, M.position).normalize(); _a.crossVectors(_n, _b).normalize(); _n.crossVectors(_b, _a); _m.makeBasis(_a, _n, _b); M.quaternion.setFromRotationMatrix(_m); M.scale.setScalar(s * (0.25 + 0.75 * e)); M.translateY(-(H - (this.tall || H)) / 2 * M.scale.x); M.material.opacity = e; const N = this.now, b = !!N && N.k != null; this.back.visible = this.fill.visible = b; if (b) { const c = !N.hue || N.k > 0.5 ? 0x1f9a52 : N.k > 0.25 ? 0xe08a1e : 0xc8202c; if (c !== this.fc) this.fill.material.color.setHex(this.fc = c); this.fill.scale.x = W * 0.84 * Math.max(0.001, N.k); this.back.material.opacity = this.fill.material.opacity = e; this.back.position.y = this.fill.position.y = H / 2 - (this.barY || 0); } } else this.wasUp = false;
+      M.position.copy(this.at); r.localToWorld(M.position); _b.subVectors(_c, M.position).normalize(); _a.crossVectors(_n, _b).normalize(); _n.crossVectors(_b, _a); _m.makeBasis(_a, _n, _b); M.quaternion.setFromRotationMatrix(_m); M.scale.setScalar(s * (0.25 + 0.75 * e)); M.translateY(-(H - (this.tall || H)) / 2 * M.scale.x); M.material.opacity = e; this.touch(p, M); const N = this.now, b = !!N && N.k != null; this.back.visible = this.fill.visible = b; if (b) { const c = !N.hue || N.k > 0.5 ? 0x1f9a52 : N.k > 0.25 ? 0xe08a1e : 0xc8202c; if (c !== this.fc) this.fill.material.color.setHex(this.fc = c); this.fill.scale.x = W * 0.84 * Math.max(0.001, N.k); this.back.material.opacity = this.fill.material.opacity = e; this.back.position.y = this.fill.position.y = H / 2 - (this.barY || 0); } } else this.wasUp = false;
     this.small(); this.nag(dt); }
+  // your other hand's finger on it, or that hand pointed at it from close to and its trigger squeezed: a press. (touched: once, till the finger's come away again)
+  touch(p, M) {
+    const N = this.now, h = p.handByHandedness('right'); let u = 0, v = 0, on = false, down = false; if (N && N.tap && this.k > 0.9 && h && h.tracked && !h.held && !this.ui.open) { M.updateMatrixWorld(true); const s = M.scale.x; if (!h.isHand && fingerTip('right', _a) || h.isHand && _a.copy(h.pos)) { M.worldToLocal(_a); const z = _a.z * s; if (z < 0.045 && z > -0.05) { u = _a.x; v = _a.y; on = true; if (z > 0.014) this.off = true; if (z < 0.007 && this.off !== false) { down = true; this.off = false; } } else this.off = true; if (Math.abs(u) > W / 2 + 0.01 || Math.abs(v) > H / 2 + 0.01) { on = down = false; this.off = true; } }
+      if (!on && !h.isHand) { h.ctrl.getWorldPosition(_a); h.ctrl.getWorldQuaternion(_q); _f.set(0, 0, -1).applyQuaternion(_q).add(_a); M.worldToLocal(_a); M.worldToLocal(_f); _f.sub(_a); if (_a.z > 0 && _a.z * s < 0.6 && _f.z < -1e-4) { const t = -_a.z / _f.z; u = _a.x + _f.x * t; v = _a.y + _f.y * t; on = Math.abs(u) < W / 2 && Math.abs(v) < H / 2; } } if (on && h.sel && !this.sq) down = true; this.sq = h.sel; }
+    this.finger = on; if (!N || !N.tap) return; u = (u + W / 2) * 1000; v = (H / 2 - v) * 1000; const hot = !!(N.over && N.over(on ? u : null, v)); if (hot !== this.hot) { this.hot = hot; if (hot && h && h.pulse) h.pulse(0.15, 18); } if (down) { if (h.pulse) h.pulse(0.5, 40); N.tap(u, v); } }
   opened() { this.news = false; this.newT = 9; this.ui.hush(NUDGE); if (this.on && this.seen < 3) { this.seen++; try { localStorage.setItem(SEEN, String(this.seen)); } catch (e) { /* fine */ } } }
   // the buzz, the glow, and (till you've found it for yourself) being told where to look
   nag(dt) {
@@ -98,7 +107,7 @@ export class Wrist {
   print() {
     const N = this.now, key = N ? 'n' : 'u' + this.ui.usualKey(); if (key === this.key && !(N && this.dirty)) return; const c = performance.now(); if (N && this.key === 'n' && c - this.last < 180) return; this.last = c; this.key = key; this.dirty = false;      // (a number that's racing up is drawn a few times a second)
     const cv = this.tex.image, g = cv.getContext('2d'), k = PX / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.scale(k, k);
-    if (N) this.tall = this.draw(g, W * 1000, H * 1000, N) / 1000; else { this.tall = H; const q = W * 1000 / 132; g.scale(q, q); this.ui.usual(g, 132, 106); } this.tex.needsUpdate = true; }
+    if (N && N.paint) this.tall = N.paint(g, W * 1000, H * 1000) / 1000; else if (N) this.tall = this.draw(g, W * 1000, H * 1000, N) / 1000; else { this.tall = H; const q = W * 1000 / 132; g.scale(q, q); this.ui.usual(g, 132, 106); } this.tex.needsUpdate = true; }
   // (it's as tall as what's on it)
   draw(g, w, h, N) {
     const P = N.pic && N.pic.width ? 46 : 0, x0 = P ? 12 + P + 5 : 11, tw = w - x0 - 11, cx = x0 + tw / 2, T = 21, S = N.small ? 27 : 0, D = N.of > 1 || N.k != null ? 13 : 5, tmp = document.createElement('canvas').getContext('2d'), ask = (s, z, most, hh) => words(tmp, s, 0, 0, tw, hh, z, { most }); const lh = N.line ? Math.max(P ? P - 4 : 0, ask(N.line, 21, 3, 62)) : 0, sh = N.small ? ask(N.small, 12.4, 2, S) : 0, tall = Math.min(h, 7 + T + 4 + lh + (sh ? sh + 4 : 0) + D + 6);
@@ -110,7 +119,7 @@ export class Wrist {
     return tall; }
   // the watch's own little screen: which step you're on, or how Nan is, or a sprig of holly
   small() {
-    const N = this.now, key = N ? (N.of > 1 ? `${N.step}/${N.of}` : 'i' + N.face) : 'u' + (this.ui.tiny ? this.ui.tiny() : ''); if (key === this.fkey) return; this.fkey = key; const cv = this.ftex.image, g = cv.getContext('2d'), w = 30, h = 34; g.setTransform(1, 0, 0, 1, 0, 0); g.scale(cv.width / w, cv.height / h); const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#1c2b22'); f.addColorStop(1, '#0d1611'); g.fillStyle = f; g.fillRect(0, 0, w, h);
-    if (N && N.of > 1) { g.fillStyle = '#fff6df'; V.fit(g, String(N.step), w / 2, h * 0.40, w - 8, 19, V.TEXT, 600); g.fillStyle = '#ffd27a'; V.fit(g, 'of ' + N.of, w / 2, h * 0.77, w - 6, 8, V.TEXT, 600); } else if (N && N.face && this.ui.face(g, w, h)) { /* Nan's face */ } else if (N) { g.fillStyle = '#ffd27a'; V.rr(g, 7, 7, 16, 20, 2.4); g.fill(); g.fillStyle = '#6b1a26'; for (let i = 0; i < 4; i++) g.fillRect(9.6, 11 + i * 3.8, i === 3 ? 7 : 10.8, 1.5); } else if (!(this.ui.face && this.ui.face(g, w, h))) V.holly(g, w / 2, h * 0.62, 0.62);
+    const N = this.now, key = N ? (N.of > 1 ? `${N.step}/${N.of}` : 'i' + N.face + (N.mark ? N.mark.key || 'm' : '')) : 'u' + (this.ui.tiny ? this.ui.tiny() : ''); if (key === this.fkey) return; this.fkey = key; const cv = this.ftex.image, g = cv.getContext('2d'), w = 30, h = 34; g.setTransform(1, 0, 0, 1, 0, 0); g.scale(cv.width / w, cv.height / h); const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#1c2b22'); f.addColorStop(1, '#0d1611'); g.fillStyle = f; g.fillRect(0, 0, w, h);
+    if (N && N.mark) g.drawImage(N.mark, 2.5, 4.5, 25, 25); else if (N && N.of > 1) { g.fillStyle = '#fff6df'; V.fit(g, String(N.step), w / 2, h * 0.40, w - 8, 19, V.TEXT, 600); g.fillStyle = '#ffd27a'; V.fit(g, 'of ' + N.of, w / 2, h * 0.77, w - 6, 8, V.TEXT, 600); } else if (N && N.face && this.ui.face(g, w, h)) { /* Nan's face */ } else if (N) { g.fillStyle = '#ffd27a'; V.rr(g, 7, 7, 16, 20, 2.4); g.fill(); g.fillStyle = '#6b1a26'; for (let i = 0; i < 4; i++) g.fillRect(9.6, 11 + i * 3.8, i === 3 ? 7 : 10.8, 1.5); } else if (!(this.ui.face && this.ui.face(g, w, h))) V.holly(g, w / 2, h * 0.62, 0.62);
     this.ftex.needsUpdate = true; }
 }
