@@ -1,6 +1,0 @@
-cfa 0s python there after 0 s, cores 4
-cfa 541s [  10.3] hall built
-[ 538.5] done fling (660, 672, 3)
-cfa 541s back fling.npy 2661248
-cfa 541s done in 540 s
-cfa 541s no errors
