@@ -60,10 +60,11 @@ export class Lift {
   across() { const [a, b] = [...this.it.hands]; if (!a || !b) return 0; const l = a.i ? b : a, r = a.i ? a : b; return Math.atan2(r.palm.x - l.palm.x, r.palm.z - l.palm.z) - this.yaw; }
 
   // ---------------------------------------------------------------- and let go of
-  let(h, v) { if (this.props.it) return this.props.let(h, v); const I = this.it; if (!I) return false; const hard = v && Math.hypot(v.x, v.y, v.z) > 1.4; if (!hard && h && I.hands.size > 1 && I.hands.has(h)) { I.hands.delete(h); I.two = 0; return true; } this.it = null; const { o, w } = I, R = o.roll2; w.held = false; w.t = 0; w.fly = true;
+  // (own: how he's going himself, if he's off the ground: it goes with that as well)
+  let(h, v, own = null) { if (this.props.it) return this.props.let(h, v); const I = this.it; if (!I) return false; const hard = v && Math.hypot(v.x, v.y, v.z) > 1.4; if (!hard && h && I.hands.size > 1 && I.hands.has(h)) { I.hands.delete(h); I.two = 0; return true; } this.it = null; const { o, w } = I, R = o.roll2; w.held = false; w.t = 0; w.fly = true;
     if (!hard) { w.lay = true; w.vy = 0; return true; }
     // (what an arm does is a few metres a second: with this much behind it, it's three or four times that. Never at your own feet)
-    const k = this.xr ? 4 : 1, l = Math.hypot(v.x, v.z) * k, m = clamp(l, this.xr ? Math.min(7.5, l * 4) : 0, FAST) / Math.max(l, 1e-3), x = v.x * k * m, z = v.z * k * m, up = clamp(v.y * (this.xr ? 1.7 : 1), 2.6, 8), s = Math.sin(o.ry), c = Math.cos(o.ry), side = x * c - z * s, T = (up + Math.sqrt(up * up + 19.6 * Math.max(0.1, R.up))) / 9.8;
+    const k = this.xr ? 4 : 1, l = Math.hypot(v.x, v.z) * k, m = clamp(l, this.xr ? Math.min(7.5, l * 4) : 0, FAST) / Math.max(l, 1e-3), x = v.x * k * m + (own ? clamp(own.x, -12, 12) : 0), z = v.z * k * m + (own ? clamp(own.z, -12, 12) : 0), up = clamp(v.y * (this.xr ? 1.7 : 1), 2.6, 8), s = Math.sin(o.ry), c = Math.cos(o.ry), side = x * c - z * s, T = (up + Math.sqrt(up * up + 19.6 * Math.max(0.1, R.up))) / 9.8;
     const go = Math.hypot(x, z), turns = Math.abs(side) > 5 ? (T > 1.25 || go > 11 ? 1 : 0) : 0, to = -(Math.sign(side) || 1) * TAU * turns; w.vx = x; w.vz = z; R.go(up, (to - R.a) / T * (turns ? 0.97 : 1), side); w.lay = false; o.kw = clamp(I.spin * 0.6 + rnd(-0.35, 0.35), -3, 3); this.K.drift(o); o.kx = x; o.kz = z; o.up = R.up; o.slip = 1; sfx('whoosh', _p.set(o.x, 2, o.z), 1); this.say('car.throw', o); return true; }
   spin(k = 1) { const I = this.it; if (!I) return false; I.spin = clamp(I.spin + 9 * k, -11, 11); I.vy = 1.6; sfx('whoosh', _p.set(I.o.x, 2, I.o.z), 0.7); this.say('car.spin', I.o); return true; }
 
