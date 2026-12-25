@@ -1,8 +1,0 @@
-cbb 45s street 343 ms 140 draws 242399 triangles
-cbb 51s streetw 319 ms 143 draws 228571 triangles
-cbb 62s front 371 ms 352 draws 737296 triangles
-cbb 69s fronte 353 ms 353 draws 746152 triangles
-cbb 74s garden 267 ms 167 draws 439277 triangles
-cbb 82s gardenh 361 ms 336 draws 687144 triangles
-cbb 82s shaders 159 pictures 350
-cbb 82s PROBLEMS 1 warning sharper: strips could not be checked
