@@ -13,4 +13,4 @@ for f in sorted(glob.glob(S+'shots_%s*.txt'%k)):
 print(';'.join(L))
 P
 )
-cd $R && { [ "$ROOT" ] || python3 tools/stamp.py >/dev/null; }; DEV=${DEV:-quest} bash $S/far/far.sh draw $R fb_pics.js $O out=$O place=$P size=${SIZE:-1000x800} "shots=$SH" > $S/furnb/$O.log 2>&1; tail -3 $S/furnb/$O.log
+cd $R && { [ "$ROOT" ] || python3 tools/stamp.py >/dev/null; }; DEV=${DEV:-quest} bash $S/far/far.sh draw $R fb_pics.js $O out=$O place=$P size=${SIZE:-1000x800} seed=1 "shots=$SH" > $S/furnb/$O.log 2>&1; tail -3 $S/furnb/$O.log
