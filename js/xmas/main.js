@@ -241,7 +241,7 @@ player.eyeH = EYE; player.head.set(room.start.x, (room.floorAt ? room.floorAt(ro
 player.comfort = comfortNow();      // (the headset: how you walk, sat down or stood up, nothing swinging your view: vrcomfort.js)
 try { player.headBob = localStorage.getItem('xm_headbob') !== '0'; } catch (e) {}      // (HEAD BOB, in the pause menu: on unless turned off)
 { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.y = f0; player.floorY = f0; }
-const items = new ItemManager(scene, room);
+const items = new ItemManager(scene, room); items.halos.visible = false; items.updateHalos = () => {};      // (NO GLOW ROUND THE FOOD, in any game: the owner's rule. Only the one thing you're after is lit: what Nan wants, feednan.js Glow)
 { const before = scene.onBeforeRender; scene.onBeforeRender = function (r, sc, cam, ...a) { if (before) before.call(this, r, sc, cam, ...a); try { items.syncDraw(cam); } catch (e) {} }; }
 player.items = items;
 const physics = createPhysics(room);
