@@ -1,0 +1,7 @@
+// jn_remote.js LABEL : a start-up at Sandy Bay that picks up the telly's remote and presses it
+const L = require('./jc_lib.js');
+module.exports = async (o) => { const { log } = o; const pg = await L.open(o, { place: 'sandybay', mode: 'roam', me: 'tommy' }); pg.on('console', m => { if (/extras|telly/.test(m.text())) log('CON', m.text().slice(0, 400)); });
+  log(await pg.evaluate(async () => { for (let i = 0; i < 400 && !(XM.game.extras && XM.game.extras.by.telly && XM.game.extras.by.telly.hooks.length); i++) { await J.run(0.2); await J.w(60); } const T = XM.game.extras && XM.game.extras.by.telly; if (!T) return 'WRONG no telly';
+    const early = performance.getEntriesByType('resource').filter(q => /telly_[a-d]|telly_shows/.test(q.name)).length, P = XM.player; J.by(T.at.x + T.out.x * 2.4, T.at.z + T.out.z * 2.4, 0.05); await J.run(0.3); XM.game.loose.grab(T.hooks[0].e); await J.run(0.1); J.look(T.at); await J.run(0.1); J.btn('btn-eat', 'KeyE'); for (let i = 0; i < 200 && !T.s; i++) { await J.run(0.05); await J.w(30); } const one = T.s && T.s.id; await J.run(3); T.k = 0; J.btn('btn-eat', 'KeyE'); await J.run(1); const two = T.s && T.s.id; await J.run(3); XM.game.loose.drop(); await J.run(1);
+    return (one && two && one !== two && T.m.visible ? 'right ' : 'WRONG ') + JSON.stringify({ early, one, two, up: T.m.visible, traffic: !!(XM.traffic && XM.traffic.ready), extras: Object.keys(XM.game.extras.by).length }); }));
+};
