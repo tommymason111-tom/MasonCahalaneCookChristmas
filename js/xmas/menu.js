@@ -662,7 +662,13 @@ $('#set-version').textContent = 'v' + GAME_VERSION; $('#set-date').textContent =
 $('#set-updates').innerHTML = GAME_UPDATES.map(([v, list]) => `<div class="upd"><b>v${v}${when(v) ? ` <i>${when(v)}</i>` : ''}</b><ul>${list.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('');
 // the book of surprises (book.js), under PLAY: how many have been found
 const drawBook = () => { const c = inBook(); $('#btn-book em').textContent = `${c.n} of ${c.all}`; }; drawBook(); addEventListener('xm-book', drawBook); $('#btn-book').addEventListener('click', () => { blip(); openBook(); });
-const openSet = (on) => { $('#settings').hidden = !on; if (on) blip(); };
+const openSet = (on) => { $('#settings').hidden = !on; if (on) { drawNan(); blip(); } };
+// TALK TO NAN (nantalk.js): her switch in Settings. On unless you've said no, or turned it off. Turned on, the browser's asked about the microphone there and then (nanmic.js), if it's not been told
+const nanOn = () => { try { return !/^(0|no)$/.test(localStorage.getItem('xm_nanears') || ''); } catch (e) { return true; } }, drawNan = () => { const b = $('#set-nan'); b.classList.toggle('on', nanOn()); b.setAttribute('aria-checked', nanOn()); };
+drawNan(); addEventListener('xm-nanears', drawNan); $('#set-nan').addEventListener('click', async () => { const on = !nanOn(), t = $('#set-nan-say'); blip(); t.hidden = true; $('#set-nan').classList.toggle('on', on); let say = ''; try { say = await (await import('./nanmic.js')).flip(on); } catch (e) {} drawNan(); t.textContent = say; t.hidden = !say; });
+// (a headset's asked here, on the title, the once: from in there it can't be seen. A moment after everything's drawn, and nothing waits for the answer. Phones and computers are never asked till they go to talk to her)
+{ const T = $('#sc-title .panel'); if (/OculusBrowser|Quest/i.test(navigator.userAgent) && navigator.xr && !q.get('go')) setTimeout(() => { if ($('#sc-title').hidden || document.body.classList.contains('in-vr')) return; import('./nanmic.js').then(m => m.titleNote(T)).catch(() => {}); }, 1200);
+  if (/[?&]nan(check)?=/.test(location.search)) import('./nanmic.js').then(m => m.titleCheck(T)).catch(() => {}); }      // (?nan=, ?nancheck=1: nanmic.js)
 // (if it closed by itself last time: where it had got to, to copy and send)
 { const c = lastClosed(); if (c) { $('#set-closed').hidden = false; $('#set-closed').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(c.text); ok = true; } catch (e) {} if (!ok) { const t = $('#set-closed-text'); t.hidden = false; t.value = c.text; t.select(); } else $('#set-closed').textContent = '✓ Copied: paste it to Claude'; }); } }
 $('#cog').addEventListener('click', () => openSet(true));
