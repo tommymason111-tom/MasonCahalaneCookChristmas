@@ -1,0 +1,65 @@
+tld1 59s onBeforeRender function (r, sc, cam, ...a) { if (before) before.call(this, r, sc, cam, ...a); try { items.syncDraw(cam); } catch (e) {} }
+bg colour fog true env false
+things 330, never left out 104, lights 8, tops 220
+park | 50 | 151k | nc39 | live | park: streams:150 park: sea:27 park: trees:1024! park: trees, far:2! park: the far shore:144! park: the estuary:72! park: street names:236 park: sign posts:12 park: numbers:6!
+Group | 1 | 71k | nc0 |  | SkinnedMesh:70887s
+Group | 1 | 71k | nc0 |  | SkinnedMesh:70675s
+Group | 1 | 62k | nc0 |  | SkinnedMesh:62092s
+Group | 1 | 62k | nc0 |  | SkinnedMesh:61948s
+loose-batch | 1 | 50k | nc0 | live | loose-batch:50359b31
+stood | 1 | 46k | nc0 |  | stood:45858
+Group | 1 | 45k | nc0 |  | SkinnedMesh:45364s
+stood | 1 | 39k | nc0 |  | stood:38766
+Mesh | 1 | 39k | nc0 |  | Mesh:38720
+details things | 1 | 22k | nc0 |  | details things:22246
+Group | 8 | 21k | nc8 |  | l_handMeshNode:9043s! Mesh:1040t! Mesh:560! Mesh:572! Mesh:56! Mesh:26! r_handMeshNode:9043s! Mesh:1040t!
+door-batch | 1 | 18k | nc1 | live | door-batch:18242b32!
+stood | 1 | 16k | nc0 |  | stood:16055t
+Mesh | 1 | 16k | nc0 |  | Mesh:15560
+Mesh | 1 | 15k | nc0 |  | Mesh:15168
+loose-batch | 1 | 15k | nc0 | live | loose-batch:15024b20
+Mesh | 1 | 14k | nc0 |  | Mesh:13840
+details things | 1 | 13k | nc0 |  | details things:13452
+stood | 1 | 13k | nc0 |  | stood:12539
+Mesh | 1 | 12k | nc0 |  | Mesh:12420
+stood | 1 | 12k | nc0 |  | stood:11756
+stood | 1 | 12k | nc0 |  | stood:11752
+Mesh | 1 | 10k | nc0 |  | Mesh:9812
+stood | 1 | 9k | nc0 |  | stood:9217
+stood | 1 | 9k | nc0 |  | stood:8694
+windy indoor 0,-1 | 1 | 8k | nc0 |  | windy indoor 0,-1:8064
+Mesh | 1 | 8k | nc0 |  | Mesh:8060
+Mesh | 1 | 8k | nc0 |  | Mesh:7864
+stood | 1 | 8k | nc0 |  | stood:7772
+stood | 1 | 8k | nc0 |  | stood:7710
+park ground | 1 | 6k | nc0 |  | park ground:6232
+stood | 1 | 6k | nc0 |  | stood:6180
+stood | 1 | 6k | nc0 |  | stood:6162
+stood | 1 | 6k | nc0 |  | stood:5866
+stood | 1 | 6k | nc0 |  | stood:5756
+park ground | 1 | 6k | nc0 |  | park ground:5690
+park ground | 1 | 5k | nc0 |  | park ground:5392
+stood | 1 | 5k | nc0 |  | stood:5246
+stood | 1 | 4k | nc0 |  | stood:4096
+door-batch | 1 | 4k | nc1 | live | door-batch:3960b27!
+details things | 1 | 4k | nc0 |  | details things:3954
+park ground | 1 | 4k | nc0 |  | park ground:3654
+stood | 1 | 3k | nc0 |  | stood:3481
+loose-batch | 1 | 3k | nc0 | live | loose-batch:3274b4t
+loose-batch | 1 | 3k | nc0 | live | loose-batch:3240b5
+details vc:all | 1 | 3k | nc0 |  | details vc:all:2684
+Group | 2 | 2k | nc0 |  | Mesh:1028+ Mesh:1257t
+Group | 2 | 2k | nc0 |  | Mesh:1028+ Mesh:1257t
+Group | 2 | 2k | nc0 |  | Mesh:1028+ Mesh:1257t
+Group | 2 | 2k | nc0 |  | Mesh:1028+ Mesh:1257t
+Group | 8 | 2k | nc0 |  | Mesh:476 Mesh:288 Mesh:288 Mesh:288 Mesh:288 Mesh:288 Mesh:176 Mesh:176
+windy stood | 1 | 2k | nc0 |  | windy stood:2142
+Group | 2 | 2k | nc0 |  | Mesh:2016+ Mesh:8
+Group | 1 | 2k | nc0 |  | Mesh:2016
+food batch | 1 | 2k | nc1 |  | food batch:2016!
+Group | 3 | 2k | nc3 |  | Mesh:960! Mesh:992t! Sprite:2t!
+car ecosport | 1 | 2k | nc1 | live | Mesh:1712!
+car bmw | 1 | 2k | nc1 | live | Mesh:1710!
+Group | 2 | 2k | nc0 |  | Mesh:1420+ Mesh:288t
+walls true true,true,35
+tld1 59s no errors
