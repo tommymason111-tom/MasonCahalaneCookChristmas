@@ -11,3 +11,25 @@ y2 18s never answered: joan.glb
 y2 24s   says gave up on joan.lo.tex
 y2 25s   says gave up on joan.glb
 y2 26s never answered: joan.lo.tex
+y2 26s never answered: joan.glb
+y2 33s   says gave up on joan.lo.tex
+y2 33s   says gave up on joan.glb
+y2 36s   says ready-made pictures Error: gone quiet: ./assets/family/astc/joan.lo.tex
+    at http://localhost:46131/js/line.js?v=cd49f8177c:46:266
+y2 36s never answered: joan.glb
+y2 39s   says the door: open without waiting any longer for people
+y2 43s   says gave up on joan.glb
+y2 43s never answered: joan.glb
+y2 44s   says the door: open without waiting any longer for people
+y2 44s karen:tewkes:hangry (got ready: sandybay): IN after 32.9 s, 0 there; 0 shaders
+y2 44s    bulbs: 0:0 2962:0.29 3008:0.3 3116:0.42 3816:0.6
+y2 44s    CARD-play -5251 | CARD-karen -3598 | atlas -2744 | spawns -2389 | photos -2186 | CARD-tewkes -1984 | level -477 | CARD-hangry -399 | go -231 | atlas 2927 | spawns 3015 | photos 3109 | light 3784 | warmup 3785 | family-ahead 3785 | details 3785 | warm-tex 6941 | warm-refl 15522 | warm-geo 15522 | warm-frame 17188 | made 22292 | waiting 22292 | chosen 22292 | family 22311 | in-joan 22312 | ready 27547 | vr-frame 32820
+y2 47s    3 s later: 0 there, all in: false
+y2 48s PROBLEMS 15 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning gave up on joan.lo.tex
+   warning gave up on joan.glb
+   warning the house: on without waiting for joan
+   warning ready-made pictures Error: gone quiet: ./assets/family/astc/joan.lo.tex
+    at http://localhost:46131/js/line.js?v=cd49f8177c:46:266
+   warning the door: open without waiting any longer for people
