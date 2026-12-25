@@ -1,0 +1,40 @@
+NF4 40s 0.0     POP BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you.
+NF4 40s 0.7  Fennel: Aaah! You came out of the COATS!  [voice 2.85]
+NF4 40s 3.7  Fennel: I'm Fennel! Quick, have you got warm hands? The Snow Queen's FROZEN our lamp. Give it a rub!  [voice 5.36]
+NF4 40s 5.1     POP WARM UP THE LAMP! | Walk up to the frozen lamp post, or tap it
+NF4 40s 5.9     (tap the lamp: true)
+NF4 40s 5.9  *** LAMP
+NF4 40s 6.3  Fennel: You did it! You DID it!  [voice 2.53]  CUTS IN by 2.7
+NF4 40s 9.0  Bramble: Ooh, the lamp's LIT! Bert! BERT! We've got company!  [voice 3.89]
+NF4 40s 13.0  *** sledge comes
+NF4 40s 13.0  Bert: Evening! Watch this. Best tail in the wood, this.  [voice 3.29]
+NF4 40s 16.4  Fennel: Shh! Bells. Oh no. It's HER.  [voice 3.19]
+NF4 40s 19.7  The Snow Queen: WHO... lit... that LAMP?  [voice 2.53]
+NF4 40s 22.3  The Snow Queen: YOU! With the warm hands! Did you even wipe your FEET?  [voice 4.05]
+NF4 40s 26.5  The Snow Queen: Right! That's it. MORE SNOW! Snow until EASTER!  [voice 4.36]
+NF4 40s 30.9  *** SNOWBALLS
+NF4 40s 30.9     POP SNOWBALL FIGHT! | Tap the Snow Queen to throw one at her
+NF4 40s 30.9  Fennel: SNOWBALLS! Get her, get her, get her!  [voice 2.51]
+NF4 40s 32.8     you hit The Snow Queen
+NF4 40s 32.8  The Snow Queen: Ow! My HAIR!  [voice 2.43]  CUTS IN by 0.6
+NF4 40s 33.7     you hit The Snow Queen
+NF4 40s 34.7     you hit The Snow Queen
+NF4 40s 35.3  Bert: Ha ha! Bullseye!  [voice 1.96]
+NF4 40s 36.6  *** ROAR
+NF4 40s 38.9  The Snow Queen: Oh no. It's HIM. And I'd only just DONE the snow! Drive on. DRIVE ON!  [voice 5.75]
+NF4 40s 42.2  *** sledge goes
+NF4 40s 49.7  The Lion: Good evening, Tommy. Don't mind her. Nobody sent her a card.  [voice 4.86]
+NF4 40s 54.6  The Lion: You lit the lamp. Now, finish the job. Put your hand on my mane.  [voice 5.46]
+NF4 40s 56.2     POP STROKE THE LION | Tap his mane, or walk right up to him
+NF4 40s 56.6     (stroke the lion: true)
+NF4 40s 57.4  *** BLOOM
+NF4 40s 59.0  The Lion: There. You see? You did that. Not me.  [voice 3.89]  CUTS IN by 1.1
+NF4 40s 63.0  Bramble: Don't let your dinner go cold, pet! They'll be wondering where you are!  [voice 3.37]
+NF4 40s 66.5     POP MERRY CHRISTMAS FROM THE WOOD! | Stay and chat, or throw some more snowballs. Home is back through the wardrobe
+NF4 40s 66.5  Fennel: Merry Christmas, TOMMY! Come back soon!  [voice 3.03]
+NF4 40s 70.2  Bert: Fish pie, anybody?  [voice 1.25]
+NF4 40s 70.6     POP HOME AGAIN! | You've still got snow on your shoes
+NF4 40s 70.6     POP Teddy's onto something! | Follow his nose...
+NF4 40s 70.6  --- home: on false sounds held 0/0
+NF4 40s {"t":0,"pics":10,"bad":[],"raw":61,"live":true,"first":{"secs":70.6,"avg":1.19,"worst":57.8,"over12":4,"done":true,"rest":true,"keptDecoded":9},"sounds":{"rustle":2,"det:rustle":9,"notify":4,"det:windchime":4,"wood:through":1,"wood:bleat":1,"wood:f1":1,"gust":7,"crunch":163,"wood:f2":1,"det:gull":4,"wood:lampon":1,"wood:ice":1,"wood:f14":1,"hatch":1,"wood:m1":1,"det:squeak":4,"det:wings":6,"wood:b1":1,"det:tinkle":77,"det:chimeRod":48,"det:robin":3,"thwack":1,"land":1,"wood:sledge":1,"wood:f5":1,"wood:q1":1,"wood:q2":1,"wood:q3":1,"wood:blizzard":2,"wood:f6":1,"throw":6,"wood:splat":6,"wood:q4":1,"wood:b3":1,"wood:roar":1,"wood:snort":1,"wood:snowfall":3,"wood:q7":1,"wood:flee":1,"det:bark":1,"wood:l1":1,"wood:l2":1,"wood:rumble":1,"wood:bloom":1,"wood:l4":1,"wood:m3":1,"wood:f7":1,"det:plane":1,"det:foghorn":1,"wood:b7":1,"det:creak":1,"bark":2,"det:tick":5,"det:drip":1}}
+NF4 40s PROBLEMS 1 warning sharper: strips could not be checked
