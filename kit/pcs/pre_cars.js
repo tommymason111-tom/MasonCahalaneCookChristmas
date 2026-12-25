@@ -1,0 +1,1 @@
+(() => { const D = XM.driving; window.HIDE = (off) => { if (D) for (const c of D.cars) if (XM.room.park ? true : c.z > 7.5) off(c.group); }; return D ? D.cars.map(c => [c.id, +c.x.toFixed(1), +c.z.toFixed(1)]) : 0; })()
