@@ -1,2 +1,0 @@
-co_narnia 24s {"hall":{"avg":2.936,"mid":2.7,"p95":4.9,"p99":7.7,"worst":19.9},"wood":{"avg":0.527,"mid":0.5,"p95":0.9,"p99":1.7,"worst":23.2},"done":true,"calls":24,"tris":356682,"geo":414,"tex":242,"prog":131}
-co_narnia 24s PROBLEMS 1 warning sharper: strips could not be checked
