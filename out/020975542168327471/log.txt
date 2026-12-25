@@ -1,8 +1,0 @@
-hrstrong2 56s ahead {"warmed":"done","ms":26162,"textures":[347,388],"sky":true}
-hrstrong2 57s on ["mighty",926,"effects 0, solid 1, moves 215, suit 675, pictures 909","walls ready true"]
-hrstrong2 57s stamp {"a":[null,0,0],"b":[0.8833333333333344,0,10],"lit":true,"grounded":true,"at":[0.5,2.3,-4.1]}
-hrstrong2 58s punch [[15,0,1,true]]
-hrstrong2 69s car {"best":{"x":-13.4485,"z":3.9,"yaw":-1.5707963267948966,"free":true},"id":"captur","held":true,"up":1.77}
-hrstrong2 74s throw {"holding":false,"flew":1.6,"holes":0,"backTo":0,"off":null}
-hrstrong2 75s again ["sunny",1090,"effects 33, solid 33, moves 406, suit 584, pictures 1070"]
-hrstrong2 75s no errors
