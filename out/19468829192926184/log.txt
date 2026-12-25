@@ -1,0 +1,10 @@
+a7.2 20s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":162}
+a7.2 41s v sheds draws 207 triangles 582910 
+a7.2 48s v back draws 345 triangles 1032473 
+a7.2 51s v wall draws 299 triangles 931481 
+a7.2 55s v steps draws 345 triangles 1029363 
+a7.2 58s v next draws 135 triangles 347438 
+a7.2 61s v pebble draws 238 triangles 780599 
+a7.2 64s v over draws 140 triangles 465450 
+a7.2 64s memory {"geometries":507,"textures":378}
+a7.2 64s PROBLEMS 1 warning sharper: strips could not be checked
