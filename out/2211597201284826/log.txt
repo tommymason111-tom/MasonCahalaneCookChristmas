@@ -1,0 +1,4 @@
+plb1 10s hero there 0 ms, warmed undefined
+plb1 11s SAYS sharper: strips could not be checked
+plb1 50s warm 40012 ms going
+plb1 63s first mighty suit 4481 ms, first power 4589 ms (effects 218, solid 219, moves 1030, suit 1797, pictures 4392)
