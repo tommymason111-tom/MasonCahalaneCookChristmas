@@ -1,0 +1,14 @@
+sm8t 9s new SAYS sharper: strips could not be checked
+sm8t 78s new in, s 71 on mighty, warmed done, waited 7 s, shaders 226, tier undefined, raid true army true
+sm8t 78s roof 115 slopes, {"walls":534,"near":48,"roofs":115,"over":14,"from":86,"asked":304,"hid":118,"ready":true}
+sm8t 83s roof on go 1: 95 pictures, all 20.50, 1 in 20 over 29.10, slopes in use at the end 14
+sm8t 89s roof off go 1: 106 pictures, all 18.80, 1 in 20 over 26.50, slopes in use at the end 0
+sm8t 94s roof off go 2: 117 pictures, all 17.70, 1 in 20 over 25.60, slopes in use at the end 0
+sm8t 100s roof on go 2: 124 pictures, all 17.00, 1 in 20 over 21.70, slopes in use at the end 14
+sm8t 105s roof on go 3: 123 pictures, all 16.60, 1 in 20 over 23.20, slopes in use at the end 14
+sm8t 110s roof off go 3: 123 pictures, all 16.50, 1 in 20 over 20.60, slopes in use at the end 0
+sm8t 116s roof off go 4: 116 pictures, all 18.80, 1 in 20 over 24.10, slopes in use at the end 0
+sm8t 121s roof on go 4: 108 pictures, all 19.80, 1 in 20 over 26.80, slopes in use at the end 14
+sm8t 121s ROOF off: 462 pictures | game 6.30 drawing 11.40 all 17.90, 1 in 20 over 24.40, most 38.60 | 416 draws, 1587k triangles
+sm8t 121s ROOF on: 450 pictures | game 6.20 drawing 11.80 all 18.20, 1 in 20 over 25.60, most 61.00 | 413 draws, 1574k triangles
+sm8t 121s PROBLEMS 1 warning sharper: strips could not be checked

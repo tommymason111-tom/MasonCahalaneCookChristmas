@@ -1,0 +1,4 @@
+fs1 57s ready on mighty powers true broke false
+fs1 57s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 1, first winnie, teddy true, crowds none
+fs1 74s ready sunny, neighbours winnie
+fs1 75s sun ball winnie: 2 pieces, off at uLegL
