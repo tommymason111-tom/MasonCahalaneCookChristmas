@@ -1,2 +1,0 @@
-xrS 35s ["xr true",{"n":40,"tilt":0,"yawPerSec":1.68,"nudgeCm":2.1,"nudgeStepCm":0.53,"worstIn":0,"stuck":0,"msMean":0.26,"msMost":8,"over8":0,"of":4040,"knocks":483,"live":9,"pulses":0},"after 0"]
-xrS 35s no errors
