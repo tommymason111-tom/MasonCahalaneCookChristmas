@@ -1,7 +1,0 @@
-Mold1 30s first load: most 1305 MB at 5.1s (page 628, gpu 489, net 72, browser 102); page alone most 628, gpu 489; at the end 1305 (page 628)
-Mold1 30s first play: most 3109 MB at 19.3s (page 822, gpu 1922, net 96, browser 249); page alone most 822, gpu 1922; at the end 2954 (page 667)
-Mold1 30s ready 5154 all in 5325
-Mold1 62s second load: most 1303 MB at 3.3s (page 578, gpu 494, net 101, browser 109); page alone most 720, gpu 494; at the end 1303 (page 578)
-Mold1 62s second play: most 2992 MB at 15.4s (page 801, gpu 1868, net 82, browser 226); page alone most 801, gpu 1868; at the end 2961 (page 783)
-Mold1 62s ready 3339 all in 3472
-Mold1 62s PROBLEMS 1 warning sharper: strips could not be checked
