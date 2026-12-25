@@ -1,0 +1,55 @@
+holdsb 43s things 56 bad []
+holdsb 43s TWO a cushion|0.38,0.37,0.18
+holdsb 43s TWO a cushion|0.18,0.37,0.38
+holdsb 43s TWO a present|0.35,0.39,0.34
+holdsb 43s TWO a present|0.30,0.23,0.24
+holdsb 43s TWO a present|0.37,0.14,0.27
+holdsb 43s TWO a present|0.47,0.18,0.35
+holdsb 43s TWO a present|0.41,0.20,0.19
+holdsb 43s TWO a present|0.23,0.29,0.22
+holdsb 43s TWO a present|0.22,0.36,0.22
+holdsb 43s TWO a present|0.37,0.28,0.29
+holdsb 43s TWO a cream sherpa jacket|0.34,0.09,0.30
+holdsb 43s TWO a pink corduroy cushion|0.48,0.43,0.27
+holdsb 43s shaft | a spade | 171x1000x40 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0,0.5998,0],"r":0.0191}
+holdsb 43s shaft | a rake | 413x1243x54 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0008,0.7458,-0.0066],"r":0.0179}
+holdsb 43s shaft | a garden fork | 181x1000x30 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0,0.6,0],"r":0.0146}
+holdsb 43s wrap | the carriage clock | 95x149x52 | {"axis":[0,-1,0],"up":[0,0,1],"at":[0,0.0747,-0.0232],"r":0.004}
+holdsb 43s wrap | a little snowman | 144x131x75 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0675,0.0535,-0.002],"r":0.0058,"on":0.002}
+holdsb 43s wrap | a little Santa | 99x132x68 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0394,0.0646,0.0086],"r":0.0058,"on":0.002}
+holdsb 43s wrap | a pillar candle | 75x149x75 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0,0.0751,0],"r":0.0373}
+holdsb 43s hold | a vase of flowers | 353x399x237 | {"palm":1,"up":[0,1,0],"fwd":[0,0,1],"at":[0.001,0,-0.0009]}
+holdsb 43s edge | Max (photo) | 240x308x153 | {"card":0.026,"up":[0,1,0],"front":[0,0,1],"at":[0.1202,-0.0308,0.0634]}
+holdsb 43s edge | Grandad (photo) | 240x305x136 | {"card":0.026,"up":[0,1,0],"front":[0,0,1],"at":[0.12,-0.0305,0.0549]}
+holdsb 43s edge | Archie (photo) | 241x308x151 | {"card":0.026,"up":[0,1,0],"front":[0,0,1],"at":[0.1203,-0.0308,0.0623]}
+holdsb 43s wrap | a mug | 123x101x90 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0554,0.0681,0],"r":0.0058,"on":0.002}
+holdsb 43s wrap | a bottle | 74x300x74 | {"axis":[0,-1,0],"up":[0,0,1],"at":[0,0.1125,0],"r":0.0371}
+holdsb 43s wrap | a glass | 86x140x86 | {"axis":[0,-1,0],"up":[0,0,1],"at":[0,0.07,0],"r":0.043}
+holdsb 43s palm | the TV remote | 48x16x190 | {"lay":1,"axis":[0,0,1],"up":[0,1,0],"at":[0,0.008,0.0228]}
+holdsb 43s palm | the other remote | 48x16x190 | {"lay":1,"axis":[0,0,1],"up":[0,1,0],"at":[0,0.008,0.0228]}
+holdsb 43s palm | a phone | 77x11x160 | {"lay":1,"axis":[0,0,1],"up":[0,1,0],"at":[0,-0.0017,-0.0608]}
+holdsb 43s wrap | a mosaic candle lamp | 90x150x90 | {"axis":[0,-1,0],"up":[0,0,1],"at":[0,0.0563,0],"r":0.045}
+holdsb 43s handle | Nan's kettle | 212x259x157 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[-0.0201,0.2524,0],"r":0.008}
+holdsb 43s wrap | a bottle of cola | 66x235x66 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0,0.088,0],"r":0.0328}
+holdsb 43s wrap | the washing-up liquid | 86x220x50 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0368,0.0701,0],"r":0.0058,"on":0.002}
+holdsb 43s wrap | a bottle of milk | 94x250x95 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0,0.0936,0.0452],"r":0.004}
+holdsb 43s wrap | a carton of orange juice | 76x240x82 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0,0.0901,0.0001],"r":0.038}
+holdsb 43s flat | the leftover turkey | 230x88x230 | {"palm":1,"up":[0,1,0],"fwd":[0,0,1],"at":[0,0,0]}
+holdsb 43s edge | the chopping board | 380x16x260 | {"under":1,"up":[0,1,0],"fwd":[0,0,1],"at":[0,0,-0.13],"t":0.016}
+holdsb 43s flat | a slice of cake | 170x101x170 | {"palm":1,"up":[0,1,0],"fwd":[0,0,1],"at":[0,0,0]}
+holdsb 43s handle | Jimmy's trainers (size 13) | 254x118x320 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[0,0.0885,-0.1341],"r":0.007}
+holdsb 43s hanger | Nan's black puffer coat | 494x720x118 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[0,0.6998,0.0023],"r":0.008}
+holdsb 43s hanger | a red mac | 492x950x100 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[0.0008,0.9297,0.0019],"r":0.008}
+holdsb 43s hanger | a camel coat | 489x1150x113 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[0,1.1298,0.0086],"r":0.008}
+holdsb 43s hanger | a grey jacket | 484x780x101 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[0.0015,0.7598,0.0043],"r":0.008}
+holdsb 43s hanger | a navy coat | 484x920x108 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[-0.0002,0.8998,0.008],"r":0.008}
+holdsb 43s handle | a pair of UGG-style boots | 228x168x265 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[0,0.1552,-0.1125],"r":0.007}
+holdsb 43s handle | a pair of white trainers | 220x98x270 | {"hang":1,"axis":[1,0,0],"up":[0,1,0],"at":[0,0.0771,-0.1131],"r":0.007}
+holdsb 43s wrap | a bottle of shampoo | 93x220x52 | {"axis":[0,-1,0],"up":[0,0,1],"at":[0,0.0825,0],"r":0.0258}
+holdsb 43s wrap | a bottle of conditioner | 69x200x42 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0283,0.0679,0],"r":0.0058,"on":0.002}
+holdsb 43s wrap | a bottle of bubble bath | 92x230x50 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0398,0.0718,0],"r":0.0058,"on":0.002}
+holdsb 43s wrap | a bottle of body wash | 90x210x50 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0.0389,0.0729,0],"r":0.0058,"on":0.002}
+holdsb 43s wrap | a candle in a jar | 80x90x80 | {"axis":[0,-1,0],"up":[1,0,0],"at":[0,0.0452,0],"r":0.04}
+holdsb 43s edge | a book | 150x30x210 | {"under":1,"up":[0,1,0],"fwd":[1,0,0],"at":[-0.0749,0,0],"t":0.03}
+holdsb 43s handle | Sophie's hairdryer | 220x218x77 | {"axis":[-1,0,0],"up":[0,1,0],"at":[-0.044,0.1821,-0.0001],"r":0.0294}
+holdsb 43s no errors
