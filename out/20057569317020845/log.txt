@@ -1,1 +1,3 @@
 ny_b2 31s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":158}
+ny_b2 49s h tw_step draws 214 triangles 583493 mid 214,583501 {"walls":534,"near":48,"from":81,"asked":111,"hid":15,"ready":true}
+ny_b2 49s v tw_step draws 113 triangles 206490 
