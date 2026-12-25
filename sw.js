@@ -73,7 +73,7 @@ self.addEventListener('fetch', (e) => {
     if (rel.startsWith('assets/') && !req.headers.has('range')) {
       e.respondWith((async () => {
         await manP; const k = keyOf(u); if (!k) return fetch(req);
-        if (coming.has(k.key)) await Promise.race([coming.get(k.key).catch(() => {}), new Promise(r => setTimeout(r, 4000))]);      // (not for ever: if that one's stuck, it's fetched)
+        if (coming.has(k.key)) await coming.get(k.key).catch(() => {});
         const c = await caches.open(ASSETS), hit = await have(c, k.key), pack = PACK.test(rel); if (hit) { if (pack) e.waitUntil(c.delete(k.key)); return hit; }
         const res = await fetch(req);
         if (!pack && res.ok && res.type === 'basic') { const copy = res.clone(), p = store(c, u, k, copy).catch(() => {}).then(() => { if (coming.get(k.key) === p) coming.delete(k.key); }); coming.set(k.key, p); e.waitUntil(p); }
