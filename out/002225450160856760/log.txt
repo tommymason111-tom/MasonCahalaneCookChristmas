@@ -1,0 +1,4 @@
+cap11 33s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:60079","ecosport:true:65390","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
+cap11 68s sun {"out":[[0.9998212204525366,"0.11,0.02,-0.99"],[1,"0.2,0.02,-0.98"]],"beaming":true,"what":"pc-car-4","L":[{"id":"pc-car-4","dose":2.29,"slot":0,"o":true,"C":true,"halves":["-19.1,0.28,10.33","-18.12,0.48,9.89"],"up":false,"flat":0,"segs":287,"many":["6537+24654","1662+37683"]}],"hit":["pc-car-4",2.93],"top":1206,"count":{"cut":1,"up":0,"worst":4.910995476956799},"progs":226}
+cap11 68s back {"L":0,"live":0,"traffic":0,"parked":["captur,,false,true,true","ecosport,,false,true,true","juke,,false,true,true","bmw,,false,true,true"]}
+cap11 68s no errors
