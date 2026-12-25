@@ -5,3 +5,8 @@ rl7 8s   says 8.1 sharper: strips could not be checked
 rl7 12s last card at 11.7 s, 61.9 MB
 rl7 13s   never answered 13.2 http://localhost:41283/assets/family/astc/lisa.lo.tex
 rl7 14s   never answered 13.4 http://localhost:41283/assets/family/astc/lisa.glb
+rl7 102s NOT in after 90 s: STUCK, 101.4 MB
+rl7 102s steps menu-done -4.9, models-in -4.9, hall -4.6, hall-made -3.8, hall-hands -1.0, hall-up -0.0, vr-click 0.0, vr-session 0.0, hall-all 0.2, level 1.1, go 3.6, level 6.2, level 10.9, atlas 13.4, spawns 13.5, photos 13.6, light 14.4, warmup 14.4, warm-tex 17.9, warm-refl 20.3, warm-geo 20.3, warm-frame 21.8, family 21.9, in-joan 21.9, ready 21.9, in-lisa 22.1, in-tommy 62.2
+rl7 102s still coming: http://localhost:41283/assets/family/astc/lisa.lo.tex, http://localhost:41283/assets/family/astc/lisa.glb
+rl7 102s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
