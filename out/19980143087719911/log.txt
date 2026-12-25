@@ -1,0 +1,9 @@
+cupick 140s 
+the rack's four found: 184+115, 184+115, 184+115, 184+115   {38 ms}
+1 m: 1.07 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true   {19 ms}
+2 m: 1.96 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true   {20 ms}
+3 m: 3.18 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true   {28 ms}
+touched it 13 cm off, five places along it, both hands, both buttons   {38 ms}
+one out of the rack and back again, all four, from 1.5 and 3 m   {18 ms}
+57 of 57 right; slowest picture after the start 18.4 ms, average 6.7   {18 ms}
+cupick 140s PROBLEMS 1 warning sharper: strips could not be checked
