@@ -1,0 +1,3 @@
+fz_11 16s start {"i":0,"t":"Get the big round gin glass","lab":"PICK IT UP","k":0,"full":0,"held":null,"yaw":1.38,"px":[1595.3,296.2,1],"drag":false,"line":false}
+fz_11 16s glass taken by a tap {"i":0,"t":"Stand it on the black mat","lab":"PUT IT DOWN","k":0,"full":0,"held":"glass","yaw":1.38,"px":[-127.5,383.2,1],"drag":false,"line":false}
+fz_11 16s and put down {"i":1,"t":"Get some ice with the ice scoop","lab":"PICK IT UP","k":0,"full":0,"held":null,"yaw":1.38,"px":[-128.6,422,1],"drag":false,"line":false}
