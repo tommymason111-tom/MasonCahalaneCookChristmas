@@ -178,8 +178,10 @@ export class Taps {
   can(H, ok) { const U = H.U; if (U.T.round) for (const p of U.round || (U.round = U.T.round.map(q => V().fromArray(q).applyMatrix4(U.M)))) if (ok(p)) return true; return ok(H.w) || ok(H.U.mid) || ok(_e.copy(H.w).setY(H.w.y + 0.12)) || ok(_e.copy(H.w).setY(H.w.y + 0.25)); }
   // ---------------------------------------------------------------- hands, in a headset (reach.js asks)
   offer(R, h, ptr, o, d, wall, was) {
-    for (const U of this.all) { if (U.away || U.mid.distanceToSquared(o) > 12) continue; for (const H of U.H) { const gap = H.w.distanceTo(h.pos); let c = 1e9, near = false; if (gap < NEAR) { c = gap / NEAR * 0.42; near = true; }
-      if (ptr) { _a.subVectors(H.w, o); const al = _a.dot(d); if (al > 0.05 && al < 2.6 && (al < wall + 0.05 || U.T.round)) { const off = Math.sqrt(Math.max(0, _a.lengthSq() - al * al)), tol = 0.07 + al * 0.035; if (off < tol) c = Math.min(c, off / tol * 0.45 + al * 0.06); } }
+    // (on plain numbers, as reach.js does it: every tap in the house is asked, for each hand, every picture)
+    const ox = o.x, oy = o.y, oz = o.z, dx = d.x, dy = d.y, dz = d.z, hx = h.pos.x, hy = h.pos.y, hz = h.pos.z, all = this.all;
+    for (let i = 0; i < all.length; i++) { const U = all[i]; if (U.away) continue; const mx = U.mid.x - ox, my = U.mid.y - oy, mz = U.mid.z - oz; if (mx * mx + my * my + mz * mz > 12) continue; for (let j = 0; j < U.H.length; j++) { const H = U.H[j], w = H.w, gx = w.x - hx, gy = w.y - hy, gz = w.z - hz, gap = Math.sqrt(gx * gx + gy * gy + gz * gz); let c = 1e9, near = false; if (gap < NEAR) { c = gap / NEAR * 0.42; near = true; }
+      if (ptr) { const ax = w.x - ox, ay = w.y - oy, az = w.z - oz, al = ax * dx + ay * dy + az * dz; if (al > 0.05 && al < 2.6 && (al < wall + 0.05 || U.T.round)) { const off = Math.sqrt(Math.max(0, ax * ax + ay * ay + az * az - al * al)), tol = 0.07 + al * 0.035; if (off < tol) c = Math.min(c, off / tol * 0.45 + al * 0.06); } }
       if (c > 1e8) continue; if (H === was) c -= 0.12; R.put('tap', H, H, c, gap, near); } } }
   take(h, H, near) {
     this.wake(); H.U.t = 0; h.pulse(0.6, 40); if (!near) { this.press(H, true); return; }
@@ -196,7 +198,7 @@ export class Taps {
       if (H.as === 'temp' && !o.on && H.tu > 0.15) { const F = H.U.H.find(q => q.as === 'flow'); if (F && F.tu < 0.05) F.tu = 1; } if (!o.on && this.running(H.U)) { o.on = true; this.started(H.U); } H.u = H.tu; H.v = H.tv; }
     if (h.grabbing && h.tracked && !off && h.pos.distanceTo(H.w) < 0.6) return;
     h.door = null; H.U.held = Math.max(0, H.U.held - 1); h.pulse(0.3, 25); if (!o.moved || (o.t < 0.3 && o.far < 0.03)) { H.tu = o.u0; H.tv = o.v0; this.press(H, true); } else if (H.tu < 0.12) { H.tu = 0; H.tv = 0; } }
-  unlit() { for (const U of this.all) for (const H of U.H) if (H.lit) { H.lit = 0; if (H.cut) H.cut.over.visible = false; } }
+  unlit() { const A = this.all; for (let i = 0; i < A.length; i++) { const L = A[i].H; for (let j = 0; j < L.length; j++) { const H = L[j]; if (H.lit) { H.lit = 0; if (H.cut) H.cut.over.visible = false; } } } }
   light(H) { H.lit = 1; if (H.cut) H.cut.over.visible = true; }
 
   // ---------------------------------------------------------------- a picture's worth

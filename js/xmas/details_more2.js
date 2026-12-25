@@ -22,6 +22,7 @@ import { anchors, spot } from './details_more1.js';
 import { cardArt, cardInside } from './details_25b.js';
 import { steamer } from './details_fx.js';
 
+const NONE = [];
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
 const glowMat = (c, o = 1) => new THREE.MeshBasicMaterial({ map: blobGlow(), color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
 const flameTex = (() => { let t = null; return () => t || (t = ownTex(32, 64, (g, w, h) => { const gr = g.createRadialGradient(16, 44, 1, 16, 38, 22); gr.addColorStop(0, 'rgba(255,255,230,1)'); gr.addColorStop(0.3, 'rgba(255,200,80,0.95)'); gr.addColorStop(0.7, 'rgba(255,120,20,0.5)'); gr.addColorStop(1, 'rgba(255,80,0,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(16, 2); g.quadraticCurveTo(30, 40, 16, 62); g.quadraticCurveTo(2, 40, 16, 2); g.fill(); })); })();
@@ -74,7 +75,8 @@ export function buildMore2(D, run) {
     for (let i = 0; i < N; i++) { P[i * 3] = (R() - 0.5) * 0.05; P[i * 3 + 1] = 0.042 + R() * 0.004; P[i * 3 + 2] = (R() - 0.5) * 0.05; } geo.setAttribute('position', new THREE.BufferAttribute(P, 3));
     const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.0035, sizeAttenuation: true })); g.add(pts); g.traverse(o => { o.userData.details = true; });
     let swirl = 0; const C = new THREE.Vector3(s.x, s.y + 0.075, s.z), GL = D.game.globe = { g, C, mid: () => g.localToWorld(C.set(0, 0.075, 0)), shake() { swirl = 2.5; for (let i = 0; i < N * 3; i++) V[i] += (Math.random() - 0.5) * 0.15; D.snd('tinkle', C, 0.3); }, shaken: null };      // (shaken: what else happens when it is: extras/globe.js)
-    D.tick((dt) => { if (swirl <= 0 && Math.max(...V) < 0.001) return; swirl = Math.max(0, swirl - dt);
+    D.tick((dt) => { if (swirl <= 0) { let i = 0; while (i < V.length && V[i] < 0.001) i++; if (i === V.length) return; }      // (settled: nothing to do. Asked of all of them one at a time, not laid out in a list first, every picture)
+      swirl = Math.max(0, swirl - dt);
       for (let i = 0; i < N; i++) { const o = i * 3; let x = P[o], y = P[o + 1] - 0.075, z = P[o + 2]; if (swirl > 0) { V[o] += (-z * 3 + (Math.random() - 0.5)) * dt * 0.6 * swirl; V[o + 2] += (x * 3 + (Math.random() - 0.5)) * dt * 0.6 * swirl; V[o + 1] += (Math.random() - 0.4) * dt * 0.5 * swirl; }
         V[o + 1] -= 0.012 * dt; for (const k of [0, 1, 2]) V[o + k] *= Math.exp(-dt * 1.5); x += V[o] * dt; y += V[o + 1] * dt; z += V[o + 2] * dt;
         const r = Math.hypot(x, y, z); if (r > 0.04) { x *= 0.04 / r; y *= 0.04 / r; z *= 0.04 / r; } if (y < -0.033) { y = -0.033; V[o + 1] = 0; V[o] *= 0.5; V[o + 2] *= 0.5; }
@@ -120,9 +122,10 @@ export function buildMore2(D, run) {
     const im = new THREE.InstancedMesh(real ? real[0][0] : geo, real ? real[0][1] : new THREE.MeshPhongMaterial({ shininess: 120, specular: 0xffffff }), list.length); im.userData.details = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(im);
     list.forEach((b, k) => im.setColorAt(k, new THREE.Color(b.col)));
     const o = new THREE.Object3D();
-    D.tick((dt) => { const ps = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)]; const td = D.game.teddy; if (td) ps.push({ x: td.x, z: td.z });
-      list.forEach((b, k) => { b.cool -= dt; for (const p of ps) { const d = Math.hypot(p.x - b.p.x, p.z - b.p.z); if (d < 0.45 && b.cool <= 0) { b.v += 3; b.cool = 1.2; D.snd('tinkle', b.p, 0.4); } }
-        b.v += -b.a * 30 * dt; b.v *= Math.exp(-dt * 1.4); b.a += b.v * dt; o.position.copy(b.p); o.rotation.set(b.a * 0.5, 0, b.a); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+    const by = (p, b) => { const x = p.x - b.p.x, z = p.z - b.p.z; return x < 0.46 && x > -0.46 && z < 0.46 && z > -0.46 && Math.hypot(x, z) < 0.45; };
+    D.tick((dt) => { const cast = D.game.cast || NONE, td = D.game.teddy;
+      for (let k = 0; k < list.length; k++) { const b = list[k]; b.cool -= dt; if (b.cool <= 0) { let hit = by(D.player.head, b) || (!!td && by(td, b)); for (let i = 0; i < cast.length && !hit; i++) hit = by(cast[i].rag.root, b); if (hit) { b.v += 3; b.cool = 1.2; D.snd('tinkle', b.p, 0.4); } }
+        b.v += -b.a * 30 * dt; b.v *= Math.exp(-dt * 1.4); b.a += b.v * dt; o.position.copy(b.p); o.rotation.set(b.a * 0.5, 0, b.a); o.updateMatrix(); im.setMatrixAt(k, o.matrix); }
       im.instanceMatrix.needsUpdate = true; }, new THREE.Vector3(T.x, fy + 1, T.z), 10); return true; });
   run('M49', 'doors creaking as they swing', () => { const ds = (D.room.doors || []).filter(d => (d.h || 2) > 1.5 && d.group && !/fridge/i.test(d.name || '')); if (!ds.length) return 'no doors';
     const last = new Map(), cool = new Map(); D.tick((dt) => { for (const d of ds) { const a = d.angle ?? 0, p = last.get(d) ?? a; last.set(d, a); const v = Math.abs(a - p) / Math.max(dt, 1e-3); const c = (cool.get(d) || 0) - dt; cool.set(d, c);

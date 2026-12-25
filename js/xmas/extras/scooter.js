@@ -10,7 +10,7 @@
 // that's going on they can't be ridden (barred), so nobody turns up at the ramp on one. The model: tools/things/scooter.py.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as things from '../../things.js';
+import * as things from '../../things.js'; import { ownFor } from '../../perf.js';
 import { fxBus } from '../../audio.js';
 import { shapeOf } from '../../levels/carshape.js';
 import { Car, CARS } from '../drive.js';
@@ -63,7 +63,7 @@ export class Scooter extends Car {
     // the tiller: it turns about its own post, and the post leans back to you
     const lean = new THREE.Group(); lean.position.set(...PIVOT); lean.rotation.x = -LEAN; this.till = new THREE.Group(); lean.add(this.till); this.body.add(lean); this.top = put(K.tiller, this.till);
     this.face = new THREE.Mesh(K.round, K.glow); this.face.position.set(0, 0.5642, -0.0322); this.face.quaternion.setFromRotationMatrix(_m.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0.4695, 0.8829), new THREE.Vector3(0, 0.8829, -0.4695))); this.face.visible = false; this.till.add(this.face);
-    this.wheels = new THREE.InstancedMesh(K.wheel, K.mat, 4); this.wheels.castShadow = this.wheels.receiveShadow = true; this.wheels.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.15, 0), 0.8); this.group.add(this.wheels);
+    this.wheels = ownFor(new THREE.InstancedMesh(K.wheel, K.mat, 4)); this.wheels.castShadow = this.wheels.receiveShadow = true; this.wheels.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.15, 0), 0.8); this.group.add(this.wheels);
     this.fl = new THREE.Mesh(K.flame, K.fire); this.fl.position.set(0, 0.168, -0.745); this.fl.rotation.x = 0.35; this.fl.renderOrder = 6; this.fl.visible = false; this.body.add(this.fl);
     this.set(); this.far = null; this.near(1e9);
   }
