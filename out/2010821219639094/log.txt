@@ -1,3 +1,6 @@
 ipA.1 37s in {"little":[true,0,98,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":158}
 ipA.1 56s v along draws 1 triangles 1 
 ipA.1 59s v deck draws 1 triangles 1 
+ipA.1 63s v back draws 1 triangles 1 
+ipA.1 63s memory {"geometries":422,"textures":293}
+ipA.1 63s PROBLEMS 1 warning sharper: strips could not be checked
