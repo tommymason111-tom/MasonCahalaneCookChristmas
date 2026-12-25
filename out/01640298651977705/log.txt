@@ -1,1 +1,13 @@
 L3_cp 12s SAYS sharper: strips could not be checked
+L3_cp 37s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+L3_cp 54s club {"on":["olive idle 1.0 1.9m","marge idle 1.0 3.1m","clive idle 1.0 8.2m","cyril idle 1.0 8.4m","queenie idle 1.0 9.4m","norman idle 1.0 10.9m"],"club":"here"}
+L3_cp 61s club BEFORE: nothing going on pictures handed over: 1024x128 2048k x7
+L3_cp 61s club BEFORE: nothing going on (236 pictures, processor slowed 1x)
+   picture: middle 10.2 95th 13.5 99th 15.6 most 18.9 | over 8 231 over 11 80 over 16 1 over 33 0 | 8 more than usual 1
+   draws 275 most 281, triangles 1378k most 1378k, shapes 648>651, pictures 422>422, programs 208>208, bits of food 44>44 (most 44, moving at once 0), bodies 251>251 contacts most 0, to the chip: pictures 14.9 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 0.7 ms
+L3_cp 61s club BEFORE: nothing going on PROCESSOR TIME (233 pictures; thread clock true)
+   picture: middle 11.9 95th 15.3 99th 16.7 most 17.9 | over 8 233 over 11 166 over 16 4 over 33 0 | 8 more than usual 0
+   and side work: middle 11.9 95th 15.5 99th 16.7 most 17.9 | over 8 233 over 11 169 over 16 4 over 33 0 | 8 more than usual 0
+   every piece of work: middle 11.1 95th 15 99th 16.1 most 17.9 | over 8 234 over 11 167 over 16 4 over 33 0 | 8 more than usual 0
+   garbage: 3 stops over 1 ms, most 2, 0 a picture
+   longest: 17.9  | 16.8  | 16.7  | 16.1  | 15.8 gc 2 MinorGC   | 15.6  | 15.5  | 15.5  | 15.5  | 15.5 
