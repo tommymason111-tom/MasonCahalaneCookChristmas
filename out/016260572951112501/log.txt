@@ -11,3 +11,16 @@ l6_cp 63s club BEFORE: nothing going on PROCESSOR TIME (205 pictures; thread clo
    every piece of work: middle 10.2 95th 15.4 99th 18.5 most 24 | over 8 204 over 11 101 over 16 12 over 33 0 | 8 more than usual 2
    garbage: 2 stops over 1 ms, most 2.2, 0 a picture
    longest: 24  | 19.8  | 18.5  | 17.7  | 17.7  | 17.1  | 16.5  | 16.3  | 16.1  | 16.1 
+l6_cp 76s club first go ["pistol: down at once 0","shotgun: down at once 0","ak: down at once 0"]
+l6_cp 76s CLUB FIRST GO pictures handed over: 1024x128 2048k x12, texSubImage2D 1024k x1, texSubImage2D 401k x1
+l6_cp 76s CLUB FIRST GO (379 pictures, processor slowed 1x)
+   picture: middle 12.3 95th 21.6 99th 31.7 most 51.9 | over 8 371 over 11 250 over 16 81 over 33 2 | 8 more than usual 26
+   draws 285 most 289, triangles 1386k most 1386k, shapes 643>658, pictures 424>425, programs 208>208, bits of food 44>44 (most 44, moving at once 0), bodies 251>251 contacts most 0, to the chip: pictures 37.1 MB most 2.54, shapes 0.0 MB most 0.00, asked the chip about programs most 2.6 ms
+l6_cp 76s CLUB FIRST GO PROCESSOR TIME (378 pictures; thread clock true)
+   picture: middle 12.8 95th 18.4 99th 21.3 most 37.5 | over 8 378 over 11 330 over 16 43 over 33 1 | 8 more than usual 6
+   and side work: middle 13 95th 18.7 99th 21.7 most 37.5 | over 8 378 over 11 332 over 16 56 over 33 1 | 8 more than usual 7
+   every piece of work: middle 11 95th 16.6 99th 20 most 37.5 | over 8 378 over 11 330 over 16 43 over 33 1 | 8 more than usual 6
+   garbage: 8 stops over 1 ms, most 4.1, 0.1 a picture
+   longest: 37.5 shotgun shot 2 at olive 2.1m +296 | 23.7 shotgun shot 1 at olive 2.1m +332 | 22.8 pistol shot 2 at olive 2.1m +1121 | 21.3 shotgun shot 1 at olive 2.1m +417 | 20.8 take out pistol +1 | 20.7 pistol shot 1 at olive 2.1m +0 | 20 shotgun shot 2 at olive 2.1m +412 | 19.9 shotgun shot 1 at olive 2.1m +0 | 19.7 pistol shot 2 at olive 2.1m +48 | 19.2 take out pistol +331
+l6_cp 76s club first go by shot: take out pistol: mid 18.1 most 31.7 | pistol shot 1: mid 16.9 most 32 | pistol shot 2: mid 13.8 most 51.9 | take out shotgun: mid 13.6 most 19.1 | shotgun shot 1: mid 15.3 most 23.1 | shotgun shot 2: mid 12.1 most 33.6 | take out ak: mid 12.1 most 20.7 | ak shot 1: mid 10.6 most 21.2
+l6_cp 76s PROBLEMS 1 warning sharper: strips could not be checked
