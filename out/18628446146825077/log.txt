@@ -1,8 +1,0 @@
-cfd 0s python there after 0 s, cores 4
-cfd 189s [   7.3] hall built
-[  77.8] done howback (161, 560, 3)
-[ 187.3] done hownext (161, 560, 3)
-cfd 189s back howback.npy 541088
-cfd 189s back hownext.npy 541088
-cfd 189s done in 189 s
-cfd 189s no errors
