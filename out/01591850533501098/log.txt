@@ -1,0 +1,8 @@
+wk_quest 46s here Hettie Barry* Dot* Pam* of Barry,Dot,Pam,Wilf,Maureen
+wk_quest 46s Barry: walked 128 m in 119.5 s, stood still 30 s (longest 8), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 1, not about 0.5 s
+wk_quest 46s Dot: walked 193 m in 119.5 s, stood still 20 s (longest 6), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 1, not about 0.5 s
+wk_quest 46s Pam: walked 138 m in 119.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 1, not about 0.5 s
+wk_quest 46s Wilf: walked 42 m in 35 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 1, put elsewhere 0, not about 85 s
+wk_quest 46s Maureen: walked 34 m in 26 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 1, put elsewhere 0, not about 94 s
+wk_quest 46s worst step 25.9 ms, on 8
+wk_quest 46s no errors
