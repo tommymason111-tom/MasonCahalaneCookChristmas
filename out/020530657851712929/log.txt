@@ -1,0 +1,7 @@
+mv5c_sandybay 25s in
+mv5c_sandybay 26s FAILED page.evaluate: ReferenceError: still is not defined
+    at http://localhost:43977/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:43977/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:43977/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.finish (htt
+mv5c_sandybay 26s no errors
