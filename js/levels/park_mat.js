@@ -71,6 +71,8 @@ const VERT_MAIN = `
   if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = - 1.0; }      // (a colour lighter than its picture: kept in fours; its picture drawn softer, and dry)
   if ( pkL == ${LAYERS.tarmac.index} ) vTint *= vec3( 0.735, 0.613, 0.625 );      // (the map lays the roads 1.36, 1.63, 1.6 times as light as a plainer, bluer picture they once had: tools/parkmap/make.py. Now they're the very stones the paint's on)
   if ( pkL == ${LAYERS.paving.index} && pkP != 8 ) vTint *= vec3( 0.92, 0.70, 0.62 );      // (brick-red blocks: the old light over them was browner than the sky is)
+  // (the ironwork in the roads, known by its colours, which nothing else has: tools/parkmap/make.py lays a round lid with five plain squares on it, its ring, and the frame and bars of a gully. The lid's cast pattern is in the shine, below, so the squares aren't wanted)
+  if ( pkL == 0 && pkP == 0 ) { vec3 q = color * 255.0; if ( abs( q.r - 11.1 ) + abs( q.b - 13.5 ) < 1.9 && uv.x < 0.63 ) vWhat.y = 6.2; else if ( abs( q.r - 23.2 ) + abs( q.b - 26.7 ) < 1.9 && uv.x < 0.73 ) vWhat.y = 6.3; else if ( abs( q.r - 26.1 ) + abs( q.b - 29.8 ) < 1.9 && uv.x < 0.47 ) vWhat.y = 6.4; else if ( abs( q.r - 40.5 ) + abs( q.b - 46.2 ) < 2.2 && uv.x < 0.03 ) vWhat.y = 6.45; else if ( abs( q.r - 29.8 ) + abs( q.b - 34.6 ) < 1.9 && max( uv.x, uv.y ) < 0.08 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); }
   if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
     float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
     vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 253.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, s > 253.5 && s < 254.5 ? - 1.0 : a ); }`;
@@ -87,7 +89,7 @@ vec3 pkStreet( vec3 r ) { float a = r.x / ( abs( r.x ) + abs( r.z ) + 1e-4 ) * 3
   vec3 g = mix( vec3( 0.42, 0.42, 0.4 ), vec3( 0.075, 0.08, 0.09 ), smoothstep( 0.082, 0.09, r.y ) ); g = mix( vec3( 0.06, 0.12, 0.035 ), g, smoothstep( 0.02, 0.03, r.y ) ); g = mix( vec3( 0.12, 0.125, 0.12 ), g, smoothstep( - 0.12, - 0.1, r.y ) );
   return mix( g, c, smoothstep( h - e, h + e, r.y ) ); }`;
 const PICTURE = `
-  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0, pkDamp = 1.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; bool pkPave = pkKind < - 0.5 && abs( vWhat.x - ${num(LAYERS.paving.index)} ) < 0.5; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
+  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0, pkDamp = 1.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; bool pkPave = pkKind < - 0.5 && abs( vWhat.x - ${num(LAYERS.paving.index)} ) < 0.5; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 ); float pkIron = 0.0;
   vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
   if ( ! pkGlass ) {
     float w = vWhat.z - 4.0 * pkMany; vec3 c = vTint;
@@ -99,8 +101,12 @@ const PICTURE = `
     diffuseColor.rgb = c * pic;
     // the weather it's had: looked up big and small. Ground: lying as the map lies (the tufts are lit from where the sun really is). Walls and roofs: up and down them
     { bool up = vWorn > 5.5; vec4 A = texture( tW, up ? vWear.xy * vec2( 0.11, 0.028 ) : vWear.xy * 0.0217 ), B = texture( tW, up ? vWear.xy * 0.17 + 0.31 : vWear.xy * 0.173 + 0.37 ); vec3 k = vec3( 1.0 ); float dry = smoothstep( 0.25, 0.8, A.r * 0.7 + B.r * 0.3 );
-      if ( vWorn < 0.5 ) {}
-      else if ( vWorn < 2.5 ) { float r = vWorn < 1.5 ? 0.55 : 1.0; k = mix( vec3( 0.86, 0.98, 0.74 ), vec3( 1.24, 1.10, 0.92 ), dry ); k = mix( vec3( 1.0 ), k, 0.55 + 0.45 * r ) * ( vWorn < 1.5 ? vec3( 0.75, 1.13, 0.70 ) : vec3( 1.12 ) ) * max( 0.12, 1.0 + r * ( ( B.g - 0.5 ) * 2.4 + ( A.g - 0.5 ) * 1.3 ) ); }
+      if ( vWorn < 0.5 ) { if ( pkKind > 6.1 && pkKind < 6.5 ) {      // (cast iron: raised bars two and two, worn bright on top by the tyres, road dirt and a bit of rust down between them; the gap round the lid)
+        vec2 q = vPk.xy - ( pkKind < 6.25 ? 0.31 : 0.36 ); float r = length( q ), w = max( fwidth( vPk.x ), fwidth( vPk.y ) ); vec4 D = texture( tW, vWear.xy * 1.9 + 0.13 ); vec3 dirt = mix( vec3( 0.052, 0.044, 0.036 ), vec3( 0.105, 0.052, 0.026 ), smoothstep( 0.45, 0.8, D.r ) ), top = mix( vec3( 0.10, 0.098, 0.095 ), vec3( 0.21, 0.205, 0.195 ), smoothstep( 0.2, 0.8, D.g ) );
+        if ( pkKind < 6.25 ) { vec2 s = vec2( q.x + q.y, q.y - q.x ) * ( 0.7071 / 0.050 ), c = floor( s ), f = abs( fract( s ) - 0.5 ); if ( mod( c.x + c.y, 2.0 ) > 0.5 ) f = f.yx; float e = w / 0.050, a = smoothstep( 0.02 + e, - 0.02 - e, f.y - 0.40 ) * smoothstep( 0.03 + e, - 0.03 - e, abs( f.x - 0.24 ) - 0.11 );
+          float rim = smoothstep( 0.262 - w, 0.266 + w, r ), key = min( length( vec2( abs( q.x ) - 0.225, q.y ) * vec2( 1.0, 2.2 ) ), 1.0 ); a = mix( a, 1.0, rim ) * smoothstep( 0.024, 0.030 + w, key ) * smoothstep( 0.304 + w, 0.300 - w, r ); pkIron = a * 0.0035; diffuseColor.rgb = mix( dirt, top, a ) * mix( 0.25, 1.0, smoothstep( 0.012, 0.028 + w, key ) ) * smoothstep( 0.314, 0.303 - w, r ); }
+        else diffuseColor.rgb = mix( dirt, top, pkKind > 6.42 ? 0.55 + 0.4 * D.b : 0.25 + 0.5 * D.b ); } }
+      else if ( vWorn < 2.5 ) { float r = vWorn < 1.5 ? 0.55 : 1.0; k = mix( vec3( 0.86, 0.98, 0.74 ), vec3( 1.24, 1.10, 0.92 ), dry ); k = mix( vec3( 1.0 ), k, 0.55 + 0.45 * r ) * ( vWorn < 1.5 ? vec3( 0.77, 1.10, 0.62 ) : vec3( 1.12 ) ) * max( 0.12, 1.0 + r * ( ( B.g - 0.5 ) * 2.4 + ( A.g - 0.5 ) * 1.3 ) ); }
       else if ( vWorn < 3.5 ) k = vec3( 0.84 + 0.32 * A.r ) * ( 0.8 + 0.4 * B.g );
       else if ( vWorn < 4.5 ) k = vec3( ( 0.80 + 0.42 * dry ) * ( 0.90 + 0.2 * B.r ) ) * ( 1.0 - 0.5 * B.a * smoothstep( 0.34, 0.20, A.r ) ) * ( 1.0 - 0.22 * smoothstep( 0.86, 0.97, B.r ) ), pkDamp = 0.12 + 0.88 * smoothstep( 0.55, 0.15, dry );      // (cracked only where it's old and dark; and it's only there that it's damp enough to shine)
       else if ( vWorn < 5.5 ) k = mix( vec3( 0.74, 0.76, 0.66 ), vec3( 1.10, 1.08, 1.05 ), dry ) * ( 0.92 + 0.16 * B.r ) * ( 1.0 - 0.3 * B.a );
@@ -109,8 +115,10 @@ const PICTURE = `
       else { k = vec3( 0.76 + 0.56 * A.b ) * ( 0.84 + 0.32 * B.r ); k = mix( k, k * vec3( 1.10, 1.06, 0.74 ), smoothstep( 0.6, 0.95, B.r ) * 0.7 ); }
       diffuseColor.rgb *= k; }
     diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.27, 0.60, 0.13 ) ) ), diffuseColor.rgb, 0.80 );      // (paint and grass are never as strong as that in winter light: lightout.js does the same)
-  } else diffuseColor.rgb = vec3( 1.0 );`;
+  } else diffuseColor.rgb = vec3( 1.0 );
+  float pkHx = dFdx( pkIron ), pkHy = dFdy( pkIron );`;
 const BUMPS = `
+  if ( pkKind > 6.1 && pkKind < 6.25 ) { vec3 a = cross( pkQ1, normal ), b = cross( normal, pkQ0 ); float d = dot( pkQ0, a ); normal = normalize( abs( d ) * normal + sign( d ) * ( pkHx * a + pkHy * b ) ); }
   { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) ) * ( pkPave ? 0.35 : 1.0 );
     if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = pkKind < - 0.5 ? 0.0 : min( 1.0, pkNm.z / 0.45 ) * fade * pkDamp; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
       vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
@@ -131,7 +139,7 @@ const SHINE = `
     vec3 r = reflect( pkV, n ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.13 + 0.17 * dark + ( 0.87 - 0.17 * dark ) * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 );
     vec3 st = pkStreet( r ); st = mix( st, vec3( dot( st, vec3( 0.3, 0.55, 0.15 ) ) ) * vec3( 0.98, 0.95, 0.89 ), dark * 0.85 ); outgoingLight = mix( inside, st, f );
   } else if ( pkKind > 6.5 ) outgoingLight = diffuseColor.rgb;
-  else if ( pkKind > 5.8 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); vec3 l = outgoingLight / max( diffuseColor.rgb, vec3( 0.004 ) ); outgoingLight = outgoingLight * 0.25 + diffuseColor.rgb * mix( vec3( 0.2, 0.2, 0.19 ), pkSky( r ), smoothstep( - 0.25, 0.2, r.y ) ) * min( vec3( 1.0 ), 0.35 + l * 0.5 ); }
+  else if ( pkKind > 5.8 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); vec3 l = outgoingLight / max( diffuseColor.rgb, vec3( 0.004 ) ), o = outgoingLight; outgoingLight = outgoingLight * 0.25 + diffuseColor.rgb * mix( vec3( 0.2, 0.2, 0.19 ), pkSky( r ), smoothstep( - 0.25, 0.2, r.y ) ) * min( vec3( 1.0 ), 0.35 + l * 0.5 ); if ( pkKind > 6.1 ) outgoingLight = mix( o, outgoingLight, 0.25 ); }
   else if ( pkGloss > 0.03 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.035 + 0.75 * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 ); vec3 sk = pkSky( r ); sk = mix( sk, vec3( dot( sk, vec3( 0.3, 0.5, 0.2 ) ) ) * vec3( 1.06, 1.0, 0.94 ) + 0.05, 0.75 - 0.5 * pkGloss ); outgoingLight = mix( outgoingLight, sk * smoothstep( - 0.2, 0.15, r.y ), f * pkGloss * pkGloss ); }`;      // (a dull shine smears the whole sky, clouds, haze and all, so it's paler than the blue it points at)
 
 
@@ -147,7 +155,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => 'park-19'; return m;
+  m.customProgramCacheKey = () => 'park-22'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {

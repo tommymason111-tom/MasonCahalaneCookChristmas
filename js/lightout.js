@@ -13,6 +13,7 @@ import * as THREE from 'three'; import { fetch } from './line.js'; import { OUT 
 // picture, its middle and half its size; the far ground: where it is on the picture, its edges; which way the sun is; the sun out here, as much brighter and whiter than the one that comes in at the windows; the mood: MOOD below)
 export const OUT_PARS = `uniform sampler3D xmOutVol; uniform sampler2D xmOutPic; uniform vec4 xmU[ 10 ];
 #define xmE xmU[ 1 ]
+vec4 xmLate = vec4( 0.0 ); float xmLateO = 0.0;      // (a wall in the sun: where its air is, looked up only if somebody's shadow turns out to be on it)
 vec3 xmAir( const in vec3 q, const in float way ) { return texture( xmOutVol, vec3( q.xy, ( way + clamp( q.z, 0.5 / xmE.z, 1.0 - 0.5 / xmE.z ) ) / 6.0 ) ).rgb; }
 // (what's seen in a wet road: the sky, paler low down, the houses over the way along the bottom of it, and the sun)
 vec3 xmSkyIn( const in vec3 r ) { return mix( vec3( 0.46, 0.46, 0.45 ), vec3( 0.15, 0.18, 0.23 ), smoothstep( 0.08, 0.75, r.y ) ) * mix( 0.35, 1.0, smoothstep( 0.04, 0.24, r.y ) ) + vec3( 1.5, 1.2, 0.85 ) * pow( saturate( dot( r, xmU[ 7 ].xyz ) ), 40.0 ); }
@@ -26,12 +27,13 @@ export const OUT_AIR = `    if ( xmE.w > 0.0 && ( xmOut || ! xmFlat ) ) { o = xm
         o *= 1.0 - smoothstep( 0.42, 0.5, max( abs( e.x - 0.5 ), abs( e.y - 0.5 ) ) );
 #endif
         if ( xmOut ) w = step( 0.5, xmF * xmF );      // (a wall or the ground faces one way: one look at the air, not three. Its bumps are in its picture's own light, below)
-        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / max( w.x + w.y + w.z, 0.01 ) );
+        if ( xmOut && vXmLm.x > - 1.5 ) { xmLate = vec4( e, 1.0 + dot( w, vec3( 0.0, 2.0, 4.0 ) + step( xmF, vec3( 0.0 ) ) ) ); xmLateO = o; } else {
+        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / max( w.x + w.y + w.z, 0.01 ) ); }
         xmTint = mix( vec3( 1.0 ), xmU[ 8 ].xyz, o ); material.diffuseColor = mix( vec3( dot( material.diffuseColor, vec3( 0.27, 0.60, 0.13 ) ) ), material.diffuseColor, 1.0 - 0.24 * o ); } }`;
 export const OUT_FLAT = `    if ( xmOut ) { bool ground = vXmLm.x < - 1.5; vec2 u = abs( vXmLm ), g = clamp( xmW.xz, xmU[ 6 ].xy, xmU[ 6 ].zw ); if ( ground ) u = all( lessThan( abs( g - xmU[ 4 ].xy ), xmU[ 4 ].zw ) ) ? xmU[ 3 ].xy + g * xmU[ 3 ].zw : xmU[ 5 ].xy + g * xmU[ 5 ].zw;
       vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * xmU[ 9 ].xyz * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, xmU[ 7 ].xyz * vec3( 0.646, 1.13, 0.646 ) ), 0.35, 1.9 ) );
       // (where the sun gets to: only there's anybody's shadow worked out as you play)
-      xmSun = 0.0; xmPeople = ground ? dot( p, vec3( 1.0 ) ) > 1.06 * dot( xmO, vec3( 1.0 ) ) : vXmLm.x > 0.0; xmDim = mix( p, min( p, xmO ), o ) * xmE.w; s = vec4( p, 1.0 ); xmK = xmE.w;
+      xmSun = 0.0; xmPeople = ground ? dot( p, vec3( 1.0 ) ) > 1.06 * dot( xmO, vec3( 1.0 ) ) : vXmLm.x > 0.0; xmDim = ( ground ? mix( p, min( p, xmO ), o ) : p ) * xmE.w; s = vec4( p, 1.0 ); xmK = xmE.w;
       if ( ground && c.a < 0.98 ) { float q = 1.0 - c.a; vec3 V = xmT * geometryViewDir, n = normalize( mix( xmN, xmF, 0.35 + 0.6 * smoothstep( 0.5, 0.95, q ) ) ); xmShine = xmSkyIn( reflect( - V, n ) ) * xmU[ 9 ].xyz * ( ( 0.02 + 0.98 * pow( 1.0 - saturate( dot( V, n ) ), 5.0 ) ) * q * xmE.w ); } }`;
 
 // ---------------------------------------------------------------- the files
@@ -74,7 +76,7 @@ function tell(p, gl) { let u = p.xmOutAt; if (!u) { u = p.xmOutAt = { U: gl.getU
 // before anything's drawn: two empty pictures in their places
 export function install(S) { Z.S = S; S.more = tell; const one = new Uint8Array(4); Z.none = [raw(S.gl.TEXTURE_2D, PIC, g => g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one)), raw(S.gl.TEXTURE_3D, VOL, g => g.texImage3D(g.TEXTURE_3D, 0, g.RGBA8, 1, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one))]; Z.pic = Z.none[0]; Z.vol = Z.none[1]; }
 // (in real light their old colours are too strong, and black paint's never quite black: how much of each is left)
-const COLOURS = { astro: [1.06, 0.81, 0.92], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95], cdeck: [2.5, 2.35, 2.1], turf: [1.12, 1.43, 0.65], lawn: [1.12, 1.43, 0.65] };
+const COLOURS = { astro: [1.06, 0.81, 0.92], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95], cdeck: [2.5, 2.35, 2.1], turf: [1.06, 1.32, 0.5], lawn: [1.06, 1.32, 0.5] };
 // put on the chip, every wall and bit of ground told where it is on the pictures, then faded up
 export async function use(S, scene, { step = null, fade = 0 } = {}) { const f = Z.F; if (!f || f.used) return false; let d; try { d = await f.in; } catch (e) { return false; } if (Z.F !== f || f.used) return false; f.used = true; const { j } = d, T0 = performance.now(), n = j.near, r = j.far, a = j.air.box, still = () => Z.F === f;
   const on = await dress(scene, step, j); if (!still()) return false;

@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { canAstc } from '../famtex.js';
 import { sharper, unzip } from '../sharper.js';
-import PACKS from '../hallpacks.js';
+import PACKS from '../hallpacks.js'; import { fetch } from '../line.js';      // (each in its turn: the hallway before anything of the house's, so PLAY IN VR's there sooner)
 
 const BASE = './assets/hall/', at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : ''), FORMAT = { 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, PICS = ['walls', 'floor', 'things', 'firs'];
 const get = async (f, priority = 'auto') => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(at(f), { priority }); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } } throw err; };

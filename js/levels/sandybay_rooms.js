@@ -120,7 +120,7 @@ export function frontDoor({ k, W }, hx, hz, ang, w, { h = 2.02, t = 0.07 } = {})
 // pinched in by a thick rope tie-back, flaring and pooling a little on the floor. axis 'x' = the pole runs along x at
 // z = c (nr = which way the room is from the wall); aw = the end it's drawn to, ua = the way back into the opening
 export function drawnCurtain({ k, W }, { axis, c, nr, aw, ua, top = 2.2, tieY = 1.0, wTop = 0.3, wTie = 0.1, wBot = 0.34, folds = 6, pole = 0.09 }) {
-  const S = 44, Tn = 40, pos = [], uv = [], idx = [];
+  const S = 44, Tn = 40, pos = [], uv = [];
   const put = (a, y, off) => axis === 'x' ? [a, y, c + nr * off] : [c + nr * off, y, a];
   const width = (y) => { if (y >= tieY) { const f = Math.min(1, (y - tieY) / (top - tieY)); return wTie + (wTop - wTie) * Math.pow(f, 0.75); } const f = (tieY - y) / tieY; return wTie + (wBot - wTie) * Math.pow(Math.sin(f * Math.PI / 2), 0.8); };
   const amp = (y) => { if (y >= tieY) { const f = (y - tieY) / (top - tieY); return 0.022 + 0.05 * f * f; } const f = (tieY - y) / tieY; return 0.022 + 0.04 * f; };
@@ -131,8 +131,11 @@ export function drawnCurtain({ k, W }, { axis, c, nr, aw, ua, top = 2.2, tieY = 
     else if (j === Tn - 1) { off += 0.02; }
     pos.push(...put(aw + ua * (0.015 + s * wv), y, off)); uv.push(s * 1.5 / 0.5, y / 0.5);
   }
-  for (let j = 0; j < Tn; j++) for (let i = 0; i < S; i++) { const a = j * (S + 1) + i, b = a + 1, d = a + S + 1, e = d + 1; idx.push(a, d, b, b, d, e); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const grid = (R) => { const I = []; for (let q = 0; q + 1 < R.length; q++) for (let i = 0; i < S; i++) { const a = R[q] * (S + 1) + i, b = a + 1, d = R[q + 1] * (S + 1) + i, e = d + 1; I.push(a, d, b, b, d, e); } return I; }, all = Array.from({ length: Tn + 1 }, (_, j) => j);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(grid(all)); g.computeVertexNormals();
+  // (where the cloth hangs straight its rows add nothing: any that lies within 0.6 mm of the ones above and below it, and faces the same way, is left out. The light on it is still the whole cloth's)
+  const N = g.attributes.normal.array, W1 = (S + 1) * 3, straight = (r, s) => { for (let j = r + 1; j < s; j++) { const v = (pos[j * W1 + 1] - pos[r * W1 + 1]) / (pos[s * W1 + 1] - pos[r * W1 + 1]); for (let i = 0; i < W1; i += 3) { let d = 0, n = 0; for (let c = 0; c < 3; c++) { const a = r * W1 + i + c, b = s * W1 + i + c, m = j * W1 + i + c; d += (pos[a] + (pos[b] - pos[a]) * v - pos[m]) ** 2; n += (N[a] + (N[b] - N[a]) * v - N[m]) ** 2; } if (d > 3.6e-7 || n > 0.006) return false; } } return true; };
+  const rows = [0]; for (let r = 0; r < Tn;) { let s = r + 1; while (s < Tn && straight(r, s + 1)) s++; rows.push(r = s); } g.setIndex(grid(rows));
   bag(W, 'curtain', g);
   // the eyelets (chrome rings where the folds cross the pole)
   for (let f = 0; f < folds; f++) { const s = (f + 0.25) / folds, a = aw + ua * (0.015 + s * wTop), [x, , z] = put(a, 0, pole);
