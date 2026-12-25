@@ -1,0 +1,11 @@
+f4pc 9s ready
+f4pc 30s full 0
+f4pc 31s {"most":"11 samplers "}
+f4pc 31s in
+f4pc 37s street 6358 
+f4pc 39s streetw 2012 
+f4pc 46s front 6666 
+f4pc 48s fronte 2508 
+f4pc 51s sun 3110 
+f4pc 54s spruce 2477 
+f4pc 54s no errors
