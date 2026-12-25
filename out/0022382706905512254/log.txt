@@ -1,0 +1,37 @@
+b7 35s in hero true warmed undefined t 1.0 xr true in false
+b7 113s BAD  base 31, shaders 4562, bad guys 70822 | 5161 pictures, usual 10.7, over 13.9: 495, slowest 30.6@7973(game 5.6 draw 25.0 tx 32) 27.7@21011(game 7.3 draw 20.4 tx 34) 27.2@20984(game 8.4 draw 18.8 tx 34) 26.2@41181(game 5.8 draw 20.4 tx 34) 25.5@3292(game 8.0 draw 17.5 tx 32) 25.0@74926(game 16.5 draw 8.5 tx 34) 23.9@31(game 4.4 draw 19.3 tx 38 geo 6) 23.5@9002(game 7.3 draw 16.2 tx 32) | gaps 156@23008 112@40768 107@53398 90@23832 61@41128 51@54894 49@23430 46@41470 43@2921 42@17773 | army true
+b7 113s longest pieces 110.8@1085 fleet.js:27<round.js:55 | 63.7@243 moves.js:64<life.js:247<main.js:1073 | 63.0@21572 brawl.js:58<brawl.js:56<brawl.js:35 | 60.7@71287 smash.js:31<hero.js:100< | 50.5@65700 headset_shapes.js:37<headset.js:28<extras.js:36 | 46.1@3668 moves.js:64<life.js:247<main.js:1073 | 41.3@2938 moves.js:64<life.js:247<main.js:1073 | 40.0@5003 scanner_shapes.js:32<scanner.js:27<extras.js:36 | 36.7@66934 crowd.js:46<crowd.js:51<crowd.js:131 | 35.4@71225 crowd.js:46<crowd.js:51<crowd.js:131 | 33.3@52794 crowd.js:132<round.js:58 | 28.5@33937 crowd.js:46<crowd.js:51<crowd.js:131 | 28.1@72144 crowd.js:46<crowd.js:51<crowd.js:131 | 18.0@34355 out.js:36 | 13.2@21265 out.js:36<out.js:51<npc.js:197 | 13.1@6188 scanner_shapes.js:36<scanner.js:27<extras.js:36 | 10.2@33202 out_things.js:72<out.js:36 | 8.9@3668 park_builds.js:58<park_builds.js:44<park.js:238
+b7 113s long pictures, who 24 long, ragdoll.js:@42785 import.then x3 most 145 | main.js:@28746 TimerHandler:setTimeout x10 most 85 | __iwer.js:onDeviceFrame@208220 FrameRequestCallback x24 most 36 | three.module.js:onAnimationFrame@267078 FrameRequestCallback x24 most 28 | extras.js:@4116 import.then x2 most 19 | shoulders.js:@1443 Response.arrayBuffer.then x1 most 18 | main.js:look@16862 TimerHandler:setTimeout x1 most 7
+b7 113s jobs between pictures 
+   145@22846 ragdoll.js : 
+   107@40646 ragdoll.js : 
+   102@53282 ragdoll.js : 
+   85@23732 main.js : 2 out_things.js:72<out.js:36
+   43@23371 main.js : 
+   42@41057 main.js : 
+   41@41415 main.js : 
+   36@54036 main.js : 
+   30@23270 main.js : 
+   28@53701 main.js : 1 beach_shapes.js:27<beach_shapes.js:29<beach_shapes.js:219
+   19@16431 extras.js : 
+   18@53600 main.js : 0 crowd.js:54<crowd.js:131<out.js:37
+   18@24047 shoulders.js : 
+   17@17716 extras.js : 
+b7 113s slow drawing 
+   25@7973 IN   BEFORE generateMipmap  cdn.js:24374<cdn.js:25420<cdn.js:24790 x1 0.00MB 0.0ms
+   20@41181 IN   BEFORE getParameter  x2 0.00MB 6.8ms; linkProgram  shaderahead.js:25<cdn.js:20317<cdn.js:21214 x1 0.00MB 0.0ms
+   20@21011 IN   BEFORE 
+   20@9123 IN getProgramParameter extra Lisa's scanner/StandardMaterial x1 0.00MB 7.0ms; texSubImage2D extra Lisa's scanner/StandardMaterial cdn.js:23738<cdn.js:25404<cdn.js:24790 x1 2.47MB 2.7ms; linkProgram  shaderahead.js:25<cdn.js:20317<cdn.js:21214 x1 0.00MB 0.0ms; NEW useProgram extra Lisa's scanner/StandardMaterial x1 0.00MB 0.0ms; generateMipmap extra Lisa's scanner/StandardMaterial cdn.js:24374<cdn.js:25420<cdn.js:24790 x1 0.00MB 0.0ms  BEFORE getParameter  x1 0.00MB 3.9ms; texSubImage2D  cdn.js:23738<sharper.js:113<hero.js:194 x1 1.00MB 0.6ms; bufferData  cdn.js:13670<cdn.js:13860<cdn.js:17648 x3 0.53MB 0.1ms
+   19@31 IN texSubImage2D a note: fridge/LambertMaterial cdn.js:23738<cdn.js:25404<cdn.js:24790 x1 0.85MB 0.9ms; texSubImage2D a note: teddy/LambertMaterial cdn.js:23738<cdn.js:25404<cdn.js:24790 x1 0.56MB 0.5ms; texSubImage2D a note: taps/LambertMaterial cdn.js:23738<cdn.js:25404<cdn.js:24790 x1 0.35MB 0.4ms; generateMipmap a note: fridge/LambertMaterial cdn.js:24374<cdn.js:25420<cdn.js:24790 x1 0.00MB 0.0ms; generateMipmap a note: teddy/LambertMaterial cdn.js:24374<cdn.js:25420<cdn.js:24790 x1 0.00MB 0.0ms; generateMipmap a note: taps/LambertMaterial cdn.js:24374<cdn.js:25420<cdn.js:24790 x1 0.00MB 0.0ms  BEFORE 
+   19@20984 IN   BEFORE 
+   18@53841 IN   BEFORE getParameter  x1 0.00MB 3.5ms; texSubImage2D  cdn.js:23738<sharper.js:113<early.js:49 x1 1.00MB 0.7ms
+   18@3292 IN   BEFORE linkProgram  shaderahead.js:37<shaderahead.js:51 x1 0.00MB 0.0ms
+   17@30026 IN   BEFORE 
+   17@38177 IN getProgramParameter army/DepthMaterial x1 0.00MB 5.2ms; linkProgram army/DepthMaterial shaderahead.js:25<cdn.js:20317<cdn.js:21214 x1 0.00MB 0.0ms; NEW useProgram army/DepthMaterial x1 0.00MB 0.0ms  BEFORE getParameter  x1 0.00MB 3.2ms
+   17@53649 IN   BEFORE getParameter  x1 0.00MB 7.9ms
+   16@13167 IN NEW useProgram parked cars: outsides/LambertMaterial x1 0.00MB 0.0ms  BEFORE texSubImage2D  cdn.js:23738<sharper.js:113<early.js:49 x1 1.00MB 2.6ms
+b7 113s models came left.glb -37273, right.glb -37271, lisa.glb -34797, joan.glb -33946, tommy.glb -33368, charli.glb -33282, karen.glb -33015, paul.glb -32666, michael.glb -32566, sophie.glb -32420, jimmy.glb -10943, myrtle.glb -5228, alder.glb 21359, basil.glb 39606, hazel.glb 51947 | long: 22840 183, 40646 135, 53281 131
+b7 113s them Fwalkertrue,Fbigtrue,Fflyertrue,Sswattrue,Sshieldtrue,Ssoldiertrue
+b7 113s the suits, seconds since the hero file woke  | asks clatterjacks 9.9-25.6, MeshStandardMaterial 22.2-29.7, robots: bolts 29.7-31.4, robots: this way 31.4-32.0, army 32.9-44.4, army: under their boots 44.4-44.7, army: tracers 44.7-46.4, clatterjacks 47.3-70.4, army: fire and smoke 72.5-73.1, soot 75.0-75.3
+b7 113s kept geometries 579 pictures 475 programs 233
+b7 113s no errors
