@@ -8,7 +8,7 @@ module.exports = async (o) => { const { log, bad, args } = o, vr = process.env.D
       ok('sat in it, nothing taken', d.phase === 'stolen' && !G.have.length && !G.holding, [d.phase, G.have.length]); await out(); await fr(8); const have = G.have.length; let t = tip(); await fr(20); t = tip(); ok('out before you\'ve driven off: all six, none in your hand', have === 6 && !G.holding, [have, G.holding, d.phase]); ok('  the card\'s there, well up', t && t.up > 12 && t.up < 24 && Math.abs(t.side) < 3, t);
       let s = 30; while (tip() && s < 72 * 12) { await fr(18); s += 18; } ok('  and gone after a few seconds', !tip() && s / 72 > 4 && s / 72 < 9, +(s / 72).toFixed(1));
       await back(); ok('  not there in the car', !tip()); d.start(); d.cops.update = () => {}; d.heavy.update = () => {}; await fr(20); await out(); await fr(20); ok('out again, being chased: said again, as you\'ve not had it open', !!tip() && d.phase === 'on', tip());
-      d.o.app.world.setPaused(true); await fr(4); ok('  paused: out of the way', !tip()); d.o.app.world.setPaused(false); await fr(30); ok('  and back', !!tip());
+      d.o.app.world.setPaused(true); ok('  paused: out of the way', !tip()); d.o.app.world.setPaused(false); await fr(30); ok('  and back', !!tip());
       b(1); await fr(3); b(0); await fr(16); ok('B: the wheel, straight away', W.open && W.g.visible, [W.open]); await fr(4); ok('  and the card\'s gone', !tip()); W.hot = 0; W.take(P.hands.find(h => h.handedness === 'right')); await fr(40); ok('  a gun off it', !!G.holding, G.holding);
       await back(); await out(); await fr(30); ok('out again: you know now, so not said', !tip()); G.none(); await fr(10); return R; });
     for (const [n, v, x] of r) ok(n, v, x);
