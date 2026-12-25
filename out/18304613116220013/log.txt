@@ -4,3 +4,14 @@ small1 16s
 [notice] To update, run: /tmp/pyfar/bin/python3 -m pip install --upgrade pip
 
 small1 16s python there after 16 s, cores 4
+small1 411s [   2.2] built
+[ 215.9] small (36400, 34439)
+[ 373.8] small triangles 53770
+[ 383.7] doorsmall (3593, 2992)
+[ 393.3] doorsmall triangles 5109
+[ 393.3] lists
+small1 411s back doorsmall.npz 106862
+small1 411s back lists.json 277931
+small1 411s back small.npz 1235840
+small1 411s done in 411 s
+small1 411s no errors
