@@ -1,1 +1,10 @@
 nbH 60s built
+nbH 82s 0 sandybay picture 34316 turned 38430 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":204,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":309,"textures":221}}
+nbH 165s CRASHED
+nbH 165s FAILED page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+nbH 165s no errors

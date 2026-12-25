@@ -1,0 +1,6 @@
+nbQ 58s built
+nbQ 93s console gave up on paul.hi.tex
+nbQ 97s console gave up on myrtle.lo.tex
+nbQ 126s console gave up on paul.hi.tex
+nbQ 138s console gave up on paul.hi.tex
+nbQ 149s console gave up on paul.hi.tex

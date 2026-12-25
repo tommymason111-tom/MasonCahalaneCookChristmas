@@ -1,0 +1,19 @@
+mpq2 85s ready {"secs":75,"spot":{"x":8.25,"z":-3.1499999999999986,"y":0.66},"S0":"[1,1,null,null,null,null,0.05,\"mine,canReach,canReachVR\",false,false,false,false,null]","strip":true,"wee":true,"hands":["left","right"]}
+mpq2 91s eat [1,"small","0.240","1.092","rim 0.96"]
+mpq2 104s small ["small","0.0325","eye 0.0520","sideways 0.0000",true,"big true","rim false","eyes 0.0500 1.000,0.0500 1.000"]
+mpq2 105s somebody ["they moved 0.000","idle","shoe -0.020 lLegL","now -0.018","hand to shoe 0.0000"]
+mpq2 106s grab ["grabbed","part lLegL","fastest 5.0","head from me 1.36","head y 1.25"]
+mpq2 110s pull ["they went 0.78","fastest 2.5","nan 0","held true","let go true","speed 3.00","ko","idle"]
+mpq2 110s food "ERR page.evaluate: TypeError: {(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate value)(intermediate"
+mpq2 111s food eat "ERR page.evaluate: ReferenceError: IT is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:56)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at ev (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_mp_v.js:5:54)\n    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_mp_v.js:15:9)\n    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)"
+mpq2 111s menu ["open true","k 0.0325","off 0.065","buttons 7","strip true","phase small"]
+mpq2 112s point ["hot -1","dot 1.0000","beam 0.032"]
+mpq2 113s back ["up","open false","0.191","0.938",0.96]
+mpq2 114s backed [null,"biggest step up 0.082","sideways 0.000","same false","[1,1,1,null,null,null,0.05,\"mine,canReach,canReachVR\",false,false,false,false,null]","strip gone true",6]
+mpq2 115s eat [1,"small","0.240","1.095","rim 0.96"]
+mpq2 115s massive ["small"]
+mpq2 116s eat it ["off 0.075","lit null false","held false"]
+mpq2 118s grown [31,"small","small","same false","[0.032499999515712266,0.032499999515712266,0.07023249897234143,false,0.02,1,0.004,\"clampHead,mine,canReach,throwVel,takeItem,flatGrab,grabTommy,releaseTommy,canReachVR\",true,false,true,false,\"small\"]","nan 0"]
+mpq2 118s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
