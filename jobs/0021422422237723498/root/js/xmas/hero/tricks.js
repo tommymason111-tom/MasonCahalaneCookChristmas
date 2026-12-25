@@ -25,7 +25,7 @@ export class Tricks {
   update(dt, F) {
     const H = this.H, [l, r] = H.hands; this.cool -= dt; const q = this.soon; if (q && (q.t -= dt) <= 0) { this.soon = null; _b.copy(H.eye).addScaledVector(H.look, 0.5).setY(H.eye.y - 0.2); this[q.id](_b); }
     if (!H.xr) return; const near = l.palm.distanceTo(r.palm), was = this.gap; if (dt > 0) this.fast = Math.max(was == null ? 0 : (was - near) / dt, this.fast * Math.exp(-dt * 12)); this.gap = near; for (const h of H.hands) if (h.strong && !h.grip) h.strong = false;
-    if (!l.here || !r.here || l.full || r.full || was == null || (F && F.on && F.two)) return;
+    if (!l.here || !r.here || l.full || r.full || was == null || (F && F.on && !F.hover)) return;      // (flying, two fists side by side is flat out, not a bang)
     if (l.grip && r.grip) { if (near < 0.26 && was >= 0.26 && this.fast > 1.1) { l.strong = r.strong = true; this.bang(_b.addVectors(l.palm, r.palm).multiplyScalar(0.5)); } }
     else if (!l.grip && !r.grip && !l.trigger && !r.trigger && near < 0.19 && was >= 0.19 && this.fast > 1.9) this.clap(_b.addVectors(l.palm, r.palm).multiplyScalar(0.5)); }
   off() { this.soon = null; this.gap = null; }

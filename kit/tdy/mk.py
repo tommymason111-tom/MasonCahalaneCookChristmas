@@ -2,7 +2,7 @@ import numpy as np
 from rd import *; from PIL import Image, ImageDraw
 z=np.load('b.npz'); 
 def pt(w,L): return np.array([np.nanmedian(w[y-3:y+4,x-3:x+4].reshape(-1,3),axis=0) for x,y in L])
-L=pt(z['a'],[(372,338),(388,398),(428,480),(462,560),(505,632),(545,705),(580,775)]); R=pt(z['c'],[(570,338),(553,412),(530,490),(492,560),(450,622),(410,690)])
+L=pt(z['a'],[(374,335),(398,398),(438,478),(474,556),(518,628),(556,700),(592,770)]); R=pt(z['c'],[(568,335),(545,408),(516,484),(480,556),(440,620),(400,690)])
 print(L.round(4).tolist(),R.round(4).tolist()); print(np.linalg.norm(np.diff(L,axis=0),axis=1).round(4),np.linalg.norm(np.diff(R,axis=0),axis=1).round(4)); np.savez('w/tears.npz',L=L,R=R)
 M=dict(np.load('maps.npz')); H,b,s=shape(A+'teddy.bin'); P=s['pos']; T=s['tri'][0]
 I=Image.new('L',(4096,2048)); D=ImageDraw.Draw(I); uv=s['uv'][T]*[4096,2048]
@@ -19,6 +19,6 @@ pos=M['pos']; low=(hit>0)&(pos[...,1]<.06); q=pos[low]; key=np.round(p/.004).ast
 kk=np.round(q/.004).astype(int); u,inv=np.unique(kk,axis=0,return_inverse=True); inv=inv.ravel(); res=np.zeros(len(q),np.float32); od=np.argsort(inv,kind='stable'); st=np.searchsorted(inv[od],np.arange(len(u)+1)); cf=c[f]
 for j,a in enumerate(u):
     near=[i for dx in(-1,0,1) for dy in(-1,0,1) for dz in(-1,0,1) for i in g.get((a[0]+dx,a[1]+dy,a[2]+dz),())]; sel=od[st[j]:st[j+1]]
-    if near: d=((q[sel][:,None]-p[near][None])**2).sum(-1); w=np.exp(-d/.0022**2)+1e-9; res[sel]=(w@cf[near])/w.sum(1)
+    if near: d=((q[sel][:,None]-p[near][None])**2).sum(-1); w=np.exp(-d/.0030**2)+1e-9; res[sel]=(w@cf[near])/w.sum(1)
 out[low]=res; M['con']=out; np.savez('w/maps.npz',**M)
 W='../teddy/work/'; base=np.asarray(Image.open(A+'teddy.webp').convert('RGB')).copy(); src=Image.new('RGB',(4096,2048)); src.paste(Image.open(W+'img4.jpg').convert('RGB'),(0,0)); src.paste(Image.open(W+'img1.jpg').convert('RGB'),(2048,0)); src=np.asarray(src); us=~M['free']; print('the first picture against the one in the game:',np.abs(src.astype(int)-base)[us].mean()); base[us]=src[us]; Image.fromarray(base).save('w/was.png')
