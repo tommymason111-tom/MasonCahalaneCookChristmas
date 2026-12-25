@@ -1,4 +1,4 @@
-// THE REST OF VANISHING (snow.js): a thing from across the room that's suddenly in his hand, and a snowstorm in a room that puts everything back where it lives.
+// THE REST OF VANISHING (snow.js): a thing from across the room that's suddenly in his hand, and a whirl of smoke round a room that puts everything back where it lives.
 import * as THREE from 'three';
 import { thing, where, carry, give } from './folk.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _q = new THREE.Quaternion(), UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, rnd = (a, b) => a + Math.random() * (b - a);
@@ -17,10 +17,10 @@ export class More {
   calm() { const w = this.blow, L = this.H.g.loose; this.blow = null; if (w.hum) w.hum.stop(); for (const o of w.back) this.home(L, o.q); }
   home(L, q) { L.place(q, q.home, q.restQ); q.vel = q.spin = null; q.let = false; L.flying.delete(q); }
   blowing(dt) {
-    const w = this.blow, L = this.H.g.loose, e = this.H.eye, K = this.S.smoke; w.t += dt; const T = w.t / BLOW, k = Math.sin(Math.PI * clamp(T, 0, 1)); if (w.hum) w.hum.set(k); w.n = (w.n || 0) + dt * 150 * k; while (w.n > 1) { w.n--; const a = rnd(0, 6.283), r = rnd(0.8, 3.6), y = this.H.body.pos.y + rnd(0.1, 2.2); K.one(e.x + Math.cos(a) * r, y, e.z + Math.sin(a) * r, -Math.sin(a) * rnd(4, 9), rnd(-0.6, 1.4), Math.cos(a) * rnd(4, 9), rnd(0.7, 1.5), rnd(0.02, 0.055), rnd(0.02, 0.055), 1); if (Math.random() < 0.06) K.one(e.x + Math.cos(a) * (r + 0.6), y, e.z + Math.sin(a) * (r + 0.6), -Math.sin(a) * 4, 0.2, Math.cos(a) * 4, 0.9, 0.2, 0.7, 0); }
+    const w = this.blow, L = this.H.g.loose, e = this.H.eye, K = this.S.smoke; w.t += dt; const T = w.t / BLOW, k = Math.sin(Math.PI * clamp(T, 0, 1)); if (w.hum) w.hum.set(k); w.n = (w.n || 0) + dt * 46 * k; while (w.n > 1) { w.n--; const a = rnd(0, 6.283), r = rnd(1.1, 3.8), g = this.H.body.pos.y, v = rnd(4, 9); K.one(e.x + Math.cos(a) * r, g + rnd(0.1, 2.1), e.z + Math.sin(a) * r, -Math.sin(a) * v, rnd(-0.4, 1.2), Math.cos(a) * v, rnd(0.7, 1.4), rnd(0.06, 0.16), rnd(0.26, 0.62), g); }
     for (let i = w.back.length - 1; i >= 0; i--) { const o = w.back[i], q = o.q, u = clamp((w.t - 0.25 - o.w) / 1.9, 0, 1), s = ease(u); if (q.heldBy || q === L.held) { w.back.splice(i, 1); continue; } _a.lerpVectors(o.p, q.home, s); const b = Math.sin(Math.PI * u), a = o.a + u * 9; _a.x += Math.cos(a) * o.k * b; _a.z += Math.sin(a) * o.k * b; _a.y += b * 0.8; _q.copy(o.r).slerp(q.restQ, s); if (b > 0.02) _q.premultiply(_r.setFromAxisAngle(UP, (1 - s) * u * 7)); L.place(q, _a, _q); if (u >= 1) { this.home(L, q); w.back.splice(i, 1); } }
-    if (w.t >= BLOW) { this.calm(); this.H.noise('chime', null, 0.9); } }
+    if (w.t >= BLOW) { this.calm(); this.H.noise('pop', null, 0.8); this.H.say('tidy'); } }
 
-  update(dt) { for (let i = this.jobs.length - 1; i >= 0; i--) { const j = this.jobs[i]; j.t += dt; if (j.t < 0.22) { carry(j.q, _a.copy(j.h.palm).setY(-40)); continue; } this.jobs.splice(i, 1); carry(j.q, _a.copy(j.h.palm)); this.S.smoke.billows(_a, 5, 0.4, 0.7); this.S.smoke.flakes(_a, 12, 0.06, 0.4); give(this.H, j.q, j.h, !this.H.xr || j.h.grip || j.h.trigger); this.H.buzz(j.h, 0.7, 40); this.H.noise('pop', _a, 0.5); } if (this.blow) this.blowing(dt); }
+  update(dt) { for (let i = this.jobs.length - 1; i >= 0; i--) { const j = this.jobs[i]; j.t += dt; if (j.t < 0.22) { carry(j.q, _a.copy(j.h.palm).setY(-40)); continue; } this.jobs.splice(i, 1); carry(j.q, _a.copy(j.h.palm)); this.S.smoke.billows(_a, 5, 0.4, 0.7); this.S.smoke.wisps(_a, 5, 0.06, 0.3); give(this.H, j.q, j.h, !this.H.xr || j.h.grip || j.h.trigger); this.H.buzz(j.h, 0.7, 40); this.H.noise('pop', _a, 0.5); } if (this.blow) this.blowing(dt); }
 }
 const _r = new THREE.Quaternion();

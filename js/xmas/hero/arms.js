@@ -1,6 +1,6 @@
 // YOUR ARMS ON A SCREEN (a phone, a computer), while there's a suit on: a clenched fist straight out in front as you fly, both when you're flat out, a punch, palms out for a beam, hands up to the sky. (In a headset they're your own.)
 // player.js puts the hand where it rests and then asks here (player.flatArms): this eases it from there to where it's wanted, and back.
-//   A = new Arms(H)   A.on()   A.off()   A.want(left, right) every picture: 'fist' | 'palm' | 'sky' | null (nothing special)   A.jab() a punch, right hand   A.palm(i, out) where that hand is
+//   A = new Arms(H)   A.on()   A.off()   A.want(left, right) every picture: 'fist' | 'palm' | 'sky' | 'rope' | null (nothing special)   A.jab() a punch, right hand   A.palm(i, out) where that hand is
 import * as THREE from 'three';
 import { POSES } from '../grips.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), TILT = 1.3, SHUT = POSES.fist, OPEN = { thumb: 0.05, index: 0.02, middle: 0.02, ring: 0.04, pinky: 0.06 };
@@ -12,6 +12,7 @@ const HOW = {
   fist: { at: V(0.085, -0.10, -0.46), arm: V(0.17, -0.40, 0.90), back: V(0.25, 1, 0.1), curl: SHUT },
   both: { at: V(0.105, -0.10, -0.46), arm: V(0.22, -0.38, 0.90), back: V(0.30, 1, 0.1), curl: SHUT },
   palm: { at: V(0.13, -0.15, -0.40), arm: V(0.20, -0.80, 0.56), back: V(0, 0.55, 0.85), curl: OPEN },
+  rope: { at: V(0.115, -0.045, -0.44), arm: V(0.16, -0.95, 0.22), back: V(0.96, 0.1, 0.28), curl: POSES.handle },      // (a rope held overhead: swinging)
   sky: { at: V(0.13, -0.02, -0.42), arm: V(0.12, -0.96, 0.20), back: V(0.1, -0.3, -0.95), curl: OPEN },
 };
 export class Arms {
