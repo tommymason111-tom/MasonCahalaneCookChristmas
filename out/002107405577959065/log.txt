@@ -1,0 +1,5 @@
+E3s 123s going down {"keys":["DAY","TIMES","dream","hold","mixed","on","set","tick","now"],"st":[0.55,1,1],"shaders":[203,212],"fresh":"ShaderMaterial MeshBasicMaterial antics MeshStandardMaterial MeshStandardMaterial MeshBasicMaterial the park's decorations fairy lights and candles soft shadows and snow","rooms":true,"lamps":true,"stops":1,"worst":[[37,154]]}
+E3s 125s rooms {"state":"ready","k":1,"on":true,"n":38,"strips":8,"lots":45}
+E3s 133s people [[],[],8]
+E3s 134s again {"again":8,"nowhere":false,"night":true}
+E3s 134s no errors
