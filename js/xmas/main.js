@@ -49,6 +49,7 @@ import { initDetails, asBuilt } from './details.js';      // (the little details
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 import { SMALL_DEVICE, letGo } from '../letgo.js';
 import * as surfaces from '../surfaces.js';      // (the floors and walls, close up)
+import { Evening } from '../evening.js'; import * as day from '../daylight.js';      // (the time of day goes round while you play)
 import * as lit from '../lightvol.js';      // (the light in a house as it really falls: worked out beforehand)
 import * as things from '../things.js';      // (the things you pick up, modelled from Tommy's photos)
 import { dressFood, dressHouse } from './remade.js';
@@ -257,6 +258,7 @@ FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // (HIGH / ULTRA: softer edges, seventeen filtered samples spread over a few texels of the sun's shadow map)
   if (quality.softShadows() && room.sun && room.sun.shadow) { renderer.shadowMap.type = THREE.PCFShadowMap; room.sun.shadow.radius = 2.4; } }
+let eve = null; try { eve = room.evening = new Evening({ scene, room, camera, renderer, elsewhere: () => !!(game.extras && game.extras.away && game.extras.away.on) }); } catch (e) { console.warn('the evening', e); }
 quality.attach({ renderer, scene, camera, room });
 // (THE CHIP STARTS NOW, on a headset's first house: the walls and what's stood in the rooms have the shaders they'll keep, so they're built while the food, the family's things and
 // the rest are still being made. It used to sit there with nothing to do till the whole house was finished, and then have all hundred and fifty of them to get through. After the shadows are switched on, just above: that's in every one)
@@ -416,7 +418,7 @@ let tubs = null; try { tubs = game.tubs = await Tubs.make(game); } catch (e) { c
 game.modeNow = () => mode;
 game.life = life;
 await step(); let tipsy = null; try { tipsy = game.tipsy = new Tipsy(game, look); } catch (e) { console.warn('tipsy', e); }      // (what a few drinks do to you: tipsy.js)
-window.XM = { stereo, physics, get far() { return farCopies; }, get driving() { return driving; }, get dream() { return dream; }, get bar() { return bar; }, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
+window.XM = { day: { ...day, now: day.DAY }, stereo, physics, get far() { return farCopies; }, get driving() { return driving; }, get dream() { return dream; }, get bar() { return bar; }, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
 let details = null;      // (the little details: built once everyone's here, a few milliseconds a frame while you play: bringIn() below)
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
@@ -1050,7 +1052,7 @@ function frame(simDt) {
   placeTags();
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt); lit.tick(dt, cast, room.floorAt, driving && driving.cars); { const to = lit.inside(_a.setFromMatrixPosition(camera.matrixWorld)) ? 0 : AO0, v = look.opts.ao + (to - look.opts.ao) * Math.min(1, dt * 3); look.opts.ao = Math.abs(to - v) < 0.02 ? to : v; }      // (the corners are as dark as they really are already where the light's as it really falls, so there's nothing left to work out on the screen, and it isn't)
-  windTick(dt); if (taps) taps.update(dt); if (moving) moving.update(dt); if (extras) extras.update(dt0); if (mum) mum.update(dt); if (tipsy) tipsy.update(dt);
+  if (eve) eve.tick(dt0, driving); windTick(dt); if (taps) taps.update(dt); if (moving) moving.update(dt); if (extras) extras.update(dt0); if (mum) mum.update(dt); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
@@ -1268,6 +1270,7 @@ async function dispose() {
   tidy('antics', () => { if (antics) antics.dispose(); antics = game.antics = null; }); tidy('moving', () => { if (moving) moving.dispose(); moving = game.moving = null; }); tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('notes', () => { if (notes) notes.dispose(); notes = game.notes = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort && APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   tidy('far', () => { if (farCopies) farCopies.dispose(); farCopies = null; });
+  tidy('evening', () => { if (eve) eve.dispose(); eve = room.evening = null; });
   quality.detach(); nextHouse();
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; FLOOR.up = 0.02; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
