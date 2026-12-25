@@ -1,0 +1,7 @@
+fa_h 44s road at -25.5,7.8 run 12.6
+fa_h 44s ok  5 m/s joan: on the car 0.33 s, 1.1 m up, 4.6 m along, deepest 0.00, up after 3.8, back after 3.8; worst 90 ms; said ["Wheeeeee! Oh my goodness!","Wheee! Not again though, darling."]
+fa_h 44s ok  17 m/s paul: on the car 1.78 s, 2.2 m up, 9.7 m along, deepest 0.00, up after 6.5, back after 6.5; worst 44 ms; said ["KAAAAREN—","Never mind me, is the bumper all right?"]
+fa_h 44s ok  8 m/s jimmy: on the car 0.85 s, 1.3 m up, 10.2 m along, deepest 0.00, up after 5.2, back after 5.2; worst 17 ms; said ["RAGE QUIIIIT—","Respawned!"]
+fa_h 44s ok  11 m/s charli: on the car 1.12 s, 1.4 m up, 15.1 m along, deepest 0.00, up after 5.4, back after 5.4; worst 41 ms; said ["Back from Lisbon on Tuesday, off to Prague in March. I live out of a suitcase.","MUUUUM—","I've been on worse rides abroad."]
+fa_h 44s ok  3 m/s michael: on the car 0.43 s, 1.1 m up, 3.1 m along, deepest 0.00, up after 4.6, back after 4.7; worst 16 ms; said ["Return to sender! That's Elvis, that is, Sophie. Look him up.","AIRMAAAAIL—","First class, that was!"]
+fa_h 44s no errors
