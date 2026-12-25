@@ -550,13 +550,8 @@ const touch = useTouch({
     raycaster.setFromCamera(ndc, camera);
     if (bar && bar.tap(raycaster.ray)) return;
     if (dream && SEL.mode === 'roam' && dream.tap(raycaster.ray)) return;
-<<<<<<< HEAD
     if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
     if ((antics && !player.tiny && antics.tap(raycaster.ray)) || (extras && extras.tap(raycaster.ray))) return; if (player.tiny) { player.tiny.tap(raycaster.ray); return; } if (tiny()) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
-=======
-    if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray) || driving.tap(raycaster.ray); return; }      // (sat in a car: its sat nav, the turbo's lever, a window)
-    if (extras && extras.tap(raycaster.ray)) return; if (tiny()) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
->>>>>>> c8d4d6e0e (The family's cars open up: all four doors, the boot with presents in it, the bonnet with an engine under it; windows wind down, wipers sweep, indicators click, and the nose dips as you brake)
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     if (loose && loose.held && loose.held.use && loose.held.use.go(ray)) return;      // (something in your hand that you point and press. false: this tap's not for it, a door say)
     let best = null, bd = Infinity;
