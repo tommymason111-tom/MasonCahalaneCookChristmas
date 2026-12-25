@@ -10,12 +10,15 @@
 //  22  someone always asleep on the sofa after dinner, snoring softly (Zzz)
 //  23  pine needles under the tree
 //  24  a funny doormat at each door
-//  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
+//  25  reflections in the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
 import * as things from '../things.js';
+import { sameFor } from '../perf.js';
+import { part } from '../geo.js';
+import { Lot } from './lot.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
-import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, inZone, coffeeTable, anchorsOf } from './details_find.js';
+import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
 import { HABITS } from './habits.js';
 
@@ -228,28 +231,29 @@ function windChimes(D) {
   if (!spot) return 'nowhere on the deck to hang them';
   if (bracket) { const b = D.builder(), ry = Math.atan2(bracket.nx, bracket.nz); b.box(0.06, 0.1, 0.012, 0, 0, 0.006, 0x1a1a1a); b.box(0.012, 0.012, 0.44, 0, 0.0, 0.22, 0x1a1a1a); b.geo(new THREE.TorusGeometry(0.03, 0.006, 5, 10, Math.PI), 0x1a1a1a, [0, -0.03, 0.42], [0, Math.PI / 2, 0]); put(D, b, bracket.x, spot.y, bracket.z, ry); spot.y -= 0.06; }
   // the chime: a wooden top, six silver tubes of different lengths on cords, a striker and a wind sail
-  const top = new THREE.Group(); top.position.set(spot.x, spot.y, spot.z); D.scene.add(top);
-  const one = (list) => { const b = D.builder(); for (const [g, c, p, r = [0, 0, 0]] of list) b.geo(g, c, p, r); return b.mesh(D.atlas); };
-  const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6;
-  top.add(real ? things.build('chime-top') : one([[new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]], [new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0]]]));
-  const tubes = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, L = real ? 0.352 * [0.9, 0.85, 0.94, 0.8, 1][i] : 0.22 + i * 0.045, piv = new THREE.Group(); piv.position.set(Math.cos(a) * 0.055, -0.14, Math.sin(a) * 0.055); top.add(piv);
-    if (real) { const t = things.build('chime-tube'); t.rotation.y = Math.PI / 2 - a; t.scale.y = L / 0.352; piv.add(t); } else piv.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]], [new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0]]])); tubes.push({ piv, a, ph: Math.random() * 6, vx: 0, vz: 0, rx: 0, rz: 0 }); }
-  const strk = new THREE.Group(); strk.position.y = -0.14; top.add(strk);
-  if (real) { const c = things.build('chime-striker'); c.position.y = -0.211; strk.add(c, things.build('chime-sail')); } else strk.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]], [new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]], [new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]], [new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0]]]));
-  top.traverse(o => { o.userData.details = true; });
+  // (drawn along with the doors, so nothing extra to draw, and not at all from further off than you'd see them: lot.js)
+  const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6, at = new THREE.Vector3(spot.x, spot.y, spot.z), lot = new Lot(D.scene, 'the wind chimes', 24, real ? things.parts('chime-top')[0][1] : undefined);
+  const got = (id, f) => { const g = things.parts(id)[0][0].clone(); if (f) f(g); return g; };
+  lot.add(real ? [got('chime-top')] : [part(new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]), part(new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0])], at.x, at.y, at.z);
+  const tubes = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, L = real ? 0.352 * [0.9, 0.85, 0.94, 0.8, 1][i] : 0.22 + i * 0.045;
+    const p = lot.add(real ? [got('chime-tube', (g) => { g.scale(1, L / 0.352, 1); g.rotateY(Math.PI / 2 - a); })] : [part(new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]), part(new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0])], at.x + Math.cos(a) * 0.055, at.y - 0.14, at.z + Math.sin(a) * 0.055);
+    tubes.push({ p, a, vx: 0, vz: 0, rx: 0, rz: 0 }); }
+  const strk = lot.add(real ? [got('chime-striker', (g) => g.translate(0, -0.211, 0)), got('chime-sail')] : [part(new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]), part(new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]), part(new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]), part(new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0])], at.x, at.y - 0.14, at.z);
+  lot.build(); D.chimes = { at, lot, push(x, z) { svx += x; svz += z; } }; const E = new THREE.Euler(), q = new THREE.Quaternion(), turn = (p, x, z) => lot.turn(p, q.setFromEuler(E.set(x, 0, z))); let lookT = 0;      // (push: a hand through them, moving_bits.js)
   let gust = 0, gT = 3, sx = 0, sz = 0, svx = 0, svz = 0, cool = 0;
   D.tick((dt) => {
+    if ((lookT -= dt) < 0) { lookT = 0.3; lot.look(D.cam); } if (!lot.on) return; const by = D.near(at, 9);      // (from further off nobody can see them stir)
     if ((gT -= dt) < 0) { gT = 2 + Math.random() * 6; gust = 0.4 + Math.random() * 1.1; } gust *= Math.exp(-dt * 0.6);
     const wx = D.wind.x * (0.3 + gust) + Math.sin(D.t * 1.3) * 0.1, wz = D.wind.z * (0.3 + gust) + Math.cos(D.t * 1.1) * 0.1;
     // the striker (light, with its sail: the wind catches it), the tubes (heavy pendulums)
-    svx += (wx * 2.5 - sx * 18) * dt; svz += (wz * 2.5 - sz * 18) * dt; svx *= Math.exp(-dt * 1.2); svz *= Math.exp(-dt * 1.2); sx += svx * dt; sz += svz * dt; strk.rotation.set(sz, 0, -sx);
+    svx += (wx * 2.5 - sx * 18) * dt; svz += (wz * 2.5 - sz * 18) * dt; svx *= Math.exp(-dt * 1.2); svz *= Math.exp(-dt * 1.2); sx += svx * dt; sz += svz * dt; if (by) turn(strk, sz, -sx);
     let hit = false;
-    for (const t of tubes) { t.vx += (wx * 0.6 - t.rx * 28) * dt; t.vz += (wz * 0.6 - t.rz * 28) * dt; t.vx *= Math.exp(-dt * 0.8); t.vz *= Math.exp(-dt * 0.8); t.rx += t.vx * dt; t.rz += t.vz * dt; t.piv.rotation.set(t.rz, 0, -t.rx);
+    for (const t of tubes) { t.vx += (wx * 0.6 - t.rx * 28) * dt; t.vz += (wz * 0.6 - t.rz * 28) * dt; t.vx *= Math.exp(-dt * 0.8); t.vz *= Math.exp(-dt * 0.8); t.rx += t.vx * dt; t.rz += t.vz * dt; if (by) turn(t.p, t.rz, -t.rx);
       // the striker disc swinging out to this tube
       const ox = Math.sin(sx) * 0.2, oz = Math.sin(sz) * 0.2, tx = Math.cos(t.a) * 0.055 + Math.sin(t.rx) * 0.1, tz = Math.sin(t.a) * 0.055 + Math.sin(t.rz) * 0.1;
       if (Math.hypot(ox - tx, oz - tz) < 0.04 && cool <= 0) { hit = true; t.vx += svx * 0.5; t.vz += svz * 0.5; } }
-    cool -= dt; if (hit) { cool = 0.25; svx *= -0.5; svz *= -0.5; D.snd('windchime', top.position, 0.45); }
-  }, top.position, 22);
+    cool -= dt; if (hit) { cool = 0.25; svx *= -0.5; svz *= -0.5; D.snd('windchime', at, 0.45); }
+  });
   return true;
 }
 
@@ -263,9 +267,26 @@ function birdGeos() {
   const wing = new THREE.BoxGeometry(0.05, 0.004, 0.045); wing.translate(0.025, 0, 0);
   return { body: [body, head, beak, tail], wing };
 }
+// EVERY MODELLED BIRD THERE IS IN ONE DRAW, bodies and wings and all (each kind used to be two, ten in all, wherever you looked): one that's
+// sat still, or not there, simply hasn't its wings, or itself, in it
+const BIRDS = ['sparrow', 'robin', 'gull', 'pigeon'], ROOM = 60;
+function aviary(D, kind, n, real) {
+  if (!BIRDS.includes(kind)) return null; const [g0, mat] = things.parts('xd-' + kind)[0], [w0, wm] = things.parts('xd-' + kind + '-wing')[0]; if (wm !== mat) return null;
+  const A = D.aviary || (D.aviary = new Map()); let a = A.get(mat);
+  if (!a) { const L = BIRDS.flatMap(k => ['xd-' + k, 'xd-' + k + '-wing']).map(id => (things.parts(id) || [])[0]).filter(p => p && p[1] === mat && Object.keys(p[0].attributes).sort().join() === Object.keys(g0.attributes).sort().join()).map(p => p[0]);
+    const bm = new THREE.BatchedMesh(ROOM, L.reduce((q, g) => q + g.attributes.position.count, 0), Math.max(1, L.reduce((q, g) => q + (g.index ? g.index.count : 0), 0)), mat); bm.material = sameFor(mat, bm); bm.name = 'birds'; bm.frustumCulled = false; bm.perObjectFrustumCulled = true; bm.sortObjects = false; bm.raycast = () => {}; bm.userData.details = bm.userData.live = true;
+    A.set(mat, a = { bm, ids: new Map(L.map(g => [g, bm.addGeometry(g)])), n: 0 }); D.scene.add(bm); }
+  if (!a.ids.has(g0) || !a.ids.has(w0) || a.n + n * 3 > ROOM) return null; a.n += n * 3;
+  const bm = a.bm, sz = things.size('xd-' + kind), at = sz[0] * 0.3, S = new THREE.Vector3(real, real, real), S1 = new THREE.Vector3(1, 1, 1), w = new THREE.Matrix4(), q = new THREE.Quaternion(), I = Array.from({ length: n }, () => [g0, w0, w0].map(g => { const id = bm.addInstance(a.ids.get(g)); bm.setMatrixAt(id, w); bm.setVisibleAt(id, false); return id; }));
+  return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { const [b, ...W] = I[i]; bm.setVisibleAt(b, !!vis); for (const id of W) bm.setVisibleAt(id, !!(vis && flap)); if (!vis) return;
+      _q.setFromEuler(_e.set(pitch, yaw, 0, 'YXZ')); _m.compose(p, _q, S); bm.setMatrixAt(b, _m); if (!flap) return;
+      for (const s of [0, 1]) { w.compose(_v.set(s ? -at : at, sz[1] * 0.12, 0), q.setFromAxisAngle(_z, s ? Math.PI - flap : flap), S1); bm.setMatrixAt(W[s], w.premultiply(_m)); } },      // (the other side's wing is this one rolled over: its front still leads)
+    done() {} };
+}
 // kind: 'robin', 'sparrow'... : the modelled one (xd-<kind>, and its spread wing, seen only while it's flying: sat still they're folded on its body); real: how big it's drawn beside life
 export function flock(D, n, colours, scale = 1, kind = '', real = 1) {
   const mb = kind && things.parts('xd-' + kind), mw = kind && things.parts('xd-' + kind + '-wing');
+  { const F = mb && mw && aviary(D, kind, n, real); if (F) return F; }
   if (mb && mw) { const sz = things.size('xd-' + kind), B = new THREE.InstancedMesh(...mb[0], n), W = new THREE.InstancedMesh(...mw[0], n * 2), Z = new THREE.Matrix4().makeScale(0, 0, 0), S = new THREE.Vector3(real, real, real), S1 = new THREE.Vector3(1, 1, 1), w = new THREE.Matrix4(), q = new THREE.Quaternion(), at = sz[0] * 0.3;
     for (const m of [B, W]) { m.frustumCulled = false; m.userData.details = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(m); }
     return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { if (!vis) { B.setMatrixAt(i, Z); W.setMatrixAt(i * 2, Z); W.setMatrixAt(i * 2 + 1, Z); return; }
@@ -473,7 +494,7 @@ function doormats(D) {
   return n ? true : 'no floor at the doors';
 }
 
-// ================================================================ 25. REFLECTIONS IN THE OVEN GLASS AND THE TV
+// ================================================================ 25. REFLECTIONS IN THE TV
 function reflections(D) {
   const r = D.game.renderer; if (!r) return 'no renderer';
   const tv = D.room.quiz && D.room.quiz.tv; let n = 0;
@@ -507,20 +528,5 @@ function reflections(D) {
     D.tick((dt) => { D.tvOn = on; if (!on) return; if ((babT -= dt) < 0) { babT = 1.4 + Math.random() * 1.6; if (D.near(c, 7)) D.tvBabble(c, 0.25); } if ((stT -= dt) < 0) { stT = 40 + Math.random() * 40; if (D.near(c, 7)) D.snd('tvSting', c, 0.25); } }, c, 9);
     n++;
   }
-  // the oven door's glass: a big dark pane on a kitchen unit's front (the tower or under the hob)
-  const kz = D.room.zones && D.room.zones.kitchen, M = D.map;
-  if (kz && M.vTri) { let best = null; const T = M.vTri, cnt = T.length / 9;
-    for (let ti = 0; ti < cnt; ti++) { const o = ti * 9, cx = (T[o] + T[o + 3] + T[o + 6]) / 3, cz = (T[o + 2] + T[o + 5] + T[o + 8]) / 3, cy = (T[o + 1] + T[o + 4] + T[o + 7]) / 3; if (!inZone(kz, cx, cz, -0.05)) continue;
-      const fl = floorY(D, cx, cz); if (cy < fl + 0.25 || cy > fl + 1.6) continue;
-      const ys = [T[o + 1], T[o + 4], T[o + 7]], h = Math.max(...ys) - Math.min(...ys); if (h < 0.28 || h > 0.6) continue;
-      const w = Math.max(Math.hypot(T[o] - T[o + 3], T[o + 2] - T[o + 5]), Math.hypot(T[o] - T[o + 6], T[o + 2] - T[o + 8]), Math.hypot(T[o + 3] - T[o + 6], T[o + 5] - T[o + 8])); if (w < 0.32 || w > 0.75) continue;
-      if (!best || h * w > best.a) best = { ti, a: h * w, cy, h, w }; }
-    if (best) { const o = best.ti * 9, P = [0, 3, 6].map(j => new THREE.Vector3(T[o + j], T[o + j + 1], T[o + j + 2])); const e1 = P[1].clone().sub(P[0]), e2 = P[2].clone().sub(P[0]), nrm = e1.cross(e2).setY(0).normalize();
-      const cx = (Math.min(...P.map(p => p.x)) + Math.max(...P.map(p => p.x))) / 2, cz = (Math.min(...P.map(p => p.z)) + Math.max(...P.map(p => p.z))) / 2;
-      if (!D.room.indoors(cx + nrm.x * 0.3, cz + nrm.z * 0.3) || M.topAt(cx + nrm.x * 0.3, cz + nrm.z * 0.3) > floorY(D, cx, cz) + 0.3) nrm.negate();
-      const c = new THREE.Vector3(cx + nrm.x * 0.004, best.cy, cz + nrm.z * 0.004);
-      const g = new THREE.Mesh(new THREE.PlaneGeometry(best.w * 0.82, best.h * 0.72), envSrgb(new THREE.MeshPhongMaterial({ color: 0x0a0a0c, envMap: null, reflectivity: 0.38, combine: THREE.MixOperation, shininess: 120, specular: 0x444444, transparent: true, opacity: 0.92 })));
-      g.position.copy(c); g.lookAt(c.clone().add(nrm)); g.userData.details = true; D.scene.add(g); D.oven = c; n++;
-      try { g.material.envMap = envAt(c.clone().addScaledVector(nrm, 0.4)); g.material.needsUpdate = true; } catch (e) {} } }
-  return n ? true : 'no TV or oven found';
+  return n ? true : 'no TV found';
 }

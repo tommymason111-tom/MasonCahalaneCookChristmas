@@ -22,7 +22,9 @@ import { TAU, rng, clamp } from './details_core.js';
 import { coffeeTable, looseBy, worldPos, frontDoor, sinkTap, wallsAround, clearOfSigns, inZone, patchAt } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, drawLock, paperUV, turkeyModel } from './details_25.js';
 
-const _v = new THREE.Vector3(), _q0 = new THREE.Quaternion();
+const _v = new THREE.Vector3();
+// (what's been built out in the room, as the door sees it: put on the door, it stays where it is and goes round with it)
+const onDoor = (g, b) => { g.updateWorldMatrix(true, false); const M = new THREE.Matrix4().copy(g.matrixWorld).invert(); for (const k of ['vc', 'tx', 'gl', 'th']) for (const q of b[k]) q.applyMatrix4(M); return b; };
 // how much room it needs: the modelled one's own size (and a bit more, for what lies beside it), or the old one's
 const sz = ([id, x = 0, z = 0], w, d, h) => { const s = things.size(id); return s ? [s[0] + x + 0.005, s[2] + z + 0.005, s[1]] : [w, d, h]; };
 // places to put things (centres to search round, and how far)
@@ -174,9 +176,11 @@ export function buildMore1(D, run) {
     const cands = (D.room.doors || []).filter(d => d.group && (d.h || 1) < 1.2 && inZone(kz, worldPos(d.group, _v).x, _v.z, -0.1) && _v.y > A.kcY + 0.25);
     if (!cands.length) return 'no wall cupboards';
     const d = cands[0], hd = d.handle ? d.handle().clone() : worldPos(d.group, new THREE.Vector3());
-    const b = D.builder(), to = Math.atan2(D.cam.x - hd.x, D.cam.z - hd.z); if (!b.thing('xd-door-string', [hd.x, hd.y, hd.z], [0, Math.round(to / (Math.PI / 2)) * Math.PI / 2, 0])) for (let i = 0; i < 4; i++) b.geo(new THREE.TorusGeometry(0.03 + i * 0.002, 0.0016, 4, 14), 0xc9b48a, [hd.x, hd.y - 0.01 + i * 0.006, hd.z], [Math.PI / 2 + 0.2, 0, i * 0.5]);
-    const note = textCard(D, 'DON\'T OPEN. HINGE. I\'LL DO IT BOXING DAY. — PAUL', { w: 192, h: 128, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 24px x' }); b.print(note, 0.1, 0.066, [hd.x, hd.y - 0.07, hd.z], [0, to, 0]);
-    D.statics.add(b); D.taps.add({ pos: hd, r: 0.1, onTap: () => { toast(D, '🧵 Tied shut with garden string. "Don\'t open. Hinge." — Paul', 3); const p = who(D, 'paul'); if (p) p.say('Leave that! It\'s holding.', 3); } }); return true; });
+    const sz = new THREE.Box3().setFromObject(d.group).getSize(new THREE.Vector3()), square = sz.x < sz.z ? ((kz.x0 + kz.x1) / 2 > hd.x ? 1 : -1) * Math.PI / 2 : (kz.z0 + kz.z1) / 2 > hd.z ? 0 : Math.PI;      // (the way the door faces: into the kitchen)
+    const b = D.builder(); if (!b.thing('xd-door-string', [hd.x, hd.y, hd.z], [0, square, 0])) for (let i = 0; i < 4; i++) b.geo(new THREE.TorusGeometry(0.03 + i * 0.002, 0.0016, 4, 14), 0xc9b48a, [hd.x, hd.y - 0.01 + i * 0.006, hd.z], [Math.PI / 2 + 0.2, 0, i * 0.5]);
+    const note = textCard(D, 'DON\'T OPEN. HINGE. I\'LL DO IT BOXING DAY. — PAUL', { w: 192, h: 128, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 24px x' }); b.print(note, 0.1, 0.066, [hd.x, hd.y - 0.07, hd.z], [0, square, 0]);
+    d.group.add(onDoor(d.group, b).mesh(D.atlas));      // (tied on to the door, so it goes with it)
+    D.taps.add({ pos: (P) => P.set(Math.sin(square), 0, Math.cos(square)).multiplyScalar(0.05).add(d.handle ? d.handle() : hd), r: 0.07, live: () => !d.isOpen, onTap: () => { d.toggle(); toast(D, '🧵 Tied shut with garden string. "Don\'t open. Hinge." — Paul', 3); const p = who(D, 'paul'); if (p) p.say('Leave that! It\'s holding.', 3); } }); return true; });
   run('M18', "Paul's remote tied to the coffee table", () => { const ct = coffeeTable(D); if (!ct) return 'no coffee table'; const s = D.map.place(ct.cx, ct.cz, 0.055, 0.2, 0.03, { rad: 0.6, lo: ct.y - 0.02, hi: ct.y + 0.03, turns: true, tol: 0.015, margin: 0, inside: (x, z) => x > ct.x0 && x < ct.x1 && z > ct.z0 && z < ct.z1 }); if (!s) return 'the coffee table is full';
     const b = D.builder(); if (!b.thing('xd-remote')) { b.box(0.05, 0.022, 0.19, 0, 0.011, 0, 0x1a1a1a); for (let i = 0; i < 12; i++) b.box(0.01, 0.003, 0.008, -0.013 + (i % 3) * 0.013, 0.0235, -0.06 + Math.floor(i / 3) * 0.022, i === 0 ? 0xc8102e : 0x6a6a6a);
     b.box(0.052, 0.024, 0.03, 0, 0.012, 0.07, 0xb8b0a0); const lab = textCard(D, 'THE REMOTE. STAYS HERE.', { w: 128, h: 40, bg: '#b8b0a0', fg: '#222', font: 'bold 18px Arial' }); b.flat(lab, 0.05, 0.016, 0, 0.0245, 0.07, 0);      // gaffer tape round it
@@ -240,14 +244,15 @@ export function buildMore1(D, run) {
     put(D, b, s.x, s.y, s.z, s.ry); return true; });
   run('M28', "Charli's holiday fridge magnets", () => {
     const M = [['TENERIFE', '#f0a020', '#1a5ac8'], ['DUBAI', '#d4af37', '#1a1a1a'], ['BALI', '#2aa86a', '#ffffff'], ['NEW YORK', '#1a1a1a', '#ffd400'], ['LANZAROTE', '#e83a2a', '#ffffff'], ['IBIZA', '#3ac8e8', '#ffffff'], ['ROME', '#c8a060', '#5a1a1a'], ['MARRAKECH', '#c8402a', '#ffe0a0']];
-    const mag = (b, t, bg, fg) => { const uv = textCard(D, t, { w: 128, h: 80, bg, fg, font: '900 26px Arial', border: fg }); const tl = (Math.random() - 0.5) * 0.3; b.box(0.085, 0.055, 0.006, 0, 0, 0.003, new THREE.Color(bg).getHex(), [0, 0, tl]); b.print(uv, 0.08, 0.05, [0, 0, 0.0065], [0, 0, tl]); };
+    const mag = (b, t, bg, fg) => { const uv = textCard(D, t, { w: 128, h: 80, bg, fg, font: `bold ${Math.min(24, Math.floor(140 / t.length))}px Arial`, border: fg }); const tl = (Math.random() - 0.5) * 0.3; b.box(0.085, 0.055, 0.006, 0, 0, 0.003, new THREE.Color(bg).getHex(), [0, 0, tl]); b.print(uv, 0.08, 0.05, [0, 0, 0.0065], [0, 0, tl]); };
     const FF = D.room.anchors && D.room.anchors.fridgeFront;
     if (FF && FF.doors && FF.doors.length) {      // (the level's fridge: each magnet stuck to whichever door it's on, so it swings with it)
-      const ry = Math.atan2(FF.nx, FF.nz); let n = 0;
-      M.forEach(([t, bg, fg], i) => { const u = ((i % 4) - 1.5) / 4 * FF.w * 0.8, y = FF.y0 + FF.h * (0.52 + Math.floor(i / 4) * 0.14) + (Math.random() - 0.5) * 0.02;
+      const ry = Math.atan2(FF.nx, FF.nz), on = new Map(); let n = 0;
+      M.forEach(([t, bg, fg], i) => { const u = ((i % 4) - 1.5) / 4 * FF.w * 0.8, I = FF.ice, y0 = FF.y0 + FF.h * (0.52 + Math.floor(i / 4) * 0.14) + (Math.random() - 0.5) * 0.02, h0 = y0 - FF.y0, y = I && u > I.u0 - 0.05 && u < I.u1 + 0.05 && h0 > I.y0 - 0.035 && h0 < I.y1 + 0.035 ? FF.y0 + I.y0 - 0.17 + (Math.random() - 0.5) * 0.02 : y0;      // (none on the ice and water: lower down)
         const wp = new THREE.Vector3(FF.x + FF.nx * 0.004 + FF.ux * u, y, FF.cz + FF.nz * 0.004 + FF.uz * u);
         let best = null, bd = Infinity; for (const g of FF.doors) { const h = worldPos(g, new THREE.Vector3()); const d = Math.hypot(h.x - wp.x, h.z - wp.z); if (d < bd) { bd = d; best = g; } } if (!best) return;
-        const b = D.builder(); mag(b, t, bg, fg); const m = b.mesh(D.atlas); best.updateWorldMatrix(true, false); m.position.copy(best.worldToLocal(wp.clone())); const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry); best.getWorldQuaternion(_q0); m.quaternion.copy(_q0.invert().multiply(q)); best.add(m); n++; });
+        const b = D.builder(), all = on.get(best) || on.set(best, D.builder()).get(best); mag(b, t, bg, fg); const to = new THREE.Matrix4().makeRotationY(ry).setPosition(wp); for (const k of ['vc', 'tx', 'gl']) for (const g of b[k]) all[k].push(g.applyMatrix4(to)); n++; });
+      for (const [g, b] of on) g.add(onDoor(g, b).mesh(D.atlas));      // (a door's lot in one)
       D.taps.add({ pos: new THREE.Vector3(FF.x + FF.nx * 0.03, FF.y0 + FF.h * 0.6, FF.cz), r: 0.3, onTap: () => toast(D, '🧲 Charli\'s magnets. One from everywhere. "I\'ve been more places than you lot."', 3) });
       D.lastPos = [FF.x, FF.y0 + FF.h * 0.6, FF.cz]; return n ? true : 'no fridge doors'; }
     return 'no fridge doors to stick them to'; });      // (only ever on a door that carries them round with it: on the old house's, they stayed hanging in the air when it opened)

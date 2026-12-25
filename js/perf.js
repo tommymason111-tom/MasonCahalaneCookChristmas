@@ -85,9 +85,12 @@ export class SpriteLayer {
 const isCanvas = (im) => (typeof HTMLCanvasElement !== 'undefined' && im instanceof HTMLCanvasElement) || (typeof OffscreenCanvas !== 'undefined' && im instanceof OffscreenCanvas);
 const OTHER_MAPS = ['normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'lightMap', 'specularMap', 'envMap'];
 const matKey = (m) => [m.type, m.transparent, m.opacity, m.side, m.depthWrite, m.depthTest, m.alphaTest, m.color && m.color.getHex(), m.emissive && m.emissive.getHex(), m.polygonOffset, m.polygonOffsetFactor, m.polygonOffsetUnits, m.toneMapped, m.fog, m.blending, m.map.colorSpace].join('|');
-export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
+// home(x, z): is that indoors? A house's own signs are one shape a sheet (the squares of the map
+// met in the middle of the house, so it was four). doors: what the ones stuck to a door hang on: a door's lot is one shape too, and swings with it.
+export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24, home = null, doors = [] } = {}) {
+  const DOOR = new Map(); doors.forEach((d, i) => { if (d) for (const o of d.children) DOOR.set(o, i); });
   // (a level built inside a group of its own (Tewkes Road, a tenth wider than drawn) marks it userData.still: its signs too)
-  const cands = [scene, ...scene.children.filter(o => o.userData.still)].flatMap(h => h.children).filter(o => {
+  const cands = [scene, ...scene.children.filter(o => o.userData.still), ...doors.filter(Boolean)].flatMap(h => h.children).filter(o => {
     if (!o.isMesh || o.isInstancedMesh || !o.userData.sign || o.userData.live || o.userData.sign === 'photo' || !o.visible || o.children.length) return false;
     const m = o.material, t = m && m.map, g = o.geometry;
     if (Array.isArray(m) || !t || !t.image || !isCanvas(t.image) || !g.attributes.uv || g.attributes.position.count > 64 || g.groups.length > 1) return false;
@@ -104,6 +107,7 @@ export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}
   for (const list of groups.values()) {
     if (list.length < 2) continue;
     // pack the pictures, tallest first, in rows across sheets
+    const inHouse = (o) => { if (DOOR.has(o)) return true; if (!home) return false; o.updateWorldMatrix(true, false); const e = o.matrixWorld.elements; return !!home(e[12], e[14]); }, IN = new Set(list.filter(inHouse));
     const pics = [...new Set(list.map(o => o.material.map))].sort((a, b) => b.image.height - a.image.height);
     const sheets = []; let sh = null;
     const newSheet = () => { sh = { x: pad, y: pad, rowH: 0, items: [] }; sheets.push(sh); };
@@ -124,20 +128,20 @@ export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}
     // each sheet's signs, part of the map by part of the map, as one shape
     const byCell = new Map();
     for (const o of list) { const r = where.get(o.material.map); o.updateWorldMatrix(true, false); const p = o.getWorldPosition(new THREE.Vector3());
-      const k = sheets.indexOf(r.sheet) + ':' + Math.floor(p.x / cell) + ',' + Math.floor(p.z / cell); (byCell.get(k) || byCell.set(k, []).get(k)).push(o); }
+      const k = sheets.indexOf(r.sheet) + ':' + (DOOR.has(o) ? 'door ' + DOOR.get(o) : IN.has(o) ? 'home' : Math.floor(p.x / cell) + ',' + Math.floor(p.z / cell)); (byCell.get(k) || byCell.set(k, []).get(k)).push(o); }
     for (const members of byCell.values()) {
-      const r0 = where.get(members[0].material.map), sheet = r0.sheet, parts = [];
+      const r0 = where.get(members[0].material.map), sheet = r0.sheet, parts = [], door = DOOR.has(members[0]) ? doors[DOOR.get(members[0])] : null;
       for (const o of members) { const r = where.get(o.material.map), g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
         for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
         if (!g.attributes.normal) g.computeVertexNormals();
-        g.applyMatrix4(o.matrixWorld); const uv = g.attributes.uv;
+        if (door) o.updateMatrix(); g.applyMatrix4(door ? o.matrix : o.matrixWorld); const uv = g.attributes.uv;
         for (let i = 0; i < uv.count; i++) uv.setXY(i, (r.x + uv.getX(i) * r.w) / page, 1 - (r.y + (1 - uv.getY(i)) * r.h) / sheet.H);
         g.clearGroups(); parts.push(g); }
       const merged = mergeGeometries(parts, false); if (!merged) continue;
       merged.userData.keepCPU = true;      // (kept: a sign that's drawn on again is taken back out of it)
       const mat = members[0].material.clone(); mat.map = sheet.tex;
       const mesh = new THREE.Mesh(merged, mat); mesh.name = 'signs'; mesh.renderOrder = members[0].renderOrder; mesh.receiveShadow = members.some(o => o.receiveShadow); mesh.castShadow = members.some(o => o.castShadow);
-      mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); draws++; await step();
+      mesh.matrixAutoUpdate = false; mesh.updateMatrix(); (door || scene).add(mesh); draws++; await step();
       let at = 0; for (const o of members) { const n = o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count;
         const t = o.material.map; o.userData.packed = { mesh, start: at, count: n, on: o.parent }; at += n;
         o.removeFromParent(); packed++;
@@ -171,15 +175,23 @@ const GRID = 2, MARGIN = 1.2;
 export function nearBlockers(room, x, z) {
   const B = room.blockers || [];
   let g = room.__bgrid;
-  if (!g || g.arr !== B || g.len !== B.length) {
-    g = room.__bgrid = { arr: B, len: B.length, cells: new Map(), out: [] };
-    B.forEach((b, i) => { for (let cx = Math.floor((b.x0 - MARGIN) / GRID); cx <= Math.floor((b.x1 + MARGIN) / GRID); cx++) for (let cz = Math.floor((b.z0 - MARGIN) / GRID); cz <= Math.floor((b.z1 + MARGIN) / GRID); cz++) {
-      const k = cx * 100003 + cz; let l = g.cells.get(k); if (!l) g.cells.set(k, l = []); l.push(i); } });
-  }
+  if (!g || g.arr !== B || ((g.L.length !== B.length || (B.length && g.L[B.length - 1].b !== B[B.length - 1])) && !caughtUp(g, B))) { g = room.__bgrid = { arr: B, L: [], n: 0, at: 0, cells: new Map(), out: [] }; for (const b of B) sortIn(g, b); }
+  // (a few of them looked at again each time: a big door's own box is put away while it stands open and comes back as it shuts, so it's sorted in wherever it's turned up since)
+  for (let i = 0; i < 3 && g.L.length; i++) { const e = g.L[g.at = (g.at + 1) % g.L.length], b = e.b; if (b.x0 > -9000 && (Math.floor((b.x0 - MARGIN) / GRID) < e.x0 || Math.floor((b.x1 + MARGIN) / GRID) > e.x1 || Math.floor((b.z0 - MARGIN) / GRID) < e.z0 || Math.floor((b.z1 + MARGIN) / GRID) > e.z1)) lay(g, e); }
   const l = g.cells.get(Math.floor(x / GRID) * 100003 + Math.floor(z / GRID));
-  const out = g.out; out.length = 0; if (l) for (const i of l) out.push(B[i]);
+  const out = g.out; out.length = 0; if (l) for (const e of l) out.push(e.b);
   return out;
 }
+// one box into every square it's near (after the ones that were there before it)
+function lay(g, e) { const b = e.b, x0 = Math.floor((b.x0 - MARGIN) / GRID), x1 = Math.floor((b.x1 + MARGIN) / GRID), z0 = Math.floor((b.z0 - MARGIN) / GRID), z1 = Math.floor((b.z1 + MARGIN) / GRID);
+  for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) { const k = cx * 100003 + cz; let l = g.cells.get(k); if (!l) g.cells.set(k, l = []); let i = l.length; while (i > 0 && l[i - 1].n > e.n) i--; if (i && l[i - 1] === e) continue; if (i === l.length) l.push(e); else l.splice(i, 0, e); }
+  if (!e.in) { e.in = true; e.x0 = x0; e.x1 = x1; e.z0 = z0; e.z1 = z1; } else { e.x0 = Math.min(e.x0, x0); e.x1 = Math.max(e.x1, x1); e.z0 = Math.min(e.z0, z0); e.z1 = Math.max(e.z1, z1); } }
+function sortIn(g, b) { const e = { b, n: g.n++, in: false, x0: 0, x1: 0, z0: 0, z1: 0 }; g.L.push(e); lay(g, e); }
+// A CUPBOARD OPENED (or a drawer, or shut again) puts one box in the list or takes one out. Every one of the house's and the park's used to be sorted all over again for it, in the very picture it
+// started to open and again as it shut: only the one that's come or gone is, now. (more than a few at once: all of them, as ever)
+function caughtUp(g, B) { const L = g.L; let j = 0, gone = null; for (let i = 0; i < L.length; i++) if (j < B.length && L[i].b === B[j]) j++; else { (gone || (gone = [])).push(i); if (gone.length > 8) return false; } if (B.length - j > 24) return false;
+  if (gone) for (let k = gone.length - 1; k >= 0; k--) { const e = L[gone[k]]; L.splice(gone[k], 1); for (let cx = e.x0; cx <= e.x1; cx++) for (let cz = e.z0; cz <= e.z1; cz++) { const l = g.cells.get(cx * 100003 + cz), i = l ? l.indexOf(e) : -1; if (i >= 0) l.splice(i, 1); } }
+  for (; j < B.length; j++) sortIn(g, B[j]); return true; }
 
 // ONE KIND OF THING PER MATERIAL, FOR THE SAME PICTURE. three.js keeps one shader per material: when the same material is on a
 // plain mesh, then an instanced one, then a batched one (the house's vertex-coloured material is on all three), it works out

@@ -20,8 +20,9 @@ import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
 import { sharper, unzip } from './sharper.js';
 import * as spruce from './streetfir.js'; import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
+import * as greens from './greens.js';      // (the hedges, shrubs, pots and house plants, grown a leaf at a time)
 
-const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['seatstk'], sandybay: [] };      // (HAVE: which files there are. ALSO: a house's other files: its seats and soft things)
+const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['seatstk'], sandybay: ['seatssb'] };      // (HAVE: which files there are. ALSO: a house's other files: its seats and soft things)
 const NEWER = new Set(Object.values(ALSO).flat());      // (one of these has the last word on a thing that's in two)
 const SETS = new Map(), T = new Map(), MADE = new Map();      // (a file's name -> its pictures and material; a thing -> its shape; a shape turned or sized some way)
 
@@ -143,19 +144,19 @@ function open(name, early = false) {      // (early: a phone's house can be begu
 function plain(t) { t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.generateMipmaps = true; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.userData.keep = true; t.needsUpdate = true; return t; }
 let onStreet = ''; async function street(place) { if (place !== 'sandybay' && place !== 'tewkes' || onStreet === place) return; onStreet = place; try { const t = plain(new THREE.Texture(await createImageBitmap(await get(at('street_' + place + '.webp')), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))); if (onStreet !== place) return; const was = STREET.value; STREET.value = t; was.dispose(); } catch (e) { onStreet = ''; console.warn('things', e); } }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place, ...(ALSO[place] || [])] : [])];
-export function start(place) { try { for (const n of names(place)) open(n, true); street(place); firs.start(place); spruce.start(place); } catch (e) { console.warn('things', e); } }
+export function start(place) { try { for (const n of names(place)) open(n, true); street(place); firs.start(place); spruce.start(place); greens.start(place); } catch (e) { console.warn('things', e); } }
 // (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
 export const extra = (name, small = false) => { const S = open(name); if (small) S.small = true; return S.in; };      // (small: its half-size pictures will do, here: never the full ones, and the page's own copy goes once they're on the chip)
 export function drop(n) { const S = SETS.get(n); if (!S) return; for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); if (S.cabin) S.cabin.dispose(); } SETS.delete(n); }
 // (another house: the last one's own pictures and shapes are let go of)
 export async function load(place) { const want = names(place); for (const n of [...SETS.keys()]) if (!want.includes(n)) drop(n);
-  street(place); await Promise.all([...want.map(n => open(n, true).up), firs.load(place), spruce.load(place)]); }
-export const pictures = () => Promise.all([firs.pictures(), spruce.pictures(), ...[...SETS.values()].map(S => S.in.catch(() => {}))]);
+  street(place); await Promise.all([...want.map(n => open(n, true).up), firs.load(place), spruce.load(place), greens.load(place)]); }
+export const pictures = () => Promise.all([firs.pictures(), spruce.pictures(), greens.pictures(), ...[...SETS.values()].map(S => S.in.catch(() => {}))]);
 // (the graphics chip was taken away and given back: everything's read again)
-export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); firs.forget(); spruce.forget(); }
+export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); firs.forget(); spruce.forget(); greens.forget(); }
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi), true); S.hi = null; if (SETS.get(S.name) !== S) continue; if (pace) await pace();
-  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list[k].block, pace, alive: () => SETS.get(S.name) === S })) break; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } await firs.sharpen(renderer, { pace }); await spruce.sharpen(renderer, { pace }); }
+  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list[k].block, pace, alive: () => SETS.get(S.name) === S })) break; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } await firs.sharpen(renderer, { pace }); await spruce.sharpen(renderer, { pace }); await greens.sharpen(renderer, { pace }); }
 
 // ---------------------------------------------------------------- one of them
 export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); return t ? t.r.size : null; };

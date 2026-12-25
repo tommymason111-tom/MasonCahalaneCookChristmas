@@ -1,4 +1,4 @@
-// DEVELOPER MODE: THE PEOPLE. Pick somebody, and here's what they can be made to do: the two things they ask you for a hand with (plain names), come here, say
+// DEVELOPER MODE: THE PEOPLE. Pick somebody, and here's what they can be made to do: the three or four things they ask you for a hand with or come at you with (plain names), come here, say
 // something, show you their next wave or move, be flung. The headset's test board (testroom.js) and the panel on a phone or a computer (devmode.js) both read it from here, so they always match
 import { TASKS, whose } from './favours.js';
 import { nameOf } from './vrparts.js';
@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 export const JOBS = {
   karen: ['🧽', 'Mop up footprints'], karen2: ['🖼️', 'Straighten her picture'], paul: ['💡', 'Mend the fairy lights'], paul2: ['⛄', 'Pump up his snowman'], charli: ['🎉', 'Pull a cracker'], charli2: ['🛂', 'Stamp her passport'], tommy: ['📱', "Pop-ups on Nan's phone"], tommy2: ['📡', 'Hold the TV aerial'],
   lisa: ['🐩', 'Find Teddy'], lisa2: ['🎄', 'Tinsel round the tree'], michael: ['🤝', 'The secret handshake'], michael2: ['📮', 'Sort the post'], sophie: ['📸', 'Take her picture'], sophie2: ['🍸', 'Shake a cocktail'], jimmy: ['🎮', 'Beat the boss'], jimmy2: ['🎵', "The kids' music game"],
+  tommy3: ['🤖', 'Robot vacuum attack'], tommy4: ['🚁', 'Sprout drone attack'], charli3: ['🧳', 'Suitcase attack'], karen3: ['🧹', 'Dust bunny attack'], paul3: ['🦆', '99p bucket attack'], lisa3: ['🛒', 'Trolley attack'], michael3: ['📦', 'Flying parcels'], sophie3: ['👜', 'Handbag attack'], jimmy3: ['🎮', 'Boxing glove combo'], joan3: ['🍫', 'Chocolate tin bowling'],
   joan: ['📺', "Find what she's lost"], joan2: ['🫖', 'Pour her a tea'], teddy: ['🎾', 'Throw his ball'], teddy2: ['🦴', 'Catch a biscuit'] };
 export const PEOPLE = ['karen', 'paul', 'charli', 'tommy', 'lisa', 'michael', 'sophie', 'jimmy', 'joan', 'teddy'];
 export const jobsOf = (id) => TASKS.filter(k => whose(k) === id).map(k => ({ key: k, icon: (JOBS[k] || [])[0] || '🙋', name: (JOBS[k] || [])[1] || k }));
