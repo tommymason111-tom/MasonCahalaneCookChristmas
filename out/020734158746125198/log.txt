@@ -1,0 +1,7 @@
+k8q 34s vr true
+k8q 34s look {"open":false,"k":0,"now":"hero","L":["hero"]}
+k8q 44s press no hits
+k8q 67s by hand null
+k8q 69s one {"hits":0,"page":"moves","calls":301}
+k8q 70s off {"on":null,"page":"choose","L":["hero"]}
+k8q 70s no errors
