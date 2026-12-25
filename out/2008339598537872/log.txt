@@ -1,7 +1,0 @@
-cuflatpc 44s state {"flat":true,"stun":false,"drive":false,"d":0.22999988244632252,"mode":"roam","dead":false,"V":true,"same":true,"up":true,"vis":true,"T":true,"down":true,"xr":false}
-cuflatpc 44s asked again true
-cuflatpc 44s down on it true cue hand headset part fetched false
-cuflatpc 44s dragged 80 px: turned -4.21 deg
-cuflatpc 44s pulled to 0.59, let go: 3.43 m/s (meant 3.46), 0.00 deg off the line
-cuflatpc 44s page errors 0
-cuflatpc 44s no errors
