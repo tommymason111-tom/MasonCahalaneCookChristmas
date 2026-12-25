@@ -1,0 +1,14 @@
+Jbph 37s {"me":true,"view":true,"d":0.582500000000004,"button":true}
+Jbph 37s down {"on":true,"mine":true,"mode":"hand","yaw":"-0.053","hit":0}
+Jbph 40s 80 px quickly turns 0.00 deg; 20 px slowly 0.00
+Jbph 41s tapped a ball: aims at it {"yaw":"-0.053","to":"0.024","shut":true}
+Jbph 41s pulled {"pow":"1.00"}
+Jbph 42s let go {"moving":true,"v":"0.92"}
+Jbph 49s shot {"by":"me","first":"red","potted":["yellow"],"ids":[8],"white":false,"cushion":10,"off":[],"time":5.027500000000086}
+Jbph 49s after {"still":true,"mine":true,"yaw":"-1.25","fresh":false}
+Jbph 49s their go {"pow":true,"can":false,"strike":false}
+Jbph 50s watching from ["0.05","-1.00"]
+Jbph 50s the white moved from 0.000,-0.579 ["-0.235","-0.594"]
+Jbph 51s back {"on":false,"mode":"rest","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","near":0.05,"pos":[0,1.57,0]}
+Jbph 51s page errors 0
+Jbph 51s PROBLEMS 1 no big white
