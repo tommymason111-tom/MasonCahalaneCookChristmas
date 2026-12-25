@@ -1,0 +1,9 @@
+hrthrow1 56s ahead {"warmed":"done","ms":25405,"textures":[349,387],"sky":true}
+hrthrow1 57s on ["mighty",906,"effects 0, solid 1, moves 92, suit 540, pictures 888","walls ready true"]
+hrthrow1 57s stamp {"a":[null,0,0],"b":[0.8833333333333344,0,10],"lit":true,"grounded":true,"at":[0.5,2.3,-4.1]}
+hrthrow1 58s punch [[15,0,1,true]]
+hrthrow1 69s car {"best":{"x":-13.4485,"z":3.9,"yaw":-1.5707963267948966,"free":true},"id":"captur","held":true,"up":1.77}
+hrthrow1 76s throw {"held":true,"clear":19,"holding":false,"far":4.4,"top":2.2,"track":"1.8/2.2 3/1.7 4.3/0.6 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0 4.4/0","hand":[1.4,2.7,1.4,2.7,1.4,2.7],"ended":0}
+hrthrow1 77s back {"holes":0,"backTo":0,"on":null}
+hrthrow1 78s again ["sunny",1228,"effects 21, solid 22, moves 343, suit 945, pictures 1207"]
+hrthrow1 78s no errors
