@@ -21,6 +21,7 @@ const ROOMS = { hall: [(PLAN.front.a1 - 0.01) * SC, 1.23, -2.51, 0], study: [-8.
 const MOSTLY = 60000;      // (triangles, for everybody in the glass together: the more there are, and the further off, the lighter each one's copy)
 // (the lighter copies: only a shorter list of triangles, over the very same points. Made off to one side)
 const WORK = (url) => `const got = import(${JSON.stringify(url)}).then(async (m) => { await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }); onmessage = async (e) => { const [P, I, L] = e.data; try { const M = await got; postMessage(L.map(k => M.simplify(I, P, 3, Math.max(3, Math.round(I.length / 3 * k) * 3), 0.05)[0])); } catch (x) { postMessage(null); } };`;
+const BARE = (g) => { for (const k in g.attributes) delete g.attributes[k]; g.dispose(); };      // (only what's its own goes: the points are somebody else's)
 let NOW = null; onLeave(() => { if (NOW) NOW.dispose(); NOW = null; });
 
 const VERT = `
@@ -61,6 +62,8 @@ export class GlassLive {
     await shaders(W, () => !this.dead); if (this.dead) return;
     // (and its shape's sent to the chip: drawn for one picture, with no glass for any of it to be seen in)
     for (const t of [...W.children]) { t.visible = false; t.userData.ok = true; this.root.add(t); } if (this.dark) this.dark.visible = true; for (const t of this.root.children.slice()) { if (t.userData.of !== me) continue; t.visible = this.root.visible = this.sending = true; await picture(); await picture(); if (this.dead) return; t.visible = false; } this.sending = false; this.root.visible = false; this.ready = true;
+    // (and everybody else's, one at a time in the quiet, or the first look with somebody stood behind you was all of theirs at once)
+    for (const t of this.root.children.slice()) { if (t.userData.of === me || !t.isSkinnedMesh) continue; for (let i = 0; this.on && i < 9000; i++) await picture(); if (this.dead) return; const D = t.userData, G = t.geometry, L = [G]; if (D.rag && D.src === D.rag.mesh && D.rag.qlod && D.rag.qlod.glass) L.push(...D.rag.qlod.glass); for (const g of L) { if (this.on || t.userData.src !== D.src) break; t.geometry = g; for (const r of this.U.mgR.value) r.set(0, 0, -1, -1); this.sending = t.visible = this.root.visible = true; await picture(); this.sending = false; if (this.dead) return; if (!this.on) { t.visible = this.root.visible = false; t.geometry = G; } } await picture(); if (this.dead) return; }
   }
 
   async lighter(who) {
@@ -70,6 +73,17 @@ export class GlassLive {
         const ks = c === this.me ? [0.5, 0.3] : [0.33, 0.15], out = await new Promise((ok) => { W.onmessage = (e) => ok(e.data); W.onerror = () => ok(null); W.postMessage([P, I, ks], [P.buffer, I.buffer]); }); if (this.dead) return; if (!out) continue;
         q.glass = out.map(ix => { const o = new THREE.BufferGeometry(); for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k in g.morphAttributes) o.morphAttributes[k] = g.morphAttributes[k]; o.morphTargetsRelative = g.morphTargetsRelative; o.setIndex(new THREE.BufferAttribute(n > 65535 ? ix : new Uint16Array(ix), 1)); o.boundingSphere = g.boundingSphere; o.boundingBox = g.boundingBox; o.userData.keep = o.userData.shared = true; return o; }); (this.light = this.light || []).push([q, q.glass]); await picture(); if (this.dead) return; }
     } catch (e) { console.warn('mirror: lighter copies', e); } finally { if (W) W.terminate(); this.worker = null; } }
+
+  // (with a suit on there's the suit, and his head and his hands, which are most of him: over 70,000 triangles between them. Lighter copies of those too. Worked out once for each suit)
+  async cut(D) {
+    this.cutting = D; const id = D.S.id, C = this.cuts = this.cuts || new Map(), geo = (g, ix) => { const o = new THREE.BufferGeometry(); for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); for (const k in g.morphAttributes) o.morphAttributes[k] = g.morphAttributes[k]; o.morphTargetsRelative = g.morphTargetsRelative; o.setIndex(new THREE.BufferAttribute(ix, 1)); o.boundingSphere = g.boundingSphere; o.boundingBox = g.boundingBox; o.userData.keep = o.userData.shared = true; return o; };
+    let c = C.get(id); if (!c) { const W = await this.simpler([[D.k.geometry, [0.85, 0.55, 0.3]], [D.head, [0.75, 0.5, 0.25]]]); if (!W || this.dead) return; C.set(id, c = W); } if (this.me.rag.suited !== D) return;
+    if (this.worn) { this.worn.forEach(BARE); this.light = (this.light || []).filter(l => l[1] !== this.worn); } D.glass = { k: c[0].map(ix => geo(D.k.geometry, ix)), h: c[1].map(ix => geo(D.head, ix)) }; this.worn = [...D.glass.k, ...D.glass.h]; (this.light = this.light || []).push([{}, this.worn]); this.stale = true; }
+  async simpler(L) {
+    let W = null; const all = []; try { const u = URL.createObjectURL(new Blob([WORK(import.meta.resolve('meshoptimizer/simplifier'))], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 10000);
+      for (const [g, ks] of L) { const A = g.attributes.position, n = A.count, P = new Float32Array(n * 3), I = new Uint32Array(g.index.array); for (let i = 0; i < n; i++) { P[i * 3] = A.getX(i); P[i * 3 + 1] = A.getY(i); P[i * 3 + 2] = A.getZ(i); }
+        const out = await new Promise((ok) => { W.onmessage = (e) => ok(e.data); W.onerror = () => ok(null); W.postMessage([P, I, ks], [P.buffer, I.buffer]); }); if (!out || this.dead) return null; all.push(out.map(ix => (n > 65535 ? ix : new Uint16Array(ix)))); await picture(); }
+    } catch (e) { console.warn('mirror: a lighter suit', e); return null; } finally { if (W) W.terminate(); } return all; }
 
   // ---------------- the glass ----------------
   // every pane there is: its middle, how far it goes each way, which way it faces; and whose it is, if it's on a door that moves
@@ -101,7 +115,7 @@ export class GlassLive {
 
   // a suit's gone on (or come off), and there's no mirror about: a moment later, whoever you are in the glass gets changed too, and it's sent to the chip, so it's all done by the time you go and look
   dressed(dt) { const me = this.me, H = this.g.hero, S = H && H.on && H.suit && H.suit.S ? H.suit : null, id = S ? S.id : null; if (me.wearing === id || this.changing) { this.wait = 1.5; return; } if (me.wearing == null && id == null) return; if ((this.wait -= dt) > 0) return; this.changing = true; this.change().catch(() => {}).then(() => { this.changing = false; }); }
-  async change() { const me = this.me; me.suit(); const D = me.rag.suited, t = D && this.twin(D.k, me); if (!t || t.userData.ok) return; if (!t.userData.asked) this.ok(t); for (let i = 0; i < 600 && !t.userData.ok && !this.dead; i++) await picture(); if (this.dead || this.on || !t.userData.ok || t.userData.src !== D.k) return;
+  async change() { const me = this.me; me.suit(); const D = me.rag.suited, t = D && this.twin(D.k, me); if (!t) return; if (!D.glass) await this.cut(D); if (t.userData.ok || this.dead || me.rag.suited !== D) return; if (!t.userData.asked) this.ok(t); for (let i = 0; i < 600 && !t.userData.ok && !this.dead; i++) await picture(); if (this.dead || this.on || !t.userData.ok || t.userData.src !== D.k) return;
     for (const r of this.U.mgR.value) r.set(0, 0, -1, -1); this.sending = t.visible = this.root.visible = true; await picture(); await picture(); this.sending = false; if (this.dead) return; if (!this.on) { t.visible = false; this.root.visible = false; } }
 
   // ---------------- the people ----------------
@@ -140,14 +154,15 @@ export class GlassLive {
     // who else: whoever's in the room with it, and would show
     if ((this.lookT -= dt) <= 0 || !this.list) { this.lookT = 0.2; this.list = this.others(p, C, N, me.eye); this.stale = true; this.between(p, C, N, me); }
     if (this.stale || this.held !== this.holding() || this.suit !== me.rag.suited) { this.suit = me.rag.suited; this.stale = false; this.held = this.holding(); this.seen++; for (const t of this.now) t.visible = false; this.now.length = 0; this.gather(me, me.hold); this.hands(me); for (const c of this.list) this.person(c); this.tidy(); this.share(); }
+    { const D = me.rag.suited; if (D && !D.glass && this.cutting !== D) this.cut(D).catch(() => {}); }
     let tris = 0; for (const t of this.now) { const D = t.userData, s = D.src; { const G = this.shape(D, s); if (t.geometry !== G) t.geometry = G; } t.material = this.skin(s.material); if (!this.ok(t)) continue; let v = true; for (let o = s; o; o = o.parent) { if (!o.visible) { v = false; break; } if (o === D.top) break; } t.visible = v; if (!v) continue;
       if (D.shift) { s.updateWorldMatrix(true, false); const M = D.own || (D.own = new THREE.Matrix4()); if (t.matrixWorld !== M) { M.determinant = () => (s.matrixWorld.determinant() < 0 ? 1 : -1); t.matrixWorld = M; } M.copy(s.matrixWorld); M.elements[12] += D.shift.x; M.elements[13] += D.shift.y; M.elements[14] += D.shift.z; }
       tris += count(t.geometry); }
     if (this.dark) this.shade(me); this.tris = tris; this.root.visible = true; this.spent += (performance.now() - t0 - this.spent) * 0.1; }
   // (the shape they're drawn with: yours as it is while you're close to, a lighter one from further off; everybody else's a step lighter, and lighter still when there's a crowd in there)
   // (and with a suit just gone on, his own clothes till the suit's ready to be drawn in there: under it there's only his head and his hands)
-  shape(D, s) { const g = s.geometry, r = D.rag, q = r && r.qlod; if (D.dog) return D.dog; if (r && r.suited && s === r.mesh) { const t = this.twins.get(r.suited.k); if (!t || !t.userData.ok) return r.suited.was || g; } if (!q || s !== r.mesh || r.suited || !q.glass) return g; return D.pick < 0 ? q.base : q.glass[D.pick] || g; }
-  share() { let left = MOSTLY, n = 0; const me = this.me; for (const t of this.now) { const D = t.userData, s = D.src, r = D.rag; if (r && s === r.mesh && !r.suited && r.qlod && r.qlod.glass) { if (D.of === me) { D.pick = this.away < 1.8 ? -1 : this.away < 4.5 ? 0 : 1; left -= count(this.shape(D, s)); } else n++; } else left -= count(this.shape(D, s)); }
+  shape(D, s) { const g = s.geometry, r = D.rag, q = r && r.qlod; if (D.dog) return D.dog; if (r && r.suited && s === r.mesh) { const t = this.twins.get(r.suited.k); if (!t || !t.userData.ok) return r.suited.was || g; } if (r && r.suited && r.suited.glass && D.of === this.me) { const L = r.suited.glass, i = this.mine ?? -1; if (s === r.suited.k) return L.k[i + 1] || g; if (s === r.mesh) return L.h[i + 1] || g; } if (!q || s !== r.mesh || r.suited || !q.glass) return g; return D.pick < 0 ? q.base : q.glass[D.pick] || g; }
+  share() { let left = MOSTLY, n = 0; const me = this.me; this.mine = this.away < 1.8 ? (this.list && this.list.length ? 0 : -1) : this.away < 4.5 ? 0 : 1; for (const t of this.now) { const D = t.userData, s = D.src, r = D.rag; if (r && s === r.mesh && !r.suited && r.qlod && r.qlod.glass) { if (D.of === me) { D.pick = this.away < 1.8 ? -1 : this.away < 4.5 ? 0 : 1; left -= count(this.shape(D, s)); } else n++; } else left -= count(this.shape(D, s)); }
     if (n) for (const t of this.now) { const D = t.userData, r = D.rag; if (r && D.of !== me && D.src === r.mesh && r.qlod && r.qlod.glass) D.pick = count(r.qlod.glass[0]) <= left / n ? 0 : 1; } }
   // THE SOFT DARK UNDER THEM (lightfeet.js has it for the real ones, in one draw): the same again for whoever's in the glass, or they'd look laid on top of it. A small one under each shoe, that goes as it's lifted, and a wide faint one. (A touch stronger than the real ones: the floor in there's a picture, with no light of its own to set them off)
   soft() { const S = this.g.scene.getObjectByName('under people'); if (!S || !S.isInstancedMesh) return; const d = this.dark = new THREE.InstancedMesh(S.geometry, this.skin(S.material), (MOST + 1) * 3 + 1); d.name = 'in the mirror: under them'; d.instanceMatrix.setUsage(THREE.DynamicDrawUsage); d.matrixAutoUpdate = d.matrixWorldAutoUpdate = false; d.matrixWorld.determinant = () => -1; d.frustumCulled = false; d.renderOrder = -1; d.raycast = () => {}; d.count = 1; d.setMatrixAt(0, _m.makeScale(0, 0, 0)); d.userData = { live: true, ok: true }; d.boundingSphere = BALL; }
@@ -179,6 +194,6 @@ export class GlassLive {
   tidy() { if (this.twins.size < 60) return; for (const [s, t] of this.twins) if (this.seen - t.userData.seen > 40) { t.removeFromParent(); this.twins.delete(s); } }
 
   dispose() { if (this.dead) return; this.dead = true; if (this.worker) this.worker.terminate();
-    const off = (g) => { for (const k in g.attributes) delete g.attributes[k]; g.dispose(); }; for (const [q, L] of this.light || []) { if (q.glass === L) q.glass = null; L.forEach(off); } for (const t of this.twins.values()) if (t.userData.dog) { t.userData.dog.setIndex(null); off(t.userData.dog); }      // (only what's theirs: the points are the real one's)
+    const off = BARE; for (const [q, L] of this.light || []) { if (q.glass === L) q.glass = null; L.forEach(off); } for (const t of this.twins.values()) if (t.userData.dog) { t.userData.dog.setIndex(null); off(t.userData.dog); }      // (only what's theirs: the points are the real one's)
     this.root.removeFromParent(); this.root.clear(); for (const m of this.mats.values()) if (!Array.isArray(m)) m.dispose(); this.mats.clear(); this.twins.clear(); if (this.me) this.me.dispose(); this.me = null; if (NOW === this) NOW = null; }
 }
