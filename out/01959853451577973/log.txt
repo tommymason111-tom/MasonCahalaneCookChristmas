@@ -1,0 +1,9 @@
+Ghouseq2 26s 0 {"MB":55.1,"buf":221.7,"els":4513,"jsl":138,"geo":541,"tex":355,"bodies":108,"joints":0,"items":29,"nodes":3054,"ls":39,"iv":3,"prog":146}
+Ghouseq2 78s 1 sandybay {"MB":67.2,"buf":273.8,"els":4555,"jsl":133,"geo":500,"tex":361,"bodies":119,"joints":0,"items":38,"nodes":2939,"ls":39,"iv":3,"prog":283}
+Ghouseq2 119s 2 tewkes {"MB":66.1,"buf":245.1,"els":4532,"jsl":134,"geo":515,"tex":357,"bodies":108,"joints":0,"items":31,"nodes":3120,"ls":39,"iv":3,"prog":286}
+Ghouseq2 161s 3 sandybay {"MB":70.6,"buf":306.5,"els":4557,"jsl":134,"geo":470,"tex":364,"bodies":119,"joints":0,"items":37,"nodes":2911,"ls":39,"iv":3,"prog":290}
+Ghouseq2 202s 4 tewkes {"MB":68.3,"buf":246.4,"els":4533,"jsl":135,"geo":513,"tex":359,"bodies":108,"joints":0,"items":30,"nodes":3116,"ls":39,"iv":3,"prog":286}
+Ghouseq2 202s house: heap 66.1 > 68.3 MB, buffers 245.1 > 246.4, geo 515 > 513, tex 357 > 359, bodies 108 > 108, listeners 134 > 135, elements 4532 > 4533, over 1
+Ghouseq2 202s scene: Group 60>59, Sprite (hid) 55>54, food batch 26>24, Sprite 5>6
+Ghouseq2 202s PROBLEMS 2 heap grows 2.2 MB a time
+   textures grow 2.0 a time
