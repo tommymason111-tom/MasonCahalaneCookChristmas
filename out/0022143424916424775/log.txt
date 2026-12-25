@@ -1,0 +1,2 @@
+flu_vr3 53s MOVE take-off, one fist: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 46 going out 46 
+flu_vr3 54s MOVE a turn of 100 degrees: biggest change in a picture 1.4 m/s = 1% of flat out, at 0.1 s; speed coming in 46 least 46 most 46 going out 46 
