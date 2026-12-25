@@ -1,2 +1,0 @@
-stopiphone 107s {"slow":["30 0 61.8 family 2.7","35 0 82.9 family 1.7","46 0 45.8 family 2.2","113 1 52.9 family 9.9 park 2.2","129 1 61.3 family 1.2 park 1.1"],"first":{"n":106,"game":10.3,"draw":4.3,"cars":0.4,"nextDraw":44.8},"early":true,"worst":{"standing":82.9,"off to it":61.3,"round it":29.9,"beside it":33.5},"most":{"standing":868,"off to it":4472,"round it":840,"beside it":108},"shown":{"shown":4,"whole":1},"n":292}
-stopiphone 107s PROBLEMS 1 warning sharper: strips could not be checked
