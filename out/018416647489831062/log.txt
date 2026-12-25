@@ -1,0 +1,7 @@
+lk_l4 0s python there after 0 s, cores 4
+lk_l4 47s [   0.7] house 314009
+[   0.7] lit by ['sky', 'sun'] 10
+[  46.5] drawn /tmp/pyout/lk_l4/l4.png
+lk_l4 47s back l4.png 511081
+lk_l4 47s done in 47 s
+lk_l4 47s no errors
