@@ -1,0 +1,3 @@
+log(JSON.stringify(await ev(() => { const R = XM.room, out = {}; for (const [x, y, z] of [[9.29, 0.98, -4.08], [9.51, 1.98, -1.61], [-4.09, 1.33, -1.27], [-0.85,1.3,2.47]]) {
+  out[[x,y,z].join(',')] = { fl: R.floorAt(x, z), cols: R.colliders.filter(c => x >= c.min.x && x <= c.max.x && z >= c.min.z && z <= c.max.z).map(c => [c.min.y.toFixed(2), c.max.y.toFixed(2)].join('-')).join(' '), bl: R.blockers.filter(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1).map(b => (b.y0 ?? '') + '-' + (b.y1 ?? 'tall')).join(' ') }; }
+  out.nCols = R.colliders.length; out.floorCols = R.colliders.filter(c => c.max.y > 0.6 && c.max.y < 0.7 && (c.max.x - c.min.x) > 3).length; return out; })));
