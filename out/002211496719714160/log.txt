@@ -1,0 +1,19 @@
+fe1 63s ready on mighty powers true broke false
+fe1 63s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 7, first hettie, teddy true, crowds 1
+fe1 65s LASER EYES on each 
+    hettie: stood went 0.7 m, up 0.1, on feet - s, back 0.0, soot 1 frizz [>hop>run] "Ow! You cheeky little sod!"
+    tommy: stood went 0.3 m, up 0.1, on feet - s, back 0.0, soot 1 frizz [>hop>run] "I was hot already, mate. You didn't need to do that."
+    michael: stood went 0.2 m, up 0.1, on feet - s, back 0.0, soot 1 frizz [>hop] ""
+    joan: stood went 0.3 m, up 0.2, on feet - s, back 0.0, soot 1 [] ""
+fe1 96s ... and later 
+    hettie: stood went 4.4 m, up 0.1, on feet - s, back NOT, soot 1 frizz [>hop>run>back] "Ow! You cheeky little sod!"
+    tommy: stood went 3.7 m, up 0.3, on feet - s, back 8.0, soot 1 frizz [>hop>run>back] "I was hot already, mate. You didn't need to do that." "My BUM! Jim! My actual BUM!"
+    michael: stood went 2.6 m, up 0.3, on feet - s, back 7.6, soot 1 frizz [>hop>run>back] "Ooh! Hot off the press!" "What is it you do up there, Tommy? Marketing, is it?"
+    joan: stood went 0.4 m, up 0.2, on feet - s, back 0.0, soot 1 [] ""
+fe1 104s PUNCH 
+    hettie: over went 6.8 m, up 1.7, on feet 5.9 s, back NOT, soot 0 stars [>thrown>back] "You stay on your side of the road." "You AGAIN? Oh, sod off!"
+    tommy: over went 4.0 m, up 1.7, on feet 6.4 s, back 9.5, soot 0 stars [>thrown>back] "Timber! I'm the timber!" "Jim! Warn me next time!"
+    michael: over went 4.0 m, up 1.6, on feet 4.4 s, back 8.1, soot 0 [>thrown>back] "First class, that was!" "First class, this one. Catch!"
+    joan: stood went 1.1 m, up 0.0, on feet - s, back 0.0, soot 0 [] "Mind my hair, my love, I've only just had it done!" "Charli, love, Brenda's sent me a picture of her grandson. Lo"
+fe1 104s suit off patches out 0 people 0
+fe1 104s no errors
