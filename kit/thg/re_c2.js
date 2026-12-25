@@ -1,0 +1,1 @@
+async () => { const out = []; const R = XM.room; for (const [x, z, y] of [[4.6, -9.1, 2.33], [4.6, -3.85, 2.3], [-6.4, -12.1, 2.3]]) out.push([x, z, R.blockers.filter(b => x > b.x0 - 0.3 && x < b.x1 + 0.3 && z > b.z0 - 0.3 && z < b.z1 + 0.3).map(b => [b.x0, b.x1, b.z0, b.z1, b.y0, b.y1, b.soft, b.hard].map(v => typeof v === 'number' ? +v.toFixed(2) : v))]); return out; }
