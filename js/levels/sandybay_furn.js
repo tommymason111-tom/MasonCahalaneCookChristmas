@@ -2,6 +2,8 @@
 // merged by the Kit). Everything's built at floor level (y = 0); the house lifts the lot on to its raised floor.
 // Faces: ry is the way a piece faces (0 = toward +z), as the Kit's chairs (theirs: 0 = toward -z; noted where used).
 import * as THREE from 'three';
+import { archway } from './joinery.js';
+import { ARCH } from './sandybay_looks.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph, cyl } from '../geo.js';
 import { mould } from './frame.js';
@@ -351,7 +353,7 @@ export function mirrorWardrobe(k, axis, c, a0, a1, d, { h = 2.25, depth = 0.62, 
     for (let i = 0; i < n; i++) { const a = a0 + w * (i + 0.5), off = depth + 0.006 + (i % 2) * 0.028;
       B(w + 0.01, h - 0.05, 0.016, a, h / 2, off, FR);                                                    // the slim frame (it shows round the glass)
       const g = [w - 0.05, h - 0.13, 0.006, a, h / 2, off + 0.0085];                                      // the mirror glass: a real one, like the red bedroom's
-      if (k.bag) axis === 'x' ? k.bag.tbox('mirror', g[0], g[1], g[2], g[3], g[4], c + d * g[5], 1) : k.bag.tbox('mirror', g[2], g[1], g[0], c + d * g[5], g[4], g[3], 1);
+      if (k.bag) axis === 'x' ? k.bag.tbox('mirYel', g[0], g[1], g[2], g[3], g[4], c + d * g[5], 1) : k.bag.tbox('mirYel', g[2], g[1], g[0], c + d * g[5], g[4], g[3], 1);
       else B(...g, i % 2 ? 0xd9e2e7 : 0xd0dade);
     }
     B(len, 0.05, 0.07, m, h - 0.025, depth + 0.035, FR); B(len, 0.05, 0.07, m, 0.025, depth + 0.035, FR);     // the top and bottom tracks
@@ -385,7 +387,7 @@ export function vanity(k, axis, c, a, d, { w = 0.7 } = {}) {
   instead(k, w === 0.6 && has('basin-top') ? 'sc-ensvanity' : '', axis === 'x' ? [a, 0, c, d > 0 ? 0 : Math.PI] : [c, 0, a, d * Math.PI / 2], () => {
   if (has('basin-top')) { B(w, 0.49, 0.02, a, 0.545, 0.41, 0x8a8e92); B(w, 0.02, 0.4, a, 0.31, 0.2, 0x8a8e92); for (const s of [-1, 1]) B(0.02, 0.49, 0.4, a + s * (w / 2 - 0.01), 0.545, 0.2, 0x8a8e92); }      // (hollow, for the bowl to sink into)
   B(w - 0.06, 0.7, 0.02, a, 1.5, 0.012, 0xb8c6cc); B(w - 0.02, 0.74, 0.012, a, 1.5, 0.006, 0xfaf6ea); });
-  if (w === 0.6 && has(['basin-top', 'sc-ensvanity']) && k.bag) axis === 'x' ? k.bag.tbox('mirror', 0.54, 0.7, 0.002, a, 1.5, c + d * 0.0146, 1) : k.bag.tbox('mirror', 0.002, 0.7, 0.54, c + d * 0.0146, 1.5, a, 1);      // (its glass)
+  if (w === 0.6 && has(['basin-top', 'sc-ensvanity']) && k.bag) axis === 'x' ? k.bag.tbox('mirEns', 0.54, 0.7, 0.002, a, 1.5, c + d * 0.0146, 1) : k.bag.tbox('mirEns', 0.002, 0.7, 0.54, c + d * 0.0146, 1.5, a, 1);      // (its glass)
   k.lamp(axis === 'x' ? a : c + d * 0.03, 1.5, axis === 'x' ? c + d * 0.03 : a, 0xfff6e0, 0.0, false);
 }
 // a close-coupled toilet against a wall: the pan, the cistern with its lid and a chrome flush button, a soft-close seat
@@ -414,12 +416,7 @@ export function towelRail(k, axis, c, a, d, { w = 0.5, y0 = 0.25, h = 1.1, towel
 }
 // a white door lining and architrave round an inner doorway (both faces of a wall t thick): axis 'x' = the wall runs along
 // x at z = c; s0..s1 the opening, top the lintel
-export function architrave(k, axis, c, s0, s1, top, t = 0.1, { col = WHITE } = {}) {
-  const B = (ww, hh, dd, aa, y, off) => axis === 'x' ? k.box(ww, hh, dd, aa, y, c + off, col) : k.box(dd, hh, ww, c + off, y, aa, col);
-  B(0.02, top, t + 0.004, s0 + 0.01, top / 2, 0); B(0.02, top, t + 0.004, s1 - 0.01, top / 2, 0); B(s1 - s0, 0.02, t + 0.004, (s0 + s1) / 2, top - 0.01, 0);   // the lining
-  for (const side of [-1, 1]) { const off = side * (t / 2 + 0.008);
-    B(0.07, top + 0.07, 0.016, s0 - 0.035, (top + 0.07) / 2, off); B(0.07, top + 0.07, 0.016, s1 + 0.035, (top + 0.07) / 2, off); B(s1 - s0 + 0.14, 0.07, 0.016, (s0 + s1) / 2, top + 0.035, off); }
-}
+export function architrave(k, axis, c, s0, s1, top, t = 0.1, { col = WHITE } = {}) { archway(k, axis, c, s0, s1, top, t, col, ARCH); }
 // a white socket (double) or light switch on a wall face (axis 'x' = the wall along x at z = c, d = the room side)
 export function socket(k, axis, c, a, y, d, { sw = false, dbl = true } = {}) {
   const B = (ww, hh, t, aa, yy, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, yy, c + d * off, col) : k.box(t, hh, ww, c + d * off, yy, aa, col);
@@ -455,7 +452,7 @@ export function framed(k, axis, c, a, y, w, h, d, tex, { frameCol = 0x1e1f21, mo
 }
 // a low LED downlight in a ceiling (a bright disc)
 // (a rolled white rim standing a few millimetres proud of the ceiling, sloping in to the lamp set back in the middle of it)
-let RIM = null;
+let RIM = null, DISC = null;
 export function downlight(k, x, y, z) {
-  if (!RIM) { RIM = new THREE.LatheGeometry([[0.0475, -0.001], [0.0465, -0.0052], [0.044, -0.0066], [0.0405, -0.006], [0.0375, -0.0035], [0.034, -0.0012]].map(p => new THREE.Vector2(...p)), 20); }
-  k.parts.push(part(RIM.clone(), 0xecebe6, [x, y, z])); k.cyl(0.0345, 0.0345, 0.001, x, y - 0.001, z, 0xd8d4ca, 20); k.lamp(x, y - 0.0022, z, 0xfff6e6, 0.026, false); }
+  if (!RIM) { RIM = new THREE.LatheGeometry([[0.0475, -0.001], [0.0465, -0.0052], [0.044, -0.0066], [0.0405, -0.006], [0.0375, -0.0035], [0.034, -0.0012]].map(p => new THREE.Vector2(...p)), 20); DISC = new THREE.CircleGeometry(0.0345, 20).rotateX(Math.PI / 2); }
+  k.parts.push(part(RIM.clone(), 0xecebe6, [x, y, z])); k.parts.push(part(DISC.clone(), 0xd8d4ca, [x, y - 0.0015, z])); k.lamp(x, y - 0.0022, z, 0xfff6e6, 0.026, false); }

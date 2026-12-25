@@ -10,12 +10,12 @@
 //  22  someone always asleep on the sofa after dinner, snoring softly (Zzz)
 //  23  pine needles under the tree
 //  24  a funny doormat at each door
-//  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
+//  25  reflections in the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
 import * as things from '../things.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
-import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, inZone, coffeeTable, anchorsOf } from './details_find.js';
+import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
 import { HABITS } from './habits.js';
 
@@ -471,7 +471,7 @@ function doormats(D) {
   return n ? true : 'no floor at the doors';
 }
 
-// ================================================================ 25. REFLECTIONS IN THE OVEN GLASS AND THE TV
+// ================================================================ 25. REFLECTIONS IN THE TV
 function reflections(D) {
   const r = D.game.renderer; if (!r) return 'no renderer';
   const tv = D.room.quiz && D.room.quiz.tv; let n = 0;
@@ -505,20 +505,5 @@ function reflections(D) {
     D.tick((dt) => { D.tvOn = on; if (!on) return; if ((babT -= dt) < 0) { babT = 1.4 + Math.random() * 1.6; if (D.near(c, 7)) D.tvBabble(c, 0.25); } if ((stT -= dt) < 0) { stT = 40 + Math.random() * 40; if (D.near(c, 7)) D.snd('tvSting', c, 0.25); } }, c, 9);
     n++;
   }
-  // the oven door's glass: a big dark pane on a kitchen unit's front (the tower or under the hob)
-  const kz = D.room.zones && D.room.zones.kitchen, M = D.map;
-  if (kz && M.vTri) { let best = null; const T = M.vTri, cnt = T.length / 9;
-    for (let ti = 0; ti < cnt; ti++) { const o = ti * 9, cx = (T[o] + T[o + 3] + T[o + 6]) / 3, cz = (T[o + 2] + T[o + 5] + T[o + 8]) / 3, cy = (T[o + 1] + T[o + 4] + T[o + 7]) / 3; if (!inZone(kz, cx, cz, -0.05)) continue;
-      const fl = floorY(D, cx, cz); if (cy < fl + 0.25 || cy > fl + 1.6) continue;
-      const ys = [T[o + 1], T[o + 4], T[o + 7]], h = Math.max(...ys) - Math.min(...ys); if (h < 0.28 || h > 0.6) continue;
-      const w = Math.max(Math.hypot(T[o] - T[o + 3], T[o + 2] - T[o + 5]), Math.hypot(T[o] - T[o + 6], T[o + 2] - T[o + 8]), Math.hypot(T[o + 3] - T[o + 6], T[o + 5] - T[o + 8])); if (w < 0.32 || w > 0.75) continue;
-      if (!best || h * w > best.a) best = { ti, a: h * w, cy, h, w }; }
-    if (best) { const o = best.ti * 9, P = [0, 3, 6].map(j => new THREE.Vector3(T[o + j], T[o + j + 1], T[o + j + 2])); const e1 = P[1].clone().sub(P[0]), e2 = P[2].clone().sub(P[0]), nrm = e1.cross(e2).setY(0).normalize();
-      const cx = (Math.min(...P.map(p => p.x)) + Math.max(...P.map(p => p.x))) / 2, cz = (Math.min(...P.map(p => p.z)) + Math.max(...P.map(p => p.z))) / 2;
-      if (!D.room.indoors(cx + nrm.x * 0.3, cz + nrm.z * 0.3) || M.topAt(cx + nrm.x * 0.3, cz + nrm.z * 0.3) > floorY(D, cx, cz) + 0.3) nrm.negate();
-      const c = new THREE.Vector3(cx + nrm.x * 0.004, best.cy, cz + nrm.z * 0.004);
-      const g = new THREE.Mesh(new THREE.PlaneGeometry(best.w * 0.82, best.h * 0.72), envSrgb(new THREE.MeshPhongMaterial({ color: 0x0a0a0c, envMap: null, reflectivity: 0.38, combine: THREE.MixOperation, shininess: 120, specular: 0x444444, transparent: true, opacity: 0.92 })));
-      g.position.copy(c); g.lookAt(c.clone().add(nrm)); g.userData.details = true; D.scene.add(g); D.oven = c; n++;
-      try { g.material.envMap = envAt(c.clone().addScaledVector(nrm, 0.4)); g.material.needsUpdate = true; } catch (e) {} } }
-  return n ? true : 'no TV or oven found';
+  return n ? true : 'no TV found';
 }

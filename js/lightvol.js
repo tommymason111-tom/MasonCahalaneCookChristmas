@@ -11,6 +11,7 @@
 //   dress(scene, room)    where each flat surface is on the light pictures (once the house is built and nothing more will be joined up)
 //   use(scene, room)      this is the house on show; put(seconds): the light's faded up when it's come
 //   forget()              the house is being put away
+import { light as twinLight } from './levels/twin.js';
 import * as THREE from 'three'; import './levels/outsun.js';      // (outsun.js first: its own change to the same code is underneath this one)
 import { fetch } from './line.js'; import { LIGHT } from './lightpacks.js'; import * as feet from './lightfeet.js'; import * as out from './lightout.js'; const { OUT_PARS, OUT_AIR, OUT_FLAT } = out;
 export const OFF = (() => { try { return new URLSearchParams(location.search).get('lit') === '0'; } catch (e) { return false; } })();
@@ -118,6 +119,6 @@ export async function dress(root, step) { const f = F; if (OFF || !f) return 0; 
   const all = []; root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && o.geometry && o.geometry.attributes.position && o.geometry.attributes.normal && !kindOf(o).isMeshBasicMaterial && !kindOf(o).isShaderMaterial) all.push(o); }); const bb = new THREE.Box3(), done = [], mine = (a) => (a.byteLength === a.buffer.byteLength ? a : a.slice());
   for (const o of all) { if (F !== f) return 0; const g = o.geometry, pa = g.attributes.position, na = g.attributes.normal; if (g.attributes.xmLm || g.userData.xmLm || pa.isInterleavedBufferAttribute || na.isInterleavedBufferAttribute || !pa.array || !pa.array.length || !na.array || !na.array.length) continue; let moves = false; for (let p = o; p; p = p.parent) if (p.userData && (p.userData.live || p.userData.loose)) { moves = true; break; } if (moves) continue; if (!g.boundingBox) g.computeBoundingBox(); bb.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (bb.max.x < b[0] || bb.min.x > b[1] || bb.max.z < b[4] || bb.min.z > b[5]) continue;
     const q = { pp: mine(pa.array), ps: pa.itemSize, pk: whole(pa), nn: mine(na.array), ns: na.itemSize, e: Array.from(o.matrixWorld.elements), cnt: pa.count, I: g.index ? mine(g.index.array) : null }, size = q.pp.byteLength + q.nn.byteLength; g.userData.xmLm = true; sent += size;
-    done.push(d.match(q).then(r => { if (r) { n += r.got; g.setAttribute('xmLm', new THREE.BufferAttribute(r.lm, 2, true)); } }).finally(() => { sent -= size; if (room) { room(); room = null; } })); done[done.length - 1].catch(() => {});
+    done.push(d.match(q).then(r => { if (r) { n += r.got; g.setAttribute('xmLm', new THREE.BufferAttribute(twinLight(g, r.lm), 2, true)); } }).finally(() => { sent -= size; if (room) { room(); room = null; } })); done[done.length - 1].catch(() => {});
     while (sent > 8e6) await new Promise(r => { room = r; }); if (step && performance.now() - t0 > 10) { own += performance.now() - t0; await step(); t0 = performance.now(); } }
   own += performance.now() - t0; await Promise.all(done); if (f.w) { f.w.end(); f.w = null; } S.times.dress = Math.round(performance.now() - T0); S.times.own = Math.round(own); S.times.flat = n; return n; }
