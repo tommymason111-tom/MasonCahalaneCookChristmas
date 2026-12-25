@@ -150,7 +150,7 @@ export function bush(S, x, y, z, r, h, K, n, s = 0) { reseed(x * 173 + z * 59 + 
 export function trunk(S, a, b, ra, rb, tint, how = {}) { const L = a.distanceTo(b), n = Math.max(1, Math.round(L / 0.36)), m = how.round || 7, d = b.clone().sub(a).normalize(), s = V(1, 0, 0).addScaledVector(d, -d.x).normalize(), t = V().crossVectors(d, s); S.sheet('ba0', m, n, (i, j) => { const q = -(i % m) / m * 6.2832, w = s.clone().multiplyScalar(Math.cos(q)).addScaledVector(t, Math.sin(q)), k = j / n; return [a.clone().lerp(b, k).addScaledVector(w, (ra + (rb - ra) * k) * (1 + 0.04 * Math.sin(j * 2.3 + i))), w, 0.7 + 0.25 * k]; }, { tint, sway: [0, 0, 0] }); }
 
 // ---------------------------------------------------------------- planted
-const _v = new THREE.Vector3(), _d = new THREE.Vector3(), TURN = 0.12, MOST = 14000, ROOM = 17000;
+const _v = new THREE.Vector3(), _d = new THREE.Vector3(), TURN = 0.12, MOST = 17000, ROOM = 20000;
 class Garden {
   constructor(room, scene, S, I, { light, uniforms: more, sunny = [1, 1, 1], sky = null, mood = null, lawn }, back) { this.room = room; this.scene = scene; this.back0 = back; this.light = light; this.sunny = sunny; this.sky = sky; this.mood = mood && more ? [mood, more.uHi.value.clone(), more.uLo.value.clone()] : null; this.mats = []; this.meshes = []; const m = this.mat = material('the plants', light, more); m.alphaTest = 0.5; this.mats.push(m);      // (alphaTest, and map once it's here: for its shadow, which three.js draws)
     // (its list of corners is in two halves: what's in front of you, written out afresh as you go; then all of it that throws a shadow, for the sun)
