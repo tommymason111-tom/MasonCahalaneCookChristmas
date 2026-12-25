@@ -39,3 +39,12 @@ d_easy4 108s mulledwine 1 pour | Pick up the red wine |  hand |
 d_easy4 108s mulledwine 1  | Pour it into the steel milk jug | auto  | redwine (waiting)
 d_easy4 112s mulledwine 2 steam | Pick up the steel milk jug |  hand |  
 d_easy4 112s mulledwine 2  | Hold it up to the steam pipe | auto  | pot (waiting)
+d_easy4 116s mulledwine 3 drop | Pick up a slice of orange |  hand |  
+d_easy4 116s mulledwine 3  | Drop it into the glass mug | auto  | orangehot (waiting)
+d_easy4 118s mulledwine 4 strain | Pick up the steel milk jug |  hand |  
+d_easy4 118s mulledwine 4  | Pour it into the glass mug | auto  | pot (waiting)
+d_easy4 123s mulledwine 5 drop | Pick up a stick of cinnamon |  hand |  
+d_easy4 123s mulledwine 5  | Pop it in the glass mug | auto  | cinnamon (waiting)
+d_easy4 123s mulledwine 6  | There you are: a mulled wine! | auto  |  (waiting)
+d_easy4 124s mulledwine EASY {"made":true,"secs":26,"full":0.84,"on":["orangeslice","cinnamon"],"cubes":0,"held":[null,"barDrink_w36"],"worst":37.8}
+d_easy4 124s PROBLEMS 1 warning sharper: strips could not be checked
