@@ -1,0 +1,3 @@
+TAPT 10s SAYS sharper: strips could not be checked
+TAPT 18s [{"d":1.1,"hit":["Tommy's headset",1.4],"dist":0.81,"in":true,"can":true,"v":[0,0],"held":true,"hint":[""]}]
+TAPT 18s PROBLEMS 1 warning sharper: strips could not be checked
