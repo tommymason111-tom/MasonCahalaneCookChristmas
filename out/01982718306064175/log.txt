@@ -1,0 +1,23 @@
+sdn 10s never answered: fir-street.tex?v=42d567915d
+sdn 20s   says gave up on fir-street.tex?v=42d567915d
+sdn 20s never answered: fir-street.tex?v=42d567915d
+sdn 30s   says gave up on fir-street.tex?v=42d567915d
+sdn 31s never answered: fir-street.tex?v=42d567915d
+sdn 41s   says gave up on fir-street.tex?v=42d567915d
+sdn 42s never answered: fir-street.tex?v=42d567915d
+sdn 52s   says gave up on fir-street.tex?v=42d567915d
+sdn 54s   says the spruce Error: gone quiet: ./assets/things/fir-street.tex?v=42d567915d
+    at http://localhost:34507/js/line.js?v=a884498177:41:263
+sdn 70s karen:tewkes:hangry (got ready: sandybay): IN after 59.0 s, 8 there; 0 shaders
+sdn 70s    bulbs: 0:0 45572:0.29 45610:0.3 45768:0.42 52560:0.5 53455:0.59 53878:0.63 53987:0.68 54513:0.72 54925:0.76 55107:0.81 55681:0.85 55783:0.95 58743:1
+sdn 70s    level 42642 | atlas 45508 | spawns 45610 | photos 45720 | light 46870 | warmup 46871 | warm-tex 50391 | warm-refl 51710 | warm-geo 51710 | warm-frame 52526 | family 52532 | in-joan 52534 | ready 52548 | in-lisa 52756 | in-tommy 53448 | in-charli 53872 | in-paul 53979 | in-michael 54486 | in-sophie 54903 | in-jimmy 55090 | photos-late 55655 | details 55690 | all-in 55700 | ready 55700 | left-done 56941 | walls 57052 | sent 57476 | rehearsed 58913 | vr-frame 58915
+sdn 73s    3 s later: 8 there, all in: true
+sdn 74s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:34507/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:34507/js/pace.js?v=196c22db0b:29:73)
+    at async dressHouse (http://localhost:34507/js/xmas
+   warning gave up on fir-street.tex?v=42d567915d
+   warning the spruce Error: gone quiet: ./assets/things/fir-street.tex?v=42d567915d
+    at http://localhost:34507/js/line.js?v=a884498177:41:263
