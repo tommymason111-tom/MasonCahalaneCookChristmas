@@ -1,4 +1,0 @@
-hd1s 8s SAYS sharper: strips could not be checked
-hd1s 88s in {"walls":621,"near":48,"from":36,"asked":264,"hid":78,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
-hd1s 214s looked 28 of 146 ways, 0 with something wrong
-hd1s 214s PROBLEMS 1 warning sharper: strips could not be checked

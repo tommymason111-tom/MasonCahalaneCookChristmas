@@ -1,0 +1,3 @@
+ph_e_tewkes 10s newT LET'S GO pressed, s 9.5
+ph_e_tewkes 12s newT ready, s 12.2
+ph_e_tewkes 12s newT in: 0.1 s after the button, shaders made so far 230, touch 1, 430x739 x1.75, tier undefined, page open to in 12.3 s
