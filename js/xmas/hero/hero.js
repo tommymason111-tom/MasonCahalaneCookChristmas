@@ -49,10 +49,10 @@
 //   H.theme     theme.js: his music, from the suit going on till time's up
 //   H.folk      folkhit.js: what his powers do to people. H.folk.hit(at, dir, how, force, { who | r }): one way in for all of it
 //   H.fx        fx.js: ring(pos, dir, size, hue), dust(pos, n, size), sparks(pos, dir, n, hue), smoke(pos, n, size), glow(pos, size, hue, secs), gust(pos, dir). H.noise(id, pos, k) noise.js: whoosh, thump, zip, pop, boom, hum...: list at the top of it
-import { PHONE } from '../../quality.js'; import { bigPic, picInStrips } from '../../sharper.js';
+import { PHONE } from '../../quality.js'; import { picInStrips } from '../../sharper.js';
 import * as THREE from 'three';
 import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js'; import { Round } from './round.js'; import { Theme } from './theme.js'; import { Radio } from './radio.js';
-import { shaders } from '../../early.js'; import { picture } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js';
+import { shaders, inParts } from '../../early.js'; import { picture } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
 // THE WORDS ARE ONLY HERE (they may change): anywhere else says H.me(id).name, and none's ever drawn into a picture. ready: he can be picked (one that isn't finished isn't offered)
@@ -191,7 +191,8 @@ export class Hero {
   hum(kind) { return noises.hum(kind); }
   noise(id, pos = null, k = 1) { try { noises.noise(id, pos, k); } catch (e) { /* no sound: never mind */ } }
 
-  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!PHONE || !bigPic(R, t) || !await picInStrips(R, t, picture, () => 2)) R.initTexture(t); await picture(); if (this.dead) return; } }      // (a phone: the army's pictures are 17 MB each, and all at once that was a stop. A strip a picture)
+  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await picInStrips(R, t, picture, () => 1, 5e5)) R.initTexture(t); await picture(); if (this.dead) return; }      // (the army's pictures are 17 MB each, and all at once that was a stop. A strip a picture)
+    const L = []; o.traverse(m => { if (m.isBatchedMesh && !L.includes(m)) L.push(m); }); for (const m of L) { await inParts(m, () => !this.dead); if (this.dead) return; } }      // (and what they're made of: 3 MB, the moment the first of them turned up)
   // a new game, out of the headset: he's himself again
   clear() { this.off(); this.theme.stop(0.4); this.raid.clear(); this.round.clear(); }
   dispose() { this.off(); this.dead = true; this.theme.dispose(); for (const K of this.kits.values()) if (K.h && K.h.dispose) try { K.h.dispose(); } catch (e) { console.warn('hero dispose', e); } this.kits.clear(); this.steps.length = 0; this.body.off(); this.body.done(); this.round.dispose(); this.radio.dispose(); this.raid.dispose(); this.card.dispose(); this.screen.dispose(); this.trunk.dispose(); for (const it of [this.cars, this.smash, this.suit, this.lines, this.folk, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.folk = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }

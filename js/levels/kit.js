@@ -2,7 +2,7 @@
 // walls, textured floors, signs, food spots and lights. Every level returns the
 // same "room" object the game uses (bounds, colliders, blockers, spawns...).
 import * as THREE from 'three';
-import { part, merge, vcLambert, box, cyl, LOOK } from '../geo.js';
+import { part, merge, mergeBit, vcLambert, box, cyl, LOOK } from '../geo.js';
 import { looks } from '../finish.js';
 import { makeWindy, windDepth, windWeights } from '../wind.js';
 import { quality } from '../quality.js';
@@ -10,7 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTex, signTex, signFits, fitText, FONT } from '../textures.js';
 import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js'; import { Air } from '../air.js';
-import { onLeave, step } from '../pace.js';
+import { onLeave, step, slowly } from '../pace.js';
 import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
 import { nosed } from './fittings.js';
 import { twins, twin } from './twin.js';
@@ -312,7 +312,7 @@ export class Kit {
     let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
     for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
-    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); const t = twins(list), m = new THREE.Mesh(merge(t ? t.list : list), walls.length ? PAINTED() : vcLambert); this.scene.add(t ? twin(m, t) : m); await step(); }      // (a patch with painted walls in it is still one draw)
+    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); const t = twins(list); await step(); const m = new THREE.Mesh(await slowly(mergeBit(t ? t.list : list)), walls.length ? PAINTED() : vcLambert); this.scene.add(t ? twin(m, t) : m); await step(); }      // (a patch with painted walls in it is still one draw)
     await step(); windyFlush(this.scene); await step();
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
@@ -351,7 +351,7 @@ export class Kit {
       };
     }
     room.air = this.air; room.kitLights = { lamps: this.lamps, halos: this.halos, lights, windows: this.wxWindows };      // (weather.js: a warm pool under the outdoor lamps at night)
-    room.nav = new NavGrid(room);
+    await step(); room.nav = new NavGrid(room);
     room.tommySpots = room.nav.sampleSpots(spotCount);
     room.zfixed = this.zfixed;
     return room;
