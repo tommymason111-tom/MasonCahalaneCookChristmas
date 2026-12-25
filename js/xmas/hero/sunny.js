@@ -12,13 +12,13 @@ const COST = { ball: 0.09, beam: 0.10, fly: 0.010, flat: 0.045 }, TRICKLE = 0.01
 
 export default class SunHero {
   static info = { id: 'sunny', moves: [
-    { id: 'fly', name: 'FLY', big: true, hold: true, how: { vr: 'Hold a fist out in front of you and squeeze', phone: 'Hold FLY and look where you want to go', pc: 'Hold X and look where you want to go' } },
-    { id: 'throw', name: 'SUN BALL', big: true, how: { vr: 'Hold a trigger, throw, and let go', phone: 'Look at something and tap SUN BALL', pc: 'Look at something and press C' } },
-    { id: 'charge', name: 'CHARGE', big: true, hold: true, how: { vr: 'Hold both open hands up to the sky', phone: 'Hold CHARGE', pc: 'Hold V' } },
-    { id: 'beam', name: 'SUNBEAM', hold: true, how: { vr: 'Both palms out in front, both triggers', phone: 'Hold SUNBEAM', pc: 'Hold B' } },
+    { id: 'fly', name: 'FLY', key: 'X', big: true, hold: true, how: { vr: 'Hold a fist out in front of you and squeeze', phone: 'Hold FLY and look where you want to go', pc: 'Hold X and look where you want to go' } },
+    { id: 'throw', name: 'SUN BALL', key: 'C', big: true, how: { vr: 'Hold a trigger, throw, and let go', phone: 'Look at something and tap SUN BALL', pc: 'Look at something and press C' } },
+    { id: 'charge', name: 'CHARGE', key: 'V', big: true, hold: true, how: { vr: 'Hold both open hands up to the sky', phone: 'Hold CHARGE', pc: 'Hold V' } },
+    { id: 'beam', name: 'SUNBEAM', key: 'B', hold: true, how: { vr: 'Both palms out in front, both triggers', phone: 'Hold SUNBEAM', pc: 'Hold B' } },
     ...STRONG_MOVES,
-    { id: 'flat', name: 'FLAT OUT', how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
-    { id: 'hover', name: 'HOVER', how: { vr: 'Flying: open your hands, palms down', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
+    { id: 'flat', name: 'FLAT OUT', press: false, how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
+    { id: 'hover', name: 'HOVER', press: false, how: { vr: 'Flying: open your hands, palms down', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
   ] };
   constructor(H) { this.H = H; this.S = this.F = this.T = null; this.E = 0.7; this.shown = -1; this.flat = false; this.balls = Array.from({ length: BALLS }, () => ({ p: V(), v: V(), t: 0, on: false, k: 1 })); this.grow = [0, 0]; this.btn = { charge: false, beam: false }; this.bk = 0; this.trail = 0; this.acc = 0; this.wasFull = false; this.palm = V(); this.lampT = 0; this.heat = 0; this.petals = 0; }
   async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 1 }); this.T = new Things(this.H, this.S); this.X = new Strong(this.H, this.S); await early(this.T.root, [], () => !this.H.dead); }
