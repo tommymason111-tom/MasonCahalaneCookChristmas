@@ -33,7 +33,7 @@ export function fullOf() { if (!full()) return false; const c = cap(); return sh
 export function countOn(gl) { gl0 = gl; out = [];
   const on = (k, f) => { const real = gl[k]; if (!real) return; gl[k] = function (...a) { n++; f(a); return real.apply(gl, a); }; };
   const size = (s, w, h) => (s ? s.byteLength || (s.width ? s.width * s.height * 4 : 0) : w * h * 4 || 0) / 1048576;
-  on('linkProgram', (a) => { sh++; since = 0; if (cap) out.push({ p: a[0], n: 0 }); if (begun) begun(); });
+  { const real = gl.linkProgram; gl.linkProgram = function (p) { n++; real.call(gl, p); if (!p.xmAs) chipBegun(p); }; }      // (one that was made ahead costs nothing: shaderahead.js)
   on('bufferData', (a) => { mb += (typeof a[1] === 'number' ? a[1] : (a[1] && a[1].byteLength) || 0) / 1048576; });
   on('texSubImage2D', (a) => { mb += a.length > 7 && !(a[8] && a[8].byteLength) ? a[4] * a[5] * 4 / 1048576 : size(a[a.length - 1], a[4], a[5]); });      // (a strip of a picture's only as big as the strip)
   on('texSubImage3D', (a) => { mb += size(a[10]); });

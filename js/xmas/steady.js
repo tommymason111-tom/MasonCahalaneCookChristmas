@@ -41,13 +41,13 @@ export class Steady {
   took() { this.tookAt = performance.now(); }
   waited(t = performance.now()) { return this.pickedAt ? t - this.pickedAt : 0; }
   get none() { return this.choosing && this.moving && performance.now() - this.lateAt < 60; }
-  get mb() { if (this.choosing) return this.moving ? clamp(this.mbs / 4, LEAST, 0.5) : clamp(this.mbs, 1, MOST); const more = this.waited() > 3000 ? 2 : 1; return this.moving ? clamp(this.mbs / 2, more, 3) : clamp(this.mbs, 2 * more, MOST); }
+  get mb() { if (this.choosing) return this.moving ? clamp(this.mbs / 4, 0.5, 1) : clamp(this.mbs, 2, MOST); return this.moving ? clamp(this.mbs / 2, 2, 3) : clamp(this.mbs, 4, MOST); }
   // (a shader's made by the browser's other half, the one that hands the pictures over, so on some headsets everything waits while it is. Where they've turned out dear: fewer, further apart)
   get apart() { const dear = this.dear > 0.5; return this.choosing ? (dear ? 6 : this.moving ? 3 : 1) : dear && this.waited() < 6000 ? 2 : 1; }
   // (and how many may be being made at once: the browser's other half has more than one pair of hands. One, while you're picking cards and moving about; more once you're waiting for the door)
   get out() { return !this.choosing ? 3 : this.moving ? 1 : 2; }
-  // (sums fit in what's left of a picture once the hallway's drawn. Moving about: a little less, and less again just after one that was late)
-  ms(own, hz) { const m = clamp(1000 / Math.min(hz, 1000 / Math.max(1, this.usual)) - own - (this.moving ? 4.5 : 3), 2.5, 9); return this.moving && performance.now() - this.lateAt < 100 ? Math.max(2, m / 2) : m; }
+  // (sums fit in what's left of a picture once the hallway's drawn, whatever your head's doing. Less just after one that was late, if you're moving and there are still cards to pick)
+  ms(own, hz) { const m = clamp(1000 / Math.min(hz, 1000 / Math.max(1, this.usual)) - own - 3, 2.5, 9); return this.choosing && this.moving && performance.now() - this.lateAt < 50 ? Math.max(2, m / 2) : m; }
   rest(t) {
     if (t < this.quiet) return true; if (this.late && this.moving && this.choosing && t - this.restAt > 150) { this.restAt = t; return true; }
     if (this.moving) { if (!this.held) this.held = t; this.free = 0; this.n.held++; } else if (++this.free > 30) this.held = 0; return false;

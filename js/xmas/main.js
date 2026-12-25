@@ -824,7 +824,7 @@ async function drawAside(draw, long, rest) {      // (long: how long at a time, 
     let t0 = performance.now(); scene.updateMatrixWorld();
     // (part: a big thing's done some of its pieces at a time, the rest of them out of the picture meanwhile. L: what there is of it still to do)
     let part = null;
-    while (todo.length || part) { const some = new Set(), culled = [], out = [], much = piece(1.2e6), few = much < 1.2e6; let n = 0;
+    while (todo.length || part) { const some = new Set(), culled = [], out = [], much = piece(1.2e6), few = waiting() && renderer.xr.isPresenting; let n = 0;
       if (part) { some.add(part.o); } else do { const o = todo.shift(), z = sizeOf(o); if (few && z > much * 1.5) { const L = []; o.traverse(x => { if (x.isMesh || x.isPoints || x.isLine || x.isSprite) L.push(x); }); if (L.length > 1) { if (n) { todo.unshift(o); break; } part = { o, L }; some.add(o); break; } } some.add(o); drawnAside.add(o); n += z; } while (todo.length && some.size < 6 && n < much);
       if (part) { const now = new Set(); let m = 0; do { const x = part.L.shift(), g = x.geometry; now.add(x); m += g && g.attributes.position ? drawBytes(g) : 0; } while (part.L.length && m < much && now.size < 24); part.o.traverse(x => { if ((x.isMesh || x.isPoints || x.isLine || x.isSprite) && !now.has(x)) { out.push([x, x.layers.mask]); x.layers.mask = 0; } }); }
       if (few) for (const o of some) { await sendShapes(o, draw, rest); if (W.dead || W.enough) return; }
