@@ -1,0 +1,5 @@
+iwn4 15s ok Maureen (0 to the side): past after 35.5 s, stood 27.5 s, closest 0.89 m; -4.3 w, -4.2h i, -4.2h i, -4.2h i, -3.3 w, -2.0h i, -2.0h i, -2.0h i, -2.0 w, -2.0h i, -2.0h i, -2.0 i, -0.4 w, 0.2 i, 0.4 w, 0.8 i, 0.8 i, 1.8 w; 0.0 Merry Christmas, Tommy! This one's yours. No, it i | 9.0 Everybody's getting one this year. Even him with t | 16.0 I licked two hundred envelopes. My tea tastes of g
+iwn4 15s NOT Des (0.3 to the side): past after null s, stood 31.5 s, closest 0.88 m; -4.4 w, -4.2h i, -4.2h i, -4.2h i, -2.9 w, -2.3h i, -2.3h i, -2.3h i, -1.9 w, -1.9h i, -1.9h i, -1.2 w, 0.2 i, 0.2h i, 0.2h i, 0.2 w, 0.2 i, 0.8 i, 0.8 i, 0.8 w; 8.5 This is my third cup. I haven't been home for the  | 16.0 She's hoovering. So I'm out. | 24.5 Joan does a proper cup of tea. You could stand up 
+iwn4 15s ok Barry CAR in it -0.13 (-0.3 to the side): past after 14.5 s, stood 7.5 s, closest 9.00 m; -4.3 w, -1.6 w, 0.6 w, 1.0 i, 1.0 w, 1.5 i, 1.5 i, 2.5 w; 
+iwn4 15s PROBLEMS 2 warning sharper: strips could not be checked
+   1 never got past

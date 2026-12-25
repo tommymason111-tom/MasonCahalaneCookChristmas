@@ -1,9 +1,0 @@
-TIPVS 13s in
-TIPVS 33s none {"drawMs":6.3,"draws":424,"tris":2268658,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
-TIPVS 33s six {"drawMs":6.5,"draws":446,"tris":2503078,"updateMs":0,"worst":3.1,"k":0.99,"two":3,"lights":2,"softened":43}
-TIPVS 33s none again {"drawMs":9.1,"draws":434,"tris":2301784,"updateMs":0,"worst":0,"k":0,"two":0,"lights":2,"softened":0}
-TIPVS 33s six again {"drawMs":6.5,"draws":448,"tris":2486426,"updateMs":0.1,"worst":1.3,"k":0.99,"two":3,"lights":2,"softened":41}
-TIPVS 33s after {"softened":0,"root":false,"ring":false,"late":{"sofar":15,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","MeshStandardMaterial left wrist: the watch","MeshStandardMaterial Mesh","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","MeshLambertMaterial SkinnedMesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
-TIPVS 54s e0 true true [ null, null, null ]
-TIPVS 61s e6 true true [ 'lisa', 'joan', 'tommy' ]
-TIPVS 61s PROBLEMS 1 warning sharper: strips could not be checked
