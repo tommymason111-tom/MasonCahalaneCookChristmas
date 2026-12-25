@@ -27,7 +27,7 @@ const NORM = `#include <normal_fragment_maps>
         else if ( k < 4 ) { q *= 2.0; x *= 2.0; y *= 2.0; s = textureGrad( suB, q, x, y ).xyz; diffuseColor.rgb *= 0.985 + 0.03 * s.z; fiS = 0.8; fiG = 0.50 + 0.10 * s.z; }
         else if ( k < 7 ) { const vec2 z = vec2( 0.5, 2.0 ); float h = fract( dot( vColor, vec3( 91.7, 57.3, 33.1 ) ) ); q = q * z + vec2( h, h * 7.0 ); x *= z; y *= z; s = textureGrad( suT, q, x, y ).xyz; float t = s.z * 2.0 - 1.0; diffuseColor.rgb *= exp( t * vec3( 0.50, 0.62, 0.76 ) ); fiS = 0.9; fiG = 0.70 + 0.14 * t; }
         else if ( k == 7 ) { s = textureGrad( suB, q * 5.0, x * 5.0, y * 5.0 ).xyz; d = 0.35; fiS = 1.0; fiG = 0.80 + 0.08 * s.z; fiM = 1.0; }
-        else if ( k == 8 ) { fiS = 1.0; fiG = 0.93; }
+        else if ( k == 8 ) { fiS = 1.6; fiG = 0.93; }
         else { q *= 4.0; x *= 4.0; y *= 4.0; s = textureGrad( suC, q, x, y ).xyz; diffuseColor.rgb *= 0.87 + 0.26 * s.z; fiF = 0.35; }
         if ( k != 8 ) { vec3 a = cross( eY, normal ), b = cross( normal, eX ), t = a * x.x + b * y.x, u = a * x.y + b * y.y; float m = d / sqrt( max( max( dot( t, t ), dot( u, u ) ), 1e-12 ) ); s.xy = s.xy * 2.0 - 1.0; normal = normalize( normal + ( t * s.x + u * s.y ) * m ); } } }`;
 // the room (or the sky) in it, blurred by how dull it is: a pale ceiling, darker walls, soft windows on every side. As bright as what's falling on it

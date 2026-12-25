@@ -12,7 +12,7 @@ all('paint', 0xf6f5f0, 0xf8f6f0, 0xf8f8f6, 0xeeeeea, 0xeee8d2, 0xf2efe6, 0xf2ead
   0x3a3d42, 0x5a5e64, 0x62666c, 0xfafaf8, 0xe5e5e1, 0xe8e8e4, 0xeeeeec, 0xf6f2f0, 0xdcdcd4);
 all('wood', 0xc8a878, 0xd8b888, 0xb88a52, 0xbc9a6a, 0xc89a62, 0xd0b080, 0x5a2a1c, 0x3a1a14, 0x2a120c, 0x7a5232, 0x6a4628, 0x6a4a2a, 0x8a6a42, 0x5a3a1a, 0xb08a5a, 0xc8a676, 0x7a4a26, 0x5a3418, 0x2a1a10, 0x4a3226, 0x7a4020, 0x4a3020, 0x8a5a2b);
 all('metal', 0x8a8c90, 0xc8ccd0, 0xd4d8dc, 0xd0d4d8, 0xb8bcc0, 0xc8c8cc, 0xc0c0c8, 0x9a9ea2, 0xd4af37, 0xc9a24a, 0x7c7e84, 0x838589, 0x6a6c72, 0xd8d8dc);
-all('gloss', 0xfafafa, 0xf6f8fa, 0x121214, 0x141416, 0x1c1c1e, 0x222224);
+all('gloss', 0xfafafa, 0xf6f8fa, 0x121214, 0x141416, 0x1c1c1e, 0x222224, 0x0c0c0e, 0x1a1a1a, 0x1a1c20, 0x26282e, 0x1e2024, 0x2a2a2c, 0x101012, 0x3a3a3a);
 all('cloth', 0xf8f8fa, 0xf8f4f0, 0xe8d8e8, 0xd8e4f0, 0xf4e8d8);
 export const start = () => looks({ colours: COLOURS, inside: ([x, y, z]) => x > W - 0.3 && x < E + 0.3 && z > ZPN - 0.3 && z < ZF + 0.6 && y < CEIL + 0.2 });
 
@@ -63,3 +63,14 @@ export function polycarb(tile) { const m = new THREE.MeshLambertMaterial({ color
       diffuseColor.rgb *= 1.0 - 0.20 * pcR + 0.05 * pcH * saturate( 1.0 - pcF ) - 0.07 * pcD; diffuseColor.a = min( 1.0, diffuseColor.a + 0.14 * pcR + 0.05 * pcD );`)
     .replace('#include <opaque_fragment>', `if ( ! gl_FrontFacing ) outgoingLight += diffuseColor.rgb * vec3( 0.40, 0.44, 0.47 ) * ( 1.0 - 0.25 * pcD );      // (from underneath: the sky, through it)
       #include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'polycarb' + tile; return m; }
+
+// A CUPBOARD'S OR DRAWER'S FRONT: a real frame (its edges eased, a bevel down to the panel all round) and the panel set back in it, its boards V-jointed
+// (n of them; 0: a flat panel). Middle of the leaf at (cx, cy), its back at z0, w x h x t, facing fz. No more triangles than the flat strips it had
+export function cabFront(add, w, h, t, [cx, cy, cz], fz, col, panel, { ins = 0.065, insY = ins, n = 0 } = {}) { const F = [], B = [], V = [], X = w / 2, Y = h / 2, T = t / 2, e = Math.min(0.0025, t * 0.2), x1 = X - ins, y1 = Y - insY, dp = 0.0075, bv = 0.0055, x2 = x1 - bv, y2 = y1 - bv, D = T - dp;
+  const quad = (L, a, b, c, d) => { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], N = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...N) || 1; for (const p of [a, b, c, a, c, d]) L.push(...p, N[0] / l, N[1] / l, N[2] / l); };
+  const ring = (L, a, b, za, c, d, zc) => { quad(L, [-a, -b, za], [a, -b, za], [c, -d, zc], [-c, -d, zc]); quad(L, [a, -b, za], [a, b, za], [c, d, zc], [c, -d, zc]); quad(L, [a, b, za], [-a, b, za], [-c, d, zc], [c, d, zc]); quad(L, [-a, b, za], [-a, -b, za], [-c, -d, zc], [-c, d, zc]); };
+  ring(F, X, Y, -T, X, Y, T - e); ring(F, X, Y, T - e, X - e, Y - e, T); ring(F, X - e, Y - e, T, x1, y1, T); ring(F, x1, y1, T, x2, y2, D); quad(F, [X, -Y, -T], [-X, -Y, -T], [-X, Y, -T], [X, Y, -T]);
+  const g = 0.0032, dg = 0.0042; for (let i = 0; i < Math.max(1, n); i++) { const m = Math.max(1, n), a = -x2 + 2 * x2 * i / m + (i ? g : 0), b = -x2 + 2 * x2 * (i + 1) / m - (i < m - 1 ? g : 0); quad(B, [a, -y2, D], [b, -y2, D], [b, y2, D], [a, y2, D]); if (i < m - 1) { const c = b + g, d = b + 2 * g; quad(V, [b, -y2, D], [c, -y2, D - dg], [c, y2, D - dg], [b, y2, D]); quad(V, [c, -y2, D - dg], [d, -y2, D], [d, y2, D], [c, y2, D - dg]); } }
+  for (const [L, c] of [[F, col], [B, panel], [V, panel]]) { if (!L.length) continue; const q = L.length / 6, pos = new Float32Array(q * 3), nor = new Float32Array(q * 3); for (let i = 0; i < q; i++) for (let j = 0; j < 3; j++) { pos[i * 3 + j] = L[i * 6 + j]; nor[i * 3 + j] = L[i * 6 + 3 + j]; }
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); of(COLOURS[col] || 'paint', () => add(G, L === V ? dark(c) : c, [cx, cy, cz], [0, fz > 0 ? 0 : Math.PI, 0])); } }
+const dark = (c) => new THREE.Color(c).multiplyScalar(0.80);      // (down in the joints, where the light doesn't get)

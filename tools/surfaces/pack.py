@@ -7,7 +7,7 @@ import numpy as np, astc_encoder as A
 from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__)); OUT = here + '/../../assets/surfaces/'; W = os.environ.get('SURF_WORK', '/tmp/surf'); Q = float(os.environ.get('ASTC_Q', 80)); CACHE = W + '/astc/'; os.makedirs(CACHE, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 # list.json: pack -> surface -> m: metres across and down; b: [colour's block, bumps' block] (6 if not said); half / halfc: how many times the bumps / colours
-# are halved; n: whose bumps it shares; lo: how big the quick one is; plain: bumps only
+# are halved; n: whose bumps it shares; lo: how big the quick one is; plain: bumps only; flat: colours only
 L = json.load(open(here + '/list.json'))
 lin = lambda s: np.where(s <= 0.04045, s / 12.92, ((s + 0.055) / 1.055) ** 2.4); gam = lambda l: np.where(l <= 0.0031308, l * 12.92, 1.055 * np.maximum(l, 1e-9) ** (1 / 2.4) - 0.055)
 def enc(px, b, srgb):
@@ -37,7 +37,7 @@ for pack, S in L.items():
         m = {'m': spec['m']}; bl = spec.get('b', [6, 6]); LO = spec.get('lo', 256) ** 2; ml, mh = {}, {}; pics = {}; mb = 0
         for k, b in (('c', bl[0]), ('n', bl[1])):
             if k == 'n' and 'n' in spec: ml['n'] = spec['n']; pics['n'] = spec['n']; continue
-            if k == 'c' and spec.get('plain'): continue
+            if k == 'c' and spec.get('plain') or k == 'n' and spec.get('flat'): continue
             hf = spec.get('half' if k == 'n' else 'halfc', 0); lv = chain(name, k, b, hf); ql, qh = [], []
             for w, h, d in lv: mb += len(d); (qh if w * h > LO else ql).append([w, h, *put(hi if w * h > LO else lo, d)])
             ml[k] = dict(b=b, l=ql); mh[k] = dict(b=b, l=qh) if qh else None; f = load(name, k, hf); bio = io.BytesIO(); Image.fromarray(to8(f, k)).save(bio, 'WEBP', quality=90 if k == 'c' else 92, method=5); pics[k] = put(pc, bio.getvalue())
