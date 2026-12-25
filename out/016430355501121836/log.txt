@@ -1,2 +1,0 @@
-l2_si 37s {"ways":[["the wardrobe",-8.84,-4.3]],"leaks":[["the wardrobe",false,true,-8.84,-4.3],["the red bedroom door",true,true,-4.48,-2.93]],"shut1.4":[[1,true],[0,false]],"shut3":[[1,true],[0,false]],"roomDoor":[1,false],"hallAt":false,"open":[[true],[0,0],1,true,1.18],"tap":true,"in":true,"home":true,"wall":[[0,"?",0.0035],[0.01,"?",0.0085]],"btnTap":true,"going":true,"stopped":true}
-l2_si 37s PROBLEMS 1 warning sharper: strips could not be checked
