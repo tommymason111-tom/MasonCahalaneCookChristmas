@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { MAT as FAV, join, lathe, soft, tube, cyl, ball, ring, slab, flatShape } from './favprops.js';
 import { onLeave } from '../pace.js';
+import { made as ready } from './made.js';
 
 const TAU = Math.PI * 2, H = Math.PI / 2, V3 = THREE.Vector3;
 const SW = 512, SH = 512, AT = { white: [2, 2, 12, 12], face: [0, 20, 180, 180], label: [184, 20, 200, 130], fragile: [184, 154, 200, 46], bucket: [0, 204, 300, 92], tin: [0, 300, 512, 84], lid: [388, 20, 124, 124], tag: [304, 204, 96, 60], stick1: [404, 150, 104, 50], stick2: [404, 204, 104, 60], offer: [304, 268, 204, 30], box1: [0, 388, 120, 120], box2: [124, 388, 120, 120], remote: [248, 388, 60, 120], bag: [312, 388, 80, 80], tape: [396, 388, 112, 24] };
@@ -109,8 +110,8 @@ const SHAPE = {
 
 const GEO = {}, SHELF = {};
 // (made in this order: whatever's yours to use first)
-export async function ahead(rest, first = []) { await rest(); sheet(); while (LEFT.length) { LEFT.shift()(); await rest(); } if (!MAT.map || MAT.map !== SHEET) { MAT.map = SHEET; } for (const id of new Set([...first, ...Object.keys(SHAPE)])) { if (GEO[id]) continue; const L = []; for (const p of SHAPE[id]()) { L.push(p); if (L.length % 3 === 0) await rest(); } await rest(); GEO[id] = join(L); await rest(); } }
-export const made = (id) => !!GEO[id];
+export async function ahead(rest, first = []) { await rest(); const M = IDS.every(id => GEO[id]) ? null : await ready('tricks'); await rest(); if (M && !SHEET && (SHEET = M.picture('sheet'))) SHEET.userData.keep = true; sheet(); while (LEFT.length) { LEFT.shift()(); await rest(); } if (!MAT.map || MAT.map !== SHEET) { MAT.map = SHEET; } for (const id of new Set([...first, ...Object.keys(SHAPE)])) { if (GEO[id]) continue; if (M) { GEO[id] = await M.shape(id); await rest(); continue; } const L = []; for (const p of SHAPE[id]()) { L.push(p); if (L.length % 3 === 0) await rest(); } await rest(); GEO[id] = join(L); await rest(); } }
+export const made = (id) => !!GEO[id], painted = () => SHEET;
 export const IDS = Object.keys(SHAPE);
 export function fresh(id) { const m = new THREE.Mesh(GEO[id], MAT); m.name = 'trick ' + id; m.userData.id = id; m.userData.live = true; m.raycast = () => {}; m.visible = false; m.rotation.order = 'YXZ'; return m; }
 export function thing(id, scene) { const S = SHELF[id] || (SHELF[id] = []); const m = S.pop() || fresh(id); if (m.parent !== scene) scene.add(m); m.position.set(0, -50, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(1); m.visible = true; return m; }

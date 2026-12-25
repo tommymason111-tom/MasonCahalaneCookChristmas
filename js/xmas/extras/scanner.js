@@ -8,6 +8,7 @@ import { Held } from './held.js';
 import { Stickers, WIDE, TALL } from './stickers.js';
 import { gun, showOn, LEAN, NOSE } from './scanner_shapes.js';
 import { PRICES, KEPT, MORE, cellOf, uvOf, drawSheet } from './scanner_prices.js';
+import { made as ready } from '../made.js';
 
 // where she left it: [x, the top it's lying on, z, which way it points]. (Sandy Bay: by the sink. Tewkes Road: by the bread bin, under what it says about her staff discount)
 const SPOT = { sandybay: [1.43, 1.5795, -4.60, -1.2], tewkes: [-1.83, 0.9198, -7.90, 2.75] };
@@ -23,8 +24,8 @@ export default class Scanner {
   get mode() { return this.g.modeId === 'fling' ? null : 'on'; }      // (Fling the Family: hands full)
   async load() {
     const E = this.E, g = this.g, S = SPOT[g.room.placeId] || SPOT.sandybay, rest = () => new Promise(r => setTimeout(r, 30));
-    const tex = this.tex = new THREE.CanvasTexture(await drawSheet(rest)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; await rest();
-    this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: tex, roughness: 0.52, metalness: 0.02 }); const geo = await gun(); showOn(geo, cellOf.tape); const m = this.mesh = new THREE.Mesh(geo, this.mat); m.castShadow = true; m.receiveShadow = true; await rest();
+    const M = await ready('scanner'); if (E.dead) return; const tex = this.tex = (M && M.picture('sheet')) || new THREE.CanvasTexture(await drawSheet(rest)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; await rest();
+    this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: tex, roughness: 0.52, metalness: 0.02 }); const geo = M ? await M.shape('gun') : await gun(); if (M) geo.userData.screen = M.told.screen; showOn(geo, cellOf.tape); const m = this.mesh = new THREE.Mesh(geo, this.mat); m.castShadow = true; m.receiveShadow = true; await rest();
     // lying on its side where she left it
     const q = new THREE.Quaternion().setFromAxisAngle(UP, S[3]).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI / 2)); this.held = new Held(E, { name: 'Lisa\'s scanner', mesh: m, mass: 0.35, at: [S[0], S[1] + 0.0335, S[2]], quat: q, lean: LEAN, thumb: true, word: () => (this.mode ? 'BEEP' : ''), go: (r, h) => this.pull(r, h), took: (h) => this.took(h), left: () => this.left() });
     // the beam: a thin fan of red from its window, and the line it draws on whatever it's pointed at
