@@ -1,1 +1,6 @@
 cf4 0s python there after 0 s, cores 4
+cf4 596s [   3.3] hall built
+[ 595.1] done banner_start (360, 1344, 3)
+cf4 596s back banner_start.npy 2903168
+cf4 596s done in 596 s
+cf4 596s no errors
