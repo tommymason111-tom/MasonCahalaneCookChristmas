@@ -1,0 +1,11 @@
+fkdiag 45s start {"xr":true,"npc":true,"ms":0}
+fkdiag 45s 0 ERR Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'bind')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:294)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+fkdiag 49s 1 ERR Error: page.evaluate: ReferenceError: LG is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:272)
+    at async <anonymous>:337:30
+fkdiag 63s 2 ERR Error: page.evaluate: ReferenceError: LG is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:272)
+    at async <anonymous>:337:30
