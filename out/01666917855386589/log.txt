@@ -1,0 +1,15 @@
+pl_b7_s_quest 49s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_b7_s_quest 49s RESULT v1 sandybay 50 Mbps menu 1500: title 840 pressed 6926 ready 16877 (9951 after) in 26536 (19610 after) all 28525 | MB down by ready 84.2 by in 84.7 files 280 total 134.1 | busy 4356 worst 938 after ready worst 575
+pl_b7_s_quest 49s  marks menu-done 889 | models-in 894 | hall 989 | hall-made 2190 | hall-hands 3605 | hall-up 4417 | go 6923 | level 8930 | hall-all 9908 | level 10977 | atlas 12890 | spawns 13100 | photos 13155 | warmup 13605 | warm-tex 14115 | warm-refl 16081 | warm-geo 16081 | warm-frame 16653 | ready 16764 | family 16849 | in-lisa 16850 | vr-click 16893 | vr-session 16895 | in-joan 18033 | in-tommy 19275 | in-karen 20106 | in-paul 21140 | in-michael 22328 | in-sophie 23472 | in-jimmy 24753 | photos-late 26508
+pl_b7_s_quest 49s  while choosing: busy 437 stops [[2060,133],[3682,185],[3932,119]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b7_s_quest 49s  long 3682+185 10946+161 11820+938 12890+161 13157+188 13690+239 14149+273 14475+187 14706+168 14988+249 15874+174 16227+151 16983+303 17623+199 18384+211 18866+257 20810+157 21445+202 23765+168 24283+285 25083+175 26731+171 27200+249 27649+156 31455+575 32077+283 40587+318 45258+223
+pl_b7_s_quest 49s  gpu {"shaders":185,"texs":377,"geos":575,"heap":321,"peak":0,"now":0}
+pl_b7_s_quest 49s  asked for before ready: things 9: 26.8; family 9: 16.4; park 9: 15.5; ready 12: 13.9; surfaces 2: 5.1; js 211: 2.6; teddy 3: 1.1; faces 9: 1.1; hands 2: 0.9; menu 5: 0.4; photos 3: 0.3; fonts 3: 0.1; other 2: 0.0; voices 1: 0.0
+pl_b7_s_quest 66s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_b7_s_quest 66s RESULT v2 sandybay 50 Mbps menu 1500: title 453 pressed 6700 ready 10210 (3510 after) in 13773 (7073 after) all 13880 | MB down by ready 0.0 by in 0.0 files 3 total 0.0 | busy 3750 worst 483 after ready worst 379
+pl_b7_s_quest 66s  marks menu-done 561 | models-in 563 | hall 685 | hall-made 1514 | level 2697 | hall-hands 3699 | hall-up 4397 | hall-all 5586 | go 6694 | atlas 6924 | spawns 7216 | photos 7281 | warmup 7797 | warm-tex 7992 | warm-refl 9472 | warm-geo 9472 | warm-frame 9967 | ready 10044 | family 10169 | in-lisa 10169 | vr-click 10224 | vr-session 10226 | in-joan 10652 | in-tommy 10892 | in-karen 11239 | in-paul 11661 | in-michael 11940 | in-sophie 12265 | in-jimmy 12548 | photos-late 13746
+pl_b7_s_quest 66s  while choosing: busy 1461 stops [[1032,483],[2051,85],[2520,98],[2988,299]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b7_s_quest 66s  long 1032+483 2988+299 6717+200 6924+227 7283+174 8022+165 8192+175 8372+194 9195+231 9458+266 10232+379
+pl_b7_s_quest 66s  gpu {"shaders":135,"texs":322,"geos":503,"heap":285,"peak":0,"now":0}
+pl_b7_s_quest 66s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b7_s_quest 67s no errors
