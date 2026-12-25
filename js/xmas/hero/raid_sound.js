@@ -1,6 +1,6 @@
 // WHAT THE BAD ROBOTS SOUND LIKE (raid.js), and hitting one: made up as they're played, no files, out through the game's own effects and from where they are.
 //   din('drop' | 'land' | 'spot' | 'step' | 'wind' | 'swipe' | 'charge' | 'bolt' | 'fizz' | 'tang' | 'clank' | 'wreck' | 'cut' | 'jeer' | 'growl' | 'hurt' | 'spent' | 'back' | 'win' | 'soak' | 'die', where, how loud)
-import { fxBus } from '../../audio.js';
+import { fxBus } from '../../audio.js'; import { inTurn } from './noise.js';
 const rnd = (a, b) => a + Math.random() * (b - a); let busy = 0; const last = {};
 const tone = (c, o, t, type, f0, f1, d, k, a = 0.01) => { const q = c.createOscillator(), g = c.createGain(); q.type = type; q.frequency.setValueAtTime(f0, t); q.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(k, t + Math.min(a, d / 3)); g.gain.exponentialRampToValueAtTime(0.0008, t + d); q.connect(g); g.connect(o); q.start(t); q.stop(t + d + 0.02); };
 const air = (c, N, o, t, type, f0, f1, d, k, q = 0.8, rise = 0.1) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = N; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(k, t + d * rise); g.gain.exponentialRampToValueAtTime(0.0008, t + d); s.connect(f); f.connect(g); g.connect(o); s.start(t, Math.random() * 0.4); s.stop(t + d + 0.02); };
@@ -31,6 +31,7 @@ const MAKE = {
   die: (c, N, o, t) => { tone(c, o, t, 'square', 260, 40, 0.8, 0.10); tone(c, o, t, 'sine', 520, 52, 0.9, 0.18); return 1; },
 };
 export function din(id, pos = null, k = 1, gap = 0.05) {
-  const f = MAKE[id], B = fxBus(); if (typeof window !== 'undefined' && window.__sfxLog) window.__sfxLog.push('robots ' + id); if (!f || !B || busy > 9) return; const c = B.ctx, t = c.currentTime + 0.005; if (t - (last[id] ?? -9) < gap) return; last[id] = t;
-  const g = c.createGain(); let p = null; g.gain.value = 0.7 * k; if (pos) { p = c.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = 3.5; p.rolloffFactor = 1; if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y || 0; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y || 0, pos.z); g.connect(p); p.connect(B.out); } else g.connect(B.out);
-  busy++; const d = f(c, B.noise, g, t); setTimeout(() => { busy--; try { g.disconnect(); if (p) p.disconnect(); } catch (e) { /* gone already */ } }, d * 1000 + 120); }
+  const f = MAKE[id], B = fxBus(); if (typeof window !== 'undefined' && window.__sfxLog) window.__sfxLog.push('robots ' + id); if (!f || !B || busy > 9) return; const c = B.ctx, now = c.currentTime; if (now - (last[id] ?? -9) < gap) return; last[id] = now; busy++; const at = pos && { x: pos.x, y: pos.y, z: pos.z }; inTurn(() => make(f, B, at, k), () => busy--); }
+function make(f, B, pos, k) {
+  const c = B.ctx, t = c.currentTime + 0.005, g = c.createGain(); let p = null; g.gain.value = 0.7 * k; if (pos) { p = c.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = 3.5; p.rolloffFactor = 1; if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y || 0; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y || 0, pos.z); g.connect(p); p.connect(B.out); } else g.connect(B.out);
+  const d = f(c, B.noise, g, t); setTimeout(() => { busy--; try { g.disconnect(); if (p) p.disconnect(); } catch (e) { /* gone already */ } }, d * 1000 + 120); }

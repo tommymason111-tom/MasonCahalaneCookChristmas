@@ -18,6 +18,7 @@
 // Nobody the first minute. Then one, a rest, then two, three, and up to five with a big one among them; never more than two at him at once. Beaten? The suit runs down for a few seconds, they stand and jeer, and he's full again: nothing's lost.
 // IN THE HEADSET nothing's ever done to what you see: being hit is a buzz, a noise, sparks on your hands and your power. None of them comes nearer than arm's length, and one behind you growls, with an arrow to say where.
 import * as THREE from 'three';
+import { nextPicture } from './noise.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _g = { x: 0, z: 0 }, HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const ARMY = true;      // (true once army.js is there: then it's all 'bad guys', not just robots)
 // (on every hero's list of moves: hero.js)
@@ -142,7 +143,7 @@ export class Raid {
   watch(M) { const h = M.f.has; if (!h) return; let s = 0; if (h.head === false) s |= 1; if (h.armL === false) s |= 2; if (h.armR === false) s |= 4; if (h.legL === false) s |= 8; if (h.legR === false) s |= 16; const was = M.had || 0; if (s === was) return; M.had = s; const n = s & ~was; this.noise(M, 'cut', this.mid(M, _a), 1); for (const q of this.H.hands) this.H.buzz(q, 0.6, 70); if (M.f.alive && this.H.on) this.say(M, n & 1 ? 'raid.head' : n & 6 ? 'raid.arm' : 'raid.leg', { pos: _a.clone() }); }
 
   update(dt) {
-    this.t += dt; if (!this.H.on && !this.L.length) { if (this.F) { if (this.army) this.army.update(dt); for (const S of this.sets) S.update(dt); } return; } const H = this.H, B = H.body, R = H.g.room, e = H.eye; dt = Math.min(dt, 0.06);
+    nextPicture(); this.t += dt; if (!this.H.on && !this.L.length) { if (this.F) { if (this.army) this.army.update(dt); for (const S of this.sets) S.update(dt); } return; } const H = this.H, B = H.body, R = H.g.room, e = H.eye; dt = Math.min(dt, 0.06);
     if (H.on) {
       this.inside = B.inside; this.under = Math.max(0, B.pos.y - B.floor(e.x, e.z)); this.up = !this.inside && this.under > 1.5; const yaw = Math.atan2(H.look.x, H.look.z); this.front = turn(this.front + turn(yaw - this.front) * Math.min(1, dt * 0.7)); this.outT = this.inside ? 0 : this.outT + dt; this.gap -= dt; this.hurtT -= dt; this.quiet += dt;
       if (this.spent) { if ((this.sT -= dt) <= 0) this.full(); } else if (this.hp < 1 && this.quiet > 3) { const w = this.hp; this.hp = Math.min(1, this.hp + dt * (this.fighting ? 0.06 : 0.2)); if (Math.floor(w * 40) !== Math.floor(this.hp * 40)) this.v++; }

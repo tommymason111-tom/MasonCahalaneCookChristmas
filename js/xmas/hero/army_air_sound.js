@@ -1,6 +1,6 @@
 // WHAT THE ARMY'S MACHINES SOUND LIKE (army_air.js), all made up as it's played: the chop of blades, a jet coming over, a big engine; a proper explosion, foam, a toy rocket's fizz, a parachute opening, metal tearing, something falling out of the sky.
 //   L = new Loop('heli' | 'jet' | 'truck'); L.start(); L.set(dt, pos, eye, speed, loud); L.stop()       boom(id, where, how loud)
-import { fxBus } from '../../audio.js';
+import { fxBus } from '../../audio.js'; import { inTurn } from './noise.js';
 const rnd = (a, b) => a + Math.random() * (b - a), put = (p, x, y, z, t) => { if (p.positionX) { p.positionX.setTargetAtTime(x, t, 0.05); p.positionY.setTargetAtTime(y, t, 0.05); p.positionZ.setTargetAtTime(z, t, 0.05); } else p.setPosition(x, y, z); };
 const panner = (c, ref, roll) => { const p = c.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = ref; p.rolloffFactor = roll; return p; };
 export class Loop {
@@ -34,4 +34,5 @@ const MAKE = {
   shout(c, n, o, t) { const f = rnd(210, 290); note(c, o, t, 0.16, 'sawtooth', f, f * 1.5, 0.18, 0.03); note(c, o, t + 0.18, 0.16, 'sawtooth', f * 1.5, f * 0.8, 0.4, 0.03); return 0.7; },
 };
 let busy = 0; const last = {};
-export function boom(id, p, k = 1, gap = 0.05) { if (typeof window !== 'undefined' && window.__sfxLog) window.__sfxLog.push('army ' + id); const f = MAKE[id], B = fxBus(); if (!f || !B || busy > 9) return; const { ctx, out } = B, t = ctx.currentTime + 0.004; if (t - (last[id] ?? -9) < gap) return; last[id] = t; const g = ctx.createGain(); g.gain.value = Math.min(1.3, k); let o = null; if (p) { o = panner(ctx, id === 'bang' ? 14 : 5, 1); if (o.positionX) { o.positionX.value = p.x; o.positionY.value = p.y; o.positionZ.value = p.z; } else o.setPosition(p.x, p.y, p.z); g.connect(o); o.connect(out); } else g.connect(out); busy++; const long = f(ctx, B.noise, g, t); setTimeout(() => { busy--; try { g.disconnect(); if (o) o.disconnect(); } catch (e) { /* gone */ } }, long * 1000 + 150); }
+export function boom(id, p, k = 1, gap = 0.05) { if (typeof window !== 'undefined' && window.__sfxLog) window.__sfxLog.push('army ' + id); const f = MAKE[id], B = fxBus(); if (!f || !B || busy > 9) return; const now = B.ctx.currentTime; if (now - (last[id] ?? -9) < gap) return; last[id] = now; busy++; const at = p && { x: p.x, y: p.y, z: p.z }; inTurn(() => make(id, f, B, at, k), () => busy--); }
+function make(id, f, B, p, k) { const { ctx, out } = B, t = ctx.currentTime + 0.004, g = ctx.createGain(); g.gain.value = Math.min(1.3, k); let o = null; if (p) { o = panner(ctx, id === 'bang' ? 14 : 5, 1); if (o.positionX) { o.positionX.value = p.x; o.positionY.value = p.y; o.positionZ.value = p.z; } else o.setPosition(p.x, p.y, p.z); g.connect(o); o.connect(out); } else g.connect(out); const long = f(ctx, B.noise, g, t); setTimeout(() => { busy--; try { g.disconnect(); if (o) o.disconnect(); } catch (e) { /* gone */ } }, long * 1000 + 150); }
