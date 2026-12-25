@@ -9,14 +9,13 @@
 //   full()            has it had enough?
 //   sent()            has it been handed anything since the last picture?
 //   nextPicture()     (main.js's loop, once a picture)
-//   given()           how many things it's ever been handed: the same twice running, and whoever's asking hasn't handed it anything in between
-let sh = 0, mb = 0, cap = null, n = 0; export const given = () => n;
+let sh = 0, mb = 0, cap = null;
 export const setCap = (fn) => { cap = fn; };
 export const nextPicture = () => { sh = mb = 0; };
 export const sent = () => sh > 0 || mb > 0.05;
 export function full() { if (!cap || (!sh && !mb)) return false; const c = cap(); return !!c && (sh >= c.sh || mb >= c.mb); }
 export function countOn(gl) {
-  const on = (k, f) => { const real = gl[k]; if (!real) return; gl[k] = function (...a) { n++; f(a); return real.apply(gl, a); }; };
+  const on = (n, f) => { const real = gl[n]; if (!real) return; gl[n] = function (...a) { f(a); return real.apply(gl, a); }; };
   const size = (s, w, h) => (s ? s.byteLength || (s.width ? s.width * s.height * 4 : 0) : w * h * 4 || 0) / 1048576;
   on('linkProgram', () => { sh++; });
   on('bufferData', (a) => { mb += (typeof a[1] === 'number' ? a[1] : (a[1] && a[1].byteLength) || 0) / 1048576; });
