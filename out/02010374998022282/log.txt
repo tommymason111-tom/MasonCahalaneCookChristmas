@@ -1,2 +1,4 @@
 swL 57s how bright the game's own picture is, 0 to 255: 123
 swL 58s 1_sandybay clicked 17381 bytes {"at":"sandybay","draw":true,"frame":397,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+swL 133s how bright the game's own picture is, 0 to 255: 106
+swL 134s 2_tewkes clicked 16123 bytes {"at":"tewkes","draw":true,"frame":753,"calls":1,"size":[1280,720],"shown":1280,"lost":false}

@@ -1,0 +1,6 @@
+JdiT 14s SAYS sharper: strips could not be checked
+JdiT 26s made tris 9518
+JdiT 26s before {"geo":403,"tex":271,"at":[-4.5746115464386605,0.6070000000000001,-2.3240920407139734]}
+JdiT 39s taken true PUT IT ON
+JdiT 41s on true 183 ms
+JdiT 41s in {"ok":true,"ms":216,"tris":14038,"at":[-4.250000000000002,0,-3.2500000000000036],"calls":6,"tri":15120,"folk":"joan 0.0,0.0 michael 0.0,0.0 lisa 0.0,0.0 sophie 0.0,0.0 jimmy 0.0,0.0 karen 0.0,0.0 paul 0.0,0.0 charli 0.0,0.0"}
