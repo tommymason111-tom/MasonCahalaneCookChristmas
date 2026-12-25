@@ -5,3 +5,17 @@ mv6u_sandybay 104s ok   op-santapost sign {"free":32,"tried":1,"did":"pushed","l
 mv6u_sandybay 105s ok   wheelie-bin wheelie bin {"free":39,"tried":1,"did":"pushed","last":"lit true held false went 1.00","d":0.65}
 mv6u_sandybay 107s ok   sb-pedalbin bin lid {"free":23,"tried":1,"did":"lit true held true went 0.51","last":"lit true held true went 0.51","d":0.69}
 mv6u_sandybay 110s NOT  sb-pedalbin pedal {"free":22,"tried":4,"did":null,"last":"lit true held false went 0.00","d":0.79}
+mv6u_sandybay 113s ok   steamer pan lid {"free":8,"tried":4,"did":"lit true held true went 0.08","last":"lit true held true went 0.08","d":1.25}
+mv6u_sandybay 114s ok   sb-loo lid {"free":28,"tried":1,"did":"lit true held true went 0.05","last":"lit true held true went 0.05","d":0.69}
+mv6u_sandybay 117s NOT  sb-loo flush {"free":29,"tried":4,"did":null,"last":"lit true held false went 0.00","d":0.96}
+mv6u_sandybay 118s ok   sc-looroll paper {"free":39,"tried":1,"did":"lit true held true went 0.74","last":"lit true held true went 0.74","d":0.5}
+mv6u_sandybay 120s ok   sc-towelring towel ring {"free":50,"tried":2,"did":"lit true held true went 0.30","last":"lit true held true went 0.30","d":0.46}
+mv6u_sandybay 121s ok   sc-standmirror mirror {"free":28,"tried":1,"did":"lit true held true went 0.51","last":"lit true held true went 0.51","d":0.68}
+mv6u_sandybay 122s ok   sc-curtain curtain {"free":45,"tried":1,"did":"lit true held true went 0.33","last":"lit true held true went 0.33","d":0.5}
+mv6u_sandybay 123s ok   chimes wind chimes {"free":45,"tried":1,"did":"lit true held true went 0.36","last":"lit true held true went 0.36","d":0.51}
+mv6u_sandybay 124s ok   pendulum pendulum {"free":19,"tried":1,"did":"lit true held true went 0.12","last":"lit true held true went 0.12","d":0.51}
+mv6u_sandybay 125s ok   light cord light cord {"free":38,"tried":1,"did":"lit true held true went 0.03","last":"lit true held true went 0.03","d":0.59}
+mv6u_sandybay 127s ok   light switch light switch {"free":21,"tried":2,"did":"lit true held true went 1.00","last":"lit true held true went 1.00","d":0.65}
+mv6u_sandybay 128s ok   windmill windmill {"free":77,"tried":1,"did":"lit true held true went 161.82","last":"lit true held true went 161.82","d":0.51}
+mv6u_sandybay 128s worked 14, not 4
+mv6u_sandybay 128s no errors
