@@ -1,0 +1,18 @@
+hsq 76s in ["ready ahead: going","after 500","powers false","army false","start indoors true","broke undefined"]
+hsq 82s SUIT ON, INDOORS FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'arrow')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:410)
+    at async <anonymous>:337:30
+    at step (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rn_h.js:5:56)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rn_h.js:16:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+hsq 82s look at one none in a window he can see
+hsq 92s hints held false; toast up false ""; hint up true "A TOUCH HINT"; kept null
+hsq 95s OUTSIDE clock at 0.00, first one down/near 0.8 s after, first seen {"walker":0,"flyer":0.53}, most 3 on foot + 0 machines, got in: nobody, least hp 1.00 | run 193.8 4150 x8 wave 1 hp 1.00 in false mighty |  | told: start run5
+hsq 100s ON TO A MINUTE clock at 0.00, first one down/near 1.7 s after, first seen {"flyer":0.37,"walker":3.57,"big":12.67}, most 3 on foot + 0 machines, got in: nobody, least hp 0.76 | t 56.2 run 153.8 13650 x21 wave 2 hp 0.95 in false mighty | big:come 8.4m up0.0 / walker:look 6.5m up0.0 / flyer:drop 12.4m up25.4 | told: run10
+hsq 101s BACK IN clock 153.8 -> 145.6; clock at 0.00, first one down/near 0 s after, first seen {"big":0,"walker":0,"flyer":0}, most 3 on foot + 0 machines, got in: nobody, least hp 1.00 | run 145.6 13650 x0 wave 2 hp 1.00 in true mighty | big:wait 4.4m up0.0 post 0.4 seen / walker:wait 5.6m up0.0 post 0.4 seen / flyer:come 4.7m up2.4 post 0.2 seen | arrow true | told: in
+hsq 106s ANOTHER SUIT sunny: clock 145.6 -> 144.6, score 13650 -> 13650, still going, 3 -> 3 about | told: 
+hsq 109s THE LAST MINUTE clock at 0.00, first one down/near 0 s after, first seen {"big":0,"flyer":0.3,"walker":2.07}, most 3 on foot + 0 machines, got in: nobody, least hp 1.00 | beaten 11 in 12 s, about at once 2.6 | run 18.5 23250 x15 wave 5 hp 1.00 in false sunny | told: out minute thirty run5 run10
+hsq 112s TIME end after 10.5 s, best true 23250, board xr, hints held true | walker:leave 1.8m up20.8 / big:leave 1.7m up20.8 / flyer:leave 5.0m up29.3 | told: ten time best
+hsq 113s GO AGAIN 3 still about when pressed; clock at 0.00, first one down/near 1 s after, first seen {"walker":0.03,"flyer":0.73}, most 3 on foot + 0 machines, got in: nobody, least hp 1.00 | run 204.0 0 x0 wave 1 hp 1.00 in false sunny | walker:come 5.3m up0.0 / walker:come 5.8m up0.0 / flyer:fire 6.3m up2.9 | told: again
+hsq 113s OFF bad guys off: off, held false, the tip after: "" | suit off: null off wrist big false | 3 about
+hsq 113s no errors
