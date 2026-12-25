@@ -1,0 +1,6 @@
+aal4 21s in {"ok":true,"er":"","ms":1625,"bad":[]}
+aal4 32s truck1 {"draws":"11+0","tris":13734}
+aal4 37s truck2 {"draws":"11+0","tris":13734}
+aal4 42s truck3 {"draws":"11+0","tris":13734}
+aal4 42s lost none
+aal4 42s no errors
