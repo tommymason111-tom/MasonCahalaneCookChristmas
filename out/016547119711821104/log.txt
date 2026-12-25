@@ -1,2 +1,0 @@
-stopiphone 94s {"slow":["30 0 55.6 family 5.9","126 0 59.8 family 3.4 park 7.7","130 0 53.7 family 1.7 park 1.9","146 1 79 family 5.8 park 1.9"],"first":{"n":133,"game":5.3,"draw":5,"cars":0.3,"nextDraw":6.6},"early":true,"worst":{"standing":55.6,"off to it":79,"round it":36,"beside it":29.2},"most":{"standing":917,"off to it":3003,"round it":845,"beside it":105},"shown":{"shown":4,"whole":1},"n":292}
-stopiphone 94s PROBLEMS 2 warning sharper: strips could not be checked

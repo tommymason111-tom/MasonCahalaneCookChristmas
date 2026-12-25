@@ -1,0 +1,15 @@
+pl_b7_s_pc 59s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_b7_s_pc 59s RESULT v1 sandybay 50 Mbps menu 1500: title 505 pressed 6541 ready 19662 (13121 after) in 34560 (28019 after) all 38255 | MB down by ready 95.8 by in 97.8 files 278 total 143.5 | busy 4662 worst 1074 after ready worst 378
+pl_b7_s_pc 59s  marks menu-done 6535 | models-in 6538 | level 14221 | atlas 16179 | spawns 16405 | photos 16465 | warmup 16616 | warm-tex 17030 | warm-refl 18534 | warm-geo 18535 | warm-frame 19494 | ready 19657 | family 19834 | in-lisa 19835 | in-joan 21542 | in-tommy 23549 | in-karen 25027 | in-paul 26735 | in-michael 28539 | in-sophie 30282 | in-jimmy 32215 | photos-late 34477
+pl_b7_s_pc 59s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b7_s_pc 59s  long 14163+262 14968+1074 16179+176 16467+246 16743+187 17106+491 18630+404 20094+293 20959+240 21770+153 22008+249 22905+378 23965+170 25030+160 25450+151 26267+172 27128+221 28979+155 30697+249 31622+263 32676+226 35132+201 35949+255 36586+210 39620+165 41863+306 45136+156 46310+290 46963+188 47232+177
+pl_b7_s_pc 59s  gpu {"shaders":155,"texs":296,"geos":459,"heap":315,"peak":0,"now":0}
+pl_b7_s_pc 59s  asked for before ready: things 12: 31.9; park 11: 21.8; family 9: 16.4; ready 11: 12.7; surfaces 4: 6.8; js 210: 2.4; teddy 4: 1.6; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b7_s_pc 83s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_b7_s_pc 83s RESULT v2 sandybay 50 Mbps menu 1500: title 420 pressed 6674 ready 16068 (9394 after) in 21345 (14671 after) all 21574 | MB down by ready 16.0 by in 16.0 files 27 total 16.0 | busy 6349 worst 1725 after ready worst 382
+pl_b7_s_pc 83s  marks menu-done 6617 | models-in 6630 | level 8724 | atlas 11576 | spawns 11955 | photos 12099 | warmup 12420 | warm-tex 12957 | warm-refl 14901 | warm-geo 14901 | warm-frame 15807 | ready 15899 | family 16012 | in-lisa 16013 | in-joan 16290 | in-tommy 16684 | in-karen 17089 | in-paul 17535 | in-michael 17769 | in-sophie 18065 | in-jimmy 18422 | photos-late 21304
+pl_b7_s_pc 83s  while choosing: busy 648 stops [[459,72],[1825,97],[1934,87],[2262,153]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b7_s_pc 83s  long 2262+153 8627+276 9558+1725 11283+239 11576+266 12107+415 13029+264 13297+273 13697+364 14899+207 15106+510 16299+206 16691+171 17814+167 18144+177 19045+180 19364+184 22232+382
+pl_b7_s_pc 83s  gpu {"shaders":97,"texs":222,"geos":301,"heap":275,"peak":0,"now":0}
+pl_b7_s_pc 83s  asked for before ready: family 18: 12.0; folk 2: 1.4; things 1: 1.2; ready 1: 1.1; park 1: 0.2; food 1: 0.0; other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b7_s_pc 85s no errors
