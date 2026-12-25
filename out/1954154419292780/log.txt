@@ -1,0 +1,4 @@
+cm 66s road perdot 4.693 small 220 ms 369 draws 1001304 triangles; without the shadow picture 369 1001304
+cm 79s along perdot 3.547 small 201 ms 334 draws 1093225 triangles; without the shadow picture 334 1093225
+cm 95s kerb perdot 5.305 small 226 ms 274 draws 900429 triangles; without the shadow picture 274 900429
+cm 109s drive perdot 4.223 small 166 ms 281 draws 755480 triangles; without the shadow picture 281 755480
