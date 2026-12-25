@@ -1,6 +1,0 @@
-d2 9s SAYS sharper: strips could not be checked
-d2 136s OLD porches: not ready, 32 people, models 2, showing false, drawn 0 ; round the park: not ready, 4 people, models 2, showing false, drawn 0 | till then 4760 pictures: worked on for 12.0 ms, slowest 56, 37, 35, 34, 34, over 13.9 27% | from one to the next: middle 22.7, longest 113, 90, 89, 88, 84, 84, over 50 ms 69 | pieces of it on the page 3513
-d2 272s NEW porches: not ready, 32 people, models 0, showing false, drawn 0 | till then 4220 pictures: worked on for 11.4 ms, slowest 17261, 76, 65, 59, 55, over 13.9 27% | from one to the next: middle 21.9, longest 17267, 2344, 300, 146, 133, 116, over 50 ms 67 | pieces of it on the page 0
-d2 272s PROBLEMS 1 warning sharper: strips could not be checked
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
