@@ -16,31 +16,26 @@ def soften(r): g = lambda a: np.asarray(Image.fromarray(a).filter(ImageFilter.Ga
 hp = (np.asarray(lum, np.float32) / 255 - soften(9)) * (hit > 0)
 
 # ---- under his eyes: from the inner corner of each, down the crease beside his nose. Points on him, and how wide and how strong it is there
-TEARS = [      # which side (his left is 1), the points, how wide, how strong: down the crease, the side of his nose, under the lid, on to his cheek
-    (1, [[0.0178, 0.4144, 0.3292], [0.0195, 0.4095, 0.3284], [0.0232, 0.4035, 0.3281], [0.0267, 0.3978, 0.3279], [0.032, 0.3931, 0.3292], [0.0375, 0.3886, 0.3314], [0.0429, 0.3843, 0.3338]], (0.0026, 0.0044, 0.0056, 0.0058, 0.0056, 0.005, 0.004), (0.94, 0.88, 0.76, 0.58, 0.36, 0.17, 0)),
-    (1, [[0.0196, 0.4119, 0.3394], [0.0223, 0.4074, 0.339], [0.0243, 0.4043, 0.3413], [0.0275, 0.401, 0.3468], [0.0321, 0.3975, 0.351]], (0.0026, 0.0040, 0.0046, 0.0042, 0.003), (0.26, 0.40, 0.36, 0.18, 0)),
-    (1, [[0.0214, 0.4111, 0.3274], [0.0246, 0.4108, 0.3265], [0.0279, 0.4096, 0.3252], [0.0311, 0.4082, 0.3233]], (0.0024, 0.0026, 0.0028, 0.0026), (0.8, 0.62, 0.34, 0)),
-    (1, [[0.0246, 0.4076, 0.3266], [0.0279, 0.4023, 0.3255], [0.0314, 0.3965, 0.3241], [0.0345, 0.3915, 0.3245]], (0.004, 0.0052, 0.005, 0.004), (0.5, 0.46, 0.26, 0)),
-    (-1, [[-0.0146, 0.4142, 0.3304], [-0.0158, 0.4082, 0.3291], [-0.019, 0.4027, 0.3295], [-0.0231, 0.3977, 0.3302], [-0.0287, 0.3939, 0.3322], [-0.0333, 0.3891, 0.3332]], (0.0026, 0.0046, 0.0062, 0.0062, 0.0056, 0.005), (0.92, 0.84, 0.68, 0.44, 0.2, 0)),
-    (-1, [[-0.0169, 0.4127, 0.3403], [-0.0181, 0.4081, 0.3391], [-0.0206, 0.4047, 0.3427], [-0.0234, 0.4021, 0.3475]], (0.0026, 0.0040, 0.0042, 0.003), (0.20, 0.34, 0.22, 0)),
-    (-1, [[-0.0186, 0.412, 0.327], [-0.0214, 0.4115, 0.3266], [-0.0246, 0.4107, 0.3254], [-0.0275, 0.41, 0.3238]], (0.0024, 0.0028, 0.0026, 0.0024), (0.8, 0.58, 0.27, 0)),
-    (-1, [[-0.0225, 0.4076, 0.3264], [-0.0251, 0.4023, 0.3255], [-0.0277, 0.397, 0.3245]], (0.004, 0.0048, 0.004), (0.46, 0.36, 0))]
-for no, (side, at_, wide, how) in enumerate(TEARS):
-    Q = np.float32(at_); m = (hit > 0) & (pos[..., 1] > .3) & (pos[..., 0] * side > -.004); p = pos[m]; best = np.full(len(p), 1e9, np.float32); al = np.zeros(len(p), np.float32); wd = al.copy(); st = al.copy(); at = 0.
+EYES = {1: dict(at=[[0.0178, 0.4144, 0.3292], [0.0195, 0.4095, 0.3284], [0.0232, 0.4035, 0.3281], [0.0267, 0.3978, 0.3279], [0.032, 0.3931, 0.3292], [0.0375, 0.3886, 0.3314], [0.0429, 0.3843, 0.3338]],
+            w=(.0026, .0044, .0056, .0058, .0056, .0050, .004), k=(.92, .84, .66, .46, .28, .13, 0)),
+        -1: dict(at=[[-0.0146, 0.4142, 0.3304], [-0.0158, 0.4082, 0.3291], [-0.019, 0.4027, 0.3295], [-0.0231, 0.3977, 0.3302], [-0.0287, 0.3939, 0.3322], [-0.0333, 0.3891, 0.3332]],
+            w=(.0026, .0046, .0062, .0062, .0056, .005), k=(.90, .78, .56, .33, .14, 0))}
+for side, E in EYES.items():
+    Q = np.float32(E['at']); m = (hit > 0) & (pos[..., 1] > .3) & (pos[..., 0] * side > -.004); p = pos[m]; best = np.full(len(p), 1e9, np.float32); al = np.zeros(len(p), np.float32); wd = al.copy(); st = al.copy(); at = 0.
     for i in range(len(Q) - 1):
-        a, b = Q[i], Q[i + 1]; ab = b - a; L = np.linalg.norm(ab); t = np.clip((p - a) @ ab / L ** 2, 0, 1); d = np.linalg.norm(p - a - t[:, None] * ab, axis=1); n = d < best; best[n] = d[n]; al[n] = at + t[n] * L; wd[n] = wide[i] + (wide[i + 1] - wide[i]) * t[n]; st[n] = how[i] + (how[i + 1] - how[i]) * t[n]; at += L
+        a, b = Q[i], Q[i + 1]; ab = b - a; L = np.linalg.norm(ab); t = np.clip((p - a) @ ab / L ** 2, 0, 1); d = np.linalg.norm(p - a - t[:, None] * ab, axis=1); n = d < best; best[n] = d[n]; al[n] = at + t[n] * L; wd[n] = E['w'][i] + (E['w'][i + 1] - E['w'][i]) * t[n]; st[n] = E['k'][i] + (E['k'][i + 1] - E['k'][i]) * t[n]; at += L
     # it follows the fur: thin wisps running along it, a ragged edge, and a bit more of it in the creases
-    q = np.stack([al * .16, best * np.where(nor[m][:, 0] * side > .2, 1, -1), best * 0 + no * .37], 1); wisp = noise(q, 1100) * .5 + noise(q, 2600) * .5; lump = noise(p, 260); r = best / (wd * (1 + (lump - .5) * .8 + (wisp - .5) * .22)); g = st * np.exp(-r ** 1.6 * .9)
-    v = np.clip(g * (1 + (wisp - .5) * .55) - hp[m] * 2.2 * st * np.exp(-r), 0, 1) * ss(.008, .05, g); ink[m] = 1 - (1 - ink[m]) * (1 - v)
-ink = np.minimum(ink, .96)
+    q = np.stack([al * .16, best * np.where(nor[m][:, 0] * side > .2, 1, -1), best * 0 + side], 1); wisp = noise(q, 1100) * .5 + noise(q, 2600) * .5; lump = noise(p, 260); r = best / (wd * (1 + (lump - .5) * .8 + (wisp - .5) * .22))
+    ink[m] = np.maximum(ink[m], np.clip(st * np.exp(-r ** 1.6 * .9) * (1 + (wisp - .5) * .55) - hp[m] * 2.2 * st * np.exp(-r), 0, 1) * ss(.008, .05, st * np.exp(-r ** 1.6 * .9)))
+eye = ink.copy()
 # ---- the bottoms of his feet: the soles and the edge just above them, most between his toes, gone a couple of centimetres up
 m = (hit > 0) & (pos[..., 1] < .06); p = pos[m]; n = nor[m]; y = p[:, 1]; h = y + (noise(p, 150) - .5) * .009 + (noise(p * [1, .3, 1], 520) - .5) * .006; up = 1 - ss(.001, .0215, h); under = ss(.15, .85, -n[:, 1]) * (1 - ss(.016, .034, h)); c = np.clip(con[m] * (1 - ss(.014, .027, h)), 0, 1)
 f = np.clip(up ** 1.2 * .58 + under * .62 + c * up ** .5 * .42, 0, 1) * (.86 + .3 * (noise(p, 330) - .5) + .2 * (noise(p, 900) - .5)) - hp[m] * 1.6 * ss(.05, .4, up); ink[m] = np.maximum(ink[m], np.clip(f, 0, .97)); foot = np.zeros_like(ink); foot[m] = 1
-TEAR, SOLE = np.float32([.625, .435, .32]), np.float32([.665, .495, .36])      # (what it turns white fur to, at its strongest)
+TEAR, SOLE = np.float32([.625, .43, .315]), np.float32([.64, .435, .285])      # (what it turns white fur to, at its strongest)
 k = np.where(foot[..., None] > 0, SOLE, TEAR) ** ink[..., None]; out = pic * k
 # his pads: they were a greeny black. Still dark, but the warm brown-black of real ones
 l = pic @ np.float32([.3, .59, .11]); dk = foot * (1 - ss(.24, .50, l)) * (1 - ss(.020, .034, pos[..., 1])); soft = soften(7); a, b = np.percentile(soft[dk > .8], [4, 97]); t = np.zeros_like(l); t[m] = np.clip(np.clip((soft[m] - a) / (b - a), 0, 1) ** 1.15 * .9 + c * .3 + (noise(p, 420) - .5) * .16, 0, 1)
-pad = np.float32([.205, .150, .118]) * (1 - t[..., None]) + np.float32([.50, .352, .245]) * t[..., None] + (l - soft)[..., None] * .7; out = out * (1 - dk[..., None]) + np.clip(pad, 0, 1) * dk[..., None]; print('sole, dark to light', a, b)
+pad = np.float32([.225, .150, .110]) * (1 - t[..., None]) + np.float32([.53, .345, .215]) * t[..., None] + (l - soft)[..., None] * .7; out = out * (1 - dk[..., None]) + np.clip(pad, 0, 1) * dk[..., None]; print('sole, dark to light', a, b)
 ink = np.maximum(ink, dk); out = np.where(ink[..., None] > .004, out, pic); o = (np.clip(out, 0, 1) * 255 + .5).astype(np.uint8)
 # (just past the edges of each piece of the picture: the same again, so the small copies of it don't bring the white back in)
 done = hit > 0; near = (np.asarray(Image.fromarray((done * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0)

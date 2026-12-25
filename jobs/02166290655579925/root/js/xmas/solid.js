@@ -17,12 +17,9 @@ export class Solid {
   gap(x, y, z) { for (const h of this.gaps) { const d = h.n ? z : x; if (d > h.d0 && d < h.d1 && h.has(h.n ? x : z, y)) return true; } return false; }
   // a bit more sorting, for this many milliseconds. True once it's ready
   tick(ms) { if (this.done) return true; const end = performance.now() + ms; do { if (this.job.next().done) { this.done = true; this.job = null; break; } } while (performance.now() < end); return this.done; }
-  // (the cheap houses along Tewkes Road, a row of them made in one go: each one's as solid as the ones done properly. Nothing smaller than a house counts)
-  * rows(o, list) { const m = Array.isArray(o.material) ? o.material[0] : o.material; o.updateWorldMatrix(true, false); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, _m); const e = _m.elements; if (Math.hypot(e[0], e[1], e[2]) < 5) return; _m.premultiply(o.matrixWorld); if (Math.abs(e[12]) < 52 && Math.abs(e[14]) < 52) list.push({ g: o.geometry, e: _m.elements.slice(), side: m.side ?? 0, flip: false }); if (i % 20 === 19) yield; } }
   * build() {
     const list = [], all = new THREE.Box3(); let work = [this.scene], n = 0;
     while (work.length) { const o = work.pop(); if (!o.visible || (o !== this.scene && this.skip(o))) continue; for (const c of o.children) work.push(c); if (++n % 60 === 0) yield;
-      if (o.isInstancedMesh && o.userData.keep) { yield* this.rows(o, list); continue; }
       if (!o.isMesh || o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh || !o.geometry || !o.geometry.attributes.position) continue;
       const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || (m.transparent && (m.opacity < 0.04 || m.blending === THREE.AdditiveBlending || (m.isMeshBasicMaterial && m.opacity < 0.35)))) continue;
       const g = o.geometry; if (!g.boundingBox) yield* boxOf(g); o.updateWorldMatrix(true, false); _box.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_box.max.y < LOW || _box.min.y > TOP || _box.isEmpty() || (_box.max.x - _box.min.x > (m.side === THREE.BackSide ? 24 : 90) && _box.max.y - _box.min.y > 1)) continue;      // (not the sky, which is seen from inside; the lawn and the road are flat)

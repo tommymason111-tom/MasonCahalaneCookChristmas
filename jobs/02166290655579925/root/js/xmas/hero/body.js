@@ -3,13 +3,13 @@
 // Worked out before the player's own update, so the hands you see, and what's in them, are always where you've got to.
 //   In the headset only the room moves: never the way you're looking, never a tilt, and speeding up and slowing down are eased. Really leaning and stepping still work in the air
 import * as THREE from 'three';
-import { Tops } from './tops.js'; import { Street, FLY as ALONG } from './street.js';
+import { Tops } from './tops.js';
 const V = () => new THREE.Vector3(), _h = V(), _d = V(), _a = V(), _b = V(), _e = V(), _x = V(), _o = { d: 0, nx: 0, ny: 0, nz: 0 }, _at = { x: 0, z: 0 }, _r = {}, clamp = THREE.MathUtils.clamp, STILL = () => {}, NONE = 1e-9;
 const G = 9.8, HEAD = 0.14, WIDE = 0.24, STEP = 0.2, QUICK = 1.55, LEAP = 7.6, LEAP_VR = 6.4, STRIDE = 0.45, SKY = 17, LOW = 1;      // (WIDE: how far off a wall he's kept. QUICK: how much faster he walks. LEAP: how hard he pushes off, m/s: about 3 m up, 2 in the headset. STRIDE: up a step or a slope without stopping. SKY: nothing's as high as this. LOW: this near the ground it's the game's own walls that stop him)
-export const FLY = { easy: 14, fast: 46, flat: 100 };      // (m/s: setting off, one fist, both: flight.js. Over the park; along Tewkes Road: street.js. body.FLY is whichever it is)
+export const FLY = { easy: 14, fast: 46, flat: 100 };      // (m/s: setting off, one fist, both: flight.js)
 
 export class Body {
-  constructor(H) { this.H = H; this.FLY = FLY; this.street = null; this.pos = V(); this.vel = V(); this.grounded = true; this.air = 'walk'; this.rise = 0; this.under = 0; this.own = false; this.live = false; this.want = V(); this.asked = false; this.k = 14; this.rope = null; this.last = { x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, hard: 0, t: 99 }; this.was = V(); this.fresh = true; this.eyeUp = 1.6; this.tops = null; this.loose = 0; this.rustle = 0; this.guide = this.led = false; this.easy = 0; this.easyG = 14.7;      // (easy: one of the great jumps, and how fast the stick carries him: quick up, a moment at the top, softly down. flight.js bound)
+  constructor(H) { this.H = H; this.FLY = FLY; this.pos = V(); this.vel = V(); this.grounded = true; this.air = 'walk'; this.rise = 0; this.under = 0; this.own = false; this.live = false; this.want = V(); this.asked = false; this.k = 14; this.rope = null; this.last = { x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, hard: 0, t: 99 }; this.was = V(); this.fresh = true; this.eyeUp = 1.6; this.tops = null; this.loose = 0; this.rustle = 0; this.guide = this.led = false; this.easy = 0; this.easyG = 14.7;      // (easy: one of the great jumps, and how fast the stick carries him: quick up, a moment at the top, softly down. flight.js bound)
     this.climb = this.capped = this.hitN = this.rose = this.round = 0; this.turned = false; }
   get p() { return this.H.g.player; }
   get room() { return this.H.g.room; }
@@ -17,15 +17,13 @@ export class Body {
   // the fastest he may go just here
   get most() { if (this.inside) return 4; const flat = this.room.park ? FLY.flat : 16; return this.under > 14 ? flat : Math.min(flat, 14 + 16 * clamp(this.under / 6, 0, 1) + (flat - 30) * clamp((this.under - 6) / 8, 0, 1)); }
   // the fastest he may FLY just here. (By how far up he is off the land, not off whatever's under him: a roof going by isn't a reason to slow down)
-  get swift() { if (this.inside) return 5; const h = this.pos.y - this.floor(this.pos.x, this.pos.z), k = clamp(h / (this.room.park ? 14 : 10), 0, 1), s = k * k * (3 - 2 * k), low = this.room.park ? 26 : 15; return low + (this.FLY.flat * 1.15 - low) * s; }
+  get swift() { if (this.inside) return 5; const h = this.pos.y - this.floor(this.pos.x, this.pos.z), k = clamp(h / (this.room.park ? 14 : 8), 0, 1), s = k * k * (3 - 2 * k); return this.room.park ? 26 + (FLY.flat * 1.15 - 26) * s : 13 + 9 * s; }
   get ceiling() { return this.room.park ? 130 : 45; }
 
   // ---------------------------------------------------------------- a suit's on, or it's off
-  on() { if (this.live) return; this.live = true; if (!this.street) { this.street = new Street(this.H); if (!this.room.park) this.FLY = ALONG; } this.street.on(); if (!this.tops) this.tops = new Tops(this.room); this.fresh = true; this.own = false; this.air = 'walk'; this.vel.set(0, 0, 0); const p = this.p; p.stride = QUICK; p.jump = () => this.H.jump(); this.stood(); }
-  // (up in the air when it comes off: he's put down on the ground under him, and never left on a roof. quick: he's into another one, and he stays where he is)
-  off(quick = false) { this.unsuit(); if (!quick && this.street) this.street.off(); }
-  done() { if (this.street) this.street.dispose(); }
-  unsuit() { if (!this.live) return; this.live = false; const p = this.p; delete p.jump; if (this.own) { this.stood(); if (this.rise > 0.4) this.place(this.pos.x, this.floor(this.pos.x, this.pos.z), this.pos.z); this.give(); } p.stride = 1; this.rope = null; }
+  on() { if (this.live) return; this.live = true; if (!this.tops) this.tops = new Tops(this.room); this.fresh = true; this.own = false; this.air = 'walk'; this.vel.set(0, 0, 0); const p = this.p; p.stride = QUICK; p.jump = () => this.H.jump(); this.stood(); }
+  // (up in the air when it comes off: he's put down on the ground under him, and never left on a roof)
+  off() { if (!this.live) return; this.live = false; const p = this.p; delete p.jump; if (this.own) { this.stood(); if (this.rise > 0.4) this.place(this.pos.x, this.floor(this.pos.x, this.pos.z), this.pos.z); this.give(); } p.stride = 1; this.rope = null; }
   stood() { const p = this.p; p.rig.updateMatrixWorld(true); this.H.o.camera.getWorldPosition(_h); this.eyeUp = Math.max(0.6, _h.y - (p.floorY || 0) - this.rise); this.pos.set(_h.x, (p.floorY || 0) + this.rise, _h.z); }
 
   // ---------------------------------------------------------------- whose feet they are
@@ -50,7 +48,7 @@ export class Body {
   move(dt) {
     const p = this.p; this.last.t += dt; if (!(dt > 0)) return; dt = Math.min(dt, 0.06);
     if (p.drive || p.knock || p.throwAnim || ((p.seat || p.seatAnim) && !this.own)) { if (this.own) this.give(); this.fresh = true; this.vel.set(0, 0, 0); return; }
-    this.stood(); if (this.street) this.street.see(this.pos.y);
+    this.stood();
     if (!this.own) { if (!this.fresh) { _d.subVectors(this.pos, this.was).divideScalar(dt); if (_d.length() < 12) this.vel.lerp(_d, Math.min(1, dt * 14)); else this.vel.set(0, 0, 0); } this.was.copy(this.pos); this.fresh = false; this.grounded = !(p.jumpY > 0); this.under = p.jumpY || 0; this.air = 'walk'; if (!(p.stride === QUICK)) p.stride = QUICK; return; }
     const v = this.vel; this.under = Math.max(0, this.pos.y - this.ground(this.pos.x, this.pos.z, this.pos.y, 14)); this.ahead();
     if (this.air === 'fly') {
@@ -76,7 +74,7 @@ export class Body {
   // over the top of what's in front: a roof, a wall, a tree. Where it is and how high's looked at a few places a picture, further ahead the faster he's going, and he starts up in good time, his speed kept
   lift(d, l, most, dt) {
     const P = this.pos, v = this.vel, h = Math.hypot(d.x, d.z), up = d.y / (h || 1), S = this.ups || (this.ups = Array.from({ length: 9 }, () => ({ x: 0, z: 0, h: 0, t: 9 }))); for (const s of S) s.t += dt; if (h < 1) { this.rose = 0; return; } const hx = d.x / h, hz = d.z / h, f = this.floor(P.x, P.z), y = P.y; let need = -9;
-    if (l > most + 2 && up > -0.14 && y - f < (this.room.park ? 14 : 8)) need = 0.17;      // (too low to go as fast as that: up a bit)
+    if (l > most + 2 && up > -0.14 && y - f < (this.room.park ? 14 : 5)) need = 0.17;      // (too low to go as fast as that: up a bit)
     if (y < SKY + 1 && up > -0.55) {
       const far = 3 + Math.min(most * 1.1, Math.max(h, Math.hypot(v.x, v.z))) * 1.4; this.upN = ((this.upN || 0) + 1) % 4; for (const i of [0, 1 + this.upN * 2, 2 + this.upN * 2]) { const s = S[i], q = i ? far * Math.pow(i / 8, 1.3) : 1.6; s.x = P.x + hx * q; s.z = P.z + hz * q; s.h = this.roof(s.x, s.z); s.t = 0; }
       if (this.capped <= 0) for (const s of S) { if (s.t > 0.4) continue; const x = s.x - P.x, z = s.z - P.z, q = x * hx + z * hz; if (q < 0.7 || Math.abs(x * hz - z * hx) > 1.5 + q * 0.08) continue; const n = (s.h + 1.2 - y) / Math.max(0.9, q - 2.5); if (n > need && s.h > f + 0.7) need = n; } }
@@ -88,12 +86,12 @@ export class Body {
     const B = this.room.outer || this.room.bounds, P = this.pos, v = this.vel, sm = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, l = d.length();
     if (d.y > 0) { const k = sm(1 - (this.ceiling - P.y - 1) / (10 + d.y * 0.7)); if (k > 0) { d.y *= 1 - k; let h = Math.hypot(d.x, d.z); if (h < 0.2 * l) { d.x = this.H.look.x; d.z = this.H.look.z; h = Math.hypot(d.x, d.z) || 1; } const q = Math.sqrt(Math.max(0, l * l - d.y * d.y)) / h; d.x *= q; d.z *= q; } }
     // (the edge is a big rounded square, so there's always a way along it and no corner to be caught in: the nearer it, the more he's turned along it, whichever way round he's already going)
-    const h = Math.hypot(d.x, d.z); if (!B || h < 1) return; const W = (B.x1 - B.x0) / 2 - 2, D = (B.z1 - B.z0) / 2 - 2, r = Math.min(W, D) * (this.room.park ? 0.75 : 0.92), m = Math.min(r, 8 + Math.max(h, Math.hypot(v.x, v.z))), px = P.x - (B.x0 + B.x1) / 2, pz = P.z - (B.z0 + B.z1) / 2, qx = Math.max(0, Math.abs(px) - W + r) * Math.sign(px), qz = Math.max(0, Math.abs(pz) - D + r) * Math.sign(pz), q = Math.hypot(qx, qz), k = q > 0 ? sm(1 - (r - q) / m) : 0;
+    const h = Math.hypot(d.x, d.z); if (!B || h < 1) return; const W = (B.x1 - B.x0) / 2 - 2, D = (B.z1 - B.z0) / 2 - 2, r = Math.min(W, D) * 0.75, m = Math.min(r, 8 + Math.max(h, Math.hypot(v.x, v.z))), px = P.x - (B.x0 + B.x1) / 2, pz = P.z - (B.z0 + B.z1) / 2, qx = Math.max(0, Math.abs(px) - W + r) * Math.sign(px), qz = Math.max(0, Math.abs(pz) - D + r) * Math.sign(pz), q = Math.hypot(qx, qz), k = q > 0 ? sm(1 - (r - q) / m) : 0;
     if (k <= 0) { this.round = 0; this.turned = false; return; } const nx = this.ox = qx / q, nz = this.oz = qz / q, most = k > 0.94 ? -0.2 * h : h * (1 - k), o = d.x * nx + d.z * nz; if (o <= most) return; const a = d.z * nx - d.x * nz, c = v.z * nx - v.x * nz; if (!this.round || a * this.round < -0.5 * h) this.round = Math.abs(a) > 0.15 * h ? Math.sign(a) : Math.sign(c) || 1; const g = this.round * Math.sqrt(h * h - most * most); d.x = nx * most - nz * g; d.z = nz * most + nx * g; if (!this.turned && k > 0.3) { this.turned = true; this.H.say('edge'); } }
   // he's swung round to it, his speed kept, rather than stopped and set off again; quicker the slower he's going
   swing(d, dt) {
     const v = this.vel, s = v.length(), w = d.length(); if (s < 5 || w < 2) { d.sub(v); const m = this.k * dt, l = d.length(); if (l > m) d.multiplyScalar(m / l); v.add(d); return; }
-    _a.copy(v).divideScalar(s); _b.copy(d).divideScalar(w); const c = clamp(_a.dot(_b), -1, 1), a = Math.acos(c), e = this.round ? (this.room.park ? 1.7 : 2) : 1, t = Math.min(a * (1 - Math.exp(-dt * 10 * e)), clamp(100 / s, 1.4, 4.5) * e * dt);      // (e: brisker where he's being turned at the edge, and more so along Tewkes Road, where there's less room to do it in)
+    _a.copy(v).divideScalar(s); _b.copy(d).divideScalar(w); const c = clamp(_a.dot(_b), -1, 1), a = Math.acos(c), e = this.round ? 1.7 : 1, t = Math.min(a * (1 - Math.exp(-dt * 10 * e)), clamp(100 / s, 1.4, 4.5) * e * dt);      // (e: brisker where he's being turned at the edge)
      if (a > 1e-3) { _x.crossVectors(_a, _b); if (_x.lengthSq() < 1e-4) _x.set(0, 1, 0); if (this.round && a > 1.6) _x.set(0, v.x * this.oz - v.z * this.ox < 0 ? -1 : 1, 0);      // (right round at the edge: by way of the middle of the map, never by way of the edge)
       _a.applyAxisAngle(_x.normalize(), t); } v.copy(_a).multiplyScalar(s + clamp(w - s, -this.k * 1.4 * dt, this.k * dt)); }
   // (round a lamp post or a tree trunk, not stopped by it)
