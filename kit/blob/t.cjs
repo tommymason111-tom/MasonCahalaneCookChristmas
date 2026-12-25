@@ -1,7 +1,0 @@
-// does a browser under test run out of room for blobs? hold: keep every one, or let each go
-const { chromium } = require('playwright'), http = require('http');
-(async () => { const buf = Buffer.alloc(50e6, 7); const srv = http.createServer((q, r) => { if (q.url.startsWith('/f')) { r.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); r.end(buf); } else { r.writeHead(200, { 'content-type': 'text/html' }); r.end('<p>hi'); } }).listen(0); await new Promise(r => setTimeout(r, 100)); const port = srv.address().port;
-  for (const hold of process.argv[2] === 'hold' ? [true] : [false]) { const b = await chromium.launch(), pg = await b.newPage(); await pg.goto(`http://localhost:${port}/`); const cdp = await pg.context().newCDPSession(pg); const t0 = Date.now(); let n = 0, err = null;
-    for (; n < 60 && !err && Date.now() - t0 < 45000; n++) { err = await pg.evaluate(async ([n, hold]) => { try { const r = await fetch('/f' + n); const q = new Response(await r.blob()); const bl = await q.blob(); const ab = await bl.slice(0, 1000).arrayBuffer(); if (hold) (window.L = window.L || []).push(bl); return null; } catch (e) { return String(e); } }, [n, hold]); if (n % 4 === 3) await cdp.send('HeapProfiler.collectGarbage'); }
-    console.log(hold ? 'every one kept:' : 'each let go:', n, 'files of 50 MB =', (n * 0.05).toFixed(2), 'GB', err || 'fine', ((Date.now() - t0) / 1000).toFixed(0) + 's'); await b.close(); }
-  srv.close(); process.exit(0); })();
