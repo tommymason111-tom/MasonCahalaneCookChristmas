@@ -14,6 +14,7 @@
 // Outside a headset, or if the headset gives anything but two eyes, three.js draws as it always has.
 import * as THREE from 'three';
 import { Walls } from './occlude.js';
+import { quiet } from './quiet.js';
 
 const _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _p = new THREE.Vector3();
 export function bothEyesAtOnce(renderer) {
@@ -49,7 +50,7 @@ export function bothEyesAtOnce(renderer) {
   for (const n of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) twice(gl, n);
   // (if the graphics are taken away and given back, three.js starts all its notes again, and the many-things-at-once call is a new
   // one too: so they're looked up again whenever they've changed)
-  function gotIt() { if (P === renderer.properties) return; P = renderer.properties; st = renderer.state; info = renderer.info; waiting.clear();
+  function gotIt() { if (P === renderer.properties) return; P = renderer.properties; st = renderer.state; info = renderer.info; waiting.clear(); quiet(renderer);      // (and three.js's numbers go to the chip without any rubbish made)
     const md = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL']) twice(md, n); }
 
   // (new things: noted as they're missed, built between pictures, a few thousandths of a second's worth at a time)
