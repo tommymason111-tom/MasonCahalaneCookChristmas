@@ -1,4 +1,4 @@
-// THE PARTY BUTTON: a big red one that lights up, on the living-room wall, and it says PARTY BUTTON. Press it (tap it, click it, or push it with your finger) and the lights go
+// THE PARTY BUTTON: a little red one, tucked away on the wall in the corner by the Christmas tree, and it says PARTY BUTTON. Press it (tap it, click it, or push it with your finger) and the lights go
 // down, a mirror ball comes down on its chain, there's a disco record of "Jingle Bells" (party_music.js: all synthesised) and everybody comes in and dances (disco.js, moves.js).
 // Fifty seconds, one go through of the record. Press it again and it stops. In Nan's Hangry nobody's called away from anything: whoever's free has a dance where they are.
 //   Both houses; not in Fling the Family (everybody's queueing up outside, and it'd be going on to an empty room).
@@ -12,14 +12,14 @@ import { Press } from './press.js';
 // where, in each house: the button [its middle, and which way it faces]; the ball (under which bit of ceiling (top), and how low it hangs (y)); the part of the room they dance in; and
 // the inside of the room as flat faces [nx, ny, nz, how far along that way] (each spot of light lands on whichever its beam gets to first)
 const AT = {
-  // (Nan's new house: on the end wall between the telly and the curtains; the ball's under the big beam along the top of the roof)
-  'Sandy Bay': { btn: [8.974, 2.02, -0.29, -Math.PI / 2], ball: { x: 6.55, y: 3.07, z: -1.1, top: 3.955 }, room: { x0: 4.14, x1: 8.98, z0: -4.92, z1: 2.72 },
+  // (Nan's new house: on the end wall, on the bare strip between the tree and the curtain; the ball's under the big beam along the top of the roof)
+  'Sandy Bay': { btn: [8.974, 1.93, -3.9, -Math.PI / 2], ball: { x: 6.55, y: 3.07, z: -1.1, top: 3.955 }, room: { x0: 4.14, x1: 8.98, z0: -4.92, z1: 2.72 },
     planes: [[0, -1, 0, -0.67], [1, 0, 0, 8.97], [-1, 0, 0, -4.145], [0, 0, 1, 2.715], [0, 0, -1, 4.915], [0, 3.865, 1.2, 3.865 * 4.14 - 1.2 * 1.1], [0, 3.865, -1.2, 3.865 * 4.14 + 1.2 * 1.1]] },
-  // (Tewkes Road: on the bare bit of wall over the little table, right of the kitchen doorway, where you can see it from the sofa; the ball's over the coffee table, clear of the paper chains)
-  'Tewkes Road': { btn: [-1.12, 1.4, -5.606, 0], ball: { x: -3.19, y: 2.05, z: -3.05, top: 2.396 }, room: { x0: -5.3, x1: -0.51, z0: -6.93, z1: -0.58 },
+  // (Tewkes Road: on the wall just to the right of the tree, under the end of the string of cards; the ball's over the coffee table, clear of the paper chains)
+  'Tewkes Road': { btn: [-5.218, 1.28, -1.6, Math.PI / 2], ball: { x: -3.19, y: 2.05, z: -3.05, top: 2.396 }, room: { x0: -5.3, x1: -0.51, z0: -6.93, z1: -0.58 },
     planes: [[0, -1, 0, -0.02], [1, 0, 0, -0.515], [-1, 0, 0, 5.295], [0, 0, 1, -0.585], [0, 0, -1, 6.925], [0, 1, 0, 2.395]] },
 };
-const BIG = 1.55;      // (how much bigger than a real one: at its true size, nobody ever noticed it was there. details.js keeps this much wall clear)
+const BIG = 0.62;      // (how much of its drawn size it is: 12 cm across, about a doorbell's. It's meant to be come across)
 const SPOTS = 96, TAU = Math.PI * 2, DISCO = [0xff2f9e, 0x2fa8ff, 0xffb52a, 0x9b4dff, 0x2fe07a, 0xff4a3a].map(c => new THREE.Color(c)), WHITE = new THREE.Color(1, 1, 1), clamp = THREE.MathUtils.clamp, ease = (x) => x * x * (3 - 2 * x), rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _c = new THREE.Color(), _v2 = new THREE.Vector2();
 const SAY = { joan: ['Oh, I love this one!', 'Come on, darlings, everybody up!'], sophie: ['TUNE!', 'Oh my God, yes!'], jimmy: ["Right, who's put this on? Legend."], charli: ['This is my song!'], lisa: ['Ooh, turn it up!'], karen: ['Mind the carpet, everyone!'], paul: ['Watch and learn.'], tommy: ['Here we go!'], michael: ["Now that's what I call a party."] };
@@ -32,7 +32,7 @@ export default class Party {
     this.button(); await this.E.ready(this.btn); if (this.gone) return; this.makeBall(); await new Promise(r => setTimeout(r, 30)); if (this.gone) return; this.makeSpots();
     for (const o of [this.rig, this.spots]) { o.visible = true; const p = this.E.ready(o); o.visible = false; await p; if (this.gone) return; }
     const Z = A.room, lights = (g.room.kitLights && g.room.kitLights.lights) || []; this.lounge = lights.filter(L => { const p = L.l.position; return !L.flicker && !L.only && p.x > Z.x0 - 0.3 && p.x < Z.x1 + 0.3 && p.z > Z.z0 - 0.3 && p.z < Z.z1 + 0.3; }); this.amb = g.scene.children.find(o => o.isAmbientLight);
-    this.press = new Press(g.room, { at: new THREE.Vector3(A.btn[0], A.btn[1], A.btn[2]).addScaledVector(this.out, 0.012 * BIG), out: this.out, r: 0.078 * BIG, deep: 0.036 * BIG, reach: 5.5, player: g.player, live: () => !this.E.calm, on: () => this.hit() });
+    this.press = new Press(g.room, { at: new THREE.Vector3(A.btn[0], A.btn[1], A.btn[2]).addScaledVector(this.out, 0.012 * BIG), out: this.out, r: 0.078 * BIG, deep: 0.036 * BIG, reach: 4, tap: 0.12, player: g.player, live: () => !this.E.calm, on: () => this.hit() });
   }
 
   // ---------------------------------------------------------------- the button
@@ -138,8 +138,8 @@ export default class Party {
     if (d < 7 && !this.song.asked) this.song.ready();      // (the record, got ready on a helper thread the first time you're anywhere near)
     // its lamp and its bulbs: dozing till you're near, and on the beat when it's going
     if (d < 9) {
-      if ((this.nt -= dt) <= 0) { this.nt = this.going ? 0.125 : 0.16; const n = this.step = (this.step + 1) % 48, near = this.going || d < 3.2; if (near || !this.asleep) { for (let i = 0; i < 16; i++) this.bulbs.setColorAt(i, this.going ? _c.copy(DISCO[((i >> 1) + n) % 6]).multiplyScalar((i + n) % 2 ? 1.2 : 0.35) : _c.setHex(near && !((i + n) % 4) ? 0xffe9a8 : 0x7a5420)); this.bulbs.instanceColor.needsUpdate = true; this.asleep = !near; } }
-      this.bt = (this.bt + dt) % (TAU * 20); this.domeM.emissiveIntensity = this.press.in > 0.3 ? 1.1 : this.going ? 0.35 + 0.65 * (1 - this.b % 1) : d < 3.2 ? 0.42 + 0.16 * Math.sin(this.bt * 3) : 0.35; }
+      if ((this.nt -= dt) <= 0) { this.nt = this.going ? 0.125 : 0.16; const n = this.step = (this.step + 1) % 48, near = this.going || d < 1.6; if (near || !this.asleep) { for (let i = 0; i < 16; i++) this.bulbs.setColorAt(i, this.going ? _c.copy(DISCO[((i >> 1) + n) % 6]).multiplyScalar((i + n) % 2 ? 1.2 : 0.35) : _c.setHex(near && !((i + n) % 4) ? 0xffe9a8 : 0x7a5420)); this.bulbs.instanceColor.needsUpdate = true; this.asleep = !near; } }
+      this.bt = (this.bt + dt) % (TAU * 20); this.domeM.emissiveIntensity = this.press.in > 0.3 ? 1.1 : this.going ? 0.35 + 0.65 * (1 - this.b % 1) : d < 1.6 ? 0.34 + 0.14 * Math.sin(this.bt * 3) : 0.12; }
     if (!this.going) return; if (this.E.calm) { this.E.stop(this); return; }
     // the record: from the moment it's ready (and if there's no sound at all, they'll dance to nothing, bless them)
     if (!this.playing) { if (this.song.made || (this.wait -= dt) <= 0) { this.playing = true; this.song.start(); } } else this.t += dt; const at = this.song.at; if (at != null && Math.abs(at - this.t) > 0.06) this.t = at;

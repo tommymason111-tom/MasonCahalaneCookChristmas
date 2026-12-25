@@ -779,7 +779,7 @@ export class Hangry {
       this.castWas = g.player.cast; this.castNow(); }
     this.gateWas = Character.sayGate; Character.sayGate = (c) => this.sayGate(c) && (!this.gateWas || this.gateWas(c));
     this.pickWant(true); if (g.test) return;      // (the test room: there's nothing you've got to do)
-    g.hud.toast(g.vr ? "Nan's hangry! Follow the lights to what she wants, then hold it to her mouth." : "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
+    g.hud.tip('nan-how', { title: "Nan's hangry!", line: 'Follow the lights to what she wants', small: 'Then hold it to her mouth', flat: "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win." }, 6);
   }
   // who you can pick up: not Nan, nor whoever you're lending a hand
   castNow() { const j = this.joan; if (this.castWas) this.g.player.cast = this.g.cast.filter(c => c !== j && !(this.dz && this.dz.busy(c))); }
@@ -931,7 +931,7 @@ export class Hangry {
   askTick(dt) {
     const k = this.often; if (!this.dz && k !== 1) { if (k > 0) { if (this.dzNext > 0) this.dzNext -= dt * (k - 1); } else this.dzNext = Math.max(this.dzNext, 1) + dt; }
     const q = this.dzAsk; if (!q || this.dz) return; this.dzNext = Math.max(this.dzNext, 1); q.t += dt; if ((q.look -= dt) > 0) return; q.look = 0.1; this.dzWait = q.t;      // (no room right in front of you: a moment later anywhere round you will do, as in the game)
-    if (this.dzStart(q.id)) this.dzAsk = null; else if (q.t > 5) { this.dzAsk = null; const s = `${who(whose(q.id))} can't get to you just here. Try where there's more room`; if (this.g.vr) this.g.vr.say(s, 4); else this.g.hud.toast(s, 4); }
+    if (this.dzStart(q.id)) this.dzAsk = null; else if (q.t > 5) { this.dzAsk = null; const s = `${who(whose(q.id))} can't get to you just here. Try where there's more room`; if (this.g.vr) this.g.hud.tip('dz', { title: 'Lending a hand', line: s }, 4); else this.g.hud.toast(s, 4); }
   }
   // ONE IN PARTICULAR ASKS, NOW (the test room, and the developer panel on a phone or computer). The same one again: started over
   ask(id) {
@@ -989,7 +989,7 @@ export class Hangry {
     if (dzt) { goal = _w.set(dzt.x, dzt.y, dzt.z); what = dzt.what; kind = 'dz'; near = dzt.near || 1.4; }
     else if (dz && !nanNow) { kind = 'dz'; }
     else if (wantedHeld && j) { j.headPos(_w); goal = _w; what = '👵 Nan'; kind = 'nan'; near = 2.4; }
-    else { const it = this.nearestWanted(); if (it) { const pl = this.itemPlace(it); goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = `${pl.room} · ${pl.text}`; tgtDoor = pl.door;
+    else { const it = this.nearestWanted(); if (it) { const pl = this.itemPlace(it); goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = `${pl.room} · ${pl.text}`; this.tgtIn = inZone(zoneAt(g.room, it.pos.x, it.pos.z)); tgtDoor = pl.door;
       if (tgtDoor && !tgtDoor.d.isOpen) { const hd = tgtDoor.d.handle ? tgtDoor.d.handle() : tgtDoor.c; goal.set(hd.x + tgtDoor.out.x * 0.05, hd.y, hd.z + tgtDoor.out.z * 0.05); } } }
     this.mk.door(tgtDoor && !this.dz && g.player.head.distanceTo(tgtDoor.c) < 3.2 ? tgtDoor : null);
     const G = this.gps.update(dt, goal, near, tgtDoor && kind === '' ? tgtDoor.out : null);
@@ -1039,12 +1039,12 @@ export class Hangry {
   }
   // what the headset's cards say
   vrCards(vr, dt, { st, j, kind, goal, G, dz, dw, dzt, wantedHeld, edible, tgtDoor, near }) {
-    const D = this._vr || (this._vr = {}), cap = (s) => s[0].toUpperCase() + s.slice(1), w = this.want; D.v = this.hunger.v; D.stage = st; D.nan = j; D.goal = goal; D.way = goal ? this.gps : null; D.door = goal ? G.door : null; D.beside = null; D.lift = 0.46; D.emoji = ''; D.where = ''; D.title = '';
+    const D = this._vr || (this._vr = {}), cap = (s) => s[0].toUpperCase() + s.slice(1), w = this.want; D.v = this.hunger.v; D.stage = st; D.nan = j; D.goal = goal; D.way = goal ? this.gps : null; D.door = goal ? G.door : null; D.beside = null; D.lift = 0.46; D.emoji = ''; D.where = ''; D.title = ''; D.todo = ''; D.how = '';
     // (lending a hand: the sign's beside whoever it is, or over what you're after, and the lights only when there's somewhere to go)
     if (kind === 'dz') { const id = dz.who(), c = dzt ? dzt.c : dz.c, far = !!goal && G.dist > 2.6, thing = dzt && !dzt.c; D.name = thing ? cap(plainName(dzt.what)) : who(id); D.pic = thing || id === 'teddy' ? null : c && c.id !== id ? c.id : id; if (dzt && dzt.c) { D.pic = dzt.c.id; D.name = who(dzt.c.id); } D.url = D.pic ? faceURL(D.pic) : ''; D.emoji = D.pic ? '' : /Teddy/.test(dzt ? dzt.what : 'Teddy') ? '🐩' : (/^\p{Extended_Pictographic}/u.exec(dzt.what) || ['🎄'])[0];
-      D.line = G.shut && far ? 'Open this door' : dw.line; D.lift = dz.id === 'teddy' ? 1.05 : 0.5; D.title = dw.line; if (!far) { D.way = null; D.door = null; if (c) { D.goal = null; D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); } } else if (c && !D.door) D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); }
-    else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.shut ? 'Open this door' : G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; }
-    else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtWhere ? cap(this.tgtWhere.split(' · ')[0].toLowerCase()) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : G.shut ? 'Open this door' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; }
+      D.line = G.shut && far ? 'Open this door' : dw.line; D.lift = dz.id === 'teddy' ? 1.05 : 0.5; D.title = dw.line; D.how = far ? `${D.name}: follow the lights` : dw.how || ''; if (!far) { D.way = null; D.door = null; if (c) { D.goal = null; D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); } } else if (c && !D.door) D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); }
+    else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.shut ? 'Open this door' : G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; D.how = D.line === 'This way' ? 'Follow the lights to her' : D.line; }
+    else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtIn ? cap(this.tgtIn) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : G.shut ? 'Open this door' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; D.todo = edible && !wantedHeld ? `Not that one! She wants ${aName(w)}` : `Get Nan ${aName(w)}`; D.how = D.line === 'Pick it up' ? 'Squeeze the side button to pick it up' : /open/i.test(D.line) ? D.line : D.where ? `${D.where}: follow the lights` : 'Follow the lights'; }
     else if (this.mum) { D.name = ''; D.title = 'Test room'; D.where = 'Y: the test board'; }
     else { D.name = ''; D.title = `Find ${aName(w)}`; D.where = 'Have a look round'; }
     if (this.said !== st && this.said != null && st > this.said && st >= 2) vr.say(st === 3 ? `Quick! Nan needs ${aName(w)} now` : "Nan's getting hangry", 3); this.said = st;

@@ -4,7 +4,7 @@
 //   C.spot({ at, half, ry, far, size, word, hint, on, use })   something to point at. at, half, ry: a box round it. far: how far off it'll do. on(): is it there to be used just now?
 //                                  word: what the button on a screen says when you're looking at it (or a function). hint: a few words, said once, the first time you point at it
 //                                  use(at, h, k): it's been pressed (at: just where. h: the hand, or null for a screen. k: 'sel' the trigger, 'sq' the grip, 'tap', or 'button')
-//   C.say(name, x, y, z, vol)      a sound from there       C.once(key, text)   said once a visit
+//   C.say(name, x, y, z, vol)      a sound from there       C.once(key, text)   how something's done, said once a visit (in the headset: on your left wrist)
 //   C.someone(a, b, r)             whoever's in the way between two places (the building's metres), or null
 //   C.floor(x, z, y)               the highest thing under a place
 // IN THE HEADSET whatever your empty hand points at is lit the way everything else is (reach.js's ring and line), and the trigger or the grip uses it. Food, loose things, doors and
@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import { sfx } from '../audio.js';
 import { Lift } from './club_lift.js';
 
-const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights', 'juke', 'fan', 'sway', 'tree', 'blinds', 'bingo'];
+const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights', 'juke', 'fan', 'sway', 'tree', 'blinds', 'bingo', 'boards'];
 const V = () => new THREE.Vector3(), _o = V(), _d = V(), _p = V(), _q = V(), _w = V(), _c = V(), _quat = new THREE.Quaternion(), AIM = { s: null, t: 0, at: V() };
 const free = (h) => h.tracked && !h.isHand && h.ctrl && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
 export { free };
@@ -30,7 +30,7 @@ export class ClubThings {
   local(p, out) { return out.copy(p).applyMatrix4(this.inv); }
   world(x, y, z, out = V()) { return out.set(x, y, z).applyMatrix4(this.group.matrixWorld); }
   say(name, x, y, z, vol = 1) { sfx(name, this.world(x, y, z, _w), vol); }
-  once(key, text, secs = 3) { if (this.told.has(key)) return; this.told.add(key); this.hint(text, secs); }
+  once(key, text, secs = 3) { if (this.told.has(key)) return; this.told.add(key); const m = /^(?:The )?([^:!]{2,16})[:!] (.+)$/.exec(text), up = (s) => s[0].toUpperCase() + s.slice(1); if (this.g.hud) this.g.hud.tip('club', { title: m ? up(m[1]) : 'The clubhouse', line: m ? up(m[2]) : text, flat: text }, secs); }
   hint(text, secs = 3) { if (this.g.hud) this.g.hud.toast(text, secs); }
   floor(x, z, y = 9) { this.world(x, 0, z, _w); return this.club.top(_w.x, _w.z, y); }
   people() { return this.g.npc && this.g.npc.on ? this.g.npc.on.length ? this.g.cast.concat(this.g.npc.on) : this.g.cast : this.g.cast; }

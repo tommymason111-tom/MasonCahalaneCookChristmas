@@ -1079,6 +1079,8 @@ export const audioCtx = () => ctx;
 export function decodeClip(ab) { return ctx ? new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)) : Promise.resolve(null); }
 // starts it now; returns how long it lasts (seconds)
 // (bus: 'voices', or 'narrator' for the game's own voice, which has its own slider)
+// (whoever's talking is on the move: the sound goes with them)
+export function moveVoice(key, pos) { const s = VPLAY.get(key), p = s && s._g && s._g._p; if (!p || !ctx) return; if (p.positionX) { const t = ctx.currentTime; for (const k of ['X', 'Y', 'Z']) p['position' + k].setTargetAtTime(pos[k.toLowerCase()], t, 0.05); } else p.setPosition(pos.x, pos.y, pos.z); }
 export function playBuffer(buf, pos = null, vol = 1, key = null, bus = 'voices', rate = 1) {      // (bus: false = the sound effects' own; rate: a little higher or lower)
   if (!ctx || !buf) return 0; if (hush && pos) return buf.duration; if (key) stopVoice(key);
   const src = ctx.createBufferSource(); src.buffer = buf; if (rate !== 1) src.playbackRate.value = rate; const g = out(pos, 1.6 * vol, bus); src.connect(g); src.start();

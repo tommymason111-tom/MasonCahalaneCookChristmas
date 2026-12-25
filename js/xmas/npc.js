@@ -26,7 +26,7 @@ import { PEOPLE, STREET, TALKS } from './npc_people.js';
 import { PoolGame, pose as over, cue as along, down } from './npc_pool.js';
 import { sipOf } from './sips.js';
 import { Walkers } from './walkers.js'; import { ANYBODY } from './walkers_people.js'; import { ride, scoop } from './bonnet.js';
-import { ouch, loadOuch } from './ouch.js';
+import { ouch, loadOuch } from './ouch.js'; import { join } from './npcvoice.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _h = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const AT = './assets/folk/', IN = 42, OUT = 60, pace = () => (Ragdoll.pace ? Ragdoll.pace() : null), rnd = (a, b) => a + Math.random() * (b - a), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), pick = (L) => L[Math.floor(Math.random() * L.length)];
@@ -66,7 +66,7 @@ class Local extends SquadMember {
     for (const q of this.rag.list) q.body.local = true; this.mem = N.memory(P.id); this.tag = tagOf(P.name, P.color); N.g.scene.add(this.tag);
     if (P.prop === 'cue') { this.cue = new THREE.Mesh(cueShape(), cueMat()); this.cue.castShadow = true; N.g.scene.add(this.cue); } else if (P.prop) { this.prop = new Item(P.prop === 'tea' ? 'coffee' : P.prop).obj; this.prop.scale.setScalar(1); N.g.scene.add(this.prop); }
     { const R = this.rag, was = R.animate; R.animate = (...a) => { this.cup(a[0]); return was.apply(R, a); }; }
-    this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this);
+    this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this); join(this);
   }
   // ---- words
   line(bank) { const L = bank === 'up' && this.how === 'car' && (this.P.lines.ran ? Math.random() < 0.6 && this.P.lines.ran : ANYBODY.ran) || this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }

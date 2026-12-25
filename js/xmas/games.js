@@ -193,7 +193,7 @@ export class Fling {
     this.queue = g.cast.slice().sort(() => Math.random() - 0.5);
     this.queue.forEach((c, i) => this.lineUp(c, i));
     this.toStart(true); this.next();
-    g.hud.toast(g.vr ? "Grab whoever's up with the side button, run at the white line, swing and let go!" : '🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
+    g.hud.tip('fling-how', { title: 'Fling the Family', line: 'Run to the white line, swing and let go', small: 'Grab whoever\'s up with the side button', flat: '🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)' }, 6);
   }
   // (FASTER LOADING, main.js: the family come in one at a time once you're playing. Whoever arrives joins the back of the queue,
   // and if everyone here's been flung, the next one up is whoever arrives next)
@@ -226,7 +226,7 @@ export class Fling {
     if (!this.cur) { this.finishing = 1.6; return; }
     const at = this.at(-this.lane.runup + 1.1, 0.5); this.pick = { x: at.x, z: at.z };
     this.popTo(this.cur, at.x, at.z, Math.atan2(this.lane.origin.x - at.x, this.lane.origin.z - at.z));      // (straight there, facing you: nobody walks in Fling)
-    this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${called(this.cur)} is up next!`.trim(), 2.5);
+    if (!this.g.vr) this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${called(this.cur)} is up next!`.trim(), 2.5);
     this.cur.say(['Be gentle with me!', 'Oh no. Not me.', 'Go on then, I trust you.', 'Mind the shed!'][Math.floor(Math.random() * 4)], 3);
   }
   // GRAB (phone / computer): whoever's in front of you (one of the queue); THROW once you've got them
@@ -299,8 +299,9 @@ export class Fling {
     // the objective line: who's up, your speed (the power) and how far to the line
     const gap = -this.along(p.head);
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
-    if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
-    else if (c && !this.flying) g.hud.objective(`${xr ? `${called(c)}'s up: squeeze the side button to grab them` : `GRAB ${called(c)}!`} (${this.thrown.size + 1} of ${this.queue.length})`);
+    if (holding && xr) g.hud.objective(gap > -0.12 ? 'Run at the white line · Swing, and let go' : 'You\'re over the line! · Go back a bit');      // (on your wrist: only written on when it changes)
+    else if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
+    else if (c && !this.flying) g.hud.objective(`${xr ? `Grab ${called(c)} · Squeeze the side button by them` : `GRAB ${called(c)}!`} (${this.thrown.size + 1} of ${this.queue.length})`);
     if (!xr) g.touch && g.touch.setGrab(this.carry || g.player.flatHolder?.held ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {

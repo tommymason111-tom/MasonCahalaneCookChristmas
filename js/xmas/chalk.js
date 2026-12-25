@@ -3,6 +3,7 @@
 //                                   fit: no wider than this, seed: how it wobbles }. Gives back how wide it came out
 //   wide(text, size)                how wide that'd be        line(g, pts, o)   a line through pts [[x, y]...], in the same chalk (crossing out, underlining)
 //   slate(g, x, y, w, h)            a clean(ish) blackboard: rubbed out a good few times
+//   g.pen = true                    it's a felt pen on paper, not chalk (home_notes.js): no gaps in it
 // Each letter: how wide it is; then its strokes, in hundredths of a capital, y up from the line
 const H = {
   'A': '70;0,0 32,100 66,0;12,36 54,36', 'B': '62;6,100 6,0;6,100 42,96 50,76 36,56 8,53;8,53 46,50 60,26 42,3 6,0', 'C': '64;60,82 40,100 10,80 2,45 14,10 38,0 62,16', 'D': '66;6,100 6,0;6,100 42,92 62,55 46,10 6,0', 'E': '56;52,100 6,100 6,0 54,0;6,52 42,52', 'F': '54;52,100 6,100 6,0;6,52 40,52',
@@ -26,7 +27,7 @@ function strokes(ch) { let q = G[ch]; if (q) return q; const [w, ...S] = H[ch].s
 const of = (ch) => H[ch] ? ch : H[ch.toUpperCase()] ? ch.toUpperCase() : null;
 export const wide = (t, size) => { let w = 0; for (const ch of t) { const k = of(ch); w += (k ? strokes(k).w + GAP : SPACE) * size; } return Math.max(0, w - GAP * size); };
 let r = 1; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
-function rub(g, pts, w) { g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); const was = g.fillStyle; g.fillStyle = 'rgba(24,28,30,0.75)';      // (chalk skips over the grain of the board)
+function rub(g, pts, w) { g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); if (g.pen) return; const was = g.fillStyle; g.fillStyle = 'rgba(24,28,30,0.75)';      // (chalk skips over the grain of the board)
   for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i], L = Math.hypot(c - a, d - b); for (let s = 0; s < L; s += 2.2) if (rnd() < 0.42) { const u = s / L, o = (rnd() - 0.5) * w * 1.1, k = 0.5 + rnd() * 1.1; g.fillRect(a + (c - a) * u - (d - b) / L * o, b + (d - b) * u + (c - a) / L * o, k, k); } } g.fillStyle = was; }
 export function line(g, pts, o = {}) { g.save(); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = o.c || '#eeebe2'; r = (o.seed || 7) * 7919 + 1; rub(g, pts, o.w || 4); g.restore(); }
 export function write(g, t, x, y, size, o = {}) {

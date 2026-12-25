@@ -63,6 +63,7 @@ import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
+import { tick as chalk } from './board.js';      // (the chalkboards: a line of writing a picture)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
 import { swing } from './swing.js';
@@ -326,7 +327,7 @@ const hud = new Hud({ me: ME, mode: SEL.mode, place: SEL.place, onPause: () => s
 const G = { time: 0, over: false };
 const ctx = { head: player.head, fwd: player.fwd, player, items };
 const TRY = { often: 0 };      // (what's being tried out in the test room (testroom.js). often: how often people ask, over T.dzOften's timings; 0 nobody does by themselves. It goes with the house)
-const game = { get test() { return SEL.test ? TRY : null; }, touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
+const game = { get wrist() { return this.vr ? this.vr.band : null; }, get test() { return SEL.test ? TRY : null; }, touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
   say: (id, bank, pri) => { const c = who(id); return c ? c.say(bank, pri) : false; },
   over: (title, lines, info) => gameOver(title, lines, info), afterWarm: [], get jokes() { return CRACKER_JOKES; }, grabOrThrow: () => grabOrThrow() };
 // ---------------- seats: every seat in the house (sofas, chairs, stools, the deck sofa), and who's in them ----------------
@@ -589,6 +590,7 @@ const seein = room.seein = room.park || room.parked ? new SeeIn({ scene, rendere
 let farCopies = null; let dream = null; player.claim = (h, k) => !!(dream && SEL.mode === 'roam' && dream.press(h, k));      // (here before any of the surprises put themselves in front of it, whichever of them's in first)
 let dreaming = false, dreamT = 1; const wakeDream = () => { if (dream || dreaming || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; dreaming = true; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; }).catch(e => { dreaming = false; dreamT = G.time + 6; console.warn('dream', e); }); };
 let taps = null; const wakeTaps = () => { if (taps || W.dead || SEL.mode === 'fling') return; import('./taps.js').then(m => { if (!W.dead && !taps) taps = game.taps = XM.taps = new m.Taps(game, { renderer, camera, touch, loose: () => loose }); }).catch(e => console.warn('taps', e)); };      // (every tap runs: taps.js)
+let notes = null; const wakeNotes = () => { if (notes || W.dead) return; import('./home_notes.js').then(m => { if (!W.dead && !notes) notes = game.notes = new m.HomeNotes(game, { place: SEL.place, mode: () => mode, scene, renderer, camera }); }).catch(e => console.warn('notes', e)); };      // (little notes by the things you do at Nan's: home_notes.js)
 let hung = null; const wakeHung = () => { if (hung || W.dead) return; import('./hung.js').then(m => { if (W.dead || hung) return; hung = XM.hung = new m.Hung(game, { renderer, camera, details: () => details }); return hung.load(); }).catch(e => console.warn('hung', e)); };      // (the coats on the hooks and the clothes in the wardrobes: hung.js)
 let extras = null; const wakeExtras = () => { if (extras || W.dead) return; import('./extras/extras.js').then(m => { if (W.dead || extras) return; extras = game.extras = new m.Extras(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose, zoom }); return extras.load(); }).catch(e => console.warn('extras', e)); };      // (little things to find, fetched once you're in: extras/extras.js)
 // a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
@@ -820,7 +822,7 @@ let opening = null;
 function openAhead() {
   if (!mode || !mode.start || mode.started || wantStart || (SEL.mode === 'hangry' ? pending.has('joan') : pending.size)) return;
   const kept = [], hold = (o, k) => { const own = Object.prototype.hasOwnProperty.call(o, k), was = o[k]; o[k] = (...a) => { kept.push(() => o[k](...a)); return true; }; return () => { if (own) o[k] = was; else delete o[k]; }; };
-  const back = [hold(hud, 'toast'), hold(game, 'sfx'), ...cast.map(c => hold(c, 'say'))]; game.vr = APP.ui || null; try { startMode(); } finally { for (const f of back) f(); } opening = kept;
+  const back = [hold(hud, 'toast'), hold(hud, 'tip'), hold(game, 'sfx'), ...cast.map(c => hold(c, 'say'))]; game.vr = APP.ui || null; try { startMode(); } finally { for (const f of back) f(); } opening = kept;
 }
 function openTick() { const f = opening.shift(); if (!opening.length) opening = null; if (f) try { f(); } catch (e) { console.warn('opening', e); } }
 async function ready() {
@@ -977,7 +979,7 @@ function frame(simDt) {
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
-  hud.update(dt, mode); if (bar) bar.update(dt); if (pool) pool.update(dt); else if (!poolAsked && room.park && room.park.club && room.park.club.pool && room.park.club.pool.d < 8) wakePool();
+  hud.update(dt, mode); chalk(); if (notes) notes.update(dt); if (bar) bar.update(dt); if (pool) pool.update(dt); else if (!poolAsked && room.park && room.park.club && room.park.club.pool && room.park.club.pool.d < 8) wakePool();
   quality.frame && quality.frame(simDt, false, camera);
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (xr && APP.ui) APP.ui.late();
@@ -1089,7 +1091,7 @@ const bringing = (async () => {
   PM('details');
   detKnown = new Set(scene.children);
   try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); wakeDream(); setTimeout(wakeTaps, 1500); setTimeout(wakeExtras, 2500); setTimeout(wakeHung, 4000); blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); wakeDream(); setTimeout(wakeNotes, 1000); setTimeout(wakeTaps, 1500); setTimeout(wakeExtras, 2500); setTimeout(wakeHung, 4000); blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
@@ -1141,7 +1143,7 @@ async function dispose() {
   tidy('neighbours', () => { if (npc) npc.dispose(); npc = game.npc = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
   tidy('hung', () => { if (hung) hung.dispose(); hung = null; });
-  tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
+  tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('notes', () => { if (notes) notes.dispose(); notes = game.notes = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   tidy('far', () => { if (farCopies) farCopies.dispose(); farCopies = null; });
   quality.detach(); nextHouse();

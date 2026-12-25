@@ -23,6 +23,7 @@ export function scoreAt(r, u) {
   const n = ORDER[(Math.round(Math.atan2(r, u) / (Math.PI / 10)) + 20) % 20], m = d >= 162 ? 2 : d >= 99 && d <= 107 ? 3 : 1; return { v: n * m, n, m, name: (m === 3 ? 'Treble ' : m === 2 ? 'Double ' : '') + n };
 }
 // the scoring, by itself (no pictures): throw(score) says what happened
+export const ROUND = ORDER;
 export class Score {
   constructor(kind) { this.kind = kind; this.new(); }
   new() { this.left = this.was = +this.kind || 0; this.next = 1; this.darts = 0; this.turn = []; this.totals = []; this.sums = []; this.over = false; this.top = 0; }
@@ -107,12 +108,12 @@ export default class {
   }
   chalk() { this.boards.draw(this.S, this.best[this.kind]); }
   get inZone() { const m = this.C.me; return m.z > 8.4 && m.z < 13.2 && Math.abs(m.x - BX) < 2; }
-  game(kind) { this.kind = kind; this.S = new Score(kind); this.best.kind = kind; this.keep(); this.chalk(); this.C.say('tap', LIST.x, LIST.y, 13.3, 0.6); if (this.on) this.home(0.2); this.C.hint(kind === 'clock' ? 'Round the clock: hit 1, then 2, up to 20, then the bull' : kind === 'free' ? 'Just a throw: three darts, best score you can' : `${kind}: get down to 0 exactly`, 4); }
+  game(kind) { this.kind = kind; this.S = new Score(kind); this.best.kind = kind; this.keep(); this.chalk(); this.C.say('tap', LIST.x, LIST.y, 13.3, 0.6); if (this.on) this.home(0.2); this.last = ''; if (!this.C.xr) this.C.hint(kind === 'clock' ? 'Round the clock: hit 1, then 2, up to 20, then the bull' : kind === 'free' ? 'Just a throw: three darts, best score you can' : `${kind}: get down to 0 exactly`, 4); }      // (in the headset it's on your wrist, and for everybody on the board next to it: club_boards.js)
   keep() { try { localStorage.setItem('xm_darts', JSON.stringify(this.best)); } catch (e) { /* no store */ } }
   // the first dart: the three in the board are yours
   start() { this.idle = 0; if (this.on) return; this.on = true; if (this.left) this.left.hide(true); this.D.forEach((d, i) => { const [r, u, t] = LEFT[i]; d.p.set(BX - r, BY + u, FACE + 0.006); d.d.set(-t * 0.35, -0.1, 1).normalize(); d.st = 'in'; d.roll = i; d.t = 9; }); this.set.mesh.visible = true; this.draw(); this.home(0.28);
     const xr = this.C.xr, p = this.C.g.player; if (!xr) { p.flatDrop && p.flatDrop(); const L = this.C.g.loose; if (L && L.held) L.drop(); const z = this.C.E.o.zoom; if (z && z.goal < 1.1) { this.zoomed = z.goal = innerWidth < innerHeight ? 1.45 : 2; } }
-    if (!this.told) { this.told = true; this.C.E.tell('🎯', 'Darts', xr ? 'Keep squeezing and aim. Flick it, and let go' : 'Tap the board where you want it to go', 5); } }
+    this.last = ''; if (!this.told && !xr) { this.told = true; this.C.E.tell('🎯', 'Darts', 'Tap the board where you want it to go', 5); } }
   // and nobody's playing any more: back in the board as they were
   stop() { if (!this.on) return; this.on = false; this.letGo(); if (this.left) this.left.hide(false); this.set.mesh.visible = false; this.ring.visible = this.dot.visible = false; this.D.forEach(d => { d.st = 'left'; }); const z = this.C.E.o.zoom; if (z && this.zoomed && Math.abs(z.goal - this.zoomed) < 0.01) z.goal = 1; this.zoomed = 0; }
   letGo() { const h = this.hand; this.hand = null; if (h && h.extra === HELD) { h.extra = null; h.extraCurl = null; h.extraPose = null; } const p = this.C.g.player; if (this.posed) { p.extraPose = null; this.posed = false; } }
@@ -190,7 +191,7 @@ export default class {
     const S = this.S, o = S.throw(s), C = this.C; d.s = s; this.chalk(); let t = s.m >= 2 || s.v === 25 ? s.name + (s.v === 50 ? '' : '!') : s.v ? s.name : s.name;
     if (o.won) { C.say('victory', BX, BY, 13, 0.7); const b = this.best[this.kind], n = S.darts, top = !b || n < b; if (top) { this.best[this.kind] = n; this.keep(); } C.E.tell('🏆', this.kind === 'clock' ? 'All the way round!' : 'Game shot!', `${n} darts${top && b ? ': your best yet' : ''}`, 5); this.chalk(); }
     else if (o.bust) { C.say('aww', BX, BY, 13, 0.5); t = `Bust! Back to ${S.left}`; } else if (o.ton === 180) { C.say('oneeighty', BX, BY, 13, 0.9); C.E.tell('🎯', 'One hundred and EIGHTY!', '', 4); t = ''; } else if (o.hit) { C.say('ding', BX, BY, 13, 0.5); t = S.next === 21 ? 'Just the bull now!' : `Yes! Now ${S.next}`; } else if (o.last) t = this.kind === 'clock' ? `${t}. Still after ${S.next === 21 ? 'the bull' : S.next}` : +this.kind ? `${o.sum}. ${S.left} to go` : `${o.sum}${o.sum === S.top && S.sums.length > 1 ? ': your best yet!' : ''}`;
-    if (t && !o.won) C.hint(t, 1.8); if (o.last || o.won) { this.wait = o.won ? 4 : 1.9; for (const q of this.D) if (q.st === 'you') { q.p.set(0, 0, 0); } } }
+    this.last = o.won ? 'Game shot!' : t; if (t && !o.won && !C.xr) C.hint(t, 1.8); if (o.last || o.won) { this.wait = o.won ? 4 : 1.9; for (const q of this.D) if (q.st === 'you') { q.p.set(0, 0, 0); } } }
   reset() { this.stop(); }
   dim(k) { if (this.boards) this.boards.mat.color.setHex(0xd8d2c6).multiplyScalar(k); }
   dispose() { this.stop(); if (this.set) this.set.dispose(); if (this.boards) this.boards.dispose(); if (this.ring) { this.ring.removeFromParent(); this.dot.removeFromParent(); this.ringG.dispose(); this.dotG.dispose(); this.ringM.dispose(); } }

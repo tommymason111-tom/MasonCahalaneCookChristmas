@@ -64,7 +64,7 @@ export class PoolShot {
   turned() { this.draw = -1; this.carry = null; }
   away() { if (this.h) this.letGo(); if (this.V) this.V.show(false); if (this.V) this.V.button(false); this.marks.off(); this.aiming = false; }
   dispose() { this.dead = true; this.away(); if (this.V) this.V.dispose(); this.V = null; this.marks.dispose(); }
-  note(k, text, secs = 5) { if (this.told[k]) return; this.told[k] = true; if (this.p.flatMode && this.hint) this.hint(text); else if (this.g.hud) this.g.hud.toast(text, secs); }
+  note(k, text, secs = 5) { if (this.told[k]) return; this.told[k] = true; if (this.p.flatMode && this.hint) this.hint(text); else if (this.g.hud) this.g.hud.tip('pool-how', { title: 'Pool', line: text, flat: text }, secs); }
 
   // ---- the way it's aimed
   aim(yaw) { this.yaw = wrap(yaw); this.nx = Math.sin(this.yaw); this.nz = Math.cos(this.yaw); }

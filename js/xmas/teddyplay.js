@@ -48,7 +48,7 @@ export class Play {
   get free() { const td = this.td; return !td.carriedBy && !this.holding && FREE.has(td.mode) && !td.searching && !(this.g.G && this.g.G.over); }
   get roam() { return this.g.modeId === 'roam'; }
   // a word about what you can do, each once and never two together
-  tell(key, text, secs = 5) { if (this.told.has(key) || this.sayT > 0 || !this.free && !this.holding) return; this.told.add(key); this.sayT = 9; try { localStorage.setItem(TOLD, JSON.stringify([...this.told])); } catch (e) {} this.g.hud && this.g.hud.toast(text, secs); }
+  tell(key, text, secs = 5) { if (this.told.has(key) || this.sayT > 0 || !this.free && !this.holding) return; this.told.add(key); this.sayT = 9; try { localStorage.setItem(TOLD, JSON.stringify([...this.told])); } catch (e) {} this.g.hud && this.g.hud.tip('teddy', { title: 'Teddy', line: text }, secs); }
   floor(x, z) { return this.td.floorAt(x, z); }
 
   // ---------------- his own time with you ----------------
