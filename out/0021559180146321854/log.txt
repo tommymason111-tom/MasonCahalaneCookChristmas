@@ -1,0 +1,31 @@
+rdcost1 9s SAYS sharper: strips could not be checked
+rdcost1 69s ready on mighty powers true broke false xr true programs 188
+rdcost1 110s timed 
+robots 5: draws 226 > 230, triangles 563302 > 620672
+without: whole middle 8.7 mean 8.75 95% 11.7 | game 3.5 mean 3.69 | drawing 5.1 mean 5.07
+with five: whole middle 9.6 mean 9.63 95% 12.7 | game 4 mean 4.18 | drawing 5.6 mean 5.46
+first four pictures 24.6 12.0 10.8 6.4
+rdcost1 118s where 
+  body.floor: 0.008 ms a picture, 6.0 times
+  folk: 0.011 ms a picture, 1.6 times
+  solid: 0.017 ms a picture, 1.4 times
+  indoors: 0.004 ms a picture, 3.4 times
+  mind.update walker: 0.062 ms a picture, 2.0 times
+  mind.update big: 0.012 ms a picture, 1.0 times
+  body.top: 0.005 ms a picture, 2.0 times
+  mind.update flyer: 0.031 ms a picture, 2.0 times
+  powers.update: 0.014 ms a picture, 1.0 times
+    foes.self: 0.006 ms a picture, 5.0 times
+    foes.look: 0.012 ms a picture, 5.0 times
+    loose.update: 0.005 ms a picture, 1.0 times
+      batch.add: 0.030 ms a picture, 65.0 times
+      loose.draw: 0.002 ms a picture, 1.0 times
+      batch.end: 0.012 ms a picture, 1.0 times
+    foes.draw: 0.095 ms a picture, 1.0 times
+  foes.update: 0.299 ms a picture, 1.0 times
+raid.update: 0.458 ms a picture, 1.0 times
+  fx.update: 0.017 ms a picture, 1.0 times
+hero.update: 0.607 ms a picture, 1.0 times
+  body.ray: 0.004 ms a picture, 0.2 times
+rdcost1 123s cutting whole middle 10.7 95% 14.4 most 31.3 left 1 pieces 16 programs 218
+rdcost1 123s PROBLEMS 1 warning sharper: strips could not be checked
