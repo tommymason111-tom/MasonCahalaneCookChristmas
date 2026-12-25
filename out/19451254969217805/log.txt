@@ -1,3 +1,36 @@
 fsb2 34s {"q":"medium","build":"medium","doors":["shed 1","shed 2","drinks fridge","the sideboard","a kitchen cupboard","a drawer","a wall cupboard","the dishwasher","the oven","the freezer's door","the fridge's door","the living room door","the airing cupboard","the back door","the front door","the vanity cupboard","the wardrobe","a bedside drawer","the red bedroom door","the yellow bedroom door","the en-suite door","the bathroom door","the French doors"]}
 fsb2 46s k_wide draws 265 triangles 695050 
 fsb2 48s k_wide2 draws 275 triangles 964579 
+fsb2 50s k_oven draws 215 triangles 641331 
+fsb2 52s k_oven40 draws 212 triangles 646493 
+fsb2 54s k_ovenopen draws 210 triangles 633981 the oven NaN
+fsb2 56s k_hob draws 202 triangles 627360 
+fsb2 57s k_hob40 draws 196 triangles 605392 
+fsb2 59s k_hood draws 201 triangles 612500 
+fsb2 61s k_fridge draws 251 triangles 659671 
+fsb2 63s k_fridge40 draws 265 triangles 694908 
+fsb2 65s k_fridgeopen draws 278 triangles 711477 the fridge's door NaN, the freezer's door NaN
+fsb2 66s k_sink draws 162 triangles 520001 
+fsb2 68s k_micro draws 191 triangles 571641 
+fsb2 70s k_kettle draws 248 triangles 671993 
+fsb2 71s l_wide draws 202 triangles 620134 
+fsb2 72s l_tv draws 160 triangles 532098 
+fsb2 74s l_fire40 draws 152 triangles 516656 
+fsb2 75s l_win draws 193 triangles 872896 
+fsb2 77s d_tv draws 182 triangles 840712 
+fsb2 78s d_rad draws 186 triangles 847110 
+fsb2 80s d_wide draws 215 triangles 838917 
+fsb2 81s b_tv draws 181 triangles 473196 
+fsb2 82s b_rad draws 157 triangles 417686 
+fsb2 84s b_door draws 332 triangles 829641 
+fsb2 85s s_kit draws 162 triangles 518152 
+fsb2 86s x_ovennote draws 205 triangles 632431 
+fsb2 88s x_fridgeside draws 263 triangles 761673 
+fsb2 90s x_micro40 draws 160 triangles 545311 
+fsb2 91s x_sock40 draws 194 triangles 640909 
+fsb2 92s x_lamp draws 196 triangles 593944 
+fsb2 93s x_rads40 draws 154 triangles 432064 
+fsb2 94s x_tvb40 draws 162 triangles 420935 
+fsb2 96s x_lever40 draws 305 triangles 784914 
+fsb2 96s memory {"geometries":507,"textures":353}
+fsb2 96s PROBLEMS 1 warning sharper: strips could not be checked
