@@ -17,3 +17,5 @@ mpi2 117s massive ["small"]
 mpi2 132s to it ["steps 420","off 0.082","up on the plate 0.0000","aim undefined",false]
 mpi2 135s eat it ["held false"]
 mpi2 141s grow [61,"small",0.033121019108280254]
+mpi2 145s grown ["small","same false","[0.033121019108280254,0.033121019108280254,0.09076425007099678,false,0.02,1,0.004,0,\"clampHead,mine,canReach,throwVel,takeItem,flatGrab,flatThrow,grabTommy,releaseTommy,canReachVR\",true,true,false,true,\"small\"]","extras on 1","bodies nan 0","free 1"]
+mpi2 149s PROBLEMS 1 warning sharper: strips could not be checked

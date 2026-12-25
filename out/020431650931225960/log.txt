@@ -1,9 +1,0 @@
-play_tewkes 8s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-play_tewkes 16s air {"n":616,"max":778,"kinds":{"0":6,"1":534,"2":3,"3":24,"4":9,"5":22,"6":18},"skipped":[],"placed":9,"times":{"A1":1,"M54":2,"M55":1,"M56":0,"M86":2,"A2":0,"A3":2,"A5":1,"A4":0}}
-play_tewkes 16s tree {"mode":"TWINKLE","changing":61,"others":1,"sent":12,"pending":22}
-play_tewkes 36s beers k 0.5995987939491438 lights 2
-play_tewkes 37s car ["captur",5.005,3.5200000000000005,0,1.1]
-play_tewkes 43s grit road [41,42,false,-3.902222222222216]
-play_tewkes 45s grit grass [41,42,false,-10.656515618252499]
-play_tewkes 46s programs 118
-play_tewkes 46s PROBLEMS 1 warning sharper: strips could not be checked
