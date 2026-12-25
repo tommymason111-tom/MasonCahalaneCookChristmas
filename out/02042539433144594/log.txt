@@ -1,0 +1,4 @@
+cost1_tewkes 43s old programs 120, pictures 238, shapes 297, in the air -
+cost1_tewkes 43s new programs 122, pictures 241, shapes 298, in the air 616
+cost1_tewkes 69s step           old: 99 draws 177283 tris, js 3.70 ms, chip 151.4 ms; new: 97 draws 177437 tris, js 1.80 ms, chip 2.7 ms; chip -98.2%
+cost1_tewkes 94s street         old: 152 draws 292050 tris, js 3.90 ms, chip 304.1 ms; new: 149 draws 292164 tris, js 2.30 ms, chip 294.9 ms; chip -3.0%
