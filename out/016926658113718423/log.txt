@@ -1,0 +1,11 @@
+e_cops 81s sound: running
+e_cops 81s 8 of them ready, voices fetched for them before they're called for: 0
+e_cops 81s ok  here: potts mensah rao small tan
+e_cops 81s ok  30 said out loud 
+e_cops 81s ok  shot in the middle of it: talking true, after false
+e_cops 81s ok  a groan on the floor doesn't cut their last word off: true true; once they've finished: ouch_groan
+e_cops 81s ok  only one of them at a time: a second line straight after is held back
+e_cops 81s ok  the family still babble
+e_cops 81s ok  all gone:  kept
+e_cops 81s packs fetched: 5
+e_cops 81s no errors
