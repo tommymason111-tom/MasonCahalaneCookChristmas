@@ -1,0 +1,21 @@
+Nnv1 2s   says 2.2 Failed to load resource: the server responded with a status of 404 (Not Found)
+Nnv1 6s   says 6.3 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Nnv1 7s title's button at 7.0 s, 36.2 MB
+Nnv1 8s   says 7.7 sharper: strips could not be checked
+Nnv1 10s   never answered 10.3 ://localhost:35273/assets/things/fir-street.tex?v=42d567915d
+Nnv1 11s last card at 11.0 s, 56.7 MB
+Nnv1 17s   says 17.3 gave up on fir-street.tex?v=42d567915d
+Nnv1 17s   failed 17.3 http://localhost:35273/assets/things/fir-street.tex?v=42d567915d net::ERR_ABORTED
+Nnv1 18s   never answered 17.7 ://localhost:35273/assets/things/fir-street.tex?v=42d567915d
+Nnv1 25s   says 24.7 gave up on fir-street.tex?v=42d567915d
+Nnv1 25s   failed 24.8 http://localhost:35273/assets/things/fir-street.tex?v=42d567915d net::ERR_ABORTED
+Nnv1 26s   never answered 25.6 ://localhost:35273/assets/things/fir-street.tex?v=42d567915d
+Nnv1 33s IN after 21.5 s, 113.3 MB
+Nnv1 33s steps menu-done -4.9, models-in -4.9, hall -4.8, hall-made -3.9, begun -3.2, hall-hands -0.7, hall-up -0.0, vr-click 0.0, vr-session 0.0, hall-all 0.1, files 1.2, level 1.3, changed 2.7, put-away 2.8, cleared 2.9, begun 2.9, go 3.7, files 11.9, level 11.9, atlas 15.6, spawns 15.8, photos 16.0, light 17.4, warmup 17.4, family-ahead 17.4, details 17.4, compiled 17.8, linked 17.9, warm-tex 19.5, warm-refl 20.9, warm-geo 21.6, warm-frame 22.4, made 22.4, waiting 22.4, chosen 22.4, family 22.4, in-joan 22.4, in-lisa 22.4, in-charli 22.4, in-karen 22.4, in-paul 22.5, in-michael 22.5, in-sophie 22.5, in-jimmy 22.5, photos-late 22.5, all-in 22.6, ready 22.6, ready 22.6, left-done 22.8, walls 23.0, sent 23.6, nearly 25.2, rehearsed 25.2, vr-frame 25.2
+Nnv1 33s still coming: ://localhost:35273/assets/things/fir-street.tex?v=42d567915d
+Nnv1 33s   says 32.6 gave up on fir-street.tex?v=42d567915d
+Nnv1 33s   failed 32.7 http://localhost:35273/assets/things/fir-street.tex?v=42d567915d net::ERR_ABORTED
+Nnv1 34s   never answered 33.9 ://localhost:35273/assets/things/fir-street.tex?v=42d567915d
+Nnv1 35s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning gave up on fir-street.tex?v=42d567915d
