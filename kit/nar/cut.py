@@ -8,10 +8,22 @@ def env(a,w=441): n=len(a)//w; return np.sqrt((a[:n*w].reshape(n,w)**2).mean(1)+
 want={'q':-17.5,'l':-17,'f':-18,'b':-18,'m':-18}
 fx={'roar':-13,'blizzard':-19,'lampon':-17,'splat':-15,'bloom':-18,'sledge':-19,'flee':-19,'wood':-24,'bleat':-18,'snort':-19,'through':-18,'rumble':-17,'snowfall':-18,'ice':-19}
 info={}
+brisk={'f':1.10,'b':1.08,'m':1.07,'q':1.07,'l':1.02}
+def close(b,most,keep):
+    e=env(b); q=e<e.max()*.03; out=[]; i=0; n=len(q)
+    while i<n:
+        j=i
+        while j<n and q[j]==q[i]: j+=1
+        s=b[i*441:j*441]
+        if q[i] and i>0 and j<n and (j-i)*.01>most: h=int(keep*R/2); f=np.linspace(1,0,220); s=np.concatenate([s[:h],s[-h:]]) 
+        out.append(s); i=j
+    out.append(b[n*441:]); return np.concatenate(out)
+def tempo(b,k): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(R),'-ac','1','-i','-','-af',f'atempo={k}','-f','f32le','-'],input=b.astype(np.float32).tobytes(),capture_output=True).stdout,np.float32).copy()
+def echo(b): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(R),'-ac','1','-i','-','-af','apad=pad_dur=1.6,aecho=1:0.9:290|610|980:0.42|0.24|0.12,lowpass=f=7000','-f','f32le','-'],input=b.astype(np.float32).tobytes(),capture_output=True).stdout,np.float32).copy()
 for f in sorted(os.listdir(D+'/raw')):
-    n=f[:-4]; x=n.startswith('x_'); k=n[2:] if x else n; a=rd(f'{D}/raw/{f}'); e=env(a); pk=e.max(); th=max(pk*(0.012 if x else 0.02),1e-4); on=np.where(e>th)[0]; i0=max(0,(on[0]-(1 if x else 3))*441); i1=min(len(a),(on[-1]+(14 if x else 12))*441); 
+    n=f[:-4]; x=n.startswith('x_'); k=n[2:] if x else n; a=rd(f'{D}/raw/{f}'); e=env(a); pk=e.max(); th=max(pk*(0.012 if x else 0.02),1e-4); on=np.where(e>th)[0]; i0=max(0,(on[0]-(1 if x else 3))*441); i1=min(len(a),(on[-1]+(14 if x else 8))*441); 
     if k=='wood': i0,i1=0,len(a)
-    b=a[i0:i1]-a.mean(); T=fx[k] if x else want[n[0]]; fi=int(R*(1.4 if k=='wood' else .004)); fo=int(R*(1.4 if k=='wood' else .25 if x else .05)); fo=min(fo,len(b)//2)
+    b=a[i0:i1]-a.mean(); T=fx[k] if x else want[n[0]]; b=b if x else tempo(close(b,.60 if n[0]=='l' else .34,.46 if n[0]=='l' else .24),brisk[n[0]]); b=echo(b) if k=='roar' else b; b=b.copy(); fi=int(R*(1.4 if k=='wood' else .004)); fo=int(R*(1.4 if k=='wood' else .25 if x else .05)); fo=min(fo,len(b)//2)
     b[:fi]*=np.sin(np.linspace(0,np.pi/2,fi)); b[-fo:]*=np.cos(np.linspace(0,np.pi/2,fo)); 
     for _ in range(3):
         try: L=lufs(b if len(b)>R*.6 else np.tile(b,4))
