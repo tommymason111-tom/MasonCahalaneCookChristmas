@@ -8,3 +8,25 @@ LlaneF 20s    choosing: 169 pictures, gap middle 19 1in20 37 worst 204, over 50:
 LlaneF 20s    lights: 408 pictures, gap middle 19 1in20 48 worst 132, over 50: 18 over 100: 2; own middle 1.0
 LlaneF 20s    house: 90 pictures, gap middle 30 1in20 55 worst 80, over 50: 7 over 100: 0; own middle 13.2
 LlaneF 20s    own in the house, each half second: 18.2 16.6 12.2 13.5 15.4 10.7
+LlaneF 39s joan:sandybay:roam: button at 2 s, title 0 ms, last card at 3468; IN 10545 ms after the last card, 8 there
+LlaneF 39s    TITLE: 2 ms, fair 2 (ran 0, stood in line 0; graphics ran 0, in line 0)
+LlaneF 39s    CARDS: 3458 ms, fair 3176 (ran 1973, stood in line 282; graphics ran 2407, in line 604)
+LlaneF 39s    AFTER THE LAST: 10528 ms, fair 8374 (ran 4916, stood in line 2154; graphics ran 7510, in line 5021)
+LlaneF 39s    FIRST SECONDS: 3083 ms, fair 3025 (ran 1713, stood in line 58; graphics ran 1980, in line 319)
+LlaneF 39s    141 shaders; ease 
+LlaneF 39s    choosing: 177 pictures, gap middle 17 1in20 42 worst 178, over 50: 5 over 100: 1; own middle 1.4
+LlaneF 39s    lights: 408 pictures, gap middle 23 1in20 51 worst 131, over 50: 21 over 100: 3; own middle 1.1
+LlaneF 39s    house: 108 pictures, gap middle 24 1in20 48 worst 76, over 50: 5 over 100: 0; own middle 10.8
+LlaneF 39s    own in the house, each half second: 14.6 15.2 10.2 10.3 9.7 10.1
+LlaneF 54s jimmy:tewkes:roam: button at 2 s, title 0 ms, last card at 3242; IN 6612 ms after the last card, 8 there
+LlaneF 54s    TITLE: 2 ms, fair 2 (ran 0, stood in line 0; graphics ran 4, in line 0)
+LlaneF 54s    CARDS: 3227 ms, fair 3062 (ran 1878, stood in line 165; graphics ran 1995, in line 232)
+LlaneF 54s    AFTER THE LAST: 6610 ms, fair 6279 (ran 3694, stood in line 331; graphics ran 7834, in line 1647)
+LlaneF 54s    FIRST SECONDS: 3072 ms, fair 3005 (ran 1740, stood in line 67; graphics ran 1777, in line 248)
+LlaneF 54s    134 shaders; ease 
+LlaneF 54s    choosing: 181 pictures, gap middle 17 1in20 38 worst 130, over 50: 3 over 100: 1; own middle 1.1
+LlaneF 54s    lights: 306 pictures, gap middle 18 1in20 48 worst 84, over 50: 12 over 100: 0; own middle 0.9
+LlaneF 54s    house: 124 pictures, gap middle 23 1in20 33 worst 44, over 50: 0 over 100: 0; own middle 11.0
+LlaneF 54s    own in the house, each half second: 11.9 11.6 11.2 10.5 9.1 10.6
+LlaneF 54s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
