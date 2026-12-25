@@ -27,10 +27,10 @@
     "./js/gait.js": "./js/gait.js?v=e9add5c3f7",
     "./js/geo.js": "./js/geo.js?v=9ef0279624",
     "./js/greenpage.js": "./js/greenpage.js?v=9eb4cc4078",
-    "./js/greens.js": "./js/greens.js?v=82be6ef68c",
+    "./js/greens.js": "./js/greens.js?v=1525b64943",
     "./js/greens_bits.js": "./js/greens_bits.js?v=b92e202d1f",
     "./js/greens_sandybay.js": "./js/greens_sandybay.js?v=02c25700a9",
-    "./js/greens_tewkes.js": "./js/greens_tewkes.js?v=cd613661f7",
+    "./js/greens_tewkes.js": "./js/greens_tewkes.js?v=5e863a4814",
     "./js/hallpacks.js": "./js/hallpacks.js?v=beb7f90e18",
     "./js/hands.js": "./js/hands.js?v=b3ce807c4d",
     "./js/haptics.js": "./js/haptics.js?v=8bbc13ac8d",
@@ -371,7 +371,7 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=8b1ea2cd2e",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=88f8ed3861",
     "./js/xmas/main.js": "./js/xmas/main.js?v=2728a3c3bb",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=90224d4fcd",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=11b66d7d98",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=171f58f11d",
     "./js/xmas/music_follow.js": "./js/xmas/music_follow.js?v=bee7d5a565",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
@@ -446,7 +446,7 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=90224d4fcd">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=11b66d7d98">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/book.js?v=3fb44ca99b">
@@ -594,7 +594,7 @@
   <link rel="modulepreload" href="./js/levels/park_gate2.js?v=0904fc9bab">
   <link rel="modulepreload" href="./js/levels/park_lamps.js?v=18c5a5162c">
   <link rel="modulepreload" href="./js/levels/park_trees.js?v=3176baee21">
-  <link rel="modulepreload" href="./js/greens.js?v=82be6ef68c">
+  <link rel="modulepreload" href="./js/greens.js?v=1525b64943">
   <link rel="modulepreload" href="./js/levels/tewkes_tex.js?v=4ef2e27417">
   <link rel="modulepreload" href="./js/levels/tewkes_props.js?v=2e677d96f3">
   <link rel="modulepreload" href="./js/levels/tewkes_plan.js?v=881f81f6e4">
@@ -979,6 +979,9 @@
     .bc.sel .art svg { filter: none; transform: scale(1.06); }
     .bc.sel::after { content: '✓'; position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: #3a2500; font: 900 14px/24px var(--fb); text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.4); z-index: 2; }
     .bc.sel.pop .art svg { animation: artpop 0.45s cubic-bezier(.2,1.5,.4,1); } @keyframes artpop { 0% { transform: scale(1); } 50% { transform: scale(1.14); } 100% { transform: scale(1.06); } }
+    /* the houses' own photos, over their drawings once they've come: the one you've picked bright, the other a touch dimmer */
+    .bc .art .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; filter: saturate(0.85) brightness(0.8); transition: opacity 0.25s, filter 0.25s, transform 0.4s cubic-bezier(.2,1,.3,1); } .bc .art .pic.in { opacity: 1; }
+    .bc.sel .art .pic { filter: none; transform: scale(1.06); } .bc.sel.pop .art .pic { animation: artpop 0.45s cubic-bezier(.2,1.5,.4,1); } @media (hover: hover) { .bc:not(.sel):hover .art .pic { filter: brightness(0.95); } }
     .bc.off { opacity: 0.5; } .bc.off .art svg { filter: grayscale(1) brightness(0.7); } .bc.off i { color: #ffd2a0; }
     /* the little scenes come alive on the picked card (lights, windows, sparkles) */
     .bc .tw, .bc .lt, .bc .fl, .bc .sp { animation: none; }
@@ -1508,7 +1511,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=90224d4fcd"></script>
+  <script type="module" src="./js/xmas/menu.js?v=11b66d7d98"></script>
   <script type="module" src="./js/xmas/main.js?v=2728a3c3bb"></script>
 </body>
 </html>
