@@ -1,0 +1,3 @@
+dt_a 34s drove 810 m at 9: people in front 1.5 on average, nobody in front 15% of the time (longest 6.5 s), most at once 4; put down again 37, of those close by 0; hit without trying 6
+dt_a 34s step 3.9 ms in the middle, 99 in 100 under 20.5, worst 118.4; geometries/textures 276/196 380/250 378/258 377/267 377/267 377/267
+dt_a 34s PROBLEMS 1 warning sharper: strips could not be checked
