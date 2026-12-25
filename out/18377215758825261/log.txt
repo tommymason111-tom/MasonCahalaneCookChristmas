@@ -1,0 +1,2 @@
+tscen2 14s parts 8335
+tscen2 14s PROBLEMS 1 warning sharper: strips could not be checked
