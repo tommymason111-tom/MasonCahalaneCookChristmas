@@ -1032,6 +1032,7 @@
     #settings h3 { margin: 0 0 12px; font: 900 22px var(--fh); text-align: center; } #settings h4 { margin: 14px 0 6px; font: 800 12px var(--fb); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
     .set-x { position: absolute; z-index: 1; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: #fff; font-size: 15px; }
     .setrow { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--glass); border: 1px solid rgba(255,255,255,0.07); margin: 4px 0; font-size: 14px; } .setrow span { color: var(--muted); } .setrow b { color: var(--gold); text-align: right; }
+    button.setrow { width: 100%; align-items: center; min-height: 46px; color: #fff; font: 700 14px var(--fb); text-align: left; } button.setrow span { color: #fff; } #set-nan-is, #set-nan-say { margin: 2px 12px 4px; font: 12.5px/1.4 var(--fb); color: var(--muted); } #set-nan-say { color: var(--gold); }
     #set-updates { flex: 1 1 auto; min-height: 60px; overflow-y: auto; font: 13px/1.4 var(--fb); padding-right: 4px; -webkit-overflow-scrolling: touch; }
     #set-updates .upd { margin-bottom: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.07); }
     #set-updates .upd b { color: #7ff0ae; display: block; margin-bottom: 4px; font: 900 14px var(--fh); } #set-updates .upd b i { color: var(--muted); font: 600 12px var(--fb); font-style: normal; margin-left: 6px; }
@@ -1260,6 +1261,8 @@
         <h3>⚙️ Settings</h3>
         <div class="setrow"><span>Version</span><b id="set-version"></b></div>
         <div class="setrow"><span>Released</span><b id="set-date"></b></div>
+        <button type="button" class="setrow row on" id="set-nan" role="switch" aria-checked="true"><span>👂 Talk to Nan</span><i class="sw"></i></button>
+        <p id="set-nan-is">Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.</p><p id="set-nan-say" hidden></p>
         <h4>Latest updates</h4>
         <div id="set-updates"></div>
         <button class="midbtn quiet" id="set-closed" hidden>📋 It closed by itself: copy report</button><textarea id="set-closed-text" readonly hidden style="width:100%;height:90px;font-size:16px"></textarea>
