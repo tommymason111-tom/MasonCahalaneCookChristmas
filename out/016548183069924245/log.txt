@@ -1,1 +1,21 @@
 n_reachc 18s console sharper: strips could not be checked
+n_reachc 37s [["details",41,true,"tubs",0,"extras","sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny,suitcase,selfie,statues,scooter,plug,stars,clubhouse"],["inside something that opens first",[]]]
+n_reachc 37s bar ["bar","tin",[-265.15,1.04,71.13],"before",0.38,"now",0.27,508,[-264.73,71.31],[-264.85,71.31]]
+n_reachc 37s bar ["bar","mint",[-265.01,1.13,70.36],"before",0.4,"now",0.28,501,[-264.53,70.36],[-264.65,70.36]]
+n_reachc 37s bar ["bar","orangeslice",[-265.03,1.06,70.65],"before",0.34,"now",0.23,528,[-264.61,70.71],[-264.73,70.71]]
+n_reachc 37s bar ["bar","berries",[-265.32,1.08,70.38],"before",0.7,"now",0.58,300,[-264.54,70.38],[-264.66,70.38]]
+n_reachc 37s bar ["bar","strawberry",[-265.29,1.11,70.39],"before",0.65,"now",0.53,319,[-264.57,70.51],[-264.69,70.51]]
+n_reachc 37s bar ["bar","cherry",[-265.26,1.09,70.24],"before",0.64,"now",0.52,325,[-264.54,70.3],[-264.66,70.3]]
+n_reachc 37s bar ["bar","straw",[-265.36,1.09,70.7],"before",0.66,"now",0.55,312,[-264.64,70.88],[-264.76,70.88]]
+n_reachc 37s bar ["bar","orange",[-265.79,1.35,74.33],"before",0.24,"now",0.24,701,[-265.49,74.33],[-265.49,74.33]]
+n_reachc 37s bar ["bar","milkf",[-265.69,1.35,73.76],"before",0.24,"now",0.24,583,[-265.39,73.76],[-265.39,73.76]]
+n_reachc 37s bar ["bar","milk",[-264.46,1.03,66.07],"before",0.64,"now",0.52,369,[-263.74,66.07],[-263.86,66.07]]
+n_reachc 37s bar ["bar","teatin",[-264.5,1.03,66.28],"before",0.64,"now",0.52,332,[-263.78,66.28],[-263.9,66.28]]
+n_reachc 37s bar ["bar","cocoatin",[-264.52,1.03,66.39],"before",0.64,"now",0.52,332,[-263.8,66.39],[-263.92,66.39]]
+n_reachc 37s bar ["bar","orangehot",[-264.51,1.04,66.85],"before",0.55,"now",0.43,392,[-263.91,67.03],[-264.03,67.03]]
+n_reachc 37s bar ["bar","optic gin",[-265.75,1.56,71.19],"before",0.78,"now",0.67,142,[-264.73,71.37],[-264.85,71.37]]
+n_reachc 37s bar ["bar","optic orange liqueur",[-265.47,1.56,69.72],"before",0.78,"now",0.67,142,[-264.45,69.9],[-264.57,69.9]]
+n_reachc 37s club PLAY 501, PLAY 301, PLAY ROUND THE CLOCK, PLAY JUST A THROW, darts, telly x4, door toilets, door staff, door store, lights x2, lamp x16, juke, fan, sway flag x10, sway plant, sway spider, sway merry, sway sea, sway huts, gift x4, tree, blind x10, bingo
+n_reachc 37s counts {"door":{"all":6,"oldNo":0,"nowNo":0,"lean":0},"club":{"all":63,"oldNo":41,"nowNo":0,"lean":4},"bar":{"all":120,"oldNo":22,"nowNo":0,"lean":8},"tap":{"all":2,"oldNo":2,"nowNo":0,"lean":2},"food":{"all":7,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":39,"oldNo":0,"nowNo":0,"lean":0}} checked 237
+n_reachc 37s not reachable before 65 now 0
+n_reachc 37s PROBLEMS 1 warning sharper: strips could not be checked
