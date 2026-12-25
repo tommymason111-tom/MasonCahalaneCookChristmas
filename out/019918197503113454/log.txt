@@ -1,0 +1,19 @@
+wO_house 36s house ok: karen sandybay hangry, in 11767 ms; there at once 8; {"me":"karen","SEL":["karen","sandybay","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party sugar telly wardrobe","det":[1,null],"kids":566,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":177,"tex":363,"geo":500,"obj":""}
+wO_house 37s PROBLEMS 6 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:39819/js/pace.js?v=8
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhost:39819/js/
+   warning light Error: called off
+    at CALLED_OFF (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:39819/js/pace.js?v=
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:39819/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:39819/js/pace.
