@@ -1,6 +1,0 @@
-trNsnew 26s new ["6.7,2.26,-2.6>8.3,1.85,-4.15",159,566950]
-trNsnew 26s new ["7.35,2.26,-3.2>8.35,1.95,-4.2",155,527396]
-trNsnew 26s new ["4.6,2.26,-1.0>8.0,1.7,-4.0",189,609331]
-trNsnew 26s new ["7.1,1.35,-3.0>8.3,1.2,-4.2",161,559532]
-trNsnew 26s new ["2.5,2.26,1.0>0.5,2.0,0.5",237,746519]
-trNsnew 26s PROBLEMS 1 warning sharper: strips could not be checked
