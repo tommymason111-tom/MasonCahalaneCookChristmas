@@ -1,7 +1,0 @@
-csq9 35s in hero true warmed undefined t 1.0 xr true in false
-csq9 43s eight seconds usual 12.2, slowest 48.8@7566(game 36.3 draw 12.5 tx 32) 26.2@6445(game 18.0 draw 8.2 tx 32) 25.9@4986(game 12.2 draw 13.7 tx 32) 23.7@5080(game 11.1 draw 12.6 tx 32), mighty not yet
-csq9 55s SOON mighty  seen 26 on 26 hands 10505 power 26 ms, first picture 26.1 (made 2.1), next 15 13 12 12 13, 606 pictures, over 13.9: 190 (usual 11.4, after 13.8), slowest 67.5@5532(game 5.6 draw 61.9 tx 40) 66.8@3129(game 3.8 draw 63.0 tx 38) 41.4@11107(game 4.7 draw 36.7 sh 2 tx 32) | moves 2, suit 10482 | bad 0 wait warmed going kits mighty 20690, tinsel -
-csq9 57s soon off off     seen 35 on 35 hands 35 power 35 ms, first picture 30.2 (made 4.7), next 28 18 20 23 18, 77 pictures, over 13.9: 33 (usual 14.1, after 12.9), slowest 32.3@504(game 4.2 draw 28.1 sh 1 tx 34) 30.2@35(made 4.7 game 10.0 draw 15.5 tx 32) 27.8@63(game 11.0 draw 16.8 tx 32) | moves 2, suit 10482 | bad 0 off warmed going kits mighty 20690, tinsel -
-csq9 57s the suits, seconds since the hero file woke mighty begun -0.4, mighty unpacked 0.4, mighty made 5.9, mighty hands 15.7, mighty shaders and pictures 19.7, tinsel begun 20.2, tinsel unpacked 21.0 | asks suit: ahead 15.7-19.7
-csq9 57s kept geometries 537 pictures 410 programs 190
-csq9 57s no errors
