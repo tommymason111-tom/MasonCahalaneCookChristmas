@@ -1,0 +1,14 @@
+sm10t 7s new SAYS sharper: strips could not be checked
+sm10t 63s new in, s 38 on mighty, warmed done, waited 25 s, shaders 233, tier undefined, raid true army true
+sm10t 63s roof 115 slopes, {"walls":534,"near":48,"roofs":115,"over":14,"from":86,"asked":305,"hid":114,"ready":true}
+sm10t 68s roof on go 1: 194 pictures, all 9.60, 1 in 20 over 13.50, slopes in use at the end 14, at 3.4 8.4 -2.3 3.3 -14.0, draws 401
+sm10t 73s roof off go 1: 205 pictures, all 9.20, 1 in 20 over 12.50, slopes in use at the end 0, at 3.5 8.5 -2.4 3.3 -14.0, draws 409
+sm10t 79s roof off go 2: 215 pictures, all 8.40, 1 in 20 over 11.60, slopes in use at the end 0, at 3.6 8.5 -2.4 3.3 -14.0, draws 416
+sm10t 84s roof on go 2: 228 pictures, all 7.80, 1 in 20 over 10.60, slopes in use at the end 14, at 3.6 8.5 -2.4 3.3 -14.0, draws 410
+sm10t 89s roof on go 3: 222 pictures, all 8.00, 1 in 20 over 11.30, slopes in use at the end 14, at 3.6 8.5 -2.4 3.3 -14.0, draws 409
+sm10t 95s roof off go 3: 221 pictures, all 8.00, 1 in 20 over 11.20, slopes in use at the end 0, at 3.6 8.5 -2.4 3.3 -14.0, draws 412
+sm10t 100s roof off go 4: 212 pictures, all 8.50, 1 in 20 over 11.80, slopes in use at the end 0, at 3.6 8.5 -2.4 3.3 -14.0, draws 412
+sm10t 105s roof on go 4: 221 pictures, all 7.90, 1 in 20 over 10.90, slopes in use at the end 14, at 3.5 8.5 -2.4 3.3 -14.0, draws 403
+sm10t 105s ROOF off: 853 pictures | game 3.40 drawing 5.10 all 8.50, 1 in 20 over 11.70, most 14.80 | 412 draws, 1483k triangles
+sm10t 105s ROOF on: 865 pictures | game 3.20 drawing 5.00 all 8.20, 1 in 20 over 11.70, most 17.00 | 406 draws, 1470k triangles
+sm10t 105s PROBLEMS 1 warning sharper: strips could not be checked
