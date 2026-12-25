@@ -1,0 +1,6 @@
+gbK3_s 8s SAYS sharper: strips could not be checked
+gbK3_s 33s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+gbK3_s 35s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+gbK3_s 41s {"people":[],"lost":[],"got":"lisa 2167, joan 36835, tommy 37071, charli 2167, karen 35771, paul 35751, michael 36739, sophie 36783, dog 36703, start 36623, start, behind 36623"}
+gbK3_s 41s PROBLEMS 3 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
