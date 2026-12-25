@@ -1,0 +1,12 @@
+fb3 42s {"q":"medium","build":"medium","doors":["the bathroom door","the spare room door","Grandad's office door","the en-suite door","the box room door","the garden room door (left)","the garden room door (right)","Grandad's door","the sideboard","a sideboard drawer","a cupboard","the oven","the microwave","the fridge","a drawer","Nan's wardrobe","the cupboard over the bed","a wardrobe","the wardrobe","the bathroom cabinet","the washing machine","the tumble dryer","the oak cupboard","the drinks fridge","Grandad's toolbox","Grandad's shed"]}
+fb3 57s k_wide draws 205 triangles 507125 
+fb3 61s k_oven draws 202 triangles 505991 
+fb3 64s k_oven40 draws 179 triangles 482414 
+fb3 68s k_ovenopen draws 187 triangles 491759 the oven 1.6, the microwave 1.5
+fb3 70s k_fridge draws 197 triangles 498256 
+fb3 74s k_fridgeopen draws 221 triangles 485774 the fridge -1.4
+fb3 76s k_fridge40 draws 183 triangles 478694 
+fb3 78s k_sink draws 167 triangles 408264 
+fb3 80s k_sink40 draws 161 triangles 405730 
+fb3 80s memory {"geometries":514,"textures":363}
+fb3 80s PROBLEMS 1 warning sharper: strips could not be checked
