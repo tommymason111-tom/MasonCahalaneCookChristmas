@@ -1,2 +1,18 @@
 bingovr 15s SAYS sharper: strips could not be checked
 bingovr 30s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":15901}
+bingovr 103s 
+word null
+over ["bingo","bingo"] null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 23 calls 72 s; a line at 11 dabs 8 paints 34
+12 One dozen / 73 Queen bee / 8 Garden gate / 58 Make them wait / 46 Up to tricks / 13 Unlucky for some / 11 Legs eleven / 66 Clickety click / 61 Baker's bun / 50 Half a century / 7 Lucky seven / 78 Heaven's gate
+again play 0
+a thousand games: won 615 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingovr 103s errors 0
+bingovr 103s PROBLEMS 1 warning sharper: strips could not be checked
