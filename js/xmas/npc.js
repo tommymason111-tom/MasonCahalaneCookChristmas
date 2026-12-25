@@ -24,6 +24,7 @@ import { CLUB, clubWorld, PEOPLE as CLUBSPOTS } from '../levels/clubspec.js';
 import { FAMILY } from './family.js';
 import { PEOPLE, STREET, TALKS } from './npc_people.js';
 import { PoolGame, pose as over, cue as along, down } from './npc_pool.js';
+import { sipOf } from './sips.js';
 import { Walkers } from './walkers.js'; import { ANYBODY } from './walkers_people.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _h = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
@@ -62,7 +63,8 @@ class Local extends SquadMember {
     const room = N.g.room, park = room.park, own = this.room = Object.create(room); own.nav = null; if (park) own.bounds = N.bounds; const near = this.rag.constrain, me = { x: spot.x, z: spot.z };
     this.rag.constrain = (root) => { if (this.seated || this.glide || this.fixed) return; const b = room.bounds; if (root.x > b.x0 && root.x < b.x1 && root.z > b.z0 && root.z < b.z1) near(root); if (park) { const g = park.good; park.good = me; park.push(root, 0.22); park.good = g; } };      // (good: the park's note of where YOU last stood)
     for (const q of this.rag.list) q.body.local = true; this.mem = N.memory(P.id); this.tag = tagOf(P.name, P.color); N.g.scene.add(this.tag);
-    if (P.prop === 'cue') { this.cue = new THREE.Mesh(cueShape(), cueMat()); this.cue.castShadow = true; N.g.scene.add(this.cue); } else if (P.prop) { this.prop = new Item(P.prop === 'tea' ? 'coffee' : P.prop).obj; this.prop.scale.setScalar(1); N.g.scene.add(this.prop); if (P.prop === 'tea') { const R = this.rag, was = R.animate; R.animate = (...a) => { this.palmIn(a[0]); return was.apply(R, a); }; } }
+    if (P.prop === 'cue') { this.cue = new THREE.Mesh(cueShape(), cueMat()); this.cue.castShadow = true; N.g.scene.add(this.cue); } else if (P.prop) { this.prop = new Item(P.prop === 'tea' ? 'coffee' : P.prop).obj; this.prop.scale.setScalar(1); N.g.scene.add(this.prop); }
+    { const R = this.rag, was = R.animate; R.animate = (...a) => { this.cup(a[0]); return was.apply(R, a); }; }
     this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this);
   }
   // ---- words
@@ -122,28 +124,21 @@ class Local extends SquadMember {
     if (this.settle !== undefined && this.state === 'idle' && !this.down) { this.faceYaw = this.settle ?? null; this.settle = undefined; }
     // (flying, being carried or lying there: kept out of the homes, the walls and the hedges, a part at a time, as anything thrown out here is)
     const K = this.N.g.room.park; if (K && this.rag.mode === 'ragdoll') for (const q of this.rag.list) K.bounce(q.body.position, q.body.velocity, Math.min(0.14, (q.radius || 0.08) * 0.8));
-    if (this.cue) this.placeCue(); const H = this.have; if (H) { H.t += dt; const it = H.it; this.rag.grip('lArmR', _a); it.pos.lerp(_a, Math.min(1, 0.12 + H.t * 1.5)); if (it.obj.position !== it.pos) it.obj.position.copy(it.pos); if (H.eat && H.t > 2.3 && !H.bit) { H.bit = true; const h = this.headPos(_h); sfx(it.def.drink ? 'gulp' : 'chomp', h, 0.8); if (!it.def.drink) this.N.g.crumbs.burst(h, ['#d9a35c', '#fff1cf'], 8, 0.8); } if (H.t > (H.eat ? 3.2 : 4.5)) this.N.finish(this); }
+    if (this.cue) this.placeCue(); const H = this.have; if (H) { H.t += dt; const it = H.it; const Q = H.eat && it.def.drink && this._sip && this._sip.m === it.obj ? this._sip : null, k = Math.min(1, 0.12 + H.t * 1.5); if (Q) { _b.copy(it.pos); _q.copy(it.obj.quaternion); Q.place(); if (k < 1) { it.obj.position.lerpVectors(_b, _c.copy(it.obj.position), k); it.obj.quaternion.copy(_q.slerp(it.obj.quaternion, k)); } if (it.obj.position !== it.pos) it.pos.copy(it.obj.position); } else { this.rag.grip('lArmR', _a); it.pos.lerp(_a, k); if (it.obj.position !== it.pos) it.obj.position.copy(it.pos); } if (H.eat && H.t > (Q ? 2.7 : 2.3) && !H.bit) { H.bit = true; const h = this.headPos(_h); sfx(it.def.drink ? 'gulp' : 'chomp', h, 0.8); if (!it.def.drink) this.N.g.crumbs.burst(h, ['#d9a35c', '#fff1cf'], 8, 0.8); } if (H.t > (Q ? 5 : H.eat ? 3.2 : 4.5)) this.N.finish(this); }
   }
   // the cue: stood on its end in the hand, or down along the shot
   placeCue() { const c = this.cue, R = this.rag.grip('lArmR', _a), f = FLOOR.at ? FLOOR.at(R.x, R.z) || 0 : 0, k = down(this.shot); c.visible = !this.down && this.faded > 0.5; if (k > 0) along(this.shot, c); if (k >= 1) return; _b.set(R.x, Math.max(f + 0.01, R.y - 1.12), R.z); _q.setFromAxisAngle(X1, 0.03); if (k > 0) { c.position.lerp(_b, 1 - k); c.quaternion.slerp(_q, 1 - k); } else { c.position.copy(_b); c.quaternion.copy(_q); } }
   // ---- what's drawn of them
   fade(k) { if (k === this.faded) return; this.faded = k; const m = this.rag.mesh; if (m && this.see) { m.material = k < 1 ? this.see : this.solid; this.see.opacity = k; m.visible = k > 0.01; } const on = k > 0.5; if (this.prop) this.prop.visible = on; if (this.cue) this.cue.visible = on; this.fx.children[0].material.opacity = k; if (!on) { this.bubble.visible = false; this.tag.visible = false; } }
-  // (where it sits: across the hand at the bottom of the fingers, its side on the palm, upright, the handle out the far side)
-  inHand() { const r = this.rag, ax = r.handAxes && r.handAxes.lArmR; if (!ax || !this.prop.visible) return; const d = r.parts.lArmR, b = d.body, s = r.height / 1.68, q = r.partQuat('lArmR', _q); _a.copy(ax.palm).applyQuaternion(q); _b.copy(ax.along).applyQuaternion(q); this.prop.position.copy(ax.knuckle).sub(d.def.center).applyQuaternion(q).add(_c.set(b.position.x, b.position.y, b.position.z)); _a.y = 0; if (_a.lengthSq() < 0.05) return; _a.normalize(); this.prop.position.addScaledVector(_a, 0.036 + 0.014 * s).addScaledVector(_b, 0.018 * s); this.prop.position.y += 0.022 * s * (1 - Math.abs(_b.y)); this.prop.rotation.set(0, Math.atan2(-_a.z, _a.x), 0); const hp = r.handPose.lArmR; hp.curl = hp.mid = 0.5 * (this.gripK || 0); }
-  // A MUG IN THE HAND: the forearm turns so the palm's to the side, not to the floor, and the fingers and the thumb go round the mug (their hands are good enough to; the engine's own hold is for
-  // hands that aren't, and with the palm down it had the mug off the ends of their fingers)
-  palmIn(dt = 1 / 60) {
-    const r = this.rag, ax = r.handAxes && r.handAxes.lArmR, hp = r.handPose && r.handPose.lArmR; if (!ax || !hp) return; const on = this.prop.visible && !this.have && !this.down && r.mode === 'anim'; const k = this.gripK = clamp((this.gripK || 0) + (on ? 5 : -7) * dt, 0, 1);
-    hp.curl = 0.5 * k; hp.mid = 0.5 * k; hp.thumb = 0.42 * k; hp.opp = 0.35 * k; if (!on) return; const q = r.pose.lArmR; _a.copy(r.parts.lArmR.def.dir).applyQuaternion(q).normalize();
-    // (a sip: up to their mouth and down again, taking its time)
-    const up = _a.y > 0.45, e = this.sip = clamp((this.sip || 0) + (up ? 2.7 : -2.7) * dt, 0, 1); if (up || e > 0) { const k = e * e * (3 - 2 * e), L = (a, b) => a + (b - a) * k, s = r.height / 1.68, U = r.parts.uArmR, h = r.parts.head.body.position, u = U.body, sy = Math.sin(r.yaw), cy = Math.cos(r.yaw);
-      // (where the hand has to be for the mug to be at the mouth, from the shoulder; and so which way the arm and the forearm point, elbow down)
-      _b.copy(U.def.a).sub(U.def.center).applyQuaternion(_q.set(u.quaternion.x, u.quaternion.y, u.quaternion.z, u.quaternion.w)); const x = h.x + sy * 0.155 * s - u.position.x - _b.x, y = h.y - 0.075 * s - u.position.y - _b.y, z = h.z + cy * 0.155 * s - u.position.z - _b.z; _c.set(x * cy - z * sy - 0.052 * s, y, x * sy + z * cy); const A = U.def.a.distanceTo(U.def.b), B = r.parts.lArmR.def.a.distanceTo(ax.knuckle), D = Math.min(_c.length(), (A + B) * 0.98), n = _c.length() || 1;
-      _h.copy(_c).multiplyScalar(1 / n); const m = (A * A - B * B + D * D) / (2 * D), w = Math.sqrt(Math.max(0, A * A - m * m)); _b.set(-0.35, -0.85, 0.05); _b.addScaledVector(_h, -_b.dot(_h)).normalize(); const ex = _h.x * m + _b.x * w, ey = _h.y * m + _b.y * w, ez = _h.z * m + _b.z * w, fx = _h.x * D - ex, fy = _h.y * D - ey, fz = _h.z * D - ez;
-      r.aim('uArmR', L(-0.14, ex / A), L(-0.95, ey / A), L(0.28, ez / A)); r.aim('lArmR', L(-0.05, fx / B), L(0.1, fy / B), L(1, fz / B)); _a.copy(r.parts.lArmR.def.dir).applyQuaternion(q).normalize(); }
-    _b.copy(ax.palm).applyQuaternion(q); _b.addScaledVector(_a, -_b.dot(_a)); _c.set(1, 0.1, 0.15); _c.addScaledVector(_a, -_c.dot(_a)); if (_b.lengthSq() < 1e-5 || _c.lengthSq() < 1e-5) return; _b.normalize(); _c.normalize();
-    q.premultiply(_q.setFromAxisAngle(_a, Math.atan2(_h.crossVectors(_b, _c).dot(_a), _b.dot(_c)))); }
-  placeProp(dt, ctx) { if (this.prop && this.have) { this.prop.visible = false; return; } super.placeProp(dt, ctx); if (this.prop && this.P.prop === 'tea') this.inHand(); if (this.prop && (this.faded < 0.5 || this.down)) this.prop.visible = false; }
+  // A CUP IN THE HAND, theirs or one you've given them: held level in front of them, and a proper mouthful now and then (sips.js); the fingers and the thumb go round it
+  cup(dt = 1 / 60) {
+    const r = this.rag, hp = r.handPose && r.handPose.lArmR, H = this.have, it = H && H.eat && H.it.def.drink ? H.it.obj : null, own = !H && this.prop && this.P.prop === 'tea' ? this.prop : null, m = it || own; if (!hp || !r.handAxes || !r.handAxes.lArmR || !m && !this._sip) return;
+    const S = sipOf(this), on = !!m && !this.down && r.mode === 'anim' && this.faded > 0; if (on && m !== S.m) { S.lift = S.tip = 0; S.take(m); } this.gripK = clamp((this.gripK || 0) + (on ? 5 : -7) * dt, 0, 1);
+    if (!on) { if (S.lift > 0) S.let(); if (!this.gripK) return; } const k = this.gripK, z = S.R && S.R.th < 0.02 ? 1.5 : 1; hp.curl = hp.mid = 0.5 * k * z; hp.thumb = 0.42 * k; hp.opp = 0.35 * k; if (!on) return;
+    // (when: one they've been given, as soon as they've got it; their own tea, every so often, but never while they're talking, walking or waving)
+    let want = false; if (it) want = H.t > 0.9 && H.t < 3.5; else if (this.state !== 'idle' || this.speakT > 0 || this.waveT > 0 || this.holdT > 0.02) this.sipIn = Math.max(this.sipIn || 0, 1.2); else { this.sipIn = (this.sipIn ?? rnd(1, 6)) - dt; want = this.sipIn < 0; if (this.sipIn < -2.7) this.sipIn = rnd(4, 9); }
+    S.step(dt, want, it ? clamp(H.t / 0.6, 0, 1) : k * (1 - clamp(this.holdT * 3, 0, 1))); this.sip = S.lift; }
+  placeProp(dt, ctx) { if (this.prop && this.have) { this.prop.visible = false; return; } super.placeProp(dt, ctx); if (this.prop && this.P.prop === 'tea' && this.prop.visible && this._sip && this._sip.m === this.prop) this._sip.place(); if (this.prop && (this.faded < 0.5 || this.down)) this.prop.visible = false; }
   level(i) { if (i === this.lod || !this.far) return; this.lod = i; this.rag.mesh.geometry = this.far[i]; }
   dispose() {
     if (this.gone) return; this.gone = true; if (this.have) this.N.drop(this); const r = this.rag, w = this.N.g.physics.world; this.state = 'ko'; for (const k of w.constraints.slice()) if (r.list.some(p => p.body === k.bodyA || p.body === k.bodyB)) w.removeConstraint(k);      // (whoever's got hold of them lets go)
