@@ -1,6 +1,0 @@
-cf3 0s python there after 0 s, cores 4
-cf3 264s [   3.2] hall built
-[ 262.4] done comfort (630, 504, 3)
-cf3 264s back comfort.npy 1905248
-cf3 264s done in 264 s
-cf3 264s no errors
