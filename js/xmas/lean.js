@@ -41,17 +41,21 @@ export class Lean {
   step() {
     const p = this.p, rig = p.rig, cam = p.camera, stick = this.stick; this.stick = false; if (p.seat || p.seatAnim) { this.forget(); return; }
     rig.updateMatrixWorld(true); cam.getWorldPosition(_h); if (p.zoomLean > 0.001) _h.addScaledVector(_f.set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(_q)), -p.zoomLean);
-    const over = p.leap.on ? p.leap : null, e = rig.matrixWorld.elements, l = cam.parent === rig ? _f.copy(cam.position) : rig.worldToLocal(_f.copy(_h)), hx = _h.x, hz = _h.z; this.y = _h.y;
+    const over = p.leap.on ? p.leap : null, e = rig.matrixWorld.elements, l = cam.parent === rig ? _f.copy(cam.position) : rig.worldToLocal(_f.copy(_h)), hx = _h.x, hz = _h.z; this.y = _h.y - Math.max(0, p.jumpY || 0) * (p.scale || 1);      // (how high your eyes are stood up: jumping doesn't put a cupboard over your head in front of you)
+   
     if (p.ghost) { const B = p.room && (p.room.outer || p.room.bounds); if (B) { _h.x = Math.min(B.x1 - 0.2, Math.max(B.x0 + 0.2, hx)); _h.z = Math.min(B.z1 - 0.2, Math.max(B.z0 + 0.2, hz)); rig.position.x += _h.x - hx; rig.position.z += _h.z - hz; } this.at(_h.x, _h.z); this.keep(l); this.see(false, false); return; }
     // how much of it was you, and how much was the room being moved (the stick, a knock, a slide down off a wall)
     const ux = l.x - this.l.x, uy = l.y - this.l.y, uz = l.z - this.l.z, dx = hx - this.hx - (e[0] * ux + e[4] * uy + e[8] * uz), dz = hz - this.hz - (e[2] * ux + e[6] * uy + e[10] * uz), D = Math.hypot(dx, dz);
     // (further than the stick could have taken you in a picture: you've been put somewhere, through the wardrobe say, with the stick still held)
     if (this.lost || D > (stick ? Math.max(JUMP, 14 * (p.leap.dt || 0)) : JUMP) || (p.noWalk && D > 0.02)) { this.lost = false; this.at(_h.x, _h.z); if (this.stop(this, over)) { _h.x = this.x; _h.z = this.z; } this.off = 0; }
     else {
-      let stuck = false;
+      let stuck = false; const was = Math.hypot(hx - dx - this.x, hz - dz - this.z);
       // (the room's moved: as far as your feet can go with it, and no further. Never more than it moved: a door shut on you doesn't throw the room about)
       if (D > 1e-5) { if (this.off > 0) this.stop(this, over); const n = Math.ceil(D / 0.15); for (let i = 0; i < n; i++) { const wx = this.x + dx / n, wz = this.z + dz / n; this.at(wx, wz); if (!this.stop(this, over)) continue; const bx = wx - this.x, bz = wz - this.z, b = Math.hypot(bx, bz), most = D / n * 1.5 + 0.005, k = b > most ? most / b : 1; _h.x -= bx * k; _h.z -= bz * k; stuck = b > D / n * 0.5; } }
-      this.follow(_h.x, _h.z, over); this.off = Math.hypot(_h.x - this.x, _h.z - this.z); if (this.off < 1e-4) { this.at(_h.x, _h.z); this.off = 0; }
+      this.follow(_h.x, _h.z, over); this.off = Math.hypot(_h.x - this.x, _h.z - this.z);
+      // (the stick never takes your head further from your feet than you'd leaned: where two things meet it crept a little more each picture, till your eyes were in the wall)
+      if (D > 1e-5 && this.off > was + 1e-4) { const k = Math.min(this.off - was, D * 1.5 + 0.005) / this.off; _h.x += (this.x - _h.x) * k; _h.z += (this.z - _h.z) * k; this.off *= 1 - k; }
+      if (this.off < 1e-4) { this.at(_h.x, _h.z); this.off = 0; }
       if (this.off > 0.12) { this.look(_h.x, _h.y, _h.z);
         // (over something low, or round it, on your own feet: you're there now)
         if (!this.through && ((this.off > 0.6 || (stuck && this.off > 0.25)) && this.clear(_h.x, _h.z))) { this.at(_h.x, _h.z); this.stop(this, over); this.off = Math.hypot(_h.x - this.x, _h.z - this.z); }
