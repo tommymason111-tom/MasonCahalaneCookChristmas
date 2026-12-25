@@ -176,4 +176,4 @@ export function oneSheet(group, L) { if (L.length < 2) return; const gap = 8, cv
 
 // (the glass in a door that drops down is a flat sheet, and laid flat all of it caught the same bright window at once: it went white from edge to edge. What it
 // mirrors is worked out as if it leaned a bit, so that goes over your head)
-export function leanGlass(group, a = 0.2) { const R = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationX(a)); for (const o of group.children) if (o.isMesh && o.material.transparent && o.geometry.attributes.normal) { const g = o.geometry = o.geometry.clone(); g.userData.keep = true; g.attributes.normal.applyNormalMatrix(R); } }
+export function leanGlass(group, a = 0.2, axis = 'X') { const R = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4()['makeRotation' + axis](a)); for (const o of group.children) if (o.isMesh && o.material.transparent && o.geometry.attributes.normal) { const g = o.geometry = o.geometry.clone(); g.userData.keep = true; g.attributes.normal.applyNormalMatrix(R); } }
