@@ -1,7 +1,0 @@
-pl_map3_sandybay_quest 10s tommy roam: ready-made, 163 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-pl_map3_sandybay_quest 17s karen hangry: ready-made, 189 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-pl_map3_sandybay_quest 25s joan roam: ready-made, 232 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-pl_map3_sandybay_quest 34s jimmy fling: ready-made, 159 ms, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
-pl_map3_sandybay_quest 42s lisa fling: ready-made, 172 ms, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
-pl_map3_sandybay_quest 42s the ready-made map is used every time
-pl_map3_sandybay_quest 42s no errors
