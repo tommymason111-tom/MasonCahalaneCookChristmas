@@ -11,12 +11,13 @@ import { onLeave } from '../pace.js';
 
 const TAU = Math.PI * 2, H = Math.PI / 2, V3 = THREE.Vector3;
 const SW = 512, SH = 512, AT = { white: [2, 2, 12, 12], face: [0, 20, 180, 180], label: [184, 20, 200, 130], fragile: [184, 154, 200, 46], bucket: [0, 204, 300, 92], tin: [0, 300, 512, 84], lid: [388, 20, 124, 124], tag: [304, 204, 96, 60], stick1: [404, 150, 104, 50], stick2: [404, 204, 104, 60], offer: [304, 268, 204, 30], box1: [0, 388, 120, 120], box2: [124, 388, 120, 120], remote: [248, 388, 60, 120], bag: [312, 388, 80, 80], tape: [396, 388, 112, 24] };
-let SHEET = null; const FONT = '"Arial Black", Arial, sans-serif';
+let SHEET = null; const LEFT = []; const FONT = '"Arial Black", Arial, sans-serif';
 const fit = (g, s, x, y, w, px, f = FONT) => { do g.font = `900 ${px}px ${f}`; while (g.measureText(s).width > w && (px -= 1) > 6); g.fillText(s, x, y); };
 let seed = 11; const rn = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + rn() * (b - a);
 function sheet() {
   if (SHEET) return SHEET; const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH; const g = cv.getContext('2d'), t = SHEET = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.keep = true; seed = 11;
-  const on = (k, fn) => { const [x, y, w, h] = AT[k]; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); fn(w, h); g.restore(); }; g.fillStyle = '#fff'; g.fillRect(0, 0, SW, SH); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const on = (k, fn) => LEFT.push(() => { const [x, y, w, h] = AT[k]; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); fn(w, h); g.restore(); });      // (painted a bit at a time, ahead(): all of it at once was a late picture a second and a half after you got in)
+  g.fillStyle = '#fff'; g.fillRect(0, 0, SW, SH); g.textAlign = 'center'; g.textBaseline = 'middle';
   const dot = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
   // the robot's face, looking up at you
   on('face', (w, h) => { g.fillStyle = '#f4f6f8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9d0d6'; g.lineWidth = 3; g.beginPath(); g.arc(w / 2, h / 2, w * 0.455, 0, 7); g.stroke(); g.fillStyle = '#15181d'; g.beginPath(); g.roundRect(34, 78, w - 68, 58, 29); g.fill(); for (const x of [66, 114]) { dot(x, 104, 13, '#35e0ff'); dot(x + 4, 99, 4, '#ffffff'); } g.strokeStyle = '#35e0ff'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.arc(90, 112, 11, 0.35, Math.PI - 0.35); g.stroke(); g.fillStyle = '#5b6670'; fit(g, 'DUSTIN 3000', w / 2, 156, 92, 15); });
@@ -108,7 +109,7 @@ const SHAPE = {
 
 const GEO = {}, SHELF = {};
 // (made in this order: whatever's yours to use first)
-export async function ahead(rest, first = []) { sheet(); if (!MAT.map || MAT.map !== SHEET) { MAT.map = SHEET; } for (const id of new Set([...first, ...Object.keys(SHAPE)])) { if (GEO[id]) continue; const L = []; for (const p of SHAPE[id]()) { L.push(p); if (L.length % 3 === 0) await rest(); } await rest(); GEO[id] = join(L); await rest(); } }
+export async function ahead(rest, first = []) { await rest(); sheet(); while (LEFT.length) { LEFT.shift()(); await rest(); } if (!MAT.map || MAT.map !== SHEET) { MAT.map = SHEET; } for (const id of new Set([...first, ...Object.keys(SHAPE)])) { if (GEO[id]) continue; const L = []; for (const p of SHAPE[id]()) { L.push(p); if (L.length % 3 === 0) await rest(); } await rest(); GEO[id] = join(L); await rest(); } }
 export const made = (id) => !!GEO[id];
 export const IDS = Object.keys(SHAPE);
 export function fresh(id) { const m = new THREE.Mesh(GEO[id], MAT); m.name = 'trick ' + id; m.userData.id = id; m.userData.live = true; m.raycast = () => {}; m.visible = false; m.rotation.order = 'YXZ'; return m; }
