@@ -1,2 +1,0 @@
-hung_sandybay_iphone 17s {"before":{"geo":263,"tex":185},"wait":426,"done":true,"after":{"geo":263,"tex":190},"on":[["hung-robe",-9.065,2.37,-4.297,7471,true,"in the wardrobe",true,true]],"pic":[[1024,1024,621378],[1024,1024,621378]],"kept":[0,0],"geo":230682}
-hung_sandybay_iphone 17s PROBLEMS 1 warning sharper: strips could not be checked
