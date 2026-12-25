@@ -14,6 +14,7 @@
 // Big trees keep their leaves from further away; where a lot stand together, less far (so a thicket never costs more than a few trees do).
 // The shapes, the leaves and the far pictures are made by tools/park/trees_*.py, .mjs and .cjs (assets/park/trees.tex, trees.web).
 import * as THREE from 'three';
+import { nearestFirst } from '../nearest.js';
 import { SUN, LIGHTS as SUNLIT, shade } from './outsun.js';
 import { BEHIND } from '../sunside.js';
 import { fetch } from '../line.js';      // (each in its turn)
@@ -101,7 +102,6 @@ function many(quads, room, stay) { const g = new THREE.InstancedBufferGeometry()
   for (const k of ['at', 'how']) { const a = new THREE.InstancedBufferAttribute(new Float32Array(room * 4), 4); if (!stay) a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); } g.instanceCount = 0; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5); g.userData.keep = true; return g; }
 
 // ---------------------------------------------------------------- the trees
-const nearer = (p, q) => p.d - q.d;
 export class ParkTrees {
   constructor(root) {
     this.root = root; this.dead = false; this.list = []; this.n = 0; this.ready = false; this.cut = [NEAR, MID, CLOSE]; this.aim = [NEAR, MID, CLOSE]; this.cells = []; this.has = new Set(); this.stats = { near: 0, mid: 0, small: 0, all: 0 }; users++; this.m = [make(false), make(true)];
@@ -119,24 +119,24 @@ export class ParkTrees {
     // (from far off a reed bed is all one: a smaller clump between each and its nearest few, so they run together, never past the edge of the bed)
     const F = []; for (const c of cells) { yield; const R = c.L.filter(t => t.kind === 7); for (let i = 0; i < R.length; i++) { const p = R[i]; let m = 0; for (let j = i + 1; j < R.length && m < 2; j++) { const q = R[j], d = Math.hypot(p.x - q.x, p.z - q.z); if (d < 0.9 || d > 2.8 || Math.abs(p.y - q.y) > 0.9) continue; m++; const e = ((i * 7 + j * 13) % 10) / 10, k = 0.72 + 0.25 * e; F.push({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 - 0.05, z: (p.z + q.z) / 2, ry: e * 6.28, k: (p.k + q.k) / 2 * k, kind: 7, tint: e, far: p.far, flat: false }); } } }
     const g = many(1, Math.max(1, L.length + F.length), true), A = g.attributes.at.array, H = g.attributes.how.array; let n = 0; for (const c of cells) { yield; for (const t of c.L) this.write(A, H, n++, t, t.kind); } for (const t of F) this.write(A, H, n++, t, t.kind); g.instanceCount = n; if (over()) { g.dispose(); return; }
-    this.list = L; this.n = L.length; this.has = new Set(L.map(t => t.kind)); this.cells = cells; this.fill2 = F.length; this.far.geometry.dispose(); this.far.geometry = g; this.dirty = true; this.show();
+    this.list = L; this.n = L.length; this.N1 = this.M1 = this.S1 = null; this.has = new Set(L.map(t => t.kind)); this.cells = cells; this.fill2 = F.length; this.far.geometry.dispose(); this.far.geometry = g; this.dirty = true; this.show();
   }
   write(A, H, i, t, kind) { const o = i * 4; A[o] = t.x; A[o + 1] = t.y; A[o + 2] = t.z; A[o + 3] = t.k; H[o] = t.ry; H[o + 1] = kind; H[o + 2] = t.tint; H[o + 3] = t.flat ? -t.far : t.far; }
   show() { this.far.visible = this.ready && this.n > 0; if (!this.ready) this.near.visible = this.mid.visible = this.small.visible = false; }
   update(x, z, seen, pressed) {
-    if (this.dead || !this.n) return; const N1 = this.N1 || (this.N1 = []), M1 = this.M1 || (this.M1 = []), S1 = this.S1 || (this.S1 = []); N1.length = M1.length = S1.length = 0; const [cn, cm, cs] = this.cut, a = BAND * 1.6 + 1.5, b = SBAND + 1.5; this.x = x; this.z = z;
+    if (this.dead || !this.n) return; const N1 = this.N1 || (this.N1 = []), M1 = this.M1 || (this.M1 = []), S1 = this.S1 || (this.S1 = []), cut = this.cut, cn = cut[0], cm = cut[1], cs = cut[2], a = BAND * 1.6 + 1.5, b = SBAND + 1.5; this.x = x; this.z = z; let nN = 0, nM = 0, nS = 0;      // (the same three lists every time, and how many are in each: emptied and filled again they were made afresh, a bit longer at a time)
     // (which way you're looking, from park.js look(): the same sum as its seen(), but done here. Asked one tree at a time it left a heap of old numbers behind, thousands a look, just as you turn your head, for the browser to stop and clear up)
     const V = seen.v, fx = V ? V[0] : 0, fz = V ? V[1] : 0, all = !!V && V[2] > 0, CS = this.cells;
     for (let ci = 0; ci < CS.length; ci++) { const c = CS[ci], cx = c.x - x, cz = c.z - z, cd = Math.sqrt(cx * cx + cz * cz), q = cd - c.r; if (q > c.reach) continue; if (q > 50) { const f = cx * fx + cz * fz; if (!(V ? (all ? cd < 70 || f > -0.25 * cd : f > 0.3 * cd - (c.r + 6) * 1.1 - 1.5) : seen(cx, cz, c.r + 6))) continue; }
-      const CL = c.L; for (let i = 0; i < CL.length; i++) { const t = CL[i], dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz; if (t.small) { const r = (Math.min(CLOSE, cs + 4) + b) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; const e = Math.sqrt(q), f = dx * fx + dz * fz; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 0.8) * 1.1 - 1.5) : seen(dx, dz, t.r + 0.8); t.flat = !!pressed && q < 60 && pressed(t.x, t.z); S1.push(t); continue; }
-        const r = (MID + a) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; if (t.d > NEAR + a && t.d > cm + a) continue; const e = Math.sqrt(q), f = dx * fx + dz * fz; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 1.5) * 1.1 - 1.5) : seen(dx, dz, t.r + 1.5); if (t.d < NEAR + a) N1.push(t); if (t.on && t.d < cm + a && t.d > cn - BAND - 1.5) M1.push(t); } }
-    N1.sort(nearer); M1.sort(nearer); S1.sort(nearer);
+      const CL = c.L; for (let i = 0; i < CL.length; i++) { const t = CL[i], dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz; if (t.small) { const r = (Math.min(CLOSE, cs + 4) + b) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; const e = Math.sqrt(q), f = dx * fx + dz * fz; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 0.8) * 1.1 - 1.5) : seen(dx, dz, t.r + 0.8); t.flat = !!pressed && q < 60 && pressed(t.x, t.z); S1[nS++] = t; continue; }
+        const r = (MID + a) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; if (t.d > NEAR + a && t.d > cm + a) continue; const e = Math.sqrt(q), f = dx * fx + dz * fz; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 1.5) * 1.1 - 1.5) : seen(dx, dz, t.r + 1.5); if (t.d < NEAR + a) N1[nN++] = t; if (t.on && t.d < cm + a && t.d > cn - BAND - 1.5) M1[nM++] = t; } }
+    nearestFirst(N1, nN); nearestFirst(M1, nM); nearestFirst(S1, nS);
     // (too many close together: the further ones of them change sooner)
-    this.aim[0] = Math.max(6, Math.min(NEAR, N1.length > FEW ? N1[FEW].d - BAND : NEAR)); this.aim[1] = Math.max(30, Math.min(MID, M1.length > MANY ? M1[MANY].d - BAND : cm < MID ? cm + 4 : MID)); this.aim[2] = Math.max(4.5, Math.min(CLOSE, S1.length > LOTS ? S1[LOTS].d - SBAND : CLOSE));
+    this.aim[0] = Math.max(6, Math.min(NEAR, nN > FEW ? N1[FEW].d - BAND : NEAR)); this.aim[1] = Math.max(30, Math.min(MID, nM > MANY ? M1[MANY].d - BAND : cm < MID ? cm + 4 : MID)); this.aim[2] = Math.max(4.5, Math.min(CLOSE, nS > LOTS ? S1[LOTS].d - SBAND : CLOSE));
     if (this.first !== false) { this.first = false; for (let i = 0; i < 3; i++) this.cut[i] = this.aim[i]; }
-    this.fill(this.near, N1, cn + BAND + 1.5, FEW * 3, 0); this.fill(this.mid, M1, 1e9, MANY * 3, 100); this.fill(this.small, S1, cs + b, LOTS, 200); this.stats.near = this.near.geometry.instanceCount; this.stats.mid = this.mid.geometry.instanceCount; this.stats.small = this.small.geometry.instanceCount; this.stats.all = this.n;
+    this.fill(this.near, N1, nN, cn + BAND + 1.5, FEW * 3, 0); this.fill(this.mid, M1, nM, 1e9, MANY * 3, 100); this.fill(this.small, S1, nS, cs + b, LOTS, 200); this.stats.near = this.near.geometry.instanceCount; this.stats.mid = this.mid.geometry.instanceCount; this.stats.small = this.small.geometry.instanceCount; this.stats.all = this.n;
   }
-  fill(m, L, far, room, plus) { const g = m.geometry, A = g.attributes.at, H = g.attributes.how; let n = 0; for (let i = 0; i < L.length && n < room; i++) { const t = L[i]; if (t.on && t.d < far) this.write(A.array, H.array, n++, t, t.kind + plus); } g.instanceCount = n; m.visible = this.ready && n > 0; if (n) { A.clearUpdateRanges(); A.addUpdateRange(0, n * 4); A.needsUpdate = true; H.clearUpdateRanges(); H.addUpdateRange(0, n * 4); H.needsUpdate = true; } }
+  fill(m, L, count, far, room, plus) { const g = m.geometry, A = g.attributes.at, H = g.attributes.how; let n = 0; for (let i = 0; i < count && n < room; i++) { const t = L[i]; if (t.on && t.d < far) this.write(A.array, H.array, n++, t, t.kind + plus); } g.instanceCount = n; m.visible = this.ready && n > 0; if (n) { A.clearUpdateRanges(); A.addUpdateRange(0, n * 4); A.needsUpdate = true; H.clearUpdateRanges(); H.addUpdateRange(0, n * 4); H.needsUpdate = true; } }
   tick(dt, cam) { if (this.dead) return; U.uEye.value.setFromMatrixPosition(cam.matrixWorld); const c = this.cut, s = Math.min(1, dt) * 6; for (let i = 0; i < 3; i++) { const v = i === 1 ? s * 2 : s; c[i] += Math.max(-v, Math.min(v, this.aim[i] - c[i])); } U.uCut.value.set(c[0], c[1], BAND, c[2]); }
   dispose() { this.dead = true; for (const o of [this.near, this.mid, this.small, this.far]) { o.removeFromParent(); o.geometry.dispose(); } for (const m of this.m) m.dispose(); if (--users <= 0) { const s = SET; SET = null; users = 0; if (s) s.then((T) => { const L = Object.values(T); for (const t of L) t.dispose(); for (const k of ['tP', 'tQ', 'tLeaf', 'tFar', 'tFace']) if (L.includes(U[k].value)) U[k].value = null; }, () => {}); } }
 }
