@@ -1,0 +1,11 @@
+fl1 56s ready on mighty powers true broke false
+fl1 56s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 5, first hettie, teddy true, crowds 1
+fl1 62s into JimCrawler snow
+fl1 67s STEAL from a neighbour, Tommy, Michael and Nan nobody; tommy true whole
+    tommy: stood went 0.3 m, up 0.0, on feet - s, back 0.0, soot 0 [] ""; michael true whole
+    michael: stood went 1.7 m, up 0.0, on feet - s, back NOT, soot 0 [] ""; joan true whole
+    joan: stood went 0.2 m, up 0.0, on feet - s, back 0.0, soot 0 [] "Mind my hair, my love, I've only just had it done!"
+fl1 69s vanish holding Nan held true, vanished true, still held false, state idle, anim, 1.2 m from him
+    joan: stood went 3.1 m, up 0.0, on feet - s, back NOT, soot 0 [] "grabbed"
+fl1 69s suit off people left 0
+fl1 69s no errors
