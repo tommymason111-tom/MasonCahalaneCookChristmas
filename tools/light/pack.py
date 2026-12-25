@@ -1,16 +1,19 @@
 # The light, cleaned up and put in one small file for the game: python pack.py <place> <folder with what bake.py lit made> [name=weight ...]
 #   weights: sky, sun, lamps, glow: how bright each lot is (the bakes are kept apart, so this is a matter of seconds). QP, QV: how finely the two pictures are kept (webp)
 import sys, os, json, glob, io, gzip, struct, hashlib; import numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from house import *; from clean import clean; from even import even; from PIL import Image; from scipy import ndimage
-PLACE, DIR = sys.argv[1], sys.argv[2]; H = PLACES[PLACE]; ROOT = os.path.dirname(os.path.dirname(HERE)); META = json.load(open(f'{WORK}/{PLACE}.json')); W = dict(H['mix']); W.update({k: v for k, v in (a.split('=') for a in sys.argv[3:])})
+#   python pack.py <place> <folder> night      THE SAME ROOMS AT NIGHT: a second mix of the same bakes, once the day's file's been made (house.py: night=). The windows are dark but for a bit of moon, the lamps and
+#     fairy lights are left. It's laid out as the day's file is, dot for dot and box for box, and brightnesses are written against the day's own brightest, so the two can be mixed as they stand. What's the
+#     same for both (where each flat thing is, which boxes have any light in them, how much sun) isn't in it: that's the day file's
+PLACE, DIR = sys.argv[1], sys.argv[2]; NIGHT = 'night' in sys.argv[3:]; H = PLACES[PLACE]; H = {**H, **H['night']} if NIGHT else H; ROOT = os.path.dirname(os.path.dirname(HERE)); META = json.load(open(f'{WORK}/{PLACE}.json')); W = dict(H['mix']); W.update({k: v for k, v in (a.split('=') for a in sys.argv[3:] if '=' in a)})
 def colour(w):
     """'1.5' or '1.5:r,g,b'"""
     if not isinstance(w, str): return np.array(w if isinstance(w, (list, tuple)) else [w] * 3, 'f4')
     a = w.split(':'); return float(a[0]) * np.array([float(v) for v in a[1].split(',')] if len(a) > 1 else [1, 1, 1], 'f4')
 GRAIN = np.array([0.3, 0.55, 0.15], 'f4')
-def total(kind, grain=False):
+def total(kind, grain=False, mix=None):
     """all the goes at each lot of lights, and all the lots together. grain: how unsure each dot is, too (how far one go is from the next), and a stray spark that only one of them saw is left out"""
     o = 0; v = 0
-    for k, w in W.items():
+    for k, w in (mix or W).items():
         L = sorted(f for f in glob.glob(f'{DIR}/{k}_*_{kind}.np[yz]'))
         if not L: print('no', k, kind); continue
         s = np.stack([kept(f) for f in L]); n = len(L); c = colour(w)
@@ -51,9 +54,9 @@ def sunny():
     for q in np.argwhere(pl['air']):
         c = np.array([x0, y0, z0]) + (q + 0.5) * ce; A[tuple(q)] = np.mean([free(c + ce * e, V[2]) for e in ((0, 0, 0), (0.4, 0.4, 0.4), (-0.4, 0.4, -0.4), (0.4, -0.4, -0.4), (-0.4, -0.4, 0.4))])
     np.savez_compressed(f, flat=o, air=A); return o, A
-SUNF, SUNA = sunny(); SUNC = np.array(META['sun']['c'], 'f4') * META['sun']['i']; print('the sun gets to', round(float((SUNF > 0).sum() / mask.sum()), 3), 'of the flat things and', round(float((SUNA[pl['air']] > 0).mean()), 3), 'of the air')
+SUNF, SUNA = sunny(); SUNC = np.array(META['sun']['c'], 'f4') * META['sun']['i'] * np.array(H.get('moon', 1), 'f4'); print('the sun gets to', round(float((SUNF > 0).sum() / mask.sum()), 3), 'of the flat things and', round(float((SUNA[pl['air']] > 0).mean()), 3), 'of the air')
 # ---------------- the flat things
-A, V = total('flat', True); own = np.zeros((h, w), int); rng = np.random.default_rng(3); inn = np.zeros((h, w), bool); lit = mask & (A.max(-1) > 0.006)      # (no light at all, in any of the goes: it's inside or behind something, so what's there never shows, only a hair of it beside whatever's in front)
+A, V = total('flat', True); own = np.zeros((h, w), int); rng = np.random.default_rng(3); inn = np.zeros((h, w), bool); lit = mask & ((total('flat', mix=dict(PLACES[PLACE]['mix'])) if NIGHT else A).max(-1) > 0.006)      # (no light at all, in any of the goes: it's inside or behind something, so what's there never shows, only a hair of it beside whatever's in front. At night: what gets none in the daytime, as plenty that can be seen is all but dark)
 for i, k in enumerate(L):      # (dots right beside something that covers the rest are half under it: they take after the next ones out)
     s = np.s_[k['y']:k['y'] + k['h'], k['x']:k['x'] + k['w']]; g = lit[s]; e = ndimage.binary_erosion(g, np.ones((3, 3)), border_value=1) if min(g.shape) > 4 else g; inn[s] = e if e.any() else g; own[s] = np.where(inn[s], i + 1, 0)
 if not os.environ.get('RAW'): A = even(A, V, own)
@@ -99,7 +102,8 @@ if H.get('joins'):      # (where two pieces of a wall or a floor meet end to end
         C[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1] = got; own[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1] = i + 1; done += (near < 0.045).any()
     B = C; print('joins', len(J), 'of which filled', done)
 ii = ndimage.distance_transform_edt(own == 0, return_distances=False, return_indices=True); B = B[ii[0], ii[1]]      # (and nowhere on the picture's black)
-kp = float(min(np.percentile(B[mask], 99.9), H.get('top', 5.0))); print('pictures', w, h, 'brightest', kp, 'middling', np.median(B[mask]).round(3), B[mask].mean(0).round(3))
+if NIGHT: d = open(f'{ROOT}/assets/light/{PLACE}.lit', 'rb').read(); DAY = json.loads(d[4:4 + struct.unpack('<I', d[:4])[0]]); assert (DAY['pic']['w'], DAY['pic']['h'], DAY['n']) == (w, h, [int(v) for v in pl['size']]), 'the day file is from another plan'
+kp = DAY['pic']['k'] if NIGHT else float(min(np.percentile(B[mask], 99.9), H.get('top', 5.0))); print('pictures', w, h, 'brightest', kp, 'middling', np.median(B[mask]).round(3), B[mask].mean(0).round(3))
 rnd = rng.random((h, w, 1)); P8 = np.clip(srgb(np.clip(B / kp, 0, 1)) * 255 + rnd, 0, 255).astype('u1')      # (a grain finer than one step, so big soft shades don't show their steps)
 # ---------------- the air
 air = pl['air']; nx, ny, nz = [int(v) for v in pl['size']]; G = np.zeros((6, nx, ny, nz, 3), 'f4'); G[:, air] = np.moveaxis(total('air'), 1, 0); dist = pl['dist'].astype('f4')
@@ -140,7 +144,11 @@ if H.get('rooms'): b = H['box']; q = ROOM((b[0] + (np.arange(nx) + 0.5) * (b[1] 
 for x, a, b, z, r, c in H.get('shade', []):      # (a lit lampshade: the air right round it's as bright as its cloth is with the bulb behind it, whichever way that faces)
     q = [H['box'][2 * i] + (np.arange(n) + 0.5) * (H['box'][2 * i + 1] - H['box'][2 * i]) / n for i, n in enumerate((nx, ny, nz))]; X, Y, Z = np.meshgrid(*q, indexing='ij'); k = np.clip((r + 0.26 - np.hypot(X - x, Z - z)) / 0.13, 0, 1) * np.clip((Y - a + 0.15) / 0.1, 0, 1) * np.clip((b + 0.15 - Y) / 0.1, 0, 1)
     for f in range(6): g = G[f]; g += (np.maximum(g, np.array(c, 'f4')) - g) * (k * ok6[f])[..., None]
-kv = float(min(np.percentile(G[:, air], 99.95), H.get('top', 5.0) * 1.4)); print('air', nx, ny, nz, 'brightest', kv, 'middling', np.median(G[:, air]).round(3), 'six ways', G[:, air].mean((1, 2)).round(3)); cols = 16; n = 6 * ny; rows = -(-n // cols); V = np.zeros((rows * nz, cols * nx, 3), 'f4')
+if NIGHT:      # (the boxes go a little way out through the walls, to where the gate and the posts by the back door are: they take the light out there, as it is at night, or they'd be lit up by the rooms)
+    o = np.stack(np.meshgrid(*[H['box'][2 * i] + (np.arange(n) + 0.5) * (H['box'][2 * i + 1] - H['box'][2 * i]) / n for i, n in enumerate((nx, ny, nz))], indexing='ij'), -1); far = ~inside({**META, 'rects': META.get('rects') or H.get('rects')}, o[..., 0], o[..., 2], 0.18); d = open(f'{ROOT}/assets/light/{PLACE}_out.lo.lit', 'rb').read(); n = struct.unpack('<I', d[:4])[0]; a = json.loads(d[4:4 + n])['air']; n += 4 + a['at']; q = np.asarray(Image.open(io.BytesIO(d[n:n + a['len']])).convert('RGB')) / 255.0; q = np.where(q <= 0.04045, q / 12.92, ((q + 0.055) / 1.055) ** 2.4) * a['k']; ax, ay, az = a['n']; b = a['box']
+    for f, (i, sg) in enumerate(DIRS): c = o[far].copy(); c[:, i] += sg * (0.1 if i == 1 else 0.25); t = lambda v, lo, hi: np.clip((v - lo) / (hi - lo), 0, 1); T = np.stack([np.stack([q[(f * ay + y) // a['cols'] * az:, (f * ay + y) % a['cols'] * ax:][:az, :ax].transpose(1, 0, 2) for y in range(ay)], 1)[..., e] for e in range(3)]); at = [t(c[:, 0], b[0], b[1]) * ax - 0.5, np.sqrt(t(c[:, 1], b[4], b[5])) * ay - 0.5, t(c[:, 2], b[2], b[3]) * az - 0.5]; G[f][far] = np.stack([ndimage.map_coordinates(T[e], at, order=1, mode='nearest') for e in range(3)], -1) * np.array(H['outside'], 'f4')
+    print('out through the walls', int((far[None] & ok6).sum()), 'boxes, middling', np.median(G[far[None] & ok6] @ GRAIN).round(3) if (far[None] & ok6).any() else '-')
+kv = DAY['vol']['k'] if NIGHT else float(min(np.percentile(G[:, air], 99.95), H.get('top', 5.0) * 1.4)); print('air', nx, ny, nz, 'brightest', kv, 'middling', np.median(G[:, air]).round(3), 'six ways', G[:, air].mean((1, 2)).round(3)); cols = 16; n = 6 * ny; rows = -(-n // cols); V = np.zeros((rows * nz, cols * nx, 3), 'f4')
 for f in range(6):
     g = G[f]; k = ok6[f].copy()
     g = grow(g.copy(), k, 10)      # (what's never looked at takes after what is, so the picture squeezes small)
@@ -148,8 +156,13 @@ for f in range(6):
 V8 = np.clip(srgb(np.clip(V / kv, 0, 1)) * 255 + 0.5, 0, 255).astype('u1'); bits = (sum((ok6[f].astype('u1') << f) for f in range(6)) + np.round(SUNA * 3).astype('u1') * 64).transpose(1, 2, 0)      # (y, z, x)
 def webp(a, q): b = io.BytesIO(); Image.fromarray(a).save(b, 'WEBP', quality=q, method=6); return b.getvalue()
 pic = webp(P8, int(os.environ.get('QP', 90))); vol = webp(V8, int(os.environ.get('QV', 92))); bit = gzip.compress(bits.tobytes(), 9, mtime=0); r4 = lambda v: round(float(v), 4)
+if NIGHT:
+    md5 = lambda f: hashlib.md5(open(f, 'rb').read()).hexdigest()[:10]; f = f'{ROOT}/assets/light/{PLACE}_night.lit'; j = dict(of=md5(f'{ROOT}/assets/light/{PLACE}.lit'), n=[nx, ny, nz], pic=dict(w=w, h=h, k=kp, at=0, len=len(pic)), vol=dict(cols=cols, k=kv, at=len(pic), len=len(vol))); J = json.dumps(j, separators=(',', ':')).encode(); J += b' ' * (-len(J) % 4); open(f, 'wb').write(struct.pack('<I', len(J)) + J + pic + vol); print('pictures', len(pic), 'air', len(vol), 'all', os.path.getsize(f))
+    open(ROOT + '/js/lightnights.js', 'w').write("// (written by tools/light/pack.py <place> <folder> night: each house's light at night, the fingerprint of its file, and of the day's file it goes with: with any other it's no use)\nexport const NIGHTS = { " + ', '.join(f"{os.path.basename(q)[:-10]}: {{ v: '{md5(q)}', of: '{json.loads(open(q, 'rb').read(4096)[4:4 + struct.unpack('<I', open(q, 'rb').read(4))[0]])['of']}' }}" for q in sorted(glob.glob(ROOT + '/assets/light/*_night.lit'))) + ' };\n')
+    if os.environ.get('SEE'): Image.fromarray(P8).save(os.environ['SEE'] + '_npic.png'); Image.fromarray(V8).save(os.environ['SEE'] + '_nair.png')
+    sys.exit()
 j = dict(box=list(H['box']), n=[nx, ny, nz], push=H.get('push', 0.05), relief=H.get('relief', 1.0), pic=dict(w=w, h=h, k=r4(kp), at=0, len=len(pic)), vol=dict(cols=cols, k=r4(kv), at=len(pic), len=len(vol)), bits=dict(at=len(pic) + len(vol), len=len(bit)), charts=[[k['ax'], k['sg'], r4(k['at']), *[r4(v + d) for v, d in zip(k['full'], (-0.002, -0.002, 0.002, 0.002))], r4(k['u0']), r4(k['v0']), r4(k['u1']), r4(k['v1']), k['x'], k['y'], k['w'], k['h'], int((SUNF[k['y']:k['y'] + k['h'], k['x']:k['x'] + k['w']] > 0).any())] for k in L])
 J = json.dumps(j, separators=(',', ':')).encode(); J += b' ' * (-len(J) % 4); out = struct.pack('<I', len(J)) + J + pic + vol + bit; os.makedirs(ROOT + '/assets/light', exist_ok=True); open(f'{ROOT}/assets/light/{PLACE}.lit', 'wb').write(out); print('pictures', len(pic), 'air', len(vol), 'which', len(bit), 'places', len(J), 'all', len(out))
-D = {os.path.basename(f)[:-4]: hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] for f in sorted(glob.glob(ROOT + '/assets/light/*.lit')) if '_out.' not in os.path.basename(f)}      # (the light out of doors has a list of its own: outpack.py)
+D = {os.path.basename(f)[:-4]: hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] for f in sorted(glob.glob(ROOT + '/assets/light/*.lit')) if '_out.' not in f and '_night.' not in f}      # (the light out of doors has a list of its own: outpack.py)
 open(ROOT + '/js/lightpacks.js', 'w').write("// (written by tools/light/pack.py: each house's light, and the fingerprint of its file)\nexport const LIGHT = { " + ', '.join(f"{k}: '{v}'" for k, v in D.items()) + ' };\n')
 if os.environ.get('SEE'): Image.fromarray(P8).save(os.environ['SEE'] + '_pic.png'); Image.fromarray(V8).save(os.environ['SEE'] + '_air.png')
