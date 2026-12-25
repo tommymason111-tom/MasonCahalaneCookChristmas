@@ -1,7 +1,7 @@
 // (in the page) every loose thing in the house, in the hand: { names, old: [pictures], now: [pictures] }
 module.exports = async ({ from = 0, to = 999, cell = 140, cols = 3, per = 54, old = true, only = null }) => {
   const X = XM, T = X.THREE, R = X.renderer, V = (x, y, z) => new T.Vector3(x, y, z), { ControllerHand } = await import('./js/hands.js'), { gripFor, mineOf } = await import('./js/xmas/grips.js'), { holdOf } = await import('./js/hold.js');
-  const LO = X.loose || window.__loose || X.items.loose; const out = { n: LO.list.length, names: [], bad: [], old: [], now: [] };
+  const LO = X.game.loose; const out = { n: LO.list.length, names: [], bad: [], old: [], now: [] };
   const sc = new T.Scene(); sc.background = new T.Color(0x9fb4c4); sc.add(new T.HemisphereLight(0xffffff, 0x8a7a6a, 2.2)); const sun = new T.DirectionalLight(0xffffff, 2.2); sun.position.set(0.5, 1.2, 0.8); sc.add(sun); const H = {}, G = {};
   for (const s of ['left', 'right']) { H[s] = new ControllerHand(s); await H[s].load('assets/hands/'); H[s].root.visible = true; G[s] = new T.Group(); G[s].add(H[s].root); sc.add(G[s]); H[s].oppK = 1; }
   const seen = new Set(), L = []; for (const e of LO.list) { if (!e.shape || !e.grip) continue; const z = e.shape.size, k = (e.name || '?') + '|' + [z.x, z.y, z.z].map(v => v.toFixed(2)).join(); if (seen.has(k)) continue; seen.add(k); if (e.grip.two) { out.names.push('TWO ' + k); continue; } if (only && !new RegExp(only, 'i').test(e.name)) continue; L.push(e); }
