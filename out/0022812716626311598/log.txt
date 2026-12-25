@@ -65,3 +65,37 @@ rdr2_t 116s side: 0 asked for || head 7.2 -6.6
 rdr2_t 120s front: 0 asked for || head 0.4 3.4
 rdr2_t 123s road: 0 asked for || head 0.0 12.1
 rdr2_t 123s every extra: 0 asked for || 20: sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase phone scooter plug headset stars clubhouse decor glue comics
+rdr2_t 168s traffic: 0 asked for || NO TRAFFIC CAME
+rdr2_t 207s night: 3 asked for
+     at 186.6 s: in the mirror: teddy {HIGH_PRECISION SHADER_TYPE USE_FOG USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_EMISSIVEMAP USE_COLOR USE_COLOR_ALPHA USE_SHADOWMAP SHADOWMAP_} isOrthographic mgR mgHi mgB xmSoft aoMap aoMapIntensity envMapIntensity | directionalLights[ 1 pointLights[ 5 spotLights[ 0 directionalShadowMap[ 1 spotShadowMap[ 0 pointLights[ 0 pointLights[ 1 pointLights[ 2 pointLights[ 3 pointLights[ 4 directionalLights[ 0 directionalShadowMap[ 0 directionalLights[ 0 | 21928+53651 for 1
+     at 197.6 s:  {HIGH_PRECISION SHADER_TYPE USE_FOG USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_EMISSIVEMAP USE_ALPHAHASH USE_COLOR USE_COLOR_ALPHA DOUBLE_SID} isOrthographic uOrange uHairCol uCoatY uEyeA0 uLidCs xmSoft aoMap | directionalLights[ 1 pointLights[ 5 spotLights[ 0 directionalShadowMap[ 1 spotShadowMap[ 0 pointLights[ 0 pointLights[ 1 pointLights[ 2 pointLights[ 3 pointLights[ 4 directionalLights[ 0 directionalShadowMap[ 0 directionalLights[ 0 | 21716+58043 for 1
+     at 198.2 s:  {HIGH_PRECISION SHADER_TYPE USE_FOG USE_MAP USE_NORMALMAP USE_NORMALMAP_TANGENTSPACE USE_EMISSIVEMAP USE_COLOR USE_COLOR_ALPHA DOUBLE_SIDED USE_SHADOWM} isOrthographic uOrange uHairCol uCoatY uEyeA0 uLidCs xmSoft aoMap | directionalLights[ 1 pointLights[ 5 spotLights[ 0 directionalShadowMap[ 1 spotShadowMap[ 0 pointLights[ 0 pointLights[ 1 pointLights[ 2 pointLights[ 3 pointLights[ 4 directionalLights[ 0 directionalShadowMap[ 0 directionalLights[ 0 | 21694+58021 for 1 || night 1.00
+rdr2_t 207s SAVED 205 house, once in, suits, bad guys: 134 71 0 0
+rdr2_t 207s PICTURES OVER 0.4 MB SENT IN ONE GO, ONCE IN:
+  x1 0.75 MB HTMLCanvasElement 512x384 
+  x1 0.59 MB HTMLCanvasElement 338x459 
+  x1 7.50 MB ImageBitmap 3072x640 Module.sharpen (js/skypic.js:21:91)
+  x1 1.86 MB HTMLCanvasElement 515x948 early (js/early.js:49:162) < async Driving.ahead (js/xmas/drive.js:195:222)
+  x1 0.73 MB HTMLCanvasElement 792x240 Extras.ready (js/xmas/extras/extras.js:74:414) < async Extras.load (js/xmas/extras/extras.js:35:44)
+  x1 0.66 MB HTMLCanvasElement 512x336 Extras.ready (js/xmas/extras/extras.js:74:414) < async MincePie.load (js/xmas/extras/mincepie.js:48:5) < async Extras.load (js/xmas/extras/extras.js:36:201)
+  x1 0.97 MB HTMLCanvasElement 1092x232 Extras.ready (js/xmas/extras/extras.js:74:414) < async MincePie.load (js/xmas/extras/mincepie.js:49:185) < async Extras.load (js/xmas/extras/extras.js:36:201)
+  x1 0.66 MB HTMLCanvasElement 980x176 Extras.ready (js/xmas/extras/extras.js:74:414) < async MincePie.load (js/xmas/extras/mincepie.js:49:185) < async Extras.load (js/xmas/extras/extras.js:36:201)
+  x1 1.00 MB HTMLCanvasElement 512x512 Extras.ready (js/xmas/extras/extras.js:74:414) < async Party.load (js/xmas/extras/party.js:33:20) < async Extras.load (js/xmas/extras/extras.js:36:201)
+  x1 1.00 MB HTMLCanvasElement 512x512 
+  x1 0.56 MB HTMLCanvasElement 512x288 Extras.ready (js/xmas/extras/extras.js:74:414) < async Telly.load (js/xmas/extras/telly.js:17:276) < async Extras.load (js/xmas/extras/extras.js:36:201)
+  x1 2.47 MB HTMLCanvasElement 1020x636 
+  x1 1.25 MB HTMLCanvasElement 512x640 Extras.ready (js/xmas/extras/extras.js:74:414) < async Wrap.load (js/xmas/extras/wrap.js:41:308) < async Extras.load (js/xmas/extras/extras.js:36:201)
+  x6 2.00 MB ImageBitmap 2048x256 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < (js/lightout.js:50:209 < onto (js/lightout.js:47:442)
+  x1 2.00 MB HTMLCanvasElement 1024x512 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < Extras.ready (js/xmas/extras/extras.js:74:414) < async Suitcase.load (js/xmas/extras/suitcase.js:32:27)
+  x1 1.44 MB ImageBitmap 2048x184 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < (js/lightout.js:50:209 < onto (js/lightout.js:47:442)
+  x1 0.56 MB HTMLCanvasElement 512x288 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442)
+  x1 0.63 MB HTMLCanvasElement 512x320 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < Extras.ready (js/xmas/extras/extras.js:74:414) < async Glue.load (js/xmas/extras/glue.js:45:27)
+  x1 2.00 MB ImageBitmap 1024x512 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < Stars.bring (js/xmas/extras/stars.js:78:58)
+  x1 2.00 MB HTMLCanvasElement 1024x512 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < Extras.ready (js/xmas/extras/extras.js:74:414) < async Away.prepare (js/xmas/extras/away.js:49:5)
+  x1 4.00 MB HTMLCanvasElement 1024x1024 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < Extras.ready (js/xmas/extras/extras.js:74:414)
+  x1 0.59 MB HTMLCanvasElement 338x459 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442)
+  x1 2.34 MB HTMLCanvasElement 640x960 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < Extras.ready (js/xmas/extras/extras.js:74:414)
+  x14 0.50 MB ImageBitmap 2048x64 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < NightRooms.hand (js/nightrooms.js:34:265) < NightRooms.tick (js/nightrooms.js:41:163)
+  x21 0.45 MB ImageBitmap 1856x64 gl.<computed> [as texSubImage2D] (eval at evaluate (:311:30), <anonymous>:3:442) < NightRooms.hand (js/nightrooms.js:34:265) < NightRooms.tick (js/nightrooms.js:41:163)
+rdr2_t 207s all said, s 207
+rdr2_t 207s PROBLEMS 1 warning sharper: strips could not be checked
