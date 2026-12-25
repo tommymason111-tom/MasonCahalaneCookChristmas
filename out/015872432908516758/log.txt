@@ -1,6 +1,0 @@
-DO 3s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-DO 20s {"ms":10151,"phase":"on","holding":"pistol","driving":false,"at":[20.5,1.2,51.6],"lying":30,"geos":[268,268]}
-DO 25s {"look":[-1,0,0],"pistol":"ok","pistolN":4,"ak":"ok","akN":9,"shotgun":"ok","pellets":1,"rpg":"ok","minigun":"ok","miniN":23,"raygun":"ok","pumps":"ok","walls":"ok","have":"ok","swap":"ok","away":"ok","nans":"ok","fam":["anim","anim"],"family":"ok","lying":"ok","some near":"NO 2","off the ground":"ok","near":"ok","taken":"ok","comes back":"ok","model":"ok","copGun":773,"fx":"ok","car":"NO [\"ak\",\"shotgun\",1,true,\"shotgun\"]","over":"ok","stopped":"ok","kids":[637,636],"again":"ok","again2":"ok","ms":{"mid":0.1,"most":1.1},"cost":{"draws":11,"tris":20636,"fx":31},"disposed":"ok"}
-DO 25s PROBLEMS 3 warning sharper: strips could not be checked
-   some near NO 2
-   car NO ["ak","shotgun",1,true,"shotgun"]
