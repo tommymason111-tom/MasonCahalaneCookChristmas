@@ -91,7 +91,7 @@ def make(B):
                 for q, w in ((0.29, 0.0006), (0.37, 0.0005), (0.52, 0.0006), (0.70, 0.0005)): ridge(a, x - KN - q * L, w, m)
     gloves(S, B, dg); goggles(S, B); fp(S, B, rim, dr, dt, dbr); return S
 def ridge(a, d, w, m=1.0):      # a fine dark ridge: d how far off the middle of it, w half as wide as it is
-    d = np.abs(d); e = max(w * 0.35, a.res * 0.5); a.lit(0.62, np.exp(-((d - w * 1.9) / (w * 0.9)) ** 2) * m * 0.8); k = (1 - sm(w, w + 2 * e, d)) * m; a.paint(GRIP, k); a.gloss(0.35, k, 0.4); a.bump(0.0007 * k)
+    d = np.abs(d); e = max(w * 0.35, a.res * 0.5); a.lit(0.62, np.exp(-((d - w * 1.9) / (w * 0.9)) ** 2) * m * 0.8); k = (1 - sm(w, w + 2 * e, d)) * m; a.paint('#47515b', k); a.gloss(0.35, k, 0.3); a.bump(0.0007 * k)
 def rbox(p, q, hp, hq, r): p, q = np.abs(p) - (hp - r), np.abs(q) - (hq - r); return np.hypot(np.maximum(p, 0), np.maximum(q, 0)) + np.minimum(np.maximum(p, q), 0) - r      # (how far outside a box with round corners)
 def dots(p, q, gap): row = np.round(q / (gap * 0.866)); u = p / gap + 0.5 * (row % 2); return np.hypot((u - np.round(u)) * gap, q - row * gap * 0.866)
 def panel(a, p, q, hp, hq, r, m=1.0):      # a dark steel panel let into the back of it: standing up a little, its edge turned in, two fine lines across it that aren't the same distance from its middle
