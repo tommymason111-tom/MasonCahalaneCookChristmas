@@ -11,7 +11,7 @@ export const mine = (t) => KEYS && t ? String(t).replace(/\bTap\b/g, 'Click').re
 
 export class Hud {
   constructor({ me, mode, onPause }) {
-    this.me = me;
+    this.me = me; this.held = false; this.kept = null;
     const root = this.root = document.createElement('div'); root.id = 'hud';
     root.innerHTML = `
       <div id="hud-top">
@@ -58,8 +58,11 @@ export class Hud {
     const html = '<div class="bt">📏 FURTHEST</div>' + rows.slice(0, 3).map((r, i) => `<div class="br"><b>${['🥇', '🥈', '🥉'][i]}</b><span>${esc(r.name)}</span><em>${r.foul ? 'NO THROW' : r.d.toFixed(1) + ' m'}</em></div>`).join('');
     if (b.innerHTML !== html) b.innerHTML = html; }
   // how something's done: on your left wrist in the headset (wrist.js), so it's never in front of what you're doing; a few words on the screen otherwise. o: { title, line, small, flat: how it's put on a screen }
-  tip(id, o, secs = 5) { const b = this.vr && this.vr.band; if (b) { let l = o.line, s = o.small; if (!s && l.length > 34) { const m = /^(.{8,}?)(?:[.:] | \(|, (?=and |then ))(.+)$/.exec(l); if (m) { l = m[1]; s = m[2].replace(/\)$/, '').replace(/^./, c => c.toUpperCase()); } } b.show(id, { title: o.title, line: l, small: s, pic: o.pic, secs: Math.max(20, secs * 3) }); } else if (!this.vr) this.toast(o.flat || o.line, secs); }
-  toast(text, secs = 3) { if (this.vr) { this.vr.say(text, secs); return; }      // (in the headset the page can't be seen: and measuring it stops everything for a moment)
+  tip(id, o, secs = 5) { if (this.held) { this.kept = [id, o, secs]; return; } const b = this.vr && this.vr.band; if (b) { let l = o.line, s = o.small; if (!s && l.length > 34) { const m = /^(.{8,}?)(?:[.:] | \(|, (?=and |then ))(.+)$/.exec(l); if (m) { l = m[1]; s = m[2].replace(/\)$/, '').replace(/^./, c => c.toUpperCase()); } } b.show(id, { title: o.title, line: l, small: s, pic: o.pic, secs: Math.max(20, secs * 3) }); } else if (!this.vr) this.toast(o.flat || o.line, secs); }
+  // (a superhero round's on, hero/round.js: the house's own hints and tips wait till it's over, then the last one's shown. fight(): what the round itself has to say, which is let through)
+  hold(on, drop = false) { if (this.held === on) return; this.held = on; const k = this.kept; this.kept = null; if (on) { clearTimeout(this._tt); $('#hud-toast').classList.remove('on'); } else if (k && !drop) this.tip(...k); }
+  fight(text, secs) { const h = this.held; this.held = false; this.toast(text, secs); this.held = h; }
+  toast(text, secs = 3) { if (this.held) return; if (this.vr) { this.vr.say(text, secs); return; }      // (in the headset the page can't be seen: and measuring it stops everything for a moment)
     const t = $('#hud-toast'); t.textContent = mine(text); t.classList.add('on'); this.placeToast(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
   // toasts never cover a HUD panel: below the lowest panel they'd overlap (the objective, Nan's meter, the board)
   placeToast() { const t = $('#hud-toast'); if (t.classList.contains('on')) this.clearOf(t, $('#xpop.on')); }

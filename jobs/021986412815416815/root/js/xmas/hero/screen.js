@@ -61,7 +61,7 @@ export class Screen {
     for (const s of this.slots) { const l = H.isLit(s.id), w = H.waits.has(s.id) && H.waits.get(s.id) < 0.99; if (l !== s.l) { s.l = l; s.el.classList.toggle('lit', l); } if (w !== s.w) { s.w = w; s.el.classList.toggle('wait', w); } } }
 
   // his power and how many are left: only while there are any, or he's not back to full
-  robots() { const R = this.H.raid; if (this.rv === R.v) return; this.rv = R.v; const n = R.left, y = !!this.H.on && R.on && (n > 0 || R.spent || R.hp < 0.995); if (this.bar.hidden === y) this.bar.hidden = !y; if (!y) return; const t = R.spent ? 'BACK IN A SEC' : n ? n + ' LEFT' : 'POWER'; if (t !== this.rt) { this.rt = t; this.bar.firstChild.textContent = t; } this.bar.lastChild.firstChild.style.transform = `scaleX(${Math.max(0, R.hp).toFixed(3)})`; this.bar.classList.toggle('low', R.hp < 0.3); }
+  robots() { const R = this.H.raid; if (this.rv === R.v) return; this.rv = R.v; const n = R.left, y = !!this.H.on && R.on && (n > 0 || R.spent || R.hp < 0.995); if (this.bar.hidden === y) this.bar.hidden = !y; if (!y) return; const t = R.spent ? 'BACK IN A SEC' : n ? n + (R.round && R.round.leads ? ' ABOUT' : ' LEFT') : 'POWER'; if (t !== this.rt) { this.rt = t; this.bar.firstChild.textContent = t; } this.bar.lastChild.firstChild.style.transform = `scaleX(${Math.max(0, R.hp).toFixed(3)})`; this.bar.classList.toggle('low', R.hp < 0.3); }
 
   // ---------------------------------------------------------------- the card
   open(page) { if (this.H.calm) return; this.letGo(); this.menu = page; if (document.pointerLockElement) try { document.exitPointerLock(); } catch (e) { /* fine */ } document.body.classList.add('hero-open'); this.fill(); this.box.hidden = false; }
