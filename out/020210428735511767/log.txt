@@ -1,0 +1,1 @@
+sxL 60s 1_sandybay clicked 73106 bytes {"at":"sandybay","draw":true,"frame":188,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
