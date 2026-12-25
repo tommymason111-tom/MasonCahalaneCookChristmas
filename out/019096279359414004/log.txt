@@ -1,0 +1,4 @@
+Tnew4 33s first load: most 1490 MB at 7.5s (page 680, gpu 605, net 69, browser 121); page alone most 685, gpu 605; at the end 1490 (page 680)
+Tnew4 33s first play: most 3583 MB at 20.9s (page 784, gpu 2410, net 80, browser 294); page alone most 979, gpu 2410; at the end 3582 (page 801)
+Tnew4 33s ready 7636 all in 7888
+Tnew4 33s 0s 77/32  1s 230/90  2s 347/89  3s 536/90  5s 596/143  6s 557/422  7s 627/514  8s 732/633  9s 717/749  10s 775/897  11s 844/1013  13s 823/1108  14s 833/1216  15s 862/1284  16s 902/1463  17s 978/1678  19s 979/1952  20s 830/2114  21s 793/2392  22s 793/2392  24s 793/2392  25s 795/2392  26s 795/2392  27s 795/2392  28s 795/2392  30s 796/2392  31s 801/2392  32s 801/2392
