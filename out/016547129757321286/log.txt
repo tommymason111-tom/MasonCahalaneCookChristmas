@@ -1,5 +1,0 @@
-ro_quest 54s ok 2 m/s Wilf: hit at 2.0/2.4, 0.3 m up, 1.5 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 65 ms; said ["Mind the cat! Well, mind ME!","up"]
-ro_quest 54s ok 6 m/s Dot: hit at 6.0/2.4, 0.4 m up, 10.1 m along, deepest in the car 0.00, up again after 5.9 s, car went 12.5 m; worst 33 ms; said ["OVERTAKE, then!","up"]
-ro_quest 54s ok 10 m/s Pam: hit at 10.0/2.4, 0.7 m up, 20.4 m along, deepest in the car 0.00, up again after 6.5 s, car went 30.0 m; worst 25 ms; said ["You've lost a mark!","up"]
-ro_quest 54s ok 13.4 m/s Wilf: hit at 13.4/2.4, 0.6 m up, 16.4 m along, deepest in the car 0.00, up again after 5.4 s, car went 21.7 m; worst 21 ms; said ["Mind the cat! Well, mind ME!","up"]
-ro_quest 54s no errors

@@ -1,0 +1,5 @@
+pl_a3_s_0_go 33s RESULT v1 sandybay 0 Mbps go: ready 8004 in 12090 all 12361 | MB down by ready 57.9 by in 57.9 files 267 total 161.5 | busy 5096 worst 1472 after ready worst 158
+pl_a3_s_0_go 33s  marks menu-done 763 | models-in 774 | level 1473 | atlas 3904 | spawns 4299 | photos 4375 | warmup 4614 | warm-tex 5433 | warm-refl 6473 | warm-geo 6473 | warm-frame 7680 | ready 7871 | family 7960 | in-lisa 7962 | in-joan 8658 | in-tommy 9345 | in-karen 9803 | in-paul 10238 | in-michael 10691 | in-sophie 11068 | in-jimmy 11542 | photos-late 12029
+pl_a3_s_0_go 33s  long 1379+286 2271+1472 3904+293 4384+340 4851+410 5547+626 6466+322 8075+158
+pl_a3_s_0_go 33s  gpu {"shaders":153,"texs":284,"geos":437,"heap":377,"peak":0,"now":0}
+pl_a3_s_0_go 33s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 6: 11.2; family 16: 10.7; js 211: 2.4; surfaces 2: 1.7; teddy 2: 1.2; hands 2: 0.9; photos 3: 0.3; faces 1: 0.1; other 2: 0.0; voices 1: 0.0
