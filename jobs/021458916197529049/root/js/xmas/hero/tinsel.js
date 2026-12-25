@@ -19,7 +19,7 @@ import { Parcels } from './tinsel_parcel.js'; import { Climb } from './tinsel_cl
 import { Stick, splatGeo } from './tinsel_stick.js'; import { fxBus } from '../../audio.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _p = { x: 0, y: 0, z: 0 }, _d = { x: 0, y: 0, z: 0, fx: 0, fz: 0 }, _hit = { d: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0 }, clamp = THREE.MathUtils.clamp, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-const SHOOT = 95, FAR = 75, LONGEST = 38, WIDER = 40;      // (how fast the hook flies out, m/s; how far off you can zip to; how long a line may get before it comes off by itself; how far along Tewkes Road he may go, either way)
+const SHOOT = 95, FAR = 75, LONGEST = 38, WIDER = 52;      // (how fast the hook flies out, m/s; how far off you can zip to; how long a line may get before it comes off by itself; how far along Tewkes Road the edge is, either way: he's slowed, gently, from fourteen metres before it)
 
 // one rope to look at: from the middle of a hand to wherever its hook's stuck, with a steel ring of its own for when that's the sky. Let go of, it stays stuck where it was shot: it swings there from its top end for a few
 // seconds, then runs up into it and is gone. (One that's only been for a zip or to tie somebody up is wound back in to the wrist)
@@ -86,7 +86,7 @@ export default class Tinsel {
     { const m = this.hoop = new THREE.Mesh(this.parcels.geo, this.hm = coilMat()); this.hm.uniforms.uTurns.value = 2.2; this.hm.uniforms.uLong.value = 17; { const p = this.hm.uniforms.uP.value; for (let i = 0; i < p.length; i++) p[i] = 1.2; } m.visible = false; m.frustumCulled = false; m.userData.live = true; m.name = 'cord: a flip'; m.raycast = () => {}; S.add(m); }
     const all = new THREE.Group(); all.add(...[...this.lines[0].all, this.mark, this.hoop, ...this.marks].map(m => { const q = new THREE.Mesh(m.geometry, m.material); q.frustumCulled = false; return q; })); await H.ready(all); all.clear(); }
   // (Tewkes Road: on foot you're kept to the middle of it. He's got the whole street, both rows of houses, for as long as the suit's on)
-  on() { this.live = true; this.arms.on(); const R = this.H.g.room, B = R.bounds; if (!R.park && !R.outer && B) R.outer = this.wider = { x0: Math.min(B.x0, -WIDER), x1: Math.max(B.x1, WIDER), z0: B.z0, z1: Math.max(B.z1, 30) }; }
+  on() { this.live = true; this.arms.on(); const R = this.H.g.room, B = R.bounds; if (!R.park && !R.outer && B) R.outer = this.wider = { x0: Math.min(B.x0, -WIDER), x1: Math.max(B.x1, WIDER), z0: Math.min(B.z0, -32), z1: Math.max(B.z1, 45) }; }
   back() { const R = this.H.g.room, o = this.wider, B = this.B, b = R.bounds; this.wider = null; if (!o || R.outer !== o) return; delete R.outer; const P = B.pos; if (P.x > b.x0 + 0.3 && P.x < b.x1 - 0.3 && P.z > b.z0 + 0.3 && P.z < b.z1 - 0.3) return; const x = clamp(P.x, b.x0 + 1, b.x1 - 1), z = 12.5; B.place(x, B.floor(x, z), z); }
   off() { this.live = false; this.let(true); this.arms.off(); this.hold(null, null); this.zipping = null; if (this.B.rope === this.tick) this.B.rope = null; this.sound.stop(); this.climb.free(); this.more.off(); this.stick.off(); this.back(); if (this.lines) for (const l of this.lines) { l.gone(); for (const m of l.all) m.removeFromParent(); } for (const m of [this.mark, this.hoop]) if (m) m.removeFromParent(); this.parcels && this.parcels.off();
     for (const o of [...Object.values(this.look || {}), this.mm, this.hm, this.mark && this.mark.geometry, ...(this.lines || []).map(l => l.mat)]) if (o) o.dispose(); }
@@ -170,7 +170,7 @@ export default class Tinsel {
       this.sound.wind(B.vel.length()); }
     if (h && this.rope.on) {
       // (you've gone by what it's stuck to, and there's a roof between you and it now, or it's as long as it goes: it comes off by itself, and slings you on)
-      if (this.real === 1 && (this.seeT += dt) > 0.09) { this.seeT = 0; const A = this.hook, l = _a.subVectors(A, h.palm).length(); let off = l > LONGEST; if (!off && this.rope.past && l > 2.5) { const q = B.ray(h.palm, _a.divideScalar(l), l - 0.7, _hit); off = !!q && q.what !== 'leaves'; if (off) { this.let(false, true); } } else if (off) this.let(); }
+      if (this.real === 1 && (this.seeT += dt) > 0.09) { this.seeT = 0; const A = this.hook, l = _a.subVectors(A, h.palm).length(); let off = l > LONGEST; if (!off && this.rope.past && l > 2.5) { const q = B.ray(h.palm, _a.divideScalar(l), l - 0.7, _hit); off = !!q && q.what !== 'leaves'; if (off) { this.let(false, true); } } else if (off || this.rope.past && this.rope.t > 1 && this.keep.length() < 5) this.let(); }
       if (this.rope.on && this.rope.ripe) { if ((this.buzzT -= dt) <= 0) { this.buzzT = 0.11; H.buzz(h, this.ripeSaid ? 0.45 : 0.8, 35); this.ripeSaid = true; } } }
     for (const l of this.lines) l.update(dt, this.t, this.rope.on || this.zipping ? this.rope.on ? this.rope.taut : 1 : 0.4); this.whirl(dt); { const c = this.cur; this.hold(c[0] && c[0].on, c[1] && c[1].on); } this.aiming(dt); this.parcels.update(dt); this.more.update(dt); }
   // his hand's shut round the cord while it's out: on a screen it's up in front of you as well (arms.js), in a headset it's your own hand
