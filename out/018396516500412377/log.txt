@@ -1,0 +1,12 @@
+lk_l3 3s 
+lk_l3 13s 
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /tmp/pyfar/bin/python3 -m pip install --upgrade pip
+
+lk_l3 13s python there after 13 s, cores 4
+lk_l3 103s [   0.5] house 314004
+[   0.5] lit by ['lamps', 'glow'] 470
+[  89.0] drawn /tmp/pyout/lk_l3/l3.png
+lk_l3 103s back l3.png 387140
+lk_l3 103s done in 103 s
+lk_l3 103s no errors
