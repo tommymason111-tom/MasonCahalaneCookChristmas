@@ -1,4 +1,0 @@
-t0qt 20s in
-t0qt 42s lounge {"eye":[-3.05,1.6,-3.85],"faces":[[54,102,141],[54,119,164]],"wall":[27,174,205],"floor":[127,172,189],"ceil":[156,181,219],"thing":[34,101,237],"all":[40,174,205],"burnt":0,"black":1.1,"dim":3.6}
-t0qt 49s shed {"eye":[7.43,1.6,-14.69],"faces":[[28,127,188],[11,78,166]],"wall":[0,0,8],"floor":[0,0,1],"ceil":[0,0,17],"thing":[0,0,95],"all":[0,0,9],"burnt":0,"black":96.5,"dim":98.8}
-t0qt 49s PROBLEMS 1 warning sharper: strips could not be checked
