@@ -5,3 +5,11 @@ pl_b7_t_mem 34s  while choosing: busy 0 stops [] played as [{"me":"charli","plac
 pl_b7_t_mem 34s  long 6755+1049 7804+153 8002+230 8350+265 8841+555 9604+208 9812+185
 pl_b7_t_mem 34s  gpu {"shaders":141,"texs":262,"geos":463,"heap":252,"peak":[585,"xm:all-in"],"now":585}
 pl_b7_t_mem 34s  asked for before ready: things 12: 20.0; ready 14: 16.1; park 9: 15.5; family 18: 12.0; surfaces 3: 3.8; js 210: 2.4; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b7_t_mem 50s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_b7_t_mem 50s RESULT v2 tewkes 0 Mbps menu 1500: title 397 pressed 6436 ready 10509 (4073 after) in 12610 (6174 after) all 12957 | MB down by ready 0.0 by in 0.0 files 3 total 0.0 | busy 3033 worst 1543 after ready worst 78
+pl_b7_t_mem 50s  marks menu-done 6422 | models-in 6423 | level 6905 | atlas 8609 | spawns 9118 | photos 9189 | warmup 9443 | warm-tex 9679 | warm-refl 9854 | warm-geo 9854 | warm-frame 10337 | ready 10418 | family 10484 | in-lisa 10485 | in-joan 10857 | in-tommy 11193 | in-karen 11408 | in-paul 11670 | in-michael 11942 | in-sophie 12152 | in-jimmy 12396 | photos-late 12606
+pl_b7_t_mem 50s  while choosing: busy 123 stops [] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b7_t_mem 50s  long 6866+1543 8609+399 9191+337 9936+161
+pl_b7_t_mem 51s  gpu {"shaders":91,"texs":217,"geos":385,"heap":229,"peak":[392,"xm:all-in"],"now":392}
+pl_b7_t_mem 51s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b7_t_mem 52s PROBLEMS 1 warning sharper: strips could not be checked
