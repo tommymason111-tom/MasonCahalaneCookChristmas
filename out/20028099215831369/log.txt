@@ -1,3 +1,8 @@
 q7qa 98s module {"got":false,"st":"no talk","asks":0,"joan":true}
 q7qa 101s walk up "no talk"
 q7qa 110s talk {"on":false,"st":"no talk","first":null,"most":0}
+q7qa 119s heard {"t":false,"loud":0,"hush":0,"said":[],"st":"no talk"}
+q7qa 124s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'watch')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:110)
+    at async <anonymous>:337:30
+q7qa 124s no errors

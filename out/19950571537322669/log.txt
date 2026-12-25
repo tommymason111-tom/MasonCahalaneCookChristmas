@@ -1,2 +1,0 @@
-sm_iphone_tewkes 25s {"ms":15.1,"ms2":10.2,"cast":"lisa 6.1,-10.4 | joan -2.0,-6.1 | charli -2.5,-6.8 | karen 7.5,-10.2 | paul 4.3,-12.1 | michael 0.8,-13.5 | sophie -2.3,-11.1 | jimmy 7.1,-10.8","extras":null,"again":15.9}
-sm_iphone_tewkes 25s PROBLEMS 2 warning sharper: strips could not be checked
