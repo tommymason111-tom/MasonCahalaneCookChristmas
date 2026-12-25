@@ -1,0 +1,9 @@
+pvB 2s g mine 7 draws 69k; all 72 283k
+pvB 5s gn mine 7 draws 69k; all 73 284k
+pvB 7s h68n mine 8 draws 66k; all 71 333k
+pvB 9s h49 mine 6 draws 61k; all 61 313k
+pvB 11s h99n mine 8 draws 81k; all 61 241k
+pvB 12s h65n mine 17 draws 102k; all 86 374k
+pvB 14s w mine 15 draws 81k; all 86 310k
+pvB 16s wn mine 15 draws 81k; all 85 314k
+pvB 17s no errors

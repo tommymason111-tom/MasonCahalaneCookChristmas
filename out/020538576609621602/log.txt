@@ -1,0 +1,2 @@
+mOtewkes 9s NEW SAYS sharper: strips could not be checked
+mOtewkes 24s NEW 90 doors, 339 boxes to walk round, shadow {"skips":30,"draws":71,"house":24,"still":107,"moving":25,"swaps":115,"copies":8}; trying 0 to 18, 1 times each
