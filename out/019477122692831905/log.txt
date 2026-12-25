@@ -9,3 +9,16 @@ r_next2 27s    choosing: 152 pictures, gap middle 22 1in20 54 worst 162, over 50
 r_next2 27s    lights: 464 pictures, gap middle 24 1in20 77 worst 164, over 50: 70 over 100: 12; own middle 1.0
 r_next2 27s    house: 77 pictures, gap middle 34 1in20 78 worst 94, over 50: 12 over 100: 0; own middle 15.8
 r_next2 27s    own in the house, each half second: 22.3 22.8 14.2 12.0 12.7 15.8
+r_next2 48s tommy:tewkes:roam: button at 3 s, title 0 ms, last card at 3633; IN 11283 ms after the last card, 8 there
+r_next2 48s    TITLE: 2 ms, fair 2 (ran 3, stood in line 0; graphics ran 0, in line 0)
+r_next2 48s    CARDS: 3792 ms, fair 2840 (ran 1587, stood in line 952; graphics ran 2287, in line 1721)
+r_next2 48s    AFTER THE LAST: 11261 ms, fair 9447 (ran 5425, stood in line 1814; graphics ran 9398, in line 7512)
+r_next2 48s    FIRST SECONDS: 3096 ms, fair 2727 (ran 1618, stood in line 369; graphics ran 1583, in line 1013)
+r_next2 48s    134 shaders; ease 
+r_next2 48s    marks: menu-done -2714, models-in -2707, hall -2550, hall-made -2315, level -996, hall-hands -839, hall-up -200, vr-click 12, vr-session 15, hall-all 128, level 2483, level 3223, go 3347, level 3881, atlas 5801, spawns 5887, photos 5968, light 6455, warmup 6455, warm-tex 7813, warm-refl 8855, warm-geo 8856, warm-frame 9532, ready 9552, family 9564, in-lisa 9565, in-joan 9760, in-charli 10205, in-karen 10626, in-paul 10810, in-michael 11223, in-sophie 11323, in-jimmy 11711, photos-late 12071, details 12072, all-in 12079, ready 12080, left-done 13107, walls 13215, sent 13583, rehearsed 14809, vr-frame 14813
+r_next2 48s    choosing: 172 pictures, gap middle 19 1in20 43 worst 94, over 50: 5 over 100: 0; own middle 1.3
+r_next2 48s    lights: 448 pictures, gap middle 21 1in20 49 worst 122, over 50: 22 over 100: 2; own middle 1.0
+r_next2 48s    house: 92 pictures, gap middle 30 1in20 54 worst 87, over 50: 7 over 100: 0; own middle 13.6
+r_next2 48s    own in the house, each half second: 14.6 16.4 16.7 11.5 11.8 13.4
+r_next2 49s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
