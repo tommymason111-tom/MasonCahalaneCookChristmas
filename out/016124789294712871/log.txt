@@ -1,0 +1,3 @@
+dn3_vr 19s SAYS sharper: strips could not be checked
+dn3_vr 20s SAYS sharper: strips could not be checked
+dn3_vr 30s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":11951}
