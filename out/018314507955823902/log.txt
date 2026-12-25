@@ -1,2 +1,4 @@
 XSV 16s [false,"eyeY","1.750",[true,1],[true,5],[true,10],1,true,"1.58","eyeY","1.750"]
 XSV 37s ["card",true,true]
+XSV 101s [1,1,0]
+XSV 101s pie ready [0,21,true,"{\"sc\":1,\"rs\":1,\"eye\":1.6,\"near\":0.05,\"eyes\":[\"1,1,0.05\",\"1,1,0.05\"],\"user\":[1,1],\"own\":[],\"ng\":false,\"st\":true,\"rush\":{\"voice\":1,\"beat\":1,\"giant\":1},\"hop\":0,\"lift\":0}"]
