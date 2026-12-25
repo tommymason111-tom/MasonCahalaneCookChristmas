@@ -1,0 +1,8 @@
+sf_vr 70s paul aimed at paul on the line true took true
+sf_vr 86s  swung: off their feet grabbed line 4.3 m off, fastest 16.5
+sf_vr 86s  let go: speed 2.8 state ko
+sf_vr 93s  landed 2.7 m off, went up to 4.4 now at 12.4 1.2 14.5 floor 0.0 state recover
+sf_vr 101s  up again walk anim after 9.0 at 9.0 12.0 was at 9.0 12.0 waiting to go home 0 said: Put me DOWN! I'm a big man! / KAAAAREN— / Landed on my wallet. Lucky. There's nothing in it.
+sf_vr 102s joan aimed at joan on the line true took true
+sf_vr 105s  swung: off their feet idle line 4.7 m off, fastest 2.3
+sf_vr 105s  let go: speed 0.0 state idle
