@@ -1,9 +1,0 @@
-fc_4 12s console sharper: strips could not be checked
-fc_4 14s console sharper: strips could not be checked
-fc_4 21s up {"state":"here","ms":9413,"worst":15.3,"over40":0,"head":1.62}
-fc_4 40s away {"geo":501,"tex":364,"objs":3852,"doors":57,"items":0} {"st":"here","M":false,"H":true,"own":[false,false]}
-fc_4 41s back here hands true
-fc_4 60s away again {"geo":501,"tex":367,"objs":3852,"doors":57,"items":0}
-fc_4 60s times {"worst":15.3,"over40":0,"n":5157}
-fc_4 60s PROBLEMS 3 warning sharper: strips could not be checked
-   tex went up: 364 to 367
