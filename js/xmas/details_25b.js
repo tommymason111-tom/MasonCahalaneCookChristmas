@@ -13,6 +13,8 @@
 //  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
 import * as things from '../things.js';
+import { part } from '../geo.js';
+import { Lot } from './lot.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
 import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, inZone, coffeeTable, anchorsOf } from './details_find.js';
@@ -228,28 +230,29 @@ function windChimes(D) {
   if (!spot) return 'nowhere on the deck to hang them';
   if (bracket) { const b = D.builder(), ry = Math.atan2(bracket.nx, bracket.nz); b.box(0.06, 0.1, 0.012, 0, 0, 0.006, 0x1a1a1a); b.box(0.012, 0.012, 0.44, 0, 0.0, 0.22, 0x1a1a1a); b.geo(new THREE.TorusGeometry(0.03, 0.006, 5, 10, Math.PI), 0x1a1a1a, [0, -0.03, 0.42], [0, Math.PI / 2, 0]); put(D, b, bracket.x, spot.y, bracket.z, ry); spot.y -= 0.06; }
   // the chime: a wooden top, six silver tubes of different lengths on cords, a striker and a wind sail
-  const top = new THREE.Group(); top.position.set(spot.x, spot.y, spot.z); D.scene.add(top);
-  const one = (list) => { const b = D.builder(); for (const [g, c, p, r = [0, 0, 0]] of list) b.geo(g, c, p, r); return b.mesh(D.atlas); };
-  const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6;
-  top.add(real ? things.build('chime-top') : one([[new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]], [new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0]]]));
-  const tubes = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, L = real ? 0.352 * [0.9, 0.85, 0.94, 0.8, 1][i] : 0.22 + i * 0.045, piv = new THREE.Group(); piv.position.set(Math.cos(a) * 0.055, -0.14, Math.sin(a) * 0.055); top.add(piv);
-    if (real) { const t = things.build('chime-tube'); t.rotation.y = Math.PI / 2 - a; t.scale.y = L / 0.352; piv.add(t); } else piv.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]], [new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0]]])); tubes.push({ piv, a, ph: Math.random() * 6, vx: 0, vz: 0, rx: 0, rz: 0 }); }
-  const strk = new THREE.Group(); strk.position.y = -0.14; top.add(strk);
-  if (real) { const c = things.build('chime-striker'); c.position.y = -0.211; strk.add(c, things.build('chime-sail')); } else strk.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]], [new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]], [new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]], [new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0]]]));
-  top.traverse(o => { o.userData.details = true; });
+  // (all one shape, one thing to draw, and not drawn at all from further off than you'd see them: lot.js)
+  const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6, at = new THREE.Vector3(spot.x, spot.y, spot.z), lot = new Lot(D.scene, 'the wind chimes', 24, real ? things.parts('chime-top')[0][1] : undefined);
+  const got = (id, f) => { const g = things.parts(id)[0][0].clone(); if (f) f(g); return g; };
+  lot.add(real ? [got('chime-top')] : [part(new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]), part(new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0])], at.x, at.y, at.z);
+  const tubes = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, L = real ? 0.352 * [0.9, 0.85, 0.94, 0.8, 1][i] : 0.22 + i * 0.045;
+    const p = lot.add(real ? [got('chime-tube', (g) => { g.scale(1, L / 0.352, 1); g.rotateY(Math.PI / 2 - a); })] : [part(new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]), part(new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0])], at.x + Math.cos(a) * 0.055, at.y - 0.14, at.z + Math.sin(a) * 0.055);
+    tubes.push({ p, a, vx: 0, vz: 0, rx: 0, rz: 0 }); }
+  const strk = lot.add(real ? [got('chime-striker', (g) => g.translate(0, -0.211, 0)), got('chime-sail')] : [part(new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]), part(new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]), part(new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]), part(new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0])], at.x, at.y - 0.14, at.z);
+  lot.build(); D.chimes = { at, lot, push(x, z) { svx += x; svz += z; } }; const E = new THREE.Euler(), q = new THREE.Quaternion(), turn = (p, x, z) => lot.turn(p, q.setFromEuler(E.set(x, 0, z))); let lookT = 0;      // (push: a hand through them, moving_bits.js)
   let gust = 0, gT = 3, sx = 0, sz = 0, svx = 0, svz = 0, cool = 0;
   D.tick((dt) => {
+    if ((lookT -= dt) < 0) { lookT = 0.3; lot.look(D.cam); } if (!lot.mesh.visible) return; const by = D.near(at, 9);      // (from further off nobody can see them stir)
     if ((gT -= dt) < 0) { gT = 2 + Math.random() * 6; gust = 0.4 + Math.random() * 1.1; } gust *= Math.exp(-dt * 0.6);
     const wx = D.wind.x * (0.3 + gust) + Math.sin(D.t * 1.3) * 0.1, wz = D.wind.z * (0.3 + gust) + Math.cos(D.t * 1.1) * 0.1;
     // the striker (light, with its sail: the wind catches it), the tubes (heavy pendulums)
-    svx += (wx * 2.5 - sx * 18) * dt; svz += (wz * 2.5 - sz * 18) * dt; svx *= Math.exp(-dt * 1.2); svz *= Math.exp(-dt * 1.2); sx += svx * dt; sz += svz * dt; strk.rotation.set(sz, 0, -sx);
+    svx += (wx * 2.5 - sx * 18) * dt; svz += (wz * 2.5 - sz * 18) * dt; svx *= Math.exp(-dt * 1.2); svz *= Math.exp(-dt * 1.2); sx += svx * dt; sz += svz * dt; if (by) turn(strk, sz, -sx);
     let hit = false;
-    for (const t of tubes) { t.vx += (wx * 0.6 - t.rx * 28) * dt; t.vz += (wz * 0.6 - t.rz * 28) * dt; t.vx *= Math.exp(-dt * 0.8); t.vz *= Math.exp(-dt * 0.8); t.rx += t.vx * dt; t.rz += t.vz * dt; t.piv.rotation.set(t.rz, 0, -t.rx);
+    for (const t of tubes) { t.vx += (wx * 0.6 - t.rx * 28) * dt; t.vz += (wz * 0.6 - t.rz * 28) * dt; t.vx *= Math.exp(-dt * 0.8); t.vz *= Math.exp(-dt * 0.8); t.rx += t.vx * dt; t.rz += t.vz * dt; if (by) turn(t.p, t.rz, -t.rx);
       // the striker disc swinging out to this tube
       const ox = Math.sin(sx) * 0.2, oz = Math.sin(sz) * 0.2, tx = Math.cos(t.a) * 0.055 + Math.sin(t.rx) * 0.1, tz = Math.sin(t.a) * 0.055 + Math.sin(t.rz) * 0.1;
       if (Math.hypot(ox - tx, oz - tz) < 0.04 && cool <= 0) { hit = true; t.vx += svx * 0.5; t.vz += svz * 0.5; } }
-    cool -= dt; if (hit) { cool = 0.25; svx *= -0.5; svz *= -0.5; D.snd('windchime', top.position, 0.45); }
-  }, top.position, 22);
+    cool -= dt; if (hit) { cool = 0.25; svx *= -0.5; svz *= -0.5; D.snd('windchime', at, 0.45); }
+  });
   return true;
 }
 
