@@ -1,0 +1,14 @@
+vcn 17s tommy:tewkes:roam (got ready: sandybay): IN after 7.2 s, 8 there; 0 shaders
+vcn 17s    bulbs: 0:0 596:0.3 827:0.42 1216:0.6 5719:0.72 5741:0.85 5813:0.95 7010:1
+vcn 17s    atlas 539 | spawns 648 | photos 673 | light 1182 | warmup 1183 | family-ahead 1183 | details 1184 | warm-tex 3765 | warm-refl 4824 | warm-geo 5248 | warm-frame 5699 | made 5706 | waiting 5706 | chosen 5706 | family 5707 | in-joan 5707 | in-lisa 5710 | in-charli 5711 | in-karen 5712 | in-paul 5713 | in-michael 5719 | in-sophie 5729 | in-jimmy 5729 | photos-late 5730 | all-in 5742 | ready 5743 | ready 5752 | left-done 5802 | walls 5916 | sent 6117 | nearly 7141 | rehearsed 7141 | vr-frame 7149
+vcn 20s    3 s later: 8 there, all in: true
+vcn 21s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:44397/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:44397/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhost:44397/js/
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:44397/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:44397/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:44397/js/pace.
