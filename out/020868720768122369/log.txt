@@ -1,7 +1,0 @@
-SKYs1 50s in sunny xr true
-SKYs1 50s open sunny kit true smash true
-SKYs1 51s sun 0.95
-SKYs1 52s flying {"pos":[-10.11,7.77,-2.74],"sp":22.41,"under":4.37,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":21,"rig":7.77,"rot":[0,0]} fist [true,true]
-SKYs1 54s down after 7.5 {"pos":[-33.02,0,5.85],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":18,"rig":0,"rot":[0,0]}
-SKYs1 54s off {"on":null,"own":false,"stride":1,"vis":false,"rig":0}
-SKYs1 54s no errors
