@@ -1,0 +1,2 @@
+CTV1 14s SAYS sharper: strips could not be checked
+CTV1 26s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":12580}
