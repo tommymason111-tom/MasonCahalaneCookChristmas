@@ -1,0 +1,16 @@
+V1v 33s packs asked for before anybody's about: 0
+V1v 49s sound: running
+V1v 49s ok  4 in: hettie maureen dot pam
+V1v 49s ok  packs here: hettie maureen dot pam, 1.36 MB
+V1v 49s ok  24 lines spoken
+V1v 49s ok  from saying it to hearing it (ms): middle 11, longest 118
+V1v 49s ok  hit by a car in the middle of it: was talking true, and after false
+V1v 49s ok  and once they're up: That's not first class, you arse! (state ko)
+V1v 49s     slapped: ouch_ow:w_ow1 > ouch_wah:w_wah > said_maureen, the words 8 ms on: Oh, you fucking little RASCAL!
+V1v 49s     hettie told to say "Good as new. Bit of a squeak in the knee.": "I'm back! Had a sit down and a cup of tea."
+V1v 49s     hettie told to say "Who ordered the FIREWORKS?": "Well! THAT blew the cobwebs out!"
+V1v 49s     hettie told to say "OW! That STINGS!": "Oi! That's my good cardigan!"
+V1v 49s ok  7 told to talk at once: 1 heard (whoever's within 16 m), longest gap between pictures 75 ms
+V1v 49s NOT everybody gone: 1 packs kept, 0 talking
+V1v 49s packs fetched: 17 
+V1v 49s PROBLEMS 1 everybody gone: 1 packs kept, 0 talking
