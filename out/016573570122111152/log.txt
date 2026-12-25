@@ -1,0 +1,19 @@
+fe_d 17s console sharper: strips could not be checked
+fe_d 31s up {"state":"here","ms":15049,"worst":21.5,"over40":0,"head":1.62}
+fe_d 33s tea 0 glass | Get a cup and saucer |  hand |  
+fe_d 35s tea 1 drop | Open the red tea tin |  hand |  
+fe_d 35s tea 1  | Pop it in the cup | auto  | teabag (waiting)
+fe_d 37s tea 2 hot | Pick up the cup |  hand |  
+fe_d 37s tea 2  | Press the blue button | auto  |  (waiting)
+fe_d 37s tea 2  | Mind, it's hot | auto  |  (waiting)
+fe_d 40s tea 2 hot | Pick up the cup |  hand |  
+fe_d 42s tea 3 stir | Pick up the spoon |  hand |  
+fe_d 42s tea 3  | Give the teabag a squash | auto  | spoon (waiting)
+fe_d 45s tea 4 pour | Pick up the milk |  hand |  
+fe_d 45s tea 4  | Pour it into the cup | auto  | milk (waiting)
+fe_d 47s tea 5 drop | Pick up the spoon |  hand |  
+fe_d 47s tea 5  | Tip it into the cup | auto  | sugarspoon (waiting)
+fe_d 49s tea 5 stir | Pick up the spoon |  hand |  
+fe_d 49s tea 5  | Stir it round | auto  | spoon (waiting)
+fe_d 50s tea 6  | There you are: a cup of tea! | auto  |  (waiting)
+fe_d 51s tea EASY {"made":true,"secs":31,"full":0.77,"on":[],"cubes":0,"held":[null,"barDrink_w41"],"worst":20.6}

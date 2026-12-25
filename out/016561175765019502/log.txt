@@ -1,1 +1,12 @@
 fz_13 19s console sharper: strips could not be checked
+fz_13 32s up {"state":"here","ms":14106,"worst":40.1,"over40":1,"head":1.62}
+fz_13 34s shirley off the menu: shirley
+fz_13 45s shirley made {"held":true,"stick":true,"full":0.99,"s":"right"}
+fz_13 49s drunk {"lev":[0.99,0.99,0.99],"dead":true,"done":0,"held":false}
+fz_13 50s shirley off the menu: shirley
+fz_13 61s shirley made {"held":true,"stick":true,"full":0.99,"s":"right"}
+fz_13 62s handed over {"to":"Cyril","d":4,"held":false,"done":1}
+fz_13 63s gandt off the menu: gandt
+fz_13 74s gandt made {"held":true,"stick":true,"full":0.83,"s":"left"}
+fz_13 75s put down with a click {"held":false,"at":[3.989,1.07,-2.502],"stick":false}
+fz_13 75s PROBLEMS 1 warning sharper: strips could not be checked
