@@ -1,0 +1,5 @@
+sandybay 16s SAYS sharper: strips could not be checked
+sandybay 36s old in 141 shaders, quality medium, headset true, version 2.121.0
+sandybay 36s old opened after 35.6 s
+sandybay 56s old FIRST 20 s, turning pictures 701 usual 14.4 one in 20 24.8 one in 100 29.0 worst 58 40 37 over 13.9 54.2% over 25 34 | gaps one in 100 60.1 worst 77
+sandybay 76s old GARDEN 20 s, turning pictures 801 usual 11.7 one in 20 20.8 one in 100 25.7 worst 35 34 33 over 13.9 31.3% over 25 12 | gaps one in 100 56.0 worst 76
