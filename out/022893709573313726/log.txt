@@ -1,2 +1,4 @@
 crw5 12s SAYS sharper: strips could not be checked
 crw5 78s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"4.3","first bad guy":"4.4","army":"35.8","five":"36.3"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 0; the 20 s after: 1395 pictures, over 25 ms 36, over 40 1, worst 53; before it: 669, 34, 4; pictures 3685, usual 5.2 one in 100 20.1
+crw5 137s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"3.2","first bad guy":"3.3","army":"7.5","five":"7.9"}; now 7 bad, round run, broke false, warmed going, stages files 0, mighty 0, bad guys 23437; the 20 s after: 1476 pictures, over 25 ms 41, over 40 4, worst 59; before it: 775, 12, 1; pictures 2669, usual 5.8 one in 100 20.9
+crw5 137s PROBLEMS 1 warning sharper: strips could not be checked
