@@ -1,1 +1,5 @@
 tw0 47s run: 1
+tw0 66s lounge_a draws 253 triangles 595037 listed 510
+tw0 69s lounge_b draws 261 triangles 655992 listed 526
+tw0 71s lounge_c draws 297 triangles 719347 listed 598
+tw0 72s lounge_d draws 218 triangles 519184 listed 436
