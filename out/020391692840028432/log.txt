@@ -1,0 +1,2 @@
+SBsmi 26s {"ms":12.7,"ms2":9.7,"cast":"joan 6.3,1.9 | lisa 0.8,-0.3 | charli 4.1,0.7 | karen 1.3,1.2 | paul 0.3,0.6 | michael 5.4,-0.1 | sophie 2.3,-0.5 | jimmy 1.6,-0.0","extras":null,"again":8.5}
+SBsmi 26s PROBLEMS 1 warning sharper: strips could not be checked

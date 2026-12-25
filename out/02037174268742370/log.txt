@@ -1,0 +1,6 @@
+CSnout 36s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":16658}
+CSnout 51s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+CSnout 59s 
+folk ["dot stood -17.6,0.8,12.9","geoff stood -18.9,0.9,-0.2","olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.1,0.9,8.5","cyril sat 6.5,0.9,-6"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
