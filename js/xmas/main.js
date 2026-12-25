@@ -63,7 +63,7 @@ import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
-import { step, slowly, still, whenStill, another, feed, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, slowly, still, whenStill, another, feed, picture, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
@@ -850,8 +850,13 @@ const seen = (o, fn) => { fn(o); for (const c of o.children) if (c.visible) seen
 // (every picture a thing's got on, added to a set)
 const KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'], picsOf = (o, texs) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); for (const U of [m.uniforms, renderer.properties.has(m) && renderer.properties.get(m).uniforms]) if (U) for (const u in U) { const v = U[u] && U[u].value; if (v && v.isTexture) texs.add(v); } } return texs; };      // (and what's been worked into its shader: the park's ground, where the sun gets to)
 const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest) && !await numbersInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
+// (WHAT NOBODY CAN SEE YET. The headset's own cards (Y's, the comfort one, the surprises, the board at the end) and everybody's speech bubbles, still blank, were forty-odd megabytes of the hundred and fifty that went to the chip before
+//  the door would open. The cards are put by, and go up while you're still at the cards with everything else done, or a thin strip a picture once you've been in five seconds. Opened before that, one's simply sent as it's shown. A bubble's
+//  place on the chip is made when somebody first says something: paintaside.js)
+const PUTBY = new Set(), wearing = (o, texs) => { if (o.isSprite && !o.visible && o.userData.place) return; if (APP.ui && APP.ui.root && o.parent === APP.ui.root && !o.visible) { o.traverse(x => { const m = x.material; for (const q of m ? [].concat(m) : []) if (q && q.map && q.map.image instanceof HTMLCanvasElement && q.map.image.width * q.map.image.height > 60000) PUTBY.add(q.map); else if (q) picsOf(x, texs); }); return; } picsOf(o, texs); for (const c of o.children) wearing(c, texs); };
+async function putBy(on, rest) { for (const t of PUTBY) { if (!on()) return; PUTBY.delete(t); const p = renderer.properties.get(t); if (p.__webglTexture || !(t.version > 0)) continue; try { if (!await inStrips(renderer, t, rest, 0.3, 80000)) renderer.initTexture(t); } catch (e) { return; } await rest(); } }
 // (every picture the house has got on, a thing at a time: what's gone already isn't sent again)
-async function picsAhead(rest) { const gone = new Set(); for (const o of scene.children.slice()) { const texs = new Set(); o.traverse(x => picsOf(x, texs)); for (const t of texs) { if (gone.has(t)) continue; gone.add(t); if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead) return; if (full()) await rest(); } await step(); } }
+async function picsAhead(rest) { const gone = new Set(); for (const o of scene.children.slice()) { const texs = new Set(); wearing(o, texs); for (const t of texs) { if (gone.has(t)) continue; gone.add(t); if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead) return; if (full()) await rest(); } await step(); } }
 // (and its pictures: whoever's come in since they were all sent, and what they're carrying, and the last of the little details. One lot went thirteen megabytes at once, the first time it was drawn)
 async function sendPics(o, rest) { const texs = new Set(); seen(o, x => picsOf(x, texs)); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead || W.enough) return; if (full()) await rest(); } }
 async function sendShapes(o, draw, rest) {
@@ -950,6 +955,7 @@ async function spareTime() {
   const on = () => !W.dead && waiting() && APP.wait.choosing; await sleep(300);
   for (const c of cast) { if (!on()) return; if (c.rag.mesh) await shapeSoon(c.rag, step); }
   while (on() && boxNext(game)) await step();
+  await putBy(on, another);
   if (on() && driving && !driving.early) await driving.ahead();
   while (on() && !solid.done) { solid.tick(Math.min(1.5, SLICE())); await another(); }
   while (on() && solid.done && !floor.lay(Math.min(1.5, SLICE()), game)) await another();
@@ -980,7 +986,7 @@ async function warmUp(again = false) {
   const shapesGo = async () => { if (AHEAD) try { for (let i = 0; i < 400 && names(); i++) await feed(); } catch (e) { if (W.dead) throw e; console.warn('warm: names', e); } PM('warm-geo'); await drawAside(warmDraw, long, yieldF); PM('shapes-gone'); }, GEO = BESIDE ? shapesGo() : null; if (GEO) GEO.catch(() => {});      // (BESIDE: its shapes, and every way of drawing it, beside the last of its pictures)
   lp(87); PM('warm-tex'); if (PIX) await PIX;
   try { const texs = new Set();
-    scene.traverse(o => { picsOf(o, texs); });
+    if (BESIDE) wearing(scene, texs); else scene.traverse(o => { picsOf(o, texs); });
     if (scene.background && scene.background.isTexture) texs.add(scene.background);
     let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; if (hid() || W.early) await sendPic(t, yieldF); else try { renderer.initTexture(t); } catch (e) {} if (full() || performance.now() - t0 > (!hid() && !W.early ? 24 : hid() && W.early ? 4 : 8)) { await yieldF(); t0 = performance.now(); } }
   } catch (e) { console.warn('warm: textures', e); }
@@ -1272,7 +1278,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); if (PUTBY.size) calmly(() => putBy(() => !W.dead, picture), 200, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);

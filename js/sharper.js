@@ -67,9 +67,9 @@ void main() { vec2 uv = gl_FragCoord.xy / 64.0; float purple = 0.0, dark = 0.0, 
 // A BIG PAINTED PICTURE (a canvas: a photo wall, a sign), A STRIP AT A TIME. One can be 15 MB, and the chip took it all between two pictures of the hallway.
 // Its place is made first, empty, then each strip's copied into a little canvas and sent, one a rest. Says false if it isn't one (or it's small): send it as usual
 let strip = null;
-//   mb: how much at a time
-export async function inStrips(renderer, t, pace, mb = 2) {
-  const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (typeof HTMLCanvasElement === 'undefined' || !(c instanceof HTMLCanvasElement) || c.width * c.height < Math.min(786432, piece(1e9) / 4) || c.width > 4096 || c.height > 4096 || t.format !== THREE.RGBAFormat || t.type !== THREE.UnsignedByteType || t.isCubeTexture || P.get(t).__webglTexture || !t.source.dataReady || !t.version) return false;
+//   mb: how much at a time;  least: how many dots make it a big one
+export async function inStrips(renderer, t, pace, mb = 2, least = 786432) {
+  const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (typeof HTMLCanvasElement === 'undefined' || !(c instanceof HTMLCanvasElement) || c.width * c.height < Math.min(least, piece(1e9) / 4) || c.width > 4096 || c.height > 4096 || t.format !== THREE.RGBAFormat || t.type !== THREE.UnsignedByteType || t.isCubeTexture || P.get(t).__webglTexture || !t.source.dataReady || !t.version) return false;
   // (what's to be done once it's on the chip waits till it is: letting its canvas go (letgo.js), done as its empty place was made, would leave nothing to send)
   const v = t.version, W = c.width, H = c.height, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture; if (!at) return false;
   if (!strip) strip = document.createElement('canvas').getContext('2d'); const each = () => Math.max(16, Math.floor(piece(mb * 1048576) / 4 / W)), mine = () => P.get(t).__webglTexture === at && t.version === v;
