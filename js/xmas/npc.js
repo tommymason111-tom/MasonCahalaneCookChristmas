@@ -188,7 +188,7 @@ export class Neighbours {
 
   // ---------------------------------------------------------------- every picture
   update(dt) {
-    this.t += dt; const g = this.g, h = g.player.head, on = this.on; if ((this.due -= dt) <= 0) { this.speed = Math.hypot(h.x - this.was.x, h.z - this.was.z) / Math.max(0.1, 0.5 - this.due); this.was.copy(h); this.due = 0.5; this.think(h); } if (this.party) this.party.update(dt, h); if (!on.length && !this.all.length) return;
+    this.t += dt; const g = this.g, h = g.player.head, on = this.on; if ((this.due -= dt) <= 0) { this.speed = Math.hypot(h.x - this.was.x, h.z - this.was.z) / Math.max(0.1, 0.5 - this.due); this.was.copy(h); this.due = 0.5; this.think(h); } if (this.party) this.party.update(dt, h); if (this.porch) this.porch.update(dt, h); if (!on.length && !this.all.length) return;
     // (them and the family together, for whatever can be done to anybody: hits, slaps, taps, grabs)
     const A = this.all; let n = 0; for (const c of g.cast) A[n++] = c; for (const c of on) if (c.faded >= 1 && c.fadeTo >= 1) A[n++] = c; A.length = on.length ? n : 0; if (on.length) { if (g.player.cast === g.cast) g.player.cast = A; } else if (g.player.cast === A) g.player.cast = g.cast; if (!on.length) return;
     const G = g.dream && g.dream.guns, shots = G ? G.fired | 0 : 0; if (shots > this.shots) this.bang(h); this.shots = shots;      // (the secret bit: they jump at it)
@@ -207,6 +207,7 @@ export class Neighbours {
     const club = R.park && R.park.club, inClub = !!(club && club.near && club.inside(h.x, h.z)), W = this.walkers, B = this.party, most = B && B.C && B.C.on && inClub ? (this.lite ? 2 : 5) : (this.lite ? inClub || W && !(g.dream && g.dream.on) ? 6 : 5 : W ? 12 : 9); _L.length = 0; if (W) W.think(h);
     if (this.kept.length) this.returns(h, inClub);
     if (!B && !this.partyAsked && R.park && R.placeId !== 'tewkes' && Math.hypot(h.x - CLUB.x, h.z - CLUB.z) < 125) { this.partyAsked = true; import('./club_busy.js').then(m => { if (LIVE === this) this.party = new m.BusyClub(this); }).catch(e => console.warn('the clubhouse crowd', e)); }      // (the clubhouse, packed: club_busy.js)
+    if (!this.porchAsked && R.park && R.placeId !== 'tewkes') { this.porchAsked = true; import('./folk/out.js').then(m => { if (LIVE === this) this.porch = new m.Out(this); }).catch(e => console.warn('the porches', e)); }      // (out on their porches, and going round the park: folk/out.js)
     for (const w of this.who) { const s = w.spot, c = w.c; if (c && (c.kept || c.leaving)) continue; if (s.club && B && B.has(w.P.id)) { if (c) c.fadeTo = 0; continue; } w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : s.first || 0); if (w.out) { if (w.rest) { if (c && !c.down) c.fadeTo = 0; continue; } if (!inClub) w.d = Math.min(w.d, 14); } if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
       if (c) { const d = w.out ? 0 : Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
       else if (!w.about || w.wait > 0 || w.d > (s.club ? 26 : IN) || (w.out && s.x > 9e5) || (s.club && !(club && club.near && club.inside(s.x, s.z)))) continue; let i = 0; while (_L[i] && _L[i].d - (_L[i].c ? 4 : 0) <= w.d - (c ? 4 : 0)) i++; _L.splice(i, 0, w); }
@@ -252,7 +253,7 @@ export class Neighbours {
   // (you've been indoors a while: everybody outside's let go. Not anybody you've brought in with you)
   tidy(R) { this.run = {}; this.busy = null; while (this.kept.length) this.drop1(this.kept[0]); for (let i = this.on.length - 1; i >= 0; i--) { const c = this.on[i]; if (!c.down && !R.indoors(c.pos.x, c.pos.z)) this.drop1(c); } for (const m of [...this.shapes.keys()]) this.release(m); }
   clear() { this.run = {}; this.busy = null; while (this.kept.length) this.drop1(this.kept[0]); while (this.on.length) this.drop1(this.on[0]); for (const m of [...this.shapes.keys()]) this.release(m); this.all.length = 0; const p = this.g.player; if (p.cast === this.all) p.cast = this.g.cast; }
-  dispose() { if (this.party) this.party.dispose(); this.party = null; this.clear(); if (LIVE === this) LIVE = null; }
+  dispose() { if (this.party) this.party.dispose(); this.party = null; if (this.porch) this.porch.dispose(); this.porch = null; this.clear(); if (LIVE === this) LIVE = null; }
   // how much of each is drawn: only the nearest in full (the police's own sums: folk.js)
   levels() {
     this.lodDue = 0.2; const cam = this.g.camera.getWorldPosition(_a), big = !this.lite, k = big ? 2.2 : 1, most = big ? 400000 : 100000; _L.length = 0; for (const c of this.on) if (c.far) { c.off2 = cam.distanceTo(c.pos); let i = 0; while (_L[i] && _L[i].off2 < c.off2) i++; _L.splice(i, 0, c); } let sum = 0; const n = (c) => c.far[c.want].index.count / 3;
@@ -291,11 +292,11 @@ export class Neighbours {
   facing(c, h) { const f = this.g.player.fwd, x = c.pos.x - h.x, z = c.pos.z - h.z; return (x * f.x + z * f.z) / ((Math.hypot(x, z) || 1) * (Math.hypot(f.x, f.z) || 1)); }
   // ---- something's happened to one of them: remembered, and the others have something to say about it
   happened(n, c) {
-    if (this.party && (n === 'hit' || n === 'flung')) this.party.hurt(c); const M = c.mem; if (n === 'hit' || n === 'flung') { M.sore = Math.min(3, M.sore + 1); M.soreT = this.t; M.warned = false; c.met = c.met || this.t; if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; if (n === 'hit' && !(this.t - (this.oiT || -99) > 7)) return; if (n === 'hit' && c.state !== 'ko' && Math.random() < 0.6) return;
+    if (n === 'hit' || n === 'flung') { if (this.party) this.party.hurt(c); if (this.porch) this.porch.hurt(c); } const M = c.mem; if (n === 'hit' || n === 'flung') { M.sore = Math.min(3, M.sore + 1); M.soreT = this.t; M.warned = false; c.met = c.met || this.t; if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; if (n === 'hit' && !(this.t - (this.oiT || -99) > 7)) return; if (n === 'hit' && c.state !== 'ko' && Math.random() < 0.6) return;
       let b = null, bd = 8; for (const o of this.on) { if (o === c || o.down || o.faded < 1) continue; const d = o.pos.distanceTo(c.pos); if (d < bd) { bd = d; b = o; } if (d < 8) this.look(o, c.pos, 3); } if (b) { this.oiT = this.t; this.later(0.7, () => { if (!b.gone && !b.down && b.speak('oi', 4, c.name)) { this.quiet = 3; b.jumpT = Math.max(b.jumpT, 0.35); } }); } } }
   later(s, f) { (this.soon || (this.soon = [])).push({ t: this.t + s, f }); }
   // a bang: everybody near it jumps
-  bang(at, loud = 1) { if (this.t - (this.bangT || -9) < 1.1) return; this.bangT = this.t; if (this.party) this.party.bang(at); this.scare = 3; let said = false; for (const c of this.on) { if (c.down || c.faded < 1 || at && c.pos.distanceTo(at) > 26 * loud) continue; c.jumpT = 0.5; if (at) this.look(c, at.clone(), 2.4); if (!said && c.speakT <= 0 && this.t - (this.bangSaid || -99) > 6 && c.speak('bang', 3)) { said = true; this.bangSaid = this.t; } } }
+  bang(at, loud = 1) { if (this.t - (this.bangT || -9) < 1.1) return; this.bangT = this.t; if (this.party) this.party.bang(at); if (this.porch) this.porch.bang(at); this.scare = 3; let said = false; for (const c of this.on) { if (c.down || c.faded < 1 || at && c.pos.distanceTo(at) > 26 * loud) continue; c.jumpT = 0.5; if (at) this.look(c, at.clone(), 2.4); if (!said && c.speakT <= 0 && this.t - (this.bangSaid || -99) > 6 && c.speak('bang', 3)) { said = true; this.bangSaid = this.t; } } }
 
   // ---------------------------------------------------------------- HANDED THINGS
   held() { const p = this.g.player; if (p.flatMode) return p.flatHolder && p.flatHolder.held || null; for (const h of p.hands) if (h.held && h.held.def) return h.held; return null; }
