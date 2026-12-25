@@ -47,7 +47,7 @@ export function regions(G) { let R = REGION.get(G); if (R !== undefined) return 
   if (a && a.itemSize > 3) { R = new Uint8Array(a.count); for (let i = 0; i < a.count; i++) { R[i] = Math.round(a.getW(i) * 8); a.setW(i, 0); } }      // (and wiped, once read: to the ragdoll that number's how bare a leg is)
   REGION.set(G, R); return R; }
 export function colours(R, dye, n) { const c = new Uint8Array(n * 4), k = new THREE.Color(), by = PIECE.map((p, i) => { const h = i && dye[p]; if (!h) return [191, 191, 191, 0]; k.set(h); return [Math.sqrt(k.r) * 255, Math.sqrt(k.g) * 255, Math.sqrt(k.b) * 255, (i === 1 || i === 6) && dye.white ? 255 : 0]; });
-  for (let i = 0; i < n; i++) c.set(by[R[i]] || by[0], i * 4); return new THREE.BufferAttribute(c, 4, true); }
+  for (let i = 0, o = 0; i < n; i++, o += 4) { const q = by[R[i]] || by[0]; c[o] = q[0]; c[o + 1] = q[1]; c[o + 2] = q[2]; c[o + 3] = q[3]; } return new THREE.BufferAttribute(c, 4, true); }
 const DYE = `{ vec3 dk = vColor.rgb * vColor.rgb * ${(1 / PALE).toFixed(3)}; diffuseColor.rgb = mix( diffuseColor.rgb * dk, diffuseColor.rgb, vColor.a * smoothstep( 0.66, 0.8, diffuseColor.g ) ); }`;      // (vColor.a: a pattern knitted in white stays white)
 export function dyed(m) { const was = m.onBeforeCompile, key = m.customProgramCacheKey.call(m); m.vertexColors = true; m.onBeforeCompile = function (s, r) { was.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', DYE); }; m.customProgramCacheKey = () => key + '|neighbours'; return m; }
 
