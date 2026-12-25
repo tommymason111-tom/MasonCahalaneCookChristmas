@@ -120,8 +120,9 @@ export class Round {
     this.at.set(e.x + Math.sin(b.a) * Math.cos(el) * AWAY, e.y + Math.sin(el) * AWAY, e.z + Math.cos(b.a) * Math.cos(el) * AWAY); this.turn.setFromRotationMatrix(_m.lookAt(e, this.at, UP)); rig.updateMatrixWorld(true); rig.worldToLocal(this.at); this.turn.premultiply(rig.getWorldQuaternion(_q).invert()); this.fit = this.roomK = b.k; this.lookT = 0.25; }
   carry(dt) {
     const H0 = this.H, P = this.P, p = H0.g.player, e = p.head, rig = p.rig; rig.updateMatrixWorld(true); _p.copy(this.at); rig.localToWorld(_p); _a.subVectors(_p, e); const d = _a.length() || 1, flat = Math.hypot(_a.x, _a.z) || 1e-3;
-    // (he's walked off from it, or turned right away: it comes round in front of him again)
-    if (d > 2.7 || d < 0.3 || _a.dot(p.fwd) / d < 0.1) { if ((this.offT += dt) > 1) { this.offT = 0; this.k = 0; this.place(); this.carry(0); return; } } else this.offT = 0;
+    // (he's walked off from it, turned right away, or sat up from lying down so it's side on to him: it comes round in front of him again)
+    const face = -_b.set(0, 0, 1).applyQuaternion(this.turn).applyQuaternion(rig.getWorldQuaternion(_q)).dot(_a) / d;
+    if (d > 2.7 || d < 0.3 || face < 0.8 || _a.dot(p.fwd) / d < 0.1) { if ((this.offT += dt) > 1) { this.offT = 0; this.k = 0; this.place(); this.carry(0); return; } } else this.offT = 0;
     // (something solid between him and it: it's that much nearer, and smaller, so it looks just the same)
     const dx = _a.x / flat, dz = _a.z / flat, el = Math.atan2(_a.y, flat), x = _a.x, y = _a.y, z = _a.z; if ((this.lookT -= dt) <= 0) { this.lookT = 0.2; this.roomK = this.room(dx, dz, el); } this.fit = this.roomK < this.fit ? this.roomK : this.fit + (this.roomK - this.fit) * Math.min(1, dt * 3);
     P.root.position.set(e.x + x * this.fit, e.y + y * this.fit, e.z + z * this.fit); const g = H0.body.floor(P.root.position.x, P.root.position.z) + 0.04 + HH * this.fit; if (P.root.position.y < g) P.root.position.y = g; P.root.quaternion.copy(rig.getWorldQuaternion(_q)).multiply(this.turn); this.k = Math.min(1, this.k + dt * 5); const q = this.k * this.k * (3 - 2 * this.k); P.root.scale.setScalar(BIG * this.fit * (0.6 + 0.4 * q)); P.card.material.opacity = q; for (const t of P.things) t.no.material.opacity = q; P.root.updateMatrixWorld(true); }
