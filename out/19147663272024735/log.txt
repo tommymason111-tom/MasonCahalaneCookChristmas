@@ -1,8 +1,0 @@
-fbk1 0s python there after 0 s, cores 4
-fbk1 46s 
-fbk1 46s back fire-tewkes.npz 60252
-fbk1 46s back fire-tewkes_c.png 379599
-fbk1 46s back fire-tewkes_n.png 404001
-fbk1 46s back v_fire-tewkes.png 69196
-fbk1 46s done in 46 s
-fbk1 46s no errors
