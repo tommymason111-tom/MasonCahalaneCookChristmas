@@ -34,12 +34,12 @@ export default class SunHero {
   release(h, k) { this.X.release(h, k); if (k === 'trigger') this.let(h); }
   button(id, down) {
     if (id === 'fly') { if (down && this.flat) { this.H.say('empty'); return false; } return this.F.button(down); } if (id === 'charge' || id === 'beam') { this.btn[id] = down; return true; }
-    if (id === 'throw') { if (!down) return true; if (this.flat || !this.pay(COST.ball)) { this.H.say('empty'); return false; } const h = this.H.hands[1]; this.lob(_a.copy(h.palm), _v.copy(this.H.look).multiplyScalar(17).add(_b.set(0, 1.4, 0)), 1); return true; } if (this.flat) { if (down) this.H.say('empty'); return false; } return this.X.button(id, down); }
+    if (id === 'throw') { if (!down) return true; if (this.flat || !this.pay(COST.ball)) { this.H.say('empty'); return false; } const h = this.H.hands[1]; this.S.arms.jab(); this.lob(_a.copy(h.palm), _v.copy(this.H.look).multiplyScalar(17).add(_b.set(0, 1.4, 0)), 1); return true; } if (this.flat) { if (down) this.H.say('empty'); return false; } return this.X.button(id, down); }
   pay(n) { if (this.E < n * 0.5) return false; this.add(-n); return true; }
   add(n) { this.E = clamp(this.E + n, 0, FULL); }
 
   update(dt) {
-    const H = this.H, S = this.S; this.charge(dt); if (!this.flat || this.F.held) this.F.update(dt); else { this.F.on = false; this.F.update(dt); } if (!this.flat) this.X.update(dt, this.F); this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
+    const H = this.H, S = this.S; this.charge(dt); if (!this.flat || this.F.held) this.F.update(dt); else { this.F.on = false; this.F.update(dt); } if (!this.flat) this.X.update(dt, this.F); const A = this.F.on && !this.F.hover, Q = this.charging ? 'sky' : this.beaming ? 'palm' : null; S.arms.want(A && this.F.two ? 'fist' : A ? null : Q, A ? 'fist' : Q); if (!H.xr) for (const h of H.hands) if (S.arms.k[h.i] > 0.5) S.arms.palm(h.i, h.palm); this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
   // ---------------------------------------------------------------- filling up, and running out
   charge(dt) {
     const H = this.H, S = this.S, xr = H.xr, [l, r] = H.hands, out = this.T.out(H.body.pos.x, H.body.pos.z); let on = this.btn.charge; if (xr) on = [l, r].every(h => h.here && !h.full && !h.trigger && !h.grip && !this.X.busy && h.dir.y > 0.55 && h.out > 0.35);

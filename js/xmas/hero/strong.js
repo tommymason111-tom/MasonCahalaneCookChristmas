@@ -6,7 +6,7 @@ import * as THREE from 'three';
 const V = () => new THREE.Vector3(), _d = V(), _v = V(), _p = V(), clamp = THREE.MathUtils.clamp, QUICK = 2.3;
 export const STRONG_MOVES = [
   { id: 'punch', name: 'PUNCH', key: 'G', how: { vr: 'Make a fist and punch it', phone: 'Go up to it and tap PUNCH', pc: 'Go up to it and press G' } },
-  { id: 'lift', name: 'LIFT AND THROW', key: 'H', short: 'LIFT', key: 'H', how: { vr: 'Reach for a car, squeeze both grips and lift. Swing and let go to throw it', phone: 'Go up to it and tap LIFT, then tap again to throw it', pc: 'Go up to it and press H, then again to throw it' } },
+  { id: 'lift', name: 'LIFT AND THROW', short: 'LIFT', key: 'H', how: { vr: 'Reach for a car, squeeze both grips and lift. Swing and let go to throw it', phone: 'Go up to it and tap LIFT, then tap again to throw it', pc: 'Go up to it and press H, then again to throw it' } },
 ];
 export class Strong {
   constructor(H, sky) { this.H = H; this.sky = sky; this.got = [false, false]; this.wait = [0, 0]; this.through = 0; this.up = false; }
@@ -19,7 +19,7 @@ export class Strong {
     if (id === 'punch') { this.hit(_p.copy(H.eye).addScaledVector(H.look, 0.3).setY(H.eye.y - 0.25), _d.copy(H.look), 1, 1.5); return true; }
     if (id !== 'lift') return false; if (this.up) { this.up = false; this.M.throw(h, _v.copy(H.look).multiplyScalar(11).setY(H.look.y * 11 + 4)); H.lit('lift', false); return true; } if (!this.M.lift(h)) return false; this.up = true; H.did('lift'); H.lit('lift', true); return true; }
   // (what a fist comes up against: smash.js breaks it if it's breakable. Anybody in the way's only ever pushed back a step)
-  hit(p, d, power, reach) { const H = this.H, S = this.sky, R = S.cast(p, d, reach); H.did('punch'); if (R.what === 'person') { R.who.flinch(d, 1); S.snd.thump(0.4); H.say('blown', { who: R.who, pos: R.p }); return true; } if (R.what !== 'solid') return false; const y = this.M.punch(R.p, d, power); if (!y) { S.snd.thump(0.35); S.B.dust(R.p, R.n, 3, 0.5, 0xd8d2c8); } return !!y; }
+  hit(p, d, power, reach) { if (!this.H.xr) this.sky.arms.jab(); const H = this.H, S = this.sky, R = S.cast(p, d, reach); H.did('punch'); if (R.what === 'person') { R.who.flinch(d, 1); S.snd.thump(0.4); H.say('blown', { who: R.who, pos: R.p }); return true; } if (R.what !== 'solid') return false; const y = this.M.punch(R.p, d, power); if (!y) { S.snd.thump(0.35); S.B.dust(R.p, R.n, 3, 0.5, 0xd8d2c8); } return !!y; }
   update(dt, F) {
     const H = this.H, B = H.body; for (const h of H.hands) { this.wait[h.i] -= dt; if (!H.xr || !h.here || !h.grip || h.full || this.got[h.i] || this.wait[h.i] > 0) continue; const s = h.vel.length(); if (s < QUICK) continue; _d.copy(h.vel).divideScalar(s); if (_d.dot(h.dir) < 0.55) continue; const R = this.sky.cast(_p.copy(h.palm).addScaledVector(_d, -0.06), _d, 0.34); if (!R.what || R.what === 'food' || R.what === 'candle') continue; this.wait[h.i] = 0.45; H.buzz(h, 1, 90); this.hit(_p, _d, clamp(s / 4, 0.7, 1.8), 0.4); }
     // flying at something fist first
