@@ -65,3 +65,4 @@ fp_f 66s gandt 5 stir | Put the spoon in the glass | stirred 0.92
 fp_f 66s gandt 5 stir | Stir: round and round | stirred 0.00
 fp_f 66s gandt 6  | There you are: a gin and tonic! | took
 fp_f 66s gandt MADE {"M":false,"done":1,"held":["barDrink_stem",null],"full":0.83,"on":["lemonslice"],"cubes":7,"worst":13.6,"over40":0,"avg":4.1,"frames":1150}
+fp_f 67s PROBLEMS 1 warning sharper: strips could not be checked
