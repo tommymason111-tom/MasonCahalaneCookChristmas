@@ -1,7 +1,0 @@
-k2 32s pictures packed: false (not asked)
-k2 57s alder made in 24.6 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 105, 87 | fin|./assets/folk/alder.glb|19835:-1424590901:108312:91213403|v=6630aaa1e4|4096|... 4096
-k2 73s heather made in 15.7 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 121, 111 | fin|./assets/folk/heather.glb|20845:189019869:107367:937587987|v=6630aaa1e4|4096... 4096
-k2 90s bracken made in 15.9 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 109 | fin|./assets/folk/bracken.glb|20061:347394499:104562:1763636701|v=6630aaa1e4|409... 4096
-k2 108s linden made in 17.1 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 102, 90 | fin|./assets/folk/linden.glb|20764:129163404:107004:-902022014|v=6630aaa1e4|4096... 4096
-k2 115s saved fin|./assets/folk/alder.glb|19835:-14245 1880364, fin|./assets/folk/basil.glb|21336:-52819 2013708, fin|./assets/folk/bracken.glb|20061:3473 1888160, fin|./assets/folk/hazel.glb|18100:-12105 1697004, fin|./assets/folk/heather.glb|20845:1890 1958380, fin|./assets/folk/jasmine.glb|18316:-573 1726936, fin|./assets/folk/linden.glb|20764:12916 1950796, fin|./assets/folk/myrtle.glb|18669:35997 1751864 | 5.4 MB
-k2 115s no errors

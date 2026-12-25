@@ -1,0 +1,13 @@
+w3 8s SAYS sharper: strips could not be checked
+w3 35s tewkes joan hangry medium packed true at 34864 {"hits":62,"kept":24,"loadMs":432,"n":16,"packs":13,"packMs":2504}
+w3 35s    lisa: skin ready-made, fits had 5
+w3 35s    tommy: skin ready-made, fits had 3
+w3 35s    charli: skin ready-made, fits had 4
+w3 35s    karen: skin ready-made, fits had 5
+w3 35s    paul: skin ready-made, fits had 7
+w3 35s    michael: skin ready-made, fits had 3
+w3 35s    sophie: skin ready-made, fits had 4
+w3 35s    jimmy: skin ready-made, fits had 3
+w3 35s GRIPS WORKED OUT HERE 0 
+w3 35s RECORDS MADE HERE 0 
+w3 35s PROBLEMS 1 warning sharper: strips could not be checked
