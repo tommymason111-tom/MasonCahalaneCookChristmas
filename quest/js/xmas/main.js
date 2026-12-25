@@ -58,6 +58,7 @@ import { inStrips, picInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { step, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
@@ -101,7 +102,7 @@ PM('menu-done');
 // (the pictures kept from last time (piccache.js) are read and unpacked while the models come in: the other house's left be)
 const otherHouse = (place) => (place === 'tewkes' ? 'js/levels/sandybay_tex.js' : 'js/levels/tewkes_tex.js');
 const PHOTOS = quality.PHONE ? 'phone' : quality.quality.buildTier;      // (which of the ready-made family photos: as in portraits.js)
-const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS, hall: !quality.PHONE || PICK.place === 'sandybay' }); things.start(PICK.place); surfaces.start(PICK.place);
+const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS, hall: PICK.place === 'sandybay' }); if (SMALL_DEVICE && !quality.PHONE) lifeHall(); things.start(PICK.place); surfaces.start(PICK.place);
 // (everything else it takes to be stood in the house with everybody there, asked for now: line.js puts it in order. So it comes down while you're choosing,
 // not a bit at a time as each piece of building gets to it)
 const comeIn = (p) => FAMILY_IDS.filter(id => id !== p.me).sort((a, b) => inOrder(a, p.mode) - inOrder(b, p.mode)), inOrder = (id, mode) => (mode === 'hangry' && id === 'joan' ? -10 : 0) + (id === 'lisa' ? -5 : 0) + (id === 'joan' ? -4 : 0);      // (who comes in first)
@@ -1214,7 +1215,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
 }
 // (everything the old house had on the graphics chip: all but the hallway, your hands, the page's own things and the family's pictures)
 async function clearHouse(hall) {
-  things.forget(); surfaces.forget(); forgetTeddy();      // (read again from what's kept on the device)
+  things.forget(); surfaces.forget(); forgetTeddy(); forgetLife();      // (read again from what's kept on the device)
   const keep = new Set(); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
   for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); if (APP.ui) for (const o of APP.ui.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
@@ -1294,7 +1295,7 @@ async function chipLost() {
   try {
     if (!back || !APP.session || n > 3 || (!APP.world && !APP.busy)) throw new Error('not given back');
     for (let i = 0; APP.busy && i < 200; i++) await sleep(100);      // (a change of house was under way: let it finish, then do it again properly)
-    forgetModels(); things.forget(); surfaces.forget(); forgetTeddy(); if (APP.wait) { APP.wait.hide(); APP.wait = null; }
+    forgetModels(); things.forget(); surfaces.forget(); forgetTeddy(); forgetLife(); if (APP.wait) { APP.wait.hide(); APP.wait = null; }
     renderer.xr.isPresenting = false; await renderer.xr.setSession(APP.session);
     if (!await switchTo({}, { fresh: true })) throw new Error('could not'); APP.mending = false;
   } catch (e) { console.warn('graphics', e); APP.mending = false; againNow(); }
@@ -1314,14 +1315,16 @@ if (!looping) loopOn();
 if (renderer.xr.isPresenting && waiting()) { document.getElementById('ready-screen').hidden = true; enterVR().catch(e => console.warn('VR', e)); }
 // (a headset: the hallway's made ready while you're looking at the ready screen, so it's there the moment it's wanted)
 if (SMALL_DEVICE) hallReady();
-APP.canVR().then(vr => vr || APP.world.handAhead()).catch(e => console.warn('hand', e));      // (a phone or computer: the hand you'll see)
+APP.canVR().then(vr => (vr ? lifeHall() : APP.world.handAhead())).catch(e => console.warn('hand', e));      // (a phone or computer: the hand you'll see)
 async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep(50); if (!APP.xr) return; if (APP.hallIs) return APP.hallIs; return (APP.hallIs = (async () => {
-  PM('hall'); const hands = handsHere(); await Promise.race([piccache.hallPics, sleep(3000)]);      // (hands: fetched alongside)
+  PM('hall'); const hands = handsHere(); await Promise.race([lifeHall(), sleep(4000)]); if (!lifeIn()) await Promise.race([piccache.hallPics, sleep(1500)]);      // (hands: fetched alongside)
   await nextFrame(); const h = hallNow(), M = h.menus, sent = new Set(), free = () => APP.wait === h && !h.on;
   const send = async (from, ms) => { let t0 = performance.now(); for (const t of partsOf(from)) if (t.isTexture && !t.isRenderTargetTexture && !sent.has(t)) { sent.add(t); if (performance.now() - t0 > ms) { await nextFrame(); t0 = performance.now(); } try { renderer.initTexture(t); } catch (e) {} } };      // (a few at a time)
   // (all of it drawn once where nobody sees it, looking all the way round, with your hands and what they point with in it. So your first picture in the headset has nothing left to make, or to send)
   const drawn = async () => { const back = h.dress(), aside = asideTarget(); try { try { await renderer.compileAsync(h.scene, h.cam); } catch (e) {} await send(h.scene, 24); for (let k = 0; k < 9 && free(); k++) { h.glance(k); into(aside, () => stereo.through(h.scene, h.cam)); await nextFrame(); } } catch (e) { console.warn('hallway', e); } finally { back(); aside.dispose(); } };
   PM('hall-made'); await Promise.race([hands, sleep(1500)]); for (let i = 0; free() && i < 60 && !(M.made && M.scr.start.done); i++) { await nextFrame(); if (free()) M.ahead(); } PM('hall-hands'); if (free()) await drawn(); PM('hall-up'); APP.hallUp = true; if (APP.onHall) APP.onHall();
+  // (its full pictures: only while nobody's anywhere, or while they're stood in it. And if it wasn't here in time, it takes the plain one's place the first moment there's nobody in there)
+  const quiet = async () => { while (APP.wait === h && !h.on && renderer.xr.isPresenting) await sleep(400); await nextFrame(); }, full = () => h.hall.sharpen(renderer, { pace: quiet }).catch(e => console.warn('hallway', e)); if (h.hall.life) full(); else lifeHall().then(async (ok) => { while (APP.wait === h && h.on) await sleep(700); if (ok && APP.wait === h && h.better()) { await drawn(); full(); } });
   while (free() && !M.painted) { await nextFrame(); if (free()) M.ahead(); } if (free()) await drawn(); PM('hall-all'); })()); }
 // (a headset: the house for what's picked so far, begun behind the menu, and begun again if that changes; then, once LET'S GO's
 // pressed, the rest of it as fast as it'll go. A change of mind stops it at its next step, and what there is of it is put away
