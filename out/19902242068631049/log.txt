@@ -1,4 +1,0 @@
-q3ipF 11s fetched before everybody was in 0 
-q3ipF 12s SAYS sharper: strips could not be checked
-q3ipF 19s other mode {"talk":"none","asks":0,"line":0,"own":false,"r":true,"lines":[[16.5,"Ooh! Careful, darling!","-"]],"mode":["g","results","signs","tapReach","thrown","tries"]}
-q3ipF 19s PROBLEMS 1 warning sharper: strips could not be checked
