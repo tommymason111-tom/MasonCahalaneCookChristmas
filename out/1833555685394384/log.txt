@@ -1,0 +1,2 @@
+tscen 14s hit 1 parts 8583
+tscen 14s PROBLEMS 1 warning sharper: strips could not be checked
