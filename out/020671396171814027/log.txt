@@ -1,0 +1,2 @@
+SCsit 17s {"ms":6.1,"ms2":4.7,"cast":"joan 4.3,-14.8 | lisa -2.4,-8.9 | charli -3.9,-9.9 | karen 5.3,-14.2 | paul 6.5,-7.5 | michael 3.1,-4.2 | sophie 1.4,-9.9 | jimmy 1.0,-8.9","extras":null,"again":5.9}
+SCsit 17s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,1 +1,2 @@
 ncQ 33s built
+ncQ 60s console gave up on karen.ecee7ab669.bin
