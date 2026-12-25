@@ -1,0 +1,2 @@
+pc 11s SAYS sharper: strips could not be checked
+pc 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8628}
