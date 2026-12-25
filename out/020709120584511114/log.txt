@@ -1,0 +1,3 @@
+k7q 53s vr true
+k7q 53s look {"d":0.38,"turned":1,"see":0.95,"vis":true,"open":true,"k":1,"now":"hero","tall":0.1458,"L":["hero"]}
+k7q 84s press [{"busy":"mighty","on":null,"page":"choose","hot":1,"finger":true},null]
