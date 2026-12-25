@@ -1,5 +1,0 @@
-KpnT 23s ready
-KpnT 28s in
-KpnT 34s shed 5589
-KpnT 37s ensuite 3249
-KpnT 37s no errors

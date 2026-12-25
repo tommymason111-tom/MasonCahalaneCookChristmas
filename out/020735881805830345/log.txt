@@ -1,0 +1,13 @@
+ny_ev 26s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":136}
+ny_ev 27s time ["day",0,0,0,["wait",0,false]]
+ny_ev 60s h tw_bed day draws 351 triangles 1369148 mid 353,1371548 {"walls":534,"near":48,"from":81,"asked":216,"hid":55,"ready":true}
+ny_ev 60s v tw_bed day draws 244 triangles 596417 
+ny_ev 64s time ["dusk",0.395,0.7,0.9,["ready",0.96,true]]
+ny_ev 88s h tw_bed dusk draws 370 triangles 1389932 mid 372,1400308 {"walls":534,"near":48,"from":81,"asked":229,"hid":58,"ready":true}
+ny_ev 88s v tw_bed dusk draws 255 triangles 629881 
+ny_ev 116s time ["night",0.55,1,1,["ready",1,true]]
+ny_ev 141s h tw_bed night draws 376 triangles 1403423 mid 378,1458697 {"walls":534,"near":48,"from":81,"asked":233,"hid":59,"ready":true}
+ny_ev 141s v tw_bed night draws 259 triangles 650881 
+ny_ev 143s time ["day",0,0,0,["ready",0,true]]
+ny_ev 167s h tw_din day draws 333 triangles 1445912 mid 333,1445916 {"walls":534,"near":48,"from":81,"asked":198,"hid":45,"ready":true}
+ny_ev 167s v tw_din day draws 245 triangles 610286 

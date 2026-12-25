@@ -1,5 +1,0 @@
-Klight2 35s ready
-Klight2 40s in
-Klight2 40s no errors
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
