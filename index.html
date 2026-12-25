@@ -191,12 +191,14 @@
     "./js/xmas/club_bits.js": "./js/xmas/club_bits.js?v=7da28e7d7b",
     "./js/xmas/club_blinds.js": "./js/xmas/club_blinds.js?v=2f0906cecd",
     "./js/xmas/club_boards.js": "./js/xmas/club_boards.js?v=b67bb438a0",
+    "./js/xmas/club_busy.js": "./js/xmas/club_busy.js?v=e0153d3ad2",
     "./js/xmas/club_chairs.js": "./js/xmas/club_chairs.js?v=bfd7e21156",
     "./js/xmas/club_channels.js": "./js/xmas/club_channels.js?v=e2411464b3",
     "./js/xmas/club_darts.js": "./js/xmas/club_darts.js?v=f2fe6bacf7",
     "./js/xmas/club_deck.js": "./js/xmas/club_deck.js?v=52dead6768",
     "./js/xmas/club_doors.js": "./js/xmas/club_doors.js?v=d4a4fb2292",
     "./js/xmas/club_fan.js": "./js/xmas/club_fan.js?v=a991b754f8",
+    "./js/xmas/club_folk.js": "./js/xmas/club_folk.js?v=d251d7b899",
     "./js/xmas/club_juke.js": "./js/xmas/club_juke.js?v=c505b0890a",
     "./js/xmas/club_lie.js": "./js/xmas/club_lie.js?v=17ae8074f3",
     "./js/xmas/club_lift.js": "./js/xmas/club_lift.js?v=84e9cbc965",
@@ -209,6 +211,9 @@
     "./js/xmas/crash_break.js": "./js/xmas/crash_break.js?v=9c3628df8b",
     "./js/xmas/crash_fx.js": "./js/xmas/crash_fx.js?v=86998ace51",
     "./js/xmas/crash_over.js": "./js/xmas/crash_over.js?v=6ba6d1aaf4",
+    "./js/xmas/crowd.js": "./js/xmas/crowd.js?v=bc0808d200",
+    "./js/xmas/crowd_files.js": "./js/xmas/crowd_files.js?v=655d953e08",
+    "./js/xmas/crowd_things.js": "./js/xmas/crowd_things.js?v=0133827c74",
     "./js/xmas/dashkit.js": "./js/xmas/dashkit.js?v=ba42c3a45a",
     "./js/xmas/decor_look.js": "./js/xmas/decor_look.js?v=b74d412d4b",
     "./js/xmas/details.js": "./js/xmas/details.js?v=0b1ac91252",
@@ -395,7 +400,7 @@
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=88f8ed3861",
     "./js/xmas/lot.js": "./js/xmas/lot.js?v=f06dda76fc",
     "./js/xmas/main.js": "./js/xmas/main.js?v=525bb2034e",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=b8cf704c7d",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=7129f3ab36",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=171f58f11d",
     "./js/xmas/moving.js": "./js/xmas/moving.js?v=3069e3d021",
     "./js/xmas/moving_bits.js": "./js/xmas/moving_bits.js?v=1aa99f86cb",
@@ -407,10 +412,10 @@
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
     "./js/xmas/nanmic.js": "./js/xmas/nanmic.js?v=1561d5f11a",
     "./js/xmas/nantalk.js": "./js/xmas/nantalk.js?v=a93bff1991",
-    "./js/xmas/npc.js": "./js/xmas/npc.js?v=06488b2d40",
+    "./js/xmas/npc.js": "./js/xmas/npc.js?v=83db06cf50",
     "./js/xmas/npc_people.js": "./js/xmas/npc_people.js?v=d21d691c3c",
     "./js/xmas/npc_pool.js": "./js/xmas/npc_pool.js?v=ed0d67ed2a",
-    "./js/xmas/npcvoice.js": "./js/xmas/npcvoice.js?v=25f6125d02",
+    "./js/xmas/npcvoice.js": "./js/xmas/npcvoice.js?v=e9a32ff29c",
     "./js/xmas/ouch.js": "./js/xmas/ouch.js?v=8e825b1d6c",
     "./js/xmas/pool_play.js": "./js/xmas/pool_play.js?v=91ae58c36f",
     "./js/xmas/pool_rules.js": "./js/xmas/pool_rules.js?v=d6f647656a",
@@ -478,7 +483,7 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=b8cf704c7d">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=7129f3ab36">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/gadgets.js?v=06c1368f5e">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
@@ -758,7 +763,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.104.0';
+    window.GAME_BUILD = '2.105.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -1552,7 +1557,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=b8cf704c7d"></script>
+  <script type="module" src="./js/xmas/menu.js?v=7129f3ab36"></script>
   <script type="module" src="./js/xmas/main.js?v=525bb2034e"></script>
 </body>
 </html>
