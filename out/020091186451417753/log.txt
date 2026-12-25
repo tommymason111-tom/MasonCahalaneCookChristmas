@@ -1,0 +1,9 @@
+Jc3qt 64s fetched before everybody was in 0 
+Jc3qt 67s module {"got":3}
+Jc3qt 100s cost {"on":false,"out":{"sort":[75,0.095,4.8],"chip":[1106,0.002,0.1],"update":[1106,0.033,4.9]},"said":0,"shaders":-1,"which":["MeshBasicMaterial"],"tex":4}
+Jc3qt 104s idle away from her {"chip":[206,0.0039,0.4],"update":[206,0.0204,0.4],"sort":[10,0.01,0.1]}
+Jc3qt 106s sight {"yes":40,"no":0,"nos":[]}
+Jc3qt 107s through a wall {"yes":15,"no":1,"nos":[[0.5,-10.2,0.8,-11.7]]}
+Jc3qt 107s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
