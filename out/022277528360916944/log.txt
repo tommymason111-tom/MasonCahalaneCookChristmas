@@ -1,0 +1,29 @@
+sl_ph2 10s SAYS sharper: strips could not be checked
+sl_ph2 29s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 30s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 31s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 33s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 34s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 35s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 36s ON THE LINE true most felt 17.0 back -0.63..0.70 legs -1.17..1.11 quickest they go 2.9 a second
+0.5s v 6.2 up -5.2 lean 0.70 legs 1.04 knee 0.21
+0.9s v 10.5 up -7.0 lean 0.61 legs 1.03 knee 0.47
+1.3s v 13.3 up -5.4 lean 0.48 legs 0.93 knee 0.61
+1.7s v 14.4 up -1.4 lean 0.28 legs 0.48 knee 0.74
+2.1s v 14.0 up 3.8 lean 0.01 legs -0.23 knee 0.66
+2.6s v 11.0 up 7.0 lean -0.30 legs -1.04 knee 0.17
+3.3s v 4.1 up 3.6 lean -0.64 legs -0.94 knee 0.11
+sl_ph2 36s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 37s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 39s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+sl_ph2 49s LANDED at 13.0 m/s: ran on 4.9 m, his own feet after 0.74 s, speed 9.9 6.6 3.3 0.7 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+sl_ph2 53s   a line fired while he ran at 9.0 : on true off the ground after 1.29 s, slowest 9.0 now 15.4 height 1.4
+sl_ph2 60s robot walker at 16.8
+sl_ph2 60s TIE UP, looking at paul : robot in it true paul in it true -> caught paul RIGHT
+sl_ph2 61s TIE UP, looking at robot : robot in it true paul in it true -> caught robot RIGHT
+sl_ph2 63s TIE UP, looking at paul : robot in it true paul in it true -> caught paul RIGHT
+sl_ph2 91s RIDE on true round run score 400 -> 5200 beaten 3 -> 9 shown +150 after 2.6 s; board [["Jet",1],["Clatterjacks",3],["Shields",2],["Whirrjack",1],["Squad",2],["Lift hitched",1]] back 0.75 legs 1.01
+sl_ph2 95s slowest sum 29.7 over 12 ms 25 of 2949
+sl_ph2 97s off: rope  own false
+sl_ph2 97s PROBLEMS 10 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
