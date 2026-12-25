@@ -1,9 +1,0 @@
-so2 24s step 0: touching 1461: 1461 person ~ person (0.38 m)
-so2 24s step 1: touching 1365: 1365 person ~ person (0.34 m)
-so2 24s step 2: touching 1108: 1108 person ~ person (0.83 m)
-so2 24s step 3: touching 658: 658 person ~ person (0.45 m)
-so2 24s step 4: touching 466: 466 person ~ person (0.28 m)
-so2 24s step 5: touching 470: 470 person ~ person (0.30 m)
-so2 24s step 6: touching 265: 265 person ~ person (0.27 m)
-so2 24s step 7: touching 234: 234 person ~ person (0.27 m)
-so2 24s no errors

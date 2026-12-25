@@ -1,0 +1,399 @@
+cm 23s console WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost
+cm 23s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 23s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 23s console teddy: his big picture TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:37049/js/sharper.js?v=af8f9258bd:33:113)
+    at async sharpenTeddy (http://localhost:37049/js/xmas/teddybody.js?v=1030d4091c:50:171)
+cm 23s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 23s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 23s console sharpen tommy TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:37049/js/sharper.js?v=af8f9258bd:21:148)
+    at sharpen (http://localhost:37049/js/famtex.js?v=2ed2c3658a:84:111)
+cm 23s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 23s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 23s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 23s console sharpen karen TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:37049/js/sharper.js?v=af8f9258bd:21:148)
+    at sharpen (http://localhost:37049/js/famtex.js?v=2ed2c3658a:84:111)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s console sharpen michael TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:37049/js/sharper.js?v=af8f9258bd:21:148)
+    at sharpen (http://localhost:37049/js/famtex.js?v=2ed2c3658a:84:111)
+    at
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37049/__iwer.js:6192:57)
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: bindTexture: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: bindTexture: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 24s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console [.WebGL-0x10cc0287bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+cm 25s console [.WebGL-0x10cc0287bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+cm 25s console [.WebGL-0x10cc0287bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+cm 25s console [.WebGL-0x10cc0287bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+cm 25s console WebGL: INVALID_OPERATION: clientWaitSync: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cm 25s console WebGL: too many errors, no more errors will be reported to the console for this context.
+cm 40s console ReferenceError: Cannot access 'held' before initialization
+    at frame (http://localhost:37049/js/xmas/main.js?v=7b4cca1d6c:928:19)
+    at Object.sim (http://localhost:37049/js/xmas/main.js?v=7b4cca1d6c:393:359)
+    at eval (eval at evaluate (:311:30), <anony
