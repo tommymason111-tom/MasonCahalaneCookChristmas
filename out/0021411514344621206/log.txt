@@ -1,0 +1,12 @@
+rdvr3 37s ready on mighty powers true broke false
+rdvr3 37s punch walker:tied DONE hp 0.1 off  d 0.9 y 0.0 > walker:tied DONE hp 0.1 off  d 0.9 y 0.0 {"smash":1} 
+rdvr3 40s hold, rip walker:held hp 2.0 off  d 0.9 y 0.0 ; two hands: part armL b true ; walker:held hp 2.0 off armL d 0.9 y 0.2 ; piece in hand true  ; thrown true ; both on it: null b false ; walker:held DONE hp 0.4 off armL d 10.1 y 0.2 {"hold:true":1,"rip:armL":1,"hold:false":1,"smash":1} 
+rdvr3 41s throw walker:thrown DONE hp 0.3 off  d 0.9 y 0.5 > walker:thrown DONE hp 0.3 off  d 0.9 y 0.5 {"hold:true":1,"hold:false":1,"fling":2,"smash":1} 
+rdvr3 42s block walker:go hp 2.0 off  d 1.9 y 0.0 > walker:reel hp 1.8 off  d 1.4 y 0.0 hits 0 {"push":1} 
+rdvr3 43s hit walker:hold hp 2.0 off  d 2.8 y 0.0 hits 1 hp 0.87 nearest 1.33 arrow false
+rdvr3 43s behind arrow true 1.50m turned 0.00
+rdvr3 44s lasers walker:tied hp 2.0 off  d 4.7 y 0.0 {"sever":4,"cut":4} 
+rdvr3 50s tie on it true come > walker:tied hp 2.0 off  d 4.4 y 0.0 {} 
+rdvr3 52s launch on it true roped swung walker:roped hp 2.0 off  d 4.3 y 0.7 let go walker:thrown hp 2.0 off  d 13.2 y 3.6 > walker:thrown DONE hp -7.0 off  d 32.1 y -0.9 {"hold:true":1,"fling":1,"smash":1} ground at 18.3 m/s 
+rdvr3 52s lost none
+rdvr3 52s no errors
