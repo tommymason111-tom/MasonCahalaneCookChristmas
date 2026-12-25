@@ -39,9 +39,7 @@ import { step } from '../pace.js';
 import { Kit } from './kit.js';
 import { GlowBatch } from './glow.js';
 import { NavGrid } from '../nav.js';
-import { part, sph, cyl, merge, vcLambert, windy, shift } from '../geo.js';
-import { start as startLooks, skirting, cove, bead } from './sandybay_looks.js';
-import { windowFrame, shelfRun, BOARD, SILL } from './joinery.js';
+import { part, sph, cyl, merge, vcLambert, windy } from '../geo.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { photoSlot, dogPhotoTex, grandadPhotoTex } from '../portraits.js';
 import { canvasTex } from '../textures.js';
@@ -134,7 +132,7 @@ export async function buildSandyBay(scene, sel = {}) {
   const LANE = { x0: LAWN.x0 + 0.3, x1: 24.2, z: (LAWN.z0 + LAWN.z1) / 2 }, XLAWN = { ...LAWN, x1: 25.0 }, SIDECUT = LAWN.z1 + 0.4;
   let deckSofa = null, drinksSpot = null; const doors = [], fixedSpawns = [];
   const BD = L.BOUNDS;
-  const k = new Kit(scene, { ...BD, y1: 8 }); k.paints = new Set(Object.values(PAINT)); startLooks({ x0: HX0 - 0.6, x1: DECK.x1 + 0.4, z0: DECK.zb - 0.4, z1: DECK.z1 + 0.4, y1: 5.2 });      // (js/finish.js: the home and its decking)
+  const k = new Kit(scene, { ...BD, y1: 8 }); k.paints = new Set(Object.values(PAINT));
   // ANCHORS for the little details (js/xmas/details*.js): points made while building go in k.anchorPts too, so lift()
   // raises them with everything else on to the home's floor
   const AN = { windows: [], radiators: k.radA = [], lamps: k.lampA = [], deck: { hang: [], rails: [] }, neighbourSpots: [] }, aP = (o) => { (k.anchorPts = k.anchorPts || []).push(o); return o; };
@@ -165,7 +163,7 @@ export async function buildSandyBay(scene, sel = {}) {
     const box = new THREE.Box3(); for (const g of [geo, ...tgeos.map(t => t[1])]) { if (!g.attributes.position) continue; g.computeBoundingBox(); box.union(g.boundingBox); }
     for (const c of kids) box.expandByPoint(c.position);
     const c = at ? new THREE.Vector3(...at) : box.getCenter(new THREE.Vector3());
-    if (geo.attributes.position) { shift(geo, -c.x, -c.y, -c.z); geo.computeBoundingSphere(); }
+    if (geo.attributes.position) { geo.translate(-c.x, -c.y, -c.z); geo.computeBoundingSphere(); }
     // (a group of plain meshes side by side, none with anything on it: so the draw batching can take every one of them)
     const mesh = new THREE.Group(); mesh.position.copy(c); scene.add(mesh); if (capTag) { mesh.userData.cap0 = c.clone(); for (const g of [...vc, ...tex.flatMap(t => t[1])]) g.userData.capOf = mesh; } if (geo.attributes.position) mesh.add(new THREE.Mesh(geo, vcLambert));
     for (const [key, g] of tgeos) { g.translate(-c.x, -c.y, -c.z); g.computeBoundingSphere(); const m = new THREE.Mesh(g, vcLambert); mesh.add(m); loosePend.push([m, key]); }
@@ -235,7 +233,7 @@ export async function buildSandyBay(scene, sel = {}) {
       h: k.halos ? k.halos.list.length : 0, po: k.pools ? k.pools.list.length : 0, lamps: new Map([...(k.lamps || new Map())].map(([c, l]) => [c, l.length])), g: glassPos.length,
       W: new Map([...W.lists].map(([key, l]) => [key, l.length])), Wt: W.trim.length, ap: (k.anchorPts || []).length, st: (k.stood || []).length }; await step();
     await fn();
-    for (let i = n0.p; i < k.parts.length; i++) { const g = k.parts[i]; shift(g, 0, dy, 0); await step(); if (g.userData.wind) g.userData.windDy = (g.userData.windDy || 0) + dy; }      // (a plant's base goes up with it: wind.js)
+    for (let i = n0.p; i < k.parts.length; i++) { const g = k.parts[i]; g.translate(0, dy, 0); await step(); if (g.userData.wind) g.userData.windDy = (g.userData.windDy || 0) + dy; }      // (a plant's base goes up with it: wind.js)
     const rec = k.boxRec || []; for (let i = n0.r; i < rec.length; i++) { rec[i].min[1] += dy; rec[i].max[1] += dy; }
     for (let i = n0.c; i < k.colliders.length; i++) { k.colliders[i].min.y += dy; k.colliders[i].max.y += dy; }
     for (let i = n0.b; i < k.blockers.length; i++) k.blockers[i].y1 = (k.blockers[i].y1 ?? 0.5) + dy;
@@ -326,8 +324,12 @@ export async function buildSandyBay(scene, sel = {}) {
     AN.windows.push({ c: axis === 'x' ? { x: mid, y: my, z: gc } : { x: gc, y: my, z: mid }, u: axis === 'x' ? { x: 1, z: 0 } : { x: 0, z: 1 }, n: axis === 'x' ? { x: 0, z: -dir } : { x: -dir, z: 0 }, w, h: hh, y0, y1, frosted, sillIn: sill ? (axis === 'x' ? { x: mid, y: y0 + 0.03, z: c - dir * 0.2 } : { x: c - dir * 0.2, y: y0 + 0.03, z: mid }) : null });      // (n points into the room)
     if (frosted) { axis === 'x' ? k.box(w, hh, 0.012, mid, my, gc, 0xe4eaec, { collide: true }) : k.box(0.012, hh, w, gc, my, mid, 0xe4eaec, { collide: true }); }
     else if (axis === 'x') glassQuad([s0, y0, gc], [s1, y0, gc], [s1, y1, gc], [s0, y1, gc]); else glassQuad([gc, y0, s0], [gc, y0, s1], [gc, y1, s1], [gc, y1, s0]);
-    windowFrame(k, axis, gc, s0, s1, y0, y1, { col: frame, panes, transom: transom ? hh * 0.27 : 0, room: -dir });
-    if (sill) { shelfRun(k, axis, c - dir * 0.02, s0 - 0.06, s1 + 0.06, y0 - 0.02, dir, SILL, frame); shelfRun(k, axis, c - dir * 0.1, s0, s1, y0 + 0.015, -dir, BOARD(0.2), 0xf4f4f2); }      // (its sill outside, the window board inside)
+    const fb = (len, h, a, y, dd = 0.09, off = 0) => axis === 'x' ? k.box(len, h, dd, a, y, gc + off, frame) : k.box(dd, h, len, gc + off, y, a, frame);
+    fb(w + 0.02, 0.07, mid, y1 - 0.035); fb(w + 0.02, 0.07, mid, y0 + 0.035); fb(0.07, hh, s0 + 0.035, my); fb(0.07, hh, s1 - 0.035, my);
+    for (let i = 1; i < panes; i++) fb(0.06, hh, s0 + w * i / panes, my, 0.07);
+    if (transom) fb(w, 0.05, mid, y1 - hh * 0.27, 0.07);
+    if (sill) { axis === 'x' ? k.box(w + 0.12, 0.04, 0.16, mid, y0 - 0.02, c + dir * 0.06, frame) : k.box(0.16, 0.04, w + 0.12, c + dir * 0.06, y0 - 0.02, mid, frame);
+      axis === 'x' ? k.box(w, 0.03, 0.2, mid, y0 + 0.015, c - dir * 0.2, 0xf4f4f2) : k.box(0.2, 0.03, w, c - dir * 0.2, y0 + 0.015, mid, 0xf4f4f2); }      // the window board inside
   }
   await step();
   const byX = (pairs) => (a) => { for (const [x1, col] of pairs) if (a < x1) return col; return pairs[pairs.length - 1][1]; };
@@ -394,10 +396,10 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   // the roof: concrete interlocking tiles, charcoal; hipped over the bedroom end, the gable over the living room
   const RF = roofGeo(W, 'roof', HX0, HX1, HZ0, HZ1, { hipL: true, hipR: false });
-  { const b = new Bag(); roofTrim(b, RF, { fine: true, soffit: 0.33 }); k.parts.push(...b.trim); }
+  { const b = new Bag(); roofTrim(b, RF); k.parts.push(...b.trim); }
   // THE PORCH over the front door: a little gable on slim anthracite posts standing on the decking
   const FDX = (FD.x0 + FD.x1) / 2;
-  porchRoof(W, FDX, HZ1 - 0.25, HZ1 + 1.25, 1.7, EAVE - 0.12, 0.8, { posts: true, sidKey: 'renderN', wall: HZ1 - 0.07, top: Y(IH) + 0.1, fine: true, floor: FL });
+  porchRoof(W, FDX, HZ1 - 0.25, HZ1 + 1.25, 1.7, EAVE - 0.12, 0.8, { posts: true, sidKey: 'renderN', wall: HZ1 - 0.07, top: Y(IH) + 0.05 });
   for (const s of [-1, 1]) k.blockers.push({ x0: FDX + s * 0.8 - 0.06, x1: FDX + s * 0.8 + 0.06, z0: HZ1 + 1.14, z1: HZ1 + 1.26, y1: 2.9, soft: true });   // (slim posts: you slide past)
   // corner boards, gutters' downpipes, a trim line over the grey band
   for (const x of [HX0, HX1]) for (const z of [HZ0, HZ1]) k.box(0.12, EAVE - 0.7, 0.12, x + Math.sign(x) * 0.01, 0.7 + (EAVE - 0.7) / 2, z + Math.sign(z - ZC) * 0.01, C.WHITE);
@@ -759,14 +761,10 @@ export async function buildSandyBay(scene, sel = {}) {
       W.geo('tng', g); }
     await step();
     k.box(XI1 - XC1, 0.22, 0.16, (XC1 + XI1) / 2, VAULT - 0.08, ZC, 0xf4f4f2);
-    // skirting (white) round the rooms (gaps at the doorways: up to the architraves, where a door has them)
-    const cased = new Set([D.red, D.yel, D.ens, D.kl, AC].map(d => d.z0).concat(D.bath.x0));
-    const skirt = (axis, c, a0, a1, d, gaps = []) => around(a0, a1, gaps.map(([s0, s1]) => cased.has(s0) ? [s0 - 0.069, s1 + 0.069, 99] : [s0, s1, 99]), (s0, s1, y0) => { if (y0 < 9) skirting(k, axis, c, s0, s1, d); });
-    // white coving where a wall meets the flat ceiling (a plaster cove)
-    const coving = (axis, c, a0, a1, d) => { if (a1 - a0 > 0.02) cove(k, axis, c, a0, a1, IH, d); };
-    // (the vaulted rooms: a bead where the sloping ceiling comes down to the long walls, and up the ends)
-    for (const [x0, x1] of [[XC1, P1 - 0.06], [P1 + 0.06, XI1]]) for (const s of [-1, 1]) bead(k, [x0, ceilAt(ZC + s * (HZ1 - ZC - WT)), ZC + s * (HZ1 - ZC - WT)], [x1, ceilAt(ZC + s * (HZ1 - ZC - WT)), ZC + s * (HZ1 - ZC - WT)], [0, 0, -s]);
-    for (const [x, n] of [[XC1 + 0.06, 1], [P1 - 0.06, -1], [P1 + 0.06, 1]]) for (const s of [-1, 1]) bead(k, [x, IH, ZC + s * HZH], [x, VAULT, ZC], [n, 0, 0]);
+    // skirting (white) round the rooms (gaps at the doorways)
+    const skirt = (axis, c, a0, a1, d, gaps = []) => around(a0, a1, gaps.map(([s0, s1]) => [s0, s1, 99]), (s0, s1, y0) => { if (y0 > 9) return; axis === 'x' ? k.box(s1 - s0, 0.1, 0.018, (s0 + s1) / 2, 0.05, c + d * 0.009, 0xf6f6f4) : k.box(0.018, 0.1, s1 - s0, c + d * 0.009, 0.05, (s0 + s1) / 2, 0xf6f6f4); });
+    // white coving where a wall meets the flat ceiling (a square bar turned 45 degrees in the corner)
+    const coving = (axis, c, a0, a1, d) => { if (a1 - a0 < 0.02) return; axis === 'x' ? k.box(a1 - a0, 0.075, 0.075, (a0 + a1) / 2, IH, c, 0xf7f7f5, { rot: [Math.PI / 4, 0, 0] }) : k.box(0.075, 0.075, a1 - a0, c, IH, (a0 + a1) / 2, 0xf7f7f5, { rot: [0, 0, Math.PI / 4] }); void d; };
     skirt('x', ZI1, P1 + 0.06, XI1, -1); skirt('x', ZI0, P1 + 0.06, XI1, 1); skirt('z', XI1, ZI0, ZI1, -1, [[FRD.z0, FRD.z1], [TVW.z0, TVW.z1]]); skirt('z', P1 + 0.06, ZI0, ZI1, 1, [[D.kl.z0, D.kl.z1]]);
     await step();
     skirt('z', P1 - 0.06, TOWZ.z1, ZI1, -1, [[D.kl.z0, D.kl.z1]]); skirt('x', ZI1, XK + DW, P1 - 0.06, -1); skirt('z', XK + DW, ZK, ZI1, 1);

@@ -7,8 +7,6 @@ import * as THREE from 'three';
 import { step } from '../pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, cyl } from '../geo.js';
-import { eased } from '../finish.js';
-import { fineTrim, post } from './rooftrim.js';
 import { SIDING_Y0, SIDING_H, SIDING_W } from './sandybay_tex.js';
 
 export const FL = 0.65;                       // the floor of a park home: up on its chassis, three steps up
@@ -36,14 +34,13 @@ export function metreUV(g, tile = 1) {
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g;
 }
 const nonIdx = (g) => g.index ? g.toNonIndexed() : g;
-const SOFT = new Set(['kwood', 'oakDoor']);      // (the kitchen's fronts and the oak furniture: their edges just taken off, so the light runs along them)
 export class Bag {
   constructor() { this.lists = new Map(); this.trim = []; }
   add(key, g) { g = nonIdx(g); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g.deleteAttribute(a); (this.lists.get(key) || this.lists.set(key, []).get(key)).push(g); return g; }
   // a siding box (world-mapped boards)
   sbox(w, h, d, x, y, z, key = 'sid') { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return this.add(key, sidingUV(nonIdx(g))); }
   // a textured box mapped in metres (tile = metres per picture)
-  tbox(key, w, h, d, x, y, z, tile = 1, rotY = 0) { const s = Math.min(w, h, d), g = SOFT.has(key) && s > 0.011 ? eased(w, h, d, Math.min(0.0022, s * 0.12)) : new THREE.BoxGeometry(w, h, d); if (rotY) g.rotateY(rotY); g.translate(x, y, z); return this.add(key, metreUV(nonIdx(g), tile)); }
+  tbox(key, w, h, d, x, y, z, tile = 1, rotY = 0) { const g = new THREE.BoxGeometry(w, h, d); if (rotY) g.rotateY(rotY); g.translate(x, y, z); return this.add(key, metreUV(nonIdx(g), tile)); }
   // a flat triangle (one side, the normal from the winding) with siding UVs
   stri(a, b, c, key = 'sid') { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c], 3)); g.computeVertexNormals(); return this.add(key, sidingUV(g)); }
   geo(key, g) { return this.add(key, g); }
@@ -75,8 +72,7 @@ export function roofGeo(bag, key, x0, x1, z0, z1, { eave = EAVE, slope = PITCH, 
   return { xa, xb, za, zb, zc, ye, yr, rxa, rxb, hd, slope, hipL, hipR };
 }
 // fascias, gutters, ridge and hip caps, verge boards for a roof made by roofGeo (trim into a bag)
-export function roofTrim(bag, r, { fascia = C.WHITE, gutter = C.ANTH, ridge = 0x34373b, fine = false, soffit = 0 } = {}) {
-  if (fine) return fineTrim(bag, r, { fascia, gutter, ridge, soffit });      // (Nan's own: rooftrim.js)
+export function roofTrim(bag, r, { fascia = C.WHITE, gutter = C.ANTH, ridge = 0x34373b } = {}) {
   const { xa, xb, za, zb, zc, ye, yr, rxa, rxb, hd, slope } = r, L = xb - xa;
   for (const z of [za, zb]) { const s = Math.sign(z - zc); bag.box(L, 0.2, 0.04, (xa + xb) / 2, ye - 0.08, z + s * 0.01, fascia); bag.box(L + 0.04, 0.1, 0.12, (xa + xb) / 2, ye - 0.12, z + s * 0.08, gutter); }
   for (const [on, x] of [[r.hipL, xa], [r.hipR, xb]]) { const s = x < (xa + xb) / 2 ? -1 : 1;
@@ -93,9 +89,9 @@ export function roofTrim(bag, r, { fascia = C.WHITE, gutter = C.ANTH, ridge = 0x
 // roof) to z1 (the front), w wide, eave height, slope; a boarded white gable at the front, slim anthracite posts.
 // wall: how far back its gutters and boards may come (inside the wall's thickness), and top: the height of the ceiling in there. Without them the ends came
 // through into the room behind
-export function porchRoof(bag, x, z0, z1, w, eave, slope, { posts = false, key = 'roof', fascia = C.WHITE, sidKey = 'sid', wall = null, top = 0, fine = false, floor = 0 } = {}) {
+export function porchRoof(bag, x, z0, z1, w, eave, slope, { posts = false, key = 'roof', fascia = C.WHITE, sidKey = 'sid', wall = null, top = 0 } = {}) {
   const t = new Bag(), len = z1 - z0, r = roofGeo(t, 'r', -len / 2, len / 2, -w / 2, w / 2, { eave, slope, ov: 0.12, hipL: false, hipR: false });
-  roofTrim(t, r, { fascia, fine });
+  roofTrim(t, r, { fascia });
   if (wall != null) { const at = wall - (z0 + z1) / 2, back = (g, tiles) => { const p = g.attributes.position, u = tiles && g.attributes.uv; let far = -1e9; for (let i = 0; i < p.count; i++) far = Math.max(far, p.getX(i));
       for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), s = Math.sign(z);
         if (far < at) { if (y < top) p.setXYZ(i, x, top, z - s * (top - y) / slope); }      // (the white boards up its back end: only the part over the ceiling)
@@ -106,7 +102,7 @@ export function porchRoof(bag, x, z0, z1, w, eave, slope, { posts = false, key =
   const rise = w / 2 * slope, zf = z1 + 0.005;
   bag.stri([x - w / 2, eave, zf], [x + w / 2, eave, zf], [x, eave + rise, zf], sidKey);
   bag.box(w + 0.1, 0.16, 0.06, x, eave - 0.06, z1 + 0.02, fascia);
-  if (posts && fine) for (const s of [-1, 1]) post(bag, x + s * (w / 2 - 0.05), floor, eave - 0.14, z1 - 0.05, 0.08, C.ANTH); else if (posts) for (const s of [-1, 1]) bag.box(0.08, eave, 0.08, x + s * (w / 2 - 0.05), eave / 2, z1 - 0.05, C.ANTH);
+  if (posts) for (const s of [-1, 1]) bag.box(0.08, eave, 0.08, x + s * (w / 2 - 0.05), eave / 2, z1 - 0.05, C.ANTH);
   return { rise };
 }
 

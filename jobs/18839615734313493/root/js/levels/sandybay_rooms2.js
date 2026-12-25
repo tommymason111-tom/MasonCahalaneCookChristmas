@@ -11,8 +11,6 @@ import { along } from './hang.js';
 import { size as sizeOf } from '../things.js';
 import { parts as thingParts } from '../things.js';
 import * as THREE from 'three';
-import { slats } from './joinery.js';
-import { eased, moulding } from '../finish.js';
 import { step } from '../pace.js';
 import { part, sph } from '../geo.js';
 import { metreUV } from './sandybay_estate.js';
@@ -24,10 +22,9 @@ import { rbox, bag, chromeBox, chromeCyl, inside, basis, P, drawnCurtain, curtai
 
 // (a loose thing you can pick up, when the level asks for them: see room.loose)
 const LZ = (loose, kind, name, mass, fn) => loose ? loose(kind, name, mass, fn) : fn();
-const WHITES = [0xf2f2f0, 0xf5f5f3, 0xeeeeec, 0xe4e4e1];
 const DARK = 0x29292b, PLINTH = 0x141516, GROOVE = 0x0f1011, STEEL = 0xbcc0c3;
 // a textured geometry (already in place) mapped in metres into a bag key
-const tgeo = (W, key, g, tile = 1) => { g = g.index ? g.toNonIndexed() : g; return W.add(key, metreUV(g, tile)); };
+const tgeo = (W, key, g, tile = 1) => { g = g.index ? g.toNonIndexed() : g; W.add(key, metreUV(g, tile)); };
 // a box along a run: axis 'x' = the run along x against a wall at z = c (dir = the room side), a = along, off = out from the wall
 const runBox = (k, axis, c, dir) => (len, h, d, a, y, off, col, opts) => axis === 'x' ? k.box(len, h, d, a, y, c + dir * off, col, opts) : k.box(d, h, len, c + dir * off, y, a, col, opts);
 const runTex = (W, axis, c, dir) => (key, len, h, d, a, y, off) => axis === 'x' ? W.tbox(key, len, h, d, a, y, c + dir * off, 1) : W.tbox(key, d, h, len, c + dir * off, y, a, 1);
@@ -238,11 +235,11 @@ export function backDoorLeaf({ k, glassQuad }, hx, hz, ang, w, { h = 2.02, t = 0
 }
 // white VERTICAL BLINDS in a window (axis 'x' = along x at z = c, d = the room side), a little scalloped chain along the bottom
 export function verticalBlind({ k }, axis, c, a0, a1, yTop, yBot, d) {
-  const B = (w, h, t, a, y, off, col) => axis === 'x' ? k.box(w, h, t, a, y, c + d * off, col) : k.box(t, h, w, c + d * off, y, a, col), len = a1 - a0, back = len < 0.25, O = back ? 0.05 : 0.088;      // (O: how far out it hangs, clear of the window's handles)
-  B(len + 0.04, 0.034, 0.042, (a0 + a1) / 2, yTop - 0.017, O, 0xf4f4f2);      // (its rail)
-  // (hung across the window, turned part open; or, drawn right back to one side, the slats packed one behind another, edge on)
-  if (back) slats(k, axis, c + d * O, a0, a1, yBot, yTop - 0.034, { turn: 1.36, pitch: 0.0155, cols: WHITES }); else slats(k, axis, c + d * O, a0, a1, yBot, yTop - 0.034, { turn: 0.27, pitch: 0.08, cols: WHITES });
-  B(0.004, 0.6, 0.004, a1 - 0.03, yTop - 0.35, O + 0.05, 0xdedede);      // (its cord)
+  const B = (w, h, t, a, y, off, col, ry = 0) => axis === 'x' ? k.box(w, h, t, a, y, c + d * off, col, { rot: [0, ry, 0] }) : k.box(t, h, w, c + d * off, y, a, col, { rot: [0, ry, 0] });
+  const len = a1 - a0, m = (a0 + a1) / 2; B(len + 0.04, 0.04, 0.05, m, yTop - 0.02, 0.03, 0xf4f4f2);
+  const n = Math.round(len / 0.08); for (let i = 0; i < n; i++) { const a = a0 + (i + 0.5) * len / n; B(0.089, yTop - yBot - 0.05, 0.003, a, (yTop + yBot) / 2 - 0.025, 0.045, i % 2 ? 0xf2f2f0 : 0xeeeeec, 0.25);
+    for (const s of [-1, 1]) B(0.04, 0.003, 0.003, a + s * 0.02, yBot + 0.02 + (s > 0 ? 0.012 : 0), 0.03, 0xd8d8d8, 0); B(0.06, 0.012, 0.006, a, yBot + 0.008, 0.045, 0xe8e8e6); }
+  B(0.004, 0.6, 0.004, a1 - 0.03, yTop - 0.35, 0.07, 0xdedede);
 }
 // a white wire clothes AIRER hooked over a radiator top (axis 'x' = radiator along x at z = c, d = the room side; y = the
 // radiator's top)
@@ -530,11 +527,10 @@ export function tallCabinet({ k, W, opener }, c, a, d, { w = 0.5, h = 1.85, dep 
 }
 // an OAK GLAZED DOOR leaf (several small glass panes up the leaf), hinged at (hx, hz), the leaf at angle ang
 export function oakGlazedLeaf({ k, W, glassQuad }, hx, hz, ang, w, { h = 2.06, t = 0.045 } = {}) {
-  const M = basis(hx, hz, ang), laid = (g, on) => { g = tgeo(W, 'oakDoor', g); if (on) { const q = g.attributes.uv.array; for (let i = 0; i < q.length; i += 2) [q[i], q[i + 1]] = [q[i + 1], q[i]]; } g.applyMatrix4(M); }, oak = (bw, bh, bd, u, y) => { const g = eased(bw, bh, bd, 0.0022); g.translate(u, y, 0); laid(g, bw > bh); },      // (the grain runs along each piece)
-    BD = [[t / 2 - 0.004, 0], [t / 2 - 0.004, 0.004], [t / 2 - 0.0065, 0.0075], [0.0045, 0.0115], [0.0025, 0.0120]], BEADS = [...BD, ...BD.slice().reverse().map(([z, y]) => [-z, y])], bead = (len, u, y, rot) => { const g = moulding(BEADS, len, 1, 1); g.rotateZ(rot); g.translate(u, y, 0); laid(g, Math.abs(Math.cos(rot)) > 0.5); };      // (the beads that hold each pane in)
+  const M = basis(hx, hz, ang), oak = (bw, bh, bd, u, y) => { const g = new THREE.BoxGeometry(bw, bh, bd); g.translate(u, y, 0); g.applyMatrix4(M); tgeo(W, 'oakDoor', g); };
   oak(0.12, h, t, 0.06, h / 2); oak(0.12, h, t, w - 0.06, h / 2); oak(w - 0.24, 0.12, t, w / 2, h - 0.06); oak(w - 0.24, 0.24, t, w / 2, 0.12);
   const v = new THREE.Vector3(), Wp = (u, y) => v.set(u, y, 0).applyMatrix4(M).toArray(), n = 5, y0 = 0.24, y1 = h - 0.12, ph = (y1 - y0) / n;
-  for (let i = 0; i < n; i++) { const a = y0 + i * ph; if (i) oak(w - 0.24, 0.05, t, w / 2, a); { const b0 = i ? a + 0.025 : a, b1 = i < n - 1 ? a + ph - 0.025 : a + ph; bead(w - 0.24, w / 2, b0, 0); bead(w - 0.24, w / 2, b1, Math.PI); bead(b1 - b0, 0.12, (b0 + b1) / 2, -Math.PI / 2); bead(b1 - b0, w - 0.12, (b0 + b1) / 2, Math.PI / 2); } { const b0 = i ? a + 0.025 : a, b1 = i < n - 1 ? a + ph - 0.025 : a + ph; glassQuad(Wp(0.12, b0), Wp(w - 0.12, b0), Wp(w - 0.12, b1), Wp(0.12, b1)); } }
+  for (let i = 0; i < n; i++) { const a = y0 + i * ph; if (i) oak(w - 0.24, 0.05, t, w / 2, a); glassQuad(Wp(0.12, a + 0.025), Wp(w - 0.12, a + 0.025), Wp(w - 0.12, a + ph - 0.025), Wp(0.12, a + ph - 0.025)); }
   for (const s of [-1, 1]) { if (has('sc-lever')) { const p = new THREE.Vector3(w - 0.07, 1.02, s * t / 2).applyMatrix4(M), o = new THREE.Vector3(0, 0, s).transformDirection(M); stand(k, 'sc-lever', p.x, p.y, p.z, Math.atan2(o.x, o.z), { k: [s, 1, 1] }); continue; }      // (the same levers as the oak doors', pointing back at the hinge)
     const g = new THREE.BoxGeometry(0.12, 0.018, 0.018); g.translate(w - 0.12, 1.02, s * (t / 2 + 0.04)); g.applyMatrix4(M); bag(W, 'chrome', g); const r = new THREE.CylinderGeometry(0.025, 0.025, 0.01, 14); r.rotateX(Math.PI / 2); r.translate(w - 0.07, 1.02, s * (t / 2 + 0.005)); r.applyMatrix4(M); bag(W, 'chrome', r); }
 }
