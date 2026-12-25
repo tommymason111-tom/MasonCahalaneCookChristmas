@@ -1,0 +1,2 @@
+lightsph 9s SAYS sharper: strips could not be checked
+lightsph 15s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7250}
