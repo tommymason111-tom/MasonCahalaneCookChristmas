@@ -10,6 +10,7 @@ export const IMG = {}; let artP = null;
 const getImg = (k, u) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(r); }; i.onerror = () => r(); i.src = u; });
 export function art() {
   return artP || (artP = (async () => {
+    getImg('bits', './assets/menu/bits.webp').then(() => V.bits(IMG.bits));      // (the fir, the holly and the wood: nobody waits for it)
     const face = async (n, f, w) => { try { const F = new FontFace(n, `url(./assets/fonts/${f}.woff2)`, { weight: w }); await F.load(); document.fonts.add(F); } catch (e) { console.warn('lettering', e); } };
     await Promise.all([face('Mountains of Christmas', 'mountains', '700'), face('Fredoka', 'fredoka500', '500'), face('Fredoka', 'fredoka600', '600'),
       ...FAMILY_IDS.map(id => getImg(id, `./assets/faces/${id}.png`)), ...['sandybay', 'tewkes', 'hangry', 'fling', 'roam'].map(k => getImg(k, `./assets/menu/${k}.jpg`))]);
@@ -44,9 +45,10 @@ export function fitGlow(m, w, h, z = 0.002, e = 0.032) { const k = w + ' ' + h +
 // A CARD WITH BUTTONS ON. draw(g, W, H): what's printed on the card itself (in millimetres). buttons: [{ x, y, w, h (mm from its top
 // left), it: { name, icon, color, sub }, fn, isOn?, paint?(g, W, H, on) }]: with isOn it's one of a few to choose from, and shows whether it's the one
 export class Panel {
-  constructor({ w, h, draw, buttons, order = 9000, px = V.PX }) {
-    this.root = new THREE.Group(); this.w = w; this.h = h; this.draw = draw; this.px = px; this.order = order; this.root.visible = false; this.hot = -1;
-    this.tex = V.paint(w, h, (g, W, H) => this.print(g, W, H), px); this.card = sheet(this.tex, w, h, { order }); this.root.add(this.card);
+  // hangs: a real card in the hallway (thick, gilt, lit like the rest), not a flat one drawn over a house
+  constructor({ w, h, draw, buttons, order = 9000, px = V.PX, hangs = false }) {
+    this.root = new THREE.Group(); this.w = w; this.h = h; this.draw = draw; this.px = px; this.order = order; this.root.visible = false; this.hot = -1; this.hangs = hangs;
+    this.tex = (hangs ? V.print : V.paint)(w, h, (g, W, H) => this.print(g, W, H), px); this.card = hangs ? V.cardMesh(this.tex, w, h, { shape: V.roundRectShape(w, h, 0.012) }) : sheet(this.tex, w, h, { order }); if (hangs) this.card.position.z = -0.0034; this.root.add(this.card);
     this.glow = glow(order + 1); this.root.add(this.glow);
     this.things = buttons.map((b) => this.button(b)); this.root.traverse(quiet); this.marks();
   }
@@ -55,9 +57,10 @@ export class Panel {
       const no = face(false), yes = b.isOn ? face(true) : null; this.root.add(o); return { o, w: bw, h: bh, fn: b.fn, isOn: b.isOn, no, yes, pop: 0 };
   }
   // (one that isn't kept for good: its pictures and shapes let go of. The gold glow's picture is everybody's)
-  dispose() { this.root.removeFromParent(); this.root.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { if (m.map && m.map !== GL) m.map.dispose(); m.dispose(); } }); this.things = []; }
+  dispose() { this.root.removeFromParent(); this.root.traverse(o => { if (o.geometry) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { if (m.shared) continue; if (m.map && m.map !== GL) m.map.dispose(); m.dispose(); } }); this.things = []; }
   print(g, W, H) { V.paper(g, W, H, { r: 12, inset: 10 }); this.draw(g, W, H); }
-  repaint() { const c = this.tex.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(this.px / 1000, this.px / 1000); this.print(g, this.w * 1000, this.h * 1000); this.tex.needsUpdate = true; }
+  repaint() { if (this.hangs) return V.solid(() => this.again()); this.again(); }
+  again() { const c = this.tex.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(this.px / 1000, this.px / 1000); this.print(g, this.w * 1000, this.h * 1000); this.tex.needsUpdate = true; }
   marks() { for (const t of this.things) if (t.isOn) { const y = !!t.isOn(); t.yes.visible = y; t.no.visible = !y; } }
   point(i, dt) { this.hot = i; this.things.forEach((t, k) => { t.pop += ((k === i ? 1 : 0) - t.pop) * Math.min(1, dt * 16); t.o.scale.setScalar(1 + t.pop * 0.03); });
     const t = this.things[i]; this.glow.visible = !!t; if (t) { fitGlow(this.glow, t.w, t.h, 0.003); this.glow.position.x = t.o.position.x; this.glow.position.y = t.o.position.y; } }
@@ -143,7 +146,7 @@ export function howCard(g, W, H, i, { done = false, dots = true } = {}) {
 
 // ---------------- comfort: how you walk, turn and sit, and the music ----------------
 // (the same card in the hallway and in a house. A: { comfort, music(on?), done(), height() })
-export function comfortPanel(A, order = 9000) {
+export function comfortPanel(A, order = 9000, hangs = false) {
   const C = A.comfort, W = 860, rows = [
     ['Moving', [['Walk', () => !C.hop, () => C.setHop(false)], ['Hop', () => C.hop, () => C.setHop(true)]]],
     ['Speed', [['Gentle', () => C.feel === 'gentle', () => C.setFeel('gentle')], ['Middle', () => C.feel === 'middle', () => C.setFeel('middle')], ['Quick', () => C.feel === 'quick', () => C.setFeel('quick')]]],
@@ -153,7 +156,7 @@ export function comfortPanel(A, order = 9000) {
   const y0 = 176, rh = 134, bh = 112, x0 = 256, x1 = W - 44, bs = []; let P = null;
   rows.forEach(([, list], r) => { const n = list.length, bw = (x1 - x0 - (n - 1) * 14) / n; list.forEach(([name, isOn, fn], i) => bs.push({ x: x0 + i * (bw + 14), y: y0 + r * rh, w: bw, h: bh, it: { name }, isOn, fn: () => { fn(); P.marks(); } })); });
   const H = y0 + rows.length * rh + 150; bs.push({ x: 44, y: H - 154, w: W - 88, h: 112, it: { name: 'Done', icon: 'back', color: V.RED }, fn: () => A.done() });
-  P = new Panel({ w: W / 1000, h: H / 1000, order, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4); V.holly(g, W - 150, 98, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Comfort', W / 2, 92, 420, 104, V.TITLE, 700); g.fillStyle = V.INK; rows.forEach(([t], r) => V.fit(g, t, 48, y0 + r * rh + bh / 2 + 3, x0 - 66, 46, V.TEXT, 600, 'left')); } });
+  P = new Panel({ w: W / 1000, h: H / 1000, order, hangs, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4); V.holly(g, W - 150, 98, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Comfort', W / 2, 92, 420, 104, V.TITLE, 700); g.fillStyle = V.INK; rows.forEach(([t], r) => V.fit(g, t, 48, y0 + r * rh + bh / 2 + 3, x0 - 66, 46, V.TEXT, 600, 'left')); } });
   return P;
 }
 export { V };
