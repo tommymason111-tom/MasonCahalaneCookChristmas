@@ -1,8 +1,0 @@
-JahT 62s 
-walls 114 zones 16
-free 585 garage and sheds 0
-loose ["the fruit bowl","a satsuma","a satsuma","a satsuma","a satsuma"] cast ["lisa","joan","charli","karen"]
-trials 40 {"food":[231,2],"loose":[200,0],"family":[80,0]}
-   food z -6.85 y 0.27 v 14 dt 1/72 pic 91 was 3.91,0.04,-10.75 now -3.13,0.47,-3.25
-   food x -1.51 y 0.90 v 11 dt 1/72 pic 91 was 0.22,0.36,3.71 now -1.67,0.98,-9.59
-JahT 62s no errors
