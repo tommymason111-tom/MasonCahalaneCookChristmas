@@ -1,0 +1,8 @@
+cA 36s run: {"skipped":[],"signs":"242 door 2, 242 door 2, 240 door 2, 241 door 8, 242 8, 242 2, 242 2, 242 4, 241 142, 240 94, 242 70","sheets":["242:2048x2016","240:2048x1884","241:2048x1856"],"birds":"39 of which there 9","cards":1,"at":[2.1,1.8,2.61],"shut":"0001 -0.45","tap":0,"justOpen":"1110 -1.03","open":"1110 -2.35","shutAgain":"0001 -0.45"}
+cA 51s cards draws 152 triangles 797728 listed 326
+cA 55s fridge draws 246 triangles 705916 listed 498
+cA 58s fridge2 draws 227 triangles 887410 listed 464
+cA 60s wall draws 213 triangles 969665 listed 440
+cA 62s birds draws 132 triangles 583778 listed 286
+cA 62s memory {"geometries":466,"textures":353}
+cA 62s PROBLEMS 1 warning sharper: strips could not be checked
