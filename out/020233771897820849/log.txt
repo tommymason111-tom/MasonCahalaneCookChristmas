@@ -1,0 +1,3 @@
+LP6 40s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":155}
+LP6 77s h ts_door draws 425 triangles 1970139 mid 425,1970139 {"walls":534,"near":48,"from":81,"asked":314,"hid":116,"ready":true}
+LP6 77s v ts_door draws 325 triangles 748780 
