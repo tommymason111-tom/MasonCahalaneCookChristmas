@@ -1,0 +1,5 @@
+k3 149s family plain: 11 of 50 counted, 0 counted twice, 0 hit somebody else
+k3 149s by kind [tried, counted, twice] {"point":[4,1,0],"reach":[6,2,0],"shake":[6,3,0],"away":[3,1,0],"holdnear":[5,0,0],"past":[8,0,0],"stepin":[4,0,0],"pat":[3,0,0],"hug":[2,2,0],"wave":[3,0,0],"eat":[2,0,0],"grab":[4,2,0]}
+k3 149s wrongly [["shake","lisa",[1,1.55,"chest","slap"],-0.005,2.57],["away","jimmy",[1,2.19,"chest","slap"],0,2.37],["shake","lisa",[1,1.87,"pelvis","slap"],0.072,2.57],["hug","michael",[1,1.73,"uArmL","slap"],0,2.11],["grab","joan",[1,1.55,"chest","slap"],0.01,1.24],["reach","joan",[1,1.55,"lArmR","slap"],0.042,1.57],["shake","michael",[1,1.74,"chest","slap"],0,2.57],["hug","joan",[1,1.71,"uArmR","slap"],0.008,1.92],["reach","lisa",[1,1.55,"lArmL","slap"],-0.012,1.73],["point","karen",[1,1.55,"chest","slap"],0.039,1.61],["grab","joan",[1,1.55,"chest","slap"],0.012,1.22]]
+k3 149s ko 0 who ["tommy","joan","jimmy","lisa","michael","karen"]
+k3 149s no errors
