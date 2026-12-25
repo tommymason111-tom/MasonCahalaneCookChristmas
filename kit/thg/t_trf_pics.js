@@ -1,6 +1,6 @@
 // what the neighbours' cars look like, and what they cost to draw. args: LABEL [night]
 const L = require('./jc_lib.js');
-module.exports = async (o) => { const { log, args } = o, [lab, night = ''] = args, pg = await L.open(o, { place: 'sandybay', mode: 'roam', extra: process.env.XTRA || '' });
+module.exports = async (o) => { const { log, args } = o, [night = ''] = args, lab = (process.env.DEV || 'pc') + (process.env.TAG || '') + night, pg = await L.open(o, { place: 'sandybay', mode: 'roam', extra: process.env.XTRA || '' });
   const names = await pg.evaluate(async ([night]) => { const out = window.__OUT = { log: [], pics: [] }, say = (...a) => out.log.push(a.join(' ')), f1 = (v) => +(+v).toFixed(1), D_ = window.__draw; for (let i = 0; i < 80 && !XM.traffic; i++) { await J.run(0.5); await J.w(60); } const T = XM.traffic; if (!T) { say('NO TRAFFIC'); return; } const h = XM.player.head, V = XM.THREE.Vector3, LK = T.look; if (night) window.XM.day = { night: 1, lamps: 1, sun: [0.1, 0.15, 0.26] };
     for (let i = 0; i < 40 && T.cars.filter(c => c.mode === 'road').length < T.most; i++) { await J.run(0.5); await J.w(30); } say('cars', T.cars.length, 'who', LK.who ? LK.who.map(q => q.m).join() : 'NO DRIVERS', 'joined', !!LK.G);
     // a straight bit near the door: four of them put along it, one of each sort if there are
