@@ -1,2 +1,18 @@
 s7pc 30s ready
 s7pc 36s in
+s7pc 47s lounge_a 11869
+s7pc 52s lounge_b 4782
+s7pc 55s lounge_c 3006
+s7pc 60s kitchen_a 4331
+s7pc 64s kitchen_b 4165
+s7pc 67s dining 3333
+s7pc 69s hall 2086
+s7pc 73s entry 4079
+s7pc 76s red 2392
+s7pc 80s red_b 4195
+s7pc 82s yellow 2033
+s7pc 85s yellow_b 3187
+s7pc 87s bath 1907
+s7pc 90s ensuite 2505
+s7pc 93s tree 2847
+s7pc 93s no errors
