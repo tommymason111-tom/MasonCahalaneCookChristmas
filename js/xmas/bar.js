@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { step as breather } from '../pace.js'; import { early } from '../early.js';
 import { CLUB, BAR, clubLocal } from '../levels/clubspec.js';
+import { BarBoard } from './bar_board.js';
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _p = new THREE.Vector3(), IN = 17, OUT = 30;
 // how far you are from behind (or in front of) the bar, on the ground
 const gap = (x, z, a0 = 3.3, a1 = 6.4) => Math.hypot(Math.max(0, a0 - x, x - a1), Math.max(0, BAR.right - 0.2 - z, z - BAR.left));
@@ -28,7 +29,7 @@ export class Bar {
   }
   // (in the headset it's all done with your own hands: bar_hands.js. Put the headset on once it's all there already, and it's fetched then)
   async hands(step) { const { Hands } = await import('./bar_hands.js'); await step(); const H = new Hands(this); try { await H.build(step); } catch (e) { H.dispose(); throw e; } this.H = H; }
-  drop() { this.gen++; if (this.M) { this.M.quit(null); this.M = null; } if (this.pumps) { this.pumps.dispose(); this.pumps = this.more = null; } for (const s of this.shop) { const it = s.it; if (it && !it.dead && !it.heldBy && it.remoteOwner === 'bar') this.g.items.remove(it); } this.shop = []; for (const D of this.done.splice(0)) this.gone(D); if (this.ui) this.ui.dispose(); if (this.H) this.H.dispose(); this.H = null; if (this.kit) this.kit.dispose(); this.ui = this.kit = null; if (this.club && this.club.work) this.club.work(true); this.state = 'away'; }
+  drop() { this.gen++; if (this.board) { this.board.dispose(); this.board = null; } if (this.M) { this.M.quit(null); this.M = null; } if (this.pumps) { this.pumps.dispose(); this.pumps = this.more = null; } for (const s of this.shop) { const it = s.it; if (it && !it.dead && !it.heldBy && it.remoteOwner === 'bar') this.g.items.remove(it); } this.shop = []; for (const D of this.done.splice(0)) this.gone(D); if (this.ui) this.ui.dispose(); if (this.H) this.H.dispose(); this.H = null; if (this.kit) this.kit.dispose(); this.ui = this.kit = null; if (this.club && this.club.work) this.club.work(true); this.state = 'away'; }
   dispose() { this.dead = true; if (this.kit || this.ui) this.drop(); this.gen++; }
 
   update(dt) {
@@ -37,14 +38,12 @@ export class Bar {
     if (this.state === 'away') { if (this.d < IN && !p.drive && (club.near !== false || this.d < 6)) this.build(); return; } if (this.state !== 'here') return;
     if (this.d > OUT && !this.M && !this.done.some(D => D.it.heldBy)) { this.awayT += dt; if (this.awayT > 4) { this.awayT = 0; this.drop(); return; } } else this.awayT = 0;
     if (!this.H && this.ui.vr && !this.getting) { this.getting = true; const gen = this.gen; this.hands(async () => { await breather(); if (gen !== this.gen || this.dead) throw null; }).catch(e => e && console.warn('the bar', e)).finally(() => { this.getting = false; }); }
-    this.kit.update(dt); const H = this.H; if (H) H.hands(dt); if (this.M) this.M.update(dt); if (!this.kit) return; if (H) H.update(dt); { const J = this.M && this.M.job, k = J && J.prog ? J.prog() : 0; this.how(k > 0 ? Math.round(k * 40) / 40 : null); } this.cold(dt); this.pumps.update(dt); this.more.update(dt); if (this.done.length) this.mine(dt); if (this.cardT > 0 && (this.cardT -= dt) <= 0 && !this.M && !this.pumps.M) this.told(null); this.ui.update(dt, this.M || this.pumps.M || (this.cardT > 0 ? this.last : null), this.near);
+    if (!this.board) this.board = new BarBoard(this);      // (the blackboard over the bottles)
+    this.kit.update(dt); const H = this.H; if (H) H.hands(dt); if (this.M) this.M.update(dt); if (!this.kit) return; if (H) H.update(dt); this.cold(dt); this.pumps.update(dt); this.more.update(dt); if (this.done.length) this.mine(dt); if (this.cardT > 0 && (this.cardT -= dt) <= 0 && !this.M && !this.pumps.M) this.told(null); this.ui.update(dt, this.M || this.pumps.M || (this.cardT > 0 ? this.last : null), this.near);
   }
-  // ---------------------------------------------------------------- WHAT YOU'RE TOLD: every word of it goes through here. In the headset it's on your left wrist and chalked on the board behind the bar
-  // (wrist.js, bar_board.js: till they're there, the card in the air); on a phone or a computer, the card at the top
-  told(C) {
-    const g = this.g, w = this.ui.vr && g.wrist, B = this.board, n = C && C.n ? C.n : 0; if (w) { if (this.ui.C) this.ui.card(null); if (!C) w.hide('bar'); else w.show('bar', { title: C.title, line: C.text, small: C.where || C.say || '', step: n || undefined, of: n ? C.of : undefined }); } else this.ui.card(C);
-    if (!B) return; if (!C) { B.idle && B.idle(); return; } if (C.done) { B.done && B.done(C.title, C.text); return; } if (C.list && B.steps) B.steps({ name: C.title, list: C.list, at: n - 1, now: C.text }); }
-  how(k) { const w = this.ui.vr && this.g.wrist; if (w && w.how && k !== this.howK) { this.howK = k; w.how('bar', k); } }
+  // ---------------------------------------------------------------- WHAT YOU'RE TOLD: every word of it goes through here. In the headset it's on your left wrist (bar_menu.js print, wrist.js), on a phone or a
+  // computer it's the card at the top; and for everybody it's chalked up on the board behind the bar (bar_board.js)
+  told(C) { this.ui.card(C); const B = this.board; if (!B) return; if (!C) B.idle(); else if (C.done) B.done(C.title, C.text); else if (C.list && C.n) B.steps({ name: C.title, list: C.list, at: C.n - 1, now: C.text }); else B.b.howto('card' + C.title + C.text, { name: C.title, rows: [[C.text || C.step, C.where || C.say || '']] }); }
   // ---------------------------------------------------------------- the menu
   pick(R) { if (this.state !== 'here') return; this.cardT = 0; this.pumps.away(); if (this.M) this.M.quit(null); this.M = null; const p = this.g.player; if (this.g.loose && this.g.loose.held) this.g.loose.drop(); new this.Make(this, R); this.g.sfx('ding', null, 0.6); if (p.flatHolder && p.flatHolder.held && !p.flatHolder.held.bar) p.flatDrop(); }
   away() { if (this.M) this.M.quit('All put away.'); else { this.pumps.away(); this.cardT = 0; this.told(null); } }

@@ -352,7 +352,7 @@ export class Favour {
   brushes(s) { const S = globalThis.XM && globalThis.XM.solid; if (!S || !S.hits) return false; const y0 = floorY(this.g.room, s.x, s.z), H = this.id === 'teddy' ? [0.2] : [0.45, 0.9, 1.3]; for (const y of H) for (let i = 0; i < 8; i++) { _a.set(s.x, y0 + y, s.z); _b.set(s.x + Math.sin(i * 0.7854) * 0.18, y0 + y, s.z + Math.cos(i * 0.7854) * 0.18); if (S.hits(_a, _b, 0.18) || S.hits(_b, _a, 0.18)) return true; } return false; }
   make(type, at, loose = true) { const g = this.g; g.items.__nhNoGuard = loose; let it; try { it = g.items.spawn(type, at); } finally { g.items.__nhNoGuard = false; } it.temp = false; it.stick = false; it.onPlace = null; if (loose) it.resting = true; return it; }
   pulse(a, ms) { const h = this.holder(); if (h && h.pulse) h.pulse(a, ms); }
-  hint(t) { if (this.vr) { if (this.g.vr && !(this.hintT > this.t)) { this.hintT = this.t + 3; this.g.vr.say(t, 2.2); } } else this.g.touch && this.g.touch.hint(t); }
+  hint(t) { if (this.vr) { if (this.g.vr && !(this.hintT > this.t)) { this.hintT = this.t + 3; this.g.hud.tip('fav', { title: 'Lending a hand', line: t }, 2.2); } } else this.g.touch && this.g.touch.hint(t); }
   hold(kind, o = {}) { const H = this.M.H, c = this.c; this.pose = kind; this.poseO = o; if (H && c) { H.stop(c); H.start(c, kind, o); } }
   // ---- how a thing sits in your hand: held up in front of you, facing you (a phone, a game); or a card, up from your fingers
   up(h, p, far, low, side = 0, up = 0.085) { const o = this.it.obj; if (p.flatMode) { p.camera.getWorldPosition(_a); p.camera.getWorldQuaternion(_q); const s = p.camera.aspect < 0.8 ? side * 0.6 : side; o.position.copy(_b.set(s, -low, -far).applyQuaternion(_q)).add(_a); o.quaternion.copy(_q); return; }
