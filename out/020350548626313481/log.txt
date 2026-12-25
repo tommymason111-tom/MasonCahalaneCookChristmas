@@ -1,9 +1,0 @@
-fxF 29s 1 the screen
-fxF 41s 2 tewkes the screen
-fxF 50s 3 sandybay the screen
-fxF 60s 4 tewkes the screen
-fxF 70s 5 sandybay the screen
-fxF 81s 6 tewkes the screen
-fxF 81s how it came about:
-never
-fxF 81s no errors
