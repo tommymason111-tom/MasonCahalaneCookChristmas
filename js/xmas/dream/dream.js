@@ -54,6 +54,7 @@ export class Dream {
     if (!this.show) return; const a = this.at; if (this._was && dt > 0) this._v.subVectors(a, this._was).divideScalar(dt); (this._was || (this._was = V())).copy(a);
     if (this.phase === 'on') { this.hurtT += dt; if (this.lost) this.top = Math.min(1, this.top + dt * 0.02); if (this.hurtT > 5) this.health = Math.max(this.health, Math.min(this.top, this.health + dt * 0.08));      // (top: half of every knock stays with you till you've lost them, so it's never a drive about for ever)
       this.chase(dt); }
+    if (this.phase === 'stolen' && this.isReady && !this.guns.holding) this.guns.hits.true.tick(a);      // (what the first shot wants, got ready a bit each picture before there's a gun in your hand)
     if (this.phase === 'on' || this.phase === 'over') { this.guns.update(dt); this.cops.update(dt); this.heavy.update(dt); this.nick.update(dt); this.story.update(dt); this.show.update(dt / this.slow); }
     else if (this.phase === 'free') { this.nick.update(dt); this.story.update(dt); }
     else if (this.phase === 'stolen' && this.guns.holding) this.guns.update(dt); }      // (the glove box's pistol, in your hand before you've driven off. And the ending's in slow motion, main.js goes by `slow` too: but the show runs at the ordinary speed)

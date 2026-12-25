@@ -16,6 +16,7 @@ import { SquadMember, SQUAD } from '../squad.js';
 import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../ragdoll.js';
 import { Item } from '../foods.js';
 import { pintSoon } from '../pint.js';
+import { shapeSoon } from './moves.js';
 import { quality } from '../quality.js';
 import * as famtex from '../famtex.js';
 import { sfx } from '../audio.js';
@@ -211,7 +212,7 @@ export class Neighbours {
     const run = this.run, g = this.g, P = w.P, url = AT + P.m + '.glb', gone = () => this.run !== run; this.busy = P; let c = null;
     try {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return; regions(G); await pace(); if (gone()) return;
-      if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return; } this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
+      if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return; } this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       c.faded = 0.99; c.fade(0); c.fadeTo = 1; c.skip = 0; c.rag.group.visible = c.fx.visible = true; w.c = c; c.w = w; this.on.push(c); famtex.settle(url, g.renderer, pace).catch(() => {});
     } catch (e) { if (this.run === run) this.busy = null; if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }

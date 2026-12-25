@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { CLUB, POOL } from '../../levels/clubspec.js';
 import { DOORS } from '../../levels/park_builds.js';
 import { SMALL_DEVICE } from '../../letgo.js';
+import { step } from '../../pace.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _o = V(), _d = V(), _p = V(), _g = { a: 0, b: 0, nx: 0, nz: 0 }, _n = V(), rnd = (a, b = 0) => b + Math.random() * (a - b), C = Math.cos(CLUB.ry), N = Math.sin(CLUB.ry), R = CLUB.room, P = CLUB.porch, D = CLUB.door, H = CLUB.ceil, BACK = 3.3;
 const BOX = { x: 0, z: 0, c: 1, s: 0, w: 0, d: 0, y0: 0, y1: 0, r: 0 }, BEAM = { x: (H.beam[0] + H.beam[1]) / 2, z: 1.8, c: 1, s: 0, w: (H.beam[1] - H.beam[0]) / 2, d: 12, y0: H.beamY, y1: 3, r: 12.1 }, NORM = V(), CELL = 0.16, GX = Math.ceil((P.x1 - BACK) / CELL), GZ = Math.ceil((R.z1 - R.z0) / CELL);
 const open = () => !!DOORS.length && DOORS[0].open > 0.3;
@@ -53,9 +54,15 @@ export class Club {
   update(dt) {
     const club = this.club; if (!club) return; const X = this.C; if (!X) return; const Q = X.by, B = Q.bits;
     if (!B && this.G.live && X.by.bingo !== undefined && this.asked !== X && X.parts.length) { this.asked = X; import('../club_bits.js').then(async m => { if (X.dead || !X.lift.ok) return; const it = new m.default(X); it.smash = (w, k) => { const fx = this.G.fx; if (fx) { fx.bits(w, null, 5, k === 'cup' ? 0.9 : 0.62, k === 'cup' ? 0.9 : 0.8, k === 'cup' ? 0.86 : 0.7); } }; it.keepOff = (e) => this.off(e); X.parts.push(it); X.by.bits = it; await it.load(); if (X.dead) it.dispose(); }).catch(e => console.warn('guns: the clubhouse\'s bits', e)); }
-    if ((this.wait -= dt) < 0) { this.wait = 0.12; if (Q.chairs && Q.chairs.L && B && B.on && !Q.chairs.out.size) Q.chairs.early(); }
+    if ((this.wait -= dt) < 0) { this.wait = 0.5; if (!this.busy && this.G.live && X.parts.length && !(this.set === X)) this.soon(X); }
     if (this.dip > 0) { this.dip = Math.max(0, this.dip - dt * 1.3); if (Q.lights && Q.lights.on && Q.lights.k === 1) { const k = this.dip; club.lights(1 - 0.55 * (k > 0.8 ? (1 - k) * 5 : k / 0.8)); } }      // (down once and slowly back: no flashing)
     if (this.hot && !(Q.chairs && Q.chairs.out.size) && !(B && B.flying.size)) this.way(); }
+  // what a bang in there will want, got ready on the side in small steps, before there is one: each chair's own shape, each thing that swings's, and how high the floor is under everywhere things could land
+  async soon(X) { this.busy = true; try { const ok = () => !X.dead && X.lift.ok, Q = X.by, K = this.club; if (!K) return; if (Q.chairs && Q.chairs.L) { await Q.chairs.soon(step); if (!ok() || Q.chairs.all.some(e => !e.part && !(e.none > 3))) return; }
+      if (Q.sway) for (const e of [...Q.sway.all]) if (!e.part.mesh) { e.part.make(); await step(); if (!ok()) return; }
+      const F = this.d.g.room.floorUnder; if (F) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const a of [BACK, P.x1]) for (const b of [R.z0, R.z1]) { const x = CLUB.x + a * C + b * N, z = CLUB.z - a * N + b * C; x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+        for (let x = Math.floor(x0 * 2) / 2 + 0.25; x < x1 + 0.25; x += 0.5) for (let z = Math.floor(z0 * 2) / 2 + 0.25; z < z1 + 0.25; z += 0.5) if (K.inside(x, z)) { F(x, z); await step(); if (!ok()) return; } }
+      this.set = X; } catch (e) { this.set = X; console.warn('guns: the clubhouse, ready', e); } finally { this.busy = false; } }
   // (a table never lands on you, or on anybody sat there)
   off(e) { const at = (h, r) => { const [a, b] = this.club.local(h.x, h.z), x = e.p.x - a, z = e.p.z - b, l = Math.hypot(x, z); if (l > r || l < 1e-4) return; e.p.x = a + x / l * r; e.p.z = b + z / l * r; const k = (e.v.x * x + e.v.z * z) / l; if (k < 0) { e.v.x -= x / l * k * 1.3; e.v.z -= z / l * k * 1.3; } }; at(this.d.g.player.head, 0.8); const n = this.d.g.npc; if (n) for (const c of n.on) if (c.seated && !c.down) at(c.pos, 0.62); }
   // can you still get to the doors? The floor looked over from where you are, a bit a picture
