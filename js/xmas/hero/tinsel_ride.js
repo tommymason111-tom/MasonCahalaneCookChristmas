@@ -21,7 +21,8 @@ export class Ride {
   constructor(H, T) { this.H = H; this.T = T; this.on = false; this.h = null; this.f = null; this.line = null; this.p = V(); this.A = V(); this.L = 8; this.t = 0; this.shot = { on: false, h: null, f: null, l: null, p: V() }; this.seen = [null, null]; this.lookT = 0; this.reel = 0; this.W = V(); this.hi = new Float32Array(SPOTS); this.hiN = 0; this.need = 0; this.dir = 1; this.shake = 6; this.side = 1; this.jink = 0; this.near = false; this.slipT = 0; this.away = V(); this.count = 0; this.oi = Math.random() * OI.length | 0; this.tags = new Map(); this.tagT = 0; this.rings = []; this.lost = 0; }
   // (built before he needs it: the speed streaks, and a ring for each hand, the same as shows him where any line would stick)
   load(gold) { Object.assign(SAY, LINES); this.rush = new Rush(this.H.g.scene); for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(gold.geometry, gold.material); m.visible = false; m.renderOrder = 12; m.userData.live = true; m.name = 'cord: a lift'; m.raycast = () => {}; this.rings.push(m); this.H.g.scene.add(m); } return this.rush.mesh; }
-  off() { this.let('hush'); this.tag('swing', null); this.tag('zip', null); if (this.rush) { this.rush.dispose(); this.rush = null; } for (const m of this.rings) m.removeFromParent(); this.rings.length = 0; }
+  off() { this.let('hush'); this.tag('swing', null); this.tag('zip', null); if (this.rush) this.rush.stop(); for (const m of this.rings) m.visible = false; }      // (put by, not thrown away: he's kept made, keep.js)
+  dispose() { if (this.rush) { this.rush.dispose(); this.rush = null; } for (const m of this.rings) m.removeFromParent(); this.rings.length = 0; }
   get air() { const Y = this.H.raid && this.H.raid.army, A = Y && Y.air; return A && A.B && !A.dead ? A : null; }
   get park() { return !!this.H.g.room.park; }
   get tour() { return TOUR[this.park ? 'park' : 'street'][this.f.kind]; }

@@ -46,7 +46,7 @@ export class Round {
   get showing() { return this.st !== 'off' && this.st !== 'end'; }
   get over() { return this.st === 'end'; }      // (time's up: nothing that was on its way hurts him now. raid.js asks)
   // (he's choosing what to be, or he's on his way into it: nothing's counted)
-  get choosing() { const H = this.H, w = H.g.wrist; return !!H.busy || (H.xr ? H.card.page === 'choose' && !!(w && w.open) : !!H.screen.menu); }
+  get choosing() { const H = this.H, w = H.g.wrist; return !!H.next || (H.xr ? H.card.page === 'choose' && !!(w && w.open) : !!H.screen.menu); }
   get said() { return this.st === 'wait' ? 'Getting ready' : this.st === 'end' ? "Time's up" : ''; }
 
   // ---------------------------------------------------------------- each picture, before the raids
@@ -97,7 +97,7 @@ export class Round {
     g.fillStyle = low ? '#ffc2ae' : '#ffffff'; V.fit(g, clock(this.left), x, 15.6, w * 0.5, 23, V.TEXT, 700, 'left'); const m = this.run > 1; g.fillStyle = GOLD; V.fit(g, num(this.score), x + w * 0.54, m ? 11.6 : 15.6, w * 0.46, m ? 14 : 17, V.TEXT, 700, 'left'); if (m) { g.fillStyle = '#ffffff'; V.fit(g, 'x' + Math.min(MOST, this.run), x + w * 0.54, 23, w * 0.46, 8.6, V.TEXT, 700, 'left'); } }
   // the big figures over his wrist: the time, and the score smaller under it. The last ten seconds it's red all over. (wrist.js asks for it only while he's looking)
   get key() { return this.st + this.v; }
-  get tuck() { return this.H.card.page === 'moves' && !this.H.busy; }
+  get tuck() { return this.H.card.page === 'moves' && !this.H.next; }
   draw(g, w, h) {
     const run = this.st === 'run', low = run && this.sec <= LAST; g.fillStyle = low ? '#c4151f' : '#101c30'; V.rr(g, 0, 0, w, h, 9.5); g.fill(); g.strokeStyle = low ? '#ffffff' : '#9fb6d6'; g.lineWidth = 1.5; V.rr(g, 1, 1, w - 2, h - 2, 8.6); g.stroke(); g.fillStyle = '#ffffff'; V.fit(g, clock(this.left), w / 2, 20.5, w - 9, 36, V.TEXT, 700);
     g.fillStyle = low ? '#ffffff' : GOLD; V.fit(g, num(this.score) + (this.run > 1 ? '   x' + Math.min(MOST, this.run) : ''), w / 2, 42, w - 12, 14, V.TEXT, 700); }

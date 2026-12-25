@@ -23,7 +23,8 @@ export class Stick {
   load() { const bit = (a, b, t0, t1, n = 10) => new THREE.RingGeometry(a, b, n, 1, t0, t1), gold = [bit(0.17, 0.225, 0, 6.2832, 44), new THREE.CircleGeometry(0.045, 20)], pale = []; for (let i = 0; i < 4; i++) gold.push(bit(0.255, 0.35, i * 1.5708 - 0.13, 0.26, 4)); for (let i = 0; i < 9; i++) pale.push(bit(0.2, 0.222, i * 0.69813, 0.4, 6));
     const mk = (L, color, opacity, name) => { const m = new THREE.Mesh(mergeGeometries(L, false), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); m.visible = false; m.renderOrder = 12; m.userData.live = true; m.name = name; m.raycast = () => {}; return m; };
     this.gold = mk(gold, 0xffd84a, 0.95, 'cord: it sticks there'); this.pale = mk(pale, 0xcfe6ff, 0.6, 'cord: the sky'); return [this.gold, this.pale]; }
-  off() { for (const m of [this.gold, this.pale]) if (m) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } }
+  off() { for (const m of [this.gold, this.pale]) if (m) m.visible = false; }
+  dispose() { for (const m of [this.gold, this.pale]) if (m) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } }
 
   // ---------------------------------------------------------------- how high it is there
   roof(x, z) { const S = this.H.g.solid; if (!S || !S.done || !(x > -HALF && x < HALF && z > -HALF && z < HALF)) return UNKNOWN; const G = this.high || (this.high = new Float32Array(N * N).fill(NaN)), i = (x + HALF) / C | 0, j = (z + HALF) / C | 0, k = j * N + i, y = G[k]; return y === y ? y : (G[k] = this.down(-HALF + (i + 0.5) * C, -HALF + (j + 0.5) * C)); }
