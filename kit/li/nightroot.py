@@ -9,6 +9,8 @@ for f in os.listdir(W):
 for f in os.listdir(W+'/assets'):
     if f!='light': link(f'{W}/assets/{f}',f'{O}/assets/{f}')
 def rd(f): d=open(f,'rb').read(); n=struct.unpack('<I',d[:4])[0]; return json.loads(d[4:4+n]),d[4+n:]
+for f in os.listdir(W+'/assets/light'):      # (what only the game's own folder has: the evening's clouds)
+    if not os.path.exists(f'{L}/assets/light/{f}'): link(f'{W}/assets/light/{f}',f'{O}/assets/light/{f}')
 for f in os.listdir(L+'/assets/light'):
     p=f'{O}/assets/light/{f}'
     if f.endswith('_night.lit') or f[:-4]+'_night.lit' in os.listdir(L+'/assets/light'): continue
