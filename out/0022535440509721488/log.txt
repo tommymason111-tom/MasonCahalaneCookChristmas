@@ -1,1 +1,10 @@
 sandybay 11s SAYS sharper: strips could not be checked
+sandybay 102s stand-ins usual picture 12.3 | 
+   alder first: 28.07 s, 1132 pictures, 390 over 13.9, slowest 47.6, 34.4, 32.6 | made true | by line, goes / ms in all / longest: 97: 6 / 101 / 100.8, 104: 24 / 6 / 2.6, 106: 37 / 4 / 0.3 | 
+   alder second: 2.93 s, 144 pictures, 10 over 13.9, slowest 17.7, 17.3, 16.6 | made true | by line, goes / ms in all / longest:  | 
+   hazel first: 11.79 s, 552 pictures, 130 over 13.9, slowest 34.5, 25.8, 20.9 | made true | by line, goes / ms in all / longest: 97: 6 / 49 / 49.4, 104: 22 / 3 / 0.4, 106: 34 / 3 / 0.3 | 
+   hazel second: 2.32 s, 112 pictures, 24 over 13.9, slowest 21.1, 16.2, 16.1 | made true | by line, goes / ms in all / longest:  | 
+   jasmine first: 8.98 s, 428 pictures, 93 over 13.9, slowest 23.2, 22.6, 20.9 | made true | by line, goes / ms in all / longest: 97: 6 / 1 / 0.9, 104: 22 / 2 / 0.3, 106: 35 / 1 / 0.1 | 
+   jasmine second: 3.27 s, 126 pictures, 84 over 13.9, slowest 24.0, 23.7, 22.4 | made true | by line, goes / ms in all / longest:  | 
+   points 19835, corners 108312 72000 33000 14397
+sandybay 102s PROBLEMS 1 warning sharper: strips could not be checked
