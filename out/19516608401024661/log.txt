@@ -1,6 +1,0 @@
-sm 16s in {"little":[true,0,98,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
-sm 29s v road draws 367 triangles 949819 
-sm 33s v back draws 344 triangles 1127208 
-sm 37s v deck draws 267 triangles 912916 
-sm 37s programs 84
-sm 37s PROBLEMS 1 warning sharper: strips could not be checked
