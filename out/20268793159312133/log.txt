@@ -1,5 +1,0 @@
-y_sophie 75s bag [[0.4,"whirl",0.4,"idle","",0,0,""],[0.9,"whirl",0.9,"idle","",0,0,"f:bag"],[1.5,"sling",1.18,"ko","",0,0,""],[2.2,"sling",1.5,"ko","over",0,0,""],[3.2,"sling",1.5,"recover","over",0,0,""]]
-y_sophie 75s bag {"took":3.2,"left":[0,0],"shown":0,"after":[["charli","idle",true,"none",false,false]]}
-y_sophie 75s no errors
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran

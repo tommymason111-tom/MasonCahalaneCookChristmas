@@ -1,0 +1,13 @@
+RM1 12s sound running
+RM1 14s SAYS sharper: strips could not be checked
+RM1 15s in: hettie packs 48 + 12 (87 KB)
+RM1 17s --- slap 1 -> slap goes 1  fist
+RM1 17s     0.01 hettie OUT LOUD 2.5 s: Coo-ee! Merry Christmas! You must be one of Joan's lot!
+RM1 17s     0.88 hettie OUT LOUD 1.1 s: Bugger off, you horror!
+RM1 17s       heard: -0.00/0.69/ouch_ow  0.64/0.37/ouch_ow  0.88/1.10/ouch_ow  0.93/0.37/said_hettie  1.49/0.37/said_hettie
+RM1 21s --- slap 2 -> slap goes 2  fist
+RM1 21s     0.77 hettie OUT LOUD 1.8 s: You AGAIN? Oh, sod off!
+RM1 21s       heard: 0.00/0.63/ouch_ow  0.53/0.37/ouch_ow  0.77/1.76/ouch_ow  1.62/0.37/said_hettie
+RM1 24s --- slap 3 -> slap goes 3  fist
+RM1 24s     0.84 hettie OUT LOUD 1.8 s: Three times! You absolute arse!
+RM1 24s       heard: -0.00/0.70/ouch_ow  1.80/0.37/said_hettie
