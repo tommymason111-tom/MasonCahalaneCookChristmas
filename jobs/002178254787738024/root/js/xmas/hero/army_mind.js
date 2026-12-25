@@ -14,7 +14,7 @@ const SAY = { 'clank': 'oof', 'wreck': 'thud', 'cut': 'cut', 'creak': 'creak', '
 const POSE = { fly: 'stand', leave: 'flee' };
 
 export class Trooper extends Mind {
-  constructor(R, f, kind, A, easy = false) { super(R, f, kind, easy, A.S, KIND[kind]); this.A = A; this.gun = kind !== 'shield'; this.nerve = rnd(0.55, 1.1) + (kind === 'shield' ? 0.25 : 0); this.st = 'form'; this.seen = true; this.cool = rnd(1.5, 4); this.kneels = Math.random() < 0.5; this.shots = 0; this.spot = V(); this.mark = V(); this.where = null; this.wave = 0; this.quit = false; this.jeers = JEERS; }
+  constructor(R, f, kind, A, easy = false) { super(R, f, kind, easy, A.S, KIND[kind]); this.A = A; this.kind = kind === 'swat' ? 'squad' : kind; this.gun = kind !== 'shield'; this.nerve = rnd(0.55, 1.1) + (kind === 'shield' ? 0.25 : 0); this.st = 'form'; this.seen = true; this.cool = rnd(1.5, 4); this.kneels = Math.random() < 0.5; this.shots = 0; this.spot = V(); this.mark = V(); this.where = null; this.wave = 0; this.quit = false; this.jeers = JEERS; }
   get out() { return OUT.has(this.st) || super.out; }
   sound(id, p, k) { const s = SAY[id]; if (s === undefined) { if (id) sound(id, p, k); } else if (s) sound(s, p, k); }
   says(k, o) { this.A.says(k, o, this); }

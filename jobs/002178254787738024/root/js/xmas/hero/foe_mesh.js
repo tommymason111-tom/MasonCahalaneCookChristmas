@@ -23,14 +23,14 @@ vec4 fRead( int i, int k ) { int j = i * ${EACH} + k; return texelFetch( fSlot, 
 attribute vec4 soft;
 #endif
 `;
-// (a soft joint: this much of it turns with what it hangs off, about the joint)
+// (a soft joint: this much of it turns with what it hangs off, about the joint. Kept as far from the joint as it was, or a sleeve goes thin where it bends)
 const SOFT = `
 #ifdef FOE_SOFT
 mat3 fRel = mat3( 1.0 ); float fW = 0.0; if ( batchingMatrix[ 2 ].w > 0.5 ) { fRel = transpose( mat3( batchingMatrix ) ) * mat3( getBatchingMatrix( batchingMatrix[ 2 ].w - 1.0 ) ); fW = soft.x; }
 #endif
 `, BEND = `
 #ifdef FOE_SOFT
-transformed = mix( transformed, fRel * transformed, fW );
+{ float fL = length( transformed ); transformed = mix( transformed, fRel * transformed, fW ); transformed *= fL / max( length( transformed ), 1e-5 ); }
 #endif
 `, BENDN = `#include <beginnormal_vertex>
 #ifdef FOE_SOFT

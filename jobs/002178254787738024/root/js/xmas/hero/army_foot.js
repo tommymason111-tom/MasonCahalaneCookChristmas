@@ -7,8 +7,8 @@
 //   S.disarm(f, vel)   what's in his hands knocked out of them      S.blast(at, r, k)  somebody else's bang      S.fleck(f, point, dir, n)   S.limb(part)      raid.js's
 //   IN THE HEADSET nothing red ever comes at your eyes: it goes the other way, and any that's within 0.75 m of them isn't there
 import * as THREE from 'three';
-import { Foes } from './foe.js'; import { shape } from './army_foot_shape.js'; import { MEN } from './army_foot_rig.js'; import { sound } from './army_sound.js'; import './army_foot_moves.js';
-const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _e = V(), _q = new THREE.Quaternion(), UP = V().set(0, 1, 0), rnd = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, NEAR = 0.75, SPLATS = 12, LONG = 20;
+import { Foes } from './foe.js'; import { shape } from './army_foot_shape.js'; import { MEN } from './army_foot_rig.js'; import { sound } from './army_sound.js'; import { shoulders } from './army_foot_moves.js'; import { blobTex } from '../../textures.js';
+const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _e = V(), _q = new THREE.Quaternion(), UP = V().set(0, 1, 0), rnd = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, NEAR = 0.75, SPLATS = 12, FEET = 12, LONG = 20;
 const HEARD = { slice: ['cut', 1], wrench: ['rip', 1], crash: ['cut', 1.1], clank: ['thud', 0.7], thump: ['thud', 1] };
 
 export class Squad extends Foes {
@@ -16,7 +16,12 @@ export class Squad extends Foes {
     // (what they're heard as: not a robot's clanks and sparks)
     const H = Object.create(R.H, { noise: { value: (id, p, k) => { const h = HEARD[id]; if (h) sound(h[0], p, h[1] * (k || 1)); else R.H.noise(id, p, k); } } }); super(H, { kinds: MEN, shape, name: 'army', most: 230, tris: 18400, bits: 3600, flesh: true, crowd: 6 }); this.raid = R; this.men = []; this.pools = []; this.w0 = V(); }
   get gore() { return this.raid.gore !== false; }
-  async load() { await super.load(); if (!this.B) return; for (let i = 0; i < SPLATS; i++) { const s = this.B.take('bits', 1); if (s >= 0) this.pools.push({ s, on: false, p: V(), r: 0, t: 0, a: 0, wait: 0 }); } }
+  async load() { await super.load(); if (!this.B) return; for (let i = 0; i < SPLATS; i++) { const s = this.B.take('bits', 1); if (s >= 0) this.pools.push({ s, on: false, p: V(), r: 0, t: 0, a: 0, wait: 0 }); }
+    // (a soft dark patch under every boot, or they look to be stood on nothing: only the nearest two have a shadow off the sun)
+    const o = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), FEET), G = new THREE.Group(); o.name = 'army: under their boots'; o.frustumCulled = false; o.userData.live = true; o.raycast = () => {}; o.instanceMatrix.setUsage(THREE.DynamicDrawUsage); for (let i = 0; i < FEET; i++) o.setMatrixAt(i, _M); G.add(o); this.under = o; if (this.H.ready) await this.H.ready(G); if (this.dead) { this.bare(); return; } o.visible = false; this.H.g.scene.add(o); }
+  bare() { const o = this.under; if (!o) return; this.under = null; o.removeFromParent(); o.geometry.dispose(); o.material.map.dispose(); o.material.dispose(); o.dispose(); }
+  drop() { this.bare(); super.drop(); }
+  boots() { const o = this.under; if (!o || !o.parent || o.parent.isGroup) return; const E = o.instanceMatrix.array; let n = 0; for (const f of this.list) { if (!f.alive || f.seat || f.air || f.tipA) continue; for (const l of f.legs) { const i = f.K.at[l.i ? 'footR' : 'footL']; if (n >= FEET || f.slot[i] < 0) continue; const p = f.P[i], y = this.floor(p.x, p.z), k = clamp(1 - (p.y - f.K.sole - y) / 0.28, 0, 1); if (k < 0.05) continue; const s = Math.sin(l.yaw), c = Math.cos(l.yaw), w = 0.34 * k, d = 0.62 * k, q = n++ * 16; E[q] = c * w; E[q + 2] = -s * w; E[q + 8] = s * d; E[q + 10] = c * d; E[q + 12] = p.x + s * 0.05; E[q + 13] = y + 0.012; E[q + 14] = p.z + c * 0.05; } } o.count = n; o.visible = n > 0; if (n) o.instanceMatrix.needsUpdate = true; }
   spawn(kind, x, z, yaw = 0) { const f = super.spawn(kind, x, z, yaw); if (!f) return null; f.name = kind === 'soldier' ? 'Soldier' : 'Squad'; f.armed = true; f.seat = null; return f; }
   limb(part) { return part === 'gun' ? 'gun' : part === 'head' ? 'head' : /^(uarm|farm|hand)/.test(part) ? 'arm' + part.slice(-1) : /^(thigh|shin|foot)/.test(part) ? 'leg' + part.slice(-1) : /^(arm|leg)[LR]$/.test(part) ? part : 'body'; }
 
@@ -24,6 +29,7 @@ export class Squad extends Foes {
   sit(f, p, q, pose = 'sit') { f.seat = f.seat || { p: V(), q: new THREE.Quaternion() }; f.seat.p.copy(p); f.seat.q.copy(q); f.pose = pose; f.own = true; f.pos.set(p.x, p.y - f.K.hip, p.z); f.fall = 0; }
   stand(f) { if (!f.seat) return; f.seat = null; f.own = false; f.fall = 0; f.hipY = null; f.was.copy(f.pos); f.mv.set(0, 0, 0); for (const l of f.legs) { l.p.set(f.pos.x, this.floor(f.pos.x, f.pos.z), f.pos.z); l.t = -1; } }
   look(f) {
+    shoulders(f);
     // (his own bones, all turned together to sit the way the seat does. His feet hang down of their own accord: he's off the ground)
     if (f.seat) { const s = f.seat, K = f.K; _a.copy(f.P[0]); _q.copy(s.q).multiply(_Q.setFromAxisAngle(UP, -f.yawD)); for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { f.P[i].sub(_a).applyQuaternion(_q).add(s.p); f.Q[i].premultiply(_q); } if (f.pose === 'sit') this.lap(f); }
     // (what he's got hold of. A shield's kept square on in front of him, whatever his arm's doing)
@@ -72,7 +78,7 @@ export class Squad extends Foes {
   self(f, dt) { if (f.seat) { f.reel = 0; return; } super.self(f, dt); }
   update(dt) {
     if (!this.B) return; const L = this.loose, E = this.raid.H.eye; if (this.wet || this.pools.some(o => o.on)) { this.puddles(Math.min(dt, 0.06)); L.live = Math.max(L.live, this.wet); }
-    if (L.live) for (const o of L.drops) if (o.on && !o.down && o.p.distanceToSquared(E) < NEAR * NEAR) o.on = false; super.update(dt); if (this.wet) L.live = Math.max(L.live, 1); }
-  clear() { for (const o of this.pools) o.on = false; this.wet = 0; super.clear(); }
+    if (L.live) for (const o of L.drops) if (o.on && !o.down && o.p.distanceToSquared(E) < NEAR * NEAR) o.on = false; super.update(dt); this.boots(); if (this.wet) L.live = Math.max(L.live, 1); }
+  clear() { for (const o of this.pools) o.on = false; this.wet = 0; super.clear(); if (this.under) this.under.visible = false; }
 }
-const _Q = new THREE.Quaternion(), _E = new THREE.Euler();
+const _M = new THREE.Matrix4(), _Q = new THREE.Quaternion(), _E = new THREE.Euler();
