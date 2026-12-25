@@ -1,0 +1,3 @@
+tk_p 23s in {"at":[1.47,0.64,-2.82],"phone":[-3.13,0.5275,-3.38]}
+tk_p 24s FAILED touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.
+tk_p 24s PROBLEMS 2 warning sharper: strips could not be checked
