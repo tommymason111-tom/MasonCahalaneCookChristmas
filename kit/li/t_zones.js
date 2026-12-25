@@ -1,0 +1,2 @@
+// t_zones.js PLACE : the rooms' rectangles
+module.exports = async (o) => { const { fresh, url, log, args } = o, pg = await fresh(); await pg.goto(url(`?go=1&me=tommy&place=${args[0]}&mode=roam&stats=0`)); await pg.waitForFunction(() => document.body.classList.contains('ready') && window.XM, null, { timeout: 200000 }); log(JSON.stringify(await pg.evaluate(() => Object.fromEntries(Object.entries(XM.room.zones).map(([k, z]) => [k, [z.x0, z.z0, z.x1, z.z1].map(v => +v.toFixed(2))]))))); };
