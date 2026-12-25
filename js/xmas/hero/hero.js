@@ -33,7 +33,7 @@
 //     B.set(v)              when it's 'swing': the speed is that, now.          B.mode('fly' | 'swing' | 'walk')      B.jumpTo(pos, yaw) somewhere else at once (the vanisher), made safe: gives back where he really ended up, or null
 //     B.rope = (pos, vel, dt) => {}     'swing': called each little step after the falling and before the walls: change pos and vel to hang him on something (pos is his feet; H.eye goes along)
 //     B.ray(from, dir, far, out)        the first solid thing that way: out { d, x, y, z, nx, ny, nz } or null: roofs, walls, trees, lamp posts, the ground.   B.top(x, z) the top of whatever's there
-//     It never goes through anything solid, slows down before the edges of the map and as the ground comes up, and the headset's view is never tipped. Speeds: B.FLY { easy 8, fast 30, flat 90 } (indoors and at Tewkes Road, less: B.most)
+//     It never goes through anything solid, slows down before the edges of the map and as the ground comes up, and the headset's view is never tipped. Speeds: B.FLY { easy 14, fast 46, flat 100 } (indoors and at Tewkes Road, less: B.swift)
 //
 //   SMASH       smash.js is yours: `export default class Smash { constructor(H), async load(), on(), off(), update(dt), punch(pos, dir, power), lift(hand), drop(hand), throw(hand, v), stomp(power) }`. It's H.smash while a suit's on.
 //               The house being shut calls dispose(): put every wall back
@@ -141,7 +141,7 @@ export class Hero {
   letGo(h) { for (const [k] of KEYS) if (h.mine[k]) { h.mine[k] = false; this.guard(this.who, 'release', h, k); } }
   // a button's gone down in the headset. (player.js hands this over before it picks anything up)
   pressed(r, k) {
-    if (!this.xr) return false; if (r.handedness === 'right' && this.g.wrist && this.g.wrist.finger) return true; if (!this.on || this.calm || this.g.player.menuLock) return false; const h = this.hands[r.handedness === 'right' ? 1 : 0], key = k === 'sel' ? 'trigger' : 'grip'; if (r.held || r.heldPart || r.extra || r.door || r.teddy || r.remoteGrab) return false; if (this.touching(r)) return false;
+    if (!this.xr) return false; if (r.handedness === 'right' && this.g.wrist && this.g.wrist.finger) return true; if (!this.on || this.calm || this.g.player.menuLock) return false; const h = this.hands[r.handedness === 'right' ? 1 : 0], key = k === 'sel' ? 'trigger' : 'grip'; if (r.held || r.heldPart || r.extra || r.door || r.teddy || r.remoteGrab) return false; if (!(this.who && this.who.F && this.who.F.air) && this.touching(r)) return false;      // (flying past somebody's not picking them up)
     h[key] = true; h.fist = r.isHand ? h.trigger : h.trigger && h.grip; const y = !!this.guard(this.who, 'press', h, key); if (y) h.mine[key] = true; return y; }
   // (its own hand's right on something you'd pick up, or on somebody: that comes first)
   touching(r) { const p = this.g.player, R = 0.13; for (const it of this.g.items.items) if (!it.dead && !it.heldBy && it.pos.distanceToSquared(r.pos) < R * R) return true; for (const c of p.cast || []) if (c.partAt(r.pos, 0.05)) return true; return false; }
