@@ -102,10 +102,10 @@ export async function layersIn(renderer, t, pace) {
 // THE SAME FOR AN UNPACKED PICTURE FROM A FILE (a computer: the family's are 4096 dots wide, up to 48 MB each): straight out of the picture, a strip a rest, nothing copied in between.
 // Once it's begun it's always finished (even if pace says it's all called off): a picture half on the chip would be drawn that way by whoever used it next
 //   mb()                    how much can go in this picture (nobody playing yet: all of it, 'Infinity')
-//   bigPic(renderer, t)     is it one of those, and not on the chip yet?
-export const bigPic = (renderer, t) => { const c = t.image; return typeof ImageBitmap !== 'undefined' && c instanceof ImageBitmap && c.width * c.height >= Math.min(2e6, piece(1e9) / 4) && !t.isCubeTexture && t.format === THREE.RGBAFormat && t.type === THREE.UnsignedByteType && !renderer.properties.get(t).__webglTexture && t.source.dataReady && t.version > 0; };
-export async function picInStrips(renderer, t, pace, mb = () => 16) {
-  if (!bigPic(renderer, t)) return false; const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties;
+//   bigPic(renderer, t)     is it one of those, and not on the chip yet? (least: how many dots make it a big one)
+export const bigPic = (renderer, t, least = 2e6) => { const c = t.image; return typeof ImageBitmap !== 'undefined' && c instanceof ImageBitmap && c.width * c.height >= Math.min(least, piece(1e9) / 4) && !t.isCubeTexture && t.format === THREE.RGBAFormat && t.type === THREE.UnsignedByteType && !renderer.properties.get(t).__webglTexture && t.source.dataReady && t.version > 0; };
+export async function picInStrips(renderer, t, pace, mb = () => 16, least = 2e6) {
+  if (!bigPic(renderer, t, least)) return false; const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties;
   const v = t.version, W = c.width, H = c.height, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture; if (!at) return false;
   const mine = () => P.get(t).__webglTexture === at && t.version === v; let off = null, h = 0;
   for (let y = 0; y < H; y += h) { if (!off && !roomy()) try { await pace(); } catch (e) { off = e; } if (!mine()) break; h = Math.min(off ? H : Math.max(16, Math.floor(piece(mb() * 1048576) / 4 / W)), H - y);
