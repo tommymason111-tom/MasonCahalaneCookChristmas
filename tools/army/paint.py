@@ -37,11 +37,11 @@ def seams(h, ys, xs):
             for y in range(0, h, 5): d.line([((x + 5) * s, y * s), ((x + 5) * s, (y + 2.6) * s)], fill=170, width=s)
     return lines(h, f)
 h = 216; fo = folds(h, 3); wv = weave(h); se = seams(h, (70,), (0, 512)); n1 = noise(h, N, 6, 2, 21); n2 = noise(h, N, 60, 14, 22); H = fo * 3.4 + wv * .16 + n2 * .35 - se * .9
-c = rgb(.040, .044, .054) * (.72 + .5 * n1 + .25 * n2 + .20 * np.clip(fo, 0, 1) + .12 * wv)[..., None]; c = mix(c, rgb(.115, .115, .12), step(.55, 1.2, fo) * .25 + step(.66, .85, n2) * .18); c = c * (1 - .45 * se)[..., None]; put('cloth', c, H, .86 - .08 * np.clip(fo, 0, 1))
+c = rgb(.040, .044, .054) * (.72 + .5 * n1 + .25 * n2 + .20 * np.clip(fo, 0, 1) + .12 * wv)[..., None]; c = mix(c, rgb(.115, .115, .12), step(.55, 1.2, fo) * .25 + step(.66, .85, n2) * .18); c = c * (1 - .45 * se)[..., None]; put('cloth', c, H, .93 - .03 * np.clip(fo, 0, 1))
 # (the soldiers': four colours of leaf and mud, our own splodges)
 fo = folds(h, 41); a = noise(h, N, 12, 3, 31, 3, .55) + .16 * (noise(h, N, 70, 15, 32, 2) - .5); b = noise(h, N, 14, 3, 33, 3, .55) + .16 * (noise(h, N, 70, 15, 34, 2) - .5); e = noise(h, N, 17, 4, 35, 3, .55) + .18 * (noise(h, N, 80, 17, 36, 2) - .5)
 c = np.ones((h, N, 3), np.float32) * rgb(.150, .160, .068); c = mix(c, rgb(.055, .080, .030), step(.505, .52, a)); c = mix(c, rgb(.098, .060, .030), step(.55, .565, b)); c = mix(c, rgb(.235, .215, .118), step(.60, .615, e)); c = mix(c, rgb(.022, .026, .018), step(.60, .612, noise(h, N, 22, 4, 37, 3, .5)))
-c = c * (.80 + .22 * n1 + .16 * n2 + .22 * np.clip(fo, 0, 1) + .10 * wv)[..., None] * (1 - .45 * se)[..., None]; put('camo', c, fo * 3.4 + wv * .16 + n2 * .35 - se * .9, .88 - .06 * np.clip(fo, 0, 1))
+c = c * (.80 + .22 * n1 + .16 * n2 + .22 * np.clip(fo, 0, 1) + .10 * wv)[..., None] * (1 - .45 * se)[..., None]; put('camo', c, fo * 3.4 + wv * .16 + n2 * .35 - se * .9, .93 - .03 * np.clip(fo, 0, 1))
 # ---- webbing: coarse nylon, rows of tape sewn down every inch and a half
 h = 144; x, y = np.meshgrid(np.arange(N), np.arange(h)); row = np.abs((y % 24) - 12.); tape = step(8.2, 6.6, row); loop = (x % 21); tack = step(2.2, 1., np.abs(loop - 10.5)) * tape; rib = .5 + .5 * np.sin(y * np.pi / 1.5); n1 = noise(h, N, 8, 2, 51); n2 = noise(h, N, 90, 14, 52); gr = .5 + .25 * np.sin(x * np.pi / 1.5) + .25 * np.cos(y * np.pi / 1.5)
 c = rgb(.150, .150, .150) * (.70 + .34 * n1 + .30 * n2 + .16 * tape - .34 * tack)[..., None]; c = mix(c, rgb(.26, .24, .21), step(.62, .82, noise(h, N, 24, 5, 53)) * .34); put('web', c, tape * 1.5 - tack * 1.3 + rib * tape * .22 + gr * (1 - tape) * .3 + n2 * .3, .90 - .06 * tape)
