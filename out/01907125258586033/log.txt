@@ -1,0 +1,3 @@
+Rold2 32s first load: most 1344 MB at 5.7s (page 593, gpu 538, net 78, browser 113); page alone most 624, gpu 538; at the end 1344 (page 593)
+Rold2 32s first play: most 3771 MB at 18.7s (page 909, gpu 2441, net 94, browser 306); page alone most 940, gpu 2441; at the end 3694 (page 911)
+Rold2 32s ready 5844 all in 6907
