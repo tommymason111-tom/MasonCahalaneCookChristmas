@@ -1,0 +1,9 @@
+cl3 41s street 329 ms 140 draws 243693 triangles
+cl3 48s streetw 309 ms 143 draws 229865 triangles
+cl3 57s front 330 ms 357 draws 711702 triangles
+cl3 65s fronte 344 ms 358 draws 720558 triangles
+cl3 70s garden 287 ms 162 draws 435305 triangles
+cl3 77s gardenh 358 ms 344 draws 664466 triangles
+cl3 85s win 423 ms 171 draws 455435 triangles
+cl3 85s shaders 154 pictures 341
+cl3 85s PROBLEMS 1 warning sharper: strips could not be checked
