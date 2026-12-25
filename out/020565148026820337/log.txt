@@ -1,0 +1,2 @@
+c4-smt 15s {"ms":6.8,"ms2":5.1,"cast":"lisa -2.4,-8.1 | joan 1.7,-13.4 | charli -1.7,-6.7 | karen -5.5,-15.9 | paul -2.6,-6.0 | michael -2.5,-1.5 | sophie -2.9,-4.7 | jimmy -4.9,-16.9","extras":null,"again":3.9}
+c4-smt 15s PROBLEMS 1 warning sharper: strips could not be checked
