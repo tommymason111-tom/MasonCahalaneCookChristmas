@@ -1,0 +1,11 @@
+Lnv4 3s   says 2.7 Failed to load resource: the server responded with a status of 404 (Not Found)
+Lnv4 3s   never answered 3.0 http://localhost:36979/assets/ready/shaders.8478ba69d1.bin
+Lnv4 7s   says 6.7 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Lnv4 8s title's button at 7.6 s, 36.0 MB
+Lnv4 9s   says 8.4 sharper: strips could not be checked
+Lnv4 11s   says 10.7 park, the far view Error: called off
+    at CALLED_OFF (http://localhost:36979/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:36979/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:36979/js/pace.js?v=8dcf9f3c2e:36:3)
+    at asy
+Lnv4 12s last card at 12.0 s, 56.7 MB
