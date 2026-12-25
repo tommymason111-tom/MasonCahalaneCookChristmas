@@ -1,0 +1,22 @@
+m1 64s vac [[1,"down",0.48,"idle","",0,0,""],[1.8,"down",1.28,"idle","",0,0,""],[2.6,"down",2.08,"idle","",0,0,"f:vac"],[3,"down",2.48,"idle","",0,1,"l:vac"]]
+m1 64s vac {"took":9,"left":[0,0],"shown":0,"after":[["tommy","idle",true,"none",false,false]]}
+m1 76s drone [[1.2,"pad",0.68,"idle","",0,0,""],[2.2,"pad",1.68,"idle","",0,0,"f:sprout"],[2.6,"pad",2.08,"idle","",0,0,"f:sprout"],[3,"pad",2.48,"idle","",0,1,"l:sprout f:sprout"]]
+m1 76s drone {"took":6.8,"left":[0,0],"shown":0,"after":[["tommy","idle",true,"none",false,false]]}
+m1 76s SAYS trick case TypeError: Cannot read properties of undefined (reading 'yaw')
+    at http://localhost:45509/js/xmas/antics.js:289:328
+    at Antics.wind (http://localhost:45509/js/xmas/antics.js:114:188)
+    at wind.next (<anonymous>)
+    at Object.shot (http://localhost:45509/js/xmas/antics.js:289:134)
+    at shot.next (<anonymous>)
+    at Antics.atYou (http://localhost:45509/js/xmas/antics.js:237:214)
+    at atYou.next (<anonymous>)
+    at Antics.update (http://localhost:45509/js/xmas/antics.js:273:30)
+    at frame (http://localhost:45509/js/xmas/main.js?v=1f3d02325f:969:78)
+    at Object.sim (h
+m1 76s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'state')
+    at eval (eval at evaluate (:311:30), <anonymous>:4:275)
+    at async <anonymous>:337:30
+m1 76s PROBLEMS 1 error trick case TypeError: Cannot read properties of undefined (reading 'yaw')
+    at http://localhost:45509/js/xmas/antics.js:289:328
+    at Antics.wind (http://localhost:45509/js/xmas/antics.js:114:188)
+    at wind.next (<a
