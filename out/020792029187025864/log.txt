@@ -1,0 +1,12 @@
+ny_gts 37s daytime                {"from":0.02,"to":0.029,"whole":{"mid":4.5,"p95":13.6,"p99":20.8,"worst":56.4},"clock":{"mid":0,"p95":0.1,"p99":0.2,"worst":11.5},"where":[[110,8.1,"none"],[528,4.2,"none"],[599,11.5,"none"],[636,3.1,"none"]],"rooms":["none","none",0]}
+ny_gts 42s daytime again          {"from":0.029,"to":0.037,"whole":{"mid":3.4,"p95":9.2,"p99":13.1,"worst":20.9},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.2},"where":[],"rooms":["none","none",0]}
+ny_gts 50s a minute in            {"from":0.049,"to":0.058,"whole":{"mid":3.1,"p95":10.4,"p99":16.3,"worst":1397.7},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":3},"where":[[311,3,"none"]],"rooms":["none","none",0]}
+ny_gts 56s the night's file comes {"from":0.27,"to":0.286,"whole":{"mid":2.7,"p95":4.5,"p99":6,"worst":17.1},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":1.1},"where":[],"rooms":["none","none",0]}
+ny_gts 63s sunset                 {"from":0.325,"to":0.342,"whole":{"mid":2.6,"p95":4.2,"p99":5.2,"worst":21.9},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.2},"where":[],"rooms":["none","none",0]}
+ny_gts 70s the lamps coming on    {"from":0.36,"to":0.377,"whole":{"mid":2.7,"p95":4.5,"p99":5.2,"worst":7.9},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.2},"where":[],"rooms":["none","none",0]}
+ny_gts 75s dusk                   {"from":0.4,"to":0.412,"whole":{"mid":2.6,"p95":4.1,"p99":4.8,"worst":6.5},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.2},"where":[],"rooms":["none","none",0]}
+ny_gts 78s night                  {"from":0.5,"to":0.509,"whole":{"mid":2.6,"p95":3.8,"p99":4.7,"worst":8.3},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.1},"where":[],"rooms":["none","none",0]}
+ny_gts 81s daytime after          {"from":0.03,"to":0.039,"whole":{"mid":2.6,"p95":3.5,"p99":4.4,"worst":5.1},"clock":{"mid":0,"p95":0,"p99":0.1,"worst":0.2},"where":[],"rooms":["none","none",0]}
+ny_gts 81s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran
