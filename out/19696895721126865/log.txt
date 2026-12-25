@@ -1,0 +1,13 @@
+dota 76s road perdot 5.156 small 208 ms 374 draws 988480 triangles; without the shadow picture 374 988480
+dota 88s along perdot 3.832 small 188 ms 341 draws 1070928 triangles; without the shadow picture 341 1070928
+dota 102s kerb perdot 5.701 small 196 ms 279 draws 887011 triangles; without the shadow picture 279 887011
+dota 114s drive perdot 4.438 small 163 ms 287 draws 730386 triangles; without the shadow picture 287 730386
+dota 128s deck perdot 5.055 small 194 ms 272 draws 917812 triangles; without the shadow picture 272 917812
+dota 145s back perdot 5.342 small 216 ms 354 draws 1077732 triangles; without the shadow picture 354 1077732
+dota 160s wall perdot 5.704 small 205 ms 298 draws 972484 triangles; without the shadow picture 298 972484
+dota 171s next perdot 3.480 small 109 ms 133 draws 349599 triangles; without the shadow picture 133 349599
+dota 179s pebble perdot 2.796 small 127 ms 190 draws 669505 triangles; without the shadow picture 190 669505
+dota 186s far perdot 2.433 small 76 ms 105 draws 256394 triangles; without the shadow picture 105 256394
+dota 186s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
