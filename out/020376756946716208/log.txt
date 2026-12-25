@@ -1,4 +1,4 @@
-sh1 46s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'n')
+sh1 26s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'n')
     at eval (eval at evaluate (:311:30), <anonymous>:1:354)
     at async <anonymous>:337:30
-sh1 46s no errors
+sh1 26s no errors
