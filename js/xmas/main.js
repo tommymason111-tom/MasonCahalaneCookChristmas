@@ -629,6 +629,7 @@ let moving = null; const wakeMoving = () => { if (moving || W.dead || SEL.mode =
 let notes = null; const wakeNotes = () => { if (notes || W.dead) return; import('./home_notes.js').then(m => { if (!W.dead && !notes) notes = game.notes = new m.HomeNotes(game, { place: SEL.place, mode: () => mode, scene, renderer, camera }); }).catch(e => console.warn('notes', e)); };      // (little notes by the things you do at Nan's: home_notes.js)
 let hung = null; const wakeHung = () => { if (hung || W.dead) return; import('./hung.js').then(m => { if (W.dead || hung) return; hung = XM.hung = new m.Hung(game, { renderer, camera, details: () => details }); return hung.load(); }).catch(e => console.warn('hung', e)); };      // (the coats on the hooks and the clothes in the wardrobes: hung.js)
 let antics = null; const wakeAntics = () => { if (antics || W.dead || SEL.mode === 'fling') return; import('./antics.js').then(m => { if (!W.dead && !antics) antics = game.antics = XM.antics = new m.Antics(game, { everyone, mode: () => mode }); }).catch(e => console.warn('antics', e)); };      // (everybody's own tricks, on their own button: antics.js)
+let mum = null; const wakeMum = () => { if (mum || W.dead || SEL.mode === 'fling') return; import('./mumcalls.js').then(m => { if (!W.dead && !mum) mum = game.mum = XM.mum = new m.MumCalls(game); }).catch(e => console.warn('mum', e)); };      // (Michael's mum rings him: mumcalls.js)
 let extras = null; const wakeExtras = () => { if (extras || W.dead) return; import('./extras/extras.js').then(m => { if (W.dead || extras) return; extras = game.extras = new m.Extras(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose, zoom, details: () => details }); return extras.load(); }).catch(e => console.warn('extras', e)); };      // (little things to find, fetched once you're in: extras/extras.js)
 let hero = null, heroing = false; const wakeHero = () => { if (hero || heroing || W.dead || SEL.mode !== 'roam' || ME !== 'jimmy') return; heroing = true; import('./hero/hero.js').then(m => { if (!W.dead && SEL.mode === 'roam') hero = game.hero = m.open(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose: () => loose }); }).catch(e => console.warn('hero', e)).finally(() => { heroing = false; }); };      // (Jimmy's costume trunk, and what's in it: hero/hero.js)
 let traffic = null, trafficking = false; const wakeTraffic = () => { if (traffic || trafficking || W.dead || !driving || !room.park || SEL.mode !== 'roam') return; trafficking = true; import('./traffic.js').then(m => m.Traffic.open(game, { driving, camera, renderer, mode: () => SEL.mode })).then(t => { if (!t) return; if (W.dead) return t.dispose(); traffic = game.traffic = XM.traffic = t; }).catch(e => console.warn('traffic', e)); };      // (the neighbours out in their cars: traffic.js)
@@ -786,7 +787,7 @@ function restartInPlace() { quiet('again'); if (hero) hero.clear(); if (fight) f
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
   // you: back at the door, nothing in your hands
   player.flatDrop && player.flatDrop(); if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); if (player.seated) player.standUp();
-  player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects(); if (extras) extras.clear(); if (tipsy) tipsy.clear(); if (bar && bar.M) bar.M.quit(null);
+  player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects(); if (extras) extras.clear(); if (mum) mum.clear(); if (tipsy) tipsy.clear(); if (bar && bar.M) bar.M.quit(null);
   { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.set(room.start.x, f0, room.start.z); player.floorY = f0; } player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.sitY = 0; player.seat = player.seatAnim = null;
   player.sprint = false; if (xr) W.place = () => { W.place = null; putAt({ x: room.start.x, z: room.start.z, yaw: room.start.yaw }); if (mode && mode.toStart) mode.toStart(true); };      // (in the headset: at the next picture)
   // the food: all put out fresh
@@ -1049,7 +1050,7 @@ function frame(simDt) {
   placeTags();
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt); lit.tick(dt, cast, room.floorAt, driving && driving.cars); { const to = lit.inside(_a.setFromMatrixPosition(camera.matrixWorld)) ? 0 : AO0, v = look.opts.ao + (to - look.opts.ao) * Math.min(1, dt * 3); look.opts.ao = Math.abs(to - v) < 0.02 ? to : v; }      // (the corners are as dark as they really are already where the light's as it really falls, so there's nothing left to work out on the screen, and it isn't)
-  windTick(dt); if (taps) taps.update(dt); if (moving) moving.update(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
+  windTick(dt); if (taps) taps.update(dt); if (moving) moving.update(dt); if (extras) extras.update(dt0); if (mum) mum.update(dt); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
@@ -1208,7 +1209,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); calmly(wakeHero, 2000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); calmly(wakeHero, 2000, gone); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
@@ -1241,7 +1242,7 @@ function recentred() { if (driving && driving.driving) { driving.place(true, tru
 // (sat or stood, changed in the menu, or someone else has the headset on: measured again)
 function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += (APP.comfort.measure(renderer.xr.getCamera().position.y) - was) * player.scale; player.resetHandHistory(); }); }
 function comfortTick(dt) { const C = APP.comfort; C.update(dt); if (!paused && !held && !W.place && C.stood(renderer.xr.getCamera().position.y, dt)) heightAgain(); }
-function outOfVR() { quiet('out of vr'); if (hero) hero.clear(); if (extras) extras.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
+function outOfVR() { quiet('out of vr'); if (hero) hero.clear(); if (extras) extras.clear(); if (mum) mum.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
 // the headset's come off for a moment (or its own menu's up): everything stops just as it is, and carries on when it's back
 let held = false;
 function hold(on) { if (held === on) return; held = on; if (on) quiet('held'); if (on && driving) driving.wheel.letGo(true); if (!on) { clock.getDelta(); player.syncHands(); } }
@@ -1263,7 +1264,7 @@ async function dispose() {
   tidy('neighbours', () => { if (npc) npc.dispose(); npc = game.npc = null; });
   tidy('talk', () => { if (talk) talk.dispose(); talk = game.talk = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
-  tidy('hung', () => { if (hung) hung.dispose(); hung = null; });
+  tidy('mum', () => { if (mum) mum.dispose(); mum = game.mum = null; }); tidy('hung', () => { if (hung) hung.dispose(); hung = null; });
   tidy('antics', () => { if (antics) antics.dispose(); antics = game.antics = null; }); tidy('moving', () => { if (moving) moving.dispose(); moving = game.moving = null; }); tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('notes', () => { if (notes) notes.dispose(); notes = game.notes = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort && APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   tidy('far', () => { if (farCopies) farCopies.dispose(); farCopies = null; });
