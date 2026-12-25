@@ -74,7 +74,11 @@ float fCap = 0.0, fAge = 99.0; vec3 fN = vec3( 0.0, 1.0, 0.0 ), fP = vL; float f
 { vec4 q = vec4( vL, 1.0 ), s = vec4( dot( vP0, q ), dot( vP1, q ), dot( vP2, q ), dot( vP3, q ) ); if ( min( min( s.x, s.y ), min( s.z, s.w ) ) < 0.0 ) discard;
   if ( s.x < fEdge ) { fEdge = s.x; fEdgeAge = vAge.x; } if ( s.y < fEdge ) { fEdge = s.y; fEdgeAge = vAge.y; } if ( s.z < fEdge ) { fEdge = s.z; fEdgeAge = vAge.z; } if ( s.w < fEdge ) { fEdge = s.w; fEdgeAge = vAge.w; } fEdgeAge = fT - fEdgeAge;
   float dep = gl_FragCoord.z; if ( ! gl_FrontFacing ) { vec3 d = vL - vCam; float t = 0.0; fEnter( vP0, vAge.x, d, t, fN, fAge ); fEnter( vP1, vAge.y, d, t, fN, fAge ); fEnter( vP2, vAge.z, d, t, fN, fAge ); fEnter( vP3, vAge.w, d, t, fN, fAge );
-    if ( t > 0.0 && t < 1.0 ) { fCap = 1.0; fP = vCam + d * t; fAge = fT - fAge; vec4 c = projectionMatrix * vec4( - vViewPosition * t, 1.0 ); dep = c.z / c.w * 0.5 + 0.5; } }
+    if ( t > 0.0 && t < 1.0 ) { fCap = 1.0; fP = vCam + d * t; fAge = fT - fAge;
+#ifndef FOE_FLESH
+      vec4 c = projectionMatrix * vec4( - vViewPosition * t, 1.0 ); dep = c.z / c.w * 0.5 + 0.5;      // (somebody's keeps to where the far side of it is, or it's in front of the near side, seen from above the cut)
+#endif
+    } }
   gl_FragDepth = dep; }
 #endif
 `;
@@ -84,7 +88,7 @@ float fAO = vColor.a; vec3 fShine = texture2D( roughnessMap, vRoughnessMapUv ).r
 #ifdef FOE_CUT
 if ( fCap > 0.5 ) { float e = 0.0; vec3 nB = normalize( cross( dFdx( vL ), dFdy( vL ) ) ); float deep = abs( dot( vL - fP, nB ) ); e = 1.0 - clamp( deep / 0.05, 0.0, 1.0 ); vec3 c; float m, r, l; fInside( fP.xz + fP.y * 0.02, e, fP.x + fP.y + fP.z, c, m, r, l ); diffuseColor.rgb = c; metalnessFactor = m; roughnessFactor = r; fAO = 0.75; totalEmissiveRadiance = vec3( 0.0 );
 #ifdef FOE_FLESH
-  { float v = fHash( floor( fP.xz * 150.0 + fP.y * 70.0 ) ), w = 0.5 + 0.5 * sin( fP.x * 90.0 + sin( fP.z * 70.0 + fP.y * 40.0 ) * 2.0 ); diffuseColor.rgb = mix( vec3( 0.085, 0.004, 0.004 ), vec3( 0.17, 0.011, 0.009 ), w * 0.7 + v * 0.3 ) * ( e > 0.84 ? 0.35 : 1.0 ); metalnessFactor = 0.0; roughnessFactor = 0.3 + 0.2 * v; }
+  { float v = fHash( floor( fP.xz * 150.0 + fP.y * 70.0 ) ), w = 0.5 + 0.5 * sin( fP.x * 90.0 + sin( fP.z * 70.0 + fP.y * 40.0 ) * 2.0 ); diffuseColor.rgb = mix( vec3( 0.1, 0.002, 0.002 ), vec3( 0.2, 0.006, 0.005 ), w * 0.7 + v * 0.3 ) * ( e > 0.84 ? 0.35 : 1.0 ); metalnessFactor = 0.85; roughnessFactor = 0.5 + 0.2 * v; }
 #endif
   normal = normalize( mat3( vR0, vR1, vR2 ) * fN ); float hot = FOE_HOT * ( 0.74 * exp( - fAge * 1.7 ) + 0.27 * exp( - fAge * 0.62 ) ), n = 0.8 + 0.2 * fHash( floor( fP.xz * 160.0 + fP.y * 90.0 ) ); hot *= n * ( 0.46 + 0.62 * e * e - 0.24 * l ); diffuseColor.rgb *= 1.0 - 0.9 * smoothstep( 0.02, 0.3, hot ); totalEmissiveRadiance += fHeat( hot ) * smoothstep( 4.2, 2.6, fAge ); }
 else { if ( ! gl_FrontFacing ) { diffuseColor.rgb *= 0.12; } float hot = 0.6 * exp( - fEdgeAge * 1.5 ) + 0.42 * exp( - fEdgeAge * 0.55 ); float w = exp( - fEdge * 62.0 ); totalEmissiveRadiance += fHeat( FOE_HOT * hot * w * 1.05 ) * smoothstep( 4.4, 3.0, fEdgeAge ); float burnt = smoothstep( 0.045, 0.004, fEdge ) * step( fEdgeAge, 90.0 ); diffuseColor.rgb = mix( diffuseColor.rgb, FOE_STAIN, 0.82 * burnt ); roughnessFactor = mix( roughnessFactor, 0.85, burnt * 0.7 ); }
