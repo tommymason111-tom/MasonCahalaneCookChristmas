@@ -1,0 +1,3 @@
+B1c 52s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:51861","ecosport:true:56213","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
+B1c 80s scorch {"at":[21.72,20.52,"pc-car-3"],"eye":[17.516676740081028,1.7500000238418578,21.556616405727866],"L":[{"id":"pc-car-3","dose":0.2,"slot":0,"o":false,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",3.65],"top":11,"count":{"cut":0,"up":0,"worst":4.353711871961085},"progs":223}
+B1c 85s scorch2 {"L":[{"id":"pc-car-3","dose":0,"slot":0,"o":false,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":null,"top":11,"count":{"cut":0,"up":0,"worst":4.075509473812362},"progs":227}
