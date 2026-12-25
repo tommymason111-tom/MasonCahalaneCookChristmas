@@ -36,7 +36,7 @@ export function shadersAhead(renderer, { place, how }) {
   const rest = (ms) => new Promise(r => setTimeout(r, ms));
   const run = async () => {
     while (!dead) { const w = how(), at = place(); if (w === 'no') { await rest(100); continue; } if (w === 'soon') { await rest(6); continue; }      // (soon: not in this picture of the hallway. steady.js)
-      for (const g of going) if (done(g) || performance.now() - g.at > 8000) going.delete(g);      // (never held up by one that doesn't answer)
+      for (const g of going) if (done(g)) { going.delete(g); if (w !== 'in') P.getProgramParameter.call(gl, g.p, 0x8B86); } else if (performance.now() - g.at > 8000) going.delete(g);      // (never held up by one that doesn't answer. Done: what it calls its things is asked for now. The browser fetches the lot the first time, which is a wait, and has them by it from then on)
       const few = w === 'title' ? 3 : w === 'go' ? 2 : 1; if (going.size >= few) { await rest(w === 'title' ? 4 : 12); continue; }
       const mine = (o) => o.h === '' || o.h.includes(at[0]), find = (f) => todo.findIndex(f); let i = find(o => !o.late && mine(o));      // (what this house is stood on; then, with nobody in the headset yet or only choosing, what the other one is; then what turns up once you're in and about)
       if (i < 0 && (w === 'title' || w === 'hall')) i = find(o => !o.late); if (i < 0 && w !== 'go') i = find(mine); if (i < 0) { if (!todo.length) return; await rest(w === 'in' ? 2000 : 300); continue; } const o = todo[i];

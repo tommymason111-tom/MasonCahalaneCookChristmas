@@ -5,7 +5,7 @@
 //   picture(t, gap, hz, head, hands)   once a picture: when, how long since the one before, how many a second there should be, and where your head and hands are ({ p, q }: a place, a way round)
 //   moving        your head or a hand's going somewhere fast: anything that can wait waits
 //   rest(t)       true: leave this picture alone altogether
-//   still         you're stood still enough for a job that can't be cut up (after three seconds of moving about it has to be done anyway)
+//   still         you're stood still enough for a job that can't be cut up (after half a second and more of moving about it has to be done anyway)
 //   ms(own, hz)   how much of the processor's time there is in it, after the hallway's own
 //   mb            how much can go to the graphics chip in it (megabytes)
 //   none          nothing at all for the chip in this one: there are cards still to pick, you're moving, and one's just been late. (It was nothing for as long as you were moving. Then all of it was left till after
@@ -18,9 +18,9 @@
 //   waited(t)     how long it is since the last card (or 0). The longer that is, the more each picture's given: a door that opens beats a perfect hallway
 const LEAST = 0.25, MOST = 6, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export class Steady {
-  constructor() { this.stir = 0; this.was = null; this.mbs = 2; this.fine = 0; this.lateAt = -1e9; this.late = this.rested = false; this.quiet = 0; this.held = 0; this.free = 0; this.choosing = true; this.pickedAt = 0; this.tookAt = 0; this.usual = 0; this.idle = true; this.since = 99; this.dear = 0; this.n = { pictures: 0, late: 0, held: 0, dear: 0 }; }
+  constructor() { this.stir = 0; this.was = null; this.mbs = 2; this.fine = 0; this.lateAt = -1e9; this.late = false; this.restAt = 0; this.quiet = 0; this.held = 0; this.free = 0; this.choosing = true; this.pickedAt = 0; this.tookAt = 0; this.usual = 0; this.idle = true; this.since = 99; this.dear = 0; this.n = { pictures: 0, late: 0, held: 0, dear: 0 }; }
   // just come in (or been away): nothing at all for a moment
-  hush(t, ms = 1100) { this.quiet = t + ms; this.was = null; this.stir = 0; }
+  hush(t, ms = 600) { this.quiet = t + ms; this.was = null; this.stir = 0; }
   picture(t, gap, hz, head, hands = [], idle = false) {
     const dt = Math.min(0.1, Math.max(0.004, gap / 1000)), w = this.was, far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) / dt; let k = 0;
     // (1 is about when a late picture starts to show: fifty degrees a second, a third of a metre a second, or a hand at two thirds)
@@ -37,7 +37,7 @@ export class Steady {
   get moving() { return this.stir > 1; }
   shader() { this.since = 0; }
   // (one at a time: whoever's told yes says so with took(). Moving about the whole time: one every so often, or it'd never be done. Often, once you've picked your last card)
-  get still() { if (!this.moving) return true; const t = performance.now(), [first, then] = this.choosing ? [1500, 300] : [250, 60]; return this.held > 0 && t - this.held > first && t - this.tookAt > then; }
+  get still() { if (!this.moving) return true; const t = performance.now(), [first, then] = this.choosing ? [600, 100] : [200, 40]; return this.held > 0 && t - this.held > first && t - this.tookAt > then; }
   took() { this.tookAt = performance.now(); }
   waited(t = performance.now()) { return this.pickedAt ? t - this.pickedAt : 0; }
   get none() { return this.choosing && this.moving && performance.now() - this.lateAt < 60; }
@@ -49,7 +49,7 @@ export class Steady {
   // (sums fit in what's left of a picture once the hallway's drawn. Moving about: a little less, and less again just after one that was late)
   ms(own, hz) { const m = clamp(1000 / Math.min(hz, 1000 / Math.max(1, this.usual)) - own - (this.moving ? 4.5 : 3), 2.5, 9); return this.moving && performance.now() - this.lateAt < 100 ? Math.max(2, m / 2) : m; }
   rest(t) {
-    if (t < this.quiet) return true; if (this.late && !this.rested) { this.rested = true; return true; } this.rested = false;
+    if (t < this.quiet) return true; if (this.late && this.moving && this.choosing && t - this.restAt > 150) { this.restAt = t; return true; }
     if (this.moving) { if (!this.held) this.held = t; this.free = 0; this.n.held++; } else if (++this.free > 30) this.held = 0; return false;
   }
 }
