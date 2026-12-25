@@ -1,0 +1,11 @@
+y2Ta 30s OLD karen:tewkes:hangry: button at 5 s, title 1500 ms, last card at 9679; IN 9323 ms after the last card, 8 there
+y2Ta 30s    TITLE: 1504 ms, fair 790 (ran 493, stood in line 714; graphics ran 2413, in line 4263)
+y2Ta 30s    CARDS: 9686 ms, fair 6903 (ran 3994, stood in line 2783; graphics ran 8243, in line 10111)
+y2Ta 30s    AFTER THE LAST: 9230 ms, fair 6518 (ran 3521, stood in line 2712; graphics ran 6650, in line 5920)
+y2Ta 30s    FIRST SECONDS: 3212 ms, fair 1918 (ran 1118, stood in line 1294; graphics ran 1215, in line 1843)
+y2Ta 30s    217 shaders; early 102,129; rehearsed 215.8 126 73 45.8 58.8 60.3 33.5 15.1 18.1 22.3 24.9 47 33.2 36.1 42.6 33.9 36.6 38.9 23.2 14.1 39.6 18.1 35.6 36.8 28.2 33.7
+y2Ta 30s    marks: menu-done -6487, models-in -6481, hall -6331, hall-made -5991, begun -4820, files -4820, level -4731, hall-hands -2895, hall-up -1619, vr-click 11, vr-session 21, hall-all 114, atlas 3980, spawns 4119, photos 4250, light 5843, warmup 5843, family-ahead 5843, details 5854, compiled 6110, linked 6184, warm-tex 6184, changed 6493, warm-refl 6498, put-away 6503, cleared 6530, begun 6530, files 7303, level 7314, go 9384, atlas 10031, spawns 10149, photos 10216, light 10653, warmup 10654, family-ahead 10654, details 10656, compiled 12810, linked 12846, warm-tex 12859, warm-refl 14075, warm-geo 14636, warm-frame 15750, made 15781, waiting 15781, chosen 15781, family 15782, in-joan 15783, in-lisa 15786, in-tommy 15797, in-charli 15804, in-paul 15805, in-michael 15806, in-sophie 15808, in-jimmy 15810, photos-late 15810, all-in 15859, ready 15863, ready 15873, left-done 15950, walls 16234, sent 16672, nearly 18786, rehearsed 18787, vr-frame 18790
+y2Ta 30s    choosing: 438 pictures, gap middle 20 1in20 48 worst 132, over 50: 18 over 100: 2; own middle 1.3
+y2Ta 30s    lights: 318 pictures, gap middle 24 1in20 64 worst 181, over 50: 42 over 100: 4; own middle 1.0
+y2Ta 30s    house: 73 pictures, gap middle 36 1in20 89 worst 123, over 50: 13 over 100: 1; own middle 21.9
+y2Ta 30s    own in the house, each half second: 32.4 17.3 23.5 18.5 23.4 21.9
