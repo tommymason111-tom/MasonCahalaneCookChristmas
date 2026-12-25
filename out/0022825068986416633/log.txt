@@ -3,3 +3,10 @@ X2a 20s new in 148 shaders, quality medium, headset true, version 2.128.0
 X2a 20s new opened after 19.4 s
 X2a 40s new FIRST 20 s, turning pictures 879 usual 10.5 one in 20 18.2 one in 100 24.2 worst 39 35 31 over 13.9 19.5% over 25 8 | gaps one in 100 55.1 worst 77
 X2a 60s new GARDEN 20 s, turning pictures 1079 usual 7.4 one in 20 13.3 one in 100 16.2 worst 24 24 22 over 13.9 3.6% over 25 0 | gaps one in 100 40.9 worst 53
+X2a 100s new SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 3 pictures 2594 usual 6.0 one in 20 10.2 one in 100 12.8 worst 26 23 21 over 13.9 0.5% over 25 1 | gaps one in 100 37.3 worst 67
+X2a 116s old in 149 shaders, quality medium, headset true, version 2.125.0
+X2a 116s old opened after 15.4 s
+X2a 136s old FIRST 20 s, turning pictures 1004 usual 9.5 one in 20 13.6 one in 100 17.5 worst 22 21 20 over 13.9 4.1% over 25 0 | gaps one in 100 42.7 worst 52
+X2a 156s old GARDEN 20 s, turning pictures 987 usual 9.4 one in 20 14.9 one in 100 18.3 worst 24 23 20 over 13.9 7.5% over 25 0 | gaps one in 100 41.4 worst 62
+X2a 196s old SUIT AND FIGHT 40 s, turning suit on 5 ms, bad 0 pictures 2065 usual 9.1 one in 20 14.3 one in 100 17.1 worst 29 28 24 over 13.9 6.2% over 25 2 | gaps one in 100 41.3 worst 72
+X2a 196s PROBLEMS 1 warning sharper: strips could not be checked
