@@ -1,1 +1,14 @@
 rfb_t 12s SAYS sharper: strips could not be checked
+rfb_t 64s in, s 62 on mighty, warmed going, tier undefined
+rfb_t 64s GAME IS ON buildTier medium, tier medium
+rfb_t 97s lawn: 201 pictures, 24 ways round (head really at 0 45 -45), at 3.3 -14.0: food 38, left out 0; kinds drawn 23.0 of 23.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_t 97s kitchen: 171 pictures, 24 ways round (head really at 0 45 -45), at -2.9 -9.0: food 38, left out 0; kinds drawn 23.0 of 23.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_t 97s lounge: 174 pictures, 24 ways round (head really at 0 45 -45), at -2.9 -3.7: food 38, left out 0; kinds drawn 23.0 of 23.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_t 97s hall: 181 pictures, 24 ways round (head really at 0 45 -45), at 0.1 -1.3: food 38, left out 0; kinds drawn 23.0 of 23.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_t 97s CHECK OF THE CHECK (sorted as if he faced the other way): it noticed 0 wrong (must not be 0)
+rfb_t 97s biggest left out 0.00 m round; wrong ones: none; sorting the food took 0.00 ms, most 0.70
+rfb_t 97s phone in hand: every undefined, 17 pictures, left out 0
+rfb_t 97s put away: every undefined
+rfb_t 105s GRIPS worked out on the device and kept: 7 times, for 7 people: fit|fin|./assets/family/lisa.glb|45371:-413362293:212724:-14 now 5 ; fit|fin|./assets/family/joan.glb|45277:-245170189:212025:-52 now 4 ; fit|fin|./assets/family/tommy.glb|29980:-353547228:140031:-1 now 3 ; fit|fin|./assets/family/charli.glb|33456:42239696:160416:408 now 4 ; fit|fin|./assets/family/karen.glb|29822:-1005581870:136092:- now 3 ; fit|fin|./assets/family/paul.glb|42479:1377145409:186276:-49 now 7 ; fit|fin|./assets/family/michael.glb|25528:1630333800:125097: now 3; everything it kept, by kind: {"geo":2,"photo":14,"eyes":7,"fit":7,"lod":6,"shade":6,"fin":7,"own":2}; ready-made taken 62, packs 13
+rfb_t 105s all said, s 105
+rfb_t 105s PROBLEMS 1 warning sharper: strips could not be checked
