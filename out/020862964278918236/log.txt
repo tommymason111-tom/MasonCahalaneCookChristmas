@@ -1,0 +1,2 @@
+ESMT 17s {"ms":6.1,"ms2":4.8,"cast":"joan -3.3,-4.8 | lisa 3.0,-1.2 | charli -2.4,-9.2 | karen 2.2,-1.4 | paul -3.1,-16.1 | michael 1.6,-13.4 | sophie 2.3,-1.9 | jimmy -3.3,-16.7","extras":null,"again":5}
+ESMT 17s PROBLEMS 1 warning sharper: strips could not be checked
