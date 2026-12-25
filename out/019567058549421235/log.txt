@@ -31,3 +31,16 @@ Pe8r3a 162s    choosing: 121 pictures, gap middle 35 1in20 103 worst 217, over 5
 Pe8r3a 162s    lights: 772 pictures, gap middle 43 1in20 126 worst 491, over 50: 271 over 100: 67; own middle 5.1
 Pe8r3a 162s    house: 31 pictures, gap middle 92 1in20 139 worst 141, over 50: 31 over 100: 14; own middle 63.8
 Pe8r3a 162s    own in the house, each half second: 68.1 65.1 95.6 70.1 56.3 49.2
+Pe8r3a 224s NEW karen:sandybay:hangry: button at 3 s, title 0 ms, last card at 5790; IN 48807 ms after the last card, 8 there
+Pe8r3a 224s    TITLE: 3 ms, fair 3 (ran 3, stood in line 0; graphics ran 3, in line 0)
+Pe8r3a 224s    CARDS: 5776 ms, fair 4297 (ran 4027, stood in line 1479; graphics ran 3493, in line 2100)
+Pe8r3a 224s    AFTER THE LAST: 48732 ms, fair 36051 (ran 33370, stood in line 12681; graphics ran 28204, in line 18722)
+Pe8r3a 224s    FIRST SECONDS: 3372 ms, fair 2963 (ran 2782, stood in line 409; graphics ran 573, in line 619)
+Pe8r3a 224s    160 shaders; early 89
+Pe8r3a 224s    marks: menu-done -2898, models-in -2890, hall -2728, hall-made -2595, level -1191, hall-hands -949, hall-up -104, vr-click 19, vr-session 32, hall-all 370, go 5093, atlas 19506, spawns 20174, photos 21313, light 28293, warmup 28294, family-ahead 28296, details 28335, warm-tex 38065, warm-refl 43105, warm-geo 43106, warm-frame 45318, made 45370, waiting 45371, chosen 45371, family 45376, in-joan 45378, in-lisa 45393, in-tommy 45420, in-charli 46441, in-paul 46457, in-michael 46504, in-sophie 46752, in-jimmy 46757, photos-late 46760, all-in 47033, ready 47037, ready 47052, left-done 47465, walls 48466, sent 49957, nearly 54173, rehearsed 54173, vr-frame 54187
+Pe8r3a 224s    choosing: 118 pictures, gap middle 37 1in20 114 worst 340, over 50: 38 over 100: 11; own middle 6.4
+Pe8r3a 224s    lights: 866 pictures, gap middle 44 1in20 137 worst 360, over 50: 368 over 100: 94; own middle 4.6
+Pe8r3a 224s    house: 32 pictures, gap middle 95 1in20 133 worst 135, over 50: 32 over 100: 11; own middle 62.0
+Pe8r3a 224s    own in the house, each half second: 59.6 72.2 68.6 62.0 60.5 53.6
+Pe8r3a 224s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

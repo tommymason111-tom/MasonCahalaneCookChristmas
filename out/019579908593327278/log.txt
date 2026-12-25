@@ -1,0 +1,3 @@
+rss_next2 41s first load: most 1418 MB at 15.3s (page 596, gpu 622, net 71, browser 117); page alone most 649, gpu 622; at the end 1418 (page 596)
+rss_next2 41s first play: most 3526 MB at 33.6s (page 809, gpu 2353, net 76, browser 274); page alone most 837, gpu 2359; at the end 3495 (page 806)
+rss_next2 41s ready 15410 all in 16035
