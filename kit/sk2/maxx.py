@@ -9,7 +9,7 @@ nose=poly((H,W),nums('274 478 280 462 296 454 312 451 330 453 344 462 351 480 34
 hi=np.clip(s(g,1.1)-s(g,4.5),0,None); hi/=np.percentile(hi[every],97); base=s(g,40); t=g/base*.55; tn=np.clip((s(g,2.5)-.24)/.52,0,1)
 w=np.clip(hi,0,1.15)*(.35+.65*tn)*every; w[body]*=.62; keep=~cv2.dilate((eye|nose|mth).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))).astype(bool); w*=keep
 # (the white blaze up between his eyes, and the white over his nose: him all over)
-bl=np.exp(-(((xx-292+(yy-250)*.02)/(8+np.clip(350-yy,0,140)*.17))**2))*((yy>205)&(yy<352)); w*=1-bl*.85; w*=1+.55*np.exp(-(((xx-312)/40)**2+((yy-428)/20)**2)); w*=1-np.exp(-((((xx-312)/36)**2+((yy-430)/22)**2)**2)); 
+bl=np.exp(-(((xx-292+(yy-250)*.02)/(8+np.clip(350-yy,0,140)*.17))**2))*((yy>205)&(yy<352)); w*=1-bl*.85; w*=1+.55*np.exp(-(((xx-312)/40)**2+((yy-428)/20)**2)); w*=1+.45*((yy>440)&(yy<610)&(xx>150)&(xx<520)); w*=1-np.exp(-((((xx-312)/36)**2+((yy-430)/22)**2)**2)); 
 # (his chest and legs: soft in the photograph, so looked at a bit wider)
 hb=np.clip(s(g,1.8)-s(g,9),0,None); hb/=np.percentile(hb[body&keep],96); w=np.where(body,np.clip(hb,0,1.1)*np.clip(.55+.45*tn,0,1)*.62*keep,w)
 
@@ -89,7 +89,7 @@ SP=bend([(494,132),(503,98),(496,62),(470,38),(436,32),(406,46),(392,72)]); SPP,
 for i in range(64):
     k=rng.random()*.93; j=int(k*(len(SPP)-8)); p=SPP[j]; t=SPP[j+6]-p; t/=np.hypot(*t); side=1 if rng.random()<.62 else -1; an=side*np.radians(rng.uniform(8,34)); d=np.array([t[0]*np.cos(an)-t[1]*np.sin(an),t[0]*np.sin(an)+t[1]*np.cos(an)]); l=rng.uniform(26,50)*(1-.25*k); dr=np.array([0,l*.34]); hair([tuple(p),tuple(p+d*l*.5+dr*.2),tuple(p+d*l+dr)],.66,3.3,1)
 hair([tuple(q) for q in SPP[::12]],.85,3)
-for q in ('178 732 185 746 183 761','208 733 216 746 214 760','232 730 240 742 240 754','436 732 444 746 442 758','462 734 469 748 467 761','488 726 495 738 494 748'): hair(nums(q),.75,2.8)
+for q in ('178 732 185 746 183 761','208 733 216 746 214 760','232 730 240 742 240 754','436 732 444 746 442 758','462 734 469 748 467 761','488 726 495 738 494 748'): hair(nums(q),.95,2.6,0)
 seen=set(); L=[]
 for q in out:
     if q[:2] in seen or not(0<=q[0]<1296 and 0<=q[1]<1296): continue
