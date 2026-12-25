@@ -1,2 +1,0 @@
-ENV2 31s {"mats":["Mesh c4c8cc 0.62 1 303 false 1024x512 true","door-batch c4c8cc 0.62 1 303 false 1024x512 true","Mesh 050607 0.32 1 301 true 64x0 false"],"cube":"true srgb 6 301","draw":false}
-ENV2 31s PROBLEMS 1 warning sharper: strips could not be checked
