@@ -1,6 +1,30 @@
-OCquest 54s sound running 44100
-OCquest 54s slaps in true
-OCquest 54s   fetched slap.js at 50.6 s
-OCquest 54s   fetched slaps.mp3?v=669d8f6a at 50.9 s
-OCquest 65s FAILED page.evaluate: Target crashed 
-OCquest 65s PROBLEMS 1 CRASH
+OCquest 33s sound running 44100
+OCquest 39s slaps in true
+OCquest 39s   fetched slap.js at 38.2 s
+OCquest 39s   fetched slaps.mp3?v=669d8f6a at 38.2 s
+OCquest 41s open chest 1.6 karen chest 1.78 slap | heard: det:windchime det:robin slap_body4 | 0.8 ms 0.26s x1.08, 157.8 ms 1.00s x1.00 | word SLAP! k 0.08 vol 0.45
+OCquest 42s open head 2.4 karen head 2.6 slap | heard: slap_face1 det:gull | 0.1 ms 0.26s x1.05, 0.3 ms 0.95s x1.07 | word THWAP! k 0.31 vol 0.58
+OCquest 43s open chest 3.4 karen chest 3.41 ko | heard: ko slap_body2 | 0.2 ms 0.26s x0.97, 0.2 ms 0.95s x0.95 | word WHAPPP! k 0.60 vol 0.76
+OCquest 44s open head 4.5 karen chest 2.98 slap | heard: slap_body4 | 0.2 ms 0.26s x0.97, 0.2 ms 0.95s x0.98, 149.3 ms 0.37s x1.00 | word THWAP! k 0.41 vol 0.65
+OCquest 45s FIST chest 1.6 MISSED | heard: det:drip  | word  k 0.41 vol 0.65
+OCquest 46s open head 2.4 karen chest 2.6 slap | heard: det:tweet det:coo slap_body3 | 0.1 ms 0.26s x0.99, 0.1 ms 0.95s x1.01, 203.2 ms 1.00s x1.00, 282.3 ms 0.37s x1.00 | word SMACK! k 0.31 vol 0.58
+OCquest 47s open chest 3.4 karen chest 3.19 slap | heard: slap_body1 det:tweet | 0.2 ms 0.26s x0.96, 0.2 ms 0.95s x0.99 | word KER-SLAP! k 0.47 vol 0.68
+OCquest 48s open head 4.5 karen chest 2.98 slap | heard: slap_body4 det:tweet | 0.2 ms 0.26s x1.04, 0.3 ms 0.95s x1.02, 5.0 ms 1.00s x1.00, 169.3 ms 0.37s x1.00 | word THWAP! k 0.41 vol 0.65
+OCquest 50s open chest 1.6 MISSED | heard: det:buzz  | word  k 0.41 vol 0.65
+OCquest 51s FIST head 2.4 karen head 2.6 slap | heard: punch | 0.4 ms 1.00s x1.26, 0.4 ms 1.00s x1.28, 87.5 ms 1.00s x1.00, 170.9 ms 1.00s x1.00 | word WHACK! k 0.41 vol 0.65
+OCquest 51s   punch: peak 0.24 loudest tenth -29.4 dB
+OCquest 51s   slap: peak 0.19 loudest tenth -35.3 dB
+OCquest 51s   ko: peak 0.14 loudest tenth -33.2 dB
+OCquest 51s   thwack: peak 0.17 loudest tenth -32.2 dB
+OCquest 51s   smash: peak 0.25 loudest tenth -25.0 dB
+OCquest 51s   face 1 how hard 0.1: peak 0.18 loudest tenth -28.7 dB
+OCquest 51s   face 2 how hard 0.5: peak 0.21 loudest tenth -23.6 dB
+OCquest 51s   face 3 how hard 1: peak 0.41 loudest tenth -19.3 dB
+OCquest 51s   face 4 how hard 1: peak 0.40 loudest tenth -18.5 dB
+OCquest 51s   face 5 how hard 1: peak 0.38 loudest tenth -18.8 dB
+OCquest 51s   body 1 how hard 0.1: peak 0.15 loudest tenth -27.6 dB
+OCquest 51s   body 2 how hard 0.5: peak 0.22 loudest tenth -22.8 dB
+OCquest 51s   body 3 how hard 1: peak 0.44 loudest tenth -19.1 dB
+OCquest 51s   body 4 how hard 1: peak 0.40 loudest tenth -18.8 dB
+OCquest 51s   body 5 how hard 1: peak 0.47 loudest tenth -17.3 dB
+OCquest 51s no errors
