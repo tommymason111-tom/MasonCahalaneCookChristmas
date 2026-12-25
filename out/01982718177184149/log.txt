@@ -1,2 +1,7 @@
 sfo 3s never answered: jimmy.lo.tex
 sfo 3s never answered: jimmy.glb
+sfo 101s karen:tewkes:hangry (got ready: sandybay): NOT IN after 90 s: STUCK, 8 there; 0 shaders
+sfo 101s    bulbs: 0:0 2412:0.3 2461:0.42 5376:0.45 5407:0.5 5617:0.59 5669:0.63 5740:0.68 5833:0.72 5886:0.76 5957:0.81 46031:0.85 46067:0.95
+sfo 101s    warm-refl 47 | warm-geo 47 | warm-frame 203 | level 702 | atlas 2355 | spawns 2412 | photos 2440 | light 2593 | warmup 2593 | warm-tex 4157 | warm-refl 4880 | warm-geo 4880 | warm-frame 5375 | ready 5383 | family 5392 | in-joan 5393 | in-lisa 5509 | in-tommy 5605 | in-charli 5667 | in-paul 5734 | in-michael 5817 | in-sophie 5885 | in-jimmy 5953 | photos-late 45983 | details 45985 | all-in 45992 | ready 45993
+sfo 102s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
