@@ -1,0 +1,22 @@
+hold1 30s visit 1: picked to in 9.4 s
+hold1 33s visit 1: click to first picture 34 ms
+hold1 33s v1 0 first 3s: 97 pictures, gap middle 30.6 1in20 76 worst 239; own middle 2.6 1in20 14.3 worst 32; between middle 25.4 1in20 67
+hold1 33s v1 1 start: 147 pictures, gap middle 21.7 1in20 38 worst 85; own middle 1.5 1in20 4.1 worst 16; between middle 19.7 1in20 37
+hold1 33s v1 2 who: 105 pictures, gap middle 31.5 1in20 70 worst 193; own middle 2.0 1in20 8.7 worst 31; between middle 30.0 1in20 65
+hold1 33s v1 3 house: 109 pictures, gap middle 30.3 1in20 68 worst 98; own middle 1.8 1in20 6.4 worst 36; between middle 27.6 1in20 66
+hold1 33s v1 4 what: 79 pictures, gap middle 36.1 1in20 120 worst 183; own middle 2.5 1in20 10.9 worst 40; between middle 32.3 1in20 116
+hold1 33s v1 5 lights: 282 pictures, gap middle 22.0 1in20 70 worst 165; own middle 1.6 1in20 5.3 worst 133; between middle 20.1 1in20 64
+hold1 33s v1 6 in: 55 pictures, gap middle 41.0 1in20 79 worst 117; own middle 21.1 1in20 35.3 worst 61; between middle 19.3 1in20 50
+hold1 33s longest: 239(32) vr-session>hall-all +0.0, 193(10) warmup>warmup +10.1, 183(2) warm-tex>warm-geo +14.9, 165(133) rehearsed>vr-frame +25.9, 156(3) sent>sent +24.1, 155(2) ready>ready +17.4, 150(2) warm-geo>warm-geo +15.1, 128(9) photos>photos +8.6, 127(8) hall-all>hall-all +1.6, 120(4) ready>ready +17.2, 114(1) in-michael>in-michael +20.6, 108(2) in-sophie>in-sophie +21.2, 101(2) sent>sent +25.7, 98(0) warm-tex>warm-tex +13.6, 90(1) walls>walls +23.6, 89(9) hall-all>hall-all +2.5, 88(57) vr-frame>vr-frame +26.1, 88(2) sent>sent +25.5, 88(7) in-joan>in-joan +16.7, 87(2) sent>sent +25.1, 86(1) warm-tex>warm-tex +13.4, 86(16) hall-all>hall-all +2.3
+hold1 58s visit 2: picked to in 5.6 s
+hold1 61s visit 2: click to first picture 19 ms
+hold1 61s v2 0 first 3s: 109 pictures, gap middle 25.0 1in20 72 worst 184; own middle 2.6 1in20 11.4 worst 29; between middle 22.1 1in20 62
+hold1 61s v2 1 start: 150 pictures, gap middle 21.1 1in20 42 worst 64; own middle 1.9 1in20 5.6 worst 19; between middle 18.5 1in20 40
+hold1 61s v2 2 who: 124 pictures, gap middle 21.3 1in20 68 worst 104; own middle 2.3 1in20 6.5 worst 24; between middle 18.7 1in20 66
+hold1 61s v2 3 house: 133 pictures, gap middle 21.4 1in20 60 worst 117; own middle 2.1 1in20 7.5 worst 35; between middle 18.7 1in20 56
+hold1 61s v2 4 what: 105 pictures, gap middle 23.1 1in20 72 worst 93; own middle 2.1 1in20 7.5 worst 35; between middle 20.1 1in20 68
+hold1 61s v2 5 lights: 180 pictures, gap middle 22.6 1in20 68 worst 114; own middle 1.7 1in20 6.6 worst 52; between middle 19.4 1in20 62
+hold1 61s v2 6 in: 52 pictures, gap middle 45.3 1in20 66 worst 96; own middle 20.3 1in20 32.9 worst 40; between middle 23.8 1in20 44
+hold1 61s longest: 184(29) vr-session>hall-all +0.0, 117(1) warm-tex>warm-geo +12.4, 114(2) sent>sent +20.1, 104(6) photos>photos +8.7, 103(1) in-sophie>in-sophie +17.9, 99(14) hall-all>hall-all +1.7, 96(9) photos>photos +9.0, 93(11) in-lisa>in-lisa +14.6, 89(9) hall-all>hall-all +2.0, 89(2) in-lisa>in-lisa +14.8, 89(2) in-michael>in-michael +17.4, 88(5) warm-geo>warm-geo +12.5, 86(4) in-michael>in-michael +17.5, 84(3) atlas>atlas +7.0, 84(4) hall-all>hall-all +1.5, 83(3) in-lisa>in-lisa +14.5, 80(2) photos>photos +8.0, 80(4) in-joan>in-joan +14.0, 78(8) warm-tex>warm-tex +11.7, 77(2) photos>photos +8.1, 76(5) warm-tex>warm-tex +11.4, 76(2) sent>sent +21.5
+hold1 61s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
