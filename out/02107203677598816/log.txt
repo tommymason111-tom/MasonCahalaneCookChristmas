@@ -1,2 +1,0 @@
-st_glove 50s on tinsel
-st_glove 62s no errors
