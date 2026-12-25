@@ -1,3 +1,8 @@
 Nchp 48s built
 Nchp 154s 0 tewkes picture 35392 turned 45588 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":180,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":345,"textures":227}}
 Nchp 202s 1 sandybay picture 32072 turned 38853 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":731,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":311,"textures":217}}
+Nchp 236s 2 tewkes picture 34014 turned 43764 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":1128,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":317,"textures":222}}
+Nchp 236s done
+Nchp 236s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
