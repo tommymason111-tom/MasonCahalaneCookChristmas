@@ -1,0 +1,25 @@
+GRb 27s in {"park":"hi","kinds":[[0.159,0.3046,0.0272,0.056],[0.1351,0.3046,0.0249,0.036],[0.13,0.242,0.0437,0.054]]}
+GRb 27s the park grass [-9.697590873731292,27.34940939688807,0]
+GRb 27s time ["day",0,0]
+GRb 38s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+GRb 47s front day {"covered":0,"ground":[0.0627,0.1473,0.0265],"blade":[0,0,0],"ratio":[0,0,0],"tris":774231,"was":{"covered":0.1,"ratio":[0.848,0.9119,0.8346]},"times":[null,null,null],"then":[0.0006,0.0001,0.0004]} 
+GRb 47s time ["day",0,0]
+GRb 60s frontfeet day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":763420,"was":{"covered":0,"ratio":[0.5417,0.6712,0.4916]},"times":[null,null,null],"then":[null,null,null]} 
+GRb 60s time ["day",0,0]
+GRb 66s back day {"covered":0.1,"ground":[0.295,0.4498,0.1206],"blade":[0.2683,0.4182,0.1065],"ratio":[0.9093,0.9298,0.8832],"tris":357402,"was":{"covered":0.2,"ratio":[0.8472,0.9007,0.8123]},"times":[1.0991,1.105,1.111],"then":[1.0019,0.9996,1.0101]} 
+GRb 66s time ["night",1,1]
+GRb 72s back night {"covered":0,"ground":[0.0245,0.0411,0.0139],"blade":[0.0234,0.0384,0.0127],"ratio":[0.9552,0.9331,0.9174],"tris":375562,"was":{"covered":0.1,"ratio":[0.8118,0.8485,0.7816]},"times":[1.0264,0.6853,1.4637],"then":[0.8369,0.8407,0.8117]} 
+GRb 72s time ["day",0,0]
+GRb 78s backfeet day {"covered":0.1,"ground":[0.2937,0.4501,0.1202],"blade":[0.2666,0.4163,0.1052],"ratio":[0.9077,0.9249,0.875],"tris":368178,"was":{"covered":0.2,"ratio":[0.8381,0.8951,0.8023]},"times":[1.097,1.1142,1.1227],"then":[1.0026,0.9995,1.0102]} 
+GRb 79s time ["day",0,0]
+GRb 89s over day {"covered":0,"ground":[0.202,0.2865,0.0692],"blade":[0.0876,0.1963,0.0339],"ratio":[0.4338,0.6852,0.4898],"tris":857031,"was":{"covered":0.1,"ratio":[0.8554,0.7742,0.3359]},"times":[2.4558,1.437,1.9088],"then":[0.9995,0.9999,1.0049]} 
+GRb 89s time ["dusk",0.7,0.9]
+GRb 98s over dusk {"covered":0,"ground":[0.0147,0.0254,0.0156],"blade":[0.006,0.0144,0.0083],"ratio":[0.4086,0.5692,0.5364],"tris":951177,"was":{"covered":0.1,"ratio":[0.6093,0.5993,0.1016]},"times":[2.0328,1.2083,1.3072],"then":[0.8155,0.8217,0.8247]} 
+GRb 98s time ["night",1,1]
+GRb 108s over night {"covered":0,"ground":[0.0129,0.0229,0.0188],"blade":[0.0058,0.0127,0.01],"ratio":[0.4481,0.5539,0.532],"tris":982645,"was":{"covered":0.1,"ratio":[0.547,0.6488,0.0833]},"times":[1.9672,1.2284,1.3352],"then":[0.8052,0.8214,0.8206]} 
+GRb 109s time ["day",0,0]
+GRb 116s feet day {"covered":0.5,"ground":[0.3091,0.4102,0.11],"blade":[0.1625,0.3189,0.0612],"ratio":[0.5256,0.7774,0.5567],"tris":715270,"was":{"covered":1.6,"ratio":[0.9137,0.8449,0.3763]},"times":[2.189,1.3273,1.8243],"then":[0.9983,1.0002,1.009]} 
+GRb 116s time ["day",0,0]
+GRb 126s fly day {"covered":0,"ground":[0.17,0.2503,0.0549],"blade":[0.0731,0.1672,0.0263],"ratio":[0.4302,0.6679,0.4786],"tris":996314,"was":{"covered":0,"ratio":[0.7618,0.6949,0.2976]},"times":[2.3755,1.4554,1.9375],"then":[0.9993,0.9996,1.0003]} 
+GRb 126s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
