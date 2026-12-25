@@ -1,0 +1,36 @@
+mvp4_sandybay 17s SAYS built ahead ReferenceError: still is not defined
+    at http://localhost:42353/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:42353/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:42353/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:42353/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:42353/
+mvp4_sandybay 23s SAYS built ReferenceError: still is not defined
+    at http://localhost:42353/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:42353/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:42353/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:42353/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:42353/js/xma
+mvp4_sandybay 43s SAYS built ahead ReferenceError: still is not defined
+    at http://localhost:42353/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:42353/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:42353/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:42353/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:42353/
+mvp4_sandybay 53s SAYS built ReferenceError: still is not defined
+    at http://localhost:42353/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:42353/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:42353/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:42353/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:42353/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:42353/js/xma
