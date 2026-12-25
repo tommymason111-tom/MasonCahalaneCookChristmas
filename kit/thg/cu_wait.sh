@@ -1,0 +1,2 @@
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad
+for i in $(seq 1 55); do for d in $(find $S/far/res -name code -newermt '2026-12-25 12:48' -printf '%h\n'); do grep -q "^cu[a-z]*[Z]\? " $d/log.txt 2>/dev/null && { b=$(basename $d); [ -e $S/thg/cu_seen_$b ] || { touch $S/thg/cu_seen_$b; echo "== $b"; grep -v "^[0-9]* \(right\|left\) " $d/log.txt | cut -c1-260 | tail -32; X=1; }; }; done; [ -n "$X" ] && break; sleep 10; done; head -1 $S/far/status.txt; grep "t_cu\|cusm" $S/far/status.txt | wc -l
