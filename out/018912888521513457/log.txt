@@ -1,0 +1,3 @@
+TWold2 35s first load: most 1091 MB at 6.9s (page 531, gpu 400, net 67, browser 79); page alone most 531, gpu 400; at the end 1091 (page 531)
+TWold2 35s first play: most 2898 MB at 23.9s (page 671, gpu 1898, net 78, browser 237); page alone most 792, gpu 1898; at the end 2879 (page 657)
+TWold2 35s ready 7107 all in 9289
