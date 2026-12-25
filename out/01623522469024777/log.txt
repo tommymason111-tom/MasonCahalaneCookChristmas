@@ -1,7 +1,0 @@
-mapkey_sandybay_iphone 13s tommy roam: ready-made, 729 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
-mapkey_sandybay_iphone 21s karen hangry: ready-made, 518 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
-mapkey_sandybay_iphone 31s joan roam: ready-made, 740 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
-mapkey_sandybay_iphone 40s jimmy fling: ready-made, 797 ms, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
-mapkey_sandybay_iphone 48s lisa fling: ready-made, 637 ms, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
-mapkey_sandybay_iphone 48s the ready-made map is used every time
-mapkey_sandybay_iphone 48s no errors
