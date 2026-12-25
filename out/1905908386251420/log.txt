@@ -1,0 +1,4 @@
+a7quest 23s full 68
+a7quest 23s {"most":"11 samplers "}
+a7quest 23s in
+a7quest 31s sun 7389 draws 163 triangles 470497
