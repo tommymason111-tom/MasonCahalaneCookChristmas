@@ -1,0 +1,2 @@
+import sys; from PIL import Image
+o, w, *f = sys.argv[1:]; w = int(w); im = [Image.open(x).convert('RGB') for x in f]; im = [i.resize((w, round(i.size[1] * w / i.size[0])), Image.LANCZOS) for i in im]; c = min(len(im), 4) if len(im) != 6 else 3; r = -(-len(im) // c); h = max(i.size[1] for i in im); s = Image.new('RGB', (w * c, h * r), '#cfc8bd'); [s.paste(i, (k % c * w, k // c * h)) for k, i in enumerate(im)]; s.save(o, quality=92)
