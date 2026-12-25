@@ -1,0 +1,9 @@
+Tnew1 31s first load: most 1510 MB at 5.6s (page 671, gpu 602, net 77, browser 136); page alone most 671, gpu 602; at the end 1510 (page 671)
+Tnew1 31s first play: most 3729 MB at 31.0s (page 896, gpu 2410, net 93, browser 308); page alone most 985, gpu 2429; at the end 3729 (page 896)
+Tnew1 31s ready 5823 all in 6037
+Tnew1 31s 0s 100/33  1s 350/100  2s 518/99  3s 591/155  5s 553/448  6s 671/602  7s 831/733  8s 778/779  9s 792/1014  10s 836/1122  11s 851/1230  12s 885/1336  14s 921/1484  15s 825/1846  16s 852/2089  17s 870/2429  18s 888/2411  19s 889/2411  21s 888/2410  22s 890/2410  23s 891/2410  24s 891/2410  25s 892/2410  26s 895/2410  28s 895/2410  29s 895/2410  30s 896/2410
+Tnew1 64s second load: most 1750 MB at 1.9s (page 1156, gpu 137, net 98, browser 338); page alone most 1156, gpu 634; at the end 1651 (page 763)
+Tnew1 64s second play: most 3697 MB at 16.2s (page 875, gpu 2411, net 90, browser 299); page alone most 1042, gpu 2417; at the end 3677 (page 884)
+Tnew1 64s ready 4434 all in 4600
+Tnew1 64s 0s 818/79  1s 1007/136  2s 1057/137  4s 700/453  5s 778/639  6s 934/752  7s 871/909  8s 855/1068  9s 883/1148  10s 914/1285  12s 993/1360  13s 982/1669  14s 1042/1934  15s 859/2230  16s 879/2385  18s 883/2387  19s 883/2387  20s 882/2387  21s 882/2387  22s 885/2387  24s 888/2388  25s 888/2388  26s 879/2387  27s 883/2388  28s 883/2388  29s 884/2388
+Tnew1 64s PROBLEMS 1 warning sharper: strips could not be checked
