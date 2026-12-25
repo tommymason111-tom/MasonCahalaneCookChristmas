@@ -510,9 +510,12 @@ function hits() {
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }
 }
+// (the noise of a hand on somebody: open, it's a slap (slap.js, fetched once you've settled in); a fist's a punch)
+let slap = null; const wakeSlap = () => import('./slap.js').then(m => { slap = XM.slap = m; return m.load(); }).catch(e => console.warn('slap', e)), smack = (hw, part, at, speed, res, h) => (slap ? slap.land(hw, part, at, speed, res, h) : sfx(h && h.sq ? hw.sfx : 'slap', at, hw.vol));
+const smackable = () => { const D = dream && dream.cops, L = everyone(); if (!D || !D.running) return L; SM.length = 0; for (const c of L) SM.push(c); for (const o of D.cops) if (o.up || o.mode === 'down') SM.push(o.c); return SM; }, SM = [];      // (whoever a hand can land on)
 // VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
-const clout = new Clout(player, { everyone, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
-  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, at, hw.vol); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
+const clout = new Clout(player, { everyone: smackable, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
+  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
 player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
@@ -550,7 +553,7 @@ const touch = useTouch({
       const along = _a.subVectors(it.pos, ray.origin).dot(ray.direction);
       if (along > 0 && along < bd && ray.distanceSqToPoint(it.pos) < (it.radius + 0.07) ** 2) { bd = along; best = it; } }
     let part = null, c = null;
-    for (const x2 of everyone()) for (const p of x2.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z);
+    for (const x2 of smackable()) for (const p of x2.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z);
       const along = _a.subVectors(_b, ray.origin).dot(ray.direction);
       if (along > 0 && along < bd && ray.distanceSqToPoint(_b) < (p.radius + 0.05) ** 2) { bd = along; part = p; c = x2; best = null; } }
     // Teddy: a tap on him is always a pet (never a slap, never a fling)
@@ -737,11 +740,11 @@ function startFlat() {
 function hitPerson(c, part, ray) {
   if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
   const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
-  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; sfx(hw.sfx, _b, hw.vol); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
+  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
 }
 function justMissed(ray, reach) {
   let got = null, bg = 0.16;
-  for (const c of everyone()) { const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - ray.origin.x) > reach + 1 || Math.abs(r.z - ray.origin.z) > reach + 1) continue; for (const p of c.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z); const along = _a.subVectors(_b, ray.origin).dot(ray.direction); if (along < 0 || along > reach) continue; const g = Math.sqrt(ray.distanceSqToPoint(_b)) - p.radius; if (g < bg) { bg = g; got = { c, part: p }; } } }
+  for (const c of smackable()) { const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - ray.origin.x) > reach + 1 || Math.abs(r.z - ray.origin.z) > reach + 1) continue; for (const p of c.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z); const along = _a.subVectors(_b, ray.origin).dot(ray.direction); if (along < 0 || along > reach) continue; const g = Math.sqrt(ray.distanceSqToPoint(_b)) - p.radius; if (g < bg) { bg = g; got = { c, part: p }; } } }
   return got && player.canGrabNow(player.head, got.part.body.position) ? got : null;      // (not through a wall)
 }
 game.touch = touch;
@@ -1193,7 +1196,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
