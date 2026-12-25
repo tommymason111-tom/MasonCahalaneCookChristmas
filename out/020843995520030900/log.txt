@@ -1,0 +1,5 @@
+fn 51s in it: tinsel calm false
+fn 52s stood at 14.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
+fn 53s picture 1 at 0.7 v 8.8
+fn 68s picture 2 at 1.2 v 16.7
+fn 79s picture 3 at 3.0 v 17.5
