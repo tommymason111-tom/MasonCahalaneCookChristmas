@@ -1,0 +1,13 @@
+f3quest 24s full 76
+f3quest 24s {"most":"11 samplers "}
+f3quest 24s in
+f3quest 37s front 12600 draws 358 triangles 950806
+f3quest 39s fronte 2115 draws 362 triangles 963678
+f3quest 41s gardenh 2048 draws 348 triangles 832533
+f3quest 43s win 1704 draws 172 triangles 458183
+f3quest 45s lawn 1986 draws 124 triangles 236647
+f3quest 47s kerb 1952 draws 238 triangles 681499
+f3quest 49s kerbl 1519 draws 169 triangles 312149
+f3quest 51s bed 2184 draws 135 triangles 232462
+f3quest 52s road 1350 draws 133 triangles 216373
+f3quest 52s PROBLEMS 1 warning sharper: strips could not be checked
