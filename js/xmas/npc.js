@@ -262,7 +262,7 @@ export class Neighbours {
     if (this.t - (c.sawT || -9) > 4) { c.sawT = this.t; c.jumpy = Math.random() < 0.15; this.look(c, this.g.player.head, 1.6); c.speakT = 0; c.speak('car', 5); if (!c.jumpy && c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; if (c.w) c.w.hold = 1.6; } }
     if (tti < 0.95 && !(c.dodging > this.t)) { if (c.jumpy) { const m = Math.sign(lx) || 1; c.dodging = this.t + 1.3; c.faceYaw = null; c.jumpT = 0.4; c.goTo(c.pos.x + k * m * 2.6, c.pos.z - s * m * 2.6, 3.4); } else if (c.jumpT <= 0) c.jumpT = 0.5; } return true; }
   // THE CAR YOU'RE IN, AND ANYBODY IN FRONT OF IT: over the bonnet they go if you're shifting, flat on their back if you're only rolling, out of the way if it's barely moving, and nobody's ever under it. They're up again after with
-  // something to say. (The family are left alone: the car stops for them, drive.js hold())
+  // something to say. (The family the same: car_family.js)
   cars(dt) {
     // (a car that's been left somewhere: nobody walks through it)
     const L = this.o.cars && this.o.cars(); if (L) for (const o of L) for (const c of this.on) { const dx = c.pos.x - o.x, dz = c.pos.z - o.z; if (dx * dx + dz * dz > 9 || c.seated || c.rag.mode !== 'anim' || c.state === 'grabbed') continue; const s = Math.sin(o.ry), k = Math.cos(o.ry), lx = dx * k - dz * s, lz = dx * s + dz * k, a = o.C.W / 2 + 0.24 - Math.abs(lx), b = o.C.L / 2 + 0.24 - Math.abs(lz); if (a <= 0 || b <= 0) continue; const q = Math.min(1, dt * 14), r = c.rag.root; if (a < b) { const n = a * q * (Math.sign(lx) || 1); r.x += k * n; r.z -= s * n; } else { const n = b * q * (Math.sign(lz) || 1); r.x += s * n; r.z += k * n; } }

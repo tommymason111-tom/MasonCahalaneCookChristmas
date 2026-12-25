@@ -1088,6 +1088,8 @@ export function playBuffer(buf, pos = null, vol = 1, key = null, bus = 'voices',
 }
 // a line playing turned right down for a few seconds (the narrator, while someone in the game says something)
 export function duckVoice(key, secs) { const s = VPLAY.get(key); if (!s || !s._g || !ctx) return; const t = ctx.currentTime, g = s._g.gain; g.cancelScheduledValues(t); g.setTargetAtTime(s._v * 0.2, t, 0.06); g.setTargetAtTime(s._v, t + Math.max(0.2, secs), 0.25); }
+// everything but the voices turned down a bit while somebody's saying something that matters, then back up again (secs: how long. 0: now)
+export function turnDown(secs, k = 0.45) { if (!ctx || hush) return; const t = ctx.currentTime; for (const b of ['fx', 'ambience', 'music']) { if (!BUS[b]) continue; const g = BUS[b].gain; g.cancelScheduledValues(t); if (secs > 0) g.setTargetAtTime(MIX[b] * k, t, 0.06); g.setTargetAtTime(MIX[b], t + Math.max(0, secs), 0.2); } }
 export const voicePlaying = (key) => VPLAY.has(key);
 export function stopVoice(key) { const s = VPLAY.get(key); if (s) { try { s.stop(); } catch (e) {} VPLAY.delete(key); } }
 
