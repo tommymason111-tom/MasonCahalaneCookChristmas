@@ -1,0 +1,18 @@
+a5quest 27s full 67
+a5quest 27s {"most":"11 samplers "}
+a5quest 27s in
+a5quest 36s street 8833 draws 145 triangles 246251
+a5quest 38s streetw 1626 draws 142 triangles 231483
+a5quest 46s front 8201 draws 359 triangles 992781
+a5quest 48s fronte 1730 draws 364 triangles 1006469
+a5quest 49s garden 1596 draws 176 triangles 532491
+a5quest 51s gardenh 2123 draws 355 triangles 893565
+a5quest 54s deck 2177 draws 247 triangles 668396
+a5quest 55s side 1870 draws 235 triangles 672324
+a5quest 57s gate 1739 draws 294 triangles 887905
+a5quest 59s win 1623 draws 170 triangles 461293
+a5quest 61s sun 1664 draws 177 triangles 514409
+a5quest 62s close 1621 draws 120 triangles 204048
+a5quest 64s hedge 1771 draws 145 triangles 356712
+a5quest 66s down 1605 draws 312 triangles 850265
+a5quest 66s PROBLEMS 1 warning sharper: strips could not be checked
