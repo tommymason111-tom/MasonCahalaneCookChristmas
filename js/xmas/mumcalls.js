@@ -41,7 +41,7 @@ export class MumCalls {
   // nothing on that's anybody's business but his?
   quiet() { const g = this.g, m = this.mode; return g.modeId !== 'fling' && !(g.dream && g.dream.on) && !g.G.over && !(m && (m.ended || m.over)) && !g.player.drive; }
   can(c) {
-    const L = this.g.life, m = this.mode, k = c.life ? c.life.k : 'none'; if (!this.quiet() || c.state !== 'idle' || c.seated || c.speakT > 0 || !L.talks || !L.talks.free(c) || !['none', 'start', 'wander', 'follow', undefined].includes(k) || c.trip) return false;
+    const L = this.g.life, m = this.mode, k = c.life ? c.life.k : 'none'; if (!this.quiet() || c.state !== 'idle' || c.seated || c.speakT > 0 || !L.talks || !L.talks.free(c) || !['none', 'start', 'wander', 'follow', undefined].includes(k) || c.trip || !L.talks.clearOfDoors(c.rag.root.x, c.rag.root.z)) return false;      // (nor stood in a doorway: he'd be there for most of a minute)
     if (m && ((m.dz && !m.dz.ended) || m.dzNext < 1.6)) return false;      // (Nan's Hangry: she rings between two of the jobs, so you hear who it is. He carries on through the next one, unless it's his)
     return !(this.g.carrier && this.g.carrier.who === c) && this.dist(c) < NEAR; }
   // called away: he's been picked up, knocked over, sat down, or somebody's got him doing something
@@ -97,7 +97,9 @@ export class MumCalls {
     for (let i = 0; i < 12; i++) {
       const a = c.rag.yaw + (stuck ? rnd(-3.14, 3.14) : rnd(-1.9, 1.9)), d = stuck ? rnd(0.8, 2.6) : rnd(0.7, 1.7), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d, n = nav.idx(x, z); if (n < 0 || !nav.free[n] || !nav.roomy(x, z) || !T.clearOfDoors(x, z) || (!g.life.allowed(x, z) && g.life.allowed(p.x, p.z)) || Math.abs(F(x, z) - F(p.x, p.z)) > 0.03) continue;
       const dx = x - p.x, dz = z - p.z, u = clamp(((h.x - p.x) * dx + (h.z - p.z) * dz) / (dx * dx + dz * dz), 0, 1), was = Math.hypot(h.x - p.x, h.z - p.z), off = Math.hypot(h.x - p.x - dx * u, h.z - p.z - dz * u); if (off < Math.min(1.05, was - 0.02) || Math.hypot(h.x - x, h.z - z) < 1.15) continue;
-      if (!nav.clear(_2a.set(p.x, p.z), _2b.set(x, z)) || g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75)) continue; c.goTo(x, z, 0.62); return; } }
+      if (!nav.clear(_2a.set(p.x, p.z), _2b.set(x, z)) || g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75)) continue; c.goTo(x, z, 0.62); return; }
+    // (boxed in, and in the way: the nearest bit of open floor, round whatever's there)
+    if (stuck && nav.roomNear) { const q = nav.roomNear(p.x, p.z, (x, z) => Math.hypot(h.x - x, h.z - z) > 1.2 && T.clearOfDoors(x, z) && (g.life.allowed(x, z) || !g.life.allowed(p.x, p.z)) && !g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75), () => true); if (q) c.goTo(q.x, q.y, 0.7); } }
 
   // ---- goodbye: a look at it, and back in his pocket
   putaway(c) {
