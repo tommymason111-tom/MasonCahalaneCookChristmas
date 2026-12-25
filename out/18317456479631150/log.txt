@@ -1,0 +1,11 @@
+bktitle 4s none 390x844 ok {"view":[390,844],"play":[37,507,353,573],"book":[37,583,353,631],"ver":[16,717,374,732],"words":"📖 Book of surprises 0 of 16","wide":390,"tall":0,"menu":0,"ok":true}
+bktitle 5s   book ok {"n":"0 of 16 found","cards":0,"q":16,"dream":false,"box":[12,109,378,735],"wide":0,"tall":0,"x":46,"font":true}
+bktitle 10s some 390x844 ok {"view":[390,844],"play":[37,507,353,573],"book":[37,583,353,631],"ver":[16,717,374,732],"words":"📖 Book of surprises 6 of 16","wide":390,"tall":0,"menu":0,"ok":true}
+bktitle 12s   book ok {"n":"6 of 16 found","cards":6,"q":10,"first":"Nan's telly","dream":false,"box":[12,12,378,832],"wide":0,"tall":712,"x":46,"font":true}
+bktitle 18s some 844x390 ok {"view":[844,390],"play":[489,96,807,162],"book":[489,172,807,220],"ver":[16,340,828,355],"words":"📖 Book of surprises 6 of 16","wide":844,"tall":0,"menu":0,"ok":true}
+bktitle 20s   book ok {"n":"6 of 16 found","cards":6,"q":10,"first":"Nan's telly","dream":false,"box":[12,12,832,378],"wide":0,"tall":373,"x":46,"font":true}
+bktitle 25s some 667x375 ok {"view":[667,375],"play":[358,83,630,149],"book":[358,159,630,207],"ver":[16,328,651,343],"words":"📖 Book of surprises 6 of 16","wide":667,"tall":0,"menu":0,"ok":true}
+bktitle 27s   book ok {"n":"6 of 16 found","cards":6,"q":10,"first":"Nan's telly","dream":false,"box":[12,12,655,363],"wide":0,"tall":640,"x":46,"font":true}
+bktitle 32s some 375x667 ok {"view":[375,667],"play":[37,413,338,479],"book":[37,489,338,537],"ver":[16,624,359,639],"words":"📖 Book of surprises 6 of 16","wide":375,"tall":0,"menu":0,"ok":true}
+bktitle 34s   book ok {"n":"6 of 16 found","cards":6,"q":10,"first":"Nan's telly","dream":false,"box":[12,12,363,655],"wide":0,"tall":937,"x":46,"font":true}
+bktitle 38s some 320x568 ok {"view":[320,568],"play":[37,432,283,498],"book":[37,508,283,556],"ver":[16,661,304,676],"words":"📖 Book of surprises 6 of 16","wide":320,"tall":0,"menu":128,"ok":true}
