@@ -1,0 +1,6 @@
+pc3 8s old SAYS sharper: strips could not be checked
+pc3 51s old {"where":"club","bar":"here","walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":177,"hid":18},"secs":32}
+pc3 102s new {"where":"club","bar":"here","walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":170,"hid":17},"secs":32}
+pc3 124s club OLD the game's step 4.91 (5.7 5.0 4.7 4.8 4.9) the drawing 6.69 (7.5 6.6 6.2 6.7 6.7) BOTH 11.60 ms; draws 316 triangles 1493k full neighbours 6
+pc3 124s club NEW the game's step 3.92 (4.1 3.9 4.9 3.5 3.6) the drawing 6.19 (6.3 6.2 7.6 5.6 5.7) BOTH 10.11 ms; draws 306 triangles 1495k full neighbours 6
+pc3 125s PROBLEMS 1 warning sharper: strips could not be checked
