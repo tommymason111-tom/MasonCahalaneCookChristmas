@@ -1,2 +1,6 @@
 WBI 19s SAYS sharper: strips could not be checked
 WBI 29s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":11932}
+WBI 51s 
+bar here board true
+WBI 51s errors 0
+WBI 51s PROBLEMS 1 warning sharper: strips could not be checked
