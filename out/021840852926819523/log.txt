@@ -1,0 +1,7 @@
+nc3 70s in ["mighty","powers true","in false","count Starting in 3 150.0 0 x0 wave 0 wait 44.0 fight false L  due 0 mighty walk up 0.0","no board yet"]
+nc3 71s rows ["run ",2450,[["Whirrjacks",2],["Thumpjack",1],["Clatterjacks",2]],[["Best run","5 in a row"]]]
+nc3 74s ON THE LAWN was going 0.0; up at 1.7 s, 1.60 m off, 0 deg from the middle, 0.00 above his eyes, turned 0 deg from facing him, wide 0.65, bottom 1.13 off the ground, speed 0.0, walk hang false 0.0 arrow walker:drop 0.1 none walker:leave 3.6 none 
+nc3 74s go again by the left trigger: hot 0 beam true left -> count on mighty bad guys true
+nc3 76s LYING DOWN run  eyes at 0.40 looking up 0.99 was going 0.0; up at 1.7 s, 1.60 m off, 20 deg from the middle, 1.39 above his eyes, turned 0 deg from facing him, wide 0.65, bottom 1.32 off the ground, speed 0.0, walk hang false || and up on his feet again: up at 1.7 s, 1.60 m off, 0 deg from the middle, 0.00 above his eyes, turned 0 deg from facing him, wide 0.65, bottom 1.13 off the ground, speed 0.0, walk hang false
+nc3 77s take it off by the right trigger: hot -1 beam true left -> off on null bad guys true
+nc3 77s no errors
