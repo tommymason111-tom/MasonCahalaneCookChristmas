@@ -4,8 +4,6 @@
 //                                        from: whatever make uses that isn't written inside it: functions, words, numbers
 //   drawn(id, key, make, ...from)        the same for a picture that's drawn here and never drawn on again: make: () => a texture (of numbers, or a canvas)
 //   numbers(id, key, make, ...from)      the same for lists of numbers: one, or anything plain with some in it
-//   look(id, key, h), keep(id, key, h, v)      for whoever has a fingerprint of their own (h): what's there, or null; and put it there, when the shelves are being made (making())
-//   shut(id)                             everything's been taken down that's wanted: its numbers are let go of
 // WHAT IT WAS MADE FROM: each thing's kept with a fingerprint of the words of make() and of all its from. Change any of them and it's simply made here again, till the shelves are made again too.
 // What you're given's your own: a copy, to do as you like with.
 import * as THREE from 'three'; import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { short } from '../../piccache.js'; import { onLeave } from '../../pace.js';
@@ -19,9 +17,6 @@ const print = (key, make, from) => short([key, make, ...from].map(q => (typeof q
 const find = (id, key, make, from) => { const p = OPEN.get(id), q = p && p.S && p.S.L[key]; return q && q.h === print(key, make, from) ? [p.S, q.v] : null; };
 function get(kind, id, key, make, from) { const f = !self.__shelf && find(id, key, make, from); if (f) try { return down(f[0], f[1]); } catch (e) { console.warn('shelf ' + id + ' ' + key, e); } const v = make(); if (!self.__shelf) return v; const note = (v) => { const S = self.__shelf[id] || (self.__shelf[id] = {}); try { S[key] = { h: print(key, make, from), v: up(v) }; } catch (e) { console.error('shelf ' + id + ' ' + key + ': ' + e.message); } return v; }; return v && v.then ? v.then(note) : note(v); }
 export const made = (id, key, make, ...from) => get('made', id, key, make, from), drawn = (id, key, make, ...from) => get('drawn', id, key, make, from), numbers = (id, key, make, ...from) => get('numbers', id, key, make, from);
-
-export const making = () => !!self.__shelf, look = (id, key, h) => { const p = OPEN.get(id), q = p && p.S && p.S.L[key]; return q && q.h === h ? down(p.S, q.v) : null; }, keep = (id, key, h, v) => { if (self.__shelf) (self.__shelf[id] || (self.__shelf[id] = {}))[key] = { h, v: up(v) }; };
-export const shut = (id) => { const p = OPEN.get(id); if (p) p.then(() => { p.S = null; if (OPEN.get(id) === p) OPEN.set(id, SHUT); }); }, SHUT = Object.assign(Promise.resolve(null), { S: null });
 
 // ---------------------------------------------------------------- down: what's on the shelf -> the thing itself
 const TEX = ['wrapS', 'wrapT', 'magFilter', 'minFilter', 'anisotropy', 'format', 'type', 'colorSpace', 'flipY', 'premultiplyAlpha', 'unpackAlignment', 'generateMipmaps', 'name', 'channel'];

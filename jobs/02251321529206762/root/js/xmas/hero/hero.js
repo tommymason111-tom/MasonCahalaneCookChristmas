@@ -52,7 +52,7 @@
 import { PHONE } from '../../quality.js'; import { picInStrips, packedInStrips } from '../../sharper.js';
 import * as THREE from 'three';
 import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js'; import { Round } from './round.js'; import { Theme } from './theme.js'; import { Radio } from './radio.js';
-import { shaders, inParts } from '../../early.js'; import { picture, step } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js'; import { open as shelf, shut } from './shelf.js';
+import { shaders, inParts } from '../../early.js'; import { picture, step } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js'; import { open as shelf } from './shelf.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
 // THE WORDS ARE ONLY HERE (they may change): anywhere else says H.me(id).name, and none's ever drawn into a picture. ready: he can be picked (one that isn't finished isn't offered)
@@ -115,7 +115,7 @@ export class Hero {
       const [m] = await Promise.all([FILES[id](), this.base(), shelf(id), shelf('sky')]), C = m.default, U = this.suit; K.info = C.info; if (this.dead) return; const h = new C(this);
       await Promise.all([U.few && U.have.size > 1 && this.on !== id && this.next !== id ? null : U.load(id), (async () => { await h.load(); if (this.dead) { if (h.dispose) h.dispose(); return; } K.new = remember(h, this); K.h = h; })(), this.card.pics.ahead(id, C.info.moves)]); K.ready = true; K.ms = Math.round(performance.now() - t0);
     })().catch(e => { console.warn('hero ' + id, e); this.kits.delete(id); if (this.dead) return; if (this.next === id) { this.next = null; this.body.off(); this.turned(); } else if (this.on === id && !this.who) this.off(); });
-    K.more = () => K.going || (K.going = K.all.then(async () => { if (this.dead || !K.h) return; if (K.h.rest) await K.h.rest(); await this.suit.rest(id); K.done = true; shut(id); }).catch(e => console.warn('hero ' + id, e))); return K; }
+    K.more = () => K.going || (K.going = K.all.then(async () => { if (this.dead || !K.h) return; if (K.h.rest) await K.h.rest(); await this.suit.rest(id); K.done = true; }).catch(e => console.warn('hero ' + id, e))); return K; }
   // GOT READY AHEAD: whichever he wore last, straight away (update); the rest ten seconds after he's in, or the moment he opens the menu, a sliver of a picture at a time. All four of them, in the order they're offered, then the rest of what they do, then whoever comes for him. If he's changed before one's ready, that one's made first
   async warm() {
     const quiet = async () => { while (!this.dead && (this.calm || this.next || (this.on && !this.whole))) await new Promise(r => setTimeout(r, 200)); if (this.dead) throw GONE; }, T = this.stages = [], lap = async (n, p) => { await quiet(); const t1 = performance.now(); await p(); T.push(n + ' ' + Math.round(performance.now() - t1)); };

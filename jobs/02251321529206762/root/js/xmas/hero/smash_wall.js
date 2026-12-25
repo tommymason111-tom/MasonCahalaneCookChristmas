@@ -2,7 +2,6 @@
 //
 //   W = new Walls(g)              g: the game (main.js)
 //   yield* W.build()              once, as the suit goes on, a sliver at a time: every wall, and for every wall a list of the triangles near it (so a punch only ever looks at those)
-//                                 (READY-MADE: which triangles those are, for every shape the house has, is on a shelf, assets/suits/walls-<place>.shelf. A shape that isn't quite the one it was made from is gone through here)
 //   W.at(pos, dir, reach)         the wall in front of a fist -> { run, a, y, side, d } or null
 //   W.spot(run, a, open)          the best place near there for a hole you can walk through -> { a, hw, base, top, ... } or null: never over the edge of a doorway or into the wall round the corner
 //   yield* W.cut(hole)            works out what's left of every triangle the hole goes through, and swaps it in, one shape at a time
@@ -10,7 +9,7 @@
 //
 // IT ALWAYS GOES BACK TO THE LAST CORNER. A shape with a hole in it is a copy, stood in for the real one, which is kept as it was, and goes back when its last hole's mended. The few really big ones (a copy's a megabyte or
 // more, too much to send to the chip in one go) aren't copied: the triangles in the way are folded up where they are, with what they were written down, and what's left round the edge of them is a little shape of its own.
-import * as THREE from 'three'; import { look, keep, making } from './shelf.js'; import { short } from '../../piccache.js';
+import * as THREE from 'three';
 
 const BIG = 6e5, THIN = 0.46, NEAR = 0.22, CELL = 0.5, SLACK = 900, TALL = 1.6;
 const num = (v, d) => (v == null ? d : v), _b = new THREE.Box3();
@@ -87,23 +86,14 @@ export class Walls {
   * build() {
     yield* this.collect(); yield; this.uses = new Map(); { const left = [this.scene]; let n = 0; while (left.length) { const o = left.pop(); if (++n % 300 === 0) yield; if (o.geometry) this.uses.set(o.geometry, (this.uses.get(o.geometry) || 0) + 1); left.push(...o.children); } } yield; const H = this.scene.userData.home, near = new Map(), R = this.runs; let k = 0;
     R.forEach((r, i) => { r.i = i; const x0 = r.n ? r.a0 : r.c - r.t / 2 - NEAR, x1 = r.n ? r.a1 : r.c + r.t / 2 + NEAR, z0 = r.n ? r.c - r.t / 2 - NEAR : r.a0, z1 = r.n ? r.c + r.t / 2 + NEAR : r.a1; r.box = [x0, x1, z0, z1]; for (let a = Math.floor(x0 / CELL); a <= Math.floor(x1 / CELL); a++) for (let b = Math.floor(z0 / CELL); b <= Math.floor(z1 / CELL); b++) { const q = a * 8192 + b; (near.get(q) || near.set(q, []).get(q)).push(i); } });
-    if (!R.length) { this.done = true; return; } const X0 = Math.min(...R.map(r => r.box[0])), X1 = Math.max(...R.map(r => r.box[1])), Z0 = Math.min(...R.map(r => r.box[2])), Z1 = Math.max(...R.map(r => r.box[3])), low = Math.min(...R.map(r => r.low)), top = Math.max(...R.map(r => r.low)) + 2.4, mark = new Int32Array(R.length), S = this.shelf(R);
+    if (!R.length) { this.done = true; return; } const X0 = Math.min(...R.map(r => r.box[0])), X1 = Math.max(...R.map(r => r.box[1])), Z0 = Math.min(...R.map(r => r.box[2])), Z1 = Math.max(...R.map(r => r.box[3])), low = Math.min(...R.map(r => r.low)), top = Math.max(...R.map(r => r.low)) + 2.4, mark = new Int32Array(R.length);
     for (const o of yield* this.shapes()) { yield; o.updateWorldMatrix(true, false); const g = o.geometry, P = g.attributes.position.array, I = g.index && g.index.array, n = (I ? I.length : P.length / 3) / 3 | 0, e = o.matrixWorld.elements, L = new Map(); if (g.boundingBox) { _b.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_b.max.x < X0 || _b.min.x > X1 || _b.max.z < Z0 || _b.min.z > Z1 || _b.max.y < low || _b.min.y > top) continue; }
-      const own = S && S.key(o, n); if (S && S.put(own, o)) continue;
       mark.fill(-1); for (let t = 0; t < n; t++) { if (++k % 200 === 0) yield; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
         for (let c = 0; c < 3; c++) { const i = (I ? I[t * 3 + c] : t * 3 + c) * 3, a = P[i], b = P[i + 1], d = P[i + 2], x = e[0] * a + e[4] * b + e[8] * d + e[12], y = e[1] * a + e[5] * b + e[9] * d + e[13], z = e[2] * a + e[6] * b + e[10] * d + e[14]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
         if (y1 < low + 0.004 || y0 > top || x1 < X0 || x0 > X1 || z1 < Z0 || z0 > Z1) continue;
         for (let a = Math.max(Math.floor(x0 / CELL), Math.floor(X0 / CELL)), A = Math.min(Math.floor(x1 / CELL), Math.floor(X1 / CELL)); a <= A; a++) for (let b = Math.max(Math.floor(z0 / CELL), Math.floor(Z0 / CELL)), B = Math.min(Math.floor(z1 / CELL), Math.floor(Z1 / CELL)); b <= B; b++) { const l = near.get(a * 8192 + b); if (l) for (const i of l) { if (mark[i] === t) continue; mark[i] = t; const r = R[i], q = r.box; if (x1 < q[0] || x0 > q[1] || z1 < q[2] || z0 > q[3] || y1 < r.low + 0.004 || y0 > r.low + 2.95) continue; (L.get(i) || L.set(i, []).get(i)).push(t); } } }
-      for (const [i, l] of L) R[i].tris.set(o, Uint32Array.from(l)); if (S) S.add(own, L); }
-    if (S) S.done(); this.done = true; this.n = k; }
-  // (what's on the shelf: every shape by its name, its size, where it is and a few of its corners -> which walls it's near, and its triangles there, each as how far it is from the one before. A headset's shapes and a phone's aren't all the same: a list for each)
-  shelf(R) {
-    const id = 'walls-' + this.R.placeId, h = short(R.map(r => [r.n, ...r.box, r.low].map(v => Math.round(v * 1000)).join()).join(';') + NEAR + ' ' + CELL), M = new Map(), kinds = ['headset', 'phone', 'computer'], all = []; for (const k of kinds) { const v = look(id, k, h); if (v) { let r = 0, d = 0; for (const key of v.k.split(' ')) { M.set(key, [v, r, d]); const m = v.r[r++]; for (let q = 0; q < m; q++) { d += v.r[r + 2]; r += 3; } } } }
-    if (!M.size && !making()) return null;
-    return { key: (o, n) => { const P = o.geometry.attributes.position.array, e = o.matrixWorld.elements, j = Math.max(1, P.length / 240 | 0); let a = n | 0; for (let i = 0; i < P.length; i += j) a = (Math.imul(a, 31) + Math.round(P[i] * 2000)) | 0; let s = o.name + '|' + P.length + '|' + a; for (let i = 0; i < 16; i++) s += ',' + Math.round(e[i] * 1000); return short(s); },
-      put: (key, o) => { const q = M.get(key); if (!q) return false; let [v, r, d] = q; const m = v.r[r++]; for (let w = 0; w < m; w++) { const i = v.r[r++], c = v.r[r++], end = d + v.r[r++], T = new Uint32Array(c); let t = 0; for (let k = 0; d < end; k++) { let s = v.d[d++]; if (s === 65535) { s = v.d[d] * 65536 + v.d[d + 1]; d += 2; } T[k] = t += s; } R[i].tris.set(o, T); } return true; },
-      add: (key, L) => { if (!making()) return; const l = []; for (const [i, T] of L) { const D = []; let t = 0; for (const x of T) { const s = x - t; t = x; if (s < 65535) D.push(s); else D.push(65535, s >>> 16, s & 65535); } l.push([i, T.length, D]); } all.push([key, l]); },
-      done: () => { if (!making()) return; const k = [], r = [], d = [], had = new Set(); for (const [key, l] of all) { if (had.has(key)) continue; had.add(key); k.push(key); r.push(l.length); for (const [i, c, D] of l) { r.push(i, c, D.length); for (const x of D) d.push(x); } } keep(id, kinds[this.g.renderer && this.g.renderer.xr.isPresenting ? 0 : matchMedia('(pointer: coarse)').matches ? 1 : 2], h, { k: k.join(' '), r: new Uint32Array(r), d: new Uint16Array(d) }); } }; }
+      for (const [i, l] of L) R[i].tris.set(o, Uint32Array.from(l)); }
+    this.done = true; this.n = k; }
 
   // ---------------------------------------------------------------- where the hole goes
   at(pos, dir, reach = 0.6) { let best = null; for (const r of this.runs) { const p = r.n ? pos.z : pos.x, v = r.n ? dir.z : dir.x, a = r.n ? pos.x : pos.z, u = r.n ? dir.x : dir.z, off = p - r.c, h = r.t / 2; if (pos.y > r.y1 + 0.3 || pos.y < r.low - 0.3) continue; let t = 0, side = 0;
