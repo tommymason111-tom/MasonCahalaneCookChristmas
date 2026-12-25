@@ -1,0 +1,2 @@
+b3.3 21s in {"little":[true,0,102,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":160}
+b3.3 32s v far draws 136 triangles 313835 
