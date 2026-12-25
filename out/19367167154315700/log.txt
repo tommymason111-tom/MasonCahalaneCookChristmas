@@ -1,2 +1,5 @@
 dl2 56s street perdot 6.683 small 107 ms 140 draws 242409 triangles; without the shadow picture 140 242409
 dl2 70s streetw perdot 7.067 small 99 ms 143 draws 228581 triangles; without the shadow picture 143 228581
+dl2 89s front perdot 6.186 small 144 ms 358 draws 739988 triangles; without the shadow picture 358 739988
+dl2 103s fronte perdot 6.851 small 153 ms 359 draws 748844 triangles; without the shadow picture 359 748844
+dl2 116s garden perdot 6.195 small 94 ms 162 draws 437343 triangles; without the shadow picture 162 437343
