@@ -1,9 +1,0 @@
-G6q 41s SAYS moving: the still ones are not where they were put
-G6q 70s {"club":true,"waited":18,"party":"on","crowd":32,"christmas":true,"air":true,"deck":6,"last":[341,1317]}
-G6q 70s   door: all 12.1 ms (4.2 + 7.9, worst 7.4), 319 draws 1297k | drawn 27 full 0 | no crowd 11.2 ms (3.9 + 7.3, worst 6.0), 301 draws 1163k | no Christmas 9.0 ms (3.1 + 5.9, worst 4.7), 316 draws 1191k
-G6q 70s   tree: all 11.9 ms (3.6 + 8.3, worst 8.5), 521 draws 1789k | drawn 16 full 1 | no crowd 11.8 ms (3.6 + 8.2, worst 5.9), 506 draws 1674k | no Christmas 11.0 ms (3.2 + 7.8, worst 4.8), 517 draws 1677k
-G6q 70s   bar: all 9.2 ms (3.1 + 6.1, worst 5.0), 325 draws 1266k | drawn 15 full 1 | no crowd 8.4 ms (2.8 + 5.6, worst 5.0), 307 draws 1148k | no Christmas 9.2 ms (3.0 + 6.2, worst 5.4), 321 draws 1199k
-G6q 70s   long: all 11.8 ms (4.5 + 7.3, worst 8.8), 332 draws 1333k | drawn 30 full 2 | no crowd 10.5 ms (4.0 + 6.5, worst 6.6), 316 draws 1185k | no Christmas 11.0 ms (4.0 + 7.0, worst 9.1), 327 draws 1222k
-G6q 70s   dance: all 12.6 ms (5.0 + 7.6, worst 11.1), 347 draws 1433k | drawn 29 full 2 | no crowd 10.4 ms (4.0 + 6.4, worst 9.3), 327 draws 1288k | no Christmas 10.6 ms (3.7 + 6.9, worst 6.6), 341 draws 1317k
-G6q 71s again 8 false
-G6q 71s PROBLEMS 1 warning moving: the still ones are not where they were put
