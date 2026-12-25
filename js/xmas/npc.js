@@ -57,7 +57,7 @@ function tagOf(name, col) { const cv = document.createElement('canvas'); cv.widt
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 128, 33); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(0.42, 0.105, 1); s.renderOrder = 11; s.userData.live = true; s.visible = false; return s; }
 
 // ---------------------------------------------------------------- ONE OF THEM
-class Local extends SquadMember {
+export class Local extends SquadMember {
   constructor(N, P, B, spot) {
     SQUAD[P.id] = { name: P.name, title: '', fail: '', color: P.color, model: AT + P.m + '.glb', modelBody: B, banks: { ...P.lines, up: P.lines.up || P.lines.hit, vegHit: P.lines.hit }, look: {}, voicePitch: P.pitch, walk: P.walk, koMul: 1 };
     // (whoever builds the ragdoll starts it fetching its model, and keeps quiet about when it's done: heard here)
@@ -204,6 +204,7 @@ export class Neighbours {
     if (R.indoors && R.indoors(h.x, h.z)) { this.inT += 0.5; if (this.inT > 15 && (this.on.length || this.kept.length || this.busy)) this.tidy(R); return; } this.inT = 0;
     const club = R.park && R.park.club, inClub = !!(club && club.near && club.inside(h.x, h.z)), W = this.walkers, most = (this.lite ? inClub || W && !(g.dream && g.dream.on) ? 6 : 5 : W ? 12 : 9); _L.length = 0; if (W) W.think(h);
     if (this.kept.length) this.returns(h, inClub);
+    if (!this.brawl && !this.brawlAsked && this.on.length && this.t > 6 && !this.busy) { this.brawlAsked = true; import('./brawl.js').then(m => { if (LIVE === this) this.brawl = m.join(this); }).catch(e => console.warn('fighting back', e)); }      // (hit them and some fight back, some run for it: brawl.js)
     for (const w of this.who) { const s = w.spot, c = w.c; if (c && (c.kept || c.leaving)) continue; w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : s.first || 0); if (w.out) { if (w.rest) { if (c && !c.down) c.fadeTo = 0; continue; } if (!inClub) w.d = Math.min(w.d, 14); } if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
       if (c) { const d = w.out ? 0 : Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
       else if (!w.about || w.wait > 0 || w.d > (s.club ? 26 : IN) || (w.out && s.x > 9e5) || (s.club && !(club && club.near && club.inside(s.x, s.z)))) continue; let i = 0; while (_L[i] && _L[i].d - (_L[i].c ? 4 : 0) <= w.d - (c ? 4 : 0)) i++; _L.splice(i, 0, w); }
