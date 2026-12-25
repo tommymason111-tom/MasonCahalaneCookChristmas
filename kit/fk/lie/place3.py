@@ -19,3 +19,12 @@ T.sort(reverse=True); seen=[]
 for q in T:
     if all(math.hypot(q[1]-s[1],q[2]-s[2])>4 for s in seen): seen.append(q)
 print(len(T)); [print(q) for q in seen[:10]]
+print('--- by facing (yaw = 90 deg + 45k)')
+for k in range(8):
+    B=[q for q in T if q[3]==k][:200]; out=[]
+    for q in B:
+        if all(math.hypot(q[1]-s[1],q[2]-s[2])>5 for s in out): out.append(q)
+    print(k,out[:4])
+for (x,z) in ((-81.2,5.6),(-99.8,17.0)):
+    p=Plot(x,z); print(x,z)
+    for dz in np.arange(-6,6.1,.5): print('%5.1f'%(z+dz),''.join('#' if p.gap(x+dx,z+dz,0)[1] in('home','wall','deck') and p.gap(x+dx,z+dz,0)[0]<=0 else 'o' if p.gap(x+dx,z+dz,0)[0]<=0 and p.gap(x+dx,z+dz,0)[1].startswith(('op','po','pk')) else {'lawn':'g','rough':'g','paving':'p','slabs':'s','tarmac':'T','kerb':'k','paint':'=','gravel':'v'}.get(p.mat(x+dx,z+dz),'?') for dx in np.arange(-10,10.1,.5)))
