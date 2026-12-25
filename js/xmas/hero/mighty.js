@@ -23,7 +23,7 @@ export default class Flyer {
   handy(h) { const a = h.raw && h.raw.aim; return !!(a && a.near); }
   release(h, k) { this.L.release(h, k); this.X.release(h, k); }
   button(id, down) { if (id === 'fly') return this.F.button(down); if (id === 'eyes') { this.btn = down; return true; } return this.L.button(id, down) || this.K.button(id, down) || this.X.button(id, down); }
-  update(dt) { this.F.update(dt); const A = this.F.on && !this.F.hover; this.S.arms.want(A && this.F.two ? 'fist' : null, A ? 'fist' : null); this.L.update(dt); if (!this.L.hand) this.X.update(dt, this.F); this.K.update(dt, this.F); this.eyes(dt); this.S.update(dt); }
+  update(dt) { this.F.update(dt); const A = this.F.on && !this.F.hover, C = this.X.up ? 'sky' : null; this.S.arms.want(A && this.F.two ? 'fist' : C, A && !C ? 'fist' : C); this.L.update(dt); if (!this.L.hand) this.X.update(dt, this.F); this.K.update(dt, this.F); this.eyes(dt); this.S.update(dt); }
 
   landed(hard) { this.F.land(hard); }
 
