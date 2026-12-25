@@ -322,6 +322,22 @@ export const LINES = {
     j He's towing along behind. Cheeky devil.
     j I can't shake him off. He's laughing!`),
   // ---------------------------------------------------------------- how it's going
+  // (in the thick of it, and nothing in particular's just happened)
+  fight: L(`s Keep at him! Keep at him!
+    c How's it going down there?
+    l Is he winning? It looks like he's winning.
+    s Spread out! Not that far!
+    c Do try to tidy up as you go.
+    H I've got a lovely view of this.
+    l I'm hiding. Tactically. I'm tactically hiding.
+    s Aim for him, not the hedge!
+    J Need a hand, chaps? I've fuel to burn.
+    c Somebody's rung to complain about the noise.
+    s Who's got the big gun? Who left it in the van?
+    l I think I've shot a gnome, Sarge.
+    c There's tea when you get back.
+    s Reloading! Cover me! Somebody!
+    s Shields up! Stay together!`),
   few: L(`s There's not many of us left, Control.
     l Is it just me? Sarge? Is it just me?
     s I've got two men and a flask.

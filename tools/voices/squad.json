@@ -367,6 +367,13 @@
   },
   {
    "who": "sarge",
+   "bank": "fight",
+   "line": "Keep at him! Keep at him!",
+   "id": "1u30h5l",
+   "say": "Keep at him! Keep at him!"
+  },
+  {
+   "who": "sarge",
    "bank": "few",
    "line": "There's not many of us left, Control.",
    "id": "ozs3b6",
@@ -819,6 +826,13 @@
    "line": "He's towing along behind. Cheeky devil.",
    "id": "eeqtce",
    "say": "He's towing along behind. Cheeky devil."
+  },
+  {
+   "who": "control",
+   "bank": "fight",
+   "line": "How's it going down there?",
+   "id": "14v4xix",
+   "say": "How's it going down there?"
   },
   {
    "who": "lad",
@@ -1276,6 +1290,13 @@
    "say": "I can't shake him off. He's laughing!"
   },
   {
+   "who": "lad",
+   "bank": "fight",
+   "line": "Is he winning? It looks like he's winning.",
+   "id": "1thyrs",
+   "say": "Is he winning? It looks like he's winning."
+  },
+  {
    "who": "sarge",
    "bank": "few",
    "line": "I've got two men and a flask.",
@@ -1680,6 +1701,13 @@
    "line": "He's hanging on. He's singing, I think.",
    "id": "1puub94",
    "say": "He's hanging on. He's singing, I think."
+  },
+  {
+   "who": "sarge",
+   "bank": "fight",
+   "line": "Spread out! Not that far!",
+   "id": "neeabv",
+   "say": "Spread out! Not that far!"
   },
   {
    "who": "control",
@@ -2438,6 +2466,13 @@
    "say": "The truck! He chucked the fucking truck!"
   },
   {
+   "who": "control",
+   "bank": "fight",
+   "line": "Do try to tidy up as you go.",
+   "id": "1qbulua",
+   "say": "Do try to tidy up as you go."
+  },
+  {
    "who": "lad",
    "bank": "few",
    "line": "Everybody's lying down, Sarge.",
@@ -2683,6 +2718,13 @@
    "say": "Tally-ho. There he is. Firing."
   },
   {
+   "who": "heli",
+   "bank": "fight",
+   "line": "I've got a lovely view of this.",
+   "id": "xdamm4",
+   "say": "I've got a lovely view of this."
+  },
+  {
    "who": "control",
    "bank": "more",
    "line": "I'll see who's about. Stay alive, please.",
@@ -2872,6 +2914,13 @@
    "say": "He's fighting the tin chaps. Ten quid on him."
   },
   {
+   "who": "lad",
+   "bank": "fight",
+   "line": "I'm hiding. Tactically. I'm tactically hiding.",
+   "id": "bt05ox",
+   "say": "I'm hiding. Tactically. I'm tactically hiding."
+  },
+  {
    "who": "sarge",
    "bank": "fresh",
    "line": "Fresh legs! Get behind the shields!",
@@ -3041,6 +3090,13 @@
   },
   {
    "who": "sarge",
+   "bank": "fight",
+   "line": "Aim for him, not the hedge!",
+   "id": "cavmhl",
+   "say": "Aim for him, not the hedge!"
+  },
+  {
+   "who": "sarge",
    "bank": "hurt",
    "line": "He's slowing down! Keep going!",
    "id": "2oebwy",
@@ -3103,6 +3159,13 @@
    "say": "Cannon's no use. It simply annoys him."
   },
   {
+   "who": "jet",
+   "bank": "fight",
+   "line": "Need a hand, chaps? I've fuel to burn.",
+   "id": "1fu7tso",
+   "say": "Need a hand, chaps? I've fuel to burn."
+  },
+  {
    "who": "control",
    "bank": "idle",
    "line": "If he's not busy, ask him to sign something.",
@@ -3138,6 +3201,13 @@
    "say": "Bloody hell! Did you see that?"
   },
   {
+   "who": "control",
+   "bank": "fight",
+   "line": "Somebody's rung to complain about the noise.",
+   "id": "1pw3q9n",
+   "say": "Somebody's rung to complain about the noise."
+  },
+  {
    "who": "jet",
    "bank": "idle",
    "line": "Is it half time?",
@@ -3160,10 +3230,24 @@
   },
   {
    "who": "sarge",
+   "bank": "fight",
+   "line": "Who's got the big gun? Who left it in the van?",
+   "id": "1njou2t",
+   "say": "Who's got the big gun? Who left it in the van?"
+  },
+  {
+   "who": "sarge",
    "bank": "over",
    "line": "Suspect is flying overhead! And he's showing off!",
    "id": "1uuacol",
    "say": "Suspect is flying overhead! And he's showing off!"
+  },
+  {
+   "who": "lad",
+   "bank": "fight",
+   "line": "I think I've shot a gnome, Sarge.",
+   "id": "902i0c",
+   "say": "I think I've shot a gnome, Sarge."
   }
  ],
  "sets": {},
