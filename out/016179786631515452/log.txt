@@ -1,0 +1,5 @@
+F_sandybay_club 10s console sharper: strips could not be checked
+F_sandybay_club 12s console sharper: strips could not be checked
+F_sandybay_club 49s {"frames":4000,"slides":[],"jumps":[[1.01,-266.36,73.4],[0.45,-265.96,73.04],[0.43,-265.35,73.45],[0.85,-264.89,76.45],[0.7,-262.15,67.54],[0.68,-261.77,65.23],[0.6,-265.7,79.98]],"inside":[],"dark":30,"through":46,"homes":87,"maxoff":1.01,"far":0,"stuck":[],"darkAt":[[-265.45,74.01,-266.04,73.86]],"floor":[],"spots":8,"n_slides":0,"n_jumps":7,"n_inside":0,"n_floor":0,"n_darkAt":1}
+F_sandybay_club 49s NOT smooth 7
+F_sandybay_club 49s PROBLEMS 2 warning sharper: strips could not be checked
