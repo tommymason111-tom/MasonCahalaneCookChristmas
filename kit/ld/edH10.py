@@ -1,0 +1,33 @@
+exec(open('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ld/edit9.py').read().split("# ---- the hallway")[0])
+s=load('js/xmas/main.js')
+def one(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:100]); s=s.replace(a,b)
+one("calmly = async () => {","breath = () => (waiting() && renderer.xr.isPresenting ? calm() : nextFrame()), calmly = async () => {")
+one("if (k < 3 || waiting()) await calmly();","if (k < 3) await calmly(); else if (waiting()) await breath();")
+one("(k + 1) / REHEARSE); await calmly(); } }","(k + 1) / REHEARSE); await breath(); } }")
+one("&& face(); i++) await calmly();","&& face(); i++) await breath();")
+one("> (waiting() ? 2 : 5)) { await calmly(); t = performance.now(); }","> (waiting() ? 2 : 5)) { await breath(); t = performance.now(); }")
+i=s.index("const asked = new WeakSet(), names = () => {"); j=s.index("\n",i)
+s=s[:i]+"""const asked = new WeakSet(), names = () => { let left = false; const t0 = performance.now(); for (const p of renderer.info.programs) if (p.program && !asked.has(p)) { if (!p.isReady()) { left = true; continue; } if (performance.now() - t0 > 2) return true; asked.add(p); p.getUniforms(); p.getAttributes(); } return left; };"""+s[j:]
+s=s.replace("(what a shader calls its things: the first draw asks, one question at a time, each waiting for an answer. Asked here once it's built, one shader's at a time. True: there's more to ask, or one not built yet)","(what a shader calls its things: the first draw asks, and waits for the answer. Asked here once it's built, a couple of thousandths of a second's worth at a time. True: there's more to ask, or one not built yet)")
+one("mb: APP.wait.steady.mb, apart: APP.wait.steady.apart, no: APP.wait.steady.none })","mb: APP.wait.steady.mb, apart: APP.wait.steady.apart, out: APP.wait.steady.out, no: APP.wait.steady.none })")
+one("const HALLWAY = { sh: 1, mb: 0.25, apart: 3 }","const HALLWAY = { sh: 1, mb: 0.25, apart: 1, out: 1 }")
+one("(APP.wait.choosing ? (chipLoad.chipFree && chipLoad.chipFree() ? 'hall' : 'no') : 'go')","(renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : APP.wait.choosing ? 'hall' : 'go')")
+save('js/xmas/main.js',s)
+s=load('js/chipload.js')
+one("return !c || !c.apart || (!c.no && !out.length && since >= c.apart); }","return !c || !c.apart || (!c.no && out.length < (c.out || 1) && since >= c.apart); }\n// (one that's begun without going through here: shaderahead.js)\nexport const chipBegun = (p) => { sh++; since = 0; if (cap) out.push({ p, n: 0 }); if (begun) begun(); };")
+one("//   piece(n)","//   chipBegun(p)      this shader's been begun without its being seen from here\n//   piece(n)")
+save('js/chipload.js',s)
+s=load('js/xmas/steady.js')
+one("const LEAST = 0.25, MOST = 4,","const LEAST = 0.25, MOST = 6,")
+one("this.mbs = LEAST;","this.mbs = 1.5;")
+one("if (++this.fine % 6 === 0)","if (++this.fine % 4 === 0)")
+one("this.mbs = Math.max(LEAST, this.mbs / 2);","this.mbs = Math.max(LEAST, this.mbs * 0.7);")
+one("Math.min(1.5, this.mbs / 2)","Math.min(2, this.mbs / 2)")
+i=s.index("  get apart() {"); j=s.index("\n",i)
+s=s[:i]+"""  get apart() { const w = this.waited(); return w > 6000 ? 1 : this.dear > 0.5 ? 6 : this.moving ? 4 : 1; }
+  // (and how many may be being made at once: the browser's other half has more than one pair of hands. One, till you've picked your last card; two after, if you're still)
+  get out() { return this.choosing || this.moving ? 1 : 2; }"""+s[j:]
+one("//   apart         how many","//   out           how many shaders may be being made at once\n//   apart         how many")
+save('js/xmas/steady.js',s)
