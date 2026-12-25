@@ -1,0 +1,7 @@
+sBpc 38s ready
+sBpc 45s in
+sBpc 59s lounge_b 13806
+sBpc 62s kitchen_a 3217
+sBpc 64s hall 2117
+sBpc 68s entry 3658
+sBpc 68s no errors
