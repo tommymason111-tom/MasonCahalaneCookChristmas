@@ -7,3 +7,7 @@ cap1 66s famup {"said":2765,"L":[{"id":"ecosport","dose":2.53,"slot":-1,"o":true
 cap1 72s punch {"ok":true,"was":[21.72,20.52],"now":["pc-car-3,22.26,20.14,up 1.17,-2.83"],"L":[{"id":"pc-car-3","dose":0,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",1.33],"top":0,"count":{"cut":1,"up":1,"worst":10.601124369534364},"progs":182}
 cap1 77s clap {"r":true,"now":["pc-car-3,22.31,20.65,up 1.45,-3.09"],"L":[{"id":"pc-car-3","dose":0,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",1.33],"top":0,"count":{"cut":1,"up":1,"worst":9.401789354859027},"progs":186}
 cap1 86s post {"at":[41.7,47.94],"gone":true,"over":1}
+cap1 99s sun {"beaming":true,"what":"pc-car-2","L":[{"id":"pc-car-2","dose":0.83,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-2",1.08],"top":32,"count":{"cut":1,"up":1,"worst":7.409633283427766,"over":1},"progs":193}
+cap1 105s ball {"now":["pc-car-2,19.5,36.36,up 1.26,0"],"L":[{"id":"pc-car-2","dose":0.83,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-2",1.4],"top":32,"count":{"cut":1,"up":1,"worst":7.2992634343799025,"over":1},"progs":194}
+cap1 105s home {"n":1,"live":0,"over":0,"L":[],"hit":["pc-car-2",1.4],"top":0,"count":{"cut":1,"up":1,"worst":7.2992634343799025,"over":1},"progs":193}
+cap1 105s PROBLEMS 2 warning sharper: strips could not be checked
