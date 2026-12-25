@@ -828,6 +828,8 @@ async function sendShapes(o, draw, rest) {
 async function drawAside(draw, long, rest) {      // (long: how long at a time, asked again each time: it may change)
   try { const kids = scene.children.slice(), was = new Map(), lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; };
     const all = kids.filter(o => (o.visible || o.userData.drawAhead) && !lit(o)), todo = all.filter(o => !drawnAside.has(o)), back = () => { for (const [o, v] of was) o.visible = v; was.clear(); scene.matrixWorldAutoUpdate = true; };      // (as it was found just before: the rest of the house is being got on with in between)
+    // (what's got lights in it is there in every one of these pictures, so all of it went up with the very first: 24 MB at Tewkes. It's sent first, in small pieces)
+    if (waiting() && renderer.xr.isPresenting) for (const o of kids) if (o.visible && lit(o)) { await sendPics(o, rest); if (W.dead || W.enough) return; await sendShapes(o, draw, rest); if (W.dead || W.enough) return; }
     let t0 = performance.now(); scene.updateMatrixWorld();
     // (part: a big thing's done some of its pieces at a time, the rest of them out of the picture meanwhile. L: what there is of it still to do)
     let part = null;
