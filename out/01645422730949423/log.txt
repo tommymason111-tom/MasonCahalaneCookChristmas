@@ -1,2 +1,17 @@
 jukevr 31s SAYS sharper: strips could not be checked
 jukevr 51s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":22170}
+jukevr 80s 
+over ["juke","juke"]
+playing 5 gain true ctx running k 11
+notes 33 said 0
+over ["juke","juke"]
+another 1
+over ["juke","juke"]
+same again stops -1
+over ["juke","juke"]
+paints in 2s looking 18
+looking away 0 loud 0.151
+reset -1
+left 0 -1
+jukevr 80s errors 0
+jukevr 80s PROBLEMS 1 warning sharper: strips could not be checked
