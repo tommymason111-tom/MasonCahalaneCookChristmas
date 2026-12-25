@@ -1,0 +1,2 @@
+import { SPOT } from '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/bar/js/xmas/bar_spots.js';
+const X = 4.43; for (const [id, p] of Object.entries(SPOT)) if (Array.isArray(p) && p.length >= 3 && typeof p[0] === 'number') { const y = p[1] + 0.06, d = (s) => Math.hypot(Math.max(0, X - p[0]), s - y).toFixed(2); console.log(id.padEnd(14), p.slice(0, 3).map(q => q.toFixed(2)).join(' '), '1.5m:', d(1.2), ' 1.85m:', d(1.5)); }
