@@ -1,3 +1,7 @@
 livequestsandybay 21s in
 livequestsandybay 42s lounge {"eye":[6.45,2.25,0.15],"faces":[[43,87,135],[46,110,159]],"wall":[40,170,213],"floor":[95,173,198],"ceil":[159,171,191],"thing":[51,184,217],"all":[55,172,212],"burnt":0,"black":0.6,"dim":2.3}
 livequestsandybay 43s console gave up on joan.hi.tex
+livequestsandybay 48s kitchen {"eye":[2.05,2.25,-1.1],"faces":[[38,94,140],[47,115,169]],"wall":[9,143,202],"floor":[157,172,185],"ceil":[163,174,187],"thing":[23,59,207],"all":[9,159,200],"burnt":0,"black":7.9,"dim":9.3}
+livequestsandybay 54s hall {"eye":[-2.7,2.25,-0.4],"faces":[[45,110,170],[40,102,165]],"wall":[49,174,227],"floor":[76,102,174],"ceil":[163,180,194],"thing":[40,43,200],"all":[47,174,226],"burnt":0,"black":0.2,"dim":1.4}
+livequestsandybay 61s corridor {"eye":[0.2,2.25,1.4],"faces":[[28,66,103],[30,70,106]],"wall":[99,181,191],"floor":[42,55,169],"ceil":[76,126,174],"thing":[1,54,196],"all":[47,180,191],"burnt":0,"black":2.2,"dim":2.7}
+livequestsandybay 69s bathroom {"eye":[-2.52,2.25,1.51],"faces":[[30,71,121],[34,104,155]],"wall":[80,152,186],"floor":[88,166,174],"ceil":[152,171,184],"thing":[22,195,207],"all":[79,158,189],"burnt":0,"black":0.1,"dim":2}
