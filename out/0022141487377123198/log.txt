@@ -18,3 +18,10 @@ sandybay 58s CHARGE
     tommy: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
     michael: stood went 0.2 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] ""
     joan: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] "Ooh, it's like having my hair set!"
+sandybay 163s ... and after 
+    hettie: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    tommy: stood went 0.0 m, up 0.1, on feet - s, back 0.0, soot 0 frizz [] ""
+    michael: stood went 0.2 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] ""
+    joan: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 frizz [] "Ooh, it's like having my hair set!" left over 0
+sandybay 163s suit off patches out 0 people 0
+sandybay 163s PROBLEMS 2 warning sharper: strips could not be checked
