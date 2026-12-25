@@ -3,7 +3,7 @@
 // swings (club_sway.js), the lights dip, the pool balls run, and it's all where it lands till you start again or you've gone. The people in there: guns_folk.js.
 //   in(p)                 is that in there?       club: the place itself, if it's being shown       C: its things (club_things.js), once they're here
 //   cast(o, d, max, out)  from in there. 0: it's hit something (or nothing, as far as max) and out says what. More than 0: it's gone out of the open doors, that far along
-//   door(o, d, max)       from outside: how far along it goes in by the open doors (0: it doesn't. Less than 0: they're shut, and that's how far: shut(o, d, t, out))
+//   door(o, d, max)       from outside: how far along it goes in by the open doors (0: it doesn't. Less than 0: they're shut, and that's how far: stop(o, d, t, out))
 //   blast(P, kind), shot(P, d, power, bit)
 // Nobody's ever shut in: once it's all come to rest, if you couldn't walk from where you are to the doors, what's been knocked about can be walked through (a few hundred steps of the floor looked at a picture).
 import * as THREE from 'three';
@@ -34,7 +34,7 @@ export class Club {
     for (let i = 0; i < 3; i++) { const p = i === 0 ? ox : i === 1 ? _o.y : oz, v = i === 0 ? vx : i === 1 ? _d.y : vz, lo = i === 0 ? -b.w : i === 1 ? b.y0 : -b.d, hi = i === 0 ? b.w : i === 1 ? b.y1 : b.d; if (Math.abs(v) < 1e-9) { if (p < lo || p > hi) return Infinity; continue; } let a = (lo - p) / v, c = (hi - p) / v, q = -1; if (a > c) { const m = a; a = c; c = m; q = 1; } if (a > t0) { t0 = a; ax = i; sg = q; } if (c < t1) t1 = c; if (t0 > t1) return Infinity; }
     if (t0 <= 0.001) return Infinity; if (ax === 0) NORM.set(sg * b.c, 0, -sg * b.s); else if (ax === 1) NORM.set(0, sg, 0); else NORM.set(sg * b.s, 0, sg * b.c); return t0; }
   door(o, d, max) { if (!this.club) return 0; this.local(o, _o); this.turn(d, _d); if (_d.x > -1e-6 || _o.x < D.x) return 0; const t = (_o.x - D.x) / -_d.x, z = _o.z + _d.z * t, y = _o.y + _d.y * t; return t < max + 0.05 && Math.abs(z - D.z) < D.w / 2 - 0.02 && y > 0.02 && y < D.head ? open() ? t + 0.05 : -t : 0; }
-  shut(o, d, t, out) { out.on = null; out.glass = out.wheel = out.helped = false; out.tyre = out.tri = -1; out.who = null; out.d = t; out.what = 'wall'; out.dir.copy(d); out.point.copy(o).addScaledVector(d, t); out.normal.set(C, 0, -N); }
+  stop(o, d, t, out) { out.on = null; out.glass = out.wheel = out.helped = false; out.tyre = out.tri = -1; out.who = null; out.d = t; out.what = 'wall'; out.dir.copy(d); out.point.copy(o).addScaledVector(d, t); out.normal.set(C, 0, -N); }
 
   // ---- a bang in there (guns_folk.js has the people)
   get lite() { return SMALL_DEVICE || this.G.xr; }
