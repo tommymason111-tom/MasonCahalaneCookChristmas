@@ -1,0 +1,11 @@
+plg_rd1 11s SAYS sharper: strips could not be checked
+plg_rd1 13s parts 
+scanner: asked 0.1, unpacked after 3, header 512 bytes 0.10 ms; sliced 0.4 in all, the longest shape 0.4; looked at 0.0 (0 not lined up); 0.7 MB
+tricks: asked 0.1, unpacked after 12, header 11432 bytes 0.20 ms; sliced 3.7 in all, the longest shape 0.8; looked at 0.1 (0 not lined up); 4.9 MB
+suitcase: asked 0.1, unpacked after 14, header 4932 bytes 0.20 ms; sliced 1.8 in all, the longest shape 0.7; looked at 0.0 (0 not lined up); 2.8 MB
+headset: asked 0.0, unpacked after 2, header 1252 bytes 0.20 ms; sliced 0.3 in all, the longest shape 0.1; looked at 0.1 (0 not lined up); 0.3 MB
+trunk: asked 0.2, unpacked after 1, header 1116 bytes 0.10 ms; sliced 0.2 in all, the longest shape 0.1; looked at 0.0 (0 not lined up); 0.1 MB
+scanner: asked 0.1, unpacked after 2, header 512 bytes 0.10 ms; sliced 0.3 in all, the longest shape 0.3; looked at 0.0 (0 not lined up); 0.7 MB
+tricks: asked 0.0, unpacked after 13, header 11432 bytes 0.10 ms; sliced 3.8 in all, the longest shape 0.6; looked at 0.0 (0 not lined up); 4.9 MB
+suitcase: asked 0.1, unpacked after 18, header 4932 bytes 0.10 ms; sliced 1.8 in all, the longest shape 0.7; looked at 0.0 (0 not lined up); 2.8 MB
+plg_rd1 13s PROBLEMS 1 warning sharper: strips could not be checked
