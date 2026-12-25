@@ -1,3 +1,0 @@
-y_jimmy 88s combo [[0.4,"pad",0.4,"idle","",0,0,""],[0.9,"pad",0.9,"walk","",0,0,""],[1.5,"pad",1.5,"walk","",0,0,""],[2.2,"pad",2.2,"ko","",0,0,""],[3.2,"pad",2.93,"ko","over",0,0,""]]
-y_jimmy 88s combo {"took":3.2,"left":[0,0],"shown":0,"after":[["paul","walk",true,"sit",false,false]]}
-y_jimmy 88s no errors
