@@ -43,7 +43,7 @@
 //               and each move's own id as it's done; o { who, pos } if there's somebody it's about
 //   H.fx        fx.js: ring(pos, dir, size, hue), dust(pos, n, size), sparks(pos, dir, n, hue), snow(pos, n, size), glow(pos, size, hue, secs), gust(pos, dir). H.noise(id, pos, k) noise.js: whoosh, thump, zip, pop, boom, hum...: list at the top of it
 import * as THREE from 'three';
-import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js';
+import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js';
 import { shaders } from '../../early.js'; import { picture } from '../../pace.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
@@ -66,7 +66,7 @@ class Hand {
 
 export class Hero {
   constructor(g, o) {
-    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.busy = null; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = null; this.lits = new Map(); this.waits = new Map(); this.stick = { x: 0, z: 0 }; this.noises = null; this.card = new Card(this); this.screen = new Screen(this);
+    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.busy = null; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = null; this.lits = new Map(); this.waits = new Map(); this.stick = { x: 0, z: 0 }; this.noises = null; this.card = new Card(this); this.screen = new Screen(this); this.trunk = new Trunk(this);
     // (the dream's asked first, then us, then the little surprises: player.js wire.down)
     const P = g.player, was = P.claim, H = this; this.claim = P.claim = (h, k) => !!(was && was(h, k)) || (!H.dead && H.pressed(h, k)); this.wasClaim = was; }
   get xr() { return this.o.renderer.xr.isPresenting; }
@@ -97,7 +97,7 @@ export class Hero {
   // ---------------------------------------------------------------- each picture. move: before the player's own (player.js), so your hands and what's in them are where you've got to; update: after it
   move(dt) { if (this.on) this.body.move(dt); }
   update(dt) {
-    this.t += dt; if (this.on && (this.calm || this.g.modeId !== 'roam')) this.off(); this.card.update(dt); this.screen.update(dt); if (!this.on) return;
+    this.t += dt; if (this.on && (this.calm || this.g.modeId !== 'roam')) this.off(); this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); if (!this.on) return;
     this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); this.reach(dt); this.guard(this.who, 'update', dt); this.guard(this.smash, 'update', dt); this.guard(this.suit, 'update', dt); this.guard(this.lines, 'update', dt); this.fx.update(dt); }
   // (one that goes wrong says so once, and never stops the game)
   guard(it, f, a, b) { if (!it || !it[f]) return undefined; try { return it[f](a, b); } catch (e) { if (!it.bad) { it.bad = true; console.warn('hero ' + f, e); } return undefined; } }
@@ -138,7 +138,7 @@ export class Hero {
   async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; R.initTexture(t); await picture(); if (this.dead) return; } }
   // a new game, out of the headset: he's himself again
   clear() { this.off(); }
-  dispose() { this.off(); this.dead = true; this.card.dispose(); this.screen.dispose(); for (const it of [this.smash, this.suit, this.lines, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }
+  dispose() { this.off(); this.dead = true; this.card.dispose(); this.screen.dispose(); this.trunk.dispose(); for (const it of [this.smash, this.suit, this.lines, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }
 }
 export { UP };
 export const offered = () => ORDER.filter(id => WHO[id].ready);
