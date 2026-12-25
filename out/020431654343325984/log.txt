@@ -1,7 +1,0 @@
-H1iphone 11s SAYS sharper: strips could not be checked
-H1iphone 21s ready {"xr":false,"items":29,"hand":true}
-H1iphone 22s OK  there and back with it in your hand {"type":"choc","held":true,"there":[true,true,0.8,true,1],"back":[true,true,0.81,true,0,true,true],"ok":true}
-H1iphone 23s OK  thrown down there: at your feet at home {"there":true,"lies":[0.94,1.2,0.29,true,1],"back":[true,true,1.46,0.11,0],"ok":true}
-H1iphone 23s OK  eaten there: another one along {"there":true,"gone":[true,0],"back":[true,false,1,true,-1],"ok":true}
-H1iphone 23s OK  empty handed {"there":[true,0],"back":[true,true,0],"ok":true}
-H1iphone 24s PROBLEMS 1 warning sharper: strips could not be checked
