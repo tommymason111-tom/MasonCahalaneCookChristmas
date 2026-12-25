@@ -1,6 +1,0 @@
-cusee 69s 
-from 2 count 2   {34 ms}
-two true on true len 1.00
-k 0.63
-gone true
-cusee 69s PROBLEMS 1 warning sharper: strips could not be checked
