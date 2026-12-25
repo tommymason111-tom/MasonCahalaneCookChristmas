@@ -1,0 +1,22 @@
+ed5s 6s SAYS sharper: strips could not be checked
+ed5s 64s in ok
+ed5s 135s    front as it is now: 553 at the edges, 921 in the middle; put down to walls 553+921, to the park and the rest 0+0; just by waiting 0+0; 0.0 cm from where it was worked out; across -1.00..0.99 up -0.56..0.62; facing -2.56, worked out for -2.71 each side 1.69 
+        park: annexe far: Infinity corners, then 0
+        park: sales far: Infinity corners, then 0
+        park: workshop far: Infinity corners, then 0
+        park: reception far: Infinity corners, then 0
+        park: kiosk far: Infinity corners, then 0
+ed5s 135s front as it is now: 1 pictures, turned 6.0 degrees since the last (most 6.0) | at the edges, of 33182 dots: 553 differ from nothing left out (most 553) | in the middle: 921 (most 921) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed5s 135s    park as it is now: 3570 at the edges, 333 in the middle; put down to walls 0+0, to the park and the rest 3570+333; just by waiting 0+0; 0.0 cm from where it was worked out; across -1.00..0.63 up -1.00..0.16; facing -2.52, worked out for -2.70 each side 1.69 part way through the next
+        park: sales far: Infinity corners, then 0
+        park: workshop far: Infinity corners, then 0
+        park: reception far: Infinity corners, then 0
+ed5s 135s park as it is now: 3 pictures, turned 7.0 degrees since the last (most 12.9) | at the edges, of 33182 dots: 0 differ from nothing left out (most 3570) | in the middle: 0 (most 333) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed5s 135s    front as it was: 495 at the edges, 1165 in the middle; put down to walls 0+10, to the park and the rest 495+1155; just by waiting 0+0; 0.0 cm from where it was worked out; across -1.00..0.99 up -0.59..0.54; facing -2.51, worked out for -2.62 each side 1.27 
+        park: annexe far: 0 corners, then Infinity
+        park: lawnside far: 0 corners, then Infinity
+        park: kiosk far: 0 corners, then Infinity
+ed5s 135s front as it was: 6 pictures, turned 8.4 degrees since the last (most 9.5) | at the edges, of 33182 dots: 6 differ from nothing left out (most 495) | in the middle: 0 (most 1165) | black that shouldn't be: most 0 | drawn twice the same way: edges most 61, middle most 0
+ed5s 135s    park as it was: 4555 at the edges, 728 in the middle; put down to walls 0+0, to the park and the rest 4555+728; just by waiting 0+0; 0.0 cm from where it was worked out; across -1.00..0.70 up -1.00..0.15; facing -2.47, worked out for -2.47 each side 1.27  NOTHING IN THE LISTS CHANGED
+ed5s 135s park as it was: 4 pictures, turned 8.0 degrees since the last (most 8.7) | at the edges, of 33182 dots: 12 differ from nothing left out (most 4555) | in the middle: 2 (most 728) | black that shouldn't be: most 0 | drawn twice the same way: edges most 1, middle most 0
+ed5s 135s PROBLEMS 1 warning sharper: strips could not be checked
