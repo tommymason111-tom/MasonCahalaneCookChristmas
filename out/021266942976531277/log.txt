@@ -1,2 +1,0 @@
-wPh 14s {"ms":6,"ms2":4.5,"cast":"lisa 0.1,-0.4 | joan 1.7,0.7 | charli 6.0,0.8 | karen 2.3,-0.4 | paul 1.1,-0.3 | michael 8.4,-2.1 | sophie 6.9,1.9 | jimmy 8.2,-1.2","extras":null,"again":3.2}
-wPh 14s PROBLEMS 2 warning sharper: strips could not be checked

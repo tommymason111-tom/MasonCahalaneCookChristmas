@@ -1,0 +1,8 @@
+foA7 51s in {"ok":true,"ms":17124,"bad":[],"hero":true,"verts":86909,"prog":2}
+foA7 60s line {"calls":1,"tris":26537,"slots":"40+0","left":3}
+foA7 64s arm {"c":true,"has":{"head":true,"armL":false,"armR":true,"legL":true,"legR":true},"calls":2,"tris":15135,"slots":"19+2","left":1}
+foA7 67s half {"c":true,"calls":2,"tris":17693,"slots":"23+2","left":0}
+foA7 76s cap2 {"calls":2,"tris":17293,"slots":"15+2","left":0}
+foA7 76s errors [56,188]
+foA7 76s FAILED ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/fo_set.txt'
+foA7 76s no errors

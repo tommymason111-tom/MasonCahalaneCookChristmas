@@ -1,0 +1,12 @@
+wj 40s in it: tinsel calm false
+wj 41s stood at 0.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
+wj 41s edges of the map {"x0":-52,"x1":52,"z0":-32,"z1":45} known 4440
+wj 41s heights: over 2 m 294 of 984 4.8 ms
+wj 41s other hand false
+wj 41s across ring GOLD at -2.2,3.8,25.3 faces 0.0,0.9,-0.5
+wj 48s across stuck 1 at at -2.2,3.8,25.3 line 14.5 splayed true
+wj 52s across fastest 23.5 lowest 1.2 let go at 1.4 whipped 0.46 furthest in one 3.78
+wj 52s    -1.0,4.2,13.7@18r -1.7,4.9,16.9@21r -2.5,5.4,20.6@23r -3.4,5.6,23.9@20r -4.3,5.8,26.8@17r. -4.8,6.5,29.3@15r. -5.1,7.5,31.4@14r. -5.2,8.7,33.2@12r. -5.2,10.0,34.5@10. -5.2,11.3,35.1@8. -5.2,12.5,35.2@6. -5.3,13.3,35.2@4. -5.3,13.8,35.2@2. -5.3,14.0,35.2@1. -5.3,13.9,35.2@1. -5.3,13.7,35.2@2. -5.4,13.2,35.2@4. -5.4,12.3,35.2@6.
+wj 52s across splayed cords left 1
+wj 53s other hand false
+wj 53s house ring GOLD near 3.0,3.4,0.1 faces 0.0,0.0,1.0
