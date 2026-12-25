@@ -1,0 +1,3 @@
+fi_ip 7s playing at 0.0 s; cars known 213
+fi_ip 7s nearest car 18 m off; driving there 0.0, everybody in 1.9, breaking in ready 2.2, offered 2.2
+fi_ip 7s no errors
