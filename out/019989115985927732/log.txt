@@ -5,3 +5,12 @@ Lfirst 10s   second 3: 56 pictures, gap middle 18 worst 52; own middle 1.5 worst
 Lfirst 10s   second 4: 45 pictures, gap middle 19 worst 55; own middle 0.9 worst 8
 Lfirst 10s   second 5: 40 pictures, gap middle 20 worst 81; own middle 1.1 worst 5
 Lfirst 10s   steps menu-done -4.5, models-in -4.5, hall -4.4, hall-made -4.2, begun -2.8, files -2.8, level -2.8, hall-hands -1.1, hall-up -0.1, vr-click 0.0, vr-session 0.0, hall-all 0.2, atlas 3.4, spawns 3.5, photos 3.7
+Lfirst 20s button there at 3.2 s; pressed 1s after it: first picture 24 ms
+Lfirst 20s   second 1: 50 pictures, gap middle 17 worst 70; own middle 1.1 worst 32
+Lfirst 20s   second 2: 57 pictures, gap middle 17 worst 61; own middle 1.5 worst 7
+Lfirst 20s   second 3: 54 pictures, gap middle 17 worst 52; own middle 1.1 worst 4
+Lfirst 20s   second 4: 46 pictures, gap middle 18 worst 83; own middle 0.9 worst 3
+Lfirst 20s   second 5: 52 pictures, gap middle 18 worst 55; own middle 0.9 worst 2
+Lfirst 20s   steps menu-done -3.4, models-in -3.4, hall -3.3, hall-made -3.1, hall-hands -2.1, begun -1.8, files -1.8, level -1.7, hall-up -1.1, vr-click 0.0, vr-session 0.0, hall-all 0.1, atlas 2.5, spawns 2.5, photos 2.6, light 3.6, warmup 3.6, family-ahead 3.6, details 3.6, compiled 3.8, linked 3.9, warm-tex 3.9
+Lfirst 20s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
