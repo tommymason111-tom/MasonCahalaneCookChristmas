@@ -27,7 +27,8 @@ export class Trooper extends Mind {
   update(dt) {
     const f = this.f, p = f.pos, R = this.R, S = this.F; if (this.st === 'held' || this.st === 'roped' || this.st === 'thrown') return super.update(dt); this.me();
     // (nothing in his hands, or he's had enough: that's him done)
-    if (!this.quit && !f.own && !this.out && (f.quits || !f.armed || this.nerve <= 0)) { this.enough(); }
+    // (knocked flying with the gore off: that's him done as well, even if he's not landed yet)
+    if (!this.quit && this.st !== 'seat' && this.st !== 'rope' && (f.quits || (!f.own && !this.out && (!f.armed || this.nerve <= 0)))) this.enough(); if (this.quit && f.own) { this.t = Math.min(this.t + dt, 0.2); return; }
     switch (this.st) {
       case 'seat': this.t += dt; return;
       case 'rope': { this.t += dt; const g = this.floor(p.x, p.z) + 0.02, v = Math.min(5.5, this.t * 9); this.high -= v * dt; const s = this.seat; _a.copy(s.pos); _a.y = this.high; if (_a.y - 0.95 <= g) { S.stand(f); p.set(_a.x, g, _a.z); this.set('out'); sound('thud', p, 0.7); if (R.H.fx) R.H.fx.dust(_a.copy(p), 8, 0.7); this.A.off(this); return; } _c.copy(_a); S.sit(f, _c, s.q, 'slide'); return; }
