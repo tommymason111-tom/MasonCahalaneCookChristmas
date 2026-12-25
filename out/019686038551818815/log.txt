@@ -20,3 +20,14 @@ Pg1n1a 46s    choosing: 515 pictures, gap middle 17 1in20 38 worst 102, over 50:
 Pg1n1a 46s    lights: 32 pictures, gap middle 41 1in20 67 worst 79, over 50: 7 over 100: 0; own middle 1.3
 Pg1n1a 46s    house: 94 pictures, gap middle 29 1in20 60 worst 76, over 50: 8 over 100: 0; own middle 14.6
 Pg1n1a 46s    own in the house, each half second: 18.9 14.1 15.4 14.4 14.6 13.2
+Pg1n1a 71s OLD karen:sandybay:hangry: button at 3 s, title 1500 ms, last card at 9633; IN 7295 ms after the last card, 8 there
+Pg1n1a 71s    TITLE: 1506 ms, fair 910 (ran 612, stood in line 596; graphics ran 1061, in line 585)
+Pg1n1a 71s    CARDS: 9629 ms, fair 8167 (ran 4574, stood in line 1462; graphics ran 6477, in line 3418)
+Pg1n1a 71s    AFTER THE LAST: 7288 ms, fair 6158 (ran 3292, stood in line 1130; graphics ran 3904, in line 1793)
+Pg1n1a 71s    FIRST SECONDS: 3122 ms, fair 2528 (ran 1565, stood in line 594; graphics ran 1324, in line 1101)
+Pg1n1a 71s    153 shaders; early 
+Pg1n1a 71s    marks: menu-done -3882, models-in -3872, hall -3789, hall-made -3411, level -2242, hall-hands -2100, hall-up -1533, vr-click 7, vr-session 10, hall-all 99, atlas 2422, spawns 2526, photos 2622, light 3393, warmup 3393, warm-tex 4829, warm-refl 6593, warm-geo 6593, warm-frame 6709, level 7473, go 9272, atlas 9413, spawns 9514, photos 9538, light 9720, warmup 9720, warm-tex 9927, warm-refl 10631, warm-geo 10631, warm-frame 11067, family 11081, in-joan 11082, ready 11092, in-lisa 11207, in-tommy 11756, in-charli 12195, in-paul 12644, in-michael 12805, in-sophie 13380, in-jimmy 13533, photos-late 14116, details 14237, all-in 14251, ready 14252, left-done 15321, walls 15429, sent 15693, rehearsed 16827, vr-frame 16829
+Pg1n1a 71s    choosing: 491 pictures, gap middle 17 1in20 40 worst 91, over 50: 16 over 100: 0; own middle 1.1
+Pg1n1a 71s    lights: 310 pictures, gap middle 19 1in20 48 worst 120, over 50: 15 over 100: 2; own middle 0.9
+Pg1n1a 71s    house: 106 pictures, gap middle 27 1in20 42 worst 52, over 50: 2 over 100: 0; own middle 14.3
+Pg1n1a 71s    own in the house, each half second: 18.5 14.0 12.8 12.8 13.7 16.2
