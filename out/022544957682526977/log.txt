@@ -1,0 +1,3 @@
+rmb2 9s SAYS sharper: strips could not be checked
+rmb2 21s the door 
+rmb2 21s in hero true warmed undefined t 1.0 xr true in false

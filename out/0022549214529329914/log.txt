@@ -1,0 +1,13 @@
+w1 9s SAYS sharper: strips could not be checked
+w1 37s tewkes jimmy roam medium packed true at 36972 {"hits":62,"kept":28,"loadMs":344,"n":16,"packs":13,"packMs":3161}
+w1 37s    lisa: skin ready-made, fits had 5
+w1 37s    joan: skin ready-made, fits had 4
+w1 37s    tommy: skin ready-made, fits had 3
+w1 37s    charli: skin ready-made, fits had 4
+w1 37s    karen: skin ready-made, fits had 5
+w1 37s    paul: skin ready-made, fits had 7
+w1 37s    michael: skin ready-made, fits had 3
+w1 37s    sophie: skin ready-made, fits had 4
+w1 37s GRIPS WORKED OUT HERE 0 
+w1 37s RECORDS MADE HERE 0 
+w1 37s PROBLEMS 1 warning sharper: strips could not be checked
