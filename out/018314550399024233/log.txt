@@ -1,0 +1,24 @@
+housequest 30s 0 {"MB":57.9,"buf":279.6,"els":4457,"jsl":133,"geo":543,"tex":357,"bodies":108,"joints":0,"items":35,"nodes":2837,"ls":39,"iv":3,"prog":159}
+housequest 86s 1 tewkes {"MB":63.3,"buf":205.5,"els":4465,"jsl":132,"geo":614,"tex":347,"bodies":97,"joints":0,"items":30,"nodes":2999,"ls":39,"iv":3,"prog":273}
+housequest 133s 2 sandybay {"MB":68.8,"buf":264.3,"els":4498,"jsl":130,"geo":531,"tex":363,"bodies":119,"joints":0,"items":37,"nodes":2990,"ls":39,"iv":3,"prog":287}
+housequest 174s 3 tewkes {"MB":66.7,"buf":215.2,"els":4465,"jsl":132,"geo":576,"tex":344,"bodies":97,"joints":0,"items":30,"nodes":2996,"ls":39,"iv":3,"prog":278}
+housequest 218s 4 sandybay {"MB":71.2,"buf":264.4,"els":4493,"jsl":133,"geo":532,"tex":356,"bodies":119,"joints":0,"items":37,"nodes":2949,"ls":39,"iv":3,"prog":286}
+housequest 260s 5 tewkes {"MB":69.1,"buf":219.5,"els":4471,"jsl":132,"geo":582,"tex":347,"bodies":108,"joints":0,"items":30,"nodes":3123,"ls":39,"iv":3,"prog":280}
+housequest 303s 6 sandybay {"MB":72.1,"buf":266.6,"els":4498,"jsl":134,"geo":530,"tex":362,"bodies":119,"joints":0,"items":37,"nodes":3103,"ls":39,"iv":3,"prog":287}
+housequest 347s 7 tewkes {"MB":69.6,"buf":217.4,"els":4468,"jsl":131,"geo":577,"tex":349,"bodies":108,"joints":0,"items":30,"nodes":3119,"ls":39,"iv":3,"prog":280}
+housequest 391s 8 sandybay {"MB":74.4,"buf":260.4,"els":4491,"jsl":135,"geo":530,"tex":357,"bodies":119,"joints":0,"items":37,"nodes":3055,"ls":39,"iv":3,"prog":286}
+housequest 436s 9 tewkes {"MB":70.8,"buf":214.4,"els":4464,"jsl":131,"geo":577,"tex":344,"bodies":97,"joints":0,"items":31,"nodes":2998,"ls":39,"iv":3,"prog":278}
+housequest 481s 10 sandybay {"MB":74.6,"buf":261.2,"els":4490,"jsl":132,"geo":527,"tex":357,"bodies":119,"joints":0,"items":37,"nodes":3054,"ls":39,"iv":3,"prog":286}
+housequest 522s 11 tewkes {"MB":71.9,"buf":218.9,"els":4470,"jsl":131,"geo":579,"tex":347,"bodies":108,"joints":0,"items":31,"nodes":3124,"ls":39,"iv":3,"prog":280}
+housequest 565s 12 sandybay {"MB":75.3,"buf":265.4,"els":4499,"jsl":133,"geo":530,"tex":361,"bodies":119,"joints":0,"items":37,"nodes":2989,"ls":39,"iv":3,"prog":287}
+housequest 608s 13 tewkes {"MB":72.6,"buf":219.8,"els":4471,"jsl":132,"geo":583,"tex":348,"bodies":108,"joints":0,"items":30,"nodes":3124,"ls":39,"iv":3,"prog":280}
+housequest 651s 14 sandybay {"MB":76.2,"buf":265,"els":4498,"jsl":134,"geo":532,"tex":362,"bodies":119,"joints":0,"items":38,"nodes":3097,"ls":39,"iv":3,"prog":287}
+housequest 691s 15 tewkes {"MB":73,"buf":219.7,"els":4471,"jsl":131,"geo":581,"tex":347,"bodies":108,"joints":0,"items":31,"nodes":3124,"ls":39,"iv":3,"prog":280}
+housequest 735s 16 sandybay {"MB":76.5,"buf":267.8,"els":4499,"jsl":133,"geo":527,"tex":359,"bodies":119,"joints":0,"items":37,"nodes":3100,"ls":39,"iv":3,"prog":287}
+housequest 778s 17 tewkes {"MB":73.8,"buf":222,"els":4471,"jsl":131,"geo":581,"tex":347,"bodies":108,"joints":0,"items":30,"nodes":3122,"ls":39,"iv":3,"prog":280}
+housequest 821s 18 sandybay {"MB":76.7,"buf":299.6,"els":4499,"jsl":131,"geo":530,"tex":362,"bodies":119,"joints":0,"items":38,"nodes":3075,"ls":39,"iv":3,"prog":287}
+housequest 864s 19 tewkes {"MB":73.9,"buf":219.5,"els":4469,"jsl":132,"geo":580,"tex":348,"bodies":108,"joints":0,"items":31,"nodes":3121,"ls":39,"iv":3,"prog":280}
+housequest 909s 20 sandybay {"MB":77.2,"buf":266.5,"els":4498,"jsl":133,"geo":529,"tex":360,"bodies":119,"joints":0,"items":37,"nodes":3103,"ls":39,"iv":3,"prog":287}
+housequest 909s house: heap 68.8 > 77.2 MB, buffers 264.3 > 266.5, geo 531 > 529, tex 363 > 360, bodies 119 > 119, listeners 130 > 133, elements 4498 > 4498, over 9
+housequest 909s scene: Group 166>168, Sprite (hid) 58>59, Sprite 7>6, Group (hid) 61>58, details things 9>10
+housequest 909s no errors
