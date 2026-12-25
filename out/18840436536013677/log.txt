@@ -1,2 +1,0 @@
-SAME2 160s {"had":true,"mats":441,"tries":"1000000000010000000000000000","skipping":"54 of 56","then":"57 of 112","names":["l1","k1","h1","r1","dk1","fr2","ga1"],"twice":["0/0","0/0","0/0","0/0","0/0","0/0","0/0"],"remade":["0/0","0/0","0/0","0/0","0/0","0/0","0/0"],"old":["0/0","0/0","0/0","0/0","0/0","0/0","0/0"]}
-SAME2 160s PROBLEMS 1 warning sharper: strips could not be checked
