@@ -1,6 +1,0 @@
-cf1 0s python there after 0 s, cores 4
-cf1 382s [   3.3] hall built
-[ 380.3] done play (731, 585, 3)
-cf1 382s back play.npy 2565938
-cf1 382s done in 382 s
-cf1 382s no errors
