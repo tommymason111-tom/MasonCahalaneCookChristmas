@@ -20,6 +20,7 @@ const PAGES = [
   ['shiny', '🧽', 'The shiny floor', 'So shiny that everybody slides across it.', ROAM + 'go over the kitchen floor with the mop till it gleams.'],
   ['suitcase', '🧳', "Charli's suitcase", "Open it, and everybody's on the beach.", ROAM + 'lift the lid. Sandy Bay: at the end of the hall. Tewkes Road: in the spare room.'],
   ['selfie', '📸', 'The phone', "It takes real pictures, and keeps them till the page is refreshed.", ROAM + 'pick up the phone on the little pink stand in the living room.'],
+  ['glue', '🧴', 'The little tube of glue', 'Whatever you touch sticks to your hand. Mugs, mince pies, Jimmy...', ROAM + "it's in a drawer. Sandy Bay: the top one by the bed in the yellow bedroom. Tewkes Road: the top one under the telly. Pick it up!"],
   ['scooter', '🛵', 'The souped-up scooter', 'Faster than any car in the park.', "Sandy Bay, Free Roam: ride one of the scooters with flames down the side, near Nan's or outside the clubhouse."],
   ['plug', '🛁', 'The great big plug', 'Out goes all the water, and somebody pops up to say hello.', 'Sandy Bay: pull the plug at the bottom of the swimming pool.'],
   ['headset', '🥽', "Tommy's headset", "It's Christmas Day in there as well. And in there, on the same chair...", ROAM + "put on the headset with the tape on it. Sandy Bay: the chair by the living room door. Tewkes Road: the wicker chair by the tree."],

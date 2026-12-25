@@ -24,6 +24,11 @@ export function dust() {
   const mat = (o) => ({ map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false, ...o }), p = new THREE.Points(g, new THREE.PointsMaterial(mat({ size: 0.02, sizeAttenuation: true }))); p.frustumCulled = false; p.visible = false; p.name = 'pie dust';
   const glint = new THREE.Sprite(new THREE.SpriteMaterial(mat({ opacity: 0 }))); glint.scale.setScalar(0.05); glint.visible = false; glint.name = 'pie glint'; return { p, glint, map }; }
 
+// the edge of what you can see in the headset, softly dark (your own camera carries it): clear in the middle, darker the further round. Only while you're changing size
+export function edge() {
+  const A = [24, 32, 42, 56, 80, 110], K = [0, 0.18, 0.62, 0.92, 1, 1], n = 40, p = [], c = [], t = []; for (let j = 0; j < A.length; j++) for (let i = 0; i <= n; i++) { const a = A[j] * Math.PI / 180, b = i / n * Math.PI * 2; p.push(Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), -Math.cos(a)); c.push(0.05, 0.03, 0.045, K[j]); if (j && i < n) { const q = j * (n + 1) + i, o = q - n - 1; t.push(o, q, o + 1, o + 1, q, q + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 4)); g.setIndex(t); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, side: THREE.DoubleSide, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); m.frustumCulled = false; m.renderOrder = 8900; m.visible = false; m.name = 'pie edge'; return m; }
+
 // the bottom of a sofa, as you'd only ever see it from down there: dark sacking, threads and all, a bit of daylight coming in round the sides (the sofas' own undersides have no light on them at all, so
 // they were solid black). One little square of cloth over and over, for however many sofas there are; the shade's in the corners of the mesh
 let sack = null; const CLOTH = 0.024, THREADS = 16;
@@ -39,14 +44,18 @@ export function sacking(w, d) {
 const tint = (g, hex) => { const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.toArray(a, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; };
 const cyl = (r, h, n, hex, x = 0, y = 0, z = 0, r2 = r) => tint(new THREE.CylinderGeometry(r2, r, h, n).translate(x, y + h / 2, z), hex);
 const fluff = (r, seed) => { const g = new THREE.IcosahedronGeometry(r, 3), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.16 * Math.sin(x / r * 5 + seed) * Math.sin(y / r * 6 + seed * 2) + 0.12 * Math.sin(z / r * 9 + seed); p.setXYZ(i, x * k * 1.25, Math.max(-r * 0.55, y * k * 0.72) + r * 0.55, z * k); } return tint(g, seed % 2 ? 0x8c8780 : 0xa19a90); };
-export function lost() {
-  const m = new THREE.MeshLambertMaterial({ vertexColors: true }), one = (L) => new THREE.Mesh(mergeGeometries(L), m), out = [];
-  { const L = [cyl(0.0118, 0.0028, 12, 0xd9b24a), cyl(0.0082, 0.0032, 24, 0xc9ccd0)]; L.push(cyl(0.0052, 0.0034, 5, 0xb4b8bd)); const c = one(L); c.name = 'pound'; out.push([c, 0.014]); }
-  { const L = [cyl(0.0038, 0.118, 6, 0xf2b81e).rotateZ(Math.PI / 2), cyl(0.0040, 0.012, 12, 0xc4c8cc, 0, 0.118).rotateZ(Math.PI / 2), cyl(0.0038, 0.010, 12, 0xe88a9a, 0, 0.130).rotateZ(Math.PI / 2), cyl(0.0006, 0.013, 6, 0xead0a4, 0, -0.013, 0, 0.0036).rotateZ(Math.PI / 2), cyl(0.0002, 0.0035, 6, 0x2a2a2c, 0, -0.0152, 0, 0.0009).rotateZ(Math.PI / 2)]; for (const g of L) g.translate(0.0624, 0.004, 0); out.push([one(L), 0.06]); }      // (a pencil)
-  { const L = [tint(new THREE.BoxGeometry(0.032, 0.0096, 0.016).translate(0, 0.0048, 0), 0xc8202a)]; for (let i = 0; i < 8; i++) L.push(cyl(0.0024, 0.0018, 14, 0xc8202a, -0.012 + (i % 4) * 0.008, 0.0096, i < 4 ? -0.004 : 0.004)); out.push([one(L), 0.02]); }      // (a toy brick)
-  { const L = [cyl(0.009, 0.0024, 26, 0x2f6fb0)]; for (let i = 0; i < 4; i++) L.push(cyl(0.0013, 0.0004, 8, 0x16324e, (i % 2 - 0.5) * 0.0056, 0.0023, (i < 2 ? -0.5 : 0.5) * 0.0056)); L.push(tint(new THREE.TorusGeometry(0.0080, 0.0010, 6, 28).rotateX(Math.PI / 2).translate(0, 0.0024, 0), 0x3f82c6)); out.push([one(L), 0.011]); }      // (a button)
-  { const s = new THREE.Shape(), a = 0.0085, k = 0.0032; s.moveTo(-a, -a); s.lineTo(-k, -a); s.absarc(0, -a - k * 0.55, k, Math.PI * 0.86, Math.PI * 0.14, true); s.lineTo(a, -a); s.lineTo(a, -k); s.absarc(a + k * 0.55, 0, k, Math.PI * 1.36, Math.PI * 0.64, false); s.lineTo(a, a); s.lineTo(-a, a); s.closePath(); out.push([one([tint(new THREE.ExtrudeGeometry(s, { depth: 0.0018, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), 0x4a9a5a)]), 0.014]); }      // (the piece of the jigsaw nobody could find)
-  { out.push([one([tint(new THREE.SphereGeometry(0.008, 24, 16).translate(0, 0.008, 0), 0x2a8a9a), tint(new THREE.TorusGeometry(0.0079, 0.0006, 6, 30).rotateX(1.1).translate(0, 0.008, 0), 0xf2e6b0)]), 0.01]); }      // (a marble)
-  out.push([one([fluff(0.011, 1)]), 0.015], [one([fluff(0.008, 2)]), 0.012], [one([fluff(0.013, 3)]), 0.018]);
-  for (const id of ['qstreet', 'xd-die']) { const b = things.has(id) && things.build(id); if (b) out.push([b, id === 'xd-die' ? 0.016 : 0.028]); }
-  const G = new THREE.Group(); G.name = 'lost under the sofa'; G.visible = false; for (const [o] of out) { o.visible = false; G.add(o); } G.userData.each = out; return G; }
+// (one at a time: LOST is a list of what to call for each, in turn, a picture between them. All ten in one go was a stutter a few seconds after you'd arrived)
+let cloth = null; const one = (L) => new THREE.Mesh(mergeGeometries(L), cloth || (cloth = new THREE.MeshLambertMaterial({ vertexColors: true })));
+const known = (id, r) => () => { const b = things.has(id) && things.build(id); return b && [b, r]; };
+export const LOST = [
+  () => { const L = [cyl(0.0118, 0.0028, 12, 0xd9b24a), cyl(0.0082, 0.0032, 24, 0xc9ccd0)]; L.push(cyl(0.0052, 0.0034, 5, 0xb4b8bd)); const c = one(L); c.name = 'pound'; return [c, 0.014]; },
+  () => { const L = [cyl(0.0038, 0.118, 6, 0xf2b81e).rotateZ(Math.PI / 2), cyl(0.0040, 0.012, 12, 0xc4c8cc, 0, 0.118).rotateZ(Math.PI / 2), cyl(0.0038, 0.010, 12, 0xe88a9a, 0, 0.130).rotateZ(Math.PI / 2), cyl(0.0006, 0.013, 6, 0xead0a4, 0, -0.013, 0, 0.0036).rotateZ(Math.PI / 2), cyl(0.0002, 0.0035, 6, 0x2a2a2c, 0, -0.0152, 0, 0.0009).rotateZ(Math.PI / 2)]; for (const g of L) g.translate(0.0624, 0.004, 0); return [one(L), 0.06]; },      // (a pencil)
+  () => { const L = [tint(new THREE.BoxGeometry(0.032, 0.0096, 0.016).translate(0, 0.0048, 0), 0xc8202a)]; for (let i = 0; i < 8; i++) L.push(cyl(0.0024, 0.0018, 14, 0xc8202a, -0.012 + (i % 4) * 0.008, 0.0096, i < 4 ? -0.004 : 0.004)); return [one(L), 0.02]; },      // (a toy brick)
+  () => { const L = [cyl(0.009, 0.0024, 26, 0x2f6fb0)]; for (let i = 0; i < 4; i++) L.push(cyl(0.0013, 0.0004, 8, 0x16324e, (i % 2 - 0.5) * 0.0056, 0.0023, (i < 2 ? -0.5 : 0.5) * 0.0056)); L.push(tint(new THREE.TorusGeometry(0.0080, 0.0010, 6, 28).rotateX(Math.PI / 2).translate(0, 0.0024, 0), 0x3f82c6)); return [one(L), 0.011]; },      // (a button)
+  () => { const s = new THREE.Shape(), a = 0.0085, k = 0.0032; s.moveTo(-a, -a); s.lineTo(-k, -a); s.absarc(0, -a - k * 0.55, k, Math.PI * 0.86, Math.PI * 0.14, true); s.lineTo(a, -a); s.lineTo(a, -k); s.absarc(a + k * 0.55, 0, k, Math.PI * 1.36, Math.PI * 0.64, false); s.lineTo(a, a); s.lineTo(-a, a); s.closePath(); return [one([tint(new THREE.ExtrudeGeometry(s, { depth: 0.0018, bevelEnabled: false, curveSegments: 8 }).rotateX(-Math.PI / 2), 0x4a9a5a)]), 0.014]; },      // (the piece of the jigsaw nobody could find)
+  () => { return [one([tint(new THREE.SphereGeometry(0.008, 24, 16).translate(0, 0.008, 0), 0x2a8a9a), tint(new THREE.TorusGeometry(0.0079, 0.0006, 6, 30).rotateX(1.1).translate(0, 0.008, 0), 0xf2e6b0)]), 0.01]; },      // (a marble)
+  () => [one([fluff(0.011, 1)]), 0.015],
+  () => [one([fluff(0.008, 2)]), 0.012],
+  () => [one([fluff(0.013, 3)]), 0.018],
+  known('qstreet', 0.028), known('xd-die', 0.016),
+];
