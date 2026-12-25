@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
-import { surf, matFor } from '../surfaces.js';
+import { surf, mat as surfMat, matFor } from '../surfaces.js';
 import { hipRoof } from './tewkes_bung.js';
 import { stick, lampPost, car, BULBS } from './tewkes_props.js';
 import { part, sph, windy } from '../geo.js';
@@ -18,6 +18,17 @@ import { ZPAVE, ZROAD, ZROAD2, ZPAVE2, XPW, XPE, FLANE } from './tewkes_plan.js'
 
 const FRONT2 = 21.4;            // the fronts of the bungalows across the road
 
+// THE KERBS, both sides, all one shape: concrete stones 0.9 m long (tools/surfaces/street.py has their joints, their grit and the dirt at their feet), leaning back a little from the road, their top edges
+// rubbed round. Down to next to nothing across each drive, with a sloped stone either side of it, and down to the road at the side roads
+function kerbs(tex, drops) {
+  const P = [], N = [], U = [], I = [], W = 0.15, shape = (h) => { const e = Math.min(0.022, h * 0.6), f = e * 0.36, L = [[0, -0.003, -1, 0.05], [f * 0.6, h - e, -0.97, 0.25], [f * 1.5, h - f, -0.7, 0.72], [e * 1.35, h, 0, 1], [W - f, h, 0, 1], [W, h - f, 0.7, 0.72], [W, -0.003, 1, 0.05]]; let v = 0; return L.map(([d, y, a, b], i) => { if (i) v += Math.hypot(d - L[i - 1][0], y - L[i - 1][1]); return [d, y, a, b, i < 6 ? 0.03 + v / 0.31 : 0.62]; }); };
+  const run = (x0, x1, h0, h1, z, s) => { const n = Math.max(1, Math.round((x1 - x0) / 0.9)), A = shape(h0), B = shape(h1), at = P.length / 3; [[x0, A, 0], [x1, B, n]].forEach(([x, Q, u]) => { for (const [d, y, a, b, v] of Q) { P.push(x, y, z - s * d); const l = Math.hypot(a, b); N.push(0, b / l, -s * a / l); U.push(u, v); } }); for (let i = 0; i < 6; i++) { const a = at + i, b = a + 7, q = s > 0 ? [a, b, a + 1, a + 1, b, b + 1] : [a, a + 1, b, a + 1, b + 1, b]; I.push(...q); } };
+  for (const [z, s, cuts] of [[ZROAD, 1, [[-47.5, -41.5, 0.004], ...drops.map(([a, b]) => [a, b, b - a > 5 ? 0.012 : 0.04])]], [ZROAD2, -1, [[46.5, 52.5, 0.004]]]]) { let a = -90, low = 0; for (const [c0, c1, h] of [...cuts.sort((p, q) => p[0] - q[0]), [90, 90, 0]]) { const from = a + (low ? 0.9 : 0), to = c0 - (h ? 0.9 : 0); if (low) run(a, from, low, 0.12, z, s); run(from, to, 0.12, 0.12, z, s); if (h) run(to, c0, 0.12, h, z, s); if (h > 0.01) run(c0, c1, h, h, z, s); a = c1; low = h; } }
+  const g = new THREE.BufferGeometry(), n = P.length / 3; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeBoundingBox(); g.computeBoundingSphere();
+  g.setAttribute('xmLm', new THREE.BufferAttribute(new Int16Array(n * 2).fill(-32767), 2, true)); g.userData.xmOut = true;      // (lit by the picture of the ground they're on: lightout.js)
+  const m = new THREE.Mesh(g, surfMat(tex)); m.name = 'the kerbs'; m.receiveShadow = true; return m;
+}
+
 export async function buildStreet(C, H) {
   const { k, Q, fl, PI, R, polyFloor } = C;
   const BRICK = C.mats.BRICK, REND = surf('render', 1.2, TX.renderTex, '#ecebe5'), CONC = 0xb4b0a8, KERB = 0xa8a49c;
@@ -25,13 +36,15 @@ export async function buildStreet(C, H) {
 
   await step();
   // ======================================================== THE ROAD, THE PAVEMENTS, THE KERBS
-  polyFloor([[[-90, ZPAVE], [90, ZPAVE], [90, ZROAD], [-90, ZROAD]], [[-90, ZROAD2], [90, ZROAD2], [90, ZPAVE2], [-90, ZPAVE2]], [[-49.5, -40], [-47.5, -40], [-47.5, ZPAVE], [-49.5, ZPAVE]], [[-41.5, -40], [-39.5, -40], [-39.5, ZPAVE], [-41.5, ZPAVE]],
+  // (the pavement stops under the kerbstones: right up to their face, it showed as a pale line along their foot)
+  const stones = surf('kerb', [0.9, 0.3], () => null), UNDER = stones ? 0.05 : 0;
+  polyFloor([[[-90, ZPAVE], [90, ZPAVE], [90, ZROAD - UNDER], [-90, ZROAD - UNDER]], [[-90, ZROAD2 + UNDER], [90, ZROAD2 + UNDER], [90, ZPAVE2], [-90, ZPAVE2]], [[-49.5, -40], [-47.5, -40], [-47.5, ZPAVE], [-49.5, ZPAVE]], [[-41.5, -40], [-39.5, -40], [-39.5, ZPAVE], [-41.5, ZPAVE]],
     [[44.5, ZPAVE2], [46.5, ZPAVE2], [46.5, 60], [44.5, 60]], [[52.5, ZPAVE2], [54.5, ZPAVE2], [54.5, 60], [52.5, 60]]], surf('drive', 2.2, TX.driveTex), 0.003, 2.2); await step();
-  polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], surf('tarmac', 2, TX.tarmacTex, '#3f4043'), 0.0025, 2.0);
+  polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], surf('road', 2, () => surf('tarmac', 2, TX.tarmacTex, '#3f4043'), '#3f4043'), 0.0025, 2.0);
   // kerbs (dropped at the drives), the gullies, a give-way at each junction
   const drops = [[0.2, 5.4], [-14.0, -11.0], [12.0, 15.0], [-30.0, -27.2], [28.0, 30.8]];
   await step();
-  for (const [z, s] of [[ZROAD, 1], [ZROAD2, -1]]) { let a = -90; const cuts = s > 0 ? [[-47.5, -41.5], ...drops].sort((p, q) => p[0] - q[0]) : [[46.5, 52.5]];
+  if (stones) C.scene.add(kerbs(stones, drops)); else for (const [z, s] of [[ZROAD, 1], [ZROAD2, -1]]) { let a = -90; const cuts = s > 0 ? [[-47.5, -41.5], ...drops].sort((p, q) => p[0] - q[0]) : [[46.5, 52.5]];
     for (const [c0, c1] of cuts) { if (c0 > a) k.box(c0 - a, 0.12, 0.15, (a + c0) / 2, 0.06, z - s * 0.075, KERB); if (s > 0 && c1 - c0 < 5) k.box(c1 - c0, 0.04, 0.15, (c0 + c1) / 2, 0.02, z - s * 0.075, KERB); a = c1; } k.box(90 - a, 0.12, 0.15, (a + 90) / 2, 0.06, z - s * 0.075, KERB); }
   for (const x of [-20, 6, 30]) if (!stand(k, 'out-gully', x, 0.002, ZROAD + 0.25, 0, { out: true })) k.box(0.5, 0.01, 0.3, x, 0.005, ZROAD + 0.25, 0x222222);
   for (const [x, z, ry] of [[-44.5, ZROAD - 0.3, 0], [49.5, ZROAD2 + 0.3, 0]]) for (let i = 0; i < 6; i++) k.box(0.5, 0.006, 0.1, x - 2.5 + i, 0.006, z, 0xe8e8e0);
