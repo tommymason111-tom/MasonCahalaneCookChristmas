@@ -1,0 +1,3 @@
+Z_tewkes_house 8s console sharper: strips could not be checked
+Z_tewkes_house 51s {"frames":4994,"slides":[],"jumps":[],"inside":[],"dark":408,"through":508,"homes":443,"maxoff":1.56,"far":0,"stuck":[],"darkAt":[[-5.01,-2,-5.23,-2],[-1.73,-10.72,-1.4,-10.95],[-1.73,-10.72,-1.24,-10.92],[-1.73,-10.51,-1.76,-10.22],[-1.07,-8.37,-1.14,-7.98],[-0.06,-2.48,-0.57,-2.45],[-6.69,-6.71,-6.74,-7.25],[-5.07,-9.14,-4.92,-9.71],[-5.07,-9.14,-4.8,-10.67],[-5.07,-9.14,-4.98,-9.87],[-4.71,-11.91,-4.18,-11.96]],"floor":[],"spots":11,"caught":4,"n_slides":0,"n_jumps":0,"n_inside":0,"n_floor":0,"n_darkAt":11}
+Z_tewkes_house 51s PROBLEMS 1 warning sharper: strips could not be checked
