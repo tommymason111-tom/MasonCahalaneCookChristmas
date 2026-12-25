@@ -1,2 +1,0 @@
-Z1i 19s {"ms":9.1,"ms2":7.7,"cast":"lisa 5.7,-11.1 | joan -2.3,-3.5 | charli 2.4,-5.3 | karen 2.8,-9.5 | paul -1.7,-4.0 | michael -3.3,-3.9 | sophie 4.0,-13.5 | jimmy -2.3,-4.5","extras":null,"again":5.2}
-Z1i 19s PROBLEMS 1 warning sharper: strips could not be checked
