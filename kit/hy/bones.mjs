@@ -1,8 +1,0 @@
-import * as THREE from '../drk/three/package/build/three.module.js'; import {stand,shift,about,bend,shrink,apart,TURN} from '../t/ride/js/bonesums.js';
-const V=()=>new THREE.Vector3().randomDirection().multiplyScalar(Math.random()*2),Q=()=>new THREE.Quaternion().random();const _pmR=new THREE.Matrix4(),_pmT=new THREE.Matrix4(),_h3=new THREE.Matrix4(),_h2=new THREE.Matrix4();
-const pivotM=(p,q)=>_h3.makeTranslation(p.x,p.y,p.z).multiply(_pmR.makeRotationFromQuaternion(q)).multiply(_pmT.makeTranslation(-p.x,-p.y,-p.z));let bad=0,N=200000;
-for(let k=0;k<N;k++){const A=new THREE.Matrix4(),B=new THREE.Matrix4(),p=V(),q=Q(),c=V(),w=V(),wq=Q(),K=[V(),V(),V()],ax=V().normalize(),t=[0,1,2].map(()=>Math.random()*2-0.5),b1=new THREE.Object3D(),b2=new THREE.Object3D(),hide=k%7===0,q2=new THREE.Quaternion();
- A.compose(p,q,new THREE.Vector3(1,1,1)).multiply(_h2.makeTranslation(-c.x,-c.y,-c.z)).multiply(pivotM(w,wq));for(let i=0;i<3;i++)A.multiply(pivotM(K[i],q2.setFromAxisAngle(ax,t[i])));if(hide)A.multiply(_h3.makeTranslation(w.x,w.y,w.z).multiply(_pmR.makeScale(.001,.001,.001)).multiply(_pmT.makeTranslation(-w.x,-w.y,-w.z)));A.multiply(_h2.makeTranslation(c.x,c.y,c.z));A.decompose(b1.position,b1.quaternion,b1.scale);
- stand(B,p,{x:q.x,y:q.y,z:q.z,w:q.w},c);about(B,w,wq);for(let i=0;i<3;i++){TURN[0]=t[i];bend(B,K[i],ax)}if(hide)shrink(B,w);shift(B,c);apart(B,b2);
- if(A.elements.some((x,i)=>x!==B.elements[i])||!b1.position.equals(b2.position)||!b1.quaternion.equals(b2.quaternion)||!b1.scale.equals(b2.scale)||b1.rotation.x!==b2.rotation.x||b1.rotation.z!==b2.rotation.z)bad++}
-console.log(N,'tried,',bad,'different');
