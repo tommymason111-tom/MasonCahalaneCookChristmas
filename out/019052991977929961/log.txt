@@ -1,0 +1,2 @@
+FppC 18s visit 1 tommy: LET'S GO to PLAY 14530 ms; there at PLAY 8 of 8; the last 57 ms after PLAY; {"joan":57,"lisa":57,"charli":57,"karen":57,"paul":57,"michael":57,"sophie":57,"jimmy":57} left 
+FppC 18s   menu-done 0.00, models-in 0.00, level 1.16, atlas 2.06, spawns 2.28, photos 2.32, warmup 2.69, warm-tex 2.95, warm-refl 4.51, warm-geo 4.51, warm-frame 5.36, family 5.45, in-joan 5.45, in-lisa 6.45, in-charli 7.50, in-karen 8.55, in-paul 9.35, in-michael 10.19, in-sophie 10.87, in-jimmy 11.67, family-sent 12.54, photos-late 12.92, details 13.82, all-in 13.82, ready 13.82
