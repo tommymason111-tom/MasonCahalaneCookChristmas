@@ -24,3 +24,21 @@ z2 36s never answered: joan.glb
 z2 43s   says gave up on joan.glb
 z2 44s never answered: joan.glb
 z2 51s   says gave up on joan.glb
+z2 52s never answered: joan.glb
+z2 53s   says the door: open without waiting any longer for getting ready
+z2 55s karen:tewkes:hangry (got ready: sandybay): IN after 41.9 s, 7 there; 0 shaders
+z2 55s    bulbs: 2:0 2397:0.29 2489:0.3 2643:0.42 3270:0.6 14270:0.81
+z2 55s    CARD-play -5552 | atlas -4308 | spawns -4008 | CARD-karen -3895 | photos -3747 | CARD-tewkes -2277 | changed -2089 | put-away -2019 | cleared -1973 | begun -1973 | files -923 | level -911 | CARD-hangry -576 | go -401 | atlas 2387 | spawns 2489 | photos 2598 | light 3200 | warmup 3201 | family-ahead 3201 | details 3202 | compiled 4963 | linked 4994 | warm-tex 6229 | warm-refl 7903 | warm-geo 7903 | warm-frame 9006 | made 14216 | waiting 14216 | chosen 14217 | family 14236 | in-lisa 14236 | in-tommy 14239 | in-charli 14240 | in-paul 14257 | in-michael 14265 | in-sophie 14266 | in-jimmy 14267 | in-joan 14267 | ready 19486 | ready 19500 | vr-frame 41534
+z2 58s    3 s later: 7 there, all in: false
+z2 59s PROBLEMS 17 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning gave up on joan.lo.tex
+   warning gave up on joan.glb
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:45853/js/pace.js?v=628cbaf178:33:43)
+    at turn (http://localhost:45853/js/pace.js?v=628cbaf178:34:144)
+    at async step (http://localhost:45853/js/pace.js?v=6
+   warning the house: on without waiting for joan
+   warning the door: open without waiting any longer for people
+   warning ready-made pictures Error: gone quiet: ./assets/family/astc/joan.lo.tex
+    at http://localhost:45853/js/line.js?v=cd49f8177c:46:266
