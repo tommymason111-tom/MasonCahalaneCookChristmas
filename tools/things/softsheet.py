@@ -7,14 +7,15 @@ import os, sys, json, math
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
-HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('THINGS_WORK') or os.path.join(HERE, 'work'); SHEET, PAGE = 'softsheet', 2048
+HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('THINGS_WORK') or os.path.join(HERE, 'work'); SHEET, PAGE, TALL = 'softsheet', 2048, 2560
 G = 12      # (how much of itself is carried on past each edge, so nothing of its neighbour shows however small it's drawn)
 # name: (x, y, w, h on the page with its margins; metres across, metres up; how much bigger it's worked out)
 AT = dict(
     weave=(0, 0, 512, 512, 0.156, 0.156), linen=(512, 0, 512, 512, 0.110, 0.110), plush=(1024, 0, 512, 512, 0.130, 0.130), knit=(1536, 0, 512, 512, 0.180, 0.180),
     oak=(0, 512, 512, 1024, 0.150, 0.620), walnut=(512, 512, 512, 1024, 0.150, 0.620), stone=(1024, 512, 512, 1024, 0.40, 0.80), paint=(1536, 512, 256, 1024, 0.078, 0.620),
     chip=(1792, 512, 64, 1024, 0.012, 0.310), cord=(1856, 512, 64, 1024, 0.018, 0.450), seam=(1920, 512, 128, 1024, 0.036, 0.310),
-    black=(0, 1536, 256, 256, 0.10, 0.10), metal=(256, 1536, 256, 256, 0.10, 0.10), leather=(512, 1536, 512, 512, 0.16, 0.16), cane=(1024, 1536, 512, 512, 0.10, 0.10), pucker=(1536, 1536, 512, 256, 0.156, 0.0702), basket=(1536, 1792, 256, 256, 0.072, 0.072), fleece=(1792, 1792, 256, 256, 0.090, 0.090), under=(0, 1792, 256, 256, 0.10, 0.10), foam=(256, 1792, 256, 256, 0.12, 0.12))
+    black=(0, 1536, 256, 256, 0.10, 0.10), metal=(256, 1536, 256, 256, 0.10, 0.10), leather=(512, 1536, 512, 512, 0.16, 0.16), cane=(1024, 1536, 512, 512, 0.10, 0.10), pucker=(1536, 1536, 512, 256, 0.156, 0.0702), basket=(1536, 1792, 256, 256, 0.072, 0.072), fleece=(1792, 1792, 256, 256, 0.090, 0.090), under=(0, 1792, 256, 256, 0.10, 0.10), gloss=(256, 1792, 256, 256, 0.10, 0.10),
+    rose=(0, 2048, 1024, 512, 1.40, 0.6832), ditsy=(1024, 2048, 512, 512, 0.50, 0.50), veneer=(1536, 2048, 256, 512, 0.164, 0.488), check=(1792, 2048, 256, 256, 0.25, 0.25), ticking=(1792, 2304, 256, 256, 0.12, 0.12))
 rng = lambda s: np.random.default_rng(s)
 lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 gam = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.clip(c, 0, None) ** (1 / 2.4) - 0.055)
@@ -89,8 +90,8 @@ def grain(h, w, mx, my, seed, pal, ring, fig, pores, plen, gloss, flat=0.055, de
     p = soft(h2, w2, plen, 0.75, seed + 10); early = 1 - late; pore = step(p, 2.05 - pores - early * 0.55, 2.75 - pores - early * 0.55) if pores else np.zeros_like(p)
     t = 0.40 + late * fig + fib * 0.055 + big * 0.055 + yr * 0.045; P = [hexc(c) for c in pal]; S = np.array([0.18, 0.42, 0.62, 0.95]); c = np.stack([np.interp(t, S, [q[i] for q in P]) for i in range(3)], -1); c = c * (1 - pore * deep)[..., None]
     ray = step(soft(h2, w2, 26, 2.2, seed + 12), 2.1, 2.7) * 0.10; c = c * (1 + ray)[..., None]; H = -pore * 0.00011 + fib * 0.000010 - late * 0.000012; n = normal(blur(H, 0.8), mx, my); return c, n, np.clip(gloss - pore * 0.16 + fib * 0.010, 0.02, 0.45), k
-def oak(h, w, mx, my): return grain(h, w, mx, my, 71, ('#efd3a4', '#dfb97f', '#c99a5c', '#9c6c36'), 0.0036, 0.20, 0.62, 13, 0.150)
-def walnut(h, w, mx, my): return grain(h, w, mx, my, 91, ('#a9805a', '#8f6643', '#775231', '#583822'), 0.0030, 0.135, 0.42, 9, 0.185, 0.045, 0.34)
+def oak(h, w, mx, my): return grain(h, w, mx, my, 71, ('#efd3a4', '#dfb97f', '#c99a5c', '#9c6c36'), 0.0036, 0.20, 0.62, 13, 0.170)
+def walnut(h, w, mx, my): return grain(h, w, mx, my, 91, ('#a9805a', '#8f6643', '#775231', '#583822'), 0.0030, 0.135, 0.42, 9, 0.225, 0.045, 0.34)
 def paint(h, w, mx, my):
     """eggshell brushed on over wood: the brush's strokes up it, a run here and there, thin over the grain"""
     k = 2; h2, w2 = h * k, w * k; b = soft(h2, w2, 110, 1.3, 101) * 0.55 + soft(h2, w2, 260, 3.2, 102) * 0.6 + soft(h2, w2, 60, 0.8, 103) * 0.35; big = cloud(h2, w2, 120, 104, 3, ax=2.5); pit = step(soft(h2, w2, 1.3, 1.1, 105), 3.3, 4.0); H = b * 0.000013 + big * 0.00004 - pit * 0.00006; n = normal(blur(H, 0.8), mx, my)
@@ -114,22 +115,70 @@ def seam(h, w, mx, my):
 
 # ------------------------------------------------------------------ the rest
 def stone(h, w, mx, my):
-    """travertine: cream beds of stone up the page, filled and polished"""
-    k = 2; h2, w2 = h * k, w * k; a = soft(h2, w2, h2 / 3, w2 / 34, 141) * 0.5 + soft(h2, w2, h2 / 5, w2 / 11, 142) * 0.6 + soft(h2, w2, h2 / 12, w2 / 90, 143) * 0.35; cl = cloud(h2, w2, 60, 144, 5); v = step(np.abs(soft(h2, w2, h2 / 6, w2 / 16, 145) + cl * 0.35), 0.06, 0.0); pit = step(soft(h2, w2, 7, 2.6, 146) + a * 0.4, 2.7, 3.2); P = [hexc(q) for q in ('#f6ecd9', '#ecdcc0', '#dcc49c', '#bf9d6d')]; t = 0.45 + a * 0.14 + cl * 0.09; c = np.stack([np.interp(t, (0.15, 0.42, 0.68, 1.0), [q[i] for q in P]) for i in range(3)], -1); c = c * (1 - v * 0.10)[..., None] * (1 - pit * 0.30)[..., None]; n = normal(-blur(pit, 0.8) * 0.00006, mx, my); return c, n, np.clip(0.37 - pit * 0.2, 0, 1), k
+    """travertine: cream beds of stone up the page, wandering and pinching out, their little holes filled and the lot polished"""
+    k = 2; h2, w2 = h * k, w * k; y, x = np.mgrid[0:h2, 0:w2].astype('f4'); wx = soft(h2, w2, h2 / 7, w2 / 7, 141) * 26 + soft(h2, w2, h2 / 26, w2 / 16, 142) * 9 + soft(h2, w2, 26, 14, 143) * 3; wy = soft(h2, w2, 60, 60, 144) * 30; W_ = lambda a: map_coordinates(a, [(y + wy) % h2, (x + wx) % w2], order=1, mode='wrap')
+    beds = W_(soft(h2, w2, h2 / 2.6, w2 / 26, 145)); fine = W_(soft(h2, w2, h2 / 5, w2 / 90, 146)); hair = W_(soft(h2, w2, h2 / 9, 1.5, 147)); cl = cloud(h2, w2, 90, 148, 6, 0.6); grit = cloud(h2, w2, 6, 149, 3); gate = step(soft(h2, w2, 130, 60, 150), -0.2, 1.0)
+    q = 0.42 + beds * 0.12 + fine * 0.07 * gate + cl * 0.13 + grit * 0.018; P = [hexc(z) for z in ('#f7eedd', '#eee0c6', '#dfc9a4', '#c4a273', '#a98455')]; c = np.stack([np.interp(q, (0.12, 0.38, 0.60, 0.84, 1.08), [z[i] for z in P]) for i in range(3)], -1)
+    line = step(hair, 1.5, 2.4) * gate; holes = step(W_(soft(h2, w2, 11, 3.2, 151)) + beds * 0.5 + soft(h2, w2, 2, 2, 152) * 0.12, 2.5, 2.8); rim = np.clip(blur(holes, 2.2) * 1.6 - holes, 0, 1); fill = hexc('#d9c6a4')
+    c = c * (1 - line * 0.20)[..., None] * (1 - rim * 0.30)[..., None]; c = c * (1 - holes[..., None] * 0.55) + fill * holes[..., None] * 0.55 * np.exp(grit * 0.12)[..., None]; n = normal(-blur(holes, 0.8) * 0.00004 - line * 0.000012 + cl * 0.00002, mx, my); return c, n, np.clip(0.385 - holes * 0.12 - line * 0.05, 0, 1), k
 def black(h, w, mx, my): k = 2; f = cloud(h * k, w * k, 3, 151, 2); n = normal(f * 0.00001, mx, my); return np.repeat((0.80 * np.exp(f * 0.05))[..., None], 3, -1), n, np.full(f.shape, 0.20), k
 def metal(h, w, mx, my): k = 2; f = soft(h * k, w * k, 60, 0.7, 161); n = normal(f * 0.0000022, mx, my); return np.repeat((0.82 * np.exp(f * 0.03))[..., None], 3, -1), n, np.clip(0.55 + 0.34 + f * 0.012, 0.56, 1), k
 def leather(h, w, mx, my):
     """bonded leather and leatherette: a pebbled grain"""
     k = 2; h2, w2 = h * k, w * k; a = np.abs(soft(h2, w2, 4.2, 4.2, 171)); b = np.abs(soft(h2, w2, 6.5, 6.5, 172)); H = np.minimum(step(a, 0, 0.55), step(b, 0, 0.5)); n = normal(blur(H, 1.0) * 0.00016, mx, my); w1 = cloud(h2, w2, 90, 173, 3); return np.repeat((0.78 * (0.72 + 0.28 * H) * np.exp(w1 * 0.05))[..., None], 3, -1), n, np.clip(0.17 + 0.05 * H + w1 * 0.01, 0, 0.4), k
 def cane(h, w, mx, my):
-    """wicker: flat cane over and under round uprights"""
-    k = 2; h2, w2 = h * k, w * k; H, T, top = threads(h2, w2, 10, 26, 181, 0.98, 0.05, 0.62, 0.0); f = soft(h2, w2, 1.1, 30, 182); n = normal(blur(H, 1.2) * 0.0011, mx, my); t = 0.75 * np.exp(T * 0.13 + f * 0.05); P = np.stack([t, t * 0.96, t * 0.88], -1); return P * hollow(H * 0.0011, 12, 330)[..., None], n, np.full(H.shape, 0.16), k
+    """wicker: round reeds (they run across) woven in front of one upright and behind the next, packed down close"""
+    k = 2; h2, w2 = h * k, w * k; y, x = np.mgrid[0:h2, 0:w2]; NS, NR = 4, 24; g = rng(181); wv = soft(h2, w2, 30, 60, 182) * 0.06; u = (x + 0.5) / w2 * NS + soft(h2, 1, 60, 1, 183)[:, :1] * 0.03; v = (y + 0.5) / h2 * NR + wv; p = my / NR; r = p * 0.66; best = np.full((h2, w2), -9.0); who = np.zeros((h2, w2), int); off = np.zeros((h2, w2))
+    fat = 1 + g.standard_normal(NR) * 0.05; tone = g.standard_normal(NR) * 0.10; lift = 0.0017
+    for d in (-1, 0, 1):
+        j = np.floor(v).astype(int) + d; f = (v - j - 0.5) * p; jj = j % NR; s = np.where(j % 2 == 0, 1.0, -1.0); q = np.cos(u * math.pi) * s; q = np.sign(q) * np.abs(q) ** 0.8; rr = r * fat[jj] * (1 + 0.10 * q); z = np.where(np.abs(f) < rr, np.sqrt(np.clip(1 - (f / rr) ** 2, 0, 1)) * rr * 0.80 + q * lift, -9); m = z > best; best = np.where(m, z, best); who = np.where(m, jj + 1, who); off = np.where(m, f / rr, off)
+    X = (u - np.round(u)) / NS * mx; rs = 0.0026; zs = np.where(np.abs(X) < rs, np.sqrt(np.clip(1 - (X / rs) ** 2, 0, 1)) * rs * 0.75, -9); m = zs > best; best = np.where(m, zs, best); H = np.maximum(best, -0.0022); fib = soft(h2, w2, 0.9, 60, 184); fib2 = soft(h2, w2, 60, 0.9, 185); f = np.where(m, fib2, fib); T = np.where(m, -0.12, np.r_[0, tone][who]) + soft(h2, w2, 3, 70, 186) * 0.05
+    n = normal(blur(H, 1.1) + f * 0.00002, mx, my); t = 0.80 * np.exp(T + f * 0.035); deep = np.clip(1 + (H - blur(H, 16)) * 260, 0.30, 1.08) * (0.55 + 0.45 * step(H, -0.0016, 0.0016)); red = np.clip(1.04 - deep, 0, 1); c = np.stack([t, t * (0.97 - red * 0.10), t * (0.90 - red * 0.22)], -1) * deep[..., None]; return c, n, np.where(m, 0.14, 0.24) * np.clip(deep, 0.3, 1), k
 def under(h, w, mx, my): k = 2; H, T, _ = threads(h * k, w * k, 60, 60, 191, 0.8, 0.06, 0.3); n = normal(H * 0.0002, mx, my); return np.repeat((0.75 * np.exp(T * 0.05) * hollow(H * 0.0004, 5, 900))[..., None], 3, -1), n, np.full(H.shape, 0.02), k
-def foam(h, w, mx, my): k = 2; f = soft(h * k, w * k, 1.4, 1.4, 201); n = normal(f * 0.00003, mx, my); return np.repeat((0.8 * np.exp(f * 0.05))[..., None], 3, -1), n, np.full(f.shape, 0.03), k
+def gloss(h, w, mx, my):
+    """anything polished: a glazed pot, lacquer, hard plastic"""
+    k = 1; f = cloud(h, w, 30, 201, 3); return np.repeat((0.86 * np.exp(f * 0.012))[..., None], 3, -1), normal(f * 0.0000018, mx, my), np.full(f.shape, 0.94 * 0.5), k
+def veneer(h, w, mx, my):
+    """light oak veneer under a sheet of glass"""
+    k = 2; h2, w2 = h * k, w * k; a = soft(h2, w2, 170, 7, 211); b = soft(h2, w2, 60, 1.6, 212); c0 = soft(h2, w2, 24, 0.9, 213); big = soft(h2, w2, 260, 46, 214); q = 0.46 + a * 0.08 + b * 0.06 + big * 0.06; P = [hexc(z) for z in ('#e8dcc4', '#d8c3a0', '#c0a57c', '#9c7f58')]; c = np.stack([np.interp(q, (0.15, 0.45, 0.7, 1.0), [z[i] for z in P]) for i in range(3)], -1) * (1 - step(c0, 1.2, 2.4) * 0.22)[..., None]; f = cloud(h2, w2, 60, 215, 3); return c, normal(f * 0.0000016, mx, my), np.full(f.shape, 0.94 * 0.5), k
+
+# ------------------------------------------------------------------ prints
+def crumple(h, w, mx, my, seed, deep):
+    """what ironed cotton looks like once it's been slept under: soft creases one way and another"""
+    a = 1 - np.abs(np.clip(soft(h, w, 13, 46, seed), -1.4, 1.4)); b = 1 - np.abs(np.clip(soft(h, w, 40, 12, seed + 1), -1.4, 1.4)); return normal((np.maximum(a, 0) ** 2 + np.maximum(b, 0) ** 2 * 0.8 + cloud(h, w, 9, seed + 2, 3) * 0.16) * deep, mx, my)
+def picture(name, W, H, body, h, w):
+    import base; return lin(np.asarray(Image.open(base.svg(name, W, H, body)).convert('RGB').resize((w, h), Image.LANCZOS)) / 255.0)
+def rose(h, w, mx, my):
+    """Nan's rose bedding: big red roses and their leaves on white"""
+    import random
+    W, H = 2000, 976; g = random.Random(7); d = ['<radialGradient id="p%d" cx="0.5" cy="0.95" r="1.0"><stop offset="0" stop-color="%s"/><stop offset="0.45" stop-color="%s"/><stop offset="0.86" stop-color="%s"/><stop offset="1" stop-color="%s"/></radialGradient>' % (i, *c) for i, c in enumerate([('#4a0007', '#a00a16', '#d9202c', '#ee5a5c'), ('#430006', '#920813', '#cc1a27', '#e8484e'), ('#3a0005', '#800510', '#b81220', '#dd3a42'), ('#300004', '#6a030c', '#9c0b18', '#cc2a34')])]
+    d.append('<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6e3a"/><stop offset="1" stop-color="#173c1d"/></linearGradient><path id="pt" d="M0 0C-.62 -.12 -.92 -.72 -.52 -.98C-.34 -1.08 -.16 -1.02 0 -1.05C.18 -1.02 .36 -1.09 .54 -.97C.92 -.7 .6 -.12 0 0Z"/><path id="lv" d="M0 0C-.34 -.2 -.42 -.62 0 -1.1C.42 -.62 .34 -.2 0 0Z"/>'); out = ['<rect width="%d" height="%d" fill="#f8f4f2"/>' % (W, H), '<defs>%s</defs>' % ''.join(d)]
+    def one(x, y, R, a):
+        o = ['<g transform="translate(%.1f %.1f) rotate(%.0f) scale(%.1f)">' % (x, y, a, R)]
+        for k in (15, 98, 170, 262, 318)[:3 + int(R) % 3]: o.append('<g transform="rotate(%d) translate(0 -.72) rotate(%d)"><use href="#lv" fill="url(#lf)" transform="scale(.86)"/><path d="M0 0L0 -.86M0 -.25L-.17 -.42M0 -.25L.17 -.42M0 -.45L-.2 -.62M0 -.45L.2 -.62M0 -.63L-.13 -.76M0 -.63L.13 -.76" stroke="#7fa374" stroke-width=".018" fill="none"/></g>' % (k, (k % 3 - 1) * 22))
+        for i, (n, s, off) in enumerate([(5, 0.98, 0), (5, 0.80, 36), (5, 0.63, 10), (4, 0.47, 40)]):
+            for j in range(n): t = off + j * 360 / n + (j * 7 % 5 - 2) * 3; o.append('<g transform="rotate(%.0f) scale(%.3f)"><use href="#pt" transform="scale(1.05)" fill="#2c0004" opacity=".45"/><use href="#pt" fill="url(#p%d)" stroke="#ff9a96" stroke-opacity=".38" stroke-width=".016"/></g>' % (t, s * (1 + (j * 3 % 4 - 1.5) * 0.03), i))
+        o.append('<circle r=".27" fill="#6a030c"/><path d="M.22 .02A.22 .22 0 1 1 .02 -.22A.18 .18 0 1 1 -.14 .1A.13 .13 0 1 0 .1 -.06A.09 .09 0 1 0 -.03 .06" fill="none" stroke="#c8222e" stroke-width=".055" stroke-linecap="round"/><path d="M.24 .05A.24 .24 0 0 1 -.2 .14" fill="none" stroke="#2c0004" stroke-width=".04"/><circle r=".045" fill="#2c0004"/></g>'); return ''.join(o)
+    def put(x, y, R, f): return [f(x + ox, y + oy) for ox in (-W, 0, W) for oy in (-H, 0, H) if -R < x + ox < W + R and -R < y + oy < H + R]
+    for i in range(52): x, y, s, a = g.random() * W, g.random() * H, 24 + g.random() * 24, g.random() * 360; out += put(x, y, 70, lambda X, Y: '<g transform="translate(%.0f %.0f) rotate(%.0f) scale(%.0f %.0f)"><use href="#pt" fill="#8a8080" opacity=".28" transform="translate(.12 .12)"/><use href="#pt" fill="url(#p%d)"/></g>' % (X, Y, a, s, s * 1.15, i % 3))
+    for i, (x, y, R) in enumerate([(300, 250, 205), (930, 170, 160), (1530, 330, 232), (700, 690, 244), (1230, 760, 178), (1850, 790, 170), (170, 760, 140), (1080, 440, 96)]): out += put(x, y, R * 1.8, lambda X, Y: one(X, Y, R, i * 67))
+    k = 2; c = picture('rose2', W, H, ''.join(out), h * k, w * k) * 0.93; f = soft(h * k, w * k, 0.8, 0.8, 221); return c * np.exp(f * 0.02)[..., None], crumple(h * k, w * k, mx, my, 222, 0.0011), np.full(f.shape, 0.05), k
+def ditsy(h, w, mx, my):
+    """little pink and grey flowers all over white: Nan's bedding at Sandy Bay"""
+    import rooms; k = 2; c = lin(np.asarray(Image.open(rooms.floral()).convert('RGB').resize((w * k, h * k), Image.LANCZOS)) / 255.0) * 0.95; f = soft(h * k, w * k, 0.8, 0.8, 231); return c * np.exp(f * 0.02)[..., None], crumple(h * k, w * k, mx, my, 232, 0.0005), np.full(f.shape, 0.05), k
+def check(h, w, mx, my):
+    """a grey check woven on cream: one repeat of it"""
+    k = 2; h2, w2 = h * k, w * k; nx = ny = 150; H, T, top = threads(h2, w2, nx, ny, 241, 0.94, 0.08, 0.4); y, x = np.mgrid[0:h2, 0:w2]; f = lambda q: ((np.abs(q - 0.30) < 0.095) * 0.62 + (np.abs(q - 0.80) < 0.025) * 0.34); s = np.where(top, f((x + 0.5) / w2), f((y + 0.5) / h2)); s = blur(s, 0.8); a, b = hexc('#eeece6'), hexc('#6e7076'); c = (a[None, None] * (1 - s[..., None]) + b[None, None] * s[..., None]) * np.exp(T * 0.05)[..., None]; p = mx / nx / 2; return c * hollow(H * p * 0.6, 4, 900)[..., None], normal(blur(H * p * 0.6, 0.7), mx, my), np.full(H.shape, 0.03), k
+def ticking(h, w, mx, my):
+    """cotton: a fine plain weave, crumpled a little"""
+    k = 2; h2, w2 = h * k, w * k; H, T, _ = threads(h2, w2, 160, 160, 251, 0.94, 0.07, 0.4); p = mx / 160 / 2; a, b = normal(blur(H * p * 0.6, 0.7), mx, my); u, v = crumple(h2, w2, mx, my, 252, 0.00040); return np.repeat((0.86 * np.exp(T * 0.03) * hollow(H * p * 0.6, 4, 700))[..., None], 3, -1), (a + u, b + v), np.full(H.shape, 0.04), k
 
 def make(names=None):
-    fc, fn, fj = os.path.join(WORK, 'out', SHEET + '_c.png'), os.path.join(WORK, 'out', SHEET + '_n.png'), os.path.join(WORK, SHEET + '.json'); had = os.path.exists(fc); C = np.array(Image.open(fc).convert('RGB')) if had else np.full((PAGE, PAGE, 3), 128, 'u1'); N = np.array(Image.open(fn).convert('RGB')) if had else np.full((PAGE, PAGE, 3), (128, 128, 20), 'u1'); J = json.load(open(fj)) if os.path.exists(fj) else {}
+    fc, fn, fj = os.path.join(WORK, 'out', SHEET + '_c.png'), os.path.join(WORK, 'out', SHEET + '_n.png'), os.path.join(WORK, SHEET + '.json'); C, N = np.full((TALL, PAGE, 3), 128, 'u1'), np.full((TALL, PAGE, 3), (128, 128, 20), 'u1'); J = json.load(open(fj)) if os.path.exists(fj) else {}
+    for f, A in ((fc, C), (fn, N)):
+        if os.path.exists(f): o = np.array(Image.open(f).convert('RGB'))[:TALL]; A[:len(o)] = o
     for nm in names or AT:
-        X, Y, W, H, mx, my = AT[nm]; w, h = W - 2 * G, H - 2 * G; c, (nx, ny), g, k = globals()[nm](h, w, mx, my); c = shrink(c, k); nx, ny = shrink(nx, k), shrink(ny, k); g = shrink(np.broadcast_to(g, (h * k, w * k)), k); c = gam(np.clip(c, 0, 1)); n = np.stack([nx * 0.5 + 0.5, ny * 0.5 + 0.5, np.clip(g, 0, 1)], -1); pad = lambda a: np.pad(a, ((G, G), (G, G), (0, 0)), 'wrap'); C[Y:Y + H, X:X + W] = np.round(pad(c) * 255); N[Y:Y + H, X:X + W] = np.round(pad(n) * 255); J[nm] = dict(at=[(X + G) / PAGE, (Y + G) / PAGE, w / PAGE, h / PAGE], m=[mx, my], mean=[round(float(v), 4) for v in lin(c).mean((0, 1))]); print('[sheet]', nm, J[nm]['mean'], flush=True)
+        X, Y, W, H, mx, my = AT[nm]; w, h = W - 2 * G, H - 2 * G; c, (nx, ny), g, k = globals()[nm](h, w, mx, my); c = shrink(c, k); nx, ny = shrink(nx, k), shrink(ny, k); g = shrink(np.broadcast_to(g, (h * k, w * k)), k); c = gam(np.clip(c, 0, 1)); n = np.stack([nx * 0.5 + 0.5, ny * 0.5 + 0.5, np.clip(g, 0, 1)], -1); pad = lambda a: np.pad(a, ((G, G), (G, G), (0, 0)), 'wrap'); C[Y:Y + H, X:X + W] = np.round(pad(c) * 255); N[Y:Y + H, X:X + W] = np.round(np.clip(pad(n), 0, 1) * 255); J[nm] = dict(m=[mx, my], mean=[round(float(v), 4) for v in lin(c).mean((0, 1))]); print('[sheet]', nm, J[nm]['mean'], flush=True)
+    J = {nm: dict(q, at=[(AT[nm][0] + G) / PAGE, (AT[nm][1] + G) / TALL, (AT[nm][2] - 2 * G) / PAGE, (AT[nm][3] - 2 * G) / TALL]) for nm, q in J.items() if nm in AT}
     Image.fromarray(C).save(fc); Image.fromarray(N).save(fn); json.dump(J, open(fj, 'w'))
 if __name__ == '__main__': make(sys.argv[1:])

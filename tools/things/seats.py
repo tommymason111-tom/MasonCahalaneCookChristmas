@@ -92,5 +92,63 @@ def cu_green(t):
     with t.at(0, -0.0475, 0, rx=90): t.turned([(0, 0, -0.004), (0, 0, 0.002), (0, 0, 0.007), (0, 0, 0.0095)], [0.0135, 0.0150, 0.0105, 0.0004], Stuff('cord', '#c9a24a'), 12)
     return dict(floor=False)
 
+# ------------------------------------------------------------------ TEWKES ROAD'S WICKER CHAIR: a woven tub on cane legs, an arch each side of its back, a plait round the top, a teal cushion
+def pole(t, C, R, col, joints=(), n=8, caps=(False, False)):
+    """a length of cane: a joint (a ridge, darker round it) at each of `joints` metres up it"""
+    C = np.asarray(C, 'f8'); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; R = np.interp(np.linspace(0, 1, len(R)), np.linspace(0, 1, len(R)), R) if np.ndim(R) else np.full(len(C), R); q = [(l, 1.0, 1.0) for l in L]
+    for j in joints: q += [(j - 0.006, 1.0, 0.94), (j, 1.10, 0.62), (j + 0.005, 1.0, 0.95)]
+    q.sort(); q = np.array(q); P = np.stack([np.interp(q[:, 0], L, C[:, i]) for i in range(3)], 1); r = np.interp(q[:, 0], L, R) * q[:, 1]; T = unit(np.gradient(P, axis=0)); X = unit(np.cross(T, (0.31, 0.9, 0.2))); Y = np.cross(T, X); a = np.linspace(0, TAU, n + 1); k = np.cos(a)[None, :, None] * X[:, None] + np.sin(a)[None, :, None] * Y[:, None]; m = Stuff('oak', col); s = min(0.149, TAU * r.max())
+    t.grid(P[:, None] + k * r[:, None, None], np.stack(np.broadcast_arrays(a[None] / TAU * s, q[:, 0][:, None]), -1), m, k, tint=np.repeat(q[:, 2][:, None], n + 1, 1)[..., None] * np.array([1, 1, 1]))
+    for on, i, sg in ((caps[0], 0, -1), (caps[1], -1, 1)):
+        if on: E = (P[i] + k[i] * r[i])[:-1][::sg]; t.fan(E, [((p - P[i]) @ X[i], (p - P[i]) @ Y[i]) for p in E], m, T[i] * sg, tint=[0.6] * 3)
+
+@thing('wicker-chair')
+def wicker(t):
+    import bpy; from mathutils import Vector; from mathutils.geometry import delaunay_2d_cdt
+    cn, cd = '#d9ae67', Stuff('cane', '#d9ae67'); bind = Stuff('cane', '#d2a45c'); z0, seat = 0.340, 0.440; sm = lambda x, a, b: step(x, a, b)
+    def plan(s, a, yf, yb): s = np.asarray(s, 'f8'); st = 0.25; ym = 0.055; th = np.clip((s - st) / (1 - 2 * st), 0, 1) * math.pi; k = 0.90; cx, sy = np.cos(th), np.sin(th); x = -a * np.sign(cx) * np.abs(cx) ** k; y = ym + (yb - ym) * np.abs(sy) ** k; lo, hi = s < st, s > 1 - st; y = np.where(lo, yf + (ym - yf) * s / st, np.where(hi, yf + (ym - yf) * (1 - s) / st, y)); return np.where(lo, -a, np.where(hi, a, x)), y
+    top = lambda s: 0.655 + 0.283 * sm(np.sin(np.clip(np.asarray(s, 'f8'), 0, 1) * math.pi), 0.10, 1.0)
+    def wall(s, h):      # (s: along it; h: metres up)
+        s, h = np.broadcast_arrays(np.asarray(s, 'f8'), np.asarray(h, 'f8')); q = np.clip((h - z0) / (top(s) - z0), 0, 1); x0, y0 = plan(s, 0.272, -0.262, 0.236); x1, y1 = plan(s, 0.322, -0.272, 0.318); f = q ** 1.15; b = np.sin(q * math.pi) * 0.010; r = np.hypot(x1, y1); return np.stack([x0 + (x1 - x0) * f + x1 / r * b, y0 + (y1 - y0) * f + y1 / r * b * (np.abs(s - 0.5) < 0.42), h], -1)
+    def nrm(s, h): e = 0.004; a = wall(np.clip(s + e, 0, 1), h) - wall(np.clip(s - e, 0, 1), h); b = wall(s, h + e * 0.5) - wall(s, h - e * 0.5); return unit(np.cross(a, b))
+    # its wall, woven in level rows: cut along the weave's own squares, round the arches and along its top
+    m = t.J['cane']['m']; NU = 16; W = NU * m[0]; edge = [(s * W, float(top(s))) for s in np.linspace(0, 1, 33)]; P = [Vector(p) for p in edge] + [Vector((W, z0)), Vector((0, z0))]; n = len(P); E = [(i, (i + 1) % n) for i in range(n)]; out = [(p.x, p.y) for p in P]; holes = []
+    for i in range(1, NU * 2): k = len(P); P += [Vector((i * m[0] / 2, z0)), Vector((i * m[0] / 2, float(top(i / NU / 2))))]; E.append((k, k + 1))
+    for j in range(1, 7): k = len(P); P += [Vector((0, z0 + j * m[1])), Vector((W, z0 + j * m[1]))]; E.append((k, k + 1))
+    for sc in (0.315, 0.685):
+        w, b0, b1 = 0.050, 0.475, 0.722; o = [((sc - w * 0.92) * W, b0)] + [((sc - w * math.cos(a)) * W, b0 + (b1 - b0) * (0.52 + 0.48 * math.sin(a))) for a in np.linspace(0, math.pi, 8)] + [((sc + w * 0.92) * W, b0)]; holes.append(o); k = len(P); P += [Vector(p) for p in o]; E += [(k + i, k + (i + 1) % len(o)) for i in range(len(o))]
+    def inside(p, o):
+        c = False
+        for (a, b), (d, e) in zip(o, o[1:] + o[:1]):
+            if (b > p[1]) != (e > p[1]) and p[0] < (d - a) * (p[1] - b) / (e - b) + a: c = not c
+        return c
+    V2, _, F, *_ = delaunay_2d_cdt(P, E, [], 0, 1e-5); V2 = np.array([(v.x, v.y) for v in V2]); PP, NN = wall(V2[:, 0] / W, V2[:, 1]), nrm(V2[:, 0] / W, V2[:, 1]); tint = cd.tint(t.J)
+    for f in F:
+        f = list(f); c = V2[f].mean(0)
+        if not inside(c, out) or any(inside(c, o) for o in holes): continue
+        t.T.append(('cane', np.c_[PP[f], NN[f], V2[f, 0] / m[0], (V2[f, 1] - z0) / m[1], np.tile(tint, (len(f), 1))]))
+    for o in holes: q = np.array(o + o[:1]); q = np.r_[q[:1], q[1:]]; t.turned(wall(q[:, 0] / W, q[:, 1]), np.full(len(q), 0.0068), bind, 5, A=(0.3, 0.2, 1))
+    # the front under the seat; the seat; a cane along the bottom edge
+    u = np.linspace(-0.272, 0.272, 7); fy = lambda x: -0.262 - 0.022 * np.cos(x / 0.272 * math.pi / 2); t.grid([[(x, fy(x), z) for x in u] for z in (z0, seat)], [[(x * 0.92, z) for x in u] for z in (z0, seat)], cd, [[(x * 0.5, -1, 0) for x in u]] * 2, at=(None, 0))
+    s = np.linspace(0, 1, 15); ring = np.r_[wall(s, seat), [(x, fy(x), seat) for x in u[::-1][1:-1]]]; bd = Stuff('oak', '#8a6236'); t.fan(ring, ring[:, :2] * (0.25, 1), bd, (0, 0, 1), tint=[0.8] * 3); t.fan(np.r_[wall(s, z0 + 0.006), [(x, fy(x), z0 + 0.006) for x in u[::-1][1:-1]]][::-1], ring[::-1, :2] * (0.25, 1), bd, (0, 0, -1), tint=[0.8] * 3)
+    low = np.r_[wall(s, z0), [(x, fy(x), z0) for x in u[::-1][1:]]]; pole(t, low, 0.0088, cn, n=5)
+    # the plait: up one front edge, all round the top, down the other. Its reeds lie in chevrons
+    path = np.array([wall(0, h) for h in np.linspace(0.375, 0.635, 40)] + [wall(s, float(top(s))) for s in np.linspace(0.012, 0.988, 240)] + [wall(1, h) for h in np.linspace(0.635, 0.375, 40)]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]; n = 2 * round(L[-1] / 0.050); path = np.stack([np.interp(np.linspace(0, L[-1], n + 1), L, path[:, k]) for k in range(3)], 1)
+    for _ in range(2): path[1:-1] = path[1:-1] * 0.5 + (path[:-2] + path[2:]) * 0.25
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]; T = unit(np.gradient(path, axis=0)); X = unit(np.cross(T, np.tile((0.2, -0.3, 1.0), (len(T), 1)))); Y = np.cross(X, T); c = 7; a = np.linspace(-math.pi, math.pi, c + 1); r = np.where(np.arange(n + 1) % 2, 0.0182, 0.0154); K = np.cos(a)[None, :, None] * Y[:, None] + np.sin(a)[None, :, None] * X[:, None]
+    uv = np.stack(np.broadcast_arrays(a[None] * 0.0172 * 0.93, L[:, None] + np.abs(a)[None] * 0.0172 * 0.75), -1); t.grid(path[:, None] + K * r[:, None, None], uv, Stuff('cane', '#dcb36c'), K, tint=(0.86 + 0.14 * (np.arange(n + 1) % 2))[:, None, None] * np.ones((1, c + 1, 3)))
+    for i, sg in ((0, -1), (-1, 1)): E = (path[i] + K[i] * r[i])[:-1][::sg]; t.fan(E, [(p[0] * 0.5, p[1] * 0.5) for p in E], cd, T[i] * sg, tint=[0.6] * 3)
+    # the legs: the front ones straight, the back ones kicked out; rails between them; each joint bound round
+    A = {(-1, -1): ((-0.262, -0.246, 0.432), (-0.268, -0.256, 0)), (1, -1): ((0.262, -0.246, 0.432), (0.268, -0.256, 0)), (-1, 1): ((-0.196, 0.180, 0.40), (-0.250, 0.292, 0)), (1, 1): ((0.196, 0.180, 0.40), (0.250, 0.292, 0))}; on = lambda k, z: np.array(A[k][1], 'f8') + (np.array(A[k][0], 'f8') - np.array(A[k][1])) * z / A[k][0][2]
+    for i, (k, (a, b)) in enumerate(A.items()):
+        a, b = np.array(a), np.array(b); pole(t, [b, b + (a - b) * 0.02, b + (a - b) * 0.5, a], [0.0150, 0.0172, 0.0165, 0.0160], cn, (0.075 + 0.011 * i, 0.265 + 0.007 * i), 9, (True, False))
+        for z in (0.318, 0.215): t.turned([on(k, z - 0.017), on(k, z - 0.0165), on(k, z), on(k, z + 0.0165), on(k, z + 0.017)], [0.0165, 0.0192, 0.0200, 0.0192, 0.0165], bind, 8, A=(0, 1, 0))
+    for a, b, z in (((-1, -1), (-1, 1), 0.205), ((1, -1), (1, 1), 0.205), ((-1, 1), (1, 1), 0.225), ((-1, -1), (1, -1), 0.225)): p, q = on(a, z), on(b, z); pole(t, [p, q], [0.0095, 0.0095], cn, (np.linalg.norm(q - p) * 0.38,), 6)
+    for x in (-1, 1): pole(t, [on((x, 1), 0.23), (x * 0.235, 0.10, 0.345)], [0.008, 0.008], cn, (), 5); pole(t, [on((x, -1), 0.225), (x * 0.16, -0.262, z0 + 0.004)], [0.0075, 0.0075], cn, (), 5)
+    # the cushion: a fat square with a round back, piped top and bottom
+    c = '#1f7384'; wv = lambda P: np.stack([P[..., 0] * (1 - 0.20 * np.clip(P[..., 1] / 0.232, 0, 1) ** 2.2), P[..., 1], P[..., 2] - 0.006 * np.exp(-((P[..., 0] / 0.13) ** 2 + (P[..., 1] / 0.12) ** 2)) * (P[..., 2] > 0.03)], -1)
+    with t.at(0, -0.018, seat + 0.038): t.cushion(0.488, 0.460, 0.066, 0.085, Stuff('weave', c), Stuff('pucker', c), Stuff('cord', '#18606f'), 0.014, 0.010, lambda a, b: noise(np.stack([a, b, 0 * a], -1), (0.13, 0.11, 1), 7, 2) * 0.007, wv, 6, 5, n=4, dep=0.05, rows=(0, 0.45, 1), wall=(0, 0.5, 1), pr=0.0042, bulge=0.009)
+    return dict(ao=0.8, reach=0.26)
+
 
 if __name__ == '__main__': main()

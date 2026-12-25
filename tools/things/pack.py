@@ -46,7 +46,8 @@ def main():
         for i in L:
             for p in (own(i), P2(i)):
                 if p and p not in PX: PX[p] = M[p]['tex'] if p in M else Image.open(os.path.join(src, p + '_c.png')).size[0]
-        W, H, at = pack_squares(list(PX.items())); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
+        TALL = {p: Image.open(os.path.join(src, p + '_c.png')).size for p in PX}      # (a sheet may be taller than it's wide, if it's the only picture there is)
+        W, H, at = pack_squares(list(PX.items())) if len(PX) > 1 else (*TALL[own(L[0])], {own(L[0]): (0, 0)}); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
         def put(a):
             nonlocal o
             b = a.tobytes(); b += b'\0' * ((4 - len(b) % 4) % 4); blobs.append(b); o += len(b); return o - len(b)
@@ -58,7 +59,7 @@ def main():
             if a is not None: r['a'] = put(a.astype('u1'))      # (what it's dyed, and the soft dark in its creases: soft.py)
             return r
         for p, (x, y) in at.items(): C.paste(Image.open(os.path.join(src, p + '_c.png')), (x, y)); N.paste(Image.open(os.path.join(src, p + '_n.png')), (x, y))
-        on = lambda v, p: (np.clip(v[:, 6:8], 0, 1) * PX[p] + at[p]) / (W, H)
+        on = lambda v, p: (np.clip(v[:, 6:8], 0, 1) * TALL[p] + at[p]) / (W, H)
         for i in L:
             v, ii = D[i]['v'], D[i]['i']; uv = on(v, own(i))
             if P2(i): ii = np.concatenate([ii.astype('u4'), D[i]['i2'].astype('u4') + len(v)]); uv = np.concatenate([uv, on(D[i]['v2'], P2(i))]); v = np.concatenate([v[:, :8], D[i]['v2']])
