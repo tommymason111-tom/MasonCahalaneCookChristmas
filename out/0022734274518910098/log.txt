@@ -1,2 +1,18 @@
 bt10 8s SAYS sharper: strips could not be checked
 bt10 94s in {"walls":621,"near":48,"from":36,"asked":262,"hid":72,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+bt10 220s pieces {"made":147,"pieces":2940,"waiting":0,"asked":666} many true
+bt10 220s outside, garden: 8 ways
+bt10 220s     as now                     328 draws 1226k, 0 pieces asked, 4.03 ms to work out and hand over
+bt10 220s     pieces                     293 draws 873k, 407 pieces asked, 4.53 ms to work out and hand over
+bt10 220s indoors: 11 ways
+bt10 220s     as now                     371 draws 1491k, 0 pieces asked, 4.68 ms to work out and hand over
+bt10 220s     pieces                     337 draws 1046k, 500 pieces asked, 4.90 ms to work out and hand over
+bt10 220s from the air: 4 ways
+bt10 220s     as now                     653 draws 2511k, 0 pieces asked, 6.80 ms to work out and hand over
+bt10 220s     pieces                     647 draws 2329k, 412 pieces asked, 6.90 ms to work out and hand over
+bt10 220s outside, lawn: 8 ways
+bt10 220s     as now                     322 draws 1136k, 0 pieces asked, 5.13 ms to work out and hand over
+bt10 220s     pieces                     290 draws 825k, 344 pieces asked, 5.13 ms to work out and hand over
+bt10 220s roof not in this one; walls found at 20669.20000000298, pieces ready at 21064
+bt10 220s looked 31 of 146 ways, 0 with something wrong
+bt10 220s PROBLEMS 1 warning sharper: strips could not be checked
