@@ -22,3 +22,26 @@ b5_ht 59s HAND PROCESSOR TIME (608 pictures; thread clock true)
    garbage: 18 stops over 1 ms, most 13.2, 0.1 a picture
    longest: 26 take 6 +138 | 25.3 let go 29 +51 | 24.5 let go 29 +3 | 24.5 let go 23 +67 | 24.1 take 28 +43 | 23.2 gc 13.2 MajorGC V8.GCFinalizeMC  take 36 +101 | 23.1 take 0 +41 | 22.3 take 24 +163 | 21.5 let go 25 +0 | 20.8 take 0 +1
 b5_ht 59s hand first quarter: middle 17.9 95th 27.5  last quarter: 17.1 27.5
+b5_ht 86s tip {"goes":9,"taken":0,"say":["held true"],"sweets":{"celebration":1,"qstreet":3,"celebtub":1,"chlid":1,"minihero":67}}
+b5_ht 86s TIP pictures handed over: 1024x128 2048k x24, texSubImage2D 130k x5, texSubImage2D 401k x2, texSubImage2D 719k x1
+b5_ht 86s TIP (802 pictures, processor slowed 1x)
+   picture: middle 13.8 95th 21.5 99th 28.3 most 44.1 | over 8 802 over 11 668 over 16 243 over 33 2 | 8 more than usual 39
+   draws 460 most 480, triangles 2253k most 2264k, shapes 554>556, pictures 370>370, programs 165>165, bits of food 79>105 (most 105, moving at once 13), bodies 97>97 contacts most 0, to the chip: pictures 113.3 MB most 2.91, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+b5_ht 86s TIP PROCESSOR TIME (801 pictures; thread clock true)
+   picture: middle 12.7 95th 17 99th 18.2 most 28.8 | over 8 801 over 11 723 over 16 90 over 33 0 | 8 more than usual 1
+   and side work: middle 12.8 95th 17.1 99th 18.4 most 29 | over 8 801 over 11 729 over 16 98 over 33 0 | 8 more than usual 1
+   every piece of work: middle 11.7 95th 16.5 99th 18 most 28.8 | over 8 802 over 11 723 over 16 90 over 33 0 | 8 more than usual 1
+   garbage: 14 stops over 1 ms, most 3.1, 0 a picture
+   longest: 28.8 tip 6 +623 | 20.3 tip 0 +948 | 20.1 tip 8 +407 | 19.4 tip 0 +2091 | 19.3 tip 0 +542 | 19.1 tip 0 +498 | 18.5 tip 0 +694 | 18.2 tip 7 +768 | 18.2 tip 6 +1486 | 18.2 tip 1 +954
+b5_ht 86s tip first quarter: middle 14.5 95th 23.4  last quarter: 14.9 21.8
+b5_ht 95s AFTER: stood there, them lying about pictures handed over: texSubImage2D 130k x1
+b5_ht 95s AFTER: stood there, them lying about (199 pictures, processor slowed 1x)
+   picture: middle 15.7 95th 23.8 99th 30 most 30.3 | over 8 199 over 11 195 over 16 93 over 33 0 | 8 more than usual 11
+   draws 460 most 468, triangles 2155k most 2156k, shapes 556>559, pictures 370>370, programs 165>165, bits of food 105>105 (most 105, moving at once 0), bodies 97>97 contacts most 0, to the chip: pictures 15.7 MB most 0.21, shapes 0.0 MB most 0.00, asked the chip about programs most 1.6 ms
+b5_ht 95s AFTER: stood there, them lying about PROCESSOR TIME (198 pictures; thread clock true)
+   picture: middle 14.9 95th 17.5 99th 18.6 most 23.7 | over 8 198 over 11 194 over 16 53 over 33 0 | 8 more than usual 1
+   and side work: middle 14.9 95th 17.6 99th 18.7 most 23.9 | over 8 198 over 11 194 over 16 57 over 33 0 | 8 more than usual 1
+   every piece of work: middle 12.8 95th 17.1 99th 18 most 23.7 | over 8 198 over 11 194 over 16 53 over 33 0 | 8 more than usual 1
+   garbage: 3 stops over 1 ms, most 2.6, 0 a picture
+   longest: 23.7  | 18.6  | 18.1  | 18  | 17.9  | 17.7  | 17.6  | 17.6  | 17.6  | 17.5 
+b5_ht 95s PROBLEMS 1 warning sharper: strips could not be checked
