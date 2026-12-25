@@ -1,0 +1,2 @@
+SHb 41s programs 164
+SHb 41s PROBLEMS 2 warning sharper: strips could not be checked
