@@ -15,3 +15,9 @@ flu_now 88s MOVE and down: biggest change in a picture 4.3 m/s = 4% of flat out,
 flu_now 90s MOVE off: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 46 going out 46 
 flu_now 101s MOVE down at the ground, still going: biggest change in a picture 0.9 m/s = 1% of flat out, at 12.5 s; speed coming in 46 least 46 most 46 going out 46 ["touched down at",45.6,"along the ground, ran on",0,"m"]
 flu_now 105s MOVE off: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 46 going out 46 
+flu_now 111s MOVE pointing down at the ground: biggest change in a picture 1.4 m/s = 1% of flat out, at 3.6 s; speed coming in 46 least 32.4 most 46 going out 42.8 ["touched down at",42.8,"ran on",0]
+flu_now 112s MOVE walking: biggest change in a picture 1.1 m/s = 1% of flat out, at 0 s; speed coming in 0 least 1.1 most 5.5 going out 5.5 
+flu_now 113s MOVE jump, walking: biggest change in a picture 3.2 m/s = 3% of flat out, at 0.1 s; speed coming in 5.5 least 6.6 most 28.1 going out 25.5 
+flu_now 118s MOVE and down: biggest change in a picture 4.3 m/s = 4% of flat out, at 5.2 s; speed coming in 25.5 least 0 most 25.1 going out 0 ["touched down at",2.4,"along the ground, ran on",0.2,"m"]
+flu_now 118s flow costs 0.0178 ms a picture
+flu_now 118s no errors

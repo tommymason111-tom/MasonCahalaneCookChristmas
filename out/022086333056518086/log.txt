@@ -1,0 +1,2 @@
+ph_a_sandybay 12s old ready, s 12
+ph_a_sandybay 12s old in: 0.4 s after the button, shaders made so far 100, touch 1, 430x739 x1.75, tier undefined
