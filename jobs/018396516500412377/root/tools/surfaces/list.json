@@ -3,7 +3,7 @@
   "plaster": {"m": [0.6, 0.6], "plain": 1},
   "render": {"m": [1.2, 1.2]}
 },
-"finish": {"timber": {"m": [2, 0.5], "plain": 1, "lo": 512}, "brushed": {"m": [0.5, 0.5], "plain": 1}, "woven": {"m": [0.25, 0.25], "plain": 1}}, "sandybay": {
+"sandybay": {
   "plank": {"m": [2.4, 2.4], "lo": 512},
   "herring": {"m": [1.6970563, 1.6970563]},
   "bfloor": {"m": [1.5, 1.5], "half": 1},

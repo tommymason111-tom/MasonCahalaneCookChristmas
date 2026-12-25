@@ -16,7 +16,6 @@ import { unzip } from './sharper.js';
 import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { vcLambert } from './geo.js';
-import { wear, give } from './finish.js';      // (what the coloured shapes are made of)
 import PACKS from './surfpacks.js';
 import { fetch } from './line.js';      // (each in its turn)
 
@@ -87,7 +86,7 @@ const setUp = (t, srgb) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.
 const levels = (F, name, k) => { const q = F.list[name] && F.list[name][k]; return q && q.l ? q.l.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) })) : []; };
 function open(name) {
   let S = SETS.get(name); if (S) return S; S = { name, pics: [] }; SETS.set(name, S); const small = canAstc(); const first = get(at(name + (small ? '.lo.tex' : '.pic.tex'))); first.catch(() => {});
-  const hold = (n, r, c, nr) => { if (c) { c.userData.surf = n; if (GRASS.has(n)) c.userData.grass = true; c.userData.mean = r.k; S.pics.push([n, 'c', c]); } if (nr) S.pics.push([n, 'n', nr]); T.set(n, { set: S, m: r.m, k: r.k, c, n: nr }); give(n, nr); };
+  const hold = (n, r, c, nr) => { if (c) { c.userData.surf = n; if (GRASS.has(n)) c.userData.grass = true; c.userData.mean = r.k; S.pics.push([n, 'c', c]); } if (nr) S.pics.push([n, 'n', nr]); T.set(n, { set: S, m: r.m, k: r.k, c, n: nr }); };
   S.in = (async () => { const b = await first;
     if (small) { const L = S.lo = await unpack(b); S.names = L.list; const tex = (n, k) => { const lv = levels(L, n, k); return setUp(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[n][k].b]), k === 'c'); };
       for (const [n, r] of Object.entries(L.list)) hold(n, r, r.c ? tex(n, 'c') : null, typeof r.n === 'string' ? null : tex(n, 'n')); if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }
@@ -96,7 +95,7 @@ function open(name) {
     for (const [n, r] of T) if (r.set === S && typeof S.names[n].n === 'string') r.n = T.get(S.names[n].n).n; })();
   S.in.catch(e => { SETS.delete(name); console.warn('surfaces', name, e); }); return S;
 }
-const names = (place) => ['both', 'finish', place].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
+const names = (place) => ['both', place].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
 export function start(place) { if (OFF) return; try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
 export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all(want.map(n => open(n).in.catch(() => {}))); }
@@ -116,6 +115,13 @@ export function matFor(name, per, old, opts = {}, dye = null) { const L = surf(n
 
 // PAINTED WALLS are coloured shapes with no picture, merged with everything else in their part of the house. The ones marked `paint` have their
 // normals at half length (paintMark), and there the stipple a roller leaves is laid on by where the wall is: one more picture read, on those walls only
-let PM = null;
+const PAINT = 0.6; let PM = null;
 export const paintMark = (g) => { const n = g.attributes.normal.array; for (let i = 0; i < n.length; i++) n[i] *= 0.5; };
-export function PAINTED() { const S = T.get('plaster'); if (!S) return vcLambert; if (PM && PM.userData.of === S) return PM; const m = PM = wear(vcLambert.clone()); m.userData = { solid: true, of: S, noRelief: true }; return m; }
+export function PAINTED() { const S = T.get('plaster'); if (!S) return vcLambert; if (PM && PM.userData.of === S) return PM; const m = PM = vcLambert.clone(); m.userData = { solid: true, of: S, noRelief: true }; const U = { value: S.n };
+  m.onBeforeCompile = (sh) => { sh.uniforms.suP = U;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n  varying vec3 vSuP;').replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      { vec3 a = abs( normal ); vSuP = vec3( ( a.y > max( a.x, a.z ) ? position.xz : a.x > a.z ? position.zy : position.xy ) * ${(1 / PAINT).toFixed(4)}, step( dot( normal, normal ), 0.6 ) ); }`);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n  varying vec3 vSuP; uniform sampler2D suP;').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec2 dx = dFdx( vSuP.xy ), dy = dFdy( vSuP.xy ); vec3 px = dFdx( - vViewPosition ), py = dFdy( - vViewPosition ); if ( vSuP.z > 0.5 ) { vec3 q = textureGrad( suP, vSuP.xy, dx, dy ).xyz, a = cross( py, normal ), b = cross( normal, px ), t = a * dx.x + b * dy.x, u = a * dx.y + b * dy.y;
+        float k = 1.0 / sqrt( max( max( dot( t, t ), dot( u, u ) ), 1e-12 ) ); q.xy = q.xy * 2.0 - 1.0; normal = normalize( normal + ( t * q.x + u * q.y ) * k ); diffuseColor.rgb *= 0.97 + 0.06 * q.z; } }`); };
+  m.customProgramCacheKey = () => 'surf-paint'; return m; }

@@ -2,8 +2,7 @@
 // walls, textured floors, signs, food spots and lights. Every level returns the
 // same "room" object the game uses (bounds, colliders, blockers, spawns...).
 import * as THREE from 'three';
-import { part, merge, vcLambert, box, cyl, LOOK } from '../geo.js';
-import { looks } from '../finish.js';
+import { part, merge, vcLambert, box, cyl } from '../geo.js';
 import { makeWindy, windDepth, windWeights } from '../wind.js';
 import { quality } from '../quality.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -35,7 +34,7 @@ export function windyMerge(scene, list, key = '') {
 }
 export class Kit {
   constructor(scene, bounds) {
-    looks(null); this.scene = scene;
+    this.scene = scene;
     this.bounds = bounds;            // { x0, x1, z0, z1, y1 }
     this.parts = [];
     this.colliders = [];             // surfaces food can land on / bounce off
@@ -47,8 +46,8 @@ export class Kit {
   // a coloured box; collide = food can sit on it, block = people/Ronnie can't walk through. paint: a painted wall (surfaces.js gives it a roller's
   // stipple); a level can name its walls' colours instead (this.paints)
   box(w, h, d, x, y, z, color, { collide = false, block = false, rot = null, paint = false } = {}) {
-    const wall = paint || (this.paints && this.paints.has(color) && h > 0.2 && Math.max(w, d) > 0.2 && Math.min(w, d) < 0.3); LOOK.wall = !!wall; const g = part(box(w, h, d), color, [x, y, z], rot || [0, 0, 0]); LOOK.wall = false;
-    if (wall) g.userData.paint = true;
+    const g = part(box(w, h, d), color, [x, y, z], rot || [0, 0, 0]);
+    if (paint || (this.paints && this.paints.has(color) && h > 0.2 && Math.max(w, d) > 0.2 && Math.min(w, d) < 0.3)) g.userData.paint = true;
     this.parts.push(g);
     if (!rot || (!rot[0] && !rot[1] && !rot[2])) (this.boxRec = this.boxRec || []).push({ g, color, off: [0, 0, 0], min: [x - w / 2, y - h / 2, z - d / 2], max: [x + w / 2, y + h / 2, z + d / 2] });
     if (collide) this.colliders.push({ min: new THREE.Vector3(x - w / 2, y - h / 2, z - d / 2), max: new THREE.Vector3(x + w / 2, y + h / 2, z + d / 2) });
@@ -299,7 +298,7 @@ export class Kit {
     this.box(t, h, b.z1 - b.z0, b.x1 - t / 2, h / 2, (b.z0 + b.z1) / 2, color);
   }
   async finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
-    looks(null); this.flushInstances();
+    this.flushInstances();
     await this.mergeTexBoxes();
     await step(); this.zfixed = await this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
