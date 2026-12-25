@@ -38,7 +38,8 @@ export class Police {
 
   // ---------------------------------------------------------------- the tyres
   tyre(A, o, d, max, wide) {
-    const C = this.C; if (!C || !C.running || !C.cars) return; const who = A.who; if (who && !who.isCar && A.helped) return; let best = Infinity, car = null, at = 0, side = 0;
+    const C = this.C; if (!C || !C.running || !C.cars) return; const who = A.who; if (who && !who.isCar) return;      // (it's one of them it's going to: never a tyre that's beside them)
+    let best = Infinity, car = null, at = 0, side = 0;
     for (const c of C.cars) { if (!c.on || c.mode === 'dead') continue; _v.subVectors(c.pos, o); const al = _v.dot(d); if (al < -3 || al > max + 3 || _v.lengthSq() - al * al > 14) continue; const S = this.S.get(c), W = c.C || PC; c.group.updateMatrixWorld(); _i.copy(c.group.matrixWorld).invert(); _o.copy(o).applyMatrix4(_i); _d.copy(d).transformDirection(_i);
       for (let i = 0; i < 4; i++) { if (S && S.flat[i] && S.t <= c.t) continue; const s = i & 1 ? 1 : -1, z = i < 2 ? W.front : W.rear; if (_d.x * s > 0.45) continue;      // (the far side of it)
         const cx = s * W.track - _o.x, cy = W.r - _o.y, cz = z - _o.z, t = cx * _d.x + cy * _d.y + cz * _d.z; if (t < 0.3 || t > best || t > max) continue; const ex = _d.x * t - cx, ey = _d.y * t - cy, ez = _d.z * t - cz, pad = Math.min(0.36, 0.10 + t * (0.005 + wide * 0.16)), R = W.r + pad, h = ey > 0 ? W.r + pad * 0.25 : R; if ((ex * ex + ez * ez) / (R * R) + ey * ey / (h * h) > 1) continue;
@@ -78,7 +79,7 @@ export class Police {
     d = _dir.copy(d); const c = A.who, G = this.G, pel = kind === 'pellet', some = !pel || Math.random() < 0.6, T = G.hits.true; if (A.tyre >= 0) { this.prick(c, A.tyre, pel ? 0.4 : c.big ? Math.max(0.6, power * 1.6) : 1, some); return true; }
     if (c.big || c.mode === 'dead') return false;
     // (nothing at all there, or something inside it: its window's out, or its door's open. Whoever's sat there comes first, whatever there is in front of them: a steering wheel's no shield)
-    if (!A.on || !A.glass) { if (!T.sorted(c)) return false; const inn = A.on && this.inside(c, A.point), post = A.on && !inn && _v.y > 1.04 && _v.y < 1.52, q = (!A.on || inn || post) && this.sat(c, o, d, A.d - 0.8, A.d + (post ? 1.7 : 2.6));      // (post: a door mirror or a strip between two windows. Not worth missing them for)
+    if (!A.on || !A.glass) { if (!T.sorted(c)) return false; const inn = A.on && this.inside(c, A.point), post = A.on && !inn && _v.y > 1.04 && _v.y < 1.52, q = !A.on || inn || post ? this.sat(c, o, d, A.d - 0.8, A.d + (post ? 1.7 : 2.6)) : this.sat(c, o, d, 0, A.d - 0.15);      // (post: a door mirror or a strip between two windows. Not worth missing them for. And the far door, in at a window that's out: if they're this side of it, it's them)
       if (q) this.reach(c, q, o, d, power, some); else if (inn) this.lodged(A.point, some); return !!(q || inn); }
     let at = A.d, on = A.on, tri = A.tri; _p.copy(A.point); _w.copy(A.normal); const W = T.W;
     for (let k = 0; k < 5; k++) {
@@ -87,6 +88,10 @@ export class Police {
       at += 0.03 + next; if (!more) break; _p.copy(o).addScaledVector(d, at); if (!glass) { this.lodged(_p, some); return true; } }
     // (right through it and out: whatever's beyond it's what's hit. It's not there itself, for that)
     if (this.deep) return true; const was = c.on; this.deep = true; c.on = false; try { G.land(_o.clone(), d.clone(), _p.clone(), kind, power, 0, see); } finally { c.on = was; this.deep = false; } return true; }
+  // on its way to one of them that's stood beyond it, or half out of it: every window of theirs it goes through is starred as well
+  through(o, d, l, pel, some) { const T = this.G.hits.true, W = T.W; for (const c of this.C.cars) { if (!c.on || c.big || c.mode === 'dead' || !T.by(c.x, (c.y || 0) + 0.8, c.z, 3.2, o, d, l) || !T.sorted(c)) continue; for (let k = 0, at = 0; k < 5 && at < l; k++) { W.d = l - at; W.on = null; if (!T.car(c, _o.copy(o).addScaledVector(d, at), d, W)) break; at += W.d; if (W.glass) this.star(c, W.on, W.tri, _p.copy(o).addScaledVector(d, at), _w.copy(W.normal), pel, some); at += 0.03; } W.on = null; } }
+  // the ray gun, pointed at somebody sat in it: them as well as what they're sat in
+  zap(A, o) { const c = A.who; if (c.big || c.mode === 'dead' || (A.on && !A.glass && !this.inside(c, A.point))) return; const d = _dir.copy(A.dir), q = this.sat(c, o, d, A.d - 0.8, A.d + 2.6); if (q) this.reach(c, q, o, d, 1, true); }
   lodged(p, some) { if (!some) return; this.G.fx.puff(p, 0.14, 0.35, 0.34, 0.33, 1); this.G.sfx.play('thud', p, 0.45, 1, 0.1); }      // (its seats, its dashboard)
   inside(c, p) { _v.copy(p); c.body.worldToLocal(_v); return Math.abs(_v.x) < 0.68 && _v.y > 0.5 && _v.y < 1.5 && _v.z > -1.85 && _v.z < 0.72; }
   // a window: starred where it went through, and the third time it's out
@@ -104,8 +109,9 @@ export class Police {
     for (const { b, L } of all.values()) { b.getCenter(_v); b.getSize(_s); let id = this.glass.findIndex(q => Math.hypot(q.x - _v.x, q.y - _v.y, q.z - _v.z) < 0.14 && Math.abs(q.w * 2 - _s.x) + Math.abs(q.h * 2 - _s.y) + Math.abs(q.l * 2 - _s.z) < 0.3); if (id < 0) { id = Math.min(254, this.glass.length); this.glass.push({ x: _v.x, y: _v.y, z: _v.z, w: _s.x / 2, h: _s.y / 2, l: _s.z / 2, n: L.length }); } for (const i of L) out[i] = id; } PANES.set(g.index, out); return out; }
 
   // ---------------------------------------------------------------- whoever's sat in it
-  // the first of them along that line, between here and there
-  sat(c, o, d, t0, t1) { let who = null, bt = t1, up = 0; const C = this.C; c.group.updateMatrixWorld(); for (const q of C.cops) { if (!q.on || q.car !== c || q.mode !== 'car' || q.limp) continue; const s = PC.seats[q.seat]; let least = WIDE2, h = 0, t = 0; for (let j = 0; j < 3; j++) { c.group.localToWorld(_v.set(s[0], SIT[j], s[1] - 0.05)).sub(o); const a = _v.dot(d), off = _v.lengthSq() - a * a; if (a > t0 - 0.15 && a < bt + 0.1 && off < least) { least = off; h = j; t = a; } } if (t > 0) { bt = t; who = q; up = h; } } this.up = up; this.far = bt; return who; }
+  // the one of them nearest that line, between here and there. (Close to, where every bit of them's drawn, any of it: a hand on the wheel or a knee as much as the middle of them)
+  sat(c, o, d, t0, t1) { let who = null, bt = t1, up = 0, near = WIDE2; const C = this.C; c.group.updateMatrixWorld(); for (const q of C.cops) { if (!q.on || q.car !== c || q.mode !== 'car' || q.limp) continue; const s = PC.seats[q.seat]; let least = WIDE2, h = 0, t = 0; for (let j = 0; j < 3; j++) { c.group.localToWorld(_v.set(s[0], SIT[j], s[1] - 0.05)).sub(o); const a = _v.dot(d), off = _v.lengthSq() - a * a; if (a > t0 - 0.15 && a < t1 + 0.1 && off < least) { least = off; h = j; t = a; } } if (q.shown) for (const p of q.c.rag.list) { const L = C.limb(p, o, d), r = L.r + 0.05; if (L.m > t0 - 0.15 && L.m < t1 + 0.1 && L.e < r * r) { const e = L.e * 0.2; if (e < least) { least = e; t = L.m; h = p.name === 'head' ? 2 : /Leg|foot|pelvis/i.test(p.name) ? 0 : 1; } } }
+     if (t > 0 && least < near) { near = least; bt = t; who = q; up = h; } } this.up = up; this.far = bt; return who; }
   reach(c, q, o, d, power, some) { const G = this.G, fx = G.fx; _v.copy(o).addScaledVector(d, this.far - 0.12); fx.puff(_v, 0.15, 0.95, 0.93, 0.88, 1); if (some) G.sfx.play('thud', _v, 0.8, 1.2, 0); G.got(); const S = this.of(c); if (!q.shotAt({ x: d.x, y: d.y, z: d.z }, power * (this.up === 2 ? 1.9 : 1))) { if (!q.seat && c.v > 5) c.pw += rnd(0.5, -0.5); return; }
     fx.stars(_v, 6, 0.08); if (q.seat && c.crew.some(p => p.mode === 'car')) return; S.gone = true; S.veer = (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.65 ? rnd(0.62, 0.24) : 0.05); this.take(c, S); if (Math.abs(c.v) > 2) G.sfx.play('horn', c.pos, 0.6, 1, 0.3); }
 

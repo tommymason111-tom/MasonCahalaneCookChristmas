@@ -2,7 +2,7 @@
 //
 //   a headset   B on the right controller, with a gun in that hand (or empty, if you've any): it opens by the hand, each gun really there and turning. Tilt your hand towards one, or push the
 //               stick: a click in your hand each time that changes. The trigger or B takes it; B with nothing chosen shuts it again. Or keep B held down, and let go of it on the one you want
-//   a phone     hold SWAP: slide your finger towards one and let go, or let go first and then tap one. (A tap on SWAP is the next one, as ever)
+//   a phone     hold SWAP (GUNS, with nothing in your hand): slide your finger towards one and let go, or let go first and then tap one. (A tap on SWAP is the next one, as ever)
 //   a computer  hold Q: move the mouse towards one and let go, or click it. (A tap of Q is the next one)
 //
 // IT NEVER STAYS UP BY ITSELF. What opened it is watched (held(): the button, the finger, the key), and it's shut when that's let go of; and left up on purpose, to be tapped, it only waits so long (IDLE) with nothing
@@ -14,6 +14,8 @@ import * as LOOK from './guns_look.js';
 import * as C from '../vrcards.js';
 import { quiet } from '../vrparts.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, TAU = Math.PI * 2;
+// (wheel: you've had it open. So you know how, and guns_tip.js needn't say)
+export const USED = { wheel: false };
 export const ORDER = ['pistol', 'ak', 'shotgun', 'rpg', 'minigun', 'raygun'];      // (clockwise, from the bottom left)
 const L = [...ORDER, 'away'], N = L.length, STEP = TAU / N, at = (i) => -Math.PI / 2 - (i + 1) * STEP;      // (where the middle of each is, anticlockwise from the right)
 const R0 = 0.058, R1 = 0.172, MID = 0.119, TILT = 0.30, FROM = 0.40;      // (metres; how far a hand's tilted to be at the edge of it, in radians; and how far out counts as choosing one)
@@ -54,7 +56,7 @@ export class Wheel {
   // ---------------------------------------------------------------- the headset's
   aim(h) { h.ctrl.updateWorldMatrix(true, false); const e = h.ctrl.matrixWorld.elements; _a.set(-e[8], -e[9], -e[10]).normalize().applyQuaternion(_q.copy(this.G.p.rig.quaternion).invert()); this.hy = Math.atan2(-_a.x, -_a.z); this.hp = Math.asin(clamp(_a.y, -1, 1)); }
   show(h) {
-    const G = this.G, p = G.p; this.make(); const g = this.g, c = p.camera; this.open = true; this.flat = false; this.hot = -1; this.k = 0; this.t = this.still = 0; this.car = !!G.driving; this.downB = true; this.x = this.y = this.bx = this.by = 0; this.aim(h); this.yaw = this.hy; this.pit = this.hp; p.noTurn = true;
+    const G = this.G, p = G.p; this.make(); const g = this.g, c = p.camera; this.open = USED.wheel = true; this.flat = false; this.hot = -1; this.k = 0; this.t = this.still = 0; this.car = !!G.driving; this.downB = true; this.x = this.y = this.bx = this.by = 0; this.aim(h); this.yaw = this.hy; this.pit = this.hp; p.noTurn = true;
     // just above and beyond the hand; but never off to one side of what you can see, nor too close, nor too far away to read
     c.updateWorldMatrix(true, false); _e.setFromMatrixPosition(c.matrixWorld); _b.set(0, 0, -1).transformDirection(c.matrixWorld); const vy = Math.atan2(-_b.x, -_b.z), vp = clamp(Math.asin(clamp(_b.y, -1, 1)), -0.6, 0.5); _a.setFromMatrixPosition(h.ctrl.matrixWorld); { const e = h.ctrl.matrixWorld.elements; _b.set(-e[8], 0, -e[10]).normalize(); } _a.addScaledVector(_b, 0.20); _a.y += 0.17; _a.sub(_e); const d = clamp(_a.length(), 0.46, 0.62); _a.normalize();
     let y = Math.atan2(-_a.x, -_a.z) - vy; y = Math.atan2(Math.sin(y), Math.cos(y)); y = vy + clamp(y, -0.36, 0.36); const q = vp + clamp(Math.asin(clamp(_a.y, -1, 1)) - vp, -0.34, 0.06); _a.set(-Math.sin(y) * Math.cos(q), Math.sin(q), -Math.cos(y) * Math.cos(q)).multiplyScalar(d).add(_e);
@@ -87,7 +89,7 @@ export class Wheel {
     for (let i = 0; i < N; i++) { const x = 50 + Math.cos(at(i)) * 33.5, y = 50 - Math.sin(at(i)) * 33.5; h += `<button type="button" role="menuitem" data-i="${i}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%">${L[i] === 'away' ? '' : `<i style="background-position:${(i % 2) * 100}% ${(i >> 1) * 50}%"></i>`}<b>${SHORT[L[i]]}</b><u>when you get out</u></button>`; } h += '<p></p>'; P.innerHTML = h; this.bits = [...P.querySelectorAll('[data-i]')]; this.word = P.querySelector('p'); (document.getElementById('touch') || document.body).ownerDocument.body.appendChild(P);
     // (a tap on it: that one; on the middle, or off it altogether: shut)
     P.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (!this.open) return; const r = P.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2; this.point(x, y); this.take(null); }); P.addEventListener('contextmenu', (e) => e.preventDefault()); return P; }
-  unroll(word) { if (this.open) return; this.paper(); this.open = this.flat = true; this.hot = -1; this.x = this.y = this.still = 0; this.car = !!this.G.driving; this.word.textContent = word; this.page.classList.toggle('car', !!this.G.driving); this.mark(); this.page.classList.add('on'); this.G.sfx.play('click', null, 0.4); }
+  unroll(word) { if (this.open) return; this.paper(); this.open = this.flat = USED.wheel = true; this.hot = -1; this.x = this.y = this.still = 0; this.car = !!this.G.driving; this.word.textContent = word; this.page.classList.toggle('car', !!this.G.driving); this.mark(); this.page.classList.add('on'); this.G.sfx.play('click', null, 0.4); }
   point(x, y) { const i = which(x, y); if (i !== this.hot) { this.hot = i; this.still = 0; this.mark(); if (i >= 0) { this.G.sfx.play('click', null, 0.25); this.G.buzz(8); } } }
   // (moved by so much: a mouse that's hidden, or a finger that's on the button; k: how many dots it is to the edge)
   slide(dx, dy, k) { this.x += dx / k; this.y -= dy / k; const r = Math.hypot(this.x, this.y); if (r > 1) { this.x /= r; this.y /= r; } this.point(this.x, this.y); }
