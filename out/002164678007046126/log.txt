@@ -1,5 +1,0 @@
-flE4 37s bounds {"x0":-14.3,"x1":14.850000000000001,"z0":-18.700000000000003,"z1":18.700000000000003,"y1":9} fog 30 75
-flE4 37s suit mighty outer {"x0":-47,"x1":47,"z0":-32,"z1":45} ready true made the rest of the ground, the roads behind, the pavements and the drives, the houses behind x361, their roofs x80, their windows x296, the haze along the sky walls 6
-flE4 55s picture fl_ends_day
-flE4 64s picture fl_ends_night
-flE4 64s no errors
