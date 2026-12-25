@@ -1,0 +1,1 @@
+{"id": "002279482162905482", "root": "/dev/shm/pair", "script": "thg/startup.js", "args": ["pkph", "sandybay"], "TO": 200, "env": {"OLD": "new", "DEV": "phone"}}
