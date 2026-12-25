@@ -10,3 +10,26 @@ L_it 33s BEFORE: stood by it PROCESSOR TIME (169 pictures; thread clock true)
    every piece of work: middle 0.3 95th 18 99th 20.1 most 22.6 | over 8 171 over 11 165 over 16 49 over 33 0 | 8 more than usual 0
    garbage: 4 stops over 1 ms, most 2.9, 0 a picture
    longest: 22.6  | 21.4  | 21.4  | 21.1  | 20.3  | 20.1  | 20  | 19.7  | 19.7  | 19.6 
+L_it 51s eat {"goes":21,"taken":21,"say":["open true"],"sweets":{"celebration":1,"qstreet":3,"celebtub":1,"chlid":1,"sweetwrap":8}}
+L_it 51s EAT pictures handed over: texSubImage2D 1152k x4, texSubImage2D 384k x3
+L_it 51s EAT (438 pictures, processor slowed 1x)
+   picture: middle 16.5 95th 29.9 99th 39.5 most 54 | over 8 438 over 11 427 over 16 232 over 33 12 | 8 more than usual 57
+   draws 371 most 375, triangles 1857k most 1921k, shapes 427>428, pictures 285>280, programs 150>148, bits of food 37>46 (most 47, moving at once 2), bodies 152>97 contacts most 0, to the chip: pictures 48.8 MB most 1.28, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+L_it 51s EAT PROCESSOR TIME (437 pictures; thread clock true)
+   picture: middle 15.8 95th 22 99th 29.6 most 47.4 | over 8 437 over 11 437 over 16 214 over 33 4 | 8 more than usual 9
+   and side work: middle 16.2 95th 22.2 99th 30.1 most 47.6 | over 8 437 over 11 437 over 16 229 over 33 4 | 8 more than usual 12
+   every piece of work: middle 11.6 95th 20.8 99th 24.6 most 47.4 | over 8 438 over 11 437 over 16 214 over 33 4 | 8 more than usual 9
+   garbage: 11 stops over 1 ms, most 4.3, 0.1 a picture
+   longest: 47.4 take 6 +63 | 40.5 eat 16 +297 | 37.9 eat 10 +128 | 36.5 take 12 +94 | 29.6 eat 20 +224 | 26.3 eat 5 +87 | 25.2 take 12 +162 | 24.9 take 7 +29 | 24.6 eat 19 +84 | 24.3 eat 3 +202
+L_it 51s eat first quarter: middle 20 95th 33.1  last quarter: 14.6 28.5
+L_it 60s AFTER: stood there, them lying about pictures handed over: texSubImage2D 1152k x3
+L_it 60s AFTER: stood there, them lying about (257 pictures, processor slowed 1x)
+   picture: middle 11.7 95th 18.9 99th 23.2 most 27 | over 8 257 over 11 156 over 16 34 over 33 0 | 8 more than usual 9
+   draws 368 most 371, triangles 1797k most 1797k, shapes 428>429, pictures 281>281, programs 148>148, bits of food 40>38 (most 40, moving at once 0), bodies 97>97 contacts most 0, to the chip: pictures 26.4 MB most 1.28, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+L_it 60s AFTER: stood there, them lying about PROCESSOR TIME (256 pictures; thread clock true)
+   picture: middle 12.8 95th 16.9 99th 18.1 most 23.7 | over 8 256 over 11 230 over 16 22 over 33 0 | 8 more than usual 1
+   and side work: middle 12.8 95th 16.9 99th 18.3 most 24 | over 8 256 over 11 231 over 16 24 over 33 0 | 8 more than usual 1
+   every piece of work: middle 11.8 95th 16.3 99th 17.9 most 23.7 | over 8 258 over 11 232 over 16 23 over 33 0 | 8 more than usual 1
+   garbage: 3 stops over 1 ms, most 1.7, 0 a picture
+   longest: 23.7  | 18.3  | 18.1  | 17.9  | 17.5 (side)  | 17.4  | 17.4  | 17.3  | 17.3  | 17.1 
+L_it 60s PROBLEMS 1 warning sharper: strips could not be checked
