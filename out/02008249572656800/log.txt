@@ -1,0 +1,4 @@
+s2qyes 7s title {"note":"👂 Nan can hear you now. In Free Roam, walk up to her and just talk","hid":false,"asks":1,"title":true,"ls":["1","1"]}
+s2qyes 8s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[301,165,422,46],"ear":"flex"}
+s2qyes 9s switch 1 {"cls":"setrow row","say":"","ls":"0","asks":1,"open":0}
+s2qyes 10s switch 2 {"cls":"setrow row on","say":"","ls":"1","asks":1,"open":0}
