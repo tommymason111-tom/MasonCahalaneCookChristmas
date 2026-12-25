@@ -1171,6 +1171,9 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%), var(--bc); }
     body.ui-drive #btn-grab, body.ui-drive #btn-throw, body.ui-drive #btn-zoom, body.ui-drive #btn-sprint, body.ui-drive #btn-jump { display: none !important; }
     #btn-sit.show { display: flex; } #btn-sit::before { content: '🪑'; font-size: 18px; margin: 0; } /* driving: GET OUT's as big as the horn, and next to it */ body.ui-drive #btn-sit { flex-direction: column; gap: 1px; border-radius: 50%; width: 96px; height: 96px; font-size: 14px; letter-spacing: 0.03em; border-width: 2px; right: max(130px, calc(env(safe-area-inset-right) + 106px)); bottom: max(40px, env(safe-area-inset-bottom)); } body.ui-drive #btn-sit::before { font-size: 28px; margin-bottom: 2px; } #btn-sit[data-l="STAND"]::before { content: '⬆️'; } #btn-sit[data-l="DRIVE"]::before { content: '🚗'; } #btn-sit[data-l="GET OUT"]::before { content: '🚪'; }
+    /* your own trick (Tommy's gadgets, Nan's bowling...): a gold pill beside SPRINT, saying which one's next */
+    #btn-trick { display: none; flex-direction: row; border-radius: 24px; font-size: 12.5px; letter-spacing: 0.03em; border-width: 1.5px; white-space: nowrap; left: calc(max(36px, calc(env(safe-area-inset-left) + 20px)) + 108px); bottom: max(200px, calc(env(safe-area-inset-bottom) + 180px)); width: 126px; height: 44px; --bc: rgba(200,120,0,0.85); --glow: #ffd400; background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0) 55%), var(--bc); }
+    #btn-trick.show { display: flex; } body.ui-drive #btn-trick, body.ui-fling #btn-trick { display: none; }
     /* Fling the Family: GRAB (THROW once you've got someone), JUMP and SPRINT, and nothing else */
     #btn-grab { display: none; }
     body.ui-fling #btn-eat, body.ui-fling #btn-throw, body.ui-fling #btn-zoom, body.ui-fling #btn-sit, body.ui-fling #btn-emote { display: none !important; }
@@ -1212,9 +1215,9 @@
     @media (max-height: 500px) { #hud-hangry { transform: scale(0.85); transform-origin: 0 0; } #hud-toast { top: max(58px, calc(env(safe-area-inset-top) + 48px)); } #hud-board { top: max(60px, calc(env(safe-area-inset-top) + 50px)); } }
     @media (max-width: 700px) { #hud-board { top: max(92px, calc(env(safe-area-inset-top) + 82px)); } }
     /* a small phone: the two round buttons clear of the joystick */
-    @media (max-width: 400px) { #stick { left: 12px; } body.ui-drive #btn-sit { right: 118px; } #btn-sprint { left: 26px; } #btn-eat { right: 14px; } #btn-throw, #btn-grab, body.ui-grabmode:not(.ui-fling) #btn-grab { right: 116px; } body.ui-fling #btn-grab { right: 12px; } #btn-jump { right: 126px; } body.ui-fling #btn-jump { right: 122px; } body.ui-fling #btn-sprint { right: 18px; left: auto; } }
+    @media (max-width: 400px) { #stick { left: 12px; } #btn-trick { left: 132px; } body.ui-drive #btn-sit { right: 118px; } #btn-sprint { left: 26px; } #btn-eat { right: 14px; } #btn-throw, #btn-grab, body.ui-grabmode:not(.ui-fling) #btn-grab { right: 116px; } body.ui-fling #btn-grab { right: 12px; } #btn-jump { right: 126px; } body.ui-fling #btn-jump { right: 122px; } body.ui-fling #btn-sprint { right: 18px; left: auto; } }
     /* a short phone on its side: SPRINT beside the joystick, not up among the words */
-    @media (orientation: landscape) and (max-height: 540px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } }
+    @media (orientation: landscape) and (max-height: 540px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } body:not(.keys) #btn-trick { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: calc(max(28px, env(safe-area-inset-bottom)) + 52px); } }
     @media (max-width: 480px) { body.keys.ui-drive #hud-toast { max-width: calc(100% - 210px); } }
     /* a phone on its side: what the game says goes along the top, no wider than the gap between the buttons. Driving, and in Fling the Family, it's between what's in the left corner (the sat nav, the board) and the pause button: so's a surprise's pop-up */
     @media (orientation: landscape) and (max-height: 500px) { body:not(.keys):not(.nh-on) #hud-toast { top: max(10px, env(safe-area-inset-top)); padding: 7px 14px; max-width: min(416px, calc(100% - 140px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
@@ -1236,8 +1239,9 @@
     /* a computer: no joystick (it's the keys), and every button says its own */
     body.keys #stick { display: none; } body.keys #btn-sprint { left: 24px; bottom: 28px; } body.keys.ui-fling #btn-sprint { left: auto; bottom: 160px; }
     body.keys .tbtn::after, body.keys.nh-do #nh-act::after { content: var(--key); font: 800 11px/1 var(--fb); letter-spacing: 0; word-spacing: 0; padding: 3px 6px; margin-top: 4px; border-radius: 5px; background: rgba(0,0,0,0.38); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); color: #fff; white-space: nowrap; }
+    body.keys #btn-trick { left: 168px; bottom: 28px; width: auto; padding: 0 14px; gap: 8px; } body.keys #btn-trick::after { margin: 0; }
     body.keys #btn-sprint::after, body.keys #btn-zoom::after, body.keys #btn-sit::after { margin: 0; } body.keys #btn-sprint, body.keys #btn-zoom, body.keys #btn-sit { width: auto; padding: 0 14px; } body.keys.ui-fling #btn-sprint { width: 92px; padding: 0; } body.keys.nh-do #nh-act::after { display: block; width: max-content; margin: 5px auto 0; }
-    #btn-eat { --key: 'E'; } #btn-throw, #btn-grab, #nh-act { --key: 'F'; } #btn-sprint { --key: 'Shift'; } #btn-zoom { --key: 'Z'; } #btn-sit { --key: 'C'; } #btn-jump { --key: 'Space'; }
+    #btn-eat { --key: 'E'; } #btn-throw, #btn-grab, #nh-act { --key: 'F'; } #btn-sprint { --key: 'Shift'; } #btn-zoom { --key: 'Z'; } #btn-sit { --key: 'C'; } #btn-jump { --key: 'Space'; } #btn-trick { --key: 'Q'; }
     #hint:not(.on) { display: none; }
     #hint { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(8,14,34,0.72); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 6px 16px rgba(0,0,0,0.3); font: 800 12.5px var(--fh); white-space: nowrap; animation: fadein 0.2s; }
 

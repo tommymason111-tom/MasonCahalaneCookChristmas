@@ -5,13 +5,14 @@
 //   how fast                 your own swing, not your walking (swing.js), nor you stepping forward or turning round: what your hand's doing that the rest of you isn't. The nearer it comes the
 //                            gentler it can be: right on them, hardly a swing at all; going by at arm's length, a proper one
 //   and never by accident    it has to be on its way TO them (letting go of somebody, or drawing back, isn't a smack). A slow one with an open hand has to carry on through them: reach for
-//                            somebody's arm and your hand stops when it gets there. Not just after that hand's let go of something, nor in the middle of a handshake
+//                            somebody's arm and your hand stops when it gets there. Slowing down as it reaches them, it only counts if it was really moving a moment ago; and both hands
+//                            going to the same person together is a hug. Not just after that hand's let go of something, nor in the middle of a handshake
 // One swing's one hit: that hand's got to come away again first.
 import * as THREE from 'three';
 import { swing } from './swing.js';
 const V = () => new THREE.Vector3(), _p = V(), _l = V(), _s = V(), _d = V(), _a = V(), _sh = V(), _hv = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix3(), _i = new THREE.Matrix4();
 // (how fast it has to be, metres a second, for how far off the outside of them the middle of your hand is)
-const AT = [[0.045, 0.85], [0.12, 1.2], [0.2, 1.9], [0.27, 2.8]], FAR = AT[3][0], SURE = 1.55;      // (SURE: this quick, and it's a hit there and then)
+const AT = [[0.045, 0.85], [0.12, 1.2], [0.2, 1.9], [0.27, 2.8]], FAR = AT[3][0], SURE = 1.55, TOP = 2.15, HUG = 2.6;      // (SURE: this quick, and it's a hit there and then. TOP: this quick a moment ago, and it's a hit though it's slowing down. HUG: quicker than anybody hugs)
 const need = (g) => { if (g <= AT[0][0]) return AT[0][1]; for (let i = 1; i < AT.length; i++) if (g <= AT[i][0]) { const a = AT[i - 1], b = AT[i]; return a[1] + (b[1] - a[1]) * (g - a[0]) / (b[0] - a[0]); } return 1e9; };
 // how far a point is off the outside of one of their bits: a ball (the head), a box (the chest, the hips), or a stick with round ends (arms and legs)
 function off(p, at) {
@@ -25,7 +26,7 @@ export function nearest(c, at, k = 1) { near.p = null; near.g = 9; for (const p 
 
 export class Clout {
   // o: { everyone(), leave(c, h): not them (Nan, in Nan's Hangry; whoever's hand you're shaking), hit(c, part, at, vel, speed, h) -> did it land? }
-  constructor(player, o) { this.p = player; this.o = o; this.t = 0; this.me = { at: V(), was: V(), yaw: 0, vx: 0, vz: 0, w: 0, on: false }; this.all = player.hands.map(() => ({ was: V(), at: V(), on: false, busy: 0, lost: 0, v: 0, who: null, g0: 0, slow: null, slowD: 0, slowT: 0, over: 0 })); }
+  constructor(player, o) { this.p = player; this.o = o; this.t = 0; this.me = { at: V(), was: V(), yaw: 0, vx: 0, vz: 0, w: 0, on: false }; this.all = player.hands.map(() => ({ was: V(), at: V(), on: false, busy: 0, lost: 0, v: 0, who: null, g0: 0, slow: null, slowD: 0, slowT: 0, over: 0, top: 0, by: null })); }
   // how fast you're moving yourself, in your own room: stepping, and turning round
   self(dt) { const M = this.me, c = this.p.camera; _p.set(0, 0, -1).applyQuaternion(c.quaternion); const y = Math.atan2(_p.x, _p.z), k = Math.min(1, dt * 22); if (M.on && dt > 0 && dt < 0.2) { let w = y - M.yaw; if (w > Math.PI) w -= Math.PI * 2; else if (w < -Math.PI) w += Math.PI * 2; M.w += (w / dt - M.w) * k; M.vx += ((c.position.x - M.was.x) / dt - M.vx) * k; M.vz += ((c.position.z - M.was.z) / dt - M.vz) * k; } else M.w = M.vx = M.vz = 0; M.on = true; M.yaw = y; M.was.copy(c.position); }
   // the grip's gone down: is this a punch on its way to somebody? (then nobody's picked up, and it lands)
@@ -35,11 +36,11 @@ export class Clout {
     for (let i = 0; i < H.length; i++) {
       const h = H[i], S = this.all[i], sw = swing(h, p.rig, t), full = h.held || h.heldPart || h.extra || h.remoteGrab || h.door || h.own;
       if (full) S.busy = t + 0.3;      // (letting go of something: that hand's still busy for a moment)
-      if (!h.tracked || full || (h.aim && h.aim.k === 'door' && h.aim.near)) { S.on = false; S.slow = null; S.v = 0; continue; }
+      if (!h.tracked || full || (h.aim && h.aim.k === 'door' && h.aim.near)) { S.on = false; S.slow = S.by = null; S.v = S.top = 0; continue; }
       const L = h.isHand && h.hand ? h.hand.joints['middle-finger-metacarpal'] || h.hand.joints.wrist : h.grip; S.at.copy(L.position); if (!S.on) { S.on = true; S.v = 0; S.was.copy(S.at); S.who = null; continue; }
       // what your hand's doing that you're not: your steps and your turning round taken off (only so far off, for somebody who throws all of themselves into it)
       const rx = S.at.x - p.camera.position.x, rz = S.at.z - p.camera.position.z; _hv.subVectors(S.at, S.was).multiplyScalar(1 / Math.max(dt, 0.004)); const now = _hv.length(); if (S.at.distanceToSquared(S.was) > 0.09) S.lost = S.busy = t + 0.14;      // (gone and come back somewhere else in one picture: the headset lost sight of it for a moment. Not a swing)
-      _hv.x -= M.vx + M.w * rz; _hv.z -= M.vz - M.w * rx; const own = _hv.length(), all = Math.max(sw.speed, Math.min(now, sw.speed * 1.5)), v = Math.max(Math.min(all, own * 1.15), all - 1.1); S.v = v;
+      _hv.x -= M.vx + M.w * rz; _hv.z -= M.vz - M.w * rx; const own = _hv.length(), all = Math.max(sw.speed, Math.min(now, sw.speed * 1.5)), v = Math.max(Math.min(all, own * 1.15), all - 1.1); S.v = v; S.top = Math.max(v, S.top - dt * (S.top > 1 ? S.top * 2.2 : 3)); S.by = null;      // (top: the quickest it's been, forgotten over a quarter of a second or so)
       if (v > 0.7 || S.who || S.slow) this.path(h, S, v, all, sw, rig, dt, t); S.was.copy(S.at);
     }
   }
@@ -54,9 +55,9 @@ export class Clout {
       const to = (g0 - g) / len;      // (how straight it's coming at them: 1 right at them, 0 along beside them)
       if (to < 0.12) { if (S.slow === c && g > g0) S.slow = null; continue; }
       if (g > 0.09 && to > 0.3) { _p.lerp(_sh, Math.min(0.45, 0.17 * k / (_p.distanceTo(_sh) || 1))); nearest(c, _p, k); if (near.g + 0.05 < g) { g = near.g + 0.05; q = near.p; } }      // (your forearm)
-      if (v < need(g) || (g > 0.14 && to < 0.45)) continue; if (g < bg) { bg = g; who = c; part = q; bx = to; } }
+      if (g < 0.2) S.by = c; if (v < need(g) || (g > 0.14 && to < 0.45) || (v < S.top * 0.76 && (S.top < TOP || v < S.top * 0.4 || g > 0.12))) continue; if (g < bg) { bg = g; who = c; part = q; bx = to; } }
     if (!who) { if (S.slow && v < 0.6) S.slow = null; return; }
-    if (S.busy > t && (v < 2.6 || S.lost > t)) return;
+    if (S.busy > t && (v < 2.6 || S.lost > t)) return; if (v < HUG && this.all.some(q => q !== S && q.on && q.by === who && q.v > 0.35)) return;
     // a slow one with an open hand: does it carry on through them, or was it only a hand on somebody's arm?
     const fist = h.sq || h.sel; if (v < SURE && !fist) { if (S.slow !== who) { S.slow = who; S.slowD = 0; S.slowT = t; } S.slowD += len; if (S.slowD < 0.085 || bg > 0.1) return; }
     S.slow = null; p.rig.localToWorld(_p.copy(S.at)); const u = Math.max(1.55, sw.speed); _hv.copy(sw.speed > 0.5 ? sw.vel : _d).setLength(u);

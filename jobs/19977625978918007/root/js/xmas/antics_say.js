@@ -1,4 +1,4 @@
-// WHAT THEY SAY OVER THEIR TRICKS (antics.js). shout: as they do it · got: once it's got somebody · beat: you batted it all away · oi: what whoever it was done to says.
+// WHAT THEY SAY OVER THEIR TRICKS (antics.js). shout: as they do it · got: once it's got somebody · beat: you batted it all away. OI: what whoever it was done to says, once they're up.
 // None of these is recorded: they come up on the bubble. Nobody's ever unkind, and Nan's always lovely
 export const SAY = {
   vac: { shout: ['Got a gadget for that. Dustin, go!', 'Robot vacuum! It does the floor AND you.', 'Dustin, clean up on aisle YOU!'], got: ['It does feet now. That was the update.', 'Five stars. Would buy again.'], beat: ['Oi! That was in the sale!', "Right, he's going back in his box."] },
@@ -12,6 +12,12 @@ export const SAY = {
   bag: { shout: ['Handbag! HANDBAG!', "Hold my Prosecco.", "Don't make me use the bag."], got: ["Oh my God, is my bag okay?", 'That is going on the group chat.'], beat: ['Not the BAG!', 'Okay, okay! Brunch is on me!'] },
   combo: { shout: ['Up, up, down, down... COMBO!', "Player two has entered the game!", 'The kids taught me this one!'], got: ['K.O.! Flawless!', 'GG! Rematch?'], beat: ['No way, you BLOCKED that?!', 'The kids are never going to believe this.'] },
   tin: { shout: ['Mind your feet, darling!', 'Coming your way, sweetheart!', 'Ooh, I do love a bit of bowling!'], got: ['Strike! Ooh, sorry, love. Have a chocolate.', 'Down you go! Have the purple one, darling.'], beat: ["Oh, well stopped! Aren't you clever!", "Ooh, you're good! We need you at the bowls club!"] },
+};
+export const OI = {
+  vac: ["It's got my SOCK!", 'I am not a CARPET!', 'Who let that thing out?!'], drone: ['Sprouts. From the SKY.', "Is it still up there? IS IT STILL UP THERE?"], case: ['I have been CHECKED IN.', 'Oi! Mind my toes!'],
+  dust: ["I'm dizzy AND I'm shiny.", 'ACHOO! ...Actually, I do feel cleaner.'], bucket: ['Who turned the lights out?', 'Is there a DUCK in here?'], buffer: ['...sorry, what? I froze.', 'Did I miss anything? What year is it?'],
+  trolley: ['I only came in for milk!', 'WHEEEE! ...I mean, how DARE you.'], post: ['I was IN! You could have knocked!', "Is that one for next door?"], bag: ['What have you GOT in there?!', 'Taken out by a handbag. At Christmas.'],
+  combo: ['I want a rematch!', "That's not fair, I didn't have a controller!"], tin: ['Taken out by a tin of chocolates!', 'Are there any left?'],
 };
 // and in Nan's Hangry, coming right up to you with it
 export const ASK = {
