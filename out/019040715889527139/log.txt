@@ -1,0 +1,12 @@
+GRsandybay_roam 25s first: facing you lisa 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 1: facing you lisa 4.1 m -1 deg, charli 4.6 m -20 deg; nearest two 1.24 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 2: facing you joan 4.1 m -1 deg; nearest two 1.27 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 3: facing you joan 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 4: facing you joan 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 5: facing you lisa 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 6: facing you karen 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 7: facing you lisa 4.1 m -1 deg; nearest two 1.24 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 8: facing you joan 4.1 m -1 deg; nearest two 0.67 m NOT apart; nearest to you 3.8; out of doors none
+GRsandybay_roam 25s again 9: facing you lisa 4.1 m -1 deg; nearest two 1.24 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s again 10: facing you lisa 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_roam 25s no errors
