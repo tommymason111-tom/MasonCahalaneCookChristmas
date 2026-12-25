@@ -8,3 +8,5 @@ secar 110s {"the worst it can be, on flat tyres":{"v1s2s3s":[4.4,8.8,13.2],"went
 secar 112s ["on the road: away in 2.6 s, 7.2 m, life 0.30","against a hedge: away in 2.4 s, 7.3 m, life 0.30"]
 secar 116s {"rockets":5,"after":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":0.3,"flat":12,"hit":false},"in":true}
 secar 116s {"out":true,"stillThere":true,"by":true,"backIn":true,"v":4.4}
+secar 120s {"ends":"over","after":18,"said":["🚨 They’ve sent the BIG van! Mind out for it","🚁 A helicopter! Keep out of its light","🔦 It’s got its light on you! Shake it off, or get indoors","You're hurt. Get out of the way for a bit and you'll feel better"]}
+secar 120s PROBLEMS 1 warning sharper: strips could not be checked
