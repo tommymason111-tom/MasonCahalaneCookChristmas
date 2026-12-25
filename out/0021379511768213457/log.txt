@@ -1,0 +1,22 @@
+rdvr 32s SAYS hero update TypeError: Cannot read properties of null (reading 'any')
+    at Raid.update (http://localhost:42215/js/xmas/hero/raid.js:105:58)
+    at Hero.guard (http://localhost:42215/js/xmas/hero/hero.js?v=27a720a9c1:127:79)
+    at Hero.update (http://localhost:42215/js/xmas/hero/hero.js?v=27a720a9c1:122:557)
+    at Object.frame (http://localhost:42215/js/xmas/main.js?v=a92cebbefc:1055:225)
+    at tick (http://localhost:42215/js/xmas/main.js?v=a92cebbefc:226:144)
+    at http://localhost:42215/js/xmas/main.js?v=a92cebbefc:230:340
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.17
+rdvr 33s ready on mighty powers true broke false
+rdvr 33s punch walker:tied DONE hp 0.1 off  d 0.9 y 0.0 > walker:tied DONE hp 0.1 off  d 0.9 y 0.0 {"smash":1}
+rdvr 35s hold, rip walker:reel hp 0.8 off  d 1.6 y 0.0 ; two hands: part null b false ; walker:reel DONE hp -1.1 off  d 6.0 y 0.0 ; piece in hand false k undefined ; thrown true ; both on it: null b false ; walker:reel DONE hp -1.1 off  d 23.2 y 0.0 {"push":1,"smash":1}
+rdvr 35s throw walker:reel hp 0.8 off  d 1.1 y 0.0 > walker:hold hp 0.8 off  d 2.6 y 0.0 {"push":1}
+rdvr 36s block walker:go hp 2.0 off  d 1.9 y 0.0 > walker:reel hp 1.8 off  d 1.4 y 0.0 hits 0 {"push":1}
+rdvr 37s hit walker:hold hp 1.8 off  d 2.6 y 0.0 hits 0 hp 1.00 nearest 1.34 arrow false
+rdvr 37s behind arrow true 1.50m turned 0.00
+rdvr 38s lasers walker:tied hp 2.0 off head d 4.0 y 0.0 {"burn":11,"cut:head":1}
+rdvr 43s tie on it true come > walker:tied hp 2.0 off  d 4.3 y 0.0 {}
+rdvr 44s launch on it true roped swung walker:roped hp 2.0 off  d 4.2 y 0.7 let go walker:thrown hp 2.0 off  d 16.0 y 4.9 > walker:thrown DONE hp -7.0 off  d 44.2 y 0.0 {"smash":1}
+rdvr 44s lost none
+rdvr 44s PROBLEMS 1 warning hero update TypeError: Cannot read properties of null (reading 'any')
+    at Raid.update (http://localhost:42215/js/xmas/hero/raid.js:105:58)
+    at Hero.guard (http://localhost:42215/js/xmas/hero/hero.js?v=27a720a9c1:12
