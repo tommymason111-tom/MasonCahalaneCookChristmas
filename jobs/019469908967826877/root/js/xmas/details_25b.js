@@ -369,15 +369,13 @@ function hatGeo() {
   g.computeVertexNormals(); return g;
 }
 function paperHats(D) {
-  const cast = D.game.cast || []; let coming = !cast.length && D.game.unsure != null; if (!cast.length && !coming) return 'nobody here';      // (coming: a headset's house, made before it's known who's in it. Theirs are handed out once everybody's here)
+  const cast = D.game.cast || []; if (!cast.length) return 'nobody here';
   const COLS = [0xe8302a, 0x2ab04a, 0xf0d020, 0x3a6ae8, 0xc040c0, 0xf08a20], geo = hatGeo();
-  const wearers = () => cast.filter(c => ['paul', 'michael', 'karen', 'jimmy', 'joan', 'tommy'].includes(c.id)).slice(0, 5), n = coming ? 5 : wearers().length;
-  const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), Math.max(1, n)); im.userData.details = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(im);      // (every hat in one draw)
-  for (let i = 0; i < n; i++) { im.setColorAt(i, new THREE.Color(COLS[i % COLS.length])); im.setMatrixAt(i, _m.makeScale(0, 0, 0)); }
-  const hats = [], give = () => wearers().forEach((c, i) => { hats.push({ c, i, m: new THREE.Object3D(), slip: 0, want: 0, t: 15 + Math.random() * 30, small: c.id === 'jimmy' }); }); if (!coming) give();
+  const wearers = cast.filter(c => ['paul', 'michael', 'karen', 'jimmy', 'joan', 'tommy'].includes(c.id)).slice(0, 5);
+  const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), Math.max(1, wearers.length)); im.userData.details = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(im);      // (every hat in one draw)
+  const hats = wearers.map((c, i) => { im.setColorAt(i, new THREE.Color(COLS[i % COLS.length])); return { c, i, m: new THREE.Object3D(), slip: 0, want: 0, t: 15 + Math.random() * 30, small: c.id === 'jimmy' }; });
   const up = new THREE.Vector3(), fwd = new THREE.Vector3(), hp = new THREE.Vector3(), cp = new THREE.Vector3();
   D.tick((dt) => {
-    if (coming && cast.length && !(D.game.pending && D.game.pending.size)) { coming = false; give(); }
     for (const h of hats) { const c = h.c, r = c.rag; if (!r.mesh || c.down || r.mode !== 'anim') { im.setMatrixAt(h.i, _m.makeScale(0, 0, 0)); continue; }
       r.pos('head', hp); r.pos('chest', cp); up.subVectors(hp, cp).normalize(); fwd.set(Math.sin(r.yaw), 0, Math.cos(r.yaw)); fwd.addScaledVector(up, -fwd.dot(up)).normalize();
       const s = r.height / 1.68, hr = 0.115 * s;
