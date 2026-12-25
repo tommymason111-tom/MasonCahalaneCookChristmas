@@ -1,0 +1,6 @@
+cb 66s front 378 ms 355 draws 739422 triangles
+cb 73s fronte 383 ms 356 draws 748278 triangles
+cb 80s garden 349 ms 163 draws 446410 triangles
+cb 88s gardenh 401 ms 340 draws 691508 triangles
+cb 88s shaders 157 pictures 353
+cb 88s PROBLEMS 1 warning sharper: strips could not be checked
