@@ -1,9 +1,0 @@
-T3c 8s SAYS sharper: strips could not be checked
-T3c 66s ready on mighty powers true broke false
-T3c 66s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 5, first des, teddy true, crowds 1
-T3c 66s ready to cut bits true, gore true, des alder kit true, models alder,jasmine,hazel
-T3c 82s EVERY power at EVERY one of the family, gore on lisa: whole, joan: whole, tommy: whole, charli: whole, karen: whole, paul: whole, michael: whole, sophie: whole; the cutter was asked about one of them 0 times; in bits now: 
-T3c 83s LASER through a neighbour des cut after 1.17 s, pieces 3, others off: sophie hop,lisa run,tommy run,charli run
-T3c 104s ... cleared, and back handed back after 2.3 s, kept true, back in 33.5; back after 44.5 s, whole true, joints 10
-T3c 105s BANG by three neighbours, then the suit off dot in bits,maureen in bits,len in bits; pieces 6,6,6; after the suit's off: busy 0, inBits 0, joints 10,10,10, coming back in here,here,0.0
-T3c 105s PROBLEMS 1 warning sharper: strips could not be checked
