@@ -1,0 +1,8 @@
+fs1 15s SAYS sharper: strips could not be checked
+fs1 165s in on mighty, warmed done, waited 66 s, shaders 238, tier undefined, raid true army true
+fs1 174s == lawn: 4 pictures; the shadow 0 draws 0k triangles a picture; the house's part again in 0 of them, ; else 0 draws 0k; still 115, moving 11 | ; about: 0 (), round off, up 0 m
+fs1 174s    WHY AGAIN: 
+fs1 174s    WHAT: 
+fs1 202s == round: 1 pictures; the shadow 0 draws 0k triangles a picture; the house's part again in 0 of them, ; else 0 draws 0k; still 115, moving 11 | ; about: 0 (), round wait, up 0 m
+fs1 202s    WHY AGAIN: 
+fs1 202s    WHAT: 
