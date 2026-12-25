@@ -27,7 +27,7 @@ import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Fling, Carry } from './games.js';
-import { shapesAhead } from './favprops.js';
+import { shapesAhead } from './favprops.js'; import { flamesAhead } from '../levels/fittings.js';
 import { Hangry, cleanSpawns, rescueFood, boxNext, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js'; import { MusicFollow } from './music_follow.js';
@@ -43,7 +43,7 @@ import { Look, richMaterials } from '../look.js';      // (HIGH / ULTRA: soft sh
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
 import { SeeIn } from '../levels/seein.js';      // (the neighbours' parked cars: windows you can see through, when you're near)
-import { Driving } from './drive.js';      // (the family's cars, and driving them)
+import { Driving, carsAhead } from './drive.js';      // (the family's cars, and driving them)
 import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
 import { initDetails, asBuilt } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
@@ -239,7 +239,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
-await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood();
+await by('what the house is made of', W, Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place), surfaces.load(SEL.place)])); PM('files'); await step(); dressFood(); if (SEL.place === 'tewkes') await flamesAhead(step);
 lit.start(SEL.place); PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
@@ -384,7 +384,7 @@ const seats = {
 };
 game.seats = seats;
 let mode = null;
-if (SEL.mode === 'hangry') { await shapesAhead(step); }      // (what they hand you: made one at a time, before it's all put together)
+if (SEL.mode === 'hangry') { await shapesAhead(step); }      // (what they hand you: made a bit at a time, before it's all put together)
 await step(); if (SEL.mode === 'hangry') mode = new Hangry(game);
 else if (SEL.mode === 'fling') mode = new Fling(game);
 await step();
@@ -619,7 +619,7 @@ player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if ((drivi
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : player.scale < 0.5 ? 'You\'re far too small to drive!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
-await step(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
+await step(); await carsAhead(room.cars || [], step); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 const seein = room.seein = room.park || room.parked ? new SeeIn({ scene, renderer, camera, room }) : null;
 // (a secret, at Sandy Bay: dream/dream.js)
 let farCopies = null; let dream = null; player.claim = (h, k) => !!(dream && SEL.mode === 'roam' && dream.press(h, k));      // (here before any of the surprises put themselves in front of it, whichever of them's in first)

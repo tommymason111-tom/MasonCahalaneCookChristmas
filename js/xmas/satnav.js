@@ -66,6 +66,8 @@ function streetOf(roads, cars, room) {
   return { names: ['Tewkes Road'], nodes: [[r(R.x0), r(z)], [r(x), r(out)], [r(R.x1), r(z)], ...(D ? [[r(x), r(own ? own.z : Math.min(D.z0, D.z1) + 1)]] : [])], edges: [[0, 1, 0, w, P(R.x0, x), 2], [1, 2, 0, w, P(x, R.x1), 2], ...(D ? [[1, 3, -1, 5.2, []]] : []), [0, 2, 0, w, [], 1]], homes: [], to: { x, z: out, at: [mid, z - 12] } };
 }
 
+// (one made before it's wanted: drive.js carsAhead)
+const units = new Map(); export const unitAhead = (id) => { const S = SCREENS[id]; if (S && S.unit && !units.has(S)) units.set(S, portable(S)); };
 export class SatNav {
   constructor(D) {
     this.D = D; const room = D.g.room; this.places = PLACES; let map = room.park ? PARK : null; if (!map && D.roads.length) { map = streetOf(D.roads, D.cars, room); if (map) this.places = [{ ...PLACES[0], ...map.to }]; }
@@ -73,7 +75,7 @@ export class SatNav {
     for (const c of D.cars) this.fit(c);
   }
   // (a sat nav stuck on in front of the car's own little screen. c.C.screen: a stolen car's, (the dream))
-  fit(c) { const S = c.C.screen || SCREENS[c.id]; if (!this.map || !c.in || !S || !S.unit) return; const u = c.unit = portable(S); u.visible = !!c.by; c.body.add(u); this.units.push(u); }
+  fit(c) { const S = c.C.screen || SCREENS[c.id]; if (!this.map || !c.in || !S || !S.unit) return; const u = c.unit = units.get(S) || portable(S); units.delete(S); u.visible = !!c.by; c.body.add(u); this.units.push(u); }
   get place() { return this.places[this.to]; }
 
   // its screen (made ahead, so there's that much less to do as you get in)

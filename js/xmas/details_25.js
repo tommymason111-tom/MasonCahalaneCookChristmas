@@ -319,7 +319,7 @@ function mistTex() {
   // r: beads of water; g: soft cloudy noise; b: runs (thin streaks where a bead ran down)
   return ownTex(256, 256, (g, w, h) => {
     const img = g.createImageData(w, h), d = img.data, R = rng(77);
-    const cloud = new Float32Array(w * h); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) cloud[j * w + i] += (Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o) * Math.cos(j / h * TAU * s + o * 2) * 0.5 + 0.5) / (o + 1.5); }
+    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
     for (let k = 0; k < w * h; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
     for (let n = 0; n < 900; n++) { const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
     for (let n = 0; n < 26; n++) { const x = R() * w | 0, y0 = R() * h | 0, L = 20 + R() * 80; for (let j = 0; j < L; j++) { const k = (((y0 + j) % h) * w + ((x + Math.round(Math.sin(j * 0.2) * 1.2) + w) % w)) * 4; d[k + 2] = 255; } }
