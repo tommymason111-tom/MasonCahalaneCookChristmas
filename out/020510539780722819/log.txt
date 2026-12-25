@@ -1,0 +1,7 @@
+cbK2 45s myrtle 6653ms bones 114 rows 557 1.06 -> 0.22 MB
+cbK2 51s jasmine 5716ms bones 114 rows 537 1.02 -> 0.16 MB
+cbK2 56s hazel 5348ms bones 114 rows 470 0.89 -> 0.17 MB
+cbK2 62s alder 5776ms bones 114 rows 680 1.28 -> 0.21 MB
+cbK2 68s basil 5829ms bones 114 rows 625 1.18 -> 0.21 MB
+cbK2 74s rowan 5345ms bones 114 rows 601 1.14 -> 0.18 MB
+cbK2 111s {"on":true,"n":32,"sorry":0}
