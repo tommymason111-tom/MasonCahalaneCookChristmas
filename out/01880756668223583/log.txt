@@ -1,3 +1,0 @@
-PWHO 0s tommy
-PWHO 21s ["off","stolen",true,"on",-0.2,[21.5,0.9,52.1],0.6,"off",false]
-PWHO 21s PROBLEMS 1 warning sharper: strips could not be checked
