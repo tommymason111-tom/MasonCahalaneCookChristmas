@@ -1,0 +1,8 @@
+wk_quest 46s here Hettie Des* Maureen* Wilf* of Maureen,Wilf,Pam,Des,Dot
+wk_quest 46s Maureen: walked 154 m in 118 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 3, not about 2 s
+wk_quest 46s Wilf: walked 143 m in 119 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 2, not about 1 s
+wk_quest 46s Pam: walked 44 m in 38 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 1, put elsewhere 0, not about 82 s
+wk_quest 46s Des: walked 102 m in 119 s, stood still 24 s (longest 9.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 2, not about 1 s
+wk_quest 46s Dot: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
+wk_quest 46s worst step 64.4 ms, on 5
+wk_quest 46s no errors
