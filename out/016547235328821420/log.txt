@@ -1,4 +1,0 @@
-rt_pc 33s ok 2 m/s Winnie: hit at 2.0/2.4, 0.3 m up, 1.2 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 16 ms; said ["Ooh!","up"]
-rt_pc 33s ok 6 m/s Winnie: hit at 6.0/2.4, 0.5 m up, 10.3 m along, deepest in the car 0.00, up again after 5.6 s, car went 12.5 m; worst 16 ms; said ["Ooh!","up"]
-rt_pc 33s NOT nobody to hit at 12: blocked 0.51 road ; Winnie idle 13,17
-rt_pc 33s PROBLEMS 1 1 wrong
