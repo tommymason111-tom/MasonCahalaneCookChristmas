@@ -1,0 +1,18 @@
+mv13_te 38s in tewkes
+mv13_te 52s tl-front-set letterbox out, up, down: 1.00>0.00 1.00>0.00 1.00>0.00
+mv13_te 52s tl-front-set door handle out, up, down: 1.00>0.00 0.59>0.00 1.00>0.00
+mv13_te 52s tl-front-set letterbox out, up, down: 0.90>0.00 1.00>0.00 1.00>0.00
+mv13_te 52s tl-front-set door handle out, up, down: 1.00>0.00 0.59>0.00 1.00>0.00
+mv13_te 52s the front room blind found, turned 0 to 1.00
+mv13_te 52s the bathroom blind found, turned 0 to 1.00
+mv13_te 52s the office blind found, turned 0 to 1.00
+mv13_te 52s the kitchen blind found, turned 0 to 1.00
+mv13_te 52s Nan's blind found, turned 0 to 1.00
+mv13_te 52s the spare room blind NOT FOUND undefined
+mv13_te 52s     496 Float32Array indexed r 1.0 near 310 top 0 foot 0 [["2.23",62],["2.12",62],["2.09",62],["1.79",62],["1.09",62]]
+mv13_te 52s    tewkes bed2 13908 Float32Array r 3.4 near 1775 top 348 foot 1035 [["0.98",630],["0.95",383],["2.16",336],["1.76",104],["2.10",57],["1.77",56]]
+mv13_te 52s    stood 15797 Float32Array indexed r 2.7 near 398 top 0 foot 0 [["2.24",99],["2.25",84],["2.26",76],["2.23",71],["2.22",30],["2.27",29]]
+mv13_te 52s    wants 4.500 0.954 2.156 -5.400 1.800 23.000
+mv13_te 52s new pieces 18, triangles 780
+mv13_te 52s no picture of clock
+mv13_te 70s no errors
