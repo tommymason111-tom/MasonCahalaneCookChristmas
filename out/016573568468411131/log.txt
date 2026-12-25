@@ -1,0 +1,1 @@
+fe_b 15s console sharper: strips could not be checked
