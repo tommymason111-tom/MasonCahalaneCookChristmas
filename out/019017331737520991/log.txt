@@ -1,1 +1,44 @@
 READYFIR2 0s python there after 0 s, cores 4
+READYFIR2 304s [r] 1.11 MB assets/ready/jimmy.3851bff23e.bin 5
+[r] 1.52 MB assets/ready/joan.66490cb4eb.bin 5
+[r] 1.02 MB assets/ready/karen.b33e90b7ea.bin 5
+[r] 1.33 MB assets/ready/lisa.da97bc6e05.bin 5
+[r] 1.51 MB assets/ready/map-sandybay.d06bfdf32e.bin 1
+[r] 1.53 MB assets/ready/map-sandybay-fling.4718e736c6.bin 1
+[r] 1.58 MB assets/ready/map-sandybay-fling-phone.17bea02743.bin 1
+[r] 1.56 MB assets/ready/map-sandybay-phone.682163a73b.bin 1
+[r] 1.56 MB assets/ready/map-tewkes.b219af52a0.bin 1
+[r] 1.60 MB assets/ready/map-tewkes-fling.b052e0fe75.bin 1
+[r] 1.60 MB assets/ready/map-tewkes-fling-phone.c31e89b67f.bin 1
+[r] 1.56 MB assets/ready/map-tewkes-phone.c660d3fbf4.bin 1
+[r] 0.91 MB assets/ready/mensah.198a5fec77.bin 2
+[r] 0.92 MB assets/ready/michael.6e58758e8b.bin 5
+[r] 0.46 MB assets/ready/myrtle.eb950d22f1.bin 2
+[r] 1.30 MB assets/ready/paul.34dd672dc9.bin 5
+[r] 1.13 MB assets/ready/photos-sandybay.c34705cd7b.bin 26
+[r] 1.13 MB assets/ready/photos-sandybay-phone.1f49da7b76.bin 26
+[r] 0.68 MB assets/ready/photos-tewkes.d1f816c214.bin 14
+[r] 0.68 MB assets/ready/photos-tewkes-phone.7cf878a58d.bin 14
+[r] 0.97 MB assets/ready/potts.d2eb527e9b.bin 2
+[r] 0.95 MB assets/ready/rao.b5e554fae3.bin 2
+[r] 0.53 MB assets/ready/rowan.b58df7652e.bin 2
+[r] 0.94 MB assets/ready/small.0736c3357f.bin 2
+[r] 1.36 MB assets/ready/sophie.d9a071a227.bin 5
+[r] 0.92 MB assets/ready/tan.3c2f7d1e42.bin 2
+[r] 0.94 MB assets/ready/tommy.c7eac8442e.bin 5
+[r] 35.1 MB in 33
+[r] stamped 2.96.2 373 modules
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
+[r] 
+[code] 0
+READYFIR2 304s back ready.tar 35153920
+READYFIR2 304s done in 304 s
+READYFIR2 304s no errors
