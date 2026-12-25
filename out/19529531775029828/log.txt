@@ -1,0 +1,4 @@
+dm 14s in {"little":[true,0,97,["M8 the After Eights: just the empty envelopes: no clear surface for it","M82 next door's inflatable snowman, wobbling: no garden next door"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+dm 25s v back draws 340 triangles 1100796 
+dm 26s done
+dm 26s PROBLEMS 1 warning sharper: strips could not be checked
