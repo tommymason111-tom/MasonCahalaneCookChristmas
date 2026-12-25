@@ -1,0 +1,10 @@
+import sys; p=sys.argv[1]+'/js/xmas/main.js'; s=open(p).read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:60]); s=s.replace(a,b)
+r("      try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled)","""      const DBG = new Map(), HAS = (t) => { const q = renderer.properties.get(t); return !!(q.__webglTexture && q.__version === t.version); };
+      { const vis = (x) => { for (let q = x; q && q !== scene; q = q.parent) if (!q.visible) return false; return true; }; for (const o of some) o.traverse(x => { if (!x.material || x.layers.mask === 0 || !vis(x)) return; for (const m of [].concat(x.material)) { const add = (t, k) => { if (t && t.isTexture && !t.isRenderTargetTexture && t.version > 0 && !HAS(t) && !DBG.has(t)) DBG.set(t, `${k}|${m.name || m.type}|${x.name || '?'}<${o.name || o.type}|${t.image && t.image.width}x${t.image && t.image.height}|${window.__seenT && window.__seenT.get(t) || 'never seen'}|${few}`); }; for (const k in m) add(m[k], k); for (const U of [m.uniforms, renderer.properties.has(m) && renderer.properties.get(m).uniforms]) if (U) for (const u in U) { const v = U[u] && U[u].value; if (Array.isArray(v)) v.forEach((t, i) => add(t, u + i)); else add(v, u); } } }); }
+      try { draw(() => renderer.render(scene, camera)); } finally { for (const [t, k] of DBG) if (HAS(t) && t.image && t.image.width * t.image.height > 1e5) console.warn('UP ' + k); for (const x of culled)""")
+r("seen(o, x => picsOf(x, texs)); for (const t of texs) {","seen(o, x => picsOf(x, texs)); for (const t of texs) { (window.__seenT || (window.__seenT = new Map())).set(t, 'pics v' + t.version);")
+r("let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; if (hid()","let t0 = performance.now(); for (const t of texs) { (window.__seenT || (window.__seenT = new Map())).set(t, 'warm v' + t.version); if (t.isRenderTargetTexture || t.isVideoTexture) continue; if (hid()")
+open(p,'w').write(s)
