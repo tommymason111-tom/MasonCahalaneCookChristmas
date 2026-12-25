@@ -14,3 +14,13 @@ ncQ 309s console gave up on myrtle.lo.tex
 ncQ 317s console gave up on hungtk.lo.tex?v=7fa09f41b8
 ncQ 320s console gave up on myrtle.lo.tex
 ncQ 323s 1 tewkes picture 23955 turned 32524 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":1047,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":404,"textures":330}}
+ncQ 431s console gave up on sandybay.hi.tex?v=8b181f54a4
+ncQ 455s console gave up on both.hi.tex?v=eeff00a3d4
+ncQ 466s console gave up on cars.hi.tex?v=6de5442214
+ncQ 476s console gave up on seatstk.hi.tex?v=59274dd40c
+ncQ 482s console gave up on basil.lo.tex
+ncQ 492s console gave up on basil.lo.tex
+ncQ 492s console gave up on basil.hi.tex
+ncQ 501s console gave up on basil.hi.tex
+ncQ 501s console gave up on basil.lo.tex
+ncQ 503s 2 sandybay picture 24866 turned 31269 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":1888,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":468,"textures":341}}
