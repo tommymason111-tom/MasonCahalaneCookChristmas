@@ -1,0 +1,2 @@
+e_gunsp 9s SAYS sharper: strips could not be checked
+e_gunsp 28s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}

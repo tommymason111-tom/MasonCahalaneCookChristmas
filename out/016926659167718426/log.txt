@@ -1,0 +1,2 @@
+e_pics 8s views car kitchen kitchen2 lounge door garden
+e_pics 8s no errors
