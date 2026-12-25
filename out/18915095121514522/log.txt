@@ -1,8 +1,0 @@
-MSB2 65s mirrors lounge hall ensuite bath red yellow
-MSB2 85s lounge taken shed 1|shed 2|drinks fridge|the sideboard|the sideboard|a kitchen cupboard|a drawer|a drawer|a drawer|a wall cupboard|the dishwasher|a kitchen cupboard|a wall cupboard|a wall cupboard|a kitchen cupboard|a drawer|a drawer|a drawer|the oven|the oven|the freezer's door|the fridge's door|the living room
-MSB2 97s hall taken 
-MSB2 106s ensuite taken 
-MSB2 119s bath taken 
-MSB2 128s red taken 
-MSB2 139s yellow taken 
-MSB2 139s PROBLEMS 2 warning sharper: strips could not be checked
