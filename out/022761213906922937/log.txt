@@ -1,0 +1,5 @@
+cfd1 7s SAYS sharper: strips could not be checked
+cfd1 109s quiet 5349 pictures, up to 0 bad; ms a picture: game 2.81 (usual 2.60, 1in20 4.8, worst 12 13 16 24), of it raid.update 0.01 (usual 0.00, 1in20 0.1, worst 0 1 1 1); draw 4.49 (usual 4.10, 1in20 7.5, worst 18 18 20 25); first six, raid/game: 0/8 0/6 0/4 0/4 0/4 0/2 warmed going
+cfd1 113s before 253 pictures, up to 0 bad; ms a picture: game 2.55 (usual 2.50, 1in20 4.1, worst 5 5 5 5), of it raid.update 0.01 (usual 0.00, 1in20 0.1, worst 0 0 0 0); draw 4.69 (usual 4.60, 1in20 6.5, worst 8 8 8 10); first six, raid/game: 0/2 0/2 0/3 0/1 0/3 0/2
+cfd1 126s nobody 713 pictures, up to 0 bad; ms a picture: game 3.15 (usual 3.00, 1in20 4.9, worst 7 8 8 8), of it raid.update 0.01 (usual 0.00, 1in20 0.1, worst 0 0 0 1); draw 4.92 (usual 4.70, 1in20 7.2, worst 11 11 12 19); first six, raid/game: 0/8 0/5 0/3 0/4 0/4 0/3
+cfd1 144s a suit, nobody after him 700 pictures, up to 0 bad; ms a picture: game 3.20 (usual 3.10, 1in20 4.8, worst 7 7 7 7), of it raid.update 0.02 (usual 0.00, 1in20 0.1, worst 0 0 0 0); draw 4.95 (usual 4.80, 1in20 7.2, worst 10 10 10 11); first six, raid/game: 0/5 0/4 0/5 0/4 0/4 0/3
