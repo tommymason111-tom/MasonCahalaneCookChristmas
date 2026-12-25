@@ -308,7 +308,7 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=5c3abb70fc",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=9555472ed3",
     "./js/xmas/main.js": "./js/xmas/main.js?v=1fdd9d9904",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=0d0924c8d3",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=2cba00ee03",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=4c98f8a040",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
     "./js/xmas/npc.js": "./js/xmas/npc.js?v=a7360aabda",
@@ -369,7 +369,7 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=0d0924c8d3">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=2cba00ee03">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/fingermarks.js?v=e0518f32c1">
@@ -604,7 +604,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.89.0';
+    window.GAME_BUILD = '2.90.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -1383,7 +1383,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=0d0924c8d3"></script>
+  <script type="module" src="./js/xmas/menu.js?v=2cba00ee03"></script>
   <script type="module" src="./js/xmas/main.js?v=1fdd9d9904"></script>
 </body>
 </html>
