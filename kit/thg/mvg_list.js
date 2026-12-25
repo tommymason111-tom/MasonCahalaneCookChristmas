@@ -1,6 +1,6 @@
 // what there is in a house: its doors, the things stood in it, the loose things, the details
-const L = require('./jc_lib.js'); module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay'; const pg = await L.open(o, { place, mode: 'roam' });
-  await pg.evaluate(async () => { await J.run(3); for (let i = 0; i < 60 && !(XM.details && XM.details.ready && XM.taps); i++) { await J.run(1); await J.w(200); } });
+const L = require('./jc_lib.js'); module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay'; const pg = await L.open(o, { place, mode: 'roam' }); log('in');
+  await pg.evaluate(async () => { await J.run(0.3); for (let i = 0; i < 50 && !XM.details; i++) await J.w(200); if (XM.details) XM.details.finish(); await J.run(0.3); });
   log(await pg.evaluate(() => { const R = XM.room, V = XM.THREE.Vector3, S = R.scale || 1, f = (n) => +n.toFixed(2); let o = 'SCALE ' + S + ' keys ' + Object.keys(R).join(' ') + '\n';
     const D = (R.doors || []).map(d => { d.group.updateWorldMatrix(true, false); const p = new V().setFromMatrixPosition(d.group.matrixWorld); return d.name + ' [' + d.constructor.name + ' ' + [f(p.x), f(p.y), f(p.z)] + ']'; }); o += 'DOORS ' + D.join('; ') + '\n';
     const M = new Map(); for (const s of R.stood || []) (M.get(s.id) || M.set(s.id, []).get(s.id)).push([f(s.x * S), f(s.y), f(s.z * S), f(s.ry || 0)].join(',') + (s.out ? 'o' : '') + (s.sway ? 'w' : '')); o += 'STOOD ' + [...M].map(([k, l]) => k + ' x' + l.length + ' ' + l.slice(0, 3).join(' | ')).join('\n  ') + '\n';
