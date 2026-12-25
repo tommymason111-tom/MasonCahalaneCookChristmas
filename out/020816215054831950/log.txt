@@ -1,0 +1,3 @@
+BWL1 51s getting pics
+BWL1 51s {"got":{},"ready":true,"err":"TypeError: Cannot set properties of undefined (setting 'about')\n    at Object.get (eval at evaluate (:311:30), <anonymous>:3:110)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:131)\n    at async <anonymous>:337:30"}
+BWL1 51s no errors
