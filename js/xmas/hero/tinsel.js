@@ -89,7 +89,7 @@ export default class Tinsel {
 
   // ---------------------------------------------------------------- what's pressed
   press(h, k) {
-    if (k === 'grip' && this.by !== h && this.climb.grab(h)) return true; if (k === 'trigger') { 
+    if (k === 'grip' && this.by !== h && (this.climb.grab(h) || this.climb.missed(h))) return true; if (k === 'trigger') { 
       // (both arms straight out to the sides is roping the place: it waits for the other trigger. In the air, everything's a swing)
       if (!this.flying) { if (this.sideways(h) && this.sideways(this.H.hands[1 - h.i])) { this.wide[h.i] = true; if (this.wide[1 - h.i]) { this.wide[0] = this.wide[1] = false; this.more.all(h); } return true; } const c = this.parcels.aimed(h); if (c) { this.parcels.wrap(c, h); return true; } const it = h.aim.y < 0.3 && this.more.thing(h.palm, h.aim); if (it) return this.more.yank(it, h); if (h.aim.y < -0.12) return this.more.bomb(h, h.palm, h.aim); } else { const c = h.aim.y < 0.1 && this.parcels.aimed(h, h.palm, h.aim, 0.03); if (c) { this.parcels.wrap(c, h); return true; } }
       this.swing(h); return true; }
