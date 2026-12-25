@@ -17,3 +17,6 @@ fz_6 107s left pinacolada 9 Push it up under the white rum {"out":[],"fly":0,"li
 fz_6 115s left pinacolada 13 Tip it over the blender {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
 fz_6 124s left pinacolada 17 Pick up the pineapple juice {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
 fz_6 134s left pinacolada 20  {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+fz_6 157s dropping everything 11 made true 1
+fz_6 159s after {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+fz_6 159s PROBLEMS 1 warning sharper: strips could not be checked
