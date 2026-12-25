@@ -5,3 +5,10 @@ f0cquest 37s c_bedlamp2 2008
 f0cquest 40s c_studylamp 1958
 f0cquest 41s c_gardenlamp 1740
 f0cquest 45s c_sofas 3565
+f0cquest 49s c_sofas2 4224
+f0cquest 52s c_chairs 2288
+f0cquest 55s c_chairs2 2932
+f0cquest 57s c_nanbed 2406
+f0cquest 59s c_sideboard 1532
+f0cquest 61s c_under 2153
+f0cquest 61s PROBLEMS 1 warning sharper: strips could not be checked
