@@ -1,3 +1,0 @@
-sandybay 9s SAYS sharper: strips could not be checked
-sandybay 38s jasmine 5 ms: held on to, made, pictures gone 0, shape kept true | myrtle is out already | myrtle 40 ms: held on to, made, pictures gone 0, shape kept true | alder 120 ms: held on to, made, pictures gone 0, shape kept true | rowan is out already | rowan 300 ms: held on to, made, pictures gone 0, shape kept true | hazel 700 ms: let go of, made, pictures gone 1, shape kept false
-sandybay 38s PROBLEMS 1 warning sharper: strips could not be checked
