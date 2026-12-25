@@ -8,3 +8,5 @@ A1b 140s new in 151 shaders, quality medium, headset true, version 2.128.0
 A1b 140s new opened after 29.7 s
 A1b 160s new FIRST 20 s, turning pictures 744 usual 12.8 one in 20 22.8 one in 100 28.3 worst 38 35 31 over 13.9 38.8% over 25 21 | gaps one in 100 64.9 worst 91
 A1b 180s new GARDEN 20 s, turning pictures 1021 usual 7.9 one in 20 15.8 one in 100 23.1 worst 81 29 28 over 13.9 8.4% over 25 8 | gaps one in 100 51.7 worst 148
+A1b 220s new SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 3 pictures 2016 usual 8.2 one in 20 14.9 one in 100 19.6 worst 46 26 24 over 13.9 7.5% over 25 2 | gaps one in 100 48.0 worst 94
+A1b 220s PROBLEMS 1 warning sharper: strips could not be checked
