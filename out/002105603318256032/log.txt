@@ -1,5 +1,0 @@
-E2s 129s going down {"keys":["DAY","TIMES","dream","hold","mixed","on","set","tick","now"],"st":[0.55,1,1],"shaders":[190,221],"fresh":"MeshLambertMaterial ShaderMaterial ShaderMaterial ShaderMaterial MeshBasicMaterial wood wood firs wood snow wood sky wood marks wood halos wood flowers wood folk snowballs MeshStandardMaterial MeshStandardMaterial MeshBasicMaterial the park's decorations fairy lights and candles soft shadows and snow crowd hazel MeshLambertMaterial traffic: paint traffic: soft traffic: drivers MeshLambertMaterial MeshBasicMaterial MeshBasicMaterial ShaderMaterial MeshLambertMaterial","rooms":true,"lamps":true,"stops":8,"worst":[[14358,120],[3153,118],[32,108],[15001,78],[3796,56],[10896,56],[10216,54],[16095,53]]}
-E2s 130s rooms {"state":"ready","k":1,"on":true,"n":38,"strips":8,"lots":45}
-E2s 130s people [[],[],8]
-E2s 131s again {"again":8,"nowhere":false,"night":true}
-E2s 131s no errors

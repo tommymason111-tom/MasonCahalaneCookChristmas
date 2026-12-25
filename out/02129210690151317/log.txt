@@ -1,0 +1,15 @@
+wSame2 6s SAYS sharper: strips could not be checked
+wSame2 45s {"where":"wave","out":"on/on/7","waited":21,"best":[1211,1.6,328],"far":[15,7,3],"walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":399,"hid":236},"secs":29}
+wSame2 145s same 
+(-185,66 fov 30 up 0) homes 312; draws with 292 without 568; hid 239/101; dots different 0 (most 0); the same again twice 0; bright 142 spread 89
+(-185,66 fov 96 up 0) homes 312; draws with 310 without 586; hid 238/100; dots different 0 (most 0); the same again twice 0; bright 142 spread 88
+(-100,62 fov 40 up 0) homes 173; draws with 258 without 546; hid 233/89; dots different 0 (most 0); the same again twice 0; bright 87 spread 110
+(-62,10 fov 60 up 0) homes 211; draws with 472 without 512; hid 133/113; dots different 0 (most 0); the same again twice 0; bright 131 spread 94
+(-40,29 fov 70 up 0) homes 78; draws with 388 without 574; hid 176/83; dots different 0 (most 0); the same again twice 0; bright 124 spread 109
+(34,26 fov 70 up 0) homes 105; draws with 632 without 634; hid 66/65; dots different 0 (most 0); the same again twice 0; bright 92 spread 101
+(70,8 fov 50 up 0) homes 147; draws with 478 without 594; hid 154/96; dots different 0 (most 0); the same again twice 0; bright 129 spread 87
+(-14,-44 fov 60 up 0) homes 311; draws with 542 without 542; hid 87/87; dots different 0 (most 0); the same again twice 0; bright 178 spread 101
+(40,90 fov 40 up 4) homes 120; draws with 352 without 600; hid 167/43; dots different 0 (most 0); the same again twice 0; bright 122 spread 93
+(-90,-30 fov 96 up 0) homes 302; draws with 234 without 234; hid 16/16; dots different 0 (most 0); the same again twice 0; bright 143 spread 88
+(-130,60 fov 40 up 9) homes 239; draws with 494 without 548; hid 104/77; dots different 0 (most 0); the same again twice 0; bright 147 spread 90
+wSame2 146s PROBLEMS 1 warning sharper: strips could not be checked
