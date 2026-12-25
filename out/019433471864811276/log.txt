@@ -1,0 +1,7 @@
+cd_newquest 56s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":true}
+cd_newquest 74s stood: 210 pictures; work middle 5.4 1in20 19.5 worst 82; gap middle 12 1in20 28 worst 161; over 20 ms of work: 9
+cd_newquest 74s grab: 98 pictures; work middle 9.2 1in20 54.1 worst 141; gap middle 13 1in20 57 worst 141; over 20 ms of work: 30
+cd_newquest 74s thrown: 802 pictures; work middle 7.0 1in20 20.7 worst 47; gap middle 10 1in20 22 worst 49; over 20 ms of work: 52
+cd_newquest 74s after: 276 pictures; work middle 6.3 1in20 18.0 worst 38; gap middle 10 1in20 19 worst 38; over 20 ms of work: 6
+cd_newquest 74s most down at once 3 of the family; most of the others down at once 0
+cd_newquest 74s no errors
