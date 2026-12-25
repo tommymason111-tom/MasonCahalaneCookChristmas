@@ -1,5 +1,5 @@
 #!/bin/bash
-S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; Q=$S/t/_next; O=$S/rel2971; cd $S; export GIRST=1
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; Q=$S/t/_next; O=$S/rel2971; cd $S; export FIRST=1
 q() { local n=$1 dev=$2 kind=$3; shift 3; [ -z "$ONLY" ] || [[ " $ONLY " == *" $n "* ]] || return 0; (TO=${T:-400} DEV=$dev setsid nohup bash $S/far/far.sh $kind $Q "$@" > $O/$n.txt 2>&1; echo "exit $?" >> $O/$n.txt) & }
 q first quest nodraw ../mt/t_first.js Gfirst tommy:tewkes:roam 1
 q hallT quest nodraw ../mt/t_hall.js GhallT karen:tewkes:hangry 1
