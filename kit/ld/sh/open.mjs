@@ -1,1 +1,0 @@
-import fs from 'fs'; for (const f of process.argv.slice(3)) { const j = JSON.parse(fs.readFileSync(f)), t = (a) => a.map(i => j.T[i]).join('\n'); fs.writeFileSync(process.argv[2] + '/' + f.split('/').pop().replace('shc_', 'full_'), JSON.stringify({ place: j.place, mode: j.mode, when: j.when, L: j.Q.map(([v, f, a, w, s]) => [t(v), t(f), a, w, s]) })); }
