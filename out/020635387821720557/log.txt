@@ -1,0 +1,10 @@
+C2_look_tw 3s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+C2_look_tw 14s programs 95 memory {"geometries":297,"textures":225}
+C2_look_tw 19s step draws 107 triangles 207016
+C2_look_tw 25s across draws 325 triangles 774165
+C2_look_tw 27s street draws 206 triangles 464717
+C2_look_tw 29s street2 draws 220 triangles 564241
+C2_look_tw 31s back draws 165 triangles 386639
+C2_look_tw 33s lawn draws 310 triangles 726099
+C2_look_tw 33s programs after 113
+C2_look_tw 33s PROBLEMS 2 warning sharper: strips could not be checked
