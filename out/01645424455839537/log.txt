@@ -1,0 +1,27 @@
+treeph 10s SAYS sharper: strips could not be checked
+treeph 18s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8035}
+treeph 36s 
+bulbs ["128/64","128/64","128/56","128/56"] presents ["red 68/36","green 68/36","blue 68/36","gold 68/36"]
+tap true TREE LIGHTS
+mode 1 [1,1,0,0]
+goes round [0,1,1,0]
+tap true TREE LIGHTS
+mode 2 [1,1,1,1]
+tap true TREE LIGHTS
+mode 0 [0,0,0,0]
+tap true TREE LIGHTS
+red going true true
+still 0 false
+tap true TREE LIGHTS
+green going true true
+still 0 false
+tap true TREE LIGHTS
+blue going true true
+still 0 false
+tap true TREE LIGHTS
+gold going false false
+still 0 false
+reset 0 [0,0,0,0] [false,false,false,false]
+left 0
+treeph 36s errors 0
+treeph 36s PROBLEMS 1 warning sharper: strips could not be checked
