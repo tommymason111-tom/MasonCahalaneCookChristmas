@@ -1,0 +1,38 @@
+// THE GRASS ROUND YOUR FEET (js/greens.js): real blades standing on the lawn's own picture, wherever you are on it, the same colour as it is, thick where you're stood and fewer and shorter further off until
+// there's only the picture left, so there's no edge to where they stop. They're the same few hundred little tufts all the time: each one that's left behind you is put down again in front, always in
+// the same places (a patch of grass that repeats, with you in the middle), all on the graphics chip. What's grass, what sort, and how high it is come from a small map of the ground round you
+//   ground(x, z, out)     says what's at a spot: out.kind (0 not grass; 1, 2, 3 which of the kinds), out.y
+//   kinds                 [{ colour (the ground's own, 0 to 1, linear), h: how tall }]
+import * as THREE from 'three';
+import AT from './greenpage.js';
+
+const N = 160, CELL = 0.1, LOTS = [[4.6, 430], [13, 760]];      // (how big each patch is that repeats, and how many tufts are in it)
+const VERT = (light, wind, lean) => `attribute vec4 aG; uniform vec4 uH; uniform sampler2D uLawn; uniform vec4 uKind[ 3 ], uAt; varying vec2 vUv; varying vec3 vC, vS; flat varying float vK;
+${wind}
+${lean}
+${light}
+void main() { float P = position.z; vec2 g = aG.xy * P, q = g + floor( ( uH.xz - g ) / P + 0.5 ) * P; float l1 = fract( aG.w * 7.31 ), l2 = fract( aG.w * 23.7 ), d = distance( vec3( q.x, uH.y - 1.6, q.y ), uH.xyz ) - 1.2, R = P * 0.5 * ( 0.38 + 0.60 * aG.w ) - 0.2, k = smoothstep( R, R * 0.55, d );
+  gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); vK = 0.0; vUv = vec2( 0.0 ); vC = vS = vec3( 0.0 ); if ( k <= 0.0 ) return;
+  vec4 m = texelFetch( uLawn, ivec2( mod( floor( q * ${(1 / CELL).toFixed(1)} ), ${N}.0 ) ), 0 ); int kind = int( m.r * 255.0 + 0.5 ); if ( kind == 0 ) return; vec4 K = uKind[ kind - 1 ];
+  float a = aG.z * 6.28318, h = K.w * ( 0.72 + 0.56 * l1 ) * mix( 0.35, 1.0, k ), big = P > 5.0 ? 1.35 : 1.0; vec3 r = vec3( cos( a ), 0.0, sin( a ) ), up = normalize( vec3( - r.z * ( 0.25 + 0.75 * l2 ), 1.0, r.x * ( 0.25 + 0.75 * l2 ) ) ), at = vec3( q.x, ( m.g * 255.0 * 256.0 + m.b * 255.0 ) * 0.00025 - 8.0, q.y ), c, s;
+  lit( at + vec3( 0.0, 0.03, 0.0 ), vec3( 0.0, 1.0, 0.0 ), normalize( uH.xyz - at ), K.rgb * ( 0.84 + 0.32 * l2 ), 1.0, c, s ); vC = c * ( 0.62 + 0.62 * position.y ); vS = vec3( 0.0 );
+  vec3 p = at + r * position.x * 0.145 * big * mix( 0.6, 1.0, k ) + up * position.y * h; p += position.y * ( xmWind( p, vec2( 0.012, 0.0016 ) ) + 0.8 * lean( p, uH ) ); vUv = uAt.xy + uAt.zw * vec2( 0.5 + 0.5 * position.x, 1.0 - position.y ); gl_Position = projectionMatrix * viewMatrix * vec4( p, 1.0 ); }`;
+
+export class Lawn {
+  constructor({ ground, kinds }, light, wind, lean, make) { this.ground = ground; const A = AT.gr2, r = A.r, px = 1.5 / 2048;
+    const P = [], G = [], I = []; let s = 77; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (const [size, n] of LOTS) { const m = Math.ceil(Math.sqrt(n)); for (let i = 0; i < n; i++) { const g = [(i % m + rnd()) / m, (Math.floor(i / m) + rnd()) / m, rnd(), rnd()].map(v => Math.min(65535, v * 65536 | 0)), b = P.length / 3; for (const [x, y] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { P.push(x, y, size); G.push(...g); } I.push(b, b + 1, b + 2, b, b + 2, b + 3); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('aG', new THREE.BufferAttribute(new Uint16Array(G), 4, true)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(I), 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
+    this.data = new Uint8Array(N * N * 4); const t = this.map = new THREE.DataTexture(this.data, N, N); t.minFilter = t.magFilter = THREE.NearestFilter; t.userData.keep = true; t.needsUpdate = true;
+    const mean = A.mean.map(v => v * A.g); this.mat = make('the grass', VERT(light, wind, lean), { uLawn: { value: t }, uAt: { value: new THREE.Vector4(r[0] + px, r[1], r[2] - 2 * px, r[3]) }, uKind: { value: [0, 1, 2].map(i => { const k = kinds[i] || kinds[0]; return new THREE.Vector4(k.colour[0] / mean[0], k.colour[1] / mean[1], k.colour[2] / mean[2], k.h); }) } });
+    const m = this.mesh = new THREE.Mesh(g, this.mat); m.name = 'the grass'; m.frustumCulled = false; m.renderOrder = -1; m.matrixAutoUpdate = false; m.raycast = () => {}; this.x = this.z = null; this.row = 0; this.o = { kind: 0, y: 0 }; }
+  one(i, j) { const o = this.o, D = this.data; o.kind = 0; o.y = 0; this.ground((i + 0.5) * CELL, (j + 0.5) * CELL, o); const k = ((((j % N) + N) % N) * N + (((i % N) + N) % N)) * 4, y = Math.round((o.y + 8) * 4000), a = y >> 8, b = y & 255; if (D[k] === o.kind && (!o.kind || (D[k + 1] === a && D[k + 2] === b))) return false; D[k] = o.kind; D[k + 1] = a; D[k + 2] = b; return true; }
+  // (the map goes with you: what's come into it since is looked up, and a couple of rows of the rest are looked at again each time, for bits of the park that have only just come)
+  follow(x, z) { const i0 = Math.floor(x / CELL) - N / 2, j0 = Math.floor(z / CELL) - N / 2; let new_ = false; if (this.x === null || Math.abs(i0 - this.x) > 8 || Math.abs(j0 - this.z) > 8) { const a = this.x, b = this.z; this.x = i0; this.z = j0; for (let j = j0; j < j0 + N; j++) for (let i = i0; i < i0 + N; i++) { if (a !== null && i >= a && i < a + N && j >= b && j < b + N) { i = a + N - 1; continue; } if (this.one(i, j)) new_ = true; } }
+    else for (let n = 0; n < 2; n++) { const j = this.z + this.row; this.row = (this.row + 1) % N; for (let i = this.x; i < this.x + N; i++) if (this.one(i, j)) new_ = true; } if (new_) this.map.needsUpdate = true; }
+}
+// A PLAN OF THE GROUND in a box x0..z1: what's on top at each spot, c metres apart, from flat things laid on it: [mesh, kind]. Only what's between lo and hi counts
+export function plan({ x0, x1, z0, z1 }, c, L, lo = -0.05, hi = 0.35) { const W = Math.ceil((x1 - x0) / c), H = Math.ceil((z1 - z0) / c), kind = new Uint8Array(W * H), top = new Float32Array(W * H).fill(lo); const a = new THREE.Vector3(), b = new THREE.Vector3(), e = new THREE.Vector3();
+  for (const [m, k] of L) { const p = m.geometry.attributes.position, I = m.geometry.index, n = I ? I.count : p.count; for (let t = 0; t < n; t += 3) { const [i, j, q] = I ? [I.getX(t), I.getX(t + 1), I.getX(t + 2)] : [t, t + 1, t + 2]; a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, j); e.fromBufferAttribute(p, q); if (Math.abs(a.y - b.y) > 0.01 || Math.abs(a.y - e.y) > 0.01 || a.y < lo || a.y > hi) continue; const s = (b.x - a.x) * (e.z - a.z) - (b.z - a.z) * (e.x - a.x); if (Math.abs(s) < 1e-6) continue;
+    const u0 = Math.max(0, Math.floor((Math.min(a.x, b.x, e.x) - x0) / c)), u1 = Math.min(W - 1, Math.floor((Math.max(a.x, b.x, e.x) - x0) / c)), v0 = Math.max(0, Math.floor((Math.min(a.z, b.z, e.z) - z0) / c)), v1 = Math.min(H - 1, Math.floor((Math.max(a.z, b.z, e.z) - z0) / c));
+    for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) { const o = v * W + u; if (a.y < top[o]) continue; const x = x0 + (u + 0.5) * c, z = z0 + (v + 0.5) * c, f = ((b.x - a.x) * (z - a.z) - (b.z - a.z) * (x - a.x)) / s, g = ((x - a.x) * (e.z - a.z) - (z - a.z) * (e.x - a.x)) / s; if (f < -1e-4 || g < -1e-4 || f + g > 1.0001) continue; top[o] = a.y; kind[o] = k; } } }
+  return { W, H, c, x0, z0, kind, top, at(x, z) { const u = Math.floor((x - x0) / c), v = Math.floor((z - z0) / c); return u < 0 || v < 0 || u >= W || v >= H ? -1 : v * W + u; } }; }
