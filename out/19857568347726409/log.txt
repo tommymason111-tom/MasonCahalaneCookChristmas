@@ -1,0 +1,7 @@
+c1.2 16s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+c1.2 51s h x_rail draws 317 triangles 1507164 mid 317,1507172 {"walls":630,"near":48,"from":36,"asked":170,"hid":19,"ready":true}
+c1.2 51s v x_rail draws 161 triangles 710328 
+c1.2 72s h x_nwin draws 253 triangles 893024 mid 253,893028 {"walls":630,"near":48,"from":36,"asked":139,"hid":17,"ready":true}
+c1.2 72s v x_nwin draws 130 triangles 417707 
+c1.2 87s h x_nwall draws 238 triangles 704028 mid 242,723228 {"walls":630,"near":48,"from":36,"asked":130,"hid":14,"ready":true}
+c1.2 87s v x_nwall draws 121 triangles 291694 
