@@ -1,0 +1,18 @@
+FB2 42s {"q":"medium","build":"medium","doors":["the bathroom door","the spare room door","Grandad's office door","the en-suite door","the box room door","the garden room door (left)","the garden room door (right)","Grandad's door","the sideboard","a sideboard drawer","a cupboard","the oven","the microwave","the fridge","a drawer","Nan's wardrobe","the cupboard over the bed","a wardrobe","the wardrobe","the bathroom cabinet","the washing machine","the tumble dryer","the oak cupboard","the drinks fridge","Grandad's toolbox","Grandad's shed"]}
+FB2 53s u_wide draws 306 triangles 669271 
+FB2 54s u_washer draws 218 triangles 535927 
+FB2 57s u_washer40 draws 222 triangles 541856 
+FB2 59s u_dryer draws 205 triangles 502572 
+FB2 61s u_washopen draws 230 triangles 565440 the washing machine -1.8
+FB2 62s g_wide draws 134 triangles 236588 
+FB2 63s g_drinks draws 126 triangles 234526 
+FB2 64s g_drinks40 draws 119 triangles 224240 
+FB2 66s g_drinksopen draws 125 triangles 232606 the drinks fridge -1.6
+FB2 67s g_tv draws 129 triangles 234520 
+FB2 69s g_french draws 132 triangles 410894 
+FB2 70s g_french40 draws 125 triangles 284017 
+FB2 71s l_wide draws 289 triangles 618824 
+FB2 73s l_tv draws 236 triangles 556688 
+FB2 74s l_tv40 draws 196 triangles 502925 
+FB2 75s l_win draws 153 triangles 411192 
+FB2 77s l_win40 draws 147 triangles 398070 
