@@ -1,7 +1,0 @@
-c3.2 21s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":165}
-c3.2 49s h x_gate draws 554 triangles 1799942 mid 554,1831760 {"walls":630,"near":48,"from":36,"asked":387,"hid":117,"ready":true}
-c3.2 49s v x_gate draws 382 triangles 931536 
-c3.2 68s h x_gate2 draws 600 triangles 1620565 mid 602,1628127 {"walls":630,"near":48,"from":36,"asked":383,"hid":86,"ready":true}
-c3.2 68s v x_gate2 draws 372 triangles 769872 
-c3.2 68s memory {"geometries":557,"textures":373}
-c3.2 68s PROBLEMS 1 warning sharper: strips could not be checked
