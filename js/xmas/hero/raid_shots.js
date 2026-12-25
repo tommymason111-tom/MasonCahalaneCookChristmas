@@ -34,7 +34,7 @@ export class Shots {
   burn(from, dir, far) { for (const [L, k, r] of [[this.L, 0, 0.3], [this.K, 1, 0.34]]) for (const o of L) { if (!o.on || o.mine) continue; _a.subVectors(o.p, from); const t = _a.dot(dir); if (t > 0.3 && t < far && _a.addScaledVector(dir, -t).lengthSq() < r * r) { this.gone(o, k); din('fizz', o.p, 0.8); } } }
 
   update(dt) {
-    if (!this.any) { if (this.b && this.b.visible) this.b.visible = false; if (this.l && this.l.visible) this.l.visible = false; return; } const H = this.H, R = this.R, F = R.F, e = H.eye, B = H.body, W = H.who; let i = 0;
+    if (!this.any) { if (this.b && this.b.visible) this.b.visible = false; if (this.l && this.l.visible) this.l.visible = false; return; } const H = this.H, R = this.R, F = R.P.all, e = H.eye, B = H.body, W = H.who; let i = 0;
     for (const L of [this.L, this.K]) { const big = L === this.K; for (const o of L) { if (!o.on) continue; o.t += dt;
       if (o.hand) { this.carry(o, dt); continue; } if (big) o.v.y -= G * dt; const s = o.v.length(), step = s * dt; _d.copy(o.v).divideScalar(s || 1); if (o.t > 7 || B.ray(o.p, _d, step + 0.08, HIT)) { if (big) din('clank', o.p, 0.5); this.gone(o, big); continue; } o.p.addScaledVector(_d, step); if (big) { o.a += dt * o.w; }
       // (yours, or gone astray: it's only ever one of them it hits)
