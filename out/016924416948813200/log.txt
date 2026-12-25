@@ -27,3 +27,8 @@ bartex 75s towel before {"do":"","at":"","act":"","at2":"","made":"Coffee and vo
 bartex 76s bell before {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"","at2":"","made":"Coffee and vodka","booze":true,"full":0.33,"job":false,"held":"bar_w41","live":1,"done":1}
 bartex 76s bell after {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"","at2":"","made":"Coffee and vodka","booze":true,"full":0.33,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 2
 bartex 77s handles {"arms":[32,32],"near":true}
+bartex 77s away and back [["here",true,49],"here",true,49,"🥃 ADD GIN"]
+bartex 77s PROBLEMS 5 warning EMPTY PICTURE watch put on at 3 s
+   warning sharper: strips could not be checked
+   soda: White rum and cola
+   towel: no button
