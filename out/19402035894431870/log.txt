@@ -6,3 +6,53 @@ fb02 49s k_oven40 draws 171 triangles 458352
 fb02 52s k_ovenopen draws 184 triangles 467371 the oven 0, the microwave 1.5
 fb02 53s k_fridge draws 200 triangles 472202 
 fb02 55s k_fridgeopen draws 214 triangles 460366 the fridge -1.4
+fb02 56s k_fridge40 draws 186 triangles 454368 
+fb02 58s k_sink draws 160 triangles 397034 
+fb02 60s k_sink40 draws 155 triangles 396048 
+fb02 61s k_east draws 215 triangles 492144 
+fb02 63s k_kettle40 draws 185 triangles 422923 
+fb02 64s k_toast40 draws 190 triangles 430445 
+fb02 66s k_bread40 draws 201 triangles 458918 
+fb02 67s k_door40 draws 206 triangles 456604 
+fb02 69s k_base40 draws 212 triangles 491160 
+fb02 70s k_ceil draws 149 triangles 420394 
+fb02 72s u_wide draws 323 triangles 650642 
+fb02 73s u_washer draws 221 triangles 505247 
+fb02 75s u_washer40 draws 222 triangles 512260 
+fb02 76s u_dryer draws 207 triangles 475870 
+fb02 78s u_washopen draws 229 triangles 535942 the washing machine -1.8
+fb02 79s g_wide draws 132 triangles 215144 
+fb02 80s g_drinks draws 127 triangles 214446 
+fb02 81s g_drinks40 draws 120 triangles 204144 
+fb02 82s g_drinksopen draws 126 triangles 212502 the drinks fridge -1.6
+fb02 83s g_tv draws 130 triangles 214420 
+fb02 84s g_french draws 133 triangles 381884 
+fb02 85s g_french40 draws 124 triangles 262425 
+fb02 87s l_wide draws 298 triangles 591577 
+fb02 88s l_tv draws 231 triangles 523674 
+fb02 89s l_tv40 draws 189 triangles 472793 
+fb02 91s l_win draws 158 triangles 392185 
+fb02 92s l_win40 draws 150 triangles 378387 
+fb02 94s l_rad draws 149 triangles 402769 
+fb02 95s l_rad40 draws 142 triangles 394546 
+fb02 96s b_door draws 265 triangles 523766 
+fb02 98s b_door40 draws 258 triangles 558897 
+fb02 99s s_switch draws 169 triangles 429754 
+fb02 100s s_socket draws 165 triangles 414048 
+fb02 101s n_win draws 154 triangles 266587 
+fb02 103s n_win40 draws 149 triangles 258358 
+fb02 104s d_wide draws 154 triangles 386472 
+fb02 105s f_carpet draws 151 triangles 433677 
+fb02 106s f_wall draws 201 triangles 452330 
+fb02 107s x_fire draws 216 triangles 436050 
+fb02 108s x_fire40 draws 171 triangles 404664 
+fb02 109s x_thermo draws 165 triangles 433090 
+fb02 111s x_sock draws 179 triangles 494141 
+fb02 112s x_rad draws 162 triangles 423026 
+fb02 113s x_rad40 draws 149 triangles 399798 
+fb02 114s x_radb draws 194 triangles 438690 
+fb02 115s x_carpet30 draws 127 triangles 377755 
+fb02 116s x_wall30 draws 188 triangles 452379 
+fb02 116s x_pend draws 169 triangles 446581 
+fb02 116s memory {"geometries":534,"textures":361}
+fb02 116s PROBLEMS 1 warning sharper: strips could not be checked
