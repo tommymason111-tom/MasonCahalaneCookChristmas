@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { Walls } from './smash_wall.js';
 import { Bits, Dust, outline, SLOTS, COL } from './smash_bits.js';
-import { Lift } from './smash_lift.js';
+import { Lift, ON } from './smash_lift.js';
 import { early } from '../../early.js'; import { step } from '../../pace.js';
 import { sfx } from '../../audio.js';
 
@@ -131,7 +131,7 @@ export default class Smash {
   spin(k = 1) { return this.cars.spin(k); }
   // a stamp on the floor: dust in a ring, everything little jumps, and so does everybody
   stomp(power = 1) {
-    if (this.dead || this.t - (this.stampT ?? -9) < 0.45) return false; this.stampT = this.t; const P = this.g.player, x = P.head.x, z = P.head.z, y = this.R.floorTop ? this.R.floorTop(x, z) || 0 : this.floor(x, z), r = 2.4 + 1.2 * power, at = V(x, y + 0.05, z), c = COL.lin(0xd8d0c4); sfx('stomp', at, 1); sfx('rumble', at, 0.8);
+    if (!ON.stomp || this.dead || this.t - (this.stampT ?? -9) < 0.45) return false; this.stampT = this.t; const P = this.g.player, x = P.head.x, z = P.head.z, y = this.R.floorTop ? this.R.floorTop(x, z) || 0 : this.floor(x, z), r = 2.4 + 1.2 * power, at = V(x, y + 0.05, z), c = COL.lin(0xd8d0c4); sfx('stomp', at, 1); sfx('rumble', at, 0.8);
     if (this.dust) for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, u = Math.cos(a), w = Math.sin(a), v = rnd(3, 5) * (0.7 + 0.3 * power); this.dust.puff(x + u * 0.35, y + 0.08, z + w * 0.35, u * v, rnd(0.1, 0.5), w * v, rnd(0.22, 0.4), rnd(0.7, 1.3), c, 0.5); }
     this.shake(at, r, (e, d) => V(rnd(-0.5, 0.5), 1.2 + 1.6 * power * (1 - d / r), rnd(-0.5, 0.5)), 8); const T = this.g.items && this.g.items.items; if (T) { let n = 0; for (const it of T) { if (n > 9) break; if (it.heldBy || !it.pos || !it.vel || it.pos.distanceTo(at) > r) continue; it.resting = false; it.vel.y += 1.4 + power * 0.7; it.vel.x += rnd(-0.4, 0.4); it.vel.z += rnd(-0.4, 0.4); n++; } }
     for (const p of [...this.g.cast, ...((this.g.npc && this.g.npc.on) || [])]) { const q = p.rag && p.rag.root; if (!q || p.id === this.g.me || p.down) continue; const d = Math.hypot(q.x - x, q.z - z); if (d < r + 0.6 && p.flinch) p.flinch(V(q.x - x, 0, q.z - z), 0.9 * (1 - d / (r + 1.2))); }
