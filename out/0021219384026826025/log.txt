@@ -1,0 +1,2 @@
+L81i 15s {"ms":6.5,"ms2":5.3,"cast":"lisa 2.4,-5.3 | joan -3.7,-4.1 | charli -2.5,-5.2 | karen -1.2,-6.3 | paul -2.3,-6.7 | michael 4.1,-12.3 | sophie -2.8,-4.5 | jimmy -3.5,-5.0","extras":null,"again":4.3}
+L81i 15s PROBLEMS 2 warning sharper: strips could not be checked
