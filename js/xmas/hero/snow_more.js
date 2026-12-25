@@ -13,7 +13,7 @@ export class More {
   // ---------------------------------------------------------------- the storm: all round the room, and everything's back where it lives
   storm() {
     const H = this.H, L = H.g.loose, e = H.eye; if (this.blow) return false; const back = []; if (L) for (const q of L.list) { if (q.heldBy || q === L.held || !q.home || q.keepsake || !q.restQ) continue; L.centreOf(q, _a); if (_a.distanceTo(q.home) < 0.12 && Math.abs(q.mesh.quaternion.dot(q.restQ)) > 0.995 || Math.hypot(q.home.x - e.x, q.home.z - e.z) > FAR && Math.hypot(_a.x - e.x, _a.z - e.z) > FAR) continue; L.flying.delete(q); q.vel = q.spin = null; back.push({ q, p: _a.clone(), r: q.mesh.quaternion.clone(), a: rnd(0, 6.28), k: rnd(0.25, 0.6), w: rnd(0, 0.5) }); }
-    this.blow = { t: 0, back, hum: H.hum ? H.hum('wind') : null }; H.noise('whoosh', null, 1); H.did('storm'); if (H.folk) for (const s of [0.1, 0.9, 1.8]) H.folk.later(s, () => H.folk.hit(H.eye, null, 'gust', 1, { r: 5 })); for (const h of H.hands) H.buzz(h, 0.5, 160); return true; }
+    this.blow = { t: 0, back, hum: H.hum ? H.hum('wind') : null }; H.noise('whoosh', null, 1); H.did('storm'); if (H.folk) for (const s of [0.1, 0.9, 1.8]) H.folk.later(s, () => H.folk.hit(H.eye, null, 'gust', s < 0.5 ? 2 : 1, { r: 5 })); for (const h of H.hands) H.buzz(h, 0.5, 160); return true; }
   calm() { const w = this.blow, L = this.H.g.loose; this.blow = null; if (w.hum) w.hum.stop(); for (const o of w.back) this.home(L, o.q); }
   home(L, q) { L.place(q, q.home, q.restQ); q.vel = q.spin = null; q.let = false; L.flying.delete(q); }
   blowing(dt) {
