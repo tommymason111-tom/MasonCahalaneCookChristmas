@@ -1,0 +1,11 @@
+W1s 115s in [null,"powers false","in false","off  150.0 0 x0 wave 0 wait 45.0 fight false L  due 0  walk up -0.7","no board yet"]
+W1s 115s indoors [[0.4499999999999993,-4.949999999999999],"in false","off  150.0 0 x0 wave 0 wait 45.0 fight false L  due 0  walk up -0.7",null]
+W1s 121s outside [["0.0 off"],"first down 0.0 s after go","off  150.0 0 x0 wave 0 wait 45.0 fight false L  due 0  walk up -0.7",""]
+W1s 128s beaten ["next lot 20.0 s after","off  150.0 0 x0 wave 0 wait 45.0 fight false L  due 0  walk up -0.7","theirs false","off  150.0 0 x0 wave 0 wait 45.0 fight false L  due 0  walk up -0.7"]
+W1s 169s another suit ["off  150.0 0 x0 wave 0 wait 45.0 fight false L  due 0  walk up -0.7",null,"off  150.0 0 x0 wave 0 wait 45.0 fight false L  due 0  walk up -0.7"]
+W1s 169s THE ARMY NO ARMY
+W1s 169s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'machine')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:172)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+W1s 169s no errors
