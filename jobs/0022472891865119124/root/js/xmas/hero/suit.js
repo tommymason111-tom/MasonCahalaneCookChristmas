@@ -6,7 +6,7 @@
 //   glow(k)             how lit up it is, 0 to 1 (the rays on the sun one's chest come on one after another, from the middle out)       spin(hand, speed)   the reels on the swinger's wrists: turns a second
 //   badge(id), pic(id, move)   for the wrist card and the buttons      trunk(H)   the trunk and its rail (trunk.js puts it in the house)
 import * as THREE from 'three';
-import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { canAstc } from '../../famtex.js'; import { onLeave } from '../../pace.js';
+import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { canAstc } from '../../famtex.js'; import { onLeave, picture, step } from '../../pace.js';
 import { sum, sumNow } from './suit_work.js'; import { WHO, ORDER } from './who.js'; import { badge as drawBadge } from './badges.js'; import { movepic } from './movepics.js'; import { ends } from './cloth.js';
 
 const V3 = THREE.Vector3, BASE = new URL('../../../assets/suits/', import.meta.url).href, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, SETS = new Map(), PACKED = true /* assets/suits/<id>.tex: an eighth of the room on the chip that the plain pictures take (tools/suits/pack.py) */, CH = 2, PTS = 8, _q = new THREE.Quaternion();
@@ -65,15 +65,12 @@ export function set(id) { let p = SETS.get(id); if (!p) { SETS.set(id, p = make(
 // (all of them on the device, ready for when he wants one. Not opened)
 export async function fetched(ids) { try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) { /* no way to tell */ } for (const id of ids) for (const k of PACKED && canAstc() ? ['.geo', '.tex'] : ['.geo', '_c.webp', '_n.webp']) try { await get(id + k); } catch (e) { return; } }
 // (the long ones are made a piece at a time: soon() stops for the next picture when this one's had enough. Wanted this very moment? now() goes straight through)
-const now = (g) => { for (;;) { const r = g.next(); if (r.done) return r.value; } }, soon = async (g, turn) => { for (;;) { const r = g.next(); if (r.done) return r.value; await turn(); } };
+const now = (g) => { for (;;) { const r = g.next(); if (r.done) return r.value; } }, soon = async (g) => { for (;;) { const r = g.next(); if (r.done) return r.value; await step(); } };
 const dot = (c) => { const t = new THREE.DataTexture(new Uint8Array([c, c, 255, 255]), 1, 1); t.colorSpace = c > 200 ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.needsUpdate = true; return t; };
 // (plain: with a dot for each picture: it's only for its shaders)
 // (the sums are done off to the side: suit_work.js)
-// (window.__laps = []: when each bit of it was there, for finding what he's waiting for)
-export const lap = (n) => { if (self.__laps) self.__laps.push([n, performance.now()]); };
 async function make(id, plain = false) {
-  lap(id + ' asked for');
-  const [F, [map, nrm]] = await Promise.all([get(id + '.geo').then(zip => { lap(id + ' shape down'); return sum('open', { zip }); }).then(F => { lap(id + ' shape open'); return F; }), plain ? [dot(255), dot(128)] : pictures(id).then(P => { lap(id + ' pictures open'); return P; })]), { J, P, nm, uv, ex, ix, si, sw, arms } = F;
+  const [F, [map, nrm]] = await Promise.all([get(id + '.geo').then(zip => sum('open', { zip })), plain ? [dot(255), dot(128)] : pictures(id)]), { J, P, nm, uv, ex, ix, si, sw, arms } = F; await picture();
   const v = (a) => ({ value: new V3(...(a || [0, 0, 0])) }), uni = { uGlow: { value: 0 }, uHot: { value: new THREE.Color(1, 0.62, 0.22) }, uT: { value: 0 }, uFlap: { value: 0 /* how hard the wind's shaking the sleeves: flight.js */ }, uRight: { value: new V3(1, 0, 0) }, uChain: { value: Array.from({ length: CH * PTS }, () => new V3()) }, uReel: { value: new THREE.Vector2() }, uReelP: v(J.reel && J.reel.p), uReelD: v(J.reel ? J.reel.d : [1, 0, 0]), uHandP: v(J.reel && J.reel.hp), uHandD: v(J.reel ? J.reel.hd : [1, 0, 0]), uElb: v(), uUp: { value: 0.28 }, uShL: v(), uShR: v() }, S = { id, J, map, nrm, uni, hands: new Map(), skins: new Map(), mats: {} }; for (const k of ['body', 'hand', 'arm']) S.mats[k] = material(S, k);
   const g = S.body = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nm, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2, true)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4, true)); g.setAttribute('aCloth', new THREE.BufferAttribute(ex, 4)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.boundingSphere = new THREE.Sphere(new V3(0, 1, 0), 2.5);
   // (your own sleeves)
@@ -136,7 +133,7 @@ export default class Suit {
     if (p.hands) for (const h of p.hands) if (h.isHand && h.hand && h.handedness && h.hand.visible) { const m = h.hand.userData.skin || (h.hand.userData.skin = skinOf(h.hand)); if (m && m.geometry.attributes.uv && m.skeleton.bones.some(b => b.name === 'wrist')) { let o = m; while (o.parent && o.parent !== h.hand) o = o.parent; fn(h.handedness, o, null, null); } } }
   // (his watch's on that wrist, and the menu's opened by it: it sits up on top of the sleeve while he's got one on)
   lift() { const w = this.H.g.wrist, c = w && w.case, m = c && w.worn && w.worn.model, D = m && m.userData.suited; if (!D || !D.arm || D.watch) return; const P = D.arm.children[0].geometry.attributes.position, v = new V3(), k = D.big > 1 ? (1 + (D.big - 1) * 0.3) / D.big : 1, y0 = c.position.y; let y = y0; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(D.rest).multiplyScalar(k); if (Math.abs(v.x - c.position.x) < 0.015 && Math.abs(v.z - c.position.z) < 0.020 && v.y > y) y = v.y; } D.watch = c; D.watchY = y0; c.position.y = y + 0.0008; }
-  async load(id) { const S = await set(id); lap(id + ' made'); if (this.H.dead) return; await this.fit(S); this.have.set(id, S); lap(id + ' fitted'); }
+  async load(id) { const S = await set(id); if (this.H.dead) return; await this.fit(S); this.have.set(id, S); }
   // (short of room: that one goes, once the last of it's off his hands. The strong ones take a moment to shrink)
   drop(id) { const p = SETS.get(id); this.have.delete(id); SETS.delete(id); if (p) setTimeout(() => p.then(drop, () => {}), 700); }
   // (its shaders are made and its pictures sent now, on a stand-in for each way it's worn: nothing's left for when it goes on. His own hands and sleeves first; rest(): the whole of him, for the mirrors)
@@ -144,8 +141,8 @@ export default class Suit {
     const H = this.H, G = new THREE.Group(), L = [], B = S.J.bare; G.name = 'suit: ahead'; G.add(new THREE.Mesh(S.armL || new THREE.BoxGeometry(0.1, 0.1, 0.1), S.mats.arm)); if (S.armR) G.add(new THREE.Mesh(S.armR, S.mats.arm)); this.hands((s, model) => L.push([s, model]));
     for (const [s, model] of L) {
       const m = skinOf(model), D = model.userData.suited; if (!m) continue; this.bones = m; if (B && !(B.big > 1) && !B.skin) continue;
-      await H.turn(); if (H.dead) return; const own = { geometry: D ? D.geo : m.geometry, material: D ? D.mat : m.material, skeleton: m.skeleton }, k = new THREE.SkinnedMesh(B ? B.big > 1 ? await strongMade(S, s, own) : own.geometry : await soon(gloveMade(S, s, own.geometry), H.bite), B ? skinFor(S, s, own) : S.mats.hand); k.bind(m.skeleton, m.bindMatrix); G.add(k); }
-    lap(S.id + ' hands made'); await H.ready(G); G.clear(); }
+      await picture(); if (H.dead) return; const own = { geometry: D ? D.geo : m.geometry, material: D ? D.mat : m.material, skeleton: m.skeleton }, k = new THREE.SkinnedMesh(B ? B.big > 1 ? await strongMade(S, s, own) : own.geometry : await soon(gloveMade(S, s, own.geometry)), B ? skinFor(S, s, own) : S.mats.hand); k.bind(m.skeleton, m.bindMatrix); G.add(k); }
+    await H.ready(G); G.clear(); }
   async rest(id) { const S = this.have.get(id), m = this.bones; if (!S || !m || S.rested || this.H.dead) return; S.rested = true; const G = new THREE.Group(), b = new THREE.SkinnedMesh(S.body, S.mats.body); b.bind(m.skeleton, m.bindMatrix); b.receiveShadow = b.castShadow = true; G.add(b); await this.H.ready(G); G.clear(); }
   // (not made yet? Then it goes on the moment it is: hero.js came())
   on(id) { const S = this.have.get(id) || null; this.off(true); this.id = id; this.S = S; if (!S) return; if (this.few) { this.last = [id, ...this.last.filter(k => k !== id)]; for (const k of [...this.have.keys()]) if (this.last.indexOf(k) > 1 || (this.last.length > 1 && !this.last.includes(k))) this.drop(k); } this.hands((s, m, a) => { const D = wearHand(S, s, m, a); if (D) this.worn.add(m); }); this.want = this.k = 0; }
