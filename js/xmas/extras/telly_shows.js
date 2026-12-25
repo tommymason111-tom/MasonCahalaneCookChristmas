@@ -1,26 +1,18 @@
-// WHAT'S ON: the family's own channels, for Nan's telly (telly.js). Every one's drawn on one small picture, 384 across and 216 down, about ten times a second and only while you can see it:
-// a painted backdrop made once when the channel comes up, then the people (their own faces, assets/faces/) and whatever's moving over the top.
-//   a show is { id, who: [faces], name, line (for the pop-up), jingle: [[note, seconds]...], back(g), draw(g, t, F), say (what they say if they're in the room and see themselves) }
-export const W = 384, H = 216;
-const TAU = Math.PI * 2, clamp = (v, a, b) => (v < a ? a : v > b ? b : v), ease = (u) => u * u * (3 - 2 * u), wave = (t, hz, a = 1) => Math.sin(t * TAU * hz) * a, FONT = '"Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif', EMOJI = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-
-// ---- the pens
-const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-const fade = (g, y0, y1, ...c) => { const q = g.createLinearGradient(0, y0, 0, y1); c.forEach((k, i) => q.addColorStop(i / (c.length - 1), k)); return q; };
-// words that always fit in w: as big as they'll go
-const fits = new Map(); function word(g, s, x, y, px, col, { w = 999, al = 'center', edge = null, wt = 900, turn = 0 } = {}) { const key = s + px + w + wt; let p = fits.get(key); if (!p) { g.font = `${wt} ${px}px ${FONT}`; const m = g.measureText(s).width; p = m > w ? px * w / m : px; if (fits.size > 300) fits.clear(); fits.set(key, p); }
-  g.save(); g.translate(x, y); if (turn) g.rotate(turn); g.font = `${wt} ${p}px ${FONT}`; g.textAlign = al; g.textBaseline = 'middle'; if (edge) { g.lineJoin = 'round'; g.lineWidth = p * 0.2; g.strokeStyle = edge; g.strokeText(s, 0, 0); } g.fillStyle = col; g.fillText(s, 0, 0); g.restore(); }
-const emoji = (g, e, x, y, px, turn = 0) => { g.save(); g.translate(x, y); g.rotate(turn); g.font = `${px}px ${EMOJI}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000'; g.fillText(e, 0, 0); g.restore(); };
+// WHAT'S ON NAN'S TELLY (telly.js) AND THE CLUBHOUSE'S (../club_telly.js), in order. The family's own programmes are here; everybody else's are in telly_a.js and telly_b.js, and how one's put together's in
+// telly_air.js. Every one's drawn on one small picture, 384 across and 216 down as far as the pens know (telly_pens.js), about fifteen times a second and only while you can see it: a painted backdrop, then
+// the people (the family's own faces, assets/faces/) and whatever's moving over the top.
+//   a show is { id, who: [faces], name, line (for the pop-up), jingle: [[note, seconds]...], back(g), draw(g, t, F), say (what they say if they're in the room and see it) }
+//   and one with scenes has cuts and backs in place of back, and can have snd: [[when, which noise, how loud]...], song: [[when, notes]...] and at (when it's at its best, for looking at them all at once)
+import { W, H, TAU, clamp, ease, wave, rr, fade, word, emoji, ticker, star, cloud, sunny } from './telly_pens.js';
+import A from './telly_a.js';
+import B from './telly_b.js';
+export { W, H };
 // somebody: their head and shoulders, stood on y, s high, nodding along as they talk
 function face(g, img, x, y, s, t, { talk = 1, turn = 0, flip = false } = {}) { if (!img || !img.width) return; const n = talk ? wave(t, 1.7, 0.018) + wave(t, 2.9, 0.012) : wave(t, 0.4, 0.012), up = talk ? Math.abs(wave(t, 2.3)) * s * 0.016 : 0; g.save(); g.beginPath(); g.rect(0, 0, W, 166); g.clip(); g.translate(x, y + 1); g.rotate(turn + n); if (flip) g.scale(-1, 1); g.drawImage(img, -s / 2, -s - up, s, s * 1.02); g.restore(); }
-// the strap across the bottom, and the words running along it
+// the strap across the bottom (and the words running along it: ticker)
 const strap = (g, a, b, c1, c2) => { g.fillStyle = c1; g.fillRect(0, 166, W, 26); word(g, a, 10, 180, 17, '#fff', { al: 'left', w: W - 20 }); g.fillStyle = c2; g.fillRect(0, 192, W, 24); };
-const runs = new Map(); const ticker = (g, s, t, col, v = 46) => { g.font = `700 14px ${FONT}`; let w = runs.get(s); if (!w) runs.set(s, w = g.measureText(s).width + 60); const x = -((t * v) % w); g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; for (let q = x; q < W; q += w) g.fillText(s, q, 204.5); };
-const star = (g, x, y, r, col, n = 5, inn = 0.45, a = 0) => { g.fillStyle = col; g.beginPath(); for (let i = 0; i < n * 2; i++) { const q = i / (n * 2) * TAU - Math.PI / 2 + a, k = i % 2 ? r * inn : r; g.lineTo(x + Math.cos(q) * k, y + Math.sin(q) * k); } g.closePath(); g.fill(); };
-const cloud = (g, x, y, s, col = '#fff') => { g.fillStyle = col; g.beginPath(); g.arc(x - s * 0.5, y, s * 0.42, 0, 7); g.arc(x, y - s * 0.22, s * 0.55, 0, 7); g.arc(x + s * 0.55, y, s * 0.4, 0, 7); g.rect(x - s * 0.5, y, s * 1.05, s * 0.4); g.fill(); };
-const sunny = (g, x, y, r, t) => { star(g, x, y, r * 1.55, '#ffcf3a', 10, 0.68, t * 0.35); g.fillStyle = '#ffe37a'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
 
-export const SHOWS = [
+const FAMILY = [
   { id: 'bargain', who: ['paul'], name: "Paul's Bargain Channel", line: 'Why buy new? He can get it cheaper.', say: { paul: "That's me! And look at that price." }, jingle: [[72, 0.1], [76, 0.1], [79, 0.1], [84, 0.24]],
     back(g) { g.fillStyle = fade(g, 0, H, '#ff9a1f', '#e2431c'); g.fillRect(0, 0, W, H); g.save(); g.translate(92, 120); for (let i = 0; i < 16; i++) { g.rotate(TAU / 16); g.fillStyle = i % 2 ? 'rgba(255,236,120,0.30)' : 'rgba(255,255,255,0.04)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(420, -82); g.lineTo(420, 82); g.fill(); } g.restore(); g.fillStyle = '#fff7de'; rr(g, 176, 38, 196, 120, 12); g.fill(); g.strokeStyle = '#c81c2c'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#c81c2c'; g.fillRect(0, 0, W, 28); word(g, "PAUL'S BARGAIN CHANNEL", 192, 15, 20, '#ffe45a', { w: 360 }); strap(g, 'CALL NOW! (HE WORKS FOR BT. HE\'LL KNOW.)', '', '#1e2b6a', '#ffe45a'); },
     draw(g, t, F) { const L = [['🔦', 'A TORCH', 'Works if you shake it', 15, 2], ['🪛', 'ONE SCREWDRIVER', 'Fixes everything. Nearly', 12, 1], ['📺', 'A TELLY', 'Only needs a new screen', 299, 9], ['🪑', 'A CHAIR (3 LEGS)', 'Ideal for leaning', 40, 3], ['🧵', 'STRING, 2nd HAND', 'Holds up most of my house', 6, 0.5]], n = Math.floor(t / 5) % L.length, u = (t % 5) / 5, [e, nm, li, was, now] = L[n], p = was + (now - was) * ease(clamp((u - 0.18) / 0.5, 0, 1)), done = u > 0.7;
@@ -88,6 +80,9 @@ export const SHOWS = [
       else if (n === 1) { const x = u < 3 ? 60 + u * 60 : u < 5 ? 240 : 240 + (u - 5) * 24, st = u < 3 || u > 5; g.save(); g.scale(-1, 1); emoji(g, '🐿️', -x, 138 - (st ? Math.abs(Math.sin(t * 9)) * 12 : 0), 34); g.restore(); if (u >= 3 && u < 5) word(g, '!', x, 104, 30, '#d3162a', { edge: '#fff' }); } else { emoji(g, '🦴', 192, 118 + wave(t, 0.5, 5), 62, wave(t, 0.35, 0.25)); for (let i = 0; i < 5; i++) star(g, 192 + Math.cos(t + i * 1.26) * 74, 106 + Math.sin(t + i * 1.26) * 32, 7, '#ffd43a', 5, 0.45, t); }
       word(g, ['BALL. BALL. BALL. BALL. BALL.', 'THERE\'S A SQUIRREL. THERE IS. LOOK.', 'A BONE, FROM ALL SIDES (PART 9 OF 40)'][n], 192, 180, 18, '#fff', { w: 366 }); ticker(g, 'WOOF  🐾  WOOF WOOF  🐾  NEXT: SOMEONE AT THE DOOR  🐾  TONIGHT: THE POSTMAN (SCARY)  🐾', t, '#b04a14'); } },
 ];
+// (mixed up, so there's never two of a kind together: one of the family's every few. Any that aren't in the list go on the end)
+const ORDER = 'quiz sprouts pigeons choc ghosts half noir weather sitcom gravy court clean snooker choir space scan drizzle western oven jimmy news poodle duchess away darts shed magic bargain queues trays nearly roast social garden bodge teddy attic depot fit morning adverts testcard goodnight'.split(' '), ALL = [...FAMILY, ...A, ...B];
+export const SHOWS = [...ORDER.map(id => ALL.find(s => s.id === id)).filter(Boolean), ...ALL.filter(s => !ORDER.includes(s.id))];
 
 // between channels: a moment of snow
 let snow = null; export function fuzz(g, n) { if (!snow) { snow = document.createElement('canvas'); snow.width = 128; snow.height = 72; const s = snow.getContext('2d'), I = s.createImageData(128, 72); for (let i = 0; i < I.data.length; i += 4) { const v = Math.random() * 235; I.data[i] = I.data[i + 1] = I.data[i + 2] = v; I.data[i + 3] = 255; } s.putImageData(I, 0, 0); } g.save(); g.imageSmoothingEnabled = false; g.scale(n % 2 ? -1 : 1, n % 4 > 1 ? -1 : 1); g.drawImage(snow, n % 2 ? -W : 0, n % 4 > 1 ? -H : 0, W, H); g.restore(); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0, (n * 53) % H, W, 14); }
