@@ -1,9 +1,0 @@
-B_play_sb 5s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-B_play_sb 12s air {"n":722,"max":899,"kinds":{"0":5,"1":656,"2":3,"3":24,"6":34},"skipped":["A5 a bit of dirt washed up along the kerbs: the park has its own"],"placed":7,"times":{"A1":0,"M54":0,"M55":0,"M56":0,"M86":0,"A3":1,"A5":0,"A4":0}}
-B_play_sb 12s tree {"mode":"STEADY","changing":0,"others":0,"sent":0,"pending":64}
-B_play_sb 23s beers k 0.5995987939491438 lights 2
-B_play_sb 24s car ["captur",-12.1,3.9,0,null]
-B_play_sb 32s grit road [17,30,false,"-1.9509769207702632,9.659873344850892"]
-B_play_sb 35s grit grass [29,32,true,"-62.00406826755257,48"]
-B_play_sb 35s programs 112
-B_play_sb 35s PROBLEMS 1 warning sharper: strips could not be checked
