@@ -1,0 +1,1 @@
+tapsvr 14s console sharper: strips could not be checked

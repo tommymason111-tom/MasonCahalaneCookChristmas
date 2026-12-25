@@ -1,2 +1,0 @@
-l2_ti 43s {"ways":[["the wardrobe",0.32,-5.08],["the wardrobe",0.32,-4.42]],"leaks":[["the wardrobe",false,true,0.32,-5.08],["the wardrobe",false,true,0.32,-4.42],["the spare room door",true,null,0,0]],"shut1.4":[[1,true],[1,true],[0,false]],"shut3":[[1,true],[1,true],[0,false]],"notLaid":["the spare room door",0.04],"hallAt":false,"open":[[true,true],[0,0,0],1,true,1.2],"tap":true,"in":true,"home":true,"wall":[[-0.5,"?",-0.4962],[0,"tewkes living",0.0037]],"btnTap":true,"going":true,"stopped":true}
-l2_ti 43s PROBLEMS 1 warning sharper: strips could not be checked
