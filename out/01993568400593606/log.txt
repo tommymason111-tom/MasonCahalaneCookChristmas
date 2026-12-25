@@ -1,0 +1,3 @@
+KRSS 43s first load: most 1459 MB at 17.1s (page 628, gpu 625, net 70, browser 121); page alone most 639, gpu 625; at the end 1459 (page 628)
+KRSS 43s first play: most 3686 MB at 42.7s (page 877, gpu 2411, net 81, browser 303); page alone most 877, gpu 2429; at the end 3686 (page 877)
+KRSS 43s ready 17154 all in 17722
