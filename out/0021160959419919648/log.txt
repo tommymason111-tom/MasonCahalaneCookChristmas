@@ -1,0 +1,8 @@
+L9tea 22s in {"little":[true,0,102,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":140}
+L9tea 23s time ["day",0,0,0,["wait",0,false]]
+L9tea 46s console gave up on hungtk.hi.tex?v=327f29d34d
+L9tea 48s h tw_liv day draws 310 triangles 884305 mid 310,884305 {"walls":534,"near":48,"from":81,"asked":166,"hid":25,"ready":true}
+L9tea 48s v tw_liv day draws 180 triangles 403371 
+L9tea 49s memory {"geometries":489,"textures":368}
+L9tea 49s PROBLEMS 2 warning sharper: strips could not be checked
+   warning gave up on hungtk.hi.tex?v=327f29d34d
