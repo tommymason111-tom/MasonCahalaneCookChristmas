@@ -3,3 +3,17 @@ tw0 66s lounge_a draws 253 triangles 595037 listed 510
 tw0 69s lounge_b draws 261 triangles 655992 listed 526
 tw0 71s lounge_c draws 297 triangles 719347 listed 598
 tw0 72s lounge_d draws 218 triangles 519184 listed 436
+tw0 74s dining_a draws 341 triangles 787959 listed 682
+tw0 75s dining_b draws 143 triangles 376242 listed 292
+tw0 76s dining_c draws 194 triangles 451278 listed 392
+tw0 77s dining_d draws 222 triangles 577857 listed 444
+tw0 78s kitchen_a draws 301 triangles 691527 listed 602
+tw0 80s kitchen_b draws 193 triangles 534758 listed 388
+tw0 81s kitchen_c draws 222 triangles 566496 listed 446
+tw0 82s kitchen_d draws 277 triangles 674857 listed 554
+tw0 83s hall_a draws 175 triangles 435478 listed 352
+tw0 85s hall_b draws 297 triangles 711287 listed 594
+tw0 86s hall_c draws 228 triangles 532557 listed 456
+tw0 87s hall_d draws 180 triangles 429551 listed 364
+tw0 87s memory {"geometries":484,"textures":360}
+tw0 87s PROBLEMS 1 warning sharper: strips could not be checked
