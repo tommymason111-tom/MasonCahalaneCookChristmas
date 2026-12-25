@@ -1,0 +1,15 @@
+cunb 90s 
+at 0 s: shots 0 potted 0 left 15 who 
+at 40 s: shots 0 potted 0 left 15 who 
+at 80 s: shots 2 potted 1 left 14 who 
+at 120 s: shots 4 potted 2 left 13 who 
+at 160 s: shots 6 potted 2 left 13 who 
+at 200 s: shots 8 potted 3 left 12 who 
+shots 10 potted 3 hardest 3.57 white went down false picture mean 3.75 worst 118.3
+cunb 96s last ball potted: on the table now 16 white 2
+cunb 96s button true
+cunb 96s P: {"on":false,"yaw":"0.000","lock":false}
+cunb 96s drag 80: 0.000
+cunb 96s left arrow half a second: 0.000
+cunb 96s FAILED Cannot read properties of null (reading 'x')
+cunb 96s no errors
