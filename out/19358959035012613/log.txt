@@ -1,7 +1,0 @@
-pA_sun_air_1 0s python there after 0 s, cores 4
-pA_sun_air_1 53s [   1.3] thin 0 milky 0
-[   1.3] house 586394
-[   1.3] lit by [] 0
-pA_sun_air_1 53s back back_air_1.npz 812889
-pA_sun_air_1 53s done in 53 s
-pA_sun_air_1 53s no errors
