@@ -1,3 +1,0 @@
-tewkes 16s SAYS sharper: strips could not be checked
-tewkes 112s asked 2477 times, let go of 0, pictures that failed to draw 0, neighbours 13 with pictures gone 0, {"round":"coming sorry 0","porch":"off sorry 0"} 
-tewkes 112s PROBLEMS 1 warning sharper: strips could not be checked
