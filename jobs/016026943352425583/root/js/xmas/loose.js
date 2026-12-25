@@ -282,9 +282,9 @@ export class Loose {
       if (how === 1 || c.y - hy <= gy) {
         c.y = gy + hy; const soft = f.kind === 'soft';
         if (Math.abs(f.vel.y) > 1.6 && !soft) { f.vel.y = -f.vel.y * 0.25; f.vel.x *= 0.5; f.vel.z *= 0.5; if (!f.thud) { g.sfx('thud', c, 0.4); f.thud = true; } }
-        else { // settled: back the way up it was, turned to where it ended up
-          _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; _e.setFromQuaternion(f.restQ, 'YXZ');
-          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
+        else { // settled: back the way up it was, turned to where it ended up (or lying however it fell: lie, a chair that's been blown over: club_chairs.js)
+          _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; if (f.lie) f.lie(q); else { _e.setFromQuaternion(f.restQ, 'YXZ');
+          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); } f.vel = null; f.spin = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
           f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); solidBox(f.mesh, _b); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
           this.place(f, c, q); this.onSettle && this.onSettle(f, yaw - (f.homeYaw || 0)); continue; }
       }
