@@ -1,0 +1,17 @@
+f3quest 11s in
+f3quest 22s living_a 10499
+f3quest 25s living_b 2880
+f3quest 27s kitchen_a 2491
+f3quest 32s kitchen_b 4131
+f3quest 33s dining_a 1852
+f3quest 36s dining_b 2381
+f3quest 38s hall 2609
+f3quest 40s inner 1850
+f3quest 42s bath 2051
+f3quest 44s spare 1875
+f3quest 46s nan 2132
+f3quest 48s study 1806
+f3quest 51s util 2270
+f3quest 52s garden_room 1232
+f3quest 54s tree 1812
+f3quest 54s PROBLEMS 1 warning sharper: strips could not be checked
