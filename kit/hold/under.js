@@ -1,0 +1,3 @@
+(() => { const out = [], J = JSON.stringify; const fixed = { index: 0.06, middle: 0.08, ring: 0.06, pinky: 0.06 };
+ for (const t of [0.004, 0.008, 0.013, 0.018, 0.023, 0.028, 0.034]) { const R = 0.09, e = 0.006; const f = (p) => { const d = Math.hypot(p[0] - e - R, p[2] - 0.012) - R, y = Math.abs(p[1] - t / 2) - t / 2; return Math.hypot(Math.max(d, 0), Math.max(y, 0)) + Math.min(Math.max(d, y), 0); }; const q = fit(f, { fixed, goal: [e + 0.026, t + 0.007, null], pull: 30, A: [-0.5, 0.31], B: [-0.5, 0.41] }); out.push(t + ' ' + J([q.thumb, q.opp, q.tip, q.ts, q.pen])); }
+ return out.join('\n'); })()
