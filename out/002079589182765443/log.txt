@@ -1,0 +1,21 @@
+Vpic_questsandybay 20s in
+Vpic_questsandybay 33s lounge_a 13482
+Vpic_questsandybay 37s lounge_b 3107
+Vpic_questsandybay 39s lounge_c 2131
+Vpic_questsandybay 41s kitchen_a 2156
+Vpic_questsandybay 44s kitchen_b 3032
+Vpic_questsandybay 46s console gave up on paul.hi.tex
+Vpic_questsandybay 47s dining 2772
+Vpic_questsandybay 49s hall 2117
+Vpic_questsandybay 51s entry 2299
+Vpic_questsandybay 53s red 1672
+Vpic_questsandybay 55s red_b 2119
+Vpic_questsandybay 56s console gave up on hungsb.lo.tex?v=5f3054be62
+Vpic_questsandybay 57s yellow 1421
+Vpic_questsandybay 59s yellow_b 2090
+Vpic_questsandybay 60s bath 1646
+Vpic_questsandybay 62s ensuite 2070
+Vpic_questsandybay 65s tree 2143
+Vpic_questsandybay 65s PROBLEMS 3 warning sharper: strips could not be checked
+   warning gave up on paul.hi.tex
+   warning gave up on hungsb.lo.tex?v=5f3054be62

@@ -1,0 +1,2 @@
+ny_gv 31s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":135}
+ny_gv 31s time ["day",0,0,0,["wait",0,false]]
