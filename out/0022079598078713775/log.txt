@@ -1,0 +1,19 @@
+Y2s 101s in ["ready ahead: going","after 1500 steps 0 pictures",{"warming":["4358 ms","0 pictures"]},"powers false","army false","start indoors true","broke undefined"]
+Y2s 122s SUIT ON, INDOORS FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'arrow')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:410)
+    at async <anonymous>:337:30
+    at step (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rn_h.js:5:56)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rn_h.js:16:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+Y2s 122s look at one none in a window he can see
+Y2s 133s the light no helicopter
+Y2s 134s back off 210.0 0 x0 wave 0 hp 1.00 in false 
+Y2s 134s hints held false; toast up false ""; hint up true "A TOUCH HINT"; kept null
+Y2s 136s OUTSIDE clock at -, first one down/near null s after, first seen {}, most 0 on foot + 0 machines, got in: nobody, least hp 1.00 | off 210.0 0 x0 wave 0 hp 1.00 in false  |  | told: 
+Y2s 142s ON TO A MINUTE clock at -, first one down/near null s after, first seen {}, most 0 on foot + 0 machines, got in: nobody, least hp 1.00 | t 0.0 off 210.0 0 x0 wave 0 hp 1.00 in false  |  | told: 
+Y2s 144s BACK IN FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'arrow')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:215)
+    at async <anonymous>:337:30
+    at step (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rn_h.js:5:56)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rn_h.js:22:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
