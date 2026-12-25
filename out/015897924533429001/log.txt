@@ -1,0 +1,4 @@
+rt_iphone 17s ok 2 m/s Winnie: not hit, car went 2.3 m; worst 11 ms; said ["Ooh!"]
+rt_iphone 17s ok 6 m/s Winnie: hit at 5.3/3.7, 0.7 m up, 13.0 m along, deepest in the car 0.00, up again after 4.3 s, car went 11.7 m; worst 16 ms; said ["Ooh!","Mind the geraniuuuums!","up"]
+rt_iphone 17s ok 12 m/s Winnie: hit at 10.7/4.8, 1.0 m up, 2.6 m along, deepest in the car 0.38, up again after 4.8 s, car went 22.5 m; worst 7 ms; said ["Ooh!","Mind the geraniuuuums!","up"]
+rt_iphone 17s PROBLEMS 1 warning sharper: strips could not be checked
