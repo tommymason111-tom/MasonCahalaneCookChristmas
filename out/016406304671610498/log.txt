@@ -1,5 +1,0 @@
-rt_b 55s ok 2 m/s Des: hit at 2.0/2.4, 0.3 m up, 1.6 m along, deepest in the car 0.00, up again after 6.4 s, car went 2.5 m; worst 25 ms; said ["Merry Christmas! Mind the bumps!","Careful! Hot drink!","up"]
-rt_b 55s ok 5 m/s Pam: hit at 5.0/2.4, 0.4 m up, 7.6 m along, deepest in the car 0.00, up again after 5.6 s, car went 9.3 m; worst 24 ms; said ["You've lost a mark!","up"]
-rt_b 55s ok 9 m/s Des: hit at 9.0/2.4, 0.4 m up, 17.7 m along, deepest in the car 0.00, up again after 6.3 s, car went 20.1 m; worst 44 ms; said ["Careful! Hot drink!","up"]
-rt_b 55s ok 13.4 m/s Pam: hit at 13.4/2.4, 0.7 m up, 22.8 m along, deepest in the car 0.00, up again after 5.8 s, car went 27.2 m; worst 10 ms; said ["You've lost a mark!","up"]
-rt_b 55s no errors
