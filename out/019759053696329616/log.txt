@@ -10,3 +10,10 @@ swr 26s ERR ReferenceError: Cannot access 'held' before initialization
     at eval (eval at evaluate (:311:30), <anonymous>:1:208)
     at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
     at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+swr 600s FAILED page.evaluate: Target page, context or browser has been closed
+swr 600s PROBLEMS 3 warning sharper: strips could not be checked
+   error ReferenceError: Cannot access 'held' before initialization
+    at frame (http://localhost:36637/js/xmas/main.js?v=7b4cca1d6c:928:19)
+    at Object.sim (http://localhost:36637/js/xmas/main.js?v=7b4cca1d6c:393:359)
+    at 
+   PAGEERR Cannot access 'held' before initialization
