@@ -1,0 +1,11 @@
+PSb 46s in {"tier":["ultra","ultra",null],"details":true,"n":22,"start":[0.07,null,3.61],"bounds":{"x0":-27,"x1":52.7,"z0":-26.4,"z1":17,"y1":8},"cars":[["captur",-12.1,3.9,true],["ecosport",-3.7,8.6,true],["juke",4.7,8.6,true],["bmw",10.7,8.6,true]],"fx":["r","enabled","size","opts","cam","quad","scene","m","rt","stats","after","rich","up","down","aoA","aoB"],"loose":"Group,park,park ground,park ground,park ground,park ground,park ground,Group,Group,Group,Group,Group,Group,Group,Group,Mesh,Mesh,Mesh,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Mesh,Mesh,Mesh,Group,Group,Group,Group,Group,Mesh,Mesh,Mesh,Mesh,Mesh,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Mesh,Group,Group,Group,Group,Group,Group,Group,Mesh,Mesh,Mesh,Mesh,Group,Group,Group,Mesh,Mesh,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Group,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mesh,Mes"}
+PSb 46s pre [["captur",-12.1,3.9,false],["ecosport",-3.7,8.6,false],["juke",4.7,8.6,false],["bmw",10.7,8.6,false]]
+PSb 62s f1 1 1 1152 16.5 s
+PSb 67s f2 1 1 1152 4.3 s
+PSb 71s q1 1 1 1152 4.6 s
+PSb 76s q2 1 1 1152 4.3 s
+PSb 80s q3 1 1 1152 4.1 s
+PSb 84s q4 1 1 1152 4.1 s
+PSb 88s h1 1 1 1152 4.2 s
+PSb 92s h2 1 1 1152 4.4 s
+PSb 92s no errors
