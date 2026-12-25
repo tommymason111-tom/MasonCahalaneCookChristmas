@@ -1,0 +1,29 @@
+lg2_c_iphoneroado 8s SAYS sharper: strips could not be checked
+lg2_c_iphoneroado 27s there 163 programs, used 105
+lg2_c_iphoneroado 51s ANS 
+turning 195 | WAS THERE | SpriteMaterial | SpriteMaterial   Sprite    light | differs: 
+turning 210 | WAS THERE | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | differs: 
+turning 255 | NEW | park: signs | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light | differs: 
+out pistol | WAS THERE | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | differs: 
+out raygun | WAS THERE | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | differs: 
+shot minigun | WAS THERE | ShaderMaterial | ShaderMaterial  gun red hot Mesh gun gn_mini_barrels   light | differs: 
+NAMES LOOKED UP LATE
+turning 210 | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | was there | used 4 | basic,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,0,
+turning 255 | park: signs | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light | new | used 1 | lambert,highp,srgb,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,4,0
+out pistol | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | was there | used 1 | 54,55,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,0,0
+shot pistol | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | was there | used 1 | lambert,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,
+out raygun | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | was there | used 1 | 58,59,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,0,0
+shot minigun | ShaderMaterial | ShaderMaterial  gun red hot Mesh gun gn_mini_barrels   light | was there | used 1 | 56,57,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,0,0
+UP
+turning 255 | compressedTexSubImage2D | 657k |  | 0.1 ms | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light
+turning 255 | compressedTexSubImage2D | 166k |  | 0.0 ms | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light
+out pistol | texSubImage2D | 1024k | 512x512 HTMLCanvasElement | 1.0 ms | ShaderMaterial  dream fx Mesh    light
+out shotgun | texSubImage2D | 4096k | 1024x1024 ImageBitmap | 4.1 ms | MeshStandardMaterial  l_handMeshNode SkinnedMesh Armature   light
+out shotgun | texSubImage2D | 4096k | 1024x1024 ImageBitmap | 1.9 ms | MeshStandardMaterial  l_handMeshNode SkinnedMesh Armature   light
+out shotgun | texSubImage2D | 4096k | 1024x1024 ImageBitmap | 1.5 ms | MeshStandardMaterial  l_handMeshNode SkinnedMesh Armature   light
+shot minigun | texSubImage2D | 9k |  | 3.9 ms | MeshDepthMaterial   SkinnedMesh    light
+out rpg | texSubImage2D | 0k |  | 2.7 ms | MeshLambertMaterial  door-batch Mesh   batch light+sh
+out rpg | texSubImage2D | 0k |  | 5.3 ms | MeshDepthMaterial  loose-batch Mesh   batch light+sh
+out rpg | texSubImage2D | 0k |  | 2.2 ms | MeshDepthMaterial  door-batch Mesh   batch light+sh
+lg2_c_iphoneroado 51s PROBLEMS 1 warning sharper: strips could not be checked
