@@ -1,5 +1,0 @@
-ro_iphone 22s ok 2 m/s Des: hit at 2.9/1.4, 0.1 m up, 1.9 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 26 ms; said ["Careful! Hot drink!","up"]
-ro_iphone 22s ok 6 m/s Barry: hit at 5.3/3.7, 0.8 m up, 12.1 m along, deepest in the car 0.00, up again after 5.9 s, car went 11.6 m; worst 14 ms; said ["I was mid-STEP!","up"]
-ro_iphone 22s ok 10 m/s Des: hit at 9.0/4.5, 1.1 m up, 11.9 m along, deepest in the car 0.00, up again after 5.3 s, car went 30.0 m; worst 15 ms; said ["Careful! Hot drink!","up"]
-ro_iphone 22s ok 13.4 m/s Barry: hit at 12.2/5.1, 1.3 m up, 14.6 m along, deepest in the car 0.04, up again after 5.0 s, car went 20.4 m; worst 23 ms; said ["I was mid-STEP!","up"]
-ro_iphone 22s PROBLEMS 1 warning sharper: strips could not be checked
