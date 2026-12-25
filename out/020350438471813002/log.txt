@@ -1,3 +1,6 @@
 lvT 51s built
 lvT 68s 0 tewkes picture 34619 turned 43018 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":158,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":344,"textures":225}}
 lvT 98s 1 sandybay picture 44762 turned 44021 moves {"at":"sandybay","pointed":[560,320,""],"look":true,"frame":632,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":312,"textures":220}}
+lvT 128s 2 tewkes picture 44021 turned 44021 THE SAME: STUCK {"at":"tewkes","pointed":[560,320,""],"look":true,"frame":1205,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":345,"textures":229}}
+lvT 128s done
+lvT 128s no errors
