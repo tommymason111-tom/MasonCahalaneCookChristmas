@@ -1,2 +1,0 @@
-trDs 13s {"tree":true,"under":true,"short":[170628,"144222"],"on":["a present","a present","a present","a present","a present","a present"],"off":[[true,11.02],[true,10.64],[true,10.46],[true,11.03],[true,10.77],[true,11.39]],"glow":["1.000","1.000"],"none":[],"uniforms":"map,uFoot,uFar,uGlow,uTop,uT,uDr,uN,uUp,uDn,uP,uQ,uShine,uCore,uLeaf,uK","mode":"STEADY","nudge":0.54}
-trDs 13s PROBLEMS 1 warning sharper: strips could not be checked
