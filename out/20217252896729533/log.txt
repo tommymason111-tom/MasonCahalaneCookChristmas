@@ -1,0 +1,4 @@
+npcdump 17s heather ok
+npcdump 19s linden ok
+npcdump 20s bracken ok
+npcdump 20s PROBLEMS 1 warning sharper: strips could not be checked

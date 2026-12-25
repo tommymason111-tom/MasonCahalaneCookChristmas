@@ -1,0 +1,2 @@
+fxQ 24s built
+fxQ 46s console gave up on alder.lo.tex
