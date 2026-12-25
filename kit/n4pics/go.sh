@@ -1,0 +1,1 @@
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; f() { o=$1; d=$2; shift 2; TO=${TO:-450} DEV=$d setsid nohup bash $S/far/far.sh nodraw $S/t/n4 "$@" > $S/n4pics/$o.txt 2>&1 & }
