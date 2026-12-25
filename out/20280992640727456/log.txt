@@ -1,0 +1,4 @@
+mums2 13s SAYS sharper: strips could not be checked
+mums2 40s game ended
+mums2 40s talking 0 s, nearest he came to you 9.00 m, in a doorway 0.0 s, frames wrong 0; update 8.1 us a frame, worst 3.60 ms; people: 
+mums2 40s PROBLEMS 1 warning sharper: strips could not be checked
