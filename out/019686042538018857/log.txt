@@ -1,0 +1,11 @@
+Pg1n3a 45s OLD karen:sandybay:hangry: button at 2 s, title 1500 ms, last card at 10239; IN 27376 ms after the last card, 8 there
+Pg1n3a 45s    TITLE: 1502 ms, fair 1467 (ran 1450, stood in line 35; graphics ran 1364, in line 95)
+Pg1n3a 45s    CARDS: 10225 ms, fair 9668 (ran 9271, stood in line 557; graphics ran 5256, in line 1352)
+Pg1n3a 45s    AFTER THE LAST: 27315 ms, fair 20300 (ran 18726, stood in line 7015; graphics ran 15794, in line 15620)
+Pg1n3a 45s    FIRST SECONDS: 3224 ms, fair 2983 (ran 2811, stood in line 241; graphics ran 749, in line 320)
+Pg1n3a 45s    153 shaders; early 
+Pg1n3a 45s    marks: menu-done -3105, models-in -3102, hall -2990, hall-made -2879, hall-hands -2031, hall-up -1578, level -1413, vr-click 7, vr-session 14, hall-all 181, level 4700, go 9718, atlas 12521, spawns 12923, photos 13095, light 15248, warmup 15248, warm-tex 17829, warm-refl 21336, warm-geo 21340, warm-frame 24125, ready 24205, family 24352, in-joan 24360, in-lisa 24987, in-tommy 26300, in-charli 27263, in-paul 28141, in-michael 29025, in-sophie 29441, in-jimmy 30481, photos-late 31258, details 31448, all-in 31462, ready 31463, left-done 34079, walls 34331, sent 34793, rehearsed 37371, vr-frame 37378
+Pg1n3a 45s    choosing: 403 pictures, gap middle 20 1in20 56 worst 164, over 50: 29 over 100: 6; own middle 3.3
+Pg1n3a 45s    lights: 578 pictures, gap middle 35 1in20 112 worst 423, over 50: 191 over 100: 40; own middle 3.4
+Pg1n3a 45s    house: 51 pictures, gap middle 55 1in20 84 worst 93, over 50: 41 over 100: 0; own middle 36.6
+Pg1n3a 45s    own in the house, each half second: 50.1 45.0 36.0 35.6 35.0 33.6
