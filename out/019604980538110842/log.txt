@@ -12,3 +12,10 @@ PPapcold 210s NEW visit 1: menu 445; LET'S GO to PLAY 21712 ms, 8 there, worst g
 PPapcold 228s NEW visit 2: menu 845; LET'S GO to PLAY 10736 ms, 8 there, worst gap on the way 1400; first 3 s: middle 50.0, worst 350
 PPapcold 257s OLD visit 1: menu 696; LET'S GO to PLAY 22977 ms, 8 there, worst gap on the way 1383; first 3 s: middle 50.0, worst 350
 PPapcold 276s OLD visit 2: menu 643; LET'S GO to PLAY 13265 ms, 8 there, worst gap on the way 1800; first 3 s: middle 50.0, worst 333
+PPapcold 303s NEW visit 1: menu 571; LET'S GO to PLAY 20367 ms, 8 there, worst gap on the way 1267; first 3 s: middle 33.3, worst 333
+PPapcold 317s NEW visit 2: menu 448; LET'S GO to PLAY 7918 ms, 8 there, worst gap on the way 900; first 3 s: middle 33.3, worst 317
+PPapcold 317s MIDDLE OLD1: 16841 ms of 16841 14839 14088 22977
+PPapcold 317s MIDDLE NEW1: 20367 ms of 15015 15210 21712 20367
+PPapcold 317s MIDDLE OLD2: 10133 ms of 10133 8082 7843 13265
+PPapcold 317s MIDDLE NEW2: 10394 ms of 10394 8303 10736 7918
+PPapcold 317s PROBLEMS 16 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
