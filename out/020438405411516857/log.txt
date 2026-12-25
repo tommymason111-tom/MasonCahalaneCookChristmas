@@ -1,0 +1,15 @@
+n1b 30s in
+n1b 52s lounge {"eye":[6.45,2.25,0.15],"faces":[[23,45,76],[25,60,84]],"wall":[28,110,184],"floor":[54,130,170],"ceil":[120,144,208],"thing":[30,119,210],"all":[37,122,197],"burnt":0,"black":0.9,"dim":3.9}
+n1b 53s console gave up on tommy.hi.tex
+n1b 57s console gave up on hungsb.lo.tex?v=5f3054be62
+n1b 59s kitchen {"eye":[2.05,2.25,-1.1],"faces":[[37,86,120],[42,85,114]],"wall":[5,120,212],"floor":[75,176,221],"ceil":[145,202,233],"thing":[16,95,228],"all":[6,146,223],"burnt":0.1,"black":7.6,"dim":10.3}
+n1b 66s hall {"eye":[-2.7,2.25,-0.4],"faces":[[41,82,110],[42,87,147]],"wall":[84,167,210],"floor":[76,118,209],"ceil":[127,170,206],"thing":[46,171,207],"all":[82,167,209],"burnt":0,"black":0.6,"dim":1.6}
+n1b 73s corridor {"eye":[0.2,2.25,1.4],"faces":[[68,124,164],[80,155,188]],"wall":[94,217,235],"floor":[37,59,210],"ceil":[82,165,196],"thing":[2,45,232],"all":[43,216,235],"burnt":0,"black":2.1,"dim":2.6}
+n1b 80s bathroom {"eye":[-2.52,2.25,1.51],"faces":[[50,105,137],[45,89,148]],"wall":[77,161,212],"floor":[118,180,216],"ceil":[155,186,198],"thing":[26,196,230],"all":[77,164,213],"burnt":0,"black":0,"dim":1.1}
+n1b 87s redBedroom {"eye":[-6.6,2.25,-3.9],"faces":[[44,107,150],[50,86,129]],"wall":[86,169,211],"floor":[123,155,189],"ceil":[142,186,207],"thing":[87,203,250],"all":[93,176,220],"burnt":0.5,"black":0,"dim":0.3}
+n1b 94s ensuite {"eye":[-3.05,2.25,-3.55],"faces":[[55,115,167],[35,76,109]],"wall":[93,143,197],"floor":[95,163,186],"ceil":[101,179,203],"thing":[36,161,218],"all":[91,146,198],"burnt":0,"black":0.2,"dim":0.8}
+n1b 101s yellowBedroom {"eye":[-6.6,2.25,2.1],"faces":[[156,159,164],[22,55,83]],"wall":[19,137,207],"floor":[88,147,204],"ceil":[8,180,202],"thing":[25,161,223],"all":[20,149,212],"burnt":0,"black":3.5,"dim":8.7}
+n1b 109s dining {"eye":[2.4,2.25,1],"faces":[[54,113,154],[67,115,164]],"wall":[14,152,226],"floor":[125,185,218],"ceil":[142,198,228],"thing":[45,140,239],"all":[18,162,226],"burnt":0.1,"black":2.7,"dim":6.9}
+n1b 109s PROBLEMS 3 warning sharper: strips could not be checked
+   warning gave up on tommy.hi.tex
+   warning gave up on hungsb.lo.tex?v=5f3054be62
