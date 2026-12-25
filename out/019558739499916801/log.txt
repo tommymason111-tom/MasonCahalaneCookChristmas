@@ -1,3 +1,13 @@
-co_oq1 48s {"cx":-267.1,"cz":81.7,"came":4,"cast":8,"xr":true}
-co_oq1 56s FAILED page.evaluate: Target crashed 
-co_oq1 56s PROBLEMS 1 CRASH
+co_oq1 40s {"cx":-267.1,"cz":81.7,"came":4,"cast":8,"xr":true}
+co_oq1 58s stood: 306 pictures; work middle 8.7 1in20 15.3 worst 26; gap middle 10 1in20 17 worst 26; over 20 ms of work: 2
+co_oq1 58s grab: 182 pictures; work middle 8.7 1in20 19.0 worst 28; gap middle 10 1in20 19 worst 28; over 20 ms of work: 5
+co_oq1 58s thrown: 936 pictures; work middle 8.3 1in20 17.4 worst 23; gap middle 9 1in20 17 worst 23; over 20 ms of work: 8
+co_oq1 58s after: 278 pictures; work middle 8.8 1in20 17.1 worst 52; gap middle 9 1in20 17 worst 52; over 20 ms of work: 1
+co_oq1 58s physics alone, ms a step: grab average 0.98 1in100 5.6 worst 7.0; thrown average 0.82 1in100 1.9 worst 3.3; after average 0.75 1in100 2.1 worst 4.0
+co_oq1 58s stood: 267 steps; worst: 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0); most sums 0
+co_oq1 58s grab: 161 steps; worst: 7.0 ms (159 sums, 3 touching, solving 5.3), 5.6 ms (156 sums, 2 touching, solving 3.5), 4.7 ms (159 sums, 3 touching, solving 3.6), 4.3 ms (408 sums, 86 touching, solving 1.6), 4.2 ms (156 sums, 2 touching, solving 3.6); most sums 423
+co_oq1 58s thrown: 787 steps; worst: 3.3 ms (177 sums, 9 touching, solving 2.5), 2.6 ms (201 sums, 17 touching, solving 1.5), 2.6 ms (183 sums, 11 touching, solving 1.5), 2.3 ms (186 sums, 12 touching, solving 1.1), 2.2 ms (201 sums, 17 touching, solving 1.3); most sums 276
+co_oq1 58s after: 236 steps; worst: 4.0 ms (246 sums, 32 touching, solving 0.3), 2.5 ms (234 sums, 28 touching, solving 1.3), 2.1 ms (219 sums, 23 touching, solving 1.2), 2.1 ms (216 sums, 22 touching, solving 1.1), 2.0 ms (183 sums, 11 touching, solving 0.6); most sums 270
+co_oq1 58s nearest two 0.65 m apart, furthest from the middle 0.97
+co_oq1 58s most down at once 3 of the family; most of the others down at once 0
+co_oq1 58s no errors
