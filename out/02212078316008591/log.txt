@@ -1,3 +1,9 @@
 Hs1 3s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
 Hs1 5s SAYS sharper: strips could not be checked
 Hs1 25s IN after 13.4 s, 152 made, null
+Hs1 29s set up: links 157, night 1, xr true
+Hs1 50s round the house: lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road; waited 21 s, links 175 > 182, glass true details true
+Hs1 54s mirror: hall: usual 8.0, slowest 15.8 (no. 44: made 0.0 game 8.4 draw 7.4), 14.4 (no. 61: made 0.0 game 7.7 draw 6.7), 13.5 (no. 2: made 0.0 game 5.9 draw 7.6), after 8.3 on hall
+Hs1 75s the quiet before: warmed done after 21.5 s, links 184 > 201, slowest picture 16.2, over 13.9: 2
+Hs1 80s suit mighty: mighty: usual 5.8, slowest 8.8 (no. 33: made 0.0 game 2.8 draw 6.0), 8.6 (no. 31: made 0.0 game 5.0 draw 3.6), 8.5 (no. 0: made 0.3 game 4.7 draw 3.5), after 5.7; to the end 35.2 (sh 0 pics 0 shapes 0 game 29.5) on mighty
+Hs1 87s suit tinsel: tinsel: usual 8.2, slowest 12.8 (no. 13: made 0.0 game 4.7 draw 8.1), 11.0 (no. 10: made 0.0 game 3.9 draw 7.1), 9.1 (no. 26: made 0.0 game 4.4 draw 4.7), after 5.9 NEW 1  physical,STANDARD,,highp,srgb,; to the end 17.8 (sh 0 pics 0 shapes 0 game 7.7) on tinsel
