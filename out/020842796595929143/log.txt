@@ -1,0 +1,4 @@
+g1p 12s SAYS sharper: strips could not be checked
+g1p 16s in [true,false,"[\"right:MeshStandardMaterial+MeshStandardMaterial\",\"left:MeshStandardMaterial+MeshStandardMaterial\"]"]
+g1p 23s mighty ["mighty",7127,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]
+g1p 32s mighty move ["mighty walk 3.3,0,-12.1 0","mighty fly 3.3,3.8,-16.1 4.5"]

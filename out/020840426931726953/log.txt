@@ -1,0 +1,11 @@
+cd1 40s {"cars":[["captur",-12.1,3.9,0],["ecosport",-3.7,8.56,1.57],["juke",4.7,8.56,1.57],["bmw",10.65,8.56,1.57]]}
+cd1 51s captur f34 draws 186 triangles 636008
+cd1 52s captur tail draws 126 triangles 454520
+cd1 55s captur wheel draws 284 triangles 827047
+cd1 57s ecosport f34 draws 190 triangles 651831
+cd1 59s ecosport tail draws 133 triangles 485796
+cd1 62s ecosport wheel draws 285 triangles 824225
+cd1 63s juke f34 draws 189 triangles 636007
+cd1 66s juke tail draws 131 triangles 461937
+cd1 68s juke wheel draws 287 triangles 817370
+cd1 68s PROBLEMS 1 warning sharper: strips could not be checked
