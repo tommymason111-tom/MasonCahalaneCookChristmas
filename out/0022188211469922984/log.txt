@@ -1,0 +1,2 @@
+fk1 53s FAILED page.waitForFunction: Target crashed 
+fk1 53s PROBLEMS 1 CRASH
