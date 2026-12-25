@@ -1,8 +1,0 @@
-aaq3 37s ready on mighty powers true broke false, loaded in 994 ms, sets 2
-aaq3 41s heli in heli come hp 4.0 off  at 123.7 m, up 31.7 v 20.0 > 8.0 s heli hover hp 4.0 off  at 13.7 m, up 7.2 v 0.6 ready true seats pilot 0.0, doorL 0.0, doorR 0.0, ropeL 7.8, ropeR 7.7; slots 13 draws 11+0 tris 10138 bits 0 crew 0 shots 0 L 1 ends 
-aaq3 50s heli tail heli low hp 4.0 off  at 7.0 m, up 4.1 v 3.3; laser 0.8 s heli low doomed spin hp 3.8 off legL at 9.0 m, up 2.7 v 15.1; slots 26 draws 23+2 tris 12702 bits 1 crew 2 shots 0 L 1 ends 
-aaq3 54s heli bang 0.8 s heli low DONE doomed spin hp 3.8 off legL at 20.1 m, up 1.5 v 15.7; slots 33 draws 29+4 tris 6250 bits 16 crew 2 shots 0 L 0 ends heli:cut
-aaq3 56s jet in 4.0 s jet pass hp 2.0 off  at 10.8 m, up 9.8 v 14.3 nearest 10.8; slots 13 draws 13+0 tris 7120 bits 0 crew 0 shots 2 L 1 ends 
-aaq3 64s jet caught 30.0 s nearest 2.66 palm 2.23 reached undefined grip false held false jet turn hp 2.0 off  at 107.0 m, up 23.3 v 44.0 rope null face 103.99; slots 11 draws 11+0 tris 1604 bits 0 crew 0 shots 0 L 1 ends 
-aaq3 66s jet thrown at heli none
-aaq3 67s no errors
