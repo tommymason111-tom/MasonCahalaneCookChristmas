@@ -1,0 +1,18 @@
+sandybay 72s in xr true
+sandybay 79s time 1 mighty whole true fly:y eyes:y clap:y* bang:no punch:y* lift:no stomp:y* bend:no | walk | showing  | after off nothing (0 before) head 2.25 at 0.1,3.7 ground 0.65 floorY 0.65 own false air walk rise 0.00
+sandybay 84s time 1 tinsel whole true swing:y*3.7 zip:y*7.2 parcel:no12.0 bauble:y*0.4 yank:no dress:no | walk | showing glue: a splat | after off nothing (0 before) head 1.60 at 0.1,-23.6 ground 0.00 floorY 0.00 own false air walk rise 0.00
+sandybay 89s time 1 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.60 at 0.3,-49.9 ground 0.00 floorY 0.00 own false air walk rise 0.00
+sandybay 94s time 1 sunny whole true fly:y throw:y* charge:y beam:y punch:y* lift:no stomp:y* | walk | showing sun hero: flowers | after off nothing (0 before) head 1.60 at 0.3,-49.9 ground 0.00 floorY 0.00 own false air walk rise 0.00
+sandybay 98s time 2 mighty whole true fly:y eyes:y clap:y* bang:no punch:y* lift:no stomp:y* bend:no | walk | showing  | after off nothing (0 before) head 1.60 at 0.3,-49.9 ground 0.00 floorY 0.00 own false air walk rise 0.00
+sandybay 104s time 2 tinsel whole true swing:y*0.9 zip:y*6.4 parcel:no15.3 bauble:y*9.1 yank:no dress:no | walk | showing glue: a splat | after off nothing (0 before) head 3.49 at -0.4,-96.9 ground 1.89 floorY 1.89 own false air walk rise 0.00
+sandybay 106s time 2 FAILED page.evaluate: Target crashed 
+    at step (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_b.js:4:125)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_b.js:10:93)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+sandybay 106s time 2 FAILED page.evaluate: Target crashed 
+    at step (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_b.js:4:125)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/cs_b.js:10:93)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+sandybay 106s PROBLEMS 1 CRASH
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
