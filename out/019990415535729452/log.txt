@@ -1,3 +1,0 @@
-Lw_toroam2 23s toroam2 ok: joan sandybay roam, in 1942 ms; there at once 8; {"me":"joan","SEL":["joan","sandybay","roam"],"mode":"roam","hangryOK":true,"modeOn":null,"ids":"charli jimmy karen lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":true,"ex":"globe mincepie party sugar","det":[1,null],"kids":597,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":168,"tex":350,"geo":493,"obj":""}
-Lw_toroam2 24s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
