@@ -7,6 +7,7 @@
 //   near                         it's being shown
 //   inside(x, z, m)              are you in the room (or its porch)? m: how much past its walls still counts
 //   push(at, r, lo)              keeps you in the room, out of its walls, tables, bars and stools; bounce(p, v, r) the same for what's thrown
+//   keep(p, v, r, from)          anything flying, in there or outside: never through the walls, the windows or the roof, however fast it's going (clubshell.js). park.js's bounce() asks
 //   top(x, z, y)                 the highest thing at x, z no higher than y (a table, a bar, a seat, the floor), for things to land on
 //   pool                         the pool table's balls and cue (clubpool.js), while it's here
 //   work(on)                     shows or hides what a drink's made with (the fridge's doors, the blender, the shaker, the scoop): someone else has working ones
@@ -18,6 +19,7 @@
 import * as THREE from 'three';
 import { CLUB } from './clubspec.js';
 import { DOORS, seeThrough } from './park_builds.js';
+import { shell, side, clear } from './clubshell.js';
 import { ClubPool } from './clubpool.js';
 import { canAstc } from '../famtex.js';
 import { step } from '../pace.js';
@@ -96,10 +98,11 @@ async function shape(F, r) {      // (a bit at a time: you're driving up to it)
 }
 
 // ---------------------------------------------------------------- it
+const H = { t: 0, nx: 0, ny: 0, nz: 0, inn: false, top: false, flat: false }, Q = { a: 0, y: 0, b: 0 }, ME = new THREE.Vector3();      // (keep())
 const facing = (p, nx, nz) => { p.nx = nx; p.nz = nz; return true; };      // (out(): which way what it was in faces)
 export class ClubInside {
   constructor(root, spec = CLUB) {
-    this.near = false; this.state = 'away'; this.pool = null; this.gen = 0; this.pieces = []; this.t = 0; this.again = 0; const g = this.group = new THREE.Group(); g.name = 'the clubhouse, inside'; g.position.set(spec.x, 0, spec.z); g.rotation.y = spec.ry; g.updateMatrixWorld(true); g.matrixAutoUpdate = false; g.visible = false; g.userData.live = g.userData.park = true; root.add(g);
+    this.near = false; this.state = 'away'; this.was = new WeakMap(); this.n = 0; this.dt = 0; this.x = this.z = 1e9; this.pool = null; this.gen = 0; this.pieces = []; this.t = 0; this.again = 0; const g = this.group = new THREE.Group(); g.name = 'the clubhouse, inside'; g.position.set(spec.x, 0, spec.z); g.rotation.y = spec.ry; g.updateMatrixWorld(true); g.matrixAutoUpdate = false; g.visible = false; g.userData.live = g.userData.park = true; root.add(g);
     this.things = SOLIDS.map(([x, z, w, d, ry, y1, y0]) => ({ x, z, hw: w / 2, hd: d / 2, c: Math.cos(ry), s: Math.sin(ry), ry, r: Math.hypot(w, d) / 2, y1, y0 }));
   }
   local(x, z) { x -= CLUB.x; z -= CLUB.z; return [x * C - z * N, x * N + z * C]; }
@@ -107,7 +110,7 @@ export class ClubInside {
   inside(x, z) { const [a, b] = this.local(x, z), m = 0.1; return (a > BACK - m && a < R.x1 + m && b > R.z0 - m && b < R.z1 + m) || (a >= R.x1 && a < P.x1 + m && b > P.z0 - m && b < P.z1 + m) || (a >= P.x1 && a < D.x + 0.2 && Math.abs(b - D.z) < D.w / 2 && !!DOORS.length && DOORS[0].open > 0.3); }      // (the doorway's in while the doors are open. Shut, you're outside them)
   // (soon: how much further off it's sent for when you're coming at it fast. It's a second's work, done a bit a picture)
   update(dt, x, z, soon = 0) {
-    this.t += dt; const [a, b] = this.local(x, z), d = Math.hypot(Math.max(0, R.x0 - a, a - P.x1), Math.max(0, R.z0 - b, b - R.z1)), here = a > 12.6 || this.inside(x, z);      // (you only see in from the front)
+    this.t += dt; this.dt = dt; this.n++; this.x = x; this.z = z; const [a, b] = this.local(x, z), d = Math.hypot(Math.max(0, R.x0 - a, a - P.x1), Math.max(0, R.z0 - b, b - R.z1)), here = a > 12.6 || this.inside(x, z);      // (you only see in from the front)
     if (this.state === 'away' && d < FETCH + Math.min(60, soon) && this.t > this.again) this.fetch(); else if (this.state === 'here' && d > FORGET) this.forget();
     const on = this.near = this.state === 'here' && here && d < SHOW + (this.near ? 4 : 0); if (this.group.visible !== on) this.group.visible = on; if (this.clear !== on) seeThrough(this.clear = on); if (!on) return;
     for (const q of this.pieces) { const B = q.box, e = Math.hypot(Math.max(0, B.min.x - a, a - B.max.x), Math.max(0, B.min.z - b, b - B.max.z)), f = q.near && (!q.far || e < q.fine + (q.lv === 0 ? 1.5 : 0)) ? 0 : 1; if (f === q.lv) continue; q.lv = f; if (q.near) q.near.visible = f === 0 && !q.off; if (q.far) q.far.visible = f === 1 && !q.off; }
@@ -150,6 +153,21 @@ export class ClubInside {
     for (const q of this.things) { if (!(q.y1 > 1.6) || y > q.y1 || y < q.y0) continue; const deep = q.hw > 0.5 ? 0.4 : 0; let t0 = 0, t1 = 1; for (let i = 0; i < 2; i++) { const s = (e, f) => i ? (e - q.x) * q.s + (f - q.z) * q.c : (e - q.x) * q.c - (f - q.z) * q.s, h = i ? q.hd : q.hw, p = s(a, b), d = s(u, v) - p; if (Math.abs(d) < 1e-9) { if (Math.abs(p) > h) t1 = -1; continue; } const m = (-h - p) / d, n = (h - p) / d; t0 = Math.max(t0, Math.min(m, n)); t1 = Math.min(t1, Math.max(m, n)); }      // (deep: the tall fridge, whose doors open: you can put your head in it)
       if (t0 < t1) return (1 - t0) * Math.hypot(u - a, v - b) > deep ? 2 : 1; } return 0; }
   bounce(q, v, r) { const [a, b] = this.local(q.x, q.z), p = { a, b, nx: 0, nz: 0 }; if (!this.out(p, r, q.y)) return false; q.x = CLUB.x + p.a * C + p.b * N; q.z = CLUB.z - p.a * N + p.b * C; const nx = p.nx * C + p.nz * N, nz = -p.nx * N + p.nz * C, n = v.x * nx + v.z * nz; if (n < 0) { v.x -= nx * n * 1.4; v.z -= nz * n * 1.4; } return true; }
+  // whatever's flying about near the place, on its own side of the walls. from: where it was a picture ago; left out, it's remembered (p's always the same one for the same thing). 0: the clubhouse has nothing to say about it; 1: it's in there,
+  // or up on the roof; 2: and it hit something. (Up there it slides down off the front. The flat bit behind's no place to be left: it bounces over the top and slides down with the rest)
+  keep(p, v, r, from = null) { const X = p.x - CLUB.x, Z = p.z - CLUB.z; if (X * X + Z * Z > 500) return 0; let M = null, hit = false;
+    if (!from) { M = this.was.get(p); if (!M) this.was.set(p, M = { x: 0, y: 0, z: 0, n: -9 }); if (M.n >= this.n - 1) from = M; else if (p.isVector3 && Math.hypot(p.x - this.x, p.z - this.z) < 1.6) from = ME.set(this.x, p.y, this.z); else from = ME.set(p.x - v.x * this.dt, p.y - v.y * this.dt, p.z - v.z * this.dt); }      // (just let go of: from you, not from wherever your arm had got to. Or just set going: from where it must have been)
+    const u = from.x - CLUB.x, w = from.z - CLUB.z, a0 = u * C - w * N, b0 = u * N + w * C, y0 = from.y; Q.a = X * C - Z * N; Q.b = X * N + Z * C; Q.y = p.y; const du = Q.a - a0, dv = Q.y - y0, dw = Q.b - b0, l = Math.hypot(du, dv, dw), was = l < 5 ? side(a0, y0, b0) : 0;      // (was: which side of the walls that was. 0: no telling. Further than that in one picture, it's been put there)
+    if (was && shell(a0, y0, b0, du, dv, dw, H, false)) { const t = Math.max(0, H.t - 0.004 / (l || 1)), o = H.top ? r : Math.min(r, 0.05); Q.a = a0 + du * t + H.nx * o; Q.y = y0 + dv * t + H.ny * o; Q.b = b0 + dw * t + H.nz * o; this.off(v, 0); hit = true; }
+    let on = side(Q.a, Q.y, Q.b); if (on < 1) { H.flat = false; if (clear(Q, r, H)) { if (side(Q.a, Q.y, Q.b) === 0) clear(Q, r, H); if (H.top) { on = 1; if (H.flat) { v.y = Math.max(v.y, 6.4); const k = Math.max(0, 4.6 - v.x * C + v.z * N); v.x += k * C; v.z -= k * N; } } this.off(v, 0.25); hit = true; } else if (on < 0) on = Q.y > 3.3 ? 1 : 0; }
+    if (hit) { p.x = CLUB.x + Q.a * C + Q.b * N; p.y = Q.y; p.z = CLUB.z - Q.a * N + Q.b * C; }
+    if (on > 0 && side(Q.a, Q.y, Q.b) > 0) { if (this.bounce(p, v, r)) hit = true; const top = this.roof(p.x, p.z) - r * 0.5; if (p.y > top) { p.y = top; if (v.y > 0) v.y *= -0.3; hit = true; } }
+    if (was && hit) { const x = p.x - CLUB.x, z = p.z - CLUB.z, a = x * C - z * N, b = x * N + z * C, now = side(a, p.y, b); if (now !== was && (!now || shell(a0, y0, b0, a - a0, p.y - y0, b - b0, H, false))) { p.x = CLUB.x + a0 * C + b0 * N; p.y = y0; p.z = CLUB.z - a0 * N + b0 * C; } }      // (squeezed through by a table, or in a corner: back where it was)
+    if (M) { M.x = p.x; M.y = p.y; M.z = p.z; M.n = this.n; } return on > 0 ? hit ? 2 : 1 : hit ? 3 : 0; }
+  // is that really in the room, and not up on its roof? (inside() only looks down on it)
+  within(p) { const X = p.x - CLUB.x, Z = p.z - CLUB.z; return side(X * C - Z * N, p.y, X * N + Z * C) === 1; }
+  // back off whatever it met (H): soft: how much of a bounce
+  off(v, soft) { const x = H.nx * C + H.nz * N, z = -H.nx * N + H.nz * C, n = v.x * x + v.y * H.ny + v.z * z, k = n * (H.top ? 1.02 : 1.4 - soft); if (n < 0) { v.x -= x * k; v.y -= H.ny * k; v.z -= z * k; } }
   top(x, z, y = 9) { const X = x - CLUB.x, Z = z - CLUB.z, a = X * C - Z * N, b = X * N + Z * C, L = this.things; let h = R.floor; for (let i = 0; i < L.length; i++) { const q = L[i]; if (q.y1 <= h || q.y1 > y) continue; const dx = a - q.x, dz = b - q.z; if (Math.abs(dx * q.c - dz * q.s) < q.hw && Math.abs(dx * q.s + dz * q.c) < q.hd) h = q.y1; } return h; }
   // its chairs and stools, to sit on (as main.js has them), once it's here: how high each cushion really is over the floor, and how far in front of you it stops (both measured off the shapes themselves), and a stool's rail, to put your feet on (seating.js)
   seats() { return this.state !== 'here' ? NONE : this.chairs || (this.chairs = SEATS.map(([x, z, yaw, h], i) => ({ front: h < 0.43 ? 0.17 : h === 0.445 ? 0.14 : 0.215, rung: h > 0.7 ? RAIL : null, x: CLUB.x + x * C + z * N, z: CLUB.z - x * N + z * C, yaw: yaw + CLUB.ry, h, id: 'club' + i }))); }
