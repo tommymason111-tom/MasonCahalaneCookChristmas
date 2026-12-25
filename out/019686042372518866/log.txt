@@ -20,3 +20,14 @@ Pg1n3b 122s    choosing: 254 pictures, gap middle 37 1in20 105 worst 257, over 5
 Pg1n3b 122s    lights: 719 pictures, gap middle 45 1in20 138 worst 552, over 50: 313 over 100: 85; own middle 5.3
 Pg1n3b 122s    house: 34 pictures, gap middle 89 1in20 126 worst 130, over 50: 34 over 100: 7; own middle 59.6
 Pg1n3b 122s    own in the house, each half second: 65.1 63.2 64.2 62.7 59.1 45.9
+Pg1n3b 191s NEW karen:sandybay:hangry: button at 3 s, title 1500 ms, last card at 11736; IN 48442 ms after the last card, 8 there
+Pg1n3b 191s    TITLE: 1502 ms, fair 857 (ran 836, stood in line 645; graphics ran 850, in line 826)
+Pg1n3b 191s    CARDS: 11664 ms, fair 7665 (ran 7100, stood in line 3999; graphics ran 5805, in line 5466)
+Pg1n3b 191s    AFTER THE LAST: 48412 ms, fair 31824 (ran 29705, stood in line 16588; graphics ran 23897, in line 23311)
+Pg1n3b 191s    FIRST SECONDS: 3425 ms, fair 2399 (ran 2293, stood in line 1026; graphics ran 424, in line 906)
+Pg1n3b 191s    160 shaders; early 92
+Pg1n3b 191s    marks: menu-done -4947, models-in -4942, hall -4725, hall-made -4449, level -3138, hall-hands -2841, hall-up -1745, vr-click 28, vr-session 61, hall-all 368, go 11015, atlas 16449, spawns 16872, photos 17274, light 22615, warmup 22616, family-ahead 22619, details 22686, warm-tex 35739, warm-refl 42348, warm-geo 42895, warm-frame 45987, made 46048, waiting 46048, chosen 46048, family 46059, in-joan 46076, in-lisa 46169, in-tommy 46182, in-charli 48575, in-paul 48583, in-michael 48690, in-sophie 48698, in-jimmy 48702, photos-late 48961, all-in 49179, ready 49183, ready 49206, left-done 49643, walls 51895, sent 55038, nearly 59771, rehearsed 59771, vr-frame 59784
+Pg1n3b 191s    choosing: 265 pictures, gap middle 37 1in20 93 worst 243, over 50: 76 over 100: 13; own middle 7.5
+Pg1n3b 191s    lights: 816 pictures, gap middle 47 1in20 140 worst 448, over 50: 372 over 100: 103; own middle 6.0
+Pg1n3b 191s    house: 24 pictures, gap middle 139 1in20 164 worst 164, over 50: 24 over 100: 22; own middle 84.6
+Pg1n3b 191s    own in the house, each half second: 114.0 78.8 86.1 98.5 85.6 72.0
