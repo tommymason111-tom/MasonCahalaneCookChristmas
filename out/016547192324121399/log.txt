@@ -29,3 +29,8 @@ over_sandybay_pc 57s jolt tall [0.34,-232.1,102.11,-231.76,102.08,"jump 0.57","f
 over_sandybay_pc 57s tall worst {"side":0.338,"up":0.11,"at":["-7.2","-5.3","0.00","0.00","-0.110"],"sat":["-231.76","102.08","0.57","0.00","at a club 2.32"]}
 over_sandybay_pc 58s indoors: jumps 80 highest 0.74 pictures 2850 with your eyes through a ceiling or a lintel 6
 over_sandybay_pc 58s roof worst {"side":0.05,"up":0.099,"at":["-4.1","-3.7","0.00","0.65","-0.099"],"sat":["-4.01","1.96","0.00","0.65","indoors"]}
+over_sandybay_pc 66s random walks 252 jumps 958 stuck 0 ended up stood on a table 0
+over_sandybay_pc 66s jolt random [0.24,-273.57,180.77,-273.79,180.86,"jump 0.65","floor 0.00","random 61","","",[["club","",1.75,0.17],["club","",3.3,0.2]]]
+over_sandybay_pc 66s random worst {"side":0.245,"up":0.138,"at":["-52.3","57.6","0.00","-0.96","-0.138"],"sat":["-273.79","180.86","0.65","0.00","random 61"]}
+over_sandybay_pc 66s finished over,on,tall,roof,random,tallwalk,dbg,spot
+over_sandybay_pc 66s no errors
