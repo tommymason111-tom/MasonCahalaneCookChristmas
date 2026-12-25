@@ -1,5 +1,0 @@
-H2_sb 10s console sharper: strips could not be checked
-H2_sb 11s ["the front door","high",1.71,"hand off it",0,"lit","door","opened"]
-H2_sb 11s ["stand",9,null]
-H2_sb 11s NOT ["the tree's switch","NOT anywhere to stand"]
-H2_sb 11s PROBLEMS 1 warning sharper: strips could not be checked
