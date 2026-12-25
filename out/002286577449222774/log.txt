@@ -3,3 +3,6 @@ A1a 24s new in 148 shaders, quality medium, headset true, version 2.128.0
 A1a 24s new opened after 23.8 s
 A1a 44s new FIRST 20 s, turning pictures 741 usual 12.1 one in 20 26.1 one in 100 34.3 worst 83 67 65 over 13.9 39.0% over 25 49 | gaps one in 100 86.7 worst 117
 A1a 64s new GARDEN 20 s, turning pictures 1053 usual 7.5 one in 20 15.7 one in 100 22.6 worst 41 35 28 over 13.9 8.8% over 25 5 | gaps one in 100 58.3 worst 112
+A1a 104s new SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 3 pictures 2116 usual 7.9 one in 20 13.7 one in 100 17.9 worst 50 28 26 over 13.9 4.3% over 25 3 | gaps one in 100 41.5 worst 110
+A1a 125s old in 150 shaders, quality medium, headset true, version 2.128.0
+A1a 125s old opened after 20.2 s

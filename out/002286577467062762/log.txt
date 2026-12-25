@@ -1,1 +1,4 @@
 A1v 16s SAYS sharper: strips could not be checked
+A1v 68s new mighty (ready, 535 pictures in): {"in it":"0.10 s 1 pics","all of it":"0.10 s 1 pics"} | snow (not begun, 1401 pictures in): {"in it":"0.02 s 1 pics","all of it":"3.22 s 131 pics"} | 1531 pictures, 43 a second, usual 11.0
+A1v 118s old mighty (not begun, 598 pictures in): {"in it":"0.02 s 1 pics","all of it":"3.33 s 129 pics"} | snow (ready, 1521 pictures in): {"in it":"0.02 s 1 pics","all of it":"0.02 s 1 pics"} | 1521 pictures, 47 a second, usual 9.1
+A1v 118s PROBLEMS 1 warning sharper: strips could not be checked
