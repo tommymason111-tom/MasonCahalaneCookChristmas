@@ -459,3 +459,15 @@ fe_b 158s shirley 3 pour | Open the tall fridge |  hand |
 fe_b 158s shirley 3 pour | Pick up the ginger ale |  hand |  
 fe_b 159s shirley 3 pour | Open the tall fridge |  hand |  
 fe_b 159s shirley EASY {"made":false,"secs":87,"cubes":0,"held":[null,null],"worst":33.6}
+fe_b 160s latte 0 brew | Get a tall latte glass |  hand |  
+fe_b 162s latte 0 brew | Stand it under the left-hand spout |  hand | glass 
+fe_b 162s latte 0  | Here it comes... | auto  |  (waiting)
+fe_b 164s latte 0 brew |  | auto hand |  (waiting)
+fe_b 164s latte 0 brew | Pick up the coffee | auto hand |  (waiting)
+fe_b 170s latte STUCK {"i":0,"k":"brew","t":"Pick up the coffee","a":"auto","h":"hand","held":null,"w":1,"on":false,"jt":9,"it":true,"mw":0,"k2":0}
+fe_b 171s latte EASY {"made":false,"secs":15,"cubes":0,"held":[null,null],"worst":17.1}
+fe_b 171s PROBLEMS 5 warning sharper: strips could not be checked
+   daiquiri not made the easy way
+   sunrise not made the easy way
+   shirley not made the easy way
+   latte not made the easy way
