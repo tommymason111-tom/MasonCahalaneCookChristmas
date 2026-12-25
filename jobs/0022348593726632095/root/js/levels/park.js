@@ -221,7 +221,7 @@ export class Park {
   // ---- what's in front of you, and how finely
   look(x, z, fx, fz, all) { const it = this.lay(x, z, fx, fz, all); while (!it.next().done); }
   *lay(x, z, fx, fz, all, C = 0.3) {
-    const wide = C !== 0.3, l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const ST = this.stats; ST.homes = ST.things = 0; const BL = []; for (const r of this.rows.values()) r.list.length = 0; for (const m of this.many.values()) m.list.length = 0; const plates = [];
+    const wide = C < 0.299, l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const ST = this.stats; ST.homes = ST.things = 0; const BL = []; for (const r of this.rows.values()) r.list.length = 0; for (const m of this.many.values()) m.list.length = 0; const plates = [];
     // (in view: within about 72 degrees of straight ahead, with its own size and the bit you can turn before the next look allowed for; looking well up or down, all round, but only what's fairly near behind you)
     const seen = (dx, dz, r) => { const d = Math.hypot(dx, dz); return all ? d < 70 || dx * fx + dz * fz > -0.25 * d : dx * fx + dz * fz > C * d - r * 1.1 - 1.5; }, D = this.dyed; if (D) for (const m of Object.values(D)) m.list.length = 0;
     const homes = (L, lim) => { for (const h of L) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > lim || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;

@@ -1,0 +1,1 @@
+{"id": "0022348593726632095", "root": "/dev/shm/pair", "script": "thg/sm_edge.js", "args": ["ed3s", "sandybay", "240", "front,park"], "TO": 230, "env": {"OLD": "new", "DEV": "quest"}}
