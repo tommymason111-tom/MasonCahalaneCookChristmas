@@ -1,7 +1,7 @@
 // t_glue.js LABEL place parts pics(0/1) : the little tube in the drawer, on a phone, a computer or the pretend headset
 const L = require('./jc_lib.js');
 module.exports = async (o) => { const [LAB = 'g', place = 'sandybay', parts = 'tube,things,folk,shake', pics = '1'] = o.args || [], log = o.log, pg = await L.open(o, { place, mode: 'roam', me: 'tommy' }), vr = process.env.DEV === 'quest';
-  const shot = async (n, W = 480) => { if (pics !== '1') return; try { L.save(`glue_${LAB}_${n}`, await pg.evaluate((W) => J.pic(W), W)); } catch (e) { log('no pic ' + n + ' ' + e.message.slice(0, 120)); } };
+  const shot = async (n, W = 480) => { if (pics !== '1') return; try { L.save(`glue_${LAB}_${n}`, (await pg.evaluate((W) => J.pic(W), W)).u); } catch (e) { log('no pic ' + n + ' ' + e.message.slice(0, 120)); } };
   const ev = async (n, f, a) => { const r = await pg.evaluate(f, a); log(n + ' ' + JSON.stringify(r)); return r; };
   await pg.evaluate(async () => { window.Gt = async () => { for (let i = 0; i < 900 && !(XM.game.extras && XM.game.extras.by.glue && XM.game.extras.by.glue.live); i++) await J.run(0.2); return XM.game.extras && XM.game.extras.by.glue; }; });
   await ev('live', async () => { const A = window.A = await Gt(); if (!A) return 'no glue at all'; const d = A.S && A.S.d; return { live: A.live, drawer: d && d.name, at: A.mesh && A.mesh.position.toArray().map(v => +v.toFixed(2)), vis: A.mesh.visible, held: A.e.heldBy === A.shut, tris: A.mesh.geometry.index.count / 3, size: A.e.size, coats: A.coats.size }; });
