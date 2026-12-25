@@ -1,3 +1,5 @@
 mpaiphone 22s SAYS sharper: strips could not be checked
 mpaiphone 27s ready {"secs":14,"spot":{"x":7.649999999999999,"z":-3.75,"y":0.66},"at":{"x":6.116249999999999,"y":1.1,"z":-1},"tree":{"x":8.402499999999998,"z":-4.265},"found":21,"sofas":2,"S0":"[1,1,null,null,null,null,0.05,0,\"mine,canReach,canReachVR\",false,false,false,false,null]"}
 mpaiphone 27s eat [2,"small",0.30135368004154045,1.1900621936344402]
+mpaiphone 41s FAILED u.split is not a function
+mpaiphone 41s PROBLEMS 1 warning sharper: strips could not be checked
