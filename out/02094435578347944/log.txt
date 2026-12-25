@@ -1,0 +1,6 @@
+k8 28s karen:tewkes:hangry (got ready: sandybay): IN after 15.6 s, 8 there; 189 shaders
+k8 28s    bulbs: 0:0 2846:0.29 2976:0.3 3074:0.42 3971:0.6 12913:0.81 12947:0.85 13044:0.95 15137:1
+k8 28s    CARD-play -5553 | CARD-karen -3868 | atlas -3203 | spawns -3014 | photos -2872 | CARD-tewkes -2187 | changed -2019 | put-away -2005 | cleared -1795 | begun -1795 | files -1065 | level -1036 | CARD-hangry -540 | go -358 | atlas 2858 | spawns 2948 | photos 3026 | light 3905 | warmup 3906 | family-ahead 3907 | details 3907 | compiled 10861 | linked 11225 | warm-tex 11226 | warm-refl 12086 | warm-geo 12086 | warm-frame 12873 | made 12882 | waiting 12883 | chosen 12883 | family 12884 | in-joan 12884 | in-lisa 12887 | in-tommy 12889 | in-charli 12897 | in-paul 12898 | in-michael 12899 | in-sophie 12900 | in-jimmy 12902 | photos-late 12914 | all-in 12969 | ready 12970 | ready 12977 | left-done 13032 | walls 13146 | sent 13655 | nearly 15267 | rehearsed 15268 | vr-frame 15273
+k8 31s    3 s later: 8 there, all in: true
+k8 31s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
