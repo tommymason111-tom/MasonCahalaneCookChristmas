@@ -1,0 +1,2 @@
+n4lag7 10s SAYS sharper: strips could not be checked
+n4lag7 29s there [ true, 4, 168, 'function' ]
