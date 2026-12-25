@@ -1,0 +1,2 @@
+j_car 30s ready true cops true in 12283 ms
+j_car 34s {"road":242,"new":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":null,"flat":0,"hit":false}}

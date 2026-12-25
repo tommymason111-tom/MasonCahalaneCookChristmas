@@ -1,1 +1,3 @@
 j_getoutq 43s {"on":true,"have":6,"op":1}
+j_getoutq 58s saved
+j_getoutq 58s PROBLEMS 1 warning sharper: strips could not be checked
