@@ -1,0 +1,2 @@
+seemodes 16s {"tag":"hangry sandybay","mode":"","dream":true,"car":"pc-car-3","shown":1,"whole":1,"frames":155,"batches":3,"geoms":380,"tex":241}
+seemodes 32s {"tag":"fling sandybay","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":212,"batches":3,"geoms":352,"tex":190,"changed":true}
