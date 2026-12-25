@@ -1,0 +1,3 @@
+pc 11s SAYS sharper: strips could not be checked
+pc 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":10052}
+pc 35s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
