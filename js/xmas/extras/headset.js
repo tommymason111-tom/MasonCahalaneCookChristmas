@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { Held } from './held.js';
 import { noise } from './noises.js';
 import { visor, controllers, sheet, EYE, LENS, LENSZ } from './headset_shapes.js';
+import { made } from '../made.js';
 
 // [x, the top it's on, z, the way it looks]. The chair by the lounge door at Sandy Bay; the wicker one by the tree at Tewkes Road. (Nobody sits on it while it's there: its place in life.js's seats is taken)
 export const SPOT = { sandybay: [5.2, 1.165, 1.77, 2.25], tewkes: [-4.6, 0.555, -2.3, 2.33] };
@@ -24,13 +25,13 @@ export default class Headset {
   put(on) { const e = this.held.e, l = this.g.room.loose, L = this.held.L; this.gone = !on; if (on) l.push(e); else { this.stop(); this.held.home(); for (const a of [l, L.list]) { const i = a.indexOf(e); if (i >= 0) a.splice(i, 1); } this.seat(false); } L.refresh(); this.mesh.visible = this.pair.visible = on; }
   async load() {
     const g = this.g, s = SPOT[g.room.placeId]; if (!s || !this.roam || !this.E.o.loose) return; this.made = true;
-    const T = this.tex = new THREE.CanvasTexture(sheet()); T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 4; const mat = this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: T, roughness: 0.46, metalness: 0.02 });
-    const m = this.mesh = new THREE.Mesh(await visor(), mat); m.castShadow = m.receiveShadow = true;
+    const M = await made('headset'); if (this.E.dead) return; const T = this.tex = (M && M.picture('sheet')) || new THREE.CanvasTexture(sheet()); T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 4; const mat = this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: T, roughness: 0.46, metalness: 0.02 });
+    const m = this.mesh = new THREE.Mesh(M ? await M.shape('visor') : await visor(), mat); m.castShadow = m.receiveShadow = true;
     // the light in its lenses: a disc behind each, brighter in the middle, and only there while it's lit
     { const P = [], C = [], I = [], n = 20; for (const x of [-EYE, EYE]) { const o = P.length / 3; P.push(x, 0.003, LENSZ + 0.0022); C.push(0.36, 0.60, 1.0); for (let i = 0; i < n; i++) { const a = i / n * 6.2832; P.push(x + Math.cos(a) * LENS, 0.003 + Math.sin(a) * LENS, LENSZ + 0.0008); C.push(0.02, 0.06, 0.16); } for (let i = 0; i < n; i++) I.push(o, o + 1 + i, o + 1 + (i + 1) % n); } const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); b.setIndex(I);
       const w = this.glow = new THREE.Mesh(b, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false })); w.renderOrder = 5; w.name = 'headset light'; m.add(w); }
     // its controllers, left beside it
-    { const [r, l] = await controllers(), f = this.pair = new THREE.Group(); f.name = 'headset controllers'; const mk = (geo, x, z, ry) => { const c = new THREE.Mesh(geo, mat); c.position.set(x, 0, z); c.rotation.y = ry; c.castShadow = c.receiveShadow = true; f.add(c); }; mk(r, 0.150, 0.030, -0.35); mk(l, -0.152, 0.052, 0.55); f.position.set(s[0], s[1], s[2]); f.rotation.y = s[3]; f.userData.live = true; g.scene.add(f); }
+    { const [r, l] = M ? [await M.shape('right'), await M.shape('left')] : await controllers(), f = this.pair = new THREE.Group(); f.name = 'headset controllers'; const mk = (geo, x, z, ry) => { const c = new THREE.Mesh(geo, mat); c.position.set(x, 0, z); c.rotation.y = ry; c.castShadow = c.receiveShadow = true; f.add(c); }; mk(r, 0.150, 0.030, -0.35); mk(l, -0.152, 0.052, 0.55); f.position.set(s[0], s[1], s[2]); f.rotation.y = s[3]; f.userData.live = true; g.scene.add(f); }
     // (sat on its bottom edge, tipped back a bit onto its strap, the front of it to the room: -Z is the way it looks, and s[3] is which way +Z would)
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s[3] + Math.PI, 0)).multiply(_q.setFromAxisAngle(V(1, 0, 0), 0.10)), at = _a.set(0, LOW + 0.0045, 0.035).applyAxisAngle(UP, s[3]).add(_b.set(s[0], s[1], s[2])).toArray();
     this.held = new Visor(this.E, { name: 'Tommy\'s headset', mesh: m, mass: 0.5, at, quat: q, lean: 0, curl: { thumb: 0.42, index: 0.52, middle: 0.55, ring: 0.58, pinky: 0.62 }, word: () => (this.state === 'off' ? 'PUT IT ON' : ''), go: () => this.wear(), took: (h) => this.took(h), left: () => this.left() });

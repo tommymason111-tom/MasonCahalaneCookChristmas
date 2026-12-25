@@ -38,8 +38,9 @@ let quiet = 0, other = 0; export const hushCarols = (secs, hero = false) => { co
 
 // ---------------------------------------------------------------- what it's played on
 const ROUND = 100, LEN = 16384;      // (exactly a hundred times round, so it loops without a join: 3.01 and a half come out whole as well)
-const wave = (ctx, parts) => { const b = ctx.createBuffer(1, LEN, ctx.sampleRate), d = b.getChannelData(0); for (const [mul, a] of parts) { const w = 2 * Math.PI * Math.round(mul * ROUND) / LEN, k = 2 * Math.cos(w); let s1 = 0, s2 = -Math.sin(w); for (let i = 0; i < LEN; i++) { d[i] += a * s1; const s = k * s1 - s2; s2 = s1; s1 = s; } } return b; };
-const hit = (ctx, secs, f) => { const n = Math.ceil(secs * ctx.sampleRate), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let was = 0; for (let i = 0; i < n; i++) { const r = Math.random() * 2 - 1; d[i] = f(i / ctx.sampleRate, r - was) * Math.min(1, i / 40) * Math.min(1, (n - i) / 200); was = r; } return b; };
+// (each is made a bit at a time: every yield is somewhere it can stop for the next picture)
+const wave = function* (ctx, parts) { const b = ctx.createBuffer(1, LEN, ctx.sampleRate), d = b.getChannelData(0); for (const [mul, a] of parts) { const w = 2 * Math.PI * Math.round(mul * ROUND) / LEN, k = 2 * Math.cos(w); let s1 = 0, s2 = -Math.sin(w); for (let i = 0; i < LEN; i++) { if (!(i & 4095)) yield; d[i] += a * s1; const s = k * s1 - s2; s2 = s1; s1 = s; } } return b; };
+const hit = function* (ctx, secs, f) { const n = Math.ceil(secs * ctx.sampleRate), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let was = 0; for (let i = 0; i < n; i++) { if (!(i & 511)) yield; const r = Math.random() * 2 - 1; d[i] = f(i / ctx.sampleRate, r - was) * Math.min(1, i / 40) * Math.min(1, (n - i) / 200); was = r; } return b; };
 const TAU = Math.PI * 2, TRI = 8 / (Math.PI * Math.PI);
 const KIT = {
   bell: (c) => wave(c, [[1, 1], [2, 0.35], [3.01, 0.12 * TRI], [9.03, -0.12 * TRI / 9], [15.05, 0.12 * TRI / 25], [0.5, 0.25]]),      // (a music box: a bright bell with a soft low note under it)
@@ -67,8 +68,8 @@ export class Carols {
     if (loop) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + secs); s.start(t); s.stop(t + secs + 0.05); } else { g.gain.value = vol; s.start(t); }
     this.live.add(n); s.onended = () => { this.live.delete(n); s.disconnect(); g.disconnect(); };
   }
-  // (one: only one of them made just now, and nothing back till they all are. All four held up the first picture of the headset's hallway)
-  has(c, one = false) { const K = this.kit && this.kit.ctx === c.ctx ? this.kit : (this.kit = { ctx: c.ctx, f0: ROUND * c.ctx.sampleRate / LEN, todo: Object.keys(KIT) }); while (K.todo.length) { const k = K.todo.shift(); K[k] = KIT[k](c.ctx); if (one) return null; } return K; }
+  // (one: only a thousandth of a second of it just now, and nothing back till they're all made. All four held up the first picture of the headset's hallway, and even one at a time each was a late one)
+  has(c, one = false) { const K = this.kit && this.kit.ctx === c.ctx ? this.kit : (this.kit = { ctx: c.ctx, f0: ROUND * c.ctx.sampleRate / LEN, todo: Object.keys(KIT) }); const t0 = one ? performance.now() : 0; while (K.todo.length) { const k = K.todo[0], r = (K.job || (K.job = KIT[k](c.ctx))).next(); if (r.done) { K[k] = r.value; K.job = null; K.todo.shift(); } if (one && performance.now() - t0 > 1) return null; } return K; }
   rate(m) { return 440 * Math.pow(2, (m - 69) / 12) * (1 + (rush.beat - 1) * 0.5) / this.kit.f0; }
   bell(c, m, t, secs, vol = 1, o) { this.sound(c, this.kit.bell, this.rate(m), t, this.vol * vol, secs, o); }
   pluck(c, m, t, secs, vol, o) { this.sound(c, this.kit.pluck, this.rate(m), t, this.vol * vol, secs, { attack: 0.006, ...o }); }

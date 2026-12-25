@@ -16,8 +16,10 @@
  },
  "was": {
   "tools/foe/kit.mjs": "729b0d8229",
-  "tools/foe/make.mjs": "3c82b240a9",
+  "tools/foe/make.mjs": "ee114361fe",
   "tools/foe/paint.py": "23d927d909",
+  "tools/foe/pics.py": "14a3da15cd",
   "tools/foe/shapes.mjs": "ed861061ba"
- }
+ },
+ "same": "make.mjs also writes down the packed pictures' fingerprint (pics.py makes those, from the finished pictures); the shapes and pictures come out the same"
 }

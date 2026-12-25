@@ -16,13 +16,13 @@ export class Shots {
     // (a lump of scrap: crumpled dark metal)
     const c = new THREE.IcosahedronGeometry(0.21, 1), P = c.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = 1 + 0.2 * Math.sin(x * 31 + y * 17) + 0.14 * Math.cos(z * 29 - x * 11); P.setXYZ(i, x * k * 1.15, y * k * 0.85, z * k); } c.computeVertexNormals();
     const l = this.l = new THREE.InstancedMesh(c, new THREE.MeshStandardMaterial({ color: '#4d4a47', roughness: 0.62, metalness: 0.55, flatShading: true }), LUMPS);
-    for (const [o, n] of [[b, 'bolts'], [l, 'lumps']]) { o.name = 'robots: ' + n; o.frustumCulled = false; o.userData.live = true; o.raycast = () => {}; o.instanceMatrix.setUsage(THREE.DynamicDrawUsage); o.castShadow = o.receiveShadow = false; for (let i = 0; i < o.count; i++) o.setMatrixAt(i, NIL); } b.renderOrder = 9; const all = new THREE.Group(); all.add(b, l); await this.H.ready(all); b.visible = l.visible = false; this.H.g.scene.add(b, l); this.ok = true; }
+    for (const [o, n] of [[b, 'bolts'], [l, 'lumps']]) { o.name = 'robots: ' + n; o.frustumCulled = false; o.userData.live = true; o.raycast = () => {}; o.instanceMatrix.setUsage(THREE.DynamicDrawUsage); o.castShadow = o.receiveShadow = false; for (let i = 0; i < o.count; i++) o.setMatrixAt(i, NIL); } b.renderOrder = 9; const all = new THREE.Group(); all.add(b, l); await this.H.ready(all); if (this.H.dead) return; b.visible = l.visible = false; this.H.g.scene.add(b, l); this.ok = true; }
   get any() { return this.n + this.k > 0; }
 
   // fired at your chest. (You're moving? It comes along with you, so it's as slow to you as if you weren't)
-  bolt(from, by, off = 0) { const o = this.L.find(q => !q.on) || this.L[0], R = this.R; R.chest(_a); if (!o.on) this.n++; o.on = true; o.t = 0; o.by = by; o.mine = o.wild = false; o.p.copy(from); o.v.subVectors(_a, from).normalize(); o.v.x += off; o.v.normalize().multiplyScalar(FAST * R.slow); if (R.up) o.v.add(this.H.body.vel); o.seen = false; din('bolt', from, 0.9); this.b.visible = true; }
+  bolt(from, by, off = 0) { if (!this.ok) return; const o = this.L.find(q => !q.on) || this.L[0], R = this.R; R.chest(_a); if (!o.on) this.n++; o.on = true; o.t = 0; o.by = by; o.mine = o.wild = false; o.p.copy(from); o.v.subVectors(_a, from).normalize(); o.v.x += off; o.v.normalize().multiplyScalar(FAST * R.slow); if (R.up) o.v.add(this.H.body.vel); o.seen = false; din('bolt', from, 0.9); this.b.visible = true; }
   // thrown up and over, two seconds coming
-  lump(from, by) { const o = this.K.find(q => !q.on) || this.K[0], R = this.R; R.chest(_a); if (!o.on) this.k++; o.on = true; o.t = 0; o.by = by; o.mine = false; o.hand = null; o.p.copy(from); const T = clamp(_b.subVectors(_a, from).length() / 6.5, 1.3, 2.3) / R.slow; o.v.set(_b.x / T, _b.y / T + G * T / 2, _b.z / T); if (R.up) o.v.addScaledVector(this.H.body.vel, 0.9); o.w = 2 + Math.random() * 3; din('swipe', from, 0.9); this.l.visible = true; }
+  lump(from, by) { if (!this.ok) return; const o = this.K.find(q => !q.on) || this.K[0], R = this.R; R.chest(_a); if (!o.on) this.k++; o.on = true; o.t = 0; o.by = by; o.mine = false; o.hand = null; o.p.copy(from); const T = clamp(_b.subVectors(_a, from).length() / 6.5, 1.3, 2.3) / R.slow; o.v.set(_b.x / T, _b.y / T + G * T / 2, _b.z / T); if (R.up) o.v.addScaledVector(this.H.body.vel, 0.9); o.w = 2 + Math.random() * 3; din('swipe', from, 0.9); this.l.visible = true; }
   gone(o, kind, spark = true) { o.on = false; o.hand = null; if (kind) this.k--; else this.n--; if (spark && this.H.fx) { this.H.fx.sparks(o.p, null, kind ? 6 : 8, kind ? '#ffc98a' : '#ff8a3a'); } }
 
   // how near it'll come to you, going the way it's going: your head down to your hips
@@ -33,7 +33,7 @@ export class Shots {
   // a beam going past one: that's the end of it
   burn(from, dir, far) { for (const [L, k, r] of [[this.L, 0, 0.3], [this.K, 1, 0.34]]) for (const o of L) { if (!o.on || o.mine) continue; _a.subVectors(o.p, from); const t = _a.dot(dir); if (t > 0.3 && t < far && _a.addScaledVector(dir, -t).lengthSq() < r * r) { this.gone(o, k); din('fizz', o.p, 0.8); } } }
 
-  update(dt) {
+  update(dt) { if (!this.ok) return;      // (they're here a moment before what they fire is: raid.js)
     if (!this.any) { if (this.b && this.b.visible) this.b.visible = false; if (this.l && this.l.visible) this.l.visible = false; return; } const H = this.H, R = this.R, F = R.P.all, e = H.eye, B = H.body, W = H.who; let i = 0;
     for (const L of [this.L, this.K]) { const big = L === this.K; for (const o of L) { if (!o.on) continue; o.t += dt;
       if (o.hand) { this.carry(o, dt); continue; } if (big) o.v.y -= G * dt; const s = o.v.length(), step = s * dt; _d.copy(o.v).divideScalar(s || 1); if (o.t > 7 || B.ray(o.p, _d, step + 0.08, HIT)) { if (big) din('clank', o.p, 0.5); this.gone(o, big); continue; } o.p.addScaledVector(_d, step); if (big) { o.a += dt * o.w; }

@@ -10,21 +10,21 @@
 //   B.sparks(p, n, many, col)   B.steam(p, k)   B.dust(p, n, many, k)   B.confetti(p, dir, many, k)
 //   B.ring(p, n, o)                   a ring of air: { r0, r1, life, wide, a, go (metres a second along n), col }
 //   B.update(dt)   B.clear()   B.dispose()
-import * as THREE from 'three';
+import * as THREE from 'three'; import { drawn } from './shelf.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _v = V(), _c = new THREE.Color(), rnd = (a, b) => a + Math.random() * (b - a), BEAMS = 6, GLOWS = 24, BITS = 420, MARKS = 260, RINGS = 10;
 // (warm as a toaster's bars; sunlight; and what's in the middle of each: nearly white)
 // (w: half as wide as its bright middle. near: how much of your view that may ever take up at the end by you, or it's a sheet of light across your face. from: how far along before it's fully there)
 export const LOOKS = { eyes: { w: 0.02, col: 0xff6a14, from: 0.5, near: 0.03, a: 1 }, palm: { w: 0.075, col: 0xffb52e, from: 0.10, near: 0.085, a: 0.95 }, hug: { w: 0.05, col: 0xffd98a, from: 0.1, a: 0.7 } };
 
 // the four little pictures the bits are made of: a puff with wisps in it, a scrap of paper, a soft dot, a four-pointed star. How thick it is, and nothing else, is read
-let ATLAS = null;
-function atlas() {
-  if (ATLAS) return ATLAS; const N = 64, c = document.createElement('canvas'); c.width = N * 4; c.height = N; const g = c.getContext('2d'); let s = 5; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+let ATLAS = null; const atlas = () => ATLAS || (ATLAS = drawn('sky', 'bits', painted));
+function painted() {
+  const N = 64, c = document.createElement('canvas'); c.width = N * 4; c.height = N; const g = c.getContext('2d'); let s = 5; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const soft = (x, y, r, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(255,255,255,${a})`); q.addColorStop(0.5, `rgba(255,255,255,${a * 0.45})`); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
   for (let i = 0; i < 20; i++) { const a = R() * 7, d = Math.sqrt(R()) * 15; soft(32 + Math.cos(a) * d, 32 + Math.sin(a) * d, 7 + R() * 8, 0.32); }
   g.fillStyle = '#fff'; g.beginPath(); g.moveTo(74, 16); g.lineTo(117, 12); g.lineTo(119, 47); g.lineTo(77, 52); g.fill();
   soft(160, 32, 30, 1); soft(160, 32, 14, 1); soft(224, 32, 13, 1); g.fillStyle = '#fff'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, q = i % 2 ? 4.5 : 29; g.lineTo(224 + Math.cos(a) * q, 32 + Math.sin(a) * q); } g.fill();
-  const t = ATLAS = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t;
 }
 // (each colour already multiplied by how thick it is: so one drawing can have some that glow and some that are in the way)
 const MIX = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation, side: THREE.DoubleSide };

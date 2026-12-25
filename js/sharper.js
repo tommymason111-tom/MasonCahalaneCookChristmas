@@ -79,6 +79,13 @@ export async function inStrips(renderer, t, pace, mb = 2) {
   if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } if (after && t.onUpdate === after) after(t); return true;
 }
 
+// AND ONE THAT'S ON THE CHIP ALREADY AND HAS BEEN DRAWN ON AGAIN (a canvas): what's on it now, a strip a rest. (Nobody should be looking at it meanwhile: half of it's the old one)
+export async function againInStrips(renderer, t, pace) {
+  const c = t.image, P = renderer.properties, at = P.get(t).__webglTexture; if (!at || t.premultiplyAlpha || typeof createImageBitmap === 'undefined') { renderer.initTexture(t); return; } const v = t.version, b = await createImageBitmap(c, { imageOrientation: t.flipY ? 'flipY' : 'from-image', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), gl = renderer.getContext(), st = renderer.state, W = b.width, H = b.height;
+  try { for (let y = 0, h = 0; y < H; y += h) { await pace(); if (P.get(t).__webglTexture !== at || t.version !== v) return; h = Math.min(H - y, Math.max(16, Math.floor(piece(1048576) / 4 / W)));
+    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); try { st.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, W, h, gl.RGBA, gl.UNSIGNED_BYTE, b); } finally { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); } }
+    await pace(); if (P.get(t).__webglTexture !== at || t.version !== v) return; if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } P.get(t).__version = v; P.get(t.source).__currentVersion = t.source.version; } finally { b.close(); } }
+
 // THE SAME FOR A PICTURE THAT'S PACKED FOR THE CHIP (ASTC), and never been on it: a few rows of blocks at a time, but only on a device that's shown it puts them together right (sharper(), above:
 // xm_strips). Anywhere else, a level a rest. Says false if it isn't one, or it's small
 export async function packedInStrips(renderer, t, pace) {

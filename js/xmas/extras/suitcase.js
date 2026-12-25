@@ -8,6 +8,7 @@ import { snd } from '../details_sound.js';
 import { Away } from './away.js';
 import { Beach } from './beach.js';
 import * as B from './beach_shapes.js';
+import { made } from '../made.js';
 
 export const SPOT = { sandybay: [-3.38, -2.47, 0], tewkes: [1.47, -2.82, Math.PI] };      // (x, z, the way its front faces. Sandy Bay: the end of the hall, by the red bedroom. Tewkes Road: the spare room, beside the chest of drawers)
 const SECS = 300, OPEN = 1.85, C = B.CASE, _v = new THREE.Vector3(), _w = new THREE.Vector3(), clamp = THREE.MathUtils.clamp, SANDY = ['#f0d9a0', '#e2c082', '#fbeac0', '#fff4c8'];
@@ -21,7 +22,7 @@ export default class Suitcase {
   // (the same house can go from one game to another without loading: begun in Nan's Hangry, it's made when you get to Free Roam)
   async late() { if (this.made || !this.roam) return; this.made = true; try { await this.load(); } catch (e) { console.warn('extras ' + this.id, e); } if (this.E.dead) this.dispose(); }
   async load() {
-    const g = this.g, R = g.room, s = SPOT[R.placeId]; if (!s || !this.roam) return; this.made = true; const E = this.E, { words } = await B.pictures(), S = B.caseShapes(), lit = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshLambertMaterial({ map: words, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, forceSinglePass: true });      // (flat: once is enough. Without that three.js draws it twice, and asks for its shader again both times, every picture)
+    const g = this.g, R = g.room, s = SPOT[R.placeId]; if (!s || !this.roam) return; this.made = true; const E = this.E, M = await made('suitcase'); if (E.dead) return; const { words } = await B.pictures(M), S = await B.caseShapes(M), lit = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshLambertMaterial({ map: words, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, forceSinglePass: true });      // (flat: once is enough. Without that three.js draws it twice, and asks for its shader again both times, every picture)
     this.words = words; this.lit = lit; this.paint = paint;
     // (light coming up out of it: a soft sheet of it stood in the case, and a glow lying round the lid)
     const gv = document.createElement('canvas'); gv.width = 4; gv.height = 64; { const q = gv.getContext('2d'), l = q.createLinearGradient(0, 64, 0, 0); l.addColorStop(0, 'rgba(255,240,190,1)'); l.addColorStop(0.35, 'rgba(255,226,150,0.45)'); l.addColorStop(1, 'rgba(255,214,120,0)'); q.fillStyle = l; q.fillRect(0, 0, 4, 64); } const gt = new THREE.CanvasTexture(gv); gt.colorSpace = THREE.SRGBColorSpace; this.glowMat = new THREE.MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, opacity: 0, fog: false, toneMapped: false });
@@ -30,7 +31,7 @@ export default class Suitcase {
     // the one in the house
     const [x, z, yaw] = s, f = this.f = R.floorAt ? R.floorAt(x, z) || 0 : 0, me = this.me = one(false); me.G.name = "Charli's suitcase"; me.G.userData.live = true; me.G.position.set(x, f, z); me.G.rotation.y = yaw; this.at = new THREE.Vector3(x, f + C.stand + 0.12, z); this.yaw = yaw; this.spill(me.G); g.scene.add(me.G); me.G.updateMatrixWorld(true); this.block(x, z, yaw);
     me.G.visible = false; await E.ready(me.G); me.G.visible = true; const other = one(true); other.G.name = 'the way home'; this.other = other;
-    this.A = Away.of(E); this.beach = new Beach(E, () => this.home()); await this.beach.load(this.A, words, other.G);
+    this.A = Away.of(E); this.beach = new Beach(E, () => this.home()); await this.beach.load(this.A, words, other.G, M);
     // a tap, or a click: on it, whichever way you're looking at it (a door between you and it still wins)
     const base = this.base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.state === 'shut' && this.can()) { const d = _v.subVectors(this.at, ray.origin).dot(ray.direction); if (d > 0 && d < 3.4 && ray.distanceSqToPoint(this.at) < 0.13) { let shut = false; for (const q of R.doors || []) if (q.rayHit && q.rayHit(ray) < d - 0.1) shut = true; if (!shut) { this.open(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
   }
