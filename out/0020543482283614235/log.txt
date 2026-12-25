@@ -1,1 +1,7 @@
 Kwdh 11s SAYS sharper: strips could not be checked
+Kwdh 46s ready {"xr":true,"items":31,"hand":true}
+Kwdh 46s OK  there and back with it in your hand {"type":"turkeyleg","held":true,"there":[true,true,0.58,true,1],"back":[true,true,0.58,true,0,true,true],"ok":true}
+Kwdh 47s OK  thrown down there: at your feet at home {"there":true,"lies":[0.92,1.18,0.75,true,1],"back":[true,true,1.5,0.11,0],"ok":true}
+Kwdh 47s OK  eaten there: another one along {"there":true,"gone":[true,0],"back":[true,false,1,true,-1],"ok":true}
+Kwdh 48s OK  empty handed {"there":[true,0],"back":[true,true,0],"ok":true}
+Kwdh 48s PROBLEMS 1 warning sharper: strips could not be checked
