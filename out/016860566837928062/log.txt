@@ -1,0 +1,10 @@
+lg2_z_pc 74s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+lg2_z_pc 87s club {"on":["barry walk 1.0 32.1m","dot walk 1.0 39.8m","geoff walk 1.0 30.5m","pam walk 1.0 32.5m","wilf walk 1.0 53.8m","olive idle 1.0 1.9m","marge idle 1.0 3.1m","clive idle 1.0 7.6m","cyril idle 1.0 8.3m","queenie idle 1.0 9.4m","norman idle 1.0 10.9m"],"club":"here"}
+lg2_z_pc 95s club BEFORE: nothing going on no trace
+lg2_z_pc 103s club first go ["pistol: down at once 1","raygun: down at once 2"]
+lg2_z_pc 103s CLUB FIRST GO no trace
+lg2_z_pc 103s club first go by shot: take out pistol: mid 14.7 most 52.3 | pistol shot 1: mid 17.1 most 20.8 | pistol shot 2: mid 18.3 most 29.8 | pistol shot 3: mid 17.6 most 26.7 | take out raygun: mid 15.4 most 23.2 | raygun shot 1: mid 17.6 most 34.3 | raygun shot 2: mid 17.5 most 24.3 | raygun shot 3: mid 16.8 most 25.4
+lg2_z_pc 113s club second go ["pistol: down at once 0","raygun: down at once 0"]
+lg2_z_pc 113s CLUB SECOND GO no trace
+lg2_z_pc 113s club second go by shot: take out pistol: mid 18.2 most 24.5 | pistol shot 1: mid 16 most 25.2 | pistol shot 2: mid 16.9 most 21 | pistol shot 3: mid 18.1 most 24.7 | pistol shot 4: mid 15.3 most 23.4 | take out raygun: mid 17.6 most 22.5 | raygun shot 1: mid 19.2 most 24.1 | raygun shot 2: mid 18.2 most 22.6 | raygun shot 3: mid 18.9 most 24.2 | raygun shot 4: mid 15.2 most 26.1
+lg2_z_pc 113s no errors
