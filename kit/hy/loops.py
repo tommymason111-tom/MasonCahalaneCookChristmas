@@ -11,7 +11,7 @@ def name():
     while '_i%d'%n in used: n+=1
     return n
 E=r'((?:this|[A-Za-z_$][\w$]*)(?:\.[A-Za-z_$][\w$]*|\[\w+\])*)'
-for i in R:
+for i in [r for r in R if r < len(L)]:
     s=L[i]
     def f(m):
         k=name();return f'for (let _i{k} = 0, _n{k} = {m[2]}; _i{k} < _n{k}.length; _i{k}++) {{ const {m[1]} = _n{k}[_i{k}];'
