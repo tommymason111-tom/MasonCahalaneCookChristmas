@@ -27,8 +27,9 @@ export const whilePlaying = (fn, ms = 3) => { play = fn; bit = ms; };
 // (playing: they take turns, whoever's waited longest first, and share the one bit of each picture between them. They used to be let go together, and then each had a bit of its own)
 const Q = [], C = []; let going = false, passed = false, ch = null; const now = () => performance.now(), rest = () => new Promise(r => { if (!ch) ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });      // (rest: till the one that's been let go has got to its next step())
 const most = () => (next ? (typeof slice === 'function' ? slice() : slice) : bit);
-const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const c0 = !w || chipFree() ? C.splice(0) : [], L = passed ? [...Q.splice(0), ...c0] : [...c0, ...Q.splice(0)]; passed = false; const over = []; while (L.length) { const r = L.shift(); if (r.chip === 'mb' && w && fullOf() === 'mb') { over.push(r); continue; } r(); await rest(); if (now() - t0 >= most()) break; } spent += now() - t0; L.unshift(...over);
-  if (L.length) { const c = L.filter(r => r.chip === 'sh'), q = L.filter(r => r.chip !== 'sh'); C.unshift(...c); Q.unshift(...q); passed = q.length > 0; } } } finally { going = false; } };
+const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const all = Q.splice(0), chip = [...(!w || chipFree() ? C.splice(0) : []), ...all.filter(r => r.chip)], sums = all.filter(r => !r.chip), L = passed ? [...sums, ...chip] : [...chip, ...sums]; passed = false;
+  const over = []; while (L.length) { const r = L.shift(); if (r.chip === 'mb' && w && fullOf() === 'mb') { over.push(r); continue; } r(); await rest(); if (now() - t0 >= most()) break; } spent += now() - t0; L.unshift(...over);
+  if (L.length) { C.unshift(...L.filter(r => r.chip === 'sh')); Q.unshift(...L.filter(r => r.chip !== 'sh')); passed = L.some(r => !r.chip); } } } finally { going = false; } };
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
 let off = false; export function callOff(on) { off = on; }
 const CALLED_OFF = () => { if (off) throw new Error('called off'); };
