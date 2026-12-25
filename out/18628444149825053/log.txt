@@ -1,6 +1,0 @@
-cf8 0s python there after 0 s, cores 4
-cf8 796s [   4.7] hall built
-[ 795.0] done tewkes (792, 864, 3)
-cf8 796s back tewkes.npy 4105856
-cf8 796s done in 796 s
-cf8 796s no errors
