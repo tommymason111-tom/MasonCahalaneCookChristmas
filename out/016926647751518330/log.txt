@@ -3,3 +3,20 @@ e_plah 11s fine: all ready, another person (Nan) {"me":"joan","place":"tewkes","
 e_plah 20s fine: half ready, another person and Feed Nan {"me":"jimmy","place":"tewkes","mode":"hangry","gm":"jimmy","gmode":"hangry","room":"tewkes","cast":8,"eye":1.77,"M":"Hangry","nan":false,"menu":true,"load":true,"hung":false,"flag":null,"q":""}
 e_plah 34s fine: all ready for Feed Nan, then Free Roam as Lisa {"me":"lisa","place":"tewkes","mode":"roam","gm":"lisa","gmode":"roam","room":"tewkes","cast":8,"eye":1.59,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
 e_plah 47s fine: Feed Nan, another person {"me":"karen","place":"tewkes","mode":"hangry","gm":"karen","gmode":"hangry","room":"tewkes","cast":8,"eye":1.59,"M":"Hangry","nan":false,"menu":true,"load":true,"hung":false,"flag":null,"q":""}
+e_plah 62s fine: the other house, then back again {"me":"tommy","place":"sandybay","mode":"roam","gm":"tommy","gmode":"roam","room":"sandybay","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":"?go=1&me=tommy&place=sandybay&mode=roam"}
+e_plah 79s fine: all ready, the other house, then back again {"me":"tommy","place":"sandybay","mode":"roam","gm":"tommy","gmode":"roam","room":"sandybay","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+e_plah 90s fine: another house {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":"?go=1&me=tommy&place=tewkes&mode=roam"}
+e_plah 102s fine: Fling, the same as last time {"me":"paul","place":"tewkes","mode":"fling","gm":"paul","gmode":"fling","room":"tewkes","cast":8,"eye":1.59,"M":"Fling","nan":false,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+e_plah 119s fine: Fling last time, now Free Roam {"me":"paul","place":"tewkes","mode":"roam","gm":"paul","gmode":"roam","room":"tewkes","cast":8,"eye":1.59,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":"?go=1&me=paul&place=tewkes&mode=roam"}
+e_plah 127s fine: pressed straight through, 30 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+e_plah 136s fine: pressed straight through, 1200 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+e_plah 146s after a page that closed by itself: still opens, flag 2.94.0 never
+e_plah 147s and a new version tries it again
+e_plah 155s the chip taken away on the menu: back at the title, (nothing after the address) flag 2.94.0 never
+e_plah 156s ALL RIGHT
+e_plah 156s PROBLEMS 20 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning park, the far view Error: called off
+    at CALLED_OFF (http://localhost:36225/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:36225/js/pace.js?v=196c22db0b:29:73)
+    at async Park.distance (http://localhos
