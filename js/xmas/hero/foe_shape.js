@@ -3,7 +3,7 @@
 // Made beforehand by tools/foe (make.mjs the shapes, paint.py the pictures: they say how); kind 'bits': what hangs out of them (foe_loose.js)
 import * as THREE from 'three';
 import { KINDS } from './foe_rig.js'; import { step, picture } from '../../pace.js';
-const AT = './assets/hero/', FILES = {"foe.bin":"9f03c9f95b","foe_col.webp":"63c2de5543","foe_nrm.webp":"e684502aed","foe_orm.webp":"bf1561aa21"};
+const AT = './assets/hero/', FILES = {"foe.bin":"761f89bd40","foe_col.webp":"ed2e521e9e","foe_nrm.webp":"9637211eaa","foe_orm.webp":"46631e2a52"};
 
 const DIRS = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) if (Math.abs(x) + Math.abs(y) + Math.abs(z) !== 2) DIRS.push([x, y, z]);
 const dot1 = (r, g, b) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
