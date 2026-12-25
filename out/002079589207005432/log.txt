@@ -1,0 +1,10 @@
+VXTAPS 121s in FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'snap')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:314)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:456)
+    at async <anonymous>:337:30
+VXTAPS 121s FAILED page.evaluate: ReferenceError: ON is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:7)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+VXTAPS 121s PROBLEMS 3 warning sharper: strips could not be checked
+   in
