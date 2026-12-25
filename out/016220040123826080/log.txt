@@ -1,0 +1,2 @@
+dpic 13s SAYS sharper: strips could not be checked
+dpic 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":8919}
