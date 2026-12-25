@@ -1,2 +1,6 @@
 plg_ph 14s AFTER in after 13.9 s
 plg_ph 16s AFTER SAYS sharper: strips could not be checked
+plg_ph 63s AFTER quiet {"tricks":true,"trunk":true,"scanner":true,"suitcase":true,"headset":true} tier undefined, ready: sugar 7.4, mincepie 12.0, party 23.3, globe 25.2, wardrobe 30.8, telly 31.3, cheats 31.5, scanner 34.5, wrap 38.1, shiny 38.8, suitcase 43.6, phone 45.2, scooter 45.4, plug 45.6, headset 46.7, stars 46.7, clubhouse 46.9, decor 47.2, glue 48.5, comics 48.8
+ longest: 24.9 made.js:22<scanner.js:27<extras.js:36 | 9.8 antics_props.js:113<antics.js:41 | 8.2 antics_props.js:113<antics.js:41<antics.js:273<main.js:1075 | 8.0 made.js:22<antics_props.js:113<antics.js:41 | 7.8 antics_props.js:113<antics.js:41 | 4.6 antics_props.js:113<antics.js:41 | 4.5 antics_props.js:113<antics.js:41 | 4.5 antics_props.js:113<antics.js:41 | 4.0 antics_props.js:113<antics.js:41 | 3.8 antics_props.js:113<antics.js:41
+ fetched: tricks.bin 6.9s trunk.bin 20.3s trunk.tex 20.3s scanner.bin 31.7s suitcase.bin 39.1s suitcase.tex 39.1s headset.bin 45.6s headset.tex 45.6s
+plg_ph 71s BEFORE in after 8.0 s
