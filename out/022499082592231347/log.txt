@@ -1,3 +1,0 @@
-rmu_sandybay 12s SAYS sharper: strips could not be checked
-rmu_sandybay 102s FAILED u.split is not a function
-rmu_sandybay 102s PROBLEMS 1 warning sharper: strips could not be checked
