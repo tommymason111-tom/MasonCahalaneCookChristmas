@@ -1,0 +1,2 @@
+lg2_first6road 16s SAYS sharper: strips could not be checked
+lg2_first6road 50s there 162 programs, used 104
