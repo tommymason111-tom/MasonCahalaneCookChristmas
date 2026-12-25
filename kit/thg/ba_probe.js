@@ -1,0 +1,3 @@
+// what's solid by the bar, and how near a head gets to the counter
+module.exports = async (o) => { const { log } = o, pg = await require('./ba_kit.js').up(o);
+  log(JSON.stringify(await pg.evaluate(async () => { const c = XM.room.park.club, P = XM.player; const r = { things: c.things.filter(b => b.x < 6.6 && b.z < 3.5).map(b => [b.x, b.z, b.hw, b.hd, b.y0, b.y1, b.ry].map(v => +(+v).toFixed(3))) }; await TO(4.3, -2.46, [3.9, -2.46]); await FR(30); r.near = SPEC.clubLocal(P.head.x, P.head.z).map(v => +v.toFixed(3)); r.h = P.head.y; r.hand = +P.hands[0].pos.distanceTo(P.head).toFixed(2); return r; }))); };

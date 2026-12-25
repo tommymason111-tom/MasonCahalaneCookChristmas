@@ -94,9 +94,11 @@ export class NavGrid {
     cells.reverse();
     // string-pull: keep only the waypoints needed for straight walking
     const pts = cells.map(k => this.center(k));
+    // (looking back from the far end, one square nearer each time, what's in the way is nearly always the same thing in the same place: so that's looked at first
+    //  (_hit: how far along it was), instead of walking the whole line again to find it. The same answer, and most of what a long way round cost)
     const out = []; let a = 0;
     while (a < pts.length - 1) {
-      let b = pts.length - 1;
+      let b = pts.length - 1; this._hit = 0;
       while (b > a + 1 && !this.clear(pts[a], pts[b])) b--;
       out.push(pts[b]); a = b;
     }
@@ -106,11 +108,15 @@ export class NavGrid {
   // a straight line is only "clear" if a body's width either side of it is too: the line alone let a route graze a lamp
   // post or a door's corner closer than a body (0.22 m) fits, and whoever walked it was held on the corner till they gave up
   clear(a, b) {
-    const d = a.distanceTo(b), steps = Math.ceil(d / (this.cell * 0.5));
-    for (let s = 1; s < steps; s++) {
-      const t = s / steps, x = a.x + (b.x - a.x) * t, z = a.y + (b.y - a.y) * t;
-      for (let dz = -0.1; dz < 0.15; dz += 0.1) for (let dx = -0.1; dx < 0.15; dx += 0.1) { const k = this.idx(x + dx, z + dz); if (k < 0 || !this.free[k]) return false; }
-    }
+    const dx = b.x - a.x, dz = b.y - a.y, d = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)), steps = Math.ceil(d / (this.cell * 0.5)), h = this._hit;
+    if (h > 0) for (let s = Math.max(1, h - 1), e = Math.min(steps - 1, h + 1); s <= e; s++) if (!this.fits(a.x + dx * (s / steps), a.y + dz * (s / steps))) { this._hit = s; return false; }
+    for (let s = 1; s < steps; s++) if (!this.fits(a.x + dx * (s / steps), a.y + dz * (s / steps))) { this._hit = s; return false; }
+    return true;
+  }
+  fits(x, z) {
+    const free = this.free, x0 = this.x0, z0 = this.z0, c = this.cell, nx = this.nx, nz = this.nz;
+    for (let dz = -0.1; dz < 0.15; dz += 0.1) { const j = Math.floor((z + dz - z0) / c); if (j < 0 || j >= nz) return false;
+      for (let dx = -0.1; dx < 0.15; dx += 0.1) { const i = Math.floor((x + dx - x0) / c); if (i < 0 || i >= nx || !free[j * nx + i]) return false; } }
     return true;
   }
   // where a room's players start: n spots round (x, z), a body's width apart, all walkable and reached from there on foot
