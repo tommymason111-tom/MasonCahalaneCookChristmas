@@ -1,0 +1,15 @@
+Jam 38s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":12588}
+Jam 51s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+Jam 58s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4,0.9,8.6","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5","norman stood 4.1,1,11.8"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+Jam 59s 
+bang outside, somebody in there {"n":295,"hit":0} the other way {"n":295,"hit":0} both in there, and safe {"n":295,"safe":0} ms 0.004 0.40
+in there ["olive","marge","clive","cyril","queenie","norman"]
+real people in there, bangs outside 126 thrown 0
+and in there 4
+things in there before {"chairsOut":0,"moved":17,"tipped":17,"bitsFlying":0,"bitsAway":23,"broken":5,"tables":11,"swaying":14,"down":[]} after 40 bangs outside {"chairsOut":0,"moved":17,"tipped":17,"bitsFlying":0,"bitsAway":23,"broken":5,"tables":11,"swaying":9,"down":[]}
+  shot into the wall 13.56,1.33,3.80 [17.66,1.4,4.6] [5.35,1.2,2.2] [13.43,1.33,3.78] home 4.306164199733957 false 12.53751314770175
+  shot into the wall 13.67,1.25,-0.15 [23.36,1.4,-3.62] [10.3,1.2,1.05] [13.63,1.25,-0.14] home 10.329578472050166 true 13.865795729742391
+police shots at somebody in there 1500 went through 2
+arm through a wall {"n":600,"poked":17,"wrong":0}
