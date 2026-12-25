@@ -1,4 +1,4 @@
-// JIMVISIBLE (hero.js says how a hero's made). SWING's file: this is the plainest beginning of it, point and let go, to be filled in
+// THE VANISHER (hero.js says how a hero's made). SWING's file: this is the plainest beginning of it, point and let go, to be filled in
 import * as THREE from 'three';
 const _v = new THREE.Vector3();
 export default class Snow {
