@@ -505,6 +505,7 @@ function hits() {
     if (!part) continue;
     if ((mode && mode.onHitWith && mode.onHitWith(c, it)) || (tubs && tubs.radar.caught(c, it))) continue;      // (Feed Nan: she catches it)
     _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
+    if (game.feel) game.feel('food', it.vel.length(), it.type, part);
     const res = c.hitBy(part, it.pos, _a, false);
     { const hw = hitWord(res === 'ko' ? 'heavy' : it.vel.length() * it.def.mass > 1.5 ? 'medium' : 'light', it.type); sfx(hw.sfx, it.pos, hw.vol); showHit(words, hw, it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); }
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
@@ -513,9 +514,11 @@ function hits() {
 // (the noise of a hand on somebody: open, it's a slap (slap.js, fetched once you've settled in); a fist's a punch)
 let slap = null; const wakeSlap = () => import('./slap.js').then(m => { slap = XM.slap = m; return m.load(); }).catch(e => console.warn('slap', e)), smack = (hw, part, at, speed, res, h) => (slap ? slap.land(hw, part, at, speed, res, h) : sfx(h && h.sq ? hw.sfx : 'slap', at, hw.vol));
 const smackable = () => { const D = dream && dream.cops, L = everyone(); if (!D || !D.running) return L; SM.length = 0; for (const c of L) SM.push(c); for (const o of D.cops) if (o.up || o.mode === 'down') SM.push(o.c); return SM; }, SM = [];      // (whoever a hand can land on)
+// (and the noises they make about it, the family as well as the neighbours: ouch.js. game.feel: what's hit them, so it's the right sort of yelp)
+const wakeOuch = () => import('./ouch.js').then(m => { if (!W.dead) { XM.ouch = m; m.family(game); } }).catch(e => console.warn('ouch', e));
 // VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
 const clout = new Clout(player, { everyone: smackable, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
-  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
+  hit(c, part, at, vel, speed, h) { if (game.feel) game.feel(slap && !slap.open(h) ? 'fist' : 'slap', speed, '', part); const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
 player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
@@ -739,7 +742,7 @@ function startFlat() {
 // (a tap or a click on somebody; and who it only just missed: a finger's a fat thing to aim with. Within a hand's width of the outside of them, and only when there's nothing else there)
 function hitPerson(c, part, ray) {
   if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
-  const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
+  const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); if (game.feel) game.feel('slap', 0, '', part); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
   if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
 }
 function justMissed(ray, reach) {
@@ -1197,7 +1200,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
