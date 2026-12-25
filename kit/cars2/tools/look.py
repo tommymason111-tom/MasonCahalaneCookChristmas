@@ -22,10 +22,16 @@ def render(w, car, view, W, H, wheels=True, parts=(), mid=False):
     for p in parts:
         q = load(p[0], p[1]); obs.append(q); put(q, n); n += 1
     T, NN, UV, O = (np.concatenate(a) for a in (T, NN, UV, O)); fl = np.array([[[-30, 0, -30], [30, 0, 30], [30, 0, -30]], [[-30, 0, -30], [-30, 0, 30], [30, 0, 30]]], float); Ry = Rays(np.concatenate([T, fl])); L = c['L'] / 2 if c else 1
+    CAM = None
+    if isinstance(view, str) and view.startswith('@'): CAM = json.load(open(view[1:] if '/' in view else f'{S}/cars2/tmp/cam_{view[1:]}.json')); view = 'f34'
     p, a, f = [np.array(q, float) if not np.isscalar(q) else q for q in V[view]] if isinstance(view, str) else [np.array(q, float) if not np.isscalar(q) else q for q in view]
     if isinstance(view, str) and view not in ('side', 'top', 'mirror', 'handle', 'roof', 'low', 'wheel'): p[2] += np.sign(p[2]) * (L - 2.2); a[2] += np.sign(a[2]) * (L - 2.2) if abs(a[2]) > .9 else 0
     if view == 'wheel' and c: p[2] += -c['axle'][0] - 1.4; a[2] = -c['axle'][0]
-    fw = nz(a - p); rt = nz(np.cross(fw, [0, 1, 0])); up = np.cross(rt, fw); ss = 2; w2, h2 = W * ss, H * ss; k = math.tan(math.radians(f / 2)); X, Y = np.meshgrid((np.arange(w2) + .5) / w2 * 2 - 1, 1 - (np.arange(h2) + .5) / h2 * 2); D = nz(fw + rt * (X * k * W / H)[..., None] + up * (Y * k)[..., None]).reshape(-1, 3); P0 = np.tile(p, (len(D), 1)); t, i, uv = Ry.shoot(P0, D); im = np.zeros((len(D), 3)); im[:] = np.array([.62, .74, .9]) * (.9 + .5 * np.clip(1 - D[:, 1:2] * 2.2, 0, 1)); sun = nz(np.array([-.45, .72, .53])); nF = len(T)
+    fw = nz(a - p); rt = nz(np.cross(fw, [0, 1, 0])); up = np.cross(rt, fw); ss = 2; w2, h2 = W * ss, H * ss; k = math.tan(math.radians(f / 2)); X, Y = np.meshgrid((np.arange(w2) + .5) / w2 * 2 - 1, 1 - (np.arange(h2) + .5) / h2 * 2); D = nz(fw + rt * (X * k * W / H)[..., None] + up * (Y * k)[..., None]).reshape(-1, 3)
+    if CAM:
+        from scipy.spatial.transform import Rotation as Ro
+        q = np.array(CAM['p']); sc = CAM['size'][0] / w2; R_ = Ro.from_rotvec(q[3:6]).as_matrix(); Y_, X_ = np.mgrid[0:h2, 0:w2]; d = np.stack([((X_ + .5) * sc - q[7]) / q[6], -((Y_ + .5) * sc - q[8]) / q[6], -np.ones(X_.shape)], -1) @ R_.T; D = nz(d[..., [0, 2, 1]] * (1, 1, -1)).reshape(-1, 3); p = q[[0, 2, 1]] * (1, 1, -1); k = CAM['size'][1] / 2 / q[6]
+    P0 = np.tile(p, (len(D), 1)); t, i, uv = Ry.shoot(P0, D); im = np.zeros((len(D), 3)); im[:] = np.array([.62, .74, .9]) * (.9 + .5 * np.clip(1 - D[:, 1:2] * 2.2, 0, 1)); sun = nz(np.array([-.45, .72, .53])); nF = len(T)
     if view == 'side_dark': pass
     def lit(P, N, n_): sh, j, _ = Ry.shoot(P + n_ * .004, np.tile(sun, (len(P), 1))); return ((np.array([1, .94, .86]) * .42 + np.array([.68, .77, .87]) * 1.45 * (.5 + .5 * N[:, 1:2]) + .32 * 1.45 * (.5 - .5 * N[:, 1:2])) + np.array([1, .72, .47]) ** .5 * 2.4 * (np.clip((N * sun).sum(1), 0, 1) * (j < 0))[:, None]) / math.pi
     m = np.flatnonzero(i >= nF); P = P0[m] + D[m] * t[m][:, None]; s = np.zeros((len(m), 3)); s[:, 1] = 1; e = lit(P, s, s); d = np.maximum(np.abs(P[:, 0]) - .85, np.abs(P[:, 2]) - L + .1); o = np.clip((d + .12) / .5, 0, 1); im[m] = np.array([.13, .13, .135]) * e * (.25 + .75 * o * o * (3 - 2 * o))[:, None]; fade = np.clip((t[m] - 12) / 18, 0, 1)[:, None]; im[m] = im[m] * (1 - fade) + np.array([.62, .74, .9]) * 1.3 * fade
