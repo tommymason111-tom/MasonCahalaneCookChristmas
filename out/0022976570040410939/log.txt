@@ -1,1 +1,78 @@
 co1 10s SAYS sharper: strips could not be checked
+co1 160s in suits going {"made":146,"pieces":2930,"waiting":0,"asked":658} zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
+co1 183s garden garden -0.3,-9.1; asked a picture 633
+   pictures off 380 on 339: usual ms off 12.40 on 12.90; average off 12.73 on 13.23; draws 356 325, triangles 1781k 3132k
+co1 183s garden by function, thousandths of a millisecond a picture (all: off 14558 on 15133)
+      +248  (off 71, on 319)  hidesBox occlude.js:165
+      -113  (off 1214, on 1101)  getParameter :0
+      +78  (off 2, on 80)  ask bits.js:31
+      +67  (off 20, on 87)  e.<computed> :8
+      +42  (off 72, on 114)  texSubImage2D :0
+      -41  (off 191, on 151)  uniformMatrix4fv :0
+      +40  (off 661, on 701)  updateMatrix 3:7803
+      -28  (off 163, on 135)  setValue 3:19350
+      +28  (off 447, on 476)  multiplyMatrices 3:6301
+      +27  (off 132, on 159)  refreshUniformsCommon 3:28060
+      +27  (off 178, on 204)  WebGLRenderer.renderBufferDirect 3:29609
+      +26  (off 132, on 159)  v3 quiet.js:21
+      -25  (off 114, on 89)  advance gait.js:255
+      -24  (off 88, on 64)  getBindingState 3:15320
+      +23  (off 0, on 23)  lot bits.js:51
+      +23  (off 160, on 183)  traverseVisible 3:7773
+      +22  (off 0, on 22)  same bits.js:16
+      -22  (off 43, on 20)  c.update xmas/ouch.js:99
+      -21  (off 126, on 105)  Rig.hemStep hemquick.js:6
+      +21  (off 29, on 49)  useProgram :0
+      -20  (off 908, on 888)  updateMatrixWorld 3:7811
+      +20  (off 97, on 117)  setValue 3:19240
+co1 205s lounge lounge 6.6,-1.1; asked a picture 557
+   pictures off 354 on 323: usual ms off 13.60 on 13.80; average off 14.19 on 14.14; draws 349 319, triangles 1925k 2779k
+co1 206s lounge by function, thousandths of a millisecond a picture (all: off 16266 on 16138)
+      +230  (off 78, on 308)  hidesBox occlude.js:165
+      +57  (off 463, on 520)  multiplyMatrices 3:6301
+      +55  (off 23, on 77)  e.<computed> :8
+      +53  (off 1, on 55)  ask bits.js:31
+      -41  (off 217, on 176)  WebGLRenderer.renderBufferDirect 3:29609
+      -37  (off 124, on 87)  upload 3:19366
+      -35  (off 167, on 132)  setFromQuaternion 3:7100
+      +32  (off 30, on 62)  turn bonesums.js:15
+      -31  (off 1295, on 1264)  getParameter :0
+      -27  (off 121, on 94)  m4 quiet.js:29
+      -26  (off 133, on 108)  renderObject 3:30469
+      +25  (off 161, on 187)  update character.js:480
+      -23  (off 137, on 114)  copy 3:4066
+      +23  (off 74, on 96)  copy 3:3476
+      +23  (off 208, on 230)  bindVertexArray :0
+      -23  (off 58, on 36)  updateWorldMatrix 3:7851
+      +22  (off 0, on 22)  lot bits.js:51
+      -21  (off 55, on 35)  update xmas/details.js:156
+      -21  (off 1004, on 984)  updateMatrixWorld 3:7811
+      -20  (off 96, on 76)  frame xmas/main.js:1048
+      +20  (off 10, on 30)  setValueV1i 3:18593
+      -20  (off 60, on 40)  solveLegs gait.js:589
+co1 228s road road -0.1,9.0; asked a picture 600
+   pictures off 381 on 323: usual ms off 11.70 on 13.50; average off 12.34 on 13.94; draws 365 369, triangles 1699k 2740k
+co1 228s road by function, thousandths of a millisecond a picture (all: off 14203 on 15816)
+      +260  (off 56, on 316)  hidesBox occlude.js:165
+      +84  (off 894, on 978)  updateMatrixWorld 3:7811
+      +80  (off 450, on 530)  multiplyMatrices 3:6301
+      +76  (off 15, on 91)  e.<computed> :8
+      +55  (off 103, on 158)  setValue 3:19240
+      +55  (off 317, on 372)  projectObject 3:30184
+      +52  (off 2, on 54)  ask bits.js:31
+      +51  (off 0, on 51)  behind bits.js:28
+      +48  (off 705, on 753)  updateMatrix 3:7803
+      -41  (off 250, on 209)  bindVertexArray :0
+      +38  (off 146, on 185)  update rig.js:916
+      +30  (off 0, on 30)  lot bits.js:51
+      +29  (off 214, on 243)  WebGLRenderer.renderBufferDirect 3:29609
+      +29  (off 101, on 130)  Rig.hemStep hemquick.js:6
+      +29  (off 62, on 91)  renderObjects 3:30446
+      +29  (off 34, on 63)  convert 3:1648
+      +25  (off 6, on 32)  getProgramParameter :0
+      +24  (off 168, on 192)  lay occlude.js:145
+      +24  (off 102, on 126)  look occlude.js:209
+      -23  (off 116, on 93)  texSubImage2D :0
+      +22  (off 14, on 37)  toArray 3:6829
+      -22  (off 107, on 85)  frame xmas/main.js:1048
+co1 228s PROBLEMS 1 warning sharper: strips could not be checked
