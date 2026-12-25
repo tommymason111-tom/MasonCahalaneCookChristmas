@@ -6,3 +6,22 @@ p2 50s SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
 p2 50s SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
 p2 61s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
 p2 65s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 67s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 71s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 72s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 75s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 76s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 80s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 81s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 84s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 86s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 89s cars 9 who basil,myrtle,alder,jasmine joined true
+p2 89s front near 3 far 3 softs 8 G true drawings true,true true,true,true calls 1 kinds 3:4.4,2:12.5,1:21.3,4:30.2
+p2 89s side near 4 far 1 softs 8 G true drawings true,true true,true,true calls 1 kinds 3:4.2,2:7.5,1:16,4:24.8
+p2 89s drv near 2 far 3 softs 9 G true drawings true,true true,true,true calls 1 kinds 3:4.2,2:5.3,1:14.1,4:22.9
+p2 89s back near 3 far 3 softs 13 G true drawings true,true true,true,true calls 1 kinds 3:14.4,2:6.2,1:4.6,4:12.9
+p2 89s long near 1 far 4 softs 5 G true drawings true,true true,true,true calls 1 kinds 3:25.9,2:34.6,1:43.6,4:52.4
+p2 89s steer near 4 far 0 softs 4 G true drawings false,true true,true,true calls 1 kinds 3:3.6,2:10.4,1:19.1,4:27.9
+p2 89s ms 0.206 worst 5.1 cars 9
+p2 89s PROBLEMS 17 warning WebGL: INVALID_OPERATION: useProgram: program not valid
+   warning WebGL: INVALID_OPERATION: getUniformLocation: program not linked

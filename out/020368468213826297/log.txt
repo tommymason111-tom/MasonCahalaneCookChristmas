@@ -1,0 +1,4 @@
+b5_tewkes 4s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+b5_tewkes 15s programs 118 memory {"geometries":298,"textures":237}
+b5_tewkes 20s step draws 108 triangles 214733
+b5_tewkes 27s across draws 339 triangles 844321
