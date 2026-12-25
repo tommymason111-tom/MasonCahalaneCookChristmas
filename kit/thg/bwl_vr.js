@@ -1,6 +1,6 @@
 // bwl_vr.js LABEL id [pics] : fought with in the headset: hands up, ducked, and hands down; is your view ever touched, and how near does anything get to your face?
 const L = require('./jc_lib.js'), kit = require('./bwl_kit.js');
-module.exports = async (o) => { const { log, args } = o, id = args[1] || 'queenie', pics = args[2] === 'pics', pg = await L.open(o, { place: 'sandybay', mode: 'roam' }); await pg.evaluate(kit);
+module.exports = async (o) => { const { log, args } = o, id = args[1] || 'queenie', pics = args[2] === 'pics', pg = await L.open(o, { place: 'sandybay', mode: 'roam' }); await pg.exposeFunction('TELL', (x) => log(x)); await pg.evaluate(kit);
   const r = await pg.evaluate(async ([id, pics]) => { const out = { got: {} }, V = J.V; try { out.ready = await BW.ready(); await J.hands(); const c = await BW.get(id, 1.25), B = XM.npc.brawl, P = XM.player, S = () => c.brawl, f = { fine: true, step: 1 / 72 }; const aimMe = () => { const p = c.rag.root; J.at(P.head.x, P.head.z, J.to(p.x, p.z)); }; aimMe();
       const up = () => { const a = P.fwd, l = Math.hypot(a.x, a.z), x = a.x / l, z = a.z / l; for (const [s, k] of [['left', 1], ['right', -1]]) J.H[s].put(new V(P.head.x + x * 0.36 + z * 0.15 * k, P.head.y - 0.22, P.head.z + z * 0.36 - x * 0.15 * k)); }, downs = () => { J.H.left.rest(); J.H.right.rest(); };
       downs(); await J.run(0.3, null, f); let near = 9, who = '', rp = P.rig.position.clone(), rq = P.rig.quaternion.clone(), moved = 0, worst = null; const _v = new V(), _w = new V();
