@@ -239,8 +239,8 @@ def drinks_door():
 
 # ------------------------------------------------------------------ THE ONES MADE AGAIN: as they were, with a bigger picture each (and more round their curves), so they stand being looked at from close to
 def again(id, tex, tris=None, **o): THINGS[id] = {**WAS[id], 'set': 'fittk', 'tex': tex, **({'tris': tris} if tris else {}), **o}
-for id, tex, tris in (('tk-sink', 448, 2600), ('washing-machine', 640, 3000), ('tumble-dryer', 640, 3000), ('washer-door', 320, 1300), ('dryer-door', 320, 1300), ('tk-breadbin', 640, 1300), ('fire-tewkes', 640, 3300),
-    ('tl-lever', 192, 420), ('tl-switch', 128, 40), ('tl-socket', 192, 40), ('tl-thermostat', 128, 60), ('tl-settop', 192, 60), ('tl-pendant', 192, 620), ('tl-ceil-light', 96, 200), ('tk-strip', 192, 180), ('tk-spot', 96, 160)): again(id, tex, tris)
+for id, tex, tris in (('tk-sink', 448, 2600), ('washing-machine', 640, 3000), ('tumble-dryer', 640, 3000), ('washer-door', 448, 1300), ('dryer-door', 448, 1300), ('tk-breadbin', 640, 1300), ('fire-tewkes', 640, 3300),
+    ('tl-lever', 192, 420), ('tl-switch', 128, 40), ('tl-socket', 192, 40), ('tl-thermostat', 128, 60), ('tl-settop', 192, 60), ('tl-ceil-light', 96, 200), ('tk-strip', 192, 180), ('tk-spot', 96, 160)): again(id, tex, tris)
 def valve(s):
     """a radiator's pipe and valve: x 0 the end of the radiator, y 0 the wall, z 0 the floor (its panel 0.15 up). s -1: the left one, with its cap; 1: the right one, the dial"""
     from more_tl import plain, chrome, pot, label, rod

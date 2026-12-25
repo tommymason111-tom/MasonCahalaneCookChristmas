@@ -65,7 +65,7 @@ def machine(face, panel, drumcol, hole=0.158, gasket='#8b8f92', kick=None):
     fm = mat('front', make=lambda n: (lambda c: dict(col=c, gloss=0.62, bump=n.bump(c, 0.0012)))(n.img(face)[0]))
     slab('front', [(-0.295, 0.1225), (0.295, 0.1225), (0.295, 0.733), (-0.295, 0.733)], 0.02, fm, (0, FRONT + 0.01, 0), bevel=0.003, holes=[ring(hole, 40)])
     km = mat('kick', make=lambda n: (lambda c: dict(col=c, gloss=0.62, bump=n.bump(c, 0.0012)))(n.img(kick)[0]), texel=1.3); slab('kick', [(-0.295, 0.03), (0.295, 0.03), (0.295, 0.1195), (-0.295, 0.1195)], 0.02, km, (0, FRONT + 0.01, 0), bevel=0.003)      # (the plate along the foot, its own, with a gap over it)
-    onto(torus('press', 0.205, 0.0052, mat('white'), (0, FRONT + 0.0030, HOLE), FWD, seg=120, side=16)); onto(torus('press2', 0.224, 0.0040, mat('white'), (0, FRONT + 0.0026, HOLE), FWD, seg=120, side=14))      # (pressed round the porthole)
+    o = lathe('press', [(0.2360, -0.0003), (0.2330, 0.0001), (0.2290, 0.0007), (0.2250, 0.0014), (0.2210, 0.0018), (0.2160, 0.0018), (0.2120, 0.0013), (0.2090, 0.0007), (0.2060, 0.0002), (0.2030, -0.0003)], mat('white'), 144, 30); place(o, (0, FRONT, HOLE), FWD); onto(o)      # (pressed round the porthole: a low soft swell, wide enough for its picture to show it smooth)
     pm = mat('panel', make=lambda n: dict(col=n.img(panel)[0], gloss=0.6), texel=2.1)
     slab('panel', [(-0.295, 0.737), (0.295, 0.737), (0.295, 0.85), (-0.295, 0.85)], 0.026, pm, (0, FRONT + 0.013, 0), bevel=0.004)
     same(box('behind', (0.58, 0.004, 0.02), dark, (0, FRONT + 0.016, 0.735)))

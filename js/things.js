@@ -21,7 +21,8 @@ import { fetch } from './line.js';      // (each in its turn)
 import { sharper, unzip } from './sharper.js';
 import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 
-const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['fittk'], sandybay: [] };      // (HAVE: which files there are. ALSO: a house's other files: its fittings close up)
+const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['seatstk'], sandybay: [] };      // (HAVE: which files there are. ALSO: a house's other files: its seats and soft things)
+const NEWER = new Set(Object.values(ALSO).flat());      // (one of these has the last word on a thing that's in two)
 const SETS = new Map(), T = new Map(), MADE = new Map();      // (a file's name -> its pictures and material; a thing -> its shape; a shape turned or sized some way)
 
 // ---------------------------------------------------------------- how they shine
@@ -46,8 +47,8 @@ const LIT = `
 const SMOOTH = 'vec3 thS = normalize( mix( nonPerturbedNormal, normal, thN.z > 0.5 ? 1.0 : 0.08 ) );';
 // (the cars: lit from under by the grey of the road and their own insides, not the green of the lawn)
 const GREY = THREE.ShaderChunk.lights_pars_begin.replace('vec3 irradiance = mix( hemiLight.groundColor,', 'vec3 irradiance = mix( vec3( dot( hemiLight.groundColor, vec3( 0.3, 0.5, 0.2 ) ) ),');
-function solid(map, nrm, car = false, dyed = false, cabin = false) {
-  const m = new THREE.MeshLambertMaterial({ map, normalMap: nrm, side: THREE.DoubleSide }); m.name = 'things';
+function solid(map, nrm, car = false, dyed = false, cabin = false, corners = false) {
+  const m = new THREE.MeshLambertMaterial({ map, normalMap: nrm, side: THREE.DoubleSide, vertexColors: corners }); m.name = 'things';      // (corners: what it's dyed, and the soft dark in its creases, are in its corners: tools/things/soft.py)
   m.onBeforeCompile = (sh) => { if (car) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', GREY).replace('#include <map_fragment>', '#include <map_fragment>\n  if ( ! gl_FrontFacing ) diffuseColor.rgb = vec3( 0.012 );');      // (the inner side of its bodywork: black, not paint)
     if (dyed) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= mix( vColor, vec3( 1.0 ), smoothstep( 0.46, 0.7, texture2D( normalMap, vNormalMapUv ).z ) );');      // (one car in many colours: its paint takes the colour, not its glass, lamps, plates and wheels. Its chrome's edges are soft: cut off sharp they were like a saw's from close to)
     if (cabin) { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float day; varying float vDay;').replace('#include <uv_vertex>', '#include <uv_vertex>\n  vDay = day;');
@@ -87,12 +88,14 @@ export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m =
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)
 const get = async (u) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
 async function unpack(blob, big = false) { const buf = await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
+const LINEAR = Uint16Array.from({ length: 256 }, (_, i) => { const c = i / 255; return Math.round((c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4) * 65535); });
 function shape(F, r) {
   const P = new Uint16Array(F.buf, F.at + r.p, r.n * 3), K = new Int8Array(F.buf, F.at + r.k, r.n * 3), I = r.n < 65536 ? new Uint16Array(F.buf, F.at + r.i, r.t * 3) : new Uint32Array(F.buf, F.at + r.i, r.t * 3), p = new Float32Array(r.n * 3), k = new Float32Array(r.n * 3), g = new THREE.BufferGeometry();
   for (let i = 0; i < p.length; i++) { const a = i % 3; p[i] = r.lo[a] + P[i] / 65535 * r.d[a]; k[i] = K[i] / 127; }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(k, 3));
   if (r.c !== undefined) { const C = new Uint8Array(F.buf, F.at + r.c, r.n * 4), c = new Float32Array(r.n * 4); for (let i = 0; i < c.length; i++) c[i] = C[i] / 255; g.setAttribute('color', new THREE.BufferAttribute(c, 4)); }
   else { const U = new Uint16Array(F.buf, F.at + r.u, r.n * 2), u = new Float32Array(r.n * 2); for (let i = 0; i < u.length; i++) u[i] = U[i] / 65535; g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); }
+  if (F.list.dyed) { const a = r.a !== undefined ? new Uint8Array(F.buf, F.at + r.a, r.n * 3) : null, c = new Uint16Array(r.n * 4).fill(65535); if (a) for (let i = 0; i < r.n; i++) for (let j = 0; j < 3; j++) c[i * 4 + j] = LINEAR[a[i * 3 + j]]; g.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); }      // (sixteen bits each: in eight the dark ones went in steps)
   if (r.l !== undefined) { const L = new Uint8Array(F.buf, F.at + r.l, r.n), l = new Uint8Array(r.n * 4); for (let i = 0; i < r.n; i++) l[i * 4] = L[i]; g.setAttribute('day', new THREE.BufferAttribute(l, 4, true)); }      // (four to a corner, though there's only the one: the chip likes them in fours)
   g.setIndex(new THREE.BufferAttribute(I.slice(), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
 }
@@ -101,7 +104,7 @@ const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => ({ widt
 function open(name, early = false) {      // (early: a phone's house can be begun with their shapes alone)
   let S = SETS.get(name); if (S) return S; S = { name, mat: null }; SETS.set(name, S); const small = canAstc();
   S.fetch = [get(at(name + '.geo.tex')), ...(small ? [get(at(name + '.lo.tex'))] : [get(at(name + '_c.webp')), get(at(name + '_n.webp'))])]; for (const p of S.fetch) p.catch(() => {});
-  let up; S.up = new Promise(r => { up = r; }); S.in = (async () => { const geo = await S.fetch[0]; let F = early && small && PHONE ? await unpack(geo) : null; const ready = () => { S.car = name === 'cars' || name === 'police' || name === 'scooter' || name === 'heat'; S.mat = solid(S.c, S.n, S.car); for (const [id, r] of Object.entries(F.list.things)) T.set(id, { set: S, F, r }); up(); };
+  let up; S.up = new Promise(r => { up = r; }); S.in = (async () => { const geo = await S.fetch[0]; let F = early && small && PHONE ? await unpack(geo) : null; const ready = () => { S.car = name === 'cars' || name === 'police' || name === 'scooter' || name === 'heat'; S.mat = solid(S.c, S.n, S.car, false, false, !!F.list.dyed); for (const [id, r] of Object.entries(F.list.things)) if (NEWER.has(name) || !NEWER.has(T.get(id)?.set?.name)) T.set(id, { set: S, F, r }); up(); };
     if (F && SETS.get(name) === S) { S.c = new THREE.CompressedTexture([], 1024, 1024, FORMAT[4]); S.n = new THREE.CompressedTexture([], 1024, 1024, FORMAT[4]); ready(); }      // (nothing in them yet: they're filled in, below, before they're ever drawn)
     const [, a, b] = await Promise.all(S.fetch); if (!F) F = await unpack(geo);
     if (small) { const L = S.lo = await unpack(a), tex = (k, had) => { const lv = levels(L, k), t = had || new THREE.CompressedTexture(); t.mipmaps = lv; t.image = { width: lv[0].width, height: lv[0].height }; t.format = FORMAT[L.list[k].block]; return setUp(t, k === 'c'); }; S.c = tex('c', S.c); S.n = tex('n', S.n); if (S.small) { S.lo = null; for (const t of [S.c, S.n]) t.onUpdate = () => { t.mipmaps = []; }; } else if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }      // (a phone has little to spare while the family are coming in: its sharp pictures are fetched after, one lot at a time (sharpen))
@@ -116,7 +119,7 @@ export const extra = (name, small = false) => { const S = open(name); if (small)
 export function drop(n) { const S = SETS.get(n); if (!S) return; for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); if (S.cabin) S.cabin.dispose(); } SETS.delete(n); }
 // (another house: the last one's own pictures and shapes are let go of)
 export async function load(place) { const want = names(place); for (const n of [...SETS.keys()]) if (!want.includes(n)) drop(n);
-  await Promise.all([...names(place).map(n => open(n, true).up), firs.load(place)]); }
+  await Promise.all([...want.map(n => open(n, true).up), firs.load(place)]); }
 export const pictures = () => Promise.all([firs.pictures(), ...[...SETS.values()].map(S => S.in.catch(() => {}))]);
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); firs.forget(); }

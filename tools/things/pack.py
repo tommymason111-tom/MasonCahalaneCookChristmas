@@ -46,25 +46,27 @@ def main():
         for i in L:
             for p in (own(i), P2(i)):
                 if p and p not in PX: PX[p] = M[p]['tex'] if p in M else Image.open(os.path.join(src, p + '_c.png')).size[0]
-        W, H, at = pack_squares(list(PX.items())); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
+        TALL = {p: Image.open(os.path.join(src, p + '_c.png')).size for p in PX}      # (a sheet may be taller than it's wide, if it's the only picture there is)
+        W, H, at = pack_squares(list(PX.items())) if len(PX) > 1 else (*TALL[own(L[0])], {own(L[0]): (0, 0)}); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
         def put(a):
             nonlocal o
             b = a.tobytes(); b += b'\0' * ((4 - len(b) % 4) % 4); blobs.append(b); o += len(b); return o - len(b)
-        def shape(v, i, uv=None, col=False):
+        def shape(v, i, uv=None, col=False, a=None):
             p = v[:, :3]; lo, hi = p.min(0), p.max(0); d = np.maximum(hi - lo, 1e-6); n = v[:, 3:6]; n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
             r = dict(n=len(v), t=len(i) // 3, lo=[round(float(x), 6) for x in lo], d=[round(float(x), 6) for x in d], p=put(np.round((p - lo) / d * 65535).astype('<u2')), k=put(np.round(n * 127).astype('i1')), i=put(i.astype('<u2') if len(v) < 65536 else i.astype('<u4')))
             if col: r['c'] = put(np.round(np.clip(v[:, 6:10], 0, 1) * 255).astype('u1'))
             else: r['u'] = put(np.round(np.clip(uv, 0, 1) * 65535).astype('<u2'))
+            if a is not None: r['a'] = put(a.astype('u1'))      # (what it's dyed, and the soft dark in its creases: soft.py)
             return r
         for p, (x, y) in at.items(): C.paste(Image.open(os.path.join(src, p + '_c.png')), (x, y)); N.paste(Image.open(os.path.join(src, p + '_n.png')), (x, y))
-        on = lambda v, p: (np.clip(v[:, 6:8], 0, 1) * PX[p] + at[p]) / (W, H)
+        on = lambda v, p: (np.clip(v[:, 6:8], 0, 1) * TALL[p] + at[p]) / (W, H)
         for i in L:
             v, ii = D[i]['v'], D[i]['i']; uv = on(v, own(i))
             if P2(i): ii = np.concatenate([ii.astype('u4'), D[i]['i2'].astype('u4') + len(v)]); uv = np.concatenate([uv, on(D[i]['v2'], P2(i))]); v = np.concatenate([v[:, :8], D[i]['v2']])
-            things[i] = dict(size=M[i]['size'], s=shape(v, ii, uv)); 
+            things[i] = dict(size=M[i]['size'], s=shape(v, ii, uv, a=D[i]['a'] if 'a' in D[i] else None)); 
             if 'gv' in D[i]: things[i]['g'] = shape(D[i]['gv'], D[i]['gi'], col=True)
         new = os.path.join(WORK, 'new-' + S + ('-%d' % os.getpid() if QUICK else '')); os.makedirs(new, exist_ok=True)      # (made to one side, and all swapped in together: the shapes never go with another pack's pictures)
-        n1 = write(os.path.join(new, S + '.geo.tex'), dict(w=W, h=H, things=things), blobs); C.save(os.path.join(new, S + '_c.webp'), quality=94, method=0 if QUICK else 6); N.save(os.path.join(new, S + '_n.webp'), quality=95, method=0 if QUICK else 6)
+        n1 = write(os.path.join(new, S + '.geo.tex'), dict(w=W, h=H, **({'dyed': 1} if any('a' in t['s'] for t in things.values()) else {}), things=things), blobs); C.save(os.path.join(new, S + '_c.webp'), quality=94, method=0 if QUICK else 6); N.save(os.path.join(new, S + '_n.webp'), quality=95, method=0 if QUICK else 6)
         if QUICK:
             for f in ('.geo.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
             print(S, len(L), 'things', f'{W}x{H}', 'QUICK: computers only', flush=True); continue
