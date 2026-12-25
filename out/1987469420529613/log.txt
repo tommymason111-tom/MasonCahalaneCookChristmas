@@ -3,3 +3,5 @@ tlp1 20s SAYS sharper: strips could not be checked
 tlp1 21s SAYS sharper: strips could not be checked
 tlp1 50s in {"stand":[6.46,1.19,-1.31],"hint":["btn-sprint","btn-zoom","btn-grab","btn-jump"]}
 tlp1 88s {"held":true,"word":"PHOTO","on":1,"stats":{"things":199,"hid":0,"turns":2,"most":92.9},"walls":false,"W":[false,0],"stats2":{"things":308,"hid":0,"turns":5,"most":92.9},"ms":[31.9,18.6,25.1,13.7,9.5,8.6,8,21.8,9.3,8.6,14.2,12.2,10.8,9.9,10.3,10.7,14.4,11.7,9,15.6,12.1,11.5,16.5,11.1,14.5,14,13.6,8.5,8.8,7.7,11.7,9.8,7.2,17.2,24,10.8,10.7,566.5,24,43.9],"who":"jimmy","U":["btn-eat:PHOTO","btn-grab:PUT DOWN"]}
+tlp1 420s FAILED page.evaluate: Target page, context or browser has been closed
+tlp1 420s PROBLEMS 3 warning sharper: strips could not be checked
