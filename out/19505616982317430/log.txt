@@ -1,2 +1,0 @@
-g1 241s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-g1 241s PROBLEMS 1 PAGEERR The requested module './wind.js' does not provide an export named 'BLOWN'
