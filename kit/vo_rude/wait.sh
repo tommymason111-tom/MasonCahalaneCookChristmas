@@ -1,0 +1,2 @@
+# waits up to 105 s for any of these to have something in it that hadn't before
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vo_rude; for i in $(seq 1 10); do N=; for l in RU1 RU2 RL2 RL3 RM1 RM2 RB1 RB2 RB3 RS1 RP1 RP2 RF1 RS2 RS3 RC1 RC2 LO1; do [ -s $S/$l.txt ] && ! grep -qx $l $S/seen 2>/dev/null && N="$N $l"; done; [ -n "$N" ] && break; sleep 10; done; for l in $N; do echo $l >> $S/seen; echo "== $l"; cut -c1-${W:-300} $S/$l.txt | head -${H:-80}; done; echo "still out: $(wc -l < $S/../far/status.txt)"
