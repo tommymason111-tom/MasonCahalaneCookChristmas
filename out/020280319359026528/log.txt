@@ -1,0 +1,9 @@
+Ponce 47s NOT the one listed park/clouds.webp e6b68b41 b26455fc2c
+Ponce 47s NOT the one listed parked/see3.tex b93784bd5e 430d53650d
+Ponce 47s NOT the one listed parked/see2.tex b93784bd5e b2533c0df4
+Ponce 47s NOT the one listed parked/see4.tex b93784bd5e a42bb72fe8
+Ponce 47s NOT the one listed parked/see1.tex b93784bd5e 2b039ef0c2
+Ponce 47s files 220 twice 0 not as listed 5 buildings []
+Ponce 47s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   old
