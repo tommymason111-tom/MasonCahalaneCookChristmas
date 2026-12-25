@@ -20,3 +20,7 @@ t4iphone 127s hall_mid {"eye":[0,1.6,-1.65],"faces":[[51,113,174],[59,142,197]],
 t4iphone 133s front_door {"eye":[0.06,1.75,1.21],"faces":[[22,54,88],[58,129,194]],"wall":[24,147,173],"floor":[25,41,148],"ceil":[24,89,197],"thing":[27,82,136],"all":[24,92,169],"burnt":0,"black":0.3,"dim":10.1}
 t4iphone 139s back_door {"eye":[-3.19,1.8,-12.21],"faces":[[34,100,189],[38,98,188]],"wall":[23,150,235],"floor":[10,19,59],"ceil":[5,123,169],"thing":[5,66,215],"all":[10,106,219],"burnt":0,"black":5.4,"dim":31.2}
 t4iphone 144s side_door {"eye":[5.94,1.6,-6.6],"faces":[[32,84,171],[55,135,194]],"wall":[20,44,159],"floor":[21,34,82],"ceil":[3,78,151],"thing":[4,28,152],"all":[18,38,151],"burnt":0,"black":2.1,"dim":29.6}
+t4iphone 150s drive {"eye":[4.95,1.6,3.52],"faces":[[7,69,143],[67,117,124]],"wall":[28,162,185],"floor":[88,116,172],"ceil":[9,71,144],"thing":[26,45,135],"all":[26,51,171],"burnt":0,"black":0.8,"dim":19.1}
+t4iphone 156s deck_far {"eye":[-1.32,1.8,-15.95],"faces":[[40,109,187],[15,133,206]],"wall":[15,62,163],"floor":[6,14,46],"ceil":[57,65,71],"thing":[10,67,141],"all":[9,62,141],"burnt":0,"black":7.4,"dim":29.4}
+t4iphone 156s PROBLEMS 19 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
