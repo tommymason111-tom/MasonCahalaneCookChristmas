@@ -1,0 +1,7 @@
+TD 72s stood there                        usual 4.9  95% 9  99% 14  worst 27.1
+TD 72s case (yours)                       usual 4.5  95% 7.5  99% 10.7  worst 16.5
+TD 72s vac (yours)                        usual 4.2  95% 7  99% 8.3  worst 9.9
+TD 72s all eight at once                  usual 4.4  95% 8.4  99% 11  worst 14.4
+TD 72s the same ones just knocked over    usual 4.4  95% 6.6  99% 9  worst 11.4
+TD 72s {"programs":[186,186],"textures":[387,393],"geometries":[518,518],"left":[0,0]}
+TD 72s no errors
