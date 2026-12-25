@@ -1,7 +1,0 @@
-FmkP 17s tommy roam: NOT ready-made: worked out here, 4676 ms, key fin|map tewkes|149.10wllup12670ac|a900865828.6b399e5c37.d07e221164
-FmkP 34s karen hangry: NOT ready-made: worked out here, 5228 ms, key fin|map tewkes|149.10wllup12670ac|a900865828.6b399e5c37.d07e221164
-FmkP 49s joan roam: NOT ready-made: worked out here, 4540 ms, key fin|map tewkes|149.10wllup12670ac|a900865828.6b399e5c37.d07e221164
-FmkP 63s jimmy fling: NOT ready-made: worked out here, 4429 ms, key fin|map tewkes fling|165.8gso5qhvfngz|a900865828.6b399e5c37.d07e221164
-FmkP 78s lisa fling: NOT ready-made: worked out here, 5478 ms, key fin|map tewkes fling|165.8gso5qhvfngz|a900865828.6b399e5c37.d07e221164
-FmkP 79s NOT RIGHT: roam, hangry, roam, fling, fling
-FmkP 79s PROBLEMS 1 warning sharper: strips could not be checked
