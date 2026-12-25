@@ -1,0 +1,64 @@
+lg2_first3 15s SAYS sharper: strips could not be checked
+lg2_first3 52s there 212 programs, used 114
+lg2_first3 72s ANS 
+out pistol | WAS THERE | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | differs: 
+shot ak | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  bar things Mesh behind the bar  batch light | differs: 
+shot ak | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  clean glasses Mesh behind the bar  batch light | differs: 
+shot ak | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  clean glasses Mesh behind the bar  batch light | differs: 
+out raygun | WAS THERE | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | differs: 
+UP
+out pistol | texSubImage2D | 1024k | 512x512 HTMLCanvasElement | 1.3 ms | ShaderMaterial  dream fx Mesh    light
+out pistol | texSubImage2D | 1036k | 429x618 HTMLCanvasElement | 2.0 ms | MeshBasicMaterial  clubhouse: little signs Mesh clubhouse: little signs   light
+out pistol | compressedTexSubImage2D | 457k |  | 0.0 ms | cdn.js:23766<cdn.js:25223<cdn.js:24790<cdn.js:31676
+out pistol | compressedTexSubImage2D | 116k |  | 3.4 ms | cdn.js:23766<cdn.js:25223<cdn.js:24790<cdn.js:31676
+out pistol | compressedTexSubImage2D | 116k |  | 0.0 ms | sharper.js:31<famtex.js:84<famtex.js:88
+out pistol | compressedTexSubImage2D | 457k |  | 0.1 ms | sharper.js:31<famtex.js:84<famtex.js:88
+out pistol | compressedTexSubImage2D | 1828k |  | 0.5 ms | sharper.js:31<famtex.js:84<famtex.js:88
+out pistol | texSubImage2D | 14212k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out pistol | texImage2D | 888k |  | 0.0 ms | cdn.js:23822<cdn.js:25695<cdn.js:26171<cdn.js:31152
+out pistol | texSubImage2D | 1777k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out pistol | texSubImage2D | 3553k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out pistol | texSubImage2D | 5330k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 1777k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 258k | 600x110 HTMLCanvasElement | 1.9 ms | MeshBasicMaterial   Mesh headset cards   light
+out ak | texSubImage2D | 4k |  | 5.4 ms | MeshDepthMaterial  teddy SkinnedMesh teddy   light
+out ak | texSubImage2D | 14212k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 3553k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 2323k | 1775x335 HTMLCanvasElement | 8.5 ms | MeshBasicMaterial  the bar: the blackboard Mesh the bar: the blackboard   light
+shot ak | texSubImage2D | 14212k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 1777k |  | 0.0 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 2323k | 1775x335 HTMLCanvasElement | 4.4 ms | MeshBasicMaterial  the bar: the blackboard Mesh the bar: the blackboard   light
+out raygun | texSubImage2D | 4k |  | 2.3 ms | MeshDepthMaterial  teddy SkinnedMesh teddy   light
+shot raygun | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 9k |  | 3.8 ms | MeshLambertMaterial   SkinnedMesh    light
+shot raygun | texSubImage2D | 14212k |  | 2.8 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 5330k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 258k | 600x110 HTMLCanvasElement | 1.4 ms | MeshBasicMaterial   Mesh headset cards   light
+shot minigun | texSubImage2D | 14212k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 5330k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 14212k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 3553k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 5330k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 3553k |  | 0.3 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 5330k |  | 0.2 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:98<main.js:975<main.js:197<main.js:201
+lg2_first3 72s PROBLEMS 1 warning sharper: strips could not be checked
