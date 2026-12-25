@@ -41,7 +41,9 @@ export class Steady {
   took() { this.tookAt = performance.now(); }
   waited(t = performance.now()) { return this.pickedAt ? t - this.pickedAt : 0; }
   get none() { return this.choosing && this.moving && performance.now() - this.lateAt < 60; }
-  get mb() { if (this.choosing) return this.moving ? clamp(this.mbs / 4, 0.5, 1) : clamp(this.mbs, 2, MOST); return this.moving ? clamp(this.mbs / 2, 2, 3) : clamp(this.mbs, 4, MOST); }
+  // (still choosing: one or two while you're moving about. It was a half to one, and with somebody who never stood still most of the house's pictures were left till after the last card: twelve seconds more at the door.
+  //  Once you've picked it: as much as it takes if you're stood still, as nobody can see a late one then; if you aren't, three, and more the longer you've waited)
+  get mb() { if (this.choosing) return this.moving ? clamp(this.mbs / 3, 1, 2) : clamp(this.mbs, 2, MOST); return this.moving ? clamp(this.mbs / 2 + this.waited() / 2000, 3, MOST) : MOST + 2; }
   // (a shader's made by the browser's other half, the one that hands the pictures over, so on some headsets everything waits while it is. Where they've turned out dear: fewer, further apart)
   get apart() { const dear = this.dear > 0.5; return this.choosing ? (dear ? 6 : this.moving ? 3 : 1) : dear && this.waited() < 6000 ? 2 : 1; }
   // (and how many may be being made at once: the browser's other half has more than one pair of hands. One, while you're picking cards and moving about; more once you're waiting for the door)
