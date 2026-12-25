@@ -101,6 +101,14 @@ function make(far) {
 function many(quads, room, stay) { const g = new THREE.InstancedBufferGeometry(), I = new Uint16Array(quads * 6); for (let i = 0; i < quads; i++) I.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6); g.setIndex(new THREE.BufferAttribute(I, 1)); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
   for (const k of ['at', 'how']) { const a = new THREE.InstancedBufferAttribute(new Float32Array(room * 4), 4); if (!stay) a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); } g.instanceCount = 0; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5); g.userData.keep = true; return g; }
 
+// SWING-MOD-START
+// (each square of land, each small tree and each big one asked about in a little piece of its own. They're asked by the thousand, but only as you look round: all in one long piece, the browser
+//  never got round to making it quick, and every sum in it left a number behind. AT: where you are, which way you're looking, and how far each kind's wanted, handed over once)
+const AT = new Float64Array(8);
+function among(c, V, all, seen) { const cx = c.x - AT[0], cz = c.z - AT[1], cd = Math.sqrt(cx * cx + cz * cz), q = cd - c.r; if (q > c.reach) return false; if (!(q > 50)) return true; const f = cx * AT[2] + cz * AT[3]; return V ? (all ? cd < 70 || f > -0.25 * cd : f > 0.3 * cd - (c.r + 6) * 1.1 - 1.5) : seen(cx, cz, c.r + 6); }
+function littleOne(t, V, all, seen, pressed) { const dx = t.x - AT[0], dz = t.z - AT[1], q = dx * dx + dz * dz, r = AT[4] * t.far; if (q > r * r) return false; const e = Math.sqrt(q), f = dx * AT[2] + dz * AT[3]; t.d = e / t.far; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 0.8) * 1.1 - 1.5) : seen(dx, dz, t.r + 0.8); t.flat = !!pressed && q < 60 && pressed(t.x, t.z); return true; }
+function bigOne(t, V, all, seen) { const dx = t.x - AT[0], dz = t.z - AT[1], q = dx * dx + dz * dz, r = AT[5] * t.far; if (q > r * r) return 0; const e = Math.sqrt(q), d = t.d = e / t.far; if (d > NEAR + BAND * 1.6 + 1.5 && d > AT[6]) return 0; const f = dx * AT[2] + dz * AT[3]; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 1.5) * 1.1 - 1.5) : seen(dx, dz, t.r + 1.5); return (d < NEAR + BAND * 1.6 + 1.5 ? 1 : 0) | (t.on && d < AT[6] && d > AT[7] ? 2 : 0); }
+// SWING-MOD-END
 // ---------------------------------------------------------------- the trees
 export class ParkTrees {
   constructor(root) {
@@ -127,9 +135,9 @@ export class ParkTrees {
     if (this.dead || !this.n) return; const N1 = this.N1 || (this.N1 = []), M1 = this.M1 || (this.M1 = []), S1 = this.S1 || (this.S1 = []), cut = this.cut, cn = cut[0], cm = cut[1], cs = cut[2], a = BAND * 1.6 + 1.5, b = SBAND + 1.5; this.x = x; this.z = z; let nN = 0, nM = 0, nS = 0;      // (the same three lists every time, and how many are in each: emptied and filled again they were made afresh, a bit longer at a time)
     // (which way you're looking, from park.js look(): the same sum as its seen(), but done here. Asked one tree at a time it left a heap of old numbers behind, thousands a look, just as you turn your head, for the browser to stop and clear up)
     const V = seen.v, fx = V ? V[0] : 0, fz = V ? V[1] : 0, all = !!V && V[2] > 0, CS = this.cells;
-    for (let ci = 0; ci < CS.length; ci++) { const c = CS[ci], cx = c.x - x, cz = c.z - z, cd = Math.sqrt(cx * cx + cz * cz), q = cd - c.r; if (q > c.reach) continue; if (q > 50) { const f = cx * fx + cz * fz; if (!(V ? (all ? cd < 70 || f > -0.25 * cd : f > 0.3 * cd - (c.r + 6) * 1.1 - 1.5) : seen(cx, cz, c.r + 6))) continue; }
-      const CL = c.L; for (let i = 0; i < CL.length; i++) { const t = CL[i], dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz; if (t.small) { const r = (Math.min(CLOSE, cs + 4) + b) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; const e = Math.sqrt(q), f = dx * fx + dz * fz; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 0.8) * 1.1 - 1.5) : seen(dx, dz, t.r + 0.8); t.flat = !!pressed && q < 60 && pressed(t.x, t.z); S1[nS++] = t; continue; }
-        const r = (MID + a) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; if (t.d > NEAR + a && t.d > cm + a) continue; const e = Math.sqrt(q), f = dx * fx + dz * fz; t.on = V ? (all ? e < 70 || f > -0.25 * e : f > 0.3 * e - (t.r + 1.5) * 1.1 - 1.5) : seen(dx, dz, t.r + 1.5); if (t.d < NEAR + a) N1[nN++] = t; if (t.on && t.d < cm + a && t.d > cn - BAND - 1.5) M1[nM++] = t; } }
+    AT[0] = x; AT[1] = z; AT[2] = fx; AT[3] = fz; AT[4] = Math.min(CLOSE, cs + 4) + b; AT[5] = MID + a; AT[6] = cm + a; AT[7] = cn - BAND - 1.5;
+    for (let ci = 0; ci < CS.length; ci++) { const c = CS[ci]; if (!among(c, V, all, seen)) continue;
+      const CL = c.L; for (let i = 0; i < CL.length; i++) { const t = CL[i]; if (t.small) { if (littleOne(t, V, all, seen, pressed)) S1[nS++] = t; continue; } const k = bigOne(t, V, all, seen); if (k & 1) N1[nN++] = t; if (k & 2) M1[nM++] = t; } }
     nearestFirst(N1, nN); nearestFirst(M1, nM); nearestFirst(S1, nS);
     // (too many close together: the further ones of them change sooner)
     this.aim[0] = Math.max(6, Math.min(NEAR, nN > FEW ? N1[FEW].d - BAND : NEAR)); this.aim[1] = Math.max(30, Math.min(MID, nM > MANY ? M1[MANY].d - BAND : cm < MID ? cm + 4 : MID)); this.aim[2] = Math.max(4.5, Math.min(CLOSE, nS > LOTS ? S1[LOTS].d - SBAND : CLOSE));

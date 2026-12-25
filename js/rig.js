@@ -919,7 +919,7 @@ export class Rig {
     for (let i = 0; i < nC; i++) { const b = all[i]; P[i].copy(b.position); Q[i].copy(b.quaternion); S[i].copy(b.scale); }
     this.t += dt; const now = performance.now(), seen = now - this.drawnAt < 600;
     if (s.hem) this.hemStep(dt, seen);
-    for (const b of s.bones) {
+    for (let bi = 0; bi < s.bones.length; bi++) { const b = s.bones[bi];
       const i = b.i, p = P[i], q = Q[i], sc = S[i];
       switch (b.kind) {
         case 'fan': q.copy(Q[b.P]).slerp(Q[b.C], b.t); this.D(b.P, b.R, p); p.lerp(this.D(b.C, b.R, _v), b.t); sc.copy(S[b.P]).lerp(S[b.C], b.t); break;
@@ -967,7 +967,7 @@ Rig.prototype.hemStep = function (dt, seen) {
     C.ring = new Float32Array(N); C.lj = new Float32Array(N); C.pt = new Float32Array(N * 3);
     for (let m = 0; m < N; m++) { const q = ((Math.floor(m / J1) + 1) % K) * J1 + m % J1; C.ring[m] = Math.hypot(H.p[m * 3] - H.p[q * 3], H.p[m * 3 + 1] - H.p[q * 3 + 1], H.p[m * 3 + 2] - H.p[q * 3 + 2]); }
     for (let m = 0; m < N; m++) { const j = m % J1; C.rest[m] = j ? Math.hypot(H.p[m * 3] - H.p[m * 3 - 3], H.p[m * 3 + 1] - H.p[m * 3 - 2], H.p[m * 3 + 2] - H.p[m * 3 - 1]) : 0; } }
-  const X = C.x, PV = C.pv, T = C.t, pt = _v3;
+  const X = C.x, PV = C.pv, T = C.t;
   // (where the skinning carries each point: each bone that carries any of them as a matrix, once a frame, then blended)
   if (!C.ub) { C.ub = [...new Set(H.w.concat(H.w2 || []).flatMap(w => w.filter((_, q) => q % 2 === 0)))]; C.M = new Float64Array(C.ub.length * 12); C.slot = new Map(C.ub.map((b, i) => [b, i * 12])); C.wm = H.w.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)); C.wm2 = H.w2 ? H.w2.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)) : null;
     if (this.r.skirtStiff != null && H.segs) { const nc = H.segs.length; C.d0 = new Float32Array(N * nc); C.sd = new Float32Array(N); C.seg = H.segs.map(() => [new THREE.Vector3(), new THREE.Vector3()]);
@@ -977,27 +977,14 @@ Rig.prototype.hemStep = function (dt, seen) {
     C.sit = new Float32Array(2); C.hx = Math.abs(this.r.defs[H.legs ? H.legs[0] : 0].a.x) || 0.1; C.ld = H.legs ? H.legs.map(i => { const d = this.r.defs[i]; return d.b.clone().sub(d.a).normalize(); }) : null; }
   // (how far each thigh is lifted from the hips: sitting, the dress goes with the legs instead (w2); walking, as it hangs)
   if (C.wm2) for (let s = 0; s < 2; s++) { _v.copy(C.ld[s]).applyQuaternion(this.Q[H.legs[s]]); _v2.set(0, -1, 0).applyQuaternion(this.Q[this.spec.pelvis]); const a = Math.acos(Math.max(-1, Math.min(1, _v.dot(_v2)))), t = Math.min(1, Math.max(0, (a - 0.8) / 0.5)); C.sit[s] = t * t * (3 - 2 * t); }
-  const M = C.M, Q = this.Q, S = this.S, P = this.P, R = this.spec.rest;
-  H.caps.forEach((c, ci) => { const A = C.cap[ci][0], B = C.cap[ci][1]; this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), A); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), B); });
-  if (C.seg) H.segs.forEach((c, ci) => { this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), C.seg[ci][0]); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), C.seg[ci][1]); });
+  if (!C.f) C.f = new Float64Array(6); C.f[0] = kH; const M = C.M, Q = this.Q, S = this.S, P = this.P, R = this.spec.rest;
+  ends(this, H.caps, C.cap);
+  if (C.seg) ends(this, H.segs, C.seg);
   for (let u = 0; u < C.ub.length; u++) { const b = C.ub[u], q = Q[b], sc = S[b], o = u * 12, x = q.x, y = q.y, z = q.z, w = q.w;
     const r00 = 1 - 2 * (y * y + z * z), r01 = 2 * (x * y - z * w), r02 = 2 * (x * z + y * w), r10 = 2 * (x * y + z * w), r11 = 1 - 2 * (x * x + z * z), r12 = 2 * (y * z - x * w), r20 = 2 * (x * z - y * w), r21 = 2 * (y * z + x * w), r22 = 1 - 2 * (x * x + y * y);
     M[o] = r00 * sc.x; M[o + 1] = r01 * sc.y; M[o + 2] = r02 * sc.z; M[o + 4] = r10 * sc.x; M[o + 5] = r11 * sc.y; M[o + 6] = r12 * sc.z; M[o + 8] = r20 * sc.x; M[o + 9] = r21 * sc.y; M[o + 10] = r22 * sc.z;
     const rb = R[b]; M[o + 3] = P[b].x - (M[o] * rb.x + M[o + 1] * rb.y + M[o + 2] * rb.z); M[o + 7] = P[b].y - (M[o + 4] * rb.x + M[o + 5] * rb.y + M[o + 6] * rb.z); M[o + 11] = P[b].z - (M[o + 8] * rb.x + M[o + 9] * rb.y + M[o + 10] * rb.z); }
-  for (let m = 0; m < N; m++) { const w = C.wm[m], px = H.p[m * 3], py = H.p[m * 3 + 1], pz = H.p[m * 3 + 2]; let tx = 0, ty = 0, tz = 0;
-    for (let q = 0; q < w.length; q += 2) { const o = w[q], k = w[q + 1]; tx += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); ty += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); tz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
-    if (C.wm2 && m % J1 && (C.sit[0] > 0 || C.sit[1] > 0)) { const sL = Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6)), f = sL * C.sit[0] + (1 - sL) * C.sit[1];
-      if (f > 0) { const w2 = C.wm2[m]; let ux = 0, uy = 0, uz = 0; for (let q = 0; q < w2.length; q += 2) { const o = w2[q], k = w2[q + 1]; ux += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); uy += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); uz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
-        tx += (ux - tx) * f; ty += (uy - ty) * f; tz += (uz - tz) * f; } }
-    // (a tight dress (skirtStiff), sitting: never nearer a leg than it hangs off it standing, and a little more, so a knee or a
-    //  calf bent up under it can't come through between the chains. Walking it hangs as before. Only the dress round each leg's own side: between the
-    //  legs and behind them it was pushed both ways at once; and a full skirt stands off the legs anyway)
-    if (C.d0 && m % J1) { const sd = C.sd[m], fs = C.wm2 ? Math.min(1, 2 * ((Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[0] + (1 - Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[1])) : 0;
-      if (sd * fs > 0) for (let ci = 0; ci < H.segs.length; ci++) { if ((H.segs[ci].a[0] > 0) !== (px > 0)) continue; const A = C.seg[ci][0], B = C.seg[ci][1], r = (C.d0[m * H.segs.length + ci] + SITOFF * kH) * sd * fs;
-        const ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, t = Math.min(1, Math.max(0, ((tx - A.x) * ax + (ty - A.y) * ay + (tz - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
-        const dx = tx - (A.x + ax * t), dy = ty - (A.y + ay * t), dz = tz - (A.z + az * t), d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (d < r && d > 1e-6) { const k = r / d; tx = A.x + ax * t + dx * k; ty = A.y + ay * t + dy * k; tz = A.z + az * t + dz * k; } } }
-    T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
+  for (let m = 0; m < N; m++) hangs(C, H, m, J1);
   // (THE LEGS UNDER THE CLOTH, for a model whose clothes and legs are separate pieces (legs.js): at each ring's height, where each
   //  leg is and how thick; the cloth is never inside that, measured straight out from the dress's middle, so a thigh coming
   //  forward carries the front of the dress with it instead of coming through between two chains)
@@ -1005,7 +992,7 @@ Rig.prototype.hemStep = function (dt, seen) {
     const PU = C.pu || (C.pu = new Float32Array(N)), PP = C.pp || (C.pp = new Float32Array(N)), PT2 = C.pt2 || (C.pt2 = new Float32Array(K));
     if (!C.own) C.own = H.segs.map(g => { const c = H.caps.find(q => q.i === g.i); return (c ? c.own || c.r : 0.06 * kH) + 0.006 * kH; });
     if (!C.seg) C.seg = H.segs.map(() => [new THREE.Vector3(), new THREE.Vector3()]);
-    H.segs.forEach((c, ci) => { this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), C.seg[ci][0]); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), C.seg[ci][1]); });
+    ends(this, H.segs, C.seg);
     for (let j = 1; j < J1; j++) { let ox = 0, oy = 0, oz = 0; for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3; ox += T[o]; oy += T[o + 1]; oz += T[o + 2]; } ox /= K; oy /= K; oz /= K;
       for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, ux = Math.sin(th), uz = Math.cos(th), y = T[o + 1], now = (T[o] - ox) * ux + (T[o + 2] - oz) * uz, hc = Math.max(0.02 * kH, now * K2); let far = now;
         for (let ci = 0; ci < H.segs.length; ci++) { const s = C.sit[ci >> 1]; if (s >= 1) continue; const A = C.seg[ci][0], B = C.seg[ci][1], hx = B.x - A.x, hz = B.z - A.z, r = C.own[ci] * (1 + Math.min(0.9, (Math.sqrt(hx * hx + hz * hz) / (Math.abs(B.y - A.y) + 1e-3)) * 0.7) * Math.abs(hx * ux + hz * uz) / (Math.sqrt(hx * hx + hz * hz) + 1e-6)), t = (y - A.y) / ((B.y - A.y) || 1e-6); if (t < -0.05 || t > 1.04) continue; const tt = Math.min(1, Math.max(0, t));
@@ -1024,9 +1011,43 @@ Rig.prototype.hemStep = function (dt, seen) {
   if (!snap) for (let m = 0; m < N; m += J1) if (Math.abs(T[m * 3] - X[m * 3]) + Math.abs(T[m * 3 + 2] - X[m * 3 + 2]) > 0.4) { snap = true; break; }      // (a jump: a teleport, sat down from across the room)
   if (snap) { X.set(T); PV.set(T); C.pt.set(T); C.live = seen; }
   else {
-    const drag = Math.exp(-2.5 * h), lim = 0.07 * kH, vmax = 1.2 * h, PT = C.pt;
-    for (let m = 0; m < N; m++) { const j = m % J1, o = m * 3;
-      if (!j) { X[o] = T[o]; X[o + 1] = T[o + 1]; X[o + 2] = T[o + 2]; PV[o] = T[o]; PV[o + 1] = T[o + 1]; PV[o + 2] = T[o + 2]; continue; }
+    const F = C.f, PT = C.pt; F[1] = h; F[2] = Math.exp(-2.5 * h); F[3] = 0.07 * kH; F[4] = 1.2 * h;
+    for (let m = 0; m < N; m++) swings(C, H, m, J1);
+    // (round the hem: neighbouring chains never spread more than 1.3 times as far apart as they hang at rest, so the cloth
+    //  between them can't fan out into a stretched panel; then back within reach of where each should hang. Close round the
+    //  legs that reach is nearly nothing, so there it stretches only as the skinning itself does, never more)
+    for (let it = 0; it < 3; it++) for (let m = 0; m < N; m++) holds(C, m, J1, K);
+    for (let m = 0; m < N; m++) within(C, m, J1);
+    PT.set(T); if (C.sitK) seatSwing(this.r, C, X, T, N, J1); onFloor(X, N, P[0].x, P[0].z, 0.008);
+  }
+  // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
+  // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the
+  // cloth, never turn it: turned about its chain on the outside, the dress's inside between the legs swung out through it)
+  // (Folded right back on itself, as Karen's jumper is over her lap, that could turn over in a single frame as she got up: it goes round quickly instead, never at once)
+  const Qd = this.Q[H.db], SW = C.sw || (C.sw = Array.from({ length: N }, () => new THREE.Quaternion())), most = 20 * h;
+  C.f[5] = most; for (let m = 0; m < N; m++) turns(C, H, m, J1, Qd, snap);
+};
+// (what's done to each point of a hem, a little piece of its own for each: all in one long piece it was so big, and asked for so seldom, that the browser was minutes making it quick, and every sum in it
+//  left a number behind till then. C.f: the numbers they share: how tall they are, the time gone by, how much of its swing it keeps, how far and how fast it can go, how far round)
+function ends(rig, L, to) { for (let i = 0; i < L.length; i++) { const c = L[i], a = c.a, b = c.b; rig.D(c.i, _v3.set(a[0], a[1], a[2]), to[i][0]); rig.D(c.i, _v3.set(b[0], b[1], b[2]), to[i][1]); } }
+function hangs(C, H, m, J1) { const M = C.M, T = C.t, kH = C.f[0];
+    const w = C.wm[m], px = H.p[m * 3], py = H.p[m * 3 + 1], pz = H.p[m * 3 + 2]; let tx = 0, ty = 0, tz = 0;
+    for (let q = 0; q < w.length; q += 2) { const o = w[q], k = w[q + 1]; tx += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); ty += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); tz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
+    if (C.wm2 && m % J1 && (C.sit[0] > 0 || C.sit[1] > 0)) { const sL = Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6)), f = sL * C.sit[0] + (1 - sL) * C.sit[1];
+      if (f > 0) { const w2 = C.wm2[m]; let ux = 0, uy = 0, uz = 0; for (let q = 0; q < w2.length; q += 2) { const o = w2[q], k = w2[q + 1]; ux += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); uy += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); uz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
+        tx += (ux - tx) * f; ty += (uy - ty) * f; tz += (uz - tz) * f; } }
+    // (a tight dress (skirtStiff), sitting: never nearer a leg than it hangs off it standing, and a little more, so a knee or a
+    //  calf bent up under it can't come through between the chains. Walking it hangs as before. Only the dress round each leg's own side: between the
+    //  legs and behind them it was pushed both ways at once; and a full skirt stands off the legs anyway)
+    if (C.d0 && m % J1) { const sd = C.sd[m], fs = C.wm2 ? Math.min(1, 2 * ((Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[0] + (1 - Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[1])) : 0;
+      if (sd * fs > 0) for (let ci = 0; ci < H.segs.length; ci++) { if ((H.segs[ci].a[0] > 0) !== (px > 0)) continue; const A = C.seg[ci][0], B = C.seg[ci][1], r = (C.d0[m * H.segs.length + ci] + SITOFF * kH) * sd * fs;
+        const ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, t = Math.min(1, Math.max(0, ((tx - A.x) * ax + (ty - A.y) * ay + (tz - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
+        const dx = tx - (A.x + ax * t), dy = ty - (A.y + ay * t), dz = tz - (A.z + az * t), d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (d < r && d > 1e-6) { const k = r / d; tx = A.x + ax * t + dx * k; ty = A.y + ay * t + dy * k; tz = A.z + az * t + dz * k; } } }
+    T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
+function swings(C, H, m, J1) { const X = C.x, PV = C.pv, T = C.t, PT = C.pt, F = C.f, kH = F[0], h = F[1], drag = F[2], lim = F[3], vmax = F[4];
+    const j = m % J1, o = m * 3;
+      if (!j) { X[o] = T[o]; X[o + 1] = T[o + 1]; X[o + 2] = T[o + 2]; PV[o] = T[o]; PV[o + 1] = T[o + 1]; PV[o + 2] = T[o + 2]; return; }
       const f = 1 - Math.exp(-(26 - 3 * j) * h);      // (the pull to where it should hang: firmer high up, looser at the hem)
       for (let c = 0; c < 3; c++) { const x = X[o + c], v = (x - PV[o + c]) * drag; PV[o + c] = x; X[o + c] = x + v + (T[o + c] - x - v) * f; }
       // (and never faster than 1.2 m/s against where it should hang: a sudden turn can't fling it out)
@@ -1053,26 +1074,18 @@ Rig.prototype.hemStep = function (dt, seen) {
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; }
       C.lj[m] = lj;
     }
-    // (round the hem: neighbouring chains never spread more than 1.3 times as far apart as they hang at rest, so the cloth
-    //  between them can't fan out into a stretched panel; then back within reach of where each should hang. Close round the
-    //  legs that reach is nearly nothing, so there it stretches only as the skinning itself does, never more)
-    for (let it = 0; it < 3; it++) for (let m = 0; m < N; m++) { const j = m % J1; if (!j) continue; const q = ((Math.floor(m / J1) + 1) % K) * J1 + j, a = m * 3, b = q * 3;
+function holds(C, m, J1, K) { const X = C.x;
+    const j = m % J1; if (!j) return; const q = ((Math.floor(m / J1) + 1) % K) * J1 + j, a = m * 3, b = q * 3;
       const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz), mx = RINGMAX * C.ring[m];
       if (d > mx) { const k = 0.5 * (d - mx) / d; X[a] += dx * k; X[a + 1] += dy * k; X[a + 2] += dz * k; X[b] -= dx * k; X[b + 1] -= dy * k; X[b + 2] -= dz * k; } }
-    for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.sqrt(dx * dx + dy * dy + dz * dz), lj = C.lj[m];
+function within(C, m, J1) { const X = C.x, T = C.t;
+    if (!(m % J1)) return; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.sqrt(dx * dx + dy * dy + dz * dz), lj = C.lj[m];
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; } }
-    PT.set(T); if (C.sitK) seatSwing(this.r, C, X, T, N, J1); onFloor(X, N, P[0].x, P[0].z, 0.008);
-  }
-  // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
-  // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the
-  // cloth, never turn it: turned about its chain on the outside, the dress's inside between the legs swung out through it)
-  // (Folded right back on itself, as Karen's jumper is over her lap, that could turn over in a single frame as she got up: it goes round quickly instead, never at once)
-  const Qd = this.Q[H.db], SW = C.sw || (C.sw = Array.from({ length: N }, () => new THREE.Quaternion())), most = 20 * h;
-  for (let m = 0; m < N; m++) { const j = m % J1, a = j ? m - 1 : m, b = j ? m : m + 1;
+function turns(C, H, m, J1, Qd, snap) { const T = C.t, SW = C.sw, most = C.f[5];
+    const j = m % J1, a = j ? m - 1 : m, b = j ? m : m + 1;
     _v.set(H.p[b * 3] - H.p[a * 3], H.p[b * 3 + 1] - H.p[a * 3 + 1], H.p[b * 3 + 2] - H.p[a * 3 + 2]).applyQuaternion(Qd).normalize();
     _v2.set(T[b * 3] - T[a * 3], T[b * 3 + 1] - T[a * 3 + 1], T[b * 3 + 2] - T[a * 3 + 2]).normalize();
     _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); const a2 = snap ? 0 : SW[m].angleTo(_q); if (a2 > most) SW[m].slerp(_q, most / a2); else SW[m].copy(_q); C.q[m].copy(SW[m]).multiply(Qd); }
-};
 const _qI = new THREE.Quaternion(), RINGMAX = 1.3, SITOFF = 0.015;
 // the twist of q about the axis ax (a unit vector), as a quaternion / an angle
 function twistOf(q, ax, out) { const d = q.x * ax.x + q.y * ax.y + q.z * ax.z; out.set(ax.x * d, ax.y * d, ax.z * d, q.w); const l = out.length(); return l < 1e-6 ? out.set(0, 0, 0, 1) : out.set(out.x / l, out.y / l, out.z / l, out.w / l); }

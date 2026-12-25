@@ -125,6 +125,8 @@ class Bones extends THREE.Skeleton {
   update() { if (this.boneTexture) this.boneTexture.needsUpdate = true; }
 }
 
+// (what's just been worked out, into the list: number by number, as cutting out a piece to hand over made a new piece each time)
+function four(Q, i) { Q[i] = E[0]; Q[i + 1] = E[1]; Q[i + 2] = E[2]; Q[i + 3] = E[3]; }
 export class Body {
   constructor() {
     this.root = new THREE.Group(); this.root.name = 'teddy'; this.mesh = null; this.ready = false;
@@ -168,7 +170,7 @@ export class Body {
     if (dt > 0.05 && !snap) dt = 0.05; this.root.position.set(s.x, s.y, s.z); this.root.rotation.y = this.yaw = s.yaw; const w = this.want, T = this.T, O = this.O, P = this.P, t = this.t; this.lean = s.lean || 0;
     T.fill(0); O.fill(0); this.speed += (abs(s.speed) - this.speed) * (snap ? 1 : 1 - exp(-dt * 14)); const sp = this.speed, mv = s.held ? 0 : ss(0.03, 0.16, abs(s.speed)); this.mv = mv;
     const name = s.held ? 'held' : mv > 0.5 ? 'move' : POSES[w.pose] ? w.pose : 'stand', D = POSES[name]; if (name !== this.name) { this.was = this.name; this.name = name; this.nameT = 0; } this.nameT += dt;
-    for (const k in D) { const i = C[k]; if (i !== undefined) T[i] = D[k]; } if (name === 'curl' && this.side < 0) for (const k of FLIP) T[C[k]] = -T[C[k]]; this.pose = D;
+    for (const k in D) { const i = C[k]; if (i !== undefined) T[i] = D[k]; } if (name === 'curl' && this.side < 0) for (let i = 0; i < FLIP.length; i++) T[C[FLIP[i]]] = -T[C[FLIP[i]]]; this.pose = D;
     // ---- standing and lying about: never quite still
     const idle = name === 'stand' ? 1 : name === 'sit' || name === 'beg' ? 0.7 : 0.25; T[C.ny] += (sin(t * 0.37) * 0.10 + sin(t * 0.83 + 1) * 0.05) * idle; T[C.hd] += sin(t * 0.61) * 0.035 * idle; T[C.hx] += sin(t * 0.47) * 0.006 * (name === 'stand' ? 1 : 0); T[C.hr] += sin(t * 0.47 + 0.4) * 0.02 * (name === 'stand' ? 1 : 0);
     this.gaits(dt, s, sp, mv);
@@ -232,7 +234,7 @@ export class Body {
   solve(dt, s, snap, name) {
     const P = this.P, O = this.O, X = this.X, QQ = this.Q, R = this.R, I = this.id, g = (k) => P[C[k]] + O[C[k]], t = this.t, w = this.want; let i = I.hips;
     // hips and back. Rolled over, he turns about the middle of himself, not his backbone
-    const hp = g('hp') + this.lean, hr = g('hr'), hw = g('hw'), sp = g('sp'), sw = g('sw'), sr = g('sr'), wg = this.tailS[2]; eul(0, hp, hw + wg * 0.05, hr + wg * 0.035); QQ.set(E.subarray(0, 4), i * 4); X[i * 3] = R[i * 3] + g('hx'); X[i * 3 + 1] = R[i * 3 + 1] + g('hy'); X[i * 3 + 2] = R[i * 3 + 2] + g('hz');
+    const hp = g('hp') + this.lean, hr = g('hr'), hw = g('hw'), sp = g('sp'), sw = g('sw'), sr = g('sr'), wg = this.tailS[2]; eul(0, hp, hw + wg * 0.05, hr + wg * 0.035); four(QQ, i * 4); X[i * 3] = R[i * 3] + g('hx'); X[i * 3 + 1] = R[i * 3 + 1] + g('hy'); X[i * 3 + 2] = R[i * 3 + 2] + g('hz');
     if (abs(hr) > 0.4) { const a = ss(0.4, 2.6, abs(hr)); X[i * 3] -= sin(hr) * 0.05 * (1 - a * 0.6); }
     const br = sin(this.breath); this.b(I.sp1, sp * 0.33, sw * 0.33 - wg * 0.03, sr * 0.33 - wg * 0.02); this.b(I.sp2, sp * 0.34, sw * 0.34, sr * 0.34); this.b(I.chest, sp * 0.33, sw * 0.33, sr * 0.33 - hr * 0.0); this.b(I.ribs, 0, 0, 0);
     // neck and head: pitched to the world, turned from his body
@@ -241,9 +243,9 @@ export class Body {
     // jaw and tongue
     const tg = max(0, g('tg')), ov = ss(0.02, 0.34, tg), jaw = max(0, g('jaw'), 0.20 * ov); this.b(I.jaw, jaw, 0, 0); { const k = tg, o = min(k, 1), lick = this.lick || 0; eul(0, 0.02 - 0.15 * ov + 0.05 * o + jaw * 0.10, 0, 0); this.hang(I.tongue1, 0, 0.0022 * ov - 0.0014 * o, 0.017 * o + 0.012 * lick); eul(0, 0.16 * o - lick * 0.35, this.lickY || 0, 0); this.hang(I.tongue2, 0, 0, 0.007 * o + 0.004 * lick); eul(0, 0.62 * o - lick * 1.1, 0, 0); this.hang(I.tongue3, 0, 0, 0.006 * o); this.lick = 0; }
     // eyes and lids
-    const G = this.gz, lidK = clamp(max(this.blink, g('lid')), 0, 1), sq = w.happy * 0.10; for (const S of SIDES) { const L = this.kit.lid[S], [ax, ay, az] = L.axis, u = min(1, lidK + (1 - lidK) * sq * 0.5), l = min(1, lidK + (1 - lidK) * sq), push = 0.0007 * sin(Math.PI * min(1, u)) + 0.0004 * u, o = L.out;
-      eul(0, G[1] , G[0], 0); this.hang(I['eye' + S]); axq(0, ax, ay, az, L.up * u - G[1] * -0.25 * (1 - u)); this.hang(I['lidu' + S], o[0] * push, o[1] * push, o[2] * push); axq(0, ax, ay, az, L.up * u * 0.5); this.hang(I['lidh' + S], o[0] * push * 0.7, o[1] * push * 0.7, o[2] * push * 0.7); axq(0, ax, ay, az, -L.low * l); this.hang(I['lidl' + S], o[0] * push * 0.7, o[1] * push * 0.7, o[2] * push * 0.7);
-      const b = g('br') + (S === 'L' ? 1 : -1) * tip * 0.6 + (S === 'L' ? 1 : -1) * G[0] * 1.2; eul(0, 0, 0, 0); this.hang(I['brow' + S], 0, clamp(b, -1.2, 1.4) * 0.0042 - u * 0.0014 * (1 - this.blink), 0); }
+    const G = this.gz, lidK = clamp(max(this.blink, g('lid')), 0, 1), sq = w.happy * 0.10; for (let e = 0; e < 2; e++) { const S = SIDES[e], L = this.kit.lid[S], AX = L.axis, ax = AX[0], ay = AX[1], az = AX[2], u = min(1, lidK + (1 - lidK) * sq * 0.5), l = min(1, lidK + (1 - lidK) * sq), push = 0.0007 * sin(Math.PI * min(1, u)) + 0.0004 * u, o = L.out;
+      eul(0, G[1] , G[0], 0); this.hang(I[EYE[e]]); axq(0, ax, ay, az, L.up * u - G[1] * -0.25 * (1 - u)); this.hang(I[LIDU[e]], o[0] * push, o[1] * push, o[2] * push); axq(0, ax, ay, az, L.up * u * 0.5); this.hang(I[LIDH[e]], o[0] * push * 0.7, o[1] * push * 0.7, o[2] * push * 0.7); axq(0, ax, ay, az, -L.low * l); this.hang(I[LIDL[e]], o[0] * push * 0.7, o[1] * push * 0.7, o[2] * push * 0.7);
+      const b = g('br') + (S === 'L' ? 1 : -1) * tip * 0.6 + (S === 'L' ? 1 : -1) * G[0] * 1.2; eul(0, 0, 0, 0); this.hang(I[BROW[e]], 0, clamp(b, -1.2, 1.4) * 0.0042 - u * 0.0014 * (1 - this.blink), 0); }
     this.earsAndTail(dt, s, snap, g, name);
     for (let k = 0; k < 4; k++) this.limb(this.leg[k], this.F[k], s, dt, snap);
     // ---- and into the matrices: turned about each joint from where it sits on the model
@@ -270,7 +272,7 @@ export class Body {
     const nx = dy * pz - dz * py, ny = dz * px - dx * pz, nz = dx * py - dy * px, r = L.rn || (L.rn = (() => { const ex = R[K] - R[A], ey = R[K + 1] - R[A + 1], ez = R[K + 2] - R[A + 2], p = L.pole; return [ey * p[2] - ez * p[1], ez * p[0] - ex * p[2], ex * p[1] - ey * p[0]]; })());
     basis(BA, R[B] - R[A], R[B + 1] - R[A + 1], R[B + 2] - R[A + 2], r[0], r[1], r[2]); basis(BB, ux, uy, uz, nx, ny, nz); between(QQ, L.a * 4); basis(BA, R[K] - R[B], R[K + 1] - R[B + 1], R[K + 2] - R[B + 2], r[0], r[1], r[2]); basis(BB, X[K] - X[B], X[K + 1] - X[B + 1], X[K + 2] - X[B + 2], nx, ny, nz); between(QQ, L.b * 4);
     // the paw: flat to the floor, or following on from the leg
-    eul(0, pa + this.lean * 0.7 * (1 - v), 0, 0); if (v > 0.001) { eul(4, F.pw, 0, 0); qmul(E, 8, QQ, L.b * 4, E, 4); let k = E[0] * E[8] + E[1] * E[9] + E[2] * E[10] + E[3] * E[11], sg = k < 0 ? -1 : 1, m = 0; for (let j = 0; j < 4; j++) { E[j] = E[j] * (1 - v) + E[8 + j] * v * sg; m += E[j] * E[j]; } m = 1 / sqrt(m); for (let j = 0; j < 4; j++) E[j] *= m; } QQ.set(E.subarray(0, 4), L.c * 4);
+    eul(0, pa + this.lean * 0.7 * (1 - v), 0, 0); if (v > 0.001) { eul(4, F.pw, 0, 0); qmul(E, 8, QQ, L.b * 4, E, 4); let k = E[0] * E[8] + E[1] * E[9] + E[2] * E[10] + E[3] * E[11], sg = k < 0 ? -1 : 1, m = 0; for (let j = 0; j < 4; j++) { E[j] = E[j] * (1 - v) + E[8 + j] * v * sg; m += E[j] * E[j]; } m = 1 / sqrt(m); for (let j = 0; j < 4; j++) E[j] *= m; } four(QQ, L.c * 4);
     const T = L.t, sw = F.u >= 0 ? 1 : 0; F.cu = (F.cu || 0) + (((sw ? 0.35 * sin(Math.PI * F.u) : 0) + v * 0.35) - (F.cu || 0)) * (snap ? 1 : 1 - exp(-dt * 30)); const back = F.a + (F.roll || 0) * (sw ? 0.35 : 1); eul(4, -back * (1 - v) + F.cu, 0, 0); qmul(QQ, T * 4, QQ, L.c * 4, E, 4); rot(QQ, L.c * 4, R[T * 3] - R[K], R[T * 3 + 1] - R[K + 1], R[T * 3 + 2] - R[K + 2]); X[T * 3] = X[K] + V[0]; X[T * 3 + 1] = X[K + 1] + V[1]; X[T * 3 + 2] = X[K + 2] + V[2];
   }
   // ---- ears and tail: hung from him, and swung about by the rest of him
@@ -280,15 +282,15 @@ export class Body {
     const lx = ax * c - az * n, lz = ax * n + az * c; inv(QQ, I.head * 4, lx, ay + 9.8, lz); const gx = -V[0], gy = -V[1], gz = -V[2], ep = g('ep');      // (which way 'down' feels, to an ear)
     for (let e = 0; e < 2; e++) { const E0 = this.ears[e], sd = e ? -1 : 1, S = SIDES[e], m = max(1.5, hypot(gx, gy, gz)); let bT = clamp(atan2(-gz, -gy + 2) * 0.8, -1.1, 1.1), aT = clamp(atan2(gx, max(-gy, -4) + 2) * 0.8 * sd, -0.05, 1.35);
       if (snap) { E0.a = E0.a2 = E0.a3 = aT; E0.b = E0.b2 = E0.b3 = bT; E0.va = E0.vb = 0; } else for (let q = Math.ceil(dt / 0.012), h = dt / q; q > 0; q--) { const wn = 13 * sqrt(clamp(m / 9.8, 0.5, 2)); E0.va += (wn * wn * (aT - E0.a) - 2 * 0.30 * wn * E0.va) * h; E0.vb += (wn * wn * (bT - E0.b) - 2 * 0.30 * wn * E0.vb) * h; E0.a += E0.va * h; E0.b += E0.vb * h; if (E0.a < -0.04) { E0.a = -0.04; E0.va *= -0.25; } const k = 1 - exp(-h * 16); E0.a2 += (E0.a - E0.a2) * k; E0.b2 += (E0.b - E0.b2) * k; E0.a3 += (E0.a2 - E0.a3) * k; E0.b3 += (E0.b2 - E0.b3) * k; }
-      eul(0, E0.b * 0.42 - ep * 0.10, 0, sd * (E0.a * 0.42 + max(0, ep) * 0.13)); this.hang(I['ear1' + S], 0, max(0, ep) * 0.004, 0); eul(0, E0.b2 * 0.40 + ep * 0.05, 0, sd * (E0.a2 * 0.40 - max(0, ep) * 0.05)); this.hang(I['ear2' + S]); eul(0, E0.b3 * 0.55 - E0.b2 * 0.15, 0, sd * (E0.a3 * 0.55 - E0.a2 * 0.15)); this.hang(I['ear3' + S]); }
+      eul(0, E0.b * 0.42 - ep * 0.10, 0, sd * (E0.a * 0.42 + max(0, ep) * 0.13)); this.hang(I[EAR1[e]], 0, max(0, ep) * 0.004, 0); eul(0, E0.b2 * 0.40 + ep * 0.05, 0, sd * (E0.a2 * 0.40 - max(0, ep) * 0.05)); this.hang(I[EAR2[e]]); eul(0, E0.b3 * 0.55 - E0.b2 * 0.15, 0, sd * (E0.a3 * 0.55 - E0.a2 * 0.15)); this.hang(I[EAR3[e]]); }
     // the tail: wagged from the hips, each bit of it a moment after the one before
     const w = this.want, T = this.tailS, lie = name === 'lie' || name === 'rest' || name === 'curl' || name === 'held' || name === 'roll', wag = w.wag ?? (0.14 + 0.86 * w.happy) * (name === 'curl' ? 0 : name === 'rest' ? 0.25 : 1); this.wagA += (wag - this.wagA) * (snap ? 1 : 1 - exp(-dt * 4)); const A = this.wagA; this.wagP += dt * TAU * (1.1 + 2.0 * A); const p = this.wagP, amp = (0.10 + 0.42 * A) * (lie ? 0.55 : 1); T[2] = sin(p) * A * (lie ? 0.3 : 1); T[3] = sin(p + 0.5);
-    const tl = g('tl'), tc = g('tc'), tw = g('tw'), [, ty, tz] = this.ta, k = [0.46, 0.24, 0.14, 0.09, 0.07]; for (let i = 0; i < 5; i++) { eul(4, tl * TK[i] + tc * 0.24, 0, 0); axq(8, 0, ty, tz, sin(p - i * 0.55) * amp * TW[i] - this.tr * 0.03 + tw * 0.2); qmul(E, 0, E, 4, E, 8); const b = I[TN[i]], o = b * 3; this.hang(b);
+    const tl = g('tl'), tc = g('tc'), tw = g('tw'), ty = this.ta[1], tz = this.ta[2]; for (let i = 0; i < 5; i++) { eul(4, tl * TK[i] + tc * 0.24, 0, 0); axq(8, 0, ty, tz, sin(p - i * 0.55) * amp * TW[i] - this.tr * 0.03 + tw * 0.2); qmul(E, 0, E, 4, E, 8); const b = I[TN[i]], o = b * 3; this.hang(b);
       // (and it lies along the floor, not in it)
       if (!s.held && i < 5) { const nx = i < 4 ? I[TN[i + 1]] * 3 : -1, ex = nx < 0 ? 0.002 : R[nx] - R[o], ey = nx < 0 ? -0.010 : R[nx + 1] - R[o + 1], ez = nx < 0 ? -0.027 : R[nx + 2] - R[o + 2]; rot(QQ, b * 4, ex, ey, ez); const y = X[o + 1] + V[1], l = hypot(V[1], V[2]), lo = 0.026; if (y < lo && l > 1e-4) { const a0 = atan2(V[1], -V[2]), a1 = Math.asin(clamp((lo - X[o + 1]) / l, -1, 1)); axq(0, 1, 0, 0, clamp(a1 - a0, 0, 2.6)); E.copyWithin(4, 0, 4); E[8] = QQ[b * 4]; E[9] = QQ[b * 4 + 1]; E[10] = QQ[b * 4 + 2]; E[11] = QQ[b * 4 + 3]; qmul(QQ, b * 4, E, 4, E, 8); } } }
   }
 }
-const SIDES = ['L', 'R'], TN = ['tail1', 'tail2', 'tail3', 'tail4', 'tail5'], TK = [0.46, 0.24, 0.14, 0.09, 0.07], TW = [0.62, 0.42, 0.40, 0.42, 0.45], FLIP = ['hx', 'hr', 'sw', 'sr', 'ny', 'hr2', 'tw'];
+const SIDES = ['L', 'R'], EYE = ['eyeL', 'eyeR'], LIDU = ['liduL', 'liduR'], LIDH = ['lidhL', 'lidhR'], LIDL = ['lidlL', 'lidlR'], BROW = ['browL', 'browR'], EAR1 = ['ear1L', 'ear1R'], EAR2 = ['ear2L', 'ear2R'], EAR3 = ['ear3L', 'ear3R'], TN = ['tail1', 'tail2', 'tail3', 'tail4', 'tail5'], TK = [0.46, 0.24, 0.14, 0.09, 0.07], TW = [0.62, 0.42, 0.40, 0.42, 0.45], FLIP = ['hx', 'hr', 'sw', 'sr', 'ny', 'hr2', 'tw'];
 
 // ---------------------------------------------------------------------------------------------------- things he does once. u: how far through (0 to 1)
 const ACTS = {
