@@ -1,0 +1,27 @@
+ed7s 7s SAYS sharper: strips could not be checked
+ed7s 84s in ok
+ed7s 171s front as it is now: 1 pictures, turned 9.4 degrees since the last (most 9.4) | at the edges, of 33182 dots: 0 differ from nothing left out (most 0) | in the middle: 4 (most 4) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed7s 171s    park as it is now: 5965 at the edges, 6028 in the middle; put down to walls 5965+6026, to the park and the rest 0+2; just by waiting 0+2; 0.0 cm from where it was worked out; across -1.00..0.99 up -1.00..-0.04; facing -0.81, worked out for -0.81 each side 1.27  NOTHING IN THE LISTS CHANGED
+        AT THE WRONG DOTS:
+        2 dots: park ground, both times, another colour
+ed7s 171s park as it is now: 3 pictures, turned 12.0 degrees since the last (most 14.4) | at the edges, of 33182 dots: 5 differ from nothing left out (most 5965) | in the middle: 0 (most 6028) | black that shouldn't be: most 0 | drawn twice the same way: edges most 5, middle most 1
+ed7s 171s    front as it was: 3332 at the edges, 4456 in the middle; put down to walls 0+0, to the park and the rest 3332+4456; just by waiting 3332+4456; 0.0 cm from where it was worked out; across -1.00..0.95 up -1.00..0.19; facing -1.43, worked out for -1.43 each side 1.27  NOTHING IN THE LISTS CHANGED
+        AT THE WRONG DOTS:
+        7145 dots: park ground, both times, another colour
+        259 dots: Mesh MeshLambertMaterial, both times, another colour
+        129 dots: car captur, both times, another colour
+        103 dots: car ecosport, both times, another colour
+        82 dots: the plants, both times, another colour
+        70 dots: stood, both times, another colour
+ed7s 171s front as it was: 6 pictures, turned 11.2 degrees since the last (most 14.4) | at the edges, of 33182 dots: 0 differ from nothing left out (most 3332) | in the middle: 0 (most 4456) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed7s 171s    park as it was: 3655 at the edges, 6232 in the middle; put down to walls 0+0, to the park and the rest 3655+6232; just by waiting 0+0; 0.0 cm from where it was worked out; across -1.00..0.81 up -1.00..0.07; facing -1.56, worked out for -1.56 each side 1.27  NOTHING IN THE LISTS CHANGED
+        AT THE WRONG DOTS:
+        9578 dots: park ground, both times, another colour
+        161 dots: stood, both times, another colour
+        73 dots: door-batch, both times, another colour
+        31 dots: park: red1 near x3, both times, another colour
+        24 dots: car bmw, both times, another colour
+        9 dots: Mesh MeshLambertMaterial, both times, another colour
+        6 dots: car captur, both times, another colour
+ed7s 171s park as it was: 6 pictures, turned 12.8 degrees since the last (most 14.4) | at the edges, of 33182 dots: 0 differ from nothing left out (most 3655) | in the middle: 7 (most 6232) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 2
+ed7s 171s PROBLEMS 1 warning sharper: strips could not be checked
