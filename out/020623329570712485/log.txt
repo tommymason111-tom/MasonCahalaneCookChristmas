@@ -1,2 +1,8 @@
 ncQ 33s built
 ncQ 60s console gave up on karen.ecee7ab669.bin
+ncQ 66s console gave up on paul.3be0f21dae.bin
+ncQ 69s console gave up on michael.96cd9a1349.bin
+ncQ 77s console gave up on sophie.1051ed0d61.bin
+ncQ 85s console gave up on map-sandybay.9af876bf64.bin
+ncQ 93s console gave up on karen.hi.tex
+ncQ 103s 0 sandybay picture 25772 turned 30434 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":252,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":472,"textures":342}}
