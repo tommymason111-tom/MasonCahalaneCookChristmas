@@ -1,0 +1,18 @@
+f2p 10s SAYS sharper: strips could not be checked
+f2p 10s SAYS sharper: strips could not be checked
+f2p 14s in [true,false,"[\"right:MeshStandardMaterial+MeshStandardMaterial\",\"left:MeshStandardMaterial+MeshStandardMaterial\"]"]
+f2p 19s mighty ["mighty",5030,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]
+f2p 28s mighty move ["mighty walk 3.3,0,-12.1 0","mighty fly 3.3,3.8,-16.1 4.5"]
+f2p 44s mighty down mighty walk 3.3,0.5,-16.7 0
+f2p 50s CON hero tinsel Error: tinsel.geo 404
+    at get (http://localhost:37295/js/xmas/hero/suit.js:51:126)
+    at async unpack (http://localhost:37295/js/xmas/hero/suit.js:50:68)
+    at async Promise.all (index 0)
+    at async make (http://localhost:37295/js/xmas/hero/suit.js:58:27)
+f2p 50s CON suit tinsel: its packed picture, so the plain one Error: tinsel.tex 404
+    at get (http://localhost:37295/js/xmas/hero/suit.js:51:126)
+    at async unpack (http://localhost:37295/js/xmas/hero/suit.js:50:68)
+    at async pictures (http://localhost:37295/js/xmas/hero/suit.js:54:34)
+    at async Promise.all (index 1)
+    at async make (http://localhost:37295/js/xmas/hero/suit.js:58:27)
+f2p 78s tinsel ["mighty",33072,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]

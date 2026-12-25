@@ -1,8 +1,0 @@
-gloff3_pc 42s ready {"live":true,"err":"","taps":7}
-gloff3_pc 45s the button {"on":[2,"paul:act"],"r":"7 presses, sat false"} -> all clear
-gloff3_pc 47s next player, for real {"on":[2,"lisa:act"],"r":[[1,2],false]} -> all clear
-gloff3_pc 47s diag []
-gloff3_pc 47s people []
-gloff3_pc 47s no errors
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
