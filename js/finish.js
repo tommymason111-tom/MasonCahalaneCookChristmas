@@ -8,17 +8,17 @@
 //   give(name, picture)        surfaces.js hands over the pictures (assets/surfaces/finish.*, made by tools/surfaces/finish.py) as they come
 import * as THREE from 'three';
 import { corners } from './levels/twin.js';
-import { vcLambert, LOOK } from './geo.js';
+import { vcLambert, LOOK } from './geo.js'; import { CLOTHS, through } from './thin.js';
 
 // (joinery and wood: which way its strokes or its grain run)
-export const KIND = { plain: 0, paintX: 1, paintY: 2, paintZ: 3, woodX: 4, woodY: 5, woodZ: 6, metal: 7, gloss: 8, cloth: 9, plaster: 10 };
+export const KIND = { plain: 0, paintX: 1, paintY: 2, paintZ: 3, woodX: 4, woodY: 5, woodZ: 6, metal: 7, gloss: 8, cloth: 9, plaster: 10, thin: 11 };      // (thin: cloth the light comes through, thin.js)
 const U = { suP: { value: null }, suT: { value: null }, suB: { value: null }, suC: { value: null } }, HOLD = { plaster: 'suP', timber: 'suT', brushed: 'suB', woven: 'suC' };
 export function give(name, t) { if (HOLD[name]) U[HOLD[name]].value = t; }
 export const ready = () => !!(U.suT.value && U.suB.value && U.suC.value);
 export function mark(g, kind) { if (!kind || !g.attributes.normal) return g; const n = g.attributes.normal.array, k = 1 - kind * 0.05; for (let i = 0; i < n.length; i++) n[i] *= k; return g; }
 
 const VERT = `#include <beginnormal_vertex>
-      vFin = vec4( position, floor( ( 1.0 - length( normal ) ) * 20.0 + 0.5 ) );`;
+      vFin = vec4( position, floor( ( 1.0 - length( normal ) ) * 20.0 + 0.5 ) ); if ( vFin.w > 10.5 ) vFin.w = 9.25;`;      // (a quarter over: thin cloth)
 // its picture is laid on flat from the side it faces. q: along x (or z), and up; for a grain or strokes running the other way, turned. The strokes and rolled lines are finer than a
 // screen's dots past a few metres (under one part in a hundred of light and dark is left of them there), so from 3 m they fade out and from 4 m they aren't looked up. (A shape's all one thing, so a plain look at its picture knows how far off it is: telling it costs the headset several times as much)
 const NORM = `#include <normal_fragment_maps>
@@ -48,7 +48,7 @@ const SHINE = `
       #include <envmap_fragment>`;
 export function wear(m) { const was = m.onBeforeCompile && Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile') ? m.onBeforeCompile : null;
   m.onBeforeCompile = (sh, r) => { if (was) was(sh, r); Object.assign(sh.uniforms, U); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n  varying vec4 vFin;').replace('#include <beginnormal_vertex>', VERT);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n  varying vec4 vFin; uniform sampler2D suP, suT, suB, suC;').replace('#include <normal_fragment_maps>', NORM).replace('#include <envmap_fragment>', SHINE); };
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n  varying vec4 vFin; uniform sampler2D suP, suT, suB, suC;').replace('#include <normal_fragment_maps>', NORM).replace('#include <envmap_fragment>', SHINE + through('( vFin.w > 9.1 && vFin.w < 9.4 ? 1.0 : 0.0 )', 0.38)); };
   m.customProgramCacheKey = () => 'finish'; m.userData.solid = true; return m; }      // (solid: it's where it says it is, so it hides what's behind it: occlude.js)
 wear(vcLambert);
 // a ceiling (flat, and no colours of its own shapes): the same rolled plaster as the walls, laid on by where it is
@@ -80,7 +80,7 @@ export function moulding(P, len, m0 = 0, m1 = 0, o0 = 0, o1 = 0) { const pos = [
 export function of(kind, fn) { const was = LOOK.force; LOOK.force = kind; try { return fn(); } finally { LOOK.force = was; } }
 const AX = ['X', 'Y', 'Z'], near = (g) => { const p = g.attributes.position; return [p.getX(0), p.getY(0), p.getZ(0)]; };      // (a shape built where it stands has no place of its own given: where its first corner is)
 export function looks(o) { if (!o || !ready()) { LOOK.shape = LOOK.cur = null; return; } const { colours, inside, only = false } = o;      // (only: nothing's marked outside, a whole park of other homes)
-  const kindOf = (color, w, h, d) => { const c = LOOK.force !== null ? LOOK.force : typeof color === 'number' ? colours[color] : null; if (!c) return 0; if (c === 'paint' || c === 'wood') return KIND[c + AX[w >= h && w >= d ? 0 : h >= d ? 1 : 2]]; return KIND[c] || 0; };
+  const kindOf = (color, w, h, d) => { const c = LOOK.force !== null ? LOOK.force : typeof color === 'number' ? colours[color] : null; if (!c) return 0; if (c === 'paint' || c === 'wood') return KIND[c + AX[w >= h && w >= d ? 0 : h >= d ? 1 : 2]]; return c === 'cloth' && CLOTHS.has(color) ? KIND.thin : KIND[c] || 0; };
   // (a box, before it's put in its place: the same box with its edges rounded, if it's something with edges and near enough to see)
   LOOK.shape = (geo, color, pos) => { const q = geo.parameters; if (globalThis.__looks) globalThis.__looks.push([geo.type, typeof color === 'number' ? color.toString(16).padStart(6, '0') : '-', q ? q.width || q.radiusTop || q.radius || 0 : 0, q ? q.height || 0 : 0, q ? q.depth || q.radiusBottom || 0 : 0, ...pos, (geo.index || geo.attributes.position).count / 3, ((new Error().stack || '').split('\n').slice(3).map(l => (l.match(/(\w+)\.js[^:]*:(\d+)/) || []).slice(1).join(':')).filter(l => !/^(geo|kit|finish)/.test(l))[0] || '')]);
     if (geo.type !== 'BoxGeometry' || LOOK.wall || !kindOf(color, q.width, q.height, q.depth) || !inside(pos)) return geo; const s = [q.width, q.height, q.depth], p = geo.attributes.position; if (Math.abs(p.getX(0) - s[0] / 2) > 1e-5 || Math.abs(p.getY(0) - s[1] / 2) > 1e-5 || Math.abs(p.getZ(0) - s[2] / 2) > 1e-5) return geo;

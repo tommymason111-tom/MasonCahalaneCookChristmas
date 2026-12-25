@@ -44,7 +44,7 @@ const ROOM = (on) => `uniform vec3 uUp, uDn, uQ[ 4 ]; uniform vec4 uP[ 4 ];
 ${on ? 'uniform sampler3D xmVol; uniform vec4 xmA, xmB, xmC;\nvec4 box( const in vec3 q, const in float way ) { return textureLod( xmVol, vec3( q.xz, ( way + clamp( q.y, 0.5 / xmB.w, 1.0 - 0.5 / xmB.w ) ) / 6.0 ), 0.0 ); }' : ''}
 vec3 light( vec3 p, vec3 n ) { vec3 e = mix( uDn, uUp, 0.5 + 0.5 * n.y );
   for ( int i = 0; i < 4; i ++ ) { vec3 d = uP[ i ].xyz - p; float r = dot( d, d ), k = clamp( 1.0 - r * r * uP[ i ].w, 0.0, 1.0 ); e += uQ[ i ] * max( 0.0, 0.2 + 0.8 * dot( n, d ) * inversesqrt( r ) ) * k * k / max( r, 0.01 ); }
-${on ? `  if ( xmA.w > 0.0 ) { vec3 q = ( p + n * 0.08 - xmA.xyz ) * xmB.xyz, w = n * n; if ( all( lessThan( abs( q - 0.5 ), vec3( 0.5 ) ) ) ) { vec4 s = box( q, n.x < 0.0 ? 1.0 : 0.0 ) * w.x + box( q, n.y < 0.0 ? 3.0 : 2.0 ) * w.y + box( q, n.z < 0.0 ? 5.0 : 4.0 ) * w.z; e = mix( e, s.rgb * xmC.x, min( 1.0, s.a * 2.02 ) * xmA.w ); } }` : ''}
+${on ? `  if ( xmA.w > 0.0 ) { vec3 q = ( p + n * 0.08 - xmA.xyz ) * xmB.xyz, w = n * n; if ( all( lessThan( abs( q - 0.5 ), vec3( 0.5 ) ) ) ) { vec4 s = vec4( 0.0 ); w *= step( 0.05, w ); if ( w.x > 0.0 ) s += box( q, n.x < 0.0 ? 1.0 : 0.0 ) * w.x; if ( w.y > 0.0 ) s += box( q, n.y < 0.0 ? 3.0 : 2.0 ) * w.y; if ( w.z > 0.0 ) s += box( q, n.z < 0.0 ? 5.0 : 4.0 ) * w.z; s /= w.x + w.y + w.z; e = mix( e, s.rgb * xmC.x, min( 1.0, s.a * 2.02 ) * xmA.w ); } }` : ''}
   return e * 0.3183; }`;
 // (aN: which way it faces and what it is: 0 needles, 1 tinsel, 2 to 5 balls (glass, satin, glitter, banded), 6 metal, 7 ribbon, 8 anything plain. aAx: the way its stalk goes, and how much it shivers. aSd: from the stalk to this corner.
 //  aC: its own colour, and how much of the room it's open to. aG: its fairy lights' light, and whether it's one that's left out from across the room)
@@ -56,8 +56,10 @@ const VERT = (on) => `attribute vec4 aAx, aSd, aC, aG, aN; uniform vec3 uFoot; u
 varying vec2 vUv; varying vec3 vC, vW; varying vec4 vA; flat varying vec4 vT;
 ${ROOM(on)}
 ${LEAN}
+// (tip: the outermost needles let some of the light behind them through. The ways a corner hardly faces aren't looked up any more, which pays for it)
 void main() { float k = floor( aN.w * 127.0 + 0.5 ); vec3 p = ( modelMatrix * vec4( position, 1.0 ) ).xyz, n = normalize( aN.xyz ), alb = aC.rgb * aC.rgb; float open = aC.a * aC.a; vUv = uv; vT = vec4( alb, k ); vA = vec4( n, 0.0 );
-  vec3 e = light( p, n ) * open + aG.rgb * aG.rgb * uTop * uGlow; vC = k < 0.5 ? e * alb : e;
+  vec3 li = light( p, n ); float tip = k < 0.5 ? smoothstep( 0.62, 0.95, aC.a ) : 0.0; if ( tip > 0.0 ) li = mix( li, li * 0.86 + light( p, - n ) * 0.34, tip );
+  vec3 e = li * open + aG.rgb * aG.rgb * uTop * uGlow; vC = k < 0.5 ? e * alb : e;
   float sw = k > 1.5 && aAx.w > 0.0 ? 0.75 * clamp( distance( p.xz, uFoot.xz ) / 0.35, 0.15, 1.0 ) : aAx.w, by = uN.z * smoothstep( uN.w * 1.6, uN.w * 0.5, distance( p.xz, uN.xy ) ) * 2.0, w = uDr * 0.7; vec3 go = sw * vec3( ( by * sin( uT * 13.0 + p.y * 9.0 + p.x * 5.0 ) + w * sin( uT * 1.9 + p.y * 3.0 ) ) * 0.006, by * sin( uT * 9.0 + p.x * 8.0 ) * 0.003, ( by * cos( uT * 11.0 + p.y * 7.0 + p.z * 6.0 ) + w * cos( uT * 1.5 + p.y * 4.0 ) ) * 0.006 ) + sw * lean( p, uH );
   if ( k < 1.5 ) { vec3 s = aSd.xyz * 0.2; float l = length( s ); if ( l > 0.0001 ) { vec3 V = normalize( cameraPosition - p ), q = cross( aAx.xyz, V ); float m = dot( q, s ); q *= sign( m ) / max( length( q ), 0.1 ); vec3 t = normalize( mix( s / l, q, k < 0.5 ? 0.35 : 1.0 ) ) * l; p += t * ( k > 0.5 ? 1.0 : aG.a > 0.5 ? 1.0 - uFar : 1.0 + 0.32 * uFar ) - s; } }
   p += go; vec4 z = vec4( 0.0 );

@@ -15,7 +15,6 @@ import { later } from '../pace.js';      // (a timer that's forgotten if you lea
 import { FLOOR } from '../ragdoll.js';
 import { nearBlockers } from '../perf.js';
 import { FOODS } from '../config.js';
-import { blobTex } from '../textures.js';
 import { Body, startTeddy } from './teddybody.js';
 import { Play } from './teddyplay.js';
 import { Voice } from './teddyvoice.js';
@@ -50,8 +49,7 @@ export class Teddy {
   constructor(g) {
     this.g = g; const { scene, room } = g; this.room = room; this.scene = scene;
     const body = this.body = new Body(); this.root = body.root; scene.add(this.root);
-    const blob = this.blob = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: 0.75 }));
-    blob.rotation.x = -Math.PI / 2; blob.position.y = 0.006; blob.scale.set(0.8, 1.3, 1); this.root.add(blob);
+    this.shade = { on: true, z: 0, long: 1 };      // (the soft dark under him, drawn with everybody else's: under.js)
     // hearts
     heartTex = heartTex || makeHeartTex();
     this.hearts = []; for (let i = 0; i < 4; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: heartTex, transparent: true, depthWrite: false, depthTest: false })); s.renderOrder = 13; s.visible = false; s.userData.t = 9; scene.add(s); this.hearts.push(s); }
@@ -327,8 +325,8 @@ export class Teddy {
     const A = this.at, f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.17, hz = Math.cos(this.yaw) * 0.17, near = (f) => Math.abs(f - f0) < 0.2 ? f : f0, ff = near(floorAt(this.x + hx, this.z + hz)), fb = near(floorAt(this.x - hx, this.z - hz)); let fy = (ff + fb) / 2 - Math.abs(ff - fb) * 0.2;      // (a little lower across a step, so the back ones reach)
     const flat = idle !== 'move' && idle !== 'stand' && idle !== 'wiggle' && idle !== 'sniff' && idle !== 'eat' || !!P, lean = flat ? 0 : -Math.atan2(ff - fb, 0.34); if (flat) fy = Math.max(f0, ff, fb); this.slope = snap ? lean : (this.slope || 0) + (lean - (this.slope || 0)) * (1 - Math.exp(-dt * 12));
     const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = clamp(fy, was.y - dt * 1.6, was.y + dt * 2.2);
-    A.x = this.x; A.y = fy; A.z = this.z; A.yaw = this.yaw; A.speed = this.back ? -sp : sp; A.lean = this.slope; A.held = held; A.eye = this.g.player.head; if (snap) B.snap = true; if (this.play.holding) this.play.where(A); else if (held) A.y = this.inArms; this.blob.visible = !held; B.step(dt, A);
-    const u = B.name === 'situp' ? 1 : 0, bk = this.blobK || 0; if (bk !== u) { this.blobK = Math.abs(u - bk) < 0.01 ? u : bk + (u - bk) * Math.min(1, dt * 7); this.blob.position.z = -0.17 * this.blobK; this.blob.scale.y = 1.3 - 0.6 * this.blobK; }      // (sat up on his haunches: his shadow's under them)
+    A.x = this.x; A.y = fy; A.z = this.z; A.yaw = this.yaw; A.speed = this.back ? -sp : sp; A.lean = this.slope; A.held = held; A.eye = this.g.player.head; if (snap) B.snap = true; if (this.play.holding) this.play.where(A); else if (held) A.y = this.inArms; this.shade.on = !held; B.step(dt, A);
+    const u = B.name === 'situp' ? 1 : 0, bk = this.blobK || 0; if (bk !== u) { this.blobK = Math.abs(u - bk) < 0.01 ? u : bk + (u - bk) * Math.min(1, dt * 7); this.shade.z = -0.17 * this.blobK; this.shade.long = 1 - 0.46 * this.blobK; }      // (sat up on his haunches: his shadow's under them)
   }
   // who or what he's got his eye on: whoever's got the food, you when you're close, Lisa, or nobody in particular
   lookAbout(dt, idle) {
@@ -390,7 +388,7 @@ export class Teddy {
     if (this.mode === 'fetch' && this.fetchState === 'bring') this.carryStick(); if (this.play.F.mouth.x) this.play.F.carry(dt); this.voice.update(dt);
     this.updateHearts(dt);
   }
-  dispose() { this.gone = true; this.play.dispose(); this.body.dispose(); this.blob.geometry.dispose(); this.blob.material.dispose(); for (const h of this.hearts) h.material.dispose(); }
+  dispose() { this.gone = true; this.play.dispose(); this.body.dispose(); for (const h of this.hearts) h.material.dispose(); }
   // Michael's stick in his mouth, sideways, held by the middle
   carryStick() {
     const mi = this.g.who('michael'), st = mi && mi.stick; if (!st || st.mode !== 'teddy') return;

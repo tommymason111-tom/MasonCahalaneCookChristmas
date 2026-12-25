@@ -34,7 +34,7 @@ import { Carols } from './carols.js'; import { MusicFollow } from './music_follo
 import { Teddy } from './teddy.js';
 import { sharpenTeddy, forgetTeddy } from './teddybody.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
-import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
+import { Under } from './under.js'; import { Ice } from './ice.js'; import * as roundroom from '../roundroom.js'; import { dressPanes } from '../panes.js'; import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 import { FoodFight } from './foodfight.js';      // (throw a few too many bits of food and three or four of them throw it back)
 import { sweep } from '../sweep.js';
 import { updateWind } from '../wind.js';
@@ -395,7 +395,7 @@ if (teddy && !who('lisa')) try { const far = (inside.length ? inside : spots0).s
 game.teddy = teddy;
 await step(); let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
 await step(); let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
-game.loose = loose; spawnGuard.loose = loose;
+game.loose = loose; spawnGuard.loose = loose; let under = null, ice = null; try { under = new Under(game); ice = new Ice(game); dressPanes(scene); } catch (e) { console.warn('under', e); }      // (the soft dark under things: under.js)
 await step(); let fight = null; try { fight = new FoodFight(game); } catch (e) { console.warn('food fight', e); } game.fight = fight;
 await step(); if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
 room.built = room.built.filter(([m]) => m.visible);      // (and a front that's drawn with the rest has never been on the details' map)
@@ -1044,7 +1044,7 @@ function frame(simDt) {
   windTick(dt); if (taps) taps.update(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
-  items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
+  items.keepUp(); if (loose) loose.keepUp(); if (under) under.tick(); roundroom.tick(player.head, dt, !!(room.indoors && room.indoors(player.head.x, player.head.z))); if (ice) ice.tick(dt);      // (last of all: nothing's left in the floor. And which room's in the polished floors; the ice on the puddles)
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
   hud.update(dt, mode); chalk(); if (notes) notes.update(dt); if (bar) bar.update(dt); if (pool) pool.update(dt); else if (!poolAsked && room.park && room.park.club && room.park.club.pool && room.park.club.pool.d < 8) wakePool();
