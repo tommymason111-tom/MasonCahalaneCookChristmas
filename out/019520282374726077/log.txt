@@ -1,0 +1,13 @@
+cm_oq3 60s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":true}
+cm_oq3 78s stood: 278 pictures; work middle 8.0 1in20 14.7 worst 99; gap middle 10 1in20 17 worst 99; over 20 ms of work: 2
+cm_oq3 78s grab: 194 pictures; work middle 8.6 1in20 15.5 worst 24; gap middle 9 1in20 16 worst 24; over 20 ms of work: 2
+cm_oq3 78s thrown: 916 pictures; work middle 8.6 1in20 16.7 worst 25; gap middle 9 1in20 17 worst 25; over 20 ms of work: 7
+cm_oq3 78s after: 280 pictures; work middle 9.0 1in20 15.5 worst 19; gap middle 10 1in20 16 worst 19; over 20 ms of work: 0
+cm_oq3 78s physics alone, ms a step: grab average 0.71 1in100 2.9 worst 5.9; thrown average 0.79 1in100 1.8 worst 5.5; after average 0.65 1in100 1.3 worst 1.5
+cm_oq3 78s stood: 248 steps; worst: 0.6 ms (0 sums, 0 touching, solving 0.0), 0.4 ms (0 sums, 0 touching, solving 0.0), 0.3 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0); most sums 0
+cm_oq3 78s grab: 162 steps; worst: 5.9 ms (177 sums, 9 touching, solving 4.0), 2.9 ms (168 sums, 6 touching, solving 0.3), 2.1 ms (168 sums, 6 touching, solving 0.6), 2.0 ms (171 sums, 7 touching, solving 1.1), 1.6 ms (156 sums, 2 touching, solving 0.9); most sums 177
+cm_oq3 78s thrown: 786 steps; worst: 5.5 ms (174 sums, 8 touching, solving 3.5), 3.1 ms (201 sums, 17 touching, solving 2.5), 2.7 ms (165 sums, 5 touching, solving 1.0), 2.2 ms (168 sums, 6 touching, solving 1.2), 2.1 ms (219 sums, 23 touching, solving 0.7); most sums 279
+cm_oq3 78s after: 246 steps; worst: 1.5 ms (171 sums, 7 touching, solving 0.4), 1.3 ms (252 sums, 34 touching, solving 0.3), 1.3 ms (246 sums, 32 touching, solving 0.4), 1.2 ms (195 sums, 15 touching, solving 0.4), 1.2 ms (252 sums, 34 touching, solving 0.5); most sums 273
+cm_oq3 78s nearest two 0.63 m apart, furthest from the middle 0.99
+cm_oq3 78s most down at once 3 of the family; most of the others down at once 0
+cm_oq3 78s no errors
