@@ -1,0 +1,12 @@
+Khouse 8s SAYS sharper: strips could not be checked
+Khouse 11s 0 {"MB":47.6,"buf":245.1,"els":4434,"jsl":100,"geo":420,"tex":266,"bodies":97,"joints":0,"items":30,"nodes":2715,"ls":41,"iv":3,"prog":121}
+Khouse 23s 1 sandybay {"MB":71.2,"buf":454.2,"els":4624,"jsl":97,"geo":263,"tex":203,"bodies":108,"joints":0,"items":37,"nodes":2553,"ls":41,"iv":3,"prog":184}
+Khouse 32s 2 tewkes {"MB":74.7,"buf":456,"els":4634,"jsl":99,"geo":290,"tex":210,"bodies":108,"joints":0,"items":30,"nodes":2756,"ls":41,"iv":3,"prog":202}
+Khouse 40s 3 sandybay {"MB":76.1,"buf":479.8,"els":4628,"jsl":96,"geo":265,"tex":207,"bodies":108,"joints":0,"items":37,"nodes":2553,"ls":41,"iv":3,"prog":202}
+Khouse 48s 4 tewkes {"MB":77.9,"buf":507.3,"els":4638,"jsl":95,"geo":292,"tex":210,"bodies":108,"joints":0,"items":30,"nodes":2755,"ls":41,"iv":3,"prog":202}
+Khouse 55s 5 sandybay {"MB":78.1,"buf":475.1,"els":4628,"jsl":95,"geo":263,"tex":204,"bodies":108,"joints":0,"items":37,"nodes":2554,"ls":41,"iv":3,"prog":202}
+Khouse 63s 6 tewkes {"MB":80.4,"buf":435.7,"els":4640,"jsl":98,"geo":293,"tex":210,"bodies":108,"joints":0,"items":30,"nodes":2758,"ls":41,"iv":3,"prog":202}
+Khouse 63s house: heap 74.7 > 80.4 MB, buffers 456 > 435.7, geo 290 > 293, tex 210 > 210, bodies 108 > 108, listeners 99 > 98, elements 4634 > 4640, over 2
+Khouse 63s scene: Sprite (hid) 56>54, food batch 24>26, Sprite 4>6
+Khouse 63s PROBLEMS 2 warning sharper: strips could not be checked
+   heap grows 2.9 MB a time
