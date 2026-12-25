@@ -31,3 +31,16 @@ Po4r1b 74s    choosing: 160 pictures, gap middle 20 1in20 52 worst 124, over 50:
 Po4r1b 74s    lights: 478 pictures, gap middle 21 1in20 61 worst 121, over 50: 42 over 100: 3; own middle 1.2
 Po4r1b 74s    house: 66 pictures, gap middle 43 1in20 77 worst 84, over 50: 20 over 100: 0; own middle 24.1
 Po4r1b 74s    own in the house, each half second: 28.3 22.4 23.5 22.6 37.1 23.6
+Po4r1b 99s OLD karen:tewkes:hangry: button at 4 s, title 0 ms, last card at 3786; IN 13369 ms after the last card, 8 there
+Po4r1b 99s    TITLE: 2 ms, fair 2 (ran 0, stood in line 0; graphics ran 0, in line 1)
+Po4r1b 99s    CARDS: 3744 ms, fair 2558 (ran 1349, stood in line 1186; graphics ran 2362, in line 1941)
+Po4r1b 99s    AFTER THE LAST: 13370 ms, fair 9637 (ran 6188, stood in line 3733; graphics ran 7334, in line 5931)
+Po4r1b 99s    FIRST SECONDS: 3168 ms, fair 1946 (ran 1035, stood in line 1222; graphics ran 815, in line 1602)
+Po4r1b 99s    143 shaders; early ; rehearsed 122.8 60.8 38.2 45.9 36.8 103.6 87.8 33.5 35.3 30.7 34 27.2 40.5 18.5 40 19.7 37.5 30.7 30 23.5 34.2 27.6 38.8 65.7 40.9 33.2
+Po4r1b 99s    marks: menu-done -3101, models-in -3092, hall -2957, hall-made -2660, level -1397, hall-hands -654, hall-up -35, vr-click 8, vr-session 10, hall-all 146, level 2686, go 3343, level 3689, atlas 6743, spawns 6844, photos 6924, light 7889, warmup 7890, warm-tex 8829, warm-refl 9969, warm-geo 9969, warm-frame 10619, ready 10645, family 10652, in-joan 10655, in-lisa 10887, in-tommy 11373, in-charli 11905, in-paul 12075, in-michael 12621, in-sophie 12777, in-jimmy 13257, photos-late 13394, details 13401, all-in 13410, ready 13410, left-done 14457, walls 14580, sent 14900, rehearsed 16961, vr-frame 16974
+Po4r1b 99s    choosing: 153 pictures, gap middle 21 1in20 52 worst 122, over 50: 10 over 100: 2; own middle 1.6
+Po4r1b 99s    lights: 495 pictures, gap middle 22 1in20 58 worst 135, over 50: 41 over 100: 5; own middle 1.2
+Po4r1b 99s    house: 51 pictures, gap middle 57 1in20 112 worst 122, over 50: 35 over 100: 3; own middle 31.0
+Po4r1b 99s    own in the house, each half second: 28.0 20.5 32.2 34.2 34.0 34.7
+Po4r1b 99s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
