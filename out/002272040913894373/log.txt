@@ -1,1 +1,33 @@
 bt9 11s SAYS sharper: strips could not be checked
+bt9 80s in {"walls":534,"near":48,"from":81,"asked":285,"hid":112,"ready":true} home undefined
+bt9 208s pieces {"made":164,"pieces":2746,"waiting":0,"asked":948} many true
+bt9 208s lounge from -3.05,1.62,-3.85 facing 4.13: dots wrong: as now 0, new 4; first picture of it: as now 36, new 37 (0 by themselves)
+      eye 1 dot 1,108 was 255,255,255 now 103,84,58: tewkes living at -0.515,1.140,-4.589 then tewkes bed2 at -0.506,1.138,-4.592
+      eye 1 dot 16,109 was 23,21,17 now 99,80,54: tewkes living at -0.515,1.131,-4.420 then tewkes bed2 at -0.506,1.129,-4.422
+      eye 1 dot 35,111 was 23,21,17 now 108,87,60: tewkes living at -0.515,1.131,-4.176 then tewkes bed2 at -0.506,1.129,-4.178
+      eye 1 dot 54,113 was 23,21,17 now 112,90,64: tewkes living at -0.515,1.131,-3.895 then tewkes bed2 at -0.506,1.129,-3.895; 40 things with some left out, 0 with all of those whole
+      3 dots: tewkes bed2 (Mesh, 13908 corners, MeshLambertMaterial own shader)
+         piece 4 of 18 (110 triangles): 3 dots: box 4.67,-0.03,-6.82 to 4.98,2.43,-2.48; behind x=-0.37- y 0.00..2.39 z -6.78..-2.51 of tewkes bed2 joined 0010
+bt9 208s lounge from -3.05,1.62,-3.85 facing 5.70: dots wrong: as now 0, new 8; first picture of it: as now 0, new 8 (0 by themselves)
+      eye 1 dot 253,118 was 52,48,41 now 109,89,59: tewkes living at -0.515,1.308,-4.167 then tewkes bed2 at -0.506,1.307,-4.169
+      eye 0 dot 258,124 was 255,255,187 now 28,11,3: stood at -0.527,1.403,-4.161 then tewkes living at -0.515,1.402,-4.162
+      eye 0 dot 259,124 was 101,94,76 now 28,11,3: stood at -0.527,1.404,-4.151 then tewkes living at -0.515,1.403,-4.152
+      eye 0 dot 244,125 was 255,255,187 now 27,10,2: stood at -0.527,1.403,-4.311 then tewkes living at -0.515,1.402,-4.313
+      eye 0 dot 245,125 was 101,94,76 now 27,10,2: stood at -0.527,1.405,-4.299 then tewkes living at -0.515,1.404,-4.301
+      eye 0 dot 253,126 was 255,255,255 now 79,43,31: signs at -0.525,1.429,-4.214 then stood at -0.524,1.429,-4.214
+      eye 0 dot 253,141 was 54,49,43 now 86,75,54: signs at -0.525,1.663,-4.228 then stood at -0.524,1.663,-4.228
+      eye 0 dot 254,141 was 54,49,43 now 84,74,53: signs at -0.525,1.663,-4.217 then stood at -0.524,1.663,-4.217; 48 things with some left out, 0 with all of those whole
+      8 dots: tewkes bed2 (Mesh, 13908 corners, MeshLambertMaterial own shader)
+         piece 7 of 18 (502 triangles): 3 dots: box 4.87,0.92,-5.95 to 5.03,2.13,-3.95; behind x=-0.37- y 0.00..2.39 z -6.78..-2.51 of tewkes bed2 joined 0010
+bt9 208s indoors: 16 ways
+bt9 208s     as now                     283 draws 924k, 0 pieces asked, 3.60 ms to work out and hand over
+bt9 208s     pieces                     254 draws 476k, 567 pieces asked, 3.63 ms to work out and hand over
+bt9 208s from the air: 8 ways
+bt9 208s     as now                     696 draws 2200k, 0 pieces asked, 5.00 ms to work out and hand over
+bt9 208s     pieces                     688 draws 2118k, 407 pieces asked, 5.30 ms to work out and hand over
+bt9 208s outside, garden: 8 ways
+bt9 208s     as now                     269 draws 880k, 0 pieces asked, 2.93 ms to work out and hand over
+bt9 208s     pieces                     252 draws 575k, 409 pieces asked, 3.13 ms to work out and hand over
+bt9 208s roof not in this one; walls found at 21689.699999999255, pieces ready at 22109
+bt9 208s looked 32 of 138 ways, 2 with something wrong
+bt9 208s PROBLEMS 1 warning sharper: strips could not be checked
