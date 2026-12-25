@@ -1,7 +1,0 @@
-R4_tk 13s console sharper: strips could not be checked
-R4_tk 30s [["details",44,true,"tubs",0,"extras","sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny,suitcase,selfie,statues,scooter,plug,stars"],["inside something that opens first",[]]]
-R4_tk 30s extra wardrobe door x9, telly, suitcase
-R4_tk 30s button party
-R4_tk 30s counts {"door":{"all":90,"oldNo":17,"nowNo":0,"lean":0},"tap":{"all":9,"oldNo":0,"nowNo":0,"lean":0},"food":{"all":31,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":90,"oldNo":9,"nowNo":0,"lean":0},"detail":{"all":43,"oldNo":3,"nowNo":0,"lean":0},"button":{"all":1,"oldNo":0,"nowNo":0,"lean":0},"extra":{"all":11,"oldNo":0,"nowNo":0,"lean":0}} checked 275
-R4_tk 30s not reachable before 29 now 0
-R4_tk 30s PROBLEMS 1 warning sharper: strips could not be checked
