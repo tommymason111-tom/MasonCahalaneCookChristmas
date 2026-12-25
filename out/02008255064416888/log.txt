@@ -1,0 +1,25 @@
+Jasin 11s SAYS sharper: strips could not be checked
+Jasin 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":11310}
+Jasin 34s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+Jasin 36s 
+pistol {"shots":150,"ends":150,"through":0,"marks":85,"muzzle":3}
+took 2 s
+SAID Forward to go, back to stop, sideways to steer
+Jasin 38s 
+ak {"shots":150,"ends":150,"through":0,"marks":92,"muzzle":8}
+took 1 s
+SAID Hold SWAP for the weapon wheel: all six guns are in it
+Jasin 39s 
+minigun {"shots":150,"ends":150,"through":0,"marks":87,"muzzle":19}
+took 1 s
+Jasin 40s 
+shotgun {"shots":150,"ends":1350,"through":0,"marks":841,"muzzle":7}
+took 1 s
+Jasin 42s 
+raygun {"shots":150,"ends":150,"through":0,"marks":0,"muzzle":3}
+took 1 s
+Jasin 43s 
+rpg {"shots":150,"ends":150,"through":0,"marks":85,"muzzle":5}
+took 1 s
+Jasin 43s errors 0
+Jasin 43s PROBLEMS 1 warning sharper: strips could not be checked
