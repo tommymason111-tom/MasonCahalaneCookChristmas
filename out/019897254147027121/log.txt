@@ -1,0 +1,40 @@
+sb2 1s   says Failed to load resource: the server responded with a status of 404 (Not Found)
+sb2 3s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+sb2 4s button there: {"asked":18,"there":15,"made":19,"early":19,"left":254,"spare":6}
+sb2 6s   says sharper: strips could not be checked
+sb2 7s 3 s on: {"asked":61,"there":39,"made":42,"early":42,"left":224,"spare":6}
+sb2 9s   says tubs Error: called off
+    at CALLED_OFF (http://localhost:46611/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:46611/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:46611/js/pace.js?v=8dcf9f3c2e:36:3)
+    at async ready (http://localhost:46611/js/xmas/chocshapes.js
+sb2 11s last card: {"asked":69,"there":39,"made":48,"early":42,"left":218,"spare":18}
+sb2 28s IN after 17.0 s
+sb2 28s in: {"asked":192,"there":96,"made":97,"early":42,"left":135,"spare":10}
+sb2 30s   says sharper: strips could not be checked
+sb2 58s 30 s in: {"asked":215,"there":112,"made":133,"early":42,"left":66,"spare":30}
+sb2 58s 17 not there:
+sb2 58s    MeshLambertMaterial  20088 51114 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial  20069 51095 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshPhongMaterial  20099 51584 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb2 58s    MeshLambertMaterial  21719 51301 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial  21719 50721 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial  20124 51147 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial  21506 51128 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial things 20272 51341 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;
+sb2 58s    MeshLambertMaterial  20250 54051 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial  20305 51483 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshPhongMaterial  20176 51671 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb2 58s    MeshLambertMaterial things 21616 51341 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;
+sb2 58s    MeshLambertMaterial  20087 51128 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial  20108 51149 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshLambertMaterial  20088 51682 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s    MeshBasicMaterial  17873 17248 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+sb2 58s    MeshLambertMaterial  20122 51698 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+sb2 58s gl error 0
+sb2 58s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:46611/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:46611/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:46611/js/pace.js?v=8
