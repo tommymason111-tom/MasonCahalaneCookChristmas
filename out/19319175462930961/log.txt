@@ -37,3 +37,17 @@ oe1 59s    57 stood||things|0 0.035 508
 oe1 59s    34 park: red1 near||park|0 0.032 5907
 oe1 59s    56 stood||things|0 0.02 366
 oe1 59s OV corner draws 116 tris 265936 over 2.798 top 11 calls 116 0 0 0.326 0.596 0.052 0.014 0.006 0.003 0.002 0.001 0 0
+oe1 74s    0 Mesh||ShaderMaterial|-100 1 960
+oe1 74s    181 windy stood||things|0 0.842 7671
+oe1 74s    161 Mesh|lawn|MeshLambertMaterial|0 0.495 2
+oe1 74s    101 Mesh||MeshLambertMaterial|0 0.239 11144
+oe1 74s    43 park ground||park|0 0.147 3558
+oe1 74s    259 Mesh||MeshBasicMaterial|-98 0.143 992
+oe1 74s    162 Mesh|renderN|MeshLambertMaterial|0 0.098 569
+oe1 74s    165 Mesh|slab|MeshLambertMaterial|0 0.076 36
+oe1 74s    102 Mesh||MeshLambertMaterial|0 0.068 17108
+oe1 74s    65 park: red2 mid||park|0 0.059 640
+oe1 74s    187 Mesh||things|0 0.054 11982
+oe1 74s    289 Mesh||MeshLambertMaterial|2 0.047 115
+oe1 74s OV path draws 324 tris 1003865 over 3.677 top 217 calls 314 0 0 0.509 0.278 0.09 0.053 0.026 0.014 0.009 0.004 0.003 0.013
+oe1 74s PROBLEMS 1 warning sharper: strips could not be checked
