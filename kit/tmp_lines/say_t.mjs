@@ -69,17 +69,19 @@ export default class Say {
   on(id) { this.idleT = 25; }
   off(id) { this.todo.length = 0; }
 
+  // (his joke names: hero.js has them, and nobody else)
+  named(l) { return l && l.indexOf('{') >= 0 ? l.replace(/\{(hero|tinsel|mighty|snow|sunny)\}/g, (_, k) => { const W = this.H.me(k === 'hero' ? undefined : k); return W ? W.name : 'Jimmy'; }) : l; }
   say(m, o) { if (this.dead) return false; m = ALSO[m] || m; const S = SAY[m]; if (!S) return false; o = o || NONE; const was = this.last.get(m), gap = o.who ? Math.min(S.gap || 9, 2.5) : S.gap || 9; if (was !== undefined && this.t - was < gap && !o.must) return false; return this.go(m, S.by ? S.by[this.H.on] || S.by._ || NONE : S, o, m === 'off'); }
   go(m, M, o, now) {
-    const first = !this.done.has(m), at = o.pos || o.at || null, w = o.who || null, me = this.g.me || 'jimmy'; this.done.add(m); this.last.set(m, this.t); if (m !== 'idle') this.idleT = 25; let any = false, own = null;
+    const first = !this.done.has(m), at = o.pos || o.at || null, w = o.who || null, me = this.g.me || 'jimmy', must = o.must || m === 'on' || now; this.done.add(m); this.last.set(m, this.t); if (m !== 'idle') this.idleT = 25; let any = false, own = null;
     // whoever it's happened to: straight away
     if (w && M.to) { const L = this.of(M.to, w); if (L && this.t - (this.spoke.get(w) ?? -99) > 2.2) { this.later(M.wait ?? 0.35, w, pick(L), 5, at); any = true; } }
     // whose it is, if they're about to see it. (His own car: he's something to say about that himself. Nobody's in particular: whichever neighbour's nearest thinks it's theirs)
     if (M.whose) { const id = o.owner ? WHOSE[o.owner] || o.owner : '_', c = id === '_' ? this.near(at) : id === me ? null : this.g.who(id); if (id === me) own = M.whose[me]; else if (c && c !== w && this.sees(c, at)) { this.later(0.7, c, pick(M.whose[id] || M.whose._), 5, at); any = true; this.seeT = this.t; } }
     // himself: the first time he does a thing, and now and then after
-    const L = own || (o.by && M['me.' + o.by]) || M.me; if (L && (o.must || this.t - this.meT > (first || own ? 2.5 : 11)) && (first || own || !any || Math.random() < 0.45)) { this.meT = this.t; this.mine(pick(L)); any = true; }
+    const L = own || (o.by && M['me.' + o.by]) || M.me; if (L && (must || this.t - this.meT > (first || own ? 2.5 : 11)) && (first || own || !any || Math.random() < 0.45)) { this.meT = this.t; this.mine(pick(L)); any = true; }
     // and somebody who saw
-    if ((M.see || M.folk || M.like) && (o.must || this.t - this.seeT > (first ? 2 : 5))) { const c = this.watcher(M, w, at); if (c) { this.seeT = this.t; const l = pick(c.neighbour ? this.folk(M, c) : this.of(M.see, c)); if (now) this.speak(c, l, 4, at); else this.later(0.8 + Math.random() * 0.7 + (w && any ? 1.6 : 0), c, l, first || o.must ? 4 : 3, at); any = true; } }
+    if ((M.see || M.folk || M.like) && (must || this.t - this.seeT > (first ? 2 : 5))) { const c = this.watcher(M, w, at); if (c) { this.seeT = this.t; const l = pick(c.neighbour ? this.folk(M, c) : this.of(M.see, c)); if (now) this.speak(c, this.named(l), 4, at); else this.later(0.8 + Math.random() * 0.7 + (w && any ? 1.6 : 0), c, l, first || must ? 4 : 3, at); any = true; } }
     return any; }
 
   // what somebody's got to say, out of a set of everybody's: their own mostly, if they've any
@@ -91,10 +93,10 @@ export default class Say {
   // the best one to say something about it: near, on their feet, with something of their own to say, and not whoever spoke last
   watcher(M, not, at) { const L = _k; L.length = 0; if (M.see) for (const c of this.g.cast) L.push(c); const N = this.g.npc; if (N && N.on && (M.folk || M.like)) for (const c of N.on) L.push(c);
     let best = null, bs = 0; const y = this.g.player.head, h = at || y; for (const c of L) { if (c === not || c.down || c.speakT > 0 || c.state === 'grabbed' || !this.sees(c, at) || (c.neighbour ? !this.folk(M, c) : !(M.see[c.id] || M.see._))) continue; const p = c.rag.root, d = Math.min(Math.hypot(p.x - h.x, p.z - h.z), Math.hypot(p.x - y.x, p.z - y.z)), s = (0.4 + Math.random()) * (1.3 - clamp(d / OUT, 0, 1)) * (!c.neighbour && M.see[c.id] ? 1.5 : 0.9) * clamp((this.t - (this.spoke.get(c) ?? -60)) / 25, 0.12, 1); if (s > bs) { bs = s; best = c; } } L.length = 0; return best; }
-  later(s, c, line, pri, at) { if (!line) return; if (this.todo.length > 3) this.todo.shift(); this.todo.push({ t: this.t + s, c, line, pri, at: at ? new THREE.Vector3().copy(at) : null }); this.spoke.set(c, this.t + s); }
+  later(s, c, line, pri, at) { line = this.named(line); if (!line) return; if (this.todo.length > 3) this.todo.shift(); this.todo.push({ t: this.t + s, c, line, pri, at: at ? new THREE.Vector3().copy(at) : null }); this.spoke.set(c, this.t + s); }
   speak(c, line, pri, at) { if (!line || !c || !c.rag || !c.rag.mesh || c.disposed) return; const life = this.g.life; if (!c.neighbour && life && !c.down && c.rag.mode === 'anim') { c.lookAt = (c.heroLk || (c.heroLk = new THREE.Vector3())).copy(at || this.g.player.head); c.lookUntil = life.t + 2.4; c.lookPri = 3; } if (c.say(c.neighbour && c.fill ? c.fill(line) : line, pri) && c.N) c.saidT = c.N.t; }
   // Jimmy's own words: he's you, so there's no bubble over your head. They come up where the other words do, in his voice
-  mine(line) { const g = this.g; if (!line) return; if (g.hud) g.hud.toast('“' + line + '”', clamp(1.6 + line.length * 0.045, 2.2, 4.5)); babble(_h.copy(g.player.head), Math.min(12, 3 + Math.floor(line.length / 8)), 0.75); }
+  mine(line) { const g = this.g; line = this.named(line); if (!line) return; if (g.hud) g.hud.toast('“' + line + '”', clamp(1.6 + line.length * 0.045, 2.2, 4.5)); babble(_h.copy(g.player.head), Math.min(12, 3 + Math.floor(line.length / 8)), 0.75); }
 
   update(dt) {
     this.t += dt; for (let i = this.todo.length; i--;) { const T = this.todo[i]; if (T.t > this.t) continue; this.todo.splice(i, 1); this.speak(T.c, T.line, T.pri, T.at); }
