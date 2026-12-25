@@ -1,0 +1,5 @@
+Y1a 13s SAYS sharper: strips could not be checked
+Y1a 34s new in 149 shaders, quality medium, headset true, version 2.127.0
+Y1a 34s new opened after 34.1 s
+Y1a 54s new FIRST 20 s, turning pictures 628 usual 16.0 one in 20 28.2 one in 100 41.3 worst 52 51 50 over 13.9 64.6% over 25 63 | gaps one in 100 78.7 worst 99
+Y1a 74s new GARDEN 20 s, turning pictures 627 usual 14.3 one in 20 29.8 one in 100 38.7 worst 62 53 48 over 13.9 53.7% over 25 61 | gaps one in 100 102.0 worst 188
