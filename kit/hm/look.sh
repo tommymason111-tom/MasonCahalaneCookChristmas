@@ -1,0 +1,2 @@
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad
+$S/bl/venv/bin/python $S/t/n7/tools/hall/pack.py $1 $S/t/n7/assets/hall quick > $1/pack.log 2>&1; cd $S/t/n7; python3 tools/stamp.py > /dev/null; cd $S/hm; NODE_PATH=$(npm root -g) timeout 60 node see.cjs $S/t/n7 $S/hm/ t1,-,0,-5,78,1200,900 t3,-,38,-8,60,900,900 t4,-,-38,-12,60,900,900 t5,-,180,-5,78,1200,900 > $S/hm/look.log 2>&1; echo LOOKED >> $S/hm/look.log
