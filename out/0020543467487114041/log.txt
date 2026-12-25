@@ -8,3 +8,5 @@ Kphone 123s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book
 Kphone 161s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
 Kphone 164s {"r":[1,0],"slide":0.5833333333333335}
 Kphone 190s {"m0":"cam","front":true,"live":0.9266666666666667}
+Kphone 199s {"a":{"held":false,"shown":"lock||0|0","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","n":3,"film":false,"big":false},"b":{"n":24,"tex":335},"inv":163}
+Kphone 199s PROBLEMS 2 warning sharper: strips could not be checked
