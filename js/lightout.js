@@ -65,7 +65,7 @@ function tell(p, gl) { let u = p.xmOutAt; if (!u) { u = p.xmOutAt = { U: gl.getU
 // before anything's drawn: two empty pictures in their places
 export function install(S) { Z.S = S; S.more = tell; const one = new Uint8Array(4); Z.none = [raw(S.gl.TEXTURE_2D, PIC, g => g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one)), raw(S.gl.TEXTURE_3D, VOL, g => g.texImage3D(g.TEXTURE_3D, 0, g.RGBA8, 1, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one))]; Z.pic = Z.none[0]; Z.vol = Z.none[1]; }
 // (in real light their old colours are too strong, and black paint's never quite black: how much of each is left)
-const COLOURS = { astro: [1.12, 0.74, 1.1], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95] };
+const COLOURS = { astro: [1.24, 0.75, 1.0], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95] };
 // put on the chip, every wall and bit of ground told where it is on the pictures, then faded up
 export async function use(S, scene, { step = null, fade = 0 } = {}) { const f = Z.F; if (!f || f.used) return false; let d; try { d = await f.in; } catch (e) { return false; } if (Z.F !== f || f.used) return false; f.used = true; const { j } = d, T0 = performance.now(), n = j.near, r = j.far, a = j.air.box, still = () => Z.F === f;
   const on = await dress(scene, step, j); if (!still()) return false;
