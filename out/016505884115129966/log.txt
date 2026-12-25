@@ -32,3 +32,9 @@ nv_s 243s ok DRIVE to Escape ramp from 256,154 keeping left: 214 m in 25 s, long
 nv_s 251s ok DRIVE to Escape ramp from -283,48: 591 m in 57 s, longest stood still 0.4 s, stopped at 192.4,14.1
 nv_s 259s ok DRIVE to Escape ramp from 115,370 keeping left: 522 m in 54 s, longest stood still 0.2 s, stopped at 191.6,14.3
 nv_s 271s ok DRIVE to Escape ramp (its foot) from -550,220: 906 m in 86 s, longest stood still 0.2 s, stopped at 85.9,-40.3
+nv_s 280s ok DRIVE to Escape ramp (its foot) from 326,473 keeping left: 669 m in 59 s, longest stood still 0.2 s, stopped at 82.5,-41.1
+nv_s 281s ok DRIVE to Escape ramp (its foot) from 11,-61: 77 m in 7 s, longest stood still 0.1 s, stopped at 87.4,-39.4
+nv_s 297s ok DRIVE to Escape ramp (its foot) from -462,-227 keeping left: 1106 m in 103 s, longest stood still 0.2 s, stopped at 86.9,-40.2
+nv_s 305s ok DRIVE to Escape ramp (its foot) from -114,375: 641 m in 55 s, longest stood still 0.2 s, stopped at 86.1,-40.1
+nv_s 309s ok DRIVE to Escape ramp (its foot) from 256,154 keeping left: 332 m in 34 s, longest stood still 0.2 s, stopped at 80.8,-41.9
+nv_s 316s ok DRIVE to Escape ramp (its foot) from -283,48: 483 m in 45 s, longest stood still 0.2 s, stopped at 85.6,-40.4
