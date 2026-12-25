@@ -1,0 +1,15 @@
+wSame 9s SAYS sharper: strips could not be checked
+wSame 73s {"where":"wave","out":"on/on/7","waited":42,"best":[1160,1.6,327],"far":[15,7,3],"walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":391,"hid":222},"secs":52}
+wSame 94s same 
+(-185,66 fov 30 up 0) homes asked 0/312; draws with 298 without 554; hid 227/99; dots different 0 (most 0); the same again twice 0; bright 179
+(-185,66 fov 96 up 0) homes asked 0/312; draws with 308 without 564; hid 225/97; dots different 0 (most 0); the same again twice 0; bright 179
+(-100,62 fov 40 up 0) homes asked 0/173; draws with 270 without 564; hid 233/86; dots different 0 (most 0); the same again twice 0; bright 179
+(-62,10 fov 60 up 0) homes asked 0/211; draws with 468 without 508; hid 131/111; dots different 0 (most 0); the same again twice 0; bright 179
+(-40,29 fov 70 up 0) homes asked 0/78; draws with 376 without 558; hid 169/78; dots different 0 (most 0); the same again twice 0; bright 179
+(34,26 fov 70 up 0) homes asked 0/105; draws with 626 without 628; hid 52/51; dots different 0 (most 0); the same again twice 0; bright 179
+(70,8 fov 50 up 0) homes asked 0/147; draws with 490 without 610; hid 141/81; dots different 0 (most 0); the same again twice 0; bright 179
+(-14,-44 fov 60 up 0) homes asked 0/311; draws with 540 without 540; hid 84/84; dots different 0 (most 0); the same again twice 0; bright 179
+(40,90 fov 40 up 4) homes asked 0/120; draws with 356 without 594; hid 165/46; dots different 0 (most 0); the same again twice 0; bright 179
+(-90,-30 fov 96 up 0) homes asked 0/302; draws with 234 without 234; hid 17/17; dots different 0 (most 0); the same again twice 0; bright 179
+(-130,60 fov 40 up 9) homes asked 0/239; draws with 498 without 546; hid 106/82; dots different 0 (most 0); the same again twice 0; bright 179
+wSame 95s PROBLEMS 1 warning sharper: strips could not be checked
