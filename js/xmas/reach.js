@@ -160,7 +160,7 @@ export class Reach {
       if (it.dead || it.heldBy || it.empty || !it.obj.visible || it.def.gun) continue;
       const at = middle(it, _im); _w.subVectors(at, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), gap = Math.min(at.distanceTo(h.pos), it.pos.distanceTo(h.pos)) - Math.min(0.12, it.radius * 0.8);
       const offer = g.offered === it, w = offer || (want && want.wantsItem(it)); let c = 1e9, near = false;
-      const nr = 0.11 * W + more(p, at.y); if (gap < nr) { c = Math.max(0, gap) / nr * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; }
+      const nr = 0.11 * W + more(p, at.y); if (gap < nr) { c = Math.max(0, gap) / nr * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; if (it.type === 'bar_tool' && Math.min(at.distanceTo(h.pos), it.pos.distanceTo(h.pos)) < 0.05) c = -0.5; }      // (your hand's right on the ice scoop: that, and not the lid of the ice it's lying by)
       if (ptr && al > 0.2 * W && al < FAR && al < wall + 0.04) { const z = foodSize(it.type), k = it.obj.scale.y, tol = (Math.max(0.075, it.radius * 1.2) + al * 0.03) * (w ? 1.7 : 1) * W, half = Math.max(0, z.h * k / 2 - z.wide * k * 0.7);      // (as it's stood: a bottle's tall, a pie's flat. How far the beam passes from it, all the way up)
         let off = Math.sqrt(Math.max(0, D2 - al * al)); if (half > 0.01) { _u.copy(_o).addScaledVector(_d, al).sub(at); const y = Math.max(-half, Math.min(half, _u.y)); _u.y -= y; off = Math.min(off, _u.length()); }
         const on = Math.max(0.025, z.wide * k * 0.75); if (off < tol + on) { const q = off < on ? al * 0.06 + off / on * 0.05 : 0.3 + al * 0.06 + (off - on) / tol * 0.5; if (q < c) c = q; } }

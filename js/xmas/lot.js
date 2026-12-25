@@ -42,17 +42,17 @@ export class Lot {
 }
 
 const sent = (A, p) => { A.addUpdateRange(p.from * 3, p.n * 3); A.needsUpdate = true; };
+// (its full shape: from right across the park a headset has a lighter copy of it up, with the same corners and a list of its own. farcopy.js)
+const full = (m) => { const F = globalThis.XM && globalThis.XM.far, r = F && F.list && F.list.find(q => q.o === m); return r ? r.near : m.geometry; };
 export class Still {
   constructor(D) { this.D = D; this.list = []; this.all = []; this.n = 0; this.mesh = null; }
   add(parts, x, y, z, ry = 0) { const g = parts.length > 1 ? mergeGeometries(parts, false) : parts[0].clone(); g.rotateY(ry); g.translate(x, y, z); const p = { from: this.n, n: g.attributes.position.count, at: new THREE.Vector3(x, y, z), ry }; this.n += p.n; this.list.push(g); this.all.push(p); return p; }
-  up() { if (!this.n) return; const a = this.list[0].attributes.position.array; this.first = Array.from(a.subarray(0, 9)); for (const g of this.list) { const b = this.D.builder(); b.vc.push(g); this.D.statics.add(b); } this.list = []; }
-  find() { if (this.mesh || !this.n) return !!this.mesh; const m = this.D.statics.meshes.find(o => o.name === 'details vc:all'), P = m && m.geometry.attributes.position, F = this.first, here = (q) => { for (let i = 0; i < F.length; i++) if (!(Math.abs(P.array[q * 3 + i] - F[i]) <= 1e-4)) return false; return true; };
-    let at = P && !m.geometry.index ? P.count - this.n : -1; while (at >= 0 && !here(at)) at--;      // (last of all, unless something else was put down after them while the printed sheet was going to the chip: then they're a bit further back)
-    if (at < 0) { console.warn('moving: the still ones are not where they were put'); return false; } for (const p of this.all) p.from += at; this.mesh = m; return true; }
+  up() { if (!this.n) return; const a = this.list[0].attributes.position.array; this.first = [a[0], a[1], a[2]]; for (const g of this.list) { const b = this.D.builder(); b.vc.push(g); this.D.statics.add(b); } this.list = []; }
+  find() { if (this.mesh || !this.n) return !!this.mesh; const m = this.D.statics.meshes.find(o => o.name === 'details vc:all'), G = m && full(m), P = G && G.attributes.position, at = P ? P.count - this.n : -1; if (at < 0 || G.index || this.first.some((v, i) => Math.abs(P.array[at * 3 + i] - v) > 1e-4)) { console.warn('moving: the still ones are not where they were put'); return false; } for (const p of this.all) p.from += at; this.mesh = m; return true; }
 }
 export class Stir {
   constructor(K, pieces, scene, name) {
-    const G = K.mesh.geometry, g = this.geo = new THREE.BufferGeometry(), n = pieces.reduce((s, p) => s + p.n, 0); this.G = G; this.list = pieces; this.on = false; let i = 0; for (const p of pieces) { p.own = i; i += p.n; }
+    const G = full(K.mesh), g = this.geo = new THREE.BufferGeometry(), n = pieces.reduce((s, p) => s + p.n, 0); this.G = G; this.list = pieces; this.on = false; let i = 0; for (const p of pieces) { p.own = i; i += p.n; }
     for (const k in G.attributes) { const A = G.attributes[k], s = A.itemSize, a = new A.array.constructor(n * s); for (const p of pieces) a.set(A.array.subarray(p.from * s, (p.from + p.n) * s), p.own * s); g.setAttribute(k, new THREE.BufferAttribute(a, s, A.normalized)); }
     this.P = g.attributes.position; this.N = g.attributes.normal; this.P.usage = this.N.usage = THREE.DynamicDrawUsage; this.p0 = this.P.array.slice(); this.n0 = this.N.array.slice(); g.computeBoundingSphere(); g.boundingSphere.radius += 0.15;
     const m = this.mesh = new THREE.Mesh(g, K.mesh.material); m.name = name; m.raycast = no; m.userData.live = m.userData.details = true; m.receiveShadow = K.mesh.receiveShadow; m.matrixAutoUpdate = false; m.visible = false; scene.add(m); }
