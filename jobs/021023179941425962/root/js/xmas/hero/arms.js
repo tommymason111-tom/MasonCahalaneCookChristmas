@@ -14,7 +14,7 @@ const HOW = {
   fist: { at: V(0.085, -0.10, -0.46), arm: V(0.17, -0.40, 0.90), back: V(0.25, 1, 0.1), curl: SHUT },
   both: { at: V(0.105, -0.10, -0.46), arm: V(0.22, -0.38, 0.90), back: V(0.30, 1, 0.1), curl: SHUT },
   palm: { at: V(0.13, -0.15, -0.40), arm: V(0.20, -0.80, 0.56), back: V(0, 0.55, 0.85), curl: OPEN },
-  rope: { at: V(0.115, -0.045, -0.44), arm: V(0.16, -0.95, 0.22), back: V(0.96, 0.1, 0.28), curl: POSES.handle },      // (a rope held overhead: swinging)
+  rope: { at: V(0.115, -0.06, -0.44), arm: V(0.16, -0.7, 0.8), back: V(0.96, 0.1, 0.28), curl: POSES.handle },      // (a rope held overhead: swinging)
   clap: { at: V(0.012, -0.10, -0.40), arm: V(0.42, -0.62, 0.66), back: V(1, 0.1, 0.1), curl: OPEN },
   sky: { at: V(0.13, -0.02, -0.42), arm: V(0.12, -0.96, 0.20), back: V(0.1, -0.3, -0.95), curl: OPEN },
 };

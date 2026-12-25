@@ -65,7 +65,7 @@ export default class Tinsel {
   static info = { id: 'tinsel', moves: [
     { id: 'swing', key: 'X', name: 'SWING', big: true, hold: true, how: { vr: 'Point up and ahead, and hold the trigger. Let go on the way up!', phone: 'Hold SWING. Let go on the way up!', pc: 'Hold it down. Let go on the way up!' } },
     { id: 'zip', key: 'C', name: 'ZIP', big: true, how: { vr: 'Point at any spot and squeeze the grip', phone: 'Look at any spot and tap ZIP', pc: 'Look at any spot and press it' } },
-    { id: 'climb', press: false, vr: false /* his hands don't grip in the headset yet */, name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
+    { id: 'climb', press: false, name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
     { id: 'flip', press: false, name: 'FLIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } },
     { id: 'parcel', key: 'V', name: 'TIE UP', big: true, secs: 1.2, how: { vr: 'Point at somebody and pull the trigger', phone: 'Look at somebody and tap TIE UP', pc: 'Look at somebody and press it' } },
     { id: 'bauble', name: 'GLUE BALL', key: 'B', secs: 0.5, how: { vr: 'Point down at the ground, or at a table, and pull the trigger', phone: 'Look where you want it and tap', pc: 'Look where you want it and press B' } },
@@ -89,7 +89,7 @@ export default class Tinsel {
 
   // ---------------------------------------------------------------- what's pressed
   press(h, k) {
-    if (k === 'grip' && this.by !== h && this.climb.grab(h)) return true; if (k === 'trigger') { 
+    if (k === 'grip' && this.by !== h && (this.climb.grab(h) || this.climb.missed(h))) return true; if (k === 'trigger') { 
       // (both arms straight out to the sides is roping the place: it waits for the other trigger. In the air, everything's a swing)
       if (!this.flying) { if (this.sideways(h) && this.sideways(this.H.hands[1 - h.i])) { this.wide[h.i] = true; if (this.wide[1 - h.i]) { this.wide[0] = this.wide[1] = false; this.more.all(h); } return true; } const c = this.parcels.aimed(h); if (c) { this.parcels.wrap(c, h); return true; } const it = h.aim.y < 0.3 && this.more.thing(h.palm, h.aim); if (it) return this.more.yank(it, h); if (h.aim.y < -0.12) return this.more.bomb(h, h.palm, h.aim); } else { const c = h.aim.y < 0.1 && this.parcels.aimed(h, h.palm, h.aim, 0.03); if (c) { this.parcels.wrap(c, h); return true; } }
       this.swing(h); return true; }
@@ -116,7 +116,7 @@ export default class Tinsel {
     this.carry(v); this.spin = 1; this.hoopT = 1; H.noise('whoosh', null, 0.6); this.sound.reel(true, 0.8); for (const h of H.hands) H.buzz(h, 0.5, 60); H.did('flip'); return true; }
   whirl(dt) {
     if (this.spin > 0) { this.spin = Math.max(0, this.spin - dt / 0.72); if (!this.H.xr && this.spin > 0) { const e = 1 - this.spin, a = -(e * e * (3 - 2 * e)) * 6.28319, c = this.H.o.camera; if (this.way) c.rotateZ(a * this.way); else c.rotateX(a); c.updateMatrixWorld(true); } }
-    const m = this.hoop; if (this.hoopT <= 0) { m.visible = false; return; } this.hoopT = Math.max(0, this.hoopT - dt / 0.95); const e = 1 - this.hoopT, U = this.hm.uniforms, P = this.B.pos; m.visible = this.hoopT > 0; U.uC.value.copy(P); U.uGrow.value = e * 0.45; U.uY.value.set(0.35 + e * 0.5, 1.1 + e * 1.3); U.uOut.value = Math.min(1, e * 2.6) * (e > 0.75 ? 1 - (e - 0.75) * 4 : 1); U.uYaw.value = e * 11; U.uLean.value.set(0, 0); U.uT.value = this.t; }
+    const m = this.hoop; if (this.hoopT <= 0) { m.visible = false; return; } this.hoopT = Math.max(0, this.hoopT - dt / 0.95); const e = 1 - this.hoopT, U = this.hm.uniforms, P = this.B.pos; m.visible = this.hoopT > 0; U.uC.value.copy(P); U.uGrow.value = e * 0.45; U.uY.value.set(0.35 + e * 0.5, 1.1 + e * 1.3); U.uOut.value = Math.min(1, e * 2.6) * (e > 0.75 ? 1 - (e - 0.75) * 4 : 1); U.uYaw.value = e * 11; U.uLean.value.set(0, 0); }
 
   // ---------------------------------------------------------------- the swing
   swing(h) {
