@@ -1,0 +1,24 @@
+l5_ht 17s SAYS sharper: strips could not be checked
+l5_ht 23s in {"homes":["nantub 4.50,1.21,-3.40","selectbox 6.32,1.10,-1.14","celebtub 6.59,1.10,-1.00"],"cast":8,"npc":false,"items":36}
+l5_ht 35s BEFORE: stood by it pictures handed over: 1024x128 2048k x4, compressedTexSubImage2D 84k x2, compressedTexSubImage2D 330k x2, compressedTexSubImage2D 1313k x2, compressedTexSubImage2D 5253k x2, compressedTexSubImage2D 58k x2, compressedTexSubImage2D 230k x2, compressedTexSubImage2D 914k x2, compressedTexSubImage2D 32k x1, compressedTexSubImage2D 124k x1, compressedTexSubImage2D 493k x1, compressedTexSubImage2D 1973k x1
+l5_ht 35s BEFORE: stood by it (202 pictures, processor slowed 1x)
+   picture: middle 13.9 95th 23.5 99th 26.8 most 31.7 | over 8 202 over 11 153 over 16 67 over 33 0 | 8 more than usual 20
+   draws 388 most 511, triangles 1537k most 2275k, shapes 525>525, pictures 356>356, programs 164>164, bits of food 37>36 (most 37, moving at once 0), bodies 97>97 contacts most 0, to the chip: pictures 14.6 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+l5_ht 35s BEFORE: stood by it PROCESSOR TIME (199 pictures; thread clock true)
+   picture: middle 11.1 95th 12.9 99th 15.9 most 17.8 | over 8 199 over 11 106 over 16 1 over 33 0 | 8 more than usual 0
+   and side work: middle 11.1 95th 13.4 99th 16.1 most 18.1 | over 8 199 over 11 120 over 16 2 over 33 0 | 8 more than usual 0
+   every piece of work: middle 9.4 95th 12.3 99th 13.8 most 17.8 | over 8 200 over 11 106 over 16 1 over 33 0 | 8 more than usual 0
+   garbage: 4 stops over 1 ms, most 2, 0 a picture
+   longest: 17.8  | 15.9  | 14  | 13.8  | 13.6  | 13.6  | 13.2  | 13.1  | 13  | 12.9 
+l5_ht 60s hand {"goes":50,"taken":50,"say":[],"sweets":{"celebration":1,"qstreet":3,"celebtub":1,"chlid":1,"minihero":50}}
+l5_ht 60s HAND pictures handed over: 512x128 384k x9, 512x64 384k x9, 1024x128 2048k x8, texSubImage2D 130k x4, texSubImage2D 4096k x1
+l5_ht 60s HAND (733 pictures, processor slowed 1x)
+   picture: middle 12.7 95th 21.1 99th 29.1 most 35.1 | over 8 733 over 11 554 over 16 146 over 33 1 | 8 more than usual 37
+   draws 436 most 448, triangles 1702k most 1847k, shapes 526>535, pictures 356>367, programs 164>165, bits of food 37>87 (most 87, moving at once 6), bodies 97>97 contacts most 4, to the chip: pictures 53.4 MB most 4.22, shapes 0.0 MB most 0.00, asked the chip about programs most 0.7 ms
+l5_ht 60s HAND PROCESSOR TIME (732 pictures; thread clock true)
+   picture: middle 11.8 95th 15 99th 18.6 most 23 | over 8 732 over 11 553 over 16 23 over 33 0 | 8 more than usual 1
+   and side work: middle 11.9 95th 15.2 99th 18.8 most 23 | over 8 732 over 11 569 over 16 25 over 33 0 | 8 more than usual 1
+   every piece of work: middle 10.7 95th 14.1 99th 17.2 most 23 | over 8 733 over 11 554 over 16 23 over 33 0 | 8 more than usual 1
+   garbage: 13 stops over 1 ms, most 2.6, 0 a picture
+   longest: 23 open +4 | 19.9 open +63 | 19.6 take 0 +30 | 19.4 let go 25 +1 | 19 let go 7 +200 | 19 take 11 +0 | 18.7 open +150 | 18.6 open +110 | 18.5 take 48 +37 | 17.9 gc 2.5 MinorGC V8.GCScavenger  let go 25 +88
+l5_ht 60s hand first quarter: middle 13.3 95th 23.2  last quarter: 11.3 17.6
