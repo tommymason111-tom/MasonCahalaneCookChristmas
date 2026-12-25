@@ -20,7 +20,11 @@ const SKIRTING = [[0.019, 0], [0.019, 0.100], [0.0183, 0.1035], [0.0150, 0.1075]
 const COVE = [[0, -0.098], [0.007, -0.098], [0.007, -0.089], [0.0115, -0.088], ...[15, 30, 45, 60, 75].map(a => [0.088 - 0.0765 * Math.cos(a * Math.PI / 180), -0.088 + 0.0765 * Math.sin(a * Math.PI / 180)]), [0.088, -0.0115], [0.089, -0.007], [0.098, -0.007], [0.098, 0]];
 const ARCHI = [[0, 0], [0.0105, 0], [0.0125, 0.0020], [0.0125, 0.0095], [0.0140, 0.0115], [0.0145, 0.0155], [0.0170, 0.0205], [0.0195, 0.0275], [0.0208, 0.0360], [0.0212, 0.0460], [0.0212, 0.0640], [0.0200, 0.0680], [0.0170, 0.0700], [0, 0.0700]];
 const M = new THREE.Matrix4(), V = (v) => new THREE.Vector3(...v);
+// (the wall cupboards': the pelmet hung under them, a fascia rolling back underneath; the cornice along the top)
+export const PELMET = [[0, -0.050], [0.007, -0.050], [0.0115, -0.0485], [0.0150, -0.0450], [0.0170, -0.0400], [0.0175, -0.0345], [0.0175, -0.0310], [0.0215, -0.0300], [0.0245, -0.0270], [0.0250, -0.0235], [0.0250, -0.0010], [0.0240, 0], [0, 0]];
+export const CORNICE = [[0, 0], [0.0070, 0], [0.0085, 0.0015], [0.0085, 0.0050], [0.0105, 0.0070], [0.0120, 0.0110], [0.0150, 0.0165], [0.0200, 0.0205], [0.0255, 0.0225], [0.0275, 0.0245], [0.0275, 0.0280], [0.0300, 0.0290], [0.0300, 0.0340], [0.0290, 0.0350], [0, 0.0350]];
 // a length of moulding: its middle at c, running along A, its height (or width) up U, facing N
+export { run as lay };
 function run(k, P, len, m0, m1, c, A, U, N, col) { let a = V(A), u = V(U), n = V(N); if (new THREE.Vector3().crossVectors(a, u).dot(n) < 0) { a.negate(); [m0, m1] = [m1, m0]; } const g = moulding(P, len, m0, m1); g.applyMatrix4(M.makeBasis(a, u, n).setPosition(...c)); k.parts.push(part(g, col)); }
 
 // the skirting and the coving along a wall's face (as tewkes.js trim(), which rect() came from: holes cut the skirting where a doorway comes down to the floor)

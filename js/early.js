@@ -3,10 +3,11 @@
 //   earlyFor(game)               the house you're in (main.js): its renderer, camera and scene
 //   await early(o, pics, on)     o: what's been made, not showing yet. Its shaders are made off to the side; then its pictures (and pics: any its own shaders have), and then its shapes,
 //                                go to the graphics chip, one to a picture. on(): is it still wanted?
+//   await shaders(o, on)         only the first bit of that
 import * as THREE from 'three';
 import { picture, onLeave } from './pace.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
-let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer); }; onLeave(() => { G = null; });
+let G = null, queue = null; export const earlyFor = (game) => { G = game; quick(game.renderer); }; onLeave(() => { G = queue = null; });
 // (ASKING FOR A SHADER went through everything there is, every time, looking for what lights are on: thousands of things, for each one of them. The lights are looked for
 //  once, and remembered for a third of a second: which of them are on is still asked each time)
 function quick(R) {
@@ -16,17 +17,24 @@ function quick(R) {
   R.compile = function (o, cam, into = null) {
     if (!into || into === o || !into.isScene || !G || G.scene !== into) return real.call(this, o, cam, into); const t = performance.now(); if (of !== into || t - at > 330) { of = into; at = t; L = []; into.traverse(q => { if (q.isLight) L.push(q); }); }
     into.traverseVisible = (f) => { for (const l of L) { let q = l; while (q && q !== into && q.visible) q = q.parent; if (q === into && into.visible) f(l); } };
-    const was = this.getRenderTarget, T = to; if (T && !this.xr.isPresenting) this.getRenderTarget = () => T; try { return real.call(this, o, cam, into); } finally { this.getRenderTarget = was; delete into.traverseVisible; if (!G) { L = []; of = null; } }
+    // (and afterwards it's pointed where it really was. Something shiny has its reflections turned into a cube on the way, which "goes back to where it was pointed": by the answer above, so it was left drawing into look.js's own picture for good, and the screen stuck on the last house)
+    const was = this.getRenderTarget, T = to, at0 = was.call(this), face = this.getActiveCubeFace(), mip = this.getActiveMipmapLevel(); if (T && !this.xr.isPresenting) this.getRenderTarget = () => T; try { return real.call(this, o, cam, into); } finally { this.getRenderTarget = was; if (was.call(this) !== at0) this.setRenderTarget(at0, face, mip); delete into.traverseVisible; if (!G) { L = []; of = null; } }
   };
 }
-export async function early(o, pics = [], on = () => true) {
-  if (!G) return; const { renderer, camera, scene } = G;
-  // (one shader to a picture: the see-through cars have eight between them, and all at once they were over a tenth of a second)
-  { const S = new Map(); o.traverse(m => { for (const x of [].concat(m.material || [])) { const k = [x.uuid, m.type, !!m.isBatchedMesh, !!m.instanceColor, m.receiveShadow, m.geometry && Object.keys(m.geometry.attributes).sort()].join(); if (!S.has(k)) S.set(k, m); } });
-    for (const m of S.values()) { const n = renderer.info.programs.length; try { renderer.compile({ traverse(f) { f(m); }, traverseVisible() {} }, camera, scene); } catch (e) {} if (renderer.info.programs.length > n) await picture(); if (!on() || !G || G.scene !== scene) return; } }
+// just the shaders of it (true: they're made, and it's still wanted)
+export async function shaders(o, on = () => true) {
+  if (!G) return false; const { renderer, camera, scene } = G;
+  // (one shader to a picture: the see-through cars have eight between them, and all at once they were over a tenth of a second. Whoever's asking: they wait for each other, or four things asked for together are four in the one picture)
+  { const S = new Map(), before = queue; let next; queue = new Promise(r => { next = r; }); if (before) await before; if (!on() || !G || G.scene !== scene) { next(); return false; }
+    try { o.traverse(m => { for (const x of [].concat(m.material || [])) { const k = [x.uuid, m.type, !!m.isBatchedMesh, !!m.instanceColor, m.receiveShadow, m.geometry && Object.keys(m.geometry.attributes).sort()].join(); if (!S.has(k)) S.set(k, m); } });
+    for (const m of S.values()) { const n = renderer.info.programs.length; try { renderer.compile({ traverse(f) { f(m); }, traverseVisible() {} }, camera, scene); } catch (e) {} if (renderer.info.programs.length > n) await picture(); if (!on() || !G || G.scene !== scene) return false; } } finally { next(); } }
   await renderer.compileAsync(o, camera, scene).catch(() => {});
   // (and what each shader calls its bits: asked the first time it's drawn, otherwise, all of them in the one picture)
-  { const S = new Set(); o.traverse(m => { for (const x of [].concat(m.material || [])) S.add(x); }); for (const m of S) for (const p of [...(renderer.properties.get(m).programs || new Map()).values()]) { if (!on() || !G || G.scene !== scene) return; if (!p.program || !p.isReady()) continue; const t0 = performance.now(); p.getUniforms(); p.getAttributes(); if (performance.now() - t0 > 0.5) await picture(); } }
+  { const S = new Set(); o.traverse(m => { for (const x of [].concat(m.material || [])) S.add(x); }); for (const m of S) for (const p of [...(renderer.properties.get(m).programs || new Map()).values()]) { if (!on() || !G || G.scene !== scene) return false; if (!p.program || !p.isReady()) continue; const t0 = performance.now(); p.getUniforms(); p.getAttributes(); if (performance.now() - t0 > 0.5) await picture(); } }
+  return on() && !!G && G.scene === scene;
+}
+export async function early(o, pics = [], on = () => true) {
+  if (!await shaders(o, on)) return; const { renderer, scene } = G;
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
   for (const t of pics) { if (!on()) return; renderer.initTexture(t); await picture(); }
   // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)

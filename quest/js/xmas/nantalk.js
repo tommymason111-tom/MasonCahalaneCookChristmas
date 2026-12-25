@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { audioCtx, chatBus, turnDown, HEAR_RANGE } from '../audio.js';
 import { Character } from '../character.js';
-import { Mic, AGENT, LINE, state, allowed, ask, wanted, want } from './nanmic.js';
+import { Mic, line, other, state, allowed, ask, wanted, want } from './nanmic.js';
 
 const NEAR = 1.9, FAR = 3.2, LOOK = 0.9, AWAY = 0.45, DWELL = 0.8, MOST = 300, TAIL = 0.35;      // (metres, how squarely you're looking at her, seconds)
 const SILENCE = 'A'.repeat(4267) + '=';      // (a tenth of a second of nothing: 3200 noughts)
@@ -24,6 +24,8 @@ const WHO = { tommy: ['Tommy', 'Tommy is your grandson.'], charli: ['Charli', 'C
 const HELLO = ['Hello, NAME, darling! Merry Christmas!', 'There you are, NAME!', 'Hello, NAME, my love!', 'NAME, my darling! Come here.'];
 const AGAIN = ['Yes, darling?', 'Go on, love.', 'Hello again, darling!', 'What was that, my love?'];
 const HURT = ['Ooh! What was that for, love?', 'Ooh! Careful, darling!', 'Be gentle with your Nan!', 'I\'m up, I\'m up!'];
+// (the same, for the other voice (nanmic.js): calm and flat. A shout in the writing is a shout in the voice)
+const CALM = { hello: ['Hello, NAME.', 'There you are, NAME.', 'Hello, love. Merry Christmas.', 'Come in, NAME, mind the step.'], again: ['Yes, love.', 'Go on, then.', 'Hello again.', 'What was that, love?'], hurt: ['Oi, what was that for.', 'Careful, love.', 'Be gentle with your nan.', "I'm up, I'm up."] };
 // (what her own lines are for, and how she's told about it)
 const KNOCK = { hit: 'The player has just knocked into you. You are fine and back on your feet.', slap: 'The player has just given you a slap. You are fine.', vegHit: 'The player has just thrown food at you. You are fine.', grabbed: 'The player has just picked you up and is carrying you about.', launched: 'The player has just thrown you through the air.' }, IDLE = /^(chatter|greet)$/;
 const pick = (a) => a[Math.floor(Math.random() * a.length)], _h = new THREE.Vector3(), _d = new THREE.Vector3(), now = () => performance.now() / 1000;
@@ -53,7 +55,7 @@ export class NanTalk {
     if (this.st === 'off') {
       const free = this.on && fit && !(c.life && c.life.k === 'fight') && !this.held(p);
       // (she's just been knocked about, and she's up: she has something to say about it, wherever you're looking)
-      if (free && hurt && flat < 9 && this.wait <= 1.5) { this.hurt = 0; this.dwell = 0; this.begin(c, pick(HURT)); }
+      if (free && hurt && flat < 9 && this.wait <= 1.5) { this.hurt = 0; this.dwell = 0; this.begin(c, pick(other() ? CALM.hurt : HURT)); }
       else if (!(free && flat < NEAR && look > LOOK)) { this.dwell = 0; if (look < 0.8 || flat > NEAR + 0.2) this.fresh = true; }
       else if (!this.fresh && Math.hypot(p.head.x - this.atX, p.head.z - this.atZ) > 0.35) this.fresh = true;
       else if (this.fresh !== false && this.wait <= 0 && (this.dwell += dt) > DWELL) { this.dwell = 0; this.begin(c); }
@@ -130,8 +132,8 @@ export class NanTalk {
     const late = setTimeout(() => { if (live() && this.st === 'opening') this.fail('slow'); }, 9000);
     const mic = this.mic = new Mic(ctx, (pcm, loud) => this.heard(pcm, loud)); mic.lost = () => { if (live()) this.fail('mic'); };
     const up = mic.start().catch(e => { if (live()) { this.fail('mic'); } });
-    let ws; try { ws = this.ws = new WebSocket((window.__nanLine || LINE) + AGENT, 'convai'); } catch (e) { clearTimeout(late); this.fail('line'); return; }
-    ws.onopen = () => { if (!live()) return; const [who, note] = WHO[this.g.me] || ['darling', '']; const hi = (this.hi || pick(this.met ? AGAIN : HELLO)).replace('NAME', who); this.met = true;
+    let ws; try { ws = this.ws = new WebSocket(line(), 'convai'); } catch (e) { clearTimeout(late); this.fail('line'); return; }
+    ws.onopen = () => { if (!live()) return; const [who, note] = WHO[this.g.me] || ['darling', '']; const hi = (this.hi || pick(other() ? (this.met ? CALM.again : CALM.hello) : this.met ? AGAIN : HELLO)).replace('NAME', who); this.met = true;
       ws.send(JSON.stringify({ type: 'conversation_initiation_client_data', dynamic_variables: { opening: hi, who, who_note: note, house: this.g.room && this.g.room.park ? 'your park home at Sandy Bay' : 'your old family house, where Karen and Lisa grew up' } })); };
     ws.onmessage = (e) => { if (!live()) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } this.got(m); if (m.type === 'conversation_initiation_metadata') { clearTimeout(late); up.then(() => { if (live() && this.st === 'opening') { this.st = 'on'; this.g.sfx('notify', null, 0.35); } }); } };
     ws.onclose = (e) => { clearTimeout(late); if (!live()) return; this.log.push('closed ' + e.code + ' ' + e.reason); if (this.st === 'opening' || (e.code !== 1000 && e.code !== 1005)) this.fail(/quota|credit|limit|exceed|payment/i.test(e.reason) ? 'limit' : 'line'); else this.drain(); };

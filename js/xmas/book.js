@@ -20,7 +20,6 @@ const PAGES = [
   ['shiny', '🧽', 'The shiny floor', 'So shiny that everybody slides across it.', ROAM + 'go over the kitchen floor with the mop till it gleams.'],
   ['suitcase', '🧳', "Charli's suitcase", "Open it, and everybody's on the beach.", ROAM + 'lift the lid. Sandy Bay: at the end of the hall. Tewkes Road: in the spare room.'],
   ['selfie', '🤳', 'Group selfie', 'Everybody runs in, squeezes up and pulls a face.', ROAM + 'hold up the phone from the little pink stand in the living room.'],
-  ['statues', '🗿', 'The stone animals', "They creep up on you when you're not looking.", "Sandy Bay: look at the garden opposite Nan's, look away, then look back."],
   ['scooter', '🛵', 'The souped-up scooter', 'Faster than any car in the park.', "Sandy Bay, Free Roam: ride one of the scooters with flames down the side, near Nan's or outside the clubhouse."],
   ['plug', '🛁', 'The great big plug', 'Out goes all the water, and somebody pops up to say hello.', 'Sandy Bay: pull the plug at the bottom of the swimming pool.'],
   ['stars', '⭐', 'Max and Archie', 'Two bright stars, still keeping an eye on everybody.', 'Go outside and look up at the sky for a little while. Some days they come out.'],
@@ -29,7 +28,7 @@ const PAGES = [
 const ALL = PAGES.filter(p => !p.extra).length;
 
 let rec = null;      // (kept here as well: where nothing can be saved, it still works till the page is closed)
-const read = () => { if (rec) return rec; try { const r = JSON.parse(localStorage.getItem(KEY) || '{}'); rec = r && typeof r === 'object' && !Array.isArray(r) ? r : {}; } catch (e) { rec = {}; } return rec; };
+const read = () => { if (rec) return rec; try { const r = JSON.parse(localStorage.getItem(KEY) || '{}'); rec = r && typeof r === 'object' && !Array.isArray(r) ? r : {}; for (const k of Object.keys(rec)) if (!PAGES.some(p => p.id === k)) delete rec[k]; } catch (e) { rec = {}; } return rec; };      // (one that's been taken out of the game since goes out of the book too: it only ever counts what's there to find)
 const got = (id) => { const r = read()[id]; return r && typeof r === 'object' ? r : null; };
 export const list = () => PAGES.filter(p => !p.extra || got(p.id)).map(p => ({ ...p, at: got(p.id) }));
 export const count = () => ({ n: PAGES.filter(p => !p.extra && got(p.id)).length, all: ALL });
