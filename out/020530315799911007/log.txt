@@ -1,1 +1,8 @@
 dli2 11s SAYS sharper: strips could not be checked
+dli2 53s ready true in 14 s
+dli2 53s door: 158 draws 672k; mine 5 draws 106k
+dli2 53s long: 172 draws 848k; mine 6 draws 111k
+dli2 53s bar: 169 draws 739k; mine 5 draws 106k
+dli2 53s tree: 122 draws 674k; mine 6 draws 114k
+dli2 53s santa: 130 draws 622k; mine 4 draws 67k
+dli2 53s PROBLEMS 1 warning sharper: strips could not be checked
