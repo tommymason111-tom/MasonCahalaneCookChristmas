@@ -47,7 +47,7 @@ void main() { vec3 d = normalize( position ); vDir = position; vUv = uv; vCl = u
   // (the clouds: brighter, and the sun's own colour, the nearer they are to it; and further off they go into the haze)
   float near = s3 * exp( - up * 1.6 ) * uG.w; vLit = mix( uL, uG.rgb * 1.25 + 0.08, 0.6 * near ); vNear = vec3( 0.55 + 0.45 * side, 0.25 * near, 1.0 );
   // (and at night they part where the family's own stars are)
-  for ( int i = 0; i < 3; i ++ ) vNear.z = min( vNear.z, 1.0 - uOpen * smoothstep( 0.85, 0.95, dot( d, uClear[ i ] ) ) );
+  for ( int i = 0; i < 3; i ++ ) vNear.z = min( vNear.z, 1.0 - uOpen * smoothstep( 0.83, 0.935, dot( d, uClear[ i ] ) ) );
   vec4 p = projectionMatrix * modelViewMatrix * vec4( position * 30.0, 1.0 ); gl_Position = vec4( p.xy, p.w * 0.9999995, p.w ); }`;
 // (Sandy Bay's own daytime: its blue, its clouds laid over, exactly as the two it's made from were. sandybay.js)
 const BAY_DAY = `vec3 d = normalize( vDir ); float h = d.y; vec3 x = h > 0.0 ? mix( mix( uHor, uMid, smoothstep( - 0.02, 0.24, h ) ), uZen, smoothstep( 0.12, 0.8, h ) ) : mix( uHor, uLow, smoothstep( 0.0, 0.1, - h ) );
@@ -122,7 +122,7 @@ export class Evening {
     if (!this.shade && this.camera) { const e = this.camera.matrixWorld.elements, y = DAY.night > 0 && e[12] > 6.85 && e[12] < 9.15 && e[14] > -17.2 && e[14] < -14.1 ? 1 : 0; if (this.hut !== y) { this.hut = y ? Math.min(1, this.hut + dt * 1.6) : Math.max(0, this.hut - dt * 1.6); this.seen = -1; } } if (this.K.clouds !== this.K.sky) { const t = this.K.clouds.material.map; if (t !== this.tC.value) this.tC.value = t; }
     if (this.seen === DAY.n && !this.F) return; if (this.elsewhere()) { if (this.K.light) this.K.light.setRGB(1, 1, 1); this.seen = -1; return; } this.seen = DAY.n; this.apply(); }      // (somewhere else has the light for now: extras/away.js. It puts everything back as it found it)
   apply() {
-    const L = mixed(this.L, _e), U = this.U, O = this.O, K = this.K, k = L[0], F = this.F, fk = F ? F.k : 0, ff = F ? F.f : 1, by = (c) => c ? (F ? c : ONE) : ONE; U.uK.value = k; setTo(U.uZ.value, L, 1); setTo(U.uM.value, L, 4); setTo(U.uH.value, L, 7); U.uG.value.set(L[10], L[11], L[12], L[13]); setTo(U.uB.value, L, 14); setTo(U.uL.value, L, 17); setTo(U.uD.value, L, 20); { const a = L[23]; U.uA.value = Math.sqrt(a); U.uThin.value = (1 - a) * 0.75; U.uOpen.value = 0.92 * DAY.night; }      // (at night the clouds clear away a good bit, till only the thick of them's left)
+    const L = mixed(this.L, _e), U = this.U, O = this.O, K = this.K, k = L[0], F = this.F, fk = F ? F.k : 0, ff = F ? F.f : 1, by = (c) => c ? (F ? c : ONE) : ONE; U.uK.value = k; setTo(U.uZ.value, L, 1); setTo(U.uM.value, L, 4); setTo(U.uH.value, L, 7); U.uG.value.set(L[10], L[11], L[12], L[13]); setTo(U.uB.value, L, 14); setTo(U.uL.value, L, 17); setTo(U.uD.value, L, 20); { const a = L[23]; U.uA.value = Math.sqrt(a); U.uThin.value = (1 - a) * 0.75; U.uOpen.value = Math.min(1, DAY.night * 1.08); }      // (at night the clouds clear away a good bit, till only the thick of them's left)
     const mul = (o, m, d) => { const q = by(d), a = o.was, c = o.c; c.r = a.r * m[0] * to(1, q[0], fk) * ff; c.g = a.g * m[1] * to(1, q[1], fk) * ff; c.b = a.b * m[2] * to(1, q[2], fk) * ff; };
     if (this.sun) { mul(this.sun, DAY.sun, F && F.sun);
       // (Tewkes Road: the day's sun is on the ground and the walls in the light worked out beforehand. Where somebody's in its way they go back to only the light from the sky (lightvol.js: how much of the sun is left), so once it's down the
