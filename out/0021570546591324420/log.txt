@@ -1,0 +1,33 @@
+rdzip1 50s ready on mighty powers true broke false
+rdzip1 50s second lot sets 2
+rdzip1 53s off: head body true > walker:held DONE hp 2.0 off  d 0.9 y 0.3 club false gap - cm
+rdzip1 55s off: legL armL true > walker:held hp 2.0 off armL d 0.9 y 0.3 club true gap 0.0 cm
+rdzip1 64s open ground [ '12.2', '-7.2', 1 ]
+rdzip1 64s FAIL robot thrown at theirs page.evaluate: TypeError: Cannot read properties of null (reading 'n')
+    at Piece.jolt (http://localhost:44979/js/xmas/hero/foe_bits.js?v=9cbb746d50:28:40)
+    at Piece.throw (http://localhost:44979/js/xmas/hero/foe_bits.js?v=9cbb746d50:11:206)
+    at Powers.clear (http://localhost:44979/js/xmas/hero/raid_powers.js?v=8c3658488d:175:161)
+    at RD.empty (eval at evaluate (:311:30), <anonymous>:8:45)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:64)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_zip.js:4:54)
+   
+rdzip1 64s SAYS SIM TypeError: Cannot read properties of null (reading 'n')
+    at Piece.jolt (http://localhost:44979/js/xmas/hero/foe_bits.js?v=9cbb746d50:28:40)
+    at Piece.throw (http://localhost:44979/js/xmas/hero/foe_bits.js?v=9cbb746d50:11:206)
+    at Powers.fling (http://localhost:44979/js/xmas/hero/raid_powers.js?v=8c3658488d:96:502)
+    at Powers.release (http://localhost:44979/js/xmas/hero/raid_powers.js?v=8c3658488d:71:70)
+    at Hero.up (http://localhost:44979/js/xmas/hero/hero.js?v=50ce904746:143:93)
+    at Hero.reach (http://localhost:44979/js/xmas/hero/hero.js?v=50ce904746:141:89)
+    at Hero.
+rdzip1 71s zip 
+walker 5: aimed true zip true at it true T 0.74 nearest 1.32 went 4.0 m in 0.5 s  walker:tied DONE hp -0.2 off  d 1.3 y 0.0
+walker 9: aimed true zip true at it true T 0.93 nearest 1.69 went 7.4 m in 0.7 s  walker:tied DONE hp -1.0 off  d 1.7 y 0.0
+big 8: aimed true zip true at it true T 0.88 nearest 2.03 went 6.2 m in 0.6 s  big:reel DONE hp 0.0 off  d 2.0 y 0.0
+flyer 7: aimed true zip true at it true T 0.84 nearest 1.37 went 5.8 m in 0.6 s  flyer:tied DONE hp -2.0 off  d 1.4 y 0.8
+walker 16: aimed false zip true at it false T 0.67 nearest 12.36 went 3.7 m in 2.5 s ended 0.73 s walker:tied hp 2.0 off  d 12.4 y 0.0
+rdzip1 71s lost none
+rdzip1 71s PROBLEMS 1 error SIM TypeError: Cannot read properties of null (reading 'n')
+    at Piece.jolt (http://localhost:44979/js/xmas/hero/foe_bits.js?v=9cbb746d50:28:40)
+    at Piece.throw (http://localhost:44979/js/xmas/hero/foe_bits.js?v=9cb
