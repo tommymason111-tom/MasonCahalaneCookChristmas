@@ -1,0 +1,74 @@
+rle4 7s SAYS sharper: strips could not be checked
+rle4 63s in it mighty far view true homes true
+rle4 65s stood at 2.0 -10.4 the lawn is 2.0 -10.4 open sky true inside false
+rle4 66s LEVEL facing 0, the middle of the house 167 degrees off: as the game draws it, both eyes: 220 draws, 546k triangles, 7.0 ms (37 pictures)
+rle4 68s LEVEL facing 45, the middle of the house 122 degrees off: as the game draws it, both eyes: 256 draws, 826k triangles, 7.7 ms (36 pictures)
+rle4 70s LEVEL facing 90, the middle of the house 77 degrees off: as the game draws it, both eyes: 342 draws, 1277k triangles, 7.9 ms (37 pictures)
+rle4 71s LEVEL facing 135, the middle of the house 32 degrees off: as the game draws it, both eyes: 448 draws, 1903k triangles, 9.5 ms (35 pictures)
+rle4 73s LEVEL facing 180, the middle of the house 13 degrees off: as the game draws it, both eyes: 492 draws, 2165k triangles, 11.4 ms (31 pictures)
+rle4 75s LEVEL facing -135, the middle of the house 58 degrees off: as the game draws it, both eyes: 402 draws, 1852k triangles, 10.6 ms (33 pictures)
+rle4 76s LEVEL facing -90, the middle of the house 103 degrees off: as the game draws it, both eyes: 292 draws, 977k triangles, 8.7 ms (36 pictures)
+rle4 78s LEVEL facing -45, the middle of the house 148 degrees off: as the game draws it, both eyes: 254 draws, 698k triangles, 9.8 ms (28 pictures)
+rle4 88s 0 m up, 42 yaw 20 (really 39, facing 27, eyes 1.6 m up, looked again 0): different dots 94293 of 352800, most 235; 147 draws 495k, with it all 157 draws 630k
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 88s SAYS [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+rle4 95s 0 m up, 42 yaw 140 (really 39, facing 147, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 301 draws 1298k, with it all 306 draws 1339k
+rle4 98s 0 m up, 42 yaw 260 (really 39, facing -93, eyes 1.6 m up, looked again 0): different dots 109799 of 352800, most 254; 158 draws 552k, with it all 169 draws 657k
+rle4 99s 0 m up, 62 yaw 20 (really 59, facing 32, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 142 draws 420k, with it all 150 draws 546k
+rle4 101s 0 m up, 62 yaw 140 (really 59, facing 152, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 205 draws 868k, with it all 210 draws 914k
+rle4 102s 0 m up, 62 yaw 260 (really 59, facing -88, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 148 draws 494k, with it all 154 draws 582k
+rle4 104s 0 m up, 85 yaw 20 (really 82, facing 48, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 143 draws 507k, with it all 152 draws 610k
+rle4 105s 0 m up, 85 yaw 140 (really 82, facing 168, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 154 draws 601k, with it all 161 draws 683k
+rle4 106s 0 m up, 85 yaw 260 (really 82, facing -73, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 142 draws 464k, with it all 149 draws 559k
+rle4 108s 0 m up, -42 yaw 20 (really -39, facing 27, eyes 1.6 m up, looked again 0): different dots 109268 of 352800, most 243; 151 draws 525k, with it all 163 draws 666k
+rle4 111s 0 m up, -42 yaw 140 (really -39, facing 147, eyes 1.6 m up, looked again 0): different dots 103994 of 352800, most 241; 309 draws 1371k, with it all 319 draws 1422k
+rle4 113s 0 m up, -42 yaw 260 (really -39, facing -93, eyes 1.6 m up, looked again 0): different dots 127089 of 352800, most 253; 169 draws 670k, with it all 180 draws 780k
+rle4 115s 0 m up, -62 yaw 20 (really -59, facing 32, eyes 1.6 m up, looked again 0): different dots 110262 of 352800, most 238; 154 draws 556k, with it all 164 draws 693k
+rle4 117s 0 m up, -62 yaw 140 (really -59, facing 152, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 203 draws 1062k, with it all 210 draws 1117k
+rle4 119s 0 m up, -62 yaw 260 (really -59, facing -88, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 156 draws 599k, with it all 163 draws 694k
+rle4 121s 0 m up, -85 yaw 20 (really -82, facing 48, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 145 draws 539k, with it all 160 draws 659k
+rle4 123s 0 m up, -85 yaw 140 (really -82, facing 168, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 152 draws 636k, with it all 170 draws 736k
+rle4 125s 0 m up, -85 yaw 260 (really -82, facing -73, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 150 draws 536k, with it all 163 draws 648k
+rle4 130s VOID 30 m up, 42 yaw 20 (really 39, facing 27, eyes 37.1 m up, looked again 0): different dots 78345 of 352800, most 161; 121 draws 353k, with it all 131 draws 489k
+rle4 131s 30 m up, 42 yaw 140 (really 39, facing 147, eyes 29.8 m up, looked again 0): different dots 83238 of 352800, most 211; 127 draws 443k, with it all 141 draws 520k
+rle4 132s VOID 30 m up, 42 yaw 260 (really 39, facing -93, eyes 27.7 m up, looked again 0): different dots 82548 of 352800, most 189; 120 draws 388k, with it all 132 draws 504k
+rle4 134s 30 m up, 62 yaw 20 (really 59, facing 32, eyes 30.5 m up, looked again 0): different dots 87330 of 352800, most 150; 109 draws 321k, with it all 129 draws 490k
+rle4 135s 30 m up, 62 yaw 140 (really 59, facing 152, eyes 31.4 m up, looked again 0): different dots 73012 of 352800, most 156; 107 draws 382k, with it all 126 draws 490k
+rle4 136s 30 m up, 62 yaw 260 (really 59, facing -88, eyes 31.5 m up, looked again 0): different dots 77582 of 352800, most 148; 108 draws 363k, with it all 130 draws 510k
+rle4 137s 30 m up, 85 yaw 20 (really 82, facing 48, eyes 31.6 m up, looked again 0): different dots 92485 of 352800, most 157; 75 draws 277k, with it all 125 draws 478k
+rle4 138s 30 m up, 85 yaw 140 (really 82, facing 168, eyes 31.6 m up, looked again 0): different dots 75980 of 352800, most 155; 74 draws 291k, with it all 124 draws 475k
+rle4 139s 30 m up, 85 yaw 260 (really 82, facing -73, eyes 31.6 m up, looked again 0): different dots 67129 of 352800, most 159; 75 draws 301k, with it all 125 draws 494k
+rle4 142s 30 m up, -42 yaw 20 (really -39, facing 27, eyes 31.6 m up, looked again 0): different dots 7 of 352800, most 41; 191 draws 711k, with it all 199 draws 833k
+rle4 147s 30 m up, -42 yaw 140 (really -39, facing 147, eyes 31.6 m up, looked again 0): different dots 2 of 352800, most 29; 390 draws 1652k, with it all 395 draws 1678k
+rle4 150s 30 m up, -42 yaw 260 (really -39, facing -93, eyes 31.6 m up, looked again 0): different dots 29 of 352800, most 47; 306 draws 1434k, with it all 312 draws 1512k
+rle4 153s 30 m up, -62 yaw 20 (really -59, facing 32, eyes 31.6 m up, looked again 0): different dots 14 of 352800, most 45; 346 draws 1298k, with it all 351 draws 1407k
+rle4 156s 30 m up, -62 yaw 140 (really -59, facing 152, eyes 31.6 m up, looked again 0): different dots 1 of 352800, most 40; 397 draws 1676k, with it all 397 draws 1696k
+rle4 160s 30 m up, -62 yaw 260 (really -59, facing -88, eyes 31.6 m up, looked again 0): different dots 33 of 352800, most 51; 380 draws 1603k, with it all 384 draws 1659k
+rle4 163s 30 m up, -85 yaw 20 (really -82, facing 48, eyes 31.6 m up, looked again 0): different dots 0 of 352800, most 4; 389 draws 1631k, with it all 393 draws 1706k
+rle4 166s 30 m up, -85 yaw 140 (really -82, facing 168, eyes 31.6 m up, looked again 0): different dots 11 of 352800, most 40; 390 draws 1629k, with it all 391 draws 1684k
+rle4 170s 30 m up, -85 yaw 260 (really -82, facing -73, eyes 31.6 m up, looked again 0): different dots 105 of 352800, most 65; 392 draws 1651k, with it all 395 draws 1713k
+rle4 170s ALL, void 2 of 36: 13 of 34 just the same; draws 205 for 218, triangles 819k for 920k; pictures of the most different: 0_-42_260 127089, 0_-62_20 110262, 0_42_260 109799
+rle4 170s PROBLEMS 254 warning sharper: strips could not be checked
+   warning [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glMultiDrawElementsANGLE: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x3d44003b5800] GL_INVALID_OPERATION: glDrawArraysInstanced: Feedback loop formed between Framebuffer and active Texture.
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
