@@ -1,0 +1,32 @@
+kngo3 116s 0.0s no round
+3.7s off sorry0   walks 0
+4.5s coming sorry0   walks 0
+4.6s coming sorry0 fleet  walks 0
+10.1s coming sorry0 fleet made  walks 0
+12.7s coming sorry0 fleet made models 0/1 ready false walks 0
+28.0s coming sorry0 fleet made models 1/2 ready false walks 0
+41.3s coming sorry0 fleet made models 2/3 ready false walks 0
+49.9s coming sorry0 fleet made models 3/4 ready false walks 0
+63.6s coming sorry0 fleet made models 4/4 ready false walks 0
+71.7s on sorry0 fleet made models 4/5 ready true walks 0
+77.2s on sorry0 fleet made models 5/5 ready true walks 0
+77.4s on sorry0 fleet made models 5/6 ready true walks 0
+80.8s on sorry0 fleet made models 6/6 ready true walks 0
+82.5s on sorry0 fleet made models 6/6 ready true walks 7
+kngo3 116s [true,true,[24364,13497,6513]]
+kngo3 121s road [3,[["-101","79","-0.01","3.5",{"W":0.64,"L":1.46}],["-104","86","-3.01","1.1",{"W":0.64,"L":1.46}],["-103","85","-3.01","0.8",{"W":0.64,"L":1.46}]],5]
+kngo3 125s car park ok
+kngo3 125s who {"Humphrey":{"n":1001,"off":0,"v":0.97,"worst":1.8224001761689008,"at":[],"st":{"go":1001}},
+"Muriel":{"n":1001,"off":0,"v":0.92,"worst":2.8407820615188557,"at":[],"st":{"go":1001}},
+"Blanche":{"n":1500,"off":0,"v":3.43,"worst":3.824265581267166,"at":[],"st":{"go":1500}},
+"chips":{"n":1040,"off":0,"v":0.61,"worst":1.7366562283226443,"at":[],"mv":{"chipStand":14,"listen":14,"chipWalk":1026,"chipNick":1026}},
+"stick":{"n":768,"off":0,"v":0.61,"worst":1.6688247283932753,"at":[],"mv":{"stickStand":7,"stickWalk":761}},
+"Mabel":{"n":400,"off":0,"v":3,"worst":1.481854746977902,"at":[],"st":{"go":400}},
+"ahead":{"n":448,"off":0,"v":0.89,"worst":4.327233957994628,"at":[],"mv":{"hips":7,"stand":1,"walk":888}},
+"family":{"n":851,"off":0,"v":0.43,"worst":2.5020792186047007,"at":[],"mv":{"stand":748,"walk":3073,"kick":73,"photoTake":110,"photoPose":180,"photoThumb":71}}}
+kngo3 146s pictures ["stick stickWalk","frame frameWalk","trolley trolleyWalk","hands handR,handL","chips chipWalk,chipNick","ahead walk,walk","family walk,walk,walk,walk,walk","photo photoPose,photoThumb,photoPose,photoPose,photoTake","taker","point stickPoint"]
+kngo3 150s hits near true stand,false stand
+hit true stand,true stand
+after false handR 0.3,false handL 0.3 v0.70
+scooter knocked 2.9 rideWob | knocked 0.0 rideWob | go 0.5 ride | go 2.6 ride | go 3.5 ride | go 3.5 ride | go 3.5 ride
+kngo3 150s no errors
