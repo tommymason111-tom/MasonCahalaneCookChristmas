@@ -8,3 +8,6 @@ phNa 91s {"took":5,"n":1,"k":0.7777777777777779}
 phNa 103s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":{"t":1798205041327,"who":"tommy","place":"sandybay"}}
 phNa 131s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
 phNa 134s {"r":[1,0],"slide":0.5833333333333335}
+phNa 167s {"m0":"cam","front":true,"live":0.09333333333333332}
+phNa 174s {"a":{"held":false,"shown":"lock||0|0","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","n":3,"film":false,"big":false},"b":{"n":24,"tex":332},"inv":162}
+phNa 174s PROBLEMS 3 warning sharper: strips could not be checked

@@ -1,1 +1,10 @@
 n9_tewkes 5s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+n9_tewkes 20s programs 123 memory {"geometries":287,"textures":238}
+n9_tewkes 26s step draws 109 triangles 214617
+n9_tewkes 36s across draws 330 triangles 841281
+n9_tewkes 39s street draws 195 triangles 471814
+n9_tewkes 41s street2 draws 233 triangles 586624
+n9_tewkes 42s back draws 165 triangles 388237
+n9_tewkes 44s lawn draws 320 triangles 774126
+n9_tewkes 45s wbed draws 159 triangles 308526
+n9_tewkes 47s wkit draws 179 triangles 449721
