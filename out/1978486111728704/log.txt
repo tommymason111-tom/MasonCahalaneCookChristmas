@@ -1,0 +1,31 @@
+whoa2 164s road who 100.0% cost 5.853 each 5.85 ALL | 
+whoa2 164s road who 38.5% cost -0.709 each -1.84  MeshBasicMaterial map sky picture | 1 the sky -1.0..1.0 -0.1..1.0 -1.0..1.0
+whoa2 164s road who 20.2% cost 2.603 each 12.88 park MeshLambertMaterial  park-19 | 24 park: gates, from afar -13.0..13.0 0.0..3.0 -0.6..3.2
+whoa2 164s road who 12.0% cost 0.175 each 1.47  MeshBasicMaterial map feet see-through | 1 under people -0.5..0.5 -0.0..0.0 -0.5..0.5
+whoa2 164s road who 10.4% cost 0.271 each 2.61 things MeshLambertMaterial map+normalMap thing-car | 8  -1.0..1.0 0.2..1.6 -2.1..2.1
+whoa2 164s road who 3.0% cost 0.390 each 13.07  MeshLambertMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 6  4.3..4.8 0.2..1.9 -0.4..-0.4
+whoa2 164s road who 2.7% cost 2.574 each 93.69  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.7..4.7 -5.1..4.1
+whoa2 164s road who 2.5% cost 0.421 each 16.96  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..9.5 2.9..4.7 -5.4..4.2
+whoa2 164s road who 2.2% cost 1.223 each 56.35  MeshLambertMaterial  finish | 4  -9.9..9.5 -0.0..4.3 -1.1..7.3
+whoa2 164s road who 2.0% cost -1.186 each -59.68 things: glass MeshLambertMaterial  thing-pane see-through | 4  -0.8..0.8 0.8..1.4 -2.0..2.0
+whoa2 164s road who 1.4% cost 1.736 each 119.85 park MeshLambertMaterial  park-19 | 21 park: posy -0.2..0.2 -0.0..0.2 -0.2..0.2
+whoa2 164s road who 1.4% cost 0.569 each 41.42  MeshLambertMaterial map+normalMap surf-out | 1  -5.6..11.7 -0.0..0.6 -6.7..5.4
+whoa2 164s road who 1.3% cost -0.250 each -18.94 things MeshLambertMaterial map+normalMap thing-car | 4  -0.1..0.1 -0.3..0.3 -0.3..0.3
+whoa2 164s road who 0.8% cost -1.286 each -163.56  MeshLambertMaterial map+normalMap surf-matte | 1  -14.4..13.7 -0.0..0.0 -13.8..7.5
+whoa2 164s road who 0.6% cost 0.710 each 120.32  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whoa2 174s kerb who 100.0% cost 6.281 each 6.28 ALL | 
+whoa2 316s back who 100.0% cost 6.784 each 6.78 ALL | 
+whoa2 316s back who 35.4% cost 0.863 each 2.44  MeshBasicMaterial map sky picture | 1 the sky -1.0..1.0 -0.1..1.0 -1.0..1.0
+whoa2 316s back who 31.2% cost 3.044 each 9.75  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..13.4 -0.0..0.0 -13.1..-5.1
+whoa2 316s back who 8.5% cost 0.193 each 2.28  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.7..4.7 -5.1..4.1
+whoa2 316s back who 6.2% cost 0.128 each 2.08  MeshLambertMaterial map+normalMap surf-matte | 1  -14.0..11.8 0.0..0.0 -13.1..7.3
+whoa2 316s back who 3.8% cost -2.020 each -53.00  MeshLambertMaterial  finish | 4  -9.9..9.5 -0.0..4.3 -1.1..7.3
+whoa2 316s back who 3.0% cost 0.131 each 4.44  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..9.5 2.9..4.7 -5.4..4.2
+whoa2 316s back who 2.8% cost 0.915 each 32.92  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.0..0.7 -5.1..2.9
+whoa2 316s back who 2.2% cost 0.106 each 4.75 things MeshLambertMaterial map+normalMap thing | 20 stood -3.2..-0.0 -0.0..1.3 13.6..16.3
+whoa2 316s back who 1.8% cost 1.521 each 85.27  MeshLambertMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 6  4.3..4.8 0.2..1.9 -0.4..-0.4
+whoa2 316s back who 0.9% cost -2.574 each -272.90  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whoa2 316s back who 0.9% cost 0.385 each 43.36 park MeshLambertMaterial  park-19 | 21 park: posy -0.2..0.2 -0.0..0.2 -0.2..0.2
+whoa2 316s back who 0.7% cost -0.107 each -16.22  MeshLambertMaterial  finish | 2 door-batch -1.1..1.1 -0.0..2.2 -1.0..1.1
+whoa2 316s back who 0.6% cost -0.002 each -0.25 things MeshLambertMaterial map+normalMap thingxmwind:attr | 1 windy stood -15.8..27.6 0.0..4.8 -16.7..7.3
+whoa2 316s back who 0.4% cost -0.057 each -13.13  MeshLambertMaterial  finish | 18  -0.0..0.5 -0.0..0.8 -0.0..0.1
