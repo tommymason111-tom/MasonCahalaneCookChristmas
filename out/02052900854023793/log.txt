@@ -1,0 +1,2 @@
+OCg3 25s {"ms":10.6,"ms2":9.5,"cast":"joan -5.5,-12.9 | lisa 1.2,-7.9 | charli 3.1,-4.2 | karen 1.9,-8.8 | paul -0.7,-7.0 | michael -2.5,-11.4 | sophie -2.4,-8.6 | jimmy 1.5,-13.4","extras":null,"again":9}
+OCg3 25s PROBLEMS 1 warning sharper: strips could not be checked
