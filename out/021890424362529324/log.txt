@@ -1,0 +1,13 @@
+ng 73s in ["mighty","powers true","in false","count Starting in 3 150.0 0 x0 wave 0 wait 44.0 fight false L  due 0 mighty walk up 0.0","no board yet"]
+ng 73s start run 
+ng 74s SuperJim gripping down before, up after 0.056 s; SHOWN run11 card open wrist 0.38 m off, clock 0.36 m, figures 21.7 mm, upright 0.99, facing 1.00
+ng 82s gone
+ng 83s SAYS Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+ng 83s SuperJim open hand down before, up after 0.056 s; SHOWN run13 card open wrist 0.38 m off, clock 0.36 m, figures 21.7 mm, upright 0.99, facing 1.00
+ng 84s gone
+ng 89s Jimtry sunny
+ng 90s Jimtry gripping down before, up after 0.042 s; SHOWN run15 card open wrist 0.39 m off, clock 0.37 m, figures 22.2 mm, upright 0.99, facing 1.00
+ng 91s gone
+ng 92s Jimtry open hand down before, up after 0.042 s; SHOWN run17 card open wrist 0.39 m off, clock 0.37 m, figures 22.2 mm, upright 0.99, facing 1.00
+ng 93s gone
+ng 93s PROBLEMS 1 warning Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
