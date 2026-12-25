@@ -2,7 +2,7 @@
 # view); a reel of strong grey cord round each wrist; and gloves to climb in: deep red, dark steel panels over the knuckles, a few fine dark ridges by the joints, small raised dots in the palm
 # and on the fingertips to grip with, and a coil of cord on the back. (Nothing pale on them, and nothing evenly striped: that was a stick of rock from an arm's length away)
 from kit import *
-SLATE, DEEP, LEAF, SILVER, PALE, STEEL, STRAP, RED, OX, GRIP, CORD = '#414c57', '#20272e', '#64717d', '#c3ccd2', '#e9eff3', '#bcc6ce', '#2b333b', '#8c111b', '#520a12', '#333b43', '#6d7780'
+SLATE, DEEP, LEAF, SILVER, PALE, STEEL, STRAP, RED, OX, GRIP, CORD = '#414c57', '#20272e', '#64717d', '#c3ccd2', '#e9eff3', '#bcc6ce', '#2b333b', '#a81823', '#86131d', '#6a7681', '#8b96a0'
 R = np.radians
 def lattice(a, w=0.031, h=0.040, k=1.0, u0=0.5, base=SLATE, puff=0.0024):      # small raised panels, a dark join between them, and a finer pattern woven into each
     n = max(2, 2 * round(a.wide / w / 2)); x = (a.U - u0) * n; y = a.T / h; p, q = x + y, x - y; f = lambda t: np.abs((t + 0.5) % 1 - 0.5); dp, dq = f(p * 0.5) * 2, f(q * 0.5) * 2; m = 0.5 * h * w / np.hypot(h, w) * 2; e = np.minimum(dp, dq); d = e * m * 0.5; sh = a.col.shape[:2]
@@ -34,7 +34,7 @@ def make(B):
     for sd in 'LR': S.add('sleeve' + sd, sleeve(B, sd, xs, armr(0.96, 0.008), nu=30, own=0.45, off=0.010, sway=armfolds(0.7)), (520, 760), share=None if sd == 'L' else 'sleeveL', draw=ds)
     # ---- a steel bracer, and the reel on it: a spool of strong grey cord round his wrist between two steel rims
     bx = np.array([0.600, 0.604, 0.612, 0.64, 0.67, 0.692, 0.700, 0.756, 0.764, 0.768]); br = np.array([0.050, 0.058, 0.0605, 0.0565, 0.0525, 0.0520, 0.0505, 0.0465, 0.0475, 0.041])
-    def dbr(a): a.paint('#6f7982'); sh = a.col.shape[:2]; a.lit(1 + 0.05 * fbm(sh, 0.02 / a.px, 5)); a.gloss(0.55, 1.0, 1); x = np.abs(a.X[..., 0]); m = sm(0.622, 0.624, x) * (1 - sm(0.676, 0.678, x)); a.paint(SLATE, m); a.gloss(0.35, m, 0); a.bump(-0.0010 * m); t = np.abs((a.U * 9) % 1 - 0.5); b = (1 - sm(0.30, 0.32, t)) * (1 - sm(0.0165, 0.0175, np.abs(x - 0.650))); a.paint(CORD, b); a.gloss(0.5, b, 1); a.bump(0.0022 * b); a.lit(0.6, np.exp(-((np.abs(x - 0.65) - 0.0185) / 0.0015) ** 2) * m * 0.6); [a.lit(0.6, np.exp(-((x - k) / 0.002) ** 2)) for k in (0.618, 0.682)]
+    def dbr(a): a.paint('#8a959e'); sh = a.col.shape[:2]; a.lit(1 + 0.05 * fbm(sh, 0.02 / a.px, 5)); a.gloss(0.55, 1.0, 1); x = np.abs(a.X[..., 0]); m = sm(0.622, 0.624, x) * (1 - sm(0.676, 0.678, x)); a.paint(SLATE, m); a.gloss(0.35, m, 0); a.bump(-0.0010 * m); t = np.abs((a.U * 9) % 1 - 0.5); b = (1 - sm(0.30, 0.32, t)) * (1 - sm(0.0165, 0.0175, np.abs(x - 0.650))); a.paint(CORD, b); a.gloss(0.5, b, 1); a.bump(0.0022 * b); a.lit(0.6, np.exp(-((np.abs(x - 0.65) - 0.0185) / 0.0015) ** 2) * m * 0.6); [a.lit(0.6, np.exp(-((x - k) / 0.002) ** 2)) for k in (0.618, 0.682)]
     ax, c, _ = armaxis(B, 'L'); p0, p1 = np.array([0.70, *[np.interp(0.70, ax, c[:, i]) for i in (0, 1)]]), np.array([0.76, *[np.interp(0.76, ax, c[:, i]) for i in (0, 1)]]); D = unit(p1 - p0); mid = (p0 + p1) / 2
     rim = lambda o, s: np.array([[o, 0.043], [o - 0.0024 * s, 0.050], [o - 0.0026 * s, 0.066], [o - 0.0016 * s, 0.0690], [o + 0.0008 * s, 0.0695], [o + 0.0026 * s, 0.0680], [o + 0.0030 * s, 0.060], [o + 0.0032 * s, 0.050]])
     def reel(at, axis, a0, k=1.0, name='', w=None, side=1, first=False, nu=48):
@@ -43,7 +43,7 @@ def make(B):
         T = lathe(at, axis, np.c_[tp[:, 0], np.ones(len(tp))], nu, a=a0); c0 = np.asarray(at) + unit(np.asarray(axis, float)) * tp[:, :1]; T = c0[:, None] + (T - c0[:, None]) * ((tp[:, 1:] + jag) * k)[..., None]; e = np.zeros(T.shape[:2] + (4,)); e[..., 0] = -side
         for i, q in enumerate(pf): q = q * [1, k]; P = lathe(at, axis, q, 32, a=a0); er = np.zeros(P.shape[:2] + (4,)); er[..., 0] = -side; S.add(name + 'rim%d' % i, P, (300, 60), share=None if first and i == 0 else 'Lrim0', draw=dr, w=w, extra=er, out=np.asarray(at) + unit(np.asarray(axis, float)) * (0.0215 * (2 * i - 1)))
         S.add(name + 'wound', T, (620, 100), share=None if first else 'Lwound', draw=dt, w=w, extra=e, out=np.asarray(at))
-    def dr(a): silver(a, 8, '#8f99a2', 0.7); u8 = np.abs((a.U * 8) % 1 - 0.5); h = (1 - sm(0.13, 0.16, np.hypot((u8 - 0.0) * 1.0, (a.V - 0.33) * 1.6))); a.paint('#1b2127', h); a.gloss(0.3, h, 0); a.lit(0.6, np.exp(-((a.V - 0.62) / 0.03) ** 2))
+    def dr(a): silver(a, 8, '#a3adb5', 0.7); u8 = np.abs((a.U * 8) % 1 - 0.5); h = (1 - sm(0.13, 0.16, np.hypot((u8 - 0.0) * 1.0, (a.V - 0.33) * 1.6))); a.paint('#1b2127', h); a.gloss(0.3, h, 0); a.lit(0.6, np.exp(-((a.V - 0.62) / 0.03) ** 2))
     def dt(a, at=mid, ax=D):      # (cord, wound on side by side: five turns of it, each one's twist showing)
         p = (((a.X - at) @ unit(ax)) + 0.0185) / 0.0074; f = np.abs(p % 1 - 0.5) * 2; h = np.sqrt(np.clip(1 - f * f, 0, 1)); s = a.U * 34 + (p % 1) * 0.85; t = np.abs(np.sin(np.pi * s)); sh = a.col.shape[:2]; a.paint(CORD); a.gloss(0.16); a.lit(0.42 + 0.62 * h); a.lit(0.72 + 0.34 * t ** 0.7); a.bump(0.0016 * h + 0.0009 * t * h); a.lit(1 + 0.06 * noise(sh, 1.3, 6)); a.paint(SILVER, 0.22 * sm(0.75, 1.0, t) * sm(0.5, 0.9, h))
     for sd in 'LR':
@@ -85,7 +85,7 @@ def make(B):
             for c, e in FG: panel(a, x - KN, z - c, 0.0085, 0.0085, 0.004); panel(a, x - KN - 0.45 * (e - KN), z - c, 0.0055, 0.0065, 0.003)
         else:
             for cx, cz, hx, hz in ((0.838, 0.062, 0.0085, 0.052), (0.790, 0.028, 0.017, 0.018), (0.792, 0.078, 0.018, 0.016)): grip(a, x - cx, z - cz, hx, hz, 0.007, 0.0040)
-            for q, w in ((0.8165, 0.0007), (0.8215, 0.0005)): ridge(a, x - q + 0.9 * (z - 0.06) ** 2 / 0.12, w, 1 - sm(0.040, 0.044, np.abs(z - 0.060)))
+            for q, w in ((0.8165, 0.0007), (0.8215, 0.0005)): ridge(a, x - q + 0.9 * (z - 0.06) ** 2 / 0.12, w, 1 - sm(0.022, 0.025, np.abs(z - 0.060)))
             for c, e in FG:
                 L = e - KN; m = 1 - sm(0.0085, 0.0100, np.abs(z - c)); grip(a, x - (e - 0.09 * L), z - c, 0.11 * L, 0.0095, 0.005, 0.0030)
                 for q, w in ((0.29, 0.0006), (0.37, 0.0005), (0.52, 0.0006), (0.70, 0.0005)): ridge(a, x - KN - q * L, w, m)
@@ -95,12 +95,12 @@ def ridge(a, d, w, m=1.0):      # a fine dark ridge: d how far off the middle of
 def rbox(p, q, hp, hq, r): p, q = np.abs(p) - (hp - r), np.abs(q) - (hq - r); return np.hypot(np.maximum(p, 0), np.maximum(q, 0)) + np.minimum(np.maximum(p, q), 0) - r      # (how far outside a box with round corners)
 def dots(p, q, gap): row = np.round(q / (gap * 0.866)); u = p / gap + 0.5 * (row % 2); return np.hypot((u - np.round(u)) * gap, q - row * gap * 0.866)
 def panel(a, p, q, hp, hq, r, m=1.0):      # a dark steel panel let into the back of it: standing up a little, its edge turned in, two fine lines across it that aren't the same distance from its middle
-    d = rbox(p, q, hp, hq, r); e = a.res * 0.7; a.lit(0.55, np.exp(-(np.maximum(d, 0) / 0.0011) ** 2) * m * (d > 0)); k = (1 - sm(-e, e, d)) * m; a.paint(GRIP, k); a.gloss(0.42, k, 0.5); a.bump(0.0014 * np.sqrt(np.clip(-d / 0.0022, 0, 1)) * m); a.lit(1.28, np.exp(-((d + 0.0010) / 0.0005) ** 2) * k)
+    d = rbox(p, q, hp, hq, r); e = a.res * 0.7; a.lit(0.55, np.exp(-(np.maximum(d, 0) / 0.0011) ** 2) * m * (d > 0)); k = (1 - sm(-e, e, d)) * m; a.paint(GRIP, k); a.gloss(0.45, k, 0.35); a.bump(0.0014 * np.sqrt(np.clip(-d / 0.0022, 0, 1)) * m); a.lit(1.28, np.exp(-((d + 0.0010) / 0.0005) ** 2) * k)
     for o in (-0.30, 0.16): g = np.exp(-((p - o * hp) / max(0.00045, e)) ** 2) * k * (d < -0.0014); a.lit(0.55, g); a.bump(-0.0007 * g)
 def grip(a, p, q, hp, hq, r, gap, m=1.0, base=OX):      # a patch that holds on: darker red, a fine seam round it, small dark raised dots all over
-    d = rbox(p, q, hp, hq, r); e = a.res * 0.7; k = (1 - sm(-e, e, d)) * m; a.paint(base, k * 0.85); a.lit(0.5, np.exp(-(d / 0.0006) ** 2) * m); a.bump(-0.0005 * np.exp(-(d / 0.0007) ** 2) * m); s = (1 - sm(gap * 0.25, gap * 0.25 + 2 * e, dots(p, q, gap))) * k * (d < -gap * 0.35); a.paint(GRIP, s); a.gloss(0.25, s, 0); a.bump(0.0006 * s)
+    d = rbox(p, q, hp, hq, r); e = a.res * 0.7; k = (1 - sm(-e, e, d)) * m; a.paint(base, k * 0.85); a.lit(0.62, np.exp(-(d / 0.0006) ** 2) * m); a.bump(-0.0005 * np.exp(-(d / 0.0007) ** 2) * m); s = (1 - sm(gap * 0.25, gap * 0.25 + 2 * e, dots(p, q, gap))) * k * (d < -gap * 0.35); a.paint(GRIP, s); a.gloss(0.25, s, 0); a.bump(0.0006 * s)
 def coil(a, X, Y, rx, ry, m=1.0, w=0.0021, tail=None):      # a coil of rope lying on something: two and a bit turns of it, one inside another, and the end of it going off
-    def rope(d, s): k = (1 - sm(w * 0.9, w * 1.12, d)) * m; h = np.sqrt(np.clip(1 - (d / w) ** 2, 0, 1)); a.lit(0.5, np.exp(-((d - w * 1.25) / (w * 0.45)) ** 2) * m * 0.8); a.paint('#4a545d', k); a.gloss(0.30, k, 0.5); t = np.abs(np.sin(np.pi * s / (w * 1.9))); a.lit(0.62 + 0.44 * t, k); a.bump((w * 0.75 * h + w * 0.2 * t) * k)
+    def rope(d, s): k = (1 - sm(w * 0.9, w * 1.12, d)) * m; h = np.sqrt(np.clip(1 - (d / w) ** 2, 0, 1)); a.lit(0.5, np.exp(-((d - w * 1.25) / (w * 0.45)) ** 2) * m * 0.8); a.paint('#7b8792', k); a.gloss(0.30, k, 0.5); t = np.abs(np.sin(np.pi * s / (w * 1.9))); a.lit(0.62 + 0.44 * t, k); a.bump((w * 0.75 * h + w * 0.2 * t) * k)
     th = np.arctan2(Y / ry, X / rx); r = np.hypot(X / rx, Y / ry); R = (rx + ry) / 2
     if tail is not None: rope(*tail)
     for k, z in ((0.70, 0.3), (1.0, 0.0)): rope(np.abs(r - k) * np.hypot(X, Y) / np.maximum(r, 1e-6), th * R * k + z + (r - k) * R * 0.7)
@@ -117,7 +117,7 @@ def goggles(S, B):      # up in his hair, well above his eyebrows: two round ste
         P = lathe(at, d2, pr, 32); Lr = np.linalg.norm(np.diff(P, axis=0), axis=-1).mean(1); c = np.r_[0, np.cumsum(Lr)] / Lr.sum(); f = (lambda a, c=c, dg=dg: (setattr(a, 'pv0', c), dg(a))); S.add('goggle%d' % i, P, (260, 110), share=None if i == 0 else 'goggle0', draw=f, w=H, out=at - d2 * 0.02)
     a = np.linspace(-0.17, 0.17, 9); br = np.array([O + np.array([np.sin(x), np.cos(x) * np.sin(tilt), np.cos(x) * np.cos(tilt)]) * (np.interp(x % (2 * np.pi), q, rr) + 0.010) for x in a]); S.add('bridge', tube(br, 0.0036, 10), (60, 40), draw=lambda a: a.brass(STEEL, 1.0, 0.75), w=H, out=br[:, None])
 def hand(a):      # your own glove, on the hand model's own picture
-    a.leather(RED, 55, grain=0.35, shine=0.22, crease=0.5, worn=0.10); back = seams(a, dart=False, thread='#4c0a11'); J = a.J; wr = J['wrist']; f0 = a.fid; K = a.knuck; soft = lambda m, s=1.0: ndi.gaussian_filter(m.astype(float), s); pal = soft((back < 0.5) & (a.along > 0.018), 1.2)
+    a.leather(RED, 55, grain=0.35, shine=0.22, crease=0.5, worn=0.10); back = seams(a, dart=False, thread='#6b1019'); J = a.J; wr = J['wrist']; f0 = a.fid; K = a.knuck; soft = lambda m, s=1.0: ndi.gaussian_filter(m.astype(float), s); pal = soft((back < 0.5) & (a.along > 0.018), 1.2)
     # (inside each finger: a few fine ridges, close by its joints and none of them the same distance apart; dots on the tip)
     names = list(FINGERS); round_ = np.pi - np.abs(a.fa); arc = 0.0020 * (1 - np.cos(round_))
     for f, n in enumerate(names):
