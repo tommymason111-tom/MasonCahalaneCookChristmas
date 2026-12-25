@@ -110,12 +110,14 @@ const BUMPS = `
       vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
       normal = normalize( normal * sqrt( max( 0.05, 1.0 - dot( b, b ) ) ) + ( T * b.x + B * b.y ) * ( m > 0.0 ? inversesqrt( m ) : 0.0 ) ); } }`;
 // a window: whatever hangs in it, just behind the glass; behind that a room, a box looked into from where you are (so it's really behind); and over it all the street
+// (by moonlight there's not much colour in anything: grass is more blue-grey than green)
+export const DUSKY = 'outgoingLight = mix( outgoingLight, dot( outgoingLight, vec3( 0.25, 0.65, 0.10 ) ) * vec3( 0.86, 1.06, 1.42 ), 0.55 * uDark );';
 const SHINE = `
-  vec3 pkV = normalize( - vViewPosition );
+  vec3 pkV = normalize( - vViewPosition ); ${DUSKY}
   // (after dark: the lamplight that falls here, looked up on a little picture of the park from above, and the headlights of the car you're in. In the daytime it's one question, and no more)
   if ( uLampsOn > 0.0 && ! pkGlass ) { vec3 q = vec3( vPk.zw, vWear.z ); float up = saturate( dot( normal, viewMatrix[ 1 ].xyz ) ); vec2 g = texture2D( tGlow, ( q.xy - uGlowAt.xy ) * uGlowAt.zw ).rg; float w = g.r * g.r * smoothstep( 0.0, 1.0, ( uLampsOn * 1.04 - g.g ) * 25.0 ) * smoothstep( 5.2, 2.6, q.z ) * ( 0.62 + 0.38 * up ) * 2.1;
     if ( uBeam.w > 0.0 ) { vec2 d = q.xy - uBeam.xy; float f = dot( d, uBeamTo ), s = abs( d.x * uBeamTo.y - d.y * uBeamTo.x ); if ( f > 0.0 ) { float o = abs( s - 0.55 ) / ( 0.7 + f * 0.30 ); w += uBeam.w * smoothstep( 1.0, 0.1, o ) * smoothstep( 46.0, 8.0, f ) * smoothstep( 0.0, 1.6, f ) * 5.0 / ( 2.0 + f * 0.42 ) * mix( smoothstep( 0.9 + f * 0.05, 0.2 + f * 0.02, q.z - uBeam.z ) * 0.9, 0.62, up ); } }
-    outgoingLight += diffuseColor.rgb * vec3( 1.0, 0.70, 0.40 ) * w; }
+    outgoingLight += mix( diffuseColor.rgb, vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.6, 0.1 ) ) ), 0.35 ) * vec3( 1.0, 0.70, 0.40 ) * w; }
   if ( pkGlass ) {
     vec3 T = normalize( cross( viewMatrix[ 1 ].xyz, normal ) ), B = cross( normal, T ); vec3 d = vec3( dot( pkV, T ), dot( pkV, B ), max( 0.04, - dot( pkV, normal ) ) );
     float bare = step( 5.65, pkKind ), full = step( 5.1, pkKind ) * ( 1.0 - bare ), blind = step( 5.4, pkKind ) * ( 1.0 - bare ); vec2 p = ( pkUv - 0.5 ) * vTint.xy; vec2 at = clamp( pkUv + d.xy / d.z * 0.05 / vTint.xy, 0.004, 0.996 );
@@ -142,7 +144,7 @@ export const haze = (k) => `
 #ifdef USE_FOG
   gl_FragColor.rgb = mix( gl_FragColor.rgb, uHazeIs, 1.0 - exp( - vFogDepth * ${k} ) );
 #endif`, HAZE = haze('0.0006');
-const DIM = { uSkyIs: NIGHT.sky, uDark: NIGHT.night, uLampsOn: NIGHT.lamps, tGlow: NIGHT.glow, uGlowAt: NIGHT.glowAt, uBeam: NIGHT.beam, uBeamTo: NIGHT.beamTo }, HAZEIS = { uHazeIs: NIGHT.haze }; export const hazy = (sh) => { Object.assign(sh.uniforms, HAZEIS); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHazeIs;'); };
+const DIM = { uSkyIs: NIGHT.sky, uDark: NIGHT.night, uLampsOn: NIGHT.lamps, tGlow: NIGHT.glow, uGlowAt: NIGHT.glowAt, uBeam: NIGHT.beam, uBeamTo: NIGHT.beamTo }, HAZEIS = { uHazeIs: NIGHT.haze }; export const hazy = (sh, leaf = false) => { Object.assign(sh.uniforms, HAZEIS, { uDark: NIGHT.night }); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHazeIs;'); if (leaf) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uDark;').replace('#include <envmap_fragment>', DUSKY); };
 // (the water: the sky in it, and the sun on it, as bright as they are just now)
 export const wet = (m) => { Object.assign(m.uniforms, HAZEIS, { uSkyIs: NIGHT.sky }); m.fragmentShader = 'uniform vec3 uHazeIs, uSkyIs;\n' + m.fragmentShader.replace('vec3 sky = mix(uSkyH, uSkyZ, pow(max(r.y, 0.0), 0.6));', 'vec3 sky = uSkyIs * mix(uSkyH, uSkyZ, pow(max(r.y, 0.0), 0.6));').replace('* uDim;', '* uDim * uSkyIs;').replace('* 2.2 * uGlint;', '* 2.2 * uGlint * uSkyIs;').replace('* calm * min(uGlint, 1.0);', '* calm * min(uGlint, 1.0) * uSkyIs;').replace('#include <fog_fragment>', haze('0.0003')); };
 export function material() {
@@ -152,7 +154,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => 'park-14'; return m;
+  m.customProgramCacheKey = () => 'park-15'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {
