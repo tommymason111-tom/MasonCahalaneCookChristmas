@@ -1,3 +1,7 @@
 TWold1 38s first load: most 981 MB at 10.0s (page 432, gpu 393, net 66, browser 76); page alone most 493, gpu 393; at the end 981 (page 432)
 TWold1 38s first play: most 2849 MB at 37.4s (page 661, gpu 1868, net 78, browser 228); page alone most 705, gpu 1868; at the end 2849 (page 661)
 TWold1 38s ready 10149 all in 12443
+TWold1 76s second load: most 1403 MB at 8.1s (page 821, gpu 330, net 82, browser 156); page alone most 836, gpu 330; at the end 1403 (page 821)
+TWold1 76s second play: most 3030 MB at 25.0s (page 820, gpu 1876, net 87, browser 231); page alone most 850, gpu 1876; at the end 3006 (page 803)
+TWold1 76s ready 8282 all in 9993
+TWold1 76s PROBLEMS 1 warning sharper: strips could not be checked
