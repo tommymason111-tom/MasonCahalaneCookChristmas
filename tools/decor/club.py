@@ -343,10 +343,10 @@ def beast(L, c, head, ears=1, wool=False):
     D.tube([(0, k * .60, k * .30), (0, k * .80, k * .47)], k * .11, 7, c, CLOTH, (1, 0), k=[1.1, .85])
     with D.at(0, k * .84, k * .58, rx=.55): D.blob(k * .085, k * .085, k * .155, 8, head, CLOTH, (.9, 0))
     for s in (-1, 1): D.tube([(s * k * .06, k * .90, k * .50), (s * k * (.10 if ears > 1 else .16), k * (.90 + .13 * ears), k * .47)], k * .03, 5, head, CLOTH, (.9, 0), k=[1, .5])
-def nativity(x, z, y):
+def nativity(x, z, y, shelf=True):
     with D.at(x, y, z, ry=PZ):
-        D.box(.98, .032, .27, pic='t_wood', gloss=.3, y=-.032, b=.004); [D.box for _ in ()]
-        for sx in (-1, 1): D.tube([(sx * .36, -.032, .22 - .27 / 2), (sx * .36, -.20, -.125)], .013, 4, (.30, .15, .06), uv=(.3, 0))
+        shelf and D.box(.98, .032, .27, pic='t_wood', gloss=.3, y=-.032, b=.004)
+        for sx in (-1, 1) if shelf else (): D.tube([(sx * .36, -.032, .22 - .27 / 2), (sx * .36, -.20, -.125)], .013, 4, (.30, .15, .06), uv=(.3, 0))
         D.lit = 1.0; D.quad((-.46, .001, .125), (.46, .001, .125), (.46, .001, -.13), (-.46, .001, -.13), 't_straw', uvs=((0, .30), (1, .30), (1, .0), (0, .0))); wd = (.20, .11, .055)
         # the stable
         for i in range(9): a = -.20 + i * .05; h = .225 + .085 * (1 - abs(a) / .22); D.R.append((D.R[-1][0], D.to((a, 0, -.118)))); D.box(.047, h, .008, tuple(v * (.85 + .3 * ((i * 7) % 5) / 5) for v in wd), .05, b=.001); D.R.pop()
@@ -363,6 +363,7 @@ def nativity(x, z, y):
             with D.at(px, .001, pz, ry=ry): folk(**a)
         for px, pz, ry, L, c, hd, e, w in ((-.155, -.075, .7, .125, (.20, .10, .05), (.17, .085, .045), 1, False), (.155, -.075, -.7, .118, (.26, .25, .24), (.22, .21, .20), 2.0, False), (.235, .085, -.5, .070, (.76, .74, .68), (.05, .04, .04), .4, True), (.345, .095, -1.2, .066, (.76, .74, .68), (.05, .04, .04), .4, True), (.275, .015, -2.0, .062, (.76, .74, .68), (.05, .04, .04), .4, True)):
             with D.at(px, .001, pz, ry=ry): beast(L, c, hd, e, w)
+        if not shelf: return
         D.rope([(-.49, -.012, .137), (0, -.018, .142), (.49, -.012, .137)], .030, 60, back=(0, .4, -1), bulbs=10, hue=(WARM,), balls=(7, (.011, .014), ((GLASS, RED), (GLASS, GOLD))))
         for sx in (-1, 1):
             with D.at(sx * .455, .0, .095 if sx > 0 else -.08): D.candle(.022, .058)
