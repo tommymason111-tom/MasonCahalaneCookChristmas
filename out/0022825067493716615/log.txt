@@ -1,2 +1,4 @@
 X2r 9s SAYS sharper: strips could not be checked
 X2r 110s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0"}; now 0 bad, round wait, broke false, warmed going, stages shaders 6904, files 0, mighty 0, tinsel 12830; pictures 2749, usual 15.1 one in 100 39.6
+X2r 222s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"18.7","first bad guy":"18.7"}; now 3 bad, round run, broke false, warmed going, stages files 0, mighty 1228; pictures 3877, usual 9.8 one in 100 18.8
+X2r 223s PROBLEMS 1 warning sharper: strips could not be checked
