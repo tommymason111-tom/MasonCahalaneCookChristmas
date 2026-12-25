@@ -1,0 +1,7 @@
+ed3s 7s SAYS sharper: strips could not be checked
+ed3s 67s in ok
+ed3s 67s FAILED page.evaluate: ReferenceError: args is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:7:283)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ed3s 67s PROBLEMS 1 warning sharper: strips could not be checked

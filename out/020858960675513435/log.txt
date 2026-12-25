@@ -1,2 +1,0 @@
-L4smokeT 16s {"ms":6.6,"ms2":5.9,"cast":"lisa -0.2,-2.1 | joan -5.4,-15.8 | charli -2.4,-7.7 | karen -1.4,-1.5 | paul -3.1,-1.5 | michael 2.8,-8.7 | sophie -1.3,-3.3 | jimmy -4.9,-16.9","extras":null,"again":4.5}
-L4smokeT 16s PROBLEMS 1 warning sharper: strips could not be checked
