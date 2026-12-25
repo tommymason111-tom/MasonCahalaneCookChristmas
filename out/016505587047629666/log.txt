@@ -10,3 +10,20 @@ ft_18 33s mojito 1 drop | Drop it into the glass | dropped
 ft_18 34s mojito 1 drop | Drop it into the glass | dropped
 ft_18 34s mojito 2 pour | Pick up the sugar syrup | took
 ft_18 35s mojito 2 pour | Tip it over the glass | half 0.50
+ft_18 35s mojito 2 pour | Keep pouring... | poured
+ft_18 35s mojito 3 muddle |  | waiting
+ft_18 36s mojito 3 muddle | Pick up the wooden masher | took
+ft_18 36s mojito 3 muddle | Put the masher in the glass | squashed 0.00
+ft_18 37s mojito 4 ice | Lift the lid off the ice | opened
+ft_18 37s mojito 4 ice | Pick up the ice scoop | took
+ft_18 38s mojito 4 ice | Tip it into the glass | tipped 0,0
+ft_18 39s mojito 4 ice | Push the scoop into the ice | scooped 7
+ft_18 39s mojito 4 ice | Tip it into the glass | tipped 3,2
+ft_18 40s mojito 4 ice | Tip it into the glass | tipped 0,7
+ft_18 40s mojito 5 optic | Pick up the glass | took
+ft_18 41s mojito 5 optic | Push it up under the white rum | measured
+ft_18 41s mojito 6 pour |  | waiting
+ft_18 42s mojito 6 pour | Open the tall fridge | opened
+ft_18 42s mojito 6 pour | Pick up the soda water | took
+ft_18 42s mojito 6 pour | Take the top off | popped by tipping
+ft_18 43s mojito 6 pour | Keep pouring... | half 0.51
