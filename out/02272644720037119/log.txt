@@ -1,0 +1,92 @@
+rb_p 13s SAYS sharper: strips could not be checked
+rb_p 76s WINDOW 0: 392 drawings of the scene, 5.29 worked out again each, by 61 materials, shaders 170 > 190
+   1.39 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh stood rt:xr x272, instanced+col park: op-baytree rt:xr x202, instanced+col park: statue-planter rt:xr x69
+   0.83 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh/c3 spilt sand rt:xr x161, mesh/c4 ? rt:xr x151, mesh/c4 ^Charli's suitcase rt:xr x9, mesh ? rt:xr x4
+   0.76 MeshBasicMaterial "" versions 296 714 side 2 t1 : mesh ? rt:xr x296
+   0.74 MeshBasicMaterial "light through the cracks" versions 290 294 side 2 t1 : mesh/c4 light through the cracks rt:xr x290
+   0.63 MeshLambertMaterial "things" versions 1 0 side 2 t0 : batched+col parked cars: outsides rt:xr x123, instanced+col park: pc-car-3-far rt:xr x87, instanced+col park: pc-car-1-far rt:xr x36
+   0.45 MeshLambertMaterial "park" versions 1 0 side 0 t0 : instanced/c4 park: blue2 mid rt:xr x87, mesh/c4 park: the far view rt:xr x87, mesh ? rt:xr x1, mesh/c4 park ground rt:xr x1
+   0.05 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh ? rt:xr x20
+   0.05 MeshBasicMaterial "" versions 20 20 side 2 t1 : mesh/c3 getting ready rt:xr x16, mesh ? rt:xr x4
+   0.04 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x10, instanced ^scooter rt:xr x6, instanced ^scooters out and about rt:xr x1
+   0.04 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh ? rt:xr x16, mesh/c3 getting ready rt:xr x1
+   0.03 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x8, instanced ^car bmw rt:xr x2, instanced ^car ecosport rt:xr x1, instanced ^car captur rt:xr x1
+   0.03 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x8, batched parked cars: insides rt:xr x4
+   0.03 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x10, mesh/c3 getting ready rt:xr x1
+   0.02 MeshLambertMaterial "crowd rowan" versions 1 0 side 2 t0 : mesh ? rt:xr x8, mesh getting ready rt:xr x1
+   0.02 MeshBasicMaterial "" versions 1 0 side 2 t0 : mesh ? rt:xr x8, mesh/c3 getting ready rt:xr x1
+   0.02 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x8
+   0.01 MeshPhysicalMaterial "" versions 1 1 side 0 t0 : mesh ? rt:xr x5
+   0.01 MeshBasicMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x4
+   0.01 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x3
+   0.01 ShaderMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x2, mesh getting ready rt:xr x1
+   0.01 MeshLambertMaterial "" versions 1 1 side 2 t1 : mesh ? rt:xr x3
+   0.01 ShaderMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x2, mesh phone screen rt:xr x1
+   0.01 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x1, mesh/c3 ? rt:xr x1
+   0.01 MeshLambertMaterial "crowd alder" versions 1 0 side 2 t0 : mesh ? rt:xr x2
+   0.01 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x2
+   0.01 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x1, mesh/c3 getting ready rt:xr x1
+rb_p 90s WINDOW 1: 422 drawings of the scene, 7.04 worked out again each, by 39 materials, shaders 190 > 223
+   1.57 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh stood rt:xr x331, instanced+col park: op-baytree rt:xr x270, instanced+col park: op-planter rt:xr x53, instanced+col park: statue-planter rt:xr x9
+   1.37 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x290, instanced ^scooter rt:xr x212, instanced ^scooters out and about rt:xr x78
+   1.09 MeshBasicMaterial "light through the cracks" versions 458 770 side 2 t1 : mesh/c4 light through the cracks rt:xr x458
+   1.03 MeshLambertMaterial "park" versions 1 0 side 0 t0 : mesh/c4 park: the far view rt:xr x217, instanced/c3 park: lights rt:xr x110, instanced/c4 park: red2 near rt:xr x93, instanced/c4 park: blue2 mid rt:xr x9, instanced/c4 park: yellow2 near rt:xr x5
+   0.59 MeshLambertMaterial "" versions 1 0 side 2 t0 : instanced/c3 rocking chairs rt:xr x126, mesh/c3 porch things rt:xr x125
+   0.51 MeshLambertMaterial "things" versions 1 0 side 2 t0 : batched+col parked cars: outsides rt:xr x108, instanced+col park: pc-car-3-far rt:xr x58, instanced+col park: pc-car-2-far rt:xr x36, instanced+col park: pc-car-1-far rt:xr x14
+   0.33 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh/c3 spilt sand rt:xr x69, mesh/c4 ? rt:xr x59, mesh/c4 ^Charli's suitcase rt:xr x11
+   0.30 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x63, batched parked cars: insides rt:xr x63
+   0.04 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x18
+   0.03 MeshBasicMaterial "" versions 12 726 side 2 t1 : mesh ? rt:xr x12
+   0.02 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x10
+   0.02 ShaderMaterial "the park's decorations" versions 1 0 side 2 t0 : mesh ? rt:xr x10
+   0.01 MeshStandardMaterial "" versions 1 0 side 2 t0 : mesh ? rt:xr x5
+   0.01 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x5
+   0.01 MeshPhysicalMaterial "" versions 1 1 side 0 t0 : mesh ? rt:xr x4
+   0.01 MeshBasicMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x3, mesh/c3 getting ready rt:xr x1
+   0.01 MeshBasicMaterial "" versions 1 0 side 2 t0 : mesh ? rt:xr x2, mesh getting ready rt:xr x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh ? rt:xr x2
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh ? rt:xr x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 0 t0 : mesh ? rt:xr x2
+   0.00 ShaderMaterial "hero going fast" versions 1 0 side 2 t1 : mesh ? rt:xr x2
+   0.00 MeshPhysicalMaterial "" versions 1 1 side 2 t0 : mesh ? rt:xr x2
+   0.00 MeshStandardMaterial "" versions 1 0 side 1 t0 : mesh ? rt:xr x2
+rb_p 104s WINDOW 2: 459 drawings of the scene, 8.77 worked out again each, by 17 materials, shaders 223 > 233
+   2.00 MeshLambertMaterial "park" versions 1 0 side 0 t0 : mesh/c4 park: the far view rt:xr x459, instanced/c3 park: lights rt:xr x269, instanced/c4 park: yellow2 near rt:xr x74, instanced/c4 park: red2 near rt:xr x73, instanced/c4 park: blue2 mid rt:xr x33, instanced/c4 park: blue1 mid rt:xr x10
+   1.66 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh/c3 porch things rt:xr x382, instanced/c3 rocking chairs rt:xr x382
+   1.54 MeshLambertMaterial "things" versions 1 0 side 2 t0 : batched+col parked cars: outsides rt:xr x354, instanced+col park: pc-car-3-far rt:xr x169, instanced+col park: pc-car-4-far rt:xr x86, instanced+col park: pc-car-1-far rt:xr x71, instanced+col park: pc-car-2-far rt:xr x27, mesh ? rt:xr x1
+   1.11 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh stood rt:xr x255, instanced+col park: op-baytree rt:xr x218, instanced+col park: op-planter rt:xr x30, instanced+col park: statue-planter rt:xr x6
+   0.82 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x189, instanced ^scooters out and about rt:xr x183, instanced ^scooter rt:xr x6
+   0.66 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x152, batched parked cars: insides rt:xr x150
+   0.39 MeshBasicMaterial "light through the cracks" versions 178 948 side 2 t1 : mesh/c4 light through the cracks rt:xr x178
+   0.34 MeshBasicMaterial "the light behind the coats" versions 154 158 side 2 t1 : mesh getting ready rt:xr x146, mesh/c3 getting ready rt:xr x8
+   0.23 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh/c3 spilt sand rt:xr x53, mesh/c4 ? rt:xr x52
+   0.00 MeshLambertMaterial "things: glass" versions 1 0 side 2 t1 : mesh ? rt:xr x2
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/c4 ? rt:xr x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/c4 ? rt:xr x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x1
+   0.00 MeshLambertMaterial "" versions 1 0 side 2 t0 : skinned/c3 dog biscuit rt:xr x1
+   0.00 SpriteMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t0 : instanced/c3 crowd knot rt:xr x1
+   0.00 MeshLambertMaterial "traffic: paint" versions 1 0 side 2 t0 : batched+col traffic: further off rt:xr x1
+rb_p 117s WINDOW 3: 465 drawings of the scene, 7.97 worked out again each, by 17 materials, shaders 233 > 231
+   2.00 MeshLambertMaterial "park" versions 1 0 side 0 t0 : mesh/c4 park: the far view rt:xr x465, instanced/c3 park: lights rt:xr x447, instanced/c4 park: blue2 mid rt:xr x18
+   1.15 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh stood rt:xr x268, instanced+col park: statue-planter rt:xr x142, instanced+col park: op-baytree rt:xr x127
+   1.13 MeshLambertMaterial "" versions 1 0 side 2 t0 : mesh/c3 porch things rt:xr x264, instanced/c3 rocking chairs rt:xr x263
+   1.07 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x249, instanced ^scooter rt:xr x249
+   1.02 MeshBasicMaterial "light through the cracks" versions 474 1422 side 2 t1 : mesh/c4 light through the cracks rt:xr x474
+   0.73 MeshLambertMaterial "things" versions 1 0 side 2 t0 : batched+col parked cars: outsides rt:xr x169, instanced+col park: pc-car-1-far rt:xr x81, instanced+col park: pc-car-4-far rt:xr x39, instanced+col park: pc-car-3-far rt:xr x33, instanced+col park: pc-car-2-far rt:xr x17
+   0.48 MeshLambertMaterial "" versions 1 0 side 0 t0 : mesh/c3 spilt sand rt:xr x110, mesh/c4 ? rt:xr x109, mesh/c4 ^Charli's suitcase rt:xr x2
+   0.35 MeshLambertMaterial "things" versions 1 0 side 2 t0 : mesh ? rt:xr x82, batched parked cars: insides rt:xr x79, batched traffic: inn rt:xr x3
+   0.02 MeshBasicMaterial "" versions 10 736 side 2 t1 : mesh ? rt:xr x10
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x1
+   0.00 MeshLambertMaterial "traffic: drivers" versions 1 0 side 2 t0 : batched traffic: drivers rt:xr x1
+   0.00 MeshLambertMaterial "trunk: suits" versions 1 0 side 2 t0 : mesh ? rt:xr x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x1
+   0.00 MeshBasicMaterial "" versions 1 0 side 0 t1 : mesh ? rt:xr x1
+   0.00 SpriteMaterial "" versions 1 1 side 0 t1 : mesh ? rt:xr x1
+rb_p 118s PROBLEMS 1 warning sharper: strips could not be checked

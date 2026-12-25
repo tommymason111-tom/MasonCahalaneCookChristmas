@@ -1,3 +1,0 @@
-rmy_sandybay 10s SAYS sharper: strips could not be checked
-rmy_sandybay 57s solid after 14.8, looked for 0.41, at {"x":-2.8500000000000014,"y":0.65,"z":2.394859375000002,"yaw":3.141592653589793,"sc":-6.418587091808769,"from":[-2.85,2.25,2]}, there 20.0, astc true, drawn by i4wnas0v0k file i4wnas0v0k, trunk packed 1024, trunk: suits packed 1536, packed and drawn differ by 0.64 of 255
-rmy_sandybay 57s PROBLEMS 1 warning sharper: strips could not be checked
