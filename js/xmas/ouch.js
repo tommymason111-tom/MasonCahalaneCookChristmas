@@ -13,7 +13,8 @@ export function loadOuch() {
   if (asked || !audioCtx()) return; asked = true; const names = Object.keys(FILES);
   const next = async () => { for (let n; (n = names.shift());) try { const r = await fetch('./assets/sounds/ouch/' + n + '?v=' + FILES[n]); if (r.ok) { const b = await decodeClip(await r.arrayBuffer()); if (b) got.set(n.slice(0, -4), b); } } catch (e) {} }; next(); next();
 }
-export function ouch(c, kind, vol = 1) { const d = noise(c, kind, vol); if (kind !== 'up') cut(c, d); return d; }      // (cut: whatever they were saying)
+// (cut: whatever they were saying. A groan on the floor waits its turn, though: the police have a last word as they go down)
+export function ouch(c, kind, vol = 1) { if (kind === 'groan' && c.vo && (c.vo.on || c.vo.tok)) return 0; const d = noise(c, kind, vol); if (kind !== 'up') cut(c, d); return d; }
 function noise(c, kind, vol) {
   loadOuch(); const id = c.P ? c.P.id : c.id || 'x', p = c.P && c.P.pitch || c.cfg && c.cfg.voicePitch || 1, now = performance.now() / 1000; let n = 0; for (const [k, t] of busy) if (t < now) busy.delete(k); else if (k !== id) n++;
   if (n >= MOST) return 0;      // (a whole roomful goes up at once: four of them are plenty to hear)

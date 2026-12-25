@@ -34,7 +34,7 @@ const idOf = (V, t) => lineHash(V.tpl && V.tpl[0] === t ? V.tpl[1] : t);
 function instead(c, t) { const V = c.vo, K = V && V.K; if (!K || !K.clips || typeof t !== 'string' || c.banks && c.banks[t]) return t; const h = idOf(V, t); if (K.clips[h]) return t; for (const [no, yes] of K.swap) if (no.includes(h)) { const s = yes[Math.floor(Math.random() * yes.length)]; return s.includes('{') ? c.fill(s, V.whom) : s; } return t; }
 
 // they stop: whatever's being said, or about to be
-export function quiet(c) { const V = c.vo; if (!V) return; if (V.tok) c.voicePending = false; V.tok = null; V.wait = 0; if (V.on) { stopVoice(V.key); V.on = null; talking.delete(c); } }
+export function quiet(c) { const V = c.vo; if (!V) return; if (V.tok) c.voicePending = false; V.tok = null; V.wait = 0; stopVoice(V.key); if (V.on) { V.on = null; talking.delete(c); } }
 export function said(c, text, start) {
   const V = c.vo; if (!V) return false; quiet(c); const K = V.K, e = K.clips && K.clips[idOf(V, text)], ctx = audioCtx(); if (!e || !ctx || ctx.state !== 'running') return false; const m = getMix(); if (npcMuted() || !(m.master * m.voices > 0.005) || off(c) > HEAR_RANGE + 2) return false;
   // (the bubble and the words come up together, a few hundredths of a second from now; if it isn't ready by then it's the babble after all)
@@ -46,11 +46,12 @@ export function said(c, text, start) {
 }
 const off = (c) => { const g = c.N ? c.N.g : c.g, h = g && g.player && g.player.head; return h ? c.headPos(_at).distanceTo(h) : 0; };
 function begin(c, b) {
-  const V = c.vo, up = 1 + (rush.voice * rush.giant - 1) * 0.55, d = playBuffer(b, c.headPos(_at), 0.8, V.key, 'voices', up); V.on = { b, t0: now(), till: now() + d }; talking.add(c); if (window.__sfxLog) window.__sfxLog.push('said_' + V.K.id);
+  const V = c.vo, up = 1 + (rush.voice * rush.giant - 1) * 0.55, d = playBuffer(b, c.headPos(_at), 0.8, V.key, 'voices', up); V.on = { b, t0: now() }; talking.add(c); if (c.N) c.N.quiet = Math.max(c.N.quiet || 0, d + 0.4);      // (quiet: none of the others starts up over the top of them)
+  if (window.__sfxLog) window.__sfxLog.push('said_' + V.K.id);
   if (!beat) beat = setInterval(follow, 90); return d;
 }
 // (they're on the move, some of them: the words go with them. Only while somebody's talking)
-function follow() { const t = now(); for (const c of talking) { const V = c.vo, O = V && V.on; if (!O || c.gone || !voicePlaying(V.key) && t > O.t0 + 0.3 || t > O.till + 0.5) { talking.delete(c); if (V) V.on = null; continue; } if (c.faded !== undefined && c.faded < 0.3) { quiet(c); continue; } moveVoice(V.key, c.headPos(_at)); } if (!talking.size) { clearInterval(beat); beat = null; } }
+function follow() { const t = now(); for (const c of talking) { const V = c.vo, O = V && V.on; if (!O || c.gone || !voicePlaying(V.key) && t > O.t0 + 0.3) { talking.delete(c); if (V) V.on = null; continue; } if (c.faded !== undefined && c.faded < 0.3) { quiet(c); continue; } moveVoice(V.key, c.headPos(_at)); } if (!talking.size) { clearInterval(beat); beat = null; } }
 export function cut(c, secs = 0) {
   const V = c.vo; if (!V || !V.tok && !V.on) return; if (c.down || c.out || c.state === 'ko') { quiet(c); return; }
   const w = secs * 0.8; if (V.tok) { V.wait = now() + w; return; } const O = V.on; quiet(c);
