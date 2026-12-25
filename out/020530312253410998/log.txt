@@ -1,0 +1,7 @@
+dlq2 76s ready true in 22 s
+dlq2 76s door: 344 draws 934k; mine 0 draws 0k
+dlq2 76s long: 356 draws 1027k; mine 0 draws 0k
+dlq2 76s bar: 354 draws 965k; mine 0 draws 0k
+dlq2 76s tree: 348 draws 1078k; mine 0 draws 0k
+dlq2 76s santa: 364 draws 1108k; mine 0 draws 0k
+dlq2 76s no errors
