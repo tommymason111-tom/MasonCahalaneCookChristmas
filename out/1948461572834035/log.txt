@@ -1,0 +1,7 @@
+wpc2 14s extras ["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny"]
+wpc2 14s ways [["the wardrobe",-8.84,-4.3,1,0,1.31,0.65]]
+wpc2 14s stood {"x":-7.89,"z":-4.29,"y":2.22,"yaw":1.57}
+wpc2 14s near false
+wpc2 14s hint ["POP THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"]
+wpc2 14s there {"on":false,"at":[-8.61,-4.29,2.24],"fwd":[-0.99,-0.1,0],"said":[],"folk":[["lisa",6,-3],["joan",7,2],["charli",0,0]],"drawn":0}
+wpc2 14s PROBLEMS 1 warning sharper: strips could not be checked
