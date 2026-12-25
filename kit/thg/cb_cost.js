@@ -1,6 +1,6 @@
-// cb_cost.js LABEL [rounds=5] [size=720]: the clubhouse at its busiest against the live game (2.98.2's own files put back: thg/cb_base.json), both open at once on the same computer, turn and turn about:
+// cb_cost.js LABEL [rounds=5] [size=720]: the clubhouse at its busiest against the live game (2.99.0's own files put back: thg/cb_base.js), both open at once on the same computer, turn and turn about:
 // stood still in three places, turning right round on the spot, and somebody thrown into the middle of them. Draws, triangles, the page's own time, and the pretend graphics chip's (worked out by the processor: it goes with the work in the picture, it isn't a headset's own time)
-const C = require('./cb_lib.js'), fs = require('fs'), path = require('path'), BASE = JSON.parse(fs.readFileSync(path.join(__dirname, 'cb_base.json')));
+const C = require('./cb_lib.js'), fs = require('fs'), path = require('path'), BASE = require('./cb_base.js');
 const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1], q = (a, k) => a.slice().sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * k))];
 module.exports = async (o) => { const { log, args } = o, A = Object.fromEntries((args || []).map(a => [a.split('=')[0], a.slice(a.indexOf('=') + 1)])), R = +(A.rounds || 5), SZ = +(A.size || 720);
   const P = {}; for (const k of ['old', 'new']) { P[k] = await C.open({ ...o, log: (...a) => log(k, ...a), fresh: async () => { const p = await o.fresh(); if (k === 'old') for (const f in BASE) await p.route((u) => u.pathname.endsWith('/' + f), (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: BASE[f] })); return p; } }); }
