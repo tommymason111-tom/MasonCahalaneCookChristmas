@@ -1,0 +1,7 @@
+mrq5 35s ready {"ok":true,"ms":142,"n":{"ensuite":["-1.28 1.5 -9.57 0.79 0.58"],"spare":["2.64 1.45 -2.59 0.66 0.7"],"hall":["1.15 1.5 -0.6 0.46 0.66"],"bath":["2.75 1.52 -2.42 0.51 0.6"],"study":["-8.21 1.6 -4.62 1.1 0.72"]},"tw":9,"stand":1.600000023841858,"s":1.0872519868455137,"eyeB":[-0.008,1.467,0.078]}
+mrq5 39s hall:eat:1.0 {"name":"hall","pose":"eat","panes":"1.15 -0.6","on":"hall","bits":1,"away":1.92,"spent":0.7,"tris":35730,"picks":"35338 392","n":2,"waiting":1,"who":[],"s":1.11,"eyeOff":0,"handOff":[0,0],"bob":-0.01,"root":[0.09,0,-0.55],"head":[0.15,1.6,-0.6],"up":0}
+mrq5 52s drawn {"calls":184,"tris":478452}
+mrq5 54s spare:family:1.6 {"name":"spare","pose":"family","panes":"2.64 -2.59","on":"spare","bits":4,"away":3.12,"spent":0.53,"tris":57971,"picks":"35338 4999 7002 10632","n":4,"waiting":0,"who":["teddy","tommy","lisa"],"s":1.11,"eyeOff":0,"handOff":[0,0],"bob":-0.01,"root":[2.39,0,-3.81],"head":[2.64,1.6,-4.19],"up":0}
+mrq5 67s drawn {"calls":242,"tris":782636}
+mrq5 68s cost {"inFront":0.7,"none":0}
+mrq5 68s no errors
