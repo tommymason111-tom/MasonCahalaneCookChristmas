@@ -1,0 +1,7 @@
+sg2 13s bonnet stood at -0.0,0.0 from there; sign after 45 ms, near true, A's for it true
+sg2 25s boot stood at 0.0,0.0 from there; sign after 26 ms, near true, A's for it true
+sg2 29s wing stood at 0.0,0.0 from there; sign after 37 ms, near true, A's for it true
+sg2 32s door stood at 0.0,0.0 from there; sign after 34 ms, near true, A's for it true
+sg2 37s corner stood at -0.0,-0.0 from there; sign after 40 ms, near true, A's for it true
+sg2 51s A 3 times at the bonnet: open true; its own sign up true, BREAK IN gone true; A again: driving true
+sg2 51s PROBLEMS 1 warning sharper: strips could not be checked
