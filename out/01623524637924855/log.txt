@@ -1,0 +1,13 @@
+over_tewkes_quest 12s house 0.95 high 0.3 deep {"n":4,"over":0,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.80 high 1.0 deep {"n":2,"over":0,"down":2,"side":0.045,"up":0.044}
+over_tewkes_quest 12s house 0.88 high 0.7 deep {"n":6,"over":0,"down":6,"side":0.045,"up":0.044}
+over_tewkes_quest 12s house 0.90 high 0.5 deep {"n":2,"over":0,"down":2,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.50 high 0.8 deep {"n":2,"over":0,"down":2,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.74 high 1.0 deep {"n":1,"over":0,"down":1,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.86 high 0.7 deep {"n":1,"over":0,"down":1,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.3 deep {"n":4,"over":4,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.5 deep {"n":3,"over":3,"down":3,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.6 deep {"n":4,"over":4,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.8 deep {"n":4,"over":4,"down":4,"side":0.044,"up":0.044}
+over_tewkes_quest 12s house 0.40 high 0.9 deep {"n":8,"over":8,"down":8,"side":0.044,"up":0.044}
+over_tewkes_quest 12s the rest worst {"side":0.044,"up":0.044,"at":["-3.8","6.1","0.04","0.00","0.044"],"sat":["-4.69","6.09","0.00","0.00","house 0.4 walk -1"]}
