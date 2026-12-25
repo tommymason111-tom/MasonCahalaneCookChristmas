@@ -9,7 +9,7 @@ export const SPOT = {
   // (EVERYTHING YOU PICK UP IS WITHIN ARM'S REACH of where you stand, over the front half of the counter: its front edge is x 4.19, and your head gets to about 4.41. Low things at the
   // front, tall ones behind, and nothing's hidden)
   // the black mat: what you're making
-  mat: P(1.72, 7.66, C + 0.007), tin: P(1.53, 7.7, C + 0.007), tinlid: P(1.42, 7.62, C + 0.012), muddler: P(1.81, 7.8, C + 0.007), barspoon: P(1.625, 7.81, C + 0.007),
+  mat: P(1.72, 7.66, C + 0.007), tin: P(1.53, 7.7, C + 0.007), tinlid: P(1.42, 7.62, C + 0.012), muddler: P(1.81, 7.755, C + 0.007), barspoon: P(1.625, 7.765, C + 0.007),
   // left of it: the ice in its box (the box is the room's own: x 3.7 to 4, z -1.5 to -1.12), the scoop in front, the spirits on their stand, the blender
   scoop: P(0.53, 7.555, C + 0.001), icelid: [3.698, C + 0.123, -1.31], stand: P(0.87, 7.81, C), push: [11.65 - 7.81 + 0.1, 1.4, -0.76 - 0.87], base: P(1.13, 7.74, C), jug: P(1.13, 7.74, C + 0.126), jugset: P(1.13, 7.74, C + 0.126), blendlid: P(0.9, 7.55, C),
   // (the bottles a drink wants come out of the tray to these two, between the blender and the mat)
