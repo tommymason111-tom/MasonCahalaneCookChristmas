@@ -1,0 +1,15 @@
+HTFQ 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+HTFQ 3s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+HTFQ 12s in {"at":[0.36,1.6,-13.95],"cast":8}
+HTFQ 12s SAYS sharper: strips could not be checked
+HTFQ 44s 
+notes true
+made ["fridge","taps"] wrist [Fling the Family] Run to the white line, swing and let go | Grab whoever's up with the side button | pic false buzz
+fridge [-3.646,1.331,-7.396] faces [1,0,0] {"name":"Fling the Family","rows":[["It's outside!","on the grass"],["The board tells you how"]]} shown true
+taps [-4.165,1.42,-10.929] faces [0,0,1] {"name":"Kitchen tap","rows":[["Lift it for more"],["Turn it for hot"]]} shown true
+fling board true [Fling the Family] Run to the white line, swing and let go | Grab whoever's up with the side button | pic false buzz
+[3.9,0.86,-15.43] {"name":"Nan's up","big":100,"z":64,"rows":[["Side button: grab them"],["Run at the white line"],["Swing, and let go","not over it"]],"foot":"8 to fling"}
+watch open true [Fling the Family] Run to the white line, swing and let go | Grab whoever's up with the side button | pic false buzz buzz 0
+put down false
+HTFQ 44s errors 0
+HTFQ 44s PROBLEMS 1 warning sharper: strips could not be checked
