@@ -1,2 +1,10 @@
 Jino 13s ok    title page: nothing asked {"asks":0,"note":"","xr":true}
 Jino 14s ok    PLAY IN VR, pressed once {"vr":{"ok":true,"asked":1,"waits":0,"inn":1},"asks":0}
+Jino 96s WRONG by Nan, looking at her: asked the once {"st":"no talk undefined","asks":0,"toast":"","ls":[null,null]}
+Jino 105s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'st')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:31)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+Jino 105s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   by Nan, looking at her: asked the once
