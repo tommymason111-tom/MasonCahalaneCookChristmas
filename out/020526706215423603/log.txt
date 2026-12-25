@@ -4,3 +4,108 @@ nbQ 97s console gave up on myrtle.lo.tex
 nbQ 126s console gave up on paul.hi.tex
 nbQ 138s console gave up on paul.hi.tex
 nbQ 149s console gave up on paul.hi.tex
+nbQ 157s 0 sandybay picture 25073 turned 30462 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":262,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":471,"textures":337}}
+nbQ 162s console gave up on sophie.hi.tex
+nbQ 169s console gave up on sophie.hi.tex
+nbQ 171s console gave up on both.geo.tex?v=2df2103e57
+nbQ 173s console gave up on tewkes.geo.tex?v=ee731e262a
+nbQ 175s console gave up on tewkes.lo.tex?v=94c07ecb1a
+nbQ 178s console gave up on sophie.hi.tex
+nbQ 179s console gave up on both.geo.tex?v=2df2103e57
+nbQ 181s console gave up on tewkes.geo.tex?v=ee731e262a
+nbQ 183s console gave up on tewkes.lo.tex?v=94c07ecb1a
+nbQ 200s console gave up on floor.hi.tex?v=a156b39c0a
+nbQ 200s console gave up on things.hi.tex?v=3ead2ed530
+nbQ 208s console gave up on floor.hi.tex?v=a156b39c0a
+nbQ 240s console gave up on joan.hi.tex
+nbQ 256s console gave up on joan.hi.tex
+nbQ 264s console gave up on joan.hi.tex
+nbQ 273s console gave up on joan.hi.tex
+nbQ 283s console gave up on charli.hi.tex
+nbQ 316s console gave up on charli.hi.tex
+nbQ 326s console gave up on charli.hi.tex
+nbQ 348s console gave up on charli.hi.tex
+nbQ 355s console the door: open without waiting any longer for getting ready
+nbQ 371s console gave up on michael.hi.tex
+nbQ 377s console gave up on myrtle.lo.tex
+nbQ 384s console gave up on michael.hi.tex
+nbQ 389s console gave up on myrtle.lo.tex
+nbQ 396s console gave up on michael.hi.tex
+nbQ 399s console gave up on myrtle.lo.tex
+nbQ 400s 1 tewkes picture 23249 turned 31509 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":1227,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":408,"textures":336}}
+nbQ 406s console gave up on michael.hi.tex
+nbQ 414s console gave up on both.geo.tex?v=2df2103e57
+nbQ 442s console gave up on sandybay.lo.tex?v=a2a4020be2
+nbQ 472s console gave up on karen.hi.tex
+nbQ 480s console gave up on karen.hi.tex
+nbQ 489s console gave up on karen.hi.tex
+nbQ 498s console gave up on karen.hi.tex
+nbQ 508s console gave up on jimmy.hi.tex
+nbQ 517s console gave up on jimmy.hi.tex
+nbQ 526s console gave up on jimmy.hi.tex
+nbQ 537s console gave up on jimmy.hi.tex
+nbQ 547s console gave up on tommy.hi.tex
+nbQ 555s console gave up on tommy.hi.tex
+nbQ 564s console gave up on tommy.hi.tex
+nbQ 574s console gave up on tommy.hi.tex
+nbQ 577s console the door: open without waiting any longer for getting ready
+nbQ 590s console gave up on both.hi.tex?v=899e4454de
+nbQ 602s console gave up on mirrors_sb.hi.tex?v=cf9f773234
+nbQ 619s console gave up on alder.lo.tex
+nbQ 623s 2 sandybay picture 25623 turned 30355 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":2135,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":393,"textures":324}}
+nbQ 635s console gave up on sandybay.hi.tex?v=2b33c33f9a
+nbQ 638s console gave up on both.geo.tex?v=2df2103e57
+nbQ 640s console gave up on tewkes.geo.tex?v=ee731e262a
+nbQ 643s console gave up on tewkes.lo.tex?v=94c07ecb1a
+nbQ 645s console gave up on both.geo.tex?v=2df2103e57
+nbQ 648s console gave up on tewkes.geo.tex?v=ee731e262a
+nbQ 656s console gave up on tewkes.geo.tex?v=ee731e262a
+nbQ 664s console gave up on floor.hi.tex?v=a156b39c0a
+nbQ 664s console gave up on things.hi.tex?v=3ead2ed530
+nbQ 684s console gave up on tewkes.lo.tex?v=f82c7d621f
+nbQ 684s console gave up on seatstk.lo.tex?v=cccb68ae85
+nbQ 701s console gave up on both.hi.tex?v=899e4454de
+nbQ 712s console gave up on mirrors.hi.tex?v=a741bb902e
+nbQ 744s console gave up on tewkes.hi.tex?v=1471cbb98f
+nbQ 751s console gave up on both.hi.tex?v=899e4454de
+nbQ 763s console gave up on mirrors_sb.hi.tex?v=cf9f773234
+nbQ 770s console gave up on sandybay.hi.tex?v=2b33c33f9a
+nbQ 793s console gave up on sandybay.hi.tex?v=2b33c33f9a
+nbQ 799s console the door: open without waiting any longer for getting ready
+nbQ 801s console gave up on both.hi.tex?v=899e4454de
+nbQ 803s console gave up on hungtk.lo.tex?v=7fa09f41b8
+nbQ 815s console gave up on hungtk.lo.tex?v=7fa09f41b8
+nbQ 815s console gave up on myrtle.lo.tex
+nbQ 826s console gave up on myrtle.lo.tex
+nbQ 826s console gave up on hungtk.lo.tex?v=7fa09f41b8
+nbQ 836s console gave up on myrtle.hi.tex
+nbQ 837s console gave up on myrtle.lo.tex
+nbQ 837s console gave up on hungtk.lo.tex?v=7fa09f41b8
+nbQ 839s 3 tewkes picture 23161 turned 30997 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":3023,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":410,"textures":337}}
+nbQ 839s console things hungtk Error: gone quiet: ./assets/things/hungtk.lo.tex?v=7fa09f41b8
+    at http://localhost:42695/js/line.js?v=cd49f8177c:46:266
+nbQ 839s console hung Error: gone quiet: ./assets/things/hungtk.lo.tex?v=7fa09f41b8
+    at http://localhost:42695/js/line.js?v=cd49f8177c:46:266
+nbQ 882s console gave up on trees.tex?v=b38a5527
+nbQ 896s console gave up on trees.tex?v=b38a5527
+nbQ 926s console gave up on tewkes.hi.tex?v=1471cbb98f
+nbQ 950s console gave up on tewkes.hi.tex?v=1471cbb98f
+nbQ 978s console gave up on sandybay.hi.tex?v=2b33c33f9a
+nbQ 987s console gave up on sandybay.hi.tex?v=2b33c33f9a
+nbQ 997s console gave up on both.hi.tex?v=899e4454de
+nbQ 1005s console gave up on both.hi.tex?v=899e4454de
+nbQ 1014s console gave up on jasmine.lo.tex
+nbQ 1023s console gave up on jasmine.hi.tex
+nbQ 1023s console gave up on jasmine.lo.tex
+nbQ 1024s 4 sandybay picture 25677 turned 30230 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":3891,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":465,"textures":342}}
+nbQ 1113s console gave up on tewkes.hi.tex?v=1471cbb98f
+nbQ 1145s console gave up on tewkes.hi.tex?v=1471cbb98f
+nbQ 1153s console gave up on sandybay.hi.tex?v=2b33c33f9a
+nbQ 1164s console gave up on myrtle.hi.tex
+nbQ 1174s console gave up on myrtle.hi.tex
+nbQ 1183s console gave up on myrtle.hi.tex
+nbQ 1185s 5 tewkes picture 23205 turned 31029 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":4647,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":484,"textures":346}}
+nbQ 1185s done
+nbQ 1185s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
