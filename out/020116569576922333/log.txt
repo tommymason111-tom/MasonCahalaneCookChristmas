@@ -8,3 +8,8 @@ JdvT 55s person {"held":true,"st":"pop","st2":"pop","st3":"potter"}
 JdvT 55s walk {"half":1.21,"turned":0.52}
 JdvT 56s menu {"still":true,"hot":2,"ho":[-0.69,1.33,-0.65],"hd":[0.27,0.22,0.94],"mp":[-0.2,1.26,0.72],"ry":[0.334,0.208,0.082],"dn":1.21,"shut":false,"rows":["CARRY ON","TAKE THE HEADSET OFF","START AGAIN"]}
 JdvT 88s two {"ok":false,"level":1,"calls":12,"tri":30640}
+JdvT 120s three {"ok":false,"level":1,"calls":12,"tri":30640}
+JdvT 124s up {"out":["1 -0.71,1.60,-0.70","1 -0.71,1.60,-0.70","1 -0.71,1.60,-0.70"],"at1":[-0.71,1.6,-0.7],"at2":[-0.71,1.6,-0.7],"home":false,"moved":[0,-0.011,0,0],"worn":false,"ui":false,"hands":["false/true","false/true"],"geo":27,"tex":15,"spin":false}
+JdvT 130s again [[-6,-2,true],[0,0,true]]
+JdvT 137s clear {"ok":true,"inside":false,"state":"off","dark":0,"worn":true,"moved":[0,0],"lost":0,"people":[]}
+JdvT 137s no errors
