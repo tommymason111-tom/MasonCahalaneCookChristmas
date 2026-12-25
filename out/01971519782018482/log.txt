@@ -1,0 +1,28 @@
+dr_tewkes_18 27s 90 doors, trying 18 to 36
+dr_tewkes_18 110s go 1: before middle 6.8 1in20 12.7; opening middle 6.8 1in20 12.3 worst 22; shutting middle 6.5 1in20 12.4 worst 24
+dr_tewkes_18 110s   a drawer @-2.9,-8.7: usual 9.4, worst 24 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 157 KB); in all 0 shaders, 1729 picture sends, most 612 KB in one, 87 KB each
+dr_tewkes_18 110s   a cupboard @-3.2,-8.9: usual 8.6, worst 23 ms (in that one: 0 shaders, 18 pictures, 16 buffers, 157 KB); in all 0 shaders, 1674 picture sends, most 172 KB in one, 75 KB each
+dr_tewkes_18 110s   a drawer @-2.2,-7.1: usual 8.4, worst 22 ms (in that one: 0 shaders, 19 pictures, 14 buffers, 127 KB); in all 0 shaders, 1753 picture sends, most 2207 KB in one, 117 KB each
+dr_tewkes_18 110s   a cupboard @-2.5,-10.2: usual 7.6, worst 19 ms (in that one: 0 shaders, 17 pictures, 15 buffers, 148 KB); in all 0 shaders, 1551 picture sends, most 2199 KB in one, 115 KB each
+dr_tewkes_18 110s   a cupboard @-2.9,-9: usual 7.4, worst 19 ms (in that one: 0 shaders, 18 pictures, 16 buffers, 157 KB); in all 0 shaders, 1679 picture sends, most 2205 KB in one, 119 KB each
+dr_tewkes_18 110s   a drawer @-2.9,-8.7: usual 7.9, worst 19 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 157 KB); in all 0 shaders, 1710 picture sends, most 1289 KB in one, 94 KB each
+dr_tewkes_18 110s   a drawer @-2.9,-8.7: usual 9.5, worst 20 ms (in that one: 0 shaders, 19 pictures, 14 buffers, 137 KB); in all 0 shaders, 1692 picture sends, most 221 KB in one, 75 KB each
+dr_tewkes_18 110s   a drawer @-2.2,-7.1: usual 8.6, worst 19 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 148 KB); in all 0 shaders, 1771 picture sends, most 2196 KB in one, 115 KB each
+dr_tewkes_18 110s   a drawer @-2.2,-7.1: usual 7.9, worst 18 ms (in that one: 0 shaders, 19 pictures, 14 buffers, 127 KB); in all 0 shaders, 1767 picture sends, most 205 KB in one, 72 KB each
+dr_tewkes_18 110s   a drawer @-2.2,-7.1: usual 8.8, worst 18 ms (in that one: 0 shaders, 19 pictures, 13 buffers, 127 KB); in all 0 shaders, 1734 picture sends, most 2196 KB in one, 115 KB each
+dr_tewkes_18 110s   a cupboard @-2.5,-7.9: usual 7.0, worst 17 ms (in that one: 0 shaders, 19 pictures, 16 buffers, 152 KB); in all 0 shaders, 1794 picture sends, most 2225 KB in one, 161 KB each
+dr_tewkes_18 110s   a cupboard @-2.5,-9.1: usual 7.9, worst 17 ms (in that one: 0 shaders, 18 pictures, 14 buffers, 127 KB); in all 0 shaders, 1692 picture sends, most 167 KB in one, 70 KB each
+dr_tewkes_18 110s go 2: before middle 6.7 1in20 12.2; opening middle 6.4 1in20 12.1 worst 20; shutting middle 6.6 1in20 12.7 worst 78
+dr_tewkes_18 110s   a cupboard @-2.5,-9.1: usual 6.7, worst 78 ms (in that one: 0 shaders, 18 pictures, 16 buffers, 143 KB); in all 0 shaders, 1602 picture sends, most 156 KB in one, 70 KB each
+dr_tewkes_18 110s   a cupboard @-2.9,-9: usual 7.4, worst 22 ms (in that one: 0 shaders, 17 pictures, 15 buffers, 128 KB); in all 0 shaders, 1534 picture sends, most 2197 KB in one, 116 KB each
+dr_tewkes_18 110s   a drawer @-2.9,-8.7: usual 7.0, worst 20 ms (in that one: 0 shaders, 18 pictures, 14 buffers, 128 KB); in all 0 shaders, 1674 picture sends, most 151 KB in one, 70 KB each
+dr_tewkes_18 110s   a cupboard @-3.2,-8.9: usual 9.5, worst 20 ms (in that one: 0 shaders, 17 pictures, 17 buffers, 149 KB); in all 0 shaders, 1622 picture sends, most 2196 KB in one, 114 KB each
+dr_tewkes_18 110s   a cupboard @-2.5,-7.9: usual 7.8, worst 19 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 142 KB); in all 0 shaders, 1729 picture sends, most 156 KB in one, 70 KB each
+dr_tewkes_18 110s   a drawer @-2.9,-8.7: usual 7.2, worst 18 ms (in that one: 0 shaders, 18 pictures, 14 buffers, 128 KB); in all 0 shaders, 1692 picture sends, most 151 KB in one, 70 KB each
+dr_tewkes_18 110s   a cupboard @-2.5,-10.2: usual 7.9, worst 18 ms (in that one: 0 shaders, 16 pictures, 13 buffers, 126 KB); in all 0 shaders, 1504 picture sends, most 155 KB in one, 70 KB each
+dr_tewkes_18 110s   a drawer @-2.2,-7.1: usual 7.6, worst 16 ms (in that one: 0 shaders, 19 pictures, 14 buffers, 127 KB); in all 0 shaders, 1771 picture sends, most 2197 KB in one, 114 KB each
+dr_tewkes_18 110s   a drawer @-2.2,-7.1: usual 7.5, worst 16 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 148 KB); in all 0 shaders, 1771 picture sends, most 2196 KB in one, 115 KB each
+dr_tewkes_18 110s   a drawer @-2.9,-8.7: usual 7.6, worst 16 ms (in that one: 0 shaders, 18 pictures, 14 buffers, 142 KB); in all 0 shaders, 1714 picture sends, most 2197 KB in one, 113 KB each
+dr_tewkes_18 110s   a drawer @-2.2,-7.1: usual 7.7, worst 15 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 148 KB); in all 0 shaders, 1786 picture sends, most 159 KB in one, 73 KB each
+dr_tewkes_18 110s   a cupboard @-3.2,-8.8: usual 7.3, worst 15 ms (in that one: 0 shaders, 17 pictures, 15 buffers, 148 KB); in all 0 shaders, 1598 picture sends, most 151 KB in one, 70 KB each
+dr_tewkes_18 110s no errors
