@@ -10,8 +10,8 @@
 //      out, not up            ...its own way that points out from the palm, whichever hand (a glass's handle, clear of your fingers)
 //      on                     ...that much further out into the fingers (a mug's handle)
 //      + tool: 1              ...pointed ahead of you out of the thumb's side, level (a scoop, a spoon, a knife)
-//      + lay: 1               ...the same, but flat, along the palm with your thumb on top (a remote). up: its top
-//      + hang: 1              ...hung from the fist, palm down (a bag, a coat). axis: along its handle; up: its own up
+//      + lay: 1               ...the same, but flat, along the palm with your thumb on top (a remote). up: its top. lay: how wide, if it's a wide one
+//      + hang: 1              ...hung from the fist, palm down (a bag, a coat). axis: along its handle; up: its own up (back, not axis: its own way that faces back at you, whichever hand)
 //   { cradle: r, axis, up, at }  the same from underneath, palm up, across you (a hot dog)
 //   { r }                     round, in the palm
 //   { palm: [x, z], fwd }     sat on the flat of your hand (a pudding, a tub); that spot of it over the middle of the palm
@@ -68,15 +68,16 @@ function seat(H, p, q, P, Q) { const c = at(H, 0.015, 0.012, MID), r = turn(p, q
 function place(s, H, k, z) {
   const v = (a, d) => V(...(a || d)), pt = (a) => V(a[0] * k, a[1] * k, a[2] * k); let S = null, R, C, iq, ip;
   if (s.lay) {
-    R = LAY; const rear = V().addScaledVector(H.A, Math.cos(0.7)).addScaledVector(H.F, -Math.sin(0.7)), d = dir(H, 0.12, -0.15, -1), up = dir(H, 1, -0.4, 0);
-    S = seat(H, rear, H.N, d.clone().negate(), up); C = at(H, R[1], R[2], MID); iq = turn(v(s.axis, Z), v(s.up, Y), d.clone().negate(), up); ip = pt(s.at || [0, 0, 0]);
+    let mid = MID; R = [...LAY]; if (s.lay > 0.03 && s.lay !== 1) { const w = Math.min(1, (s.lay - 0.03) / 0.02); R[3] = 0.7; R[5] -= 0.08 * w; R[6] -= 0.2 * w; R[7] -= 0.24 * w; R[1] += Math.cos(0.7) * (0.002 + s.lay / 2 - 0.022); mid += Math.sin(0.7) * (0.002 + s.lay / 2 - 0.022); R[2] += Math.max(0, (s.t || 0.018) - 0.018) / 2; }      // (a wide one: over towards the fingers, and they're only just round its side)
+    const rear = V().addScaledVector(H.A, Math.cos(0.7)).addScaledVector(H.F, -Math.sin(0.7)), d = dir(H, 0.12, -0.15, -1), up = dir(H, 1, -0.4, 0);
+    S = seat(H, rear, H.N, d.clone().negate(), up); C = at(H, R[1], R[2], mid); iq = turn(v(s.axis, Z), v(s.up, Y), d.clone().negate(), up); ip = pt(s.at || [0, 0, 0]);
   } else if (s.tool) {
     R = row(WRAP, s.r * k); R[2] -= 0.0014; R[4] *= 0.8; const rear = V().addScaledVector(H.A, Math.cos(SLANT)).addScaledVector(H.F, -Math.sin(SLANT)), d = dir(H, 0.2, -0.35, -1);      // (the first finger a little looser, along the handle)
     S = seat(H, rear, H.F, d.clone().negate(), dir(H, -1, -0.7, -0.5)); C = at(H, R[1], R[2], MID); iq = turn(v(s.axis, Z), v(s.up, Y), d.clone().negate(), UP); ip = pt(s.at || [0, 0, 0]);
-  } else if (s.axis) {      // a fist round it
+  } else if (s.axis || s.back) {      // a fist round it
     R = row(WRAP, (s.r ?? s.cradle) * k); C = at(H, R[1] + (s.on || 0), R[2], MID); ip = pt(s.at || [0, 0, 0]);
     S = s.hang ? seat(H, H.N, H.F, UP.clone().negate(), AHEAD) : s.cradle ? seat(H, H.N, H.F, UP, AHEAD) : seat(H, H.A, H.F, UP.clone().negate(), AHEAD);
-    iq = s.out ? turn(v(s.axis), v(s.out), H.A, H.N).premultiply(S.q) : turn(v(s.axis), v(s.up, Z), H.A, s.hang ? H.N.clone().negate() : s.cradle ? H.N : H.F.clone().negate()).premultiply(S.q);
+    iq = s.back ? turn(v(s.back), v(s.up), H.F.clone().negate(), H.N.clone().negate()).premultiply(S.q) : s.out ? turn(v(s.axis), v(s.out), H.A, H.N).premultiply(S.q) : turn(v(s.axis), v(s.up, Z), H.A, s.hang ? H.N.clone().negate() : s.cradle ? H.N : H.F.clone().negate()).premultiply(S.q);
   } else if (s.palm) {
     R = [0, 0, 0, ...PALM.c]; S = seat(H, H.N, H.F, UP, dir(H, 0, -0.22, -1)); C = at(H, PALM.f, PALM.n, PALM.a); iq = turn(v(s.up, Y), v(s.fwd, nZ), UP, AHEAD); ip = s.at ? pt(s.at) : V(s.palm[0] * k, z.low, s.palm[1] * k);
   } else if (s.under) {

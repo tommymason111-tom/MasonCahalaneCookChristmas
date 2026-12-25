@@ -6,7 +6,8 @@
 // A picture can be looked at close up: LOOK brings it up in front of you, drag to turn it, LOOK again to lower it.
 import * as THREE from 'three';
 import { sweep, sweepFloor, ontoTop, over } from '../sweep.js';
-import { gripFor, shapeOf, frameQ, solidBox } from './grips.js';
+import { gripFor, mineOf, shapeOf, frameQ, solidBox } from './grips.js';
+import { holdOf } from '../hold.js';
 import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
 const _sw = {}, _sf = {};
@@ -37,7 +38,7 @@ export class Loose {
       if (e.keepsake && !e.homePose) e.homePose = { pos: e.mesh.position.clone(), quat: e.mesh.quaternion.clone(), parent: e.mesh.parent };      // (a KEEPSAKE (the memorial photos): looked at, never thrown; let go, it goes back here)
       // how it sits in a hand (grips.js: from its shape: a frame by its edge, a mug round it, a chair in both arms), and
       // for LOOK, which way a picture's front faces
-      try { e.shape = shapeOf(e, this.g.room); e.grip = gripFor(e); } catch (err) { e.grip = { two: true, curl: 0.55 }; }
+      try { e.shape = shapeOf(e, this.g.room); e.grip = e.auto = gripFor(e); } catch (err) { e.grip = { two: true, curl: 0.55 }; }
       if (e.shape && this.isPicture(e) && e.shape.thin !== e.shape.up) e.faceQ = frameQ(AXV[e.shape.thin].clone().multiplyScalar(e.shape.front || 1), ZP, AXV[e.shape.up].clone().multiplyScalar(e.shape.upSign), YP);
       e.homeYaw = _e.setFromQuaternion(e.mesh.getWorldQuaternion(_q), 'YXZ').y; e.home = e.centre.clone();
       this.list.push(e); fresh.push(e);
@@ -124,7 +125,7 @@ export class Loose {
     // (it goes into the hand the right way round whatever way up it landed: its grip, eased in over 0.15 s)
     e.snap = { t: 0, p: e.mesh.position.clone(), q: e.mesh.quaternion.clone() };
     e.yawOff = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ').y - _e.setFromQuaternion(g.camera.getWorldQuaternion(_q), 'YXZ').y;
-    p.extraCurl = e.grip.two ? 0.55 : e.grip.curl; p.extraPose = e.grip.pose || null; p.handAway = !!e.grip.two; p.holdSize = e.grip.two ? 0 : e.size;
+    const M = this.mine(e); p.extraCurl = e.grip.two ? 0.55 : e.grip.curl; p.extraPose = M ? M.right.pose : e.grip.pose || null; p.handAway = !!e.grip.two; p.holdSize = e.grip.two ? 0 : e.size;
     if (!e.grip.two) p.reachFrom && p.reachFrom(this.centreOf(e, _v));      // (the hand reaches out for it and comes back with it)
     g.sfx('pickup', null, 0.5);
   }
@@ -146,7 +147,7 @@ export class Loose {
   turn(dx, dy) { this.lookYaw += dx * 2.2; this.lookPitch = THREE.MathUtils.clamp(this.lookPitch + dy * 2.2, -1.2, 1.2); }
   // VR: into that hand (which one: reach.js); letting go throws it with the hand's swing
   takeVR(h, best) {
-    this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; h.extraPose = best.grip.pose || null; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
+    this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; h.extraPose = this.mine(best) ? best.hold.right.pose : best.grip.pose || null; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
     best.vrOffQ = _q.copy(h.quat).invert().multiply(best.mesh.getWorldQuaternion(_q2)).clone();
     best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3); if (best.vrOffP.length() > 0.35) best.vrOffP.setLength(0.35);      // (from across the room: it comes to your hand)
     best.mesh.getWorldPosition(_w); best.originOff = _w.sub(this.centreOf(best, _v)).applyQuaternion(_q.copy(best.mesh.quaternion).invert()).clone();
@@ -166,9 +167,12 @@ export class Loose {
   }
   // upright, turned the way it was relative to you when you picked it up
   uprightQ(e, cam) { const r = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ'), x = r.x, z = r.z, y = _e.setFromQuaternion(cam.getWorldQuaternion(_q2), 'YXZ').y + (e.yawOff || 0); return _uq.setFromEuler(_e.set(x, y, z, 'YXZ')); }
+  // how it sits in your own hand (grips.js mineOf, hold.js): worked out the first time you pick it up. (null: it wants two hands, or whoever made it said how: extras/held.js)
+  mine(e) { if (e.grip !== e.auto) return null; if (e.hold === undefined) { e.hold = null; try { const m = mineOf(e); if (m) e.hold = holdOf(m); } catch (err) { console.warn('hold', e.name, err); } } return e.hold; }
   // in a hand's grip (grips.js: p, q in the hand's grip space; left hand mirrored)
   inGrip(e, gripObj, left) {
     gripObj.updateMatrixWorld(true); gripObj.matrixWorld.decompose(_v, _q, _a);
+    const M = this.mine(e); if (M) { const S = M[left ? 'left' : 'right']; e.mesh.position.copy(S.p).multiplyScalar(_a.x).applyQuaternion(_q).add(_v); e.mesh.quaternion.copy(_q).multiply(S.q); e.mesh.updateMatrixWorld(true); return; }
     const gp = _gp.copy(e.grip.p), gq = _gq.copy(e.grip.q); if (left) { gp.x = -gp.x; gq.set(gq.x, -gq.y, -gq.z, gq.w); }
     e.mesh.position.copy(gp.multiplyScalar(_a.x)).applyQuaternion(_q).add(_v); e.mesh.quaternion.copy(_q).multiply(gq);
     if (e.fix) e.mesh.position.add(_c.copy(e.fix).applyQuaternion(_q));

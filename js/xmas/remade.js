@@ -24,7 +24,7 @@ const FOOD = {
   prosecco: [['prosecco'], {}, (w, h) => ({ axis: nY, up: Z, at: [0, -h * 0.24, 0], r: 0.007 })], sherry: [['sherry'], {}, (w, h) => ({ axis: nY, up: Z, at: [0, -h * 0.26, 0], r: 0.007 })],
   baileys: [['baileys'], {}, low(0.036)], beer: [['corona'], {}, low(0.031)], j20: [['j2o-orange', 'j2o-berry'], {}, low(0.031)], lemonade: [['schweppes'], {}, low(0.031)], cokezero: [['cokezero'], {}, can], beercan: [['stella'], {}, can],
   fvphone: [['phone-red'], {}, (w, h, d) => ({ card: Math.min(d, 0.01), at: [w / 2, -h * 0.12, 0] })], fvcam: [['phone-cam'], {}, (w, h, d) => ({ card: Math.min(d, 0.012), at: [w / 2, 0, 0] })], fvpad: [['switch'], {}, (w, h, d) => ({ card: 0.02, at: [w / 2, -h * 0.05, 0] })],
-  fvremote: [['sky'], {}, (w, h, d) => ({ lay: 1, axis: Z, up: Y, at: [0, 0, d * 0.16] })], fvlead: [['lead'], {}, (w, h) => ({ axis: X, up: Y, at: [0, h * 0.4, 0], r: 0.013 })],
+  fvremote: [['sky'], {}, (w, h, d) => ({ lay: w, axis: Z, up: Y, at: [0, 0, d * 0.16] })], fvlead: [['lead'], {}, (w, h) => ({ axis: X, up: Y, at: [0, h * 0.4, 0], r: 0.013 })],
   apple: [['apple-red'], { k: 0.9 }, (w) => ({ r: w / 2 })], orange: [['satsuma'], { k: 1.2 }, (w) => ({ r: w / 2 })], banana: [['banana'], { k: 0.65, turn: [-H, 0, 0] }, (w) => ({ axis: X, up: Y, at: [0, 0, 0], r: 0.012 })], coffee: [['mug'], {}, null], glass: [['glass'], {}, null],
 };
 export const kindsOf = (type) => { const f = FOOD[type]; return f && f[0].every(id => things.has(id)) ? f[0].length : 1; };

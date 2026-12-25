@@ -49,7 +49,7 @@ Object.assign(EXTRA_GEO, {
   fvcards() { return merge([part(box(0.165, 0.115, 0.003), 0xf6efe0, [0.006, -0.006, -0.005], [0, 0, 0.06]), part(box(0.165, 0.115, 0.003), 0xfbf6ea), part(box(0.167, 0.012, 0.0032), 0xc02a30, [0, 0.053, 0])]); },
 });
 addHoldSpecs({ fvmop: { axis: [0, 1, 0], up: [0, 0, 1], at: [0, 1.0, 0], r: 0.0125 }, fvcam: { card: 0.012, at: [0.098, 0, 0] }, fvphone: { card: 0.01, at: [0.045, -0.02, 0] }, fvpad: { card: 0.02, at: [0.098, -0.005, 0] }, fvcards: { card: 0.009, at: [0.085, -0.012, -0.0025] },
-  fvlights: { axis: [0, 0, 1], up: [0, 1, 0], at: [0, -0.02, 0], r: 0.014 }, fvball: { r: 0.033 }, fvremote: { lay: 1, axis: [0, 0, 1], up: [0, 1, 0], at: [0, 0, 0.025] }, fvlead: { axis: [1, 0, 0], up: [0, 1, 0], at: [0, 0.045, 0], r: 0.008 } });
+  fvlights: { axis: [0, 0, 1], up: [0, 1, 0], at: [0, -0.02, 0], r: 0.014 }, fvball: { r: 0.033 }, fvremote: { lay: 0.044, axis: [0, 0, 1], up: [0, 1, 0], at: [0, 0, 0.025] }, fvlead: { axis: [1, 0, 0], up: [0, 1, 0], at: [0, 0.045, 0], r: 0.008 } });
 
 // ---------------------------------------------------------------- how they stand: holding it out to you, and Sophie's poses
 // (somebody with a walking stick in their right hand holds out their left: the stick keeps hold of the right arm whatever the pose says, so
