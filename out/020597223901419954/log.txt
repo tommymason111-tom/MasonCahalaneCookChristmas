@@ -1,1 +1,8 @@
 gl_cc_s 0s old files js/lightfeet.js js/xmas/main.js js/xmas/teddy.js
+gl_cc_s 56s old programs 167, pictures 361, shapes 459, in the air -
+gl_cc_s 56s new programs 157, pictures 348, shapes 453, in the air -
+gl_cc_s 106s kitchen        old: 265 draws 674427 tris, js 5.20 ms, chip 438.5 ms; new: 252 draws 675344 tris, js 5.50 ms, chip 414.0 ms; chip -5.6%
+gl_cc_s 118s lounge         old: 323 draws 773528 tris, js 0.00 ms, chip 0.0 ms; new: 310 draws 773842 tris, js 0.00 ms, chip 0.0 ms; chip NaN%
+gl_cc_s 119s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+gl_cc_s 119s PROBLEMS 5 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

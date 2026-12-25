@@ -1,2 +1,0 @@
-C_smk_tw_quest 42s {"ms":7.7,"ms2":4.7,"cast":"lisa 1.4,-9.0 | joan 5.4,-11.9 | charli -1.8,-2.3 | karen 4.2,-11.9 | paul 2.4,-5.3 | michael 0.7,-8.5 | sophie -4.9,-16.9 | jimmy -2.7,-2.3","extras":null,"again":4.3}
-C_smk_tw_quest 42s no errors
