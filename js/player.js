@@ -689,7 +689,7 @@ export class Player {
     const g = this.flatGrip, f = this.flatHolder;
     // the hand's shape: a pose per kind of grip (hold.js and grips.js: closed round a mug, a flute by the stem, a plate on the flat of the hand, a sweet between
     // finger and thumb, a fist on a collar), eased over ~0.15 s. (Reaching for it: open, then closing round it.) With something in it the hand's turned to hold it upright
-    const want = f.held ? foodPose(f.held.type) : this.extraPose || POSES.open, pose = this.reachT != null && this.reachT < 0.12 ? POSES.open : want, kk = 1 - Math.exp(-dt / 0.05), was = this.flatLean ?? FLAT_REST, REST = this.flatLean = was + ((want.held ? FLAT_HELD : FLAT_REST) - was) * kk;
+    const want = f.held ? foodPose(f.held.type) : this.flatShape || this.extraPose || POSES.open, pose = this.reachT != null && this.reachT < 0.12 ? POSES.open : want, kk = 1 - Math.exp(-dt / 0.05), was = this.flatLean ?? FLAT_REST, REST = this.flatLean = was + ((want.held ? FLAT_HELD : FLAT_REST) - was) * kk;
     // the eat swing: grip moves from its rest spot to just under the nose and back
     // where the hand rests: low on the right, but kept inside the picture on a narrow screen (a phone held upright
     // only sees ~13 cm either side at arm's length, so the old fixed spot put the hand, and half of whatever was in
@@ -725,6 +725,7 @@ export class Player {
     if (L) { L.visible = !!two;
       if (two) { this.camera.updateMatrixWorld(true); L.position.copy(this.camera.worldToLocal(_v.copy(two.left))); L.rotation.set(FLAT_REST - 0.2, -0.5, 0); g.position.copy(this.camera.worldToLocal(_v.copy(two.right))); g.rotation.set(FLAT_REST - 0.2, 0.5, 0);
         if (this.flatHandL.ready) { for (const n in this.flatHandL.curl) this.flatHandL.curl[n] += ((POSES.carry[n] ?? 0.5) - this.flatHandL.curl[n]) * kk; this.flatHandL.update(); } } }
+    if (this.flatArms) this.flatArms(g, dt);      // (a suit on: a fist out in front, both arms up... xmas/hero/arms.js)
     if (f.held && f.held.dead) f.held = null;
   }
 

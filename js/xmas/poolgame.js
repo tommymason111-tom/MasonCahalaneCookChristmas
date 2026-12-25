@@ -3,6 +3,7 @@
 //
 //   pool = new PoolMatch(g); pool.update(dt) every picture     g: main.js's game
 //   pool.ask()              who d'you want to play?          pool.start(who)     'clive', 'norman', one of the family, { two: id } for two of you taking turns, or null for a knock-about
+//   pool.whacked(c)        you've hit c with the cue (cuewhack.js)      pool.careful(c)     or nearly had Nan
 //   pool.stop(now)          that's that: the table's anybody's again, and everybody goes back to what they were doing      pool.dispose()
 //
 // Pick up the cue (headset) or press PLAY POOL (phone, computer) and it asks who you want to play. Clive and Norman are there most days and get off the table for you; the family come over from Nan's.
@@ -25,7 +26,7 @@ const LOCALS = { clive: { name: 'Clive', ball: 'red', color: '#a3262b' }, norman
 const nameOf = (id, me) => (LOCALS[id] ? LOCALS[id].name : id === 'joan' ? (me === 'joan' ? 'Joan' : 'Nan') : (FAMILY[id] || {}).name || 'Player two'), onBoard = (id) => (id === 'joan' ? 'Joan' : nameOf(id)), chance = (p) => Math.random() < p, _w = [0, 0];
 
 export class PoolMatch {
-  constructor(g) { this.g = g; this.T = null; this.cards = new Cards(g); this.strip = new Strip(); this.board = null; this.ways = null; this.f = null; this.sides = null; this.st = 'off'; this.t = 0; this.gone = 0; this.won = [0, 0]; this.leaving = []; this.loose = false; this.down = false; this.dead = false; this.q = []; }
+  constructor(g) { this.g = g; this.T = null; this.cards = new Cards(g); this.strip = new Strip(); this.board = null; this.ways = null; this.f = null; this.sides = null; this.st = 'off'; this.t = 0; this.gone = 0; this.won = [0, 0]; this.leaving = []; this.loose = false; this.down = false; this.dead = false; this.q = []; this.sore = null; this.sawT = 0; }
   get club() { const P = this.g.room.park; return P && P.club; }
   get on() { return this.st !== 'off'; }
   get xr() { return this.g.renderer.xr.isPresenting; }
@@ -97,6 +98,11 @@ export class PoolMatch {
     this.st = 'told'; this.t = r.win !== null ? 0.8 : r.foul || r.took ? 2 : f.turn === by && p.me ? 0.5 : 1.1; this.chalk(); }
   chat(bank, odds = 1, wait = 0.35) { const R = this.rival; if (!R || !chance(odds)) return; const t = line(R.id, bank); if (t) this.q.push([wait, () => { if (this.rival === R && !R.c.down && R.stage !== 'due') R.c.say(t, 4); }]); }
 
+  // you've hit somebody with the cue (cuewhack.js). It's all part of the game, and the game goes on: but they've something to say about it, once they're back on their feet if it was them
+  whacked(c) { const R = this.rival; if (!R || !this.on) return; const me = R.c === c; if (this.sore && this.sore.me && !me || !me && !(this.sawT <= 0)) return; if (!me) this.sawT = 5; this.sore = { me, t: me ? 0.5 : 1.1, left: 14 }; }
+  careful(c) { const t = c.down || c.speakT > 0.4 ? '' : line('joan', 'mind'); return !!t && c.say(t, 5); }
+  grumble(dt) { this.sawT = Math.max(0, (this.sawT || 0) - dt); const s = this.sore, R = this.rival; if (!s) return; if (!R || (s.left -= dt) < 0) { this.sore = null; return; } if (R.c.down || R.stage === 'due' || R.c.speakT > 0.3 || (s.t -= dt) > 0) return; const t = line(R.id, s.me ? 'whack' : 'saw'); if (t) R.c.say(t, 5); this.sore = null; }
+
   // ---------------------------------------------------------------- the end of a frame
   over() {
     const f = this.f, w = f.win, L = 1 - w, g = this.g, p = this.sides[w], n = this.names[w]; this.st = 'over'; this.T.can('-'); this.won[w]++; this.first = L; const gap = f.col[L] ? f.left[f.col[L]] : 7;
@@ -131,7 +137,7 @@ export class PoolMatch {
     // (gone right away from it: the game's over, and nobody's left stood there with a cue)
     this.gone = g.player.drive || !C.inside(g.player.head.x, g.player.head.z) ? this.gone + dt : 0; if (this.gone > 14) { this.gone = 0; this.stop(); return; }
     this.corner(!this.xr && !!this.S && T.d < 3 && !this.cards.on);
-    for (let i = this.q.length - 1; i >= 0; i--) if ((this.q[i][0] -= dt) <= 0) this.q.splice(i, 1)[0][1](); if (!this.on) return; const R = this.rival;
+    for (let i = this.q.length - 1; i >= 0; i--) if ((this.q[i][0] -= dt) <= 0) this.q.splice(i, 1)[0][1](); if (!this.on) return; const R = this.rival; this.grumble(dt);
     if (R) { if (R.c.gone || R.c.disposed) { this.note(`${this.names[1]}'s had to go.`); this.stop(); return; } R.update(dt); if (this.greet !== R && R.kind === 'family' && R.stage !== 'due' && R.gap(R.spot) < 3.5) { this.greet = R; this.chat('come', 1, 0.1); } }
     if (T.d > 9.9) return; this.t += this.st === 'told' || this.st === 'think' ? -dt : dt;
     if (this.st === 'told') { if (this.t <= 0 && T.still) this.next(); } else if (this.st === 'think') { if (this.t <= 0 && T.still && !R.c.down && R.ready && T.cue.mode !== 'shot') this.think(); }
