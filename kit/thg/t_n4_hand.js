@@ -2,7 +2,7 @@
 const fs = require('fs'); const L = require('./jc_lib.js'); const S = __dirname + '/..';
 module.exports = async (o) => { const { log, args } = o, q = process.env.DEV === 'quest', pics = args.includes('pics'); fs.mkdirSync(S + '/n4pics', { recursive: true });
   const pg = await L.open(o, { place: 'sandybay', mode: 'roam', me: 'tommy' }); if (q) await pg.evaluate(() => J.hands());
-  const shot = async (n, W = 900, fov = 0) => { if (!pics) return; const u = await pg.evaluate(async (W) => { return await J.pic(W); }, W); if (u) fs.writeFileSync(`${S}/n4pics/hd_${n}.jpg`, Buffer.from(u.split(',')[1], 'base64')); };
+  const shot = async (n, W = 900, fov = 0) => { if (!pics) return; const u = await pg.evaluate(async (W) => { return (await J.pic(W)).u; }, W); if (u) fs.writeFileSync(`${S}/n4pics/hd_${n}.jpg`, Buffer.from(u.split(',')[1], 'base64')); };
   const step = async (name, f, a) => { const t = Date.now(); let r; try { r = await pg.evaluate(f, a); } catch (e) { r = 'BROKE ' + String(e.message || e).slice(0, 500); } log(name, JSON.stringify(r), ((Date.now() - t) / 1000).toFixed(0) + 's'); return r; };
   await pg.evaluate(() => { const T = window.TT = { V: XM.THREE.Vector3, Q: XM.THREE.Quaternion, w: (ms) => new Promise(r => setTimeout(r, ms)), log: [] };
     // run the game on, letting what's being fetched arrive
