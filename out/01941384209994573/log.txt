@@ -1,0 +1,7 @@
+z4quest 12s in
+z4quest 24s win 11363
+z4quest 25s win2 1555
+z4quest 27s seam 2011
+z4quest 30s seam2 2455
+z4quest 31s seam3 1302
+z4quest 31s PROBLEMS 1 warning sharper: strips could not be checked
