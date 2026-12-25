@@ -1,0 +1,13 @@
+w2 7s SAYS sharper: strips could not be checked
+w2 35s sandybay joan roam medium packed true at 34779 {"hits":79,"kept":25,"loadMs":473,"n":29,"packs":17,"packMs":3611}
+w2 35s    lisa: skin ready-made, fits had 5
+w2 35s    tommy: skin ready-made, fits had 3
+w2 35s    charli: skin ready-made, fits had 4
+w2 35s    karen: skin ready-made, fits had 5
+w2 35s    paul: skin ready-made, fits had 7
+w2 35s    michael: skin ready-made, fits had 3
+w2 35s    sophie: skin ready-made, fits had 4
+w2 35s    jimmy: skin ready-made, fits had 4
+w2 35s GRIPS WORKED OUT HERE 0 
+w2 35s RECORDS MADE HERE 0 
+w2 35s PROBLEMS 1 warning sharper: strips could not be checked
