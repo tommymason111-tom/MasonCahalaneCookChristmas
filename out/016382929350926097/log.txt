@@ -1,1 +1,5 @@
 carb 13s console sharper: strips could not be checked
+carb 34s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'localToWorld')
+    at eval (eval at evaluate (:311:30), <anonymous>:4:26)
+    at async <anonymous>:337:30
+carb 34s PROBLEMS 1 warning sharper: strips could not be checked
