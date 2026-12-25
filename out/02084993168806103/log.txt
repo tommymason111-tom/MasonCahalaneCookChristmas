@@ -1,0 +1,9 @@
+gl_g_t 28s in
+gl_g_t 35s o_ road 110 211440 ice [true,16] shows 1.00 of road
+gl_g_t 43s o_ hall 258 1002330 ice [true,16] shows 1.00 of hall
+gl_g_t 45s o_ patio 168 352085 ice [true,16] shows 1.00 of garden
+gl_g_t 48s o_ kfloor 190 513288 ice [true,16] shows 1.00 of kitchen
+gl_g_t 51s o_ garden 320 983376 ice [true,16] shows 1.00 of garden
+gl_g_t 53s o_ lounge 217 694268 ice [false,16] shows 1.00 of hall
+gl_g_t 53s programs 178
+gl_g_t 53s PROBLEMS 1 warning sharper: strips could not be checked
