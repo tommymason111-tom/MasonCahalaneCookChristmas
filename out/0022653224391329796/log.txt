@@ -1,2 +1,248 @@
 bt5 7s SAYS sharper: strips could not be checked
 bt5 94s in {"walls":621,"near":110,"from":36,"asked":269,"hid":70,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+bt5 166s SAYS gave up on sunny.tex
+bt5 220s pieces {"made":147,"pieces":2938,"waiting":0,"asked":671} many true
+bt5 220s drive from -10.20,1.62,-3.00 facing 3.34: dots wrong: as now 0, new 4; first picture of it: as now 0, new 0 (0 by themselves); 56 things with some left out, 0 with all of those whole
+      4 dots: no name (Mesh, 38778 corners, MeshLambertMaterial own shader)
+         piece 58 of 72 (60 triangles): 4 dots: box -3.75,2.92,0.14 to -1.28,2.98,2.73; behind x=-8.84- y 0.69..2.83 z -2.41..-1.17 of mirror: red joined 0110
+bt5 220s outside, lawn: 1 ways
+bt5 220s     as now                     246 draws 569k, 0 pieces asked, 5.10 ms to work out and hand over
+bt5 220s     pieces                     178 draws 415k, 42 pieces asked, 4.80 ms to work out and hand over
+bt5 220s     pieces, roof               178 draws 411k, 51 pieces asked, 4.70 ms to work out and hand over
+bt5 220s     pieces, roof, 110 walls    176 draws 408k, 56 pieces asked, 4.80 ms to work out and hand over
+bt5 220s     pieces, roof, 200 walls    176 draws 408k, 61 pieces asked, 6.30 ms to work out and hand over
+bt5 220s indoors: 8 ways
+bt5 220s     as now                     403 draws 1788k, 0 pieces asked, 7.20 ms to work out and hand over
+bt5 220s     pieces                     343 draws 1249k, 557 pieces asked, 7.05 ms to work out and hand over
+bt5 220s     pieces, roof               343 draws 1249k, 571 pieces asked, 7.70 ms to work out and hand over
+bt5 220s     pieces, roof, 110 walls    335 draws 1228k, 573 pieces asked, 7.25 ms to work out and hand over
+bt5 220s     pieces, roof, 200 walls    335 draws 1225k, 576 pieces asked, 7.35 ms to work out and hand over
+bt5 220s from the air: 4 ways
+bt5 220s     as now                     663 draws 2768k, 0 pieces asked, 12.15 ms to work out and hand over
+bt5 220s     pieces                     647 draws 2628k, 469 pieces asked, 12.80 ms to work out and hand over
+bt5 220s     pieces, roof               446 draws 1634k, 823 pieces asked, 11.95 ms to work out and hand over
+bt5 220s     pieces, roof, 110 walls    441 draws 1631k, 831 pieces asked, 12.25 ms to work out and hand over
+bt5 220s     pieces, roof, 200 walls    441 draws 1630k, 803 pieces asked, 10.30 ms to work out and hand over
+bt5 220s outside, drive: 6 ways
+bt5 220s     as now                     276 draws 884k, 0 pieces asked, 7.70 ms to work out and hand over
+bt5 220s     pieces                     202 draws 583k, 199 pieces asked, 7.05 ms to work out and hand over
+bt5 220s     pieces, roof               202 draws 583k, 199 pieces asked, 7.30 ms to work out and hand over
+bt5 220s     pieces, roof, 110 walls    202 draws 583k, 196 pieces asked, 7.75 ms to work out and hand over
+bt5 220s     pieces, roof, 200 walls    202 draws 583k, 197 pieces asked, 7.35 ms to work out and hand over
+bt5 220s roof 5 slopes: 4 corners, meets 2; 4 corners, meets 2; 3 corners, meets 2; 4 corners, meets 1; 4 corners, meets 1; walls found at 19764.79999999702, pieces ready at 20042
+bt5 220s WHAT garden: 438 draws 1444k
+      30 draws 135.3k  stood | Lambert things pic bump 
+      24 draws 45.3k  no name | Lambert  pic 
+      20 draws 61.6k  no name | Lambert  
+      20 draws 46.0k  food batch | Lambert things inst pic bump  unshadowed
+      14 draws 0.6k  signs | Lambert  pic 
+      14 draws 8.8k  no name | Lambert things pic bump  unshadowed
+      14 draws 393.2k  no name | Lambert  skin pic bump  unshadowed
+      10 draws 45.4k  park ground | Lambert park 
+      10 draws 0.2k  no name | Lambert  clear 
+      8 draws 14.4k  park ground < park | Lambert park 
+      8 draws 34.6k  details things | Lambert things pic bump  unshadowed
+      8 draws 8.7k  no name | Phong   unshadowed
+      8 draws 0.0k  no name | Sprite  clear pic  unshadowed
+      6 draws 8.7k  park: thing < park | Shader the park plants inst 
+      6 draws 45.8k  park: the far view < park | Lambert park 
+      6 draws 1.6k  no name | Lambert things: glass clear 
+      6 draws 1.5k  no name | Shader  clear  unshadowed
+      4 draws 6.1k  park: lights < park | Lambert park inst 
+      4 draws 8.2k  no name | Lambert things inst pic bump  unshadowed
+      4 draws 5.4k  no name | Basic  inst  unshadowed
+      4 draws 58.7k  loose-batch | Lambert things batch pic bump  unshadowed
+      4 draws 0.0k  no name | Lambert   unshadowed
+      4 draws 12.1k  food batch | Lambert things: glass inst clear  unshadowed
+      2 draws 12.4k  the plants | Shader the plants pic  unshadowed
+      2 draws 1.7k  the house plants | Shader the house plants  unshadowed
+      2 draws 11.4k  the grass | Shader the grass  unshadowed
+      2 draws 18.1k  r_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 18.1k  l_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 0.3k  park: streams < park | Shader  
+      2 draws 0.1k  park: the estuary < park | Shader  
+      2 draws 0.1k  park: sea < park | Shader  
+      2 draws 6.1k  park: trees < park | Lambert park: trees 
+      2 draws 1.0k  park: reeds and shrubs < park | Lambert park: trees 
+      2 draws 0.3k  park: the far shore < park | Basic  pic 
+      2 draws 0.0k  park: numbers < park | Lambert  pic 
+      2 draws 0.5k  park: street names < park | Lambert  pic 
+      2 draws 2.8k  park: sign posts < park | Lambert  inst 
+      2 draws 10.5k  park: street lamps < park | Lambert park 
+      2 draws 0.6k  park: green2 far < park | Lambert park inst 
+      2 draws 0.9k  park: green1 far < park | Lambert park inst 
+      2 draws 0.5k  park: blue1 far < park | Lambert park inst 
+      2 draws 0.4k  park: pink1 far < park | Lambert park inst 
+      2 draws 3.2k  park: red1 far < park | Lambert park inst 
+      2 draws 3.2k  park: red2 far < park | Lambert park inst 
+      2 draws 4.2k  park: blue2 far < park | Lambert park inst 
+      2 draws 0.6k  park: yellow2 far < park | Lambert park inst 
+      2 draws 1.8k  park: pink2 mid < park | Lambert park inst 
+      2 draws 3.8k  park: red2 mid < park | Lambert park inst 
+      2 draws 3.0k  park: yellow1 far < park | Lambert park inst 
+      2 draws 3.4k  park: yellow2 mid < park | Lambert park inst 
+      2 draws 6.6k  park: red1 mid < park | Lambert park inst 
+      2 draws 9.3k  park: blue2 near < park | Lambert park inst 
+      2 draws 4.8k  park: yellow1 mid < park | Lambert park inst 
+      2 draws 10.0k  park: blue1 near < park | Lambert park inst 
+      2 draws 0.4k  park: far car < park | Lambert park inst 
+      2 draws 20.5k  parked cars: outsides | Lambert things batch pic bump 
+      2 draws 4.5k  the wind chimes | Lambert things pic bump  unshadowed
+      2 draws 7.6k  details vc:all | Lambert  
+      2 draws 1.8k  no name | Lambert  pic bump kwood
+      2 draws 0.3k  no name | Lambert  pic bump cdeck
+      2 draws 0.1k  no name | Lambert  pic bump plank
+      2 draws 0.0k  no name | Lambert  pic bump herring
+      2 draws 0.1k  no name | Lambert  pic bump bfloor
+      2 draws 0.3k  no name | Lambert  pic bump marble
+      2 draws 0.2k  no name | Lambert  pic bump tileL
+      2 draws 0.0k  no name | Lambert  pic bump tileD
+      2 draws 0.0k  no name | Lambert  pic bump tng
+      2 draws 0.2k  no name | Lambert  pic bump wave
+      2 draws 1.6k  no name | Lambert  pic bump ktop
+      2 draws 0.1k  no name | Lambert  pic bump metro
+bt5 220s WHAT road: 426 draws 1438k
+      30 draws 154.2k  stood | Lambert things pic bump 
+      22 draws 45.3k  no name | Lambert  pic 
+      22 draws 57.6k  no name | Lambert  
+      14 draws 0.6k  signs | Lambert  pic 
+      14 draws 376.4k  no name | Lambert  skin pic bump  unshadowed
+      14 draws 41.4k  food batch | Lambert things inst pic bump  unshadowed
+      12 draws 0.0k  no name | Sprite  clear pic  unshadowed
+      10 draws 45.7k  park ground | Lambert park 
+      10 draws 0.3k  no name | Lambert  clear 
+      8 draws 38.1k  details things | Lambert things pic bump  unshadowed
+      6 draws 16.0k  park ground < park | Lambert park 
+      6 draws 8.7k  park: thing < park | Shader the park plants inst 
+      6 draws 45.8k  park: the far view < park | Lambert park 
+      6 draws 1.6k  no name | Lambert things: glass clear 
+      6 draws 1.5k  no name | Shader  clear  unshadowed
+      4 draws 6.1k  park: lights < park | Lambert park inst 
+      4 draws 70.8k  loose-batch | Lambert things batch pic bump  unshadowed
+      4 draws 4.8k  Charli's suitcase | Lambert  
+      4 draws 0.0k  Charli's suitcase | Lambert  clear pic 
+      4 draws 0.1k  details things | Lambert things: glass clear  unshadowed
+      4 draws 0.0k  Charli's suitcase | Basic  clear pic 
+      2 draws 13.4k  the plants | Shader the plants pic  unshadowed
+      2 draws 1.7k  the house plants | Shader the house plants  unshadowed
+      2 draws 11.4k  the grass | Shader the grass  unshadowed
+      2 draws 18.1k  r_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 18.1k  l_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 0.3k  park: streams < park | Shader  
+      2 draws 0.1k  park: sea < park | Shader  
+      2 draws 0.1k  park: the estuary < park | Shader  
+      2 draws 6.1k  park: trees < park | Lambert park: trees 
+      2 draws 1.0k  park: reeds and shrubs < park | Lambert park: trees 
+      2 draws 0.3k  park: the far shore < park | Basic  pic 
+      2 draws 0.5k  park: street names < park | Lambert  pic 
+      2 draws 0.0k  park: numbers < park | Lambert  pic 
+      2 draws 2.8k  park: sign posts < park | Lambert  inst 
+      2 draws 10.5k  park: street lamps < park | Lambert park 
+      2 draws 0.4k  park: far car < park | Lambert park inst 
+      2 draws 10.0k  park: blue1 near < park | Lambert park inst 
+      2 draws 4.8k  park: yellow1 mid < park | Lambert park inst 
+      2 draws 9.3k  park: blue2 near < park | Lambert park inst 
+      2 draws 6.6k  park: red1 mid < park | Lambert park inst 
+      2 draws 3.4k  park: yellow2 mid < park | Lambert park inst 
+      2 draws 3.0k  park: yellow1 far < park | Lambert park inst 
+      2 draws 3.8k  park: red2 mid < park | Lambert park inst 
+      2 draws 1.8k  park: pink2 mid < park | Lambert park inst 
+      2 draws 0.6k  park: yellow2 far < park | Lambert park inst 
+      2 draws 4.2k  park: blue2 far < park | Lambert park inst 
+      2 draws 3.2k  park: red2 far < park | Lambert park inst 
+      2 draws 3.2k  park: red1 far < park | Lambert park inst 
+      2 draws 0.4k  park: pink1 far < park | Lambert park inst 
+      2 draws 0.5k  park: blue1 far < park | Lambert park inst 
+      2 draws 0.9k  park: green1 far < park | Lambert park inst 
+      2 draws 0.6k  park: green2 far < park | Lambert park inst 
+      2 draws 20.5k  parked cars: outsides | Lambert things batch pic bump 
+      2 draws 1.2k  no name | Lambert things pic bump  unshadowed
+      2 draws 4.5k  the wind chimes | Lambert things pic bump  unshadowed
+      2 draws 0.0k  no name | Basic  pic 
+      2 draws 7.6k  details vc:all | Lambert  
+      2 draws 0.4k  the windmill and the vane | Lambert  
+      2 draws 2.8k  no name | Lambert  pic bump kwood
+      2 draws 0.3k  no name | Lambert  pic bump cdeck
+      2 draws 0.1k  no name | Lambert  pic bump plank
+      2 draws 0.0k  no name | Lambert  pic bump herring
+      2 draws 0.1k  no name | Lambert  pic bump bfloor
+      2 draws 0.3k  no name | Lambert  pic bump marble
+      2 draws 0.2k  no name | Lambert  pic bump tileL
+      2 draws 0.0k  no name | Lambert  pic bump tileD
+      2 draws 0.0k  no name | Lambert  pic bump tng
+      2 draws 0.2k  no name | Lambert  pic bump wave
+      2 draws 1.6k  no name | Lambert  pic bump ktop
+bt5 220s WHAT air: 480 draws 1665k
+      46 draws 437.9k  stood | Lambert things pic bump 
+      16 draws 0.6k  signs | Lambert  pic 
+      16 draws 46.9k  no name | Lambert  
+      16 draws 45.2k  food batch | Lambert things inst pic bump  unshadowed
+      14 draws 45.3k  no name | Lambert  pic 
+      14 draws 67.1k  park ground | Lambert park 
+      14 draws 279.6k  no name | Lambert  skin pic bump  unshadowed
+      12 draws 7.2k  no name | Lambert things pic bump  unshadowed
+      10 draws 24.9k  park ground < park | Lambert park 
+      8 draws 8.7k  no name | Phong   unshadowed
+      8 draws 14.7k  food batch | Lambert things: glass inst clear  unshadowed
+      6 draws 9.7k  no name | Lambert things inst pic bump  unshadowed
+      6 draws 8.7k  park: thing < park | Shader the park plants inst 
+      6 draws 45.8k  park: the far view < park | Lambert park 
+      6 draws 1.5k  no name | Shader  clear  unshadowed
+      6 draws 0.0k  no name | Sprite  clear pic  unshadowed
+      4 draws 6.1k  park: lights < park | Lambert park inst 
+      4 draws 35.5k  details things | Lambert things pic bump  unshadowed
+      4 draws 0.1k  no name | Basic mirror: red 
+      4 draws 0.0k  no name | Lambert  pic bump carpet
+      4 draws 10.9k  door-batch | Lambert things batch pic bump 
+      4 draws 25.1k  loose-batch | Lambert things batch pic bump  unshadowed
+      4 draws 30.8k  car captur | Lambert things pic bump 
+      4 draws 12.1k  food batch | Phong  inst pic  unshadowed
+      4 draws 0.0k  no name | Basic  clear pic  unshadowed
+      4 draws 0.4k  no name | Phong  clear  unshadowed
+      4 draws 0.0k  no name | Lambert  clear pic 
+      4 draws 0.2k  no name | Basic  clear  unshadowed
+      4 draws 0.2k  no name | Lambert  clear 
+      4 draws 0.0k  Charli's suitcase | Basic  clear pic 
+      2 draws 9.7k  the plants | Shader the plants pic  unshadowed
+      2 draws 1.7k  the house plants | Shader the house plants  unshadowed
+      2 draws 11.4k  the grass | Shader the grass  unshadowed
+      2 draws 18.1k  r_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 18.1k  l_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 0.3k  park: streams < park | Shader  
+      2 draws 0.1k  park: the estuary < park | Shader  
+      2 draws 0.1k  park: sea < park | Shader  
+      2 draws 6.1k  park: trees < park | Lambert park: trees 
+      2 draws 1.0k  park: reeds and shrubs < park | Lambert park: trees 
+      2 draws 0.3k  park: the far shore < park | Basic  pic 
+      2 draws 0.0k  park: numbers < park | Lambert  pic 
+      2 draws 0.5k  park: street names < park | Lambert  pic 
+      2 draws 2.8k  park: sign posts < park | Lambert  inst 
+      2 draws 10.5k  park: street lamps < park | Lambert park 
+      2 draws 3.3k  park: the park's gates, from afar < park: the park's gates | Lambert park 
+      2 draws 3.7k  park: gates, from afar < park: the gates | Lambert park 
+      2 draws 1.8k  park: pink2 mid < park | Lambert park inst 
+      2 draws 0.6k  park: green2 far < park | Lambert park inst 
+      2 draws 3.8k  park: red2 mid < park | Lambert park inst 
+      2 draws 0.9k  park: green1 far < park | Lambert park inst 
+      2 draws 6.6k  park: red1 mid < park | Lambert park inst 
+      2 draws 3.4k  park: yellow2 mid < park | Lambert park inst 
+      2 draws 3.0k  park: yellow1 far < park | Lambert park inst 
+      2 draws 0.5k  park: blue1 far < park | Lambert park inst 
+      2 draws 4.2k  park: blue2 far < park | Lambert park inst 
+      2 draws 0.4k  park: pink1 far < park | Lambert park inst 
+      2 draws 9.3k  park: blue2 near < park | Lambert park inst 
+      2 draws 4.8k  park: yellow1 mid < park | Lambert park inst 
+      2 draws 10.0k  park: blue1 near < park | Lambert park inst 
+      2 draws 0.6k  park: yellow2 far < park | Lambert park inst 
+      2 draws 3.2k  park: red1 far < park | Lambert park inst 
+      2 draws 3.2k  park: red2 far < park | Lambert park inst 
+      2 draws 0.4k  park: far car < park | Lambert park inst 
+      2 draws 20.5k  parked cars: outsides | Lambert things batch pic bump 
+      2 draws 4.5k  the wind chimes | Lambert things pic bump  unshadowed
+      2 draws 0.4k  the windmill and the vane | Lambert  
+      2 draws 7.6k  details vc:all | Lambert  
+      2 draws 0.1k  no name | Lambert  pic bump oak
+      2 draws 2.6k  no name | Lambert  pic bump kwood
+bt5 220s looked 19 of 146 ways, 1 with something wrong
+bt5 220s PROBLEMS 2 warning sharper: strips could not be checked
+   warning gave up on sunny.tex
