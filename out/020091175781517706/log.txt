@@ -1,0 +1,7 @@
+Jc2yq 7s title {"note":"👂 Nan can hear you now. In Free Roam, walk up to her and just talk","hid":false,"asks":1,"title":true,"ls":["1","1"]}
+Jc2yq 11s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[314,202,397,43],"ear":"flex"}
+Jc2yq 17s switch 1 {"cls":"setrow row","say":"","ls":"0","asks":1,"open":0}
+Jc2yq 17s switch 2 {"cls":"setrow row on","say":"","ls":"1","asks":1,"open":0}
+Jc2yq 74s by her {"t":false,"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 1.5 up fit sees","bub":0},"toast":"","told":"xr"}
+Jc2yq 78s after {"s":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 1.7 up fit sees","bub":0},"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 2.1 up fit sees","bub":0},"ls":["1","0"],"toast":"","lines":[[46.5,"There they all are! Oh, I've been lookin","-"]]}
+Jc2yq 78s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
