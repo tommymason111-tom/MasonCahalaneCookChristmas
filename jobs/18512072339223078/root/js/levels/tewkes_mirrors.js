@@ -1,7 +1,7 @@
 // NAN'S OLD HOUSE, WHAT'S IN ITS MIRRORS (and faintly, in its two televisions while they're off). Each has a picture of its own room seen from where it hangs
-// (assets/surfaces/mirrors.*: taken in the game itself by tools/surfaces/mirrorshot.js, everything ahead of the glass folded into a square), and every dot looks up what's
+// (assets/surfaces/mirrors.*: taken in the game itself with tools/surfaces/mirrorshot.js, everything ahead of the glass folded into a square), and every dot looks up what's
 // really along its own reflected ray: out to that room's walls, then back to where the picture was taken from. So it moves as it should as you move your head, one draw as before.
-// (take the pictures again after anything that changes how the rooms look or are lit: node or the browser's console, then tools/surfaces/run.py mirrors and pack.py mirrors)
+// (take the pictures again after anything that changes how the rooms look or are lit, then tools/surfaces/pack.py mirrors)
 //   mirror(name, [x, y, z], ry, w, h)     what the glass wears: its middle on the plan, which way it faces, how big it is; or null (no picture: the plain grey glass)
 import * as THREE from 'three';
 import { picture } from '../surfaces.js';
@@ -19,6 +19,6 @@ export function mirror(name, [x, y, z], ry, w, h, tv = 0) { const n = new THREE.
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n  varying vec3 vMi; uniform sampler2D miT; uniform vec3 miP, miN, miLo, miHi; uniform vec4 miS;').replace('#include <map_fragment>', `
       { vec3 e = normalize( vMi - cameraPosition ), a = vec3( miN.z, 0.0, - miN.x ), n = miN; vec2 p = ( vUv - 0.5 ) * miS.xy, q = 0.5 * miS.xy - abs( p ), b = step( q, miS.zz ) * step( q, q.yx ) * sign( p );      // (a: along the glass. Its edges are ground off at a slant, so they look a little to one side)
         n = normalize( n + 0.075 * ( a * b.x + vec3( 0.0, b.y, 0.0 ) ) ); vec3 r = reflect( e, n ), g = mix( r, vec3( 1e-5 ), lessThan( abs( r ), vec3( 1e-5 ) ) ), t = max( ( miLo - vMi ) / g, ( miHi - vMi ) / g ); vec3 d = vMi + r * min( t.x, min( t.y, t.z ) ) - miP;
-        vec3 f = vec3( dot( d, a ), d.y, max( dot( d, miN ), 0.0 ) ); f.xy /= abs( f.x ) + abs( f.y ) + f.z; vec3 c = texture2D( miT, vec2( f.x + f.y, f.x - f.y ) * 0.5 + 0.5 ).rgb * ${HALF.toFixed(1)}; float k = saturate( dot( - e, n ) );
+        vec3 f = vec3( dot( d, a ), d.y, max( dot( d, miN ), 0.0 ) ); f.xy /= abs( f.x ) + abs( f.y ) + f.z; vec2 s = vec2( f.x + f.y, f.x - f.y ); s *= 1.6 - 0.6 * abs( s ); vec3 c = texture2D( miT, s * 0.5 + 0.5 ).rgb * ${HALF.toFixed(1)}; float k = saturate( dot( - e, n ) );
         diffuseColor.rgb = miS.w > 0.0 ? diffuseColor.rgb + c * miS.w * ( 1.0 + 9.0 * pow( 1.0 - k, 5.0 ) ) : c * vec3( 0.90, 0.93, 0.92 ); }`); };
   m.customProgramCacheKey = () => 'tewkes-mirror'; return m; }

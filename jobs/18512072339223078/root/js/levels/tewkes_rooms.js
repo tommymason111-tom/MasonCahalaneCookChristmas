@@ -34,6 +34,7 @@ import * as PT from '../portraits.js';
 import { CEIL, IT, WT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN } from './tewkes_plan.js';
 import { CREAM, WHITE, CHROME } from './tewkes_house.js';
 import { mirror } from './tewkes_mirrors.js';
+import { mark, KIND } from '../finish.js';
 
 const glassOf = (...a) => mirror(...a) || new THREE.MeshLambertMaterial({ map: TX.mirrorTex() });      // (a mirror's glass)
 
@@ -493,7 +494,7 @@ export async function buildRooms(C, H) {
       // (each curtain its own little mesh hung from the pole, so it can stir in a draught: room.anchors.curtains)
       for (const [z, s2] of [[za + 0.2, 1], [zb - 0.2, -1]]) { 
         C.late && C.late.push({ x0: xf - 0.1, x1: x1, z0: z - 0.2, z1: z + 0.2, y0: 0.34, y1: 2.3, hard: true, hung: true });      // (your eye stops at the curtain, not in it)
-        const m = new THREE.Mesh(pleated(0.42, 1.85), vcLambert); m.position.set(xf, 2.195, z); m.castShadow = true; m.userData.keep = true; C.scene.add(m); (out.curtains = out.curtains || []).push({ mesh: m, w: 0.5, h: 1.85 }); } }
+        const m = new THREE.Mesh(mark(pleated(0.42, 1.85), KIND.cloth), vcLambert); m.position.set(xf, 2.195, z); m.castShadow = true; m.userData.keep = true; C.scene.add(m); (out.curtains = out.curtains || []).push({ mesh: m, w: 0.5, h: 1.85 }); } }
     // a white chest of drawers on the hall wall with a mirror over it, a vase of winter flowers, a little Christmas card
     { const cx = 2.4; openDrawers(cx, z1 - 0.26, PI, { w: 1.25, d: 0.5, h: 0.9, col: 0xf6f6f2 }); await step(); Q.add(glassOf('spare', [cx, 1.45, z1 - 0.012], PI, 0.6, 0.7), 0.6, 0.7, cx, 1.45, z1 - 0.012, PI); if (!stand(k, 'tl-mirror-silver', cx, 1.45, z1, PI)) k.box(0.66, 0.76, 0.02, cx, 1.45, z1 - 0.004, 0xd8d8dc);
       loose('object', "a vase of winter flowers", 0.9, () => { k.cyl(0.05, 0.04, 0.22, cx - 0.25, 1.04, z1 - 0.2, 0xe8f0f4, 10); for (let i = 0; i < 5; i++) k.parts.push(part(sph(0.03, 8, 6), [0xc62828, 0xf4f4f4, 0xc62828, 0x2e7d32, 0xf4f4f4][i], [cx - 0.25 + Math.cos(i * 1.3) * 0.05, 1.2 + (i % 2) * 0.04, z1 - 0.2 + Math.sin(i * 1.3) * 0.05])); });
