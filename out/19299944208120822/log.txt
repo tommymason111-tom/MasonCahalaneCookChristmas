@@ -1,0 +1,3 @@
+visb 12s SAYS sharper: strips could not be checked
+visb 13s SAYS sharper: strips could not be checked
+visb 83s visit 1 to sandybay: 960 things, 2040051 triangles, 163 pictures worn, shapes on the chip 448, pictures 301
