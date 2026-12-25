@@ -14,7 +14,7 @@ const P = {
   kneelaim(g, t, s, w, T) { P.aim.call(this, g, t, s, w, T); g[0] = 1.2; return 11; },
   kneelfire(g, t, s, w, T) { P.fire.call(this, g, t, s, w, T); g[0] = 1.2; return 22; },
   // both hands right up, and a bit of a wobble at the knees
-  hands(g, t, s, w, T) { const q = sin(T * 19) * 0.03; g[0] = 0.22 + q; g[2] = -0.05; g[5] = 0.1; g[6] = 0.1 * sin(T * 2.3); arm(g, L, 2.45 + q, -0.5, 0, 0.65); arm(g, R, 2.45 - q, -0.5, 0, 0.65); return 12; },
+  hands(g, t, s, w, T) { const q = sin(T * 19) * 0.03; g[0] = 0.22 + q; g[2] = -0.05; g[5] = 0.1; g[6] = 0.1 * sin(T * 2.3); arm(g, L, 2.3 + q, -0.3, 0, 0.75); arm(g, R, 2.3 - q, -0.3, 0, 0.75); return 12; },
   // (legging it: arms everywhere)
   flee(g, t, s, w, T) { g[0] = 0.14; g[1] = -0.06; g[2] = -0.14; g[3] = 0.3 * w; g[5] = -0.2; g[6] = 0.3 * sin(T * 5); arm(g, L, 2.5 + 0.5 * sin(T * 11), 0.5, 0, 0.5 + 0.4 * sin(T * 9)); arm(g, R, 2.5 + 0.5 * sin(T * 12 + 2), 0.5, 0, 0.5 + 0.4 * sin(T * 8 + 1)); return 15; },
   sit(g, t, s, w, T) { g[0] = 0; g[2] = 0.08 + sin(T * 5) * 0.02; g[3] = 0.04 * sin(T * 1.1); arm(g, L, 0.55, 0.12, 0, 1.0); arm(g, R, 0.55, 0.12, 0, 1.0); return 14; },

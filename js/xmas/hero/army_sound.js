@@ -34,6 +34,6 @@ const MAKE = {
   whistle: (c, N, o, t) => { for (const [a, d] of [[0, 0.16], [0.2, 0.16], [0.42, 0.6]]) { tone(c, o, t + a, 'sine', 2150, 2210, d, 0.16); tone(c, o, t + a, 'sine', 2290, 2260, d, 0.12); air(c, N, o, t + a, 'bandpass', 2300, 2300, d, 0.2, 8); } return 1.1; },
 };
 export function sound(id, pos = null, k = 1, gap = 0.05) {
-  const f = MAKE[id], B = fxBus(); if (typeof window !== 'undefined' && window.__sfxLog) window.__sfxLog.push('squad ' + id); if (!f || !B || busy > 9) return; const c = B.ctx, t = c.currentTime + 0.005; if (t - (last[id] ?? -9) < gap) return; last[id] = t;
+  const f = MAKE[id], B = fxBus(); if (typeof window !== 'undefined' && window.__sfxLog) window.__sfxLog.push('squad ' + id); if (!f || !B || busy > 9 || (pos && !(Math.abs(pos.x + pos.z + (pos.y || 0)) < 1e6))) return; const c = B.ctx, t = c.currentTime + 0.005; if (t - (last[id] ?? -9) < gap) return; last[id] = t;
   const g = c.createGain(); let p = null; g.gain.value = 0.7 * k; if (pos) { p = c.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = 3.5; p.rolloffFactor = 1; if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y || 0; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y || 0, pos.z); g.connect(p); p.connect(B.out); } else g.connect(B.out);
   busy++; const d = f(c, B.noise, g, t); setTimeout(() => { busy--; try { g.disconnect(); if (p) p.disconnect(); } catch (e) { /* gone already */ } }, d * 1000 + 120); }

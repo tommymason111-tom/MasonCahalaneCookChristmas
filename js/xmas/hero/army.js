@@ -31,7 +31,7 @@ export class Army {
   // ---------------------------------------------------------------- how they turn up
   // on foot: from a good way off, out of sight if there's anywhere, and in at a run
   onFoot(q) {
-    const R = this.R, H = this.H, e = H.eye; if (this.S.list.length >= MOST) return false; let ok = false; for (let i = 0; i < 26 && !ok; i++) { const a = R.front + rnd(-1.1, 1.1) * (0.6 + i / 16), d = rnd(13, 22) - i * 0.3; _p.set(e.x + Math.sin(a) * d, 0, e.z + Math.cos(a) * d); ok = R.open(_p.x, _p.z); } if (!ok && !R.spot(8, 14, _p)) return false;
+    const R = this.R, H = this.H, e = H.eye; if (this.S.list.length >= MOST) return false; let ok = false; for (let i = 0; i < 26 && !ok; i++) { const a = R.front + rnd(-1.1, 1.1) * (0.6 + i / 16), d = rnd(13, 22) - i * 0.3; _p.set(e.x + Math.sin(a) * d, 0, e.z + Math.cos(a) * d); ok = R.open(_p.x, _p.z); } if (!ok && !(R.land ? R.land(_p, q.n || 0, 8, 14) : R.spot(8, 14, _p))) return false;
     const M = this.man(q.k, _p.x, _p.z); if (!M) return false; this.post(M); M.set('out'); return true; }
   man(k, x, z) { const e = this.H.eye, f = this.S.spawn(k, x, z, Math.atan2(e.x - x, e.z - z)); if (!f) return null; const M = new Trooper(this.R, f, k, this, this.n < 2); this.had++; this.R.add(M); if (!this.boss || !this.boss.f.alive) this.boss = M; return M; }
   // where in the line he's meant to be: shields in front, side by side, and the rifles behind
@@ -54,7 +54,7 @@ export class Army {
   // ---------------------------------------------------------------- once a picture
   update(dt) {
     if (!this.S || !this.S.loaded) return; const R = this.R, L = R.L; this.shots.update(dt); if (!this.on && !this.S.list.length) return; dt = Math.min(dt, 0.06); this.t += dt;
-    if (this.on && this.H.on && !R.inside) for (let i = this.due.length - 1; i >= 0; i--) { const q = this.due[i]; if ((q.t -= dt) > 0) continue; if (q.m ? this.machine(q) : this.onFoot(q)) this.due.splice(i, 1); else { q.t = 1.2; if ((q.n = (q.n || 0) + 1) > 7) { if (q.men) for (const k of q.men) this.due.push({ k, t: 1 }); this.due.splice(i, 1); } } break; }
+    if (this.on && this.H.on && !R.inside) for (let i = this.due.length - 1; i >= 0; i--) { const q = this.due[i]; if ((q.t -= dt) > 0) continue; if (q.m ? this.machine(q) : this.onFoot(q)) this.due.splice(i, 1); else { q.t = 1.2; if ((q.n = (q.n || 0) + 1) > 7 && q.m) { for (const k of q.men) this.due.push({ k, t: 1 }); this.due.splice(i, 1); } } break; }
     this.riding(dt); this.floating(); for (let i = this.run.length - 1; i >= 0; i--) { const M = this.run[i]; if (M.quit && M.st !== 'seat') { if (!M.f.alive) this.run.splice(i, 1); else M.update(dt); } }
     // (left miles behind? They run in again, once he's slowed down)
     for (const M of L) if (M.A === this && !M.out && this.H.on && !R.inside) { if (M.d < 40) { M.farT = 0; continue; } if ((M.farT += dt) > 3 && this.H.body.vel.length() < 14 && R.under < 30 && R.spot(12, 18, _p)) { M.farT = 0; M.f.pos.copy(_p); M.f.was.copy(_p); this.S.stand(M.f); this.post(M); M.set('out'); } }
