@@ -1,0 +1,9 @@
+PPaiphoneold 10s OLD visit 1: menu 358; LET'S GO to PLAY 4149 ms, 8 there, worst gap on the way 717; first 3 s: middle 16.7, worst 117
+PPaiphoneold 17s OLD visit 2: menu 295; LET'S GO to PLAY 740 ms, 8 there, worst gap on the way 150; first 3 s: middle 16.7, worst 133
+PPaiphoneold 26s NEW visit 1: menu 338; LET'S GO to PLAY 2869 ms, 8 there, worst gap on the way 700; first 3 s: middle 16.7, worst 117
+PPaiphoneold 32s NEW visit 2: menu 302; LET'S GO to PLAY 808 ms, 8 there, worst gap on the way 150; first 3 s: middle 16.7, worst 117
+PPaiphoneold 43s OLD visit 1: menu 514; LET'S GO to PLAY 3876 ms, 8 there, worst gap on the way 983; first 3 s: middle 16.7, worst 133
+PPaiphoneold 49s OLD visit 2: menu 336; LET'S GO to PLAY 936 ms, 8 there, worst gap on the way 233; first 3 s: middle 16.7, worst 117
+PPaiphoneold 58s NEW visit 1: menu 335; LET'S GO to PLAY 2870 ms, 8 there, worst gap on the way 700; first 3 s: middle 16.7, worst 100
+PPaiphoneold 65s NEW visit 2: menu 312; LET'S GO to PLAY 903 ms, 8 there, worst gap on the way 217; first 3 s: middle 16.7, worst 100
+PPaiphoneold 76s OLD visit 1: menu 526; LET'S GO to PLAY 4862 ms, 8 there, worst gap on the way 867; first 3 s: middle 66.6, worst 267
