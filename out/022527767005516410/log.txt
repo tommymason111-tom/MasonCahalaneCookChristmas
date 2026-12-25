@@ -1,0 +1,81 @@
+pics_sandybay 25s sandybay [89,"14.8"] tier undefined plain 147 169.6 MB
+pics_sandybay 25s 
+16 | 2048x2048 | Object |  | map | mips | 1 | 16 | Mesh+Mesh | 
+14.88 | 2048x1904 | Object |  | map | mips | 1 | 4 | signs+signs | 
+14.84 | 2048x1900 | Object |  | map | mips | 1 | 3 | signs+signs | 
+14.75 | 2048x1888 | Object |  | map | mips | 1 | 7 | signs+signs | 
+8 | 2048x1024 | Canvas |  | map | mips | 1 | 2 | park: street names+park: numbers | 
+7.93 | 2080x2000 | numbers |  | uniform | mips | 1 | 64 | park: trees, near+park: trees | 
+6.41 | 1176x1428 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+6.4 | 1204x1394 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+5.98 | 1092x1436 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+5.2 | 1032x1320 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+4 | 1024x1024 | Canvas |  | map | mips | 2 | 1 | park: the park's gates, signs | 
+4 | 1024x1024 | Canvas |  | map | mips | 1 | 6 | Mesh+Mesh | 
+2 | 1024x512 | Canvas |  | map | mips | 1 | 1 | park: gate signs | 
+2 | 1024x512 | Canvas |  | envMap | mips | 1 | 1 | Mesh | 
+2 | 1024x512 | Canvas |  | map | mips | 1 | 5 | Mesh+Mesh | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 2 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 2 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+1.8 | 714x661 | numbers |  | uniform | - | 1 | 57 | park: gates, from afar+park: the park's gates, from afar | 
+1.52 | 706x565 | Canvas |  | map | mips | 1 | 1 | left wrist: the card | 
+1.22 | 500x640 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+1.22 | 500x640 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+1.22 | 500x640 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+1.05 | 1152x240 | Image |  | uniform | - | 1 | 57 | the sky+park: gates, from afar | 
+1.01 | 936x283 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+1 | 4096x64 | Canvas |  | map | mips | 1 | 1 | park: the far shore | 
+0.97 | 1064x240 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.97 | 1064x240 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.97 | 1064x240 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.85 | 1024x109 | numbers |  | uniform | - | 1 | 4 | park: trees, near+park: trees | 
+0.85 | 1024x109 | numbers |  | uniform | - | 1 | 4 | park: trees, near+park: trees | 
+0.7 | 460x400 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.65 | 1081x157 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.56 | 128x128x9 | numbers |  | uniform | mips | 1 | 354 | park: op-bollard-far+park: op-bollard | 
+0.56 | 512x288 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.44 | 926x125 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.42 | 420x260 | Canvas |  | map | mips | 1 | 1 | left wrist: the time | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car captur | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car ecosport | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car juke | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car bmw | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.3 | 448x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.29 | 240x320 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.29 | 240x320 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.29 | 240x320 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.29 | 240x320 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.29 | 240x320 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.29 | 240x320 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.25 | 256x256 | ImageBitmap |  | uniform | mips | 1 | 29 | park: pc-car-4-far+park: pc-car-2-far | 
+0.25 | 512x128 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.25 | 256x256 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.25 | 256x256 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.25 | 256x256 | ImageBitmap |  | uniform | mips | 1 | 1 | ice | 
+0.25 | 256x256 | Canvas |  | map | mips | 1 | 4 | Mesh+Mesh | 
+0.25 | 600x110 | Canvas |  | map | mips | 1 | 1 | headset cards | 
+0.25 | 256x256 | Canvas |  | uniform | mips | 1 | 1 | Mesh | 
+pics_sandybay 26s PROBLEMS 1 warning sharper: strips could not be checked
