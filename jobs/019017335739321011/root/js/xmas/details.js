@@ -57,7 +57,7 @@ const whole = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const 
 function* printHouse(meshes, room, R) {
   const L = [];
   for (const m of meshes) { const g = m.geometry, mt = m.material; START(); points(m.matrixWorld.elements, 0, 16); whole([mt.color ? mt.color.getHex() : -1, mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0], 0, 2);
-    for (const a of [g.attributes.position, g.attributes.color, g.index]) { whole([a ? a.count : -1], 0, 1); if (!a) continue; const A = a.isInterleavedBufferAttribute ? a.data.array : a.array, go = A instanceof Float32Array ? points : whole, n = A.length; for (let i = 0; i < n; i += 65536) { go(A, i, Math.min(n, i + 65536)); yield 1; } }
+    for (const a of [g.attributes.position, g.attributes.color, g.index]) { whole([a ? a.count : -1], 0, 1); if (!a) continue; const A = a === g.index && g.userData.asBuilt ? g.userData.asBuilt : a.isInterleavedBufferAttribute ? a.data.array : a.array, go = A instanceof Float32Array ? points : whole, n = A.length; for (let i = 0; i < n; i += 65536) { go(A, i, Math.min(n, i + 65536)); yield 1; } }
     L.push(SAID()); }
   const F = [], W = Math.ceil(R.x1 - R.x0); for (const k in R) F.push(R[k]); for (let z = R.z0 + 0.5; z < R.z1; z++) { for (let i = 0; i < W; i++) { const x = R.x0 + 0.5 + i; F.push(room.floorAt ? room.floorAt(x, z) || 0 : 0, room.indoors && room.indoors(x, z) ? 1 : 0); } yield 1; } START(); points(F, 0, F.length); L.push(SAID());
   START(); const all = L.sort().join(); whole(Array.from(all, c => c.charCodeAt(0)), 0, all.length); return meshes.length + '.' + SAID(); }
@@ -98,7 +98,7 @@ export function initDetails(game) {
     const which = 'fin|map ' + D.place + (room.flingLane ? ' fling' : ''), key = which + '|' + (yield* printHouse(meshes, room, R)) + '|' + ver('js/xmas/details_core.js', 'js/xmas/details_find.js', `js/levels/${D.place}.js`); yield 1;
     let got; getData(key).then(r => { got = r || null; }, () => { got = null; }); while (got === undefined && !D.now) yield WAIT;
     D.map = new SurfaceMap(room, R, 0.05, got && got.map && got.map.floor); yield 1;
-    const back = D.mapKept = !!(got && got.map && D.map.putBack(got.map)); D.mapKey = key; if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(meshes); more = true; }
+    const back = D.mapKept = !!(got && got.map && D.map.putBack(got.map)); D.mapKey = key; if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(room.unseen ? meshes.concat(room.unseen) : meshes); more = true; } room.unseen = null; for (const m of meshes) delete m.geometry.userData.asBuilt;      // (unseen: the plainer tree the real-needled one stands in place of, and asBuilt: what it was joined to with it still in, so it's the same house as ever: levels/stand.js)
     D.keepMap = () => { if (more) keepData(key, which, { map: D.map.toKeep(), finds }); more = false; };
     const bb = new THREE.Box3();
     for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); }      // (the pickups: nothing's put in, on or under them)

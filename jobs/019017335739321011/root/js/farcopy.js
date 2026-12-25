@@ -34,7 +34,7 @@ export class Far {
     try { const u = URL.createObjectURL(new Blob([WORK(import.meta.resolve('meshoptimizer/simplifier'))], { type: 'text/javascript' })); this.worker = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 10000); } catch (e) { return false; }
     this.worker.onerror = () => this.stop(); this.worker.onmessage = (e) => this.got(e.data);
     const W = this.scene.userData.walls, walls = new Set(W ? W.srcs.map(s => s.o) : []), L = this.raw = []; this.list = []; this.same = new Map();      // (what counts as a wall for hiding things behind stays as it is: occlude.js)
-    this.scene.traverse(o => { const g = o.geometry; if (!o.isMesh || o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh || !g || /^park/.test(o.name) || o.userData.live || walls.has(o) || g.groups.length || g.drawRange.count !== Infinity || Object.keys(g.morphAttributes).length || g.isInstancedBufferGeometry) return;
+    this.scene.traverse(o => { const g = o.geometry; if (!o.isMesh || o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh || !g || /^park/.test(o.name) || o.userData.live || walls.has(o) || g.groups.length || (g.drawRange.count !== Infinity && !g.userData.short) || Object.keys(g.morphAttributes).length || g.isInstancedBufferGeometry) return;
       const P = g.attributes.position, A = Object.values(g.attributes), n = P ? (g.index ? g.index.count : P.count) / 3 : 0; if (n < BIG || !o.parent || !plain(P) || (g.index ? !g.index.array : !A.every(plain))) return; for (let p = o; p; p = p.parent) if (/^park/.test(p.name)) return;
       L.push({ o, near: g, far: null, n, size: o.matrixWorld.getMaxScaleOnAxis(), off: o.parent === this.scene ? 1 : 3 }); }); return true;
   }
