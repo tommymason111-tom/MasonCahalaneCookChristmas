@@ -1,2 +1,52 @@
 d_hand3 18s console sharper: strips could not be checked
 d_hand3 18s console sharper: strips could not be checked
+d_hand3 37s up {"state":"here","ms":19682,"worst":45.5,"over40":1,"head":1.62}
+d_hand3 38s gandt 0 glass | Get the big round gin glass | took
+d_hand3 39s gandt 0 glass | Stand it on the black mat | stood
+d_hand3 39s gandt 1 ice | Lift the lid off the ice | opened
+d_hand3 40s gandt 1 ice | Pick up the ice scoop | took
+d_hand3 52s gandt 1 ice | Push the scoop into the ice | scooped 7
+d_hand3 53s gandt 1 ice | Tip it into the glass | tipped 3,3
+d_hand3 54s gandt 1 ice | Tip it into the glass | tipped 0,7
+d_hand3 54s gandt 2 optic | Pick up the glass | took
+d_hand3 56s gandt 2 optic | Push it up under the gin | measured
+d_hand3 57s gandt 3 pour |  | waiting
+d_hand3 57s gandt 3 pour | Open the tall fridge | opened
+d_hand3 58s gandt 3 pour | Pick up the tonic water | took
+d_hand3 58s gandt 3 pour | Take the top off | popped by tipping
+d_hand3 59s gandt 3 pour | Keep pouring... | half 0.51
+d_hand3 60s gandt 3 pour | Keep pouring... | poured
+d_hand3 60s gandt 4 drop |  | waiting
+d_hand3 61s gandt 4 drop | Put the tonic water down first | let go left
+d_hand3 61s gandt 4 drop | Pick up a slice of lemon | took
+d_hand3 62s gandt 4 drop | Drop it on the top | dropped
+d_hand3 62s gandt 5 stir | Pick up the long spoon | took
+d_hand3 64s gandt 5 stir | Put the spoon in the glass | stirred 0.93
+d_hand3 64s gandt 5 stir | Stir: round and round | stirred 0.00
+d_hand3 65s gandt 6  | There you are: a gin and tonic! | took
+d_hand3 65s gandt MADE {"M":false,"done":1,"held":["barDrink_stem",null],"full":0.83,"on":["lemonslice"],"cubes":7,"worst":24.2,"over40":0,"avg":5.9,"frames":1150}
+d_hand3 68s shirley 0 glass | Get a tall glass | took
+d_hand3 68s shirley 0 glass | Stand it on the black mat | stood
+d_hand3 69s shirley 1 ice | Lift the lid off the ice | opened
+d_hand3 69s shirley 1 ice | Pick up the ice scoop | took
+d_hand3 70s shirley 1 ice | Push the scoop into the ice | scooped 7
+d_hand3 71s shirley 1 ice | Tip it into the glass | tipped 3,3
+d_hand3 72s shirley 1 ice | Tip it into the glass | tipped 0,7
+d_hand3 73s shirley 2 pour | Pick up the grenadine (the red syrup) | took
+d_hand3 74s shirley 2 pour | Tip it over the glass | half 0.50
+d_hand3 75s shirley 2 pour | Keep pouring... | poured
+d_hand3 75s shirley 3 pour |  | waiting
+d_hand3 76s shirley 3 pour | Open the tall fridge | opened
+d_hand3 76s shirley 3 pour | Pick up the ginger ale | took
+d_hand3 77s shirley 3 pour | Take the top off | popped by tipping
+d_hand3 77s shirley 3 pour | Keep pouring... | half 0.51
+d_hand3 78s shirley 3 pour | Keep pouring... | poured
+d_hand3 78s shirley 4 stir |  | waiting
+d_hand3 78s shirley 4 stir | Put the ginger ale down first | let go left
+d_hand3 78s shirley 4 stir | Pick up the long spoon | took
+d_hand3 80s shirley 4 stir | Put the spoon in the glass | stirred 0.92
+d_hand3 80s shirley 4 stir | Stir: round and round | stirred 0.00
+d_hand3 80s shirley 5 drop |  | waiting
+d_hand3 80s shirley 5 drop | Put the long spoon down first | let go left
+d_hand3 81s shirley 5 drop | Pick up a slice of lime | took
+d_hand3 82s shirley 5 drop | Put it on the edge of the glass | dropped
