@@ -5,3 +5,13 @@ b0iphone 26s living_b 2327
 b0iphone 29s kitchen_a 2762
 b0iphone 31s kitchen_b 2438
 b0iphone 33s dining_a 1879
+b0iphone 37s dining_b 3256
+b0iphone 39s hall 2705
+b0iphone 42s inner 2874
+b0iphone 44s bath 1479
+b0iphone 46s spare 2199
+b0iphone 48s nan 2094
+b0iphone 50s study 2013
+b0iphone 52s util 1631
+b0iphone 54s garden_room 1555
+b0iphone 54s PROBLEMS 1 warning sharper: strips could not be checked
