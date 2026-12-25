@@ -749,7 +749,7 @@ function restartInPlace() { if (fight) fight.stop(true); if (pool) pool.stop(tru
   for (const it of items.items.slice()) if (!it.heldBy) items.remove(it); items.respawnQueue.length = 0; spreadFood();
   // everyone: on their feet, back about the house
   seatClaims.clear(); const sp = []; for (const L of [(inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5), roomy]) for (const s of L) if (Math.hypot(room.start.x - s.x, room.start.z - s.y) > 1.2 && sp.every(o => Math.hypot(o.x - s.x, o.y - s.y) > 0.9)) sp.push(s);
-  const met = []; let n = 0; for (const c of cast) { const g = greetSpot(c.id, met); if (g) { met.push(g); onFeet(c, g.x, g.y, g.yaw); continue; }
+  const met = []; let n = 0; drawLots(); for (const c of cast) { const g = greetSpot(c.id, met); if (g) { met.push(g); onFeet(c, g.x, g.y, g.yaw); continue; }
     while (n < sp.length && met.some(o => Math.hypot(o.x - sp[n].x, o.y - sp[n].y) < 0.9)) n++;
     const s = sp[n % Math.max(1, sp.length)] || { x: room.start.x + n * 0.6, y: room.start.z - 2 }; n++; onFeet(c, s.x, s.y, Math.random() * 6); }
   sitter.seat = null; sitter.t = 30 + Math.random() * 25; if (teddy) { teddy.carriedBy = null; teddy.searching = null; teddy.freeLisa(); const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
@@ -1022,8 +1022,10 @@ function greetSpots() { if (greetL) return greetL; const st = room.start, f = (x
   for (const s of [...roomy, ...inside]) { const dx = s.x - st.x, dz = s.y - st.z, d = Math.hypot(dx, dz); if (d < 2.6 || d > 9.5) continue; const a = Math.atan2(dx * fz - dz * fx, dx * fx + dz * fz); if (Math.abs(a) > 0.6) continue; const y = f(s.x, s.y);
     if (lineBlocked(_ge, _gp.set(s.x, y + 1.5, s.y)) || lineBlocked(_ge, _gp.set(s.x, y + 1.05, s.y))) continue; L.push({ x: s.x, y: s.y, a, d, yaw: Math.atan2(-dx, -dz) }); }
   return greetL = L; }
-function greetSpot(id, had) { if (SEL.mode === 'fling' || (SEL.mode === 'hangry' && id === 'joan') || had.length >= GREET) return null;
-  let b = null, bs = 1e9; for (const s of greetSpots()) { if (had.some(g => Math.hypot(g.x - s.x, g.y - s.y) < 0.95 || Math.abs(g.a - s.a) < 0.09)) continue; const v = (had.length ? 0 : Math.abs(s.a) * 6) + Math.abs(s.d - 4.5) * 0.35 + (s.d < 4 && Math.abs(s.a) < 0.1 ? 1.5 : 0) + Math.random() * 0.9; if (v < bs) { bs = v; b = s; } }
+// (a different three each time)
+let greeters = null; const drawLots = () => { greeters = FAMILY_IDS.filter(id => id !== ME && !(SEL.mode === 'hangry' && id === 'joan')).map(id => [Math.random(), id]).sort((a, b) => a[0] - b[0]).slice(0, GREET).map(x => x[1]); };
+function greetSpot(id, had) { if (SEL.mode === 'fling') return null; if (!greeters) drawLots(); if (!greeters.includes(id)) return null;
+  let b = null, bs = 1e9; for (const s of greetSpots()) { if (had.some(g => Math.hypot(g.x - s.x, g.y - s.y) < 0.95 || Math.abs(g.a - s.a) < 0.09) || (s.d < 3.6 && Math.abs(s.a) < 0.12)) continue; const v = (had.length ? 0 : Math.abs(s.a) * 6) + Math.abs(s.d - 4.5) * 0.35 + Math.random() * 0.9; if (v < bs) { bs = v; b = s; } }
   return b; }
 const greeted = [];
 const stage = new THREE.Scene();
