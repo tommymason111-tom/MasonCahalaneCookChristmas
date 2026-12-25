@@ -1,0 +1,41 @@
+cdA 10s pic start
+cdA 12s start: 4 cards pointed at, []
+cdA 13s pic start_play
+cdA 14s help > how (right)
+cdA 14s pic how
+cdA 16s pic how3
+cdA 17s 0 > start (left)
+cdA 18s comfort > comfort (right)
+cdA 22s comfort: 12 cards pointed at, []
+cdA 23s pic comfort
+cdA 24s 11 > start (right)
+cdA 25s play > who (left)
+cdA 29s who: 10 cards pointed at, []
+cdA 30s pic who
+cdA 31s back > start (right)
+cdA 32s play > who (right)
+cdA 33s joan > house (right)
+cdA 34s house: 3 cards pointed at, []
+cdA 35s pic house
+cdA 36s tewkes > what (right)
+cdA 37s what: 4 cards pointed at, [[0,"hangry","off"]]
+cdA 37s pic what_nan
+cdA 38s back > house (right)
+cdA 39s back > who (right)
+cdA 40s tommy > house (right)
+cdA 41s sandybay > what (right)
+cdA 43s what: 5 cards pointed at, []
+cdA 44s pic what
+cdA 45s back > house (right)
+cdA 46s back > who (right)
+cdA 46s back > start (right)
+cdA 47s test > house (right)
+cdA 48s back > start (right)
+cdA 49s play > who (right)
+cdA 50s tommy > house (right)
+cdA 51s sandybay > what (right)
+cdA 53s pic lights1
+cdA 58s in: [false,true]
+cdA 58s ALL CARDS RIGHT
+cdA 58s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
