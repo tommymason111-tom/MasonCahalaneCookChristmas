@@ -1,3 +1,0 @@
-y_karen 92s dust [[0.4,"spin",0.4,"idle","",0,0,""],[0.9,"spin",0.9,"idle","",0,0,""],[1.5,"spin",1.5,"idle","",0,0,""],[2.2,"spin",2.2,"walk","",0,0,""],[3.2,"spin",3.2,"walk","",0,0,""]]
-y_karen 92s dust {"took":4.5,"left":[0,0],"shown":0,"after":[["paul","recover",true,"none",false,false]]}
-y_karen 92s no errors
