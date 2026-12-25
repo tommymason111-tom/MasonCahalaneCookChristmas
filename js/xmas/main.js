@@ -59,7 +59,7 @@ import * as blackbox from './blackbox.js';      // (where it had got to, if it e
 import { inStrips, picInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor } from '../early.js';
-import { step, still, whenStill, another, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, still, whenStill, another, feed, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
@@ -257,11 +257,11 @@ const asked = new WeakSet(), names = () => { let left = false; const t0 = perfor
 async function shadersFor(top) {
   if (!waiting() || !renderer.xr.isPresenting) return renderer.compileAsync(top, camera, scene);
   for (const o of top.children.slice().flatMap(kindsIn(new Set()))) { if (W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); }
-  for (let i = 0; i < 400 && await names(); i++) await another();
+  for (let i = 0; i < 400 && names(); i++) await feed();
 }
 // (THE CHIP STARTS NOW, on a headset's first house: the walls and what's stood in the rooms have the shaders they'll keep, so they're built while the food, the family's things and
 // the rest are still being made. It used to sit there with nothing to do till the whole house was finished, and then have all hundred and fifty of them to get through. After the shadows are switched on, just above: that's in every one)
-let warming = false; const AHEADSH = !AHEAD || !W.settled ? null : (async () => { const each = kindsIn(new Set()); try { while (!warming && !W.dead) { for (const o of bits(scene).flatMap(each)) { if (warming || W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); if (names()) await another(); } await another(); await sleep(30); } } catch (e) { if (!W.dead) console.warn('ahead: shaders', e); } })();
+let warming = false; const AHEADSH = !AHEAD || !W.settled ? null : (async () => { const each = kindsIn(new Set()); try { while (!warming && !W.dead) { for (const o of bits(scene).flatMap(each)) { if (warming || W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); if (names()) await feed(); } await another(); await sleep(30); } } catch (e) { if (!W.dead) console.warn('ahead: shaders', e); } })();
 room.camera = camera;
 room.start = room.start || { x: 0, z: 0, yaw: 0 };
 
@@ -807,7 +807,7 @@ function gameOver(title, lines, info) {
 // shadow shaders too), so nothing stops to build or upload on first sight once you're playing
 // (draws whatever's in the house and hasn't been drawn yet, a little at a time, everything in it whether it's in view or not.
 //  A little: by how much there is to send, so one big thing never brings five more with it)
-const restChip = () => (waiting() ? another() : step());      // (behind the headset's hallway)
+const restChip = () => (waiting() ? feed() : step());      // (behind the headset's hallway)
 const drawnAside = new WeakSet(), drawBytes = (g) => { let n = g.index && g.index.array ? g.index.array.byteLength : 0; for (const k in g.attributes) { const A = g.attributes[k], a = A.array || (A.data && A.data.array); if (a) n += a.byteLength; } return n; }, sizeOf = (o) => { let n = 0; o.traverse(x => { if (x.geometry) n += drawBytes(x.geometry); }); return n; };
 // (a shape goes to the chip the first time it's drawn, every list of numbers it's got in one go: nine megabytes for some. So they're shown to it first, as many at a time as a picture has room for, on something
 // that isn't drawn, and when it is they're there already)
@@ -898,7 +898,7 @@ PM('light'); const lightCome = () => lit.dress(scene, step).then(() => W.dead ? 
 PM('warmup');
 async function warmUp(again = false) {
   warming = true; if (window.__early) window.__early.push(renderer.info.programs.length); await AHEADSH;
-  let aside = null; const yieldF = async () => { if (hid()) return restChip(); if (AHEAD && W.early) return another(); await nextFrame(); await step(); }, long = () => (hid() ? SLICE() : W.early ? 14 : 30);
+  let aside = null; const yieldF = async () => { if (hid()) return restChip(); if (AHEAD && W.early) return feed(); await nextFrame(); await step(); }, long = () => (hid() ? SLICE() : W.early ? 14 : 30);
   const warmDraw = (fn) => (!first || renderer.xr.isPresenting ? into(aside || (aside = asideTarget()), fn) : fn());
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, again && look.rich ? { was: look.rich, yieldF } : { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
@@ -924,7 +924,7 @@ async function warmUp(again = false) {
   // not, so each batch's shapes go up to the graphics chip and every way of drawing it is ready (the sun's shadow too), a
   // frame for the loading screen between batches, instead of all of it at once in the first frame)
   // (and what each shader calls its bits: asked the first time it's drawn, otherwise, and a big batch could ask for a dozen in the one picture)
-  if (AHEAD) try { for (let i = 0; i < 400 && await names(); i++) await another(); } catch (e) { if (W.dead) throw e; console.warn('warm: names', e); }
+  if (AHEAD) try { for (let i = 0; i < 400 && names(); i++) await feed(); } catch (e) { if (W.dead) throw e; console.warn('warm: names', e); }
   PM('warm-geo'); await drawAside(warmDraw, long, yieldF);
   PM('warm-frame'); if (first && !renderer.xr.isPresenting) try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
   if (aside) aside.dispose();

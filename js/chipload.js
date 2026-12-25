@@ -7,6 +7,7 @@
 //   countOn(gl)       starts counting what goes through this one
 //   setCap(fn)        fn() says how much is enough for one picture ({ sh: shaders, mb: megabytes }), or null: as much as you like
 //   full()            has it had enough?
+//   fullOf()          ... of what? 'sh' or 'mb'
 //   sent()            has it been handed anything since the last picture?
 //   wasSent()         was anything handed over between the last two pictures (or is a shader still being made)?
 //   nextPicture()     (main.js's loop, once a picture)
@@ -27,6 +28,8 @@ export const chipBegun = (p) => { sh++; since = 0; if (cap) out.push({ p, n: 0 }
 export const piece = (n) => { const c = cap && cap(); return c && c.apart ? Math.min(n, Math.max(0.06, c.mb) * 1048576) : n; };
 export const sent = () => sh > 0 || mb > 0.05;
 export function full() { if (!cap || (!sh && !mb)) return false; const c = cap(); return !!c && (sh >= c.sh || mb >= c.mb); }
+// (how it's had enough. 'sh': shaders. 'mb': pictures and shapes. false: it hasn't)
+export function fullOf() { if (!full()) return false; const c = cap(); return sh >= c.sh ? 'sh' : 'mb'; }
 export function countOn(gl) { gl0 = gl; out = [];
   const on = (k, f) => { const real = gl[k]; if (!real) return; gl[k] = function (...a) { n++; f(a); return real.apply(gl, a); }; };
   const size = (s, w, h) => (s ? s.byteLength || (s.width ? s.width * s.height * 4 : 0) : w * h * 4 || 0) / 1048576;
