@@ -1,0 +1,50 @@
+fn_d 11s console sharper: strips could not be checked
+fn_d 13s console sharper: strips could not be checked
+fn_d 18s up {"state":"here","ms":7250,"worst":13,"over40":0,"head":1.62}
+fn_d 19s mulledwine 0 glass | Get a glass mug | took
+fn_d 19s mulledwine 0 glass | Stand it on the brown mat | stood
+fn_d 19s mulledwine 0 glass | Stand it on the brown mat | waiting
+fn_d 20s mulledwine 1 pour |  | waiting
+fn_d 20s mulledwine 1 pour | Pick up the red wine | took
+fn_d 20s mulledwine 1 pour | Pull the cork out | top off by hand
+fn_d 21s mulledwine 1 pour | Tip it over the steel milk jug | half 0.50
+fn_d 22s mulledwine 1 pour | Keep pouring... | poured
+fn_d 22s mulledwine 2 steam |  | waiting
+fn_d 22s mulledwine 2 steam | Pick up the steel milk jug | took
+fn_d 22s mulledwine 2 steam | Hold it up to the thin steam pipe | up to the pipe
+fn_d 23s mulledwine 2 steam | Turn the steam tap | turned
+fn_d 23s mulledwine 2 steam | Turn the steam tap | turned
+fn_d 23s mulledwine 2 steam | Turn the steam tap | turned
+fn_d 23s mulledwine 2 steam | Turn the steam tap | turned
+fn_d 23s mulledwine 2 steam | Turn the steam tap | turned
+fn_d 23s mulledwine 2 steam | Turn the steam tap | turned
+fn_d 23s mulledwine 2 steam | Turn the steam tap | turned
+fn_d 23s STUCK {"n":0,"k":0,"held":["pot","redwine"],"at":[4.107,1.425,-7.578],"aim":[null,null],"P":{"it":true,"pos":[-264,1.12,65.95]}}
+fn_d 23s mulledwine MADE {"M":true,"done":0,"held":["bar_w41","bar_w36"],"full":null,"on":null,"cubes":0,"worst":13.4,"over40":0,"avg":3.1,"frames":596}
+fn_d 25s gandt 0 glass | Get the big round gin glass | took
+fn_d 25s gandt 0 glass | Stand it on the black mat | stood
+fn_d 26s gandt 1 ice | Lift the lid off the ice | opened
+fn_d 26s gandt 1 ice | Pick up the ice scoop | took
+fn_d 27s gandt 1 ice | Push the scoop into the ice | scooped 7
+fn_d 27s gandt 1 ice | Tip it into the glass | tipped 3,3
+fn_d 28s gandt 1 ice | Tip it into the glass | tipped 0,7
+fn_d 28s gandt 2 optic | Pick up the glass | took
+fn_d 29s gandt 2 optic | Push it up under the gin | measured
+fn_d 29s gandt 3 pour |  | waiting
+fn_d 30s gandt 3 pour | Open the tall fridge | opened
+fn_d 30s gandt 3 pour | Pick up the tonic water | took
+fn_d 30s gandt 3 pour | Take the top off | popped by tipping
+fn_d 31s gandt 3 pour | Keep pouring... | half 0.51
+fn_d 31s gandt 3 pour | Keep pouring... | poured
+fn_d 31s gandt 4 drop |  | waiting
+fn_d 31s gandt 4 drop | Put something down first | let go
+fn_d 32s gandt 4 drop | Pick up a slice of lemon | took
+fn_d 32s gandt 4 drop | Drop it on the top | dropped
+fn_d 32s gandt 5 stir | Pick up the long spoon | took
+fn_d 33s gandt 5 stir | Put the spoon in the glass | stirred 0.92
+fn_d 33s gandt 5 stir | Stir: round and round | stirred 0.00
+fn_d 34s gandt 6  | There you are: a gin and tonic! | took
+fn_d 34s gandt MADE {"M":false,"done":1,"held":["barDrink_stem",null],"full":0.83,"on":["lemonslice"],"cubes":7,"worst":8.8,"over40":0,"avg":2.6,"frames":1150}
+fn_d 34s PROBLEMS 4 warning sharper: strips could not be checked
+   mulledwine stuck: Turn the steam tap / turned
+   mulledwine not finished
