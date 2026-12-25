@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import { Kit, brickTex, windyMerge, windyFlush } from './kit.js';
-import { Sky } from 'three/addons/objects/Sky.js';
+import * as skypic from '../skypic.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
 import { mould } from './frame.js';
 import { photoSlot } from '../portraits.js';
@@ -192,14 +192,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   // ======================================================== SKY, SUN, THE WIDER WORLD
   const SUN_DIR = new THREE.Vector3(-0.62, 0.4, -0.68).normalize();      // a low winter sun in the south-west, over the back gardens
   const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
-  const sky = new Sky(); sky.scale.setScalar(30); sky.renderOrder = -100; sky.frustumCulled = false;
-  Object.assign(sky.material.uniforms.turbidity, { value: 3.2 }); sky.material.uniforms.rayleigh.value = 1.6;
-  sky.material.uniforms.mieCoefficient.value = 0.004; sky.material.uniforms.mieDirectionalG.value = 0.85; sky.material.uniforms.sunPosition.value.copy(SUN_DIR);
-  sky.material.fragmentShader = sky.material.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= 0.4;\n#include <tonemapping_fragment>');
-  skyRig.add(sky); await step();
-  const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, PI * 2, 0, PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false }));
-  await step();
-  clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
+  const sky = skypic.dome(); skyRig.add(sky); await step();      // (one picture: the sky, its clouds and the sun)
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
   const ground = k.floor(-70, -70, 70, 70, surf('frost', 2.2, TX.frostGrassTex), -0.004, 2.2);
 
@@ -280,7 +273,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   // the textured walls, roofs and fences: merged by material in 24m blocks (kit.js made 8m ones)
-  { const groups = new Map(), c = new THREE.Vector3(), skip = new Set([sky, clouds, ground]);
+  { const groups = new Map(), c = new THREE.Vector3(), skip = new Set([sky, ground]);
     scene.updateMatrixWorld(true);
     for (const o of [...scene.children]) { if (!o.isMesh || o.isInstancedMesh || skip.has(o) || o.userData.sign || o.userData.tv || o.userData.keep || interiorMeshes.has(o) || Array.isArray(o.material) || o.material === vcLambert || o.material === PAINTED() || !o.geometry.attributes.uv || o.geometry.morphAttributes.position) continue;
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); c.copy(o.geometry.boundingBox.getCenter(new THREE.Vector3())).applyMatrix4(o.matrixWorld);
@@ -292,15 +285,13 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   // who casts the sun's shadow: the outside of things (walls, roofs, fences, trees, cars, people), not the furniture under the roof, floors, glass or signs
   const NOSHADOW = new Set([laceMat, glassMat, H.blindMat, H.doorMat]);
-  scene.traverse(o => { if (!o.isMesh || o === sky || o === clouds) return; o.receiveShadow = true;
+  scene.traverse(o => { if (!o.isMesh || o === sky) return; o.receiveShadow = true;
     const m = o.material, inside = interiorMeshes.has(o) || NOSHADOW.has(m) || o.userData.sign || o.userData.tv || m.polygonOffset || (m.side === THREE.DoubleSide && m.emissive && m.emissive.getHex() === 0x403e38);
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, away = bb.min.z > 24 || bb.min.x > 22 || bb.max.x < -22 || bb.max.z < -24;
     o.castShadow = !inside && !away && !m.transparent && !(m.isMeshBasicMaterial && !m.map); });
   ground.castShadow = false; ground.receiveShadow = true;
-  scene.fog = new THREE.Fog(0xd4dae2, 30, 75);
-  { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunGlowTex(), color: 0xffe8c8, transparent: true, depthWrite: false, fog: false }));
-    sp.position.copy(SUN_DIR).multiplyScalar(28); sp.scale.setScalar(8); sp.renderOrder = -97; sp.frustumCulled = false; skyRig.add(sp);
-    room.skyRefs = { sky, sunSprite: sp, clouds }; }
+  scene.fog = new THREE.Fog(skypic.HAZE, 30, 75);
+  room.skyRefs = { sky, clouds: sky }; room.sharpen = (r, o) => skypic.sharpen(r, o);
   await step();
   room.indoors = (x, z) => RECTS.some(([, x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1) || G.indoors(x, z);
   // SIGNS BY DISTANCE: a small sign is only drawn within the distance it could be read from (about 28 times the size of its
@@ -434,16 +425,4 @@ function skyGlassTex() {
   const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#9ab4cc'); gr.addColorStop(0.45, '#4a5a6a'); gr.addColorStop(1, '#2a3038'); g.fillStyle = gr; g.fillRect(0, 0, 64, 128);
   g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.moveTo(0, 30); g.lineTo(64, 0); g.lineTo(64, 20); g.lineTo(0, 50); g.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-function sunGlowTex() {
-  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(255,255,245,1)'); gr.addColorStop(0.14, 'rgba(255,245,215,1)'); gr.addColorStop(0.35, 'rgba(255,225,170,0.4)'); gr.addColorStop(1, 'rgba(255,225,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-// thin high winter cloud (a few streaks of cirrus and low grey-white puffs toward the horizon)
-function cloudTex() {
-  const W = 512, H = 128, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 70; i++) { const x = r() * W, y = H * (0.35 + r() * 0.55), w = 30 + r() * 90, h = 4 + r() * 10 * (y / H); const gr = g.createRadialGradient(x, y, 0, x, y, w); gr.addColorStop(0, `rgba(255,252,248,${0.25 + r() * 0.35})`); gr.addColorStop(1, 'rgba(255,252,248,0)'); g.fillStyle = gr; for (const at of [x - W, x, x + W]) { g.save(); g.translate(at, y); g.scale(1, h / w); g.beginPath(); g.arc(0, 0, w, 0, 7); g.fill(); g.restore(); } }      // (the strip goes all the way round the sky: a cloud over its end carries on at the start)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
 }
