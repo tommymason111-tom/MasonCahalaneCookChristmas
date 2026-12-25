@@ -22,6 +22,7 @@ const PAGES = [
   ['selfie', '📸', 'The phone', "It takes real pictures, and keeps them till the page is refreshed.", ROAM + 'pick up the phone on the little pink stand in the living room.'],
   ['scooter', '🛵', 'The souped-up scooter', 'Faster than any car in the park.', "Sandy Bay, Free Roam: ride one of the scooters with flames down the side, near Nan's or outside the clubhouse."],
   ['plug', '🛁', 'The great big plug', 'Out goes all the water, and somebody pops up to say hello.', 'Sandy Bay: pull the plug at the bottom of the swimming pool.'],
+  ['headset', '🥽', "Tommy's headset", "It's Christmas Day in there as well. And in there, on the same chair...", ROAM + "put on the headset with the tape on it. Sandy Bay: the chair by the living room door. Tewkes Road: the wicker chair by the tree."],
   ['stars', '⭐', 'Max and Archie', 'Two bright stars, still keeping an eye on everybody.', 'Go outside and look up at the sky for a little while. Some days they come out.'],
   ['dream', '💭', 'The weird dream', "Nobody else remembers a thing about it.", "Sandy Bay, Free Roam: drive off in a car that isn't the family's.", true],
 ].map(([id, icon, name, what, how, extra]) => ({ id, icon, name, what, how, extra: !!extra }));

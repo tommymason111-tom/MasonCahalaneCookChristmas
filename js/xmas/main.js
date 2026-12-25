@@ -976,6 +976,7 @@ function windTick(dt) {
   _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
 }
 function frame(simDt) {
+  if (extras && extras.inside) return extras.inside.frame(simDt, paused || held);      // (Tommy's headset: the house is asleep while it's on you. extras/headset.js)
   const dt0 = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1), pace = extras ? extras.pace : 1, dt = pace === 1 ? dt0 : Math.min(0.06, dt0 * pace);      // (developer mode's slow motion; the dream's. pace: a sugar rush, everything going faster but the clock on it, and you in a headset: extras/sugar.js)
   if (!(paused || held) || simDt != null) band.update(dt0); carols.update();
   const xr = renderer.xr.isPresenting;
