@@ -10,21 +10,21 @@ import { addHoldSpecs } from '../hold.js';
 import * as things from '../things.js';
 import { step } from '../pace.js';
 
-const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], nY = [0, -1, 0], nZ = [0, 0, -1], H = Math.PI / 2;
+const X = [1, 0, 0], nX = [-1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], nY = [0, -1, 0], nZ = [0, 0, -1], H = Math.PI / 2;
 // ---------------------------------------------------------------- food and drink, and what people hand you
 // type: [its models (more than one: they come in all of them), how it's turned or sized, how it sits in a hand (w, h, d: its size)]
 const CELEB = ['cel-galaxy', 'cel-bounty', 'cel-twix', 'cel-maltesers', 'cel-mars', 'cel-milkyway', 'cel-snickers'];
 const can = (w, h) => ({ axis: nY, up: Z, at: [0, 0, 0], r: Math.min(0.036, w / 2) }), low = (r, f = -0.18) => (w, h) => ({ axis: nY, up: Z, at: [0, h * f, 0], r });
 const FOOD = {
   mincepie: [['mincepie'], {}, (w, h) => ({ rest: [0, -h / 2, w * 0.38], fwd: nZ })], sprout: [['sprout'], {}, (w) => ({ r: w / 2 })], roastie: [['roastie'], {}, (w, h, d) => ({ r: Math.min(0.034, (h + d) / 4) })],
-  pudding: [['pudding'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: nZ })], turkeyleg: [['turkeyleg'], {}, (w) => ({ axis: X, up: Y, at: [-w * 0.36, 0, 0], r: 0.011 })],
-  pigblanket: [['pigblanket'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: X })], sausageroll: [['sausageroll'], { k: 0.9 }, (w, h) => ({ rest: [0, -h / 2, 0], fwd: X })],
+  pudding: [['pudding'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: nZ })], turkeyleg: [['turkeyleg'], {}, (w, h) => ({ axis: nX, up: Z, at: [-w * 0.35, -h * 0.28, 0], r: 0.0115 })],
+  pigblanket: [['pigblanket'], {}, (w, h) => ({ cradle: h / 2, axis: X, up: Y, at: [0, 0, 0] })], sausageroll: [['sausageroll'], { k: 0.9 }, (w, h) => ({ cradle: h / 2, axis: X, up: Y, at: [0, 0, 0] })],
   qstreet: [['qstreet'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: X })], celebration: [CELEB, {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: X })],
   choc: [['choc'], { k: 0.8 }, (w, h, d) => ({ axis: X, up: Y, at: [w * 0.24, 0, 0], r: 0.018 })], cracker: [['cracker'], {}, (w) => ({ axis: X, up: Y, at: [w * 0.2, 0, 0], r: 0.018 })],
   prosecco: [['prosecco'], {}, (w, h) => ({ axis: nY, up: Z, at: [0, -h * 0.24, 0], r: 0.007 })], sherry: [['sherry'], {}, (w, h) => ({ axis: nY, up: Z, at: [0, -h * 0.26, 0], r: 0.007 })],
   baileys: [['baileys'], {}, low(0.036)], beer: [['corona'], {}, low(0.031)], j20: [['j2o-orange', 'j2o-berry'], {}, low(0.031)], lemonade: [['schweppes'], {}, low(0.031)], cokezero: [['cokezero'], {}, can], beercan: [['stella'], {}, can],
-  fvphone: [['phone-red'], {}, (w, h) => ({ rest: [0, -h * 0.36, 0], fwd: nZ })], fvcam: [['phone-cam'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: nZ })], fvpad: [['switch'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: nZ })],
-  fvremote: [['sky'], {}, (w, h, d) => ({ rest: [0, -h / 2, d * 0.18], fwd: nZ })], fvlead: [['lead'], {}, (w, h) => ({ axis: X, up: Y, at: [0, h * 0.4, 0], r: 0.013 })],
+  fvphone: [['phone-red'], {}, (w, h, d) => ({ card: Math.min(d, 0.01), at: [w / 2, -h * 0.12, 0] })], fvcam: [['phone-cam'], {}, (w, h, d) => ({ card: Math.min(d, 0.012), at: [w / 2, 0, 0] })], fvpad: [['switch'], {}, (w, h, d) => ({ card: 0.02, at: [w / 2, -h * 0.05, 0] })],
+  fvremote: [['sky'], {}, (w, h, d) => ({ lay: w, axis: Z, up: Y, at: [0, 0, d * 0.16] })], fvlead: [['lead'], {}, (w, h) => ({ axis: X, up: Y, at: [0, h * 0.4, 0], r: 0.013 })],
   apple: [['apple-red'], { k: 0.9 }, (w) => ({ r: w / 2 })], orange: [['satsuma'], { k: 1.2 }, (w) => ({ r: w / 2 })], banana: [['banana'], { k: 0.65, turn: [-H, 0, 0] }, (w) => ({ axis: X, up: Y, at: [0, 0, 0], r: 0.012 })], coffee: [['mug'], {}, null], glass: [['glass'], {}, null],
 };
 export const kindsOf = (type) => { const f = FOOD[type]; return f && f[0].every(id => things.has(id)) ? f[0].length : 1; };

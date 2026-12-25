@@ -129,7 +129,7 @@ export class Menus {
     if (s && s.next(hot, send)) return; for (const id of ['start', 'who', 'house', 'what']) if (id !== this.cur && this.scr[id].next(-1, send)) return;
   }
   // the next screens, painted while there's nothing else to do: a card's worth each picture
-  ahead() { if (!this.made) return; for (const id of ['start', 'who', 'house', 'what']) { const s = this.scr[id]; if (!s.done) { s.work(); return; } } }
+  ahead() { if (!this.made) return; for (const id of ['start', 'who', 'house', 'what']) { const s = this.scr[id]; if (!s.done) { const t = performance.now(); while (!s.work() && performance.now() - t < 2); return; } } }
   update(dt) {
     if (!this.on || !this.cur) { this.ahead(); this.renew(dt, -1); this.pt.hide(); this.poses = {}; return; } this.t += dt;
     const S = this.scr[this.cur], P = this.cur === 'comfort' ? this.comf : this.cur === 'book' ? this.book : null, H = this.cur === 'how' ? this.how : null, things = S ? S.things : P ? P.things : H.things, r = this.pt.update(things); this.poses = this.pt.poses; if (r.hot >= 0) V.shine(this.pt.at.x, this.pt.at.y);

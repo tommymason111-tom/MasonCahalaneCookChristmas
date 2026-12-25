@@ -11,6 +11,8 @@ const SPECIAL = [
   [/chair|stool|stepladder|bin|lamp|furniture/i, ['CLATTER!', 'smash']], [/mince|pie|roastie|pigblanket|sausage|turkey|cake/i, ['SPLAT!', 'splat']],
   [/qstreet|celebration|choc|sweet/i, ['PING!', 'ting']], [/prosecco|baileys|sherry|beer|wine|glass|mug|cup/i, ['SPLOSH!', 'slosh']],
 ];
+// (the pool cue: always a good crack of wood. cuewhack.js)
+const CUE = { light: ['TOK!', 'TAP!', 'CLONK!'], medium: ['WHACK!', 'THWACK!', 'CLONK!'], heavy: ['WHACK!', 'WALLOP!', 'KER-WHACK!'] };
 let last = '';
 // show it: one word per person at a time (a newer hit replaces theirs), stacked clear of other words (fx.js Words),
 // and kept on screen and above the buttons at the bottom (moved in towards the middle of the view if it would be cut off)
@@ -26,6 +28,7 @@ export function hitWord(strength, what = '') {
   const s = strength === 'ko' ? 'heavy' : strength === 'hit' ? 'medium' : (WORDS[strength] ? strength : 'medium');
   let pick = null;
   const sp = SPECIAL.find(([re]) => re.test(what)); if (sp && Math.random() < 0.6 && sp[1][0] !== last) pick = sp[1];
+  if (what === 'pool cue') { const l = CUE[s].filter(w => w !== last); pick = [l[Math.floor(Math.random() * l.length)], 'cue_whack']; }
   if (!pick) { const l = WORDS[s].filter(w => w[0] !== last); pick = l[Math.floor(Math.random() * l.length)]; }
   last = pick[0];
   return { text: pick[0], sfx: pick[1], vol: s === 'heavy' ? 1 : s === 'medium' ? 0.75 : 0.5, color: s === 'heavy' ? '#ff5a36' : s === 'medium' ? '#ff9a36' : '#ffd27a', size: s === 'heavy' ? 0.25 : s === 'medium' ? 0.2 : 0.15 };
