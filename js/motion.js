@@ -126,7 +126,7 @@ export class Motion {
     this.sq = S(); this.blinkS = S();
     // what the body's doing, measured from where it really goes (so it works whatever moved it: walking, a glide into a
     // seat, a shove)
-    this.px = null; this.pz = 0; this.pyaw = 0; this.vf = 0; this.vl = 0; this.af = 0; this.al = 0; this.afSlow = 0; this.alSlow = 0; this.wy = 0; this.ay = 0;
+    this.px = NaN; this.pz = 0; this.pyaw = 0; this.vf = 0; this.vl = 0; this.af = 0; this.al = 0; this.afSlow = 0; this.alSlow = 0; this.wy = 0; this.ay = 0;
     // breathing: each their own rate and phase
     this.bph = (h % 1000) / 1000; this.bpmK = 1 + ((h >> 5) % 7 - 3) * 0.02; this.exert = 0; this.b = 0; this.lastSpeak = 0;
     this.blinkT = 1 + (h % 30) / 10; this.blink = 0; this.blinkU = -1;
@@ -164,11 +164,11 @@ export class Motion {
 
   // ================= every frame, after the pose, before the body is placed =================
   pose(dt) {
-    const c = this.c, r = c.rag, P = r.pose; if (!P || r.mode === 'ragdoll' || c.down) { this.px = null; return; }
+    const c = this.c, r = c.rag, P = r.pose; if (!P || r.mode === 'ragdoll' || c.down) { this.px = NaN; return; }
     const fk = this.fk, ov = this.T.ov;
     // ---- what the body's really doing (in its own frame: forward, sideways, turning) ----
     const x = r.root.x, z = r.root.z, yaw = r.yaw;
-    if (this.px == null || dt <= 0 || Math.hypot(x - this.px, z - this.pz) > 0.6) { this.px = x; this.pz = z; this.pyaw = yaw; this.vf = this.vl = this.af = this.al = this.wy = this.ay = 0; }
+    if (this.px !== this.px || dt <= 0 || Math.hypot(x - this.px, z - this.pz) > 0.6) { this.px = x; this.pz = z; this.pyaw = yaw; this.vf = this.vl = this.af = this.al = this.wy = this.ay = 0; }
     else {
       const sn = Math.sin(yaw), cs = Math.cos(yaw), dx = (x - this.px) / dt, dz = (z - this.pz) / dt;
       const vf = dx * sn + dz * cs, vl = dx * cs - dz * sn, wy = clamp(wrap(yaw - this.pyaw) / dt, -8, 8);

@@ -584,7 +584,7 @@ export class ItemManager {
     this.onLand = null;        // callback(item, speed)
     this.halos = haloLayer(scene);
     this.floor = (x, z) => (room.floorUnder ? room.floorUnder(x, z) : room.floorAt ? room.floorAt(x, z) || 0 : 0);      // (the floor as it's drawn: floortop.js)
-    this.batches = new Map();      // food shape -> { im (one instanced draw for every bit of food with that shape), n }
+    this.lots = []; this.batches = new Map();      // food shape -> { im (one instanced draw for every bit of food with that shape), n }
   }
   // EVERY BIT OF FOOD WITH THE SAME SHAPE IN ONE DRAW: it was a draw each (~120 in the pub, ~160 in Lidl, each costing
   // the phone or headset the same however small the food); now it's one per kind of shape (~25-30). Called just before
@@ -592,25 +592,25 @@ export class ItemManager {
   // drawing). Each food's own shape stays where it was (the game moves it, holds it, scales it as it's eaten), just
   // not drawn itself. The close-up / far-away detail is picked the same way the LOD did (HI_NEAR from the camera).
   syncDraw(camera) {
-    const B = this.batches; for (const b of B.values()) b.n = 0;
+    const B = this.lots, IT = this.items; for (let i = 0; i < B.length; i++) B[i].n = 0;
     const cam = _bc.setFromMatrixPosition(camera.matrixWorld), zoom = camera.zoom || 1;
-    for (const it of this.items) {
-      const o = it.obj; if (it.dead || !o.parent) continue;
+    for (let i = 0; i < IT.length; i++) {
+      const it = IT[i], o = it.obj; if (it.dead || !o.parent) continue;
       let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) continue;
-      for (const c of o.children) {
+      for (let j = 0; j < o.children.length; j++) { const c = o.children[j];
         if (!c.visible) continue;      // (a shape hidden for a moment: a fresh Guinness while its stand-in settles, barstations.js)
         let m = null;
         if (c.isLOD) { c.autoUpdate = false; const lv = c.levels; c.getWorldPosition(_bp); const d = _bp.distanceTo(cam) / zoom; let pick = lv[0].object;
-          for (const l of lv) { if (d >= l.distance) pick = l.object; } for (const l of lv) l.object.visible = false; m = pick; }
+          for (let k = 0; k < lv.length; k++) if (d >= lv[k].distance) pick = lv[k].object; for (let k = 0; k < lv.length; k++) lv[k].object.visible = false; m = pick; }
         else if (c.isMesh && !c.isInstancedMesh) m = c;
-        if (m && m.geometry && isThing(m.material)) { m.updateWorldMatrix(true, false); this.inBatch(m); for (const g of m.children) if (g.isMesh && isThing(g.material) && g.visible) { g.updateMatrixWorld(); this.inBatch(g); } continue; }      // (one modelled from a photo, its glass on it: the same, by its own material)
+        if (m && m.geometry && isThing(m.material)) { m.updateWorldMatrix(true, false); this.inBatch(m); for (let k = 0; k < m.children.length; k++) { const g = m.children[k]; if (g.isMesh && isThing(g.material) && g.visible) { g.updateMatrixWorld(); this.inBatch(g); } } continue; }      // (one modelled from a photo, its glass on it: the same, by its own material)
         if (!m || m.material !== vcLambert || !m.geometry) { if (c.isLOD && m) m.visible = true; continue; }      // (any other kind of material: drawn as it was)
         m.updateWorldMatrix(true, false); this.inBatch(m);      // (not drawn itself: moved to a layer no camera draws. It used to be hidden, which the check above then took for 'hidden for a moment', so a plain-shaped food (no near/far versions: the pudding, the selection box...) vanished for good after the first picture, on the table and in your hand)
       }
     }
-    for (const b of B.values()) { if (!b.im) continue; b.im.count = b.n; b.im.visible = b.n > 0; if (b.n) b.im.instanceMatrix.needsUpdate = true; }
+    for (let i = 0; i < B.length; i++) { const b = B[i]; if (!b.im) continue; b.im.count = b.n; b.im.visible = b.n > 0; if (b.n) b.im.instanceMatrix.needsUpdate = true; }
   }
-  inBatch(m) { m.layers.set(31); const B = this.batches; let b = B.get(m.geometry); if (!b) B.set(m.geometry, b = { im: null, n: 0, cap: 0, mat: m.material, order: m.renderOrder });
+  inBatch(m) { m.layers.set(31); const B = this.batches; let b = B.get(m.geometry); if (!b) { B.set(m.geometry, b = { im: null, n: 0, cap: 0, mat: m.material, order: m.renderOrder }); this.lots.push(b); }
     if (b.n >= b.cap) this.growBatch(b, m.geometry, Math.max(8, b.cap * 2)); b.im.setMatrixAt(b.n++, m.matrixWorld); }
   growBatch(b, geo, cap) {
     const im = new THREE.InstancedMesh(geo, b.mat, cap); im.material = sameFor(b.mat, im); im.renderOrder = b.order || 0; im.frustumCulled = false; im.raycast = () => {}; im.name = 'food batch'; im.count = 0;
@@ -728,7 +728,7 @@ export class ItemManager {
       p.y = y + up; K.up = it.resting ? up : 0; K.x = p.x; K.y = p.y; K.z = p.z; K.a = q.x; K.b = q.z; K.c = cy; K.s = o.scale.y; }
   }
   update1(dt) {
-    if (this.clientMode) { for (const it of this.items) { it.age += dt; if (it.spawnScale < 1) { it.spawnScale = Math.min(1, it.spawnScale + dt * 4); } if (it.obj.scale.x < 0.05 && !it.heldBy) it.obj.scale.setScalar(Math.max(0.05, it.spawnScale) * (0.55 + 0.45 * it.eatFraction)); if (it.netMirror && !it.heldBy) it.prev.copy(it.pos); else if (!it.netMirror) {} } this.items.filter(it => !it.netMirror && !it.heldBy).forEach(() => {}); }
+    if (this.clientMode) { for (const it of this.items) { it.age += dt; if (it.spawnScale < 1) { it.spawnScale = Math.min(1, it.spawnScale + dt * 4); } if (it.obj.scale.x < 0.05 && !it.heldBy) it.obj.scale.setScalar(Math.max(0.05, it.spawnScale) * (0.55 + 0.45 * it.eatFraction)); if (it.netMirror && !it.heldBy) it.prev.copy(it.pos); else if (!it.netMirror) {} } }
     // big places never run dry: top up with random junk food every so often
     if (!this.clientMode && this.minFood && (this.topUpT = (this.topUpT || 0) - dt) <= 0) {
       this.topUpT = this.topUpEvery || 1.0;
@@ -740,14 +740,15 @@ export class ItemManager {
       const n = food < mf * 0.9 ? Math.min(4, mf - food) : food < mf ? 1 : 0; if (n > 1) this.topUpT = 0.05;
       for (let k = 0; k < n; k++) { const veg = this.vegShare && Math.random() < this.vegShare; const it = this.spawn(veg ? ['apple', 'banana', 'orange', 'broccoli', 'carrot', 'pear', 'tomato'][Math.floor(Math.random() * 7)] : pickJunk(), this.freeSpawn()); if (veg) it.shelf = true; }
     }
-    for (const it of this.items) if (it.halo) it.halo.visible = !it.heldBy && !it.empty;
+    for (let i = 0; i < this.items.length; i++) { const it = this.items[i]; if (it.halo) it.halo.visible = !it.heldBy && !it.empty; }
     for (let i = this.respawnQueue.length - 1; i >= 0; i--) {
       const r = this.respawnQueue[i];
       r.t -= dt;
       if (r.t <= 0 && this.clientMode) { this.respawnQueue.splice(i, 1); continue; }
       if (r.t <= 0) { this.respawnQueue.splice(i, 1); this.spawn(r.type, this.freeSpawn()); this.onSpawn && this.onSpawn(r.type); }
     }
-    const b = this.room.outer ? { ...this.room.outer, y1: this.room.bounds.y1 } : this.room.bounds, PK = this.room.park, g = TUNING.gravity;
+    const b = this.room.outer ? Object.assign(this._edge || (this._edge = {}), this.room.outer) : this.room.bounds, PK = this.room.park, g = TUNING.gravity;
+    if (this.room.outer) b.y1 = this.room.bounds.y1;      // (the same one filled in again: a copy was made and thrown away every picture)
     for (let i = this.items.length - 1; i >= 0; i--) {
       const it = this.items[i];
       it.age += dt; if (!it.feel) it.feel = feelFor(it.type, it.def);
