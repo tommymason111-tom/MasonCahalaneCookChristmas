@@ -12,7 +12,10 @@ export const WIND_TAG = { cur: null };
 export function windy(tag, fn) { const prev = WIND_TAG.cur; WIND_TAG.cur = tag; try { return fn(); } finally { WIND_TAG.cur = prev; } }
 
 // Prepare a primitive: transform it, paint it one colour, strip UVs.
+// (LOOK: while a house is being built, finish.js puts in what each shape's made of, and rounds its edges)
+export const LOOK = { cur: null, shape: null, wall: false, force: null };
 export function part(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) {
+  if (LOOK.shape) geo = LOOK.shape(geo, color, pos);
   _m.compose(_p.set(...pos), _q.setFromEuler(_e.set(...rot)), _s.set(...scl));
   let g = fastPart(geo, _m);      // (FASTER LOADING: the plain case straight on the arrays, the very same sums)
   if (!g) { g = geo.index ? geo.toNonIndexed() : geo; g.deleteAttribute('uv'); g.applyMatrix4(_m); }
@@ -21,7 +24,7 @@ export function part(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 
   const arr = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
   g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
-  if (WIND_TAG.cur) g.userData.wind = WIND_TAG.cur;
+  if (WIND_TAG.cur) g.userData.wind = WIND_TAG.cur; else if (LOOK.cur) LOOK.cur(g, color, geo, rot);
   return g;
 }
 
