@@ -1,0 +1,6 @@
+trVnew 23s new -3.4/-2.3/0.95 frames 40: 245.2 drawings 784495 triangles | stood 11.4d 293444 | fairy lights 1.9d 4799 | the tree 1.9d 10518 | windy stood 1.9d 105868 | under the tree 1.9d 2337
+trVnew 23s FAILED page.evaluate: ReferenceError: K is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:10)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+trVnew 23s PROBLEMS 1 warning sharper: strips could not be checked
