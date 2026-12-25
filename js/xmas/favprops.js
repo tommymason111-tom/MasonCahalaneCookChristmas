@@ -62,24 +62,27 @@ export function sheet() {
 export function letGo() { if (!SHEET) return; SHEET.dispose(); }      // (off the graphics chip; drawn again from here when it's next wanted)
 
 // ---------------------------------------------------------------- shaping
+// (A SHAPE MADE A BIT AT A TIME. Each is one long sum, up to a twentieth of a second of it, and behind the headset's hallway that's a picture that doesn't come. So every piece that's made is put by, and
+//  when this go's time is up it stops there (PAUSE). Next go the shape's begun again from the top and handed the pieces it's already got, which takes no time, till it's back where it was: made(), below)
+let kept = null, nth = 0, till = 0; const PAUSE = {}, bit = (fn) => (...a) => { if (!kept) return fn(...a); const i = nth++; if (i < kept.length) return kept[i]; if (!till) till = performance.now() + 2; else if (performance.now() > till) throw PAUSE; return (kept[i] = fn(...a)); };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new V3(), _s = new V3(), _c = new THREE.Color();
 // one piece: its shape, its colour, how shiny; where, which way, how big; and which bit of the sheet it wears (at: a name; [u0, v0, u1, v1]: only this much of it)
-function P(geo, col, gl = 0.2, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1], at = null, sub = null) {
+const P = bit((geo, col, gl = 0.2, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1], at = null, sub = null) => {
   const g = geo.clone(); _m.compose(_p.set(...pos), _q.setFromEuler(_e.set(...rot)), typeof scl === 'number' ? _s.setScalar(scl) : _s.set(...scl)); g.applyMatrix4(_m); const n = g.attributes.position.count; if (!g.attributes.normal) g.computeVertexNormals();
   if (!g.index) g.setIndex(Array.from({ length: n }, (_, i) => i)); const U = g.attributes.uv, u = new Float32Array(n * 2), R = AT[at || 'white'], s = sub || [0, 0, 1, 1]; for (let i = 0; i < n; i++) { const a = U && at ? U.getX(i) : 0.5, b = U && at ? U.getY(i) : 0.5, x = s[0] + a * (s[2] - s[0]), y = s[1] + b * (s[3] - s[1]); u[i * 2] = (R[0] + 0.7 + x * (R[2] - 1.4)) / SW; u[i * 2 + 1] = 1 - (R[1] + 0.7 + (1 - y) * (R[3] - 1.4)) / SH; }
   const c = new Float32Array(n * 3), k = new Float32Array(n).fill(gl), old = g.attributes.color; _c.set(col); for (let i = 0; i < n; i++) { const m = old ? old.getX(i) : 1; c[i * 3] = _c.r * m; c[i * 3 + 1] = _c.g * m; c[i * 3 + 2] = _c.b * m; }
-  const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.BufferAttribute(new Float32Array(g.attributes.position.array), 3)); o.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(g.attributes.normal.array), 3)); o.setAttribute('uv', new THREE.BufferAttribute(u, 2)); o.setAttribute('color', new THREE.BufferAttribute(c, 3)); o.setAttribute('aGl', new THREE.BufferAttribute(k, 1)); o.setIndex([...g.index.array]); return o; }
-const join = (L) => { const g = mergeGeometries(L); g.computeBoundingBox(); g.computeBoundingSphere(); g.userData.keep = true; return g; };
+  const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.BufferAttribute(new Float32Array(g.attributes.position.array), 3)); o.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(g.attributes.normal.array), 3)); o.setAttribute('uv', new THREE.BufferAttribute(u, 2)); o.setAttribute('color', new THREE.BufferAttribute(c, 3)); o.setAttribute('aGl', new THREE.BufferAttribute(k, 1)); o.setIndex([...g.index.array]); return o; });
+const join = bit((L) => { const g = mergeGeometries(L); g.computeBoundingBox(); g.computeBoundingSphere(); g.userData.keep = true; return g; });
 // (turned on a lathe: a smooth line through the points; a corner is a point given twice)
-const lathe = (pts, n = 40, a0 = 0, a = TAU) => new THREE.LatheGeometry(pts.map(([r, y]) => new V2(Math.max(r, 0), y)), n, a0, a);
+const lathe = bit((pts, n = 40, a0 = 0, a = TAU) => new THREE.LatheGeometry(pts.map(([r, y]) => new V2(Math.max(r, 0), y)), n, a0, a));
 // (...and drawn through smoothly: the same points, with a curve run through them)
 const soft = (pts, k = 5) => { const C = new THREE.CatmullRomCurve3(pts.map(([r, y]) => new V3(r, y, 0)), false, 'centripetal'), n = (pts.length - 1) * k; return Array.from({ length: n + 1 }, (_, i) => { const p = C.getPoint(i / n); return [Math.max(0, p.x), p.y]; }); };
 const curve = (pts, closed = false) => new THREE.CatmullRomCurve3(pts.map(p => new V3(...p)), closed);
-const tube = (pts, r, n = 24, k = 10, closed = false) => { const g = new THREE.TubeGeometry(curve(pts, closed), n, typeof r === 'function' ? 1 : r, k, closed); if (typeof r === 'function') { const A = g.attributes.position, C = curve(pts, closed); for (let i = 0; i <= n; i++) { C.getPointAt(i / n, _p); const w = r(i / n); for (let j = 0; j <= k; j++) { const q = i * (k + 1) + j; A.setXYZ(q, _p.x + (A.getX(q) - _p.x) * w, _p.y + (A.getY(q) - _p.y) * w, _p.z + (A.getZ(q) - _p.z) * w); } } g.computeVertexNormals(); } return g; };
-const cyl = (a, b, h, n = 24, open = false) => new THREE.CylinderGeometry(a, b, h, n, 1, open), ball = (r, n = 20) => new THREE.SphereGeometry(r, n, Math.round(n * 0.7)), ring = (R, r, n = 32, k = 10) => new THREE.TorusGeometry(R, r, k, n);
+const tube = bit((pts, r, n = 24, k = 10, closed = false) => { const g = new THREE.TubeGeometry(curve(pts, closed), n, typeof r === 'function' ? 1 : r, k, closed); if (typeof r === 'function') { const A = g.attributes.position, C = curve(pts, closed); for (let i = 0; i <= n; i++) { C.getPointAt(i / n, _p); const w = r(i / n); for (let j = 0; j <= k; j++) { const q = i * (k + 1) + j; A.setXYZ(q, _p.x + (A.getX(q) - _p.x) * w, _p.y + (A.getY(q) - _p.y) * w, _p.z + (A.getZ(q) - _p.z) * w); } } g.computeVertexNormals(); } return g; });
+const cyl = bit((a, b, h, n = 24, open = false) => new THREE.CylinderGeometry(a, b, h, n, 1, open)), ball = bit((r, n = 20) => new THREE.SphereGeometry(r, n, Math.round(n * 0.7))), ring = bit((R, r, n = 32, k = 10) => new THREE.TorusGeometry(R, r, k, n));
 // (a slab with every edge rounded over)
-const slab = (w, h, d, r = 0.004, n = 3) => new RoundedBoxGeometry(w, h, d, n, Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4));
-const flatShape = (pts, d, bevel = 0.002) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 16 }); };
+const slab = bit((w, h, d, r = 0.004, n = 3) => new RoundedBoxGeometry(w, h, d, n, Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4)));
+const flatShape = bit((pts, d, bevel = 0.002) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 16 }); });
 // (a rectangle with a moulding run round it, mitred at the corners. prof: how far out, how far forward)
 function moulding(W, Hh, prof) { const pos = [], uv = [], ix = [], C = [[1, 1], [-1, 1], [-1, -1], [1, -1]]; let len = 0; const L = prof.map((p, i) => (len += i ? Math.hypot(p[0] - prof[i - 1][0], p[1] - prof[i - 1][1]) : 0)); for (let s = 0; s < 4; s++) { const a = C[s], b = C[(s + 1) % 4], o = pos.length / 3; prof.forEach(([q, z], i) => { for (const [c, v] of [[a, 0], [b, 1]]) { pos.push(c[0] * (W / 2 + q), c[1] * (Hh / 2 + q), z); uv.push(L[i] / len, v); } }); for (let i = 0; i < prof.length - 1; i++) { const k = o + i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return g; }
@@ -165,15 +168,17 @@ export function WIND(u, out, turns = 3) { const a = u * turns * TAU, R = 0.151 *
 export const BUTTON = [[-0.077, -0.024], [0.077, -0.024], [-0.077, -0.133], [0.077, -0.133]];
 const GEO = {};
 export const shape = (id) => GEO[id] || (GEO[id] = SHAPE[id]());
+// (one of them, two thousandths of a second at a time, counted from the first new piece, so every go gets one further on. The sums behind it are the same each go: they begin from the same number)
+async function made(id, rest) { const from = seed, K = []; while (!GEO[id]) { seed = from; kept = K; nth = 0; till = 0; try { GEO[id] = SHAPE[id](); } catch (e) { if (e !== PAUSE) throw e; } finally { kept = null; } await rest(); } }
 // (the ones that are drawn for them rather than picked up (favours2.js), ahead of time and one after another: rest() lets the headset's hallway have its
-// next picture once a slice of this one's been used: it carries straight on otherwise)
-export async function shapesAhead(rest) { for (const id in SHAPE) if (!GEO[id] && (id === 'fvpost' || !id.startsWith('fv'))) { shape(id); await rest(); }
-  later(async () => { try { for (const id in SHAPE) if (!GEO[id]) { await rest(); shape(id); } } catch (e) {} }, 5000); }      // (and the ones that are, on the side once you're playing: the first favour was a picture twice as long)
+// next picture once a slice of this one's been used: it carries straight on otherwise. And the sheet they all wear)
+export async function shapesAhead(rest) { for (const id in SHAPE) if (id === 'fvpost' || !id.startsWith('fv')) await made(id, rest); sheet(); await rest();
+  later(async () => { try { await rest(); for (const id in SHAPE) await made(id, rest); } catch (e) {} }, 5000); }      // (and the ones that are, on the side once you're playing: the first favour was a picture twice as long)
 export const mesh = (id) => { const m = new THREE.Mesh(shape(id), MAT); m.name = 'favour ' + id; return m; };
 
 // ---------------------------------------------------------------- the ones that go in your hand: real items
 const P0 = (label, radius, mass) => ({ label, chonk: 0, bites: 1, radius, mass, prop: true, hidden: true });
 Object.assign(FOODS, { fvframe: P0("Karen's picture", 0.12, 0.5), fvshaker: P0('The cocktail shaker', 0.05, 0.4), fvpump: P0("Paul's pump", 0.05, 0.4), fvstamp: P0("Charli's stamp", 0.04, 0.1), fvaerial: P0("Nan's telly aerial", 0.05, 0.2), fvpost: P0('The post', 0.06, 0.03), fvtinsel: P0("Lisa's tinsel", 0.05, 0.05), fvbisc: P0("Teddy's biscuit", 0.045, 0.03), fvteapot: P0("Nan's teapot", 0.08, 0.6) });
 for (const id of ['fvframe', 'fvshaker', 'fvpump', 'fvstamp', 'fvaerial', 'fvpost', 'fvtinsel', 'fvbisc', 'fvteapot']) EXTRA_MESH[id] = () => mesh(id);
-addHoldSpecs({ fvframe: { rest: [0, -0.15, 0], fwd: nZ }, fvshaker: { axis: nY, up: Z, at: [0, -0.03, 0], r: 0.036 }, fvpump: { axis: X, up: Y, at: [0, 0, 0], r: 0.013 }, fvstamp: { axis: nY, up: Z, at: [0, 0.085, 0], r: 0.0155 }, fvaerial: { axis: nY, up: Z, at: [0, -0.06, 0], r: 0.0138 },
-  fvpost: { rest: [0, -0.05, 0], fwd: nZ }, fvtinsel: { axis: X, up: Y, at: [0, 0.046, 0], r: 0.014 }, fvbisc: { axis: X, up: Y, at: [-0.026, 0, 0], r: 0.011 }, fvteapot: { axis: nY, up: nX, at: [-0.111, 0.004, 0], r: 0.0095 } });
+addHoldSpecs({ fvframe: { card: 0.026, at: [0.195, -0.04, 0.005] }, fvshaker: { axis: nY, up: Z, at: [0, -0.03, 0], r: 0.036 }, fvpump: { axis: X, up: Y, at: [0, 0, 0], r: 0.013 }, fvstamp: { axis: nY, up: Z, at: [0, 0.085, 0], r: 0.0155 }, fvaerial: { axis: nY, up: Z, at: [0, -0.06, 0], r: 0.0138 },
+  fvpost: { card: 0.007, at: [0.083, -0.012, -0.0015] }, fvtinsel: { axis: X, up: Y, at: [0, 0.046, 0], r: 0.014 }, fvbisc: { tips: 0.006, at: [-0.036, 0, 0], pinch: Z, up: X }, fvteapot: { axis: nY, up: nX, at: [-0.111, 0.004, 0], r: 0.0095 } });
