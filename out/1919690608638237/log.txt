@@ -1,1 +1,21 @@
 fbk2 0s python there after 0 s, cores 4
+fbk2 253s 
+fbk2 253s back sf-freezer-door.npz 37572
+fbk2 253s back sf-freezer-door_c.png 130113
+fbk2 253s back sf-freezer-door_n.png 170594
+fbk2 253s back sf-fridge-door.npz 19461
+fbk2 253s back sf-fridge-door_c.png 87553
+fbk2 253s back sf-fridge-door_n.png 116095
+fbk2 253s back sf-fridge-in.npz 51798
+fbk2 253s back sf-fridge-in_c.png 186319
+fbk2 253s back sf-fridge-in_n.png 241931
+fbk2 253s back sf-hood.npz 25614
+fbk2 253s back sf-hood_c.png 290838
+fbk2 253s back sf-hood_n.png 318557
+fbk2 253s back v__sf-hood.png 180714
+fbk2 253s back v_sf-freezer-door.png 52236
+fbk2 253s back v_sf-fridge-door.png 44475
+fbk2 253s back v_sf-fridge-in.png 55443
+fbk2 253s back v_sf-hood.png 40279
+fbk2 253s done in 253 s
+fbk2 253s no errors
