@@ -1,0 +1,11 @@
+Pj1n1b 24s NEW karen:tewkes:hangry: button at 3 s, title 1500 ms, last card at 9601; IN 5464 ms after the last card, 8 there
+Pj1n1b 24s    TITLE: 1502 ms, fair 986 (ran 773, stood in line 516; graphics ran 3383, in line 3014)
+Pj1n1b 24s    CARDS: 9617 ms, fair 8019 (ran 4537, stood in line 1598; graphics ran 13289, in line 7240)
+Pj1n1b 24s    AFTER THE LAST: 5443 ms, fair 5112 (ran 3133, stood in line 331; graphics ran 4129, in line 1158)
+Pj1n1b 24s    FIRST SECONDS: 3159 ms, fair 2887 (ran 1787, stood in line 272; graphics ran 1750, in line 682)
+Pj1n1b 24s    223 shaders; early 41,118; rehearsed 110.6 34.3 35.4 31.8 39.3 25.1 22.6 26.2 25.3 22.7 28.7 20.7 24.7 11.1 36.3 19.2 32.6 24.8 25.9 26.6 22.2 27.1 35.2 25.1 23 31.7
+Pj1n1b 24s    marks: menu-done -4923, models-in -4920, hall -4816, hall-made -4655, begun -3299, files -3296, level -3234, hall-hands -2297, hall-up -1594, vr-click 8, vr-session 13, hall-all 55, atlas 1411, spawns 1590, photos 1799, light 3185, warmup 3185, family-ahead 3186, details 3186, changed 6381, warm-tex 6389, warm-refl 6393, put-away 6405, cleared 6451, begun 6451, files 7087, level 7092, go 9349, atlas 9672, spawns 9740, photos 9786, light 10098, warmup 10099, family-ahead 10099, details 10099, compiled 11703, linked 11723, warm-tex 11794, warm-refl 12983, warm-geo 12983, warm-frame 13507, made 13516, waiting 13516, chosen 13516, family 13516, in-joan 13517, in-lisa 13519, in-tommy 13520, in-charli 13521, in-paul 13526, in-michael 13533, in-sophie 13534, in-jimmy 13534, photos-late 13535, all-in 13537, ready 13537, ready 13545, left-done 13550, walls 13624, sent 13823, nearly 14951, rehearsed 14951, vr-frame 14959
+Pj1n1b 24s    choosing: 516 pictures, gap middle 17 1in20 38 worst 105, over 50: 7 over 100: 1; own middle 1.2
+Pj1n1b 24s    lights: 291 pictures, gap middle 17 1in20 41 worst 73, over 50: 2 over 100: 0; own middle 0.9
+Pj1n1b 24s    house: 125 pictures, gap middle 22 1in20 35 worst 62, over 50: 3 over 100: 0; own middle 11.4
+Pj1n1b 24s    own in the house, each half second: 14.0 11.8 10.1 10.4 11.1 16.4
