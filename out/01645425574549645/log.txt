@@ -1,0 +1,20 @@
+over_sandybay_quest 15s the clubhouse wall by the cars 0.62 m none: 0/8 over, 8 down (up 0, most in a picture 0.045 along 0 up); walk: 7/7 over, 7 down (up 0.52, most in a picture 0.045 along 0.044 up); close: 7/7 over, 7 down (up 0.52, most in a picture 0.045 along 0.044 up); run: 7/7 over, 7 down (up 0.44, most in a picture 0.094 along 0.044 up)
+over_sandybay_quest 15s the clubhouse wall by the cars worst {"side":0.093,"up":0.044,"at":["-253.1","57.9","0.04","0.00","0.044"],"sat":["-253.02","57.47","0.00","0.00","club 0.62 run -1"]}
+over_sandybay_quest 16s the other half of it 0.62 m none: 0/8 over, 8 down (up 0, most in a picture 0.044 along 0 up); walk: 8/8 over, 8 down (up 0.52, most in a picture 0.044 along 0.044 up); close: 8/8 over, 8 down (up 0.52, most in a picture 0.044 along 0.044 up); run: 8/8 over, 8 down (up 0.44, most in a picture 0.093 along 0.044 up)
+over_sandybay_quest 16s the other half of it worst {"side":0.093,"up":0.044,"at":["-244.8","59.5","0.04","0.00","0.044"],"sat":["-244.70","59.05","0.00","0.00","club 0.62 run -1"]}
+over_sandybay_quest 16s the wall by the road 0.55 m none: 0/8 over, 8 down (up 0, most in a picture 0.044 along 0 up); walk: 8/8 over, 8 down (up 0.52, most in a picture 0.044 along 0.044 up); close: 8/8 over, 8 down (up 0.51, most in a picture 0.044 along 0.044 up); run: 8/8 over, 8 down (up 0.46, most in a picture 0.093 along 0.044 up)
+over_sandybay_quest 16s the wall by the road worst {"side":0.093,"up":0.044,"at":["-207.4","61.3","0.04","0.00","0.044"],"sat":["-207.38","60.80","0.00","0.00","club 0.55 run -1"]}
+over_sandybay_quest 17s the end of it 0.55 m none: 0/8 over, 8 down (up 0, most in a picture 0.044 along 0 up); walk: 8/8 over, 8 down (up 0.52, most in a picture 0.044 along 0.044 up); close: 8/8 over, 8 down (up 0.51, most in a picture 0.044 along 0.044 up); run: 8/8 over, 8 down (up 0.44, most in a picture 0.093 along 0.044 up)
+over_sandybay_quest 17s the end of it worst {"side":0.093,"up":0.044,"at":["-202.4","61.4","0.04","0.00","0.044"],"sat":["-202.38","60.95","0.00","0.00","club 0.55 run -1"]}
+over_sandybay_quest 19s club 0.90 high 0.2 deep {"n":3,"over":0,"down":3,"side":0.044,"up":0.044}
+over_sandybay_quest 19s club 0.80 high 1.4 deep {"n":5,"over":5,"down":5,"side":0.064,"up":0.047}
+over_sandybay_quest 19s club 0.72 high 0.8 deep {"n":2,"over":2,"down":2,"side":0.044,"up":0.044}
+over_sandybay_quest 19s club 0.60 high 0.4 deep {"n":2,"over":2,"down":2,"side":0.044,"up":0.044}
+over_sandybay_quest 19s club 0.62 high 0.2 deep {"n":4,"over":4,"down":4,"side":0.044,"up":0.044}
+over_sandybay_quest 19s club 0.75 high 0.7 deep {"n":1,"over":1,"down":1,"side":0.044,"up":0.044}
+over_sandybay_quest 19s club 0.90 high 0.7 deep {"n":2,"over":0,"down":2,"side":0.044,"up":0.044}
+over_sandybay_quest 19s house 0.65 high 0.1 deep {"n":6,"over":6,"down":6,"side":0.044,"up":0.044}
+over_sandybay_quest 19s house 0.95 high 0.4 deep {"n":1,"over":1,"down":1,"side":0.044,"up":0.044}
+over_sandybay_quest 19s garden 0.80 high 0.3 deep {"n":2,"over":2,"down":2,"side":0.044,"up":0.044}
+over_sandybay_quest 19s house 0.90 high 0.6 deep {"n":2,"over":2,"down":2,"side":0.044,"up":0.044}
+over_sandybay_quest 19s the rest worst {"side":0.044,"up":0.054,"at":["-5.2","5.1","0.05","0.00","-0.054"],"sat":["-5.18","3.48","0.00","0.33","house 0.65 walk -1"]}
