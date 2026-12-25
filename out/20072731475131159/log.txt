@@ -1,0 +1,5 @@
+cuflatpc0 24s down on it false cue rest headset part fetched false
+cuflatpc0 24s dragged 80 px: turned 0.00 deg
+cuflatpc0 25s pulled to 0.00, let go: 0.00 m/s (meant 0.45), 0.00 deg off the line
+cuflatpc0 25s page errors 0
+cuflatpc0 25s no errors
