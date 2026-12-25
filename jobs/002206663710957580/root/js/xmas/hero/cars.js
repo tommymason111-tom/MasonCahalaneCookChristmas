@@ -37,6 +37,7 @@ export default class Cars {
     if (this.busy || !this.ok) return !!this.busy; const D = this.D, K = this.K, I = this.I; if (!D || !K) return false; if (this.making) { const t = performance.now(); do { if (this.making.next().done) { this.making = null; break; } } while (performance.now() - t < ms); return true; }
     if (K.getReady && K.getReady()) return true;
     for (const c of D.cars) if (c.skin && !c.traffic && !this.grids.has(c.id)) { const G = new Grid(), L = this.shapes(c); this.grids.set(c.id, G); this.making = G.build(L); this.shade(L); return true; }
+    if (this.lack && I && I.ask) { const c = this.lack; this.lack = null; if (!I.job && !this.gridOf(c)) I.ask(c.x, c.z); }      // (one he's looked at from too far off for seein.js to have got it ready)
     if (I && I.kinds) for (const k of I.kinds.values()) { if (!k.ids) continue; const id = 'pc-car-' + k.n; if (!k.sent) { I.ahead(id); return true; } if (!this.grids.has(id) && !I.job) { const p = I.pieces(id); if (!p) continue; const G = new Grid(); this.grids.set(id, G); this.making = G.build([{ geo: p.out, kind: 'skin' }, { geo: p.glass, kind: 'glass' }]); this.shade([{ geo: p.out, mat: p.paint, col: ONE, kind: 'skin' }, { geo: p.inn, mat: p.plain, kind: 'inn' }]); return true; } }
     return false; }
   // the same paint, but there from the back as well: the inside of half a car. Its shaders are made ahead
@@ -61,7 +62,7 @@ export default class Cars {
     if (K.P) { for (const e of K.P.cars || NONE) if (!e.live && !e.taken && !e.gone && near(e)) fn(e); } else { const I = this.I; if (I && I.cars) for (const e of I.cars) if (e.g !== 0 && near(e)) fn(e); } }
   see(from, dir, far) {
     const R = this.hit; R.c = null; R.d = 1e9; if (!this.live || !this.ok) return null; const flat = Math.hypot(dir.x, dir.z); this.each(from.x + dir.x * far / 2, from.z + dir.z * far / 2, far / 2 + 1, (c) => {
-      const W = this.of.get(c), dx = c.x - from.x, dz = c.z - from.z, t = flat > 1e-3 ? clamp((dx * dir.x + dz * dir.z) / (flat * flat), 0, far + 3) : 0; if (!(W && W.halves) && Math.hypot(dx - dir.x * t, dz - dir.z * t) > 2.9) return; const G = this.gridOf(c); if (!G) return;
+      const W = this.of.get(c), dx = c.x - from.x, dz = c.z - from.z, t = flat > 1e-3 ? clamp((dx * dir.x + dz * dir.z) / (flat * flat), 0, far + 3) : 0; if (!(W && W.halves) && Math.hypot(dx - dir.x * t, dz - dir.z * t) > 2.9) return; const G = this.gridOf(c); if (!G) { if (sort(c.id) && t > 0) this.lack = c; return; }
       if (W && W.halves) { for (const h of W.halves) this.one(R, G, h.M, c, W, h.s, from, dir, far); return; } this.one(R, G, this.frame(c, _m), c, W || null, -1, from, dir, far); }); return R.c ? R : null; }
   one(R, G, M, c, W, half, from, dir, far) {
     _i.copy(M).invert(); _o.copy(from).applyMatrix4(_i); _d.copy(dir).transformDirection(_i); let side = null; if (half >= 0) { side = this.side || (this.side = { n: null, w: 0, s: 1 }); side.n = W.C.n; side.w = W.C.w; side.s = half ? -1 : 1; } if (!G.ray(_o, _d, Math.min(far, R.d), side, W && W.out)) return; const h = G.H; R.d = h.t; R.L.copy(h.p); R.l.copy(h.n); R.p.copy(from).addScaledVector(dir, h.t); R.n.copy(h.n).transformDirection(M); R.c = c; R.W = W; R.half = half; R.src = h.src; R.tri = h.tri;
