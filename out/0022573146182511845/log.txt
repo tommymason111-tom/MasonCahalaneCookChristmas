@@ -1,0 +1,17 @@
+M4t 9s SAYS sharper: strips could not be checked
+M4t 88s ready on null powers false broke false
+M4t 88s FAIL who page.evaluate: TypeError: Cannot read properties of null (reading 'clear')
+    at RD.empty (eval at evaluate (:311:30), <anonymous>:8:62)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:108)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folkhit.js:4:57)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folkhit.js:6:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+M4t 88s FAIL suit off page.evaluate: TypeError: Cannot read properties of null (reading 'patches')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:88)
+    at async <anonymous>:337:30
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folkhit.js:4:57)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folkhit.js:113:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+M4t 88s PROBLEMS 1 warning sharper: strips could not be checked
