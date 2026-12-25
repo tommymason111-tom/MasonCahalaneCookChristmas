@@ -1,2 +1,0 @@
-G3q 37s {"ms":6.5,"ms2":4.3,"cast":"lisa 0.2,-0.4 | joan 12.4,-8.8 | charli 1.0,-0.7 | karen 0.7,-0.3 | paul 5.7,-2.6 | michael 5.2,1.8 | sophie 2.3,-0.8 | jimmy 6.1,-1.8","extras":null,"again":4.7}
-G3q 37s no errors
