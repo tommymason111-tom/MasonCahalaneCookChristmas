@@ -6,3 +6,11 @@ ncQ 77s console gave up on sophie.1051ed0d61.bin
 ncQ 85s console gave up on map-sandybay.9af876bf64.bin
 ncQ 93s console gave up on karen.hi.tex
 ncQ 103s 0 sandybay picture 25772 turned 30434 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":252,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":472,"textures":342}}
+ncQ 271s console the door: open without waiting any longer for getting ready
+ncQ 293s console gave up on cars.hi.tex?v=6de5442214
+ncQ 298s console gave up on myrtle.lo.tex
+ncQ 307s console gave up on hungtk.lo.tex?v=7fa09f41b8
+ncQ 309s console gave up on myrtle.lo.tex
+ncQ 317s console gave up on hungtk.lo.tex?v=7fa09f41b8
+ncQ 320s console gave up on myrtle.lo.tex
+ncQ 323s 1 tewkes picture 23955 turned 32524 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":1047,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":404,"textures":330}}

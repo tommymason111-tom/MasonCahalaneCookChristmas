@@ -1,4 +1,0 @@
-fkpq7 30s SAYS the porches TypeError: Failed to fetch dynamically imported module: http://localhost:44337/js/xmas/folk/out.js
-fkpq7 94s start {"xr":true,"npcMs":112,"onMs":-30497,"coming":93552,"big":[],"lt":[[32269,226],[30785,147],[37782,109],[80901,106],[34051,94],[36301,90],[32552,68]]}
-fkpq7 94s cost no porches
-fkpq7 94s PROBLEMS 1 warning the porches TypeError: Failed to fetch dynamically imported module: http://localhost:44337/js/xmas/folk/out.js
