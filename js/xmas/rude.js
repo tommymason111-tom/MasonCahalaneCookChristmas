@@ -59,7 +59,8 @@ export function fist(c, t) { const r = c.rag, k = Math.sin(t * 17); r.aim('uArmL
 // ...and both of them, all over the place, stood still or on the move. Walking off, it's one good "I give up" over the shoulder
 export function arms(c, t) { const r = c.rag, R = c.rage, a = Math.sin(t * 11), b = Math.sin(t * 9.1 + 1.9); if (R.off) { if (R.off < 1.3) { r.aim('uArmL', 0.62, 0.42, 0.1); r.aim('lArmL', 0.2, 1, 0.1 + a * 0.2); } return; }
   r.aim('uArmL', 0.62, 0.22 + a * 0.42, 0.55); r.aim('lArmL', 0.1 + b * 0.25, 1, 0.38 + a * 0.45); if (c.prop || c.cue) return; r.aim('uArmR', -0.62, 0.22 + b * 0.42, 0.55); r.aim('lArmR', -0.1 + a * 0.25, 1, 0.38 + b * 0.45); }
-export function clench(c) { const h = c.rag.handPose && c.rag.handPose.lArmL; if (h) { h.curl = h.index = h.mid = h.ring = h.pinky = 1.5; h.thumb = 0.8; } }
+export function clench(c) { shut(c.rag, 'lArmL'); if (c.rage && !c.prop && !c.cue) shut(c.rag, 'lArmR'); }
+function shut(r, n) { const h = r.handPose && r.handPose[n]; if (h) { h.curl = h.index = h.mid = h.ring = h.pinky = 1.5; h.thumb = 0.8; } }
 export function puddle(N) {
   const P = N.g.room.park && N.g.room.park.pool; if (!P || !P.splash) return; const was = P.splash;
   P.splash = function (x, z, k = 1) { was.call(this, x, z, k); if (k < 0.28) return; const h = N.g.player.head, you = Math.hypot(x - h.x, z - h.z) < 1.4;

@@ -390,6 +390,7 @@ export class Motion {
       jaw = syl * (0.15 + 0.15 * acc) * phrase; smile = 0.3;
     }
     if (k === 'wave' || k === 'cheers' || k === 'clap' || k === 'selfie' || k === 'hug' || k === 'cuddle' || this.happyT > 0) smile = Math.max(smile, 0.7);
+    if (c.neighbour && (c.rage || c.cross || c.fistT > 0)) { smile = 0; jaw = Math.min(0.42, jaw * 1.4); }      // (nothing to smile about, and shouting it: rude.js)
     if (h && h.d.smile) smile = Math.max(smile, h.d.smile * Math.min(1, u * 6, (1 - u) * 6));
     if (h && h.shr) shr += h.shr;      // (gestures.js: a shrug)
     if (k === 'sigh') { smile = 0; shr -= 0.06 * Math.sin(Math.PI * clamp((u - 0.4) / 0.55, 0, 1)); }
