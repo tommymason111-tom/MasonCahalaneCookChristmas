@@ -1,1 +1,5 @@
 hd3 13s SAYS sharper: strips could not be checked
+hd3 129s in {"walls":534,"near":48,"from":81,"asked":284,"hid":102,"ready":true} home undefined
+hd3 254s dots that differ at all, in 13 ways: 0 missing, 26 specks gone, 0 unsure
+hd3 254s looked 58 of 138 ways, 0 with something wrong
+hd3 254s PROBLEMS 1 warning sharper: strips could not be checked
