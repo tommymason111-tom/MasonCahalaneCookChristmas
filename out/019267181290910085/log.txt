@@ -1,7 +1,0 @@
-Mnew1 32s first load: most 1206 MB at 6.1s (page 594, gpu 434, net 67, browser 96); page alone most 612, gpu 501; at the end 1194 (page 507)
-Mnew1 32s first play: most 3125 MB at 32.1s (page 763, gpu 1991, net 97, browser 253); page alone most 788, gpu 1991; at the end 3125 (page 763)
-Mnew1 32s ready 6796 all in 7053
-Mnew1 66s second load: most 1363 MB at 4.7s (page 638, gpu 491, net 102, browser 112); page alone most 820, gpu 523; at the end 1340 (page 578)
-Mnew1 66s second play: most 3097 MB at 20.0s (page 784, gpu 1958, net 93, browser 242); page alone most 839, gpu 1958; at the end 3065 (page 760)
-Mnew1 66s ready 4935 all in 5190
-Mnew1 66s PROBLEMS 1 warning sharper: strips could not be checked
