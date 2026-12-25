@@ -1,0 +1,60 @@
+caq1 47s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:51861","ecosport:true:56213","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
+caq1 47s scorch {"none":true}
+caq1 47s SAYS SIM TypeError: Cannot read properties of undefined (reading 's')
+    at window.ON (eval at evaluate (:311:30), <anonymous>:9:47)
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:64)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:88)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27918:36)
+    at Object.onAnimationFrame [as callback] (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+    at onDeviceFrame (http://localhost:38839/__iwer.js:6264:42)
+caq1 47s CON SIM TypeError: Cannot read properties of undefined (reading 's')
+    at window.ON (eval at evaluate (:311:30), <anonymous>:9:47)
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:64)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:88)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27918:36)
+    at Object.onAnimationFrame [as callback] (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+    at onDeviceFrame (http://localhost:38839/__iwer.js:6264:42)
+caq1 47s FAIL scorch2 page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:133)
+    at async <anonymous>:337:30
+    at shot (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:17:67)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_shots.js:5:9)
+    at async module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:18:3)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7
+caq1 47s FAIL cut page.evaluate: SyntaxError: Identifier 'e' has already been declared
+    at new Function (<anonymous>)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:20)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at shot (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:17:67)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_shots.js:7:9)
+    at async module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:18:3)
+    at async
+caq1 48s FAIL cut2 page.evaluate: TypeError: Cannot read properties of undefined (reading 's')
+    at window.ON (eval at evaluate (:311:30), <anonymous>:9:47)
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:159)
+    at async <anonymous>:337:30
+    at shot (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:17:67)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_shots.js:8:9)
+    at async module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:18:3)
+    at async Server.<an
+caq1 48s up {"L":[],"hit":null,"top":0,"count":{"cut":0,"up":0,"worst":0.2236704693157297},"progs":209}
+caq1 48s FAIL burning page.evaluate: TypeError: Cannot read properties of undefined (reading 's')
+    at window.ON (eval at evaluate (:311:30), <anonymous>:9:47)
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:159)
+    at async <anonymous>:337:30
+    at shot (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:17:67)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_shots.js:10:9)
+    at async module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:18:3)
+    at async Server.<a
+caq1 48s FAIL off page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:116)
+    at async <anonymous>:337:30
+    at shot (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:17:67)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_shots.js:11:24)
+    at async module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:18:3)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/
+caq1 48s PROBLEMS 1 error SIM TypeError: Cannot read properties of undefined (reading 's')
+    at window.ON (eval at evaluate (:311:30), <anonymous>:9:47)
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:64)
+    at loo
