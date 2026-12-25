@@ -16,3 +16,17 @@ fsb5 89s kitchen_c draws 290 triangles 706733
 fsb5 92s kitchen_d draws 319 triangles 1074936
 fsb5 95s redBedroom_a draws 347 triangles 1119532
 fsb5 96s redBedroom_b draws 168 triangles 514357
+fsb5 98s redBedroom_c draws 314 triangles 809899
+fsb5 100s redBedroom_d draws 185 triangles 566009
+fsb5 102s yellowBedroom_a draws 304 triangles 1060546
+fsb5 103s yellowBedroom_b draws 179 triangles 559499
+fsb5 105s yellowBedroom_c draws 346 triangles 886735
+fsb5 107s yellowBedroom_d draws 187 triangles 586609
+fsb5 109s deck_a draws 325 triangles 1058341
+fsb5 111s deck_b draws 362 triangles 957439
+fsb5 113s deck_c draws 317 triangles 839867
+fsb5 115s deck_d draws 373 triangles 1069907
+fsb5 115s memory {"geometries":515,"textures":359}
+fsb5 115s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
