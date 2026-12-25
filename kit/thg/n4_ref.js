@@ -1,0 +1,10 @@
+// (n4) the clubhouse's shell as it really is, worked out apart from the game's own code: what's in, what's wall, what's out. In the page as window.REF
+module.exports = `window.REF = (() => { const S = SPEC, L = S.CLUB, R = L.room, P = L.porch, D = L.door, H = L.ceil, BACK = 3.3; const ceil = (a) => a > H.beam[0] && a < H.beam[1] ? 9 : a <= H.beam[0] ? H.back : H.front;
+  const inn = (a, y, b, m = 0) => y > R.floor - 0.02 - m && y < (a <= H.beam[0] ? H.back : H.front) + m && ((a > BACK - m && a < R.x1 + m && b > R.z0 - m && b < R.z1 + m) || (a > R.x1 - 0.1 && a < P.x1 + m && b > P.z0 - m && b < P.z1 + m));
+  const roof = (a) => a > 7.6 ? S.clubRoof(a) : 2.9;
+  const solidOut = (a, y, b, m = 0) => y < roof(a) - m && y > -0.05 && a > 0 + m && ((a < 13.45 - m && b > -10 + m && b < 13.6 - m) || (a >= 13 && a < 14.15 - m && b > P.z0 - 0.2 + m && b < P.z1 + 0.2 - m));      // (in the building or its walls)
+  const zone = (a, y, b) => inn(a, y, b) ? 'in' : solidOut(a, y, b) ? 'wall' : 'out';
+  const isOpen = () => CT.doors[0].open > 0.3, gap = (a, y, b) => isOpen() && a > P.x1 - 0.05 && a < 14.3 && Math.abs(b - D.z) < D.w / 2 + 0.03 && y > 0 && y < D.head + 0.03;
+  // from where you are to where it got to: '' if that's right, or what it went through
+  const cross = (p, q) => { const a = CT.l(p), b = CT.l(q), n = Math.max(2, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / 0.01)); let from = null, deep = 0; for (let i = 0; i <= n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t, k = gap(x, y, z) ? 'gap' : zone(x, y, z); if (k === 'gap') { deep = 0; from = null; continue; } if (from === null) { if (k !== 'wall') from = k; continue; } if (k === 'wall') { deep += 0.01; if (from === 'out' && deep > 0.35) return 'into the wall ' + [x, y, z].map(v => v.toFixed(2)); continue; } if (k !== from) return from + ' to ' + k + ' by ' + [x, y, z].map(v => v.toFixed(2)); deep = 0; } return ''; };
+  return { inn, solidOut, zone, cross, gap, isOpen, ceil, roof, BACK, R, P, D }; })();`;
