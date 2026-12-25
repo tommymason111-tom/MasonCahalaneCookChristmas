@@ -1,0 +1,5 @@
+dc3 34s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'list')
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:10:317)
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:12:3)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:88
+dc3 34s PROBLEMS 1 warning sharper: strips could not be checked
