@@ -1,0 +1,2 @@
+FL_reachbase_tewkes_house 29s walk tewkes house 2 fingerprint 3808201 points 600 clamp ms mean 0.0142 p99 0.100 some [[14.65,14.0803,0],[-5.7255,-3.1625,0],[-7.696,17.2309,0],[8.3708,7.0846,0]]
+FL_reachbase_tewkes_house 29s no errors
