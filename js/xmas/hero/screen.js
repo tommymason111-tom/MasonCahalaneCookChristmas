@@ -1,8 +1,8 @@
 // POWERS ON A PHONE AND A COMPUTER: the same card as the headset's wrist (card.js), over the screen, and two or three big buttons for what he can do.
 //   a small POWERS button (M on a computer) while he's himself: the four to choose from. With a suit on it's MOVES: every move and how it's done; touch one to put it on a button; CHANGE; TAKE IT OFF
-//   the big buttons: the moves marked big (a hero's info), and the last one picked off the card. On a computer each has its key on it: X, C, V, B, G, H in the order of his moves, or the move's own (key: 'X')
+//   the big buttons: the moves marked big (a hero's info), and the last one picked off the card. On a computer each has its key on it: X, C, V, B, G, H and on in the order of his moves, or the move's own (key: 'X')
 import { WHO, offered, HEAD, NOTE } from './hero.js';
-const KEYS = 'XCVBGHNJ', esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const KEYS = 'XCVBGHJKLUIOP', esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const LOOKS = `#hero-go { position: fixed; z-index: 5; right: max(14px, env(safe-area-inset-right)); top: max(74px, calc(env(safe-area-inset-top) + 66px)); min-height: 44px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 22px; border: 2px solid rgba(255,255,255,0.8); color: #fff; font: 900 14px/1 var(--fh, sans-serif); text-shadow: 0 1px 2px rgba(0,0,0,0.5); background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%), rgba(110,26,44,0.94); box-shadow: 0 6px 16px rgba(0,0,0,0.35); touch-action: manipulation; }
 #hero-go canvas { width: 30px; height: 30px; } #hero-go i { font-style: normal; font-size: 21px; } #hero-go kbd, .hero-b kbd { display: none; font: 800 11px/1 var(--fb, sans-serif); padding: 3px 6px; border-radius: 5px; background: rgba(0,0,0,0.38); } body.keys #hero-go kbd, body.keys .hero-b kbd { display: inline-block; }
 body.paused #hero-go, body.paused #hero-pad, body.in-vr #hero-go, body.in-vr #hero-pad, body:not(.playing) #hero-go, body:not(.playing) #hero-pad, #hero-go[hidden], #hero-pad[hidden], body.hero-open #hero-pad { display: none; }
@@ -25,7 +25,7 @@ export class Screen {
   get pics() { return this.H.card.pics; }
   // the moves a button does (one that's only how you fly, say, has no button: press: false)
   get able() { return this.H.moves.filter(m => m.press !== false); }
-  key(m) { return m.key || KEYS[this.able.indexOf(m)] || ''; }
+  key(m) { if (m.key) return m.key; const A = this.able, used = A.map(q => q.key || ''), free = [...KEYS].filter(k => !used.includes(k)); return free[A.filter(q => !q.key).indexOf(m)] || ''; }
   make() {
     if (this.live) return; this.live = true; if (!document.getElementById('hero-looks')) { const s = document.createElement('style'); s.id = 'hero-looks'; s.textContent = LOOKS; document.head.appendChild(s); }
     const el = (t, id) => { const e = document.createElement(t); e.id = id; e.hidden = true; document.body.appendChild(e); return e; }; this.go = el('button', 'hero-go'); this.go.type = 'button'; this.pad = el('div', 'hero-pad'); this.box = el('div', 'hero-card'); this.go.addEventListener('click', () => this.open(this.H.on ? 'moves' : 'choose')); this.box.addEventListener('click', (e) => this.click(e)); this.pics.start();

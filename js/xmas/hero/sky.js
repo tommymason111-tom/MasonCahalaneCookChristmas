@@ -1,24 +1,24 @@
 // WHAT THE FLYER AND THE SUN HERO SHARE (mighty.js, sunny.js): their light and wind (beams.js), their sounds, what a beam comes up against, and what it does to it. Made once for a house, whichever of them's on.
 //   const S = await Sky.of(H)
-//   S.cast(from, dir, far)     the first thing that way: { d, p, n, what }   what: 'person' (.who), 'food' (.item), 'candle' (.it), 'solid', or '' (nothing: out to far). One answer, used again: read it, don't keep it
+//   S.cast(from, dir, far)     the first thing that way: { d, p, n, what }   what: 'person' (.who), 'food' (.item), 'candle' (.it), 'kit' (.it: something of kit.js's to aim at), 'solid', or '' (nothing: out to far). One answer, used again: read it, don't keep it
 //   S.warm(hit, dt, kind)      a beam's been on that for dt: a candle lights, bread toasts, somebody hops
 //   S.people(pos, r)           whoever's within r: the family and the neighbours        S.hop(c, from)   makes them hop        S.blow(pos, dir, r, k)   wind: people stagger or go over, loose things are off
 //   S.wobble(pos, k)           the ornaments shake
 import * as THREE from 'three';
 import { early } from '../../early.js'; import { onLeave } from '../../pace.js';
-import { Beams, LOOKS } from './beams.js'; import { Arms } from './arms.js'; import { SkySound } from './sky_sound.js';
+import { Beams, LOOKS } from './beams.js'; import { Arms } from './arms.js'; import { Kit } from './kit.js'; import { SkySound } from './sky_sound.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _o = { d: 0, nx: 0, ny: 0, nz: 0 }, _i = V(), rnd = (a, b) => a + Math.random() * (b - a), TOAST = new THREE.Color(0.50, 0.27, 0.11);
 const TOASTY = /^(bap|roll|bread|toast|crumpet|muffin|bun|stuffing|yorkshire|sausageroll|mincepie|pigs|roast|marsh|pizza|doughnut|cookie|biscuit|cheese)/i;
 let CUR = null; onLeave(() => { if (CUR) { CUR.dispose(); CUR = null; } });
 
 export class Sky {
   static async of(H) { if (!CUR || CUR.H !== H) { if (CUR) CUR.dispose(); CUR = new Sky(H); } const S = CUR; if (!S.ok) await S.load(); return S; }
-  constructor(H) { this.H = H; this.g = H.g; this.snd = new SkySound(); this.arms = new Arms(H); this.t = 0; this.B = new Beams(H.g.scene); this.hits = null; this.hit = { d: 0, p: V(), n: V(0, 1, 0), what: '', who: null, item: null, it: null, far: false }; this.hot = new Map(); this.hopT = new Map(); this.toast = []; this.shake = 0; this.dead = false; this.ok = false; this.on = false; }
-  async load() { const on = () => !this.dead; await early(this.B.all, this.B.pics, on); if (this.dead) return; if (this.g.room.park && !this.hits) try { const m = await import('../dream/guns_hits.js'); if (!this.dead) { const o = this.H.o; this.hits = new m.Hits({ g: this.g, o: { driving: o.driving }, guns: null, cops: null }); } } catch (e) { console.warn('hero, what is out there', e); } this.ok = true; }
-  dispose() { this.dead = true; this.arms.off(); this.snd.off(); this.B.dispose(); this.untoast(); this.hits = null; }
-  start() { this.on = true; this.arms.on(); }
-  stop() { this.on = false; this.arms.off(); this.snd.off(); this.B.clear(); this.untoast(); this.hot.clear(); this.hopT.clear(); }
-  update(dt) { this.t += dt; this.B.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H && !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))) this.sort(p); }
+  constructor(H) { this.H = H; this.g = H.g; this.snd = new SkySound(); this.arms = new Arms(H); this.kit = new Kit(H, this); this.targets = null; this.t = 0; this.B = new Beams(H.g.scene); this.hits = null; this.hit = { d: 0, p: V(), n: V(0, 1, 0), what: '', who: null, item: null, it: null, far: false }; this.hot = new Map(); this.hopT = new Map(); this.toast = []; this.shake = 0; this.dead = false; this.ok = false; this.on = false; }
+  async load() { const on = () => !this.dead; await early(this.B.all, this.B.pics, on); if (this.dead) return; try { await this.kit.load(); } catch (e) { console.warn('hero, something to aim at', e); } if (this.dead) return; if (this.g.room.park && !this.hits) try { const m = await import('../dream/guns_hits.js'); if (!this.dead) { const o = this.H.o; this.hits = new m.Hits({ g: this.g, o: { driving: o.driving }, guns: null, cops: null }); } } catch (e) { console.warn('hero, what is out there', e); } this.ok = true; }
+  dispose() { this.dead = true; this.arms.off(); this.kit.dispose(); this.snd.off(); this.B.dispose(); this.untoast(); this.hits = null; }
+  start() { this.on = true; this.arms.on(); this.kit.on(); }
+  stop() { this.on = false; this.arms.off(); this.kit.off(); this.snd.off(); this.B.clear(); this.untoast(); this.hot.clear(); this.hopT.clear(); }
+  update(dt) { this.t += dt; this.B.update(dt); this.kit.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H && !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))) this.sort(p); }
   // (the park's own triangles, sorted a bit at a time while there's a suit on, so a beam ends on what you can see. As often as every other picture's spare time: guns_true.js says how much)
   sort(p) { const T = this.hits.true; this.odd = !this.odd; if (this.odd || T.bad) return; try { T.tick(p); } catch (e) { T.bad = true; console.warn('hero, sorting', e); } }
 
@@ -32,6 +32,7 @@ export class Sky {
     // (a bit of help: things this small, this far off, only have to be nearly looked at)
     const its = this.g.items ? this.g.items.items : []; for (const it of its) { if (it.dead || it.heldBy) continue; const d = this.by(from, dir, it.pos, best + 0.25, 0.05 + (it.radius || 0.04)); if (d >= 0) { best = Math.max(0.1, d - 0.02); R.what = 'food'; R.item = it; R.n.copy(dir).negate(); } }
     for (const c of this.candles()) { const d = this.by(from, dir, c.top, best + 0.12, 0.09); if (d >= 0) { best = d; R.what = 'candle'; R.it = c; R.n.copy(dir).negate(); } }
+    if (this.targets) for (const c of this.targets) { if (!c.live) continue; const d = this.by(from, dir, c.top, best + 0.12, c.r); if (d >= 0) { best = Math.max(0.1, d - c.r * 0.7); R.what = 'kit'; R.it = c; R.item = null; R.n.copy(dir).negate(); } }
     for (const c of this.people(_c.copy(from).addScaledVector(dir, Math.min(best, 40) / 2), Math.min(best, 40) / 2 + 2)) { const q = c.rag.parts.pelvis.body.position, m = this.by(from, dir, _b.set(q.x, q.y, q.z), best + 0.6, 1.3); if (m < 0) continue; for (const p of c.rag.list) { const k = p.body.position, d = this.by(from, dir, _b.set(k.x, k.y, k.z), best, p.name === 'head' ? 0.16 : 0.13); if (d >= 0 && d < best) { best = Math.max(0.1, d - 0.12); R.what = 'person'; R.who = c; R.item = R.it = null; R.n.copy(dir).negate(); } } }
     R.d = best; R.p.copy(from).addScaledVector(dir, best); return R; }
   // how far along a line it goes within r of a point (-1: it doesn't, or not before `far`)
@@ -40,6 +41,7 @@ export class Sky {
 
   // ---------------------------------------------------------------- what warmth does
   warm(R, dt, soft = false) {
+    if (R.what === 'kit') { R.it.warm(dt, soft); return; }
     if (R.what === 'candle') { if (R.it.light()) { this.snd.light(); this.B.sparks(R.it.top, UP, 5); this.H.say('candle', { pos: R.it.top }); } return; }
     if (R.what === 'person') { this.singe(R.who, dt, soft, R.p); return; }
     if (R.what === 'food') { const it = R.item, k = Math.min(1, (this.hot.get(it) || 0) + dt * 0.75); this.hot.set(it, k); if (Math.random() < dt * 9) this.B.steam(it.pos, 0.6 + k * 0.6, k > 0.8 ? 0xcfc6bc : 0xf4f7fa); this.brown(it, k); return; } }

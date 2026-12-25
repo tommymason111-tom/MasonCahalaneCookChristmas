@@ -53,7 +53,7 @@ export const WHO = {
   mighty: { id: 'mighty', name: 'SuperJim', power: 'Flying', credit: 'inspired by Superman', does: 'Flies, strong as ten, laser eyes', colours: ['#6e1a2c', '#f3e7cd', '#7a4a26'], icon: '🧨', badge: 'a cracker going bang', ready: true },
   tinsel: { id: 'tinsel', name: 'SpiderJim', power: 'Swinging', credit: 'inspired by Spider-Man', does: 'Swings on tinsel', colours: ['#1f5a3a', '#dfe6ea', '#c77b3a'], icon: '🎄', badge: 'a bauble with a zigzag', ready: true },
   snow: { id: 'snow', name: 'JimCrawler', power: 'Vanishing', credit: 'inspired by Nightcrawler', does: 'Vanishes, and turns up somewhere else', colours: ['#35235c', '#f6f7ff', '#a9b6e6'], icon: '❄️', badge: 'a snowflake with half of it missing', ready: true },
-  sunny: { id: 'sunny', name: 'Jimtry', power: 'Sun power', credit: 'inspired by Sentry', does: 'Powered by the sun', colours: ['#f28c1e', '#fffdf5', '#ffd36b'], row: '#b9570c', icon: '🌅', badge: 'half a sun over a rooftop', ready: true },
+  sunny: { id: 'sunny', name: 'Jimtry', power: 'Sun power', credit: 'inspired by Sentry', does: 'Powered by the sun', colours: ['#ffc928', '#fffdf5', '#f28c1e'], row: '#b9570c', icon: '🌅', badge: 'half a sun over a rooftop', ready: true },
 };
 export const ORDER = ['mighty', 'tinsel', 'snow', 'sunny'];
 
@@ -110,7 +110,8 @@ export class Hero {
         h.palm.copy(r.palm); h.aim.set(0, 0, -1).applyQuaternion(r.ctrl.getWorldQuaternion(_q)); h.face.set(-s, 0, 0).applyQuaternion(r.quat); h.trigger = r.sel; h.grip = r.sq; h.fist = r.isHand ? r.sel : r.sel && r.sq; h.full = !!(r.held || r.heldPart || r.extra || r.door || r.teddy || r.remoteGrab);
         // (the arm: from about where that shoulder is, under your head)
         _a.set(this.eye.x + rx * 0.17 * s, this.eye.y - 0.24, this.eye.z + rz * 0.17 * s); h.dir.subVectors(h.palm, _a); const d = h.dir.length(); if (d > 0.05) h.dir.divideScalar(d); else h.dir.copy(h.aim); h.out = clamp((d - 0.26) / 0.34, 0, 1);
-      } else { h.here = true; cam.updateMatrixWorld(true); h.palm.set(0.2 * s, -0.2, -0.42).applyMatrix4(cam.matrixWorld); h.dir.copy(this.look); h.aim.copy(this.look); h.face.copy(this.look); h.full = !!(h.i && p.flatHolder && p.flatHolder.held); h.out = h.fist ? 1 : 0.5; }
+      } else { h.here = true; cam.updateMatrixWorld(true); { const G = h.i ? p.flatGrip : p.flatGripL; if (G && G.visible && G.parent) G.getWorldPosition(h.palm); else h.palm.set(0.2 * s, -0.2, -0.42).applyMatrix4(cam.matrixWorld); }      // (the hand you can see, wherever it is just now: arms.js)
+         h.dir.copy(this.look); h.aim.copy(this.look); h.face.copy(this.look); h.full = !!(h.i && p.flatHolder && p.flatHolder.held); h.out = h.fist ? 1 : 0.5; }
       // (how fast, as you see it: against your own room, not the world)
       _b.copy(h.palm); p.rig.worldToLocal(_b); if (h.seen && dt > 1e-4) { _c.subVectors(_b, h.was).divideScalar(dt).applyQuaternion(p.rig.quaternion); h.vel.lerp(_c, Math.min(1, dt * 30)); } else h.vel.set(0, 0, 0); h.was.copy(_b); h.seen = true;
       if (xr) for (const [k] of KEYS) if (h.mine[k] && !h[k]) { h.mine[k] = false; this.guard(this.who, 'release', h, k); } } }
