@@ -15,7 +15,7 @@ for (const s of ['left', 'right']) { H[s] = new ControllerHand(s); await H[s].lo
 XF.addChristmasFood(); if (HOLD.sizedBy) HOLD.sizedBy(FOODSJS.foodSize);
 try { await THINGS.load('sandybay'); const RM = await import('/js/xmas/remade.js'); RM.dressFood(); await THINGS.pictures(); } catch (e) { console.log('things', e.message); }
 const mods = {}; const BAR = await import('/js/xmas/bar_things.js'), SET = await import('/js/xmas/bar_set.js'); BAR.mats();
-window.L = { THREE, H, G, HOLD, GRIPS, CFG, FOODSJS, THINGS, BAR, SET, V, scene };
+window.L = { R, THREE, H, G, HOLD, GRIPS, CFG, FOODSJS, THINGS, BAR, SET, V, scene };
 const food = (type, v = 0) => { const it = new FOODSJS.Item(type, v); it.obj.scale.setScalar(1); it.obj.traverse(o => { if (o.isLOD) { o.autoUpdate = false; o.levels.forEach((l, i) => { l.object.visible = i === 0; }); } }); return it.obj; };
 // how a thing sits: { o: its mesh, p, q (grip space), pose or curl }
 const kinds = {
