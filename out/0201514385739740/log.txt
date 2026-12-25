@@ -1,0 +1,1 @@
+Jfnv 28s captur {"in":true,"to":0,"here":true,"eyeToScreen":0.8}
