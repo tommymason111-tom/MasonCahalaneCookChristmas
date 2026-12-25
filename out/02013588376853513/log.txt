@@ -1,0 +1,11 @@
+Pm1n1b 25s NEW karen:tewkes:hangry: button at 3 s, title 1500 ms, last card at 9604; IN 7119 ms after the last card, 8 there
+Pm1n1b 25s    TITLE: 1502 ms, fair 1214 (ran 904, stood in line 288; graphics ran 3970, in line 2179)
+Pm1n1b 25s    CARDS: 9651 ms, fair 8724 (ran 5559, stood in line 927; graphics ran 16355, in line 5109)
+Pm1n1b 25s    AFTER THE LAST: 7093 ms, fair 6933 (ran 4591, stood in line 160; graphics ran 6605, in line 795)
+Pm1n1b 25s    FIRST SECONDS: 3162 ms, fair 2408 (ran 1470, stood in line 754; graphics ran 1375, in line 1281)
+Pm1n1b 25s    239 shaders; early 62,152; rehearsed 108.7 41.8 31.7 35.7 57.6 38.8 40.7 20.5 23.2 23.6 35 14.8 32.3 14 43.4 17.2 35.9 48.1 28.4 29.5 40.4 27.2 42.9 48.4 37.4 46.8
+Pm1n1b 25s    marks: menu-done -4730, models-in -4724, hall -4554, hall-made -4412, begun -3035, files -3034, level -2973, hall-hands -2373, hall-up -1639, vr-click 4, vr-session 6, hall-all 63, atlas 889, spawns 1060, photos 1202, light 2868, warmup 2868, family-ahead 2869, details 2869, compiled 4706, linked 4788, warm-tex 4796, changed 6389, warm-refl 6436, warm-geo 6437, warm-frame 6440, put-away 6454, cleared 6492, begun 6492, files 7297, level 7310, go 9324, atlas 9905, spawns 10036, photos 10169, light 10783, warmup 10784, family-ahead 10784, details 10784, compiled 12216, linked 12244, warm-tex 12245, warm-refl 13539, warm-geo 13539, warm-frame 14653, made 14667, waiting 14667, chosen 14667, family 14668, in-joan 14668, in-lisa 14671, in-tommy 14678, in-charli 14687, in-paul 14689, in-michael 14690, in-sophie 14691, in-jimmy 14692, photos-late 14693, all-in 14729, ready 14730, ready 14734, left-done 14751, walls 14828, sent 15133, nearly 16626, rehearsed 16631, vr-frame 16634
+Pm1n1b 26s    choosing: 470 pictures, gap middle 18 1in20 43 worst 112, over 50: 15 over 100: 1; own middle 1.6
+Pm1n1b 26s    lights: 369 pictures, gap middle 18 1in20 37 worst 84, over 50: 6 over 100: 0; own middle 1.3
+Pm1n1b 26s    house: 72 pictures, gap middle 38 1in20 64 worst 82, over 50: 11 over 100: 0; own middle 20.7
+Pm1n1b 26s    own in the house, each half second: 22.1 20.7 20.3 19.5 20.4 24.8

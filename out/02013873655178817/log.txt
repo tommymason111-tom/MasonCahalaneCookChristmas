@@ -1,0 +1,3 @@
+tn5 6s {"t":"👂 Nan can hear you now. In Free Roam, walk up to her and just talk","r":[14,42,531,44]}
+tn5 6s settings open, line shown: none
+tn5 6s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
