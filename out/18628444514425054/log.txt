@@ -1,1 +1,10 @@
 cf5 0s python there after 0 s, cores 4
+cf5 356s [   4.2] hall built
+[ 227.8] done print (497, 367, 3)
+[ 307.3] done book (185, 644, 3)
+[ 354.8] done back (151, 476, 3)
+cf5 356s back back.npy 431384
+cf5 356s back book.npy 714968
+cf5 356s back print.npy 1094522
+cf5 356s done in 356 s
+cf5 356s no errors
