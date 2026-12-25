@@ -32,7 +32,7 @@ export default class Statues {
     for (const a of this.all) { if (this.sees(a)) { if (!inn) a.seen += step; a.away = 0; if (a.steps && !inn && a.seen > 0.45) back++; } else a.away += step; if (a.out) out++; }
     if (this.homing) { if (!out) { let n = 0; for (const a of this.all) if (a.seen > 0.6) n++; if (n > 4 || d > NEAR || (this.after += step) > 20) this.end(n > 4 && this.told); return; } if (!this.todo.length) for (const a of this.all) if (a.out && a.away > 0.6 && !this.sees(a, a.s.x, a.s.z)) this.todo.push(a); return; }
     // (they've been seen to have moved)
-    if (this.going && !this.told && back >= 3) { this.told = true; this.E.tell('🗿', 'Did those statues just move?', "They only do it when you're not looking...", 4.5); }
+    if (this.going && !this.told && back >= 3) { this.told = true; this.E.found('statues'); this.E.tell('🗿', 'Did those statues just move?', "They only do it when you're not looking...", 4.5); }
     if (!this.todo.length) { let n = 0; for (const a of this.all) if (a.seen > SEE && a.away > AWAY) { a.seen = 0; if (a.steps < STEPS && Math.random() < 0.75 && n < 14) { this.todo.push(a); n++; } } if (n) { this.going = true; const a = this.todo[n >> 1]; this.g.sfx('stone_shuffle', _v.set(a.at.x, 0.2, a.at.z), 0.8); } }
   }
   // one of them's go: nearer you, or home

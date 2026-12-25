@@ -995,6 +995,10 @@
     #set-updates .upd:first-child { border-color: rgba(127,240,174,0.35); background: rgba(52,199,124,0.08); } #set-updates .upd:first-child b::after { content: 'NEW'; margin-left: 8px; padding: 2px 6px; border-radius: 6px; background: #34c77c; color: #fff; font: 900 10px var(--fb); letter-spacing: 0.08em; vertical-align: 2px; }
     #set-updates ul { margin: 0; padding-left: 18px; } #set-updates li { margin: 3px 0; color: var(--snow); }
     .midbtn { width: 100%; margin-top: 10px; min-height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); color: #fff; font: 800 15px var(--fh); transition: transform 0.12s; } .midbtn:active { transform: scale(0.97); }
+    /* (room for the book's button: a computer's window that isn't very tall, and a small phone on its side) */
+    @media (min-width: 700px) and (min-height: 541px) and (max-height: 760px) { #sc-title .title-wrap { margin-bottom: 8px; } #sc-title .panel.card { padding: 14px 20px; } #sc-title #btn-play { min-height: 58px; } #btn-book { min-height: 44px; } #sc-title .title-ver { margin-top: 6px; } }
+    @media (orientation: landscape) and (max-height: 540px) and (max-width: 720px) { #sc-title { column-gap: 16px; } #sc-title .title-wrap { flex-basis: 250px; } #sc-title .panel { flex-basis: 260px; } #sc-title .title-small { letter-spacing: 0.02em; font-size: 10.5px; } }
+    #btn-book em, .pm button[data-p="book"] em { font-style: normal; font-weight: 700; color: var(--gold); white-space: nowrap; }
     .midbtn.quiet { background: transparent; border-color: transparent; color: var(--muted); margin-top: 4px; }
     #set-dev { font-family: 'Courier New', monospace; letter-spacing: 1px; color: #39ff14; border-color: rgba(57,255,20,0.5); background: rgba(0,20,4,0.6); text-shadow: 0 0 6px rgba(57,255,20,0.6); } #set-dev.locked { color: #ff8a8a; border-color: rgba(255,120,120,0.4); background: rgba(40,0,0,0.4); text-shadow: none; }
     #dev-code { display: flex; gap: 8px; margin-top: 10px; } #dev-code[hidden] { display: none; }
@@ -1270,6 +1274,7 @@
       <div class="panel card">
         <button class="big green" id="title-vr" hidden>PLAY IN VR</button>
         <button class="big" id="btn-play"><span class="gift">🎁</span> PLAY</button>
+        <button type="button" class="midbtn" id="btn-book">📖 Book of surprises <em></em></button>
         <div class="tag">Dinner's at two. Nan gets hangry at 2:01. One argument (Paul). Two families. One Nan.</div>
       </div>
       <div class="title-ver" id="title-ver"></div>

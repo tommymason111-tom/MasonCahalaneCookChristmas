@@ -12,6 +12,7 @@ import * as V from './vrcards.js';
 import { box, merged, fairy } from './vrhall.js';
 import { FAMILY } from './family.js';
 import { art, IMG, picture, plain, nameOf, sheet, quiet, Panel, Pointer, comfortPanel } from './vrparts.js';
+import { bookPanel } from './vrbook.js';
 import { cross } from './ways.js';
 import { controllerOf, handsIdle } from '../player.js';
 import { Wrist } from './wrist.js';
@@ -78,8 +79,8 @@ export class HouseUi {
   }
   // Y's card. extra: one more button on it, under Resume
   paused(extra) {
-    const A = this.A, shut = () => this.shut(), L = [['Resume', 'play', V.RED, () => this.resume()], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }], ['Comfort', 'chair', '#7a2a5a', () => this.show(this.comf)], ['Take me back', 'back', '#8a5a1a', () => { this.resume(); A.back(); }]]; if (extra) L.splice(1, 0, extra);
-    return new Panel({ w: 0.78, h: 0.98 + (L.length - 5) * 0.116, buttons: btns(L, 40, 164, 700, extra ? 137.7 : 143.6, extra ? 14 : 16), draw: (g, W) => { V.holly(g, 150, 88, 1.9, -0.4); V.holly(g, W - 150, 88, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Paused', W / 2, 84, 380, 104, V.TITLE, 700); } });
+    const A = this.A, shut = () => this.shut(), L = [['Resume', 'play', V.RED, () => this.resume()], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }], ['Comfort', 'chair', '#7a2a5a', () => this.show(this.comf)], ['Surprises', 'book', '#176577', () => this.show(this.book)], ['Take me back', 'back', '#8a5a1a', () => { this.resume(); A.back(); }]]; if (extra) L.splice(1, 0, extra);
+    return new Panel({ w: 0.78, h: (186 + L.length * 140) / 1000, buttons: btns(L, 40, 164, 700, 126, 14), draw: (g, W) => { V.holly(g, 150, 88, 1.9, -0.4); V.holly(g, W - 150, 88, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Paused', W / 2, 84, 380, 104, V.TITLE, 700); } });
   }
   // THE TEST ROOM'S BOARD (testroom.js): it goes with the house, so it's let go of when you leave (off)
   wear(B) { this.off(); this.test = B; this.usual = this.pause; this.pause = this.paused(['Test board', 'board', V.PLUM, () => this.show(B)]); this.root.add(B.root, this.pause.root); this.warm(); }
@@ -93,13 +94,15 @@ export class HouseUi {
     await A.rest();
     this.comf = comfortPanel({ comfort: A.comfort, music: A.music, height: () => { A.height(); this.again = 0.3; }, done: () => this.show(this.pause) });
     await A.rest();
+    this.book = bookPanel({ done: () => this.show(this.pause) });
+    await A.rest();
     // ---- the end: a board on an easel
     this.res = { title: '', rows: [], line: '' };
     this.board = new Panel({ w: 0.84, h: 1.02, buttons: btns([['Play again', 'again', V.RED, () => { shut(); A.again(); }], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }]], 40, 440, 760, 171.3, 16), draw: (g, W) => this.printBoard(g, W) });
     await A.rest();
     const E = this.easel = new THREE.Group(); E.rotation.order = 'YXZ'; E.visible = false; { const l = [], oak = 0xa97a48, h = 1.02, y0 = 1.40, top = y0 + h / 2 + 0.16; for (const q of [-1, 1]) { const x0 = q * 0.44, x1 = q * 0.12, len = Math.hypot(top, x0 - x1); box(l, 0.04, len, 0.028, (x0 + x1) / 2, top / 2, 0, oak, [0, 0, Math.atan2(x0 - x1, top)]); } box(l, 0.34, 0.05, 0.03, 0, top - 0.06, 0.004, oak); box(l, 0.90, 0.035, 0.085, 0, y0 - h / 2 - 0.018, 0.03, 0x986c3e); box(l, 0.035, top * 1.02, 0.028, 0, top / 2, -0.30, oak, [0.30, 0, 0]);
       const wood = merged(l, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 })); E.add(quiet(this.wood = wood)); this.board.root.position.set(0, y0, 0.03); E.add(this.board.root); E.rotation.x = -0.07; }
-    R.add(this.pause.root, this.comf.root, E);
+    R.add(this.pause.root, this.comf.root, this.book.root, E);
     await A.rest();
     // ---- a word about what's just happened (what to DO is on your wrist: wrist.js)
     this.note = { w: 0.5, h: 0.092, t: 0 }; this.note.tex = V.paint(this.note.w, this.note.h, () => {}, 1200); this.note.m = sheet(this.note.tex, this.note.w, this.note.h, { r: 0.02, order: 8990 }); this.note.m.visible = false; this.note.m.frustumCulled = false; R.add(this.note.m);

@@ -3,6 +3,7 @@
 // Quick start for testing: ?go=1&me=tommy&place=sandybay&mode=roam
 import { FAMILY, TEAMS } from './family.js';
 import { last as lastClosed } from './blackbox.js';
+import { openBook, count as inBook } from './book.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
 export const GAME_VERSION = '2.94.1';
@@ -651,6 +652,8 @@ const when = (v) => { const w = GAME_WHEN[v]; if (!w) return ''; const d = new D
   return d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' }).replace(/ (am|pm)$/, '$1'); };
 $('#set-version').textContent = 'v' + GAME_VERSION; $('#set-date').textContent = when(GAME_VERSION); $('#title-ver').textContent = (TEST ? 'TEST PAGE · v' : 'v') + GAME_VERSION; if (TEST) document.title = 'TEST · ' + document.title;
 $('#set-updates').innerHTML = GAME_UPDATES.map(([v, list]) => `<div class="upd"><b>v${v}${when(v) ? ` <i>${when(v)}</i>` : ''}</b><ul>${list.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('');
+// the book of surprises (book.js), under PLAY: how many have been found
+const drawBook = () => { const c = inBook(); $('#btn-book em').textContent = `${c.n} of ${c.all}`; }; drawBook(); addEventListener('xm-book', drawBook); $('#btn-book').addEventListener('click', () => { blip(); openBook(); });
 const openSet = (on) => { $('#settings').hidden = !on; if (on) blip(); };
 // (if it closed by itself last time: where it had got to, to copy and send)
 { const c = lastClosed(); if (c) { $('#set-closed').hidden = false; $('#set-closed').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(c.text); ok = true; } catch (e) {} if (!ok) { const t = $('#set-closed-text'); t.hidden = false; t.value = c.text; t.select(); } else $('#set-closed').textContent = '✓ Copied: paste it to Claude'; }); } }
