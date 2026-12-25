@@ -1,0 +1,5 @@
+swt 39s hyd dots changed %: by the wind in 0.8 s 7.9 by leaning in 19.7 and after 0 [0.7333333333333333,1.5333333333333348]
+swt 42s shrub dots changed %: by the wind in 0.8 s 3.7 by leaning in 3.1 and after 0 [1.9666666666666692,2.7666666666666666]
+swt 44s privet dots changed %: by the wind in 0.8 s 11.8 by leaning in 9.1 and after 0 [3.1999999999999984,3.9999999999999956]
+swt 49s cherry dots changed %: by the wind in 0.8 s 4.1 by leaning in 0.2 and after 0 [4.433333333333327,5.2333333333333245]
+swt 49s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,1 +1,2 @@
 gOt 18s OLD SAYS sharper: strips could not be checked
+gOt 43s OLD 90 doors, 340 boxes to walk round, shadow {"skips":30,"draws":67,"house":25,"still":114,"moving":25,"swaps":86,"copies":8}; trying 0 to 24, 1 times each
