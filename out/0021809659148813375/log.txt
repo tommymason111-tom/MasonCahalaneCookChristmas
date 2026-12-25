@@ -1,0 +1,6 @@
+M2q 38s ready {"ok":true,"ms":7428,"n":{"ensuite":["-1.28 1.5 -9.57 0.79 0.58"],"spare":["2.64 1.45 -2.59 0.66 0.7"],"hall":["1.15 1.5 -0.6 0.46 0.66"],"bath":["2.75 1.52 -2.42 0.51 0.6"],"study":["-8.21 1.6 -4.62 1.1 0.72"]},"tw":9,"stand":1.600000023841858,"s":1.026957653300294,"eyeB":[-0.001,1.553,0.1]}
+M2q 41s hall:walk {"name":"hall","pose":"walk","walk":{"jerkMm":{"pelvis":152.1,"chest":145,"head":144.3,"lLegL":176.1,"lLegR":245.2},"eyesOutMm":84.4,"moved":0.02},"panes":"1.15 -0.6","on":"hall","bits":1,"away":1.63,"spent":0.39,"tris":46677,"picks":"46677","n":1,"waiting":0,"who":[],"s":1.056,"eyeOff":0.001,"handOff":[0,0],"bob":-0.02,"root":[0.22,0,0.07],"head":[0.3,1.75,0.08],"up":0}
+M2q 52s drawn {"calls":262,"tris":657494}
+M2q 52s spare:stand {"name":"spare","pose":"stand","walk":{"jerkMm":{"pelvis":152.1,"chest":145,"head":144.3,"lLegL":176.1,"lLegR":245.2},"eyesOutMm":84.4,"moved":0.02},"panes":"2.64 -2.59","on":"spare","bits":4,"away":2.52,"spent":0.3,"tris":23339,"picks":"23339","n":1,"waiting":0,"who":[],"s":1.059,"eyeOff":0,"handOff":[0,0],"bob":-0.03,"root":[2.49,0,-3.72],"head":[2.64,1.6,-3.89],"up":0}
+M2q 59s drawn {"calls":246,"tris":591170}
+M2q 59s no errors
