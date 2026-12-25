@@ -1,0 +1,2 @@
+cl 61s road perdot 5.225 small 210 ms 367 draws 982117 triangles; without the shadow picture 367 982117
+cl 74s along perdot 3.967 small 193 ms 336 draws 1069437 triangles; without the shadow picture 336 1069437
