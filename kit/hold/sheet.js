@@ -1,6 +1,6 @@
 // the hand and what's in it, on its own: no house. window.sheet(list, opts) -> a picture of every one, from two sides, each hand
 import * as THREE from 'three';
-import { ControllerHand } from '/js/hands.js';
+import { OwnHand as ControllerHand } from '/js/ownhand.js'; import '/js/xmas/mygrips.js';
 import * as HOLD from '/js/hold.js';
 import * as GRIPS from '/js/xmas/grips.js';
 import * as CFG from '/js/config.js';
