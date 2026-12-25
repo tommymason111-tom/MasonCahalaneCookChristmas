@@ -1,5 +1,0 @@
-Nhit 125s family plain: 2 of 40 counted, 0 counted twice, 0 hit somebody else
-Nhit 125s by kind [tried, counted, twice] {"give":[6,0,0],"pat":[2,0,0],"past":[7,0,0],"turn":[2,0,0],"wave":[7,0,0],"hug":[2,0,0],"away":[1,0,0],"stepin":[4,0,0],"holdnear":[3,0,0],"grab":[2,1,0],"shake":[2,0,0],"eat":[1,0,0],"reach":[1,1,0]}
-Nhit 125s wrongly [["grab","tommy",[1,1.55,"uArmL","slap"],0.001,1.5],["reach","tommy",[1,1.55,"chest","slap"],0.029,1.6]]
-Nhit 125s ko 0 who ["tommy","joan","jimmy","lisa","michael","karen"]
-Nhit 125s no errors

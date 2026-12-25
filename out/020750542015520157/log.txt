@@ -1,0 +1,11 @@
+ny_fcs2 127s old programs 161, pictures 357, shapes 457, in the air -
+ny_fcs2 127s new programs 163, pictures 364, shapes 455, in the air -
+ny_fcs2 198s gard       LIVE    139 draws 381418 tris, js 6.20 ms, chip 382.9 ms  shaders 163
+ny_fcs2 198s gard       day     138 draws 382189 tris, js 4.20 ms, chip 246.2 ms -35.7% shaders 165
+ny_fcs2 198s gard       night   139 draws 384773 tris, js 3.20 ms, chip 306.9 ms -19.8% shaders 165
+ny_fcs2 214s FAILED page.evaluate: ReferenceError: XM is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:42)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ny_fcs2 214s PROBLEMS 13 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

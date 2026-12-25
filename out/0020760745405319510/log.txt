@@ -1,0 +1,14 @@
+Qdipquest 54s traffic true
+Qdipquest 102s by the pool [-230.3291667802482,80.30911628227354]
+Qdipquest 111s   pool {"about":"hettie bev lynn nige","swim":["lynn in wait 0.0","bev out wait 0.0","nige in wait 0.0","walt in  0.0"],"bombs":0,"cars":["road 6.8","out 0.0","out 0.0","out 0.0"],"nearest":91.5,"held":{},"nan":false,"ms":[12.8,62.7,823.1],"count":{"frights":0,"hits":0,"homes":0,"outs":3}}
+Qdipquest 115s   pool {"about":"hettie bev trev lynn nige walt","swim":["lynn in wait 0.0","bev out wait 0.0","nige in wait 0.0","walt in wait 0.0","trev in go 0.0"],"bombs":1,"cars":["road 6.4","road 6.5","road 6.0","out 2.1","road 0.5"],"nearest":39.6,"held":{},"nan":false,"ms":[8.6,12.1,13.1],"count":{"frights":0,"hits":0,"homes":0,"outs":5}}
+Qdipquest 120s   pool {"about":"hettie bev trev lynn nige walt","swim":["lynn in wait 0.0","bev out act 0.0","nige in wait 0.0","walt in wait 0.0","trev out run 0.0"],"bombs":1,"cars":["road 6.4","road 5.5","road 6.0","road 4.0"],"nearest":39.6,"held":{},"nan":false,"ms":[8.8,13.5,15.5],"count":{"frights":0,"hits":0,"homes":0,"outs":5}}
+Qdipquest 123s   pool {"about":"hettie bev trev lynn nige walt","swim":["lynn in wait 0.0","bev out wait 0.0","nige in wait 0.0","walt in go 0.0","trev in go 0.0"],"bombs":2,"cars":["road 3.7","road 4.6","road 4.3","road 6.2"],"nearest":35.8,"held":{},"nan":false,"ms":[8,11.4,13.5],"count":{"frights":0,"hits":0,"homes":0,"outs":6}}
+Qdipquest 127s   pool {"about":"hettie bev trev lynn nige walt","swim":["lynn in wait 0.0","bev out wait 0.0","nige in wait 0.0","walt in wait 0.0","trev in act 0.0"],"bombs":3,"cars":["road 3.8","road 5.7","road 2.6","road 6.4"],"nearest":35.8,"held":{},"nan":false,"ms":[8.2,11.2,12.6],"count":{"frights":0,"hits":0,"homes":0,"outs":6}}
+Qdipquest 129s by the road [-276.2671776352369,130.51488611985843]
+Qdipquest 132s   road {"about":"hettie des wilf maureen","swim":null,"bombs":null,"cars":["road 4.6","road 5.7","road 5.0"],"nearest":35.8,"held":{},"nan":false,"ms":[7.9,9.9,15.6],"count":{"frights":0,"hits":0,"homes":0,"outs":6}}
+Qdipquest 136s   road {"about":"hettie des wilf maureen","swim":null,"bombs":null,"cars":["road 0.0","road 0.0","road 0.0"],"nearest":35.8,"held":{},"nan":false,"ms":[7.9,8.9,10],"count":{"frights":0,"hits":0,"homes":0,"outs":6}}
+Qdipquest 140s   road {"about":"hettie des wilf maureen","swim":null,"bombs":null,"cars":["road 3.5","road 4.1","road 4.3"],"nearest":35.8,"held":{},"nan":false,"ms":[7.8,9.2,10.4],"count":{"frights":0,"hits":0,"homes":0,"outs":6}}
+Qdipquest 140s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
