@@ -5,6 +5,8 @@
 //   shadersAhead(renderer, { place, how })     place(): the house most likely wanted.  how(): 'title' | 'hall' | 'still' | 'idle' | 'go' | 'in', 'soon' for not in this picture, and 'no' for not now
 //                                              (at the cards. hall: moving about, still: not, idle: and the house behind it's ready)
 //   .want(2) the suits', .want(3) the bad guys'     made only once somebody asks, one at a time while he's playing. A promise: they're all there (or it's been long enough). now: before anything else that's still to come
+//   .some(3, line)          the same, but only those with that line in them (they're started from the top of the list). A promise
+//   .hurry(fn)              fn(): is somebody stood waiting for them this very moment? Then there's less of a breather between
 //   .said()                                    how many were asked for, and how many were there already (the black box)
 // One that isn't on the list (or has changed since the list was made) is made the way it always was, and kept in mind on the device for next time.
 import LIST from './shaderlist.js'; import { chipBegun } from './chipload.js';
@@ -39,8 +41,10 @@ export function shadersAhead(renderer, { place, how }) {
   const done = (g) => { if (par) return P.getProgramParameter.call(gl, g.p, PAR); if (!g.s) return true; const w = P.clientWaitSync.call(gl, g.s, 0, 0); if (w === 0x911B) return false; P.deleteSync.call(gl, g.s); return true; };
   let wake = null; const rest = (ms) => new Promise(r => { wake = r; setTimeout(r, ms); });
   // (the suits', and whoever comes for him: most never put one on, so they're not made for the door, or for anybody who hasn't asked)
-  const tell = () => { for (const [n, q] of wants) if (dead || (!todo.some(o => o.late === n && (o.h === '' || o.h.includes(place()[0]))) && ![...going].some(g => g.n === n))) q.go(); };
-  const want = (n, now = false) => { if (now) first = n; let q = wants.get(n); if (!q) { q = {}; q.p = new Promise(r => { q.go = r; setTimeout(r, 25000); }); wants.set(n, q); } if (wake) wake(); tell(); return q.p; };
+  let brisk = () => false; const with_ = (o, k) => k < 0 || (!!o.L && lines.n.subarray(o.L[0][0], o.L[0][1]).includes(k));
+  const tell = () => { for (const { n, k, go } of wants.values()) if (dead || (!todo.some(o => o.late === n && (o.h === '' || o.h.includes(place()[0])) && with_(o, k)) && ![...going].some(g => g.n === n && with_(g.o, k)))) go(); };
+  const want = (n, now = false, k = -1) => { if (now) first = n; const id = k < 0 ? n : n + ' ' + k; let q = wants.get(id); if (!q) { q = { n, k }; q.p = new Promise(r => { q.go = r; setTimeout(r, 25000); }); wants.set(id, q); } if (wake) wake(); tell(); return q.p; };
+  const some = (n, line) => { const all = want(n, true), k = lines ? lines.t.indexOf(line) : -1; return k < 0 ? all : want(n, true, k); };
   const run = async () => {
     while (!dead) { const w = how(), at = place(); if (w === 'no') { await rest(100); continue; } if (w === 'soon') { await rest(6); continue; }      // (soon: not in this picture of the hallway. steady.js)
       for (const g of going) if (done(g)) { going.delete(g); if (wants.size) tell(); if (w !== 'in') P.getProgramParameter.call(gl, g.p, 0x8B86); } else if (performance.now() - g.at > 8000) going.delete(g);      // (never held up by one that doesn't answer. Done: what it calls its things is asked for now. The browser fetches the lot the first time, which is a wait, and has them by it from then on)
@@ -48,8 +52,8 @@ export function shadersAhead(renderer, { place, how }) {
       const mine = (o) => o.h === '' || o.h.includes(at[0]), find = (f) => todo.findIndex(f); let i = find(o => !o.late && mine(o));      // (what this house is stood on; then, with nobody in the headset yet or stood still at the cards, what the other one is. What turns up once you're in and about waits till you are, or it's done on the title page: never in the hallway.
       //  Each one's a picture of the hallway that nothing else can be sent in, so while this house still has a lot to send that's all there is: the other sixty held its pictures up by a second or two)
       if (i < 0 && (w === 'title' || w === 'still' || w === 'idle')) i = find(o => !o.late); if (w === 'in' && first) { const j = find(o => o.late === first && mine(o)); if (j >= 0) i = j; } if (i < 0 && (w === 'title' || w === 'in')) i = find(o => o.late < 2 && (!o.own || w === 'in') && mine(o)); if (i < 0 && w === 'in') i = find(o => wants.has(o.late) && mine(o)); if (i < 0) { if (!todo.length) return; await rest(w === 'in' ? 2000 : 300); continue; } const o = todo[i];
-      todo.splice(i, 1); try { made(o); names.add(o.k); if (asked(o)) { tell(); continue; } const p = make(o); if (w === 'title') said.early++; going.add({ p, n: o.late, at: performance.now(), s: par ? null : P.fenceSync.call(gl, 0x9117, 0) }); P.flush.call(gl); } catch (e) { console.warn('shaders ahead', e); todo.length = 0; tell(); return; }
-      await rest(w === 'title' ? 0 : w === 'go' ? 8 : w === 'hall' || w === 'still' ? 14 : w === 'idle' ? 40 : o.late > 1 && o.late === first ? 110 : 250); } };      // (you're stood in the hallway, or playing: one, then a breather)
+      todo.splice(i, 1); try { made(o); names.add(o.k); if (asked(o)) { tell(); continue; } const p = make(o); if (w === 'title') said.early++; going.add({ p, o, n: o.late, at: performance.now(), s: par ? null : P.fenceSync.call(gl, 0x9117, 0) }); P.flush.call(gl); } catch (e) { console.warn('shaders ahead', e); todo.length = 0; tell(); return; }
+      await rest(w === 'title' ? 0 : w === 'go' ? 8 : w === 'hall' || w === 'still' ? 14 : w === 'idle' ? 40 : o.late > 1 && o.late === first ? (brisk() ? 16 : 110) : 250); } };      // (you're stood in the hallway, or playing: one, then a breather)
   const asked = (o) => { if (missed.has(o.k) && !o.twice) { missed.delete(o.k); return true; } return false; };      // (three.js got there first)
   const start = async () => { try { own = Object.values((await inDb('readonly', s => s.get('own'))) || {}).filter(o => o.length > 4); } catch (e) {}
     try { const r = await fetch(new URL('../assets/ready/' + LIST.f, import.meta.url)); if (r.ok) { const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(b).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); lines = { t: j.t, n: new Uint16Array(b.slice(4 + n)) }; todo = j.s.map(([v0, v1, f1, a, h, late]) => ({ L: [[v0, v1], [v1, f1]], a, h, late: +late || 0 })); } } catch (e) { console.warn('shaders ahead', e); }
@@ -59,5 +63,5 @@ export function shadersAhead(renderer, { place, how }) {
   renderer.domElement.addEventListener('webglcontextlost', () => { dead = true; pool.clear(); spare = 0; going.clear(); });
   // (what wasn't on the list, kept for next time, and what it was for: only what's been wanted lately. Kept without that, everything a round with the suit on had asked for was made in the lobby the next time, before the house)
   const keep = async () => { try { for (const [k, o] of missed) if (listed(o)) missed.delete(k); const L = [...own.filter(o => usedOwn.has(key(o[0], o[1], o[2]))), ...missed.values()].slice(-MOST); if (L.length || own.length) await inDb('readwrite', s => s.put(L, 'own')); } catch (e) {} };
-  start(); return { said: () => ({ ...said, left: todo.length, spare }), want, keep, stop: () => { dead = true; tell(); }, missed };
+  start(); return { said: () => ({ ...said, left: todo.length, spare }), want, some, hurry: (fn) => { brisk = fn || (() => false); }, keep, stop: () => { dead = true; tell(); }, missed };
 }

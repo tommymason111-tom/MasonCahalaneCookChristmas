@@ -1,6 +1,6 @@
 // THE ARMY COMES FOR HIM (raid.js, R.army): who comes, when, and how they turn up. C.A.P.E.: Costumed And Powered Emergencies. Made up, all of it, and only ever after him: only in Free Roam with a suit on, and nobody and nothing else is ever touched.
 //   turn about with the robots: the robots, a rest, the squad in their truck, a rest, robots, then a helicopter with soldiers down its ropes, and jets after that: a bit more of them each time, and never more than six on foot, a truck, a helicopter and two jets.
-//   A = new Army(R)   await A.load()   A.turn() -> true: it's theirs   A.more how many still to come   A.update(dt)   A.away() stood down, off they go   A.clear()   A.won()   A.dispose()
+//   A = new Army(R)   await A.load(only)   A.rest() the machines   A.turn() -> true: it's theirs   A.more how many still to come   A.update(dt)   A.away() stood down, off they go   A.clear()   A.won()   A.dispose()
 //   A.S the squad (army_foot.js)     A.air the machines (army_air.js), if they're there; without them they come running      A.shots (army_shots.js)     A.may(f) is it that machine's go?     A.boom(at, size)     A.hail(which) over the loudhailer
 // Everything's made in the quiet after the suit goes on, a bit at a time (raid.js's load), and nothing's drawn or worked out till they come.
 import * as THREE from 'three';
@@ -17,8 +17,10 @@ const GOES = [
 export class Army {
   constructor(R) { this.R = R; this.H = R.H; this.S = this.air = this.shots = null; this.n = 0; this.mine = false; this.due = []; this.run = []; this.fresh(); }
   fresh() { this.due.length = 0; this.t = 0; this.go = false; this.goT = 0; this.signal = null; this.sigT = 0; this.drum = 0; this.hailT = 0; this.had = 0; this.lost_ = 0; this.said = 0; this.talkT = 3; this.boss = null; this.on = false; this.lastGo = -9; }
-  async load() {
-    Object.assign(SAY, ARMY); const S = this.S = new Squad(this.R); await S.load(); if (this.H.dead) return; const N = this.shots = new ArmyShots(this); await N.load(); if (this.H.dead) return; S.swat = (p, r) => N.swat(p, r); S.zap = (o, d, far) => N.burn(o, d, far); S.catch = (h) => N.take(h); this.R.join(S); S.onStep = (f, l, k) => { if (f.d2 < 160) sound('step', l.p, Math.min(0.6, 0.3 + k * 0.2), 0.05); };
+  // (only: just the squad and what they fire, so they can come. rest(): then the machines, after them. turn() does without those till they're there)
+  async load(only = false) {
+    Object.assign(SAY, ARMY); const S = this.S = new Squad(this.R), N = this.shots = new ArmyShots(this); await Promise.all([S.load(), N.load()]); if (this.H.dead) return; S.swat = (p, r) => N.swat(p, r); S.zap = (o, d, far) => N.burn(o, d, far); S.catch = (h) => N.take(h); this.R.join(S); S.onStep = (f, l, k) => { if (f.d2 < 160) sound('step', l.p, Math.min(0.6, 0.3 + k * 0.2), 0.05); }; if (!only) await this.rest(); }
+  async rest() { if (this.air || !this.S || this.H.dead) return;
     try { const A = new (await import('./army_air.js')).Air(this.H); await A.load(); if (this.H.dead) { A.dispose(); return; } this.air = A; this.R.join(A); const d = A.onDone; A.onDone = (f, how) => { for (const s of A.seats(f)) if (s.who && s.who.alive) this.tumble(s.who); if (d) d(f, how); }; A.onBail = (f, seats) => this.bail(f, seats); } catch (e) { console.warn('hero, army in the air', e); this.air = null; } }
 
   // ---------------------------------------------------------------- whose turn is it: theirs, then the robots', then theirs

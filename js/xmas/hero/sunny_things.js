@@ -1,9 +1,9 @@
 // WHAT GROWS AND TURNS UP WHERE THE SUN HERO'S BEEN (sunny.js): flowers, sunflowers that turn to follow him, sunglasses on everybody he shines on, and a deckchair to go with them. One drawing for each kind however many there are,
-// nothing drawn when there are none, all made while he's spinning into the suit.
+// nothing drawn when there are none, all made beforehand and only read in (shelf.js).
 //   T.flowers(p, n, wide)     some come up round there        T.sunflower(p)   a big one
 //   T.shades(c, secs, sit)    sunglasses on them for that long, and (sit) a deckchair under them if they're free to sit in it
 //   T.update(dt, eye)   T.clear()   T.dispose()
-import * as THREE from 'three';
+import * as THREE from 'three'; import { made as shelved } from './shelf.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = V(), _s = V(), _a = V(), _h = V(), UP = V(0, 1, 0), HIDE = new THREE.Matrix4().makeScale(0, 0, 0), rnd = (a, b) => a + Math.random() * (b - a);
 const FLOWERS = 90, SUNS = 10, SPECS = 12, CHAIRS = 6, STAY = 45;
 // a shape made of bits, each with its own colour: [geometry, colour, where, turned, how big]
@@ -30,7 +30,7 @@ class Bed { constructor(root, geo, mat, many, name, dyed) { const m = this.m = n
 const WHITE = new THREE.Color(1, 1, 1), DYES = ['#ffffff', '#ffd23a', '#ff8fb0', '#ffb04a', '#b79bff', '#ff6a5a'].map(c => new THREE.Color(c)), back = (x) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;      // (up a touch too far, and settling)
 
 export class Things {
-  constructor(H, sky) { this.H = H; this.sky = sky; this.t = 0; const r = this.root = new THREE.Group(); r.name = 'what the sun hero leaves behind him'; r.userData.live = true; this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }); this.beds = [this.small = new Bed(r, daisy(), this.mat, FLOWERS, 'flowers', true), this.big = new Bed(r, sunflower(), this.mat, SUNS, 'sunflowers', true), this.specs = new Bed(r, shades(), this.mat, SPECS, 'sunglasses', true), this.chairs = new Bed(r, deckchair(), this.mat, CHAIRS, 'deckchairs', true)]; H.g.scene.add(r); }
+  constructor(H, sky) { this.H = H; this.sky = sky; this.t = 0; const r = this.root = new THREE.Group(); r.name = 'what the sun hero leaves behind him'; r.userData.live = true; this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }); this.beds = [this.small = new Bed(r, shelved('sunny', 'daisy', daisy, made, petal, stalk), this.mat, FLOWERS, 'flowers', true), this.big = new Bed(r, shelved('sunny', 'sunflower', sunflower, made, petal, stalk), this.mat, SUNS, 'sunflowers', true), this.specs = new Bed(r, shelved('sunny', 'shades', shades, made, petal), this.mat, SPECS, 'sunglasses', true), this.chairs = new Bed(r, shelved('sunny', 'deckchair', deckchair, made), this.mat, CHAIRS, 'deckchairs', true)]; H.g.scene.add(r); }
   ground(x, z) { const R = this.H.g.room; return (R.floorAt ? R.floorAt(x, z) : 0) || 0; }
   out(x, z) { const R = this.H.g.room; return !(R.indoors && R.indoors(x, z)); }
   flowers(p, n = 7, wide = 1) { if (!this.out(p.x, p.z)) return; for (let i = 0; i < n; i++) { const a = rnd(0, 6.283), d = Math.sqrt(Math.random()) * wide, x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d, y = this.ground(x, z); if (Math.abs(y - p.y) > 0.6) continue; const e = { x, y, z, ry: rnd(0, 6.283), k: rnd(0.9, 1.9), t: -rnd(0, 0.5), end: STAY + rnd(0, 15) }; this.small.m.setColorAt(this.small.put(e), DYES[Math.floor(Math.random() * DYES.length)]); } this.small.m.instanceColor.needsUpdate = true; }

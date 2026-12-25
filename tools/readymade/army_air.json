@@ -11,5 +11,19 @@
   "tools/army/air/*",
   "js/xmas/hero/army_air_kinds.js"
  ],
- "since": "66033a622"
+ "made": {
+  "assets/hero/army.bin": "367a671f4b",
+  "assets/hero/army_col.webp": "d5e6e7e31b",
+  "assets/hero/army_nrm.webp": "003d4ce947",
+  "assets/hero/army_orm.webp": "54533fb71d"
+ },
+ "was": {
+  "tools/army/air/kit.mjs": "0fdaeb8632",
+  "tools/army/air/make.mjs": "bfe5baffef",
+  "tools/army/air/paint.py": "fed7370b77",
+  "tools/army/air/shapes.mjs": "146dac139a",
+  "tools/army/air/where.json": "9d783fba9f",
+  "js/xmas/hero/army_air_kinds.js": "e1d2e922ea"
+ },
+ "same": "make.mjs also writes down the packed pictures' fingerprint (pics.py makes those, from the finished pictures); the shapes and pictures come out the same"
 }
