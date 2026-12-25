@@ -1,0 +1,12 @@
+LhallT 35s visit 1: picked to in 12.9 s
+LhallT 37s visit 1: click to first picture 50 ms
+LhallT 37s v1 0 first 3s: 151 pictures, gap middle 20.5 1in20 44 worst 96; own middle 2.4 1in20 6.9 worst 47; between middle 17.8 1in20 38
+LhallT 37s v1 1 start: 143 pictures, gap middle 19.6 1in20 46 worst 83; own middle 1.5 1in20 3.8 worst 8; between middle 17.6 1in20 45
+LhallT 37s v1 2 who: 176 pictures, gap middle 17.9 1in20 45 worst 79; own middle 1.4 1in20 2.5 worst 6; between middle 16.4 1in20 44
+LhallT 37s v1 3 house: 159 pictures, gap middle 19.3 1in20 39 worst 105; own middle 1.5 1in20 4.3 worst 37; between middle 18.0 1in20 37
+LhallT 37s v1 4 what: 153 pictures, gap middle 19.2 1in20 40 worst 110; own middle 1.4 1in20 3.2 worst 41; between middle 17.6 1in20 39
+LhallT 37s v1 5 lights: 325 pictures, gap middle 32.1 1in20 85 worst 128; own middle 1.6 1in20 7.1 worst 56; between middle 29.4 1in20 82
+LhallT 37s v1 6 in: 58 pictures, gap middle 40.1 1in20 71 worst 85; own middle 20.9 1in20 37.4 worst 50; between middle 18.7 1in20 36
+LhallT 37s longest: 128(2) sent>sent +27.9, 128(4) details>details +21.3, 122(7) photos-late>ready +27.0, 117(3) details>details +22.7, 115(4) photos>details +19.6, 110(2) level>level +14.6, 107(1) warm-tex>warm-tex +24.8, 107(25) details>details +20.8, 105(1) walls>sent +12.1, 105(2) go>go +18.2, 103(2) details>details +21.6, 103(5) details>compiled +23.9, 101(3) go>go +17.3, 96(47) vr-session>hall-all +0.0, 94(1) go>go +17.7, 92(1) atlas>atlas +18.5, 92(5) go>atlas +18.3, 90(1) warm-tex>warm-tex +24.2, 86(1) go>go +16.8, 85(4) go>go +17.8, 84(1) details>details +19.9, 83(2) photos>photos +5.7
+LhallT 38s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
