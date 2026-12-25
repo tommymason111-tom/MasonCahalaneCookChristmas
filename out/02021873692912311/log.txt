@@ -4,3 +4,8 @@ Nnv4 6s   says 6.2 THREE.WebGLRenderer: KHR_parallel_shader_compile extension no
 Nnv4 7s title's button at 6.8 s, 31.2 MB
 Nnv4 8s   says 7.5 sharper: strips could not be checked
 Nnv4 11s last card at 10.6 s, 50.9 MB
+Nnv4 29s IN after 18.6 s, 111.0 MB
+Nnv4 29s steps menu-done -4.3, models-in -4.3, hall -4.1, hall-made -3.4, begun -2.6, hall-hands -0.7, hall-up -0.1, vr-click 0.0, vr-session 0.0, hall-all 0.2, files 2.2, level 2.2, changed 2.5, put-away 2.6, cleared 2.7, begun 2.7, go 3.5, files 7.5, level 7.5, atlas 10.7, spawns 10.9, photos 11.2, light 13.2, warmup 13.2, family-ahead 13.2, details 13.2, compiled 16.2, linked 16.2, warm-tex 16.2, warm-refl 18.2, warm-geo 18.6, warm-frame 19.3, made 19.3, waiting 19.3, chosen 19.3, family 19.3, in-joan 19.3, in-lisa 19.3, in-charli 19.4, in-karen 19.4, in-paul 19.4, in-michael 19.4, in-sophie 19.4, in-jimmy 19.4, photos-late 19.4, all-in 19.4, ready 19.4, ready 19.4, left-done 19.6, walls 19.8, sent 20.3, nearly 22.2, rehearsed 22.2, vr-frame 22.2
+Nnv4 29s still coming: http://localhost:33753/assets/ready/shaders.8478ba69d1.bin, ttp://localhost:33753/assets/ready/map-tewkes.318e824651.bin
+Nnv4 31s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
