@@ -1,0 +1,5 @@
+B1c 12s SAYS sharper: strips could not be checked
+B1c 31s old in 149 shaders, quality medium, headset true, version 2.128.0
+B1c 31s old opened after 31.1 s
+B1c 52s old FIRST 20 s, turning pictures 501 usual 19.1 one in 20 31.2 one in 100 45.8 worst 84 65 63 over 13.9 93.2% over 25 66 | gaps one in 100 91.0 worst 103
+B1c 72s old GARDEN 20 s, turning pictures 663 usual 12.3 one in 20 20.8 one in 100 30.3 worst 45 38 32 over 13.9 37.4% over 25 16 | gaps one in 100 77.9 worst 96
