@@ -1,0 +1,25 @@
+againiphone 9s SAYS sharper: strips could not be checked
+againiphone 11s 0 {"MB":53.6,"buf":285.7,"els":4301,"jsl":90,"geo":412,"tex":250,"bodies":141,"joints":0,"items":36,"nodes":3040,"ls":40,"iv":3,"prog":128}
+againiphone 14s 1 {"MB":58.8,"buf":296.5,"els":4313,"jsl":88,"geo":412,"tex":253,"bodies":141,"joints":0,"items":36,"nodes":3056,"ls":40,"iv":3,"prog":141}
+againiphone 17s 2 {"MB":60.1,"buf":298,"els":4326,"jsl":88,"geo":412,"tex":264,"bodies":141,"joints":0,"items":36,"nodes":3127,"ls":40,"iv":3,"prog":155}
+againiphone 19s 3 {"MB":61.5,"buf":328.4,"els":4332,"jsl":88,"geo":412,"tex":269,"bodies":141,"joints":0,"items":36,"nodes":3177,"ls":40,"iv":3,"prog":156}
+againiphone 22s 4 {"MB":62,"buf":330.2,"els":4332,"jsl":88,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3177,"ls":40,"iv":3,"prog":156}
+againiphone 24s 5 {"MB":62.5,"buf":301.4,"els":4333,"jsl":88,"geo":412,"tex":269,"bodies":141,"joints":0,"items":34,"nodes":3172,"ls":40,"iv":3,"prog":156}
+againiphone 26s 6 {"MB":62.7,"buf":306.5,"els":4334,"jsl":88,"geo":412,"tex":270,"bodies":141,"joints":0,"items":34,"nodes":3172,"ls":40,"iv":3,"prog":156}
+againiphone 28s 7 {"MB":63.5,"buf":286.4,"els":4335,"jsl":88,"geo":412,"tex":268,"bodies":141,"joints":0,"items":34,"nodes":3210,"ls":40,"iv":3,"prog":156}
+againiphone 31s 8 {"MB":63.5,"buf":286.5,"els":4345,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":34,"nodes":3210,"ls":40,"iv":3,"prog":156}
+againiphone 33s 9 {"MB":64,"buf":286.6,"els":4345,"jsl":87,"geo":412,"tex":268,"bodies":141,"joints":0,"items":34,"nodes":3210,"ls":40,"iv":4,"prog":156}
+againiphone 35s 10 {"MB":64.2,"buf":286.8,"els":4345,"jsl":87,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3215,"ls":40,"iv":4,"prog":156}
+againiphone 38s 11 {"MB":64.5,"buf":286.8,"els":4345,"jsl":87,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3215,"ls":40,"iv":4,"prog":156}
+againiphone 40s 12 {"MB":64.2,"buf":286.8,"els":4346,"jsl":87,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3215,"ls":40,"iv":3,"prog":156}
+againiphone 42s 13 {"MB":64.6,"buf":287,"els":4346,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3215,"ls":40,"iv":3,"prog":156}
+againiphone 44s 14 {"MB":64.8,"buf":287.1,"els":4346,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":37,"nodes":3217,"ls":40,"iv":3,"prog":156}
+againiphone 47s 15 {"MB":65,"buf":287.2,"els":4347,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3215,"ls":40,"iv":3,"prog":156}
+againiphone 49s 16 {"MB":64.9,"buf":287.4,"els":4347,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3217,"ls":40,"iv":3,"prog":156}
+againiphone 51s 17 {"MB":65.1,"buf":287.5,"els":4347,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":37,"nodes":3219,"ls":40,"iv":3,"prog":156}
+againiphone 53s 18 {"MB":65.2,"buf":287.6,"els":4348,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3217,"ls":40,"iv":3,"prog":156}
+againiphone 55s 19 {"MB":65.4,"buf":287.7,"els":4348,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3217,"ls":40,"iv":3,"prog":156}
+againiphone 58s 20 {"MB":65.7,"buf":287.8,"els":4348,"jsl":86,"geo":412,"tex":268,"bodies":141,"joints":0,"items":36,"nodes":3217,"ls":40,"iv":3,"prog":156}
+againiphone 58s again: heap 58.8 > 65.7 MB, buffers 296.5 > 287.8, geo 412 > 412, tex 253 > 268, bodies 141 > 141, listeners 88 > 86, elements 4313 > 4348, over 19
+againiphone 58s scene: Group 174>175, Mesh 97>100, Sprite (hid) 67>68, loose-batch 4>5, Mesh (hid) 58>56, Sprite 8>7, Group (hid) 50>58, broken (hid) 3>4, extra Jimmy's controller 0>1, extra wrapping paper 0>1, Karen's mop (hid) 0>1, Bucket of suds (hid) 0>1, shiny floor (hid) 0>1, Charli's suitcase 0>1, extra Sophie's phone 0>1, scooter 0>2, scooter (hid) 0>3
+againiphone 58s PROBLEMS 1 warning sharper: strips could not be checked
