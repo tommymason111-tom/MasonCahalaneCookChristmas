@@ -23,7 +23,9 @@ export class Card {
     if (this.w !== w) { this.w = w; this.up = false; this.pics.start(); } this.t += dt;
     // (what's lit, and how ready each is: drawn again only when that's changed)
     let s = this.pics.v; if (this.page === 'moves' || this.page === 'one') { const L = H.moves; for (let i = 0; i < L.length; i++) s = (s * 23 + (H.isLit(L[i].id) ? 11 : 0) + Math.round((H.waits.has(L[i].id) ? H.waits.get(L[i].id) : 1) * 10)) % 1000003; } else if (H.busy) s += 7; if (s !== this.sig) { this.sig = s; this.again(); }
-    if (!this.up) { this.up = true; const first = !this.shown; this.shown = true; w.show('hero', { title: H.on ? H.me().name : HEAD, line: H.on ? 'moves' : 'choose', base: true, quiet: !first, mark: this.pics.badge(H.on) || null, paint: this.paint, tap: this.tap, over: this.over }); this.again(); } }
+    if (!this.up) { this.up = true; const first = !this.shown; this.shown = true; w.show('hero', { title: H.on ? H.me().name : HEAD, line: H.on ? 'moves' : 'choose', base: true, quiet: !first, mark: this.pics.badge(H.on) || null, paint: this.paint, tap: this.tap, over: this.over }); this.again(); }
+    // (a passing tip doesn't cover what he can do while he's got a suit on. Something he's in the middle of, a game of pool, does)
+    const N = w.now; if (H.on && N && N.id !== 'hero' && N.left != null) w.raise('hero'); }
 
   // ---------------------------------------------------------------- the drawing, in thousandths of a metre
   hit(x, y, w, h, f) { this.hits.push({ x, y, w, h, f }); return this.hits.length - 1 === this.hot; }
