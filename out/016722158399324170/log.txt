@@ -1,0 +1,8 @@
+nb_lean 10s console sharper: strips could not be checked
+nb_lean 12s console sharper: strips could not be checked
+nb_lean 16s club here
+nb_lean 18s {"name":"strawberries","stood":[4.29,-2.961],"flat":0.61,"lean":[[0.1,0,0.1],[0.2,0,0.2],[0.3,0,0.3],[0.45,0,0.45]],"after":0}
+nb_lean 21s {"name":"fridge","stood":[4.2,0.599],"flat":0.2,"lean":[[0.1,0,0.1],[0.2,0,0.2],[0.3,0,0.3],[0.45,0,0.45]],"after":0}
+nb_lean 23s {"name":"bar, staff side","stood":[5.541,-1.059],"flat":0.419,"lean":[[0.1,0,0.1],[0.2,0,0.2],[0.3,0,0.3],[0.45,0,0.45]],"after":0}
+nb_lean 25s {"name":"bar, customers","stood":[6.226,-1.061],"flat":0.266,"lean":[[0.1,0,0.1],[0.2,0,0.2],[0.3,0,0.3],[0.45,0,0.45]],"after":0}
+nb_lean 25s PROBLEMS 2 warning sharper: strips could not be checked
