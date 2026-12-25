@@ -1,7 +1,0 @@
-oA_sun_far_1 0s python there after 0 s, cores 4
-oA_sun_far_1 70s [   1.4] house 370636
-[   1.5] lit by [] 0
-oA_sun_far_1 70s back back_far_1.npz 1274664
-oA_sun_far_1 70s back sun_far_1.npz 99805
-oA_sun_far_1 70s done in 70 s
-oA_sun_far_1 70s no errors
