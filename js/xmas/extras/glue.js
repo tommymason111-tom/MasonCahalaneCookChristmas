@@ -4,12 +4,14 @@
 // they bump into is coming as well.
 // Getting it off (always, one way or another): a headset, shake that hand hard; a screen, SHAKE! (or tap whatever's stuck) a few times; warm water at any tap; or it lets go by itself in a minute.
 // Then it all goes off in every direction. It's over, too, if you get in a car, another surprise starts, the game changes or it's the next player's go.
+// And with the tube still in that hand: squeeze it on a chair (the trigger with your hand over the seat, or a tap on it), and see who sits down (glue_seat.js).
 // What it looks like is glue_look.js, what they say glue_say.js. Free Roam only.
 import * as THREE from 'three';
 import { noise } from './noises.js';
 import { yours, onHand } from '../favhands.js';
 import { tube, glossy, coat, Strings, ICON, TIP } from './glue_look.js';
 import { Folk } from './glue_folk.js';
+import { Prank } from './glue_seat.js';
 
 const LASTS = 60, MOST = 6, SQUIRT = 1.0, HARD = 6, TAPS = 5;      // (HARD: how many times back and forth a hand in the headset's to be shaken; TAPS: how many presses on a screen)
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), rnd = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, ease = (t) => t * t * (3 - 2 * t);
@@ -41,7 +43,7 @@ export default class Glue {
     if (!this.roam || !this.L) return; this.made = true; const S = this.S = this.find(); if (!S) return; const m = this.mesh = tube(); this.q0 = new THREE.Quaternion().setFromAxisAngle(Y, S.ry); m.visible = false; this.g.scene.add(m);
     this.mat = glossy(); this.skin = glossy(true); this.str = new Strings(this.mat, 16); this.g.scene.add(this.str.mesh); this.mat.userData.U.uK.value = 1; this.coats = new Map();
     m.userData.cap(true); await this.E.ready(m); if (this.E.dead) return; await this.E.ready(this.str.mesh); if (this.E.dead) return; this.wear(); for (const c of this.coats.values()) if (c) { await this.E.ready(c); break; } if (this.E.dead) return;
-    this.sit0(); const e = this.e = { mesh: m, kind: 'object', name: 'Little tube', mass: 0.05, heldBy: this.shut }; e.keep = () => this.on && !this.done0; this.g.room.loose.push(e); this.L.refresh(); this.folk = new Folk(this); this.live = true;
+    this.sit0(); const e = this.e = { mesh: m, kind: 'object', name: 'Little tube', mass: 0.05, heldBy: this.shut }; e.keep = () => this.on && !this.done0; this.g.room.loose.push(e); this.L.refresh(); this.folk = new Folk(this); this.prank = new Prank(this); this.live = true;
     // (the drawer it's in never counts as being in the way of it: a drawer's one box to whoever's asking, with the tube inside it)
     const d = S.d, P = Object.getPrototypeOf(d).rayHit; d.rayHit = (ray) => (this.home && !e.heldBy && _s.subVectors(m.position, ray.origin).dot(ray.direction) > 0 && ray.distanceSqToPoint(m.position) < 0.002 ? Infinity : P.call(d, ray));
     if (!document.getElementById('xg-css')) { const st = document.createElement('style'); st.id = 'xg-css'; st.textContent = '#btn-sit[data-l="SHAKE!"]::before { content: "👋"; } #btn-sit[data-l="SHAKE!"] { --bc: rgba(18,128,138,0.94); --glow: #7fe6ee; }'; document.head.appendChild(st); } }
@@ -128,13 +130,15 @@ export default class Glue {
   press(h, k) {
     // (your hand's right on the tube in its drawer: that's what you're after, not the drawer's handle)
     if (!this.on && this.live && this.home && !this.e.heldBy && !this.gone && !this.E.calm && this.onTube(h)) { this.unown(); this.L.takeVR(h, this.e); return true; }
-    if (!this.on || h !== this.h) return false; if (!this.done0) return true; if (this.folk.list.some(r => !r.up)) return false; this.palm(_a); for (const c of this.folk.everyone()) if (c.rag && c.rag.mesh && c.partAt(_a, 0.12) && this.folk.can(c)) return this.touch(c); return false; }
+    if (!this.on || h !== this.h) return false; if (!this.done0) return true; if (k === 'sel' && this.tubed) { const s = this.prank.over(this.palm(_a)); if (s && this.prank.squeeze(s)) return true; } if (this.folk.list.some(r => !r.up)) return false; this.palm(_a); for (const c of this.folk.everyone()) if (c.rag && c.rag.mesh && c.partAt(_a, 0.12) && this.folk.can(c)) return this.touch(c); return false; }
   tap(ray) {
     if (!this.live || this.gone) return false; const p = this.g.player, max = 2.3;
     if (!this.on) { const e = this.e; if (!this.home || e.heldBy || !p.flatMode || this.E.calm) return false; const m = this.mesh.position, al = _a.subVectors(m, ray.origin).dot(ray.direction); if (al < 0 || al > max || ray.distanceSqToPoint(m) > (0.028 + al * 0.012) ** 2 || !p.canReach(m)) return false; this.L.grab(e); return true; }
     if (this.h !== FLAT || !this.done0) return this.h === FLAT; this.palm(_a);
     const near = (q, r) => _b.subVectors(q, ray.origin).dot(ray.direction) > 0 && ray.distanceSqToPoint(q) < r * r; let mine = near(_a, 0.075); for (const c of this.clump) if (!mine && !c.own && near(this.mid(c.kind, c.x, _c), Math.max(0.035, c.r * 0.8))) mine = true;
-    const w = this.folk.tap(ray, max); if (w && !mine) { if (this.folk.has(w.c)) mine = true; else { const l = this.L.rayHit(ray, w.d); if (l && l.d < w.d) return false; if (!p.canReach(w.c.rag.pos('chest', _c))) return false; return this.touch(w.c); } } if (mine) { this.jerk(1); return true; } return false; }
+    const w = this.folk.tap(ray, max); if (w && !mine) { if (this.folk.has(w.c)) mine = true; else { const l = this.L.rayHit(ray, w.d); if (l && l.d < w.d) return false; if (!p.canReach(w.c.rag.pos('chest', _c))) return false; return this.touch(w.c); } } if (mine) { this.jerk(1); return true; }
+    if (this.tubed) { const s = this.prank.under(ray, max + 0.3), l = s && this.L.rayHit(ray, max + 0.3); if (s && (!l || l.e === this.prank.chair(s) || Math.hypot(l.d * ray.direction.x + ray.origin.x - s.x, l.d * ray.direction.z + ray.origin.z - s.z) < 0.2 && l.e.kind === 'soft') && this.prank.squeeze(s)) return true; } return false; }
+  get tubed() { return this.clump.some(c => c.x === this.e); }
 
   // ---------------------------------------------------------------- getting it off
   // on a screen: a go at it
@@ -154,7 +158,7 @@ export default class Glue {
     const x = c.x, L = this.L, p = this.g.player; if (x.heldBy !== this.box) return; x.heldBy = null; this.not.set(x, this.t + 1.5); const o = this.obj(c); this.mid(c.kind, x, _b); if (p.canReach && !p.canReach(_b)) { this.palm(_a); o.position.add(_c.subVectors(_a, _b)); o.updateMatrixWorld(true); }      // (it was half way through a wall: it goes from your hand)
     const a = (i + rnd(0.1, 0.9)) / Math.max(1, n) * Math.PI * 2, k = now ? 0.05 : c.kind === 'loose' ? clamp(1.1 / Math.sqrt((x.mass || 0.3) + 0.15), 0.5, 1.3) : 1; _d.set(Math.cos(a) * 2.7 * k, now ? 0 : rnd(1.6, 2.9) * k, Math.sin(a) * 2.7 * k);
     if (c.kind === 'item') { if (x.dead) return; if (x.pos !== o.position) x.pos.copy(o.position); if (x.prev) x.prev.copy(x.pos); x.vel.copy(_d); x.spin && x.spin.set(rnd(-9, 9), rnd(-9, 9), rnd(-9, 9)); x.resting = false; x.thrownByPlayer = false; }
-    else { x.vel = _d.clone(); x.spin = V(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).multiplyScalar(now ? 0 : 7); x.let = true; x.hit = new Set(this.folk.list.map(r => r.c)); if (x.mesh.scale.y !== 1 && c.own) x.mesh.scale.y = 1; L.flying.add(x); } }
+    else { x.vel = _d.clone(); x.spin = V(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).multiplyScalar(now ? 0 : 7); x.let = true; if (!x.restQ) x.restQ = x.mesh.quaternion.clone(); x.hit = new Set(this.folk.list.map(r => r.c)); if (x.mesh.scale.y !== 1 && c.own) x.mesh.scale.y = 1; L.flying.add(x); } }
   // that's it: everything goes, in every direction
   off() {
     if (!this.on) return; const now = this.E.calm, C = [...this.clump], at = V(); this.palm(at); this.on = false; this.clump.length = 0; if (this.h === FLAT && !this.L.held) this.g.player.holdSize = 0; if (this.C) { delete this.C.grab; this.C = null; }
@@ -172,7 +176,7 @@ export default class Glue {
     S.done(); }
 
   update(dt) {
-    if (!this.live) { if (!this.made) this.late(); return; } if (this.roam === !!this.gone) this.put(this.roam); if (this.gone) return; const e = this.e, L = this.L; if (this.after > 0) this.after -= dt; this.fr++;
+    if (!this.live) { if (!this.made) this.late(); return; } if (this.roam === !!this.gone) this.put(this.roam); if (this.gone) return; const e = this.e, L = this.L; if (this.E.calm) this.prank.off(true); else this.prank.update(dt); if (this.after > 0) this.after -= dt; this.fr++;
     if (!this.on) {
       if (this.folk.list.length || this.folk.going.length) this.folk.update(dt); if (this.home && (!e.heldBy || e.heldBy === this.shut) && L.held !== e) this.drawer(); const h = e.heldBy && e.heldBy !== this.shut ? e.heldBy : L.held === e ? FLAT : null; if (h) { this.home = false; if (h !== FLAT && !this.g.player.hands.includes(h)) return; if (!this.E.calm && !(this.after > 0) && !this.E.small) this.begin(h); } return; }
     if (this.E.calm || (this.h !== FLAT && !this.h.source) || (this.E.away && (this.E.away.on || this.E.away.busy))) { this.E.stop(this); return; } for (const it of this.E.on.keys()) if (it !== this && !this.others.has(it)) { this.E.stop(this); return; }
@@ -180,12 +184,13 @@ export default class Glue {
     if (this.h !== FLAT) { this.shaken(dt); if (!this.on) return; }
     // (how it lags behind the hand: a wobble)
     this.palm(_a); if (this.at0 && dt > 0) { _b.subVectors(_a, this.at0); if (_b.lengthSq() < 0.3) this.lag.addScaledVector(_b, -0.35); } (this.at0 || (this.at0 = V())).copy(_a); this.lag.multiplyScalar(Math.exp(-dt * 9)); if (this.lag.length() > 0.06) this.lag.setLength(0.06); if (this.tugged > 0) { this.tugged -= dt; this.lag.y += Math.sin(this.t * 70) * 0.004; }
-    this.gather(); this.carry(dt); if (this.folk.list.length) for (const r of this.folk.list) r.c.slapCool = 0.3; this.reach(); this.shakers(); this.folk.update(dt); this.rinse(dt); if (!this.on) return; this.strings(dt); }
+    this.gather(); this.carry(dt); if (this.folk.list.length) for (const r of this.folk.list) r.c.slapCool = 0.3; this.reach(); this.shakers(); this.folk.update(dt); this.rinse(dt); if (!this.on) return; this.strings(dt);
+    if (!this.prank.told && this.t > 7 && this.t < 45 && !this.folk.list.length && this.tubed && this.prank.close()) { this.prank.told = true; this.E.tell('🪑', 'There\'s some left in the tube...', this.h === FLAT ? 'Tap a chair to squeeze it on the seat, then wait for somebody to sit down' : 'Trigger, with your hand over a chair. Then wait for somebody to sit down', 4.5); } }
   // a new game, the headset off, the secret mode: the tube's back in its drawer with its cap on
   reset() {
-    if (!this.live) return; if (this.on) this.off(); this.folk.off(true); const e = this.e, L = this.L; if (e.heldBy && e.heldBy !== this.shut && e.heldBy !== this.box && e.heldBy.extra === e) L.releaseVR(e.heldBy); if (L.held === e) L.drop(); L.flying.delete(e); e.vel = e.spin = e.snap = null; e.hit = null; if (this.mesh.parent !== this.g.scene) this.g.scene.add(this.mesh); this.mesh.userData.cap(true); this.home = true; this.after = 0; this.sit0(); this.mesh.visible = false; e.heldBy = this.shut; }
+    if (!this.live) return; if (this.on) this.off(); this.folk.off(true); this.prank.off(true); this.prank.told = false; const e = this.e, L = this.L; if (e.heldBy && e.heldBy !== this.shut && e.heldBy !== this.box && e.heldBy.extra === e) L.releaseVR(e.heldBy); if (L.held === e) L.drop(); L.flying.delete(e); e.vel = e.spin = e.snap = null; e.hit = null; if (this.mesh.parent !== this.g.scene) this.g.scene.add(this.mesh); this.mesh.userData.cap(true); this.home = true; this.after = 0; this.sit0(); this.mesh.visible = false; e.heldBy = this.shut; }
   dispose() {
-    if (this.live) { this.reset(); const l = this.g.room.loose, i = l.indexOf(this.e), j = this.L.list.indexOf(this.e); if (i >= 0) l.splice(i, 1); if (j >= 0) this.L.list.splice(j, 1); } this.live = false; if (this.S) { this.unown(); this.front(false); delete this.S.d.rayHit; } if (this.C) { delete this.C.grab; this.C = null; }
+    if (this.live) { this.reset(); this.prank.dispose(); const l = this.g.room.loose, i = l.indexOf(this.e), j = this.L.list.indexOf(this.e); if (i >= 0) l.splice(i, 1); if (j >= 0) this.L.list.splice(j, 1); } this.live = false; if (this.S) { this.unown(); this.front(false); delete this.S.d.rayHit; } if (this.C) { delete this.C.grab; this.C = null; }
     if (this.mesh) { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); this.mesh.material.map.dispose(); this.mesh.material.dispose(); this.mesh = null; } if (this.str) { this.str.dispose(); this.str = null; } for (const c of this.coats ? this.coats.values() : []) if (c) c.removeFromParent(); if (this.coats) this.coats.clear(); this.shell = null; for (const m of [this.mat, this.skin]) if (m) m.dispose(); this.mat = this.skin = null; this.box.ctrl = null; this.h = null; }
 }
 const _e4 = new THREE.Quaternion();

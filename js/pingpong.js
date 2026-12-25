@@ -21,7 +21,7 @@
 import * as THREE from 'three';
 import { sfx } from './audio.js';
 import { canvasTex } from './textures.js';
-import { ControllerHand } from './hands.js';
+import { OwnHand } from './ownhand.js';
 import { holdTransform } from './hold.js';
 import { PlayButton } from './playbutton.js';
 
@@ -47,7 +47,7 @@ export class PingPong {
     this.ai = { grip: new THREE.Group(), pos: new THREE.Vector3(c.x + this.L / 2 + 0.35, c.y + 0.25, c.z), plan: null, swing: 0 };
     const bat = batMesh(), ht = holdTransform('bat', 'right');
     bat.position.copy(ht.p); bat.quaternion.copy(ht.q); this.ai.grip.add(bat); this.ai.bat = bat;
-    this.ai.hand = new ControllerHand('right'); this.ai.hand.load().then(() => { this.ai.hand.root.visible = true; for (const n in this.ai.hand.curl) this.ai.hand.curl[n] = ht.curl; this.ai.hand.update(); }).catch(() => {});
+    this.ai.hand = new OwnHand('right'); this.ai.hand.load().then(() => { this.ai.hand.root.visible = true; for (const n in this.ai.hand.curl) this.ai.hand.curl[n] = ht.pose[n]; this.ai.hand.oppK = 1; this.ai.hand.ask(ht.pose); this.ai.hand.update(); }).catch(() => {});
     this.ai.grip.add(this.ai.hand.root);
     scene.add(this.ai.grip);
     this.batPrev = null;
