@@ -1,2 +1,0 @@
-go1 47s at the door 0.1 3.6 road 6.9 lane 53
-go1 47s no errors

@@ -16,3 +16,34 @@ fvL_quest 660s console the door: open without waiting any longer for getting rea
 fvL_quest 697s console gave up on both.hi.tex?v=eeff00a3d4
 fvL_quest 706s console gave up on cars.hi.tex?v=6de5442214
 fvL_quest 708s 3 tewkes picture 23138 turned 30789 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":2426,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":423,"textures":333}}
+fvL_quest 835s console the door: open without waiting any longer for getting ready
+fvL_quest 847s console gave up on tewkes.hi.tex?v=82549acc4d
+fvL_quest 866s console gave up on seatstk.hi.tex?v=59274dd40c
+fvL_quest 878s console gave up on hungtk.hi.tex?v=327f29d34d
+fvL_quest 881s 4 sandybay picture 24114 turned 30399 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":3106,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":395,"textures":303}}
+fvL_quest 889s console gave up on both.hi.tex?v=eeff00a3d4
+fvL_quest 895s console gave up on both.geo.tex?v=2df2103e57
+fvL_quest 897s console gave up on tewkes.geo.tex?v=ee731e262a
+fvL_quest 899s console gave up on tewkes.lo.tex?v=94c07ecb1a
+fvL_quest 903s console gave up on both.geo.tex?v=2df2103e57
+fvL_quest 905s console gave up on tewkes.geo.tex?v=ee731e262a
+fvL_quest 951s console gave up on mirrors.hi.tex?v=a741bb902e
+fvL_quest 975s console gave up on tewkes.hi.tex?v=1471cbb98f
+fvL_quest 991s console gave up on tewkes.hi.tex?v=1471cbb98f
+fvL_quest 1000s console gave up on cars.hi.tex?v=6de5442214
+fvL_quest 1007s console gave up on tewkes.hi.tex?v=1471cbb98f
+fvL_quest 1014s console gave up on both.hi.tex?v=eeff00a3d4
+fvL_quest 1022s console gave up on tewkes.hi.tex?v=1471cbb98f
+fvL_quest 1024s console surfaces tewkes Error: gone quiet: ./assets/surfaces/tewkes.hi.tex?v=1471cbb98f
+    at http://localhost:41533/js/line.js?v=cd49f8177c:46:266
+fvL_quest 1031s console gave up on cars.hi.tex?v=6de5442214
+fvL_quest 1038s console gave up on sandybay.hi.tex?v=30c7dbad00
+fvL_quest 1042s console the door: open without waiting any longer for getting ready
+fvL_quest 1060s console gave up on hungsb.hi.tex?v=1840021d3b
+fvL_quest 1070s console gave up on tewkes.hi.tex?v=82549acc4d
+fvL_quest 1084s console gave up on seatstk.hi.tex?v=59274dd40c
+fvL_quest 1089s 5 tewkes picture 22875 turned 30449 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":3938,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":426,"textures":339}}
+fvL_quest 1089s done
+fvL_quest 1089s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
