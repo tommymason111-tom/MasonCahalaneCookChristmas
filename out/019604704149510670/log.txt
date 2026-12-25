@@ -1,6 +1,0 @@
-RD98b 0s python there after 0 s, cores 4
-RD98b 770s [err] 9 times PAGE Failed to load resource: the server responded with a status of 404 (Not Found)
-[err] 1 times 
-RD98b 770s back ready.tar 37601280
-RD98b 770s done in 770 s
-RD98b 770s no errors
