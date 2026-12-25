@@ -1,5 +1,0 @@
-ipA.2 41s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":158}
-ipA.2 55s v drive draws 1 triangles 1 
-ipA.2 59s v over draws 1 triangles 1 
-ipA.2 59s memory {"geometries":438,"textures":293}
-ipA.2 59s PROBLEMS 1 warning sharper: strips could not be checked
