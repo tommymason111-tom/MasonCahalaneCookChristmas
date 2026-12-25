@@ -1,9 +1,0 @@
-Lhouseq 32s 0 {"MB":81.1,"buf":230.2,"els":4546,"jsl":138,"geo":539,"tex":359,"bodies":108,"joints":0,"items":30,"nodes":3064,"ls":39,"iv":11,"prog":150}
-Lhouseq 87s 1 sandybay {"MB":125.2,"buf":393.9,"els":4769,"jsl":137,"geo":523,"tex":359,"bodies":119,"joints":0,"items":37,"nodes":3050,"ls":39,"iv":9,"prog":291}
-Lhouseq 131s 2 tewkes {"MB":114.1,"buf":264.1,"els":4569,"jsl":142,"geo":505,"tex":359,"bodies":108,"joints":0,"items":30,"nodes":3112,"ls":39,"iv":11,"prog":291}
-Lhouseq 172s 3 sandybay {"MB":131.4,"buf":429.6,"els":4777,"jsl":135,"geo":485,"tex":357,"bodies":119,"joints":0,"items":37,"nodes":2899,"ls":39,"iv":11,"prog":294}
-Lhouseq 218s 4 tewkes {"MB":114.8,"buf":262.5,"els":4571,"jsl":136,"geo":514,"tex":361,"bodies":108,"joints":0,"items":31,"nodes":3141,"ls":39,"iv":11,"prog":292}
-Lhouseq 218s house: heap 114.1 > 114.8 MB, buffers 264.1 > 262.5, geo 505 > 514, tex 359 > 361, bodies 108 > 108, listeners 142 > 136, elements 4569 > 4571, over 1
-Lhouseq 218s scene: Group 58>60, Sprite (hid) 55>57, Sprite 5>3, details things 6>5, extra Phone 0>1
-Lhouseq 218s PROBLEMS 2 geometries grow 9.0 a time
-   textures grow 2.0 a time

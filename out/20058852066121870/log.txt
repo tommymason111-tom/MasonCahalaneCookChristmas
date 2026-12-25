@@ -1,0 +1,4 @@
+dkB 18s dusk ["ffb774","ffffff","f4c1b5","ffcebc","ffd7c5"]
+dkB 54s full 240
+dkB 54s {"most":"11 samplers "}
+dkB 54s in
