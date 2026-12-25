@@ -19,3 +19,9 @@ d_chaos 109s left pinacolada 17 Pick up the pineapple juice {"out":[],"fly":0,"l
 d_chaos 119s left pinacolada 20  {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
 d_chaos 141s dropping everything 11 made true 1
 d_chaos 143s after {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 151s ice on the floor {"s":"right","onFloor":7,"t":"Push the scoop into the ice","left":0}
+d_chaos 162s away {"geo":504,"tex":347,"objs":3314,"doors":48,"items":0} {"st":"away","M":false,"H":false,"own":[false,false]}
+d_chaos 167s back here hands true
+d_chaos 179s away again {"geo":504,"tex":348,"objs":3314,"doors":48,"items":0}
+d_chaos 179s times {"worst":44.7,"over40":2,"n":18891}
+d_chaos 179s PROBLEMS 1 warning sharper: strips could not be checked
