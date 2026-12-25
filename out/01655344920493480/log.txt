@@ -1,0 +1,14 @@
+pl_b3_t_20_menu 42s RESULT v1 tewkes 20 Mbps menu 1500: title 349 pressed 6389 ready 19175 (12786 after) in 21487 (15098 after) all 21693 | MB down by ready 45.1 by in 45.1 files 267 total 87.8 | busy 3017 worst 999 after ready worst 147
+pl_b3_t_20_menu 42s  marks menu-done 6384 | models-in 6386 | level 15380 | atlas 16502 | spawns 16811 | photos 16890 | warmup 17128 | warm-tex 17370 | warm-refl 18257 | warm-geo 18257 | warm-frame 18979 | ready 19090 | family 19143 | in-lisa 19145 | in-joan 19699 | in-tommy 19996 | in-karen 20206 | in-paul 20418 | in-michael 20657 | in-sophie 20846 | in-jimmy 21175 | photos-late 21456
+pl_b3_t_20_menu 42s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b3_t_20_menu 42s  long 15345+999 16502+261 16899+327 17370+581 18247+239
+pl_b3_t_20_menu 42s  gpu {"shaders":141,"texs":260,"geos":450,"heap":248,"peak":0,"now":0}
+pl_b3_t_20_menu 42s  asked for before ready: ready 12: 13.4; family 18: 12.0; things 6: 11.5; js 210: 2.4; surfaces 2: 2.3; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b3_t_20_menu 58s RESULT v2 tewkes 20 Mbps menu 1500: title 374 pressed 6411 ready 10691 (4280 after) in 12794 (6383 after) all 12903 | MB down by ready 0.0 by in 0.0 files 3 total 5.5 | busy 3281 worst 1678 after ready worst 96
+pl_b3_t_20_menu 58s  marks menu-done 6399 | models-in 6403 | level 6850 | atlas 8662 | spawns 9060 | photos 9144 | warmup 9355 | warm-tex 9737 | warm-refl 9924 | warm-geo 9924 | warm-frame 10537 | ready 10629 | family 10668 | in-lisa 10668 | in-joan 11058 | in-tommy 11412 | in-karen 11664 | in-paul 11910 | in-michael 12143 | in-sophie 12349 | in-jimmy 12538 | photos-late 12760
+pl_b3_t_20_menu 58s  while choosing: busy 88 stops [[434,88]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b3_t_20_menu 58s  long 6800+1678 8662+347 9156+305 9982+211
+pl_b3_t_20_menu 58s  gpu {"shaders":90,"texs":215,"geos":364,"heap":217,"peak":0,"now":0}
+pl_b3_t_20_menu 58s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b3_t_20_menu 59s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
