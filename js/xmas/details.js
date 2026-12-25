@@ -157,11 +157,11 @@ export function initDetails(game) {
       const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
-      if ((chk -= dt) <= 0) { chk = 0.25; for (const u of D.ups) if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r;
+      if ((chk -= dt) <= 0) { chk = 0.25; const U = D.ups, C = D.culls; for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r; }
         const ci = room.indoors ? room.indoors(D.cam.x, D.cam.z) : true;
-        for (const c of D.culls) { const d2 = D.cam.distanceToSquared(c.o.position), v = d2 < (c.ind === ci ? c.r2 : 16); if (c.o.visible !== v) c.o.visible = v; } }      // (the other side of a wall: only close up, through a window)      // (small things far away aren't drawn: distance culling, not less detail)
+        for (let i = 0; i < C.length; i++) { const c = C[i], d2 = D.cam.distanceToSquared(c.o.position), v = d2 < (c.ind === ci ? c.r2 : 16); if (c.o.visible !== v) c.o.visible = v; } }      // (the other side of a wall: only close up, through a window)      // (small things far away aren't drawn: distance culling, not less detail)
       const prof = window.__detProf;
-      for (const u of D.ups) if (u.on) { const tq = prof ? performance.now() : 0; try { u.fn(dt); if (prof) { const k = u.id || '?'; prof[k] = (prof[k] || 0) + performance.now() - tq; } } catch (e) { console.warn('details tick', e); u.on = false; u.pos = u.pos || D.cam.clone().setY(-999); } }
+      for (let i = 0; i < D.ups.length; i++) { const u = D.ups[i]; if (!u.on) continue; const tq = prof ? performance.now() : 0; try { u.fn(dt); if (prof) { const k = u.id || '?'; prof[k] = (prof[k] || 0) + performance.now() - tq; } } catch (e) { console.warn('details tick', e); u.on = false; u.pos = u.pos || D.cam.clone().setY(-999); } }
       D.puffs.update(dt, D.wind);
     },
   };
