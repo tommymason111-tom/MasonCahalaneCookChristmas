@@ -57,7 +57,8 @@ export class Air {
   // somewhere wide enough for one to come down, in front of him
   spot(o, r, near, far) { const e = this.H.eye, l = Math.atan2(this.H.look.x, this.H.look.z), G = this.H.raid; for (let i = 0; i < 30; i++) { const a = l + R(-0.4 - i * 0.08, 0.4 + i * 0.08), d = R(near, far), x = e.x + Math.sin(a) * d, z = e.z + Math.cos(a) * d; if (!G.open(x, z)) continue; let ok = true; for (let k = 0; k < 6 && ok; k++) ok = G.open(x + Math.sin(k * 1.047) * r, z + Math.cos(k * 1.047) * r); if (ok && i < 18) { const y = this.floor(x, z) + 1.4; _a.set(x - e.x, y - e.y, z - e.z); const l2 = _a.length(); ok = !this.ahead(e, _a.divideScalar(l2), l2 - 0.5); } if (ok) { o.set(x, 0, z); return true; } } return false; }
   // has he got a hand up for it?
-  reaching(e) { const H = this.H; if (!H.xr) return true; let b = null; for (const h of H.hands) if (h.here && h.palm.y > e.y + 0.05 && (!b || h.palm.y > b.palm.y)) b = h; this.palm = b && b.palm; return !!b; }
+  reaching(e) { const H = this.H; if (!H.xr) { (this.palm = this.front || (this.front = V())).copy(H.look).setY(0).normalize().multiplyScalar(0.9).add(e); this.palm.y += 0.4; return true; } let b = null;      // (on a screen: just in front of him, where GRAB can get it)
+    for (const h of H.hands) if (h.here && h.palm.y > e.y + 0.05 && (!b || h.palm.y > b.palm.y)) b = h; this.palm = b && b.palm; return !!b; }
   leave(f) { if (!f.alive || f.doomed || f.st === 'leave') return; if (f.grab) this.hold(f, false); f.waits = false; f.st = 'leave'; f.sT = 0; f.back = 0; }
   // (gone, with nothing to show for it)
   gone(f, how = 'left') { const i = this.list.indexOf(f); if (i < 0) return; this.list.splice(i, 1); f.alive = false; f.dead = true; f.mind.free(); f.loop.stop(); for (let k = 0; k < f.K.n; k++) this.free(f, k); for (const s of f.seats) s.free = true; this.unrope(f); if (this.onDone) this.onDone(f, how); }
