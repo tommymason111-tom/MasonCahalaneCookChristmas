@@ -1,0 +1,8 @@
+n4htewkes 32s 
+walls 114 zones 16
+free 585 garage and sheds 0
+loose ["the fruit bowl","a satsuma","a satsuma","a satsuma","a satsuma"] cast ["lisa","joan","charli","karen"]
+trials 40 {"food":[163,1],"loose":[200,0],"family":[80,1]}
+   food x 4.66 y 1.88 v 15 dt 1/30 pic 8 was 4.52,1.85,-4.74 now 4.97,1.91,-4.92
+   family z -14.18 y 1.82 v 16 dt 1/30 pic 0 was -6.35,1.74,-14.35 now -6.13,1.87,-13.97
+n4htewkes 32s no errors
