@@ -7,7 +7,7 @@
 // nearest.
 import * as THREE from 'three';
 import { SHOWS, fuzz, badge } from './extras/telly_shows.js';
-import { Air, Tunes, cues, song } from './extras/telly_air.js';
+import { Air, Tunes, cues, song, pic } from './extras/telly_air.js';
 import { OURS } from './club_channels.js';
 
 const ALL = [...OURS, ...SHOWS], RATE = 0.066, V = () => new THREE.Vector3(), _d = V();
@@ -29,11 +29,10 @@ export default class {
   paper() { const A = new Air(), t = new THREE.CanvasTexture(A.c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.userData.keep = true; return { A, t, m: new THREE.MeshBasicMaterial({ map: t, color: 0xdedede, toneMapped: false }) }; }
   go(s) {
     if (s.on) { s.ch = (s.ch + 1) % ALL.length; if (s.ch === s.n) { this.off(s); return; } } else { s.on = true; if (!s.T) { s.T = this.paper(); s.m = new THREE.Mesh(s.g, s.T.m); s.m.name = 'clubhouse: a telly'; s.m.userData.live = s.m.userData.park = true; s.m.raycast = () => {}; s.m.matrixAutoUpdate = false; this.C.group.add(s.m); s.m.updateMatrixWorld(true); } }
-    const S = s.show = ALL[s.ch]; s.t = 0; s.f = 0; s.T.A.on(S); s.m.visible = true; s.sayT = S.cuts ? 6.5 : 2.4; for (const id of S.who) this.face(id); for (const id of ALL[(s.ch + 1) % ALL.length].who) this.face(id); this.C.say('click', s.at.x, s.at.y, s.at.z, 0.7); this.paint(s); this.up = null; s.T.t.needsUpdate = true; this.T.play(S.jingle, 0.3, s.world, this.C.g.player.head); this.on1 = s;
+    const S = s.show = ALL[s.ch]; s.t = 0; s.f = 0; s.T.A.on(S); s.m.visible = true; s.sayT = S.cuts ? 6.5 : 2.4; for (const id of S.who) pic(this.F, id); for (const id of ALL[(s.ch + 1) % ALL.length].who) pic(this.F, id); this.C.say('click', s.at.x, s.at.y, s.at.z, 0.7); this.paint(s); this.up = null; s.T.t.needsUpdate = true; this.T.play(S.jingle, 0.3, s.world, this.C.g.player.head); this.on1 = s;
   }
   off(s) { if (!s.on) return; s.on = false; s.m.visible = false; s.T.A.off(); if (this.up === s) this.up = null; if (this.on1 === s) { this.on1 = null; this.T.hush(); } this.C.say('click', s.at.x, s.at.y, s.at.z, 0.6); }
-  face(id) { if (!this.F[id]) { const i = this.F[id] = new Image(); i.decoding = 'async'; i.src = `./assets/faces/${id}.png`; } }
-  paint(s) { const A = s.T.A, t = s.t - 0.26; if (t < 0) fuzz(A.g, s.f++); else { A.paint(t, this.F); if (s.t < 2.6) badge(A.g, s.ch + 1); } this.up = s; }
+  paint(s) { const A = s.T.A, t = s.t - 0.26; if (t < 0) fuzz(A.g, s.f++); else { A.paint(t, this.F); if (s.t < 2.6) badge(A.g, s.ch + 1, s.show); } this.up = s; }
   // can you see it? (in front of it, and it's not behind you)
   sees(s) { const p = this.C.g.player; _d.subVectors(s.world, p.head); if (_d.dot(s.wout) > -0.05 || _d.lengthSq() > 400) return false; return _d.normalize().dot(p.fwd) > 0.2; }
   update(dt) {

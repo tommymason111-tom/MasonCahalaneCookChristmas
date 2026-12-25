@@ -5,7 +5,7 @@
 // screen is left as it was, behind it. It turns itself back to the film when you've gone, and whenever a game starts again.
 import * as THREE from 'three';
 import { SHOWS, fuzz, badge } from './telly_shows.js';
-import { Air, Tunes, cues, song, secs } from './telly_air.js';
+import { Air, Tunes, cues, song, secs, pic } from './telly_air.js';
 
 const FAR = 9, RATE = 0.066, SNOW = 0.28, GOES = 8, _v = new THREE.Vector3(), _d = new THREE.Vector3();
 
@@ -29,10 +29,9 @@ export default class Telly {
   next(auto = false) {
     if (!auto) { if (!this.can()) { this.g.sfx('click', null, 0.4); return; } if (this.k > 0) return; this.k = 0.28; this.goes = 0; } this.D = this.g.details && this.g.details.D; const D = this.D; if (D && D.tvOn === false) { const t = D.taps && D.taps.list.find(q => q.pos && q.reach === 6 && q.pos.distanceTo && q.pos.distanceTo(this.at) < 0.1); if (t) t.onTap(); }      // (it's been switched off at the set: on it comes)
     if (!auto) this.g.sfx('click', this.at, 0.7); this.n++; if (this.n >= SHOWS.length) { this.n = -1; this.dark(); if (!auto) this.E.tell('🎬', 'The Christmas film', "Still paused. Nan's still looking for the chocolates.", 3); return; }
-    const s = this.s = SHOWS[this.n], q = SHOWS[(this.n + 1) % SHOWS.length], F = {}; this.t = 0; this.wait = 0; this.f = 0; this.away = 0; this.says = 0; this.up = false; for (const id of [...s.who, ...q.who]) F[id] = this.F[id] || this.pic(id); this.F = F; this.A.on(s);      // (only the faces for this one and the next are kept)
+    const s = this.s = SHOWS[this.n], q = SHOWS[(this.n + 1) % SHOWS.length], F = this.F; this.t = 0; this.wait = 0; this.f = 0; this.away = 0; this.says = 0; this.up = false; for (const id in F) if (!s.who.includes(id) && !q.who.includes(id)) delete F[id]; for (const id of s.who) pic(F, id); for (const id of q.who) pic(F, id); this.A.on(s);      // (only the faces for this one and the next are kept)
     this.tellT = auto || (this.told && s.cuts) ? 0 : this.told ? 0.9 : 0.05; this.T.play(s.jingle, SNOW, this.at, this.g.player.head, auto ? 0.05 : 0.075); this.sayT = s.cuts ? 6.5 : 2.2; }      // (flicking through: only the one you stop at gets a pop-up. And after the first, only the ones that don't start with their own name in big letters)
   tell() { const s = this.s; this.E.found('telly'); this.E.tell(s.who.length === 1 && this.F[s.who[0]].width ? this.F[s.who[0]] : '📺', s.name, this.told ? s.line : s.line + ' Press again for the next channel.', 3.4); this.told = true; }
-  pic(id) { const i = new Image(); i.decoding = 'async'; i.src = `./assets/faces/${id}.png`; return i; }
   // is it switched on at the set? (off, and the black glass is in front of it)
   get lit() { return !(this.D && this.D.tvOn === false); }
   // somebody says something about it: whoever's on, if they're in the room to see it, or whoever's sat there
@@ -53,7 +52,7 @@ export default class Telly {
     // in front of you? (and from the next room, through the door, a third as often does)
     _d.subVectors(this.at, h); if (_d.dot(this.out) > 0 || _d.normalize().dot(P.fwd) < 0.25) return;
     if (this.wait > 0) { this.A.ahead(0.5); return; } this.wait = Math.max(0, this.wait + RATE); if (Z && (h.x < Z.x0 - 0.6 || h.x > Z.x1 + 0.6 || h.z < Z.z0 - 0.6 || h.z > Z.z1 + 0.6)) this.wait += RATE * 2; this.paint(); }
-  paint() { const A = this.A, t = this.t - SNOW; if (t < 0) fuzz(A.g, this.f++); else { A.paint(t, this.F); if (this.t < 2.6) badge(A.g, this.n + 1); } this.up = true; }
+  paint() { const A = this.A, t = this.t - SNOW; if (t < 0) fuzz(A.g, this.f++); else { A.paint(t, this.F); if (this.t < 2.6) badge(A.g, this.n + 1, this.s); } this.up = true; }
 
   reset() { this.dark(); this.seen.clear(); this.hinted = this.told = false; }
   dispose() { this.gone = true; for (const R of this.hooks) { delete R.e.use; delete R.e.keep; } this.hooks = []; this.dark(); if (this.m) { this.m.removeFromParent(); this.m.geometry.dispose(); this.m.material.dispose(); this.tex.dispose(); this.A.dispose(); } }

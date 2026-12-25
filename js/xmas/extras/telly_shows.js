@@ -88,5 +88,5 @@ export const SHOWS = [...ORDER.map(id => ALL.find(s => s.id === id)).filter(Bool
 
 // between channels: a moment of snow
 let snow = null; export function fuzz(g, n) { if (!snow) { snow = document.createElement('canvas'); snow.width = 128; snow.height = 72; const s = snow.getContext('2d'), I = s.createImageData(128, 72); for (let i = 0; i < I.data.length; i += 4) { const v = Math.random() * 235; I.data[i] = I.data[i + 1] = I.data[i + 2] = v; I.data[i + 3] = 255; } s.putImageData(I, 0, 0); } g.save(); g.imageSmoothingEnabled = false; g.scale(n % 2 ? -1 : 1, n % 4 > 1 ? -1 : 1); g.drawImage(snow, n % 2 ? -W : 0, n % 4 > 1 ? -H : 0, W, H); g.restore(); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0, (n * 53) % H, W, 14); }
-// the number in the corner
-export const badge = (g, n) => word(g, 'CH ' + n, 9, 66, 23, '#39ff5a', { al: 'left', edge: 'rgba(0,30,0,0.85)' });
+// the number in the corner (lower down on the family's own, which have their name along the top)
+export const badge = (g, n, s) => word(g, 'CH ' + n, 9, s && s.cuts ? 19 : 66, 23, '#39ff5a', { al: 'left', edge: 'rgba(0,30,0,0.85)' });
