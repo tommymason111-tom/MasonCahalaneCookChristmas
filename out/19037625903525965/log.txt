@@ -1,0 +1,4 @@
+feet3 24s as 0 32 true true
+feet3 27s folk 0 32 true true
+feet3 27s road 0 32 true true
+feet3 27s PROBLEMS 1 warning sharper: strips could not be checked
