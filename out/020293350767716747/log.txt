@@ -1,0 +1,2 @@
+QyesT 11s ok    title page: nothing asked {"asks":0,"note":"","xr":true}
+QyesT 11s ok    PLAY IN VR, pressed once {"vr":{"ok":true,"asked":1,"waits":0,"inn":1},"asks":0}
