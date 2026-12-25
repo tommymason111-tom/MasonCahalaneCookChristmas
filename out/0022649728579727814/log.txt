@@ -1,3 +1,7 @@
 t1 16s SAYS sharper: strips could not be checked
 t1 107s OLD 48.86 s | 1630 pictures, one to the next: middle 28.1, slowest 112, 108, 98 | before it: 78 pictures, one to the next: middle 33.6, slowest 77, 67, 59 | on the page 931 goes, 483 ms in all with the unzipping waited for, longest 267.8
 t1 111s NEW 1.16 s | 42 pictures, one to the next: middle 24.2, slowest 64, 47, 46 | before it: 108 pictures, one to the next: middle 23.2, slowest 54, 44, 43
+t1 157s OLD 42.88 s | 1694 pictures, one to the next: middle 24.3, slowest 76, 51, 51 | before it: 112 pictures, one to the next: middle 25.6, slowest 50, 43, 43 | on the page 931 goes, 525 ms in all with the unzipping waited for, longest 295.0
+t1 161s NEW 1.24 s | 44 pictures, one to the next: middle 23.3, slowest 50, 46, 44 | before it: 92 pictures, one to the next: middle 22.7, slowest 50, 43, 42
+t1 161s the same to the last number true
+t1 161s PROBLEMS 1 warning sharper: strips could not be checked

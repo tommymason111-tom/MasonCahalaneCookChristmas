@@ -1,5 +1,0 @@
-c2 11s SAYS sharper: strips could not be checked
-c2 209s OLD usual picture 12.6 | ready: true, in 177.5 s, 7410 pictures: 2539 over 13.9, slowest 46.5, 43.6, 40.0, 38.7 | 6947 pieces of it on the page, 1235 ms in all, longest 114.4, 101.8, 83.1, 71.7 | long stops: __iwer.js@208220 73, __iwer.js@208220 69, __iwer.js@208220 65, __iwer.js@208220 63, __iwer.js@208220 55
-c2 325s NEW usual picture 13.3 | ready: true, in 87.3 s, 2696 pictures: 1999 over 13.9, slowest 76.4, 63.6, 60.8, 50.6 | 145 pieces of it on the page, 1138 ms in all, longest 144.0, 97.2, 93.1, 91.5 | long stops: __iwer.js@208220 114, __iwer.js@208220 99, __iwer.js@208220 87, __iwer.js@208220 79, __iwer.js@208220 73
-c2 326s the same to the last number true 
-c2 326s PROBLEMS 1 warning sharper: strips could not be checked
