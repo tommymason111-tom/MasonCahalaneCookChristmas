@@ -1,5 +1,0 @@
-fd_n 44s doors 26 the front door
-fd_n 44s go 0 the front door: 178 shaders before, 178 after
-fd_n 44s go 1 the front door: 178 shaders before, 178 after
-fd_n 44s go 2 the front door: 178 shaders before, 178 after
-fd_n 44s no errors
