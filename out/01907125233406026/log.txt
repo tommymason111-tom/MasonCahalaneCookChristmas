@@ -1,3 +1,7 @@
 Rold1 31s first load: most 1208 MB at 4.5s (page 518, gpu 517, net 71, browser 86); page alone most 576, gpu 517; at the end 1208 (page 518)
 Rold1 31s first play: most 3604 MB at 17.1s (page 810, gpu 2405, net 81, browser 293); page alone most 1025, gpu 2405; at the end 3594 (page 834)
 Rold1 31s ready 4582 all in 5544
+Rold1 66s second load: most 1509 MB at 1.8s (page 943, gpu 126, net 93, browser 332); page alone most 943, gpu 536; at the end 1376 (page 608)
+Rold1 66s second play: most 3710 MB at 19.7s (page 919, gpu 2378, net 96, browser 297); page alone most 998, gpu 2378; at the end 3692 (page 924)
+Rold1 66s ready 5673 all in 6960
+Rold1 66s PROBLEMS 1 warning sharper: strips could not be checked
