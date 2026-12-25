@@ -1,0 +1,17 @@
+a1pc 12s ready
+a1pc 37s in
+a1pc 45s living_a 8185
+a1pc 49s living_b 3813
+a1pc 53s kitchen_a 4276
+a1pc 57s kitchen_b 3666
+a1pc 60s dining_a 3301
+a1pc 64s dining_b 3701
+a1pc 67s hall 2719
+a1pc 70s inner 3406
+a1pc 74s bath 3410
+a1pc 76s spare 2830
+a1pc 80s nan 3046
+a1pc 82s study 2829
+a1pc 86s util 3104
+a1pc 88s garden_room 2514
+a1pc 88s PROBLEMS 1 warning lightvol: the lighting code has changed
