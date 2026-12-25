@@ -1,7 +1,0 @@
-FX 7s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-FX 27s {"ms":11421,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[268,268]}
-FX 66s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'gone')
-    at Gaps.open (http://localhost:34763/js/xmas/dream/steal_park.js?v=9ae6597a99:23:19)
-    at Steal.sat (http://localhost:34763/js/xmas/dream/steal.js?v=6172bed022:162:102)
-    at Steal.update (http://localhost:34763/js
-FX 66s PROBLEMS 1 warning sharper: strips could not be checked
