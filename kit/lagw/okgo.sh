@@ -22,8 +22,8 @@ TO=400 DEV=quest t dtq $S/thg/t_drivethru.js dtq 90 13
 TO=400 DEV=iphone t dti $S/thg/t_drivethru.js dti 90 9
 for a in "ph iphone" "vr quest"; do set -- $a; for k in guns out time; do TO=560 DEV=$2 t bl${k}_$1 $S/thg/bl_$k.js $1; done; done
 TO=400 DEV=quest t tubs2 $S/thg/t_tubs2.js tubs2
-TO=400 DEV=iphone t tub $S/thg/t_tub.js tub
-TO=400 DEV=quest t tubin $S/thg/t_tubin.js tubin
+TO=400 DEV=iphone t tub $S/thg/t_tub.js tub sandybay
+TO=400 DEV=quest t tubin $S/thg/t_tubin.js tubin sandybay roam
 TO=600 DEV=quest t mapq $S/thg/t_mapkey.js mapq sandybay
 TO=600 DEV=iphone t mapi $S/thg/t_mapkey.js mapi tewkes
 TO=1500 DEV=quest t again $S/thg/t_jc_mem.js again sandybay roam again 8
