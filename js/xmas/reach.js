@@ -37,11 +37,12 @@ function pieces(d) {
   root.traverse(o => { if (!o.isMesh || o.userData.reach || !o.geometry || !o.geometry.attributes.position) return;
     const g = o.geometry, pos = g.attributes.position, ix = g.index, n = ix ? ix.count : pos.count, at = new Map(), par = [], id = new Int32Array(pos.count);
     const find = (a) => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; };
-    for (let i = 0; i < pos.count; i++) { const k = Math.round(pos.getX(i) * 5000) + ',' + Math.round(pos.getY(i) * 5000) + ',' + Math.round(pos.getZ(i) * 5000); let j = at.get(k); if (j === undefined) { j = par.length; par.push(j); at.set(k, j); } id[i] = j; }
+    // (which corners are in the same place, to a fifth of a millimetre: the three of them as one number, unless the thing's thirteen metres long. Words made of them were most of the sums in here)
+    for (let i = 0; i < pos.count; i++) { const x = Math.round(pos.getX(i) * 5000), y = Math.round(pos.getY(i) * 5000), z = Math.round(pos.getZ(i) * 5000), k = Math.abs(x) < 65535 && Math.abs(y) < 65535 && Math.abs(z) < 65535 ? ((x + 65536) * 131072 + y + 65536) * 131072 + z + 65536 : x + ',' + y + ',' + z; let j = at.get(k); if (j === undefined) { j = par.length; par.push(j); at.set(k, j); } id[i] = j; }
     for (let i = 0; i + 2 < n; i += 3) { const a = find(id[ix ? ix.getX(i) : i]); par[find(id[ix ? ix.getX(i + 1) : i + 1])] = a; par[find(id[ix ? ix.getX(i + 2) : i + 2])] = find(a); }
-    const M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), got = new Map();
+    const M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), got = new Map(), w = new Float64Array(pos.count * 3); for (let i = 0; i < pos.count; i++) { p.fromBufferAttribute(pos, i).applyMatrix4(M); w[i * 3] = p.x; w[i * 3 + 1] = p.y; w[i * 3 + 2] = p.z; }
     for (let i = 0; i + 2 < n; i += 3) { const f = find(id[ix ? ix.getX(i) : i]); let c = got.get(f); if (!c) { got.set(f, c = { box: new THREE.Box3(), tri: [] }); out.push(c); }
-      for (let j = 0; j < 3; j++) { p.fromBufferAttribute(pos, ix ? ix.getX(i + j) : i + j).applyMatrix4(M); c.box.expandByPoint(p); c.tri.push(p.x, p.y, p.z); } } });
+      for (let j = 0; j < 3; j++) { const q = (ix ? ix.getX(i + j) : i + j) * 3; p.set(w[q], w[q + 1], w[q + 2]); c.box.expandByPoint(p); c.tri.push(p.x, p.y, p.z); } } });
   for (const c of out) { c.s = c.box.getSize(V()); c.c = c.box.getCenter(V()); const k = [c.s.x, c.s.y, c.s.z].sort((a, b) => a - b); c.a = k[0]; c.b = k[1]; c.l = k[2]; }
   return { root, list: out };
 }
