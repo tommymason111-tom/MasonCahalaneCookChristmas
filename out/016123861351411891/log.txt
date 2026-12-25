@@ -1,0 +1,4 @@
+ro_c 49s ok 1.5 m/s Wilf: hit at 2.5/1.2, 0.1 m up, 1.2 m along, deepest in the car 0.00, up again after 4.5 s, car went 1.5 m; worst 63 ms; said ["Mind the cat! Well, mind ME!","up"]
+ro_c 49s ok 6 m/s Barry: hit at 5.4/3.7, 0.7 m up, 6.5 m along, deepest in the car 0.00, up again after 5.4 s, car went 12.5 m; worst 122 ms; said ["I was mid-STEP!","up"]
+ro_c 49s ok 20 m/s Wilf: hit at 15.9/5.9, 1.9 m up, 26.7 m along, deepest in the car 0.00, up again after 5.6 s, car went 26.6 m; worst 14 ms; said ["Mind the cat! Well, mind ME!","up"]
+ro_c 49s no errors
