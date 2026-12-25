@@ -1,0 +1,17 @@
+mpq5t 47s ready {"secs":85,"S0":"[1,1,null,null,null,null,0.05,\"mine,canReach,canReachVR\",false,false,false,false,null]","strip":true,"wee":true,"hands":["left","right"]}
+mpq5t 47s eat [1,"small","0.240","0.438","rim 0.96"]
+mpq5t 59s small ["small","0.0325","eye 0.0520","sideways 0.0000",true,"big true","rim false","eyes 0.0500 1.000,0.0500 1.000"]
+mpq5t 60s somebody ["they moved 5.969","idle","nobody near"]
+mpq5t 61s grab ["idle","part null","fastest 1.6","head from me 6.15","head y 1.78"]
+mpq5t 64s pull ["they went 0.66","fastest 4.6","nan 0","held false","let go true","speed 0.07","idle","idle"]
+mpq5t 65s food ["lit item",true,"held true","gap -0.0166","bites 1"]
+mpq5t 66s food eat ["bites 0",1,"let go true",true,"small"]
+mpq5t 66s menu ["open true","k 0.0650","off 0.131","buttons 7","strip true","phase small"]
+mpq5t 68s point ["hot 6","dot 0.0045","beam 0.065"]
+mpq5t 70s back ["up","open false","hands off true","then false","0.267","0.394",0.96]
+mpq5t 72s backed [null,"biggest step up 0.072","sideways 0.000","same false","[1,1,1,null,null,null,0.05,\"mine,canReach,canReachVR\",false,false,false,false,null]","strip gone true",6,"hands off false"]
+mpq5t 72s eat [0,"small","0.170","0.310","rim 0.96"]
+mpq5t 73s massive ["small"]
+mpq5t 74s eat it ["off 0.075","lit item true","held true"]
+mpq5t 76s grown [1,"up",null,"same false","[1,1,1,null,null,null,0.05,\"mine,canReach,canReachVR\",false,false,false,false,null]","nan 0"]
+mpq5t 76s no errors
