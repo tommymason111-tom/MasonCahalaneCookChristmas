@@ -20,6 +20,7 @@ export class Flight {
       // (hands open and both arms held out, or palms down: hang there)
       if (!on && B.air === 'fly' && !B.grounded && [l, r].every(h => h.here && !h.grip && !h.trigger && !h.full && (h.face.y < -0.5 && h.out > 0.18 || h.out > 0.5 && Math.abs(h.dir.y) < 0.65))) { on = still = true; } }
     else if (this.held) { on = true; _d.copy(H.look); const m = H.g.player.flatMove || H.stick, z = m ? m.z : 0; two = z < -0.45; still = z > 0.45; }
+    if (this.no) on = two = still = false;      // (the sun's run out: whatever your hands say, down you come)
     if (on && !this.on) { this.t = this.t2 = 0; this.dir.copy(still ? this.dir : _d); this.sky.snd.up(); this.flew = true; if (B.under < 1) { H.did('fly'); H.say('up'); } }
     this.on = on; this.two = two; this.hover = still; H.lit('fly', on && !still); H.lit('flat', two && !still); if (still && !this.hung) H.say('hover'); this.hung = still; H.lit('hover', still);
     if (on) {

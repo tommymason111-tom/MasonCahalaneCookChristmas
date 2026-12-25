@@ -2,7 +2,7 @@
 //
 //   A ROPE'S A REAL PENDULUM: you go round the place it hangs from, quicker the lower you are, and quicker still if you pull yourself in. What makes it work for somebody who's never done it:
 //     plan()     finds where it hangs from: ahead of the way you're pointing, and high enough that the bottom of the swing clears every roof and tree on the way, and the ground.
-//                What the tinsel's seen to stick to (a tree, a lamp post, a roof) is tinsel.js's business: a low thing would only drag you along the grass, so the swing's worked out from a point over it
+//                What the hook's seen to stick to (a tree, a lamp post, a roof) is tinsel.js's business: a low thing would only drag you along the grass, so the swing's worked out from a point over it
 //     hold()     takes hold with no jerk: the rope gives a little at first, and the speed you had is turned the way you're to go, not lost
 //     swing()    the pendulum, once a picture. It's never slack: it takes itself in as you come up to it, pays out as you go down (so you never scrape along and never hang about up high),
 //                and pushes you on a bit till you're going a good speed: gently on your first, more on the ones straight after

@@ -43,6 +43,8 @@ export class Wrist {
     // (a number that's only counting isn't news)
     const n = (q) => q ? q.line.replace(/[\d.,:]+/g, '#') + q.step : ''; this.dirty = true; if (n(was) !== n(N) && !o.quiet) this.fresh();
   }
+  // (up to the top of whatever's there)
+  raise(id) { const i = this.L.findIndex(q => q.id === id); if (i < 0 || i === this.L.length - 1) return; this.L.push(this.L.splice(i, 1)[0]); this.dirty = true; this.news = false; }
   again(id) { const N = this.now; if (N && N.id === id) { this.dirty = true; } }
   hide(id) { const i = this.L.findIndex(q => q.id === id); if (i < 0) return; const top = i === this.L.length - 1; this.L.splice(i, 1); if (top) { this.dirty = true; if (!this.L.length) this.news = false; } }
   how(id, k) { const q = this.L.find(e => e.id === id); if (q) q.k = k == null ? null : clamp(k, 0, 1); }

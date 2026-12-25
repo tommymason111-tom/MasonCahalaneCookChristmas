@@ -27,6 +27,11 @@ export class SkySound {
   thump(k) { const B = this.once('thump', 0.3); if (!B) return; this.note(B, 'sine', 110, 36, 0.4, 0.7 * k); this.puff(B, 0.35, 'lowpass', 900, 160, 0.6, 0.5 * k); }
   ping() { const B = this.once('ping', 0.1); if (B) { this.note(B, 'triangle', 1180, 900, 0.18, 0.12); this.puff(B, 0.22, 'bandpass', 5200, 2400, 1, 0.16); } }
   pop() { const B = this.once('pop', 0.03); if (B) { this.puff(B, 0.09, 'bandpass', 2400, 700, 0.7, 0.8, 0.002); this.note(B, 'sine', 420, 120, 0.09, 0.4); } }
+  // a tin can, hollow and not quite in tune with itself; a melon giving up
+  can(k = 0.6) { const B = this.once('can', 0.035); if (!B) return; const f = 900 + Math.random() * 500; this.puff(B, 0.03, 'highpass', 4200, 2600, 0.7, 0.4 * k, 0.001); this.note(B, 'triangle', f, f * 0.985, 0.16, 0.24 * k, 0, 0.001); this.note(B, 'sine', f * 2.63, f * 2.6, 0.11, 0.14 * k, 0, 0.001); this.note(B, 'sine', f * 4.1, f * 4.07, 0.07, 0.07 * k, 0, 0.001); }
+  splat() { const B = this.once('splat', 0.1); if (!B) return; this.puff(B, 0.26, 'lowpass', 2600, 260, 1.2, 0.9, 0.003); this.note(B, 'sine', 190, 55, 0.16, 0.5); for (let i = 0; i < 5; i++) this.note(B, 'sine', 260 + Math.random() * 240, 120, 0.06, 0.12, 0.12 + i * 0.05 + Math.random() * 0.03); }
+  // one great clap: a crack, the boom under it, and then every window in the place rattling in its frame
+  clap() { const B = this.once('clap', 0.3); if (!B) return; this.puff(B, 0.06, 'highpass', 1400, 900, 0.7, 1, 0.001); this.puff(B, 0.75, 'lowpass', 4200, 120, 0.6, 1, 0.002); this.note(B, 'sine', 105, 26, 0.8, 0.9); this.puff(B, 1.3, 'bandpass', 520, 140, 0.6, 0.35, 0.08); for (let i = 0; i < 13; i++) { const t = 0.14 + i * 0.062 + Math.random() * 0.02, k = 0.09 * Math.exp(-i * 0.2), f = 2100 + (i % 3) * 740 + Math.random() * 160; this.note(B, 'triangle', f, f * 0.98, 0.045, k, t, 0.001); this.note(B, 'square', 150 + Math.random() * 40, 110, 0.03, k * 0.8, t, 0.001); } }
   light() { const B = this.once('light', 0.2); if (B) this.puff(B, 0.4, 'highpass', 2200, 5200, 0.6, 0.2, 0.04); }
   bang() { const B = this.once('bang', 0.3); if (B) { this.puff(B, 0.5, 'lowpass', 5200, 220, 0.6, 1, 0.002); this.note(B, 'sine', 130, 34, 0.5, 0.8); this.puff(B, 0.9, 'bandpass', 900, 260, 0.6, 0.3, 0.05); } }
   // a ball of light leaving your hand; landing; the rays all lit

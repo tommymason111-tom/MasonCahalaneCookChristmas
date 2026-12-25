@@ -14,11 +14,11 @@ let CUR = null; onLeave(() => { if (CUR) { CUR.dispose(); CUR = null; } });
 export class Sky {
   static async of(H) { if (!CUR || CUR.H !== H) { if (CUR) CUR.dispose(); CUR = new Sky(H); } const S = CUR; if (!S.ok) await S.load(); return S; }
   constructor(H) { this.H = H; this.g = H.g; this.snd = new SkySound(); this.arms = new Arms(H); this.kit = new Kit(H, this); this.targets = null; this.t = 0; this.B = new Beams(H.g.scene); this.hits = null; this.hit = { d: 0, p: V(), n: V(0, 1, 0), what: '', who: null, item: null, it: null, far: false }; this.hot = new Map(); this.hopT = new Map(); this.toast = []; this.shake = 0; this.dead = false; this.ok = false; this.on = false; }
-  async load() { const on = () => !this.dead; await early(this.B.all, this.B.pics, on); if (this.dead) return; try { await this.kit.load(); } catch (e) { console.warn('hero, something to aim at', e); } if (this.dead) return; if (this.g.room.park && !this.hits) try { const m = await import('../dream/guns_hits.js'); if (!this.dead) { const o = this.H.o; this.hits = new m.Hits({ g: this.g, o: { driving: o.driving }, guns: null, cops: null }); } } catch (e) { console.warn('hero, what is out there', e); } this.ok = true; }
+  async load() { const on = () => !this.dead, K = this.g.room.park; if (K && K.buildings) K.buildings().catch(() => {});      /* (he'll be over the clubhouse in seconds: it can't wait its turn) */ await early(this.B.all, this.B.pics, on); if (this.dead) return; try { await this.kit.load(); } catch (e) { console.warn('hero, something to aim at', e); } if (this.dead) return; if (this.g.room.park && !this.hits) try { const m = await import('../dream/guns_hits.js'); if (!this.dead) { const o = this.H.o; this.hits = new m.Hits({ g: this.g, o: { driving: o.driving }, guns: null, cops: null }); } } catch (e) { console.warn('hero, what is out there', e); } this.ok = true; }
   dispose() { this.dead = true; this.arms.off(); this.kit.dispose(); this.snd.off(); this.B.dispose(); this.untoast(); this.hits = null; }
   start() { this.on = true; this.arms.on(); this.kit.on(); }
   stop() { this.on = false; this.arms.off(); this.kit.off(); this.snd.off(); this.B.clear(); this.untoast(); this.hot.clear(); this.hopT.clear(); }
-  update(dt) { this.t += dt; this.B.update(dt); this.kit.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H && !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))) this.sort(p); }
+  update(dt) { this.t += dt; this.arms.shut(); this.B.update(dt); this.kit.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H && !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))) this.sort(p); }
   // (the park's own triangles, sorted a bit at a time while there's a suit on, so a beam ends on what you can see. As often as every other picture's spare time: guns_true.js says how much)
   sort(p) { const T = this.hits.true; this.odd = !this.odd; if (this.odd || T.bad) return; try { T.tick(p); } catch (e) { T.bad = true; console.warn('hero, sorting', e); } }
 
@@ -42,7 +42,7 @@ export class Sky {
   // ---------------------------------------------------------------- what warmth does
   warm(R, dt, soft = false) {
     if (R.what === 'kit') { R.it.warm(dt, soft); return; }
-    if (R.what === 'candle') { if (R.it.light()) { this.snd.light(); this.B.sparks(R.it.top, UP, 5); this.H.say('candle', { pos: R.it.top }); } return; }
+    if (R.what === 'candle') { if (R.it.light()) { this.snd.light(); this.B.sparks(R.it.top, UP, 5); } return; }
     if (R.what === 'person') { this.singe(R.who, dt, soft, R.p); return; }
     if (R.what === 'food') { const it = R.item, k = Math.min(1, (this.hot.get(it) || 0) + dt * 0.75); this.hot.set(it, k); if (Math.random() < dt * 9) this.B.steam(it.pos, 0.6 + k * 0.6, k > 0.8 ? 0xcfc6bc : 0xf4f7fa); this.brown(it, k); return; } }
   // (toasted: its own colours, browner and browner. Its pictures are shared with every other one there is, so it's given its own the once, and they're the same shaders)
@@ -58,9 +58,9 @@ export class Sky {
 
   // ---------------------------------------------------------------- wind
   // everybody in front of it and near staggers; close to, and hard, they go over (never Nan: it only does her hair). What's loose is off
-  blow(pos, dir, r = 7, k = 1, wide = 0.35) {
-    for (const c of this.people(pos, r)) { if (c.down) continue; const q = c.rag.parts.chest.body.position; _d.set(q.x - pos.x, q.y - pos.y, q.z - pos.z); const d = _d.length(); if (d > r) continue; _d.divideScalar(d || 1); if (dir && _d.dot(dir) < wide) continue; if (d < r * 0.5 * k && c.id !== 'joan' && !c.seated) { c.knockOut('hit'); _i.copy(_d).multiplyScalar(5.5 * k * (1.2 - d / r)); _i.y += 2.4 * k; c.rag.hit(c.rag.parts.chest, _b.set(q.x, q.y, q.z), _i); } else c.flinch(_d, 1); this.H.say('blown', { who: c, pos: _b.set(q.x, q.y, q.z) }); }
-    const its = this.g.items ? this.g.items.items : []; for (const it of its) { if (it.dead || it.heldBy) continue; _d.subVectors(it.pos, pos); const d = _d.length(); if (d > r || d < 0.01) continue; _d.divideScalar(d); if (dir && _d.dot(dir) < wide) continue; it.resting = false; it.vel.addScaledVector(_d, 4.5 * k * (1 - d / r) + 1); it.vel.y += 1.6 * k; } }
+  blow(pos, dir, r = 7, k = 1, wide = 0.35, say = 'blown') { let any = false;
+    for (const c of this.people(pos, r)) { if (c.down) continue; const q = c.rag.parts.chest.body.position; _d.set(q.x - pos.x, q.y - pos.y, q.z - pos.z); const d = _d.length(); if (d > r) continue; _d.divideScalar(d || 1); if (dir && _d.dot(dir) < wide) continue; if (d < r * 0.5 * k && c.id !== 'joan' && !c.seated) { c.knockOut('hit'); _i.copy(_d).multiplyScalar(5.5 * k * (1.2 - d / r)); _i.y += 2.4 * k; c.rag.hit(c.rag.parts.chest, _b.set(q.x, q.y, q.z), _i); } else c.flinch(_d, 1); if (this.H.say(say, { who: c, pos: _b.set(q.x, q.y, q.z) })) any = true; }
+    const its = this.g.items ? this.g.items.items : []; for (const it of its) { if (it.dead || it.heldBy) continue; _d.subVectors(it.pos, pos); const d = _d.length(); if (d > r || d < 0.01) continue; _d.divideScalar(d); if (dir && _d.dot(dir) < wide) continue; it.resting = false; it.vel.addScaledVector(_d, 4.5 * k * (1 - d / r) + 1); it.vel.y += 1.6 * k; } return any; }
   wobble(pos, k = 1) { const L = this.g.life; if (L && L.startle && k > 0.5) L.startle(pos, 0.8); const T = this.g.room.tree; this.shake = 1; if (this.g.details && this.g.details.shake) this.g.details.shake(pos, k); void T; }
 }
 const UP = V(0, 1, 0), NONE = [], _t = new THREE.Color();
