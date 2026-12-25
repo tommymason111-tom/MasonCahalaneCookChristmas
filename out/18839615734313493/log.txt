@@ -1,0 +1,23 @@
+FB0 33s {"q":"medium","build":"medium","doors":["the bathroom door","the spare room door","Grandad's office door","the en-suite door","the box room door","the garden room door (left)","the garden room door (right)","Grandad's door","the sideboard","a sideboard drawer","a cupboard","the oven","the microwave","the fridge","a drawer","Nan's wardrobe","the cupboard over the bed","a wardrobe","the wardrobe","the bathroom cabinet","the washing machine","the tumble dryer","the oak cupboard","the drinks fridge","Grandad's toolbox","Grandad's shed"]}
+FB0 42s k_wide draws 218 triangles 520537 
+FB0 46s k_wide2 draws 305 triangles 647048 
+FB0 49s k_oven draws 202 triangles 513742 
+FB0 52s k_oven40 draws 183 triangles 489623 
+FB0 55s k_ovenopen draws 191 triangles 497714 the oven 1.6, the microwave 1.5
+FB0 57s k_fridge draws 194 triangles 505137 
+FB0 60s k_fridgeopen draws 208 triangles 488617 the fridge -1.4
+FB0 62s k_fridge40 draws 181 triangles 487801 
+FB0 63s k_sink draws 165 triangles 428248 
+FB0 65s k_sink40 draws 159 triangles 426930 
+FB0 67s k_east draws 231 triangles 521884 
+FB0 69s k_kettle40 draws 197 triangles 458877 
+FB0 71s k_toast40 draws 200 triangles 463989 
+FB0 72s k_bread40 draws 210 triangles 492251 
+FB0 75s k_door40 draws 209 triangles 482532 
+FB0 77s k_base40 draws 224 triangles 518096 
+FB0 78s k_ceil draws 152 triangles 453932 
+FB0 78s memory {"geometries":509,"textures":351}
+FB0 78s PROBLEMS 2 warning light tewkes RangeError: Offset is outside the bounds of the DataView
+    at DataView.prototype.getUint32 (<anonymous>)
+    at http://localhost:42019/js/lightvol.js?v=321eb5ef21:74:268
+   warning sharper: strips could not be checked
