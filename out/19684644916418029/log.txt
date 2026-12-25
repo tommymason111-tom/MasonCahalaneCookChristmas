@@ -1,0 +1,3 @@
+b12.1 15s in {"little":[true,0,99,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":153}
+b12.1 32s h road draws 1 triangles 2 mid 1,2 {"walls":627,"near":48,"from":35,"asked":284,"hid":61,"ready":true}
+b12.1 32s v road draws 362 triangles 925749 
