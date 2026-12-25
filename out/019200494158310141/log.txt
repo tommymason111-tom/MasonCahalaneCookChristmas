@@ -1,0 +1,2 @@
+MsmI 21s {"ms":9,"ms2":7.5,"cast":"joan 3.5,-14.7 | lisa 2.8,-14.1 | charli -2.8,-4.1 | karen 1.4,-9.0 | paul -0.9,-15.4 | michael 1.3,-8.0 | sophie 2.9,-12.6 | jimmy -3.6,-4.0","extras":null,"again":8.7}
+MsmI 21s PROBLEMS 1 warning sharper: strips could not be checked
