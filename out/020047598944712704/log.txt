@@ -1,0 +1,11 @@
+Pi1n1a 31s OLD karen:tewkes:hangry: button at 5 s, title 1500 ms, last card at 9892; IN 10532 ms after the last card, 8 there
+Pi1n1a 31s    TITLE: 1502 ms, fair 907 (ran 576, stood in line 595; graphics ran 2723, in line 3763)
+Pi1n1a 31s    CARDS: 9940 ms, fair 7440 (ran 4230, stood in line 2500; graphics ran 10852, in line 11328)
+Pi1n1a 31s    AFTER THE LAST: 10492 ms, fair 7797 (ran 4583, stood in line 2695; graphics ran 8646, in line 6318)
+Pi1n1a 31s    FIRST SECONDS: 3157 ms, fair 2068 (ran 1150, stood in line 1089; graphics ran 1106, in line 1942)
+Pi1n1a 31s    221 shaders; early 102,121; rehearsed 157.2 145.3 45.8 38.1 42.4 17.9 22.1 24.3 17.8 15.7 29.5 17.8 30 24.8 57.1 36.2 31.5 34.1 76.7 28 28.9 35.6 42.7 76.1 54.1 39.8
+Pi1n1a 31s    marks: menu-done -6395, models-in -6389, hall -6270, hall-made -6108, begun -4756, files -4755, level -4663, hall-hands -2815, hall-up -1641, vr-click 21, vr-session 23, hall-all 106, atlas 4240, spawns 4373, photos 4553, light 6197, warmup 6197, family-ahead 6200, details 6212, compiled 6503, linked 6560, warm-tex 6561, changed 6664, warm-refl 6674, put-away 6681, cleared 6709, begun 6709, files 7613, level 7648, go 9598, atlas 10843, spawns 10936, photos 10974, light 11386, warmup 11386, family-ahead 11387, details 11389, compiled 14017, linked 14069, warm-tex 14069, warm-refl 15685, warm-geo 16548, warm-frame 17213, made 17233, waiting 17233, chosen 17233, family 17234, in-joan 17234, in-lisa 17238, in-tommy 17239, in-charli 17245, in-paul 17263, in-michael 17265, in-sophie 17266, in-jimmy 17268, photos-late 17269, all-in 17305, ready 17306, ready 17314, left-done 17369, walls 17544, sent 17885, nearly 20133, rehearsed 20134, vr-frame 20138
+Pi1n1a 31s    choosing: 415 pictures, gap middle 22 1in20 50 worst 136, over 50: 23 over 100: 2; own middle 1.7
+Pi1n1a 31s    lights: 376 pictures, gap middle 22 1in20 65 worst 200, over 50: 40 over 100: 6; own middle 1.4
+Pi1n1a 31s    house: 54 pictures, gap middle 57 1in20 87 worst 98, over 50: 33 over 100: 0; own middle 29.3
+Pi1n1a 31s    own in the house, each half second: 25.3 29.1 43.5 37.3 29.3 21.6
