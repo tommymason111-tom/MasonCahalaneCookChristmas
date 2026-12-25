@@ -1,2 +1,8 @@
 bartex 0s PAGE LOADED 9/index.html?go=1&q=medium&me=tommy&place=sandybay&mode=roam
 bartex 5s EMPTY PICTURE watch put on at 4 s
+bartex 59s optic before {"do":"🥃 POUR WHITE RUM","at":"529,550,223,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+bartex 69s optic after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 60
+bartex 69s double before {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 70s double after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 15
+bartex 71s ice before {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 71s ice after {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.21,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 9

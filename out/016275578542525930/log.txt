@@ -1,7 +1,0 @@
-R_sandybay_house 16s console sharper: strips could not be checked
-R_sandybay_house 29s [["details",42,true,"tubs",0,"extras","sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny,suitcase,selfie,statues,scooter,plug,stars"],["inside something that opens first",["a drawer","a drawer"]]]
-R_sandybay_house 29s counts {"door":{"all":45,"oldNo":2,"nowNo":2,"lean":0},"tap":{"all":10,"oldNo":0,"nowNo":0,"lean":0},"food":{"all":37,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":63,"oldNo":4,"nowNo":0,"lean":4},"detail":{"all":41,"oldNo":1,"nowNo":0,"lean":1},"button":{"all":1,"oldNo":0,"nowNo":0,"lean":0},"extra":{"all":5,"oldNo":0,"nowNo":0,"lean":0}} checked 202
-R_sandybay_house 29s not reachable before 7 now 2
-R_sandybay_house 29s NOT ["door","a drawer",[-0.02,0.88,-2.91],"before",9,"now",9,1048,null,null]
-R_sandybay_house 29s NOT ["door","a drawer",[3.27,0.88,-2.83],"before",9,"now",9,1174,null,null]
-R_sandybay_house 29s PROBLEMS 1 warning sharper: strips could not be checked
