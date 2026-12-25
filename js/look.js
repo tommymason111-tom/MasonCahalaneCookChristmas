@@ -79,7 +79,7 @@ void main() {
   float ao = mix(1.0, texture2D(tAO, vUv).r, uAO);
   float lum = dot(c, vec3(0.299, 0.587, 0.114));
   c *= mix(ao, 1.0, smoothstep(0.75, 1.0, lum) * 0.6);                    // (light sources and bright highlights stay bright)
-  c += texture2D(tBloom, vUv).rgb * uBloom;
+  c += texture2D(tBloom, vUv).rgb * uBloom * min(vec3(1.0), 2.0 * max(vec3(0.0), 1.0 - c));      // (all of it on anything up to middling; hardly any on what's nearly white already, or white walls and tiles burn out)
   // the grade: a touch warmer, a gentle S-curve, a little more colour, the shadows lifted warm (cosy, never orange)
   vec3 g = c * vec3(1.03, 1.0, 0.955);
   g = mix(g, g * g * (3.0 - 2.0 * g), 0.14);
