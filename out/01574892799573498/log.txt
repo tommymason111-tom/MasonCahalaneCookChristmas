@@ -1,0 +1,8 @@
+wh_t 29s there: sugar mincepie party globe wardrobe
+wh_t 29s me -1.41,1.57,-2.53 cam -1.41,1.57,-2.53 btn -1.12,1.40,-5.59 live true dead false t -0.016666666666666573 calm false phase undefined same room true
+wh_t 29s party tapped: true, going: true
+wh_t 29s ways in: coats -0.8,-0.6 / Nan's wardrobe 4.1,-10.7 / Nan's wardrobe 4.1,-10.1 / Nan's wardrobe 4.1,-8.0 / Nan's wardrobe 4.1,-7.6 / the wardrobe 0.3,-6.4 / the wardrobe 0.3,-5.7 / the wardrobe 0.3,-5.1 / the wardrobe 0.3,-4.4
+wh_t 29s POP: BRRR! THERE'S A DRAUGHT... | It's coming from behind the coats. Push through them!
+wh_t 29s POP: BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you.
+wh_t 29s pushed through: true
+wh_t 29s PROBLEMS 1 warning sharper: strips could not be checked
