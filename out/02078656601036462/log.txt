@@ -1,0 +1,11 @@
+h1Tb 32s OLD karen:tewkes:hangry: button at 5 s, title 1500 ms, last card at 9837; IN 11521 ms after the last card, 8 there
+h1Tb 32s    TITLE: 1503 ms, fair 959 (ran 731, stood in line 544; graphics ran 2880, in line 3590)
+h1Tb 32s    CARDS: 9833 ms, fair 7076 (ran 4239, stood in line 2757; graphics ran 9232, in line 9548)
+h1Tb 32s    AFTER THE LAST: 11447 ms, fair 8005 (ran 4190, stood in line 3442; graphics ran 9049, in line 8517)
+h1Tb 32s    FIRST SECONDS: 3166 ms, fair 2003 (ran 1077, stood in line 1163; graphics ran 1195, in line 1528)
+h1Tb 32s    212 shaders; early 94,119; rehearsed 150.6 136.1 49.1 46.2 45 23.9 38.6 28.7 19.5 28.4 18.8 21 22.2 30.2 64.4 55.6 69.8 21.8 37.2 23.1 23.2 21 45.6 32.2 30.9 18.2
+h1Tb 32s    marks: menu-done -6289, models-in -6279, hall -6154, hall-made -5672, begun -4634, files -4474, level -4252, hall-hands -2288, hall-up -1589, vr-click 9, vr-session 11, hall-all 16, atlas 2760, spawns 2929, photos 3246, light 5166, warmup 5166, family-ahead 5167, details 5184, changed 6556, warm-tex 6568, warm-refl 6576, put-away 6580, cleared 6644, begun 6644, files 7418, level 7432, go 9526, atlas 11066, spawns 11202, photos 11285, light 11748, warmup 11748, family-ahead 11748, details 11750, compiled 14252, linked 14301, warm-tex 14585, warm-refl 16011, warm-geo 17207, warm-frame 18220, made 18238, waiting 18238, chosen 18239, family 18241, in-joan 18242, in-lisa 18245, in-tommy 18246, in-charli 18247, in-paul 18259, in-michael 18271, in-sophie 18311, in-jimmy 18317, photos-late 18335, all-in 18346, ready 18346, ready 18357, left-done 18438, walls 18630, sent 19046, nearly 21067, rehearsed 21067, vr-frame 21072
+h1Tb 32s    choosing: 418 pictures, gap middle 21 1in20 56 worst 116, over 50: 27 over 100: 2; own middle 1.5
+h1Tb 32s    lights: 405 pictures, gap middle 23 1in20 67 worst 156, over 50: 45 over 100: 6; own middle 1.2
+h1Tb 32s    house: 74 pictures, gap middle 38 1in20 64 worst 82, over 50: 18 over 100: 0; own middle 21.3
+h1Tb 32s    own in the house, each half second: 30.9 22.9 19.0 23.1 18.2 18.0
