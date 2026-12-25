@@ -4,3 +4,48 @@ CDofolk1 55s
 folk ["olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4.1,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.4","norman stood 4.2,1,11.8"]
 bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
 SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+CDofolk1 170s 
+people ["olive","marge","clive","cyril","queenie"]
+foods []
+loose []
+chairs 12 bits 0
+trials 600 {"people":[3000,0],"chairs":[509,6],"chairs left in the wall or roof":[1,1]}
+   chairs left in the wall or roof 14.02,0.54,1.40
+   chairs out to in by 13.94,1.35,0.18 | from 17.0,1.0,5.3 v 14.7 dt 1/30 pic 13
+        9: 14.50,1.48,1.30 out v -7.5,-0.3,-12.3 folk 1.17 [clear: out 14.300,0.541,1.432 to wall 14.019,0.541,1.403]
+        10: 14.30,1.46,0.89 out v 1.1,-0.6,-12.3 folk 0.96 [clear: out 14.300,0.541,1.432 to wall 14.019,0.541,1.403]
+        11: 14.34,1.42,0.49 out v 1.1,-0.9,-12.3 folk 0.52 [clear: out 14.300,0.541,1.432 to wall 14.019,0.541,1.403]
+        12: 14.23,1.38,0.28 out v -6.6,-1.3,-1.4 folk 0.39 [clear: out 14.300,0.541,1.432 to wall 14.019,0.541,1.403]
+        13: 13.94,1.35,0.18 in v -0.7,-1.6,-1.3 folk 0.46 [clear: out 14.300,1.350,0.171 to in 13.941,1.350,0.183]
+   chairs in to out by 13.45,0.82,-0.70 | from 16.4,1.5,2.4 v 9.3 dt 1/45 pic 28
+        24: 13.62,1.03,-0.41 out v -6.7,-2.8,0.1 folk 0.44 [clear: out 13.600,1.792,7.415 to wall 13.437,1.792,7.609]
+        25: 13.50,0.96,-0.32 out v 1.0,-3.0,1.7 folk 0.45 [clear: out 13.600,1.792,7.415 to wall 13.437,1.792,7.609]
+        26: 13.39,0.89,-0.25 wall v 0.1,-3.2,0.5 folk 0.47 [clear: out 13.600,0.888,-0.420 to wall 13.386,0.888,-0.249]
+        27: 13.24,0.83,-0.57 in v 0.0,-3.4,-0.1 folk 0.48 [clear: out 13.600,0.834,-0.420 to in 13.244,0.834,-0.573]
+        28: 13.65,0.80,-0.82 out v 0.0,-3.7,-0.1 folk 0.38 [clear: out 13.600,0.834,-0.420 to in 13.244,0.834,-0.573]
+   chairs out to in by 10.14,1.34,-9.80 | from 10.2,2.0,-10.6 v 14.7 dt 1/30 pic 2
+        0: 10.43,1.33,-10.19 out v 1.4,0.9,14.5 folk 0.46 [clear: out 11.370,1.927,13.750 to wall 11.209,1.927,13.536]
+        1: 10.27,1.34,-10.03 out v -2.9,0.5,-3.7 folk 0.39 [clear: out 11.370,1.927,13.750 to wall 11.209,1.927,13.536]
+        2: 10.12,1.34,-9.75 in v -3.5,0.2,0.3 folk 0.45 [clear: out 10.177,1.343,-10.150 to in 10.118,1.343,-9.755]
+   chairs out to in by 13.24,0.62,-3.11 | from 18.1,1.8,11.6 v 14.8 dt 1/45 pic 56
+        52: 13.75,0.86,-2.67 out v 1.4,-2.3,-3.1 folk 0.61 [clear: out 13.600,1.025,4.152 to wall 13.330,1.025,4.446]
+        53: 13.77,0.80,-2.83 out v 1.4,-2.5,-3.1 folk 0.55 [clear: out 13.600,1.025,4.152 to wall 13.330,1.025,4.446]
+        54: 13.56,0.74,-3.01 out v 1.4,-2.7,-3.1 folk 0.62 [clear: out 13.600,1.025,4.152 to wall 13.330,1.025,4.446]
+        55: 13.58,0.68,-3.09 out v 1.4,-2.9,-3.1 folk 0.53 [clear: out 13.600,1.025,4.152 to wall 13.330,1.025,4.446]
+        56: 13.18,0.61,-3.11 in v -0.8,-3.1,-2.9 folk 0.65 [clear: out 13.614,0.608,-3.161 to in 13.181,0.608,-3.109]
+   chairs out to in by 7.99,1.74,-9.80 | from 11.7,0.9,-12.4 v 16.5 dt 1/15 pic 5
+        1: 10.55,1.38,-10.92 out v -11.4,3.1,7.2 folk 0.64 [clear: out 13.600,0.597,6.583 to wall 13.365,0.597,6.897]
+        2: 9.79,1.54,-10.44 out v -11.4,2.4,7.2 folk 1.16 [clear: out 13.600,0.597,6.583 to wall 13.365,0.597,6.897]
+        3: 9.10,1.65,-10.15 out v -11.4,1.8,-2.9 folk 1.72 [clear: out 13.600,0.597,6.583 to wall 13.365,0.597,6.897]
+        4: 8.42,1.72,-10.15 out v -10.1,1.1,-1.6 folk 2.41 [clear: out 13.600,0.597,6.583 to wall 13.365,0.597,6.897]
+        5: 7.69,1.75,-9.55 in v -10.1,0.5,0.5 folk 3.28 [clear: out 13.600,0.597,6.583 to wall 13.365,0.597,6.897]
+   chairs out to in by 13.25,0.42,-0.16 | from 17.3,2.2,-1.7 v 7.7 dt 1/30 pic 25
+        21: 13.41,0.79,-0.07 wall v -0.0,-5.3,0.0 folk 0.46 [clear: out 13.600,0.792,-0.420 to wall 13.409,0.792,-0.071]
+        22: 13.19,0.71,-0.53 in v 0.0,-5.6,-0.0 folk 0.41 [clear: out 13.600,0.713,-0.420 to in 13.194,0.713,-0.534]
+        23: 13.34,0.64,-0.75 wall v 0.0,-6.0,-0.0 folk 0.34 [clear: out 13.600,0.641,-0.461 to wall 13.339,0.641,-0.751]
+        24: 13.50,0.52,-0.30 out v -0.0,-6.3,0.0 folk 0.15 [clear: out 13.600,0.641,-0.461 to wall 13.339,0.641,-0.751]
+        25: 13.23,0.42,-0.15 in v -0.0,1.7,0.0 folk 0.43 [clear: out 13.567,0.417,-0.380 to in 13.231,0.417,-0.154]
+CDofolk1 170s errors 0
+CDofolk1 170s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
