@@ -116,7 +116,7 @@ def car(tex=1024, thin=1.):
     q = Sd([(-.912, .918)])[0]; P, N = K.wall([q], .001); K.many(lathe([(.012, .010), (.030, .008), (.036, 0)], 16, facing(N[0]), P[0]), 'black', k=1.2, smooth=40, far=False, paint=[]); K.many(boxy((.052, .010, .006), .002, facing(N[0]), P[0] + N[0] * .011), 'silver', far=False, k=.8)
     fl = rounded(Sd([(1.500, 1.035), (1.640, 1.042), (1.632, .905), (1.508, .898)]), .025, 3); fb = Polygon(fl).buffer(.028).envelope      # (the fuel flap, on the right only)
     if W.contains(fb): W = W.difference(fb); K.sheet(fb, 'paint', side=1, d=.12); K.sheet(fb, 'paint', side=-1, d=.12, paint=[gap(fl, .0045, True)])
-    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .062, .125), .014, turn(rx=k * 14), (SP['track'] + .030, c - k * .112, WR + .036)), 'brake', smooth=30, k=.8, far=False)
+    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .062, .125), .014, turn(rx=k * 14), (SP['track'] + .030, c - k * .112, WR + .036)), 'brake', part='calF' if k < 0 else '', smooth=30, k=.8, far=False); K.moves['calF'] = dict(at=(SP['track'], AF, WR), ax=(0, 0, 1), to=0, two=True)      # (the front ones turn with their wheels)
     for c, q in ((AF, RF), (AR, RR)): wells(K, c, q[0], low=.20)
     # ---- what opens: the doors, the boot, the bonnet; and what's under them
     K.doors_(); K.boot_([(0, .684), (.35, .688), (.60, .700), (.698, .735), (.704, .80), (.690, .90), (.690, 1.075), (.660, 1.14), (.630, 1.28), (.590, 1.392), (.0, 1.43)], (0, 1.600, 1.425), (1, 0, 0), 78, over=(1.583, 1.385))
