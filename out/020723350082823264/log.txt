@@ -1,0 +1,11 @@
+cupickB 139s 
+the rack's four found: 184+115, 184+115, 184+115, 184+115
+1 m: 1.07 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true
+2 m: 1.96 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true
+3 m: 3.18 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true
+touched it 13 cm off, five places along it, both hands, both buttons   {27 ms}
+one out of the rack and back again, all four, from 1.5 and 3 m   {32 ms}
+  WRONG gone back when you walk right off    {23 ms}
+  WRONG nothing lit looking elsewhere 0,0,0,false,false,false,true
+55 of 57 right; slowest picture after the start 0.0 ms, average 5.3
+cupickB 139s PROBLEMS 1 warning sharper: strips could not be checked
