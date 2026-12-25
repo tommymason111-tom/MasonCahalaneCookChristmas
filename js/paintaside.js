@@ -45,7 +45,7 @@ export function paintWord(g, d) {
     g.lineWidth = sw; g.strokeStyle = '#000'; g.strokeText(l, w / 2, y); g.fillStyle = fill; g.fillText(l, w / 2, y); });
 }
 
-const ROWS = 128, WAIT = 60;      // (a strip: this many lines a picture, half a megabyte at most; and how many pictures the painter's given before it's given up on)
+const ROWS = 64, WAIT = 60;      // (a strip: this many lines a picture, a quarter of a megabyte at most; and how many pictures the painter's given before it's given up on)
 let on = false, worker = null, dead = false, n = 0; const asked = new Map(), up = [];
 function painter() {
   if (worker || dead) return worker;
