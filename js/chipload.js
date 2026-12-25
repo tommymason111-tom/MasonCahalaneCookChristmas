@@ -14,6 +14,7 @@
 //   chipFree()        may another shader be begun? Not while one's still being made, nor straight after one, if setCap says how far apart ({ apart: pictures }): pace.js keeps those jobs back
 //   chipBegun(p)      this shader's been begun without its being seen from here
 //   piece(n)          how many bytes to send in one go: n, or what a picture can take if that's less
+//   roomy()           the hallway's up and this picture can take more: the next strip needn't wait for another
 //   given()           how many things it's ever been handed: the same twice running, and whoever's asking hasn't handed it anything in between
 let sh = 0, mb = 0, cap = null, n = 0; export const given = () => n;
 export const setCap = (fn) => { cap = fn; };
@@ -26,6 +27,8 @@ export function chipFree() { const c = cap && cap(); return !c || !c.apart || (!
 // (one that's begun without going through here: shaderahead.js)
 export const chipBegun = (p) => { sh++; since = 0; if (cap) out.push({ p, n: 0 }); if (begun) begun(); };
 export const piece = (n) => { const c = cap && cap(); return c && c.apart ? Math.min(n, Math.max(0.06, c.mb) * 1048576) : n; };
+// (behind the hallway, and there's still room in this picture for a bit more)
+export const roomy = () => { const c = cap && cap(); return !!(c && c.apart) && !full(); };
 export const sent = () => sh > 0 || mb > 0.05;
 export function full() { if (!cap || (!sh && !mb)) return false; const c = cap(); return !!c && (sh >= c.sh || mb >= c.mb); }
 // (how it's had enough. 'sh': shaders. 'mb': pictures and shapes. false: it hasn't)
