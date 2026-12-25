@@ -1,0 +1,24 @@
+AhallT 44s visit 1: picked to in 18.8 s
+AhallT 46s visit 1: click to first picture 113 ms
+AhallT 46s v1 0 first 3s: 62 pictures, gap middle 44.2 1in20 101 worst 254; own middle 6.5 1in20 22.8 worst 62; between middle 37.4 1in20 93
+AhallT 46s v1 1 start: 104 pictures, gap middle 30.6 1in20 62 worst 119; own middle 1.5 1in20 6.9 worst 14; between middle 28.8 1in20 60
+AhallT 46s v1 2 who: 92 pictures, gap middle 34.1 1in20 82 worst 158; own middle 1.8 1in20 8.7 worst 14; between middle 31.8 1in20 77
+AhallT 46s v1 3 house: 102 pictures, gap middle 33.3 1in20 90 worst 114; own middle 1.9 1in20 6.4 worst 12; between middle 31.2 1in20 86
+AhallT 46s v1 4 what: 76 pictures, gap middle 38.8 1in20 87 worst 106; own middle 1.8 1in20 8.9 worst 87; between middle 34.4 1in20 76
+AhallT 46s v1 5 lights: 505 pictures, gap middle 28.6 1in20 88 worst 229; own middle 1.7 1in20 6.4 worst 98; between middle 25.5 1in20 79
+AhallT 46s v1 6 in: 69 pictures, gap middle 32.3 1in20 75 worst 110; own middle 17.3 1in20 39.5 worst 54; between middle 13.7 1in20 41
+AhallT 46s longest: 254(62) vr-session>hall-all +0.1, 229(42) sent>sent +33.0, 218(23) hall-all>hall-all +1.0, 175(4) details>compiled +27.6, 174(95) rehearsed>vr-frame +35.4, 158(4) atlas>spawns +8.5, 157(1) warm-geo>warm-geo +29.6, 149(1) warm-tex>warm-tex +27.9, 138(2) sent>sent +32.8, 135(28) hall-all>hall-all +1.5, 133(98) vr-frame>vr-frame +35.6, 129(9) photos>photos +9.7, 128(3) compiled>warm-tex +27.8, 127(5) sent>sent +33.7, 119(1) hall-all>hall-all +5.2, 114(2) photos>photos +11.4, 114(5) details>details +25.2, 112(2) details>details +24.5, 106(1) level>level +16.1, 104(2) changed>put-away +14.1, 102(2) begun>begun +14.6, 102(2) details>details +27.0
+AhallT 47s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning ahead charli Error: called off
+    at CALLED_OFF (http://localhost:38297/js/pace.js?v=33d9be3916:35:43)
+    at turn (http://localhost:38297/js/pace.js?v=33d9be3916:36:153)
+    at async still (http://localhost:38297/js/pa
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:38297/js/pace.js?v=33d9be3916:35:43)
+    at turn (http://localhost:38297/js/pace.js?v=33d9be3916:36:153)
+    at async warmUp (http://localhost:38297/js/
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:38297/js/pace.js?v=33d9be3916:35:43)
+    at step (http://localhost:38297/js/pace.js?v=33d9be3916:42:32)
+    at feed (http://localhost:38297/js/pace.js?
