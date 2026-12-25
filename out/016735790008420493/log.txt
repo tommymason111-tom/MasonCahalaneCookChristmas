@@ -1,8 +1,0 @@
-d_leak 16s console sharper: strips could not be checked
-d_leak 27s up {"state":"here","ms":12335,"worst":18.8,"over40":0,"head":1.62}
-d_leak 40s 0 501 347 3314 
-d_leak 55s 1 501 350 3317 Group 233>234 | Mesh<Group 362>364
-d_leak 71s 2 501 350 3317 
-d_leak 86s 3 501 350 3317 
-d_leak 102s 4 501 350 3317 
-d_leak 102s PROBLEMS 1 warning sharper: strips could not be checked
