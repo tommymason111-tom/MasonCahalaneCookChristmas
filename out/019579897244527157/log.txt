@@ -1,8 +1,0 @@
-LvrJ 24s visit 1: picked to in 8.4 s; pictures looked at 161; [ms in | in the house | all of them ready to draw | still to come | why not]
-LvrJ 24s    0 ms: 8|8|0|
-LvrJ 24s    how far from you (m): lisa 4.1, tommy 5.3, charli 8.3, karen 7.8, paul 7, michael 3.4, sophie 6.8, jimmy 4.2
-LvrJ 49s visit 2: picked to in 8.2 s; pictures looked at 110; [ms in | in the house | all of them ready to draw | still to come | why not]
-LvrJ 49s    0 ms: 8|8|0|
-LvrJ 49s    how far from you (m): lisa 4.2, tommy 8.7, charli 5.3, karen 4.4, paul 7.3, michael 5.4, sophie 8.7, jimmy 7
-LvrJ 49s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
