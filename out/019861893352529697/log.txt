@@ -1,0 +1,6 @@
+veo 27s tommy:sandybay:roam (got ready: sandybay): IN after 6.9 s, 8 there; 0 shaders
+veo 27s    bulbs: 0:0.85 4439:0.95 6894:1
+veo 27s    level 327 | atlas 2268 | spawns 2355 | photos 2412 | light 2555 | warmup 2555 | warm-tex 2681 | warm-refl 3391 | warm-geo 3391 | warm-frame 3806 | ready 3820 | family 3830 | in-lisa 3830 | in-joan 3915 | in-charli 3997 | in-karen 4063 | in-paul 4130 | in-michael 4212 | in-sophie 4262 | in-jimmy 4329 | photos-late 4396 | details 4398 | all-in 4398 | ready 4399 | left-done 5294 | walls 5377 | sent 5627 | rehearsed 6942
+veo 30s    3 s later: 8 there, all in: true
+veo 30s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
