@@ -1,1 +1,13 @@
 mv5L_tewkes 57s in tewkes quest
+mv5L_tewkes 127s VIEW lounge draws 497.0 tris 1652499
+VIEW kitchen draws 506.8 tris 1660183
+VIEW hall draws 498.5 tris 1656356
+VIEW utility draws 509.3 tris 1659366
+VIEW bath draws 506.0 tris 1655987
+VIEW deck draws 503.0 tris 1699214
+VIEW garden draws 496.3 tris 1660233
+VIEW front draws 495.0 tris 1682446
+PROGRAMS 175 geometries 574 textures 383
+TIME kitchen 2.700
+TIME bath 2.500
+mv5L_tewkes 127s no errors
