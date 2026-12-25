@@ -4,3 +4,13 @@ CSoin 69s
 folk ["dot stood -21.8,0.8,-19.7","olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4,0.9,8.6","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5"]
 bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
 SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+CSoin 109s 
+people ["olive","marge","clive","cyril","queenie"]
+foods []
+loose []
+chairs 12 bits 0
+trials 317 {"wall 0":[116,0],"wall 1":[133,0],"wall 2":[68,0]}
+CSoin 109s errors 0
+CSoin 109s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
