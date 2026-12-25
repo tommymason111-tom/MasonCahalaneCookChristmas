@@ -1,2 +1,22 @@
 ph 12s SAYS sharper: strips could not be checked
 ph 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":9007}
+ph 34s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+ph 49s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.6,0.9,8.6","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5","norman stood 4.1,1,11.8"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+ok  400 shots from inside stay inside out 0 by the door or far 0
+NOT pistol knocks them over marge cross on them true true down 0 up to 0.96
+ok  ak knocks them over marge cross on them true true down 1 up to 0.96
+ok  shotgun knocks them over clive cross on them true true down 1 up to 1.1
+ok  minigun knocks them over olive cross on them true true down 1 up to 0.96
+ok  raygun knocks them over cyril cross on them false false down 2 up to 2.02
+ok  rpg knocks them over queenie cross on them true true down 1 up to 2.25
+ok  everybody up again 4.4 s ["norman idle 4.2,1,11.8","clive idle 4,0.9,8.6","marge idle 10.6,0.7,4.7"]
+said ["marge: SHHH!","marge: Oi! That's my good cardigan!","olive: Leave Marge alone, you great wardrobe!","cyril: Not me. I've only had the one.","norman: I say, that's a bit much. Are you alright, Clive?","olive: Is that my cue?","queenie: That's not the coffee machine again?","cyril: Merry Christmas. I'd get up, but I've only just got comfy.","queenie: That's not the coffee machine again?","queenie: That's one way to clear a room!","norman: Thunder. I should've said."]
+counted for the police 0 ,, ,,
+ok  nobody in the family can be hit 8 looked at
+ok  a bang at Nan's does nothing to them ["idle","idle","walk","walk","idle","idle","walk","idle"]
+9 ok, 1 not ["pistol knocks them over"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+ph 49s errors 0
+ph 49s PROBLEMS 1 warning sharper: strips could not be checked
