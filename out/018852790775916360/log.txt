@@ -1,0 +1,13 @@
+P1hall 120s not in
+P1hall 120s visit 1: picked to in 100.4 s
+P1hall 123s visit 1: click to first picture 61 ms
+P1hall 123s v1 0 first 3s: 143 pictures, gap middle 21.7 1in20 43 worst 182; own middle 1.5 1in20 7.7 worst 27; between middle 19.4 1in20 41
+P1hall 123s v1 1 start: 130 pictures, gap middle 19.9 1in20 62 worst 124; own middle 0.9 1in20 3.5 worst 8; between middle 18.8 1in20 61
+P1hall 123s v1 2 who: 116 pictures, gap middle 26.8 1in20 58 worst 125; own middle 1.1 1in20 7.3 worst 10; between middle 25.2 1in20 56
+P1hall 123s v1 3 house: 141 pictures, gap middle 19.6 1in20 62 worst 156; own middle 0.9 1in20 4.3 worst 12; between middle 18.3 1in20 60
+P1hall 123s v1 4 what: 143 pictures, gap middle 18.2 1in20 44 worst 104; own middle 0.9 1in20 3.3 worst 8; between middle 17.1 1in20 43
+P1hall 123s v1 5 lights: 5778 pictures, gap middle 16.7 1in20 22 worst 126; own middle 0.6 1in20 1.0 worst 8; between middle 16.1 1in20 21
+P1hall 123s v1 6 in: 149 pictures, gap middle 16.7 1in20 21 worst 26; own middle 0.6 1in20 0.8 worst 4; between middle 16.1 1in20 20
+P1hall 123s longest: 182(27) vr-session>hall-all +0.1, 156(1) warm-tex>warm-geo +11.1, 126(1) warm-tex>warm-geo +19.9, 125(1) warmup>warmup +7.6, 124(1) photos>photos +6.2, 113(1) level>level +12.2, 112(1) atlas>atlas +16.8, 104(1) level>level +14.3, 104(1) atlas>atlas +5.0, 102(3) in-tommy>in-tommy +21.2, 94(1) in-sophie>in-sophie +24.2, 94(1) warmup>warmup +7.6, 90(1) in-jimmy>in-jimmy +24.8, 82(1) photos>photos +5.8, 76(1) level>level +13.9, 76(1) warm-tex>warm-tex +19.5, 76(4) warmup>warmup +7.4, 74(1) warm-tex>warm-tex +19.6, 74(0) warm-tex>warm-tex +10.0, 74(1) warm-tex>warm-tex +10.2, 73(6) in-lisa>in-lisa +20.9, 72(2) warm-tex>warm-tex +10.4
+P1hall 124s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
