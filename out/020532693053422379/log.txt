@@ -1,0 +1,4 @@
+Rq 103s 2 in 4 minutes, most at once 1
+Rq 103s [[141,"bag","sophie","me",1],[214,"combo","jimmy","karen",1]]
+Rq 103s stuck [] left 0,0 shown 0
+Rq 103s no errors

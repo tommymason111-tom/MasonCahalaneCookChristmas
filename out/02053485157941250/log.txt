@@ -1,0 +1,28 @@
+fkf6 46s here {"n":111,"lite":false,"on":["bev","lynn","walt","nige","cedric","reg","trev"],"who":[["bev",true,0,-7.006336114664265],["trev",true,0,8.491712323268974],["cedric",true,0,4.560474031573712],["lynn",true,0,-2.9812613109208383],["nige",true,0,-0.17573920506201368],["walt",true,0,-1.0864156756805192]]}
+fkf6 46s 1.0 bev act/toe n5 act (-7.6,-3.2) y0.05 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet "" | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.30 wet | cedric act/swim n0 act (3.6,-5.6) y-1.25 wet | trev wait/windmill n1 idle (1.4,-16.6) y-0.01
+fkf6 47s 2.0 bev act/toe n5 act (-7.6,-3.2) y0.08 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet "" | cedric act/swim n0 act (3.6,-5.3) y-1.22 wet | trev wait/windmill n1 idle (1.4,-16.6) y-0.00
+fkf6 55s pic all
+fkf6 55s 3.0 bev wait/egg n6 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet "" | cedric act/swim n0 act (3.6,-4.7) y-1.23 wet | trev run n2 walk (1.4,-16.5) y-0.01
+fkf6 56s 4.0 bev wait/egg n6 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet "" | cedric act/swim n0 act (3.6,-4.3) y-1.22 wet | trev run n2 walk (1.4,-13.3) y-0.03
+fkf6 58s pic bev
+fkf6 58s 5.0 bev wait/egg n6 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,-3.9) y-1.25 wet | trev act/jump n3 act (1.4,-10.4) y-0.85 wet ""
+fkf6 60s pic bevf
+fkf6 61s 6.0 bev wait/egg n6 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,-3.3) y-1.24 wet | trev act/jump n3 act (1.4,-10.0) y-1.71 wet ""
+fkf6 62s pic lynn
+fkf6 62s 7.0 bev wait/hug n7 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,-2.9) y-1.20 wet | trev wait/cheer n0 idle (1.4,-10.0) y-1.31 wet ""
+fkf6 63s pic nige
+fkf6 64s 8.0 bev wait/hug n7 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/neck n1 idle (-5.1,-9.5) y-1.50 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,-2.5) y-1.24 wet | trev wait/cheer n0 idle (1.4,-10.0) y-1.31 wet
+fkf6 65s pic fight
+fkf6 66s 9.0 bev wait/hug n7 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/hug n2 idle (-5.1,-9.5) y-1.42 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.30 wet | cedric act/swim n0 act (3.6,-1.9) y-1.25 wet | trev go n0 walk (1.2,-10.0) y-1.33 wet
+fkf6 66s 9.5 bev wait/egg n8 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/hug n2 idle (-5.1,-9.5) y-1.30 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.30 wet | cedric act/swim n0 act (3.6,-1.8) y-1.22 wet | trev go n0 walk (0.8,-10.0) y-1.36 wet
+fkf6 67s pic fight2
+fkf6 67s 10.5 bev wait/egg n8 idle (-7.6,-3.2) y0.04 | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt wait/hug n2 idle (-5.1,-9.5) y-1.31 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.30 wet | cedric act/swim n0 act (3.6,-1.4) y-1.23 wet | trev go n0 walk (-0.3,-10.0) y-1.32 wet
+fkf6 68s 11.0 bev wait/egg n8 idle (-7.6,-3.2) y0.04 "" | lynn wait/scull n0 idle (-4.7,0.5) y-1.30 wet | walt go n3 walk (-5.1,-9.5) y-1.31 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.30 wet | cedric act/swim n0 act (3.6,-1.1) y-1.24 wet | trev go n0 walk (-0.8,-10.1) y-1.31 wet
+fkf6 75s pic trev
+fkf6 75s 12.0 bev wait/egg n8 idle (-7.6,-3.2) y0.04 "" | lynn wait/flurry n0 idle (-4.7,0.5) y-1.30 wet | walt go n3 walk (-5.2,-10.0) y-1.30 wet | nige wait/flurry n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,-0.6) y-1.24 wet | trev go n0 walk (-1.8,-10.1) y-1.30 wet
+fkf6 76s 13.0 bev wait/egg n8 idle (-7.6,-3.2) y0.04 "" | lynn wait/flurry n0 idle (-4.7,0.5) y-1.31 wet | walt go n3 walk (-5.2,-10.6) y-1.31 wet | nige wait/flurry n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,-0.3) y-1.24 wet | trev go n0 walk (-2.8,-10.1) y-1.32 wet
+fkf6 77s pic walt
+fkf6 78s 14.0 bev wait/egg n8 idle (-7.6,-3.2) y0.04 "" | lynn wait/flurry n0 idle (-4.7,0.5) y-1.31 wet | walt go n3 walk (-5.3,-11.2) y-1.11 wet | nige wait/flurry n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,0.4) y-1.23 wet | trev go n0 walk (-3.9,-10.1) y-1.33 wet
+fkf6 78s 15.0 bev wait/egg n8 idle (-7.6,-3.2) y0.04 "" | lynn wait/scull n0 idle (-4.7,0.5) y-1.31 wet | walt wait/brr n4 idle (-5.4,-11.7) y-0.66 wet | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,0.8) y-1.21 wet | trev go n0 walk (-4.9,-10.2) y-1.32 wet
+fkf6 80s pic ced
+fkf6 80s 16.0 bev wait/hug n9 idle (-7.6,-3.2) y0.04 "" | lynn wait/scull n0 idle (-4.7,0.5) y-1.31 wet | walt go n0 walk (-5.4,-11.6) y-0.60 wet "" | nige wait/scull n0 idle (-2.7,2.5) y-1.31 wet | cedric act/swim n0 act (3.6,1.1) y-1.25 wet | trev go n0 walk (-5.5,-10.6) y-1.32 wet
