@@ -1,0 +1,3 @@
+csr3 53s in hero true warmed undefined t 1.1 xr true in false
+csr3 58s COLD mighty  seen 33 on 33 hands 2727 power 33 ms, first picture 26.2 (made 3.8), next 14 14 25 25 18, 126 pictures, over 13.9: 108 (usual 19.0, after 15.3), slowest 50.7@2727(game 33.6 draw 17.1 sh 1 tx 32 geo 5) 50.2@553(game 37.3 draw 12.9 tx 33) 45.8@2287(game 15.8 draw 30.0 tx 32) | moves 4, suit 2670 | bad 0 wait warmed undefined kits mighty 6285
+csr3 60s cold off off     seen 37 on 37 hands 37 power 37 ms, first picture 24.5 (made 6.5), next 19 20 22 17 16, 49 pictures, over 13.9: 48 (usual 17.9, after 18.9), slowest 43.6@690(game 16.8 draw 26.8 tx 32) 37.6@429(game 10.6 draw 27.0 tx 32) 37.2@827(game 4.9 draw 32.3 sh 1 tx 34) | moves 4, suit 2670 | bad 0 off warmed undefined kits mighty 6285
