@@ -13,7 +13,7 @@
 //   base: it stays underneath whatever else is asked for. paint(g, w, h): it draws itself, in a box w by h (thousandths of a metre), and says how tall it came out; mark: a canvas for the watch's own face; wrist.again(id): draw it again. tap(u, v): you've touched it
 //   there with a finger of your other hand (or pointed that finger at it and pulled the trigger); over(u, v): your finger's just off it there, or pointing there (null: it isn't): true if there's something there to press    (hero/card.js)
 //   While there's something on it to press, your other hand points: a beam from the end of that finger, and a dot of light on the card where it lands. A little off the edge still counts, and it stops at the edge
-//   wrist.finger                                            true while your other hand's at the card, or pointing at it
+//   wrist.finger                                            true while your other hand's at the card, or pointing at it (aiming: the beam's showing, so nothing behind the card's lit up: reach.js)
 //
 // It's part of the headset's own cards (vrhouse.js), which have what's on it the rest of the time: what you're playing and which button does what, or the dream's own lines
 import * as THREE from 'three';
@@ -52,7 +52,7 @@ export class Wrist {
   clear() { this.L = []; this.news = false; this.dirty = true; this.shut(); }
   shut() { this.open = false; this.finger = false; this.k = 0; this.wait = 0; if (this.made) this.card.visible = false; this.unpoint(); }
   // (that hand's its own again)
-  unpoint() { if (this.pt) this.pt.root.visible = false; const p = this.ui.W && this.ui.W.player; if (p && p.handPose === this.poses) p.handPose = null; this.su = null; }
+  unpoint() { if (this.pt) this.pt.root.visible = false; this.aiming = false; const p = this.ui.W && this.ui.W.player; if (p && p.handPose === this.poses) p.handPose = null; this.su = null; }
   // there's something new to look at: a tiny buzz, and it glows till you have
   fresh() { this.news = true; this.newT = 0; this.askT = 0; }
   buzz(a, ms) { const p = this.ui.W && this.ui.W.player, h = p && p.hands && p.hands.find(q => q.handedness === 'left'); if (h && h.pulse) h.pulse(a, ms); }
@@ -110,7 +110,7 @@ export class Wrist {
       if (on && h.sel && !this.sq) down = true; this.sq = h.sel;
       if (p.handPose == null && !h.isHand) p.handPose = this.poses;
       // what you see of it: the beam from the end of your finger, and the dot where it lands (or under your finger, touching it)
-      const K = p.scale || 1, far = this.su != null || beam && !on; P.root.visible = on || far; P.dot.visible = on; if (on) { P.dot.position.copy(M.localToWorld(_c.set(u, v, 0.0015))); P.dot.scale.setScalar(0.03 * K); } P.beam.visible = far; if (far) { if (!on) _c.copy(_o).addScaledVector(_w, 0.32 * K); _b.subVectors(_c, _o); const L = _b.length(); if (L > 0.004) { P.beam.position.copy(_o).addScaledVector(_b, 0.5); P.beam.quaternion.setFromUnitVectors(UPY, _b.divideScalar(L)); P.beam.scale.set(0.62 * K, L, 0.62 * K); P.beam.material.opacity = on ? 1 : 0.5; } else P.beam.visible = false; } } else this.unpoint();
+      const K = p.scale || 1, far = this.su != null || beam && !on; P.root.visible = this.aiming = on || far; P.dot.visible = on; if (on) { P.dot.position.copy(M.localToWorld(_c.set(u, v, 0.0015))); P.dot.scale.setScalar(0.03 * K); } P.beam.visible = far; if (far) { if (!on) _c.copy(_o).addScaledVector(_w, 0.32 * K); _b.subVectors(_c, _o); const L = _b.length(); if (L > 0.004) { P.beam.position.copy(_o).addScaledVector(_b, 0.5); P.beam.quaternion.setFromUnitVectors(UPY, _b.divideScalar(L)); P.beam.scale.set(0.3 * K, L, 0.3 * K); P.beam.material.opacity = on ? 0.9 : 0.5; } else P.beam.visible = false; } } else this.unpoint();
     this.finger = on; if (!N || !N.tap) return; u = (u + W / 2) * 1000; v = (H / 2 - v) * 1000; const hot = N.over ? N.over(on ? u : null, v) : false; if (hot !== this.hot) { this.hot = hot; this.quick = true; if (hot !== false && h && h.pulse) h.pulse(0.18, 18); } if (down) { if (h.pulse) h.pulse(0.5, 40); this.quick = true; N.tap(u, v); } }
   opened() { this.news = false; this.newT = 9; this.ui.hush(NUDGE); if (this.on && this.seen < 3) { this.seen++; try { localStorage.setItem(SEEN, String(this.seen)); } catch (e) { /* fine */ } } }
   // the buzz, the glow, and (till you've found it for yourself) being told where to look
