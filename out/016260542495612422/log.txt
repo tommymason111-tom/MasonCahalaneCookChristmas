@@ -1,3 +1,13 @@
 l6_rr 23s SAYS sharper: strips could not be checked
 l6_rr 51s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
 l6_rr 57s road {"on":["len idle 1.0 4.0m","maureen walk 1.0 51.1m","geoff walk 1.0 33.0m","des walk 1.0 31.6m","ivy idle 1.0 50.2m"],"club":"away"}
+l6_rr 64s road BEFORE: nothing going on pictures handed over: 1024x128 2048k x4
+l6_rr 64s road BEFORE: nothing going on (125 pictures, processor slowed 1x)
+   picture: middle 23.3 95th 37 99th 46.1 most 46.7 | over 8 125 over 11 125 over 16 125 over 33 15 | 8 more than usual 19
+   draws 495 most 499, triangles 2233k most 2236k, shapes 636>636, pictures 397>397, programs 189>189, bits of food 37>37 (most 37, moving at once 0), bodies 240>240 contacts most 0, to the chip: pictures 23.2 MB most 2.22, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+l6_rr 64s road BEFORE: nothing going on PROCESSOR TIME (122 pictures; thread clock true)
+   picture: middle 21.7 95th 25.8 99th 28.8 most 29.8 | over 8 122 over 11 122 over 16 122 over 33 0 | 8 more than usual 0
+   and side work: middle 21.7 95th 26 99th 29.2 most 30.2 | over 8 122 over 11 122 over 16 122 over 33 0 | 8 more than usual 0
+   every piece of work: middle 19 95th 24.9 99th 27.4 most 29.8 | over 8 123 over 11 123 over 16 122 over 33 0 | 8 more than usual 0
+   garbage: 2 stops over 1 ms, most 2.8, 0 a picture
+   longest: 29.8  | 28.8  | 27.4  | 26.6  | 26.4  | 25.8  | 25.8  | 25.7  | 25.7  | 25.1 
