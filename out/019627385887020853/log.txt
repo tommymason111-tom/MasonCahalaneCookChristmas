@@ -1,0 +1,7 @@
+Lfirst 9s button there at 3.9 s; pressed 0s after it: first picture 35 ms
+Lfirst 9s   second 1: 45 pictures, gap middle 19 worst 134; own middle 1.7 worst 23
+Lfirst 9s   second 2: 52 pictures, gap middle 20 worst 36; own middle 1.8 worst 8
+Lfirst 9s   second 3: 52 pictures, gap middle 19 worst 59; own middle 2.1 worst 8
+Lfirst 9s   second 4: 48 pictures, gap middle 17 worst 61; own middle 1.3 worst 5
+Lfirst 9s   second 5: 36 pictures, gap middle 20 worst 96; own middle 1.3 worst 3
+Lfirst 9s   steps menu-done -3.0, models-in -3.0, hall -2.9, hall-made -2.6, level -1.3, hall-hands -0.6, hall-up -0.0, vr-click 0.0, vr-session 0.0, hall-all 0.0, atlas 3.5, spawns 3.6, photos 3.7
