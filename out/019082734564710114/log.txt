@@ -1,0 +1,3 @@
+Rold6 30s first load: most 1315 MB at 4.3s (page 550, gpu 561, net 80, browser 101); page alone most 628, gpu 561; at the end 1315 (page 550)
+Rold6 30s first play: most 3636 MB at 18.1s (page 798, gpu 2418, net 91, browser 308); page alone most 1060, gpu 2436; at the end 3560 (page 771)
+Rold6 30s ready 4280 all in 5227
