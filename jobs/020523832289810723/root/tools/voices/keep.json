@@ -1,0 +1,32 @@
+{
+ "barry": {"hit": [0], "grabbed": [0], "wary": [1], "oi": [0], "bang": [0], "forgive": [0], "shot": [0], "back": [1], "drink": [0], "slap": [0], "joan": [0], "thing": [0], "wave": [0]},
+ "dot": {"hit": [1], "grabbed": [1], "wary": [0], "oi": [0], "bang": [0], "forgive": [0], "shot": [1], "back": [4], "fed": [0], "slap": [0], "joan": [0], "thing": [0], "wave": [0]},
+ "wilf": {"hit": [1], "grabbed": [0], "wary": [0], "oi": [0], "bang": [0], "forgive": [0], "shot": [2], "back": [0], "drink": [0], "slap": [0], "joan": [0], "thing": [0], "wave": [0]},
+ "maureen": {"hit": [1], "grabbed": [1], "wary": [1], "oi": [0], "forgive": [0], "shot": [3], "back": [2], "drink": [0], "fed": [0], "slap": [0], "joan": [0], "wave": [0], "bang": [0]},
+ "geoff": {"hit": [0], "grabbed": [1], "wary": [0], "oi": [0], "bang": [0], "forgive": [0], "shot": [0], "back": [1], "fed": [0], "slap": [0], "joan": [0], "thing": [0], "wave": [0]},
+ "pam": {"hit": [1], "grabbed": [1], "wary": [1], "oi": [0], "forgive": [0], "shot": [3], "back": [5], "drink": [0], "slap": [0], "joan": [0], "thing": [0], "wave": [0], "fed": [0]},
+ "des": {"hit": [0], "grabbed": [0], "wary": [0], "oi": [0], "bang": [0], "forgive": [0], "shot": [2], "back": [3], "fed": [0], "slap": [0], "joan": [0], "thing": [0], "wave": [0]},
+ "sets": {
+  "hettie": {"shot": [1], "back": [0], "ran": [1, 3], "bang": [4]},
+  "ivy": {"shot": [0], "back": [2], "ran": [2, 9], "bang": [3]},
+  "len": {"shot": [2], "back": [1], "ran": [0, 8], "bang": [0]},
+  "harold": {"shot": [0], "back": [5], "ran": [1, 4], "bang": [2]},
+  "winnie": {"shot": [3], "back": [4], "ran": [6, 9], "bang": [7]},
+  "pearl": {"shot": [3], "back": [5], "bang": [1]},
+  "reg": {"shot": [2], "back": [3], "bang": [5]},
+  "queenie": {"shot": [0], "back": [1], "bang": [0], "inside": [5], "fan": [1], "juke": [1], "dark": [3], "tree": [0], "bells": [4], "enough": [0], "gift": [1], "till": [0, 1, 2, 3, 4], "wiped": [0, 1, 2, 3], "blend": [0, 1, 2], "pint_froth": [0, 1], "pint_half": [0, 1], "pint_good": [0, 1, 2], "pint_cider": [0, 1], "pint_shandy": [0, 1], "pint_snake": [0], "pint_mix": [0, 1], "pint_short": [0, 1], "pint_soft": [0, 1], "pint_coffee": [0, 1], "pint_irish": [0], "pint_drain": [0, 1], "pint_big": [0, 1], "pint_flat": [0, 1], "pint_lots": [0, 1], "pint_mixer": [0, 1]},
+  "cyril": {"shot": [2], "back": [0], "bang": [2], "inside": [1], "fan": [3], "juke": [2], "dark": [2], "tree": [3], "bells": [3], "enough": [1], "gift": [0]},
+  "marge": {"shot": [1], "back": [4], "bang": [4], "inside": [4], "fan": [2], "juke": [0], "dark": [1], "tree": [2], "bells": [5], "enough": [2], "gift": [2], "one": [0], "house": [0]},
+  "olive": {"shot": [3], "back": [3], "bang": [1], "inside": [2], "fan": [0], "juke": [3], "dark": [0], "tree": [1], "bells": [1], "gift": [1], "one": [0], "house": [0], "beaten": [0]},
+  "clive": {"shot": [0], "back": [1], "bang": [3], "inside": [6], "juke": [4], "dark": [3], "tree": [5], "bells": [7], "gift": [2]},
+  "norman": {"shot": [2], "back": [2], "bang": [6], "inside": [3], "juke": [0], "dark": [2], "tree": [4], "bells": [3], "gift": [0]}
+ },
+ "police": {
+  "potts": {"spot": [0, 3], "chase": [2, 5], "shoot": [0, 3], "hit": [0, 2], "down": [2, 3], "lost": [0, 2]},
+  "mensah": {"spot": [1, 2], "chase": [1, 6], "shoot": [1, 2], "hit": [1, 3], "down": [2], "lost": [1, 2]},
+  "rao": {"spot": [0, 4], "chase": [0, 4], "shoot": [0, 1], "hit": [0, 3], "down": [1], "lost": [1, 3]},
+  "small": {"spot": [2, 3], "chase": [1, 4], "shoot": [0, 2], "hit": [2, 1], "down": [0], "lost": [0, 3]},
+  "tan": {"spot": [1, 4], "chase": [3, 6], "shoot": [1, 3], "hit": [0, 2], "down": [1], "lost": [2, 4]}
+ },
+ "drop": {"norman": ["10nf3bx", "1o20byv"], "queenie": ["17dkff5", "1y0a7fn", "ixs0xl"]}
+}
