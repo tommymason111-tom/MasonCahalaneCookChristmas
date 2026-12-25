@@ -1,0 +1,3 @@
+l9_rp 16s SAYS sharper: strips could not be checked
+l9_rp 33s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+l9_rp 39s road {"on":["maureen idle 1.0 4.0m","wilf walk 1.0 50.8m","barry walk 1.0 5.2m","len walk 1.0 25.5m"],"club":"away"}
