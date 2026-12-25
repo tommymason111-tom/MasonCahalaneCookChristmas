@@ -1,0 +1,23 @@
+hop_tewkes_iphone 14s HOP parked T3 72Hz: runs 27, 3.5 min, 0.76 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.037 at -19.63,21.39,-0.67,8.19 | yaw 0.8 up 0.000 | deepest 0  null (its own measure 0.020 at 3.6,2.48,-3.13) | held 27 times, longest to get out 0.47 s at 3.6,2.463,-3.128, over 2 s 0 (straight back: longest 0.97, no good 0), lifted out 1 | scraping at 11.07 m/s | knocks 201 fell 59 | most probes 81, mean ms 0.143, over 1 ms 210, over 3 52
+hop_tewkes_iphone 15s HOP kerb T3 72Hz: runs 15, 1.7 min, 0.55 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.031 at -6.06,8.1,-1.75,0.4 | yaw 0.4 up 0.000 | deepest 0  null (its own measure 0.020 at 16.52,7.33,1.6) | held 15 times, longest to get out 0.46 s at 16.496,7.036,1.482, over 2 s 0 (straight back: longest 0.65, no good 0), lifted out 0 | scraping at 12.55 m/s | knocks 56 fell 7 | most probes 18, mean ms 0.138, over 1 ms 56, over 3 13
+hop_tewkes_iphone 26s HOP about T3 72Hz: runs 30, 14.5 min, 4.84 km | over 5 cm 4, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.069 at 82.11,0.58,2.36,34.5 | yaw 0.7 up 0.000 | deepest 0.027 house -11.19,8,2.16 (its own measure 0.020 at 6.17,7.12,2.78) | held 41 times, longest to get out 0.46 s at 20.084,9.016,-2.377, over 2 s 0 (straight back: longest 0.47, no good 0), lifted out 12 | scraping at NaN m/s | knocks 882 fell 170 | most probes 62, mean ms 0.128, over 1 ms 474, over 3 136
+hop_tewkes_iphone 27s 
+END tewkes 3
+trap LIFT from 87.960,3.592,1.701,8.220 stick 0.0 -1
+trap LIFT from -87.940,4.566,-1.025,15.955 stick -0.4 1
+trap LIFT from 87.745,20.608,1.752,33.489 stick -0.6 1
+trap LIFT from 87.856,20.741,1.366,14.667 stick -0.5 1
+trap LIFT from 87.976,19.319,0.201,23.611 stick 0.2 1
+trap LIFT from -87.999,3.867,-1.860,40.200 stick 0.7 1
+trap LIFT from -87.947,9.685,-0.805,11.917 stick -1.0 1
+trap LIFT from -87.879,9.664,-1.270,40.200 stick -0.9 1
+trap LIFT from -87.908,0.601,-1.698,11.535 stick -0.4 1
+trap LIFT from -87.705,19.016,-1.269,33.550 stick -0.7 1
+trap LIFT from 87.963,23.255,1.364,11.499 stick -0.7 1
+trap LIFT from 5.729,6.181,1.642,0.012 stick 1.0 1
+trap LIFT from 87.901,11.915,1.857,40.200 stick -0.2 1
+tr 0.059 D -0.382 0.088 k0 -0.381 -0.259 k1 -0.341 -0.086 v 33.2 24.1 k 0.0 0.0 -4.6 7.3 w 0.0 2.7 give 0.026
+tr 0.069 D 0.330 0.084 k0 0.326 -0.352 k1 0.262 -0.047 v 34.5 15.9 k 0.0 0.0 8.1 8.2 w 0.0 -2.6 give 0.037
+tr 0.058 D 0.378 0.118 k0 0.383 -0.121 k1 0.352 -0.064 v 27.0 23.1 k 6.6 8.2 7.3 9.9 w -2.7 -2.7 give 0.040
+tr 0.059 D -0.197 0.043 k0 -0.155 -0.244 k1 -0.093 0.039 v 20.7 0.7 k 0.0 0.0 -6.3 3.4 w 0.0 -1.1 give 0.023
+hop_tewkes_iphone 27s no errors
