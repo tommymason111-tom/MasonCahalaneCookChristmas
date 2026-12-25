@@ -1,6 +1,6 @@
 // bwl_pic.js LABEL id how : one of them fought with, a picture of each bit
 const L = require('./jc_lib.js'), kit = require('./bwl_kit.js');
-module.exports = async (o) => { const { log, args } = o, id = args[1] || 'queenie', me = args[2] || 'tommy', pg = await L.open(o, { place: 'sandybay', mode: 'roam', me, size: { width: 560, height: 560 } }); await pg.exposeFunction('TELL', (x) => log(x)); await pg.evaluate(kit);
+module.exports = async (o) => { const { log, args } = o, id = args[1] || 'queenie', me = args[2] || 'tommy', place = args[3] || 'sandybay', pg = await L.open(o, { place, mode: 'roam', me, size: { width: 480, height: 480 } }); await pg.exposeFunction('TELL', (x) => log(x)); await pg.evaluate(kit);
   const r = await pg.evaluate(async (id) => { const out = {}; try { out.ready = await BW.ready(); const c = await BW.get(id, 1.1), B = XM.npc.brawl, S = () => c.brawl, st = (s) => () => S() && S().st === s; out.d0 = c.distToPlayer;
       c.slap(c.rag.parts.chest, c.headPos(new J.V()).clone(), new J.V(0, 0, -1).applyAxisAngle(new J.V(0, 1, 0), 0).multiplyScalar(2)); out.after = S() ? S().k + ':' + S().st : 'nothing'; if (!S()) { await J.run(1, () => BW.eyes(c)); }
       if (!S()) B.start(c, 'fight'); if (S().k === 'stare') { await BW.till(() => S().t > 0.75, 3, c); await BW.shot('stare: down'); await BW.till(() => S().t > 2.1, 3, c); await BW.shot('stare: up'); }
