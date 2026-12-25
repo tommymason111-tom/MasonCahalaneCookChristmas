@@ -11,6 +11,9 @@ import * as CANNON from 'cannon-es';
 
 const { DYNAMIC, KINEMATIC, STATIC } = CANNON.Body, SLEEPING = CANNON.Body.SLEEPING;
 
+// (solve.wat, as the browser takes it; null: it can't, and the page's own version's used. One for everybody: worlds take turns)
+const SOLVE = 'AGFzbQEAAAABCgFgBX9/f398AX8DAgEABQMBAAIHCQIBbQIAAXMAAAr6AwH3AwMEfwR8AnsDQEQAAAAAAAAAACEMIAAhBQNAIAIgBSgC8AFqIQYgAiAFKAL0AWohByAFKwPoASEJIAX9AAQAIAb9AAQA/fIBIQ0gDSAF/QAEECAG/QAEEP3yAf3wASENIA0gBf0ABCAgBv0ABCD98gH98AEhDSANIAX9AAQwIAf9AAQA/fIB/fABIQ0gDSAF/QAEQCAH/QAEEP3yAf3wASENIA0gBf0ABFAgB/0ABCD98gH98AEhDSAFKwPIASAFKwPAASAN/SEAIA39IQGgoSAFKwPQASAJoqGiIQogCSAKoCELIAsgBSsD2AFjBEAgBSsD2AEgCaEhCgUgCyAFKwPgAWQEQCAFKwPgASAJoSEKCwsgBSAJIAqgOQPoASAMIAqZoCEMIAr9FCEOIAYgBv0ABAAgDiAF/QAEYP3yAf3wAf0LBAAgBiAG/QAEECAOIAX9AARw/fIB/fAB/QsEECAGIAb9AAQgIA4gBf0ABIAB/fIB/fAB/QsEICAHIAf9AAQAIA4gBf0ABJAB/fIB/fAB/QsEACAHIAf9AAQQIA4gBf0ABKAB/fIB/fAB/QsEECAHIAf9AAQgIA4gBf0ABLAB/fIB/fAB/QsEICAFQYACaiIFIAFJDQALIAwgDKIgBGMEQCAIDwsgCEEBaiIIIANIDQALIAgL';
+let made; function compiled() { if (made !== undefined) return made; try { if (self.__nowasm) return (made = null); const s = atob(SOLVE), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); made = new WebAssembly.Instance(new WebAssembly.Module(b)).exports; } catch (e) { made = null; } return made; }
 export function quicker(world) {
   // ---- who might be touching
   const dyn = [], bp = world.broadphase;
@@ -102,22 +105,27 @@ export function quicker(world) {
   world.collisionMatrix = new Touched(); world.collisionMatrixPrevious = new Touched();
 
   // ---- the solver (cannon-es's GSSolver, line for line, on plain numbers)
+  // Its inner loop is ready-compiled where the browser can (tools/physics/solve.wat: the very same sums, the same answer to sixteen figures). It's four times quicker than this
+  // page's own version of it and, what matters more, just as quick the first time: a browser starts off slow at any piece of JavaScript it hasn't seen run a few hundred times, and
+  // three people landing on each other for the first time stopped the picture for a tenth of a second
   const W = 32;      // for each equation: its two bodies' share of it (12), what a push along it does to them (12), then the rest
-  let M = new Float64Array(W * 256), V = new Float64Array(6 * 64); const inIt = []; let mark = 0;
+  const C2 = compiled(), room = (n, m) => { const need = (n * W + m * 6) * 8 + 65536, have = C2.m.buffer.byteLength; if (need > have) { C2.m.grow(Math.ceil((need * 1.5 - have) / 65536)); } if (M.buffer !== C2.m.buffer) { M = new Float64Array(C2.m.buffer); I = new Int32Array(C2.m.buffer); } };
+  let M = C2 ? new Float64Array(C2.m.buffer) : new Float64Array(W * 256), I = C2 ? new Int32Array(C2.m.buffer) : null, V = new Float64Array(6 * 64), at = 0; const inIt = []; let mark = 0;
   const take = (b) => { if (b._mk === mark) return; b._mk = mark; b._vi = inIt.length * 6; inIt.push(b); if (b._still && b.type === DYNAMIC) { b._still = false; b.updateInertiaWorld(true); } b.updateSolveMassProperties(); };
   world.solver.solve = function (h, w) {
-    const eqs = this.equations, n = eqs.length; if (!n) return 0; if (M.length < n * W) M = new Float64Array(n * W * 2);
+    const eqs = this.equations, n = eqs.length; if (!n) return 0;
     mark++; inIt.length = 0;
     for (let i = 0; i < n; i++) { const c = eqs[i]; take(c.bi); take(c.bj); }
-    if (V.length < inIt.length * 6) V = new Float64Array(inIt.length * 12); V.fill(0, 0, inIt.length * 6);
+    if (C2) { room(n, inIt.length); at = n * W; M.fill(0, at, at + inIt.length * 6); } else { if (M.length < n * W) M = new Float64Array(n * W * 2); if (V.length < inIt.length * 6) V = new Float64Array(inIt.length * 12); V.fill(0, 0, inIt.length * 6); }
     for (let i = 0, o = 0; i < n; i++, o += W) { const c = eqs[i], B = c.computeB(h), K = c.computeC(), a = c.jacobianElementA, b = c.jacobianElementB, bi = c.bi, bj = c.bj;
       const as = a.spatial, ar = a.rotational, bs = b.spatial, br = b.rotational, ma = bi.invMassSolve, mb = bj.invMassSolve, ia = bi.invInertiaWorldSolve.elements, ib = bj.invInertiaWorldSolve.elements;
       M[o] = as.x; M[o + 1] = as.y; M[o + 2] = as.z; M[o + 3] = ar.x; M[o + 4] = ar.y; M[o + 5] = ar.z; M[o + 6] = bs.x; M[o + 7] = bs.y; M[o + 8] = bs.z; M[o + 9] = br.x; M[o + 10] = br.y; M[o + 11] = br.z;
       M[o + 12] = ma * as.x; M[o + 13] = ma * as.y; M[o + 14] = ma * as.z; M[o + 15] = ia[0] * ar.x + ia[1] * ar.y + ia[2] * ar.z; M[o + 16] = ia[3] * ar.x + ia[4] * ar.y + ia[5] * ar.z; M[o + 17] = ia[6] * ar.x + ia[7] * ar.y + ia[8] * ar.z;
       M[o + 18] = mb * bs.x; M[o + 19] = mb * bs.y; M[o + 20] = mb * bs.z; M[o + 21] = ib[0] * br.x + ib[1] * br.y + ib[2] * br.z; M[o + 22] = ib[3] * br.x + ib[4] * br.y + ib[5] * br.z; M[o + 23] = ib[6] * br.x + ib[7] * br.y + ib[8] * br.z;
-      M[o + 24] = B; M[o + 25] = 1 / K; M[o + 26] = c.eps; M[o + 27] = c.minForce; M[o + 28] = c.maxForce; M[o + 29] = 0; M[o + 30] = bi._vi; M[o + 31] = bj._vi; }
+      M[o + 24] = B; M[o + 25] = 1 / K; M[o + 26] = c.eps; M[o + 27] = c.minForce; M[o + 28] = c.maxForce; M[o + 29] = 0; if (C2) { I[(o + 30) * 2] = bi._vi * 8; I[(o + 30) * 2 + 1] = bj._vi * 8; } else { M[o + 30] = bi._vi; M[o + 31] = bj._vi; } }
     const tol = this.tolerance * this.tolerance; let it = 0;
-    for (; it < this.iterations; it++) { let sum = 0;
+    if (C2) it = C2.s(0, at * 8, at * 8, this.iterations, tol);
+    else for (; it < this.iterations; it++) { let sum = 0;
       for (let i = 0, o = 0; i < n; i++, o += W) { const p = M[o + 30] | 0, q = M[o + 31] | 0, lam = M[o + 29];
         const G = M[o] * V[p] + M[o + 1] * V[p + 1] + M[o + 2] * V[p + 2] + M[o + 3] * V[p + 3] + M[o + 4] * V[p + 4] + M[o + 5] * V[p + 5] + M[o + 6] * V[q] + M[o + 7] * V[q + 1] + M[o + 8] * V[q + 2] + M[o + 9] * V[q + 3] + M[o + 10] * V[q + 4] + M[o + 11] * V[q + 5];
         let d = M[o + 25] * (M[o + 24] - G - M[o + 26] * lam); if (lam + d < M[o + 27]) d = M[o + 27] - lam; else if (lam + d > M[o + 28]) d = M[o + 28] - lam;
@@ -125,8 +133,8 @@ export function quicker(world) {
         V[p] += d * M[o + 12]; V[p + 1] += d * M[o + 13]; V[p + 2] += d * M[o + 14]; V[p + 3] += d * M[o + 15]; V[p + 4] += d * M[o + 16]; V[p + 5] += d * M[o + 17];
         V[q] += d * M[o + 18]; V[q + 1] += d * M[o + 19]; V[q + 2] += d * M[o + 20]; V[q + 3] += d * M[o + 21]; V[q + 4] += d * M[o + 22]; V[q + 5] += d * M[o + 23]; }
       if (sum * sum < tol) break; }
-    for (let i = 0; i < inIt.length; i++) { const b = inIt[i], k = b._vi, v = b.velocity, u = b.angularVelocity, f = b.linearFactor, g = b.angularFactor;
-      v.x += V[k] * f.x; v.y += V[k + 1] * f.y; v.z += V[k + 2] * f.z; u.x += V[k + 3] * g.x; u.y += V[k + 4] * g.y; u.z += V[k + 5] * g.z; }
+    const S = C2 ? M : V; for (let i = 0; i < inIt.length; i++) { const b = inIt[i], k = b._vi + (C2 ? at : 0), v = b.velocity, u = b.angularVelocity, f = b.linearFactor, g = b.angularFactor;
+      v.x += S[k] * f.x; v.y += S[k + 1] * f.y; v.z += S[k + 2] * f.z; u.x += S[k + 3] * g.x; u.y += S[k + 4] * g.y; u.z += S[k + 5] * g.z; }
     for (let i = 0; i < n; i++) eqs[i].multiplier = M[i * W + 29] / h;
     return it;
   };
