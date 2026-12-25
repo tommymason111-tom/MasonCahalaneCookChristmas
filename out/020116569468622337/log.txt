@@ -2,3 +2,10 @@ JdiS 18s SAYS sharper: strips could not be checked
 JdiS 29s made tris 9518
 JdiS 29s before {"geo":390,"tex":285,"at":[5.2272325618910775,1.217,1.748013923204704]}
 JdiS 49s taken false EAT
+JdiS 74s on false 20023 ms
+JdiS 90s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'state')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:72)
+    at Object.till (eval at evaluate (:311:30), <anonymous>:4:69)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:57)
+    at UtilityScript.evaluate (<anon
+JdiS 90s PROBLEMS 1 warning sharper: strips could not be checked
