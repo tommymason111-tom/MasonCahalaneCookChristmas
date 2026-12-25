@@ -20,3 +20,13 @@ q mapkeyP iphone nodraw t_mapkey.js FmkP tewkes
 q again iphone nodraw t_jc_mem.js Fagain tewkes roam again 8
 q house iphone nodraw t_jc_mem.js Fhouse tewkes roam house 6
 q houseq quest nodraw t_jc_mem.js Fhouseq tewkes roam house 4
+q ppS iphone nodraw t_people.js FppS tommy:sandybay:hangry 2
+q ppT iphone nodraw t_people.js FppT lisa:tewkes:roam 2 karen
+q ppC pc nodraw t_people.js FppC tommy:tewkes:hangry 2
+q vrS quest nodraw t_people_vr.js FvrS tommy:sandybay:roam 1
+q vrT quest nodraw t_people_vr.js FvrT karen:tewkes:hangry 1
+q grS pc nodraw t_greet.js FgrS joan:sandybay:roam
+q grT iphone nodraw t_greet.js FgrT jimmy:tewkes:hangry
+q mapkeyS iphone nodraw t_mapkey.js FmkS sandybay
+q sunkS pc draw t_sunkpic.js FsunkS tommy:sandybay:roam sunk
+q houseS iphone nodraw t_jc_mem.js FhouseS sandybay hangry again 6
