@@ -1,7 +1,0 @@
-mapkey_tewkes_quest 7s tommy roam: ready-made, 230 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
-mapkey_tewkes_quest 13s karen hangry: ready-made, 153 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
-mapkey_tewkes_quest 19s joan roam: ready-made, 154 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
-mapkey_tewkes_quest 24s jimmy fling: ready-made, 196 ms, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
-mapkey_tewkes_quest 30s lisa fling: ready-made, 177 ms, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
-mapkey_tewkes_quest 30s the ready-made map is used every time
-mapkey_tewkes_quest 30s no errors
