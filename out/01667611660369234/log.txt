@@ -1,0 +1,16 @@
+pl_a7_t_0_menu 32s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_a7_t_0_menu 32s RESULT v1 tewkes 0 Mbps menu 1500: title 322 pressed 6373 ready 9044 (2671 after) in 11808 (5435 after) all 11997 | MB down by ready 73.8 by in 73.8 files 289 total 210.6 | busy 1924 worst 368 after ready worst 107
+pl_a7_t_0_menu 32s  marks menu-done 4907 | models-in 4909 | level 5124 | go 6368 | atlas 6708 | spawns 7008 | photos 7069 | warmup 7226 | warm-tex 7490 | warm-refl 8098 | warm-geo 8100 | warm-frame 8818 | waiting 8939 | chosen 8940 | ready 8941 | family 8994 | in-lisa 8994 | in-joan 9410 | in-tommy 9801 | in-karen 10159 | in-paul 10485 | in-michael 10796 | in-sophie 11094 | in-jimmy 11476 | photos-late 11777
+pl_a7_t_0_menu 32s  while choosing: busy 54 stops [] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a7_t_0_menu 32s  long 6392+311 6708+242 7074+237 7489+368 8096+168
+pl_a7_t_0_menu 32s  gpu {"shaders":139,"texs":251,"geos":460,"heap":234,"peak":0,"now":0}
+pl_a7_t_0_menu 32s  asked for before ready: things 12: 20.0; park 9: 15.5; ready 13: 15.0; family 18: 12.0; surfaces 3: 3.8; js 211: 2.4; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a7_t_0_menu 44s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_a7_t_0_menu 44s RESULT v2 tewkes 0 Mbps menu 1500: title 301 pressed 6335 ready 6417 (82 after) in 8330 (1995 after) all 8515 | MB down by ready 0.0 by in 0.0 files 3 total 1.9 | busy 556 worst 143 after ready worst 64
+pl_a7_t_0_menu 44s  marks menu-done 402 | models-in 405 | level 645 | atlas 2330 | spawns 2550 | photos 2595 | warmup 2808 | warm-tex 3279 | warm-refl 4080 | warm-geo 4080 | warm-frame 4733 | waiting 4818 | go 6318 | chosen 6319 | ready 6329 | family 6369 | in-lisa 6370 | in-joan 6709 | in-tommy 7012 | in-karen 7196 | in-paul 7417 | in-michael 7607 | in-sophie 7835 | in-jimmy 8080 | photos-late 8300
+pl_a7_t_0_menu 44s  while choosing: busy 469 stops [[2346,143],[2767,83],[4137,125]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a7_t_0_menu 44s  long 
+pl_a7_t_0_menu 44s  gpu {"shaders":91,"texs":223,"geos":392,"heap":229,"peak":0,"now":0}
+pl_a7_t_0_menu 44s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_a7_t_0_menu 45s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
