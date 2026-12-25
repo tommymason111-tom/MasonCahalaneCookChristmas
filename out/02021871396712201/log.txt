@@ -1,4 +1,0 @@
-Nw_offlast 20s   offlast: headset off: page shows  body 
-Nw_offlast 46s offlast ok: karen tewkes hangry, in 19584 ms; there at once 8; {"me":"karen","SEL":["karen","tewkes","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"mincepie sugar","det":[1,null],"kids":386,"light":0,"bodies":null,"xr":true,"cls":"hangry-on ready in-vr playing nh-on","progs":160,"tex":364,"geo":507,"obj":""}
-Nw_offlast 46s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked

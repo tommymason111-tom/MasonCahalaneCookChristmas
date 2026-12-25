@@ -1,0 +1,12 @@
+Znh1 24s visit 1: picked to in 2.3 s
+Znh1 26s visit 1: click to first picture 55 ms
+Znh1 26s v1 0 first 3s: 153 pictures, gap middle 19.3 1in20 44 worst 95; own middle 2.0 1in20 7.0 worst 28; between middle 17.7 1in20 41
+Znh1 26s v1 1 start: 122 pictures, gap middle 20.6 1in20 63 worst 110; own middle 1.4 1in20 6.9 worst 11; between middle 19.0 1in20 60
+Znh1 26s v1 2 who: 124 pictures, gap middle 23.5 1in20 70 worst 109; own middle 1.6 1in20 5.5 worst 12; between middle 20.8 1in20 67
+Znh1 26s v1 3 house: 137 pictures, gap middle 20.9 1in20 56 worst 93; own middle 1.4 1in20 5.2 worst 8; between middle 19.1 1in20 55
+Znh1 26s v1 4 what: 147 pictures, gap middle 18.9 1in20 39 worst 101; own middle 1.2 1in20 3.9 worst 45; between middle 17.3 1in20 38
+Znh1 26s v1 5 lights: 49 pictures, gap middle 32.1 1in20 103 worst 143; own middle 1.2 1in20 26.2 worst 109; between middle 29.5 1in20 55
+Znh1 26s v1 6 in: 82 pictures, gap middle 28.9 1in20 44 worst 66; own middle 15.1 1in20 25.6 worst 39; between middle 13.3 1in20 22
+Znh1 26s longest: 143(109) rehearsed>vr-frame +18.2, 110(1) spawns>spawns +4.9, 109(2) details>details +8.3, 104(26) sent>sent +17.0, 103(1) sent>sent +16.9, 101(3) warm-refl>warm-geo +15.1, 101(4) photos>photos +7.3, 95(28) vr-session>hall-all +0.1, 93(2) warm-tex>warm-tex +10.2, 82(1) warm-tex>warm-tex +12.2, 79(2) details>details +8.7, 75(3) photos>photos +6.8, 74(1) atlas>atlas +4.5, 74(4) photos>details +7.6, 74(3) photos>photos +5.9, 74(1) warm-tex>warm-tex +13.0, 71(1) photos>photos +7.6, 70(3) details>details +7.9, 70(1) photos>photos +6.1, 69(6) photos>photos +5.3, 69(2) warm-geo>warm-geo +15.2, 68(2) photos>photos +6.0
+Znh1 27s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
