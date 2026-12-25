@@ -1,0 +1,106 @@
+sm1s 8s old SAYS sharper: strips could not be checked
+sm1s 46s old in, s 46 warmed done, glass none, details true, waited 0 s, day 0.02, tier undefined, shaders 188, pictures 403, shapes 506, mirrors lounge,hall,ensuite,bath,red,yellow, spots lounge 6.5,0.1 hall -1.4,-1.2 bedroom -6.9,-3.0 kitchen 2.0,-1.1 front 1.2,6.4 park 12.9,10.3
+sm1s 161s new in, s 52 warmed done, glass not yet, panes 11, details true, waited 63 s, day 0.08, tier undefined, shaders 219, pictures 476, shapes 552, mirrors lounge,hall,ensuite,bath,red,yellow, spots lounge 6.5,0.1 hall -1.4,-1.2 bedroom -6.9,-3.0 kitchen 2.0,-1.1 front 1.2,6.4 park 12.9,10.3
+sm1s 168s old lounge  still  game 5.00 drawing 6.00 all 11.20 | 1 in 20 over 14.50 most 18.10, over 14: 15, over 25: 0 of 176 | 365 draws (most 369) 1688k tris (most 1773k) | to the chip 18.93 MB pictures, 6k a picture of shapes, shaders 0
+sm1s 175s new lounge  still  game 5.50 drawing 6.70 all 12.50 | 1 in 20 over 16.50 most 19.40, over 14: 37, over 25: 0 of 161 | 385 draws (most 387) 1868k tris (most 1892k) | to the chip 18.18 MB pictures, 14k a picture of shapes, shaders 0
+sm1s 179s old lounge  walk   game 6.30 drawing 7.60 all 13.90 | 1 in 20 over 20.20 most 31.00, over 14: 72, over 25: 2 of 150 | 370 draws (most 530) 2133k tris (most 2625k) | to the chip 27.76 MB pictures, 44k a picture of shapes, shaders 0
+sm1s 184s new lounge  walk   game 5.80 drawing 7.30 all 13.10 | 1 in 20 over 19.10 most 24.10, over 14: 59, over 25: 0 of 156 | 384 draws (most 536) 2114k tris (most 2655k) | to the chip 30.62 MB pictures, 43k a picture of shapes, shaders 0
+sm1s 188s old lounge  turn   game 5.60 drawing 7.30 all 13.00 | 1 in 20 over 19.40 most 21.70, over 14: 51, over 25: 0 of 153 | 397 draws (most 517) 1986k tris (most 2313k) | to the chip 8.55 MB pictures, 29k a picture of shapes, shaders 0
+sm1s 193s new lounge  turn   game 5.00 drawing 6.80 all 11.90 | 1 in 20 over 16.40 most 28.00, over 14: 28, over 25: 2 of 169 | 392 draws (most 536) 1961k tris (most 2602k) | to the chip 10.74 MB pictures, 29k a picture of shapes, shaders 0
+sm1s 200s new hall    still  game 3.30 drawing 5.60 all 9.00 | 1 in 20 over 11.50 most 14.10, over 14: 1, over 25: 0 of 201 | 330 draws (most 457) 1381k tris (most 1947k) | to the chip 2.38 MB pictures, 76k a picture of shapes, shaders 0
+sm1s 206s old hall    still  game 3.80 drawing 6.10 all 10.00 | 1 in 20 over 13.10 most 16.60, over 14: 4, over 25: 0 of 186 | 331 draws (most 459) 1393k tris (most 1961k) | to the chip 11.55 MB pictures, 76k a picture of shapes, shaders 0
+sm1s 211s new hall    walk   game 4.80 drawing 6.80 all 11.60 | 1 in 20 over 14.80 most 17.70, over 14: 16, over 25: 0 of 179 | 349 draws (most 514) 1545k tris (most 2763k) | to the chip 7.92 MB pictures, 84k a picture of shapes, shaders 0
+sm1s 216s old hall    walk   game 5.60 drawing 7.90 all 13.50 | 1 in 20 over 17.60 most 20.00, over 14: 62, over 25: 0 of 154 | 344 draws (most 612) 1500k tris (most 2912k) | to the chip 21.25 MB pictures, 67k a picture of shapes, shaders 0
+sm1s 220s new hall    turn   game 4.80 drawing 7.60 all 12.30 | 1 in 20 over 17.20 most 21.00, over 14: 48, over 25: 0 of 156 | 345 draws (most 480) 1511k tris (most 2309k) | to the chip 20.05 MB pictures, 58k a picture of shapes, shaders 0
+sm1s 225s old hall    turn   game 5.10 drawing 7.80 all 13.10 | 1 in 20 over 18.00 most 25.10, over 14: 51, over 25: 1 of 152 | 342 draws (most 484) 1481k tris (most 2248k) | to the chip 11.53 MB pictures, 44k a picture of shapes, shaders 0
+sm1s 232s old bedroom still  game 4.10 drawing 6.30 all 10.50 | 1 in 20 over 13.90 most 17.40, over 14: 6, over 25: 0 of 173 | 323 draws (most 323) 1090k tris (most 1090k) | to the chip 2.79 MB pictures, 14k a picture of shapes, shaders 0
+sm1s 238s new bedroom still  game 4.40 drawing 6.40 all 10.80 | 1 in 20 over 13.70 most 17.30, over 14: 7, over 25: 0 of 168 | 328 draws (most 330) 1154k tris (most 1156k) | to the chip 12.69 MB pictures, 19k a picture of shapes, shaders 0
+sm1s 243s old bedroom walk   game 4.70 drawing 7.30 all 12.20 | 1 in 20 over 17.30 most 22.20, over 14: 50, over 25: 0 of 166 | 332 draws (most 574) 1343k tris (most 2568k) | to the chip 11.52 MB pictures, 51k a picture of shapes, shaders 0
+sm1s 248s new bedroom walk   game 4.40 drawing 6.80 all 11.20 | 1 in 20 over 15.30 most 16.80, over 14: 20, over 25: 0 of 176 | 335 draws (most 572) 1368k tris (most 2592k) | to the chip 13.31 MB pictures, 52k a picture of shapes, shaders 0
+sm1s 252s old bedroom turn   game 3.90 drawing 6.60 all 10.60 | 1 in 20 over 14.60 most 18.10, over 14: 11, over 25: 0 of 178 | 328 draws (most 360) 1264k tris (most 1604k) | to the chip 11.39 MB pictures, 39k a picture of shapes, shaders 0
+sm1s 257s new bedroom turn   game 4.60 drawing 7.30 all 12.00 | 1 in 20 over 15.30 most 16.90, over 14: 29, over 25: 0 of 159 | 327 draws (most 357) 1259k tris (most 1618k) | to the chip 3.74 MB pictures, 44k a picture of shapes, shaders 0
+sm1s 264s new kitchen still  game 5.00 drawing 8.20 all 13.10 | 1 in 20 over 15.60 most 19.90, over 14: 43, over 25: 0 of 151 | 381 draws (most 510) 1851k tris (most 2381k) | to the chip 6.80 MB pictures, 6k a picture of shapes, shaders 0
+sm1s 270s old kitchen still  game 5.00 drawing 7.10 all 12.40 | 1 in 20 over 15.60 most 17.20, over 14: 27, over 25: 0 of 162 | 379 draws (most 512) 1685k tris (most 2334k) | to the chip 31.24 MB pictures, 9k a picture of shapes, shaders 0
+sm1s 275s new kitchen walk   game 5.30 drawing 7.30 all 12.70 | 1 in 20 over 17.40 most 21.70, over 14: 43, over 25: 0 of 155 | 376 draws (most 500) 1743k tris (most 2545k) | to the chip 19.16 MB pictures, 71k a picture of shapes, shaders 0
+sm1s 280s old kitchen walk   game 5.30 drawing 7.20 all 12.80 | 1 in 20 over 18.40 most 36.50, over 14: 40, over 25: 1 of 155 | 391 draws (most 512) 1865k tris (most 2661k) | to the chip 20.74 MB pictures, 69k a picture of shapes, shaders 0
+sm1s 284s new kitchen turn   game 5.10 drawing 6.90 all 12.10 | 1 in 20 over 16.10 most 19.40, over 14: 26, over 25: 0 of 168 | 418 draws (most 496) 1747k tris (most 2269k) | to the chip 20.74 MB pictures, 55k a picture of shapes, shaders 0
+sm1s 289s old kitchen turn   game 5.50 drawing 8.00 all 13.80 | 1 in 20 over 17.30 most 24.30, over 14: 70, over 25: 0 of 151 | 434 draws (most 592) 1814k tris (most 2465k) | to the chip 12.81 MB pictures, 56k a picture of shapes, shaders 0
+sm1s 296s old front   still  game 4.70 drawing 8.30 all 12.90 | 1 in 20 over 16.30 most 19.40, over 14: 41, over 25: 0 of 153 | 421 draws (most 423) 1744k tris (most 1748k) | to the chip 2.60 MB pictures, 15k a picture of shapes, shaders 0
+sm1s 302s new front   still  game 4.70 drawing 7.20 all 12.20 | 1 in 20 over 15.30 most 38.60, over 14: 32, over 25: 2 of 161 | 425 draws (most 431) 1751k tris (most 1760k) | to the chip 19.35 MB pictures, 11k a picture of shapes, shaders 0
+sm1s 307s old front   walk   game 5.00 drawing 6.90 all 11.90 | 1 in 20 over 16.20 most 17.90, over 14: 34, over 25: 0 of 161 | 308 draws (most 550) 1595k tris (most 2469k) | to the chip 22.58 MB pictures, 27k a picture of shapes, shaders 0
+sm1s 312s new front   walk   game 4.90 drawing 6.70 all 11.50 | 1 in 20 over 15.80 most 18.40, over 14: 22, over 25: 0 of 163 | 310 draws (most 544) 1556k tris (most 2581k) | to the chip 15.37 MB pictures, 25k a picture of shapes, shaders 0
+sm1s 316s old front   turn   game 5.70 drawing 8.50 all 14.50 | 1 in 20 over 19.30 most 22.20, over 14: 80, over 25: 0 of 147 | 424 draws (most 611) 1804k tris (most 2646k) | to the chip 26.08 MB pictures, 42k a picture of shapes, shaders 0
+sm1s 321s new front   turn   game 5.40 drawing 8.10 all 13.60 | 1 in 20 over 18.80 most 20.60, over 14: 62, over 25: 0 of 149 | 414 draws (most 601) 1767k tris (most 2668k) | to the chip 26.74 MB pictures, 38k a picture of shapes, shaders 0
+sm1s 328s new park    still  game 5.90 drawing 9.10 all 15.20 | 1 in 20 over 19.70 most 23.70, over 14: 105, over 25: 0 of 145 | 617 draws (most 619) 2828k tris (most 2828k) | to the chip 29.46 MB pictures, 11k a picture of shapes, shaders 0
+sm1s 334s old park    still  game 6.10 drawing 9.50 all 15.50 | 1 in 20 over 19.80 most 23.40, over 14: 119, over 25: 0 of 141 | 619 draws (most 619) 2866k tris (most 2866k) | to the chip 23.47 MB pictures, 15k a picture of shapes, shaders 0
+sm1s 339s new park    walk   game 4.30 drawing 5.80 all 10.40 | 1 in 20 over 15.90 most 20.80, over 14: 12, over 25: 0 of 174 | 257 draws (most 510) 1321k tris (most 2723k) | to the chip 4.16 MB pictures, 21k a picture of shapes, shaders 0
+sm1s 343s old park    walk   game 4.70 drawing 6.50 all 11.10 | 1 in 20 over 17.10 most 21.00, over 14: 28, over 25: 0 of 162 | 239 draws (most 494) 1301k tris (most 2615k) | to the chip 7.73 MB pictures, 18k a picture of shapes, shaders 0
+sm1s 348s new park    turn   game 5.10 drawing 7.30 all 12.60 | 1 in 20 over 17.90 most 27.70, over 14: 40, over 25: 2 of 153 | 284 draws (most 582) 1429k tris (most 2686k) | to the chip 11.88 MB pictures, 39k a picture of shapes, shaders 0
+sm1s 353s old park    turn   game 5.20 drawing 7.70 all 12.90 | 1 in 20 over 17.40 most 35.70, over 14: 56, over 25: 1 of 154 | 298 draws (most 596) 1352k tris (most 2696k) | to the chip 12.85 MB pictures, 40k a picture of shapes, shaders 0
+sm1s 353s ALL old: game 5.07 drawing 7.37 all 12.54 1 in 20 over 17.00 | over 14: 29.7% over 25: 0.2% | 369 draws 1661k tris
+sm1s 353s ALL new: game 4.91 drawing 7.11 all 12.10 1 in 20 over 16.24 | over 14: 22.4% over 25: 0.2% | 370 draws 1675k tris
+sm1s 425s chip old lounge   1015 1459 1057 1110 ms (4 ways) | with no grass 1061 1331 1025 1075 | shaders 227
+sm1s 505s chip new lounge   1240 1325 1234 1006 ms (4 ways) | with no grass 1244 1398 1373 1036 | shaders 232
+sm1s 546s chip new hall     714 778 788 829 ms (4 ways) | with no grass 708 767 799 814 | shaders 232
+sm1s 591s chip old hall     734 858 932 907 ms (4 ways) | with no grass 685 886 793 839 | shaders 227
+sm1s 629s chip old bedroom  475 784 933 596 ms (4 ways) | with no grass 489 816 1012 650 | shaders 227
+sm1s 668s chip new bedroom  549 865 1028 644 ms (4 ways) | with no grass 562 934 1030 628 | shaders 232
+sm1s 723s chip new kitchen  826 918 1063 1462 ms (4 ways) | with no grass 806 929 1057 1402 | shaders 231
+sm1s 770s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 770s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 770s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 770s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 770s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 770s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 771s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46085/__iwer.js:6192:57)
+sm1s 774s chip old kitchen  845 1044 1302 1495 ms (4 ways) | with no grass 987 1020 84 Infinity | shaders 6
+sm1s 780s chip old front    Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 18
+sm1s 786s chip new front    Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 18
+sm1s 791s chip new park     Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 26
+sm1s 796s chip old park     Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 36
+sm1s 796s CHIP old: Infinity ms a picture, no grass Infinity
+sm1s 796s CHIP new: Infinity ms a picture, no grass Infinity
+sm1s 843s old tour pictures handed over: compressedTexSubImage2D 116k x63, compressedTexSubImage2D 457k x40, texSubImage2D 2048k x37, texSubImage2D 64k x25, texSubImage2D 1024k x20, compressedTexSubImage2D 42k x16, compressedTexSubImage2D 58k x16, 1024x128 2048k x16, compressedTexSubImage2D 230k x14, compressedTexSubImage2D 166k x10, compressedTexSubImage2D 124k x10, compressedTexSubImage2D 32k x10
+sm1s 843s old tour (1033 pictures, processor slowed 1x)
+   picture: middle 9.5 95th 33.8 99th 53.9 most 128.3 | over 8 530 over 11 486 over 16 325 over 33 56 | 8 more than usual 274
+   with work on the side: middle 19.9 95th 64.2 99th 148.1 most 1651.9 | over 8 867 over 11 794 over 16 664 over 33 232 | 8 more than usual 607
+   draws 82 most 551, triangles 159k most 2340k, shapes 41>528, pictures 59>343, programs 56>175, bits of food 37>37 (most 37, moving at once 0), bodies 0>0 contacts most 0, to the chip: pictures 65.2 MB most 3.37, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms

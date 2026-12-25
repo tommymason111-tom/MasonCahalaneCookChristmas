@@ -1,0 +1,8 @@
+flu_was 65s MOVE take-off, one fist: biggest change in a picture 6 m/s = 6% of flat out, at 0.2 s; speed coming in 0 least 0 most 46 going out 46 
+flu_was 67s MOVE a turn of 100 degrees: biggest change in a picture 1.4 m/s = 1% of flat out, at 0.7 s; speed coming in 46 least 46 most 46 going out 46 
+flu_was 69s MOVE both fists: biggest change in a picture 0.8 m/s = 1% of flat out, at 1 s; speed coming in 46 least 46 most 95 going out 95 
+flu_was 70s MOVE one fist again: biggest change in a picture 1.9 m/s = 2% of flat out, at 0.1 s; speed coming in 95 least 64.4 most 95 going out 63.9 
+flu_was 71s MOVE jump button while flying (a dash): biggest change in a picture 1.5 m/s = 1% of flat out, at 0 s; speed coming in 63.9 least 46 most 62.8 going out 46 
+flu_was 73s MOVE hands out: hover: biggest change in a picture 0.9 m/s = 1% of flat out, at 0.4 s; speed coming in 46 least 0 most 46 going out 0 
+flu_was 78s FAILED page.evaluate: Target crashed 
+flu_was 78s PROBLEMS 1 CRASH
