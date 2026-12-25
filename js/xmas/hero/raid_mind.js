@@ -7,7 +7,7 @@ import { din } from './raid_sound.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _d = V(), HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export const KIND = {
   walker: { hp: 2, walk: 1.5, run: 3.3, ring: 2.9, reach: 1.3, wind: 0.95, hurt: 0.17, tall: 1.75, r: 0.45 },
-  big: { hp: 6, walk: 1.05, run: 1.9, ring: 4.2, reach: 1.7, wind: 1.4, hurt: 0.28, tall: 2.4, r: 0.7 },
+  big: { hp: 6, walk: 1.05, run: 1.9, ring: 4.2, reach: 1.95, wind: 1.4, hurt: 0.28, tall: 2.4, r: 0.7 },
   flyer: { hp: 1, walk: 2, run: 5, ring: 6.2, reach: 0, wind: 1.05, hurt: 0.11, tall: 1.0, r: 0.5 },
 };
 const GRAV = 14, BUSY = new Set(['go', 'wind', 'swing', 'aim', 'fire']), LOOSE = new Set(['reel', 'tied', 'stuck', 'held', 'roped', 'thrown', 'lost', 'blind', 'drop', 'land', 'leave']);
