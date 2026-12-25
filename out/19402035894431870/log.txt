@@ -1,0 +1,8 @@
+fb02 33s {"q":"medium","build":"medium","doors":["the bathroom door","the spare room door","Grandad's office door","the en-suite door","the box room door","the garden room door (left)","the garden room door (right)","Grandad's door","the sideboard","a sideboard drawer","a cupboard","the oven","the microwave","the fridge","a drawer","Nan's wardrobe","the cupboard over the bed","a wardrobe","the wardrobe","the bathroom cabinet","the washing machine","the tumble dryer","the oak cupboard","the drinks fridge","Grandad's toolbox","Grandad's shed"]}
+fb02 42s k_wide draws 195 triangles 484589 
+fb02 46s k_wide2 draws 293 triangles 619083 
+fb02 48s k_oven draws 197 triangles 479541 
+fb02 49s k_oven40 draws 171 triangles 458352 
+fb02 52s k_ovenopen draws 184 triangles 467371 the oven 0, the microwave 1.5
+fb02 53s k_fridge draws 200 triangles 472202 
+fb02 55s k_fridgeopen draws 214 triangles 460366 the fridge -1.4
