@@ -26,7 +26,7 @@ import * as THREE from 'three';
 import { Popup } from './popup.js';
 import { picture } from '../../pace.js'; import { shaders } from '../../early.js';
 import { found as inBook } from '../book.js';
-const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'phone', 'scooter', 'plug', 'headset', 'stars', 'clubhouse', 'decor', 'glue'];
+const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'phone', 'scooter', 'plug', 'headset', 'stars', 'clubhouse', 'decor', 'glue', 'comics'];
 
 export class Extras {
   static async open(g, o) { const E = new Extras(g, o); await E.load(); return E; }

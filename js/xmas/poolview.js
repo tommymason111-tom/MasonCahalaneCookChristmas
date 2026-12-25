@@ -3,6 +3,7 @@
 //   the bar on the right pull it back and let go: the further, the harder. Not far enough to matter: it doesn't play
 //   the little white     where the tip hits it: tap it, and put the red dot where you like
 //   ABOVE, BACK          look down on the table; stand up again
+//   WHACK                (somebody by the table) hit them with the cue, and back to your shot: cuewhack.js. F on a computer
 // On a computer as well: the arrow keys turn it (Shift: finely), hold Space to draw back and let go, V is ABOVE, Escape is BACK.
 //   v = new PoolView(shot); v.show(on); v.update(dt); v.button(on): PLAY POOL; v.on; v.dispose()
 import * as THREE from 'three';
@@ -10,13 +11,14 @@ import { POOL, CLUB } from '../levels/clubspec.js';
 import { WHITE, HA, HB, HEAD } from '../levels/clubballs.js';
 import { speed } from './poolshot.js';
 import { KEYS, mine } from './hud.js';
+import { Button } from './cuewhack.js';
 
 // (all of it's under the game's own words, its pause button and its menus: #hud is 20)
 const V = () => new THREE.Vector3(), _p = V(), _l = V(), _u = V(), _a = V(), _d = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), BED = POOL.bed, clamp = THREE.MathUtils.clamp;
 const CSS = `#pool-ui{position:fixed;inset:0;z-index:19;touch-action:none;font-family:var(--fb,sans-serif);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}#pool-ui[hidden],#pool-ui [hidden],#pool-go[hidden]{display:none!important}
 body.ui-pool #touch>*:not(#hint){visibility:hidden!important;pointer-events:none!important}body.ui-pool #hud-obj{display:none}
 #pool-ui button,#pool-go{font:900 14px/1 var(--fh,sans-serif);letter-spacing:.03em;color:#fff7e6;background:linear-gradient(#1c6b42,#0f4429);border:2px solid #e8c475;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);padding:0 18px;height:46px;cursor:pointer;touch-action:manipulation}
-#pool-ui button:active,#pool-go:active{transform:scale(.96)}
+#pool-ui button:active,#pool-go:active{transform:scale(.96)}#pool-ui #pool-whack{position:absolute;left:max(14px,env(safe-area-inset-left));top:50%;margin-top:-28px;height:56px;border-radius:20px;padding:0 14px;background:linear-gradient(#c8372c,#8c1a14)}#pool-whack small{display:block;margin-top:4px;font:800 11px/1 var(--fb,sans-serif);letter-spacing:0;color:#ffe9c4}
 #pool-go{position:fixed;left:50%;transform:translateX(-50%);bottom:max(268px,calc(env(safe-area-inset-bottom) + 258px));z-index:19;height:52px;font-size:17px;padding:0 26px}#pool-go:active{transform:translateX(-50%) scale(.96)}body.keys #pool-go{bottom:96px!important}
 #pool-back{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(14px,calc(env(safe-area-inset-top) + 8px))}#pool-top{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(32px,calc(env(safe-area-inset-bottom) + 24px))}@media (orientation:landscape){#pool-top{bottom:auto;top:max(70px,calc(env(safe-area-inset-top) + 64px))}#pool-go{bottom:max(76px,calc(env(safe-area-inset-bottom) + 66px))}}
 #pool-pow{position:absolute;right:max(16px,calc(env(safe-area-inset-right) + 10px));top:50%;transform:translateY(-46%);width:58px;height:min(46vh,340px);border-radius:29px;border:2px solid #e8c475;background:linear-gradient(rgba(16,22,30,.72),rgba(16,22,30,.86));box-shadow:0 4px 16px rgba(0,0,0,.4);touch-action:none;cursor:grab}
@@ -36,7 +38,7 @@ export class PoolView {
     this.S = shot; this.T = shot.T; this.p = shot.p; this.cam = shot.p.camera; this.on = false; this.above = false; this.k = 0; this.watch = 0; this.pow = 0; this.fire = -1; this.space = false; this.at = V(); this.to = V(); this.up = V().set(0, 1, 0); this.near0 = 0; this.ptr = null; this.sayT = 0; this.wx = this.wz = this.sx = this.sz = 0;
     if (!styled) { styled = true; const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); }
     const go = this.go = document.createElement('button'); go.id = 'pool-go'; go.hidden = true; go.textContent = '🎱 PLAY POOL'; document.body.appendChild(go); go.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.S.start(); });
-    const u = this.ui = document.createElement('div'); u.id = 'pool-ui'; u.hidden = true; u.innerHTML = `<button id="pool-back">⬅ BACK</button><button id="pool-top">👁 ABOVE</button><div id="pool-pow"><i></i><b>⇣</b><span>PULL</span></div><div id="pool-spin" aria-label="Spin"><u></u></div><div id="pool-say" class="off"></div><div id="pool-shade" hidden><div id="pool-big"><em style="top:9%">FOLLOW ON</em><em style="bottom:9%">SCREW BACK</em><u></u></div><small>Drag the red dot, then tap outside</small></div>`; document.body.appendChild(u);
+    const u = this.ui = document.createElement('div'); u.id = 'pool-ui'; u.hidden = true; u.innerHTML = `<button id="pool-back">⬅ BACK</button><button id="pool-top">👁 ABOVE</button><div id="pool-pow"><i></i><b>⇣</b><span>PULL</span></div><div id="pool-spin" aria-label="Spin"><u></u></div><div id="pool-say" class="off"></div><div id="pool-shade" hidden><div id="pool-big"><em style="top:9%">FOLLOW ON</em><em style="bottom:9%">SCREW BACK</em><u></u></div><small>Drag the red dot, then tap outside</small></div>`; document.body.appendChild(u); this.R = RECT; this.W = new Button(this); u.insertBefore(this.W.el, u.querySelector('#pool-say'));
     const $ = (k) => u.querySelector(k), press = (el, f) => el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); f(e); }); this.E = { pow: $('#pool-pow'), spin: $('#pool-spin'), say: $('#pool-say'), shade: $('#pool-shade'), big: $('#pool-big'), top: $('#pool-top') };
     press($('#pool-back'), () => this.S.back_()); press(this.E.top, () => this.look(!this.above)); press(this.E.spin, () => { if (this.can) this.E.shade.hidden = false; }); press(this.E.shade, () => { this.E.shade.hidden = true; });
     // the spin, on the big white
@@ -53,11 +55,11 @@ export class PoolView {
   }
   dispose() { this.show(false); this.button(false); window.removeEventListener('keydown', this.kd, true); window.removeEventListener('keyup', this.ku, true); this.go.remove(); this.ui.remove(); }
   button(on) { if (this.go.hidden === on) this.go.hidden = !on; }
-  get can() { return this.S.mine && this.fire < 0 && !!this.on; }
+  get can() { return this.S.mine && this.fire < 0 && !!this.on && !this.W.on; }
   say(t, secs = 4) { const e = this.E.say; e.textContent = mine(t); e.classList.remove('off'); this.sayT = secs; }
 
   show(on) {
-    on = !!on; if (on === this.on) return; const c = this.T.cue; this.on = on; this.ui.hidden = !on; document.body.classList.toggle('ui-pool', on); this.E.shade.hidden = true; this.ptr = null; this.held.clear(); this.space = false; this.setPow(0); this.fire = -1;
+    on = !!on; if (on === this.on) return; this.W.stop(); const c = this.T.cue; this.on = on; this.ui.hidden = !on; document.body.classList.toggle('ui-pool', on); this.E.shade.hidden = true; this.ptr = null; this.held.clear(); this.space = false; this.setPow(0); this.fire = -1;
     if (on) { this.button(false); if (c.mode === 'shot') c.t = 9; c.mode = 'hand'; c.hand = null; c.t = 0; this.fresh = this.first = true; this.watch = 0; this.above = false; this.E.top.textContent = '👁 ABOVE'; this.p.flatMove.x = this.p.flatMove.z = 0; if (this.p.flatGrip) this.p.flatGrip.visible = false; this.near0 = this.cam.near; if (this.S.g.loose && this.S.g.loose.held) this.S.g.loose.drop(); this.p.flatDrop(); if (!this.told) { this.told = true; this.say('Drag to aim. Pull the bar down, and let go to hit', 7); } this.T.onCue && this.T.onCue(); }
     else { this.S.marks.off(); this.S.aiming = false; if (c.mode === 'hand') this.T.restCue(); if (this.p.flatGrip) this.p.flatGrip.visible = true; this.cam.up.set(0, 1, 0); this.setNear(this.near0); this.p.camera.position.set(0, this.p.eyeH ?? 1.6, 0); }
   }
@@ -77,14 +79,15 @@ export class PoolView {
     this.raw = (this.raw ?? S.yaw) + a; this.aimT = 0; }
   tapped(e) { const S = this.S, T = this.T; if (!this.ground(e, _a)) return; let best = -1, bd = 0.06; for (let i = 0; i < WHITE; i++) if (T.up[i] === 2) { const d = Math.hypot(T.x[i] - _a.x, T.z[i] - _a.z); if (d < bd) { bd = d; best = i; } } const x = best >= 0 ? T.x[best] : _a.x, z = best >= 0 ? T.z[best] : _a.z, dx = x - T.x[WHITE], dz = z - T.z[WHITE]; if (Math.hypot(dx, dz) > 0.05 && Math.abs(_a.x) < HA + 0.3 && Math.abs(_a.z) < HB + 0.3) { this.raw = Math.atan2(dx, dz); this.aimT = 0; } }
   key(e, down) {
-    if (!this.on) { if (down && !this.go.hidden && e.code === 'KeyP' && !e.repeat) { this.S.start(); e.stopImmediatePropagation(); } return; } if (document.body.classList.contains('paused')) return; const k = e.code; if (!/^(Arrow|Space|Escape|KeyV|KeyA|KeyD|KeyW|KeyS|Shift|Enter)/.test(k)) return; e.preventDefault(); e.stopImmediatePropagation(); if (down) this.held.add(k); else this.held.delete(k);
-    if (k === 'Escape' && down) { if (!this.E.shade.hidden) this.E.shade.hidden = true; else this.S.back_(); } if (k === 'KeyV' && down && !e.repeat) this.look(!this.above); if (k === 'Space' && !e.repeat) { if (down) { if (this.can) { this.space = true; this.setPow(0); } } else if (this.space) { this.space = false; this.loose(); } } }
+    if (!this.on) { if (down && !this.go.hidden && e.code === 'KeyP' && !e.repeat) { this.S.start(); e.stopImmediatePropagation(); } return; } if (document.body.classList.contains('paused')) return; const k = e.code; if (!/^(Arrow|Space|Escape|KeyF|KeyV|KeyA|KeyD|KeyW|KeyS|Shift|Enter)/.test(k)) return; e.preventDefault(); e.stopImmediatePropagation(); if (down) this.held.add(k); else this.held.delete(k);
+    if (k === 'Escape' && down) { if (!this.E.shade.hidden) this.E.shade.hidden = true; else this.S.back_(); } if (k === 'KeyV' && down && !e.repeat) this.look(!this.above); if (k === 'KeyF' && down && !e.repeat) this.W.go(); if (k === 'Space' && !e.repeat) { if (down) { if (this.can) { this.space = true; this.setPow(0); } } else if (this.space) { this.space = false; this.loose(); } } }
 
   // ---- every picture
   update(dt) {
     const T = this.T, S = this.S, p = this.p, on = this.on; if (!on) { this.button(T.d < 0.95 && !p.menuLock && !p.drive && !p.seat && T.balls.visible && T.cue.mode !== 'shot' && (!S.g.bar || !S.g.bar.M) && !document.body.classList.contains('ui-drive')); return; }
     S.local(p.rig.position, _a); if (T.d > 3 || Math.abs(_a.x) > HA + 4 || Math.abs(_a.z) > HB + 4 || p.drive || p.stunned) { this.show(false); return; } p.flatMove.x = p.flatMove.z = 0; if (p.flatGrip && p.flatGrip.visible) p.flatGrip.visible = false; if (this.sayT > 0 && (this.sayT -= dt) <= 0) this.E.say.classList.add('off');
     const my = S.mine, c = T.cue, pull = innerHeight > innerWidth ? 0.3 : 0.2; if (this.E.pow.hidden === my) { this.E.pow.hidden = this.E.spin.hidden = !my; if (!my) this.E.shade.hidden = true; }
+    this.W.look(dt); if (this.W.on) { S.aiming = false; S.marks.off(); this.W.step(dt); this.camera(dt); return; }      // (gone over to somebody with the cue)
     if (my && this.fresh) { this.fresh = false; S.suggest(); this.raw = S.yaw; this.setSpin(0, 0); this.setPow(0); if (T.inHand && !this.toldW) { this.toldW = true; this.say('The white\'s yours to put down: drag it, behind the line', 6); } }
     if (my) {
       const K = this.held, l = (K.has('ArrowRight') || K.has('KeyD') ? 1 : 0) - (K.has('ArrowLeft') || K.has('KeyA') ? 1 : 0); if (l) { this.keyT = Math.min(1, (this.keyT || 0) + dt); this.raw -= l * dt * (K.has('ShiftLeft') || K.has('ShiftRight') ? 0.02 : 0.05 + this.keyT * 0.7); this.aimT = 0; } else this.keyT = 0;
@@ -100,7 +103,8 @@ export class PoolView {
     const l = Math.hypot(at[0], at[1]) || 1, near = (x, z) => (x * at[0] + z * at[1]) / l; if (near(this.wx, this.wz) < 0.2) return; let best = -9, bx = 0, bz = 1; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, x = Math.sin(a), z = Math.cos(a), s = -near(x, z) + (tall ? 0.45 : 0.1) * Math.abs(z) + 0.25 * (x * this.wx + z * this.wz); if (s > best) { best = s; bx = x; bz = z; } } this.wx = bx; this.wz = bz; }
   camera(dt) {
     const T = this.T, S = this.S, cam = this.cam, tall = innerHeight > innerWidth, hf = Math.tan(cam.fov * Math.PI / 360), wf = hf * cam.aspect, w = this.watch * this.watch * (3 - 2 * this.watch);
-    if (this.above) {      // (from above, the lamps left out: what's nearer than the table by more than a bit isn't drawn)
+    if (this.W.on) { this.W.see(_p, _l); _u.set(0, 1, 0); this.setNear(this.near0); }
+    else if (this.above) {      // (from above, the lamps left out: what's nearer than the table by more than a bit isn't drawn)
       const W = innerWidth, Q = innerHeight, L = tall ? 8 : 132, R = W - 86, A = tall ? 104 : T.game ? 92 : 10, B = Q - (tall ? 88 : 12), px = Math.min((R - L) / ((tall ? HA : HB) * 2 + 0.36), (B - A) / ((tall ? HB : HA) * 2 + 0.36)), h = Q / 2 / (hf * px), sx = ((L + R) / 2 - W / 2) / px, sy = ((A + B) / 2 - Q / 2) / px;      // (the whole table, in what the buttons leave)
       if (tall) { _p.set(sx, BED + h, sy); _u.set(0, 0, 1); } else { _p.set(sy, BED + h, -sx); _u.set(1, 0, 0); } _l.copy(_p).setY(BED); this.hand = -1; this.setNear(Math.max(0.05, h - 0.55)); }
     else { const D = clamp(0.36 / wf, 0.72, 1.35), x = T.x[WHITE], z = T.z[WHITE]; if (w < 1) this.hold = this.hold || V(); if (S.mine || !this.hold) { this.hold = this.hold || V(); this.hold.set(x, 0, z); } const hx = this.hold.x, hz = this.hold.z;

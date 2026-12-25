@@ -14,19 +14,19 @@ import * as CANNON from 'cannon-es';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
 import { TUNING, ROOM } from './config.js';
 import { FONT, roundRect } from './textures.js';
-import { ControllerHand, skinTrackedHand } from './hands.js';
+import { skinTrackedHand } from './hands.js'; import { OwnHand as ControllerHand } from './ownhand.js';
 import { GROUP } from './physics.js';
 import { holdTransform } from './hold.js';
-import { POSES, foodPose } from './xmas/grips.js';
+import { POSES } from './xmas/grips.js'; import { foodPose } from './xmas/mygrips.js';
 import { CADENCE, DUTY, ev as gaitEv } from './gait.js';
 import { haptics } from './haptics.js';
 
 const HIST = 6;
 const _m = new THREE.Matrix4(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q = new THREE.Quaternion(), _qi = new THREE.Quaternion();
 const UP = new THREE.Vector3(0, 1, 0);
-const FLAT_REST = 1.45;
+const FLAT_REST = 1.45, FLAT_HELD = 0.785;      // (how far the hand on a screen's tipped: empty, and with something in it, stood up straight: hold.js LEAN)
 export const SELF_LAYER = 5;      // your own body: never drawn by your own camera (see buildBelly)
-const SIT_EYE = 0.68;             // seated eye height above the seat top (phone / computer)   // on-screen hand: fist upright (controller-handle axis pointing up)
+const SIT_EYE = 0.68;             // seated eye height above the seat top (phone / computer)
 
 class Hand {
   constructor(i) {
@@ -408,7 +408,7 @@ export class Player {
         o.quaternion.copy(h.quat).multiply(h.offQuat);
       } else {            // controller: it sits in the fist, fingers closed round it
         h.grip.matrixWorld.decompose(h.pos, h.quat, _s);
-        const ht = holdTransform(it.type, h.handedness === 'left' ? 'left' : 'right', true);
+        const ht = holdTransform(it.type, h.handedness === 'left' ? 'left' : 'right');
         o.position.copy(ht.p).multiplyScalar(_s.x).applyQuaternion(h.quat).add(h.pos);
         o.quaternion.copy(h.quat).multiply(ht.q);
       }
@@ -686,8 +686,11 @@ export class Player {
   }
   placeFlatHand(dt, t) {
     if (this.flatBody) { const p = this.flatAnchorPos(); this.flatBody.position.set(p.x, p.y, p.z); }
-    // the eat swing: grip moves from its rest spot to just under the nose and back
     const g = this.flatGrip, f = this.flatHolder;
+    // the hand's shape: a pose per kind of grip (hold.js and grips.js: closed round a mug, a flute by the stem, a plate on the flat of the hand, a sweet between
+    // finger and thumb, a fist on a collar), eased over ~0.15 s. (Reaching for it: open, then closing round it.) With something in it the hand's turned to hold it upright
+    const want = f.held ? foodPose(f.held.type) : this.flatShape || this.extraPose || POSES.open, pose = this.reachT != null && this.reachT < 0.12 ? POSES.open : want, kk = 1 - Math.exp(-dt / 0.05), was = this.flatLean ?? FLAT_REST, REST = this.flatLean = was + ((want.held ? FLAT_HELD : FLAT_REST) - was) * kk;
+    // the eat swing: grip moves from its rest spot to just under the nose and back
     // where the hand rests: low on the right, but kept inside the picture on a narrow screen (a phone held upright
     // only sees ~13 cm either side at arm's length, so the old fixed spot put the hand, and half of whatever was in
     // it, off the edge). A big thing (a pudding, a turkey) sits a little further in so all of it shows.
@@ -702,9 +705,9 @@ export class Player {
       k = this.flatEatT < 0.25 ? this.flatEatT / 0.25 : this.flatEatT > dur - 0.25 ? Math.max(0, (dur - this.flatEatT) / 0.25) : 1;
       if (this.flatEatT >= dur || !f.held) { this.flatEatT = -1; k = 0; }
       g.position.set(RX - RX * k, RY + 0.13 * k, -0.4 + 0.26 * k);
-      g.rotation.set(FLAT_REST + (drink ? 1.7 : 0.2) * k, 0.3 * (1 - k), 0);
+      g.rotation.set(REST + (drink ? 1.7 : 0.2) * k, 0.3 * (1 - k), 0); if (drink && want.sip) { g.position.x += want.sip[0] * k; g.position.y += want.sip[1] * k; g.position.z += want.sip[2] * k; }
     } else { const P = this.pump || 0;      // (running: the hand pumps with the arm, forward and up, back and down, in time with the steps)
-      g.position.set(RX - 0.012 * P * this.pumpRun, RY + Math.sin(t * 2) * 0.004 + 0.035 * P * this.pumpRun, -0.4 - 0.06 * P * this.pumpRun); g.rotation.set(FLAT_REST + 0.25 * P * this.pumpRun, 0.3, 0); }
+      g.position.set(RX - 0.012 * P * this.pumpRun, RY + Math.sin(t * 2) * 0.004 + 0.035 * P * this.pumpRun, -0.4 - 0.06 * P * this.pumpRun); g.rotation.set(REST + 0.25 * P * this.pumpRun, 0.3, 0); }
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
     if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
     const hs = f.held ? (((f.held.def && f.held.def.radius) || f.held.radius || 0) >= 0.055 && f.held.type !== 'turkeyleg' ? (f.held.radius || 0.06) * 3.2 : 0) : (this.holdSize || 0);      // (a big bit of food too: further out and lower, so the hand under it shows)
@@ -716,15 +719,13 @@ export class Player {
     // holding someone (or something heavy by a point on it): the hand's AT that point, closed round it, not down by your side
     if (this.gripWorld) { this.camera.updateMatrixWorld(true); const lp = this.camera.worldToLocal(_v.copy(this.gripWorld)); g.position.lerp(lp, this.gripLerp = Math.min(1, (this.gripLerp || 0) + dt * 8)); g.rotation.set(FLAT_REST - 0.6, 0.6, -0.4); }
     else this.gripLerp = 0;
-    // the hand's shape: a pose per kind of grip (grips.js POSES: wrapped round a mug, a flute by the stem, a frame by its edge, a
-    // plate on the flat of the hand, a sweet pinched, a cushion squeezed, a fist on a collar), eased over ~0.15 s
-    const pose = (this.reachT != null && this.reachT < 0.12) ? POSES.open : f.held ? foodPose(f.held.type) : (this.extraPose || POSES.open), kk = 1 - Math.exp(-dt / 0.05);      // (reaching for it: open, then closing round it)
-    if (this.flatHandModel.ready) { for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += ((pose[n] ?? 0.3) - this.flatHandModel.curl[n]) * kk; this.flatHandModel.update(); }
+    if (this.flatHandModel.ready) { for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += ((pose[n] ?? 0.3) - this.flatHandModel.curl[n]) * kk; this.flatHandModel.ask(pose); this.flatHandModel.update(); }
     // both hands round something big: each on its side of it
     const L = this.flatGripL, two = this.twoHands;
     if (L) { L.visible = !!two;
       if (two) { this.camera.updateMatrixWorld(true); L.position.copy(this.camera.worldToLocal(_v.copy(two.left))); L.rotation.set(FLAT_REST - 0.2, -0.5, 0); g.position.copy(this.camera.worldToLocal(_v.copy(two.right))); g.rotation.set(FLAT_REST - 0.2, 0.5, 0);
         if (this.flatHandL.ready) { for (const n in this.flatHandL.curl) this.flatHandL.curl[n] += ((POSES.carry[n] ?? 0.5) - this.flatHandL.curl[n]) * kk; this.flatHandL.update(); } } }
+    if (this.flatArms) this.flatArms(g, dt);      // (a suit on: a fist out in front, both arms up... xmas/hero/arms.js)
     if (f.held && f.held.dead) f.held = null;
   }
 
