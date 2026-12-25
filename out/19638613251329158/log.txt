@@ -2,3 +2,7 @@ fB7 33s {"q":"medium","build":"medium","doors":["shed 1","shed 2","drinks fridge
 fB7 43s f_carpet draws 135 triangles 438078 
 fB7 44s f_wood draws 153 triangles 746915 
 fB7 45s f_herr draws 166 triangles 613623 
+fB7 45s f_wall draws 153 triangles 439931 
+fB7 46s f_bath draws 158 triangles 649641 
+fB7 46s memory {"geometries":461,"textures":340}
+fB7 46s PROBLEMS 1 warning sharper: strips could not be checked
