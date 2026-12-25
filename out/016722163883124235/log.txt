@@ -1,0 +1,10 @@
+XR 31s started
+XR 37s 1 star: cars 1 calls 290 | 111 pictures, own middle 23.3 1in20 39 worst 48,48,44,39,39; gaps 72,71,70,68,64
+XR 43s 2 stars: block off cars 2 calls 294 | 159 pictures, own middle 19.8 1in20 32 worst 55,46,45,42,38; gaps 73,67,66,65,63
+XR 51s 3 stars: block on heli off cars 5 calls 292 | 215 pictures, own middle 18.7 1in20 36 worst 50,49,43,43,42; gaps 86,70,67,66,66
+XR 60s 4 stars: block on heli fly van false cars 5 calls 294 | 213 pictures, own middle 22.3 1in20 36 worst 53,43,43,41,41; gaps 83,80,72,68,68
+XR 70s 5 stars: block on heli fly van false cars 5 calls 288 | 243 pictures, own middle 22.0 1in20 36 worst 51,48,46,45,42; gaps 94,76,76,74,67
+XR 70s mine: 300 of 38620 ms; longest runs: 11.4 scouting wreck.js, 11.4 steer heat_heli.js, 7.3 warm heat_kit.js, 6.7 update heat.js, 6.2 scouting wreck.js, 5.8 scouting wreck.js, 5.8 scouting wreck.js, 5.6 update heat.js, 5.4 inn heat_heli.js, 5.3 PARTS heat.js, 5.2 ready heat_heli.js, 5.0 update heat_block.js, 4.4 draw heat_heli.js, 4.2 scouting wreck.js
+XR 70s 98 scouting wreck.js, 32 shot wreck.js, 20 update heat.js, 17 draw heat_heli.js, 13 warm heat_kit.js, 11 steer heat_heli.js, 11 update heat_block.js, 9 ails wreck.js, 8 update heat_heli.js, 8 set heat_sound.js, 8 update wreck.js, 7 fly heat_block.js, 6 put heat_sound.js, 5 inn heat_heli.js
+XR 70s {"cars":3,"block":"off"}
+XR 70s PROBLEMS 1 warning sharper: strips could not be checked
