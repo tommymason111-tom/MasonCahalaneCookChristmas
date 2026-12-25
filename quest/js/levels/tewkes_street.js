@@ -49,10 +49,11 @@ export async function buildStreet(C, H) {
   for (let i = 0; i < poles.length - 1; i++) { await step(); wire(poles[i], poles[i + 1], 0.6); wire(poles[i].clone().add(new THREE.Vector3(0.3, -0.05, 0)), poles[i + 1].clone().add(new THREE.Vector3(0.3, -0.05, 0)), 0.65); await step(); }
   wire(poles[2], new THREE.Vector3(-1.5, 3.4, -0.2), 0.45); wire(poles[2], new THREE.Vector3(-11.0, 3.2, 0.0), 0.4); wire(poles[3], new THREE.Vector3(12.5, 3.2, 0.2), 0.4); wire(poles[2], new THREE.Vector3(-4.0, 3.2, FRONT2 + 0.1), 0.6); wire(poles[3], new THREE.Vector3(14.0, 3.2, FRONT2 + 0.1), 0.6);
   await step();
+  for (const [x, z] of [...poles.map(p => [p.x, p.z]), [4.2, ZPAVE2 + 0.4], [-24, ZPAVE + 0.4], [28, ZPAVE + 0.4], [-40, ZPAVE2 + 0.4]]) k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: 3 }); for (const [x, z] of [[-6.8, ZPAVE + 0.2], [9.0, ZPAVE2 + 0.25]]) k.blockers.push({ x0: x - 0.65, x1: x + 0.65, z0: z - 0.06, z1: z + 0.06, y1: 1.1 });      // (solid: the cars can come up on the pavement)
   lampPost(k, 4.2, ZPAVE2 + 0.4, PI); lampPost(k, -24, ZPAVE + 0.4, 0); lampPost(k, 28, ZPAVE + 0.4, 0); lampPost(k, -40, ZPAVE2 + 0.4, PI);
 
   // ======================================================== THE NEAR NEIGHBOURS (detailed): brick bungalows with rendered front gables
-  const neighbour = async (x0, x1, zf, dir, { v = 0, chimney = false, gable = 'right', door = 'left', render = true, win = 0xf4f2ec, lights = null, drive = 'left', D = 9.6, car: carCol = null } = {}) => {
+  const neighbour = async (x0, x1, zf, dir, { v = 0, chimney = false, gable = 'right', door = 'left', render = true, win = 0xf4f2ec, lights = null, drive = 'left', D = 9.6, car: carCol = null, model = null } = {}) => {
     const Wd = x1 - x0, zb = zf - dir * D, zc = (zf + zb) / 2, cx = (x0 + x1) / 2, F = (o) => zf + dir * o, ry = dir > 0 ? 0 : PI;
     k.texBox(Wd, 2.5, D, cx, 1.25, zc, BRICK, { tile: 0.6, collide: true, block: true });
     // the roof: hipped, with a front gable over one half (rendered white, white bargeboards)
@@ -73,27 +74,27 @@ export async function buildStreet(C, H) {
     const dx = door === 'left' ? x0 + Wd * 0.45 : x0 + Wd * 0.55, DM = 'out-ndoor-' + (v % 4); if (!stand(k, DM, dx, 0, zf, ry, { out: true })) k.box(0.95, 2.05, 0.05, dx, 1.03, F(0.03), [0xf4f4f0, 0x3a3d42, 0x6a1a24, 0x1e4a32][v % 4]); if (!stand(k, 'out-wreath', dx, 1.5, F(0.048), ry, { out: true })) Q.add(C.mats.wreathMat, 0.34, 0.34, dx, 1.5, F(0.06), ry);
     if (!has(DM)) { k.box(1.3, 0.08, 0.8, dx, 2.3, F(0.4), 0x5a3a2a); k.box(1.1, 0.12, 0.5, dx, 0.06, F(0.3), 0xb8b0a4); }
     await step(); if (lights) C.icicles(x0 - 0.3, x1 + 0.3, F(0.42), lights[1] ? lights[1][0] : 0xf4f8ff, Math.round(Wd * 4), 2.38);
-    const fz0 = Math.min(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2))), fz1 = Math.max(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2)));
+    const fp = dir > 0 ? ZPAVE : ZPAVE2, fz0 = Math.min(zf, fp), fz1 = Math.max(zf, fp);      // (from the front of the house to its own pavement: across the road these used to be laid behind the house)
     polyFloor([[[x0 - 0.9, fz0], [x1 + 0.9, fz0], [x1 + 0.9, fz1], [x0 - 0.9, fz1]]], surf('pave', 1.6, TX.blockPaveTex), 0.0044, 1.6);
     await step(); const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], surf('grass', 1.6, TX.grassTex), 0.011, 1.6);      // (well clear of the paving under it: no flicker from across the road)
     for (let i = 0; i < 4; i++) { const bx = lx0 + 0.6 + i * (lx1 - lx0 - 1.2) / 3, bz = (fz0 + fz1) / 2 + (i % 2 - 0.5) * 1.2, r = 0.35 + (i % 3) * 0.12; { const col = [0x2a5a24, 0x3a6a2a, 0x8a1a1a, 0xd8609a][(i + v) % 4], kind = ['out-far-box', 'out-far-green', 'out-far-red', 'out-far-pink'][(i + v) % 4]; if (stand(k, kind, bx, 0.01, bz, i * 1.7 + v, { out: true, k: r * 2.15, sway: { by: 0.025, leaves: 0.006 } })) {} else if (LEAFY_HI) leafBush(k, bx, r * 0.9, bz, r * 1.05, { base: 0, h: r * 1.9, cols: [col, new THREE.Color(col).multiplyScalar(1.15).getHex(), new THREE.Color(col).multiplyScalar(0.85).getHex()] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.9 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), col, [bx, r * 0.9, bz]))); } k.blockers.push({ x0: bx - r, x1: bx + r, z0: bz - r, z1: bz + r, y1: r * 2 }); }
-    await step(); if (carCol != null) car(k, drive === 'left' ? x0 + 1.6 : x1 - 1.6, (fz0 + fz1) / 2 + dir * 0.3, dir > 0 ? PI : 0, carCol, { kind: 'hatch', frost: false });
+    await step(); if (carCol != null) car(k, drive === 'left' ? x0 + 1.6 : x1 - 1.6, (fz0 + fz1) / 2 + dir * 0.3, dir > 0 ? PI : 0, carCol, { kind: 'hatch', frost: false, model });
     return main; };
   await step();
   const L1 = [[0xff3030, 0x30ff50, 0x3080ff, 0xffd030], [0xfff6e0]], L2 = [[0x80c8ff], [0xffffff]], L4 = [[0xffd030], [0xfff6e0]];
   // our side: next door both ways, one more each way
-  await neighbour(-18.6, -9.6, -0.6, 1, { v: 1, chimney: true, gable: 'right', door: 'left', lights: L1, drive: 'right', car: 0x8a1a1a }); await step();
+  await neighbour(-18.6, -9.6, -0.6, 1, { v: 1, chimney: true, gable: 'right', door: 'left', lights: L1, drive: 'right', car: 0x8a1a1a, model: 'pc-car-1' }); await step();
   await neighbour(9.8, 18.8, 0.2, 1, { v: 2, gable: 'left', door: 'right', win: 0x3a3d42, lights: L2, drive: 'left' }); await step();
   await neighbour(-34.6, -25.4, -0.3, 1, { v: 3, gable: 'left', lights: L4 });
   await step();
-  await neighbour(25.2, 34.4, 0.0, 1, { v: 4, chimney: true, gable: 'right', lights: L1, car: 0x1e3a6a }); await step();
+  await neighbour(25.2, 34.4, 0.0, 1, { v: 4, chimney: true, gable: 'right', lights: L1, car: 0x1e3a6a, model: 'pc-car-4-far' }); await step();
   // the fences between the front gardens (brown, close-boarded, low at the front)
   for (const x of [-9.0, -24.6, 9.2, 24.6]) { k.texBox(0.05, 1.2, 6.0, x, 0.6, 3.0, surf('board', 1.83, TX.closeBoardTex), { tile: 0.8, block: true }); }
   // across the road (their fronts face us)
   const ACROSS = [[-37.5, -28.5, 'left', 0, false], [-21.5, -12.5, 'right', 1, true], [-6.5, 2.5, 'left', 2, false], [9.0, 18.0, 'right', 3, true], [24.5, 33.5, 'left', 4, false]];
   await step();
-  for (const [x0, x1, gable, i, ch] of ACROSS) await neighbour(x0, x1, FRONT2, -1, { v: i + 2, chimney: ch, gable, door: i % 2 ? 'left' : 'right', win: i % 2 ? 0x3a3d42 : 0xf4f2ec, lights: [L1, L2, L4][i % 3], drive: i % 2 ? 'left' : 'right', car: i % 2 ? [0xf4f4f0, 0x2a2a2a][i % 2] : null }); await step();
-  car(k, -10.0, ZROAD + 1.1, PI / 2, 0xc8c8cc, { kind: 'hatch', frost: false }); await step(); car(k, 21.0, ZROAD2 - 1.1, -PI / 2, 0x3a5a8a, { kind: 'saloon', frost: false });
+  for (const [x0, x1, gable, i, ch] of ACROSS) await neighbour(x0, x1, FRONT2, -1, { v: i + 2, chimney: ch, gable, door: i % 2 ? 'left' : 'right', win: i % 2 ? 0x3a3d42 : 0xf4f2ec, lights: [L1, L2, L4][i % 3], drive: i % 2 ? 'left' : 'right', car: i % 2 ? [0xf4f4f0, 0x2a2a2a][i % 2] : null, model: i === 1 ? 'pc-car-4' : 'pc-car-1' }); await step();
+  car(k, -16.5, ZROAD + 1.1, PI / 2, 0xc8c8cc, { kind: 'hatch', frost: false, model: 'pc-car-4' }); await step(); car(k, 21.0, ZROAD2 - 1.1, -PI / 2, 0x3a5a8a, { kind: 'saloon', frost: false, model: 'pc-car-2' });
 
   // ======================================================== THE REST OF THE ROAD (cheap: instanced bungalows into the fog), the backs behind the garden
   { const bodies = [], roofs = [], wins = [];
@@ -108,14 +109,14 @@ export async function buildStreet(C, H) {
       stand(k, 'out-aerial', x - 1.9, r.top - 0.2, zc, 0.4 + i, { out: true }); await step(); }
     for (let x = -60; x <= 60; x += 15.5) if (Math.abs(x) > 6) add(x + 4, FRONT2 + 22, 1, 9.0, 9.4);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3();
-    const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0);
-    const bi = new THREE.InstancedMesh(bg, new THREE.MeshLambertMaterial({ color: 0x9a5a42 }), bodies.length); bodies.forEach(([x, , z, w, h, d], i) => bi.setMatrixAt(i, m4.compose(v.set(x, 0, z), q, s.set(w, h, d))));
-    const rg = new THREE.CylinderGeometry(0.5, 0.5, 1, 4, 1); rg.rotateY(PI / 4); rg.scale(1, 1, 1); const pos = rg.attributes.position; for (let i = 0; i < pos.count; i++) { if (pos.getY(i) > 0) { pos.setX(i, pos.getX(i) * 0.35); pos.setZ(i, pos.getZ(i) * 0.02); } } rg.translate(0, 0.5, 0); rg.computeVertexNormals(); await step();
-    const ri = new THREE.InstancedMesh(rg, new THREE.MeshLambertMaterial({ color: 0x6a4434 }), roofs.length); roofs.forEach(([x, y, z, w, h, d], i) => ri.setMatrixAt(i, m4.compose(v.set(x, y, z), q, s.set(w * 1.41, h, d * 1.41))));
+    const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0); { const n = bg.attributes.normal, u = bg.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * (Math.abs(n.getX(i)) > 0.5 ? 9.4 : 8.8) / 0.6, u.getY(i) * 2.5 / 0.6); }      // (real bricks on them, the size of everybody else's)
+    const bi = new THREE.InstancedMesh(bg, C.mats.brickMat, bodies.length); bodies.forEach(([x, , z, w, h, d], i) => bi.setMatrixAt(i, m4.compose(v.set(x, 0, z), q, s.set(w, h, d))));
+    const rg = new THREE.CylinderGeometry(0.5, 0.5, 1, 4, 1); rg.rotateY(PI / 4); rg.scale(1, 1, 1); const pos = rg.attributes.position; for (let i = 0; i < pos.count; i++) { if (pos.getY(i) > 0) { pos.setX(i, pos.getX(i) * 0.35); pos.setZ(i, pos.getZ(i) * 0.02); } } rg.translate(0, 0.5, 0); rg.computeVertexNormals(); { const u = rg.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 4 * 9.8 / 2.6, u.getY(i) * 5.2 / 2.6); } await step();
+    const ri = new THREE.InstancedMesh(rg, C.mats.roofMats[1], roofs.length); roofs.forEach(([x, y, z, w, h, d], i) => ri.setMatrixAt(i, m4.compose(v.set(x, y, z), q, s.set(w * 1.41, h, d * 1.41))));
     const wg = new THREE.PlaneGeometry(1.4, 1.1); const wi = new THREE.InstancedMesh(wg, C.mats.winMats[1], wins.length); wins.forEach(([x, y, z, dir], i) => wi.setMatrixAt(i, m4.compose(v.set(x, y, z), q.setFromEuler(new THREE.Euler(0, dir > 0 ? 0 : PI, 0)), s.set(1, 1, 1))));
     for (const m of [bi, ri, wi]) { m.instanceMatrix.needsUpdate = true; m.userData.keep = true; m.castShadow = false; C.scene.add(m); } }
   await step();
   // trees in the gardens round about
-  for (const [x, z, s] of [[-22, -12, 1.2], [20, C.fling ? -17.5 : -14, 1.3], [-14, 26, 1.1], [30, 26, 1.0], [-40, -6, 1.2], [44, -8, 1.1]]) { if (stand(k, 'out-far-tree', x, 0, z, x, { out: true, k: s, sway: { by: 0.09 * s, leaves: 0.012, from: 0.9 } })) continue; k.cyl(0.18 * s, 0.25 * s, 2.6 * s, x, 1.3 * s, z, 0x4a3a2a, 8); if (LEAFY_HI) leafBush(k, x, 3.6 * s, z, 1.6 * s, { base: 0, h: 5.2 * s, sway: 0.09 * s, flutter: 0.01, cols: [0x34522a, 0x3a5a2a, 0x46663a, 0x2e4a24, 0x506e3a] }); else windy({ sway: 0.09 * s, flutter: 0.01, base: 0, h: 5.2 * s }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.6 * s, 1), 0x3a5a2a, [x, 3.6 * s, z]))); }
+  for (const [x, z, s] of [[-22, -12, 1.2], [20, C.fling ? -17.5 : -14, 1.3], [-9.5, 26, 1.1], [21.2, 26, 1.0], [-40, -6, 1.2], [44, -8, 1.1]]) { if (stand(k, 'out-far-tree', x, 0, z, x, { out: true, k: s, sway: { by: 0.09 * s, leaves: 0.012, from: 0.9 } })) continue; k.cyl(0.18 * s, 0.25 * s, 2.6 * s, x, 1.3 * s, z, 0x4a3a2a, 8); if (LEAFY_HI) leafBush(k, x, 3.6 * s, z, 1.6 * s, { base: 0, h: 5.2 * s, sway: 0.09 * s, flutter: 0.01, cols: [0x34522a, 0x3a5a2a, 0x46663a, 0x2e4a24, 0x506e3a] }); else windy({ sway: 0.09 * s, flutter: 0.01, base: 0, h: 5.2 * s }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.6 * s, 1), 0x3a5a2a, [x, 3.6 * s, z]))); }
   return {};
 }

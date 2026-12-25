@@ -35,7 +35,6 @@ const H = { tommy: 1.68, paul: 1.70, karen: 1.70, charli: 1.68, lisa: 1.70, mich
 export const FAMILY = {
   tommy: {
     name: 'Tommy', role: "Karen and Paul's son · marketing in London", team: 'mason', color: '#3a7bd5', voicePitch: 1.0, emoji: '😎',
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/tommy.glb', modelBody: { shoulders: 'tommy', fingers: FINGERS.tommy, eyes: { L: [0.0303, 1.5532, 0.1012], R: [-0.0322, 1.5528, 0.0991] }, h: H.tommy, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, bind: bindFromMarks(H.tommy, { sh: [0.09, 0.787, -0.013], el: [0.252, 0.786, -0.025], ha: [0.501, 0.795, -0.009] }, { hipX: 0.056, hipY: 0.48, kneeY: 0.285, kneeX: 0.072, ankX: 0.077, kneeZ: -0.008, ankZ: -0.04, neckY: 0.85, headZ: -0.0024 }) },      // (his new model: Tripo body (T-pose) with his new head, stood up straight (it leant 7 degrees and was turned 6); eyes found on the new face)
     blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Going out with Tasha.',
     banks: {
@@ -54,7 +53,6 @@ export const FAMILY = {
   },
   charli: {
     name: 'Charli', role: "Tommy's sister · insurance in London", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/charli.glb', modelBody: { shoulders: 'charli', fingers: FINGERS.charli, eyes: { L: [0.0307, 1.5747, 0.0884], R: [-0.0253, 1.5747, 0.0871] }, h: H.charli, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, skirt: 0.25, skirtAll: true, girth: 0.92, bind: bindFromMarks(H.charli, { sh: [0.08, 0.807, -0.019], el: [0.255, 0.803, -0.042], ha: [0.515, 0.8, -0.02] }, { girth: 0.9, hipX: 0.058, hipY: 0.49, kneeY: 0.28, kneeX: 0.117, ankX: 0.196, kneeZ: -0.02, ankZ: -0.04, neckY: 0.85, headZ: -0.0310 }) },      // (her new model: Tripo body (T-pose, feet apart, midi dress) with her new head)
     blurb: 'Works in insurance in London and is always off travelling somewhere new. Once fell asleep on the train and woke up in Shoeburyness.',
     banks: {
@@ -69,7 +67,6 @@ export const FAMILY = {
   },
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/karen.glb', modelBody: { shoulders: 'karen', fingers: FINGERS.karen, eyes: { L: [0.0243, 1.5676, 0.0949], R: [-0.0359, 1.5744, 0.0975] }, h: H.karen, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, skirt: 0.37, bind: bindFromMarks(H.karen, { sh: [0.079, 0.797, -0.033], el: [0.246, 0.793, -0.038], ha: [0.499, 0.79, -0.03] }, { hipX: 0.058, hipY: 0.48, kneeY: 0.285, kneeX: 0.077, ankX: 0.118, kneeZ: -0.008, ankZ: -0.034, neckY: 0.85, headZ: -0.0165 }) },      // (her new model: Tripo body (T-pose, jumper dress over leggings) with her new head)
     blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Cleans for people as her job, then comes home and cleans her own.",
     banks: {
@@ -84,7 +81,6 @@ export const FAMILY = {
   },
   paul: {
     name: 'Paul', role: "Karen's husband · Tommy and Charli's dad", team: 'mason', color: '#c0392b', voicePitch: 0.6, emoji: '🙋', heavy: true,
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/paul.glb', modelBody: { shoulders: 'paul', fingers: FINGERS.paul, eyes: { L: [0.0202, 1.5752, 0.1141], R: [-0.04, 1.5803, 0.1154] }, h: H.paul, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.2, bind: bindFromMarks(H.paul, { sh: [0.094, 0.803, -0.032], el: [0.258, 0.798, -0.013], ha: [0.503, 0.8, 0.086] }, { girth: 1.2, hipX: 0.06, hipY: 0.47, kneeY: 0.285, kneeX: 0.061, ankX: 0.071, kneeZ: -0.016, ankZ: -0.034, neckY: 0.85, headZ: 0.0071 }) },      // (his new model: Tripo body (T-pose, shorts) with his new head)
     blurb: "Fixes everything, on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new, loves a bargain, and works for BT (have you tried turning it off and on again?). Argues about everything, too.",
     banks: {
@@ -99,7 +95,7 @@ export const FAMILY = {
   },
   lisa: {
     name: 'Lisa', role: "Joan's daughter · Karen's sister · works at Asda", team: 'cahalane', color: '#2f8a4a', voicePitch: 1.1, emoji: '🛒',
-    model: './assets/family/lisa.glb', modelBody: { shoulders: 'lisa', fingers: FINGERS.lisa, eyes: { L: [0.0345, 1.5803, 0.1063], R: [-0.0283, 1.5803, 0.1077] }, thumbEase: { lArmL: [0.006, 0.016] }, h: H.lisa, fit: true, doubleSide: true, skirtAll: true, smooth: 4, softShoulders: true, neckR: 0.09, skirt: 0.005, rigidFeet: true, shoeLum: 0.35, bind: bindFromMarks(H.lisa, { sh: [0.093, 0.802, -0.0102], el: [0.2826, 0.811, -0.0102], ha: [0.5162, 0.8172, -0.0265] }, { girth: 1.2, hipX: 0.0663, hipY: 0.5101, kneeY: 0.2805, kneeX: 0.118, ankX: 0.221, kneeZ: -0.012, ankZ: -0.033, neckY: 0.8671, headZ: -0.0065 }) },      // (her new model: T-pose, feet apart, long dress; her new head, made 12% smaller so it's the size of everyone else's, its neck and hers one colour)
+    model: './assets/family/lisa.glb', modelBody: { shoulders: 'lisa', fingers: FINGERS.lisa, eyes: { L: [0.0345, 1.5803, 0.1063], R: [-0.0283, 1.5803, 0.1077] }, thumbEase: { lArmL: [0.006, 0.016] }, h: H.lisa, fit: true, doubleSide: true, skirtAll: true, smooth: 4, softShoulders: true, neckR: 0.09, skirt: 0.005, rigidFeet: true, shoeLum: 0.35, liningIn: { uv: [0.1262, 0.2146], y: 0.95, r: 0.155 }, bind: bindFromMarks(H.lisa, { sh: [0.093, 0.802, -0.0102], el: [0.2826, 0.811, -0.0102], ha: [0.5162, 0.8172, -0.0265] }, { girth: 1.2, hipX: 0.0663, hipY: 0.5101, kneeY: 0.2805, kneeX: 0.118, ankX: 0.221, kneeZ: -0.012, ankZ: -0.033, neckY: 0.8671, headZ: -0.0065 }) },      // (her new model: T-pose, feet apart, long dress; her new head, made 12% smaller so it's the size of everyone else's, its neck and hers one colour)
     blurb: "Works at Asda. Looks after Michael, who annoys her. Obsessed with Teddy the poodle: always worried he's gone missing, kisses him, shares her dinner and her drink with him.",
     banks: {
       greet: ['Merry Christmas, Mum! I\'ve brought the stuff from Asda. Michael, carry the bags. Michael. MICHAEL.', 'Karen! You\'re LATE. Oh, we\'re early. Still.'],
@@ -124,7 +120,7 @@ export const FAMILY = {
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
     prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1.6,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
-    model: './assets/family/michael.glb', modelBody: { shoulders: 'michael', fingers: FINGERS.michael, eyes: { L: [0.0345, 1.727, 0.1229], R: [-0.0356, 1.7279, 0.1229] }, h: H.michael, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.098, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.102, ankX: 0.165, kneeZ: -0.013, ankZ: -0.035, neckY: 0.85, headZ: 0.0011 }) },      // (T-pose, feet apart; his new head)
+    model: './assets/family/michael.glb', modelBody: { shoulders: 'michael', iron: [[-0.19, 1.55, 0.0, 0.165]], fingers: FINGERS.michael, eyes: { L: [0.0345, 1.727, 0.1229], R: [-0.0356, 1.7279, 0.1229] }, h: H.michael, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.098, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.102, ankX: 0.165, kneeZ: -0.013, ankZ: -0.035, neckY: 0.85, headZ: 0.0011 }) },      // (T-pose, feet apart; his new head)
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
       greet: ['Merry Christmas! Special delivery! It\'s me. I\'m the delivery.', 'Joan! Signed for, first class. Give us a kiss.'],
@@ -155,7 +151,7 @@ export const FAMILY = {
   jimmy: {
     name: 'Jimmy', role: "Lisa and Michael's son · works in a school", team: 'cahalane', color: '#16a085', voicePitch: 0.75, emoji: '🎮',
     lanky: 1,      // (long loping strides, a bit of a stoop, long loose arms: gait.js)
-    model: './assets/family/jimmy.glb', modelBody: { shoulders: 'jimmy', fingers: FINGERS.jimmy, eyes: { L: [0.0511, 1.7437, 0.1072], R: [-0.0301, 1.751, 0.112] }, h: H.jimmy, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.095, 0.787, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.455, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, kneeZ: -0.008, ankZ: -0.054, neckY: 0.85, headZ: 0.0165 }) },      // (T-pose, feet apart; his new head)
+    model: './assets/family/jimmy.glb', modelBody: { shoulders: 'jimmy', fingers: FINGERS.jimmy, eyes: { L: [0.0511, 1.7437, 0.1072], R: [-0.0301, 1.751, 0.112] }, h: H.jimmy, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 0.95, neckIn: { u: 0.5, y: 1.62, d: 0.03 }, bind: bindFromMarks(H.jimmy, { sh: [0.095, 0.787, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.455, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, kneeZ: -0.008, ankZ: -0.054, neckY: 0.85, headZ: 0.0165 }) },      // (T-pose, feet apart; his new head)
     blurb: 'Very tall. Lives on his PC. Works in a school, where all the kids think he is a legend.',
     banks: {
       greet: ['Merry Christmas, Nan. *ducks under the door frame* Every year. Every single year.', 'Alright everyone. Has anyone seen the Wi-Fi password?'],
@@ -194,15 +190,21 @@ export const FAMILY = {
 // Max and Archie are only ever remembered fondly.
 const MORE = {
   paul: {
+    price: ['How much?! For a MUG?', 'Three ninety-nine. I could get you four for that.', 'Ah. Still got the sticker on. I\'d have knocked them down.', 'Made in Stoke. That\'s quality, that. Fifty pence, car boot.'],
+    measure: ['Yep. That\'d fit in the van.', 'About that. Give or take. Mostly give.', 'I don\'t need a tape measure. I\'ve got these.'],
+    wall: ['Hollow. Plasterboard. Thought so.', 'That\'s a stud, that is. You could hang a telly off that.', 'Hear that? You don\'t get walls like that any more.', 'Solid. Lovely. Whoever put that up knew what he was doing.'],
     chatter: ["Slow down, Joan! You're like a whippet!", "Joan overtook me on the A13 last week. In the Fiesta. Waved as she went past.", "Karen, this jumper was four quid. FOUR. In the sale. Feel the quality.", "I never pay full price. Full price is for people who don't know what they're doing.", 'Joan, have you tried turning it off and on again? ...The telly, Joan, not the oven.',
       "I'm BT, Joan. I know broadband. Your router's in a drawer. It needs air. It needs to BREATHE.", "Thirty-odd years at BT. I've seen every cable in Essex. Some of them twice.", "The BT van's outside if anyone needs a ladder. I'm not supposed to. I'm off.",
       "Charli, two-for-one on suitcases. I've bought you one. And one for me. I'm not going anywhere.", "Buy one get one free, Karen. I've got eleven of them now.", "Max used to bark at the BT van. Every morning. My own van.",
-      "Tommy, how's Tasha? Has she seen the light yet? I'm joking. She's lovely. Too good for you."],
+      "Tommy, how's Tasha? Has she seen the light yet? I'm joking. She's lovely. Too good for you.",
+      "Never buy a BMW new. Let somebody else lose the money, THEN have it. Look at her out there. Beautiful.", "Fifty to the gallon on a run, the 630. I've got it all written down.", "Cream leather, that is, in the car. Nobody's getting in it with a mince pie."],
     deal: ['Ooh. Half price. HALF.', 'Look at that. Ninety-nine pence. Nobody tell Karen.', "That's a bargain, that. I don't need it. It's a bargain.", 'Free delivery! That\'s basically free money.'],
     tinker: ["Hang on, this is just a loose screw. Ten seconds.", "There. Fixed. Don't touch it.", "Who made this? A screw like that? Criminal."],
     hit: ["Oi! Have you tried turning yourself off and on again?", 'That was a bargain shot, that.'],
   },
   karen: {
+    dust: ['Dust. On Christmas Day.', 'Look at that. LOOK at it. No, don\'t look at it.', 'Clean. Good. I did that one earlier.', 'I only did this at ten o\'clock.'],
+    survey: ['Right. Who\'s moved the coasters?', 'Lovely. Nobody touch anything.', 'It does look nice, though, doesn\'t it?'],
     chatter: ["I did three houses this week. Three. And then I came home and did mine.", "People pay me to clean, Mum. You get it free. Lift your feet.", "I've cleaned for a woman with seven cats. I'm not scared of anything.",
       'Charli, there\'s a lovely boy at work. Well, his mum\'s house. I clean it. He\'s got a van.', "Charli, Sophie, I'm only SAYING, Jean's son is single.", 'Lisa, our girls are single. We should do something. We\'re doing something.',
       'Tommy, bring Tasha next year. I\'ll do the spare room. I\'ve already done the spare room.', "Max would've barked at that cracker. He barked at everything, bless him.", 'I still put Max\'s little bowl out at Christmas. Don\'t look at me like that.'],
@@ -210,17 +212,26 @@ const MORE = {
     plump: ['Diamond way up. Diamond. Way. Up.', 'There. Now nobody sit on them.'],
   },
   charli: {
+    photo: ['Nobody move. That\'s lovely, that is.', 'Act natural. ...That\'s not natural, Dad.', 'That\'s going in the family chat.'],
+    passport: ['Passport, phone, keys... passport? PASSPORT? ...Got it.', 'Where\'s my... oh, thank goodness.', 'I\'ve patted myself down in eleven airports this year.'],
+    plane: ['So we\'re on the runway, right, and then... up!', 'Window seat. Every time. You go right over the sea.', 'And you look down and it\'s all just clouds.'],
+    dance: ['Oh, I LOVE this one!'], whisper: ['You didn\'t hear it from me.', 'Don\'t look now. DON\'T LOOK.'], voiceNote: ['Right, girls, voice note, because this is too long to type.', 'Okay so. You will not believe what my dad just said.'],
     chatter: ["I do insurance. In London. No, I can't get you a better quote on the van, Dad.", "Technically, Michael, that stick is a pre-existing condition.", "I'm booking somewhere for spring. Nowhere with a train to Shoeburyness.",
       "I went on a girls' trip with twelve women I'd never met. Now I've got twelve best friends and a tattoo.", 'Mum, stop setting me up. I\'m not meeting Jean\'s son. I don\'t care that he\'s got a van.',
       'Nan, I\'m not going on a date with Brenda\'s grandson. ...Is he tall?', 'Sophie, they\'re doing it again. The mums. Look at them. Plotting.', 'Tommy, is Tasha coming next year or has she seen sense?', "Max would've barked at Jimmy. He barked at anything taller than a chair."],
     selfie: ['Everyone squeeze in. Not you, Dad. Fine, you.', 'One more. Chin down. CHIN.', "That's going on the story."],
   },
   tommy: {
+    jabs: ['Boxing Day\'s tomorrow. I\'m just warming up.', 'Still got it.', 'Who wants some? Not you, Nan.'],
+    tasha: ['Tasha says save her a roastie.', 'It\'s only Tasha. She says hello, everyone.', 'She\'s sent me a picture of her mum\'s Christmas pudding. It\'s massive.'],
+    full: ['I\'m stuffed. ...Is there any more?', 'I\'ve got a separate stomach for pudding.'], watch: ['Is it dinner yet?', 'Nearly time for the next dinner.'],
     chatter: ["Slow down, Nan, you're like a whippet!", 'Nan gave me a lift from the station. I\'ve still got my eyes shut.', 'Tasha says Merry Christmas, everyone. She\'s at her mum\'s. She says sorry about Dad in advance.', "Yes, Nan, I'm still with Tasha. Yes, she's lovely. No, I haven't. Nan!", "Mum, Tasha's not coming next year if you've already made up the spare room. That's pressure.",
       "Dad's been on BT hold music since the Queen's speech. He WORKS there.", 'Max used to bark at me for coming in my own front door. Every single time.'],
     nanPhone: ['Right, Nan. Give it here. No, keep hold of it, just... tap THERE.', 'See that little green button? Not that one. The other green one.', "Nan, that's the torch. Again."],
   },
   sophie: {
+    nails: ['Do we like the red? I like the red.', 'I had these done for Christmas. Worth it.'], dance: ['Turn it UP!', 'Come on, everyone! Nan, come on!'],
+    voiceNote: ['Hiii girls! So I\'m at Nan\'s, and...', 'Okay, long one, get yourself a drink.', 'Girls. GIRLS. Merry Christmas. Right, so.'], whisper: ['Right, don\'t tell Mum.', 'Okay, so you know that boy.'],
     chatter: ["The girls are doing Ibiza in June. I'm going. I've already told work. Sort of.", "Prosecco o'clock. It's always Prosecco o'clock.", 'Nan, I\'m not going on a date with Maureen\'s son. He\'s fifty-four.',
       'Mum, stop. I can find my own boyfriend. ...Who were you going to say?', 'Charli, they\'re doing it again. The setting up. Run.', 'Holiday with the girls, then I\'ll think about boys. Then another holiday.',
       "Archie would've been flat out in that sunny window, wouldn't he? Bless him.", 'Teddy, you\'re lovely, but you\'re not Archie. Don\'t tell Mum I said that.'],
@@ -228,22 +239,30 @@ const MORE = {
     cheers: ['Cheers, everyone! To Nan!', 'Merry Christmas! Bottoms up!'],
   },
   jimmy: {
+    pad: ['YES! Did you see that?', 'New high score. In my head.', 'And THAT is how you do it.'], tall: ['I could change that bulb from here.', 'Who builds ceilings this low?', 'Two inches. That\'s all I get.'],
+    floss: ['The kids at school taught me that.', 'Year Four say I\'m getting better.'], count: ['...seven, eight. All here. Lovely.', 'Right, that\'s everyone. Line up nicely.'], full: ['I could eat another one of them. Two.'],
     chatter: ["My PC's got more lights on it than Nan's tree.", "I built my gaming PC myself. It cost more than my car. My car's worse.", 'Mum, I\'m not on my phone, it\'s a handheld. It\'s completely different.',
       "Archie used to lie in the sun by the back door all day. Best dog ever. Don't tell Teddy.", 'The kids asked what I want for Christmas. I said a new graphics card. They made me a card. Close enough.'],
     duck: ['Mind the frame. Every time.', 'Who builds doors this small?'],
   },
   lisa: {
+    michaelOk: ['Michael? You all right, love?', 'Michael! Stop winding Paul up.', 'You warm enough, Michael?', 'I\'ve got my eye on you, Michael.'],
+    callTeddy: ['Teddy! Come on, baby! Come to Mummy!', 'Who\'s a good boy? Come on, then!'], till: ['Beep. Sorry. I can\'t switch off.', 'Have you got a Clubcard? Wrong shop. Sorry.'], pat: ['You all right, love?', 'You look lovely, you do.'],
     chatter: ['Sophie, Brenda\'s nephew is single. He works at the Asda in Basildon. Management.', 'Karen, I\'ve got a plan for the girls. Nan\'s in on it.', 'Archie loved this weather. He\'d find the one patch of sun and that was him for the day.',
       "I still miss Archie. Teddy, you're my baby now. Don't tell Archie."],
     teddyCheck: ['Where\'s Teddy? Oh, there he is.', 'Teddy? ...Good boy. Stay there.', 'Just checking on my baby.'],
   },
   michael: {
+    watch: ['Second post would\'ve gone by now.', 'Half past. I think. Where\'s my glasses?', 'Never late. Not once. Well. Once.'],
+    bigDog: ['There was this dog on my round. THIS big. No. THIS big.', 'Did I ever tell you about the dog at number twelve?', 'All them letterboxes. You get to know the dogs.'], full: ['Lovely, that was. Any pudding?'],
     wobble: ['Whoa! ...I\'m alright. I\'m alright!', 'Steady, Michael. Steady.', 'Did the floor just move? That floor moved.', 'Woah-oh-oh! ...Nobody saw that.', 'I meant to do that. Dance move.', 'Hold on, hold on... and we\'re back!'],
     stickLeave: ['I\'ll leave that there for a bit. Don\'t let Teddy have it.', 'Don\'t need it, me. Not today.'],
     stickGet: ['Where\'s my stick? There it is.', 'Better have my stick, before Lisa says.'],
     chatter: ['Archie used to follow the sun round the garden. He\'d move every hour. Clever dog.', "Sophie's single, you know. Lisa's got a list. I've seen the list."],
   },
   joan: {
+    lovely: ['Look at you all. All my family in one room. Lovely.', 'Oh, I\'m ever so lucky.', 'Isn\'t this lovely, darlings?'], conduct: ['Oh, I love this one.', 'All together now, darlings!'],
+    pat: ['You are a good one, darling.', 'Ooh, I\'m glad you\'re here, love.', 'You all right, my darling?'], offer: ['Here, darling. Have a chocolate.', 'Go on, love. It\'s Christmas.', 'I saved you one. Don\'t tell the others.'],
     chatter: ["Sophie, darling, Maureen's son is single. He's ever so nice. He's got his own bungalow.", 'Charli, love, Brenda\'s grandson is coming to the club on Friday. I\'m only saying.', 'Tommy, darling, when are you going to marry that lovely Tasha?',
       "Tommy, bring Tasha round, I'll do a trifle.", 'Max would bark at the postman, the paper boy and the wind. Funny little face, bless him.', 'Archie used to lie in that sunny patch in the garden all afternoon. Lovely dog.',
       'I miss those two dogs. Max and Archie. Our little family.', "Sophie and Charli, I'm going to find you both a nice young man if it's the last thing I do."],
@@ -258,11 +277,28 @@ const MORE = {
     leaflets: ['Bingo Tuesday, darlings. Take one.', 'That\'s the Sandy Bay newsletter. I deliver it. I\'m very important.'],
   },
 };
+for (const id of ['karen', 'paul', 'tommy', 'charli', 'lisa', 'michael', 'sophie', 'jimmy']) MORE[id].takeChoc = ['Ooh, thanks, Nan.', 'Go on, then.', 'My favourite. Cheers, Nan.'];
+MORE.karen.takeChoc = MORE.lisa.takeChoc = ['Oh, go on, then. Thanks, Mum.', 'Just the one. Thanks, Mum.']; MORE.paul.takeChoc = MORE.michael.takeChoc = ['Ta very much, Joan.', 'You\'re a good woman, Joan.'];      // (a chocolate from Nan)
 MORE.joan.chatter = MORE.joan.chatter.concat(MORE.joan.holiday, MORE.joan.quick);      // (Nan's holidays with the Sandy Bay girls, and the bingo she never wins: in her chatter too)
 for (const id in MORE) for (const b in MORE[id]) FAMILY[id].banks[b] = (FAMILY[id].banks[b] || []).concat(MORE[id][b]);
 export const FAMILY_IDS = Object.keys(FAMILY);
 export const PLAYERS = FAMILY_IDS;       // anyone can be played, Nan too
 for (const id of FAMILY_IDS) FAMILY[id].h = H[id];
+
+// HOW EACH OF THEM WALKS (what each number does: WALK in js/gait.js). Theirs from across the room, never a send-up
+const WALKS = {
+  tommy: { cad: 0.97, arm: 1.05, armL: 0.9, sway: 1.15, elbow: 17, drag: 0.07, wrist: 12, lean: 2, roll: 0.8 },      // relaxed: loose arms, no hurry
+  charli: { cad: 1.04, hip: 1.35, twist: 1.25, armR: 0.88, elbow: 21, wrist: 14, lean: 2, bounce: 1.25, chin: -0.02, wide: -0.012 },      // easy and light, a bit of a spring in it
+  karen: { cad: 1.1, hip: 1.1, chest: 1.15, arm: 1.12, armL: 0.95, elbow: 30, bend: 13, drag: 0.04, wrist: 6, curl: 0.3, lean: 4.5, wide: -0.008 },      // brisk and purposeful, elbows bent, somewhere to be
+  paul: { cad: 0.9, hip: 0.75, sway: 1.6, chest: 1.25, roll: 2.4, armR: 0.85, out: 13, elbow: 15, drag: 0.08, wrist: 10, lean: -0.5, chin: -0.03, toe: 0.12, wide: 0.014 },      // a saunter: leaning back, toes out, shoulders rolling
+  lisa: { cad: 1.1, hip: 1.2, arm: 0.85, armR: 0.8, elbow: 28, bend: 12, drag: 0.045, wrist: 8, curl: 0.28, lean: 4.2, chin: 0.02 },      // busy: short quick steps, always on her way to something
+  michael: { cad: 0.95, sway: 1.2, arm: 0.95, elbow: 17, drag: 0.075, wrist: 10, lean: 1, chin: -0.02, toe: 0.12, wide: 0.016 },      // an unhurried postman's stroll, with his stick
+  sophie: { hip: 2, twist: 1.7, arm: 0.95, armL: 0.85, out: 11, elbow: 24, drag: 0.065, wrist: 16, lean: 1, chin: -0.03, wide: -0.01 },      // light, in her heels: the hips do it
+  jimmy: { cad: 1.0, twist: 1.1, arm: 1.05, armR: 0.88, elbow: 20, drag: 0.095, wrist: 13, curl: 0.26, lean: 3, bounce: 1.3 },      // a long lope, his arms coming along behind
+  joan: { hip: 1.2, sway: 1.2, arm: 0.8, armL: 0.9, out: 10, elbow: 36, bend: 11, drag: 0.04, wrist: 8, curl: 0.3, lean: 3.6, chin: 0.02 },      // Nan: short, quick and careful, her elbows tucked up
+};
+for (const id of FAMILY_IDS) FAMILY[id].walk = WALKS[id];
+FAMILY.karen.walkMul = 1.12; FAMILY.lisa.walkMul = 1.06; FAMILY.paul.walkMul = 0.92;
 
 // WHO HIT ME: each person reacts differently depending on who's thrown something at them or slapped them (the player).
 // HIT_BY[victim][hitter] = lines. main.js swaps them in for the person you're playing as (anyone else: their own `hit`).

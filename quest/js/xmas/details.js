@@ -11,7 +11,9 @@
 // one atlas texture; the moving ones are their own small meshes and only update while you're near enough to see them.
 import * as THREE from 'three';
 import { getData, keepData, ver } from '../piccache.js';
-import { SurfaceMap, levelMeshes, printOf, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
+import { step } from '../pace.js';
+import { inStrips } from '../sharper.js';
+import { SurfaceMap, levelMeshes, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
 import { Puffs } from './details_fx.js';
 import { snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble } from './details_sound.js';
 import { build25 } from './details_25.js';
@@ -30,13 +32,35 @@ const OWNER_OFF = new Set(['R21', 'M90', 'M91', 'M97', 'M84', 'M83', 'M73', 'M88
 const HOMES = {
   sandybay: { M46: [3.1, 1.58, -4.6, 0, 0.34, 0.24], M13: [3.6, 1.58, -3.72, Math.PI / 2, 0.44, 0.32], M53: [7.0, 0.6605, -4.28, 0.3, 0.46, 0.46], M66: [-6.98, 1.135, 1.3, 0, 0.54, 0.4], M67: [-6.4, 1.135, 1.3, 0, 0.4, 0.3],
     M43: [2.1, 1.73, 2.63, Math.PI, 0.44, 0.16], M6: [2.57, 1.73, 2.65, Math.PI, 0.44, 0.2], M22: [3.02, 1.73, 2.64, Math.PI, 0.36, 0.2], M15: [5.3, null, -4.62, 0, 0.46, 0.4], M37: [3.54, 1.58, -2.09, 0, 0.36, 0.3], M32: [5.62, 1.3, 2.65, Math.PI, 0.3, 0.2], M3: [8.06, 1.3, 2.65, Math.PI, 0.3, 0.2],
-    M1: [-0.42, 1.58, -3.9, Math.PI / 2, 0.32, 0.24], M38: [-4.6, 1.504, 2.42, Math.PI, 0.24, 0.2], M16: [1.37, 1.58, -4.72, 0, 0.34, 0.2] },
-  tewkes: { M46: [-1.84, 0.92, -8.965, -Math.PI / 2, 0.34, 0.24], M53: [-6.88, 0.74, -16.62, 0, 0.44, 0.44], M66: [-6.23, 0.74, -16.57, 0, 0.52, 0.38], M67: [-7.45, 0.74, -16.55, 0, 0.38, 0.28], M13: [-1.88, 0.92, -7.86, Math.PI / 2, 0.44, 0.32], M63: [-3.77, 0.92, -9.22, 0, 0.22, 0.22], M15: [-4.85, null, -17.05, 0, 0.46, 0.4], M22: [-7.92, 0.92, -7.4, Math.PI, 0.36, 0.26], M16: [-7.9, 0.92, -7.72, Math.PI, 0.34, 0.2], M1: [-5.79, 0.74, -16.55, 0, 0.32, 0.24], M37: [-7.42, 0.92, -7.59, Math.PI, 0.36, 0.28] },
+    M1: [-0.42, 1.58, -3.9, Math.PI / 2, 0.32, 0.24], M38: [-4.6, 1.504, 2.42, Math.PI, 0.24, 0.2], M16: [1.37, 1.58, -4.72, 0, 0.34, 0.2],
+    M25: [6.815, 1.1, -0.935, 0.15, 0.2, 0.16] /* (Jimmy's controller: always in the living room, by the remotes) */ },
+  tewkes: { M46: [-1.84, 0.92, -8.965, -Math.PI / 2, 0.34, 0.24], M53: [-6.88, 0.74, -16.62, 0, 0.44, 0.44], M66: [-6.23, 0.74, -16.57, 0, 0.52, 0.38], M67: [-7.45, 0.74, -16.55, 0, 0.38, 0.28], M13: [-1.88, 0.92, -7.86, Math.PI / 2, 0.44, 0.32], M63: [-3.77, 0.92, -9.22, 0, 0.22, 0.22], M15: [-4.85, null, -17.05, 0, 0.46, 0.4], M22: [-7.92, 0.92, -7.4, Math.PI, 0.36, 0.26], M16: [-7.9, 0.92, -7.72, Math.PI, 0.34, 0.2], M1: [-5.79, 0.74, -16.55, 0, 0.32, 0.24], M37: [-7.42, 0.92, -7.59, Math.PI, 0.36, 0.28],
+    M25: [-0.62, 0.898, -4.94, 4.71, 0.22, 0.18] /* (on the corner of the sofa) */ },
 };
 // the big things pick their places first (a game board, the toaster, a lamp), before the small ones that fit in anywhere
 const BIG = ['M66', 'M53', 'M46', 'M13', 'M42', 'M67', 'M22', 'M43', 'M63', 'M36', 'M14', 'M16', 'M58', 'M38'];
 const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
+
+// THE HOUSE AS IT WAS BUILT: [each of the level's own shapes, where it stood, its points, its colour], written down as soon as it's finished (main.js), before there's anybody in it and before anything's moved. The map of
+// the house is made from this, and the key it's kept by. They used to go by how things stood whenever the details were got round to: the garden swing at Tewkes Road was never in the same place
+// twice, its gates might be open, and Nan's marker went down as part of the house. So a map that was kept was hardly ever found again, and three seconds of work was done afresh in your first moments there
+export async function asBuilt(scene) { const L = []; scene.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && o.geometry.attributes.position) L.push(o.geometry); }); for (const g of L) if (!g.boundingSphere) { g.computeBoundingSphere(); await step(); }      // (how big each is: wanted for drawing it too, and it's a while for all of them at once)
+  return levelMeshes(scene, new Set()).map(m => { m.updateWorldMatrix(true, false); const { color, transparent, alphaTest, opacity } = m.material; return [m, m.matrixWorld.clone(), m.geometry, { color: color && color.clone(), transparent, alphaTest, opacity }]; }); }
+// (a shape stood back where it was, and as it was, whatever's become of the real one since)
+const stoodAt = ([, at, g, look]) => { const o = new THREE.Mesh(g, look); o.matrixAutoUpdate = false; o.matrix.copy(at); o.matrixWorld.copy(at); return o; };
+// A FINGERPRINT OF THE HOUSE, a bit at a time: every point of every shape in it, where each is, its colour and whether you can see through it, and the ground and what's indoors, metre by metre.
+// Anything that's really changed changes it, and nothing else does: not who you are, nor what's been opened, nor what order things came in. (Points to the half millimetre: one browser's sums aren't quite another's)
+const H = new Int32Array(2), START = () => { H[0] = 0x811c9dc5; H[1] = 7; }, SAID = () => (H[0] >>> 0).toString(36) + (H[1] >>> 0).toString(36);
+const points = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const v = (A[i] * 2000 + 500000.137) | 0; a = Math.imul(a ^ v, 0x01000193); b = Math.imul(b + v, 0x9E3779B1) ^ (b >>> 13); } H[0] = a; H[1] = b; };
+const whole = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const v = A[i]; a = Math.imul(a ^ v, 0x01000193); b = Math.imul(b + v, 0x9E3779B1) ^ (b >>> 13); } H[0] = a; H[1] = b; };
+function* printHouse(meshes, room, R) {
+  const L = [];
+  for (const m of meshes) { const g = m.geometry, mt = m.material; START(); points(m.matrixWorld.elements, 0, 16); whole([mt.color ? mt.color.getHex() : -1, mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0], 0, 2);
+    for (const a of [g.attributes.position, g.attributes.color, g.index]) { whole([a ? a.count : -1], 0, 1); if (!a) continue; const A = a.isInterleavedBufferAttribute ? a.data.array : a.array, go = A instanceof Float32Array ? points : whole, n = A.length; for (let i = 0; i < n; i += 65536) { go(A, i, Math.min(n, i + 65536)); yield 1; } }
+    L.push(SAID()); }
+  const F = [], W = Math.ceil(R.x1 - R.x0); for (const k in R) F.push(R[k]); for (let z = R.z0 + 0.5; z < R.z1; z++) { for (let i = 0; i < W; i++) { const x = R.x0 + 0.5 + i; F.push(room.floorAt ? room.floorAt(x, z) || 0 : 0, room.indoors && room.indoors(x, z) ? 1 : 0); } yield 1; } START(); points(F, 0, F.length); L.push(SAID());
+  START(); const all = L.sort().join(); whole(Array.from(all, c => c.charCodeAt(0)), 0, all.length); return meshes.length + '.' + SAID(); }
 
 export function initDetails(game) {
   if (/[?&]nodetails/.test(location.search)) return null;      // (for comparing: the game without them)
@@ -66,20 +90,23 @@ export function initDetails(game) {
   // slower): the surface map first, then each detail in turn (XM.details.finish() does the lot at once, for the tests)
   const jobs = D.jobs = [], finds = {}, WAIT = {}; let more = false;
   D.kept = (name, make) => { if (!(name in finds)) { finds[name] = make(); more = true; } return finds[name]; };
-  jobs.push(function* () {
+  jobs.push(function* () { const bx = new THREE.Box3();
     // (the map, and what's found by looking over the whole of it, are kept on the device for next time, by exactly how the level is,
     //  and by the files that work them out: they're nearly half the work, and come out the same every time)
-    const meshes = levelMeshes(scene, skip), key = 'fin|map ' + D.place + '|' + printOf(meshes) + '|' + ver('js/xmas/details_core.js', 'js/xmas/details_find.js', `js/levels/${D.place}.js`); yield 1;
+    // (Fling has a garden of its own, so it's a house of its own: kept beside the other one, not in place of it)
+    const meshes = []; for (const q of room.built) { const o = stoodAt(q), g = o.geometry, b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox); bx.copy(b).applyMatrix4(o.matrixWorld); if (bx.max.x > R.x0 && bx.min.x < R.x1 + 0.05 && bx.max.z > R.z0 && bx.min.z < R.z1 + 0.05) meshes.push(o); yield 1; } room.built = null;      // (what's nowhere near it can't be on it: the far corners of the park come in when they come)
+    const which = 'fin|map ' + D.place + (room.flingLane ? ' fling' : ''), key = which + '|' + (yield* printHouse(meshes, room, R)) + '|' + ver('js/xmas/details_core.js', 'js/xmas/details_find.js', `js/levels/${D.place}.js`); yield 1;
     let got; getData(key).then(r => { got = r || null; }, () => { got = null; }); while (got === undefined && !D.now) yield WAIT;
     D.map = new SurfaceMap(room, R, 0.05, got && got.map && got.map.floor); yield 1;
-    const back = !!(got && got.map && D.map.putBack(got.map)); if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(meshes); more = true; }
-    D.keepMap = () => { if (more) keepData(key, 'fin|map ' + D.place, { map: D.map.toKeep(), finds }); more = false; };
+    const back = D.mapKept = !!(got && got.map && D.map.putBack(got.map)); D.mapKey = key; if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(meshes); more = true; }
+    D.keepMap = () => { if (more) keepData(key, which, { map: D.map.toKeep(), finds }); more = false; };
     const bb = new THREE.Box3();
     for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); }      // (the pickups: nothing's put in, on or under them)
     for (const s of [...(room.foodMarks || []), ...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
     for (const it of (game.items && game.items.items) || []) if (it.pos) { const r = Math.max(0.08, (it.radius || 0.06) + 0.03); D.map.markBox(new THREE.Box3(new THREE.Vector3(it.pos.x - r, 0, it.pos.z - r), new THREE.Vector3(it.pos.x + r, 0, it.pos.z + r)), true); }      // (the food, likewise)
     if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
     for (const [, [x, , z, ry, w, d]] of Object.entries(D.homes)) D.map.mark(x, z, w, d, ry);      // (kept for what lives there)
+    { const q = { sandybay: [8.974, -0.29], tewkes: [-1.12, -5.606] }[D.place]; if (q && game.modeId !== 'fling') D.map.mark(q[0], q[1], 0.34, 0.34, 0, 2); }      // (the party button's bit of wall: extras/party.js AT)
     // the level's keep-clear boxes (a fly screen, a doorway, inside the fridges): nothing on the floor there, nothing hung there
     for (const b of (room.anchors && room.anchors.noDetail) || []) { const q = b.min && b.max ? { x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z } : b; if (!isFinite(q.x0) || !isFinite(q.x1)) continue;
       for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } }
@@ -93,8 +120,11 @@ export function initDetails(game) {
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
-    jobs.push(function* () { yield* D.statics.steps(); D.atlas.finish(); D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
+    // (the sheet everything printed is on goes to the chip first, a strip a picture: it's 16 MB. What's printed isn't seen till it's all there, as before, and what never moves goes in after it)
+    jobs.push(function* () { yield* D.sheet(); yield* D.statics.steps(); yield 1; D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
+  D.sheet = function* () { const A = D.atlas, R = game.renderer; A.finish(); if (D.now || !R) return; let go = null, sent = false; inStrips(R, A.tex, () => new Promise(r => { go = r; }), 1).then(() => { sent = true; }, () => { sent = true; });
+    for (yield WAIT; !sent; yield WAIT) { if (D.now) A.tex.needsUpdate = true; if (go) { const r = go; go = null; r(); } if (D.now) return; } };
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
   D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
   D.wind = { x: 0.35, z: -0.15 };
@@ -117,7 +147,7 @@ export function initDetails(game) {
       if (progress) try { progress(1); } catch (e) {} },
     workMs: () => D.workMs, build: (ms) => !D.done && work(ms),      // (a slice of building and nothing else: before you're in the house: main.js)
     update(dt) {
-      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do)
+      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
       if ((chk -= dt) <= 0) { chk = 0.25; for (const u of D.ups) if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r;

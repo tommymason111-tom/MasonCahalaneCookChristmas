@@ -18,6 +18,7 @@ import { step } from '../pace.js';
 import { Kit, brickTex, windyMerge, windyFlush } from './kit.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
+import { mould } from './frame.js';
 import { photoSlot } from '../portraits.js';
 import * as TX from './tewkes_tex.js';
 import { surf, mat as surfMat, matFor, PAINTED, paintMark } from '../surfaces.js';      // (floors, walls and roofs close up: its name, how many metres one drawn picture covers, the drawn one if it hasn't come)
@@ -131,8 +132,9 @@ export async function buildTewkesRoad(scene, sel = {}) {
   function photo(axis, f, dir, a, y, w, h, who, bg, caption, frameCol = 0x2a1a10) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const ry = axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2);
-    if (axis === 'x') { k.box(w + 0.08, h + 0.08, 0.025, a, y, f + dir * 0.0125, frameCol); k.box(w + 0.01, h + 0.01, 0.004, a, y, f + dir * 0.027, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [a, y, f + dir * 0.036], [0, ry, 0], { tex: sl.tex }); }
-    else { k.box(0.025, h + 0.08, w + 0.08, f + dir * 0.0125, y, a, frameCol); k.box(0.004, h + 0.01, w + 0.01, f + dir * 0.027, y, a, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [f + dir * 0.036, y, a], [0, ry, 0], { tex: sl.tex }); }
+    mould(k, axis, f, a, y, dir, { W: w + 0.08, H: h + 0.08, w: w - 0.04, h: h - 0.04, z: 0.036, col: frameCol });
+    if (axis === 'x') { k.label('photo', w - 0.04, h - 0.04, [a, y, f + dir * 0.036], [0, ry, 0], { tex: sl.tex }); }
+    else { k.label('photo', w - 0.04, h - 0.04, [f + dir * 0.036, y, a], [0, ry, 0], { tex: sl.tex }); }
   }
   // a standing photo frame on a surface
   function standPhoto(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) { return loose('picture', 'photo: ' + caption, 0.4, () => standPhoto0(x, y, z, ry, w, h, who, bg, caption, frameCol)); }
@@ -343,7 +345,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   room.dinner = { seats: RM.dinnerSeats.map(s => ({ x: s.x, z: s.z, yaw: s.yaw, h: s.h })), table: { ...RM.table } };
   room.kitchen = RM.kitchen;
-  room.stash = RM.stash; room.tree = { x: RM.tree.x, z: RM.tree.z }; room.drinks = RM.drinks;
+  room.stash = RM.stash; room.coats = RM.coats; room.tree = { x: RM.tree.x, z: RM.tree.z }; room.drinks = RM.drinks;
   room.lawn = { ...LAWN }; room.gardenStart = { x: (LAWN.x0 + LAWN.x1) / 2, z: -11.0, yaw: 0 };
   if (FLING) { const zm = (LAWN.z0 + LAWN.z1) / 2; room.flingLane = { x0: LAWN.x0 + 0.3, z0: zm, x1: FLANE.x1 - 0.4, z1: zm, w: 2.9 }; room.lawn = { x0: LAWN.x0, x1: FLANE.x1, z0: FLANE.z0, z1: FLANE.z1 }; room.flingLawn = { ...room.lawn }; }
   room.familyPhotos = photos;
@@ -364,7 +366,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   { const world = new THREE.Group(); world.scale.set(SC, 1, SC); world.userData.still = true; for (const o of [...scene.children]) if (o !== skyRig) world.add(o); scene.add(world); world.updateMatrixWorld(true);
     const done = new Set(), sp = (o) => { if (!o || done.has(o)) return; done.add(o); if (typeof o.x === 'number') o.x *= SC; if (typeof o.z === 'number') o.z *= SC; for (const kk of ['x0', 'x1', 'z0', 'z1']) if (typeof o[kk] === 'number') o[kk] *= SC; };
     for (const b of room.blockers) sp(b); for (const c of room.colliders) { sp(c.min); sp(c.max); } for (const st of room.seats) sp(st); for (const v of room.spawns) sp(v); for (const f of room.fixedSpawns || []) sp(f.pos);
-    sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); sp(room.tree); sp(room.drinks); sp(room.gate); sp(room.flingLane); sp(room.flingLawn);
+    sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); for (const c of room.coats || []) sp(c); sp(room.tree); sp(room.drinks); sp(room.gate); sp(room.flingLane); sp(room.flingLawn);
     for (const z of Object.values(room.zones)) sp(z); for (const r of room.roamArea) sp(r); for (const a of room.activities) sp(a);
     sp(room.quiz.host); room.quiz.seats.forEach(sp); room.quiz.stand.forEach(sp); sp(room.quiz.tv); room.quiz.tv.w *= SC;
     room.dinner.seats.forEach(sp); sp(room.dinner.table); room.dinner.table.w *= SC; room.dinner.table.d *= SC;
@@ -411,6 +413,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     // places the little details must leave alone: the back door's fly screen and the front door (world coordinates)
     A.noDetail = [[D.back.a0 - 0.1, D.back.a1 + 0.1, ZN - 0.35, ZN + 0.35], [D.front.a0 - 0.1, D.front.a1 + 0.1, ZF - 0.35, ZF + 0.35]].map(([x0, x1, z0, z1]) => ({ x0: x0 * SC, x1: x1 * SC, z0: z0 * SC, z1: z1 * SC, y0: 0, y1: 2.2, why: 'a doorway' }));
     for (const b of RM.noDetail || []) A.noDetail.push({ x0: b.x0 * SC, x1: b.x1 * SC, z0: b.z0 * SC, z1: b.z1 * SC, y0: b.y0, y1: b.y1, why: b.y1 - b.y0 < 0.5 ? 'the sideboard (the memorial photos)' : 'inside a fridge (it has real things in it)' });
+    if (ct) { const cx = (ct.x0 + ct.x1) / 2 * SC, cz = (ct.z0 + ct.z1) / 2 * SC; A.pie = { cx: cx - 0.01, cz: cz + 0.13, y: ct.y, nx: cx - 0.02, nz: cz - 0.04, ry: 0.3 }; A.noDetail.push({ x0: cx - 0.1, x1: cx + 0.08, z0: cz - 0.09, z1: cz + 0.22, y0: ct.y - 0.02, y1: ct.y + 0.25, why: 'the mince pie nobody\'s to eat' }); }      // (extras/mincepie.js)
     A.kettle = RM.kettleMesh ? looseList.find(e => e.mesh === RM.kettleMesh) || null : null; }
   await step();
   for (const e of looseList) if (/^(Max|Archie|Grandad)$/.test(e.name)) e.keepsake = true;      // (the memorial frames: PLACE, never thrown; they go back home)

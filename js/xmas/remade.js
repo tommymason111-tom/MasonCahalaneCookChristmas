@@ -92,4 +92,4 @@ export async function dressHouse(room, place) {
   return out;
 }
 // where one needs telling (found by looking at every one of them in both houses): ry (which way it faces), dx, dy, dz (moved over), k (smaller), lie (on its back)
-const WHERE = { sandybay: { 'a garden fork': { dx: 0.24 } }, tewkes: {} };
+const WHERE = { sandybay: { 'a garden fork': { dx: 0.24 } }, tewkes: { "Grandad's desk lamp": { ry: Math.PI } } };

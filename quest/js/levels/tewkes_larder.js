@@ -37,6 +37,12 @@ export function worktopHole(k, tex, w, h, d, x, y, z, tile, hx, hz, rx, rz, base
   const b = new THREE.BoxGeometry(w, h, d), bu = b.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]]; for (let q = 0; q < 6; q++) for (let i = 0; i < 4; i++) bu.setXY(q * 4 + i, bu.getX(q * 4 + i) * dims[q][0] / tile, bu.getY(q * 4 + i) * dims[q][1] / tile);
   b.setIndex([...b.index.array].filter((_, i) => i < 12 || i >= 24)); b.clearGroups();      // (its top and bottom off)
   const m = k.texBox(0.01, 0.01, 0.01, x, y, z, tex, { tile }); m.geometry.dispose(); m.geometry = mergeGeometries([f, b], false); f.dispose(); b.dispose(); if (k.boxRec) k.boxRec.pop();
-  const C = (x0, x1, y0, y1, z0, z1) => k.colliders.push({ min: new THREE.Vector3(x0, y0, z0), max: new THREE.Vector3(x1, y1, z1) }), x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, y0 = y - h / 2, y1 = y + h / 2, qx = rx * 0.86, qz = rz * 0.86;
-  C(x0, hx - qx, y0, y1, z0, z1); C(hx + qx, x1, y0, y1, z0, z1); C(hx - qx, hx + qx, y0, y1, z0, hz - qz); C(hx - qx, hx + qx, y0, y1, hz + qz, z1); C(hx - qx, hx + qx, base - 0.04, base, hz - qz, hz + qz); return m;
+  const C = (x0, x1, y0, y1, z0, z1) => k.colliders.push({ min: new THREE.Vector3(x0, y0, z0), max: new THREE.Vector3(x1, y1, z1) }), x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, y0 = y - h / 2, y1 = y + h / 2;
+  // (the bowl's sides are steps too narrow for anything to stop on, round the oval: what's dropped on the slope rolls down to the bottom. Straight
+  //  sides left small things on the slope with nothing drawn flat under them, so they were taken for stuck and let fall through the sink)
+  const N = 7, S = [0.96, 0.90, 0.84, 0.78, 0.72], dz = 2 * rz * S[0] / N, lip = (o, z) => { const t = z / (rz * o); return t * t < 1 ? rx * o * Math.sqrt(1 - t * t) : 0; };
+  C(x0, x1, y0, y1, z0, hz - rz * S[0]); C(x0, x1, y0, y1, hz + rz * S[0], z1); C(hx - rx, hx + rx, base - 0.1, base, hz - rz, hz + rz);
+  for (let i = 0; i < N; i++) { const za = -rz * S[0] + i * dz, zb = za + dz, zm = (za + zb) / 2, L0 = lip(S[0], zm); C(x0, hx - L0, y0, y1, hz + za, hz + zb); C(hx + L0, x1, y0, y1, hz + za, hz + zb);
+    for (let j = 1; j < S.length; j++) { const l = lip(S[j], zm), yt = base + (y1 - base) * (1 - j / S.length); if (l > 0) { C(hx - rx, hx - l, base - 0.04, yt, hz + za, hz + zb); C(hx + l, hx + rx, base - 0.04, yt, hz + za, hz + zb); } else { C(hx - rx, hx + rx, base - 0.04, yt, hz + za, hz + zb); } } }
+  return m;
 }

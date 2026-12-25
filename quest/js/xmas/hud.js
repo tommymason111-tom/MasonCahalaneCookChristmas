@@ -1,8 +1,13 @@
 // The on-screen bits (phones, tablets, computers): the objective line, Nan's hangry meter, toasts, the pause
 // menu and the end screen. In the headset the same things are shown on the TV and on floating panels instead.
 
+import { openBook, count } from './book.js';
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// (a mouse and a keyboard, not a finger: the words say click, and the buttons show their keys. Not a headset's browser: it points like a mouse but has no keys)
+export const KEYS = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches && !/OculusBrowser|Quest/i.test(navigator.userAgent);
+export const mine = (t) => KEYS && t ? String(t).replace(/\bTap\b/g, 'Click').replace(/\btap\b/g, 'click').replace(/\btapping\b/g, 'clicking') : t;
 
 export class Hud {
   constructor({ me, mode, onPause }) {
@@ -24,6 +29,7 @@ export class Hud {
         <button class="row on" data-p="music"><span class="lbl">🎵 Carols</span><span class="sw"></span></button>
         <button class="row on" data-p="mute"><span class="lbl">🔈 Sound</span><span class="sw"></span></button>
         <button class="row on" data-p="headbob"><span class="lbl">🚶 Head bob</span><span class="sw"></span></button>
+        <button data-p="book">📖 Book of surprises <em></em></button>
         <div class="two"><button data-p="restart">↻ Restart</button><button data-p="menu">🏠 Menu</button></div></div></div>
       <div id="hud-result" hidden><div class="rs"><div class="pm-ico">🏆</div><h1 id="rs-title"></h1><div id="rs-lines"></div><div class="rs-b"><button class="primary" data-r="again">↻ Play again</button><button data-r="menu">🏠 Main menu</button></div></div></div>`;
     document.body.appendChild(root);
@@ -33,7 +39,7 @@ export class Hud {
   show(on) { this.root.classList.toggle('on', on); }
   dispose() { clearTimeout(this._tt); this.root.remove(); document.body.classList.remove('hangry-on', 'paused', 'ui-fling'); }
   setMode(mode) { $('#hud-hangry').hidden = mode !== 'hangry'; document.body.classList.toggle('hangry-on', mode === 'hangry'); $('#hud-board').hidden = true; }
-  objective(t) { const o = $('#hud-obj'); if (o.textContent !== t) o.textContent = t; if (this.vr) this.vr.doing(t); }      // (vr: the headset's cards, when you're in it: vrhouse.js)
+  objective(t) { t = mine(t); const o = $('#hud-obj'); if (o.textContent !== t) o.textContent = t; if (this.vr) this.vr.doing(t); }      // (vr: the headset's cards, when you're in it: vrhouse.js)
   hangry(v, want) { $('#hangry-fill').style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + '%';
     const lvl = v > 0.75 ? 2 : v > 0.45 ? 1 : 0;
     if (lvl !== this._lvl) { this._lvl = lvl; const h = $('#hud-hangry'); h.classList.toggle('red', lvl === 2); h.classList.toggle('warm', lvl === 1); $('#hangry-lvl').textContent = ['HAPPY', 'PECKISH', 'HANGRY!'][lvl]; }
@@ -49,22 +55,32 @@ export class Hud {
   board(rows) { const b = $('#hud-board'); b.hidden = !rows.length; if (!rows.length) return;
     const html = '<div class="bt">📏 FURTHEST</div>' + rows.slice(0, 3).map((r, i) => `<div class="br"><b>${['🥇', '🥈', '🥉'][i]}</b><span>${esc(r.name)}</span><em>${r.foul ? 'NO THROW' : r.d.toFixed(1) + ' m'}</em></div>`).join('');
     if (b.innerHTML !== html) b.innerHTML = html; }
+  // how something's done: on your left wrist in the headset (wrist.js), so it's never in front of what you're doing; a few words on the screen otherwise. o: { title, line, small, flat: how it's put on a screen }
+  tip(id, o, secs = 5) { const b = this.vr && this.vr.band; if (b) { let l = o.line, s = o.small; if (!s && l.length > 34) { const m = /^(.{8,}?)(?:[.:] | \(|, (?=and |then ))(.+)$/.exec(l); if (m) { l = m[1]; s = m[2].replace(/\)$/, '').replace(/^./, c => c.toUpperCase()); } } b.show(id, { title: o.title, line: l, small: s, pic: o.pic, secs: Math.max(20, secs * 3) }); } else if (!this.vr) this.toast(o.flat || o.line, secs); }
   toast(text, secs = 3) { if (this.vr) { this.vr.say(text, secs); return; }      // (in the headset the page can't be seen: and measuring it stops everything for a moment)
-    const t = $('#hud-toast'); t.textContent = text; t.classList.add('on'); this.placeToast(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
+    const t = $('#hud-toast'); t.textContent = mine(text); t.classList.add('on'); this.placeToast(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
   // toasts never cover a HUD panel: below the lowest panel they'd overlap (the objective, Nan's meter, the board)
-  placeToast() { const t = $('#hud-toast'); if (!t.classList.contains('on')) return; t.style.top = ''; const r0 = t.getBoundingClientRect(); let top = r0.top;
-    for (const el of [$('#hud-top'), $('#hud-hangry'), $('#hud-board')]) { if (!el || el.hidden || !el.offsetParent) continue; const r = el.getBoundingClientRect(); if (r.height && r.left < r0.right && r.right > r0.left && r.bottom + 8 > top && r.top < top + r0.height) top = r.bottom + 8; }
+  placeToast() { const t = $('#hud-toast'); if (t.classList.contains('on')) this.clearOf(t, $('#xpop.on')); }
+  // (t moved down below any of them it'd be over. also: one more to keep clear of: a toast goes under a surprise's pop-up, extras/popup.js)
+  clearOf(t, also) { t.style.top = ''; const r0 = t.getBoundingClientRect(); let top = r0.top;
+    for (const el of [$('#hud-top'), $('#hud-hangry'), $('#hud-board'), $('#nh-gps'), $('#nh-want.on'), $('#nh-dzb'), $('#satnav'), $('#hint.on'), also]) { if (!el || el.hidden || !el.getClientRects().length) continue; const r = el.getBoundingClientRect(); if (r.height && r.left < r0.right && r.right > r0.left && r.bottom + 8 > top && r.top < top + r0.height) top = r.bottom + 8; }
     if (top !== r0.top) t.style.top = Math.round(top) + 'px'; }
+  // the lowest edge of the words along the top, as the view counts it (1 the top, -1 the bottom): the big words in the world keep under it (fx.js). null in the headset.
+  // (measured at most every third of a second: only when a word pops up)
+  under() { if (document.body.classList.contains('in-vr') || !this.root.offsetParent && !this.root.classList.contains('on')) return null; const now = performance.now(); if (now - (this._ut || -1e9) < 300) return this._u; this._ut = now; let y = 0;
+    for (const el of [$('#hud-top'), $('#hud-hangry'), $('#nh-gps'), $('#nh-dzb'), $('#nh-want.on')]) { if (!el || el.hidden || !el.offsetParent) continue; const r = el.getBoundingClientRect(); if (r.height && r.right > innerWidth * 0.4) y = Math.max(y, r.bottom); }
+    return this._u = 1 - 2 * Math.min(y + 6, innerHeight * 0.45) / innerHeight; }
   // Fling's speed bar (null hides it); hot: right at the line
   meter(f, hot = false) { const m = $('#hud-meter'), on = f != null; if (m.hidden === on) m.hidden = !on; if (!on) return; $('#hud-meter-fill').style.width = Math.round(f * 100) + '%'; if (m.classList.contains('hot') !== hot) m.classList.toggle('hot', hot); }
   pause(on, act) {
     const m = $('#hud-pausemenu'); m.hidden = !on; if (!on) return;
     const mb = m.querySelector('[data-p="music"]'); if (mb && act.musicOn) mb.classList.toggle('on', !!act.musicOn());
     const sb = m.querySelector('[data-p="mute"]'); sb.classList.toggle('on', !this.muted); sb.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound';
+    { const c = count(); m.querySelector('[data-p="book"] em').textContent = `${c.n} of ${c.all}`; }
     if (act.where) $('#pm-sub').textContent = act.where();
     const hb = m.querySelector('[data-p="headbob"]'); if (hb) { hb.hidden = !act.headBob; if (act.headBob) hb.classList.toggle('on', !!act.headBob()); }      // (the view's gentle bob and sway as you walk: off for comfort)
     m.onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const k = b.dataset.p;
-      if (k === 'resume') $('#hud-pause').click(); else if (k === 'headbob') { if (act.headBob) b.classList.toggle('on', !!act.headBob(!act.headBob())); } else if (k === 'music') { b.classList.toggle('on', !!act.music()); } else if (k === 'mute') { this.muted = !this.muted; act.mute(this.muted); b.classList.toggle('on', !this.muted); b.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound'; } else act[k](); };
+      if (k === 'resume') $('#hud-pause').click(); else if (k === 'book') openBook(); else if (k === 'headbob') { if (act.headBob) b.classList.toggle('on', !!act.headBob(!act.headBob())); } else if (k === 'music') { b.classList.toggle('on', !!act.music()); } else if (k === 'mute') { this.muted = !this.muted; act.mute(this.muted); b.classList.toggle('on', !this.muted); b.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound'; } else act[k](); };
   }
   result(title, lines, act) {
     const r = $('#hud-result'); r.hidden = false; $('#rs-title').textContent = title;
@@ -76,5 +92,6 @@ export class Hud {
     $('#rs-lines').innerHTML = lines.map(l => `<div class="rl">${esc(l)}</div>`).join('');
     r.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) act[b.dataset.r](); };
   }
-  update() { if (this._tt) this.placeToast(); }
+  // (looked at eight times a second, not every picture: measuring the page makes the browser lay it all out again there and then)
+  update() { if (!this._tt) return; const now = performance.now(); if (now - (this._pt || 0) < 125) return; this._pt = now; this.placeToast(); }
 }

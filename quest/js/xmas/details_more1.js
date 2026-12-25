@@ -214,7 +214,9 @@ export function buildMore1(D, run) {
     b.geo(new THREE.CapsuleGeometry(0.04, 0.14, 4, 10), 0xd8c8e0, [0, 0.04, 0], [0, 0, Math.PI / 2], [1, 1, 0.55]); const R = rng(9); for (let i = 0; i < 40; i++) b.box(0.006, 0.006, 0.002, -0.08 + R() * 0.16, 0.02 + R() * 0.045, 0.024, [0xffffff, 0xf0d0ff, 0xd4af37][i % 3]);
     b.box(0.03, 0.012, 0.006, 0, 0.068, 0.02, 0xd4af37); b.cyl(0.008, 0.008, 0.06, 0.07, 0.008, 0.055, 0xd4af37, 10, [0, 0, Math.PI / 2]); b.cyl(0.006, 0.007, 0.018, 0.108, 0.008, 0.055, 0xc81a3a, 10, [0, 0, Math.PI / 2]);
   });
-  P('M25', "Jimmy's controller and its cable", [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }, (b) => {
+  // (Free Roam: it's one you can pick up, so only its place is kept for it here. extras/cheats.js)
+  if (D.game.modeId === 'roam' && things.has('ps5-pad')) run('M25', "Jimmy's controller", () => { const s = spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; D.game.padAt = s; return true; });
+  else P('M25', "Jimmy's controller and its cable", [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }, (b) => {
     if (b.thing('ps5-pad')) return;
     b.geo(new THREE.CapsuleGeometry(0.03, 0.08, 4, 10), 0x1a1c20, [0, 0.022, 0], [0, 0, Math.PI / 2], [1, 0.55, 1]); for (const s of [-1, 1]) b.geo(new THREE.CapsuleGeometry(0.022, 0.04, 4, 8), 0x1a1c20, [s * 0.05, 0.018, 0.03], [0.4, 0, s * 0.3], [1, 0.55, 1]);
     for (const s of [-1, 1]) b.cyl(0.011, 0.011, 0.012, s * 0.028, 0.04, 0.012, 0x333333, 10); for (const [x, z, c] of [[0.05, -0.006, 0x3ac83a], [0.06, 0.004, 0xc8102e], [0.04, 0.004, 0x2a5ac8], [0.05, 0.014, 0xe8c020]]) b.cyl(0.0045, 0.0045, 0.004, x, 0.036, z, c, 8);

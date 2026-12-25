@@ -103,7 +103,7 @@ export const TUNING = {
   attackInterval: [16, 26],// seconds between broccoli attacks
   broccoliSpeed: 3.0,      // m/s horizontal — slow enough to react, fast enough to sting
   snapTurnDeg: 30,
-  moveSpeed: 2.6,          // smooth locomotion m/s
+  moveSpeed: 3.2,          // smooth locomotion m/s (2.6 till 24 December: the owner wanted walking a bit faster everywhere)
 };
 
 // Room: 5m x 4.5m, ceiling 2.6m (section 39.1). Origin at room centre on the floor.

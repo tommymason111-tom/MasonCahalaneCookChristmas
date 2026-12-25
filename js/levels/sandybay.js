@@ -56,7 +56,7 @@ const MODELS_L = (h) => MODELS[h.model].L;
 import { nissan } from './nissan.js';
 import { L, car, metreUV2 } from './sandybay_resort.js';
 import { openPark } from './park.js';
-import { cloudsOn } from './park_mat.js';
+import * as skypic from '../skypic.js';
 import * as F from './sandybay_furn.js';
 import * as RM from './sandybay_rooms.js';
 import * as KR2 from './sandybay_rooms2.js';
@@ -148,9 +148,9 @@ export async function buildSandyBay(scene, sel = {}) {
   // capture whatever fn builds (vertex-coloured parts, textured bag pieces, labels / meshes added to the scene) and make
   // it one group at `at` (or its own middle): a mesh for the coloured parts, one child per texture (its material set once
   // the level's materials exist), the labels as children
-  function capture(fn, at = null, { drop = false } = {}) {      // (drop: something that moves keeps no colliders or blockers of its own)
-    const gq0 = glassPos.length, c0 = k.colliders.length, bl0 = k.blockers.length, p0 = k.parts.length, ch0 = scene.children.length, w0 = new Map([...W.lists].map(([key, l]) => [key, l.length])), b0 = (k._bulbs || []).length, h0 = k.halos ? k.halos.list.length : 0;
-    fn();
+  function capture(fn, at = null, { drop = false, whole = null } = {}) {      // (drop: something that moves keeps no colliders or blockers of its own. whole: the remade thing that is it, so its size is that one's)
+    const gq0 = glassPos.length, c0 = k.colliders.length, bl0 = k.blockers.length, p0 = k.parts.length, ch0 = scene.children.length, w0 = new Map([...W.lists].map(([key, l]) => [key, l.length])), b0 = (k._bulbs || []).length, h0 = k.halos ? k.halos.list.length : 0, st0 = (k.stood || []).length;
+    fn(); const WH = whole ? (k.stood || []).slice(st0).filter(s => whole.includes(s.id)) : [];
     const vc = k.parts.splice(p0), kids = scene.children.slice(ch0), tex = [];
     if (drop) { k.colliders.splice(c0); k.blockers.splice(bl0); }
     // (its glass too, a pane of its own that moves with it: a glazed door's)
@@ -162,10 +162,10 @@ export async function buildSandyBay(scene, sel = {}) {
     if (hl.length) { const gb = new GlowBatch(false, 0.55, 2.4); gb.list = hl.map(h => h.slice()); const c = new THREE.Vector3(); for (const h of gb.list) c.add(new THREE.Vector3(h[0], h[1], h[2])); c.divideScalar(gb.list.length);
       for (const h of gb.list) { h[0] -= c.x; h[1] -= c.y; h[2] -= c.z; } const m = gb.build(scene); m.position.copy(c); m.frustumCulled = false; m.raycast = () => {}; kids.push(m); }
     for (const [key, l] of W.lists) { const n0 = w0.get(key) || 0; if (l.length > n0) { const sp = l.splice(n0); if (capTag) capTag(sp); tex.push([key, sp]); } }
-    if (!vc.length && !tex.length && !kids.length) return null;
+    if (!vc.length && !tex.length && !kids.length && !WH.length) return null;
     const geo = vc.length ? merge(vc) : new THREE.BufferGeometry(), tgeos = tex.map(([key, l]) => [key, mergeGeometries(l, false)]);
     const box = new THREE.Box3(); for (const g of [geo, ...tgeos.map(t => t[1])]) { if (!g.attributes.position) continue; g.computeBoundingBox(); box.union(g.boundingBox); }
-    for (const c of kids) box.expandByPoint(c.position);
+    for (const c of kids) box.expandByPoint(c.position); for (const s of WH) for (const [g] of thingParts(s.id) || []) { if (!g.boundingBox) g.computeBoundingBox(); box.union(g.boundingBox.clone().applyMatrix4(matrixOf(s))); }
     const c = at ? new THREE.Vector3(...at) : box.getCenter(new THREE.Vector3());
     if (geo.attributes.position) { shift(geo, -c.x, -c.y, -c.z); geo.computeBoundingSphere(); }
     // (a group of plain meshes side by side, none with anything on it: so the draw batching can take every one of them)
@@ -194,7 +194,7 @@ export async function buildSandyBay(scene, sel = {}) {
   // swings back open by itself after a while, so nobody's ever shut in. It's never solid (the family walk through)
   function door(name, hx, hz, turn, fn) { return opener(name, [hx, 0, hz], { axis: 'y', angle: turn, door: true, noSweep: true }, fn); }
   function opener(name, pivot, spec, fn) {
-    const s0 = (k.stood || []).length, r = capture(fn, pivot, { drop: !!spec.door }), sl = (k.stood || []).splice(s0); if (!r) return null;
+    const s0 = (k.stood || []).length, r = capture(fn, pivot, { drop: !!spec.door, whole: spec.whole }), sl = (k.stood || []).splice(s0); if (!r) return null;
     if (sl.length) { const by = new Map(); for (const s of sl) for (const [g, m] of thingParts(s.id) || []) { const M4 = matrixOf(s), q = g.clone().applyMatrix4(M4).translate(-pivot[0], -pivot[1], -pivot[2]); q.userData = {}; if (M4.determinant() < 0) { const i = q.index.array; for (let j = 0; j < i.length; j += 3) [i[j], i[j + 1]] = [i[j + 1], i[j]]; } by.has(m) ? by.get(m).push(q) : by.set(m, [q]); }      // (remade things on it or in it (a handle, a drawer's knives and forks) go with it)
       for (const [m, l] of by) { const g = l.length > 1 ? mergeGeometries(l, false) : l[0]; if (!g) continue; g.computeBoundingSphere(); r.mesh.add(new THREE.Mesh(g, m)); } }
     const d = new GD.Opener(r.mesh, { name, box: r.box.expandByScalar(0.01), handle: r.box.getCenter(new THREE.Vector3()), auto: 40, ...spec });
@@ -258,28 +258,8 @@ export async function buildSandyBay(scene, sel = {}) {
 
   await step();
   // ======================================================== SKY (a low winter sun), the ground
-  const SUN_DIR = OUT.SUN.clone();
   const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
-  // a big winter sky: a soft gradient (blue overhead, a pale estuary haze at the horizon), the low sun's glow
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
-    uniforms: { uZen: { value: new THREE.Color(0.07, 0.25, 0.8) }, uMid: { value: new THREE.Color(0.13, 0.46, 1.35) }, uHor: { value: new THREE.Color(1.45, 1.68, 2.1) }, uLow: { value: new THREE.Color(1.3, 1.5, 1.85) }, uSun: { value: SUN_DIR.clone() } },
-    vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
-    fragmentShader: `uniform vec3 uZen, uMid, uHor, uLow, uSun; varying vec3 vDir;
-      void main() { vec3 d = normalize(vDir); float h = d.y;
-        vec3 col = h > 0.0 ? mix(mix(uHor, uMid, smoothstep(-0.02, 0.24, h)), uZen, smoothstep(0.12, 0.8, h)) : mix(uHor, uLow, smoothstep(0.0, 0.1, -h));
-        float s = max(dot(d, normalize(uSun)), 0.0); col += vec3(1.0, 0.92, 0.78) * (pow(s, 900.0) * 4.0 + pow(s, 40.0) * 0.25 + pow(s, 6.0) * 0.1);
-        gl_FragColor = vec4(col, 1.0);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-    side: THREE.BackSide, depthWrite: false }));
-  await step();
-  sky.renderOrder = -100; sky.frustumCulled = false;
-  skyRig.add(sky);
-  const noClouds = new THREE.DataTexture(new Uint8Array(4), 1, 1); noClouds.colorSpace = THREE.SRGBColorSpace; noClouds.needsUpdate = true;      // (a clear sky till they're here)
-  const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: noClouds, color: new THREE.Color(2.5, 2.5, 2.55), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
-  clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds); cloudsOn(clouds);
-  clouds.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  gl_Position.z = gl_Position.w * 0.99998;'); };      // (behind everything, however far off: they're see-through, so they're drawn after it)
+  const sky = skypic.dome(OUT.TURN); skyRig.add(sky); await step();      // (one picture, the same one as over Tewkes Road, turned till its sun's where ours is: skypic.js)
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
   // the ground: neat vivid lawn all over her plot (past it, it's the park's own: park.js)
   const groundPiece = (x0, z0, x1, z1) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2); W.geo('lawn', metreUV2(g, 2)); };
@@ -662,7 +642,7 @@ export async function buildSandyBay(scene, sel = {}) {
 
   await step();
   // ======================================================== INSIDE (built at floor level, lifted on to the floor)
-  let hostSeat, quizSeats = [], dinnerSeats = [], STASH, COATS = null, TREE, DOGBED, KETTLE, TVINFO, FRIDGE, ISLAND, LARDER, KCOUNTER, flame = null, flameY = 0;
+  let hostSeat, quizSeats = [], dinnerSeats = [], STASH, COATS = null, TREE, DOGBED, KETTLE, TVINFO, FRIDGE, ISLAND, LARDER, KCOUNTER, flame = null;
   const NAMES = ['NAN', 'KAREN', 'PAUL', 'TOMMY', 'CHARLI', 'LISA', 'MICHAEL', 'SOPHIE', 'JIMMY'];
   const TBL = { x: (XK + 0.05 + P1 - 0.06) / 2, z: 1.3, w: 0.95, d: 1.9, h: 0.76 };          // the kitchen table: running front to back (along z), six chairs, three a side
   await lift(FL, async () => {
@@ -1047,14 +1027,15 @@ export async function buildSandyBay(scene, sel = {}) {
     // THE FRIDGE (black American, two doors that open: the freezer on the left, the fridge on the right, lit inside, the
     // Christmas food in it, a few things you can take out); the notes and magnets on its doors
     const FD2 = 0.72, FH = 1.79, FR = { front: LX + FD2 + 0.012 }, fzm = FRZ0 + 0.45, fz0 = FRZ0, fz1 = FRZ0 + 0.9;
-    { const BLK = 0x1c1d1f, IN = 0xeef2f4, xb = LX + 0.02, xf = LX + FD2 - 0.03;
+    const BIGF = has(['sf-fridge-in', 'sf-fridge-door', 'sf-freezer-door']);
+    { const BLK = 0x1c1d1f, IN = 0xeef2f4, xb = LX + 0.02, xf = LX + FD2 - 0.03, RACK = has('sb-doorrack'), SD = RACK ? 0.505 : FD2 - 0.1;      // (the shelves stop short of the racks in the doors)
+      if (BIGF) stand(k, 'sf-fridge-in', LX + FD2 - 0.03, 0, fzm, Math.PI / 2); else {
       k.box(FD2 - 0.03, 0.04, fz1 - fz0, LX + (FD2 - 0.03) / 2, 0.02, fzm, BLK); k.box(FD2 - 0.03, 0.04, fz1 - fz0, LX + (FD2 - 0.03) / 2, FH - 0.02, fzm, BLK);
       for (const z of [fz0 + 0.02, fz1 - 0.02]) k.box(FD2 - 0.03, FH, 0.04, LX + (FD2 - 0.03) / 2, FH / 2, z, BLK);
       k.box(0.02, FH, fz1 - fz0, xb, FH / 2, fzm, IN); k.box(FD2 - 0.05, FH - 0.08, 0.03, LX + (FD2 - 0.05) / 2 + 0.02, FH / 2, fz0 + 0.36, IN);    // the back, the divider
       k.box(0.012, FH - 0.08, 0.03, LX + FD2 - 0.039, FH / 2, fzm, BLK);      // (the upright the two doors shut on: no light down the join)
       k.box(0.006, FH - 0.1, 0.32, xb + 0.012, FH / 2, (fz0 + 0.36 + fz1) / 2, IN); k.box(0.006, FH - 0.1, 0.3, xb + 0.012, FH / 2, (fz0 + fz0 + 0.36) / 2, 0xe2eaf0);
-      const RACK = has('sb-doorrack'), SD = RACK ? 0.505 : FD2 - 0.1;      // (the shelves stop short of the racks in the doors)
-      for (const y of [0.45, 0.85, 1.25]) { k.box(SD, 0.008, 0.48, LX + SD / 2 + 0.03, y, (fz0 + 0.38 + fz1) / 2, 0xdfe9ee); k.box(SD, 0.008, 0.3, LX + SD / 2 + 0.03, y + 0.05, fz0 + 0.19, 0xdfe9ee); if (RACK) { k.box(0.008, 0.016, 0.48, LX + SD + 0.03, y, (fz0 + 0.38 + fz1) / 2, 0xb4c4cc); k.box(0.008, 0.016, 0.3, LX + SD + 0.03, y + 0.05, fz0 + 0.19, 0xb4c4cc); } }
+      for (const y of [0.45, 0.85, 1.25]) { k.box(SD, 0.008, 0.48, LX + SD / 2 + 0.03, y, (fz0 + 0.38 + fz1) / 2, 0xdfe9ee); k.box(SD, 0.008, 0.3, LX + SD / 2 + 0.03, y + 0.05, fz0 + 0.19, 0xdfe9ee); if (RACK) { k.box(0.008, 0.016, 0.48, LX + SD + 0.03, y, (fz0 + 0.38 + fz1) / 2, 0xb4c4cc); k.box(0.008, 0.016, 0.3, LX + SD + 0.03, y + 0.05, fz0 + 0.19, 0xb4c4cc); } } }
       const CRISP = stand(k, 'sb-crisper', LX + (FD2 - 0.12) / 2 + 0.045, 0.062, (fz0 + 0.38 + fz1) / 2, Math.PI / 2, { k: [1.02, 1.04, 1.02] }); if (!CRISP) k.box(FD2 - 0.12, 0.22, 0.46, LX + (FD2 - 0.12) / 2 + 0.04, 0.17, (fz0 + 0.38 + fz1) / 2, 0xd8ecf2); if (!CRISP) k.box(0.012, 0.06, 0.3, LX + FD2 - 0.075, 0.25, (fz0 + 0.38 + fz1) / 2, 0xb8d0d8); if (!CRISP) for (let i = 0; i < 5; i++) k.parts.push(part(sph(0.04, 8, 6), [0x3a8a2a, 0xd84a2a, 0xe8c838, 0x3a8a2a, 0xe86a2a][i], [LX + 0.25 + (i % 3) * 0.12, 0.22, fz0 + 0.5 + Math.floor(i / 3) * 0.15]));       // the salad drawer
       k.lamp(xb + 0.15, FH - 0.12, (fz0 + 0.38 + fz1) / 2, 0xeef6ff, 0.04, true); k.lamp(xb + 0.15, FH - 0.12, fz0 + 0.18, 0xeef6ff, 0.03, true);
       // what's in it: the trifle, the cheese board, the cream, the leftovers; frozen peas and ice cream in the freezer
@@ -1082,12 +1063,12 @@ export async function buildSandyBay(scene, sel = {}) {
       k.blockers.push({ x0: LX, x1: LX + FD2, z0: fz0, z1: fz1, y1: FH }); }
     await step();
     // the doors: the freezer's (left, hinged at its far edge) and the fridge's (right, with the notes and magnets)
-    const fx = FR.front, R2 = Math.PI / 2, doorSlab = (z0, z1) => { k.box(0.06, FH - 0.04, z1 - z0 - 0.006, LX + FD2 - 0.0, FH / 2, (z0 + z1) / 2, 0x1c1d1f); k.box(0.004, FH - 0.08, z1 - z0 - 0.04, LX + FD2 + 0.032, FH / 2, (z0 + z1) / 2, 0x26282a); };
+    const fx = FR.front, R2 = Math.PI / 2, doorSlab = (z0, z1) => { if (BIGF) return stand(k, z0 < fzm - 0.1 ? 'sf-freezer-door' : 'sf-fridge-door', LX + FD2, 0, (z0 + z1) / 2, Math.PI / 2); k.box(0.06, FH - 0.04, z1 - z0 - 0.006, LX + FD2 - 0.0, FH / 2, (z0 + z1) / 2, 0x1c1d1f); k.box(0.004, FH - 0.08, z1 - z0 - 0.04, LX + FD2 + 0.032, FH / 2, (z0 + z1) / 2, 0x26282a); };
     // (the racks inside each door, and what's in them: [which, rack, along])
     const rack = (z, w, L) => { if (!stand(k, 'sb-doorrack', LX + FD2 - 0.0305, 0.33, z, -R2, { k: [w, 1, 1] })) return; for (const [id, r, u, a, up] of L) { const y = 0.33 + [0.036, 0.406, 0.756, 1.076][r], x = LX + FD2 - 0.031 - 0.063; if (up) stand(k, id, x + a, y + up, z + u, -R2, { turn: [R2, 0, 0] }); else stand(k, id, x, y, z + u, -R2 + (id === 'sb-butter' ? 0 : u * 2)); } };      // (up: a flat box or bag stood on its edge, its front to you, that far up to its middle; a: how far back in the rack)
     const frD = [];
-    frD.push(opener("the freezer's door", [LX + FD2, 0, fz0], { axis: 'y', angle: 1.8 }, () => { doorSlab(fz0, fzm); rack(fz0 + 0.1925, 0.76, [['sb-frozen-roasties', 0, 0.0, 0.058, 0.081], ['sb-frozen-peas', 0, 0.012, 0.014, 0.071], ['sb-fishfingers', 1, 0.006, 0.05, 0.061], ['sb-fishfingers', 1, -0.014, 0.006, 0.061], ['sb-frozen-peas', 2, 0.006, 0.026, 0.071], ['sb-frozen-roasties', 3, 0.0, 0.056, 0.081], ['sb-fishfingers', 3, 0.01, -0.002, 0.061]]); k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm - 0.05, 0x7a7d80); k.box(0.012, 0.3, 0.2, fx + 0.02, 1.15, fz0 + 0.2, 0x2c2e30); k.box(0.012, 0.02, 0.14, fx + 0.024, 1.32, fz0 + 0.2, 0x58c8ff); })); await step();
-    frD.push(opener("the fridge's door", [LX + FD2, 0, fz1], { axis: 'y', angle: -1.8 }, () => { doorSlab(fzm, fz1); rack(fz1 - 0.24, 1, [['sb-sauce', 0, -0.12], ['sb-sauce', 0, -0.045], ['coke', 0, 0.04], ['coke', 0, 0.115], ['sb-jam', 1, -0.13], ['sb-jam', 1, -0.05], ['sb-cream', 1, 0.035], ['sb-cream', 1, 0.12], ['sb-custard', 2, -0.1], ['sb-jam', 2, 0.0], ['sb-butter', 3, 0.09], ['sb-butter', 3, -0.08]]); k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm + 0.05, 0x7a7d80);
+    frD.push(opener("the freezer's door", [LX + FD2, 0, fz0], { axis: 'y', angle: 1.8, whole: ['sf-freezer-door'] }, () => { doorSlab(fz0, fzm); rack(fz0 + 0.1925, 0.76, [['sb-frozen-roasties', 0, 0.0, 0.058, 0.081], ['sb-frozen-peas', 0, 0.012, 0.014, 0.071], ['sb-fishfingers', 1, 0.006, 0.05, 0.061], ['sb-fishfingers', 1, -0.014, 0.006, 0.061], ['sb-frozen-peas', 2, 0.006, 0.026, 0.071], ['sb-frozen-roasties', 3, 0.0, 0.056, 0.081], ['sb-fishfingers', 3, 0.01, -0.002, 0.061]]); if (BIGF) return; k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm - 0.05, 0x7a7d80); k.box(0.012, 0.3, 0.2, fx + 0.02, 1.15, fz0 + 0.2, 0x2c2e30); k.box(0.012, 0.02, 0.14, fx + 0.024, 1.32, fz0 + 0.2, 0x58c8ff); })); await step();
+    frD.push(opener("the fridge's door", [LX + FD2, 0, fz1], { axis: 'y', angle: -1.8, whole: ['sf-fridge-door'] }, () => { doorSlab(fzm, fz1); rack(fz1 - 0.24, 1, [['sb-sauce', 0, -0.12], ['sb-sauce', 0, -0.045], ['coke', 0, 0.04], ['coke', 0, 0.115], ['sb-jam', 1, -0.13], ['sb-jam', 1, -0.05], ['sb-cream', 1, 0.035], ['sb-cream', 1, 0.12], ['sb-custard', 2, -0.1], ['sb-jam', 2, 0.0], ['sb-butter', 3, 0.09], ['sb-butter', 3, -0.08]]); if (!BIGF) k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm + 0.05, 0x7a7d80);
       note('DINNER AT 2. NAN GETS HANGRY AT 2:01', 0.38, 0.2, fx, 1.6, fzm + 0.24, R2, '#fff3c0', '#c8102e', 40, '#c8102e');
       note("SOPHIE: BOXING DAY BRUNCH WITH THE GIRLS, 11AM (BOTTOMLESS. OBVIOUSLY.)", 0.36, 0.15, fx, 1.35, fzm + 0.244, R2, '#e0f0ff', '#1a3a8a', 30);
       note("TOMMY: NO 'SYNERGY' AT THE DINNER TABLE", 0.34, 0.12, fx, 1.05, fzm + 0.24, R2, '#ffe6f0', '#6a1a4a', 30);
@@ -1098,7 +1079,7 @@ export async function buildSandyBay(scene, sel = {}) {
     FRIDGE = { x: fx + 0.35, z: fzm };
     // (no loose magnets on this door: some were over the freezer's half, and hung in the air when this one opened)
     // (its front: the two doors' faces, facing +x; magnets put on it should ride on the doors: doors[0] the freezer's, doors[1] the fridge's)
-    AN.fridgeFront = aP({ x: LX + FD2 + 0.03, cx: LX + FD2 + 0.03, cy: FH / 2, cz: fzm, z0: fz0, z1: fz1, y0: 0.08, y1: FH - 0.04, w: fz1 - fz0, h: FH - 0.12, nx: 1, nz: 0, ux: 0, uz: 1, doors: frD.filter(Boolean).map(d => d.group) });
+    AN.fridgeFront = aP({ x: LX + FD2 + 0.03, cx: LX + FD2 + 0.03, cy: FH / 2, cz: fzm, z0: fz0, z1: fz1, y0: 0.08, y1: FH - 0.04, w: fz1 - fz0, h: FH - 0.12, nx: 1, nz: 0, ux: 0, uz: 1, ice: { u0: -0.325, u1: -0.125, y0: 0.93, y1: 1.24 }, doors: frD.filter(Boolean).map(d => d.group) });
     F.downlight(k, (XC0 + XC1) / 2, IH, LAR.z1 + 0.6); F.downlight(k, (XC0 + XC1) / 2, IH, FRZ0 + 0.45);
     await step();
     // THE ISLAND: dark woodgrain, LANDSCAPE (its length along x, parallel to the back wall) between the fridge and the oven
@@ -1340,8 +1321,6 @@ export async function buildSandyBay(scene, sel = {}) {
     { const fw = (FRD.z1 - FRD.z0) / 2 - 0.0005, o = { t: 0.045, back: 0.05, y: 1.05, hinges: [0.22, 1.0, 1.82] }; RM.plateSet(door('the French doors', HX1 + 0.06, FRD.z0, -Math.PI, () => F.openDoor(k, HX1 + 0.06, FRD.z0, false, -1, (FRD.z1 - FRD.z0) / 2 - 0.0005, { glazed: glassQuad, h: 2.075 })), -Math.PI / 2, fw, -1, o); RM.plateSet(door('the French doors', HX1 + 0.06, FRD.z1, Math.PI, () => F.openDoor(k, HX1 + 0.06, FRD.z1, false, 1, (FRD.z1 - FRD.z0) / 2 - 0.0005, { glazed: glassQuad, h: 2.075 })), Math.PI / 2, fw, 1, o); }   // (shut, they meet in the middle and reach up behind the frame's head: no slit of sky)
   });
   await step();
-  // the fire's flames flicker
-  flameY = flame ? flame.position.y : 0;
 
   // ======================================================== build it
   { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(glassPos, 3)); g.computeVertexNormals();
@@ -1409,11 +1388,9 @@ export async function buildSandyBay(scene, sel = {}) {
   Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 2, far: 80 }); sun.shadow.camera.updateProjectionMatrix();
   await step();
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
-  scene.traverse(o => { if (o.isMesh && o !== sky && o !== clouds) { const bigFlat = o.userData.bag && /^(lawn|tarmac|paving|slab|turf|sand|pool|coping|carpet|vinyl|tng|marble|rugL|herring|plank|bfloor|rugS)/.test(o.userData.bag); o.castShadow = !o.material.transparent && !o.isInstancedMesh && !bigFlat; o.receiveShadow = true; } });
-  scene.fog = new THREE.Fog(0xe4ebf2, 260, 9000);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
-  { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunGlowTex(), color: 0xfff0d8, transparent: true, depthWrite: false, fog: false }));
-    sp.position.copy(SUN_DIR).multiplyScalar(28); sp.scale.setScalar(9); sp.renderOrder = -97; sp.frustumCulled = false; skyRig.add(sp);
-    room.skyRefs = { sky, sunSprite: sp, clouds }; }
+  scene.traverse(o => { if (o.isMesh && o !== sky) { const bigFlat = o.userData.bag && /^(lawn|tarmac|paving|slab|turf|sand|pool|coping|carpet|vinyl|tng|marble|rugL|herring|plank|bfloor|rugS)/.test(o.userData.bag); o.castShadow = !o.material.transparent && !o.isInstancedMesh && !bigFlat; o.receiveShadow = true; } });
+  scene.fog = new THREE.Fog(skypic.HAZE, 260, 9000);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
+  room.skyRefs = { sky, clouds: sky };
   // raised floors: the home, the L of decking, the decking stairs, the deck's back stairs, the back door's steps
   const inHome = (x, z) => x > HX0 && x < HX1 && z > HZ0 && z < HZ1;
   scene.userData.home = [HX0 - 0.3, HX1 + 0.3, HZ0 - 0.3, HZ1 + 0.3];      // (her walls: from far off, what's behind them is worked out on a chart of just the house: occlude.js)
@@ -1438,8 +1415,8 @@ export async function buildSandyBay(scene, sel = {}) {
     for (const d of roomDoors) { if (d.target !== 1 || d.openFor < 1.5) continue; _db.setFromObject(d.group).getCenter(_dc); const cx = _dc.x, cz = _dc.z;      // (where the shut leaf is: its handle point isn't in the room's frame for these)
       if ((X.cast || []).some(c => { const r = c.rag && c.rag.root; return r && !c.down && (r.x - cx) ** 2 + (r.z - cz) ** 2 < 1.0; })) { d.close(); continue; }
       const p = X.player && X.player.rig && X.player.rig.position; if (p && (p.x - cx) ** 2 + (p.z - cz) ** 2 < 0.3) d.close(); } };
-  room.park = bay; room.places = bay.places; room.outer = bay.outer; room.sharpen = (r, o) => bay.sharpen(r, { ...o, indoors: room.indoors });      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
-  room.update = (dt) => { baseUpdate(dt); doorsFor(dt); { const X = globalThis.XM; if (X && X.player && X.player.camera) bay.update(dt, X.player.camera); } const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
+  room.park = bay; room.places = bay.places; room.outer = bay.outer; room.sharpen = (r, o) => Promise.all([skypic.sharpen(r, o), bay.sharpen(r, { ...o, indoors: room.indoors })]);      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
+  room.update = (dt) => { baseUpdate(dt); doorsFor(dt); { const X = globalThis.XM; if (X && X.player && X.player.camera) bay.update(dt, X.player.camera); } const t = room.t || 0; updateOutdoor(t); if (flame) flame.update(t); };
   // ---- what the game needs to know
   room.zones = {
     lounge: { x0: P1, x1: HX1, z0: HZ0, z1: HZ1 },
@@ -1538,8 +1515,8 @@ function buildMats() {
   const how = {
     sidB: () => lam(TX.sidingTex({ band: 0.9 })), sid: () => M.sidB, sidW: () => lam(TX.sidingTex({ band: 0 })), sidG: () => lam(TX.sidingTex({ band: 0, base: '#c9cccc' })),
     roof: () => L('roof', 1, () => TX.roofTileTex(), D2), slate: () => lam(TX.slateTex(), D2),
-    lawn: () => { const m = L('lawn', 2, () => TX.lawnTex([108, 160, 46]), { stripe: [0.045, 1] }, '#6ca02e'); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
-    turf: () => L('turf', 2, () => TX.lawnTex([108, 164, 46], false), {}, '#6ca42e'), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
+    lawn: () => { const m = L('lawn', 2, () => TX.lawnTex([108, 160, 46]), { stripe: [0.045, 1] }, '#6c8442'); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
+    turf: () => L('turf', 2, () => TX.lawnTex([108, 164, 46], false), {}, '#64843f'), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
     paving: () => L('paving', 1, () => TX.pavingTex()), slab: () => L('pslab', 1.2, () => TX.slabTex()), tarmac: () => lam(TX.tarmacTex()), coping: () => L('pslab', 1.2, () => TX.slabTex([244, 243, 238]), {}, '#ecebe7'),
     render: () => L('render', 2, () => TX.renderTex(), {}, '#f2f2ee'), renderTri: () => M.render, renderN: () => L('render', 2, () => TX.renderTex([214, 219, 224]), {}, '#d6dbe0'),
     brick: () => lam(TX.brickTex()), brickD: () => L('brickd', 0.86, () => TX.brickTex([66, 66, 70])), skirt: () => lam(TX.skirtTex()), pool: () => lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: () => lam(TX.sandTex()), deck: () => L('cdeck', 1, () => TX.deckTex()),
@@ -1571,7 +1548,3 @@ function cardString(k, a, b, axis, d, rnd, n) {
     if (axis === 'x') { k.box(w, h, 0.004, x, y, z + d * 0.004, c, { rot: [0, 0, (rnd() - 0.5) * 0.15] }); k.box(w * 0.5, h * 0.4, 0.003, x, y, z + d * 0.007, [0xffffff, 0xc8102e, 0xd4af37, 0x2a8a4a][i % 4]); }
     else { k.box(0.004, h, w, x + d * 0.004, y, z, c, { rot: [(rnd() - 0.5) * 0.15, 0, 0] }); k.box(0.003, h * 0.4, w * 0.5, x + d * 0.007, y, z, [0xffffff, 0xc8102e, 0xd4af37, 0x2a8a4a][i % 4]); } }
 }
-function sunGlowTex() {
-  return canvasTex(256, 256, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,250,235,1)'); gr.addColorStop(0.12, 'rgba(255,240,210,1)'); gr.addColorStop(0.3, 'rgba(255,220,170,0.45)'); gr.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
-}
-// big skies: broad stratocumulus over the estuary

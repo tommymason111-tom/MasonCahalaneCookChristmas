@@ -80,20 +80,21 @@ export class Loose {
     for (const { mat, list } of bym.values()) {
       if (list.length < 2) continue;
       const geos = new Map(); let nv = 0, ni = 0;
-      for (const o of list) if (!geos.has(o.geometry)) { geos.set(o.geometry, -1); nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : 0; }
+      for (const o of list) for (const g of [o.geometry, o.userData.far]) if (g && !geos.has(g)) { geos.set(g, -1); nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
       const bm = new THREE.BatchedMesh(list.length, nv, Math.max(1, ni), mat);
       for (const g of geos.keys()) geos.set(g, bm.addGeometry(g));
-      for (const o of list) { const id = bm.addInstance(geos.get(o.geometry)); bm.setMatrixAt(id, o.matrixWorld); this.movers.push({ bm, id, o, m: o.matrixWorld.clone() }); o.visible = false; }
+      for (const o of list) { const id = bm.addInstance(geos.get(o.geometry)), F = o.userData.far; bm.setMatrixAt(id, o.matrixWorld); this.movers.push({ bm, id, o, m: o.matrixWorld.clone(), out: false, ...(F ? { far: geos.get(F), fine: geos.get(o.geometry), near: true } : {}) }); o.visible = false; }
       bm.castShadow = list[0].castShadow; bm.receiveShadow = list[0].receiveShadow; bm.userData.live = true; bm.name = 'mover-batch'; bm.frustumCulled = false; bm.perObjectFrustumCulled = true;
       this.g.scene.add(bm);
     }
   }
-  // the moment one moves (opened), it leaves the batch for good: its copy in the batch goes and its own mesh comes back, in the
-  // same frame, so it's never missing (or drawn twice) while it swings or slides; the ones nobody opens stay batched
-  updateMovers() { if (!this.movers || !this.movers.length) return; const keep = [];
-    for (const mv of this.movers) { const o = mv.o; o.updateWorldMatrix(true, false);
-      if (!o.matrixWorld.equals(mv.m)) { mv.bm.setVisibleAt(mv.id, false); o.visible = true; } else keep.push(mv); }
-    this.movers = keep; }
+  // the moment one moves (opened), it leaves the batch: its copy in the batch goes and its own mesh comes back, in the same frame, so it's never
+  // missing (or drawn twice) while it swings or slides; once it's shut again it goes back in with the ones nobody's opened. A small thing with a
+  // plainer shape for further off (userData.far: the kitchen's birdcage knobs, whose wires twinkle from across the room) changes over at about 1.2 m
+  updateMovers() { if (!this.movers || !this.movers.length) return; const c = this.g.camera && this.g.camera.matrixWorld.elements;
+    for (const mv of this.movers) { const o = mv.o; o.updateWorldMatrix(true, false); const a = o.matrixWorld.elements, b = mv.m.elements; let same = true; for (let i = 0; i < 15 && same; i++) if (Math.abs(a[i] - b[i]) > 0.0004) same = false;
+      if (same === mv.out) { mv.out = !same; mv.bm.setVisibleAt(mv.id, same); o.visible = !same; }
+      if (mv.far !== undefined && c && same) { const d = (c[12] - b[12]) ** 2 + (c[13] - b[13]) ** 2 + (c[14] - b[14]) ** 2, near = d < (mv.near ? 1.7 : 1.3); if (near !== mv.near) { mv.near = near; mv.bm.setGeometryIdAt(mv.id, near ? mv.fine : mv.far); } } } }
   unbatch(e) { for (const p of e.parts || []) { p.bm.setVisibleAt(p.id, false); p.o.visible = true; } e.parts = []; }
   isPicture(e) { return !!e && (e.kind === 'picture' || /photo|frame|picture/i.test(e.name || '')); }
   // world centre of a prop (its mesh origin can be anywhere)

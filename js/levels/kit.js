@@ -12,6 +12,8 @@ import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js';
 import { onLeave, step } from '../pace.js';
 import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
+import { nosed } from './fittings.js';
+import { twins, twin } from './twin.js';
 
 // THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
 // each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
@@ -140,14 +142,14 @@ export class Kit {
     if (collide) this.colliders.push({ min: new THREE.Vector3(x - r * 0.7, y - h / 2, z - r * 0.7), max: new THREE.Vector3(x + r * 0.7, y + h / 2, z + r * 0.7) });
   }
   // a box with a texture repeating every `tile` metres (brick pillars, book walls, panelling)
-  texBox(w, h, d, x, y, z, tex, { tile = 1, collide = false, block = false, color = 0xffffff } = {}) {
+  texBox(w, h, d, x, y, z, tex, { tile = 1, collide = false, block = false, color = 0xffffff, nose = false } = {}) {
     const key = tex.uuid;
     this.texMats = this.texMats || new Map();
     if (!this.texMats.has(key)) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; this.texMats.set(key, surfMat(tex, { color })); }
-    const g = new THREE.BoxGeometry(w, h, d);
+    const g = nose ? nosed(w, h, d, tile) : new THREE.BoxGeometry(w, h, d);      // (nose: a worktop, its edges rolled over)
     // scale UVs per face so the pattern keeps its real-world size
     const uv = g.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
-    for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0] / tile, uv.getY(k) * dims[f][1] / tile); }
+    if (!nose) for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0] / tile, uv.getY(k) * dims[f][1] / tile); }
     const m = new THREE.Mesh(g, this.texMats.get(key));
     m.position.set(x, y, z); this.scene.add(m); (this.texMeshes = this.texMeshes || []).push(m);
     (this.boxRec = this.boxRec || []).push({ g: m, min: [x - w / 2, y - h / 2, z - d / 2], max: [x + w / 2, y + h / 2, z + d / 2] });
@@ -310,7 +312,7 @@ export class Kit {
     let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
     for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
-    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); this.scene.add(new THREE.Mesh(merge(list), walls.length ? PAINTED() : vcLambert)); await step(); }      // (a patch with painted walls in it is still one draw)
+    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); const t = twins(list), m = new THREE.Mesh(merge(t ? t.list : list), walls.length ? PAINTED() : vcLambert); this.scene.add(t ? twin(m, t) : m); await step(); }      // (a patch with painted walls in it is still one draw)
     await step(); windyFlush(this.scene); await step();
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);

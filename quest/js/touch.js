@@ -3,10 +3,11 @@
 //   Right thumb: drag anywhere to look around.
 //   Tap:         grab food / swat broccoli / slap Tommy.
 //   Buttons:     EAT (or DRINK / GIVE) and THROW, SPRINT, 🔍 ZOOM (and pinch / the mouse wheel), 🪑 SIT (by a seat).
-//   Fling the Family: just GRAB (THROW once you've got someone), JUMP and SPRINT.
+//   JUMP is in every game. Fling the Family: just GRAB (THROW once you've got someone), JUMP and SPRINT.
+import { KEYS, mine } from './xmas/hud.js';
 export function setupTouch(cb) {
   const root = document.createElement('div');
-  root.id = 'touch';
+  root.id = 'touch'; if (KEYS) document.body.classList.add('keys');      // (a computer: no joystick to look past, and each button shows its key: index.html)
   root.innerHTML = `
     <div id="stick"><div id="knob"></div></div>
     <button id="btn-eat" class="tbtn">EAT</button>
@@ -143,9 +144,10 @@ export function setupTouch(cb) {
   window.addEventListener('keydown', (e) => {
     if (!root.classList.contains('on')) return;
     if (e.code === 'KeyE') cb.onEat();
+    else if (e.code === 'KeyT' && cb.onTurbo && !e.repeat) cb.onTurbo();
     else if (e.code === 'KeyC' && sit.classList.contains('show')) cb.onSit && cb.onSit();
     else if (e.code === 'KeyQ' && document.body.classList.contains('ui-fling')) cb.onGrab && cb.onGrab();
-    else if (e.code === 'Space' && document.body.classList.contains('ui-fling')) { e.preventDefault(); cb.onJump && cb.onJump(); }
+    else if (e.code === 'Space' && !e.repeat && !document.body.classList.contains('ui-drive')) { e.preventDefault(); cb.onJump && cb.onJump(); }
     else if (e.code === 'Space' || e.code === 'KeyF') { e.preventDefault(); cb.onThrow(); }
     else if (e.code === 'KeyZ' && zm.classList.contains('show')) showZoom(cb.onZoom());
     else if (e.code === 'KeyG' && emb.classList.contains('show')) openWheel(!wheel.classList.contains('open'));
@@ -170,8 +172,8 @@ export function setupTouch(cb) {
     setSit(avail, seated, word = '') { const on = !!(avail || seated); if (sit.classList.contains('show') !== on) sit.classList.toggle('show', on); showSit(!!seated, word); },
     // Fling the Family: GRAB, and THROW once you're holding someone (hot: you're at a sprint, or right at the line)
     setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
-    hint(txt) { hint.textContent = txt; hint.classList.add('on');
-      // (under the HUD's top line, never over it)
-      const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
+    hint(txt) { hint.textContent = mine(txt); hint.classList.add('on');
+      // (under the HUD's top line, and whatever else is up there where it'd be: never over it)
+      const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; const r = hint.getBoundingClientRect(); let y = r.top; if (r.height) for (const el of document.querySelectorAll('#hud-toast.on, #satnav, #xpop.on, #nh-gps, #nh-dzb')) { const q = el.getBoundingClientRect(); if (q.height && q.left < r.right && q.right > r.left && q.bottom + 8 > y && q.top < y + r.height) y = q.bottom + 8; } if (y > r.top) hint.style.top = Math.round(y) + 'px'; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
   };
 }

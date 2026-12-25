@@ -15,7 +15,7 @@ import * as things from '../things.js';
 import * as firs from '../firs.js';
 import { TOASTER_LEVER, TOASTER_DOWN, LAMP_SHADE } from '../levels/stand.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
-import { TAU, rng, clamp, smooth, ownTex } from './details_core.js';
+import { TAU, rng, clamp, smooth, ownTex, asOne } from './details_core.js';
 import { looseBy, worldPos, coffeeTable, wallsAround, inZone, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, blobGlow, paperUV } from './details_25.js';
 import { anchors, spot } from './details_more1.js';
@@ -62,8 +62,8 @@ export function buildMore2(D, run) {
       const fr = new THREE.Group(); fr.rotation.y = -0.45; c.add(fr); const fb = D.builder(); fb.print(front, w, h, [w / 2, h / 2, 0.0006], [0, 0, 0]); fb.print(ins, w, h, [w / 2, h / 2, -0.0006], [0, Math.PI, 0]); fr.add(fb.mesh(D.atlas));
       cards.push({ c, fr, back, open: 0, want: 0, k });
       D.taps.add({ pos: () => c.getWorldPosition(_v).add(_w.set(0, 0.07, 0)), r: 0.06, onTap: () => { const cd = cards[i]; cd.want = cd.want ? 0 : 1; D.snd('rustle', grp.position, 0.3); if (cd.want) toast(D, '💌 "' + ['To Joan, Merry Christmas! Love Pat & Ron xx', 'Joanie! Bingo Weds. Bring your dabber. Maureen x', 'To Nan, love you lots, Charli xx (from Lanzarote!)', 'Merry Christmas Joan, from all at the clubhouse', 'Dear Joan, thank you for the leaflets! Val x', 'To Mum, love Karen & Paul xx', 'To Mum, love Lisa, Michael, Sophie, Jimmy (and Teddy) xx', 'Joan, see you at the club do! Big Sue', 'To Nan, best Nan ever. Tommy x', 'Season\'s greetings from Brenda (80 this year!)'][k % 10] + '"', 3.5); } }); }
-    grp.traverse(o => { o.userData.details = true; });
-    D.tick((dt) => { for (const cd of cards) { cd.open += (cd.want - cd.open) * Math.min(1, dt * 5); cd.fr.rotation.y = -0.45 - cd.open * 1.9; cd.back.rotation.y = 0.45 + cd.open * 0.4; } }, grp.position, 8); return true; });
+    const one = asOne(grp); grp.traverse(o => { o.userData.details = true; }); let shut = null; const all = () => { const s = cards.every(cd => !cd.want && cd.open < 0.002); if (s === shut) return; shut = s; one.visible = s; for (const cd of cards) { if (s) cd.open = 0; cd.c.visible = !s; } }; all();      // (all shut they're one shape; apart the moment one's opened)
+    D.tick((dt) => { all(); if (shut) return; for (const cd of cards) { cd.open += (cd.want - cd.open) * Math.min(1, dt * 5); cd.fr.rotation.y = -0.45 - cd.open * 1.9; cd.back.rotation.y = 0.45 + cd.open * 0.4; } }, grp.position, 8); return true; });
   run('M44', 'a snow globe (tap: snow swirls)', () => { const s = spot(D, side, 0.12, 0.12, 0.16, { lo: 0.4, hi: 1.4 }); if (!s) return 'no room';
     const gl = things.size('snow-globe'), b = D.builder(); if (!gl) { b.cyl(0.05, 0.058, 0.035, 0, 0.0175, 0, 0x5a2a1a, 20); b.cyl(0.04, 0.04, 0.004, 0, 0.037, 0, 0xffffff, 20); const lab = textCard(D, 'CANVEY ISLAND', { w: 128, h: 24, bg: '#5a2a1a', fg: '#d4af37', font: 'bold 16px Georgia' }); b.print(lab, 0.06, 0.012, [0, 0.018, 0.0545], [-0.2, 0, 0]);
     b.box(0.03, 0.016, 0.02, -0.006, 0.047, 0, 0xf4efe0); b.geo(new THREE.ConeGeometry(0.023, 0.012, 4), 0xc04030, [-0.006, 0.061, 0], [0, Math.PI / 4, 0], [1, 1, 0.68]); b.geo(new THREE.ConeGeometry(0.009, 0.03, 8), 0x1e5a2a, [0.02, 0.054, 0.008]); b.box(0.006, 0.006, 0.001, -0.006, 0.047, 0.0105, 0xffe080); }

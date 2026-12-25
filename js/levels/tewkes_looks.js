@@ -19,7 +19,13 @@ all('cloth', 0xf8f8fa, 0xf8f4f0, 0xe8d8e8, 0xd8e4f0, 0xf4e8d8);
 export const cabFront = (add, w, h, t, at, fz, col, panel, o = {}) => front(add, w, h, t, at, fz, col, panel, { ...o, kind: COLOURS[col] || 'paint' });
 export const start = () => looks({ colours: COLOURS, inside: ([x, y, z]) => x > W - 0.3 && x < E + 0.3 && z > ZPN - 0.3 && z < ZF + 0.6 && y < CEIL + 0.2 });
 
-const M = new THREE.Matrix4();
+const M = new THREE.Matrix4(), V = (v) => new THREE.Vector3(...v);
+// (the wall cupboards': the pelmet hung under them, a fascia rolling back underneath; the cornice along the top)
+export const PELMET = [[0, -0.050], [0.007, -0.050], [0.0115, -0.0485], [0.0150, -0.0450], [0.0170, -0.0400], [0.0175, -0.0345], [0.0175, -0.0310], [0.0215, -0.0300], [0.0245, -0.0270], [0.0250, -0.0235], [0.0250, -0.0010], [0.0240, 0], [0, 0]];
+export const CORNICE = [[0, 0], [0.0070, 0], [0.0085, 0.0015], [0.0085, 0.0050], [0.0105, 0.0070], [0.0120, 0.0110], [0.0150, 0.0165], [0.0200, 0.0205], [0.0255, 0.0225], [0.0275, 0.0245], [0.0275, 0.0280], [0.0300, 0.0290], [0.0300, 0.0340], [0.0290, 0.0350], [0, 0.0350]];
+// a length of moulding: its middle at c, running along A, its height (or width) up U, facing N
+export { run as lay };
+
 // the skirting and the coving along a wall's face (as tewkes.js trim(), which rect() came from: holes cut the skirting where a doorway comes down to the floor)
 export function mouldings(C) { const { k } = C, solid = (x, z) => k.blockers.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && (b.y1 ?? 0) > 1.5);
   const gaps = (a0, a1, holes) => { let L = [[a0, a1]]; for (const [h0, h1] of holes) L = L.flatMap(([u, v]) => h1 <= u || h0 >= v ? [[u, v]] : [[u, Math.max(u, h0)], [Math.min(v, h1), v]]); return L.filter(([u, v]) => v - u > 0.004); };

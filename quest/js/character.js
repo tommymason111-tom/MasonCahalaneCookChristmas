@@ -495,7 +495,8 @@ export class Character {
     if (this.glide) { const g = this.glide; if (this.down || this.state !== 'idle') this.glide = null; else { g.t += dt; const k = Math.min(1, Math.max(0, g.t / g.dur)), e = k * k * (3 - 2 * k);      // (t < 0: a moment's wait first, e.g. getting up: motion.js)
       r.root.x = g.x0 + (g.x - g.x0) * e; r.root.z = g.z0 + (g.z - g.z0) * e; r.yaw = g.y0 + wrapAngle(g.yaw - g.y0) * e; if (k >= 1) this.glide = null; } }
 
-    switch (this.state) {
+    const st0 = this.state;
+    switch (st0) {
       case 'enter':
         this.setIdlePose(this.t); this.personalityPose(this.t);
         this.turnSmooth(this.faceYaw ?? toPlayerYaw, dt, 2);
@@ -503,6 +504,8 @@ export class Character {
         break;
       case 'idle':
         if (this.headExtra && !this.fidgetK && !(this.speakT > 0)) this.headExtra = null;
+        // (THE LAST BIT OF A WALK: rolling to a stop on the way to where they were going, a few centimetres, not stock still from one frame to the next)
+        if (this.coast > 0) { this.coast *= Math.exp(-dt / 0.13); if (this.coast < 0.03 || this.seated || this.glide || this.activity || this.stateT > 0.6) this.coast = 0; else r.moveVel.set(this.coastX * this.coast, 0, this.coastZ * this.coast); }
         this.setIdlePose(this.t);
         this.personalityPose(this.t);
         if ((this.speakT > 0 || this.talkW > 0.01) && !this.cfg.noTalkPose && !this.busyHands && !this.habit) this.talkPose(this.t); else this.talkW = 0;      // (busy with a habit: js/xmas/habits.js)
@@ -523,13 +526,14 @@ export class Character {
         if (this.quietT > (this.cfg.chatterEvery || 16) && this.speakT <= 0) this.say('chatter', 1);
         break;
       case 'walk': {
-        if (this.pathLater && this.walkGoal && this.room.nav && !this.room.nav.busy) { const g = this.walkGoal; this.pathLater = false;
-          this.path = this.room.nav.path(pos.x, pos.z, g.x, g.z); if (this.path && this.path.length) { this.walkLimit = this.stateT + 8 + routeLen(pos, this.path, g.x, g.z) * 2.2 / Math.max(0.4, this.walkSpeed || 0.9); this.moveTarget = this.path.shift(); } }
+        const later = this.pathLater && this.walkGoal && this.room.nav ? this.room.nav.ask(this, pos.x, pos.z, this.walkGoal.x, this.walkGoal.z) : undefined;
+        if (later !== undefined) { const g = this.walkGoal; this.pathLater = false;
+          this.path = later; if (this.path && this.path.length) { this.walkLimit = this.stateT + 8 + routeLen(pos, this.path, g.x, g.z) * 2.2 / Math.max(0.4, this.walkSpeed || 0.9); this.moveTarget = this.path.shift(); } }
         _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z);
-        const d = _v2.length();
-        if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); break; }   // next waypoint
+        let d = _v2.length();
+        if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z); d = _v2.length(); }   // next waypoint (and straight on to it: a frame missed here was a hitch in the walk at every corner)
         if (d < 1.6 && !this.spreadDone && !(this.path && this.path.length) && this.t > (this.spreadT || 0)) { this.spreadT = this.t + 0.25; this.spreadOut(); }
-        if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.noteTrip(); this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
+        if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.noteTrip(); this.stopV = this.curSp || 0; this.stopAt = this.t; if (this.motion && d < 0.2) { this.coast = this.curSp || 0; this.coastX = _v2.x / (d || 1); this.coastZ = _v2.z / (d || 1); } this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; if (d > 0.5) this.slipOut(); break; }
         // not getting anywhere (caught on a corner, a shelf, someone else)? find a new way round, and if that fails too, stop
         this.walkT = (this.walkT || 0) + dt;                                              // (keeps counting even when someone keeps re-aiming the walk)
         if (!this.walkProbe) this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: 0 };
@@ -538,13 +542,15 @@ export class Character {
           if (moved < 0.12) {
             // (held up by someone in the way, a doorway or a crowd: wait for them to move, up to ten seconds, instead of giving up
             //  a metre or two short. Over long runs with the whole family about, people stopped short of rooms this way)
-            if (this.walkGoal && (this.walkWait || 0) < 10 && [...Character.ALL].some(o => o !== this && !o.down && o.rag.mesh && Math.hypot(o.pos.x - pos.x, o.pos.z - pos.z) < 1.2)) {
+            if (this.walkGoal && (this.walkWait || 0) < 10 && this.onFloor() && [...Character.ALL].some(o => o !== this && !o.down && o.rag.mesh && Math.hypot(o.pos.x - pos.x, o.pos.z - pos.z) < 1.2)) {
+              if (!(this.squeezeT > this.t)) this.squeezeT0 = this.t; this.squeezeT = this.t + 3;      // (and squeeze past them: squeeze(), below)
+              this.askWay();
               this.walkWait = (this.walkWait || 0) + (this.walkT - this.walkProbe.t); this.walkLimit = Math.max(this.walkLimit || 8, this.stateT + 4);
               this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: this.walkProbe.tries }; if (this.walkGoal) { const g = this.walkGoal, after = this.afterWalk, sp0 = this.walkSpeed, w = this.walkWait, tr = this.walkProbe, lim = this.walkLimit, st = this.stateT; this.goTo(g.x, g.z, sp0, after); this.walkWait = w; this.walkProbe = tr; this.walkLimit = Math.max(this.walkLimit, lim - st); } break; }
             if (this.walkGoal && this.walkProbe.tries < 2) { const g = this.walkGoal, tries = this.walkProbe.tries + 1, after = this.afterWalk, sp0 = this.walkSpeed;
               const a = Math.random() * 6.28; pos.x += Math.cos(a) * 0.04; pos.z += Math.sin(a) * 0.04;          // a little wiggle free
               this.goTo(g.x, g.z, sp0, after); this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries }; break; }
-            this.noteTrip(); this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 2 + Math.random() * 3; this.walkProbe = null; this.walkT = 0; this.stallT = 3; break;
+            this.noteTrip(); this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 2 + Math.random() * 3; this.walkProbe = null; this.walkT = 0; this.stallT = 3; this.slipOut(); break;
           }
           this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: 0 };
         }
@@ -614,6 +620,8 @@ export class Character {
         break;
     }
 
+    // (the frame a walk ends or is aimed again: one more step's pose all the same, still rolling, or it hung for a frame)
+    if (st0 === 'walk' && !this.down && r.mode === 'anim' && this.gait && this.gait.frame !== r.frameNo) { if (this.state === 'idle' && this.coast > 0) r.moveVel.set(this.coastX * this.coast, 0, this.coastZ * this.coast); this.walkPose(dt, 0); }
     this.afterPose && this.afterPose(dt);      // (sitting down / getting up out of a seat, eased over whatever they're doing)
     // head turns smoothly to look at the player (within reason)
     if (!this.down) {
@@ -678,8 +686,33 @@ export class Character {
       sx += -dir.z * side * w; sz += dir.x * side * w; };
     for (const o of Character.ALL) { if (o === this || o.down || !o.rag.mesh) continue; const p = o.pos; consider(p.x, p.z, 1.1); }
     if (extra) consider(extra.x, extra.z, 1.0);
-    if (sx || sz) { dir.x -= sx * 0.9; dir.z -= sz * 0.9; const l = Math.hypot(dir.x, dir.z) || 1; dir.x /= l; dir.z /= l; }
+    if (this.squeezing()) { sx *= 0.25; sz *= 0.25; }      // (it's squeeze() that eases them over)
+    if (sx || sz) { dir.x += sx * 0.9; dir.z += sz * 0.9; const l = Math.hypot(dir.x, dir.z) || 1; dir.x /= l; dir.z /= l; }
     return dir;
+  }
+  // SQUEEZING PAST: somebody held up behind somebody else where there's only room for one (Nan's corridor: whoever stopped in
+  // it for a chat had the rest queueing for up to three quarters of a minute). For a few seconds they may go by shoulder to
+  // shoulder: each eases over to their own side of the way through, never into the wall. True while they're at it (so
+  // nobody's pushed back the way they came)
+  squeezing() { return this.state === 'walk' && this.squeezeT > this.t; }
+  squeeze(o, dt) {
+    const p = this.rag.root, q = o.rag.root, m = this.moveTarget, nav = this.room.nav; let ux = m.x - p.x, uz = m.y - p.z; const l = Math.hypot(ux, uz); if (l < 0.05) return; ux /= l; uz /= l;
+    const dx = q.x - p.x, dz = q.z - p.z, side = dx * uz - dz * ux, along = dx * ux + dz * uz, need = 0.42 - Math.abs(side); if (need <= 0 || along < -0.3) return;      // (clear of them already, or past)
+    if (need > 0.1 && along > 0 && along < 0.5 && this.t - this.squeezeT0 < 2.5) { const b = Math.min((0.5 - along) / 2, 1.2 * dt); p.x -= ux * b; p.z -= uz * b; if (!o.seated && !o.glide) { q.x += ux * b; q.z += uz * b; } }      // (not a step further till they're side by side)
+    const sg = side < 0 ? -1 : 1, rx = uz * sg, rz = -ux * sg, k = Math.min(need / 2, 0.6 * dt);      // (r: over to their side)
+    const room = (at, x, z) => { if (!nav) return true; const i = nav.idx(at.x + x * (k - 0.07), at.z + z * (k - 0.07)); return i >= 0 && !!nav.free[i]; };      // (a hand's breadth nearer the wall than anybody walks)
+    if (room(p, -rx, -rz)) { p.x -= rx * k; p.z -= rz * k; }
+    if (!o.seated && !o.glide && room(q, rx, rz)) { q.x += rx * k; q.z += rz * k; }
+  }
+  // (EXCUSE ME: anybody stood about in a narrow place that somebody's trying to get through goes and stands somewhere with
+  // more room: the far side of them if there is one, so nobody has to back up)
+  askWay() {
+    const nav = this.room.nav, p = this.pos; if (!nav || !nav.roomy) return;
+    for (const o of Character.ALL) { if (o === this || o.state !== 'idle' || o.down || o.seated || o.glide || o.stayPut || o.habit || o.birdPair || o.active === false || !o.rag.mesh || (o.wayT || 0) > o.t) continue;
+      const x = o.pos.x, z = o.pos.z; if (Math.hypot(x - p.x, z - p.z) > 1.6 || nav.roomy(x, z)) continue;
+      const taken = (a, b) => [...Character.ALL].some(c => c !== o && !c.down && c.rag.mesh && (Math.hypot(c.pos.x - a, c.pos.z - b) < 0.65 || c.state === 'walk' && c.walkGoal && Math.hypot(c.walkGoal.x - a, c.walkGoal.z - b) < 0.65)), ok = (a, b) => !taken(a, b);
+      const at = nav.roomNear(x, z, ok, (a, b) => Math.hypot(a - p.x, b - p.z) > 0.4) || nav.roomNear(x, z, ok, () => true); if (!at) continue;
+      o.wayT = o.t + 5; const back = o.nextMove; o.sideTrip(at.x, at.y, 0.85); o.nextMove = Math.max(back || 0, 3); if (Math.random() < 0.3 && !(o.speakT > 0) && o.say) o.say(['Oh, sorry!', 'Sorry, am I in the way?', 'Come through, come through.'][Math.floor(Math.random() * 3)], 2); }
   }
   // Appear right in front of someone (an attack starting): no walking over, so no time wasted and no getting stuck on the
   // furniture on the way. The spot is the nearest clear one in front of them (then off to the sides, then behind),
@@ -702,8 +735,9 @@ export class Character {
     const dist = Math.hypot(gx - pos.x, gz - pos.z);
     if (dist <= stopAt) { this.chase = null; return dist; }
     c.t -= dt;
-    if (c.t <= 0 || !c.path || !c.path.length) { if (nav && nav.busy && c.path && c.path.length) c.t = 0.03;      // (path finding's had its time this frame: keep to the route we've got, look again in a moment)
-      else { c.t = 0.45; c.path = nav ? nav.path(pos.x, pos.z, gx, gz) : null; if (!c.path || !c.path.length) c.path = [new THREE.Vector2(gx, gz)]; } }
+    if (c.t <= 0 || !c.path || !c.path.length) { const has = c.path && c.path.length, way = nav ? nav.ask(this, pos.x, pos.z, ...(nav.job && nav.job.who === this ? [nav.job.x1, nav.job.z1] : [gx, gz])) : null;      // (one half looked for: carry on with that one, though they've moved a step since)
+      if (way === undefined) { if (has) c.t = 0; else c.path = [new THREE.Vector2(gx, gz)]; }      // (path finding's had its time this frame: keep to the route we've got, look again in a moment)
+      else { c.t = 0.45; c.path = way; if (!c.path || !c.path.length) c.path = [new THREE.Vector2(gx, gz)]; } }
     let wp = c.path[0]; while (c.path.length > 1 && Math.hypot(wp.x - pos.x, wp.y - pos.z) < 0.25) { c.path.shift(); wp = c.path[0]; }
     _v2.set(wp.x - pos.x, 0, wp.y - pos.z); if (_v2.lengthSq() < 1e-6) _v2.set(gx - pos.x, 0, gz - pos.z);
     _v2.normalize(); this.steer(_v2, pos);
@@ -831,11 +865,19 @@ export class Character {
     this.keepTrip = true; this.goTo(u.x, u.z, u.sp, u.after); this.keepTrip = false;
     return true;
   }
+  onFloor() { const nav = this.room.nav, p = this.rag.root, k = nav ? nav.idx(p.x, p.z) : -1; return !nav || (k >= 0 && !!nav.free[k]); }      // (wedged in behind something, it's not somebody in the way that's holding them up)
+  // (given up walking, and stood where nobody can: knocked or thrown in behind something, the route starting from the far side
+  // of a thin wall, so every walk went at that wall for good. They slip across to the nearest clear floor, then carry on)
+  slipOut() {
+    const nav = this.room.nav, p = this.rag.root; if (!nav || this.state !== 'idle' || this.glide || this.seated || this.stayPut) return; if (this.onFloor()) return;
+    const n = nav.nearestFree(p.x, p.z); if (n < 0) return; const c = nav.center(n), d = Math.hypot(c.x - p.x, c.y - p.z), y = this.rag.yaw; if (d < 0.05 || d > 4) return;      // (a couple of metres, from the corner behind a bed)
+    this.glide = { x0: p.x, z0: p.z, x: c.x, z: c.y, y0: y, yaw: y, t: 0, dur: Math.max(0.35, d * 0.9) };
+  }
   goTo(x, z, speed = 0.9, after = null) {
     // big levels: follow a path round the furniture
     const nav = this.room.nav, pos = this.pos;
-    this.pathLater = !!(nav && nav.busy);      // (path finding's had its time this frame: straight at it for now, the route next frame)
-    this.path = nav && !this.pathLater ? nav.path(pos.x, pos.z, x, z) : null;
+    const way = nav ? nav.ask(this, pos.x, pos.z, x, z) : null; this.pathLater = way === undefined;      // (path finding's had its time this frame, or it's a long way round: straight at it for now, the route in a frame or a few)
+    this.path = way || null;
     if (this.path && this.path.length) { this.walkLimit = 8 + routeLen(pos, this.path, x, z) * 2.2 / Math.max(0.4, speed); this.moveTarget = this.path.shift(); }
     else { this.moveTarget = new THREE.Vector2(x, z); this.walkLimit = 8 + Math.hypot(x - pos.x, z - pos.z) * 2.2 / Math.max(0.4, speed); }
     if (!this.keepTrip) this.trip = null;      // (a new walk replaces any unfinished one, except a step aside or a fetch: see noteTrip)
