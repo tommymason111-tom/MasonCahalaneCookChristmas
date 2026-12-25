@@ -45,7 +45,7 @@
   "js/xmas/hero/snow_look.js": "8bb28501c2",
   "js/xmas/hero/snow_hat.js": "300a3da60e",
   "js/xmas/hero/sunny_things.js": "38c2bee28f",
-  "js/xmas/hero/kit.js": "13ddaede3a",
+  "js/xmas/hero/kit.js": "b83bbc9ffd",
   "js/xmas/hero/beams.js": "63ccd43ebc",
   "js/xmas/hero/wardrobe.js": "14d92cd6f6",
   "js/xmas/hero/movepics.js": "cd1845d1e2",
@@ -53,5 +53,6 @@
   "js/xmas/hero/card.js": "6a40dc32ba",
   "assets/hands/left.glb": "17e4ba2414",
   "assets/hands/right.glb": "3a4e8fbe83"
- }
+ },
+ "same": "kit.js: only the balloons' own material; every shape and picture on the shelves is made as it was"
 }

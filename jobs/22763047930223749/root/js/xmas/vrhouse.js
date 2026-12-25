@@ -71,10 +71,10 @@ export function best(key, me, s, t, low) { let B = {}; try { B = JSON.parse(loca
 const btns = (list, x, y, w, h, gap) => list.map(([name, icon, color, fn], i) => ({ x, y: y + i * (h + gap), w, h, it: { name, icon, color }, fn }));
 const _hm = new THREE.Matrix4();
 // (ways.js cross(), for gap(): how far along the line from CR's first two, going its next two, this solid thing is. The numbers are left in a list for it and it leaves its answer there: handed over
-//  and back, each was wrapped up and thrown away, four hundred solid things five times a picture. BX: the solid things themselves, six numbers each, b where this one starts)
-const CR = new Float64Array(8); let BX = null;
-function clear(b) { if (BX[b + 5] < CR[4] || BX[b + 4] > CR[5]) return; let a = 0, c = 1;
-  for (let i = 0; i < 2; i++) { const p = CR[i], d = CR[2 + i], lo = BX[b + i * 2], hi = BX[b + i * 2 + 1]; if (Math.abs(d) < 1e-6) { if (p < lo || p > hi) { a = 2; break; } continue; } let q = (lo - p) / d, w = (hi - p) / d; if (q > w) { const t = q; q = w; w = t; } if (q > a) a = q; if (w < c) c = w; if (a > c) { a = 2; break; } }
+//  and back, each was wrapped up and thrown away, four hundred solid things five times a picture)
+const CR = new Float64Array(8);
+function clear(b) { if (b.y1 < CR[4] || b.y0 > CR[5]) return; let a = 0, c = 1;
+  for (let i = 0; i < 2; i++) { const p = CR[i], d = CR[2 + i], lo = i ? b.z0 : b.x0, hi = i ? b.z1 : b.x1; if (Math.abs(d) < 1e-6) { if (p < lo || p > hi) { a = 2; break; } continue; } let q = (lo - p) / d, w = (hi - p) / d; if (q > w) { const t = q; q = w; w = t; } if (q > a) a = q; if (w < c) c = w; if (a > c) { a = 2; break; } }
   const f = (a > 0 ? a : 2) * CR[6]; if (f < CR[7]) CR[7] = f; }
 export class HouseUi {
   // A: { comfort, music(on?), resume(), next(), change(), back(), again(), height() }
@@ -140,9 +140,9 @@ export class HouseUi {
   // of it seen from where you are, so nothing it's stood in front of cuts into it, and nothing's between you and it
   gap(eye, dx, dz, far, half = 0) {
     const S = this.solids(), K = this.W.player.scale || 1, lo = eye.y - 0.5 * K, hi = eye.y + 0.36 * K; let best = far;      // (K: how big you are. Tiny, everything floats that much nearer: extras/mincepie.js)
-    const n = half ? 2 : 0, N = S.length * 6; if (this.flatOf !== S || this.flatAt !== this.doorT) { this.flatOf = S; this.flatAt = this.doorT; if (!this.flat || this.flat.length < N) this.flat = new Float64Array(N + 60); const F = this.flat; for (let i = 0, o = 0; i < S.length; i++) { const b = S[i]; F[o++] = b.x0; F[o++] = b.x1; F[o++] = b.z0; F[o++] = b.z1; F[o++] = b.y0; F[o++] = b.y1; } } BX = this.flat;
+    const n = half ? 2 : 0;
     for (let k = -n; k <= n; k++) { const o = n ? half * k / n : 0, X = dx * far - dz * o, Z = dz * far + dx * o;      // (to that much of its edge)
-      CR[0] = eye.x; CR[1] = eye.z; CR[2] = X; CR[3] = Z; CR[4] = lo; CR[5] = hi; CR[6] = far; CR[7] = best; for (let i = 0; i < N; i += 6) clear(i); best = CR[7]; }
+      CR[0] = eye.x; CR[1] = eye.z; CR[2] = X; CR[3] = Z; CR[4] = lo; CR[5] = hi; CR[6] = far; CR[7] = best; for (let i = 0; i < S.length; i++) clear(S[i]); best = CR[7]; }
     return best < far ? Math.max(0.25 * K, best - 0.07 * K) : far;
   }
   // (everything that's solid: the walls and furniture, once for each house, and the doors, wherever they've been left)
