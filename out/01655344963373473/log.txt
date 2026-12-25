@@ -1,0 +1,13 @@
+pl_b3_s_20_menu 44s RESULT v1 sandybay 20 Mbps menu 1500: title 322 pressed 6363 ready 20875 (14512 after) in 23946 (17583 after) all 24183 | MB down by ready 47.9 by in 55.0 files 276 total 103.3 | busy 2791 worst 900 after ready worst 122
+pl_b3_s_20_menu 44s  marks menu-done 6357 | models-in 6359 | level 15169 | atlas 18564 | spawns 18782 | photos 18821 | warmup 18979 | warm-tex 19435 | warm-refl 19945 | warm-geo 19946 | warm-frame 20568 | ready 20743 | family 20837 | in-lisa 20838 | in-joan 21345 | in-tommy 21695 | in-karen 21956 | in-paul 22300 | in-michael 22636 | in-sophie 23063 | in-jimmy 23522 | photos-late 23942
+pl_b3_s_20_menu 44s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b3_s_20_menu 44s  long 15134+189 17544+900 18564+169 18825+488 19472+286
+pl_b3_s_20_menu 45s  gpu {"shaders":154,"texs":281,"geos":421,"heap":343,"peak":0,"now":0}
+pl_b3_s_20_menu 45s  asked for before ready: park 9: 15.5; ready 12: 13.8; family 18: 12.0; things 6: 11.2; js 210: 2.4; surfaces 2: 1.7; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b3_s_20_menu 63s RESULT v2 sandybay 20 Mbps menu 1500: title 746 pressed 6807 ready 12893 (6086 after) in 15691 (8884 after) all 15922 | MB down by ready 0.0 by in 0.0 files 3 total 0.0 | busy 4570 worst 1675 after ready worst 200
+pl_b3_s_20_menu 63s  marks menu-done 6784 | models-in 6798 | level 7533 | atlas 10400 | spawns 10755 | photos 10827 | warmup 11161 | warm-tex 11681 | warm-refl 12018 | warm-geo 12020 | warm-frame 12617 | ready 12739 | family 12868 | in-lisa 12869 | in-joan 13561 | in-tommy 14003 | in-karen 14250 | in-paul 14530 | in-michael 14815 | in-sophie 15118 | in-jimmy 15412 | photos-late 15665
+pl_b3_s_20_menu 63s  while choosing: busy 173 stops [[827,109]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b3_s_20_menu 63s  long 7489+368 8105+282 8477+1675 10153+202 10400+269 10847+424 11999+159 12159+202 12948+200
+pl_b3_s_20_menu 64s  gpu {"shaders":99,"texs":199,"geos":299,"heap":281,"peak":0,"now":0}
+pl_b3_s_20_menu 64s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b3_s_20_menu 65s PROBLEMS 1 warning sharper: strips could not be checked
