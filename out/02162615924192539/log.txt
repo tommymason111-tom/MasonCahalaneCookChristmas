@@ -1,0 +1,7 @@
+mri2 12s SAYS sharper: strips could not be checked
+mri2 13s SAYS sharper: strips could not be checked
+mri2 25s ready {"ok":true,"ms":15720,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.46,"s":0.9921174232128296,"eyeB":[-0.008,1.467,0.078]}
+mri2 25s bath:stand:1.2 {"name":"bath","pose":"stand","on":"bath","bits":3,"away":2.4,"spent":0.28,"tris":35338,"picks":"35338","n":1,"waiting":0,"who":[],"s":0.992,"eyeOff":0.004,"handOff":[null,null],"bob":0.01,"root":[-2.98,0,1.46],"head":[-3.05,2.11,1.44],"up":0}
+mri2 38s red:hold:1.8 {"name":"red","pose":"hold","on":"red","bits":4,"away":3.6,"spent":0.47,"tris":36750,"picks":"35338 392 1020","n":3,"waiting":0,"who":[],"s":0.992,"eyeOff":0.006,"handOff":[null,0.166],"bob":0.01,"root":[-7,0,-4.32],"head":[-7.04,2.11,-4.3],"up":0}
+mri2 40s cost {"inFront":0.4,"none":0}
+mri2 40s PROBLEMS 2 warning sharper: strips could not be checked

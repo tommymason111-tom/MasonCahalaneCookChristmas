@@ -1,5 +1,0 @@
-S1n 126s going down {"keys":["DAY","TIMES","dream","hold","mixed","on","set","tick","now"],"st":[0.55,1,1],"shaders":[193,210],"fresh":"ShaderMaterial ShaderMaterial MeshBasicMaterial MeshStandardMaterial MeshStandardMaterial wood wood firs wood snow wood sky wood marks wood halos wood flowers wood folk snowballs the park's decorations fairy lights and candles soft shadows and snow","rooms":true,"lamps":true,"stops":2,"worst":[[8909,229],[9767,82]]}
-S1n 128s rooms {"state":"ready","k":1,"on":true,"n":38,"strips":8,"lots":45}
-S1n 136s people [[],[],8]
-S1n 137s again {"again":8,"nowhere":false,"night":true}
-S1n 137s no errors
