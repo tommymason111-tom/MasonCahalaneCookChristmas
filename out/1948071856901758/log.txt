@@ -1,9 +1,0 @@
-b3.1 18s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":false,"sky":false,"bad":[],"programs":157}
-b3.1 38s v road draws 362 triangles 924877 
-b3.1 42s v along draws 329 triangles 1054177 
-b3.1 46s v kerb draws 307 triangles 888001 
-b3.1 49s v drive draws 302 triangles 792325 
-b3.1 52s v deck draws 265 triangles 892205 
-b3.1 56s v boards draws 220 triangles 676403 
-b3.1 56s memory {"geometries":497,"textures":367}
-b3.1 56s PROBLEMS 1 warning sharper: strips could not be checked
