@@ -5,3 +5,13 @@ sxnew 48s 1_lounge 12038 {"at":"sandybay","amount":1,"box":[-9.42,9.14,0.59,4.19
 sxnew 76s went to tewkes
 sxnew 90s 2_living why {"lost":false,"look":true,"r2":true,"hid":"block","op":"","kids":283}
 sxnew 90s 2_living 14028 {"at":"tewkes","amount":1,"box":[-8.7,5.22,-0.06,2.7,-17.7,0.3]}
+sxnew 106s went to sandybay
+sxnew 110s 3_lounge why {"lost":false,"look":true,"r2":true,"hid":"block","op":"","kids":452}
+sxnew 110s 3_lounge 3813 {"at":"sandybay","amount":1,"box":[-9.42,9.14,0.59,4.19,-5.08,2.88]}
+sxnew 115s 3_kitchen why {"lost":false,"look":true,"r2":true,"hid":"block","op":"","kids":466}
+sxnew 115s 3_kitchen 4621 {"at":"sandybay","amount":1,"box":[-9.42,9.14,0.59,4.19,-5.08,2.88]}
+sxnew 128s went to tewkes
+sxnew 132s 4_living why {"lost":false,"look":true,"r2":true,"hid":"block","op":"","kids":278}
+sxnew 132s 4_living 3207 {"at":"tewkes","amount":1,"box":[-8.7,5.22,-0.06,2.7,-17.7,0.3]}
+sxnew 132s errors 0 
+sxnew 132s no errors
