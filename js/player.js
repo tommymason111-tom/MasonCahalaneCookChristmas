@@ -705,7 +705,7 @@ export class Player {
       k = this.flatEatT < 0.25 ? this.flatEatT / 0.25 : this.flatEatT > dur - 0.25 ? Math.max(0, (dur - this.flatEatT) / 0.25) : 1;
       if (this.flatEatT >= dur || !f.held) { this.flatEatT = -1; k = 0; }
       g.position.set(RX - RX * k, RY + 0.13 * k, -0.4 + 0.26 * k);
-      g.rotation.set(REST + (drink ? 1.7 : 0.2) * k, 0.3 * (1 - k), 0);
+      g.rotation.set(REST + (drink ? 1.7 : 0.2) * k, 0.3 * (1 - k), 0); if (drink && want.sip) { g.position.x += want.sip[0] * k; g.position.y += want.sip[1] * k; g.position.z += want.sip[2] * k; }
     } else { const P = this.pump || 0;      // (running: the hand pumps with the arm, forward and up, back and down, in time with the steps)
       g.position.set(RX - 0.012 * P * this.pumpRun, RY + Math.sin(t * 2) * 0.004 + 0.035 * P * this.pumpRun, -0.4 - 0.06 * P * this.pumpRun); g.rotation.set(REST + 0.25 * P * this.pumpRun, 0.3, 0); }
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
