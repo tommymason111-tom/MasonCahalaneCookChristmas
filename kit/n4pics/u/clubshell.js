@@ -21,12 +21,13 @@ export function up(a, b) { if (b < -10 || b > 13.6 || a < 0 || a > D.x) return 0
 const put = (H, t, x, y, z, inn, top = false) => { H.t = Math.max(0, t); H.nx = x; H.ny = y; H.nz = z; H.inn = inn; H.top = top; return true; };
 // from in there: the nearest of the room's own sides, or out of the doors (then there's nothing more of it to meet). at: how far along it's come already
 function within(a, y, b, u, v, w, H, at, low) {
-  let t = 1, n = 0; const see = (q, side) => { if (q < t && q > -1) { t = q; n = side; } };
-  if (v < 0) { if (low) see((R.floor - y) / v, 1); } else if (v > 0) { const f = (C.front - y) / v, q = (C.back - y) / v; if (a + u * f > C.beam[0]) see(f, 2); if (a + u * q <= C.beam[0]) see(q, 2); }
-  if (u < 0) see((BACK - a) / u, 3); if (w) { const s = Math.sign(w), q = ((s > 0 ? R.z1 : R.z0) - b) / w, p = ((s > 0 ? P.z1 : P.z0) - b) / w, x = a + u * p; if (a + u * q < R.x1 + 0.001) see(q, s > 0 ? 4 : 5); if (x > R.x1 && x < P.x1 + 0.1) see(p, s > 0 ? 4 : 5); }
-  if (u > 0) { if (a < R.x1 + 0.1) { const q = (R.x1 - a) / u, z = b + w * q; if (!(z > P.z0 && z < P.z1 && (y + v * q < C.front || a > R.x1))) see(q, 6); }
-    { const q = (P.x1 - a) / u; if (q < t) { if (doorsOpen() && way(y + v * q, b + w * q)) { const e = (D.x + 0.05 - a) / u, z = b + w * Math.max(q, 0); let j = e; if (w) { const c = (D.z + Math.sign(w) * D.w / 2 - b) / w; if (c > q - 1e-6 && c < e) { j = c; if (j < t) { t = j; n = w > 0 ? 4 : 5; return put(H, at + t * (1 - at), 0, 0, w > 0 ? -1 : 1, true); } } } return false; } see(q, 6); } } }
-  if (!n) return false; return put(H, at + Math.max(0, t) * (1 - at), n === 3 ? 1 : n === 6 ? -1 : 0, n === 1 ? 1 : n === 2 ? -1 : 0, n === 5 ? 1 : n === 4 ? -1 : 0, true); }
+  let t = 1, n = 0; const see = (q, side) => { if (q < t) { t = q; n = side; } }, to = (d, s) => Math.max(0, d / s);      // (a bit into a wall already and still going: it's there, not behind it)
+  if (v < 0) { if (low) see(to(R.floor - y, v), 1); } else if (v > 0) { const f = to(C.front - y, v), q = to(C.back - y, v); if (a + u * f > C.beam[0]) see(f, 2); if (a + u * q <= C.beam[0]) see(q, 2); }
+  if (u < 0) { see(to(BACK - a, u), 3); if (a > C.beam[0]) { const q = to(C.beam[0] - a, u); if (y + v * q > C.back) see(q, 3); } }
+  if (w) { const s = w > 0, q = to((s ? R.z1 : R.z0) - b, w), p = to((s ? P.z1 : P.z0) - b, w); if (a + u * q < R.x1 + 0.001) see(q, s ? 4 : 5); if (a + u * p > R.x1) see(p, s ? 4 : 5); }
+  if (u > 0) { if (a < R.x1 + 0.1) { const q = to(R.x1 - a, u), z = b + w * q; if (z < P.z0 || z > P.z1) see(q, 6); }
+    const q = to(P.x1 - a, u); if (q < t) { if (!doorsOpen() || !way(y + v * q, b + w * q)) see(q, 6); else { const c = w ? (D.z + Math.sign(w) * D.w / 2 - b) / w : 9; if (c > Math.min(t, (D.x + 0.05 - a) / u)) return false; t = c; n = w > 0 ? 4 : 5; } } }
+  if (!n) return false; return put(H, at + t * (1 - at), n === 3 ? 1 : n === 6 ? -1 : 0, n === 1 ? 1 : n === 2 ? -1 : 0, n === 5 ? 1 : n === 4 ? -1 : 0, true); }
 export function shell(a, y, b, u, v, w, H, low = true) {
   if (side(a, y, b) === 1) return within(a, y, b, u, v, w, H, 0, low); let best = 1, bs = null, bb = null;
   for (const B of BLOCKS) { let t0 = -1e9, t1 = best, s0 = null; for (const s of B) { const d = s[0] * u + s[1] * v + s[2] * w, e = s[3] - (s[0] * a + s[1] * y + s[2] * b); if (Math.abs(d) < 1e-9) { if (e < 0) { t1 = -1e9; break; } continue; } const q = e / d; if (d < 0) { if (q > t0) { t0 = q; s0 = s; } } else if (q < t1) t1 = q; if (t0 > t1) break; } if (t0 <= t1 && t0 >= 0 && t0 < best && s0) { best = t0; bs = s0; bb = B; } }
