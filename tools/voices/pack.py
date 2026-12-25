@@ -14,6 +14,13 @@ def ff(a, *x): return subprocess.run(['ffmpeg', '-hide_banner', *x], input=a, ca
 def rd(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
 def lufs(a):      # (a short shout's over before the meter's got going, so it's heard several times over)
     a = np.tile(a, int(np.ceil(1.6 * R / len(a)))) if len(a) < 1.6 * R else a; e = ff(a.astype(np.float32).tobytes(), '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-').stderr.decode(); return float(e.split('Integrated loudness:')[1].split('I:')[1].split('LUFS')[0])
+# (over a walkie-talkie: nothing low, nothing high, squashed flat, a hiss under it, a click as they press the button and a crackle as they let go. Baked in, so it costs the game nothing: js/xmas/hero/radio.js)
+RADIO = TABLE == 'squad.json'
+def radio(b, seed):
+    g = np.random.default_rng(seed); pad = lambda s: np.zeros(int(R * s), np.float32); b = np.concatenate([pad(.075), b, pad(.15)]); n = g.standard_normal(len(b)).astype(np.float32); m = np.full(len(b), .016, np.float32); i, z = int(R * .03), len(b); m[:i] = np.linspace(.34, .05, i); m[i:i * 2] = .03; e = int(R * .115); m[z - e:] = .15 * np.exp(-np.linspace(0, 2.6, e)) + .02; m[z - e:z - e + int(R * .008)] = .5
+    c = g.random(z) > .99988; m[np.convolve(c, np.ones(60), 'same') > 0] += .05      # (and a crackle here and there)
+    F = 'highpass=f=420,highpass=f=420,lowpass=f=2900,lowpass=f=2900'; f = lambda a, x: np.frombuffer(ff(a.astype(np.float32).tobytes(), '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', x, '-f', 'f32le', '-').stdout, np.float32).copy()
+    v = f(b, F + ',acompressor=threshold=-24dB:ratio=7:attack=2:release=70:makeup=5'); v = np.tanh(v[:z] * 2.1) * .5; a = v + f(n, F)[:z][:len(v)] * m[:len(v)] * 1.5; a = a * 10 ** ((LOUD - lufs(a)) / 20); return (np.tanh(a / .8) * .8).astype(np.float32)
 def env(a): n = len(a) // W; return np.sqrt((a[:n * W].reshape(n, W) ** 2).mean(1) + 1e-12)
 def runs(q):
     i = 0
@@ -38,7 +45,8 @@ def one(a):
         out.append(s)
     b = np.concatenate(out + [b[len(e) * W:]]).copy(); fi, fo = int(R * .004), min(int(R * .05), len(b) // 3); b[:fi] *= np.sin(np.linspace(0, np.pi / 2, fi)); b[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo))
     for _ in range(3): L = lufs(b); b = b * 10 ** ((LOUD - L) / 20); lim = .86; m = np.abs(b) > lim * .75; b = np.where(m, np.sign(b) * (lim * .75 + lim * .25 * np.tanh((np.abs(b) - lim * .75) / (lim * .25))), b).astype(np.float32)
-    ff(b.tobytes(), '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-ar', '24000', '-c:a', 'libmp3lame', '-abr', '1', '-b:a', '34k', '-map_metadata', '-1', '-id3v2_version', '0', '-write_xing', '1', dst)
+    w = radio(b, int(o['id'], 36) & 0xffffffff) if RADIO else b
+    ff(w.tobytes(), '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-ar', '16000' if RADIO else '24000', '-c:a', 'libmp3lame', '-abr', '1', '-b:a', '24k' if RADIO else '34k', '-map_metadata', '-1', '-id3v2_version', '0', '-write_xing', '1', dst)
     P = []
     for i in range(0, len(b) - 2048, 1024):
         x = b[i:i + 2048]
@@ -47,7 +55,7 @@ def one(a):
         if c[z] > .45 * c[0]: P.append(R / z)
     say = o['say']; beats = max(1, sum(max(1, len(re.findall(r'[aeiouy]+', re.sub(r'e\b', '', w)))) for w in re.findall(r"[a-z']+", say.lower()))); t = len(b) / R; rate = beats / t; quiet = float((env(b) < .012).mean())
     bad = [w for w, x in (('fast', rate > 8.2), ('slow', rate < 1.7 and beats > 2 or beats <= 2 and t > 1.9), ('hush', quiet > .4), ('gap', gap > 1.2), ('flat', np.abs(b).max() < .3)) if x]
-    return dict(n=n, who=o['who'], id=o['id'], raw=round(len(a) / R, 2), t=round(t, 3), start=round(i0 / R, 2), loud=round(lufs(b), 1), peak=round(float(np.abs(b).max()), 2), pitch=round(float(np.median(P))) if P else 0, rate=round(rate, 1), quiet=round(quiet, 2), gap=round(gap, 2), bad=bad, say=say)
+    return dict(n=n, who=o['who'], id=o['id'], raw=round(len(a) / R, 2), t=round(len(w) / R, 3), start=round(i0 / R, 2), loud=round(lufs(w), 1), peak=round(float(np.abs(w).max()), 2), pitch=round(float(np.median(P))) if P else 0, rate=round(rate, 1), quiet=round(quiet, 2), gap=round(gap, 2), bad=bad, say=say)
 if __name__ == '__main__':
     T = json.load(open(H + '/' + TABLE)); who = sys.argv[2:]; os.makedirs(D + '/cut', exist_ok=True); os.makedirs(ROOT + '/assets/voices', exist_ok=True)
     A = []; seen = set()
