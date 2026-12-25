@@ -53,6 +53,7 @@ class Brawl {
   constructor(N) {
     this.N = N; this.L = []; this.t = 0; this.on = false; this.turn = null; this.tall = 0; this.guardT = 0; this.told = 0; this.lifted = null; this.two = null; this.any = 0; this.last = {}; this.T = new Things(N.g.scene);
     const mind = N.mind; N.mind = function (c, dt, h, d) { if (!c.brawl) mind.call(this, c, dt, h, d); };      // (what they'd be thinking about otherwise)
+    const up = N.update; N.update = (dt) => { this.update(dt); up.call(N, dt); };      // (just before they're all moved)
     this.ready().catch(e => console.warn('fighting back', e));
   }
   async ready() { const g = this.N.g; for (const [w, c] of WORDS) { if (g.words.ready) g.words.ready(w, c); await step(); if (this.gone) return; } await this.T.ready(g, step); }
@@ -89,7 +90,7 @@ class Brawl {
     this.L.push(S); c.faceYaw = null; c.waveT = c.holdT = 0; c.path = null; if (c.w) c.w.hold = 1; if (this.N.scene2 && this.N.scene2.who.includes(c)) this.N.scene2 = null; if (c.have) this.N.drop(c); if (k !== 'laugh' && c.seated && !c.down && c.unseat) c.unseat();
     // (one of a crowd's, only lent: crowd.js. Not to be taken back in the middle of it, and what was in their hand's been put down)
     const C = c.crowd; if (C && !C.brawls) { C.brawls = true; const calm = C.calm, carry = C.carry; C.calm = function (q) { return !q.brawl && calm.call(this, q); }; if (carry) C.carry = function (p, q = null) { if (!(q && q.brawl)) carry.call(this, p, q); }; }
-    if (k === 'fight') { const o = this.L.find(q => q !== S && q.k === 'fight'); S.slot = o ? -o.slot : (c.pos.x - this.N.g.player.head.x) * -this.N.g.player.fwd.z + (c.pos.z - this.N.g.player.head.z) * this.N.g.player.fwd.x > 0 ? -1 : 1; this.to(S, 'roused'); } else if (k === 'flee') this.to(S, 'jolt'); else this.to(S, k); if (c.down) S.st = 'down'; return S;
+    if (k === 'fight') this.to(S, 'roused'); else if (k === 'flee') this.to(S, 'jolt'); else this.to(S, k); if (c.down) S.st = 'down'; return S;
   }
   to(S, st, dur = 1) { S.st = st; S.t = 0; S.dur = dur; }
   // done: it's eased out of, and they're their own person again
@@ -107,7 +108,7 @@ class Brawl {
     if (!this.L.length) { if (this.shown) this.button(false); if (this.guardT > 0) this.guard(dt); return; } if (!this.on) { this.stop(); return; } this.any = 1.5; const car = N.o.car && N.o.car();
     for (let i = this.L.length - 1; i >= 0; i--) { const S = this.L[i], c = S.c; if (c.gone || c.brawl !== S || c.kept || c.leaving || c.fadeTo === 0 || !N.on.includes(c)) { this.drop(S); continue; }
       S.dt = dt; S.t += dt; S.T += dt; const p = c.rag.root, dx = p.x - h.x, dz = p.z - h.z, f = P.fwd; S.d = hypot(dx, dz) || 0.01; S.a = atan2(dx, dz); S.f = atan2(f.x, f.z); S.rel = wrap(S.a - S.f); S.e = clamp(S.e + (S.k === 'done' ? -dt / 0.35 : dt / 0.28), 0, 1);
-      if (S.k === 'done') { if (S.e <= 0 || c.down) this.drop(S); continue; } if (c.rage) c.rage = null; if (c.fidgetK) c.fidgetK = null; c.fidgetAt = c.t + 4; if (c.w) c.w.hold = 1; c.dodging = N.t + 0.5; c.closeT = 0;
+      if (S.k === 'done') { if (S.e <= 0 || c.down) this.drop(S); continue; } if (c.rage) c.rage = null; if (c.fistT > 0) c.fistT = 0; if (c.fidgetK) c.fidgetK = null; c.fidgetAt = c.t + 4; if (c.w) c.w.hold = 1; c.dodging = N.t + 0.5; c.closeT = 0;
       if (S.k === 'fight') { if (car || c.have) { this.finish(S); continue; } this.fight(S, dt, h); } else if (S.k === 'flee') this.flee(S, dt, h); else if (c.down) this.finish(S); else if (S.k === 'stare') this.still(S, h); else if (S.k === 'laugh') this.haha(S);
       if (S.vx || S.vz) { if (c.rag.mode === 'anim' && !c.seated) { p.x += S.vx * dt; p.z += S.vz * dt; } const k = Math.exp(-dt * 4.2); S.vx *= k; S.vz *= k; if (abs(S.vx) + abs(S.vz) < 0.02) S.vx = S.vz = 0; } }
     if (!this.xr) this.flat(dt); else if (this.shown) this.button(false);
@@ -134,7 +135,7 @@ class Brawl {
       if (S.d > 8.5 && S.t > 1 && S.st !== 'over' && S.st !== 'win' || S.T > 90) { this.say(c, 'bye'); this.turn === S && (this.turn = null); return this.off(S, 'strut'); } }
     const K = S.K, two = this.fighting() > 1;
     switch (S.st) {
-      case 'roused': this.stand(c); S.dur = 1.5; if (!S.met && S.t > 0.15) { S.met = true; this.say(c, S.open || (Math.random() < 0.5 ? 'roused' : S.how), S.who); sfx('fight_bell', c.pos, 0.35); this.tell(); }
+      case 'roused': this.stand(c); S.dur = 1.5; if (!S.met && S.t > 0.15) { S.met = true; { const o = this.L.find(q => q !== S && q.k === 'fight'); S.slot = o ? -o.slot : S.rel > 0 ? 1 : -1; } this.say(c, S.open || (Math.random() < 0.5 ? 'roused' : S.how), S.who); sfx('fight_bell', c.pos, 0.35); this.tell(); }
         if (S.t < S.dur) break; S.met = false; if (S.how === 'handbag' || S.how === 'paper') S.prop = this.T.take(S.how); if (K.strong >= 0.8 && !S.o && this.wrong(S)) break; this.to(S, 'come'); S.stuck = 0; S.mt = this.t; break;
       case 'come': { if ((S.nx -= dt) <= 0) { S.nx = 0.15; const q = this.spot(S, h, _c), l = hypot(q.x - p.x, q.z - p.z); if (l < 0.4 && S.d < REACH + 0.5 || this.moving(S) > 1 && S.d < 2.4) { this.stand(c); this.to(S, 'stance'); S.gap = rnd(0.5, 1); break; } if (S.stuck > 3 || S.t > 14) { this.say(c, 'storm'); this.off(S, 'huff'); break; } this.go(c, q.x, q.z, S.d > 4 ? 2.1 : 1.45); } } break;
       case 'stance': { this.stand(c); this.shuffle(S, h, dt, 1.1); if (S.d > REACH + 1.1) { this.to(S, 'come'); break; } if (this.xr && this.shoved(S)) break; S.gap -= dt;
