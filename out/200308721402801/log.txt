@@ -1,5 +1,0 @@
-l4 169s locals plain: 11 of 50 counted, 0 counted twice, 0 hit somebody else
-l4 169s by kind [tried, counted, twice] {"past":[9,1,0],"grab":[3,3,0],"reach":[7,4,0],"pat":[3,0,0],"stepin":[6,0,0],"wave":[2,0,0],"point":[3,1,0],"hug":[5,0,0],"away":[5,2,0],"holdnear":[1,0,0],"give":[2,0,0],"turn":[3,0,0],"shake":[1,0,0]}
-l4 169s wrongly [["grab","len",[1,1.55,"chest","slap"],0.035,1.57],["grab","len",[1,1.55,"chest","slap"],0,1.55],["reach","len",[1,1.55,"chest","slap"],0.062,2.35],["grab","len",[1,1.55,"chest","slap"],0.054,1.35],["point","len",[1,1.55,"chest","slap"],-0.012,1.17],["reach","len",[1,1.55,"chest","slap"],0.042,1.79],["past","len",[1,1.55,"chest","slap"],-0.026,6.6],["reach","len",[1,1.55,"chest","slap"],0.062,2.36],["away","len",[1,1.55,"chest","slap"],0.021,4.18],["away","len",[1,1.55,"chest","slap"],0.054,3.02],["reach","len",[1,1.55,"chest","slap"],0.057,1.15]]
-l4 169s ko 0 who ["len"]
-l4 169s no errors
