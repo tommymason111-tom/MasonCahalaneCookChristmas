@@ -16,3 +16,16 @@ FB2 73s l_tv draws 236 triangles 556688
 FB2 74s l_tv40 draws 196 triangles 502925 
 FB2 75s l_win draws 153 triangles 411192 
 FB2 77s l_win40 draws 147 triangles 398070 
+FB2 78s l_rad draws 145 triangles 422450 
+FB2 80s l_rad40 draws 139 triangles 417056 
+FB2 81s b_door draws 244 triangles 547460 
+FB2 83s b_door40 draws 252 triangles 587646 
+FB2 84s s_switch draws 169 triangles 459050 
+FB2 85s s_socket draws 166 triangles 443532 
+FB2 86s n_win draws 158 triangles 289877 
+FB2 88s n_win40 draws 153 triangles 281644 
+FB2 90s d_wide draws 156 triangles 415368 
+FB2 91s f_carpet draws 148 triangles 463317 
+FB2 92s f_wall draws 210 triangles 482747 
+FB2 92s memory {"geometries":530,"textures":361}
+FB2 92s PROBLEMS 1 warning sharper: strips could not be checked
