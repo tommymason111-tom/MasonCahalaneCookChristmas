@@ -1,6 +1,0 @@
-pr2 9s old SAYS sharper: strips could not be checked
-pr2 64s old {"where":"wave","out":"on/on/7","waited":36,"best":[1854,1.6,590],"far":[15,7,3],"walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":390,"hid":100},"secs":45}
-pr2 123s new {"where":"wave","out":"on/on/7","waited":33,"best":[1691,1.6,458],"far":[16,7,3],"walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":387,"hid":161},"secs":40}
-pr2 148s wave OLD the game's step 5.09 (5.6 5.0 5.0 5.3 5.1) the drawing 10.74 (11.8 10.3 10.6 11.8 10.7) BOTH 15.84 ms; draws 583 triangles 1863k full neighbours 6
-pr2 148s wave NEW the game's step 4.15 (4.2 3.9 4.2 4.3 3.9) the drawing 9.95 (10.0 9.5 10.2 11.0 9.6) BOTH 14.11 ms; draws 456 triangles 1654k full neighbours 6
-pr2 149s PROBLEMS 1 warning sharper: strips could not be checked
