@@ -1,0 +1,7 @@
+Hp2 14s SAYS sharper: strips could not be checked
+Hp2 45s tommy3 | WON | asked at 0 s, stood off 1.6 | took 9.1 | batted 3 | bopped 1 | taps 3 (off the screen 0) | thanks | Mince pie, for Nan! | left 0/0 | 0
+Hp2 45s charli3 | WON | asked at 0 s, stood off 1.6 | took 9.9 | batted 3 | bopped 1 | taps 3 (off the screen 0) | thanks | Mince pie, for Nan! | left 0/0 | 0
+Hp2 45s over false
+Hp2 45s what the taps met [[1],[1]]
+Hp2 45s under the taps []
+Hp2 45s PROBLEMS 1 warning sharper: strips could not be checked
