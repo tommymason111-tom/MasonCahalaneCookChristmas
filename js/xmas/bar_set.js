@@ -2,6 +2,7 @@
 // touching are one draw between them (a batch); one that's in a hand is a mesh of its own. Everything's in the building's own frame (`root`). The tall fridge's two glass doors work.
 //   const K = new Kit(game); await K.build(step)     K.part(id)     K.offer(P) K.take back: K.free(P)     K.fly(P, to, secs)     K.update(dt)     K.dispose()
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FOODS } from '../config.js';
 import { EXTRA_MESH } from '../foods.js';
 import { addHoldSpecs } from '../hold.js';
@@ -80,7 +81,7 @@ export class Kit {
     const room = this.g.room, D = room.doors; if (!D) return; const { W: w, y0, y1, floor, x, z } = FRIDGE, h = y1 - y0, dark = new THREE.MeshLambertMaterial({ color: 0x17181b }), steel = mats().solid; this.made.push(dark);
     const box = (a, b, c, px, py, pz) => { const g = new THREE.BoxGeometry(a, b, c); g.translate(px, py, pz); return g; };
     for (const s of [-1, 1]) { const G = new THREE.Group(), L = w - 0.014, k = -s; G.position.set(x + 0.004, floor + y0, z + s * (w - 0.006)); G.name = 'the clubhouse fridge door';      // (hinged at nought; it runs along z towards the middle: k)
-      const F = [box(0.024, h, 0.034, 0.012, h / 2, k * 0.017), box(0.024, h, 0.034, 0.012, h / 2, k * (L - 0.017)), box(0.024, 0.04, L, 0.012, 0.02, k * L / 2), box(0.024, 0.04, L, 0.012, h - 0.02, k * L / 2)]; for (const g of F) { const m = new THREE.Mesh(g, dark); this.made.push(g); G.add(m); }
+      const F = [box(0.024, h, 0.034, 0.012, h / 2, k * 0.017), box(0.024, h, 0.034, 0.012, h / 2, k * (L - 0.017)), box(0.024, 0.04, L, 0.012, 0.02, k * L / 2), box(0.024, 0.04, L, 0.012, h - 0.02, k * L / 2)]; { const g = mergeGeometries(F); for (const f of F) f.dispose(); this.made.push(g); G.add(new THREE.Mesh(g, dark)); }
       const gg = box(0.006, h - 0.07, L - 0.06, 0.012, h / 2, k * L / 2), pane = new THREE.Mesh(gg, this.pane || (this.pane = new THREE.MeshLambertMaterial({ color: 0xdfeef4, transparent: true, opacity: 0.16, depthWrite: false }))); pane.renderOrder = 4; this.made.push(gg); G.add(pane);
       const hg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.024, 0.62, 0], [0.052, 0.64, 0], [0.052, 0.92, 0], [0.052, 1.18, 0], [0.024, 1.2, 0]].map(p => new V3(p[0], p[1], k * (L - 0.028))), false, 'centripetal'), 28, 0.008, 10), hm = new THREE.Mesh(hg, this.steel || (this.steel = new THREE.MeshLambertMaterial({ color: 0xc9ccd1, emissive: 0x2a2c30 }))); this.made.push(hg); G.add(hm); G.userData.live = true; G.traverse(o => { o.userData.live = true; });
       this.root.add(G); G.updateMatrixWorld(true); const bx = new THREE.Box3(new V3(0, 0, Math.min(0, k * L)), new V3(0.06, h, Math.max(0, k * L))), d = new Opener(G, { name: 'clubhouse fridge', axis: 'y', angle: k * 1.42, box: bx, handle: new V3(0.052, 0.91, k * (L - 0.028)), auto: 14, noSweep: true }); d.side = s; D.push(d); this.doors.push(d); } this.made.push(this.pane, this.steel); const rc = this.g.player.reach; if (rc) rc.todo = null; }
