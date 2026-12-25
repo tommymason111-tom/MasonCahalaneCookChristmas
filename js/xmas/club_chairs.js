@@ -16,7 +16,7 @@ export default class {
   constructor(C) { this.C = C; this.L = C.g.loose; this.all = []; this.out = new Set(); this.due = 0; this.geo = new Map(); this.mat = null; }
   load() {
     const C = this.C, L = this.L, club = C.club; if (!L) return; const used = PEOPLE.filter(p => p.does === 'sit' && p.at.club !== undefined).map(p => PLACES[p.at.club]), G = club.group.matrixWorld, mat = this.mat = new THREE.MeshBasicMaterial(), fresh = [];
-    club.seats().forEach((s, i) => { if (s.h === 0.445 || s.fixed) return; const [x, , z] = C.local(_a.set(s.x, 0, s.z), _a).toArray(), yaw = s.yaw - CLUB.ry; if (used.some(p => Math.hypot(p.x - x, p.z - z) < 0.45)) return;
+    club.seats().forEach((s, i) => { if (s.h === 0.445) return; const [x, , z] = C.local(_a.set(s.x, 0, s.z), _a).toArray(), yaw = s.yaw - CLUB.ry; if (used.some(p => Math.hypot(p.x - x, p.z - z) < 0.45)) return;
       const [, B, name] = KIND.find(k => s.h < k[0]), [w, a, b, h] = B; let g = this.geo.get(B); if (!g) { g = new THREE.BoxGeometry(w * 2, h - FLOOR, b - a).translate(0, (h + FLOOR) / 2, (a + b) / 2); this.geo.set(B, g); }
       const mesh = new THREE.Group(), box = new THREE.Mesh(g, mat); box.visible = false; mesh.add(box); mesh.position.copy(C.world(x, 0, z, _a)); mesh.rotation.y = s.yaw; mesh.updateMatrixWorld(true); mesh.name = 'clubhouse: a ' + name;
       const e = { mesh, kind: 'furniture', name, mass: h > 1 ? 5 : 4, i, s, B, yaw, x, z, club: true }; e.pos0 = mesh.position.clone(); e.quat0 = mesh.quaternion.clone(); e.K = mesh.matrixWorld.clone().invert().multiply(G); e.W0 = mesh.matrixWorld.clone().invert(); e.seat0 = { x: s.x, z: s.z, yaw: s.yaw }; e.at0 = [x, z];
