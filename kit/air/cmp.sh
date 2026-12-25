@@ -1,0 +1,1 @@
+paste <(grep -o "[a-zA-Z0-9_]* draws [0-9]* triangles [0-9]*" $1) <(grep -o "[a-zA-Z0-9_]* draws [0-9]* triangles [0-9]*" $2) | awk '{a+=$3;b+=$8;c+=$5;d+=$10;n++; printf "%s %d>%d (%d) %d;  ", $1,$3,$8,$8-$3,$10-$5} END{print "\nMEAN",a/n,b/n,c/n,d/n}'; grep -h "programs\|PAGE\|says\|PROB" $1 $2 | cut -c1-200
