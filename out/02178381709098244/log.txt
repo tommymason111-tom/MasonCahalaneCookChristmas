@@ -1,7 +1,0 @@
-mrq14 49s ready {"ok":true,"ms":16626,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.600000023841858,"s":1.026957653300294,"eyeB":[-0.001,1.553,0.1]}
-mrq14 52s red:walk:1.9 {"name":"red","pose":"walk","walk":{"jerkMm":{"pelvis":46.7,"chest":46.7,"head":46.7,"lLegL":77.1,"lLegR":126.3},"eyesOutMm":41.2,"moved":0.02},"panes":"-8.84 -4.3 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":3.72,"spent":0.25,"tris":23339,"picks":"23339","n":1,"waiting":0,"who":[],"s":1.04,"eyeOff":0.003,"handOff":[0,0],"bob":0,"root":[-6.61,0,-4.11],"head":[-6.94,2.25,-4.28],"up":0}
-mrq14 65s drawn {"calls":264,"tris":815390}
-mrq14 65s hall:wave:0.7 {"name":"hall","pose":"wave","walk":{"jerkMm":{"pelvis":46.7,"chest":46.7,"head":46.7,"lLegL":77.1,"lLegR":126.3},"eyesOutMm":41.2,"moved":0.02},"panes":"-1.44 0.09","on":"hall","bits":1,"away":1.32,"spent":0.26,"tris":46677,"picks":"46677","n":1,"waiting":0,"who":[],"s":1.04,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-1.4,0,-0.66],"head":[-1.44,2.25,-0.61],"up":0}
-mrq14 73s SAYS gave up on myrtle.glb
-mrq14 75s drawn {"calls":282,"tris":1249876}
-mrq14 75s PROBLEMS 1 warning gave up on myrtle.glb
