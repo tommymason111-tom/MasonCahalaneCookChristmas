@@ -9,3 +9,6 @@ cb2 61s bmw grille draws 149 triangles 445941
 cb2 65s bmw wheel draws 293 triangles 832986
 cb2 67s bmw tail draws 130 triangles 457596
 cb2 69s bmw mirror draws 168 triangles 550250
+cb2 71s bmw handle draws 240 triangles 725095
+cb2 72s bmw top draws 143 triangles 538612
+cb2 72s PROBLEMS 1 warning sharper: strips could not be checked
