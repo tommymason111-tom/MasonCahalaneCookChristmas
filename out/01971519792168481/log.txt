@@ -1,1 +1,28 @@
 dr_tewkes_0 29s 90 doors, trying 0 to 18
+dr_tewkes_0 114s go 1: before middle 10.4 1in20 17.0; opening middle 9.1 1in20 17.8 worst 49; shutting middle 9.8 1in20 17.0 worst 35
+dr_tewkes_0 114s   Grandad's door @-2.2,-16.5: usual 10.4, worst 49 ms (in that one: 0 shaders, 19 pictures, 19 buffers, 1346 KB); in all 0 shaders, 1159 picture sends, most 2206 KB in one, 137 KB each
+dr_tewkes_0 114s   the spare room door @0.5,-3.5: usual 13.2, worst 35 ms (in that one: 0 shaders, 25 pictures, 12 buffers, 159 KB); in all 0 shaders, 1543 picture sends, most 260 KB in one, 75 KB each
+dr_tewkes_0 114s   a sideboard drawer @-3.2,-6.1: usual 13.2, worst 35 ms (in that one: 0 shaders, 20 pictures, 18 buffers, 181 KB); in all 0 shaders, 1329 picture sends, most 2236 KB in one, 211 KB each
+dr_tewkes_0 114s   a cupboard @-2.9,-7.8: usual 12.5, worst 29 ms (in that one: 0 shaders, 20 pictures, 14 buffers, 151 KB); in all 0 shaders, 1531 picture sends, most 183 KB in one, 72 KB each
+dr_tewkes_0 114s   Grandad's office door @-5.9,-6.5: usual 10.8, worst 26 ms (in that one: 0 shaders, 35 pictures, 12 buffers, 135 KB); in all 0 shaders, 1289 picture sends, most 1290 KB in one, 98 KB each
+dr_tewkes_0 114s   the fridge @-2.8,-7.7: usual 11.7, worst 25 ms (in that one: 0 shaders, 19 pictures, 17 buffers, 149 KB); in all 0 shaders, 1334 picture sends, most 2196 KB in one, 130 KB each
+dr_tewkes_0 114s   a sideboard drawer @-3.2,-6.1: usual 12.5, worst 25 ms (in that one: 0 shaders, 20 pictures, 23 buffers, 183 KB); in all 0 shaders, 1440 picture sends, most 188 KB in one, 84 KB each
+dr_tewkes_0 114s   the sideboard @-3.5,-6.1: usual 12.8, worst 24 ms (in that one: 0 shaders, 20 pictures, 13 buffers, 153 KB); in all 0 shaders, 1380 picture sends, most 160 KB in one, 72 KB each
+dr_tewkes_0 114s   the sideboard @-2.4,-6.4: usual 11.3, worst 23 ms (in that one: 0 shaders, 21 pictures, 17 buffers, 158 KB); in all 0 shaders, 1497 picture sends, most 2206 KB in one, 133 KB each
+dr_tewkes_0 114s   the box room door @-7.4,-8.3: usual 12.1, worst 23 ms (in that one: 0 shaders, 18 pictures, 17 buffers, 141 KB); in all 0 shaders, 1314 picture sends, most 245 KB in one, 76 KB each
+dr_tewkes_0 114s   the garden room door (left) @-5.8,-13.8: usual 10.4, worst 21 ms (in that one: 0 shaders, 17 pictures, 16 buffers, 157 KB); in all 0 shaders, 1293 picture sends, most 255 KB in one, 75 KB each
+dr_tewkes_0 114s   the oven @-2.9,-8.1: usual 11.7, worst 22 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 137 KB); in all 0 shaders, 1501 picture sends, most 210 KB in one, 73 KB each
+dr_tewkes_0 114s go 2: before middle 9.4 1in20 14.3; opening middle 8.4 1in20 15.0 worst 33; shutting middle 8.9 1in20 15.3 worst 47
+dr_tewkes_0 114s   Grandad's door @-2.2,-16.5: usual 9.4, worst 47 ms (in that one: 0 shaders, 19 pictures, 19 buffers, 1350 KB); in all 0 shaders, 1339 picture sends, most 1350 KB in one, 87 KB each
+dr_tewkes_0 114s   a sideboard drawer @-3.2,-6.1: usual 12.1, worst 33 ms (in that one: 0 shaders, 20 pictures, 16 buffers, 158 KB); in all 0 shaders, 1544 picture sends, most 2206 KB in one, 128 KB each
+dr_tewkes_0 114s   the box room door @-7.4,-8.3: usual 9.9, worst 28 ms (in that one: 0 shaders, 17 pictures, 17 buffers, 142 KB); in all 0 shaders, 1450 picture sends, most 2196 KB in one, 118 KB each
+dr_tewkes_0 114s   the oven @-2.9,-8.1: usual 10.5, worst 25 ms (in that one: 0 shaders, 19 pictures, 13 buffers, 127 KB); in all 0 shaders, 1520 picture sends, most 151 KB in one, 70 KB each
+dr_tewkes_0 114s   the sideboard @-3.5,-6.1: usual 10.8, worst 23 ms (in that one: 0 shaders, 20 pictures, 14 buffers, 169 KB); in all 0 shaders, 1624 picture sends, most 2223 KB in one, 134 KB each
+dr_tewkes_0 114s   the garden room door (left) @-5.8,-13.8: usual 10.3, worst 22 ms (in that one: 0 shaders, 16 pictures, 15 buffers, 127 KB); in all 0 shaders, 1393 picture sends, most 148 KB in one, 70 KB each
+dr_tewkes_0 114s   the en-suite door @-0.1,-10.6: usual 10.2, worst 21 ms (in that one: 0 shaders, 16 pictures, 15 buffers, 148 KB); in all 0 shaders, 1237 picture sends, most 2196 KB in one, 123 KB each
+dr_tewkes_0 114s   a sideboard drawer @-3.2,-6.1: usual 11.4, worst 23 ms (in that one: 0 shaders, 20 pictures, 16 buffers, 158 KB); in all 0 shaders, 1600 picture sends, most 168 KB in one, 77 KB each
+dr_tewkes_0 114s   a sideboard drawer @-3.2,-6.1: usual 11.2, worst 22 ms (in that one: 0 shaders, 20 pictures, 16 buffers, 158 KB); in all 0 shaders, 1684 picture sends, most 2206 KB in one, 124 KB each
+dr_tewkes_0 114s   the garden room door (right) @-5.9,-14: usual 10.0, worst 21 ms (in that one: 0 shaders, 17 pictures, 19 buffers, 171 KB); in all 0 shaders, 1517 picture sends, most 2219 KB in one, 124 KB each
+dr_tewkes_0 114s   the bathroom door @3,-1.7: usual 11.6, worst 21 ms (in that one: 0 shaders, 22 pictures, 15 buffers, 143 KB); in all 0 shaders, 1584 picture sends, most 157 KB in one, 71 KB each
+dr_tewkes_0 114s   a cupboard @-2.9,-7.8: usual 12.1, worst 21 ms (in that one: 0 shaders, 20 pictures, 16 buffers, 161 KB); in all 0 shaders, 1517 picture sends, most 168 KB in one, 76 KB each
+dr_tewkes_0 114s no errors
