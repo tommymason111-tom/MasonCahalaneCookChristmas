@@ -1,0 +1,8 @@
+m5quest 13s in
+m5quest 27s m_hall 13258
+m5quest 28s m_red 1342
+m5quest 30s m_yellow 1763
+m5quest 34s m_lounge 4191
+m5quest 36s m_bath 1888
+m5quest 38s m_ens 1989
+m5quest 38s PROBLEMS 1 warning sharper: strips could not be checked
