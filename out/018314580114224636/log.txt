@@ -1,6 +1,0 @@
-wk_iphone 32s here Dot* Wilf* Barry* of Wilf,Dot,Barry
-wk_iphone 32s Wilf: walked 140 m in 118 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 4, not about 2 s
-wk_iphone 32s Dot: walked 231 m in 117.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 4, not about 2.5 s
-wk_iphone 32s Barry: walked 168 m in 118 s, stood still 4 s (longest 4), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 3, not about 2 s
-wk_iphone 32s worst step 30.5 ms, on 5
-wk_iphone 32s PROBLEMS 1 warning sharper: strips could not be checked
