@@ -6,3 +6,8 @@ nav_t 12s ok DRIVE to Nan's house from 75,12 keeping left: 70 m in 7 s, longest 
 nav_t 13s ok DRIVE to Nan's house from -47,13: 52 m in 5 s, longest stood still 0.1 s, stopped at 7.8,13.5
 nav_t 14s ok DRIVE to Nan's house from 53,12 keeping left: 48 m in 5 s, longest stood still 0.1 s, stopped at 7.4,13.1
 nav_t 14s ok DRIVE to Nan's house from -69,13: 74 m in 6 s, longest stood still 0.1 s, stopped at 5.9,13.5
+nav_t 15s ok DRIVE to Nan's house from -80,12 keeping left: 85 m in 7 s, longest stood still 0.1 s, stopped at 6.9,13.2
+nav_t 16s ok DRIVE to Nan's house from 75,12: 70 m in 6 s, longest stood still 0.1 s, stopped at 3.8,13.3
+nav_t 17s ok DRIVE to Nan's house from -47,13 keeping left: 52 m in 5 s, longest stood still 0.1 s, stopped at 6.0,13.1
+nav_t 17s NAVCLEAR ALL RIGHT (tewkes)
+nav_t 17s no errors
