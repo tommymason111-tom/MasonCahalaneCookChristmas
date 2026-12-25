@@ -1,0 +1,7 @@
+mri3 14s SAYS sharper: strips could not be checked
+mri3 15s SAYS sharper: strips could not be checked
+mri3 28s ready {"ok":true,"ms":17385,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.5699999999999998,"s":1.0077021822849808,"eyeB":[-0.001,1.553,0.1]}
+mri3 28s yellow:eat:1.1 {"name":"yellow","pose":"eat","panes":"-8.81 -0.57 | -8.78 0.37 | -8.81 1.31 | -8.78 2.25","on":"yellow","bits":4,"away":1.99,"spent":0.38,"tris":23339,"picks":"23339","n":1,"waiting":0,"who":[],"s":1.008,"eyeOff":0.017,"handOff":[null,null],"bob":0,"root":[-7.61,0,0.37],"head":[-7.79,2.22,0.37],"up":0}
+mri3 40s bath:hold:0.9 {"name":"bath","pose":"hold","panes":"-4.25 1.44","on":"bath","bits":3,"away":1.8,"spent":0.46,"tris":47837,"picks":"46677 1160","n":2,"waiting":0,"who":[],"s":1.008,"eyeOff":0.016,"handOff":[null,0.17],"bob":0,"root":[-3.21,0,1.43],"head":[-3.35,2.22,1.44],"up":0}
+mri3 46s cost {"pageWith":3.7,"pageWithout":3,"glass":0.4,"ofThatYou":0.3,"tris":47837}
+mri3 46s PROBLEMS 2 warning sharper: strips could not be checked
