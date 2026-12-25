@@ -1,0 +1,8 @@
+rq7_t 7s the list shaders.dab48d38ce.bin
+rq7_t 7s title page up at 7.1 s: made 94 (on the title page 94), left 381, three.js asked 18, there 17
+rq7_t 8s VR pressed at 7.6 s: made 101 (on the title page 101), left 374, three.js asked 18, there 17
+rq7_t 9s in the hallway at 8.3 s: made 104 (on the title page 102), left 371, three.js asked 19, there 18
+rq7_t 12s last card picked at 12.0 s: made 119 (on the title page 102), left 356, three.js asked 19, there 18
+rq7_t 32s THROUGH THE DOOR at 31.9 s: made 227 (on the title page 102), left 240, three.js asked 158, there 144
+rq7_t 32s from the last card to the door 19.9 s; made in the hallway 123
+rq7_t 32s GAME IS ON buildTier medium
