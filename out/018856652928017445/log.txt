@@ -1,0 +1,10 @@
+d1_sun_3 0s python there after 0 s, cores 4
+d1_sun_3 406s [   2.8] thin 51356 milky 5
+[   2.9] house 334097
+[   2.9] lit by ['sun'] 1
+[ 203.7] flat things lit (904, 2048, 3)
+[ 404.2] air lit 208220
+d1_sun_3 406s back sun_3_air.npz 2048218
+d1_sun_3 406s back sun_3_flat.npz 1546938
+d1_sun_3 406s done in 405 s
+d1_sun_3 406s no errors
