@@ -1,0 +1,1 @@
+const fs = require('fs'); require(process.argv[2] + '/package/index.js')().then(w => { const m = w.parseWat('solve.wat', fs.readFileSync(process.argv[3], 'utf8'), { simd: true }); m.resolveNames(); m.validate({ simd: true }); const b = Buffer.from(m.toBinary({}).buffer); fs.writeFileSync(process.argv[4], b); console.log(b.length, 'bytes'); });
