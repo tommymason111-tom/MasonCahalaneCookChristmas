@@ -21,7 +21,6 @@ import { build25b } from './details_25b.js';
 import { buildMore1 } from './details_more1.js';
 import { buildMore2 } from './details_more2.js';
 import { buildMore3 } from './details_more3.js';
-import { buildAir } from './details_air.js';
 // (released in batches: the first twenty-five, then the hundred more in three parts)
 // THE OWNER ASKED FOR THESE OFF (both houses): paper hats on people's heads (R21), the garden gnome (M90), litter outside (the leaves
 // skittering about, M91; the paper aeroplane in the hedge, M97), puddles (M84), the washing line (M83), the bird feeder and its blue tits
@@ -40,7 +39,7 @@ const HOMES = {
 };
 // the big things pick their places first (a game board, the toaster, a lamp), before the small ones that fit in anywhere
 const BIG = ['M66', 'M53', 'M46', 'M13', 'M42', 'M67', 'M22', 'M43', 'M63', 'M36', 'M14', 'M16', 'M58', 'M38'];
-const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3], ['air', buildAir]];
+const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
 
 // THE HOUSE AS IT WAS BUILT: [each of the level's own shapes, where it stood, its points, its colour], written down as soon as it's finished (main.js), before there's anybody in it and before anything's moved. The map of
@@ -122,12 +121,13 @@ export function initDetails(game) {
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
     // (the sheet everything printed is on goes to the chip first, a strip a picture: it's 16 MB. What's printed isn't seen till it's all there, as before, and what never moves goes in after it)
+    if (game.modeId !== 'fling') jobs.push(() => still(D));      // (the clock, the switches' rockers, the windmill: last in, so they know which corners of the one big shape are theirs. moving_bits.js)
     jobs.push(function* () { yield* D.sheet(); yield* D.statics.steps(); yield 1; D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.sheet = function* () { const A = D.atlas, R = game.renderer; A.finish(); if (D.now || !R) return; let go = null, sent = false; inStrips(R, A.tex, () => new Promise(r => { go = r; }), 1).then(() => { sent = true; }, () => { sent = true; });
     for (yield WAIT; !sent; yield WAIT) { if (D.now) A.tex.needsUpdate = true; if (go) { const r = go; go = null; r(); } if (D.now) return; } };
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
-  D.puffs = new Puffs(scene, 520, false);
+  D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
   D.wind = { x: 0.35, z: -0.15 };
   let cur = null, most = 0;
   D.workMs = 0;
@@ -156,7 +156,7 @@ export function initDetails(game) {
         for (const c of D.culls) { const d2 = D.cam.distanceToSquared(c.o.position), v = d2 < (c.ind === ci ? c.r2 : 16); if (c.o.visible !== v) c.o.visible = v; } }      // (the other side of a wall: only close up, through a window)      // (small things far away aren't drawn: distance culling, not less detail)
       const prof = window.__detProf;
       for (const u of D.ups) if (u.on) { const tq = prof ? performance.now() : 0; try { u.fn(dt); if (prof) { const k = u.id || '?'; prof[k] = (prof[k] || 0) + performance.now() - tq; } } catch (e) { console.warn('details tick', e); u.on = false; u.pos = u.pos || D.cam.clone().setY(-999); } }
-      D.puffs.update(dt, D.wind);
+      D.puffs.update(dt, D.wind); D.motes.update(dt, D.wind);
     },
   };
   return api;
