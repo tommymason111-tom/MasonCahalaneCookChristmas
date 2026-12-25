@@ -140,7 +140,7 @@ export default class Wardrobe {
   }
   // tapped, or clicked: the wardrobe takes you home, the lamp's warmed, one of them has a word with you, and anywhere else it's a snowball (in a fight, it's always a snowball)
   tap(ray) {
-    const A = this.A, F = this.F; if (!A || !A.on || A.busy) return false; ray2.origin.set(ray.origin.x - A.x, ray.origin.y, ray.origin.z - A.z); const o = ray2.origin, d = ray2.direction.copy(ray.direction), w = F.hit(o, d, 9), f = ground(0, 3); if (!w && F.want === 'lamp' && F.post_(o, d)) return F.warmed();
+    const A = this.A, F = this.F; if (!A || !A.on || A.on !== this.P || A.busy) return false; ray2.origin.set(ray.origin.x - A.x, ray.origin.y, ray.origin.z - A.z); const o = ray2.origin, d = ray2.direction.copy(ray.direction), w = F.hit(o, d, 9), f = ground(0, 3); if (!w && F.want === 'lamp' && F.post_(o, d)) return F.warmed();
     box.min.set(DOOR[0] - 0.95, f, DOOR[1] - 0.35); box.max.set(DOOR[0] + 0.95, f + 2.4, DOOR[1] + 0.35); const q = w ? null : ray2.intersectBox(box, _v), far = q ? q.distanceTo(o) : Infinity; if (far < 4.5) { this.home(); return true; } if (w && !F.duel) return F.touch(w) || true; F.toss(o, d); return true;
   }
   // the trigger, in the headset: on one of them, on the lamp, or it's a snowball
