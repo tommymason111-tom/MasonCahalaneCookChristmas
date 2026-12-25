@@ -118,7 +118,7 @@ export class HouseUi {
   // world: { scene, camera, player, room, game, setPaused, isPaused, hopTo }
   join(world) { this.W = world; world.scene.add(this.root); this.hideAll(); this.band.clear(); if (this.made) this.warm(); }
   hideAll() { this.shut(); this.notes = []; if (!this.made) return; this.note.m.visible = false; this.note.t = 0; this.nan.hide(); this.hop.hide(); this.band.shut(); this.task = ''; this.band.hide('task'); }
-  leave() { this.hideAll(); if (this.W) this.W.player.handsOff = false; this.later = 0; this.soon = false; this.off(); this.root.removeFromParent(); this.band.clear(); this.W = null; }
+  leave() { this.hideAll(); if (this.nw) this.nw.on = false; if (this.W) this.W.player.handsOff = false; this.later = 0; this.soon = false; this.off(); this.root.removeFromParent(); this.band.clear(); this.W = null; }
   // (built off to the side with the rest of the house, so the first press of Y is as quick as the last)
   warm() { this.root.updateMatrixWorld(true); }
 
@@ -198,10 +198,13 @@ export class HouseUi {
     const P = this.open; if (P) { this.t += dt; const r = this.pt.update(P.things); P.point(r.hot, dt); p.handsOff = true; p.handPose = this.pt.poses; if (w.isPaused()) handsIdle(this.pt.poses); if (r.pressed && this.t > 0.2) r.pressed.fn(); }
     this.tick(dt); if (this.test) this.test.tick(dt, w);
     const C = this.A.comfort; if (C.hop && !P && !p.drive && !w.isPaused()) this.hop.update(this, dt); else this.hop.hide(); p.noWalk = !!C.hop;
-    if (w.isPaused()) return; if (!this.fed) this.H = null, this.nan.hide(); this.fed = false;
+    if (w.isPaused()) return; if (!this.fed) { this.H = null; this.nan.hide(); if (this.nw && this.nw.on) { this.nw.on = false; this.band.hide('nan'); } } this.fed = false;
   }
   // Nan's Hangry, each picture it's going on (feednan.js)
-  hangry(dt, D) { if (!this.made) return; this.fed = true; this.H = this.nan.update(dt, D, this); }
+  hangry(dt, D) {
+    if (!this.made) return; this.fed = true; const H = this.H = this.nan.update(dt, D, this), line = D.todo || H.what, small = D.how || H.where, img = D.pic ? picture(D.pic, D.url, () => {}) : null, N = this.nw || (this.nw = {}), B = this.band;
+    // (what she's after, and where, on your wrist. A new thing to do buzzes)
+    if (!N.on || N.line !== line || N.small !== small || N.img !== img || N.st !== H.st) { N.on = true; N.line = line; N.small = small; N.img = img; N.st = H.st; B.show('nan', { title: FEELS[H.st], line, small, pic: img, face: 'nan' + H.st, hue: true, keep: true }); } B.how('nan', H.v); }
 }
 
 // ---------------- NAN'S HANGRY: the card over her head, the fairy lights, the sign ----------------
@@ -238,7 +241,7 @@ class NanCards {
         _w.x += rx / l * this.out; _w.z += rz / l * this.out; }
       const jump = this.sat.distanceTo(_w) > 0.6; if (jump && this.pop > 0.02) this.pop = Math.max(0, this.pop - dt * 7); else { if (jump) this.sat.copy(_w); else this.sat.lerp(_w, Math.min(1, dt * 6)); this.pop = Math.min(1, this.pop + dt * 4); }
       const img = D.pic ? picture(D.pic, D.url, () => { this.skey = ''; }) : null, key = `${D.name}|${D.line}|${img ? 1 : 0}`; if (key !== this.skey && (!jump || this.pop < 0.03)) { this.skey = key; again(this.stex, this.sw, this.sh, 1000, (g, W, H) => { V.paper(g, W, H, { r: 10 }); if (img) { const k = Math.min(230 / img.width, 200 / img.height); g.drawImage(img, W / 2 - img.width * k / 2, 122 - img.height * k / 2, img.width * k, img.height * k); } else if (D.emoji) { g.font = '150px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(D.emoji, W / 2, 126); } g.fillStyle = V.RED; V.fit(g, D.name, W / 2, 262, W - 44, 66, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, D.line, W / 2, 338, W - 50, 44, V.TEXT, 600); }); }
-      const d = Math.hypot(this.sat.x - ex, this.sat.z - ez), k = (D.beside ? clamp(d / 1.65, 0.78, 1.7) : clamp(d / 2.6, 0.55, 1.5)) * (D.door ? clamp((d - 0.55) / 0.75, 0, 1) : 1) * (this.pop * this.pop * (3 - 2 * this.pop)); S.visible = k > 0.02 && d > 0.45; S.position.copy(this.sat); S.position.y += Math.sin(this.t * 2) * 0.012 + (D.beside || D.door ? 0 : Math.max(0, k - 1) * 0.2 + 0.06);      // (bigger further off, but it grows upwards: what's under it is never covered)
+      const d = Math.hypot(this.sat.x - ex, this.sat.z - ez), k = (D.beside ? clamp(d / 1.65, 0.78, 1.7) * 0.74 : clamp(d / 2.6, 0.55, 1.5)) * (D.door ? clamp((d - 0.55) / 0.75, 0, 1) : 1) * (this.pop * this.pop * (3 - 2 * this.pop)); S.visible = k > 0.02 && d > 0.45; S.position.copy(this.sat); S.position.y += Math.sin(this.t * 2) * 0.012 + (D.beside || D.door ? 0 : Math.max(0, k - 1) * 0.2 + 0.06);      // (bigger further off, but it grows upwards: what's under it is never covered)
       S.scale.setScalar(Math.max(0.001, k)); S.up.set(0, 1, 0); S.lookAt(ex, ey, ez);
     } else { S.visible = false; this.pop = 0; }
     return { v: D.v, st: D.stage, what: D.title || D.name || '', where: D.where || D.line || '' };

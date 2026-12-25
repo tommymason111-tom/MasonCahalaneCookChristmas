@@ -159,7 +159,7 @@ export class Taps {
   wake() { this.live = true; }
   squeak(H) { if (this.t - (H.sq || -9) < 0.25) return; H.sq = this.t; snd('tapTurn', H.w, 0.5); }
   started(U) { U.t = 0; U.left = 0; if (!U.drop) this.land(U); if (Math.random() < 0.55) this.say(U, U.kind, 1.6); if (!this.g.renderer.xr.isPresenting) this.tell('screen', U.H.some(h => h.as === 'mix') ? '🚰 Tap it again for hot, and once more for off' : '🚰 Tap it again to turn it off'); }
-  tell(k, t) { if (this.told.has(k)) return; this.told.add(k); if (this.g.renderer.xr.isPresenting) { this.g.hud.toast(t, 4); return; } const o = this.o.touch; if (this.g.player.flatMode && o && o.hint) o.hint(t); else this.g.hud.toast(t, 4); }
+  tell(k, t) { if (this.told.has(k)) return; this.told.add(k); if (this.g.renderer.xr.isPresenting) { this.g.hud.tip('taps', { title: 'The taps', line: t }, 4); return; } const o = this.o.touch; if (this.g.player.flatMode && o && o.hint) o.hint(t); else this.g.hud.toast(t, 4); }
   // somebody near has something to say
   say(U, key, wait = 0) { if (this.said > 0) return; const P = U.out; let c = null, bd = 5; for (const q of this.g.cast || []) { if (!SAY[q.id] || q.down || !q.rag || q.isMe) continue; const r = q.rag.root, d = Math.hypot(r.x - P.x, r.z - P.z); if (d < bd && Math.abs(r.y - P.y) < 2.2) { bd = d; c = q; } } if (!c) return; const L = SAY[c.id], l = key === 'off' ? L.off : L[key] && Math.random() < 0.7 ? L[key] : L.any; if (!l) return; const s = pick(l); if (s === this.last) return; this.last = s; this.said = rnd(26, 45); this.soon = { c, s, t: wait }; }
   // a tap of the finger (or the mouse)

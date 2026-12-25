@@ -5,8 +5,8 @@
 //   game.wrist (null when you're not in the headset: a phone and a computer have their own small cards)
 //   wrist.show(id, { title, line, small, step, of, pic })   what to do now. line: one short thing, in big letters. title: what it's for; small: a second line, if it needs one; step, of: "3 of 7";
 //                                                           pic: a canvas or an image, if there is one. The same id again: it's changed. It's there until
-//                                                           secs: it goes by itself after that long (not while you're reading it). keep: it's changed, but it doesn't come back on top of a newer one;
-//                                                           quiet: no buzz, no glow
+//                                                           secs: it goes by itself after that long, or once you've read it. keep: it's changed, but it doesn't come back on top of a newer one;
+//                                                           quiet: no buzz, no glow; face: it's how Nan is that's on the watch; hue: the bar's red when it's low
 //   wrist.hide(id)                                          (several at once: the last one asked for is the one you see)
 //   wrist.how(id, k)                                        how far along it is, 0 to 1: a bar along the bottom (null: no bar). As often as you like: nothing's drawn again
 //   wrist.on                                                true while something's shown
@@ -34,8 +34,8 @@ export class Wrist {
 
   // ---------------------------------------------------------------- what's asked for
   show(id, o) {
-    if (!o) return this.hide(id); const N = { id, title: say(o.title), line: say(o.line), small: say(o.small), step: o.step || 0, of: o.of || 0, pic: o.pic || null, k: null, left: o.secs || null }, i = this.L.findIndex(q => q.id === id), was = i >= 0 ? this.L[i] : null;
-    if (was && was.title === N.title && was.line === N.line && was.small === N.small && was.step === N.step && was.of === N.of && was.pic === N.pic && (i === this.L.length - 1 || o.keep)) { was.left = N.left; return; }
+    if (!o) return this.hide(id); const N = { id, title: say(o.title), line: say(o.line), small: say(o.small), step: o.step || 0, of: o.of || 0, pic: o.pic || null, face: o.face || '', hue: !!o.hue, k: null, left: o.secs || null }, i = this.L.findIndex(q => q.id === id), was = i >= 0 ? this.L[i] : null;
+    if (was && was.title === N.title && was.line === N.line && was.small === N.small && was.step === N.step && was.of === N.of && was.pic === N.pic && was.face === N.face && (i === this.L.length - 1 || o.keep)) { was.left = N.left; return; }
     if (was) N.k = was.k; if (was && o.keep) this.L[i] = N; else { if (was) this.L.splice(i, 1); this.L.push(N); } if (this.now !== N) return;      // (keep: it's changed, but it doesn't come back on top of a newer one)
     // (a number that's only counting isn't news)
     const n = (q) => q ? q.line.replace(/[\d.,:]+/g, '#') + q.step : ''; this.dirty = true; if (n(was) !== n(N) && !o.quiet) this.fresh();
@@ -81,12 +81,12 @@ export class Wrist {
     this.case.updateWorldMatrix(true, false); _a.setFromMatrixPosition(this.case.matrixWorld); cam.getWorldPosition(_c); cam.getWorldQuaternion(_q); _f.set(0, 0, -1).applyQuaternion(_q); _b.subVectors(_c, _a); const d = _b.length() / K; _b.normalize(); _n.set(0, 1, 0).transformDirection(this.case.matrixWorld); const turned = _n.dot(_b), see = -_f.dot(_b);
     // looked at: turned to you, not too far off, or brought right up. (At arm's length, doing something, it isn't.) It stays till you look away
     const was = this.open; let look; if (was) { _n.subVectors(this.card.position, _c).normalize(); look = d < 0.78 && d > 0.13 && (see > 0.9 || _f.dot(_n) > 0.95) && (turned > 0.05 || d < 0.56); } else look = see > 0.9 && d > 0.17 && (turned > 0.45 && d < 0.6 || turned > 0.0 && d < 0.46);
-    if (busy) { this.open = false; this.wait = 0; } else if (look !== was) { this.wait += dt; if (this.wait > (was ? 0.3 : 0.14)) { this.open = look; this.wait = 0; if (look) this.opened(); } } else this.wait = 0;
-    this.k = clamp(this.k + (this.open ? dt / 0.17 : -dt / 0.13), 0, 1); const M = this.card; M.visible = this.k > 0.01;
+    if (busy) { this.open = false; this.wait = 0; } else if (look !== was) { this.wait += dt; if (this.wait > (was ? 0.3 : 0.14)) { this.open = look; this.wait = 0; if (look) this.opened(); else if (this.now && this.now.left != null && this.readT > 0.9) this.hide(this.now.id); this.readT = 0; } } else this.wait = 0;
+    if (this.open) this.readT = (this.readT || 0) + dt; this.k = clamp(this.k + (this.open ? dt / 0.17 : -dt / 0.13), 0, 1); const M = this.card; M.visible = this.k > 0.01;
     if (M.visible) { this.print(); const e = this.k * this.k * (3 - 2 * this.k), s = clamp(d / READ, 0.62, 1.2) * K, tall = (this.tall || H) * s;
       // over the wrist as you see it, clear of your hand, and a little nearer to you than it is
       _n.set(0, 1, 0).addScaledVector(_f.set(0, 1, 0).applyQuaternion(_q), 0.5); _n.addScaledVector(_b, -_n.dot(_b)).normalize(); _a.addScaledVector(_n, 0.038 * K + tall / 2 * e).addScaledVector(_b, 0.035 * K); const r = p.rig; r.updateWorldMatrix(true, false); r.worldToLocal(_a); if (this.k < 0.3 && !this.wasUp) this.at.copy(_a); else this.at.lerp(_a, 1 - Math.exp(-dt * 22)); this.wasUp = true;      // (steadied against you, not the room: it doesn't shake with your hand, or trail as you walk)
-      M.position.copy(this.at); r.localToWorld(M.position); _b.subVectors(_c, M.position).normalize(); _a.crossVectors(_n, _b).normalize(); _n.crossVectors(_b, _a); _m.makeBasis(_a, _n, _b); M.quaternion.setFromRotationMatrix(_m); M.scale.setScalar(s * (0.25 + 0.75 * e)); M.translateY(-(H - (this.tall || H)) / 2 * M.scale.x); M.material.opacity = e; const N = this.now, b = !!N && N.k != null; this.back.visible = this.fill.visible = b; if (b) { this.fill.scale.x = W * 0.84 * Math.max(0.001, N.k); this.back.material.opacity = this.fill.material.opacity = e; this.back.position.y = this.fill.position.y = H / 2 - (this.barY || 0); } } else this.wasUp = false;
+      M.position.copy(this.at); r.localToWorld(M.position); _b.subVectors(_c, M.position).normalize(); _a.crossVectors(_n, _b).normalize(); _n.crossVectors(_b, _a); _m.makeBasis(_a, _n, _b); M.quaternion.setFromRotationMatrix(_m); M.scale.setScalar(s * (0.25 + 0.75 * e)); M.translateY(-(H - (this.tall || H)) / 2 * M.scale.x); M.material.opacity = e; const N = this.now, b = !!N && N.k != null; this.back.visible = this.fill.visible = b; if (b) { const c = !N.hue || N.k > 0.5 ? 0x1f9a52 : N.k > 0.25 ? 0xe08a1e : 0xc8202c; if (c !== this.fc) this.fill.material.color.setHex(this.fc = c); this.fill.scale.x = W * 0.84 * Math.max(0.001, N.k); this.back.material.opacity = this.fill.material.opacity = e; this.back.position.y = this.fill.position.y = H / 2 - (this.barY || 0); } } else this.wasUp = false;
     this.small(); this.nag(dt); }
   opened() { this.news = false; this.newT = 9; if (this.on && this.seen < 3) { this.seen++; try { localStorage.setItem(SEEN, String(this.seen)); } catch (e) { /* fine */ } } }
   // the buzz, the glow, and (till you've found it for yourself) being told where to look
@@ -110,7 +110,7 @@ export class Wrist {
     return tall; }
   // the watch's own little screen: which step you're on, or how Nan is, or a sprig of holly
   small() {
-    const N = this.now, key = N ? (N.of > 1 ? `${N.step}/${N.of}` : 'i') : 'u' + (this.ui.tiny ? this.ui.tiny() : ''); if (key === this.fkey) return; this.fkey = key; const cv = this.ftex.image, g = cv.getContext('2d'), w = 30, h = 34; g.setTransform(1, 0, 0, 1, 0, 0); g.scale(cv.width / w, cv.height / h); const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#1c2b22'); f.addColorStop(1, '#0d1611'); g.fillStyle = f; g.fillRect(0, 0, w, h);
-    if (N && N.of > 1) { g.fillStyle = '#fff6df'; V.fit(g, String(N.step), w / 2, h * 0.40, w - 8, 19, V.TEXT, 600); g.fillStyle = '#ffd27a'; V.fit(g, 'of ' + N.of, w / 2, h * 0.77, w - 6, 8, V.TEXT, 600); } else if (N) { g.fillStyle = '#ffd27a'; V.rr(g, 7, 7, 16, 20, 2.4); g.fill(); g.fillStyle = '#6b1a26'; for (let i = 0; i < 4; i++) g.fillRect(9.6, 11 + i * 3.8, i === 3 ? 7 : 10.8, 1.5); } else if (!(this.ui.face && this.ui.face(g, w, h))) V.holly(g, w / 2, h * 0.62, 0.62);
+    const N = this.now, key = N ? (N.of > 1 ? `${N.step}/${N.of}` : 'i' + N.face) : 'u' + (this.ui.tiny ? this.ui.tiny() : ''); if (key === this.fkey) return; this.fkey = key; const cv = this.ftex.image, g = cv.getContext('2d'), w = 30, h = 34; g.setTransform(1, 0, 0, 1, 0, 0); g.scale(cv.width / w, cv.height / h); const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#1c2b22'); f.addColorStop(1, '#0d1611'); g.fillStyle = f; g.fillRect(0, 0, w, h);
+    if (N && N.of > 1) { g.fillStyle = '#fff6df'; V.fit(g, String(N.step), w / 2, h * 0.40, w - 8, 19, V.TEXT, 600); g.fillStyle = '#ffd27a'; V.fit(g, 'of ' + N.of, w / 2, h * 0.77, w - 6, 8, V.TEXT, 600); } else if (N && N.face && this.ui.face(g, w, h)) { /* Nan's face */ } else if (N) { g.fillStyle = '#ffd27a'; V.rr(g, 7, 7, 16, 20, 2.4); g.fill(); g.fillStyle = '#6b1a26'; for (let i = 0; i < 4; i++) g.fillRect(9.6, 11 + i * 3.8, i === 3 ? 7 : 10.8, 1.5); } else if (!(this.ui.face && this.ui.face(g, w, h))) V.holly(g, w / 2, h * 0.62, 0.62);
     this.ftex.needsUpdate = true; }
 }
