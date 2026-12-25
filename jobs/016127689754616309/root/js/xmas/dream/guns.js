@@ -39,7 +39,7 @@ export const RULES = {
 };
 const buzz = (p) => { if (haptics.on) try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };      // (a phone's own: Android's, that is)
 const NEAR = 0.17, LET = 0.30, RANGE = 170;      // (how near its place on a long gun your left hand helps from, and how far off it lets go again)
-const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _o = V(), _to = V(), _r = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _s = V(), _eu = new THREE.Euler(), ZERO = V(), NOAXES = [0, 0, 0, 0], HIT = { point: V(), dir: V(), power: 1, kind: 'bullet' }, PEL = Array.from({ length: 5 }, () => ({ who: null, power: 0, point: V(), dir: V() }));      // (PEL: a shotgun's pellets, added up for each one they reach: one knock each, not nine)
+const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _o = V(), _to = V(), _r = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _s = V(), _eu = new THREE.Euler(), ZERO = V(), HIT = { point: V(), dir: V(), power: 1, kind: 'bullet' }, PEL = Array.from({ length: 5 }, () => ({ who: null, power: 0, point: V(), dir: V() }));      // (PEL: a shotgun's pellets, added up for each one they reach: one knock each, not nine)
 
 export class Guns {
   constructor(d) {
@@ -140,10 +140,9 @@ export class Guns {
     if (!b) return; const ax = g.axes.length >= 4 ? g.axes[2] : g.axes[0] || 0, ay = g.axes.length >= 4 ? g.axes[3] : g.axes[1] || 0, y = Math.abs(ay) > 0.72 && Math.abs(ax) < 0.45 ? Math.sign(ay) : 0; if (y && !this.sy && !this.p.emoteLock) this.next(y < 0 ? 1 : -1); this.sy = !!y || (this.sy && Math.abs(ay) > 0.35);
   }
   // B, and all that hand does while the wheel's open (true: it's the wheel's)
-  round(h, b, v) { const W = this.wheel, five = !!(b && b[5] && b[5].pressed), was = this.b5; this.b5 = five; if (W.open && h.isHand) { W.shut(); return false; } if (W.open) { const g = h.source.gamepad, a = (g && g.axes) || NOAXES, i = a.length >= 4 ? 2 : 0; W.pad(h, v, five, a[i] || 0, a[i + 1] || 0, was); return true; } if (five && !was && this.live && !this.p.emoteLock && this.have.length) { if (this.stowed) this.no(); else { W.wait = true; W.show(h); return true; } } return false; }
+  round(h, b, v) { const W = this.wheel, five = !!(b && b[5] && b[5].pressed), was = this.b5; this.b5 = five; if (W.open) { const a = h.source.gamepad.axes, i = a.length >= 4 ? 2 : 0; W.pad(h, v, five, a[i] || 0, a[i + 1] || 0, was); return true; } if (five && !was && this.live && !this.p.emoteLock && this.have.length) { if (this.stowed) this.no(); else { W.wait = true; W.show(h); return true; } } return false; }
   // (nothing in it: B opens the wheel all the same. The hand's not ours then, so it's watched for here)
-  idle(h) { const g = h && h.source && !h.isHand && h.source.gamepad; if (!g || !h.tracked || this.p.menuLock) { this.b5 = true; if (this.wheel.open && !this.wheel.flat) this.wheel.shut(); return; }      // (the controller put down for your own hands with it up: there's no B on those)
-    this.round(h, g.buttons, g.buttons[0] ? g.buttons[0].value || (g.buttons[0].pressed ? 1 : 0) : 0); }
+  idle(h) { const g = h && h.source && !h.isHand && h.source.gamepad; if (!g || !h.tracked || this.p.menuLock) { this.b5 = true; return; } this.round(h, g.buttons, g.buttons[0] ? g.buttons[0].value || (g.buttons[0].pressed ? 1 : 0) : 0); }
   // MANUAL steering, with a gun out: the right trigger's the gun's, so the left stick's the pedals (drive.js does it). Said, once
   pedals() { const W = this.d.o.driving.wheel; if (this.xr && W && W.manual) this.say('pedals', 'Right trigger fires now: the left stick is go and stop', 600); }
 
@@ -271,10 +270,8 @@ export class Guns {
   shot(from, to, kind = 'pistol', loud = 1) { if (!this.isReady) return; const fx = this.fx, me = this.d.at; _a.subVectors(to, from).normalize(); fx.flash(from, _a, 0.17); fx.streak(from, to, { w: 0.016, r: 1, g: 0.75, b: 0.45, a: 0.8, speed: 190 }); this.sfx.play(kind === 'ak' ? 'ak' : kind === 'shotgun' ? 'shotgun' : 'pistol', from, 0.55 * loud, 0.92, 0.6); if (to.distanceToSquared(me) > 1.2) { fx.puff(to, 0.2, 0.72, 0.70, 0.66, 1); if (this.hits.nans(to)) return; this.sfx.play('thud', to, 0.3, 1, 0); } }
 
   // ---------------------------------------------------------------- put away
-  // (paused, or a menu: the wheel's not left up)
-  hush() { if (!this.isReady) return; this.keys.let(); this.wheel.shut(true); }
   stop() {
-    this.want = null; if (!this.isReady) { this.have.length = 0; this.holding = null; return; } this.aim(false); this.none(); this.have.length = 0; this.last = this.away_ = null; this.free('left'); this.free('right'); this.reset(); this.said = {}; this.hintT = undefined; this.wheel.shut(true); this.lying.stop(); for (const r of this.R) { r.on = false; r.g.visible = false; r.g.removeFromParent(); } this.alive.stop(); this.police.stop(); this.folk.reset(); this.club.reset(); this.hits.true.clear(this.fx); this.fx.clear(); this.fx.boomAt = null; this.sfx.stop(); this.keys.stop(); for (const h of this.p.hands) if (h.extra && h.extra.gun) h.extra = null; this.change();
+    this.want = null; if (!this.isReady) { this.have.length = 0; this.holding = null; return; } this.aim(false); this.none(); this.have.length = 0; this.last = this.away_ = null; this.free('left'); this.free('right'); this.reset(); this.said = {}; this.hintT = undefined; this.wheel.shut(); this.lying.stop(); for (const r of this.R) { r.on = false; r.g.visible = false; r.g.removeFromParent(); } this.alive.stop(); this.police.stop(); this.folk.reset(); this.club.reset(); this.hits.true.clear(this.fx); this.fx.clear(); this.fx.boomAt = null; this.sfx.stop(); this.keys.stop(); for (const h of this.p.hands) if (h.extra && h.extra.gun) h.extra = null; this.change();
   }
   dispose() { this.stop(); this.dead = true; this.isReady = false; if (this.keys) this.keys.dispose(); if (this.wheel) this.wheel.dispose(); if (this.lying) this.lying.dispose(); if (this.police) this.police.dispose(); if (this.hits) this.hits.true.dispose(); if (this.G) for (const k in this.G) this.G[k].gone(); this.G = null; if (this.fx) this.fx.dispose(); if (this.sfx) this.sfx.dispose(); LOOK.unload(); }
 }
