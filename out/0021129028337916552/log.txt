@@ -1,0 +1,9 @@
+L8vT 22s in {"little":[true,0,102,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":141}
+L8vT 28s time ["night",0.55,1,1,["ready",1,true]]
+L8vT 55s h tw_liv night draws 336 triangles 1100631 mid 336,1100631 {"walls":534,"near":48,"from":81,"asked":178,"hid":24,"ready":true}
+L8vT 55s v tw_liv night draws 190 triangles 442853 
+L8vT 55s time ["night",0.55,1,1,["ready",1,true]]
+L8vT 65s h tw_archie2 night draws 201 triangles 619315 mid 201,619319 {"walls":534,"near":48,"from":81,"asked":109,"hid":20,"ready":true}
+L8vT 65s v tw_archie2 night draws 110 triangles 262940 
+L8vT 65s memory {"geometries":507,"textures":405}
+L8vT 65s PROBLEMS 1 warning sharper: strips could not be checked
