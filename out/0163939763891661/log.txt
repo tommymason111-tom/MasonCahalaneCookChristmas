@@ -47,3 +47,25 @@ fn_f 43s pinacolada 3 pour | Pick up the coconut cream | took
 fn_f 43s pinacolada 3 pour | Tip it over the blender | half 0.50
 fn_f 44s pinacolada 3 pour | Keep pouring... | poured
 fn_f 44s pinacolada 4 pour |  | waiting
+fn_f 45s pinacolada 4 pour | Open the tall fridge | opened
+fn_f 45s pinacolada 4 pour | Pick up the pineapple juice | took
+fn_f 46s pinacolada 4 pour | Tip it over the blender | half 0.51
+fn_f 46s pinacolada 4 pour | Keep pouring... | poured
+fn_f 46s pinacolada 5 lid |  | waiting
+fn_f 46s pinacolada 5 lid | Put something down first | let go
+fn_f 47s pinacolada 5 lid | Pick up the blender's lid | took
+fn_f 47s pinacolada 5 lid | Put the lid on the blender | lid false
+fn_f 47s pinacolada 5 lid | Put the lid on the blender | lid true
+fn_f 47s pinacolada 5  | Press the green button | pressed
+fn_f 47s pinacolada 5  | Stand back: it's noisy | waited
+fn_f 48s pinacolada 5  | Stand back: it's noisy | waited
+fn_f 48s pinacolada 5  | Stand back: it's noisy | waited
+fn_f 48s pinacolada 5  | Stand back: it's noisy | waited
+fn_f 48s pinacolada 5  | Stand back: it's noisy | waited
+fn_f 48s pinacolada 5  | Stand back: it's noisy | waited
+fn_f 48s pinacolada 5  | Stand back: it's noisy | waited
+fn_f 48s STUCK {"n":0,"k":0.7905982905982889,"held":[null,"scoop"],"at":[3.91,1.435,-1.89],"aim":[null,null]}
+fn_f 48s pinacolada MADE {"M":true,"done":0,"held":[null,"bar_lay"],"full":null,"on":null,"cubes":0,"worst":38.1,"over40":0,"avg":3.8,"frames":1264}
+fn_f 49s PROBLEMS 3 warning sharper: strips could not be checked
+   pinacolada stuck: Stand back: it's noisy / waited
+   pinacolada not finished
