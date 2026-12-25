@@ -2,9 +2,8 @@
 // pull the trigger); on a phone or a computer a tap on it (or on MAKE A DRINK) brings the same menu up on the screen. While you're making one: a card with what to do and where it is, a gold
 // arrow over the very thing, and (on a screen) one big button that does it.
 import * as THREE from 'three';
-import { Panel, Pointer, sheet } from './vrparts.js';
+import { Panel, Pointer } from './vrparts.js';
 import * as V from './vrcards.js';
-import { Follow } from './follow.js';
 import { fingerTip } from '../player.js';
 import { RECIPES } from './bar_recipes.js';
 import { SPOT } from './bar_spots.js';
@@ -48,7 +47,7 @@ const CSS = `#bar-ui{position:fixed;inset:0;z-index:24;pointer-events:none;font-
 const ARROW = '<svg viewBox="0 0 24 24"><path d="M12 2l8 10h-5v10H9V12H4z" fill="currentColor"/></svg>';
 
 export class Ui {
-  constructor(bar) { this.bar = bar; this.g = bar.g; this.root = new THREE.Group(); this.root.name = 'the bar: cards'; this.g.scene.add(this.root); this.C = null; this.t = 0; this.dingT = 0; this.hang = new Follow(); this.nudgeT = 0; this.poses = {}; this.arm = {}; this.angle = 0; }
+  constructor(bar) { this.bar = bar; this.g = bar.g; this.root = new THREE.Group(); this.root.name = 'the bar: cards'; this.g.scene.add(this.root); this.C = null; this.t = 0; this.dingT = 0; this.nudgeT = 0; this.poses = {}; this.arm = {}; this.angle = 0; }
   get vr() { return this.g.renderer.xr.isPresenting; }
   // the board on the bar, the gold arrow and the glow: a bit at a time
   async build(step) {
@@ -59,8 +58,7 @@ export class Ui {
     // the arrow (gold, bobbing) and what glows round the thing
     const pts = [[0, 0], [0.032, 0.045], [0.0135, 0.045], [0.0135, 0.1], [0, 0.1]].map(p => new THREE.Vector2(...p)), A = this.arrow = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), new THREE.MeshLambertMaterial({ color: 0xffc61e, emissive: 0xe07a00, emissiveIntensity: 0.55 })); A.name = 'over here'; const c = document.createElement('canvas'); c.width = c.height = 128; { const q = c.getContext('2d'), r = q.createRadialGradient(64, 64, 6, 64, 64, 64); r.addColorStop(0, 'rgba(255,214,90,0.95)'); r.addColorStop(0.35, 'rgba(255,190,50,0.42)'); r.addColorStop(1, 'rgba(255,170,20,0)'); q.fillStyle = r; q.fillRect(0, 0, 128, 128); }
     this.haloT = new THREE.CanvasTexture(c); const B = this.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.haloT, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); B.renderOrder = 4; for (const o of [A, B]) { o.userData.live = true; o.raycast = () => {}; o.visible = false; K.add(o); }
-    // the headset's card
-    const T = this.note = { w: 0.56, h: 0.235, m: null }; T.tex = V.paint(T.w, T.h, () => {}, 1100); T.m = sheet(T.tex, T.w, T.h, { r: 0.014, order: 9004 }); T.m.visible = false; this.root.add(T.m); const bar = (col, o) => { const g = new THREE.PlaneGeometry(1, 1); g.translate(0.5, 0, 0); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); m.renderOrder = o; m.position.set(-0.23, -0.097, 0.001); m.scale.set(0.46, 0.011, 1); m.visible = false; m.userData.live = true; T.m.add(m); return m; }; T.back = bar(0xdccaa6, 9005); T.fill = bar(0x1f9a52, 9006); await step();
+    await step();
   }
   face(s) { if (s === this.side) return; this.side = s; const r = this.board.root; r.rotation.set(0, s * H, 0); r.position.set(s * 0.017, 0.3, 0); }
   // ---------------------------------------------------------------- the screen's own (phone, computer)
@@ -74,14 +72,15 @@ export class Ui {
   }
   open(on) { this.dom(); this.D.menu.hidden = !on; if (on && document.pointerLockElement) try { document.exitPointerLock(); } catch (e) { /* fine */ } }
   // the words. C: { title, n, of, step, text, where, say, label }, or nothing to put it away
-  card(C) { this.C = C; this.far = undefined; if (!C) { if (this.D) this.D.card.hidden = true; if (this.note) this.note.m.visible = false; return; } if (this.vr) this.print(); else { this.dom(); const D = this.D; D.t.textContent = C.title; D.n.textContent = C.n ? `step ${C.n} of ${C.of}: ${C.step}` : C.step === C.text ? '' : C.step; D.m.textContent = C.text; D.w.textContent = C.where; D.s.textContent = C.say; } }
-  print() { const T = this.note, C = this.C; if (!T || !C) return; const c = T.tex.image, g = c.getContext('2d'), k = c.width / (T.w * 1000), W = T.w * 1000, Hh = T.h * 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(k, k); V.paper(g, W, Hh, { r: 14, inset: 6 }); g.fillStyle = V.RED; V.fit(g, C.n ? `${C.title}  ·  step ${C.n} of ${C.of}  ·  ${C.step}` : C.title, W / 2, 30, W - 50, 21, V.TEXT, 600); g.strokeStyle = 'rgba(160,110,60,0.35)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(40, 48); g.lineTo(W - 40, 48); g.stroke(); g.fillStyle = V.INK; const say = C.say || ''; V.fit(g, C.text, W / 2, say || C.where ? 84 : 110, W - 50, 41, V.TEXT, 600); g.fillStyle = '#6b4a38'; if (C.where) V.fit(g, C.where, W / 2, 130, W - 44, 25, V.TEXT, 500); if (say) { g.fillStyle = '#8a6a4a'; V.fit(g, say, W / 2, 166, W - 44, 21, V.TEXT, 500); } T.tex.needsUpdate = true; T.m.visible = true; }
+  card(C) { this.C = C; this.far = undefined; if (this.bar.board) this.bar.board.card(C, C && RECIPES.find(R => R.name === C.title)); if (!C) { if (this.D) this.D.card.hidden = true; if (this.g.wrist) this.g.wrist.hide('bar'); return; } if (this.vr) this.print(); else { this.dom(); const D = this.D; D.t.textContent = C.title; D.n.textContent = C.n ? `step ${C.n} of ${C.of}: ${C.step}` : C.step === C.text ? '' : C.step; D.m.textContent = C.text; D.w.textContent = C.where; D.s.textContent = C.say; } }
+  // in the headset it's on your left wrist (wrist.js), and on the blackboard over the bottles for everybody (bar_board.js)
+  print() { const C = this.C, w = this.g.wrist; if (w && C) w.show('bar', { title: C.title, line: C.text, small: C.where || C.say, step: C.n, of: C.of }); }
   tick() { this.dingT = 0.5; if (this.D) { this.D.card.classList.remove('ding'); void this.D.card.offsetWidth; this.D.card.classList.add('ding'); } }
-  nudge(s) { if (this.nudgeT > 0) return; this.nudgeT = 1.4; if (this.vr) { if (this.g.vr) this.g.vr.say(s, 2); } else this.g.touch && this.g.touch.hint(s); }
+  nudge(s) { if (this.nudgeT > 0) return; this.nudgeT = 1.4; if (this.vr) { if (this.g.wrist) this.g.wrist.show('bar-now', { title: 'The bar', line: s, secs: 4 }); } else this.g.touch && this.g.touch.hint(s); }
 
   // ---------------------------------------------------------------- every picture. M: the drink being made (or null); near: you're by the bar
   update(dt, M, near) {
-    this.t += dt; this.nudgeT -= dt; this.dingT -= dt; const vr = this.vr, p = this.g.player, J = M && M.job; this.live = near || !!M; if (vr !== this.was) { this.was = vr; if (this.C) { const C = this.C; if (this.D) this.D.card.hidden = true; this.note.m.visible = false; this.hang.fresh(); this.card(C); } }
+    this.t += dt; this.nudgeT -= dt; this.dingT -= dt; const vr = this.vr, p = this.g.player, J = M && M.job; this.live = near || !!M; if (vr !== this.was) { this.was = vr; if (this.C) { const C = this.C; if (this.D) this.D.card.hidden = true; this.card(C); } }
     // the arrow over it, and the glow round it
     const at = J && !J.hide && J.at && J.at(), A = this.arrow, B = this.halo; A.visible = B.visible = !!at; if (at) { const b = Math.sin(this.t * 4.2) * 0.018; A.position.copy(at); A.position.y += 0.055 + b; A.rotation.y = this.t * 1.6; B.position.copy(at); B.position.y -= 0.03; this.g.camera.getWorldPosition(_a); this.bar.kit.root.worldToLocal(_a); const d = _a.distanceTo(at), s = clamp(d / 2.4, 1, 2.6); A.scale.setScalar(s); B.scale.setScalar(0.26 * s + 0.03 * Math.sin(this.t * 5)); B.material.opacity = 0.5 + 0.2 * Math.sin(this.t * 5); }
     const prog = J && J.prog ? J.prog() : 0;
@@ -96,8 +95,7 @@ export class Ui {
     const s = J && !J.hide && M.spot(_a); D.a.style.visibility = s ? '' : 'hidden'; if (s) { this.g.camera.updateMatrixWorld(); _b.copy(s); this.g.camera.worldToLocal(_b); const inn = _b.z < 0 && Math.abs(_b.x / _b.z) < 0.35 && Math.abs(_b.y / _b.z) < 0.75, an = inn ? Math.PI : Math.atan2(_b.x, -_b.z); if (Math.abs(an - this.angle) > 0.03) { this.angle = an; D.as.style.transform = `rotate(${an.toFixed(2)}rad)`; } }
   }
   updateVR(dt, M, J, prog, near) {
-    const p = this.g.player, N = this.note, cam = this.g.camera; if (N.m.visible !== !!(M && this.C)) { N.m.visible = !!(M && this.C); if (N.m.visible) this.hang.fresh(); }
-    if (N.m.visible) { const k = this.hang.step(N.m, cam, p.rig, dt, 1.3, M.up === undefined ? -0.3 : M.up) / 1.3; N.m.scale.setScalar(k * (1 + 0.06 * Math.max(0, Math.sin(clamp(this.dingT / 0.5, 0, 1) * Math.PI)))); const on = !!(J && J.prog && (prog > 0 || J.big)); N.back.visible = N.fill.visible = on; if (on) N.fill.scale.x = 0.46 * clamp(prog, 0.001, 1); }
+    const p = this.g.player, cam = this.g.camera, w = this.g.wrist; if (w && this.C) { if (!M) w.hide('bar'); else w.how('bar', J && J.prog && (prog > 0 || J.big) ? prog : null); }
     // the board: whichever side of the bar you're on, it faces you. A finger on a button, or point at one and pull the trigger
     const S = this.stand; S.updateWorldMatrix(true, false); this.bar.kit.root.worldToLocal(_a.copy(p.head)); const d = Math.hypot(_a.x - S.position.x, _a.z - S.position.z); this.face(_a.x > S.position.x ? 1 : -1); if (d > 2.1 || p.menuLock || p.drive) { if (this.pointing) this.point(false); this.pt.hide(); this.board.point(-1, dt); return; }
     const T = this.board.things; let hot = -1, hit = null, close = false; T[12].off = !M; T[12].o.visible = !!M; this.board.root.updateWorldMatrix(true, true); _m.copy(this.board.root.matrixWorld).invert();
@@ -109,5 +107,5 @@ export class Ui {
   point(on, poses) { const p = this.g.player; if (on) { p.handPose = poses; if (!this.pointing) { this.pointing = true; p.noGrab = true; } } else if (this.pointing) { this.pointing = false; p.noGrab = false; p.handPose = null; } }
   // a tap on the board itself
   hitBoard(ray) { const S = this.stand; if (!S) return Infinity; S.updateWorldMatrix(true, false); _m.copy(S.matrixWorld).invert(); const r = ray.clone().applyMatrix4(_m), h = r.intersectBox(new THREE.Box3(new THREE.Vector3(-0.03, 0, -0.35), new THREE.Vector3(0.03, 0.6, 0.35)), _a); return h ? h.applyMatrix4(S.matrixWorld).distanceTo(ray.origin) : Infinity; }
-  dispose() { this.point(false); if (this.key) window.removeEventListener('keydown', this.key, true); if (this.el) this.el.remove(); if (this.css) this.css.remove(); this.el = this.D = null; if (this.board) this.board.dispose(); if (this.stand) { this.stand.traverse(o => { if (o.geometry) o.geometry.dispose(); }); this.stand.removeFromParent(); this.wood.dispose(); } for (const o of [this.arrow, this.halo]) if (o) { o.removeFromParent(); if (o.isMesh) o.geometry.dispose(); o.material.dispose(); } if (this.haloT) this.haloT.dispose(); if (this.pt) this.pt.root.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); this.note && this.note.m.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); this.root.removeFromParent(); }
+  dispose() { this.point(false); if (this.key) window.removeEventListener('keydown', this.key, true); if (this.el) this.el.remove(); if (this.css) this.css.remove(); this.el = this.D = null; if (this.board) this.board.dispose(); if (this.stand) { this.stand.traverse(o => { if (o.geometry) o.geometry.dispose(); }); this.stand.removeFromParent(); this.wood.dispose(); } for (const o of [this.arrow, this.halo]) if (o) { o.removeFromParent(); if (o.isMesh) o.geometry.dispose(); o.material.dispose(); } if (this.haloT) this.haloT.dispose(); if (this.pt) this.pt.root.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); if (this.g.wrist) { this.g.wrist.hide('bar'); this.g.wrist.hide('bar-now'); } this.root.removeFromParent(); }
 }

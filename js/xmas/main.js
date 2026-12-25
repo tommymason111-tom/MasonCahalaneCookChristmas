@@ -63,6 +63,7 @@ import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
+import { tick as chalk } from './board.js';      // (the chalkboards: a line of writing a picture)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
 import { swing } from './swing.js';
@@ -977,7 +978,7 @@ function frame(simDt) {
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
-  hud.update(dt, mode); if (bar) bar.update(dt); if (pool) pool.update(dt); else if (!poolAsked && room.park && room.park.club && room.park.club.pool && room.park.club.pool.d < 8) wakePool();
+  hud.update(dt, mode); chalk(); if (bar) bar.update(dt); if (pool) pool.update(dt); else if (!poolAsked && room.park && room.park.club && room.park.club.pool && room.park.club.pool.d < 8) wakePool();
   quality.frame && quality.frame(simDt, false, camera);
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (xr && APP.ui) APP.ui.late();

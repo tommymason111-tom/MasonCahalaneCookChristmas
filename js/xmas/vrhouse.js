@@ -101,8 +101,8 @@ export class HouseUi {
       const wood = merged(l, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 })); E.add(quiet(this.wood = wood)); this.board.root.position.set(0, y0, 0.03); E.add(this.board.root); E.rotation.x = -0.07; }
     R.add(this.pause.root, this.comf.root, E);
     await A.rest();
-    // ---- a word about what's just happened
-    this.note = { w: 0.62, h: 0.115, t: 0 }; this.note.tex = V.paint(this.note.w, this.note.h, () => {}, 1200); this.note.m = sheet(this.note.tex, this.note.w, this.note.h, { r: 0.02, order: 8990 }); this.note.m.visible = false; this.note.m.frustumCulled = false; R.add(this.note.m);
+    // ---- a word about what's just happened (what to DO is on your wrist: wrist.js)
+    this.note = { w: 0.5, h: 0.092, t: 0 }; this.note.tex = V.paint(this.note.w, this.note.h, () => {}, 1200); this.note.m = sheet(this.note.tex, this.note.w, this.note.h, { r: 0.02, order: 8990 }); this.note.m.visible = false; this.note.m.frustumCulled = false; R.add(this.note.m);
     // ---- your left wrist
     this.band.make(R);
     await A.rest();
@@ -164,13 +164,14 @@ export class HouseUi {
   doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · '); if (s === this.task) return; this.task = s; if (!s) return this.band.hide('task'); const p = s.split(' · '), game = /^[A-Z !]+$/.test(p[0]) && p.length > 1 ? p.shift() : ''; let m, step = 0, of = 0; if ((m = / \((\d+) of (\d+)\)$/.exec(p[p.length - 1]))) { p[p.length - 1] = p[p.length - 1].slice(0, m.index); step = +m[1]; of = +m[2]; } this.band.show('task', { title: game ? game[0] + game.slice(1).toLowerCase() : 'What to do', line: p[0], small: p.slice(1).join(' · '), step, of, keep: true }); }
   tick(dt) {
     const N = this.note; if (N.t > 0) { if (this.pop && this.pop.up) N.t = Math.min(N.t, 0.3); N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
-    if (N.t <= 0 && this.notes.length && !this.open && !(this.pop && this.pop.up)) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; if (!(this.pop && this.pop.here)) this.hang.fresh(); }
+    if (N.t <= 0 && this.notes.length && !this.open && !(this.pop && this.pop.up)) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 17, inset: 4 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 44, H - 17, 35); }); N.m.visible = true; N.m.material.opacity = 0; if (!(this.pop && this.pop.here)) this.hang.fresh(); }
   }
   // the last thing before the picture, when you and the car have moved: what floats goes with you (follow.js)
   late() {
     const w = this.W; if (!this.made || !w || !w.player) return; const t = performance.now(), dt = Math.min(0.1, (t - (this.lateT || t)) / 1000), p = w.player, N = this.note; this.lateT = t;
     const X = this.pop, xs = !!X && X.here; if (xs && !this.xs && !N.m.visible) this.hang.fresh(); this.xs = xs;      // (pop: a surprise's card, extras/popup.js. It goes where these do)
-    if (N.m.visible || xs) { const K = p.scale || 1; let d = 1.6 * K; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6 * K, 0.33 * K); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); } if (X) X.at(N.m, N.m.scale.x, !!this.open); this.band.late(dt);
+    if (N.m.visible || xs) { const K = p.scale || 1; let d = 1.6 * K; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6 * K, 0.33 * K); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.42) / 1.6); } if (X) X.at(N.m, N.m.scale.x * 0.8, !!this.open);      // (low down, and no bigger than it need be: it's never over what you're doing)
+    this.band.late(dt);
     // (a card that's up while things are still going on, the car still rolling: it's carried along as well)
     const P = this.open; if (!P || P === this.board || w.isPaused()) { this.heldP = null; return; } p.rig.updateMatrixWorld(true); if (this.heldP !== P) { this.heldP = P; P.root.updateMatrix(); this.heldM = (this.heldM || new THREE.Matrix4()).copy(p.rig.matrixWorld).invert().multiply(P.root.matrix); return; }
     _hm.multiplyMatrices(p.rig.matrixWorld, this.heldM).decompose(P.root.position, P.root.quaternion, P.root.scale);

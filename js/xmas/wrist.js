@@ -5,6 +5,8 @@
 //   game.wrist (null when you're not in the headset: a phone and a computer have their own small cards)
 //   wrist.show(id, { title, line, small, step, of, pic })   what to do now. line: one short thing, in big letters. title: what it's for; small: a second line, if it needs one; step, of: "3 of 7";
 //                                                           pic: a canvas or an image, if there is one. The same id again: it's changed. It's there until
+//                                                           secs: it goes by itself after that long (not while you're reading it). keep: it's changed, but it doesn't come back on top of a newer one;
+//                                                           quiet: no buzz, no glow
 //   wrist.hide(id)                                          (several at once: the last one asked for is the one you see)
 //   wrist.how(id, k)                                        how far along it is, 0 to 1: a bar along the bottom (null: no bar). As often as you like: nothing's drawn again
 //   wrist.on                                                true while something's shown
@@ -32,8 +34,8 @@ export class Wrist {
 
   // ---------------------------------------------------------------- what's asked for
   show(id, o) {
-    if (!o) return this.hide(id); const N = { id, title: say(o.title), line: say(o.line), small: say(o.small), step: o.step || 0, of: o.of || 0, pic: o.pic || null, k: null }, i = this.L.findIndex(q => q.id === id), was = i >= 0 ? this.L[i] : null;
-    if (was && was.title === N.title && was.line === N.line && was.small === N.small && was.step === N.step && was.of === N.of && was.pic === N.pic && (i === this.L.length - 1 || o.keep)) return;
+    if (!o) return this.hide(id); const N = { id, title: say(o.title), line: say(o.line), small: say(o.small), step: o.step || 0, of: o.of || 0, pic: o.pic || null, k: null, left: o.secs || null }, i = this.L.findIndex(q => q.id === id), was = i >= 0 ? this.L[i] : null;
+    if (was && was.title === N.title && was.line === N.line && was.small === N.small && was.step === N.step && was.of === N.of && was.pic === N.pic && (i === this.L.length - 1 || o.keep)) { was.left = N.left; return; }
     if (was) N.k = was.k; if (was && o.keep) this.L[i] = N; else { if (was) this.L.splice(i, 1); this.L.push(N); } if (this.now !== N) return;      // (keep: it's changed, but it doesn't come back on top of a newer one)
     // (a number that's only counting isn't news)
     const n = (q) => q ? q.line.replace(/[\d.,:]+/g, '#') + q.step : ''; this.dirty = true; if (n(was) !== n(N) && !o.quiet) this.fresh();
@@ -56,16 +58,16 @@ export class Wrist {
   strap(h) {
     const arm = h.arm, B = h.bones && h.bones.wrist; if (!arm || !B || this.worn) return; const mesh = arm.children[0], P = mesh && mesh.geometry.attributes.position; if (!P) return; const N = 40, rows = P.count / N, ring = (t) => { const f = clamp(t, 0, 1) * (rows - 1), j = Math.min(rows - 2, Math.floor(f)), u = f - j, L = []; for (let k = 0; k < N; k++) { _a.fromBufferAttribute(P, j * N + k); _b.fromBufferAttribute(P, (j + 1) * N + k); L.push(_a.lerp(_b, u).applyMatrix4(arm.matrix).clone()); } return L; };
     // (the arm's in thirteen rings from the wrist back; in the wrist's own frame y is out of the back of the hand and z goes up the arm)
-    const T0 = 0.13, T1 = 0.33, M = 5, pos = [], nor = [], idx = [], out = 0.0016, mid = ring((T0 + T1) / 2).reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(N);
+    const T0 = 0.05, T1 = 0.25, M = 5, pos = [], nor = [], idx = [], out = 0.0016, mid = ring((T0 + T1) / 2).reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(N);
     for (let i = 0; i <= M + 2; i++) { const e = clamp((i - 1) / M, 0, 1), L = ring(T0 + (T1 - T0) * e), c = L.reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(N), o = i === 0 || i === M + 2 ? 0.0001 : out; for (const p of L) { _a.subVectors(p, c); _a.z = 0; _a.normalize(); pos.push(p.x + _a.x * o, p.y + _a.y * o, p.z); nor.push(_a.x, _a.y, i === 0 ? -1.2 : i === M + 2 ? 1.2 : 0); } }
     for (let i = 0; i < M + 2; i++) for (let k = 0; k < N; k++) { const a = i * N + k, b = i * N + (k + 1) % N; idx.push(a, b, a + N, b, b + N, a + N); }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); G.setIndex(idx); G.normalizeNormals(); const W0 = this.watch, S = new THREE.Mesh(G, new THREE.MeshStandardMaterial({ color: 0x9c1a2c, roughness: 0.62, metalness: 0, side: THREE.DoubleSide })); W0.add(S);
     // the case sits on the back of the wrist
     let top = -9; for (const p of ring((T0 + T1) / 2)) if (Math.abs(p.x - mid.x) < 0.012) top = Math.max(top, p.y); const F = this.case = new THREE.Group(); F.position.set(mid.x, top + 0.0005, mid.z); W0.add(F);
     const round = (w, d, r) => { const s = new THREE.Shape(), x = w / 2, y = d / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return s; };
-    const C = new THREE.ExtrudeGeometry(round(0.0335, 0.0375, 0.0095), { depth: 0.0052, bevelEnabled: true, bevelThickness: 0.0012, bevelSize: 0.0012, bevelSegments: 3, curveSegments: 8 }); C.rotateX(-Math.PI / 2); F.add(new THREE.Mesh(C, new THREE.MeshStandardMaterial({ color: 0xd8a94a, roughness: 0.28, metalness: 0.75 })));
-    const crown = new THREE.CylinderGeometry(0.0021, 0.0021, 0.0026, 14); crown.rotateX(Math.PI / 2); const cr = new THREE.Mesh(crown, F.children[0].material); cr.position.set(0.004, 0.0034, 0.0206); F.add(cr);
-    const face = this.face = sheet(this.ftex, 0.03, 0.034, { r: 0.0078, order: 0, over: false, clear: false }); face.rotation.set(-Math.PI / 2, 0, 0); face.position.y = 0.0067; F.add(face);      // (up the arm is the bottom of it: it's read with your arm across you)
+    const C = new THREE.ExtrudeGeometry(round(0.0375, 0.0335, 0.0095), { depth: 0.0052, bevelEnabled: true, bevelThickness: 0.0012, bevelSize: 0.0012, bevelSegments: 3, curveSegments: 8 }); C.rotateX(-Math.PI / 2); F.add(new THREE.Mesh(C, new THREE.MeshStandardMaterial({ color: 0xe2b45a, roughness: 0.36, metalness: 0.35 })));
+    const crown = new THREE.CylinderGeometry(0.0021, 0.0021, 0.0026, 14); crown.rotateX(Math.PI / 2); const cr = new THREE.Mesh(crown, F.children[0].material); cr.position.set(-0.005, 0.0034, -0.0186); F.add(cr);
+    const face = this.face = sheet(this.ftex, 0.03, 0.034, { r: 0.0078, order: 0, over: false, clear: false }); face.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0))); face.position.y = 0.0067; F.add(face);      // (it's read with your arm across you: your thumb's at the bottom of it, your fingers off to the right)
     const c = document.createElement('canvas'); c.width = c.height = 64; { const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 12, 32, 32, 32); r.addColorStop(0, 'rgba(255,214,110,0.95)'); r.addColorStop(0.45, 'rgba(255,186,60,0.4)'); r.addColorStop(1, 'rgba(255,170,30,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
     const gl = this.glow = new THREE.Mesh(new THREE.PlaneGeometry(0.105, 0.112), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false, fog: false, blending: THREE.AdditiveBlending })); gl.rotation.x = -Math.PI / 2; gl.position.y = 0.0012; gl.visible = false; F.add(gl);
     W0.traverse(o => { quiet(o); o.raycast = () => {}; if (o.isMesh) o.frustumCulled = false; }); this.worn = h; B.add(W0); }
@@ -75,10 +77,10 @@ export class Wrist {
     if (!this.made) return; const ui = this.ui, w = ui.W, p = w && w.player, X = controllerOf('left'); if (!p) return this.shut();
     if (!this.worn) { const h = handsReady().find(q => q.side === 'left'); if (h) this.strap(h); } const C = this.watch, on = X && !X.data.hand && X.grip.visible && this.worn && this.worn.root.visible; C.visible = !!on; if (!on) { this.shut(); return; }
     // (not while that hand's got hold of a steering wheel, and not over a menu)
-    const busy = !!(ui.open || p.drive && p.drive.wheel.arms.left.hold), K = p.scale || 1, cam = w.camera; this.t += dt;
+    const busy = !!(ui.open || p.drive && p.drive.wheel.arms.left.hold), K = p.scale || 1, cam = w.camera; this.t += dt; for (let i = this.L.length; i--;) { const q = this.L[i]; if (q.left != null && !(this.open && i === this.L.length - 1) && (q.left -= dt) <= 0) this.hide(q.id); }
     this.case.updateWorldMatrix(true, false); _a.setFromMatrixPosition(this.case.matrixWorld); cam.getWorldPosition(_c); cam.getWorldQuaternion(_q); _f.set(0, 0, -1).applyQuaternion(_q); _b.subVectors(_c, _a); const d = _b.length() / K; _b.normalize(); _n.set(0, 1, 0).transformDirection(this.case.matrixWorld); const turned = _n.dot(_b), see = -_f.dot(_b);
     // looked at: turned to you, not too far off, or brought right up. (At arm's length, doing something, it isn't.) It stays till you look away
-    const was = this.open; let look; if (was) { _n.subVectors(this.card.position, _c).normalize(); look = d < 0.78 && d > 0.13 && Math.max(see, _f.dot(_n)) > 0.85 && (turned > 0.05 || d < 0.56); } else look = see > 0.9 && d > 0.17 && (turned > 0.45 && d < 0.6 || turned > 0.0 && d < 0.46);
+    const was = this.open; let look; if (was) { _n.subVectors(this.card.position, _c).normalize(); look = d < 0.78 && d > 0.13 && (see > 0.9 || _f.dot(_n) > 0.95) && (turned > 0.05 || d < 0.56); } else look = see > 0.9 && d > 0.17 && (turned > 0.45 && d < 0.6 || turned > 0.0 && d < 0.46);
     if (busy) { this.open = false; this.wait = 0; } else if (look !== was) { this.wait += dt; if (this.wait > (was ? 0.3 : 0.14)) { this.open = look; this.wait = 0; if (look) this.opened(); } } else this.wait = 0;
     this.k = clamp(this.k + (this.open ? dt / 0.17 : -dt / 0.13), 0, 1); const M = this.card; M.visible = this.k > 0.01;
     if (M.visible) { this.print(); const e = this.k * this.k * (3 - 2 * this.k), s = clamp(d / READ, 0.62, 1.2) * K, tall = (this.tall || H) * s;
