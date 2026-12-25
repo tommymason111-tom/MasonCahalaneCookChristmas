@@ -1,0 +1,51 @@
+A1q 47s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:51861","ecosport:true:56213","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
+A1q 74s scorch {"at":[21.72,20.52,"pc-car-3"],"eye":[17.516676740081028,1.7500000238418578,21.556616405727866],"L":[{"id":"pc-car-3","dose":0.2,"slot":0,"o":false,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",3.65],"top":11,"count":{"cut":0,"up":0,"worst":3.2276341720509465},"progs":232}
+A1q 78s scorch2 {"L":[{"id":"pc-car-3","dose":0,"slot":0,"o":false,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":null,"top":11,"count":{"cut":0,"up":0,"worst":3.02138819312105},"progs":236}
+A1q 85s cut {"took":1.5666666666666682,"L":[{"id":"pc-car-3","dose":1.53,"slot":0,"o":true,"C":true,"halves":["21.62,0.62,21.79","21.71,0.8,19.06"],"up":false,"flat":0,"segs":89,"many":["16221+15423","25644+14904"]}],"hit":["pc-car-3",3.49],"top":403,"count":{"cut":1,"up":0,"worst":6.333095696748922},"progs":241}
+A1q 89s cut2 {"L":[{"id":"pc-car-3","dose":1.53,"slot":0,"o":true,"C":true,"halves":["21.61,0.61,21.79 still","21.78,0.71,19.21 still"],"up":false,"flat":0,"segs":89,"many":["16221+15423","25644+14904"]}],"hit":["pc-car-3",3.49],"top":403,"count":{"cut":1,"up":0,"worst":5.787753028048666},"progs":241}
+A1q 95s up {"T":2.999999999999999,"L":[{"id":"pc-car-3","dose":1.63,"slot":0,"o":true,"C":true,"halves":["21.61,0.61,21.79 still","21.78,0.71,19.21 still"],"up":false,"flat":0,"segs":89,"many":["16221+15423","25644+14904"]}],"hit":["pc-car-3",3.93],"top":404,"count":{"cut":1,"up":0,"worst":5.252455102406395},"progs":247}
+A1q 99s burning {"L":[{"id":"pc-car-3","dose":1.63,"slot":0,"o":true,"C":true,"halves":["21.61,0.61,21.79 still","21.78,0.71,19.21 still"],"up":false,"flat":0,"segs":89,"many":["16221+15423","25644+14904"]}],"hit":["pc-car-3",3.93],"top":404,"count":{"cut":1,"up":0,"worst":4.658230084593235},"progs":247}
+A1q 103s off {"slots":0,"L":[],"hit":["pc-car-3",3.93],"top":0,"count":{"cut":1,"up":0,"worst":4.658230084593235},"progs":247}
+A1q 106s SAYS hero cars TypeError: Failed to execute 'setValueAtTime' on 'AudioParam': The provided float value is non-finite.
+    at Object.crash (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:112:112)
+    at noise (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:123:242)
+    at Cars.dent (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:156:322)
+    at Cars.shove (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:152:240)
+    at Object.f (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:148:593)
+    at Cars.update (http://localhost:43497/js/xmas/hero/cars.js?v=ce15
+A1q 106s CON hero cars TypeError: Failed to execute 'setValueAtTime' on 'AudioParam': The provided float value is non-finite.
+    at Object.crash (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:112:112)
+    at noise (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:123:242)
+    at Cars.dent (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:156:322)
+    at Cars.shove (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:152:240)
+    at Object.f (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:148:593)
+    at Cars.update (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:170:300)
+    at Hero.guard (http://localhost:43497/js/xmas/hero/hero.js?v=f8ff764b91:134:79)
+    at Hero.update (http://localhost:43497/js/xmas/hero/hero.js?v=f8ff764b91:130:203)
+    at frame (http://localhost:43497/js/xmas/main.js?v=fe2e98e34d:1057:225)
+    at Object.sim (http://localhost:43
+A1q 106s SAYS hero cars TypeError: Failed to execute 'setValueAtTime' on 'AudioParam': The provided float value is non-finite.
+    at Object.crash (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:112:112)
+    at noise (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:123:242)
+    at Cars.dent (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:156:322)
+    at Cars.shove (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:152:240)
+    at Object.f (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:148:593)
+    at Cars.update (http://localhost:43497/js/xmas/hero/cars.js?v=ce15
+A1q 106s CON hero cars TypeError: Failed to execute 'setValueAtTime' on 'AudioParam': The provided float value is non-finite.
+    at Object.crash (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:112:112)
+    at noise (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:123:242)
+    at Cars.dent (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:156:322)
+    at Cars.shove (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:152:240)
+    at Object.f (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:148:593)
+    at Cars.update (http://localhost:43497/js/xmas/hero/cars.js?v=ce159cb017:170:300)
+    at Hero.guard (http://localhost:43497/js/xmas/hero/hero.js?v=f8ff764b91:134:79)
+    at Hero.update (http://localhost:43497/js/xmas/hero/hero.js?v=f8ff764b91:130:203)
+    at frame (http://localhost:43497/js/xmas/main.js?v=fe2e98e34d:1057:225)
+    at Object.sim (http://localhost:43
+A1q 110s bang {"r":true,"was":[21.72,20.52],"now":["bmw,10.65,8.56,0,0","pc-car-3,21.72,20.52,0,0"],"L":[{"id":"bmw","dose":0,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null},{"id":"pc-car-3","dose":0,"slot":1,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",3.93],"top":0,"count":{"cut":1,"up":0,"worst":4.391215403844193},"progs":248}
+A1q 114s banged {"now":["pc-car-3,21.72,20.52,0,0,true"],"L":[{"id":"pc-car-3","dose":0,"slot":1,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",3.93],"top":0,"count":{"cut":1,"up":0,"worst":3.9533112192751907},"progs":248}
+A1q 114s stamp {"now":["pc-car-3,21.72,20.52"],"L":[{"id":"pc-car-3","dose":0,"slot":1,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-3",3.93],"top":0,"count":{"cut":1,"up":0,"worst":3.871116644702872},"progs":248}
+A1q 115s home {"n":1,"live":0,"L":[],"hit":["pc-car-3",3.93],"top":0,"count":{"cut":1,"up":0,"worst":3.871116644702872},"progs":248}
+A1q 115s PROBLEMS 2 warning hero cars TypeError: Failed to execute 'setValueAtTime' on 'AudioParam': The provided float value is non-finite.
+    at Object.crash (http://localhost:43497/js/xmas/crash_fx.js?v=c625a1799e:112:112)
+    at noise (http://

@@ -1,7 +1,0 @@
-GRe 27s in {"park":"hi","kinds":[[0.1669,0.3198,0.0289,0.06],[0.1445,0.3229,0.0266,0.038],[0.2812,0.3234,0.0615,0.06]]}
-GRe 27s the park grass [-9.697590873731292,27.34940939688807,0]
-GRe 28s time ["day",0,0]
-GRe 41s feet day {"covered":0.9,"ground":[0.305,0.4041,0.109],"blade":[0.3024,0.4068,0.1001],"ratio":[0.9914,1.0067,0.918],"tris":555586} 
-GRe 41s time ["day",0,0]
-GRe 47s frontfeet day {"covered":0.3,"ground":[0.0648,0.1554,0.0301],"blade":[0.064,0.1526,0.0282],"ratio":[0.9887,0.9819,0.9371],"tris":759729} 
-GRe 47s PROBLEMS 1 warning sharper: strips could not be checked

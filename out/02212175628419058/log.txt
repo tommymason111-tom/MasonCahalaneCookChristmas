@@ -1,0 +1,3 @@
+ti_pc3 4s before visit 1 {"shown":340,"press":566,"titleKB":0,"titleFiles":0,"fromDevice":0,"gapMiddle":50,"gap95":133,"pictures":45,"moving":38,"tap":{"moves":21,"next":211}}
+ti_pc3 17s before visit 2 {"shown":296,"press":494,"titleKB":0,"titleFiles":0,"fromDevice":0,"gapMiddle":33,"gap95":83,"pictures":57,"moving":38,"tap":{"moves":21,"next":190}}
+ti_pc3 30s before visit 3 {"shown":428,"press":528,"titleKB":0,"titleFiles":0,"fromDevice":0,"gapMiddle":50,"gap95":167,"pictures":40,"moving":38,"tap":{"moves":27,"next":200}}
