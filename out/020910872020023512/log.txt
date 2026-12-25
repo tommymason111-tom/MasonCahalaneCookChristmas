@@ -1,0 +1,13 @@
+mv14_te 32s in tewkes
+mv14_te 38s tl-front-set letterbox out, up, down: 1.00>0.00 1.00>0.00 1.00>0.00
+mv14_te 38s tl-front-set door handle out, up, down: 1.00>0.00 0.59>0.00 1.00>0.00
+mv14_te 38s tl-front-set letterbox out, up, down: 0.90>0.00 1.00>0.00 1.00>0.00
+mv14_te 38s tl-front-set door handle out, up, down: 1.00>0.00 0.59>0.00 1.00>0.00
+mv14_te 38s the front room blind found, turned 0 to 1.00
+mv14_te 38s the bathroom blind found, turned 0 to 1.00
+mv14_te 38s the office blind found, turned 0 to 1.00
+mv14_te 38s the kitchen blind found, turned 0 to 1.00
+mv14_te 38s Nan's blind found, turned 0 to 1.00
+mv14_te 38s the spare room blind found, turned 0 to 1.00
+mv14_te 38s new pieces 23, triangles 1604
+mv14_te 54s no errors
