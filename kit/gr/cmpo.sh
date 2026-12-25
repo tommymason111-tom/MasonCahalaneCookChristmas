@@ -4,7 +4,7 @@ import sys,re
 def rd(f):
     d={}
     for l in open(f):
-        m=re.search(r's (\w+) .*?draws (\d+).*?tris (\d+).*?over ([\d.]+)',l) or re.search(r's (\w+) (\d+) (\d+) ([\d.]+)',l)
+        m=re.search(r'OV (\w+) draws (\d+) tris (\d+) over ([\d.]+)',l)
         if m: d[m[1]]=(int(m[2]),int(m[3]),float(m[4]))
     return d
 a,b=rd(sys.argv[1]),rd(sys.argv[2])
