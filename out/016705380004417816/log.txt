@@ -1,0 +1,4 @@
+lg2_sho1 24s ready true cops true in 11531 ms
+lg2_sho1 28s {"road":242,"phase":"on","guns":true}
+lg2_sho1 32s sat in it: seen and shot at 202, hit 194 (96.0%) missed by {"another of them":8} eg ["another of them",3.4,6,1.08]; others shotgun 39/40, ak 38/40, minigun 33/40, raygun 38/40, rpg 0/40; beside them 17/21; the car's own 116/116; thin air stops it 1/27
+lg2_sho1 33s getting out 0: seen and shot at 197, hit 190 (96.4%) missed by {"another of them":7} eg ["another of them",3.4,6,1.19]; others shotgun 33/39, ak 38/39, minigun 37/39, raygun 39/39, rpg 39/39; beside them 17/18; the car's own 66/102; thin air stops it 0/27 not the car [[3.4,4,-0.29,1.14,0.97,"helped"],[3.4,8,0.7,1.53,-1.17,"helped"],[3.4,9,-0.25,1.49,-1.97,"helped"],[3.4,9,-0.61,1.41,-1.91,"helped"],[3.4,9,-0.57,1.15,-1.44,""]]
