@@ -1,0 +1,8 @@
+dwk1 120s WITH up at Nan's after 12 s: road+ roadw+ roade+ way+ green+ back+
+dwk1 120s WITH -150,10.5: road+ roadw+ way+ green+ pool+ back+ club+ | -160,-9.5: road+ roadw+ way+ green+ pool+ back+ club+ | -196,-11.5: road- roadw+ way+ green+ pool+ back- club+ | -206,40: road- roadw+ way+ green+ pool+ back- club+ | -214,78: road- roadw- way- green- pool- back- club+ | -240,84: roadw- way- green- pool- back- club+ | -236,112: roadw- way- green- pool- back- club+ | -150,76: road+ roadw+ way+ green+ pool+ back+ club+ | -90,47: road+ roadw+ way+ green+ pool+ back+ club- | 20,47: road+ roadw+ roade+ way- green- pool- back+ | 40,10.5: road+ roadw+ roade+ way- green- pool- back+
+dwk1 120s WITH stood at Nan's: middling 4.6, slowest 20th 7.7, slowest 100th 11.0, slowest 20.9 ms, over 25 ms: 0 of 700
+dwk1 120s WITH the walk: middling 4.4, slowest 20th 8.9, slowest 100th 11.8, slowest 44.0 ms, over 25 ms: 1 of 2390
+dwk1 120s WITH solid things 56
+dwk1 120s WITH shapes 607 pictures 414
+dwk1 120s WITH let go: true, solids 0, still in the park: 0
+dwk1 120s no errors
