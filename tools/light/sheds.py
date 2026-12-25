@@ -5,6 +5,7 @@
 # It costs the game nothing: they're the same files, about the same size.
 #   python sheds.py bake <samples> <out.npz>       follow the bulb (a minute or two)
 #   python sheds.py pack <out.npz> [from=<folder with the files as they were>]      add it (to the files as outpack.py left them: not to ones this has already been at)
+#   python sheds.py lift sandybay [from=...]      just the deepest shade up a little, for a place with no shed you can go in
 # After outpack.py's been run again, run pack again.
 import sys, os, json, io, struct, hashlib, re; import numpy as np; from PIL import Image; from scipy import ndimage; A = sys.argv[1:]; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); ROOT = os.path.dirname(os.path.dirname(HERE))
 # (its inside, its bulb, how bright: one number for what comes straight from it and once or twice off the walls, one for the soft light that's everywhere in a small room, and their colours. ridge: where the roof's highest, how high, how high at the walls, how far to them)
@@ -43,16 +44,17 @@ def bake(spp, out):
         for k, y, w, h in at: r[f'{n}_' + '_'.join(map(str, k))] = a[y:y + h, :w]
         r[f'{n}_cells'] = np.array(C); r[f'{n}_air'] = a[ya:].reshape(-1, 3)[:len(C) * 6].reshape(-1, 6, 3); f = r[f'{n}_floor']; print(s['place'], len(at), 'flat things', len(C), 'boxes of air; the floor', np.percentile(f.mean(-1), [5, 50, 95]).round(3), 'the air', r[f'{n}_air'].mean(-1).mean(0).round(3))
     np.savez_compressed(out, **r)
-def pack(f, was):
-    B = np.load(f); JS = f'{ROOT}/js/lightoutpacks.js'; js = open(JS).read()
-    for n, s in enumerate(SHEDS):
-        P = s['place']; lo, lob = read(f'{was}/{P}_out.lo.lit'); hi, hib = read(f'{was}/{P}_out.hi.lit'); fl = B[f'{n}_floor']; one = np.median(fl.mean(-1)); col, day = np.array(s['c']), np.array(s['day'])
+def pack(f, was, only=None):      # (only: a place with nothing to add but the lift)
+    B = np.load(f) if f else {}; JS = f'{ROOT}/js/lightoutpacks.js'; js = open(JS).read()
+    for n, s in enumerate([dict(place=only)] if only else SHEDS):
+        P = s['place']; lo, lob = read(f'{was}/{P}_out.lo.lit'); hi, hib = read(f'{was}/{P}_out.hi.lit')
+        if not only: fl = B[f'{n}_floor']; one = np.median(fl.mean(-1)); col, day = np.array(s['c']), np.array(s['day'])
         def add(e, z):      # (e: what the bulb gave there; z: how far back it is from the door)
             e = np.clip(e.mean(-1), 0, None) / one; e = np.minimum(e, 2.2 + 0.25 * (e - 2.2).clip(0)); return (e * s['direct'])[..., None] * col + s['soft'] * (col + 1) / 2 + (s['door'][1] * np.exp(-np.abs(s['door'][0] - z) / s['door'][2]))[..., None] * day
         put = []
-        for i in inside(lo, s):
+        for i in [] if only else inside(lo, s):
             c = lo['charts'][i]; a, b = [q for q in range(3) if q != c[0]]; w, h = c[9], c[10]; e = ndimage.gaussian_filter(B[f'{n}_c_{i}'], (0.8, 0.8, 0)); z = np.full((h, w), c[2]) if c[0] == 2 else np.broadcast_to((c[4] + (np.arange(h) + .5) / h * (c[6] - c[4]))[:, None], (h, w)); put.append((c[7], c[8], add(e, z), False))
-        i0, k0, w, h, d = floor(lo, s); put.append((lo['near'][4] + i0, lo['near'][5] + k0, add(ndimage.gaussian_filter(fl, (0.8, 0.8, 0)), np.broadcast_to((lo['near'][1] + (k0 + np.arange(h) + .5) * d)[:, None], (h, w))), True))
+        if not only: i0, k0, w, h, d = floor(lo, s); put.append((lo['near'][4] + i0, lo['near'][5] + k0, add(ndimage.gaussian_filter(fl, (0.8, 0.8, 0)), np.broadcast_to((lo['near'][1] + (k0 + np.arange(h) + .5) * d)[:, None], (h, w))), True))
         def pictures(j, blob, half, q):
             W, H = j['size']; row, *ln = j['rows']; at = np.cumsum([0, *ln]); S = [pic(blob[at[i]:at[i + 1]]) for i in range(len(ln))]; im = np.concatenate(S).copy(); full = np.zeros((j['h'], j['w'], 3), 'f4'); full[:] = -1; dry = np.zeros((j['h'], j['w']), bool)
             for x, y, e, g in put:      # (a dot or two over the edges as well, so nothing dark's drawn in from beside it)
@@ -62,9 +64,9 @@ def pack(f, was):
             if half: m = full[..., 0] >= 0; f2 = np.where(m[..., None], full, 0); s4 = lambda a: a[::2, ::2] + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]; cn = s4(m.astype('f4')); full = np.where(cn[..., None] > 0, s4(f2) / np.maximum(cn, 1)[..., None], -1); dry = s4(dry.astype('f4')) > 2
             m = full[..., 0] >= 0; E = lifted(unsrgb(im[..., :3] / 255.) * j['k']); E[m] += full[m]; r = np.random.default_rng(3).random(m.shape + (1,)); im[..., :3] = np.clip(srgb(np.clip(E / j['k'], 0, 1)) * 255 + r, 0, 255).astype('u1'); im[..., 3][dry] = 255; bits = []
             for i in range(len(ln)): bits.append(webp(im[i * row:(i + 1) * row], q))
-            print('   strips were', ln, 'now', [len(b) for b in bits], 'brightest', float(E[m].max()), 'of', j['k']); j['rows'] = [row, *[len(b) for b in bits]]; return b''.join(bits)
-        a = lo['air']; ap = np.asarray(Image.open(io.BytesIO(lob[a['at']:a['at'] + a['len']])).convert('RGB')).copy(); nx, ny, nz = a['n']; X, Y, Z = air(lo); BA = B[f'{n}_air']; V = lifted(unsrgb(ap / 255.) * a['k'])
-        for (i, y, k), e in zip(B[f'{n}_cells'], BA):
+            print('   strips were', ln, 'now', [len(b) for b in bits], 'brightest', float(E.max()), 'of', j['k']); j['rows'] = [row, *[len(b) for b in bits]]; return b''.join(bits)
+        a = lo['air']; ap = np.asarray(Image.open(io.BytesIO(lob[a['at']:a['at'] + a['len']])).convert('RGB')).copy(); nx, ny, nz = a['n']; X, Y, Z = air(lo); V = lifted(unsrgb(ap / 255.) * a['k'])
+        for (i, y, k), e in [] if only else zip(B[f'{n}_cells'], B[f'{n}_air']):
             e = add(e, np.full(6, Z[k]))
             for f in range(6): s_ = f * ny + y; r, c = divmod(s_, a['cols']); V[r * nz + k, c * nx + i] += e[f]
         ap = np.clip(srgb(np.clip(V / a['k'], 0, 1)) * 255 + .5, 0, 255).astype('u1')
@@ -74,4 +76,4 @@ def pack(f, was):
     open(JS, 'w').write(js); print(js.split('\n')[1])
 if __name__ == '__main__':
     if A[0] == 'bake': bake(int(A[1]), A[2])
-    else: pack(A[1], next((a[5:] for a in A[2:] if a.startswith('from=')), f'{ROOT}/assets/light'))
+    else: was = next((a[5:] for a in A[2:] if a.startswith('from=')), f'{ROOT}/assets/light'); pack(None, was, A[1]) if A[0] == 'lift' else pack(A[1], was)
