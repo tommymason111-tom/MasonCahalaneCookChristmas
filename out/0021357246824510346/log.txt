@@ -1,0 +1,60 @@
+flP2 9s SAYS sharper: strips could not be checked
+flP2 18s map {"x0":-604.88,"x1":569.47,"z0":-247.92000000000002,"z1":675.85} top 130 solid true park [372,21]
+flP2 19s off the ground, every 0.3 s [0,13.7,23.4,34.2,46,46,46,46,46] {"at":[-79.4,27.2,22.5],"v":[-40.3,12.7,18.1],"under":22.4,"want":46,"swift":115,"on":true,"two":false,"hov":false,"climb":-2.6,"cap":-2.6,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 21s flat out least 95 most 95 mean 95 now [-314.7,47.8,127.8]
+flP2 21s let go 0.3 s least 95 most 95 mean 95 now [-340.7,49.7,139.5]
+flP2 21s held least 49.7 most 95 mean 72.3 now [-370.8,58.1,208.2]
+flP2 22s let go 0.3 s least 46 most 47 mean 46.1 now [-359.5,58.7,215.9]
+flP2 22s held least 46 most 46 mean 46 now [-307.9,59.5,235.5]
+flP2 22s let go 0.3 s least 46 most 46 mean 46 now [-295,59.7,240.3]
+flP2 23s held least 46 most 46 mean 46 now [-243.3,60.5,259.8]
+flP2 23s let go 0.3 s least 46 most 46 mean 46 now [-230.4,60.7,264.6]
+flP2 24s held least 46 most 46 mean 46 now [-178.7,61.5,284]
+flP2 24s let go 0.3 s least 46 most 46 mean 46 now [-165.8,61.7,288.9]
+flP2 24s held least 46 most 46 mean 46 now [-114.1,62.6,308.3]
+flP2 25s let go 0.3 s least 46 most 46 mean 46 now [-101.2,62.8,313.1]
+flP2 25s held least 46 most 46 mean 46 now [-49.5,63.6,332.5]
+flP2 28s away over the park least 46 most 46 mean 46 now [-245.1,67.3,474.8]
+flP2 31s at a roof 0 least 46 most 46 mean 46 now [-71.1,27.2,403]
+flP2 32s at a roof 1 least 46 most 46 mean 46 now [-56.8,12.2,332.6]
+flP2 33s at a roof 2 least 1000000000 most 0 mean 0 now [-73.3,10.1,275.8]
+flP2 34s at a roof 3 least 46 most 46 mean 46 now [-10.5,7.3,314.6]
+flP2 36s at a roof 4 least 46 most 46 mean 46 now [11.8,12.7,329.9]
+flP2 38s at a roof 5 least 46 most 46 mean 46 now [-63.1,6.6,216]
+flP2 39s at a roof 6 least 46 most 46 mean 46 now [-34.7,8.1,214.7]
+flP2 40s at a tree 0 least 46 most 46 mean 46 now [-139.3,7,225.2]
+flP2 43s at a tree 1 least 46 most 46 mean 46 now [14,13.1,57.5]
+flP2 44s at a tree 2 least 46 most 46 mean 46 now [56.3,10.9,-38.2]
+flP2 48s at a tree 3 least 46 most 46 mean 46 now [-178.6,20.4,-235.3]
+flP2 48s SLOW in at a tree 4 at 1.3 8.2 {"at":[-224.4,0.1,-238.2],"v":[-3.3,1.5,7.4],"under":0,"want":46,"swift":26,"on":true,"two":false,"hov":false,"climb":-60.5,"cap":-60.5,"rose":0.1,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 50s SLOW in at a tree 4 at 3.8 22.2 {"at":[-135.7,0,-236.6],"v":[22,0,3.2],"under":0.1,"want":46,"swift":26,"on":true,"two":false,"hov":false,"climb":-63.1,"cap":-63.1,"rose":0.1,"air":"fly","gr":true,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 51s SLOW in at a tree 4 at 6.9 2.8 {"at":[-222.5,0,-237.5],"v":[2.4,0,-1.3],"under":0.7,"want":46,"swift":26,"on":true,"two":false,"hov":false,"climb":-66.1,"cap":-66.1,"rose":0.1,"air":"fly","gr":true,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 51s at a tree 4 least 2.8 most 46 mean 39.4 now [-221.9,0.2,-237.6]
+flP2 54s SLOW in at a tree 5 at 5.9 16.7 {"at":[-220.1,0,-245],"v":[16,0,-5],"under":0.7,"want":46,"swift":26,"on":true,"two":false,"hov":false,"climb":-72.1,"cap":-72.1,"rose":0.2,"air":"fly","gr":true,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 55s at a tree 5 least 16.7 most 46 mean 41.9 now [-181.2,6.1,-238.2]
+flP2 57s SLOW in at a tree 6 at 4.4 16.8 {"at":[-220.4,0,-245.3],"v":[15.9,0,-5.4],"under":0.7,"want":46,"swift":26,"on":true,"two":false,"hov":false,"climb":-77.6,"cap":-77.6,"rose":0.1,"air":"fly","gr":true,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 58s at a tree 6 least 16.8 most 46 mean 41.2 now [-129.5,7.9,-231]
+flP2 62s at a building least 46 most 46 mean 46 now [-267.2,18.2,67.7]
+flP2 63s SLOW in at a building at 1.3 18.2 {"at":[-249.8,3.1,88],"v":[-0.5,12,-13.7],"under":2.7,"want":46,"swift":37,"on":true,"two":false,"hov":false,"climb":0.2,"cap":-88.9,"rose":0.1,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 63s at a building least 18.2 most 22.6 mean 19.4 now [-250.4,5.9,82.9]
+flP2 65s at a building least 26.1 most 46 mean 40.5 now [-266.8,16.1,102.2]
+flP2 68s at the house, low least 30.8 most 46 mean 45.5 now [-2.6,6.5,1.2]
+flP2 69s and on least 46 most 46 mean 46 now [65.5,7.1,1.6]
+flP2 71s round and at the roof least 46 most 46 mean 46 now [2.1,6.8,1.7]
+flP2 72s and on least 46 most 46 mean 46 now [-4.3,6.7,-63.6]
+flP2 73s from behind least 46 most 46 mean 46 now [1.6,6.5,-2.3]
+flP2 75s turned right round least 46 most 46 mean 46 now [19.7,11.5,132]
+flP2 76s and back least 46 most 46 mean 46 now [6,5.4,240.6]
+flP2 83s edge x least 46 most 46 mean 46 now [556.7,9.6,316.6]
+flP2 90s edge z least 46 most 46 mean 46 now [150.2,14.1,665.7]
+flP2 100s edge -x least 46 most 46 mean 46 now [-594.8,16.1,376.1]
+flP2 107s corner least 46 most 46 mean 46 now [-445.9,19.1,-210]
+flP2 110s up at the top least 46 most 46 mean 46 now [-224.6,126.1,-220.2]
+flP2 112s straight up least 46 most 46 mean 46 now [-40.6,127.5,-222]
+flP2 116s flat out least 46 most 46 mean 46 now [291.2,127.3,-64.2]
+flP2 120s flat out at the house least 46 most 46 mean 46 now [3.7,39.6,-0.3]
+flP2 121s stick back: hover {"at":[-4.3,16.5,0.3],"v":[0,0,0],"under":12.4,"want":0,"swift":115,"on":true,"two":false,"hov":true,"climb":-114.6,"cap":-203.6,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 123s let go: glides 0 5.7 4.6 3.7 3 2.5 2 1.6 1.3 down after 4.5 went 12.4 {"at":[-4.3,4.1,0.3],"v":[0,0,0],"under":0,"want":0,"swift":39.5,"on":false,"two":false,"hov":false,"climb":-114.6,"cap":-203.6,"rose":0,"air":"walk","gr":true,"in":false,"sat":false,"G":[[0,0,0],[0,0,0]]}
+flP2 123s costs, ms [["lead",6109,0.077,4.6,"over 1 ms: 8"],["move",6289,0.236,21,"over 1 ms: 24"]]
+flP2 123s IN ALL 202 s flown, slowed 6 times
+flP2 124s PROBLEMS 1 warning sharper: strips could not be checked
