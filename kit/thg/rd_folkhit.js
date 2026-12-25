@@ -1,6 +1,6 @@
 // rd_folkhit.js place LBL [set]    every power fired at a neighbour, the family, Nan and Teddy: where they went, what they said, when they were up, when they were back
 const L = require('./jc_lib.js'), { RD } = require('./rd_lib.js'), P = require('./hr_lib.js');
-module.exports = async (o) => { const { log, args } = o, [place = 'sandybay', LBL = 'fh', set = 'mighty,sunny'] = args; const pg = await L.open(o, { place, mode: 'roam', me: 'jimmy', extra: '&hero=' + (set === 'quick' ? 'mighty' : set.split(',')[0]) }); await pg.evaluate(RD);
+module.exports = async (o) => { const { log, args } = o, [place = 'sandybay', LBL = 'fh', set = 'mighty,sunny'] = args; const pg = await L.open(o, { place, mode: 'roam', me: 'jimmy', extra: '&hero=' + (set === 'quick' || set === 'eyes' || set === 'beam' ? 'mighty' : set.split(',')[0]) }); await pg.evaluate(RD);
   const go = async (n, f, a) => { try { log(n, await pg.evaluate(f, a)); } catch (e) { log('FAIL ' + n, String(e.stack || e).slice(0, 900)); } }, pic = async (n) => { try { await P.pic(pg, `${LBL}_${n}.jpg`, { w: 900 }); } catch (e) { log('no picture ' + n, String(e).slice(0, 200)); } };
   await go('ready', () => RD.ready());
   await go('who', async () => { const g = XM.game, H = RD.H, V = XM.THREE.Vector3, me = g.player.me, Fo = window.FO = {}; RD.empty(); RD.home(0); for (let i = 0; i < 300 && (!g.cast.every(c => c.rag && c.rag.root) || !g.teddy || !H.folk); i++) { await J.run(0.1); await J.w(30); }
@@ -20,6 +20,17 @@ module.exports = async (o) => { const { log, args } = o, [place = 'sandybay', LB
     await go('LASER EYES on each', async () => { const L = await FO.party(); for (const c of L) { J.look(FO.chest(c)); await FO.run(0.07); FO.eyes(true); await FO.run(0.4, () => J.look(FO.chest(c))); FO.eyes(false); await FO.run(0.12); } J.look(FO.chest(L[1])); return FO.tell(); }); if (!/quest/.test(process.env.DEV || '')) await pic('laser');
     await go('... and later', async () => { await FO.run(11); return FO.tell(); });
     await go('BIG BANG, and a punch each', async () => { const L = await FO.party(-0.6); RD.H.who.K.bang(RD.H.eye.clone()); await FO.run(12); const a = FO.tell(); const M = await FO.party(); for (const c of M) { FO.put(c, 1.1, 0); await J.run(0.07); c.__r.x = c.rag.root.x; c.__r.z = c.rag.root.z; c.__r.far = 0; J.look(FO.chest(c)); await FO.run(0.07); const l = RD.H.look.clone(); RD.H.who.X.hit(RD.H.eye.clone().addScaledVector(l, 0.2), l, 1.2, 1.6); await FO.run(0.3); } await FO.run(11); return a + '\n   punched' + FO.tell(); });
+  }
+  if (set === 'beam') {
+    await go('LASER EYES on each', async () => { const L = await FO.party(), H = RD.H, K = H.who.S || H.who.sky, D = new XM.THREE.Vector3(); let hit = {}; for (const c of L) await FO.run(0.45, () => { D.copy(FO.chest(c)).sub(H.eye).normalize(); const R = K.cast(H.eye, D, 130, true); hit[R.what === 'person' ? FO.name(R.who) : R.what] = (hit[R.what === 'person' ? FO.name(R.who) : R.what] || 0) + 1; if (R.what) K.warm(R, 1 / 30); }); return JSON.stringify(hit) + FO.tell(); });
+    await go('... and later', async () => { await FO.run(12); return FO.tell(); });
+    await go('kept on Tommy, and on Michael', async () => { const L = await FO.party(), H = RD.H, K = H.who.S || H.who.sky, D = new XM.THREE.Vector3(); for (const c of [L[1], L[2]]) await FO.run(2, () => { D.copy(FO.chest(c)).sub(H.eye).normalize(); const R = K.cast(H.eye, D, 130, true); if (R.what) K.warm(R, 1 / 30); }); await FO.run(11); return FO.tell(); });
+    await go('PUNCH the neighbour, face on', async () => { const L = await FO.party(), H = RD.H, c = L[0], D = new XM.THREE.Vector3(); FO.put(c, 1.1, 0); await J.run(0.07); FO.watch([c]); await FO.run(0.07); D.copy(FO.chest(c)).sub(H.eye).normalize(); H.who.X.hit(H.eye.clone().addScaledVector(D, 0.2), D, 1.2, 1.6); await FO.run(11); return FO.tell(); });
+  }
+  if (set === 'eyes') {
+    await go('LASER EYES on each', async () => { const L = await FO.party(); let o = ''; for (const c of L) { J.look(FO.chest(c)); await FO.run(0.1); RD.press('eyes', true); await FO.run(0.5, () => J.look(FO.chest(c))); RD.press('eyes', false); await FO.run(0.15); } J.look(FO.chest(L[1])); return FO.tell(); }); await pic('laser');
+    await go('... and later', async () => { await FO.run(12); return FO.tell(); });
+    await go('PUNCH', async () => { const L = await FO.party(); for (const c of L) { FO.put(c, 1.1, 0); await J.run(0.07); c.__r.x = c.rag.root.x; c.__r.z = c.rag.root.z; c.__r.far = 0; J.look(FO.chest(c)); await FO.run(0.1); RD.press('punch', true); await FO.run(0.1); RD.press('punch', false); await FO.run(0.4); } await FO.run(11); return FO.tell(); });
   }
   if (set === 'mighty') {
     await go('LASER EYES, a touch on each', async () => { const L = await FO.party(); for (const c of L) { J.look(FO.chest(c)); await FO.run(0.1); RD.press('eyes', true); await FO.run(0.5, () => J.look(FO.chest(c))); RD.press('eyes', false); await FO.run(0.15); } J.look(FO.chest(L[1])); return FO.tell(); }); await pic('laser');
