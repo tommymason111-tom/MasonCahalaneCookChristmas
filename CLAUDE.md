@@ -58,6 +58,8 @@ Every update bumps the version (like Ronnie Simulator).
   debug object (`XM.sim(dt)`, `XM.cast`, `XM.player`, `XM.room`, `XM.mode`, `XM.THREE`).
 - `js/xmas/games.js`: `NanHunger` (Nan's hangry meter, used by every mode), Feed Nan (`hangry`), Fling the Family (`fling`).
 - `js/xmas/hud.js`: objective line, hangry meter, toasts, pause, results (phone/computer).
+- `js/xmas/nantalk.js` (the conversation) and `nanmic.js` (the microphone and the browser's question): talking to Nan out loud in Free Roam, through an ElevenLabs agent in the owner's account. Never put a key in here, and never
+  test on the real line (it's by the minute, and only so many a day): `window.__nanLine` points it at a pretend one. The microphone's only open while the ear's showing. The locked voice in `nanmic.js` stays locked.
 - The headset's own menus (nothing in VR uses the web page): `js/xmas/vrwait.js` (Nan's hallway: where you choose, and wait while a
   house is built), `vrmenu.js` (the cards on the ribbons: start, who, house, what to play; how to play; the bulbs round the door),
   `vrhouse.js` (inside a house: pause, results and the family board, comfort, notes, the wrist card, Nan's meter, the lights

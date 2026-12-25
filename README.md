@@ -55,6 +55,11 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 
 Their lines, heights and models are in `js/xmas/family.js`. Change anything to make it truer (or ruder).
 
+### Talking to Nan
+
+In Free Roam, walk up to Nan, look at her and just talk: she answers out loud, making it up as she goes. The green ear by her head means her ear (and your microphone) is open. B on the right controller (T or B on a keyboard, or the label by her on a phone) turns her ears off and on, and so does Settings, TALK TO NAN.
+Nobody's asked about the microphone on the title page. A headset asks once, when you first stand by her and look at her (no answer from in there? Come out of VR and say yes; from then on the title page has a line to tap as well). A phone or a computer asks when you first press "Talk to Nan" by her. Say no and everything else is just as it was. Her answers come from an ElevenLabs agent (`js/xmas/nantalk.js`, `js/xmas/nanmic.js`): there's no key in here, and the agent only answers this game's own web address, so many talks a day. When it can't be reached she says one of her ordinary lines.
+
 ## Controls
 
 | | |
