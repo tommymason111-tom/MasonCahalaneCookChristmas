@@ -6,3 +6,5 @@ ny_gti 46s sunset                 {"from":0.325,"to":0.342,"whole":{"mid":2.9,"p
 ny_gti 52s the lamps coming on    {"from":0.36,"to":0.377,"whole":{"mid":3,"p95":4.3,"p99":6.4,"worst":12.6},"clock":{"mid":0,"p95":0.2,"p99":0.3,"worst":2.8},"where":[[1094,2.1,"ready"],[1372,2.8,"ready"]],"rooms":["ready","ready",0.705]}
 ny_gti 57s dusk                   {"from":0.4,"to":0.412,"whole":{"mid":3.1,"p95":4.1,"p99":5.6,"worst":8.5},"clock":{"mid":0,"p95":0.1,"p99":0.2,"worst":3.8},"where":[[28,3.8,"ready"]],"rooms":["ready","ready",1]}
 ny_gti 60s night                  {"from":0.5,"to":0.509,"whole":{"mid":2.9,"p95":3.9,"p99":5.2,"worst":7.2},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.3},"where":[],"rooms":["ready","ready",1]}
+ny_gti 63s daytime after          {"from":0.03,"to":0.039,"whole":{"mid":2.7,"p95":3.7,"p99":4,"worst":4.8},"clock":{"mid":0,"p95":0.1,"p99":0.3,"worst":0.4},"where":[],"rooms":["ready","ready",0]}
+ny_gti 63s PROBLEMS 1 warning sharper: strips could not be checked
