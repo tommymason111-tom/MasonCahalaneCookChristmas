@@ -1,0 +1,5 @@
+// wdr_look.js LABEL place: what's solid round the wardrobe
+const L = require('./jc_lib.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay', pg = await L.open(o, { place, mode: 'roam' });
+  log(JSON.stringify(await pg.evaluate(async () => { const nap = (ms) => new Promise(r => setTimeout(r, ms)); J.own(false); let w = null; for (let i = 0; i < 1200 && !((w = XM.game.extras && XM.game.extras.by.wardrobe) && w.leaks && w.leaks.length); i++) await nap(100); const R = XM.room, r2 = (v) => typeof v === 'number' ? +v.toFixed(3) : v, out = { ways: w.ways.map(c => ({ x: r2(c.x), z: r2(c.z), nx: c.nx, nz: c.nz, w: r2(c.w), f: c.f, open: c.door.isOpen, blk: !!c.door.blk, cls: c.door.constructor.name })), solid: [] };
+    const c = w.ways[0]; R.blockers.forEach((b, i) => { if (b.x1 > c.x - 1.6 && b.x0 < c.x + 1.6 && b.z1 > c.z - 1.6 && b.z0 < c.z + 1.6) { const o = { i }; for (const k in b) o[k] = r2(b[k]); out.solid.push(o); } }); out.n = R.blockers.length; out.scale = R.scale; out.sweep = !!R.__sweep; const t0 = performance.now(); R.__bgrid = null; return out; }))); await pg.close(); };
