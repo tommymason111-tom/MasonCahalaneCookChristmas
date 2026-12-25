@@ -1,6 +1,0 @@
-R3_sb 12s console sharper: strips could not be checked
-R3_sb 15s console sharper: strips could not be checked
-R3_sb 25s [["details",42,true,"tubs",0,"extras","sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny,suitcase,selfie,statues,scooter,plug,stars"],["inside something that opens first",[]]]
-R3_sb 25s counts {"door":{"all":45,"oldNo":0,"nowNo":0,"lean":0},"tap":{"all":10,"oldNo":0,"nowNo":0,"lean":0},"food":{"all":37,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":63,"oldNo":4,"nowNo":0,"lean":4},"detail":{"all":41,"oldNo":1,"nowNo":0,"lean":1},"button":{"all":1,"oldNo":0,"nowNo":0,"lean":0},"extra":{"all":5,"oldNo":0,"nowNo":0,"lean":0}} checked 202
-R3_sb 25s not reachable before 5 now 0
-R3_sb 25s PROBLEMS 2 warning sharper: strips could not be checked
