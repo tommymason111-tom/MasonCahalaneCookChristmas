@@ -1,0 +1,18 @@
+dr1tewkes 9s SAYS sharper: strips could not be checked
+dr1tewkes 125s in tewkes, the shadow 1024
+dr1tewkes 185s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+dr1tewkes 185s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+dr1tewkes 185s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+dr1tewkes 223s door the garden room door (left); cupboard the oven; thing a satsuma; food undefined
+dr1tewkes 223s a door opened: was biggest 130 draws 351k triangles, 2.8 ms; usual 20 draws; the house again 3 in 88 || now biggest 41 draws 211k triangles, 2.5 ms; usual 20 draws; the house again 0, the loose lot 2 in 83
+dr1tewkes 223s shut again: was biggest 130 draws 351k triangles, 2.3 ms; usual 22 draws; the house again 4 in 82 || now biggest 40 draws 191k triangles, 2.3 ms; usual 22 draws; the house again 0, the loose lot 4 in 86
+dr1tewkes 223s a cupboard: was biggest 130 draws 351k triangles, 2.8 ms; usual 23 draws; the house again 5 in 76 || now biggest 40 draws 190k triangles, 3.7 ms; usual 21 draws; the house again 0, the loose lot 4 in 83
+dr1tewkes 223s a cupboard shut: was biggest 130 draws 351k triangles, 5.6 ms; usual 22 draws; the house again 4 in 92 || now biggest 40 draws 190k triangles, 2.6 ms; usual 22 draws; the house again 0, the loose lot 4 in 90
+dr1tewkes 223s picked up: was biggest 129 draws 351k triangles, 4.6 ms; usual 21 draws; the house again 2 in 88 || now biggest 39 draws 190k triangles, 2.1 ms; usual 19 draws; the house again 0, the loose lot 3 in 81
+dr1tewkes 223s thrown: was biggest 21 draws 99k triangles, 1.9 ms; usual 21 draws; the house again 0 in 92 || now biggest 127 draws 350k triangles, 2.7 ms; usual 18 draws; the house again 1, the loose lot 1 in 91
+dr1tewkes 223s food thrown: was biggest 22 draws 120k triangles, 2.5 ms; usual 21 draws; the house again 0 in 88 || now biggest 18 draws 96k triangles, 7.3 ms; usual 18 draws; the house again 0, the loose lot 0 in 93
+dr1tewkes 223s nothing at all: was biggest 130 draws 368k triangles, 3.4 ms; usual 19 draws; the house again 2 in 65 || now biggest 41 draws 191k triangles, 2.5 ms; usual 18 draws; the house again 0, the loose lot 1 in 90
+dr1tewkes 223s DOT BY DOT: 16 looks, 1981704 dots differ, of 191356 with something in them each; in the house 91, loose 26, moving 18
+dr1tewkes 223s lost false shader faults none seen
+dr1tewkes 223s PROBLEMS 4 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
