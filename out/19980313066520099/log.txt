@@ -1,4 +1,0 @@
-g_a1 94s next perdot 3.738 small 142 ms 134 draws 354996 triangles; without the shadow picture 134 354996
-g_a1 124s pebble perdot 3.156 small 159 ms 194 draws 657608 triangles; without the shadow picture 194 657608
-g_a1 143s far perdot 2.805 small 100 ms 105 draws 256992 triangles; without the shadow picture 105 256992
-g_a1 143s PROBLEMS 1 warning sharper: strips could not be checked
