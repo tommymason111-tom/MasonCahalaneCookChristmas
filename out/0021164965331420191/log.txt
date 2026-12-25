@@ -1,0 +1,24 @@
+PLq 100s doorbell: {"near":true,"piece":true,"at":[-0.68,1.83,2.91],"hit":1,"u":0.99,"pointedAt":"the bell","hand":0.05,"rangByTouch":false,"rang":true,"sounds":["click","doorbell","bark"],"said":["charli: chatter"],"back":0}
+PLq 115s squeezed, captur: {"L":"doorF doorF2 doorR doorR2 boot bonnet shelf","boot":{"palm":[0.2,0.9,-2.15],"door":false,"was":0,"open":1,"inCar":false,"busy":false,"held":false},"side":1,"bootStill":1,"back door":{"palm":[0.94,0.95,-0.72],"door":false,"was":0,"open":0.41,"inCar":false,"busy":false,"held":false}}
+PLq 118s squeezed, ecosport: {"L":"doorF doorF2 doorR doorR2 boot bonnet shelf","boot":{"palm":[0.2,0.9,-2.04],"door":false,"was":0,"open":1,"inCar":false,"busy":false,"held":false},"side":1,"bootStill":1,"back door":{"palm":[0.92,0.95,-0.72],"door":false,"was":0,"open":0.43,"inCar":false,"busy":false,"held":false}}
+PLq 120s the boot shut again by the same squeeze: {"was":1,"now":0,"inCar":false}
+PLq 128s his mum: {"byItself":false,"made":"card","went":"ringing > toear > talk","phone":true,"ear":0.1,"call":"card"}
+PLq 135s and the rest of the call: {"went":"ringing > toear > talk > putaway > over","phonesLeftOut":0,"next":296,"said":["michael: That'll be my mum again.","michael: Hello, Mum! Merry Christmas! ...Again!","michael: Did the card come?","michael: Lisa says hello, Mum. ...She says hello back.","michael: It DID! With a stamp on and everything?","michael: Second class, that was. Never lost one yet.","michael: Of course I meant it. I wrote it, didn't I?"]}
+PLq 135s to the clubhouse: ok
+PLq 174s the cue in the middle of a game: {"there":true,"gotCue":true,"playing":"You v Clive you","by":true,"norman":"norman chest 8.0 true pool cue | recover","clive":"clive uArmL 8.0 true pool cue | recover","after":{"gameOn":true,"st":"you","cueStillInHand":true,"clive":"walk","norman":"idle"},"said":["clive: HEEEEELP!","norman: Tell the bowls club... I loved them...","norman: Oh... goodbye... cruel... bungalow...","norman: I see a light... it's the fridge..."]}
+PLq 174s out of the clubhouse: true
+PLq 174s    getting dot
+PLq 194s    getting marge
+PLq 215s hit till one fights: {"tried":["winnie not one of them","dot dot never came","marge marge never came"],"ready":true,"said":[]}
+PLq 215s blocked with your hands: NOBODY FOUGHT
+PLq 217s and it ends: nobody
+PLq 218s to the day: [0,0]
+PLq 225s evening to night: {"night":1,"lamps":1,"rooms":["ready",true,1]}
+PLq 229s small hours to dawn: {"time/night/lamps/rooms":"0.73/1/1/1 0.75/0.9/0.97/1 0.77/0.8/0.93/1 0.78/0.7/0.9/1 0.8/0.52/0.68/1 0.81/0.34/0.45/0.97","up":1.5,"rooms":[true,0.37]}
+PLq 232s dawn to morning: {"time/night/lamps/rooms":"0.83/0.19/0.26/0.31 0.84/0.12/0.17/0.31 0.86/0.06/0.08/0.31","up":10.43,"rooms":[true,0.02]}
+PLq 235s morning to nearly day: {"time/night/lamps/rooms":"0.87/0/0/0.02 0.89/0/0/0.02 0.9/0/0/0.02 0.92/0/0/0 0.93/0/0/0 0.95/0/0/0 0.96/0/0/0 0.98/0/0/0","up":23.5,"rooms":[false,0]}
+PLq 238s over the end of the day by its own clock: {"from":0.99,"now":0.007,"night":0,"lamps":0,"gold":0,"rooms":["ready",false,0,null]}
+PLq 240s the same as the day before, lounge: {"off":87.82,"far":0.64,"light":[79,161]}
+PLq 240s the same as the day before, house: {"off":1.35,"far":0.02,"light":[135,136]}
+PLq 240s everybody: [[],[],8]
+PLq 240s no errors
