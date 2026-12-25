@@ -1,0 +1,7 @@
+v_mo 21s 213 cars in the park, 4 tried; of 60 drawn round about, not on the list 0; seats within 3 m of one 0
+v_mo 21s   pc-car-3 at 21.7,20.5 (18 m): offered 9 of 9; broken into from the front in 0.9 s, 7 goes; then the button gets you in true, driving it true
+v_mo 21s   pc-car-2 at 21.8,36.4 (30 m): offered 6 of 6; broken into from the front in 0.4 s, 6 goes; then the button gets you in true, driving it true
+v_mo 21s   pc-car-4 at 38.5,0.8 (34 m): offered 9 of 9; broken into from the back in 0.5 s, 6 goes; then the button gets you in true, driving it true
+v_mo 21s   pc-car-2 at -31.6,16.8 (38 m): offered 5 of 5
+v_mo 21s walked up 29 times, offered 29 (slowest 0.03 s, over half a second 0); cars never 0; broken into 3 of 3; side 16/16, front 7/7, back 6/6
+v_mo 21s PROBLEMS 1 warning sharper: strips could not be checked
