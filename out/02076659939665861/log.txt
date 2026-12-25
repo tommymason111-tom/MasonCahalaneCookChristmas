@@ -1,5 +1,0 @@
-SKYq6 91s not in a suit yet false roam 1 null
-SKYq6 91s FAILED page.evaluate: ReferenceError: hero is not defined
-    at eval (eval at evaluate (:311:30), <anonymous>:3:294)
-    at async <anonymous>:337:30
-SKYq6 91s no errors
