@@ -1,0 +1,6 @@
+trNnew 33s new ["-2.9,1.6,-2.7>-4.42,1.15,-0.98",163,413888,{"basic":13,"the tree":5536,"under the tree":1230}]
+trNnew 33s new ["-3.75,1.6,-1.85>-4.42,1.2,-0.98",154,389433,{"basic":12,"the tree":5536,"under the tree":1230}]
+trNnew 33s new ["-1.7,1.6,-5.0>-4.42,1.1,-0.98",176,430118,{"basic":15,"the tree":3466,"under the tree":1230}]
+trNnew 33s new ["-3.4,0.7,-1.5>-4.42,0.55,-0.98",150,351383,{"basic":14,"the tree":5536,"under the tree":1230}]
+trNnew 33s new ["-2.5,1.6,-6.5>-2.5,1.4,-9",188,455931,{"basic":19}]
+trNnew 33s PROBLEMS 1 warning sharper: strips could not be checked
