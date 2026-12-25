@@ -1,0 +1,12 @@
+KhouseS 14s SAYS sharper: strips could not be checked
+KhouseS 18s 0 {"MB":51.5,"buf":294.1,"els":4595,"jsl":108,"geo":405,"tex":269,"bodies":97,"joints":0,"items":34,"nodes":2613,"ls":41,"iv":3,"prog":123}
+KhouseS 22s 1 {"MB":53.6,"buf":288.9,"els":4624,"jsl":109,"geo":405,"tex":271,"bodies":97,"joints":0,"items":36,"nodes":2634,"ls":41,"iv":3,"prog":132}
+KhouseS 25s 2 {"MB":55.1,"buf":300.7,"els":4650,"jsl":101,"geo":405,"tex":278,"bodies":97,"joints":0,"items":36,"nodes":2679,"ls":41,"iv":3,"prog":136}
+KhouseS 28s 3 {"MB":55.7,"buf":286.7,"els":4604,"jsl":101,"geo":405,"tex":280,"bodies":97,"joints":0,"items":34,"nodes":2676,"ls":41,"iv":3,"prog":137}
+KhouseS 31s 4 {"MB":56.1,"buf":305.2,"els":4604,"jsl":102,"geo":405,"tex":279,"bodies":97,"joints":0,"items":36,"nodes":2681,"ls":41,"iv":3,"prog":137}
+KhouseS 34s 5 {"MB":56.3,"buf":294.6,"els":4604,"jsl":108,"geo":405,"tex":279,"bodies":97,"joints":0,"items":36,"nodes":2680,"ls":41,"iv":3,"prog":137}
+KhouseS 37s 6 {"MB":56.7,"buf":312.3,"els":4604,"jsl":106,"geo":405,"tex":279,"bodies":97,"joints":0,"items":36,"nodes":2680,"ls":41,"iv":3,"prog":137}
+KhouseS 37s again: heap 53.6 > 56.7 MB, buffers 288.9 > 312.3, geo 405 > 405, tex 271 > 279, bodies 97 > 97, listeners 109 > 106, elements 4624 > 4604, over 5
+KhouseS 37s scene: Mesh (hid) 59>60, Group (hid) 48>57, extra wrapping paper 0>1
+KhouseS 37s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 1.6 a time
