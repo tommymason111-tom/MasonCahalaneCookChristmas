@@ -1,0 +1,16 @@
+Qboom2 69s there [ 'on', true, 9, true, 213 ]
+Qboom2 77s traffic [true,4] 8s
+Qboom2 77s one coming along {"hit":true,"cl":3.28,"v":6.2,"at":[-96.4,35.8],"home":[96.56,-3.79]} 0s
+Qboom2 78s    after 0.4 more {"cars":2,"has":false,"inD":false,"lot":[-97.28,35.63,true,false],"live":{"mine":false,"loose":true,"w":true,"a":89,"y":1.17,"still":false,"x":-97.28,"z":35.63,"adrift":true,"harm":0,"into":0},"wrecks":["parked"],"lost":0,"nan":false,"al":0}
+Qboom2 78s    after 0.6 more {"cars":2,"has":false,"inD":false,"lot":[-98.29,34.74,true,false],"live":{"mine":false,"loose":true,"w":true,"a":247,"y":0.68,"still":false,"x":-98.29,"z":34.74,"adrift":true,"harm":0,"into":0},"wrecks":["parked"],"lost":0,"nan":false,"al":1}
+Qboom2 79s    after 1 more {"cars":2,"has":false,"inD":false,"lot":[-98.54,34.28,true,false],"live":{"mine":false,"loose":true,"w":true,"a":360,"y":0.01,"still":false,"x":-98.54,"z":34.28,"adrift":false,"harm":0,"into":0},"wrecks":["parked"],"lost":0,"nan":false,"al":2}
+Qboom2 81s    after 4 more {"cars":3,"has":false,"inD":false,"lot":[-98.54,34.28,true,false],"live":{"mine":false,"loose":true,"w":true,"a":360,"y":0.01,"still":true,"x":-98.54,"z":34.28,"adrift":false,"harm":0,"into":0},"wrecks":["parked"],"lost":0,"nan":false,"al":2}
+Qboom2 85s    after 8 more {"cars":7,"has":false,"inD":false,"lot":[-98.54,34.28,true,false],"live":{"mine":false,"loose":true,"w":true,"a":360,"y":0.01,"still":true,"x":-98.54,"z":34.28,"adrift":false,"harm":0,"into":0},"wrecks":["parked"],"lost":0,"nan":false,"al":0}
+Qboom2 85s    slow {"most":117.1,"at":3,"usual":6.6,"n":420}
+Qboom2 86s 7 m from a knocked one {"d":6.22,"ok":true,"x":-98.54305395268806,"harm":0} 1s
+Qboom2 91s one near a blast {"a":{"mode":"hit","harm":0.5,"still":true,"x":-7.042625641505763},"mode":"road","v":6.82,"ok":true,"more":-1} 5s
+Qboom2 97s gone off, and back "gone" 6s
+Qboom2 97s    it {"cars":9,"has":false,"inD":false,"lot":[-100.17,32.47,true,false],"live":{"mine":false,"loose":true,"w":true,"a":86,"y":0.25,"still":true,"x":-100.17,"z":32.47,"adrift":false,"harm":0,"into":0.5},"wrecks":["parked"],"lost":0,"nan":false,"al":2}
+Qboom2 97s    home [196.72734853302376,-36.260388408286296,true,true]
+Qboom2 98s blow another, then all put back {"mid":[true,true],"after":[0,0,false,false],"wrecks":0} 1s
+Qboom2 98s no errors
