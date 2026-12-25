@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { SquadMember, SQUAD } from '../squad.js';
 import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../ragdoll.js';
+import { rest } from '../still.js';
 import { Item } from '../foods.js';
 import { pintSoon } from '../pint.js';
 import { shapeSoon } from './moves.js';
@@ -200,7 +201,7 @@ export class Neighbours {
     const X = this.ctx; X.head = h; X.mouth = g.player.mouth || h; X.fwd = g.player.fwd; this.quiet = Math.max(0, this.quiet - dt); this.scare = Math.max(0, this.scare - dt); if ((this.lodDue -= dt) <= 0) this.levels();
     for (let i = on.length - 1; i >= 0; i--) { const c = on[i]; if (c.fadeTo !== c.faded) { c.fade(c.fadeTo > c.faded ? Math.min(1, c.faded + dt * 1.6) : Math.max(0, c.faded - dt * 1.6)); if (c.faded === 0 && c.fadeTo === 0) { if (c.crowd) c.crowd.puffed(c); else if (c.leaving) this.putAway(c); else this.drop1(c); continue; } }      // (crowd: one of a crowd's, only lent: crowd.js)
       // (behind you, or well off: worked out every third picture, with the time saved up, as the family are)
-      const dx = c.pos.x - h.x, dz = c.pos.z - h.z, d = c.off = Math.hypot(dx, dz), f = X.fwd, seen = d < 3 || !f || (dx * f.x + dz * f.z) / (d * (Math.hypot(f.x, f.z) || 1)) > 0.25; c.late += dt; if (!c.down && c.rag.mode === 'anim' && !c.have && (!seen || d > 22) && ++c.skip % 3 && c.late < 0.15) continue; const k = Math.min(0.12, c.late); c.late = 0; c.skip = 0; c.update(k, X); if (!c.down) this.mind(c, k, h, d);
+      const dx = c.pos.x - h.x, dz = c.pos.z - h.z, d = c.off = Math.hypot(dx, dz), f = X.fwd, seen = d < 3 || !f || (dx * f.x + dz * f.z) / (d * (Math.hypot(f.x, f.z) || 1)) > 0.25; c.late += dt; if (!c.down && c.rag.mode === 'anim' && !c.have && (!seen || d > 22) && ++c.skip % 3 && c.late < 0.15) { if (!seen) rest(c.rag); continue; } const k = Math.min(0.12, c.late); c.late = 0; c.skip = 0; c.update(k, X); if (!c.down) this.mind(c, k, h, d);
       const hd = c.headPos(_h), v = c.tag; v.visible = c.faded === 1 && !c.bubble.visible && d < 9 && d > 0.6; if (v.visible) v.position.set(hd.x, hd.y + 0.27, hd.z); }
     if (this.walkers) this.walkers.update(dt); if (this.lido) this.lido.update(dt, h); this.cars(dt);
     const CL = g.room.park && g.room.park.club; if (CL) this.game.update(dt, CL.near ? CL.pool : null); this.hands(h); this.chats(dt, h);
