@@ -1,0 +1,8 @@
+wk_quest 51s here Pam* Dot* Barry* of Dot,Barry,Pam,Geoff,Wilf
+wk_quest 51s Dot: walked 231 m in 117 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 4, not about 3 s
+wk_quest 51s Barry: walked 174 m in 118.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 3, not about 1.5 s
+wk_quest 51s Pam: walked 108 m in 119.5 s, stood still 24.5 s (longest 11.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 1, not about 0.5 s
+wk_quest 51s Geoff: walked 21 m in 23 s, stood still 5 s (longest 4.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 2, put elsewhere 0, not about 97 s
+wk_quest 51s Wilf: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
+wk_quest 51s worst step 51.6 ms, on 4
+wk_quest 51s no errors
