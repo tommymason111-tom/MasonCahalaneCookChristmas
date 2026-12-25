@@ -26,6 +26,8 @@ export class Squad extends Foes {
   look(f) {
     // (his own bones, all turned together to sit the way the seat does. His feet hang down of their own accord: he's off the ground)
     if (f.seat) { const s = f.seat, K = f.K; _a.copy(f.P[0]); _q.copy(s.q).multiply(_Q.setFromAxisAngle(UP, -f.yawD)); for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { f.P[i].sub(_a).applyQuaternion(_q).add(s.p); f.Q[i].premultiply(_q); } if (f.pose === 'sit') this.lap(f); }
+    // (what he's got hold of. A shield's kept square on in front of him, whatever his arm's doing)
+    const A = f.K.at, i = A.gun, h = f.K.parts[i].up; if (f.slot[i] >= 0 && f.slot[h] >= 0) { this.joinOn(f, i); if (f.kind !== 'shield') f.Q[i].copy(f.Q[h]); else if (f.air || f.grab || f.tipA || f.seat) f.Q[i].copy(f.Q[A.torso]); else { f.Q[i].setFromEuler(_E.set(0.04 + (f.c[2] || 0) * 0.3, f.yawD + 0.1, 0, 'YXZ')); f.P[i].copy(f.P[h]); f.P[i].x += Math.sin(f.yawD) * 0.05; f.P[i].z += Math.cos(f.yawD) * 0.05; } }
     super.look(f); }
   // (thighs out in front, shins down)
   lap(f) { const A = f.K.at; for (const s of ['L', 'R']) { const t = A['thigh' + s], h = A['shin' + s], o = A['foot' + s], k = s === 'L' ? 1 : -1; if (f.slot[t] < 0) continue; f.Q[t].copy(f.Q[0]).multiply(_Q.setFromEuler(_E.set(-1.42, 0, 0.1 * k))); if (f.slot[h] >= 0) { this.joinOn(f, h); f.Q[h].copy(f.Q[t]).multiply(_Q.setFromEuler(_E.set(1.4, 0, 0))); } if (f.slot[o] >= 0) { this.joinOn(f, o); f.Q[o].copy(f.Q[h]); } } }
@@ -37,7 +39,7 @@ export class Squad extends Foes {
     // (never your way)
     for (let i = 0; i < n; i++) { const o = L.drops[(at + i) % L.drops.length], k = o.v.dot(_e); if (k < 0.4 && d < 3) o.v.addScaledVector(_e, 0.4 - k); }
     if (X && d > 1) for (let i = 0; i < Math.min(9, n); i++) { const o = X.one(); o.long = rnd(0.18, 0.42); o.drag = 3.5; o.fall = 5; o.x = p.x; o.y = p.y; o.z = p.z; const k = rnd(0.8, 3); o.u = (dir ? dir.x * k : 0) + rnd(-1, 1); o.v = (dir ? dir.y * k : 0) + rnd(0, 1.6); o.w = (dir ? dir.z * k : 0) + rnd(-1, 1); const b = o.u * _e.x + o.v * _e.y + o.w * _e.z; if (b < 0) { o.u -= _e.x * b; o.v -= _e.y * b; o.w -= _e.z * b; } o.s = rnd(0.05, 0.15); o.grow = 1.5; X.hue(o, '#7d0709', rnd(0.6, 1)); o.a = 0.75; } }
-  fleck(f, p, dir, n) { if (this.gore && n > 10) this.spray(p, dir, n * 0.4); const X = this.raid.H.fx; if (X) X.dust(p, 3, 0.35, '#8d8a80'); }
+  fleck(f, p, dir, n) { if (f.quits || (f.mind && f.mind.quit)) return; if (this.gore && n > 10) this.spray(p, dir, n * 0.4); const X = this.raid.H.fx; if (X) X.dust(p, 3, 0.35, '#8d8a80'); }
   // what's left on the ground, for a while. (They only ever come out of doors)
   splat(p, r = 0.45, wait = 0.25) { if (!this.gore || !this.pools.length) return; let o = this.pools[0]; for (const q of this.pools) { if (!q.on) { o = q; break; } if (q.t > o.t) o = q; } const y = this.floor(p.x, p.z); if (p.y - y > 3 || this.raid.indoors(p.x, p.z)) return; o.on = true; o.t = 0; o.wait = wait; o.r = r * rnd(0.8, 1.2); o.a = rnd(0, 6.28); o.p.set(p.x, y + 0.014, p.z); }
   puddles(dt) { const B = this.B; let n = 0; for (const o of this.pools) { if (!o.on) continue; o.t += dt; if (o.t > LONG) { o.on = false; continue; } n++; const u = clamp((o.t - o.wait) / 0.9, 0, 1), k = o.r * 2 * (1 - (1 - u) ** 3) * clamp((LONG - o.t) / 3, 0, 1), c = Math.cos(o.a) * k, s = Math.sin(o.a) * k, M = B.M, i = o.s * 16; M[i] = c; M[i + 1] = 0; M[i + 2] = -s; M[i + 3] = 0; M[i + 4] = 0; M[i + 5] = 0.22 * Math.min(1, k); M[i + 6] = 0; M[i + 7] = 0; M[i + 8] = s; M[i + 9] = 0; M[i + 10] = c; M[i + 11] = 0; M[i + 12] = o.p.x; M[i + 13] = o.p.y; M[i + 14] = o.p.z; M[i + 15] = 1; B.moved = true; } this.wet = n; }
@@ -47,9 +49,9 @@ export class Squad extends Foes {
   // something's off him. A gun's only a gun; anything else and that's that
   lost(f, point, vel) {
     const A = f.K.at, on = (id) => f.slot[A[id]] >= 0, h = f.has, cut = (id) => !on(id) || (this.B.planes[f.slot[A[id]]] && id === 'head'), was = h.head && h.armL && h.armR && h.legL && h.legR; h.head = !cut('head'); h.armL = on('handL'); h.armR = on('handR'); h.legL = on('footL'); h.legR = on('footR'); f.armed = on('gun'); if (h.head && h.armL && h.armR && h.legL && h.legR) { f.sore = 0; return; }
-    if (was) { this.say(f); this.splat(_a.copy(point), 0.4); } if (f.grab) { f.done = true; f.sore = this.t; return; } this.finish(f, 'cut'); }
+    if (was) { this.say(f); this.splat(_a.copy(point), 0.3); } if (f.grab) { f.done = true; f.sore = this.t; return; } this.finish(f, 'cut'); }
   say(f) { if (this.t - (f.said || -9) > 1) { f.said = this.t; sound('yell', f.mid, 0.8, 0.12); } }
-  over(f, how) { if (f.alive) { this.splat(f.mid, how.trim() === 'smash' ? 0.8 : 0.6, 0.35); this.say(f); } super.over(f, how); }
+  over(f, how) { if (f.alive) { this.splat(f.mid, how.trim() === 'smash' ? 0.55 : 0.42, 0.35); this.say(f); } super.over(f, how); }
   // what's in his hands: knocked out of them, or taken
   joint(f, part) { return part === 'gun' ? f.K.at.gun : super.joint(f, part); }
   disarm(f, vel = null) { const i = f.K.at.gun; if (!f.alive || f.slot[i] < 0) return null; const g = this.divide(f, [i], null, 0, true); if (!g) return null; f.open[i] = f.pull[i] = 0; const p = this.share(f, g, false, f.P[i].clone(), _b.set(0, 1, 0).clone(), vel, 'gun')[0]; if (p) { p.smoke = 0; p.cutPart = -1; if (vel) p.v.copy(vel); } return p; }

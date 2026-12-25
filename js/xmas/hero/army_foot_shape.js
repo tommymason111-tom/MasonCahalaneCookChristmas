@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { get, open, pic, join, drop } from './foe_shape.js';
 import { MEN } from './army_foot_rig.js';
-const FILES = {"army_foot.bin":"acf50efb28","army_foot_col.webp":"7777e8ce3e","army_foot_nrm.webp":"788709925b","army_foot_orm.webp":"12e508b6a3"};
+const FILES = {"army_foot.bin":"2271dbbf5e","army_foot_col.webp":"065e9d704c","army_foot_nrm.webp":"ceba68a3ec","army_foot_orm.webp":"c7bd7b0a81"};
 // (plain boxes, if the internet's gone: still somebody to beat)
 function boxes() { const L = {}, box = (b, c) => { const g = new THREE.BoxGeometry(b[3] - b[0], b[4] - b[1], b[5] - b[2]); g.translate((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2); const n = g.attributes.position.count, C = new Uint8Array(n * 4), U = new Float32Array(n * 2).fill(0.6); for (let i = 0; i < n; i++) C.set([...c, 255], i * 4); return { P: g.attributes.position.array, N: g.attributes.normal.array, U, C, I: g.index.array }; };
   const of = (K, c, pick = () => true) => K.parts.filter(pick).map(p => { const b = box(p.box, c); return [b, b, b]; }); L.swat = of(MEN.swat, [40, 42, 50]); L.soldier = of(MEN.soldier, [92, 100, 58], p => p.id !== 'gun'); L.own = of(MEN.shield, [40, 42, 50], p => p.id === 'handR' || p.id === 'gun'); const d = drop(0.5, 0.8, [120, 8, 8]); L.bits = [[d, d, d], [d, d, d]]; return L; }

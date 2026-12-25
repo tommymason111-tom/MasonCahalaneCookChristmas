@@ -115,6 +115,8 @@ function shield(K) {
 
 // ================================================================ what flies out, and what it leaves on the ground
 function drop(K) { K.loft([[-0.5, 0.02, 0.02], [-0.42, 0.34, 0.34], [-0.1, 0.5, 0.5], [0.2, 0.36, 0.36], [0.5, 0.02, 0.02]], { s: 'red', seg: [6, 5, 4], more: [1, 1, 1], a: 'red', b: 'red' }); }
-function splat(K) { const n = K.d > 1 ? 9 : 26, pts = []; for (let i = 0; i < n; i++) { const a = -i / n * P * 2, r = 0.34 + 0.16 * Math.abs(Math.sin(a * 3.5 + 1)) * Math.abs(Math.cos(a * 2 + 0.4)) + (i % 5 === 0 ? 0.13 : 0); pts.push([Math.cos(a) * r, 0, Math.sin(a) * r]); } K.disc(pts, [0, 0.06, 0], [0, 1, 0], 'red'); K.disc(pts.map(p => [p[0], -0.02, p[2]]), [0, -0.02, 0], [0, -1, 0], 'red'); }
+function splat(K) {
+  // (a splash: fingers out of it all round, and a few spots beyond them)
+  const n = [44, 26, 12][K.d], R = (a) => 0.27 + 0.05 * Math.sin(a * 3 + 1) + 0.17 * Math.max(0, Math.sin(a * 7 + 0.6 * Math.sin(a * 2))) ** 4 + 0.09 * Math.max(0, Math.sin(a * 11 + 2)) ** 6, ring = (m, f, x = 0, z = 0) => Array.from({ length: m }, (_, i) => { const a = -i / m * P * 2, r = f(a); return [x + Math.cos(a) * r, 0, z + Math.sin(a) * r]; }); K.flat = 0.06; K.disc(ring(n, R), [0, 0.03, 0], [0, 1, 0], 'red'); if (K.d < 2) for (const [a, r, s] of [[0.5, 0.49, 0.035], [1.7, 0.43, 0.02], [2.6, 0.5, 0.028], [3.9, 0.46, 0.04], [5.1, 0.5, 0.022], [5.8, 0.41, 0.03]]) { const x = Math.cos(a) * r, z = Math.sin(a) * r; K.disc(ring(6, () => s, x, z), [x, 0.01, z], [0, 1, 0], 'red'); } K.flat = 0; }
 
 export const BODY = { pelvis, torso, head, uarm, farm, hand, thigh, shin, foot }, GUN = { rifle, shield }, BITS = [drop, splat];

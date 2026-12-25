@@ -70,7 +70,7 @@ export class Army {
   says(k, o, M) { const n = FOR[k]; if (!n || (M && M.quit && n !== true)) return; if (k === 'raid.rip' && M && !M.f.armed && M.f.has.head && M.f.has.armL && M.f.has.armR && M.f.has.legL && M.f.has.legR) { this.H.say('army.gun', o); return; } this.H.say(n === true ? k : n, o); }
   bounced() { this.H.say('army.bounce'); } netted() { this.H.say('army.net', { must: true }); }
   // one of them's beaten: the rest like it less. (The fewer of them there are, the less they like it)
-  lost(M) { this.lost_++; const n = this.here; if (M.quit) return; for (const q of this.R.L) if (q.A === this && q !== M && q.f.alive && !q.quit) q.nerve -= rnd(0.05, 0.22) + (n <= 2 && this.had > 2 ? 0.2 : 0); }
+  lost(M, how) { this.lost_++; const n = this.here; if (M.quit) return; for (const q of this.R.L) if (q.A === this && q !== M && q.f.alive && !q.quit) q.nerve -= rnd(0.05, 0.22) + (n <= 2 && this.had > 2 ? 0.2 : 0); }
   gave(M, hands) { const f = M.f; if (hands) this.H.say('army.up'); this.word(M, (hands ? GIVE : RUN)[Math.random() * (hands ? GIVE : RUN).length | 0], '#ffffff', 2.2); sound('oof', f.pos, 0.8); const st = M.st, t = M.long; this.R.done(f, 'gaveup'); M.st = st; M.long = t; M.gone = true; if (!this.run.includes(M)) this.run.push(M); }
   gone(M) { const i = this.run.indexOf(M); if (i >= 0) this.run.splice(i, 1); this.S.leave(M.f); }
   may() { const R = this.R; if (R.gap > 0 || R.spent || R.inside || !this.H.on) return false; let n = 0; for (const M of R.L) if (M.busy) n++; if (n > 1 || this.t - this.lastGo < 1.4) return false; this.lastGo = this.t; R.took(); return true; }

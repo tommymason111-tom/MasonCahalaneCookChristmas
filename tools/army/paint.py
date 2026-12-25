@@ -61,7 +61,7 @@ h = 64; n1 = noise(h, N, 14, 2, 81); n2 = noise(h, N, 120, 9, 82, 3); cr = (1 - 
 # ---- gun metal
 h = 48; n1 = noise(h, N, 16, 1, 91); n2 = noise(h, N, 200, 10, 92, 2); sc = scratch(h, 130, 93, 5, 50); c = rgb(.085, .087, .092) * (.75 + .5 * n1)[..., None]; c = mix(c, rgb(.42, .42, .42), np.clip(sc * .5 + step(.66, .82, n1) * .2, 0, 1)); put('metal', c, n2 * .2 - sc * .3, .40 + .18 * n2 - .08 * sc, .82)
 # ---- where something's come off: dark red, wet, nothing in it
-h = 32; n1 = noise(h, N, 40, 2, 101); n2 = noise(h, N, 140, 6, 102, 3); c = mix(np.ones((h, N, 3), np.float32) * rgb(.075, .004, .004), rgb(.19, .012, .010), n1 * .7 + n2 * .4); put('red', c, n1 * 2.2 + n2 * 1.2, .26 + .25 * n2)
+h = 32; n1 = noise(h, N, 40, 2, 101); n2 = noise(h, N, 140, 6, 102, 3); c = mix(np.ones((h, N, 3), np.float32) * rgb(.055, .002, .002), rgb(.13, .006, .005), n1 * .7 + n2 * .4); put('red', c, n1 * 1.2 + n2 * .7, .7 + .2 * n2)
 # ---- goggle glass and windows: near black, a cold sheen, a warm band low down
 h = 32; x, y = np.meshgrid(np.arange(N) / N, np.arange(h) / h); n1 = noise(h, N, 6, 1, 111); c = mix(np.ones((h, N, 3), np.float32) * rgb(.018, .024, .032), rgb(.10, .052, .018), step(.35, 1., y) * .8); c = mix(c, rgb(.05, .09, .12), step(.45, 0, y) * .7); put('glass', c, np.zeros((h, N), np.float32), .07 + .05 * n1, .55)
 # ---- the signs: the badge, the name, a small patch, the name for a back, a lamp
