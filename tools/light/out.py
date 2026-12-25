@@ -1,15 +1,15 @@
-# THE LIGHT OUT OF DOORS (Tewkes Road: the street, the front, the garden; with OUT=sandybay_out, Nan's plot at Sandy Bay, written down by dump_out.js): path-traced like the rooms (bake.py), from the sky in sky.py and the low sun, for js/lightout.js.
+# THE LIGHT OUT OF DOORS (Tewkes Road: the street, the front, the garden; with place=sandybay_out on the end, Nan's plot at Sandy Bay, written down by dump_out.js): path-traced like the rooms (bake.py), from the sky in sky.py and the low sun, for js/lightout.js.
 #   python out.py plan                                       what's to be lit: the ground (seen from above, as two pictures: finely round the house, coarsely further off), the walls, fences and tops, and the air
 #   python out.py lit <sky|sun> <ground|far|flat|air> <samples> <seed> <out>      one go at one lot (sun: its own light and what it bounces are kept apart)
 #   python out.py look <samples> <out.png> x y z  x y z [fov]                     a plain picture of it, to look at
 import sys, os, json, math, time; import bpy, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from house import *
-P0 = os.environ.get('OUT', 'tewkes_out'); PLACES['tewkes_out'] = dict(box=(-14.0, 14.0, -0.01, 6.0, -19.5, 25.5), dot=0.04, least=0.22, eave=6.0, mix={}); PLACES['sandybay_out'] = dict(box=(-10.5, 12.5, -0.01, 6.0, -13.4, 6.4), dot=0.04, least=0.22, eave=6.0, mix={}); H = PLACES[P0]
-# (the ground. GOES: which way something past the edge of the box still counts, as a kerb that runs on down the road does)
+P0 = next((a[6:] for a in sys.argv if a.startswith('place=')), 'tewkes_out'); sys.argv = [a for a in sys.argv if not a.startswith('place=')]; PLACES['tewkes_out'] = dict(box=(-14.0, 14.0, -0.01, 6.0, -19.5, 25.5), dot=0.04, least=0.22, eave=6.0, mix={}); PLACES['sandybay_out'] = dict(box=(-10.5, 12.5, -0.01, 6.0, -13.4, 6.4), dot=0.04, least=0.22, eave=6.0, mix={}); H = PLACES[P0]
+# (the ground: finely by the house, coarsely further off)
 NEAR, FAR = {'tewkes_out': (dict(x0=-13.0, x1=13.0, z0=-18.4, z1=24.6, dot=0.025), dict(x0=-52.0, x1=52.0, z0=-34.0, z1=46.0, dot=0.125)), 'sandybay_out': (dict(x0=-14.5, x1=13.8, z0=-13.9, z1=7.5, dot=0.02), dict(x0=-24.0, x1=30.0, z0=-22.0, z1=14.0, dot=0.125))}[P0]
 AIR = {'tewkes_out': dict(x0=-23.2, x1=23.2, z0=-24.0, z1=36.0, y0=-0.05, tall=5.6, n=[116, 7, 150]), 'sandybay_out': dict(x0=-21.0, x1=20.6, z0=-19.6, z1=14.0, y0=-0.05, tall=5.6, n=[104, 7, 84])}[P0]      # (the air: a box every 40 cm; closer together lower down, where everything is)
 TURN = {'tewkes_out': 0.0, 'sandybay_out': math.atan2(0.56, -0.80) - math.atan2(-0.62, -0.68)}[P0]      # (the sky's turned till its sun's where that house's is: js/levels/outsun.js)
 # (how high up it's still indoors: a flat ceiling, or up into the roof)
-def top(x, z): return np.full(np.shape(x), 2.5) if P0 == 'tewkes_out' else np.where(np.asarray(x) > -9.41, np.where(np.asarray(z) > -5.07, 2.99 + 1.13 * np.clip(1 - np.abs(np.asarray(z) + 1.1) / 3.96, 0, 1), 1.9), 1.9)
+def roofed(x, z): return np.full(np.shape(x), 2.5) if P0 == 'tewkes_out' else np.where(np.asarray(x) > -9.41, np.where(np.asarray(z) > -5.07, 2.99 + 1.13 * np.clip(1 - np.abs(np.asarray(z) + 1.1) / 3.96, 0, 1), 1.9), 1.9)
 SUNW, SUNA = 1.0, 2.2      # (how wide the sun is, in degrees: a bit of thin cloud over it makes it softer than it'd be in a clear sky)
 LOW, TOP = math.radians(-6), math.pi / 2      # (the sky picture's rows: sky.py)
 def baker():
@@ -21,7 +21,7 @@ airy = lambda j: AIR['y0'] + AIR['tall'] * ((j + 0.5) / AIR['n'][1]) ** 2
 def plan():
     from mathutils import Vector; bake = baker(); pack, tree = bake.pack, bake.tree
     m, P, C, what, mesh = load(P0); ok = solid(m, P, C, what, mesh); mid = P.mean(1); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); N /= np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None]; o = mid + N * 0.08
-    out = ok & ~(inside(m, o[:, 0], o[:, 2], -0.01) & (o[:, 1] < top(o[:, 0], o[:, 2]))); flat = out & ~((N[:, 1] > 0.99) & (P[:, :, 1].max(1) < 0.06)); print('triangles', len(P), 'out of doors', out.sum())
+    out = ok & ~(inside(m, o[:, 0], o[:, 2], -0.01) & (o[:, 1] < roofed(o[:, 0], o[:, 2]))); flat = out & ~((N[:, 1] > 0.99) & (P[:, :, 1].max(1) < 0.06)); print('triangles', len(P), 'out of doors', out.sum())
     L = charts(m, P, P0, flat); print('flat things', len(L)); c = P[ok]; T = tree(c); keep = []; rg = np.random.default_rng(5); d0 = H['dot']
     for q in L:
         ax, sg = q['ax'], q['sg']; a, b = [i for i in range(3) if i != ax]
@@ -46,7 +46,7 @@ def plan():
     # the air: not inside anything
     nx, ny, nz = AIR['n']; X, Z = np.meshgrid(AIR['x0'] + (np.arange(nx) + 0.5) * (AIR['x1'] - AIR['x0']) / nx, AIR['z0'] + (np.arange(nz) + 0.5) * (AIR['z1'] - AIR['z0']) / nz, indexing='ij'); air = np.zeros((nx, ny, nz), bool); D = [Vector(v).normalized() for v in ((1, 0.13, 0.21), (-1, 0.17, -0.11), (0.12, 1, 0.19), (0.2, 0.13, 1), (-0.16, 0.11, -1))]
     for j in range(ny):
-        y = airy(j); ind = inside(m, X, Z, 0.02) & (y < top(X, Z) + 0.1)
+        y = airy(j); ind = inside(m, X, Z, 0.02) & (y < roofed(X, Z) + 0.1)
         for i in range(nx):
             for k in range(nz):
                 if ind[i, k]: continue

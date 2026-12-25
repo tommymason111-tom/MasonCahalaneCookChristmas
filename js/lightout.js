@@ -17,11 +17,19 @@ vec3 xmAir( const in vec3 q, const in float way ) { return texture( xmOutVol, ve
 // (what's seen in a wet road: the sky, paler low down, the houses over the way along the bottom of it, and the sun)
 vec3 xmSkyIn( const in vec3 r ) { return mix( vec3( 0.46, 0.46, 0.45 ), vec3( 0.15, 0.18, 0.23 ), smoothstep( 0.08, 0.75, r.y ) ) * mix( 0.35, 1.0, smoothstep( 0.04, 0.24, r.y ) ) + vec3( 1.5, 1.2, 0.85 ) * pow( saturate( dot( r, xmU[ 7 ].xyz ) ), 40.0 ); }
 `;
-export const OUT_AIR = `    if ( xmE.w > 0.0 && ( xmOut || ! xmFlat ) ) { o = xmE.w * ( 1.0 - min( 1.0, s.a * 2.02 ) ); if ( o > 0.004 ) { vec3 e = vec3( ( xmW.xz + xmF.xz * 0.25 - xmU[ 0 ].xy ) * xmU[ 0 ].zw, sqrt( clamp( ( xmW.y + xmF.y * 0.1 - xmE.x ) * xmE.y, 0.0, 1.0 ) ) );
+export const OUT_AIR = `    if ( xmE.w > 0.0 && ( xmOut || ! xmFlat ) ) { o = xmE.w * ( 1.0 - min( 1.0, s.a * 2.02 ) );
+#if NUM_HEMI_LIGHTS == 2
+        o *= osOut;      // (Sandy Bay: it's got its own way of telling indoors from out, and this is only round Nan's. There's the plain light of the sky over the rest of the park: levels/outsun.js)
+#endif
+        if ( o > 0.004 ) { vec3 e = vec3( ( xmW.xz + xmF.xz * 0.25 - xmU[ 0 ].xy ) * xmU[ 0 ].zw, sqrt( clamp( ( xmW.y + xmF.y * 0.1 - xmE.x ) * xmE.y, 0.0, 1.0 ) ) );
+#if NUM_HEMI_LIGHTS == 2
+        o *= 1.0 - smoothstep( 0.42, 0.5, max( abs( e.x - 0.5 ), abs( e.y - 0.5 ) ) );
+#endif
+       
         if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / ( w.x + w.y + w.z ) );
         xmTint = mix( vec3( 1.0 ), xmU[ 8 ].xyz, o ); material.diffuseColor = mix( vec3( dot( material.diffuseColor, vec3( 0.27, 0.60, 0.13 ) ) ), material.diffuseColor, 1.0 - 0.24 * o ); } }`;
 export const OUT_FLAT = `    if ( xmOut ) { bool ground = vXmLm.x < - 1.5; vec2 u = abs( vXmLm ), g = clamp( xmW.xz, xmU[ 6 ].xy, xmU[ 6 ].zw ); if ( ground ) u = all( lessThan( abs( g - xmU[ 4 ].xy ), xmU[ 4 ].zw ) ) ? xmU[ 3 ].xy + g * xmU[ 3 ].zw : xmU[ 5 ].xy + g * xmU[ 5 ].zw;
-      vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * xmU[ 9 ].xyz * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, vec3( - 0.40, 0.45, - 0.44 ) ), 0.35, 1.9 ) );
+      vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * xmU[ 9 ].xyz * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, xmU[ 7 ].xyz * vec3( 0.646, 1.13, 0.646 ) ), 0.35, 1.9 ) );
       // (where the sun gets to: only there's anybody's shadow worked out as you play)
       xmSun = 0.0; xmPeople = ground ? dot( p, vec3( 1.0 ) ) > 1.06 * dot( xmO, vec3( 1.0 ) ) : vXmLm.x > 0.0; xmDim = mix( p, min( p, xmO ), o ) * xmE.w; s = vec4( p, 1.0 ); xmK = xmE.w;
       if ( ground && c.a < 0.98 ) { float q = 1.0 - c.a; vec3 V = xmT * geometryViewDir, n = normalize( mix( xmN, xmF, 0.35 + 0.6 * smoothstep( 0.5, 0.95, q ) ) ); xmShine = xmSkyIn( reflect( - V, n ) ) * xmU[ 9 ].xyz * ( ( 0.02 + 0.98 * pow( 1.0 - saturate( dot( V, n ) ), 5.0 ) ) * q * xmE.w ); } }`;
@@ -45,7 +53,7 @@ async function air(d, pace) { const { gl } = Z.S, a = d.j.air, [nx, ny, nz] = a.
 const kindOf = (o) => (Array.isArray(o.material) ? o.material[0] : o.material), whole = (a) => (!a.normalized ? 1 : a.array instanceof Int16Array ? 1 / 32767 : a.array instanceof Uint16Array ? 1 / 65535 : a.array instanceof Int8Array ? 1 / 127 : a.array instanceof Uint8Array ? 1 / 255 : 1), G = 0.004, LO = -62, M = 31000, LOW = 0.05;
 async function dress(root, step, j) { const W = j.w, H = j.h, CH = j.charts, GROUND = CH.length, at = new Uint16Array(M * 6), lists = [null], bb = new THREE.Box3(), all = []; let t0 = performance.now(), n = 0;
   CH.forEach((c, id) => { const i = Math.floor((c[2] - LO) / G); for (const q of [i - 1, i, i + 1]) { const k = (c[0] * 2 + (c[1] > 0 ? 0 : 1)) * M + q; if (!at[k]) { at[k] = lists.length; lists.push([]); } lists[at[k]].push(id); } }); const room = (x, z) => j.rooms.some(r => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
-  root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && o.geometry && o.geometry.attributes.position && o.geometry.attributes.normal && !kindOf(o).isMeshBasicMaterial && !kindOf(o).isShaderMaterial) all.push(o); });
+  root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && o.geometry && o.geometry.attributes.position && o.geometry.attributes.normal && !kindOf(o).isMeshBasicMaterial && !kindOf(o).isShaderMaterial && kindOf(o).name !== 'park') all.push(o); });
   for (const o of all) { const g = o.geometry, pa = g.attributes.position, na = g.attributes.normal, old = g.attributes.xmLm; if (g.userData.xmOut || pa.isInterleavedBufferAttribute || na.isInterleavedBufferAttribute || !pa.array || !pa.array.length || !na.array || !na.array.length) continue; let moves = false; for (let p = o; p; p = p.parent) if (p.userData && (p.userData.live || p.userData.loose)) { moves = true; break; } if (moves) continue;
     if (!g.boundingBox) g.computeBoundingBox(); bb.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (bb.max.x - bb.min.x < 0.3 && bb.max.z - bb.min.z < 0.3 && bb.max.y - bb.min.y < 0.3) continue;
     const was = old && old.array, pp = pa.array, ps = pa.itemSize, pk = whole(pa), nn = na.array, ns = na.itemSize, e = o.matrixWorld.elements, cnt = pa.count, I = g.index ? g.index.array : null, T = Math.floor((I ? I.length : cnt) / 3), way = new Int8Array(cnt).fill(-2), on = new Int16Array(T).fill(-1), X = [new Float32Array(cnt), new Float32Array(cnt), new Float32Array(cnt)]; let got = 0;
@@ -71,7 +79,7 @@ export async function use(S, scene, { step = null, fade = 0 } = {}) { const f = 
   const on = await dress(scene, step, j); if (!still()) return false;
   scene.traverse(q => { const m = q.isMesh && !Array.isArray(q.material) ? q.material : null, c = m && COLOURS[m.userData.surf]; if (c && !m.userData.muted) { m.userData.muted = true; m.color.r *= c[0]; m.color.g *= c[1]; m.color.b *= c[2]; } });
   const pic = await pictures(d, step, still); if (!pic) return false; const vol = await air(d, step); if (!still()) { S.gl.deleteTexture(pic); S.gl.deleteTexture(vol); return false; } d.buf = null; Z.pic = pic; Z.vol = vol; onto(S.gl.TEXTURE_2D, PIC, pic); onto(S.gl.TEXTURE_3D, VOL, vol); Z.j = j;
-  const lay = (q) => { const sx = q[6] / j.w / (q[2] - q[0]), sz = q[7] / j.h / (q[3] - q[1]); return [q[4] / j.w - q[0] * sx, q[5] / j.h - q[1] * sz, sx, sz]; }, m = 0.06, sun = Z.sun || [-0.6179, 0.3986, -0.6777];
+  const lay = (q) => { const sx = q[6] / j.w / (q[2] - q[0]), sz = q[7] / j.h / (q[3] - q[1]); return [q[4] / j.w - q[0] * sx, q[5] / j.h - q[1] * sz, sx, sz]; }, m = 0.06, sun = j.sunDir || [-0.6179, 0.3986, -0.6777];
   Z.U.set([a[0], a[2], 1 / (a[1] - a[0]), 1 / (a[3] - a[2]), a[4], 1 / a[5], j.air.n[1], 0, j.air.k, j.k, 1.0, 0, ...lay(n), (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, (n[2] - n[0]) / 2 - m, (n[3] - n[1]) / 2 - m, ...lay(r), r[0] + 0.2, r[1] + 0.2, r[2] - 0.2, r[3] - 0.2, ...sun, 0, ...(j.sun || [1, 1, 1]), 0]);
   Z.want = 1; Z.fade = fade; Z.U[7] = fade ? 0 : 1; S.changed(); Z.times = { use: Math.round(performance.now() - T0), flat: on }; if (Z.wait) { const w = Z.wait; Z.wait = null; w(); } return true; }
 // the colour all of it's multiplied by: white, but for the time in the dream when the light goes funny (show_dusk.js; tewkes.js hands it on)
