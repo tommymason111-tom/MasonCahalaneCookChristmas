@@ -1,6 +1,0 @@
-wk 24s here Hettie Maureen* Dot* Barry* of Maureen,Dot,Barry
-wk 24s Maureen: walked 155 m in 118.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 3, not about 1.5 s
-wk 24s Dot: walked 235 m in 118.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 3, not about 1.5 s
-wk 24s Barry: walked 171 m in 117 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 10, put elsewhere 5, not about 3 s
-wk 24s worst step 11.2 ms, on 6
-wk 24s PROBLEMS 2 warning sharper: strips could not be checked
