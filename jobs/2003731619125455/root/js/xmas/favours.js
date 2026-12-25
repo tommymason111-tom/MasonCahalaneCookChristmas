@@ -18,7 +18,6 @@ import { FAMILY } from './family.js';
 import { HABITS } from './habits.js';
 import { reachableNear, sensibleSpot, roomAt, zoneAt, floorY as boardsY, who, nm, aName, EMOJI, aimMix } from './feednan.js';
 import { MORE, kitMore } from './favours2.js';
-import { DARE } from './favours3.js';
 import { SHAKE, SAY_SHAKE } from './favshake.js';
 import { letGo } from './favprops.js';
 // (the floor you see, its planks and rugs, not the bare boards under it: floortop.js. The footprints, the mop and the lights lie on it)
@@ -298,11 +297,11 @@ const TASK = {
     target(f) { if (f.stage === 'bring') { const r = f.c.rag.root; return { x: r.x, y: f.c.headPos(_a).y, z: r.z, what: '🍫 Nan', near: 2.4, c: f.c }; } return { x: f.it.pos.x, y: f.it.pos.y, z: f.it.pos.z, what: `${f.lost.icon} ${f.lost.it[0].toUpperCase()}${f.lost.it.slice(1)}`, near: 1.4 }; },
     btnOn: (f) => f.stage === 'bring' && f.near, line: (f) => f.stage === 'bring' ? (f.near ? 'Hand it to Nan' : 'Take it to Nan') : `Find ${f.lost.it}`, how: (f) => f.lost.how },
 };
-export const FAVOURS = Object.keys(TASK); Object.assign(TASK, MORE, DARE); export const TASKS = Object.keys(TASK), whose = (key) => (TASK[key] && TASK[key].who) || key;      // (who asks; and everything they ask for)
-// EVERYBODY HAS THREE OR FOUR, turn and turn about (the last one's remembered on the device, so it's the next one next time you play as well): never the same thing from
-// them twice running, unless none of the others can be done just now (no snowman for Paul's). In this order, so their tricks (3 and 4: favours3.js) come round soonest
+export const FAVOURS = Object.keys(TASK); Object.assign(TASK, MORE); export const TASKS = Object.keys(TASK), whose = (key) => (TASK[key] && TASK[key].who) || key;      // (who asks; and everything they ask for)
+// EVERYBODY HAS TWO, turn and turn about (the last one's remembered on the device, so it's the other next time you play as well): never the same thing from
+// them twice running, unless the other can't be done just now (no snowman for Paul's)
 const DONE = 'xm_favours', turns = () => { try { return JSON.parse(localStorage.getItem(DONE)) || {}; } catch (e) { return {}; } };
-export function nextOf(M, id) { const L = [id, id + '3', id + '2', id + '4'].filter(k => TASK[k]), i = L.indexOf((M.g.__fvTurns || (M.g.__fvTurns = turns()))[id]); for (let n = 1; n <= L.length; n++) { const k = L[(i + n) % L.length]; if (Favour.can(M, k)) return k; } return null; }
+export function nextOf(M, id) { const two = id + '2', L = !TASK[two] ? [id] : (M.g.__fvTurns || (M.g.__fvTurns = turns()))[id] === two ? [id, two] : [two, id]; return L.find(k => Favour.can(M, k)) || null; }
 export function didOne(M, key) { const T = M.g.__fvTurns || (M.g.__fvTurns = turns()); T[whose(key)] = key; try { localStorage.setItem(DONE, JSON.stringify(T)); } catch (e) { /* private browsing */ } }
 
 // ---------------------------------------------------------------- one of them, start to finish
@@ -370,7 +369,7 @@ export class Favour {
   go(ph) { this.phase = ph; this.pT = 0; this.farT = 0; this.on = 0; if (ph !== 'thank') this.doneT = null; }
   // right in front of you, facing you, that very moment. (No room there: not yet; it's tried again a moment later, and before long anywhere round you will do)
   arrive() {
-    const g = this.g, c = this.c, H = this.M.H, s = this.clearSpot(this.T.want || (this.vr ? 1.25 : 1.4), this.wide()); if (!s) return false;
+    const g = this.g, c = this.c, H = this.M.H, s = this.clearSpot(this.vr ? 1.25 : 1.4, this.wide()); if (!s) return false;
     const from = c.headPos(new V3()); if (H) H.stop(c); if (g.life) g.life.release(c); if (c.rag.mode !== 'anim') c.rag.setMode('anim', 0); if (c.id === 'joan') this.M.nan.up = true;
     c.seated = false; c.glide = null; c.state = 'idle'; c.stateT = 0; c.path = c.chase = c.walkGoal = null; c.active = false; c.stoopK = 0;
     const yaw = Math.atan2(this.p.head.x - s.x, this.p.head.z - s.z); c.rag.placeAt(s.x, s.z, yaw); c._spr = c._smooth = null; c.faceYaw = yaw; const to = new V3(s.x, floorY(g.room, s.x, s.z) + 0.5, s.z);

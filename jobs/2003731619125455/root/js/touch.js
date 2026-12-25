@@ -17,7 +17,6 @@ export function setupTouch(cb) {
     <button id="btn-sit" class="tbtn">SIT</button>
     <button id="btn-grab" class="tbtn" data-l="GRAB">GRAB</button>
     <button id="btn-jump" class="tbtn">JUMP</button>
-    <button id="btn-trick" class="tbtn"></button>
     <button id="btn-emote" class="tbtn">😎 EMOTE</button>
     <div id="emote-wheel"><div class="ew-ring"></div><button class="ew-x">✕</button></div>
     <div id="hint"></div>`;
@@ -84,7 +83,6 @@ export function setupTouch(cb) {
   press(sit, () => cb.onSit && cb.onSit());
   press(grab, () => cb.onGrab && cb.onGrab());
   press(jmp, () => cb.onJump && cb.onJump());
-  const trick = root.querySelector('#btn-trick'); press(trick, () => cb.onTrick && cb.onTrick());      // (whoever you are, their own trick: xmas/antics.js)
 
   // ---- emotes (multiplayer): the button opens a wheel, tap one ----
   const emb = root.querySelector('#btn-emote'), wheel = root.querySelector('#emote-wheel');
@@ -149,7 +147,6 @@ export function setupTouch(cb) {
     else if (e.code === 'KeyT' && cb.onTurbo && !e.repeat) cb.onTurbo();
     else if (e.code === 'KeyC' && sit.classList.contains('show')) cb.onSit && cb.onSit();
     else if (e.code === 'KeyQ' && document.body.classList.contains('ui-fling')) cb.onGrab && cb.onGrab();
-    else if (e.code === 'KeyQ' && !e.repeat && trick.classList.contains('show')) cb.onTrick && cb.onTrick();
     else if (e.code === 'Space' && !e.repeat && !document.body.classList.contains('ui-drive')) { e.preventDefault(); cb.onJump && cb.onJump(); }
     else if (e.code === 'Space' || e.code === 'KeyF') { e.preventDefault(); cb.onThrow(); }
     else if (e.code === 'KeyZ' && zm.classList.contains('show')) showZoom(cb.onZoom());
@@ -169,8 +166,6 @@ export function setupTouch(cb) {
     setZoomLabel(off, on, isOn) { if (zm.dataset.off === off && zm.dataset.onl === on && zm.classList.contains('on') === isOn) return; zm.dataset.off = off; zm.dataset.onl = on; showZoom(isOn); },
     setEatLabel(txt, enabled) { eat.textContent = txt; eat.classList.toggle('off', !enabled); },
     setEmotes, setEmoteAvailable(on) { if (emb.classList.contains('show') !== on) emb.classList.toggle('show', on); if (!on) openWheel(false); },
-    // your own trick: which one's next, and dimmed till it's ready again (null: not just now)
-    setTrick(label, off = false) { if (trick.classList.contains('show') !== !!label) trick.classList.toggle('show', !!label); if (label && trick.textContent !== label) trick.textContent = label; if (trick.classList.contains('off') !== off) trick.classList.toggle('off', off); },
     setThrowEnabled(on) { thr.classList.toggle('off', !on); },
     // the SIT button: there when you're by a free seat (or sat in one: then it's STAND)
     // (word: something else it does there: DRIVE by a car, GET OUT in one)

@@ -84,8 +84,6 @@ const flatShape = (pts, d, bevel = 0.002) => { const s = new THREE.Shape(); pts.
 function moulding(W, Hh, prof) { const pos = [], uv = [], ix = [], C = [[1, 1], [-1, 1], [-1, -1], [1, -1]]; let len = 0; const L = prof.map((p, i) => (len += i ? Math.hypot(p[0] - prof[i - 1][0], p[1] - prof[i - 1][1]) : 0)); for (let s = 0; s < 4; s++) { const a = C[s], b = C[(s + 1) % 4], o = pos.length / 3; prof.forEach(([q, z], i) => { for (const [c, v] of [[a, 0], [b, 1]]) { pos.push(c[0] * (W / 2 + q), c[1] * (Hh / 2 + q), z); uv.push(L[i] / len, v); } }); for (let i = 0; i < prof.length - 1; i++) { const k = o + i * 2; ix.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return g; }
 
-export { join, lathe, soft, tube, cyl, ball, ring, slab, flatShape };      // (antics_props.js: the things for their tricks are shaped the same way, and wear the same material)
-
 const OAK = 0xb98a54, WALNUT = 0x7a4a28, PINE = 0xe6c290, BRASS = 0xd9b25a, GOLD = 0xe8c050, CHROME = 0xd4d9de, BLACK = 0x17181c;
 // ---------------------------------------------------------------- each of them
 const SHAPE = {
