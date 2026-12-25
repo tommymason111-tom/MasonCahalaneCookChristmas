@@ -1,2 +1,0 @@
-Y1p 54s in ["mighty",false,["walker","heli","shield","walker","squad","flyer","squad"]]
-Y1p 77s no errors

@@ -1,0 +1,7 @@
+ed9was 10s SAYS sharper: strips could not be checked
+ed9was 96s in ok
+ed9was 208s lounge as it was: 3 pictures, turned 14.4 degrees since the last (most 14.4) | at the edges, of 33182 dots: 0 differ from nothing left out (most 0) | in the middle: 0 (most 0) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed9was 208s front as it was: 10 pictures, turned 14.4 degrees since the last (most 14.4) | at the edges, of 33182 dots: 0 differ from nothing left out (most 3) | in the middle: 0 (most 6) | black that shouldn't be: most 0 | drawn twice the same way: edges most 1, middle most 0
+ed9was 208s park as it was: 11 pictures, turned 13.5 degrees since the last (most 14.4) | at the edges, of 33182 dots: 0 differ from nothing left out (most 4) | in the middle: 0 (most 14) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 6
+ed9was 208s blank pictures, not counted: 0; the chip's lost: false
+ed9was 208s PROBLEMS 1 warning sharper: strips could not be checked
