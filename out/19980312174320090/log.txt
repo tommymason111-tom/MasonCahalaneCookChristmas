@@ -1,0 +1,1 @@
+g_b1 73s next perdot 3.088 small 120 ms 136 draws 344005 triangles; without the shadow picture 136 344005

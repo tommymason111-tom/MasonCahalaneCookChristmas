@@ -1,0 +1,7 @@
+a18.2 19s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a18.2 58s h deck draws 469 triangles 1981572 mid 469,1981572 {"walls":630,"near":48,"from":36,"asked":266,"hid":41,"ready":true}
+a18.2 58s v deck draws 263 triangles 861127 
+a18.2 75s h boards draws 375 triangles 1322290 mid 375,1322290 {"walls":630,"near":48,"from":36,"asked":230,"hid":49,"ready":true}
+a18.2 75s v boards draws 224 triangles 660429 
+a18.2 97s h back draws 552 triangles 2379632 mid 553,2408340 {"walls":630,"near":48,"from":36,"asked":349,"hid":79,"ready":true}
+a18.2 97s v back draws 350 triangles 1095502 
