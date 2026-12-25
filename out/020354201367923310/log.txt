@@ -1,5 +1,0 @@
-pr4_tewkes 37s panes 7 halos 534 batches 1 programs 97
-pr4_tewkes 37s {"c":[-3.674,1.58,-11.077],"n":[0,0,1],"u":[1,0,0],"w":0.75,"h":1,"frosted":false,"k":0.69,"lit":3,"why":{"tewkes out0,0 Lambe v9846 o0 cs1 1":[2.87,0.57,1.52],"tewkes dining Lambe v15054 o0 cs0 1":[1.32,1.32],"stood Lambethings v10356 o0 cs1 1":[0.78]},"land":[[2.38,"mover-batch"],[2.38,"mover-batch"],[0.22,"tewkes kitchen"]]}
-pr4_tewkes 37s {"c":[-0.715,1.74,-11.077],"n":[0,0,1],"u":[1,0,0],"w":0.66,"h":0.68,"frosted":false,"k":0.69,"lit":6,"why":{"stood Lambethings v10356 o0 cs1 1":[0.07,0.07,0.07]},"land":[[0.17,"mover-batch"],[0.17,"mover-batch"],[0.16,"mover-batch"]]}
-pr4_tewkes 37s {"c":[2.805,1.525,-11.077],"n":[0,0,1],"u":[1,0,0],"w":1.76,"h":1.15,"frosted":false,"k":0.69,"lit":9,"why":{},"land":[[1.57,"stood"],[2.27,"stood"],[0.22,"tewkes nan"]]}
-pr4_tewkes 37s no errors
