@@ -4,8 +4,7 @@
 // The picture's one small one (telly_air.js), drawn about fifteen times a second and handed over in the picture after, and only while it's on, you're in the room and it's in front of you. The telly's own
 // screen is left as it was, behind it. It turns itself back to the film when you've gone, and whenever a game starts again.
 import * as THREE from 'three';
-import { SHOWS, fuzz, badge } from './telly_shows.js';
-import { Air, Tunes, cues, song, secs, pic } from './telly_air.js';
+import { Air, Tunes, cues, song, secs, pic, shows } from './telly_air.js';
 
 const FAR = 9, RATE = 0.066, SNOW = 0.28, GOES = 8, _v = new THREE.Vector3(), _d = new THREE.Vector3();
 
@@ -25,8 +24,11 @@ export default class Telly {
   // near enough, and in the same room?
   can(tell = true) { if (this.E.calm || this.g.player.menuLock || this.g.player.handsOff) return false; const h = this.g.player.head, Z = this.g.room.zones && this.g.room.zones.lounge, near = Math.hypot(h.x - this.at.x, h.z - this.at.z) < FAR && (h.x - this.at.x) * this.out.x + (h.z - this.at.z) * this.out.z > 0 && (!Z || (h.x > Z.x0 - 0.6 && h.x < Z.x1 + 0.6 && h.z > Z.z0 - 0.6 && h.z < Z.z1 + 0.6)); if (!near && tell) this.E.tell('📺', 'Nothing happened', 'Try it a bit nearer the telly.', 2.4); return near; }
 
+  // (what's on is fetched when a remote's first picked up. A press before it's here waits for it)
+  fetch() { if (!this.asked) { this.asked = true; shows().then(m => { this.SH = m; if (this.want && !this.gone) { this.want = false; this.next(); } }, e => { this.asked = this.want = false; console.warn('telly', e); }); } }
   // auto: nobody's pressed anything, the last programme's over
   next(auto = false) {
+    if (!this.SH) { if (this.can()) this.want = true; this.fetch(); return; } const { SHOWS } = this.SH;
     if (!auto) { if (!this.can()) { this.g.sfx('click', null, 0.4); return; } if (this.k > 0) return; this.k = 0.28; this.goes = 0; } this.D = this.g.details && this.g.details.D; const D = this.D; if (D && D.tvOn === false) { const t = D.taps && D.taps.list.find(q => q.pos && q.reach === 6 && q.pos.distanceTo && q.pos.distanceTo(this.at) < 0.1); if (t) t.onTap(); }      // (it's been switched off at the set: on it comes)
     if (!auto) this.g.sfx('click', this.at, 0.7); this.n++; if (this.n >= SHOWS.length) { this.n = -1; this.dark(); if (!auto) this.E.tell('🎬', 'The Christmas film', "Still paused. Nan's still looking for the chocolates.", 3); return; }
     const s = this.s = SHOWS[this.n], q = SHOWS[(this.n + 1) % SHOWS.length], F = this.F; this.t = 0; this.wait = 0; this.f = 0; this.away = 0; this.says = 0; this.up = false; for (const id in F) if (!s.who.includes(id) && !q.who.includes(id)) delete F[id]; for (const id of s.who) pic(F, id); for (const id of q.who) pic(F, id); this.A.on(s);      // (only the faces for this one and the next are kept)
@@ -41,7 +43,7 @@ export default class Telly {
   update(dt) {
     if (!this.m) return; if (this.k > 0) this.k -= dt;
     // the remote in a headset hand: the trigger changes channel (and it's the grip that lets go of it)
-    for (const R of this.hooks) { const h = R.e.heldBy || (this.L.held === R.e ? 1 : null); if (h !== R.h) { R.h = h; if (h) { R.was = h !== 1 && !!h.sel; if (!this.hinted && this.can(false)) { this.hinted = true; this.E.tell('📺', 'The remote!', h === 1 ? 'Press CHANNEL and see what\'s on.' : 'Pull the trigger and see what\'s on.', 3.5); } } } if (!h || h === 1) continue; R.sq = !!h.sq; const d = !!h.sel; if (d && !R.was && !h.isHand) { this.next(); if (h.pulse) h.pulse(0.4, 30); } R.was = d; }
+    for (const R of this.hooks) { const h = R.e.heldBy || (this.L.held === R.e ? 1 : null); if (h !== R.h) { R.h = h; if (h) { this.fetch(); R.was = h !== 1 && !!h.sel; if (!this.hinted && this.can(false)) { this.hinted = true; this.E.tell('📺', 'The remote!', h === 1 ? 'Press CHANNEL and see what\'s on.' : 'Pull the trigger and see what\'s on.', 3.5); } } } if (!h || h === 1) continue; R.sq = !!h.sq; const d = !!h.sel; if (d && !R.was && !h.isHand) { this.next(); if (h.pulse) h.pulse(0.4, 30); } R.was = d; }
     if (!this.s) return; if (this.E.calm) { this.dark(); return; } if (!this.lit) { this.T.hush(); return; } this.T.step(); const P = this.g.player, h = P.head, d = Math.hypot(h.x - this.at.x, h.z - this.at.z), s = this.s, Z = this.g.room.zones && this.g.room.zones.lounge;
     if (this.tellT > 0 && (this.tellT -= dt) <= 0) this.tell(); if (this.sayT > 0 && (this.sayT -= dt) <= 0) { this.spot(); if (++this.says < 2) this.sayT = 9; }
     const a = this.t - SNOW; this.t += dt; const b = this.t - SNOW; if (d > FAR + 4) { this.T.hush(); if ((this.away += dt) > 25) this.dark(); return; } this.away = 0; if (d < FAR) { cues(s, a, b, this.at, this.goes ? 0.6 : 1); const q = song(s, a, b); if (q) this.T.play(q, 0.03, this.at, h, 0.06); }
@@ -52,8 +54,8 @@ export default class Telly {
     // in front of you? (and from the next room, through the door, a third as often does)
     _d.subVectors(this.at, h); if (_d.dot(this.out) > 0 || _d.normalize().dot(P.fwd) < 0.25) return;
     if (this.wait > 0) { this.A.ahead(0.5); return; } this.wait = Math.max(0, this.wait + RATE); if (Z && (h.x < Z.x0 - 0.6 || h.x > Z.x1 + 0.6 || h.z < Z.z0 - 0.6 || h.z > Z.z1 + 0.6)) this.wait += RATE * 2; this.paint(); }
-  paint() { const A = this.A, t = this.t - SNOW; if (t < 0) fuzz(A.g, this.f++); else { A.paint(t, this.F); if (this.t < 2.6) badge(A.g, this.n + 1, this.s); } this.up = true; }
+  paint() { const A = this.A, t = this.t - SNOW; if (t < 0) this.SH.fuzz(A.g, this.f++); else { A.paint(t, this.F); if (this.t < 2.6) this.SH.badge(A.g, this.n + 1, this.s); } this.up = true; }
 
-  reset() { this.dark(); this.seen.clear(); this.hinted = this.told = false; }
+  reset() { this.dark(); this.seen.clear(); this.hinted = this.told = this.want = false; }
   dispose() { this.gone = true; for (const R of this.hooks) { delete R.e.use; delete R.e.keep; } this.hooks = []; this.dark(); if (this.m) { this.m.removeFromParent(); this.m.geometry.dispose(); this.m.material.dispose(); this.tex.dispose(); this.A.dispose(); } }
 }
