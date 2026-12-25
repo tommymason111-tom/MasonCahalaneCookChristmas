@@ -170,12 +170,12 @@ const _v2 = new THREE.Vector2();
 //   - surfaces with a repeating picture (wood, tiles, brick, carpet, fabric) get a little relief from their own picture
 //     (a normal map worked out from it), so the light catches the grain, the grout and the weave
 // Returns how many of each it did. yieldF: awaited now and then, so the loading screen keeps moving.
-export async function richMaterials(scene, renderer, { envTex = null, yieldF = null, normals = true, was = null } = {}) {      // (was: what it gave back last time, for things added since: the same reflections and the same bumps)
+export async function richMaterials(scene, renderer, { envTex = null, yieldF = null, normals = true } = {}) {
   const out = { env: 0, normals: 0, ms: 0 }, t00 = performance.now();
-  let env = was ? was.tex : null;
+  let env = null;
   if (envTex) try { const pm = new THREE.PMREMGenerator(renderer); env = pm.fromEquirectangular(envTex).texture; pm.dispose(); envTex.dispose(); } catch (e) { console.warn('look: env', e); }
   const mats = new Set(); scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.userData.loose) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) mats.add(m); });
-  const normalOf = was ? was.of : new Map(); let t0 = performance.now(); out.tex = env; out.of = normalOf;
+  const normalOf = new Map(); let t0 = performance.now();
   for (const m of mats) {
     // reflections: anything with a shine (Phong with some shininess), or marked glossy by its level (userData.gloss)
     if (env && !m.envMap && (m.isMeshPhongMaterial || m.isMeshLambertMaterial) && !m.userData.wind && (m.userData.gloss || (m.isMeshPhongMaterial && m.shininess >= 40))) {
