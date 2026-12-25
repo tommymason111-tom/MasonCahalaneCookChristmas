@@ -1,8 +1,0 @@
-holdgo2 25s up {"state":"here","ms":9799,"worst":21.9,"over40":0}
-holdgo2 27s right {"scoop":[255.04,1.08,-123.54],"it":true,"off":[0,true],"held":null,"up":1,"outY":0}
-holdgo2 28s left {"scoop":[4.11,1.08,-1.36],"it":true,"off":[0,true],"held":"bar_tool","up":0.98,"outY":0.19}
-holdgo2 39s left dipped {"lid":1,"inIt":7,"upIn":0.98,"lifted":7}
-holdgo2 44s left carried {"nod-20":7,"nod20":7,"carried":7,"roll":[[30,0.82,7],[60,0.45,7],[90,-0.05,0],[120,-0.54,0]]}
-holdgo2 44s frames {"max":21.899999998509884,"over":0,"n":1865}
-holdgo2 44s PROBLEMS 2 warning sharper: strips could not be checked
-   not held right
