@@ -1,1 +1,46 @@
 B_look_sb 6s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+B_look_sb 24s programs 144 memory {"geometries":375,"textures":259}
+B_look_sb 38s deck draws 249 triangles 878067
+B_look_sb 42s road draws 353 triangles 970934
+B_look_sb 44s along draws 316 triangles 988678
+B_look_sb 46s step draws 148 triangles 621424
+B_look_sb 48s back draws 328 triangles 985191
+B_look_sb 50s far draws 108 triangles 296141
+B_look_sb 52s prom draws 71 triangles 188006
+B_look_sb 54s club draws 105 triangles 390377
+B_look_sb 58s sun draws 314 triangles 875452
+B_look_sb 60s wroof draws 287 triangles 714028
+B_look_sb 63s wlounge draws 203 triangles 766921
+B_look_sb 65s wlounge2 draws 199 triangles 594839
+B_look_sb 68s lounge_a draws 232 triangles 835781
+B_look_sb 70s lounge_b draws 324 triangles 794393
+B_look_sb 72s kitchen_a draws 292 triangles 911124
+B_look_sb 74s kitchen_b draws 324 triangles 782173
+B_look_sb 76s hall_a draws 340 triangles 975260
+B_look_sb 78s hall_b draws 218 triangles 637925
+B_look_sb 80s corridor_a draws 200 triangles 836787
+B_look_sb 82s corridor_b draws 291 triangles 734946
+B_look_sb 84s bathroom_a draws 245 triangles 890993
+B_look_sb 86s bathroom_b draws 205 triangles 592785
+B_look_sb 88s redBedroom_a draws 361 triangles 1013586
+B_look_sb 89s redBedroom_b draws 163 triangles 452377
+B_look_sb 91s ensuite_a draws 356 triangles 987754
+B_look_sb 94s ensuite_b draws 205 triangles 564423
+B_look_sb 96s yellowBedroom_a draws 319 triangles 994060
+B_look_sb 97s yellowBedroom_b draws 181 triangles 507769
+B_look_sb 99s bedrooms_a draws 314 triangles 986912
+B_look_sb 101s bedrooms_b draws 199 triangles 515232
+B_look_sb 103s deck_a draws 332 triangles 978864
+B_look_sb 105s deck_b draws 358 triangles 888471
+B_look_sb 107s garden_a draws 369 triangles 1052133
+B_look_sb 109s garden_b draws 345 triangles 857724
+B_look_sb 111s lawn_a draws 318 triangles 907882
+B_look_sb 112s lawn_b draws 284 triangles 728874
+B_look_sb 114s sheds_a draws 371 triangles 1049603
+B_look_sb 116s sheds_b draws 148 triangles 366822
+B_look_sb 117s drive_a draws 332 triangles 1003861
+B_look_sb 119s drive_b draws 228 triangles 639816
+B_look_sb 122s front_a draws 320 triangles 989470
+B_look_sb 124s front_b draws 333 triangles 942625
+B_look_sb 124s programs after 154
+B_look_sb 124s PROBLEMS 3 warning sharper: strips could not be checked
