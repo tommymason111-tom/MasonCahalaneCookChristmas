@@ -1,0 +1,9 @@
+cumenu 33s down false
+cumenu 33s {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","ui":false,"at":["pg-card","g"]}
+cumenu 33s pause pressed {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","ui":false,"at":["hud-pause","CANVAS"]}
+cumenu 33s resume: undefined
+cumenu 33s back in {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","ui":false,"at":["hud-pause","CANVAS"]} still down false
+cumenu 33s turned round {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","ui":false,"at":["hud-pause","CANVAS"]}
+cumenu 34s taken away {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","ui":false,"at":["hud-pause","CANVAS"]} {"near":0.05,"y":1.5699999999999998,"go":false}
+cumenu 34s page errors 0
+cumenu 34s no errors
