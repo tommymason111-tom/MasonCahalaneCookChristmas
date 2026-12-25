@@ -1,0 +1,3 @@
+Rold1 31s first load: most 1208 MB at 4.5s (page 518, gpu 517, net 71, browser 86); page alone most 576, gpu 517; at the end 1208 (page 518)
+Rold1 31s first play: most 3604 MB at 17.1s (page 810, gpu 2405, net 81, browser 293); page alone most 1025, gpu 2405; at the end 3594 (page 834)
+Rold1 31s ready 4582 all in 5544
