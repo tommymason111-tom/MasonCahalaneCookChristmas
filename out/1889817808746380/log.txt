@@ -1,2 +1,0 @@
-PANEtw95 53s {"at":[-4.31,1.18,-8.07],"n":[-1,0,0],"w":0.5087279605865478,"h":0.3744000291824341}
-PANEtw95 53s PROBLEMS 2 warning sharper: strips could not be checked
