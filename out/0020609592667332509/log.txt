@@ -1,7 +1,0 @@
-Nchi 10s SAYS sharper: strips could not be checked
-Nchi 13s 0 {"MB":46.5,"buf":223.1,"els":4496,"jsl":101,"geo":414,"tex":258,"bodies":97,"joints":0,"items":30,"nodes":2644,"ls":42,"iv":12,"prog":108}
-Nchi 27s 1 sandybay {"MB":69.8,"buf":456.3,"els":4685,"jsl":97,"geo":263,"tex":206,"bodies":108,"joints":0,"items":37,"nodes":2555,"ls":42,"iv":12,"prog":181}
-Nchi 37s 2 tewkes {"MB":69.8,"buf":421.2,"els":4663,"jsl":102,"geo":290,"tex":210,"bodies":108,"joints":0,"items":30,"nodes":2758,"ls":42,"iv":12,"prog":198}
-Nchi 37s house: heap 69.8 > 69.8 MB, buffers 421.2 > 421.2, geo 290 > 290, tex 210 > 210, bodies 108 > 108, listeners 102 > 102, elements 4663 > 4663, over 0
-Nchi 37s scene: 
-Nchi 37s PROBLEMS 1 warning sharper: strips could not be checked
