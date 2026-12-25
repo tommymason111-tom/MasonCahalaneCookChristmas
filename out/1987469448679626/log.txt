@@ -1,4 +1,0 @@
-tlp2 381s in {"stand":[-3.13,0.53,-3.38],"hint":["btn-sprint","btn-zoom","btn-sit","btn-grab","btn-jump"]}
-tlp2 402s {"held":true,"word":"PHOTO","on":1,"stats":{"things":148,"hid":0,"turns":0,"most":396.45042424242445},"walls":false,"W":[false,0],"stats2":{"things":253,"hid":0,"turns":1,"most":420.174606060606},"ms":[8.4,14.7,16.4,10.3,16.7,12,11.1,24.1,11.8,17.7,19.9,16.2,16.2,21.9,11.6,29.5,17.5,14.7,24.6,10,25.1,9,15.1,16.7,13.7,15.1,10.4,9.6,15.2,14.7,10.4,20.2,18.6,18.6,11.8,22.3,11.6,14,30.4,8.9],"who":"charli","U":["btn-eat:PHOTO","btn-grab:PUT DOWN"]}
-tlp2 420s FAILED page.evaluate: Target page, context or browser has been closed
-tlp2 420s no errors
