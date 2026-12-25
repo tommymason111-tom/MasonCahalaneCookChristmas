@@ -1,2 +1,7 @@
 Jc3q 60s fetched before everybody was in 0 
 Jc3q 64s module {"got":2.9}
+Jc3q 96s cost {"on":false,"out":{"update":[1064,0.025,2.5],"sort":[32,0.031,0.2],"chip":[1063,0.004,1.2]},"said":0,"shaders":4,"which":["ShaderMaterial","MeshBasicMaterial","MeshLambertMaterial","ShaderMaterial","ShaderMaterial","MeshPhongMaterial"],"tex":12}
+Jc3q 100s idle away from her {"chip":[159,0.0013,0.1],"update":[159,0.0201,1.6]}
+Jc3q 104s sight {"yes":40,"no":0,"nos":[]}
+Jc3q 105s through a wall {"yes":13,"no":1,"nos":[[12.8,-9.4,14.3,-10.1]]}
+Jc3q 105s no errors
