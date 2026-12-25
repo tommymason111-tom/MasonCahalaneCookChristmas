@@ -1,0 +1,19 @@
+b0quest 12s in
+b0quest 17s street 4922 draws 145 triangles 263606
+b0quest 18s streetw 1446 draws 142 triangles 248838
+b0quest 23s front 4196 draws 347 triangles 1039454
+b0quest 25s fronte 2030 draws 352 triangles 1053142
+b0quest 26s garden 1364 draws 172 triangles 475835
+b0quest 28s gardenh 2142 draws 348 triangles 998321
+b0quest 30s deck 1751 draws 235 triangles 654769
+b0quest 32s side 2323 draws 243 triangles 738507
+b0quest 35s gate 2214 draws 287 triangles 902483
+b0quest 37s win 2226 draws 173 triangles 545370
+b0quest 38s sun 1437 draws 170 triangles 537193
+b0quest 41s close 2224 draws 120 triangles 221399
+b0quest 43s hedge 2661 draws 147 triangles 387690
+b0quest 45s down 1969 draws 308 triangles 891993
+b0quest 45s PROBLEMS 2 warning light tewkes RangeError: Offset is outside the bounds of the DataView
+    at DataView.prototype.getUint32 (<anonymous>)
+    at http://localhost:33279/js/lightvol.js:74:268
+   warning sharper: strips could not be checked
