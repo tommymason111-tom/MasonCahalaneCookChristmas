@@ -1,0 +1,58 @@
+NF6 54s 0.0     POP BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you.
+NF6 54s 0.7  Fennel: Aaah! You came out of the COATS!  [voice 2.85]
+NF6 54s 3.7  Fennel: I'm Fennel! Quick, have you got warm hands? The Snow Queen's FROZEN our lamp. Give it a rub!  [voice 5.36]
+NF6 54s 5.1     POP WARM UP THE LAMP! | Walk up to the frozen lamp post, or tap it
+NF6 54s 5.9  *** LAMP
+NF6 54s 5.9     (tap the lamp: true)
+NF6 54s 5.9  *** LAMP
+NF6 54s 6.3  Fennel: You did it! You DID it!  [voice 2.53]  CUTS IN by 2.7
+NF6 54s 9.0  Bramble: Ooh, the lamp's LIT! Bert! BERT! We've got company!  [voice 3.89]
+NF6 54s 13.0  *** sledge comes
+NF6 54s 13.0  Bert: Evening! Watch this. Best tail in the wood, this.  [voice 3.29]
+NF6 54s 16.4  Fennel: Shh! Bells. Oh no. It's HER.  [voice 3.19]
+NF6 54s 19.7  The Snow Queen: WHO... lit... that LAMP?  [voice 2.53]
+NF6 54s 22.3  The Snow Queen: YOU! With the warm hands! Did you even wipe your FEET?  [voice 4.05]
+NF6 54s 26.5  The Snow Queen: Right! That's it. MORE SNOW! Snow until EASTER!  [voice 4.36]
+NF6 54s 30.9  *** SNOWBALLS
+NF6 54s 30.9     POP SNOWBALL FIGHT! | Tap the Snow Queen to throw one at her
+NF6 54s 30.9  Fennel: SNOWBALLS! Get her, get her, get her!  [voice 2.51]
+NF6 54s 32.8     you hit The Snow Queen
+NF6 54s 32.8  The Snow Queen: Ow! My HAIR!  [voice 2.43]  CUTS IN by 0.6
+NF6 54s 33.7     you hit The Snow Queen
+NF6 54s 34.7     you hit The Snow Queen
+NF6 54s 35.3  Bert: Ha ha! Bullseye!  [voice 1.96]
+NF6 54s 36.6  *** ROAR
+NF6 54s 38.9  The Snow Queen: Oh no. It's HIM. And I'd only just DONE the snow! Drive on. DRIVE ON!  [voice 5.75]
+NF6 54s 42.2  *** sledge goes
+NF6 54s 49.7  The Lion: Good evening, Tommy. Don't mind her. Nobody sent her a card.  [voice 4.86]
+NF6 54s 54.6  The Lion: You lit the lamp. Now, finish the job. Put your hand on my mane.  [voice 5.46]
+NF6 54s 56.3     POP STROKE THE LION | Tap his mane, or walk right up to him
+NF6 54s 56.6     (stroke the lion: true)
+NF6 54s 57.4  *** BLOOM
+NF6 54s 59.0  The Lion: There. You see? You did that. Not me.  [voice 3.89]  CUTS IN by 1.1
+NF6 54s 63.0  Bramble: Don't let your dinner go cold, pet! They'll be wondering where you are!  [voice 3.37]
+NF6 54s 66.5     POP MERRY CHRISTMAS FROM THE WOOD! | Stay and chat, or throw some more snowballs. Home is back through the wardrobe
+NF6 54s 66.5  Fennel: Merry Christmas, TOMMY! Come back soon!  [voice 3.03]
+NF6 54s 70.2  Bert: Fish pie, anybody?  [voice 1.25]
+NF6 54s 70.6     POP HOME AGAIN! | You've still got snow on your shoes
+NF6 54s 70.6  --- home: on false sounds held 0/0
+NF6 54s 0.0     POP BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you.
+NF6 54s 0.7  Fennel: TOMMY! You came BACK! I knew it!  [voice 3.27]
+NF6 54s 4.3  The Lion: There you are. We kept the lamp lit.  [voice 2.93]
+NF6 54s 5.2  *** BLOOM
+NF6 54s 14.4  *** sledge comes
+NF6 54s 15.3  Bert: Uh-oh. Tummies in, everybody.  [voice 2.25]
+NF6 54s 20.0  The Snow Queen: You AGAIN! FEET!  [voice 2.14]
+NF6 54s 22.3  *** SNOWBALLS
+NF6 54s 22.3     POP SNOWBALL FIGHT! | Tap the Snow Queen to throw one at her
+NF6 54s 23.7  The Snow Queen: Ow! My HAIR!  [voice 2.43]
+NF6 54s 24.5     you hit The Snow Queen
+NF6 54s 25.4     you hit The Snow Queen
+NF6 54s 26.2  *** ROAR
+NF6 54s 26.3     you hit The Snow Queen
+NF6 54s 28.1  The Snow Queen: Oh no. It's HIM. And I'd only just DONE the snow! Drive on. DRIVE ON!  [voice 5.75]
+NF6 54s 31.4  *** sledge goes
+NF6 54s 43.2     POP HOME AGAIN! | You've still got snow on your shoes
+NF6 54s 43.2  --- home: on false sounds held 0/0
+NF6 54s {"t":0,"pics":17,"bad":[],"raw":61,"live":true,"first":{"secs":70.6,"avg":1.44,"worst":87.3,"over12":6,"done":true,"rest":true,"keptDecoded":9},"second":{"secs":43.2,"avg":1.71,"worst":43.3,"over12":10,"done":true,"rest":true,"keptDecoded":9},"sounds":{"rustle":4,"det:rustle":16,"notify":7,"det:windchime":6,"wood:through":2,"wood:bleat":1,"wood:f1":1,"gust":11,"crunch":217,"wood:f2":1,"det:wings":11,"det:gull":9,"wood:lampon":1,"wood:ice":1,"wood:f14":1,"hatch":1,"det:robin":12,"wood:m1":1,"det:squeak":4,"wood:b1":1,"det:tinkle":148,"det:chimeRod":90,"thwack":1,"land":1,"wood:sledge":2,"wood:f5":1,"wood:q1":1,"wood:q2":1,"wood:q3":1,"wood:blizzard":2,"wood:f6":1,"throw":12,"wood:splat":12,"wood:q4":2,"wood:b3":1,"wood:roar":2,"wood:snort":2,"wood:snowfall":6,"wood:q7":2,"wood:flee":2,"det:purr":1,"det:bark":1,"wood:l1":1,"wood:l2":1,"wood:rumble":1,"wood:bloom":2,"wood:l4":1,"wood:m3":1,"wood:f7":1,"wood:b7":1,"det:creak":2,"det:tweet":5,"det:tick":5,"hit_cardboard":1,"wood:f8":1,"wood:l6":1,"det:plane":1,"det:ding":2,"wood:b2":1,"wood:q8":1,"det:coo":1}}
+NF6 54s PROBLEMS 1 warning sharper: strips could not be checked
