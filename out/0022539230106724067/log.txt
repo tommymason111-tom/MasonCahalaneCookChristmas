@@ -1,1 +1,14 @@
 rfb_s 10s SAYS sharper: strips could not be checked
+rfb_s 75s in, s 74 on mighty, warmed going, tier undefined
+rfb_s 75s GAME IS ON buildTier medium, tier medium
+rfb_s 121s lawn: 182 pictures, 24 ways round (head really at 0 45 -45), at 2.0 -10.4: food 48, left out 0; kinds drawn 23.0 of 23.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_s 121s kitchen: 148 pictures, 24 ways round (head really at 0 45 -45), at 2.0 -1.1: food 48, left out 0; kinds drawn 23.0 of 23.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_s 121s lounge: 153 pictures, 24 ways round (head really at 0 45 -45), at 6.6 -1.1: food 49, left out 0; kinds drawn 23.8 of 23.8 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_s 121s hall: 166 pictures, 24 ways round (head really at 0 45 -45), at -2.1 -1.4: food 49, left out 0; kinds drawn 24.0 of 24.0 (each is two draws); LEFT OUT BUT IN VIEW 0
+rfb_s 121s CHECK OF THE CHECK (sorted as if he faced the other way): it noticed 0 wrong (must not be 0)
+rfb_s 121s biggest left out 0.00 m round; wrong ones: none; sorting the food took 0.10 ms, most 0.30
+rfb_s 121s phone in hand: every undefined, 14 pictures, left out 0
+rfb_s 121s put away: every undefined
+rfb_s 129s GRIPS worked out on the device and kept: 1 times, for 1 people: fit|fin|./assets/family/lisa.glb|45371:-413362293:212724:-14 now 5; everything it kept, by kind: {"tex":1,"geo":2,"photo":26,"eyes":1,"fit":1,"lod":1,"own":2,"shade":1}; ready-made taken 85, packs 23
+rfb_s 129s all said, s 129
+rfb_s 129s PROBLEMS 1 warning sharper: strips could not be checked
