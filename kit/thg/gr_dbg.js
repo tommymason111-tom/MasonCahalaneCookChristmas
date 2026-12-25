@@ -5,4 +5,9 @@ module.exports = async (o) => { const { log } = o, S = '/tmp/claude-0/-home-user
     out.push(['own', Object.getOwnPropertyNames(gl).slice(0, 40), R.render.toString().slice(0, 200)]);
     const rt = new T.WebGLRenderTarget(64, 64), cam = new T.PerspectiveCamera(80, 1, 0.05, 500); cam.position.set(2, 1.6, 12); cam.lookAt(2, 1, 0); cam.updateMatrixWorld(true);
     while (gl.getError()); R.setRenderTarget(rt); R.setClearColor(0xff0000, 1); R.clear(); out.push(['clear', rd(64, 64)]); R.setClearColor(0, 0); R.clear(); out.push(['clear0', rd(64, 64)]); R.render(XM.scene, cam); out.push(['plain', rd(64, 64)]); R.state.reset(); R.setRenderTarget(null); R.setRenderTarget(rt); R.render(XM.scene, cam); out.push(['after reset', rd(64, 64)]);
-    R.setRenderTarget(null); const v = window.__over(64, 64, [2, 1.6, 12], [2, 1, 0], 80); delete v.heat; out.length = 0; out.push(window.__s); return out; }))); };
+    out.length = 0; const go = (nm, f) => { R.setRenderTarget(rt); R.autoClear = true; R.render(XM.scene, cam); f(); const r = rd(64, 64); out.push([nm, r[0], r[1]]); R.autoClear = true; };
+    const depth = () => gl.getParameter(gl.DEPTH_WRITEMASK);
+    go('autoClear off, clear by hand', () => { const m = depth(); R.state.buffers.depth.setMask(true); R.clear(true, true, true); R.autoClear = false; R.render(XM.scene, cam); out.push(['mask was', m]); });
+    go('and reset', () => { R.state.buffers.depth.setMask(true); R.clear(true, true, true); R.autoClear = false; R.state.reset(); R.setRenderTarget(rt); R.render(XM.scene, cam); });
+    go('reset, then clear', () => { R.state.reset(); R.setRenderTarget(rt); R.state.buffers.depth.setMask(true); R.clear(true, true, true); R.autoClear = false; R.render(XM.scene, cam); });
+    go('reset, clear by gl', () => { R.state.reset(); R.setRenderTarget(rt); gl.clearDepth(1); gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); out.push(['cleared', rd(64, 64)[0]]); R.autoClear = false; R.render(XM.scene, cam); }); return out; }))); };
