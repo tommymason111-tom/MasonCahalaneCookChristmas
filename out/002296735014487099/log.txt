@@ -8,3 +8,5 @@ E1c 146s old in 149 shaders, quality medium, headset true, version 2.128.0
 E1c 146s old opened after 31.3 s
 E1c 166s old FIRST 20 s, turning pictures 699 usual 13.9 one in 20 23.9 one in 100 34.9 worst 56 55 52 over 13.9 49.2% over 25 28 | gaps one in 100 71.6 worst 91
 E1c 186s old GARDEN 20 s, turning pictures 825 usual 11.5 one in 20 18.6 one in 100 24.2 worst 36 30 26 over 13.9 26.2% over 25 6 | gaps one in 100 51.2 worst 83
+E1c 226s old SUIT AND FIGHT 40 s, turning suit on 15 ms, bad 2 pictures 1816 usual 10.5 one in 20 15.6 one in 100 18.7 worst 35 30 24 over 13.9 11.7% over 25 2 | gaps one in 100 42.7 worst 64
+E1c 226s PROBLEMS 1 warning sharper: strips could not be checked
