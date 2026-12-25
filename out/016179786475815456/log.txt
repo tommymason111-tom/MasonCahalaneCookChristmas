@@ -1,5 +1,0 @@
-F_tewkes_garden 10s console sharper: strips could not be checked
-F_tewkes_garden 44s {"frames":4000,"slides":[],"jumps":[[2.02,9.11,-1.98]],"inside":[[0.05,4.18,-16.29]],"dark":327,"through":368,"homes":226,"maxoff":1.65,"far":0,"stuck":[],"darkAt":[[8.72,-4,8.73,-3.79],[8.38,-4,8.36,-3.7],[7.94,-4,7.95,-2.97],[7.95,-4,8.04,-2.94],[8.25,-4,8.25,-3.5],[9.13,-1.98,9.29,-2.87],[8.55,-1.98,8.29,-3.4],[-2.27,-0.08,-2.24,-0.68],[-1.96,-0.08,-1.92,-0.52]],"floor":[],"spots":5,"n_slides":0,"n_jumps":1,"n_inside":1,"n_floor":0,"n_darkAt":9}
-F_tewkes_garden 44s NOT smooth 1
-F_tewkes_garden 44s NOT clear 1
-F_tewkes_garden 44s PROBLEMS 1 warning sharper: strips could not be checked
