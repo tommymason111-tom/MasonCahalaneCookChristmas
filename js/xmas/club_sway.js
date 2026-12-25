@@ -30,6 +30,8 @@ export default class {
     const T = e.T, me = this.C.me; if (T.how === 'nail') { if (Math.abs(e.rest) > 0.01) { e.rest = 0; e.vx -= e.x * 3; } else { e.rest = T.tilt * (0.8 + Math.random() * 0.4) * (at && Math.abs(at.z - e.at.z) > 0.05 ? Math.sign(T.tilt) * Math.sign(at.z - e.at.z) : 1); e.vx += Math.sign(e.rest) * T.go; } } else { _a.set(e.at.x - me.x, 0, e.at.z - me.z).normalize(); this.shove(e, _a.x * T.go, _a.z * T.go); if (T.wall) e.vx = T.go; }
     this.start(e, 0.7); }
   shove(e, x, z) { if (e.T.how === 'flap') { e.vx += Math.abs(x) < e.T.go * 0.35 && Math.abs(z) > Math.abs(x) ? (Math.sign(x) || 1) * Math.hypot(x, z) * 0.5 : x; e.vy += z * 0.12; } else { e.vx += x; e.vy += z; } }
+  // something's gone off in there (the secret bit), at P in the building's metres: everything that hangs swings away from it, harder the nearer, and the pictures end up crooked
+  blast(P, r, k) { let n = 0; for (const e of this.all) { const d = e.at.distanceTo(P); if (d > r) continue; const f = k * (1 - 0.8 * d / r), T = e.T; _a.subVectors(e.at, P); _a.y = 0; if (_a.lengthSq() < 0.01) _a.set(1, 0, 0); _a.normalize(); if (T.how === 'nail') { e.rest = T.tilt * (0.9 + Math.random() * 0.5) * (Math.random() < 0.5 ? -1 : 1); e.vx += Math.sign(e.rest) * T.go * f * 1.5; } else { this.shove(e, _a.x * T.go * f, _a.z * T.go * f); if (T.wall) e.vx = T.go * f; } this.start(e, n++ < 4 ? 0.6 : 0); } }
   start(e, vol) { if (vol && this.C.t - e.said > 0.25) { e.said = this.C.t; this.C.say(e.T.sfx, e.at.x, e.at.y, e.at.z, vol * (e.T.sfx === 'clack' ? 0.5 : 0.7)); } if (this.going.has(e)) return; this.going.add(e); e.part.up(); }
   // x, y: how far it's leaning (towards +x, and towards +z; a picture: round its nail)
   place(e) {
