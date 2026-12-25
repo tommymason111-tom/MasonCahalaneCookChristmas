@@ -6,3 +6,6 @@ phNb 47s {"held":true,"word":"PHOTO","on":1,"stats":{"things":189,"hid":0,"turns
 phNb 76s {"a":[true,0],"shooting":true,"n":0,"white":1}
 phNb 90s {"took":7,"n":1,"k":0.7777777777777779}
 phNb 103s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":{"t":1798205383716,"who":"tommy","place":"sandybay"}}
+phNb 135s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
+phNb 138s {"r":[1,0],"slide":0.5833333333333335}
+phNb 165s {"m0":"cam","front":true,"live":0.5933333333333333}
