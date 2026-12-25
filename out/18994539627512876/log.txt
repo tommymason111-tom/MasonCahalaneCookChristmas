@@ -1,0 +1,18 @@
+a4quest 29s full 71
+a4quest 29s {"most":"11 samplers "}
+a4quest 29s in
+a4quest 37s street 7816 draws 143 triangles 239482
+a4quest 39s streetw 1650 draws 140 triangles 224714
+a4quest 45s front 6917 draws 361 triangles 1053165
+a4quest 47s fronte 1663 draws 366 triangles 1066853
+a4quest 48s garden 1306 draws 171 triangles 446573
+a4quest 50s gardenh 1658 draws 362 triangles 1012632
+a4quest 52s deck 1779 draws 253 triangles 671778
+a4quest 53s side 1411 draws 233 triangles 672526
+a4quest 55s gate 1644 draws 284 triangles 906986
+a4quest 57s win 1683 draws 171 triangles 522868
+a4quest 58s sun 1306 draws 169 triangles 490703
+a4quest 60s close 1626 draws 119 triangles 199745
+a4quest 62s hedge 1861 draws 145 triangles 354744
+a4quest 63s down 1573 draws 307 triangles 909187
+a4quest 63s PROBLEMS 1 warning sharper: strips could not be checked
