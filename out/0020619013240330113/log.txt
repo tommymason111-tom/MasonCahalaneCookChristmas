@@ -3,3 +3,38 @@ Nchq 117s console gave up on lisa.hi.tex
 Nchq 148s console gave up on lisa.hi.tex
 Nchq 159s console gave up on lisa.hi.tex
 Nchq 159s console gave up on myrtle.lo.tex
+Nchq 171s console gave up on lisa.hi.tex
+Nchq 189s console gave up on charli.hi.tex
+Nchq 198s 0 tewkes picture 23045 turned 30619 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":314,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":502,"textures":344}}
+Nchq 198s console gave up on charli.hi.tex
+Nchq 213s console gave up on charli.hi.tex
+Nchq 213s console gave up on both.geo.tex?v=2df2103e57
+Nchq 213s console gave up on sandybay.geo.tex?v=6b5df936e7
+Nchq 222s console gave up on both.geo.tex?v=2df2103e57
+Nchq 222s console gave up on sandybay.geo.tex?v=6b5df936e7
+Nchq 222s console gave up on charli.hi.tex
+Nchq 231s console gave up on both.geo.tex?v=2df2103e57
+Nchq 231s console gave up on sandybay.geo.tex?v=6b5df936e7
+Nchq 269s console gave up on trees.tex?v=b38a5527
+Nchq 283s console gave up on trees.tex?v=b38a5527
+Nchq 284s console gave up on rest.sqs?v=007795ff
+Nchq 298s console gave up on rest.sqs?v=007795ff
+Nchq 298s console gave up on trees.tex?v=b38a5527
+Nchq 306s console gave up on rest.sqs?v=007795ff
+Nchq 323s console gave up on rest.sqs?v=007795ff
+Nchq 343s console gave up on joan.hi.tex
+Nchq 356s console gave up on joan.hi.tex
+Nchq 387s console gave up on michael.hi.tex
+Nchq 393s console the door: open without waiting any longer for getting ready
+Nchq 395s console gave up on michael.hi.tex
+Nchq 414s console gave up on michael.hi.tex
+Nchq 418s console gave up on myrtle.lo.tex
+Nchq 426s console gave up on michael.hi.tex
+Nchq 427s console gave up on hungsb.lo.tex?v=5f3054be62
+Nchq 430s console gave up on myrtle.lo.tex
+Nchq 438s console gave up on hungsb.lo.tex?v=5f3054be62
+Nchq 441s 1 sandybay picture 23669 turned 30259 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":1289,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":402,"textures":301}}
+Nchq 441s done
+Nchq 441s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran

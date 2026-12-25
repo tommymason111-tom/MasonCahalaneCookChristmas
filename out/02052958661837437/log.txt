@@ -1,2 +1,0 @@
-ZSMT 30s {"ms":12.6,"ms2":11.7,"cast":"joan -1.9,-3.1 | lisa -3.6,-5.4 | charli -2.3,-6.1 | karen -4.0,-15.6 | paul 3.8,-13.2 | michael -4.0,-4.3 | sophie 0.9,-2.1 | jimmy 3.5,-14.0","extras":null,"again":12}
-ZSMT 30s PROBLEMS 1 warning sharper: strips could not be checked
