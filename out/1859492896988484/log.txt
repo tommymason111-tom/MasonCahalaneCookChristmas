@@ -1,1 +1,8 @@
 cA 0s python there after 0 s, cores 4
+cA 189s [   3.0] hall built
+[  63.5] done play (313, 251, 3)
+[ 187.7] done banner_start (180, 672, 3)
+cA 189s back banner_start.npy 725888
+cA 189s back play.npy 471506
+cA 189s done in 189 s
+cA 189s no errors
