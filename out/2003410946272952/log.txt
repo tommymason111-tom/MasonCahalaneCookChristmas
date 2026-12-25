@@ -1,0 +1,11 @@
+INCiphone 11s SAYS sharper: strips could not be checked
+INCiphone 18s made tris 9518
+INCiphone 18s before {"geo":393,"tex":281,"at":[5.2272325618910775,1.217,1.748013923204704]}
+INCiphone 30s taken false EAT
+INCiphone 53s on false 20027 ms
+INCiphone 63s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'state')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:72)
+    at Object.till (eval at evaluate (:311:30), <anonymous>:4:69)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:57)
+    at UtilityScript.evaluate (<anon
+INCiphone 63s PROBLEMS 1 warning sharper: strips could not be checked

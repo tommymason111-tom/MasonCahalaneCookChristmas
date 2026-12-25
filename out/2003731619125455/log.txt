@@ -1,0 +1,7 @@
+i_b3 97s road perdot 6.428 small 197 ms 374 draws 1008089 triangles; without the shadow picture 374 1008089
+i_b3 131s kerb perdot 5.863 small 164 ms 282 draws 863344 triangles; without the shadow picture 282 863344
+i_b3 161s back perdot 4.513 small 172 ms 350 draws 1072182 triangles; without the shadow picture 350 1072182
+i_b3 192s wall perdot 5.481 small 141 ms 286 draws 911326 triangles; without the shadow picture 286 911326
+i_b3 192s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran

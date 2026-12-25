@@ -1,0 +1,46 @@
+Pj1n1a 39s OLD karen:tewkes:hangry: button at 6 s, title 1500 ms, last card at 9984; IN 18121 ms after the last card, 8 there
+Pj1n1a 39s    TITLE: 1507 ms, fair 921 (ran 468, stood in line 586; graphics ran 2716, in line 4028)
+Pj1n1a 39s    CARDS: 10026 ms, fair 7406 (ran 4151, stood in line 2620; graphics ran 12545, in line 13152)
+Pj1n1a 39s    AFTER THE LAST: 17957 ms, fair 11917 (ran 6564, stood in line 6040; graphics ran 11995, in line 13591)
+Pj1n1a 39s    FIRST SECONDS: 3282 ms, fair 2092 (ran 1328, stood in line 1190; graphics ran 1404, in line 2181)
+Pj1n1a 39s    196 shaders; early 115; rehearsed 204 74.2 55.7 43.1 32.1 28.1 36.6 18.2 20.8 26.7 47.9 27.9 22.4 24.6 35.5 27.7 35.2 27.9 26.9 15.6 34.1 40.6 46.5 25.7 55.5 26.3
+Pj1n1a 39s    marks: menu-done -7073, models-in -7068, hall -6961, hall-made -6541, begun -5443, files -5442, level -5400, hall-hands -3013, hall-up -1583, vr-click 16, vr-session 18, hall-all 111, atlas 5600, spawns 5784, photos 6084, changed 6762, put-away 6772, cleared 6776, begun 6777, files 7860, level 7934, go 9684, atlas 11790, spawns 11887, photos 12126, light 13117, warmup 13117, family-ahead 13118, details 13136, compiled 16879, linked 16938, warm-tex 18060, warm-refl 21087, warm-geo 22954, warm-frame 24576, made 24631, waiting 24631, chosen 24632, family 24634, in-joan 24634, in-lisa 24640, in-tommy 24674, in-charli 24741, in-paul 24751, in-michael 24761, in-sophie 24762, in-jimmy 24763, photos-late 24764, all-in 24766, ready 24766, ready 24789, left-done 24858, walls 25196, sent 25893, nearly 27913, rehearsed 27913, vr-frame 27919
+Pj1n1a 39s    choosing: 376 pictures, gap middle 23 1in20 56 worst 130, over 50: 27 over 100: 2; own middle 2.1
+Pj1n1a 39s    lights: 494 pictures, gap middle 32 1in20 81 worst 189, over 50: 87 over 100: 12; own middle 1.7
+Pj1n1a 39s    house: 49 pictures, gap middle 58 1in20 88 worst 130, over 50: 33 over 100: 1; own middle 32.6
+Pj1n1a 39s    own in the house, each half second: 47.1 27.1 33.4 31.0 34.5 32.6
+Pj1n1a 83s NEW karen:tewkes:hangry: button at 5 s, title 1500 ms, last card at 10284; IN 22257 ms after the last card, 8 there
+Pj1n1a 83s    TITLE: 1506 ms, fair 865 (ran 733, stood in line 641; graphics ran 950, in line 706)
+Pj1n1a 83s    CARDS: 10341 ms, fair 6162 (ran 3524, stood in line 4179; graphics ran 6561, in line 7333)
+Pj1n1a 83s    AFTER THE LAST: 22202 ms, fair 14009 (ran 8077, stood in line 8193; graphics ran 13602, in line 13044)
+Pj1n1a 83s    FIRST SECONDS: 3324 ms, fair 1953 (ran 1151, stood in line 1371; graphics ran 1256, in line 2103)
+Pj1n1a 83s    183 shaders; early 91; rehearsed 215.3 84.6 47.7 51.4 70.1 63.7 41.5 57.1 45.6 50.4 88.2 38.8 73.7 46.3 82.4 68.9 48.9 102.4 64.6 42.8 51.4 47.1 127.2 86.9 49.9 61.6
+Pj1n1a 83s    marks: menu-done -6346, models-in -6327, hall -6149, hall-made -5771, begun -4621, files -4229, level -4141, hall-hands -2799, hall-up -1673, vr-click 41, vr-session 46, hall-all 59, atlas 4667, spawns 4906, photos 5263, changed 6692, put-away 6735, cleared 6795, begun 6795, files 8286, level 8336, go 9721, atlas 15388, spawns 15742, photos 15961, light 17426, warmup 17426, family-ahead 17427, details 17428, compiled 22284, linked 22337, warm-tex 22669, warm-refl 25664, warm-geo 25665, warm-frame 28018, made 28045, waiting 28046, chosen 28046, family 28048, in-joan 28049, in-lisa 28058, in-tommy 28210, in-charli 28231, in-paul 28237, in-michael 28281, in-sophie 28282, in-jimmy 28287, photos-late 28339, all-in 28409, ready 28410, ready 28422, left-done 28452, walls 28672, sent 29337, nearly 32391, rehearsed 32391, vr-frame 32396
+Pj1n1a 83s    choosing: 331 pictures, gap middle 29 1in20 58 worst 208, over 50: 35 over 100: 2; own middle 2.8
+Pj1n1a 83s    lights: 686 pictures, gap middle 29 1in20 65 worst 176, over 50: 72 over 100: 8; own middle 2.0
+Pj1n1a 83s    house: 44 pictures, gap middle 69 1in20 107 worst 113, over 50: 35 over 100: 3; own middle 40.0
+Pj1n1a 83s    own in the house, each half second: 50.9 46.4 40.0 38.9 28.8 40.4
+Pj1n1a 122s OLD karen:tewkes:hangry: button at 5 s, title 1500 ms, last card at 9852; IN 17788 ms after the last card, 8 there
+Pj1n1a 122s    TITLE: 1503 ms, fair 933 (ran 863, stood in line 570; graphics ran 983, in line 557)
+Pj1n1a 122s    CARDS: 9870 ms, fair 6365 (ran 3434, stood in line 3505; graphics ran 6175, in line 5951)
+Pj1n1a 122s    AFTER THE LAST: 17709 ms, fair 11671 (ran 7191, stood in line 6038; graphics ran 10950, in line 10690)
+Pj1n1a 122s    FIRST SECONDS: 3256 ms, fair 2211 (ran 1339, stood in line 1045; graphics ran 922, in line 1463)
+Pj1n1a 122s    180 shaders; early 113; rehearsed 225.5 86.7 66.1 39.3 58.6 50.6 49.6 33.1 30.9 28.1 45.4 32.6 43.1 34.9 50.2 43.7 56.7 32.7 31.1 25.1 30.2 29.1 38.8 23.1 38.7 25.3
+Pj1n1a 122s    marks: menu-done -5952, models-in -5940, hall -5566, hall-made -5376, begun -4040, files -4039, level -3977, hall-hands -2677, hall-up -1570, vr-click 9, vr-session 11, hall-all 22, atlas 5200, spawns 5679, photos 6025, changed 6596, put-away 6620, cleared 6627, begun 6627, files 7757, level 7772, go 9537, atlas 13337, spawns 13490, photos 13638, light 14980, warmup 14980, family-ahead 14982, details 15006, compiled 16317, linked 16394, warm-tex 18176, warm-refl 21540, warm-geo 22075, warm-frame 23772, made 23810, waiting 23810, chosen 23810, family 23810, in-joan 23815, in-lisa 23819, in-tommy 23849, in-charli 23870, in-paul 23942, in-michael 23949, in-sophie 23988, in-jimmy 23989, photos-late 23990, all-in 23992, ready 23993, ready 24002, left-done 24174, walls 24471, sent 25199, nearly 27458, rehearsed 27458, vr-frame 27462
+Pj1n1a 122s    choosing: 364 pictures, gap middle 24 1in20 50 worst 148, over 50: 20 over 100: 1; own middle 2.5
+Pj1n1a 122s    lights: 496 pictures, gap middle 30 1in20 77 worst 168, over 50: 93 over 100: 10; own middle 1.8
+Pj1n1a 122s    house: 56 pictures, gap middle 52 1in20 89 worst 94, over 50: 29 over 100: 0; own middle 27.4
+Pj1n1a 122s    own in the house, each half second: 26.7 27.8 20.6 34.4 29.6 29.2
+Pj1n1a 167s NEW karen:tewkes:hangry: button at 6 s, title 1500 ms, last card at 10186; IN 23663 ms after the last card, 8 there
+Pj1n1a 167s    TITLE: 1503 ms, fair 836 (ran 713, stood in line 667; graphics ran 965, in line 679)
+Pj1n1a 167s    CARDS: 10207 ms, fair 5755 (ran 2937, stood in line 4452; graphics ran 6369, in line 9479)
+Pj1n1a 167s    AFTER THE LAST: 23581 ms, fair 14505 (ran 8274, stood in line 9076; graphics ran 13665, in line 15206)
+Pj1n1a 167s    FIRST SECONDS: 3187 ms, fair 1999 (ran 1247, stood in line 1188; graphics ran 1083, in line 1676)
+Pj1n1a 167s    154 shaders; early 69; rehearsed 210 112.9 112.4 92.2 105.7 52.4 46.2 54.5 48.4 55.2 62.1 47.7 49.4 49.2 51.4 58.2 74 80.7 43.6 18.7 43.7 35.5 63.5 61.5 79.8 46.7
+Pj1n1a 167s    marks: menu-done -6980, models-in -6969, hall -6792, hall-made -6120, begun -5256, files -4457, level -4369, hall-hands -2755, hall-up -1598, vr-click 7, vr-session 9, hall-all 15, atlas 5759, spawns 6121, photos 6415, changed 6742, put-away 6802, cleared 6816, begun 6816, files 8780, level 8835, go 9820, atlas 16111, spawns 16459, photos 16687, light 19406, warmup 19410, family-ahead 19411, details 19411, compiled 24414, linked 24469, warm-tex 24947, warm-refl 27737, warm-geo 27738, warm-frame 29836, made 29858, waiting 29858, chosen 29858, family 29859, in-joan 29860, in-lisa 29868, in-tommy 29932, in-charli 29933, in-paul 29943, in-michael 30039, in-sophie 30041, in-jimmy 30044, photos-late 30048, all-in 30081, ready 30082, ready 30087, left-done 30136, walls 30375, sent 30832, nearly 33708, rehearsed 33708, vr-frame 33711
+Pj1n1a 167s    choosing: 265 pictures, gap middle 34 1in20 80 worst 158, over 50: 57 over 100: 7; own middle 4.1
+Pj1n1a 167s    lights: 686 pictures, gap middle 31 1in20 70 worst 232, over 50: 85 over 100: 8; own middle 2.0
+Pj1n1a 167s    house: 48 pictures, gap middle 58 1in20 86 worst 140, over 50: 38 over 100: 2; own middle 34.5
+Pj1n1a 167s    own in the house, each half second: 30.8 34.5 32.4 33.8 36.3 43.0
+Pj1n1a 168s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
