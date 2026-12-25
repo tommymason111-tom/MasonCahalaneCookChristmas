@@ -1,1 +1,6 @@
 Y1b 14s SAYS sharper: strips could not be checked
+Y1b 31s old in 156 shaders, quality medium, headset true, version 2.125.0
+Y1b 31s old opened after 31.1 s
+Y1b 51s old FIRST 20 s, turning pictures 831 usual 11.5 one in 20 19.0 one in 100 25.2 worst 37 32 29 over 13.9 27.1% over 25 9 | gaps one in 100 56.3 worst 70
+Y1b 71s old GARDEN 20 s, turning pictures 990 usual 8.7 one in 20 16.1 one in 100 20.4 worst 25 24 22 over 13.9 9.9% over 25 1 | gaps one in 100 47.2 worst 74
+Y1b 111s old SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 0 pictures 1588 usual 12.1 one in 20 22.2 one in 100 29.4 worst 54 40 40 over 13.9 37.8% over 25 43 | gaps one in 100 69.5 worst 142
