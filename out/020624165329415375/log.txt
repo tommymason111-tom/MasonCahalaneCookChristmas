@@ -1,1 +1,3 @@
 SKYqB 52s SAYS hero mighty SyntaxError: Unexpected token '<<'
+SKYqB 94s NOT in a suit true null
+SKYqB 94s PROBLEMS 1 warning hero mighty SyntaxError: Unexpected token '<<'
