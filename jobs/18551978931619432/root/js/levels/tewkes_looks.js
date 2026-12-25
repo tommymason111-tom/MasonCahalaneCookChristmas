@@ -56,7 +56,7 @@ export function slats(k, along, c, a0, a1, y0, y1, { turn = 0.62, pitch = 0.078 
   of('', () => { const w = a1 - a0 - 0.05, m = (a0 + a1) / 2; for (const o of [-0.030, 0.030]) x ? k.box(w, 0.0025, 0.0025, m, y0 + 0.010, c + o * Math.sin(turn), 0xf4f4f0) : k.box(0.0025, 0.0025, w, c + o * Math.sin(turn), y0 + 0.010, m, 0xf4f4f0); }); }
 
 // THE CONSERVATORY'S ROOF: twin-wall polycarbonate, its ribs 16 mm apart running down the slope, milky, with the daylight coming through it (u: across the ribs, `tile` metres to 1)
-export function polycarb(tile) { const m = new THREE.MeshLambertMaterial({ color: 0xe2e8ea, transparent: true, opacity: 0.80, side: THREE.DoubleSide, depthWrite: false }); m.defines = { ...(m.defines || {}), USE_UV: '' }; m.name = 'polycarbonate';
+export function polycarb(tile) { const m = new THREE.MeshLambertMaterial({ color: 0xe2e8ea, transparent: true, opacity: 0.80, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false }); m.defines = { ...(m.defines || {}), USE_UV: '' }; m.name = 'polycarbonate';
   m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       float pcU = vUv.x * ${(tile / 0.016).toFixed(3)}, pcF = fwidth( pcU ), pcR = mix( saturate( ( abs( fract( pcU ) - 0.5 ) - 0.40 ) / max( pcF, 0.04 ) + 0.5 ), 0.2, smoothstep( 0.35, 0.9, pcF ) ), pcH = fract( sin( floor( pcU ) * 12.9898 ) * 43758.5453 ) - 0.5;
       vec2 pcQ = vUv * ${tile.toFixed(2)}; float pcD = 0.5 + 0.5 * sin( pcQ.x * 2.3 + 1.7 * sin( pcQ.y * 0.9 + 0.6 ) ) * sin( pcQ.y * 1.7 + 1.3 * sin( pcQ.x * 0.8 ) );
