@@ -1,9 +1,0 @@
-b15.1 17s in {"little":[true,0,99,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":false,"sky":false,"bad":[],"programs":144}
-b15.1 39s h pebble draws 325 triangles 1045326 mid 325,1045326 {"walls":627,"near":48,"from":35,"asked":175,"hid":21,"ready":true}
-b15.1 39s v pebble draws 234 triangles 715961 
-b15.1 51s h far draws 269 triangles 695486 mid 271,718240 {"walls":627,"near":48,"from":35,"asked":148,"hid":17,"ready":true}
-b15.1 51s v far draws 135 triangles 317085 
-b15.1 75s h sky draws 465 triangles 1951250 mid 465,1951254 {"walls":627,"near":48,"from":35,"asked":282,"hid":54,"ready":true}
-b15.1 75s v sky draws 332 triangles 918532 
-b15.1 75s memory {"geometries":524,"textures":372}
-b15.1 75s PROBLEMS 1 warning sharper: strips could not be checked
