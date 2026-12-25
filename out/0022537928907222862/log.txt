@@ -1,1 +1,3 @@
 rfn_s 10s SAYS sharper: strips could not be checked
+rfn_s 73s in, s 71 on mighty, warmed going, tier undefined
+rfn_s 73s GAME IS ON buildTier medium, tier medium
