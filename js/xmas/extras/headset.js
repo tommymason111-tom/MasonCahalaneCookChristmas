@@ -10,7 +10,7 @@ import { visor, controllers, sheet, EYE, LENS, LENSZ } from './headset_shapes.js
 
 // [x, the top it's on, z, the way it looks]. The chair by the lounge door at Sandy Bay; the wicker one by the tree at Tewkes Road. (Nobody sits on it while it's there: its place in life.js's seats is taken)
 export const SPOT = { sandybay: [5.2, 1.165, 1.77, 2.25], tewkes: [-4.6, 0.555, -2.3, 2.33] };
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), UP = V(0, 1, 0), ease = (k) => k * k * (3 - 2 * k), LOW = 0.0475, TAKEN = 'headset';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _s = new THREE.Sphere(), _b3 = new THREE.Box3(), UP = V(0, 1, 0), ease = (k) => k * k * (3 - 2 * k), LOW = 0.0475, TAKEN = 'headset';
 // how you hold it: by the side of it, so it's in front of the hand, the way you'd lift one to your eyes
 class Visor extends Held {
   place(h) { super.place(h); const m = this.e.mesh, s = h.handedness === 'left' ? 1 : -1, k = ease(this.k), z = m.scale.x; if (h.isHand) return; m.updateMatrixWorld(true); m.position.add(_a.set(s * 0.098 * k * z, 0.012 * k * z, -0.010 * k * z).applyQuaternion(m.quaternion)); m.updateMatrixWorld(true); }
@@ -39,6 +39,8 @@ export default class Headset {
   }
   // nobody's to sit on it: whoever's there gets up first
   seat(on) { const l = this.g.life, s = SPOT[this.g.room.placeId], o = l && l.seats && l.seats.find(o => Math.hypot(o.x - s[0], o.z - s[2]) < 0.25); if (!o) return; if (!on) { if (o.who === TAKEN) o.who = null; return; } if (!o.who) o.who = TAKEN; else if (o.who !== TAKEN && o.who.life) o.who.life.until = 0; }
+  // (a tap right on it: before anything else gets asked. The door it's next to thinks it's a bit wider than it is)
+  tap(ray) { const H = this.held, p = this.g.player; if (!this.done || this.gone || !H || H.h || this.state !== 'off' || H.L.held || !p.flatMode || p.menuLock || p.handsOff) return false; const m = this.mesh; _s.center.copy(m.position); _s.radius = 0.17; if (!ray.intersectSphere(_s, _a) || _a.distanceTo(ray.origin) > 2.6 || !p.canGrabNow(p.head, m.position, _b3.setFromObject(m))) return false; H.L.grab(H.e); return true; }
   took(h) { this.up = 0; this.near = -0.4; this.fetch(); if (!this.told) { this.told = true; const p = this.g.player; this.E.tell('🥽', this.g.me === 'tommy' ? 'YOUR HEADSET!' : "TOMMY'S HEADSET!", p.flatMode ? 'It\'s still switched on...' : 'It\'s still switched on... Bring it up to your eyes.', 4); } }
   left() { this.up = 0; }
   // (what's inside it, fetched while it's in your hand)

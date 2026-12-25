@@ -9,7 +9,7 @@ const INK = 0x2a1430, CSS = `
 #inc button { pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; } #inc button:active { transform: translateY(3px); } #inc-off { position: absolute; left: max(10px, env(safe-area-inset-left)); top: max(76px, calc(env(safe-area-inset-top) + 66px)); } #inc-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(20,10,50,0.45); } #inc-end .b { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 #inc-dark { position: fixed; inset: 0; z-index: 58; background: #050507; pointer-events: none; display: none; }
 body.ui-incept #hud > :not(#hud-pause):not(#hud-pausemenu), body.ui-incept #btn-zoom, body.ui-incept #btn-sit, body.ui-incept #btn-emote, body.ui-incept .xpop, body.ui-incept #xpop, body.ui-incept .pm [data-p="restart"], body.ui-incept .pm [data-p="book"], body.ui-incept .pm [data-p="headbob"] { display: none !important; }
-body.ui-incept .tbtn { border-radius: 10px !important; } body.ui-incept.paused #inc { display: none; } body.ui-incept #inc-pm { display: block; } #inc-pm { display: none; }`;
+body.ui-incept .tbtn { border-radius: 10px !important; } body.inc-still #touch { display: none; } body.ui-incept .pm .two button { grid-column: 1 / -1; } body.ui-incept.paused #inc { display: none; } body.ui-incept #inc-pm { display: block; } #inc-pm { display: none; }`;
 
 export class Panel {
   constructor(I) { this.I = I; this.msg = null; this.menu = null; this.key = ''; if (I.flat) this.page(); else { this.mp = new THREE.Vector3(); this.my = null; } }
@@ -28,6 +28,8 @@ export class Panel {
     else if (lv === 2) this.hud.appendChild(this.sheet(96, 12, (S) => S.say('NAN HAS HAD ' + Math.min(99, w.fed), 48, 2, 0xfff0c0, 1, 0x20124e, true))); }
   // ------------------------------------------------ a word with you. (lines; the last one bigger if it's a count)
   tell(lines, secs, big = false) { this.msg = { lines, t: secs, big }; if (this.I.flat) { this.box.textContent = ''; const n = Math.max(...lines.map((l, i) => l.length * (big && i === lines.length - 1 ? 3 : 1))), W = n * 6 + 6, H = lines.length * 11 + 4 + (big ? 18 : 0); this.box.appendChild(this.sheet(W, H, (S) => lines.forEach((l, i) => { const L = big && i === lines.length - 1; S.say(l, W / 2, 2 + i * 11, L ? 0xffe45a : 0xffffff, L ? 3 : 1, INK, true); }))); } else if (!this.on3) { this.my = null; } }
+  // (nothing to press while there's nothing to do)
+  still(on) { if (on !== this.no) { this.no = on; document.body.classList.toggle('inc-still', on); } }
   hush() { this.msg = null; if (this.box) this.box.textContent = ''; }
   results(w) { const said = w.stars === 3 ? 'NAN\'S STUFFED. PERFECT!' : w.stars === 2 ? 'WHAT A SPREAD!' : w.stars === 1 ? 'LOVELY DINNER, THAT.' : 'NAN\'S PUT THE TOAST ON.';
     if (!this.I.flat) { this.ask(['THAT\'S DINNER!', said, 'SCORE ' + w.score, w.new && w.score ? 'A NEW BEST!' : 'BEST ' + w.best], [['PLAY AGAIN', () => this.I.again()], ['TAKE THE HEADSET OFF', () => this.I.takeOff()]], w.stars); return; }
@@ -45,5 +47,5 @@ export class Panel {
     // (a message: it stays put while you're looking about near it, and comes round after you if you turn right away)
     const g = this.msg; if (!g) return; const want = I.yaw, far = this.my === null ? 9 : Math.abs(Math.atan2(Math.sin(want - this.my), Math.cos(want - this.my))); if (far > 3) this.my = want; else if (far > 0.55) this.my += Math.atan2(Math.sin(want - this.my), Math.cos(want - this.my)) * 0.08; const x = I.eye.x - Math.sin(this.my) * 1.9, z = I.eye.z - Math.cos(this.my) * 1.9, y = I.eye.y - 0.30 - (g.big ? 0.02 : 0); if (g.big) { g.lines.forEach((l, i) => { const b = i === g.lines.length - 1, h = b ? 0.20 : 0.075; T.lift = 0; T.say(l, x + 0.004, y - 0.004, z, h * 1.0, INK, 0.008, (b ? 0.32 : 0.52) - 0.008); T.lift = 0.01; T.say(l, x, y, z, h, b ? 0xffe45a : 0xffffff, 0, b ? 0.32 : 0.52); T.lift = 0; }); } else T.card(g.lines, x, y, z, 0.058, { back: 0x3a2a78, ink: 0xffffff, edge: 0x140a30, point: false }); }
   update(dt) { if (this.msg && (this.msg.t -= dt) <= 0) this.hush(); }
-  dispose() { for (const e of [this.root, this.dark, this.pm]) if (e) e.remove(); document.body.classList.remove('ui-incept'); this.menu = this.msg = null; }
+  dispose() { for (const e of [this.root, this.dark, this.pm]) if (e) e.remove(); document.body.classList.remove('ui-incept', 'inc-still'); this.menu = this.msg = null; }
 }
