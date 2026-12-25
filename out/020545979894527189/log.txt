@@ -1,8 +1,0 @@
-pvA 3s front mine 3 draws 35k; all 59 327k
-pvA 3s frontn mine 3 draws 35k; all 60 327k
-pvA 4s crib mine 3 draws 35k; all 50 399k
-pvA 4s cribn mine 3 draws 35k; all 51 400k
-pvA 5s tree mine 3 draws 32k; all 50 310k
-pvA 5s treen mine 3 draws 32k; all 51 310k
-pvA 6s box mine 3 draws 35k; all 55 325k
-pvA 6s no errors
