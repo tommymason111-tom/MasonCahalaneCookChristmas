@@ -225,5 +225,7 @@ export function settleMaterials(root) {
 // changing back and forth). They hide each other by depth, so the order can't be seen
 export function sortByShader(renderer) {
   const rank = (m) => { const p = renderer.properties.get(m).currentProgram; if (!p) return 0; Object.defineProperty(m, '__shader', { value: p.id, writable: true, enumerable: false, configurable: true }); return p.id; };
-  renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.material.__shader ?? rank(a.material)) - (b.material.__shader ?? rank(b.material)) || a.material.id - b.material.id || a.z - b.z || a.id - b.id);
+  // (kind: one thing, copies of a thing, a person. Two kinds in the same material want two shaders, and three.js works out which it wants all over again at every change from one to the other: so each material's are kept together)
+  const kind = (o) => o.isInstancedMesh ? 1 : o.isBatchedMesh ? 2 : o.isSkinnedMesh ? 3 : 0;
+  renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.material.__shader ?? rank(a.material)) - (b.material.__shader ?? rank(b.material)) || a.material.id - b.material.id || kind(a.object) - kind(b.object) || a.z - b.z || a.id - b.id);
 }
