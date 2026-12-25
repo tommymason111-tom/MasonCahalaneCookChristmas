@@ -1,6 +1,0 @@
-sBquest 18s in
-sBquest 38s lounge_b 20008
-sBquest 40s kitchen_a 2067
-sBquest 43s hall 3079
-sBquest 46s entry 2702
-sBquest 46s PROBLEMS 1 warning sharper: strips could not be checked
