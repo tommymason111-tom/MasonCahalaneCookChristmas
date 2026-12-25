@@ -16,3 +16,6 @@ d_chaos 86s left pinacolada 5 Push the scoop into the ice {"out":[],"fly":0,"lin
 d_chaos 93s left pinacolada 9 Push it up under the white rum {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
 d_chaos 100s left pinacolada 13 Tip it over the blender {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
 d_chaos 109s left pinacolada 17 Pick up the pineapple juice {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 119s left pinacolada 20  {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 141s dropping everything 11 made true 1
+d_chaos 143s after {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
