@@ -1,0 +1,51 @@
+rdfolkC 34s SAYS hero, robots SyntaxError: Unexpected token '<<'
+rdfolkC 34s ready on mighty powers false broke true
+rdfolkC 34s who family lisa,joan,tommy,charli,karen,paul,michael,sophie neighbours 6 teddy true their own tricks off true, army false machines false
+rdfolkC 34s FAIL is it looking? (knocked over on purpose, by the test) page.evaluate: TypeError: Cannot read properties of null (reading 'clear')
+    at RD.empty (eval at evaluate (:311:30), <anonymous>:8:62)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:74)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:4:54)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:17:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+rdfolkC 57s nothing going on quiet: 29 things
+rdfolkC 57s FAIL robots swinging at him with everybody round him page.evaluate: TypeError: Cannot read properties of null (reading 'clear')
+    at RD.empty (eval at evaluate (:311:30), <anonymous>:8:62)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:30)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:4:54)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:19:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+rdfolkC 57s FAIL robots, arms and heads thrown at each of them page.evaluate: TypeError: Cannot read properties of null (reading 'clear')
+    at RD.empty (eval at evaluate (:311:30), <anonymous>:8:62)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:65)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:4:54)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:20:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+rdfolkC 57s FAIL blown up, stamped on, shot and lasered next to them page.evaluate: TypeError: Cannot read properties of null (reading 'clear')
+    at RD.empty (eval at evaluate (:311:30), <anonymous>:8:62)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:116)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:4:54)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:21:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+rdfolkC 57s the army fighting him with everybody round him no army
+rdfolkC 57s the army thrown and blown up amongst them no army
+rdfolkC 57s FAIL fired at him through them, and sent back through them page.evaluate: TypeError: Cannot read properties of null (reading 'clear')
+    at RD.empty (eval at evaluate (:311:30), <anonymous>:8:62)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:78)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at go (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:4:54)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/rd_folk.js:24:9)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)
+rdfolkC 57s all of it 1350 pictures looked at, 29 things happened (29 of them somebody turning to chat or going back to their place), 0 times one of them was down; now lisa joan tommy charli karen paul michael sophie
+20 x quiet: charli shifted # m in a picture, idle moved by [Life.standUp life.js 85 < Life.release life.js 69 < http://localhost:38101/js/xmas chatting.js 81] nearest of them # m, nearest of the family # m
+4 x quiet: joan shifted # m in a picture, idle moved by [Life.standUp life.js 85 < Life.release life.js 69 < http://localhost:38101/js/xmas chatting.js 81] nearest of them # m, nearest of the family # m
+5 x quiet: charli shifted # m in a picture, idle moved by [http://localhost:38101/js/xmas chatting.js 110 <  < Chatting.meet chatting.js 109] nearest of them # m, nearest of the family # m
+rdfolkC 57s PROBLEMS 1 warning hero, robots SyntaxError: Unexpected token '<<'
