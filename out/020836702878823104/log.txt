@@ -9,3 +9,6 @@ mpd8 55s jimmy 3.1 ["idle wander","steps 14","they moved 0.00","walking themselv
 mpd8 59s jimmy 1.6 ["idle wander","steps 17","they moved 0.00","walking themselves in 0","nearest 0.018","old rule true","aim jimmy","got jimmy","I went 1.03","they went 0.73","fastest 8.4","still held true","steps let 120","stopped 0",{}]
 mpd8 63s jimmy 0.0 ["idle wander","steps 14","they moved 0.00","walking themselves in 0","nearest 0.019","old rule true","aim jimmy","got jimmy","I went 1.03","they went 0.66","fastest 1.9","still held true","steps let 120","stopped 0",{}]
 mpd8 69s lisa 3.1 ["walk wander","steps 0","they moved 0.00","walking themselves in 0","nearest 0.002","old rule true","aim lisa","got lisa","I went 0.43","they went 0.31","fastest 1.4","still held true","steps let 120","stopped 144",{"house":144}]
+mpd8 73s lisa 1.6 ["idle wander","steps 13","they moved 0.00","walking themselves in 0","nearest 0.019","old rule true","aim lisa","got lisa","I went 0.29","they went 0.53","fastest 3.4","still held true","steps let 33","stopped 261",{"house":261}]
+mpd8 77s lisa 0.0 ["idle wander","steps 17","they moved 0.00","walking themselves in 0","nearest 0.015","old rule true","aim lisa","got lisa","I went 0.41","they went 0.28","fastest 1.7","still held true","steps let 120","stopped 77",{"house":77}]
+mpd8 77s no errors
