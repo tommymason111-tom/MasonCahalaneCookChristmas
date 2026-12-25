@@ -1,0 +1,92 @@
+crd3 6s SAYS sharper: strips could not be checked
+crd3 103s medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"40.5","first bad guy":"40.5"}; now 3 bad, round run, broke false, warmed going, stages files 0, mighty 0; pictures 8786, usual 4.1 one in 100 13.1
+crd3 103s -31.55 sh 0 title first 0
+       ... 270 more of those
+    -21.40 sh 1 title first 0
+       ... 71 more of those
+    -15.75 ready hero: specks+hero: rings begin
+    -15.75 sh:hero: specks+hero: rings has it
+    -15.70 sh:hero: light and wind waits behind hero: specks+hero: rings, 1
+    -15.66 sh:hero: specks+hero: rings asked, now made?
+    -15.66 sh:hero: light and wind has it
+    -15.66 sh:hero: light and wind asked, now made?
+    -15.61 sh:hero: specks+hero: rings made
+    -15.61 ready hero: specks+hero: rings shaders
+    -15.61 ready hero: specks+hero: rings pictures
+    -15.61 ready hero: specks+hero: rings batching
+    -15.61 sh:hero: light and wind made
+    -13.74 ready suit: ahead begin
+    -13.74 sh:suit: ahead has it
+    -13.21 sh:suit: ahead asked, now made?
+    -13.19 sh:suit: ahead made
+    -12.67 ready suit: ahead shaders
+    -11.81 ready suit: ahead pictures
+    -11.81 ready suit: ahead batching
+    -10.88 sh:parked cars: outsides+Mesh+Mesh has it
+    -7.82 sh:extras pop-up waits behind parked cars: outsides+Mesh+Mesh, 1
+    -5.86 robots begin
+    -5.86 want 3 -1 left 16 of them 16
+    -5.86 sh 3 in first 3
+       ... 1 more of those
+    -5.60 robots files
+    -5.60 ready robots: this way begin
+    -5.60 sh:robots: this way waits behind parked cars: outsides+Mesh+Mesh, 2
+    -5.60 ready robots: bolts+robots: lumps begin
+    -5.60 sh:robots: bolts+robots: lumps waits behind parked cars: outsides+Mesh+Mesh, 3
+    -5.60 sh 3 in first 3
+       ... 1 more of those
+    -5.41 ready clatterjacks+clatterjacks: cut begin
+    -5.41 sh:clatterjacks+clatterjacks: cut waits behind parked cars: outsides+Mesh+Mesh, 4
+    -5.33 sh 3 in first 3
+       ... 11 more of those
+    10.76 sh:robots: this way has it
+    12.11 sh:robots: this way asked, now made?
+    12.11 sh:robots: bolts+robots: lumps has it
+    12.16 sh:robots: this way made
+    12.16 ready robots: this way shaders
+    12.16 ready robots: this way pictures
+    12.16 ready robots: this way batching
+    12.16 robots P
+    13.49 sh:robots: bolts+robots: lumps asked, now made?
+    13.49 sh:clatterjacks+clatterjacks: cut has it
+    13.51 sh:robots: bolts+robots: lumps made
+    14.84 sh:clatterjacks+clatterjacks: cut asked, now made?
+    14.86 sh:clatterjacks+clatterjacks: cut made
+    22.95 ready robots: bolts+robots: lumps shaders
+    22.95 ready robots: bolts+robots: lumps pictures
+    22.95 ready robots: bolts+robots: lumps batching
+    22.95 robots S
+    24.29 sh:parked cars: outsides+Mesh+Mesh asked, now made?
+    24.29 sh:extras pop-up has it
+    24.31 sh:parked cars: outsides+Mesh+Mesh made
+    25.63 ready clatterjacks+clatterjacks: cut shaders
+    25.63 ready clatterjacks+clatterjacks: cut pictures
+    25.63 want 3 -1 left 0 of them 0
+    25.63 want 3 2519 left 0 of them 0
+    25.63 ready clatterjacks+clatterjacks: cut batching
+    28.35 sh:extras pop-up asked, now made?
+    28.37 sh:extras pop-up made
+    33.74 robots F
+    40.50 robots there
+    40.67 ready army: under their boots begin
+    40.67 sh:army: under their boots has it
+    40.67 ready army: tracers+army: canisters begin
+    40.67 sh:army: tracers+army: canisters waits behind army: under their boots, 1
+    40.91 ready army+army: cut begin
+    40.91 sh:army+army: cut waits behind army: under their boots, 2
+    45.94 sh:army: under their boots asked, now made?
+    45.94 sh:army: tracers+army: canisters has it
+    45.97 sh:army: under their boots made
+    45.97 ready army: under their boots shaders
+    55.41 sh:army: tracers+army: canisters asked, now made?
+    55.41 sh:army+army: cut has it
+    55.43 sh:army: tracers+army: canisters made
+    56.76 ready army: under their boots pictures
+    56.76 ready army: under their boots batching
+    60.81 sh:army+army: cut asked, now made?
+    60.83 sh:army+army: cut made
+    62.18 ready army: tracers+army: canisters shaders
+    62.18 ready army: tracers+army: canisters pictures
+    62.18 ready army: tracers+army: canisters batching
+    turns after the press, how many, ms in all, longest: {"fav":[40,208560.60000006855,10829.20000000298],"not":[15,480259.799999997,56812.5]}
+crd3 103s PROBLEMS 1 warning sharper: strips could not be checked
