@@ -1,1 +1,3 @@
 e_guns 14s SAYS sharper: strips could not be checked
+e_guns 34s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+e_guns 40s road {"on":["hettie idle 1.0 4.0m","len idle 1.0 32.1m","dot walk 1.0 43.7m","geoff walk 1.0 64.7m","barry walk 1.0 37.1m"],"club":"away"}
