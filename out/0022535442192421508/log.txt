@@ -1,3 +1,0 @@
-tewkes 9s SAYS sharper: strips could not be checked
-tewkes 37s jasmine 5 ms: held on to, made, pictures gone 0, shape kept true | myrtle is out already | myrtle 40 ms: held on to, made, pictures gone 0, shape kept true | alder is out already | alder 120 ms: held on to, made, pictures gone 0, shape kept true | rowan 300 ms: held on to, made, pictures gone 0, shape kept true | hazel 700 ms: held on to, made, pictures gone 0, shape kept true
-tewkes 37s PROBLEMS 1 warning sharper: strips could not be checked
