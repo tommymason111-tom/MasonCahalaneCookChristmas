@@ -1,0 +1,2 @@
+lv6 12s SAYS sharper: strips could not be checked
+lv6 126s in {"walls":534,"near":48,"from":81,"asked":278,"hid":109,"ready":true} home undefined

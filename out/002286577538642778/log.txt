@@ -1,1 +1,10 @@
 A1b 12s SAYS sharper: strips could not be checked
+A1b 29s old in 149 shaders, quality medium, headset true, version 2.128.0
+A1b 29s old opened after 28.9 s
+A1b 49s old FIRST 20 s, turning pictures 767 usual 11.9 one in 20 21.0 one in 100 33.3 worst 55 39 37 over 13.9 30.2% over 25 19 | gaps one in 100 72.9 worst 100
+A1b 69s old GARDEN 20 s, turning pictures 735 usual 10.6 one in 20 23.3 one in 100 32.6 worst 62 61 42 over 13.9 28.0% over 25 23 | gaps one in 100 75.4 worst 134
+A1b 109s old SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 3 pictures 1715 usual 9.9 one in 20 19.8 one in 100 26.8 worst 52 40 37 over 13.9 20.9% over 25 24 | gaps one in 100 60.6 worst 147
+A1b 140s new in 151 shaders, quality medium, headset true, version 2.128.0
+A1b 140s new opened after 29.7 s
+A1b 160s new FIRST 20 s, turning pictures 744 usual 12.8 one in 20 22.8 one in 100 28.3 worst 38 35 31 over 13.9 38.8% over 25 21 | gaps one in 100 64.9 worst 91
+A1b 180s new GARDEN 20 s, turning pictures 1021 usual 7.9 one in 20 15.8 one in 100 23.1 worst 81 29 28 over 13.9 8.4% over 25 8 | gaps one in 100 51.7 worst 148
