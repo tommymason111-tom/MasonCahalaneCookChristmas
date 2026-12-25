@@ -1,0 +1,73 @@
+w4 13s SAYS sharper: strips could not be checked
+w4 62s tewkes jimmy roam medium packed true at 61883 {"hits":0,"kept":29,"loadMs":35,"n":0}
+w4 62s    lisa: skin MADE HERE, fits had 5
+w4 62s    joan: skin MADE HERE, fits had 4
+w4 62s    tommy: skin MADE HERE, fits had 3
+w4 62s    charli: skin MADE HERE, fits had 4
+w4 62s    karen: skin MADE HERE, fits had 5
+w4 62s    paul: skin MADE HERE, fits had 7
+w4 62s    michael: skin MADE HERE, fits had 3
+w4 62s    sophie: skin MADE HERE, fits had 4
+w4 62s GRIPS WORKED OUT HERE 33 38959 ./assets/family/lisa.glb mug lArmR, 39085 ./assets/family/lisa.glb roastie lArmR, 39846 ./assets/family/lisa.glb flute lArmR, 39938 ./assets/family/lisa.glb choc lArmR, 40015 ./assets/family/lisa.glb mugE lArmR, 40018 ./assets/family/joan.glb mug lArmR, 40021 ./assets/family/joan.glb choc lArmR, 40281 ./assets/family/joan.glb leaflets lArmL, 40283 ./assets/family/joan.glb phone lArmR, 40290 ./assets/family/tommy.glb mug lArmR, 40292 ./assets/family/tommy.glb phone lArmR, 40343 ./assets/family/tommy.glb choc lArmR, 40558 ./assets/family/charli.glb mug lArmR, 40560 ./assets/family/charli.glb phone lArmR, 40582 ./assets/family/charli.glb flute lArmR, 40594 ./assets/family/charli.glb choc lArmR, 40631 ./assets/family/karen.glb mug lArmR, 40646 ./assets/family/karen.glb flute lArmR, 40655 ./assets/family/karen.glb choc lArmR, 40705 ./assets/family/paul.glb mug lArmR, 40731 ./assets/family/paul.glb screwdriver lArmR, 40740 ./assets/family/paul.glb gadget lArmL, 40742 ./assets/family/paul.glb phone lArmR, 40748 ./assets/family/paul.glb flute lArmR, 40780 ./assets/family/paul.glb mugE lArmR, 40784 ./assets/family/paul.glb choc lArmR, 40787 ./assets/family/michael.glb mug lArmR, 40790 ./assets/family/michael.glb flute lArmR, 40834 ./assets/family/michael.glb choc lArmR, 40837 ./assets/family/sophie.glb mug lArmR, 40839 ./assets/family/sophie.glb phone lArmR, 40841 ./assets/family/sophie.glb flute lArmR, 40870 ./assets/family/sophie.glb choc lArmR
+w4 62s RECORDS MADE HERE 62 geo 2, fin 11, lod 10, eyes 9, photo 14, fit 8, shade 8
+w4 62s    6042 IN A PACK geo|belly0s|528c826542
+w4 62s    6091 IN A PACK geo|belly0t|528c826542
+w4 62s    16639 IN A PACK fin|./assets/family/lisa.glb|45371:-413362293:212724:-1496676|v=6630aaa1e4|packed|{"shoulders":"lisa","fingers":{"lArmL" … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.86b6013081
+w4 62s    16826 IN A PACK lod|136113:o20cx8:212661:1wf5k9p:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    17071 IN A PACK eyes|fin|./assets/family/lisa.glb|45371:-413362293:212724:-1496676|v=6630aaa1e4|packed|{"shoulders":"lisa","fingers":{"l … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.86b6013081
+w4 62s    19690 IN A PACK fin|./assets/family/joan.glb|45277:-245170189:212025:-526562626|v=6630aaa1e4|packed|{"shoulders":"joan","fingers":{"lArm … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.e7afe311e0
+w4 62s    19806 IN A PACK lod|135831:hu9llg:212025:1fkbz91:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    19920 IN A PACK eyes|fin|./assets/family/joan.glb|45277:-245170189:212025:-526562626|v=6630aaa1e4|packed|{"shoulders":"joan","fingers":{ … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.e7afe311e0
+w4 62s    21632 IN A PACK fin|./assets/family/tommy.glb|29980:-353547228:140031:-1217331849|v=6630aaa1e4|packed|{"shoulders":"tommy","fingers":{"l … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.f67b71d8bd
+w4 62s    21714 IN A PACK lod|89967:1dp4z2v:140031:1koc0yn:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    21854 IN A PACK eyes|fin|./assets/family/tommy.glb|29980:-353547228:140031:-1217331849|v=6630aaa1e4|packed|{"shoulders":"tommy","fingers … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.f67b71d8bd
+w4 62s    23333 IN A PACK fin|./assets/family/charli.glb|33456:42239696:160416:408549523|v=6630aaa1e4|packed|{"shoulders":"charli","fingers":{"lAr … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.316596c77f
+w4 62s    23393 IN A PACK lod|104004:1ofgn88:167442:v1m2tj:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    23462 IN A PACK eyes|fin|./assets/family/charli.glb|33456:42239696:160416:408549523|v=6630aaa1e4|packed|{"shoulders":"charli","fingers": … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.316596c77f
+w4 62s    25258 IN A PACK fin|./assets/family/karen.glb|29822:-1005581870:136092:-689180134|v=6630aaa1e4|packed|{"shoulders":"karen","fingers":{"l … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.66777c6b4c
+w4 62s    25314 IN A PACK lod|89466:z6jdk9:136092:1rpri1z:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    25396 IN A PACK eyes|fin|./assets/family/karen.glb|29822:-1005581870:136092:-689180134|v=6630aaa1e4|packed|{"shoulders":"karen","fingers … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.66777c6b4c
+w4 62s    27079 IN A PACK fin|./assets/family/paul.glb|42479:1377145409:186276:-492022172|v=6630aaa1e4|packed|{"shoulders":"paul","fingers":{"lArm … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.6b7b4003e4
+w4 62s    27133 IN A PACK lod|127437:jol1zp:186276:12z2xx3:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    27305 IN A PACK eyes|fin|./assets/family/paul.glb|42479:1377145409:186276:-492022172|v=6630aaa1e4|packed|{"shoulders":"paul","fingers":{ … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.6b7b4003e4
+w4 62s    28578 IN A PACK fin|./assets/family/michael.glb|25528:1630333800:125097:2107399982|v=6630aaa1e4|packed|{"shoulders":"michael","iron":[[- … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.e0b1222d55
+w4 62s    28653 IN A PACK lod|76596:thqzdz:125097:ttiqym:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    28738 IN A PACK eyes|fin|./assets/family/michael.glb|25528:1630333800:125097:2107399982|v=6630aaa1e4|packed|{"shoulders":"michael","iron … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.e0b1222d55
+w4 62s    30300 IN A PACK fin|./assets/family/sophie.glb|42540:1410531460:185844:1867449426|v=6630aaa1e4|packed|{"shoulders":"sophie","fingers":{" … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.91c26f42ab
+w4 62s    30371 IN A PACK lod|127620:ap66pb:185844:ssdj7f:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    30498 IN A PACK eyes|fin|./assets/family/sophie.glb|42540:1410531460:185844:1867449426|v=6630aaa1e4|packed|{"shoulders":"sophie","finger … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.91c26f42ab
+w4 62s    33863 IN A PACK fin|map tewkes|145.1ernyek1rgy1f7|b81df1f7f8.6b399e5c37.93673dbc9c
+w4 62s    37137 in no pack PICTURE photo|./assets/family/karen.glb+./assets/family/lisa.glb|beach|Karen & Lisa||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    37158 in no pack PICTURE photo|./assets/family/joan.glb|studio|Nan||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    37176 in no pack PICTURE photo|./assets/family/tommy.glb+./assets/family/charli.glb|xmas|Tommy & Charli||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    37198 in no pack PICTURE photo|./assets/family/sophie.glb|studio|Sophie||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38444 IN A PACK fin|./assets/family/jimmy.glb|47244:-289708628:165846:-678644021|v=6630aaa1e4|packed|{"shoulders":"jimmy","fingers":{"lA … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.4bc7075e72
+w4 62s    38495 IN A PACK lod|141762:zm0uno:165846:ixvqcx:6630aaa1e4.e0e0e8ec82.644162fd8b|0.5|db070b7749
+w4 62s    38624 IN A PACK eyes|fin|./assets/family/jimmy.glb|47244:-289708628:165846:-678644021|v=6630aaa1e4|packed|{"shoulders":"jimmy","fingers" … 630aaa1e4.e0e0e8ec82.e0518f32c1.644162fd8b.db070b7749.73403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.4bc7075e72
+w4 62s    38666 in no pack PICTURE photo|./assets/family/jimmy.glb|studio|Jimmy||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38679 in no pack PICTURE photo|./assets/family/paul.glb+./assets/family/karen.glb|beach|Karen & Paul||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38700 in no pack PICTURE photo|./assets/family/lisa.glb+./assets/family/michael.glb|xmas|Lisa & Michael||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38716 in no pack PICTURE photo|./assets/family/joan.glb+./assets/family/karen.glb+./assets/family/lisa.glb|studio|Nan & the girls||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38752 in no pack PICTURE photo|./assets/family/tommy.glb+./assets/family/charli.glb+./assets/family/sophie.glb+./assets/family/jimmy.glb|xmas|The grandkids||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38772 in no pack PICTURE photo|./assets/family/joan.glb|beach|Joan||240x320|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38796 in no pack PICTURE photo|./assets/family/karen.glb+./assets/family/lisa.glb+./assets/family/sophie.glb+./assets/family/jimmy.glb+./ … ts/family/charli.glb|xmas|All of them||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38813 in no pack PICTURE photo|./assets/family/karen.glb+./assets/family/paul.glb|studio|Karen & Paul||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38828 in no pack PICTURE photo|./assets/family/lisa.glb+./assets/family/michael.glb|beach|Lisa & Michael||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    38840 in no pack PICTURE photo|./assets/family/joan.glb|beach|Joan · Canvey, 1972 (on his desk for fifty years)||320x250|ed08b5ec1a.6630aaa1e4.e0e0e8ec82.644162fd8b.db070b7749.b3ce807c4d.91fe07a76b|medium
+w4 62s    40871 IN A PACK fit|fin|./assets/family/lisa.glb|45371:-413362293:212724:-1496676|v=6630aaa1e4|packed|{"shoulders":"lisa","fingers":{"lA … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.86b6013081|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    40871 IN A PACK fit|fin|./assets/family/joan.glb|45277:-245170189:212025:-526562626|v=6630aaa1e4|packed|{"shoulders":"joan","fingers":{" … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.e7afe311e0|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    40871 IN A PACK fit|fin|./assets/family/tommy.glb|29980:-353547228:140031:-1217331849|v=6630aaa1e4|packed|{"shoulders":"tommy","fingers" … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.f67b71d8bd|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    40871 IN A PACK fit|fin|./assets/family/charli.glb|33456:42239696:160416:408549523|v=6630aaa1e4|packed|{"shoulders":"charli","fingers":{ … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.316596c77f|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    40871 IN A PACK fit|fin|./assets/family/karen.glb|29822:-1005581870:136092:-689180134|v=6630aaa1e4|packed|{"shoulders":"karen","fingers" … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.66777c6b4c|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    40871 IN A PACK fit|fin|./assets/family/paul.glb|42479:1377145409:186276:-492022172|v=6630aaa1e4|packed|{"shoulders":"paul","fingers":{" … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.6b7b4003e4|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    40871 IN A PACK fit|fin|./assets/family/michael.glb|25528:1630333800:125097:2107399982|v=6630aaa1e4|packed|{"shoulders":"michael","iron" … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.e0b1222d55|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    40871 IN A PACK fit|fin|./assets/family/sophie.glb|42540:1410531460:185844:1867449426|v=6630aaa1e4|packed|{"shoulders":"sophie","fingers … 3403490c1.a892708073.4066e143ec.2ed2c3658a.376c5294c9|a38174b1b9.91c26f42ab|0eb6dd2dd2.91fe07a76b.c02ce8044e.366453521c.d28c9d6144
+w4 62s    41124 IN A PACK shade|136113:o20cx8:212661:1wf5k9p:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s    41195 IN A PACK shade|135831:hu9llg:212025:1fkbz91:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s    41260 IN A PACK shade|89967:1dp4z2v:140031:1koc0yn:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s    41379 IN A PACK shade|104004:1ofgn88:167442:v1m2tj:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s    41481 IN A PACK shade|89466:z6jdk9:136092:1rpri1z:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s    41552 IN A PACK shade|127437:jol1zp:186276:12z2xx3:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s    41621 IN A PACK shade|76596:thqzdz:125097:ttiqym:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s    41704 IN A PACK shade|127620:ap66pb:185844:ssdj7f:6630aaa1e4.e0e0e8ec82.644162fd8b|db070b7749
+w4 62s PROBLEMS 1 warning sharper: strips could not be checked
