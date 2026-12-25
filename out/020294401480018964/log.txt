@@ -31,3 +31,6 @@ fvN_quest 1020s console the door: open without waiting any longer for getting re
 fvN_quest 1036s console gave up on myrtle.lo.tex
 fvN_quest 1048s console gave up on myrtle.lo.tex
 fvN_quest 1048s console gave up on myrtle.hi.tex
+fvN_quest 1063s 5 tewkes picture 22505 turned 31670 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":4014,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":374,"textures":322}}
+fvN_quest 1063s done
+fvN_quest 1063s no errors
