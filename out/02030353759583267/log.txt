@@ -1,0 +1,20 @@
+OCof 14s SAYS sharper: strips could not be checked
+OCof 19s sound running ouch.js in, clips 16
+OCof 19s before they are all in: joan null
+OCof 42s all in 67 of 67 (first look 16) fetched from 12.7 the rest from 27.7 to 41.8 s; memory 9.4 MB; lengths m_groan2 1.92 m_groan1 1.71 m_oof1 0.51 m_oof2 0.50 m_ow1 0.61 m_ow2 0.43 m_wah 2.10 m_up 1.46 w_groan1 1.66 w_groan2 1.77 w_oof1 0.44 w_oof2 0.65 w_ow2 0.69 w_ow1 0.62 w_up 1.38 w_wah 1.86 m_blurgh1 0.88 m_gasp1 0.87 m_long1 2.12 m_shriek1 0.77 m_yelp1 0.82 n_ooh1 0.85 n_up1 1.55 n_whee1 1.99 w_blurgh1 0.83 w_gasp1 0.59 w_long1 2.24 w_shriek1 0.67 w_yelp1 0.30 m_blurgh2 0.93 m_long2 2.01 m_up2 1.82 m_wah2 2.60 m_yelp2 0.99 n_ooh2 0.71 w_blurgh2 0.96 w_gasp2 0.52 w_up2 2.09 w_wah2 1.87 w_yelp2 0.21 m_groan3 2.29 m_oof3 0.39 m_ow3 0.86 m_wah3 1.95 m_yelp3 0.21 n_ooh3 0.54 w_groan3 2.18 w_oof3 0.24 w_ow3 0.55 w_wah3 2.14 w_yelp3 0.40 m_groan4 1.44 m_oof4 0.71 m_wah4 1.74 m_yelp4 0.28 n_ooh4 0.43 w_groan4 1.93 w_oof4 0.72 w_ow4 1.22 w_wah4 1.24 w_yelp4 0.34 m_oof5 1.90 m_wah5 1.58 n_ooh5 0.48 w_groan5 1.49 w_wah5 1.17 w_yelp5 0.69
+OCof 42s who lisa joan charli karen paul michael sophie jimmy
+OCof 46s lisa     tap     slap | 0.00s ow/tap w_yelp2 (0.23s x0.92)  | said 
+OCof 49s lisa     tap     slap | 0.00s ow/tap w_yelp4 (0.35s x0.96)  | said 0.35s "Tommy! You nearly hit Teddy!"
+OCof 57s lisa     wallop  ko | 0.00s ow/shriek w_ow4 (1.26s x0.97), 1.76s groan/groan w_groan3 (2.22s x0.98), 2.22s up/up w_up (1.44s x0.96)  | said 4.33s "Tommy! You nearly hit Teddy!"
+OCof 61s lisa     pie     wobble | 0.00s ow/mush w_blurgh1 (0.88s x0.94)  | said 1.62s "Who's a good boy? You are. Mwah!"
+OCof 65s lisa     mug     wobble | 0.00s ow/ow w_ow1 (0.65s x0.95)  | said 
+OCof 73s lisa     fling   ko | 0.00s wah/wah w_wah (1.95s x0.95), 1.59s oof/oof w_oof1 (0.48s x0.92), 2.21s up/up w_up2 (2.20s x0.95)  | said 0.00s "Put me down! Karen, tell your son!" 0.51s "MICHAAAAEL—" 4.83s "I've been on my feet all week!"
+OCof 77s joan     tap     slap | 0.00s ow/tap n_ooh2 (0.73s x0.98)  | said 0.69s "Ooh! Tommy! You cheeky monkey!"
+OCof 80s joan     tap     slap | 0.00s ow/tap n_ooh1 (0.86s x0.98)  | said 
+OCof 88s joan     wallop  ko | 0.00s ow/shriek n_ooh5 (0.48s x1.00), 1.22s groan/groan n_ooh3 (0.54s x1.00), 2.21s up/up n_up1 (1.53s x1.02)  | said 3.65s "Ooh! Tommy! You cheeky monkey!"
+OCof 92s joan     pie     wobble | 0.00s ow/mush n_ooh4 (0.45s x0.97)  | said 0.45s "Ooh! Careful, darling!"
+OCof 96s joan     mug     wobble | 0.00s ow/ow n_ooh1 (0.88s x0.96)  | said 
+OCof 104s joan     fling   ko | 0.00s wah/wah n_whee1 (2.05s x0.97), 2.21s up/up n_up1 (1.51s x1.03)  | said 0.00s "Ooh! Put me down, you silly sausage!" 0.51s "Wheeeeee! Oh my goodness!" 4.14s "Ooh! Careful, darling!"
+OCof 108s charli   tap     slap | 0.00s ow/tap w_yelp3 (0.38s x1.06)  | said 0.37s "Tommy! I've got a flight to catch with this " 2.98s "You'd never manage Japan. You'd have to live"
+OCof 111s charli   tap     slap | 0.00s ow/tap w_yelp1 (0.27s x1.10)  | said 
+OCof 119s charli   wallop  ko | 0.00s ow/shriek w_yelp5 (0.64s x1.08), 1.19s groan/groan w_groan2 (1.69s x1.05), 2.21s up/up w_up (1.32s x1.04)  | said 3.46s "TOMMY! I'm telling Mum!"

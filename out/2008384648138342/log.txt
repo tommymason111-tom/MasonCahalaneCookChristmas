@@ -1,0 +1,9 @@
+m1 73s case [[0.9,"push",0.38,"idle","",0,0,""],[1.5,"push",0.98,"idle","",0,0,""],[2,"push",1.48,"idle","",0,0,""],[2.4,"push",1.88,"idle","",0,0,"f:case"]]
+m1 73s case {"took":9.4,"left":[0,0],"shown":0,"after":[["charli","idle",true,"none",false,false]]}
+m1 85s dust [[0.8,"spin",0.28,"idle","",0,0,"f:fluff"],[1.3,"spin",0.78,"idle","",0,0,"f:fluff"],[1.6,"spin",1.08,"idle","",0,0,"f:fluff f:fluff"],[2,"spin",1.48,"idle","",0,1,"l:fluff f:fluff"]]
+m1 85s dust {"took":5.8,"left":[0,0],"shown":0,"after":[["karen","idle",true,"none",false,false]]}
+m1 99s bucket [[1,"sling",0.48,"idle","",0,0,""],[1.4,"sling",0.88,"idle","",0,0,"f:duck"],[1.9,"sling",0.43,"idle","",0,0,"f:duck"],[2.4,"sling",0.93,"idle","",0,1,"l:duck f:mug"]]
+m1 99s bucket {"took":5.7,"left":[0,0],"shown":0,"after":[["paul","idle",true,"none",false,false]]}
+m1 99s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran

@@ -1,0 +1,5 @@
+fvN_pc 54s built
+fvN_pc 77s 0 sandybay picture 34449 turned 38559 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":204,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":311,"textures":221}}
+fvN_pc 114s CRASHED
+fvN_pc 114s FAILED page.waitForFunction: Target crashed 
+fvN_pc 114s no errors
