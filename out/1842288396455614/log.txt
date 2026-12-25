@@ -1,0 +1,15 @@
+tsA6 39s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+tsA6 51s deckA draws 161 triangles 452349
+tsA6 58s deckB draws 350 triangles 740107
+tsA6 60s gdnA draws 253 triangles 561231
+tsA6 62s gdnB draws 188 triangles 489947
+tsA6 64s sideA draws 242 triangles 572313
+tsA6 66s frontA draws 340 triangles 734069
+tsA6 69s frontB draws 352 triangles 730467
+tsA6 71s frontC draws 147 triangles 268190
+tsA6 74s roadA draws 173 triangles 310486
+tsA6 76s roadB draws 312 triangles 728287
+tsA6 77s hedge draws 158 triangles 434729
+tsA6 79s roof draws 332 triangles 728303
+tsA6 79s memory {"geometries":422,"textures":244}
+tsA6 79s PROBLEMS 2 warning sharper: strips could not be checked
