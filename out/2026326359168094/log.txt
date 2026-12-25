@@ -1,0 +1,8 @@
+hpn 13s there [ true, [ [ 'left', false, false ], [ 'right', false, false ] ] ]
+hpn 14s SAYS sharper: strips could not be checked
+hpn 19s quick {"s1":{"stuck":true,"lid":0,"gun":false},"ok":true,"ms":3734,"W":{"open":19,"none":0,"first":true},"gun":true,"word":"TAKE IT"} 6s
+hpn 29s take {"hold":"pistol","main":"right","left":false,"away":null,"ex":"l:- r:-","gun":false,"lid":1.3} 1s
+hpn 35s fire {"fired":1} 0s
+hpn 40s out and in {"a":{"hold":"pistol","main":"right","left":false,"away":null,"ex":"l:- r:-"},"b":{"hold":null,"main":"right","left":false,"away":null,"ex":"l:- r:-"},"W":{"open":24,"none":0,"first":true},"gun":true,"lid":true} 4s
+hpn 48s wheel {"shotgun":["shotgun","right",1],"ak":["ak","right",2],"rpg":["rpg","right",1],"minigun":["minigun","right",10],"raygun":["raygun","right",1],"pistol":["pistol","right",1]} 8s
+hpn 54s PROBLEMS 1 warning sharper: strips could not be checked

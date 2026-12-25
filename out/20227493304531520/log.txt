@@ -1,2 +1,3 @@
 tlti 15s SAYS sharper: strips could not be checked
 tlti 23s in {"at":[2.4108955680410533,true],"size":[1.342,0.69],"word":"CHANNEL","U":["btn-eat:CHANNEL","btn-sprint:🏃 SPRINT","btn-zoom:🔍 ZOOM","btn-grab:THROW","btn-jump:JUMP"],"hooks":["Nan's remote"]}
+tlti 74s {"a":[0,"quiz",true,-1,0,false],"ups":15,"b":[1.6333333333333324,0,1]}
