@@ -1,0 +1,5 @@
+HUM 17s ready [true,true]
+HUM 20s slow OK {"id":"pc-car-3","hold":true,"open":true,"ok":true} SAID ["🔒 Locked. Grab the handle and pull, punch the window, or keep pressing A"]
+HUM 25s tugs OK {"id":"pc-car-2","n":3,"hold":true,"open":true,"ok":true}
+HUM 27s punch OK {"id":"pc-car-2","n":2,"open":true,"ok":true}
+HUM 29s a OK {"id":"pc-car-2","n":3,"open":true,"in":true,"ok":true}
