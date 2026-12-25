@@ -981,7 +981,7 @@ function frame(simDt) {
   if (mode && !G.over) mode.update(dt);
   placeTags();
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
-  room.update && room.update(dt); lit.tick(dt);
+  room.update && room.update(dt); lit.tick(dt, cast, room.floorAt);
   windTick(dt); if (taps) taps.update(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();

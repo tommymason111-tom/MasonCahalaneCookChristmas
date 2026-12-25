@@ -1,6 +1,6 @@
 # Where the light goes in a house: path-traced with Blender's Cycles from the house as it stands (dump.js), for js/lightvol.js.
 #   python bake.py plan <place>                                  works out what's to be lit (work/<place>.plan.npz): the rooms' big flat surfaces, laid out on one picture, and the little boxes of air
-#   python bake.py lit <place> <layer> <samples> <seed> <out>    one go at one lot of lights: sky (the daylight in at the windows), sun (only what it bounces), lamps, glow (fairy lights, tree, fire, telly)
+#   python bake.py lit <place> <layer> <samples> <seed> <out>    one go at one lot of lights: sky (the daylight in at the windows), sun (only what it bounces), lamps, tables (table lamps), glow (fairy lights, tree, fire, telly)
 #   python bake.py look <place> <layer,layer> <samples> <out.png> x y z  x y z  [fov]        a plain picture of it, to look at
 import sys, os, json, math, time; import bpy, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from house import *
 T0 = time.time(); say = lambda *a: print(f'[{time.time() - T0:6.1f}]', *a, flush=True); WHAT, PLACE = sys.argv[1], sys.argv[2]; H = PLACES[PLACE]; g2b = lambda v: np.stack([v[..., 0], -v[..., 2], v[..., 1]], -1)
@@ -93,17 +93,27 @@ def build(layers):
     if 'lamps' in layers:
         for L in LIGHTS(m):
             if L['lot'] == 'lamps': point(L['p'], L['c'], L['w'], L['r'])
-    if 'glow' in layers:
-        for L in LIGHTS(m):
-            if L['lot'] == 'glow': point(L['p'], L['c'], L['w'], L['r'])
+    for lot in ('tables', 'glow'):
+        if lot in layers:
+            for L in LIGHTS(m):
+                if L['lot'] == lot: point(L['p'], L['c'], L['w'], L['r'])
     say('lit by', layers, len(bpy.data.lights)); return bpy, S, ob, m
 def LIGHTS(m):
     """every light there is indoors: where, what colour, how bright (watts), how big, and which lot it's in"""
-    x0, x1, y0, y1, z0, z1 = H['box']; o = []; own = json.load(open(f'{WORK}/{PLACE}.lights.json')) if os.path.exists(f'{WORK}/{PLACE}.lights.json') else {}
+    x0, x1, y0, y1, z0, z1 = H['box']; o = []; own = {str(k): v for k, v in H.get('lights', {}).items()}
     for i, l in enumerate(m['lights']):
         p = l['p']
         if not (x0 < p[0] < x1 and z0 < p[2] < z1): continue
-        t = own.get(str(i), {}); o.append(dict(p=t.get('p', p), c=t.get('c', l['c']), w=t.get('w', l['i'] * 9.0), r=t.get('r', 0.05), lot=t.get('lot', 'glow' if l['flicker'] else 'lamps')))
+        t = own.get(str(i), {})
+        if 'line' in t:
+            a, b, n = t['line']
+            for k in range(n): o.append(dict(p=[a[j] + (b[j] - a[j]) * k / (n - 1) for j in range(3)], c=l['c'], w=l['i'] * 9.0 / n, r=t['r'], lot='lamps'))
+            continue
+        o.append(dict(p=t.get('p', p), c=t.get('c', l['c']), w=t.get('w', l['i'] * 9.0), r=t.get('r', 0.05), lot=t.get('lot', 'glow' if l['flicker'] else 'lamps')))
+    at = np.array([l['p'] for l in m['lights']]); own2 = own.get('tables', {})      # (the lamps on tables and by beds: the game's never had light from them, only the glow of the bulb)
+    for i, l in enumerate(m['lamps']):
+        p = l['p']
+        if x0 < p[0] < x1 and z0 < p[2] < z1 and p[1] < 2.15 and l['s'] >= 0.02 and np.linalg.norm(at - p, axis=1).min() > 0.6: o.append(dict(p=p, c=l['c'], w=own2.get(str(i), 7.0), r=l['s'], lot='tables'))
     for x, y, z, s, r, g, b, fairy in m['bulbs']:
         if x0 < x < x1 and z0 < z < z1 and y < 2.7: o.append(dict(p=[x, y, z], c=[r, g, b], w=0.32 * (s / 0.013) ** 2 if s < 0.03 else 0.6, r=max(0.004, s), lot='glow'))
     return o

@@ -12,7 +12,7 @@
 //   use(scene, room)      this is the house on show; put(seconds): the light's faded up when it's come
 //   forget()              the house is being put away
 import * as THREE from 'three'; import './levels/outsun.js';      // (outsun.js first: its own change to the same code is underneath this one)
-import { fetch } from './line.js'; import { LIGHT } from './lightpacks.js';
+import { fetch } from './line.js'; import { LIGHT } from './lightpacks.js'; import * as feet from './lightfeet.js';
 export const OFF = (() => { try { return new URLSearchParams(location.search).get('lit') === '0'; } catch (e) { return false; } })();
 
 // ---------------------------------------------------------------- in the shaders
@@ -42,12 +42,12 @@ if ( xmA.w > 0.0 ) { mat3 xmT = transpose( mat3( viewMatrix ) ); vec3 xmN = xmT 
       s = vec4( p, 1.0 ); } else s.rgb *= xmC.x;
     s *= xmA.w; xmHere = s.a; xmLight = s.rgb; xmSun = xmSun || xmHere < 0.99; } }
 #endif`);
-// (the lamps near you: only where there's none of this light)
-C.lights_fragment_begin = C.lights_fragment_begin.replace(/(#if \( NUM_POINT_LIGHTS > 0 \) && defined\( RE_Direct \))([\s\S]*?#pragma unroll_loop_end)(\s*#endif)/, (m, a, b, c) => `${a}\n\tif ( xmHere < 0.99 ) {${b}\n\treflectedLight.directDiffuse *= 1.0 - xmHere; reflectedLight.directSpecular *= 1.0 - xmHere; }${c}`)
+// (the lamps near you: only where there's none of this light, but shiny things still catch the glint of them)
+C.lights_fragment_begin = C.lights_fragment_begin.replace(/(#if \( NUM_POINT_LIGHTS > 0 \) && defined\( RE_Direct \))([\s\S]*?#pragma unroll_loop_end)(\s*#endif)/, (m, a, b, c) => `${a}\n\t#if defined( PHONG ) || defined( STANDARD )\n\t{\n\t#else\n\tif ( xmHere < 0.99 ) {\n\t#endif${b}\n\treflectedLight.directDiffuse *= 1.0 - xmHere; }${c}`)
   // (nor the sun, where it never gets to: that's sixteen looks at its shadow picture saved for nearly every dot indoors)
   .replace(/(#if \( NUM_DIR_LIGHTS > 0 \) && defined\( RE_Direct \))([\s\S]*?#pragma unroll_loop_end)(\s*#endif)/, (m, a, b, c) => `${a}\n\tif ( xmSun ) {${b}\n\t}${c}`)
   .replace(/#if defined\( RE_IndirectSpecular \)\s*vec3 radiance/, (m) => `#if defined( RE_IndirectDiffuse )\n\tirradiance = irradiance * ( 1.0 - xmHere ) + xmLight;\n#endif\n${m}`);
-if (C.lights_fragment_begin.split('xmHere').length < 9 || !C.lights_fragment_begin.includes('if ( xmSun )')) console.warn('lightvol: the lighting code has changed');
+if (C.lights_fragment_begin.split('xmHere').length < 7 || !C.lights_fragment_begin.includes('if ( xmSun )')) console.warn('lightvol: the lighting code has changed');
 
 // ---------------------------------------------------------------- on the chip. (The two pictures stay in two places of their own that three.js never gets as far as, so nothing's
 // handed over again for each thing that's drawn: each shader's told where they are the first time it's used, and again only when something about them changes)
@@ -75,10 +75,10 @@ function block({ j, boxes, there }) { const [nx, ny, nz] = j.n, { cols } = j.vol
 // put on the chip (step: a breath between the big bits), then faded up
 export async function use(scene, room, { step = null, fade = 0 } = {}) { const f = F; if (OFF || !f || !S.r) return false; let d; try { d = await f.in; } catch (e) { return false; } if (F !== f || f.used) return false; f.used = true; const { j } = d; if (step) await step();
   const pic = new THREE.Texture(d.pic); pic.colorSpace = THREE.SRGBColorSpace; pic.flipY = false; pic.generateMipmaps = false; pic.minFilter = pic.magFilter = THREE.LinearFilter; pic.needsUpdate = true; pic.userData.keep = true; S.r.initTexture(pic); d.pic.close && d.pic.close(); if (step) await step(); const vol = block(d); if (step) await step(); S.r.initTexture(vol); vol.image.data = null; if (F !== f) { pic.dispose(); vol.dispose(); return false; }
-  drop(); S.pic = pic; S.vol = vol; bind(pic, vol); const b = j.box; S.A.set([b[0], b[2], b[4]]); S.B.set([1 / (b[1] - b[0]), 1 / (b[3] - b[2]), 1 / (b[5] - b[4]), j.n[1]]); S.C.set([j.vol.k, j.pic.k, j.push ?? 0.05, j.relief ?? 1]); S.info = j; S.scene = scene; S.want = 1; S.fade = fade; S.amount = fade ? 0 : 1; S.on = false; changed(); return true; }
-export function tick(dt) { if (S.amount === S.want) return; S.amount = S.fade ? Math.min(S.want, S.amount + dt / S.fade) : S.want; if (S.on) changed(); }
+  drop(); S.pic = pic; S.vol = vol; bind(pic, vol); const b = j.box; S.A.set([b[0], b[2], b[4]]); S.B.set([1 / (b[1] - b[0]), 1 / (b[3] - b[2]), 1 / (b[5] - b[4]), j.n[1]]); S.C.set([j.vol.k, j.pic.k, j.push ?? 0.05, j.relief ?? 1]); S.info = j; S.scene = scene; S.want = 1; S.fade = fade; S.amount = fade ? 0 : 1; S.on = false; changed(); feet.ready(scene); return true; }
+export function tick(dt, people, floorAt) { if (S.scene && people) feet.update(S.scene, people, floorAt, S.amount); if (S.amount === S.want) return; S.amount = S.fade ? Math.min(S.want, S.amount + dt / S.fade) : S.want; if (S.on) changed(); }
 function drop() { if (S.pic) { bind(null, null); S.pic.dispose(); S.vol.dispose(); S.pic = S.vol = null; } }
-export function forget() { S.scene = null; S.amount = S.want = 0; S.on = false; if (S.r) { changed(); drop(); } F = null; }
+export function forget() { feet.forget(); S.scene = null; S.amount = S.want = 0; S.on = false; if (S.r) { changed(); drop(); } F = null; }
 export const now = () => S;
 // ---------------------------------------------------------------- where each flat thing is on the light pictures. Told by where it is and which way it faces, not by whose it is, so a wall
 // that's been moved since the light was worked out just goes without (it's lit from the boxes). A pair of small numbers a corner: nought is 'not on them'

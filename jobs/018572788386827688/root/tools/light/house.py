@@ -2,7 +2,8 @@
 import gzip, json, glob, os, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = HERE + '/work'
 # how each house is measured up: the block of little boxes of light (cell: how big; box: what it covers), the light pictures (dot: metres to a dot; least: the smallest patch that has one, in square metres)
-PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12, dot=0.02, least=0.10, eave=2.46, mix=dict(sky=3.0, sun=1.0, lamps=3.0, glow=3.0),
+PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12, dot=0.02, least=0.10, eave=2.46, mix=dict(sky=1.6, sun=1.0, lamps=[2.1, 1.9, 1.6], tables=3.0, glow=3.0), lights={14: dict(r=0.16), 6: dict(line=[(-3.45, 2.3, -8.8), (-2.39, 2.3, -8.8), 6], r=0.03), 12: dict(line=[(-6.6, 2.3, -8.21), (-6.11, 2.3, -8.21), 4], r=0.03), 7: dict(p=(-0.51, 2.27, -9.57), r=0.08), 11: dict(p=(3.06, 2.27, -1.32), r=0.08)},
+    # (lights: what's different about one of the house's own lamps: the chandelier's five bulbs are one light here, so it's as big as the five of them; the tubes in the kitchen and the utility room are lit all along; the round ones are up at the ceiling where they are)
     # (milk: roofs that let the daylight through without being clear. ways: where it comes in besides the windows the house has a list of: a corner, two edges, which way in)
     milk=[(-8.6, -4.2, 2.2, 3.3, -14.4, -9.3)], ways=[((-8.51, 3.25, -14.26), (4.24, 0, 0), (0, 0, 4.83)), ((-8.45, 1.75, -14.1), (0, 0, 4.6), (0, 0.6, 0))])}
 CUT, BASIC, CLEAR, TWO, HOLE = 1, 2, 4, 8, 16
