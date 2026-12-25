@@ -1,0 +1,12 @@
+Ffling 42s visit 1: picked to in 19.4 s
+Ffling 45s visit 1: click to first picture 36 ms
+Ffling 45s v1 0 first 3s: 108 pictures, gap middle 29.0 1in20 57 worst 197; own middle 2.9 1in20 11.6 worst 65; between middle 23.9 1in20 52
+Ffling 45s v1 1 start: 119 pictures, gap middle 26.4 1in20 48 worst 164; own middle 1.4 1in20 7.6 worst 13; between middle 23.5 1in20 47
+Ffling 45s v1 2 who: 104 pictures, gap middle 27.2 1in20 80 worst 142; own middle 1.6 1in20 7.1 worst 12; between middle 25.3 1in20 79
+Ffling 45s v1 3 house: 72 pictures, gap middle 42.0 1in20 95 worst 205; own middle 1.8 1in20 11.2 worst 13; between middle 40.3 1in20 93
+Ffling 45s v1 4 what: 91 pictures, gap middle 27.9 1in20 83 worst 186; own middle 1.5 1in20 7.4 worst 83; between middle 26.0 1in20 80
+Ffling 45s v1 5 lights: 533 pictures, gap middle 27.0 1in20 83 worst 189; own middle 1.2 1in20 6.5 worst 110; between middle 24.7 1in20 78
+Ffling 45s v1 6 in: 28 pictures, gap middle 77.7 1in20 154 worst 158; own middle 37.8 1in20 65.8 worst 73; between middle 40.0 1in20 101
+Ffling 45s longest: 205(9) warmup>warmup +11.2, 197(65) vr-session>hall-all +0.0, 189(110) rehearsed>vr-frame +35.9, 186(2) warm-tex>warm-geo +16.6, 169(4) in-lisa>in-lisa +26.7, 164(4) hall-all>hall-all +5.1, 150(2) warm-tex>warm-geo +25.3, 146(1) ready>ready +31.5, 142(7) photos>photos +8.3, 141(7) warm-geo>warm-frame +16.8, 133(4) level>level +18.2, 124(2) walls>sent +34.0, 123(13) warmup>warmup +11.1, 123(1) warmup>warmup +10.8, 117(1) photos>photos +9.2, 109(1) warmup>warmup +22.6, 108(0) warm-frame>warm-frame +16.9, 107(1) warm-geo>warm-geo +25.9, 104(52) sent>sent +34.2, 104(3) photos>photos +8.8, 103(1) warmup>warmup +23.0, 103(16) sent>sent +35.5
+Ffling 45s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
