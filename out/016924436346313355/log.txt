@@ -14,3 +14,11 @@ nav_s 91s ok DRIVE to Nan's house from -462,-227 keeping left: 961 m in 93 s, lo
 nav_s 97s ok DRIVE to Nan's house from -114,375: 481 m in 42 s, longest stood still 0.2 s, stopped at 3.1,11.4
 nav_s 102s ok DRIVE to Nan's house from 256,154 keeping left: 346 m in 34 s, longest stood still 0.2 s, stopped at -2.4,11.7
 nav_s 108s ok DRIVE to Nan's house from -283,48: 339 m in 34 s, longest stood still 0.4 s, stopped at 3.2,11.5
+nav_s 119s ok DRIVE to Nan's house from 115,370 keeping left: 655 m in 63 s, longest stood still 0.3 s, stopped at -1.7,11.8
+nav_s 126s ok DRIVE to Clubhouse from -550,220: 450 m in 44 s, longest stood still 0.2 s, stopped at -255.6,42.2
+nav_s 139s ok DRIVE to Clubhouse from 326,473 keeping left: 954 m in 86 s, longest stood still 0.2 s, stopped at -256.0,41.7
+nav_s 143s ok DRIVE to Clubhouse from 11,-61: 380 m in 37 s, longest stood still 0.2 s, stopped at -251.1,42.1
+nav_s 151s ok DRIVE to Clubhouse from -462,-227 keeping left: 649 m in 60 s, longest stood still 0.2 s, stopped at -256.8,41.8
+nav_s 160s ok DRIVE to Clubhouse from -114,375: 536 m in 53 s, longest stood still 0.2 s, stopped at -256.5,42.2
+nav_s 170s ok DRIVE to Clubhouse from 256,154 keeping left: 659 m in 63 s, longest stood still 0.4 s, stopped at -250.7,42.7
+nav_s 181s ok DRIVE to Clubhouse from 115,370: 713 m in 68 s, longest stood still 0.2 s, stopped at -256.0,42.1
