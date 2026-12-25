@@ -40,7 +40,7 @@ export default class SunHero {
   add(n) { this.E = clamp(this.E + n, 0, FULL); }
 
   update(dt) {
-    const H = this.H, S = this.S; this.charge(dt); if (!this.flat || this.F.held) this.F.update(dt); else { this.F.on = false; this.F.update(dt); } if (!this.flat) this.X.update(dt, this.F); const A = this.F.on && !this.F.hover, Q = this.charging ? 'sky' : this.beaming ? 'palm' : null; S.arms.want(A && this.F.two ? 'fist' : A ? null : Q, A ? 'fist' : Q); if (!H.xr) for (const h of H.hands) if (S.arms.k[h.i] > 0.5) S.arms.palm(h.i, h.palm); this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
+    const H = this.H, S = this.S; this.charge(dt); this.F.no = this.flat; this.F.update(dt); if (!this.flat) this.X.update(dt, this.F); const A = this.F.on && !this.F.hover, Q = this.charging ? 'sky' : this.beaming ? 'palm' : null; S.arms.want(A && this.F.two ? 'fist' : A ? null : Q, A ? 'fist' : Q); if (!H.xr) for (const h of H.hands) if (S.arms.k[h.i] > 0.5) S.arms.palm(h.i, h.palm); this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
   // ---------------------------------------------------------------- filling up, and running out
   charge(dt) {
     const H = this.H, S = this.S, xr = H.xr, [l, r] = H.hands, out = this.T.out(H.body.pos.x, H.body.pos.z); let on = this.btn.charge; if (xr) on = [l, r].every(h => h.here && !h.full && !h.trigger && !h.grip && !this.X.busy && h.dir.y > 0.55 && h.out > 0.35);
@@ -71,7 +71,8 @@ export default class SunHero {
   bloom(p, n, k = 1, who = null) {
     const S = this.S, H = this.H; (this.flash || (this.flash = [])).push({ p: p.clone(), t: 0, k }); S.snd.bloom(); S.B.ring(p, n, { r0: 0.2, r1: 2.6 * k, life: 0.7, wide: 0.22, a: 0.55 }); for (let i = 0; i < 14; i++) { _v.set(n.x + rnd(-1, 1), n.y + rnd(-0.2, 1.2), n.z + rnd(-1, 1)).multiplyScalar(rnd(1, 3.4) * k); STAR.s0 = rnd(0.06, 0.14); STAR.life = rnd(0.6, 1.3); S.B.puff(p, _v, STAR); }
     for (const c of S.people(p, 2.8 * k)) { if (c.id === 'jimmy' || c.down) continue; if (this.T.shades(c)) { if (c === who) S.hop(c, p); H.say('shades', { who: c, pos: p }); } }
-    if (n.y > 0.5) { this.T.flowers(p, Math.round(9 * k), 1.3 * k); if (Math.random() < 0.6) this.T.sunflower(p); } if (S.targets) for (const c of S.targets) if (c.live && c.top.distanceTo(p) < 1.5 * k) c.warm(1, true); for (const c of S.candles()) if (c.top.distanceTo(p) < 3 && c.light()) S.B.sparks(c.top, UP, 4); const its = H.g.items ? H.g.items.items : []; for (const it of its) if (!it.dead && !it.heldBy && it.pos.distanceToSquared(p) < 1) { S.hot.set(it, 1); S.brown(it, 1); } }
+    _b.copy(p).addScaledVector(n, 0.5); const fy = this.T.ground(_b.x, _b.z); if (p.y - fy < 2.6) { _b.y = fy; this.T.flowers(_b, Math.round(9 * k), 1.3 * k); if (Math.random() < 0.6) this.T.sunflower(_b); }      // (it hit a hedge, or somebody: they come up at the foot of it)
+    if (S.targets) for (const c of S.targets) if (c.live && c.top.distanceTo(p) < 1.5 * k) c.warm(1, true); for (const c of S.candles()) if (c.top.distanceTo(p) < 3 && c.light()) S.B.sparks(c.top, UP, 4); const its = H.g.items ? H.g.items.items : []; for (const it of its) if (!it.dead && !it.heldBy && it.pos.distanceToSquared(p) < 1) { S.hot.set(it, 1); S.brown(it, 1); } }
   fade(dt) { const L = this.flash; if (!L) return; for (let i = L.length - 1; i >= 0; i--) { const f = L[i]; f.t += dt; const u = f.t / 0.55; if (u >= 1) { L.splice(i, 1); continue; } this.S.B.glow(f.p, (0.5 + 1.1 * Math.sqrt(u)) * f.k, SUN, (1 - u) ** 1.6); } }
 
   // ---------------------------------------------------------------- the slide
