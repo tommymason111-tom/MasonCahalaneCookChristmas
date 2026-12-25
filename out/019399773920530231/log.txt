@@ -1,0 +1,20 @@
+pq_yes1 35s 1: picture middle 0.8 1in20 2.3 worst 7.1; step worst 7.1; touching most 28 + rubbing 56
+pq_yes1 35s 2: picture middle 0.9 1in20 2.1 worst 4.2; step worst 3.3; touching most 29 + rubbing 58
+pq_yes1 35s 3: picture middle 0.8 1in20 1.7 worst 5; step worst 4.9; touching most 27 + rubbing 54
+pq_yes1 35s   1: 7.1 = near 0.1 touch 0.4 (boxes 30, 0.4) solve 0.2 (183 sums x16) move 0.0; dyn 33 at 197
+pq_yes1 35s   3: 4.9 = near 0.1 touch 0.2 (boxes 47, 0.2) solve 4.5 (213 sums x16) move 0.0; dyn 33 at 681
+pq_yes1 35s   1: 4.8 = near 0.0 touch 0.1 (boxes 53, 0.0) solve 4.6 (165 sums x16) move 0.0; dyn 33 at 63
+pq_yes1 35s   1: 4.7 = near 0.0 touch 3.4 (boxes 58, 3.4) solve 0.2 (234 sums x16) move 0.0; dyn 33 at 34
+pq_yes1 35s   1: 3.3 = near 0.0 touch 0.1 (boxes 21, 0.0) solve 3.1 (159 sums x16) move 0.0; dyn 33 at 42
+pq_yes1 35s   1: 3.3 = near 0.0 touch 0.1 (boxes 27, 0.1) solve 0.1 (168 sums x16) move 0.0; dyn 33 at 136
+pq_yes1 35s   2: 3.3 = near 0.1 touch 0.8 (boxes 79, 0.5) solve 2.1 (201 sums x16) move 0.0; dyn 33 at 301
+pq_yes1 35s   1: 2.8 = near 0.0 touch 0.4 (boxes 52, 0.2) solve 2.1 (168 sums x16) move 0.0; dyn 33 at 77
+pq_yes1 35s   2: 2.6 = near 0.3 touch 0.3 (boxes 50, 0.2) solve 0.6 (192 sums x16) move 0.1; dyn 33 at 231
+pq_yes1 35s   2: 2.4 = near 0.0 touch 0.3 (boxes 50, 0.3) solve 1.7 (210 sums x16) move 0.0; dyn 33 at 229
+pq_yes1 35s   1: 2.4 = near 0.2 touch 0.3 (boxes 50, 0.3) solve 0.2 (171 sums x16) move 0.1; dyn 33 at 56
+pq_yes1 35s   1: 2.0 = near 1.3 touch 0.3 (boxes 47, 0.2) solve 0.3 (168 sums x16) move 0.1; dyn 33 at 69
+pq_yes1 35s   2: 2.0 = near 0.2 touch 0.4 (boxes 44, 0.3) solve 0.7 (216 sums x16) move 0.1; dyn 33 at 228
+pq_yes1 35s   2: 1.9 = near 0.0 touch 0.3 (boxes 50, 0.2) solve 0.7 (165 sums x16) move 0.1; dyn 33 at 236
+pq_yes1 35s ALL: picture middle 0.8 1in20 2 1in100 3.4 worst 7.1; over 5 ms 2, over 10 ms 0 of 549; physics in all 545 ms, steps 686
+pq_yes1 35s joints apart at most 0.109 m, under the floor 0.000 m, fastest 10.8 m/s, all up after 0 s: yes
+pq_yes1 35s no errors
