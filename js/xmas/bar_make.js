@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { SPOT, NAMES, FRIDGE, SET } from './bar_spots.js';
 import { fingerTip } from '../player.js';
+import { typeOf } from './bar_set.js';
 
 const V3 = THREE.Vector3, v3 = () => new V3(), clamp = (x, a, b) => (x < a ? a : x > b ? b : x), UP = new V3(0, 1, 0), DOWN = new V3(0, -1, 0), at3 = (s) => new V3(...(Array.isArray(s) ? s : SPOT[s]));
 const _a = v3(), _b = v3(), _c = v3(), _x = v3(), _y = v3(), _z = v3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4();
@@ -144,7 +145,7 @@ export class Make {
     const b = SPOT.steamer; S.forEach((s, i) => { const u = (this.t * 0.7 + i / 4) % 1; s.visible = true; s.position.set(b[0] + Math.sin(i * 2.1 + this.t) * 0.015, b[1] + 0.12 + u * 0.17, b[2] + Math.cos(i * 2.1) * 0.015); s.scale.setScalar(0.05 + u * 0.09); s.material.opacity = Math.sin(Math.PI * u) * 0.8; }); }
 
   // ---------------------------------------------------------------- THERE YOU ARE
-  serve() { this.serving = true; this.ops = []; const P = this.glass; P.type = 'barDrink_' + (P.v.d.r < 0.008 ? 'stem' : P.v.d.r < 0.0385 ? 'w36' : 'w41'); this.i = this.R.steps.length; this.g.sfx('notify', null, 0.7); this.jobs = this.take(P, { done: true, verb: 'Pick up your ', where: this.hot ? 'on the brown mat' : 'on the black mat' }); const J = this.jobs[0]; P.name = [low(this.R), J.where]; J.text = `There you are: ${/^[aeiou]/i.test(this.R.name) ? 'an' : 'a'} ${low(this.R)}!`; J.where = 'Pick it up: drink it, or give it to somebody.'; J.label = 'PICK IT UP'; this.j = 0; this.begin(); }
+  serve() { this.serving = true; this.ops = []; const P = this.glass; P.type = typeOf(P).replace('bar_', 'barDrink_'); this.i = this.R.steps.length; this.g.sfx('notify', null, 0.7); this.jobs = this.take(P, { done: true, verb: 'Pick up your ', where: this.hot ? 'on the brown mat' : 'on the black mat' }); const J = this.jobs[0]; P.name = [low(this.R), J.where]; J.text = `There you are: ${/^[aeiou]/i.test(this.R.name) ? 'an' : 'a'} ${low(this.R)}!`; J.where = 'Pick it up: drink it, or give it to somebody.'; J.label = 'PICK IT UP'; this.j = 0; this.begin(); }
   finish() { const P = this.glass, it = P.it; this.over = true; this.pour(null); it.stick = false; if (this.vr && this.bar.H) this.bar.H.yours(it); it.remoteOwner = null; it.shelf = false; it.onPlace = null; it.def && (it.bitesLeft = 99); this.bar.made(this, P); this.clean(); }
   // everything back where it lives (why: said to you)
   quit(why) { if (this.over) return; this.over = true; if (this.glass) { this.kit.free(this.glass); this.glass.v.dispose(); this.kit.flying = this.kit.flying.filter(f => f.P !== this.glass); } this.clean(); this.bar.stopped(why); }
