@@ -1,0 +1,3 @@
+c1.1 16s in {"little":[true,0,98,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":160}
+c1.1 40s h x_cover draws 308 triangles 1087694 mid 312,1109700 {"walls":630,"near":48,"from":36,"asked":165,"hid":16,"ready":true}
+c1.1 40s v x_cover draws 132 triangles 485545 
