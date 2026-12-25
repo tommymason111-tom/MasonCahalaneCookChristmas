@@ -77,7 +77,7 @@ export class Raid {
     const H = this.H, e = H.eye, a0 = Math.atan2(H.look.x, H.look.z), f = H.body.floor(e.x, e.z); for (let i = 0; i < 40; i++) { const k = i / 40, a = a0 + (Math.random() - 0.5) * 2 * (wide + k * k * 2.4), d = rnd(d0, d1 + k * 5), x = e.x + Math.sin(a) * d, z = e.z + Math.cos(a) * d; if (!this.open(x, z)) continue; const y = H.body.floor(x, z); if (i < 22 && (Math.abs(y - f) > 1.5 || H.body.ray(_a.copy(e), _b.set(x - e.x, y + 1.3 - e.y, z - e.z).normalize(), d - 0.8, HIT))) continue; o.set(x, y, z); return true; }
     return false; }
   // (the very first: out on the lawn)
-  lawn(o) { const L = this.H.g.room.lawn, e = this.H.eye; if (!L || e.x < L.x0 - 9 || e.x > L.x1 + 9 || e.z < L.z0 - 9 || e.z > L.z1 + 9) return false; let bs = 1e9; for (let i = 0; i < 40; i++) { const x = rnd(L.x0 + 0.8, L.x1 - 0.8), z = rnd(L.z0 + 0.8, L.z1 - 0.8), d = Math.hypot(x - e.x, z - e.z), c = ((x - e.x) * this.H.look.x + (z - e.z) * this.H.look.z) / (d || 1), s = Math.abs(d - 6) - c * 4; if (d < 3.5 || s >= bs || !this.open(x, z)) continue; bs = s; o.set(x, this.H.body.floor(x, z), z); } return bs < 1e9; }
+  lawn(o) { const L = this.H.g.room.lawn, e = this.H.eye; if (!L || e.x < L.x0 - 9 || e.x > L.x1 + 9 || e.z < L.z0 - 9 || e.z > L.z1 + 9) return false; let bs = 1e9; for (let i = 0; i < 40; i++) { const x = rnd(L.x0 + 0.8, L.x1 - 0.8), z = rnd(L.z0 + 0.8, L.z1 - 0.8), d = Math.hypot(x - e.x, z - e.z), c = ((x - e.x) * this.H.look.x + (z - e.z) * this.H.look.z) / (d || 1), s = Math.abs(d - 6) - c * 4; if (d < 3.2 || s >= bs || !this.open(x, z)) continue; bs = s; o.set(x, this.H.body.floor(x, z), z); } return bs < 1e9; }
 
   // ---------------------------------------------------------------- here they come
   begin() {
@@ -85,7 +85,8 @@ export class Raid {
     const first = !this.met; this.wave++; this.fighting = true; this.v++; const lot = first ? ['walker'] : LOTS[Math.min(this.wave, LOTS.length) - 1].slice(this.easy > 1 && this.wave > 2 ? 1 : 0); this.due.length = 0; let t = 0.1; for (const k of lot) { this.due.push({ k, t, easy: first || this.wave === 1 }); t += rnd(1.3, 2.4); }
     if (this.H.o.hud && this.H.o.hud.toast) this.H.o.hud.toast(lot.includes('big') ? `Clatterjacks! ${lot.length} of them, and one's a Thumpjack` : lot.length > 1 ? `Clatterjacks! ${lot.length} of them` : 'A Clatterjack! It\'s after you', 2.6); this.H.say('raid.come'); }
   arrive(q) {
-    const H = this.H, fly = q.k === 'flyer', o = _p, ok = (q.easy && !this.met && this.lawn(o)) || this.spot(this.up ? 9 : 6.5, 11, o); if (!ok) { q.t = 1.5; if ((q.n = (q.n || 0) + 1) > 6) this.due.splice(this.due.indexOf(q), 1); return; }
+    // (nowhere to land just there? A bit nearer or a bit further off next time, and it keeps on till it's down: none of them's ever lost)
+    const H = this.H, fly = q.k === 'flyer', o = _p, n = q.n || 0, ok = (q.easy && !this.met && this.lawn(o)) || this.spot(Math.max(this.up ? 6 : 3.6, (this.up ? 9 : 6.5) - n * 0.6), Math.min(22, 11 + n * 1.5), o); if (!ok) { q.t = 0.8; q.n = n + 1; return; }
     const f = this.F.spawn(q.k, o.x, o.z, Math.atan2(H.eye.x - o.x, H.eye.z - o.z)); if (!f) { q.t = 3; return; } this.due.splice(this.due.indexOf(q), 1); const M = this.add(new this.Mind(this, f, q.k, q.easy));
     // (down out of the sky; or, now and then, over the fence from further off)
     if (!fly && !q.easy && Math.random() < 0.4 && !this.up) { for (let i = 0; i < 12; i++) { const a = Math.atan2(o.x - H.eye.x, o.z - H.eye.z) + rnd(-0.5, 0.5), d = rnd(16, 24), x = H.eye.x + Math.sin(a) * d, z = H.eye.z + Math.cos(a) * d; if (!this.open(x, z)) continue; f.pos.set(x, H.body.floor(x, z), z); if (M.leap(o)) { this.din('spot', f.pos, 1); return; } } }
