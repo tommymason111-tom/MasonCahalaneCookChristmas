@@ -1,0 +1,5 @@
+import fs from 'fs'; const src = fs.readFileSync(process.argv[2], 'utf8'); const a = src.indexOf('const TUNES'), b = src.indexOf('// (somebody'); const { SCORE, CHORD } = new Function(src.slice(a, b) + '; return { SCORE, CHORD }')();
+const nm = (m) => 'C C# D Eb E F F# G Ab A Bb B'.split(' ')[m % 12];
+for (const T of SCORE) { const last = T.at.length, clash = []; let chEnd = T.ch.length, undef = 0; for (let i = T.pick; i < T.len; i++) if (!T.ch[i]) undef++;
+  T.at.forEach((n, i) => { if (!n || !n[0] || !T.ch[i]) return; const p = (i - T.pick) % T.bar, pcs = T.ch[i].c.map(x => x % 12), on = pcs.includes(n[0] % 12); const strong = T.bar === 6 ? p === 0 : p === 0 || p === 4; if (!on && strong && n[1] >= 1) clash.push(`half ${i} ${nm(n[0])} over ${Object.keys(CHORD).find(k => CHORD[k] === T.ch[i].c)}`); });
+  console.log(T.name, 'half beats', T.len, 'chords to', chEnd, 'no chord', undef, 'whole bars', (T.len - T.pick) / T.bar, '| strong beats off the chord:', clash.join('; ') || 'none'); }
