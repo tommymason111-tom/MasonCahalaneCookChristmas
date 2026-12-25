@@ -1,3 +1,0 @@
-PTW 16s console sharper: strips could not be checked
-PTW 47s pictures 8
-PTW 47s PROBLEMS 1 warning sharper: strips could not be checked
