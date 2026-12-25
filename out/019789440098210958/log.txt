@@ -1,1 +1,10 @@
 lt_sandybay_tables_3 0s python there after 0 s, cores 4
+lt_sandybay_tables_3 195s [   2.1] thin 32383 milky 0
+[   2.1] house 545656
+[   2.1] lit by ['tables'] 14
+[  99.1] flat things lit (800, 2048, 3)
+[ 192.7] air lit 192532
+lt_sandybay_tables_3 195s back tables_3_air.npz 3643962
+lt_sandybay_tables_3 195s back tables_3_flat.npz 3227725
+lt_sandybay_tables_3 195s done in 195 s
+lt_sandybay_tables_3 195s no errors
