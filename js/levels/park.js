@@ -23,7 +23,7 @@ import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, gl
 import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
-import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
+import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
 import { waterMaterial } from './outdoor.js';
 import { shade, SUN } from './outsun.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
@@ -158,7 +158,7 @@ export class Park {
   water() { const flat = (W, y, mat, name) => { const n = W.p.length / 2, p = new Float32Array(n * 3), g = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) { p[i * 3] = W.p[i * 2]; p[i * 3 + 1] = y; p[i * 3 + 2] = W.p[i * 2 + 1]; }
       const I = W.i.slice(); for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 2, I[t + 1] * 2, I[t + 2] * 2]; if ((W.p[b] - W.p[a]) * (W.p[c + 1] - W.p[a + 1]) - (W.p[b + 1] - W.p[a + 1]) * (W.p[c] - W.p[a]) > 0) { const q = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = q; } }
       g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setIndex(I); g.computeVertexNormals(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = name; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; this.root.add(m); return m; };
-    this.wet = [flat(MAP.streams, -1.42, waterMaterial({ deep: 0x161f17, shallow: 0x2f3a28, flow: 0.06, scale: 0.7, sun: SUN.toArray(), skyH: [0.10, 0.115, 0.07], skyZ: [0.12, 0.165, 0.2], glint: 0.35 }), 'park: streams'), flat(MAP.sea, -0.92, waterMaterial({ deep: 0x3a4a48, shallow: 0x74807a, flow: 0.12, scale: 0.35, sun: SUN.toArray(), skyH: [0.48, 0.66, 0.86], skyZ: [0.42, 0.66, 1.0], glint: 0.8 }), 'park: sea')]; for (const m of this.wet) m.material.fragmentShader = m.material.fragmentShader.replace('#include <fog_fragment>', PM.haze('0.0003')); }
+    this.wet = [flat(MAP.streams, -1.42, waterMaterial({ deep: 0x161f17, shallow: 0x2f3a28, flow: 0.06, scale: 0.7, sun: SUN.toArray(), skyH: [0.10, 0.115, 0.07], skyZ: [0.12, 0.165, 0.2], glint: 0.35 }), 'park: streams'), flat(MAP.sea, -0.92, waterMaterial({ deep: 0x3a4a48, shallow: 0x74807a, flow: 0.12, scale: 0.35, sun: SUN.toArray(), skyH: [0.48, 0.66, 0.86], skyZ: [0.42, 0.66, 1.0], glint: 0.8 }), 'park: sea')]; for (const m of this.wet) PM.wet(m.material); }
   names() { const L = this.let = lettering(), mat = this.letMat = new THREE.MeshLambertMaterial({ map: L.t }), q = new Quads(), post = [];
     for (const [n, x, z, ry, y = 0] of MAP.signs) { const w = Math.min(1.5, 0.5 + n.length * 0.075); for (const s of [0, Math.PI]) q.add(x + Math.sin(ry + s) * 0.032, y + 0.62, z + Math.cos(ry + s) * 0.032, ry + s, w, 0.24, L.at[n]); for (const s of [-1, 1]) post.push([x + Math.cos(ry) * s * w * 0.36, z - Math.sin(ry) * s * w * 0.36, ry, y]); }
     const m = new THREE.Mesh(q.geo(), mat); m.name = 'park: street names'; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; this.root.add(m); this.nameM = m;
@@ -212,7 +212,7 @@ export class Park {
     // (in view: within about 72 degrees of straight ahead, with its own size and the bit you can turn before the next look allowed for; looking well up or down, all round, but only what's fairly near behind you)
     const C = 0.3, seen = (dx, dz, r) => { const d = Math.hypot(dx, dz); return all ? d < 70 || dx * fx + dz * fz > -0.25 * d : dx * fx + dz * fz > C * d - r * 1.1 - 1.5; }, D = this.dyed; if (D) for (const m of Object.values(D)) m.list.length = 0;
     const homes = (L, lim) => { for (const h of L) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > lim || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;
-      if (d < 62 && LIT(h.id) && !h.d.colours) this.lights(h, d);
+      if (d < 62 + 70 * NIGHT.lamps.value && LIT(h.id) && !h.d.colours) this.lights(h, d);
       h.row = this.row(h.d, h.lv); h.row.list.push(h); h.on = ST.looks; BL.push(h); if (h.lv === 0 && h.d.glass) this.row(h.d, 3).list.push(h); if (d < 22 && h.num !== '?' && plates.length < 24) plates.push(h); } };
     const S = this.seein; const lods = (L, F, far) => { for (const t of L) { const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz); if (t.taken || !seen(dx, dz, 4) || (S && S.take(t, d))) continue; t.lv = d < F[0] + (t.lv === 0 ? LAG : 0) ? 0 : d < F[1] + (t.lv <= 1 ? LAG * 2 : 0) ? 1 : 2; ST.things++; if (t.lv === 2) { far(t, d).list.push(t); continue; } const q = this.lot(t.id, t.lv === 1); if (q) for (const m of q) m.list.push(t); } };
     if (this.farM) this.farSee(seen, x, z); this.forest.update(x, z, seen, this.under && ((u, v) => this.pressed(u, v)));
