@@ -1,0 +1,2 @@
+gd 19s [0,0,[["right after",0,0],"0/0/64/64 true/true/true/true false 515 true true 1029 2304 false false 0/1 false false false 36064 1","0/0/64/64 true/true/true/true true 515 true false 1029 2305 false false 0/1 false false false 36064 1",["right after",0,0]]]
+gd 19s PROBLEMS 1 warning sharper: strips could not be checked
