@@ -1,0 +1,8 @@
+Owk 61s here Hettie Dot* Des* Geoff* of Dot,Des,Geoff,Maureen,Barry
+Owk 61s Dot: walked 149 m in 119.5 s, stood still 40.5 s (longest 9.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 11, put elsewhere 1, not about 0.5 s
+Owk 61s Des: walked 85 m in 120 s, stood still 38.5 s (longest 10), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 10, put elsewhere 0, not about 0 s
+Owk 61s Geoff: walked 140 m in 117 s, stood still 3.5 s (longest 3.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 4, not about 3 s
+Owk 61s Maureen: walked 126 m in 115 s, stood still 15.5 s (longest 4.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 10, put elsewhere 1, not about 5 s
+Owk 61s Barry: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
+Owk 61s worst step 16.6 ms, on 5
+Owk 61s no errors
