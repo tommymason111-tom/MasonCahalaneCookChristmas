@@ -1,0 +1,5 @@
+ro_iphone 21s ok 2 m/s Barry: not hit, car went 2.3 m; worst 23 ms; said ["Merry Christmas! Mind the bumps!","I was mid-STEP!"]
+ro_iphone 21s ok 6 m/s Barry: hit at 5.4/3.7, 0.7 m up, 6.5 m along, deepest in the car 0.00, up again after 4.8 s, car went 12.5 m; worst 20 ms; said ["I was mid-STEP!","That's NOT a steeeeep!","up"]
+ro_iphone 21s ok 10 m/s Maureen: hit at 9.0/4.5, 1.1 m up, 11.5 m along, deepest in the car 0.00, up again after 5.4 s, car went 15.0 m; worst 12 ms; said ["Oh! Mind my envelopes!","Special deliveryyyyy!","up"]
+ro_iphone 21s ok 13.4 m/s Barry: hit at 12.3/5.1, 1.3 m up, 18.6 m along, deepest in the car 0.00, up again after 5.5 s, car went 49.8 m; worst 14 ms; said ["I was mid-STEP!","That's NOT a steeeeep!","up"]
+ro_iphone 21s PROBLEMS 1 warning sharper: strips could not be checked
