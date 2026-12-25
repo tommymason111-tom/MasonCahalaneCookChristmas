@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { Smoke, spotMat, trailGeo, trailMat } from './snow_look.js'; import { Hat } from './snow_hat.js'; import { Folk, thing } from './folk.js'; import { More } from './snow_more.js'; import { spot } from './spot.js';
 import { fxBus } from '../../audio.js';
-const V = () => new THREE.Vector3(), _a = V(), _b = V(), clamp = THREE.MathUtils.clamp;
+const V = () => new THREE.Vector3(), _a = V(), _b = V(), _go = V(), clamp = THREE.MathUtils.clamp;
 const FAR = 60, ROW = 2.6, SKIPS = 3, QUICK = 1.3;
 
 // (a deep whoomph you feel as much as hear: a big low drop, the air going out after it, and a bit of a rumble. up: he's just come out, so there's a breath in first)
@@ -49,13 +49,14 @@ export default class Snow {
   // ---------------------------------------------------------------- gone, and there
   vanish(to, h = null, small = false) {
     const H = this.H, B = this.B, from = _a.copy(B.pos), v = _b.copy(B.vel); if (small) { this.smoke.puff(from, 0.62); B.place(to.x, to.y, to.z); B.vel.copy(v); this.smoke.puff(B.pos, 0.6, true); poof(0.45, true); return true; }
-    const from0 = from.clone(); this.smoke.puff(from, 1.12); if (!B.jumpTo(to)) return false; this.smoke.puff(B.pos, 1, true); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = ROW; this.skips = 0; poof(1, this.row % 2 > 0); if (h) H.buzz(h, 0.7, 60); H.did('vanish'); if (H.raid.now) H.raid.now.vanished(B.pos); if (H.folk) { H.folk.along(from0, B.pos); H.folk.hit(B.pos, null, 'kick', 1, { r: 1.25 }); }
+    const from0 = from.clone(); this.smoke.puff(from, 1.12); _go.copy(v); if (!B.jumpTo(to)) return false; if (B.own) { const h = Math.hypot(_go.x, _go.z), k = h > 3.2 ? 3.2 / h : 1; B.vel.set(_go.x * k, clamp(_go.y, -2, 3), _go.z * k); }      // (he comes out of it still going the way he was, a few steps' worth: not stood to attention)
+    this.smoke.puff(B.pos, 1, true); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = ROW; this.skips = 0; poof(1, this.row % 2 > 0); if (h) H.buzz(h, 0.7, 60); H.did('vanish'); if (H.raid.now) H.raid.now.vanished(B.pos); if (H.folk) { H.folk.along(from0, B.pos); H.folk.hit(B.pos, null, 'kick', 1, { r: 1.25 }); }
     // (one, two, three)
     if (this.row === 3) { this.row = 0; this.rowT = 0; const l = Math.hypot(H.look.x, H.look.z) || 1; _a.set(H.eye.x + H.look.x / l * 2.4, H.eye.y + 0.35, H.eye.z + H.look.z / l * 2.4); if (H.g.words) H.g.words.show('HAT TRICK!', _a, '#efeaff', 0.5, 1.8); this.smoke.puff(_a.setY(_a.y - 1), 0.8); poof(0.6, true); for (const q of H.hands) H.buzz(q, 0.8, 120); H.say('combo'); } return true; }
   // on through the air
   jump(down) { if (!down || this.B.grounded || this.B.air === 'walk') return false; return this.skip(); }
   skip() {
-    const H = this.H, B = this.B, P = B.pos; if (B.grounded || B.air === 'walk' || this.skips >= SKIPS) return false; const s = B.steer(V1), l = Math.hypot(H.look.x, H.look.z) || 1; if (s.length() < 0.3) s.set(H.look.x / l, 0, H.look.z / l); s.normalize(); let far = 4.6; _a.set(P.x, P.y + 1.2, P.z); const q = B.ray(_a, s, far + 0.4, HIT); if (q) far = Math.max(0, q.d - 0.5); let up = B.inside ? 0 : 1.5; if (up && B.ray(_a, UP, 2.4, HIT)) up = 0; to.set(P.x + s.x * far, P.y + up, P.z + s.z * far); const t = B.top(to.x, to.z); if (t > to.y) { if (t - to.y < 1.6) to.y = t + 0.05; else { to.x = P.x; to.z = P.z; } } this.skips++; this.vanish(to, null, true); B.mode('swing'); B.vel.set(s.x * 4.2, 3.4, s.z * 4.2); H.did('skip'); return true; }
+    const H = this.H, B = this.B, P = B.pos; if (B.grounded || B.air === 'walk' || this.skips >= SKIPS) return false; const s = B.steer(V1), l = Math.hypot(H.look.x, H.look.z) || 1; if (s.length() < 0.3) s.set(H.look.x / l, 0, H.look.z / l); s.normalize(); let far = 4.6; _a.set(P.x, P.y + 1.2, P.z); const q = B.ray(_a, s, far + 0.4, HIT); if (q) far = Math.max(0, q.d - 0.5); let up = B.inside ? 0 : 1.5; if (up && B.ray(_a, UP, 2.4, HIT)) up = 0; to.set(P.x + s.x * far, P.y + up, P.z + s.z * far); const t = B.top(to.x, to.z); if (t > to.y) { if (t - to.y < 1.6) to.y = t + 0.05; else { to.x = P.x; to.z = P.z; } } this.skips++; const on = Math.min(14, Math.max(4.2, B.vel.x * s.x + B.vel.z * s.z)), rise = Math.max(3.4, Math.min(7, B.vel.y)); this.vanish(to, null, true); B.mode('swing'); B.vel.set(s.x * on, rise, s.z * on); H.did('skip'); return true; }
 
   // ---------------------------------------------------------------- you for them
   swap(c, h) {
