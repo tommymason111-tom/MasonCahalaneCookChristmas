@@ -46,12 +46,14 @@ async function table(pack, m, step) {
   const f = `${pack}_${m}.bin`, r = await fetch('./assets/folk/crowd/' + f + '?v=' + FILES[f], { priority: 'low' }); if (!r.ok) throw new Error('no moves: ' + f); const b = await unzip(await r.blob()), n = new DataView(b).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n + ((4 - (n & 3)) & 3), C = H.bones * 8, A = new Int16Array(H.rows * C), F = new Int16Array(H.rows * 16); await step();
   const back = function* (D, C, at) { const L = new Uint8Array(b, at, D.length), U = new Uint8Array(b, at + D.length, D.length), R = D.length / C; let k = 0; for (let c = 0; c < C; c++) { let p = 0; for (let y = 0; y < R; y++, k++) { const e = L[k] | U[k] << 8; p = p + (e >> 1 ^ -(e & 1)) << 16 >> 16; D[y * C + c] = p; } if (c % 48 === 47) yield; } };
   for (const _ of back(A, C, o)) await step(); for (const _ of back(F, 16, o + A.length * 2)) ; H.A = A; H.F = F; return H; }
+// (each number the way the chip has it, worked out once. small steps: a picture's late if one of them's long)
+let small = null;
 // (all the packs somebody's model has, end to end: the rows at the top are how they're made (bone by bone, stood still) and four for whoever's just been a full one)
 async function tables(packs, m, step) {
   const L = []; for (const p of packs) if (FILES[`${p}_${m}.bin`]) L.push(await table(p, m, step)); if (!L.length) throw new Error('no moves for ' + m); const H = L[0], W = H.bones, rows = 1 + LIVE + L.reduce((n, t) => n + t.rows, 0), moves = {}, half = new Uint16Array(rows * W * 8);
   let y = 1 + LIVE; for (const t of L) { if (t.bones !== W) throw new Error('moves of another shape: ' + m); for (const k in t.moves) moves[k] = { ...t.moves[k], at: t.moves[k].at - t.live + y, name: k }; t.y = y; y += t.rows; }
-  const lut = (x) => HALF(x / 4096); for (let i = 0; i < W; i++) { const o = i * 8, r = H.rest[i]; half.set([HALF(r[0]), HALF(r[1]), HALF(r[2]), HALF(H.H[i]), 0, 0, 0, HALF(1)], o); for (let l = 1; l <= LIVE; l++) half.set([0, 0, 0, HALF(1), 0, 0, 0, HALF(1)], l * W * 8 + o); }
-  const small = new Map(); let n = 0; for (const t of L) { const to = t.y * W * 8; for (let i = 0; i < t.A.length; i++) { const x = t.A[i]; let h = small.get(x); if (h === undefined) small.set(x, h = lut(x)); half[to + i] = h; if (++n % 40000 === 0) await step(); } }
+  for (let i = 0; i < W; i++) { const o = i * 8, r = H.rest[i]; half.set([HALF(r[0]), HALF(r[1]), HALF(r[2]), HALF(H.H[i]), 0, 0, 0, HALF(1)], o); for (let l = 1; l <= LIVE; l++) half.set([0, 0, 0, HALF(1), 0, 0, 0, HALF(1)], l * W * 8 + o); }
+  const S = small || (small = new Int32Array(65536).fill(-1)); let n = 0; for (const t of L) { const to = t.y * W * 8; for (let i = 0; i < t.A.length; i++) { const x = t.A[i], q = x & 65535; let h = S[q]; if (h < 0) S[q] = h = HALF(x / 4096); half[to + i] = h; if (++n % 24000 === 0) await step(); } }
   return { m, W, rows, moves, half, packs: L, rest: H.rest, H: H.H, head: H.head, neck: H.neck, jaw: H.jaw, up: H.up, names: H.names, keep: null, pose: null, F: null };
 }
 // only the big bones, and the fingers, are looked at here (the rest's the chip's own business): kept small
