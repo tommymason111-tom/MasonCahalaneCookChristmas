@@ -191,7 +191,7 @@ export class Traffic {
     for (let i = this.lost.length - 1; i >= 0; i--) { const q = this.lost[i]; if (!q.e.taken) { this.homeAgain(q.e, q.keep); this.lost.splice(i, 1); } }
     for (let i = this.cars.length - 1; i >= 0; i--) { const c = this.cars[i], d = Math.hypot(c.x - h.x, c.z - h.z), un = this.unseen(c.x, c.z); if (c.mode === 'home') { c.homeT -= 0.35; if (un && this.unseen(c.keep.x, c.keep.z)) this.away(c); else if (c.homeT < 0 && c.way) { c.begin('out'); this.count.outs++; } continue; }
       if (d > 235 || un && c.still > 40 || un && d > 150 && this.unseen(c.keep.x, c.keep.z, 60)) { this.away(c); continue; } if (c.mode === 'road' && !c.goal && c.roadT > c.roadFor && c.way && c.q.length > 1 && c.v > 1) { const last = c.q[c.q.length - 1]; if (last.d !== c.way.d) { const R = this.W.route(last.d, c.way.d); if (R && R.length < 9) { c.list = R; c.goal = c.way; this.count.homes++; } else c.roadT = c.roadFor - 25; } } }
-    if (!this.suns.length) for (const c of this.cars) { const T = c.sunT; if (T && T.far && Math.hypot(T.x - h.x, T.z - h.z) < 85) { T.far = false; this.suns.push(T); break; } }
+    if (!this.suns.length) for (const c of this.cars) { const T = c.sunT; if (T && T.far && Math.hypot(T.x - h.x, T.z - h.z) < 60) { T.far = false; this.suns.push(T); break; } }
     if (this.cars.length < this.most && !this.trying && (this.nextT -= 0.35) <= 0) { this.nextT = 0.2; this.add(h); } }
   // another one: somebody's car from round about. Either it's just off out, or (nobody looking) it's been out a while
   add(h) {
