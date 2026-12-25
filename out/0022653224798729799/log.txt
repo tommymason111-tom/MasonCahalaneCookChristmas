@@ -1,2 +1,239 @@
 bt6 8s SAYS sharper: strips could not be checked
 bt6 69s in {"walls":534,"near":110,"from":81,"asked":287,"hid":128,"ready":true} home undefined
+bt6 196s pieces {"made":163,"pieces":2741,"waiting":0,"asked":926} many true
+bt6 196s gardenroom from -6.35,1.62,-15.85 facing 2.56: dots wrong: as now 0, new 4; first picture of it: as now 0, new 2 (0 by themselves); 58 things with some left out, 0 with all of those whole
+bt6 196s lounge from -3.05,1.62,-3.85 facing 4.13: dots wrong: as now 0, new 4; first picture of it: as now 36, new 37 (0 by themselves); 66 things with some left out, 0 with all of those whole
+      3 dots: tewkes bed2 (Mesh, 13908 corners, MeshLambertMaterial own shader)
+         piece 4 of 18 (110 triangles): 3 dots: box 4.67,-0.03,-6.82 to 4.98,2.43,-2.48; behind x=-0.37- y 0.00..2.39 z -6.78..-2.51 of tewkes bed2 joined 0010
+bt6 196s lounge from -3.05,1.62,-3.85 facing 5.70: dots wrong: as now 0, new 8; first picture of it: as now 0, new 8 (0 by themselves); 58 things with some left out, 0 with all of those whole
+      8 dots: tewkes bed2 (Mesh, 13908 corners, MeshLambertMaterial own shader)
+         piece 7 of 18 (502 triangles): 3 dots: box 4.87,0.92,-5.95 to 5.03,2.13,-3.95; behind x=-0.37- y 0.00..2.39 z -6.78..-2.51 of tewkes bed2 joined 0010
+bt6 196s outside, gardenroom: 8 ways
+bt6 196s     as now                     291 draws 813k, 0 pieces asked, 2.67 ms to work out and hand over
+bt6 196s     pieces                     243 draws 431k, 442 pieces asked, 2.80 ms to work out and hand over
+bt6 196s     pieces, roof               243 draws 431k, 437 pieces asked, 3.17 ms to work out and hand over
+bt6 196s     pieces, roof, 110 walls    236 draws 411k, 443 pieces asked, 3.60 ms to work out and hand over
+bt6 196s     pieces, roof, 200 walls    236 draws 411k, 438 pieces asked, 3.03 ms to work out and hand over
+bt6 196s indoors: 8 ways
+bt6 196s     as now                     323 draws 1055k, 0 pieces asked, 4.93 ms to work out and hand over
+bt6 196s     pieces                     272 draws 580k, 580 pieces asked, 4.57 ms to work out and hand over
+bt6 196s     pieces, roof               272 draws 580k, 590 pieces asked, 4.20 ms to work out and hand over
+bt6 196s     pieces, roof, 110 walls    263 draws 561k, 608 pieces asked, 4.30 ms to work out and hand over
+bt6 196s     pieces, roof, 200 walls    262 draws 555k, 592 pieces asked, 4.27 ms to work out and hand over
+bt6 196s from the air: 4 ways
+bt6 196s     as now                     674 draws 2135k, 0 pieces asked, 4.60 ms to work out and hand over
+bt6 196s     pieces                     665 draws 1954k, 542 pieces asked, 4.80 ms to work out and hand over
+bt6 196s     pieces, roof               665 draws 1954k, 535 pieces asked, 5.00 ms to work out and hand over
+bt6 196s     pieces, roof, 110 walls    658 draws 1922k, 534 pieces asked, 4.90 ms to work out and hand over
+bt6 196s     pieces, roof, 200 walls    657 draws 1920k, 566 pieces asked, 4.80 ms to work out and hand over
+bt6 196s outside, garden: 8 ways
+bt6 196s     as now                     294 draws 873k, 0 pieces asked, 2.73 ms to work out and hand over
+bt6 196s     pieces                     245 draws 495k, 443 pieces asked, 3.37 ms to work out and hand over
+bt6 196s     pieces, roof               245 draws 495k, 434 pieces asked, 3.37 ms to work out and hand over
+bt6 196s     pieces, roof, 110 walls    227 draws 438k, 415 pieces asked, 3.67 ms to work out and hand over
+bt6 196s     pieces, roof, 200 walls    227 draws 438k, 417 pieces asked, 3.67 ms to work out and hand over
+bt6 196s roof 0 slopes: ; walls found at 18371.09999999404, pieces ready at 18672.09999999404
+bt6 196s WHAT garden: 168 draws 191k
+      18 draws 31.6k  stood | Lambert things pic bump 
+      10 draws 0.1k  no name | Basic  pic 
+      8 draws 0.3k  no name | Lambert  pic bump rooft
+      6 draws 1.9k  no name | Lambert  pic bump brick
+      6 draws 0.4k  signs | Lambert  pic 
+      6 draws 1.4k  no name | Shader  clear  unshadowed
+      4 draws 0.0k  no name | Lambert  pic bump carpet
+      4 draws 0.1k  no name | Lambert  pic 
+      4 draws 0.0k  no name | Lambert  pic bump render
+      4 draws 1.9k  hero: the trunk | Standard trunk pic 
+      2 draws 23.4k  the plants | Shader the plants pic  unshadowed
+      2 draws 0.0k  no name | Lambert  pic bump frost
+      2 draws 0.0k  no name | Lambert  pic bump astro
+      2 draws 0.0k  no name | Lambert  pic bump pave
+      2 draws 0.0k  no name | Lambert  pic bump grass
+      2 draws 0.1k  no name | Lambert  pic bump board
+      2 draws 0.0k  no name | Lambert  pic bump drive
+      2 draws 0.0k  no name | Lambert  pic bump road
+      2 draws 0.0k  no name | Lambert  pic bump slate
+      2 draws 0.0k  no name | Lambert  pic bump check
+      2 draws 0.2k  no name | Lambert  pic bump metrok
+      2 draws 0.2k  no name | Lambert  pic bump gloss
+      2 draws 0.1k  no name | Lambert  pic bump mosaice
+      2 draws 0.4k  no name | Lambert  pic bump granite
+      2 draws 0.0k  details vc:all | Lambert  
+      2 draws 1.6k  tewkes out-1,0 | Lambert  
+      2 draws 5.6k  tewkes out0,0 | Lambert  
+      2 draws 2.6k  tewkes out1,0 | Lambert  
+      2 draws 0.6k  tewkes ens | Lambert  
+      2 draws 4.3k  tewkes kitchen | Lambert  
+      2 draws 5.7k  tewkes nan | Lambert  
+      2 draws 1.3k  tewkes inner | Lambert  
+      2 draws 2.3k  tewkes bed2 | Lambert  
+      2 draws 0.5k  no name | Lambert  inst pic bump brick
+      2 draws 0.7k  no name | Lambert  inst pic bump rooft
+      2 draws 0.0k  no name | Lambert  
+      2 draws 5.1k  no name | Shader fairy lights inst 
+      2 draws 12.8k  no name | Basic  inst 
+      2 draws 6.9k  the tree | Shader the tree  unshadowed
+      2 draws 7.9k  windy stood | Lambert things pic bump 
+      2 draws 4.0k  the big spruce | Lambert the big spruce pic  unshadowed
+      2 draws 18.1k  l_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 18.1k  r_handMeshNode < Armature | Standard  skin pic bump  unshadowed
+      2 draws 3.8k  no name | Lambert  inst  unshadowed
+      2 draws 4.7k  no name | Lambert  inst 
+      2 draws 2.3k  mover-batch | Lambert things batch pic bump 
+      2 draws 1.7k  birds | Lambert things batch pic bump  unshadowed
+      2 draws 0.0k  details tx:all | Lambert  pic 
+      2 draws 1.0k  food batch | Lambert things inst pic bump  unshadowed
+      2 draws 7.9k  the sky | Shader the sky  unshadowed
+      2 draws 0.2k  under people | Basic  inst clear  unshadowed
+      2 draws 0.1k  no name | Lambert  clear pic 
+      2 draws 0.1k  no name | Basic  clear 
+      2 draws 2.5k  under the tree | Shader under the tree clear  unshadowed
+      2 draws 2.5k  the air | Shader air clear 
+      2 draws 3.4k  stood | Lambert things: glass clear  unshadowed
+      2 draws 0.1k  no name | Lambert things: glass clear 
+      2 draws 0.0k  no name | Sprite  clear pic  unshadowed
+      2 draws 0.1k  headset cards | Basic  clear pic  unshadowed
+bt6 196s WHAT road: 356 draws 535k
+      42 draws 120.3k  stood | Lambert things pic bump 
+      36 draws 0.2k  no name | Lambert  pic 
+      22 draws 3.6k  no name | Lambert  
+      12 draws 2.5k  no name | Lambert  pic bump brick
+      12 draws 0.1k  no name | Basic  pic 
+      8 draws 0.4k  signs | Lambert  pic 
+      8 draws 0.3k  no name | Lambert  pic bump rooft
+      6 draws 0.4k  no name | Lambert  pic bump render
+      6 draws 0.1k  no name | Lambert  pic bump pave
+      6 draws 19.2k  details things | Lambert things pic bump  unshadowed
+      6 draws 1.4k  no name | Shader  clear  unshadowed
+      4 draws 0.0k  no name | Lambert  pic bump carpet
+      4 draws 0.0k  no name | Lambert  pic bump check
+      4 draws 0.0k  no name | Lambert  pic bump corr
+      4 draws 7.2k  mover-batch | Lambert things batch pic bump 
+      4 draws 117.6k  no name | Lambert  skin pic bump  unshadowed
+      4 draws 0.0k  no name | Basic   unshadowed
+      4 draws 0.0k  no name | Sprite  clear pic  unshadowed
+      2 draws 26.9k  the plants | Shader the plants pic  unshadowed
+      2 draws 0.2k  the house plants | Shader the house plants  unshadowed
+      2 draws 0.0k  no name | Lambert  pic bump frost
+      2 draws 0.0k  no name | Lambert  pic bump grass
+      2 draws 0.1k  no name | Lambert  pic bump board
+      2 draws 0.1k  no name | Lambert  pic bump gravel
+      2 draws 0.0k  no name | Lambert  pic bump drive
+      2 draws 0.0k  no name | Lambert  pic bump road
+      2 draws 0.7k  the kerbs | Lambert  pic bump kerb
+      2 draws 0.0k  no name | Lambert  pic bump slate
+      2 draws 0.0k  no name | Lambert  pic bump laminate
+      2 draws 0.0k  no name | Lambert  pic bump travf
+      2 draws 0.2k  no name | Lambert  pic bump metrok
+      2 draws 0.2k  no name | Lambert  pic bump trav
+      2 draws 0.1k  no name | Lambert  pic bump mosaic
+      2 draws 0.2k  no name | Lambert  pic bump gloss
+      2 draws 0.1k  no name | Lambert  pic bump mosaice
+      2 draws 0.4k  no name | Lambert  pic bump granite
+      2 draws 0.0k  no name | Lambert  pic bump boardb
+      2 draws 1.6k  tewkes out1,0 | Lambert  
+      2 draws 6.2k  tewkes out0,0 | Lambert  
+      2 draws 0.6k  tewkes out-1,0 | Lambert  
+      2 draws 3.4k  details vc:all | Lambert  
+      2 draws 0.4k  the windmill and the vane | Lambert  
+      2 draws 1.4k  tewkes out0,-1 | Lambert  
+      2 draws 1.0k  tewkes out-1,-1 | Lambert  
+      2 draws 1.3k  tewkes out1,-1 | Lambert  
+      2 draws 0.1k  tewkes out2,-1 | Lambert  
+      2 draws 6.0k  tewkes bath | Lambert  
+      2 draws 5.6k  tewkes hall | Lambert  
+      2 draws 20.2k  tewkes living | Lambert  
+      2 draws 7.6k  tewkes study | Lambert  
+      2 draws 3.3k  tewkes bed2 | Lambert  
+      2 draws 1.3k  tewkes inner | Lambert  
+      2 draws 2.9k  tewkes util | Lambert  
+      2 draws 2.6k  tewkes nan | Lambert  
+      2 draws 1.5k  tewkes kitchen | Lambert  
+      2 draws 0.6k  tewkes ens | Lambert  
+      2 draws 2.7k  no name | Lambert things pic bump  unshadowed
+      2 draws 5.7k  extra Jimmy's controller | Lambert things pic bump  unshadowed
+      2 draws 0.0k  no name | Basic mirror: lounge 
+      2 draws 0.5k  no name | Lambert  inst pic bump brick
+      2 draws 0.7k  no name | Lambert  inst pic bump rooft
+      2 draws 0.0k  no name | Basic mirror: spare 
+      2 draws 0.0k  no name | Basic mirror: bath 
+      2 draws 0.0k  no name | Basic mirror: study 
+      2 draws 0.0k  signs | Basic  pic 
+      2 draws 5.1k  no name | Shader fairy lights inst 
+      2 draws 12.8k  no name | Basic  inst 
+      2 draws 2.9k  no name | Basic  inst  unshadowed
+      2 draws 5.7k  the tree | Shader the tree  unshadowed
+      2 draws 7.9k  windy stood | Lambert things pic bump 
+bt6 196s WHAT air: 706 draws 1976k
+      70 draws 583.0k  stood | Lambert things pic bump 
+      48 draws 0.2k  no name | Lambert  pic 
+      34 draws 7.6k  no name | Lambert  
+      34 draws 53.0k  food batch | Lambert things inst pic bump  unshadowed
+      26 draws 18.5k  no name | Lambert things pic bump  unshadowed
+      18 draws 624.4k  no name | Lambert  skin pic bump  unshadowed
+      16 draws 0.0k  no name | Sprite  clear pic  unshadowed
+      14 draws 2.6k  no name | Lambert  pic bump brick
+      14 draws 6.1k  no name | Lambert things pic bump 
+      14 draws 0.4k  signs | Lambert  pic 
+      12 draws 0.1k  no name | Lambert  pic bump pave
+      12 draws 0.0k  no name | Lambert  pic bump grass
+      12 draws 0.1k  no name | Basic  pic 
+      8 draws 0.0k  no name | Lambert  pic bump check
+      8 draws 55.3k  details things | Lambert things pic bump  unshadowed
+      8 draws 0.3k  no name | Lambert  pic bump rooft
+      8 draws 8.7k  no name | Phong   unshadowed
+      8 draws 1.8k  no name | Lambert things: glass clear 
+      8 draws 11.1k  food batch | Lambert things: glass inst clear  unshadowed
+      6 draws 0.0k  no name | Lambert  pic bump carpet
+      6 draws 0.4k  no name | Lambert  pic bump render
+      6 draws 5.0k  Charli's suitcase | Lambert  
+      6 draws 7.8k  no name | Lambert things inst pic bump  unshadowed
+      6 draws 2.4k  left wrist: the watch < wrist | Standard   unshadowed
+      6 draws 0.0k  no name | Basic  clear pic  unshadowed
+      6 draws 0.3k  no name | Basic  clear  unshadowed
+      6 draws 1.4k  no name | Shader  clear  unshadowed
+      4 draws 0.0k  no name | Lambert  pic bump astro
+      4 draws 0.1k  no name | Lambert  pic bump board
+      4 draws 0.0k  no name | Lambert  pic bump corr
+      4 draws 5.4k  no name | Basic  inst  unshadowed
+      4 draws 93.3k  loose-batch | Lambert things batch pic bump  unshadowed
+      4 draws 37.1k  mover-batch | Lambert things batch pic bump 
+      4 draws 0.3k  no name | Basic   unshadowed
+      4 draws 8.1k  food batch | Phong  inst pic  unshadowed
+      4 draws 0.2k  no name | Lambert  pic  unshadowed
+      4 draws 1.9k  hero: the trunk | Standard trunk pic 
+      4 draws 0.0k  no name | Basic  clear pic 
+      4 draws 0.0k  Charli's suitcase | Lambert  clear pic 
+      4 draws 0.4k  no name | Phong  clear  unshadowed
+      4 draws 4.2k  forearm < wrist | Standard  clear  unshadowed
+      4 draws 0.0k  no name | Lambert  clear 
+      4 draws 16.1k  stood | Lambert things: glass clear  unshadowed
+      4 draws 0.0k  Charli's suitcase | Basic  clear pic 
+      2 draws 32.6k  the plants | Shader the plants pic  unshadowed
+      2 draws 0.2k  the house plants | Shader the house plants  unshadowed
+      2 draws 0.0k  no name | Lambert  pic bump frost
+      2 draws 0.0k  no name | Lambert  pic bump slab
+      2 draws 0.0k  no name | Lambert  pic bump lap
+      2 draws 0.1k  no name | Lambert  pic bump chips
+      2 draws 0.1k  no name | Lambert  pic bump gravel
+      2 draws 0.0k  no name | Lambert  pic bump drive
+      2 draws 0.0k  no name | Lambert  pic bump road
+      2 draws 0.7k  the kerbs | Lambert  pic bump kerb
+      2 draws 0.0k  no name | Lambert  pic bump slate
+      2 draws 0.0k  no name | Lambert  pic bump laminate
+      2 draws 0.0k  no name | Lambert  pic bump travf
+      2 draws 0.2k  no name | Lambert  pic bump metrok
+      2 draws 0.2k  no name | Lambert  pic bump trav
+      2 draws 0.1k  no name | Lambert  pic bump mosaic
+      2 draws 0.2k  no name | Lambert  pic bump gloss
+      2 draws 0.1k  no name | Lambert  pic bump mosaice
+      2 draws 0.1k  no name | Lambert  pic bump clad
+      2 draws 0.4k  no name | Lambert  pic bump granite
+      2 draws 0.0k  no name | Lambert  pic bump boardb
+      2 draws 0.1k  no name | Lambert  pic bump deck
+      2 draws 0.1k  no name | Lambert  pic bump shed
+      2 draws 1.4k  tewkes out0,-1 | Lambert  
+      2 draws 0.4k  the windmill and the vane | Lambert  
+      2 draws 2.6k  tewkes out1,0 | Lambert  
+bt6 196s looked 28 of 138 ways, 3 with something wrong
+bt6 196s PROBLEMS 1 warning sharper: strips could not be checked
