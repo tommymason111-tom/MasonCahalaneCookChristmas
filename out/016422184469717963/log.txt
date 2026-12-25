@@ -1,0 +1,8 @@
+fp_d 14s console sharper: strips could not be checked
+fp_d 31s up {"state":"here","ms":17484,"worst":52.5,"over40":1,"head":1.62}
+fp_d 32s hotchocolate 0 glass | Get a red mug | took
+fp_d 32s hotchocolate 0 glass | Stand it on the brown mat | stood
+fp_d 33s hotchocolate 0 glass | Stand it on the brown mat | waiting
+fp_d 33s hotchocolate 1 drop |  | waiting
+fp_d 34s hotchocolate 1 drop | Open the hot chocolate tin | opened
+fp_d 34s hotchocolate 1 drop | Pick up the spoon | took
