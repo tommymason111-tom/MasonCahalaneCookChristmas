@@ -1,0 +1,6 @@
+SWR 19s swing seats -0.85,-16.69 h0.452 | -0.85,-16.03 h0.452 | -0.85,-15.37 h0.452 | 2.81,-9.46 h0.585 | 2.81,-8.69 h0.585
+SWR 19s joan SAT bob -0.217 shift 0.105 uLegL len 0.345 lLegL len 0.410
+SWR 19s paul SAT bob -0.241 shift 0.100 uLegL len 0.316 lLegL len 0.445
+SWR 19s jimmy SAT bob -0.291 shift 0.082 uLegL len 0.334 lLegL len 0.516
+SWR 19s 4 pictures
+SWR 19s no errors
