@@ -1,0 +1,16 @@
+JM_lag0 10s SAYS sharper: strips could not be checked
+JM_lag0 12s 0 {"MB":55.1,"buf":294.6,"els":4224,"jsl":88,"geo":391,"tex":250,"bodies":141,"joints":0,"items":36,"nodes":3015,"ls":40,"iv":3,"prog":129}
+JM_lag0 15s 1 {"MB":57.6,"buf":298.9,"els":4244,"jsl":88,"geo":391,"tex":254,"bodies":163,"joints":0,"items":34,"nodes":3273,"ls":40,"iv":3,"prog":142}
+JM_lag0 18s 2 {"MB":61,"buf":305.7,"els":4253,"jsl":89,"geo":391,"tex":261,"bodies":163,"joints":0,"items":34,"nodes":3334,"ls":40,"iv":3,"prog":155}
+JM_lag0 21s 3 {"MB":61.4,"buf":336,"els":4259,"jsl":88,"geo":391,"tex":268,"bodies":163,"joints":0,"items":34,"nodes":3386,"ls":40,"iv":3,"prog":156}
+JM_lag0 23s 4 {"MB":62.2,"buf":337.7,"els":4259,"jsl":88,"geo":391,"tex":267,"bodies":163,"joints":0,"items":34,"nodes":3386,"ls":40,"iv":3,"prog":156}
+JM_lag0 26s 5 {"MB":63,"buf":309,"els":4260,"jsl":88,"geo":391,"tex":268,"bodies":163,"joints":0,"items":34,"nodes":3386,"ls":40,"iv":3,"prog":156}
+JM_lag0 28s 6 {"MB":63.5,"buf":302.8,"els":4262,"jsl":89,"geo":391,"tex":267,"bodies":163,"joints":0,"items":36,"nodes":3428,"ls":40,"iv":3,"prog":156}
+JM_lag0 31s 7 {"MB":63.6,"buf":294,"els":4262,"jsl":88,"geo":391,"tex":267,"bodies":163,"joints":0,"items":36,"nodes":3432,"ls":40,"iv":3,"prog":156}
+JM_lag0 33s 8 {"MB":64.1,"buf":294.2,"els":4262,"jsl":86,"geo":391,"tex":267,"bodies":163,"joints":0,"items":35,"nodes":3430,"ls":40,"iv":3,"prog":156}
+JM_lag0 36s 9 {"MB":64,"buf":294.3,"els":4262,"jsl":86,"geo":391,"tex":267,"bodies":163,"joints":0,"items":37,"nodes":3435,"ls":40,"iv":3,"prog":156}
+JM_lag0 38s 10 {"MB":64.4,"buf":294.4,"els":4262,"jsl":86,"geo":391,"tex":267,"bodies":163,"joints":0,"items":36,"nodes":3433,"ls":40,"iv":3,"prog":156}
+JM_lag0 38s again: heap 57.6 > 64.4 MB, buffers 298.9 > 294.4, geo 391 > 391, tex 254 > 267, bodies 163 > 163, listeners 88 > 86, elements 4244 > 4262, over 9
+JM_lag0 38s scene: Group 176>177, Mesh 97>101, loose-batch 4>5, Mesh (hid) 58>55, Group (hid) 46>57, broken (hid) 3>4, extra wrapping paper 0>1, Karen's mop (hid) 0>1, Bucket of suds (hid) 0>1, Charli's suitcase 0>1, shiny floor (hid) 0>1, extra Sophie's phone 0>1, scooter 0>2, scooter (hid) 0>3
+JM_lag0 38s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 1.4 a time
