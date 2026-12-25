@@ -1,5 +1,0 @@
-rsiphone 20s random walks 252 jumps 953 stuck 0 ended up stood on a table 0
-rsiphone 20s jolt random [0.21,-267.31,181.95,-267.14,182.05,"jump 0.00","floor 0.00","random 66","","",[["club","",1.75,0.11],["club","",3.3,0.16]]]
-rsiphone 20s random worst {"side":0.205,"up":0.144,"at":["-81.2","58.7","0.00","-1.51","-0.144"],"sat":["-267.14","182.05","0.00","0.00","random 66"]}
-rsiphone 20s finished random
-rsiphone 20s no errors

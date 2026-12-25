@@ -1,0 +1,5 @@
+XR 23s started
+XR 28s 1 star: cars 1 calls 284 | 158 pictures, own middle 13.6 1in20 33 worst 42,39,37,34,34; gaps 73,71,70,59,56
+XR 34s 2 stars: block off cars 2 calls 282 | 269 pictures, own middle 9.7 1in20 18 worst 36,21,20,20,19; gaps 45,39,37,35,35
+XR 42s 3 stars: block on heli off cars 5 calls 282 | 324 pictures, own middle 12.0 1in20 19 worst 24,24,23,23,22; gaps 42,42,41,40,39
+XR 51s 4 stars: block on heli fly van false cars 5 calls 286 | 338 pictures, own middle 12.1 1in20 24 worst 46,42,39,36,30; gaps 81,62,58,54,52
