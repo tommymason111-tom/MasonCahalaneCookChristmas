@@ -1,2 +1,0 @@
-stopquest 102s {"slow":[],"first":{"n":72,"game":8.5,"draw":6,"cars":0.7,"nextDraw":7},"early":true,"worst":{"standing":35.4,"off to it":29,"round it":12.1,"beside it":8.5},"most":{"standing":431,"off to it":5006,"round it":1488,"beside it":223},"shown":{"shown":4,"whole":1},"n":292}
-stopquest 102s PROBLEMS 1 warning sharper: strips could not be checked
