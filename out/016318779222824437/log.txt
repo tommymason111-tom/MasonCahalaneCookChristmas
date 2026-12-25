@@ -1,8 +1,0 @@
-R2_sb 10s console sharper: strips could not be checked
-R2_sb 11s console sharper: strips could not be checked
-R2_sb 20s [["details",42,true,"tubs",0,"extras","sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny,suitcase,selfie,statues,scooter,plug,stars"],["inside something that opens first",["a drawer","a drawer"]]]
-R2_sb 20s counts {"door":{"all":45,"oldNo":2,"nowNo":2,"lean":0},"tap":{"all":10,"oldNo":0,"nowNo":0,"lean":0},"food":{"all":37,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":63,"oldNo":4,"nowNo":0,"lean":4},"detail":{"all":41,"oldNo":1,"nowNo":0,"lean":1},"button":{"all":1,"oldNo":0,"nowNo":0,"lean":0},"extra":{"all":5,"oldNo":0,"nowNo":0,"lean":0}} checked 202
-R2_sb 20s not reachable before 7 now 2
-R2_sb 20s NOT ["door","a drawer",[-0.44,0.88,-2.91],"before",9,"now",9,979,null,null]
-R2_sb 20s NOT ["door","a drawer",[3.69,0.88,-2.83],"before",9,"now",9,1108,null,null]
-R2_sb 20s PROBLEMS 2 warning sharper: strips could not be checked
