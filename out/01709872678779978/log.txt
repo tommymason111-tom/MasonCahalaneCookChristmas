@@ -1,0 +1,1 @@
+f_shd 23s ready true cops true in 10964 ms
