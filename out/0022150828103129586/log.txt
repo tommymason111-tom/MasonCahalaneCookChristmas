@@ -23,3 +23,18 @@ rle1 56s 30 m up, 42 yaw 140 (really 0, looked again 0): different dots 0 of 352
 rle1 57s 30 m up, 42 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 137 draws 339k, with it all 150 draws 509k
 rle1 57s 30 m up, 62 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 137 draws 339k, with it all 150 draws 509k
 rle1 58s 30 m up, 62 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 139 draws 362k, with it all 152 draws 532k
+rle1 59s 30 m up, 62 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 139 draws 362k, with it all 152 draws 532k
+rle1 59s 30 m up, 85 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 139 draws 362k, with it all 152 draws 532k
+rle1 60s 30 m up, 85 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 139 draws 362k, with it all 152 draws 532k
+rle1 60s 30 m up, 85 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 139 draws 362k, with it all 152 draws 532k
+rle1 61s 30 m up, -42 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 139 draws 362k, with it all 152 draws 532k
+rle1 62s 30 m up, -42 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 140 draws 364k, with it all 153 draws 534k
+rle1 62s 30 m up, -42 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 140 draws 364k, with it all 153 draws 534k
+rle1 63s 30 m up, -62 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 140 draws 364k, with it all 153 draws 534k
+rle1 63s 30 m up, -62 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 140 draws 364k, with it all 153 draws 534k
+rle1 64s 30 m up, -62 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 340k, with it all 151 draws 510k
+rle1 64s 30 m up, -85 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 340k, with it all 151 draws 510k
+rle1 65s 30 m up, -85 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 340k, with it all 151 draws 510k
+rle1 65s 30 m up, -85 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 340k, with it all 151 draws 510k
+rle1 65s ALL: 33 of 36 just the same; draws 143 for 153, triangles 371k for 529k; pictures of the most different: 0_42_20 58, 0_42_260 5, 0_42_140 4
+rle1 65s PROBLEMS 1 warning sharper: strips could not be checked
