@@ -20,3 +20,14 @@ Po3n1b 55s    choosing: 403 pictures, gap middle 22 1in20 49 worst 135, over 50:
 Po3n1b 55s    lights: 477 pictures, gap middle 21 1in20 53 worst 125, over 50: 31 over 100: 4; own middle 1.0
 Po3n1b 55s    house: 66 pictures, gap middle 43 1in20 77 worst 88, over 50: 18 over 100: 0; own middle 23.9
 Po3n1b 55s    own in the house, each half second: 21.2 27.3 31.9 21.8 22.5 28.6
+Po3n1b 84s NEW tommy:tewkes:roam: button at 4 s, title 1500 ms, last card at 9785; IN 9046 ms after the last card, 8 there
+Po3n1b 84s    TITLE: 1503 ms, fair 731 (ran 670, stood in line 772; graphics ran 792, in line 969)
+Po3n1b 84s    CARDS: 9797 ms, fair 6852 (ran 4623, stood in line 2945; graphics ran 5449, in line 4848)
+Po3n1b 84s    AFTER THE LAST: 9012 ms, fair 5833 (ran 3131, stood in line 3179; graphics ran 5059, in line 5845)
+Po3n1b 84s    FIRST SECONDS: 3141 ms, fair 2191 (ran 1293, stood in line 950; graphics ran 980, in line 1215)
+Po3n1b 84s    176 shaders; early 46,77; rehearsed 130.4 61.3 35.5 24 18.1 25.7 25.5 15.5 18.6 15.3 15.8 13.9 32.5 20.6 26.8 18.4 20.7 24.3 29.5 24.6 33.4 21.5 27 23 39.6 31.1
+Po3n1b 84s    marks: menu-done -5154, models-in -5146, hall -5002, hall-made -4645, level -3427, hall-hands -2600, hall-up -1634, vr-click 8, vr-session 10, hall-all 23, atlas 3192, spawns 3311, photos 3599, light 5427, warmup 5427, family-ahead 5429, details 5440, warm-tex 6640, warm-refl 6646, level 7331, atlas 9492, go 9522, spawns 9711, photos 9776, light 10093, warmup 10093, family-ahead 10093, details 10095, warm-tex 13874, warm-refl 15692, warm-geo 15764, warm-frame 16409, made 16418, waiting 16418, chosen 16418, family 16419, in-joan 16419, in-lisa 16423, in-charli 16424, in-karen 16424, in-paul 16425, in-michael 16435, in-sophie 16457, in-jimmy 16469, photos-late 16490, all-in 16500, ready 16500, ready 16511, left-done 16560, walls 16806, sent 17162, nearly 18698, rehearsed 18698, vr-frame 18699
+Po3n1b 84s    choosing: 457 pictures, gap middle 19 1in20 46 worst 111, over 50: 15 over 100: 1; own middle 1.2
+Po3n1b 84s    lights: 311 pictures, gap middle 24 1in20 64 worst 141, over 50: 29 over 100: 2; own middle 1.1
+Po3n1b 84s    house: 85 pictures, gap middle 34 1in20 53 worst 61, over 50: 8 over 100: 0; own middle 17.9
+Po3n1b 84s    own in the house, each half second: 20.2 22.1 22.0 15.8 15.4 17.3
