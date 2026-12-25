@@ -846,7 +846,8 @@ async function getReady() {
     if (SEL.test && APP.ui && APP.ui.made && APP.ui.W) try { const { TestRoom } = await import('./testroom.js'); if (!W.dead) await TestRoom.make(APP.ui, game); } catch (e) { console.warn('test room', e); }      // (its board: in with the rest, so it's drawn ahead too)
     await quality.readyShadows(step); if (sharps.length) await Promise.race([Promise.all(sharps), sleep(W.early ? 4000 : 600)]);
     await drawAside((fn) => into(aside, fn), () => 10, restChip); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
-    const known = !W.settled || !W.early; if (known && SEL.mode === 'hangry') { openAhead(); await nextFrame(); } readyAside(); await rehearse(aside, REHEARSE); if (known && SEL.mode !== 'hangry') openAhead(); open1 = known; APP.rehearsed = true; PM('nearly'); } finally { aside.dispose(); }
+    for (let i = 0; i < 300 && W.settled && !W.early && !decided && !W.dead; i++) await sleep(15);      // (the last card's in: which game it is is being seen to this moment)
+    const known = !W.settled || decided; if (known && SEL.mode === 'hangry') { openAhead(); await nextFrame(); } readyAside(); await rehearse(aside, REHEARSE); if (known && SEL.mode !== 'hangry') openAhead(); open1 = known; APP.rehearsed = true; PM('nearly'); } finally { aside.dispose(); }
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
@@ -1120,13 +1121,14 @@ if (W.settled) { W.up = true; PM('family-ahead'); const kin = (async () => { for
   for (const id of ORDER) fetchModel(FAMILY[id].model).catch(() => {}); }
 // WHICH GAME, once it's known (a headset: the house, and everybody in it, were got ready before the last card was pressed). The game's own things are made and their
 // shaders built off to the side, and Nan's never the one stood there as you walk in, when she's who you've to find
-function makeSure() { if (game.sure && !W.early) { game.sure(SEL.mode === 'roam'); game.sure = null; } }
-async function settle(p) {
-  SEL.test = !!p.test; if (p.mode === SEL.mode) { makeSure(); return; } const roam = SEL.mode === 'roam' || p.mode === 'roam'; if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode;
+// (last: every card's been pressed, so that's the game it is. Until then it's only the likeliest, and nothing that belongs to one game alone is given out or put away)
+let decided = false; function makeSure(last) { if (!last) return; decided = true; if (game.sure) { game.sure(SEL.mode === 'roam'); game.sure = null; } }
+async function settle(p, last = false) {
+  SEL.test = !!p.test; if (p.mode === SEL.mode) { makeSure(last); return; } const roam = SEL.mode === 'roam' || p.mode === 'roam'; if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode;
   if (p.mode === 'hangry') { const had = new Set(scene.children); await shapesAhead(step); mode = new Hangry(game); const mine = scene.children.filter(o => !had.has(o)); for (const o of mine) { settleMaterials(o); scene.remove(o); stage.add(o); } if (mine.length) await Promise.race([renderer.compileAsync(stage, camera, scene), sleep(2000)]); for (const o of mine) if (o.parent === stage) { stage.remove(o); scene.add(o); }
     const j = who('joan'); if (j && greeters && greeters.includes('joan')) { const s = freeSpot(); onFeet(j, s.x, s.y, Math.random() * 6); try { j.rag.sync(); } catch (e) {} } }
   else hud.objective('');
-  makeSure(); window.XM.mode = mode; hud.setMode(p.mode); if (roam && extras) { extras.dispose(); extras = game.extras = null; setTimeout(wakeExtras, 1500); }      // (some of the surprises are only there in Free Roam)
+  makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (roam && extras) { extras.dispose(); extras = game.extras = null; setTimeout(wakeExtras, 1500); }      // (some of the surprises are only there in Free Roam)
 }
 function startDetails() { PM('details'); detKnown = new Set(scene.children); if (AHEAD && W.settled) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
 const bringing = (async () => {
@@ -1206,7 +1208,7 @@ async function dispose() {
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; FLOOR.up = 0.02; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
 }
-return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, handAhead, toVR, outOfVR, hold, peopleIn, nearly, nearlyIs: () => half, settle, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
+return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, handAhead, toVR, outOfVR, hold, peopleIn, nearly, nearlyIs: () => half, settle: (p) => settle(p, true), ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
 
 // ================================================================ THE PAGE AND THE HEADSET
