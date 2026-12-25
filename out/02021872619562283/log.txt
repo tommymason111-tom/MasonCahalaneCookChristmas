@@ -23,3 +23,16 @@ Nnv3 34s   says 34.1 gave up on both.geo.tex?v=2df2103e57
 Nnv3 34s   failed 34.1 http://localhost:40557/assets/things/both.geo.tex?v=2df2103e57 net::ERR_ABORTED
 Nnv3 36s   says 36.1 things both Error: gone quiet: ./assets/things/both.geo.tex?v=2df2103e57
     at http://localhost:40557/js/line.js?v=cd49f8177c:46:266
+Nnv3 41s IN after 31.5 s, 82.7 MB
+Nnv3 41s steps menu-done -4.1, models-in -4.1, hall -4.0, hall-made -3.2, begun -2.5, hall-hands -0.9, hall-up -0.0, vr-click 0.0, vr-session 0.0, hall-all 0.1, go 3.2, files 16.7, level 16.8, atlas 22.3, spawns 22.7, photos 23.1, light 24.9, warmup 24.9, family-ahead 24.9, details 24.9, compiled 25.7, linked 25.8, warm-tex 29.9, warm-refl 31.7, warm-geo 32.1, warm-frame 32.7, made 32.8, waiting 32.8, chosen 32.8, family 32.8, in-joan 32.8, in-lisa 32.8, in-charli 32.8, in-karen 32.8, in-paul 32.8, in-michael 32.8, in-sophie 32.8, in-jimmy 32.8, photos-late 32.8, all-in 32.9, ready 32.9, ready 32.9, left-done 32.9, walls 33.1, sent 33.4, nearly 34.6, rehearsed 34.6, vr-frame 34.6
+Nnv3 41s still coming: ://localhost:40557/assets/sounds/ouch/w_ow2.mp3?v=3ab4b80ed9
+Nnv3 43s PROBLEMS 9 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning gave up on both.geo.tex?v=2df2103e57
+   warning gave up waiting for what the house is made of
+   warning tubs TypeError: Cannot read properties of null (reading '0')
+    at http://localhost:40557/js/xmas/chocshapes.js?v=67ea42f27e:77:188
+    at Array.map (<anonymous>)
+    at making (http://localhost:40557/js/xmas/chocshapes
+   warning things both Error: gone quiet: ./assets/things/both.geo.tex?v=2df2103e57
+    at http://localhost:40557/js/line.js?v=cd49f8177c:46:266
