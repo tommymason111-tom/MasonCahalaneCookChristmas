@@ -1,0 +1,4 @@
+e3_n 38s kinds things,lamp,snap,hedge,sign
+e3_n 38s NOT nothing to hit
+e3_n 38s 0 pictures
+e3_n 38s PROBLEMS 1 no hit
