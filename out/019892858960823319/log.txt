@@ -1,4 +1,0 @@
-HSMQ 1s ERR SyntaxError: Identifier 'fetch' has already been declared
-HSMQ 241s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-HSMQ 241s PROBLEMS 2 PAGEERR Identifier 'fetch' has already been declared
-   page error
