@@ -1,0 +1,60 @@
+gl_ud_t 39s shapes known: true after 6511
+gl_ud_t 39s things 113 food 29 stood on something 105 on nothing (hung up) 8
+gl_ud_t 39s gaps over 12 mm: 53 
+  the mantel clock 1.3cm -4.05 0.81 -6.55
+  Max 1.7cm -4.47 0.81 -6.77
+  Archie 1.7cm -3.23 0.81 -6.77
+  a satsuma 4cm -2.70 0.47 -3.24
+  a satsuma 4cm -2.74 0.47 -3.17
+  a satsuma 4cm -2.82 0.47 -3.17
+  a satsuma 4cm -2.86 0.47 -3.24
+  a satsuma 4cm -2.82 0.47 -3.32
+  a satsuma 4cm -2.74 0.47 -3.32
+  a satsuma 4cm -2.78 0.47 -3.24
+  a satsuma 8.9cm -2.74 0.52 -3.22
+  a chocolate star off the tree 20.1cm -4.61 1.18 -0.99
+  a chocolate snowman off the tree 2.4cm -4.78 1.45 -0.93
+  a chocolate bell off the tree 20.2cm -4.81 1.11 -0.80
+  a folded towel 3.4cm 2.91 0.67 -4.91
+  a folded towel 6.9cm 2.86 0.70 -4.75
+  a pair of jeans 3.3cm -4.72 0.95 -8.69
+  a folded jumper 6.8cm -4.87 0.99 -8.69
+  a folded shirt 10.3cm -4.72 1.02 -8.69
+  a folded shirt 3.3cm -4.87 0.95 -8.23
+  a pair of jeans 6.8cm -4.72 0.99 -8.23
+  a cardigan 10.3cm -4.87 1.02 -8.23
+  a folded shirt 13.8cm -4.72 1.06 -8.23
+  a cardigan 3.3cm -4.87 0.95 -7.77
+  a folded shirt 6.8cm -4.72 0.99 -7.77
+  a pair of jeans 10.3cm -4.87 1.02 -7.77
+  a folded jumper 13.8cm -4.72 1.06 -7.77
+  a folded shirt 17.3cm -4.87 1.09 -7.77
+  FOOD turkeyleg 4.4cm -3.99 0.96 -9.05
+  FOOD choc 9cm -1.97 1.01 -9.27
+  FOOD cracker 2.1cm -5.93 0.76 -16.86
+  FOOD sausageroll 4.6cm -6.16 0.81 -12.61
+  FOOD mincepie 4cm -6.34 0.80 -12.99
+  FOOD pigblanket 2.3cm -3.29 0.94 -10.76
+  FOOD roastie 3cm -7.18 0.77 -16.86
+  FOOD celebration 2.7cm -6.60 0.79 -12.11
+  FOOD qstreet 2.2cm -3.31 0.94 -10.40
+  FOOD prosecco -3.1cm -4.19 0.84 -8.55
+  FOOD mincepie 4cm -6.60 0.80 -11.53
+  FOOD beer 1.5cm -3.83 0.37 -7.24
+  FOOD pigblanket 2.4cm -3.83 1.68 -7.22
+  FOOD cokezero -2.3cm -7.79 0.07 -14.97
+  FOOD lemonade -5.1cm -7.79 0.04 -14.83
+  FOOD lemonade -5.1cm -7.79 0.04 -14.70
+  FOOD beercan -4.4cm -7.79 0.05 -14.56
+  FOOD j20 20.6cm -7.79 0.30 -14.97
+  FOOD beercan -4.5cm -7.79 0.33 -14.83
+  FOOD cokezero -2.3cm -7.79 0.35 -14.70
+  FOOD j20 20.6cm -7.79 0.30 -14.56
+  FOOD qstreet 9.7cm -0.95 0.69 -5.36
+  FOOD qstreet 9.7cm -0.86 0.69 -5.36
+  FOOD nantub 6.6cm -0.87 0.66 -5.36
+  FOOD mincepie 5.5cm -3.15 0.49 -3.12
+gl_ud_t 56s 0 without patches 98 draws 258 755871 a folded shirt,a pair of jeans,a folded jumper,a folded shirt,a folded jumper,a folded shirt
+gl_ud_t 58s 0 with patches 98 draws 258 756079 a folded shirt,a pair of jeans,a folded jumper,a folded shirt,a folded jumper,a folded shirt
+gl_ud_t 60s 1 without patches 90 draws 133 400107 the fruit bowl,a satsuma,a satsuma,a satsuma,a satsuma,a satsuma
+gl_ud_t 62s 1 with patches 90 draws 134 400295 the fruit bowl,a satsuma,a satsuma,a satsuma,a satsuma,a satsuma
