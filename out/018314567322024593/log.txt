@@ -14,3 +14,4 @@ cartaps 69s ok a tap on the pistol takes it
 cartaps 71s ok and looks back
 cartaps 74s taken, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","290,622,366,698","HORN"],["btn-sit","206,622,282,698","GET OUT"],["btn-fire","270,708,366,804","FIRE"],["btn-swap","182,746,258,822","SWAP"],["btn-away","182,570,282,614","PUT AWAY"]]
 cartaps 76s by pc-car-1
+cartaps 89s by another, on its side [["hud-pause","784,10,832,58","❚❚"],["btn-sprint","166,318,266,362","🏃 SPRINT"],["btn-zoom","720,196,820,240","🔍 ZOOM"],["btn-sit","720,142,820,186","BREAK IN"],["btn-jump","638,208,702,272","JUMP"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","720,92,820,136","PUT AWAY"]]

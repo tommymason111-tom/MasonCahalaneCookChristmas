@@ -1,2 +1,0 @@
-xrS 67s ["xr true",{"n":40,"tilt":0,"yawPerSec":1.68,"nudgeCm":2.1,"nudgeStepCm":0.53,"worstIn":0,"stuck":0,"msMean":0.54,"msMost":28.8,"over8":36,"of":4040,"knocks":483,"live":9,"pulses":0},"after 0"]
-xrS 67s PROBLEMS 2 warning sharper: strips could not be checked
