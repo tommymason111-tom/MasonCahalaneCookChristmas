@@ -1,0 +1,9 @@
+rdplT2 49s ready on mighty powers true broke false
+rdplT2 52s arrives drop > land > look > come > leap > come > go > wind walker:wind hp 2.0 off  d 1.4 y 0.0 hits 0 indoors false
+rdplT2 65s hits you hits 1 hp 0.90 text "1 robot left"
+rdplT2 67s arm off 2.1 s walker:tied DONE hp 2.0 off  d 3.0 y 0.0
+rdplT2 69s head off 0.0 s walker:tied DONE hp 2.0 off  d 3.0 y 0.0 > walker:tied DONE hp 2.0 off  d 3.0 y 0.0 {"sever":1,"cut":1} 
+rdplT2 70s in half 2.0 s big:tied DONE hp 6.0 off armL d 3.9 y 0.0 {"sever":3,"cut":3} 
+rdplT2 71s . ok
+rdplT2 73s rip armL true k 0.48
+rdplT2 74s ripped walker:held hp 2.0 off armL d 0.9 y 0.2 arm in hand true
