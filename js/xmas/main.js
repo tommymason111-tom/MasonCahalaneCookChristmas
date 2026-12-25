@@ -984,7 +984,7 @@ function frame(simDt) {
   if (mode && !G.over) mode.update(dt);
   placeTags();
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
-  room.update && room.update(dt); lit.tick(dt, cast, room.floorAt); look.opts.ao += ((lit.inside(_a.setFromMatrixPosition(camera.matrixWorld)) ? 0.45 : AO0) - look.opts.ao) * Math.min(1, dt * 3);      // (the corners are dark already where the light's as it really falls: only the fine creases are left to do)
+  room.update && room.update(dt); lit.tick(dt, cast, room.floorAt); { const to = lit.inside(_a.setFromMatrixPosition(camera.matrixWorld)) ? 0 : AO0, v = look.opts.ao + (to - look.opts.ao) * Math.min(1, dt * 3); look.opts.ao = Math.abs(to - v) < 0.02 ? to : v; }      // (the corners are as dark as they really are already where the light's as it really falls, so there's nothing left to work out on the screen, and it isn't)
   windTick(dt); if (taps) taps.update(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
