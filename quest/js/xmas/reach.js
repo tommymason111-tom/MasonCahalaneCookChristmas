@@ -2,13 +2,14 @@
 // at or touching: something to eat or drink, a loose thing about the house, or the handle of a door, drawer or cupboard. That
 // thing's lit up, and pressing the trigger (or the grip) takes exactly that: what's lit is what you get, never something
 // else that happened to be nearer your hand.
-//   food and loose things: a ring round it and a line to it
+//   food and loose things: a ring round it and a line to it. Teddy, the same, with a door's green glow: a press gets his attention (teddyfetch.js)
 //   a handle: tinted a soft green, with just a hint of light round it. Your hand's drawn to it a little when it's close, holds on to it
 //   while you press, and rides round with it. A press opens (or shuts) it; pull and it follows your hand
 // The levels' doors (levels/sandybay_garden.js, levels/tewkes_open.js) are all driven the same way: how far open, 0 to 1. Where
 // a door's handle REALLY is (many only know the middle of the door) is found from its own mesh, a door a picture.
 import * as THREE from 'three';
 import { foodSize } from '../foods.js';
+import { more, onIt, aside } from './stretch.js';      // (up high: your hand takes it from that bit further off)
 
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 const _o = V(), _d = V(), _w = V(), _c = V(), _l = V(), _ld = V(), _h = V(), _u = V(), _s = V(), _e = V(), _q = Q(), _q1 = Q(), _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _b = new THREE.Box3(), _hit = V(), _ray = new THREE.Ray();
@@ -78,6 +79,7 @@ function handlesOf(d) {
     else if (at) { c.copy(at); s.x = isLid(d) ? Math.min(0.2, S.x * 0.5) : 0.03; if (!isLid(d)) s.y = 0.14; }
     else { if (far !== null) c.setComponent(far, Math.abs(comp(all.max, far)) > Math.abs(comp(all.min, far)) ? comp(all.max, far) - 0.04 : comp(all.min, far) + 0.04); s.setComponent(o1.find(i => i !== far) ?? 1, 0.14); if (far !== 1 && S.y > 1.3) c.y = all.min.y + 1.0; }
     s.setComponent(ax, comp(S, ax) + 0.008); const g = new THREE.BoxGeometry(s.x, s.y, s.z).toNonIndexed(), p = g.attributes.position, tri = []; for (let i = 0; i < p.count; i++) tri.push(p.getX(i) + c.x, p.getY(i) + c.y, p.getZ(i) + c.z); g.dispose();
+    if (slide && ax !== thin) c.setComponent(ax, slide[ax] > 0 ? comp(all.max, ax) : comp(all.min, ax));      // (a drawer with no handle: your fingers go on its front, not the middle of it)
     out.push({ c, tri, len: Math.max(s.x, s.y, s.z), made: true }); }
   return { root, box: all, handles: out };
 }
@@ -91,7 +93,7 @@ export class Reach {
     // the handle's paint and its glow (one each for the two hands), and a line and a ring for things
     this.paint = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.5, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, fog: false });
     const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.3, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
-    const tex = this.tex = new THREE.CanvasTexture(cv), line = this.lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthTest: false }), ringG = this.ringG = new THREE.RingGeometry(0.052, 0.066, 28);
+    const tex = this.tex = new THREE.CanvasTexture(cv), line = this.lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthTest: false }), ringG = this.ringG = new THREE.RingGeometry(0.0565, 0.0635, 40);
     const own = (o3, order) => { o3.renderOrder = order; o3.frustumCulled = false; o3.visible = false; o3.raycast = never; o3.userData.live = o3.userData.reach = true; g.scene.add(o3); this.made.push(o3); return o3; };
     this.sides = [0, 1].map(() => ({
       glow: own(new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: GREEN, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })), 31),
@@ -123,19 +125,22 @@ export class Reach {
 
   // ---- can you get at it? (asked of one thing at a time, and remembered for a moment)
   ok(h, c) {
-    const x = c.k === 'door' ? c.H : c.x, m = x._rc && x._rc.h === h && this.t - x._rc.t < (x._rc.ok ? 0.35 : 0.2) ? x._rc : null; if (m) return m.ok;
+    const x = c.k === 'door' || c.k === 'tap' ? c.H : c.x, m = x._rc && x._rc.h === h && this.t - x._rc.t < (x._rc.ok ? 0.35 : 0.2) ? x._rc : null; if (m) return m.ok;
     if (this.asked) return null; this.asked = true;      // (one a picture: it looks at the walls, the furniture and every door)
     const p = this.p; let ok = true;
     if (c.k === 'door') { const B = this.o.doorBlocked, D = c.H.D; ok = !B || !B(p.head, c.H.w, c.x) || !B(p.head, D.mid, c.x) || !B(h.pos, c.H.w, c.x) || !B(h.pos, D.mid, c.x); }      // (the handle or the door itself, from your eyes or your hand: a handle tucked under a worktop counts)
+    else if (c.k === 'tap') { const B = this.o.doorBlocked; ok = !B || this.g.taps.can(c.H, (w) => !B(p.head, w, null)) || !B(h.pos, c.H.w, null); }      // (a tap's handle: taps.js)
+    else if (c.k === 'teddy') ok = p.canReach ? p.canReach(c.x.headPos(_e)) || p.canReach(c.x.body.at('sp2', 0, 0.3, 0, _e)) : true;
     else { const at = c.k === 'item' ? middle(c.x, _e) : this.g.loose.centreOf(c.x, _e), box = c.k === 'item' ? null : _b.setFromObject(c.x.mesh);
       ok = p.canReach ? p.canReach(at) : true;
       if (ok && c.near && p.canReachVR) ok = p.canReachVR(h, at);
       if (ok && p.canGrabNow) ok = p.canGrabNow(p.head, at, box) || (!c.near && p.canGrabNow(h.pos, at, box)); }
     x._rc = x._rc || {}; x._rc.h = h; x._rc.t = this.t; x._rc.ok = ok; return ok;
   }
-  put(k, x, H, c, d, near) { const T = this.top; const n = T.length - 1; if (c >= T[n].c) return; let i = n; const e = T[n]; while (i > 0 && T[i - 1].c > c) { T[i] = T[i - 1]; i--; } T[i] = e; e.k = k; e.x = x; e.H = H; e.c = c; e.d = d; e.near = near; }
+  put(k, x, H, c, d, near) { if (!near && x && x === this.mouthful) return; const T = this.top; const n = T.length - 1; if (c >= T[n].c) return; let i = n; const e = T[n]; while (i > 0 && T[i - 1].c > c) { T[i] = T[i - 1]; i--; } T[i] = e; e.k = k; e.x = x; e.H = H; e.c = c; e.d = d; e.near = near; }
   // what this hand's pointing at, or touching
   find(h) {
+    const ty = this.g.teddy; this.mouthful = ty && ty.play.F.mouth.x;      // (what Teddy's carrying: take it from him by hand, but it isn't pointed at)
     const g = this.g, p = this.p, T = this.top, A = h.aim; for (const e of T) { e.k = null; e.c = 1e9; }
     const ptr = !h.isHand && h.ctrl; if (ptr) { h.ctrl.getWorldPosition(_o); _d.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); } else { _o.copy(h.pos); _d.copy(p.fwd); }
     const mode = this.o.mode && this.o.mode(), want = mode && mode.wantsItem ? mode : null, was = A.x, wasH = A.H;
@@ -143,17 +148,18 @@ export class Reach {
     let wall = 1e9;
     for (const D of this.doors) { this.where(D); _w.subVectors(D.mid, _o); const D2 = _w.lengthSq(); if (D2 > (7 + D.size) * (7 + D.size)) continue;
       let hb = null, hd = 1e9; for (const H of D.handles) { const q = H.w.distanceToSquared(p.head); if (q < hd) { hd = q; hb = H; } }      // (the side you're on)
-      let c = 1e9, near = false; const gap = hb.w.distanceTo(h.pos); if (gap < 0.24) { c = gap / 0.24 * 0.5; near = true; }
+      let c = 1e9, near = false; const gap = hb.w.distanceTo(h.pos), nr = 0.24 + more(p, hb.w.y); if (gap < nr) { c = gap / nr * 0.5 + (gap > 0.24 ? aside(p, h, hb.w) : 0); near = true; }
       if (ptr) { _w.subVectors(hb.w, _o); const al = _w.dot(_d); if (al > 0.05 && al < 2.8) { const off = Math.sqrt(Math.max(0, _w.lengthSq() - al * al)), tol = 0.13 + al * 0.05; if (off < tol) c = Math.min(c, off / tol * 0.45 + al * 0.06); }
         // (the door itself, anywhere on its front, will do; and of two handles close together, the one whose front you're pointing at)
         _ray.origin.copy(_o).applyMatrix4(D.inv); _ray.direction.copy(_o).add(_d).applyMatrix4(D.inv).sub(_ray.origin).normalize(); _b.copy(D.box).expandByScalar(0.008); const hit = _ray.intersectBox(_b, _hit); if (hit) { const t = hit.applyMatrix4(D.root.matrixWorld).distanceTo(_o); if (t < wall) wall = t; if (t < 2.4) c = Math.min(c - 0.15, 0.62 + t * 0.06); } }
       if (c > 1e8) continue; if (hb === wasH) c -= 0.12; this.put('door', D.d, hb, c, gap, near); }
+    if (g.taps) g.taps.offer(this, h, ptr, _o, _d, wall, wasH);
     // food and drink
     for (const it of g.items.items) {
       if (it.dead || it.heldBy || it.empty || !it.obj.visible || it.def.gun) continue;
       const at = middle(it, _im); _w.subVectors(at, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), gap = Math.min(at.distanceTo(h.pos), it.pos.distanceTo(h.pos)) - Math.min(0.12, it.radius * 0.8);
       const offer = g.offered === it, w = offer || (want && want.wantsItem(it)); let c = 1e9, near = false;
-      if (gap < 0.11) { c = Math.max(0, gap) / 0.11 * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; }
+      const nr = 0.11 + more(p, at.y); if (gap < nr) { c = Math.max(0, gap) / nr * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; }
       if (ptr && al > 0.2 && al < 7.5 && al < wall + 0.04) { const z = foodSize(it.type), k = it.obj.scale.y, tol = (Math.max(0.075, it.radius * 1.2) + al * 0.03) * (w ? 1.7 : 1), half = Math.max(0, z.h * k / 2 - z.wide * k * 0.7);      // (as it's stood: a bottle's tall, a pie's flat. How far the beam passes from it, all the way up)
         let off = Math.sqrt(Math.max(0, D2 - al * al)); if (half > 0.01) { _u.copy(_o).addScaledVector(_d, al).sub(at); const y = Math.max(-half, Math.min(half, _u.y)); _u.y -= y; off = Math.min(off, _u.length()); }
         const on = Math.max(0.025, z.wide * k * 0.75); if (off < tol + on) { const q = off < on ? al * 0.06 + off / on * 0.05 : 0.3 + al * 0.06 + (off - on) / tol * 0.5; if (q < c) c = q; } }
@@ -162,60 +168,64 @@ export class Reach {
     if (g.loose && !this.o.fling) for (const e of g.loose.list) {
       if (e.heldBy || e === g.loose.held || !e.shape || e.vel) continue; const m = e.mesh, P = m.position; if (e._cx !== P.x || e._cy !== P.y || e._cz !== P.z || !e._cw) { e._cw = g.loose.centreOf(e, e._cw || V()); e._cx = P.x; e._cy = P.y; e._cz = P.z; e._ws = m.getWorldScale(e._ws || V()); }
       _w.subVectors(e._cw, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), R = e.size * 0.75 + 0.1; if (D2 > (4 + R) * (4 + R)) continue; const dh = e._cw.distanceTo(h.pos); let c = 1e9, gap = 9, near = false;
-      const off2 = D2 - al * al, ray = ptr && al > 0 && off2 < (R + al * 0.02) * (R + al * 0.02); if (!ray && dh > R) continue;
+      const off2 = D2 - al * al, ray = ptr && al > 0 && off2 < (R + al * 0.02) * (R + al * 0.02); if (!ray && dh > R + more(p, e._cw.y)) continue;
       const hx = e.shape.size.x / 2, hy = e.shape.size.y / 2, hz = e.shape.size.z / 2, cn = e.shape.centre; _m.copy(m.matrixWorld).invert();
-      if (dh < R + 0.1) { _l.copy(h.pos).applyMatrix4(_m).multiply(e._ws).sub(cn); gap = Math.hypot(Math.max(0, Math.abs(_l.x) - hx), Math.max(0, Math.abs(_l.y) - hy), Math.max(0, Math.abs(_l.z) - hz)); if (gap < 0.08) { near = true; c = gap / 0.08 * 0.6 + 0.1 + (al > Math.sqrt(D2) * 0.4 ? 0 : 0.9); } }
+      const nr = 0.08 + more(p, e._cw.y); if (dh < R + 0.02 + nr) { _l.copy(h.pos).applyMatrix4(_m).multiply(e._ws).sub(cn); gap = Math.hypot(Math.max(0, Math.abs(_l.x) - hx), Math.max(0, Math.abs(_l.y) - hy), Math.max(0, Math.abs(_l.z) - hz)); if (gap < nr) { near = true; c = gap / nr * 0.6 + 0.1 + (al > Math.sqrt(D2) * 0.4 ? 0 : 0.9) + (gap > 0.08 ? aside(p, h, e._cw) : 0); } }
       if (ray) { const k = 0.015 + al * 0.012; _l.copy(_o).applyMatrix4(_m).multiply(e._ws).sub(cn); _ld.copy(_o).add(_d).applyMatrix4(_m).multiply(e._ws).sub(cn).sub(_l); _ray.origin.copy(_l); _ray.direction.copy(_ld).normalize(); _b.min.set(-hx - k, -hy - k, -hz - k); _b.max.set(hx + k, hy + k, hz + k);
         const hit = _b.containsPoint(_l) ? _hit.copy(_l) : _ray.intersectBox(_b, _hit); if (hit) { const t = hit.distanceTo(_l); if (t < 3.6 && t < wall + 0.02) { const e2 = k * 0.2; _b.min.set(-hx - e2, -hy - e2, -hz - e2); _b.max.set(hx + e2, hy + e2, hz + e2); const on = _b.containsPoint(_l) || _ray.intersectsBox(_b), q = (on ? 0.02 : 0.3) + t * 0.06 + Math.min(1, Math.sqrt(Math.max(0, off2)) / R) * 0.1 + Math.min(0.16, e.size * 0.2);      // (on: the beam's really on it, not just by it. A satsuma before the bowl it's in)
           if (q < c) c = q; } } }
       if (c > 1e8) continue; if (e === was) c -= 0.12; this.put('loose', e, null, c, gap, near); }
+    // Teddy (from across the room as well: he comes to you)
+    const td = ptr && !h.teddy ? g.teddy : null; if (td && td.play.free && !(td.play.F.on && td.play.F.w.x)) { const dx = td.x - _o.x, dz = td.z - _o.z; if (dx * dx + dz * dz < 81) { _ray.origin.copy(_o); _ray.direction.copy(_d); const d = td.rayHit(_ray); if (d < 9 && d < wall + 0.15) this.put('teddy', td, null, 0.08 + d * 0.06 + (td.play.F.on ? 0.4 : 0) - (was === td ? 0.12 : 0), d, false); } }      // (while he's watching, whatever's by him comes first)
     // the best one you can get at
-    for (const e of T) { if (!e.k) break; const ok = this.ok(h, e); if (ok === false) continue; if (ok === null) { if (e.x !== was) return; } A.k = e.k; A.x = e.x; A.H = e.H; A.d = e.d; A.near = e.near || e.d < 0.24; return; }
+    for (const e of T) { if (!e.k) break; const ok = this.ok(h, e); if (ok === false) continue; if (ok === null) { if (e.x !== was) return; } if ((e.k === 'loose' || e.k === 'item') && this.small && onIt(this.small, h, e.near ? e.d : 9)) break; A.k = e.k; A.x = e.x; A.H = e.H; A.d = e.d; A.near = e.near || e.d < 0.24; return; }
     A.k = A.x = A.H = null;
   }
 
   // (paused, or the headset's off: nothing's lit)
-  hide() { for (const o of this.made) o.visible = false; for (const S of this.sides) { S.H = null; S.a = 0; } for (const D of this.doors) for (const H of D.handles) H.mesh.visible = false; for (const h of this.p.hands) if (h.aim) h.aim.k = h.aim.x = h.aim.H = null; }
+  hide() { if (this.g.taps) this.g.taps.unlit(); for (const o of this.made) o.visible = false; for (const S of this.sides) { S.H = null; S.a = 0; } for (const D of this.doors) for (const H of D.handles) H.mesh.visible = false; for (const h of this.p.hands) if (h.aim) h.aim.k = h.aim.x = h.aim.H = null; }
   // ---- every picture
   update(dt) {
     const p = this.p, xr = this.g.renderer.xr.isPresenting; this.t += dt; this.asked = false; this.on = xr; if (xr) this.ready();
     const off = !xr || p.menuLock || p.handsOff || p.noGrab || p.wheelOpen || p.emoteLock; this.pulse = 0.5 + 0.5 * Math.sin(this.t * 5);
-    for (const D of this.doors) for (const H of D.handles) H.lit = 0;
+    for (const D of this.doors) for (const H of D.handles) H.lit = 0; const taps = this.g.taps; if (taps) taps.unlit();
     p.hands.forEach((h, i) => { const A = h.aim, S = this.sides[i]; if (!A) return;
       if (h.door) this.holding(h, dt, off);
-      const free = !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
-      if (free) this.find(h); else { A.k = A.x = A.H = null; }
+      const free = !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door && !h.own;      // (own: { w, len, hold }: something that sees to itself has this hand, or it's right by it: a beer pump's handle, bar_pint.js. It's lit, and your hand's drawn to it, as a door's handle is)
+      if (free) { this.find(h); if (h.teddy && !A.near) A.k = A.x = A.H = null; } else { A.k = A.x = A.H = null; }      // (your hand's on Teddy: only what's right by it, nothing across the room)
       this.show(h, S, A, dt); this.lock(h, A, dt); });
     this.paint.opacity = (0.44 + 0.1 * this.pulse) * (p.hands.some(h => h.door) ? 0.5 : 1);
     for (const D of this.doors) for (const H of D.handles) if (H.mesh.visible !== H.lit > 0) H.mesh.visible = H.lit > 0;
   }
   show(h, S, A, dt) {
-    const H = h.door ? h.door.H : A.k === 'door' ? A.H : null; if (H !== S.H && H && !h.door) h.pulse(A.near ? 0.35 : 0.15, 18);
-    S.H = H; if (H) { H.lit = 1; this.where(H.D); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.12 + Math.min(0.3, H.len) * 0.5); }
-    S.a = (S.a || 0) + ((H ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = (h.door ? 0.05 : 0.14) * S.a;      // (and all but gone once your hand's on it)
-    const thing = !h.door && (A.k === 'item' || A.k === 'loose'), far = A.k && !h.door && !A.near; S.line.visible = !!far; S.ring.visible = thing;
-    if (!thing && !far) return; const at = A.at; if (A.k === 'item') middle(A.x, at); else if (A.k === 'loose') at.copy(A.x._cw); else at.copy(A.H.w);
+    const H = h.door ? h.door.H : h.own || (A.k === 'door' || A.k === 'tap' ? A.H : null); if (H !== S.H && H && !h.door) h.pulse(A.near || h.own ? 0.35 : 0.15, 18);
+    S.H = H; if (H) { if (H.D) { H.lit = 1; this.where(H.D); } else if (H.cut !== undefined) this.g.taps.light(H); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.12 + Math.min(0.3, H.len) * 0.5); }
+    const ted = A.k === 'teddy' && !h.door; if (ted) { if (!S.ted) h.pulse(0.15, 18); A.x.body.at('chest', 0, 0.28, 0.04, S.glow.position); S.glow.scale.setScalar(0.62); } S.ted = ted;
+    S.a = (S.a || 0) + ((H || ted ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = (h.door ? 0.05 : h.own ? (h.own.hold ? 0.12 : 0.5) : 0.14) * S.a;      // (and all but gone once your hand's on it)
+    let thing = !h.door && (A.k === 'item' || A.k === 'loose' || ted), far = A.k && !h.door && !A.near; S.line.visible = !!far; S.ring.visible = thing = thing && !(ted && A.x.play.F.on);      // (once he's watching: only the line and the glow, so he can be seen)
+   
+    if (!thing && !far) return; const at = A.at; if (A.k === 'item') middle(A.x, at); else if (A.k === 'loose') at.copy(A.x._cw); else if (ted) at.copy(S.glow.position); else at.copy(A.H.w);
     h.ctrl.getWorldPosition(_o); if (far) { const q = S.line.geometry.attributes.position; q.setXYZ(0, _o.x, _o.y, _o.z); q.setXYZ(1, at.x, at.y, at.z); q.needsUpdate = true; }
-    if (thing) { const mode = this.o.mode && this.o.mode(), w = A.k === 'item' && (this.g.offered === A.x || (mode && mode.wantsItem && mode.wantsItem(A.x))); S.ring.material.color.setHex(w ? 0xffc400 : 0xffffff); this.p.camera.getWorldPosition(_c); S.ring.position.copy(at); S.ring.lookAt(_c); S.ring.scale.setScalar(Math.max(0.8, Math.min(5, (A.k === 'item' ? A.x.radius : Math.min(A.x.size, 0.5) * 0.5) / 0.052 * 1.1))); }
+    if (thing) { const mode = this.o.mode && this.o.mode(), w = A.k === 'item' && (this.g.offered === A.x || (mode && mode.wantsItem && mode.wantsItem(A.x))); S.ring.material.color.setHex(w ? 0xffc400 : 0xffffff); this.p.camera.getWorldPosition(_c); S.ring.position.copy(at); S.ring.lookAt(_c); S.ring.scale.setScalar(ted ? 4.1 : Math.max(0.8, Math.min(5, (A.k === 'item' ? A.x.radius : Math.min(A.x.size, 0.5) * 0.5) / 0.052 * 1.1))); }
   }
   // the hand's drawn to a handle it's close to, and holds on to it while you press
   lock(h, A, dt) {
-    const c = h.ctrlHand; if (!c || !h.grip) return; let k = 0; const H = h.door ? h.door.H : A.k === 'door' && A.near ? A.H : null;
-    if (H) { _u.subVectors(H.w, h.pos); const d = _u.length(); if (h.door) k = d < 0.6 ? 1 : 0; else k = Math.max(0, 1 - d / 0.2) * 0.5; }
+    const c = h.ctrlHand; if (!c || !h.grip) return; let k = 0; const H = h.door ? h.door.H : h.own || ((A.k === 'door' || A.k === 'tap') && A.near ? A.H : null), on = h.door || (h.own && h.own.hold);
+    if (H) { _u.subVectors(H.w, h.pos); const d = _u.length(); if (on) k = d < 0.6 ? 1 : 0; else k = Math.max(0, 1 - d / 0.2) * 0.5; }
     if (k > 0) { h.grip.getWorldQuaternion(_q); _u.multiplyScalar(k).applyQuaternion(_q.invert()); } else _u.set(0, 0, 0);
-    if (k > 0 || c.root.position.lengthSq() > 1e-8) { c.root.position.lerp(_u, Math.min(1, dt * (h.door ? 22 : 14))); if (!k && c.root.position.lengthSq() < 1e-6) c.root.position.set(0, 0, 0); }
+    if (k > 0 || c.root.position.lengthSq() > 1e-8) { c.root.position.lerp(_u, Math.min(1, dt * (on ? 22 : 14))); if (!k && c.root.position.lengthSq() < 1e-6) c.root.position.set(0, 0, 0); }
   }
 
   // ---- the trigger (or the grip) goes down: true if it's dealt with
   press(h) {
-    const p = this.p, A = h.aim; if (!A || !h.tracked || h.held || h.heldPart || h.remoteGrab || h.extra || h.door) return false;
+    const p = this.p, A = h.aim; if (!A || !h.tracked || h.held || h.heldPart || h.remoteGrab || h.extra || h.door || h.own) return false; if (this.g.tubs && this.g.tubs.press(h)) return true;      // (the lid of the tub in your other hand, or a sweet out of one: choctub.js)
     // somebody your hand's right on (in Fling, always; anywhere else, unless something further off is lit up)
     const wanted = A.k === 'item' && (this.g.offered === A.x || (this.o.mode && this.o.mode() && this.o.mode().wantsItem && this.o.mode().wantsItem(A.x)));
     if (!A.k || this.o.fling || (h.sq && !h.sel && !A.near && !wanted)) { p.grabTommy(h); if (h.heldPart || h.heldWho || h.remoteGrab || h.joint) return true; }
-    if (!A.k) return false;
+    if (!A.k) return false; if (A.k === 'teddy') return true;      // (teddyplay.js hands(): a press, or a squeeze and hold)
     if (A.k === 'item') { const it = A.x; if (it.dead || it.heldBy) return false; p.takeItem(h, it, A.d > 0.11); }
     else if (A.k === 'loose') { if (A.x.heldBy) return false; this.g.loose.takeVR(h, A.x); }
-    else this.take(h, A.x, A.H, A.near);
+    else if (A.k === 'tap') this.g.taps.take(h, A.H, A.near); else this.take(h, A.x, A.H, A.near);
     A.k = A.x = A.H = null; return true;
   }
   // a handle: near, your hand's on it; pointed at from further off, it opens by itself
@@ -225,7 +235,7 @@ export class Reach {
     h.door = { d, H, u0: u, shut, way, L, p0: h.pos.clone(), t: 0, far: 0, lo: u, hi: u, free: false }; h.pulse(0.7, 50); this.g.sfx && this.g.sfx('pickup', H.w, 0.4);
   }
   holding(h, dt, off) {
-    const o = h.door, d = o.d; o.t += dt; _w.subVectors(h.pos, o.p0); const go = o.u0 + _w.dot(o.way) / o.L * 1.7; o.far = Math.max(o.far, _w.length()); o.lo = Math.min(o.lo, go); o.hi = Math.max(o.hi, go);
+    if (h.door.tap) { if (this.g.taps) this.g.taps.hold(h, dt, off); else h.door = null; return; } const o = h.door, d = o.d; o.t += dt; _w.subVectors(h.pos, o.p0); const go = o.u0 + _w.dot(o.way) / o.L * 1.7; o.far = Math.max(o.far, _w.length()); o.lo = Math.min(o.lo, go); o.hi = Math.max(o.hi, go);
     // it comes with your hand, a bit quicker than your hand does, so a short pull's enough. Held still, or pulled some way it
     // doesn't go, it opens (or shuts) on its own
     if (!o.free && ((o.t > 0.22 && o.far < 0.035) || (o.t > 0.45 && o.hi - o.lo < 0.12))) { o.free = true; aimAt(d, o.shut ? 1 : 0); }

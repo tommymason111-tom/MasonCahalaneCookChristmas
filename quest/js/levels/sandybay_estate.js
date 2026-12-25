@@ -86,10 +86,17 @@ export function roofTrim(bag, r, { fascia = C.WHITE, gutter = C.ANTH, ridge = 0x
 }
 
 // a small gabled roof with its ridge along z (a porch / dormer over a front door): centre x, from z0 (into the main
-// roof) to z1 (the front), w wide, eave height, slope; a boarded white gable at the front, slim anthracite posts
-export function porchRoof(bag, x, z0, z1, w, eave, slope, { posts = false, key = 'roof', fascia = C.WHITE, sidKey = 'sid' } = {}) {
+// roof) to z1 (the front), w wide, eave height, slope; a boarded white gable at the front, slim anthracite posts.
+// wall: how far back its gutters and boards may come (inside the wall's thickness), and top: the height of the ceiling in there. Without them the ends came
+// through into the room behind
+export function porchRoof(bag, x, z0, z1, w, eave, slope, { posts = false, key = 'roof', fascia = C.WHITE, sidKey = 'sid', wall = null, top = 0 } = {}) {
   const t = new Bag(), len = z1 - z0, r = roofGeo(t, 'r', -len / 2, len / 2, -w / 2, w / 2, { eave, slope, ov: 0.12, hipL: false, hipR: false });
   roofTrim(t, r, { fascia });
+  if (wall != null) { const at = wall - (z0 + z1) / 2, back = (g, tiles) => { const p = g.attributes.position, u = tiles && g.attributes.uv; let far = -1e9; for (let i = 0; i < p.count; i++) far = Math.max(far, p.getX(i));
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), s = Math.sign(z);
+        if (far < at) { if (y < top) p.setXYZ(i, x, top, z - s * (top - y) / slope); }      // (the white boards up its back end: only the part over the ceiling)
+        else if (x < at && y < top) { p.setX(i, at); if (u) u.setX(i, u.getX(i) + s * (at - x)); } } };
+    for (const g of t.trim) back(g); for (const g of t.lists.get('r')) back(g, true); }
   const tf = (g) => { g.rotateY(-Math.PI / 2); g.translate(x, 0, (z0 + z1) / 2); return g; };
   bag.add(key, tf(t.merged('r'))); bag.trim.push(tf(t.mergedTrim()));
   const rise = w / 2 * slope, zf = z1 + 0.005;

@@ -26,10 +26,11 @@ import { FOODS } from '../config.js';
 import { foodSize } from '../foods.js';
 import SPOTS from './foodspots.js';      // (every clear place for food, measured beforehand)
 import { FAMILY } from './family.js';
+import { mine } from './hud.js';      // (tap, or click)
 import { SWEETS } from './xfood.js';
 import { HABITS } from './habits.js';
 import { Character } from '../character.js';
-import { Favour, FavourKit, FAVOURS } from './favours.js';      // (lending a hand: what used to be the distractions)
+import { Favour, FavourKit, FAVOURS, TASKS, whose, nextOf, didOne } from './favours.js';      // (lending a hand: what used to be the distractions)
 
 // ---------------------------------------------------------------- the numbers
 // The meter runs 0 (full and happy: you win) .. 1 (full hangry). She starts properly hungry (0.75); each right thing
@@ -310,7 +311,7 @@ export function guardSpawns(game) {
   // a measured place this kind of thing fits, with nothing in the way: not right by a player if there's anywhere else
   const place = (type, self) => { const L = room.spawns.filter(s => s.room && fitsSpot(type, s) && !crowded(game, type, s, self)); if (!L.length) return null; const av = items.avoid ? items.avoid() : [], far = L.filter(s => !av.some(a => Math.hypot(a.x - s.x, a.z - s.z) < 4)); return pick(far.length ? far : L); };
   items.spawn = (type, pos, vel = null, v = null) => {
-    const it = orig(type, pos, vel, v); if (vel || !it || game.__nhNoGuard) return it; it.up = true;
+    const it = orig(type, pos, vel, v); if (vel || !it || items.__nhNoGuard) return it; it.up = true;
     if (pos.room) { const s = (keepSpawn || (fitsSpot(type, pos) && !crowded(game, type, pos, it))) ? pos : place(type, it); if (s) { stand(it, s); return it; }
       items.remove(it); if (!it.def.hidden) items.queueRespawn(type, 12); return it; }      // (nowhere it fits just now: it waits, rather than landing on something)
     it.nhSpot = room.spawns && room.spawns.includes(pos) ? pos : null; it.nhFromY = it.pos.y;      // (where it was put: if it ends up well below that, the spot's no good: rescueFood)
@@ -355,7 +356,9 @@ export function rescueFood(game, dt) {
   const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) return 0; s.t = 2;
   const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
   let n = 0;
-  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop) continue;
+  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
+    if (room.park && room.park.club && room.park.club.near && room.park.club.inside(it.pos.x, it.pos.z)) continue;      // (in the clubhouse, with you there: it stays where it landed till you've gone)
+    if (room.park && room.park.pool && room.park.pool.keeps(it.pos.x, it.pos.z)) continue;      // (on the bottom of the pool with the plug out)
     // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
     if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
       const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; continue; }
@@ -475,28 +478,36 @@ const NAN_LINES = [
 // ---------------------------------------------------------------- the page bits (own elements, own styles)
 const CSS = `
 body.nh-on #hud-hangry, body.nh-on #hud-obj, body.nh-on #hangry-nav { display: none !important; }
-body.nh-on #hud-pause { top: calc(max(6px, env(safe-area-inset-top)) + 38px); }
-body.nh-on #hud-top { top: calc(max(6px, env(safe-area-inset-top)) + 38px); }
-body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) !important; }
+body.nh-on #hud-pause { top: calc(max(6px, env(safe-area-inset-top)) + 46px); }
+body.nh-on #hud-top { top: calc(max(6px, env(safe-area-inset-top)) + 46px); }
+body.nh-on #hud-toast { top: calc(max(6px, env(safe-area-inset-top)) + 46px); }      /* (hud.js moves it down under whatever's there) */
 #nh { position: absolute; inset: 0; pointer-events: none; font-family: var(--fh); color: #fff; }
 #nh-bar { position: absolute; left: 0; right: 0; top: max(6px, env(safe-area-inset-top)); padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); box-sizing: border-box; }
-#nh-bar .tr { position: relative; height: 24px; border-radius: 12px; background: rgba(8,12,34,0.82); border: 1.5px solid rgba(255,255,255,0.28); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
-#nh-bar .fi { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 11px; background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 45%, rgba(0,0,0,0.2)), var(--c, #3c3); transition: width 0.3s cubic-bezier(.3,1.3,.5,1), background-color 0.3s; min-width: 22px; }
-#nh-bar .tk { position: absolute; top: 3px; bottom: 3px; width: 2px; background: rgba(255,255,255,0.22); border-radius: 1px; }
-#nh-bar .ti { position: absolute; right: 9px; top: 0; line-height: 24px; font: 900 12px var(--fb); letter-spacing: 0.04em; text-shadow: 0 1px 2px #000; }
-#nh-bar .fc { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; transition: left 0.3s cubic-bezier(.3,1.3,.5,1); }
+#nh-bar .tr { position: relative; height: 21px; border-radius: 14px; border: 3px solid transparent; box-shadow: 0 4px 14px rgba(0,0,0,0.45), inset 0 3px 5px rgba(0,0,0,0.5), inset 0 -1px 2px rgba(0,0,0,0.35);
+  background: linear-gradient(90deg, rgba(38,120,48,0.62), rgba(140,150,26,0.6) 36%, rgba(196,104,16,0.62) 64%, rgba(170,26,26,0.72) 88%) padding-box, linear-gradient(#f3e8cc, #d9c79b) padding-box, linear-gradient(180deg, #fff0b8 0%, #e2b752 22%, #a87420 55%, #6d4710 78%, #d9a945 100%) border-box; }
+#nh-bar .tr::after { content: ''; position: absolute; inset: 0; border-radius: 11px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.12)) 0 2px / 100% 5px no-repeat, linear-gradient(90deg, rgba(38,18,4,0.8) 1.5px, transparent 1.5px) 0 100% / 10% 8px repeat-x, linear-gradient(90deg, rgba(38,18,4,0.6) 1px, transparent 1px) 0 100% / 2% 4px repeat-x; }
+#nh-bar .cp { position: absolute; z-index: 1; top: -6px; bottom: -6px; width: 11px; left: -7px; border-radius: 4px; background: radial-gradient(circle at 50% 50%, #5a3a0c 0 1px, #f7dd92 1.4px 2.6px, #7a5215 3.2px, transparent 3.6px), repeating-linear-gradient(180deg, rgba(60,34,4,0.4) 0 1px, transparent 1px 3px), linear-gradient(90deg, #8a5d18, #f4d27a 38%, #c38f33 62%, #6d4710); box-shadow: 0 0 0 1px rgba(50,28,4,0.65), 0 3px 6px rgba(0,0,0,0.45); }
+#nh-bar .cp.r { left: auto; right: -7px; }
+#nh-bar .nm { position: absolute; z-index: 2; left: 36%; width: 49%; top: 0; text-align: center; font: 900 clamp(10px, 2.7vw, 12.5px)/21px var(--fb); letter-spacing: 0.04em; color: #fff; text-shadow: 0 1px 1px #2a1204, 0 0 3px #2a1204, 0 0 5px rgba(42,18,4,0.8); opacity: 0.92; white-space: nowrap; }
+#nh-bar .fi { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 11px; background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.5) 0 1px, transparent 1.7px) 0 0 / 23px 17px, radial-gradient(circle at 70% 40%, rgba(255,255,255,0.4) 0 0.7px, transparent 1.3px) 0 0 / 37px 13px, linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0) 45%, rgba(0,0,0,0.34)), var(--c, #3c3); box-shadow: 0 0 9px var(--c, #3c3), inset -5px 0 6px -3px rgba(255,255,255,0.55), inset 0 0 0 1px rgba(0,0,0,0.22); transition: width 0.3s cubic-bezier(.3,1.3,.5,1), background-color 0.3s; min-width: 22px; }
+#nh-bar .tk { position: absolute; z-index: 1; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, #fff0b8, #b98a34 40%, #6d4710); box-shadow: 0 0 0 0.5px rgba(40,20,4,0.7); }
+#nh-bar .ti { position: absolute; z-index: 1; right: 9px; top: 0; font: 900 12px/21px var(--fb); letter-spacing: 0.04em; text-shadow: 0 1px 2px #000, 0 0 4px #2a0a04, 0 0 6px #2a0a04; }
+#nh-bar .fc { position: absolute; z-index: 3; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; transition: left 0.3s cubic-bezier(.3,1.3,.5,1); }
 #nh-bar .fc .im img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.35); transform-origin: 50% 30%; }
-#nh-bar .fc .im { width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid #fff; background: #ffd27a center/cover; box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 0 0 3px var(--c, #3c3); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; box-sizing: border-box; }
-#nh-bar .fc .st { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); white-space: nowrap; padding: 1px 7px; border-radius: 8px; font: 900 9.5px var(--fb); letter-spacing: 0.08em; background: var(--c, #3c3); color: #111; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
-#nh-bar.s2 .fc { animation: nhwob 0.5s ease-in-out infinite; } #nh-bar.s3 .fc { animation: nhwob 0.25s ease-in-out infinite; } #nh-bar.s3 .tr { box-shadow: 0 0 18px rgba(255,60,40,0.75), 0 4px 14px rgba(0,0,0,0.4); }
+#nh-bar .fc .im { width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid #f6dc92; background: #ffd27a center/cover; box-shadow: inset 0 0 0 1px rgba(70,40,6,0.7), 0 0 0 1px #7a5215, 0 0 0 3.5px var(--c, #3c3), 0 0 0 4.5px #7a5215, 0 3px 8px rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; box-sizing: border-box; }
+#nh-bar .fc .st { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); white-space: nowrap; padding: 1px 7px; border-radius: 5px; font: 900 11px var(--fb); letter-spacing: 0.06em; background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0) 55%), var(--c, #3c3); color: #111; box-shadow: 0 0 0 1.5px #e2b752, 0 0 0 2.5px #6d4710, 0 2px 6px 2px rgba(0,0,0,0.4); }
+#nh-bar.s3 .fc .st { transform: translateX(-80%); } #nh-bar.s3 .ti { right: 66px; } @media (max-width: 480px) { #nh-bar.s3 .nm { display: none; } }
+#nh-bar.s2 .fc { animation: nhwob 0.5s ease-in-out infinite; } #nh-bar.s3 .fc { animation: nhwob 0.25s ease-in-out infinite; } #nh-bar.s3 .tr { box-shadow: 0 0 18px rgba(255,60,40,0.75), 0 4px 14px rgba(0,0,0,0.4), inset 0 3px 5px rgba(0,0,0,0.5); }
 #nh-bar.melt .tr { animation: nhflash 0.5s steps(2) infinite; }
 @keyframes nhwob { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg) scale(1.08); } }
 @keyframes nhflash { 50% { border-color: #ff3b1f; background: rgba(90,10,10,0.9); } }
-#nh-gps { position: absolute; left: max(10px, env(safe-area-inset-left)); top: calc(max(6px, env(safe-area-inset-top)) + 40px); width: min(440px, calc(100% - 84px)); box-sizing: border-box; border-radius: 16px;
+#nh-gps { position: absolute; left: max(10px, env(safe-area-inset-left)); top: calc(max(6px, env(safe-area-inset-top)) + 46px); width: min(440px, calc(100% - 84px)); box-sizing: border-box; border-radius: 16px;
   background: rgba(10,18,44,0.84); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 6px 18px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); overflow: hidden; }
 #nh-gps .mn { display: flex; align-items: center; gap: 10px; padding: 8px 10px 6px; }
 #nh-gps .ar { flex: none; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a7bff, #1747b8); box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25), 0 0 0 2px rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; }
 #nh-gps.nan .ar { background: radial-gradient(circle at 40% 35%, #ffcf5a, #e08a12); } #nh-gps.dz .ar { background: radial-gradient(circle at 40% 35%, #ff6b8a, #c4234a); }
+#nh-gps.mini .mn { display: none; } #nh-gps.mini + #nh-want + #nh-dzb { width: min(440px, calc(100% - 84px)); }      /* (giving someone a hand: the red banner says it all, so what's above it folds up and their speech bubble's clear of it) */
 #nh-gps .ar i { display: block; width: 26px; height: 26px; transition: transform 0.15s linear; }
 #nh-gps .tx { min-width: 0; flex: 1; }
 #nh-gps .l1 { font: 900 15px/1.2 var(--fh); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -513,9 +524,17 @@ body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) 
   background: rgba(150,20,50,0.9); border: 1.5px solid rgba(255,255,255,0.45); font: 800 13px/1.3 var(--fh); box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
 #nh-dzb b { display: block; font: 900 17px/1.15 var(--fh); } #nh-dzb small { display: block; margin-top: 2px; font: 700 12.5px/1.25 var(--fb); opacity: 0.85; }
 #nh-dzb img { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; background: #ffd27a; }
-#nh-act { position: absolute; left: 50%; bottom: max(250px, calc(env(safe-area-inset-bottom) + 240px)); transform: translateX(-50%); pointer-events: auto; padding: 14px 22px; border-radius: 999px; border: 3px solid #fff;
-  background: linear-gradient(180deg, #ff6b8a, #d42a52); color: #fff; font: 900 17px var(--fh); letter-spacing: 0.02em; box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 22px rgba(255,90,130,0.6); animation: nhpulse 0.9s ease-in-out infinite; white-space: nowrap; }
-@keyframes nhpulse { 50% { transform: translateX(-50%) scale(1.07); } }
+/* (the job's button is under your right thumb, never over what you're doing: above GRAB while you're being asked, and where GRAB was once you're at it.
+   Then nothing else is there to press by mistake: GRAB, EAT, ZOOM and SPRINT come back when you've done) */
+#nh-act { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(140px, calc(env(safe-area-inset-bottom) + 126px)); transform-origin: 100% 50%; box-sizing: border-box; max-width: calc(100% - 184px - env(safe-area-inset-left) - env(safe-area-inset-right)); pointer-events: auto; touch-action: manipulation; min-height: 54px; padding: 10px 20px; border-radius: 34px; border: 3px solid #fff;
+  background: linear-gradient(180deg, #ff6b8a, #d42a52); color: #fff; font: 900 17px/1.15 var(--fh); letter-spacing: 0.02em; text-wrap: balance; box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 22px rgba(255,90,130,0.6); animation: nhpulse 0.9s ease-in-out infinite; }
+body.nh-do #nh-act { bottom: max(36px, calc(env(safe-area-inset-bottom) + 14px)); min-width: 130px; min-height: 92px; border-radius: 46px; font-size: 19px; }
+body.nh-job #btn-jump { right: max(132px, calc(env(safe-area-inset-right) + 108px)); bottom: max(210px, calc(env(safe-area-inset-bottom) + 196px)); } body.nh-job:not(.ui-drive) #btn-sit { bottom: max(210px, calc(env(safe-area-inset-bottom) + 206px)); }
+body.nh-do #btn-jump, body.nh-job #btn-zoom, body.nh-do #btn-zoom, body.nh-do #btn-grab, body.nh-do #btn-eat, body.nh-do #btn-throw, body.nh-do #btn-sit, body.nh-do:not(.nh-roam) #btn-sprint { display: none !important; }
+/* (a phone on its side: the words keep to the left, so whoever's talking to you is clear of them) */
+@media (orientation: landscape) and (max-height: 540px) { body.nh-job #btn-jump { right: max(226px, calc(env(safe-area-inset-right) + 202px)); bottom: max(18px, env(safe-area-inset-bottom)); } #nh-gps, #nh-want, #nh-gps.mini + #nh-want + #nh-dzb, #nh-dzb { width: min(440px, calc(50% - 92px - env(safe-area-inset-left))); } }
+@media (orientation: landscape) and (max-height: 380px) { #nh-gps:not(.mini):has(~ #nh-dzb:not([hidden])) .l3 { display: none; } }
+@keyframes nhpulse { 50% { transform: scale(1.05); } }
 @keyframes nhup { from { transform: translateY(0) scale(0.6); opacity: 1; } to { transform: translateY(-120px) scale(1.2); opacity: 0; } }
 `;
 const ARROW_SVG = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2 L21 20 L12 15.5 L3 20 Z" fill="#fff" stroke="rgba(0,0,0,0.35)" stroke-width="1.2" stroke-linejoin="round"/></svg>';
@@ -528,7 +547,7 @@ class NhUI {
     this.M = M;
     if (!document.getElementById('nh-css')) { const s = document.createElement('style'); s.id = 'nh-css'; s.textContent = CSS; document.head.appendChild(s); }
     const host = document.getElementById('hud') || document.body, root = this.root = document.createElement('div'); root.id = 'nh';
-    root.innerHTML = `<div id="nh-bar"><div class="tr"><i class="fi"></i>${[0.35, 0.62, 0.86].map(x => `<i class="tk" style="left:${x * 100}%"></i>`).join('')}<span class="ti">⏱ 0:00</span>
+    root.innerHTML = `<div id="nh-bar"><div class="tr"><i class="fi"></i><span class="nm">🍫 HANGRY-O-METER</span><i class="cp"></i><i class="cp r"></i>${[0.35, 0.62, 0.86].map(x => `<i class="tk" style="left:${x * 100}%"></i>`).join('')}<span class="ti">⏱ 0:00</span>
         <div class="fc"><div class="im">${faceImg('joan')}</div><span class="st">PECKISH</span></div></div></div>
       <div id="nh-gps"><div class="mn"><div class="ar"><i>${ARROW_SVG}</i></div><div class="tx"><div class="l1"></div><div class="l2"></div></div></div><div class="l3"></div></div>
       <div id="nh-want"></div><div id="nh-dzb" hidden></div><button id="nh-act" hidden></button>`;
@@ -552,7 +571,7 @@ class NhUI {
   }
   gps(ang, l1, l2, l3, kind, l3cls) {
     if (ang != null) { const d = Math.round(ang * 180 / Math.PI / 3) * 3; this.set(this.el.arrow.style, 'ang', `rotate(${d}deg)`, 'transform'); }
-    let ch = this.set(this.el.l1, 'l1', l1); ch = this.set(this.el.l2, 'l2', l2) || ch; ch = this.set(this.el.l3, 'l3', l3, 'innerHTML') || ch;
+    l1 = mine(l1); let ch = this.set(this.el.l1, 'l1', l1); ch = this.set(this.el.l2, 'l2', l2) || ch; ch = this.set(this.el.l3, 'l3', l3, 'innerHTML') || ch;
     if (this.cache.l3c !== l3cls) { this.cache.l3c = l3cls; this.el.l3.className = 'l3 ' + (l3cls || ''); ch = true; }
     if (this.cache.gk !== kind) { this.cache.gk = kind; this.el.gps.className = kind || ''; ch = true; }
     // (the GPS can grow to two lines: whatever sits under it moves down with it, never over it. Measured only when its words
@@ -566,9 +585,11 @@ class NhUI {
     clearTimeout(this.wantT); this.wantT = later(() => w.classList.remove('on'), secs * 1000);
   }
   place(el) { const r = this.el.gps.getBoundingClientRect(); el.style.top = Math.round(r.bottom + 8) + 'px'; }
-  banner(html) { const b = this.el.dzb; if (!html) { if (!b.hidden) b.hidden = true; this.cache.dzb = null; return; } if (this.cache.dzb !== html) { this.cache.dzb = html; b.innerHTML = html; } b.hidden = false; this.place(b); }
+  banner(html) { const b = this.el.dzb; if (!html) { if (!b.hidden) b.hidden = true; this.cache.dzb = null; return; } if (this.cache.dzb !== html) { this.cache.dzb = html; b.innerHTML = mine(html); } if (b.hidden) { clearTimeout(this.wantT); this.el.want.classList.remove('on'); } b.hidden = false; this.place(b); }
   action(text, fn) { const a = this.el.act; if (!text) { if (!a.hidden) a.hidden = true; this.onAct = null; this.cache.act = null; return; } this.onAct = fn; if (this.cache.act !== text) { this.cache.act = text; a.textContent = text; } a.hidden = false; }
-  dispose() { clearTimeout(this.wantT); this.root.remove(); document.body.classList.remove('nh-on', 'nh-modal'); }
+  // (what you're at: 'nh-job' there's a button for it, 'nh-do' you're in the middle of it, 'nh-roam' it takes you round the house. The styles above clear the way for it)
+  job(cls) { if (this.cache.job === cls) return; const B = document.body.classList; for (const c of ['nh-job', 'nh-do', 'nh-roam']) B.toggle(c, cls.includes(c)); this.cache.job = cls; }
+  dispose() { clearTimeout(this.wantT); this.root.remove(); document.body.classList.remove('nh-on', 'nh-modal', 'nh-job', 'nh-do', 'nh-roam'); }
 }
 
 // ---------------------------------------------------------------- in the world: a gold arrow over what she wants, a ring round Nan
@@ -583,18 +604,34 @@ function labelSprite(text, { bg = 'rgba(40,10,6,0.85)', fg = '#ffd27a', border =
     g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, hh / 2 + 3, w - 40); });
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest, fog: false })); s.scale.set(h * 4, h, 1); s.renderOrder = 12; return s;
 }
+// what the arrow's made of: a gilt point with a rolled rim, a candy-cane shaft and a bauble on top, all one turned piece. It's lit by a little painted ball of
+// light (a matcap), so it shines the same whichever way it's spun. (Drawn over whatever's in front of it, bottom to top, so its own far side never shows)
+function arrowGeo() {
+  const N = 30, G = [0xffd24a, 0xc98a1e, 0xffe9a0].map(c => new THREE.Color(c)), RED = new THREE.Color(0xd8152c), WHT = new THREE.Color(0xfffaf2), P = [], C = [], I = [], prof = [];
+  const add = (y, r, c) => prof.push([y, r, c]); add(-0.002, 0.0005, 2); add(0.004, 0.007, 2); add(0.05, 0.043, 0); add(0.056, 0.05, 1); add(0.062, 0.051, 1); add(0.1, 0.081, 0); add(0.15, 0.114, 0); add(0.172, 0.13, 0); for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + i / 8 * Math.PI; add(0.186 + Math.sin(a) * 0.014, 0.124 + Math.cos(a) * 0.012, i < 5 ? 0 : 2); } add(0.2005, 0.112, 1); add(0.203, 0.07, 0); add(0.21, 0.064, 2); add(0.216, 0.056, 1); add(0.218, 0.0465, 1);
+  for (let i = 0; i <= 22; i++) add(0.2181 + i / 22 * 0.13, 0.046, 'cane'); add(0.35, 0.052, 1); add(0.357, 0.055, 2); add(0.364, 0.052, 0); add(0.367, 0.024, 1); add(0.374, 0.02, 1); for (let i = 0; i <= 9; i++) { const a = -1.05 + i / 9 * (Math.PI / 2 + 1.05); add(0.397 + Math.sin(a) * 0.027, Math.max(0.0004, Math.cos(a) * 0.027), 'ball'); }
+  for (const [y, r, c] of prof) for (let j = 0; j <= N; j++) { const a = j / N * Math.PI * 2; P.push(Math.cos(a) * r, y, Math.sin(a) * r); const t = ((j / N * 2 + (y - 0.2181) / 0.13 * 1.5) % 1 + 1) % 1, k = c === 'cane' ? (t < 0.5 ? RED : WHT) : c === 'ball' ? RED : G[c]; C.push(k.r, k.g, k.b); }
+  for (let i = 0; i < prof.length - 1; i++) for (let j = 0; j < N; j++) { const a = i * (N + 1) + j, b = a + N + 1; I.push(a, b, a + 1, a + 1, b, b + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+}
+const shineTex = () => canvasTex(256, 256, (g, w) => { g.fillStyle = '#5c5048'; g.fillRect(0, 0, w, w); const a = g.createRadialGradient(w * 0.4, w * 0.3, 4, w / 2, w / 2, w * 0.52); a.addColorStop(0, '#ffffff'); a.addColorStop(0.35, '#f2ece4'); a.addColorStop(0.75, '#a79a8c'); a.addColorStop(1, '#5c5048'); g.fillStyle = a; g.beginPath(); g.arc(w / 2, w / 2, w / 2, 0, 7); g.fill();
+  const r = g.createRadialGradient(w / 2, w / 2, w * 0.38, w / 2, w / 2, w * 0.5); r.addColorStop(0, 'rgba(255,240,210,0)'); r.addColorStop(0.8, 'rgba(255,236,200,0.5)'); r.addColorStop(1, 'rgba(255,236,200,0)'); g.fillStyle = r; g.fillRect(0, w * 0.5, w, w * 0.5); g.filter = 'blur(3px)'; g.fillStyle = 'rgba(255,255,255,0.95)'; g.beginPath(); g.ellipse(w * 0.37, w * 0.25, w * 0.11, w * 0.06, -0.5, 0, 7); g.fill(); g.filter = 'none'; });
+// the ring on the floor round Nan: a gilt band with a wreath of holly laid on it and little arrows pointing in to her
+const wreathTex = () => canvasTex(1024, 1024, (g, w) => { const c = w / 2, u = w / 1.08; g.translate(c, c); g.lineCap = g.lineJoin = 'round'; const circ = (r, lw, s) => { g.beginPath(); g.arc(0, 0, r * u, 0, 7); g.lineWidth = lw * u; g.strokeStyle = s; g.stroke(); };
+  circ(0.46, 0.08, 'rgba(110,62,6,0.9)'); circ(0.46, 0.07, '#f0b42c'); circ(0.487, 0.007, '#fff2bd'); circ(0.433, 0.007, '#fff2bd'); circ(0.478, 0.004, '#9a6410'); circ(0.442, 0.004, '#9a6410'); for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; g.fillStyle = i % 2 ? '#ffdf80' : '#d79420'; g.beginPath(); g.arc(Math.cos(a) * 0.46 * u, Math.sin(a) * 0.46 * u, 0.0065 * u, 0, 7); g.fill(); }
+  const leaf = (L) => { g.beginPath(); g.moveTo(0, 0); for (const [x, y] of [[0.2, -0.24], [0.36, -0.13], [0.55, -0.27], [0.68, -0.12], [1, 0], [0.68, 0.12], [0.55, 0.27], [0.36, 0.13], [0.2, 0.24]]) g.lineTo(x * L, y * L); g.closePath(); g.fillStyle = '#1f7a3a'; g.fill(); g.lineWidth = 2.4; g.strokeStyle = '#0c3d1b'; g.stroke(); g.beginPath(); g.moveTo(0.05 * L, 0); g.lineTo(0.92 * L, 0); g.strokeStyle = '#84c98f'; g.lineWidth = 2; g.stroke(); };
+  for (let i = 0; i < 12; i++) { g.save(); g.rotate(i / 12 * Math.PI * 2); g.translate(0.46 * u, 0); for (const q of [1.05, 2.1, -1.05, -2.1]) { g.save(); g.rotate(q); leaf(0.068 * u); g.restore(); } for (const [x, y] of [[-0.011, 0], [0.008, -0.01], [0.008, 0.01]]) { g.fillStyle = '#d3122b'; g.beginPath(); g.arc(x * u, y * u, 0.011 * u, 0, 7); g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#6d0714'; g.stroke(); g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.arc((x - 0.003) * u, (y - 0.004) * u, 0.003 * u, 0, 7); g.fill(); } g.restore(); }
+  for (let i = 0; i < 12; i++) { g.save(); g.rotate((i + 0.5) / 12 * Math.PI * 2); g.translate(0.4 * u, 0); g.beginPath(); g.moveTo(0.012 * u, -0.022 * u); g.lineTo(-0.012 * u, 0); g.lineTo(0.012 * u, 0.022 * u); g.lineWidth = 0.013 * u; g.strokeStyle = '#7a4a08'; g.stroke(); g.lineWidth = 0.008 * u; g.strokeStyle = '#ffe08a'; g.stroke(); g.restore(); } });
 class Markers {
   constructor(g) {
-    this.g = g; this.t = 0; const root = this.root = new THREE.Group(); g.scene.add(root);
-    const gold = (o = 1, dt = true) => new THREE.MeshBasicMaterial({ color: 0xffc83a, transparent: true, opacity: o, depthWrite: false, depthTest: dt, fog: false });
+    this.g = g; this.t = 0; const root = this.root = new THREE.Group(); root.name = 'nan markers'; g.scene.add(root);
     const arrow = this.arrow = new THREE.Group();
-    const hd = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.2, 24), gold(0.95, false)); hd.rotation.x = Math.PI; hd.position.y = 0.1;
-    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 16), gold(0.95, false)); sh.position.y = 0.27;
+    const hd = new THREE.Mesh(arrowGeo(), new THREE.MeshMatcapMaterial({ matcap: shineTex(), vertexColors: true, transparent: true, depthWrite: false, depthTest: false, fog: false, toneMapped: false }));
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); halo.scale.setScalar(0.42); halo.position.y = 0.04; halo.material.opacity = 0.7;
-    for (const m of [hd, sh, halo]) { m.renderOrder = 30; arrow.add(m); }
+    for (const m of [halo, hd]) { m.renderOrder = m === hd ? 30.5 : 30; arrow.add(m); }
     this.tag = labelSprite('NAN WANTS THIS', { h: 0.1, depthTest: false }); this.tag.position.y = 0.52; this.tag.renderOrder = 31; arrow.add(this.tag);
     root.add(arrow); arrow.visible = false;
-    const ring = this.ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.5, 48), gold(0.85)); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 12;
+    const ring = this.ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.54, 48), new THREE.MeshBasicMaterial({ map: wreathTex(), transparent: true, depthWrite: false, fog: false })); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 12;
     this.nanTag = labelSprite('GIVE IT TO NAN!', { h: 0.12, depthTest: false }); this.nanTag.renderOrder = 31;
     this.nan = new THREE.Group(); this.nan.add(ring, this.nanTag); this.nan.visible = false; root.add(this.nan);
     // what she wants, in a thought bubble over her head
@@ -604,9 +641,9 @@ class Markers {
   }
   setBubble(type) {
     if (this.bubbleFor === type) return; this.bubbleFor = type; const m = this.bubble.material; if (m.map) m.map.dispose();
-    m.map = canvasTex(256, 224, (g) => { g.fillStyle = '#fff'; g.strokeStyle = '#5a2a14'; g.lineWidth = 6;
-      for (const [x, y, r] of [[70, 200, 10], [92, 178, 16]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); }
-      g.beginPath(); g.ellipse(140, 92, 106, 80, 0, 0, 7); g.fill(); g.stroke(); g.font = '96px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(EMOJI[type] || '🍫', 140, 96); });
+    m.map = canvasTex(256, 224, (g) => { const cloud = (q) => { g.beginPath(); for (let i = 0; i < 11; i++) { const a = i / 11 * Math.PI * 2 + 0.2, r = 27 + (i % 3) * 5; g.moveTo(140 + Math.cos(a) * 77 + r + q, 92 + Math.sin(a) * 54); g.arc(140 + Math.cos(a) * 77, 92 + Math.sin(a) * 54, r + q, 0, 7); } g.moveTo(224, 92); g.ellipse(140, 92, 84, 62, 0, 0, 7); }, puff = g.createRadialGradient(118, 62, 10, 140, 92, 122); puff.addColorStop(0, '#ffffff'); puff.addColorStop(0.62, '#fdfaf5'); puff.addColorStop(1, '#dcd3cb');
+      for (const [x, y, r] of [[70, 200, 9], [90, 180, 14]]) { g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.fillStyle = '#5a2a14'; g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = puff; g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, 7); g.fill(); }
+      cloud(4.5); g.fillStyle = '#5a2a14'; g.fill(); cloud(0); g.fillStyle = puff; g.fill(); g.shadowColor = 'rgba(60,30,10,0.4)'; g.shadowBlur = 8; g.shadowOffsetY = 4; g.fillStyle = '#000'; g.font = '96px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(EMOJI[type] || '🍫', 140, 96); });
     m.needsUpdate = true;
   }
   update(dt, { tgt, holdingEdible, holdingWanted, nan, want, v, showBubble }) {
@@ -617,7 +654,7 @@ class Markers {
     this.nan.visible = !!(holdingEdible && nan);
     if (nan) { const hp = nan.headPos(_w);
       if (this.nan.visible) { const rt = nan.rag.root, fy = floorY(this.g.room, rt.x, rt.z); this.nan.position.set(rt.x, 0, rt.z); this.ring.position.y = fy + 0.02; this.ring.scale.setScalar(1 + 0.08 * Math.sin(this.t * 5));
-        this.ring.material.color.set(holdingWanted ? 0xffc83a : 0xffffff); this.nanTag.position.y = hp.y + 0.62; this.nanTag.visible = hp.distanceTo(p.head) > 1.0 && !this.g.renderer.xr.isPresenting; }
+        this.ring.material.color.set(holdingWanted ? 0xffffff : 0xa9b8cc); this.nanTag.position.y = hp.y + 0.62; this.nanTag.visible = hp.distanceTo(p.head) > 1.0 && !this.g.renderer.xr.isPresenting; }
       this.bubble.visible = !!(showBubble && want) && !this.g.renderer.xr.isPresenting; if (this.bubble.visible) { this.setBubble(want); this.bubble.position.set(hp.x + 0.18, hp.y + 0.42 + Math.sin(this.t * 2) * 0.02, hp.z); }
       const cross = v >= 0.62, k = v >= 0.86 ? 1.8 : 1;
       for (let i = 0; i < this.steam.length; i++) { const s = this.steam[i], u = s.userData; u.t = (u.t + dt * 0.9 * k) % 1; s.visible = cross;
@@ -741,9 +778,8 @@ export class Hangry {
       this.nanWas = { slap: j.slap, hitBy: j.hitBy }; j.slap = () => null; j.hitBy = () => null;
       this.castWas = g.player.cast; this.castNow(); }
     this.gateWas = Character.sayGate; Character.sayGate = (c) => this.sayGate(c) && (!this.gateWas || this.gateWas(c));
-    if (g.items.halos) g.items.halos.visible = false;      // (food glows a little in the other games: in this one only what she wants does)
     this.pickWant(true); if (g.test) return;      // (the test room: there's nothing you've got to do)
-    g.hud.toast(g.vr ? "Nan's hangry! Follow the lights to what she wants, then hold it to her mouth." : "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
+    g.hud.tip('nan-how', { title: "Nan's hangry!", line: 'Follow the lights to what she wants', small: 'Then hold it to her mouth', flat: "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win." }, 6);
   }
   // who you can pick up: not Nan, nor whoever you're lending a hand
   castNow() { const j = this.joan; if (this.castWas) this.g.player.cast = this.g.cast.filter(c => c !== j && !(this.dz && this.dz.busy(c))); }
@@ -753,7 +789,7 @@ export class Hangry {
     const j = this.joan; if (j && this.nanWas) { j.slap = this.nanWas.slap; j.hitBy = this.nanWas.hitBy; this.nanWas = null; }
     if (this.castWas) { g.player.cast = this.castWas; this.castWas = null; }
     if (this.gateWas !== undefined) { Character.sayGate = this.gateWas || null; this.gateWas = undefined; }
-    this.ui && this.ui.dispose(); this.mk && this.mk.dispose(); this.glow.rest(); if (g.items.halos) g.items.halos.visible = true; g.offered = g.offeredBy = null;
+    this.ui && this.ui.dispose(); this.mk && this.mk.dispose(); this.glow.rest(); g.offered = g.offeredBy = null;
     if (j) { j.habitT = rnd(4, 9); j.waveCool = 0; }
   }
   // what she's after next, and it's put out FRESH for her, somewhere completely different from the last two: another
@@ -837,6 +873,7 @@ export class Hangry {
       if (h.v > 0.001) this.pickWant();
       return true;
     }
+    if (g.tubs && g.tubs.radar.nanHas(it, this)) return true;      // (any chocolate's welcome: chocradar.js)
     // the wrong thing: crosser, and she gives it back
     h.v = Math.min(1, h.v + T.wrongUp); this.wrong++;
     this.letGo(it); it.nhNo = this.age + 2.5; it.thrownByPlayer = false; it.resting = false; it.heldBy = null;
@@ -873,15 +910,16 @@ export class Hangry {
   puff(at) { const g = this.g; g.crumbs.burst(at, ['#ffffff', '#eef3ff', '#ffd27a', '#ffffff'], 34, 1.8); }
   // who's next: anybody who hasn't had a go yet this time, and nobody twice till they all have; whoever came longest ago first, more or less
   // (it remembers from one game to the next)
+  // (and which of theirs: everybody has two, turn and turn about: favours.js nextOf)
   dzPick(only) {
-    const ids = FAVOURS.filter(id => Favour.can(this, id) && !(!only && this.gotHers && (id === 'joan' || id === 'teddy'))); if (only) return ids.includes(only) ? only : null;
+    if (only) return Favour.can(this, only) ? only : null; const ids = FAVOURS.filter(id => nextOf(this, id) && !(this.gotHers && (id === 'joan' || id === 'teddy')));
     const R = this.g.__dzLast || (this.g.__dzLast = []), fresh = ids.filter(id => !this.dzLog.includes(id)), L = (fresh.length ? fresh : ids).map(id => [R.indexOf(id), Math.random(), id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    return L.length ? pick(L.slice(0, 3))[2] : null;
+    return L.length ? nextOf(this, pick(L.slice(0, 3))[2]) : null;
   }
   dzStart(only = null) {
     if (this.dz || this.ended) return false; const id = only || (this.dzId && Favour.can(this, this.dzId) ? this.dzId : this.dzPick()); if (!id || (only && !this.dzPick(only))) return false;
-    const d = new Favour(this, id); this.dz = d; if (!d.begin()) { this.dz = null; d.ended = true; this.dzId = only || this.dzWait > 4 ? null : id; this.castNow(); return false; }      // (no room in front of you just now: the same one, in a moment)
-    this.dzId = null; this.dzWait = 0; this.hush(); this.dzCount++; this.dzLog.push(id); this.g.__dzLast = (this.g.__dzLast || []).filter(o => o !== id).concat(id);
+    const d = new Favour(this, id), w = d.id; this.dz = d; if (!d.begin()) { this.dz = null; d.ended = true; this.dzId = only || this.dzWait > 4 ? null : id; this.castNow(); return false; }      // (no room in front of you just now: the same one, in a moment)
+    this.dzId = null; this.dzWait = 0; this.hush(); this.dzCount++; this.dzLog.push(w); didOne(this, id); this.g.__dzLast = (this.g.__dzLast || []).filter(o => o !== w).concat(w);
     return true;
   }
   dzEnded(d) { if (this.dz === d) { this.dz = null; if (d.ok) this.dzDone++; } this.dzNext = this.dzInterval(); }
@@ -893,14 +931,14 @@ export class Hangry {
   askTick(dt) {
     const k = this.often; if (!this.dz && k !== 1) { if (k > 0) { if (this.dzNext > 0) this.dzNext -= dt * (k - 1); } else this.dzNext = Math.max(this.dzNext, 1) + dt; }
     const q = this.dzAsk; if (!q || this.dz) return; this.dzNext = Math.max(this.dzNext, 1); q.t += dt; if ((q.look -= dt) > 0) return; q.look = 0.1; this.dzWait = q.t;      // (no room right in front of you: a moment later anywhere round you will do, as in the game)
-    if (this.dzStart(q.id)) this.dzAsk = null; else if (q.t > 5) { this.dzAsk = null; const s = `${who(q.id)} can't get to you just here. Try where there's more room`; if (this.g.vr) this.g.vr.say(s, 4); else this.g.hud.toast(s, 4); }
+    if (this.dzStart(q.id)) this.dzAsk = null; else if (q.t > 5) { this.dzAsk = null; const s = `${who(whose(q.id))} can't get to you just here. Try where there's more room`; if (this.g.vr) this.g.hud.tip('dz', { title: 'Lending a hand', line: s }, 4); else this.g.hud.toast(s, 4); }
   }
   // ONE IN PARTICULAR ASKS, NOW (the test room, and the developer panel on a phone or computer). The same one again: started over
   ask(id) {
-    const g = this.g, p = g.player; if (!this.started || this.ended || !FAVOURS.includes(id)) return false; if (this.dz) { const d = this.dz; d.cleanup(); if (this.dz === d) this.dz = null; }
+    const g = this.g, p = g.player; if (!this.started || this.ended || !TASKS.includes(id)) return false; if (this.dz) { const d = this.dz; d.cleanup(); if (this.dz === d) this.dz = null; }
     if (g.carrier && g.carrier.who) g.carrier.drop(); for (const h of p.hands) { if (h.heldPart) p.releaseTommy(h); h.fvM = 3; }      // (the trigger that pressed the button doesn't take it off them as well: favours.js presses)
     for (let it; (it = this.holdingWanted());) { this.letGo(it); it.heldBy = null; g.items.remove(it); }      // (with Nan's treat in your hand they'd wait for you: it's put down first, and another's out for her)
-    if (id !== 'joan' && id !== 'teddy') { const c = g.who(id); if (c && (c.down || c.rag.mode !== 'anim')) { if (g.life) g.life.release(c); c.rag.setMode('anim', 0); c.state = 'idle'; c.stateT = 0; } }
+    const w = whose(id); if (w !== 'joan' && w !== 'teddy') { const c = g.who(w); if (c && (c.down || c.rag.mode !== 'anim')) { if (g.life) g.life.release(c); c.rag.setMode('anim', 0); c.state = 'idle'; c.stateT = 0; } }
     this.dzAsk = { id, t: 0, look: 0 }; this.told = false; return true;
   }
   // (the test room: Nan keeps what she's after to herself, no gold and no signs, till you've said what it's to be)
@@ -951,7 +989,7 @@ export class Hangry {
     if (dzt) { goal = _w.set(dzt.x, dzt.y, dzt.z); what = dzt.what; kind = 'dz'; near = dzt.near || 1.4; }
     else if (dz && !nanNow) { kind = 'dz'; }
     else if (wantedHeld && j) { j.headPos(_w); goal = _w; what = '👵 Nan'; kind = 'nan'; near = 2.4; }
-    else { const it = this.nearestWanted(); if (it) { const pl = this.itemPlace(it); goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = `${pl.room} · ${pl.text}`; tgtDoor = pl.door;
+    else { const it = this.nearestWanted(); if (it) { const pl = this.itemPlace(it); goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = `${pl.room} · ${pl.text}`; this.tgtIn = inZone(zoneAt(g.room, it.pos.x, it.pos.z)); tgtDoor = pl.door;
       if (tgtDoor && !tgtDoor.d.isOpen) { const hd = tgtDoor.d.handle ? tgtDoor.d.handle() : tgtDoor.c; goal.set(hd.x + tgtDoor.out.x * 0.05, hd.y, hd.z + tgtDoor.out.z * 0.05); } } }
     this.mk.door(tgtDoor && !this.dz && g.player.head.distanceTo(tgtDoor.c) < 3.2 ? tgtDoor : null);
     const G = this.gps.update(dt, goal, near, tgtDoor && kind === '' ? tgtDoor.out : null);
@@ -967,8 +1005,8 @@ export class Hangry {
     else { const k = this.often, s = Math.max(0, Math.ceil(this.dzNext / (k || 1))); l3 = wantedHeld || !k ? '' : `🙋 Someone needs a hand in <b>${mmss(s)}</b>`; l3c = s <= 5 ? 'soon' : ''; }
     if (!goal) G.ang = null;
     this.ui.meter(h.v, st, this.clock, h.v >= 1);
-    this.ui.gps(G.ang, l1, l2, l3, kind, l3c);
-    if (dw && !wantedHeld && !g.renderer.xr.isPresenting) { const f = dz.who(); this.ui.banner(`${f === 'teddy' ? '<span style="font-size:26px">🐩</span>' : `<img src="${faceURL(f)}" alt="">`}<span><b>${esc(dw.line)}</b>${dw.how ? `<small>${esc(dw.how)}</small>` : ''}</span>`); this.ui.action(dw.btn, () => dz.act()); } else { this.ui.banner(null); this.ui.action(null); }
+    this.ui.gps(G.ang, l1, l2, l3, dw && !wantedHeld && !(goal && G.dist > 3) ? 'dz mini' : kind, l3c);
+    if (dw && !wantedHeld && !g.renderer.xr.isPresenting) { const f = dz.who(); this.ui.banner(`${f === 'teddy' ? '<span style="font-size:26px">🐩</span>' : `<img src="${faceURL(f)}" alt="">`}<span><b>${esc(dw.line)}</b>${dw.how ? `<small>${esc(dw.how)}</small>` : ''}</span>`); this.ui.action(dw.btn, () => dz.act()); const T = dz.T; this.ui.job((dw.btn ? 'nh-job' : '') + (dz.phase === 'do' && !T.loose && (!T.self || dz.holder() || (dw.btn && dz.id === 'michael')) ? ' nh-do' : '') + (T.roam ? ' nh-roam' : '')); } else { this.ui.banner(null); this.ui.action(null); this.ui.job(''); }
     // (in the headset the page isn't there: a card over Nan's head, fairy lights on the floor and a sign (vrhouse.js))
     const vr = g.renderer.xr.isPresenting && g.vr; if (vr) this.vrCards(vr, dt, { st, j, kind, goal, G, dz, dw, dzt, wantedHeld, edible, tgtDoor, near });
     const tgtItem = !dz && !wantedHeld ? this.nearestWanted() : null;
@@ -1001,12 +1039,12 @@ export class Hangry {
   }
   // what the headset's cards say
   vrCards(vr, dt, { st, j, kind, goal, G, dz, dw, dzt, wantedHeld, edible, tgtDoor, near }) {
-    const D = this._vr || (this._vr = {}), cap = (s) => s[0].toUpperCase() + s.slice(1), w = this.want; D.v = this.hunger.v; D.stage = st; D.nan = j; D.goal = goal; D.way = goal ? this.gps : null; D.door = goal ? G.door : null; D.beside = null; D.lift = 0.46; D.emoji = ''; D.where = ''; D.title = '';
+    const D = this._vr || (this._vr = {}), cap = (s) => s[0].toUpperCase() + s.slice(1), w = this.want; D.v = this.hunger.v; D.stage = st; D.nan = j; D.goal = goal; D.way = goal ? this.gps : null; D.door = goal ? G.door : null; D.beside = null; D.lift = 0.46; D.emoji = ''; D.where = ''; D.title = ''; D.todo = ''; D.how = '';
     // (lending a hand: the sign's beside whoever it is, or over what you're after, and the lights only when there's somewhere to go)
     if (kind === 'dz') { const id = dz.who(), c = dzt ? dzt.c : dz.c, far = !!goal && G.dist > 2.6, thing = dzt && !dzt.c; D.name = thing ? cap(plainName(dzt.what)) : who(id); D.pic = thing || id === 'teddy' ? null : c && c.id !== id ? c.id : id; if (dzt && dzt.c) { D.pic = dzt.c.id; D.name = who(dzt.c.id); } D.url = D.pic ? faceURL(D.pic) : ''; D.emoji = D.pic ? '' : /Teddy/.test(dzt ? dzt.what : 'Teddy') ? '🐩' : (/^\p{Extended_Pictographic}/u.exec(dzt.what) || ['🎄'])[0];
-      D.line = G.shut && far ? 'Open this door' : dw.line; D.lift = dz.id === 'teddy' ? 1.05 : 0.5; D.title = dw.line; if (!far) { D.way = null; D.door = null; if (c) { D.goal = null; D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); } } else if (c && !D.door) D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); }
-    else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.shut ? 'Open this door' : G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; }
-    else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtWhere ? cap(this.tgtWhere.split(' · ')[0].toLowerCase()) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : G.shut ? 'Open this door' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; }
+      D.line = G.shut && far ? 'Open this door' : dw.line; D.lift = dz.id === 'teddy' ? 1.05 : 0.5; D.title = dw.line; D.how = far ? `${D.name}: follow the lights` : dw.how || ''; if (!far) { D.way = null; D.door = null; if (c) { D.goal = null; D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); } } else if (c && !D.door) D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); }
+    else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.shut ? 'Open this door' : G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; D.how = D.line === 'This way' ? 'Follow the lights to her' : D.line; }
+    else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtIn ? cap(this.tgtIn) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : G.shut ? 'Open this door' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; D.todo = edible && !wantedHeld ? `Not that one! She wants ${aName(w)}` : `Get Nan ${aName(w)}`; D.how = D.line === 'Pick it up' ? 'Squeeze the side button to pick it up' : /open/i.test(D.line) ? D.line : D.where ? `${D.where}: follow the lights` : 'Follow the lights'; }
     else if (this.mum) { D.name = ''; D.title = 'Test room'; D.where = 'Y: the test board'; }
     else { D.name = ''; D.title = `Find ${aName(w)}`; D.where = 'Have a look round'; }
     if (this.said !== st && this.said != null && st > this.said && st >= 2) vr.say(st === 3 ? `Quick! Nan needs ${aName(w)} now` : "Nan's getting hangry", 3); this.said = st;
@@ -1015,7 +1053,7 @@ export class Hangry {
   end(won) {
     if (this.ended || this.g.test) return; const g = this.g, j = this.joan, time = this.clock; this.endedAt = time;
     if (this.dz) { const d = this.dz; this.dz = null; d.cleanup(); }
-    this.ended = true; this.ui.gps(null, '', '', '', ''); this.ui.action(null); this.ui.banner(null);
+    this.ended = true; this.ui.gps(null, '', '', '', ''); this.ui.action(null); this.ui.banner(null); this.ui.job('');
     let best = null; const key = 'xm_nh_best_' + (g.room.placeId || 'house');
     if (won) { try { const b = parseFloat(localStorage.getItem(key)); best = isFinite(b) ? b : null; if (best == null || time < best) localStorage.setItem(key, String(time)); } catch (e) {} }
     if (j) { const H = this.H; if (won) { H && H.start(j, 'nh_cheer'); j.say("Ooh, I'm stuffed! You ARE good to me. Who wants a cuddle?", 6); } else { H && H.start(j, 'nh_faint'); j.say("Oh, darlings, I'm so hungry I've gone all wobbly. I'll just have a little sit down.", 6); } }

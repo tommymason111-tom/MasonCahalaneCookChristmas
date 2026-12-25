@@ -308,6 +308,7 @@ const SOUNDS = {
   dart(d, t) { click(d, t, 3200, 0.45); tone(d, t, 'sine', 300, 180, 0.06, 0.4, 0.001); noise(d, t + 0.005, 0.04, 'lowpass', 1200, 1, 0.25, 0.001); },   // a dart hitting the board: thunk
   paddle(d, t) { bell(d, t, 540, 0.09, 0.55); click(d, t, 4200, 0.4); noise(d, t, 0.02, 'bandpass', 1100, 3, 0.3, 0.001); },                          // the ping pong bat: tock
   bounce(d, t) { tone(d, t, 'sine', 2350, 2200, 0.025, 0.3, 0.001); tone(d, t, 'sine', 3720, 3600, 0.015, 0.12, 0.001); tone(d, t, 'triangle', 900, 800, 0.02, 0.12, 0.001); click(d, t, 5000, 0.15); },      // the ball on the table: a hollow celluloid pik
+  poolball(d, t) { click(d, t, 2600, 0.7); tone(d, t, 'sine', 2050, 1980, 0.03, 0.5, 0.0006); tone(d, t, 'sine', 3400, 3300, 0.018, 0.2, 0.0006); tone(d, t, 'triangle', 620, 560, 0.025, 0.22, 0.001); },      // one pool ball on another: a hard, round clack
   // ---- the voice of things: a dog, a grunt, a buzzer, an engine
   bark(d, t) { for (const dt of [0, 0.26]) { tone(d, t + dt, 'sawtooth', 520, 300, 0.12, 0.3, 0.008); noise(d, t + dt, 0.1, 'bandpass', 1100, 2, 0.35, 0.005); } },
   grunt(d, t) { const o = tone(d, t, 'sawtooth', 110, 85, 0.45, 0.35, 0.04); wobble(o, t, 0.5, 9, 8); noise(d, t, 0.4, 'bandpass', 500, 2, 0.25, 0.04); },
@@ -349,6 +350,8 @@ const SOUNDS = {
   error(d, t) { tone(d, t, 'square', 180, 180, 0.12, 0.2, 0.003); tone(d, t + 0.15, 'square', 140, 140, 0.18, 0.2, 0.003); },
   // ---- power-ups
   powerup(d, t) { [392, 523, 659, 784, 1047].forEach((f, i) => tone(d, t + i * 0.05, 'square', f, f * 1.02, 0.09, 0.1, 0.003)); bell(d, t + 0.27, 2093, 0.5, 0.25); },
+  magic_down(d, t) { tone(d, t, 'sine', 1500, 130, 0.85, 0.3, 0.01); tone(d, t + 0.02, 'triangle', 2250, 195, 0.8, 0.08, 0.01); [2637, 2093, 1568, 1175, 880].forEach((f, i) => bell(d, t + i * 0.13, f, 0.3, 0.14)); },      // (down to the size of a toy, and back up)
+  magic_up(d, t) { tone(d, t, 'sine', 130, 1500, 0.6, 0.3, 0.01); tone(d, t + 0.02, 'triangle', 195, 2250, 0.55, 0.08, 0.01); [880, 1175, 1568, 2093, 2637].forEach((f, i) => bell(d, t + 0.05 + i * 0.09, f, 0.35, 0.14)); },
   powerdown(d, t) { [784, 659, 523, 392].forEach((f, i) => tone(d, t + i * 0.07, 'triangle', f, f * 0.97, 0.1, 0.16, 0.003)); },
   hoover(d, t) { const o = tone(d, t, 'sawtooth', 90, 240, 0.8, 0.12, 0.2); wobble(o, t, 1.6, 60, 4); noise(d, t, 1.4, 'bandpass', 1400, 1, 0.5, 0.3); },
   suck(d, t) { const f = noise(d, t, 0.25, 'bandpass', 400, 3, 0.4, 0.05); f.frequency.exponentialRampToValueAtTime(3000, t + 0.25); tone(d, t + 0.2, 'sine', 600, 1500, 0.05, 0.25, 0.002); },
@@ -408,6 +411,9 @@ const SOUNDS = {
     const lp = filt(d, 'lowpass', 2600, 1.5);
     for (const [dt, len] of [[0, 0.12], [0.18, 0.12], [0.36, 0.55]]) for (const f of [415, 523, 622]) { const o = tone(lp, t + dt, 'sawtooth', f, f * 0.995, len, 0.09, 0.008); wobble(o, t + dt, len + 0.05, 30, 3); }
   },
+  whistleTune(d, t) {      // somebody whistling to themselves, breathy and not quite in tune: a line of Deck the Halls (trad.), or of Good King Wenceslas (trad.)
+    const N = Math.random() < 0.5 ? [[7, 3], [5, 1], [4, 2], [2, 2], [0, 2], [2, 2], [4, 2], [0, 2], [2, 1], [4, 1], [5, 1], [2, 1], [4, 3], [2, 1], [0, 2]] : [[0, 2], [0, 2], [0, 2], [2, 2], [0, 2], [0, 2], [-5, 4], [-3, 2], [-5, 2], [-3, 2], [-1, 2], [0, 4]]; let x = t + 0.02; const b = 0.15, f0 = 1175;
+    for (const [n, l] of N) { const f = f0 * Math.pow(2, n / 12), o = tone(d, x, 'sine', f * 0.985, f, l * b * 0.96, 0.2, 0.03); wobble(o, x, l * b, 5.5, f * 0.006); noise(d, x, l * b * 0.7, 'bandpass', f, 9, 0.05, 0.02); x += l * b; } },
   whistle_ref(d, t) {  // a referee's pea whistle: a short peep and a long trilling blast
     for (const [dt, len] of [[0, 0.12], [0.2, 0.55]]) { const o = tone(d, t + dt, 'sine', 2950, 2900, len, 0.22, 0.01); wobble(o, t + dt, len + 0.05, 28, 140); noise(d, t + dt, len, 'bandpass', 3000, 3, 0.12, 0.01); }
   },
@@ -514,6 +520,7 @@ const SOUNDS = {
   },
   wipe(d, t) { const o = tone(d, t, 'sine', 1700 + Math.random() * 300, 2300, 0.11, 0.12, 0.02); wobble(o, t, 0.15, 32, 90); noise(d, t, 0.12, 'bandpass', 3000, 2, 0.18, 0.03); },      // a cloth squeaking across a table
   broom(d, t) { noise(d, t, 0.18, 'highpass', 1800, 0.5, 0.35, 0.06); noise(d, t + 0.04, 0.08, 'bandpass', 5200, 1.5, 0.12, 0.01); },      // a broom's bristles: shhk
+  stone_shuffle(d, t) { for (let i = 0; i < 3; i++) { const f = noise(d, t + i * 0.13, 0.14, 'bandpass', 420 + i * 60, 3, 0.55, 0.02); f.frequency.linearRampToValueAtTime(300, t + i * 0.13 + 0.13); } noise(d, t, 0.42, 'highpass', 2600, 1, 0.06, 0.05); tone(d, t + 0.4, 'sine', 78, 46, 0.1, 0.4); },      // something heavy and stone, shuffled along the ground a little way
   mop(d, t) { const f = noise(d, t, 0.25, 'lowpass', 700, 2, 0.5, 0.03); f.frequency.setValueAtTime(700, t); f.frequency.exponentialRampToValueAtTime(1200, t + 0.2); tone(d, t + 0.05, 'sine', 320, 200, 0.12, 0.12, 0.01); },      // a wet mop going round
   keypad(d, t) { const lo = [697, 770, 852, 941][Math.floor(Math.random() * 4)]; tone(d, t, 'sine', 1209, 1209, 0.07, 0.16, 0.002); tone(d, t, 'sine', lo, lo, 0.07, 0.16, 0.002); },      // a keypad key: a phone-style double tone
   unlock(d, t) { [1000, 1333, 2000].forEach((f, i) => tone(d, t + i * 0.06, 'triangle', f, f, 0.05, 0.2, 0.002)); click(d, t + 0.22, 900, 0.5); tone(d, t + 0.22, 'sine', 180, 110, 0.06, 0.3, 0.002); },      // code accepted: bleep bleep bleep, clunk
@@ -532,6 +539,28 @@ const SOUNDS = {
   },
   fry(d, t) { for (let i = 0; i < 14; i++) noise(d, t + Math.random() * 0.5, 0.02, 'bandpass', 2000 + Math.random() * 3000, 2, 0.25, 0.001); noise(d, t, 0.5, 'highpass', 5000, 0.7, 0.08, 0.05); },      // the fryer bubbling and spitting
   flare(d, t) { const f = noise(d, t, 0.7, 'lowpass', 250, 1, 0.8, 0.05); f.frequency.setValueAtTime(250, t); f.frequency.exponentialRampToValueAtTime(1600, t + 0.25); tone(d, t, 'sine', 70, 40, 0.5, 0.5, 0.05); noise(d, t + 0.1, 0.6, 'highpass', 3000, 0.7, 0.1, 0.1); },      // the fat catching: WHOOMPH
+  splash(d, t) {       // into the swimming pool: the slap, the deep gulp of it closing over, and the spray coming down
+    noise(d, t, 0.16, 'lowpass', 1100, 0.7, 0.9, 0.004); tone(d, t + 0.02, 'sine', 170, 55, 0.3, 0.7, 0.01); noise(d, t + 0.05, 0.55, 'bandpass', 2300, 0.6, 0.5, 0.03);
+    for (let i = 0; i < 9; i++) { const u = t + 0.25 + Math.random() * 0.75; tone(d, u, 'sine', 500 + Math.random() * 700, 1100 + Math.random() * 900, 0.05, 0.12, 0.004); } noise(d, t + 0.35, 0.8, 'highpass', 3800, 0.5, 0.16, 0.08); },
+  pool_plop(d, t) { tone(d, t, 'sine', 210, 640, 0.1, 0.5, 0.006); noise(d, t, 0.1, 'lowpass', 1300, 0.8, 0.4, 0.004); noise(d, t + 0.05, 0.25, 'bandpass', 2600, 0.7, 0.2, 0.02); tone(d, t + 0.14, 'sine', 420, 900, 0.05, 0.16, 0.004); },      // something small into water
+  wade(d, t) { noise(d, t, 0.42, 'bandpass', 620, 0.8, 0.5, 0.14); noise(d, t + 0.12, 0.35, 'bandpass', 1900, 0.7, 0.2, 0.1); tone(d, t + 0.2, 'sine', 260 + Math.random() * 120, 520, 0.06, 0.1, 0.01); },      // pushing through it, up to your chest
+  drips(d, t) { noise(d, t, 0.35, 'highpass', 2600, 0.6, 0.35, 0.03); for (let i = 0; i < 12; i++) tone(d, t + 0.1 + i * 0.09 + Math.random() * 0.07, 'sine', 700 + Math.random() * 900, 1500 + Math.random() * 700, 0.035, 0.16 * (1 - i / 14), 0.003); },      // out of it, dripping
+  // ---- behind the clubhouse bar (bar_make.js)
+  ice_in(d, t) { for (let i = 0; i < 7; i++) { const u = t + i * 0.05 + Math.random() * 0.03; bell(d, u, 2500 + Math.random() * 1700, 0.12, 0.2); click(d, u, 3600, 0.25); } },      // ice into a glass
+  ice_one(d, t) { bell(d, t, 2700 + Math.random() * 1500, 0.1, 0.32); click(d, t, 3400, 0.4); bell(d, t + 0.045, 3300 + Math.random() * 900, 0.06, 0.12); },      // one ice cube, on glass
+  glug(d, t) { const f = 170 + Math.random() * 60; tone(d, t, 'sine', f, f * 1.9, 0.07, 0.34, 0.008); noise(d, t, 0.07, 'lowpass', 850, 1.8, 0.2, 0.008); noise(d, t + 0.02, 0.28, 'bandpass', 1900, 0.8, 0.07, 0.06); },      // one glug out of a bottle
+  lid_on(d, t) { click(d, t, 1200, 0.8); tone(d, t, 'triangle', 420, 300, 0.05, 0.4, 0.001); bell(d, t + 0.01, 1450, 0.12, 0.16); },      // a lid going on
+  scoop_dry(d, t) { noise(d, t, 0.16, 'bandpass', 2600, 0.8, 0.4, 0.04); noise(d, t + 0.06, 0.12, 'highpass', 4200, 0.7, 0.2, 0.03); },      // a spoon into something dry
+  shake_tin(d, t) { noise(d, t, 0.1, 'bandpass', 2900, 1.2, 0.5, 0.012); for (let i = 0; i < 3; i++) { bell(d, t + i * 0.022, 1500 + Math.random() * 900, 0.07, 0.18); click(d, t + i * 0.02, 1900, 0.3); } },      // one throw of the shaker: ice on steel
+  blender(d, t) { const o = tone(d, t, 'sawtooth', 120, 290, 2.3, 0.16, 0.25); wobble(o, t, 2.6, 26, 16); const n = noise(d, t, 2.4, 'bandpass', 1500, 0.8, 0.5, 0.2); n.frequency.linearRampToValueAtTime(2500, t + 2); for (let i = 0; i < 14; i++) click(d, t + 0.05 + i * 0.06 + Math.random() * 0.04, 900 + Math.random() * 900, 0.5 - i * 0.03); },
+  steam_milk(d, t) { noise(d, t, 1.5, 'highpass', 4200, 0.7, 0.32, 0.08); const n = noise(d, t + 0.1, 1.4, 'bandpass', 700, 2.5, 0.3, 0.15); n.frequency.linearRampToValueAtTime(1500, t + 1.4); },      // the steam pipe, and the milk under it
+  till(d, t) { click(d, t, 1500, 0.8); tone(d, t, 'sine', 190, 110, 0.06, 0.5, 0.002); bell(d, t + 0.05, 2093, 0.7, 0.4); bell(d, t + 0.13, 2637, 0.9, 0.45); noise(d, t + 0.1, 0.2, 'lowpass', 900, 1, 0.5, 0.01); for (let i = 0; i < 5; i++) bell(d, t + 0.24 + i * 0.03 + Math.random() * 0.02, 1900 + Math.random() * 1200, 0.1, 0.08); },      // the clubhouse till: ker-ching, and the drawer (bar_more.js)
+  optic(d, t) { click(d, t, 900, 0.8); tone(d, t, 'sine', 210, 130, 0.05, 0.4, 0.002); for (let i = 0; i < 4; i++) tone(d, t + 0.12 + i * 0.2, 'sine', 210 + i * 25, 420, 0.07, 0.28, 0.01); noise(d, t + 0.08, 0.9, 'bandpass', 1500, 1.2, 0.09, 0.05); },      // a measure out of a bottle on the wall: clunk, glug glug
+  bar_bell(d, t) { for (const [dt, k] of [[0, 1], [0.27, 0.7]]) { bell(d, t + dt, 1174, 1.9, 0.5 * k); bell(d, t + dt, 1761, 1.2, 0.22 * k); click(d, t + dt, 3400, 0.4 * k); } },      // last orders: clang-clang
+  washing(d, t) { noise(d, t, 1.1, 'lowpass', 520, 1.2, 0.3, 0.2); const n = noise(d, t, 1.05, 'bandpass', 1300, 1, 0.16, 0.3); n.frequency.linearRampToValueAtTime(700, t + 1); tone(d, t, 'sawtooth', 58, 60, 1.0, 0.05, 0.1); },      // the glasswasher going round
+  brew(d, t) { tone(d, t, 'sawtooth', 62, 66, 1.9, 0.12, 0.15); noise(d, t, 1.9, 'bandpass', 420, 1.6, 0.3, 0.2); for (let i = 0; i < 9; i++) tone(d, t + 0.5 + i * 0.15 + Math.random() * 0.08, 'sine', 500 + Math.random() * 300, 900, 0.03, 0.08, 0.003); },      // the coffee machine's pump, and the drips
+  stir_glass(d, t) { for (let i = 0; i < 4; i++) bell(d, t + i * 0.11 + Math.random() * 0.02, 2700 + Math.random() * 500, 0.14, 0.14); },      // a long spoon going round
+  squirt(d, t) { noise(d, t, 0.7, 'highpass', 3000, 0.6, 0.4, 0.03); tone(d, t, 'sawtooth', 240, 170, 0.6, 0.05, 0.05); },      // squirty cream
   dish_splash(d, t) { noise(d, t, 0.2, 'lowpass', 1500, 1, 0.5, 0.004); bell(d, t + 0.02, 480, 0.25, 0.3); bell(d, t + 0.02, 1290, 0.15, 0.1); tone(d, t, 'sine', 200, 120, 0.08, 0.25, 0.002); },      // a pot into the sink
   glass_stack(d, t) { bell(d, t, 3400, 0.18, 0.25); click(d, t, 5500, 0.3); tone(d, t, 'sine', 900, 800, 0.03, 0.2, 0.001); },      // a glass stacked on a glass
   shard(d, t) { for (let i = 0; i < 3; i++) bell(d, t + i * 0.025 + Math.random() * 0.01, 5200 + Math.random() * 2000, 0.05, 0.25); click(d, t, 2600, 0.4); },      // a bit of broken glass into the dustpan
@@ -623,6 +652,12 @@ const SOUNDS = {
   // ---- PROP HUNT (prophunt.js): turning into a prop, the hiders' taunts, a find, a wrong guess, the lock
   ph_seekrole(d, t) { for (let i = 0; i < 3; i++) { const s = t + i * 0.45; tone(d, s, 'sine', 1180, 1170, 0.5, 0.28, 0.003); tone(d, s, 'sine', 2360, 2340, 0.25, 0.06, 0.003); } tone(d, t, 'triangle', 98, 92, 1.4, 0.25, 0.2); },      // you're seeking: a sonar ping sweeping the room
   ph_hiderole(d, t) { [523, 0, 659, 0, 587, 784].forEach((f, i) => { if (f) { tone(d, t + i * 0.11, 'triangle', f, f, 0.08, 0.3, 0.002); click(d, t + i * 0.11, 2400, 0.15); } }); },      // you're hiding: a sneaky pizzicato tiptoe
+  flap(d, t) { for (const [dt, f, a] of [[0, 900, 0.5], [0.045, 520, 0.32]]) { const n = noise(d, t + dt, 0.085, 'bandpass', f, 0.9, a, 0.018); n.frequency.exponentialRampToValueAtTime(f * 0.5, t + dt + 0.09); } },      // a beat of a small bird's wings
+  tweet(d, t) { for (const [dt, a, b, l] of [[0, 3300, 4300, 0.07], [0.1, 4500, 3500, 0.06], [0.2, 3000, 4700, 0.09], [0.34, 4600, 4100, 0.05], [0.41, 4600, 4000, 0.05], [0.48, 4700, 3600, 0.08]]) { tone(d, t + dt, 'sine', a, b, l, 0.2, 0.008); tone(d, t + dt, 'sine', a * 2, b * 2, l * 0.7, 0.03, 0.008); } },      // a robin, pleased with himself
+  // Jimmy's music game: the four notes of Jingle Bells (each a chunky toy bell with a shake of sleigh bells behind it), a wrong one, and the big finish
+  jb_c(d, t) { jingle(d, t, 523.25); }, jb_d(d, t) { jingle(d, t, 587.33); }, jb_e(d, t) { jingle(d, t, 659.26); }, jb_g(d, t) { jingle(d, t, 783.99); },
+  jb_no(d, t) { tone(d, t, 'square', 150, 118, 0.16, 0.16, 0.004); tone(d, t, 'triangle', 225, 177, 0.16, 0.2, 0.004); },
+  jb_end(d, t) { [523.25, 659.26, 783.99, 1046.5].forEach((f, i) => jingle(d, t + 0.12 + i * 0.09, f, 0.7)); for (const f of [523.25, 659.26, 783.99, 1046.5]) bell(d, t + 0.52, f, 1.1, 0.17); for (let i = 0; i < 6; i++) noise(d, t + 0.5 + i * 0.09, 0.05, 'highpass', 6500, 2, 0.16, 0.002); },
   ph_poof(d, t) { const f = noise(d, t, 0.38, 'lowpass', 2600, 1, 0.7, 0.004); f.frequency.exponentialRampToValueAtTime(260, t + 0.38); tone(d, t, 'sine', 760, 170, 0.2, 0.35, 0.002); [1760, 2349, 2794].forEach((fq, i) => bell(d, t + 0.08 + i * 0.05, fq, 0.25, 0.12)); },
   ph_quack(d, t) { for (const dt of [0, 0.2]) { const o = tone(d, t + dt, 'sawtooth', 640, 430, 0.13, 0.32, 0.006); wobble(o, t + dt, 0.15, 30, 40); noise(d, t + dt, 0.1, 'bandpass', 1200, 3, 0.35, 0.004); } },
   ph_kazoo(d, t) { const o = tone(d, t, 'sawtooth', 300, 320, 0.28, 0.26, 0.02); wobble(o, t, 0.3, 7, 10); const o2 = tone(d, t + 0.32, 'sawtooth', 400, 240, 0.45, 0.28, 0.02); wobble(o2, t + 0.32, 0.5, 9, 14); noise(d, t, 0.75, 'bandpass', 1500, 4, 0.12, 0.02); },
@@ -730,6 +765,7 @@ function click(d, t, f, peak) { noise(d, t, 0.012, 'bandpass', f, 6, peak, 0.000
 // a struck bell / glass: the note plus an inharmonic partial, ringing out
 function bell(d, t, f, dur, peak) { tone(d, t, 'sine', f, f * 0.998, dur, peak, 0.002); tone(d, t, 'sine', f * 2.76, f * 2.7, dur * 0.5, peak * 0.3, 0.002); }
 // shake an oscillator's pitch (a growl, a rev, a vibrato)
+function jingle(d, t, f, k = 1) { bell(d, t, f, 0.6, 0.42 * k); tone(d, t, 'triangle', f / 2, f / 2, 0.22, 0.2 * k, 0.003); click(d, t, 2400, 0.35 * k); for (const dt of [0, 0.07]) noise(d, t + dt, 0.05, 'highpass', 6800, 2, 0.12 * k, 0.002); }
 function wobble(o, t, dur, rate, depth) { const l = ctx.createOscillator(); l.frequency.value = rate; const g = ctx.createGain(); g.gain.value = depth; l.connect(g); g.connect(o.frequency); l.start(t); l.stop(t + dur); }
 // a filter on the way out, for shaping a whole sound (a mute, a mouth, a tinny speaker)
 function filt(d, type, f, q = 1) { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f * _pv; x.Q.value = q; x.connect(d); return x; }
@@ -768,7 +804,7 @@ export const SOUND_GROUPS = [
   ['CROWDS', ['crowd_ooh', 'crowd_laugh', 'cheer', 'aww', 'brawl', 'oneeighty', 'anthem', 'siu']],
   ['IMPOSTER JOBS', ['guinness', 'spill', 'ratchet', 'gas_hiss', 'card_beep', 'receipt', 'plug_in', 'decks_on', 'coins', 'reel_stop', 'cherry', 'plunger', 'flush', 'loo_catch', 'soggy', 'page_flip', 'stamp', 'wipe', 'broom', 'mop', 'keypad', 'unlock', 'breaker', 'gas_tap', 'coupler', 'keg_roll', 'pulley', 'parasol', 'fry', 'flare', 'dish_splash', 'glass_stack', 'shard', 'pipe_turn', 'barrier', 'corkscrew', 'cork', 'wine_glass', 'wine_pour', 'napkin', 'fold_done', 'lightswitch', 'bulbs_on', 'shock', 'bulb_in', 'bulb_twist', 'bulb_out', 'grill', 'flip', 'plate_down', 'bin', 'tap_fill', 'watering', 'bloom', 'plop', 'net_scoop', 'quack', 'litter_bin', 'clock_beep', 'punch_clock', 'cutlery', 'match', 'gust', 'fixed']],
   ['IMPOSTER', ['vote', 'alarm', 'emergency', 'kill', 'vent', 'sinister', 'crewmate', 'lightsout', 'eject', 'ghost', 'crt_on']],
-  ['PUB & GAMES', ['game_on', 'point', 'point_lose', 'darts_reset', 'dart', 'paddle', 'bounce', 'bell', 'ding', 'coin', 'jackpot', 'reels', 'glasswasher', 'hatch', 'record_scratch', 'roast', 'warn', 'bubble', 'popout', 'blink', 'cast', 'attack_in', 'pour', 'glass', 'clink', 'can', 'clack', 'clog']],
+  ['PUB & GAMES', ['game_on', 'point', 'point_lose', 'darts_reset', 'dart', 'paddle', 'bounce', 'poolball', 'bell', 'ding', 'coin', 'jackpot', 'reels', 'glasswasher', 'hatch', 'record_scratch', 'roast', 'warn', 'bubble', 'popout', 'blink', 'cast', 'attack_in', 'pour', 'glass', 'clink', 'can', 'clack', 'clog']],
 ];
 // a sound rendered to a buffer offline (the tests): through the same compressor as the speakers. Channel 0 is what
 // comes out of the speakers, channel 1 the mix before the compressor
@@ -782,21 +818,24 @@ export function renderSound(name, { seconds = 4, rate = 22050, pitch = 1 } = {})
   try { SOUNDS[name](m, 0.005); } finally { ctx = was.ctx; noiseBuf = was.noiseBuf; pitchScale = was.pitchScale; _endT = was._endT; _pv = 1; }
   return oc.startRendering();
 }
-const NOVARY = new Set(['fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad']);
+const NOVARY = new Set(['whistleTune', 'fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad', 'jb_c', 'jb_d', 'jb_e', 'jb_g', 'jb_end']);
 
+// (a sugar rush, xmas/extras/sugar.js: how much higher and quicker everybody's voice is, Teddy's as well, and how much quicker the carols go. 1 is as usual. giant: how they all sound when
+// you're the size of a toy, xmas/extras/mincepie.js)
+export const rush = { voice: 1, beat: 1, giant: 1 };
 // Tommy "speaks" in a smooth little babble while his speech bubble is up.
 export function babble(pos, syllables = 8, pitch = 1) {
   if (!ctx || ctx.state !== 'running') return; if (hush) return;
-  const d = out(pos, 0.25, true);
+  const d = out(pos, 0.25, true), up = rush.voice * rush.giant, q = 1 + (up - 1) * 0.55;
   let t = ctx.currentTime + 0.02;
   for (let i = 0; i < syllables; i++) {
-    const f = (140 + Math.random() * 60) * pitch;
+    const f = (140 + Math.random() * 60) * pitch * up;
     const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
-    o.frequency.linearRampToValueAtTime(f * (0.85 + Math.random() * 0.3), t + 0.09);
-    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 900;
-    const g = ctx.createGain(); env(g, t, 0.015, 0.6, 0.08);
+    o.frequency.linearRampToValueAtTime(f * (0.85 + Math.random() * 0.3), t + 0.09 / q);
+    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 900 * up;
+    const g = ctx.createGain(); env(g, t, 0.015 / q, 0.6, 0.08 / q);
     o.connect(flt); flt.connect(g); g.connect(d); o.start(t); o.stop(t + 0.15);
-    t += 0.09 + Math.random() * 0.06 + (Math.random() < 0.15 ? 0.12 : 0);
+    t += (0.09 + Math.random() * 0.06 + (Math.random() < 0.15 ? 0.12 : 0)) / q;
   }
   _endT = t + 0.2; release(d);
 }
@@ -1044,15 +1083,19 @@ export const audioCtx = () => ctx;
 export function decodeClip(ab) { return ctx ? new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)) : Promise.resolve(null); }
 // starts it now; returns how long it lasts (seconds)
 // (bus: 'voices', or 'narrator' for the game's own voice, which has its own slider)
-export function playBuffer(buf, pos = null, vol = 1, key = null, bus = 'voices') {
+// (whoever's talking is on the move: the sound goes with them)
+export function moveVoice(key, pos) { const s = VPLAY.get(key), p = s && s._g && s._g._p; if (!p || !ctx) return; if (p.positionX) { const t = ctx.currentTime; for (const k of ['X', 'Y', 'Z']) p['position' + k].setTargetAtTime(pos[k.toLowerCase()], t, 0.05); } else p.setPosition(pos.x, pos.y, pos.z); }
+export function playBuffer(buf, pos = null, vol = 1, key = null, bus = 'voices', rate = 1) {      // (bus: false = the sound effects' own; rate: a little higher or lower)
   if (!ctx || !buf) return 0; if (hush && pos) return buf.duration; if (key) stopVoice(key);
-  const src = ctx.createBufferSource(); src.buffer = buf; const g = out(pos, 1.6 * vol, bus); src.connect(g); src.start();
+  const src = ctx.createBufferSource(); src.buffer = buf; if (rate !== 1) src.playbackRate.value = rate; const g = out(pos, 1.6 * vol, bus); src.connect(g); src.start();
   if (key) { VPLAY.set(key, src); src._g = g; src._v = 1.6 * vol; }
   src.onended = () => { try { src.disconnect(); g.disconnect(); if (g._p) g._p.disconnect(); } catch (e) {} if (key && VPLAY.get(key) === src) VPLAY.delete(key); };
-  return buf.duration;
+  return buf.duration / rate;
 }
 // a line playing turned right down for a few seconds (the narrator, while someone in the game says something)
 export function duckVoice(key, secs) { const s = VPLAY.get(key); if (!s || !s._g || !ctx) return; const t = ctx.currentTime, g = s._g.gain; g.cancelScheduledValues(t); g.setTargetAtTime(s._v * 0.2, t, 0.06); g.setTargetAtTime(s._v, t + Math.max(0.2, secs), 0.25); }
+// everything but the voices turned down a bit while somebody's saying something that matters, then back up again (secs: how long. 0: now)
+export function turnDown(secs, k = 0.45) { if (!ctx || hush) return; const t = ctx.currentTime; for (const b of ['fx', 'ambience', 'music']) { if (!BUS[b]) continue; const g = BUS[b].gain; g.cancelScheduledValues(t); if (secs > 0) g.setTargetAtTime(MIX[b] * k, t, 0.06); g.setTargetAtTime(MIX[b], t + Math.max(0, secs), 0.2); } }
 export const voicePlaying = (key) => VPLAY.has(key);
 export function stopVoice(key) { const s = VPLAY.get(key); if (s) { try { s.stop(); } catch (e) {} VPLAY.delete(key); } }
 

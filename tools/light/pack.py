@@ -19,6 +19,8 @@ def total(kind, grain=False):
         a = s.mean(0) * c; o = o + a
         if grain: b = (s * c) @ GRAIN; v = v + (b.var(0, ddof=1) / n if n > 1 else (0.3 * b[0]) ** 2)
         print('  ', k, kind, n, 'goes, middling', round(float(np.median(a @ GRAIN)), 3), 'on average', round(float((a @ GRAIN).mean()), 3))
+    if H.get('tame'):      # (a room lit by warm lamps looks nearly white to anybody in it: how far each dot's light is from grey, reined in)
+        l = np.maximum(o @ GRAIN, 1e-6)[..., None]; q = np.maximum(o / l, 0.02) ** float(os.environ.get('TAME', H['tame'])); o = l * q / (q @ GRAIN)[..., None]
     return (o, v) if grain else o
 srgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.power(np.maximum(v, 1e-9), 1 / 2.4) - 0.055)
 pl = np.load(f'{WORK}/{PLACE}.plan.npz'); L = json.load(open(f'{WORK}/{PLACE}.plan.json')); mask = pl['mask']; h, w = mask.shape
@@ -70,7 +72,10 @@ rnd = rng.random((h, w, 1)); P8 = np.clip(srgb(np.clip(B / kp, 0, 1)) * 255 + rn
 # ---------------- the air
 air = pl['air']; nx, ny, nz = [int(v) for v in pl['size']]; G = np.zeros((6, nx, ny, nz, 3), 'f4'); G[:, air] = np.moveaxis(total('air'), 1, 0); dist = pl['dist'].astype('f4')
 # (a gap with something close on both sides, between a coat and the wall or two things on a shelf: what's there takes the light of the room in front, not what little gets down the gap)
-tight = air & ((dist[0] + dist[1] < 0.3) | (dist[4] + dist[5] < 0.3)); ai0 = air; air = air & ~tight; print('gaps', int(tight.sum()))
+tight = air & ((dist[0] + dist[1] < 0.3) | (dist[4] + dist[5] < 0.3))
+if META.get('tree') and any(q['name'] == 'the tree' for q in META['meshes']):      # (nor in the tree: how much of the room gets in to each sprig's the tree's own)
+    b = H['box']; X, Y, Z = np.meshgrid(*[b[2 * i] + (np.arange(n) + 0.5) * (b[2 * i + 1] - b[2 * i]) / n for i, n in enumerate((nx, ny, nz))], indexing='ij'); tight |= air & (np.hypot(X - META['tree']['x'], Z - META['tree']['z']) < 0.66 * np.clip(1.1 - Y / 2.3, 0, 1)) & (Y > 0.25)
+ai0 = air; air = air & ~tight; print('gaps', int(tight.sum()))
 def grow(g, k, n, size=3):
     k = k.copy()
     for _ in range(n):
