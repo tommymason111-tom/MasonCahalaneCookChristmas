@@ -1,0 +1,8 @@
+SKYgo3 43s in mighty xr true
+SKYgo3 43s open mighty kit true smash true
+SKYgo3 44s eyes 1 kit cans [0,1,0,1,1,1]
+SKYgo3 44s clap: cans [1,1,1,1,1,1] balloons [0,0,0,0,0,0] melons [0,0,0]
+SKYgo3 45s flying {"pos":[-10.24,7.85,-2.69],"sp":20.96,"under":4.53,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":21,"rig":7.85,"rot":[0,0]} fist [true,true]
+SKYgo3 47s down after 7 {"pos":[-29.75,0,4.62],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":18,"rig":0,"rot":[0,0]}
+SKYgo3 47s off {"on":null,"own":false,"stride":1,"vis":false,"rig":0}
+SKYgo3 47s no errors
