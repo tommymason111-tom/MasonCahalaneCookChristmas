@@ -1,5 +1,0 @@
-r3_a 52s ok 1.2 m/s Pam: hit at 2.4/1.1, 0.1 m up, 1.7 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.0 m; worst 157 ms; said ["Merry Christmas! Mind the bumps!","You've lost a mark!","up"]
-r3_a 52s ok 2.5 m/s Geoff: hit at 2.5/2.4, 0.3 m up, 1.9 m along, deepest in the car 0.00, up again after 1.0 s, car went 3.2 m; worst 46 ms; said ["Merry Christmas! Mind the bumps!","Are you going to the shop?"]
-r3_a 52s ok 6 m/s Maureen: hit at 6.0/2.4, 0.5 m up, 10.1 m along, deepest in the car 0.00, up again after 6.1 s, car went 12.5 m; worst 26 ms; said ["Oh! Mind my envelopes!","up"]
-r3_a 52s ok 10 m/s Geoff: hit at 10.0/2.4, 1.3 m up, 18.7 m along, deepest in the car 0.00, up again after 5.9 s, car went 23.0 m; worst 41 ms; said ["Are you going to the shop?","up"]
-r3_a 52s no errors
