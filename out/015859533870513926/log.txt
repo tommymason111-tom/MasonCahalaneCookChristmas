@@ -1,0 +1,7 @@
+DO 4s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+DO 23s {"ms":11315,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[271,271]}
+DO 23s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'on')
+    at Cops.jostle (http://localhost:37721/js/xmas/dream/cops.js?v=a27817b825:123:146)
+    at Cops.update (http://localhost:37721/js/xmas/dream/cops.js?v=a27817b825:86:26)
+    at Dream.update (http://localhost:37721/js/xmas
+DO 23s PROBLEMS 1 warning sharper: strips could not be checked
