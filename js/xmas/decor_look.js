@@ -3,8 +3,8 @@
 // it is, its own colour, how much light there is there and how much of the fairy lights' gets to it, all worked out beforehand. No light in it costs anything.
 // The fir's the houses' trees' own pictures (firs.js), which are here already; the printed things have a small picture of their own.
 //   await open(file)                      one of tools/decor/'s files, opened out
-//   await art() / letGo()                 the printed things' picture (whoever wants it, holds it; it goes when the last has let go)
-//   paint({ seen, uniforms, end })        the shader. seen: what a shiny thing sees (a function in its language), end: what's done to the colour last
+//   await art() / letGo()                 the printed things' picture (whoever wants it, holds it; it goes when the last has let go. paint() holds it too)
+//   paint({ seen, uniforms, end })        the shader. seen: what a shiny thing sees (a function in its language), end: what's done to the colour last (tail: and after it's been made ready for the screen), lit: what's lit from inside
 //   await shape(F, part)                  one of its drawings, a bit at a time
 //   lights(F) / marks(F)                  every fairy light and candle in one drawing; the soft shadows, the glow on the floor and the snow on the windows in another
 //   T.uT, T.uDark                         the time, for the twinkling (tick(dt)), and how dark it is outside, 0 to 1
@@ -17,7 +17,7 @@ import { antialias } from '../quality.js';
 import { WIND } from '../wind.js';
 import { picture } from '../firs.js';
 
-/*<files>*/const FILES = {"decor.webp": "3c65c1d1", "decor.tex": "77d5eedd", "clubdeck.tex": "648954a9", "deck_club.tex": "9d397773", "deck_road.tex": "b5d14250"};/*</files>*/
+/*<files>*/const FILES = {"decor.webp": "3c65c1d1", "decor.tex": "77d5eedd", "clubdeck.tex": "648954a9", "deck_back.tex": "e46ed43c", "deck_club.tex": "a89849cc", "deck_green.tex": "bfd1f0c3", "deck_pool.tex": "3fa37c0a", "deck_road.tex": "37f205dd", "deck_roade.tex": "8c153e3c", "deck_roadw.tex": "282719b5", "deck_way.tex": "0705779b"};/*</files>*/
 const BASE = './assets/park/', get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(BASE + f + '?v=' + (FILES[f] || 0)); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
 export async function open(f) { const buf = await unzip(await get(f)), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }; let P = null, held = 0;
@@ -62,13 +62,13 @@ void main() { float k = vT.w, a = 1.0; vec3 c, V = normalize( vW - vEye ); float
     if ( k < 6.5 ) { if ( vUv.y > 0.0 ) N = normalize( N + ( bits( floor( vW * 190.0 ) ) - 0.5 ) * vUv.y ); vec3 e = seen( vW, reflect( V, N ), vUv.x ) * some; c = vT.rgb * ( e * 1.05 + vC * 0.30 ) + e * 0.25 * f; }
     else if ( k < 7.5 ) { vec3 e = seen( vW, reflect( V, N ), 0.62 ) * some, col = vT.rgb; if ( vUv.y > 0.001 ) { float w = fwidth( vUv.y ); col = mix( col, vec3( 0.72, 0.44, 0.13 ), smoothstep( 0.415 - w, 0.415 + w, abs( vUv.y - 0.5 ) ) ); } c = col * ( vC * mix( 0.85, 1.08, vUv.x ) + e * ( 1.0 - vUv.x ) * 0.95 ) + e * ( 0.10 + 0.18 * vUv.x ) * f; }
     else if ( k < 9.5 ) { float g = k < 8.5 ? vUv.x : vG.x; vec3 e = seen( vW, reflect( V, N ), ( 1.0 - g ) * ( 1.0 - 0.35 * g ) ) * hid, col = k < 8.5 ? vT.rgb : vT.rgb * texture2D( uArt, vUv ).rgb; c = col * vC + e * ( 0.04 + 0.85 * f * g ) * min( 1.0, g * 1.5 ); }
-    else c = vT.rgb * vG.x * 2.0 * ( 0.8 - 0.3 * dot( N, V ) ); }
+    else c = LIT; }
   a = min( a, 1.0 ); END
   gl_FragColor = vec4( c, a );
-  #include <colorspace_fragment>
+  TAIL
 }`;
-export async function paint({ light, seen, end, uniforms = {}, defs = '' }) {
-  const fir = await picture(), own = await art(); if (!fir) throw new Error('no fir'); const soft = antialias(), m = new THREE.ShaderMaterial({ name: 'the decorations', side: THREE.DoubleSide, alphaToCoverage: soft, toneMapped: false, vertexShader: defs + VERT.replace('LIGHT', light), fragmentShader: defs + FRAG(soft).replace('SEEN', seen).replace('END', end),
+export async function paint({ light, seen, end, uniforms = {}, defs = '', lit = 'vT.rgb * vG.x * 2.0 * ( 0.8 - 0.3 * dot( N, V ) )', tail = '#include <colorspace_fragment>', toned = false }) {
+  const fir = await picture(), own = await art(); if (!fir) throw new Error('no fir'); const soft = antialias(), m = new THREE.ShaderMaterial({ name: 'the decorations', side: THREE.DoubleSide, alphaToCoverage: soft, toneMapped: toned, vertexShader: defs + VERT.replace('LIGHT', light), fragmentShader: defs + FRAG(soft).replace('SEEN', seen).replace('LIT', lit).replace('END', end).replace('TAIL', tail),
     uniforms: { map: { value: fir }, uArt: { value: own }, uGlow: { value: 1 }, uFar: { value: 0 }, uTop: { value: new THREE.Vector2(12, 1.5) }, uFoot: { value: new THREE.Vector3() }, uCore: { value: new THREE.Vector4() }, uT: WIND.time, uDr: WIND.draught, uN: WIND.nudge, ...uniforms } }); m.userData.eyeOwn = true; return m; }
 // what's the same in each: it never moves, and it's never asked what a ray hits
 export const still = (m, name) => { m.name = name; m.userData.live = m.userData.park = m.userData.decor = true; m.raycast = () => {}; m.matrixAutoUpdate = false; return m; };
@@ -79,24 +79,24 @@ export async function shape({ j, buf, at }, r) {
 
 // ---------------------------------------------------------------- the fairy lights and the candles
 // (two triangles each, turned to face you. rk: how big, and what sort: 0 steady with the odd twinkle, 1 takes its turn, 2 up and down slowly, 3 a flame, 4 a broken one, 5 a big soft one. From a long way off none gets smaller than a dot on the screen, only fainter: they'd crawl otherwise)
-const LV = `attribute vec3 at; attribute vec4 hue; attribute vec2 rk; uniform float uT, uGlow, uDark; varying vec2 vP; varying vec3 vC; varying vec3 vK;
+const LV = `attribute vec3 at; attribute vec4 hue; attribute vec2 rk; uniform float uT, uGlow, uDark, uThin; varying vec2 vP; varying vec3 vC; varying vec3 vK;
 float rnd( float n ) { return fract( sin( n * 91.7 ) * 4371.3 ); }
 void main() { vec3 h = hue.rgb * hue.rgb; float k = rk.y, ph = hue.a, on, t = uT; vec4 m = modelViewMatrix * vec4( at, 1.0 ); float d = max( 0.05, length( m.xyz ) ), r = rk.x;
   if ( k < 0.5 ) { float s = sin( t * ( 0.7 + ph ) + ph * 40.0 ); on = 0.9 + 0.1 * s - 0.55 * smoothstep( 0.985, 1.0, sin( t * ( 1.1 + 0.8 * rnd( ph ) ) + ph * 90.0 ) ); }
   else if ( k < 1.5 ) { float s = fract( t * 0.36 - ph ); on = 0.16 + 0.84 * smoothstep( 0.0, 0.06, s ) * smoothstep( 0.62, 0.50, s ); }
   else if ( k < 2.5 ) on = 0.62 + 0.38 * sin( t * 0.9 + ph * 6.283 );
   else if ( k < 3.5 ) on = 0.86 + 0.10 * sin( t * 11.0 + ph * 50.0 ) * sin( t * 7.3 + ph * 20.0 ) + 0.06 * sin( t * 23.0 + ph * 9.0 );
-  else if ( k < 4.5 ) { float s = floor( t * 14.0 ), b = rnd( floor( t * 0.55 ) + 3.0 ); on = ( b > 0.62 ? step( 0.45, rnd( s ) ) : b > 0.30 ? 0.0 : 1.0 ) * step( 0.24, rnd( ph * 17.0 ) ); }
+  else if ( k < 4.5 ) { float g = floor( ph * 3.99 ), s = floor( t * 14.0 + g * 5.0 ), b = rnd( floor( t * 0.55 + g * 0.37 ) + g * 7.0 + 3.0 ); on = max( 0.05, ( b > 0.62 ? step( 0.45, rnd( s ) ) : b > 0.36 ? 0.0 : 1.0 ) * step( 0.2, rnd( ph * 17.0 ) ) ); }
   else on = 1.0;
-  on *= uGlow; float big = max( r, d * 0.0011 ), H = big * ( k > 2.5 && k < 3.5 ? 6.5 : k > 4.5 ? 9.0 : 5.6 ); vP = position.xy; vK = vec3( big / H, k, 0.55 + 0.45 * uDark ); vC = h * on * mix( 1.0, r / big, 0.45 ); m.xyz *= 1.0 - min( 0.4, r * 1.6 / d ); m.xy += position.xy * H; gl_Position = projectionMatrix * m; if ( on < 0.004 ) gl_Position = vec4( 0.0, 0.0, 2.0, 0.0 ); }`;
+  on *= uGlow; float big = max( r, d * 0.0011 ), H = big * ( k > 2.5 && k < 3.5 ? 6.5 : k > 4.5 ? 9.0 : 5.6 ); vP = position.xy; vK = vec3( big / H, k, 0.55 + 0.45 * uDark ); vC = h * on * ( uThin > 1.0 ? pow( r / big, uThin ) : mix( 1.0, r / big, uThin ) ); m.xyz *= 1.0 - min( 0.4, r * 1.6 / d ); m.xy += position.xy * H; gl_Position = projectionMatrix * m; if ( on < 0.004 ) gl_Position = vec4( 0.0, 0.0, 2.0, 0.0 ); }`;
 const LF = `varying vec2 vP; varying vec3 vC; varying vec3 vK; void main() { vec2 p = vP; float a, core, r = length( p ); if ( r > 1.0 ) discard; float b = max( vC.r, max( vC.g, vC.b ) ); vec3 h = vC / max( b, 0.001 );
   if ( vK.y > 2.5 && vK.y < 3.5 ) { p.y = ( p.y + 0.10 ) * 0.52; float w = 1.0 + 1.6 * smoothstep( - 0.04, 0.16, p.y ); core = smoothstep( vK.x * 1.0, vK.x * 0.45, length( vec2( p.x * w, p.y ) ) ); } else { float e = max( fwidth( r ), vK.x * 0.12 ); core = smoothstep( vK.x + e, vK.x - e, r ); }
   float halo = ( 1.0 - r ) * ( 1.0 - r ); halo *= halo * vK.z; a = core * min( 1.0, 0.35 + b ); gl_FragColor = vec4( vC * halo * 0.62 + ( h * 0.16 + mix( h, vec3( 1.0, 0.94, 0.82 ), 0.66 ) * b * 1.15 ) * core, a );
   #include <colorspace_fragment>
 }`;
 const OVER = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, toneMapped: false };
-export function lights({ j, buf, at }, glow, box) { const b = j.bulbs; if (!b) return null; const n = b.n, g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(2, 2); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('at', new THREE.InstancedBufferAttribute(new Float32Array(buf.slice(at + b.p, at + b.p + n * 12)), 3)); g.setAttribute('hue', new THREE.InstancedBufferAttribute(new Uint8Array(buf.slice(at + b.c, at + b.c + n * 4)), 4, true)); g.setAttribute('rk', new THREE.InstancedBufferAttribute(new Float32Array(buf.slice(at + b.r, at + b.r + n * 8)), 2)); g.instanceCount = n; g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); g.userData.keep = true;
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'fairy lights and candles', vertexShader: LV, fragmentShader: LF, uniforms: { uT: T.uT, uDark: T.uDark, uGlow: glow }, ...OVER })); m.material.userData.eyeOwn = true; m.renderOrder = 2; return m; }
+export function lights({ j, buf, at }, glow, box, thin = 0.45) { const b = j.bulbs; if (!b) return null; const n = b.n, g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(2, 2); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('at', new THREE.InstancedBufferAttribute(new Float32Array(buf.slice(at + b.p, at + b.p + n * 12)), 3)); g.setAttribute('hue', new THREE.InstancedBufferAttribute(new Uint8Array(buf.slice(at + b.c, at + b.c + n * 4)), 4, true)); g.setAttribute('rk', new THREE.InstancedBufferAttribute(new Float32Array(buf.slice(at + b.r, at + b.r + n * 8)), 2)); g.instanceCount = n; g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); g.userData.keep = true;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'fairy lights and candles', vertexShader: LV, fragmentShader: LF, uniforms: { uT: T.uT, uDark: T.uDark, uGlow: glow, uThin: { value: thin } }, ...OVER })); m.material.userData.eyeOwn = true; m.renderOrder = 2; return m; }
 // (sh: how far across and up from its middle, in metres, then half its size with what sort it is, then half its height with how soft its edge is. 0 a soft shadow, 1 a round glow, 2 snow out of a can, thickest at its right-hand foot, 3 a flat pool of light)
 const MV = `attribute vec4 sh, col; varying vec4 vS, vC; varying vec3 vP; uniform float uGlow; void main() { float k = floor( sh.z / 100.0 ), s = floor( sh.w / 100.0 ) / 1000.0; vS = vec4( sh.z - k * 100.0, sh.w - floor( sh.w / 100.0 ) * 100.0, max( s, 0.001 ), k ); vP = vec3( sh.xy, position.y + position.z * 3.1 ); vC = col; if ( k > 0.5 && k < 1.5 || k > 2.5 ) vC *= uGlow; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }`;
 const MF = `varying vec4 vS, vC; varying vec3 vP; float hash( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5 ); } float lump( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( hash( i ), hash( i + vec2( 1, 0 ) ), f.x ), mix( hash( i + vec2( 0, 1 ) ), hash( i + vec2( 1, 1 ) ), f.x ), f.y ); }
