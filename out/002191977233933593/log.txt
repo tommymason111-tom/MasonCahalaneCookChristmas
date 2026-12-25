@@ -1,0 +1,6 @@
+P1i 11s SAYS sharper: strips could not be checked
+P1i 28s ready on mighty powers true broke false xr false 430x739
+P1i 51s truck grab GRAB showed at NEVER, pressed 0.0 s later: null; held false; buttons /; truck stop at 5.5 m up 1.2 put 9 state come in list true spent false face 2.76
+P1i 51s truck throw not held
+P1i 51s lost none
+P1i 51s PROBLEMS 1 warning sharper: strips could not be checked
