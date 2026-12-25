@@ -1,0 +1,3 @@
+ven 38s tommy:sandybay:roam (got ready: sandybay): IN after 15.3 s, 8 there; 0 shaders
+ven 38s    bulbs: 0:0.6 9055:0.72 9102:0.81 9130:0.85 9376:0.95 15034:1
+ven 38s    warm-tex 1961 | warm-refl 5464 | warm-geo 6865 | warm-frame 8747 | made 8784 | waiting 8784 | chosen 8784 | family 8785 | in-joan 8786 | in-lisa 8792 | in-charli 8896 | in-karen 8910 | in-paul 9017 | in-michael 9018 | in-sophie 9096 | in-jimmy 9102 | photos-late 9129 | all-in 9132 | ready 9137 | ready 9166 | left-done 9883 | walls 10870 | sent 12433 | nearly 15083 | rehearsed 15084 | vr-frame 15086
