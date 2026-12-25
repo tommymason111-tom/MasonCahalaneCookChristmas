@@ -1,0 +1,6 @@
+trNsnew 34s new ["6.7,2.26,-2.6>8.3,1.85,-4.15",170,572837,{"park: trees":1024,"basic":9,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"the tree":6822,"park: trees, far":35404,"under the tree":1202}]
+trNsnew 34s new ["7.35,2.26,-3.2>8.35,1.95,-4.2",167,533983,{"park: trees":1024,"basic":8,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"the tree":6958,"park: trees, far":35404,"under the tree":1202}]
+trNsnew 34s new ["4.6,2.26,-1.0>8.0,1.7,-4.0",198,611055,{"park: trees":1024,"basic":12,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"the tree":4226,"park: trees, far":35404,"under the tree":1202}]
+trNsnew 34s new ["7.1,1.35,-3.0>8.3,1.2,-4.2",172,565419,{"park: trees":1024,"basic":9,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"the tree":6822,"park: trees, far":35404,"under the tree":1202}]
+trNsnew 34s new ["2.5,2.26,1.0>0.5,2.0,0.5",237,744901,{"park: trees":1024,"basic":8,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"park: trees, far":35404}]
+trNsnew 34s PROBLEMS 1 warning sharper: strips could not be checked
