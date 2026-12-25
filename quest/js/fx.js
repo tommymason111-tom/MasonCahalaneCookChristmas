@@ -26,6 +26,7 @@ export class Crumbs {
   }
 
   burst(pos, colors, count = 22, speed = 1.6, dir = null) {
+    const C = this._cs || (this._cs = []), nc = colors.length; for (let k = 0; k < nc && k < count; k++) (C[k] || (C[k] = new THREE.Color())).set(colors[k]);      // (each colour's name read once, not once a crumb)
     for (let k = 0; k < count; k++) {
       const i = this.next; this.next = (this.next + 1) % MAX_CRUMBS;
       this.p[i * 3] = pos.x; this.p[i * 3 + 1] = pos.y; this.p[i * 3 + 2] = pos.z;
@@ -35,7 +36,7 @@ export class Crumbs {
       this.v[i * 3] = vx * s; this.v[i * 3 + 1] = vy * s; this.v[i * 3 + 2] = vz * s;
       this.life[i] = 0.9 + Math.random() * 0.8;
       this.size[i] = 0.5 + Math.random() * 1.2;
-      this.mesh.setColorAt(i, this._c.set(colors[k % colors.length]));
+      this.mesh.setColorAt(i, C[k % nc]);
     }
     this.mesh.instanceColor.needsUpdate = true;
     this.active = 2.0;
@@ -87,6 +88,8 @@ export class Words {
       s.renderOrder = 10; s.visible = false; scene.add(s); this.pool.push(s);
     }
   }
+  // (painted before it's wanted: the food fight's, foodfight.js)
+  ready(word, color = '#ffd400') { wordTex(word, color); }
   // slot: words of the same kind (the snack word, the +N, a combo) replace each other: the old one goes quickly. And no
   // word lands on top of another still showing: it's moved up, in screen terms, until it's clear (eating fast used to
   // stack the snack word, the +N and the combo all on top of each other). Needs this.camera for that (set by main.js)
@@ -101,14 +104,21 @@ export class Words {
     // (a long line is squeezed into the same picture, so its letters come out small: make the whole thing bigger to match)
     const k = word.length > 12 ? Math.min(1.7, 0.55 + word.length / 26) : 1;
     const w = { s, t: 0, life, size: size * k, vy: 0.35, slot, of: [word, color] };
-    this.clear(w);
+    this.clear(w); this.keep(w);
     this.live.push(w);
+  }
+  // (a phone or a computer: all of it on the screen, and under the words along the top. this.under: hud.js's, null in the headset)
+  keep(w) {
+    const top = this.under ? this.under() : null; if (top == null || !this.camera) return; this.camera.updateMatrixWorld(); const r = this.rect(w); if (!r) return;
+    const lim = Math.max(0, 0.98 - r.hw), rise = 0.35 * 0.5 / r.half, x = Math.max(-lim, Math.min(lim, r.x)), y = Math.min(r.y, top - r.hh - Math.min(0.12, rise));      // (it drifts up as it goes: room for that too)
+    if (x === r.x && y === r.y) return; _wv.copy(w.s.position).project(this.camera); _wv.x = x; _wv.y = y; w.s.position.copy(_wv.unproject(this.camera));
   }
   // (on screen: the box a word takes up, at its biggest)
   rect(w, at) {
     const c = this.camera; if (!c) return null;
     _wv.copy(at || w.s.position).project(c); if (_wv.z > 1 || _wv.z < -1) return null;
-    const d = Math.max(0.05, c.getWorldPosition(_wc).distanceTo(at || w.s.position)), half = Math.tan((c.fov || 70) * Math.PI / 360) * d;
+    // (how far in front of you, not how far off: off to the side those aren't the same, and it was counted smaller than it's drawn and ran off a phone's edge)
+    const d = Math.max(0.05, -_wc.copy(at || w.s.position).applyMatrix4(c.matrixWorldInverse).z), half = Math.tan((c.fov || 70) * Math.PI / 360) * d;
     const h = w.size * 1.25 / half, ww = h * 2.67 / (c.aspect || 1);
     return { x: _wv.x, y: _wv.y, hw: ww / 2, hh: h / 2, half };
   }

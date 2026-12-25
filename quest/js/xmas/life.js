@@ -13,10 +13,16 @@
 // while the person is `active`, so a game mode setting active = false takes them straight back. Paths use the nav grid.
 import * as THREE from 'three';
 import { Habits } from './habits.js';
+import { BirdPair } from './birdpair.js';
+import { Chatting } from './chatting.js';      // (them talking to each other)
+import { findWall, movesClock, shapeSoon } from './moves.js'; import { step } from '../pace.js';
+import './sips.js';      // (how anybody drinks anything)
+import { fitSeats } from '../seating.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const _v2 = new THREE.Vector2();
+const _up = { x: 0, z: 0 }, UP = [0.7, 0, 0.35, 0.5, 0.35, -0.5, 0, 0.6, 0, -0.6, -0.35, 0.6, -0.35, -0.6, -0.75, 0];      // (getting up: ahead of the seat and to its side, metres)
 // who'd hug whom (both ways)
 const HUGS = [['lisa', 'karen'], ['joan', 'tommy'], ['joan', 'charli'], ['joan', 'sophie'], ['joan', 'jimmy'], ['joan', 'karen'], ['joan', 'lisa'], ['karen', 'charli'], ['karen', 'tommy'], ['lisa', 'sophie'], ['lisa', 'jimmy']];
 // the parts of a house nobody wanders off to on their own (the road, the front, the drive, the bathroom, the bedrooms...)
@@ -33,8 +39,10 @@ export class Life {
     const nav = room.nav;
     this.spots = nav ? nav.sampleSpots(80, 1.3).filter(s => ok(s.x, s.y)) : [];
     if (this.spots.length < 6) this.spots = (room.tommySpots || []).filter(s => ok(s.x, s.y));
-    this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
+    fitSeats(room); this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
     for (const c of g.cast) this.attach(c);
+    this.bird = new BirdPair(this);      // (Paul and Michael's handshake)
+    this.talks = new Chatting(this);
     window.__onSnd = (name, pos) => { if (/doorbell|bang|smash|crash|boom|pop\b|knock/i.test(name)) this.startle(pos, /doorbell|knock/.test(name) ? 1.4 : 1); };      // (details_sound.js: a sound that makes people jump)
   }
   allowed(x, z) { if (!this.zones.length) return true; for (const z0 of this.zones) if (x > z0.x0 && x < z0.x1 && z > z0.z0 && z < z0.z1) return true; return false; }
@@ -54,37 +62,47 @@ export class Life {
   }
   who(id) { return this.g.cast.find(c => c.id === id) || null; }
   // can they be asked to do something (stood about, theirs to move)?
-  ready(c) { return c.active && c.state === 'idle' && !c.down && c.rag.mode === 'anim' && !c.glide && !c.habit && !(c.stoopK > 0.05) && c.rag.mesh; }
+  ready(c) { return c.active && c.state === 'idle' && !c.down && c.rag.mode === 'anim' && !c.glide && !c.habit && !c.talkIn && !(c.stoopK > 0.05) && c.rag.mesh; }
   release(c) {      // whatever they were doing's over: a seat freed, a group left
     const L = c.life; if (!L) return;
     if (L.seat && L.seat.who === c) L.seat.who = null;
     if (c.seated && L.k === 'sit') this.standUp(c);
     c.faceYaw = null; c.life = { k: 'none', until: 0 };
   }
+  // where somebody gets up to: the floor in front of the seat, or if there's a table or a bar there, whichever side of the seat there's room. (It was always the nearest clear floor to the front, which with
+  // a table in the way was the far side of it: they went up out of a bar stool and two metres straight through the breakfast bar in under a second, their feet left behind)
+  upTo(s) {
+    const nav = this.g.room.nav, sn = Math.sin(s.yaw), cs = Math.cos(s.yaw), o = _up; o.x = s.x + sn * 0.7; o.z = s.z + cs * 0.7; if (!nav) return o; let best = 1e9; const y0 = this.g.room.floorAt ? this.g.room.floorAt(s.x, s.z) : 0;
+    for (let i = 0; i < UP.length; i += 2) { const k = nav.nearestFree(s.x + sn * UP[i] + cs * UP[i + 1], s.z + cs * UP[i] - sn * UP[i + 1]); if (k < 0) continue; const p = nav.center(k, _v2), dx = p.x - s.x, dz = p.y - s.z, d = Math.hypot(dx, dz), on = dx * sn + dz * cs;
+      let w = d + Math.max(0, -on) * 0.8; if (w >= best) continue;      // (straight up and forwards is best; backwards, over the back of the chair, only when there's nothing else)
+      for (const b of this.g.room.blockers) { if (Math.max(s.x, p.x) < b.x0 || Math.min(s.x, p.x) > b.x1 || Math.max(s.z, p.y) < b.z0 || Math.min(s.z, p.y) > b.z1 || (b.y1 ?? 9) < y0 + 0.3 || (s.x > b.x0 && s.x < b.x1 && s.z > b.z0 && s.z < b.z1)) continue; for (let t = 0.2; t < 1; t += 0.1) { const x = s.x + dx * t, z = s.z + dz * t; if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) w += (b.y1 ?? 9) > y0 + 1.3 ? 0.6 : 0.25; } if (w >= best) break; }
+      if (w < best) { best = w; o.x = p.x; o.z = p.y; } if (!i && w < 0.8) break; }      // (clear straight ahead: no need to look further)
+    return o;
+  }
   standUp(c) {
     const L = c.life, s = L && L.seat; if (!s) { c.seated = false; return; }
-    let x = s.x + Math.sin(s.yaw) * 0.7, z = s.z + Math.cos(s.yaw) * 0.7; const nav = this.g.room.nav;
-    if (nav) { const k = nav.nearestFree(x, z); if (k >= 0) { const p = nav.center(k, _v2); x = p.x; z = p.y; } }
-    c.seated = false; c.faceYaw = null; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: s.yaw, t: c.motion ? -0.26 : 0, dur: 0.9 };      // (ANTICIPATION: the trunk tips forward over the feet before the hips leave the seat: motion.js)
+    const u = this.upTo(s), x = u.x, z = u.z;
+    c.seated = false; c.faceYaw = null; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: s.yaw, t: c.motion ? -0.26 : 0, dur: Math.max(0.9, 1.15 * Math.hypot(x - s.x, z - s.z)) };      // (ANTICIPATION: the trunk tips forward over the feet before the hips leave the seat: motion.js)
     if (s.who === c) s.who = null;
   }
   // what next? (called when their last thing's run its time, or you've been stood on them a while)
   choose(c, head, fwd) {
     const L = c.life || {};
     // still in the middle of something (a walk's end resets their timer): carry on
-    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
+    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick', 'bird', 'wall', 'talk'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
     if (L.k === 'follow' && this.t < L.until) { this.follow(c, head, fwd); return; }
     if (L.k === 'sit' && c.seated) { this.release(c); c.nextMove = rnd(2, 4); return; }
     this.release(c);
     const followers = this.g.cast.filter(o => o.life && o.life.k === 'follow').length;
     const opts = [['wander', 3], ['sit', c.id === 'joan' || c.id === 'michael' ? 4 : 2.2], ['chat', 3.2], ['follow', followers < 2 ? 0.7 : 0]];
     if (HUGS.some(p => p.includes(c.id))) opts.push(['hug', 0.6]);
-    if (c.id === 'tommy') opts.push(['helpNan', 1.2]);
+    if (c.id === 'tommy') opts.push(['helpNan', 1.2]); if (c.id === 'paul') opts.push(['wall', 0.9]);
     let tot = 0; for (const [, w] of opts) tot += w; let x = Math.random() * tot, k = 'wander'; for (const [kk, w] of opts) if ((x -= w) <= 0) { k = kk; break; }
     if (k === 'sit' && this.goSit(c)) return;
     if (k === 'chat' && this.goChat(c)) return;
     if (k === 'hug' && this.goHug(c)) return;
     if (k === 'helpNan' && this.goHelpNan(c)) return;
+    if (k === 'wall' && this.goWall(c)) return;
     if (k === 'follow') { c.life = { k: 'follow', until: this.t + rnd(20, 40) }; if (this.follow(c, head, fwd)) return; }
     this.goWander(c);
   }
@@ -110,7 +128,7 @@ export class Life {
     return true;
   }
   goChat(c) {
-    const p = c.rag.root, cand = this.g.cast.filter(o => o !== c && o.active && !o.down && o.rag.mode === 'anim' && Math.hypot(o.rag.root.x - p.x, o.rag.root.z - p.z) < 9 && (!o.life || ['chat', 'wander', 'none', 'start'].includes(o.life.k)) && !(o.life && o.life.k === 'sit'));
+    const rn = this.g.room.nav, p = c.rag.root, cand = this.g.cast.filter(o => o !== c && o.active && !o.down && o.rag.mode === 'anim' && Math.hypot(o.rag.root.x - p.x, o.rag.root.z - p.z) < 9 && (!o.life || ['chat', 'wander', 'none', 'start'].includes(o.life.k)) && !(o.life && o.life.k === 'sit') && (!rn || rn.roomy(o.rag.root.x, o.rag.root.z)));      // (never in a doorway or the gap by the worktop: nobody could get by)
     if (!cand.length) return false;
     const o = pick(cand), op = o.rag.root;
     const grp = o.life && o.life.k === 'chat' && o.life.grp ? o.life.grp : { id: Math.random(), members: [o] };
@@ -135,7 +153,7 @@ export class Life {
     return true;
   }
   goHelpNan(c) {
-    const n = this.who('joan'); if (!n || n.down || n.rag.mode !== 'anim' || n.habit || (n.state !== 'idle')) return false;
+    const n = this.who('joan'); if (!n || n.down || n.rag.mode !== 'anim' || n.habit || n.talkIn || (n.state !== 'idle')) return false;
     if (n.active) this.release(n);
     const nr = n.rag.root, y = n.rag.yaw, s = Math.sin(y), co = Math.cos(y);
     // beside her, a little in front, on her right (his left hand to her phone)
@@ -144,6 +162,8 @@ export class Life {
     if (n.active) { n.life = { k: 'phone', t0: this.t, until: this.t + 30 }; n.nextMove = 6; }
     return true;
   }
+  // Paul, off to see what a wall's made of (moves.js)
+  goWall(c) { const W = findWall(c, this); if (!W) return false; c.life = { k: 'wall', W, t0: this.t, until: this.t + 25 }; c.goTo(W.sx, W.sz, 0.85); c.nextMove = 25; return true; }
   // every frame, for each active person stood about
   tick(c, dt) {
     const L = c.life || (c.life = { k: 'none' }), H = this.habits;
@@ -190,6 +210,10 @@ export class Life {
         if (L.on) { n.headPos(_h); c.faceYaw = Math.atan2(_h.x - c.rag.root.x, _h.z - c.rag.root.z) - 0.5; if (n.life && n.life.k === 'phone') n.faceYaw = n.seated ? n.faceYaw : Math.atan2(c.rag.root.x - n.rag.root.x, c.rag.root.z - n.rag.root.z) + 1.0;
           if (!c.habit) { c.life = { k: 'none' }; c.faceYaw = null; if (n.life && n.life.k === 'phone') { n.life = { k: 'none' }; n.faceYaw = null; } } }
         break; }
+      case 'wall': { const W = L.W, d = Math.hypot(W.sx - c.rag.root.x, W.sz - c.rag.root.z); if (L.on ? !c.habit : this.t - L.t0 > 22) { c.life = { k: 'none' }; c.faceYaw = null; c.mvWall = null; c.nextMove = rnd(3, 7); break; }
+        if (L.on || c.state !== 'idle' || c.glide) break; if (d > 0.5) { if (this.t - L.t0 > 8) L.t0 -= 99; break; } const da = Math.abs(Math.atan2(Math.sin(W.yaw - c.rag.yaw), Math.cos(W.yaw - c.rag.yaw)));
+        if (d > 0.03 || da > 0.06) { if (L.near) { L.t0 -= 99; break; } L.near = true; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x: W.sx, z: W.sz, y0: c.rag.yaw, yaw: W.yaw, t: 0, dur: 0.4 + d * 1.2 + da * 0.35 }; break; }      // (the last bit: squared up to it)
+        c.faceYaw = W.yaw; c.mvWall = W; H.stop(c); L.on = H.start(c, 'wallTap', { wall: W }); if (!L.on) L.t0 -= 99; break; }
       case 'phone': if (this.t - (L.t0 || 0) > 30) { c.life = { k: 'none' }; c.faceYaw = null; } break;
       case 'follow': if (this.t > L.until) { c.life = { k: 'none' }; c.nextMove = 0; } break;
       case 'wander': if (c.state === 'idle' && !L.faced) { L.faced = true;      // there: look at someone near, or out into the room
@@ -201,26 +225,26 @@ export class Life {
   }
   stick(c, dt) {
     const st = c.stick, L = c.life;
-    if (c.stickStart && st.mode === 'hand' && c.state === 'idle' && !c.seated && c.rag.mesh) { c.stickStart = false; st.park(); }
+    if (c.stickStart && !c.birdPair && st.mode === 'hand' && c.state === 'idle' && !c.seated && c.rag.mesh) { c.stickStart = false; st.park(); }
     if (L.k === 'getStick') {
       if (st.mode !== 'parked') { c.life = { k: 'none' }; return; }
       const p = st.parkedAt, d = Math.hypot(p.x - c.rag.root.x, p.z - c.rag.root.z);
       if (d < 0.85 && c.state === 'idle') { st.collect(); c.life = { k: 'none' }; if (Math.random() < 0.5) c.say('stickGet', 2); }
-      else if (c.state === 'idle' && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; (c.sideTrip || c.goTo).call(c, p.x, p.z, 0.8); }
+      else if (c.state === 'idle' && !c.glide && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; (c.sideTrip || c.goTo).call(c, p.x, p.z, 0.8); }      // (not while he's slipping out from behind something: setting off again would stop it)
       return;
     }
-    if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit) return;
+    if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit || c.birdPair) return;
     c.stickT = rnd(70, 140);
     if (st.mode === 'hand' && Math.random() < 0.6) { if (st.park() && Math.random() < 0.4) c.say('stickLeave', 2); }
     else if (st.mode === 'parked') { this.release(c); c.life = { k: 'getStick', t0: this.t, until: this.t + 30 }; (c.sideTrip || c.goTo).call(c, st.parkedAt.x, st.parkedAt.z, 0.8); c.nextMove = 30; }
   }
   // every frame (main.js): the habits run for everyone, active or not (a game mode's people still sip their tea)
   update(dt) {
-    this.t += dt;
+    this.t += dt; movesClock(this.t);
     for (const c of this.g.cast) if (!c.active || !this.on) this.habits.tick(c, dt);
-    this.react(dt);
+    this.habits.greet(dt); this.bird.update(dt); this.talks.update(dt); this.react(dt);
     for (const c of this.g.cast) if (this.t > c.lookNext) this.look(c);
-    if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); }
+    if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); if (!this.sizing) { const c = this.g.cast.find(c => c.rag.mesh && !c.rag._mvShape); if (c) { this.sizing = true; shapeSoon(c.rag, step).catch(() => {}).then(() => { this.sizing = false; }); } } }
   }
   // WHO THEY LOOK AT (every second or so each, staggered): someone who's just gone over, something flying at them, Teddy
   // dashing past, whoever's talking near them (or the one they're chatting with), you if you're close; else nothing in
@@ -268,7 +292,7 @@ export class Life {
   stepAside() {
     const cs = this.g.cast;
     for (const w of cs) { if (w.state !== 'walk' || w.down) continue; const v = w.rag.moveVel, sp = Math.hypot(v.x, v.z); if (sp < 0.3) continue; const ux = v.x / sp, uz = v.z / sp;
-      for (const o of cs) { if (o === w || o.state !== 'idle' || o.seated || o.down || o.habit || !o.active || o.glide || (o.asideCool || 0) > this.t) continue;
+      for (const o of cs) { if (o === w || o.state !== 'idle' || o.seated || o.down || o.habit || o.birdPair || !o.active || o.glide || (o.asideCool || 0) > this.t) continue;
         const dx = o.rag.root.x - w.rag.root.x, dz = o.rag.root.z - w.rag.root.z, ahead = dx * ux + dz * uz, side = dx * uz - dz * ux;
         if (ahead < 0.3 || ahead > 1.6 || Math.abs(side) > 0.45) continue;
         const sg = side >= 0 ? 1 : -1, tx = o.rag.root.x + uz * sg * 0.55, tz = o.rag.root.z - ux * sg * 0.55, nav = this.g.room.nav;

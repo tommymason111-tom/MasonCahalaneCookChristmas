@@ -19,7 +19,7 @@ if WHAT == 'page':
     page = np.zeros((H, W, 4), 'f4'); at = {}; GAIN = 5.2      # (the sprigs are dark things: made as light as the page can hold, and taken down again in the game)
     def lay(n, x, y, w, h, a=None):
         a = small(P[n], w, h) if a is None else a; a = np.maximum(a, 0); a[..., 3] = np.minimum(a[..., 3], 1); page[y:y + h, x:x + w] = a; at[n] = dict(r=[x / W, y / H, w / W, h / H], m=K.get(n))
-    sz = lambda n, s=0.56: (round(P[n].shape[1] * s), round(P[n].shape[0] * s)); x = 8
+    V3 = lambda *a: np.array(a, 'f4'); sz = lambda n, s=0.56: (round(P[n].shape[1] * s), round(P[n].shape[0] * s)); x = 8
     for n in ('b0', 'b1', 'b2', 's2'): w, h = sz(n); P[n][..., :3] *= GAIN; lay(n, x, 8, w, h); x += w + 8
     y2 = 8 + max(sz(n)[1] for n in ('b0', 'b1')) + 10; x = 8
     for n in ('s0', 's1'): w, h = sz(n); P[n][..., :3] *= GAIN; lay(n, x, y2, w, h); x += w + 8
@@ -36,6 +36,16 @@ if WHAT == 'page':
                 # (three.js takes them turned left to right, and each comes out of the chip bottom row first)
                 px = np.clip(((U + 1) / 2 * N), 0, N - 1).astype(int); py = np.clip(((V + 1) / 2 * N), 0, N - 1).astype(int); acc = acc + np.minimum(F[face, py, px], 30)
         l = acc / 9; print(n, 'shine', l.mean((0, 1)).round(3), l.max()); g = np.dstack([l / (1 + l), np.ones(l.shape[:2])]).astype('f4'); lay('shine_' + n, x, y2 + i * 104, w + 16, h, g); r = at['shine_' + n]['r']; at['shine_' + n]['r'] = [r[0] + 8 / W, r[1], w / W, h / H]; at['shine_' + n]['mean'] = [round(float(v), 4) for v in l.mean((0, 1))]
+    # ---- a poinsettia's red leaves (two of them) and the little knobs in its middle, painted here: veins, a paler rib, a bit of puff between the veins
+    for n, x, y, w, h, sd in (('leaf0', 796, 614, 96, 140, 0), ('leaf1', 908, 614, 96, 140, 1)):
+        M = 4; r2 = np.random.default_rng(5 + sd); vv, uu = np.meshgrid(1 - (np.arange(h * M) + 0.5) / (h * M), ((np.arange(w * M) + 0.5) / (w * M)) * 2 - 1, indexing='ij'); m = 0.42; edge = np.where(vv < m, np.sin(np.clip(vv / m, 0, 1) * math.pi / 2) ** 0.95 * 0.96, np.maximum(1 - np.clip((vv - m) / (1 - m), 0, 1) ** 1.55, 0) * 0.96) * (1 + 0.05 * np.sin(vv * (17 + 4 * sd) + np.sign(uu) * 1.3 + sd)); mid = 0.05 * np.sin(vv * 3 + sd * 2); u = (uu - mid); au = np.abs(u)
+        k = np.clip((edge * 0.95 - au) * w * M / 2 / M + 0.5, 0, 1); q = vv - au * (0.34 + 0.10 * vv) + 0.012 * np.sign(u); f = (q * 8.5 + 0.25 * sd) % 1.0; vein = np.exp(-((f - 0.5) / 0.055) ** 2) * np.clip(1.15 - au / np.maximum(edge, 0.05), 0, 1); f2 = ((vv + au * 0.55) * 23) % 1.0; fine = np.exp(-((f2 - 0.5) / 0.12) ** 2) * 0.35; rib = np.exp(-(u / (0.030 * (1.25 - vv))) ** 2); puff = np.sin(np.clip(f, 0, 1) * math.pi * 2 + math.pi / 2) * -0.5 + 0.5
+        l = 0.60 + 0.26 * puff + 0.10 * r2.random(4096)[(np.floor(vv * 40).astype(int) * 41 + np.floor((uu + 1) * 20).astype(int)) % 4096] * 0.5 + 0.18 * (au / np.maximum(edge, 0.05)) ** 2 - 0.10 * np.exp(-(u / 0.13) ** 2) - 0.22 * np.clip(0.3 - vv, 0, 1) / 0.3; c = np.stack([1.04 * l, 0.022 * l, 0.040 * l], -1); c += (vein * 0.75 + fine * 0.4)[..., None] * V3(0.16, 0.030, 0.035) + rib[..., None] * V3(0.20, 0.06, 0.05)
+        a = np.dstack([c * k[..., None], k]).reshape(h, M, w, M, 4).mean((1, 3)).astype('f4'); lay(n, x, y, w, h, a)
+    M = 4; w = 72; yy, xx = np.meshgrid(((np.arange(w * M) + 0.5) / (w * M)) * -2 + 1, ((np.arange(w * M) + 0.5) / (w * M)) * 2 - 1, indexing='ij'); a = np.zeros((w * M, w * M, 4), 'f4')
+    for i in (*range(1, 8), 0):
+        an, rr = i * TAU / 7, 0.62 if i else 0.0; cx, cy, R = math.cos(an) * rr, math.sin(an) * rr, 0.30; X_, Y_ = (xx - cx) / R, (yy - cy) / R; d2 = X_ ** 2 + Y_ ** 2; nz = np.sqrt(np.maximum(1 - d2, 0)); sh = 0.35 + 0.65 * np.clip(nz * 0.75 + Y_ * 0.4, 0, 1); tip = np.exp(-((X_ - math.cos(an) * 0.35 * (i > 0)) ** 2 + (Y_ - math.sin(an) * 0.35 * (i > 0)) ** 2) / 0.09); c = V3(0.42, 0.40, 0.05) * (1 - tip)[..., None] + V3(0.75, 0.30, 0.03) * tip[..., None]; k = np.clip((1 - np.sqrt(d2)) * R * w / 2 + 0.5, 0, 1)[..., None]; a[..., :3] = a[..., :3] * (1 - k) + c * sh[..., None] * k; a[..., 3:] = np.maximum(a[..., 3:], k)
+    lay('knobs', 692, 676, w, w, a.reshape(w, M, w, M, 4).mean((1, 3)))
     # ---- colours carried on outwards past the needles' edges, so nothing pale or black shows round them from further off
     al = np.clip(page[..., 3], 0, 1); m = al > 0.35; col = page[..., :3] / np.maximum(al, 1e-3)[..., None]; col[-6:, -6:] = 1; al[-6:, -6:] = 1; m[-6:, -6:] = True
     lv = [(col * m[..., None], m.astype('f4'))]
@@ -118,7 +128,7 @@ for k in range(9):      # (the very top: one straight up, the rest round it)
     a = k * 2.39996; el = math.radians((84, 66, 48)[k // 3]); way = out_(a) * math.cos(el) + UP * math.sin(el); h = TIP - (0.02, 0.10, 0.17)[k // 3]; s = (0.72, 0.68, 0.66)[k // 3]; n = ('s2', 's1', 's2')[k % 3]; L = AT[n]['m'][3] * s; tip = out_(a) * (0.015, 0.075, 0.115)[k // 3] + UP * h; sprig(n, tip - way * L, way, out_(a) * math.sin(el) * -1 + UP * math.cos(el), s, droop=0.05, tint=tone(), drop=int(k in (4, 7)))
 # ---------------- the needles are kept out of the way of what hangs there: whatever would hide it is pushed back in behind it
 HANG = HS['hang'](rng, E, dict(GLASS=GLASS, SATIN=SATIN, GLITTER=GLITTER, BANDS=BANDS, METAL=METAL, CLOTH=CLOTH, PLAIN=PLAIN, TINSEL=TINSEL)); BULBS = HS['bulbs'](); OTHERS = HS['others']()
-obs = [(np.array(p), r * 1.05, -0.25 * r) for p, r in OTHERS] + [(np.array(h['p']), h['r'] * 1.05, -0.1 * h['r']) for h in HANG] + [(np.array(b[:3]), 0.012, 0.012) for b in BULBS]; Oc = np.array([o[0] for o in obs]); Or = np.array([o[1] for o in obs]); Od = np.array([o[2] for o in obs]); On = Oc * [1, 0, 1]; On = norm(On); gone = 0; keep = []
+obs = [(np.array(p), r * 1.05, -0.25 * r) for p, r in OTHERS] + [(np.array(h['p']), h['r'] * 1.05, -0.1 * h['r']) for h in HANG] + [(np.array(b[:3]), 0.012, 0.012) for b in BULBS] + [(np.array(q), h['size'] * 0.62, -0.012) for h in HANG if h.get('press') for q in h['way'][::2]]; Oc = np.array([o[0] for o in obs]); Or = np.array([o[1] for o in obs]); Od = np.array([o[2] for o in obs]); On = Oc * [1, 0, 1]; On = norm(On); gone = 0; keep = []
 for c in CARDS:
     a, b_, d = c['p'][c['t']].transpose(1, 0, 2); g = np.array([(i, j) for i in np.linspace(0, 1, 5) for j in np.linspace(0, 1, 5) if i + j <= 1]); q = (a[:, None] + (b_ - a)[:, None] * g[None, :, :1] + (d - a)[:, None] * g[None, :, 1:]).reshape(-1, 3); r = q[:, None] - Oc[None]; dep = (r * On[None]).sum(-1); lat = np.linalg.norm(r - dep[..., None] * On[None], axis=-1); need = np.where((lat < Or) & (dep > Od), dep - Od, 0).max(); o = norm(c['p'].mean(0) * [1, 0, 1])
     if need > 0.11 or np.hypot(*(c['p'].mean(0) - o * need)[[0, 2]]) < 0.02: gone += 1; continue
@@ -158,7 +168,7 @@ print('glow', np.percentile(glow.max(1), [50, 75, 90, 99]).round(3), glow.max().
 # ---------------- the walls and the floor by it: how much of the room it hides from them, and its bulbs' light on them, at the corners of a grid (js/firs.js: under())
 def ground():
     P, C, I = [], [], []; k = np.arange(48) + 0.5; r_, a_ = np.sqrt(k / 48), k * 2.39996; cosd = np.stack([r_ * np.cos(a_), r_ * np.sin(a_), np.sqrt(1 - k / 48)], 1); far = (np.arange(26) + 0.5) * 0.045; bl = np.array([b[:3] for b in BULBS]); bc = np.array([hexc(b[3]) for b in BULBS])
-    for (n, d, t, u, us, vs) in [(V(x, 0, z), d - 0.004, V(-z, 0, x), UP, np.linspace(-0.8, 0.8, 15), np.linspace(0.0, 2.45, 22)) for x, z, d in WALLS] + [(V(0, -1, 0), -HS['floor'], V(1, 0, 0), V(0, 0, 1), np.linspace(-0.8, 0.8, 15), np.linspace(-0.8, 0.8, 15))]:
+    for (n, d, t, u, us, vs) in [(V(x, 0, z), d - 0.004, V(-z, 0, x), UP, np.linspace(-0.8, 0.8, 15) if a0 is None else np.linspace(a0, a1, max(2, round((a1 - a0) / 0.114) + 1)), np.linspace(b0, b1, max(2, round((b1 - b0) / 0.117) + 1))) for x, z, d, a0, a1, b0, b1 in HS.get('shades', [(*w, None, None, 0.0, 2.45) for w in WALLS])] + [(V(0, -1, 0), -HS['floor'], V(1, 0, 0), V(0, 0, 1), np.linspace(-0.8, 0.8, 15), np.linspace(-0.8, 0.8, 15))]:
         for x, z, e in WALLS:      # (as far as the corner, and no further)
             m = V(x, 0, z)
             if abs(m @ t) > 0.5: us = np.clip(us, *((-9, e - 0.003) if m @ t > 0 else (-(e - 0.003), 9)))

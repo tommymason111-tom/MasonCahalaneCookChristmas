@@ -21,6 +21,7 @@ const _dp = new THREE.Vector3(), _dv1 = new THREE.Vector3(), _dv2 = new THREE.Ve
 const pivotM = (p, q) => _hm3.makeTranslation(p.x, p.y, p.z).multiply(_pmR.makeRotationFromQuaternion(q)).multiply(_pmT.makeTranslation(-p.x, -p.y, -p.z));
 import * as CANNON from 'cannon-es';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { fetch } from './line.js';      // (each in its turn)
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 // (the family scans are shipped compressed: meshopt, quantized ints. Every attribute is turned back into plain floats before the skinning works on it)
 export function toFloat(geo) { for (const k of Object.keys(geo.attributes)) { const a = geo.attributes[k]; if (a.array instanceof Float32Array && !a.normalized && !a.isInterleavedBufferAttribute) continue;
@@ -36,7 +37,7 @@ import { picOf } from './famtex.js';
 import { SMALL_DEVICE } from './letgo.js';
 import { Rig, refineSkin, underlayMesh, rigSpec } from './rig.js';      // (THE FINE RIG: the bones between the parts, rig.js)
 import { clothMeshes, pixels as clothPixels } from './skirt.js';      // (a long dress rebuilt as cloth: skirt.js)
-import { partsIn, legWeights, shortsWeights, underMarks, UNDER, OVER, CLOTH } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
+import { partsIn, legWeights, shortsWeights, underMarks, neckMarks, tuckLining, ironOut, UNDER, OVER, CLOTH } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
 import { texSampler, hemSplit, handCut, handWeights, armSeparate } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
 const NO_SHOULDERS = typeof location !== 'undefined' && /[?&]shoulders=0\b/.test(location.search);      // (?shoulders=0: without shoulders.js, to compare, and for tools/shoulders.py to measure from)
 const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
@@ -93,14 +94,14 @@ const MODELS = new Map();
 export const FLOOR = { at: null, up: 0.02 };
 const loadGLB = async (url) => { let err;
   for (let i = 0; i < 4; i++) {
-    try { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const g = await ld.loadAsync(url); g.parser = null; return g; }      // (the loader keeps the whole download and its pieces too: only the model's needed)
+    try { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); const g = await ld.parseAsync(await r.arrayBuffer(), url.replace(/[^/]*$/, '')); g.parser = null; return g; }      // (the loader keeps the whole download and its pieces too: only the model's needed)
     catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); }
   }
   throw err; };
 // (a phone or headset that can't use the ready-made pictures: the models' own, unpacked one person at a time and cut down to
 // what the device is given before the next, never everybody's at full size at once)
 let oneAtATime = Promise.resolve();
-export const forgetModels = () => { MODELS.clear(); famtex.forget(); };      // (main.js: the graphics chip was taken away and given back)
+export const forgetModels = () => { MODELS.clear(); famtex.forget(); }, forgetModel = (url) => { MODELS.delete(url); famtex.forgetOne(url); };      // (main.js: the graphics chip was taken away and given back)
 export function fetchModel(url) {
   if (!MODELS.has(url)) {
     const p = (async () => {
@@ -322,7 +323,7 @@ export class Ragdoll {
     this.faceMarks = bodyOpts.face || null; this.eyeMarks = bodyOpts.eyes || null;      // (the tip of the nose and the bottom of the chin, measured by hand where the scan's own measure fails: rig.js measureFace)
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.armSplit = bodyOpts.armSplit || 0;      // (armSplit: an arm fused to the side of the body in the scan comes away from it below the armpit: see the cut)
     this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
-    this.narrow = bodyOpts.narrow || null;
+    this.narrow = bodyOpts.narrow || null; this.neckIn = bodyOpts.neckIn || null; this.liningIn = bodyOpts.liningIn || null; this.iron = bodyOpts.iron || null;      // (legs.js: a neck drawn inside its collar; a lining kept inside its dress; a crease ironed out)
     this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.skirtAll = !!bodyOpts.skirtAll; this.underOpt = !!bodyOpts.underlay; this.clothOpt = bodyOpts.cloth || null; this.inpaintOpt = bodyOpts.inpaint || null; this.rigidFeet = !!bodyOpts.rigidFeet; this.rigidAnkles = !!bodyOpts.rigidAnkles; this.shoeLum = bodyOpts.shoeLum || 0; this.doubleSide = !!bodyOpts.doubleSide; this.webbed = !!bodyOpts.webbed;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
@@ -532,6 +533,7 @@ export class Ragdoll {
         const inner = Math.max(0.005, from - legR * (y < ay + legR ? 1.9 : 1));      // (a foot is wider than the leg: a sandal's inner straps, squeezed in as the gap, were left between the feet)
         pa.setX(i, ax >= inner ? x - sg * D : x * Math.max(0.05, (inner - D) / inner)); }
       pa.needsUpdate = true; }
+    tuckLining(this, geo); ironOut(this, geo);
     if (!geo.attributes.normal) geo.computeVertexNormals();
     }
     const old = src.material;
@@ -985,6 +987,7 @@ export class Ragdoll {
       // (THE FINE RIG: each point's weights spread onto the rings round the joints, the twist bones and the helpers: rig.js)
       else if (this.fineRig !== false && !NO_RIG) { await pace(); try { sk = refineSkin(this, geo, sk); } catch (e) { console.warn('rig', e); this.fineRig = false; } }
       if (marked) { underMarks(this, geo); geo.deleteAttribute('_part'); geo.deleteAttribute('_bare'); }
+      neckMarks(this, geo);
       // (NATURAL SHOULDERS: the arms hang from sloping shoulders, not from a ball: shoulders.js)
       if (this.shoulderOf && this.fineRig !== false && !NO_RIG && !this.rigid && !NO_SHOULDERS) { await pace(); try { const D = (await import('./xmas/shoulders/' + this.shoulderOf + '.js')).default; sk = await naturalShoulders(this, geo, sk, D, pace); } catch (e) { console.warn('shoulders', e); } }
       try { this.skinLow = skinLowPoints(this, geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('skin low', e); this.skinLow = null; }      // (the skin's own lowest points, for the floor: overFloor)
@@ -1602,6 +1605,7 @@ export class Ragdoll {
     const mul = (x) => new THREE.Vector3(C[0][0] * x.x + C[0][1] * x.y + C[0][2] * x.z, C[1][0] * x.x + C[1][1] * x.y + C[1][2] * x.z, C[2][0] * x.x + C[2][1] * x.y + C[2][2] * x.z);
     const eig = (seed, not) => { let x = seed.clone(); for (let it = 0; it < 60; it++) { if (not) x.addScaledVector(not, -x.dot(not)); x = mul(x).normalize(); } if (not) { x.addScaledVector(not, -x.dot(not)).normalize(); } return x; };
     const along = eig(armDir.clone().add(new THREE.Vector3(0.1, 0.05, 0.02)).normalize()); if (along.dot(armDir) < 0) along.negate();
+    const FA = this.fingerMarks && this.fingerMarks[name] && this.fingerMarks[name].a; if (FA) along.set(FA[0], FA[1], FA[2]).normalize();      // (told which way it points, where it's known: the dream's people. A short wide hand with its thumb out spreads further across than along, and was hung sideways)
     let width = eig(new THREE.Vector3(0.3, 0.2, 1).normalize(), along), palm = new THREE.Vector3().crossVectors(along, width).normalize();
     // which way the palm faces: in towards the body (arms down) or down (arms out)
     const inward = new THREE.Vector3(-Math.sign(hc.x) || 1, 0, 0);
@@ -1801,6 +1805,7 @@ export class Ragdoll {
     // the legs again from where the body really is now it's moved this frame (gait.js: planted feet stay planted)
     if (this.legIK) this.legIK.late();
     this.frameNo = (this.frameNo || 0) + 1;
+    if (this.armLate) this.armLate(dt);      // (a hand that has to meet something: the arm worked out from exactly where the shoulder's ended up. js/xmas/handto.js)
     const fk = this.computeFK(this._fk);
     let k = 1;
     if (this.mode === 'blend') {
