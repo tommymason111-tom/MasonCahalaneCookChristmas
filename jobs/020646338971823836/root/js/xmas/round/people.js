@@ -1,0 +1,34 @@
+// WHO'S GOING ROUND THE PARK (round.js has them going): on a mobility scooter, with a stick, in twos, with the family. All of them made up, all of them grown up, and all of them as sharp as a tack: it's you
+// who's in their way. What each bit of this is: npc_people.js. And as well as those:
+//   seat   which scooter (0 ..), and does: 'cruise' (round the roads), 'race' (the two of them, flat out, at walking pace), 'track' (round and round the clubhouse car park)
+//   beep   you're stood in the way.  knock: you've hit them, or their scooter, and they're still on it.  off: on their way again.  pass: going by.  race, won, lost, lap: what it sounds like
+//   kind   [temper, how strong, how they fight, what they get about on, ...who they're with] (kinds.js)
+import { addKinds } from '../kinds.js';
+const ALL = {
+  hello: ['Merry Christmas, {you}!', 'Merry Christmas, love!'], again: ['Hello again, {you}!', 'You again! Lovely.'], chat: ['Bit fresh, isn\'t it?', 'I\'ve had my dinner. I\'m having it again later.'],
+  nan: ['Say Merry Christmas to your nan for me.', 'Is Joan having a nice day? She deserves it.'], joan: ['Merry Christmas, Joan! You look lovely!'],
+  hit: ['OI! What was that for?', 'Do you MIND?', 'Ow! You cheeky beggar!'], up: ['I\'m alright! I meant to do that!', 'Did anybody see that?'], slap: ['You cheeky beggar!'], grabbed: ['Put me DOWN!'], launched: ['Merry Christmaaaaas!'],
+  fed: ['For me? You\'re a love.'], drink: ['Cheers! Bottoms up!'], thing: ['Ooh. What does it do?'], oi: ['Oi! Leave {who} alone!', 'I saw that!'], bang: ['What was THAT?'], wary: ['I\'m watching you, {you}.'], forgive: ['Go on, then. It\'s Christmas.'], wave: ['Merry Christmas!', 'Mind how you go!'], car: ['Steady ON!', 'It\'s five miles an hour round here!'],
+  beep: ['BEEP BEEP! Coming THROUGH!', 'Scuse me, love! Wide load!'], knock: ['OI! I\'m DRIVING here!', 'You\'ve scratched my PAINTWORK!'], off: ['Right. Where was I?', 'Good day to YOU!'], pass: ['Merry Christmas! Can\'t stop!'] };
+const L = (o) => { const r = { ...ALL }; for (const k in o) r[k] = /^(hello|hit|chat|knock|beep)$/.test(k) && ALL[k] ? [...o[k], ALL[k][0]] : o[k]; return r; };
+const P = (id, name, m, pitch, color, dye, kind, lines, o = {}) => ({ id: 'r_' + id, name, m, pitch, color, dye: { shoes: '#2b2526', ...dye }, hands: 0.8, kind, lines: L(lines), ...o });
+
+export const RIDERS = [
+  P('margot', 'Margot', 'hazel', 1.15, '#8a3f7a', { top: '#8a3f7a', under: '#f6ecf4', legs: '#2f2d3a', hair: '#e9e2dc' }, ['scolds', 0.7, '', 'scooter'], {
+    hello: ['Merry Christmas, {you}! Mind your toes, she\'s got no brakes to speak of.'], chat: ['It\'s got tinsel on for speed.', 'I had it up to eight. EIGHT. My hat came off in the next road.', 'I raced a milk float once. I don\'t like to say who won. Me.', 'I\'ve only been to the shop. By way of everywhere.', 'It says four miles an hour in the book. I\'ve not read the book.'],
+    beep: ['BEEP BEEP! I\'ve a trifle in this basket!', 'Are you a bollard, dear?', 'I\'m not slowing down. I\'m not sure I CAN.', 'Left a bit! YOUR left!'], knock: ['There\'s a TRIFLE in there!', 'That\'s coming off YOUR no claims!', 'I\'ve got your NUMBER, {you}! It\'s at Joan\'s!'], off: ['And I\'m STILL going to be early!', 'Trifle\'s fine. No thanks to you.'],
+    pass: ['Merry Christmas! Trifle coming through!', 'Coo-ee! Look, no hands! Only joking!'], launched: ['Save the TRIIIIFLE!'], up: ['Is the trifle alright? Never mind me. The TRIFLE.'], nan: ['I gave Joan a lift once. She said never again. She was grinning.'] }, { seat: 0, does: 'cruise', trim: '#d9b04a' }),
+  P('horace', 'Horace', 'basil', 0.78, '#2f5b8a', { top: '#2f4f7a', under: '#e8e4da', legs: '#3b3a40', hair: '#e8e6e0' }, ['fights', 0.4, 'boxer', 'scooter', 'r_maud'], {
+    hello: ['Can\'t talk, {you}! I\'m WINNING!'], chat: ['It\'s neck and neck. It\'s been neck and neck since Tuesday.', 'I\'ve pumped the tyres up. Don\'t tell Maud.', 'It\'s not the speed. It\'s the cornering. And the speed.'],
+    race: ['EAT MY DUST, MAUD!', 'I can feel the wind in my HAIR!', 'Look at that! I\'m a NOSE in front!', 'You\'re going DOWN, Maud!', 'FASTER, Doris! Doris is the scooter.', 'This is what LIVING feels like!'], won: ['CHAMPION! Read it and WEEP, Maud!'], lost: ['There was a leaf on the road! I want a STEWARD!'],
+    beep: ['CLEAR THE TRACK! There\'s a RACE on!', 'You\'re stood on the finish line!'], knock: ['FOUL! That\'s SABOTAGE!', 'Did Maud PAY you to do that?', 'I was in the LEAD!'], off: ['RESTART! From the lamp post!'], launched: ['I\'m still in the leeeeead!'], up: ['Is it a photo finish?'] }, { seat: 1, does: 'race', trim: '#3a7ad0' }),
+  P('maud', 'Maud', 'myrtle', 1.24, '#b0305f', { top: '#a82f4f', under: '#f4e9ef', legs: '#33303a', hair: '#f0eef0' }, ['laughs', 0.6, '', 'scooter', 'r_horace'], {
+    hello: ['Merry Christmas, {you}! Get behind the ropes, there\'s a race on!'], chat: ['He thinks he\'s winning. Let him have it till the corner.', 'I\'ve got a spare battery under my coat. Say nothing.', 'Loser does the washing up. I haven\'t washed up since 2019.'],
+    race: ['Is that ALL you\'ve got, Horace?', 'Come ON, Horace! My KNITTING goes faster!', 'I\'m not even TRYING!', 'Slipstream, Horace! Look it UP!', 'See you at the FINISH! Bring a flask!'], won: ['MARIGOLDS are under the sink, Horace!'], lost: ['I LET you have that one. It\'s Christmas.'],
+    beep: ['MOVE it, sunshine! I\'ve got MOMENTUM!', 'Out the way, I\'m on a personal BEST!'], knock: ['HA! Is that your best shot?', 'Ooh, that\'s warmed her up nicely!'], off: ['HORACE! Wait for me! No, DON\'T!'], launched: ['OVERTAAAAKING!'], up: ['Still ahead of Horace.'] }, { seat: 2, does: 'race', trim: '#d83a5a' }),
+  P('blanche', 'Blanche', 'jasmine', 1.08, '#c0392b', { top: '#b32a24', under: '#ffffff', legs: '#23232b', hair: '#d8d6de' }, ['fights', 0.8, 'handbag', 'scooter'], {
+    hello: ['Pit stop! Merry Christmas, {you}! Quick, wipe my visor! I mean glasses!'], chat: ['Eleven laps. I\'ve only hit the bin twice.', 'You want to brake BEFORE the bend. I don\'t. But you want to.', 'They took my car keys off me. They never said a WORD about this.', 'Pole position. Because I nearly had that pole.'],
+    lap: ['And she takes the HAIRPIN!', 'NEEEEEEOOOWWW!', 'It\'s Blanche! It\'s BLANCHE by a MILE!', 'Fastest lap! FASTEST LAP!', 'The crowd goes WILD!', 'Two wheels! I had TWO WHEELS up!'], beep: ['YELLOW FLAG! There\'s an idiot on the track!', 'Off the RACING LINE, dear!', 'BEEP BEEP! I don\'t brake for ANYBODY!'],
+    knock: ['Safety car! SAFETY CAR!', 'That\'s a ten second PENALTY, that is!', 'You\'ve bent my SPOILER!'], off: ['And she\'s BACK in the race!', 'Lights out and away we GO!'], pass: ['Merry Christmas! Lap TWELVE!'], launched: ['Chequered flaaaaag!'], up: ['I\'ve had worse at the bingo.'] }, { seat: 3, does: 'track', trim: '#e8e8ee' }),
+];
+addKinds(Object.fromEntries(RIDERS.map(p => [p.id, p.kind])));
