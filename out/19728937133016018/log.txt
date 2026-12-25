@@ -1,1 +1,13 @@
 fbR1 0s python there after 0 s, cores 4
+fbR1 15s 
+fbR1 15s back sf-oven-low.npz 22707
+fbR1 15s back sf-oven-low_c.png 28818
+fbR1 15s back sf-oven-low_n.png 74545
+fbR1 15s back sf-oven-top.npz 22658
+fbR1 15s back sf-oven-top_c.png 22605
+fbR1 15s back sf-oven-top_n.png 57595
+fbR1 15s back v__sf-oven-low.png 46171
+fbR1 15s back v_sf-oven-low.png 22644
+fbR1 15s back v_sf-oven-top.png 23669
+fbR1 15s done in 15 s
+fbR1 15s no errors
