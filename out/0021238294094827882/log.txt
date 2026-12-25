@@ -1,0 +1,20 @@
+PLf 81s who is about: {"waited":900,"ready":true,"porch":"coming","neighbours":"hettie dot barry pam ivy len","crowds":"","fighters":["dot"],"runners":["hettie","barry"],"strong":["dot","ivy"]}
+PLf 82s hit till one fights back: {"out":["dot (kungfu 0.7): dot uArmL 2.4 true -> idle stare/stare"],"said":["dot: Ow! Keep your bloody hands in!","dot: Is that it?","dot: Sleeves. Going. UP."]}
+PLf 82s ready: dot
+PLf 84s hands down: they wind up: wind, kungfu, 1.02 m off
+PLf 91s hands down: it came to: {"came":"blocked","landedOnYou":0,"puffed":1,"youGotIn":0,"viewMoved":0,"nearest":0.87}
+PLf 93s both hands up: they wind up: wind, kungfu, 1.23 m off
+PLf 95s both hands up: it came to: {"came":"blocked","landedOnYou":0,"puffed":2,"youGotIn":0,"viewMoved":0,"nearest":0.95}
+PLf 96s hit back while they are off balance: {"hit":"dot lArmL 3.6 true","youGotIn":[0,1],"state":"idle","st":"after hit"}
+PLf 98s hands up again: they wind up: wind, kungfu, 1.48 m off
+PLf 98s hands up again: it came to: {"came":"blocked","landedOnYou":0,"puffed":3,"youGotIn":1,"viewMoved":0,"nearest":1.15}
+PLf 100s hands up again: they wind up: fight/over hanky
+PLf 101s the end of it: {"st":"over","end":"hanky"}
+PLf 102s and they are themselves again: {"over":true,"after":6,"state":"walk","backInTheCrowd":"-","at":[-18.07,13.7],"said":["dot: Sleeves. Going. UP.","dot: What are you made of?","dot: That's my knitting hand!","dot: What the fuck are you, a hurdle?","dot: Ooh, you're quick.","dot: White flag! White flag! It's clean!"]}
+PLf 103s one who runs: {"who":"hettie","slap":"hettie uArmL 2.2 true","went":"flee/jolt > flee/run","far":0.36}
+PLf 115s and then: {"went":"flee/jolt > flee/run > flee/down > flee/run > flee/act beg","far":8.25}
+PLf 118s and he is himself again: {"over":true,"went":"flee/jolt > flee/run > flee/down > flee/run > flee/act beg > flee/calm beg > done/calm beg > none idle","state":"idle","far":8.25,"said":["hettie: Hello again, Tommy! Nothing's happened since. I'd have seen.","hettie: Ow! You cheeky little sod!","hettie: I'm alright! I'M ALRIGHT!","hettie: Take Dot! Dot's bigger!","dot: Hettie! Are you all right?","hettie: My heart. My poor heart. My poor SLIPPERS."]}
+PLf 119s a strong one, tapped: {"who":"o_ron","kind":"scolds 0.81","slap":"o_ron uArmL 2.2 true","state":"idle","down":false,"budged":0,"doing":"stare/stare"}
+PLf 123s and hit properly: {"r":["after the look: idle done","o_ron lArmR 5.9 true -> ko (down)","o_ron lArmL 2.2 true -> idle stare/stare"],"said":["o_ron: You cheeky beggar!","o_ron: Is that it?","o_ron: Did anybody see that?"]}
+PLf 123s everybody: [[],[],"hettie walk, dot walk, ivy idle, len idle, o_ron idle"]
+PLf 123s no errors
