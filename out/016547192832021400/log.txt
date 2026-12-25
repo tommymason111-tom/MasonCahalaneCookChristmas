@@ -42,3 +42,7 @@ over_sandybay_quest 52s tall things 280 run and jumped at 1923 times {"club":133
 over_sandybay_quest 52s tall worst {"side":0.112,"up":0.13,"at":["-5.0","3.3","0.00","0.17","-0.130"],"sat":["-217.50","62.28","0.25","0.00","at a club 1.05"]}
 over_sandybay_quest 54s indoors: jumps 80 highest 0.53 pictures 3448 with your eyes through a ceiling or a lintel 0
 over_sandybay_quest 54s roof worst {"side":0.045,"up":0.059,"at":["-8.6","-2.6","0.01","0.65","-0.059"],"sat":["-0.17","-0.01","0.50","0.65","indoors"]}
+over_sandybay_quest 73s random walks 252 jumps 947 stuck 0 ended up stood on a table 0
+over_sandybay_quest 73s random worst {"side":0.123,"up":0.16,"at":["58.9","-1.9","0.00","0.21","-0.160"],"sat":["-51.03","2.90","0.00","0.00","random 187"]}
+over_sandybay_quest 73s finished over,on,tall,roof,random,tallwalk,dbg,spot
+over_sandybay_quest 73s no errors
