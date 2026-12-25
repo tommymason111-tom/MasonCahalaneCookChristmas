@@ -1,0 +1,15 @@
+g2quest 27s full 18
+g2quest 27s {"most":"11 samplers "}
+g2quest 27s in
+g2quest 42s street 14417 draws 146 triangles 242465
+g2quest 44s streetw 2222 draws 144 triangles 227697
+g2quest 59s front 14564 draws 360 triangles 986489
+g2quest 60s fronte 1852 draws 364 triangles 999361
+g2quest 62s garden 1897 draws 179 triangles 530543
+g2quest 65s gardenh 2376 draws 361 triangles 925024
+g2quest 66s win 1414 draws 174 triangles 458637
+g2quest 68s spruce 2043 draws 274 triangles 708024
+g2quest 70s up 1600 draws 144 triangles 225746
+g2quest 71s along 1347 draws 134 triangles 221647
+g2quest 74s drive 2422 draws 360 triangles 974361
+g2quest 74s PROBLEMS 1 warning sharper: strips could not be checked
