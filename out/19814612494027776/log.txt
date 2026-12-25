@@ -1,5 +1,0 @@
-gd 42s deck 158 700631
-gd 50s front 335 1137122
-gd 52s lawn 193 604329
-gd 53s road 116 296783
-gd 53s PROBLEMS 1 warning sharper: strips could not be checked
