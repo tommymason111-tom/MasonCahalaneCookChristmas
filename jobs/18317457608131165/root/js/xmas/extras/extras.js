@@ -16,6 +16,7 @@
 //   E.tell(icon, title, line, secs)   a pop-up by itself        E.calm      true: leave everybody alone (the secret mode's on, a card's up, somebody's in a car)
 //                         (icon: an emoji, or your own picture: an image, a canvas, or a drawing (g, S) => {} in a square S across. The pop-up: popup.js. A ring round the picture runs down
 //                         for as long as the thing's on; over 600 seconds, none)
+//   E.found(id)           it's been found: into the book of surprises (../book.js). run() does it for you, if it's one of the book's and there's a title
 //   E.near(x, z, r)       are you within r of there?
 //   E.away                going somewhere else altogether, and home again: away.js (Away.of(E))
 //   E.pace                how fast everything goes (1; a sugar rush: 1.6. The clocks here don't change with it)
@@ -24,6 +25,7 @@
 import * as THREE from 'three';
 import { Popup } from './popup.js';
 import { picture } from '../../pace.js';
+import { found as inBook } from '../book.js';
 const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'statues', 'scooter', 'plug', 'stars', 'clubhouse'];
 
 export class Extras {
@@ -40,7 +42,11 @@ export class Extras {
   tell(icon, title, line = '', secs = 4) { this.pop.tell(icon, title, line, secs); }
   run(it, secs, say = {}) {
     const was = this.on.get(it); if (was) { was.t = Math.max(was.t, secs); was.all = was.t; was.told = false; if (it.fading) it.fading(1); } else { if (say.kind) for (const [o, s] of this.on) if (s.kind === say.kind) this.stop(o); this.on.set(it, { t: secs, all: secs, fade: say.fade || 5, kind: say.kind, over: say.over, icon: say.icon, drive: !!say.drive, told: false }); }
-    if (say.title) this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it, say.sfx); }
+    if (say.title) { this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it, say.sfx); if (it.id) this.found(it.id); } }
+  // (the first time each is found. It's said once there's nothing else being said, and you're back home and out of the car: never over the top of the thing itself)
+  found(id) { let f = null; try { f = inBook(id, this.g.me, this.g.room.placeId); } catch (e) { console.warn('extras book', e); } if (f && f.fresh) { this.news = { id, ...f }; this.quiet = 0; } return !!(f && f.fresh); }
+  tellBook(dt) { const f = this.news, A = this.away; if (this.pop.now || this.pop.next.length || this.calm || (A && (A.on || A.busy)) || (f.id === 'stars' && this.on.has(this.by.stars))) { this.quiet = 0; return; } if ((this.quiet += dt) < 0.9) return; this.news = null;
+    this.pop.tell('📖', f.id === 'stars' ? 'In the book' : 'In the book!', f.id === 'stars' ? 'Max and Archie have a page of their own in the menu' : f.extra ? "A secret page! Hardly anybody finds that one" : f.n >= f.all ? `That's all ${f.all} surprises. You've found the lot!` : f.n === 1 ? `That's your first surprise, of ${f.all}. The book's in the menu` : `That's ${f.n} of ${f.all} surprises. The book's in the menu`, 4); }
   left(it) { const s = this.on.get(it); return s ? s.t : 0; }
   stop(it) { if (!this.on.delete(it)) return; this.pop.drop(it); try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }
   update(dt) {
@@ -48,14 +54,14 @@ export class Extras {
     this.guard();
     for (const [it, s] of this.on) { s.t -= dt; if (s.t <= 0) { this.stop(it); continue; } if (s.t < s.fade) { if (!s.told) { s.told = true; if (s.over) this.pop.tell(s.icon || '⏳', s.over, '', 2.5, it); } if (it.fading) it.fading(s.t / s.fade); } }
     for (const it of this.all) if (it.update) try { it.update(dt); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id, e); } }
-    this.pop.update(this.on); }
+    if (this.news) this.tellBook(dt); this.pop.update(this.on); }
   // (each asked on its own: one that goes wrong never stops the next, or your hands from picking things up)
   ask(it, what, a, b) { if (typeof it[what] !== 'function') return false; try { return it[what](a, b); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id + ' ' + what, e); } return false; } }
   ate(def, item) { for (const it of this.all) this.ask(it, 'ate', def, item); }
   card() { for (const it of this.all) if (it.card) try { it.card(); } catch (e) { console.warn('extras ' + it.id, e); } }
   // (the secret mode's about to start, or you're getting in a car: put back FIRST, so neither ever starts with you tiny, or on a beach)
   guard() {
-    const d = this.g.dream, D = this.o.driving, E = this; if (d && this.dreams !== d) { this.dreams = d; const go = d.start; d.start = function (...a) { if (!E.dead && this.phase !== 'on' && this.isReady) E.clear(); return go.apply(this, a); }; }
+    const d = this.g.dream, D = this.o.driving, E = this; if (d && this.dreams !== d) { this.dreams = d; const go = d.start; d.start = function (...a) { if (!E.dead && this.phase !== 'on' && this.isReady) { E.clear(); E.found('dream'); } return go.apply(this, a); }; }
     if (D && this.drives !== D) { this.drives = D; const go = D.getIn; D.getIn = function (...a) { if (!E.dead) for (const [it, s] of [...E.on]) if (!s.drive) E.stop(it); return go.apply(this, a); }; } }
   get small() { return this.g.player.scale < 0.5; }      // (the size of a toy, mincepie.js: you can't work any of the others from down there)
   press(h, k) { if (this.small) return false; for (const it of this.all) if (this.ask(it, 'press', h, k)) return true; return false; }
