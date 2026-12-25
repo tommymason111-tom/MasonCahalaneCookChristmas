@@ -1,0 +1,11 @@
+y1Ta 54s OLD karen:tewkes:hangry: button at 10 s, title 1500 ms, last card at 11890; IN 27029 ms after the last card, 8 there
+y1Ta 54s    TITLE: 1506 ms, fair 628 (ran 217, stood in line 878; graphics ran 1573, in line 5475)
+y1Ta 54s    CARDS: 11982 ms, fair 6781 (ran 2979, stood in line 5201; graphics ran 11476, in line 25185)
+y1Ta 54s    AFTER THE LAST: 26917 ms, fair 16834 (ran 8693, stood in line 10083; graphics ran 20213, in line 24747)
+y1Ta 54s    FIRST SECONDS: 3207 ms, fair 1874 (ran 1140, stood in line 1333; graphics ran 1376, in line 2248)
+y1Ta 54s    150 shaders; early 97; rehearsed 176.5 198.2 88.5 75.9 45.3 94.3 64.1 42.9 40.8 28.7 41.4 57.6 30.6 24.5 64 35.8 54.6 59.9 34.9 23.2 23.1 35.8 61.2 71 33.6 22.4
+y1Ta 54s    marks: menu-done -10477, models-in -10471, hall -10293, hall-made -9631, begun -8737, files -7316, level -7148, hall-hands -4354, hall-up -1657, vr-click 26, vr-session 35, hall-all 265, changed 8255, put-away 8272, cleared 8371, begun 8371, files 9476, level 9491, go 11409, atlas 18039, spawns 18226, photos 18704, light 21209, warmup 21214, family-ahead 21215, details 21248, compiled 26648, linked 26744, warm-tex 27779, warm-refl 31990, warm-geo 32761, warm-frame 34547, made 34564, waiting 34564, chosen 34564, family 34565, in-joan 34566, in-lisa 34569, in-tommy 34576, in-charli 34608, in-paul 34609, in-michael 34612, in-sophie 34616, in-jimmy 34652, photos-late 34652, all-in 34675, ready 34676, ready 34686, left-done 34844, walls 35303, sent 35946, nearly 38649, rehearsed 38650, vr-frame 38655
+y1Ta 54s    choosing: 269 pictures, gap middle 35 1in20 100 worst 335, over 50: 75 over 100: 13; own middle 3.0
+y1Ta 54s    lights: 612 pictures, gap middle 38 1in20 93 worst 185, over 50: 186 over 100: 23; own middle 1.7
+y1Ta 54s    house: 39 pictures, gap middle 68 1in20 159 worst 167, over 50: 33 over 100: 8; own middle 39.4
+y1Ta 54s    own in the house, each half second: 42.8 28.7 83.0 47.6 40.1 36.1
