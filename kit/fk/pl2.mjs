@@ -1,0 +1,1 @@
+const P = await import('./op.mjs'); for (const p of P.OUT) { const [x, z, y] = P.place(p.at); console.log(p.id, x.toFixed(2), z.toFixed(2), y.toFixed(2), 'y', p.at.y, 'sit', p.sit, p.move, (p.once || []).join('/'), JSON.stringify(p.things || [])); } for (const p of P.ROUND) console.log(p.id, JSON.stringify(p.way), p.loop, p.back, p.speed, p.walk, p.sit);
