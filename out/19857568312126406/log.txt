@@ -1,3 +1,9 @@
 c1.1 16s in {"little":[true,0,98,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":160}
 c1.1 40s h x_cover draws 308 triangles 1087694 mid 312,1109700 {"walls":630,"near":48,"from":36,"asked":165,"hid":16,"ready":true}
 c1.1 40s v x_cover draws 132 triangles 485545 
+c1.1 68s h x_gully draws 445 triangles 1650948 mid 447,1721624 {"walls":630,"near":48,"from":36,"asked":272,"hid":55,"ready":true}
+c1.1 68s v x_gully draws 157 triangles 621516 
+c1.1 88s h x_bollard draws 401 triangles 1899474 mid 405,1918674 {"walls":630,"near":48,"from":36,"asked":229,"hid":32,"ready":true}
+c1.1 88s v x_bollard draws 190 triangles 734792 
+c1.1 105s h x_shed draws 291 triangles 827246 mid 293,828198 {"walls":630,"near":48,"from":36,"asked":159,"hid":17,"ready":true}
+c1.1 105s v x_shed draws 149 triangles 404093 
