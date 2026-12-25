@@ -1,0 +1,12 @@
+fz_1 22s console sharper: strips could not be checked
+fz_1 65s up {"state":"here","ms":44278,"worst":8585.1,"over40":7,"head":1.62}
+fz_1 67s gandt 0 glass | Get the big round gin glass | took
+fz_1 67s gandt 0 glass | Stand it on the black mat | stood
+fz_1 68s gandt 1 ice | Lift the lid off the ice | opened
+fz_1 68s gandt 1 ice | Pick up the ice scoop | took
+fz_1 69s gandt 1 ice | Push the scoop into the ice | scooped 7
+fz_1 69s gandt 1 ice | Tip it into the glass | tipped 3,3
+fz_1 70s gandt 1 ice | Tip it into the glass | tipped 0,7
+fz_1 70s gandt 2 optic | Pick up the glass | took
+fz_1 71s gandt 2 optic | Push it up under the gin | measured
+fz_1 71s gandt 3 pour |  | waiting
