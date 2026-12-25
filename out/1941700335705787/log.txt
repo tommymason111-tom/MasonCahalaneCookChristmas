@@ -1,0 +1,7 @@
+g5sb 50s full 240
+g5sb 50s {"most":"11 samplers "}
+g5sb 50s in
+g5sb 64s lounge_a 14276 draws 226 triangles 982476
+g5sb 69s lounge_b 4776 draws 326 triangles 1090323
+g5sb 71s lounge_c 2132 draws 220 triangles 806088
+g5sb 71s PROBLEMS 1 warning sharper: strips could not be checked
