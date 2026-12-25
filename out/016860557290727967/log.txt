@@ -1,1 +1,60 @@
 lg2_c_questclubo 15s SAYS sharper: strips could not be checked
+lg2_c_questclubo 55s there 212 programs, used 114
+lg2_c_questclubo 74s ANS 
+out pistol | WAS THERE | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  bar things Mesh behind the bar  batch light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  clean glasses Mesh behind the bar  batch light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  clean glasses Mesh behind the bar  batch light | differs: 
+shot shotgun | WAS THERE | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | differs: 
+shot shotgun | WAS THERE | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | differs: 
+out raygun | WAS THERE | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | differs: 
+NAMES LOOKED UP LATE
+out pistol | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | was there | used 1 | 52,53,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,4,0,0,2,0,1,0,0,0,0,2,0,0
+shot pistol | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | was there | used 1 | lambert,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,2,
+shot pistol | MeshLambertMaterial | MeshLambertMaterial  bar things Mesh behind the bar  batch light | was there | used 1 | lambert,highp,srgb,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0
+shot pistol | MeshLambertMaterial | MeshLambertMaterial  clean glasses Mesh behind the bar  batch light | was there | used 1 | lambert,highp,srgb,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0
+shot pistol | MeshLambertMaterial | MeshLambertMaterial  clean glasses Mesh behind the bar  batch light | was there | used 1 | lambert,highp,srgb,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,0
+shot shotgun | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | was there | used 1 | basic,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,2,4,
+out raygun | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | was there | used 1 | 56,57,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,1,4,0,0,2,0,1,0,0,0,0,2,0,0
+UP
+out pistol | texSubImage2D | 1024k | 512x512 HTMLCanvasElement | 1.2 ms | ShaderMaterial  dream fx Mesh    light
+shot pistol | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot pistol | texSubImage2D | 2323k | 1775x335 HTMLCanvasElement | 6.0 ms | MeshBasicMaterial  the bar: the blackboard Mesh the bar: the blackboard   light
+out shotgun | texSubImage2D | 2323k | 1775x335 HTMLCanvasElement | 3.3 ms | MeshBasicMaterial  the bar: the blackboard Mesh the bar: the blackboard   light
+shot shotgun | texSubImage2D | 258k | 600x110 HTMLCanvasElement | 2.4 ms | MeshBasicMaterial   Mesh headset cards   light
+out ak | texSubImage2D | 14212k |  | 0.5 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 1777k |  | 0.2 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out ak | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 14212k |  | 0.0 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot ak | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out raygun | texSubImage2D | 2k |  | 5.5 ms | MeshStandardMaterial  r_handMeshNode SkinnedMesh Armature   light
+shot raygun | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot raygun | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out minigun | texSubImage2D | 14212k |  | 0.2 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out minigun | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out minigun | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+out minigun | texSubImage2D | 5330k |  | 0.8 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot minigun | texSubImage2D | 258k | 600x110 HTMLCanvasElement | 1.5 ms | MeshBasicMaterial   Mesh headset cards   light
+shot minigun | texSubImage2D | 9k |  | 1.6 ms | MeshLambertMaterial   SkinnedMesh    light
+shot rpg | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 1777k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 3553k |  | 0.0 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 5330k |  | 0.0 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 14212k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 1777k |  | 0.0 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 3553k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+shot rpg | texSubImage2D | 5330k |  | 0.1 ms | paintaside.js:97<main.js:975<main.js:197<main.js:201
+lg2_c_questclubo 74s PROBLEMS 1 warning sharper: strips could not be checked
