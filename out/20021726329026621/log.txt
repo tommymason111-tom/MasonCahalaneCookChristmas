@@ -2,3 +2,7 @@ dkA 31s dusk ["ffb774","ffffff","f4c1b5","ffcebc"]
 dkA 68s full 240
 dkA 68s {"most":"11 samplers "}
 dkA 68s in
+dkA 87s dk_road 19133 draws 382 triangles 1295139
+dkA 89s dk_deck 2104 draws 283 triangles 1232026
+dkA 91s dk_back 1803 draws 367 triangles 1394838
+dkA 91s PROBLEMS 1 warning sharper: strips could not be checked
