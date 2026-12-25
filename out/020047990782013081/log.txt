@@ -9,3 +9,15 @@ newiphonesandybay 68s ensuite {"eye":[-3.05,2.25,-3.55],"faces":[[164,175,180],[
 newiphonesandybay 74s yellowBedroom {"eye":[-6.6,2.25,2.1],"faces":[[50,97,148],[40,87,121]],"wall":[27,140,193],"floor":[91,144,201],"ceil":[19,166,194],"thing":[18,202,240],"all":[25,150,224],"burnt":0,"black":1.2,"dim":8.4}
 newiphonesandybay 80s deck {"eye":[5,2.25,4.4],"faces":[[41,143,206],[37,104,197]],"wall":[27,145,151],"floor":[30,45,87],"ceil":[8,18,155],"thing":[11,20,165],"all":[15,112,150],"burnt":0,"black":3.6,"dim":9.5}
 newiphonesandybay 85s garden {"eye":[0.4,1.6,-8],"faces":[[22,51,83],[23,59,106]],"wall":[30,162,254],"floor":[101,166,210],"ceil":[15,86,180],"thing":[40,156,202],"all":[36,164,254],"burnt":3.9,"black":0.2,"dim":2.7}
+newiphonesandybay 91s lawn {"eye":[2,1.6,-10.36],"faces":[[43,135,204],[39,121,201]],"wall":[24,39,63],"floor":[85,108,177],"ceil":null,"thing":[32,69,133],"all":[32,103,176],"burnt":0,"black":0,"dim":3.4}
+newiphonesandybay 98s sheds {"eye":[-6.8,1.6,-10.5],"faces":[[22,58,125],[23,51,82]],"wall":[24,95,251],"floor":null,"ceil":[3,4,51],"thing":[14,28,193],"all":[16,94,250],"burnt":0,"black":4.4,"dim":13.7}
+newiphonesandybay 104s drive {"eye":[-10.2,1.6,-3],"faces":[[23,59,107],[43,141,203]],"wall":[33,143,149],"floor":[108,148,213],"ceil":[13,106,117],"thing":[16,132,166],"all":[53,144,202],"burnt":0,"black":0.2,"dim":3.8}
+newiphonesandybay 110s front {"eye":[1.2,1.6,6.44],"faces":[[22,50,81],[37,115,193]],"wall":[7,29,58],"floor":[41,96,137],"ceil":null,"thing":[11,51,70],"all":[10,68,128],"burnt":0,"black":5.5,"dim":21.7}
+newiphonesandybay 116s porch {"eye":[0.1,2.25,4],"faces":[[43,145,207],[34,112,195]],"wall":[13,164,176],"floor":[36,49,113],"ceil":[10,117,164],"thing":[10,17,165],"all":[13,106,176],"burnt":0,"black":2,"dim":16.6}
+newiphonesandybay 123s back_door {"eye":[0.4,1.93,-6.2],"faces":[[24,54,86],[25,62,108]],"wall":[28,215,255],"floor":[144,173,214],"ceil":[13,115,197],"thing":[47,158,212],"all":[37,174,254],"burnt":5.9,"black":0.8,"dim":3.8}
+newiphonesandybay 129s deck_front {"eye":[7,2.25,4.3],"faces":[[37,103,197],[41,141,207]],"wall":[11,144,150],"floor":[34,56,165],"ceil":[7,16,177],"thing":[10,49,180],"all":[11,117,155],"burnt":0.1,"black":5.6,"dim":12.2}
+newiphonesandybay 136s dining {"eye":[2.4,2.25,1],"faces":[[48,99,143],[37,86,128]],"wall":[28,135,234],"floor":[100,171,209],"ceil":[107,176,230],"thing":[43,122,253],"all":[36,151,234],"burnt":0.4,"black":1.5,"dim":4.1}
+newiphonesandybay 142s kitchen_far {"eye":[2,2.25,-4],"faces":[[55,61,68],[42,101,156]],"wall":[10,57,181],"floor":[70,157,204],"ceil":[100,167,209],"thing":[32,92,252],"all":[22,95,232],"burnt":0.5,"black":3.6,"dim":7.3}
+newiphonesandybay 148s walkway {"eye":[-3,1.6,-6.6],"faces":[[23,53,85],[24,60,107]],"wall":[64,254,255],"floor":[140,173,214],"ceil":[9,63,112],"thing":[25,93,244],"all":[71,195,255],"burnt":13.5,"black":0.5,"dim":2.1}
+newiphonesandybay 148s PROBLEMS 17 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
