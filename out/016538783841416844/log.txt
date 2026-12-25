@@ -1,2 +1,7 @@
 fc_4 14s console sharper: strips could not be checked
 fc_4 27s up {"state":"here","ms":14154,"worst":22.3,"over40":0,"head":1.62}
+fc_4 38s away {"geo":456,"tex":346,"objs":3309,"doors":48,"items":0} {"st":"away","M":false,"H":false,"own":[false,false]}
+fc_4 42s back here hands true
+fc_4 53s away again {"geo":456,"tex":348,"objs":3312,"doors":48,"items":0}
+fc_4 53s times {"worst":22.3,"over40":0,"n":3762}
+fc_4 53s PROBLEMS 1 warning sharper: strips could not be checked
