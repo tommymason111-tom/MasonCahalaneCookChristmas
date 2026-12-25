@@ -11,6 +11,7 @@ const getImg = (k, u) => new Promise(r => { const i = new Image(); i.onload = ()
 export function art() {
   return artP || (artP = (async () => {
     getImg('bits', './assets/menu/bits.webp').then(() => V.bits(IMG.bits));      // (the fir, the holly and the wood: nobody waits for it)
+    V.fetchReal();      // (nor for the real cards: they take over from the painted ones when they've come)
     const face = async (n, f, w) => { try { const F = new FontFace(n, `url(./assets/fonts/${f}.woff2)`, { weight: w }); await F.load(); document.fonts.add(F); } catch (e) { console.warn('lettering', e); } };
     await Promise.all([face('Mountains of Christmas', 'mountains', '700'), face('Fredoka', 'fredoka500', '500'), face('Fredoka', 'fredoka600', '600'),
       ...FAMILY_IDS.map(id => getImg(id, `./assets/faces/${id}.png`)), ...['sandybay', 'tewkes', 'hangry', 'fling', 'roam'].map(k => getImg(k, `./assets/menu/${k}.jpg`))]);
