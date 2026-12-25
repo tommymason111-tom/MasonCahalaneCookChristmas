@@ -1,0 +1,23 @@
+tsb4 20s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+tsb4 31s deck_a draws 354 triangles 708826
+tsb4 33s deck_b draws 161 triangles 447096
+tsb4 34s deck_c draws 180 triangles 482000
+tsb4 36s deck_d draws 332 triangles 720748
+tsb4 38s garden_a draws 248 triangles 567168
+tsb4 39s garden_b draws 261 triangles 577042
+tsb4 41s garden_c draws 176 triangles 449273
+tsb4 42s garden_d draws 358 triangles 724424
+tsb4 43s side_a draws 212 triangles 500978
+tsb4 45s side_b draws 272 triangles 618156
+tsb4 46s side_c draws 197 triangles 468795
+tsb4 48s side_d draws 296 triangles 631631
+tsb4 49s front_a draws 232 triangles 542413
+tsb4 51s front_b draws 338 triangles 696499
+tsb4 52s front_c draws 323 triangles 651493
+tsb4 54s front_d draws 276 triangles 639851
+tsb4 55s road_a draws 212 triangles 491623
+tsb4 57s road_b draws 341 triangles 716459
+tsb4 58s road_c draws 345 triangles 722461
+tsb4 60s road_d draws 215 triangles 526290
+tsb4 60s memory {"geometries":439,"textures":243}
+tsb4 60s PROBLEMS 2 warning sharper: strips could not be checked
