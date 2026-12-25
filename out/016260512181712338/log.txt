@@ -1,1 +1,2 @@
 l6_rp 23s SAYS sharper: strips could not be checked
+l6_rp 51s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
