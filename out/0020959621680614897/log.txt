@@ -1,0 +1,9 @@
+archT 25s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":141}
+archT 30s time ["night",0.55,1,1,["ready",1,true]]
+archT 45s h tw_archie night draws 211 triangles 554027 mid 211,554027 {"walls":534,"near":48,"from":81,"asked":112,"hid":19,"ready":true}
+archT 45s v tw_archie night draws 100 triangles 201290 
+archT 45s time ["night",0.55,1,1,["ready",1,true]]
+archT 55s h tw_archie2 night draws 206 triangles 570811 mid 206,600739 {"walls":534,"near":48,"from":81,"asked":113,"hid":20,"ready":true}
+archT 55s v tw_archie2 night draws 113 triangles 225087 
+archT 55s memory {"geometries":505,"textures":390}
+archT 55s PROBLEMS 1 warning sharper: strips could not be checked
