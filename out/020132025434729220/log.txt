@@ -1,3 +1,0 @@
-JetapS 19s SAYS sharper: strips could not be checked
-JetapS 32s [{"d":1.1,"hit":["Tommy's headset",1.39],"dist":1.45,"in":true,"can":true,"v":[0,0],"held":false,"hint":[""]},{"d":0.8,"hit":["Tommy's headset",1.2],"dist":0.81,"in":true,"can":true,"v":[0,0],"held":true,"hint":[""]}]
-JetapS 32s PROBLEMS 1 warning sharper: strips could not be checked

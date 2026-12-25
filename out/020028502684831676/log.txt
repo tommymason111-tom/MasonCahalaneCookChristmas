@@ -1,4 +1,0 @@
-szold 78s 1_sandybay clicked 101245 bytes {"at":"sandybay","draw":true,"frame":298,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-szold 154s 2_tewkes clicked 115955 bytes {"at":"tewkes","draw":true,"frame":588,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-szold 172s FAILED page.waitForTimeout: Target page, context or browser has been closed
-szold 172s no errors

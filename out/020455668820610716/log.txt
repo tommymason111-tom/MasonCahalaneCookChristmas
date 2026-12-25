@@ -1,0 +1,2 @@
+XsiphoneT 18s {"ms":6.6,"ms2":6,"cast":"joan 2.9,-13.4 | lisa -1.9,-3.2 | charli -0.1,-3.1 | karen 2.9,-1.2 | paul -1.1,-13.0 | michael 2.3,-1.7 | sophie -5.5,-12.9 | jimmy -5.5,-12.4","extras":null,"again":5.4}
+XsiphoneT 18s PROBLEMS 1 warning sharper: strips could not be checked

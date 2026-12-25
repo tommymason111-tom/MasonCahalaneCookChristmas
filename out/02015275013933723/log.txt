@@ -1,3 +1,0 @@
-Jg4S 73s arrived {"before":false,"s":4.2,"E":{"makeEar":{"n":1,"first":13.2,"most":13.2,"sum":13.200000000186265},"update":{"n":3,"first":13.5,"most":13.5,"sum":18},"sees":{"n":1,"first":0.4,"most":0.4,"sum":0.40000000037252903},"sort":{"n":1,"first":3.6,"most":3.6,"sum":3.6000000005587935}}}
-Jg4S 77s ear up {"on":1.6,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"","mic":1,"asks":1,"line":1,"n":1,"log":"","see":"1 1.6 up fit sees","bub":0},"E":{"makeEar":[1,13.2,13.2,13.2],"update":[70,13.5,0.5,13.5],"sees":[3,0.4,0.333,0.4],"sort":[8,3.6,0.538,3.6],"connect":[1,0.7,0.7,0.7],"begin":[1,1.2,1.2,1.2]},"made":["","","","things","things","things","things: glass","things: glass","","",""],"earIsOld":true,"name":"","sprites":[]}
-Jg4S 77s no errors
