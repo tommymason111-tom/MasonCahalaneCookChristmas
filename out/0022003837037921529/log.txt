@@ -40,3 +40,5 @@ sm1s 747s old park    turn   game 4.70 drawing 7.30 all 12.60 | 1 in 20 over 17.
 sm1s 747s ALL old: game 20.95 drawing 15.29 all 38.71 1 in 20 over 77.38 | over 14: 53.8% over 25: 18.2% | 380 draws 1711k tris
 sm1s 747s ALL new: game 163.86 drawing 243.98 all 409.33 1 in 20 over 10346.98 | over 14: 51.3% over 25: 22.7% | 387 draws 1791k tris
 sm1s 820s chip old lounge   1050 1163 1308 1065 ms (4 ways) | with no grass 1030 1116 1113 973 | shaders 225
+sm1s 889s chip new lounge   1003 1356 1213 1089 ms (4 ways) | with no grass 1102 1149 1155 1064 | shaders 234
+sm1s 930s chip new hall     677 739 745 780 ms (4 ways) | with no grass 684 732 752 763 | shaders 234
