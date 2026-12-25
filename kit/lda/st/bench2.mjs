@@ -1,0 +1,3 @@
+import * as THREE from 'three'; if(process.argv[2]) await import('./'+process.argv[2]+'.mjs');
+const scene=new THREE.Scene(), R=(a)=>(Math.random()-0.5)*a, all=[]; for(let i=0;i<660;i++){ const g=new THREE.Group(); g.position.set(R(50),R(3),R(50)); g.rotation.y=R(3); scene.add(g); let p=g; for(let k=0;k<5;k++){ const m=k%2?new THREE.Mesh():new THREE.Bone(); m.position.set(R(1),R(1),R(1)); m.rotation.x=R(1); p.add(m); if(k%2)p=m; all.push(m);} }
+const mov=all.filter((o,i)=>i%7===0); const T=[]; for(let t=0;t<1500;t++){ for(const o of mov) o.position.x+=0.001; const a=performance.now(); scene.updateMatrixWorld(); T.push(performance.now()-a); } T.sort((a,b)=>a-b); console.log(process.argv[2]?'mine':'three', T[750].toFixed(3),'ms', all.length+660);
