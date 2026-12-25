@@ -35,7 +35,7 @@ export const MOUNT = {
 
 const GRIP_TILT = 1.3;          // radians
 const loader = new GLTFLoader();
-const _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _ax = new THREE.Vector3();
+const _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _ax = new THREE.Vector3(), P = Array.from({ length: 5 }, () => new THREE.Vector3()), Q = Array.from({ length: 5 }, () => new THREE.Quaternion());
 
 // The scanned hand stops in a ragged cut just past the wrist, and you look at your own hands from behind, straight into
 // it. So trim the hand to a clean ring and carry on with a short forearm, coloured from the skin at the ring, that fades
@@ -120,16 +120,18 @@ export class ControllerHand {
   // Simple forward kinematics: bend each finger at its knuckles.
   update() {
     if (!this.bones) return;
-    for (const [finger, chain] of Object.entries(FINGERS)) {
-      const c = THREE.MathUtils.clamp(this.curl[finger], 0, 1);
-      const P = chain.map(n => this.rest[n].p.clone()), Q = chain.map(n => this.rest[n].q.clone());
-      for (const [j, full] of BENDS[finger]) {
+    // (the same few places and turns every time, P and Q: twenty joints copied afresh for each hand, twice a picture, was a lot for a browser to clear away)
+    let L = this._lines; if (!L || this._linesOf !== this.bones) { this._linesOf = this.bones; L = this._lines = Object.keys(FINGERS).map(f => ({ f, bones: FINGERS[f].map(n => this.bones[n]), rest: FINGERS[f].map(n => this.rest[n]), bends: BENDS[f] })); }
+    for (let a = 0; a < L.length; a++) { const F = L[a], n = F.bones.length, B = F.bends;
+      const c = THREE.MathUtils.clamp(this.curl[F.f], 0, 1);
+      for (let k = 0; k < n; k++) { P[k].copy(F.rest[k].p); Q[k].copy(F.rest[k].q); }
+      for (let b = 0; b < B.length; b++) { const j = B[b][0];
         _ax.set(1, 0, 0).applyQuaternion(Q[j]);
-        _q.setFromAxisAngle(_ax, -full * c);
-        for (let k = j + 1; k < chain.length; k++) P[k].sub(P[j]).applyQuaternion(_q).add(P[j]);
-        for (let k = j; k < chain.length; k++) Q[k].premultiply(_q);
+        _q.setFromAxisAngle(_ax, -B[b][1] * c);
+        for (let k = j + 1; k < n; k++) P[k].sub(P[j]).applyQuaternion(_q).add(P[j]);
+        for (let k = j; k < n; k++) Q[k].premultiply(_q);
       }
-      chain.forEach((n, i) => { this.bones[n].position.copy(P[i]); this.bones[n].quaternion.copy(Q[i]); });
+      for (let k = 0; k < n; k++) { const o = F.bones[k]; o.position.copy(P[k]); o.quaternion.copy(Q[k]); }
     }
   }
 
