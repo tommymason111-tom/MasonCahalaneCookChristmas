@@ -1,0 +1,3 @@
+lg2_garbp 16s SAYS sharper: strips could not be checked
+lg2_garbp 40s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+lg2_garbp 45s road {"on":["hettie walk 1.0 4.0m","geoff walk 1.0 63.1m","dot walk 1.0 50.8m","wilf walk 1.0 58.8m","ivy idle 1.0 17.7m"],"club":"away"}
