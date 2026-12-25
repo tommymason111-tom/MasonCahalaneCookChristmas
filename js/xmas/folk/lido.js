@@ -1,5 +1,5 @@
-// THE CHRISTMAS MORNING DIP: a gang of cold-water swimmers at the pool by the clubhouse, loving every minute because they're mad. Gwen on the edge telling everybody else to go in; Trev doing one
-// bomb after another; Cedric up and down as if it's August; Val and Ken's splash fight, which has been going since 1997; Walt, who can't get out because it's colder out; and Reg, with the towels
+// THE CHRISTMAS MORNING DIP: a gang of cold-water swimmers at the pool by the clubhouse, loving every minute because they're mad. Bev on the edge telling everybody else to go in; Trev doing one
+// bomb after another; Cedric up and down as if it's August; Lynn and Nige's splash fight, which has been going since 1997; Walt, who can't get out because it's colder out; and Reg, with the towels
 // and a flask, shaking his head (npc_people.js).
 //
 //   dip(c)            npc.js, as each neighbour's made: the ones with something to do at the pool are given it. They're full neighbours still: grab them, fling them in, hand them a tea
@@ -55,9 +55,9 @@ class Lido {
     if (off < 26) this.fight(dt, h); if (this.reg) { const c = this.reg, on = c.faded >= 0.5 && !c.kept; if (this.kit.pile.visible !== on) this.kit.pile.visible = on; this.kit.drape(c.rag, on && !c.down); this.watch(dt); }
   }
 
-  // VAL AND KEN. One throws, the other's hands go up; every so often it all goes off at once, then there's a truce, and the truce never lasts. Stood near and dry, you get one too
+  // LYNN AND NIGE. One throws, the other's hands go up; every so often it all goes off at once, then there's a truce, and the truce never lasts. Stood near and dry, you get one too
   fight(dt, h) {
-    const F = this.F, V = this.by('val'), K = this.by('ken'), ok = (d) => d && d.s === 'wait' && d.c.state === 'idle' && d.wet && !d.c.have && !(d.c.holdT > 0.02) && d.c.faded === 1; if (!ok(V) && !ok(K)) { F.t = 0; F.next = 1; return; }
+    const F = this.F, V = this.by('lynn'), K = this.by('nige'), ok = (d) => d && d.s === 'wait' && d.c.state === 'idle' && d.wet && !d.c.have && !(d.c.holdT > 0.02) && d.c.faded === 1; if (!ok(V) && !ok(K)) { F.t = 0; F.next = 1; return; }
     const two = ok(V) && ok(K); F.t += dt; for (const d of [V, K]) if (ok(d)) { const o = d === V ? K : V, m = d.mark; if (o && o.wet) d.face = Math.atan2(o.c.pos.x - d.c.pos.x, o.c.pos.z - d.c.pos.z); if (d.aimT > 0) { d.aimT -= dt; d.face = Math.atan2(h.x - d.c.pos.x, h.z - d.c.pos.z); } if (F.mode === 'all' && two) d.mood = 'flurry'; else if (d.mood === 'flurry') d.mood = 'scull';
       if (F.mode === 'all' && two && (d.fl = (d.fl || 0) - dt) < 0) { d.fl = rnd(0.16, 0.3); this.throw(d, o.c.pos, rnd(0.35, 0.6)); } }
     if (F.t < F.next) return; F.t = 0; const D = !two ? (ok(V) ? V : K) : F.who === V ? K : V, O = D === V ? K : V, near = h.distanceTo(D.c.pos) < 5.2 && !this.N.o.car();

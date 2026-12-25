@@ -5,7 +5,7 @@ import { PEOPLE, TALKS } from '../npc_people.js';
 
 export const DIPPERS = [
   // on the edge, telling everybody else to go in
-  { id: 'gwen', name: 'Gwen', m: 'heather', pitch: 1.22, color: '#d23b55', dye: { top: '#c22f48', hat: '#1f7f6b', bobble: '#f4ead6', hair: '#e2ddd6', white: 1 }, hands: 1, dip: 'egg', does: 'dip', at: { lido: 1 }, walk: { cad: 1.05, sway: 1.1 },
+  { id: 'bev', name: 'Bev', m: 'heather', pitch: 1.22, color: '#d23b55', dye: { top: '#c22f48', hat: '#1f7f6b', bobble: '#f4ead6', hair: '#e2ddd6', white: 1 }, hands: 1, dip: 'egg', does: 'dip', at: { lido: 1 }, walk: { cad: 1.05, sway: 1.1 },
     lines: { hello: ['Merry Christmas, {you}! Are you coming in? I am! In a minute!', 'Hello! Don\'t mind me, I\'m just g-getting used to the idea!'], again: ['Still going in! Any second now!'],
       chat: ['I\'ve been going in since nine o\'clock this morning. I\'m nearly there.', 'It\'s all in the mind, the cold. And the feet. And the knees.', 'I\'m the captain. The captain goes in last. It\'s the rules.', 'I c-can\'t feel my nose. Is it still on?', 'I\'ve got goose pimples on my goose pimples.'],
       nan: ['Your nan said I was barmy. Then she gave me a mince pie to be barmy with.', 'I asked Joan to come in with me. I\'ve never seen anybody shut a door so nicely.'], joan: ['Joan! Room for a little one! No? Hold my towel, then!'],
@@ -32,20 +32,20 @@ export const DIPPERS = [
       grabbed: ['Unhand me! I\'m mid-LENGTH!', 'This isn\'t my lane!'], launched: ['Not the DEEP eeeeend!'], fed: ['How kind. One should wait an hour. One shan\'t.'], drink: ['Tea! In the pool! What a civilised place this is!'], thing: ['And what does one do with it?'], oi: ['I SAY! Leave {who} be!'], bang: ['Ah! The starting pistol!'] },
     say: { swim: ['Marvellous!', 'Lovely. Like a bath. A bath somebody\'s forgotten about.', 'Morning! Morning! Don\'t get up!', 'It might as well be August!', 'Was that thirty-one? Let\'s call it one.', 'Is that ice? How pretty!'], turn: ['And back we go!', 'Nice wall, this.', 'Another length! Why not!'], score: ['A touch showy, Trevor. Six.', 'Was that necessary? Oh, well done.'] } },
   // the splash fight that's never going to end
-  { id: 'val', name: 'Val', m: 'heather', pitch: 1.12, color: '#2a94a8', dye: { top: '#1d7f94', hat: '#d8487a', bobble: '#ffe9a8', hair: '#6b4a34', skin: '#9c8d85', white: 1 }, hands: 1, dip: 'fight', does: 'dip', at: { lido: 1 }, walk: { cad: 1.08 },
+  { id: 'lynn', name: 'Lynn', m: 'heather', pitch: 1.12, color: '#2a94a8', dye: { top: '#1d7f94', hat: '#d8487a', bobble: '#ffe9a8', hair: '#6b4a34', skin: '#9c8d85', white: 1 }, hands: 1, dip: 'fight', does: 'dip', at: { lido: 1 }, walk: { cad: 1.08 },
     lines: { hello: ['Merry Christmas, {you}! You look DRY! We can\'t have that!', 'Hiya! Mind out, there\'s a war on!'], again: ['Ooh, you\'re still dry! Come here a minute!'],
-      chat: ['Ken started it. In 1997.', 'I\'m winning. If anybody asks, I\'m winning.', 'You can\'t feel a thing after ten minutes. Which is how he keeps getting me.', 'We go in, we go blue, we go to the clubhouse. That\'s Christmas, that is.'],
+      chat: ['Nige started it. In 1997.', 'I\'m winning. If anybody asks, I\'m winning.', 'You can\'t feel a thing after ten minutes. Which is how he keeps getting me.', 'We go in, we go blue, we go to the clubhouse. That\'s Christmas, that is.'],
       nan: ['I got your nan once with a big one. Right in the handbag. We don\'t talk about it.'], joan: ['Joan! I\'m not splashing! Look! Hands up! I\'m NOT splashing!'],
-      wary: ['You\'re top of my list, {you}.'], forgive: ['Truce. For now.'], up: ['Right. RIGHT. You\'re getting SO wet.', 'Is he laughing? Is Ken LAUGHING?'], hit: ['Ooh! You\'re next!', 'Ow! That\'s it! WAR!'], slap: ['Do that to KEN!'],
-      grabbed: ['Throw me at Ken! Go on! Throw me at KEN!', 'Put me down! I was WINNING!'], launched: ['KEEEEEN! IN-COMIIIING!'], fed: ['Ta, love! I\'ve earned that!'], drink: ['Ooh, hot! Shall I drink it or throw it?'], thing: ['Is it heavy? Does it splash?'], oi: ['Oi! Hands off {who}! That\'s MY job!'], bang: ['KEN! Was that YOU?'] },
+      wary: ['You\'re top of my list, {you}.'], forgive: ['Truce. For now.'], up: ['Right. RIGHT. You\'re getting SO wet.', 'Is he laughing? Is Nige LAUGHING?'], hit: ['Ooh! You\'re next!', 'Ow! That\'s it! WAR!'], slap: ['Do that to NIGE!'],
+      grabbed: ['Throw me at Nige! Go on! Throw me at NIGE!', 'Put me down! I was WINNING!'], launched: ['NIIIIIGE! IN-COMIIIING!'], fed: ['Ta, love! I\'ve earned that!'], drink: ['Ooh, hot! Shall I drink it or throw it?'], thing: ['Is it heavy? Does it splash?'], oi: ['Oi! Hands off {who}! That\'s MY job!'], bang: ['NIGE! Was that YOU?'] },
     say: { hit: ['Have THAT!', 'Right in the BOBBLE!', 'That\'s for 1997!', 'Merry CHRISTMAS, Kenneth!'], ow: ['Not the HAT! It\'s hand wash only!', 'AAAAH! That\'s FREEZING!', 'Ooh, you\'ll PAY for that!', 'Down my BACK! It went down my BACK!'], truce: ['Truce! Truce! All right, truce.', 'I\'m getting out in a minute. You win. Come here and shake on it.'], sneak: ['NOT truce!', 'HA! Gotcha!'],
       you: ['You\'re too DRY, {you}!', 'Get {you}! GET THEM!'], score: ['EIGHT! It would have been nine but it went up my nose!'] } },
-  { id: 'ken', name: 'Ken', m: 'bracken', pitch: 0.82, color: '#7a4fb0', dye: { top: '#5d3591', hat: '#e2b32c', bobble: '#5d3591', hair: '#8a8580', skin: '#85776f', white: 1 }, hands: 1, dip: 'fight', does: 'dip', at: { lido: 1 }, walk: { cad: 1.02 },
+  { id: 'nige', name: 'Nige', m: 'bracken', pitch: 0.82, color: '#7a4fb0', dye: { top: '#5d3591', hat: '#e2b32c', bobble: '#5d3591', hair: '#8a8580', skin: '#85776f', white: 1 }, hands: 1, dip: 'fight', does: 'dip', at: { lido: 1 }, walk: { cad: 1.02 },
     lines: { hello: ['Merry Christmas, {you}! Quick, get in, I need somebody on my side!', 'Alright, {you}! Don\'t stand there, you\'re in range!'], again: ['You came back! Brave!'],
-      chat: ['Val started it. In 1996.', 'I\'m not cold. I\'m vibrating. It\'s different.', 'My lips have gone blue. Goes nicely with the shorts.', 'I only came to clean the filters. Eleven years ago.'],
-      nan: ['Joan\'s got the right idea. She watches from the clubhouse with a hot chocolate and points.'], joan: ['Joan! Tell Val! Tell her to STOP!'],
-      wary: ['I\'m keeping you where I can see you, {you}.'], forgive: ['All right. But you owe me a hot chocolate.'], up: ['I think I swallowed some of it.', 'Did Val pay you to do that?'], hit: ['OI! I thought you were on MY side!', 'Ow! Friendly fire!'], slap: ['Ooh! I felt that! I can FEEL again!'],
-      grabbed: ['Yes! Get me OUT of here!', 'I surrender! To YOU, not to HER!'], launched: ['Tell Val she STILL hasn\'t wooooon!'], fed: ['Lovely! I can\'t feel my mouth. Is it nice?'], drink: ['Oh, that\'s gone all the way down to my feet!'], thing: ['Can I use it as a shield?'], oi: ['Oi! Leave {who} out of it!'], bang: ['VAL! What did you DO?'] },
+      chat: ['Lynn started it. In 1996.', 'I\'m not cold. I\'m vibrating. It\'s different.', 'My lips have gone blue. Goes nicely with the shorts.', 'I only came to clean the filters. Eleven years ago.'],
+      nan: ['Joan\'s got the right idea. She watches from the clubhouse with a hot chocolate and points.'], joan: ['Joan! Tell Lynn! Tell her to STOP!'],
+      wary: ['I\'m keeping you where I can see you, {you}.'], forgive: ['All right. But you owe me a hot chocolate.'], up: ['I think I swallowed some of it.', 'Did Lynn pay you to do that?'], hit: ['OI! I thought you were on MY side!', 'Ow! Friendly fire!'], slap: ['Ooh! I felt that! I can FEEL again!'],
+      grabbed: ['Yes! Get me OUT of here!', 'I surrender! To YOU, not to HER!'], launched: ['Tell Lynn she STILL hasn\'t wooooon!'], fed: ['Lovely! I can\'t feel my mouth. Is it nice?'], drink: ['Oh, that\'s gone all the way down to my feet!'], thing: ['Can I use it as a shield?'], oi: ['Oi! Leave {who} out of it!'], bang: ['LYNN! What did you DO?'] },
     say: { hit: ['Take THAT, Valerie!', 'Incoming!', 'That\'s from the lads!', 'Splash of the DAY, that!'], ow: ['Not in the EARS!', 'BLIMEY, that\'s cold! It gets colder every TIME!', 'Right in the mouth! I was TALKING!', 'You\'ve got my GOOD side!'], truce: ['Truce? Truce. Shake hands like grown-ups.', 'All right, all right, white flag!'], sneak: ['Fell for it AGAIN!', 'Never trust a man in a bobble hat!'],
       you: ['{you}! Catch!', 'Nobody stays dry on Christmas Day!'], score: ['TEN! It went right over the fence!'] } },
   // in up to the neck, and not getting out, because it's colder out
@@ -58,13 +58,13 @@ export const DIPPERS = [
     say: { stuck: ['I\'m not getting out. It\'s c-c-colder out THERE!', 'Is it spring yet?', 'Just slide me a dinner along the edge!', 'Reg! REG! How far away is that towel?', 'I can\'t feel my legs. Are they still doing legs?'], go: ['Right. This is it. I\'m getting OUT.', 'Come on, Walt. Quick, like a plaster.', 'Here I go. B-brave face.'], back: ['NOPE! No no no no no!', 'The WIND! Back in! BACK in!', 'Who let ALL THAT WEATHER in?', 'So close! That was three WHOLE STEPS!'], score: ['Two. You\'ve let the cold in.', 'You got my HAIR wet! It was the only warm bit!'] } },
 ];
 // (Reg's on towels already: npc_people.js. What he has to say about it all)
-export const TOWELS = { watch: ['Mad. The lot of them.', 'I\'ve got nine towels and a flask. That\'s my swimming.', 'You\'re BLUE, Ken. You\'re actually BLUE.', 'Not a chance. Not for a hundred pounds.', 'When you\'re all in bed with a cold, don\'t ring me.'], score: ['Minus two. It went in my flask.', 'Trevor! I\'ve just DRIED that bit!'], walt: ['It\'s RIGHT HERE, Walt. It\'s four steps. It\'s WARM.', 'Come on, Walt. I\'ve had it up my jumper.'] };
+export const TOWELS = { watch: ['Mad. The lot of them.', 'I\'ve got nine towels and a flask. That\'s my swimming.', 'You\'re BLUE, Nige. You\'re actually BLUE.', 'Not a chance. Not for a hundred pounds.', 'When you\'re all in bed with a cold, don\'t ring me.'], score: ['Minus two. It went in my flask.', 'Trevor! I\'ve just DRIED that bit!'], walt: ['It\'s RIGHT HERE, Walt. It\'s four steps. It\'s WARM.', 'Come on, Walt. I\'ve had it up my jumper.'] };
 PEOPLE.push(...DIPPERS);
 TALKS.push(
-  ['val', 'ken', 'You\'ve gone blue, Ken.', '>I\'ve not. It\'s the light.', 'It\'s DARK blue.', '>It\'s very good light.'],
-  ['val', 'ken', 'Can you feel your feet?', '>Which ones?', 'The ones on the end of you.', '>I\'ll have to get back to you.'],
+  ['lynn', 'nige', 'You\'ve gone blue, Nige.', '>I\'ve not. It\'s the light.', 'It\'s DARK blue.', '>It\'s very good light.'],
+  ['lynn', 'nige', 'Can you feel your feet?', '>Which ones?', 'The ones on the end of you.', '>I\'ll have to get back to you.'],
   ['walt', 'reg', 'Reg! Is it warm in that towel?', '>It\'s beautiful, Walt. It\'s been on the radiator.', 'You\'re a cruel man, Reg.', '>Four steps, Walt. Four steps.'],
-  ['gwen', 'reg', 'I\'m going in, Reg!', '>You said that at nine o\'clock, Gwen.', 'I was saying it LOUDER this time.'],
-  ['gwen', 'walt', 'What\'s it like, Walt?', '>I couldn\'t tell you. I left my body about an hour ago.', 'So it\'s refreshing!'],
-  ['pearl', 'gwen', 'In you go, Gwen! It\'s only four degrees!', '>Four! You said FIVE!', 'It was five when you started thinking about it.'],
+  ['bev', 'reg', 'I\'m going in, Reg!', '>You said that at nine o\'clock, Bev.', 'I was saying it LOUDER this time.'],
+  ['bev', 'walt', 'What\'s it like, Walt?', '>I couldn\'t tell you. I left my body about an hour ago.', 'So it\'s refreshing!'],
+  ['pearl', 'bev', 'In you go, Bev! It\'s only four degrees!', '>Four! You said FIVE!', 'It was five when you started thinking about it.'],
 );
