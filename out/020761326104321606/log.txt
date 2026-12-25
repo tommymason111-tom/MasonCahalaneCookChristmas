@@ -1,2 +1,8 @@
 ny_gv 31s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":135}
 ny_gv 31s time ["day",0,0,0,["wait",0,false]]
+ny_gv 65s h tw_bed day draws 346 triangles 1387086 mid 348,1389482 {"walls":534,"near":48,"from":81,"asked":227,"hid":68,"ready":true}
+ny_gv 65s v tw_bed day draws 257 triangles 600930 
+ny_gv 70s time ["dusk",0.395,0.7,0.9,["ready",0.96,true]]
+ny_gv 92s h tw_bed dusk draws 368 triangles 1446130 mid 372,1446142 {"walls":534,"near":48,"from":81,"asked":244,"hid":70,"ready":true}
+ny_gv 92s v tw_bed dusk draws 269 triangles 645396 
+ny_gv 93s time ["night",0.55,1,1,["ready",1,true]]
