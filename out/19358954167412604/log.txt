@@ -1,0 +1,7 @@
+pA_sky_flat_1 0s python there after 0 s, cores 4
+pA_sky_flat_1 137s [   1.1] thin 0 milky 0
+[   1.1] house 586394
+[   1.1] lit by [] 0
+pA_sky_flat_1 137s back sky_flat_1.npz 985559
+pA_sky_flat_1 137s done in 137 s
+pA_sky_flat_1 137s no errors
