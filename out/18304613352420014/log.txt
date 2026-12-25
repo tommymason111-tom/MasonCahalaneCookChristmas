@@ -1,0 +1,22 @@
+try3 3s 
+try3 14s 
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /tmp/pyfar/bin/python3 -m pip install --upgrade pip
+
+try3 14s python there after 14 s, cores 4
+try3 88s [   2.7] built
+[  39.8] joined
+[  39.9] seen [(22780, 18799), (180, 170), (2238, 1893), (144, 107), (144, 104), (144, 101)]
+[  46.5] unwrapped 21174
+[  71.8] lit things 2048 1 covered 0.72
+[  71.9] _t triangles 37325
+[  71.9] _t triangles 340
+[  71.9] _t triangles 3786
+[  71.9] _t triangles 214
+[  71.9] _t triangles 208
+[  71.9] _t triangles 202
+try3 88s back _t.npz 4818
+try3 88s back door.npz 91203
+try3 88s back things.npz 757114
+try3 88s done in 88 s
+try3 88s no errors
