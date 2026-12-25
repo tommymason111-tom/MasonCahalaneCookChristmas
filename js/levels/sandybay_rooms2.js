@@ -22,6 +22,8 @@ import { rbox, bag, chromeBox, chromeCyl, inside, basis, P, drawnCurtain, curtai
 
 // (a loose thing you can pick up, when the level asks for them: see room.loose)
 const LZ = (loose, kind, name, mass, fn) => loose ? loose(kind, name, mass, fn) : fn();
+// (a cushion you can pick up, in its remade model: facing ry, tipped back by lean)
+const plumped = (mesh, id, ry, lean) => mesh && dress(mesh, [[id, 0, 0, 0, 0, { m: new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(lean, ry, 0, 'YXZ')) }]]);
 const DARK = 0x29292b, PLINTH = 0x141516, GROOVE = 0x0f1011, STEEL = 0xbcc0c3;
 // a textured geometry (already in place) mapped in metres into a bag key
 const tgeo = (W, key, g, tile = 1) => { g = g.index ? g.toNonIndexed() : g; W.add(key, metreUV(g, tile)); };
@@ -336,7 +338,7 @@ export function nanBed({ k, W, loose }, x, zh, fd, { w = 1.6, l = 2.0 } = {}) {
   for (const s of [-1, 1]) put('satin', new THREE.BoxGeometry(0.006, 0.38, 0.48), [x + s * (w / 2 + 0.072), top - 0.115, rz], 0, 0.3);
   // pillows (white floral) against the wall, cushions propped on them
   for (const s of [-1, 1]) { const g = rbox(0.68, 0.15, 0.44, 0.07, 4); g.rotateX(fd * 0.35); put('floral', g, [x + s * 0.38, top + 0.12, Z(0.25)], 0, 0.5); } });
-  for (const [u, sz, tilt] of [[0, 0.48, 0.38]]) LZ(loose, 'soft', 'a pink corduroy cushion', 0.5, () => { if (stand(k, 'sb-cushion-cord', x + u, top + 0.07 + sz * 0.42, Z(0.56), 0, { turn: [-fd * tilt, 0, 0] })) return; const g = rbox(sz, sz * 0.92, 0.15, 0.06, 4); g.rotateX(-fd * tilt); put('cord', g, [x + u, top + 0.07 + sz * 0.42, Z(0.56)], 0, 0.25); });
+  for (const [u, sz, tilt] of [[0, 0.48, 0.38]]) plumped(LZ(loose, 'soft', 'a pink corduroy cushion', 0.5, () => { const g = rbox(sz, sz * 0.92, 0.15, 0.06, 4); g.rotateX(-fd * tilt); put('cord', g, [x + u, top + 0.07 + sz * 0.42, Z(0.56)], 0, 0.25); }), 'sb-cushion-cord', 0, -fd * tilt);
   k.blockers.push({ x0: x - w / 2 - 0.06, x1: x + w / 2 + 0.06, z0: Math.min(zh, zf), z1: Math.max(zh, zf), y1: 0.75 });
   k.colliders.push({ min: new THREE.Vector3(x - w / 2, 0, Math.min(zh, zf) + 0.05), max: new THREE.Vector3(x + w / 2, top + 0.05, Math.max(zh, zf) - 0.05) });
 }
@@ -574,7 +576,7 @@ export async function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7,
   for (let i = 0; i < nA; i++) { const w = (la - 0.16 - D) / nA + (i === nA - 1 ? 0 : 0), x = xc - la + 0.16 + w * (i + 0.5); R(w - 0.02, 0.14, D - 0.2, x, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(w - 0.04, 0.42, 0.16, x, 0.72, zc - 0.22, BK, 0.07); seats.push({ x, z: zc - D + 0.24, yaw: Math.PI, h: 0.5 }); }
   await step(); R(D - 0.18, 0.14, D - 0.18, xc - D / 2 - 0.06, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(0.4, 0.4, 0.14, xc - 0.3, 0.72, zc - 0.22, BK, 0.07); R(0.14, 0.4, 0.4, xc - 0.22, 0.72, zc - 0.3, BK, 0.07);
   for (let i = 0; i < nB; i++) { const z = zc - D - (lb - D - 0.16) / 2; R(D - 0.2, 0.14, lb - D - 0.18, xc - D / 2 - 0.06, 0.45, z, CU, 0.06); R(0.16, 0.42, lb - D - 0.2, xc - 0.22, 0.72, z, BK, 0.07); seats.push({ x: xc - D + 0.24, z, yaw: -Math.PI / 2, h: 0.5 }); }
-  for (const [x, z, c2, ry] of [[xc - 0.9, zc - 0.41, 0xc8102e, 0], [xc - 0.41, zc - 1.2, 0x2f6d73, Math.PI / 2]])      /* (each sat against its back, tipped back on to it: the long side's back is at +z, the short side's at +x) */ LZ(loose, 'soft', 'a cushion', 0.4, () => puffyCushion(k, x, y0 + 0.66, z, c2, 0.38, ry, 0.28));
+  for (const [x, z, c2, ry] of [[xc - 0.9, zc - 0.41, 0xc8102e, 0], [xc - 0.41, zc - 1.2, 0x2f6d73, Math.PI / 2]])      plumped(/* (each sat against its back, tipped back on to it: the long side's back is at +z, the short side's at +x) */ LZ(loose, 'soft', 'a cushion', 0.4, () => puffyCushion(k, x, y0 + 0.66, z, c2, 0.38, ry, 0.28)), c2 === 0xc8102e ? 'op-cushion-red' : 'op-cushion-teal', ry, 0.28);
   await step(); k.seats.push(...seats);
   k.blockers.push({ x0: xc - la, x1: xc, z0: zc - D, z1: zc, y1: y0 + 0.8 }, { x0: xc - D, x1: xc, z0: zc - lb, z1: zc - D, y1: y0 + 0.8 });
   const tx = xc - D - 0.62, tz = zc - D - 0.5, th = 0.42;
@@ -588,7 +590,6 @@ export async function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7,
 // A PLUMP SCATTER CUSHION (upright, its faces toward ±z): soft rounded edges, both faces puffed out, a cream piping round
 // its edge, a festive band across each face (a cream stripe with little green-and-red stars), a covered button in the middle
 export function puffyCushion(k, x, y, z, col, w = 0.38, ry = 0, lean = 0) {      // (ry: which way its face turns, from +z; lean: tipped back against a sofa's back)
-  const made = { 0xc8102e: 'op-cushion-red', 0x2f6d73: 'op-cushion-teal' }[col]; if (made && w === 0.38 && stand(k, made, x, y, z, ry, { turn: [lean, 0, 0], out: true })) return;
   const t = 0.13, P2 = (g, c, pos, rot = [0, 0, 0], scl = [1, 1, 1]) => { const pg = part(g, c, pos, rot, scl); if (lean) pg.rotateX(lean); if (ry) pg.rotateY(ry); pg.translate(x, y, z); k.parts.push(pg); };
   P2(rbox(w, w, t * 0.7, 0.045, 3), col, [0, 0, 0]);                                                                   // the body
   for (const s of [-1, 1]) P2(sph(1, 16, 10), col, [0, 0, s * 0.012], [0, 0, 0], [w * 0.47, w * 0.47, t * 0.42]);  // the puffed faces

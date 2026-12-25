@@ -331,7 +331,7 @@ def cloth(t):      # laid over the dining table: flat on top, over the edge and 
     return dict(floor=False, ao=0.45, reach=0.12)
 
 @thing('sb-cushion-cord', 'sandybay')
-def cushion_cord(t): c = Stuff('cordu', '#cc9294', 1.5); t.pillow(0.485, 0.450, 0.165, c, Stuff('cord', '#b07a7e'), 12, 8, seed=52, pr=0.0052, pinch=0.030, pts=3.0, pc=3, full=0.50, corner=0.08); return dict(floor=False, ao=0.45, reach=0.10)
+def cushion_cord(t): c = Stuff('cordu', '#cc9294', 2.3); t.pillow(0.485, 0.450, 0.165, c, Stuff('cord', '#b07a7e'), 12, 8, seed=52, pr=0.0052, pinch=0.030, pts=3.0, pc=3, full=0.50, corner=0.08); return dict(floor=False, ao=0.45, reach=0.10)
 def festive(t, col, dark, seed):
     """a scatter cushion for outdoors: a cream band sewn across each face with little stars on it, a covered button"""
     dent = lambda u, v: -0.010 * np.exp(-(u ** 2 + (v - 0.16) ** 2) / 0.030); w = 0.385; t.pillow(w, w, 0.135, Stuff('weave', col, 0.9), Stuff('cord', '#f2ead6'), 12, 8, seed=seed, relief=dent, pr=0.0056, pinch=0.030, pts=3.0, pc=3, full=0.50, corner=0.08); S = t.S; band = Stuff('ticking', '#f2ead6', 2)
