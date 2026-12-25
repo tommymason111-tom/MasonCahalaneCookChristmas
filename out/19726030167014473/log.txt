@@ -1,1 +1,3 @@
 sh_out 13s SAYS sharper: strips could not be checked
+sh_out 23s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":11301}
+sh_out 36s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
