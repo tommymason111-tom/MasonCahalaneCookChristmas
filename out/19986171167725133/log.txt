@@ -1,0 +1,7 @@
+q6qyes 7s title {"note":"👂 Nan can hear you now. In Free Roam, walk up to her and just talk","hid":false,"asks":1,"title":true,"ls":["1","1"]}
+q6qyes 8s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[301,164,423,46],"ear":"flex"}
+q6qyes 10s switch 1 {"cls":"setrow row","say":"","ls":"0","asks":1,"open":0}
+q6qyes 10s switch 2 {"cls":"setrow row on","say":"","ls":"1","asks":1,"open":0}
+q6qyes 72s FAILED page.waitForFunction: Target crashed 
+q6qyes 72s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   CRASH

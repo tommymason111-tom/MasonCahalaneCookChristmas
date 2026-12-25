@@ -1,0 +1,24 @@
+n4m2 30s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":13279}
+n4m2 47s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+n4m2 59s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4,0.9,8.6","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.4","norman stood 4.1,1,11.8"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+n4m2 62s 
+bang outside, somebody in there {"n":321,"hit":0} the other way {"n":321,"hit":0} both in there, and safe {"n":321,"safe":0} ms 0.012 0.40
+in there ["olive","marge","clive","cyril","queenie","norman"]
+real people in there, bangs outside 122 thrown 0
+and in there 4
+things in there before {"chairsOut":0,"moved":17,"tipped":17,"bitsFlying":0,"bitsAway":23,"broken":3,"tables":11,"swaying":14,"down":[]} after 40 bangs outside {"chairsOut":0,"moved":17,"tipped":17,"bitsFlying":0,"bitsAway":23,"broken":3,"tables":11,"swaying":9,"down":[]}
+  shot into the wall 13.70,1.27,-0.17 [18.4,1.4,-1.62] [11.32,1.2,0.57] [13.62,1.26,-0.14] home 5.010236601292318 true 7.415687915509466
+  shot into the wall 13.82,1.27,-0.15 [20.35,1.4,-1.97] [10.43,1.2,0.79] [13.79,1.27,-0.14] home 6.810921328964574 true 10.298611353021691
+  shot into the wall 13.73,1.27,-0.17 [23,1.4,-2.94] [8.29,1.2,1.45] [13.63,1.27,-0.14] home 9.785476712108382 true 15.357278291756135
+police shots at somebody in there 1500 went through 3
+arm through a wall {"n":600,"poked":15,"wrong":0}
+n4m2 96s 
+facing it 1.00
+cars driven at it {"n":48,"cars":0,"through":0,"deepest":0,"log":[[[25.3,0,-5.9],12.6,0,true,true],[[11.5,0,-12.6],19.3,0,true,true],[[11,0,25.5],20.3,0,true,true],[[19,0,-2],9.2,0.1,true,true],[[10.4,0,-12.7],30.6,0,true,true],[[10,0,17.7],23.3,0,true,true]]}
+SAID 🚗 SOMEBODY'S CAR / 🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family / Left click fires, right click aims. X puts it away / Tap Q for the next gun, hold it for the wheel / Want to go faster? Press T for TURBO / Ten seconds out of their sight and you've lost them / You can get out and run for it: C
+n4m2 96s errors 0
+n4m2 96s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
