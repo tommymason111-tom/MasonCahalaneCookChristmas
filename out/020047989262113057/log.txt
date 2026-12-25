@@ -16,3 +16,12 @@ livequesttewkes 118s side {"eye":[7.15,1.6,-6.55],"faces":[[21,51,79],[23,63,134
 livequesttewkes 124s front {"eye":[1.75,1.6,1.85],"faces":[[56,144,192],[22,66,132]],"wall":[13,101,169],"floor":[6,34,59],"ceil":[8,53,176],"thing":[5,58,126],"all":[7,55,166],"burnt":0,"black":6.1,"dim":29.8}
 livequesttewkes 129s shed {"eye":[7.43,1.6,-14.69],"faces":[[35,130,188],[11,64,167]],"wall":[0,0,8],"floor":[0,0,1],"ceil":[0,0,17],"thing":[0,0,95],"all":[0,0,9],"burnt":0,"black":96.5,"dim":98.9}
 livequesttewkes 134s inner {"eye":[-0.77,1.6,-5.06],"faces":[[24,54,76],[23,61,91]],"wall":[31,173,186],"floor":[138,182,195],"ceil":[163,184,220],"thing":[29,92,194],"all":[37,174,196],"burnt":0,"black":0.6,"dim":4}
+livequesttewkes 139s hall_mid {"eye":[0,1.6,-1.65],"faces":[[56,116,168],[66,136,188]],"wall":[46,196,222],"floor":[103,139,184],"ceil":[6,172,208],"thing":[11,134,224],"all":[28,194,222],"burnt":0,"black":0.9,"dim":5.2}
+livequesttewkes 145s front_door {"eye":[0.06,1.75,1.21],"faces":[[23,53,100],[63,139,190]],"wall":[20,123,167],"floor":[22,45,148],"ceil":[6,52,206],"thing":[14,74,128],"all":[18,85,160],"burnt":0,"black":1.9,"dim":12}
+livequesttewkes 150s back_door {"eye":[-3.19,1.8,-12.21],"faces":[[34,107,180],[40,98,180]],"wall":[20,161,230],"floor":[4,13,183],"ceil":[2,93,179],"thing":[2,78,217],"all":[5,117,223],"burnt":0,"black":10,"dim":25.6}
+livequesttewkes 155s side_door {"eye":[5.94,1.6,-6.6],"faces":[[30,96,174],[50,135,192]],"wall":[13,35,174],"floor":[17,32,104],"ceil":[0,47,135],"thing":[1,19,179],"all":[9,34,169],"burnt":0,"black":3.7,"dim":43.2}
+livequesttewkes 160s drive {"eye":[4.95,1.6,3.52],"faces":[[5,48,139],[44,110,113]],"wall":[31,158,186],"floor":[88,103,130],"ceil":[6,59,159],"thing":[30,58,144],"all":[30,65,168],"burnt":0,"black":1,"dim":6.7}
+livequesttewkes 166s deck_far {"eye":[-1.32,1.8,-15.95],"faces":[[34,113,177],[11,121,195]],"wall":[8,57,175],"floor":[1,10,57],"ceil":[48,55,63],"thing":[4,61,113],"all":[2,53,138],"burnt":0,"black":16.7,"dim":39.7}
+livequesttewkes 166s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
