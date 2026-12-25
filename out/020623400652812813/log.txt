@@ -1,0 +1,10 @@
+glseat2_pc 36s ready {"live":true,"err":"","on":true,"tubed":true,"seats":24}
+glseat2_pc 37s one {"seat":[0.6052500000000003,-3.0249999999999995,0.765,null,null],"squeezed":true}
+glseat2_pc 56s one sat {"secs":40,"who":null,"asks":5,"s":true}
+glseat2_pc 63s one up "gone"
+glseat2_pc 67s one walk1 "gone"
+glseat2_pc 71s one walk2 "gone"
+glseat2_pc 75s one walk3 "gone"
+glseat2_pc 79s one off {"secs":0,"c":null,"e":null,"seatWho":null,"people":[],"lost":[]}
+glseat2_pc 85s FAILED page.evaluate: Target crashed 
+glseat2_pc 85s PROBLEMS 1 CRASH

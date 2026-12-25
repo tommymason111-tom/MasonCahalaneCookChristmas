@@ -1,0 +1,4 @@
+s1q 50s in {"on":"tinsel","xr":true}
+s1q 52s a [["swing",[0,2.1,12.6],8.1,true]]
+s1q 62s FAILED page.evaluate: Target crashed 
+s1q 62s PROBLEMS 1 CRASH
