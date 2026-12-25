@@ -1,1 +1,10 @@
 lt_tewkes_tables_2 0s python there after 0 s, cores 4
+lt_tewkes_tables_2 443s [   2.2] thin 61453 milky 5
+[   2.2] house 406327
+[   2.2] lit by ['tables'] 8
+[ 239.4] flat things lit (908, 2048, 3)
+[ 442.3] air lit 207329
+lt_tewkes_tables_2 443s back tables_2_air.npz 3751452
+lt_tewkes_tables_2 443s back tables_2_flat.npz 3091018
+lt_tewkes_tables_2 443s done in 443 s
+lt_tewkes_tables_2 443s no errors
