@@ -1,0 +1,23 @@
+Jbgame2 196s 
+clive true norman false
+the card: Who are you playing? ; the cue stood up 0.99
+playing You v Clive state told
+my go: You break. Hit it hard! ; on the wrist and on the board
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true   {20 ms}
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true   {41 ms}
+foul: Foul!   {28 ms}
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true   {28 ms}
+two true on false in hand true mine true near 2 hands off false carrying false   {33 ms}
+the white, pointed at with the cue hand (two true on false ): from 0.00,-0.58 to 0.00 -0.58
+  WRONG put down by pointing 
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true
+foul: Foul!
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true   {19 ms}
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true   {56 ms}
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true   {19 ms}
+  WRONG hands down by your sides: the front one lets go of it, the back one doesn't two true hand true   {37 ms}
+9 goes of mine, 6 of theirs; state told   {18 ms}
+hands as they were: 1.000 0.000 | 1.000 0.000
+19 of 29 right; average picture 4.2
+Jbgame2 196s PROBLEMS 1 warning sharper: strips could not be checked

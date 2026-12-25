@@ -20,3 +20,14 @@ Pm1n1a 57s    choosing: 408 pictures, gap middle 21 1in20 52 worst 129, over 50:
 Pm1n1a 57s    lights: 456 pictures, gap middle 21 1in20 47 worst 124, over 50: 18 over 100: 2; own middle 1.3
 Pm1n1a 57s    house: 80 pictures, gap middle 34 1in20 68 worst 82, over 50: 9 over 100: 0; own middle 18.5
 Pm1n1a 57s    own in the house, each half second: 19.4 17.2 19.8 18.5 16.9 22.0
+Pm1n1a 86s OLD karen:tewkes:hangry: button at 2 s, title 1500 ms, last card at 9823; IN 10507 ms after the last card, 8 there
+Pm1n1a 86s    TITLE: 1507 ms, fair 1196 (ran 1101, stood in line 311; graphics ran 1223, in line 201)
+Pm1n1a 86s    CARDS: 9824 ms, fair 6225 (ran 3887, stood in line 3599; graphics ran 4949, in line 5841)
+Pm1n1a 86s    AFTER THE LAST: 10476 ms, fair 6944 (ran 4046, stood in line 3532; graphics ran 5838, in line 6128)
+Pm1n1a 86s    FIRST SECONDS: 3178 ms, fair 2623 (ran 1586, stood in line 555; graphics ran 1247, in line 926)
+Pm1n1a 86s    237 shaders; early 92,142; rehearsed 142.3 64 49.1 32.1 48.6 45.8 31.4 16.4 26 15.6 31.9 18.3 24.5 23 29.4 25.6 31.9 28.4 28.2 21 28.6 24.2 24.7 58.9 30.4 30.1
+Pm1n1a 86s    marks: menu-done -3544, models-in -3537, hall -3423, hall-made -3309, hall-hands -2135, begun -1914, files -1913, level -1883, hall-up -1616, vr-click 10, vr-session 17, hall-all 28, atlas 2307, spawns 2521, photos 2806, light 4445, warmup 4446, family-ahead 4451, details 4508, compiled 5419, linked 5471, warm-tex 5471, changed 6561, warm-refl 6587, put-away 6600, cleared 6621, begun 6621, files 7813, level 7871, go 9465, atlas 11447, spawns 11597, photos 11703, light 12170, warmup 12170, family-ahead 12170, details 12172, compiled 14582, linked 14615, warm-tex 14706, warm-refl 16527, warm-geo 16813, warm-frame 17809, made 17829, waiting 17829, chosen 17829, family 17829, in-joan 17830, in-lisa 17848, in-tommy 17863, in-charli 17875, in-paul 17900, in-michael 17901, in-sophie 17901, in-jimmy 17902, photos-late 17903, all-in 17942, ready 17942, ready 17949, left-done 17973, walls 18089, sent 18534, nearly 20191, rehearsed 20191, vr-frame 20197
+Pm1n1a 86s    choosing: 402 pictures, gap middle 20 1in20 55 worst 181, over 50: 27 over 100: 2; own middle 1.4
+Pm1n1a 86s    lights: 368 pictures, gap middle 24 1in20 67 worst 136, over 50: 37 over 100: 3; own middle 1.1
+Pm1n1a 86s    house: 85 pictures, gap middle 33 1in20 63 worst 72, over 50: 11 over 100: 0; own middle 16.8
+Pm1n1a 86s    own in the house, each half second: 19.3 24.2 21.5 16.8 11.5 15.1
