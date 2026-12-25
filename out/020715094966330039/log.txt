@@ -1,0 +1,37 @@
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 88s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:46807/__iwer.js:6192:57)
+cbM3 100s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM3 100s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM3 100s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM3 100s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+cbM3 100s new SAYS WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cbM3 100s new SAYS WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+cbM3 102s new SAYS WebGL: INVALID_VALUE: texSubImage2D: The source data has been detached.
+cbM3 103s new SAYS WebGL: INVALID_VALUE: texSubImage2D: The source data has been detached.
+cbM3 103s new SAYS [.WebGL-0x95401843000] GL_INVALID_VALUE: glTexStorage2D: One or more image dimensions are not positive.
+cbM3 103s new SAYS [.WebGL-0x95401843000] GL_INVALID_OPERATION: glGenerateMipmap: Texture format does not support mipmap generation.
+cbM3 103s new SAYS [.WebGL-0x95401843000] GL_INVALID_VALUE: glTexStorage2D: One or more image dimensions are not positive.
+cbM3 103s new SAYS [.WebGL-0x95401843000] GL_INVALID_OPERATION: glGenerateMipmap: Texture format does not support mipmap generation.
+cbM3 103s new SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context

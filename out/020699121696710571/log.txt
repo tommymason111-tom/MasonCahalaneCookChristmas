@@ -1,0 +1,5 @@
+glseat3_quest 63s ready {"live":true,"err":"","on":true,"tubed":true,"seats":24}
+glseat3_quest 65s one {"seat":[0.6052500000000003,-3.0249999999999995,0.765,null,null],"squeezed":true}
+glseat3_quest 97s one sat {"secs":26.75,"who":"sophie","asks":3,"s":false}
+glseat3_quest 99s FAILED page.evaluate: Target crashed 
+glseat3_quest 99s PROBLEMS 1 CRASH
