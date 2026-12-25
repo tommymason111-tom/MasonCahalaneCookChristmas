@@ -103,6 +103,7 @@ export function startReadout(renderer, app) {
     if (slow.length) { line(); line('SLOWEST PICTURES'); for (const s of slow) line(`  ${Math.round(s.ms)} at ${mins(s.at)}, ${s.where}, ${s.doing || 'playing'} (page's work before it ${Math.round(s.work)}, draws ${s.draws})`); }
     line(); line('LOADING'); for (const l of loads()) line('  ' + l);
     line(); line('MEMORY'); line(`  first in the headset: ${first || '(not been in)'}`); line(`  now: ${memNow()}`); if (most) line(`  most: page ${Math.round(most)} MB${performance.memory ? ', allowed ' + Math.round(performance.memory.jsHeapSizeLimit / 1e6) + ' MB' : ''}`);
+    const sh = window.__sharp; if (sh) line(`  sharp pictures: ${sh.strips} in strips, ${sh.whole} whole, ${sh.soft} left soft${sh.why.length ? ' (' + sh.why.slice(0, 4).join('; ') + ')' : ''}`);
     line(); line('ANYTHING WRONG'); for (const q of quit.slice(-6)) line('  ' + q); for (const w of wrong) line('  ' + w); if (!wrong.length) line('  no errors'); const c = lastClosed(); if (c) line('  ' + c.text.split('\n').join('\n  ')); else line('  ' + navigator.userAgent);
     return L.join('\n');
   }

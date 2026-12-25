@@ -4,7 +4,10 @@
 //   stand(k, id, x, y, z, ry, how)       one put there (the middle of its bottom at x, y, z; its front turned from +Z by ry): false if it hasn't come.
 //                                        how: { k: bigger, or [across, up, deep]; turn: [x, y, z]; out: true (it's outdoors: it throws a shadow);
 //                                               sway: true (a plant: it moves in the wind, more the higher up) or { by: how far its top goes (0.045 m), leaves: how much
-//                                               they shiver (0.007 m), from: what's below this height (m above its bottom) keeps still: a pot, a trunk }; fit, stretch, r: hang.js }
+//                                               they shiver (0.007 m), from: what's below this height (m above its bottom) keeps still: a pot, a trunk }; fit, stretch, r: hang.js;
+//                                               paint: a parked car's colour (parked.py: only its bodywork takes it);
+//                                               alone: true (never made one with its neighbours: a parked car, seein.js);
+//                                               moves: something you're keeping about it: afterwards .mesh, .from and .n say which corners of which mesh it is }
 //   instead(k, id, at, old)              old() runs as it always did; if the model's here, what old() DREW is thrown away and at ([x, y, z, ry, how], or a
 //                                        list of them) is stood in its place. What it's solid by, its seats, where food appears, its lights and glow all stay.
 //                                        No model: the old shapes. id may be a list (one for each at): all of them, or none
@@ -12,6 +15,7 @@
 import { stepsOf } from './carshape.js';
 import * as THREE from 'three';
 import * as things from '../things.js';
+import { step } from '../pace.js';
 import { windDepth, windWeights } from '../wind.js';
 import { quality } from '../quality.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -70,12 +74,13 @@ function fitTo(g, [w, h, W, H]) { const p = g.attributes.position, f = (v, a, A)
 // of a house's in one go; a fast computer by the patch, so what's out of sight isn't drawn. Their shadows sway with them)
 const PER_PATCH = ['ultra', 'high'].includes(quality.buildTier); let DEPTH = null;
 const blow = (g, s) => { const w = s.sway === true ? {} : s.sway, k = Array.isArray(s.k) ? s.k[1] : s.k || 1, h = things.size(s.id)[1] * k, from = w.from || 0; return windWeights(g, { sway: w.by ?? Math.min(0.08, 0.018 + h * 0.024), flutter: w.leaves ?? 0.007, base: s.y + from, h: Math.max(0.05, h - from) }); };
-export function standAll(room, scene) {
+export async function standAll(room, scene) {      // (a thing at a time: all in one go it held up the headset's hallway for a tenth of a second)
   const SC = room.scale || 1, P = new Map(), out = [], shut = new Map();
-  for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 12) + ',' + Math.floor(s.z * SC / 12) + (s.out ? ':out' : '') + (s.doors ? ':in' + (shut.has(s.doors) || shut.set(s.doors, shut.size), shut.get(s.doors)) : '');
-    for (const [g, mat0] of L) { const windy = s.sway && !mat0.transparent, mat = windy ? things.swaying(mat0) : mat0, q = g.clone(); if (s.fit) fitTo(q, s.fit); if (s.stretch) q.scale(s.stretch, s.r || 1, s.r || 1); q.applyMatrix4(_m); q.userData = {}; if (windy) blow(q, s); const kk = (windy && !PER_PATCH ? 'all' : key) + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out, windy, doors: s.doors }).get(kk); e.list.push(q); } }
-  for (const { mat, list, out: o, windy, doors } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
-    g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = windy ? 'windy stood' : 'stood'; m.userData.stood = true; if (windy) { m.userData.windy = 'plant'; m.customDepthMaterial = DEPTH || (DEPTH = windDepth('attr', {})); } if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); let top = m; if (doors) { m.userData.live = true; Object.defineProperty(m, 'visible', { get: () => doors.some(d => Math.abs(d.angle - d.closed) > 0.004), set: () => {} }); top = new THREE.Group(); top.name = 'in a wardrobe'; top.userData.live = true; top.add(m); } scene.add(top); out.push(m); }
+  for (const s of room.stood || []) { await step(); const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 12) + ',' + Math.floor(s.z * SC / 12) + (s.out ? ':out' : '') + (s.alone ? ':' + room.stood.indexOf(s) : '') + (s.doors ? ':in' + (shut.has(s.doors) || shut.set(s.doors, shut.size), shut.get(s.doors)) : '');
+    for (const [g, mat0] of L) { const windy = s.sway && !mat0.transparent, mat = windy ? things.swaying(mat0) : s.paint !== undefined && !mat0.transparent ? things.paintedIn(mat0) : mat0, q = g.clone(); if (s.paint !== undefined && !mat0.transparent) { const c = new THREE.Color(s.paint), a = new Float32Array(q.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = c.r; a[i + 1] = c.g; a[i + 2] = c.b; } q.setAttribute('color', new THREE.BufferAttribute(a, 3)); } if (s.fit) fitTo(q, s.fit); if (s.stretch) q.scale(s.stretch, s.r || 1, s.r || 1); q.applyMatrix4(_m); q.userData = {}; if (windy) blow(q, s); const kk = (windy && !PER_PATCH ? 'all' : key) + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out, windy, doors: s.doors }).get(kk); if (s.moves) (e.movers || (e.movers = [])).push([s, e.list.length]); e.list.push(q); } }
+  for (const { mat, list, out: o, windy, doors, movers } of P.values()) { await step(); const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
+    g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = windy ? 'windy stood' : 'stood'; m.userData.stood = true; if (windy) { m.userData.windy = 'plant'; m.customDepthMaterial = DEPTH || (DEPTH = windDepth('attr', {})); } if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); let top = m; if (doors) { m.userData.live = true; Object.defineProperty(m, 'visible', { get: () => doors.some(d => Math.abs(d.angle - d.closed) > 0.004), set: () => {} }); top = new THREE.Group(); top.name = 'in a wardrobe'; top.userData.live = true; top.add(m); } scene.add(top); out.push(m);
+    if (movers) for (const [s, i] of movers) { if (mat.transparent && s.moves.mesh) continue; let from = 0; for (let j = 0; j < i; j++) from += list[j].attributes.position.count; s.moves.mesh = m; s.moves.from = from; s.moves.n = list[i].attributes.position.count; } }      // (which of the patch's corners are its own: the stone animals over the road, extras/statues.js)
   return out;
 }
 // (where a moving bit goes on the thing it belongs to: across, up and forward of the middle of its bottom)

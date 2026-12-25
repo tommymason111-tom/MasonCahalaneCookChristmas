@@ -135,7 +135,7 @@ export class Loose {
     const pl = this.g.player; if (pl.flatMode) { if (vel && vel.lengthSq() > 4) pl.swingHand && pl.swingHand(vel.length()); else pl.lowerHand && pl.lowerHand(); }      // (a throw's follow-through, or a put-down)
   }
   throw() {
-    if (!this.held) return false; if (this.held.keepsake) { this.putBack(); return true; }      // (a keepsake: PLACE, back where it was)
+    if (!this.held) return false; if (this.held.scrub && this.held.scrub()) return true; if (this.held.keepsake) { this.putBack(); return true; }      // (scrub: something to do with it, there and then: the mop. A keepsake: PLACE, back where it was)
     const c = this.g.camera, d = c.getWorldDirection(new THREE.Vector3()); const m = THREE.MathUtils.clamp(1.2 / Math.sqrt(this.held.mass || 0.3), 0.35, 1.4);      // (a chair goes a couple of metres; a mug flies)
     this.drop(d.multiplyScalar(7 * m).add({ x: 0, y: 1.2 + 0.6 * m, z: 0 })); this.g.sfx('throw', null, 0.6); return true;
   }
@@ -206,6 +206,7 @@ export class Loose {
     const r = this.g.room, f = this.floor(x, z); let gy = f, on = false;
     for (const b of r.blockers || []) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 != null && b.y1 > f + 0.03) { on = true; if (b.y1 < y + 0.05 && b.y1 > gy && b.y1 < 2.2) gy = b.y1; }
     if (!on) for (const c of r.colliders || []) if (x > c.min.x && x < c.max.x && z > c.min.z && z < c.max.z && c.max.y > f + 0.03) { on = true; break; }
+    const K = !on && r.park && r.park.club; if (K && K.near && K.inside(x, z)) { this.guess = false; return Math.max(f, K.top(x, z, y + 0.05)); }      // (the clubhouse's tables and bars: levels/clubin.js)
     // (on the furniture: what's drawn there, not the rough box round it, which stood well clear of some of it, so things lay on thin air)
     const s = on && r.drawnOn ? r.drawnOn(x, z, y + 0.05, Math.max(0.1, y + 0.05 - f)) : null; this.guess = on && s == null; return s == null ? gy : Math.max(f, s);
   }
@@ -249,14 +250,14 @@ export class Loose {
       this.easeIn(e, dt);
     }
     // in a hand (VR): in the controller's fist, by the same grip (tracked fingers: where they pinched it)
-    for (const h of p.hands) { const x = h.extra; if (!x) continue; if (!h.tracked) { this.releaseVR(h); continue; }
+    for (const h of p.hands) { const x = h.extra; if (!x || x.teddy) continue; if (!h.tracked) { this.releaseVR(h); continue; }
       if (!h.isHand && h.grip && !x.grip.two) this.inGrip(x, h.grip, h.handedness === 'left');
       else { _v.copy(x.vrOffP).applyQuaternion(h.quat).add(h.pos); this.place(x, _v, _q.copy(h.quat).multiply(x.vrOffQ)); }
       this.easeIn(x, dt); }
     // thrown or dropped: falls, bounces off walls, lands and settles
     for (const f of this.flying) {
       const c = this.centreOf(f, _fc);
-      f.vel.y -= 9.8 * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
+      f.vel.y -= (this.grav || 9.8) * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
       // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
       const c0 = _fc0.copy(c); _fs.copy(c); c.addScaledVector(f.vel, dt); if (f.top && !over(f.top, c, 0.1)) f.top = null;
       for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true, null, f.top && f.top.b); k++) { if (_sw.n.y > 0.7 && _sw.b.wall) { f.top = ontoTop(g.room, _sw, f.vel, f.halfY || 0.1); continue; } const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
@@ -281,9 +282,9 @@ export class Loose {
       if (how === 1 || c.y - hy <= gy) {
         c.y = gy + hy; const soft = f.kind === 'soft';
         if (Math.abs(f.vel.y) > 1.6 && !soft) { f.vel.y = -f.vel.y * 0.25; f.vel.x *= 0.5; f.vel.z *= 0.5; if (!f.thud) { g.sfx('thud', c, 0.4); f.thud = true; } }
-        else { // settled: back the way up it was, turned to where it ended up
-          _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; _e.setFromQuaternion(f.restQ, 'YXZ');
-          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
+        else { // settled: back the way up it was, turned to where it ended up (or lying however it fell: lie, a chair that's been blown over: club_chairs.js)
+          _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; if (f.lie) f.lie(q); else { _e.setFromQuaternion(f.restQ, 'YXZ');
+          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); } f.vel = null; f.spin = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
           f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); solidBox(f.mesh, _b); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
           this.place(f, c, q); this.onSettle && this.onSettle(f, yaw - (f.homeYaw || 0)); continue; }
       }

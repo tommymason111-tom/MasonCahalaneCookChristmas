@@ -66,7 +66,7 @@ const NAMES = { cup: /mug|cup|glass|tumbler|can\b|bottle|vase|candle|jar|tin\b|f
   slim: /remote|phone|pen\b|spoon|knife|fork\b|brush|comb|controller|tape measure/i,
   hanging: /coat|\bmac\b|fleece|jacket|anorak|dressing gown/i,
   shoes: /shoe|trainer|boot|slipper|ugg/i,
-  handle: /kettle|toolbox|bag\b|handbag|basket|pan\b|drill|hairdryer|iron\b|clamp|torch|watering can|hammer|spirit level/i,
+  handle: /kettle|toolbox|bucket|bag\b|handbag|basket|pan\b|drill|hairdryer|iron\b|clamp|torch|watering can|hammer|spirit level/i,
   onPalm: /cake|plate|tray|turkey|bowl|tub of|tin of|pie dish|biscuit tin/i,
   tiny: /chocolate (coin|star|snowman|bell|santa)|coin|reel|button|bauble|sweet\b|cracker hat/i,
   parcel: /present|parcel|gift|box of/i };
