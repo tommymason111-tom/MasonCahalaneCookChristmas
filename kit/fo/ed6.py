@@ -1,0 +1,5 @@
+exec(open('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/fo/ed.py').read().split("sub('cars_hot.js'")[0])
+sub('cars_hot.js',[("{ a.clearUpdateRanges(); a.addUpdateRange(this.lo * 16, (this.hi - this.lo + 1) * 16); a.needsUpdate = true; }","{ if (a.updateRanges.length > 12) { a.clearUpdateRanges(); a.addUpdateRange(0, MOST * 16); } else a.addUpdateRange(this.lo * 16, (this.hi - this.lo + 1) * 16); a.needsUpdate = true; }      // (added to, not begun again: three.js forgets them once they're sent, and a picture might not have been drawn)")])
+sub('cars_cut.js',[("Math.abs(z) & 1) DIRS.push([x, y, z]);","Math.abs(z) & 1) DIRS.push([x, y, z]); for (const y of [-1, 1]) for (const [x, z] of [[0.3, 0.12], [-0.3, 0.12], [0.3, -0.12], [-0.3, -0.12]]) DIRS.push([x, y, z]);      // (the last eight: the bottoms of its wheels, and the roof)")])
+sub('cars.js',[("this.free(); this.K = STUB;","this.free(); if (this.pts.length < DIRS.length * 3) this.pts = new Float32Array(DIRS.length * 3); this.K = STUB;"),
+("this.fire.bang(_a, 1.75);","this.fire.bang(_a, 1.35);")])
