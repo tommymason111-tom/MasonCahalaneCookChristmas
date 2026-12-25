@@ -82,8 +82,8 @@ export class Stolen extends Car {
     if (hold !== null) { const a = clamp(hold, 0, WIDE); this.av = clamp((a - this.a) / Math.max(dt, 0.004), -9, 9); this.a = a; if (a > 0.3) this.to = WIDE; }
     else if (this.to !== null) { this.av += ((this.to - this.a) * (this.to ? 26 : 60) - this.av * 5.2) * dt; this.a += this.av * dt; if (this.a > WIDE + 0.05) { this.a = WIDE + 0.05; hit = this.av > 2; this.av *= -0.25; } if (this.a < 0) { this.a = 0; hit = Math.abs(this.av) > 0.8; this.av = 0; if (this.to === 0) this.to = null; } }
     this.strain *= Math.exp(-9 * dt); if (this.strain < 2e-4) this.strain = 0; const r = this.a + this.strain; if (r !== this.seen) { this.seen = r; this.door.rotation.y = r; } void was; return hit; }
-  // the glove box
-  glove(dt) { const d = this.lidTo - this.lidA; if (!d) return; this.lidA = Math.abs(d) < 0.004 ? this.lidTo : this.lidA + d * Math.min(1, dt * 9); this.lid.rotation.x = -this.lidA; }
+  // the glove box. (jog: 1 to 0, it's been tried and it's stuck: it rattles)
+  glove(dt) { const d = this.lidTo - this.lidA, j = this.jog || 0; if (!d && !j) return; if (j) this.jog = Math.max(0, j - dt * 3); this.lidA = Math.abs(d) < 0.004 ? this.lidTo : this.lidA + d * Math.min(1, dt * 9); this.lid.rotation.x = -this.lidA - 0.06 * (this.jog || 0) * Math.abs(Math.sin((this.jog || 0) * 9.4)); }
   // its windows: as black as the parked one's to begin with (1), and in a moment you can see in (0)
   fade(k) { for (const [g, w] of this.panes) { const c = g.attributes.color, a = c.array; for (let i = 3; i < w.length; i += 4) a[i] = w[i] + (0.985 - w[i]) * k; c.needsUpdate = true; } }
   clearing(dt) { if (this.dim <= 0) return; this.dim = Math.max(0, this.dim - dt * 1.1); this.fade(this.dim * this.dim); }
