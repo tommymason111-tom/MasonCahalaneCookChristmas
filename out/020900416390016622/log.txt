@@ -1,0 +1,2 @@
+cbW2 61s {"npc":0,"party":true,"state":"coming","sorry":0,"long":[]}
+cbW2 61s no errors
