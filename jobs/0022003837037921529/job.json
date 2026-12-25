@@ -1,0 +1,1 @@
+{"id": "0022003837037921529", "root": "/dev/shm/pair", "script": "thg/sm_tour.js", "args": ["sm1s", "sandybay", "4", "time,chip,prof"], "TO": 1700, "env": {"DEV": "quest"}}
