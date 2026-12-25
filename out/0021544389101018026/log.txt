@@ -1,0 +1,5 @@
+foA8 48s in {"ok":true,"ms":15213,"bad":[],"hero":true,"verts":86909,"prog":2}
+foA8 48s errors [56,187]
+foA8 66s soft {"ok":true,"bad":[],"soft":true,"tris":10496}
+foA8 70s red {"alive":false,"drops":22}
+foA8 70s no errors
