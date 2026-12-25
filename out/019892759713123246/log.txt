@@ -1,4 +1,0 @@
-rk6 2s ERR 2.0 SyntaxError: Identifier 'fetch' has already been declared
-rk6 122s FAILED page.waitForFunction: Timeout 120000ms exceeded.
-rk6 122s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   PAGEERR Identifier 'fetch' has already been declared
