@@ -1,0 +1,3 @@
+rsslight4 33s first load: most 1474 MB at 7.7s (page 656, gpu 622, net 68, browser 117); page alone most 656, gpu 622; at the end 1474 (page 656)
+rsslight4 33s first play: most 3504 MB at 22.1s (page 798, gpu 2332, net 84, browser 276); page alone most 935, gpu 2332; at the end 3468 (page 796)
+rsslight4 33s ready 7776 all in 8091
