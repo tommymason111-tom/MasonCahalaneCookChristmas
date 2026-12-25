@@ -1,5 +1,5 @@
 // JIMMY'S COSTUME TRUNK, to look at (where it goes and working it is trunk.js; it's asked for through suit.js): a battered old post trunk, four stickers on it, and the four suits themselves on hangers on a rail that comes up out of it
-//   trunk(H, unpack, picture)      { obj, open(k) 0 to 1 the lid and the rail, suits: [a group for each, in ORDER] }.      The suits are tools/suits/trunk.py's: one shape, one picture. In all: three things to draw shut, eight open
+//   trunk(H, unpack, picture)      { obj, open(k) 0 to 1 the lid and the rail, suits: [a group for each, in ORDER] }.      The suits are tools/suits/trunk.py's: one shape, one picture. In all: two things to draw shut, seven open
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ORDER } from './who.js'; import { badge as drawBadge } from './badges.js';
