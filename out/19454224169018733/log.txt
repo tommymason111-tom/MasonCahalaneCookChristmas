@@ -1,0 +1,42 @@
+lb2 36s at the start 135 all in true
+lb2 36s 0 all in
+lb2 36s 76 usual hall 2: 46 draws 2 
+lb2 36s 1595 SLOW hall 4: 1505 draws 0 
+lb2 36s 2399 SLOW hall 18: 554 draws 1 compressedTexSubImage2D x11 0ms 1095KB
+lb2 36s 5183 usual front step 2: 28 draws 0 compressedTexSubImage2D x1 1ms 5253KB
+lb2 36s 5848 front step 20 | wood | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,132097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 5879 front step 22 | wood firs | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,3,134145,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 6025 front step 26 | wood snow | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,132097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 6175 front step 32 | wood sky | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,136193,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 6394 front step 36 | wood marks | worn by 0:  | nearest differs none like it | ,false,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 6427 front step 38 | wood halos | worn by 0:  | nearest differs none like it | ,false,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 6574 usual left 2: 28 draws 0 compressedTexSubImage2D x1 0ms 914KB, finish x1 4ms
+lb2 36s 6575 left 2 | wood flowers | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,3,134145,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 6647 left 6 | wood folk | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,132129,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 7107 left 10 | snowballs | worn by 0:  | nearest differs none like it | ,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,2051,132097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 8038 usual right 2: 31 draws 0 compressedTexSubImage2D x1 0ms 1368KB, getProgramParameter x2 7ms
+lb2 36s 8743 usual house 2: 16 draws 0 compressedTexSubImage2D x1 0ms 1313KB
+lb2 36s 9613 usual garden 2: 13 draws 1 
+lb2 36s 10537 usual garden back 2: 23 draws 0 
+lb2 36s 11141 SLOW garden back 18: 375 draws 0 
+lb2 36s 11245 garden back 20 |  | worn by 1: extra Lisa's scanner/MeshStandardMaterial | nearest differs 7:false>uv | e,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,2049,132099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 11245 garden back 20 |  | worn by 1: /MeshBasicMaterial(hid) | nearest differs 49:1>6145 50:132099>5121 | se,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,6145,5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 11250 garden back 20 |  | worn by 1: /MeshBasicMaterial(hid) | nearest differs 49:1>6145 | se,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,6145,1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 11254 garden back 20 |  | worn by 8: stickers/MeshLambertMaterial(hid) | nearest differs 50:132099>132131 52:onBeforeCompile( /* shaderobje>xm-sticker-1 53: renderer */ ) {}>undefined | false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,132131,srgb,xm-sticker-1
+lb2 36s 11482 usual kitchen 2: 11 draws 0 
+lb2 36s 11863 kitchen 25 | things | worn by 0:  | nearest differs 49:2177>2621569 | e,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,2621569,134147,srgb,thing-dyed
+lb2 36s 11915 kitchen 28 | things | worn by 0:  | nearest differs 52:thing>thing-cabin | alse,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,129,134147,srgb,thing-cabin
+lb2 36s 12000 kitchen 30 | things | worn by 0:  | nearest differs 52:thing>thing-cabin | e,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,524417,134147,srgb,thing-cabin
+lb2 36s 12074 kitchen 32 | things: glass | worn by 0:  | nearest differs 49:6145>2627585 52:thing-glass>thing-pane-dark | alse,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,2627585,3075,srgb,thing-pane-dark
+lb2 36s 12175 kitchen 36 | things: glass | worn by 0:  | nearest differs 52:thing-glass>thing-pane-theirs | false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,6145,3075,srgb,thing-pane-theirs
+lb2 36s 12275 kitchen 40 | parked car: its shadow | worn by 0:  | nearest differs none like it | lse,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,134147,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 12448 kitchen 50 |  | worn by 3: extra wrapping paper/MeshStandardMaterial; /MeshStandardMaterial | nearest differs 7:false>uv | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,132099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 12500 kitchen 54 |  | worn by 1: /MeshStandardMaterial(hid) | nearest differs 7:false>uv | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,134147,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 12653 usual hall again 2: 20 draws 0 getProgramParameter x2 12ms
+lb2 36s 12655 hall again 2 |  | worn by 8: /MeshBasicMaterial | nearest differs 49:1>6145 | se,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,6145,1027,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 13299 hall again 40 |  | worn by 1: shiny floor/ShaderMaterial(hid) | nearest differs 0:5>56 1:6>57 | ,false,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1,1025,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 13601 hall again 60 |  | worn by 4: Charli's suitcase/MeshLambertMaterial; spilt sand/MeshLambertMaterial | nearest differs 49:1>6145 | ,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,6145,132099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 13691 hall again 66 |  | worn by 2: Charli's suitcase/MeshLambertMaterial | nearest differs 49:1>1025 | se,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0,0,1025,3075,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 13844 hall again 72 |  | worn by 1: Charli's suitcase/MeshBasicMaterial | nearest differs 50:1025>5121 | false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,5121,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s 13996 hall again 80 |  | worn by 0:  | nearest differs 50:1025>132097 | lse,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,132097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+lb2 36s PROBLEMS 1 warning sharper: strips could not be checked
