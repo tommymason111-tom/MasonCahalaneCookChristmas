@@ -6,3 +6,6 @@ cb7 63s bmw grille draws 148 triangles 448550
 cb7 67s bmw wheel draws 287 triangles 832764
 cb7 70s bmw seat draws 174 triangles 657599
 cb7 72s bmw lamp draws 169 triangles 537428
+cb7 74s bmw mid draws 170 triangles 613948
+cb7 76s bmw handle draws 238 triangles 748561
+cb7 76s PROBLEMS 1 warning sharper: strips could not be checked
