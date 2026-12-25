@@ -1,3 +1,9 @@
 tA.1 21s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":157}
 tA.1 36s h tw_step draws 222 triangles 509860 mid 222,509864 {"walls":542,"near":48,"from":81,"asked":120,"hid":19,"ready":true}
 tA.1 36s v tw_step draws 124 triangles 191246 
+tA.1 61s h tw_across draws 578 triangles 1909307 mid 578,1939677 {"walls":542,"near":45,"from":81,"asked":356,"hid":81,"ready":true}
+tA.1 61s v tw_across draws 354 triangles 721725 
+tA.1 74s h tw_back draws 290 triangles 1205977 mid 296,1225181 {"walls":542,"near":48,"from":81,"asked":176,"hid":48,"ready":true}
+tA.1 74s v tw_back draws 188 triangles 439503 
+tA.1 74s memory {"geometries":512,"textures":374}
+tA.1 74s PROBLEMS 1 warning sharper: strips could not be checked
