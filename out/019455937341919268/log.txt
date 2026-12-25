@@ -1,0 +1,11 @@
+ch1 31s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":true}
+ch1 47s stood: 314 pictures; work middle 5.6 1in20 13.0 worst 20; gap middle 8 1in20 18 worst 34; over 20 ms of work: 0
+ch1 47s grab: 130 pictures; work middle 8.3 1in20 24.7 worst 56; gap middle 10 1in20 26 worst 56; over 20 ms of work: 13
+ch1 47s thrown: 818 pictures; work middle 6.6 1in20 12.5 worst 44; gap middle 8 1in20 13 worst 44; over 20 ms of work: 5
+ch1 47s after: 248 pictures; work middle 6.4 1in20 10.2 worst 13; gap middle 8 1in20 13 worst 18; over 20 ms of work: 0
+ch1 47s stood: 260 steps; worst: 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0); most sums 0
+ch1 47s grab: 121 steps; worst: 25.6 ms (5292 sums, 1714 touching, solving 10.6), 15.4 ms (5067 sums, 1639 touching, solving 7.0), 12.9 ms (4725 sums, 1525 touching, solving 9.3), 12.8 ms (4854 sums, 1568 touching, solving 8.5), 9.4 ms (4401 sums, 1417 touching, solving 5.7); most sums 5292
+ch1 47s thrown: 625 steps; worst: 11.0 ms (2040 sums, 630 touching, solving 4.9), 9.3 ms (864 sums, 238 touching, solving 8.8), 7.6 ms (2307 sums, 719 touching, solving 6.1), 7.5 ms (2355 sums, 735 touching, solving 5.9), 6.0 ms (2118 sums, 656 touching, solving 2.0); most sums 2355
+ch1 47s after: 192 steps; worst: 1.8 ms (396 sums, 82 touching, solving 0.4), 1.2 ms (660 sums, 170 touching, solving 0.6), 1.2 ms (525 sums, 125 touching, solving 0.5), 1.2 ms (540 sums, 130 touching, solving 0.6), 1.2 ms (384 sums, 78 touching, solving 1.0); most sums 675
+ch1 47s most down at once 3 of the family; most of the others down at once 0
+ch1 47s no errors

@@ -1,7 +1,0 @@
-pA_sky_far_1 0s python there after 0 s, cores 4
-pA_sky_far_1 23s [   1.0] thin 0 milky 0
-[   1.0] house 586394
-[   1.0] lit by [] 0
-pA_sky_far_1 23s back sky_far_1.npz 247036
-pA_sky_far_1 23s done in 23 s
-pA_sky_far_1 23s no errors
