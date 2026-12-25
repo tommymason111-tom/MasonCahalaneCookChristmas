@@ -547,6 +547,10 @@ const SOUNDS = {
   drips(d, t) { noise(d, t, 0.35, 'highpass', 2600, 0.6, 0.35, 0.03); for (let i = 0; i < 12; i++) tone(d, t + 0.1 + i * 0.09 + Math.random() * 0.07, 'sine', 700 + Math.random() * 900, 1500 + Math.random() * 700, 0.035, 0.16 * (1 - i / 14), 0.003); },      // out of it, dripping
   // ---- behind the clubhouse bar (bar_make.js)
   ice_in(d, t) { for (let i = 0; i < 7; i++) { const u = t + i * 0.05 + Math.random() * 0.03; bell(d, u, 2500 + Math.random() * 1700, 0.12, 0.2); click(d, u, 3600, 0.25); } },      // ice into a glass
+  ice_one(d, t) { bell(d, t, 2700 + Math.random() * 1500, 0.1, 0.32); click(d, t, 3400, 0.4); bell(d, t + 0.045, 3300 + Math.random() * 900, 0.06, 0.12); },      // one ice cube, on glass
+  glug(d, t) { const f = 170 + Math.random() * 60; tone(d, t, 'sine', f, f * 1.9, 0.07, 0.34, 0.008); noise(d, t, 0.07, 'lowpass', 850, 1.8, 0.2, 0.008); noise(d, t + 0.02, 0.28, 'bandpass', 1900, 0.8, 0.07, 0.06); },      // one glug out of a bottle
+  lid_on(d, t) { click(d, t, 1200, 0.8); tone(d, t, 'triangle', 420, 300, 0.05, 0.4, 0.001); bell(d, t + 0.01, 1450, 0.12, 0.16); },      // a lid going on
+  scoop_dry(d, t) { noise(d, t, 0.16, 'bandpass', 2600, 0.8, 0.4, 0.04); noise(d, t + 0.06, 0.12, 'highpass', 4200, 0.7, 0.2, 0.03); },      // a spoon into something dry
   shake_tin(d, t) { noise(d, t, 0.1, 'bandpass', 2900, 1.2, 0.5, 0.012); for (let i = 0; i < 3; i++) { bell(d, t + i * 0.022, 1500 + Math.random() * 900, 0.07, 0.18); click(d, t + i * 0.02, 1900, 0.3); } },      // one throw of the shaker: ice on steel
   blender(d, t) { const o = tone(d, t, 'sawtooth', 120, 290, 2.3, 0.16, 0.25); wobble(o, t, 2.6, 26, 16); const n = noise(d, t, 2.4, 'bandpass', 1500, 0.8, 0.5, 0.2); n.frequency.linearRampToValueAtTime(2500, t + 2); for (let i = 0; i < 14; i++) click(d, t + 0.05 + i * 0.06 + Math.random() * 0.04, 900 + Math.random() * 900, 0.5 - i * 0.03); },
   steam_milk(d, t) { noise(d, t, 1.5, 'highpass', 4200, 0.7, 0.32, 0.08); const n = noise(d, t + 0.1, 1.4, 'bandpass', 700, 2.5, 0.3, 0.15); n.frequency.linearRampToValueAtTime(1500, t + 1.4); },      // the steam pipe, and the milk under it

@@ -23,7 +23,7 @@ const gripOf = (P) => { const a = P.at; if (P.v && P.v.d.jug) return [0.108, 0.1
 // what's always out, and which way up. (turned to face you, over the counter: +z of it towards the aisle)
 const OUT = ['coffeeliq', 'advocaat', 'grenadine', 'syrup', 'limejuice', 'coconut', 'redwine', 'orange', 'pineapple', 'lemonade', 'tonic', 'soda', 'ginger', 'milk', 'cream', 'cocoatin', 'teatin', 'mallowjar', 'spicejar', 'beanjar', 'sugarbowl', 'bowl', 'base', 'blendlid', 'shakerlid', 'muddler', 'barspoon', 'scoop', 'spoon',
   'mint', 'limewedge', 'lemonslice', 'limeslice', 'orangeslice', 'pinewedge', 'cherry', 'beans', 'teabag', 'cocoaspoon', 'sugarspoon', 'mallows', 'cinnamon', 'umbrella', 'straw', 'strawberry', 'berries', 'orangehot'];
-const POSE = { muddler: [H, H, 0], barspoon: [H, H, 0], scoop: [0.42, H + 0.35, 0], mint: [0.1, 0.4, 0.1], pinewedge: [-1.2, H, 0], limewedge: [-0.7, 0.9, 0], cinnamon: [H, H + 0.3, 0], teabag: [-1.35, H, 0], umbrella: [0.2, 0.6, 0.25], straw: [0.15, 1, 0.1], bowl: [0, 0.4, 0], lemonslice: [0.1, H, 0.1], limeslice: [0.12, 0.7, 0.1], orangeslice: [0.1, 1.1, 0.1], coconut: [0, H - 0.1, 0], orangehot: [0, 0, 0], pineapple: [0, H + 0.08, 0], tonic: [0, H - 0.12, 0] };
+const POSE = { muddler: [H, H, 0], barspoon: [H, H, 0], jug: [0, H / 2, 0], scoop: [0, Math.PI - 0.15, 0], mint: [0.1, 0.4, 0.1], pinewedge: [-1.2, H, 0], limewedge: [-0.7, 0.9, 0], cinnamon: [H, H + 0.3, 0], teabag: [-1.35, H, 0], umbrella: [0.2, 0.6, 0.25], straw: [0.15, 1, 0.1], bowl: [0, 0.4, 0], lemonslice: [0.1, H, 0.1], limeslice: [0.12, 0.7, 0.1], orangeslice: [0.1, 1.1, 0.1], coconut: [0, H - 0.1, 0], orangehot: [0, 0, 0], pineapple: [0, H + 0.08, 0], tonic: [0, H - 0.12, 0] };
 const HOMES = { shakerlid: 'tinlid', pinewedge: 'pinewedge' };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _p = new V3(), _s = new V3(), ONE = new V3(1, 1, 1);
 
@@ -49,12 +49,12 @@ export class Kit {
   }
   put(id, o, v, at = SPOT[HOMES[id] || id]) { const r = POSE[id] || [0, H, 0]; o.rotation.set(r[0], r[1], r[2], 'YXZ'); o.position.set(...at); o.updateMatrix(); return { id, o, v, at: o.userData.at, home: o.position.clone(), hq: o.quaternion.clone(), it: null, ix: -1, ...{ name: NAMES[id] } }; }
   async batch(own, still, step) { const all = [...own, ...still]; let nv = 0, ni = 0; const seen = new Set(); for (const o of all) if (!seen.has(o.geometry)) { seen.add(o.geometry); nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; }
-    const B = this.bm = new THREE.BatchedMesh(all.length, nv, ni, mats().solid), G = new Map(); let n = 0; B.name = 'bar things'; B.frustumCulled = false; B.sortObjects = false; for (const o of all) { let g = G.get(o.geometry); if (g === undefined) { G.set(o.geometry, g = B.addGeometry(o.geometry)); if (++n % 8 === 0) await step(); } const i = B.addInstance(g); B.setMatrixAt(i, o.matrix); const P = this.P.get(o.userData.id); if (P && P.o === o) P.ix = i; } this.root.add(B); }
+    const B = this.bm = new THREE.BatchedMesh(all.length, nv, ni, mats().solid), G = new Map(); let n = 0; B.name = 'bar things'; B.frustumCulled = false; B.sortObjects = false; for (const o of all) { let g = G.get(o.geometry); if (g === undefined) { G.set(o.geometry, g = B.addGeometry(o.geometry)); if (++n % 8 === 0) await step(); } const i = B.addInstance(g); B.setMatrixAt(i, o.matrix); const P = this.P.get(o.userData.id); if (P && P.o === o) P.ix = i; } this.root.add(B); this.geo = G; }
   part(id) { return this.P.get(id); }
   // a glass (fresh each drink)
   glass(kind, at) { const v = new Vessel(kind), P = this.put('glass', v.root, v, at); P.name = NAMES[kind]; this.root.add(v.root); return P; }
   // on its own two feet: out of the batch, a mesh you can move
-  loose(P, on = true) { if (P.ix >= 0) { this.bm.setVisibleAt(P.ix, !on); if (on) { if (!P.o.parent) this.root.add(P.o); } else P.o.removeFromParent(); } }
+  loose(P, on = true) { if (P.ix >= 0) { this.bm.setVisibleAt(P.ix, !on && !P.hid); if (on) { if (!P.o.parent) this.root.add(P.o); } else P.o.removeFromParent(); } }
   // there for the taking: it's a thing in the game now, lit up and picked up like any other
   offer(P) {
     if (P.it) return P.it; const g = this.g, I = g.items; this.flying = this.flying.filter(f => f.P !== P); this.loose(P); const o = P.o; o.updateWorldMatrix(true, false); const G = gripOf(P), q = o.getWorldQuaternion(new THREE.Quaternion()), at = new V3(...G).applyMatrix4(o.matrixWorld);
@@ -63,7 +63,7 @@ export class Kit {
   free(P) { const it = P.it; if (!it) return; const g = this.g, p = g.player; P.it = null; for (const h of p.hands) if (h.held === it) h.held = null; const f = p.flatHolder; if (f && f.held === it) { f.held = null; p.lowerHand && p.lowerHand(); } this.root.updateMatrixWorld(true); if (it.obj.parent) it.obj.updateMatrixWorld(true); this.root.attach(P.o); it.bar = null; it.stick = false; it.onPlace = null; it.remoteOwner = null; if (it.halo) it.halo.visible = true; if (!it.dead) g.items.remove(it); }
   // through the air to where it goes: up a bit and over
   fly(P, to = P.home, q = P.hq, secs = 0.5, then = null) { this.free(P); this.flying = this.flying.filter(f => f.P !== P); if (secs <= 0) { P.o.position.copy(to); P.o.quaternion.copy(q); if (then) then(); return; } this.flying.push({ P, a: P.o.position.clone(), qa: P.o.quaternion.clone(), b: to.clone(), qb: q.clone(), t: 0, secs: secs + P.o.position.distanceTo(to) * 0.12, then }); }
-  goHome(P, secs = 0.5) { this.fly(P, P.home, P.hq, secs, () => this.loose(P, false)); }
+  goHome(P, secs = 0.5) { P.rest = null; this.fly(P, P.home, P.hq, secs, () => this.loose(P, false)); }
   update(dt) { for (let i = this.flying.length - 1; i >= 0; i--) { const f = this.flying[i], o = f.P.o; f.t += dt; const u = Math.min(1, f.t / f.secs), e = u * u * (3 - 2 * u); o.position.lerpVectors(f.a, f.b, e); o.position.y += Math.sin(Math.PI * e) * Math.min(0.12, 0.04 + f.a.distanceTo(f.b) * 0.1); o.quaternion.slerpQuaternions(f.qa, f.qb, e); if (u >= 1) { this.flying.splice(i, 1); if (f.then) f.then(); } } }
 
   // THE TALL FRIDGE'S DOORS: glass in thin dark frames, a long steel handle each by the middle, hung at the outside edges
