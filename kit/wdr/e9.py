@@ -5,7 +5,7 @@ def edit(p, L):
     open(p, 'w').write(s)
 edit('js/xmas/extras/away.js', [
 ("this.sheet = null; this.places = []; }\n", "this.sheet = null; this.places = []; this.took = new Set(); }\n"),
-("this.z = P.z; this.empty(); this.log = [];", "this.z = P.z, T = this.took; T.clear(); for (const h of [...p.hands, p.flatHolder]) if (h && h.held && !h.held.dead && !h.held.stick) T.add(h.held); this.empty(T); this.log = [];      // (T: the food in your hands comes with you)"),
+("this.z = P.z; this.empty(); this.log = [];", "this.z = P.z, T = this.took; T.clear(); for (const h of [...p.hands, p.flatHolder]) if (h && h.held && !h.held.dead && !h.held.stick && !h.held.bar && !h.held.tiny) T.add(h.held); this.empty(T); this.log = [];      // (T: the food in your hands comes with you)"),
 ("this.put(I, 'items', []);", "this.put(I, 'items', [...T]);"),
 ("...(this.E.keeps || [])]) mine(x); this.sort();", "...(this.E.keeps || [])]) mine(x); for (const it of this.took) K.add(it.obj); this.sort();"),
 ("log = this.log || []; try { this.empty(); }", "log = this.log || [], T = this.took; try { this.empty(T); }"),
