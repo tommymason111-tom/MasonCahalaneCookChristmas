@@ -1,0 +1,73 @@
+pics_tewkes 28s tewkes [103,"8.8"] tier undefined plain 146 136.6 MB
+pics_tewkes 28s 
+16 | 2048x2048 | Object |  | map | mips | 1 | 15 | Mesh+Mesh | 
+15.13 | 2048x1936 | Object |  | map | mips | 1 | 2 | signs+signs | 
+14.13 | 2048x1808 | Object |  | map | mips | 1 | 5 | signs+signs | 
+6.41 | 1176x1428 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+6.4 | 1204x1394 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+5.98 | 1092x1436 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+5.73 | 1552x968 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+5.2 | 1032x1320 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+4 | 1024x1024 | Canvas |  | map | mips | 1 | 5 | Mesh+Mesh | 
+3.13 | 2048x400 | Object |  | map | mips | 1 | 1 | signs | 
+2 | 1024x512 | Canvas |  | map | mips | 1 | 5 | Mesh+Mesh | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 2 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 2 | 1 | Sprite | 
+2 | 1024x512 | Canvas |  | map | - | 1 | 1 | Sprite | 
+1.57 | 1024x402 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+1.52 | 706x565 | Canvas |  | map | mips | 1 | 1 | left wrist: the card | 
+1.22 | 500x640 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+1.22 | 640x500 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+1.22 | 640x500 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+1.05 | 1152x240 | Image |  | uniform | - | 1 | 1 | the sky | 
+1.01 | 936x283 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.97 | 1064x240 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.97 | 1064x240 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.97 | 1064x240 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.81 | 128x128x13 | numbers |  | uniform | mips | 1 | 390 | Mesh+Mesh | 
+0.7 | 460x400 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.67 | 720x243 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.66 | 980x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.65 | 1081x157 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.44 | 926x125 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.42 | 420x260 | Canvas |  | map | mips | 1 | 1 | left wrist: the time | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car captur | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car ecosport | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car juke | 
+0.32 | 512x165 | Canvas |  | map | mips | 1 | 1 | car bmw | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.31 | 320x250 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.3 | 448x176 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.29 | 240x320 | Canvas |  | map | mips | 2 | 1 | Mesh | 
+0.25 | 256x256 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.25 | 256x256 | Canvas |  | map | mips | 1 | 1 | Mesh | 
+0.25 | 256x256 | ImageBitmap |  | uniform | mips | 1 | 30 | stood+stood | 
+0.25 | 256x256 | ImageBitmap |  | uniform | mips | 1 | 1 | ice | 
+0.25 | 256x256 | Canvas |  | map | mips | 1 | 4 | Mesh+Mesh | 
+0.25 | 600x110 | Canvas |  | map | mips | 1 | 1 | headset cards | 
+0.25 | 256x256 | Canvas |  | uniform | mips | 1 | 1 | Mesh | 
+pics_tewkes 28s PROBLEMS 1 warning sharper: strips could not be checked
