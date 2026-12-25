@@ -1,0 +1,5 @@
+td_old 35s here {"secs":0,"pic":[4096,false],"points":31041,"tris":4999,"at":{"x":0.14999999999999858,"z":2.5500000000000007,"y":0.65}}
+td_old 65s held [true,[-0.12,1.56,3.35],[[-0.1,1.8,3.36],[0.3,1.83,3.34]]]
+td_old 71s lisa [true,[0.37,1.49,1.96]]
+td_old 75s after {"moved":7.63,"mode":"follow","y":0.54,"badShaders":0,"lost":[],"people":[]}
+td_old 75s no errors
