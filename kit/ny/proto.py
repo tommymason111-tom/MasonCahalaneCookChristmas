@@ -26,22 +26,22 @@ def sky(d,place,k,moonk=0):
     az0=np.radians(-138) if place=='tw' else np.arctan2(.56,-.80)
     sd=np.array([np.sin(az0),0,np.cos(az0)]); hz=np.sqrt(np.clip(1-h*h,1e-6,1)); ca=(d[...,0]*sd[0]+d[...,2]*sd[2])/hz
     side=.5+.5*ca; low=np.exp(-np.clip(h,0,1)*5.5)
-    g=np.array(c['G'][:3]); w=c['G'][3]
-    col=mix(col,g,v(w*low*side**3*.8))
+    g=np.array(c['G'][:3]); gw=c['G'][3]
+    col=mix(col,g,v(gw*low*side**3*.8))
     col=col+v((1-side)**2*np.exp(-((h-.17)/.10)**2))*np.array(c['B'])*2
     e=np.radians(c['E']); s=sd*np.cos(e)+np.array([0,np.sin(e),0]); sdot=np.clip((d*s).sum(-1),0,1)
     # clouds
     if place=='tw':
         u=np.arctan2(d[...,0],d[...,2])/2/np.pi%1; vv=np.clip((np.arcsin(h)+.1047198)*.5968310,0,1)**.7692308
-        t=samp(tw,u,1-vv); l=t@np.array([.27,.6,.13]); a=ss(.62,.92,t[...,0]/np.maximum(t[...,2],1e-3))
-        a*=ss(.03,.20,h); shade=ss(.35,.95,l)
-        m=np.array([-.62,.40,-.68]); m/=np.linalg.norm(m); md=(d*m).sum(-1); a*=1-.75*ss(.965,.99,md)
+        m=np.array([-.62,.40,-.68]); m/=np.linalg.norm(m); an=np.degrees(np.arccos(np.clip((d*m).sum(-1),-1,1))); el=np.degrees(np.arcsin(h))
+        w0=.36+.6*np.exp(-np.clip(an-9,0,99)/14); w1=.25+.8*np.exp(-np.clip(el,0,90)/9); w=np.minimum(np.maximum(w0,w1),.97)
+        t=samp(tw,u,1-vv); l=t@np.array([.27,.6,.13]); a=ss(.22,.80,(t[...,0]/np.maximum(t[...,2],1e-3)-w)/(1-w))*ss(.92,.80,w0)*ss(.01,.09,h); shade=ss(.42,1.0,l)
     else:
         u=np.arctan2(d[...,2],-d[...,0])/2/np.pi%1; vv=1-np.arccos(np.clip(h,-1,1))/(.52*np.pi)
         t=samp(sb,u,1-np.clip(vv,0,1)); a=t[...,3]*(vv>0); l=t[...,:3]@np.array([.3,.6,.1]); shade=ss(.3,1.0,l)
         m=np.array([.56,.41,-.80]); m/=np.linalg.norm(m)
     a=a*c['A']
-    lit=hx(c['L'])*v(1+w*.55*side**2*np.exp(-np.clip(h,0,1)*2.2)); cl=mix(hx(c['D']),lit,v(shade))
+    near=side**3*np.exp(-np.clip(h,0,1)*1.6); lit=mix(hx(c['L']),g*1.15+.05,v(c['G'][3]*.55*near)); cl=mix(hx(c['D']),lit,v(np.clip(shade*(.55+.45*side)+.25*near*c['G'][3],0,1)))
     hzk=np.exp(-np.clip(h,0,1)*9); cl=mix(cl,col,v(.65*hzk))
     col=mix(col,cl,v(a))
     # the sun
