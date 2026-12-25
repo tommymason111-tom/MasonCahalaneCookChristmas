@@ -2,3 +2,9 @@ SBI7p1 32s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86
 SBI7p1 40s l1 draws 210 triangles 631178
 SBI7p1 42s l2 draws 258 triangles 1008895
 SBI7p1 44s l3 draws 208 triangles 849280
+SBI7p1 45s l4 draws 159 triangles 588846
+SBI7p1 47s k1 draws 256 triangles 708639
+SBI7p1 49s k2 draws 286 triangles 1052112
+SBI7p1 50s k3 draws 241 triangles 695656
+SBI7p1 50s memory {"geometries":407,"textures":236}
+SBI7p1 50s PROBLEMS 1 warning sharper: strips could not be checked
