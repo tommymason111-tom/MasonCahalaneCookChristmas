@@ -1,9 +1,0 @@
-trfV3 109s cars 5 who basil,myrtle,alder,jasmine joined false
-trfV3 109s front near 0 far 5 softs 4 G false drawings true,false  calls 264 triangles 3366 kinds 3:4.4,2:12.5,3:21.3,3:30
-trfV3 109s side near 0 far 4 softs 6 G false drawings true,false  calls 380 triangles 2696 kinds 3:4.2,2:7.5,3:15.9,3:24.6
-trfV3 109s drv near 0 far 2 softs 4 G false drawings true,false  calls 237 triangles 1336 kinds 3:4.2,2:5.3,3:14,3:22.8
-trfV3 109s back near 0 far 3 softs 12 G false drawings true,false  calls 382 triangles 2016 kinds 3:14.4,2:6.2,3:4.6,3:12.8
-trfV3 109s long near 0 far 4 softs 4 G false drawings true,false  calls 384 triangles 2696 kinds 3:25.9,2:34.6,3:43.5,3:52.3
-trfV3 109s steer near 0 far 4 softs 4 G false drawings true,false  calls 334 triangles 2696 kinds 3:3.6,2:10.4,3:19,3:27.8
-trfV3 109s ms 0.202 worst 1.7 cars 5
-trfV3 109s no errors
