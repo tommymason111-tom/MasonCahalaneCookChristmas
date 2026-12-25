@@ -1,1 +1,10 @@
 d1_glow_2 0s python there after 0 s, cores 4
+d1_glow_2 1018s [   3.6] thin 51356 milky 5
+[   3.6] house 334097
+[   3.7] lit by ['glow'] 454
+[ 645.7] flat things lit (904, 2048, 3)
+[1016.0] air lit 208220
+d1_glow_2 1018s back glow_2_air.npz 4122230
+d1_glow_2 1018s back glow_2_flat.npz 3440921
+d1_glow_2 1018s done in 1017 s
+d1_glow_2 1018s no errors
