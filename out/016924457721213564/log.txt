@@ -1,8 +1,0 @@
-wk_quest 76s here Wilf* Dot* Pam* of Wilf,Dot,Pam,Maureen,Barry
-wk_quest 76s Wilf: walked 121 m in 119.5 s, stood still 16.5 s (longest 7.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 1, not about 0.5 s
-wk_quest 76s Dot: walked 235 m in 118.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 3, not about 1.5 s
-wk_quest 76s Pam: walked 104 m in 119.5 s, stood still 27.5 s (longest 12.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 1, not about 0.5 s
-wk_quest 76s Maureen: walked 33 m in 25.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 2, put elsewhere 1, not about 94.5 s
-wk_quest 76s Barry: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
-wk_quest 76s worst step 42.4 ms, on 4
-wk_quest 76s no errors
