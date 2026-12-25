@@ -1434,3 +1434,67 @@ Lgo1T 43s ERR TypeError: Cannot read properties of null (reading 'getExtension')
     at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
     at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
     at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 43s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 43s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 43s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 43s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 43s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 43s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 44s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 44s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 44s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 44s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 44s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 44s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 45s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 49s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:45067/js/xmas/main.js?v=4a79b82280:194:200
+Lgo1T 49s IN after about 43 s
+Lgo1T 51s 1502 (root)@:0 | 1308 (idle)@:0 | 73 (program)@:0 | 33 getOn@main.js:1107 | 32 fitSome@habits.js:586 | 28 pictures@lightout.js:37 | 26 anon@main.js:219 | 26 onAnimationFrame@three.module.js:29961 | 26 onAnimationFrame@three.module.js:13612 | 25 pumpFits@habits.js:555 | 24 fitGen@habits.js:429 | 16 open@lightout.js:30 | 14 anon@piccache.js:117 | 12 Taps@taps.js:81 | 12 anon@main.js:627 | 12 handData@habits.js:341 | 11 put@:0 | 10 look@chipload.js:23 | 10 nextPicture@chipload.js:24 | 10 wake@main.js:209 | 10 tick@main.js:210 | 9 Blob@:0 | 8 texSubImage2D@:0 | 8 anon@lightout.js:38
+Lgo1T 51s {"ready":"ready","xm":true,"allIn":true,"pend":[],"marks":[["xm:photos",6162],["xm:light",7951],["xm:warmup",7951],["xm:family-ahead",7952],["xm:details",7952],["xm:compiled",8369],["xm:linked",8508],["xm:warm-tex",11234],["xm:hall-hands",15377],["xm:hall-up",19123],["xm:warm-refl",20489],["xm:warm-geo",20533],["xm:warm-frame",22386],["xm:hall-all",34322],["xm:made",44512],["xm:waiting",44512],["xm:chosen",44512],["xm:family",44513],["xm:in-lisa",44513],["xm:in-joan",44514],["xm:in-charli",44594],["xm:in-karen",44595],["xm:in-paul",44672],["xm:in-michael",44672],["xm:in-sophie",44672],["xm:in-jimmy",44672],["xm:family-sent",46146],["xm:photos-late",46662],["xm:all-in",48542],["xm:ready",48550]],"lt":[["menu-done",507,11],["models-in",518,110],["go",627,32],["begun",659,56],["hall",715,883],["hall-made",1598,1760],["files",3359,85],["level",3443,1528],["atlas",4971,1055],["spawns",6027,136],["photos",6162,1788],["light",7951,0],["warmup",7951,1],["family-ahead",7952,0],["details",7952,418],["compiled",8369,139],["linked",8508,2726],["warm-tex",11234,4143],["hall-hands",15377,3747],["hall-up",19123,1366],["warm-refl",20489,44],["warm-geo",20533,1852],["warm-frame",22386,11936],["hall-all",34322,10190],["made",44512,0],["waiting",44512,0],["chosen",44512,1],["family",44513,1],["in-lisa",44513,0],["in-joan",44514,80],["in-charli",44594,1],["in-karen",44595,77],["in-paul",44672,0],["in-michael",44672,0],["in-sophie",44672,0],["in-jimmy",44672,1474],["family-sent",46146,516],["photos-late",46662,1880],["all-in",48542,9],["ready",48550,0]]}
+Lgo1T 51s PROBLEMS 796 PAGEERR Cannot read properties of null (reading 'getExtension')
+   page error
+   error frame TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:45067/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:45067/js/chipload.js?v=8290fe879a:24:82
