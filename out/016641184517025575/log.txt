@@ -1,0 +1,6 @@
+lg2_prog_club 9s SAYS sharper: strips could not be checked
+lg2_prog_club 35s club 10.0 looked up a picture, 3 materials, three frames 90
+  4.00 a picture: MeshLambertMaterial "" {"batching false>true":180,"batching true>false":179} on Mesh col3 x12 (bar things, bar glass espresso, bar glass tin, bar glass pot); Mesh hidden col3 x1 (the glasswasher's basket)
+  4.00 a picture: MeshLambertMaterial "" {"__version":359,"batching true>false":90,"v":359,"batching false>true":90} on Mesh col3 x3 (bar glass highball, bar glass jug, clean glasses); Mesh hidden col3 x1 (glasses in the wash)
+  2.00 a picture: MeshLambertMaterial "things" {"instancing false>true":90,"instancingColor false>true":90,"batching true>false":90,"batchingColor true>false":90,"instancing true>false":89,"instancingColor true>false":89,"batching false>true":89,"batchingColor false>true":89} on Mesh inst+colour rs x2 (park: pc-car-4-far, park: pc-car-3-far); Mesh inst+colour rs hidden x3 (park: pc-car-2-far, park: pc-car-1-far, park: pc-car-3); Mesh rs x1 (parked cars: outsides)
+lg2_prog_club 35s PROBLEMS 1 warning sharper: strips could not be checked
