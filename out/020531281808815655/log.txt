@@ -6,3 +6,13 @@ B_cost_sb 147s    without its halos and air: old 381.5 new 381.2 -0.1%
 B_cost_sb 147s back           old: 325 draws 954033 tris, js 3.10 ms, chip 385.7 ms; new: 320 draws 949939 tris, js 3.20 ms, chip 384.9 ms; chip -0.2%
 B_cost_sb 175s    without its halos and air: old 233.7 new 243.9 4.4%
 B_cost_sb 175s far            old: 105 draws 273097 tris, js 2.10 ms, chip 235.8 ms; new: 109 draws 295831 tris, js 1.80 ms, chip 245.7 ms; chip 4.2%
+B_cost_sb 222s    without its halos and air: old 423.3 new 430.3 1.7%
+B_cost_sb 222s lounge_a       old: 211 draws 772102 tris, js 2.60 ms, chip 426.5 ms; new: 209 draws 769338 tris, js 2.50 ms, chip 424.9 ms; chip -0.4%
+B_cost_sb 272s    without its halos and air: old 438.7 new 440.5 0.4%
+B_cost_sb 272s lounge_b       old: 310 draws 750320 tris, js 4.00 ms, chip 447.9 ms; new: 304 draws 745958 tris, js 3.20 ms, chip 459.1 ms; chip 2.5%
+B_cost_sb 318s    without its halos and air: old 425.9 new 423.7 -0.5%
+B_cost_sb 318s kitchen_a      old: 274 draws 885746 tris, js 2.70 ms, chip 427.1 ms; new: 272 draws 883733 tris, js 2.80 ms, chip 429.0 ms; chip 0.4%
+B_cost_sb 318s ALTOGETHER     old: 227.8 draws 706195 tris, js 2.77 ms, chip 379.9 ms; new: 226.0 draws 707498 tris, js 2.60 ms, chip 383.1 ms; chip 0.9%
+B_cost_sb 318s old programs 148
+B_cost_sb 318s new programs 147
+B_cost_sb 318s PROBLEMS 1 warning sharper: strips could not be checked
