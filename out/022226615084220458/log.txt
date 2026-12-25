@@ -1,0 +1,9 @@
+ph_s5_hang 8s IN 116 made
+ph_s5_hang 10s set up: links 133, night 0
+ph_s5_hang 29s round the house: lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road; waited 19 s, links 161 > 162, glass true details true
+ph_s5_hang 33s mirrors: 11 panes, 5 new
+ph_s5_hang 34s things in hand: , 0 new
+ph_s5_hang 60s a while longer: 0 new, traffic false, npc false
+ph_s5_hang 69s and at night: 2 new, night 1
+ph_s5_hang 69s 169 shaders: 112 / 57 / 0 / 0
+ph_s5_hang 70s PROBLEMS 1 warning sharper: strips could not be checked
