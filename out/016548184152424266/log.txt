@@ -1,0 +1,1 @@
+n_hand 11s console sharper: strips could not be checked
