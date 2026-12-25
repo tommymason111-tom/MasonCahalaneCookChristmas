@@ -1,0 +1,4 @@
+# view.sh id : front, back, chest, and your own hands -> v_<id>.jpg
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; cd $S/suitsw; export NODE_PATH=$(npm root -g); id=$1
+sed 's/PRE\[n\]/PRE[n]/' shots.js > /dev/null
+PRE="LOOK.arms(1.12, 0.28, 0.05); window.PRE = { hands: () => LOOK.see(true), palms: () => { LOOK.see(true, 0.05); for (const s of ['left','right']) { const h = LOOK.hands[s]; h.root.rotation.set(0.9, s === 'left' ? -2.6 : 2.6, 0); } } }" SIZE=${2:-800x1100} timeout 110 node run.cjs "tools/suits/look.html?suit=$id" shots.js s_$id front:0,0.98,4.3,0,0.93,0 back:0.6,1.0,-4.25,0,0.93,0 chest:0.25,1.42,1.75,0,1.30,0 hands:0,1.62,0.25,0,1.27,-0.42,48 2>&1 | grep -v "simplifier\|quality.js" | tail -5; python3 sheet.py v_$id.jpg 560 s_${id}_front.png s_${id}_back.png s_${id}_chest.png s_${id}_hands.png
