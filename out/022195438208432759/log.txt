@@ -1,0 +1,29 @@
+ph_s2_tday 9s IN 94 made
+ph_s2_tday 14s set up: links 110, night 0
+ph_s2_tday 46s round the house: lounge,hall,dining,kitchen,bed,ensuite,bed2,bath,study,utility,gardenroom,deck,garden,side,front,road; waited 31 s, links 179 > 185, glass true details true
+ph_s2_tday 48s mirrors: 5 panes, 1 new
+ph_s2_tday 48s things in hand: , 0 new
+ph_s2_tday 79s a while longer: 19 new, traffic false, npc true
+ph_s2_tday 79s the quiet before: warmed done after 0.0 s, links 205 > 205
+ph_s2_tday 85s suit mighty: 6 new, on mighty
+ph_s2_tday 92s suit tinsel: 5 new, on tinsel
+ph_s2_tday 98s suit snow: 6 new, on snow
+ph_s2_tday 105s suit sunny: 2 new, on sunny
+ph_s2_tday 108s getting ready for them: after 3.1 s, army true air true, links 224 > 224
+ph_s2_tday 110s a robot: walker 0 new
+ph_s2_tday 111s a big one: big 0 new
+ph_s2_tday 112s a flying one: flyer 0 new
+ph_s2_tday 113s one cut: arm off 0 new
+ph_s2_tday 115s what they send: bolts 0 new
+ph_s2_tday 116s clear: yes
+ph_s2_tday 117s soldier: soldier 0 new
+ph_s2_tday 118s swat: swat 0 new
+ph_s2_tday 119s shield: shield 0 new
+ph_s2_tday 120s what they fire: shots 0 new
+ph_s2_tday 123s heli: heli 0 new; close 0 new
+ph_s2_tday 126s jet: jet 0 new; close 0 new
+ph_s2_tday 129s truck: truck 0 new; close 0 new
+ph_s2_tday 133s a bang: bang 0 new
+ph_s2_tday 157s a round: 0 new, end
+ph_s2_tday 157s 224 shaders: 92 / 80 / 38 / 14
+ph_s2_tday 157s PROBLEMS 1 warning sharper: strips could not be checked
