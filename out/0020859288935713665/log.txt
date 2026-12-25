@@ -1,8 +1,0 @@
-G7q 95s {"club":true,"waited":26,"party":"on","crowd":32,"christmas":true,"air":true,"deck":6,"last":[342,1317]}
-G7q 95s   door: all 11.4 ms (4.2 + 7.2, worst 7.4), 321 draws 1302k | drawn 27 full 0 | no crowd 11.2 ms (4.1 + 7.1, worst 6.0), 301 draws 1160k | no Christmas 12.5 ms (4.8 + 7.7, worst 7.1), 317 draws 1196k
-G7q 95s   tree: all 16.4 ms (5.5 + 10.9, worst 14.0), 536 draws 1796k | drawn 16 full 1 | no crowd 14.1 ms (4.7 + 9.4, worst 9.9), 520 draws 1679k | no Christmas 16.8 ms (5.7 + 11.1, worst 8.6), 532 draws 1683k
-G7q 95s   bar: all 12.8 ms (5.0 + 7.8, worst 8.2), 329 draws 1282k | drawn 15 full 1 | no crowd 13.0 ms (4.9 + 8.1, worst 8.6), 311 draws 1178k | no Christmas 14.6 ms (5.4 + 9.2, worst 9.5), 326 draws 1229k
-G7q 95s   long: all 13.9 ms (6.0 + 7.9, worst 7.9), 335 draws 1333k | drawn 30 full 2 | no crowd 14.0 ms (5.6 + 8.4, worst 6.9), 318 draws 1184k | no Christmas 14.8 ms (5.9 + 8.9, worst 7.2), 329 draws 1222k
-G7q 95s   dance: all 14.1 ms (6.1 + 8.0, worst 10.0), 347 draws 1433k | drawn 29 full 2 | no crowd 15.6 ms (6.4 + 9.2, worst 8.7), 329 draws 1288k | no Christmas 15.4 ms (6.3 + 9.1, worst 8.2), 342 draws 1317k
-G7q 96s again 8 false
-G7q 96s no errors
