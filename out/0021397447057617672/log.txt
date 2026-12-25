@@ -1,0 +1,46 @@
+F9s 42s map {"x0":-604.88,"x1":569.47,"z0":-247.92000000000002,"z1":675.85} top 130 solid true park [372,21]
+F9s 44s off the ground, every 0.3 s [0,6,14.8,24.6,35.4,46,46,46,46] {"at":[-68.9,24.9,21.1],"v":[-40.4,12.7,18.1],"under":20.1,"want":46,"swift":115,"on":true,"two":false,"hov":false,"climb":-2.3,"cap":-2.3,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[1,1,0]]}
+F9s 46s away over the park least 37.4 most 46 mean 43.5 now [-304.1,30.6,140.2]
+F9s 48s at a roof 0 least 46 most 46 mean 46 now [-181.7,13.6,100.9]
+F9s 49s at a roof 1 least 39.5 most 46 mean 43.2 now [-243.3,11.1,-9.8]
+F9s 52s at a roof 2 least 27.7 most 46 mean 43.3 now [-235.9,10.3,-59.1]
+F9s 52s at a roof 3 least 46 most 46 mean 46 now [-313.2,15,-63.8]
+F9s 53s at a roof 4 least 1000000000 most 0 mean 0 now [-309.3,10.4,-83.9]
+F9s 54s at a roof 5 least 40.5 most 46 mean 44.1 now [-136.1,7.6,-16.9]
+F9s 56s at a roof 6 least 40.1 most 46 mean 44 now [-64.8,5.8,193.1]
+F9s 57s at a tree 0 least 46 most 46 mean 46 now [-144.7,8,213.9]
+F9s 58s at a tree 1 least 41.3 most 46 mean 44.3 now [-38.9,9.4,41]
+F9s 61s at a tree 2 least 39.5 most 46 mean 44.3 now [-295.8,8.2,81.2]
+F9s 63s at a tree 3 least 39.6 most 46 mean 44.4 now [-259.5,5.1,-195.5]
+F9s 63s at a tree 4 least 1000000000 most 0 mean 0 now [-259.1,5.1,-196.9]
+F9s 63s at a tree 5 least 1000000000 most 0 mean 0 now [-259.1,5.1,-196.9]
+F9s 63s at a tree 6 least 1000000000 most 0 mean 0 now [-259.1,5.1,-196.9]
+F9s 65s SLOW in at a building at 6.6 7.3 {"at":[-266.2,5.3,47.9],"v":[-5.8,4.5,0],"under":5.1,"want":45.5,"swift":54.2,"on":true,"two":false,"hov":false,"climb":0.5,"cap":-64,"rose":1.4,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[1,1,0]]}
+F9s 65s at a building least 7.3 most 46 mean 40.6 now [-269.2,12,67.3]
+F9s 67s at a building least 32.3 most 46 mean 43.6 now [-259.6,9.5,59.2]
+F9s 67s at a building least 1000000000 most 0 mean 0 now [-268.6,8.4,100.7]
+F9s 69s at the house, low least 36.9 most 46 mean 44.2 now [-1.7,6.2,0.7]
+F9s 70s and on least 42.6 most 46 mean 44.8 now [65.1,6.8,-4]
+F9s 71s round and at the roof least 38 most 46 mean 44.9 now [2,9.2,0.9]
+F9s 71s and on least 46 most 46 mean 46 now [-9.8,6.8,-60.2]
+F9s 72s from behind least 33.5 most 46 mean 44.3 now [1.6,5.6,-2.3]
+F9s 73s turned right round least 45.7 most 46 mean 46 now [21.3,8.2,119.2]
+F9s 74s and back least 46 most 46 mean 46 now [54.1,8.2,63.2]
+F9s 78s edge x least 37.9 most 46 mean 44.7 now [559.4,5.4,193]
+F9s 82s edge z least 36.4 most 46 mean 44.5 now [270.2,8.3,662.4]
+F9s 87s edge -x least 37.9 most 46 mean 44.5 now [-549.3,28.5,498.1]
+F9s 91s corner least 37.9 most 46 mean 44.1 now [-530.2,23,-99.4]
+F9s 93s up at the top least 30.4 most 46 mean 41 now [-349.7,126,-115.9]
+F9s 94s straight up least 30.5 most 46 mean 38.2 now [-276.7,127.6,-235.6]
+F9s 96s flat out least 95 most 95 mean 95 now [378.7,125.7,80.1]
+F9s 98s flat out at the house least 92.2 most 95 mean 95 now [0.8,28.1,0.5]
+F9s 99s before it goes least 23.8 most 46 mean 35.8 now [-42.3,17.3,12]
+F9s 99s controller lost 0.4 s 46 least 46 {"at":[-69.9,21.8,35.9],"v":[-34.4,5.1,30.1],"under":17.5,"want":46,"swift":115,"on":true,"two":false,"hov":false,"climb":-1.7,"cap":-185.9,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,1,0],[1,1,0]]}
+F9s 100s going least 46 most 46 mean 46 now [-137.9,39.7,95.1]
+F9s 101s arms out: hover [46,46,37.8,23.4,13.1,5.7,0.5,0] {"at":[-170.6,49.1,123.6],"v":[0,0,0],"under":48.2,"want":0,"swift":115,"on":true,"two":false,"hov":true,"climb":-4.2,"cap":-188.4,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,1,0],[0,1,0]]}
+F9s 102s off again least 38.4 most 46 mean 45.5 now [-95.9,59.5,58.4]
+F9s 105s let go: glides 46 46 35.5 27.1 20.5 15.5 12.1 9.8 8.6 8 8 8 8 8 7.3 5.9 4.8 3.9 3.1 2.5 2 1.7 1.3 down after 11.5 went 103.3 {"at":[-60.5,0,-18.2],"v":[0,0,0],"under":0,"want":0,"swift":26,"on":false,"two":false,"hov":false,"climb":-11.1,"cap":-195.3,"rose":0,"air":"walk","gr":true,"in":false,"sat":false,"G":[[0,1,0],[0,1,0]]}
+F9s 107s both fists at the wall, speed/height every 0.2 s 0/0 6/0 11.7/1.2 17.9/3.7 24.6/7.2 31.7/10.5 39.3/12.7 47.5/14 56.3/14.7 65.7/15 75.8/15.1 86.6/15.2 95/15.2 95/15.3 95/15.3 holes 0 from [2,-10.4] {"at":[-26.5,15.3,142],"v":[-17.3,0,93.4],"under":10.9,"want":95,"swift":115,"on":true,"two":true,"hov":false,"climb":-2.8,"cap":-2.8,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[1,1,0],[1,1,0]]}
+F9s 107s costs, ms [["lead",5942,0.093,14.4,"over 1 ms: 10"],["move",6303,0.236,15.3,"over 1 ms: 33"]]
+F9s 107s IN ALL 188 s flown, slowed 1 times
+F9s 107s no errors
