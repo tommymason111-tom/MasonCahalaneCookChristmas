@@ -1,2 +1,18 @@
 bingovr 13s SAYS sharper: strips could not be checked
 bingovr 25s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":12720}
+bingovr 95s 
+word null
+over ["bingo","bingo"] null
+state play against Clive
+a wrong one false true
+a late one true
+over: won true after 22 calls 66 s; a line at 12 dabs 9 paints 33
+68 Saving grace / 9 Doctor's orders / 43 Down on your knees / 65 Old age pension / 42 Winnie the Pooh / 31 Get up and run / 10 Cock and hen / 17 Dancing queen / 49 PC / 51 Tweak of the thumb / 4 Knock at the door / 61 Baker's bun
+again play 0
+a thousand games: won 623 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingovr 95s errors 0
+bingovr 95s PROBLEMS 1 warning sharper: strips could not be checked
