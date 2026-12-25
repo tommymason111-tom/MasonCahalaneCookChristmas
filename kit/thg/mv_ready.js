@@ -1,6 +1,0 @@
-// mv_ready.js LABEL place : with the game's own pictures going (nothing stepped by the test): are everybody's own tricks got ready once you're in, how long after, and does your button do yours
-const L = require('./jc_lib.js');
-module.exports = async (o) => { const { log, args } = o, [place = 'sandybay'] = args; const pg = await L.open(o, { place, mode: 'roam', me: 'tommy' });
-  const r = await pg.evaluate(async () => { const w = J.w; J.own(false); const t0 = performance.now(); let saw = 0, n = 0; const f = XM.sim; const G = XM.game, at0 = G.time; while (performance.now() - t0 < 170000 && !(XM.antics && XM.antics.ready)) { if (XM.antics && !saw) saw = Math.round(performance.now() - t0); await w(100); }
-    const A = XM.antics, out = { woke: saw, ready: !!(A && A.ready), ms: Math.round(performance.now() - t0), game: [at0, G.time], asked: A && A.asked, ownT: A && A.ownT }; if (!out.ready) return out; const P = XM.player, c = XM.cast.find(q => !q.seated && !q.down) || XM.cast[0], q = c.rag.root; J.own(true); J.by(q.x, q.z + 2, 0); await J.run(1); out.went = A.mineGo(); const t1 = A.L.map(o => o.id); await J.run(6); out.what = t1; out.left = [A.L.length, A.T.length]; return out; });
-  log(JSON.stringify(r)); await pg.close(); };
