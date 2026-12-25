@@ -1,0 +1,3 @@
+w1q 54s vr true
+w1q 54s look {"d":0.34,"turned":0.96,"see":0.9,"vis":true,"open":false,"k":0,"now":"hero","L":["hero"]}
+w1q 64s press no hits

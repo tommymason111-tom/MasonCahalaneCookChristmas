@@ -1,0 +1,20 @@
+ny_fct 55s old programs 156, pictures 346, shapes 429, in the air -
+ny_fct 55s new programs 128, pictures 316, shapes 435, in the air -
+ny_fct 90s step       LIVE    101 draws 182961 tris, js 3.90 ms, chip 157.0 ms  shaders 157
+ny_fct 90s step       day     99 draws 184891 tris, js 3.80 ms, chip 154.5 ms -1.6% shaders 133
+ny_fct 90s step       night   104 draws 187407 tris, js 3.80 ms, chip 4.2 ms -97.3% shaders 133
+ny_fct 91s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+ny_fct 91s PROBLEMS 17 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+   warning things tewkes TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:38673/js/sharper.js?v=af8f9258bd:33:113)
+    at async Module.sharpen (http://localhost:38673/js/things.js?
+   warning sharpen myrtle TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:38673/js/sharper.js?v=af8f9258bd:33:113)
+    at async sharpen (http://localhost:38673/js/famtex.js?v=2ed2
+   warning sharpen michael TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:38673/js/sharper.js?v=af8f9258bd:21:148)
+    at sharpen (http://localhost:38673/
+   warning sharpen karen TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:38673/js/sharper.js?v=af8f9258bd:21:148)
+    at sharpen (http://localhost:38673/js

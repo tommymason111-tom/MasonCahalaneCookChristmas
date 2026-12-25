@@ -1,1 +1,212 @@
 l5 21s SAYS sharper: strips could not be checked
+l5 57s there [ true, 5, 171, 'function' ]
+l5 115s when {"guns":0,"noise":0,"fx":2385,"made":2810,"lying":3090,"keys":3090,"gunsReady":4995,"inBox":4995,"xr":7530,"kit":8047,"cops":15731,"all":16970}
+l5 115s work till the gun was ready {"took":12005,"steps":177,"ms":599,"by":["? s/dream/guns_look.js?v=2d03bcff32:68:165  223.3/1/223.3"
+  "cells beach_shapes.js 27 86.6/32/24.3"
+  "things beach_shapes.js 117 44.7/3/38.1"
+  "further beach_shapes.js 111 44.4/14/13.8"
+  "things beach_shapes.js 116 24.2/6/11.4"
+  "sheet guns_fx.js 11 24.2/15/10.9"
+  "shaders early.js 30 18.7/3/15.8"
+  "? s/dream/guns_look.js?v=2d03bcff32:68:295  16.3/6/12.4"
+  "further beach_shapes.js 110 13.5/14/7.5"
+  "controllers headset_shapes.js 75 13.2/2/8.1"
+  "sandPicture beach_shapes.js 28 9.6/7/2"
+  "visor headset_shapes.js 37 9.1/1/9.1"
+  "Module.beach beach_shapes.js 218 8.7/3/5.2"
+  "things beach_shapes.js 125 8.4/1/8.4"
+  "further beach_shapes.js 112 7.9/1/7.9"
+  "draw guns.js 77 6.6/5/4"
+  "skyPicture beach_shapes.js 34 5.7/15/2.6"
+  "visor headset_shapes.js 49 5.4/1/5.4"
+  "visor headset_shapes.js 38 4.9/1/4.9"
+  "Guns.ready guns.js 68 4.5/1/4.5"
+  "Guns.ready guns.js 70 4/1/4"
+  "bumps beach_shapes.js 25 3.3/32/0.6"
+  "Guns.ready guns.js 69 2.9/6/1.7"
+  "Module.beach beach_shapes.js 219 2.8/1/2.8"
+  "visor headset_shapes.js 55 2.8/1/2.8"
+  "Guns.ready guns.js 83 1.6/1/1.6"]}
+l5 115s ANS {
+  out: [
+    [ 'lid 1', 'gun there', true, 'in hand', 'pistol' ],
+    [ 'wheel', true ],
+    [ 'bang', [Array], 82.9 ],
+    [ 'bang', [Array], 82.9 ],
+    [ 'bang', [Array], 82.9 ]
+  ],
+  gunIn: 4995,
+  gunsReady: 4995,
+  have: true
+}
+l5 115s pictures from the first hand on it till the gun was ready 177
+l5 115s 
+big ones:
+sat in it +118  831k 1.5ms t a note: fridge<a note: fridge<Group<Scene MeshLambertMaterial
+sat in it +121  546k 3.3ms t a note: teddy<a note: teddy<Group<Scene MeshLambertMaterial
+sat in it +1094  258k 5.3ms t Mesh<headset cards<Scene MeshBasicMaterial
+sat in it +2637  640k 0.3ms c -
+sat in it +2820  2560k 0.7ms c -
+sat in it +2957  10240k 8.8ms c -
+sat in it +4436  410k 0.4ms c -
+sat in it +4608  1640k 0.4ms c -
+sat in it +4746  6560k 1.1ms c -
+sat in it +6759  2k 8.4ms t l_handMeshNode<Armature<Scene<Group<Group MeshStandardMaterial
+sat in it +9106  256k 0.6ms t init 
+sat in it +9457  1907k 12.9ms t Mesh<turbo lever<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9470  1296k 8.3ms t sat nav<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9553  344k 0.5ms t Mesh<manual or automatic<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9554  344k 0.3ms t Mesh<manual or automatic<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9555  2811k 3.7ms t how to drive<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9806  1296k 7.7ms t sat nav<Group<car st-2<Scene MeshBasicMaterial
+sat in it +11073  457k 0.1ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +11073  457k 0ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +13069  1024k 6ms t init 
+sat in it +13199  330k 0.6ms t init 
+sat in it +13830  1024k 3.8ms t init 
+sat in it +14288  640k 0.2ms c init 
+sat in it +14430  410k 0.1ms c init 
+sat in it +14804  258k 1.5ms t Mesh<headset cards<Scene MeshBasicMaterial
+sat in it +16176  4096k 12.8ms t init 
+sat in it +16409  313k 0.6ms t init 
+lid 1 +79  320k 0.2ms c -
+lid 1 +79  1280k 0.2ms c -
+lid 1 +196  5120k 1.4ms c -
+lid 1 +236  20480k 19.7ms c -
+lid 1 +556  320k 0.6ms t init 
+lid 1 +694  5635k 7.8ms t init 
+lid 1 +743  884k 1.3ms t init 
+lid 1 +875  820k 0.1ms c -
+take 1 +1  3280k 0.7ms c -
+take 1 +42  13120k 3.1ms c -
+take 1 +261  256k 0ms c -
+take 1 +261  1024k 0.2ms c -
+take 1 +354  4096k 0.9ms c -
+take 1 +802  493k 0.1ms c -
+take 1 +1071  657k 0.1ms c -
+take 1 +1137  2627k 0.4ms c -
+take 1 +1491  286k 0ms c -
+take 1 +1532  1144k 0.3ms c -
+take 1 +2039  457k 0.1ms c -
+take 1 +2113  1828k 0.4ms c -
+take 1 +2891  457k 0.1ms c -
+take 1 +2960  1828k 0.4ms c -
+take 1 +6045  258k 1.7ms t Mesh<headset cards<Scene MeshBasicMaterial
+take 1 +7546  457k 0.1ms c init 
+take 1 +7546  457k 0.1ms c -
+take 1 +7585  1828k 0.4ms c -
+take 1 +7927  457k 0.1ms c init 
+take 1 +7928  457k 0ms c -
+take 1 +7972  1828k 0.4ms c -
+take 1 +8116  914k 0.1ms c -
+take 1 +8157  3650k 0.8ms c -
+take 1 +8465  457k 0.2ms c init 
+take 1 +8465  457k 0.1ms c -
+take 1 +8543  1828k 0.3ms c -
+take 1 +8871  914k 0.1ms c -
+take 1 +8964  457k 0ms c init 
+take 1 +8965  457k 0ms c -
+take 1 +8991  258k 1.3ms t Mesh<headset cards<Scene MeshBasicMaterial
+take 1 +9011  1828k 0.4ms c -
+take 1 +9341  457k 0.1ms c init 
+take 1 +9342  457k 0ms c -
+take 1 +9377  1828k 0.3ms c -
+out of it +122  313k 1.2ms t how to get at your guns<Scene MeshBasicMaterial
+out of it +152  330k 0.5ms t Mesh<car st-2<Scene MeshBasicMaterial
+out of it +1163  640k 0.2ms c -
+out of it +1163  2560k 0.5ms c -
+out of it +1261  10240k 2.1ms c -
+out of it +1720  768k 0.1ms c init 
+out of it +1721  768k 0.2ms c -
+out of it +1845  3072k 0.6ms c -
+out of it +1875  410k 0.1ms c -
+out of it +1875  1640k 0.3ms c -
+out of it +1955  6560k 1.8ms c -
+wheel 1 +241  914k 0.2ms c -
+wheel 1 +721  493k 0.1ms c init 
+wheel 1 +722  493k 0ms c -
+wheel 1 +722  1973k 0.5ms c -
+wheel shut +75  914k 0.2ms c -
+rocket 1 +683  2048k 4ms t -
+rocket 1 +842  2048k 1.2ms t -
+rocket 1 +955  2048k 1.3ms t -
+rocket 1 +1176  2048k 1.2ms t -
+rocket 1 +1282  384k 0.3ms t -
+minigun shot +40  258k 1.4ms t Mesh<headset cards<Scene MeshBasicMaterial
+l5 115s 
+usual 13.4 ms, between 29
+sat in it       262 pics  worst 1625.7 (over usual: 108)  gap 2027  tex 27.38MB most 5.17  shapes 0.00MB most 0.00  sub most 0.83  made 0  first used 0  ask 0.0  sound 483k
+lid 1            24 pics  worst   25.2 (over usual: 1)  gap   87  tex 0.81MB most 0.16  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+take 1          273 pics  worst   37.3 (over usual: 43)  gap   65  tex 8.22MB most 0.29  shapes 0.00MB most 0.00  sub most 0.02  made 0  first used 0  ask 0.0  sound 0k
+shot 1           29 pics  worst   22.1 (over usual: 3)  gap   41  tex 0.82MB most 0.03  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+shot 2           30 pics  worst   26.7 (over usual: 3)  gap   41  tex 0.84MB most 0.03  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+out of it        59 pics  worst   28.8 (over usual: 7)  gap   66  tex 2.01MB most 0.45  shapes 0.00MB most 0.00  sub most 0.20  made 0  first used 0  ask 0.0  sound 0k
+wheel 1          33 pics  worst   30.9 (over usual: 1)  gap   56  tex 0.63MB most 0.02  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+wheel shut       28 pics  worst   21.7 (over usual: 1)  gap   42  tex 0.53MB most 0.02  shapes 0.00MB most 0.00  sub most 0.00  made 0  first used 0  ask 0.0  sound 0k
+wheel 2          51 pics  worst   18.6 (over usual: 0)  gap   40  tex 0.97MB most 0.02  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+rpg out          50 pics  worst   17.3 (over usual: 0)  gap   32  tex 0.55MB most 0.02  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+rocket 1         67 pics  worst   58.5 (over usual: 7)  gap   84  tex 0.65MB most 0.01  shapes 0.00MB most 0.00  sub most 0.02  made 0  first used 0  ask 0.0  sound 0k
+bang 1           53 pics  worst   21.6 (over usual: 2)  gap   40  tex 0.52MB most 0.01  shapes 0.00MB most 0.00  sub most 0.02  made 0  first used 0  ask 0.0  sound 0k
+rocket 2         71 pics  worst   24.6 (over usual: 3)  gap   43  tex 0.69MB most 0.01  shapes 0.00MB most 0.00  sub most 0.03  made 0  first used 0  ask 0.0  sound 0k
+bang 2           57 pics  worst   25.7 (over usual: 3)  gap   50  tex 0.55MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+rocket 3         68 pics  worst   20.3 (over usual: 3)  gap   43  tex 0.66MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+bang 3           54 pics  worst   23.4 (over usual: 3)  gap   42  tex 0.53MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+shotgun out      31 pics  worst   20.2 (over usual: 1)  gap   42  tex 0.30MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+shotgun shot     33 pics  worst   21.1 (over usual: 1)  gap   40  tex 0.32MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+ak out           31 pics  worst   21.6 (over usual: 2)  gap   40  tex 0.30MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+ak shot          51 pics  worst   18.2 (over usual: 0)  gap   34  tex 0.50MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+raygun out       33 pics  worst   25.4 (over usual: 2)  gap   39  tex 0.32MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+raygun shot      37 pics  worst   21.0 (over usual: 1)  gap   35  tex 0.36MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+minigun out      32 pics  worst   21.1 (over usual: 1)  gap   43  tex 0.31MB most 0.01  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+minigun shot     72 pics  worst   17.5 (over usual: 0)  gap   35  tex 0.96MB most 0.27  shapes 0.00MB most 0.00  sub most 0.01  made 0  first used 0  ask 0.0  sound 0k
+end               1 pics  worst   13.5 (over usual: 0)  gap   30  tex 0.01MB most 0.01  shapes 0.00MB most 0.00  sub most 0.00  made 0  first used 0  ask 0.0  sound 0k
+l5 115s all of it pictures handed over: compressedTexSubImage2D 457k x14, compressedTexSubImage2D 116k x14, compressedTexSubImage2D 1828k x7, compressedTexSubImage2D 230k x6, compressedTexSubImage2D 58k x6, texSubImage2D 2048k x5, texSubImage2D 258k x5, 1024x128 2048k x4, compressedTexSubImage2D 914k x4, 160x160 100k x3, 0x8192x6x1 768k x3, compressedTexSubImage2D 40k x3
+l5 115s all of it (1535 pictures, processor slowed 1x)
+   picture: middle 13.4 95th 27.2 99th 61.5 most 1625.7 | over 8 1535 over 11 1224 over 16 412 over 33 50 | 8 more than usual 152
+   with work on the side: middle 16.6 95th 39.1 99th 96.5 most 1911.9 | over 8 1523 over 11 1421 over 16 828 over 33 109 | 8 more than usual 339
+   draws 237 most 711, triangles 834k most 3062k, shapes 504>628, pictures 376>420, programs 173>198, bits of food 37>37 (most 37, moving at once 0), bodies 141>229 contacts most 0, to the chip: pictures 50.0 MB most 5.17, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+l5 115s    SLOW picture 60 at 6996 ms: 1625.7 itself, 1911.9 in all; sat in it +6477; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 1639.9 onDeviceFrame __iwer.js:6134 | 1625.7 (anon) xmas/main.js:225 | 1574.6 WebGLRenderer.render 3:29998 | 1574.6 renderer.render lightvol.js:56 | 1574.6 renderer.render stereo.js:87 | 1574.6 R.render early.js:16 | 1574.6 render look.js:136 | 1557.1 renderObjects 3:30446 | 1557.1 renderScene 3:30298 | 1555.8 renderObject 3:30469 | 1554.6 R.renderBufferDirect :2 | 1547.7 renderer.renderBufferDirect stereo.js:69 | 1547.3 hides occlude.js:168 | 1545.0 WebGLRenderer.renderBufferDirect 3:29609 | 1506.6 setProgram 3:30647 | 1377.5 setValue 3:19350 | 1337.6 setTexture2D 3:24770 | 1336.4 setValueT1 3:18794 | 1333.1 uploadTexture 3:25000 | 1322.6 texSubImage2D 3:23734 | 1318.5 gl.<computed> :3 | 1279.0 chain :2 | 1061.0 get type 3:9208 | 74.3 getProgram 3:30500 | 68.7 cells xmas/extras/beach_shapes.js:27 | 64.1 things xmas/extras/beach_shapes.js:115 | 63.1 further xmas/extras/beach_shapes.js:109 | 43.0 upload 3:19366
+        by itself: 1061.0 get type 3:9208 | 217.9 chain :2 | 66.4 cells xmas/extras/beach_shapes.js:27 | 31.8 getParameters 3:20650 | 28.5 uniform1i :0 | 24.5 gl.<computed> :3 | 17.9 setValueAtTime :0 | 17.6 leaf xmas/dream/leap_shape.js:39 | 17.4 things xmas/extras/beach_shapes.js:115 | 16.4 getProgram 3:30500
+l5 115s    SLOW picture 57 at 5570 ms: 72.8 itself, 317.8 in all; sat in it +5051; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 165.2 rightly sharper.js:48 | 163.4 WebGLRenderer.setRenderTarget 3:31129 | 160.9 setupRenderTarget 3:25966 | 140.7 onDeviceFrame __iwer.js:6134 | 133.6 setupFrameBufferTexture 3:25674 | 132.1 gl.<computed> :3 | 131.9 texImage2D 3:23818 | 130.1 texImage2D :0 | 75.8 (anon) xmas/main.js:225 | 46.0 WebGLRenderer.render 3:29998 | 46.0 renderer.render lightvol.js:56 | 46.0 renderer.render stereo.js:87 | 46.0 R.render early.js:16 | 46.0 render look.js:136 | 30.2 getParameter :0 | 29.4 renderObject 3:30469 | 29.4 renderObjects 3:30446 | 29.4 renderScene 3:30298 | 27.9 update character.js:480 | 25.9 renderer.renderBufferDirect stereo.js:69 | 25.9 R.renderBufferDirect :2 | 25.7 c.update xmas/ouch.js:99 | 25.7 updateCast xmas/main.js:960 | 25.7 hides occlude.js:168 | 23.9 WebGLRenderer.renderBufferDirect 3:29609 | 20.7 setProgram 3:30647 | 14.5 consider character.js:683 | 14.5 steer character.js:681
+        by itself: 130.1 texImage2D :0 | 30.2 getParameter :0 | 14.5 consider character.js:683 | 13.4 createTexture :0 | 10.5 setFromRotationMatrix 3:6967 | 9.9 c.afterUpdate xmas/habits.js:571 | 6.6 upload 3:19366 | 5.7 get activeInputs __iwer.js:10671 | 5.5 traverseVisible 3:7773 | 5.3 lpTick xmas/menu.js:655
+l5 115s    SLOW picture 68 at 9691 ms: 309 itself, 311.9 in all; sat in it +9172; tex 3.39 MB buf 0.00 MB link 0 ask 0 progs 179
+        with what it calls: 303.9 onDeviceFrame __iwer.js:6134 | 303.4 (anon) xmas/main.js:225 | 132.9 update xmas/vrcomfort.js:63 | 132.9 comfortTick xmas/main.js:1237 | 132.2 (anon) xmas/drive.js:129 | 78.2 into xmas/satnav.js:82 | 67.0 draw xmas/satnav.js:164 | 60.3 update xmas/drive.js:185 | 50.9 WebGLRenderer.render 3:29998 | 50.9 renderer.render lightvol.js:56 | 50.9 renderer.render stereo.js:87 | 50.9 R.render early.js:16 | 50.9 render look.js:136 | 45.7 update xmas/crash.js:229 | 39.0 into xmas/wheel.js:51 | 37.9 measureText :0 | 36.0 renderObject 3:30469 | 36.0 renderObjects 3:30446 | 36.0 renderScene 3:30298 | 34.3 WebGLRenderer.renderBufferDirect 3:29609 | 34.3 hides occlude.js:168 | 34.3 renderer.renderBufferDirect stereo.js:69 | 34.3 R.renderBufferDirect :2 | 30.5 setProgram 3:30647 | 30.0 update xmas/crash_over.js:195 | 28.3 update xmas/dream/steal.js:33 | 28.3 update xmas/dream/dream.js:57 | 28.1 ahead xmas/crash_over.js:206
+        by itself: 37.9 measureText :0 | 22.4 texSubImage2D :0 | 18.1 own xmas/dream/steal_park.js:12 | 17.3 ahead xmas/crash_over.js:206 | 14.2 draw xmas/satnav.js:164 | 13.7 LineCurve 3:36812 | 12.3 line xmas/crash_fx.js:31 | 11.0 go xmas/satnav.js:123 | 10.3 (anon) xmas/drive.js:129 | 9.9 strokeText :0
+l5 115s    SLOW picture 58 at 6076 ms: 171.8 itself, 273.3 in all; sat in it +5557; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 199.9 onDeviceFrame __iwer.js:6134 | 168.1 (anon) xmas/main.js:225 | 116.0 WebGLRenderer.render 3:29998 | 116.0 renderer.render lightvol.js:56 | 116.0 renderer.render stereo.js:87 | 116.0 R.render early.js:16 | 116.0 render look.js:136 | 50.5 R.renderBufferDirect :2 | 49.6 WebGLRenderer.renderBufferDirect 3:29609 | 49.6 hides occlude.js:168 | 49.6 renderer.renderBufferDirect stereo.js:69 | 46.5 setProgram 3:30647 | 46.3 renderObject 3:30469 | 46.3 renderObjects 3:30446 | 46.3 renderScene 3:30298 | 45.0 window.REALCAR :3 | 44.4 sim xmas/main.js:418 | 38.3 projectObject 3:30184 | 37.1 update character.js:480 | 35.8 c.update xmas/ouch.js:99 | 35.8 updateCast xmas/main.js:960 | 33.2 update 3:18104 | 33.0 update 3:17640 | 29.7 updateBuffer 3:13732 | 29.7 update 3:13833 | 29.3 getParameter :0 | 29.3 sm.render quality.js:503 | 26.4 w.onmessage xmas/dream/show_music.js:24
+        by itself: 29.3 getParameter :0 | 21.6 customProgramCacheKey 3:9314 | 18.2 w.onmessage xmas/dream/show_music.js:24 | 16.2 bufferSubData :0 | 10.2 bindBuffer :0 | 8.9 bindFramebuffer :0 | 7.7 setValueAtTime :0 | 5.8 update character.js:480 | 5.1 projectObject 3:30184 | 5.0 update gait.js:176
+l5 115s    SLOW picture 59 at 6556 ms: 69 itself, 235.1 in all; sat in it +6037; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 109.7 fetchOne xmas/ouch.js:31 | 109.7 more xmas/ouch.js:38 | 106.2 fetch :0 | 103.8 onDeviceFrame __iwer.js:6134 | 71.1 (anon) xmas/main.js:225 | 57.1 WebGLRenderer.render 3:29998 | 57.1 renderer.render lightvol.js:56 | 57.1 renderer.render stereo.js:87 | 57.1 R.render early.js:16 | 57.1 render look.js:136 | 37.9 renderObjects 3:30446 | 37.9 renderScene 3:30298 | 37.3 R.renderBufferDirect :2 | 35.9 renderObject 3:30469 | 33.0 hides occlude.js:168 | 33.0 renderer.renderBufferDirect stereo.js:69 | 32.2 WebGLRenderer.renderBufferDirect 3:29609 | 20.5 setProgram 3:30647 | 16.0 getParameter :0 | 9.7 getProgram 3:30500 | 9.6 update character.js:480 | 9.5 lpTick xmas/menu.js:655 | 9.3 c.update xmas/ouch.js:99 | 9.3 updateCast xmas/main.js:960 | 8.9 sm.render quality.js:503 | 7.3 sync ragdoll.js:1919 | 6.4 renderObject 3:22640 | 6.4 WebGLShadowMap.render 3:22381
+        by itself: 106.2 fetch :0 | 16.0 getParameter :0 | 5.1 lpTick xmas/menu.js:655 | 5.0 getParameters 3:20650 | 5.0 setValueM3 3:18537 | 4.4 R.renderBufferDirect :2 | 4.1 worker.onmessage farcopy.js:35 | 4.0 getProgramCacheKey 3:20978 | 3.8 onDeviceFrame __iwer.js:6134 | 3.7 s.onended xmas/carols.js:66
+l5 115s    SLOW picture 5 at 552 ms: 157.1 itself, 180 in all; sat in it +33; tex 5.17 MB buf 0.00 MB link 0 ask 0 progs 173
+        with what it calls: 156.3 onDeviceFrame __iwer.js:6134 | 155.6 (anon) xmas/main.js:225 | 124.7 R.render early.js:16 | 124.7 render look.js:136 | 124.3 WebGLRenderer.render 3:29998 | 124.3 renderer.render lightvol.js:56 | 124.3 renderer.render stereo.js:87 | 87.0 renderObject 3:30469 | 87.0 renderObjects 3:30446 | 87.0 renderScene 3:30298 | 72.6 hides occlude.js:168 | 72.6 renderer.renderBufferDirect stereo.js:69 | 72.6 R.renderBufferDirect :2 | 67.6 WebGLRenderer.renderBufferDirect 3:29609 | 44.9 setProgram 3:30647 | 22.3 update 3:17944 | 20.5 sim xmas/main.js:418 | 20.5 window.REALCAR :3 | 19.1 uploadTexture 3:25000 | 18.7 gl.<computed> :3 | 16.8 sm.render quality.js:503 | 14.8 begin farcopy.js:33 | 14.8 step farcopy.js:21 | 14.8 follow blades.js:43 | 14.8 pick greens.js:173 | 14.8 Garden.s.onBeforeRender greens.js:159 | 13.0 one blades.js:41 | 13.0 texSubImage3D 3:23748
+        by itself: 13.0 WebGLRenderer.renderBufferDirect 3:29609 | 9.9 traverseVisible 3:7773 | 9.1 at levels/park_near.js:18 | 8.1 createVertexArray :0 | 7.0 gl.<computed> :3 | 6.6 look levels/park.js:209 | 6.5 texSubImage3D :0 | 6.2 Worker :0 | 6.2 lay occlude.js:117 | 5.6 begin occlude.js:93
+l5 115s    SLOW picture 32 at 3055 ms: 25.6 itself, 161.9 in all; sat in it +2536; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 105.5 onDeviceFrame __iwer.js:6134 | 80.6 getParameter :0 | 39.5 window.REALCAR :3 | 24.9 (anon) xmas/main.js:225 | 21.6 real xmas/dream/steal.js:88 | 18.1 yank xmas/dream/steal.js:105 | 18.1 (anon) :7 | 17.7 forced xmas/dream/steal.js:106 | 17.3 sim xmas/main.js:418 | 16.2 update character.js:480 | 15.1 WebGLRenderer.render 3:29998 | 15.1 renderer.render lightvol.js:56 | 15.1 renderer.render stereo.js:87 | 15.1 R.render early.js:16 | 15.1 render look.js:136 | 12.9 renderer.renderBufferDirect stereo.js:69 | 12.9 R.renderBufferDirect :2 | 12.5 hides occlude.js:168 | 11.7 renderObjects 3:30446 | 11.7 renderScene 3:30298 | 11.4 WebGLRenderer.renderBufferDirect 3:29609 | 11.3 renderObject 3:30469 | 9.6 update xmas/npc.js:128 | 9.6 update xmas/npc.js:186 | 8.9 Stolen xmas/dream/steal_car.js:33 | 8.9 fetch xmas/dream/steal.js:80 | 8.3 Car xmas/drive.js:42 | 8.1 setProgram 3:30647
+        by itself: 80.6 getParameter :0 | 13.2 forced xmas/dream/steal.js:106 | 5.5 afterUpdate squad.js:807 | 4.2 clunk xmas/dream/steal_bits.js:40 | 4.1 measureText :0 | 3.6 (anon) xmas/dream/leap_shape.js:7 | 3.4 (anon) character.js:805 | 2.8 (anon) xmas/dream/dream.js:32 | 2.3 Rig.hemStep rig.js:963 | 2.0 Car xmas/drive.js:42
+l5 115s    SLOW picture 52 at 4884 ms: 56.1 itself, 153 in all; sat in it +4365; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 107.5 onDeviceFrame __iwer.js:6134 | 59.6 getParameter :0 | 48.0 (anon) xmas/main.js:225 | 36.7 WebGLRenderer.render 3:29998 | 36.7 renderer.render lightvol.js:56 | 36.7 renderer.render stereo.js:87 | 36.7 R.render early.js:16 | 36.7 render look.js:136 | 20.0 update character.js:480 | 19.6 WebGLRenderer.renderBufferDirect 3:29609 | 19.6 hides occlude.js:168 | 19.6 renderer.renderBufferDirect stereo.js:69 | 19.6 R.renderBufferDirect :2 | 19.6 renderObject 3:30469 | 19.6 renderObjects 3:30446 | 19.6 renderScene 3:30298 | 17.6 sync ragdoll.js:1919 | 17.1 c.update xmas/ouch.js:99 | 17.1 updateCast xmas/main.js:960 | 13.5 (anon) :0 | 13.0 fetch :0 | 13.0 (anon) line.js:47 | 13.0 now line.js:44 | 13.0 (anon) line.js:50 | 13.0 sim xmas/main.js:418 | 13.0 window.REALCAR :3 | 12.4 F.update motion.js:282 | 12.1 update rig.js:916
+        by itself: 59.6 getParameter :0 | 13.0 fetch :0 | 13.0 (anon) :0 | 7.3 update rig.js:916 | 5.3 setup 3:15263 | 5.0 begin occlude.js:93 | 5.0 seqWithValue 3:19384 | 4.9 (anon) quality.js:461 | 4.5 AudioBuffer :0 | 4.4 (anon) rig.js:981
+l5 115s    SLOW picture 6 at 770 ms: 80.7 itself, 113.9 in all; sat in it +251; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 173
+        with what it calls: 90.9 onDeviceFrame __iwer.js:6134 | 77.9 (anon) xmas/main.js:225 | 46.8 WebGLRenderer.render 3:29998 | 46.8 renderer.render lightvol.js:56 | 46.8 renderer.render stereo.js:87 | 46.8 R.render early.js:16 | 46.8 render look.js:136 | 25.6 renderObjects 3:30446 | 25.6 renderScene 3:30298 | 25.3 renderObject 3:30469 | 24.0 update character.js:480 | 23.1 sim xmas/main.js:418 | 23.1 window.REALCAR :3 | 22.1 c.update xmas/ouch.js:99 | 22.1 updateCast xmas/main.js:960 | 21.6 R.renderBufferDirect :2 | 20.7 hides occlude.js:168 | 20.7 renderer.renderBufferDirect stereo.js:69 | 19.9 WebGLRenderer.renderBufferDirect 3:29609 | 13.4 setProgram 3:30647 | 11.5 sync ragdoll.js:1919 | 10.7 XRView __iwer.js:3215 | 10.7 getViewerPose __iwer.js:4024 | 9.1 onFoot xmas/dream/steal.js:49 | 9.1 update xmas/dream/steal.js:33 | 9.1 update xmas/dream/dream.js:57 | 9.0 setValue 3:19350 | 8.6 measureText :0
+        by itself: 10.7 XRView __iwer.js:3215 | 8.6 measureText :0 | 7.8 (anon) perf.js:228 | 4.8 texParameteri :0 | 4.4 multiplyMatrices 3:6301 | 4.4 lay occlude.js:117 | 3.6 qspring motion.js:43 | 3.1 room.update levels/sandybay_garden.js:121 | 3.1 lookAbout xmas/teddy.js:334 | 3.0 projectObject 3:30184
+l5 115s    SLOW picture 47 at 4268 ms: 87.1 itself, 109.7 in all; sat in it +3749; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 108.1 onDeviceFrame __iwer.js:6134 | 100.2 (anon) xmas/main.js:225 | 79.3 WebGLRenderer.render 3:29998 | 79.3 renderer.render lightvol.js:56 | 79.3 renderer.render stereo.js:87 | 79.3 R.render early.js:16 | 79.3 render look.js:136 | 64.2 R.renderBufferDirect :2 | 63.6 renderObject 3:30469 | 63.6 renderObjects 3:30446 | 63.6 renderScene 3:30298 | 63.4 renderer.renderBufferDirect stereo.js:69 | 59.4 hides occlude.js:168 | 58.2 WebGLRenderer.renderBufferDirect 3:29609 | 28.3 setProgram 3:30647 | 22.7 uniformMatrix4fv :0 | 19.7 upload 3:19366 | 15.7 updateWorldMatrix 3:7851 | 15.7 getWorldDirection 3:12600 | 15.7 update player.js:277 | 14.3 look stereo.js:30 | 14.3 f stereo.js:41 | 13.9 setValueM4Array 3:18977 | 12.1 setup 3:15263 | 9.2 setValueM4 3:18564 | 7.9 getParameter :0 | 7.6 render 3:17791 | 7.0 uniform3f :0
+        by itself: 22.7 uniformMatrix4fv :0 | 15.7 updateWorldMatrix 3:7851 | 7.9 getParameter :0 | 7.0 uniform3f :0 | 4.6 getBindingState 3:15320 | 4.2 bindVertexArray :0 | 4.0 get 3:21275 | 3.9 projectObject 3:30184 | 3.3 getProgram 3:30500 | 3.3 setup 3:15263
+l5 115s    SLOW picture 23 at 2255 ms: 81.5 itself, 108.5 in all; sat in it +1736; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 88.2 onDeviceFrame __iwer.js:6134 | 81.7 (anon) xmas/main.js:225 | 42.1 WebGLRenderer.render 3:29998 | 42.1 renderer.render lightvol.js:56 | 42.1 renderer.render stereo.js:87 | 42.1 R.render early.js:16 | 42.1 render look.js:136 | 29.6 update character.js:480 | 27.1 renderObject 3:30469 | 27.1 renderObjects 3:30446 | 27.1 renderScene 3:30298 | 26.8 updateCast xmas/main.js:960 | 26.5 R.renderBufferDirect :2 | 26.2 c.update xmas/ouch.js:99 | 25.2 hides occlude.js:168 | 25.2 renderer.renderBufferDirect stereo.js:69 | 24.7 WebGLRenderer.renderBufferDirect 3:29609 | 20.3 sim xmas/main.js:418 | 20.3 window.REALCAR :3 | 14.2 sync ragdoll.js:1919 | 11.8 setProgram 3:30647 | 8.1 update player.js:277 | 7.9 update xmas/details.js:149 | 7.5 update xmas/reach.js:188 | 7.5 F.update motion.js:282 | 7.3 outOf xmas/clearof.js:12 | 7.3 (anon) xmas/details_more3.js:119 | 7.0 projectObject 3:30184
+        by itself: 6.9 subVectors 3:4136 | 6.5 getParameter :0 | 6.0 carAt xmas/clearof.js:5 | 5.4 WebGLRenderer.renderBufferDirect 3:29609 | 3.7 update gait.js:176 | 3.5 setFromAxisAngle 3:3563 | 3.2 projectObject 3:30184 | 2.9 setFromRotationMatrix 3:6967 | 2.8 setValueM4 3:18564 | 2.7 update xmas/music_follow.js:16
+l5 115s    SLOW picture 18 at 1814 ms: 80.2 itself, 105.4 in all; sat in it +1295; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 173
+        with what it calls: 82.0 onDeviceFrame __iwer.js:6134 | 81.7 (anon) xmas/main.js:225 | 68.3 WebGLRenderer.render 3:29998 | 68.3 renderer.render lightvol.js:56 | 68.3 renderer.render stereo.js:87 | 68.3 R.render early.js:16 | 68.3 render look.js:136 | 51.1 renderObjects 3:30446 | 51.1 renderScene 3:30298 | 45.9 renderObject 3:30469 | 39.5 hides occlude.js:168 | 39.5 renderer.renderBufferDirect stereo.js:69 | 39.5 R.renderBufferDirect :2 | 35.5 WebGLRenderer.renderBufferDirect 3:29609 | 29.5 setProgram 3:30647 | 20.8 sim xmas/main.js:418 | 20.8 window.REALCAR :3 | 20.7 update character.js:480 | 15.7 c.update xmas/ouch.js:99 | 15.7 updateCast xmas/main.js:960 | 10.9 upload 3:19366 | 10.4 setValue 3:19350 | 8.2 ground greens_sandybay.js:66 | 8.2 one blades.js:41 | 8.2 follow blades.js:43 | 8.2 pick greens.js:173 | 8.2 Garden.s.onBeforeRender greens.js:159 | 7.8 height levels/park.js:275
+        by itself: 7.2 uniformMatrix4fv :0 | 5.4 height levels/park.js:275 | 5.2 renderObjects 3:30446 | 4.3 projectObject 3:30184 | 3.7 useProgram :0 | 3.5 soft xmas/traffic_look.js:108 | 2.9 texSubImage2D 3:23734 | 2.8 updateMatrix 3:7803 | 2.7 updateMatrixWorld 3:7811 | 2.5 setProgram 3:30647
+l5 115s    SLOW picture 56 at 5429 ms: 41.8 itself, 101.1 in all; sat in it +4910; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 43.7 onDeviceFrame __iwer.js:6134 | 42.1 (anon) xmas/main.js:225 | 30.2 sim xmas/main.js:418 | 30.2 window.REALCAR :3 | 25.5 WebGLRenderer.render 3:29998 | 25.5 renderer.render lightvol.js:56 | 25.5 renderer.render stereo.js:87 | 25.5 R.render early.js:16 | 25.5 render look.js:136 | 20.1 renderObject 3:30469 | 20.1 renderObjects 3:30446 | 20.1 renderScene 3:30298 | 19.8 R.renderBufferDirect :2 | 19.5 update character.js:480 | 18.8 hides occlude.js:168 | 18.8 renderer.renderBufferDirect stereo.js:69 | 17.1 WebGLRenderer.renderBufferDirect 3:29609 | 16.2 c.update xmas/ouch.js:99 | 16.2 updateCast xmas/main.js:960 | 14.2 setProgram 3:30647 | 14.1 w.onmessage xmas/dream/show_music.js:24 | 13.0 got xmas/dream/show_music.js:22 | 12.6 update xmas/details_fx.js:53 | 12.6 update xmas/details.js:149 | 10.7 sync ragdoll.js:1919 | 10.6 AudioBuffer :0 | 9.7 F.update motion.js:282 | 9.4 update rig.js:916
+        by itself: 12.6 update xmas/details_fx.js:53 | 10.6 AudioBuffer :0 | 6.5 copy 3:4066 | 5.3 refreshUniformsCommon 3:28060 | 5.2 palm xmas/extras/beach_shapes.js:61 | 4.3 update lightfeet.js:19 | 4.1 c.update xmas/ouch.js:99 | 3.8 (anon) pace.js:24 | 3.8 out character.js:112 | 2.6 step pace.js:34
+l5 115s    SLOW picture 35 at 3357 ms: 42.3 itself, 98.3 in all; sat in it +2838; tex 0.11 MB buf 0.00 MB link 0 ask 0 progs 174
+        with what it calls: 76.0 onDeviceFrame __iwer.js:6134 | 41.6 (anon) xmas/main.js:225 | 34.4 getParameter :0 | 28.9 WebGLRenderer.render 3:29998 | 28.9 renderer.render lightvol.js:56 | 28.9 renderer.render stereo.js:87 | 28.9 R.render early.js:16 | 28.9 render look.js:136 | 20.4 renderObjects 3:30446 | 20.4 renderScene 3:30298 | 19.8 renderObject 3:30469 | 18.5 renderer.renderBufferDirect stereo.js:69 | 18.5 R.renderBufferDirect :2 | 18.5 update character.js:480 | 18.1 hides occlude.js:168 | 17.8 WebGLRenderer.renderBufferDirect 3:29609 | 17.3 c.update xmas/ouch.js:99 | 17.3 updateCast xmas/main.js:960 | 12.6 sim xmas/main.js:418 | 12.6 window.REALCAR :3 | 12.5 sync ragdoll.js:1919 | 9.9 setProgram 3:30647 | 9.8 gl.<computed> :3 | 9.5 sharper sharper.js:20 | 8.9 compressedTexSubImage2D :0 | 8.9 gl.<computed> chipload.js:19 | 6.5 (anon) ragdoll.js:1942 | 5.2 look stereo.js:30
+        by itself: 34.4 getParameter :0 | 8.9 compressedTexSubImage2D :0 | 3.7 update xmas/extras/extras.js:52 | 3.5 setFromAxisAngle 3:3563 | 3.4 uniformMatrix4fv :0 | 2.6 pose xmas/habits.js:639 | 2.5 updateMatrixWorld 3:7811 | 2.2 multiplyMatrices 3:6301 | 1.7 withEye stereo.js:29 | 1.6 getParameters 3:20650
+l5 115s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
