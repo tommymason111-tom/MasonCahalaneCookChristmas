@@ -1,5 +1,0 @@
-ro_b 19s NOT 2.5 m/s Geoff: not hit, car went 3.2 m; worst 22 ms; said ["Barry! Are you all right?"]
-ro_b 19s ok 9 m/s Geoff: hit at 8.0/4.3, 1.0 m up, 10.4 m along, deepest in the car 0.00, up again after 5.9 s, car went 12.1 m; worst 17 ms; said ["Are you going to the shop?","up"]
-ro_b 19s ok 25 m/s Barry: hit at 16.1/5.9, 1.8 m up, 37.8 m along, deepest in the car 0.00, up again after 6.9 s, car went 49.3 m; worst 27 ms; said ["I was mid-STEP!","up"]
-ro_b 19s PROBLEMS 2 warning sharper: strips could not be checked
-   1 wrong
