@@ -1,2 +1,181 @@
 b5_ig 11s SAYS sharper: strips could not be checked
 b5_ig 33s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+b5_ig 38s road {"on":["hettie idle 1.0 4.0m","maureen walk 1.0 41.8m","barry idle 1.0 4.2m","geoff walk 1.0 5.1m","len idle 1.0 32.0m","ivy idle 1.0 18.6m"],"club":"away"}
+b5_ig 46s road BEFORE: nothing going on pictures handed over: 
+b5_ig 46s road BEFORE: nothing going on (293 pictures, processor slowed 1x)
+   picture: middle 8 95th 12.7 99th 18.2 most 23.5 | over 8 146 over 11 33 over 16 5 over 33 0 | 8 more than usual 5
+   draws 292 most 292, triangles 1397k most 1397k, shapes 466>467, pictures 303>303, programs 160>160, bits of food 37>37 (most 37, moving at once 0), bodies 251>251 contacts most 0, to the chip: pictures 32.9 MB most 0.12, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+b5_ig 46s road BEFORE: nothing going on PROCESSOR TIME (290 pictures; thread clock true)
+   picture: middle 9.3 95th 12.8 99th 17.3 most 28.5 | over 8 267 over 11 41 over 16 3 over 33 0 | 8 more than usual 3
+   and side work: middle 9.3 95th 12.8 99th 17.3 most 28.6 | over 8 269 over 11 41 over 16 3 over 33 0 | 8 more than usual 3
+   every piece of work: middle 8.8 95th 12.2 99th 15.7 most 28.5 | over 8 268 over 11 42 over 16 3 over 33 0 | 8 more than usual 3
+   garbage: 4 stops over 1 ms, most 2.8, 0 a picture
+   longest: 28.5  | 19.3  | 17.3  | 15.7  | 15.4  | 14  | 13.6  | 13.3  | 13.2  | 13 
+b5_ig 48s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 49s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.launch (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:118:469)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:558)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dr
+b5_ig 49s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:128:523)
+    at Neighbours.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:189:371)
+    at Object.frame (http://localhost:44741/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:44741/js/xmas/main.js?v=00686094
+b5_ig 51s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:128:605)
+    at Neighbours.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:189:371)
+    at Object.frame (http://localhost:44741/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:44741/js/xmas/main.js?v=00686094
+b5_ig 51s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 51s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 51s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.launch (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:118:469)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:558)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dr
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:128:523)
+    at Neighbours.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:189:371)
+    at Object.frame (http://localhost:44741/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:44741/js/xmas/main.js?v=00686094
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.launch (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:118:469)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:558)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dr
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.launch (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:118:469)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:558)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dr
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:128:523)
+    at Neighbours.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:189:371)
+    at Object.frame (http://localhost:44741/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:44741/js/xmas/main.js?v=00686094
+b5_ig 52s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 53s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dre
+b5_ig 53s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:128:523)
+    at Neighbours.update (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:189:371)
+    at Object.frame (http://localhost:44741/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:44741/js/xmas/main.js?v=00686094
+b5_ig 53s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:44741/js/xmas/ouch.js:18:240)
+    at Local.launch (http://localhost:44741/js/xmas/npc.js?v=be4e253f42:118:469)
+    at Folk.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:28:558)
+    at Object.hit (http://localhost:44741/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:44741/js/xmas/dr
+b5_ig 63s road first go ["pistol: down at once 1","ak: down at once 5","rpg: down at once 1"]
+b5_ig 63s ROAD FIRST GO pictures handed over: texSubImage2D 1152k x3, texSubImage2D 4096k x3, compressedTexSubImage2D 457k x2, compressedTexSubImage2D 116k x2, compressedTexSubImage2D 657k x1, compressedTexSubImage2D 166k x1, compressedTexSubImage2D 42k x1, texSubImage2D 1024k x1, texSubImage2D 64k x1
+b5_ig 63s ROAD FIRST GO (445 pictures, processor slowed 1x)
+   picture: middle 18 95th 35.8 99th 51.4 most 89.9 | over 8 428 over 11 401 over 16 255 over 33 33 | 8 more than usual 82
+   draws 430 most 438, triangles 2139k most 2230k, shapes 467>517, pictures 303>317, programs 160>161, bits of food 37>37 (most 37, moving at once 0), bodies 251>251 contacts most 31, to the chip: pictures 68.9 MB most 12.70, shapes 0.0 MB most 0.00, asked the chip about programs most 32.8 ms
+b5_ig 63s ROAD FIRST GO PROCESSOR TIME (445 pictures; thread clock true)
+   picture: middle 14 95th 22.5 99th 28.1 most 34.3 | over 8 423 over 11 394 over 16 148 over 33 1 | 8 more than usual 12
+   and side work: middle 14.1 95th 22.7 99th 28.5 most 34.5 | over 8 424 over 11 395 over 16 150 over 33 1 | 8 more than usual 12
+   every piece of work: middle 11.8 95th 20.9 99th 27.8 most 34.3 | over 8 423 over 11 394 over 16 148 over 33 1 | 8 more than usual 12
+   garbage: 15 stops over 1 ms, most 3.8, 0.1 a picture
+   longest: 34.3 ak shot 1 at geoff 2.7m +1894 | 31.1 take out pistol +4 | 30.3 ak shot 1 at geoff 2.7m +1983 | 28.3 rpg shot 2 at len 31.9m +1954 | 28.1 rpg shot 2 at len 31.9m +2001 | 28 rpg shot 2 at len 31.9m +2054 | 28 ak shot 1 at geoff 2.7m +1744 | 27.8 rpg shot 2 at len 31.9m +1843 | 27.2 rpg shot 1 at len 31.9m +1 | 26.3 ak shot 1 at geoff 2.7m +2539
+b5_ig 63s road first go by shot: take out pistol: mid 18.6 most 89.9 | pistol shot 1: mid 14.7 most 28.9 | pistol shot 2: mid 15.7 most 47 | take out ak: mid 14 most 36.8 | ak shot 1: mid 18 most 76.2 | take out rpg: mid 24.1 most 33.2 | rpg shot 1: mid 23.6 most 51.6 | rpg shot 2: mid 16.3 most 42.4
+b5_ig 63s PROBLEMS 24 warning sharper: strips could not be checked
+   error frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:44741/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:44741/js/character.js?v=e938254ef

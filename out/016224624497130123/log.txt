@@ -1,7 +1,0 @@
-l2_road_pistol 16s SAYS sharper: strips could not be checked
-l2_road_pistol 37s guns {"have":[],"npc":true,"phase":"stolen"}
-l2_road_pistol 37s FAILED page.evaluate: TypeError: Cannot set properties of undefined (setting 'z')
-    at GN.goto (eval at evaluate (:311:30), <anonymous>:5:67)
-    at eval (eval at evaluate (:311:30), <anonymous>:3:108)
-    at async <anonymous>:337:30
-l2_road_pistol 37s PROBLEMS 1 warning sharper: strips could not be checked
