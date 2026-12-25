@@ -1,0 +1,1 @@
+fz_2 20s console sharper: strips could not be checked
