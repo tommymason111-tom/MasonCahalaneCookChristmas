@@ -1,0 +1,11 @@
+pl_a4_t_0_go 30s RESULT v1 tewkes 0 Mbps go: ready 6876 in 9672 all 9835 | MB down by ready 41.6 by in 41.7 files 257 total 177.7 | busy 3966 worst 1297 after ready worst 112
+pl_a4_t_0_go 30s  marks menu-done 1226 | models-in 1233 | level 1651 | atlas 3096 | spawns 3610 | photos 3736 | warmup 4024 | warm-tex 4779 | warm-refl 5865 | warm-geo 5865 | warm-frame 6720 | ready 6866 | family 7036 | in-lisa 7036 | in-joan 7593 | in-tommy 7960 | in-karen 8279 | in-paul 8528 | in-michael 8793 | in-sophie 9039 | in-jimmy 9381 | photos-late 9665
+pl_a4_t_0_go 30s  long 1602+1297 3096+391 3769+341 4779+633 5848+292
+pl_a4_t_0_go 30s  gpu {"shaders":141,"texs":257,"geos":459,"heap":236,"peak":0,"now":0}
+pl_a4_t_0_go 30s  asked for before ready: ready 11: 12.3; things 6: 11.5; family 16: 10.7; js 211: 2.4; surfaces 2: 2.3; teddy 2: 1.2; hands 2: 0.9; photos 3: 0.3; faces 1: 0.1; other 2: 0.0; voices 1: 0.0
+pl_a4_t_0_go 39s RESULT v2 tewkes 0 Mbps go: ready 3658 in 5602 all 5840 | MB down by ready 0.0 by in 0.0 files 2 total 0.0 | busy 2133 worst 966 after ready worst 83
+pl_a4_t_0_go 39s  marks menu-done 422 | models-in 427 | level 867 | atlas 1979 | spawns 2311 | photos 2366 | warmup 2595 | warm-tex 2894 | warm-refl 3024 | warm-geo 3024 | warm-frame 3502 | ready 3587 | family 3631 | in-lisa 3632 | in-joan 3928 | in-tommy 4227 | in-karen 4418 | in-paul 4655 | in-michael 4884 | in-sophie 5065 | in-jimmy 5310 | photos-late 5546
+pl_a4_t_0_go 39s  long 837+966 1979+281 2436+229 3111+188
+pl_a4_t_0_go 39s  gpu {"shaders":91,"texs":216,"geos":384,"heap":223,"peak":0,"now":0}
+pl_a4_t_0_go 39s  asked for before ready: other 1: 0.0; voices 1: 0.0
+pl_a4_t_0_go 40s PROBLEMS 1 warning sharper: strips could not be checked
