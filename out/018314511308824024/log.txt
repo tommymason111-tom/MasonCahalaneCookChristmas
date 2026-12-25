@@ -1,1 +1,8 @@
 PV 22s console sharper: strips could not be checked
+PV 39s up {"state":"here","ms":19542,"worst":36,"over40":0}
+PV 40s 1there {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[],"racks":[true,true,false,true,true,true],"handles":"30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,104,104,104,104,104,104,104"}
+PV 58s 2glass {"live":1,"held":"bar_w36","tilt":0,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[]}
+PV 59s 3under {"live":1,"held":"bar_w36","tilt":0,"w":1,"tap":"cider","beer":0,"foam":0,"full":1,"over":0,"card":"Tilt the glass, and pull the handle","pull":"","done":[]}
+PV 61s 4tilt {"live":1,"held":"bar_w36","tilt":44,"w":1,"tap":"cider","beer":0,"foam":0,"full":1,"over":0,"card":"Pull the handle towards you","pull":"","done":[]}
+PV 63s 5hand {"live":1,"held":"bar_w36","tilt":44,"w":1,"tap":"cider","beer":0,"foam":0,"full":1,"over":0,"card":"Pull the handle towards you","pull":"","done":[],"own":true,"lit":null}
+PV 65s 6pull {"live":1,"held":"bar_w36","tilt":44,"w":1,"tap":"cider","beer":0.3,"foam":0.01,"full":1,"over":0,"card":"That's it. Keep pulling...","pull":"cider 1.00","done":[],"hold":true}
