@@ -1,0 +1,9 @@
+F1t 54s paul aimed at paul on the line true took true
+F1t 69s  swung: off their feet grabbed line 4.2 m off, fastest 16.5
+F1t 69s  let go: speed 13.6 state ko hand 0.8 meant 13.8
+F1t 75s  landed 20.2 m off, went up to 5.8 now at -6.9 1.2 11.4 floor 0.0 state recover
+F1t 85s  up again walk anim after 9.0 at 9.0 12.0 was at 9.0 12.0 waiting to go home 0 said: Put me DOWN! I'm a big man! / KAAAAREN— / Landed on my wallet. Lucky. There's nothing in it.
+F1t 85s joan aimed at joan on the line true took true
+F1t 89s  swung: off their feet idle line 4.8 m off, fastest 2.0
+F1t 89s  let go: speed 0.1 state idle hand 0.8 meant 13.8
+F1t 92s  landed 1.7 m off, went up to 1.1 now at 18.1 1.1 10.6 floor 0.0 state walk
