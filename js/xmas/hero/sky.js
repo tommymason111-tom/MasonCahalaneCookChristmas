@@ -14,12 +14,12 @@ let CUR = null; onLeave(() => { if (CUR) { CUR.dispose(); CUR = null; } });
 export class Sky {
   static async of(H) { if (!CUR || CUR.H !== H) { if (CUR) CUR.dispose(); CUR = new Sky(H); } const S = CUR; if (!S.ok) await (S.coming || (S.coming = S.load().finally(() => { S.coming = null; }))); return S; }      // (asked for twice at once: once)
   constructor(H) { this.H = H; this.g = H.g; this.snd = new SkySound(); this.arms = new Arms(H); this.kit = new Kit(H, this); this.targets = null; this.t = 0; this.B = new Beams(H.g.scene); this.rush = new Rush(this.B.all); this.hits = null; this.hit = { d: 0, p: V(), n: V(0, 1, 0), what: '', who: null, item: null, it: null, foe: null, far: false }; this.hot = new Map(); this.hopT = new Map(); this.toast = []; this.shake = 0; this.dead = false; this.ok = false; this.on = false; }
-  async load() { const on = () => !this.dead, K = this.g.room.park; if (K && K.buildings) K.buildings().catch(() => {});      /* (he'll be over the clubhouse in seconds: it can't wait its turn) */ await early(this.B.all, this.B.pics, on); if (this.dead) return; this.ok = true; }
+  async load() { const on = () => !this.dead; await early(this.B.all, this.B.pics, on); if (this.dead) return; this.ok = true; }
   rest() { return this.rested || (this.rested = this.more(() => !this.dead)); }
   // (he can be up and away by now. What there is to aim at, and what's out there to be hit, come after)
   async more(on) { await picture(); if (!on()) return; try { await this.kit.load(); if (this.on && on()) this.kit.on(); } catch (e) { console.warn('hero, something to aim at', e); } if (this.dead) return; if (this.g.room.park && !this.hits) try { const m = await import('../dream/guns_hits.js'); if (!this.dead) { const o = this.H.o; this.hits = new m.Hits({ g: this.g, o: { driving: o.driving }, guns: null, cops: null }); } } catch (e) { console.warn('hero, what is out there', e); } }
   dispose() { this.dead = true; this.arms.off(); this.kit.dispose(); this.snd.off(); this.rush.dispose(); this.B.dispose(); this.untoast(); this.hits = null; }
-  start() { this.on = true; this.arms.on(); this.kit.on(); }
+  start() { const K = this.g.room.park; if (K && K.buildings) K.buildings().catch(() => {});      /* (he'll be over the clubhouse in seconds: it can't wait its turn) */ this.on = true; this.arms.on(); this.kit.on(); }
   stop() { this.on = false; this.arms.off(); this.kit.off(); this.snd.off(); this.rush.stop(); this.B.clear(); this.untoast(); this.hot.clear(); this.hopT.clear(); }
   update(dt) { this.t += dt; this.arms.shut(); this.B.update(dt); this.kit.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H && !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))) this.sort(p); }
   // (the park's own triangles, sorted a bit at a time while there's a suit on, so a beam ends on what you can see. As often as every other picture's spare time: guns_true.js says how much)
