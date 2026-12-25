@@ -1,2 +1,15 @@
 Jgout 9s SAYS sharper: strips could not be checked
 Jgout 22s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":14493}
+Jgout 36s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+Jgout 42s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.4","norman stood 4.1,1,11.8"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+Jgout 58s 
+people ["olive","marge","clive","cyril","queenie"]
+foods ["mincepie","beer","mincepie","beer"]
+loose ["a cushion","a cushion","the carriage clock","a little snowman"]
+chairs 6 bits 9
+trials 60 {"people":[300,0],"chairs":[30,0],"food":[88,0],"loose":[240,0]}
+Jgout 58s errors 0
+Jgout 58s PROBLEMS 1 warning sharper: strips could not be checked
