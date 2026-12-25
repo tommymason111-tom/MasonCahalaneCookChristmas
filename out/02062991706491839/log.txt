@@ -5,3 +5,5 @@ cbP2 107s food {"what":"turkeyleg","before":{"full":false,"state":"sitCheer","do
 cbP2 110s bang {"ducked":27,"still":0,"away":["cb_babs laugh"]}
 cbP2 118s walk {"n":934,"mid":6.1,"p99":14.2,"worst":17,"nan":0,"fulls":3,"people":[],"lost":[]}
 cbP2 118s again {"crowds":0,"tex":408,"geo":517,"bodies":97}
+cbP2 140s in again {"on":true,"secs":18.7,"state":"on","sorry":0,"near":true,"tex":435,"geo":517,"progs":206,"bodies":229}
+cbP2 140s no errors
