@@ -1,0 +1,7 @@
+b15.3 20s in {"little":[true,0,101,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":149}
+b15.3 41s h club draws 214 triangles 745720 mid 214,745720 {"walls":627,"near":48,"from":35,"asked":117,"hid":17,"ready":true}
+b15.3 41s v club draws 102 triangles 289384 
+b15.3 53s h prom draws 180 triangles 497385 mid 180,497385 {"walls":627,"near":48,"from":35,"asked":104,"hid":17,"ready":true}
+b15.3 53s v prom draws 92 triangles 229029 
+b15.3 54s memory {"geometries":494,"textures":350}
+b15.3 54s PROBLEMS 1 warning sharper: strips could not be checked
