@@ -122,12 +122,13 @@ function treeLights(D) {
         if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) { const c = new THREE.Color(); o.getColorAt(i, c); bulbs.push({ m: o, i, c, y: V.y, a: Math.atan2(V.z - T.z, V.x - T.x) }); } } }
     const g = o.geometry; if (o.isMesh && g && g.isInstancedBufferGeometry && g.attributes.iPos && g.attributes.iColor && o.material.uniforms && o.material.uniforms.uFlat && o.material.uniforms.uFlat.value === 0) { o.updateWorldMatrix(true, false);
       const P = g.attributes.iPos, C = g.attributes.iColor;
-      for (let i = 0; i < g.instanceCount; i++) { V.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) halos.push({ g, i, c: [C.getX(i), C.getY(i), C.getZ(i)], y: V.y }); } }
+      for (let i = 0; i < g.instanceCount; i++) { if (g.attributes.iTo && g.attributes.iTo.getW(i) !== 1) continue; V.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) halos.push({ g, i, c: [C.getX(i), C.getY(i), C.getZ(i)], y: V.y }); } }
   });
   if (bulbs.length < 10) return 'no bulbs found on the tree';
   bulbs.sort((a, b) => a.y - b.y); const y0 = bulbs[0].y, y1 = bulbs[bulbs.length - 1].y;
   bulbs.forEach((b, k) => { b.k = k; b.u = (b.y - y0) / Math.max(0.1, y1 - y0); b.ph = Math.random() * TAU; b.half = k % 2; });
   let mode = D.place === 'tewkes' ? 1 : 0, ledT = 0; const meshes = new Set(bulbs.map(b => b.m)), hg = new Set(halos.map(h => h.g));
+  const spans = [...hg].map(g => { const I = halos.filter(h => h.g === g).map(h => h.i), a = Math.min(...I); return { a: g.attributes.iColor, r: {}, s: a * 3, n: (Math.max(...I) - a + 1) * 3 }; });      // (only the tree's own are sent to the chip again, not every light in the house)
   const bright = (b, t) => {
     switch (MODES[mode]) {
       case 'STEADY': return 1;
@@ -147,7 +148,7 @@ function treeLights(D) {
     for (const m of meshes) m.instanceColor.needsUpdate = true;
     const avg = sum / bulbs.length;
     for (const h of halos) h.g.attributes.iColor.setXYZ(h.i, h.c[0] * avg, h.c[1] * avg, h.c[2] * avg);
-    for (const g of hg) g.attributes.iColor.needsUpdate = true;
+    for (const q of spans) { q.r.start = q.s; q.r.count = q.n; if (!q.a.updateRanges.includes(q.r)) q.a.updateRanges.push(q.r); q.a.needsUpdate = true; }
     D.treeGlow = avg;
   };
   // (Tewkes twinkles its whole house of fairy lights itself: the tree's are left to us)
