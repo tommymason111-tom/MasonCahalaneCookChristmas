@@ -1,6 +1,0 @@
-fo_give 24s up {"state":"here","ms":10360,"worst":16.8,"over40":0}
-fo_give 25s pointed {"ok":true,"L":[{"d":0.95,"i":3,"hot":3,"seen":true,"ng":true,"got":"pinacolada","want":"pinacolada","held":[null,null]},{"d":1.4,"i":9,"hot":9,"seen":true,"ng":true,"got":"hotchocolate","want":"hotchocolate","held":[null,null]}]}
-fo_give 134s given {"made":false,"at":"Push the scoop into the ice"}
-fo_give 136s cold {"open":true,"held":true,"ro":null,"drunk":true,"wait":23,"queued":[],"ok":true}
-fo_give 136s PROBLEMS 2 warning sharper: strips could not be checked
-   given
