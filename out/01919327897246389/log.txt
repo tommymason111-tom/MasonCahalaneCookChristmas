@@ -1,1 +1,10 @@
 lt_tewkes_glow_4 0s python there after 0 s, cores 4
+lt_tewkes_glow_4 296s [   1.7] thin 61453 milky 5
+[   1.7] house 406327
+[   1.7] lit by ['glow'] 105
+[ 155.9] flat things lit (908, 2048, 3)
+[ 295.3] air lit 207329
+lt_tewkes_glow_4 296s back glow_4_air.npz 2805313
+lt_tewkes_glow_4 296s back glow_4_flat.npz 2305227
+lt_tewkes_glow_4 296s done in 296 s
+lt_tewkes_glow_4 296s no errors
