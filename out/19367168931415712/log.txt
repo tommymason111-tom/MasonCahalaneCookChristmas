@@ -4,3 +4,7 @@ dl3 92s front perdot 5.367 small 178 ms 356 draws 739802 triangles; without the 
 dl3 106s fronte perdot 6.074 small 153 ms 357 draws 748658 triangles; without the shadow picture 357 748658
 dl3 119s garden perdot 6.727 small 110 ms 163 draws 439833 triangles; without the shadow picture 163 439833
 dl3 134s gardenh perdot 6.276 small 176 ms 344 draws 692196 triangles; without the shadow picture 344 692196
+dl3 149s win perdot 8.303 small 133 ms 172 draws 462601 triangles; without the shadow picture 172 462601
+dl3 161s up perdot 5.292 small 89 ms 135 draws 223192 triangles; without the shadow picture 135 223192
+dl3 171s along perdot 4.893 small 73 ms 134 draws 216799 triangles; without the shadow picture 134 216799
+dl3 171s PROBLEMS 1 warning sharper: strips could not be checked
