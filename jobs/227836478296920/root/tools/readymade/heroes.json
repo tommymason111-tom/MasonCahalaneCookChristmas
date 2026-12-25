@@ -1,0 +1,58 @@
+{
+ "what": "the heroes' shelves: SuperJim's hands, SpiderJim's cords and hook and glue, JimCrawler's smoke and hat, Jimtry's flowers, the things to aim at, the trunk, and the little pictures of their moves",
+ "make": "node tools/suits/shelf.mjs LIBS",
+ "files": [
+  "assets/suits/mighty.shelf",
+  "assets/suits/tinsel.shelf",
+  "assets/suits/snow.shelf",
+  "assets/suits/sunny.shelf",
+  "assets/suits/sky.shelf",
+  "assets/suits/trunk.shelf"
+ ],
+ "from": [
+  "tools/suits/shelf.mjs",
+  "js/xmas/hero/shelf.js",
+  "js/xmas/hero/suit_work.js",
+  "js/xmas/hero/tinsel_look.js",
+  "js/xmas/hero/tinsel_stick.js",
+  "js/xmas/hero/tinsel_more.js",
+  "js/xmas/hero/snow_look.js",
+  "js/xmas/hero/snow_hat.js",
+  "js/xmas/hero/sunny_things.js",
+  "js/xmas/hero/kit.js",
+  "js/xmas/hero/beams.js",
+  "js/xmas/hero/wardrobe.js",
+  "js/xmas/hero/movepics.js",
+  "js/xmas/hero/badges.js",
+  "js/xmas/hero/card.js",
+  "assets/hands/*.glb"
+ ],
+ "made": {
+  "assets/suits/mighty.shelf": "04f7c887d2",
+  "assets/suits/tinsel.shelf": "bccd6aacad",
+  "assets/suits/snow.shelf": "954af237af",
+  "assets/suits/sunny.shelf": "7a642c61b6",
+  "assets/suits/sky.shelf": "87c9df0261",
+  "assets/suits/trunk.shelf": "2ad8063d16"
+ },
+ "was": {
+  "tools/suits/shelf.mjs": "86ae6ce2a2",
+  "js/xmas/hero/shelf.js": "c2cf0240d3",
+  "js/xmas/hero/suit_work.js": "928b823379",
+  "js/xmas/hero/tinsel_look.js": "21430eae44",
+  "js/xmas/hero/tinsel_stick.js": "7938471b8d",
+  "js/xmas/hero/tinsel_more.js": "02e2eb7525",
+  "js/xmas/hero/snow_look.js": "8bb28501c2",
+  "js/xmas/hero/snow_hat.js": "300a3da60e",
+  "js/xmas/hero/sunny_things.js": "38c2bee28f",
+  "js/xmas/hero/kit.js": "b83bbc9ffd",
+  "js/xmas/hero/beams.js": "63ccd43ebc",
+  "js/xmas/hero/wardrobe.js": "14d92cd6f6",
+  "js/xmas/hero/movepics.js": "cd1845d1e2",
+  "js/xmas/hero/badges.js": "0e858d474e",
+  "js/xmas/hero/card.js": "6a40dc32ba",
+  "assets/hands/left.glb": "17e4ba2414",
+  "assets/hands/right.glb": "3a4e8fbe83"
+ },
+ "same": "kit.js: only the balloons' own material; every shape and picture on the shelves is made as it was"
+}
