@@ -1,0 +1,3 @@
+Brss 35s first load: most 1225 MB at 9.7s (page 531, gpu 500, net 69, browser 108); page alone most 571, gpu 500; at the end 1225 (page 531)
+Brss 35s first play: most 2936 MB at 28.4s (page 701, gpu 1908, net 79, browser 234); page alone most 822, gpu 1908; at the end 2935 (page 701)
+Brss 35s ready 9837 all in 10217
