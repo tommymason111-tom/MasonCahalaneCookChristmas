@@ -1,8 +1,0 @@
-shareiphone 10s pairs hettie+queenie ivy+olive len+clive harold+cyril marge+pearl norman+reg
-shareiphone 13s {"id":"hettie then queenie","when":"at once","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-shareiphone 17s {"id":"ivy then olive","when":"half way","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-shareiphone 20s {"id":"len then clive","when":"just before","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-shareiphone 25s {"id":"harold then cyril","when":"at once","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-shareiphone 28s {"id":"marge then pearl","when":"half way","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-shareiphone 32s {"id":"norman then reg","when":"just before","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-shareiphone 32s PROBLEMS 2 warning sharper: strips could not be checked
