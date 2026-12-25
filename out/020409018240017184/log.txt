@@ -1,2 +1,4 @@
 fFsandybay 15s OLD SAYS sharper: strips could not be checked
 fFsandybay 35s OLD the picture it's known in: 33.5 ms, of which putting things on it 11.7; the 60 before the house was sorted: middle 11.1; 0 pictures getting it ready, middle 0.0 worst 0.0; things on the floor 15, sunk in it 0
+fFsandybay 64s NEW the picture it's known in: 15.1 ms, of which putting things on it 1.0; the 60 before the house was sorted: middle 13.5; 15 pictures getting it ready, middle 15.7 worst 20.7; things on the floor 15, sunk in it 0
+fFsandybay 64s PROBLEMS 1 warning sharper: strips could not be checked
