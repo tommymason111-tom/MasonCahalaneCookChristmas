@@ -63,7 +63,7 @@ import { inStrips, picInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
-import { step, still, whenStill, another, feed, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, slowly, still, whenStill, another, feed, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
@@ -263,7 +263,8 @@ FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // (HIGH / ULTRA: softer edges, seventeen filtered samples spread over a few texels of the sun's shadow map)
   if (quality.softShadows() && room.sun && room.sun.shadow) { renderer.shadowMap.type = THREE.PCFShadowMap; room.sun.shadow.radius = 2.4; } }
-let eve = null; try { eve = room.evening = new Evening({ scene, room, camera, renderer, elsewhere: () => !!(game.extras && game.extras.away && game.extras.away.on) }); } catch (e) { console.warn('the evening', e); }
+let eve = null; try { eve = room.evening = new Evening({ scene, room, camera, renderer, slow: true, elsewhere: () => !!(game.extras && game.extras.away && game.extras.away.on) }); } catch (e) { console.warn('the evening', e); }
+if (eve) try { await slowly(eve.more); } catch (e) { console.warn('the evening', e); eve = room.evening = null; }
 quality.attach({ renderer, scene, camera, room });
 // (what a shader calls its things: the first draw asks, and waits for the answer. Asked here once it's built, a couple of thousandths of a second's worth at a time. True: there's more to ask, or one not built yet)
 const asked = new WeakSet(), names = () => { let left = false; const t0 = performance.now(); for (const p of renderer.info.programs) if (p.program && !asked.has(p)) { if (!p.isReady()) { left = true; continue; } if (performance.now() - t0 > 2) return true; asked.add(p); p.getUniforms(); p.getAttributes(); } return left; };
@@ -293,7 +294,7 @@ try { player.headBob = localStorage.getItem('xm_headbob') !== '0'; } catch (e) {
 const items = new ItemManager(scene, room); items.halos.visible = false; items.updateHalos = () => {};      // (NO GLOW ROUND THE FOOD, in any game: the owner's rule. Only the one thing you're after is lit: what Nan wants, feednan.js Glow)
 { const before = scene.onBeforeRender; scene.onBeforeRender = function (r, sc, cam, ...a) { if (before) before.call(this, r, sc, cam, ...a); try { items.syncDraw(cam); } catch (e) {} }; }
 player.items = items;
-const physics = createPhysics(room);
+await step(); const physics = createPhysics(room, true); await slowly(physics.fill);
 player.setPhysics(physics);
 player.room = room;
 if (room.far) { camera.far = room.far; camera.updateProjectionMatrix(); }      // (Sandy Bay's seen right across)
@@ -324,13 +325,13 @@ const cast = []; player.cast = cast;
 const gameStub = { running: true };
 const spots0 = (room.tommySpots || []).slice(), inside = room.indoors && room.nav ? room.nav.sampleSpots(240).filter(s => room.indoors(s.x, s.y)) : [];
 // (every clear place to stand in the house, about a metre apart: the few above run out before all eight are in, and two of them stood in one spot)
-const roomy = (() => { const n = room.nav, out = []; if (!n || !n.free || !room.indoors) return out; const X = n.nx, F = n.free, wide = [], snug = [];
+const roomy = await slowly((function* () { const n = room.nav, out = []; if (!n || !n.free || !room.indoors) return out; const X = n.nx, F = n.free, wide = [], snug = [];
   const clear = (k, r) => { const i = k % X, j = Math.floor(k / X); if (i < r || j < r || i >= X - r || j >= n.nz - r) return false; for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (!F[k + b * X + a]) return false; return true; };
-  for (let k = 0; k < F.length; k++) { if (!F[k]) continue; const c = n.center(k); if (room.indoors(c.x, c.y) && clear(k, 1)) (clear(k, 2) ? wide : snug).push(k); }
+  for (let k = 0; k < F.length; k++) { if (!(k & 4095)) yield; if (!F[k]) continue; const c = n.center(k); if (room.indoors(c.x, c.y) && clear(k, 1)) (clear(k, 2) ? wide : snug).push(k); }
   // (a snugger place only counts if you can walk to it from an open one)
   const got = new Uint8Array(F.length), Q = wide.slice(); for (const k of Q) got[k] = 1; for (let q = 0; q < Q.length && Q.length < 20000; q++) for (const m of [Q[q] - 1, Q[q] + 1, Q[q] - X, Q[q] + X]) if (F[m] && !got[m]) { got[m] = 1; Q.push(m); }
-  for (const L of [wide, snug.filter(k => got[k])]) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } for (const k of L) { const p = n.center(k); if (out.length < 40 && out.every(o => o.distanceTo(p) > 0.9)) out.push(p.clone()); } }
-  return out; })();
+  for (const L of [wide, snug.filter(k => got[k])]) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } for (const k of L) { const p = n.center(k); if (out.length < 40 && out.every(o => o.distanceTo(p) > 0.9)) out.push(p.clone()); } yield; }
+  return out; })());
 const spots = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).sort(() => Math.random() - 0.5);      // (everyone starts in the house: it's cold out)
 lp(66); await breath();      // (the house is built)
 // GET IN SOONER: you're let into the house as soon as it's built and you're in it. The family come in once you're there, one

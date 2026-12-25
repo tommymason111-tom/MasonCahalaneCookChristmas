@@ -19,7 +19,7 @@ export function forget(world) {
   const np = world.narrowphase; for (const list of [np.contactPointPool, np.frictionEquationPool, world.contacts, world.frictionEquations]) for (const e of list) { e.bi = e.bj = null; e.si = e.sj = null; }
   world.contacts.length = world.frictionEquations.length = 0; world.addBodyEvent.body = world.removeBodyEvent.body = null;
 }
-export function createPhysics(room) {
+export function createPhysics(room, slow = false) {      // (slow: what's solid in the house isn't in yet: it's put in a bit at a time by whoever asked (.fill, pace.js slowly()), behind the headset's hallway)
   const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.81, 0) });
   world.broadphase = new CANNON.SAPBroadphase(world);
   // Only test pairs where something can actually be pushed. cannon-es skips static-with-static, but a character being
@@ -72,15 +72,15 @@ export function createPhysics(room) {
   addStatic(new CANNON.Plane(), B.x1, 0, 0, q(0, 1, 0, -Math.PI / 2));
 
   // furniture: solid blocks + the surfaces food can sit on
-  for (const b of room.blockers) {
-    if (b.car) continue;      // (a car's real shape is in the colliders)
+  const fill = (function* () { let n = 0; for (const b of room.blockers.slice()) {
+    if (b.car) continue; if (!(++n & 31)) yield;      // (a car's real shape is in the colliders)
     const h = b.y1 ?? 0.5;
     addStatic(new CANNON.Box(new CANNON.Vec3((b.x1 - b.x0) / 2, h / 2, (b.z1 - b.z0) / 2)), (b.x0 + b.x1) / 2, h / 2, (b.z0 + b.z1) / 2, null, true);
   }
-  for (const c of room.colliders) {
+  for (const c of room.colliders.slice()) { if (!(++n & 31)) yield;
     addStatic(new CANNON.Box(new CANNON.Vec3((c.max.x - c.min.x) / 2, (c.max.y - c.min.y) / 2, (c.max.z - c.min.z) / 2)),
       (c.min.x + c.max.x) / 2, (c.min.y + c.max.y) / 2, (c.min.z + c.max.z) / 2, null, true);
-  }
+  } })(); if (!slow) for (const _ of fill);
 
   let acc = 0;
   const STEP = 1 / 90;
@@ -114,7 +114,7 @@ export function createPhysics(room) {
   // (y0: how far off the floor it starts, for what's left over a hole in a wall: hero/smash.js)
   const addBox = (x0, x1, z0, z1, h = 0.5, y0 = 0) => addStatic(new CANNON.Box(new CANNON.Vec3((x1 - x0) / 2, (h - y0) / 2, (z1 - z0) / 2)), (x0 + x1) / 2, (h + y0) / 2, (z0 + z1) / 2, null, true);
   return {
-    world, removeBox, addBox,
+    world, removeBox, addBox, fill,
     step(dt, even = false) {
       if ((refreshT -= dt) <= 0) { refreshT = 0.15; refresh(); }
       let n = 0;

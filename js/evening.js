@@ -8,7 +8,7 @@
 //   tick(dt)                         every picture you're playing      funny(k, f)   the dream has the light for a bit: k how far gone it is, f how much it flickers (dream/show_dusk.js)
 //   MOONS, CLEAR                     which way the moon is at each house, and the three clear patches of sky that are kept for the family's own stars (xmas/stars.js)
 import * as THREE from 'three'; import { DAY, mixed, tick as clock, dream } from './daylight.js'; import { PIC } from './skypic.js'; import { postOn } from './quality.js'; import { fetch } from './line.js';
-import { NIGHT } from './nightly.js'; import { LampsOn } from './lampson.js'; import { NightRooms } from './nightrooms.js'; import { step } from './pace.js';
+import { NIGHT } from './nightly.js'; import { LampsOn } from './lampson.js'; import { NightRooms } from './nightrooms.js'; import { step, straight } from './pace.js';
 
 const unit = (x, y, z) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; };
 export const MOONS = { tewkes: unit(-0.62, 0.40, -0.68), sandybay: unit(0.56, 0.41, -0.80) };
@@ -87,7 +87,7 @@ function lights(place, off) {      // (the same stars every night, thinned out w
 const _c = new THREE.Color(), _e = new Float32Array(LOOKS.tewkes[0].length), _s = {};
 const setTo = (c, a, i) => c.setRGB(a[i], a[i + 1], a[i + 2], THREE.LinearSRGBColorSpace), ONE = [1, 1, 1], to = (a, b, k) => a + (b - a) * k;
 export class Evening {
-  constructor({ scene, room, camera = null, renderer = null, elsewhere = () => false }) {
+  constructor({ scene, room, camera = null, renderer = null, elsewhere = () => false, slow = false }) {
     this.room = room; this.camera = camera; this.elsewhere = elsewhere; const place = this.place = room.placeId === 'sandybay' ? 'sandybay' : 'tewkes', bay = place === 'sandybay', K = this.K = room.skyRefs, M = MOONS[place], rig = K.sky.parent; this.L = LOOKS[place]; this.seen = -1; this.t = 0; this.hut = 0; this.F = null; this.off = [];
     const none = new THREE.DataTexture(new Uint8Array(4), 1, 1); none.needsUpdate = true; this.none = none; const flat = Math.hypot(M[0], M[2]); this.way = [M[0] / flat, 0, M[2] / flat]; const c3 = () => ({ value: new THREE.Color() });
     this.tC = { value: none }; const U = this.U = { tC: this.tC, uK: { value: 0 }, uA: { value: 1 }, uThin: { value: 0 }, uOpen: { value: 0 }, uClear: { value: CLEAR[place].map(v => new THREE.Vector3(...v)) }, uBright: { value: postOn() ? 0.9 : 1 }, uD: c3(), uTint: { value: new THREE.Color(1, 1, 1) }, uG: { value: new THREE.Vector4() }, uZ: c3(), uM: c3(), uH: c3(), uB: c3(), uL: c3(), uSd: { value: new THREE.Vector3(...this.way) } };
@@ -102,9 +102,13 @@ export class Evening {
     // the light itself: what it all is in the daytime
     const col = (c) => c && { c, was: c.clone() }; this.sun = col(room.sun && room.sun.color); const h = bay && scene.getObjectByName('the sky, out of doors'); this.shade = h ? [col(h.color), col(h.groundColor)] : null; this.fog = scene.fog && col(scene.fog.color); this.back = scene.background && scene.background.isColor ? col(scene.background) : null;
     import('./xmas/stars.js').then(({ Stars }) => { if (this.dead) return; this.stars = new Stars(rig, { place, spots: CLEAR[place], field: 0, pace: step }); this.seen = -1; }).catch(() => {});      // (the family's own)
-    try { this.lamps = new LampsOn({ scene, room }); } catch (e) { console.warn('the lamps', e); }
-    if (renderer) this.rooms = new NightRooms(renderer, place);      // (and the daylight goes out of the rooms)
-    this.apply();
+    this.more = this.rest(scene, room, renderer, place); if (!slow) straight(this.more);
+  }
+  // (what takes longest: the lamps, and how much of their light falls where. slow: main.js gets on with it a bit at a time, or it stopped the headset's hallway for a tenth of a second)
+  *rest(scene, room, renderer, place) {
+    yield; try { this.lamps = new LampsOn({ scene, room }); yield; if (this.lamps.rest) yield* this.lamps.rest; } catch (e) { console.warn('the lamps', e); }
+    yield; if (renderer) this.rooms = new NightRooms(renderer, place);      // (and the daylight goes out of the rooms)
+    yield; this.apply();
   }
   async fetchClouds() { try { const b = await createImageBitmap(await (await fetch(CLOUDS)).blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); if (this.dead) { b.close(); return; } const t = new THREE.Texture(b); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; t.onUpdate = () => { b.close(); t.onUpdate = null; }; this.own = this.tC.value = t; } catch (e) { console.warn('the clouds, for the evening', e); } }
   tick(dt, driving) { clock(dt); if (this.rooms) this.rooms.tick(dt, Math.min(1, DAY.night / 0.72)); if (this.lamps) this.lamps.tick(dt, driving); const O = this.O; this.t += dt; O.uT.value = this.t % 1000; if (this.stars) this.stars.update(dt, this.camera);
