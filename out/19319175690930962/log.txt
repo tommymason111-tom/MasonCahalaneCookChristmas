@@ -1,0 +1,13 @@
+oe0 48s    0 Mesh||ShaderMaterial|-100 1 960
+oe0 48s    26 park: blue1 near||park|0 0.437 4995
+oe0 48s    10 park ground||park|0 0.184 3558
+oe0 48s    104 Mesh||MeshBasicMaterial|-98 0.091 992
+oe0 48s    4 park: trees||park: trees|0 0.049 1024
+oe0 48s    27 park: blue2 near||park|0 0.033 4658
+oe0 48s    29 park: yellow2 mid||park|0 0.021 857
+oe0 48s    15 park ground||park|0 0.016 5236
+oe0 48s    28 park: yellow1 mid||park|0 0.012 801
+oe0 48s    14 park ground||park|0 0.007 5524
+oe0 48s    25 park: red2 mid||park|0 0.007 640
+oe0 48s    16 park ground||park|0 0.002 6030
+oe0 48s OV hedgenear draws 113 tris 298064 over 1.864 top 31 calls 113 0 0.431 0.397 0.111 0.042 0.01 0.003 0.001 0 0 0 0.003

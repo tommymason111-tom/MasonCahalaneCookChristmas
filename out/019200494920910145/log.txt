@@ -1,7 +1,0 @@
-Mrss 34s first load: most 1276 MB at 8.5s (page 563, gpu 522, net 72, browser 105); page alone most 625, gpu 522; at the end 1276 (page 563)
-Mrss 34s first play: most 3091 MB at 25.3s (page 770, gpu 1986, net 79, browser 243); page alone most 862, gpu 1986; at the end 3076 (page 755)
-Mrss 34s ready 8578 all in 8912
-Mrss 69s second load: most 1496 MB at 3.1s (page 1004, gpu 129, net 89, browser 260); page alone most 1004, gpu 512; at the end 1391 (page 676)
-Mrss 69s second play: most 3108 MB at 21.8s (page 842, gpu 1941, net 79, browser 232); page alone most 858, gpu 1941; at the end 3077 (page 820)
-Mrss 69s ready 6180 all in 6507
-Mrss 69s PROBLEMS 1 warning sharper: strips could not be checked
