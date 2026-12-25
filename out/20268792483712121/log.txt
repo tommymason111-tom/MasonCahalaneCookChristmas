@@ -1,0 +1,3 @@
+y_joan 64s tin [[0.4,"throw",0.4,"idle","",0,0,""],[0.9,"throw",0.9,"idle","",0,0,"l:sweet l:sweet2"],[1.5,"throw",1.5,"ko","",0,0,"l:sweet l:sweet2 l:sweet3 l:sweet l:sweet2 l:sweet3 l:sweet"],[2.2,"throw",2.2,"ko","",0,0,"l:sweet l:sweet2 l:sweet3 l:sweet l:sweet2 l:sweet3 l:sweet "],[3.2,"throw",3.2,"recover","",0,0,"l:sweet l:sweet2 l:sweet3 l:sweet l:sweet2 l:sweet3 l:sweet "]]
+y_joan 64s tin {"took":3.5,"left":[0,0],"shown":0,"after":[["tommy","idle",true,"none",false,false]]}
+y_joan 64s no errors
