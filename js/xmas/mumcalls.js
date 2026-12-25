@@ -95,7 +95,7 @@ export class MumCalls {
     const nav = g.room.nav, p = c.rag.root, h = g.player.head, T = g.life.talks, F = (x, z) => (g.room.floorAt ? g.room.floorAt(x, z) || 0 : 0), stuck = !T.clearOfDoors(p.x, p.z) || (nav && !nav.roomy(p.x, p.z)) || near; this.walkT = rnd(3.2, 6.5);
     if (!stuck && Math.random() < 0.3) { this.yaw += rnd(-0.9, 0.9); c.lookOverride = rnd(-0.4, 0.4); return; } if (!nav) return;      // (only a turn on the spot)
     for (let i = 0; i < 12; i++) {
-      const a = c.rag.yaw + (stuck ? rnd(-3.14, 3.14) : rnd(-1.9, 1.9)), d = stuck ? rnd(0.8, 2.6) : rnd(0.7, 1.7), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d, n = nav.idx(x, z); if (n < 0 || !nav.free[n] || !nav.roomy(x, z) || !T.clearOfDoors(x, z) || !g.life.allowed(x, z) || Math.abs(F(x, z) - F(p.x, p.z)) > 0.03) continue;
+      const a = c.rag.yaw + (stuck ? rnd(-3.14, 3.14) : rnd(-1.9, 1.9)), d = stuck ? rnd(0.8, 2.6) : rnd(0.7, 1.7), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d, n = nav.idx(x, z); if (n < 0 || !nav.free[n] || !nav.roomy(x, z) || !T.clearOfDoors(x, z) || (!g.life.allowed(x, z) && g.life.allowed(p.x, p.z)) || Math.abs(F(x, z) - F(p.x, p.z)) > 0.03) continue;
       const dx = x - p.x, dz = z - p.z, u = clamp(((h.x - p.x) * dx + (h.z - p.z) * dz) / (dx * dx + dz * dz), 0, 1), was = Math.hypot(h.x - p.x, h.z - p.z), off = Math.hypot(h.x - p.x - dx * u, h.z - p.z - dz * u); if (off < Math.min(1.05, was - 0.02) || Math.hypot(h.x - x, h.z - z) < 1.15) continue;
       if (!nav.clear(_2a.set(p.x, p.z), _2b.set(x, z)) || g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75)) continue; c.goTo(x, z, 0.62); return; } }
 
@@ -128,7 +128,7 @@ export class MumCalls {
     const sd = this.sd, g = G[sd], H = r.height, k = H / 1.68, ax = r.handAxes['lArm' + sd], M = this.M, S = this.S[i], e = _e.copy(eye(r)); let part = 'pelvis';
     if (i === 0) { _c.set(g * (M.hip + 0.004), H * 0.485, 0.05 * k); _u.set(-g * 0.1, -0.9, 0.42); _n.set(-g, 0.05, 0.12); S.pole.set(g * 0.55, -0.25, -0.8); }
     else if (i === 1) { part = 'chest'; _c.set(g * 0.075 * k, H * 0.735, Math.max(M.front, 0.08) + 0.2 * k); _u.set(-g * 0.12, 0.74, 0.62); _n.set(0, e.y, e.z).sub(_c); S.pole.set(g * 0.72, -0.75, -0.15); }
-    else { part = 'head'; _u.set(g * 0.1, 0.7, -0.68).normalize(); _n.set(-g * 0.95, -0.02, -0.3); _c.set(g * (headWide(r, sd) + 0.012), e.y - 0.012 * k, e.z - 0.098 * k).addScaledVector(_u, -0.05); S.pole.set(g * 0.62, -0.78, 0.28); }
+    else { part = 'head'; _u.set(g * 0.1, 0.7, -0.68).normalize(); _n.set(-g * 0.95, -0.02, -0.3); _c.set(g * (headWide(r, sd) + 0.012), e.y - 0.012 * k, e.z - 0.098 * k).addScaledVector(_u, -0.05); S.pole.set(g * 0.4, -1, 0.2); }
     // (square to each other; then the hand round it, its fingers up the back)
     _u.normalize(); _n.addScaledVector(_u, -_n.dot(_u)).normalize(); const s = this.sg(ax); _w.crossVectors(_n, _u).multiplyScalar(s); _a.copy(_u).multiplyScalar(CT).addScaledVector(_w, -ST); _t.copy(_w).multiplyScalar(CT).addScaledVector(_u, ST);
     const o = partAt(r, part, _p, _Q); S.at.copy(_c).addScaledVector(_a, -(0.042 * k + 0.05 * ax.wrist.distanceTo(ax.knuckle))).addScaledVector(_n, -0.006 * k).sub(o).applyQuaternion(_Q).add(_p);
@@ -139,7 +139,7 @@ export class MumCalls {
   arm(dt) {
     const c = this.m, r = c && c.rag, T = this.at.T; if (!r) return; if (r.mode !== 'anim' || c.down || !this.M || this.warm < 4 || (this.w <= 0 && this.wTo <= 0)) { if (r.armLate === this.late && !(this.k && this.k !== 'cut')) r.armLate = null; T.near = false; return; }
     const g = G[this.sd], w = ease(this.w), p = this.p, look = w * (p < 1 ? 0.55 + 0.45 * ease(p) : 1 - ease(p - 1)), ear = p > 1 ? w * ease(p - 1) : 0, nod = this.nodT > 0 && this.nodT < 1.1 ? Math.sin(Math.PI * this.nodT / 1.1) * Math.max(0, Math.sin(this.nodT * 11.4)) * 0.13 : 0;
-    r.pose.head.multiply(_q.setFromAxisAngle(Y, g * 0.16 * look)).multiply(_q.setFromAxisAngle(X, 0.4 * look * (this.k === 'cut' ? 0 : 1) + (0.04 + nod) * ear)).multiply(_q.setFromAxisAngle(Z, -g * 0.13 * ear));
+    r.pose.head.multiply(_q.setFromAxisAngle(Y, g * 0.16 * look)).multiply(_q.setFromAxisAngle(X, 0.46 * look * (this.k === 'cut' ? 0 : 1) + (0.04 + nod) * ear)).multiply(_q.setFromAxisAngle(Z, -g * 0.13 * ear));
     const i = p < 1 ? 0 : 1, u = ease(clamp(p - i, 0, 1)), A = this.put(r, i), B = u > 0 ? this.put(r, i + 1) : A;
     T.at.copy(A.at); _q.copy(A.q); T.pole.copy(A.pole); if (B !== A) { T.at.lerp(B.at, u); _q.slerp(B.q, u); T.pole.lerp(B.pole, u); const out = Math.sin(Math.PI * u) * 0.05, sy = Math.sin(r.yaw), cy = Math.cos(r.yaw); T.at.x += (sy + cy * g * 0.7) * out; T.at.z += (cy - sy * g * 0.7) * out; }      // (out round the front of him, not through his jumper or his chin)
     T.along.copy(X).applyQuaternion(_q); T.thumb.copy(Y).applyQuaternion(_q); T.w = w; this.short_ = handTo(c, this.sd, T); fingersTo(r, this.sd, this.at.F, dt, 9); }
