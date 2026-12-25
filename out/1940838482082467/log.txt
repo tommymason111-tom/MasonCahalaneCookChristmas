@@ -1,0 +1,6 @@
+flp 33s {"q":"medium","build":"medium","doors":["the bathroom door","the spare room door","Grandad's office door","the en-suite door","the box room door","the garden room door (left)","the garden room door (right)","Grandad's door","the sideboard","a sideboard drawer","a cupboard","the oven","the microwave","the fridge","a drawer","Nan's wardrobe","the cupboard over the bed","a wardrobe","the wardrobe","the bathroom cabinet","the washing machine","the tumble dryer","the oak cupboard","the drinks fridge","Grandad's toolbox","Grandad's shed"]}
+flp 41s lamp draws 158 triangles 541340 
+flp 42s lamp2 draws 155 triangles 503524 
+flp 45s lamp3 draws 216 triangles 633265 
+flp 45s memory {"geometries":457,"textures":349}
+flp 45s PROBLEMS 1 warning sharper: strips could not be checked

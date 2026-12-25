@@ -1,4 +1,0 @@
-sn_b.1 14s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":false,"sky":false,"bad":[],"programs":157}
-sn_b.1 25s v next draws 129 triangles 302393 
-sn_b.1 25s memory {"geometries":462,"textures":337}
-sn_b.1 25s PROBLEMS 1 warning sharper: strips could not be checked
