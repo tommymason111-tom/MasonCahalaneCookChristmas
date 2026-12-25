@@ -2,7 +2,7 @@
 //   choir = new Choir()     choir.sing(name, { x, y, z })  a verse of one of the music box's old carols (carols.js), in four parts; gives how many seconds it'll be.  choir.on   choir.stop()
 //   buzz = new Buzz()       buzz.at(x, y, z, k)  the drone, there; k how hard it's working (0: off).    buzz.stop()
 // A singer is a buzz put through the shape of a mouth saying "ah" (three notes' worth of resonance), with a wobble; two of them not quite together to each part. Good enough to know the tune by. Just.
-import { fxBus } from '../audio.js';
+import { fxBus } from '../../audio.js';
 import { carol } from './../carols.js';
 const hz = (m) => 440 * Math.pow(2, (m - 69) / 12), put = (p, x, y, z) => { if (p.positionX) { p.positionX.value = x; p.positionY.value = y; p.positionZ.value = z; } else p.setPosition(x, y, z); };
 const pan = (c, x, y, z, ref, roll) => { const p = c.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = ref; p.rolloffFactor = roll; p.maxDistance = 90; put(p, x, y, z); return p; };
