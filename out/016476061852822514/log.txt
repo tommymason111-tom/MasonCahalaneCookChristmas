@@ -1,1 +1,28 @@
 tap_btn 19s in {"at":[1.47,0.64,-2.82],"phone":[-3.13,0.5275,-3.38]}
+tap_btn 24s case tapped {"x":215,"y":360,"over":"CANVAS"}
+tap_btn 25s went [true,"there",32]
+tap_btn 29s walk 2.78
+tap_btn 29s home tapped {"x":215,"y":363,"over":"CANVAS"}
+tap_btn 30s back [true,"there","1217.05",false]
+tap_btn 31s to phone FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'x')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:264)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+tap_btn 31s phone tapped {"x":-678,"y":159,"over":null}
+tap_btn 31s got [null,"EAT",0,0,0,"none"]
+tap_btn 32s SELFIE tapped {"x":0,"y":0}
+tap_btn 32s come FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:118)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+tap_btn 33s snap ["off",0,false]
+tap_btn 34s selfie again [null,"off"]
+tap_btn 35s restart in selfie {"before":{"away":true,"selfie":"off","case":"there"},"ms":29,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+tap_btn 35s beach again true
+tap_btn 36s restart at beach {"before":{"away":true,"selfie":"off","case":"there"},"ms":5,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+tap_btn 36s mid fade [false,true,"going"]
+tap_btn 37s restart mid fade {"before":{"away":false,"selfie":"off","case":"going"},"ms":2,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+tap_btn 42s closing {"on":true,"after":false,"dark":null,"mine":null,"loose":false,"tap":"(ray, reach = 3) => { if (this.can() && "}
+tap_btn 42s PROBLEMS 3 warning sharper: strips could not be checked
+   to phone
+   come
