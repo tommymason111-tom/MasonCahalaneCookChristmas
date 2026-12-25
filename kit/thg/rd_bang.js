@@ -1,0 +1,5 @@
+// rd_bang.js place LBL   the headset: five robots stood together and smashed all at once, eight times over (that once ran out of room for the bits and stopped the fight)
+const L = require('./jc_lib.js'), { RD } = require('./rd_lib.js');
+module.exports = async (o) => { const { log, args } = o, [place = 'sandybay'] = args; const pg = await L.open(o, { place, mode: 'roam', me: 'jimmy', extra: '&hero=mighty' }); await pg.evaluate(RD);
+  log('ready', await pg.evaluate(async () => { const a = await RD.ready(); await J.run(0.5); return a; }));
+  for (let k = 0; k < 8; k++) log('bang ' + k, await pg.evaluate(async (k) => { try { RD.empty(); RD.home(2); await J.run(0.2); const kinds = ['walker', 'walker', 'big', 'flyer', 'walker'], M = kinds.map((q, i) => RD.put(q, 4 + (i % 2) * 1.2, (i - 2) * 1.1, 'come')); await J.run(0.3); const n0 = M.filter(m => m.f.alive).length; RD.R.P.blow(M[2].f.pos.clone(), null, 7, 6); await J.run(0.5); const n1 = M.filter(m => m.f.alive).length; await J.run(1.5); return `stood ${n0} left ${n1} in the list ${RD.R.L.length}`; } catch (e) { return 'FAIL ' + String(e.stack || e).slice(0, 300); } }, k)); };
