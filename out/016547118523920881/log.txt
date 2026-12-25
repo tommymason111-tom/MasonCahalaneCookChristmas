@@ -2,3 +2,10 @@ nx_vr 11s in
 nx_vr 12s start [2.85,2.25,-0.75]
 nx_vr 14s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":77}
 nx_vr 15s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 17s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 18s a sweet {"n":77,"at":"sweet","held":"minihero","n2":76,"eaten":true,"after":0,"wrap":1}
+nx_vr 20s several [["minihero","minihero","minihero"],73]
+nx_vr 22s tip it up {"was":73,"left":29,"bits":26}
+nx_vr 24s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 35s radar {"asks":["ask","7.9","0.92"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"wander"],"said":["michael: Did the floor just move? That floor moved.","joan: Is that my tin? Wait for me!","🍫📡 Nan heard that from 3 metres away","jimmy: Can we do a quiz round on games? We'd win. I'd win.","joan: I shouldn't, really. But I will, if you're offering.","joan: You're an angel, darling. Don't tell Lisa.","lisa: Michael, stop telling Paul about the round. Nobody wants to hear about the round.","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!","michael: Did I ever tell you about the dog at number twelve?","michael: Forty years I did that round. Never on Christmas Day.","karen: Max would've barked at that cracker. He barked at everything, bless him."]}
+nx_vr 35s PROBLEMS 1 warning sharper: strips could not be checked
