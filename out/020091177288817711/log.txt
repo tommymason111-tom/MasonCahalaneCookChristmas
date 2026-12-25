@@ -1,0 +1,2 @@
+Jc2nq 8s title {"note":"🎤 Tap Allow, so you can talk to Nan","hid":false,"asks":1,"title":true,"ls":[null,"1"]}
+Jc2nq 13s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[314,202,397,43],"ear":"flex"}
