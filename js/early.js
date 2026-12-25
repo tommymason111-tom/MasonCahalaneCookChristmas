@@ -11,10 +11,12 @@ let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer)
 //  once, and remembered for a third of a second: which of them are on is still asked each time)
 function quick(R) {
   if (!R || R.__quick) return; R.__quick = true; const real = R.compile; let of = null, at = 0, L = [];
+  // (and a shader's one thing for the screen and another for a picture that's got more done to it after (look.js: phones and computers). They were all asked for as if for the screen, so none of them was any use and they were made again, all at once, the moment they were first seen. So: whatever the house was last drawn into)
+  let to = null; const draw = R.render; R.render = function (s, c) { if (G && s === G.scene) to = this.getRenderTarget(); return draw.call(this, s, c); };
   R.compile = function (o, cam, into = null) {
     if (!into || into === o || !into.isScene || !G || G.scene !== into) return real.call(this, o, cam, into); const t = performance.now(); if (of !== into || t - at > 330) { of = into; at = t; L = []; into.traverse(q => { if (q.isLight) L.push(q); }); }
     into.traverseVisible = (f) => { for (const l of L) { let q = l; while (q && q !== into && q.visible) q = q.parent; if (q === into && into.visible) f(l); } };
-    try { return real.call(this, o, cam, into); } finally { delete into.traverseVisible; if (!G) { L = []; of = null; } }
+    const was = this.getRenderTarget, T = to; if (T && !this.xr.isPresenting) this.getRenderTarget = () => T; try { return real.call(this, o, cam, into); } finally { this.getRenderTarget = was; delete into.traverseVisible; if (!G) { L = []; of = null; } }
   };
 }
 export async function early(o, pics = [], on = () => true) {
