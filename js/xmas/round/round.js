@@ -16,6 +16,7 @@ import { RIDERS, STROLL, FAMILY, GROUPS } from './people.js';
 import { Fleet } from './fleet.js';
 import { Scoot } from './scoot.js';
 import { Stroll } from './stroll.js';
+import { THINGS } from '../crowd_things.js'; import { add } from './hold.js'; add(THINGS);      // (what they've got with them: a stick, a frame, a trolley, a bag of chips)
 import { Outing } from './family.js';
 import { somewhere } from './ways.js';
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), { sin, cos, hypot, abs } = Math, _o = { x: 0, z: 0, ux: 0, uz: 0 };
