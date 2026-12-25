@@ -1,0 +1,10 @@
+J3q 4s SAYS sharper: strips could not be checked
+J3q 14s through the door 5.0 s after the last card
+J3q 14s everybody in 5.1 s
+J3q 81s minute {"xr":true,"ticks":3086,"on":2,"drawn":1,"when":[[136,"off/-/-/----"],[5207,"off/-/-/---t"],[5629,"off/-/-/-m-t"],[5910,"off/-/off/bm-t"],[6906,"off/-/coming/bm-t"],[7543,"coming/-/coming/bm-t"],[8078,"coming/-/coming/bmvt"],[29158,"coming/-/on/bmvt"],[39298,"on/-/on/bmvt"]],"out":32,"sorry":[0,0],"round":{"scooters":4,"strolls":7},"moving":24,"stops":10,"worst":[[62069,82,[]],[62844,77,[]],[51420,76,[]],[52327,74,[]],[34345,56,[]],[9576,53,[]],[15701,51,[]],[4606,50,[]],[34920,50,[]],[40896,50,[]]]}
+J3q 100s club {"s":19,"party":"on","crowd":32,"christmas":true,"bar":"here","lost":0,"people":[],"cars":"captur:parts+part ecosport:parts+part juke:parts+part bmw:parts+part scooter:parts scooter:parts scooter:parts scooter:parts scooter:parts pc-car-4: pc-car-1: pc-car-2:"}
+J3q 100s SAYS moving: nothing there op-doorbell button
+J3q 101s again {"again":8,"nowhere":false,"lost":0}
+J3q 101s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning moving: nothing there op-doorbell button
