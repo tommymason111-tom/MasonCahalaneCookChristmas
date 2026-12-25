@@ -3,3 +3,7 @@ b18.1 88s h road draws 549 triangles 2172808 mid 545,2195422 {"walls":627,"near"
 b18.1 88s v road draws 349 triangles 906259 
 b18.1 112s h kerb draws 467 triangles 2002652 mid 467,2002656 {"walls":627,"near":48,"from":35,"asked":281,"hid":52,"ready":true}
 b18.1 112s v kerb draws 301 triangles 829435 
+b18.1 131s h drive draws 382 triangles 1331470 mid 385,1334010 {"walls":627,"near":48,"from":35,"asked":232,"hid":44,"ready":true}
+b18.1 131s v drive draws 296 triangles 796173 
+b18.1 148s h far draws 267 triangles 753806 mid 268,760934 {"walls":627,"near":48,"from":35,"asked":148,"hid":17,"ready":true}
+b18.1 148s v far draws 136 triangles 351015 

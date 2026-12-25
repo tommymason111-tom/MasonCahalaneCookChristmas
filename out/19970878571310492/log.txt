@@ -1,3 +1,7 @@
 b18.2 37s in {"little":[true,0,101,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":153}
 b18.2 83s h deck draws 457 triangles 2061846 mid 556,2534730 {"walls":627,"near":48,"from":35,"asked":261,"hid":42,"ready":true}
 b18.2 83s v deck draws 265 triangles 867079 
+b18.2 103s h boards draws 369 triangles 1485760 mid 369,1485760 {"walls":627,"near":48,"from":35,"asked":230,"hid":50,"ready":true}
+b18.2 103s v boards draws 221 triangles 672190 
+b18.2 135s h back draws 551 triangles 2459758 mid 554,2476422 {"walls":627,"near":48,"from":35,"asked":348,"hid":77,"ready":true}
+b18.2 135s v back draws 345 triangles 1093322 
