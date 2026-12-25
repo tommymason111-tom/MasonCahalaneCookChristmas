@@ -4,7 +4,7 @@
 //   grow()    makes them. S: always there; N: only close to; I: indoors
 import * as THREE from 'three';
 import { V, U, rnd, reseed, shade, hedge, bush, trunk, Bed, OUTDOORS, daylight } from './greens.js';
-import { SUN, SUNNY, shade as LONG } from './levels/outsun.js'; import { WEAR } from './levels/park_mat.js';
+import { SUN, SUNNY, shade as LONG } from './levels/outsun.js';
 import { none, low, bits, lumps, crown } from './greens_bits.js';
 import { plan } from './blades.js';
 
@@ -63,7 +63,7 @@ function ground(room, scene, boxes) { const L = [], M = [null, null], B = { x0: 
   const G = plan(B, 0.1, L), K = G.kind, W = G.W, bay = room.park; for (let i = 0; i < K.length; i++) if (K[i]) { const x = G.x0 + (i % W + 0.5) * 0.1, z = G.z0 + ((i / W | 0) + 0.5) * 0.1; if (room.floorAt(x, z) > 0.02 || boxes.some(b => x > b[0] - 0.02 && x < b[1] + 0.02 && z > b[2] - 0.02 && z < b[3] + 0.02)) K[i] = 0; }
   const in_ = K.slice(); for (let i = 0; i < K.length; i++) if (K[i] && !(K[i - 1] && K[i + 1] && K[i - W] && K[i + W])) in_[i] = 0;      // (a hand's breadth in from every edge)
   if (bay) bay.ownGrass = true; const at = (x, z) => bay.kindAt(x, z);
-  return { G, kinds: [{ of: M[0], colour: shown(M[0]), k: [1, 1, 1], h: 0.056 }, { of: M[1], colour: shown(M[1]), k: [1, 1, 1], h: 0.036 }, { colour: [0.130, 0.242, 0.0437], h: 0.054 }], wear: WEAR, ground(x, z, o) { const i = G.at(x, z); if (i >= 0) { o.kind = in_[i]; o.y = G.top[i]; return; } if (bay && at(x, z) === 2 && at(x - 0.6, z) === 2 && at(x + 0.6, z) === 2 && at(x, z - 0.6) === 2 && at(x, z + 0.6) === 2) { o.kind = 3; o.y = bay.height(x, z); } } }; }
+  return { G, kinds: [{ of: M[0], colour: shown(M[0]), k: [0.91, 0.96, 0.89], h: 0.068 }, { of: M[1], colour: shown(M[1]), k: [0.94, 0.98, 0.91], h: 0.038 }, { colour: [0.164, 0.225, 0.028], h: 0.065 }], ground(x, z, o) { const i = G.at(x, z); if (i >= 0) { o.kind = in_[i]; o.y = G.top[i]; return; } if (bay && at(x, z) === 2 && at(x - 0.6, z) === 2 && at(x + 0.6, z) === 2 && at(x, z - 0.6) === 2 && at(x, z + 0.6) === 2) { o.kind = 3; o.y = bay.height(x, z); } } }; }
 // (along every edge of it: longer grass the mower can't get at against a wall, a post or a hedge, a few blades hanging over a path; and last autumn's leaves blown in under the hedges and into the corners)
 function edges(N, G, boxes, room) { const { W, H, kind: K } = G; reseed(9091); const tall = (x, z) => room.floorAt(x, z) > 0.1 || boxes.some(b => x > b[0] && x < b[1] && z > b[2] && z < b[3]);
   for (let v = 1; v < H - 1; v++) for (let u = 1; u < W - 1; u++) { const i = v * W + u; if (!K[i]) continue; const x = G.x0 + (u + 0.5) * 0.1, z = G.z0 + (v + 0.5) * 0.1; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { if (K[i + a + b * W]) continue; const wall = tall(x + a * 0.12, z + b * 0.12), real = K[i] === 1; if (rnd() > (wall ? 0.62 : 0.42)) continue; const f = V(-a, 0, -b), y = G.top[i]; N.sprig(wall && real ? (rnd() < 0.4 ? 'gr0' : 'gr2') : 'gr2', V(x + a * (wall ? 0.035 : 0.03) + (b ? U(-0.05, 0.05) : 0), y - 0.004, z + b * (wall ? 0.035 : 0.03) + (a ? U(-0.05, 0.05) : 0)), V((wall ? -a : a) * U(0.15, 0.6), 1, (wall ? -b : b) * U(0.15, 0.6)).normalize(), f, wall ? U(0.55, 0.95) * (real ? 1 : 0.6) : U(0.4, 0.7), { back: true, rows: 2, droop: 0.02, foot: 0.6, tint: shade([0.70, 1.0, 0.42], 0.14, 0.06), open: 0.95, out: V(0, 1, 0), sway: [0.10, 0.3, 0.8], gone: U(3.2, 5.5) }); } }
