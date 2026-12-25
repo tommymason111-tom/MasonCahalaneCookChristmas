@@ -1,0 +1,3 @@
+PPapcold 23s OLD visit 1: menu 439; LET'S GO to PLAY 16841 ms, 8 there, worst gap on the way 1033; first 3 s: middle 33.4, worst 317
+PPapcold 39s OLD visit 2: menu 685; LET'S GO to PLAY 10133 ms, 8 there, worst gap on the way 1383; first 3 s: middle 33.4, worst 333
+PPapcold 61s NEW visit 1: menu 627; LET'S GO to PLAY 15015 ms, 8 there, worst gap on the way 967; first 3 s: middle 33.4, worst 300
