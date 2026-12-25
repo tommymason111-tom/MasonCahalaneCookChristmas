@@ -1,3 +1,12 @@
 PPapcold 23s OLD visit 1: menu 439; LET'S GO to PLAY 16841 ms, 8 there, worst gap on the way 1033; first 3 s: middle 33.4, worst 317
 PPapcold 39s OLD visit 2: menu 685; LET'S GO to PLAY 10133 ms, 8 there, worst gap on the way 1383; first 3 s: middle 33.4, worst 333
 PPapcold 61s NEW visit 1: menu 627; LET'S GO to PLAY 15015 ms, 8 there, worst gap on the way 967; first 3 s: middle 33.4, worst 300
+PPapcold 78s NEW visit 2: menu 726; LET'S GO to PLAY 10394 ms, 8 there, worst gap on the way 1617; first 3 s: middle 33.4, worst 317
+PPapcold 99s OLD visit 1: menu 511; LET'S GO to PLAY 14839 ms, 8 there, worst gap on the way 917; first 3 s: middle 33.3, worst 833
+PPapcold 113s OLD visit 2: menu 466; LET'S GO to PLAY 8082 ms, 8 there, worst gap on the way 983; first 3 s: middle 33.4, worst 317
+PPapcold 134s NEW visit 1: menu 441; LET'S GO to PLAY 15210 ms, 8 there, worst gap on the way 1117; first 3 s: middle 33.4, worst 817
+PPapcold 148s NEW visit 2: menu 490; LET'S GO to PLAY 8303 ms, 8 there, worst gap on the way 1100; first 3 s: middle 33.3, worst 333
+PPapcold 169s OLD visit 1: menu 470; LET'S GO to PLAY 14088 ms, 8 there, worst gap on the way 1000; first 3 s: middle 33.3, worst 783
+PPapcold 182s OLD visit 2: menu 483; LET'S GO to PLAY 7843 ms, 8 there, worst gap on the way 917; first 3 s: middle 33.3, worst 317
+PPapcold 210s NEW visit 1: menu 445; LET'S GO to PLAY 21712 ms, 8 there, worst gap on the way 1550; first 3 s: middle 183.3, worst 1567
+PPapcold 228s NEW visit 2: menu 845; LET'S GO to PLAY 10736 ms, 8 there, worst gap on the way 1400; first 3 s: middle 50.0, worst 350
