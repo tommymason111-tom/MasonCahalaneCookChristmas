@@ -1,0 +1,12 @@
+// bwl_pic.js LABEL id how : one of them fought with, a picture of each bit
+const L = require('./jc_lib.js'), kit = require('./bwl_kit.js');
+module.exports = async (o) => { const { log, args } = o, id = args[1] || 'queenie', me = args[2] || 'tommy', pg = await L.open(o, { place: 'sandybay', mode: 'roam', me, size: { width: 560, height: 560 } }); await pg.evaluate(kit);
+  const r = await pg.evaluate(async (id) => { const out = {}; try { out.ready = await BW.ready(); const c = await BW.get(id, 1.1), B = XM.npc.brawl, S = () => c.brawl, st = (s) => () => S() && S().st === s; out.d0 = c.distToPlayer;
+      c.slap(c.rag.parts.chest, c.headPos(new J.V()).clone(), new J.V(0, 0, -1).applyAxisAngle(new J.V(0, 1, 0), 0).multiplyScalar(2)); out.after = S() ? S().k + ':' + S().st : 'nothing'; if (!S()) { await J.run(1, () => BW.eyes(c)); }
+      if (!S()) B.start(c, 'fight'); if (S().k === 'stare') { await BW.till(() => S().t > 0.75, 3, c); await BW.shot('stare: down'); await BW.till(() => S().t > 2.1, 3, c); await BW.shot('stare: up'); }
+      out.roused = await BW.till(() => S() && S().st === 'roused' && S().t > 0.5, 5, c); await BW.shot('sleeves'); out.stance = await BW.till(() => S() && S().st === 'stance' && S().t > 0.35, 12, c); await BW.shot('stance d=' + S().d.toFixed(2));
+      out.wind = await BW.till(st('wind'), 6, c); await BW.till(() => S().t / S().dur > 0.35, 3, c); await BW.shot('wind .35'); await BW.till(() => S().t / S().dur > 0.7, 3, c); await BW.shot('wind .7'); await BW.till(() => S().t / S().dur > 0.95, 3, c); await BW.shot('wind .95'); out.mv = S().mv;
+      await BW.till(() => S().st === 'after', 1, c); await J.run(1 / 30, () => BW.eyes(c)); await BW.shot('landed (' + S().af + ')'); await BW.till(() => S().t > 0.6, 2, c); await BW.shot('after landed');
+      out.wind2 = await BW.till(() => st('wind')() && S().t > 0.5, 8, c); B.block(); await BW.till(() => S().st === 'after', 2, c); await J.run(1 / 30, () => BW.eyes(c)); await BW.shot('blocked? ' + S().af); await BW.till(() => S().t > 0.75, 2, c); await BW.shot('sore hand');
+      out.now = { got: S().got, won: S().won, tired: S().tired }; out.said = BW.said; out.url = BW.sheet(4); } catch (e) { out.err = String(e.stack || e).slice(0, 700); if (BW.tiles.length) out.url = BW.sheet(4); } return out; }, id);
+  if (r.url) { require('fs').mkdirSync(__dirname + '/../jc/pics', { recursive: true }); L.save('bwl_' + id, r.url); delete r.url; } log(JSON.stringify(r)); };
