@@ -1,0 +1,7 @@
+// cs_p.js place label   pictures: his hands in each of the four, put on one straight after another once they're all ready
+const L = require('./jc_lib.js');
+module.exports = async (o) => { const { log, args } = o, [place = 'sandybay', lbl = 'csp'] = args;
+  const pg = await L.open(o, { place, mode: 'roam', me: 'jimmy' }); const step = async (n, f, a) => { try { const v = await pg.evaluate(f, a); log(n, v); return v; } catch (e) { log(n, 'FAILED ' + String(e.stack || e).slice(0, 600)); } };
+  await step('in', async () => { for (let i = 0; i < 400 && !XM.game.hero; i++) await J.w(30); const H = window.H = XM.game.hero; H.raid.on = false; if (J.xr) { await J.hands(); J.H.left.rest(); J.H.right.rest(); } for (const id of ['mighty', 'tinsel', 'snow', 'sunny']) { H.wear(id); for (let i = 0; i < 900 && !H.whole; i++) { XM.sim(1 / 60); await J.w(20); } } H.off(); await J.run(0.5); return 'ready ' + H.whole; });
+  for (const id of ['mighty', 'tinsel', 'snow', 'sunny']) { await step(id, async (id) => { H.wear(id); await J.run(1.2); const L = []; H.suit.hands((s, m, a) => { const D = m.userData.suited; L.push(`${s} suited ${D ? D.S.id : 'no'} sleeve ${!!(D && D.arm)} arm ${a ? a.visible : '-'} shown ${m.visible}`); }); return `${H.on} ${H.whole} ${L.join('; ')}`; }, id); try { L.save(lbl + '_' + id, await pg.evaluate(() => J.pic(640))); } catch (e) { log('pic', String(e).slice(0, 200)); } }
+};
