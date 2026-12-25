@@ -38,3 +38,5 @@ cbef2 158s juke lamp draws 166 triangles 552607
 cbef2 161s juke grille draws 149 triangles 444022
 cbef2 164s juke wheel draws 283 triangles 820712
 cbef2 167s juke tail draws 128 triangles 448076
+cbef2 169s juke mirror draws 167 triangles 541186
+cbef2 169s PROBLEMS 1 warning sharper: strips could not be checked
