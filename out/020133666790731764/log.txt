@@ -1,0 +1,2 @@
+kyA 45s {"key":"fin|map sandybay|111.1jbnwsz3ox29u|a900865828.6b399e5c37.2f96b6860d","kept":false,"placed":100,"skipped":4}
+kyA 45s no errors

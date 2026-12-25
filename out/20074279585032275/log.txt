@@ -1,5 +1,0 @@
-n3 245s family plain: 11 of 100 counted, 1 counted twice, 0 hit somebody else
-n3 245s by kind [tried, counted, twice] {"point":[5,1,0],"reach":[13,0,0],"shake":[8,3,0],"away":[5,1,1],"holdnear":[8,0,0],"past":[16,0,0],"stepin":[5,0,0],"pat":[8,0,0],"hug":[4,0,0],"wave":[8,0,0],"eat":[5,1,0],"grab":[9,4,0],"give":[4,1,0],"turn":[2,0,0]}
-n3 245s wrongly [["away","jimmy",[1,1.55,"chest","slap"],0,2.54],["shake","lisa",[1,2.02,"chest","slap"],0.084,2.57],["grab","joan",[1,1.55,"chest","slap"],0.004,2],["shake","michael",[1,1.96,"chest","slap"],0,2.57],["point","karen",[1,1.55,"chest","slap"],-0.011,1.61],["grab","joan",[1,1.55,"chest","slap"],0.008,1.23],["grab","jimmy",[1,1.55,"chest","slap"],0.004,2.38],["eat","karen",[1,1.55,"lArmL","slap"],0.013,1.53],["give","lisa",[1,1.96,"lArmL","slap"],-0.032,2.02],["grab","michael",[1,1.55,"chest","slap"],0.002,1.46],["shake","joan",[1,1.75,"chest","slap"],0.106,2.57]]
-n3 245s ko 0 who ["tommy","joan","jimmy","lisa","michael","karen"]
-n3 245s no errors
