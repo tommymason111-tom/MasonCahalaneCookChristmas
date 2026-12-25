@@ -3,3 +3,8 @@ a7.3 25s v far draws 113 triangles 276331
 a7.3 28s v reception draws 91 triangles 217328 
 a7.3 31s v club draws 115 triangles 337575 
 a7.3 33s v prom draws 78 triangles 182941 
+a7.3 42s v sky draws 335 triangles 937498 
+a7.3 44s car {"id":"captur","was":[-12.1,3.9],"now":[-40,11.2,1.5707963267948966],"eye":[-40.21,1.2649999999999997,11.565]}
+a7.3 51s v car draws 394 triangles 991126 at -40.21,1.26,11.56
+a7.3 51s memory {"geometries":566,"textures":380}
+a7.3 51s PROBLEMS 1 warning sharper: strips could not be checked
