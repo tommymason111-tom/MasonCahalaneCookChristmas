@@ -4,3 +4,5 @@ X2c 28s old opened after 27.4 s
 X2c 48s old FIRST 20 s, turning pictures 817 usual 10.6 one in 20 22.0 one in 100 38.3 worst 61 59 55 over 13.9 24.4% over 25 20 | gaps one in 100 72.6 worst 128
 X2c 68s old GARDEN 20 s, turning pictures 907 usual 10.0 one in 20 17.1 one in 100 23.8 worst 33 30 29 over 13.9 14.8% over 25 7 | gaps one in 100 64.3 worst 84
 X2c 108s old SUIT AND FIGHT 40 s, turning suit on 12 ms, bad 3 pictures 1963 usual 10.0 one in 20 16.7 one in 100 22.5 worst 39 36 34 over 13.9 13.2% over 25 13 | gaps one in 100 45.7 worst 68
+X2c 125s new in 148 shaders, quality medium, headset true, version 2.128.0
+X2c 125s new opened after 17.1 s
