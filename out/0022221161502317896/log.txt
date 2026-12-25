@@ -1,1 +1,7 @@
 rm1_tewkes 10s SAYS sharper: strips could not be checked
+rm1_tewkes 110s in, s 67 on mighty, warmed done, waited 43 s, shaders 248, shapes 583, pictures 485, tier undefined, raid true army true
+rm1_tewkes 134s  tinsel on after 3 ms (suit 3, moves 3) (flew 24.3 m up) snow on after 2 ms (suit 1, moves 2) [snow flying: 2 shaders: the light behind the coats(268:5633,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}) ; the light behind the coats(268:1537,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] (flew 0.7 m up) sunny on after 2 ms (suit 1, moves 2) (flew 9.6 m up) mighty on after 2 ms (suit 2, moves 2) (flew 9.6 m up)
+rm1_tewkes 160s  [helicopter: 1 shaders: (270:2099,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {})] about 9
+rm1_tewkes 221s  {car cut: ready true cut in two true of 9} {cut car blown up: up true} {whole car blown up: up true} {car banged: 2} {neighbour uArmL beam: winnie true stand-ins 2} {neighbour head punch: nobody, of 0} {neighbour chest beam: nobody, of 0} {neighbour chest bang: nobody, of 0} {wall: no way to} {really night 1.00} (flew 12.5 m up, night 1.00)
+rm1_tewkes 221s shaders 253 house, once in, suits, bad guys: 132 12 80 29
+rm1_tewkes 221s PROBLEMS 1 warning sharper: strips could not be checked

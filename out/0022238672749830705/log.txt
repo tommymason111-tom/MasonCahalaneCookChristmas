@@ -1,0 +1,1 @@
+E1p 42s ready {"a":"on mighty powers true broke false","n":43,"ok":true,"grids":["captur:true:60079","ecosport:true:65390","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
