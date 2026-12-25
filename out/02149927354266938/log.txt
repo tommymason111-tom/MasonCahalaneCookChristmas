@@ -1,0 +1,29 @@
+wj 31s in it: tinsel calm false
+wj 32s stood at 0.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
+wj 32s edges of the map {"x0":-52,"x1":52,"z0":-32,"z1":45} known 3534
+wj 32s heights: over 2 m 294 of 984 6.1 ms
+wj 32s other hand false
+wj 32s across ring GOLD at -2.2,3.8,25.3 faces 0.0,0.9,-0.5
+wj 39s across stuck 1 at at -2.2,3.8,25.3 line 14.5 splayed true
+wj 43s across fastest 23.5 lowest 1.2 let go at 1.4 whipped 0.46 furthest in one 3.78
+wj 43s    -1.0,4.2,13.7@18r -1.7,4.9,16.9@21r -2.5,5.4,20.6@23r -3.4,5.6,23.9@20r -4.3,5.8,26.8@17r. -4.8,6.5,29.3@15r. -5.1,7.5,31.4@14r. -5.2,8.7,33.2@12r. -5.2,10.0,34.5@10. -5.2,11.3,35.1@8. -5.2,12.5,35.2@6. -5.3,13.3,35.2@4. -5.3,13.8,35.2@2. -5.3,14.0,35.2@1. -5.3,13.9,35.2@1. -5.3,13.7,35.2@2. -5.4,13.2,35.2@4. -5.4,12.3,35.2@6.
+wj 43s across splayed cords left 1
+wj 43s other hand false
+wj 43s house ring GOLD near 3.0,3.4,0.1 faces 0.0,0.0,1.0
+wj 51s house stuck 1 near at 3.0,3.4,0.1 line 10.3 splayed true
+wj 56s house fastest 25.4 lowest 1.5 let go at -0.7 whipped 0.01 furthest in one 3.91
+wj 56s    5.0,4.8,7.3@17r 4.2,5.6,4.5@20r 3.2,6.0,1.2@22r 2.2,6.0,-2.6@24. 1.2,6.8,-6.5@24. 0.0,7.9,-10.0@22. -1.2,9.3,-13.0@20. -2.4,10.3,-15.6@17. -3.7,11.0,-17.8@15. -4.9,11.4,-19.5@11. -6.2,11.5,-20.5@8. -7.4,11.4,-20.8@8. -8.6,11.1,-20.8@8. -9.9,10.4,-20.8@9. -11.1,9.4,-20.8@10. -12.4,8.0,-20.8@12. -13.6,6.3,-20.8@14. -14.8,4.1,-20.8@15.
+wj 56s house splayed cords left 0
+wj 56s other hand true
+wj 56s along ring GOLD edge -1.2,2.6,23.3 faces 0.0,0.9,-0.5
+wj 59s along stuck 1 edge at -1.2,2.6,23.3 line 15.8 splayed true
+wj 62s along fastest 26.9 lowest 1.8 let go at 1.0 whipped 0.38 furthest in one 3.38
+wj 62s    6.8,2.7,13.0@19r 3.5,2.9,13.6@22r -0.3,2.4,14.4@25r -4.4,1.8,15.4@27r. -8.4,2.8,17.0@27r. -11.5,5.2,18.7@25. -14.0,8.2,20.3@26. -16.8,11.2,22.0@26. -19.6,13.9,23.8@25. -22.4,16.3,25.6@24. -25.2,18.2,27.3@23. -28.0,19.8,29.1@22. -30.8,21.0,30.9@21. -33.5,21.9,32.3@18. -36.0,22.4,33.0@14. -38.2,22.6,33.1@12. -39.7,22.6,33.1@7. -40.6,22.3,33.1@4.
+wj 62s along splayed cords left 1
+wj 62s stood 1.8 1.6 9.0
+wj 63s wall to zip to 2.0,1.8,0.0 pointing at house,2.0,1.8,0.0,0.0 top 4.6
+wj 64s on it: true at 2.0,0.4,0.5 climbing true
+wj 64s splayed cords left 0
+wj 66s and down true 0.0
+wj 66s off: own false at 2.0 0.6 outer null left glue strings
+wj 66s no errors
