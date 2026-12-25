@@ -1,0 +1,2 @@
+// t_dett.js place: how long each little detail takes to make
+module.exports = async ({ fresh, url, log, args }) => { for (const p of args) { const pg = await fresh(); await pg.goto(url(`?go=1&me=tommy&place=${p}&mode=roam`)); await pg.waitForFunction(() => window.XM && XM.details && XM.details.ready, null, { timeout: 100000, polling: 200 }); log(p, await pg.evaluate(() => JSON.stringify(Object.entries(XM.details.D.times).filter(e => e[1] >= 5).sort((a, b) => b[1] - a[1])) + ' of ' + Object.keys(XM.details.D.times).length)); await pg.close(); } };
