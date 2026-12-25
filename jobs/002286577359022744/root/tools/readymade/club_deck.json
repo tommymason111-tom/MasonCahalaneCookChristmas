@@ -1,0 +1,21 @@
+{
+ "what": "the clubhouse's decorations",
+ "make": "tools/decor/club.py",
+ "files": [
+  "assets/park/clubdeck.tex"
+ ],
+ "from": [
+  "tools/decor/club.py",
+  "tools/decor/kit.py",
+  "tools/decor/art.py"
+ ],
+ "made": {
+  "assets/park/clubdeck.tex": "67c5d3ec7e"
+ },
+ "was": {
+  "tools/decor/club.py": "a04e7b6c49",
+  "tools/decor/kit.py": "798a414c02",
+  "tools/decor/art.py": "bcd87207fd"
+ },
+ "same": "the changes to club.py and kit.py are for the park's own decorations"
+}
