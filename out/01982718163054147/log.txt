@@ -1,1 +1,10 @@
 sdo 10s never answered: fir-street.tex?v=42d567915d
+sdo 101s karen:tewkes:hangry (got ready: sandybay): NOT IN after 90 s: STUCK, 0 there; 0 shaders
+sdo 101s    bulbs: 0:0
+sdo 101s    
+sdo 101s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:45767/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:45767/js/pace.js?v=196c22db0b:29:73)
+    at async standAll (http://localhost:45767/js/levels
