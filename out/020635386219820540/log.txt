@@ -1,9 +1,17 @@
-C2_cost_sb 42s old programs 133, pictures 256, shapes 377, in the air -
-C2_cost_sb 42s new programs 132, pictures 256, shapes 371, in the air 736
-C2_cost_sb 78s    without its halos and air: old 0.0 new 0.0 NaN%
-C2_cost_sb 78s step           old: 146 draws 595181 tris, js 0.00 ms, chip 0.0 ms; new: 144 draws 593241 tris, js 0.00 ms, chip 0.0 ms; chip NaN%
-C2_cost_sb 79s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
-C2_cost_sb 79s PROBLEMS 2 warning sharper: strips could not be checked
-   warning things scooter TypeError: Cannot read properties of undefined (reading 'message')
-    at sharper (http://localhost:45399/js/sharper.js?v=af8f9258bd:33:113)
-    at async Module.sharpen (http://localhost:45399/js/things.js
+C2_cost_sb 35s old programs 133, pictures 252, shapes 374, in the air -
+C2_cost_sb 35s new programs 132, pictures 257, shapes 371, in the air 736
+C2_cost_sb 91s    without its halos and air: old 323.8 new 320.8 -0.9%
+C2_cost_sb 91s step           old: 148 draws 593163 tris, js 3.50 ms, chip 357.7 ms; new: 142 draws 592675 tris, js 3.80 ms, chip 326.2 ms; chip -8.8%
+C2_cost_sb 146s    without its halos and air: old 372.7 new 387.4 3.9%
+C2_cost_sb 146s back           old: 330 draws 953781 tris, js 4.90 ms, chip 382.9 ms; new: 321 draws 952297 tris, js 4.40 ms, chip 369.2 ms; chip -3.6%
+C2_cost_sb 173s    without its halos and air: old 210.5 new 227.0 7.8%
+C2_cost_sb 173s far            old: 108 draws 266417 tris, js 2.80 ms, chip 201.5 ms; new: 107 draws 291749 tris, js 2.10 ms, chip 212.0 ms; chip 5.2%
+C2_cost_sb 195s    without its halos and air: old 181.5 new 192.5 6.1%
+C2_cost_sb 195s prom           old: 73 draws 182314 tris, js 2.40 ms, chip 170.8 ms; new: 70 draws 183616 tris, js 2.50 ms, chip 206.7 ms; chip 21.0%
+C2_cost_sb 245s    without its halos and air: old 405.8 new 401.7 -1.0%
+C2_cost_sb 245s lounge_a       old: 215 draws 767583 tris, js 3.60 ms, chip 381.8 ms; new: 211 draws 766757 tris, js 4.00 ms, chip 413.7 ms; chip 8.4%
+C2_cost_sb 245s ALTOGETHER     old: 174.8 draws 552652 tris, js 3.44 ms, chip 298.9 ms; new: 170.2 draws 557419 tris, js 3.36 ms, chip 305.6 ms; chip 2.2%
+C2_cost_sb 245s old programs 141
+C2_cost_sb 245s new programs 140
+C2_cost_sb 245s PROBLEMS 5 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
