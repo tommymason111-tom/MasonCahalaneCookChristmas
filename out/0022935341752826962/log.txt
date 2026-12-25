@@ -1,0 +1,9 @@
+C1b 7s SAYS sharper: strips could not be checked
+C1b 19s old in 148 shaders, quality medium, headset true, version 2.128.0
+C1b 19s old opened after 19.1 s
+C1b 39s old FIRST 20 s, turning pictures 941 usual 9.1 one in 20 16.5 one in 100 21.3 worst 40 39 37 over 13.9 10.9% over 25 7 | gaps one in 100 56.8 worst 112
+C1b 59s old GARDEN 20 s, turning pictures 1209 usual 6.2 one in 20 10.2 one in 100 13.4 worst 34 23 18 over 13.9 1.0% over 25 1 | gaps one in 100 41.2 worst 74
+C1b 99s old SUIT AND FIGHT 40 s, turning suit on 5 ms, bad 3 pictures 2337 usual 6.6 one in 20 12.9 one in 100 17.5 worst 29 28 22 over 13.9 3.2% over 25 2 | gaps one in 100 39.9 worst 54
+C1b 120s new in 150 shaders, quality medium, headset true, version 2.129.0
+C1b 120s new opened after 20.1 s
+C1b 140s new FIRST 20 s, turning pictures 963 usual 9.3 one in 20 15.3 one in 100 19.2 worst 32 24 24 over 13.9 8.1% over 25 1 | gaps one in 100 45.1 worst 67

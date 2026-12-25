@@ -1,0 +1,4 @@
+C1c 10s SAYS sharper: strips could not be checked
+C1c 22s new in 147 shaders, quality medium, headset true, version 2.129.0
+C1c 22s new opened after 22.0 s
+C1c 42s new FIRST 20 s, turning pictures 1097 usual 8.0 one in 20 12.3 one in 100 16.6 worst 30 21 21 over 13.9 2.6% over 25 1 | gaps one in 100 41.7 worst 65
