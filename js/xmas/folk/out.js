@@ -4,7 +4,8 @@
 // They wave and shout as you come by, on foot or in a car; they get out of the way of cars; whoever you go right up to, or hit, or pick up, is a full neighbour by the time you're there.
 // It's all made a bit to a picture once you've been out of doors a few seconds. Only who's near enough to see is worked out, and only who's in front of you is drawn.
 import * as THREE from 'three';
-import { pace, onLeave } from '../../pace.js';
+import { step as pace, onLeave } from '../../pace.js';
+import { early } from '../../early.js';
 import { sfx } from '../../audio.js';
 import { Crowd } from '../crowd.js';
 import { THINGS } from '../crowd_things.js';
@@ -20,7 +21,7 @@ const SONGS = ['Silent Night', 'Deck the Halls', 'We Wish You a Merry Christmas'
 let LIVE = null; onLeave(() => { if (LIVE) LIVE.dispose(); });
 
 export class Out {
-  constructor(N) { this.N = N; this.g = N.g; this.C = null; this.t = 0; this.due = 1; this.state = 'off'; this.sorry = 0; this.gone = false; this.shout = 0; LIVE = this; }
+  constructor(N) { this.N = N; this.g = N.g; this.C = null; this.t = 0; this.due = 5; this.state = 'off'; this.sorry = 0; this.gone = false; this.shout = 0; LIVE = this; }
   get far() { return this.C && this.C.lite ? 62 : 105; }
   has(id) { return !!(this.C && this.C.by.has(id)); }
 
@@ -28,24 +29,26 @@ export class Out {
   async open() {
     this.state = 'coming'; const run = this.run_ = {}, want = () => this.run_ === run && !this.gone, g = this.g, park = g.room.park;
     try {
-      const C = this.C = new Crowd(g, { packs: ['core', 'park'], name: 'park', floor: (x, z) => park.height(x, z), max: 48, full: 0, far: () => this.reach, hold: 20 }), lite = C.lite, things = [];
-      for (const P of OUT) { if (P.pc && lite) continue; const [x, z, yaw] = place(P.at), y = P.at.y || 0, p = C.add({ who: P, x, z, y, yaw, sit: P.sit || 0, move: P.move, group: P.with || '' }); p.next = rnd(4, 14); p.called = -99; p.yaw0 = yaw; for (const [k, a, b, ry, up] of P.things || []) { const [tx, tz, r] = place({ ...P.at, a, b, yaw: 0 }); if (k === 'rocker') p.rocker = things.filter(q => q[0] === 'rocker').length; things.push([k, tx, up || 0, tz, r + ry]); } }
+      const C = this.C = new Crowd(g, { packs: ['core', 'park'], name: 'park', floor: (x, z) => park.height(x, z), max: 48, far: 60, hold: 20 }), lite = C.lite, things = [];
+      for (const P of OUT) { if (P.pc && lite) continue; const [x, z, yaw] = place(P.at), y = P.at.y, p = C.add({ who: P, x, z, y, yaw, sit: P.sit || 0, move: P.move, group: P.with || '' }); p.next = rnd(4, 14); p.called = -99; p.yaw0 = yaw; for (const [k, a, b, ry, up] of P.things || []) { const [tx, tz, r] = place({ ...P.at, a, b, yaw: 0 }); if (k === 'rocker') p.rocker = things.filter(q => q[0] === 'rocker').length; things.push([k, tx, up || 0, tz, r + ry]); } }
       this.rounds = ROUND.map(P => { const w = P.side ? null : new Round(this, P), [x, z] = w ? w.where() : [0, 0], p = C.add({ who: P, x, z, yaw: 0, sit: P.sit || 0, move: P.move, at: undefined }); p.next = rnd(6, 16); p.called = -99; if (w) { w.p = p; p.w = w; } return w; }).filter(Boolean); for (const w of this.rounds) if (w.P.pair) { w.mate = C.by.get(w.P.pair); w.mate.w = w; }
       await pace(); if (!want()) return; this.T = new Things(g.scene, things); await pace(); if (!want()) return; for (const w of this.rounds) if (w.P.dog !== undefined) { w.dog = new Dog(g.scene, w.P.dog); w.dog.mesh.visible = false; await pace(); if (!want()) return; } this.lead();
-      if (!await C.ready(pace, want)) return; const R = g.renderer; if (R.compileAsync) { const L = [this.T.root, ...this.rounds.filter(w => w.dog).map(w => w.dog.mesh), this.string]; for (const o of L) { const was = o.visible; o.visible = true; const q = R.compileAsync(o, g.camera, g.scene).catch(() => {}); o.visible = was; await q; if (!want()) return; } }
-      park.extra = this.T.boxes; if (park.stops) park.stops.n = -1; this.choir = new Choir(); this.buzz = new Buzz(); this.G = {}; for (const p of C.all) if (p.group && p.group !== 'choir' && p.group !== 'lights') (this.G[p.group] || (this.G[p.group] = { who: [], t: rnd(1, 4), say: null })).who.push(p); this.singers = C.group('choir'); this.song = { t: 2, i: Math.floor(Math.random() * 3) }; this.pilot = C.all.find(p => p.P.flies); this.fly = { t: 0, x: 0, y: 3, z: 0, vx: 0, vz: 0, yaw: 0, dive: rnd(9, 16), d: 0 };
+      if (!await C.ready(pace, want)) return; for (const o of [this.T.root, ...this.rounds.filter(w => w.dog).map(w => w.dog.mesh), this.string]) { await early(o, [], want); await pace(); if (!want()) return; }
+      this.solid(park, this.T.boxes); this.choir = new Choir(); this.buzz = new Buzz(); this.G = {}; for (const p of C.all) if (p.group && p.group !== 'choir') (this.G[p.group] || (this.G[p.group] = { who: [], t: rnd(1, 4), say: null })).who.push(p); this.singers = C.group('choir'); this.song = { t: 2, i: Math.floor(Math.random() * 3) }; this.pilot = C.all.find(p => p.P.flies); this.fly = { t: 0, x: 0, y: 3, z: 0, vx: 0, vz: 0, yaw: 0, dive: rnd(9, 16), d: 0 };
       C.show(true); this.T.show(true); this.state = 'on';
     } catch (e) { this.sorry++; console.warn('the porches', e); if (this.run_ === run) this.close(); }
   }
-  close() { this.run_ = null; this.state = 'off'; this.due = 3; const C = this.C, park = this.g.room && this.g.room.park; this.C = null; if (park && park.extra) { park.extra = null; if (park.stops) park.stops.n = -1; } if (this.choir) this.choir.stop(); if (this.buzz) this.buzz.stop(); this.choir = this.buzz = null; for (const w of this.rounds || []) if (w.dog) w.dog.dispose(); this.rounds = null; if (this.T) this.T.dispose(); this.T = null; if (this.string) { this.string.removeFromParent(); this.string.geometry.dispose(); this.string.material.dispose(); this.string = null; } if (C) C.dispose(); }
+  close() { this.run_ = null; this.state = 'off'; this.due = 3; const C = this.C, park = this.g.room && this.g.room.park; this.C = null; if (park) this.solid(park, null); if (this.choir) this.choir.stop(); if (this.buzz) this.buzz.stop(); this.choir = this.buzz = null; for (const w of this.rounds || []) if (w.dog) w.dog.dispose(); this.rounds = null; if (this.T) this.T.dispose(); this.T = null; if (this.string) { this.string.removeFromParent(); this.string.geometry.dispose(); this.string.material.dispose(); this.string = null; } if (C) C.dispose(); }
+  // (you can't walk through a barbecue: park_near.js has the boxes that stop you, a patch of the park at a time)
+  solid(park, L) { const Q = park.stops; if (!Q || !Q.gather) return; delete Q.gather; if (L) { const was = Q.gather; Q.gather = function (x, z) { const o = was.call(this, x, z); for (const b of L) if (hypot(b.x - x, b.z - z) < 8.5) o.push(b); return o; }; } if (Q.forget) Q.forget(); }
   dispose() { if (this.gone) return; this.gone = true; this.close(); if (LIVE === this) LIVE = null; }
 
   // ---------------------------------------------------------------- every picture
   update(dt, h) {
     this.t += dt; const N = this.N, g = this.g, room = g.room; if (this.state === 'off') { if ((this.due -= dt) < 0) { this.due = 0.7; if (this.sorry < 2 && !N.busy && N.o.mode() === 'roam' && room.park && !(room.indoors && room.indoors(h.x, h.z))) this.open(); } return; } if (this.state !== 'on') return; if (N.o.mode() !== 'roam') { this.close(); return; }
     // (indoors: only the ones just outside, for looking out of the window at)
-    const C = this.C, inn = !!(room.indoors && room.indoors(h.x, h.z)) || !!(room.park.club && room.park.club.near && room.park.club.inside(h.x, h.z)); this.reach = inn ? min(38, this.far) : this.far; if (!C.on) C.show(true); const T = this.T; T.show(true);
-    for (const w of this.rounds) w.step(dt, h); C.update(dt, h); this.rocking(); T.update(dt, this.t); this.flying(dt, h); this.dogs(dt, h); if ((this.due -= dt) < 0) { const s = 0.2 - this.due; this.due = 0.2; this.run(s, h); } }
+    const C = this.C, inn = !!(room.indoors && room.indoors(h.x, h.z)) || !!(room.park.club && room.park.club.near && room.park.club.inside(h.x, h.z)); this.reach = C.o.far = inn ? min(38, this.far) : this.far; if (!C.on) C.show(true); const T = this.T; T.show(true);
+    for (const w of this.rounds) w.step(dt, h); C.update(dt, h); this.rocking(); T.update(dt, this.t, h, min(this.reach, 80)); this.flying(dt, h); this.dogs(dt, h); if ((this.due -= dt) < 0) { const s = 0.2 - this.due; this.due = 0.2; this.run(s, h); } }
   // the chairs, each with whoever's in it
   rocking() { const T = this.T; for (const p of this.C.all) { if (p.rocker === undefined || p.off > 45) continue; const M = p.k > 0.5 && p.B.M ? p.B : p.A, on = M.M && M.M.name === 'rock' && !p.c, a = on ? 0.085 * sin(M.t / M.M.s * PI * 2) * (p.k > 0 && p.B.M ? abs(p.k * 2 - 1) : 1) : 0; p.rk = (p.rk || 0) + (a - (p.rk || 0)) * 0.25; T.rock(p.rocker, p.rk); } }
   dogs(dt, h) { let n = 0; for (const w of this.rounds) { const p = w.p, D = w.dog; if (w.P.scooter) { const near = p.off < this.reach; this.T.scoot.visible = near; if (near) this.T.scooter(w.x, w.y, w.z, w.yaw, 0); continue; } if (!D) continue; const near = p.off < min(48, this.reach); D.mesh.visible = near; if (!near) { D.first = true; continue; } const y = p.c ? p.c.rag.yaw : p.yaw, x = p.c ? p.c.pos.x : p.x, z = p.c ? p.c.pos.z : p.z, go = w.v > 0.1, ah = go ? 1.15 : 0.85, si = -0.42, d = hypot(D.pos.x - h.x, D.pos.z - h.z); D.step(dt, { x: x + sin(y) * ah + cos(y) * si, z: z + cos(y) * ah - sin(y) * si, y: w.y, yaw: y + (go ? 0 : 0.5) }, { v: w.v, sit: !go, near: d, head: h }); if (d < 3.2 && (w.woof = (w.woof || 0) - dt) < 0) { w.woof = rnd(9, 20); sfx('bark', D.pos, w.P.dog ? 0.4 : 0.3); } this.leash(n++, w); } this.string.geometry.setDrawRange(0, n * 9 * 18); this.string.visible = n > 0; if (n) this.string.geometry.attributes.position.needsUpdate = true; }
