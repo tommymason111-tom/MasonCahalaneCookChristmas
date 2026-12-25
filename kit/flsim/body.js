@@ -111,7 +111,7 @@ export class Body {
   step(dt) {
     const P = this.pos, v = this.vel; if (this.rope) this.rope(P, v, dt, this); const x0 = P.x, z0 = P.z, y0 = P.y; P.x += v.x * dt; P.z += v.z * dt; P.y += v.y * dt; if (y0 > SKY && P.y > SKY) return;
     P.y = y0; this.across(x0, z0, y0); P.y += v.y * dt; if (v.y > 0) this.over(y0);
-    const g = this.ground(P.x, P.z, y0, Math.max(0, y0 - P.y) + 0.02); if (P.y <= g + 1e-4) { if (v.y < 0) { this.fell = Math.max(this.fell || 0, -v.y); v.y = 0; } P.y = g; this.grounded = true; } }
+    const g = this.ground(P.x, P.z, y0, Math.max(0, y0 - P.y) + 0.02); if (P.y <= g + 1e-4) { if (v.y < 0) { this.fell = Math.max(this.fell || 0, -v.y); v.y = 0; } P.y = g; if (!(v.y > 0 && this.shU < 1 && this.sh.y > 0)) this.grounded = true; } }      // (pushing off: the grass, or the doorstep, is a bit higher than the floor under it, and he's not down on it)
   // sideways: near the ground it's what stops anybody on foot; higher up, the walls and roofs themselves
   across(x0, z0, y0) {
     const P = this.pos, S = this.H.g.solid, low = y0 - this.floor(P.x, P.z) < LOW; if (P.x === x0 && P.z === z0) return;
