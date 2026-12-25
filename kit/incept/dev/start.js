@@ -1,0 +1,12 @@
+if (window.__draw) window.__draw.on = true;
+import * as THREE from 'three';
+const { World } = await import('./js/xmas/incept/game.js'), { Art } = await import('./js/xmas/incept/art.js');
+const [place, me = 'sophie', W = 900, H = 640] = window.ARGS; const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(+W, +H); r.toneMapping = THREE.ACESFilmicToneMapping; const cam = new THREE.PerspectiveCamera(75, W / H, 0.05, 130), art = new Art(); await art.make(); window.OUT = [];
+const hand = (i) => ({ side: i ? 'right' : 'left', i, on: true, p: new THREE.Vector3(), q: new THREE.Quaternion(), v: new THREE.Vector3(), hold: null, show: 0 });
+const SP = { sandybay: [5.2, 1.77, 2.25], tewkes: [-4.6, -2.3, 2.33] }[place]; const I = { art, place, me, flat: false, touch: true, hands: [hand(0), hand(1)], eye: new THREE.Vector3(SP[0] + Math.sin(SP[2]) * -0 + 0, 1.6, SP[1]), yaw: 0, T: 0, chip: { play() {} }, buzz() {}, tell() {}, results() {}, deeper() {}, drawInto() {} };
+{ const y = SP[2]; I.eye.set(SP[0] + Math.sin(y) * 0.95, 1.6, SP[1] + Math.cos(y) * 0.95); }
+const shot = (s) => { r.render(s, cam); OUT.push(r.domElement.toDataURL('image/jpeg', 0.9)); }; const run = (w, s) => { for (let i = 0; i < s * 30; i++) { w.counting(1 / 30); w.update(1 / 30); } };
+for (let n = 0; n < 2; n++) for (const lv of [1, 2]) { const w = await new World(I, lv).make(); const k = w.cell(I.eye.x, I.eye.z); if (!w.free[k]) { const m = w.mid(w.near(I.eye.x, I.eye.z)); I.eye.x = m.x; I.eye.z = m.z; } w.at.x = I.eye.x; w.at.z = I.eye.z; w.at.y = w.house.floor(I.eye.x, I.eye.z); I.eye.y = w.at.y + 1.6; const N = w.nan, sees = w.sees(I.eye.x, I.eye.z, N.x, N.z); I.yaw = Math.atan2(I.eye.x - N.x, I.eye.z - N.z); w.at.yaw = I.yaw; cam.position.copy(I.eye); cam.rotation.set(-0.08, I.yaw, 0, 'YXZ'); cam.updateMatrixWorld(); w.begin(); run(w, 2); console.log('#' + place + ' ' + lv + ' eye ' + I.eye.toArray().map(v => v.toFixed(2)) + ' nan ' + N.x.toFixed(2) + ',' + N.z.toFixed(2) + ' sees ' + sees + ' ' + w.folk.map(f => f.id[0] + f.id[1] + ' ' + f.x.toFixed(1) + ',' + f.z.toFixed(1)).join(' ')); w.draw(); w.draw(); shot(w.scene);
+  if (lv === 1 && !n) { run(w, 3); const h = I.hands[1], f = w.folk[2], fx = -Math.sin(I.yaw), fz = -Math.cos(I.yaw); w.take(h, { folk: f }); h.p.set(I.eye.x + fx * 0.5 - fz * 0.12, I.eye.y - 0.12, I.eye.z + fz * 0.5 + fx * 0.12); h.q.copy(cam.quaternion); run(w, 0.5); w.draw(); shot(w.scene); w.letGo(h, h.v); }
+  w.dispose(); }
+window.DONE = true;
