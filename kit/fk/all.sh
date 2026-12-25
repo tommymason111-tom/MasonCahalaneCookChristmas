@@ -1,0 +1,1 @@
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; . $S/peo/env.sh; cd $S/fk; for i in heather linden bracken; do nice -n 6 $PY $S/t/folk/tools/dream/people/dippers.py $i $S/fk/w 2048 > $i.log 2>&1; echo done $i; done

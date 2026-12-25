@@ -1,0 +1,9 @@
+// what there is in a house: its doors, the things stood in it, the loose things, the details
+const L = require('./jc_lib.js'); module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay'; const pg = await L.open(o, { place, mode: 'roam' });
+  await pg.evaluate(async () => { await J.run(3); for (let i = 0; i < 60 && !(XM.details && XM.details.ready && XM.taps); i++) { await J.run(1); await J.w(200); } });
+  log(await pg.evaluate(() => { const R = XM.room, V = XM.THREE.Vector3, S = R.scale || 1, f = (n) => +n.toFixed(2); let o = 'SCALE ' + S + ' keys ' + Object.keys(R).join(' ') + '\n';
+    const D = (R.doors || []).map(d => { d.group.updateWorldMatrix(true, false); const p = new V().setFromMatrixPosition(d.group.matrixWorld); return d.name + ' [' + d.constructor.name + ' ' + [f(p.x), f(p.y), f(p.z)] + ']'; }); o += 'DOORS ' + D.join('; ') + '\n';
+    const M = new Map(); for (const s of R.stood || []) (M.get(s.id) || M.set(s.id, []).get(s.id)).push([f(s.x * S), f(s.y), f(s.z * S), f(s.ry || 0)].join(',') + (s.out ? 'o' : '') + (s.sway ? 'w' : '')); o += 'STOOD ' + [...M].map(([k, l]) => k + ' x' + l.length + ' ' + l.slice(0, 3).join(' | ')).join('\n  ') + '\n';
+    o += 'LOOSE ' + XM.loose.list.map(e => e.name).join('; ') + '\n';
+    o += 'DETAILS ' + XM.details.D.placed.join('; ') + '\nSKIPPED ' + XM.details.D.skipped.join('; ') + '\n';
+    o += 'ZONES ' + JSON.stringify(R.zones).slice(0, 3000) + '\n'; const kids = {}; XM.scene.traverse(q => { if (q.isMesh) { const k = (q.name || '-') + '/' + ((q.material && (q.material.name || q.material.type)) || '') + (q.userData.live ? ' live' : ''); kids[k] = (kids[k] || 0) + 1; } }); o += 'MESH ' + Object.entries(kids).map(e => e.join(' x')).join('; ') + '\n'; o += 'INFO ' + JSON.stringify(XM.renderer.info.memory) + ' ' + XM.renderer.info.programs.length; return o; })); };
