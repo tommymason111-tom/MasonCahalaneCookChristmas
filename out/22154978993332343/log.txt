@@ -1,0 +1,2 @@
+pld1 12s hero there 0 ms, warmed undefined
+pld1 13s SAYS sharper: strips could not be checked
