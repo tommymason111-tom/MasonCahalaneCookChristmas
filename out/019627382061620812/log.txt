@@ -1,0 +1,16 @@
+Lfling 42s visit 1: picked to in 18.8 s
+Lfling 45s visit 1: click to first picture 65 ms
+Lfling 45s v1 0 first 3s: 109 pictures, gap middle 26.8 1in20 56 worst 163; own middle 4.1 1in20 11.4 worst 51; between middle 22.0 1in20 54
+Lfling 45s v1 1 start: 105 pictures, gap middle 28.8 1in20 47 worst 152; own middle 2.0 1in20 8.4 worst 13; between middle 26.2 1in20 46
+Lfling 45s v1 2 who: 128 pictures, gap middle 25.4 1in20 57 worst 89; own middle 1.9 1in20 6.3 worst 8; between middle 22.7 1in20 52
+Lfling 45s v1 3 house: 90 pictures, gap middle 32.3 1in20 114 worst 174; own middle 1.9 1in20 7.3 worst 11; between middle 30.3 1in20 111
+Lfling 45s v1 4 what: 80 pictures, gap middle 36.8 1in20 83 worst 125; own middle 2.7 1in20 12.0 worst 43; between middle 31.8 1in20 68
+Lfling 45s v1 5 lights: 342 pictures, gap middle 41.7 1in20 130 worst 294; own middle 1.4 1in20 6.2 worst 62; between middle 38.7 1in20 127
+Lfling 45s v1 6 in: 44 pictures, gap middle 48.5 1in20 100 worst 274; own middle 23.8 1in20 47.9 worst 77; between middle 23.0 1in20 49
+Lfling 45s longest: 294(1) photos>photos +22.1, 209(1) photos>details +23.8, 198(5) details>details +24.7, 190(5) photos>photos +23.2, 185(5) photos>photos +21.7, 174(1) photos>photos +13.4, 173(9) photos>photos +22.8, 171(6) spawns>spawns +21.3, 171(45) spawns>photos +21.5, 163(51) hall-all>hall-all +0.1, 162(7) photos>photos +22.5, 160(1) photos>photos +21.9, 152(6) hall-all>hall-all +5.6, 152(1) photos>photos +23.5, 150(3) photos>photos +11.6, 150(52) sent>sent +33.6, 145(1) spawns>spawns +21.1, 134(5) details>details +26.3, 133(2) details>details +26.7, 132(1) details>details +24.9, 132(1) details>details +25.8, 130(1) photos>photos +23.7
+Lfling 45s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:41801/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:41801/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:41801/js/pace.j

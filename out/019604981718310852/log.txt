@@ -4,3 +4,5 @@ PPapcnew 104s OLD visit 1: menu 1125; LET'S GO to PLAY 32338 ms, 8 there, worst 
 PPapcnew 128s OLD visit 2: menu 1262; LET'S GO to PLAY 17039 ms, 8 there, worst gap on the way 2467; first 3 s: middle 83.3, worst 467
 PPapcnew 167s NEW visit 1: menu 1080; LET'S GO to PLAY 31774 ms, 8 there, worst gap on the way 2033; first 3 s: middle 650.0, worst 2183
 PPapcnew 192s NEW visit 2: menu 1232; LET'S GO to PLAY 18188 ms, 8 there, worst gap on the way 2583; first 3 s: middle 233.3, worst 1917
+PPapcnew 235s OLD visit 1: menu 1153; LET'S GO to PLAY 35228 ms, 8 there, worst gap on the way 2217; first 3 s: middle 50.1, worst 683
+PPapcnew 256s OLD visit 2: menu 686; LET'S GO to PLAY 14854 ms, 8 there, worst gap on the way 1933; first 3 s: middle 66.7, worst 467
