@@ -1,0 +1,2 @@
+bartex 0s PAGE LOADED 7/index.html?go=1&q=medium&me=tommy&place=sandybay&mode=roam
+bartex 4s EMPTY PICTURE watch put on at 4 s
