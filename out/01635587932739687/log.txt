@@ -11,3 +11,16 @@ B_cr 63s club BEFORE: nothing going on PROCESSOR TIME (224 pictures; thread cloc
    every piece of work: middle 10.4 95th 14 99th 14.8 most 15.5 | over 8 225 over 11 126 over 16 0 over 33 0 | 8 more than usual 0
    garbage: 4 stops over 1 ms, most 2.1, 0 a picture
    longest: 15.5  | 15.4  | 15  | 14.8  | 14.7  | 14.5  | 14.4  | 14.4  | 14.3  | 14.3 
+B_cr 81s club first go ["raygun: down at once 3","minigun: down at once 1","rpg: down at once 2"]
+B_cr 81s CLUB FIRST GO pictures handed over: 1024x128 2048k x33, texSubImage2D 401k x1
+B_cr 81s CLUB FIRST GO (541 pictures, processor slowed 1x)
+   picture: middle 11.2 95th 16.6 99th 22.3 most 47.7 | over 8 529 over 11 287 over 16 35 over 33 3 | 8 more than usual 9
+   draws 315 most 333, triangles 1414k most 1452k, shapes 648>703, pictures 423>428, programs 210>210, bits of food 44>44 (most 44, moving at once 0), bodies 251>251 contacts most 18, to the chip: pictures 84.5 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 1.5 ms
+B_cr 81s CLUB FIRST GO PROCESSOR TIME (541 pictures; thread clock true)
+   picture: middle 12.7 95th 17.5 99th 21.8 most 46.6 | over 8 540 over 11 462 over 16 74 over 33 2 | 8 more than usual 12
+   and side work: middle 12.8 95th 17.7 99th 21.9 most 46.7 | over 8 540 over 11 465 over 16 76 over 33 2 | 8 more than usual 12
+   every piece of work: middle 11.6 95th 16.8 99th 20.6 most 46.6 | over 8 541 over 11 463 over 16 74 over 33 2 | 8 more than usual 12
+   garbage: 13 stops over 1 ms, most 3, 0.1 a picture
+   longest: 46.6 raygun shot 1 at olive 2.1m +0 | 40.4 gc 2.5 MinorGC V8.GCScavenger  raygun shot 1 at olive 2.1m +65 | 29.9 raygun shot 1 at olive 2.1m +123 | 24.3 raygun shot 2 at cyril 8.3m +0 | 23.6 raygun shot 2 at cyril 8.3m +35 | 21.8 rpg shot 2 at queenie 9.4m +282 | 21.2 rpg shot 2 at queenie 9.4m +382 | 20.7 raygun shot 1 at olive 2.1m +172 | 20.6 rpg shot 1 at norman 7.8m +45 | 19.9 rpg shot 2 at queenie 9.4m +349
+B_cr 81s club first go by shot: take out raygun: mid 10.9 most 16.4 | raygun shot 1: mid 16 most 47.7 | raygun shot 2: mid 12.8 most 24.3 | take out minigun: mid 10.8 most 14.5 | minigun shot 1: mid 11.2 most 19 | take out rpg: mid 9.8 most 12.1 | rpg shot 1: mid 12.4 most 22.3 | rpg shot 2: mid 10.7 most 19.8
+B_cr 81s PROBLEMS 1 warning sharper: strips could not be checked
