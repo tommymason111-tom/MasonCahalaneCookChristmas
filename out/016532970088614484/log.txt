@@ -1,0 +1,4 @@
+iwn1 15s ok Barry (0 to the side): past after 22 s, stood 16 s, closest 0.89 m; -4.2 w, -1.3 w, 0.0h i, 0.1h i, 0.1h i, 0.1h i, 0.0h i, 0.0h i, 0.0h i, 0.1 w, 0.7 w, 3.0 w; 3.0 Merry Christmas, Tommy! Nine thousand and four. Ni | 9.5 I did the washing-up on the spot yesterday. Four h
+iwn1 15s ok Dot (0.3 to the side): past after 31 s, stood 25 s, closest 0.89 m; -3.9 w, -4.0h i, -4.0h i, -4.0 w, -1.9h i, -1.9h i, -1.9h i, -1.9h i, -1.9h i, -1.9h i, -0.4 w, 0.1 w, 0.1 w, 0.7 w, 0.7 w, 1.6 w; 7.5 Your nan came with me once. As far as the biscuits | 13.5 I've got a tune in my head that goes at exactly th
+iwn1 15s ok Des CAR in it -0.53 (-0.3 to the side): past after 15 s, stood 4.5 s, closest 8.60 m; -4.7 w, -2.8 w, -1.2 i, -1.2 i, -1.2 i, -0.9 w, -0.2 w, 1.0 w; 
+iwn1 15s PROBLEMS 1 warning sharper: strips could not be checked
