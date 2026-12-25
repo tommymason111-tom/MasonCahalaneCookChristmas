@@ -6,9 +6,9 @@ def rep(a,b,n=1):
 bits="""    const bits = (o) => { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; };      // (anything with a light in it: the pieces it's made of)
 """
 i=s.index(bits); j=s.index("    let t0 = performance.now(); for (const o of hid() || W.early ? bits(scene).flatMap(each)"); block=s[i:j]
-print(block[len(bits):][:300]); assert block.count('\n')==4,block.count('\n')
+print(block[len(bits):][:300]); assert block.count('\n')==3,block.count('\n')
 s=s[:i]+"    const each = kindsIn(new Set());\n"+s[j:]
-rep("    for (const o of hid() || W.early","    for (const o of hid() || W.early") if False else None
+
 rep("room.built = await asBuilt(scene);","""// (behind a headset's menus: one of each kind of thing at a time, as a big piece can have a dozen shaders in it, and the chip takes them one by one: chipload.js)
 function bits(o) { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; }      // (anything with a light in it: the pieces it's made of)
 function kindsIn(kinds) { return (o) => { const L = []; o.traverse(x => { for (const m of x.material && (x.isMesh || x.isPoints || x.isLine || x.isSprite) ? (Array.isArray(x.material) ? x.material : [x.material]) : []) { const g = x.geometry, k = [m.uuid, x.isInstancedMesh, !!x.instanceColor, x.isSkinnedMesh, x.isBatchedMesh, x.receiveShadow, g && Object.keys(g.attributes).length, g && !!g.morphAttributes.position].join(); if (!kinds.has(k)) { kinds.add(k); L.push(x); break; } } }); return L.map(x => ({ traverse(f) { f(x); }, traverseVisible() {} })); }; }
