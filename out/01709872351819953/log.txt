@@ -1,0 +1,22 @@
+f_bl_quest 12s SAYS sharper: strips could not be checked
+f_bl_quest 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8982}
+f_bl_quest 35s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+f_bl_quest 46s 
+folk ["dot stood -12.2,0.8,-22.4","wilf stood -7,0.9,47.9","olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.3,0.9,8.6","cyril sat 6.5,0.9,-6"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+ok  400 shots from inside stay inside out 0 by the door or far 0
+NOT pistol knocks them over marge cross on them true true down 0 up to 0.96
+NOT ak knocks them over olive cross on them true true down 0 up to 0.96
+ok  shotgun knocks them over olive cross on them true true down 1 up to 1
+NOT minigun knocks them over clive cross on them true true down 0 up to 0.94
+ok  raygun knocks them over dot cross on them true true down 1 up to 3.59
+NOT rpg knocks them over wilf cross on them false false down 0 up to 0.9
+ok  everybody up again 0.0 s []
+said ["marge: I do the bingo here on Thursdays. Legs eleven. Not mine, I stopped at two.","marge: SHHH!","marge: Oi! That's my good cardigan!","olive: Ooh! My sit-upon!","marge: Put Olive DOWN! In the correct PLACE!","marge: Put Olive DOWN! In the correct PLACE!","clive: Norman! Was that your knee?","clive: Merry Christmas! You play? Winner stays on. I'm the winner."]
+counted for the police 0 ,, ,,
+ok  nobody in the family can be hit 8 looked at
+ok  a bang at Nan's does nothing to them ["idle","idle","idle","walk","idle","idle","walk","idle"]
+6 ok, 4 not ["pistol knocks them over","ak knocks them over","minigun knocks them over","rpg knocks them over"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+f_bl_quest 46s errors 0
+f_bl_quest 46s PROBLEMS 1 warning sharper: strips could not be checked
