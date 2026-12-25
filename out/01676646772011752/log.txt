@@ -5,3 +5,12 @@ pl_a8_houset 40s  while choosing: busy 142 stops [[5153,82]] played as [{"me":"c
 pl_a8_houset 40s  long 310+172 8383+1554 10125+256 10542+317 11142+652 12386+311 12698+212
 pl_a8_houset 40s  gpu {"shaders":139,"texs":252,"geos":470,"heap":244,"peak":0,"now":0}
 pl_a8_houset 40s  asked for before ready: things 6: 11.5; family 8: 5.7; ready 5: 5.1; js 211: 2.4; surfaces 2: 2.3; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a8_houset 59s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_a8_houset 60s RESULT v2 tewkes 20 Mbps menu 1500: title 588 pressed 6694 ready 13378 (6684 after) in 16031 (9337 after) all 16205 | MB down by ready 19.4 by in 20.9 files 19 total 28.4 | busy 4142 worst 898 after ready worst 0
+pl_a8_houset 60s  marks menu-done 647 | models-in 649 | level 2109 | atlas 4028 | spawns 4272 | photos 4373 | warmup 4595 | warm-tex 5017 | warm-refl 5442 | warm-geo 5442 | warm-frame 6282 | ready 6463 | family 6686 | in-lisa 6694 | in-joan 7911 | in-tommy 8173 | in-karen 8345 | in-paul 8554 | in-michael 8765 | in-sophie 8931 | in-jimmy 9169 | photos-late 9341
+pl_a8_houset 60s  while choosing: busy 3261 stops [[696,93],[2085,251],[2337,71],[2990,898],[3888,97],[4028,166],[4428,423],[5049,222],[5420,100],[5521,300],[6279,93],[6373,86],[6480,72],[6562,113]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?go=1&me=charli&place=sandybay&mode=roam"]
+pl_a8_houset 60s  long 2085+251 2990+898 4028+166 4428+423 5049+222 5521+300
+pl_a8_houset 60s  gpu {"shaders":103,"texs":203,"geos":339,"heap":284,"peak":0,"now":0}
+pl_a8_houset 60s  asked for before ready: park 8: 10.4; things 2: 5.2; ready 2: 2.2; surfaces 1: 1.5; other 3: 0.0; voices 2: 0.0; js 1: 0.0
+pl_a8_houset 61s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
