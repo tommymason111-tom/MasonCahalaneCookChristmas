@@ -1,2 +1,16 @@
 bartex 0s PAGE LOADED 3/index.html?go=1&q=medium&me=tommy&place=sandybay&mode=roam
 bartex 5s EMPTY PICTURE watch put on at 4 s
+bartex 57s optic before {"do":"🥃 POUR WHITE RUM","at":"529,550,223,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+bartex 65s optic after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 38
+bartex 67s double before {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 68s double after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 54
+bartex 69s ice before {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 70s ice after {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.21,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 11
+bartex 71s soda before {"do":"🥤 ADD COLA","at":"559,550,161,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.14,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 73s soda after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"White rum and cola","booze":true,"full":0.94,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 28
+bartex 76s drunk {"do":"🥤 POUR COLA","at":"555,550,171,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+bartex 76s coffee before {"do":"☕ MAKE A COFFEE","at":"535,550,210,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+bartex 77s coffee after {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 12
+bartex 77s milk before {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 79s milk after {"do":"","at":"","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 26
+bartex 79s till before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
