@@ -1,2 +1,0 @@
-mem__next 40s {"meshes":1183,"shapes":890,"triangles":1212033,"shapesMB":71.7}
-mem__next 40s PROBLEMS 2 warning sharper: strips could not be checked
