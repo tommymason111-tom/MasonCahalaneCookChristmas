@@ -1,0 +1,6 @@
+vbn 36s karen:sandybay:hangry (got ready: sandybay): IN after 21.3 s, 8 there; 0 shaders
+vbn 36s    bulbs: 0:0.42 4229:0.6 16939:0.68 16975:0.85 17055:0.95 20871:1
+vbn 36s    light 4147 | warmup 4147 | family-ahead 4148 | details 4167 | warm-tex 10846 | warm-refl 13868 | warm-geo 14779 | warm-frame 16051 | made 16067 | waiting 16067 | chosen 16067 | family 16068 | in-joan 16069 | in-lisa 16074 | in-tommy 16081 | in-charli 16744 | in-paul 16747 | in-michael 16970 | in-sophie 16970 | in-jimmy 16972 | photos-late 16973 | all-in 16979 | ready 16982 | ready 16988 | left-done 17267 | walls 17705 | sent 18658 | nearly 21034 | rehearsed 21034 | vr-frame 21038
+vbn 39s    3 s later: 8 there, all in: true
+vbn 40s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
