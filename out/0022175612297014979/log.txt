@@ -1,0 +1,5 @@
+C1q 49s MOVE take-off, one fist: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 46 going out 46 
+C1q 50s MOVE a turn of 100 degrees: biggest change in a picture 1.4 m/s = 1% of flat out, at 0.1 s; speed coming in 46 least 46 most 46 going out 46 
+C1q 51s MOVE both fists: biggest change in a picture 0.8 m/s = 1% of flat out, at 1 s; speed coming in 46 least 46 most 95 going out 95 
+C1q 52s MOVE one fist again: biggest change in a picture 1.9 m/s = 2% of flat out, at 0.1 s; speed coming in 95 least 64.4 most 95 going out 63.9 
+C1q 53s MOVE jump button while flying (a dash): biggest change in a picture 3.1 m/s = 3% of flat out, at 0.2 s; speed coming in 63.9 least 59.3 most 88 going out 58.7 

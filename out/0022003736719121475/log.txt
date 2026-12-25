@@ -40,3 +40,57 @@ sm1t 355s old street  turn   game 4.70 drawing 7.50 all 12.60 | 1 in 20 over 21.
 sm1t 355s ALL old: game 5.41 drawing 7.86 all 13.53 1 in 20 over 21.41 | over 14: 41.7% over 25: 2.4% | 283 draws 1291k tris
 sm1t 355s ALL new: game 4.73 drawing 7.91 all 12.93 1 in 20 over 20.50 | over 14: 37.6% over 25: 1.9% | 289 draws 1265k tris
 sm1t 427s chip old lounge   1081 1052 1159 1115 ms (4 ways) | with no grass 1166 1036 1090 1029 | shaders 206
+sm1t 504s chip new lounge   1242 984 1145 1085 ms (4 ways) | with no grass 1175 1056 1607 1324 | shaders 213
+sm1t 547s chip new hall     689 1111 1158 570 ms (4 ways) | with no grass 708 1100 1103 588 | shaders 213
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 572s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:41031/__iwer.js:6192:57)
+sm1t 578s chip old hall     679 880 949 Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 18
+sm1t 583s chip old bedroom  Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 18
+sm1t 588s chip new bedroom  Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 18
+sm1t 593s chip new kitchen  Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 34
+sm1t 598s chip old kitchen  Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 70
+sm1t 604s chip old front    Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 105
