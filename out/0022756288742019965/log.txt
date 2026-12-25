@@ -1,0 +1,21 @@
+fi1 11s SAYS sharper: strips could not be checked
+fi1 73s old in after 28 s, 1741 pictures, shaders 150 > 164, suits: undefined at 0, going at 17
+fi1 74s old  0-5 s start : usual 13.7 1 in 20 21.9 most 31.1 over 13.9 48% of 182 | between pictures 3.3 ms each | 266 draws 931k | shaders 151 neighbours 0
+fi1 74s old  5-10 s start : usual 13.6 1 in 20 23.4 most 32.1 over 13.9 48% of 180 | between pictures 3.4 ms each | 270 draws 1008k | shaders 153 neighbours 0
+fi1 74s old 10-15 s start : usual 11.6 1 in 20 18.9 most 26.2 over 13.9 25% of 202 | between pictures 3.2 ms each | 268 draws 1021k | shaders 155 neighbours 0
+fi1 74s old 15-20 s start : usual 11.4 1 in 20 18.1 most 26.6 over 13.9 26% of 197 | between pictures 4.0 ms each | 267 draws 1000k | shaders 157 neighbours 0
+fi1 74s old 20-25 s garden: usual 14.4 1 in 20 22.7 most 42.8 over 13.9 56% of 178 | between pictures 4.0 ms each | 304 draws 1221k | shaders 158 neighbours 0
+fi1 74s old 25-30 s garden: usual 12.6 1 in 20 17.5 most 44.3 over 13.9 30% of 200 | between pictures 3.2 ms each | 258 draws 1027k | shaders 160 neighbours 0
+fi1 74s old 30-35 s garden: usual 12.3 1 in 20 16.0 most 20.1 over 13.9 21% of 206 | between pictures 2.8 ms each | 249 draws 1005k | shaders 161 neighbours 0
+fi1 74s old 35-40 s garden: usual 13.8 1 in 20 18.9 most 22.0 over 13.9 48% of 195 | between pictures 2.8 ms each | 283 draws 1113k | shaders 163 neighbours 0
+fi1 74s old 40-45 s garden: usual 12.9 1 in 20 18.5 most 22.6 over 13.9 33% of 201 | between pictures 3.0 ms each | 295 draws 1199k | shaders 164 neighbours 0
+fi1 144s new in after 24 s, 1722 pictures, shaders 146 > 197, suits: undefined at 0, going at 18
+fi1 144s new  0-5 s start : usual 13.5 1 in 20 20.7 most 26.3 over 13.9 45% of 188 | between pictures 2.7 ms each | 238 draws 1046k | shaders 148 neighbours 0
+fi1 144s new  5-10 s start : usual 14.4 1 in 20 21.7 most 33.5 over 13.9 61% of 176 | between pictures 3.6 ms each | 253 draws 1152k | shaders 155 neighbours 1
+fi1 144s new 10-15 s start : usual 14.0 1 in 20 20.7 most 33.2 over 13.9 50% of 184 | between pictures 3.2 ms each | 253 draws 1198k | shaders 163 neighbours 1
+fi1 144s new 15-20 s start : usual 13.4 1 in 20 20.0 most 29.8 over 13.9 45% of 188 | between pictures 3.4 ms each | 248 draws 1232k | shaders 169 neighbours 1
+fi1 144s new 20-25 s garden: usual 12.6 1 in 20 18.4 most 22.5 over 13.9 37% of 204 | between pictures 2.2 ms each | 271 draws 1128k | shaders 174 neighbours 1
+fi1 144s new 25-30 s garden: usual 11.3 1 in 20 19.0 most 24.1 over 13.9 20% of 209 | between pictures 2.2 ms each | 213 draws 681k | shaders 185 neighbours 1
+fi1 144s new 30-35 s garden: usual 11.7 1 in 20 17.8 most 24.9 over 13.9 24% of 202 | between pictures 2.8 ms each | 201 draws 660k | shaders 191 neighbours 1
+fi1 144s new 35-40 s garden: usual 12.3 1 in 20 21.0 most 28.0 over 13.9 32% of 189 | between pictures 3.4 ms each | 251 draws 1078k | shaders 191 neighbours 1
+fi1 144s new 40-45 s garden: usual 13.2 1 in 20 21.1 most 31.5 over 13.9 45% of 181 | between pictures 2.8 ms each | 273 draws 1082k | shaders 197 neighbours 1
