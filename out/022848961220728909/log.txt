@@ -1,1 +1,7 @@
 rb_q1 9s SAYS sharper: strips could not be checked
+rb_q1 184s ready-made: {"tricks":true} agent Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0.0.x.x.x Chrome/126.0.
+rb_q1 184s fetched: tricks.bin?v=9ed28b34b9 200, tricks.tex?v=b180ebb36f 200
+rb_q1 184s going fast: lit 61547 different 0 most 0 | lit 62567 different 0 most 0 | lit 526179 different 0 most 0
+rb_q1 184s snowing: lit 5600 different 0 most 0 | lit 5963 different 0 most 0
+rb_q1 184s snow lying: lit 13033 different 0 most 0 | lit 10111 different 0 most 0
+rb_q1 185s PROBLEMS 1 warning sharper: strips could not be checked
