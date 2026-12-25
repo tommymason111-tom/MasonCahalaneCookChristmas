@@ -1,0 +1,3 @@
+lg2_blgo3 16s SAYS sharper: strips could not be checked
+lg2_blgo3 27s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":11858}
+lg2_blgo3 43s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
