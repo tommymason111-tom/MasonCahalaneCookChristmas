@@ -1,8 +1,0 @@
-cB 35s run: {"skipped":[],"signs":"244 door 2, 244 door 2, 242 door 2, 243 door 8, 244 8, 244 2, 244 2, 244 4, 243 142, 242 94, 244 70","sheets":["244:2048x2016","242:2048x1884","243:2048x1856"],"birds":"39 of which there 19","cards":1,"at":[2.1,1.8,2.61],"shut":"0001 -0.45","tap":0,"justOpen":"1110 -1.03","open":"1110 -2.35","shutAgain":"0001 -0.45","end":"1110 -2.35","doors":["the freezer's door open true","the fridge's door open true"]}
-cB 45s cards draws 159 triangles 797654 listed 340
-cB 48s fridge draws 264 triangles 709298 listed 534
-cB 51s fridge2 draws 226 triangles 888396 listed 462
-cB 53s wall draws 223 triangles 970683 listed 460
-cB 54s birds draws 132 triangles 584948 listed 286
-cB 55s memory {"geometries":475,"textures":354}
-cB 55s PROBLEMS 1 warning sharper: strips could not be checked
