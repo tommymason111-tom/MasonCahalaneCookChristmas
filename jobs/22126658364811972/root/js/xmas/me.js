@@ -36,13 +36,13 @@ export class Me {
     //  higher: the foot went there in the one picture. It goes over to it instead)
     G.target = (f, ...q) => { const n = r0(), on = f.goes === n - 1 || f.goes === n, x = f.tx, y = f.ty, z = f.tz; aim.call(G, f, ...q); f.goes = n; if (on) { const k = ease(G.dtLast || 0.016, 0.04); f.tx = x + (f.tx - x) * k; f.tz = z + (f.tz - z) * k; f.ty = y + (f.ty - y) * k; } };
     G.land = (f) => { f.goes = -9; land.call(G, f); }; this.s = 1; this.stand = 0; this.fresh = true; this.up = 0; this.bob = 0; this.bounce = 0; this.back = { p: 0, q: 0, on: false }; this.sway = 0; this.ground = 0; this.go = 0; this.come = 0; this.sat = 0;
-    this.eye = v3(); this.look = q4(); this.neck = v3(); this.eyeB = null; this.air = 0; this.W = null; this.drawnAt = v3(); rag.drawnAt = this.drawnAt;
+    this.eye = v3(); this.look = q4(); this.neck = v3(); this.eyeB = null; this.drawnAt = v3(); rag.drawnAt = this.drawnAt;
     this.arm = { L: this.side('L'), R: this.side('R') }; this.real = this.deck = null; this.floor = (x, z) => (this.deck !== null ? this.deck / this.s : this.real ? this.real(x * this.s, z * this.s) / this.s : 0);
     // (what they're stood on: the same as you, whose view goes up a step a bit at a time. On its own way up the front step it was behind you, then ahead of you: a jolt right through it)
     rag.easeFloor = () => {}; rag.rootFloor = () => this.ground / this.s;
-    rag.armLate = () => { const G = this.gait; if (this.sat > 0) rag.swayX = this.sway; if (this.air > 0) { rag.bob = this.bob; rag.swayX = this.sway; this.trail(this.air); }
+    rag.armLate = () => { const G = this.gait; if (this.sat > 0) rag.swayX = this.sway;
       // (a long stride drops the hips for the legs to reach (gait.js), and your head would've gone with them: it stays where it is, and it's the leg that gives. Not both of them hauled up off the floor and dropped again)
-      else if (rag.bob < this.bob - 1e-5) { rag.bob = this.bob; if (!this.sat) { G.solveLegs(false); for (let i = 0; i < 4; i++) G.wq[i].copy(rag.pose[LEGS[i]]); } }
+      if (rag.bob < this.bob - 1e-5) { rag.bob = this.bob; if (!this.sat) { G.solveLegs(false); for (let i = 0; i < 4; i++) G.wq[i].copy(rag.pose[LEGS[i]]); } }
       for (const k of ['L', 'R']) { const A = this.arm[k]; if (A.w > 0.001) handTo(this.c, k, A.T); } };
   }
   side(k) { return { k, name: 'lArm' + k, w: 0, on: false, raw: v3(), T: { at: v3(), on: 'fist', along: v3(), thumb: v3(), pole: v3(), w: 0 }, F: { curl: 0.2, mid: 0.2, index: 0.2, ring: 0.2, pinky: 0.2, thumb: 0.2 }, moved: v3() }; }
@@ -92,7 +92,7 @@ export class Me {
     const r = this.rag, c = this.c, p = this.g.player, G = this.gait, k = p.scale || 1, P = r.parts, eyeWas = Gait.eye, floorWas = FLOOR.at; if (!r.bones) return;
     this.suit(); this.head(); if (!this.stand) this.watch(dt);
     const eB = this.eyeB, s = k * clamp(this.stand / (eB.y + 0.005), 0.55, 1.32); if (Math.abs(s - this.s) > 0.12 * this.s) this.fresh = true; this.s = s;
-    const HR = this.g.hero, W = this.W = HR && HR.on && HR.flow || null, E = _d.copy(this.eye); E.y -= this.up; if (W) E.y -= W.dip * (this.xr ? 0.6 : 1);      // (a suit on: flow.js says how his body's going. His knees give as he lands) E.divideScalar(s); this.look.multiply(ABOUT);
+    const E = _d.copy(this.eye); E.y -= this.up; E.divideScalar(s); this.look.multiply(ABOUT);
     const K = this.seat(s), at = this.at;
     this.real = this.g.room.floorAt || null; FLOOR.at = this.floor; Gait.eye = null;
     try {
@@ -115,13 +115,11 @@ export class Me {
       _q.copy(r.yawQ).invert(); _n.set(N.x - r.root.x, N.y - FLOOR.up - r.rootFloor(), N.z - r.root.z).applyQuaternion(_q);
       const Tl = hd.a.y - pl.a.y, drop = Math.max(0, hd.a.y + bob - _n.y), fz = _n.z - hd.a.z, fx = _n.x - hd.a.x, low = 0.24 * (pl.a.y / 0.9);
       let lean = clamp(drop * 0.85, 0, 0.62) + clamp(fz / Tl, -0.12, 0.5) * 0.75; const most = _n.y - low; if (most < Tl * Math.cos(lean)) lean = Math.max(lean, Math.acos(clamp(most / Tl, 0.2, 1))); const over = clamp(-fx / Tl, -0.4, 0.4) * 0.75;
-      const twist = (this.xr || K ? clamp(wrap(face - r.yaw), -1, 1) * (0.35 + 0.1 * K) : 0) + (W && !K ? W.twist : 0), air = this.air = W && !K ? W.k : 0; if (W && !K) lean += W.lean * (1 - air);
+      const twist = this.xr || K ? clamp(wrap(face - r.yaw), -1, 1) * (0.35 + 0.1 * K) : 0;
       r.pose.pelvis.premultiply(_q.setFromAxisAngle(X, lean * 0.5)); r.pose.chest.premultiply(_q.setFromAxisAngle(Y, twist)).premultiply(_q.setFromAxisAngle(Z, over)).premultiply(_q.setFromAxisAngle(X, lean));
       const hips = K ? this.sit(K, twist, over, dt) : 0; if (!K || this.fresh) this.back.on = false;
-      // (off the ground with a suit on: his back lies along the way he's going, leaning into a turn, from his neck, which stays where yours is. His legs are after the walk's had its say: trail)
-      if (air > 0) { _q2.setFromAxisAngle(Z, W.roll).multiply(_q.setFromAxisAngle(X, W.lean * 1.04 + 0.05)); r.pose.pelvis.slerp(_q2, air); _q2.setFromAxisAngle(Z, W.roll * 0.9).multiply(_q.setFromAxisAngle(Y, twist)).multiply(_q.setFromAxisAngle(X, W.lean * 0.84)); r.pose.chest.slerp(_q2, air); }
       _a.subVectors(ch.a, pl.a).applyQuaternion(r.pose.pelvis); _b.subVectors(hd.a, ch.a).applyQuaternion(r.pose.chest); _c.copy(_n).sub(_a).sub(_b).sub(pl.a);
-      const lo = low - pl.a.y; r.bob = this.bob = clamp(_c.y, lo + (hips - 0.06 - lo) * K, Math.max(bob, 0) + 0.1); if (air > 0) r.bob = this.bob += (_c.y - this.bob) * air; if (K) this.knees(K, hips - r.bob); r.swayX = this.sway = _c.x; r.shiftZ = _c.z;
+      const lo = low - pl.a.y; r.bob = this.bob = clamp(_c.y, lo + (hips - 0.06 - lo) * K, Math.max(bob, 0) + 0.1); if (K) this.knees(K, hips - r.bob); r.swayX = this.sway = _c.x; r.shiftZ = _c.z;
       // your head, turned and tipped as it is
       r.pose.head.copy(_q.copy(r.yawQ).invert()).multiply(this.look);
       for (const h of [this.arm.L, this.arm.R]) { const g = h.k === 'L' ? 1 : -1, T = h.T; if (h.w <= 0) continue;
@@ -136,14 +134,6 @@ export class Me {
     for (const h of [this.arm.L, this.arm.R]) { if (!h.on || !r.handAxes || !r.handAxes[h.name]) { h.moved.set(0, 0, 0); continue; } const ax = r.handAxes[h.name], i = r.list.indexOf(P[h.name]), fk = r._fk[i], hp = r.handPose[h.name];
       _a.subVectors(ax.knuckle, ax.wrist).applyQuaternion(hp.q).add(ax.wrist).sub(P[h.name].def.center).applyQuaternion(fk.q).add(fk.p).multiplyScalar(s); _a.y += this.up; h.moved.subVectors(_a, h.raw); }
   }
-
-  // OFF THE GROUND, in a suit: his legs behind him, one a bit more bent than the other, swinging out as he turns, toes pointed; and an arm that isn't doing anything trailing with them. (hero/flow.js: sprung, so never held)
-  trail(k) {
-    const r = this.rag, W = this.W, P = r.pose, F = r.footPose, put = (n, x, y, z, w) => { _q.copy(P[n]); r.aim(n, x, y, z); _q2.copy(P[n]); P[n].copy(_q).slerp(_q2, w); };
-    for (const g of [1, -1]) {
-      const s = g > 0 ? 'L' : 'R', b = Math.max(0, W.knee + g * W.gap * 0.5), t = W.legs - b * 0.5 + g * W.gap * 0.3, u = t + b * 1.15, x = Math.sin(W.side) + g * 0.055, y = Math.cos(W.side); put('uLeg' + s, x, -Math.cos(t) * y, -Math.sin(t) * y, k); put('lLeg' + s, x * 1.15 - g * 0.03, -Math.cos(u) * y, -Math.sin(u) * y, k);
-      if (F && F['lLeg' + s]) F['lLeg' + s].q.slerp(_q.setFromAxisAngle(X, 0.62), k);
-      const w = k * (1 - this.arm[s].w); if (w > 0.01) { const a = W.legs * 0.9 - 0.12 + 0.1 * g * W.gap, e = a - 0.4; put('uArm' + s, g * 0.36 + W.side * 0.6, -Math.cos(a), -Math.sin(a), w); put('lArm' + s, g * 0.22 + W.side * 0.7, -Math.cos(e), -Math.sin(e), w); } } }
 
   // SAT DOWN: how far they are into (or out of) the seat, and which one, as it is to somebody their size
   seat(s) {

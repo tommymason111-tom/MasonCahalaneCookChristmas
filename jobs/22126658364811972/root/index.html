@@ -148,7 +148,7 @@
     "./js/roundroom.js": "./js/roundroom.js?v=3b5df4e93f",
     "./js/seating.js": "./js/seating.js?v=485905cebb",
     "./js/segment.js": "./js/segment.js?v=a892708073",
-    "./js/shaderahead.js": "./js/shaderahead.js?v=2138320651",
+    "./js/shaderahead.js": "./js/shaderahead.js?v=07603d505e",
     "./js/shaderlist.js": "./js/shaderlist.js?v=9371d8927d",
     "./js/sharper.js": "./js/sharper.js?v=9a755c67a6",
     "./js/shoulders.js": "./js/shoulders.js?v=a38174b1b9",
@@ -448,13 +448,13 @@
     "./js/xmas/hero/foe_shape.js": "./js/xmas/hero/foe_shape.js?v=0482fd5699",
     "./js/xmas/hero/folk.js": "./js/xmas/hero/folk.js?v=bb4275bab0",
     "./js/xmas/hero/fx.js": "./js/xmas/hero/fx.js?v=883e36cf68",
-    "./js/xmas/hero/hero.js": "./js/xmas/hero/hero.js?v=a971c563ea",
+    "./js/xmas/hero/hero.js": "./js/xmas/hero/hero.js?v=581fa00eb7",
     "./js/xmas/hero/kit.js": "./js/xmas/hero/kit.js?v=e80128ced3",
     "./js/xmas/hero/lines.js": "./js/xmas/hero/lines.js?v=7eb0ba2f81",
     "./js/xmas/hero/mighty.js": "./js/xmas/hero/mighty.js?v=2ea5ddd022",
     "./js/xmas/hero/movepics.js": "./js/xmas/hero/movepics.js?v=f4217713bb",
     "./js/xmas/hero/noise.js": "./js/xmas/hero/noise.js?v=dd2b827bba",
-    "./js/xmas/hero/raid.js": "./js/xmas/hero/raid.js?v=42072be5a7",
+    "./js/xmas/hero/raid.js": "./js/xmas/hero/raid.js?v=458aeeef35",
     "./js/xmas/hero/raid_lines.js": "./js/xmas/hero/raid_lines.js?v=cec3e58267",
     "./js/xmas/hero/raid_mind.js": "./js/xmas/hero/raid_mind.js?v=27cb1dfb90",
     "./js/xmas/hero/raid_powers.js": "./js/xmas/hero/raid_powers.js?v=d3f12f8a4f",
@@ -518,9 +518,9 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=8b1ea2cd2e",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=b9a9cafe6c",
     "./js/xmas/lot.js": "./js/xmas/lot.js?v=0fa464c164",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=010cd98c6a",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=d325a78350",
     "./js/xmas/me.js": "./js/xmas/me.js?v=f6f056e71b",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=bed5a5bfeb",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=491d091f4c",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=171f58f11d",
     "./js/xmas/moving.js": "./js/xmas/moving.js?v=9e5d4b6940",
     "./js/xmas/moving_bits.js": "./js/xmas/moving_bits.js?v=ac5995ab08",
@@ -618,14 +618,14 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=bed5a5bfeb">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=491d091f4c">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/hero/fan.js?v=a8ebe34eee">
   <link rel="modulepreload" href="./js/xmas/gadgets.js?v=207add1ae5">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/book.js?v=5168e36525">
   <link rel="modulepreload" href="./js/xmas/fingermarks.js?v=e0518f32c1">
-  <link rel="modulepreload" href="./js/xmas/main.js?v=010cd98c6a">
+  <link rel="modulepreload" href="./js/xmas/main.js?v=d325a78350">
   <link rel="modulepreload" href="./js/xmas/ledger.js?v=a5a0a1ea42">
   <link rel="modulepreload" href="./js/cheapcopy.js?v=3bde084739">
   <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
@@ -706,7 +706,7 @@
   <link rel="modulepreload" href="./js/xmas/clout.js?v=2c552350b6">
   <link rel="modulepreload" href="./js/xmas/practise.js?v=6113f1f87c">
   <link rel="modulepreload" href="./js/xmas/ahead.js?v=574c092a91">
-  <link rel="modulepreload" href="./js/shaderahead.js?v=2138320651">
+  <link rel="modulepreload" href="./js/shaderahead.js?v=07603d505e">
   <link rel="modulepreload" href="./js/line.js?v=cd49f8177c">
   <link rel="modulepreload" href="./js/piccache.js?v=3c14276a62">
   <link rel="modulepreload" href="./js/levels/clubspec.js?v=16bbf503d9">
@@ -922,7 +922,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.115.2';
+    window.GAME_BUILD = '2.115.3';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -1717,7 +1717,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=bed5a5bfeb"></script>
-  <script type="module" src="./js/xmas/main.js?v=010cd98c6a"></script>
+  <script type="module" src="./js/xmas/menu.js?v=491d091f4c"></script>
+  <script type="module" src="./js/xmas/main.js?v=d325a78350"></script>
 </body>
 </html>
