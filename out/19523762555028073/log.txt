@@ -1,0 +1,9 @@
+h2dquest 14s dusk ["ffb36e","ffcebc","ffd7c5"]
+h2dquest 19s full 18
+h2dquest 19s {"most":"11 samplers "}
+h2dquest 19s in
+h2dquest 30s street 10442 draws 144 triangles 242741
+h2dquest 31s streetw 1760 draws 142 triangles 227973
+h2dquest 35s garden 3407 draws 174 triangles 483626
+h2dquest 41s gardenh 5816 draws 342 triangles 901565
+h2dquest 41s PROBLEMS 1 warning sharper: strips could not be checked
