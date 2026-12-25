@@ -26,11 +26,11 @@ export class Raid {
   // ---------------------------------------------------------------- got ready, a bit a picture, while he's still trying his powers out
   load() { if (this.F || this.coming || !this.on) return this.coming; return this.coming = (async () => {
     const H = this.H, [f, m, p, s, d, l, y] = await Promise.all([import('./foe.js'), import('./raid_mind.js'), import('./raid_powers.js'), import('./raid_shots.js'), import('./raid_sound.js'), import('./raid_lines.js'), import('./lines.js')]); if (H.dead) return; Object.assign(y.SAY, l.RAID); this.din = d.din; this.Mind = m.Mind;
-    const F = new (f.Foes || f.default)(H); await F.load(); if (H.dead) { F.dispose(); return; } const S = new s.Shots(this); await S.load(); this.F = F; F.onDone = (q, how) => this.done(q, how); const P = new p.Powers(this); await P.load(); if (H.dead) { S.dispose(); P.dispose(); F.dispose(); return; } this.shots = S; this.P = P; })().catch(e => { console.warn('hero, robots', e); this.broke = true; }).finally(() => { this.coming = null; }); }
+    const F = new (f.Foes || f.default)(H); await F.load(); if (H.dead) { F.dispose(); return; } const S = new s.Shots(this); await S.load(); F.onDone = (q, how) => this.done(q, how); F.onHit = (q, what, v) => { if (this.P) this.P.hit2(q, what, v); }; F.onStep = (q, l, k) => { if (q.kind !== 'big' && q.d2 < 200) this.din('step', l.p, Math.min(0.5, 0.25 + k * 0.2), 0.06); }; const P = new p.Powers(this); await P.load(); if (H.dead) { S.dispose(); P.dispose(); F.dispose(); return; } this.F = F; this.shots = S; this.P = P; })().catch(e => { console.warn('hero, robots', e); this.broke = true; }).finally(() => { this.coming = null; }); }
   start() { if (this.L.length) { if (this.P) this.P.clear(); return; } const w = this.wave, c = this.count; this.fresh(); this.wave = Math.max(0, w - 1); this.count = c; if (this.on && !this.broke) setTimeout(() => { if (this.H.on && !this.H.dead) this.load(); }, 1500); }
   // the suit's off: they give up, and go. (at once: he's in a car, or in Narnia, or it's a new game)
   stop(at_once) { this.spent = false; this.hp = 1; this.fighting = false; this.due.length = 0; if (this.P) this.P.clear(); if (this.shots) this.shots.clear(); if (at_once) this.none(); else this.away(); this.v++; }
-  none() { for (const M of this.L) M.free(); this.L.length = 0; if (this.F) this.F.clear(); this.due.length = 0; }
+  none() { for (const M of this.L) M.free(); this.L.length = 0; if (this.F && (this.F.list.length || this.F.pieces.some(p => p.on))) this.F.clear(); this.due.length = 0; }
   away() { this.due.length = 0; if (this.shots) this.shots.clear(); for (const M of this.L) if (M.st !== 'leave' && M.f.alive) { M.free(); M.vy = 0; M.set('leave'); } }
   clear() { this.stop(true); this.wave = this.count = 0; this.wait = FIRST; }
   dispose() { this.stop(true); for (const o of [this.P, this.shots, this.F]) if (o) try { o.dispose(); } catch (e) { console.warn('robots', e); } this.F = this.P = this.shots = null; }
@@ -56,7 +56,7 @@ export class Raid {
   // ---------------------------------------------------------------- here they come
   begin() {
     const first = !this.met; this.wave++; this.fighting = true; this.v++; const lot = first ? ['walker'] : LOTS[Math.min(this.wave, LOTS.length) - 1].slice(this.easy > 1 && this.wave > 2 ? 1 : 0); this.due.length = 0; let t = 0.1; for (const k of lot) { this.due.push({ k, t, easy: first || this.wave === 1 }); t += rnd(1.3, 2.4); }
-    if (this.H.o.hud && this.H.o.hud.toast) this.H.o.hud.toast(lot.length > 1 ? `Bad robots! ${lot.length} of them` : 'A bad robot! It\'s after you', 2.6); this.H.say('raid.come'); }
+    if (this.H.o.hud && this.H.o.hud.toast) this.H.o.hud.toast(lot.includes('big') ? `Clatterjacks! ${lot.length} of them, and one's a Thumpjack` : lot.length > 1 ? `Clatterjacks! ${lot.length} of them` : 'A Clatterjack! It\'s after you', 2.6); this.H.say('raid.come'); }
   arrive(q) {
     const H = this.H, fly = q.k === 'flyer', o = _p, ok = (q.easy && !this.met && this.lawn(o)) || this.spot(this.up ? 9 : 6.5, 11, o); if (!ok) { q.t = 1.5; if ((q.n = (q.n || 0) + 1) > 6) this.due.splice(this.due.indexOf(q), 1); return; }
     const f = this.F.spawn(q.k, o.x, o.z, Math.atan2(H.eye.x - o.x, H.eye.z - o.z)); if (!f) { q.t = 3; return; } this.due.splice(this.due.indexOf(q), 1); const M = new this.Mind(this, f, q.k, q.easy); this.L.push(M); this.places(); this.v++;
@@ -102,7 +102,7 @@ export class Raid {
       if (this.spent) { if ((this.sT -= dt) <= 0) this.full(); } else if (this.hp < 1 && this.quiet > 3) { const w = this.hp; this.hp = Math.min(1, this.hp + dt * (this.fighting ? 0.06 : 0.2)); if (Math.floor(w * 40) !== Math.floor(this.hp * 40)) this.v++; }
       if (this.on && this.P) { if (!this.fighting) { this.wait -= dt; if (this.wait <= 0 && this.outT > 2.5 && this.under < 40) this.begin(); }
         else { if (!this.inside) for (let i = this.due.length - 1; i >= 0; i--) { const q = this.due[i]; if ((q.t -= dt) <= 0) { this.arrive(q); break; } } if (!this.due.length && !this.L.length) this.won(); } } }
-    if (!this.P) return; if (this.L.length || this.shots.any || this.P.going) { for (const M of this.L) { if (!M.f.alive) continue; M.update(dt); this.watch(M); this.far(M, dt); } if (this.P) { this.P.update(dt); this.shots.update(dt); }
+    if (!this.P || !this.shots) return; if (this.L.length || this.shots.any || this.P.going) { for (const M of this.L) { if (!M.f.alive) continue; M.update(dt); this.watch(M); this.far(M, dt); } if (this.P) { this.P.update(dt); this.shots.update(dt); }
       let n = 0; for (let i = 0; i < this.L.length; i++) { const M = this.L[i]; if (M.gone || (M.st === 'leave' && M.t > 3.5) || (!M.f.alive && (M.deadT = (M.deadT || 0) + dt) > 0.1)) { if (M.st === 'leave' && !M.gone && this.F.leave) this.F.leave(M.f); continue; } this.L[n++] = M; } if (n !== this.L.length) { this.L.length = n; if (n) this.places(); else if (this.P) this.P.arrow.visible = false; } }
     this.F.update(dt); }
   // left miles behind? It jumps in again near you, once you've slowed down

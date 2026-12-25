@@ -13,7 +13,7 @@ export const KIND = {
 const GRAV = 14, BUSY = new Set(['go', 'wind', 'swing', 'aim', 'fire']), LOOSE = new Set(['reel', 'tied', 'stuck', 'held', 'roped', 'thrown', 'lost', 'blind', 'drop', 'land', 'leave']);
 
 export class Mind {
-  constructor(R, f, kind, easy) { this.R = R; this.H = R.H; this.f = f; this.kind = kind; this.K = KIND[kind]; this.hp = this.K.hp; this.easy = easy; this.st = 'drop'; this.t = 0; this.vy = -14; this.off = 0; this.cool = rnd(1.2, 2.5); this.stop = 0; this.steps = 0; this.jeerT = rnd(2, 6); this.bob = rnd(0, 6); this.seen = false; this.farT = 0; this.goal = V(); this.to = V(); this.from = V(); this.fly = kind === 'flyer'; this.aimAt = 0; this.shot = false; this.dizzy = 0; }
+  constructor(R, f, kind, easy) { this.R = R; this.H = R.H; this.f = f; this.kind = kind; this.K = KIND[kind]; this.hp = this.K.hp; this.easy = easy; this.st = 'drop'; this.t = 0; this.vy = -14; this.off = 0; this.cool = rnd(1.2, 2.5); this.stop = 0; this.jeerT = rnd(2, 6); this.bob = rnd(0, 6); this.seen = false; this.farT = 0; this.goal = V(); this.to = V(); this.from = V(); this.fly = kind === 'flyer'; this.aimAt = 0; this.shot = false; this.dizzy = 0; }
   get busy() { return BUSY.has(this.st); }
   get out() { return LOOSE.has(this.st); }
   set(st) { this.st = st; this.t = 0; this.shot = false; }
@@ -23,7 +23,7 @@ export class Mind {
   face(yaw, k, dt) { this.f.yaw = turn(this.f.yaw + clamp(turn(yaw - this.f.yaw), -k * dt, k * dt)); }
   pose(p) { if (this.f.pose !== p) this.f.pose = p; }
   // legs: with one it hops, with none it crawls
-  get pace() { const h = this.f.has || {}; return this.fly ? 1 : h.legL === false && h.legR === false ? 0.28 : h.legL === false || h.legR === false ? 0.6 : 1; }
+  get pace() { const h = this.f.has || {}; return this.fly || h.legL !== false && h.legR !== false ? 1 : Math.max(0.2, this.f.slow || 0.5); }
   get armed() { const h = this.f.has || {}; return this.fly || h.armL !== false || h.armR !== false; }
 
   // ---------------------------------------------------------------- a step that way, round whoever's in the way, and stopped by whatever's solid. (stop: how long it's been getting nowhere)
@@ -34,7 +34,7 @@ export class Mind {
     const c = R.folk(p, 1.5); if (c) { const x = p.x - c.x, z = p.z - c.z, q = Math.hypot(x, z) || 1, k = (1.6 - Math.min(1.5, q)) * 3, s = (dx * z - dz * x) > 0 ? 1 : -1; dx += x / q * k + z / q * s * sp; dz += z / q * k - x / q * s * sp; }
     const e = this.H.eye, ex = p.x - e.x, ez = p.z - e.z, eq = Math.hypot(ex, ez), near = this.K.r + 0.72; if (eq < near && !R.up) { const k = (near - eq) * 6 / (eq || 1); dx += ex * k; dz += ez * k; }
     const u = Math.min(1, dt * 7); v.x += (dx - v.x) * u; v.z += (dz - v.z) * u; v.y = 0; const x0 = p.x, z0 = p.z; this.slide(p.x + v.x * dt, p.z + v.z * dt); const went = Math.hypot(p.x - x0, p.z - z0); if (dt > 0) { v.x = (p.x - x0) / dt; v.z = (p.z - z0) / dt; } if (sp > 0.5 && went < sp * dt * 0.3) this.stop += dt; else this.stop = Math.max(0, this.stop - dt * 2);
-    this.steps += went; if (this.steps > (this.kind === 'big' ? 1.1 : 0.85)) { this.steps = 0; if (this.d < 14) din('step', p, this.kind === 'big' ? 0.9 : 0.42, 0.09); } return l; }
+    return l; }
   slide(x, z) { const p = this.f.pos, R = this.R; _a.set(x, 0, z); R.solid(_a, this.K.r * 0.7); if (R.indoors(_a.x, _a.z)) { if (!R.indoors(p.x, _a.z)) _a.x = p.x; else if (!R.indoors(_a.x, p.z)) _a.z = p.z; else return; } const y = this.floor(_a.x, _a.z); if (y - p.y > 0.75) return; p.x = _a.x; p.z = _a.z; p.y = y > p.y ? y : Math.max(y, p.y - 0.12); }
   // its own place round you
   place(out, ring = this.K.ring) { const e = this.H.eye, a = this.R.front + this.off; return out.set(e.x + Math.sin(a) * ring, 0, e.z + Math.cos(a) * ring); }
@@ -42,7 +42,8 @@ export class Mind {
   // ---------------------------------------------------------------- once a picture
   update(dt) {
     const f = this.f, p = f.pos, R = this.R; this.t += dt; this.me(); this.cool -= dt; if (this.dizzy > 0) this.dizzy -= dt; const h = f.has || {};
-    if (h.head === false && this.st !== 'blind' && !this.out) this.blind(9);
+    // (foe.js has it: it's down, or its head's off, or it's flying through the air)
+    if (f.own && this.st !== 'held' && this.st !== 'roped' && this.st !== 'drop' && this.st !== 'leave') { if (this.st !== 'reel' && this.st !== 'thrown') this.reel(0.3); this.long = Math.max(this.long, this.t + 0.15); return; }
     if (R.spent && !this.out && this.st !== 'jeer') { this.set('jeer'); this.jeerT = rnd(0.1, 0.8); }
     if (this.fly && this.st !== 'held' && this.st !== 'roped' && this.st !== 'thrown' && this.st !== 'drop') return this.wing(dt);
     switch (this.st) {
@@ -59,14 +60,14 @@ export class Mind {
       case 'aim': this.pose('wind'); this.still(dt); this.face(this.way, 4, dt); if (this.t > this.K.wind * 1.1 * R.slack) { this.set('fire'); this.pose('swing'); } return;
       case 'fire': this.pose('swing'); this.still(dt); if (!this.shot && this.t > 0.16) { this.shot = true; if (this.clear()) R.shots.lump(_a.set(p.x, p.y + this.K.tall * 0.95, p.z), this); } if (this.t > 0.55) { this.set('come'); this.cool = rnd(3.5, 6) * R.slack; } return;
       case 'leap': { const u = Math.min(1, this.t / this.T); if (this.t < 0) { this.pose('wind'); this.still(dt); this.face(Math.atan2(this.to.x - p.x, this.to.z - p.z), 6, dt); return; } this.pose('run'); const y0 = this.from.y, y1 = this.to.y; p.set(this.from.x + (this.to.x - this.from.x) * u, y0 + (y1 - y0) * u + this.high * 4 * u * (1 - u), this.from.z + (this.to.z - this.from.z) * u); f.vel.set((this.to.x - this.from.x) / this.T, 0, (this.to.z - this.from.z) / this.T); if (u >= 1) { p.y = y1; f.vel.set(0, 0, 0); R.landed(this, 0.7); this.stop = 0; this.set(this.seen ? 'come' : 'land'); } return; }
-      case 'reel': this.pose(f.pose === 'stagger' || this.t < 0.05 ? 'stagger' : f.pose); if (this.t > this.long) { this.stop = 0; this.set('come'); this.cool = Math.max(this.cool, 0.8); } p.y += (this.floor(p.x, p.z) - p.y) * Math.min(1, dt * 10); return;
+      case 'reel': if (this.t > this.long) { this.stop = 0; this.set('come'); this.cool = Math.max(this.cool, 0.8); } return;
       case 'tied': case 'stuck': this.pose(this.st === 'tied' ? 'held' : 'stagger'); f.vel.set(0, 0, 0); f.yaw = turn(f.yaw + Math.sin(this.t * 21) * 1.1 * dt * (Math.sin(this.t * 2.3) > 0 ? 1 : 0.2)); if (this.t > this.long) { this.free(); this.set('come'); this.cool = 1.5; } return;
       case 'lost': this.pose('stand'); this.still(dt); f.yaw = turn(f.yaw + Math.sin(this.t * 3.4 + this.bob) * 3 * dt); if (this.t > this.long) { this.cool = 1.2; this.set('come'); } return;
       // it can't see: off it goes, and into things
       case 'blind': { this.pose('walk'); if (!this.goal.w0 || this.t > this.goal.w0 || this.stop > 0.35) { if (this.stop > 0.35) din('clank', p, 0.5); this.stop = 0; this.goal.w0 = this.t + rnd(0.7, 1.6); const a = rnd(0, 6.28); this.goal.set(p.x + Math.sin(a) * 4, 0, p.z + Math.cos(a) * 4); } this.face(Math.atan2(this.goal.x - p.x, this.goal.z - p.z), 5, dt); this.walk(this.goal.x, this.goal.z, this.K.walk * 1.4, dt); if (this.t > this.long && h.head !== false) { R.P.unhat(this); this.set('come'); } return; }
       case 'jeer': this.pose('jeer'); this.still(dt); this.face(this.way, 3, dt); if (this.d < 2.4) { this.place(_b, 3.2); this.walk(_b.x, _b.z, this.K.walk, dt); } if ((this.jeerT -= dt) < 0) { this.jeerT = rnd(2.2, 4); R.jeer(this); } if (!R.spent && this.t > 0.4) { this.set('back'); this.cool = rnd(1.5, 3); } return;
-      case 'held': case 'roped': this.pose('held'); if (this.st === 'roped' && !(this.R.P.roped && this.R.P.roped.M === this)) this.reel(0.6); return;
-      case 'thrown': this.pose('stagger'); return;
+      case 'held': case 'roped': this.pose('held'); if (this.st === 'roped' && !(this.R.P.roped && this.R.P.roped.M === this)) { this.R.F.hold(f, false); this.reel(0.6); } return;
+      case 'thrown': return;
       case 'leave': this.pose('leave'); this.vy = Math.min(16, (this.vy || 0) + 11 * dt); if (this.t > 0.5) p.y += this.vy * dt; f.vel.set(0, 0, 0); return;
     } }
   still(dt) { const v = this.f.vel, k = Math.exp(-dt * 9); v.x *= k; v.z *= k; v.y = 0; this.f.pos.y += (this.floor(this.f.pos.x, this.f.pos.z) - this.f.pos.y) * Math.min(1, dt * 12); }
@@ -94,7 +95,7 @@ export class Mind {
     else if (this.st === 'reel') { this.pose('stagger'); _b.copy(p); _b.y -= 1; if (this.t > this.long) this.set('come'); } else if (this.st === 'lost' || this.st === 'blind') { this.pose('fly'); _b.copy(p); f.yaw = turn(f.yaw + 2.6 * dt); if (this.t > this.long && (f.has || {}).head !== false) { R.P.unhat(this); this.set('come'); } } else if (this.st === 'tied' || this.st === 'stuck') { this.pose('held'); _b.copy(p).setY(this.floor(p.x, p.z) + 0.5); ease = 5; if (this.t > this.long) { this.free(); this.set('come'); } }
     else {
       this.face(this.way, 5, dt); if (R.inside) { _b.copy(p); _b.y = Math.max(p.y, this.floor(p.x, p.z) + 3); this.pose('fly'); if ((this.jeerT -= dt) < 0) { this.jeerT = rnd(7, 12); R.jeer(this); } }
-      else if (this.st === 'aim') { this.pose('aim'); if (!this.fxT || (this.fxT -= dt) < 0) { this.fxT = 0.12; this.eye(_a); if (this.H.fx) this.H.fx.glow(_a, 0.1 + this.t * 0.2, '#ff7a2a', 0.2); } if (this.t > this.K.wind * R.slack * (this.easy ? 1.4 : 1)) this.set('fire'); } else if (this.st === 'fire') { this.pose('fire'); if (!this.shot) { this.shot = true; this.eye(_a); if (this.clear()) R.shots.bolt(_a, this, rnd(-0.03, 0.03)); } if (this.t > 0.4) { this.set('come'); this.cool = rnd(3, 5) * R.slack; } }
+      else if (this.st === 'aim') { this.pose('aim'); if (!this.fxT || (this.fxT -= dt) < 0) { this.fxT = 0.12; R.F.muzzle(f, _a); if (this.H.fx) this.H.fx.glow(_a, 0.1 + this.t * 0.2, '#ff7a2a', 0.2); } if (this.t > this.K.wind * R.slack * (this.easy ? 1.4 : 1)) this.set('fire'); } else if (this.st === 'fire') { this.pose('fire'); if (!this.shot) { this.shot = true; R.F.muzzle(f, _a); if (this.clear()) R.shots.bolt(_a, this, rnd(-0.03, 0.03)); } if (this.t > 0.4) { this.set('come'); this.cool = rnd(3, 5) * R.slack; } }
       else if (this.st === 'jeer') { this.pose('jeer'); if ((this.jeerT -= dt) < 0) { this.jeerT = rnd(2.5, 4); R.jeer(this); } if (!R.spent) { this.set('come'); this.cool = rnd(2, 4); } }
       else { this.st = 'come'; this.pose('fly'); this.seen = true; if (this.cool <= 0 && this.d < 13 && R.mayGo(this)) { this.set('aim'); R.took(this); din('charge', p, 0.8); R.warn(this); } }
       if (R.up || this.d > 11) { sp = Math.min(17, Math.max(sp, B.vel.length() * 0.85 + 4)); ease = 4; } }
@@ -102,7 +103,7 @@ export class Mind {
     // (over the roofs, and never down on anybody's head)
     const low = Math.max(this.floor(p.x, p.z) + (this.st === 'tied' || this.st === 'reel' || this.st === 'stuck' ? 0.4 : 1.7), R.indoors(p.x, p.z) ? 6 : 0, this.st === 'tied' ? 0 : B.top(p.x, p.z) + 0.8); if (p.y < low) { p.y += (low - p.y) * Math.min(1, dt * 6); if (v.y < 0) v.y = 0; } if (this.d < 1.6 && Math.abs(p.y - e.y) < 1.2) { const q = (1.6 - this.d) * 4 * dt / (this.d || 1); p.x -= this.dx * q; p.z -= this.dz * q; } }
   // where its eye is
-  eye(o) { const p = this.f.pos, s = Math.sin(this.f.yaw), c = Math.cos(this.f.yaw), y = this.fly ? 0 : this.K.tall * 0.88; return o.set(p.x + s * 0.42, p.y + y, p.z + c * 0.42); }
+  eye(o) { if (this.f.has.head) return this.R.F.eye(this.f, o); const p = this.f.pos, s = Math.sin(this.f.yaw), c = Math.cos(this.f.yaw), y = this.fly ? 0 : this.K.tall * 0.88; return o.set(p.x + s * 0.42, p.y + y, p.z + c * 0.42); }
 
   // ---------------------------------------------------------------- what's done to it
   reel(secs = 1.1) { this.free(); this.long = secs; this.set('reel'); }
