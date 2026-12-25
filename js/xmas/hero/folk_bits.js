@@ -71,21 +71,24 @@ class Stand {
     this.mat = bitSkin(c.solid, t); const o = this.mesh = new THREE.Mesh(g, this.mat); o.name = 'folk bits ' + K.m; o.matrixAutoUpdate = false; o.userData.live = true; o.raycast = () => {}; o.visible = false;
     this.P0 = Array.from({ length: K.n }, V); this.Q0 = Array.from({ length: K.n }, Q); this.off = Array.from({ length: K.n }, V); this.PT = Array.from({ length: K.n }, V); this.QT = Array.from({ length: K.n }, Q); this.busy = false; this.c = null; this.cuts = []; this.comp = new Int8Array(K.n); this.n = 0; this.was = null; this.t = this.still = this.calm = this.sink = 0; this.vy = new Float32Array(PIECES); this.loud = 0; this.floor = 0; }
   set(i, x, y, z, w) { const D = this.D, o = i * 4; D[o] = x; D[o + 1] = y; D[o + 2] = z; D[o + 3] = w; }
-  dispose() { const g = this.geo; this.mesh.removeFromParent(); for (const k in g.attributes) delete g.attributes[k]; g.index = null; g.userData.keep = false; g.dispose(); this.mat.dispose(); this.tex.dispose(); }      // (the points are the neighbours' own: they stay)
+  dispose(B) { const g = this.geo; this.mesh.removeFromParent(); for (const k in g.attributes) delete g.attributes[k]; g.index = null; g.userData.keep = false; g.dispose(); if (B && !B.dead && !B.mat) B.mat = this.mat; else this.mat.dispose(); this.tex.dispose(); }      // (the points are the neighbours' own: they stay. And one of the skins is kept by, or the shader'd have to be made again next time)
 }
 
 export class FolkBits {
-  constructor(H) { this.H = H; this.g = H.g; this.kits = new Map(); this.all = []; this.making = false; this.dead = false; this.t = 0; this.due = 0; this.at = this.seen = null; this.tags = 0; }
+  constructor(H) { this.H = H; this.g = H.g; this.kits = new Map(); this.all = []; this.making = false; this.dead = false; this.t = 0; this.due = 0; this.at = this.seen = null; this.tags = 0; this.run = 0; this.mat = null; }
   async load() {}
   get gore() { const R = this.H.raid; return !!R && R.gore !== false; }
 
   // ---------------------------------------------------------------- got ready: whoever's about, a model at a time, a bit to a picture
   who(m) { const N = this.g.npc, ok = (c) => c && !c.gone && c.P && c.P.m === m && c.solid && c.far && c.rag && c.rag.mesh; if (!N) return null; const K = N.crowdKept && N.crowdKept.get(m); return N.on.find(ok) || (N.kept && N.kept.find(ok)) || (K && K.L.find(ok)) || null; }
+  // (nobody with that model's about any more: it's let go of, or it'd be kept for us alone)
+  tidy() { for (const [m, K] of this.kits) { if (this.who(m) || K !== 'no' && K.L.some(s => s.busy)) { if (K !== 'no') K.alone = 0; continue; } if (K === 'no') { this.kits.delete(m); continue; } if ((K.alone = (K.alone || 0) + 1) > 60 && !this.making) this.free(K); } }
+  free(K) { this.kits.delete(K.m); for (const s of K.L) { const i = this.all.indexOf(s); if (i >= 0) this.all.splice(i, 1); s.dispose(this); } K.S.crowd = Math.max(0, (K.S.crowd || 1) - 1); const N = this.g.npc; if (N && N.shapes.get(K.m) === K.S) N.release(K.m); }
   async ready() {
     const N = this.g.npc; if (!N || this.making || this.dead || !this.gore) return; const L = N.on.filter(c => c.P && c.solid && cuttable(c)).sort((a, b) => (a.off || 0) - (b.off || 0)).map(c => c.P.m); if (N.crowdKept) L.push(...N.crowdKept.keys());
-    let want = null; for (const m of L) { const K = this.kits.get(m); if (!K || K !== 'no' && K.L.length < EACH && this.all.length < STANDS) { want = m; if (!K) break; } } if (!want) return; this.making = true; try { await this.make(want); } catch (e) { console.warn('hero, folk bits', want, e); this.kits.set(want, 'no'); } finally { this.making = false; } }
+    let want = null; for (const m of L) { const K = this.kits.get(m); if (!K || K !== 'no' && K.L.length < EACH && this.all.length < STANDS) { want = m; if (!K) break; } } if (!want) return; this.making = true; try { await this.make(want); } catch (e) { console.warn('hero, folk bits', want, e); const K = this.kits.get(want); if (K && K !== 'no') this.free(K); if (!this.dead) this.kits.set(want, 'no'); } finally { this.making = false; } }
   async make(m) {
-    let K = this.kits.get(m), c = this.who(m); const N = this.g.npc, on = () => !this.dead && this.g.npc === N; if (!c) return;
+    let K = this.kits.get(m), c = this.who(m); const N = this.g.npc, run = this.run, on = () => !this.dead && this.run === run && this.g.npc === N; if (!c) return;
     if (!K) {
       const G = await fetchModel('./assets/folk/' + m + '.glb'), R = regions(G), S = N.shapes.get(m); c = this.who(m); if (!on() || !S || !c) return; const r = c.rag, D = r.defs, n = S.g0.attributes.position.count, SI = S.g0.attributes.skinIndex, SW = S.g0.attributes.skinWeight; S.crowd = (S.crowd || 0) + 1;      // (the model's kept as long as there's a stand-in for it)
       K = { m, S, L: [], n: D.length, bones: r.bones.length, part: new Uint8Array(r.bones.length), at: Object.fromEntries(D.map((d, i) => [d.name, i])), up: D.map(d => (d.parent ? D.findIndex(e => e.name === d.parent) : -1)), bit: null, far: null }; this.kits.set(m, K);
@@ -97,7 +100,9 @@ export class FolkBits {
       // (a point that's next to one in another part of them has to be worked out properly; the rest of a piece that isn't there needn't be)
       for (const ix of S.L) { const I = ix.array; for (let i = 0; i < I.length; i += 3) { const a = I[i] * 4 + 1, b = I[i + 1] * 4 + 1, c = I[i + 2] * 4 + 1; if (A[a] !== A[b] || A[b] !== A[c]) A[a + 1] = A[b + 1] = A[c + 1] = 0; if (i % 45000 === 44997) { await picture(); if (!on()) return; } } }
       K.bit = new THREE.BufferAttribute(A, 4); await picture(); if (!on()) return; }
-    if (!K.bit) return; c = this.who(m); if (!c) return; const s = new Stand(K, c); await picture(); if (on()) await early(s.mesh, [s.tex], on); if (!on()) { s.dispose(); return; } this.g.scene.add(s.mesh); K.L.push(s); this.all.push(s); }
+    if (!K.bit) return; c = this.who(m); if (!c) return; const s = new Stand(K, c); await picture(); if (on()) await early(s.mesh, [s.tex], on); if (!on()) { s.dispose(); return; } await picture(); if (!on()) { s.dispose(); return; } this.rehearse(s, c); this.g.scene.add(s.mesh); K.L.push(s); this.all.push(s); }
+  // (the working out gone through once with nobody hurt: the first go at anything's always the slow one)
+  rehearse(s, c) { const r = c.rag; if (c.gone || !r.mesh || r.bones.length !== s.K.bones) return; s.c = c; s.tag = 0; this.freeze(s, c); const p = s.P0[0]; this.edge(s, { n: UP.clone(), w: -p.y, c: p.clone(), r: 0.4, on: [0, 1] }, 0); s.c = null; }
 
   // ---------------------------------------------------------------- the cut
   cut(c, what, dir, how, o = {}) {
@@ -196,7 +201,7 @@ export class FolkBits {
     s.tex.needsUpdate = true; }
   now(s, i, p, out) { return out.copy(p).applyQuaternion(s.QT[i]).add(s.PT[i]); }
   update(dt) {
-    if (this.dead) return; dt = Math.min(dt, 0.06); this.t += dt; if ((this.due -= dt) <= 0) { this.due = 0.4; if (this.H.on) this.ready(); }
+    if (this.dead) return; dt = Math.min(dt, 0.06); this.t += dt; if ((this.due -= dt) <= 0) { this.due = 0.4; this.tidy(); if (this.H.on) this.ready(); }
     for (const s of this.all) { if (!s.busy) continue; s.t += dt; s.dt = dt; const c = s.c;
       if (c) { if (c.gone) { s.c = null; this.unmute(s, c); c.inBits = false; continue; } const r = c.rag; r.strength = 0; this.hush(c); this.place(s); this.lands(s, r); this.drips(s, dt); let v = 0; for (const q of r.list) { const b = q.body.velocity; v = Math.max(v, Math.hypot(b.x, b.y, b.z)); } s.calm = v < 0.35 ? s.calm + dt : 0; const h = this.held(c); if (h && s.t < 30) s.calm = 0; else if (s.t > 1.6 && s.calm > 0.35 || s.t > (h ? 30 : Math.min(9, (s.let_ || 0) + 5))) this.end(s); if (h) s.let_ = s.t; continue; }
       s.still += dt; if (s.t < 4) this.drips(s, dt); if (!s.sink && s.still > 16) s.sink = 1e-3; if (s.sink) { s.sink += dt; s.mat.userData.U.uFloor.value = -1e4; for (const p of s.PT) p.y -= dt * 0.22; this.place(s); if (s.sink > 1.6) this.lose(s); } } }
@@ -213,7 +218,7 @@ export class FolkBits {
   lose(s) { if (s.c) this.end(s); s.busy = false; s.mesh.visible = false; s.geo.instanceCount = 0; s.caps = []; s.n = 0; }
   // (too many about: whichever's been lying there longest goes)
   oldest(n) { for (const s of this.all.filter(q => q.busy && !q.sink && !q.c).sort((a, b) => b.still - a.still)) { if (n <= 0) return; n -= s.n; s.sink = 1e-3; } }
-  off() { for (const s of this.all) if (s.busy) this.lose(s); }
-  dispose() { this.off(); this.dead = true; for (const s of this.all) s.dispose(); this.all.length = 0; for (const K of this.kits.values()) if (K !== 'no') K.S.crowd = Math.max(0, (K.S.crowd || 1) - 1); this.kits.clear(); }
+  off() { for (const s of this.all) if (s.busy) this.lose(s); this.run++; for (const K of [...this.kits.values()]) if (K !== 'no') this.free(K); this.kits.clear(); }
+  dispose() { this.dead = true; this.off(); if (this.mat) this.mat.dispose(); this.mat = null; }
 }
 export default FolkBits;
