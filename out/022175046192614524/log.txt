@@ -24,3 +24,6 @@ ph_s1_day 124s heli: heli 0 new; close 0 new
 ph_s1_day 126s jet: jet 0 new; close 0 new
 ph_s1_day 128s truck: truck 1 new; close 0 new
 ph_s1_day 131s a bang: bang 0 new
+ph_s1_day 151s a round: 0 new, end
+ph_s1_day 151s 239 shaders: 95 / 99 / 31 / 14
+ph_s1_day 152s PROBLEMS 1 warning sharper: strips could not be checked

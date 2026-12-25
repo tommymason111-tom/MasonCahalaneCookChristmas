@@ -1,6 +1,0 @@
-V2i 9s sound {"state":"running","mix":{"master":1,"music":0.8,"voices":1,"narrator":0.8,"fx":1,"ambience":0.8,"chat":1},"muted":false,"ls":[]}
-V2i 10s SAYS sharper: strips could not be checked
-V2i 47s plain {"tag":"plain","about":"barry ivy hettie","state":"running","muted":false,"spoken":["hettie \"Hello, Jimmy! I thought th\"","hettie \"Joan and I have a system. \"","barry \"Merry Christmas, Jimmy! Ni\"","pam \"Merry Christmas, Jimmy. I'\"","ivy \"Hello, darling! Merry Chri\"","ivy \"If you're standing still, \"","ivy \"You look after that nan of\"","hettie \"Hello again, Jimmy! Nothin\""],"says":["hettie:voice","hettie:voice","barry:voice","pam:voice","ivy:voice","ivy:voice","ivy:voice","hettie:voice"],"sfx":["said_hettie","det:robin","det:coo","det:gull","clap","det:rustle","said_barry","det:wings","det:squeak","said_pam","kiss","said_ivy","buzz","horn","bark"],"packs":"barry+ ivy+ hettie+"}
-V2i 47s files 14 all 200 200 hettie.bin 200 hettie_rude.bin 200 barry.bin 200 barry_rude.bin 200 pam.bin 200 pam_rude.bin 200 maureen.bin 200 maureen_rude.bin 200 ivy.bin 200 ivy_rude.bin 200 len.bin 200 len_rude.bin
-V2i 47s buses {"master":"number","music":"number","voices":"number","narrator":"number","fx":"number","ambience":"number","chat":"number"}
-V2i 47s PROBLEMS 1 warning sharper: strips could not be checked
