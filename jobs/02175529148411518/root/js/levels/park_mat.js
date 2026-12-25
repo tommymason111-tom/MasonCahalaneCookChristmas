@@ -28,7 +28,6 @@ export const water = new THREE.Vector2();
 export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(hex).getHex()) + 0;
 
 const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 }, tW: { value: null }, tS: PIC, uCab: { value: new THREE.Vector4() }, uCabS: { value: new THREE.Vector4() } };
-export const WEAR = U.tW;      // (how the ground has weathered, for the blades of grass stood on it: blades.js)
 // (the car you're in, if you are: crash.js says, every picture)
 export const CAB = { uCab: U.uCab, uCabS: U.uCabS };
 export function under(car) { const a = U.uCab.value; if (!car) { a.w = 0; return; } a.set(car.x, car.z, car.y || 0, 1); U.uCabS.value.set(Math.sin(car.ry), Math.cos(car.ry), car.C.W / 2 - 0.03, car.C.L / 2 - 0.06); }
