@@ -1,4 +1,4 @@
-// THE SKY OVER BOTH HOUSES: a late morning in December, soft broken cloud with a low sun behind it and haze along the bottom (made by us: tools/light/sky.py). One picture on the inside of a ball, where
+// THE SKY OVER BOTH HOUSES: a bright late morning in December, white heaps of cloud with clear pale blue between, a low sun and haze along the bottom (made by us: tools/light/sky.py). One picture on the inside of a ball, where
 // there used to be a worked-out sky, a ball of clouds and a disc for the sun one over another. It's drawn last of all the solid things, right at the back, so only the bits of sky you can see cost anything.
 // A small one's in the page from the start; the full-size one takes its place once everybody's in.
 //   dome(turn)           the ball. It goes round whichever eye's looking (its group does: tewkes.js, stereo.js). turn: how far round it's put, so its sun is where that house's is (Sandy Bay's: outsun.js)
@@ -7,7 +7,7 @@
 //   sharpen(renderer)    the full-size picture
 //   HAZE                 the colour far-off things go
 import * as THREE from 'three'; import { fetch } from './line.js'; import { SMALL, FULL } from './skysmall.js'; import { PHONE, postOn } from './quality.js';
-export const HAZE = 0xc5c8cb; const LOW = -6 * Math.PI / 180, TOP = Math.PI / 2, ROWS = 28, COLS = 48; let mesh = null;
+export const HAZE = 0xcbd3da; const LOW = -6 * Math.PI / 180, TOP = Math.PI / 2, ROWS = 28, COLS = 48; let mesh = null;
 export const PIC = { value: null };
 // (as bright as it really is, not as it's shown: a window only gives a bit of it back)
 export const IN = (name, turn) => `vec3 ${name}( const in vec3 r ) { vec3 s = texture2D( tS, vec2( atan( r.x, r.z ) * 0.1591549 - ${(turn / Math.PI / 2).toFixed(5)}, pow( ( asin( clamp( r.y, - 0.1, 1.0 ) ) + 0.1047198 ) * 0.5968310, 0.5882353 ) ) ).rgb; return s * ( 1.6 + 1.7 * s ); }`;

@@ -6,7 +6,7 @@
 //   sharpen(renderer)     the full-size ones, put on the chip a layer at a time ({ pace }: something to wait for before each)
 //   material()            the material (always the same one; plain colours till the pictures are here, or if they can't come)
 //   glass()               deck glass (see-through, drawn on its own)
-//   LAYERS                { name: { index, metres } }: metres = how much ground one repeat of the picture covers
+//   LAYERS                { name: { index, metres, plain } }: metres = how much ground one repeat of the picture covers; plain: its colour on the whole
 //   colour(hex)           a home's colour packed in one number, for the 'home' attribute
 //   water                 a Vector2: how far the water's moved, in repeats
 //   forget()              the graphics chip was taken away and given back: read everything again
@@ -23,7 +23,7 @@ import { careful } from '../xmas/blackbox.js';
 
 // (written by tools/park/pack.py: each layer's name, metres, bump, wander (how much a big stretch of it changes from place to place), its plain colour; how many have bumps; the files' fingerprints)
 /*<pack>*/const TABLE = [["plain", 1, 0, 0, 16777215], ["lawn", 3, 1, 1.0, 6653755], ["rough", 3, 1, 1.2, 8291401], ["sand", 3, 1, 0.5, 13811346], ["mud", 3, 1, 0.7, 6837824], ["gravel", 1.5, 1, 0.4, 7827040], ["tarmac", 2.5, 1, 0.55, 5526616], ["paving", 2.4, 1, 0.3, 9866885], ["slabs", 2.4, 1, 0, 12760995], ["kerb", 1.83, 1, 0, 12828082], ["paint", 2.5, 1, 0.55, 8288884], ["hedge", 1.5, 1.2, 0, 3890212], ["water", 4, 1, 0, 7243914], ["timber", 1.8, 1, 0, 8941141], ["lap", 1.8, 1, 0, 15987699], ["render", 1.6, 1, 0, 16185078], ["brick", 1.8, 1, 0, 13553100], ["stone", 1.8, 1, 0, 13092807], ["tiles", 2.4, 1, 0, 14408667], ["pantile", 2.4, 1, 0, 14408667], ["deck", 1.8, 1, 0, 14474460], ["upvc", 1, 1, 0, 16316664], ["roomsA", 1, 0, 0, 12761256], ["roomsB", 1, 0, 0, 14539735], ["dressA", 1, 0, 0, 12958895], ["dressB", 1, 0, 0, 10852740], ["dressC", 1, 0, 0, 9210756]], BUMPY = 22, FILES = {"park.lo.tex": "2613db30", "park.lo.web": "696272c8", "park.hi.tex": "8f3e08c3", "park.hi.web": "feb3205b"};/*</pack>*/
-export const LAYERS = Object.fromEntries(TABLE.map((t, index) => [t[0], { index, metres: t[1] }]));
+export const LAYERS = Object.fromEntries(TABLE.map((t, index) => [t[0], { index, metres: t[1], plain: t[4] }]));
 export const water = new THREE.Vector2();
 export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(hex).getHex()) + 0;
 
@@ -86,7 +86,7 @@ vec3 pkStreet( vec3 r ) { float a = r.x / ( abs( r.x ) + abs( r.z ) + 1e-4 ) * 3
   vec3 g = mix( vec3( 0.42, 0.42, 0.4 ), vec3( 0.075, 0.08, 0.09 ), smoothstep( 0.082, 0.09, r.y ) ); g = mix( vec3( 0.06, 0.12, 0.035 ), g, smoothstep( 0.02, 0.03, r.y ) ); g = mix( vec3( 0.12, 0.125, 0.12 ), g, smoothstep( - 0.12, - 0.1, r.y ) );
   return mix( g, c, smoothstep( h - e, h + e, r.y ) ); }`;
 const PICTURE = `
-  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; bool pkPave = pkKind < - 0.5 && abs( vWhat.x - ${num(LAYERS.paving.index)} ) < 0.5; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
+  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0, pkDamp = 1.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; bool pkPave = pkKind < - 0.5 && abs( vWhat.x - ${num(LAYERS.paving.index)} ) < 0.5; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
   vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
   if ( ! pkGlass ) {
     float w = vWhat.z - 4.0 * pkMany; vec3 c = vTint;
@@ -101,7 +101,7 @@ const PICTURE = `
       if ( vWorn < 0.5 ) {}
       else if ( vWorn < 2.5 ) { float r = vWorn < 1.5 ? 0.55 : 1.0; k = mix( vec3( 0.86, 0.98, 0.74 ), vec3( 1.24, 1.10, 0.92 ), dry ); k = mix( vec3( 1.0 ), k, 0.55 + 0.45 * r ) * ( vWorn < 1.5 ? vec3( 0.75, 1.13, 0.70 ) : vec3( 1.12 ) ) * max( 0.12, 1.0 + r * ( ( B.g - 0.5 ) * 2.4 + ( A.g - 0.5 ) * 1.3 ) ); }
       else if ( vWorn < 3.5 ) k = vec3( 0.84 + 0.32 * A.r ) * ( 0.8 + 0.4 * B.g );
-      else if ( vWorn < 4.5 ) k = mix( vec3( 1.52, 1.36, 1.18 ), vec3( 0.92, 0.88, 0.82 ), vWhat.x > ${num(LAYERS.paint.index - 0.5)} ? smoothstep( 0.13, 0.30, pic.r ) : 0.0 ) * ( 0.80 + 0.42 * dry ) * ( 0.90 + 0.2 * B.r ) * ( 1.0 - 0.36 * A.a ) * ( 1.0 - 0.42 * B.a ) * ( 1.0 - 0.28 * smoothstep( 0.86, 0.97, B.r ) );
+      else if ( vWorn < 4.5 ) k = mix( vec3( 1.52, 1.36, 1.18 ), vec3( 0.92, 0.88, 0.82 ), vWhat.x > ${num(LAYERS.paint.index - 0.5)} ? smoothstep( 0.13, 0.30, pic.r ) : 0.0 ) * ( 0.80 + 0.42 * dry ) * ( 0.90 + 0.2 * B.r ) * ( 1.0 - 0.5 * B.a * smoothstep( 0.34, 0.20, A.r ) ) * ( 1.0 - 0.22 * smoothstep( 0.86, 0.97, B.r ) ), pkDamp = 0.12 + 0.88 * smoothstep( 0.55, 0.15, dry );      // (cracked only where it's old and dark; and it's only there that it's damp enough to shine)
       else if ( vWorn < 5.5 ) k = mix( vec3( 0.74, 0.76, 0.66 ), vec3( 1.10, 1.08, 1.05 ), dry ) * ( 0.92 + 0.16 * B.r ) * ( 1.0 - 0.3 * B.a );
       else if ( vWorn < 6.5 ) k = vec3( 0.82 + 0.34 * B.r );
       else if ( vWorn < 7.5 ) { float foot = 1.0 - smoothstep( 0.1, 1.5, vWear.z + B.r * 0.5 ); k = vec3( 1.08 ) - vec3( 0.13, 0.12, 0.10 ) * smoothstep( 0.45, 1.0, A.b ) - vec3( 0.07, 0.06, 0.06 ) * B.r - vec3( 0.26, 0.24, 0.30 ) * foot * ( 0.35 + 0.65 * B.r ); k *= 1.0 - 0.06 * B.a; }
@@ -111,7 +111,7 @@ const PICTURE = `
   } else diffuseColor.rgb = vec3( 1.0 );`;
 const BUMPS = `
   { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) ) * ( pkPave ? 0.35 : 1.0 );
-    if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = pkKind < - 0.5 ? 0.0 : min( 1.0, pkNm.z / 0.45 ) * fade; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
+    if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = pkKind < - 0.5 ? 0.0 : min( 1.0, pkNm.z / 0.45 ) * fade * pkDamp; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
       vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
       normal = normalize( normal * sqrt( max( 0.05, 1.0 - dot( b, b ) ) ) + ( T * b.x + B * b.y ) * ( m > 0.0 ? inversesqrt( m ) : 0.0 ) ); } }`;
 // a window: whatever hangs in it, just behind the glass; behind that a room, a box looked into from where you are (so it's really behind); and over it all the street
@@ -146,7 +146,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => 'park-15'; return m;
+  m.customProgramCacheKey = () => 'park-16'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {

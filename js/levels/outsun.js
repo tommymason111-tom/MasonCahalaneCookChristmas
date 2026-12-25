@@ -18,8 +18,8 @@ import { fetch } from '../line.js';      // (each in its turn)
 export const SUN = new THREE.Vector3(0.56, 0.41, -0.80).normalize();      // (south-east over the estuary, a bit over a quarter of the way up)
 const v3 = (a) => `vec3( ${a.map(v => v.toFixed(4)).join(', ')} )`, f = (v) => v.toFixed(4);
 export const TURN = Math.atan2(SUN.x, SUN.z) - Math.atan2(-0.62, -0.68);      // (the sky's one picture for both houses, skypic.js: turned till its sun's where this one is)
-export const SUNNY = [1.833, 2.125, 2.687];      // (the sun outdoors, times what it is indoors: so it's the same soft winter sun as at Tewkes Road, tools/light/outpack.py)
-export function sky(scene) { const h = new THREE.HemisphereLight(new THREE.Color(1.99, 2.25, 2.71), new THREE.Color(0.90, 0.78, 0.54), 1); h.name = 'the sky, out of doors'; scene.add(h); return h; }
+export const SUNNY = [2.458, 2.824, 3.455];      // (the sun outdoors, times what it is indoors: so it's the same low winter sun as at Tewkes Road, tools/light/outpack.py: 5.9, 4.85, 3.6)
+export function sky(scene) { const h = new THREE.HemisphereLight(new THREE.Color(1.43, 1.57, 1.86), new THREE.Color(0.86, 0.74, 0.54), 1); h.name = 'the sky, out of doors'; scene.add(h); return h; }
 // indoors: Nan's home (to the inside of its walls, up to its ceiling), and the clubhouse's bar (its own frame: tools/park/clubspec.py)
 const NAN = { x: [-9.2625, 8.9825], z: [-4.925, 2.725], zc: -1.1, y0: 0.3, eave: 2.95, up: 1.2 }, CLUB = { at: [-269.46, 72.61], c: Math.cos(-0.187), s: Math.sin(-0.187), x: [0, 13.95], z: [-9.8, 13.4], y: 2.7 };
 const WHERE = `
