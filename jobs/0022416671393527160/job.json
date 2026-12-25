@@ -1,1 +1,0 @@
-{"id": "0022416671393527160", "root": "/dev/shm/pair", "script": "thg/sm_hid.js", "args": ["hd1s", "sandybay", "300"], "TO": 270, "env": {"OLD": "new", "DEV": "quest"}}
