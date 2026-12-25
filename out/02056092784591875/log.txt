@@ -1,2 +1,8 @@
-glseat_pc 30s FAILED page.evaluate: Target crashed 
-glseat_pc 30s PROBLEMS 1 CRASH
+glseat_pc 25s ready {"live":true,"err":"","on":true,"tubed":true,"seats":24}
+glseat_pc 25s chair "no chair"
+glseat_pc 25s FAILED page.evaluate: ReferenceError: s0 is not defined
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:24)
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:117)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:151)
+    at UtilityScript.evaluat
+glseat_pc 25s no errors
