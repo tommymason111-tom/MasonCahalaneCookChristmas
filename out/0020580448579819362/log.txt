@@ -1,5 +1,0 @@
-KpoT 33s ready
-KpoT 39s in
-KpoT 46s shed 6615
-KpoT 50s ensuite 3750
-KpoT 50s no errors

@@ -1,0 +1,5 @@
+SKYqC 78s SAYS hero sunny SyntaxError: Unexpected token '<<'
+SKYqC 118s NOT in a suit true null
+SKYqC 118s PROBLEMS 1 warning hero sunny SyntaxError: Unexpected token '<<'
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
