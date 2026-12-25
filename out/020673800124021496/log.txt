@@ -1,0 +1,25 @@
+SKYq2 42s in mighty xr true
+SKYq2 42s there ["lisa","joan","tommy"]
+SKYq2 43s bang 1.9777777777777787 {"ms":8.52,"most":36.4,"n":16} [0,96,0,2,0] ["ko ragdoll","idle anim","idle anim"]
+SKYq2 54s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_bang.jpg
+SKYq2 56s after ["lisa ko ragdoll","joan idle anim","tommy idle anim"]
+SKYq2 57s cracker hold lisa
+SKYq2 58s held after 0 hold lisa
+SKYq2 59s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_cracker.jpg
+SKYq2 59s pulled hold 0.92
+SKYq2 59s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_cracked.jpg
+SKYq2 60s then idle anim null
+SKYq2 60s kit true [2,0,-10.36] 15 post true [4.1,0,-9.76]
+SKYq2 60s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_kit.jpg
+SKYq2 61s at solid false 2.27
+SKYq2 61s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_balloon.jpg
+SKYq2 62s at solid false 2.27
+SKYq2 63s at solid false 2.27
+SKYq2 64s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_marsh.jpg
+SKYq2 65s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_snowman.jpg
+SKYq2 65s done: balloon 1 candle [false,false,false] marsh [0,0,0] snowman 1 {"ms":4.09,"most":8.3,"n":115}
+SKYq2 66s held true 1.35
+SKYq2 66s bend 1.02 {"ms":3.9,"most":5.7,"n":65}
+SKYq2 67s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/b_quest_mighty_bent.jpg
+SKYq2 67s off {"on":null,"own":false,"stride":1,"vis":false,"rig":0}
+SKYq2 67s no errors
