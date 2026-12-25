@@ -49,7 +49,7 @@ export class PoolMatch {
   say(t) { this.line = t; if (this.mode === 'fling') return; const put = () => { if (t !== this.line) return; if (this.xr && this.g.wrist) this.wrist(t); else if (t || this.said) this.g.hud.objective(t); this.said = !!t; }; if (t && this.xr && this.long) this.q.push([1.8, put]); else put(); this.long = false; }      // (long: the headset's one note at a time, and there's a foul to read first)
 
   // (on your left wrist: a buzz when it's come round to you. The board by the table has it as well: club_boards.js)
-  wrist(t) { const w = this.g.wrist; if (!t) { w.hide('pool'); return; } const me = this.st === 'you', S = t.split('. '), n = me && S.length > 1 ? 2 : 1; w.show('pool', { title: 'Pool', line: S.slice(0, n).join('. ').replace(/\.$/, ''), small: S.slice(n).join('. ') || this.why || (me ? 'Point, hold the trigger, let go' : ''), quiet: !me }); }
+  wrist(t) { const w = this.g.wrist; if (!t) { w.hide('pool'); return; } const me = this.st === 'you', S = t.split('. '), n = me && S.length > 1 ? 2 : 1; w.show('pool', { title: 'Pool', line: S.slice(0, n).join('. ').replace(/\.$/, ''), small: S.slice(n).join('. ') || this.why || (me ? 'Hold the trigger, pull back, let go' : ''), quiet: !me }); }
 
   // ---------------------------------------------------------------- who are you playing?
   here(id) { const N = this.g.npc, c = N && N.on.find(q => q.P.id === id); return c && c.faded === 1 && !c.down ? c : null; }
@@ -127,7 +127,7 @@ export class PoolMatch {
 
   update(dt) {
     const g = this.g, C = this.club, T = C && C.near && !(g.dream && g.dream.on) ? C.pool : null; if (T !== this.T) { if (this.on || this.leaving.length) this.stop(true); this.hook(T); } this.cards.update(); if (this.leaving.length) { for (const r of this.leaving) r.update(dt); if (this.leaving.some(r => r.stage === 'gone')) this.leaving = this.leaving.filter(r => r.stage !== 'gone'); } if (!T) return;
-    if (this.mode !== this.was) { if (this.was && this.on) this.stop(true); this.was = this.mode; this.loose = false; this.chalk(); } if (T.d > 4) this.loose = false; if (!this.on) { if (this.cards.on && T.d > 3) { this.cards.hide(); T.can(null); } return; }
+    if (this.mode !== this.was) { if (this.was && this.on) this.stop(true); this.was = this.mode; this.loose = false; this.chalk(); } if (T.d > (this.xr ? 6 : 4)) this.loose = false; if (!this.on) { if (this.cards.on && T.d > (this.xr ? 5.6 : 3)) { this.cards.hide(); T.can(null); } return; }
     // (gone right away from it: the game's over, and nobody's left stood there with a cue)
     this.gone = g.player.drive || !C.inside(g.player.head.x, g.player.head.z) ? this.gone + dt : 0; if (this.gone > 14) { this.gone = 0; this.stop(); return; }
     this.corner(!this.xr && !!this.S && T.d < 3 && !this.cards.on);

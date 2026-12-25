@@ -430,7 +430,7 @@ export class Player {
   // thing, a handle), or whoever's in it (xmas/reach.js works out which, every picture, before you press)
   grab(h) {
     if (this.noGrab || this.wheelOpen || this.menuLock) return;      // (Imposter: no picking anything up; the trigger's picking an emote)
-    if (!h.tracked || h.held || h.heldPart || h.remoteGrab || !this.items) return;
+    if (!h.tracked || h.held || h.heldPart || h.remoteGrab || !this.items || (this.swinging && this.swinging(h))) return;      // (swinging: xmas/clout.js)
     if (this.reach) this.reach.press(h); else this.grabTommy(h);
   }
   // something to eat or drink into that hand (far: it comes to you, so nobody has to bend down for it)
