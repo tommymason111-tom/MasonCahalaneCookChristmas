@@ -1,4 +1,0 @@
-csh4 13s SAYS sharper: strips could not be checked
-csh4 139s made 
-csh4 139s walls-tewkes 447 kB
-csh4 139s PROBLEMS 1 warning sharper: strips could not be checked
