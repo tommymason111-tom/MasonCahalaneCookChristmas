@@ -38,7 +38,8 @@ function scuffs() { const N = 256, c = document.createElement('canvas'); c.width
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 const MOST = 1500;      // (triangles of scrape on one car)
 export class Dents {
-  constructor() { this.map = scuffs(); this.mat = new THREE.MeshLambertMaterial({ map: this.map, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.of = new Map(); }
+  constructor() { this.map = scuffs(); this.mat = new THREE.MeshLambertMaterial({ map: this.map, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });      // (flat on the paint: its two sides drawn one after the other look the same as both at once, and three.js worked its shader out again for each, every picture)
+    this.of = new Map(); }
   // a car's bodywork: [the drawing, is it glass]. (Only the outside of it: its dashboard and seats stay as they are)
   skins(car) { const L = [], put = (o) => { if (o && o.isMesh && o.geometry && o.geometry.attributes.position) L.push(o); }; if (car.shut) { put(car.shut); put(car.shutG); } else if (car.out) car.out.traverse(put); if (car.glass) put(car.glass); if (car.leaves) for (const l of car.leaves) { put(l.skin); put(l.win); } return L; }
   // its own copy of the shape, to be bent (the family's cars share theirs with nobody but a second game; the police's three all wear one)
