@@ -1,0 +1,11 @@
+h12quest 19s full 36
+h12quest 19s {"most":"11 samplers "}
+h12quest 19s in
+h12quest 26s street 7403 draws 146 triangles 242467
+h12quest 28s streetw 1469 draws 144 triangles 227699
+h12quest 37s front 8807 draws 364 triangles 1038394
+h12quest 38s fronte 1734 draws 369 triangles 1052824
+h12quest 40s garden 1288 draws 170 triangles 444167
+h12quest 42s gardenh 1753 draws 369 triangles 1000593
+h12quest 43s drive 1924 draws 364 triangles 1026266
+h12quest 43s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,8 +1,0 @@
-pA_sun_far_1 0s python there after 0 s, cores 4
-pA_sun_far_1 46s [   1.3] thin 0 milky 0
-[   1.3] house 586394
-[   1.3] lit by [] 0
-pA_sun_far_1 46s back back_far_1.npz 305692
-pA_sun_far_1 46s back sun_far_1.npz 32457
-pA_sun_far_1 46s done in 46 s
-pA_sun_far_1 46s no errors
