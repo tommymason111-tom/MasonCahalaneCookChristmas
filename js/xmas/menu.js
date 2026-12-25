@@ -550,6 +550,7 @@ sel.test = q.get('test') === '1' && !!q.get('go') && window.xmasTest(); if (sel.
 if (sel.me === 'joan' && sel.mode === 'hangry' && !sel.test) sel.mode = 'roam';
 
 let resolve; window.xmasMenu = new Promise(r => { resolve = r; });
+window.xmasSure = !!saved.place;      // (is it known which house they'll want? The one from last time, or once they've been past that page: 'xm-sure'. ahead.js)
 window.xmasSel = sel;      // (what's picked so far: main.js gets a headset's house going while you're still choosing, and hears of a change by 'xm-pick')
 const screens = ['title', 'who', 'where', 'what'];
 // screen changes: the old one slips out (170ms), the new one slides in from the side you're heading, cards dealt in
@@ -614,7 +615,7 @@ $('#what-list').addEventListener('click', (e) => { const b = e.target.closest('.
 $('#btn-play').addEventListener('click', () => { drawWho(); show('who'); });
 $('#who-next').addEventListener('click', () => { drawWhere(); show('where'); });
 $('#where-back').addEventListener('click', () => { drawWho(); show('who'); });
-$('#where-next').addEventListener('click', () => { drawWhat(); show('what'); });
+$('#where-next').addEventListener('click', () => { drawWhat(); show('what'); window.xmasSure = true; dispatchEvent(new Event('xm-sure')); });
 $('#what-back').addEventListener('click', () => { drawWhere(); show('where'); });
 $('#what-next').addEventListener('click', () => { sel.test = false; go(); });
 // (a headset: its button's there from the start, and comes on once the hallway's ready behind it: main.js)
