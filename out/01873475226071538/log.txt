@@ -1,6 +1,0 @@
-OQUICK 30s tommy:sandybay:roam: pressed VR to in the house 21.8 s, last card to in 18.0 s
-OQUICK 30s    choosing: 146 pictures, gap middle 22 1in20 59 worst 166, over 100 ms: 1; own middle 1.3
-OQUICK 30s    lights: 514 pictures, gap middle 26 1in20 81 worst 286, over 100 ms: 14; own middle 1.2
-OQUICK 30s    house: 59 pictures, gap middle 41 1in20 108 worst 151, over 100 ms: 3; own middle 22.3
-OQUICK 30s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
