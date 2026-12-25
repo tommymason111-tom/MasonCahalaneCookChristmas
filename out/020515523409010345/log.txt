@@ -1,0 +1,13 @@
+OCk3 28s ready true cops true in 12518 ms
+OCk3 32s slaps in true running false phase stolen
+OCk3 32s in a car false gun 
+OCk3 32s now on running true
+OCk3 32s 0 chest tap hp 1.00 -> 0.38 foot | heard: slap_body4 said_potts
+OCk3 32s 1 head tap hp 0.38 -> -0.24 down | heard: ouch_oof:m_gasp1 slap_body5
+OCk3 32s 2 chest tap hp 1.00 -> 0.38 foot | heard: ouch_ow:m_yelp1 slap_body1
+OCk3 32s 3 head tap hp 0.38 -> -0.24 down | heard: ouch_oof:m_ow1 slap_body2
+OCk3 32s 4 chest tap hp 1.00 -> 0.38 foot | heard: ouch_ow:m_ow2 slap_body4
+OCk3 32s 5 head tap hp 0.38 -> -0.24 down | heard: ouch_oof:m_yelp1 slap_body3
+OCk3 32s 6 chest tap hp 1.00 -> 0.38 foot | heard: ouch_ow:m_ow1 slap_body2
+OCk3 32s 7 head tap hp 0.38 -> -0.24 down | heard: ouch_oof:m_gasp1 slap_body1
+OCk3 32s PROBLEMS 1 warning sharper: strips could not be checked
