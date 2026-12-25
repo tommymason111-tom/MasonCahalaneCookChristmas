@@ -34,7 +34,9 @@ import * as PT from '../portraits.js';
 import { CEIL, IT, WT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN } from './tewkes_plan.js';
 import { CREAM, WHITE, CHROME } from './tewkes_house.js';
 import { mirror } from './tewkes_mirrors.js';
-import { mark, KIND } from '../finish.js';
+import { mark, KIND, of } from '../finish.js';
+import { lay, PELMET, CORNICE } from './tewkes_looks.js';
+import { cottageFront, cage, shadeIn } from './fittings.js';
 
 const glassOf = (...a) => mirror(...a) || new THREE.MeshLambertMaterial({ map: TX.mirrorTex() });      // (a mirror's glass)
 
@@ -246,9 +248,9 @@ export async function buildRooms(C, H) {
     out.doors = out.doors || [];
     for (let i = 0; i < n; i++) { const a = a0 + dw * (i + 0.5);
       if (drawers) { for (let j = 0; j < drawers; j++) { const hh = (y1 - y0) / drawers, y = y0 + hh * (j + 0.5), at = axis === 'x' ? [a, y, f + dir * 0.02] : [f + dir * 0.02, y, a];
-          out.doors.push(new SlideDrawer(C.scene, { name: 'a drawer', at, out: o, w: dw, h: hh, d: Math.min(depth, 0.5), col: CREAMU, panel: 0xe4dcc2, contents: has(full[j] || 'none') ? null : DRAWER_FILL[Math.min(3, j)] })); if (has(full[j] || 'none')) inDrawer(out.doors[out.doors.length - 1], full[j]); } continue; }
+          out.doors.push(new SlideDrawer(C.scene, { name: 'a drawer', at, out: o, w: dw, h: hh, d: Math.min(depth, 0.5), col: CREAMU, look: j ? 'cottage' : 'cottage-arch', contents: has(full[j] || 'none') ? null : DRAWER_FILL[Math.min(3, j)] })); if (has(full[j] || 'none')) inDrawer(out.doors[out.doors.length - 1], full[j]); } continue; }
       const left = i % 2 === 0, edge = left ? a - dw / 2 + 0.002 : a + dw / 2 - 0.002, along = axis === 'x' ? [left ? 1 : -1, 0] : [0, left ? 1 : -1];
-      out.doors.push(cabDoor(C.scene, { name, hinge: axis === 'x' ? [edge, y0 + 0.004, f + dir * 0.012] : [f + dir * 0.012, y0 + 0.004, edge], along, out: o, w: dw - 0.006, h: y1 - y0 - 0.008, col: CREAMU, panel: 0xe4dcc2 })); } };
+      out.doors.push(cabDoor(C.scene, { name, hinge: axis === 'x' ? [edge, y0 + 0.004, f + dir * 0.012] : [f + dir * 0.012, y0 + 0.004, edge], along, out: o, w: dw - 0.006, h: y1 - y0 - 0.008, col: CREAMU, look: 'cottage' })); } };
   await step();
   // a slab in a run's own terms: a along the run, d out from the wall (0 = the wall)
   const slab = (axis, f, dir, a0, a1, d0, d1, h, y, col = 0xf2ead4) => { const za = f + dir * d0, zb = f + dir * d1; axis === 'x' ? R(a0, Math.min(za, zb), a1, Math.max(za, zb), h, y, col) : R(Math.min(za, zb), a0, Math.max(za, zb), a1, h, y, col); };
@@ -266,7 +268,7 @@ export async function buildRooms(C, H) {
     for (const [s0, s1] of segs) if (s1 - s0 > 0.1) { front(axis, f + dir * dep, dir, s0, s1, 0.12, 0.88);
       fill(k, axis, s0 + 0.02, s1 - 0.02, 0.138, f + dir * 0.03, f + dir * (dep - 0.02), what[0], 'pans'); if (hole) continue;      // (under the sink: no shelf, the pipes are there)
       slab(axis, f, dir, s0 + 0.02, s1 - 0.02, 0.02, dep - 0.06, 0.016, 0.5); fill(k, axis, s0 + 0.02, s1 - 0.02, 0.508, f + dir * 0.03, f + dir * (dep - 0.06), what[1], ++fillN % 2 ? 'crockery' : 'food', { front: 0.03 }); }
-    if (hole) worktopHole(k, GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, hole.x, hole.z, hole.rx, hole.rz, hole.base); else if (!skipTop) axis === 'x' ? tb(GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true }) : tb(GRAN, dep + 0.03, 0.04, len + 0.02, f + dir * (dep + 0.03) / 2, 0.9, m, 0.6, { collide: true }); };
+    if (hole) worktopHole(k, GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, hole.x, hole.z, hole.rx, hole.rz, hole.base); else if (!skipTop) axis === 'x' ? tb(GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true, nose: true }) : tb(GRAN, dep + 0.03, 0.04, len + 0.02, f + dir * (dep + 0.03) / 2, 0.9, m, 0.6, { collide: true, nose: true }); };
   await step();
   const wallUnit = (axis, f, dir, a0, a1, y0 = 1.45, y1 = 2.2, dep = 0.32, what = [WALL, TOPS]) => { const ym = (y0 + y1) / 2;
     { const fa = Math.min(f, f + dir * (dep + 0.03)), fb = Math.max(f, f + dir * (dep + 0.03)); C.late.push(axis === 'x' ? { x0: a0, x1: a1, z0: fa, z1: fb, y0: y0 - 0.06, y1, hard: true, hung: true } : { x0: fa, x1: fb, z0: a0, z1: a1, y0: y0 - 0.06, y1, hard: true, hung: true }); }      // (your head stops at the cupboard doors: it's over the worktop, so nobody's feet notice)
@@ -274,8 +276,8 @@ export async function buildRooms(C, H) {
     fill(k, axis, a0 + 0.02, a1 - 0.02, y0 + 0.001, f + dir * 0.015, f + dir * (dep - 0.012), what[0], 'crockery', { front: 0.015 }); fill(k, axis, a0 + 0.02, a1 - 0.02, ym + 0.0085, f + dir * 0.015, f + dir * (dep - 0.03), what[1], ++fillN % 2 ? 'food' : 'tins', { front: 0.012 });
     front(axis, f + dir * dep, dir, a0, a1, y0, y1); axis === 'x' ? k.box(a1 - a0 + 0.04, 0.05, dep + 0.04, (a0 + a1) / 2, y1 + 0.025, f + dir * dep / 2, CREAMU) : k.box(dep + 0.04, 0.05, a1 - a0 + 0.04, f + dir * dep / 2, y1 + 0.025, (a0 + a1) / 2, CREAMU);
     axis === 'x' ? k.box(a1 - a0, 0.02, dep, (a0 + a1) / 2, y0 - 0.01, f + dir * dep / 2, 0xfff4d8) : k.box(dep, 0.02, a1 - a0, f + dir * dep / 2, y0 - 0.01, (a0 + a1) / 2, 0xfff4d8);
-    axis === 'x' ? k.box(a1 - a0 + 0.04, 0.05, 0.025, (a0 + a1) / 2, y0 - 0.02, f + dir * (dep + 0.02), CREAMU) : k.box(0.025, 0.05, a1 - a0 + 0.04, f + dir * (dep + 0.02), y0 - 0.02, (a0 + a1) / 2, CREAMU);              // the pelmet
-    axis === 'x' ? k.box(a1 - a0 + 0.06, 0.035, 0.03, (a0 + a1) / 2, y1 + 0.065, f + dir * (dep + 0.03), 0xe6dec4) : k.box(0.03, 0.035, a1 - a0 + 0.06, f + dir * (dep + 0.03), y1 + 0.065, (a0 + a1) / 2, 0xe6dec4); };   // the cornice
+    const at = (y, o) => axis === 'x' ? [(a0 + a1) / 2, y, f + dir * (dep + o)] : [f + dir * (dep + o), y, (a0 + a1) / 2], A = axis === 'x' ? [1, 0, 0] : [0, 0, 1], N = axis === 'x' ? [0, 0, dir] : [dir, 0, 0];
+    lay(k, PELMET, a1 - a0 + 0.04, 0, 0, at(y0 + 0.005, 0.0075), A, [0, 1, 0], N, CREAMU); lay(k, CORNICE, a1 - a0 + 0.06, 0, 0, at(y1 + 0.0475, 0.015), A, [0, 1, 0], N, 0xe6dec4); };              // the pelmet, the cornice
   await step();
   // the west run in the recess: the black oven tower, the tall fridge-freezer housing, a drawer stack and a cupboard
   const fR = XF - 0.04;
@@ -335,13 +337,14 @@ export async function buildRooms(C, H) {
     for (let i = 0; i < 6; i++) k.cyl(0.03, 0.028, 0.06, inX0 + 0.1 + (i % 3) * 0.065, SH[0] + 0.03 + Math.floor(i / 3) * 0.06, fz1 - 0.12, [0xf4f0e8, 0xf0c8d8, 0xf4f0e8][i % 3], 10); });
     const fridgeSpawns = [['prosecco', SH[2], fzc + 0.12], ['baileys', SH[1], fz0 + 0.12], ['pudding', SH[3], fz0 + 0.12], ['beer', SH[0], fzc + 0.15], ['pigblanket', SH[3], fz1 - 0.14]].map(([id, y, z]) => ({ id, pos: new THREE.Vector3(inX1 - 0.12, y + 0.08, z) }));
     // the door
-    const door = new SwingDoor(C.scene, { name: 'the fridge', hinge: [fR + 0.012, FB - 0.02, fz1 - 0.004], w: 0.6, h: FT - FB + 0.06, t: 0.022, closed: PI / 2, open: PI / 2 - 1.4, handle: [0.54, 1.1, 0.06],      // (as far as its knobs touching the wall: any further and it went through it, with the height chart showing in the door)
+    const frontShade = [], door = new SwingDoor(C.scene, { name: 'the fridge', hinge: [fR + 0.012, FB - 0.02, fz1 - 0.004], w: 0.6, h: FT - FB + 0.06, t: 0.022, closed: PI / 2, open: PI / 2 - 1.4, handle: [0.54, 1.1, 0.06],      // (as far as its knobs touching the wall: any further and it went through it, with the height chart showing in the door)
      
-      build: (add) => { const w = 0.6, h = FT - FB + 0.06; add(new THREE.BoxGeometry(w, h, 0.022), CREAMU, [w / 2, h / 2, 0]); for (let j = 1; j < 9; j++) add(new THREE.BoxGeometry(0.004, h - 0.3, 0.003), 0xd8d0b6, [0.04 + j * 0.06, h / 2 - 0.05, 0.012]);
-        add(new THREE.BoxGeometry(w - 0.08, 0.04, 0.006), 0xe4dcc2, [w / 2, h - 0.2, 0.013]); add(new THREE.BoxGeometry(w - 0.1, 0.04, 0.006), 0xe4dcc2, [w / 2, 0.1, 0.013]);
-        { const sh = new THREE.Shape(); sh.moveTo(0.05, 0); sh.lineTo(0.05, 0.06); sh.quadraticCurveTo(w / 2, 0.16, w - 0.05, 0.06); sh.lineTo(w - 0.05, 0); sh.quadraticCurveTo(w / 2, 0.1, 0.05, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: false }); add(g, 0xe4dcc2, [0, h - 0.4, 0.011]); }
-        add(new THREE.BoxGeometry(w - 0.04, h - 0.06, 0.04), 0xe8eef2, [w / 2, h / 2, -0.03]); for (const y of [0.5, 0.95, 1.4]) add(new THREE.BoxGeometry(w - 0.12, 0.06, 0.08), 0xf4f8fa, [w / 2, y, -0.08]);   // the inside of the door: the shelves
-        for (const y of [1.2, 0.95]) { add(new THREE.CylinderGeometry(0.012, 0.012, 0.045, 8), 0x1a1a1a, [w - 0.06, y, 0.034], [PI / 2, 0, 0]); const b = new THREE.SphereGeometry(0.022, 10, 8); b.scale(1, 1.3, 1); add(b, 0x111111, [w - 0.06, y, 0.062]); } } });
+      build: (add) => { const w = 0.6, h = FT - FB + 0.06, J = 1.113;      // (two fronts on the one door, as they are: the fridge's over the freezer's, a knob each side of the join)
+        for (const [y0, y1] of [[0, J], [J + 0.004, h]]) { const f = cottageFront(w - 0.004, y1 - y0, 0.022, { n: 7, ins: 0.06 }); frontShade.push(f.shade); of('paint', () => add(f.geo, CREAMU, [w / 2, (y0 + y1) / 2, 0])); }
+        of('gloss', () => { for (const y of [J + 0.085, J - 0.085]) add(cage(), 0x1a1a1a, [w - 0.032, y, 0.011]); });
+        if (has('ft-fridge-door')) return;
+        add(new THREE.BoxGeometry(w - 0.04, h - 0.06, 0.04), 0xe8eef2, [w / 2, h / 2, -0.03]); for (const y of [0.5, 0.95, 1.4]) add(new THREE.BoxGeometry(w - 0.12, 0.06, 0.08), 0xf4f8fa, [w / 2, y, -0.08]); } });   // the inside of the door: the shelves
+    { let n = 0; for (const q of frontShade) { shadeIn(door.group.children[0], q, n); n += q.length; } }
     const notes = [[0.42, 1.55, 0.18, 0.11, "SOPHIE: BOXING DAY BRUNCH WITH THE GIRLS. SAVE NAN A CROISSANT.", '#fff8b0', '#222'], [0.18, 1.5, 0.17, 0.12, "TOMMY: NO SAYING 'SYNERGY' AT THE TABLE", '#d8f0ff', '#1a3a6a'], [0.42, 1.0, 0.18, 0.11, "PAUL: THE ANSWER IS NOT 'IT DEPENDS'", '#ffe0e0', '#8a1a1a'], [0.18, 1.05, 0.17, 0.1, '"I LITERALLY SAID THAT" — CHARLI, EVERY YEAR', '#f0e0ff', '#5a1a8a'], [0.3, 0.62, 0.24, 0.18, "JIMMY'S KIDS AT SCHOOL MADE HIM A CARD: 'BEST SIR EVER'. HE PRETENDS HE'S NOT CHUFFED.", '#fffef6', '#222']];
     for (const [id, y] of [['tk-fr-door', 1.43], ['tk-fr-doorb', 0.98]]) if (has(id)) wearThing(door.group, id, [0.3, y, -0.081], { ry: PI });      // (its shelves: jars and bottles)
     door.group.updateMatrixWorld(true); await step();
@@ -582,7 +585,7 @@ export async function buildRooms(C, H) {
   { const x0 = iL(W, WT, 1), x1 = iL(XDK, IT, -1), z0 = iL(ZDU, IT, 1), z1 = iL(ZS, IT, -1), WX = x1 - 0.6;
     // the worktops: right round the room from the window (left) to the far wall (right), cupboards under, wall cupboards over
     // (the washing machine and the dryer stand in gaps in the runs, under the worktop: the cupboards stop either side of them)
-    const WA = z0 + 0.35, DA = x0 + 0.95, topRun = (axis, f, dir, a0, a1, dep = 0.6) => axis === 'x' ? tb(GRAN, a1 - a0 + 0.02, 0.04, dep + 0.03, (a0 + a1) / 2, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true }) : tb(GRAN, dep + 0.03, 0.04, a1 - a0 + 0.02, f + dir * (dep + 0.03) / 2, 0.9, (a0 + a1) / 2, 0.6, { collide: true });
+    const WA = z0 + 0.35, DA = x0 + 0.95, topRun = (axis, f, dir, a0, a1, dep = 0.6) => axis === 'x' ? tb(GRAN, a1 - a0 + 0.02, 0.04, dep + 0.03, (a0 + a1) / 2, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true, nose: true }) : tb(GRAN, dep + 0.03, 0.04, a1 - a0 + 0.02, f + dir * (dep + 0.03) / 2, 0.9, (a0 + a1) / 2, 0.6, { collide: true, nose: true });
     run('x', z1, -1, x0, DA - 0.31, { dep: 0.6, skipTop: true, what: [['tk-undersink'], ['tk-laundry']] }); await step(); run('x', z1, -1, DA + 0.31, x1, { dep: 0.6, skipTop: true, what: [['tk-canisters', 'tk-roasters', 'tk-mixing', 'tk-pans'], ['tk-sewshelf', 'tk-linen', 'tk-tins', 'tk-baking']] }); await step(); topRun('x', z1, -1, x0, x1);      // along the back wall
     run('z', x0, 1, -7.62, z1 - 0.6, { dep: 0.6, what: [['tk-casserole'], ['tk-laundry']] }); await step();                                        // under the window (clear of the door's swing)
     run('z', x1, -1, WA + 0.31, z1 - 0.6, { dep: 0.6, skipTop: true, what: [['tk-laundry', 'tk-frypans'], ['tk-undersink', 'tk-linen']] }); topRun('z', x1, -1, z0, z1 - 0.6); await step();      // down the right-hand wall
