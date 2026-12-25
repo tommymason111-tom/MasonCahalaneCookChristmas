@@ -33,7 +33,8 @@ const POSES = {
   // (flung: everything trailing)
   flung(g, t, s, w, T) { g[2] = -0.35 + 0.1 * sin(T * 5); g[4] = 0.15 * sin(T * 4); g[5] = -0.3; arm(g, 7, 2.1 + 0.4 * sin(T * 6), 0.8, 0, 0.35); arm(g, 12, 2.0 + 0.4 * sin(T * 7 + 1), 0.8, 0, 0.35); return 8; },
   down(g, t, s, w, T) { g[2] = 0.1 * sin(T * 6); arm(g, 7, 0.9 + 0.3 * sin(T * 7), 1.1, 0, 0.6); arm(g, 12, 0.9 + 0.3 * sin(T * 8), 1.1, 0, 0.6); return 9; },
-  up(g) { g[0] = 0.7; g[2] = 0.75; arm(g, 7, 1.0, 0.3, 0, 0.3); arm(g, 12, 1.0, 0.3, 0, 0.3); return 10; },
+  // (sits up on its hands with its feet under it, rocks forward, and stands)
+  up(g, t) { if (t < 0.62) { g[0] = 2.25; g[1] = 0.15; g[2] = 0.75; g[5] = -0.3; arm(g, 7, -0.75, 0.35, 0, 0.35); arm(g, 12, -0.75, 0.35, 0, 0.35); return 11; } g[0] = 0.5; g[1] = 0.12; g[2] = 0.42; arm(g, 7, 0.7, 0.25, 0, 0.6); arm(g, 12, 0.5, 0.25, 0, 0.8); return 8.5; },
 };
 
 export function begin(f, F) {
@@ -85,7 +86,7 @@ export function move(f, dt, F) {
     const e = at['farm' + S]; if (f.slot[e] < 0) continue; hang(f, e, _q.setFromAxisAngle(X, -Math.max(0.02, c[src + ELB]))); const h = at['hand' + S]; if (f.slot[h] < 0) continue; hang(f, h, _q.setFromAxisAngle(X, -c[src + WRI]).multiply(_r.setFromAxisAngle(Y, 0.2 * q))); }
   // the legs, or the jets
   if (K.flies) for (let i = 0; i < 2; i++) { const S = i ? 'R' : 'L', j = at['jet' + S]; if (f.slot[j] < 0) continue; const vf = f.mv.x * sy + f.mv.z * cy, goal = clamp(vf * 0.1, -0.5, 0.95) + (f.pose === 'held' ? sin(T * 15 + i) * 0.4 : 0) - f.pitchD * 0.4; f.jetP[i] += (goal - f.jetP[i]) * Math.min(1, dt * 7); hang(f, j, _q.setFromAxisAngle(X, f.jetP[i]).multiply(_r.setFromAxisAngle(Z, (i ? -1 : 1) * (0.1 + 0.05 * sin(T * 2.3 + i))))); }
-  else for (const l of f.legs) { const S = l.i ? 'R' : 'L', th = at['thigh' + S], sh = at['shin' + S], ft = at['foot' + S]; if (f.slot[th] < 0) continue; place(f, th, P[th]); const dangling = f.tip || f.crawls || loose || !legOn(f, l.i);
+  else for (const l of f.legs) { const S = l.i ? 'R' : 'L', th = at['thigh' + S], sh = at['shin' + S], ft = at['foot' + S]; if (f.slot[th] < 0) continue; place(f, th, P[th]); const dangling = (f.tip && !f.tip.up) || f.crawls || loose || !legOn(f, l.i);
     if (dangling) { const w2 = f.grab ? 0.35 + 0.6 * sin(T * 13 + l.i * 2.6) : up && !f.air ? 0.45 + 0.12 * sin(T * 5 + l.i * 2.4) : f.air ? -0.35 + 0.3 * sin(T * 6 + l.i * 2) : f.crawls ? 0.25 * sin(f.phase + l.i * PI) : 0.25; hang(f, th, _q.setFromAxisAngle(X, -w2 - (f.tip ? 0.3 + 0.35 * sin(T * 8 + l.i * 2) : 0.05)).multiply(_r.setFromAxisAngle(Z, 0.1 * l.k))); if (f.slot[sh] >= 0) hang(f, sh, _q.setFromAxisAngle(X, f.grab ? 0.7 + 0.5 * sin(T * 13 + l.i * 2.6 + 1.2) : f.tip ? 0.7 + 0.35 * sin(T * 7 + l.i) : 0.5)); if (f.slot[ft] >= 0) hang(f, ft, _q.identity()); l.p.set(f.pos.x + cy * K.wide * l.k, fy, f.pos.z - sy * K.wide * l.k); l.t = -1; l.yaw = f.yawD; continue; }
     _h.copy(l.p); _h.y += K.sole; _q.setFromAxisAngle(Y, l.yaw).multiply(_r.setFromAxisAngle(X, l.pitch)); if (l.pitch) { _h.y += abs(sin(l.pitch)) * K.sole * 1.3; } const FQ = _FQ.copy(_q); bones(P[th], _HP.copy(_h), K.thigh, K.shin, _FW.set(sin((l.yaw + f.yawD) / 2) + cy * 0.12 * l.k, 0, cos((l.yaw + f.yawD) / 2) - sy * 0.12 * l.k), Qs[th], Qs[sh]); place(f, sh, P[sh]); place(f, ft, P[ft]); Qs[ft].copy(FQ); }
 
