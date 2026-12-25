@@ -1,4 +1,0 @@
-iw_iphone 34s ok Barry (0 to the side): past after 28 s, stood 21.5 s, closest 0.90 m; -4.2 w, -4.2h i, -4.2h i, -4.2h i, -3.8 w, -2.3h i, -2.3h i, -2.3h i, -2.3h i, -2.4h i, -2.3 w, 0.2 i, 0.1 i, 0.8 w, 3.2 w; 9.0 I did the washing-up on the spot yesterday. Four h | 15.0 I'm not lost. I'm ahead.
-iw_iphone 34s ok Des (0.3 to the side): past after 34 s, stood 23 s, closest 1.75 m; -4.8 w, -4.1h i, -4.1h i, -4.1h i, -3.0 w, -1.1 w, -0.7 i, -0.7 w, -0.3h i, -0.3h i, -0.3h i, -0.3h i, 0.3 w, 0.2h i, 0.2h i, 0.3h i, 1.2 w, 3.2 w; 15.0 I've been sent out from under everybody's feet. It | 24.0 Joan does a proper cup of tea. You could stand up 
-iw_iphone 34s ok Pam CAR in it -0.16 (-0.3 to the side): past after 13 s, stood 4.5 s, closest 9.00 m; -4.4 w, -2.4 w, -0.5 w, 0.7 i, 0.7 i, 0.7 w, 2.3 w; 
-iw_iphone 34s PROBLEMS 1 warning sharper: strips could not be checked
