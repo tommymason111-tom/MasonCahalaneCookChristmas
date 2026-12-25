@@ -32,5 +32,5 @@ export function plain(m, order) { m.frustumCulled = false; m.raycast = () => {};
 export function snowfall({ n, wide, high, big = 1, indoors = false }) {
   const S = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) S[i] = i % 4 === 3 ? (i >> 2) / n : Math.random();
   const U = { uT: { value: 0 }, uK: { value: indoors ? 0 : 1 }, uAge: { value: indoors ? 0 : 99 }, uGust: { value: 0 }, uAt: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3(wide, high, big) } };
-  const mesh = plain(new THREE.Mesh(squares([['iS', S]], n), new THREE.ShaderMaterial({ name: 'snowing', uniforms: U, vertexShader: VERT, fragmentShader: FLAKE, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, forceSinglePass: true })), 7); return { mesh, U };
+  const mesh = plain(new THREE.Mesh(squares([['iS', S]], n), new THREE.ShaderMaterial({ name: 'snowing', uniforms: U, vertexShader: VERT, fragmentShader: FLAKE, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })), 7); return { mesh, U };
 }

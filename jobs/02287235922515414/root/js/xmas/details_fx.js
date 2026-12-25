@@ -52,7 +52,7 @@ export class Puffs {
   }
   update(dt, wind = { x: 0, z: 0 }) {
     let n = 0; const P = this.P, C = this.C, S = this.S, R = this.R;
-    for (let i = 0, L = this.p; i < L.length; i++) { const q = L[i]; if (!q.on) continue;
+    for (const q of this.p) { if (!q.on) continue;
       q.t += dt; if (q.t >= q.life) { q.on = false; this.free.push(q); continue; }
       const u = q.t / q.life, k = Math.exp(-q.drag * dt);
       q.vx = q.vx * k + wind.x * q.wind * dt; q.vz = q.vz * k + wind.z * q.wind * dt; q.vy = q.vy * k + q.rise * dt;
@@ -60,7 +60,7 @@ export class Puffs {
       const a = q.a * Math.min(1, u / q.fadeIn) * (1 - u) * (1 - u * 0.3);
       P[n * 3] = q.x; P[n * 3 + 1] = q.y; P[n * 3 + 2] = q.z; C[n * 4] = q.r; C[n * 4 + 1] = q.gg; C[n * 4 + 2] = q.b; C[n * 4 + 3] = a; S[n] = q.s0 + (q.s1 - q.s0) * Math.sqrt(u); R[n] = q.rot; n++; }
     this.n = n; this.g.instanceCount = n;
-    if (n) for (let i = 0; i < PUFF_ATTRS.length; i++) { const at = this.g.attributes[PUFF_ATTRS[i]]; at.clearUpdateRanges(); at.addUpdateRange(0, n * at.itemSize); at.needsUpdate = true; }      // (only the live ones sent to the chip)
+    if (n) for (const k of PUFF_ATTRS) { const at = this.g.attributes[k]; at.clearUpdateRanges(); at.addUpdateRange(0, n * at.itemSize); at.needsUpdate = true; }      // (only the live ones sent to the chip)
   }
 }
 

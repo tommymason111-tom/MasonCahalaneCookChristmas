@@ -403,7 +403,7 @@ function footprints(D) {
   let fadeT = 0;
   D.tick((dt) => {
     const p = D.player; if (p && p.head) step('me', p.head.x, p.head.z, 0.7, false);
-    const cast = D.game.cast, nc = cast ? cast.length : 0; for (let i = 0; i < nc; i++) { const c = cast[i]; if (c.rag && c.rag.mode === 'anim') step(c.id, c.rag.root.x, c.rag.root.z, 0.62 * (c.rag.height / 1.68), false); }
+    for (const c of D.game.cast || []) if (c.rag && c.rag.mode === 'anim') step(c.id, c.rag.root.x, c.rag.root.z, 0.62 * (c.rag.height / 1.68), false);
     const td = D.game.teddy; if (td) step('teddy', td.x, td.z, 0.32, true);
     if ((fadeT += dt) > 1) { fadeT = 0; let ch = false; for (let k = 0; k < PRINT_N; k++) if (F[k * 2] > 0) { F[k * 2] = Math.max(0, F[k * 2] - (frosty ? 0.0028 : 0.004)); ch = true; } if (ch) aF.needsUpdate = true; }
   });

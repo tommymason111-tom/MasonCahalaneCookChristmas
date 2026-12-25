@@ -16,8 +16,6 @@ import { vcLambert } from '../geo.js';
 import { full } from './moving_cut.js';
 const _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _1 = new THREE.Vector3(1, 1, 1), no = () => {};
 const alike = (a, b) => { const A = a.attributes, B = b.attributes, k = Object.keys(A); return !a.index && !b.index && k.length === Object.keys(B).length && k.every(n => B[n] && !A[n].isInterleavedBufferAttribute && !B[n].isInterleavedBufferAttribute && A[n].itemSize === B[n].itemSize && !!A[n].normalized === !!B[n].normalized && A[n].array.constructor === B[n].array.constructor); };
-// (which numbers have changed: the same stretch again isn't written down twice)
-const told = (A, a, n) => { const R = A.updateRanges, l = R[R.length - 1]; if (l && l.start === a) l.count = n; else A.addUpdateRange(a, n); A.needsUpdate = true; };
 export class Lot {
   constructor(scene, name, far, mat = vcLambert) { this.scene = scene; this.name = name; this.far = far; this.mat = mat; this.list = []; this.n = 0; this.mesh = this.bm = null; this.on = false; this.all = []; }
   add(parts, x, y, z, ry = 0) { const g = parts.length > 1 ? mergeGeometries(parts, false) : parts[0].clone(); g.rotateY(ry); const p = { from: this.n, n: g.attributes.position.count, at: new THREE.Vector3(x, y, z), id: -1 }; this.n += p.n; this.list.push(g); this.all.push(p); return p; }
@@ -35,9 +33,9 @@ export class Lot {
     for (const q of L) q.dispose(); this.list = null; return true; }
   turn(p, q, d = null) {
     if (this.bm) { _v.copy(p.at); if (d) _v.add(d); this.bm.setMatrixAt(p.id, _m.compose(_v, _q.copy(q), _1)); return; }
-    const a = p.from * 3, b = a + p.n * 3, X = this.P.array, Y = this.N.array, X0 = this.p0, Y0 = this.n0, x = p.at.x, y = p.at.y, z = p.at.z, dx = x + (d ? d.x : 0), dy = y + (d ? d.y : 0), dz = z + (d ? d.z : 0);
+    const a = p.from * 3, b = a + p.n * 3, X = this.P.array, Y = this.N.array, X0 = this.p0, Y0 = this.n0, { x, y, z } = p.at, dx = x + (d ? d.x : 0), dy = y + (d ? d.y : 0), dz = z + (d ? d.z : 0);
     for (let i = a; i < b; i += 3) { _v.set(X0[i] - x, X0[i + 1] - y, X0[i + 2] - z).applyQuaternion(q); X[i] = _v.x + dx; X[i + 1] = _v.y + dy; X[i + 2] = _v.z + dz; _v.set(Y0[i], Y0[i + 1], Y0[i + 2]).applyQuaternion(q); Y[i] = _v.x; Y[i + 1] = _v.y; Y[i + 2] = _v.z; }
-    told(this.P, a, b - a); told(this.N, a, b - a); }
+    for (const A of [this.P, this.N]) { const R = A.updateRanges, l = R[R.length - 1]; if (l && l.start === a) l.count = b - a; else A.addUpdateRange(a, b - a); A.needsUpdate = true; } }
   look(head) {
     if (this.bm) { let any = false; for (const p of this.all) { const on = head.distanceTo(p.at) < this.far; if (on) any = true; if (on !== !!p.on) { p.on = on; this.bm.setVisibleAt(p.id, on); } } return this.on = any; }
     const on = head.distanceTo(this.c) < this.far + this.geo.boundingSphere.radius; if (this.mesh.visible !== on) this.mesh.visible = on; return this.on = on; }
@@ -59,7 +57,7 @@ export class Stir {
     const m = this.mesh = new THREE.Mesh(g, K.mesh.material); m.name = name; m.raycast = no; m.userData.live = m.userData.details = true; m.receiveShadow = K.mesh.receiveShadow; m.matrixAutoUpdate = false; m.visible = false; scene.add(m); }
   near(yes) { if (yes === this.on) return; this.on = this.mesh.visible = yes; const X = this.G.attributes.position, Y = this.G.attributes.normal; for (const p of this.list) { const a = p.from * 3, b = p.own * 3, l = p.n * 3; if (yes) { const x = X.array[a], y = X.array[a + 1], z = X.array[a + 2]; for (let i = a; i < a + l; i += 3) { X.array[i] = x; X.array[i + 1] = y; X.array[i + 2] = z; } } else { X.array.set(this.P.array.subarray(b, b + l), a); Y.array.set(this.N.array.subarray(b, b + l), a); sent(Y, p); } sent(X, p); } }
   turn(p, q, d = null) {
-    const a = p.own * 3, b = a + p.n * 3, X = this.P.array, Y = this.N.array, X0 = this.p0, Y0 = this.n0, x = p.at.x, y = p.at.y, z = p.at.z, dx = x + (d ? d.x : 0), dy = y + (d ? d.y : 0), dz = z + (d ? d.z : 0);
+    const a = p.own * 3, b = a + p.n * 3, X = this.P.array, Y = this.N.array, X0 = this.p0, Y0 = this.n0, { x, y, z } = p.at, dx = x + (d ? d.x : 0), dy = y + (d ? d.y : 0), dz = z + (d ? d.z : 0);
     for (let i = a; i < b; i += 3) { _v.set(X0[i] - x, X0[i + 1] - y, X0[i + 2] - z).applyQuaternion(q); X[i] = _v.x + dx; X[i + 1] = _v.y + dy; X[i + 2] = _v.z + dz; _v.set(Y0[i], Y0[i + 1], Y0[i + 2]).applyQuaternion(q); Y[i] = _v.x; Y[i + 1] = _v.y; Y[i + 2] = _v.z; }
     for (const A of [this.P, this.N]) { const R = A.updateRanges, l = R[R.length - 1]; if (l && l.start === a) l.count = b - a; else A.addUpdateRange(a, b - a); A.needsUpdate = true; } }
   dispose() { this.near(false); this.mesh.removeFromParent(); this.geo.dispose(); }
