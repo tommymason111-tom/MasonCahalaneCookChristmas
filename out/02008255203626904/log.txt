@@ -1,0 +1,7 @@
+JahS 64s 
+walls 80 zones 17
+spot sheds [-8.57,-11.13] [-6.77,-10.53] 0.34
+free 577 garage and sheds 1
+loose ["a cushion","a cushion","the carriage clock","a little snowman","a little Santa"] cast ["lisa","joan","charli","karen"]
+trials 30 {"food":[154,0],"loose":[150,0],"family":[60,0]}
+JahS 64s no errors

@@ -1,0 +1,5 @@
+JabS 12s hallway {"L":["help","play","comfort","book"],"ok":true}
+JabS 18s book opens {"cur":"book","n":17,"off":1,"ok":true}
+JabS 20s point at one found {"hot":5,"t":5,"ok":true}
+JabS 21s point at a question mark {"hot":7,"t":7,"ok":true}
+JabS 23s back {"cur":"start","ok":true}
