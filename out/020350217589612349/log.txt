@@ -1,3 +1,7 @@
 fxQ 24s built
 fxQ 46s console gave up on alder.lo.tex
 fxQ 76s 0 sandybay picture 24192 turned 30510 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":239,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":486,"textures":331}}
+fxQ 173s console gave up on michael.hi.tex
+fxQ 207s console the door: open without waiting any longer for getting ready
+fxQ 229s console gave up on sandybay.hi.tex?v=2b33c33f9a
+fxQ 231s console gave up on myrtle.lo.tex
