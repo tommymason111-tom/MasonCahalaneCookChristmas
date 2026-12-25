@@ -46,3 +46,13 @@ fq3 112s f_carpet draws 144 triangles 455966
 fq3 114s f_wall draws 201 triangles 429569 
 fq3 115s x_fire draws 203 triangles 441394 
 fq3 117s x_fire40 draws 166 triangles 388486 
+fq3 119s x_thermo draws 167 triangles 512347 
+fq3 120s x_sock draws 178 triangles 551264 
+fq3 122s x_rad draws 163 triangles 489675 
+fq3 123s x_rad40 draws 146 triangles 400875 
+fq3 125s x_radb draws 187 triangles 374037 
+fq3 126s x_carpet30 draws 120 triangles 322510 
+fq3 127s x_wall30 draws 191 triangles 429940 
+fq3 128s x_pend draws 166 triangles 497432 
+fq3 128s memory {"geometries":528,"textures":361}
+fq3 128s PROBLEMS 1 warning sharper: strips could not be checked
