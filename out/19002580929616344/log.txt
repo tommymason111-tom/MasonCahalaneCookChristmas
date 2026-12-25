@@ -1,0 +1,21 @@
+fbk6 0s python there after 0 s, cores 4
+fbk6 10s 
+fbk6 10s back tl-ceil-light.npz 3827
+fbk6 10s back tl-ceil-light_c.png 7246
+fbk6 10s back tl-ceil-light_n.png 7655
+fbk6 10s back tl-pendant.npz 10995
+fbk6 10s back tl-pendant_c.png 44141
+fbk6 10s back tl-pendant_n.png 49303
+fbk6 10s back tl-settop.npz 1486
+fbk6 10s back tl-settop_c.png 16277
+fbk6 10s back tl-settop_n.png 12916
+fbk6 10s back tl-thermostat.npz 1847
+fbk6 10s back tl-thermostat_c.png 7598
+fbk6 10s back tl-thermostat_n.png 9874
+fbk6 10s back v__tl-thermostat.png 189464
+fbk6 10s back v_tl-ceil-light.png 28823
+fbk6 10s back v_tl-pendant.png 62291
+fbk6 10s back v_tl-settop.png 53760
+fbk6 10s back v_tl-thermostat.png 35551
+fbk6 10s done in 10 s
+fbk6 10s no errors
