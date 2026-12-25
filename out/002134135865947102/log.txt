@@ -1,0 +1,7 @@
+PT3h 29s soon powers on the wrist 0 ms after the door; everybody in by then: true
+PT3h 32s open held up: was shut true, up in 97 ms; glance down 35: was shut true, up in 111 ms; glance down 42: was shut true, up in 111 ms; arms down: open false
+PT3h 33s pointing [[1,1,true,true,true],[2,2,true,true,true],[3,3,true,true,true],[4,4,true,true,true],[0,0,true,true,true],["just off the top",-1,true],["well off",-1,false,true]]
+PT3h 33s watch {"vis":true,"face":[0,6.7,0],"box":[-1.2,6.4],"facing":1,"key":"i","px":[255,210,122,255],"size":[228,258],"order":0,"scale":[1,1,1],"auto":true,"map":true,"near":0.05}
+PT3h 53s trigger ["mighty","mighty","moves",7]
+PT3h 54s after [false,false,true,false]
+PT3h 54s no errors
