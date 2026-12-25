@@ -7,7 +7,7 @@
 //   stick.roof(x, z)                 how high what's solid is there. (Tops, tops.js, only knows the park: Nan's own two houses and the whole of Tewkes Road are asked of solid.js, straight down, once for each half metre, and remembered)
 import * as THREE from 'three';
 import { KINDS } from '../../levels/park_treeshape.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'; import { made } from './shelf.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _w = V(), _u = V(), _v = V(), HIT = {}, H2 = {}, clamp = THREE.MathUtils.clamp, D = Math.PI / 180;
 export const REACH = 40;      // (how far off it sticks)
 const LOW = 1.7, C = 0.5, N = 184, HALF = 46, SKY = 8.4, UNKNOWN = -99, NEAR = Math.cos(16 * D);
@@ -20,8 +20,8 @@ const FAN = [0, 12, -12, 24, -24, 37, -37, 52, -52].map(a => [Math.cos(a * D), M
 export class Stick {
   constructor(H, T) { this.H = H; this.T = T; this.B = H.body; this.at = null; this.spot = { x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, post: false, aimed: false, how: '' }; this.best = { ...this.spot }; this.got = { ...this.spot, on: false, t: -9 }; this.gotWay = V(); this.way = V(); this.from = V(); this.k = 0; this.min = -99; this.score = 0; this.high = null; this.fill = 0; }
   // the marks: gold, it'll stick just there. Pale and broken, that'll be the sky
-  load() { const bit = (a, b, t0, t1, n = 10) => new THREE.RingGeometry(a, b, n, 1, t0, t1), gold = [bit(0.17, 0.225, 0, 6.2832, 44), new THREE.CircleGeometry(0.045, 20)], pale = []; for (let i = 0; i < 4; i++) gold.push(bit(0.255, 0.35, i * 1.5708 - 0.13, 0.26, 4)); for (let i = 0; i < 9; i++) pale.push(bit(0.2, 0.222, i * 0.69813, 0.4, 6));
-    const mk = (L, color, opacity, name) => { const m = new THREE.Mesh(mergeGeometries(L, false), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); m.visible = false; m.renderOrder = 12; m.userData.live = true; m.name = name; m.raycast = () => {}; return m; };
+  load() { const [gold, pale] = made('tinsel', 'marks', () => { const bit = (a, b, t0, t1, n = 10) => new THREE.RingGeometry(a, b, n, 1, t0, t1), gold = [bit(0.17, 0.225, 0, 6.2832, 44), new THREE.CircleGeometry(0.045, 20)], pale = []; for (let i = 0; i < 4; i++) gold.push(bit(0.255, 0.35, i * 1.5708 - 0.13, 0.26, 4)); for (let i = 0; i < 9; i++) pale.push(bit(0.2, 0.222, i * 0.69813, 0.4, 6)); return [mergeGeometries(gold, false), mergeGeometries(pale, false)]; });
+    const mk = (g, color, opacity, name) => { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); m.visible = false; m.renderOrder = 12; m.userData.live = true; m.name = name; m.raycast = () => {}; return m; };
     this.gold = mk(gold, 0xffd84a, 0.95, 'cord: it sticks there'); this.pale = mk(pale, 0xcfe6ff, 0.6, 'cord: the sky'); return [this.gold, this.pale]; }
   off() { for (const m of [this.gold, this.pale]) if (m) m.visible = false; }
   dispose() { for (const m of [this.gold, this.pale]) if (m) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } }
@@ -71,7 +71,8 @@ export class Stick {
     else if (way.y > 0.05) { g.visible = false; p.visible = true; p.position.copy(from).addScaledVector(way, 15); p.scale.setScalar(1.5); p.lookAt(eye); } else g.visible = p.visible = false; }
 }
 // the cord splayed out on whatever it's hit, round the hook: a coil and a few loose ends, flat against it (z out). Three strands twisted together, the same as the rest of it: you see it close to when you've zipped to a wall
-export function splatGeo() {
+export const splatGeo = () => made('tinsel', 'splat', splat);
+function splat() {
   const G = [], P = (a, r, z = 0.014) => new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, z), p = V(), t = V();
   const cord = (pts) => { const C = new THREE.CatmullRomCurve3(pts), l = C.getLength(), n = Math.ceil(l / 0.011); for (let k = 0; k < 3; k++) { const L = []; for (let i = 0; i <= n; i++) { C.getPointAt(i / n, p); C.getTangentAt(i / n, t); const f = i / n * l / 0.075 * 6.2832 + k * 2.0944, o = 0.0052 * Math.cos(f); L.push(new THREE.Vector3(p.x - t.y * o, p.y + t.x * o, p.z + 0.0052 * Math.sin(f))); } G.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L), n, 0.0058, 5)); } };
   { const L = []; for (let i = 0; i <= 26; i++) L.push(P(i * 0.62, 0.03 + i * 0.0052, 0.014 + 0.004 * Math.sin(i * 1.7))); cord(L); }

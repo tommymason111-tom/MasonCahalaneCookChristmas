@@ -9,11 +9,12 @@
 //   hookGeo(), ringGeo(), knotGeo()     the hook points along +z, its eye at nought      glueGeo() a splat of glue, a metre across, lying flat, y up
 // All of it's lit as everything else is (three's own metal and cloth), the strands of the cord drawn on it: they're sums, so they're sharp close to and gone before they'd shimmer far off.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'; import { made } from './shelf.js';      // (made beforehand: each of these is taken down off his shelf, and only worked out here if it isn't there)
 const TAU = Math.PI * 2, SIDES = 10; export const ROUND = 12, HIGH = 10;
 
 // position: x how far round (0 to 1), y how many metres along, z how far along (0 to 1). (By your hand the rings are close together: that's where you see it bend)
-export function cordGeo(rings, metres, even = false) {
+export const cordGeo = (rings, metres, even = false) => made('tinsel', 'cord ' + [rings, metres, +even].join(' '), () => cord(rings, metres, even), cord, rings, metres, even, SIDES);
+function cord(rings, metres, even) {
   const P = [], I = []; for (let i = 0; i < rings; i++) { const u = i / (rings - 1), s = even ? u : 0.22 * u + 0.78 * u * u * u; for (let k = 0; k <= SIDES; k++) P.push(k / SIDES, s * metres, even ? u : s); if (i < rings - 1) for (let k = 0; k < SIDES; k++) { const a = i * (SIDES + 1) + k, b = a + SIDES + 1; I.push(a, a + 1, b, a + 1, b + 1, b); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4); return g; }
 
@@ -50,13 +51,17 @@ const flat = (g) => { for (const k of ['uv', 'uv1', 'tangent']) if (g.attributes
 // a claw: a square bar that bends out, forward and back in to a point
 function claw(a) { const pts = [[0, 0.055], [0.022, 0.085], [0.052, 0.108], [0.074, 0.098], [0.083, 0.068], [0.079, 0.040]].map(([r, z]) => new THREE.Vector3(r, 0, z)), c = new THREE.CatmullRomCurve3(pts), n = 22, P = [], I = []; for (let i = 0; i <= n; i++) { const t = i / n, p = c.getPoint(t), d = c.getTangent(t), s = new THREE.Vector3(-d.z, 0, d.x), w = 0.0082 * (t < 0.72 ? 1 - t * 0.25 : (1 - t) / 0.28 * 0.82 + 0.02); for (let k = 0; k < 8; k++) { const b = k / 8 * TAU, x = Math.cos(b), y = Math.sin(b), q = Math.pow(Math.abs(x), 6) + Math.pow(Math.abs(y), 6), m = w * Math.pow(q, -1 / 6); P.push(p.x + s.x * x * m, y * m * 0.8, p.z + s.z * x * m); } if (i < n) for (let k = 0; k < 8; k++) { const o = i * 8 + k, e = i * 8 + (k + 1) % 8; I.push(o, o + 8, e, e, o + 8, e + 8); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); g.rotateZ(a); return g; }
-export function hookGeo() { const G = [], turn = (L, n = 22) => new THREE.LatheGeometry(L.map(p => new THREE.Vector2(...p)), n).rotateX(Math.PI / 2); G.push(turn([[0.0001, 0.014], [0.0085, 0.016], [0.0095, 0.022], [0.0085, 0.028], [0.0085, 0.05], [0.0135, 0.054], [0.0145, 0.06], [0.0145, 0.072], [0.0125, 0.078], [0.0075, 0.086], [0.0001, 0.092]])); G.push(new THREE.TorusGeometry(0.0125, 0.0042, 10, 22).rotateY(Math.PI / 2).translate(0, 0, 0.003)); for (let i = 0; i < 4; i++) G.push(claw(i * Math.PI / 2 + 0.4)); const g = mergeGeometries(G.map(flat), false); g.computeBoundingSphere(); return g; }
+export const hookGeo = () => made('tinsel', 'hook', hook, claw, flat);
+function hook() { const G = [], turn = (L, n = 22) => new THREE.LatheGeometry(L.map(p => new THREE.Vector2(...p)), n).rotateX(Math.PI / 2); G.push(turn([[0.0001, 0.014], [0.0085, 0.016], [0.0095, 0.022], [0.0085, 0.028], [0.0085, 0.05], [0.0135, 0.054], [0.0145, 0.06], [0.0145, 0.072], [0.0125, 0.078], [0.0075, 0.086], [0.0001, 0.092]])); G.push(new THREE.TorusGeometry(0.0125, 0.0042, 10, 22).rotateY(Math.PI / 2).translate(0, 0, 0.003)); for (let i = 0; i < 4; i++) G.push(claw(i * Math.PI / 2 + 0.4)); const g = mergeGeometries(G.map(flat), false); g.computeBoundingSphere(); return g; }
 // a round steel ring hung in the sky, with a flat band to it
-export function ringGeo() { const g = new THREE.LatheGeometry([[0.93, -0.05], [0.94, -0.062], [1.0, -0.062], [1.012, -0.05], [1.012, 0.05], [1.0, 0.062], [0.94, 0.062], [0.93, 0.05], [0.93, -0.05]].map(p => new THREE.Vector2(...p)), 56).rotateX(Math.PI / 2); g.deleteAttribute('uv'); g.computeBoundingSphere(); return g; }
+export const ringGeo = () => made('tinsel', 'ring', ring);
+function ring() { const g = new THREE.LatheGeometry([[0.93, -0.05], [0.94, -0.062], [1.0, -0.062], [1.012, -0.05], [1.012, 0.05], [1.0, 0.062], [0.94, 0.062], [0.93, 0.05], [0.93, -0.05]].map(p => new THREE.Vector2(...p)), 56).rotateX(Math.PI / 2); g.deleteAttribute('uv'); g.computeBoundingSphere(); return g; }
 // the knot on their front: the cord round itself twice and its two ends hanging. (No bow)
-export function knotGeo() { const G = [new THREE.TorusKnotGeometry(0.021, 0.0125, 90, 10, 2, 3).scale(1.15, 1, 0.8)]; for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[0.012 * s, -0.012, 0.012], [0.034 * s, -0.045, 0.022], [0.042 * s, -0.10, 0.008], [0.050 * s, -0.150 - 0.02 * s, 0.006]].map(p => new THREE.Vector3(...p))); G.push(new THREE.TubeGeometry(c, 18, 0.0115, 9), new THREE.CylinderGeometry(0.0145, 0.0135, 0.02, 12).translate(0.050 * s, -0.152 - 0.02 * s, 0.006)); } const g = mergeGeometries(G.map(flat), false); g.computeBoundingSphere(); return g; }
+export const knotGeo = () => made('tinsel', 'knot', knot, flat);
+function knot() { const G = [new THREE.TorusKnotGeometry(0.021, 0.0125, 90, 10, 2, 3).scale(1.15, 1, 0.8)]; for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[0.012 * s, -0.012, 0.012], [0.034 * s, -0.045, 0.022], [0.042 * s, -0.10, 0.008], [0.050 * s, -0.150 - 0.02 * s, 0.006]].map(p => new THREE.Vector3(...p))); G.push(new THREE.TubeGeometry(c, 18, 0.0115, 9), new THREE.CylinderGeometry(0.0145, 0.0135, 0.02, 12).translate(0.050 * s, -0.152 - 0.02 * s, 0.006)); } const g = mergeGeometries(G.map(flat), false); g.computeBoundingSphere(); return g; }
 // a splat of glue: thick in the middle, fat round-ended fingers, and a few drops of its own
-export function glueGeo() {
+export const glueGeo = () => made('tinsel', 'glue', glue, flat);
+function glue() {
   // (how far out it comes each way: the middle, and each finger's a round-ended bar from there, run together)
   const FING = [[0.35, 0.41, 0.075], [1.25, 0.33, 0.06], [1.95, 0.45, 0.055], [2.75, 0.35, 0.085], [3.6, 0.47, 0.06], [4.35, 0.36, 0.07], [5.05, 0.44, 0.05], [5.75, 0.34, 0.075]], bar = (d, l, w) => { d = Math.abs(Math.atan2(Math.sin(d), Math.cos(d))); const o = l * Math.sin(d); if (d > 1.5) return 0; return o < w ? l * Math.cos(d) + Math.sqrt(w * w - o * o) : w / Math.sin(d); }, edge = (a) => { let p = Math.pow(0.27 + 0.02 * Math.sin(a * 3 + 1), 9); for (const [at, l, w] of FING) p += Math.pow(bar(a - at, l, w), 9); return Math.pow(p, 1 / 9); };
   const N = 144, M = 12, P = [0, 0.045, 0], I = [], high = (q, a) => (0.045 - 0.017 * q * q + 0.012 * Math.sin(a * 3 + 2) * q * (1 - q)) * Math.sqrt(Math.max(0, 1 - Math.pow(q, 6)));

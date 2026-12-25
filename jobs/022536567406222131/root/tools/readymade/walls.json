@@ -1,0 +1,7 @@
+{
+  "what": "which bits of each house are near which wall, for smashing through them",
+  "make": "node tools/suits/shelf.mjs LIBS",
+  "files": ["assets/suits/walls-sandybay.shelf", "assets/suits/walls-tewkes.shelf"],
+  "from": ["js/xmas/hero/smash_wall.js", "js/levels/*"],
+  "maybe": "most changes to a house leave its walls where they were, and any shape that has changed is gone through in the game as it always was"
+}

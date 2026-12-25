@@ -5,8 +5,6 @@ import * as THREE from 'three';
 import { offered, ORDER } from './hero.js'; import { picture } from '../../pace.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _o = { d: 0, nx: 0, ny: 0, nz: 0 }, W = 0.92, D = 0.54, TOP = 1.45, clamp = THREE.MathUtils.clamp;
 // what the way it faces is called in the grid: from the wall, out into the room
-// (where it was found, in each house: stood where, and which of these ways. Empty one of them to have it looked for again)
-const SPOTS = { sandybay: [-2.85, 2.25, 2], tewkes: [0.85, -8.95, 1] };
 const WAYS = [[0, 1, 0], [1, 0, Math.PI / 2], [0, -1, Math.PI], [-1, 0, -Math.PI / 2]];
 
 export class Trunk {
@@ -19,10 +17,10 @@ export class Trunk {
   // ---------------------------------------------------------------- where
   async find() {
     const R = this.H.g.room, N = R.nav, so = this.H.g.solid; if (!N || !so) return null; const keep = [], add = (o, r) => { if (o && Number.isFinite(o.x) && Number.isFinite(o.z)) keep.push([o.x, o.z, r]); }; for (const l of [R.seats, R.activities, R.quiz && R.quiz.seats, R.dinner && R.dinner.seats]) for (const o of l || []) add(o.at || o.pos || o, 0.95); add(R.start, 1.3); add(R.tree, 1.3); if (R.quiz) add(R.quiz.host, 1); for (const d of R.doors || []) add(d.at || d.pos || d, 1.3);
-    let t = performance.now(); const could = [], hit = (x, y, z, dx, dz, far) => { _a.set(x, y, z); _b.set(x + dx, y, z + dz); return so.hits(_a, _b, far, _o) ? _o : null; };
-    // (one spot: stood there, is it any good behind you, whichever way you're facing? only: just that way)
-    const look = (k, only = -1) => { const c = N.center(k), x = c.x, z = c.y; if (!(R.indoors && R.indoors(x, z))) return;
-      const f = R.floorAt(x, z) || 0; for (let i = 0; i < 4; i++) { if (only >= 0 && i !== only) continue; const [ox, oz, yaw] = WAYS[i];
+    let t = performance.now(), best = null; const hit = (x, y, z, dx, dz, far) => { _a.set(x, y, z); _b.set(x + dx, y, z + dz); return so.hits(_a, _b, far, _o) ? _o : null; };
+    for (let k = 0; k < N.free.length; k++) {
+      if (!N.free[k]) continue; if (performance.now() - t > 2) { await picture(); if (this.dead) return null; t = performance.now(); } const c = N.center(k), x = c.x, z = c.y; if (!(R.indoors && R.indoors(x, z))) continue;
+      const f = R.floorAt(x, z) || 0; for (const [ox, oz, yaw] of WAYS) {
         // (ox, oz): out from the wall. The wall itself is behind: flat, from the skirting to over the rail, the whole width of the trunk
         const sx = oz, sz = -ox; let d = 0, ok = true; for (const y of [0.2, 0.45, 0.9, 1.35]) { for (const s of [0, -0.46, 0.46]) { const q = hit(x + sx * s, f + y, z + sz * s, -ox, -oz, 0.75); if (!q || q.nx * ox + q.nz * oz < 0.97) { ok = false; break; } if (!d) d = q.d; else if (Math.abs(q.d - d) > 0.035) { ok = false; break; } } if (!ok) break; } if (!ok) continue;
         const cx = x - ox * (d - D / 2 - 0.05), cz = z - oz * (d - D / 2 - 0.05); if (d < 0.25) continue;
@@ -30,19 +28,12 @@ export class Trunk {
         let n = 0; for (const s of [-0.4, 0, 0.4]) { const q = hit(cx + sx * s + ox * 0.95, f + 0.25, cz + sz * s + oz * 0.95, -ox, -oz, 0.9); if (q && q.d < 0.95 + D / 2 - 0.03) n = 9; } for (const o of [0.55, 0.85, 1.15]) for (const s of [-0.3, 0, 0.3]) if (!N.fits(cx + ox * o + sx * s, cz + oz * o + sz * s)) n++; if (n > 1) continue;
         if (keep.some(([a, b, r]) => Math.hypot(a - cx, b - cz) < r)) continue; const b = this.box(cx, cz, yaw); if ((R.blockers || []).some(q => (q.y1 === undefined || q.y1 > f + 0.1) && q.x0 < b.x1 - 0.02 && q.x1 > b.x0 + 0.02 && q.z0 < b.z1 - 0.02 && q.z1 > b.z0 + 0.02)) continue;
         // (a bedroom's best, then wherever's furthest from the way in, and from the tree)
-        const Z = R.zones || {}, inZ = (q) => q && cx > q.x0 && cx < q.x1 && cz > q.z0 && cz < q.z1, bed = Object.keys(Z).some(q => /bed/i.test(q) && inZ(Z[q])), wet = Object.keys(Z).some(q => /bath|suite|kitchen|dining/i.test(q) && inZ(Z[q])), sc = (bed ? 6 : 0) - (wet ? 8 : 0) + Math.min(5, Math.hypot(cx - R.start.x, cz - R.start.z) * 0.5) - n; could.push({ x: cx, y: f, z: cz, yaw, sc, from: [+x.toFixed(3), +z.toFixed(3), i] }); } };
-    // (it always comes out the same, and going over every bit of the house took a minute of everybody's spare time: so where it was found is written down, SPOTS, and only that's looked at. Not as good as it was? All of it's gone over again)
-    const K = SPOTS[R.placeId], k0 = K ? N.idx(K[0], K[1]) : -1; if (k0 >= 0 && N.free[k0]) { look(k0, K[2]); const c = could.pop(); if (c && await this.clear(c.x, c.z, c.yaw)) return c; if (this.dead) return null; could.length = 0; }
-    for (let k = 0; k < N.free.length; k++) { if (!N.free[k]) continue; if (performance.now() - t > 2) { await picture(); if (this.dead) return null; t = performance.now(); } look(k); }
-    // (the best of them that's in nobody's way. Every one that was better than the last used to be tried as it was found, all over the park and all in one go)
-    could.sort((a, b) => b.sc - a.sc); for (const c of could) { if (await this.clear(c.x, c.z, c.yaw)) return c; if (this.dead) return null; } return null; }
+        const Z = R.zones || {}, inZ = (q) => q && cx > q.x0 && cx < q.x1 && cz > q.z0 && cz < q.z1, bed = Object.keys(Z).some(q => /bed/i.test(q) && inZ(Z[q])), wet = Object.keys(Z).some(q => /bath|suite|kitchen|dining/i.test(q) && inZ(Z[q])), sc = (bed ? 6 : 0) - (wet ? 8 : 0) + Math.min(5, Math.hypot(cx - R.start.x, cz - R.start.z) * 0.5) - n; if (best && sc <= best.sc + 1e-6) continue; if (!this.clear(cx, cz, yaw)) continue; best = { x: cx, y: f, z: cz, yaw, sc }; } }
+    return best; }
   box(x, z, yaw) { const c = Math.abs(Math.cos(yaw)), s = Math.abs(Math.sin(yaw)), w = (W * c + D * s) / 2, d = (D * c + W * s) / 2; return { x0: x - w, x1: x + w, z0: z - d, z1: z + d }; }
   // (with it there, can everybody still get everywhere they could?)
   shut(b) { const N = this.H.g.room.nav, L = []; for (let X = b.x0 - 0.24; X <= b.x1 + 0.24; X += 0.1) for (let Z = b.z0 - 0.24; Z <= b.z1 + 0.24; Z += 0.1) { const k = N.idx(X, Z); if (k >= 0 && N.free[k] && !L.includes(k)) L.push(k); } return L; }
-  // (a bit of a picture at a time: it's everywhere there is, twice over)
-  async flood(L) { const N = this.H.g.room.nav, F = N.free, R = this.H.g.room, s = N.nearestFree(R.start.x, R.start.z); if (s < 0) return -1; const seen = new Uint8Array(F.length), q = new Int32Array(F.length), D = [1, -1, N.nx, -N.nx]; let n = 1, t = performance.now(); for (const k of L) seen[k] = 1; if (seen[s]) return -1; seen[s] = 1; q[0] = s;
-    for (let h = 0; h < n; h++) { if (!(h & 1023) && performance.now() - t > 1.5) { await picture(); if (this.dead) return -1; t = performance.now(); } for (let i = 0; i < 4; i++) { const m = q[h] + D[i]; if (m >= 0 && m < seen.length && F[m] && !seen[m]) { seen[m] = 1; q[n++] = m; } } } return n; }
-  async clear(x, z, yaw) { const L = this.shut(this.box(x, z, yaw)); if (this.all === undefined) this.all = await this.flood([]); const n = await this.flood(L); return n >= 0 && n >= this.all - L.length; }
+  clear(x, z, yaw) { const N = this.H.g.room.nav, L = this.shut(this.box(x, z, yaw)), R = this.H.g.room, s = N.nearestFree(R.start.x, R.start.z), flood = () => { const seen = new Uint8Array(N.free.length), q = [s]; seen[s] = 1; for (let h = 0; h < q.length; h++) for (const d of [1, -1, N.nx, -N.nx]) { const m = q[h] + d; if (m >= 0 && m < seen.length && N.free[m] && !seen[m]) { seen[m] = 1; q.push(m); } } return q.length; }; if (s < 0 || L.includes(s)) return false; if (this.all === undefined) this.all = flood(); for (const k of L) N.free[k] = 0; const n = flood(); for (const k of L) N.free[k] = 1; return n >= this.all - L.length; }
   block() { const R = this.H.g.room, b = this.box(this.at.x, this.at.z, this.at.yaw); this.cells = this.shut(b); for (const k of this.cells) R.nav.free[k] = 0; if (R.blockers) R.blockers.push(this.b = { ...b, y1: this.at.y + 0.55 }); }
 
   // ---------------------------------------------------------------- working it
