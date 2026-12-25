@@ -13,6 +13,7 @@ import { part, merge, vcLambert } from '../geo.js';
 import { has as hasThing, size as sizeOf, parts as thingParts } from '../things.js';
 import { has, stand } from './stand.js';
 import { panel as moulded } from './frame.js';
+import { cabFront } from './tewkes_looks.js';
 
 const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3();
 const AUTO = 25;      // (seconds an untouched cupboard stays open)
@@ -30,8 +31,9 @@ export class CabDoor extends SwingDoor {
 }
 
 // a turned knob, stood off the face at `at`: its little back plate, a waisted neck, a rounded mushroom top (one shape, as many triangles as a ball on a stick)
-const KNOB = [[0.0155, 0], [0.015, 0.003], [0.0088, 0.006], [0.0092, 0.021], [0.019, 0.031], [0.0185, 0.039], [0.0001, 0.0475]].map(p => new THREE.Vector2(...p));
-function turnedKnob(add, col, at, fz) { add(new THREE.LatheGeometry(KNOB, 10), col, at, [fz * Math.PI / 2, 0, 0]); }
+const soft = (a, b) => new THREE.Color(a).lerp(new THREE.Color(b), 0.5);      // (a panel's own colour, half way to its frame's: the bevel round it does the rest)
+const KNOB = [[0.0155, 0], [0.0155, 0.0022], [0.0140, 0.0036], [0.0088, 0.0062], [0.0080, 0.0130], [0.0092, 0.0200], [0.0160, 0.0265], [0.0188, 0.0320], [0.0184, 0.0385], [0.0130, 0.0445], [0.0001, 0.0470]].map(p => new THREE.Vector2(...p));
+function turnedKnob(add, col, at, fz) { add(new THREE.LatheGeometry(KNOB, 12), col, at, [fz * Math.PI / 2, 0, 0]); }
 
 export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t = 0.02, col = 0xeee6cc, panel = 0xe2d9bc, knob = 0x1a1a1a, glass = null, look = 'shaker', open = 1.7, build = null, handleAt = null }) {
   const closed = Math.atan2(-along[1], along[0]);
@@ -41,10 +43,9 @@ export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t
   const fz = (Math.sin(closed) * out[0] + Math.cos(closed) * out[1]) >= 0 ? 1 : -1;
   const door = new CabDoor(scene, { name, hinge, w, h, t, closed, open: closed + s * open, handle: handleAt ? [handleAt[0], handleAt[1], fz * handleAt[2]] : [w - 0.05, h / 2, fz * 0.04], glass,
     build: (add) => { if (build) return build(add, fz);
-      add(new THREE.BoxGeometry(w - 0.004, h, t), col, [w / 2, h / 2, 0]);
-      if (look === 'shaker') { const ins = 0.065; add(new THREE.BoxGeometry(w - ins * 2, h - ins * 2, 0.004), panel, [w / 2, h / 2, fz * (t / 2 + 0.001)]);
-        for (let j = 1; j < Math.round((w - 0.14) / 0.06); j++) add(new THREE.BoxGeometry(0.004, h - ins * 2 - 0.02, 0.003), 0xd8d0b6, [0.07 + j * 0.06, h / 2, fz * (t / 2 + 0.003)]); }
-      else if (look === 'panel') { for (const yy of [0.25, 0.75]) add(new THREE.BoxGeometry(w - 0.1, h * 0.4, 0.006), panel, [w / 2, h * yy, fz * (t / 2 + 0.002)]); }
+      if (look === 'shaker' && w > 0.16 && h > 0.16) cabFront(add, w - 0.004, h, t, [w / 2, h / 2, 0], fz, col, soft(panel, col), { n: Math.max(1, Math.round((w - 0.14) / 0.06)) });
+      else add(new THREE.BoxGeometry(w - 0.004, h, t), col, [w / 2, h / 2, 0]);
+      if (look === 'panel') { for (const yy of [0.25, 0.75]) add(new THREE.BoxGeometry(w - 0.1, h * 0.4, 0.006), panel, [w / 2, h * yy, fz * (t / 2 + 0.002)]); }
       const ky = h > 1.2 ? h * 0.48 : (h > 0.5 ? h - 0.1 : h / 2);
       turnedKnob(add, knob, [w - 0.05, ky, fz * t / 2], fz);
       add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.15, 0]); add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.85, 0]);      // the hinges
@@ -58,8 +59,8 @@ export class SlideDrawer {
     this.name = name; this.w = w; this.h = h; this.d = d; this.travel = travel ?? d * 0.75; this.drag = null; this.t = 0; this.target = 0; this.openT = 0;
     this.x0 = at[0]; this.y0 = at[1]; this.z0 = at[2]; this.ox = out[0]; this.oz = out[1];
     const parts = [], add = (g, c, p, r = [0, 0, 0]) => parts.push(part(g, c, p, r));
-    if (look !== 'bare') add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
-    if (look === 'shaker') add(new THREE.BoxGeometry(w - 0.09, h - 0.07, 0.004), panel, [0, 0, 0.001]);
+    if (look === 'shaker') cabFront(add, w - 0.006, h - 0.006, 0.02, [0, 0, -0.01], 1, col, soft(panel, col), { ins: 0.045, insY: Math.min(0.035, h * 0.2) });
+    else if (look !== 'bare') add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
     if (look !== 'bare') turnedKnob(add, knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0], 1);
     // the box: a floor, two sides, a back (the top's open), pale inside
     const bh = Math.max(0.06, h - 0.05), by = -h / 2 + 0.02 + bh / 2, IN = 0xf4ecd8;

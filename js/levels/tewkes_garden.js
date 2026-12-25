@@ -50,13 +50,13 @@ export async function buildGarden(C, H) {
   // ======================================================== GROUND
   const DX1 = 0.04;                                                         // the deck's east edge
   await step();
-  polyFloor([[[DX1, -14.36], [6.18, -14.36], [6.18, -11.06], [DX1, -11.06]], [[3.0, ZPN], [4.02, ZPN], [4.02, -14.36], [3.0, -14.36]]], surf('astro', 1.2, TX.astroTex), 0.005, 1.2); await step();   // the artificial lawn
+  polyFloor([[[DX1, -14.36], [6.18, -14.36], [6.18, -11.06], [DX1, -11.06]], [[3.0, ZPN], [4.02, ZPN], [4.02, -14.36], [3.0, -14.36]]], surf('astro', 1.2, TX.astroTex, '#659241'), 0.005, 1.2); await step();   // the artificial lawn
   polyFloor([[[DX1, -11.06], [XPE, -11.06], [XPE, ZN], [DX1, ZN]], [[6.18, WOOD.z1], [XPE, WOOD.z1], [XPE, -11.06], [6.18, -11.06]], [[E, ZN], [STRIP.x0, ZN], [STRIP.x0, GATEZ], [E, GATEZ]], [[STRIP.x0, ZN], [XPE, ZN], [XPE, STRIP.z0], [STRIP.x0, STRIP.z0]],
     [[STRIP.x0, STRIP.z1], [XPE, STRIP.z1], [XPE, MSHED.z0], [STRIP.x0, MSHED.z0]], [[STRIP.x0, MSHED.z0], [MSHED.x0, MSHED.z0], [MSHED.x0, GATEZ], [STRIP.x0, GATEZ]]], surf('pave', 1.6, TX.blockPaveTex), 0.0045, 1.6); await step();
   polyFloor([[[BBQ.x0, ZPN], [6.18, ZPN], [6.18, BBQ.z1], [BBQ.x0, BBQ.z1]]], surf('slab', 1.2, TX.pavingTex), 0.0047, 1.2); await step();
   polyFloor([[[STRIP.x0, STRIP.z0], [STRIP.x1, STRIP.z0], [STRIP.x1, STRIP.z1], [STRIP.x0, STRIP.z1]]], surf('grass', 1.6, TX.grassTex), 0.0046, 1.6);
   await step();
-  polyFloor([[[5.75, -6.9], [6.65, -6.9], [6.65, -5.3], [5.75, -5.3]]], surf('astro', 1.2, TX.astroTex), 0.0075, 1.2);
+  polyFloor([[[5.75, -6.9], [6.65, -6.9], [6.65, -5.3], [5.75, -5.3]]], surf('astro', 1.2, TX.astroTex, '#659241'), 0.0075, 1.2);
   for (const [x0, z0, x1, z1] of [[STRIP.x0 - 0.05, STRIP.z0 - 0.05, STRIP.x1 + 0.05, STRIP.z0], [STRIP.x0 - 0.05, STRIP.z1, STRIP.x1 + 0.05, STRIP.z1 + 0.05], [STRIP.x0 - 0.05, STRIP.z0, STRIP.x0, STRIP.z1]]) { if (has('out-edging')) x1 - x0 > z1 - z0 ? lay('out-edging', x0, (z0 + z1) / 2, x1, (z0 + z1) / 2, 0) : lay('out-edging', (x0 + x1) / 2, z0, (x0 + x1) / 2, z1, 0); else R(x0, z0, x1, z1, 0.05, 0.025, CONC); }
   // the front: block paving everywhere that isn't the bed (the drive, the strip down the left, round the porch)
   polyFloor([[[XPW, ZST], [LW, ZST], [LW, ZLF], [XHW, ZLF], [XHW, ZF], [XPE, ZF], [XPE, ZPAVE], [XPW, ZPAVE]], [[E, GATEZ], [XPE, GATEZ], [XPE, ZF], [E, ZF]]], surf('pave', 1.6, TX.blockPaveTex), 0.0045, 1.6);
@@ -75,7 +75,7 @@ export async function buildGarden(C, H) {
   k.blockers.push(...(C.fling ? [{ x0: XPE, x1: XPE + 0.5, z0: ZPN, z1: FLANE.z0, y1: 2, hard: true }, { x0: XPE, x1: XPE + 0.5, z0: FLANE.z1, z1: GATEZ, y1: 2, hard: true }] : [{ x0: XPE, x1: XPE + 0.5, z0: ZPN, z1: GATEZ, y1: 2, hard: true }]), { x0: XDK, x1: XPE, z0: ZPN - 0.5, z1: ZPN + 0.07, y1: 2, hard: true });
   await step();
   // FLING THE FAMILY: no wood shed, a gap in the fence, and the lawn carries on over next door's back garden (their house off to the side)
-  if (C.fling) { polyFloor([[[WOOD.x0 - 0.05, WOOD.z0], [XPE, WOOD.z0], [XPE, WOOD.z1 + 0.02], [WOOD.x0 - 0.05, WOOD.z1 + 0.02]]], surf('astro', 1.2, TX.astroTex), 0.005, 1.2); polyFloor([[[XPE, ZPN], [FLANE.x1, ZPN], [FLANE.x1, -9.6], [XPE, -9.6]]], surf('grass', 1.6, TX.grassTex), 0.0048, 1.6);
+  if (C.fling) { polyFloor([[[WOOD.x0 - 0.05, WOOD.z0], [XPE, WOOD.z0], [XPE, WOOD.z1 + 0.02], [WOOD.x0 - 0.05, WOOD.z1 + 0.02]]], surf('astro', 1.2, TX.astroTex, '#659241'), 0.005, 1.2); polyFloor([[[XPE, ZPN], [FLANE.x1, ZPN], [FLANE.x1, -9.6], [XPE, -9.6]]], surf('grass', 1.6, TX.grassTex), 0.0048, 1.6);
     for (const z of [ZPN, -9.6]) fence(XPE + 0.3, z, FLANE.x1, z, { tex: CB }); }
 
   // ======================================================== THE DECKING
