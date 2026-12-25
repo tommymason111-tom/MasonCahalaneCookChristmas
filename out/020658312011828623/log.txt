@@ -1,0 +1,2 @@
+k6q 33s FAILED page.waitForFunction: Target crashed 
+k6q 33s PROBLEMS 1 CRASH

@@ -1,0 +1,9 @@
+C2_cost_sb 42s old programs 133, pictures 256, shapes 377, in the air -
+C2_cost_sb 42s new programs 132, pictures 256, shapes 371, in the air 736
+C2_cost_sb 78s    without its halos and air: old 0.0 new 0.0 NaN%
+C2_cost_sb 78s step           old: 146 draws 595181 tris, js 0.00 ms, chip 0.0 ms; new: 144 draws 593241 tris, js 0.00 ms, chip 0.0 ms; chip NaN%
+C2_cost_sb 79s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+C2_cost_sb 79s PROBLEMS 2 warning sharper: strips could not be checked
+   warning things scooter TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:45399/js/sharper.js?v=af8f9258bd:33:113)
+    at async Module.sharpen (http://localhost:45399/js/things.js
