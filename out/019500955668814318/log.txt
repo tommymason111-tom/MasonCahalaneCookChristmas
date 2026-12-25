@@ -1,6 +1,0 @@
-Xlightoff 12s   off: headset off: page shows  body hangry-on
-Xlightoff 33s off ok: karen sandybay hangry, in 13109 ms; there at once 8; {"me":"karen","SEL":["karen","sandybay","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe wrap","det":[1,null],"kids":552,"light":8,"bodies":null,"xr":false,"cls":"hangry-on ready","progs":153,"tex":343,"geo":436,"obj":""}
-Xlightoff 49s   offlast: headset off: page shows  body 
-Xlightoff 75s offlast ok: karen tewkes hangry, in 19914 ms; there at once 8; {"me":"karen","SEL":["karen","tewkes","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe wrap","det":[1,null],"kids":420,"light":0,"bodies":null,"xr":true,"cls":"hangry-on ready in-vr playing nh-on","progs":156,"tex":369,"geo":536,"obj":""}
-Xlightoff 76s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
