@@ -1,0 +1,21 @@
+fbk5 0s python there after 0 s, cores 4
+fbk5 55s 
+fbk5 55s back fire-tewkes.npz 24748
+fbk5 55s back fire-tewkes_c.png 326490
+fbk5 55s back fire-tewkes_n.png 360115
+fbk5 55s back tl-lever.npz 7132
+fbk5 55s back tl-lever_c.png 28861
+fbk5 55s back tl-lever_n.png 31942
+fbk5 55s back tl-socket.npz 1629
+fbk5 55s back tl-socket_c.png 4564
+fbk5 55s back tl-socket_n.png 12694
+fbk5 55s back tl-switch.npz 1684
+fbk5 55s back tl-switch_c.png 2016
+fbk5 55s back tl-switch_n.png 7321
+fbk5 55s back v__fire-tewkes.png 163102
+fbk5 55s back v_fire-tewkes.png 68195
+fbk5 55s back v_tl-lever.png 44756
+fbk5 55s back v_tl-socket.png 25779
+fbk5 55s back v_tl-switch.png 23005
+fbk5 55s done in 55 s
+fbk5 55s no errors
