@@ -285,7 +285,7 @@ def handle(K, c, w, h, bar, m='paint', cup='black', tilt=0., proud=.016, depth=.
     a = np.arange(20) / 20 * 2 * np.pi; E = np.stack([np.cos(a) * w / 2, np.sign(np.sin(a)) * np.abs(np.sin(a)) ** .9 * h / 2], 1); r = turn(rz=tilt)[:2, :2]; O = E @ r.T + c; R = [K.wall(O, .0004)[0], K.wall((E * .94) @ r.T + c, -.006)[0], K.wall((E * .70) @ r.T + c, -depth)[0]]; L = loft(R, True); W, f = fill2((E * .70)); V = K.wall(W @ r.T + c, -depth)[0]; L.append((V, W, f)); K.many(L, cup, smooth=60, k=.8)
     b = bar / 2; X = np.array([-1.0, -.90, -.60, 0, .60, .90, 1.0]) * w / 2 * 1.03; H = np.array([.35, .72, 1, 1.08, 1, .72, .35]) * b; U_ = np.array([.0, .55, .95, 1, .95, .55, .0]) * proud; Z = h * .10; R = []
     for x, k, u in zip(X, H, U_): P, N = K.wall((np.array([[x, Z + k], [x, Z + k * .45], [x, Z - k * .45], [x, Z - k], [x, Z]]) @ r.T + c)); R.append([P[0] + N[0] * u * .55, P[1] + N[1] * (u + .003), P[2] + N[2] * (u + .003), P[3] + N[3] * u * .45, P[4] + N[4] * (u * .3 - .006)])
-    K.many([(V, Q, F[:, ::-1]) for V, Q, F in loft(R, True)], m, smooth=55, k=1.); return Polygon(O)
+    K.many(loft(R, True), m, smooth=55, k=1.); return Polygon(O)
 def glass_hole(K, G, how, col, a, off=-.006, d=.14, edge=.09, **o): return K.sheet(G, None, how, off=off, d=d, edge=edge, glass=(col, a), guide=False, **o)
 def honey(G, w, h, wire='#3a3e43', back='#040405', t=.0060, g=.85, up=.004):
     """a honeycomb: cells w across and h high, their edges t thick"""
@@ -488,9 +488,22 @@ def pack(K, L, margin=2.5, verbose=True):
     if verbose: print(f'[{K.id}: {len(L)} pieces on its picture, {1000 / (2 * g):.2f} mm to a dot, {occ.mean() * 100:.0f}% of it used', flush=True)
     return 1 / (2 * g)
 def uvs(I, Q, tex): J = I['as'] or I; q = (Q - (Q.min(0) if I['as'] else J['q0'])) * J['g']; q = q[:, ::-1] if J['r'] else q; return (q + J['o']) / tex      # (down the page)
+def outward(K, n=8):
+    """a piece that came out inside out (an outline drawn the other way round) is turned: if it's more easily seen from behind than from its face, that's its face"""
+    P, I = [], []
+    for j, i in enumerate(K.isl):
+        for M, t in i['copies'] or [(np.eye(3), np.zeros(3))]:
+            for f in (1, -1) if i['two'] else (1,): T = (i['V'] @ np.asarray(M).T + t)[i['F']] * (f, 1, 1); P.append(T if (np.linalg.det(M) > 0) == (f > 0) else T[:, ::-1]); I += [j] * len(T)
+    P, I = np.concatenate(P), np.array(I); a = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); A = np.linalg.norm(a, axis=1); N = a / np.maximum(A, 1e-12)[:, None]; c = P.mean(1); R = Rays(P); g = np.random.default_rng(1); S_ = np.zeros((2, len(P)))
+    for k in range(n):
+        d = nz(g.normal(size=N.shape)); d = nz(d * np.sign((d * N).sum(1))[:, None] + N * .4)
+        for q, s in enumerate((1, -1)): S_[q] += R.shoot(c + N * s * .0015, d * s, 9.)[1] < 0
+    f, b = (np.bincount(I, S_[q] * A, len(K.isl)) for q in (0, 1)); t = [j for j in range(len(K.isl)) if b[j] > f[j] * 1.3 and b[j] > .02 * n * A[I == j].sum()]
+    for j in t: K.isl[j]['F'] = K.isl[j]['F'][:, ::-1]; K.isl[j]['N'] = -K.isl[j]['N']
+    print(f'[{K.id}: {len(t)} pieces turned the right way out', flush=True)
 def bake(K, rays=48, ao=.85, extra=None, far=1.2, foot=(0, 0), quick=False):
     """the picture: colours (with the shade in its corners), bumps, and how shiny. extra: more triangles that only cast shade; foot: half its width and length, for the shade under it"""
-    T = K.tex; L = same(K.isl); mm = pack(K, L); t0 = time.time()
+    outward(K); T = K.tex; L = same(K.isl); mm = pack(K, L); t0 = time.time()
     for I in K.isl: I['uv'] = uvs(I, I['Q'], T)
     V, N, X, F = corners(K); tri = V[F].reshape(-1, 9)
     if extra is not None: tri = np.concatenate([tri, np.asarray(extra).reshape(-1, 9)])

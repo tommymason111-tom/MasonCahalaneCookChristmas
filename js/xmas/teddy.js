@@ -248,7 +248,7 @@ export class Teddy {
   }
   floorFood() {
     const its = this.g.items.items; let best = null, bd = 7;
-    for (const it of its) { if (it.dead || it.heldBy || !it.resting || this.ignored.includes(it) || !it.def || it.def.prop || it.def.drink || it.def.cracker) continue;
+    for (const it of its) { if (it.dead || it.heldBy || !it.resting || it.tiny || this.ignored.includes(it) || !it.def || it.def.prop || it.def.drink || it.def.cracker) continue;
       const p = it.pos; if (p.y - floorAt(p.x, p.z) > 0.12) continue;
       const d = this.distTo(p.x, p.z); if (d < bd) { bd = d; best = it; } }
     return best;
@@ -288,7 +288,7 @@ export class Teddy {
     this.x += this.vx * dt; this.z += this.vz * dt;
     if (want > 0 || this.speed > 0.05) this.stillT = 0;
     // out of your way, and out of everyone else's (he steps aside; you never bump into him)
-    const ph = this.g.player.head; this.shove(ph.x, ph.z, 0.42, dt);
+    const ph = this.g.player.head; this.shove(ph.x, ph.z, Math.min(0.42, this.g.player.ring ?? 0.42), dt);
     for (const c of this.g.cast) { if (c.rag.mode === 'ragdoll') continue; const rt = c.rag.root; this.shove(rt.x, rt.z, c === this.claimed?.c ? 0.3 : 0.34, dt); }
     this.constrain();
   }
