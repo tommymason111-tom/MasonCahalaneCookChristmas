@@ -1,7 +1,0 @@
-ttl_b1 0s python there after 0 s, cores 4
-ttl_b1 87s [made] red
-[made] green
-ttl_b1 87s back green.png 699760
-ttl_b1 87s back red.png 703042
-ttl_b1 87s done in 87 s
-ttl_b1 87s no errors
