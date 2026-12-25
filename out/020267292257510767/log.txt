@@ -1,0 +1,7 @@
+g4 263s locals plain: 4 of 100 counted, 2 counted twice, 0 hit somebody else
+g4 263s by kind [tried, counted, twice] {"past":[15,0,0],"grab":[5,0,0],"reach":[15,1,0],"pat":[6,0,0],"stepin":[7,0,0],"wave":[8,0,0],"point":[6,1,0],"hug":[9,0,0],"away":[8,2,2],"holdnear":[5,0,0],"give":[6,0,0],"turn":[5,0,0],"shake":[4,0,0],"eat":[1,0,0]}
+g4 263s wrongly [["point","dot",[1,1.55,"lArmL","slap"],-0.023,1.17],["away","dot",[1,1.55,"chest","slap"],-0.014,4.14],["reach","dot",[1,1.55,"uArmL","slap"],-0.022,1.26],["away","dot",[1,1.55,"lArmR","slap"],-0.004,3.85]]
+g4 263s ko 0 who ["dot"]
+g4 263s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
