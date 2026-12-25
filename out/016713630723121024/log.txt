@@ -1,0 +1,2 @@
+ga_8 23s up {"state":"here","ms":10647,"worst":13.1,"over40":0}
+ga_8 24s pointed {"ok":true,"L":[{"d":0.95,"i":3,"hot":3,"seen":true,"ng":true,"got":"pinacolada","want":"pinacolada","held":[null,null]},{"d":1.4,"i":9,"hot":9,"seen":true,"ng":true,"got":"hotchocolate","want":"hotchocolate","held":[null,null]}]}
