@@ -29,3 +29,8 @@ FC7 64s       heard: 0.00/0.70/ouch_ow  0.09/0.37/ouch_ow  0.26/0.37/ouch_ow  0.
 FC7 69s --- light -> slap  goes   sore 3
 FC7 69s     1.77 hettie OUT LOUD 1.5 s: You stay on your side of the road.
 FC7 69s       heard: 0.00/0.60/ouch_ow  0.26/0.37/ouch_ow  2.02/0.37/said_hettie
+FC7 77s --- light -> slap  goes   sore 3
+FC7 77s     4.11 hettie OUT LOUD 1.7 s: I've written that down. I've got a little book.
+FC7 77s       heard: -0.00/0.68/ouch_ow  4.33/0.37/said_hettie  4.69/0.37/said_hettie  5.01/0.37/said_hettie  5.18/0.37/said_hettie
+FC7 77s mouth moving in 546 of 746 pictures while talking out loud; fist up in 0
+FC7 77s PROBLEMS 1 warning sharper: strips could not be checked
