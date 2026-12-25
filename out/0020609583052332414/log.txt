@@ -1,3 +1,7 @@
 Noui 13s SAYS sharper: strips could not be checked
 Noui 18s sound running ouch.js in, clips 16
 Noui 18s before they are all in: joan null
+Noui 41s all in 67 of 67 (first look 16) fetched from 11.9 the rest from 26.9 to 40.6 s; memory 9.4 MB; lengths m_groan1 1.71 m_groan2 1.92 m_oof1 0.51 m_oof2 0.50 m_ow1 0.61 m_ow2 0.43 m_up 1.46 m_wah 2.10 w_groan1 1.66 w_groan2 1.77 w_oof1 0.44 w_oof2 0.65 w_ow2 0.69 w_ow1 0.62 w_up 1.38 w_wah 1.86 m_blurgh1 0.88 m_gasp1 0.87 m_long1 2.12 m_shriek1 0.77 m_yelp1 0.82 n_ooh1 0.85 n_up1 1.55 n_whee1 1.99 w_blurgh1 0.83 w_gasp1 0.59 w_long1 2.24 w_shriek1 0.67 w_yelp1 0.30 m_blurgh2 0.93 m_long2 2.01 m_up2 1.82 m_wah2 2.60 m_yelp2 0.99 n_ooh2 0.71 w_blurgh2 0.96 w_gasp2 0.52 w_up2 2.09 w_wah2 1.87 w_yelp2 0.21 m_groan3 2.29 m_oof3 0.39 m_ow3 0.86 m_wah3 1.95 m_yelp3 0.21 n_ooh3 0.54 w_groan3 2.18 w_oof3 0.24 w_ow3 0.55 w_wah3 2.14 w_yelp3 0.40 m_groan4 1.44 m_oof4 0.71 m_wah4 1.74 m_yelp4 0.28 n_ooh4 0.43 w_groan4 1.93 w_oof4 0.72 w_ow4 1.22 w_wah4 1.24 w_yelp4 0.34 m_oof5 1.90 m_wah5 1.58 n_ooh5 0.48 w_groan5 1.49 w_wah5 1.17 w_yelp5 0.69
+Noui 41s who hettie geoff maureen
+Noui 41s all of them at once: 4 going ouch_oof:w_blurgh2 ouch_oof:n_ooh3 ouch_oof:w_blurgh1 ouch_oof:w_yelp2
+Noui 46s PROBLEMS 1 warning sharper: strips could not be checked
