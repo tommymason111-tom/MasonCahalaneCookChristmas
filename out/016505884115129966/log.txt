@@ -1,0 +1,15 @@
+nv_s 35s 4 places: Nan's house 0,9 | Clubhouse -258,43 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 94 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_s 41s ok LINES to Nan's house: 1180 drawn, 28951 spots on them looked at, none crosses anything
+nv_s 41s ok DOOR at Nan's house: 0.9 m clear on your side all along the last nine metres (39 spots)
+nv_s 46s ok LINES to Clubhouse: 1180 drawn, 30564 spots on them looked at, none crosses anything
+nv_s 46s ok DOOR at Clubhouse: 0.9 m clear on your side all along the last nine metres (44 spots)
+nv_s 51s ok LINES to Escape ramp: 1180 drawn, 28784 spots on them looked at, none crosses anything
+nv_s 51s ok DOOR at Escape ramp: 0.9 m clear on your side all along the last nine metres (61 spots)
+nv_s 55s ok LINES to Escape ramp (its foot): 1180 drawn, 28466 spots on them looked at, none crosses anything
+nv_s 55s ok DOOR at Escape ramp (its foot): 0.9 m clear on your side all along the last nine metres (54 spots)
+nv_s 67s ok DRIVE to Nan's house from -550,220: 762 m in 78 s, longest stood still 0.2 s, stopped at 1.8,11.4
+nv_s 78s ok DRIVE to Nan's house from 326,473 keeping left: 684 m in 59 s, longest stood still 0.2 s, stopped at -2.3,11.7
+nv_s 83s ok DRIVE to Nan's house from 11,-61: 270 m in 25 s, longest stood still 0.2 s, stopped at 1.4,11.5
+nv_s 98s ok DRIVE to Nan's house from -462,-227 keeping left: 961 m in 93 s, longest stood still 0.3 s, stopped at 2.4,11.4
+nv_s 104s ok DRIVE to Nan's house from -114,375: 481 m in 42 s, longest stood still 0.2 s, stopped at 2.1,11.4
+nv_s 109s ok DRIVE to Nan's house from 256,154 keeping left: 346 m in 34 s, longest stood still 0.2 s, stopped at -2.2,11.7
