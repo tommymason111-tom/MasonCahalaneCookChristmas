@@ -1,0 +1,46 @@
+flQs 35s map {"x0":-604.88,"x1":569.47,"z0":-247.92000000000002,"z1":675.85} top 130 solid true park [372,21]
+flQs 37s off the ground, every 0.3 s [0,6,14.8,24.6,35.4,46,46,46,46] {"at":[-68.9,24.9,21.1],"v":[-40.4,12.7,18.1],"under":20.1,"want":46,"swift":115,"on":true,"two":false,"hov":false,"climb":-2.3,"cap":-2.3,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[1,1,0]]}
+flQs 39s away over the park least 37.4 most 46 mean 43.5 now [-303.4,22,139.7]
+flQs 41s at a roof 0 least 26.3 most 46 mean 43.6 now [-182.1,6.4,100.6]
+flQs 41s at a roof 1 least 38.3 most 46 mean 43.2 now [-242.7,10.8,-9.4]
+flQs 42s at a roof 2 least 1000000000 most 0 mean 0 now [-235.2,5.7,-36.1]
+flQs 42s at a roof 3 least 46 most 46 mean 46 now [-314.1,5.8,-65.5]
+flQs 44s at a roof 4 least 25.7 most 46 mean 44.7 now [-117.4,6,22.7]
+flQs 45s SLOW in at a roof 5 at 2 22.4 {"at":[-111.6,5.6,-12.7],"v":[-22.2,0,-3.2],"under":1.6,"want":43.2,"swift":57.7,"on":true,"two":false,"hov":false,"climb":-7.1,"cap":-28.5,"rose":0.4,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[0,1,0]]}
+flQs 45s at a roof 5 least 11.9 most 40 mean 26.9 now [-125.8,6.9,-14.3]
+flQs 46s at a roof 6 least 45.4 most 46 mean 46 now [-112.6,15,-7.1]
+flQs 46s at a tree 0 least 46 most 46 mean 46 now [-82,13.3,64.6]
+flQs 47s at a tree 1 least 24.6 most 45.9 mean 37.1 now [-83.3,7,162]
+flQs 49s at a tree 2 least 38.9 most 46 mean 44.2 now [-239.7,7.4,-48.3]
+flQs 51s at a tree 3 least 38.2 most 46 mean 44 now [-5.6,8.4,55]
+flQs 52s at a tree 4 least 25.9 most 46 mean 42.2 now [226.7,6.5,211.5]
+flQs 52s at a tree 5 least 1000000000 most 0 mean 0 now [226.7,6.5,211.5]
+flQs 52s at a tree 6 least 1000000000 most 0 mean 0 now [226.7,6.5,211.5]
+flQs 54s at a building least 38.2 most 46 mean 44.2 now [-64.2,6.6,144.2]
+flQs 56s at a building least 45.4 most 46 mean 46 now [-247.4,5.1,78.7]
+flQs 56s SLOW in at a building at 1.3 0 {"at":[-260.8,4.5,74.3],"v":[0,0,0],"under":0,"want":0,"swift":47.4,"on":false,"two":false,"hov":false,"climb":-48.2,"cap":-69.5,"rose":1.8,"air":"walk","gr":true,"in":false,"sat":false,"G":[[0,0,0],[1,1,0]]}
+flQs 56s at a building least 0 most 44.7 mean 21.1 now [-267.9,7.4,100.9]
+flQs 58s at the house, low least 38.9 most 46 mean 44.3 now [-2.7,5.6,1.3]
+flQs 59s and on least 46 most 46 mean 46 now [61.4,5.8,-3.7]
+flQs 60s SLOW in round and at the roof at 3.2 22.6 {"at":[7.8,3.6,5.9],"v":[-16.9,-8.1,-12.6],"under":3.8,"want":41.5,"swift":40.3,"on":true,"two":false,"hov":false,"climb":-61.3,"cap":-82.6,"rose":0.4,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[1,1,0]]}
+flQs 60s round and at the roof least 22.6 most 46 mean 39.2 now [1.9,5.9,1.4]
+flQs 60s and on least 45.9 most 46 mean 46 now [-9.7,12.2,-54.7]
+flQs 61s from behind least 27.7 most 46 mean 43 now [0.8,6.8,-1.8]
+flQs 61s turned right round least 37.9 most 46 mean 39.6 now [19.5,6.5,119.8]
+flQs 62s and back least 45.9 most 46 mean 46 now [58,11.2,88.7]
+flQs 66s edge x least 31.2 most 46 mean 43.4 now [559.2,6.6,208.8]
+flQs 70s edge z least 30.6 most 46 mean 43.2 now [388.5,6.6,665.6]
+flQs 75s edge -x least 31.3 most 46 mean 43.9 now [-488.7,14.5,670.8]
+flQs 79s corner least 37.9 most 46 mean 44.1 now [-594.6,37.2,112]
+flQs 81s up at the top least 30.4 most 46 mean 41 now [-424.6,126.3,73.2]
+flQs 82s straight up least 46 most 46 mean 46 now [-398.9,127.6,-93.6]
+flQs 84s flat out least 95 most 95 mean 95 now [246.4,90.4,153.1]
+flQs 85s flat out at the house least 28.5 most 95 mean 80.3 now [2,12,1.4]
+flQs 86s before it goes least 34.7 most 39.9 mean 35.3 now [-92.1,14.2,25]
+flQs 86s controller lost 0.4 s 41.2 least 41.2 {"at":[-119.2,17.7,48.5],"v":[-34.4,4.9,30],"under":17.6,"want":46,"swift":115,"on":true,"two":false,"hov":false,"climb":-160.9,"cap":-182.2,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,1,0],[1,1,0]]}
+flQs 87s going least 46 most 46 mean 46 now [-187.2,35.8,107.7]
+flQs 87s arms out: hover [46,46,36,22.1,12.1,5,0,0] {"at":[-218.7,44.9,135.3],"v":[0,0,0],"under":44.9,"want":0,"swift":115,"on":true,"two":false,"hov":true,"climb":-163.3,"cap":-184.6,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,1,0],[0,1,0]]}
+flQs 88s off again least 36 most 46 mean 45.2 now [-146.8,57,72.6]
+flQs 91s let go: glides 46 46 36.3 27.6 20.8 15.8 12.3 9.9 8.6 8 8 8 8 8 6.5 5.3 4.3 3.5 2.8 2.3 1.8 1.5 1.2 down after 11.5 went 103 {"at":[-110.1,0,-5.1],"v":[0,0,0],"under":0,"want":0,"swift":26,"on":false,"two":false,"hov":false,"climb":-170.3,"cap":-191.6,"rose":0,"air":"walk","gr":true,"in":false,"sat":false,"G":[[0,1,0],[0,1,0]]}
+flQs 91s IN ALL 186 s flown, slowed 3 times
+flQs 91s no errors
