@@ -7,3 +7,8 @@ sh_out 156s SAYS clubhouse TypeError: Cannot read properties of null (reading 'l
     at it.keepOff (http://localhost:46563/js/xmas/dream/guns_club.js?v=832461aecc:58:402)
     at default.fly (http://localhost:46563/js/xmas/club_bits.js?v=6c6aa65369:89:35)
     at default.update (http://localhost:46563/js/xmas/club_bits.js?v=6c6aa65369:82:237)
+sh_out 400s FAILED page.evaluate: Target page, context or browser has been closed
+sh_out 400s PROBLEMS 2 warning sharper: strips could not be checked
+   warning clubhouse TypeError: Cannot read properties of null (reading 'local')
+    at at (http://localhost:46563/js/xmas/dream/guns_club.js?v=832461aecc:69:60)
+    at Club.off (http://localhost:46563/js/xmas/dream/guns_club.js?v=
