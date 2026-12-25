@@ -5,3 +5,11 @@ pl_a7_s_han 43s  while choosing: busy 54 stops [] played as [{"me":"tommy","plac
 pl_a7_s_han 43s  long 8024+166 9942+970 11071+219 11426+495 11980+253 12499+298 13239+204
 pl_a7_s_han 43s  gpu {"shaders":145,"texs":277,"geos":421,"heap":307,"peak":0,"now":0}
 pl_a7_s_han 43s  asked for before ready: things 6: 11.2; park 8: 10.4; ready 4: 4.3; family 3: 2.7; js 211: 2.4; surfaces 2: 1.7; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a7_s_han 55s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_a7_s_han 55s RESULT v2 sandybay 20 Mbps menu 1500: title 535 pressed 6637 ready 6807 (170 after) in 8927 (2290 after) all 9088 | MB down by ready 0.0 by in 0.0 files 3 total 5.6 | busy 961 worst 344 after ready worst 91
+pl_a7_s_han 55s  marks menu-done 680 | models-in 682 | level 972 | atlas 3104 | spawns 3314 | photos 3358 | warmup 3923 | warm-tex 4639 | warm-refl 5917 | warm-geo 5917 | go 6633 | warm-frame 6711 | waiting 6798 | chosen 6798 | ready 6800 | family 6898 | in-joan 6899 | in-lisa 7254 | in-charli 7617 | in-karen 7819 | in-paul 8030 | in-michael 8236 | in-sophie 8430 | in-jimmy 8659 | photos-late 8867
+pl_a7_s_han 55s  while choosing: busy 757 stops [[3176,108],[3891,89],[5909,99],[6009,344]] played as [{"me":"tommy","place":"sandybay","mode":"hangry","test":false},"joan lisa charli karen paul michael sophie jimmy",1.57,false,"Hangry","?sw=1"]
+pl_a7_s_han 55s  long 6009+344
+pl_a7_s_han 55s  gpu {"shaders":121,"texs":221,"geos":344,"heap":288,"peak":0,"now":0}
+pl_a7_s_han 55s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_a7_s_han 56s PROBLEMS 1 warning sharper: strips could not be checked
