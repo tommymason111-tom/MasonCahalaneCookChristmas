@@ -1,1 +1,91 @@
 fz_2 20s console sharper: strips could not be checked
+fz_2 40s up {"state":"here","ms":21145,"worst":25.1,"over40":0,"head":1.62}
+fz_2 42s sunrise 0 glass | Get a tall glass | took
+fz_2 42s sunrise 0 glass | Stand it on the black mat | stood
+fz_2 43s sunrise 1 ice | Lift the lid off the ice | opened
+fz_2 43s sunrise 1 ice | Pick up the ice scoop | took
+fz_2 44s sunrise 1 ice | Push the scoop into the ice | scooped 7
+fz_2 44s sunrise 1 ice | Tip it into the glass | tipped 3,3
+fz_2 45s sunrise 1 ice | Tip it into the glass | tipped 0,7
+fz_2 45s sunrise 2 optic | Pick up the glass | took
+fz_2 47s sunrise 2 optic | Push it up under the tequila | measured
+fz_2 47s sunrise 3 pour |  | waiting
+fz_2 48s sunrise 3 pour | Open the tall fridge | opened
+fz_2 49s sunrise 3 pour | Pick up the orange juice | took
+fz_2 49s sunrise 3 pour | Tip it over the glass | half 0.50
+fz_2 50s sunrise 3 pour | Keep pouring... | poured
+fz_2 50s sunrise 4 pour |  | waiting
+fz_2 51s sunrise 4 pour | Put the orange juice down first | let go left
+fz_2 51s sunrise 4 pour | Pick up the grenadine (the red syrup) | took
+fz_2 52s sunrise 4 pour | Tip it over the glass | half 0.50
+fz_2 54s sunrise 4 pour | Keep pouring... | poured
+fz_2 54s sunrise 5 drop |  | waiting
+fz_2 54s sunrise 5 drop | Put the grenadine down first | let go left
+fz_2 54s sunrise 5 drop | Pick up a slice of orange | took
+fz_2 55s sunrise 5 drop | Put it on the edge of the glass | dropped
+fz_2 55s sunrise 5 drop | Pick up a cherry | took
+fz_2 56s sunrise 5 drop | Drop it on the top | dropped
+fz_2 56s sunrise 6  | There you are: a tequila sunrise! | took
+fz_2 56s sunrise MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":1,"on":["orangeslice","cherry"],"cubes":7,"worst":27.2,"over40":0,"avg":6.9,"frames":1310}
+fz_2 58s shirley 0 glass | Get a tall glass | took
+fz_2 59s shirley 0 glass | Stand it on the black mat | stood
+fz_2 60s shirley 1 ice | Lift the lid off the ice | opened
+fz_2 60s shirley 1 ice | Pick up the ice scoop | took
+fz_2 61s shirley 1 ice | Push the scoop into the ice | scooped 7
+fz_2 61s shirley 1 ice | Tip it into the glass | tipped 3,3
+fz_2 62s shirley 1 ice | Tip it into the glass | tipped 0,7
+fz_2 63s shirley 2 pour | Pick up the grenadine (the red syrup) | took
+fz_2 64s shirley 2 pour | Tip it over the glass | half 0.50
+fz_2 65s shirley 2 pour | Keep pouring... | poured
+fz_2 65s shirley 3 pour |  | waiting
+fz_2 66s shirley 3 pour | Open the tall fridge | opened
+fz_2 66s shirley 3 pour | Pick up the ginger ale | took
+fz_2 67s shirley 3 pour | Take the top off | popped by tipping
+fz_2 67s shirley 3 pour | Keep pouring... | half 0.51
+fz_2 68s shirley 3 pour | Keep pouring... | poured
+fz_2 68s shirley 4 stir |  | waiting
+fz_2 68s shirley 4 stir | Put the ginger ale down first | let go left
+fz_2 68s shirley 4 stir | Pick up the long spoon | took
+fz_2 70s shirley 4 stir | Put the spoon in the glass | stirred 0.92
+fz_2 70s shirley 4 stir | Stir: round and round | stirred 0.00
+fz_2 70s shirley 5 drop |  | waiting
+fz_2 70s shirley 5 drop | Put the long spoon down first | let go left
+fz_2 70s shirley 5 drop | Pick up a slice of lime | took
+fz_2 71s shirley 5 drop | Put it on the edge of the glass | dropped
+fz_2 71s shirley 5 drop | Pick up a cherry | took
+fz_2 72s shirley 5 drop | Drop it on the top | dropped
+fz_2 72s shirley 6  | There you are: a Shirley Temple! | took
+fz_2 72s shirley MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":0.99,"on":["limeslice","cherry"],"cubes":7,"worst":20.6,"over40":0,"avg":6.7,"frames":1265}
+fz_2 74s snowball 0 glass | Get a tall glass | took
+fz_2 75s snowball 0 glass | Stand it on the black mat | stood
+fz_2 75s snowball 1 ice | Lift the lid off the ice | opened
+fz_2 76s snowball 1 ice | Pick up the ice scoop | took
+fz_2 77s snowball 1 ice | Push the scoop into the ice | scooped 7
+fz_2 78s snowball 1 ice | Tip it into the glass | tipped 3,3
+fz_2 78s snowball 1 ice | Lovely! That's plenty | tipped 0,7
+fz_2 79s snowball 2 pour | Pick up the advocaat (the yellow one) | took
+fz_2 80s snowball 2 pour | Tip it over the glass | half 0.50
+fz_2 81s snowball 2 pour | Keep pouring... | poured
+fz_2 81s snowball 3 pour |  | waiting
+fz_2 81s snowball 3 pour | Put the advocaat down first | let go left
+fz_2 81s snowball 3 pour | Pick up the lime juice | took
+fz_2 82s snowball 3 pour | Tip it over the glass | half 0.51
+fz_2 82s snowball 3 pour | Keep pouring... | poured
+fz_2 83s snowball 4 pour |  | waiting
+fz_2 83s snowball 4 pour | Open the tall fridge | opened
+fz_2 84s snowball 4 pour | Pick up the lemonade | took
+fz_2 84s snowball 4 pour | Take the top off | popped by tipping
+fz_2 85s snowball 4 pour | Keep pouring... | half 0.51
+fz_2 86s snowball 4 pour | Keep pouring... | poured
+fz_2 86s snowball 5 stir |  | waiting
+fz_2 86s snowball 5 stir | Put the lemonade down first | let go left
+fz_2 86s snowball 5 stir | Pick up the long spoon | took
+fz_2 87s snowball 5 stir | Put the spoon in the glass | stirred 0.92
+fz_2 88s snowball 5 stir | Stir: round and round | stirred 0.00
+fz_2 88s snowball 6 drop |  | waiting
+fz_2 88s snowball 6 drop | Put the long spoon down first | let go left
+fz_2 88s snowball 6 drop | Pick up a cherry | took
+fz_2 88s snowball 6 drop | Put it on the edge of the glass | dropped
+fz_2 89s snowball 7  | There you are: a snowball! | took
+fz_2 89s snowball MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":1,"on":["cherry"],"cubes":7,"worst":51.2,"over40":1,"avg":6.3,"frames":1404}
+fz_2 90s PROBLEMS 1 warning sharper: strips could not be checked
