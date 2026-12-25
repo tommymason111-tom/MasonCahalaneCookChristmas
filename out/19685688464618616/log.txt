@@ -3,3 +3,35 @@ fB8 58s k_wide draws 252 triangles 700542
 fB8 61s k_wide2 draws 269 triangles 963364 
 fB8 64s k_oven draws 219 triangles 642415 
 fB8 66s k_oven40 draws 219 triangles 644310 
+fB8 69s k_ovenopen draws 217 triangles 632372 the oven NaN
+fB8 70s k_hob draws 203 triangles 624133 
+fB8 73s k_hob40 draws 196 triangles 608187 
+fB8 75s k_hood draws 204 triangles 615361 
+fB8 77s k_fridge draws 233 triangles 661583 
+fB8 80s k_fridge40 draws 250 triangles 697500 
+fB8 83s k_fridgeopen draws 259 triangles 713085 the fridge's door NaN, the freezer's door NaN
+fB8 85s k_sink draws 163 triangles 524896 
+fB8 86s k_micro draws 188 triangles 584052 
+fB8 89s k_kettle draws 234 triangles 672549 
+fB8 90s l_wide draws 199 triangles 619703 
+fB8 92s l_tv draws 159 triangles 534958 
+fB8 94s l_fire40 draws 152 triangles 515625 
+fB8 95s l_win draws 192 triangles 875734 
+fB8 97s d_tv draws 182 triangles 844012 
+fB8 99s d_rad draws 186 triangles 850412 
+fB8 101s d_wide draws 210 triangles 839415 
+fB8 102s b_tv draws 180 triangles 476836 
+fB8 104s b_rad draws 159 triangles 423124 
+fB8 105s b_door draws 327 triangles 837422 
+fB8 107s s_kit draws 161 triangles 520848 
+fB8 109s x_ovennote draws 212 triangles 634250 
+fB8 111s x_fridgeside draws 239 triangles 762837 
+fB8 113s x_micro40 draws 162 triangles 548017 
+fB8 114s x_sock40 draws 196 triangles 644270 
+fB8 116s x_lamp draws 193 triangles 599284 
+fB8 117s x_rads40 draws 154 triangles 436516 
+fB8 118s x_tvb40 draws 164 triangles 425787 
+fB8 120s x_lever40 draws 316 triangles 795543 
+fB8 122s w_bath draws 258 triangles 968011 
+fB8 123s w_bath2 draws 200 triangles 652183 
+fB8 125s w_ens draws 219 triangles 655099 
