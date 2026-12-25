@@ -1,0 +1,4 @@
+nx_vr 11s in
+nx_vr 12s start [2.85,2.25,-0.75]
+nx_vr 14s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":77}
+nx_vr 15s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
