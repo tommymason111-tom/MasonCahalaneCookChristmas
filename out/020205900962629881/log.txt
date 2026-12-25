@@ -1,1 +1,3 @@
 LP5 34s in {"little":[true,0,101,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":168}
+LP5 78s h pt_out draws 549 triangles 2143282 mid 549,2176222 {"walls":627,"near":48,"from":35,"asked":387,"hid":122,"ready":true}
+LP5 78s v pt_out draws 369 triangles 1070215 
