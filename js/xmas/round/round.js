@@ -1,6 +1,6 @@
-// ROUND THE PARK ON CHRISTMAS AFTERNOON: whoever's out on the roads that isn't just stood on a porch. The mobility scooters are here (scoot.js drives them, fleet.js draws them, people.js is who's on them): Margot off
-// round the roads with a trifle, Horace and Maud's race, and Blanche doing laps of the clubhouse car park. And on foot (stroll.js): Constance
-// and her stick, Edna and her frame, Hilda and her trolley, the couples, and a family with a football (family.js).
+// ROUND THE PARK ON CHRISTMAS AFTERNOON: whoever's out on the roads that isn't just stood on a porch. The mobility scooters are here (scoot.js drives them, fleet.js draws them, people.js is who's on them): Mabel off
+// round the roads with a trifle, Humphrey and Muriel's race, and Blanche doing laps of the clubhouse car park. And on foot (stroll.js): Constance
+// and her stick, Olwen and her frame, Phyllis and her trolley, the couples, and a family with a football (family.js).
 //   R = new Round(N)     N: the Neighbours (npc.js), who own it     R.update(dt, h)   every picture     R.hurt(c), R.bang(at)   somebody's been hit; something's gone off     R.dispose()
 //   game.people = { all: [{ x, z }] }      whoever's out on foot, for the same reason
 //   game.scooters = { all: [{ x, z, ry, v, C: { W, L } }] }      whichever are out, for the cars to give way to
