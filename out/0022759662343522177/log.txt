@@ -1,1 +1,3 @@
 W1w 11s SAYS sharper: strips could not be checked
+W1w 94s medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"17.0","first bad guy":"17.0","army":"53.0","five":"53.3"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 6944; pictures 3496, usual 8.7 one in 100 20.0
+W1w 94s PROBLEMS 1 warning sharper: strips could not be checked
