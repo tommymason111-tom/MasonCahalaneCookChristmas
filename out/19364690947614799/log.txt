@@ -1,0 +1,14 @@
+livequest 54s full 240
+livequest 54s {"most":"9 samplers "}
+livequest 54s in
+livequest 63s street 8928 draws 148 triangles 242064
+livequest 65s streetw 1375 draws 145 triangles 227296
+livequest 74s front 9230 draws 368 triangles 1060581
+livequest 76s fronte 1722 draws 373 triangles 1074269
+livequest 77s garden 1490 draws 175 triangles 445471
+livequest 79s gardenh 1830 draws 369 triangles 1020048
+livequest 81s win 1582 draws 175 triangles 470000
+livequest 82s up 1319 draws 147 triangles 230196
+livequest 83s along 1229 draws 140 triangles 229765
+livequest 85s drive 1854 draws 366 triangles 1046905
+livequest 85s PROBLEMS 1 warning sharper: strips could not be checked
