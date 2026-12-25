@@ -1,0 +1,4 @@
+e2_t 61s kinds things,lamp,snap,hedge,sign
+e2_t 61s hit at 10.9 m/s; ahead of the bumper/height each picture: 1.7/0.0 0.8/0.0 0.1/0.0 -0.6/0.0 -1.2/0.0 -1.9/0.0 -2.5/0.0 -3.1/0.0 -3.8/0.0 -4.4/0.0 -5.0/0.0 -5.6/0.0 -6.2/0.0 -6.8/0.0 -7.4/0.0 -8.0/0.0 -8.5/0.0 -9.1/0.0
+e2_t 61s 18 pictures
+e2_t 61s no errors
