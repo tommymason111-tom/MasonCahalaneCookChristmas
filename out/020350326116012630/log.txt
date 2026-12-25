@@ -1,1 +1,6 @@
 fxT 56s built
+fxT 74s 0 tewkes picture 34256 turned 42486 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":158,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":347,"textures":225}}
+fxT 125s 1 sandybay picture 31868 turned 38857 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":610,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":307,"textures":217}}
+fxT 158s 2 tewkes picture 33565 turned 42239 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":1018,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":314,"textures":220}}
+fxT 158s done
+fxT 158s no errors

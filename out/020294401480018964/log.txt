@@ -23,3 +23,4 @@ fvN_quest 675s console the door: open without waiting any longer for getting rea
 fvN_quest 692s console gave up on seatstk.hi.tex?v=59274dd40c
 fvN_quest 703s console gave up on myrtle.hi.tex
 fvN_quest 718s 3 tewkes picture 22447 turned 31709 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":2582,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":358,"textures":320}}
+fvN_quest 854s console the door: open without waiting any longer for getting ready
