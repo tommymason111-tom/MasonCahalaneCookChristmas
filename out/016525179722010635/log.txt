@@ -4,3 +4,15 @@ pl_a2_t_fling 33s  while choosing: busy 51 stops [] played as [{"me":"charli","p
 pl_a2_t_fling 33s  long 6407+332 6748+269 7180+440 7784+562 8530+179 8710+193
 pl_a2_t_fling 33s  gpu {"shaders":133,"texs":270,"geos":459,"heap":230,"peak":0,"now":0}
 pl_a2_t_fling 33s  asked for before ready: things 12: 20.0; ready 14: 16.1; park 9: 15.5; family 18: 12.0; surfaces 3: 3.8; js 211: 2.4; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a2_t_fling 46s RESULT v2 tewkes 0 Mbps menu 1500: title 263 pressed 6364 ready 8745 (2381 after) in 10394 (4030 after) all 10579 | MB down by ready 2.9 by in 2.9 files 8 total 2.9 | busy 1265 worst 692 after ready worst 0
+pl_a2_t_fling 46s  marks menu-done 217 | models-in 218 | level 562 | atlas 1392 | spawns 1602 | photos 1660 | warmup 1722 | warm-tex 1833 | warm-refl 1983 | warm-geo 1983 | warm-frame 2265 | ready 2317 | family 2364 | in-joan 2364 | in-tommy 2665 | in-charli 2856 | in-karen 3054 | in-paul 3297 | in-michael 3471 | in-sophie 3621 | in-jimmy 3827 | photos-late 4007
+pl_a2_t_fling 46s  while choosing: busy 1265 stops [[545,692],[1392,164],[1665,106],[2036,121]] played as [{"me":"lisa","place":"tewkes","mode":"fling","test":false},"joan tommy charli karen paul michael sophie jimmy",1.59,true,"Fling","?go=1&me=lisa&place=tewkes&mode=fling"]
+pl_a2_t_fling 46s  long 545+692 1392+164
+pl_a2_t_fling 46s  gpu {"shaders":83,"texs":208,"geos":377,"heap":225,"peak":0,"now":0}
+pl_a2_t_fling 46s  asked for before ready: ready 2: 2.9; other 3: 0.0; voices 2: 0.0; js 1: 0.0
+pl_a2_t_fling 47s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:42209/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:42209/js/pace.js?v=196c22db0b:29:73)
+    at async yieldF (http://localhost:42209/js/x
