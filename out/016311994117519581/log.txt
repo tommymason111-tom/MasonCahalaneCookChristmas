@@ -1,3 +1,0 @@
-PSB2 10s console sharper: strips could not be checked
-PSB2 26s pictures 4
-PSB2 26s PROBLEMS 1 warning sharper: strips could not be checked
