@@ -1,0 +1,8 @@
+wk_pc 46s here Maureen* Pam* Dot* of Maureen,Pam,Dot,Barry,Geoff
+wk_pc 46s Maureen: walked 158 m in 119.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 1, not about 0.5 s
+wk_pc 46s Pam: walked 124 m in 119.5 s, stood still 9.5 s (longest 3.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 9, put elsewhere 1, not about 0.5 s
+wk_pc 46s Dot: walked 228 m in 117 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 5, not about 3 s
+wk_pc 46s Barry: walked 39 m in 32 s, stood still 4.5 s (longest 3), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 2, put elsewhere 0, not about 88 s
+wk_pc 46s Geoff: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
+wk_pc 46s worst step 33.1 ms, on 4
+wk_pc 46s no errors
