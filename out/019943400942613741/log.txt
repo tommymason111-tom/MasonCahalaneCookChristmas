@@ -1,0 +1,46 @@
+Po5r1a 19s OLD karen:tewkes:hangry: button at 2 s, title 0 ms, last card at 3427; IN 10176 ms after the last card, 8 there
+Po5r1a 19s    TITLE: 5 ms, fair 5 (ran 7, stood in line 0; graphics ran 8, in line 0)
+Po5r1a 19s    CARDS: 3339 ms, fair 3099 (ran 1876, stood in line 240; graphics ran 2510, in line 486)
+Po5r1a 19s    AFTER THE LAST: 10270 ms, fair 9621 (ran 6001, stood in line 649; graphics ran 13089, in line 4707)
+Po5r1a 19s    FIRST SECONDS: 3074 ms, fair 3006 (ran 1917, stood in line 68; graphics ran 2053, in line 268)
+Po5r1a 19s    146 shaders; early ; rehearsed 97.9 62.2 31 22.7 23.2 20.3 19.6 17.3 16.3 16.7 16.7 13.4 16.9 14.1 21.3 15.1 20.3 16.6 16.9 11.4 13.9 10.5 14.8 21.8 19.1 16.9
+Po5r1a 19s    marks: menu-done -1928, models-in -1923, hall -1822, hall-made -1671, hall-hands -649, level -279, hall-up -68, vr-click 4, vr-session 6, hall-all 13, level 2101, level 2921, go 3015, atlas 4785, spawns 4877, photos 4922, light 5598, warmup 5598, warm-tex 7196, warm-refl 8270, warm-geo 8270, warm-frame 8846, ready 8856, family 8864, in-joan 8866, in-lisa 9007, in-tommy 9430, in-charli 9825, in-paul 9957, in-michael 10411, in-sophie 10509, in-jimmy 10842, photos-late 11175, details 11177, all-in 11184, ready 11184, left-done 12098, walls 12160, sent 12480, rehearsed 13595, vr-frame 13603
+Po5r1a 19s    choosing: 183 pictures, gap middle 17 1in20 34 worst 125, over 50: 4 over 100: 1; own middle 1.3
+Po5r1a 19s    lights: 426 pictures, gap middle 19 1in20 51 worst 111, over 50: 22 over 100: 1; own middle 1.1
+Po5r1a 19s    house: 102 pictures, gap middle 28 1in20 41 worst 59, over 50: 2 over 100: 0; own middle 14.4
+Po5r1a 19s    own in the house, each half second: 16.1 14.9 16.4 13.6 12.3 14.4
+Po5r1a 41s NEW karen:tewkes:hangry: button at 2 s, title 0 ms, last card at 3722; IN 12030 ms after the last card, 8 there
+Po5r1a 41s    TITLE: 1 ms, fair 1 (ran 0, stood in line 0; graphics ran 0, in line 0)
+Po5r1a 41s    CARDS: 3758 ms, fair 2828 (ran 1938, stood in line 930; graphics ran 2627, in line 1490)
+Po5r1a 41s    AFTER THE LAST: 12042 ms, fair 9290 (ran 6001, stood in line 2752; graphics ran 8742, in line 5566)
+Po5r1a 41s    FIRST SECONDS: 3114 ms, fair 2615 (ran 1637, stood in line 499; graphics ran 1234, in line 858)
+Po5r1a 41s    151 shaders; early 68; rehearsed 111.4 57.6 29.6 20.9 33.3 23.2 23.8 12.8 15.1 12.4 14.3 13.9 18.7 25.1 28.4 27.4 20.7 20.4 16.7 20.4 25.5 15.1 18.2 23.7 25.9 25.3
+Po5r1a 41s    marks: menu-done -2060, models-in -2056, hall -1939, hall-made -1819, hall-hands -591, level -396, hall-up -82, vr-click 23, vr-session 25, hall-all 38, go 3361, level 3526, atlas 6363, spawns 6489, photos 6757, light 8242, warmup 8242, family-ahead 8244, details 8278, warm-tex 11351, warm-refl 13196, warm-geo 13237, warm-frame 13875, made 13888, waiting 13888, chosen 13888, family 13891, in-joan 13892, in-lisa 13899, in-tommy 13935, in-charli 13977, in-paul 13978, in-michael 13980, in-sophie 13981, in-jimmy 13983, photos-late 13983, all-in 14012, ready 14013, ready 14023, left-done 14048, walls 14166, sent 14471, nearly 15742, rehearsed 15742, vr-frame 15753
+Po5r1a 41s    choosing: 170 pictures, gap middle 19 1in20 48 worst 140, over 50: 7 over 100: 1; own middle 1.6
+Po5r1a 41s    lights: 458 pictures, gap middle 23 1in20 55 worst 106, over 50: 29 over 100: 2; own middle 1.3
+Po5r1a 41s    house: 92 pictures, gap middle 32 1in20 45 worst 62, over 50: 3 over 100: 0; own middle 17.0
+Po5r1a 41s    own in the house, each half second: 20.7 17.5 16.8 16.7 15.6 15.4
+Po5r1a 68s OLD karen:tewkes:hangry: button at 2 s, title 0 ms, last card at 3722; IN 16781 ms after the last card, 8 there
+Po5r1a 68s    TITLE: 4 ms, fair 4 (ran 4, stood in line 0; graphics ran 4, in line 0)
+Po5r1a 68s    CARDS: 3654 ms, fair 2533 (ran 1412, stood in line 1121; graphics ran 2240, in line 1774)
+Po5r1a 68s    AFTER THE LAST: 16846 ms, fair 10556 (ran 6155, stood in line 6290; graphics ran 8142, in line 10361)
+Po5r1a 68s    FIRST SECONDS: 3166 ms, fair 2085 (ran 1183, stood in line 1081; graphics ran 961, in line 1324)
+Po5r1a 68s    146 shaders; early ; rehearsed 147.6 51 36.3 26.7 28.1 25.6 25.7 18.2 23.8 15.2 25.3 11 17.9 15.1 49.3 25.3 17.3 16.4 14.8 12.4 15.4 23.3 16.1 29.8 22.1 14.2
+Po5r1a 68s    marks: menu-done -2245, models-in -2240, hall -2069, hall-made -1913, hall-hands -665, level -525, hall-up -41, vr-click 12, vr-session 14, hall-all 142, level 2282, go 3151, level 3302, atlas 8076, spawns 8269, photos 8404, light 10157, warmup 10157, warm-tex 11562, warm-refl 13005, warm-geo 13005, warm-frame 13958, family 13984, in-joan 13985, ready 14013, in-lisa 14442, in-tommy 15134, in-charli 15288, in-paul 15870, in-michael 16417, in-sophie 16587, in-jimmy 17167, photos-late 17258, details 17283, all-in 17292, ready 17292, left-done 18472, walls 18626, sent 19102, rehearsed 20400, vr-frame 20402
+Po5r1a 68s    choosing: 166 pictures, gap middle 18 1in20 58 worst 124, over 50: 11 over 100: 1; own middle 1.4
+Po5r1a 68s    lights: 542 pictures, gap middle 26 1in20 65 worst 183, over 50: 65 over 100: 7; own middle 1.3
+Po5r1a 68s    house: 63 pictures, gap middle 47 1in20 74 worst 77, over 50: 29 over 100: 0; own middle 23.7
+Po5r1a 68s    own in the house, each half second: 27.5 27.6 30.5 21.7 32.2 20.9
+Po5r1a 91s NEW karen:tewkes:hangry: button at 3 s, title 0 ms, last card at 3652; IN 12180 ms after the last card, 8 there
+Po5r1a 91s    TITLE: 3 ms, fair 1 (ran 1, stood in line 2; graphics ran 0, in line 4)
+Po5r1a 91s    CARDS: 3675 ms, fair 2707 (ran 1842, stood in line 968; graphics ran 2366, in line 1634)
+Po5r1a 91s    AFTER THE LAST: 12143 ms, fair 9036 (ran 5801, stood in line 3107; graphics ran 8093, in line 5161)
+Po5r1a 91s    FIRST SECONDS: 3157 ms, fair 2102 (ran 1295, stood in line 1055; graphics ran 987, in line 1391)
+Po5r1a 91s    148 shaders; early 59; rehearsed 109.8 47.2 36.5 19.4 26.1 18.5 22.7 22.4 16.8 14.8 25.8 31 20.8 16.9 32.5 25 27.1 29.2 18.8 18.6 19.9 20.8 26.8 42.7 24.8 51.1
+Po5r1a 91s    marks: menu-done -2620, models-in -2614, hall -2496, hall-made -2383, level -950, hall-hands -799, hall-up -154, vr-click 5, vr-session 7, hall-all 18, go 3284, level 3563, atlas 6338, spawns 6490, photos 6682, light 8061, warmup 8062, family-ahead 8062, details 8072, warm-tex 11403, warm-refl 13038, warm-geo 13072, warm-frame 13614, made 13623, waiting 13623, chosen 13623, family 13624, in-joan 13625, in-lisa 13628, in-tommy 13636, in-charli 13644, in-paul 13646, in-michael 13647, in-sophie 13647, in-jimmy 13648, photos-late 13653, all-in 13688, ready 13689, ready 13701, left-done 13718, walls 13830, sent 14109, nearly 15627, rehearsed 15627, vr-frame 15630
+Po5r1a 91s    choosing: 162 pictures, gap middle 20 1in20 50 worst 131, over 50: 9 over 100: 1; own middle 1.4
+Po5r1a 91s    lights: 470 pictures, gap middle 22 1in20 55 worst 125, over 50: 35 over 100: 4; own middle 1.3
+Po5r1a 91s    house: 74 pictures, gap middle 39 1in20 64 worst 68, over 50: 17 over 100: 0; own middle 19.2
+Po5r1a 91s    own in the house, each half second: 31.1 26.9 16.2 16.6 23.2 17.5
+Po5r1a 91s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
