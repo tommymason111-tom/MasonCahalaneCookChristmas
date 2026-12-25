@@ -2,3 +2,7 @@ dkB 18s dusk ["ffb774","ffffff","f4c1b5","ffcebc","ffd7c5"]
 dkB 54s full 240
 dkB 54s {"most":"11 samplers "}
 dkB 54s in
+dkB 79s dk_road 24158 draws 381 triangles 1297568
+dkB 81s dk_deck 2319 draws 283 triangles 1235435
+dkB 83s dk_back 2062 draws 367 triangles 1398995
+dkB 83s PROBLEMS 1 warning sharper: strips could not be checked
