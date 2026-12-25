@@ -1,1 +1,10 @@
 d1_tables_2 0s python there after 0 s, cores 4
+d1_tables_2 240s [   1.3] thin 51356 milky 5
+[   1.3] house 334097
+[   1.3] lit by ['tables'] 8
+[  97.6] flat things lit (904, 2048, 3)
+[ 239.2] air lit 208220
+d1_tables_2 240s back tables_2_air.npz 3744317
+d1_tables_2 240s back tables_2_flat.npz 3072589
+d1_tables_2 240s done in 240 s
+d1_tables_2 240s no errors
