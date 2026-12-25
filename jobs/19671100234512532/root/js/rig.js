@@ -1,0 +1,271 @@
+// THE FINE RIG: the bones between the physics parts (docs/rig.md).
+//
+// A person is moved by 11 physics parts (ragdoll.js) plus the hands, fingers, feet and a long dress's panel. Skinned to
+// those alone, a joint is two solid pieces whose shared skin is pulled between them: an elbow bent hard pinches flat, a
+// wrist turned over twists to a thin "sweet wrapper", a shoulder raised drags the chest up with it, the seams show.
+// This file cuts each person into their body parts and puts them back together through more bones: rings of bones round
+// the joints, each turned part of the way between the two parts it joins (so the skin rounds the bend instead of folding),
+// twist bones down each arm and leg (a turn of the hand spreads up the forearm; a turn of the arm down the upper arm), the
+// collarbones, a spine of five, a neck of three, the jaw, cheeks, the breath in the chest, the belly, kneecaps and the toes.
+//
+// None of these bones is animated on its own: each frame they're worked out from the parts (and the hands and feet) as
+// they are, so everything that drives the parts (the walk, the ragdoll, sitting, grips) drives them too. The skin's
+// weights are refined once when the person is skinned (refineSkin) and kept with the finished skin (ragdoll.js).
+import * as THREE from 'three';
+
+const SLICES = { waist: 5, neck: 3, shoulder: 3, wrist: 2, hip: 3, knee: 3, ankle: 2 };
+
+// ---------------------------------------------------------------- the bones (the same for a person every time)
+// Each bone: { name, kind, R (where it is in the bind pose), ... }. Indices below the fine ones are ragdoll.js's own
+// bones: the parts (defs order), then its extra bones (hands, dress, feet, fingers) in their order.
+export function rigSpec(r) {
+  const D = r.defs, nD = D.length, E = r.extraBones || [], h = r.height || 1.7, kH = h / 1.68;
+  const di = (nm) => D.findIndex(d => d.name === nm), def = (nm) => D[di(nm)];
+  const ei = (kind, nm) => { const j = E.findIndex(e => e.kind === kind && e.name === nm && !e.seg); return j < 0 ? -1 : nD + j; };
+  const V = (p) => new THREE.Vector3(p.x, p.y, p.z);
+  // (ragdoll.js's finger bones are the index finger's three ("fingers", which the ring and little fingers below follow) and the middle finger's three)
+  const names = D.map(d => d.name).concat(E.map(e => ({ hand: 'hand', foot: 'foot', dress: 'skirt', fingers: 'index', middle: 'middle' }[e.kind] || e.kind) + (e.kind === 'dress' ? '' : e.name.slice(-1)) + (e.kind === 'fingers' || e.kind === 'middle' ? (e.seg || 0) + 1 : '')));
+  const rest = D.map(d => V(d.center)).concat(E.map(e => V(r.parts[e.name].def.center)));
+  const bones = [], at = (b) => { b.i = nD + E.length + bones.length; bones.push(b); names.push(b.name); rest.push(b.R); return b.i; };
+  const axis = (d) => V(d.b).sub(d.a).normalize();
+  // a ring of bones round a joint, turned part of the way from P to C: returns the chain [P, ring..., C]
+  const fan = (name, P, C, J, n) => { const ch = [P]; for (let k = 1; k <= n; k++) ch.push(at({ name: name + k, kind: 'fan', P, C, t: k / (n + 1), R: V(J) })); ch.push(C); return ch; };
+  const twists = (name, B, T, ax, J, extra) => { const ch = [B]; for (let k = 1; k <= 2; k++) ch.push(at({ name: name + k, kind: 'twist', B, T, ax, f: k / 3, R: V(J) })); return ch; };
+  const pairs = [], chains = [], helpers = [];
+  const pel = di('pelvis'), che = di('chest'), hed = di('head');
+  if (pel < 0 || che < 0 || hed < 0) return null;
+  const cD = def('chest'), hD = def('head');
+  pairs.push({ P: pel, C: che, ch: fan('spine', pel, che, cD.a, SLICES.waist) });
+  pairs.push({ P: che, C: hed, ch: fan('neck', che, hed, hD.a, SLICES.neck) });
+  // the head: the jaw (opens about a point by the ears) and the cheeks (a smile lifts them)
+  const Hh = hD.b.y - hD.a.y, hz = hD.a.z, hr = hD.r;
+  // (the jaw hinges in front of the ears, a little below the tip of the nose: from the face as measured, measureFace)
+  const F = r.faceRig, jaw = at({ name: 'jaw', kind: 'jaw', B: hed, R: F ? new THREE.Vector3(F.x, F.noseY - 0.012 * kH, F.noseZ - 0.09 * kH) : new THREE.Vector3(0, hD.a.y + 0.42 * Hh, hz - 0.15 * hr) });
+  const cheek = (s) => at({ name: 'cheek' + (s > 0 ? 'L' : 'R'), kind: 'cheek', B: hed, R: new THREE.Vector3(s * 0.42 * hr, hD.a.y + 0.47 * Hh, hz + 0.7 * hr) });
+  const chL = cheek(1), chR = cheek(-1);
+  helpers.push({ bone: jaw, from: [hed], region: F ? 'mouth' : 'none', F }, { bone: chL, from: [hed], region: 'cheek' }, { bone: chR, from: [hed], region: 'cheek' });
+  const breath = at({ name: 'breath', kind: 'breath', B: che, R: new THREE.Vector3(0, cD.a.y + 0.62 * (cD.b.y - cD.a.y), (cD.a.z || 0) + 0.25 * (cD.half ? cD.half[2] : 0.1)) });
+  helpers.push({ bone: breath, from: [che], region: 'breath' });
+  const spine = pairs[0].ch;
+  const belly = at({ name: 'belly', kind: 'belly', B: spine[2], R: new THREE.Vector3(0, cD.a.y - 0.02 * kH, (cD.a.z || 0) + 0.12 * kH) });
+  helpers.push({ bone: belly, from: [spine[1], spine[2], spine[3]], region: 'belly' });
+  for (const s of ['L', 'R']) {
+    const sg = s === 'L' ? 1 : -1;
+    // ---- the arm: collarbone and shoulder ring (chest to the upper arm's swing), upper-arm twist, forearm twist, wrist ring (the elbow bends as the
+    //      skinning made it: a ring there measured more stretched than without one)
+    const uA = di('uArm' + s), lA = di('lArm' + s), uD = D[uA], lD = D[lA];
+    if (uA >= 0 && lA >= 0) {
+      const roll = at({ name: 'uArmRoll' + s, kind: 'swing', B: che, T: uA, ax: axis(uD), R: V(uD.a) });
+      // (a shrug, rig.pose.clavicleX, turns it about the inner end of the collarbone, by the breastbone)
+      const med = new THREE.Vector3(uD.a.x * 0.15, uD.a.y - 0.03 * kH, (cD.a.z || 0) + 0.04 * kH);
+      const cl = at({ name: 'clavicle' + s, kind: 'fan', P: che, C: roll, t: 0.12, R: V(uD.a), piv: med });
+      const sh = fan('shoulder' + s, cl, roll, uD.a, SLICES.shoulder);
+      pairs.push({ P: che, C: uA, ch: [che, ...sh] });
+      helpers.push({ bone: cl, from: [che], region: 'clavicle', J: V(uD.a), M: med, rad: 1.7 * uD.r });
+      chains.push({ part: uA, ch: [...twists('uArmTwist' + s, roll, uA, axis(uD), uD.a), uA], a: V(uD.a), b: V(uD.b), from: 0.4 });      // (no turn where the shoulder's ring is, then spread down to the elbow)
+      const hb = ei('hand', 'lArm' + s), ax = r.handAxes && r.handAxes['lArm' + s];
+      const wristP = ax ? V(ax.wrist) : V(lD.b);
+      if (hb >= 0) {
+        // (turned about the line from the elbow to the wrist: the forearm part reaches on to the fingertips, and a scan's wrist is
+        //  rarely on that line, so a turn about it would swing the wrist round in a circle)
+        const fax = wristP.clone().sub(lD.a).normalize();
+        const fw = twists('forearmTwist' + s, lA, hb, fax, lD.a);
+        const wr = at({ name: 'wristRoll' + s, kind: 'twist', B: lA, T: hb, ax: fax, f: 1, R: V(lD.a) });
+        chains.push({ part: lA, ch: [...fw, wr], a: V(lD.a), b: wristP, bias: 1.5, from: 0.25 });      // (a forearm turns mostly near the wrist: the elbow end hardly at all)
+        pairs.push({ P: lA, C: hb, ch: fan('wrist' + s, wr, hb, wristP, SLICES.wrist) });
+      }
+    }
+    // ---- the leg: hip ring (pelvis to the thigh's swing), thigh twist, knee ring and kneecap, shin twist, ankle ring, toes
+    const uL = di('uLeg' + s), lL = di('lLeg' + s), ulD = D[uL], llD = D[lL];
+    if (uL >= 0 && lL >= 0) {
+      const roll = at({ name: 'thighRoll' + s, kind: 'swing', B: pel, T: uL, ax: axis(ulD), R: V(ulD.a) });
+      pairs.push({ P: pel, C: uL, ch: fan('hip' + s, pel, roll, ulD.a, SLICES.hip) });
+      chains.push({ part: uL, ch: [...twists('thighTwist' + s, roll, uL, axis(ulD), ulD.a), uL], a: V(ulD.a), b: V(ulD.b), from: 0.4 });
+      const kn = fan('knee' + s, uL, lL, llD.a, SLICES.knee);
+      pairs.push({ P: uL, C: lL, ch: kn });
+      const pa = at({ name: 'patella' + s, kind: 'bulge', B: kn[2], R: V(llD.a), U: uL, L: lL, uAx: axis(ulD), lAx: axis(llD), dir: new THREE.Vector3(0, 0, 1), amt: 0.35 * llD.r });
+      helpers.push({ bone: pa, from: [kn[2]], region: 'back', J: V(llD.a), dir: new THREE.Vector3(0, 0, 1), rad: 1.4 * ulD.r });
+      const fb = ei('foot', 'lLeg' + s), fa = r.footAxes && r.footAxes['lLeg' + s];
+      if (fb >= 0 && fa) {
+        const ank = V(fa.ankle);
+        const sax = ank.clone().sub(llD.a).normalize();
+        const sw = twists('shinTwist' + s, lL, fb, sax, llD.a);
+        const ar = at({ name: 'ankleRoll' + s, kind: 'twist', B: lL, T: fb, ax: sax, f: 1, R: V(llD.a) });
+        chains.push({ part: lL, ch: [...sw, ar], a: V(llD.a), b: ank, bias: 1.5, from: 0.25 });
+        pairs.push({ P: lL, C: fb, ch: fan('ankle' + s, ar, fb, ank, SLICES.ankle) });
+        if (!r.rigidFeet) {
+          const toes = at({ name: 'toes' + s, kind: 'toes', B: fb, R: new THREE.Vector3(ank.x, fa.sole, fa.ball), sole: fa.sole, ball: fa.ball, toe: fa.toe, other: null, side: s });
+          helpers.push({ bone: toes, from: [fb], region: 'toes', ball: fa.ball, toe: fa.toe, sole: fa.sole, x: ank.x });
+        }
+      }
+    }
+  }
+  const T = bones.filter(b => b.kind === 'toes'); if (T.length === 2) { T[0].other = T[1].i; T[1].other = T[0].i; }
+  const dress = E.findIndex(e => e.kind === 'dress');
+  const armBones = new Set(['uArmL', 'lArmL', 'uArmR', 'lArmR'].map(di).filter(i => i >= 0)); E.forEach((e, j) => { if (e.name.startsWith('lArm')) armBones.add(nD + j); });
+  return { bones, names, rest, pairs, chains, helpers, armBones, pelvis: pel, nCoarse: nD + E.length, dress: dress < 0 ? -1 : nD + dress, h, kH };
+}
+
+// ---------------------------------------------------------------- the skin's weights onto the fine bones (once, cached)
+// Every hand-tuned weight the skinning made is kept as it is and only spread further: a point the skinning shared between
+// two parts at a joint (say 70% upper arm, 30% forearm) goes onto the ring bones at that share of the way round the joint;
+// a point on one part alone goes down that part's twist bones by how far along the part it is; and the helpers (the
+// collarbone, the breath, the belly, the kneecap, the toes, the jaw and cheeks) take a smooth share of
+// the points in their patch. Nothing ever has more than 4 bones.
+// The face measured from the skin (once, kept with the finished skin): the tip of the nose and the bottom of the chin, on the
+// middle line of the head
+export function measureFace(r, geo, SI, SW) {
+  const D = r.defs, hi = D.findIndex(d => d.name === 'head'), hD = D[hi], P = geo.attributes.position, n = P.count, kH = (r.height || 1.7) / 1.68, Hh = hD.b.y - hD.a.y;
+  let cx = 0, cn = 0; for (let i = 0; i < n; i++) if (SI[i * 4] === hi && SW[i * 4] > 0.8) { cx += P.getX(i); cn++; } if (cn < 50) return null; cx /= cn;
+  let nz = -1e9, ny = 0;
+  for (let i = 0; i < n; i++) { if (SI[i * 4] !== hi || SW[i * 4] < 0.8 || Math.abs(P.getX(i) - cx) > 0.015 * kH) continue; const y = P.getY(i); if (y < hD.a.y + 0.3 * Hh || y > hD.a.y + 0.75 * Hh) continue; if (P.getZ(i) > nz) { nz = P.getZ(i); ny = y; } }
+  if (nz < -1e8) return null;
+  let cy = 1e9; for (let i = 0; i < n; i++) { if (Math.abs(P.getX(i) - cx) > 0.015 * kH || P.getY(i) > ny || P.getZ(i) < nz - 0.045 * kH) continue; let w = 0; for (let j = 0; j < 4; j++) if (SI[i * 4 + j] === hi) w += SW[i * 4 + j]; if (w > 0.5 && P.getY(i) < cy) cy = P.getY(i); }
+  if (!(cy < ny - 0.03 * kH) || ny - cy > 0.12 * kH) return null;
+  return { x: cx, noseY: ny, noseZ: nz, chinY: cy };
+}
+
+export function refineSkin(r, geo, sk) {
+  r.faceRig = null; try { r.faceRig = measureFace(r, geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('face', e); }
+  const spec = rigSpec(r); if (!spec) return sk;
+  const P = geo.attributes.position, n = P.count, SI = sk.skinIndex.slice(), SW = sk.skinWeight.slice();      // (on copies: a failure leaves the skin as it was)
+  const pairOf = new Map(); for (const p of spec.pairs) pairOf.set(p.P * 4096 + p.C, p);
+  const chainOf = new Map(); for (const c of spec.chains) { chainOf.set(c.part, c); if (c.ch[0] !== c.part) chainOf.set(c.ch[0], c); }      // (and the shoulder's and hip's own end, the arm's swing: down the twist bones as well, by how far along it is)
+  const helpOf = new Map(); for (const hl of spec.helpers) for (const f of hl.from) (helpOf.get(f) || helpOf.set(f, []).get(f)).push(hl);
+  const kH = spec.kH, sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const hD = r.defs.find(d => d.name === 'head'), cD = r.defs.find(d => d.name === 'chest'), Hh = hD.b.y - hD.a.y, hz = hD.a.z;
+  const v = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const share = (hl) => {      // how much of a point's weight on `from` goes to this helper (0 to 1)
+    switch (hl.region) {
+      case 'cheek': { const d = tmp.copy(v).sub(spec.rest[hl.bone]).length() / (0.3 * hD.r); return v.z > hz ? 0.7 * Math.max(0, 1 - d * d) : 0; }
+      case 'breath': { const y = (v.y - cD.a.y) / (cD.b.y - cD.a.y); return 0.9 * sstep(0.25, 0.45, y) * (1 - sstep(0.8, 0.95, y)) * (1 - sstep(0.55, 0.9, Math.abs(v.x) / (cD.half ? cD.half[0] : 0.17))); }
+      case 'belly': { const f = (v.z - (cD.a.z || 0)) / (0.06 * kH); return 0.85 * sstep(0, 1, f) * (1 - sstep(0.5, 0.9, Math.abs(v.x) / (cD.half ? cD.half[0] : 0.17))); }
+      case 'clavicle': {      // (the top of the shoulder, along the collarbone from the shoulder in towards the neck, most at the shoulder end)
+        const ab = tmp.copy(hl.J).sub(hl.M), u = Math.min(1, Math.max(0, v.clone().sub(hl.M).dot(ab) / ab.lengthSq())), c = hl.M.clone().addScaledVector(ab, u), d = v.distanceTo(c) / hl.rad;
+        return (v.y > c.y - 0.35 * hl.rad ? 1 : 0) * 0.9 * (0.35 + 0.65 * u) * Math.max(0, 1 - d * d); }
+      case 'mouth': { const F = hl.F, H = F.noseY - F.chinY, low = F.chinY + 0.45 * H, top = F.chinY + 0.62 * H;      // (the chin and the lower lip; nothing from the mouth's line up, so the nose stays put)
+        return (1 - sstep(low, top, v.y)) * sstep(F.chinY - 0.04 * kH, F.chinY, v.y) * (1 - sstep(0.045 * kH, 0.075 * kH, Math.abs(v.x - F.x))) * sstep(F.noseZ - 0.1 * kH, F.noseZ - 0.06 * kH, v.z); }
+      case 'back': { const d = tmp.copy(v).sub(hl.J), g = d.dot(hl.dir) / hl.rad, far = d.length() / hl.rad; return sstep(0.15, 0.6, g) * Math.max(0, 1 - far * far * 0.25); }
+      case 'toes': { if (v.y > hl.sole + 0.06 * kH || Math.abs(v.x - hl.x) > 0.12 * kH) return 0; return sstep(hl.ball, hl.ball + 0.25 * (hl.toe - hl.ball), v.z); }
+    }
+    return 0;
+  };
+  const acc = new Map();
+  const add = (b, w) => { if (w > 1e-5) acc.set(b, (acc.get(b) || 0) + w); };
+  for (let i = 0; i < n; i++) {
+    const o = i * 4; let dressy = false;
+    for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && SI[o + j] === spec.dress) dressy = true;
+    if (dressy) continue;
+    // (skin the scan fused between an arm and the hips, an arm held down by the side: left as the skinning made it)
+    let arm = 0, hips = 0; for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (w > 0.03 && spec.armBones.has(b)) arm = 1; if (w > 0.03 && b === spec.pelvis) hips = 1; }
+    if (arm && hips) continue;      // (a long dress's panel is left as the skinning made it: the dress has its own bone and swing)
+    v.set(P.getX(i), P.getY(i), P.getZ(i));
+    acc.clear(); for (let j = 0; j < 4; j++) add(SI[o + j], SW[o + j]);
+    // 1. a point shared by the two parts at a joint: onto that joint's ring
+    const top = [...acc].sort((a, b) => b[1] - a[1]);
+    if (top.length >= 2) {
+      const [a, wa] = top[0], [b, wb] = top[1], pr = pairOf.get(a * 4096 + b) || pairOf.get(b * 4096 + a);
+      // (only near the joint itself: a scan stood with its arms down has skin shared between the chest and the arm far down its
+      //  side, where turning it part of the way round the shoulder would only drag it; that stays as the skinning made it)
+      if (pr && v.distanceTo(spec.rest[pr.ch[1]]) > 0.11 * spec.h) { /* left as it is */ }
+      else if (pr) { const m = wa + wb, t = (a === pr.C ? wa : wb) / m, ch = pr.ch, N = ch.length - 1, u = t * N, k = Math.min(N - 1, Math.floor(u)), fr = u - k;
+        acc.delete(a); acc.delete(b); add(ch[k], m * (1 - fr)); add(ch[k + 1], m * fr); }
+    }
+    // 2. what's left on an arm or leg part alone: down its twist bones by how far along the part it is
+    for (const [b, w] of [...acc]) { const c = chainOf.get(b); if (!c) continue;
+      const ab = tmp.copy(c.b).sub(c.a), f0 = Math.min(1, Math.max(0, v.clone().sub(c.a).dot(ab) / ab.lengthSq())), f = Math.pow(Math.max(0, (f0 - (c.from || 0)) / (1 - (c.from || 0))), c.bias || 1), N = c.ch.length - 1, u = f * N, k = Math.min(N - 1, Math.floor(u)), fr = u - k;
+      acc.delete(b); add(c.ch[k], w * (1 - fr)); add(c.ch[k + 1], w * fr); }
+    // 3. the helpers' patches
+    for (const [b, w] of [...acc]) { const hs = helpOf.get(b); if (!hs) continue; let left = w;
+      for (const hl of hs) { const g = share(hl); if (g > 0) { const m = left * g; left -= m; add(hl.bone, m); } }
+      acc.set(b, left); }
+    // the four biggest, adding up to 1
+    // (a point shared by more than four bones after all that would lose some of its weight: it stays as the skinning made it)
+    if ([...acc].filter(e => e[1] > 0.02).length > 4) continue;
+    const out = [...acc].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let s = 0; for (const e of out) s += e[1];
+    for (let j = 0; j < 4; j++) { const e = out[j]; SI[o + j] = e ? e[0] : 0; SW[o + j] = e ? e[1] / s : 0; }
+  }
+  return { skinIndex: SI, skinWeight: SW };
+}
+
+// which body part each bone belongs to (the colour-labelled parts on the rig sheets, and the self-collision check)
+export const PART_OF = (nm) => {
+  const s = /[LR]\d?$/.test(nm) ? nm.replace(/^.*?([LR])\d?$/, '$1') : '';
+  if (/^(head|jaw|cheek)/.test(nm)) return 'head';
+  if (/^neck/.test(nm)) return 'neck';
+  if (/^(chest|breath|clavicle)/.test(nm)) return 'upper torso';
+  if (/^(spine|belly)/.test(nm)) return 'lower torso';
+  if (/^(pelvis|hip)/.test(nm)) return 'pelvis';
+  if (/^skirt/.test(nm)) return 'skirt panel';
+  if (/^(uArm|shoulder)/.test(nm)) return 'upper arm ' + s;
+  if (/^(lArm|elbow|forearm|wristRoll)/.test(nm)) return 'forearm ' + s;
+  if (/^(hand|wrist\d|meta)/.test(nm)) return 'hand ' + s;
+  if (/^thumb/.test(nm)) return 'thumb ' + s;
+  if (/^(index|middle|ring|pinky)/.test(nm)) return 'fingers ' + s;
+  if (/^(uLeg|thigh)/.test(nm)) return 'thigh ' + s;
+  if (/^(lLeg|knee|patella|shin|ankleRoll)/.test(nm)) return 'shin ' + s;
+  if (/^(foot|ankle\d)/.test(nm)) return 'foot ' + s;
+  if (/^toes/.test(nm)) return 'toes ' + s;
+  return 'other';
+};
+
+// ---------------------------------------------------------------- each frame
+const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+const _X = new THREE.Vector3(1, 0, 0);
+export class Rig {
+  constructor(r) {
+    this.r = r; this.spec = rigSpec(r);
+    const s = this.spec, n = s.rest.length;
+    this.bones = []; this.pose = {};          // pose[name]: an extra turn (a quaternion) on that fine bone, about its own joint
+    this.params = { breath: null, jaw: 0, smile: 0 };      // breath null: breathes on its own (a number 0..1 holds it there)
+    this.P = Array.from({ length: n }, () => new THREE.Vector3()); this.Q = Array.from({ length: n }, () => new THREE.Quaternion()); this.S = Array.from({ length: n }, () => new THREE.Vector3(1, 1, 1));
+    this.t = Math.random() * 10; this.rate = 0.25 + 0.05 * Math.random();
+    this.belly = { o: new THREE.Vector3(), v: new THREE.Vector3(), last: null, lastV: new THREE.Vector3() };
+    this.drawnAt = 0;
+  }
+  // the fine bones, added to the skeleton after ragdoll.js's own (in the bind pose: each where its joint is)
+  makeBones(group) { for (const b of this.spec.bones) { const bone = new THREE.Bone(); bone.name = b.name; bone.position.copy(b.R); group.add(bone); this.bones.push(bone); } return this.bones; }
+  get names() { return this.spec.names; }
+  // where the point x (bind pose) is carried by bone i now
+  D(i, x, out) { return out.copy(x).sub(this.spec.rest[i]).multiply(this.S[i]).applyQuaternion(this.Q[i]).add(this.P[i]); }
+  update(dt = 1 / 60) {
+    const r = this.r, s = this.spec; if (!s || !this.bones.length) return;
+    const all = r.bones, nC = s.nCoarse, P = this.P, Q = this.Q, S = this.S;
+    for (let i = 0; i < nC; i++) { const b = all[i]; P[i].copy(b.position); Q[i].copy(b.quaternion); S[i].copy(b.scale); }
+    this.t += dt; const now = performance.now(), seen = now - this.drawnAt < 600;
+    for (const b of s.bones) {
+      const i = b.i, p = P[i], q = Q[i], sc = S[i];
+      switch (b.kind) {
+        case 'fan': q.copy(Q[b.P]).slerp(Q[b.C], b.t); this.D(b.P, b.R, p); p.lerp(this.D(b.C, b.R, _v), b.t); sc.copy(S[b.P]).lerp(S[b.C], b.t); break;
+        case 'swing': { _q.copy(Q[b.B]).invert().multiply(Q[b.T]); twistOf(_q, b.ax, _q2); q.copy(Q[b.B]).multiply(_q.multiply(_q2.invert())); this.D(b.T, b.R, p); sc.copy(S[b.T]); break; }
+        case 'twist': { _q.copy(Q[b.B]).invert().multiply(Q[b.T]); const th = twistAngle(_q, b.ax); q.copy(Q[b.B]).multiply(_q2.setFromAxisAngle(b.ax, th * b.f)); this.D(b.B, b.R, p); sc.copy(S[b.B]); break; }
+        case 'bulge': { q.copy(Q[b.B]); sc.copy(S[b.B]); this.D(b.B, b.R, p);
+          const c = _v.copy(b.uAx).applyQuaternion(Q[b.U]).dot(_v2.copy(b.lAx).applyQuaternion(Q[b.L])), bend = Math.acos(Math.max(-1, Math.min(1, c)));
+          p.add(_v.copy(b.dir).applyQuaternion(q).multiplyScalar(b.amt * Math.sin(Math.min(bend, 2.4) * 0.5))); break; }
+        case 'breath': { q.copy(Q[b.B]); this.D(b.B, b.R, p); const br = this.params.breath != null ? this.params.breath : 0.5 + 0.5 * Math.sin(this.t * Math.PI * 2 * this.rate);
+          sc.copy(S[b.B]).multiply(_v.set(1 + 0.012 * br, 1 + 0.004 * br, 1 + 0.03 * br)); break; }
+        case 'belly': { q.copy(Q[b.B]); sc.copy(S[b.B]); this.D(b.B, b.R, p);
+          // (a soft spring: the belly lags a little behind a jolt or a landing; only for people being drawn)
+          const B = this.belly;
+          if (seen && dt > 0 && B.last) { const vel = _v.copy(p).sub(B.last).divideScalar(dt), acc = _v2.copy(vel).sub(B.lastV).divideScalar(dt);
+            B.v.addScaledVector(acc.clampLength(0, 40), -dt).addScaledVector(B.o, -260 * dt).multiplyScalar(Math.exp(-14 * dt)); B.o.addScaledVector(B.v, dt).clampLength(0, 0.012 * s.kH); B.lastV.copy(vel); }
+          else { B.o.set(0, 0, 0); B.v.set(0, 0, 0); B.lastV.set(0, 0, 0); }
+          (B.last || (B.last = new THREE.Vector3())).copy(p); p.add(B.o); break; }
+        case 'jaw': q.copy(Q[b.B]).multiply(_q.setFromAxisAngle(_X, 0.3 * (this.params.jaw || 0))); this.D(b.B, b.R, p); sc.copy(S[b.B]); break;
+        case 'cheek': { q.copy(Q[b.B]); this.D(b.B, b.R, p); const sm = this.params.smile || 0; sc.copy(S[b.B]).multiplyScalar(1 + 0.1 * sm); p.add(_v.set(0, 0.004 * s.kH * sm, 0).applyQuaternion(q)); break; }
+        case 'toes': { q.copy(Q[b.B]); this.D(b.B, b.R, p); sc.copy(S[b.B]);
+          // (the toes stay flat on the floor as the heel comes up, on the foot that's down)
+          const fwd = _v.set(0, 0, 1).applyQuaternion(q), pitch = Math.asin(Math.max(-1, Math.min(1, -fwd.y)));
+          const low = b.other == null || p.y <= P[b.other].y + 0.03 * s.kH;      // (the other foot's toes are worked out the frame before: near enough)
+          if (pitch > 0.02 && low) q.multiply(_q.setFromAxisAngle(_X, -Math.min(0.9, pitch))); break; }
+      }
+      const po = this.pose[b.name];
+      if (po && b.piv) { const dm = _v3.copy(b.piv).sub(b.R).multiply(sc).applyQuaternion(q).add(p); q.multiply(po); p.copy(dm).sub(_v.copy(b.piv).sub(b.R).multiply(sc).applyQuaternion(q)); }
+      else if (po) q.multiply(po);
+      const bone = this.bones[i - nC]; bone.position.copy(p); bone.quaternion.copy(q); bone.scale.copy(sc);
+    }
+  }
+}
+// the twist of q about the axis ax (a unit vector), as a quaternion / an angle
+function twistOf(q, ax, out) { const d = q.x * ax.x + q.y * ax.y + q.z * ax.z; out.set(ax.x * d, ax.y * d, ax.z * d, q.w); const l = out.length(); return l < 1e-6 ? out.set(0, 0, 0, 1) : out.set(out.x / l, out.y / l, out.z / l, out.w / l); }
+function twistAngle(q, ax) { let d = q.x * ax.x + q.y * ax.y + q.z * ax.z, w = q.w; if (w < 0) { d = -d; w = -w; } return 2 * Math.atan2(d, w); }
