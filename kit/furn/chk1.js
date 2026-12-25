@@ -1,0 +1,9 @@
+const T = XM.THREE, R = {}; const run = (n) => { for (let i = 0; i < n; i++) XM.sim(1 / 30); };
+R.fail = XM.details && (XM.details.log || XM.details.failed || []).filter ? (XM.details.log || XM.details.failed || []).filter(x => /M43|M71|M72|M74|M75|R18|M28/.test(JSON.stringify(x))).slice(0, 8) : null;
+const by = (n) => { const l = []; XM.scene.traverse(o => { if (o.name === n) l.push(o); }); return l; };
+R.signs = by('signs').map(o => [o.material.map.id, o.parent === XM.scene ? 'scene' : 'door', (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3]); R.sheets = [...new Set(by('signs').map(o => o.material.map.id + ':' + o.material.map.image.width + 'x' + o.material.map.image.height))];
+const b = by('birds')[0]; if (b) { let v = 0; for (let i = 0; i < b.instanceCount; i++) if (b.getVisibleAt(i)) v++; R.birds = { n: b.instanceCount, v }; }
+// the cards: tap one, look, tap it again
+const grp = []; XM.scene.traverse(o => { if (o.isGroup && o.children.length === 4 && o.children.slice(0, 3).every(c => c.isGroup && c.children.length === 2 && c.children[0].isGroup)) grp.push(o); });
+R.cards = grp.length; if (grp[0]) { const g = grp[0], st = () => g.children.map(c => c.visible ? 1 : 0).join(''), P = g.children[1].getWorldPosition(new T.Vector3()); R.at = P.toArray().map(v => +v.toFixed(2)); R.shut = st(); W.go(P.x, P.z - 0.7 * Math.sign(P.z), P.x, P.z); run(4); const t = XM.details.taps, L = t.list || t.all || []; const e = L.filter(q => { const p = typeof q.pos === 'function' ? q.pos(new T.Vector3()) : q.pos; return p && p.distanceTo && p.distanceTo(P) < 0.09; })[0]; R.tap = !!e; if (e) { e.onTap(); run(2); R.open1 = st(); run(40); R.open2 = st() + ' ' + g.children[1].children[1].rotation.y.toFixed(2); e.onTap(); run(80); R.shut2 = st() + ' ' + g.children[1].children[1].rotation.y.toFixed(2); e.onTap(); run(40); } }
+return R;
