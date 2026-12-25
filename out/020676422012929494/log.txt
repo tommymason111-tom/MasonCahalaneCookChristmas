@@ -1,0 +1,22 @@
+mv9u_sandybay 67s in quest
+mv9u_sandybay 87s NOT  op-letterbox letterbox {"free":21,"tried":4,"did":null,"last":"lit true held true went 0.00","d":0.27}
+mv9u_sandybay 88s ok   op-doorbell button {"free":23,"tried":1,"did":"pushed","last":"lit true held false went 0.99","d":0.58}
+mv9u_sandybay 89s ok   wheelie-bin wheelie bin {"free":39,"tried":1,"did":"pushed","last":"lit true held false went 1.00","d":0.65}
+mv9u_sandybay 90s ok   sb-pedalbin bin lid {"free":23,"tried":1,"did":"lit true held true went 0.50","last":"lit true held true went 0.50","d":0.69}
+mv9u_sandybay 91s ok   sb-pedalbin pedal {"free":22,"tried":1,"did":"pushed","last":"lit true held false went 0.99","d":0.56}
+mv9u_sandybay 92s ok   steamer pan lid {"free":8,"tried":1,"did":"lit true held true went 0.28","last":"lit true held true went 0.28","d":1.03}
+mv9u_sandybay 93s ok   sb-loo lid {"free":28,"tried":1,"did":"lit true held true went 0.05","last":"lit true held true went 0.05","d":0.69}
+mv9u_sandybay 94s ok   sb-loo flush {"free":29,"tried":1,"did":"pushed","last":"lit true held false went 0.99","d":0.73}
+mv9u_sandybay 95s ok   sc-looroll paper {"free":39,"tried":1,"did":"lit true held true went 0.73","last":"lit true held true went 0.73","d":0.5}
+mv9u_sandybay 97s ok   sc-towelring towel ring {"free":50,"tried":2,"did":"lit true held true went 0.30","last":"lit true held true went 0.30","d":0.46}
+mv9u_sandybay 98s ok   sc-standmirror mirror {"free":28,"tried":1,"did":"lit true held true went 0.50","last":"lit true held true went 0.50","d":0.68}
+mv9u_sandybay 99s ok   sc-curtain curtain {"free":45,"tried":1,"did":"lit true held true went 0.33","last":"lit true held true went 0.33","d":0.5}
+mv9u_sandybay 99s ok   chimes wind chimes {"free":45,"tried":1,"did":"lit true held true went 0.35","last":"lit true held true went 0.35","d":0.51}
+mv9u_sandybay 100s ok   pendulum pendulum {"free":19,"tried":1,"did":"lit true held true went 0.18","last":"lit true held true went 0.18","d":0.51}
+mv9u_sandybay 101s ok   light cord light cord {"free":38,"tried":1,"did":"lit true held true went 0.05","last":"lit true held true went 0.05","d":0.59}
+mv9u_sandybay 102s ok   light switch light switch {"free":21,"tried":1,"did":"pushed","last":"lit true held false went 1.00","d":0.65}
+mv9u_sandybay 103s ok   windmill windmill {"free":77,"tried":1,"did":"lit true held true went 112.53","last":"lit true held true went 112.53","d":0.51}
+mv9u_sandybay 103s worked 16, not 1
+mv9u_sandybay 103s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran

@@ -1,0 +1,2 @@
+fc 70s in it: tinsel calm false
+fc 71s stood at 14.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
