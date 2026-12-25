@@ -1,0 +1,2 @@
+gd 16s [{"mean":0,"top":0,"hist":[1,0,0,0,0,0,0,0,0,0,0,0],"calls":354},[["e0",0,false,7,null],["put",0,"0000000"],["after",0,0,"0,0,64,64",1,515,true,true,false,false],["e0",0,true,58,null],["put",0,"0000000000000000000000000000000000000000000000000000000000"],["after",0,0,"0,0,64,64",1,515,true,true,false,false],["e0",0,false,14,null],["put",0,"00000000000000"],["after",0,0,"0,0,64,64",1,515,true,true,false,false]]]
+gd 16s PROBLEMS 1 warning sharper: strips could not be checked
