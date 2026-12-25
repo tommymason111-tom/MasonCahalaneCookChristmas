@@ -8,3 +8,5 @@ nav_s 73s ok DOOR at Escape ramp: 0.9 m clear on your side all along the last ni
 nav_s 80s ok LINES to Escape ramp (its foot): 1180 drawn, 28466 spots on them looked at, none crosses anything
 nav_s 80s ok DOOR at Escape ramp (its foot): 0.9 m clear on your side all along the last nine metres (54 spots)
 nav_s 96s ok DRIVE to Nan's house from -550,220: 762 m in 78 s, longest stood still 0.2 s, stopped at 1.8,11.4
+nav_s 109s ok DRIVE to Nan's house from 326,473 keeping left: 684 m in 59 s, longest stood still 0.2 s, stopped at -2.3,11.8
+nav_s 115s ok DRIVE to Nan's house from 11,-61: 270 m in 25 s, longest stood still 0.2 s, stopped at 2.5,11.5
