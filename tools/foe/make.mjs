@@ -4,7 +4,7 @@ import { Kit, reseed, norm, PAINT } from './kit.mjs'; import { ALL } from './sha
 const here = path.dirname(fileURLToPath(import.meta.url)), { KINDS } = await import('data:text/javascript;base64,' + fs.readFileSync(here + '/../../js/xmas/hero/foe_rig.js').toString('base64'));
 KINDS.bits = { parts: ['rope', 'rod', 'stub', 'drop'].map(id => ({ id, up: -1, at: [0, 0, 0] })) }; const OUT = process.argv[2] || here + '/../../assets/hero/foe.bin'; const kinds = Object.keys(KINDS), parts = {}; let tot = {};
 const fnOf = (id) => id.replace(/[LR]$/, (m) => (/^(uarm|farm|hand|thigh|shin|foot|jet)/.test(id) ? '' : m));
-const HUES = { walker: [1, 1, 1], big: [1.12, 0.42, 0.55], flyer: [0.36, 0.6, 1.2], bits: [1, 1, 1] };      // (old digger yellow, barn-door red, army green)
+const HUES = { walker: [1, 1, 1], big: [0.92, 0.27, 0.6], flyer: [0.30, 0.55, 1.2], bits: [1, 1, 1] };      // (old digger yellow, barn-door red, army green)
 for (const k of kinds) { PAINT.on = HUES[k]; parts[k] = []; const seen = new Map(); KINDS[k].parts.forEach((p, i) => { const fn = fnOf(p.id), R = fn !== p.id && p.id.endsWith('R'); if (R) { parts[k].push({ mirror: seen.get(fn) }); return; } seen.set(fn, i); parts[k].push({ lods: [0, 1, 2].map(d => { reseed(1000 + i * 77 + k.length); const K = new Kit(d, (k === 'big' ? 1.8 : k === 'bits' ? 0 : 1) * (fn === 'hand' ? 0.42 : 1)); ALL[k][fn](K); return K; }) }); }); }
 // ---- how dark: rays out of every corner, through a fog of little boxes with the whole robot stood in them
 const CELL = 0.012;

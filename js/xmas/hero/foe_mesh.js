@@ -35,7 +35,7 @@ flat varying vec4 vP0; flat varying vec4 vP1; flat varying vec4 vP2; flat varyin
 void fEnter( vec4 P, float age, vec3 d, inout float t, inout vec3 n, inout float a ) { float dn = dot( P.xyz, d ); if ( dn > 1e-5 ) { float s = - ( dot( P.xyz, vCam ) + P.w ) / dn; if ( s > t ) { t = s; n = - P.xyz; a = age; } } }
 #endif
 // white hot, orange, red, and out
-vec3 fHeat( float h ) { h = clamp( h, 0.0, 1.0 ); return vec3( 5.2 * smoothstep( 0.02, 0.55, h ), 3.6 * pow( h, 2.1 ), 3.1 * pow( h, 5.0 ) ); }
+vec3 fHeat( float h ) { h = clamp( h, 0.0, 1.0 ); return vec3( 3.6 * smoothstep( 0.02, 0.62, h ), 3.1 * pow( h, 2.4 ), 3.0 * pow( h, 5.5 ) ); }
 float fHash( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
 // WHAT'S INSIDE: cables and pipes running down the limb, packed in a dark casting, in a skin of metal. p: across the limb; e: 0 in the middle to 1 at its skin
 void fInside( vec2 p, float e, float along, out vec3 c, out float metal, out float rough, out float lift ) {
@@ -43,6 +43,8 @@ void fInside( vec2 p, float e, float along, out vec3 c, out float metal, out flo
   c = vec3( 0.018, 0.019, 0.022 ); metal = 0.2; rough = 0.85; lift = 0.0;
   if ( best < 1.0 ) { float k = fract( id * 31.7 ); vec3 skin = k < 0.22 ? vec3( 0.42, 0.03, 0.02 ) : k < 0.4 ? vec3( 0.02, 0.09, 0.32 ) : k < 0.55 ? vec3( 0.5, 0.3, 0.02 ) : k < 0.8 ? vec3( 0.03 ) : vec3( 0.35, 0.36, 0.37 ); bool pipe = k >= 0.8;
     if ( best < 0.62 ) { if ( pipe ) { c = vec3( 0.006 ); rough = 0.4; } else { float w = step( 0.42, fHash( floor( p * 420.0 ) ) ); c = mix( vec3( 0.35, 0.13, 0.05 ), vec3( 0.95, 0.5, 0.26 ), w ); metal = 1.0; rough = 0.34; } } else { c = skin; metal = pipe ? 1.0 : 0.0; rough = pipe ? 0.3 : 0.5; } lift = 1.0 - best; }
+  // (and here and there a solid lump of it instead: a casting, with a shaft through)
+  vec2 b = p * 11.0; float bh = fHash( floor( b ) + 3.7 ); if ( bh < 0.36 ) { b = fract( b ); float rim = min( min( b.x, 1.0 - b.x ), min( b.y, 1.0 - b.y ) ), w = length( b - 0.5 ); metal = 1.0; rough = 0.42; lift = 0.5; c = rim < 0.07 ? vec3( 0.012 ) : vec3( 0.17, 0.17, 0.18 ) * ( 0.8 + 0.4 * step( 0.5, fract( ( b.x + b.y ) * 5.0 ) ) ); if ( w < 0.3 ) { c = w > 0.26 ? vec3( 0.012 ) : w > 0.12 ? vec3( 0.5, 0.49, 0.47 ) : vec3( 0.01 ); rough = 0.25; lift = 0.7; } }
   if ( e > 0.7 ) { float s = ( e - 0.7 ) / 0.3; if ( s < 0.24 ) { c = vec3( 0.012 ); metal = 0.0; rough = 0.9; } else if ( s < 0.5 ) { c = vec3( 0.32, 0.31, 0.3 ); metal = 1.0; rough = 0.42; } else if ( s < 0.6 ) { c = vec3( 0.02 ); metal = 0.0; } else { c = vec3( 0.56, 0.55, 0.53 ); metal = 1.0; rough = 0.24 + 0.2 * fHash( floor( vec2( along * 900.0, 3.0 ) ) ); } } }
 // what bright metal has to shine back: the sky, a line of roofs and trees, and the ground
 vec3 fSky( vec3 r, float rough, vec3 sky, vec3 ground ) { float b = 0.06 + rough * 0.7, a = atan( r.x, r.z ), roofs = 0.07 + 0.045 * sin( a * 5.0 ) + 0.03 * sin( a * 13.0 + 1.7 ); vec3 up = sky * mix( 1.45, 0.72, smoothstep( 0.0, 0.75, r.y ) ); up = mix( ground * 0.5, up, smoothstep( roofs - b, roofs + b, r.y ) ); return mix( ground * 0.85, up, smoothstep( - b, b, r.y ) ); }
@@ -58,11 +60,12 @@ float fCap = 0.0, fAge = 99.0; vec3 fN = vec3( 0.0, 1.0, 0.0 ), fP = vL; float f
 #endif
 `;
 const LOOK = `
-float fAO = vColor.a; vec3 fShine = texture2D( roughnessMap, vRoughnessMapUv ).rgb; totalEmissiveRadiance += vColor.rgb * fShine.r * vGlow.x; diffuseColor.rgb *= 1.0 - fShine.r;
+float fAO = vColor.a; vec3 fShine = texture2D( roughnessMap, vRoughnessMapUv ).rgb; { float s = vMapUv.y * 1024.0; diffuseColor.rgb *= ( s > 256.0 && s < 448.0 ) || ( s > 656.0 && s < 688.0 ) ? mix( vColor.rgb, vec3( 0.83 ), fShine.b ) : vColor.rgb; }      // (paint's its own colour; what shows where it's worn off is just metal)
+ totalEmissiveRadiance += vColor.rgb * fShine.r * vGlow.x; diffuseColor.rgb *= 1.0 - fShine.r;
 #ifdef FOE_CUT
 if ( fCap > 0.5 ) { vec2 a = abs( fP.xz - vGlow.z * 0.0 ); float e = 0.0; vec3 nB = normalize( cross( dFdx( vL ), dFdy( vL ) ) ); float deep = abs( dot( vL - fP, nB ) ); e = 1.0 - clamp( deep / 0.05, 0.0, 1.0 ); vec3 c; float m, r, l; fInside( fP.xz + fP.y * 0.02, e, fP.x + fP.y + fP.z, c, m, r, l ); diffuseColor.rgb = c; metalnessFactor = m; roughnessFactor = r; fAO = 0.75; totalEmissiveRadiance = vec3( 0.0 );
-  normal = normalize( mat3( vR0, vR1, vR2 ) * fN ); float hot = exp( - fAge * 0.95 ), n = 0.8 + 0.2 * fHash( floor( fP.xz * 160.0 + fP.y * 90.0 ) ); totalEmissiveRadiance += fHeat( hot * n * ( 0.72 + 0.34 * e - 0.16 * l ) ) * smoothstep( 4.2, 2.6, fAge ); }
-else { if ( ! gl_FrontFacing ) { diffuseColor.rgb *= 0.12; } float hot = exp( - fEdgeAge * 0.8 ); float w = exp( - fEdge * 75.0 ); totalEmissiveRadiance += fHeat( hot * w * 1.05 ) * smoothstep( 4.4, 3.0, fEdgeAge ); float burnt = smoothstep( 0.045, 0.004, fEdge ) * step( fEdgeAge, 90.0 ); diffuseColor.rgb *= 1.0 - 0.82 * burnt; roughnessFactor = mix( roughnessFactor, 0.85, burnt * 0.7 ); }
+  normal = normalize( mat3( vR0, vR1, vR2 ) * fN ); float hot = 0.74 * exp( - fAge * 1.7 ) + 0.27 * exp( - fAge * 0.62 ), n = 0.8 + 0.2 * fHash( floor( fP.xz * 160.0 + fP.y * 90.0 ) ); hot *= n * ( 0.46 + 0.62 * e * e - 0.24 * l ); diffuseColor.rgb *= 1.0 - 0.9 * smoothstep( 0.02, 0.3, hot ); totalEmissiveRadiance += fHeat( hot ) * smoothstep( 4.2, 2.6, fAge ); }
+else { if ( ! gl_FrontFacing ) { diffuseColor.rgb *= 0.12; } float hot = 0.6 * exp( - fEdgeAge * 1.5 ) + 0.42 * exp( - fEdgeAge * 0.55 ); float w = exp( - fEdge * 62.0 ); totalEmissiveRadiance += fHeat( hot * w * 1.05 ) * smoothstep( 4.4, 3.0, fEdgeAge ); float burnt = smoothstep( 0.045, 0.004, fEdge ) * step( fEdgeAge, 90.0 ); diffuseColor.rgb *= 1.0 - 0.82 * burnt; roughnessFactor = mix( roughnessFactor, 0.85, burnt * 0.7 ); }
 #endif
 if ( vB.w > 0.0 && fCap < 0.5 ) { vec3 q = vL - vA.xyz, ab = vB.xyz - vA.xyz; q -= vD.xyz * dot( q, vD.xyz ); ab -= vD.xyz * dot( ab, vD.xyz ); float h = clamp( dot( q, ab ) / max( dot( ab, ab ), 1e-7 ), 0.0, 1.0 ), d = length( q - ab * h ), age = max( 0.0, fT - vA.w ), hot = vB.w * exp( - age * 1.1 ); totalEmissiveRadiance += fHeat( hot * exp( - d * d * 5200.0 ) * 1.1 + hot * 0.32 * exp( - d * 38.0 ) ); float b = smoothstep( 0.03, 0.006, d ) * vD.w; diffuseColor.rgb *= 1.0 - 0.85 * b; roughnessFactor = mix( roughnessFactor, 0.9, b ); }
 totalEmissiveRadiance += fHeat( vGlow.y ) * ( 0.75 + 0.25 * fHash( floor( vL.xy * 70.0 ) ) );
@@ -79,11 +82,11 @@ const SHINE = `#include <lights_fragment_end>
 function dress(m, U, cut) {
   m.defines = { ...(m.defines || {}), ...(cut ? { FOE_CUT: 1 } : {}) }; m.customProgramCacheKey = () => 'clatterjack' + cut;
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <batching_vertex>', PLACE).replace('#include <begin_vertex>', FILL);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PARS_F).replace('void main() {', 'void main() {\n' + START).replace('#include <lights_physical_fragment>', LOOK + '#include <lights_physical_fragment>').replace('#include <lights_fragment_end>', SHINE); }; return m; }
-// (what they throw a shadow with: the same cuts in it)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PARS_F).replace('void main() {', 'void main() {\n' + START).replace('#include <color_fragment>', '').replace('#include <lights_physical_fragment>', LOOK + '#include <lights_physical_fragment>').replace('#include <lights_fragment_end>', SHINE); }; return m; }
+// (what they throw a shadow with: the same cuts in it, and a bit fatter all round, or a thin leg's is lost and it looks to be floating)
 function shadowMat(U) { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); m.customProgramCacheKey = () => 'clatterjack shade';
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D fSlot; varying vec3 vL; flat varying vec4 vP0; flat varying vec4 vP1; flat varying vec4 vP2; flat varying vec4 vP3; vec4 fRead( int i, int k ) { int j = i * ' + EACH + ' + k; return texelFetch( fSlot, ivec2( j % ' + ROW + ', j / ' + ROW + ' ), 0 ); }')
-      .replace('#include <batching_vertex>', '#include <batching_vertex>\nint fI = int( getIndirectIndex( gl_DrawID ) + 0.5 ); batchingMatrix[ 0 ].w = 0.0; batchingMatrix[ 1 ].w = 0.0; batchingMatrix[ 2 ].w = 0.0;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position; vP0 = fRead( fI, 0 ); vP1 = fRead( fI, 1 ); vP2 = fRead( fI, 2 ); vP3 = fRead( fI, 3 );');
+      .replace('#include <batching_vertex>', '#include <batching_vertex>\nint fI = int( getIndirectIndex( gl_DrawID ) + 0.5 ); batchingMatrix[ 0 ].w = 0.0; batchingMatrix[ 1 ].w = 0.0; batchingMatrix[ 2 ].w = 0.0;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normal * 0.018; vL = position; vP0 = fRead( fI, 0 ); vP1 = fRead( fI, 1 ); vP2 = fRead( fI, 2 ); vP3 = fRead( fI, 3 );');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; flat varying vec4 vP0; flat varying vec4 vP1; flat varying vec4 vP2; flat varying vec4 vP3;').replace('void main() {', 'void main() {\nvec4 fq = vec4( vL, 1.0 ); if ( min( min( dot( vP0, fq ), dot( vP1, fq ) ), min( dot( vP2, fq ), dot( vP3, fq ) ) ) < 0.0 ) discard;'); }; return m; }
 
 class Many extends THREE.BatchedMesh {
