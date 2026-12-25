@@ -3,6 +3,7 @@
 // each house's own; every solid thing in a file wears the same material, so however many there are they're drawn together (loose.js, foods.js).
 //
 //   load(place)          fetch and unpack them (both houses' and this one's); start() begins the fetching early
+//   pictures()           (a phone) the house is begun as soon as their shapes are here, and their pictures come while it's built: wait for this before anything's drawn (main.js, warm-tex)
 //   has(id) / size(id)   is there one, and how big is it, in metres
 //   parts(id, how)       its shapes and materials: [[shape, material], ...] (the solid part, then its glass if it has any), standing with the middle
 //                        of its bottom at nought, facing +Z. how: { k: bigger, turn: [x, y, z] (radians), mid: true (nought at its middle), at: [x, y, z] }
@@ -96,23 +97,26 @@ function shape(F, r) {
 }
 const setUp = (t, srgb) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.flipY = false; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };
 const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
-function open(name) {
+function open(name, early = false) {      // (early: a phone's house can be begun with their shapes alone)
   let S = SETS.get(name); if (S) return S; S = { name, mat: null }; SETS.set(name, S); const small = canAstc();
   S.fetch = [get(at(name + '.geo.tex')), ...(small ? [get(at(name + '.lo.tex'))] : [get(at(name + '_c.webp')), get(at(name + '_n.webp'))])]; for (const p of S.fetch) p.catch(() => {});
-  S.in = (async () => { const [geo, a, b] = await Promise.all(S.fetch), F = await unpack(geo);
-    if (small) { const L = S.lo = await unpack(a), tex = (k) => { const lv = levels(L, k), t = new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[k].block]); return setUp(t, k === 'c'); }; S.c = tex('c'); S.n = tex('n'); if (S.small) { S.lo = null; for (const t of [S.c, S.n]) t.onUpdate = () => { t.mipmaps = []; }; } else if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }      // (a phone has little to spare while the family are coming in: its sharp pictures are fetched after, one lot at a time (sharpen))
+  let up; S.up = new Promise(r => { up = r; }); S.in = (async () => { const geo = await S.fetch[0]; let F = early && small && PHONE ? await unpack(geo) : null; const ready = () => { S.car = name === 'cars' || name === 'police' || name === 'scooter' || name === 'heat'; S.mat = solid(S.c, S.n, S.car); for (const [id, r] of Object.entries(F.list.things)) T.set(id, { set: S, F, r }); up(); };
+    if (F && SETS.get(name) === S) { S.c = new THREE.CompressedTexture([], 1024, 1024, FORMAT[4]); S.n = new THREE.CompressedTexture([], 1024, 1024, FORMAT[4]); ready(); }      // (nothing in them yet: they're filled in, below, before they're ever drawn)
+    const [, a, b] = await Promise.all(S.fetch); if (!F) F = await unpack(geo);
+    if (small) { const L = S.lo = await unpack(a), tex = (k, had) => { const lv = levels(L, k), t = had || new THREE.CompressedTexture(); t.mipmaps = lv; t.image = { width: lv[0].width, height: lv[0].height }; t.format = FORMAT[L.list[k].block]; return setUp(t, k === 'c'); }; S.c = tex('c', S.c); S.n = tex('n', S.n); if (S.small) { S.lo = null; for (const t of [S.c, S.n]) t.onUpdate = () => { t.mipmaps = []; }; } else if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }      // (a phone has little to spare while the family are coming in: its sharp pictures are fetched after, one lot at a time (sharpen))
     else { const pic = (q) => createImageBitmap(q, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), [c, n] = await Promise.all([pic(a), pic(b)]); S.c = setUp(new THREE.Texture(c), true); S.n = setUp(new THREE.Texture(n), false); }
-    S.car = name === 'cars' || name === 'police' || name === 'scooter' || name === 'heat'; S.mat = solid(S.c, S.n, S.car); for (const [id, r] of Object.entries(F.list.things)) T.set(id, { set: S, F, r }); S.fetch = null; })();
-  S.in.catch(e => { SETS.delete(name); console.warn('things', name, e); }); return S;
+    if (!S.mat) ready(); S.fetch = null; })();
+  S.in.catch(e => { up(); if (S.mat) for (const [t, c] of [[S.c, 150], [S.n, 128]]) { t.mipmaps = [{ width: 4, height: 4, data: new Uint8Array([252, 253, 255, 255, 255, 255, 255, 255, c, c, c, c, t === S.n ? 0 : c, t === S.n ? 0 : c, 255, 255]) }]; t.image = { width: 4, height: 4 }; setUp(t, t === S.c); } else SETS.delete(name); console.warn('things', name, e); }); return S;      // (shapes, but their pictures never came: plain grey, not black)
 }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place] : [])];
-export function start(place) { try { for (const n of names(place)) open(n); } catch (e) { console.warn('things', e); } }
+export function start(place) { try { for (const n of names(place)) open(n, true); } catch (e) { console.warn('things', e); } }
 // (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
 export const extra = (name, small = false) => { const S = open(name); if (small) S.small = true; return S.in; };      // (small: its half-size pictures will do, here: never the full ones, and the page's own copy goes once they're on the chip)
 export function drop(n) { const S = SETS.get(n); if (!S) return; for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); if (S.cabin) S.cabin.dispose(); } SETS.delete(n); }
 // (another house: the last one's own pictures and shapes are let go of)
 export async function load(place) { for (const n of [...SETS.keys()]) if (n !== 'both' && n !== 'cars' && n !== place) drop(n);
-  await Promise.all(names(place).map(n => open(n).in.catch(() => {}))); }
+  await Promise.all(names(place).map(n => open(n, true).up)); }
+export const pictures = () => Promise.all([...SETS.values()].map(S => S.in.catch(() => {})));
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); }
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip

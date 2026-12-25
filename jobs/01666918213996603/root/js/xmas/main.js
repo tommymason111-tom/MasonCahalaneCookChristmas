@@ -83,7 +83,7 @@ const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMI
 const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasSel;
 // (a phone or a computer: the house you'll most likely want, or the one you've just picked, put on the device while you choose. Nothing's unpacked or held
 // in the page till LET'S GO, so it's no more memory than before)
-const soon = () => { if (!document.getElementById('menu').hidden) line.keepSoon(piccache.doorFiles(window.xmasSel.place, quality.PHONE)).catch(() => {}); };
+const soon = () => { if (!document.getElementById('menu').hidden) line.keepSoon(piccache.doorFiles(window.xmasSel.place, quality.PHONE).filter(u => !quality.PHONE || window.xmasSel.place === 'sandybay' || !/ready\/hall/.test(u))).catch(() => {}); };
 if (!AHEAD && window.xmasSel) { setTimeout(soon, 600); addEventListener('xm-pick', soon); }
 const PICK = await (AHEAD ? Promise.race([window.xmasMenu, new Promise(r => setTimeout(() => r({ ...window.xmasSel }), 60))]) : window.xmasMenu);      // { me, place, mode }
 clearTimeout(PREFETCH); if (!AHEAD) { removeEventListener('xm-pick', soon); line.hurry(true); }      // (they've pressed LET'S GO: the full-size pictures wait till everybody's in)
@@ -96,11 +96,11 @@ PM('menu-done');
 // (the pictures kept from last time (piccache.js) are read and unpacked while the models come in: the other house's left be)
 const otherHouse = (place) => (place === 'tewkes' ? 'js/levels/sandybay_tex.js' : 'js/levels/tewkes_tex.js');
 const PHOTOS = quality.PHONE ? 'phone' : quality.quality.buildTier;      // (which of the ready-made family photos: as in portraits.js)
-const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS }); things.start(PICK.place); surfaces.start(PICK.place);
+const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS, hall: !quality.PHONE || PICK.place === 'sandybay' }); things.start(PICK.place); surfaces.start(PICK.place);
 // (everything else it takes to be stood in the house with everybody there, asked for now: line.js puts it in order. So it comes down while you're choosing,
 // not a bit at a time as each piece of building gets to it)
 const comeIn = (p) => FAMILY_IDS.filter(id => id !== p.me).sort((a, b) => inOrder(a, p.mode) - inOrder(b, p.mode)), inOrder = (id, mode) => (mode === 'hangry' && id === 'joan' ? -10 : 0) + (id === 'lisa' ? -5 : 0) + (id === 'joan' ? -4 : 0);      // (who comes in first)
-const askAhead = (p) => { try { if (p.place === 'sandybay') startPark(); piccache.fetchReady(comeIn(p), p.place + (p.mode === 'fling' ? '-fling' : ''), quality.PHONE).catch(() => {}); } catch (e) { console.warn('ahead', e); } };
+const askAhead = (p) => { try { line.order(comeIn(p)); if (p.place === 'sandybay') startPark(); piccache.fetchReady(comeIn(p), p.place + (p.mode === 'fling' ? '-fling' : ''), quality.PHONE).catch(() => {}); } catch (e) { console.warn('ahead', e); } };
 askAhead(PICK);
 // (they're in, with everybody there: now the full-size pictures, then what this visit fetched kept for the next one, then what the other house needs at its
 //  door, put away on the device in case. Not on a phone: it may be out and about)
@@ -221,6 +221,7 @@ for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.user
 lp(58); await breath();      // (the loading screen gets a frame between the big steps)
 PM('atlas'); await atlasSigns(scene); mergeMaterialGroups(scene); await step();
 try { room.grass = grassTufts(scene, room); } catch (e) { console.warn('grass', e); }      // (HIGH / ULTRA: tufts of grass blowing about on the real grass) PM('player');
+await step();
 room.built = await asBuilt(scene);      // (finished, and nobody in it yet: where everything stood)
 FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -294,7 +295,7 @@ const pending = new Set(ORDER);      // (not here yet)
 const shadowOn = (c) => { if (room.shadows && (SEL.place !== 'sandybay' || quality.postOn())) c.rag.group.traverse(o => { if (o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) { o.castShadow = true; o.userData.shad = true; } }); };
 // the family photos on the walls: the ones kept from last time go straight up (piccache.js); any still to take are taken
 // once everyone's here (portraits.js: a little photo shoot of each)
-PM('photos');
+PM('photos'); await piccache.photos();
 let photosLeft = [];
 if (room.familyPhotos) try { const { paintPhotos } = await import('../portraits.js');
   photosLeft = await paintPhotos(renderer, room.familyPhotos, { keptOnly: true }) || []; } catch (e) { console.warn('photos', e); }
@@ -852,6 +853,7 @@ await (async () => {
     const each = (o) => { const L = []; o.traverse(x => { for (const m of x.material && (x.isMesh || x.isPoints || x.isLine || x.isSprite) ? (Array.isArray(x.material) ? x.material : [x.material]) : []) { const g = x.geometry, k = [m.uuid, x.isInstancedMesh, !!x.instanceColor, x.isSkinnedMesh, x.isBatchedMesh, x.receiveShadow, g && Object.keys(g.attributes).length, g && !!g.morphAttributes.position].join(); if (!kinds.has(k)) { kinds.add(k); L.push(x); break; } } }); return L.map(x => ({ traverse(f) { f(x); }, traverseVisible() {} })); }, kinds = new Set();
     let t0 = performance.now(); for (const o of hid() || W.early ? bits(scene).flatMap(each) : bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long() || full()) { await yieldF(); t0 = performance.now(); } }
     await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 12000))]); } catch (e) { console.warn('warm: compile', e); }
+  await things.pictures();      // (a phone: they came while the house was being built. Nothing's been drawn, or given to the graphics chip, before this)
   lp(98); PM('warm-tex');
   try { const texs = new Set(), KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
     scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) texs.add(v); } } });
