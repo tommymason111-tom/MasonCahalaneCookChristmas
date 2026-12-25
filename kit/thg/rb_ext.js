@@ -1,0 +1,4 @@
+// rb_ext.js LABEL place: DEV=quest: when each of the surprises about the house (extras/) comes in, and which ready-made files are read
+const K = require('./la_kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay', pg = await K.open(o, { place, mode: 'roam', me: 'jimmy', extra: '&q=medium' });
+  for (let i = 0; i < 12; i++) { log(await pg.evaluate(async () => { const M = await import('./js/xmas/made.js'), E = XM.game.extras, W = E && E.by && E.by.wardrobe; const r = `in for ${XM.details.D.t.toFixed(0)} s: ${E ? E.all.map(x => x.id).join(' ') : 'no extras'}; ready-made ${JSON.stringify(M.stats)}; wood begun ${W && W.begun} there ${!!(W && W.W && W.W.snow)} can go ${!!(W && W.P)}; beach ${!!(E && E.by.suitcase && E.by.suitcase.beach && E.by.suitcase.beach.P)}`; await LA.wait(9000); return r; })); } await pg.close(); };
