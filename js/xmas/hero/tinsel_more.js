@@ -7,13 +7,16 @@ const STRUNG = 150, BALLS = 3, SPLATS = 7, STAYS = 20, STUCK = 8, REACH = 14, NE
 
 export class More {
   constructor(H, T) { this.H = H; this.T = T; this.balls = []; this.splats = []; this.stuck = []; this.jobs = []; this.i = 0; this.pull = null; }
-  async load() {
+  build() {
     const S = this.H.g.scene; this.sg = strungGeo(STRUNG); this.sm = strungMat(); const s = this.strung = new THREE.Mesh(this.sg, this.sm); s.frustumCulled = false; s.name = 'cord: strung'; this.sg.instanceCount = STRUNG;
     // (a ball of it: not quite round, and it wobbles)
     { const g = this.bg = new THREE.SphereGeometry(1, 28, 20), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = 1 + 0.07 * Math.sin(x * 3.1 + 1) * Math.cos(y * 2.7) + 0.06 * Math.sin(z * 3.7 + y * 2); P.setXYZ(i, x * k, y * k, z * k); } g.computeVertexNormals(); } this.gg = glueGeo(); this.gm = glueMat();
     for (let i = 0; i < BALLS; i++) { const b = new THREE.Mesh(this.bg, this.gm); b.name = 'glue: a ball'; this.balls.push({ m: b, t: -1, from: V(), to: V(), n: V().copy(UP), T: 1, up: 1 }); } for (let i = 0; i < SPLATS; i++) { const m = new THREE.Mesh(this.gg, this.gm); m.name = 'glue: a splat'; m.receiveShadow = true; this.splats.push({ m, t: -1, size: 1, stay: STAYS }); }
-    for (const m of [s, ...this.balls.map(b => b.m), ...this.splats.map(b => b.m)]) { m.visible = false; m.userData.live = true; m.raycast = () => {}; S.add(m); } const all = new THREE.Group(), k = new THREE.Mesh(this.sg, this.sm); k.frustumCulled = false; const j = new THREE.Mesh(this.gg, this.gm); j.receiveShadow = true; all.add(k, j, new THREE.Mesh(this.bg, this.gm)); await this.H.ready(all); all.clear(); }
-  off() { for (const t of [...this.stuck]) this.unstick(t, true); if (this.pull) give(this.H, this.pull.q, this.pull.h, false); this.pull = null; for (const m of [this.strung, ...this.balls.map(b => b.m), ...this.splats.map(b => b.m)]) if (m) m.removeFromParent(); for (const o of [this.sg, this.sm, this.bg, this.gg, this.gm]) if (o) o.dispose(); }
+    for (const m of [s, ...this.balls.map(b => b.m), ...this.splats.map(b => b.m)]) { m.visible = false; m.userData.live = true; m.raycast = () => {}; S.add(m); } }
+  async ready() { const all = new THREE.Group(), k = new THREE.Mesh(this.sg, this.sm); k.frustumCulled = false; const j = new THREE.Mesh(this.gg, this.gm); j.receiveShadow = true; all.add(k, j, new THREE.Mesh(this.bg, this.gm)); await this.H.ready(all); all.clear(); }
+  off() { for (const t of [...this.stuck]) this.unstick(t, true); if (this.pull) give(this.H, this.pull.q, this.pull.h, false); this.pull = null; this.jobs.length = 0; for (const b of this.balls) b.t = -1; for (const b of this.splats) b.t = -1; for (const m of this.lot()) if (m) m.visible = false; }
+  lot() { return [this.strung, ...this.balls.map(b => b.m), ...this.splats.map(b => b.m)]; }
+  dispose() { for (const m of this.lot()) if (m) m.removeFromParent(); for (const o of [this.sg, this.sm, this.bg, this.gg, this.gm]) if (o) o.dispose(); }
 
   // ---------------------------------------------------------------- whipped into your hand: food and drink, and anything lying about that isn't too big
   thing(from, way) { return thing(this.H, from, way, REACH); }

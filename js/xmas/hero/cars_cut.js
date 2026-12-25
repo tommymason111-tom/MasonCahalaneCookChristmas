@@ -4,7 +4,7 @@
 // A bit at a time, all of it (each yield's a place to stop): nothing here is ever done in one go while you're playing.
 import * as THREE from 'three';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _n = V(), CELL = 0.26;
-export const DIRS = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (Math.abs(x) + Math.abs(y) + Math.abs(z) & 1) DIRS.push([x, y, z]);
+export const DIRS = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (Math.abs(x) + Math.abs(y) + Math.abs(z) & 1) DIRS.push([x, y, z]); for (const y of [-1, 1]) for (const [x, z] of [[0.3, 0.12], [-0.3, 0.12], [0.3, -0.12], [-0.3, -0.12]]) DIRS.push([x, y, z]);      // (the last eight: the bottoms of its wheels, and the roof)
 // its corners, in the car's own frame, as plain numbers
 function* places(geo, M, from = 'position') { const A = geo.attributes[from], n = A.count, P = new Float32Array(n * 3), e = M && M.elements, p = from === 'position' ? 1 : 0; for (let i = 0; i < n; i++) { const x = A.getX(i), y = A.getY(i), z = A.getZ(i), j = i * 3; if (e) { P[j] = e[0] * x + e[4] * y + e[8] * z + e[12] * p; P[j + 1] = e[1] * x + e[5] * y + e[9] * z + e[13] * p; P[j + 2] = e[2] * x + e[6] * y + e[10] * z + e[14] * p; } else { P[j] = x; P[j + 1] = y; P[j + 2] = z; } if (i % 4000 === 3999) yield; } return P; }
 const listOf = (geo) => { if (geo.index) return geo.index.array; const I = new Uint32Array(geo.attributes.position.count); for (let i = 0; i < I.length; i++) I[i] = i; return I; };

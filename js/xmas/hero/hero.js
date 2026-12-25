@@ -16,9 +16,10 @@
 //
 //   A HERO (SWING: tinsel.js, snow.js. SKY: mighty.js, sunny.js. The files are here to be filled in: they're yours)
 //     static info = { id, moves: [{ id, name, how: { vr, phone, pc }, big: true (one of the big buttons), hold: true (it's held down, not tapped), secs (how long till it's ready again) }] }      (the name, the colours and the badge are in WHO, below)
-//     constructor(H)        nothing heavy: it's made each time the suit goes on
-//     async load()          its shapes and pictures, made and sent to the chip (H.ready), behind the spin into the suit
-//     on(), off()           he's in it; it's coming off: everything of yours put back this instant
+//     constructor(H)        nothing heavy: it's made once, and kept till the house is shut (H.kit)
+//     async load()          its shapes and pictures, made and sent to the chip (H.ready), a bit a picture, long before he's wanted; done when the first of his powers works, and this.rest a promise for the others. All of it stays in the scene, out of sight
+//     on(), off()           he's in it, as often as he likes; it's coming off: everything of yours put back this instant, and hidden, not thrown away. Any number, word or yes/no of yours is put back to how it was after load() (keep.js)
+//     dispose()             (if you've anything to throw away) the house is shut
 //     update(dt)            every picture, after the hands and before the people. H.body is moved just before the next one
 //     press(hand, key)      headset: 'trigger' or 'grip' gone down on H.hands[i]. true: it was yours (else it's an ordinary press and picks things up). Not asked when that hand's full, or touching something to pick up
 //     release(hand, key)    and come up again
@@ -39,6 +40,7 @@
 //               The house being shut calls dispose(): put every wall back
 //   SUITS       suit.js is yours: `export default class Suit { constructor(H), async load(id), on(id), off(), update(dt), glow(k), pose(name) }`, H.suit while one's on, and beside it: badge(id) a canvas, 256 square; pic(id, move) a canvas, 128 square;
 //               async trunk(H) { obj, open(k) 0 to 1 the lid and the rail, suits: [a mesh or group for each, in ORDER] }. trunk.js puts it in the house and works it
+//   H.flow      flow.js: how his body leans, banks, trails and gives with what he's doing (sprung). Read by the mirrors' body and a screen's arms; it moves nothing itself
 //   LINES       say.js is yours: `export default class Say { constructor(H), async load(), on(id), off(id), update(dt), say(moment, o), dispose() }`: H.say(moment, o) comes to you, from everybody. Moments so far: on, off, up, fast, land, leap, wall, roof, edge
 //               and each move's own id as it's done; o { who, pos } if there's somebody it's about
 //   H.raid      raid.js: the bad robots that come for him. H.raid.now is what his powers do to them (raid_powers.js) while there are any about, null when there aren't: a line apiece in your own file. H.raid.spent: his suit's run down, nothing works
@@ -47,9 +49,10 @@
 //   H.theme     theme.js: his music, from the suit going on till time's up
 //   H.folk      folkhit.js: what his powers do to people. H.folk.hit(at, dir, how, force, { who | r }): one way in for all of it
 //   H.fx        fx.js: ring(pos, dir, size, hue), dust(pos, n, size), sparks(pos, dir, n, hue), smoke(pos, n, size), glow(pos, size, hue, secs), gust(pos, dir). H.noise(id, pos, k) noise.js: whoosh, thump, zip, pop, boom, hum...: list at the top of it
+import { PHONE } from '../../quality.js'; import { bigPic, picInStrips } from '../../sharper.js';
 import * as THREE from 'three';
 import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js'; import { Round } from './round.js'; import { Theme } from './theme.js'; import { Radio } from './radio.js';
-import { shaders } from '../../early.js'; import { picture } from '../../pace.js';
+import { shaders } from '../../early.js'; import { picture } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
 // THE WORDS ARE ONLY HERE (they may change): anywhere else says H.me(id).name, and none's ever drawn into a picture. ready: he can be picked (one that isn't finished isn't offered)
@@ -63,6 +66,7 @@ export const WHO = {
 export const ORDER = ['mighty', 'tinsel', 'snow', 'sunny'];
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = V().set(0, 1, 0), KEYS = [['trigger', 'sel'], ['grip', 'sq']];
+const SOON = 10, GONE = {};      // (seconds in before anything's got ready ahead)
 const FILES = { tinsel: () => import('./tinsel.js'), mighty: () => import('./mighty.js'), snow: () => import('./snow.js'), sunny: () => import('./sunny.js') };
 
 class Hand {
@@ -71,7 +75,7 @@ class Hand {
 
 export class Hero {
   constructor(g, o) {
-    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.busy = null; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = this.folk = null; this.lits = new Map(); this.waits = new Map(); this.tones = new WeakMap(); this.stick = { x: 0, z: 0 }; this.noises = null; this.card = new Card(this); this.screen = new Screen(this); this.trunk = new Trunk(this); this.raid = new Raid(this); this.round = new Round(this); this.theme = new Theme(this); this.radio = new Radio(this);
+    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.next = null; this.kits = new Map(); this.steps = []; this.set = false; this.whole = false; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = this.folk = this.flow = null; this.lits = new Map(); this.waits = new Map(); this.tones = new WeakMap(); this.stick = { x: 0, z: 0 }; this.card = new Card(this); this.screen = new Screen(this); this.trunk = new Trunk(this); this.raid = new Raid(this); this.round = new Round(this); this.theme = new Theme(this); this.radio = new Radio(this);
     // (the dream's asked first, then us, then the little surprises: player.js wire.down)
     const P = g.player, was = P.claim, H = this; this.claim = P.claim = (h, k) => !!(was && was(h, k)) || (!H.dead && H.pressed(h, k)); this.wasClaim = was; }
   get xr() { return this.o.renderer.xr.isPresenting; }
@@ -79,56 +83,71 @@ export class Hero {
   get still() { return !this.o.still || this.o.still(); }
   get calm() { const g = this.g, d = g.dream, D = this.o.driving, E = g.extras; return !!((d && d.phase !== 'off') || (D && D.driving) || g.player.scale < 0.5 || (E && E.away && (E.away.on || E.away.busy))); }
   me(id = this.on) { return WHO[id] || null; }
-  can(id) { return !!WHO[id] && !this.busy && !this.calm && this.g.modeId === 'roam'; }
+  can(id) { return !!WHO[id] && !this.calm && this.g.modeId === 'roam'; }
   // chosen on the wrist, on the screen, or at the trunk
-  pick(id) { if (id === this.on) return; this.wear(id).then(y => { if (!y && !this.dead) { this.card.turned(); this.screen.turned(); } }); this.card.turned(); this.screen.turned(); }
+  pick(id) { if (id !== this.on) this.wear(id); }
   // (his moves. One that doesn't work in the headset yet, vr: false, isn't on the wrist)
   get moves() { const I = this.info, x = !!this.xr; if (this.mvOf !== I || this.mvXr !== x) { this.mvOf = I; this.mvXr = x; this.mv = !I ? [] : [...(x ? I.moves.filter(m => m.vr !== false) : I.moves), ...(I.id === 'tinsel' ? [LAUNCH, RIP] : [RIP])]; } return this.mv || (this.mv = []); }
 
   // ---------------------------------------------------------------- into a suit, and out of it
   // what all four of them need, once
   base() { return this.based || (this.based = (async () => {
-    const [fx, no, sm, su, sa, fo] = await Promise.all([import('./fx.js'), import('./noise.js'), import('./smash.js'), import('./suit.js'), import('./say.js'), import('./folkhit.js')]); if (this.dead) return; if (!this.suit) this.suit = new su.default(this);
+    const [fx, sm, su, sa, fo, fl] = await Promise.all([import('./fx.js'), import('./smash.js'), import('./suit.js'), import('./say.js'), import('./folkhit.js'), import('./flow.js')]); if (this.dead) return; this.suits = su; if (!this.flow) this.flow = new fl.Flow(this); if (!this.suit) this.suit = new su.default(this);
     if (!this.smash) { this.smash = new sm.default(this); this.smash.load().catch(e => console.warn('hero smash', e)); }      // (every wall in the place gone through, a sliver a picture: he needn't wait for it, a punch does)
     if (!this.cars) import('./cars.js').then(m => { if (this.dead || this.cars) return; const C = this.cars = new m.default(this); C.live = !!this.on; return C.load(); }).catch(e => console.warn('hero cars', e));      // (what he does to a car: the same)
-    if (!this.lines) { const l = new sa.default(this); await l.load(); this.lines = l; } if (this.dead || this.fx) return; const f = new fx.Fx(this); await f.load(); if (this.dead) { f.dispose(); return; } this.fx = f; this.noises = no; const p = new fo.FolkHit(this); await p.load(); if (this.dead) { p.dispose(); return; } this.folk = p; })().catch(e => { this.based = null; throw e; })); }
-  // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
-  async sorted(gone) { const so = this.g.solid; for (let i = 0; so && !so.done && i < 900; i++) { so.tick(this.xr ? 2 : 6); await picture(); if (gone()) return; } }
-  // GOT READY AHEAD, once he's in and it's quiet, a bit a picture, so the first change is as quick as the rest: all four suits' files fetched (not opened: only the one he's in is ever kept), and the shaders and little pictures made
+    if (!this.lines) { const l = new sa.default(this); await l.load(); this.lines = l; } if (this.dead || this.fx) return; const f = new fx.Fx(this); await f.load(); if (this.dead) { f.dispose(); return; } this.fx = f; const p = new fo.FolkHit(this); await p.load(); if (this.dead) { p.dispose(); return; } this.folk = p; this.set = true; })().catch(e => { this.based = null; throw e; })); }
+  // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he'll be flying about it)
+  async sorted() { const so = this.g.solid; for (let i = 0; so && !so.done && i < 900 && !this.dead; i++) { so.tick(this.xr ? 1 : 3); await picture(); } }
   // (on a headset their shaders are on the list that comes with the game, but nobody makes them till they're wanted, one at a time with a breather between: shaderahead.js. what: 2 the suits, 3 whoever comes for him)
   shaders(what) { const A = this.o.shaders; return A ? A.want(what, true) : null; }
-  // (whoever's coming for him first: whichever suit it is, they're wanted the moment he's changed. Then the suits and their pictures)
+  // EVERYTHING ABOUT ONE OF THEM, made once and kept till the house is shut: what he can do (h: put on and taken off after that, never made again: keep.js), his suit on the chip, the little pictures of his moves
+  kit(id) {
+    let K = this.kits.get(id); if (K) return K; this.kits.set(id, K = { id, info: null, h: null, new: null, done: false, all: null }); const t0 = performance.now();
+    K.all = (async () => {
+      const C = (await FILES[id]()).default; K.info = C.info; await this.base(); if (this.dead) return;
+      const U = this.suit; const suit = U.few && U.have.size > 1 && this.on !== id && this.next !== id ? null : U.load(id), h = new C(this);
+      // (one after another at the graphics chip: what he looks like, then the first of what he can do, then the rest of it)
+      await Promise.all([suit, (async () => { await h.load(); if (this.dead) { if (h.dispose) h.dispose(); return; } K.new = remember(h, this); K.h = h; await h.rest; })(), this.card.pics.ahead(id, C.info.moves)]); await U.rest(id); K.done = true; K.ms = Math.round(performance.now() - t0);
+    })().catch(e => { console.warn('hero ' + id, e); this.kits.delete(id); if (this.dead) return; if (this.next === id) { this.next = null; this.body.off(); this.turned(); } else if (this.on === id && !this.who) this.off(); }); return K; }
+  // GOT READY AHEAD: ten seconds after he's in, or the moment he opens the menu, a sliver of a picture at a time. All four of them, in the order they're offered, then whoever comes for him. If he's changed before one's ready, that one's made first
   async warm() {
-    const ids = offered(), quiet = async () => { while (!this.dead && (this.busy || this.calm)) await new Promise(r => setTimeout(r, 400)); return !this.dead; };
+    const quiet = async () => { while (!this.dead && (this.calm || this.next || (this.on && !this.whole))) await new Promise(r => setTimeout(r, 200)); if (this.dead) throw GONE; }, T = this.stages = [], lap = async (n, p) => { await quiet(); const t1 = performance.now(); await p(); T.push(n + ' ' + Math.round(performance.now() - t1)); };
     try {
-      const M = {}; for (const id of ids) { M[id] = (await FILES[id]()).default; if (!await quiet()) return; } const su = await import('./suit.js'); su.fetched(ids); await this.shaders(2); if (!await quiet()) return; await this.base(); if (!await quiet()) return;
-      const sk = await import('./sky.js'); await sk.Sky.of(this); if (!await quiet()) return; await this.raid.load(); if (!await quiet()) return; await this.suit.ahead(ids); for (const id of ids) { if (!await quiet()) return; await this.card.pics.ahead(id, M[id].info.moves); } if (this.xr) await this.round.ready(); this.warmed = 'done';
-    } catch (e) { console.warn('hero, ahead', e); } }
-  async wear(id) {
-    if (!WHO[id] || this.dead) return false; if (this.on === id || this.busy === id) return true; if (this.g.modeId !== 'roam' || this.calm) return false; const mine = this.busy = id, T = this.took = [], t0 = performance.now(), lap = (n) => T.push(n + ' ' + Math.round(performance.now() - t0));      // (how long each bit of it took: for looking at)
-    try {
-      const [m] = await Promise.all([FILES[id](), this.base()]); const gone = () => this.dead || this.busy !== mine; if (gone()) return false;
-      lap('effects'); const h = new m.default(this); await Promise.all([this.sorted(gone).then(() => lap('solid')), this.suit.load(id).then(() => lap('suit')), h.load().then(() => lap('moves')), this.card.pics.ahead(id, m.default.info.moves).then(() => lap('pictures')), this.raid.soon(5000).then(() => lap('bad guys'))]); if (gone()) return false;      // (all at once: each has its turn a picture at a time)
-      if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; this.body.off(); return false; }
-      this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); if (this.cars) this.cars.on(); h.on(); this.lines.on(id); this.flash(id); this.say('on'); this.busy = null; this.raid.start(); this.card.turned(); this.screen.turned(); return true;
-    } catch (e) { console.warn('hero ' + id, e); return false; } finally { if (this.busy === mine) this.busy = null; } }
+      await lap('shaders', () => this.shaders(2)); await lap('effects', () => this.base()); this.suits.fetched(offered()); for (const id of offered()) await lap(id, () => this.kit(id).all);
+      await lap('sky', async () => (await import('./sky.js')).Sky.of(this)); await lap('bad guys', () => this.raid.load()); await lap('solid', () => this.sorted()); if (this.xr) await lap('board', () => this.round.ready()); this.warmed = 'done';
+    } catch (e) { if (e !== GONE) console.warn('hero, ahead', e); } }
+
+  // INTO ONE OF THEM, in the very picture he's pressed it: the light, the noise, the suit and what he can do. (Pressed before it's all been got ready? The noise and the great jumps at once, and the rest the moment each bit's there: he's never kept waiting for the lot)
+  wear(id) {
+    if (!WHO[id] || this.dead || this.calm || this.g.modeId !== 'roam') return Promise.resolve(false); if (this.on === id) return Promise.resolve(true); const K = this.kit(id), all = K.all.then(() => this.on === id); if (this.next === id) return all; this.took = []; this.at = performance.now(); this.next = id; this.noise('change', null, 0.8); for (const h of this.hands) this.buzz(h, 0.5, 60);
+    if (this.set) this.into(id); else { this.body.on(); this.turned(); this.base().then(() => { if (this.next === id && !this.dead) this.into(id); }, () => {}); } if (!K.done) { K.all.then(() => { if (this.on === id) this.sorted(); }); } return all; }
+  into(id) { if (this.on) this.off(true); this.flow.clear(); this.next = null; this.on = id; this.whole = false; this.lits.clear(); this.waits.clear(); this.body.on(); this.flash(id); if (this.suit.few && !this.suit.have.has(id)) this.suit.load(id).catch(e => console.warn('hero suit', e)); this.put(); this.steps = [() => { this.smash.on(); if (this.cars) this.cars.on(); this.lines.on(id); this.say('on'); }, () => this.raid.start(), () => this.turned()]; }
+  // (whatever's there by now that he hasn't got on)
+  put() {
+    const id = this.on, K = this.kits.get(id), lap = (n) => { if (this.took.length < 9) this.took.push(n + ' ' + Math.round(performance.now() - this.at)); }; if (!K) return;
+    if (this.suit.id !== id && this.suit.have.has(id)) { this.suit.on(id); lap('suit'); } if (!this.info && K.info) { this.info = K.info; if (!this.steps.length) this.turned(); } if (!this.who && K.h) { this.who = K.h; back(K.new); this.guard(K.h, 'on'); lap('moves'); } this.whole = !!this.who && this.suit.id === id; }
+  turned() { this.card.turned(); this.screen.turned(); }
   // (quick: into another one, not back to his jumper)
   off(quick = false) {
-    const id = this.on; if (!quick) this.busy = null; if (!id) return; if (!quick) this.say('off'); const last = quick || this.dead || !this.fx ? null : id; this.on = null; const h = this.who; this.who = this.info = null;
-    for (const [n, f] of [['hero', () => h.off()], ['cars', () => this.cars && this.cars.off()], ['smash', () => this.smash.off()], ['folk', () => this.folk && this.folk.off()], ['suit', () => this.suit.off()], ['lines', () => this.lines.off(id)], ['fx', () => this.fx.clear()], ['body', () => this.body.off(quick)]]) try { f(); } catch (e) { console.warn('hero off ' + n, e); }
-    if (last) this.flash(last, 0.5); for (const q of this.hands) q.mine.trigger = q.mine.grip = false; if (!quick) { this.guard(this.raid, 'stop', this.dead || this.calm || this.g.modeId !== 'roam'); this.guard(this.round, 'clear'); } this.card.turned(); this.screen.turned(); }
+    const id = this.on; if (!quick && this.next) { this.next = null; if (!id) { this.body.off(); this.turned(); } } if (!id) return; if (!quick) this.say('off'); const last = quick || this.dead || !this.fx ? null : id; this.on = null; this.steps.length = 0; const h = this.who; this.who = this.info = null;
+    for (const [n, f] of [['hero', () => h && h.off()], ['cars', () => this.cars && this.cars.off()], ['smash', () => this.smash.off()], ['folk', () => this.folk && this.folk.off()], ['suit', () => this.suit.off(quick)], ['lines', () => this.lines.off(id)], ['fx', () => this.fx.clear()], ['body', () => this.body.off(quick)]]) try { f(); } catch (e) { console.warn('hero off ' + n, e); }
+    if (last) { this.flash(last, 0.5); this.noise('change', null, 0.4); } for (const q of this.hands) q.mine.trigger = q.mine.grip = false; if (!quick) { this.guard(this.raid, 'stop', this.dead || this.calm || this.g.modeId !== 'roam'); this.guard(this.round, 'clear'); this.steps.push(() => this.turned()); } }
 
   // a flash of light and a gust in his own colour. (All below your eyes and round about you: it never whites out what you're looking at. k: how much of it)
   flash(id, k = 1) {
     const F = this.fx, W = WHO[id], p = this.g.player.head, f = this.body.floor(p.x, p.z), a = W.trim, b = W.row || W.colours[0], P = _a.set(p.x, f + 0.06, p.z); if (!F || !F.m) return;
     F.ring(P, null, 2.6 * k, a, 0.55, 0.5); F.ring(P.setY(f + 0.75), null, 1.7 * k, b, 0.42, 0.6); P.setY(Math.min(p.y - 0.55, f + 1)); F.glow(P, 1.3 * k, b, 0.42); for (const h of this.hands) if (h.here && h.seen) F.glow(h.palm, 0.34 * k, a, 0.5);
-    for (let i = 0; i < 10; i++) { const q = i * 0.628; F.gust(_b.set(p.x + Math.cos(q) * 0.5, f + 0.5, p.z + Math.sin(q) * 0.5), _c.set(Math.cos(q), 0.45, Math.sin(q)).multiplyScalar(0.5 * k), 3, i & 1 ? a : b); } this.noise('change', null, 0.8 * k); }
+    for (let i = 0; i < 10; i++) { const q = i * 0.628; F.gust(_b.set(p.x + Math.cos(q) * 0.5, f + 0.5, p.z + Math.sin(q) * 0.5), _c.set(Math.cos(q), 0.45, Math.sin(q)).multiplyScalar(0.5 * k), 3, i & 1 ? a : b); } }
 
   // ---------------------------------------------------------------- each picture. move: before the player's own (player.js), so your hands and what's in them are where you've got to; update: after it
-  move(dt) { if (this.on) this.body.move(dt); }
+  move(dt) { if (this.on || this.next) this.body.move(dt); if (this.on) this.flow.update(dt); }
   update(dt) {
-    this.t += dt; if (!this.warmed && this.t > 1.5 && this.still && this.g.modeId === 'roam' && !this.calm) { this.warmed = 'going'; this.warm(); } if (this.on && (this.calm || this.g.modeId !== 'roam')) { const D = this.o.driving, w = this.g.player.scale < 0.5 ? "You're too small for the suit: it's off" : D && D.driving ? "You can't drive in the suit: it's off" : "The suit's off for now"; this.off(); if (this.o.hud && this.o.hud.toast) this.o.hud.fight(w, 3); } this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); if (!this.on) { this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); } this.guard(this.round, 'update', dt); this.guard(this.raid, 'update', dt); this.guard(this.theme, 'update', dt); this.guard(this.radio, 'update', dt); if (!this.on) return;
+    this.t += dt; if (!this.warmed && (this.t > SOON ? this.still : this.choosing) && this.g.modeId === 'roam' && !this.calm) { this.warmed = 'going'; this.warm(); } if (this.steps.length) try { this.steps.shift()(); } catch (e) { console.warn('hero on', e); } if (this.on && !this.whole) this.put(); if (this.next && !this.on && (this.calm || this.g.modeId !== 'roam')) this.off(); if (this.on && (this.calm || this.g.modeId !== 'roam')) { const D = this.o.driving, w = this.g.player.scale < 0.5 ? "You're too small for the suit: it's off" : D && D.driving ? "You can't drive in the suit: it's off" : "The suit's off for now"; this.off(); if (this.o.hud && this.o.hud.toast) this.o.hud.fight(w, 3); } this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); if (!this.on) { this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); } this.guard(this.round, 'update', dt); this.guard(this.raid, 'update', dt); this.guard(this.theme, 'update', dt); this.guard(this.radio, 'update', dt); if (!this.on) { const F = this.fx; if (F && (F.m.visible || F.n.visible)) F.update(dt); return; }
     this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); this.reach(dt); this.guard(this.who, 'update', dt); this.guard(this.round, 'still'); this.guard(this.smash, 'update', dt); this.guard(this.cars, 'update', dt); this.guard(this.folk, 'update', dt); this.guard(this.suit, 'update', dt); this.guard(this, 'shade', dt); this.guard(this.lines, 'update', dt); this.fx.update(dt); }
+  // (he's pressed, and it isn't all there yet: whoever's getting it ready has more of each picture. main.js)
+  get hurry() { return !!this.next || (!!this.on && !this.whole); }
+  // (he's looking at the menu, on his wrist or on the screen)
+  get choosing() { const w = this.g.wrist; return this.trunk.k > 0 || (this.xr ? !!(w && w.open) : !!this.screen.menu); }
   // (his own bare hands, out in full sun: they bleached nearly white held up in front of the sky. They keep their colour: eased down outdoors, and back again in the house)
   shade(dt) { const S = this.suit && this.suit.S; if (!S || !S.skins || !S.skins.size) return; const R = this.g.room, e = this.eye, out = R.indoors && R.indoors(e.x, e.z) && e.y < 3.2 ? 0 : 1; this.sun = this.sun == null ? out : this.sun + (out - this.sun) * Math.min(1, dt * 2.5); for (const m of S.skins.values()) { let c = this.tones.get(m); if (!c) this.tones.set(m, c = m.color.clone()); m.color.copy(c).multiplyScalar(1 - (S.J.bare && S.J.bare.skin ? 0.1 : 0.38) * this.sun); } }
   // (one that goes wrong says so once, and never stops the game)
@@ -166,13 +185,13 @@ export class Hero {
   isLit(id) { return (this.lits.get(id) || 0) > this.t; }
   wait(id, k) { this.waits.set(id, k); }
   say(m, o) { this.guard(this.radio, 'hear', m, o); if (this.lines) this.guard(this.lines, 'say', m, o); }
-  hum(kind) { return this.noises ? this.noises.hum(kind) : { set() {}, stop() {} }; }
-  noise(id, pos = null, k = 1) { if (this.noises) try { this.noises.noise(id, pos, k); } catch (e) { /* no sound: never mind */ } }
+  hum(kind) { return noises.hum(kind); }
+  noise(id, pos = null, k = 1) { try { noises.noise(id, pos, k); } catch (e) { /* no sound: never mind */ } }
 
-  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; R.initTexture(t); await picture(); if (this.dead) return; } }
+  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!PHONE || !bigPic(R, t) || !await picInStrips(R, t, picture, () => 2)) R.initTexture(t); await picture(); if (this.dead) return; } }      // (a phone: the army's pictures are 17 MB each, and all at once that was a stop. A strip a picture)
   // a new game, out of the headset: he's himself again
   clear() { this.off(); this.theme.stop(0.4); this.raid.clear(); this.round.clear(); }
-  dispose() { this.off(); this.dead = true; this.theme.dispose(); this.body.off(); this.body.done(); this.round.dispose(); this.radio.dispose(); this.raid.dispose(); this.card.dispose(); this.screen.dispose(); this.trunk.dispose(); for (const it of [this.cars, this.smash, this.suit, this.lines, this.folk, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.folk = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }
+  dispose() { this.off(); this.dead = true; this.theme.dispose(); for (const K of this.kits.values()) if (K.h && K.h.dispose) try { K.h.dispose(); } catch (e) { console.warn('hero dispose', e); } this.kits.clear(); this.steps.length = 0; this.body.off(); this.body.done(); this.round.dispose(); this.radio.dispose(); this.raid.dispose(); this.card.dispose(); this.screen.dispose(); this.trunk.dispose(); for (const it of [this.cars, this.smash, this.suit, this.lines, this.folk, this.fx]) if (it && it.dispose) try { it.dispose(); } catch (e) { console.warn('hero dispose', e); } this.smash = this.suit = this.lines = this.folk = this.fx = null; if (this.g.player.claim === this.claim) this.g.player.claim = this.wasClaim; }
 }
 export { UP };
 export const offered = () => ORDER.filter(id => WHO[id].ready);
