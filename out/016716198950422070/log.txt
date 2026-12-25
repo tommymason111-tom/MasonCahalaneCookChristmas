@@ -1,3 +1,0 @@
-pl_wa_s 38s views v1 car kitchen kitchen2 lounge door garden ready 30856
-pl_wa_s 71s views v2 car kitchen kitchen2 lounge door garden ready 19330
-pl_wa_s 71s no errors
