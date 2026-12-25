@@ -18,6 +18,7 @@ import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
 import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
+import * as round from './roundroom.js'; import { thinned, through } from './thin.js';      // (what the light comes through)
 import { sharper, unzip } from './sharper.js';
 import * as spruce from './streetfir.js'; import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 
@@ -29,13 +30,14 @@ const SETS = new Map(), T = new Map(), MADE = new Map();      // (a file's name 
 // The normal picture has the bumps in its red and green, and how shiny it is in its blue: up to 0.45 plain (bread .. glaze), over 0.55 metal
 // (foil, chrome). What a shiny thing shows is a room: pale ceiling, darker floor, two windows and a warm lamp, softer the duller it is,
 // and as bright as the light that's really falling on it there.
-const ROOM = `
+const ROOM = round.SEE + `
   float thBox( vec3 r, vec3 d, vec2 h, float b ) { vec3 t = normalize( vec3( d.z, 0.0, - d.x ) ), u = cross( d, t ); float k = dot( r, d ); vec2 p = abs( vec2( dot( r, t ), dot( r, u ) ) ) / max( k, 0.05 );
     vec2 e = smoothstep( h + b, max( h - b, vec2( 0.0 ) ), p ); return k > 0.0 ? e.x * e.y : 0.0; }
-  vec3 thRoom( vec3 r, float g ) { float b = mix( 0.85, 0.035, g ), soft = 1.0 / ( 1.0 + b * 7.0 ); vec3 c = mix( vec3( 0.33, 0.27, 0.22 ), vec3( 1.0, 0.97, 0.92 ), smoothstep( - 0.12 - b, 0.3 + b, r.y ) );
+  vec3 thRoom( vec3 thP, vec3 r, float g ) { vec3 thC = vec3( 0.0 ); float thI = rrIn( thP ); if ( thI > 0.0 ) { thC = rrSee( thP, r, 5.5 * ( 1.0 - g ) ); if ( thI >= 1.0 ) return thC; }      // (the room it's in: roundroom.js. Until that's here, a made-up one)
+    float b = mix( 0.85, 0.035, g ), soft = 1.0 / ( 1.0 + b * 7.0 ); vec3 c = mix( vec3( 0.33, 0.27, 0.22 ), vec3( 1.0, 0.97, 0.92 ), smoothstep( - 0.12 - b, 0.3 + b, r.y ) );
     c *= 1.0 - 0.3 * exp( - r.y * r.y / ( 0.03 + b * b ) );
     c += vec3( 0.93, 1.0, 1.1 ) * ( 7.0 * soft ) * ( thBox( r, normalize( vec3( 0.62, 0.32, 0.72 ) ), vec2( 0.26, 0.36 ), b * 0.6 + 0.02 ) + 0.8 * thBox( r, normalize( vec3( - 0.78, 0.3, - 0.5 ) ), vec2( 0.22, 0.34 ), b * 0.6 + 0.02 ) );
-    c += vec3( 1.15, 0.92, 0.64 ) * ( 6.0 * soft ) * smoothstep( 0.965 - b * 0.55, 0.985 + b * 0.02, dot( r, normalize( vec3( - 0.25, 0.94, 0.2 ) ) ) ); return c; }`;
+    c += vec3( 1.15, 0.92, 0.64 ) * ( 6.0 * soft ) * smoothstep( 0.965 - b * 0.55, 0.985 + b * 0.02, dot( r, normalize( vec3( - 0.25, 0.94, 0.2 ) ) ) ); return mix( c, thC, thI ); }`;
 // (out of doors: the road below, a pale sky brightest just over the rooftops, the sun behind thin cloud. No windows: they showed as patches on the paint)
 const SKY = `
   vec3 thSky( vec3 r, float g ) { float b = mix( 0.7, 0.05, g ), y = r.y; vec3 c = mix( vec3( 0.15, 0.15, 0.155 ), mix( vec3( 1.9, 1.95, 2.0 ), vec3( 0.95, 1.12, 1.42 ), smoothstep( 0.05, 0.75, y ) ), smoothstep( - 0.05 - b, 0.12 + b, y ) );
@@ -49,26 +51,30 @@ const SMOOTH = 'vec3 thS = normalize( mix( nonPerturbedNormal, normal, thN.z > 0
 const GREY = THREE.ShaderChunk.lights_pars_begin.replace('vec3 irradiance = mix( hemiLight.groundColor,', 'vec3 irradiance = mix( vec3( dot( hemiLight.groundColor, vec3( 0.3, 0.5, 0.2 ) ) ),');
 function solid(map, nrm, car = false, dyed = false, cabin = false, corners = false) {
   const m = new THREE.MeshLambertMaterial({ map, normalMap: nrm, side: THREE.DoubleSide, vertexColors: corners }); m.name = 'things';      // (corners: what it's dyed, and the soft dark in its creases, are in its corners: tools/things/soft.py)
-  m.onBeforeCompile = (sh) => { if (car) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', GREY).replace('#include <map_fragment>', '#include <map_fragment>\n  if ( ! gl_FrontFacing ) diffuseColor.rgb = vec3( 0.012 );');      // (the inner side of its bodywork: black, not paint)
+  m.onBeforeCompile = (sh) => { if (!car) round.give(sh); if (car) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', GREY).replace('#include <map_fragment>', '#include <map_fragment>\n  if ( ! gl_FrontFacing ) diffuseColor.rgb = vec3( 0.012 );');      // (the inner side of its bodywork: black, not paint)
     if (dyed) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= mix( vColor, vec3( 1.0 ), smoothstep( 0.46, 0.7, texture2D( normalMap, vNormalMapUv ).z ) );');      // (one car in many colours: its paint takes the colour, not its glass, lamps, plates and wheels. Its chrome's edges are soft: cut off sharp they were like a saw's from close to)
     if (cabin) { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float day; varying float vDay;').replace('#include <uv_vertex>', '#include <uv_vertex>\n  vDay = day;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vDay;').replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse = mix( reflectedLight.indirectDiffuse, diffuseColor.rgb * dot( reflectedLight.indirectDiffuse / max( diffuseColor.rgb, vec3( 0.004 ) ), vec3( 0.3, 0.5, 0.2 ) ), 0.65 ) * vDay * 1.7; reflectedLight.directDiffuse *= vDay * 0.12;'); }      // (under a roof: what daylight comes in at the windows, less blue than the open sky for being bounced about, and hardly any sun)
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : ROOM))
+    if (!car) sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vThin;').replace('#include <uv_vertex>', '#include <uv_vertex>\n  vThin = step( 1.5, uv.y ); vMapUv.y -= 2.0 * vThin; vNormalMapUv.y -= 2.0 * vThin;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : 'varying float vThin;\n' + ROOM))
     .replace('#include <normal_fragment_maps>', 'vec3 thN = texture2D( normalMap, vNormalMapUv ).xyz, mapN = vec3( thN.xy * 2.0 - 1.0, 0.0 ); mapN.z = sqrt( max( 0.0, 1.0 - dot( mapN.xy, mapN.xy ) ) ); normal = normalize( tbn * mapN );')
-    .replace('#include <envmap_fragment>', (car ? SMOOTH : '') + (car ? LIT.replaceAll('normal,', 'thS,') : LIT) + `
-  float thM = ${dyed ? 'smoothstep( 0.46, 0.7, thN.z )' : 'step( 0.5, thN.z )'}, thG = saturate( ( thN.z - 0.55 * thM ) / 0.45 ); vec3 thE = ${car ? 'thSky' : 'thRoom'}( thR, thG ) * thLit;
-  outgoingLight = mix( outgoingLight * ( 1.0 - 0.3 * thF * thG ) + thE * ( ${car ? '0.055' : '0.045'} + 0.6 * thF * thG ) * thG * thG, diffuseColor.rgb * thE * 1.12 + thE * 0.35 * thF, thM );`); };
+    .replace('#include <envmap_fragment>', `
+  float thM = ${dyed ? 'smoothstep( 0.46, 0.7, thN.z )' : 'step( 0.5, thN.z )'}, thG = saturate( ( thN.z - 0.55 * thM ) / 0.45 );
+  // (something dull, cloth or bread or a plant, shows less than one part in two hundred of the room, so that's not worked out for it)
+  if ( thM > 0.0 || thG > 0.2 ) {` + (car ? SMOOTH : '') + (car ? LIT.replaceAll('normal,', 'thS,') : LIT) + `
+  vec3 thE = ${car ? 'thSky( ' : 'thRoom( rrAt(), '}thR, thG ) * thLit;
+  outgoingLight = mix( outgoingLight * ( 1.0 - 0.3 * thF * thG ) + thE * ( ${car ? '0.055' : '0.045'} + 0.6 * thF * thG ) * thG * thG, diffuseColor.rgb * thE * 1.12 + thE * 0.35 * thF, thM ); }` + (car ? '' : through('( thM > 0.5 ? 0.0 : vThin )', 0.45))); };
   if (car) m.shadowSide = THREE.BackSide;      // (no ripples of its own shadow on its smooth sides)
   m.customProgramCacheKey = () => cabin ? 'thing-cabin' : dyed ? 'thing-dyed' : car ? 'thing-car' : 'thing'; return m;
 }
 let CLEAR = null, PANE = null, DARK = null, THEIRS = null;      // (PANE: a car's windows. THEIRS: a neighbour's. DARK: a lot of neighbours', each lot as black as it's told to be: levels/seein.js)
 function clear(car = false, dark = false, theirs = dark) { const had = dark ? DARK : theirs ? THEIRS : car ? PANE : CLEAR; if (had) return had;
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.name = 'things: glass'; if (dark) DARK = m; else if (theirs) THEIRS = m; else if (car) PANE = m; else CLEAR = m;
-  m.onBeforeCompile = (sh) => { if (dark) { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float away; varying float vAway, vDim;').replace('#include <color_vertex>', 'vAway = away; vColor = color; vDim = 0.0;\n#ifdef USE_BATCHING_COLOR\n  vDim = 1.0 - getBatchingColor( getIndirectIndex( gl_DrawID ) ).x; vColor.a = mix( vColor.a, 0.985, vDim );\n#endif');
+  m.onBeforeCompile = (sh) => { if (!car) round.give(sh); if (dark) { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float away; varying float vAway, vDim;').replace('#include <color_vertex>', 'vAway = away; vColor = color; vDim = 0.0;\n#ifdef USE_BATCHING_COLOR\n  vDim = 1.0 - getBatchingColor( getIndirectIndex( gl_DrawID ) ).x; vColor.a = mix( vColor.a, 0.985, vDim );\n#endif');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAway, vDim;').replace('#include <clipping_planes_fragment>', 'if ( ( vAway > 0.5 ) == gl_FrontFacing ) discard;\n#include <clipping_planes_fragment>'); }
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : ROOM))
     .replace('#include <aomap_fragment>', theirs ? 'reflectedLight.directDiffuse *= 0.15;' : '#include <aomap_fragment>')      // (it shows the sky, which is no brighter for the sun being on the glass: with the sun counted in, that side of it was milky)
-    .replace('#include <envmap_fragment>', LIT + ` float thA = diffuseColor.a; vec3 thG = ${car ? 'thSky( thR, 0.96 )' : 'thRoom( thR, 0.96 )'}; float thK = 1.0;\n${car ? '' : 'bool thBent = dot( fwidth( vNormal ), vec3( 1.0 ) ) > 1e-4; if ( ! thBent ) { thG = min( thG, vec3( 1.2 ) ); thK = min( 1.0, 0.5 / max( thLit, 0.01 ) ); }'} thG *= thK * thLit * ${dark ? 'vec3( 1.0 - 0.05 * vDim, 1.0, 1.0 + 0.09 * vDim ) * ( 0.05 + 0.014 * vDim + ( 0.75 - 0.36 * vDim ) * thF )' : '( 0.05 + 0.75 * thF )'}; ${car ? 'outgoingLight = outgoingLight * thA + thG;' : 'if ( thBent ) outgoingLight = outgoingLight * thA + thG; else {\n#ifdef TONE_MAPPING\nfloat thW = pow( thA, 2.2 );\n#else\nfloat thW = thA;\n#endif\noutgoingLight = min( outgoingLight, vec3( 1.0 ) ) * thW + thG * thG; }'} diffuseColor.a = saturate( thA + 0.45 * thF );`); };
+    .replace('#include <envmap_fragment>', LIT + ` float thA = diffuseColor.a; vec3 thG = ${car ? 'thSky( thR, 0.96 )' : 'thRoom( rrAt(), thR, 0.96 )'}; float thK = 1.0;\n${car ? '' : 'bool thBent = dot( fwidth( vNormal ), vec3( 1.0 ) ) > 1e-4; if ( ! thBent ) { thG = min( thG, vec3( 1.2 ) ); thK = min( 1.0, 0.5 / max( thLit, 0.01 ) ); }'} thG *= thK * thLit * ${dark ? 'vec3( 1.0 - 0.05 * vDim, 1.0, 1.0 + 0.09 * vDim ) * ( 0.05 + 0.014 * vDim + ( 0.75 - 0.36 * vDim ) * thF )' : '( 0.05 + 0.75 * thF )'}; ${car ? 'outgoingLight = outgoingLight * thA + thG;' : 'if ( thBent ) outgoingLight = outgoingLight * thA + thG; else {\n#ifdef TONE_MAPPING\nfloat thW = pow( thA, 2.2 );\n#else\nfloat thW = thA;\n#endif\noutgoingLight = min( outgoingLight, vec3( 1.0 ) ) * thW + thG * thG; }'} diffuseColor.a = saturate( thA + 0.45 * thF );`); };
       // (thBent: a wine glass catches the windows as bright glints. A flat sheet, a shower screen, caught one all over at once, and the lamp by it lit it like a white wall. And squared, because what a sheet adds is added to a picture that's already been made ready for the screen, where a faint 0.06 comes out as 0.28: everything behind was washed out. Frosted bands on a sheet keep their own white, by how thick the frosting is)
   m.customProgramCacheKey = () => dark ? 'thing-pane-dark' : theirs ? 'thing-pane-theirs' : car ? 'thing-pane' : 'thing-glass'; return m; }
 export const panes = (dark = true) => clear(true, dark, true);
@@ -133,7 +139,7 @@ export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); retu
 const _m = new THREE.Matrix4(), _e = new THREE.Euler(), _b = new THREE.Box3(), _c = new THREE.Vector3();
 export function parts(id, how = null) {
   const t = T.get(id); if (!t) return null; const key = id + (how ? JSON.stringify(how) : ''), had = MADE.get(key); if (had) return had.list;
-  const raw = t.raw || (t.raw = [[shape(t.F, t.r.s), t.set.mat], ...(t.r.g ? [[shape(t.F, t.r.g), clear(t.set.car)]] : [])]); let list = raw;
+  const raw = t.raw || (t.raw = [[thinned(id, shape(t.F, t.r.s)), t.set.mat], ...(t.r.g ? [[shape(t.F, t.r.g), clear(t.set.car)]] : [])]); let list = raw;
   if (how) { list = raw.map(([g, m]) => [g.clone(), m]); const go = () => { for (const [g] of list) g.applyMatrix4(_m); };
     if (how.k) { _m.makeScale(how.k, how.k, how.k); go(); } if (how.turn) { _m.makeRotationFromEuler(_e.set(...how.turn)); go(); }
     if (how.mid) { _b.makeEmpty(); for (const [g] of list) { g.computeBoundingBox(); _b.union(g.boundingBox); } _b.getCenter(_c); _m.makeTranslation(-_c.x, -_c.y, -_c.z); go(); }
