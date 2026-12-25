@@ -1,0 +1,18 @@
+os0 44s OV deck draws 155 tris 698209 over 0 top 0 calls 152 1 0 0 0 0 0 0 0 0 0 0 0
+os0 52s OV front draws 325 tris 925395 over 0 top 0 calls 314 1 0 0 0 0 0 0 0 0 0 0 0
+os0 56s OV frontnear draws 333 tris 925787 over 0 top 0 calls 322 1 0 0 0 0 0 0 0 0 0 0 0
+os0 57s OV drive draws 183 tris 510725 over 0 top 0 calls 177 1 0 0 0 0 0 0 0 0 0 0 0
+os0 59s OV hedgenear draws 117 tris 309583 over 0 top 0 calls 117 1 0 0 0 0 0 0 0 0 0 0 0
+os0 61s OV lawn draws 202 tris 629628 over 0 top 0 calls 196 1 0 0 0 0 0 0 0 0 0 0 0
+os0 62s OV laurelnear draws 123 tris 318832 over 0 top 0 calls 123 1 0 0 0 0 0 0 0 0 0 0 0
+os0 63s OV corner draws 115 tris 264506 over 0 top 0 calls 115 1 0 0 0 0 0 0 0 0 0 0 0
+os0 66s OV palm draws 164 tris 471318 over 0 top 0 calls 160 1 0 0 0 0 0 0 0 0 0 0 0
+os0 69s OV green draws 364 tris 1020256 over 0 top 0 calls 353 1 0 0 0 0 0 0 0 0 0 0 0
+os0 72s OV planter draws 319 tris 802906 over 0 top 0 calls 308 1 0 0 0 0 0 0 0 0 0 0 0
+os0 73s OV road draws 114 tris 311247 over 0 top 0 calls 114 1 0 0 0 0 0 0 0 0 0 0 0
+os0 75s OV lawnfeet draws 182 tris 691841 over 0 top 0 calls 179 1 0 0 0 0 0 0 0 0 0 0 0
+os0 78s OV lounge draws 291 tris 785324 over 0 top 0 calls 280 1 0 0 0 0 0 0 0 0 0 0 0
+os0 81s OV path draws 337 tris 1030051 over 0 top 0 calls 327 1 0 0 0 0 0 0 0 0 0 0 0
+os0 82s OV posy draws 105 tris 255892 over 0 top 0 calls 105 1 0 0 0 0 0 0 0 0 0 0 0
+os0 82s PROBLEMS 8 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
