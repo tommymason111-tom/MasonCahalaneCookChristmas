@@ -1,0 +1,7 @@
+cap9 40s ready {"a":"on mighty powers true broke false","n":20,"ok":true,"grids":["captur:true:51861","ecosport:true:65390","juke:true:63049","bmw:true:55323"],"stage":5,"bad":[]}
+cap9 83s traf {"none":"no traffic here"}
+cap9 83s traf2 {}
+cap9 101s scoot {"T":2.1000000000000023,"grid":true,"at":[17.2,4.6,true],"L":[{"id":"scooter","dose":1.53,"slot":0,"o":true,"C":true,"halves":["17.21,0.38,5.05","17.14,0.22,3.5"],"up":false,"flat":0,"segs":126,"many":["43629+31677"]}],"hit":["scooter",4.07],"top":519,"count":{"cut":1,"up":0,"worst":4.556464523479582},"progs":221}
+cap9 105s scoot2 {"now":[-27.43873199038826,-24.25827753253704,1.2617093951476663],"W":true,"L":[{"id":"scooter","dose":1.53,"slot":0,"o":true,"C":true,"halves":["17.21,0.37,5.03","17.13,0.18,3.33"],"up":false,"flat":0,"segs":126,"many":["43629+31677"]},{"id":"scooter","dose":0,"slot":3,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["scooter",4.07],"top":519,"count":{"cut":1,"up":0,"worst":46.600614286379226},"progs":222}
+cap9 105s back {"L":0,"live":0,"traffic":0,"parked":["captur,,false,true,true","ecosport,,false,true,true","juke,,false,true,true","bmw,,false,true,true","scooter,false,false,true,true","scooter,false,false,true,true","scooter,false,false,true,true","scooter,false,false,true,true","scooter,false,false,true,true"]}
+cap9 105s no errors
