@@ -1,0 +1,4 @@
+Kglove 69s there [ true, [ [ 'left', false, true ], [ 'right', false, true ] ] ]
+Kglove 83s A quick: got in and straight at it {"s1":{"off":0.034,"stuck":true,"lid":0,"gun":false},"ok":true,"ms":6223,"W":{"open":19,"none":0,"first":true},"gun":true} 14s
+Kglove 85s B took with the LEFT {"hold":"pistol","main":"left","left":false,"away":null,"ex":"l:gun r:-","gun":false} 2s
+Kglove 86s C left fires it {"byRight":0,"byLeft":1,"st":{"hold":"pistol","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"gap":0} 2s
