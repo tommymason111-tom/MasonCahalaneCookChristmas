@@ -82,7 +82,7 @@ export class Look {
   // the near ones: seein.js's own shapes, drawn again somewhere else. (Its lists of what's where are the same lists, so whatever it's fetched is there for these)
   join() {
     const S = this.see, G = S && S.G; if (!G || !S.built || this.joining) return; this.joining = true; const N = this.N = {}; for (const k of ['out', 'inn', 'glass']) { const from = G[k], b = this.batch(new THREE.BatchedMesh(MOST, 3, 3, k === 'out' ? this.paint : from.material), k, from.renderOrder); b.geometry.dispose(); b.geometry = from.geometry; b._geometryInfo = from._geometryInfo; b._geometryInitialized = true; for (let i = 0; i < MOST; i++) { b.addInstance(0); b.setVisibleAt(i, false); if (k !== 'inn') b.setColorAt(i, _c.setRGB(1, 1, 1)); } b.receiveShadow = k !== 'glass'; N[k] = b; }
-    const W = new THREE.Group(); W.add(N.out, N.inn, N.glass); early(W, [], () => !this.dead).then(() => { if (this.dead) return; for (const k in N) this.g.scene.add(N[k]); this.G = N; }).catch(e => console.warn('traffic', e)); }
+    const W = new THREE.Group(); W.add(N.out, N.inn, N.glass); early(W, [], () => !this.dead).then(() => { if (this.dead) return; for (const k in N) this.g.scene.add(N[k]); this.G = N; this.slot.fill(null); }).catch(e => console.warn('traffic', e)); }      // (slot: so the ones already out get their own colours on these too)
   kindOf(n) { const S = this.see, Q = S && S.kinds.get(n); return this.G && Q && Q.ids ? Q.ids : null; }
 
   // ---------------------------------------------------------------- each picture
