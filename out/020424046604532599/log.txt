@@ -1,2 +1,4 @@
 Pask3p 15s in
 Pask3p 17s SAYS sharper: strips could not be checked
+Pask3p 61s asked for [[16,"/assets/park/builds.tex?v=5b60db46"],[16,"/assets/park/builds.sheet.tex?v=5a1640ce"]] 12
+Pask3p 61s PROBLEMS 1 warning sharper: strips could not be checked
