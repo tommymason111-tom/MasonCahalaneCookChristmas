@@ -1,0 +1,8 @@
+ft_15 25s console sharper: strips could not be checked
+ft_15 46s up {"state":"here","ms":23326,"worst":23.9,"over40":0,"head":1.62}
+ft_15 47s espressomartini 0 glass | Get a cocktail glass | took
+ft_15 47s espressomartini 0 glass | Stand it on the black mat | stood
+ft_15 48s espressomartini 1 ice | Lift the lid off the ice | opened
+ft_15 48s espressomartini 1 ice | Pick up the ice scoop | took
+ft_15 49s espressomartini 1 ice | Push the scoop into the ice | scooped 7
+ft_15 50s espressomartini 1 ice | Tip it into the shaker | tipped 3,3
