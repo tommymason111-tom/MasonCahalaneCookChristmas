@@ -1,0 +1,6 @@
+nav_t 10s 1 places: Nan's house 5,13; 4 roads; the widest car 1.90 x 5.09 m; cars at captur 5.0,3.5 ecosport -4.0,10.0 juke 10.3,10.0 bmw -9.4,10.0
+nav_t 10s ok LINES to Nan's house: 24 drawn, 401 spots on them looked at, none crosses anything
+nav_t 10s ok DOOR at Nan's house: 0.9 m clear on your side all along the last nine metres (62 spots)
+nav_t 11s ok DRIVE to Nan's house from -80,12: 85 m in 7 s, longest stood still 0.1 s, stopped at 7.0,13.5
+nav_t 13s ok DRIVE to Nan's house from 75,12 keeping left: 70 m in 7 s, longest stood still 0.1 s, stopped at 4.4,13.2
+nav_t 13s ok DRIVE to Nan's house from -47,13: 52 m in 5 s, longest stood still 0.1 s, stopped at 7.8,13.5
