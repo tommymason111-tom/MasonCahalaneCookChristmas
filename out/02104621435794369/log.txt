@@ -1,0 +1,17 @@
+hrbtn1 9s SAYS sharper: strips could not be checked
+hrbtn1 11s SAYS sharper: strips could not be checked
+hrbtn1 20s snow snow
+hrbtn1 20s snow up {"size":[430,739],"bad":[],"all":"hud-pause:370,10,418,58 stick:24,581,154,711 btn-sprint:36,495,136,539 btn-sit:306,431,406,475 btn-jump:232,555,296,619 hero-go:299,74,416,118 VANISH:302,605,410,713 SWAP:208,631,290,713 HAT:320,509,402,591"}
+hrbtn1 21s snow side {"size":[844,390],"bad":[],"all":"hud-pause:784,10,832,58 stick:24,232,154,362 btn-sprint:166,318,266,362 btn-sit:488,320,588,364 btn-jump:646,206,710,270 hero-go:713,74,830,118 VANISH:716,256,824,364 SWAP:622,282,704,364 HAT:734,160,816,242"}
+hrbtn1 22s mighty mighty
+hrbtn1 22s mighty up {"size":[390,844],"bad":[],"all":"hud-pause:330,10,378,58 stick:12,686,142,816 btn-sprint:26,600,126,644 btn-sit:266,536,366,580 btn-jump:192,660,256,724 btn-trick:132,600,258,644 hero-go:259,74,376,118 FLY:262,710,370,818 LASER EYES:168,736,250,818 CLAP:280,614,362,696"}
+hrbtn1 23s mighty side {"size":[844,390],"bad":[],"all":"hud-pause:784,10,832,58 stick:24,232,154,362 btn-sprint:166,318,266,362 btn-sit:488,320,588,364 btn-jump:646,206,710,270 btn-trick:166,266,292,310 hero-go:713,74,830,118 FLY:716,256,824,364 LASER EYES:622,282,704,364 CLAP:734,160,816,242"}
+hrbtn1 24s tinsel tinsel
+hrbtn1 24s tinsel up {"size":[390,844],"bad":[],"all":"hud-pause:330,10,378,58 stick:12,686,142,816 btn-sprint:26,600,126,644 btn-sit:266,536,366,580 btn-jump:192,660,256,724 btn-trick:132,600,258,644 hero-go:259,74,376,118 SWING:262,710,370,818 ZIP:168,736,250,818 TIE UP:280,614,362,696"}
+hrbtn1 25s tinsel side {"size":[844,390],"bad":[],"all":"hud-pause:784,10,832,58 stick:24,232,154,362 btn-sprint:166,318,266,362 btn-sit:488,320,588,364 btn-jump:646,206,710,270 btn-trick:166,266,292,310 hero-go:713,74,830,118 SWING:716,256,824,364 ZIP:622,282,704,364 TIE UP:734,160,816,242"}
+hrbtn1 26s sunny sunny
+hrbtn1 26s sunny up {"size":[390,844],"bad":[],"all":"hud-pause:330,10,378,58 stick:12,686,142,816 btn-sprint:26,600,126,644 btn-sit:266,536,366,580 btn-jump:192,660,256,724 btn-trick:132,600,258,644 hero-go:259,74,376,118 FLY:262,710,370,818 SUN BALL:168,736,250,818 CHARGE:280,614,362,696"}
+hrbtn1 27s sunny side {"size":[844,390],"bad":[],"all":"hud-pause:784,10,832,58 stick:24,232,154,362 btn-sprint:166,318,266,362 btn-sit:488,320,588,364 btn-jump:646,206,710,270 btn-trick:166,266,292,310 hero-go:713,74,830,118 FLY:716,256,824,364 SUN BALL:622,282,704,364 CHARGE:734,160,816,242"}
+hrbtn1 28s food snow [true,false,null]
+hrbtn1 48s food tinsel [true,false,null]
+hrbtn1 60s PROBLEMS 2 warning sharper: strips could not be checked
