@@ -1,0 +1,2 @@
+crasht 18s {"by":"bmw","in":"bmw","stolen":[false,false,false,false,false],"dream":"none","stealable":"no list","runs":[{"top":7.76,"hit":null,"gap":3.69,"jukeMoved":0},{"top":7.76,"hit":null,"gap":3.69,"jukeMoved":0},{"top":7.76,"hit":null,"gap":3.69,"jukeMoved":0},{"top":7.76,"hit":null,"gap":3.69,"jukeMoved":0}],"said":["greet","That's MY car! Best deal I ever did, that. Mind the leather."],"paulNear":3.39,"vAtOut":0,"braking":false,"out":true,"dreamAfter":"none"}
+crasht 18s PROBLEMS 2 warning sharper: strips could not be checked
