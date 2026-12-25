@@ -228,3 +228,25 @@ fe_b 77s latte 1 pour | Pick up the milk |  hand |
 fe_b 78s latte 1 pour | Tip it over the steel milk jug |  hand | milk 
 fe_b 79s latte 1  | Pour it into the steel milk jug | auto  | milk (waiting)
 fe_b 79s latte 2 steam | Pick up the steel milk jug |  hand |  
+fe_b 81s latte 2 steam | Hold it up to the thin steam pipe |  hand | pot 
+fe_b 81s latte 2  | Hold it up to the steam pipe | auto  | pot (waiting)
+fe_b 83s latte 3 strain |  |  hand |  
+fe_b 83s latte 3 strain | Pick up the steel milk jug |  hand |  
+fe_b 85s latte 3 strain | Pour it into the glass |  hand | pot 
+fe_b 85s latte 3  | Pour it into the glass | auto  | pot (waiting)
+fe_b 86s latte 4 drop | Pick up the spoon |  hand |  
+fe_b 87s latte 4 drop | Dip the spoon in the sugar |  hand | sugarspoon 
+fe_b 88s latte 5 stir | Pick up the spoon |  hand |  
+fe_b 89s latte 5 stir | Put the spoon in the glass |  hand | spoon 
+fe_b 89s latte 5  | Stir it round | auto  | spoon (waiting)
+fe_b 90s latte 6  | There you are: a latte! | auto  |  (waiting)
+fe_b 91s latte EASY {"made":true,"secs":32,"full":0.86,"on":[],"cubes":0,"held":[null,"barDrink_w36"],"worst":14.3}
+fe_b 92s tea 0 glass | Get a cup and saucer |  hand |  
+fe_b 93s tea 0 glass | Stand it on the brown mat |  hand | glass 
+fe_b 93s tea 1 drop | Open the red tea tin |  hand |  
+fe_b 94s tea 1 drop | Pick up a teabag |  hand |  
+fe_b 95s tea 1 drop | Drop it into the cup |  hand | teabag 
+fe_b 95s tea 2 hot | Pick up the cup |  hand |  
+fe_b 97s tea 2 hot | Stand it under the right-hand spout |  hand | glass 
+fe_b 97s tea 2  | Mind, it's hot | auto  |  (waiting)
+fe_b 99s tea 2 hot | Pick up the cup |  hand |  
