@@ -56,7 +56,7 @@ const MODELS_L = (h) => MODELS[h.model].L;
 import { nissan } from './nissan.js';
 import { L, car, metreUV2 } from './sandybay_resort.js';
 import { openPark } from './park.js';
-import { cloudsOn } from './park_mat.js';
+import * as skypic from '../skypic.js';
 import * as F from './sandybay_furn.js';
 import * as RM from './sandybay_rooms.js';
 import * as KR2 from './sandybay_rooms2.js';
@@ -258,28 +258,8 @@ export async function buildSandyBay(scene, sel = {}) {
 
   await step();
   // ======================================================== SKY (a low winter sun), the ground
-  const SUN_DIR = OUT.SUN.clone();
   const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
-  // a big winter sky: a soft gradient (blue overhead, a pale estuary haze at the horizon), the low sun's glow
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
-    uniforms: { uZen: { value: new THREE.Color(0.07, 0.25, 0.8) }, uMid: { value: new THREE.Color(0.13, 0.46, 1.35) }, uHor: { value: new THREE.Color(1.45, 1.68, 2.1) }, uLow: { value: new THREE.Color(1.3, 1.5, 1.85) }, uSun: { value: SUN_DIR.clone() } },
-    vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
-    fragmentShader: `uniform vec3 uZen, uMid, uHor, uLow, uSun; varying vec3 vDir;
-      void main() { vec3 d = normalize(vDir); float h = d.y;
-        vec3 col = h > 0.0 ? mix(mix(uHor, uMid, smoothstep(-0.02, 0.24, h)), uZen, smoothstep(0.12, 0.8, h)) : mix(uHor, uLow, smoothstep(0.0, 0.1, -h));
-        float s = max(dot(d, normalize(uSun)), 0.0); col += vec3(1.0, 0.92, 0.78) * (pow(s, 900.0) * 4.0 + pow(s, 40.0) * 0.25 + pow(s, 6.0) * 0.1);
-        gl_FragColor = vec4(col, 1.0);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-    side: THREE.BackSide, depthWrite: false }));
-  await step();
-  sky.renderOrder = -100; sky.frustumCulled = false;
-  skyRig.add(sky);
-  const noClouds = new THREE.DataTexture(new Uint8Array(4), 1, 1); noClouds.colorSpace = THREE.SRGBColorSpace; noClouds.needsUpdate = true;      // (a clear sky till they're here)
-  const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: noClouds, color: new THREE.Color(2.5, 2.5, 2.55), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
-  clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds); cloudsOn(clouds);
-  clouds.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  gl_Position.z = gl_Position.w * 0.99998;'); };      // (behind everything, however far off: they're see-through, so they're drawn after it)
+  const sky = skypic.dome(OUT.TURN); skyRig.add(sky); await step();      // (one picture, the same one as over Tewkes Road, turned till its sun's where ours is: skypic.js)
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
   // the ground: neat vivid lawn all over her plot (past it, it's the park's own: park.js)
   const groundPiece = (x0, z0, x1, z1) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2); W.geo('lawn', metreUV2(g, 2)); };
@@ -1409,11 +1389,9 @@ export async function buildSandyBay(scene, sel = {}) {
   Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 2, far: 80 }); sun.shadow.camera.updateProjectionMatrix();
   await step();
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
-  scene.traverse(o => { if (o.isMesh && o !== sky && o !== clouds) { const bigFlat = o.userData.bag && /^(lawn|tarmac|paving|slab|turf|sand|pool|coping|carpet|vinyl|tng|marble|rugL|herring|plank|bfloor|rugS)/.test(o.userData.bag); o.castShadow = !o.material.transparent && !o.isInstancedMesh && !bigFlat; o.receiveShadow = true; } });
-  scene.fog = new THREE.Fog(0xe4ebf2, 260, 9000);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
-  { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunGlowTex(), color: 0xfff0d8, transparent: true, depthWrite: false, fog: false }));
-    sp.position.copy(SUN_DIR).multiplyScalar(28); sp.scale.setScalar(9); sp.renderOrder = -97; sp.frustumCulled = false; skyRig.add(sp);
-    room.skyRefs = { sky, sunSprite: sp, clouds }; }
+  scene.traverse(o => { if (o.isMesh && o !== sky) { const bigFlat = o.userData.bag && /^(lawn|tarmac|paving|slab|turf|sand|pool|coping|carpet|vinyl|tng|marble|rugL|herring|plank|bfloor|rugS)/.test(o.userData.bag); o.castShadow = !o.material.transparent && !o.isInstancedMesh && !bigFlat; o.receiveShadow = true; } });
+  scene.fog = new THREE.Fog(skypic.HAZE, 260, 9000);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
+  room.skyRefs = { sky, clouds: sky };
   // raised floors: the home, the L of decking, the decking stairs, the deck's back stairs, the back door's steps
   const inHome = (x, z) => x > HX0 && x < HX1 && z > HZ0 && z < HZ1;
   scene.userData.home = [HX0 - 0.3, HX1 + 0.3, HZ0 - 0.3, HZ1 + 0.3];      // (her walls: from far off, what's behind them is worked out on a chart of just the house: occlude.js)
@@ -1438,7 +1416,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (const d of roomDoors) { if (d.target !== 1 || d.openFor < 1.5) continue; _db.setFromObject(d.group).getCenter(_dc); const cx = _dc.x, cz = _dc.z;      // (where the shut leaf is: its handle point isn't in the room's frame for these)
       if ((X.cast || []).some(c => { const r = c.rag && c.rag.root; return r && !c.down && (r.x - cx) ** 2 + (r.z - cz) ** 2 < 1.0; })) { d.close(); continue; }
       const p = X.player && X.player.rig && X.player.rig.position; if (p && (p.x - cx) ** 2 + (p.z - cz) ** 2 < 0.3) d.close(); } };
-  room.park = bay; room.places = bay.places; room.outer = bay.outer; room.sharpen = (r, o) => bay.sharpen(r, { ...o, indoors: room.indoors });      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
+  room.park = bay; room.places = bay.places; room.outer = bay.outer; room.sharpen = (r, o) => Promise.all([skypic.sharpen(r, o), bay.sharpen(r, { ...o, indoors: room.indoors })]);      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
   room.update = (dt) => { baseUpdate(dt); doorsFor(dt); { const X = globalThis.XM; if (X && X.player && X.player.camera) bay.update(dt, X.player.camera); } const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
   // ---- what the game needs to know
   room.zones = {
@@ -1538,8 +1516,8 @@ function buildMats() {
   const how = {
     sidB: () => lam(TX.sidingTex({ band: 0.9 })), sid: () => M.sidB, sidW: () => lam(TX.sidingTex({ band: 0 })), sidG: () => lam(TX.sidingTex({ band: 0, base: '#c9cccc' })),
     roof: () => L('roof', 1, () => TX.roofTileTex(), D2), slate: () => lam(TX.slateTex(), D2),
-    lawn: () => { const m = L('lawn', 2, () => TX.lawnTex([108, 160, 46]), { stripe: [0.045, 1] }, '#6ca02e'); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
-    turf: () => L('turf', 2, () => TX.lawnTex([108, 164, 46], false), {}, '#6ca42e'), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
+    lawn: () => { const m = L('lawn', 2, () => TX.lawnTex([108, 160, 46]), { stripe: [0.045, 1] }, '#6c8442'); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
+    turf: () => L('turf', 2, () => TX.lawnTex([108, 164, 46], false), {}, '#64843f'), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
     paving: () => L('paving', 1, () => TX.pavingTex()), slab: () => L('pslab', 1.2, () => TX.slabTex()), tarmac: () => lam(TX.tarmacTex()), coping: () => L('pslab', 1.2, () => TX.slabTex([244, 243, 238]), {}, '#ecebe7'),
     render: () => L('render', 2, () => TX.renderTex(), {}, '#f2f2ee'), renderTri: () => M.render, renderN: () => L('render', 2, () => TX.renderTex([214, 219, 224]), {}, '#d6dbe0'),
     brick: () => lam(TX.brickTex()), brickD: () => L('brickd', 0.86, () => TX.brickTex([66, 66, 70])), skirt: () => lam(TX.skirtTex()), pool: () => lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: () => lam(TX.sandTex()), deck: () => L('cdeck', 1, () => TX.deckTex()),
@@ -1571,7 +1549,3 @@ function cardString(k, a, b, axis, d, rnd, n) {
     if (axis === 'x') { k.box(w, h, 0.004, x, y, z + d * 0.004, c, { rot: [0, 0, (rnd() - 0.5) * 0.15] }); k.box(w * 0.5, h * 0.4, 0.003, x, y, z + d * 0.007, [0xffffff, 0xc8102e, 0xd4af37, 0x2a8a4a][i % 4]); }
     else { k.box(0.004, h, w, x + d * 0.004, y, z, c, { rot: [(rnd() - 0.5) * 0.15, 0, 0] }); k.box(0.003, h * 0.4, w * 0.5, x + d * 0.007, y, z, [0xffffff, 0xc8102e, 0xd4af37, 0x2a8a4a][i % 4]); } }
 }
-function sunGlowTex() {
-  return canvasTex(256, 256, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,250,235,1)'); gr.addColorStop(0.12, 'rgba(255,240,210,1)'); gr.addColorStop(0.3, 'rgba(255,220,170,0.45)'); gr.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
-}
-// big skies: broad stratocumulus over the estuary

@@ -5,7 +5,6 @@
 import * as THREE from 'three';
 import { GRID } from '../../levels/park.js';
 import { shade } from '../../levels/outsun.js';
-import { SUN } from '../../levels/outsun.js';
 const { HALF, GR, NG } = GRID, REACH = 6.3, PAD = 17, NEAR = 0.35;      // (REACH: as far off as it's written down; PAD: how many spots each way of it could be affected)
 const off = (T, x, z) => { const dx = x - T.x, dz = z - T.z, a = Math.abs(dx * T.c - dz * T.s) - 0.95, b = Math.abs(dx * T.s + dz * T.c) - 2.15; return Math.hypot(Math.max(0, a), Math.max(0, b)) + Math.min(0, Math.max(a, b)); };
 // how far each spot is from the car alone, done just as the map was (make.py: solid or not every quarter of a metre, then how far from the middles of those), so it can be told what's down to the car. (LEAN: the map's a quarter of a metre
@@ -40,10 +39,6 @@ export class Gaps {
     } }
   // the shade it threw (outsun.js: how high up the shade comes over every spot): down to the ground again, over as far as the sun would have thrown it
   sun(T, back = false) {
-    const U = shade.uniforms, t = U.osField.value, r = this.g.renderer, I = t && t.image; if (!I || !I.data || I.width < 9) return; const A = U.osAt.value, H = U.osHigh.value, cw = 1 / A.z / I.width, cd = 1 / A.w / I.height, step = H.y / 255;
-    if (!back) { const l = Math.hypot(SUN.x, SUN.z), ux = SUN.x / l, uz = SUN.z / l, tip = SUN.y / l, far = 1.42 / tip + 0.6, ex = T.x - ux * far, ez = T.z - uz * far, i0 = Math.max(0, Math.floor((Math.min(T.x, ex) - 2.6 - A.x) / cw)), i1 = Math.min(I.width - 1, Math.ceil((Math.max(T.x, ex) + 2.6 - A.x) / cw)), j0 = Math.max(0, Math.floor((Math.min(T.z, ez) - 2.6 - A.y) / cd)), j1 = Math.min(I.height - 1, Math.ceil((Math.max(T.z, ez) + 2.6 - A.y) / cd)); if (i1 <= i0 || j1 <= j0) return;
-      const w = i1 - i0 + 1, h = j1 - j0 + 1, old = new Uint8Array(w * h), now = new Uint8Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = (j0 + j) * I.width + i0 + i, v = I.data[k], x = A.x + (i0 + i + 0.5) * cw, z = A.y + (j0 + j + 0.5) * cd, y = this.park.ground(x, z); old[j * w + i] = now[j * w + i] = v; let top = -9; for (let s = 0; s < far + 2; s += 0.2) if (off(T, x + ux * s, z + uz * s) < 0.45) { top = 1.42 + (T.y || 0) - Math.max(0, s - 0.3) * tip; break; } if (H.x + v * step <= top + 0.25) now[j * w + i] = Math.round((y - H.x) / step); }
-      T.shade = { i0, j0, w, h, old, now }; }
-    const Q = T.shade; if (!Q) return; const a = back ? Q.old : Q.now; for (let j = 0; j < Q.h; j++) I.data.set(a.subarray(j * Q.w, (j + 1) * Q.w), (Q.j0 + j) * I.width + Q.i0);
-    const p = new THREE.DataTexture(a, Q.w, Q.h, THREE.RedFormat); p.unpackAlignment = 1; try { r.copyTextureToTexture(p, t, null, new THREE.Vector2(Q.i0, Q.j0)); } catch (e) { console.warn('shade', e); } p.dispose(); }
+    if (!back) { const was = [], q = shade.lift({ x: T.x, z: T.z, s: T.s, c: T.c, y: T.y || 0 }, (x, z) => this.park.ground(x, z), was); let r; do r = q.next(); while (!r.done); T.shade = r.value && { box: r.value, was }; }
+    const Q = T.shade; if (!Q) return; const I = shade.uniforms.osField.value.image; for (let i = 0; i < Q.was.length; i += 3) I.data[Q.was[i]] = Q.was[i + (back ? 1 : 2)]; shade.patch(this.g.renderer, Q.box); }
 }
