@@ -1,0 +1,2 @@
+stopiphone 87s {"slow":["23 0 78.4 family 13.4","31 0 78 family 27"],"first":{"n":99,"game":13.1,"draw":7.1,"cars":0.5,"nextDraw":41.1},"early":true,"worst":{"standing":78.4,"off to it":33.2,"round it":18.9,"beside it":15},"most":{"standing":437,"off to it":6001,"round it":845,"beside it":96},"shown":{"shown":4,"whole":1},"n":292}
+stopiphone 87s PROBLEMS 1 warning sharper: strips could not be checked
