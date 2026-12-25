@@ -1,0 +1,5 @@
+// the biggest still shapes near Nan's: what they are
+const fs = require('fs');
+module.exports = async (o) => { const { log } = o, S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad';
+  const pg = await require('./re_kit.js').open({ ...o, url: (q) => o.url(q) }, 'sandybay'); await pg.evaluate(() => FR(60)); const r = await pg.evaluate(() => { const L = []; XM.scene.traverse(o => { const g = o.geometry; if (!o.isMesh || !g || !g.attributes.position) return; const n = (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); if (n < 2500) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; let p = [], q = o; while (q) { if (q.name) p.push(q.name); q = q.parent; } L.push([Math.round(n), p.join('<'), m.type, m.name, JSON.stringify(m.userData).slice(0, 80), JSON.stringify(o.userData, (k, v) => (v && typeof v === 'object' && v.isObject3D ? 'obj' : v)).slice(0, 120), g.type, Object.keys(g.userData).join(), o.isBatchedMesh ? 'B' : '']); }); return L.sort((a, b) => b[0] - a[0]).slice(0, 60); });
+  for (const x of r) log(x.join(' | ')); };
