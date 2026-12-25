@@ -5,3 +5,9 @@ c1.2 72s h x_nwin draws 253 triangles 893024 mid 253,893028 {"walls":630,"near":
 c1.2 72s v x_nwin draws 130 triangles 417707 
 c1.2 87s h x_nwall draws 238 triangles 704028 mid 242,723228 {"walls":630,"near":48,"from":36,"asked":130,"hid":14,"ready":true}
 c1.2 87s v x_nwall draws 121 triangles 291694 
+c1.2 118s h x_brick draws 404 triangles 2392247 mid 404,2392251 {"walls":630,"near":48,"from":36,"asked":251,"hid":55,"ready":true}
+c1.2 118s v x_brick draws 227 triangles 912576 
+c1.2 136s h x_nroof draws 236 triangles 1205091 mid 236,1205095 {"walls":630,"near":48,"from":36,"asked":129,"hid":15,"ready":true}
+c1.2 136s v x_nroof draws 116 triangles 495127 
+c1.2 136s memory {"geometries":505,"textures":380}
+c1.2 136s PROBLEMS 1 warning sharper: strips could not be checked
