@@ -10,9 +10,12 @@
 //
 // NOTHING'S LOST. Nobody's in a parked one. Anybody who was in yours is thrown clear, and says so. A neighbour's car's back where it was parked when you've gone off and left it; the family's, back at Nan's, in a minute or so
 // at the most (sooner if you're not looking). One you'd stolen goes back to being parked too.
-// How it slides along the ground and what it runs into on the way is crash.js's (it's knocked, like any other); this is only up, over and down again. One heavy job to a picture. Nothing's done at all till there's a rocket.
+// How it slides along the ground and what it runs into on the way is crash.js's (it's knocked, like any other); this is only up, over and down again. One heavy job to a picture. Nothing's done till there's a rocket but warm(): each kind of parked car in
+// pieces, black, and the bits that come off one, made a little at a time once the guns are ready, so the first one to go up isn't a stop.
 import * as THREE from 'three';
 import { Tumble, noise, glass } from '../crash_fx.js';
+import { early } from '../../early.js';
+import { picture } from '../../pace.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2;
 const _p = V(), _v = V(), _c = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _s = V(1, 1, 1), _col = new THREE.Color(), X = V(1, 0, 0), Z = V(0, 0, 1);
@@ -113,6 +116,13 @@ export class Cars {
 
   // ---------------------------------------------------------------- each picture
   soon(t, f) { this.q.push({ t, f }); }
+  async warm() {
+    const on = () => !this.dead && !this.d.dead, I = this.d.g.room.seein, L = []; for (const id in SIZE) { for (let n = 0; I && n < 400 && I.ahead(id); n++) { await picture(); if (!on()) return; } }
+    const J = this.junk || this.make(); L.push(J.W.I, J.P.I); await picture(); if (!on()) return;
+    // (black, on what each of them's drawn with: the paint, and the rest of it)
+    const w = I && I.pieces('pc-car-1'), q = w && new THREE.BufferGeometry(); if (w) { for (const k in w.out.attributes) q.setAttribute(k, new THREE.BufferAttribute(w.out.attributes[k].array.slice(0, 9 * w.out.attributes[k].itemSize), w.out.attributes[k].itemSize, w.out.attributes[k].normalized)); for (const m of [w.paint, w.plain]) { const o = new THREE.Mesh(q, this.soot(m)); o.receiveShadow = true; L.push(o); } const i = new THREE.InstancedMesh(q, this.soot(w.paint), 1); i.setColorAt(0, _col.set(0xffffff)); i.receiveShadow = true; L.push(i); }
+    const kit = this.d.cops && this.d.cops.kit; if (kit && kit.mat) { this.singes(0); this.singes(1); }
+    await early({ traverse(f) { L.forEach(f); }, traverseVisible() {} }, [], on); if (q) q.dispose(); }
   update(dt) {
     if (!(dt > 0)) return; this.t += dt; if (this.hootT > 0) this.hootT -= dt; let done = false; if (this.q.length) for (const q of this.q) q.t -= dt; for (let i = 0; i < this.q.length && !done; i++) if (this.q[i].t <= 0) { const [q] = this.q.splice(i, 1); done = true; try { q.f(); } catch (e) { console.warn('rocket', e); } }
     this.litter(dt); for (let i = this.decoys.length - 1; i >= 0; i--) { const q = this.decoys[i]; if ((q.t -= dt) <= 0 || q.e.live || q.e.taken) { this.K.alarms && this.K.alarms.hush(q.car); q.car.body.removeFromParent(); this.decoys.splice(i, 1); } }
@@ -133,7 +143,7 @@ export class Cars {
     if (w.kind === 'police') { if (o.adrift) { o.adrift = false; D.leave(o); } if (this.d.nick) this.d.nick.away(o); return; }
     if (!o.adrift) D.take(o); o.adrift = false; const H = o.home; o.x = H.x; o.z = H.z; o.ry = H.ry; o.v = o.st = 0; o.set(); D.leave(o); }
   stop() { this.q.length = 0; this.sick.length = 0; for (const w of [...this.L]) try { this.back(w); } catch (e) { console.warn('rocket', e); } this.L.length = 0; for (const q of this.decoys) { if (this.K.alarms) this.K.alarms.hush(q.car); q.car.body.removeFromParent(); } this.decoys.length = 0; const T = this.G.hits && this.G.hits.true; if (T && T.park) for (const e of T.parked()) if (e.live) e.live.harm = 0; for (const c of this.D.cars) c.harm = c.rockets = 0; const J = this.junk; if (J) { for (const L of [J.W, J.P]) { L.I.visible = false; for (const j of L.list) j.b = null; } J.on = false; } }
-  dispose() { this.stop(); if (this.K.before) this.K.before = null; for (const s of this.S.values()) s.dispose(); this.S.clear(); if (this.singe) for (const s of this.singe) if (s) s.dispose(); this.gone.dispose(); if (this.blank) this.blank.dispose(); const J = this.junk; if (J) { for (const L of [J.W, J.P]) { L.I.removeFromParent(); L.I.geometry.dispose(); L.I.dispose(); } this.junkM.dispose(); this.junk = null; } }
+  dispose() { this.dead = true; this.stop(); if (this.K.before) this.K.before = null; for (const s of this.S.values()) s.dispose(); this.S.clear(); if (this.singe) for (const s of this.singe) if (s) s.dispose(); this.gone.dispose(); if (this.blank) this.blank.dispose(); const J = this.junk; if (J) { for (const L of [J.W, J.P]) { L.I.removeFromParent(); L.I.geometry.dispose(); L.I.dispose(); } this.junkM.dispose(); this.junk = null; } }
 }
 const MAPS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap'], SIZE = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455 }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44 }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625 }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495 } };
 function join(L) { const P = [], N = [], C = [], I = []; for (const g of L) { const o = P.length / 3; P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); C.push(...g.attributes.color.array); for (const i of g.index.array) I.push(i + o); g.dispose(); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return g; }

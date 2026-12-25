@@ -19,6 +19,8 @@ import { carBlocks } from '../levels/stand.js';
 import { sfx } from '../audio.js';
 import { shade } from '../levels/outsun.js';
 import { under } from '../levels/park_mat.js';
+import { early } from '../early.js';
+import { picture } from '../pace.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rnd = (a, b) => a + Math.random() * (b - a);
 const _a = V(), _b = V(), _m = new THREE.Matrix4(), SA = { ux: 0, uz: 0, w: 0 }, SB = { ux: 0, uz: 0, w: 0 };
@@ -237,7 +239,9 @@ export class Crash {
   // the headset: you're nudged a few centimetres and it's gone. Never turned, never tipped
   jolt(rig) { const p = this.kick, v = this.kickV; if (!(p.x || p.z || v.x || v.z)) return; const dt = Math.min(0.03, this.dtOf || 0.014); v.addScaledVector(p, -190 * dt).multiplyScalar(Math.exp(-15 * dt)); p.addScaledVector(v, dt); const l = p.length(); if (l > 0.035) p.multiplyScalar(0.035 / l); if (l < 0.0004 && v.length() < 0.006) { p.set(0, 0, 0); v.set(0, 0, 0); } rig.position.add(p); rig.updateMatrixWorld(true); }
   // made ahead, a piece a picture, while you're getting going
-  warm() { const me = this.D.now, g = this.g; if (this.dents && this.dents.of && !this.dents.of.has(me) && this.stage > 3) { this.dents.ready(me); return; } if (this.stage > 8 || this.busy) return; const n = this.stage++; if (n === 0) this.dents = new Dents(); else if (n === 1) { this.bits = new Bits(g.scene, this.ground); this.spray = new Spray(g.scene, this.ground); } else if (n === 2) this.alarms = new Alarms(); else if (n === 3) this.dents.ready(me); else if (n === 4) { const W = new THREE.Group(), q = new THREE.PlaneGeometry(0.01, 0.01), a = new THREE.Mesh(q, this.dents.mat); q.setAttribute('normal', q.attributes.normal); a.receiveShadow = true; W.add(a, new THREE.Mesh(q, this.alarms.mat)); for (const o of this.over.warm()) W.add(o); const hid = [this.bits.m, this.spray.m]; const back = hid.map(o => [o, o.parent]); for (const o of hid) { o.visible = true; W.add(o); } this.busy = true; const p = g.renderer.compileAsync(W, g.camera || g.player.camera, g.scene); for (const [o, w] of back) { o.visible = false; w.add(o); } Promise.resolve(p).catch(() => {}).then(() => { this.busy = false; q.dispose(); }); } }
+  warm() { const me = this.D.now, g = this.g; if (this.dents && this.dents.of && !this.dents.of.has(me) && this.stage > 3) { this.dents.ready(me); return; } if (this.stage > 8 || this.busy) return; const n = this.stage++; if (n === 0) this.dents = new Dents(); else if (n === 1) { this.bits = new Bits(g.scene, this.ground); this.spray = new Spray(g.scene, this.ground); } else if (n === 2) this.alarms = new Alarms(); else if (n === 3) this.dents.ready(me); else if (n === 4) { this.busy = true; this.brew().catch(e => console.warn('crash: warm', e)).then(() => { this.busy = false; }); } }
+  // (and what all that's drawn with: its shaders are made off to the side, one to a picture)
+  async brew() { const L = await this.over.warm(picture); if (this.dead) return; const q = new THREE.PlaneGeometry(0.01, 0.01), a = new THREE.Mesh(q, this.dents.mat); q.setAttribute('normal', q.attributes.normal); a.receiveShadow = true; L.push(a, new THREE.Mesh(q, this.alarms.mat), this.bits.m, this.spray.m); await early({ traverse(f) { L.forEach(f); }, traverseVisible() {} }, [], () => !this.dead); q.dispose(); }
 
   // the parked cars you're coming up to (or sat by): that kind's made ready to be knocked before you're there, a bit a picture. (All in the picture you hit it, it was twenty thousandths of a second)
   soon() { const I = this.R.seein, m = this.D.now, v = m.v; if (!I || this.stage < 9) return; const d = (3 + Math.abs(v) * 0.4) * Math.sign(v), x = m.x + Math.sin(m.ry) * d, z = m.z + Math.cos(m.ry) * d;
