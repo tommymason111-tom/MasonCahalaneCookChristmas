@@ -7,9 +7,16 @@ from carspec import CARS
 def rays(n):      # (evenly over a half ball, more of them where they count: straight out)
     i = np.arange(n) + .5; r = np.sqrt(i / n); a = i * 2.399963; return np.stack([r * np.cos(a), r * np.sin(a), np.sqrt(1 - i / n)], 1)
 def frame(N): u = np.where(np.abs(N[:, 1:2]) < .9, [[0., 1, 0]], [[1., 0, 0]]); X = nz(np.cross(u, N)); return X, np.cross(N, X)
+def tuck(id, V, B):
+    """the insides were fitted to the first shapes of these cars, and the real ones are cut in more at the back corners and round the roof: whatever would come out through the new skin is drawn in till it's 18 mm behind it"""
+    R = Rays(B); D = nz(np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1], [1, 1, 0], [-1, 1, 0], [1, 0, -1], [-1, 0, -1], [0, 1, -1], [0, 1, 1], [1, 0, 1], [-1, 0, 1]], float)); P = V[:, :3].astype(float); moved = np.zeros(len(P), bool)
+    for _ in range(3):
+        free = sum((R.shoot(P, np.tile(d, (len(P), 1)), 9.)[1] < 0).astype(int) for d in D); o = np.flatnonzero((free >= 4) & (P[:, 1] > .6)); C = np.c_[P[o, 0] * .35, np.clip(P[o, 1] - .12, .7, 1.05), np.clip(P[o, 2], -1.25, .30)]; d = P[o] - C; L = np.linalg.norm(d, axis=1); t, i, _ = R.shoot(C, nz(d), 9.); w = (i >= 0) & (t < L + .018) & (L - t < .30)
+        P[o[w]] = (C + nz(d) * (np.maximum(t - .018, .02))[:, None])[w]; moved[o[w]] = True
+    print(f'[{id}: {moved.sum()} corners of its inside drawn in behind its skin', flush=True); return np.concatenate([P.astype('f4'), V[:, 3:]], 1)
 def do(id, n=72):
     f = lambda k: os.path.join(WORK, 'out', id + k + '.npz'); D = {k: dict(np.load(f(k))) for k in ('', '-in', '-steer')}; C = CARS[id]['steer']; a = math.radians(C['tilt']); R = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]); x, y, z = C['at']
-    P, N, F, m = [], [], [], 0
+    P, N, F, m = [], [], [], 0; g_ = [D[''][a][:, :3][D[''][b].reshape(-1, 3)] for a, b in (('v', 'i'), ('gv', 'gi'))]; D['-in']['v'] = tuck(id, D['-in']['v'], np.concatenate(g_))
     for k in ('-in', '-steer'):
         v = D[k]['v'].astype(float); p, q = v[:, :3], nz(v[:, 3:6])
         if k == '-steer': p = p - (p.min(0) + p.max(0)) / 2 * 0; p, q = p @ R.T + (x, z, -y), q @ R.T
