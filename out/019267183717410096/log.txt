@@ -1,3 +1,7 @@
 Mold4 31s first load: most 1165 MB at 5.9s (page 488, gpu 489, net 71, browser 101); page alone most 583, gpu 489; at the end 1165 (page 488)
 Mold4 31s first play: most 2909 MB at 19.7s (page 693, gpu 1886, net 83, browser 231); page alone most 810, gpu 1886; at the end 2907 (page 691)
 Mold4 31s ready 5938 all in 6156
+Mold4 64s second load: most 1378 MB at 1.7s (page 903, gpu 120, net 87, browser 253); page alone most 903, gpu 389; at the end 1199 (page 616)
+Mold4 64s second play: most 3022 MB at 17.7s (page 792, gpu 1879, net 92, browser 238); page alone most 872, gpu 1879; at the end 2995 (page 772)
+Mold4 64s ready 3955 all in 4111
+Mold4 64s PROBLEMS 1 warning sharper: strips could not be checked

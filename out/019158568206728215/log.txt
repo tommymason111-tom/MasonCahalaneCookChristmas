@@ -1,6 +1,0 @@
-YquickS 19s tommy:sandybay:hangry: pressed VR to in the house 13.5 s, last card to in 10.1 s
-YquickS 19s    choosing: 182 pictures, gap middle 17 1in20 34 worst 135, over 100 ms: 1; own middle 1.2
-YquickS 19s    lights: 388 pictures, gap middle 21 1in20 54 worst 143, over 100 ms: 3; own middle 1.1
-YquickS 19s    house: 108 pictures, gap middle 27 1in20 43 worst 51, over 100 ms: 0; own middle 13.2
-YquickS 19s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
