@@ -1,8 +1,0 @@
-nd 102s in ["mighty","powers true","in false","count Starting in 3 150.0 0 x0 wave 0 wait 44.0 fight false L  due 0 mighty walk up 0.0","no board yet"]
-nd 103s rows ["run ",2450,[["Whirrjacks",2],["Thumpjack",1],["Clatterjacks",2]],[["Best run","5 in a row"]]]
-nd 103s THE ARMY NO ARMY
-nd 103s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'machine')
-    at eval (eval at evaluate (:311:30), <anonymous>:1:172)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-nd 103s no errors
