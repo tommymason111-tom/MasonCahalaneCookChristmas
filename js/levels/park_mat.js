@@ -13,7 +13,7 @@
 // A shape needs: position, normal, uv (repeats of the layer; v up the picture), lay (the layer's number), color (a tint, linear, multiplied
 // in), part (0 its own tint, 1 the home's walls, 2 its roof, 3 its windows and trim, 4 its door, 5 window glass, 6 metal, 7 glowing). A lot of homes
 // (InstancedMesh) also has, for each home: home (four colours: walls, roof, trim, door) and pick (any number: what's in its windows).
-import * as THREE from 'three';
+import { NIGHT } from '../nightly.js'; import * as THREE from 'three';
 import { LIGHTS as SUNLIT, shade, TURN } from './outsun.js'; import { PIC, IN } from '../skypic.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { canAstc } from '../famtex.js';
@@ -76,10 +76,11 @@ const VERT_MAIN = `
   if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
     float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
     vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 253.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, s > 253.5 && s < 254.5 ? - 1.0 : a ); }`;
-const SKY_IN = IN('pkSky', TURN);
+const SKY_IN = IN('pkSky', TURN).replace('return s *', 'return uSkyIs * s *'); if (!SKY_IN.includes('uSkyIs')) console.warn('park: the sky in the windows has changed');
 const FRAG = `
 uniform mediump sampler2DArray tC, tN; uniform mediump sampler2D tW, tS; varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat; varying vec3 vWear; flat varying float vWorn;
-// the sky over the park as the windows and anything shiny show it: the very same picture; and the homes and hedges over the road
+uniform vec3 uSkyIs; uniform float uDark, uLampsOn; uniform sampler2D tGlow; uniform vec4 uGlowAt, uBeam; uniform vec2 uBeamTo;
+// the sky over the park as the windows and anything shiny show it: the very same picture; and the homes and hedges over the road. (uSkyIs: as bright as it is just now; uDark, uLampsOn: how much night, and how many lamps are on: nightly.js)
 ${SKY_IN}
 #ifndef OS_SHADE
 float osOpen = 1.0;
@@ -87,7 +88,7 @@ float osOpen = 1.0;
 vec3 pkOpen( const in float o, const in float y ) { float k = mix( o, 1.0, smoothstep( 0.1, 2.3, y ) ); return k * mix( vec3( 1.10, 1.0, 0.86 ), vec3( 1.0 ), k ); }
 vec3 pkStreet( vec3 r ) { float a = r.x / ( abs( r.x ) + abs( r.z ) + 1e-4 ) * 3.0, f = abs( fract( a ) - 0.5 ) * 2.0, h = mix( 0.035, 0.15, smoothstep( 0.16, 0.42, f ) ), e = 0.012; vec3 c = pkSky( r );
   vec3 g = mix( vec3( 0.42, 0.42, 0.4 ), vec3( 0.075, 0.08, 0.09 ), smoothstep( 0.082, 0.09, r.y ) ); g = mix( vec3( 0.06, 0.12, 0.035 ), g, smoothstep( 0.02, 0.03, r.y ) ); g = mix( vec3( 0.12, 0.125, 0.12 ), g, smoothstep( - 0.12, - 0.1, r.y ) );
-  return mix( g, c, smoothstep( h - e, h + e, r.y ) ); }`;
+  return mix( g * uSkyIs, c, smoothstep( h - e, h + e, r.y ) ); }`;
 const PICTURE = `
   float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0, pkDamp = 1.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; bool pkPave = pkKind < - 0.5 && abs( vWhat.x - ${num(LAYERS.paving.index)} ) < 0.5; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 ); float pkIron = 0.0;
   vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
@@ -124,8 +125,14 @@ const BUMPS = `
       vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
       normal = normalize( normal * sqrt( max( 0.05, 1.0 - dot( b, b ) ) ) + ( T * b.x + B * b.y ) * ( m > 0.0 ? inversesqrt( m ) : 0.0 ) ); } }`;
 // a window: whatever hangs in it, just behind the glass; behind that a room, a box looked into from where you are (so it's really behind); and over it all the street
+// (by moonlight there's not much colour in anything: grass is more blue-grey than green)
+export const DUSKY = 'outgoingLight = mix( outgoingLight, dot( outgoingLight, vec3( 0.25, 0.65, 0.10 ) ) * vec3( 0.86, 1.06, 1.42 ), 0.55 * uDark );';
 const SHINE = `
-  vec3 pkV = normalize( - vViewPosition );
+  vec3 pkV = normalize( - vViewPosition ); ${DUSKY}
+  // (after dark: the lamplight that falls here, looked up on a little picture of the park from above, and the headlights of the car you're in. In the daytime it's one question, and no more)
+  if ( uLampsOn > 0.0 && ! pkGlass ) { vec3 q = vec3( vPk.zw, vWear.z ); float up = saturate( dot( normal, viewMatrix[ 1 ].xyz ) ); vec2 g = texture2D( tGlow, ( q.xy - uGlowAt.xy ) * uGlowAt.zw ).rg; float w = g.r * g.r * smoothstep( 0.0, 1.0, ( uLampsOn * 1.04 - g.g ) * 25.0 ) * smoothstep( 5.2, 2.6, q.z ) * ( 0.62 + 0.38 * up ) * 2.1;
+    if ( uBeam.w > 0.0 ) { vec2 d = q.xy - uBeam.xy; float f = dot( d, uBeamTo ), s = abs( d.x * uBeamTo.y - d.y * uBeamTo.x ); if ( f > 0.0 ) { float o = abs( s - 0.55 ) / ( 0.7 + f * 0.30 ); w += uBeam.w * smoothstep( 1.0, 0.1, o ) * smoothstep( 46.0, 8.0, f ) * smoothstep( 0.0, 1.6, f ) * 5.0 / ( 2.0 + f * 0.42 ) * mix( smoothstep( 0.9 + f * 0.05, 0.2 + f * 0.02, q.z - uBeam.z ) * 0.9, 0.62, up ); } }
+    outgoingLight += mix( diffuseColor.rgb, vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.6, 0.1 ) ) ), 0.35 ) * vec3( 1.0, 0.70, 0.40 ) * w; }
   if ( pkGlass ) {
     vec3 T = normalize( cross( viewMatrix[ 1 ].xyz, normal ) ), B = cross( normal, T ); vec3 d = vec3( dot( pkV, T ), dot( pkV, B ), max( 0.04, - dot( pkV, normal ) ) );
     float bare = step( 5.65, pkKind ), full = step( 5.1, pkKind ) * ( 1.0 - bare ), blind = step( 5.4, pkKind ) * ( 1.0 - bare ); vec2 p = ( pkUv - 0.5 ) * vTint.xy; vec2 at = clamp( pkUv + d.xy / d.z * 0.05 / vTint.xy, 0.004, 0.996 );
@@ -135,6 +142,9 @@ const SHINE = `
       float s = 6.8 / ( 6.8 + h.z ), rn = mod( floor( vTint.z ), 4.0 ), x = h.x * s / 3.6; vec2 q = clamp( vec2( ( vTint.z > 3.5 ? - x : x ) + 0.5, ( h.y - 1.15 ) * s / 2.3 + 0.5 ), 0.003, 0.997 ); room = texture( tC, vec3( q.x, ( mod( rn, 2.0 ) + q.y ) * 0.5, ${LAYERS.roomsA ? LAYERS.roomsA.index : 0}.0 + floor( rn * 0.5 ) ) ).rgb; }
     float dark = step( vWhat.z, - 0.5 ); room = mix( room, vec3( 0.03, 0.028, 0.026 ), dark );
     vec3 lit = outgoingLight; vec3 inside = mix( room * 0.55, dress.rgb * ( lit * 0.62 + 0.12 ), dress.a ) * vec3( 0.9, 0.93, 0.91 );
+    // (once it's dark: somebody's put the light on, each window in its own time and about a third of them not at all; the rest are dark behind the glass)
+    if ( uDark + uLampsOn > 0.0 ) { float on = smoothstep( 0.0, 1.0, ( uLampsOn * 1.04 - fract( vWhat.z * 5.317 + vTint.z * 0.371 ) * 1.5 ) * 25.0 ) * ( 1.0 - dark ); vec3 warm = mix( vec3( 1.0, 0.62, 0.27 ), vec3( 1.0, 0.76, 0.46 ), fract( vWhat.z * 11.7 ) );
+      inside = mix( inside * mix( 1.0, 0.10, uDark ), warm * mix( ( room + 0.10 ) * 1.55 * ( 0.75 + 0.5 * pkUv.y ), dress.rgb * ( 0.40 + 0.55 * pkUv.y ) + 0.03, dress.a ), on ); }
     vec2 lean = ( fract( pkUv * 1.0 ) - 0.5 ) * 0.035 + ( vec2( fract( vWhat.z * 7.0 ), fract( vWhat.z * 13.0 ) ) - 0.5 ) * 0.03; vec3 n = normalize( normal + T * lean.x + B * lean.y );
     vec3 r = reflect( pkV, n ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.13 + 0.17 * dark + ( 0.87 - 0.17 * dark ) * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 );
     vec3 st = pkStreet( r ); st = mix( st, vec3( dot( st, vec3( 0.3, 0.55, 0.15 ) ) ) * vec3( 0.98, 0.95, 0.89 ), dark * 0.85 ); outgoingLight = mix( inside, st, f );
@@ -144,25 +154,29 @@ const SHINE = `
 
 
 // the air between you and what's far off: a little gone to pale haze at a hundred yards, a quarter by the sea wall, most of it over the water (in place of the plain fog, which only starts out at sea)
+// (the fog's own colour: evening.js takes it from pale by day to the evening's)
 export const haze = (k) => `
 #ifdef USE_FOG
   gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, 1.0 - exp( - vFogDepth * ${k} ) );
 #endif`, HAZE = haze('0.0006');
+const DIM = { uSkyIs: NIGHT.sky, uDark: NIGHT.night, uLampsOn: NIGHT.lamps, tGlow: NIGHT.glow, uGlowAt: NIGHT.glowAt, uBeam: NIGHT.beam, uBeamTo: NIGHT.beamTo }; export const hazy = (sh, leaf = false) => { sh.uniforms.uDark = NIGHT.night; if (leaf) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uDark;').replace('#include <envmap_fragment>', DUSKY); };
+// (the water: the sky in it, and the sun on it, as bright as they are just now)
+export const wet = (m) => { m.uniforms.uSkyIs = NIGHT.sky; m.fragmentShader = 'uniform vec3 uSkyIs;\n' + m.fragmentShader.replace('vec3 sky = mix(uSkyH, uSkyZ, pow(max(r.y, 0.0), 0.6));', 'vec3 sky = uSkyIs * mix(uSkyH, uSkyZ, pow(max(r.y, 0.0), 0.6));').replace('* uDim;', '* uDim * uSkyIs;').replace('* 2.2 * uGlint;', '* 2.2 * uGlint * uSkyIs;').replace('* calm * min(uGlint, 1.0);', '* calm * min(uGlint, 1.0) * uSkyIs;').replace('#include <fog_fragment>', haze('0.0003')); };
 export function material() {
   if (MAT) return MAT; if (!U.tC.value) plainOnes();
   const m = MAT = new THREE.MeshLambertMaterial(); m.name = 'park'; m.userData.eyeOwn = true; m.userData.solid = true; m.userData.keep = true;      // (eyeOwn: its windows are looked into from each eye's own place: stereo.js)
-  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms);
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms, DIM); hazy(sh);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => 'park-22'; return m;
+  m.customProgramCacheKey = () => 'park-23'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {
   if (GLASS) return GLASS; const m = GLASS = new THREE.MeshLambertMaterial({ color: 0xb8d6d2, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }); m.name = 'park: glass'; m.userData.eyeOwn = true; m.userData.keep = true;
-  m.onBeforeCompile = (sh) => { sh.uniforms.tS = PIC; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG.replace(/^uniform.*$/m, 'uniform mediump sampler2D tS;')).replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', `
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, DIM); sh.uniforms.tS = PIC; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG.replace(/^uniform.*$/m, 'uniform mediump sampler2D tS;')).replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', `
     vec3 pkV = normalize( - vViewPosition ), r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.07 + 0.8 * pow( 1.0 - abs( dot( pkV, normal ) ), 5.0 ); outgoingLight = mix( outgoingLight, pkStreet( r ), f / ( f + diffuseColor.a ) ); diffuseColor.a = min( 1.0, diffuseColor.a + f );`); };
-  m.customProgramCacheKey = () => 'park-glass-3'; return m;
+  m.customProgramCacheKey = () => 'park-glass-4'; return m;
 }
 
 // (the trees' own material, the lanterns': the same sun and the same long shadows)
