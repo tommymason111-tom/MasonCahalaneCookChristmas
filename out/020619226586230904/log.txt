@@ -1,2 +1,0 @@
-ASMT 22s {"ms":9.3,"ms2":7.9,"cast":"joan -6.1,-15.8 | lisa -0.0,-3.5 | charli 1.0,-3.1 | karen 4.2,-13.4 | paul -2.4,-8.6 | michael 2.8,-9.5 | sophie -4.7,-16.5 | jimmy 2.8,-8.7","extras":null,"again":7.5}
-ASMT 22s PROBLEMS 1 warning sharper: strips could not be checked
