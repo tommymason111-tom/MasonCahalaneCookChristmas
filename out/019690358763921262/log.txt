@@ -1,0 +1,3 @@
+HRSS 32s first load: most 1524 MB at 7.0s (page 671, gpu 615, net 78, browser 137); page alone most 671, gpu 615; at the end 1524 (page 671)
+HRSS 32s first play: most 3759 MB at 21.2s (page 898, gpu 2437, net 94, browser 310); page alone most 1038, gpu 2455; at the end 3687 (page 875)
+HRSS 32s ready 7152 all in 7367
