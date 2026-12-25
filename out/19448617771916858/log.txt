@@ -1,0 +1,10 @@
+a6.3 15s in {"little":[true,0,98,["M8 the After Eights: just the empty envelopes: no clear surface for it","M82 next door's inflatable snowman, wobbling: no garden next door"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a6.3 25s v far draws 114 triangles 276633 
+a6.3 28s v reception draws 91 triangles 216288 
+a6.3 31s v club draws 115 triangles 336535 
+a6.3 34s v prom draws 79 triangles 183243 
+a6.3 45s v sky draws 337 triangles 937194 
+a6.3 48s car {"id":"captur","was":[-12.1,3.9],"now":[-40,11.2,1.5707963267948966],"eye":[-40.21,1.2649999999999997,11.565]}
+a6.3 56s v car draws 396 triangles 994763 at -40.21,1.26,11.56
+a6.3 56s memory {"geometries":568,"textures":382}
+a6.3 56s PROBLEMS 1 warning sharper: strips could not be checked
