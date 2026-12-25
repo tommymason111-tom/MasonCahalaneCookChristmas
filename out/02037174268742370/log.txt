@@ -4,3 +4,15 @@ CSnout 59s
 folk ["dot stood -17.6,0.8,12.9","geoff stood -18.9,0.9,-0.2","olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.1,0.9,8.5","cyril sat 6.5,0.9,-6"]
 bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
 SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+CSnout 87s 
+people ["olive","marge","clive","cyril"]
+foods []
+loose []
+chairs 12 bits 0
+trials 400 {"wall 0":[134,0],"wall 1":[133,4],"wall 2":[133,0]}
+   wall 1 out to in by 8.05,0.78,-9.79 | started 8.20,-10.57 v 5.3 dt 1/15 pic 5
+   wall 1 out to in by 8.04,1.49,-9.79 | started 8.15,-10.53 v 3.9 dt 1/30 pic 3
+   wall 1 out to in by 8.17,1.23,-9.80 | started 8.18,-10.70 v 2.3 dt 1/15 pic 0
+   wall 1 out to in by 8.14,1.03,-9.80 | started 8.05,-10.53 v 2.5 dt 1/15 pic 0
+CSnout 87s errors 0
+CSnout 87s PROBLEMS 1 warning sharper: strips could not be checked
