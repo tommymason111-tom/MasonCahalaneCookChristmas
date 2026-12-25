@@ -1,9 +1,0 @@
-sb0iphone 33s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
-sb0iphone 41s mid draws 154 triangles 547214
-sb0iphone 43s near draws 149 triangles 508228
-sb0iphone 46s far draws 177 triangles 560737
-sb0iphone 47s low draws 155 triangles 539772
-sb0iphone 49s close draws 143 triangles 480761
-sb0iphone 51s whole draws 152 triangles 538818
-sb0iphone 51s memory {"geometries":400,"textures":227}
-sb0iphone 51s PROBLEMS 1 warning sharper: strips could not be checked
