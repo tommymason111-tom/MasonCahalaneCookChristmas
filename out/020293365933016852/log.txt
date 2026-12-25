@@ -1,0 +1,12 @@
+Zoh3 22s visit 1: picked to in 0.7 s
+Zoh3 24s visit 1: click to first picture 97 ms
+Zoh3 24s v1 0 first 3s: 154 pictures, gap middle 18.9 1in20 46 worst 127; own middle 1.7 1in20 6.7 worst 48; between middle 16.9 1in20 42
+Zoh3 24s v1 1 start: 157 pictures, gap middle 18.5 1in20 42 worst 68; own middle 1.1 1in20 2.2 worst 5; between middle 17.2 1in20 41
+Zoh3 24s v1 2 who: 191 pictures, gap middle 16.6 1in20 34 worst 65; own middle 1.2 1in20 1.6 worst 3; between middle 15.4 1in20 32
+Zoh3 24s v1 3 house: 188 pictures, gap middle 16.7 1in20 29 worst 85; own middle 1.1 1in20 1.9 worst 26; between middle 15.6 1in20 27
+Zoh3 24s v1 4 what: 174 pictures, gap middle 16.7 1in20 22 worst 53; own middle 1.2 1in20 1.8 worst 26; between middle 15.5 1in20 20
+Zoh3 24s v1 5 lights: 7 pictures, gap middle 28.9 1in20 67 worst 67; own middle 2.3 1in20 52.0 worst 52; between middle 26.6 1in20 31
+Zoh3 24s v1 6 in: 98 pictures, gap middle 22.4 1in20 47 worst 64; own middle 11.5 1in20 23.4 worst 33; between middle 10.9 1in20 28
+Zoh3 24s longest: 127(48) vr-session>hall-all +0.1, 85(1) walls>sent +10.2, 68(2) photos>photos +4.5, 67(52) rehearsed>vr-frame +16.4, 65(1) warm-refl>warm-geo +8.0, 61(1) warm-tex>warm-tex +6.6, 58(7) hall-all>hall-all +0.4, 53(5) ready>ready +16.0, 52(26) sent>sent +10.3, 51(2) hall-all>hall-all +2.5, 50(1) atlas>atlas +3.4, 49(2) hall-all>hall-all +0.2, 48(2) hall-all>hall-all +0.6, 48(2) warm-tex>warm-tex +6.8, 47(3) details>details +4.9, 46(2) hall-all>hall-all +0.3, 46(1) warm-tex>warm-tex +5.8, 46(7) hall-all>hall-all +0.6, 46(1) warm-tex>warm-tex +5.1, 45(0) ready>ready +16.0, 45(19) vr-frame>vr-frame +16.4, 45(1) photos>photos +4.3
+Zoh3 24s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
