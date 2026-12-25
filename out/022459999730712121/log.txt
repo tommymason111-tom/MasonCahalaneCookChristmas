@@ -1,0 +1,8 @@
+rmp1 24s trunk picture 365.2
+rmp1 24s to the chip 5.9
+rmp1 24s mighty: 11 moves 1.6 1.1 1.0 0.8 1.0 1.0 1.0 1.0 0.9 0.9 1.2, badge 1.6
+rmp1 24s tinsel: 10 moves 1.1 0.9 0.6 0.6 0.7 0.5 0.8 0.9 0.7 0.8, badge 1.9
+rmp1 24s snow: 6 moves 1.7 1.3 0.8 0.8 1.1 1.1, badge 2.5
+rmp1 24s sunny: 11 moves 1.0 1.0 1.0 1.2 0.9 0.8 0.7 0.9 0.7 0.6 0.7, badge 1.1
+rmp1 24s png 2058758
+rmp1 24s no errors
