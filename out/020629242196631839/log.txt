@@ -1,5 +1,0 @@
-Rp 10s SAYS sharper: strips could not be checked
-Rp 72s 3 in 4 minutes, most at once 1
-Rp 73s [[45,"post","michael","me",1],[119,"case","charli","karen",1],[159,"trolley","lisa","karen",1]]
-Rp 73s stuck [] left 0,0 shown 0
-Rp 73s PROBLEMS 1 warning sharper: strips could not be checked
