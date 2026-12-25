@@ -17,3 +17,8 @@ OCg1 126s joan     fling   ko | 0.00s wah/wah n_whee1 (1.96s x1.02), 1.15s oof/o
 OCg1 130s michael  tap     slap | 0.00s ow/tap m_yelp1 (0.92s x1.00)  | said 0.89s "Oi, Tommy! I've had worse from a Jack Russel"
 OCg1 133s michael  tap     slap | 0.00s ow/tap m_yelp4 (0.40s x0.96)  | said 
 OCg1 141s michael  wallop  ko | 0.00s ow/shriek m_shriek1 (0.91s x0.95), 0.94s groan/groan m_groan1 (1.81s x0.95)  | said 4.33s "Oi, Tommy! I've had worse from a Jack Russel"
+OCg1 145s michael  pie     wobble | 0.00s ow/mush m_gasp1 (1.02s x0.94)  | said 0.97s "Good boy! Lisa, he fetched my stick! He's ne"
+OCg1 148s michael  mug     wobble | 0.00s ow/ow m_ow3 (0.95s x1.02)  | said 
+OCg1 157s michael  fling   ko | 0.00s wah/wah m_wah2 (2.60s x1.00), 1.12s oof/oof m_oof2 (0.51s x0.97), 1.71s groan/groan m_long2 (1.98s x1.02)  | said 0.00s "Handle with care! FRAGILE!" 0.52s "AIRMAAAAIL—" 4.09s "Oi! I've had worse from a Jack Russell."
+OCg1 157s noises 31 different ones 27 same twice running 0 most at once 1
+OCg1 157s no errors
