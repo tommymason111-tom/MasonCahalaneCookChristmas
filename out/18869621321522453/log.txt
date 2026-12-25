@@ -1,6 +1,0 @@
-oA_sun_air_1 0s python there after 0 s, cores 4
-oA_sun_air_1 49s [   0.7] house 370636
-[   0.7] lit by [] 0
-oA_sun_air_1 49s back back_air_1.npz 1655119
-oA_sun_air_1 49s done in 49 s
-oA_sun_air_1 49s no errors

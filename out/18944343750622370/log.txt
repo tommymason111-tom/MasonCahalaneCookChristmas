@@ -1,0 +1,12 @@
+trHnew 17s by the tree [["a chocolate coin off the tree",-4.39,0.58,-1.08],["a chocolate snowman off the tree",-5.07,1.37,-1.11],["a chocolate star off the tree",-4.61,1.21,-0.99],["a chocolate bell off the tree",-5.14,1.03,-1.24],["a chocolate Santa off the tree",-4.57,0.86,-0.83],["a chocolate coin off the tree",-5.14,0.7,-1.41],["a chocolate snowman off the tree",-4.78,1.49,-0.93],["a chocolate star off the tree",-4.94,1.33,-1.29],["a chocolate bell off the tree",-4.81,1.15,-0.8],["a present",-4.53,0.11,-1.54],["a present",-4.84,0.05,-1.63]]
+trHnew 28s a chocolate coin off the tree right {"hand":0.034} {"got":true,"other":"a chocolate coin off the tree","moved":0.18,"fromHand":0.057} let go true
+trHnew 32s a chocolate snowman off the tree left {"hand":0.03} {"got":true,"other":"a chocolate snowman off the tree","moved":0.16,"fromHand":0.071} let go true
+trHnew 34s a chocolate star off the tree right {"hand":0.03} {"got":true,"other":"a chocolate star off the tree","moved":0.17,"fromHand":0.06} let go true
+trHnew 35s a chocolate bell off the tree left {"hand":0.03} {"got":true,"other":"a chocolate bell off the tree","moved":0.17,"fromHand":0.066} let go true
+trHnew 36s a chocolate Santa off the tree right {"hand":0.03} {"got":true,"other":"a chocolate Santa off the tree","moved":0.16,"fromHand":0.071} let go true
+trHnew 37s a chocolate coin off the tree left {"hand":0.03} {"got":true,"other":"a chocolate coin off the tree","moved":0.18,"fromHand":0.057} let go true
+trHnew 38s a chocolate snowman off the tree right {"hand":0.03} {"got":true,"other":"a chocolate snowman off the tree","moved":0.16,"fromHand":0.071} let go true
+trHnew 39s a chocolate star off the tree left {"hand":0.03} {"got":true,"other":"a chocolate star off the tree","moved":0.17,"fromHand":0.06} let go true
+trHnew 39s a chocolate bell off the tree right {"hand":0.03} {"got":true,"other":"a chocolate bell off the tree","moved":0.17,"fromHand":0.066} let go true
+trHnew 39s 9 of 9 taken with a headset hand
+trHnew 39s PROBLEMS 1 warning sharper: strips could not be checked
