@@ -1,0 +1,6 @@
+wk_iphone 20s here Hettie Pam* Maureen* Dot* of Pam,Maureen,Dot
+wk_iphone 20s Pam: walked 137 m in 119.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 1, not about 0.5 s
+wk_iphone 20s Maureen: walked 156 m in 119 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 2, not about 1 s
+wk_iphone 20s Dot: walked 235 m in 118.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 2, not about 1.5 s
+wk_iphone 20s worst step 11.9 ms, on 6
+wk_iphone 20s PROBLEMS 1 warning sharper: strips could not be checked
