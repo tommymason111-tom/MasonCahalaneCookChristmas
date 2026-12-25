@@ -1,1 +1,13 @@
 Ytohangry 29s tohangry ok: tommy sandybay hangry, in 7918 ms; there at once 8; {"me":"tommy","SEL":["tommy","sandybay","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan karen lisa michael paul sophie","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe","det":[1,null],"kids":570,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":164,"tex":364,"geo":500,"obj":""}
+Ytohangry 65s fling ok: sophie sandybay fling, in 14513 ms; there at once 8; {"me":"sophie","SEL":["sophie","sandybay","fling"],"mode":"fling","hangryOK":true,"modeOn":"Fling","ids":"charli jimmy joan karen lisa michael paul tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe","det":[1,null],"kids":543,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":139,"tex":340,"geo":514,"obj":""}
+Ytohangry 103s toroam2 ok: joan sandybay roam, in 17827 ms; there at once 8; {"me":"joan","SEL":["joan","sandybay","roam"],"mode":"roam","hangryOK":true,"modeOn":null,"ids":"charli jimmy karen lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":true,"ex":"globe mincepie party sugar","det":[1,null],"kids":596,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":146,"tex":351,"geo":489,"obj":""}
+Ytohangry 103s PROBLEMS 6 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:46527/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:46527/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:46527/js/pace.js?v=8
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:46527/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:46527/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:46527/js/pace.js?v
