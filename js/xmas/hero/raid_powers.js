@@ -23,7 +23,7 @@ export class Powers {
   // ---------------------------------------------------------------- which one's he pointing at
   aim(from, way, far = 30, wide = 0.1) {
     let best = null, bs = 1e9; for (const M of this.R.L) { if (!M.f.alive || M.st === 'leave') continue; this.R.mid(M, _a).sub(from); const d = _a.length(); if (d > far || d < 0.3) continue; const t = _a.dot(way); if (t <= 0) continue; const off = Math.sqrt(Math.max(0, d * d - t * t)), y = Math.abs(_a.y - way.y * t), side = Math.sqrt(Math.max(0, off * off - y * y)), miss = Math.hypot(side, Math.max(0, y - M.K.tall * 0.42)); if (miss > M.K.r + d * wide) continue; const s = miss + d * 0.05; if (s < bs) { bs = s; best = M; } }
-    if (best) { this.R.mid(best, _a).sub(from); const d = _a.length(); if (this.H.body.ray(from, _a.divideScalar(d), Math.max(0.1, d - 0.6), HIT)) return null; } return best; }
+    if (best) { this.R.mid(best, _a).sub(from); const d = _a.length(); if (this.H.body.ray(from, _a.divideScalar(d), Math.max(0.1, d - 0.6), HIT)) { this.R.mid(best, _a); _a.y += best.K.tall * 0.27; _a.sub(from); const u = _a.length(); if (this.H.body.ray(from, _a.divideScalar(u), Math.max(0.1, u - 0.6), HIT)) return null; } } return best; }
   see(from, dir, far) { const h = this.F.ray(from, dir, far); return h && h.f && this.live(h.f) ? h : null; }
   live(f) { const M = this.mind(f); return !!M && M.st !== 'leave'; }
 
