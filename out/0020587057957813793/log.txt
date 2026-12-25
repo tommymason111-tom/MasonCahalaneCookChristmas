@@ -11,3 +11,5 @@ Khsq2sandybay 79s two {"ok":true,"level":2,"calls":10,"tri":10670}
 Khsq2sandybay 84s three {"ok":true,"level":3,"calls":8,"tri":1808}
 Khsq2sandybay 91s up {"out":["2 6.41,2.25,0.75","1 6.37,2.25,0.77","home"],"at1":[6.37,2.25,0.77],"at2":[6.41,2.25,0.75],"home":true,"moved":[0,0,0,0],"worn":true,"ui":true,"hands":["true/true","true/true"],"geo":37,"tex":13,"spin":true}
 Khsq2sandybay 100s again [[0,0,true],[0,0,true]]
+Khsq2sandybay 109s clear {"ok":true,"inside":false,"state":"off","dark":0,"worn":true,"moved":[0,0],"lost":0,"people":[]}
+Khsq2sandybay 109s no errors
