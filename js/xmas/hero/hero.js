@@ -49,10 +49,10 @@
 //   H.theme     theme.js: his music, from the suit going on till time's up
 //   H.folk      folkhit.js: what his powers do to people. H.folk.hit(at, dir, how, force, { who | r }): one way in for all of it
 //   H.fx        fx.js: ring(pos, dir, size, hue), dust(pos, n, size), sparks(pos, dir, n, hue), smoke(pos, n, size), glow(pos, size, hue, secs), gust(pos, dir). H.noise(id, pos, k) noise.js: whoosh, thump, zip, pop, boom, hum...: list at the top of it
-import { PHONE } from '../../quality.js'; import { picInStrips } from '../../sharper.js';
+import { PHONE } from '../../quality.js'; import { picInStrips, packedInStrips } from '../../sharper.js';
 import * as THREE from 'three';
 import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js'; import { Round } from './round.js'; import { Theme } from './theme.js'; import { Radio } from './radio.js';
-import { shaders, inParts } from '../../early.js'; import { picture, step } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js';
+import { shaders, inParts } from '../../early.js'; import { picture, step } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js'; import { open as shelf } from './shelf.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
 // THE WORDS ARE ONLY HERE (they may change): anywhere else says H.me(id).name, and none's ever drawn into a picture. ready: he can be picked (one that isn't finished isn't offered)
@@ -112,7 +112,7 @@ export class Hero {
   kit(id) {
     let K = this.kits.get(id); if (K) return K; this.kits.set(id, K = { id, info: null, h: null, new: null, ready: false, done: false, all: null, going: null }); const t0 = performance.now();
     K.all = (async () => {
-      const [m] = await Promise.all([FILES[id](), this.base()]), C = m.default, U = this.suit; K.info = C.info; if (this.dead) return; const h = new C(this);
+      const [m] = await Promise.all([FILES[id](), this.base(), shelf(id), shelf('sky')]), C = m.default, U = this.suit; K.info = C.info; if (this.dead) return; const h = new C(this);
       await Promise.all([U.few && U.have.size > 1 && this.on !== id && this.next !== id ? null : U.load(id), (async () => { await h.load(); if (this.dead) { if (h.dispose) h.dispose(); return; } K.new = remember(h, this); K.h = h; })(), this.card.pics.ahead(id, C.info.moves)]); K.ready = true; K.ms = Math.round(performance.now() - t0);
     })().catch(e => { console.warn('hero ' + id, e); this.kits.delete(id); if (this.dead) return; if (this.next === id) { this.next = null; this.body.off(); this.turned(); } else if (this.on === id && !this.who) this.off(); });
     K.more = () => K.going || (K.going = K.all.then(async () => { if (this.dead || !K.h) return; if (K.h.rest) await K.h.rest(); await this.suit.rest(id); K.done = true; }).catch(e => console.warn('hero ' + id, e))); return K; }
@@ -195,7 +195,7 @@ export class Hero {
   hum(kind) { return noises.hum(kind); }
   noise(id, pos = null, k = 1) { try { noises.noise(id, pos, k); } catch (e) { /* no sound: never mind */ } }
 
-  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; if (self.__laps) self.__laps.push([o.name + ' shaders', performance.now()]); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await picInStrips(R, t, this.turn, () => (this.hurry ? 4 : 1), 5e5)) R.initTexture(t); await this.turn(); if (this.dead) return; }      // (the army's pictures are 17 MB each, and all at once that was a stop. A strip a picture)
+  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; if (self.__laps) self.__laps.push([o.name + ' shaders', performance.now()]); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await picInStrips(R, t, this.turn, () => (this.hurry ? 4 : 1), 5e5) && !await packedInStrips(R, t, this.turn)) R.initTexture(t); await this.turn(); if (this.dead) return; }      // (the army's pictures are 17 MB each, and all at once that was a stop. A strip a picture)
     const L = []; o.traverse(m => { if (m.isBatchedMesh && !L.includes(m)) L.push(m); }); for (const m of L) { await inParts(m, () => !this.dead); if (this.dead) return; } }      // (and what they're made of: 3 MB, the moment the first of them turned up)
   // a new game, out of the headset: he's himself again
   clear() { this.off(); this.theme.stop(0.4); this.raid.clear(); this.round.clear(); }
