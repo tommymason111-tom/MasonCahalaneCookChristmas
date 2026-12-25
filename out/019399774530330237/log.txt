@@ -1,0 +1,20 @@
+pq_no1 27s 1: picture middle 0.7 1in20 3.8 worst 7.8; step worst 7.8; touching most 37 + rubbing 74
+pq_no1 27s 2: picture middle 0.7 1in20 3 worst 8.8; step worst 8.8; touching most 27 + rubbing 54
+pq_no1 27s 3: picture middle 0.6 1in20 1.3 worst 4.7; step worst 4.7; touching most 29 + rubbing 58
+pq_no1 27s   2: 8.8 = near 0.1 touch 5.5 (boxes 49, 5.4) solve 0.2 (174 sums x16) move 0.4; dyn 33 at 232
+pq_no1 27s   1: 7.8 = near 0.0 touch 0.2 (boxes 34, 0.1) solve 0.1 (180 sums x16) move 0.0; dyn 33 at 153
+pq_no1 27s   2: 5.2 = near 0.0 touch 4.8 (boxes 73, 0.4) solve 0.3 (210 sums x16) move 0.1; dyn 33 at 288
+pq_no1 27s   1: 5.0 = near 4.5 touch 0.1 (boxes 37, 0.0) solve 0.2 (159 sums x16) move 0.0; dyn 33 at 71
+pq_no1 27s   1: 4.8 = near 0.0 touch 4.2 (boxes 43, 1.0) solve 0.3 (156 sums x16) move 0.0; dyn 33 at 12
+pq_no1 27s   3: 4.7 = near 4.2 touch 0.2 (boxes 87, 0.1) solve 0.2 (168 sums x16) move 0.0; dyn 33 at 513
+pq_no1 27s   2: 4.5 = near 0.0 touch 0.2 (boxes 49, 0.1) solve 0.2 (171 sums x16) move 0.0; dyn 33 at 231
+pq_no1 27s   1: 4.4 = near 3.9 touch 0.2 (boxes 36, 0.1) solve 0.1 (165 sums x16) move 0.0; dyn 33 at 119
+pq_no1 27s   1: 3.9 = near 0.3 touch 0.2 (boxes 33, 0.2) solve 2.7 (174 sums x16) move 0.2; dyn 33 at 0
+pq_no1 27s   1: 3.9 = near 0.0 touch 0.1 (boxes 22, 0.1) solve 3.5 (159 sums x16) move 0.0; dyn 33 at 44
+pq_no1 27s   1: 3.9 = near 0.0 touch 3.5 (boxes 26, 2.1) solve 0.1 (159 sums x16) move 0.1; dyn 33 at 59
+pq_no1 27s   1: 3.8 = near 0.0 touch 1.0 (boxes 35, 1.0) solve 2.7 (180 sums x16) move 0.0; dyn 33 at 142
+pq_no1 27s   2: 3.8 = near 0.1 touch 0.1 (boxes 53, 0.1) solve 0.1 (165 sums x16) move 0.0; dyn 33 at 260
+pq_no1 27s   1: 3.5 = near 0.0 touch 0.1 (boxes 19, 0.1) solve 3.1 (171 sums x16) move 0.1; dyn 33 at 48
+pq_no1 27s ALL: picture middle 0.6 1in20 3.1 1in100 5.5 worst 8.8; over 5 ms 7, over 10 ms 0 of 549; physics in all 535 ms, steps 687
+pq_no1 27s joints apart at most 0.341 m, under the floor 0.000 m, fastest 11.5 m/s, all up after 0 s: yes
+pq_no1 27s no errors
