@@ -1,2 +1,0 @@
-mem_tewkes 47s {"meshes":1176,"shapes":883,"triangles":1217519,"shapesMB":75.2}
-mem_tewkes 47s PROBLEMS 2 warning sharper: strips could not be checked
