@@ -37,7 +37,7 @@ export function plan(p, v, dir, world, out, far = 0) {
 }
 
 export class Rope {
-  constructor() { this.on = false; this.x = this.y = this.z = 0; this.want = this.d = 10; this.t = 0; this.hx = 0; this.hz = -1; this.owed = this.kick = 0; this.ripe = this.done = this.back = false; this.angle = 0; this.taut = 0; this.sp = 0; this.row = 0; this.pull = 0; this.best = S.BEST; this.G = S.G; this.clear = CLEAR; this.at = false; this.ax = this.ay = this.az = this.u = this.h = this.turned = this.most = this.quick = this.gx = this.gz = 0; this.past = false; }
+  constructor() { this.on = false; this.x = this.y = this.z = 0; this.want = this.d = 10; this.t = 0; this.hx = 0; this.hz = -1; this.owed = this.kick = 0; this.ripe = this.done = this.back = false; this.angle = 0; this.taut = 0; this.sp = 0; this.row = 0; this.pull = 0; this.best = S.BEST; this.G = S.G; this.clear = CLEAR; this.at = false; this.ax = this.ay = this.az = this.u = this.h = this.turned = this.most = this.quick = this.gx = this.gz = 0; this.past = this.hid = false; }
   hold(p, v, q) { this.on = true; this.at = this.past = false; this.back = this.ripe = this.done = false; this.x = q.x; this.y = q.y; this.z = q.z; this.hx = q.hx; this.hz = q.hz; this.want = q.L; this.d = Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z); this.t = this.owed = this.kick = this.taut = this.pull = 0; this.sp = Math.hypot(v.x, v.y, v.z); this.angle = Math.atan2((p.x - q.x) * q.hx + (p.z - q.z) * q.hz, q.y - p.y); this.row++; this.best = q.best || S.BEST; this.G = q.G || S.G; this.clear = q.clear || CLEAR; }
 
   // stuck to something real: where, how far round it he may be whipped (radians), and how quick (radians a second)
@@ -72,12 +72,13 @@ export class Rope {
     this.ripe = v.y > 0 && this.t > 0.35 && this.angle > 0.62 && along > 3; this.done = this.angle > 1.45 && this.t > 0.6 && along > 0;      // (done: right round to level with where it hangs from. Any further and you'd be over the top: it lets go by itself)
     if (this.angle > 0.2 && along < -1) this.back = true; else if (this.angle < -0.2 && along > 1) this.back = false; }
   // letting go: your own speed, and a bit more up and on if it was a good moment (0 to 1), over the next moment, not all at once
-  letGo() { this.on = false; let k = this.ripe ? ease((this.angle - 0.3) / 0.45) : 0; if (this.at && this.past) k = Math.max(k, 0.75); this.kick = (this.at ? 0.27 : 0.22) * k; return k; }
+  // (hid: there's a roof come between you and what it's stuck to. Up off the top of it, then, however low you were)
+  letGo(hid = false) { this.on = false; this.hid = hid; let k = this.ripe ? ease((this.angle - 0.3) / 0.45) : 0; if (this.at && this.past) k = Math.max(k, 0.75); this.kick = hid ? 0.4 : (this.at ? 0.27 : 0.22) * k; return k; }
 
   // between ropes. o: { sx, sz the way you'd like to go (0, 0: just as you're going) }. Gives back how far your feet are off what's below
   fly(p, v, dt, world, o) {
     const y = world.top(p.x, p.z), h = p.y - HOLD - y, g = Math.abs(v.y) < 5 ? S.FLOAT + (S.FALL - S.FLOAT) * ease(Math.abs(v.y) / 5) : S.FALL; let sp = Math.hypot(v.x, v.z); v.y -= g * dt;
-    if (this.kick > 0) { const t = Math.min(this.kick, dt); this.kick -= t; v.y += 15 * t; if (sp > 1 && sp < S.BEST) { const m = 1 + 0.5 * t; v.x *= m; v.z *= m; } }
+    if (this.kick > 0) { const t = Math.min(this.kick, dt); this.kick -= t; v.y += (this.hid ? 28 : 15) * t; if (sp > 1 && sp < S.BEST) { const m = 1 + 0.5 * t; v.x *= m; v.z *= m; } }
     if (v.y < -S.SINK) v.y += (-S.SINK - v.y) * Math.min(1, dt * 3);
     // (a soft landing: slower and slower the nearer the ground is, so that you step down on to it)
     if (v.y < 0 && h < 9) { const most = Math.sqrt(9 + 40 * Math.max(0, h)); if (-v.y > most) v.y += Math.min(-v.y - most, 45 * dt); }
@@ -87,4 +88,5 @@ export class Rope {
 }
 const edge = (p, v, lo, hi, dt) => (p < lo + 14 && v < 0 ? Math.min(-v, 26 * dt) : p > hi - 14 && v > 0 ? -Math.min(v, 26 * dt) : 0);      // (slowing by itself before the edge of the map)
 // a wall's coming, and you're not over the top of it: up you go, smoothly, before you're there
-function skim(p, v, dt, world) { let a = 0; for (const t of LOOK) { const y = world.top(p.x + v.x * t, p.z + v.z * t); if (y < p.y - HOLD - 0.2 && v.y > -9) continue; if (y < world.top(p.x, p.z) + 0.8) continue; const need = y + HOLD + 0.5, have = p.y + v.y * t; if (have < need) a = Math.max(a, 2 * (need - have) / (t * t)); } if (a > 0) v.y += Math.min(a, 55) * dt; return a; }
+// (slow: he's coming down on to a roof, and it's only its slope. Going fast, it's the ridge of it, and it's over that as well)
+function skim(p, v, dt, world) { let a = 0; const here = world.top(p.x, p.z), slow = v.x * v.x + v.z * v.z < 200; for (const t of LOOK) { const y = world.top(p.x + v.x * t, p.z + v.z * t); if (y < p.y - HOLD - 0.2 && v.y > -9) continue; if (y < here + 0.8 && slow) continue; const need = y + HOLD + 0.5, have = p.y + v.y * t; if (have < need) a = Math.max(a, 2 * (need - have) / (t * t)); } if (a > 0) v.y += Math.min(a, 55) * dt; return a; }
