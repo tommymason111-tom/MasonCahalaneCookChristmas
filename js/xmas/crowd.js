@@ -23,7 +23,7 @@ import { quality } from '../quality.js';
 import { SMALL_DEVICE } from '../letgo.js';
 import { step as pace, onLeave } from '../pace.js';
 import { early } from '../early.js';
-import { unzip } from '../sharper.js';
+import { tables as unpacked, few } from './crowd_table.js';
 import { SQUAD } from '../squad.js';
 import { babble } from '../audio.js';
 import { voiceLine } from '../voices.js';
@@ -41,22 +41,11 @@ const OPEN = new Set(), STOCK = new Map();      // (STOCK: the tables on the chi
  onLeave(() => { for (const C of [...OPEN]) C.dispose(); });
 
 // ---------------------------------------------------------------- THE TABLES
-// one body's moves, from one pack: the bones (a row for each moment), what the fingers are up to, and the list of what's where
-async function table(pack, m, step) {
-  const f = `${pack}_${m}.bin`, r = await fetch('./assets/folk/crowd/' + f + '?v=' + FILES[f], { priority: 'low' }); if (!r.ok) throw new Error('no moves: ' + f); const b = await unzip(await r.blob()); await step(); const n = new DataView(b).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); await step(); const o = 4 + n + ((4 - (n & 3)) & 3), C = H.bones * 8, A = new Int16Array(H.rows * C), F = new Int16Array(H.rows * 16);      // (a step as soon as it's come: whatever's waited on has used up this picture's go)
-  const back = function* (D, C, at) { const L = new Uint8Array(b, at, D.length), U = new Uint8Array(b, at + D.length, D.length), R = D.length / C; let k = 0; for (let c = 0; c < C; c++) { let p = 0; for (let y = 0; y < R; y++, k++) { const e = L[k] | U[k] << 8; p = p + (e >> 1 ^ -(e & 1)) << 16 >> 16; D[y * C + c] = p; } if (c % 3 === 2) yield; } };      // (three columns at a go, a few thousand numbers: 48 was a stutter in a headset)
-  for (const _ of back(A, C, o)) await step(); for (const _ of back(F, 16, o + A.length * 2)) await step(); await step(); H.A = A; H.F = F; return H; }
-// (all the packs somebody's model has, end to end: the rows at the top are how they're made (bone by bone, stood still) and four for whoever's just been a full one)
-async function tables(packs, m, step) {
-  const L = []; for (const p of packs) if (FILES[`${p}_${m}.bin`]) L.push(await table(p, m, step)); if (!L.length) throw new Error('no moves for ' + m); const H = L[0], W = H.bones, rows = 1 + LIVE + L.reduce((n, t) => n + t.rows, 0), moves = {}, half = new Uint16Array(rows * W * 8);
-  let y = 1 + LIVE; for (const t of L) { if (t.bones !== W) throw new Error('moves of another shape: ' + m); for (const k in t.moves) moves[k] = { ...t.moves[k], at: t.moves[k].at - t.live + y, name: k }; t.y = y; y += t.rows; }
-  const lut = (x) => HALF(x / 4096); for (let i = 0; i < W; i++) { const o = i * 8, r = H.rest[i]; half.set([HALF(r[0]), HALF(r[1]), HALF(r[2]), HALF(H.H[i]), 0, 0, 0, HALF(1)], o); for (let l = 1; l <= LIVE; l++) half.set([0, 0, 0, HALF(1), 0, 0, 0, HALF(1)], l * W * 8 + o); } await step();
-  const small = new Uint16Array(65536); for (const t of L) { const to = t.y * W * 8, A = t.A; for (let a = 0; a < A.length; a += 8192) { for (let i = a, e = Math.min(a + 8192, A.length); i < e; i++) { const x = A[i]; half[to + i] = x ? small[x & 65535] || (small[x & 65535] = lut(x)) : 0; } await step(); } }
-  return { m, W, rows, moves, half, packs: L, rest: H.rest, H: H.H, head: H.head, neck: H.neck, jaw: H.jaw, up: H.up, names: H.names, keep: null, pose: null, F: null };
-}
+// one body's moves: all the packs that have any for it, end to end (crowd_table.js does the working out, out of the way of the pictures)
+const bits = async (packs, m) => { const L = []; for (const p of packs) { const f = `${p}_${m}.bin`; if (!FILES[f]) continue; const r = await fetch('./assets/folk/crowd/' + f + '?v=' + FILES[f], { priority: 'low' }); if (!r.ok) throw new Error('no moves: ' + f); L.push(await r.blob()); } return L; };
+async function tables(packs, m, step) { const T = await unpacked(await bits(packs, m), LIVE, m, step); await step(); return { m, ...T, from: packs, keep: null, pose: null, F: null }; }
 // only the big bones, and the fingers, are looked at here (the rest's the chip's own business): kept small
-async function keepFew(T, bones, step) { const K = bones.length, P = T.pose = new Float32Array(T.rows * K * 8), F = T.F = new Float32Array(T.rows * 16); for (let k = 0; k < K; k++) for (let y = 0; y < T.rows; y++) P[(y * K + k) * 8 + 3] = P[(y * K + k) * 8 + 7] = 1; await step();
-  for (const t of T.packs) { const C = T.W * 8, A = t.A, G = t.F; for (let a = 0; a < t.rows; a += 48) { for (let y = a, e = Math.min(a + 48, t.rows); y < e; y++) { for (let k = 0; k < K; k++) for (let j = 0; j < 8; j++) P[((t.y + y) * K + k) * 8 + j] = A[y * C + bones[k] * 8 + j] / 4096; for (let j = 0; j < 16; j++) F[(t.y + y) * 16 + j] = G[y * 16 + j] / 1024; } await step(); } } T.keep = bones; T.packs = null; }
+async function keepFew(T, bones, step) { const { P, F } = await few(T, bones, step) || await few(await unpacked(await bits(T.from, T.m), LIVE, T.m, step, 'here'), bones, step, 'here'); T.pose = P; T.F = F; T.keep = bones; T.packs = null; }
 
 // ---------------------------------------------------------------- HOW THEY'RE DRAWN: the neighbours' own skin (ragdoll.js), its bones looked up in the table instead
 const VERT = `
