@@ -187,7 +187,7 @@ export class Neighbours {
 
   // ---------------------------------------------------------------- every picture
   update(dt) {
-    this.t += dt; const g = this.g, h = g.player.head, on = this.on; if ((this.due -= dt) <= 0) { this.speed = Math.hypot(h.x - this.was.x, h.z - this.was.z) / Math.max(0.1, 0.5 - this.due); this.was.copy(h); this.due = 0.5; this.think(h); } if (this.party) this.party.update(dt, h); if (!on.length && !this.all.length) return;
+    this.t += dt; const g = this.g, h = g.player.head, on = this.on; if ((this.due -= dt) <= 0) { this.speed = Math.hypot(h.x - this.was.x, h.z - this.was.z) / Math.max(0.1, 0.5 - this.due); this.was.copy(h); this.due = 0.5; this.think(h); } if (this.party) this.party.update(dt, h); if (this.brawl) this.brawl.update(dt); if (!on.length && !this.all.length) return;
     // (them and the family together, for whatever can be done to anybody: hits, slaps, taps, grabs)
     const A = this.all; let n = 0; for (const c of g.cast) A[n++] = c; for (const c of on) if (c.faded >= 1 && c.fadeTo >= 1) A[n++] = c; A.length = on.length ? n : 0; if (on.length) { if (g.player.cast === g.cast) g.player.cast = A; } else if (g.player.cast === A) g.player.cast = g.cast; if (!on.length) return;
     const G = g.dream && g.dream.guns, shots = G ? G.fired | 0 : 0; if (shots > this.shots) this.bang(h); this.shots = shots;      // (the secret bit: they jump at it)
@@ -205,6 +205,7 @@ export class Neighbours {
     if (R.indoors && R.indoors(h.x, h.z)) { this.inT += 0.5; if (this.inT > 15 && (this.on.length || this.kept.length || this.busy)) this.tidy(R); return; } this.inT = 0;
     const club = R.park && R.park.club, inClub = !!(club && club.near && club.inside(h.x, h.z)), W = this.walkers, B = this.party, most = B && B.C && B.C.on && inClub ? (this.lite ? 2 : 5) : (this.lite ? inClub || W && !(g.dream && g.dream.on) ? 6 : 5 : W ? 12 : 9); _L.length = 0; if (W) W.think(h);
     if (this.kept.length) this.returns(h, inClub);
+    if (!this.brawl && !this.brawlAsked && this.on.length && this.t > 6 && !this.busy) { this.brawlAsked = true; import('./brawl.js').then(m => { if (LIVE === this) this.brawl = m.join(this); }).catch(e => console.warn('fighting back', e)); }      // (hit them and some fight back, some run for it: brawl.js)
     if (!B && !this.partyAsked && R.park && R.placeId !== 'tewkes' && Math.hypot(h.x - CLUB.x, h.z - CLUB.z) < 125) { this.partyAsked = true; import('./club_busy.js').then(m => { if (LIVE === this) this.party = new m.BusyClub(this); }).catch(e => console.warn('the clubhouse crowd', e)); }      // (the clubhouse, packed: club_busy.js)
     for (const w of this.who) { const s = w.spot, c = w.c; if (c && (c.kept || c.leaving)) continue; if (s.club && B && B.has(w.P.id)) { if (c) c.fadeTo = 0; continue; } w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : 0); if (w.out) { if (w.rest) { if (c && !c.down) c.fadeTo = 0; continue; } if (!inClub) w.d = Math.min(w.d, 14); } if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
       if (c) { const d = w.out ? 0 : Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
