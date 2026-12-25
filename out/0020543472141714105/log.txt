@@ -1,5 +1,0 @@
-Khit 171s family plain: 1 of 40 counted, 0 counted twice, 0 hit somebody else
-Khit 171s by kind [tried, counted, twice] {"give":[6,0,0],"pat":[2,0,0],"past":[7,0,0],"turn":[2,1,0],"wave":[7,0,0],"hug":[2,0,0],"away":[1,0,0],"stepin":[4,0,0],"holdnear":[3,0,0],"grab":[2,0,0],"shake":[2,0,0],"eat":[1,0,0],"reach":[1,0,0]}
-Khit 171s wrongly [["turn","tommy",[1,1.97,"lArmR","slap"],-0.01,2]]
-Khit 171s ko 0 who ["tommy","joan","jimmy","lisa","michael","karen"]
-Khit 171s no errors
