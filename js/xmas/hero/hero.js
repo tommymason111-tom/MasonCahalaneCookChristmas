@@ -82,7 +82,8 @@ export class Hero {
     if (!WHO[id] || this.dead) return false; if (this.on === id || this.busy === id) return true; if (this.g.modeId !== 'roam' || this.calm) return false; const mine = this.busy = id;
     try {
       const [m, fx, no, sm, su, sa] = await Promise.all([FILES[id](), import('./fx.js'), import('./noise.js'), import('./smash.js'), import('./suit.js'), import('./say.js')]); const gone = () => this.dead || this.busy !== mine; if (gone()) return false;
-      if (!this.fx) { const f = new fx.Fx(this); await f.load(); if (gone()) { f.dispose(); return false; } this.fx = f; this.noises = no; } if (!this.smash) { this.smash = new sm.default(this); await this.smash.load(); } if (!this.suit) this.suit = new su.default(this); if (!this.lines) { this.lines = new sa.default(this); await this.lines.load(); } if (gone()) return false;
+      if (!this.fx) { const f = new fx.Fx(this); await f.load(); if (gone()) { f.dispose(); return false; } this.fx = f; this.noises = no; } if (!this.smash) { this.smash = new sm.default(this); this.smash.load().catch(e => console.warn('hero smash', e)); }      // (every wall in the place gone through, a sliver a picture: he needn't wait for it, a punch does)
+       if (!this.suit) this.suit = new su.default(this); if (!this.lines) { this.lines = new sa.default(this); await this.lines.load(); } if (gone()) return false;
       const so = this.g.solid; for (let i = 0; so && !so.done && i < 900; i++) { so.tick(this.xr ? 2 : 6); await picture(); if (gone()) return false; }      // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
       await this.suit.load(id); const h = new m.default(this); await h.load(); await this.card.pics.ahead(id, m.default.info.moves); if (gone()) return false;
       if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; return false; }
