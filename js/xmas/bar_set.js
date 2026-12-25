@@ -7,7 +7,7 @@ import { EXTRA_MESH } from '../foods.js';
 import { addHoldSpecs } from '../hold.js';
 import { Opener } from '../levels/sandybay_garden.js';
 import { CLUB } from '../levels/clubspec.js';
-import { thing, Vessel, KIND, mats, letGo, button, isThing } from './bar_things.js';
+import { thing, Vessel, KIND, mats, letGo, button, isThing, inR } from './bar_things.js';
 import { SPOT, FRIDGE, NAMES } from './bar_spots.js';
 
 const V3 = THREE.Vector3, H = Math.PI / 2, nY = [0, -1, 0], X = [1, 0, 0], Z = [0, 0, 1], nZ = [0, 0, -1];
@@ -27,8 +27,13 @@ const POSE = { muddler: [H, H, 0], barspoon: [H, H, 0], jug: [0, H / 2, 0], scoo
 const HOMES = { shakerlid: 'tinlid', pinewedge: 'pinewedge' };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _p = new V3(), _s = new V3(), ONE = new V3(1, 1, 1);
 
+const _lm = new THREE.Matrix4(), _ls = new THREE.Vector3();
 export class Kit {
-  constructor(g) { this.g = g; this.P = new Map(); this.flying = []; this.made = []; this.doors = []; const R = this.root = new THREE.Group(); R.name = 'behind the bar'; R.position.set(CLUB.x, 0, CLUB.z); R.rotation.y = CLUB.ry; R.userData.live = true; R.updateMatrixWorld(true); }
+  constructor(g) { this.g = g; this.P = new Map(); this.flying = []; this.made = []; this.doors = []; const R = this.root = new THREE.Group(); R.name = 'behind the bar'; R.position.set(CLUB.x, 0, CLUB.z); R.rotation.y = CLUB.ry; R.userData.live = true; R.updateMatrixWorld(true);
+    // (the gold line on a glass: pour up to here)
+    const L = this.line = new THREE.Mesh(new THREE.TorusGeometry(1, 0.036, 8, 48), new THREE.MeshBasicMaterial({ color: 0xffc62e, transparent: true, opacity: 0.95, depthTest: false })); L.name = 'the line'; L.geometry.rotateX(Math.PI / 2); L.renderOrder = 6; L.matrixAutoUpdate = false; L.visible = false; L.userData.live = true; L.raycast = () => {}; this.made.push(L.geometry, L.material); R.add(L); }
+  // the line round that glass, that full (m: where the glass is, in the bar's own frame)
+  mark(G, full, on = true, m = null) { const L = this.line; L.visible = on; if (!on) return; const d = G.v.d, y = d.y0 + (d.y1 - d.y0) * Math.max(0, Math.min(0.97, full)), r = inR(d, y) + (d.steel || d.col ? -0.001 : 0.0022); if (!m) { G.o.updateMatrix(); m = G.o.matrix; } L.matrix.copy(m).multiply(_lm.makeTranslation(0, y, 0)).scale(_ls.set(r, r * 0.7, r)); L.matrixWorldNeedsUpdate = true; }
   // a few at a time (step: a breather, so nothing's held up)
   async build(step) {
     const R = this.root, own = []; mats(); await step(); for (const id of ['strawberry', 'scoopice']) { thing(id); await step(); }

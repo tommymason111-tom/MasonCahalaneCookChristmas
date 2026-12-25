@@ -48,7 +48,7 @@ export class Bar {
   // ---------------------------------------------------------------- the menu
   pick(R) { if (this.state !== 'here') return; this.cardT = 0; this.pumps.away(); if (this.M) this.M.quit(null); this.M = null; const p = this.g.player; if (this.g.loose && this.g.loose.held) this.g.loose.drop(); new this.Make(this, R); this.g.sfx('ding', null, 0.6); if (p.flatHolder && p.flatHolder.held && !p.flatHolder.held.bar) p.flatDrop(); }
   away() { if (this.M) this.M.quit('All put away.'); else { this.pumps.away(); this.cardT = 0; this.told(null); } }
-  press() { if (this.M) { this.M.act(); return; } if (this.pumps.F) { this.pumps.press(); return; } const F = this.offer(); if (F) { this.give(F); return; } if (this.pumps.press()) return; if (this.near && !(this.cardT > 5)) this.ui.open(true); }
+  press(hold = false) { if (this.M) { this.M.act(hold); return; } if (this.pumps.F) { this.pumps.press(); return; } const F = this.offer(); if (F) { this.give(F); return; } if (this.pumps.press()) return; if (this.near && !(this.cardT > 5)) this.ui.open(true); }
   tap(ray) {
     if (this.state !== 'here') return false; if (this.M) { const J = this.M.job; if (J && J.big) { this.M.act(); return true; } const s = J && J.act && !J.hide && this.M.spot(_a); if (s) { const al = _b.subVectors(s, ray.origin).dot(ray.direction); if (al > 0 && al < 5 && Math.sqrt(Math.max(0, _b.lengthSq() - al * al)) < 0.1 + al * 0.05) { this.M.act(); return true; } } }
     if (this.near && this.ui.hitBoard(ray) < 3.5) { this.ui.open(true); return true; } return false; }
