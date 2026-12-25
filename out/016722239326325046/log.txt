@@ -1,0 +1,5 @@
+ro_iphone 18s ok 2 m/s Dot: hit at 2.0/2.4, 0.3 m up, 1.7 m along, deepest in the car 0.00, up again after 5.0 s, car went 2.6 m; worst 19 ms; said ["Merry Christmas! Mind the bumps!","OVERTAKE, then!","up"]
+ro_iphone 18s ok 6 m/s Barry: hit at 6.0/2.4, 0.4 m up, 10.0 m along, deepest in the car 0.00, up again after 6.0 s, car went 12.1 m; worst 12 ms; said ["I was mid-STEP!","up"]
+ro_iphone 18s ok 10 m/s Dot: hit at 10.0/2.4, 0.7 m up, 24.0 m along, deepest in the car 0.02, up again after 7.4 s, car went 29.1 m; worst 20 ms; said ["OVERTAKE, then!","up"]
+ro_iphone 18s ok 13.4 m/s Dot: hit at 13.2/2.4, 0.7 m up, 11.0 m along, deepest in the car 0.00, up again after 5.6 s, car went 16.7 m; worst 25 ms; said ["OVERTAKE, then!","up"]
+ro_iphone 18s PROBLEMS 1 warning sharper: strips could not be checked
