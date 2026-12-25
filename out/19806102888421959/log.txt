@@ -1,0 +1,17 @@
+b2 119s locals swings: 81 of 100 counted, 4 counted twice, 0 hit somebody else
+b2 119s by kind [tried, counted, twice] {"jab":[30,22,2],"slap":[38,32,2],"back":[12,10,0],"upper":[11,9,0],"chop":[9,8,0]}
+b2 119s   0.8-1.5 m/s: 8 of 17
+b2 119s   1.5-2.2 m/s: 14 of 17
+b2 119s   2.2-3.2 m/s: 35 of 37
+b2 119s   3.2-5 m/s: 24 of 29
+b2 119s   nearest -1..0.03 m: 16 of 21
+b2 119s   nearest 0.03..0.09 m: 38 of 43
+b2 119s   nearest 0.09..0.16 m: 23 of 29
+b2 119s   nearest 0.16..0.25 m: 4 of 6
+b2 119s   nearest 0.25..9 m: 0 of 1
+b2 119s   open: 49 of 60, took hold of them 0, of something else 0
+b2 119s   fist: 19 of 24, took hold of them 2, of something else 0
+b2 119s   late: 13 of 16, took hold of them 7, of something else 0
+b2 119s missed [["jab",1.1,0,43.78,"hettie"],["slap",1,0.013,2.32,"hettie"],["upper",2.5,0.111,45.33,"hettie"],["slap",0.9,0,16.41,"hettie"],["back",3.6,0.137,47.87,"hettie"],["jab",1.8,0.313,0,"hettie"],["chop",1.4,0.048,0,"hettie"],["slap",0.9,0.048,2.15,"hettie"],["jab",2,0.078,11.76,"hettie"],["back",4.2,0.137,8.63,"hettie"],["upper",1,0.081,2.17,"hettie"],["jab",2.2,0.107,3.7,"hettie"],["slap",1.7,0.106,3.45,"hettie"],["jab",4.4,0.195,5.78,"hettie"]]
+b2 119s ko 21 who ["hettie"]
+b2 119s no errors
