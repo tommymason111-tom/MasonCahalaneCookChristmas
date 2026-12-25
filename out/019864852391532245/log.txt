@@ -1,9 +1,0 @@
-HvrT 27s visit 1: picked to in 11.0 s; pictures looked at 201; [ms in | in the house | all of them ready to draw | still to come | why not]
-HvrT 27s    0 ms: 8|8|0|
-HvrT 27s    how far from you (m): joan 4.1, lisa 17.5, tommy 4.2, charli 9.6, paul 6.8, michael 5.1, sophie 6.2, jimmy 18
-HvrT 27s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   warning tubs Error: called off
-    at CALLED_OFF (http://localhost:32985/js/pace.js?v=196c22db0b:24:43)
-    at step (http://localhost:32985/js/pace.js?v=196c22db0b:29:73)
-    at async Tubs.make (http://localhost:32985/js/xmas/ch
