@@ -1,1 +1,20 @@
 lv8 8s SAYS sharper: strips could not be checked
+lv8 118s in {"walls":621,"near":48,"from":36,"asked":231,"hid":60,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+lv8 271s the light: gold, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: gold, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: sunset, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: sunset, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: dusk, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: dusk, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: night, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: night, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: 0.7, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: 0.7, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: 0.9, that picture: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: 0.9, a bit after: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: dawn, that picture: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: dawn, a bit after: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: day, that picture: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s the light: day, a bit after: 3 pictures, 0 wrong (most dots 1; as things were most 0)
+lv8 271s ALL: 58 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":150,"pieces":2946,"waiting":0,"asked":317}
+lv8 271s PROBLEMS 1 warning sharper: strips could not be checked
