@@ -1,5 +1,4 @@
 # NAN'S HALLWAY, FOR REAL (js/xmas/vrhall.js puts it round you in the headset; the phone's title is a picture of it): built here down to the last fir needle, lit by its own lamps
-import os
 from fir import *
 X0, X1, Y0, Y1, H = -1.75, 1.75, -1.7, 2.7, 2.42; PICS = None; DW, DH = 0.86, 2.04; TREE = (-1.165, 1.36); G = {}      # (G: what goes where when it's baked: bake.py)
 def grp(n, *o):
@@ -21,7 +20,7 @@ def _(n):
 def _(n): n.bsdf('#140c07', 0.9)
 @mat('oak')
 def _(n, up=0):
-    c1, c2 = '#a87a4a', '#7d5330'; p = n.vec(n.co(), rot=(math.pi / 2, 0, 0) if up == 1 else (0, 0, math.pi / 2)) if up and not (up == 2 and os.environ.get('OLDWOOD')) else n.co(); ring = n.noise(n.vec(p, (13, 1.4, 13)), 2.5, 4, 0.55, 0.7); fine = n.noise(n.vec(p, (150, 6, 150)), 3, 3, 0.6); w = n.math('SINE', n.math('MULTIPLY', ring, 30.0)); c = n.mix(c2, c1, n.map(w, -1, 1)); c = n.mix(c, '#4a2f1a', n.math('MULTIPLY', n.map(fine, 0.52, 0.75), 0.5)); n.bsdf(c, n.map(fine, 0.3, 0.7, 0.30, 0.45), normal=n.bump(fine, 0.0005, 0.35), coat=0.2, coatr=0.15)
+    c1, c2 = '#a87a4a', '#7d5330'; p = n.vec(n.co(), rot=(math.pi / 2, 0, 0)) if up else n.co(); ring = n.noise(n.vec(p, (13, 1.4, 13)), 2.5, 4, 0.55, 0.7); fine = n.noise(n.vec(p, (150, 6, 150)), 3, 3, 0.6); w = n.math('SINE', n.math('MULTIPLY', ring, 30.0)); c = n.mix(c2, c1, n.map(w, -1, 1)); c = n.mix(c, '#4a2f1a', n.math('MULTIPLY', n.map(fine, 0.52, 0.75), 0.5)); n.bsdf(c, n.map(fine, 0.3, 0.7, 0.30, 0.45), normal=n.bump(fine, 0.0005, 0.35), coat=0.2, coatr=0.15)
 @mat('brass')
 def _(n): n.bsdf(n.mix('#c89a4a', '#a87a34', n.noise(n.co(), 30, 3)), n.map(n.noise(n.co(), 60, 2), 0.3, 0.7, 0.16, 0.30), 1.0)
 @mat('gold')
@@ -279,7 +278,7 @@ def swags():
         pts.append(Vector(b)); grp('wires', tube('swag wire', pts, 0.0012, M('wire'), 5)); [bulb(p - Vector((0, 0, 0.006)), (rng.gauss(0, 0.2), rng.gauss(0, 0.2), -1), w, where='swag') for i, p in enumerate(pts) if i % 10 and i % 1 == 0]
     z = H - 0.135; go((X0 + 0.012, Y0 + 0.02, z), (X0 + 0.012, Y1 - 0.02, z), 5); go((X1 - 0.012, Y0 + 0.02, z), (X1 - 0.012, Y1 - 0.02, z), 5)
 def table():
-    m = M('oak'); cx, cy = X1 - 0.205, 1.30; t = box('table top', 0.34, 1.12, 0.026, cx, cy, 0.792, m, 0, 0.005, 3); grp('props', t, box('apron f', 0.018, 0.98, 0.095, cx - 0.135, cy, 0.697, m, 0, 0.002), box('apron b', 0.018, 0.98, 0.095, cx + 0.135, cy, 0.697, m, 0, 0.002), box('apron l', 0.26, 0.018, 0.095, cx, cy - 0.49, 0.697, M('oak', 2), 0, 0.002), box('apron r', 0.26, 0.018, 0.095, cx, cy + 0.49, 0.697, M('oak', 2), 0, 0.002), box('drawer', 0.012, 0.40, 0.070, cx - 0.146, cy, 0.710, m, 0, 0.003, 3), box('low shelf', 0.25, 0.96, 0.018, cx, cy, 0.150, m, 0, 0.003))
+    m = M('oak'); cx, cy = X1 - 0.205, 1.30; t = box('table top', 0.34, 1.12, 0.026, cx, cy, 0.792, m, 0, 0.005, 3); grp('props', t, box('apron f', 0.018, 0.98, 0.095, cx - 0.135, cy, 0.697, m, 0, 0.002), box('apron b', 0.018, 0.98, 0.095, cx + 0.135, cy, 0.697, m, 0, 0.002), box('apron l', 0.26, 0.018, 0.095, cx, cy - 0.49, 0.697, m, 0, 0.002), box('apron r', 0.26, 0.018, 0.095, cx, cy + 0.49, 0.697, m, 0, 0.002), box('drawer', 0.012, 0.40, 0.070, cx - 0.146, cy, 0.710, m, 0, 0.003, 3), box('low shelf', 0.25, 0.96, 0.018, cx, cy, 0.150, m, 0, 0.003))
     for a in (-1, 1):
         for b in (-1, 1): P = [(sx * r, sy * r, z) for z, r in ((0, 0.0125), (0.69, 0.021), (0.792, 0.021)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; F = [(3, 2, 1, 0), (8, 9, 10, 11)] + [(i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j) for i in range(2) for j in range(4)]; o = mesh('leg', P, F, M('oak', 1)); o.location = (cx + a * 0.138, cy + b * 0.488, 0); bevel(o, 0.003, 2); grp('props', o)
     k = lathe('drawer knob', [(0.008, 0), (0.006, 0.006), (0.006, 0.012), (0.013, 0.018), (0.015, 0.024), (0.011, 0.030), (0, 0.032)], M('brass'), 24, (cx - 0.152, cy, 0.745)); k.rotation_euler = (0, -math.pi / 2, 0); grp('props', k); top = 0.818
@@ -353,9 +352,9 @@ def behind():
     mt = box('mat', 0.78, 0.46, 0.018, 0, y + 0.31, 0.001, M('coir'), 0, 0.004); grp('back', mt); tx = bpy.data.curves.new('mat words', 'FONT'); tx.body = 'come in!'; tx.size = 0.17; tx.extrude = 0.0008; tx.resolution_u = 2; tx.align_x = 'CENTER'; tx.align_y = 'CENTER'; tx.font = bpy.data.fonts.load(FONT, check_existing=True); to = bpy.data.objects.new('mat words', tx); bpy.context.scene.collection.objects.link(to); tx.materials.append(M('felt', '#2a1a10')); to.location = (0, y + 0.31, 0.0195); to.rotation_euler = (0, 0, math.pi); grp('back', to)
     rng = random.Random(2); red, green, cream = '#96121f', '#1f4c34', '#c8a86a'; L = [('T', red), ('C', green), ('K', red), ('P', green)], [('L', red), ('M', green), ('S', red), ('J', green)]
     for side, row in zip((1, -1), L):      # (a rail of pegs each side: the Masons to one, the Cahalanes to the other)
-        cx = side * 1.145; grp('back', box('rail', 1.04, 0.020, 0.075, cx, y + 0.010, 1.545, M('oak', 2), 0, 0.004, 3))
+        cx = side * 1.145; grp('back', box('rail', 1.04, 0.020, 0.075, cx, y + 0.010, 1.545, M('oak'), 0, 0.004, 3))
         for i, (a, c) in enumerate(row): px = cx + (1.5 - i) * 0.255; pg = lathe('peg', [(0.009, 0), (0.007, 0.012), (0.0065, 0.034), (0.012, 0.042), (0.013, 0.050), (0.008, 0.056), (0, 0.057)], M('oak'), 18); pg.rotation_euler = (-math.pi / 2, 0, 0); pg.location = (px, y + 0.020, 1.580); grp('back', pg); stocking(px, y + 0.036, 1.520, c, a, rng)
-    l = area((0, y + 0.045, 1.44), (90, 0, 0), 0.6, 0.9, 2.2, (0.45, 0.62, 1.0)); l.visible_camera = l.visible_glossy = False; G.setdefault('lamps', []).append(l)
+    l = area((0, y + 0.045, 1.44), (90, 0, 180), 0.6, 0.9, 2.2, (0.45, 0.62, 1.0)); l.visible_camera = l.visible_glossy = False; G.setdefault('lamps', []).append(l)
 FONT = None
 def lamps(k=1.0):
     G.setdefault('lamps', []).extend([area((0, 0.2, H - 0.03), (0, 0, 0), 1.6, 2.4, 15 * k, (1, 0.86, 0.70)), area((0, Y0 + 0.05, 1.5), (90, 0, 0), 2.4, 1.6, 6 * k, (1, 0.88, 0.76))]);
