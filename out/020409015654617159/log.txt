@@ -1,3 +1,0 @@
-fSt 18s SAYS sharper: strips could not be checked
-fSt 34s no shadow drawn: {"skips":30,"draws":68,"house":1,"bits":12,"still":72,"moving":59,"swaps":80,"copies":8}
-fSt 34s PROBLEMS 1 warning sharper: strips could not be checked
