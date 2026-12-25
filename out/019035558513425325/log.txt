@@ -1,0 +1,18 @@
+e3piphone 4s ready
+e3piphone 9s in
+e3piphone 14s living_a 5325
+e3piphone 16s living_b 1538
+e3piphone 17s kitchen_a 1461
+e3piphone 19s kitchen_b 1481
+e3piphone 20s dining_a 1455
+e3piphone 22s dining_b 1817
+e3piphone 23s hall 1507
+e3piphone 25s inner 1442
+e3piphone 26s bath 1317
+e3piphone 28s spare 1308
+e3piphone 29s nan 1470
+e3piphone 31s study 1641
+e3piphone 32s util 1481
+e3piphone 33s garden_room 1224
+e3piphone 35s tree 1308
+e3piphone 35s PROBLEMS 2 warning sharper: strips could not be checked
