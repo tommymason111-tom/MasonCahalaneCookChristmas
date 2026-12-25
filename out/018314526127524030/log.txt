@@ -1,0 +1,2 @@
+CTD2 10s SAYS sharper: strips could not be checked
+CTD2 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":9612}
