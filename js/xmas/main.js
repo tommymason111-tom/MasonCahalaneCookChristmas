@@ -54,6 +54,7 @@ import * as lit from '../lightvol.js';      // (the light in a house as it reall
 import * as things from '../things.js';      // (the things you pick up, modelled from Tommy's photos)
 import { dressFood, dressHouse } from './remade.js';
 import { standAll } from '../levels/stand.js'; const TAPPED = /^(sb-(tap|basin|bath|shower)|basin-top|tk-(sink|bath|basin)|tl-shower-kit|out-tap|op-hose)$/;      // (the taps: which corners of the room are theirs is noted, for turning their handles. taps.js)
+const MOVERS = new Set(['sb-loo', 'tk-loo', 'sc-looroll', 'tl-loo-roll', 'sc-towelring', 'tl-towel-pink', 'tl-shaving-mirror', 'sc-standmirror', 'sb-pedalbin', 'tk-bin', 'steamer', 'washing-machine', 'tumble-dryer', 'sewing-machine', 'gd-chair', 'sc-curtain', 'tl-curtain-check', 'tl-pendant', 'tl-front-set', 'op-letterbox', 'op-doorbell', 'wheelie-bin']);      // (and what else has a part that moves: moving_parts.js says what, and how)
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { inStrips, picInStrips, bigPic } from '../sharper.js';
@@ -243,7 +244,7 @@ await by('what the house is made of', W, Promise.all([first && !W.again ? PICS :
 lit.start(SEL.place); PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
-room.placeId = SEL.place; try { await dressHouse(room, SEL.place); for (const s of room.stood || []) if (TAPPED.test(s.id)) s.moves = s.moves || {}; await standAll(room, scene); } catch (e) { console.warn('things', e); }
+room.placeId = SEL.place; try { await dressHouse(room, SEL.place); for (const s of room.stood || []) if (TAPPED.test(s.id) || MOVERS.has(s.id)) s.moves = s.moves || {}; await standAll(room, scene); } catch (e) { console.warn('things', e); }
 for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
 lp(58); await breath();      // (the loading screen gets a frame between the big steps)
 PM('atlas'); await atlasSigns(scene, { home: room.indoors, doors: (room.doors || []).map(d => d.group) }); mergeMaterialGroups(scene); await step();
@@ -449,6 +450,7 @@ const SNACK_WORDS = { mincepie: ['MINCE PIE!', 'FESTIVE!'], pigblanket: ['PIGGY!
   qstreet: ['THE PURPLE ONE!', 'QUALITY!'], celebration: ['CELEBRATE!', 'MINI!'], selectbox: ['HEROES!', 'ALL OF IT!'], sprout: ['SPROUT?!', 'WHY?!'], choc: ['CHOC!'], sausageroll: ['ROLL!'] };
 let lastBite = -1;
 function mouthGap(it) {
+  if (player.tiny) return player.tiny.mouth(it);
   it.obj.updateMatrixWorld(true); _a.setFromMatrixPosition(it.obj.matrixWorld);
   return Math.max(0, _a.distanceTo(player.mouth) - it.radius * 0.8);
 }
@@ -508,7 +510,7 @@ function hits() {
     if ((mode && mode.onHitWith && mode.onHitWith(c, it)) || (tubs && tubs.radar.caught(c, it))) continue;      // (Feed Nan: she catches it)
     _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
     if (game.feel) game.feel('food', it.vel.length(), it.type, part);
-    const res = c.hitBy(part, it.pos, _a, false);
+    const res = c.hitBy(part, it.pos, _a, false, it);
     { const hw = hitWord(res === 'ko' ? 'heavy' : it.vel.length() * it.def.mass > 1.5 ? 'medium' : 'light', it.type); sfx(hw.sfx, it.pos, hw.vol); showHit(words, hw, it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); }
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }
@@ -536,6 +538,7 @@ const touch = useTouch({
   onTurbo: () => { if (driving && driving.driving && !player.menuLock) driving.turbo.next(); },
   onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton(); return; } grabOrThrow(); },
   onGrab: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton && mode.onGrabButton(); return; } grabOrThrow(); },      // (food in your hand in Fling: you throw that)
+  onTrick: () => { if (antics) antics.mineGo(); },
   onJump: () => { if (loose && loose.held && loose.held.shoot) { loose.held.use.go(null); return; } jump(); },      // (the phone: SPACE takes a picture. extras/phone.js)
   onSit: () => toggleSit(),
   onPinch: (k) => { zoom.goal = THREE.MathUtils.clamp(zoom.goal * k, 1, ZOOM_MAX); return zoom.goal > 1.05; },
@@ -550,7 +553,7 @@ const touch = useTouch({
     if (bar && bar.tap(raycaster.ray)) return;
     if (dream && SEL.mode === 'roam' && dream.tap(raycaster.ray)) return;
     if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
-    if (extras && extras.tap(raycaster.ray)) return; if (tiny()) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
+    if ((antics && !player.tiny && antics.tap(raycaster.ray)) || (extras && extras.tap(raycaster.ray))) return; if (player.tiny) { player.tiny.tap(raycaster.ray); return; } if (tiny()) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     if (loose && loose.held && loose.held.use && loose.held.use.go(ray)) return;      // (something in your hand that you point and press. false: this tap's not for it, a door say)
     let best = null, bd = Infinity;
@@ -617,15 +620,17 @@ player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if ((drivi
 // JUMP: a hop. Sat down, it gets you up
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
-const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
+const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : player.scale < 0.5 ? 'You\'re far too small to drive!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
 await step(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 const seein = room.seein = room.park || room.parked ? new SeeIn({ scene, renderer, camera, room }) : null;
 // (a secret, at Sandy Bay: dream/dream.js)
 let farCopies = null; let dream = null; player.claim = (h, k) => !!(dream && SEL.mode === 'roam' && dream.press(h, k));      // (here before any of the surprises put themselves in front of it, whichever of them's in first)
 let dreaming = false, dreamT = 1; const wakeDream = () => { if (dream || dreaming || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; dreaming = true; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; }).catch(e => { dreaming = false; dreamT = G.time + 6; console.warn('dream', e); }); };
 let taps = null; const wakeTaps = () => { if (taps || W.dead || SEL.mode === 'fling') return; import('./taps.js').then(m => { if (!W.dead && !taps) taps = game.taps = XM.taps = new m.Taps(game, { renderer, camera, touch, loose: () => loose }); }).catch(e => console.warn('taps', e)); };      // (every tap runs: taps.js)
+let moving = null; const wakeMoving = () => { if (moving || W.dead || SEL.mode === 'fling') return; import('./moving.js').then(m => { if (!W.dead && !moving) moving = game.moving = XM.moving = new m.Moving(game, { renderer, camera, touch, loose: () => loose }); }).catch(e => console.warn('moving', e)); };      // (lids, curtains, letterboxes, the clock: things with moving parts: moving.js)
 let notes = null; const wakeNotes = () => { if (notes || W.dead) return; import('./home_notes.js').then(m => { if (!W.dead && !notes) notes = game.notes = new m.HomeNotes(game, { place: SEL.place, mode: () => mode, scene, renderer, camera }); }).catch(e => console.warn('notes', e)); };      // (little notes by the things you do at Nan's: home_notes.js)
 let hung = null; const wakeHung = () => { if (hung || W.dead) return; import('./hung.js').then(m => { if (W.dead || hung) return; hung = XM.hung = new m.Hung(game, { renderer, camera, details: () => details }); return hung.load(); }).catch(e => console.warn('hung', e)); };      // (the coats on the hooks and the clothes in the wardrobes: hung.js)
+let antics = null; const wakeAntics = () => { if (antics || W.dead || SEL.mode === 'fling') return; import('./antics.js').then(m => { if (!W.dead && !antics) antics = game.antics = XM.antics = new m.Antics(game, { everyone, mode: () => mode }); }).catch(e => console.warn('antics', e)); };      // (everybody's own tricks, on their own button: antics.js)
 let extras = null; const wakeExtras = () => { if (extras || W.dead) return; import('./extras/extras.js').then(m => { if (W.dead || extras) return; extras = game.extras = new m.Extras(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose, zoom }); return extras.load(); }).catch(e => console.warn('extras', e)); };      // (little things to find, fetched once you're in: extras/extras.js)
 let traffic = null, trafficking = false; const wakeTraffic = () => { if (traffic || trafficking || W.dead || !driving || !room.park || SEL.mode !== 'roam') return; trafficking = true; import('./traffic.js').then(m => m.Traffic.open(game, { driving, camera, renderer, mode: () => SEL.mode })).then(t => { if (!t) return; if (W.dead) return t.dispose(); traffic = game.traffic = XM.traffic = t; }).catch(e => console.warn('traffic', e)); };      // (the neighbours out in their cars: traffic.js)
 // a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
@@ -677,7 +682,7 @@ function inReach() {
 }
 // what GRAB would take: whoever you're looking at, close (they're picked up like in Fling), or else food or a loose prop in reach
 function aimTarget() {
-  if (player.scale < 0.5) return null;      // (the size of a toy: extras/mincepie.js)
+  if (player.scale < 0.5) return player.tiny ? player.tiny.aim() : null;      // (the size of a toy: extras/mincepie_hands.js)
   if (carrier && !carrier.who) { let best = null, bd = 2.1; camera.getWorldPosition(_a); camera.getWorldDirection(_b);
     for (const c of everyone()) { if (c.down || c.seated && c === null || (mode && mode.noGrab && mode.noGrab(c))) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
       if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2 && !lineBlocked(_a, _p0.set(p.x, p.y, p.z))) { bd = along; best = { c }; } } }
@@ -685,7 +690,7 @@ function aimTarget() {
   return inReach();
 }
 function grabOrThrow() {
-  if (G.over || tiny()) return;
+  if (G.over) return; if (player.tiny) { player.tiny.button(); return; } if (tiny() || (antics && antics.press())) return;      // (something of theirs on its way to you: batted. Tiny: it's taking hold of things)
   if (mode && mode.onThrow && mode.onThrow()) return;      // (the mop's a scrub, the phone's a snap: favours.js)
   if (teddy && teddy.play.holding) { teddy.play.grab(camera); return; }      // (Teddy's in your arms: he's put down, on his feet)
   if (carrier && carrier.who) { camera.getWorldDirection(_b); _b.y = 0; _b.normalize(); const v = 3 + Math.min(5, runSpeed) * 1.1; const c = carrier.launch(_b.x, _b.z, v, 3.2);
@@ -707,7 +712,7 @@ function updateTouchUI() {
     const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), ted = !!(teddy && teddy.play.holding), holding = !!(held || lh || ted || (carrier && carrier.who)), B = document.body.classList;
     // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
     if (!B.contains('ui-grabmode')) B.add('ui-grabmode');
-    touch.setGrab(holding ? (ted || lh && lh.putDown ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : lh && lh.scrub && lh.scrub(true) ? 'SCRUB' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
+    touch.setGrab(holding ? (ted || lh && lh.putDown ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : lh && lh.scrub && lh.scrub(true) ? 'SCRUB' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && !player.tiny && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
     if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); const w = lh.use && lh.use.word; if (w) { if (eat.textContent !== w || eat.classList.contains('off')) touch.setEatLabel(w, true); } if (B.contains('ui-noeat') !== !w) B.toggle('ui-noeat', !w); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
@@ -775,8 +780,8 @@ const plays = (p) => p.me === ME && p.place === SEL.place && (p.mode === SEL.mod
 function playHere(m) { SEL.test = false; SEL.mode = game.modeId = m; replay(); if (player.flatMode) touch.show(true); else startFlat(); }
 // (developer mode on a phone or computer: the test room's Nan's Hangry, begun where you're stood. Already in Nan's Hangry: that one does)
 function testHere() { if (SEL.mode === 'hangry') return true; if (SEL.mode === 'fling' || ME === 'joan') return false; if (mode && mode.dispose) mode.dispose(); SEL.test = true; SEL.mode = game.modeId = 'hangry'; mode = window.XM.mode = new Hangry(game); hud.setMode('hangry'); wantStart = false; startMode(); return true; }
-function setPaused(on) { paused = on; if (on) quiet('paused'); if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); if (on && dream) dream.hush(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
-function restartInPlace() { quiet('again'); if (fight) fight.stop(true); if (pool) pool.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
+function setPaused(on) { paused = on; if (on) quiet('paused'); if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); if (on && dream) dream.hush(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m), big: extras && extras.by.mincepie && extras.by.mincepie.phase === 'small' ? () => { setPaused(false); extras.by.mincepie.normal(); } : null }); }
+function restartInPlace() { quiet('again'); if (fight) fight.stop(true); if (antics) antics.stop(); if (pool) pool.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
@@ -1020,7 +1025,7 @@ function frame(simDt) {
   if (npc) npc.update(dt); else if (!npcAsked && XM.allIn && SEL.mode === 'roam') wakeNpc(); if (!dreaming && room.park && G.time > dreamT && SEL.mode === 'roam' && !(room.indoors && room.indoors(player.head.x, player.head.z))) wakeDream();      // (straight out of the door, with the family still arriving: it's ready by the time you're over the road)
   if (life) life.update(dt);
   if (loose) loose.update(dt);
-  if (tubs) tubs.update(dt); if (fight) fight.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, game, touch.hint);
+  if (tubs) tubs.update(dt); if (fight) fight.update(dt); if (antics) antics.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, game, touch.hint);
   if (carrier) carrier.update(dt);
   if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
   // nobody walks through anybody (or you). Whoever's in the middle of something with you stands their ground: it's the other one goes round,
@@ -1028,8 +1033,8 @@ function frame(simDt) {
   const dz = mode && mode.dz, mateR = dz && dz.c && dz.c.rag.mode !== 'ragdoll' ? dz.c.rag.root : null, mateX = mateR ? mateR.x - player.head.x : 0, mateZ = mateR ? mateR.z - player.head.z : 0, mateL = Math.hypot(mateX, mateZ), apart = mateR && mateL > 0.3 && mateL < 1.6;
   for (let i = 0; i < cast.length; i++) {
     const a = cast[i].rag; if (a.mode === 'ragdoll' || cast[i].seated) continue;
-    const dxp = a.root.x - player.head.x, dzp = a.root.z - player.head.z, dp = Math.hypot(dxp, dzp);
-    if (dp < 0.45 && dp > 1e-3 && !(cast[i].shot && player.flatMode)) { a.root.x += dxp / dp * (0.45 - dp); a.root.z += dzp / dp * (0.45 - dp); }
+    const dxp = a.root.x - player.head.x, dzp = a.root.z - player.head.z, dp = Math.hypot(dxp, dzp), ring = player.ring ?? 0.45;      // (ring: next to nothing while you're tiny, or they'd all slide off out of reach. extras/mincepie.js)
+    if (dp < ring && dp > 1e-3 && !(cast[i].shot && player.flatMode)) { a.root.x += dxp / dp * (ring - dp); a.root.z += dzp / dp * (ring - dp); }
     if (apart && cast[i] !== dz.c && !cast[i].glide && (dxp * mateX + dzp * mateZ) > 0 && (dxp * mateX + dzp * mateZ) < mateL * mateL) { const s = (dxp * mateZ - dzp * mateX) / mateL, q = 0.52 - Math.abs(s); if (q > 0) { const m = Math.min(q, 2.2 * dt) * (s < 0 ? -1 : 1) / mateL; a.root.x += mateZ * m; a.root.z -= mateX * m; } }
     for (let j = i + 1; j < cast.length; j++) { const b = cast[j].rag; if (b.mode === 'ragdoll' || cast[j].seated) continue;
       const dx = b.root.x - a.root.x, dy = b.root.z - a.root.z, d = Math.hypot(dx, dy);
@@ -1045,7 +1050,7 @@ function frame(simDt) {
   placeTags();
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt); lit.tick(dt, cast, room.floorAt, driving && driving.cars); { const to = lit.inside(_a.setFromMatrixPosition(camera.matrixWorld)) ? 0 : AO0, v = look.opts.ao + (to - look.opts.ao) * Math.min(1, dt * 3); look.opts.ao = Math.abs(to - v) < 0.02 ? to : v; }      // (the corners are as dark as they really are already where the light's as it really falls, so there's nothing left to work out on the screen, and it isn't)
-  if (eve) eve.tick(dt0, driving); windTick(dt); if (taps) taps.update(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
+  if (eve) eve.tick(dt0, driving); windTick(dt); if (taps) taps.update(dt); if (moving) moving.update(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
@@ -1183,7 +1188,7 @@ async function settle(p, last = false) {
   if (p.mode === 'hangry') { const had = new Set(scene.children); await shapesAhead(step); mode = new Hangry(game); const mine = scene.children.filter(o => !had.has(o)); for (const o of mine) { settleMaterials(o); scene.remove(o); stage.add(o); } if (mine.length) await Promise.race([renderer.compileAsync(stage, camera, scene), sleep(2000)]); for (const o of mine) if (o.parent === stage) { stage.remove(o); scene.add(o); }
     const j = who('joan'); if (j && greeters && greeters.includes('joan')) { const s = freeSpot(); onFeet(j, s.x, s.y, Math.random() * 6); try { j.rag.sync(); } catch (e) {} } }
   else hud.objective('');
-  makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (roam && XM.allIn) wakeTraffic(); if (roam && extras) { extras.dispose(); extras = game.extras = null; calmly(wakeExtras, 1500, () => W.dead); }      // (some of the surprises are only there in Free Roam)
+  makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (antics) antics.stop(); else if (XM.allIn) calmly(wakeAntics, 400, () => W.dead); if (roam && XM.allIn) wakeTraffic(); if (roam && extras) { extras.dispose(); extras = game.extras = null; calmly(wakeExtras, 1500, () => W.dead); }      // (some of the surprises are only there in Free Roam)
 }
 function startDetails() { PM('details'); detKnown = new Set(scene.children); if (AHEAD && W.settled) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
 const bringing = (async () => {
@@ -1204,7 +1209,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
@@ -1251,6 +1256,7 @@ async function dispose() {
   try { await Promise.race([Promise.all([bringing, half]), sleep(10000)]); } catch (e) {}
   tidy('cards', () => { hud.vr = game.vr = null; if (APP.ui && APP.ui.W && APP.ui.W.scene === scene) APP.ui.leave(); });
   tidy('hands', () => { if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); });
+  tidy('tricks', () => { if (antics) antics.dispose(); antics = game.antics = null; });
   tidy('fight', () => { if (fight) fight.dispose(); fight = game.fight = null; }); tidy('game', () => mode && mode.dispose && mode.dispose());
   tidy('pool', () => { if (pool) pool.dispose(); pool = game.pool = null; });
   tidy('traffic', () => { if (traffic) traffic.dispose(); traffic = game.traffic = null; });
@@ -1258,7 +1264,7 @@ async function dispose() {
   tidy('talk', () => { if (talk) talk.dispose(); talk = game.talk = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
   tidy('hung', () => { if (hung) hung.dispose(); hung = null; });
-  tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('notes', () => { if (notes) notes.dispose(); notes = game.notes = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort && APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
+  tidy('antics', () => { if (antics) antics.dispose(); antics = game.antics = null; }); tidy('moving', () => { if (moving) moving.dispose(); moving = game.moving = null; }); tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('notes', () => { if (notes) notes.dispose(); notes = game.notes = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort && APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   tidy('far', () => { if (farCopies) farCopies.dispose(); farCopies = null; });
   tidy('evening', () => { if (eve) eve.dispose(); eve = room.evening = null; });
