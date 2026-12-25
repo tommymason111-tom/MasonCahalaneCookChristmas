@@ -1,2 +1,17 @@
-r4 56s FAILED page.evaluate: Target crashed 
-r4 56s PROBLEMS 1 CRASH
+r4 46s there [ 'on', true, 9, true, 213 ]
+r4 48s P a parked one {"id":"pc-car-1","at":[-89.8,37.58],"cl":2.85,"near":0} 1s
+r4 63s    park [{"w":false,"a":null,"y":null,"still":null,"x":-89.8,"z":37.58,"adrift":false,"harm":0,"into":null},{"w":true,"a":-35,"y":0.77,"still":false,"x":-89.21,"z":37.59,"adrift":true,"harm":0,"into":0},{"w":true,"a":-117,"y":1.52,"still":false,"x":-89.09,"z":37.63,"adrift":true,"harm":0,"into":0},{"w":true,"a":-190,"y":1.03,"still":false,"x":-89.09,"z":37.63,"adrift":false,"harm":0,"into":0},{"w":true,"a":-274,"y":0.25,"still":false,"x":-89.09,"z":37.63,"adrift":false,"harm":0,"into":0}]
+r4 63s   round it {"slow":{"most":28.6,"at":11,"usual":4.5,"n":123},"live":[{"w":true,"a":-274,"y":0.25,"still":false,"x":-89.09,"z":37.63,"adrift":false,"harm":0,"into":0}],"alarms":1,"junk":true,"q":0,"nan":false} 0s
+r4 65s   another at the wreck {"w":true,"a":-360,"y":0,"still":false,"x":-89.12,"z":37.56,"adrift":false,"harm":0,"into":0} 1s
+r4 67s   gone off, and back {"left":0,"wreck":false,"live":false,"x":0,"z":0,"field":true,"shifts":false,"suns":false} 2s
+r4 69s F one of the family's {"id":"captur","cl":0.56,"at":[-12.1,3.9],"nans":true} 1s
+r4 74s    fam [{"w":false,"a":null,"y":null,"still":null,"x":-12.1,"z":3.9,"adrift":false,"harm":0,"into":0},{"w":true,"a":-72,"y":1.29,"still":false,"x":-10.98,"z":3.94,"adrift":true,"harm":0,"into":0},{"w":true,"a":-168,"y":1.64,"still":false,"x":-10.65,"z":3.84,"adrift":true,"harm":0,"into":0},{"w":true,"a":-360,"y":0,"still":false,"x":-10.72,"z":3.86,"adrift":false,"harm":0,"into":0}]
+r4 74s   it {"slow":{"most":10.9,"at":10,"usual":4.6,"n":120},"cast":"l:walk j:walk c:idle k:walk p:walk m:idle s:idle j:idle","sit":null} 0s
+r4 74s   back on its own while you watch {"w":false,"d":0,"ry":0,"blocks":0,"black":0,"rot":[0,0,0],"pos":[0,0,0]} 0s
+r4 75s C one of the police [[-15.895012690636475,71.18250425422092],true,"drive",8,true] 1s
+r4 77s   rocket 1 {"hp":5.32,"mode":"drive","rockets":1,"singed":false,"slow":{"most":8.7,"at":10,"usual":5,"n":27},"on":true,"x":-20.971853772241097,"z":72.73890424107026} 0s
+r4 77s   rocket 2 {"hp":2.65,"mode":"drive","rockets":2,"singed":true,"slow":{"most":14.7,"at":3,"usual":5.3,"n":27},"on":true,"x":-27.142121404506234,"z":76.16077585669584} 0s
+r4 78s   rocket 3 {"hp":-0.03,"mode":"dead","rockets":0,"singed":false,"slow":{"most":7.3,"at":21,"usual":4.8,"n":27},"on":true,"x":-31.318843819406837,"z":80.4652108289654} 0s
+r4 80s   over {"on":true,"mode":"dead","a":465,"still":false,"y":0.34} 1s
+r4 80s   used again {"w":false,"flip":false,"mat":true,"pane":true,"pos":[0,0,0],"wh":[0,0,0]} 0s
+r4 81s no errors
