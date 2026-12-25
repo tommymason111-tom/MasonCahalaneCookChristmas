@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { snowfall, squares, plain } from './snowfall.js';
 import { picture } from '../../pace.js';
+import { made } from '../made.js';
 
 const TAU = Math.PI * 2, V3 = THREE.Vector3;
 // MADE A BIT AT A TIME WHILE THE GAME'S BEING PLAYED: a thousandth and a half of a second of it, then the next picture (js/pace.js, which shares that out between everybody who's making something).
@@ -173,10 +174,14 @@ export class Wood {
     // (its lean, for the same trees every time)
   }
   async floor() {
+    const M = await made('wood'), g = M ? await M.shape('floor') : await this.snowy(); g.boundingSphere = new THREE.Sphere(new V3(0, 1, -4.5), 72); this.snow = this.add(new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'wood snow', uniforms: this.U, vertexShader: SNOW_V, fragmentShader: SNOW_F, toneMapped: false }))); this.snow.frustumCulled = false; this.snow.renderOrder = 1;
+  }
+  // (its shape: from where the firs are, so they're put in first)
+  async snowy() {
     const R = [], N = 84; for (let i = 0; i < 46; i++) R.push(0.42 * i + 0.0009 * i * i * i * 0.62); const nv = R.length * N, P = new Float32Array(nv * 3), G = new Float32Array(nv * 3), I = new Uint16Array((R.length - 1) * N * 6), NN = new Float32Array(nv * 3), e = 0.08, C = [0, -4.5]; let o = 0; for (let i = 0; i < R.length; i++) { for (let j = 0; j < N; j++, o += 3) { if (!(j & 3)) await breath(); const a = (j + (i & 1) * 0.5) / N * TAU, x = C[0] + Math.sin(a) * R[i], z = C[1] + Math.cos(a) * R[i], y = ground(x, z); P[o] = x; P[o + 1] = y; P[o + 2] = z; const nx = ground(x - e, z) - ground(x + e, z), nz = ground(x, z - e) - ground(x, z + e), l = Math.hypot(nx, 2 * e, nz); NN[o] = nx / l; NN[o + 1] = 2 * e / l; NN[o + 2] = nz / l;
       let ao = 1; for (const [p, q] of this.spots) { const d = Math.hypot(p - x, q - z); if (d < 2.6) ao *= 1 - 0.62 * Math.pow(1 - d / 2.6, 1.3); } for (const [p, q, s] of [[LAMP[0], LAMP[1], 0.8], [DOOR[0], DOOR[1] + 0.2, 1.4], [LODGE[0], LODGE[1], 2.8]]) { const d = Math.hypot(p - x, q - z); if (d < s) ao *= 0.55 + 0.45 * d / s; } const t = Math.max(1 - smooth(0.25, 0.75, path(x, z)), 0.55 * (1 - smooth(0.5, 1.1, Math.min(toLine(x, z, TRACK), toLine(x, z, [TRACK[4], ...OFF]))))); G[o] = ao; G[o + 1] = t; G[o + 2] = Math.max(0, 1 - smooth(0.86, 1.02, pond(x, z))); } }
     o = 0; for (let i = 0; i < R.length - 1; i++) for (let j = 0; j < N; j++, o += 6) { const a = i * N + j, b = i * N + (j + 1) % N, c = a + N, d = b + N; I[o] = a; I[o + 1] = c; if (i & 1) { I[o + 2] = I[o + 4] = d; I[o + 3] = a; I[o + 5] = b; } else { I[o + 2] = I[o + 3] = b; I[o + 4] = c; I[o + 5] = d; } } await breath();
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(NN, 3)); g.setAttribute('aG', new THREE.BufferAttribute(G, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); g.boundingSphere = new THREE.Sphere(new V3(C[0], 1, C[1]), 72); this.snow = this.add(new THREE.Mesh(g, new THREE.ShaderMaterial({ name: 'wood snow', uniforms: this.U, vertexShader: SNOW_V, fragmentShader: SNOW_F, toneMapped: false }))); this.snow.frustumCulled = false; this.snow.renderOrder = 1;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(NN, 3)); g.setAttribute('aG', new THREE.BufferAttribute(G, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g;
   }
   // snowdrops and crocuses, folded up in the ground till the lion's stood there
   async flowers() {
