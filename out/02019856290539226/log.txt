@@ -1,0 +1,27 @@
+z5 5s never answered: jimmy.lo.tex
+z5 5s never answered: jimmy.glb
+z5 12s   says gave up on jimmy.lo.tex
+z5 12s   says gave up on jimmy.glb
+z5 13s never answered: jimmy.lo.tex
+z5 13s never answered: jimmy.glb
+z5 20s   says gave up on jimmy.lo.tex
+z5 20s   says gave up on jimmy.glb
+z5 21s never answered: jimmy.lo.tex
+z5 21s never answered: jimmy.glb
+z5 28s   says gave up on jimmy.lo.tex
+z5 28s   says gave up on jimmy.glb
+z5 30s never answered: jimmy.lo.tex
+z5 30s never answered: jimmy.glb
+z5 32s   says the door: open without waiting any longer for people
+z5 35s karen:tewkes:hangry (got ready: sandybay): IN after 21.4 s, 7 there; 0 shaders
+z5 35s    bulbs: 0:0 2496:0.29 2559:0.3 2877:0.42 4392:0.6 16059:0.68 16100:0.76 16127:0.81 19276:0.96 20952:1
+z5 35s    CARD-play -6186 | CARD-karen -4183 | atlas -3092 | spawns -2838 | photos -2518 | CARD-tewkes -2355 | changed -2136 | put-away -2130 | cleared -2126 | begun -2126 | files -1061 | level -1054 | CARD-hangry -616 | go -427 | atlas 2450 | spawns 2691 | photos 2833 | light 4355 | warmup 4355 | family-ahead 4356 | details 4356 | compiled 6110 | linked 6138 | warm-tex 6268 | warm-refl 8569 | warm-geo 8569 | warm-frame 10663 | made 15955 | waiting 15956 | chosen 15956 | family 15975 | in-joan 15976 | in-lisa 15984 | in-tommy 16020 | in-charli 16021 | in-paul 16041 | in-michael 16088 | in-sophie 16098 | in-jimmy 16124 | ready 18224 | ready 18246 | left-done 18290 | walls 18558 | sent 19189 | nearly 21236 | rehearsed 21236 | vr-frame 21244
+z5 37s   says gave up on jimmy.lo.tex
+z5 37s   says gave up on jimmy.glb
+z5 38s    3 s later: 7 there, all in: false
+z5 39s PROBLEMS 12 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning gave up on jimmy.lo.tex
+   warning gave up on jimmy.glb
+   warning the house: on without waiting for jimmy
+   warning the door: open without waiting any longer for people
