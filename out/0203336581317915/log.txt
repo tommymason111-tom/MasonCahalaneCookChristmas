@@ -1,0 +1,2 @@
+smktewkesiphone 16s {"ms":7.3,"ms2":5.4,"cast":"lisa 0.4,-2.5 | joan -0.0,-1.6 | charli 3.8,-14.2 | karen 1.7,-13.3 | paul 6.7,-9.9 | michael 2.3,-13.3 | sophie 7.1,-5.4 | jimmy 6.5,-6.9","extras":null,"again":3.4}
+smktewkesiphone 16s PROBLEMS 2 warning sharper: strips could not be checked
