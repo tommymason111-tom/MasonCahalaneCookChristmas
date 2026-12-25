@@ -1,0 +1,10 @@
+B1p 24s in xr false
+B1p 30s time 1 mighty whole true fly:y*4.2 eyes:y*2.7 clap:y*0.9 bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at -0.0,-7.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 35s time 1 tinsel whole true swing:y*0.7 zip:no parcel:no bauble:y* yank:no dress:y* | walk | showing cord: strung,glue: a splat | after off nothing (0 before) head 1.77 at 0.1,-7.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 39s time 1 snow whole true vanish:y swap:no hat:y* steal:no storm:y* | walk | showing hero: specks,vanishing: smoke | after off nothing (0 before) head 1.77 at 0.1,-7.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 44s time 1 sunny whole true fly:y*0.8 throw:y*0.5 charge:y* beam:y* punch:y* lift:no stomp:y* | walk | showing hero: specks,sun hero: sunglasses | after off nothing (0 before) head 1.77 at 0.0,-7.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 50s time 2 mighty whole true fly:y*0.5 eyes:y*0.5 clap:y* bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at -0.0,-7.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 54s time 2 tinsel whole true swing:y* zip:no parcel:no bauble:y* yank:no dress:y* | walk | showing cord: strung,glue: a splat | after off nothing (0 before) head 1.77 at -0.0,-7.6 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 57s time 2 snow whole true vanish:y swap:no hat:y* steal:no storm:y* | walk | showing hero: specks,vanishing: smoke | after off nothing (0 before) head 1.77 at -0.0,-7.6 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 60s time 2 sunny whole true fly:y*0.5 throw:y*0.5 charge:y* beam:y* punch:y* lift:no stomp:y* | walk | showing hero: specks,sun hero: sunglasses | after off nothing (0 before) head 1.77 at -0.0,-7.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
+B1p 60s no errors
