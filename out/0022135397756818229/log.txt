@@ -1,3 +1,8 @@
 fg1 55s ready on mighty powers true broke false
 fg1 62s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 1, first hettie, teddy true, crowds 0
 fg1 62s ready to cut bits true, gore true, hettie myrtle kit true, models myrtle
+fg1 82s EVERY power at EVERY one of the family, gore on lisa: whole, joan: whole, tommy: whole, charli: whole, karen: whole, paul: whole, michael: whole, sophie: whole; the cutter was asked about one of them 0 times; in bits now: 
+fg1 83s LASER through a neighbour hettie cut after 0.00 s, pieces , others off: sophie thrown
+fg1 105s ... cleared, and back handed back after 0.0 s, kept false, back in undefined; back after 9.0 s, whole true, joints 10
+fg1 105s BANG by three neighbours, then the suit off hettie in bits,barry in bits,des in bits; pieces 6,6,6; after the suit's off: busy 0, inBits 0, joints 10,10,10, coming back in 0.0,here,here
+fg1 105s no errors
