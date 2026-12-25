@@ -1,2 +1,0 @@
-signs 26s {"signs":59,"falls":114,"left standing (car stopped or missed)":0,"not lying down":0,"through a wall":0,"bad":[]}
-signs 26s PROBLEMS 2 warning sharper: strips could not be checked
