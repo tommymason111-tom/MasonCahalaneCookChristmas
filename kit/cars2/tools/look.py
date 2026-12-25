@@ -52,5 +52,5 @@ def render(w, car, view, W, H, wheels=True, parts=(), mid=False):
     im = aces(im.reshape(h2, w2, 3) * 1.05); im = np.where(im <= .0031308, im * 12.92, 1.055 * np.maximum(im, 0) ** (1 / 2.4) - .055); return Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype('u1')).resize((W, H), Image.BOX)
 if __name__ == '__main__':
     out, w, car, vs = sys.argv[1:5]; W, H = (int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (640, 427); vs = vs.split(','); n = int(sys.argv[7]) if len(sys.argv) > 7 else min(3, len(vs)); im = Image.new('RGB', (W * n, H * -(-len(vs) // n)))
-    for i, v in enumerate(vs): im.paste(render(w, car, v, W, H), (i % n * W, i // n * H))
+    for i, v in enumerate(vs): im.paste(render(w, car, v, W, H, parts=[(w, car + '-in')] if os.environ.get('IN') else ()), (i % n * W, i // n * H))
     im.save(out, quality=92)
