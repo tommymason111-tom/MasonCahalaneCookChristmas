@@ -1,0 +1,2 @@
+hd2t 8s SAYS sharper: strips could not be checked
+hd2t 78s in {"walls":534,"near":48,"from":81,"asked":288,"hid":111,"ready":true} home undefined

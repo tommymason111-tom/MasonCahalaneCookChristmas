@@ -1,0 +1,18 @@
+n5 12s SAYS sharper: strips could not be checked
+n5 65s AFTER packed true | usual picture 8.9, slowest of 200 22.4 | 
+   alder: got ready in 154 pictures, slowest 26.0 | first seen: 10.8 (drawing 6.0), 15.4 (drawing 9.0), 10.3 (drawing 5.9) | 
+   basil: got ready in 198 pictures, slowest 33.5 | first seen: 11.6 (drawing 6.5), 13.9 (drawing 8.8), 11.5 (drawing 5.9) | 
+   hazel (about already): got ready in 118 pictures, slowest 30.5 | first seen: 12.3 (drawing 6.4), 15.5 (drawing 8.8), 13.1 (drawing 8.1) | 
+   jasmine (about already): got ready in 126 pictures, slowest 29.7 | first seen: 16.0 (drawing 8.6), 14.4 (drawing 9.7), 9.8 (drawing 5.5) | 
+   myrtle (about already): got ready in 114 pictures, slowest 37.1 | first seen: 20.2 (drawing 12.2), 18.9 (drawing 13.0), 13.1 (drawing 7.9) | 
+   rowan: got ready in 194 pictures, slowest 33.7 | first seen: 11.0 (drawing 6.4), 12.8 (drawing 7.8), 9.8 (drawing 6.1) | 
+   the first pictures of the 3 new ones: middle 13.9, worst 15.4 ms | getting them ready: middle 33.5, worst 33.7 ms
+n5 120s BEFORE packed true | usual picture 9.3, slowest of 200 35.7 | 
+   alder: got ready in 296 pictures, slowest 25.8 | first seen: 16.7 (drawing 10.0), 44.0 (drawing 18.9), 11.8 (drawing 7.9) | 
+   basil: got ready in 216 pictures, slowest 25.5 | first seen: 8.4 (drawing 5.1), 12.9 (drawing 7.9), 9.9 (drawing 6.0) | 
+   hazel (about already): got ready in 32 pictures, slowest 16.9 | first seen: 9.7 (drawing 5.9), 14.1 (drawing 7.8), 8.7 (drawing 5.6) | 
+   jasmine: got ready in 140 pictures, slowest 24.8 | first seen: 12.2 (drawing 7.4), 17.6 (drawing 10.7), 12.5 (drawing 7.1) | 
+   myrtle (about already): got ready in 32 pictures, slowest 21.7 | first seen: 11.7 (drawing 6.8), 12.9 (drawing 8.0), 9.5 (drawing 5.4) | 
+   rowan (about already): got ready in 34 pictures, slowest 20.4 | first seen: 10.3 (drawing 6.5), 13.7 (drawing 8.5), 10.0 (drawing 6.2) | 
+   the first pictures of the 3 new ones: middle 17.6, worst 44.0 ms | getting them ready: middle 25.5, worst 25.8 ms
+n5 121s PROBLEMS 1 warning sharper: strips could not be checked
