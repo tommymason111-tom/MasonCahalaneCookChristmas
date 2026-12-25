@@ -65,7 +65,11 @@ def whole(F):
     B = F.copy(); big = [k for k in L if k['w'] * k['h'] > 900 and min(k['w'], k['h']) > 11]
     for k in big: s = np.s_[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1]; q = F[s]; p = [(min(16, n - 1),) * 2 for n in q.shape[:2]]; c = clean(np.pad(q, [*p, (0, 0)], 'reflect')); B[s] = c[p[0][0]:p[0][0] + q.shape[0], p[1][0]:p[1][0] + q.shape[1]]
     return np.maximum(B, 0)
-B = whole(F) if not os.environ.get('RAW') else F; B = B + SUNF[..., None] * SUNC      # (the sun's own light: worked out dot by dot, so there's no grain in it)
+B = whole(F) if not os.environ.get('RAW') else F; 
+for ax, sg, a, b, c in H.get('tint', []):
+    for k in L:
+        if k['ax'] == ax and k['sg'] == sg and a < k['at'] < b: B[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1] *= np.array(c, 'f4')
+B = B + SUNF[..., None] * SUNC      # (the sun's own light: worked out dot by dot, so there's no grain in it)
 ii = ndimage.distance_transform_edt(own == 0, return_distances=False, return_indices=True); B = B[ii[0], ii[1]]      # (and nowhere on the picture's black)
 kp = float(min(np.percentile(B[mask], 99.9), H.get('top', 5.0))); print('pictures', w, h, 'brightest', kp, 'middling', np.median(B[mask]).round(3), B[mask].mean(0).round(3))
 rnd = rng.random((h, w, 1)); P8 = np.clip(srgb(np.clip(B / kp, 0, 1)) * 255 + rnd, 0, 255).astype('u1')      # (a grain finer than one step, so big soft shades don't show their steps)
@@ -74,7 +78,7 @@ air = pl['air']; nx, ny, nz = [int(v) for v in pl['size']]; G = np.zeros((6, nx,
 # (a gap with something close on both sides, between a coat and the wall or two things on a shelf: what's there takes the light of the room in front, not what little gets down the gap)
 tight = air & ((dist[0] + dist[1] < 0.3) | (dist[4] + dist[5] < 0.3))
 if META.get('tree') and any(q['name'] == 'the tree' for q in META['meshes']):      # (nor in the tree: how much of the room gets in to each sprig's the tree's own)
-    b = H['box']; X, Y, Z = np.meshgrid(*[b[2 * i] + (np.arange(n) + 0.5) * (b[2 * i + 1] - b[2 * i]) / n for i, n in enumerate((nx, ny, nz))], indexing='ij'); tight |= air & (np.hypot(X - META['tree']['x'], Z - META['tree']['z']) < 0.66 * np.clip(1.1 - Y / 2.3, 0, 1)) & (Y > 0.25)
+    b = H['box']; X, Y, Z = np.meshgrid(*[b[2 * i] + (np.arange(n) + 0.5) * (b[2 * i + 1] - b[2 * i]) / n for i, n in enumerate((nx, ny, nz))], indexing='ij'); tight |= air & (np.hypot(X - META['tree']['x'], Z - META['tree']['z']) < 0.66 * np.clip(1.1 - (Y - H.get('floor', 0.0)) / 2.3, 0, 1)) & (Y - H.get('floor', 0.0) > 0.25)
 ai0 = air; air = air & ~tight; print('gaps', int(tight.sum()))
 def grow(g, k, n, size=3):
     k = k.copy()
@@ -103,6 +107,9 @@ for f, (ax, sg) in enumerate(DIRS):      # (inside a wall, light for something f
             for q in (1, -1): m = moved(k, b, q); t += m; s += moved(g, b, q) * m[..., None]
         new = (t > 0) & ~k; g[new] = s[new] / t[new][:, None]; k = k | new
     k = front(k, g, 1); ok6[f] = k; G[f] = g
+for x, a, b, z, r, c in H.get('shade', []):      # (a lit lampshade: the air right round it's as bright as its cloth is with the bulb behind it, whichever way that faces)
+    q = [H['box'][2 * i] + (np.arange(n) + 0.5) * (H['box'][2 * i + 1] - H['box'][2 * i]) / n for i, n in enumerate((nx, ny, nz))]; X, Y, Z = np.meshgrid(*q, indexing='ij'); k = np.clip((r + 0.26 - np.hypot(X - x, Z - z)) / 0.13, 0, 1) * np.clip((Y - a + 0.15) / 0.1, 0, 1) * np.clip((b + 0.15 - Y) / 0.1, 0, 1)
+    for f in range(6): g = G[f]; g += (np.maximum(g, np.array(c, 'f4')) - g) * (k * ok6[f])[..., None]
 kv = float(min(np.percentile(G[:, air], 99.95), H.get('top', 5.0) * 1.4)); print('air', nx, ny, nz, 'brightest', kv, 'middling', np.median(G[:, air]).round(3), 'six ways', G[:, air].mean((1, 2)).round(3)); cols = 16; n = 6 * ny; rows = -(-n // cols); V = np.zeros((rows * nz, cols * nx, 3), 'f4')
 for f in range(6):
     g = G[f]; k = ok6[f].copy()
@@ -110,7 +117,7 @@ for f in range(6):
     for y in range(ny): i = f * ny + y; r, c = i // cols, i % cols; V[r * nz:(r + 1) * nz, c * nx:(c + 1) * nx] = g[:, y].transpose(1, 0, 2)
 V8 = np.clip(srgb(np.clip(V / kv, 0, 1)) * 255 + 0.5, 0, 255).astype('u1'); bits = (sum((ok6[f].astype('u1') << f) for f in range(6)) + np.round(SUNA * 3).astype('u1') * 64).transpose(1, 2, 0)      # (y, z, x)
 def webp(a, q): b = io.BytesIO(); Image.fromarray(a).save(b, 'WEBP', quality=q, method=6); return b.getvalue()
-pic = webp(P8, int(os.environ.get('QP', 90))); vol = webp(V8, int(os.environ.get('QV', 92))); bit = gzip.compress(bits.tobytes(), 9); r4 = lambda v: round(float(v), 4)
+pic = webp(P8, int(os.environ.get('QP', 90))); vol = webp(V8, int(os.environ.get('QV', 92))); bit = gzip.compress(bits.tobytes(), 9, mtime=0); r4 = lambda v: round(float(v), 4)
 j = dict(box=list(H['box']), n=[nx, ny, nz], push=H.get('push', 0.05), relief=H.get('relief', 1.0), pic=dict(w=w, h=h, k=r4(kp), at=0, len=len(pic)), vol=dict(cols=cols, k=r4(kv), at=len(pic), len=len(vol)), bits=dict(at=len(pic) + len(vol), len=len(bit)), charts=[[k['ax'], k['sg'], r4(k['at']), *[r4(v + d) for v, d in zip(k['full'], (-0.002, -0.002, 0.002, 0.002))], r4(k['u0']), r4(k['v0']), r4(k['u1']), r4(k['v1']), k['x'], k['y'], k['w'], k['h'], int((SUNF[k['y']:k['y'] + k['h'], k['x']:k['x'] + k['w']] > 0).any())] for k in L])
 J = json.dumps(j, separators=(',', ':')).encode(); J += b' ' * (-len(J) % 4); out = struct.pack('<I', len(J)) + J + pic + vol + bit; os.makedirs(ROOT + '/assets/light', exist_ok=True); open(f'{ROOT}/assets/light/{PLACE}.lit', 'wb').write(out); print('pictures', len(pic), 'air', len(vol), 'which', len(bit), 'places', len(J), 'all', len(out))
 D = {os.path.basename(f)[:-4]: hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] for f in sorted(glob.glob(ROOT + '/assets/light/*.lit'))}
