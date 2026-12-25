@@ -1,0 +1,8 @@
+k4 7s SAYS sharper: strips could not be checked
+k4 28s pictures packed: true (real)
+k4 37s alder made in 7.9 s | ready-made in the packs: true | used it: false | longest stops in ragdoll.js: 96 | fin|./assets/folk/alder.glb|19835:-1424590901:108312:91213403|v=6630aaa1e4|packe... packed
+k4 45s heather made in 7.0 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 102 | fin|./assets/folk/heather.glb|20845:189019869:107367:937587987|v=6630aaa1e4|pack... packed
+k4 57s bracken made in 10.8 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 216, 91 | fin|./assets/folk/bracken.glb|20061:347394499:104562:1763636701|v=6630aaa1e4|pac... packed
+k4 65s linden made in 7.5 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 121 | fin|./assets/folk/linden.glb|20764:129163404:107004:-902022014|v=6630aaa1e4|pack... packed
+k4 72s saved  | 0.0 MB
+k4 72s PROBLEMS 1 warning sharper: strips could not be checked
