@@ -5,7 +5,7 @@
 //                                go to the graphics chip, one to a picture. on(): is it still wanted?
 //   await shaders(o, on)         only the first bit of that
 import * as THREE from 'three';
-import { picture, onLeave } from './pace.js';
+import { picture, onLeave } from './pace.js'; import { PHONE } from './quality.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
 let G = null, queue = null; export const earlyFor = (game) => { G = game; quick(game.renderer); }; onLeave(() => { G = queue = null; });
 // (ASKING FOR A SHADER went through everything there is, every time, looking for what lights are on: thousands of things, for each one of them. The lights are looked for
@@ -37,8 +37,8 @@ export async function early(o, pics = [], on = () => true) {
   if (!await shaders(o, on)) return; const { renderer, scene } = G;
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
   for (const t of pics) { if (!on()) return; renderer.initTexture(t); await picture(); }
-  // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
+  // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. (On a phone, one corner of it squashed to nothing, a long way under the ground: hero/first.js says why.) By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
   const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isBatchedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
-  for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
-    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } }      // (emptied first: or its numbers would go from the chip with it)
+  for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, PHONE ? 3 : 0);
+    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; if (PHONE) { q.matrix.makeScale(0, 0, 0).setPosition(0, -500, 0); q.matrixWorld.copy(q.matrix); } scene.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } }      // (emptied first: or its numbers would go from the chip with it)
 }

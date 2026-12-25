@@ -17,6 +17,7 @@
 //   R.land(out, n) somewhere for the next of them to turn up, with room and sky over it; n, how many goes it's had: in front of him, then all the way round, then the lawn, then the road. Never give one up: ask again in a second (R.open(x, z) is there room just there?)
 // Nobody the first minute. Then one, a rest, then two, three, and up to five with a big one among them; never more than two at him at once. Beaten? The suit runs down for a few seconds, they stand and jeer, and he's full again: nothing's lost.
 // IN THE HEADSET nothing's ever done to what you see: being hit is a buzz, a noise, sparks on your hands and your power. None of them comes nearer than arm's length, and one behind you growls, with an arrow to say where.
+import { ghost } from './first.js';
 import * as THREE from 'three';
 import { picture } from '../../pace.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _g = { x: 0, z: 0 }, HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -55,7 +56,7 @@ export class Raid {
   // (got ready while the suit goes on; but he's never kept waiting longer than that for it)
   soon(ms) { return this.army || !this.on || this.broke ? Promise.resolve() : Promise.race([Promise.resolve(this.load()), new Promise(r => setTimeout(r, ms))]); }
   // (the first of anything's the slow one: its shadow's shader, its shapes sent to the chip, where the laser can hit it. So all that's done here, with none of it to be seen: one of each made and put away, and an empty drawing of them for three pictures)
-  async first(S, kinds = []) { const B = S.B, H = this.H, e = H.eye; for (const k of kinds) { const f = S.spawn(k, e.x, e.z, 0); if (f) { f.mid.copy(f.pos); S.near(f.mid, 0.1); S.ray(_a.copy(f.mid).setZ(f.mid.z - 2), _b.set(0, 0, 1), 3); S.ray(_a.copy(f.P[f.K.at.head]).setX(_a.x - 2), _b.set(1, 0, 0), 3); S.clear(); } await picture(); if (H.dead) return; } if (!B || !B.whole || !B.whole.boundingSphere) return; const L = [B.whole, B.cut].filter(Boolean), free = () => !B.na && !B.nb && !H.dead;
+  async first(S, kinds = []) { const B = S.B, H = this.H, e = H.eye; for (const k of kinds) { const f = S.spawn(k, e.x, e.z, 0); if (f) { f.mid.copy(f.pos); S.near(f.mid, 0.1); S.ray(_a.copy(f.mid).setZ(f.mid.z - 2), _b.set(0, 0, 1), 3); S.ray(_a.copy(f.P[f.K.at.head]).setX(_a.x - 2), _b.set(1, 0, 0), 3); S.clear(); } await picture(); if (H.dead) return; } if (!B || !B.whole || !B.whole.boundingSphere) return; const L = [B.whole, B.cut].filter(Boolean), free = () => !B.na && !B.nb && !H.dead; await ghost(H, B, free);
     for (let i = 0; i < 4 && free(); i++) { for (const m of L) { if (!i) { m.all = m.casters = m._multiDrawCount = 0; m.castShadow = m.visible = true; } m.boundingSphere.center.copy(e); m.boundingSphere.radius = 3; m.matrix.elements[13] = 1e-4 * (i + 1); m.matrixWorldNeedsUpdate = true; m.updateMatrixWorld(); } await picture(); } if (free()) for (const m of L) m.visible = false; }
   start() { if (this.L.length) { if (this.P) this.P.clear(); return; } const w = this.wave, c = this.count; this.fresh(); this.wave = Math.max(0, w - 1); this.count = c; if (this.on && !this.broke) this.load(); }
   // the suit's off: they give up, and go. (at once: he's in a car, or in Narnia, or it's a new game)
