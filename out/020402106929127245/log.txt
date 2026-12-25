@@ -1,0 +1,18 @@
+dg2 108s at the door 0.1 3.6 road 6.9 lane 53
+dg2 108s in captur true
+dg2 108s at it at 11: missed nearest 2.6 swerved 2.7 frights 1 mode road apart  fist 1
+dg2 108s   after 9s road v 4.5 lat 0 tries 0 true
+dg2 108s at it at 11: missed nearest 2.4 swerved -2.7 frights 1 mode road apart  fist 1
+dg2 108s   after 9s road v 6.5 lat 0 tries 0 true
+dg2 108s at it at 11: missed nearest 2.2 swerved -2.3 frights 1 mode road apart  fist 1
+dg2 108s   after 9s road v 6.5 lat 0 tries 0 true
+dg2 108s at it at 11: missed nearest 2.2 swerved -2.3 frights 1 mode road apart  fist 1
+dg2 108s   after 9s road v 6.5 lat 0 tries 0 true
+dg2 108s at it at 11: missed nearest 8.3 swerved 0 frights 1 mode road apart  fist 0
+dg2 108s   after 9s back v 0.4 lat 0 tries 3 true
+dg2 108s at it at 11: missed nearest 10.9 swerved 0 frights 0 mode road apart  fist 0
+dg2 108s   after 9s road v 6.1 lat 0 tries 0 true
+dg2 108s at it at 11: missed nearest 8.2 swerved 1.6 frights 1 mode road apart true fist 0
+dg2 108s   after 9s hit v 0 lat 1.6 tries 4 true
+dg2 108s cars 9 most moving 9 ways {"road":15535,"out":3729,"road!":349,"hit!":335,"back!":265} overlaps {} people inside {} biggest jump 0 counts {"frights":6,"hits":2,"homes":0,"outs":13} ms each picture 0.334 worst 38.3 near/far {"near":0,"far":2}
+dg2 109s no errors
