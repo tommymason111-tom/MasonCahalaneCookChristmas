@@ -14,7 +14,9 @@ if __name__=='__main__':
     I=[json.loads(l) for l in open(D+'/clips.txt')]; done=json.load(open(D+'/heard.json')) if os.path.exists(D+'/heard.json') else {}
     todo=[i for i in I if i['n'] not in done][:int(sys.argv[1])]
     with ProcessPoolExecutor(3) as P:
-        for r in P.map(one,todo,chunksize=2): done[r[0]]=r[1:]
+        for r in P.map(one,todo,chunksize=2):
+            done[r[0]]=r[1:]
+            if len(done)%20==0: json.dump(done,open(D+'/heard.json','w'))
     json.dump(done,open(D+'/heard.json','w')); print(len(done),'of',len(I))
     for n,(al,m,say,h) in done.items():
         if al is None or al[0]<al[1] or m<float(sys.argv[2]): print(n,al,m,'|',say,'|',h)
