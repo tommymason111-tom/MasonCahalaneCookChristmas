@@ -1,0 +1,21 @@
+d_reach 11s console sharper: strips could not be checked
+d_reach 26s [["details",42,true,"tubs",0,"extras","sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny,suitcase,selfie,statues,scooter,plug,stars,clubhouse"],["inside something that opens first",[]]]
+d_reach 26s bar ["bar","tin",[-265.15,1.04,71.09],"before",0.4,"now",0.28,501,[-264.67,71.09],[-264.79,71.09]]
+d_reach 26s bar ["bar","mint",[-265.01,1.13,70.36],"before",0.4,"now",0.28,501,[-264.53,70.36],[-264.65,70.36]]
+d_reach 26s bar ["bar","orangeslice",[-265.03,1.06,70.65],"before",0.34,"now",0.23,528,[-264.61,70.71],[-264.73,70.71]]
+d_reach 26s bar ["bar","berries",[-264.91,1.08,70.65],"before",0.23,"now",0.11,610,[-264.61,70.71],[-264.73,70.71]]
+d_reach 26s bar ["bar","strawberry",[-264.9,1.08,70.66],"before",0.22,"now",0.1,618,[-264.6,70.66],[-264.72,70.66]]
+d_reach 26s bar ["bar","cherry",[-264.87,1.09,70.51],"before",0.22,"now",0.1,618,[-264.57,70.51],[-264.69,70.51]]
+d_reach 26s bar ["bar","straw",[-265.09,1.09,70.75],"before",0.4,"now",0.28,501,[-264.61,70.75],[-264.73,70.75]]
+d_reach 26s bar ["bar","orange",[-265.79,1.35,74.33],"before",0.24,"now",0.24,701,[-265.49,74.33],[-265.49,74.33]]
+d_reach 26s bar ["bar","milkf",[-265.69,1.35,73.76],"before",0.24,"now",0.24,583,[-265.39,73.76],[-265.39,73.76]]
+d_reach 26s bar ["bar","milk",[-264.25,1.04,66.05],"before",0.46,"now",0.34,514,[-263.77,66.29],[-263.83,66.05]]
+d_reach 26s bar ["bar","teatin",[-264.32,1.04,66.4],"before",0.43,"now",0.32,467,[-263.84,66.58],[-263.96,66.58]]
+d_reach 26s bar ["bar","cocoatin",[-264.32,1.03,66.51],"before",0.41,"now",0.28,481,[-263.84,66.63],[-263.96,66.57]]
+d_reach 26s bar ["bar","orangehot",[-264.21,1.04,66.76],"before",0.28,"now",0.16,586,[-263.85,66.76],[-263.97,66.76]]
+d_reach 26s bar ["bar","optic gin",[-265.75,1.56,71.19],"before",0.78,"now",0.67,142,[-264.73,71.37],[-264.85,71.37]]
+d_reach 26s bar ["bar","optic orange liqueur",[-265.47,1.56,69.72],"before",0.78,"now",0.67,142,[-264.45,69.9],[-264.57,69.9]]
+d_reach 26s club PLAY 501, PLAY 301, PLAY ROUND THE CLOCK, PLAY JUST A THROW, darts, telly x4, door toilets, door staff, door store, lights x2, lamp x16, juke, fan, sway flag x10, sway plant, sway spider, sway merry, sway sea, sway huts, gift x4, tree, blind x10, bingo
+d_reach 26s counts {"door":{"all":12,"oldNo":0,"nowNo":0,"lean":0},"club":{"all":63,"oldNo":41,"nowNo":0,"lean":4},"bar":{"all":126,"oldNo":9,"nowNo":0,"lean":8},"tap":{"all":2,"oldNo":2,"nowNo":0,"lean":2},"food":{"all":7,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":39,"oldNo":0,"nowNo":0,"lean":0}} checked 249
+d_reach 26s not reachable before 52 now 0
+d_reach 26s PROBLEMS 1 warning sharper: strips could not be checked

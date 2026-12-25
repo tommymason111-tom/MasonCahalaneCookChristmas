@@ -1,1 +1,7 @@
 d_chaos 12s console sharper: strips could not be checked
+d_chaos 21s up {"state":"here","ms":10168,"worst":40.8,"over40":1,"head":1.62}
+d_chaos 24s left espressomartini 2 Stand it on the black mat {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 27s left espressomartini 4 Pick up the ice scoop {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 32s left espressomartini 6 Tip it into the shaker {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 37s left espressomartini 8 Pick up the shaker {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 43s left espressomartini 11 Put the ice scoop down first {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
