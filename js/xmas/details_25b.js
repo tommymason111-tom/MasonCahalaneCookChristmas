@@ -13,6 +13,7 @@
 //  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
 import * as things from '../things.js';
+import { sameFor } from '../perf.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
 import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, inZone, coffeeTable, anchorsOf } from './details_find.js';
@@ -263,9 +264,26 @@ function birdGeos() {
   const wing = new THREE.BoxGeometry(0.05, 0.004, 0.045); wing.translate(0.025, 0, 0);
   return { body: [body, head, beak, tail], wing };
 }
+// EVERY MODELLED BIRD THERE IS IN ONE DRAW, bodies and wings and all (each kind used to be two, ten in all, wherever you looked): one that's
+// sat still, or not there, simply hasn't its wings, or itself, in it
+const BIRDS = ['sparrow', 'robin', 'gull', 'pigeon'], ROOM = 60;
+function aviary(D, kind, n, real) {
+  if (!BIRDS.includes(kind)) return null; const [g0, mat] = things.parts('xd-' + kind)[0], [w0, wm] = things.parts('xd-' + kind + '-wing')[0]; if (wm !== mat) return null;
+  const A = D.aviary || (D.aviary = new Map()); let a = A.get(mat);
+  if (!a) { const L = BIRDS.flatMap(k => ['xd-' + k, 'xd-' + k + '-wing']).map(id => (things.parts(id) || [])[0]).filter(p => p && p[1] === mat && Object.keys(p[0].attributes).sort().join() === Object.keys(g0.attributes).sort().join()).map(p => p[0]);
+    const bm = new THREE.BatchedMesh(ROOM, L.reduce((q, g) => q + g.attributes.position.count, 0), Math.max(1, L.reduce((q, g) => q + (g.index ? g.index.count : 0), 0)), mat); bm.material = sameFor(mat, bm); bm.name = 'birds'; bm.frustumCulled = false; bm.perObjectFrustumCulled = true; bm.sortObjects = false; bm.raycast = () => {}; bm.userData.details = bm.userData.live = true;
+    A.set(mat, a = { bm, ids: new Map(L.map(g => [g, bm.addGeometry(g)])), n: 0 }); D.scene.add(bm); }
+  if (!a.ids.has(g0) || !a.ids.has(w0) || a.n + n * 3 > ROOM) return null; a.n += n * 3;
+  const bm = a.bm, sz = things.size('xd-' + kind), at = sz[0] * 0.3, S = new THREE.Vector3(real, real, real), S1 = new THREE.Vector3(1, 1, 1), w = new THREE.Matrix4(), q = new THREE.Quaternion(), I = Array.from({ length: n }, () => [g0, w0, w0].map(g => { const id = bm.addInstance(a.ids.get(g)); bm.setMatrixAt(id, w); bm.setVisibleAt(id, false); return id; }));
+  return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { const [b, ...W] = I[i]; bm.setVisibleAt(b, !!vis); for (const id of W) bm.setVisibleAt(id, !!(vis && flap)); if (!vis) return;
+      _q.setFromEuler(_e.set(pitch, yaw, 0, 'YXZ')); _m.compose(p, _q, S); bm.setMatrixAt(b, _m); if (!flap) return;
+      for (const s of [0, 1]) { w.compose(_v.set(s ? -at : at, sz[1] * 0.12, 0), q.setFromAxisAngle(_z, s ? Math.PI - flap : flap), S1); bm.setMatrixAt(W[s], w.premultiply(_m)); } },      // (the other side's wing is this one rolled over: its front still leads)
+    done() {} };
+}
 // kind: 'robin', 'sparrow'... : the modelled one (xd-<kind>, and its spread wing, seen only while it's flying: sat still they're folded on its body); real: how big it's drawn beside life
 export function flock(D, n, colours, scale = 1, kind = '', real = 1) {
   const mb = kind && things.parts('xd-' + kind), mw = kind && things.parts('xd-' + kind + '-wing');
+  { const F = mb && mw && aviary(D, kind, n, real); if (F) return F; }
   if (mb && mw) { const sz = things.size('xd-' + kind), B = new THREE.InstancedMesh(...mb[0], n), W = new THREE.InstancedMesh(...mw[0], n * 2), Z = new THREE.Matrix4().makeScale(0, 0, 0), S = new THREE.Vector3(real, real, real), S1 = new THREE.Vector3(1, 1, 1), w = new THREE.Matrix4(), q = new THREE.Quaternion(), at = sz[0] * 0.3;
     for (const m of [B, W]) { m.frustumCulled = false; m.userData.details = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(m); }
     return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { if (!vis) { B.setMatrixAt(i, Z); W.setMatrixAt(i * 2, Z); W.setMatrixAt(i * 2 + 1, Z); return; }
