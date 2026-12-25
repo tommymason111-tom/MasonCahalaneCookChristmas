@@ -1,0 +1,3 @@
+fsb2 34s {"q":"medium","build":"medium","doors":["shed 1","shed 2","drinks fridge","the sideboard","a kitchen cupboard","a drawer","a wall cupboard","the dishwasher","the oven","the freezer's door","the fridge's door","the living room door","the airing cupboard","the back door","the front door","the vanity cupboard","the wardrobe","a bedside drawer","the red bedroom door","the yellow bedroom door","the en-suite door","the bathroom door","the French doors"]}
+fsb2 46s k_wide draws 265 triangles 695050 
+fsb2 48s k_wide2 draws 275 triangles 964579 
