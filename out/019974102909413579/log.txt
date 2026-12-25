@@ -1,0 +1,13 @@
+y2 2s never answered: joan.lo.tex
+y2 2s never answered: joan.glb
+y2 9s   says gave up on joan.lo.tex
+y2 9s   says gave up on joan.glb
+y2 9s never answered: joan.lo.tex
+y2 9s never answered: joan.glb
+y2 16s   says gave up on joan.lo.tex
+y2 16s   says gave up on joan.glb
+y2 17s never answered: joan.lo.tex
+y2 18s never answered: joan.glb
+y2 24s   says gave up on joan.lo.tex
+y2 25s   says gave up on joan.glb
+y2 26s never answered: joan.lo.tex
