@@ -1,0 +1,10 @@
+vdn 34s karen:tewkes:hangry (got ready: sandybay): IN after 14.4 s, 8 there; 0 shaders
+vdn 34s    bulbs: 0:0 235:0.29 426:0.3 814:0.42 1544:0.6 11459:0.76 11524:0.85 11672:0.95 13953:1
+vdn 34s    atlas 211 | spawns 447 | photos 706 | light 1478 | warmup 1479 | family-ahead 1479 | details 1481 | warm-tex 6797 | warm-refl 8852 | warm-geo 10097 | warm-frame 11350 | made 11363 | waiting 11363 | chosen 11363 | family 11364 | in-joan 11365 | in-lisa 11372 | in-tommy 11408 | in-charli 11453 | in-paul 11454 | in-michael 11455 | in-sophie 11458 | in-jimmy 11501 | photos-late 11504 | all-in 11527 | ready 11531 | ready 11542 | left-done 11708 | walls 11947 | sent 12249 | nearly 14211 | rehearsed 14212 | vr-frame 14228
+vdn 37s    3 s later: 8 there, all in: true
+vdn 38s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:36497/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:36497/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhost:36497/js
