@@ -1,0 +1,16 @@
+fa0 34s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+fa0 43s tall draws 156 triangles 382718
+fa0 44s chair draws 130 triangles 375534
+fa0 46s seat draws 124 triangles 366504
+fa0 48s back draws 132 triangles 374082
+fa0 49s legs draws 133 triangles 372140
+fa0 50s carver draws 142 triangles 390558
+fa0 51s carv2 draws 133 triangles 386674
+fa0 54s lounge draws 223 triangles 508185
+fa0 55s sofa draws 204 triangles 467510
+fa0 57s cush draws 180 triangles 442496
+fa0 58s arm draws 193 triangles 434712
+fa0 60s fsofa draws 158 triangles 429768
+fa0 61s seat draws 130 triangles 381629
+fa0 61s memory {"geometries":502,"textures":358}
+fa0 61s PROBLEMS 1 warning sharper: strips could not be checked
