@@ -1,0 +1,18 @@
+s3pc 20s ready
+s3pc 25s in
+s3pc 35s lounge_a 9495
+s3pc 39s lounge_b 4110
+s3pc 43s lounge_c 3572
+s3pc 46s kitchen_a 2906
+s3pc 49s kitchen_b 3134
+s3pc 51s dining 1823
+s3pc 52s hall 1581
+s3pc 54s entry 1889
+s3pc 56s red 1590
+s3pc 58s red_b 2371
+s3pc 60s yellow 1557
+s3pc 62s yellow_b 1964
+s3pc 64s bath 2079
+s3pc 66s ensuite 2100
+s3pc 69s tree 3043
+s3pc 69s no errors
