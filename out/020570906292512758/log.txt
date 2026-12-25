@@ -1,0 +1,14 @@
+STARS2_pctewkes 21s {"zones":{"lounge":[-5.4,-7,-0.4,-0.4],"hall":[-1.1,-2.5,1.2,0],"dining":[-8.4,-14.1,-4.4,-9.4],"kitchen":[-4.4,-11.1,-1.4,-7],"bed":[0.3,-11.1,5,-6.8],"ensuite":[-1.4,-11.1,0.3,-8.1],"bed2":[-0.4,-6.8,5,-2.5],"bath":[1.2,-2.5,5,0],"study":[-8.4,-7,-5.4,-3.5],"utility":[-8.4,-9.4,-4.4,-7],"gardenroom":[-8.4,-17.4,-4.4,-14.1],"deck":[-4.4,-17.4,0,-11.1],"garden":[0,-17.4,9.4,-11.1],"side":[5,-11.1,9.4,-2.2],"front":[-8.5,0,9.4,6.8],"road":[-13.2,6.8,13.2,17.4]},"garden":{"x":3.3000000000000003,"z":-12.100000000000001,"yaw":0},"start":{"x":0,"z":1.1550000000000002,"yaw":0},"lawn":{"x0":0.066,"x1":6.534000000000001,"z0":-15.796000000000001,"z1":-12.166000000000002},"places":[]}
+STARS2_pctewkes 22s {"verts":63936,"vis":true}
+STARS2_pctewkes 27s garden grandad {"at":[3.3,1.6,-12.9],"night":1,"clouds":0.46000000834465027,"vis":true,"n":70854}
+STARS2_pctewkes 29s garden archie {"at":[3.3,1.6,-12.9],"night":1,"clouds":0.46000000834465027,"vis":true,"n":79887}
+STARS2_pctewkes 30s garden max {"at":[3.3,1.6,-12.9],"night":1,"clouds":0.46000000834465027,"vis":true,"n":112869}
+STARS2_pctewkes 31s deck grandad {"at":[-2.2,1.8,-14.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":70854}
+STARS2_pctewkes 34s deck archie {"at":[-2.2,1.8,-14.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":79887}
+STARS2_pctewkes 36s deck max {"at":[-2.2,1.8,-14.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":112869}
+STARS2_pctewkes 37s garden grandad {"at":[3.3,1.6,-12.9],"night":1,"clouds":0.46000000834465027,"vis":true,"n":70854}
+STARS2_pctewkes 38s garden archie {"at":[3.3,1.6,-12.9],"night":1,"clouds":0.46000000834465027,"vis":true,"n":79887}
+STARS2_pctewkes 39s garden max {"at":[3.3,1.6,-12.9],"night":1,"clouds":0.46000000834465027,"vis":true,"n":112869}
+STARS2_pctewkes 40s looking [[0,0.7,0],[0,1.4,0],[0,2.1,0.55],[0,2.8,0.84],[0,3,0.94],[0,3,0.98]]
+STARS2_pctewkes 40s by day {"0":false,"1":true,"0.3":false,"0.5":true,"day":false,"gone":true}
+STARS2_pctewkes 40s no errors
