@@ -1,0 +1,3 @@
+import sys, time; sys.path.insert(0, sys.argv[1]); import hall; from kit import *
+t = time.time(); G = hall.build(sys.argv[2], sys.argv[2] + "/../mountains.ttf"); print('built', round(time.time() - t, 1), {k: len(v) for k, v in G.items()}, 'sprays', len(hall.FIR), 'lights', len(hall.LIGHTS))
+name, W, H_, spp, yaw, pitch, fov = sys.argv[4], *[float(x) for x in sys.argv[5:11]]; setup(int(W), int(H_), int(spp), float(sys.argv[11]) if len(sys.argv) > 11 else 0.0, look='AgX - Medium High Contrast', threads=3); loc = [float(x) for x in sys.argv[12].split(',')] if len(sys.argv) > 12 else (0, -0.6, 1.6); camera(loc, yaw, pitch, fov); t = time.time(); shoot(sys.argv[3] + '/' + name + '.png'); print('drawn', round(time.time() - t, 1))
