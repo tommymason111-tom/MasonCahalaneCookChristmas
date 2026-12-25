@@ -1,0 +1,2 @@
+ck_oi 10s SAYS sharper: strips could not be checked
+ck_oi 17s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":false}
