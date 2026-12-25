@@ -52,7 +52,9 @@ async function get(name) { let err; for (let i = 0; i < 4; i++) { try { const r 
 const finish = (t, colour) => { t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.flipY = false; t.needsUpdate = true; return t; };
 async function pictures(id) {
   if (PACKED && canAstc()) try { const F = await unpack(id + '.tex'), tex = (k) => { const M = F.js.maps[k], lv = M.levels.map(([width, height, o, l]) => ({ width, height, data: F.b.subarray(F.o + o, F.o + o + l) })), t = finish(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[M.block]), k === 'map'); t.generateMipmaps = false; t.onUpdate = () => { t.mipmaps = []; }; return t; }; return [tex('map'), tex('nrm')]; } catch (e) { if (!e.gone) console.warn('suit ' + id, e); }      // (none packed: the plain ones, the same pictures, only bigger on the chip)
-  return Promise.all(['_c', '_n'].map(async (k, i) => { const b = await createImageBitmap(await get(id + k + '.webp'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = finish(new THREE.Texture(b), !i); t.premultiplyAlpha = false; t.onUpdate = () => { const im = t.image; if (im && im.close) { im.close(); t.image = { width: im.width, height: im.height }; t.onUpdate = null; } }; return t; })); }
+  return Promise.all(['_c', '_n'].map((k, i) => plain(id + k + '.webp', !i))); }
+// (a plain picture, off this side's hands once it's on the chip)
+async function plain(name, colour = true) { const b = await createImageBitmap(await get(name), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = finish(new THREE.Texture(b), colour); t.premultiplyAlpha = false; t.onUpdate = () => { const im = t.image; if (im && im.close) { im.close(); t.image = { width: im.width, height: im.height }; t.onUpdate = null; } }; return t; }
 // (only the suit he's in is kept: any other goes, once the last of it's off his hands. The strong ones take half a second to shrink)
 const spare = (id) => { for (const [k, p] of SETS) if (k !== id) { SETS.delete(k); setTimeout(() => p.then(drop, () => {}), 700); } };
 export function set(id) { let p = SETS.get(id); if (!p) { SETS.set(id, p = make(id)); p.catch(() => { if (SETS.get(id) === p) SETS.delete(id); }); } return p; }
@@ -145,8 +147,5 @@ export default class Suit {
 // ---------------------------------------------------------------- the badge, and the little pictures of what each can do
 export function badge(id) { const c = document.createElement('canvas'); c.width = c.height = 256; drawBadge(c.getContext('2d'), 256, id); return c; }
 export const pic = (id, move) => { const c = document.createElement('canvas'), W = WHO[id] || {}; c.width = c.height = 128; const g = c.getContext('2d'); if (!movepic(g, 128, move, W.row || (W.colours && W.colours[0]), W.trim)) drawBadge(g, 128, id); return c; };
-export async function trunk(H) {
-  const obj = new THREE.Group(), M = (c, r = 0.7) => new THREE.MeshStandardMaterial({ color: c, roughness: r }), box = (w, h, d, m, y, to = obj) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.y = y; to.add(q); return q; }, wood = M('#5a3b28'), steel = M('#8d8478', 0.4);
-  box(0.9, 0.42, 0.5, wood, 0.21); const lid = new THREE.Group(); lid.position.set(0, 0.42, -0.25); const l = box(0.92, 0.1, 0.52, wood, 0.05, lid); l.position.z = 0.25; obj.add(lid); const rail = new THREE.Group(); obj.add(rail); box(0.86, 0.025, 0.025, steel, 0, rail);
-  const suits = ORDER.map((id, i) => { const g = new THREE.Group(), W = WHO[id]; box(0.17, 0.5, 0.1, M(W.colours[0]), -0.3, g); box(0.175, 0.07, 0.105, M(W.colours[1]), -0.24, g); g.position.x = (i - 1.5) * 0.21; g.userData.hero = id; rail.add(g); return g; });
-  const open = (k) => { lid.rotation.x = -1.9 * k; rail.position.y = 0.36 + 0.95 * k; rail.scale.setScalar(0.35 + 0.65 * k); rail.visible = k > 0.02; }; open(0); return { obj, open, suits }; }
+// (what's in it, and how it looks: wardrobe.js)
+export const trunk = async (H) => (await import('./wardrobe.js')).trunk(H, unpack, plain);
