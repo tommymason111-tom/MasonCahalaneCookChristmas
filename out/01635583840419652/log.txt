@@ -1,1 +1,13 @@
 B_rr 14s SAYS sharper: strips could not be checked
+B_rr 34s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+B_rr 39s road {"on":["len idle 1.0 4.0m","wilf walk 1.0 54.4m","pam walk 1.0 26.3m","barry idle 1.0 28.6m","ivy walk 1.0 53.2m"],"club":"away"}
+B_rr 47s road BEFORE: nothing going on pictures handed over: 1024x128 2048k x4
+B_rr 47s road BEFORE: nothing going on (188 pictures, processor slowed 1x)
+   picture: middle 13.6 95th 20.3 99th 29.4 most 46.6 | over 8 188 over 11 171 over 16 54 over 33 1 | 8 more than usual 5
+   draws 501 most 505, triangles 2232k most 2260k, shapes 633>634, pictures 392>392, programs 191>191, bits of food 37>37 (most 37, moving at once 0), bodies 240>240 contacts most 0, to the chip: pictures 23.3 MB most 2.18, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+B_rr 47s road BEFORE: nothing going on PROCESSOR TIME (186 pictures; thread clock true)
+   picture: middle 13.7 95th 18.4 99th 20.2 most 20.6 | over 8 186 over 11 185 over 16 33 over 33 0 | 8 more than usual 0
+   and side work: middle 13.8 95th 19.1 99th 20.6 most 22.2 | over 8 186 over 11 185 over 16 34 over 33 0 | 8 more than usual 1
+   every piece of work: middle 12.8 95th 17.8 99th 19.7 most 20.6 | over 8 187 over 11 185 over 16 33 over 33 0 | 8 more than usual 0
+   garbage: 4 stops over 1 ms, most 1.6, 0 a picture
+   longest: 20.6  | 20.2  | 19.7  | 19.5  | 19.5  | 19.5  | 19.3  | 19.2  | 19  | 18.4 
