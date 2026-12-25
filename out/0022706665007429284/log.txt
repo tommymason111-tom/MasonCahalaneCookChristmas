@@ -1,1 +1,7 @@
 pk3 12s SAYS sharper: strips could not be checked
+pk3 90s in sandybay 
+pk3 93s FAILED page.evaluate: TypeError: Failed to execute 'multiDrawElementsInstancedWEBGL' on 'WebGLMultiDraw': 9 arguments required, but only 8 present.
+    at e.<computed> (<anonymous>:8:458)
+    at WebGLMultiDraw.f [as multiDrawElementsInstancedWEBGL] (http://localhost:36799/js/stereo.js?v=b8b19c0922:44:31)
+ 
+pk3 93s PROBLEMS 1 warning sharper: strips could not be checked
