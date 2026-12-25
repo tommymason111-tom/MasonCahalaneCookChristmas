@@ -1,2 +1,4 @@
 C3_cost_tw 49s old programs 114, pictures 238, shapes 299, in the air -
 C3_cost_tw 49s new programs 116, pictures 237, shapes 290, in the air 616
+C3_cost_tw 131s    without its halos and air: old 285.9 new 287.6 0.6%
+C3_cost_tw 131s street         old: 151 draws 300398 tris, js 4.40 ms, chip 289.3 ms; new: 151 draws 311430 tris, js 3.40 ms, chip 2.4 ms; chip -99.2%

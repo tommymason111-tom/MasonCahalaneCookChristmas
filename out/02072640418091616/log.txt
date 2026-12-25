@@ -1,0 +1,20 @@
+fko8 58s here {"n":344,"state":"on","sorry":0,"lite":false,"all":23,"no":[],"geo":{"geometries":414,"textures":283}}
+fko8 58s spots agnes(30.7,15.2) y0.65 g0.65 r-1.70 c-1.70 rock | vic(26.6,3.9) y0.65 g0.65 r-1.05 c-0.80 tangle | lorna(28.6,3.9) y0.65 g0.65 r-1.10 c-0.85 bauble | ron(-15.7,13.0) y0.00 g0.00 r2.64 c2.95 bbq | nell(-50.0,13.2) y0.00 g0.00 r1.90 c1.90 seed | doug(-35.3,2.4) y0.00 g0.00 r1.20 c1.20 fence | dilys(-36.3,2.2) y0.00 g0.00 r0.13 c0.13 fence | jack(-46.4,3.8) y0.65 g0.65 r-0.94 c-0.94 sitTea | enid(-44.7,3.8) y0.65 g0.65 r-0.94 c-0.94 rugTea | wally(-77.7,12.8) y0.00 g0.00 r2.89 c2.89 pilot | nancy(-73.2,7.1) y0.00 g0.00 r1.23 c1.60 sweep | freda(57.3,15.6) y0.65 g0.65 r-1.56 c-1.56 knit | arthur(54.1,6.1) y0.00 g0.00 r0.12 c0.12 sitSleep | gladys(-112.2,29.9) y0.65 g0.65 r-0.83 c-0.83 rock | jean(-104.7,-1.6) y0.00 g0.00 r3.57 c3.81 bauble | bernard(-131.8,-7.0) y0.00 g0.00 r1.52 c2.14 sweep | vera(-153.9,-14.0) y0.65 g0.65 r-0.99 c-0.99 rugTea | eric(-152.2,-13.7) y0.65 g0.65 r-0.92 c-0.85 sitTea | dennis(-180.2,-16.0) y0.00 g0.00 r-9.00 c-9.00 tangle | irene(-204.0,-23.4) y0.65 g0.65 r-9.00 c-9.00 rock | fred(-147.5,79.9) y0.00 g0.00 r1.80 c1.80 bbq | maud(-127.6,86.8) y0.65 g0.65 r-1.53 c-1.49 rock | rupert(-81.0,78.8) y0.00 g0.00 r2.07 c2.07 seed
+fko8 64s pic ag drawn 3 tris 33599 full 0 rugWave (30.7,15.2)  lod1
+fko8 70s pic vic drawn 9 tris 81597 full 0 tangle (26.6,3.9)  lod1
+fko8 72s pic ron drawn 6 tris 47996 full 0 bbq (-15.7,13.0)  lod1
+fko8 74s pic ron2 drawn 5 tris 43198 full 0 bbq (-15.7,13.0)  lod1
+fko8 76s pic nell drawn 6 tris 47997 full 0 seed (-50.0,13.2)  lod1
+fko8 79s pic fence drawn 8 tris 63796 full 0
+fko8 81s pic deck drawn 6 tris 67197 full 0 sitTea (-46.4,3.8)  lod1
+fko8 82s pic nancy drawn 7 tris 58997 full 0 sweep (-73.2,7.1)  lod1
+fko8 84s pic freda drawn 1 tris 24000 full 0 knit (57.3,15.6)  lod1
+fko8 85s pic arthur drawn 9 tris 62395 full 0 sitSleep (54.1,6.1)  lod1
+fko8 86s pic wally drawn 10 tris 86396 full 0 pilot (-77.7,12.8)  lod1
+fko8 88s pic jean drawn 6 tris 47997 full 0 wave (-104.7,-1.6)  lod1
+fko8 90s pic bern drawn 9 tris 62396 full 0 sweep (-131.8,-7.0)  lod1
+fko8 91s pic vera drawn 4 tris 57600 full 0 rugTea (-153.9,-14.0)  lod1
+fko8 92s pic irene drawn 1 tris 24000 full 0 rock (-204.0,-23.4)  lod1
+fko8 94s pic street drawn 10 tris 47997 full 1
+fko8 104s watch {"n":3600,"mid":0.1,"p95":0.2,"most":2.3,"said":["doug: Good fences make good neighbours. Good gossip makes better ones.","dilys: She's had THREE deliveries this morning. On CHRISTMAS.","doug: We only came out to put the bins out. That was ten o'clock.","dilys: I've a sprout for every year I've lived here. He won't eat them.","doug: Bit fresh, isn't it?","doug: I said to Dilys, I said: is that a new coat? She said it was on her last year.","dilys: You didn't hear it from me. You heard it from Doug.","doug: Good fences make good neighbours. Good gossip makes better ones.","dilys: I shouldn't say. But I will."],"on":{"drawn":4,"tris":43997,"calls":0,"full":0},"choir":{"t":2,"i":2},"rounds":[]}
+fko8 104s no errors
