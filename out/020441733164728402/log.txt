@@ -1,0 +1,4 @@
+V7w 55s ready [[-8.839499950408936,-4.297500014305115,1,0]]
+V7w 63s into OK {"door":{"shut":[true,0.58],"trigger":true},"said0":["BRRR! THERE'S A DRAUGHT... | It's coming from right at the back of the wardrobe, behind the coats"],"who":[-8.839499950408936,-4.297500014305115],"near":true,"hint":["BRRR! THERE'S A DRAUGHT... | It's coming from right at the back of the wardrobe, behind the coats"],"handOnly":false,"n":0,"on":true,"me":[0,2.6,4.21],"fwd":[0,0,-1],"level":[0,0,0,1],"said":["BACK OF THE WARDROBE! | You walked in between the coats, and there's a WOOD. Home is back through the wardrobe behind you."],"ok":true}
+V7w 127s meet OK {"secs":93,"ms":8.69,"said":["MERRY CHRISTMAS FROM THE WOOD! | Stay and chat, or throw some more snowballs. Home is back through the wardrobe"],"pet":[8,"love","Bert"],"out":45,"back":[false,0.22,21.991,0],"stays":true,"ok":true}
+V7w 128s PROBLEMS 1 warning sharper: strips could not be checked
