@@ -1,1 +1,21 @@
 ttl_bits 0s python there after 0 s, cores 4
+ttl_bits 573s [made] red
+[made] green
+[made] blue
+[made] cog
+[made] ribbon
+[made] leaf
+[made] lights
+[made] lights_a
+[made] lights_b
+ttl_bits 573s back blue.png 699223
+ttl_bits 573s back cog.png 62141
+ttl_bits 573s back green.png 704560
+ttl_bits 573s back leaf.png 1227796
+ttl_bits 573s back lights.png 133363
+ttl_bits 573s back lights_a.png 138234
+ttl_bits 573s back lights_b.png 142138
+ttl_bits 573s back red.png 705616
+ttl_bits 573s back ribbon.png 201623
+ttl_bits 573s done in 572 s
+ttl_bits 573s no errors
