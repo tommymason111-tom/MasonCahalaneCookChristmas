@@ -1,0 +1,1 @@
+Jhb 57s ok    Free Roam: only her ears {"a":{"phase":"off","have":0,"wheel":false,"ears":true,"close":true,"lent":false,"st":"off"},"b":{"phase":"off","have":0,"wheel":false,"ears":false,"close":true,"lent":false,"st":"off"},"c":{"phase":"off","have":0,"wheel":false,"ears":true,"close":true,"lent":false,"st":"off"}}
