@@ -1,7 +1,6 @@
 # The light out of doors, cleaned up, weathered and put in small files for the game (js/lightout.js): python outpack.py <folder with what out.py lit made>  [place=sandybay_out]  [sky=how much of the sky's light, one number or red,green,blue]  [sun=red,green,blue]
 #   Tewkes Road: sky=1.03,1,0.985 sun=5.9,4.85,3.6 (plenty of light in the shade, off all that white cloud: a shaded lawn looks two thirds as bright as one with no shade at all)
 #   assets/light/tewkes_out.lo.lit: the air, and the pictures at half size: comes with the house. tewkes_out.hi.lit: the pictures full size, which follow once you're in (not on a phone)
-#   Then, for Tewkes Road: python sheds.py pack <the shed's bulb, from sheds.py bake> (a light on in the shed, and the deepest shade up a little)
 # The weather's in the same pictures, since it costs nothing there: rain down the walls under the sills and splashed up from the ground, green in the damp corners, grit in the gutter, the damp
 # drying off the road in patches. How wet the ground is goes in the pictures' fourth part, and the game shines the sky in it.
 import sys, os, json, glob, io, struct, hashlib, math; import numpy as np; A = sys.argv[1:]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bpy; from out import *; from clean import clean; from PIL import Image, ImageDraw; from scipy import ndimage; from mathutils import Vector
