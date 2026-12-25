@@ -1,0 +1,3 @@
+RD1p 12s SAYS sharper: strips could not be checked
+RD1p 12s SAYS sharper: strips could not be checked
+RD1p 33s in {"on":"mighty","live":true,"packs":["control","sarge","lad","heli","jet"],"kb":[860,1429,643,463,483],"sound":true,"xr":false,"army":true,"said":["14.1 on.mighty control: It's the strong one. Lock your vehicles, please.","32.2 idle jet: Is it half time?"]}
