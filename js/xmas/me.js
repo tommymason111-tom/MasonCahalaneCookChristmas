@@ -103,7 +103,7 @@ export class Me {
       const twist = this.xr ? clamp(wrap(face - r.yaw), -1, 1) * 0.35 : 0;
       r.pose.pelvis.premultiply(_q.setFromAxisAngle(X, lean * 0.5)); r.pose.chest.premultiply(_q.setFromAxisAngle(Y, twist)).premultiply(_q.setFromAxisAngle(Z, over)).premultiply(_q.setFromAxisAngle(X, lean));
       _a.subVectors(ch.a, pl.a).applyQuaternion(r.pose.pelvis); _b.subVectors(hd.a, ch.a).applyQuaternion(r.pose.chest); _c.copy(_n).sub(_a).sub(_b).sub(pl.a);
-      r.bob = this.bob = clamp(_c.y, low - pl.a.y, bob + 0.03); r.swayX = _c.x; r.shiftZ = _c.z;
+      r.bob = this.bob = clamp(_c.y, low - pl.a.y, Math.max(bob, 0) + 0.03); r.swayX = _c.x; r.shiftZ = _c.z;
       // your head, turned and tipped as it is
       r.pose.head.copy(_q.copy(r.yawQ).invert()).multiply(this.look);
       for (const h of [this.arm.L, this.arm.R]) { const g = h.k === 'L' ? 1 : -1, T = h.T; if (h.w <= 0) continue;
