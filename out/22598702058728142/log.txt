@@ -1,0 +1,2 @@
+plg_ph 14s AFTER in after 13.9 s
+plg_ph 16s AFTER SAYS sharper: strips could not be checked
