@@ -6,6 +6,8 @@ const SOFT = '#6d4d3e', ROWS = 4, W0 = 196;
 // the badges, and the little pictures of the moves (suit.js draws them): once each, kept. (also for the screen's: screen.js)
 export class Pics { constructor(H) { this.H = H; this.b = new Map(); this.m = new Map(); this.S = null; this.v = 0; }
   async start() { if (this.S || this.going) return; this.going = true; try { this.S = await import('./suit.js'); for (const id of offered()) { if (this.H.dead) return; await picture(); const c = this.S.badge(id); if (c) { c.key = id; this.b.set(id, c); this.v++; } } } catch (e) { console.warn('hero badges', e); } }
+  // (his moves' pictures, before he's in the suit: one a picture)
+  async ahead(id, moves) { await this.start(); for (const m of moves) { if (this.H.dead) return; await picture(); this.move(id, m.id); } }
   badge(id) { return this.b.get(id) || null; }
   move(id, m) { const k = id + '/' + m; let c = this.m.get(k); if (c === undefined && this.S) { try { c = this.S.pic(id, m) || null; } catch (e) { c = null; } this.m.set(k, c); } return c || null; } }
 
