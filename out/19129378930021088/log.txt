@@ -1,5 +1,0 @@
-bKo 37s {"key":"fin|map sandybay|117.1h1cpla184xw08|a900865828.6b399e5c37.13133cd049","kept":false,"placed":101,"skipped":["M42 a table lamp you can switch on and off: no room","M63 the Christmas pudding (tap: light the brandy): no room","M65 party popper streamers on the table: no clear surface for it"]}
-bKo 37s PROBLEMS 1 warning the tree TypeError: Failed to fetch
-    at now (http://localhost:42445/js/line.js?v=f1a168768e:36:58)
-    at http://localhost:42445/js/line.js?v=f1a168768e:37:46
-    at async get (http://localhost:42445/js/firs.js:23:83)
