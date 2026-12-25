@@ -1,0 +1,2 @@
+C2b 10s old SAYS sharper: strips could not be checked
+C2b 135s old in ice true food 30 neighbours 0 walls true hide undefined shaders 198 tier undefined garden 3.3,-12.1

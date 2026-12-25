@@ -1,2 +1,34 @@
 lv9 10s SAYS sharper: strips could not be checked
 lv9 121s in {"walls":621,"near":48,"from":36,"asked":219,"hid":59,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+lv9 332s walls ready to smash true after 74492 ms (no suit needed: the wall's punched directly)
+lv9 332s walls he could smash 18
+lv9 332s WRONG through the hole, first look from there, picture 13: 9 dots (as things were: 0; the next picture of it: 9) from -5.36,2.25,5.00: 0 REALLY MISSING, 9 pinpricks; by the dots round them 0 MISSING, 9 specks gone, 0 unsure
+         pinprick eye 0 dot 216,133 was 5,5,6 now 97,105,106: no name -3.70,2.30,2.82 then no name -3.62,2.31,2.72
+         pinprick eye 0 dot 217,133 was 5,5,6 now 96,105,105: no name -3.68,2.30,2.82 then no name -3.60,2.31,2.72
+         pinprick eye 0 dot 218,133 was 5,5,6 now 92,103,102: no name -3.67,2.30,2.82 then no name -3.59,2.31,2.72
+         pinprick eye 0 dot 219,133 was 5,5,6 now 88,100,99: no name -3.65,2.30,2.82 then no name -3.57,2.31,2.72
+         pinprick eye 1 dot 215,133 was 5,5,6 now 91,102,101: no name -3.66,2.30,2.82 then no name -3.58,2.31,2.72
+       9 dots, 47 things with some left out
+         9 dots: no name (Mesh, 57762 corners, MeshLambertMaterial own shader)
+              piece 49 of 69: 9 dots: box 1.61,1.63,-5.24 to 2.99,2.73,-4.73; behind z=-1.05+ x -2.60..0.08 y 0.65..2.94 of no name joined 1000
+lv9 332s WRONG through the hole, after eight pictures, picture 13: 9 dots (as things were: 0; the next picture of it: 9) from -5.36,2.25,5.00: 0 REALLY MISSING, 9 pinpricks; by the dots round them 0 MISSING, 9 specks gone, 0 unsure
+         pinprick eye 0 dot 216,133 was 5,5,6 now 97,105,106: no name -3.70,2.30,2.82 then no name -3.62,2.31,2.72
+         pinprick eye 0 dot 217,133 was 5,5,6 now 96,105,105: no name -3.68,2.30,2.82 then no name -3.60,2.31,2.72
+         pinprick eye 0 dot 218,133 was 5,5,6 now 92,103,102: no name -3.67,2.30,2.82 then no name -3.59,2.31,2.72
+         pinprick eye 0 dot 219,133 was 5,5,6 now 88,100,99: no name -3.65,2.30,2.82 then no name -3.57,2.31,2.72
+         pinprick eye 1 dot 215,133 was 5,5,6 now 91,102,101: no name -3.66,2.30,2.82 then no name -3.58,2.31,2.72
+       9 dots, 51 things with some left out
+         9 dots: no name (Mesh, 57762 corners, MeshLambertMaterial own shader)
+              piece 49 of 69: 9 dots: box 1.61,1.63,-5.24 to 2.99,2.73,-4.73; behind z=-1.05+ x -2.60..0.08 y 0.65..2.94 of no name joined 1000
+lv9 332s holes made 4, only a thud 0
+lv9 332s the wall coming down, that very picture: 25 pictures, 0 wrong (most dots 3; as things were most 90161)
+lv9 332s the hole just made: 4 pictures, 0 wrong (most dots 2; as things were most 2)
+lv9 332s through the hole, first look from there: 20 pictures, 1 wrong (most dots 9; as things were most 5)
+lv9 332s through the hole, after eight pictures: 20 pictures, 1 wrong (most dots 9; as things were most 5)
+lv9 332s through the hole, once its pieces are looked at again: 4 pictures, 0 wrong (most dots 5; as things were most 5)
+lv9 332s the wall mended, that very picture: 4 pictures, 0 wrong (most dots 5; as things were most 5)
+lv9 332s the wall mended, a second after: 4 pictures, 0 wrong (most dots 5; as things were most 5)
+lv9 332s ALL: 81 pictures looked at, 2 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 18 specks gone, 0 unsure; {"made":176,"pieces":3655,"waiting":0,"asked":717}
+lv9 332s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
