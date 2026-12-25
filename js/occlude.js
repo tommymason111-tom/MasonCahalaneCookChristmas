@@ -13,6 +13,7 @@
 //  - from far off the house is only a square or two of that chart, and nothing in it was ever left out (from the way in, half a kilometre
 //    away, five in every six things drawn were indoors at Nan's). So once it's all in front of you the chart's made of just the bit of the
 //    view the house takes up: closeUp()
+//  - a roof's slopes count too, once you're up above them (a hero flying over): what's under the tiles isn't drawn. slopes(), and slope()
 import * as THREE from 'three';
 
 const TINY = 0.004, GAP = 0.0035;      // (how far inside a face's edges a line of sight has to pass; how far apart two faces can be and still be one wall: kit.js pulls touching boxes 1.5 mm apart)
@@ -34,6 +35,19 @@ function* faces(mesh, src, planes) {
     let s = Math.sign(A); if (flip !== back) s = -s; t += 3;
     for (const d of both ? [1, -1] : [s]) { const k = x + (d > 0 ? '+' : '-') + Math.round(v[x] / 0.01); (planes.get(k) || planes.set(k, []).get(k)).push({ x, d, c: v[x], u0, u1, w0, w1, src }); } }
 }
+// A ROOF'S SLOPES: every big slanting flat bit, three or four corners each, looked at from above only. (A wall's square on to the house; these aren't, so they're kept apart: each its corners, which way it faces, how far along that it is)
+const RA = new THREE.Vector3(), RB = new THREE.Vector3(), RC = new THREE.Vector3(), RN = new THREE.Vector3();
+function* slopes(mesh, src, out) {
+  const g = mesh.geometry, P = g.attributes.position, I = g.index && g.index.array; if (!P.array || P.isInterleavedBufferAttribute || P.normalized || (g.index && !I) || mesh.material.side === THREE.BackSide) return;
+  const n = I ? I.length : P.count, at = (t, v) => v.fromBufferAttribute(P, I ? I[t] : t).applyMatrix4(mesh.matrixWorld), same = (a, b) => a.distanceToSquared(b) < 1e-6, a = P.array, st = P.itemSize, e = mesh.matrixWorld.elements, up = (t) => { const i = (I ? I[t] : t) * st; return e[1] * a[i] + e[5] * a[i + 1] + e[9] * a[i + 2] + e[13]; }; let last = null, c = 0;
+  for (let t = 0; t + 2 < n; t += 3) { if (++c % 3000 === 0) yield; const y0 = up(t), y1 = up(t + 1), y2 = up(t + 2); if (y0 < 1.8 || y1 < 1.8 || y2 < 1.8 || Math.max(y0, y1, y2) - Math.min(y0, y1, y2) < 0.3) { last = null; continue; } at(t, RA); at(t + 1, RB); at(t + 2, RC); RN.subVectors(RB, RA).cross(RC.clone().sub(RA)); const A = RN.length() / 2; if (A < 1.5) { last = null; continue; } RN.divideScalar(A * 2); if (RN.y < 0) { if (mesh.material.side !== THREE.DoubleSide) { last = null; continue; } RN.negate(); } if (RN.y < 0.25 || RN.y > 0.985) { last = null; continue; }
+    const T = [RA.clone(), RB.clone(), RC.clone()], d = RN.dot(RA);
+    // (the other half of the last one: the corner of it that's new goes in between the two they share)
+    if (last && last.p.length === 3 && last.n.dot(RN) > 0.99999 && Math.abs(last.c - d) < 2e-3) { const fresh = T.filter(v => !last.p.some(q => same(q, v))); if (fresh.length === 1) { const k = [0, 1, 2].find(i => T.some(v => same(v, last.p[i])) && T.some(v => same(v, last.p[(i + 1) % 3]))); if (k !== undefined) { const Q = last.p.slice(); Q.splice(k + 1, 0, fresh[0]); let sign = 0, ok = true; for (let i = 0; i < 4 && ok; i++) { const u = Q[(i + 1) % 4].clone().sub(Q[i]).cross(Q[(i + 2) % 4].clone().sub(Q[(i + 1) % 4])).dot(RN); if (Math.abs(u) < 1e-4 || (sign && Math.sign(u) !== sign)) ok = false; sign = Math.sign(u); } if (ok) { last.p = Q; last.area += A; last = null; continue; } } } }
+    out.push(last = { p: T, n: RN.clone(), c: d, area: A, src, g, v: P.version, meet: null, k: 0 }); }
+}
+// (and whose edge each of their edges is: a ridge, a hip. There's nothing to see between two slopes that meet, if you can see them both)
+const ridges = (R) => { const near = (a, b) => a.distanceToSquared(b) < 4e-4; for (const r of R) { const n = r.p.length; r.meet = r.p.map((a, i) => { const b = r.p[(i + 1) % n]; return R.find(o => o !== r && o.p.some((q, j) => { const w = o.p[(j + 1) % o.p.length]; return (near(q, a) && near(w, b)) || (near(q, b) && near(w, a)); })) || null; }); r.x = r.p.reduce((s, q) => s + q.x, 0) / n; r.y = r.p.reduce((s, q) => s + q.y, 0) / n; r.z = r.p.reduce((s, q) => s + q.z, 0) / n; } };
 // faces side by side in one plane are one wall: every biggest rectangle there is in what they cover between them
 function* join(planes, out) {
   const keys = [...planes.keys()];
@@ -74,14 +88,14 @@ const shown = (o) => { for (; o; o = o.parent) { if (!o.visible) return false; i
 // (told whenever an attribute's really sent to the chip, as well as whoever was being told already)
 const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = function () { was.call(this); f(); }; };
 export class Walls {
-  constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1;
+  constructor() { this.walls = []; this.srcs = []; this.near = []; this.roofs = []; this.over = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1;
     this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N), v0: -1, v1: 1, v2: -1, v3: 1 })); this.box = null; }
   *find(scene) {
-    const planes = new Map(), list = [], all = [];
+    const planes = new Map(), list = [], all = [], tiles = [];
     for (const o of scene.children) if (o.isGroup && o.children.length > 40 && !o.children.some(c => c.isSkinnedMesh || c.isBone)) all.push(...o.children); else all.push(o);      // (a house that's all in one group: Tewkes Road)
     for (const o of all) if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !o.isBatchedMesh && !o.children.length && !o.userData.live && !/batch|wind|food/i.test(o.name) && o.geometry && o.geometry.attributes.position && !Object.keys(o.geometry.morphAttributes).length && plain(o.material)) list.push(o);
-    for (const o of list) { if (!shown(o)) continue; const s = { o, m: o.material, g: o.geometry, v: o.geometry.attributes.position.version, e: o.matrixWorld.elements.slice(), ok: true }; yield; yield* faces(o, s, planes); this.srcs.push(s); }
-    const out = []; yield* join(planes, out); const used = new Set(out.flatMap(w => w.srcs)); this.srcs = this.srcs.filter(s => used.has(s)); yield* corners(out); this.walls = out;
+    for (const o of list) { if (!shown(o)) continue; const s = { o, m: o.material, g: o.geometry, v: o.geometry.attributes.position.version, e: o.matrixWorld.elements.slice(), ok: true }; yield; yield* faces(o, s, planes); yield* slopes(o, s, tiles); this.srcs.push(s); }
+    const out = []; yield* join(planes, out); const used = new Set([...out.flatMap(w => w.srcs), ...tiles.map(r => r.src)]); this.srcs = this.srcs.filter(s => used.has(s)); yield* corners(out); ridges(tiles); this.walls = out; this.roofs = tiles;
     // (the house itself, not its fences: scene.userData.home, [x0, x1, z0, z1], from main.js)
     const H = scene.userData.home, B = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; if (H) for (const w of out) { const p = (w.x + 1) % 3, q = (w.x + 2) % 3, l = [0, 0, 0], h = [0, 0, 0]; l[w.x] = h[w.x] = w.c; l[p] = w.u0; h[p] = w.u1; l[q] = w.w0; h[q] = w.w1;
       w.home = l[0] > H[0] && h[0] < H[1] && l[2] > H[2] && h[2] < H[3] && l[1] > -0.5; if (w.home) for (let a = 0; a < 3; a++) { if (l[a] < B[a]) B[a] = l[a]; if (h[a] > B[a + 3]) B[a + 3] = h[a]; } }
@@ -99,11 +113,12 @@ export class Walls {
     if (this.at.distanceToSquared(a) > 0.09 || ++this.n > 200) { this.n = 0; this.at.copy(a); const E = [a.x, a.y, a.z]; for (const w of this.walls) { const d = (E[w.x] - w.c) * w.d; if (d < -0.3 || (w.x === 1 && w.d > 0 && w.c < 1.2)) { w.k = 0; continue; }      // (nothing's under the ground floor)
         const p = (w.x + 1) % 3, q = (w.x + 2) % 3, u = E[p], v = E[q], du = Math.max(0, w.u0 - u, u - w.u1), dv = Math.max(0, w.w0 - v, v - w.w1), D = Math.max(0.4, d); const r = D * D + du * du + dv * dv; w.k = Math.min(9, w.u1 - w.u0) * Math.min(9, w.w1 - w.w0) * D / (r * Math.sqrt(r)); }
       const B = this.box; if (B && Math.hypot(Math.max(0, B[0] - a.x, a.x - B[3]), Math.max(0, B[2] - a.z, a.z - B[5])) > 12) for (const w of this.walls) if (w.home) w.k *= 8;      // (well away from the house: its own walls first)
-      let top = 0; for (const w of this.walls) if (w.k > top) top = w.k; const least = Math.min(0.01, top * 0.02); this.near = this.walls.filter(w => w.k > least).sort((x, y) => y.k - x.k).slice(0, 48); }
+      let top = 0; for (const w of this.walls) if (w.k > top) top = w.k; const least = Math.min(0.01, top * 0.02); this.near = this.walls.filter(w => w.k > least).sort((x, y) => y.k - x.k).slice(0, 48);
+      for (const r of this.roofs) { const d = r.n.x * a.x + r.n.y * a.y + r.n.z * a.z - r.c, q = Math.max(4, (r.x - a.x) ** 2 + (r.y - a.y) ** 2 + (r.z - a.z) ** 2); r.k = d < 0.3 ? 0 : r.area * d / (q * Math.sqrt(q)); } this.over = this.roofs.length ? this.roofs.filter(r => r.k > 0.004).sort((x, y) => y.k - x.k).slice(0, 14) : NOBODY; }
     const P = scene.userData.blocks; if (this.massAt !== this.at.x + this.at.z || this.massN !== (P ? P.n : 0)) { this.massAt = this.at.x + this.at.z; this.massN = P ? P.n : 0; this.block(P, a); } const mass = this.behind = P && this.mass.length && shown(P.root) ? this.mass : NOBODY;
     for (let k = 0; k < 2; k++) { const e = this.eye[k], A = eyes[k].proj.elements, B = eyes[k].view.elements; e.at[0] = eyes[k].at.x; e.at[1] = eyes[k].at.y; e.at[2] = eyes[k].at.z;
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) e.m[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
-      this.closeUp(e); e.far.fill(0); for (const w of this.near) this.lay(w, e); for (const h of mass) if (h.on === P.n && h.row.m && h.row.m.visible) this.mound(h, e); }
+      this.closeUp(e); e.far.fill(0); for (const w of this.near) this.lay(w, e); for (const r of this.over) this.slope(r, e); for (const h of mass) if (h.on === P.n && h.row.m && h.row.m.visible) this.mound(h, e); }
   }
   // THE PARK'S OTHER HOMES hide things as well. From across the park there are two or three rows of them between you and Nan's, and everything in her house was drawn behind them. Each counts as a
   // shape a hand's width inside its walls and roof, and only hides what's further off than its furthest corner. Only the ones that are drawn, and only
@@ -137,13 +152,24 @@ export class Walls {
   faces(w, e) { if ((e.at[w.x] - w.c) * w.d < 0.01) return false; for (const s of w.srcs) if (!s.ok) return false; return true; }
   // one wall on to one eye's chart: each square it covers all of gets how far away it is there (1 / distance, the furthest in that square)
   lay(w, e) {
-    if (!this.faces(w, e)) return; const m = e.m, x = w.x, p = (x + 1) % 3, q = (x + 2) % 3, nw = this.nw; let n = 0, inn = 0;
+    if (!this.faces(w, e)) return; const m = e.m, x = w.x, p = (x + 1) % 3, q = (x + 2) % 3, nw = this.nw; let inn = 0;
     P3[x] = w.c; for (let i = 0; i < 4; i++) { P3[p] = i === 1 || i === 2 ? w.u1 : w.u0; P3[q] = i > 1 ? w.w1 : w.w0; vx[i] = m[0] * P3[0] + m[4] * P3[1] + m[8] * P3[2] + m[12]; vy[i] = m[1] * P3[0] + m[5] * P3[1] + m[9] * P3[2] + m[13]; vw[i] = m[3] * P3[0] + m[7] * P3[1] + m[11] * P3[2] + m[15]; if (vw[i] >= nw) inn++; }
     if (!inn) return;
     // (edges, in order round it: w0, u1, w1, u0. Is each up against another wall whose face you can see?)
     for (let i = 0; i < 4; i++) { const M = w.meet[i === 0 ? 0 : i === 1 ? 3 : i === 2 ? 1 : 2]; let shut = !!M; if (M) for (const o of M) if (!this.faces(o, e)) { shut = false; break; } ve[i] = shut ? 1 : 0; }
-    let X = vx, Y = vy, W = vw, F = ve; n = 4;
-    if (inn < 4) { n = 0; for (let i = 0; i < 4; i++) { const j = (i + 1) & 3, a = vw[i] >= nw, b = vw[j] >= nw; if (a) { tx[n] = vx[i]; ty[n] = vy[i]; tw[n] = vw[i]; te[n++] = ve[i]; } if (a !== b) { const t = (nw - vw[i]) / (vw[j] - vw[i]); tx[n] = vx[i] + (vx[j] - vx[i]) * t; ty[n] = vy[i] + (vy[j] - vy[i]) * t; tw[n] = nw; te[n++] = a ? 0 : ve[i]; } } X = tx; Y = ty; W = tw; F = te; }
+    this.fill(e, 4, inn);
+  }
+  // one slope of a roof, the same way
+  above(r, e) { return r.n.x * e.at[0] + r.n.y * e.at[1] + r.n.z * e.at[2] - r.c > 0.01 && r.src.ok && r.src.o.geometry === r.g && r.g.attributes.position.version === r.v; }
+  slope(r, e) {
+    if (!this.above(r, e)) return; const m = e.m, L = r.p, c = L.length; let inn = 0;
+    for (let i = 0; i < c; i++) { const q = L[i]; vx[i] = m[0] * q.x + m[4] * q.y + m[8] * q.z + m[12]; vy[i] = m[1] * q.x + m[5] * q.y + m[9] * q.z + m[13]; vw[i] = m[3] * q.x + m[7] * q.y + m[11] * q.z + m[15]; if (vw[i] >= this.nw) inn++; const o = r.meet[i]; ve[i] = o && this.above(o, e) ? 1 : 0; }
+    if (inn) this.fill(e, c, inn);
+  }
+  // (the c corners of it are in vx, vy, vw, inn of them in front of you, and ve says which edges have nothing to see past them)
+  fill(e, c, inn) {
+    const nw = this.nw; let X = vx, Y = vy, W = vw, F = ve, n = c;
+    if (inn < c) { n = 0; for (let i = 0; i < c; i++) { const j = i + 1 < c ? i + 1 : 0, a = vw[i] >= nw, b = vw[j] >= nw; if (a) { tx[n] = vx[i]; ty[n] = vy[i]; tw[n] = vw[i]; te[n++] = ve[i]; } if (a !== b) { const t = (nw - vw[i]) / (vw[j] - vw[i]); tx[n] = vx[i] + (vx[j] - vx[i]) * t; ty[n] = vy[i] + (vy[j] - vy[i]) * t; tw[n] = nw; te[n++] = a ? 0 : ve[i]; } } X = tx; Y = ty; W = tw; F = te; }
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let i = 0; i < n; i++) { const a = px[i] = (X[i] / W[i] * 0.5 + 0.5) * N, b = py[i] = (Y[i] / W[i] * 0.5 + 0.5) * N; if (a < x0) x0 = a; if (a > x1) x1 = a; if (b < y0) y0 = b; if (b > y1) y1 = b; }
     if (x1 <= 0 || y1 <= 0 || x0 >= N || y0 >= N || x1 - x0 < 1 || y1 - y0 < 1) return;
     let A2 = 0; for (let i = 0; i < n; i++) { const j = i + 1 < n ? i + 1 : 0; A2 += px[i] * py[j] - px[j] * py[i]; } if (Math.abs(A2) < 4) return; const sg = A2 > 0 ? 1 : -1;
@@ -198,8 +224,17 @@ export class Walls {
     if (!same) { r.g = o.geometry; r.v = t.version; r.n = I.length; for (let i = 0; i < 16; i++) r.e[i] = e[i]; r.b.makeEmpty(); for (let i = 0; i < I.length; i++) { if (I[i].active === false) continue; o.getMatrixAt(i, _m); if (Math.abs(_m.determinant()) < 1e-15) continue; const b = o.getBoundingBoxAt(I[i].geometryIndex, _box); if (b) r.b.union(b.applyMatrix4(_m)); } if (!r.b.isEmpty()) r.b.applyMatrix4(o.matrixWorld).expandByScalar(0.15); }
     return !r.b.isEmpty() && this.hidesBox(r.b);
   }
+  // (and from up above the roof, each of them on its own: three.js has just listed which of its bits are in view, and the ones under the tiles are taken off that list)
+  thin(o, r) {
+    const t = o._matricesTexture, I = o._instanceInfo; if (!t || !I || I.length > 900 || !(o.perObjectFrustumCulled || o.sortObjects)) return false; const e = o.matrixWorld.elements, L = r.each || (r.each = []); let same = r.ev === t.version && r.eg === o.geometry; for (let i = 0; same && i < 16; i++) if (r.ee[i] !== e[i]) same = false;
+    if (!same) { L.length = 0; r.ev = t.version; r.eg = o.geometry; r.ee = e.slice(); }
+    const n = o._multiDrawCount, S = o._multiDrawStarts, C = o._multiDrawCounts, A = o._indirectTexture.image.data; let k = 0;
+    for (let i = 0; i < n; i++) { const j = A[i], g = I[j].geometryIndex; let q = L[j]; if (!q || q.g !== g) { q = L[j] = { g, b: new THREE.Box3() }; const b = o.getBoundingBoxAt(g, _box); if (b) { o.getMatrixAt(j, _m); q.b.copy(b).applyMatrix4(_m.premultiply(o.matrixWorld)).expandByScalar(0.06); } }
+      if (!q.b.isEmpty() && this.hidesBox(q.b)) continue; S[k] = S[i]; C[k] = C[i]; A[k++] = j; }
+    o._multiDrawCount = k; return k === 0;
+  }
   look(o, m, r) {
-    if (o.isBatchedMesh) return o._multiDrawCount === 0 || this.behind.length > 0 && LOTS.test(o.name) && this.hidesLot(o, r);      // (it's just looked at which of its own bits are in view, and none are)
+    if (o.isBatchedMesh) return o._multiDrawCount === 0 || LOTS.test(o.name) && (this.behind.length > 0 && this.hidesLot(o, r) || this.over.length > 0 && this.thin(o, r));      // (it's just looked at which of its own bits are in view, and none are)
     if (o.isSkinnedMesh) { const w = o.matrixWorld.elements; if (w[12] || w[14]) return false;      // (drawn somewhere other than where they stand: dream/riders.js)
       const b = o.boundingSphere && o.boundingSphere.box; return !!b && o.frustumCulled && !b.isEmpty() && this.hidesBox(b); }
     const own = Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile'); if (m.isShaderMaterial || (own && !o.frustumCulled)) return false;      // (its own shader could put it anywhere)
@@ -214,5 +249,5 @@ export class Walls {
       if (!r.b.isEmpty()) r.b.expandByScalar(room(m, own)); }
     return !r.b.isEmpty() && this.hidesBox(r.b);
   }
-  stats() { return { walls: this.walls.length, near: this.near.length, from: this.srcs.length, asked: this.asked, hid: this.hid, ready: this.ready }; }
+  stats() { return { walls: this.walls.length, near: this.near.length, roofs: this.roofs.length, over: this.over.length, from: this.srcs.length, asked: this.asked, hid: this.hid, ready: this.ready }; }
 }
