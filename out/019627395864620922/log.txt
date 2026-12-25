@@ -20,3 +20,14 @@ Pf1r1b 53s    choosing: 133 pictures, gap middle 26 1in20 73 worst 203, over 50:
 Pf1r1b 53s    lights: 513 pictures, gap middle 25 1in20 71 worst 193, over 50: 75 over 100: 7; own middle 1.1
 Pf1r1b 53s    house: 57 pictures, gap middle 46 1in20 113 worst 139, over 50: 23 over 100: 3; own middle 23.0
 Pf1r1b 53s    own in the house, each half second: 30.2 32.8 17.7 33.1 25.7 15.3
+Pf1r1b 75s NEW karen:sandybay:hangry: button at 4 s, title 0 ms, last card at 3497; IN 9878 ms after the last card, 8 there
+Pf1r1b 75s    TITLE: 12 ms, fair 11 (ran 2, stood in line 1; graphics ran 7, in line 6)
+Pf1r1b 75s    CARDS: 3496 ms, fair 2639 (ran 1584, stood in line 857; graphics ran 2192, in line 1572)
+Pf1r1b 75s    AFTER THE LAST: 9828 ms, fair 8020 (ran 4438, stood in line 1808; graphics ran 6941, in line 3859)
+Pf1r1b 75s    FIRST SECONDS: 3100 ms, fair 2692 (ran 1443, stood in line 408; graphics ran 1441, in line 941)
+Pf1r1b 75s    160 shaders; early 88
+Pf1r1b 75s    marks: menu-done -3647, models-in -3633, hall -3450, hall-made -3202, level -1908, hall-hands -782, hall-up -116, vr-click 8, vr-session 10, hall-all 17, go 3171, atlas 3801, spawns 3901, photos 3990, light 5358, warmup 5358, family-ahead 5359, details 5369, warm-tex 8183, warm-refl 10015, warm-geo 10087, warm-frame 10667, made 10675, waiting 10675, chosen 10675, family 10676, in-joan 10677, in-lisa 10682, in-tommy 10683, in-charli 11023, in-paul 11024, in-michael 11025, in-sophie 11028, in-jimmy 11029, photos-late 11030, all-in 11038, ready 11039, ready 11047, left-done 11094, walls 11542, sent 11956, nearly 13304, rehearsed 13304, vr-frame 13314
+Pf1r1b 75s    choosing: 161 pictures, gap middle 19 1in20 44 worst 109, over 50: 6 over 100: 1; own middle 1.2
+Pf1r1b 75s    lights: 314 pictures, gap middle 27 1in20 69 worst 144, over 50: 51 over 100: 2; own middle 1.2
+Pf1r1b 75s    house: 83 pictures, gap middle 31 1in20 68 worst 95, over 50: 12 over 100: 0; own middle 14.4
+Pf1r1b 75s    own in the house, each half second: 22.6 13.9 14.3 14.4 14.9 12.4
