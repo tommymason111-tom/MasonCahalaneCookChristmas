@@ -905,7 +905,7 @@ export class Rig {
     this.P = Array.from({ length: n }, () => new THREE.Vector3()); this.Q = Array.from({ length: n }, () => new THREE.Quaternion()); this.S = Array.from({ length: n }, () => new THREE.Vector3(1, 1, 1));
     this.t = Math.random() * 10; this.rate = 0.25 + 0.05 * Math.random();
     this.belly = { o: new THREE.Vector3(), v: new THREE.Vector3(), last: null, lastV: new THREE.Vector3() };
-    this.drawnAt = 0;
+    this.drawnAt = 0; this.now = 1 / 60;
     this.lids = lidsFor(r);      // (the eyelids: a blink, motion.js; measureEyes)
   }
   // the fine bones, added to the skeleton after ragdoll.js's own (in the bind pose: each where its joint is)
@@ -919,40 +919,43 @@ export class Rig {
     for (let i = 0; i < nC; i++) { const b = all[i]; P[i].copy(b.position); Q[i].copy(b.quaternion); S[i].copy(b.scale); }
     this.t += dt; const now = performance.now(), seen = now - this.drawnAt < 600;
     if (s.hem) this.hemStep(dt, seen);
-    for (let bi = 0; bi < s.bones.length; bi++) { const b = s.bones[bi];
+    this.now = dt; for (let i = 0; i < s.bones.length; i++) fine(this, s.bones[i], seen);
+    if (r.clothObj) clothStep(this, dt, seen);      // (the skirt rebuilt as cloth: skirt.js)
+  }
+}
+// (one of the fine bones, worked out from the big ones either side of it)
+function fine(g, b, seen) {
+      const s = g.spec, nC = s.nCoarse, P = g.P, Q = g.Q, S = g.S;
       const i = b.i, p = P[i], q = Q[i], sc = S[i];
       switch (b.kind) {
-        case 'fan': q.copy(Q[b.P]).slerp(Q[b.C], b.t); this.D(b.P, b.R, p); p.lerp(this.D(b.C, b.R, _v), b.t); sc.copy(S[b.P]).lerp(S[b.C], b.t); break;
-        case 'swing': { _q.copy(Q[b.B]).invert().multiply(Q[b.T]); twistOf(_q, b.ax, _q2); q.copy(Q[b.B]).multiply(_q.multiply(_q2.invert())); this.D(b.T, b.R, p); sc.copy(S[b.T]); break; }
-        case 'twist': { _q.copy(Q[b.B]).invert().multiply(Q[b.T]); const th = twistAngle(_q, b.ax); q.copy(Q[b.B]).multiply(_q2.setFromAxisAngle(b.ax, th * b.f)); this.D(b.B, b.R, p); sc.copy(S[b.B]); break; }
-        case 'bulge': { q.copy(Q[b.B]); sc.copy(S[b.B]); this.D(b.B, b.R, p);
+        case 'fan': q.copy(Q[b.P]).slerp(Q[b.C], b.t); g.D(b.P, b.R, p); p.lerp(g.D(b.C, b.R, _v), b.t); sc.copy(S[b.P]).lerp(S[b.C], b.t); break;
+        case 'swing': { _q.copy(Q[b.B]).invert().multiply(Q[b.T]); twistOf(_q, b.ax, _q2); q.copy(Q[b.B]).multiply(_q.multiply(_q2.invert())); g.D(b.T, b.R, p); sc.copy(S[b.T]); break; }
+        case 'twist': { _q.copy(Q[b.B]).invert().multiply(Q[b.T]); const th = twistAngle(_q, b.ax); q.copy(Q[b.B]).multiply(_q2.setFromAxisAngle(b.ax, th * b.f)); g.D(b.B, b.R, p); sc.copy(S[b.B]); break; }
+        case 'bulge': { q.copy(Q[b.B]); sc.copy(S[b.B]); g.D(b.B, b.R, p);
           const c = _v.copy(b.uAx).applyQuaternion(Q[b.U]).dot(_v2.copy(b.lAx).applyQuaternion(Q[b.L])), bend = Math.acos(Math.max(-1, Math.min(1, c)));
           p.add(_v.copy(b.dir).applyQuaternion(q).multiplyScalar(b.amt * Math.sin(Math.min(bend, 2.4) * 0.5))); break; }
-        case 'breath': { q.copy(Q[b.B]); this.D(b.B, b.R, p); const br = this.params.breath != null ? this.params.breath : 0.5 + 0.5 * Math.sin(this.t * Math.PI * 2 * this.rate);
+        case 'breath': { q.copy(Q[b.B]); g.D(b.B, b.R, p); const br = g.params.breath != null ? g.params.breath : 0.5 + 0.5 * Math.sin(g.t * Math.PI * 2 * g.rate);
           sc.copy(S[b.B]).multiply(_v.set(1 + 0.012 * br, 1 + 0.004 * br, 1 + 0.03 * br)); break; }
-        case 'belly': { q.copy(Q[b.B]); sc.copy(S[b.B]); this.D(b.B, b.R, p);
+        case 'belly': { q.copy(Q[b.B]); sc.copy(S[b.B]); g.D(b.B, b.R, p);
           // (a soft spring: the belly lags a little behind a jolt or a landing; only for people being drawn)
-          const B = this.belly;
+          const B = g.belly, dt = g.now;
           if (seen && dt > 0 && B.last) { const vel = _v.copy(p).sub(B.last).divideScalar(dt), acc = _v2.copy(vel).sub(B.lastV).divideScalar(dt);
             B.v.addScaledVector(acc.clampLength(0, 40), -dt).addScaledVector(B.o, -260 * dt).multiplyScalar(Math.exp(-14 * dt)); B.o.addScaledVector(B.v, dt).clampLength(0, 0.012 * s.kH); B.lastV.copy(vel); }
           else { B.o.set(0, 0, 0); B.v.set(0, 0, 0); B.lastV.set(0, 0, 0); }
           (B.last || (B.last = new THREE.Vector3())).copy(p); p.add(B.o); break; }
-        case 'cloth': { const C = this.cloth, m = b.m; p.set(C.x[m * 3], C.x[m * 3 + 1], C.x[m * 3 + 2]); q.copy(C.q[m]); sc.copy(S[s.hem.db]); break; }
-        case 'jaw': q.copy(Q[b.B]).multiply(_q.setFromAxisAngle(_X, 0.3 * (this.params.jaw || 0))); this.D(b.B, b.R, p); sc.copy(S[b.B]); break;
-        case 'cheek': { q.copy(Q[b.B]); this.D(b.B, b.R, p); const sm = this.params.smile || 0; sc.copy(S[b.B]).multiplyScalar(1 + 0.1 * sm); p.add(_v.set(0, 0.004 * s.kH * sm, 0).applyQuaternion(q)); break; }
-        case 'toes': { q.copy(Q[b.B]); this.D(b.B, b.R, p); sc.copy(S[b.B]);
+        case 'cloth': { const C = g.cloth, m = b.m; p.set(C.x[m * 3], C.x[m * 3 + 1], C.x[m * 3 + 2]); q.copy(C.q[m]); sc.copy(S[s.hem.db]); break; }
+        case 'jaw': q.copy(Q[b.B]).multiply(_q.setFromAxisAngle(_X, 0.3 * (g.params.jaw || 0))); g.D(b.B, b.R, p); sc.copy(S[b.B]); break;
+        case 'cheek': { q.copy(Q[b.B]); g.D(b.B, b.R, p); const sm = g.params.smile || 0; sc.copy(S[b.B]).multiplyScalar(1 + 0.1 * sm); p.add(_v.set(0, 0.004 * s.kH * sm, 0).applyQuaternion(q)); break; }
+        case 'toes': { q.copy(Q[b.B]); g.D(b.B, b.R, p); sc.copy(S[b.B]);
           // (the toes stay flat on the floor as the heel comes up, on the foot that's down)
           const fwd = _v.set(0, 0, 1).applyQuaternion(q), pitch = Math.asin(Math.max(-1, Math.min(1, -fwd.y)));
           const low = b.other == null || p.y <= P[b.other].y + 0.03 * s.kH;      // (the other foot's toes are worked out the frame before: near enough)
           if (pitch > 0.02 && low) q.multiply(_q.setFromAxisAngle(_X, -Math.min(0.9, pitch))); break; }
       }
-      const po = this.pose[b.name];
+      const po = g.pose[b.name];
       if (po && b.piv) { const dm = _v3.copy(b.piv).sub(b.R).multiply(sc).applyQuaternion(q).add(p); q.multiply(po); p.copy(dm).sub(_v.copy(b.piv).sub(b.R).multiply(sc).applyQuaternion(q)); }
       else if (po) q.multiply(po);
-      const bone = this.bones[i - nC]; bone.position.copy(p); bone.quaternion.copy(q); bone.scale.copy(sc);
-    }
-    if (r.clothObj) clothStep(this, dt, seen);      // (the skirt rebuilt as cloth: skirt.js)
-  }
+      const bone = g.bones[i - nC]; bone.position.copy(p); bone.quaternion.copy(q); bone.scale.copy(sc);
 }
 // STAGE 2, THE HEM'S SPRINGS (each frame, before the bones): each point of the hem's chains follows where the skinning would
 // carry it (its target), lagging and swinging with how the hips move, kept its length from the point above, pushed off the
