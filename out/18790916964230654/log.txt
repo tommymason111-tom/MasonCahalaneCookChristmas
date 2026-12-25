@@ -13,3 +13,8 @@ b0iphone 32s win 1880
 b0iphone 33s sun 1381 
 b0iphone 35s close 1423 
 b0iphone 36s hedge 1659 
+b0iphone 38s down 1354 
+b0iphone 38s PROBLEMS 2 warning light tewkes RangeError: Offset is outside the bounds of the DataView
+    at DataView.prototype.getUint32 (<anonymous>)
+    at http://localhost:43773/js/lightvol.js:74:268
+   warning sharper: strips could not be checked
