@@ -1,0 +1,14 @@
+ga2 41s in it: tinsel calm false
+ga2 41s stood at 0.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
+ga2 41s home -5.8 3.0 walls off: 0.42 eaves 0.0
+ga2 52s at the wall -5.8 -3.0 n 0.0 1.0 facing 0.0 -1.0 own false
+ga2 52s hand 0.4 off my eye; wall that way 0.47 house 1.7 out of doors true q -5.80 -3.38 me -5.80 -2.96
+ga2 60s climbed: 0.6 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing, 0.7 swing | now 0.0 top 0.0 grounded true furthest in one picture 0.04
+ga2 62s leap true
+ga2 62s flip true up from 3.0
+ga2 62s to 5.5
+ga2 65s second false
+ga2 65s third (no) true at 3.3
+ga2 68s down true walk 0.0
+ga2 68s off: rope  own false left in the scene 0
+ga2 68s no errors
