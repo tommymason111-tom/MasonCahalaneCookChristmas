@@ -1,0 +1,10 @@
+tg 23s karen:tewkes:hangry (got ready: sandybay): IN after 11.8 s, 8 there; 0 shaders
+tg 23s    bulbs: 1431:0.29 1481:0.3 1578:0.42 6413:0.45 6446:0.5 7163:0.59 7656:0.63 7763:0.68 8188:0.72 8303:0.76 8669:0.81 9066:0.85 9098:0.95 11603:1
+tg 23s    atlas 1370 | spawns 1481 | photos 1529 | light 2286 | warmup 2286 | warm-tex 4446 | warm-refl 5649 | warm-geo 5649 | warm-frame 6398 | ready 6415 | family 6423 | in-joan 6423 | in-lisa 6636 | in-tommy 7133 | in-charli 7632 | in-paul 7754 | in-michael 8182 | in-sophie 8280 | in-jimmy 8661 | photos-late 9026 | details 9028 | all-in 9033 | ready 9033 | left-done 10081 | walls 10144 | sent 10488 | rehearsed 11786
+tg 26s    3 s later: 8 there, all in: true
+tg 27s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:44697/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:44697/js/pace.js?v=196c22db0b:29:73)
+    at async standAll (http://localhost:44697/js/levels
