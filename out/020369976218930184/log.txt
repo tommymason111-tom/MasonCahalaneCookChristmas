@@ -1,8 +1,0 @@
-gl_quest_sandybay 37s live {"live":true,"drawer":"a bedside drawer","at":[-7.72,0.99,-0.83],"vis":false,"held":true,"tris":800,"size":0.07943694858815675,"coats":2}
-gl_quest_sandybay 37s open {"t":1,"vis":true,"free":true,"head":[-7.95,2.25,-0.15],"m":[-7.72,0.99,-0.56],"can":true}
-gl_quest_sandybay 57s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'isHand')
-    at Glue.spot (http://localhost:42425/js/xmas/extras/glue.js:62:62)
-    at Glue.palm (http://localhost:42425/js/xmas/extras/glue.js:63:27)
-    at eval (eval at evaluate (:311:30), <anonymous>:1:591)
-    at async <ano
-gl_quest_sandybay 57s no errors
