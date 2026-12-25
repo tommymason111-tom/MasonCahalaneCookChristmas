@@ -1,0 +1,2 @@
+W1i 17s {"ms":6.9,"ms2":5.5,"cast":"lisa 7.4,-3.2 | joan 8.1,1.1 | charli 7.5,1.9 | karen 5.2,0.9 | paul 1.7,0.7 | michael 6.5,0.7 | sophie 6.4,-0.2 | jimmy 6.5,-3.7","extras":null,"again":3.6}
+W1i 17s PROBLEMS 2 warning sharper: strips could not be checked

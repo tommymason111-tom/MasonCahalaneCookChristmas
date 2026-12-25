@@ -1,2 +1,0 @@
-L71i 15s {"ms":5.6,"ms2":4.8,"cast":"lisa 1.7,-0.2 | joan 1.1,-1.4 | charli 2.9,-1.0 | karen 4.8,-1.2 | paul 1.9,-1.1 | michael 5.5,0.7 | sophie 5.2,1.8 | jimmy 0.8,0.0","extras":null,"again":3.4}
-L71i 15s PROBLEMS 2 warning sharper: strips could not be checked
