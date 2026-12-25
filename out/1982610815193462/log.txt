@@ -1,5 +1,0 @@
-e_a1 76s road perdot 3.997 small 208 ms 374 draws 972750 triangles; without the shadow picture 374 972750
-e_a1 109s kerb perdot 5.326 small 192 ms 281 draws 873377 triangles; without the shadow picture 281 873377
-e_a1 140s back perdot 4.818 small 197 ms 350 draws 1041658 triangles; without the shadow picture 350 1041658
-e_a1 171s wall perdot 5.243 small 181 ms 303 draws 953105 triangles; without the shadow picture 303 953105
-e_a1 171s PROBLEMS 1 warning sharper: strips could not be checked

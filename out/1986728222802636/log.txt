@@ -3,3 +3,5 @@ a17.2 52s h deck draws 461 triangles 1965000 mid 461,1965000 {"walls":630,"near"
 a17.2 52s v deck draws 264 triangles 861276 
 a17.2 72s h boards draws 377 triangles 1636828 mid 379,1636836 {"walls":630,"near":48,"from":36,"asked":230,"hid":46,"ready":true}
 a17.2 72s v boards draws 221 triangles 660506 
+a17.2 95s h back draws 550 triangles 2430618 mid 548,2453108 {"walls":630,"near":48,"from":36,"asked":349,"hid":81,"ready":true}
+a17.2 95s v back draws 345 triangles 1094695 
