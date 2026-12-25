@@ -34,9 +34,6 @@ function curtain(box, y) { return [{ name: 'curtain', how: 'pull', box, at: [0, 
   grab: (u) => null, along: (P, v) => v.copy(P.way).divideScalar(Math.max(0.2, P.L)), grow: (P, B) => { const x = P.in + P.go * P.u; B.min.x = Math.min(B.min.x, x); B.max.x = Math.max(B.max.x, x); },
   draw: (P, u) => { const k = 1 + u * (P.K - 1), e = P.edge, z0 = box[5] / 2 + box[2] / 2, f = 1 - 0.45 * u; return (v) => { v.x = e + (v.x - e) * k; if (v.y < box[4] - 0.09) v.z = z0 + (v.z - z0) * f; return v; }; } }]; }
 
-// ---------------------------------------------------------------- a sign on a post: knock it and it shakes; one by the road shakes as a car goes past
-const sign = (box, o = {}) => ({ name: 'sign', how: 'swing', stalk: true, box, at: [0, 0, 0], w: 17, z: 0.045, max: 0.09, go: 0.9, give: 0.25, tip: [0, box[4] * 0.8, box[5]], open: 'signShake', shut: null, ...o });
-const byRoad = { idles: 26, idle(P, me) { const D = me.o.cars && me.o.cars(); if (!D) return; for (const c of D) { if (!c || !Number.isFinite(c.x)) continue; const dx = c.x - P.at.x, dz = c.z - P.at.z, d = Math.hypot(dx, dz), was = P.cars || (P.cars = new Map()), q = was.get(c), v = q ? Math.hypot(c.x - q[0], c.z - q[1]) / 0.25 : 0; was.set(c, [c.x, c.z]); if (d < 5.5 && v > 3 && v < 60 && me.t - (P.shook || -9) > 0.6) { P.shook = me.t; me.go(P); const k = Math.min(1, v / 14) * (1 - d / 8); P.vx += rnd(0.6, 1.1) * k; P.vy += rnd(-0.6, 0.6) * k; me.say(P, 'signShake', 0.7 * k); } } } };
 const button = (box, at, d, o) => ({ name: 'button', how: 'press', box, at, dir: d, ...o });
 
 export const PARTS = {
@@ -71,9 +68,6 @@ export const PARTS = {
   'op-doorbell': [button([-0.0175, -0.0415, 0.0215, 0.0175, -0.0055, 0.0285], [0, -0.024, 0.022], [0, 0, -0.0045], { touch: [-0.031, -0.066, 0, 0.031, 0.066, 0.035], open: 'click', does: ring, wallside: true })],
   // ---- outside
   'wheelie-bin': [{ name: 'wheelie bin', how: 'lid', box: [[-0.251, 0.9775, -0.263, 0.251, 1.07, 0.319]], at: [0, 0.988, -0.268], axis: X, max: -1.9, heavy: 7, bounce: 0.3, balance: 0.78, shut: 'binShut', back: 'binShut', open: 'hinge', close: null, tip: [0, 1.0, 0.31], len: 0.12, far: 0.8 }],
-  'out-streetsign': [sign([-0.693, 0, -0.074, 0.693, 1.206, 0.0215], byRoad)],
-  'out-sign-santa': [sign([-0.36, 0, -0.056, 0.299, 0.94, 0.035], { max: 0.13, w: 13 })], 'op-santapost': [sign([-0.426, 0, -0.039, 0.426, 1.336, 0.04], { max: 0.1 })],
-  'out-sign-koi': [sign([-0.244, 0, -0.076, 0.244, 0.651, 0.027])], 'out-sign-car': [sign([-0.299, 0, -0.056, 0.299, 0.84, 0.0])], 'op-sign': [sign([-0.451, 0, -0.024, 0.451, 0.801, 0.037], byRoad)],
 };
 // a bin's pedal: down it goes, and up comes its lid. Tapped again it shuts
 function pedal(box, at) { return { name: 'pedal', how: 'press', box, at, dir: [0, -0.012, 0], touch: [box[0] - 0.02, 0, box[2], box[3] + 0.02, box[4] + 0.05, box[5] + 0.03], open: 'spring', does(P, me) { const L = me.all.find(q => q.s === P.s && q.T.name === 'bin lid'); if (L) me.press(L); } }; }

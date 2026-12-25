@@ -105,7 +105,7 @@ export class Moving {
       if (ptr) { _ray2.origin.copy(o); _ray2.direction.copy(d); const t = this.hit(P, _ray2, 0.01); if (t < (P.big ? 1.9 : 2.7) && t < wall + 0.05) c = Math.min(c, (P.big ? 0.62 : 0.22) + t * 0.06); }
       if (c > 1e8) continue; if (P === was) c -= 0.12; R.put('tap', P, P, c, gap, near); } }
   take(h, P, near) {
-    h.pulse(0.6, 40); if (P.T.can && !P.T.can(P, this)) return; const T = P.T; if (!near || T.how === 'press') { this.press(P, _d.set(0, 0, -1).applyQuaternion(h.quat)); return; }
+    h.pulse(0.6, 40); if (P.T.can && !P.T.can(P, this)) return; const T = P.T; if (!near || T.how === 'press' || T.click) { this.press(P, _d.set(0, 0, -1).applyQuaternion(h.quat)); return; }
     this.go(P); P.held++; P.tu = P.u; h.door = { tap: true, H: P, t: 0, p0: h.pos.clone(), q0: h.quat.clone(), last: h.pos.clone(), u0: P.u, x0: P.x, y0: P.y, a0: P.a, far: 0, was: P.u, to: P.to }; if (T.how === 'spin') P.v = 0; }
   hold(h, dt, off) {
     const o = h.door, P = o.H, T = P.T; o.t += dt; _a.subVectors(h.pos, o.p0); o.far = Math.max(o.far, _a.length()); this.going.add(P);
