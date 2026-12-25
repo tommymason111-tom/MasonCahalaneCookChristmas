@@ -1,2 +1,0 @@
-qo2 124s FAILED page.waitForFunction: Timeout 100000ms exceeded.
-qo2 124s no errors
