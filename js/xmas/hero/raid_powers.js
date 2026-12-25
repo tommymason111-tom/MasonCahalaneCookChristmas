@@ -58,7 +58,8 @@ export class Powers {
     const n = this.F.near(h.palm, 0.3); if (!n || !n.f || !n.f.alive) return false; const M = this.mind(n.f); if (!M || M.st === 'leave' || M.st === 'drop' || M.st === 'thrown') return false; this.take(M, h, this.limb(n.part)); h.strong = true; H.buzz(h, 0.8, 80); return true; }
   take(M, h, on) { M.hold('held', 1e9); M.hands = true; this.held = { M, a: h, b: null, on, part: 'body', gap: 0, k: 0, t: 0, v: V(), vt: 0, crT: 0, bzT: 0, auto: 0 }; this.F.hold(M.f, true); din('clank', M.f.pos, 0.7); this.H.say('raid.lift'); this.R.v++; }
   release(h) {
-    if (this.club && this.club.h === h) { this.fling(); return true; } const q = this.held; if (!q || (q.a !== h && q.b !== h)) return false; h.strong = false; if (q.b) { if (q.a === h) q.a = q.b; q.b = null; this.slack(q); return true; }
+    if (this.club && this.club.h === h) { this.wait[h.i] = 0.6; this.fling(); return true; } const q = this.held; if (!q || (q.a !== h && q.b !== h)) return false; h.strong = false; this.wait[h.i] = 0.6;      // (that's not a punch)
+    if (q.b) { if (q.a === h) q.a = q.b; q.b = null; this.slack(q); return true; }
     const v = _a.copy(q.vt < 0.2 && q.v.lengthSq() > h.vel.lengthSq() ? q.v : h.vel), s = v.length(), M = q.M; this.letGo(M); if (s > 1.3) { v.multiplyScalar(clamp(s * 3.6, 6, 18) / s); v.y = Math.max(v.y, 0) + 2.2; this.throw(M, v); } else M.reel(0.9); return true; }
   slack(q) { q.k = 0; if (q.M.f.alive) this.F.tug(q.M.f, q.part === 'body' ? 'waist' : q.part, 0); }
   throw(M, v) { M.set('thrown'); this.F.fling(M.f, v); din('swipe', M.f.pos, 1); this.H.say('raid.throw'); }
@@ -141,7 +142,7 @@ export class Powers {
 
   // ---------------------------------------------------------------- once a picture, while there are any
   update(dt) {
-    const H = this.H, R = this.R, B = H.body, F = this.F; this.t += dt; if (this.held) this.carrying(dt); if (this.roped) this.roping(dt); if (this.zipped) this.zipping(); if (this.club) this.clubbing(dt); for (let i = this.flung.length - 1; i >= 0; i--) { const q = this.flung[i], n = q.P.pos && F.near(q.P.pos, 0.42); q.t += dt; if (n && n.f && n.f.alive && this.live(n.f)) { this.punch(n.f, n.part, n.point, _d.copy(H.look), 1.6); q.t = 9; } if (q.t > 1.6) this.flung.splice(i, 1); } for (const M of R.L) { if (M.st === 'thrown' && !M.f.own && M.t > 0.2) M.reel(0.4); if (M.cord) this.cords(M, dt); }
+    const H = this.H, R = this.R, B = H.body, F = this.F; this.t += dt; if (this.held) this.carrying(dt); if (this.roped) this.roping(dt); if (this.zipped) this.zipping(); if (this.club) this.clubbing(dt); for (let i = this.flung.length - 1; i >= 0; i--) { const q = this.flung[i], n = q.t > 0.1 && F.near(q.P.pos, 0.42); q.t += dt; if (n && n.f && n.f.alive && this.live(n.f) && this.mind(n.f).st !== 'held') { this.punch(n.f, n.part, n.point, _d.copy(H.look), 1.6); q.t = 9; } if (q.t > 1.6) this.flung.splice(i, 1); } for (const M of R.L) { if (M.st === 'thrown' && !M.f.own && M.t > 0.2) M.reel(0.4); if (M.cord) this.cords(M, dt); }
     for (let i = this.lines.length - 1; i >= 0; i--) { const q = this.lines[i]; q.t -= dt; if (q.l.on && q.l.hand === q.h) { R.mid(q.M, q.l.end); if (q.t <= 0) q.l.drop(); } if (q.t <= 0) this.lines.splice(i, 1); }
     if (this.capM) { const M = this.capM, c = this.cap; if (!M.f.alive || M.f.has.head === false) this.unhat(M); else { const y = M.fly ? 0.5 : M.K.tall * 0.93; c.position.set(M.f.pos.x, M.f.pos.y + y, M.f.pos.z); c.rotation.set(Math.PI, M.f.yaw, 0.08 * Math.sin(this.t * 5)); c.scale.setScalar(M.kind === 'big' ? 1.6 : 1.15); } }
     if (H.on && !R.spent) {
