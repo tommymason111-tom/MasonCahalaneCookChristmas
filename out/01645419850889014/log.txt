@@ -1,0 +1,2 @@
+XWV 13s ready [[-8.839499950408936,-4.297500014305115,1,0]]
+XWV 18s into NOT {"near":false,"hint":["THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"],"outside":0,"n":201,"on":false,"me":[-8.22,2.25,-4.3],"fwd":[-1,0,0],"level":[0,0.707,0,0.707],"said":["THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"],"ok":false}
