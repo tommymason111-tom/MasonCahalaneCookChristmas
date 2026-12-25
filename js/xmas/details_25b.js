@@ -22,6 +22,7 @@ import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSign
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
 import { HABITS } from './habits.js';
 
+const NOBODY = [];
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _e = new THREE.Euler(), _c = new THREE.Color();
 
 export function build25b(D, run) {
@@ -119,8 +120,8 @@ function makeString(D, h, half, Y, k0) {
   D.tick((dt) => {
     U.uT.value = D.t;
     // someone walking past makes them swing a little
-    const ps = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)];
-    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, s = (u - 0.5) * 2 * half, x = h.x + tx * s, z = h.z + tz * s; for (const p of ps) if (Math.hypot(p.x - x, p.z - z) < 0.7) amps[i] = Math.max(amps[i], 0.18); amps[i] += (0.02 - amps[i]) * Math.min(1, dt * 0.6); }
+    const cast = D.game.cast || NOBODY, nc = cast.length;
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, s = (u - 0.5) * 2 * half, x = h.x + tx * s, z = h.z + tz * s; for (let j = -1; j < nc; j++) { const p = j < 0 ? D.player.head : cast[j].rag.root, dx = p.x - x, dz = p.z - z; if (dx < 0.71 && dx > -0.71 && dz < 0.71 && dz > -0.71 && Math.hypot(dx, dz) < 0.7) amps[i] = Math.max(amps[i], 0.18); } amps[i] += (0.02 - amps[i]) * Math.min(1, dt * 0.6); }
     for (let i = 0; i < n; i++) for (let j = 0; j < perCard; j++) aAmp.array[i * perCard + j] = amps[i]; aAmp.needsUpdate = true;
   }, mid, 12);
 }
@@ -278,9 +279,9 @@ function aviary(D, kind, n, real) {
     A.set(mat, a = { bm, ids: new Map(L.map(g => [g, bm.addGeometry(g)])), n: 0 }); D.scene.add(bm); }
   if (!a.ids.has(g0) || !a.ids.has(w0) || a.n + n * 3 > ROOM) return null; a.n += n * 3;
   const bm = a.bm, sz = things.size('xd-' + kind), at = sz[0] * 0.3, S = new THREE.Vector3(real, real, real), S1 = new THREE.Vector3(1, 1, 1), w = new THREE.Matrix4(), q = new THREE.Quaternion(), I = Array.from({ length: n }, () => [g0, w0, w0].map(g => { const id = bm.addInstance(a.ids.get(g)); bm.setMatrixAt(id, w); bm.setVisibleAt(id, false); return id; }));
-  return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { const [b, ...W] = I[i]; bm.setVisibleAt(b, !!vis); for (const id of W) bm.setVisibleAt(id, !!(vis && flap)); if (!vis) return;
+  return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { const W = I[i], b = W[0]; bm.setVisibleAt(b, !!vis); const f = !!(vis && flap); bm.setVisibleAt(W[1], f); bm.setVisibleAt(W[2], f); if (!vis) return;
       _q.setFromEuler(_e.set(pitch, yaw, 0, 'YXZ')); _m.compose(p, _q, S); bm.setMatrixAt(b, _m); if (!flap) return;
-      for (const s of [0, 1]) { w.compose(_v.set(s ? -at : at, sz[1] * 0.12, 0), q.setFromAxisAngle(_z, s ? Math.PI - flap : flap), S1); bm.setMatrixAt(W[s], w.premultiply(_m)); } },      // (the other side's wing is this one rolled over: its front still leads)
+      for (let s = 0; s < 2; s++) { w.compose(_v.set(s ? -at : at, sz[1] * 0.12, 0), q.setFromAxisAngle(_z, s ? Math.PI - flap : flap), S1); bm.setMatrixAt(W[s + 1], w.premultiply(_m)); } },      // (the other side's wing is this one rolled over: its front still leads)
     done() {} };
 }
 // kind: 'robin', 'sparrow'... : the modelled one (xd-<kind>, and its spread wing, seen only while it's flying: sat still they're folded on its body); real: how big it's drawn beside life
@@ -315,7 +316,7 @@ function birds(D) {
   D.tick((dt) => {
     const me = D.player.head, cat = D.catAt && D.catAt(), td = D.game.teddy;
     for (let i = 0; i < N; i++) { const b = B[i]; b.t -= dt;
-      const threat = Math.min(Math.hypot(me.x - b.p.x, me.z - b.p.z), cat ? cat.distanceTo(b.p) * 1.2 : 99, td ? Math.hypot(td.x - b.p.x, td.z - b.p.z) : 99, ...(D.game.cast || []).map(c => Math.hypot(c.rag.root.x - b.p.x, c.rag.root.z - b.p.z) * 1.6));
+      const bx = b.p.x, bz = b.p.z, cast = D.game.cast; let threat = Math.min(Math.hypot(me.x - bx, me.z - bz), cat ? cat.distanceTo(b.p) * 1.2 : 99, td ? Math.hypot(td.x - bx, td.z - bz) : 99); if (cast) for (let j = 0; j < cast.length; j++) { const c = cast[j].rag.root, q = Math.hypot(c.x - bx, c.z - bz) * 1.6; if (q < threat) threat = q; }
       if (b.st === 'perch') {
         if (b.t < 0) { b.t = 0.6 + Math.random() * 2.5; const k = Math.random(); if (k < 0.4) b.yaw += (Math.random() - 0.5) * 2.5; else if (k < 0.65) b.hop = 0.25; else if (k < 0.8 && D.near(b.p, 15)) D.snd('tweet', b.p, 0.25); }
         if (b.hop > 0) { b.hop -= dt; b.p.y = b.home.y + Math.sin((1 - b.hop / 0.25) * Math.PI) * 0.03; }

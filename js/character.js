@@ -109,7 +109,7 @@ export class Character {
       root.z = THREE.MathUtils.clamp(root.z, b.z0 + m, b.z1 - m);
       if (this.seated || this.glide) return;          // sat down in a chair / on a sofa (or gliding the last bit into one, or into their place at the bar): it's meant to be "in" the furniture
       // (only the furniture near them: perf.js. If being pushed out takes them further than that covers, the whole lot)
-      const x0 = root.x, z0 = root.z, out = (list) => { for (const k of list) {
+      const x0 = root.x, z0 = root.z, out = (list) => { for (let li = 0; li < list.length; li++) { const k = list[li];
         const p = 0.22;
         if (root.x > k.x0 - p && root.x < k.x1 + p && root.z > k.z0 - p && root.z < k.z1 + p) {
           // back out the side they came in from (where they were last frame): the nearest side, for something thin like a

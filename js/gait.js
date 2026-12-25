@@ -107,7 +107,7 @@ const _H = new THREE.Vector3(), _T = new THREE.Vector3(), _K = new THREE.Vector3
 const _X = new THREE.Vector3(1, 0, 0), _Y = new THREE.Vector3(0, 1, 0), _Z = new THREE.Vector3(0, 0, 1);
 const _F = new THREE.Quaternion(), _qi = new THREE.Quaternion();
 const _hp = { x: 0, y: 0, z: 0 }, _rk = { x: 0, y: 0, z: 0 }, _fk = { al: 0, up: 0 };
-const LEG = ['uLegL', 'lLegL', 'uLegR', 'lLegR'], SIDES = ['L', 'R'], FOREARMS = ['lArmL', 'lArmR'], SHINS = ['lLegL', 'lLegR'];
+const LEG = ['uLegL', 'lLegL', 'uLegR', 'lLegR'], SIDES = ['L', 'R'], FOREARMS = ['lArmL', 'lArmR'], UPPERS = ['uArmL', 'uArmR'], SHINS = ['lLegL', 'lLegR'];
 
 // q: turn bind direction `from` onto `to`, then twist about `to` so the bind's forward (+Z: the front of the knee) faces
 // `fwd` as nearly as it can
@@ -214,7 +214,7 @@ export class Gait {
     // (WHERE THE FEET GO, FRONT TO BACK: under the hips. The scans' ankles are marked anything from 3 to 10 cm behind them (Jimmy's most): walked like that, every foot landed
     //  nearly underneath and was left half a metre behind, the hips dragged down after it and the knees never straightened. Stood, the ankle's a hand's breadth behind at most)
     const z = Math.max(leg.ank.z, -0.05 * kH) * (1 - 0.65 * mw) + (this.c.motion ? foot.side * this.c.motion.asym.side * 0.014 * kH * (1 - mw) : 0);      // (nobody stands with their toes in a line)
-    const [sx] = this._s;
+    const sx = this._s[0];
     const s = Math.sin(yaw), cy = Math.cos(yaw);
     out.x = rx + (x * cy + z * s) * sx; out.z = rz + (-x * s + z * cy) * sx;
     out.yaw = yaw + foot.side * (0.12 * h + (this.c.walk || WALK).toe * (0.5 + 0.5 * mw));
@@ -223,7 +223,7 @@ export class Gait {
 
   doReset() {
     const r = this.r; this.reset = false; this._s = this.scales(); this.resetAt = r.frameNo;
-    for (const f of this.feet) {
+    for (let _i1 = 0, _n1 = this.feet; _i1 < _n1.length; _i1++) { const f = _n1[_i1];
       const n = this.neutral(f, r.root.x, r.root.z, r.yaw, _rk); this.clearStep(f, n);
       f.px = f.tx = f.ax = n.x; f.pz = f.tz = f.az = n.z; f.pyaw = f.tyaw = f.fyaw = n.yaw;
       f.py = f.ty = f.ay = this.floorAt(n.x, n.z) + FLOOR.up + this.leg[0].ank.y; f.stance = true; f.pitch = 0; f.w = 0;
@@ -234,11 +234,28 @@ export class Gait {
     if (this.hard) { this.ph = 0.05; this.vx = this.vz = this.vb = 0; this.idleW = 1; this.moveW = 0; this.hard = false; }
   }
 
+  // (WOBBLY: the lurches, and the near falls. On its own, as it's hardly ever anybody's: in with the rest, each new bit of it had the browser start again at making everybody's walk quick)
+  unsteady(dt, wob) {
+    const r = this.r, c = this.c, root = r.root;
+      this.lurchT = (this.lurchT == null ? 2 + Math.random() * 4 : this.lurchT) - dt * this.moveW;
+      if (this.lurchT <= 0) { this.lurchT = 2.5 + Math.random() * 4; this.lurchV = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.5) * wob; }
+      // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
+      // a staggered catch-step or two, and he's back. He never goes over on his own
+      this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
+      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand || c.habit.d.mv);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down. Nor half way through a wave, or a look at his watch: they'd be cut off short)
+      if (this.nfT <= 0 && holding) this.nfT = 2 + Math.random() * 4;      // (and not the moment it's down either)
+      if (this.nfT <= 0 && !this.nf && !holding && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
+      if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
+        else if (this.nf < 0.55 && dt > 0) { const p = 0.75 * (1 - this.nf / 0.55), y = r.yaw;      // (pitched over: the body carried a step or two sideways and on, the feet catch up)
+          root.x += (Math.cos(y) * this.nfSide * 0.8 + Math.sin(y) * 0.45) * p * dt; root.z += (-Math.sin(y) * this.nfSide * 0.8 + Math.cos(y) * 0.45) * p * dt; } }
+      // (a spring: kicks over, overshoots a touch on the way back, settles)
+      if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
+  }
   // ---- moving on: speed, the phase, the feet ----
   advance(dt) {
     this.dtLast = dt; this.dropPrev = this.dropFinal || 0;      // (how far the hips were lowered last frame, as it was drawn)
     const r = this.r, c = this.c, root = r.root;
-    this._s = this.scales(); const [sx, sy] = this._s;
+    this._s = this.scales(); const sx = this._s[0], sy = this._s[1];
     const jump = Math.hypot(root.x - this.lx, root.z - this.lz);
     // (placed somewhere new, getting up or sat down: start again stood still; only a jump on its own (another player's body
     // catching up after a stall) keeps how fast they were going)
@@ -282,19 +299,7 @@ export class Gait {
     this.wt = (this.wt || 0) + dt;
     if (wob > 0) {
       f *= 1 + 0.1 * wob * Math.sin(this.wt * 1.7) * Math.sin(this.wt * 0.63 + 1);
-      this.lurchT = (this.lurchT == null ? 2 + Math.random() * 4 : this.lurchT) - dt * this.moveW;
-      if (this.lurchT <= 0) { this.lurchT = 2.5 + Math.random() * 4; this.lurchV = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.5) * wob; }
-      // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
-      // a staggered catch-step or two, and he's back. He never goes over on his own
-      this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
-      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand || c.habit.d.mv);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down. Nor half way through a wave, or a look at his watch: they'd be cut off short)
-      if (this.nfT <= 0 && holding) this.nfT = 2 + Math.random() * 4;      // (and not the moment it's down either)
-      if (this.nfT <= 0 && !this.nf && !holding && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
-      if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
-        else if (this.nf < 0.55 && dt > 0) { const p = 0.75 * (1 - this.nf / 0.55), y = r.yaw;      // (pitched over: the body carried a step or two sideways and on, the feet catch up)
-          root.x += (Math.cos(y) * this.nfSide * 0.8 + Math.sin(y) * 0.45) * p * dt; root.z += (-Math.sin(y) * this.nfSide * 0.8 + Math.cos(y) * 0.45) * p * dt; } }
-      // (a spring: kicks over, overshoots a touch on the way back, settles)
-      if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
+      this.unsteady(dt, wob);
     }
     if (lk > 0) f *= 1 - 0.12 * lk;
     if (c.quick > 0) f *= 1 + 0.28 * clamp(c.quick, 0, 1);
@@ -306,7 +311,7 @@ export class Gait {
     // stood still: only step when a foot's been left behind (turning on the spot, a shove) or one's still in the air
     // (THE LAST STEP: just stopped, the foot that's behind comes up beside the other, as anyone's does; left where they were, people stood about mid-stride with their knees bent)
     let err = 0; this.stopT = vb > 0.3 || Math.abs(this.yawRate) > 0.4 ? 0 : (this.stopT || 0) + dt; const tol = this.stopT < 1.6 ? 0.05 : 0.13; this.tol = tol;
-    if (vb < 0.3) for (const ft of feet) { const n = this.neutral(ft, root.x, root.z, r.yaw, _rk); ft.err = Math.max((Math.hypot(n.x - ft.px, n.z - ft.pz) - (ft.off || 0)) / sx / this.kH, Math.abs(wrap(n.yaw - ft.pyaw)) * 0.4); err = Math.max(err, ft.err); }
+    if (vb < 0.3) for (let _i2 = 0, _n2 = feet; _i2 < _n2.length; _i2++) { const ft = _n2[_i2]; const n = this.neutral(ft, root.x, root.z, r.yaw, _rk); ft.err = Math.max((Math.hypot(n.x - ft.px, n.z - ft.pz) - (ft.off || 0)) / sx / this.kH, Math.abs(wrap(n.yaw - ft.pyaw)) * 0.4); err = Math.max(err, ft.err); }
     this.need = !this.up && (vb > 0.07 || anySwing || err > tol);      // (turned ~19 deg past a planted foot: it steps round: the body waits for it, character.js turnSmooth)
     if (this.need && vb < 0.45) f = Math.max(f, 0.85 + 0.35 * clamp((err - 0.13) / 0.2, 0, 1));        // (a step on the spot is a brisk one; brisker turning a long way)
     this.f = f;
@@ -322,7 +327,7 @@ export class Gait {
     // the thud of landing (heavier: a bigger one), on a spring
     if (dt > 0) { this.thudV += (-120 * this.thud - 14 * this.thudV) * dt; this.thud += this.thudV * dt; }
     const Tst = this.duty / Math.max(0.3, f);
-    for (const ft of feet) {
+    for (let _i3 = 0, _n3 = feet; _i3 < _n3.length; _i3++) { const ft = _n3[_i3];
       const phf = frac(this.ph + (ft.side > 0 ? 0 : 0.5)), prev = ft.ph; ft.ph = phf;
       if (ft.stance) {
         // at full stretch behind (the hips would have to drop to keep it down) or left behind altogether: up it comes now,
@@ -455,7 +460,7 @@ export class Gait {
   // still, the chest pitches over to the side too (walking, the lurch does that)
   nearFall(stood) {
     const r = this.r, P = r.pose, k = this.nf / 1.6, b = Math.sin(Math.PI * Math.min(1, k * 1.4)) ** 0.7;
-    for (const S of SIDES) { const sx = S === 'L' ? 1 : -1, a = this.nf * 12 + (S === 'L' ? 0 : 2.2);
+    for (let _i4 = 0, _n4 = SIDES; _i4 < _n4.length; _i4++) { const S = _n4[_i4]; const sx = S === 'L' ? 1 : -1, a = this.nf * 12 + (S === 'L' ? 0 : 2.2);
       _q2.copy(P['uArm' + S]); r.aim('uArm' + S, sx * 0.85, 0.35 + 0.55 * Math.sin(a), 0.6 * Math.cos(a)); P['uArm' + S].copy(_q2.slerp(P['uArm' + S], b));
       _q2.copy(P['lArm' + S]); r.aim('lArm' + S, sx * 0.7, 0.55 + 0.5 * Math.sin(a + 0.7), 0.6 * Math.cos(a + 0.7)); P['lArm' + S].copy(_q2.slerp(P['lArm' + S], b)); }
     if (stood) P.chest.premultiply(_q.setFromAxisAngle(_Z, -(this.lurch || 0) * 7 * D * b));
@@ -483,7 +488,7 @@ export class Gait {
     // (wobbly: the arms come out from the sides for balance, most in a lurch; lanky: long loose arms, elbows barely bent)
     const eB = mix3(w.elbow, 82, 92, run, spr) * D * (1 - 0.3 * lk), eV = mix3(w.bend, 10, 20, run, spr) * D * (1 + 0.4 * lk), ab = mix3(w.out, 12, 10, run, spr) * D + 28 * D * h + (10 * wob * mw + 30 * Math.abs(lu)) * D;
     const st = Math.sin(thor), ct = Math.cos(thor), lean = this.lean * 0.6, sl = Math.sin(lean), cl = Math.cos(lean);
-    for (const S of SIDES) {
+    for (let _i5 = 0, _n5 = SIDES; _i5 < _n5.length; _i5++) { const S = _n5[_i5], uA = UPPERS[_i5], lA = FOREARMS[_i5];
       const sx = S === 'L' ? 1 : -1, ts = mean - sx * A * ca * (sx > 0 ? w.armL : w.armR), fw = -sx * cf;
       const el = 10 * D + (eB + eV * fw - 10 * D) * mw;
       const sb = Math.sin(ab), cb = Math.cos(ab);
@@ -492,10 +497,10 @@ export class Gait {
       const ang = ts + el, cross = 0.18 * run * Math.max(0, fw) * mw;
       const ho = r.handOut ? r.handOut[S] * 0.8 * (1 - 0.7 * run) : 0;      // (the hands off the hips: shoulders.js handRoom)
       this.armDir(sx * (sb * 0.6 - cross + ho), -cb * Math.cos(ang), cb * Math.sin(ang), st, ct, sl, cl);
-      if (W > 0.999) { r.aim('uArm' + S, u0, u1, u2); r.aim('lArm' + S, _v.x, _v.y, _v.z); }
-      else { _q2.copy(P['uArm' + S]); r.aim('uArm' + S, u0, u1, u2); P['uArm' + S].copy(_q2.slerp(P['uArm' + S], W)); _q2.copy(P['lArm' + S]); r.aim('lArm' + S, _v.x, _v.y, _v.z); P['lArm' + S].copy(_q2.slerp(P['lArm' + S], W)); }
+      if (W > 0.999) { r.aim(uA, u0, u1, u2); r.aim(lA, _v.x, _v.y, _v.z); }
+      else { _q2.copy(P[uA]); r.aim(uA, u0, u1, u2); P[uA].copy(_q2.slerp(P[uA], W)); _q2.copy(P[lA]); r.aim(lA, _v.x, _v.y, _v.z); P[lA].copy(_q2.slerp(P[lA], W)); }
       // (the hand: trailing behind as it goes forward, flicking on past as it comes to the end)
-      const hp = HP && HP['lArm' + S]; if (hp && wr > 0.01) { const q = P['lArm' + S]; _q2.setFromAxisAngle(_X, sx * vh * wr * W); _qi.copy(q).invert().multiply(_q2).multiply(q); hp.q.premultiply(_qi); }
+      const hp = HP && HP[lA]; if (hp && wr > 0.01) { const q = P[lA]; _q2.setFromAxisAngle(_X, sx * vh * wr * W); _qi.copy(q).invert().multiply(_q2).multiply(q); hp.q.premultiply(_qi); }
     }
     if (this.nf > 0) this.nearFall(false);
     // hands: relaxed walking, a loose fist running
@@ -516,7 +521,7 @@ export class Gait {
   // posed after this (an emote's hands) sets its own curl over the top
   curlTo(want) {
     const hp = this.r.handPose; if (!hp || this.curlF === this.frame) return; this.curlF = this.frame;
-    for (const n of FOREARMS) { const p = hp[n]; if (!p || (p.netF != null && this.r.frameNo - p.netF < 3) || (p.heldF != null && this.r.frameNo - p.heldF < 3)) continue;      // (or something's in that hand: habits.js closes it round it)
+    for (let _i6 = 0, _n6 = FOREARMS; _i6 < _n6.length; _i6++) { const n = _n6[_i6]; const p = hp[n]; if (!p || (p.netF != null && this.r.frameNo - p.netF < 3) || (p.heldF != null && this.r.frameNo - p.heldF < 3)) continue;      // (or something's in that hand: habits.js closes it round it)
       p.curl += (want - p.curl) * 0.15; if (p.mid != null) p.mid += (want - p.mid) * 0.15; }      // (the middle finger with the others)
   }
 
@@ -533,7 +538,7 @@ export class Gait {
   }
   // where each ankle is this frame (planted ones where they're planted, rolled; swinging ones carried with the hips)
   place() {
-    const r = this.r, [sx] = this._s || this.scales(), kH = this.kH;
+    const r = this.r, sx = (this._s || this.scales())[0], kH = this.kH;
     const yaw = r.yaw, sy_ = Math.sin(yaw), cy_ = Math.cos(yaw);
     // where each ankle is this frame (as drawn), and its pitch
     for (let i = 0; i < 2; i++) {
@@ -578,11 +583,11 @@ export class Gait {
       ft.dx = b.x + _v.x - ft.ax; ft.dy = b.y + _v.y - ft.ay; ft.dz = b.z + _v.z - ft.az; if (Math.hypot(ft.dx, ft.dy, ft.dz) > 0.9) this.draw = 0; }
     // (GETTING UP FORWARDS with both feet on the floor: that's where they stand till the hips are over them. Drawn back under the hips, still over the seat, their legs went down through the bed)
     const g = this.c.glide, sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = this.draw > 0 && !!g && (g.x - g.x0) * sn + (g.z - g.z0) * cs > 0.4 && this.feet.every(f => Math.abs(f.dy) < 0.09 && f.dx * sn + f.dz * cs > 0.1);
-    if (this.up) for (const ft of this.feet) { ft.px = ft.tx = ft.ax += ft.dx; ft.pz = ft.tz = ft.az += ft.dz; ft.dx = ft.dz = 0; }
+    if (this.up) for (let _i7 = 0, _n7 = this.feet; _i7 < _n7.length; _i7++) { const ft = _n7[_i7]; ft.px = ft.tx = ft.ax += ft.dx; ft.pz = ft.tz = ft.az += ft.dz; ft.dx = ft.dz = 0; }
   }
   // two-bone IK for both legs from the ankle spots; lowers the hips if a leg can't reach (no stretched legs, no sliding)
   solveLegs(dropOk) {
-    const r = this.r, P = r.pose, root = r.root, [sx] = this._s || this.scales();
+    const r = this.r, P = r.pose, root = r.root, sx = (this._s || this.scales())[0];
     const yaw = r.yaw, sn = Math.sin(yaw), cs = Math.cos(yaw), sz = r.shiftZ || 0, sw = r.swayX || 0;
     const bx = root.x + sn * sz + cs * sw, bz = root.z + cs * sz - sn * sw;
     let by = FLOOR.up + r.bob + r.rootFloor();
@@ -598,7 +603,7 @@ export class Gait {
         if (pass === 0) ft.stretch = false;
         // (a foot about to land counts more and more over the end of its swing, not all at once)
         const wk = ft.stance ? 1 : sstep(0.75, 1, ft.w);
-        if (wk > 0) { const L = leg.LM * (0.992 + 0.005 * this.idleW), dh2 = (_T.x - _H.x) ** 2 + (_T.z - _H.z) ** 2;
+        if (wk > 0) { const L = leg.LM * (0.992 + 0.005 * this.idleW), tx = _T.x - _H.x, tz = _T.z - _H.z, dh2 = tx * tx + tz * tz;
           let need = dh2 < L * L ? _H.y - (_T.y + Math.sqrt(L * L - dh2)) : 0.3 * this.kH;
           // (a planted foot that's somehow miles out of reach (another player catching up after a stall): lifted and put
           // back down under them rather than hauling the hips down after it)
@@ -621,7 +626,7 @@ export class Gait {
     }
     const dw = this.draw > 0 ? sstep(0, 1, this.draw) : 0;
     for (let i = 0; i < 2; i++) {
-      const ft = this.feet[i], leg = this.leg[i], S = i === 0 ? 'L' : 'R';
+      const ft = this.feet[i], leg = this.leg[i], qU = P[LEG[i * 2]], qL = P[LEG[i * 2 + 1]];      // (the thigh's turn, the shin's: by their names in a list, not by names stuck together afresh)
       _H.set(ft.hx, ft.hy, ft.hz); _T.set(ft.lx, ft.ly, ft.lz); if (dw) { _T.x += (ft.dx * cs - ft.dz * sn) * dw; _T.y += ft.dy * dw + 0.025 * Math.sin(Math.PI * dw); _T.z += (ft.dx * sn + ft.dz * cs) * dw; }
       const L1 = leg.L1, L2 = leg.L2;
       _n.subVectors(_T, _H); let d = _n.length(); if (d < 1e-6) { _n.set(0, -1, 0); d = 1e-6; } else _n.multiplyScalar(1 / d);
@@ -633,19 +638,19 @@ export class Gait {
       _v3.copy(_P).addScaledVector(_n, -_P.dot(_n)); if (_v3.lengthSq() < 1e-6) _v3.set(0, 0, 1); _v3.normalize();
       _K.copy(_H).addScaledVector(_n, a).addScaledVector(_v3, hh);
       _u.subVectors(_K, _H).normalize(); _s.copy(_H).addScaledVector(_n, d).sub(_K).normalize();
-      limbQuat(P['uLeg' + S], leg.vT, _u, _P);
-      limbQuat(P['lLeg' + S], leg.vS, _s, _P);
+      limbQuat(qU, leg.vT, _u, _P);
+      limbQuat(qL, leg.vS, _s, _P);
       // the foot: flat on the floor (or rolled to its pitch) whatever the shin's doing, within what an ankle can do
-      _v.copy(_Z).applyQuaternion(P['lLeg' + S]); const rigid = Math.atan2(-_v.y, Math.hypot(_v.x, _v.z)); ft.rigid = rigid;
+      _v.copy(_Z).applyQuaternion(qL); const rigid = Math.atan2(-_v.y, Math.hypot(_v.x, _v.z)); ft.rigid = rigid;
       if (!ft.stance) {        // in the air: the ankle points the toes after toe-off, comes back to neutral, then sets for landing
         const hl = 1 - 0.6 * clamp(this.c.heels || 0, 0, 1), w = ft.w, hs = ev3(ST_PITCH, 0, this.run, this.spr) * hl;
         const rel = ft.ank0 * hl * (1 - sstep(0, 0.55, w)), gw = sstep(0.6, 1, w);
         ft.pitch = (rigid + rel) * (1 - gw) + hs * gw;
       }
       ft.ankRel = ft.pitch - rigid;
-      const fp = r.footPose && r.footPose['lLeg' + S];
+      const fp = r.footPose && r.footPose[SHINS[i]];
       if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, (this.c.dress && !ft.stance ? 0 : ft.pitch) + this.tip0 * dw));      // (a long dress: the swinging foot kept flat and pointing forward)
-        fp.q.copy(P['lLeg' + S]).invert().multiply(_F);
+        fp.q.copy(qL).invert().multiply(_F);
         const amax = this.c.dress ? 1.6 : 0.85, ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > amax) fp.q.slerp(_qi.identity(), 1 - amax / ang); }
     }
   }
@@ -654,7 +659,7 @@ export class Gait {
   late() {
     const r = this.r;
     if (this.frame !== r.frameNo || !this.written) { this.relax(); return; }
-    const eye = Gait.eye; if (eye && !(this.draw > 0) && (r.root.x - eye.x) ** 2 + (r.root.z - eye.z) ** 2 > 256) return;
+    const eye = Gait.eye; if (eye && !(this.draw > 0)) { const ex = r.root.x - eye.x, ez = r.root.z - eye.z; if (ex * ex + ez * ez > 256) return; }
     const P = r.pose; for (let i = 0; i < 4; i++) { const a = P[LEG[i]], b = this.wq[i]; if (a.x !== b.x || a.y !== b.y || a.z !== b.z || a.w !== b.w) { this.relax(); return; } }
     // (nothing's moved since the legs were solved this frame (stood about, most of a crowd): they're right as they are)
     if (r.root.x === this.sx0 && r.root.z === this.sz0 && r.yaw === this.sy0 && r.bob === this.bob1 && (r.swayX || 0) === this.sw0 && (r.shiftZ || 0) === this.sh0 && r.pose.pelvis.equals(this.pq0)) return;
@@ -676,7 +681,7 @@ export class Gait {
 const _qs = new THREE.Quaternion(), _qf = new THREE.Quaternion();
 export function netFeet(r) {
   if (!r.footPose || !r.footAxes) return;
-  for (const name of SHINS) {
+  for (let _i8 = 0, _n8 = SHINS; _i8 < _n8.length; _i8++) { const name = _n8[_i8];
     const fp = r.footPose[name], fa = r.footAxes[name], part = r.parts[name]; if (!fp || !fa || !part) continue;
     const b = part.body, q = b.quaternion; _qs.set(q.x, q.y, q.z, q.w);
     _v.copy(fa.ankle).sub(part.def.center).applyQuaternion(_qs);

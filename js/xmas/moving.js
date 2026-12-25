@@ -100,7 +100,7 @@ export class Moving {
 
   // ---------------------------------------------------------------- hands, in a headset (reach.js asks)
   offer(R, h, ptr, o, d, wall, was) {
-    for (const P of this.near) { if (P.T.live && !P.T.live(P, this)) continue; let gap = P.w.distanceTo(h.pos); if (P.T.how === 'pull' && P.big && gap < 1.6) { const B = _box.copy(P.lo); if (P.T.grow) P.T.grow(P, B); gap = Math.max(0.04, B.distanceToPoint(_e.copy(h.pos).applyMatrix4(P.Mi))); } let c = 1e9, near = false; if (gap < NEAR)      // (a curtain: anywhere on it)
+    const near0 = this.near, hx = h.pos.x, hy = h.pos.y, hz = h.pos.z; for (let i = 0; i < near0.length; i++) { const P = near0[i]; if (P.T.live && !P.T.live(P, this)) continue; const gx = P.w.x - hx, gy = P.w.y - hy, gz = P.w.z - hz; let gap = Math.sqrt(gx * gx + gy * gy + gz * gz); if (P.T.how === 'pull' && P.big && gap < 1.6) { const B = _box.copy(P.lo); if (P.T.grow) P.T.grow(P, B); gap = Math.max(0.04, B.distanceToPoint(_e.copy(h.pos).applyMatrix4(P.Mi))); } let c = 1e9, near = false; if (gap < NEAR)      // (a curtain: anywhere on it)
         { c = gap / NEAR * 0.5; near = true; }
       if (ptr) { _ray2.origin.copy(o); _ray2.direction.copy(d); const t = this.hit(P, _ray2, 0.01); if (t < (P.big ? 1.9 : 2.7) && t < wall + 0.05) c = Math.min(c, (P.big ? 0.62 : 0.22) + t * 0.06); }
       if (c > 1e8) continue; if (P === was) c -= 0.12; R.put('tap', P, P, c, gap, near); } }
