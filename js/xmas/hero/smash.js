@@ -37,24 +37,27 @@ export default class Smash {
 
   // ---------------------------------------------------------------- through a wall
   punch(pos, dir, power = 1) {
-    if (this.dead) return false; if (this.holding) return this.spin(1); if (!this.ready) return false; const d = _p.copy(dir).normalize(), W = this.walls, hit = W.at(pos, d, 0.35 + 0.35 * power); if (!hit) return false;
+    if (this.dead) return false; if (this.holding) { this.spin(1); return true; } if (!this.ready) return false; const d = _p.copy(dir).normalize(), W = this.walls, hit = W.at(pos, d, 0.35 + 0.35 * power); if (!hit) return false;
     if (this.solid.gaps.some(h => h.run === hit.run && h.has(hit.a, hit.y))) return false;      // (there's a hole there already)
     if (this.job) this.finish(); const r = hit.run, spot = W.spot(r, hit.a, true, this.holes.filter(h => h.run === r)); if (!spot || Math.abs(spot.a - hit.a) > 0.95) { this.thud(r, hit); return 'thud'; }
-    if (this.holes.length >= SLOTS) { const old = this.holes.find(h => !this.stood(h)); if (!old) { this.thud(r, hit); return 'thud'; } this.heal(old); }
+    if (this.holes.length >= SLOTS) { const old = this.holes.find(h => !this.stood(h)); if (!old) { this.thud(r, hit); return 'thud'; } this.heal(old); this.filled(old); }
     const h = outline({ ...spot, side: hit.side, power, t0: this.t, shapes: [] }), ins = (s) => { const q = h.t / 2 + 0.5; return this.R.indoors ? this.R.indoors(h.n ? h.a : h.c + s * q, h.n ? h.c + s * q : h.a) : true; };
-    const i0 = ins(-1), i1 = ins(1); h.look = { faces: [this.colour(h, -1), this.colour(h, 1)], out: i0 && !i1 ? 1 : i1 && !i0 ? -1 : 0 }; h.kind = h.t < 0.075 || (!i0 && !i1) ? 'shed' : this.R.placeId === 'tewkes' ? 'brick' : 'frame';
+    const i0 = ins(-1), i1 = ins(1); if (h.P.length < 24) { this.thud(r, hit); return 'thud'; } h.look = { faces: [null, null], out: i0 && !i1 ? 1 : i1 && !i0 ? -1 : 0 }; h.kind = h.t < 0.075 || (!i0 && !i1) ? 'shed' : this.R.placeId === 'tewkes' ? 'brick' : 'frame';
     this.holes.push(h);
     try { this.way(r); this.solid.gaps.push(h); } catch (e) { console.warn('smash', e); this.heal(h); return false; }
     this.job = { h, it: this.work(h) }; this.bang(h, power); this.H.say && this.H.say('wall', { pos: V(h.n ? h.a : h.c, h.cy, h.n ? h.c : h.a) }); return h; }
   get solid() { return this.g.solid || (this.nosolid || (this.nosolid = { gaps: [] })); }
-  * work(h) { this.bits.rim(h, h.kind, h.look); yield; this.bits.burst(h, h.kind, h.look, h.side, h.power, (x, z) => this.floor(x, z)); this.bits.show(); yield 'picture'; yield* this.walls.cut(h); yield; this.hidden(); this.bits.shade(); }
-  step(ms) { const J = this.job; if (!J) return; const t = performance.now(); try { for (;;) { const r = J.it.next(); if (r.done) { this.job = null; break; } if (r.value === 'picture' || performance.now() - t > ms) break; } } catch (e) { console.warn('smash', e); this.job = null; this.heal(J.h); } this.worst = Math.max(this.worst, performance.now() - t); }
+  * work(h) { yield* this.colour(h, 0); yield* this.colour(h, 1); this.bits.rim(h, h.kind, h.look); yield; this.nearer(h.run); yield* this.walls.cut(h, this.xr ? 7e5 : 2e6); this.bits.burst(h, h.kind, h.look, h.side, h.power); this.bits.show(); yield 'picture'; this.hidden(); this.bits.shade(); }      // (the edge and the lumps are only there once the wall isn't)
+  step(ms) { const J = this.job; if (!J) return; const t = performance.now(); try { for (;;) { const r = J.it.next(); if (r.done) { this.job = null; break; } if (r.value === 'picture' || performance.now() - t > ms) break; } } catch (e) { console.warn('smash', e); this.job = null; this.heal(J.h); } if (ms < 1e8) this.worst = Math.max(this.worst, performance.now() - t); }
+  get xr() { return !!(this.g.renderer && this.g.renderer.xr.isPresenting); }
   finish() { while (this.job) this.step(1e9); }
+  // (Paul's been round with the filler and his tape measure: a puff of plaster dust, and it's as good as new)
+  filled(h) { const p = V(h.n ? h.a : h.c, h.cy, h.n ? h.c : h.a), c = COL.lin(0xe2ddd2); for (let i = 0; i < 5; i++) { const s = i % 2 ? 1 : -1, d = s * (h.t / 2 + 0.1), a = rnd(-0.5, 0.5); this.dust.puff(p.x + (h.n ? a : d), h.y0 + rnd(0.3, 1.8), p.z + (h.n ? d : a), h.n ? 0 : s * 0.4, 0.1, h.n ? s * 0.4 : 0, 0.5, 1.4, c, 0.6); } if (this.H.say) this.H.say('mend', { pos: p }); }
   // somebody stood in it, or in the way of it closing?
   stood(h) { const near = (x, z) => Math.abs((h.n ? z : x) - h.c) < h.t / 2 + 0.45 && Math.abs((h.n ? x : z) - h.a) < h.hw + 0.35, p = this.g.player.head; return near(p.x, p.z) || this.g.cast.some(c => c.rag && near(c.rag.root.x, c.rag.root.z)); }
   // the colour of the wall there on that side
-  colour(h, s) { let best = null, far = -1e9; const at = s * h.t / 2; for (const [o, T] of h.run.tris) { const C = o.geometry.attributes.color, P = o.geometry.attributes.position; if (!C || o.geometry.index || C.itemSize !== 3) continue; const e = o.matrixWorld.elements; for (const t of T) { let a0 = 1e9, a1 = -1e9, y0 = 1e9, y1 = -1e9, d0 = 1e9, d1 = -1e9; for (let c = 0; c < 3; c++) { const i = t * 3 + c, a = P.getX(i), b = P.getY(i), d = P.getZ(i), x = e[0] * a + e[4] * b + e[8] * d + e[12], y = e[1] * a + e[5] * b + e[9] * d + e[13], z = e[2] * a + e[6] * b + e[10] * d + e[14], u = h.n ? x : z, v = (h.n ? z : x) - h.c; a0 = Math.min(a0, u); a1 = Math.max(a1, u); y0 = Math.min(y0, y); y1 = Math.max(y1, y); d0 = Math.min(d0, v); d1 = Math.max(d1, v); }
-      if (d1 - d0 > 0.002 || Math.abs(d0 - at) > 0.03 || a0 > h.a || a1 < h.a || y0 > h.cy || y1 < h.cy) continue; if (d0 * s > far) { far = d0 * s; const i = t * 3; best = [C.getX(i), C.getY(i), C.getZ(i)]; } } } return best; }
+  * colour(h, side) { const s = side ? 1 : -1; let best = null, far = -1e9, k = 0; const at = s * h.t / 2; for (const [o, T] of h.run.tris) { const C = o.geometry.attributes.color, P = o.geometry.attributes.position; if (!C || o.geometry.index || C.itemSize !== 3) continue; const e = o.matrixWorld.elements; for (const t of T) { if (++k % 150 === 0) yield; let a0 = 1e9, a1 = -1e9, y0 = 1e9, y1 = -1e9, d0 = 1e9, d1 = -1e9; for (let c = 0; c < 3; c++) { const i = t * 3 + c, a = P.getX(i), b = P.getY(i), d = P.getZ(i), x = e[0] * a + e[4] * b + e[8] * d + e[12], y = e[1] * a + e[5] * b + e[9] * d + e[13], z = e[2] * a + e[6] * b + e[10] * d + e[14], u = h.n ? x : z, v = (h.n ? z : x) - h.c; a0 = Math.min(a0, u); a1 = Math.max(a1, u); y0 = Math.min(y0, y); y1 = Math.max(y1, y); d0 = Math.min(d0, v); d1 = Math.max(d1, v); }
+      if (d1 - d0 > 0.002 || Math.abs(d0 - at) > 0.03 || a0 > h.a || a1 < h.a || y0 > h.cy || y1 < h.cy) continue; if (d0 * s > far) { far = d0 * s; const i = t * 3; best = [C.getX(i), C.getY(i), C.getZ(i)]; } } } h.look.faces[side] = best; }
 
   // ---------------------------------------------------------------- where you can go. A run of wall's own boxes, less its holes
   way(r) {
@@ -84,13 +87,14 @@ export default class Smash {
   hidden() {
     const W = this.scene.userData.walls; if (!W || !W.done) return; if (!this.base) this.base = W.walls; const L = this.holes, touched = this.touched || (this.touched = new Set()); for (const o of this.walls.patches.keys()) touched.add(o);
     for (const s of W.srcs) if (touched.has(s.o)) { s.g = s.o.geometry; s.v = s.g.attributes.position.version; } for (const o of touched) { W.boxes.delete(o); if (!this.walls.patches.has(o)) touched.delete(o); } W.n = 1e9;
-    if (!L.length) { W.walls = this.base; this.base = null; this.far(); return; }
+    if (!L.length) { W.walls = this.base; this.base = null; this.far(); return; } this.far();
     const cutUp = new Set(), out = []; for (const w of this.base) { let Q = [w]; for (const h of L) { const p = (w.x + 1) % 3, q = (w.x + 2) % 3, lo = [0, h.y0 - 0.02, 0], hi = [0, h.y1 + 0.02, 0]; lo[h.n] = h.d0; hi[h.n] = h.d1; lo[2 - h.n] = h.a0 - 0.02; hi[2 - h.n] = h.a1 + 0.02; if (w.c < lo[w.x] - 0.01 || w.c > hi[w.x] + 0.01) continue;
         Q = Q.flatMap(f => { if (f.u1 <= lo[p] || f.u0 >= hi[p] || f.w1 <= lo[q] || f.w0 >= hi[q]) return [f]; cutUp.add(w); if (w.x !== h.n) return []; const o = [], mk = (u0, u1, w0, w1, gone) => { if (u1 - u0 > 0.3 && w1 - w0 > 0.3 && (u1 - u0) * (w1 - w0) > 0.4) o.push({ ...f, u0, u1, w0, w1, meet: f.meet.map((m, i) => (i === gone ? null : m)), k: 0 }); }; mk(f.u0, lo[p], f.w0, f.w1, 3); mk(hi[p], f.u1, f.w0, f.w1, 2); mk(f.u0, f.u1, f.w0, lo[q], 1); mk(f.u0, f.u1, hi[q], f.w1, 0); return o; }); } out.push(...Q); }
     // (a floor that ran up to that wall doesn't any more, all the way along)
     W.walls = out.map(w => (w.meet.some(m => m && m.some(o => cutUp.has(o))) ? { ...w, meet: w.meet.map(m => (m && m.some(o => cutUp.has(o)) ? null : m)) } : w)); W.near = []; }
   // (the lighter copies for right across the park gave up on it when it changed: they can have it back)
-  far() { const F = window.XM && window.XM.far; if (F && F.list) for (const r of F.list) if (r.gone && r.o.geometry === r.near) r.gone = false; }
+  far() { const F = window.XM && window.XM.far; if (F && F.list) for (const r of F.list) if (r.gone && r.o.geometry === r.near && !this.walls.patches.has(r.o)) r.gone = false; }
+  nearer(run) { const F = window.XM && window.XM.far; if (F && F.list) for (const r of F.list) if (r.far && run.tris.has(r.o)) { if (r.o.geometry === r.far) r.o.geometry = r.near; r.gone = true; } }
 
   // ---------------------------------------------------------------- mended
   heal(h) {
@@ -102,11 +106,11 @@ export default class Smash {
   // ---------------------------------------------------------------- the bang of it
   bang(h, power) {
     const at = (a, y, d) => (h.n ? _p.set(a, y, h.c + d) : _p.set(h.c + d, y, a)), s = -h.side, c = this.dustColour(h), mid = at(h.a, h.cy, 0).clone(); this.last = this.t;
-    for (let i = 0; i < 20; i++) { const go = i % 3 ? s : -s, a = h.a + rnd(-0.55, 0.55) * h.hw * 1.6, y = h.y0 + rnd(0.1, 1) * (h.y1 - h.y0), p = at(a, y, go * (h.t / 2 + 0.05)), f = go * rnd(0.6, go === s ? 3.4 : 1.4) * (0.7 + 0.3 * power), u = (a - h.a) * 1.4; this.dust.puff(p.x, p.y, p.z, h.n ? u : f, rnd(-0.2, 0.7), h.n ? f : u, rnd(0.3, 0.62), rnd(0.9, 2.3), c, rnd(0.45, 0.8)); }
+    for (let i = 0; i < 26; i++) { const go = i % 2 ? s : -s, a = h.a + rnd(-0.5, 0.5) * h.hw * 1.9, y = h.y0 + (i % 13 + rnd(0, 1)) / 13 * (h.y1 - h.y0), p = at(a, y, go * (h.t / 2 + 0.07)), f = go * rnd(0.3, go === s ? 2.8 : 1) * (0.7 + 0.3 * power), u = (a - h.a) * 1.1, k = rnd(0.72, 1); this.dust.puff(p.x, p.y, p.z, h.n ? u : f, rnd(-0.2, 0.5), h.n ? f : u, rnd(0.5, 0.85), rnd(1, 2.6), [c[0] * k, c[1] * k, c[2] * k], rnd(0.85, 1)); }
     sfx('smash', mid, 1); sfx('thud', mid, 1); sfx('rumble', mid, 0.5); if (this.R.placeId !== 'tewkes') sfx('snap', mid, 0.7);
     for (const p of this.g.cast) { const r = p.rag && p.rag.root; if (!r || p.id === this.g.me) continue; const d = Math.hypot(r.x - mid.x, r.z - mid.z); if (d < 4.5 && this.coughs.length < 2) this.coughs.push({ p, t: this.t + rnd(0.9, 1.9) }); }
     this.shake(mid, h.hw + 0.45, () => (h.n ? V(rnd(-0.6, 0.6), rnd(0.4, 1.4), s * rnd(0.6, 2)) : V(s * rnd(0.6, 2), rnd(0.4, 1.4), rnd(-0.6, 0.6)))); }
-  dustColour(h) { return h.kind === 'brick' ? COL.lin(0xcbb8a4) : h.kind === 'shed' ? COL.lin(0xb59a78) : COL.lin(0xded8cc); }
+  dustColour(h) { return h.kind === 'brick' ? COL.lin(0xbfa58f) : h.kind === 'shed' ? COL.lin(0xa88c6a) : COL.lin(0xcdc6b8); }
   thud(r, hit) { const s = hit.side * (r.t / 2 + 0.03), x = r.n ? hit.a : r.c + s, z = r.n ? r.c + s : hit.a, c = COL.lin(0xd8d0c4); sfx('thud', _p.set(x, hit.y, z), 1); if (this.dust) for (let i = 0; i < 5; i++) this.dust.puff(x, hit.y, z, r.n ? rnd(-0.4, 0.4) : hit.side * rnd(0.2, 0.8), rnd(-0.1, 0.4), r.n ? hit.side * rnd(0.2, 0.8) : rnd(-0.4, 0.4), rnd(0.1, 0.2), rnd(0.5, 1), c, 0.45); }
   // (what's stood or hung just there jumps off: the little things, a few of them. v(e, d): how it goes)
   get loose() { return (this.H.o && this.H.o.loose) || this.g.loose || null; }
@@ -114,13 +118,13 @@ export default class Smash {
 
   // ---------------------------------------------------------------- every picture
   update(dt) {
-    this.t += dt; this.cars.update(Math.min(dt, 0.05)); if (this.job) this.step(this.g.renderer && this.g.renderer.xr.isPresenting ? 1.6 : 3); if (!this.ready) return;
+    this.t += dt; this.cars.update(Math.min(dt, 0.05)); if (this.job) this.step(this.xr ? 1.8 : 4); if (!this.ready) return;
     if (this.bits.mesh.visible) this.bits.update(Math.min(dt, 0.05), (x, z) => (this.R.floorTop ? this.R.floorTop(x, z) || 0 : this.floor(x, z)));
     if (this.dust.on) { const P = this.g.player, e = P.head, f = P.fwd; _r.set(-f.z, 0, f.x); if (_r.lengthSq() < 1e-4) _r.set(1, 0, 0); _r.normalize(); _u.crossVectors(_r, f).normalize(); this.dust.update(Math.min(dt, 0.05), e, _r, _u); }
     while (this.coughs.length && this.coughs[0].t < this.t) { const { p } = this.coughs.shift(); if (p.say) p.say(COUGH[Math.random() * COUGH.length | 0], 2); } }
 
   // ---------------------------------------------------------------- picked up, put down, thrown (smash_lift.js)
-  get holding() { return this.cars.it ? this.cars.it.o : null; }
+  get holding() { return this.cars.holding; }
   lift(hand) { return !this.dead && this.live !== false && !!this.cars.grab(hand); }
   drop(hand) { this.cars.let(hand, null); }
   throw(hand, v) { this.cars.let(hand, v); }

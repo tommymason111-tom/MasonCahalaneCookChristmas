@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { sfx } from '../../audio.js';
 import { noise } from '../crash_fx.js';
+import { Props } from './smash_props.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a)), TAU = Math.PI * 2;
 const _p = V(), _c = V(), _v = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), X = V(1, 0, 0), Z = V(0, 0, 1), FAST = 15, LATER = [22, 90];      // (LATER: seconds till it's back where it was, if you're not looking and if you are)
@@ -31,7 +32,7 @@ class Roll {
   off() { for (const { q, p, r } of this.K) { q.position.copy(p); q.quaternion.copy(r); } } }
 
 export class Lift {
-  constructor(S) { this.S = S; this.H = S.H; this.g = S.g; this.it = null; this.L = []; this.t = 0; }
+  constructor(S) { this.S = S; this.H = S.H; this.g = S.g; this.it = null; this.L = []; this.t = 0; this.props = new Props(S, this); }
   get D() { return (this.H.o || {}).driving || (window.XM && window.XM.driving) || null; }
   get K() { const D = this.D; return D && D.crash; }
   get xr() { return this.H.xr !== undefined ? this.H.xr : this.g.renderer.xr.isPresenting; }
@@ -43,10 +44,11 @@ export class Lift {
     const D = this.D, K = this.K; if (!K) return null; let best = null, bd = far; const ok = (o) => !look || (o.x - x) * look.x + (o.z - z) * look.z > -0.6, see = (o, C) => { if (Math.abs(o.x - x) > far + 3 || Math.abs(o.z - z) > far + 3 || !ok(o)) return; const d = this.off(o, C, x, z); if (d < bd) { bd = d; best = o; } };
     for (const c of D.cars) if (c !== D.now && !c.of && !c.crew && !c.gear && !c.ride && !c.tucked && !c.wreck) see(c, c.C); for (const o of K.live) if (!o.wreck && !(o.e && o.e.taken)) see(o, o.C);
     const Q = K.cell(x, z); if (K.P) { for (const e of Q.C) if (!e.live && !e.taken && !e.gone && !e.wreck) see(e, SIZE[(e.id || '').replace('-far', '')] || SIZE['pc-car-1']); } else for (const t of Q.L) if (t.kind === 'parked' && !t.gone) see(t, { W: t.hw * 2, L: t.hl * 2 });
-    return best; }
+    this.near = bd; return best; }
+  get holding() { return this.it ? this.it.o : this.props.it ? this.props.it.o : null; }
   grab(h) {
-    const K = this.K, P = this.g.player; if (this.it) { if (h && h.palm && this.xr && !this.it.hands.has(h) && this.off(this.it.o, this.it.o.C, h.palm.x, h.palm.z) < 0.9) { this.it.hands.add(h); this.it.two = this.across(); return this.it.o; } return null; } if (!K || this.S.inside(P.head.x, P.head.z)) return null;
-    const vr = this.xr && h && h.palm, at = vr ? h.palm : P.head, f = this.find(at.x, at.z, vr ? 0.4 : 1.7, vr ? null : P.fwd); if (!f) return null; if (vr && at.y - this.S.floor(at.x, at.z) > 1.9) return null;
+    const K = this.K, P = this.g.player; { const I = this.props.it; if (I) { if (h && h.palm && this.xr && !I.hands.has(h) && h.palm.distanceTo(I.o.position) < I.tall / 2 + 0.5) { I.hands.add(h); return I.o; } return null; } } if (this.it) { if (h && h.palm && this.xr && !this.it.hands.has(h) && this.off(this.it.o, this.it.o.C, h.palm.x, h.palm.z) < 0.9) { this.it.hands.add(h); this.it.two = this.across(); return this.it.o; } return null; } if (!K || this.S.inside(P.head.x, P.head.z)) return null;
+    const vr = this.xr && h && h.palm, at = vr ? h.palm : P.head, look = vr ? null : P.fwd, f = this.find(at.x, at.z, vr ? 0.4 : 1.7, look), q = this.props.find(at.x, at.z, vr ? 0.4 : 1.5, look); if (q && (!f || q.d < this.near)) return this.props.grab(q, h); if (!f) return null; if (vr && at.y - this.S.floor(at.x, at.z) > 1.9) return null;
     let o = f; if (!o.body) { if (K.P && !f.was0) f.was0 = { x: f.x, z: f.z, c: f.c, s: f.s, y: f.y || 0, hw: 0.9, hl: 2.1 }; o = f.live || K.wake(f); } if (!o || !o.body) return null;
     let w = this.L.find(q => q.o === o); if (!w) { w = { o, t: 0, off: 0, home: { x: o.x, z: o.z, ry: o.ry }, barred: o.barred }; this.L.push(w); } if (o.rk) { o.rk = null; o.body.rotation.set(0, 0, 0); } if (!o.roll2) o.roll2 = new Roll(o);
     const R = o.roll2; R.still = true; R.p = 0; R.a = turn(R.a); this.free(o); w.t = 0; w.fly = false; w.held = true; if (K.alarms) K.alarms.hush(o); this.it = { o, w, hands: new Set(h ? [h] : []), t: 0, rel: turn(o.ry - this.yaw), spin: 0, shake: 0, shakes: 0, up0: R.y, said: false, two: 0, vy: 0, was: V() }; sfx('hit_metal', _p.set(o.x, 0.5, o.z), 0.8); noise('thud', _p, 0.4); this.say('car.up', o); w.said = true; return o; }
@@ -56,7 +58,7 @@ export class Lift {
   across() { const [a, b] = [...this.it.hands]; if (!a || !b) return 0; const l = a.i ? b : a, r = a.i ? a : b; return Math.atan2(r.palm.x - l.palm.x, r.palm.z - l.palm.z) - this.yaw; }
 
   // ---------------------------------------------------------------- and let go of
-  let(h, v) { const I = this.it; if (!I) return false; const hard = v && Math.hypot(v.x, v.y, v.z) > 1.4; if (!hard && h && I.hands.size > 1 && I.hands.has(h)) { I.hands.delete(h); I.two = 0; return true; } this.it = null; const { o, w } = I, R = o.roll2; w.held = false; w.t = 0; w.fly = true;
+  let(h, v) { if (this.props.it) return this.props.let(h, v); const I = this.it; if (!I) return false; const hard = v && Math.hypot(v.x, v.y, v.z) > 1.4; if (!hard && h && I.hands.size > 1 && I.hands.has(h)) { I.hands.delete(h); I.two = 0; return true; } this.it = null; const { o, w } = I, R = o.roll2; w.held = false; w.t = 0; w.fly = true;
     if (!hard) { w.lay = true; w.vy = 0; return true; }
     // (what an arm does is a few metres a second: with this much behind it, it's three or four times that. Never at your own feet)
     const k = this.xr ? 3.4 : 1, l = Math.hypot(v.x, v.z) * k, m = Math.min(1, FAST / Math.max(l, 1e-3)), x = v.x * k * m, z = v.z * k * m, up = clamp(v.y * (this.xr ? 1.7 : 1), 1.2, 8), s = Math.sin(o.ry), c = Math.cos(o.ry), side = x * c - z * s, T = (up + Math.sqrt(up * up + 19.6 * Math.max(0.1, R.up))) / 9.8;
@@ -64,7 +66,10 @@ export class Lift {
   spin(k = 1) { const I = this.it; if (!I) return false; I.spin = clamp(I.spin + 9 * k, -11, 11); I.vy = 1.6; sfx('whoosh', _p.set(I.o.x, 2, I.o.z), 0.7); this.say('car.spin', I.o); return true; }
 
   // ---------------------------------------------------------------- each picture
-  update(dt) { if (!this.it && !this.L.length) return; this.t += dt; if (this.it) this.carry(dt); for (let i = this.L.length - 1; i >= 0; i--) { const w = this.L[i]; if (w.held) continue; if (w.lay) this.lay(w, dt); else if (w.fly) this.fly(w, dt); else this.due(w, dt); } }
+  // the cars you're walking up to are got ready to come away before you're there, a piece a picture. (All of it the moment he gets hold, it was twenty thousandths of a second)
+  soon() { const K = this.K, D = this.D, h = this.g.player.head; if (!K || !this.S.live || D.now || this.it || this.t < (this.soonT || 0) || this.S.inside(h.x, h.z)) return; const I = K.R.seein;
+    if (K.P) { if (I) for (const e of K.cell(h.x, h.z).C) if (!e.live && !e.taken && !e.gone && Math.abs(e.x - h.x) < 7 && Math.abs(e.z - h.z) < 7 && I.ahead(e.id)) return; } else { if (I && I.cars) for (const e of I.cars) if (!e.live && !e.gone && Math.abs(e.x - h.x) < 9 && Math.abs(e.z - h.z) < 9 && I.ahead(e.id)) return; const O = K.over; if (O && O.ahead) { D.now = { x: h.x, z: h.z, v: 0, ry: 0 }; try { O.ahead(); } finally { D.now = null; } if (O.work) return; } } this.soonT = this.t + 0.25; }
+  update(dt) { this.t += dt; this.soon(); const q = this.props; if (q.it || q.flying.length) q.update(dt); if (!this.it && !this.L.length) return; if (this.it) this.carry(dt); for (let i = this.L.length - 1; i >= 0; i--) { const w = this.L[i]; if (w.held) continue; if (w.lay) this.lay(w, dt); else if (w.fly) this.fly(w, dt); else this.due(w, dt); } }
   // where it's stood on the ground, and how far up it is
   put(o) { const R = o.roll2; o.set(); const q = o.group, k = clamp(R.up / 0.8, 0, 1); if (k > 0) { q.rotation.set((o.tip || 0) * (1 - k), o.ry, (o.lean || 0) * (1 - k), 'YXZ'); q.updateMatrixWorld(true); } o.up = R.up; R.pose(); }
   carry(dt) {
@@ -107,6 +112,6 @@ export class Lift {
     if (!o.loose) { if (K.dents) K.dents.mend(o); if (o.blocks && o.blocks.length) D.take(o); o.adrift = false; const H = o.home || w.home; o.x = H.x; o.z = H.z; o.ry = H.ry; o.v = o.st = 0; o.set(); D.leave(o); return; }
     if (!K.live.includes(o)) return; if (K.giveBack) { K.giveBack(o); return; }
     const B = K.R.blockers; if (o.blocks) { for (const b of o.blocks) { const k = B.indexOf(b); if (k >= 0) B.splice(k, 1); } if (o.blocks.length) D.map(o.blocks); } if (o.first && o.first.length) { B.push(...o.first); D.map(o.first); } if (o.horns) o.horns.taken = false; if (o.undo) for (const f of o.undo.reverse()) f(); if (o.t0) o.t0.gone = false; const e = o.e; K.drop(o); if (e) { K.unshift(e); if (K.shifts) { const k = K.shifts.indexOf(e); if (k >= 0) K.shifts.splice(k, 1); } } if (!K.P) D.walls = null; if (K.P) { K.P.dirty = true; if (K.P.stops) K.P.stops.forget(); } }
-  back() { this.it = null; for (const w of [...this.L]) try { this.home(w); } catch (e) { console.warn('lift', e); } this.L.length = 0; }
+  back() { this.props.back(); this.it = null; for (const w of [...this.L]) try { this.home(w); } catch (e) { console.warn('lift', e); } this.L.length = 0; }
 }
 const SIZE = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455 }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44 }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625 }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495 } };
