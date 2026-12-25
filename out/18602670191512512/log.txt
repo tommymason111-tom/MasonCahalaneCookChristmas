@@ -1,9 +1,0 @@
-tsM6 71s mirrors lounge ensuite spare hall bath study garden
-tsM6 95s lounge taken the bathroom door|the spare room door|Grandad's office door|the en-suite door|the box room door|the garden room door (left)|the garden room door (right)|Grandad's door|the sideboard|the sideboard|a sideboard drawer|a sideboard drawer|a sideboard drawer|a cupboard|a cupboard|the oven|the microwave|th
-tsM6 112s ensuite taken 
-tsM6 127s spare taken 
-tsM6 141s hall taken 
-tsM6 151s bath taken 
-tsM6 163s study taken 
-tsM6 171s garden taken 
-tsM6 171s PROBLEMS 2 warning sharper: strips could not be checked
