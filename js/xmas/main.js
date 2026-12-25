@@ -243,7 +243,7 @@ if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type =
 quality.attach({ renderer, scene, camera, room });
 // (THE CHIP STARTS NOW, on a headset's first house: the walls and what's stood in the rooms have the shaders they'll keep, so they're built while the food, the family's things and
 // the rest are still being made. It used to sit there with nothing to do till the whole house was finished, and then have all hundred and fifty of them to get through. After the shadows are switched on, just above: that's in every one)
-let warming = false; const AHEADSH = !AHEAD || !W.settled ? null : (async () => { const each = kindsIn(new Set()); try { while (!warming && !W.dead) { for (const o of bits(scene).flatMap(each)) { if (warming || W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); } await another(); await another(); } } catch (e) { if (!W.dead) console.warn('ahead: shaders', e); } })();
+let warming = false; const AHEADSH = !AHEAD || !W.settled ? null : (async () => { const each = kindsIn(new Set()); try { while (!warming && !W.dead) { for (const o of bits(scene).flatMap(each)) { if (warming || W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); } await another(); await sleep(30); } } catch (e) { if (!W.dead) console.warn('ahead: shaders', e); } })();
 room.camera = camera;
 room.start = room.start || { x: 0, z: 0, yaw: 0 };
 
