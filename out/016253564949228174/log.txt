@@ -1,1 +1,2 @@
 l5_cp 23s SAYS sharper: strips could not be checked
+l5_cp 50s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
