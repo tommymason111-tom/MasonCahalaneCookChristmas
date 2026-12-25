@@ -1,0 +1,12 @@
+NhouseS 9s SAYS sharper: strips could not be checked
+NhouseS 11s 0 {"MB":49.9,"buf":267.4,"els":4616,"jsl":110,"geo":397,"tex":256,"bodies":97,"joints":0,"items":34,"nodes":2537,"ls":42,"iv":12,"prog":115}
+NhouseS 14s 1 {"MB":51.4,"buf":289,"els":4639,"jsl":111,"geo":397,"tex":259,"bodies":97,"joints":0,"items":36,"nodes":2542,"ls":42,"iv":12,"prog":118}
+NhouseS 17s 2 {"MB":53.6,"buf":288.4,"els":4676,"jsl":104,"geo":397,"tex":265,"bodies":97,"joints":0,"items":37,"nodes":2622,"ls":42,"iv":11,"prog":127}
+NhouseS 19s 3 {"MB":56.2,"buf":292.5,"els":4638,"jsl":104,"geo":397,"tex":269,"bodies":97,"joints":0,"items":34,"nodes":2628,"ls":42,"iv":11,"prog":131}
+NhouseS 21s 4 {"MB":56.3,"buf":286.7,"els":4643,"jsl":111,"geo":397,"tex":274,"bodies":97,"joints":0,"items":35,"nodes":2679,"ls":42,"iv":11,"prog":138}
+NhouseS 24s 5 {"MB":56.4,"buf":308.5,"els":4643,"jsl":111,"geo":397,"tex":275,"bodies":97,"joints":0,"items":36,"nodes":2682,"ls":42,"iv":11,"prog":138}
+NhouseS 26s 6 {"MB":56.6,"buf":297.9,"els":4643,"jsl":108,"geo":397,"tex":275,"bodies":97,"joints":0,"items":36,"nodes":2682,"ls":42,"iv":11,"prog":138}
+NhouseS 26s again: heap 51.4 > 56.6 MB, buffers 289 > 297.9, geo 397 > 397, tex 259 > 275, bodies 97 > 97, listeners 111 > 108, elements 4639 > 4643, over 5
+NhouseS 26s scene: Group 164>165, Sprite (hid) 49>50, Mesh (hid) 45>60, Sprite 6>5, Group (hid) 48>58, a tap's handle (hid) 0>10, snow (hid) 0>1, a note: taps 0>1, the tiny mince pie 0>1, extra Lisa's scanner 0>1, extra wrapping paper 0>1
+NhouseS 26s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 3.2 a time
