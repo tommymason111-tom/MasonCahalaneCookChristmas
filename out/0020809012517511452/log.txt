@@ -1,2 +1,0 @@
-G3i 24s {"ms":10.5,"ms2":9,"cast":"lisa -1.6,-12.0 | joan -0.5,-13.3 | charli -2.7,-10.2 | karen -2.9,-12.7 | paul -3.5,-4.2 | michael -1.4,-12.5 | sophie -4.3,-3.8 | jimmy 6.3,-8.4","extras":null,"again":8.3}
-G3i 24s PROBLEMS 2 warning sharper: strips could not be checked
