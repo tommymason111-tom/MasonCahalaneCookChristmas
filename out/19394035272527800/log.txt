@@ -1,0 +1,1 @@
+el1 58s street perdot 7.160 small 127 ms 142 draws 242133 triangles; without the shadow picture 142 242133

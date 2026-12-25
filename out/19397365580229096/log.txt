@@ -1,0 +1,6 @@
+g4quest 24s full 27
+g4quest 24s {"most":"11 samplers "}
+g4quest 24s in
+g4quest 34s garden 9952 draws 171 triangles 471341
+g4quest 46s gardenh 12201 draws 360 triangles 954380
+g4quest 46s PROBLEMS 1 warning sharper: strips could not be checked
