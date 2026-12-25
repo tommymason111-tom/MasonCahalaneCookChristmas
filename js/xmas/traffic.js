@@ -210,6 +210,8 @@ export class Traffic {
   homeAgain(e, k) { e.x = k.x; e.z = k.z; e.s = k.s; e.c = k.c; e.y = k.y; this.P.dirty = true; this.P.stops.forget(); }
   // the secret bit: somebody's helped themselves to it
   stolen(c) { this.say(c, 'taken', 1); this.lost.push({ e: c.lot, keep: c.keep }); this.away(c, true); }
+  // ...or blown it up: the driver's out of it, and it's one of the parked ones again, but here (dream/guns_cars.js). -> its place in park.cars
+  wrecked(c) { const T = c.sunT, e = c.lot; this.say(c, 'taken', 2); if (T && !T.job && !T.far && T.was) { const i = this.suns.indexOf(T); if (i >= 0) this.suns.splice(i, 1); if (T.was.length) this.unsun(T); c.sunT = null; } else if (T && T.far) c.sunT = null; this.away(c, true); this.P.dirty = true; return e; }
   // the long shadow it throws at home is in the park's own picture of them: lifted off while it's out, and put back (crash.js: sunny)
   sun(c, off) { const X = this.D.crash, k = c.keep; if (off) { const T = { e: c.lot, x: k.x, z: k.z, s: k.s, c: k.c, y: k.y }; T.job = X.sunny(T); T.far = true; c.sunT = T; } else if (c.sunT) { const T = c.sunT; T.back = true; if (!T.far && !this.suns.includes(T)) this.suns.push(T); c.sunT = null; } }      // (far: it's not done till you're somewhere it could be seen from. See plan)
   shadows() { const T = this.suns[0]; if (T.job) { if (T.job.next().done) T.job = null; if (T.job || T.back) return; this.suns.shift(); return; } this.suns.shift(); if (T.back && T.was && T.was.length) this.unsun(T); }
