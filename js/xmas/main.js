@@ -1091,13 +1091,13 @@ async function getOn(on, ms) {
     if (W.at && details && waiting()) W.at(pending.size ? 0.5 + 0.1 * details.done : Math.min(0.95, 0.85 + 0.1 * details.done)); await (waiting() ? step() : nextFrame()); }
 }
 const sharps = [], made = new Map();      // (whoever's been made, waiting off to the side to come in: id -> what comeInto needs)
-async function make(id, again = false) {
+async function make(id, again = false, early = false) {      // (early: got ready before the last card, so there's no harm in leaving them for now)
   const s0 = room.start; let gone = false;
   const c = new SquadMember(scene, room, physics, id, [s0.x, s0.z, Math.random() * 6], gameStub);
   c.fam = FAMILY[id];
   const held = [c.prop, c.stick && c.stick.mesh].filter(Boolean); c.rag.group.visible = false; for (const o of held) o.visible = false;
   fetchModel(FAMILY[id].model).catch(() => { gone = true; });      // (it couldn't be fetched? Then it's asked for once more, and if that's no good everybody else comes in without them. They all used to stand waiting forty seconds for the one)
-  for (const t = performance.now(); !c.rag.mesh && performance.now() - t < 40000;) { if (gone && AHEAD) { c.dispose(); if (again) throw new Error('no model: ' + id); return make(id, true); } if (W.dead) { c.dispose(); return null; } await (covered() ? sleep(4) : nextFrame()); }      // (their model downloaded and skinned)
+  for (const t = performance.now(); !c.rag.mesh && performance.now() - t < 40000;) { if (gone && AHEAD) { c.dispose(); if (again) throw new Error('no model: ' + id); return make(id, true, early); } if (W.dead || (early && W.alone)) { c.dispose(); return null; } await (covered() ? sleep(4) : nextFrame()); }      // (their model downloaded and skinned)
   shadowOn(c);
   const sharp = famtex.settle(FAMILY[id].model, renderer, pause).catch(() => {}); if (SIDE) sharps.push(sharp); else await Promise.race([sharp, sleep(covered() ? 400 : 1500)]);      // (at full size straight away, if the big pictures are here; but nobody's kept outside for it. Got ready behind the headset's cards, the next one's made meanwhile: they're all waited for together, in getReady)
   // (a computer: their pictures aren't packed for the chip as a phone's are, and there's up to 96 MB of them each. They went when somebody was first in view: a stop for each of them, and if they
@@ -1145,8 +1145,11 @@ W.far = () => { const f = 1 - pending.size / ORDER.length; return first && !W.ha
 // (a phone: all of that went on behind the menu, for whoever you were last time. Now LET'S GO's been pressed, and it's known who you are and what you're playing)
 // (a headset: the same, behind the title page and the cards in the hallway, and further. The little details are the same whoever you are, so they're next; the first card says
 // who you are, and everybody else comes in while you're still on the others; then nearly(), below. Which game it is comes last: settle())
-if (W.settled) { W.up = true; PM('family-ahead'); const kin = (async () => { for (const id of ORDER) { if (W.dead) break; try { const m = await make(id); if (m) made.set(id, m); } catch (e) { console.warn('ahead ' + id, e); if (W.dead) throw e; } } })();
-  if (SIDE) { game.afterWarm = null; startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
+if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map(id => [id, fetchModel(FAMILY[id].model).then(() => id, () => id)])); let on; const alone = new Promise(r => { on = r; });      // (whoever's come down first is made first)
+  const kin = (async () => { while (came.size && !W.dead) { const id = await Promise.race([...came.values(), alone]); if (!id) break; try { const m = await make(id, false, true); if (m) made.set(id, m); } catch (e) { console.warn('ahead ' + id, e); if (W.dead) throw e; } came.delete(id); } })();
+  // (somebody whose files have stopped coming: once all the rest's done and every card's been picked, five seconds of nothing coming down, or fifteen whatever, and the house is on without them. They come in by themselves after)
+  const notForEver = async (rest) => { await Promise.allSettled(rest); await W.who; for (let t = 0, still = 0, was = line.came(); came.size && !W.dead; ) { await sleep(200); t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (still < 5000 && t < 15000) continue; console.warn('the house: on without waiting for ' + [...came.keys()].join(' ')); W.alone = true; break; } on(null); };
+  if (SIDE) { game.afterWarm = null; startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
   PM('waiting'); const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); askAhead(p); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
   if (AHEAD) await settle(p); else if (p.mode !== SEL.mode) { if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode; if (p.mode === 'hangry') { await shapesAhead(step); mode = new Hangry(game); } else hud.objective(''); window.XM.mode = mode; hud.setMode(p.mode); await warmUp(true); }
   for (const id of ORDER) fetchModel(FAMILY[id].model).catch(() => {}); }
@@ -1319,10 +1322,10 @@ const showReady = () => { document.getElementById('ready-screen').hidden = false
 // ---------------- VR ----------------
 const vrBtn = document.getElementById('enter-vr');
 // THE DOOR OPENS WHATEVER HAPPENS: everybody in and everything ready first, as ever, but nobody's left stood in the hallway by one thing that never comes. Once there's a house to go into it's twenty
-// seconds if the bulbs have stopped coming on, forty if they haven't (not counting any with the headset off): then in you go, whoever's still on their way comes in after you, and what wasn't got ready is done as it's first seen
+// seconds if the bulbs have stopped coming on, forty if they haven't, or five if it's somebody we're waiting for and nothing at all's coming down (not counting any with the headset off): then in you go, whoever's still on their way comes in after you, and what wasn't got ready is done as it's first seen
 async function letIn(w, only = false) {      // (only: just the people)
-  let t = 0, k = 0, at = 0, end, r = null, what = 'people'; const all = (async () => { try { await w.peopleIn; } catch (e) { console.warn('people', e); } if (only) return true; what = 'getting ready'; try { await (r = w.ready()); } catch (e) { console.warn('ready', e); } return true; })();
-  const ok = await Promise.race([all, new Promise(go => { end = setInterval(() => { if (!APP.away && !document.hidden) t += 250; const n = APP.wait ? APP.wait.k : 0; if (n > k + 0.001) { k = n; at = t; } if (t >= 40000 || (t >= 20000 && t - at >= 5000)) go(false); }, 250); })]); clearInterval(end); try { sessionStorage.removeItem('xm_rebuilt'); } catch (e) {} if (ok) return;
+  let t = 0, k = 0, at = 0, heard = 0, was = line.came(), end, r = null, what = 'people'; const all = (async () => { try { await w.peopleIn; } catch (e) { console.warn('people', e); } if (only) return true; what = 'getting ready'; try { await (r = w.ready()); } catch (e) { console.warn('ready', e); } return true; })();
+  const ok = await Promise.race([all, new Promise(go => { end = setInterval(() => { if (!APP.away && !document.hidden) t += 250; const n = APP.wait ? APP.wait.k : 0; if (n > k + 0.001) { k = n; at = t; } if (line.came() !== was) { was = line.came(); heard = t; } if (t >= 40000 || (t - at >= 5000 && (t >= 20000 || (what === 'people' && t - heard >= 5000)))) go(false); }, 250); })]); clearInterval(end); try { sessionStorage.removeItem('xm_rebuilt'); } catch (e) {} if (ok) return;
   console.warn('the door: open without waiting any longer for ' + what); blackbox.step('late: ' + what); w.W.enough = true; if (r) await Promise.race([r.catch(() => {}), sleep(2000)]);
 }
 // in: straight into the house if everyone's there, or the hallway till they are
