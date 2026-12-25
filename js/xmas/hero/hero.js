@@ -140,7 +140,7 @@ export class Hero {
       _b.copy(h.palm); p.rig.worldToLocal(_b); if (h.seen && dt > 1e-4) { _c.subVectors(_b, h.was).divideScalar(dt).applyQuaternion(p.rig.quaternion); h.vel.lerp(_c, Math.min(1, dt * 30)); } else h.vel.set(0, 0, 0); h.was.copy(_b); h.seen = true; if (this.raid.spent) { this.letGo(h); h.trigger = h.grip = h.fist = false; }      // (his suit's run down: raid.js)
       if (xr) for (const [k] of KEYS) if (h.mine[k] && !h[k]) { h.mine[k] = false; this.up(h, k); } } }
   letGo(h) { for (const [k] of KEYS) if (h.mine[k]) { h.mine[k] = false; this.up(h, k); } }
-  up(h, k) { const Q = this.raid.P; if (Q && Q.release(h)) return; this.guard(this.who, 'release', h, k); }
+  up(h, k) { const Q = this.raid.P; if (Q && (k === 'grip' || (h.raw && h.raw.isHand)) && Q.release(h)) return; this.guard(this.who, 'release', h, k); }
   // a button's gone down in the headset. (player.js hands this over before it picks anything up)
   pressed(r, k) {
     if (!this.xr) return false; if (r.handedness === 'right' && this.g.wrist && this.g.wrist.finger) return true; if (!this.on || this.calm || this.raid.spent || this.g.player.menuLock) return false; const h = this.hands[r.handedness === 'right' ? 1 : 0], key = k === 'sel' ? 'trigger' : 'grip'; if (r.held || r.heldPart || r.extra || r.door || r.teddy || r.remoteGrab) return false; if (this.touching(r)) return false;

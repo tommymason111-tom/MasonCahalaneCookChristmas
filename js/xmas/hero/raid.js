@@ -102,7 +102,7 @@ export class Raid {
       if (this.spent) { if ((this.sT -= dt) <= 0) this.full(); } else if (this.hp < 1 && this.quiet > 3) { const w = this.hp; this.hp = Math.min(1, this.hp + dt * (this.fighting ? 0.06 : 0.2)); if (Math.floor(w * 40) !== Math.floor(this.hp * 40)) this.v++; }
       if (this.on && this.P) { if (!this.fighting) { this.wait -= dt; if (this.wait <= 0 && this.outT > 2.5 && this.under < 40) this.begin(); }
         else { if (!this.inside) for (let i = this.due.length - 1; i >= 0; i--) { const q = this.due[i]; if ((q.t -= dt) <= 0) { this.arrive(q); break; } } if (!this.due.length && !this.L.length) this.won(); } } }
-    if (!this.F) return; if (this.L.length || this.shots.any) { for (const M of this.L) { if (!M.f.alive) continue; M.update(dt); this.watch(M); this.far(M, dt); } if (this.P) { this.P.update(dt); this.shots.update(dt); }
+    if (!this.P) return; if (this.L.length || this.shots.any || this.P.going) { for (const M of this.L) { if (!M.f.alive) continue; M.update(dt); this.watch(M); this.far(M, dt); } if (this.P) { this.P.update(dt); this.shots.update(dt); }
       let n = 0; for (let i = 0; i < this.L.length; i++) { const M = this.L[i]; if (M.gone || (M.st === 'leave' && M.t > 3.5) || (!M.f.alive && (M.deadT = (M.deadT || 0) + dt) > 0.1)) { if (M.st === 'leave' && !M.gone && this.F.leave) this.F.leave(M.f); continue; } this.L[n++] = M; } if (n !== this.L.length) { this.L.length = n; if (n) this.places(); else if (this.P) this.P.arrow.visible = false; } }
     this.F.update(dt); }
   // left miles behind? It jumps in again near you, once you've slowed down
