@@ -37,3 +37,6 @@ b5_tewkes 83s side_b draws 268 triangles 679938
 b5_tewkes 85s front_a draws 227 triangles 512681
 b5_tewkes 86s front_b draws 342 triangles 813526
 b5_tewkes 88s road_a draws 180 triangles 375816
+b5_tewkes 90s road_b draws 332 triangles 878158
+b5_tewkes 90s programs after 141
+b5_tewkes 90s PROBLEMS 2 warning sharper: strips could not be checked
