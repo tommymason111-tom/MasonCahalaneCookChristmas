@@ -1,0 +1,2 @@
+FL_reachbase_sandybay_club 14s walk sandybay club 3 fingerprint 446487105 points 600 clamp ms mean 0.0146 p99 0.100 some [[-268.3953,85.9165,0.02],[-262.5257,70.0883,0.02],[-261.4437,70.5846,0.02],[-267.8557,83.065,0.02]]
+FL_reachbase_sandybay_club 14s PROBLEMS 1 warning sharper: strips could not be checked
