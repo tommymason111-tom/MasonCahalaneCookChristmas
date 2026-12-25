@@ -13,8 +13,8 @@ export class Strong {
   get M() { return this.H.smash; }
   // (anything lifted: neither hand's doing anything else)
   get busy() { return this.got[0] || this.got[1] || this.up; }
-  press(h, k) { if (k !== 'grip' || this.got[h.i] || !this.M) return false; if (!this.M.lift(h)) return false; this.got[h.i] = true; this.H.did('lift'); this.H.buzz(h, 0.6, 80); return true; }
-  release(h, k) { if (k !== 'grip' || !this.got[h.i]) return; this.got[h.i] = false; if (h.vel.length() > 1.6) this.M.throw(h, h.vel); else this.M.drop(h); }
+  press(h, k) { if (k !== 'grip' || this.got[h.i] || !this.M) return false; if (!this.M.lift(h)) return false; this.got[h.i] = h.strong = true; this.H.did('lift'); this.H.buzz(h, 0.6, 80); return true; }
+  release(h, k) { if (k !== 'grip' || !this.got[h.i]) return; this.got[h.i] = h.strong = false; if (h.vel.length() > 1.6) this.M.throw(h, h.vel); else this.M.drop(h); }
   button(id, down) { const H = this.H, h = H.hands[1]; if (!this.M) return false; if (!down) return true;
     if (id === 'punch') { this.hit(_p.copy(H.eye).addScaledVector(H.look, 0.3).setY(H.eye.y - 0.25), _d.copy(H.look), 1, 1.5); return true; }
     if (id !== 'lift') return false; if (this.up) { this.up = false; this.M.throw(h, _v.copy(H.look).multiplyScalar(11).setY(H.look.y * 11 + 4)); H.lit('lift', false); return true; } if (!this.M.lift(h)) return false; this.up = true; H.did('lift'); H.lit('lift', true); return true; }

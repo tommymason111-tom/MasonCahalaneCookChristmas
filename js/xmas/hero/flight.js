@@ -12,10 +12,11 @@ export class Flight {
   get F() { const F = this.H.body.FLY || {}; return { easy: F.easy || EASY, fast: F.fast || FAST, flat: F.flat || FLAT }; }
   button(down) { this.held = !!down; return true; }
   // is that hand held out in a fist? (once you're off, it can come in a good way before it doesn't count)
-  fist(h) { return h.here && h.fist && !h.full && !h.strong && (h.out > 0.4 || (this.on && h.dir.y > -0.93)); }
+  // (squeezing the grip's enough, held well out; and it's got to be held there a moment: a punch isn't setting off)
+  fist(h) { return h.here && (h.fist || (h.grip && h.mine.grip && (this.on || h.out > 0.5))) && !h.full && !h.strong && (h.out > 0.4 || (this.on && h.dir.y > -0.93)); }
   update(dt) {
     const H = this.H, B = H.body, F = this.F, xr = H.xr, v = B.vel, sp = this.speed = v.length(); let on = false, two = false, still = false, out = 1;
-    if (xr) { const [l, r] = H.hands, a = this.fist(l), b = this.fist(r); on = a || b; two = a && b && l.dir.dot(r.dir) > 0.35; if (on) { _d.set(0, 0, 0); if (a) _d.add(l.dir); if (b) _d.add(r.dir); _d.normalize(); out = Math.max(a ? l.out : 0, b ? r.out : 0); }
+    if (xr) { const [l, r] = H.hands; let a = this.fist(l), b = this.fist(r); if (!this.on || this.hover) { this.held0 = (a && l.vel.lengthSq() < 4) || (b && r.vel.lengthSq() < 4) ? (this.held0 || 0) + dt : 0; if (this.held0 < 0.16) a = b = false; } on = a || b; two = a && b && l.dir.dot(r.dir) > 0.35; if (on) { _d.set(0, 0, 0); if (a) _d.add(l.dir); if (b) _d.add(r.dir); _d.normalize(); out = Math.max(a ? l.out : 0, b ? r.out : 0); }
       // (hands open and both arms held out, or palms down: hang there)
       if (!on && B.air === 'fly' && !B.grounded && [l, r].every(h => h.here && !h.grip && !h.trigger && !h.full && (h.face.y < -0.5 && h.out > 0.18 || h.out > 0.5 && Math.abs(h.dir.y) < 0.65))) { on = still = true; } }
     else if (this.held) { on = true; _d.copy(H.look); const m = H.g.player.flatMove || H.stick, z = m ? m.z : 0; two = z < -0.45; still = z > 0.45; }
