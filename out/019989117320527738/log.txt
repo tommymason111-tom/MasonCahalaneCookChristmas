@@ -1,0 +1,12 @@
+LhallS 25s visit 1: picked to in 0.9 s
+LhallS 27s visit 1: click to first picture 97 ms
+LhallS 27s v1 0 first 3s: 77 pictures, gap middle 41.5 1in20 92 worst 119; own middle 5.3 1in20 18.5 worst 46; between middle 34.6 1in20 80
+LhallS 27s v1 1 start: 141 pictures, gap middle 20.9 1in20 39 worst 74; own middle 1.7 1in20 6.4 worst 11; between middle 18.4 1in20 37
+LhallS 27s v1 2 who: 138 pictures, gap middle 21.4 1in20 58 worst 98; own middle 1.7 1in20 4.2 worst 8; between middle 18.9 1in20 55
+LhallS 27s v1 3 house: 179 pictures, gap middle 17.5 1in20 41 worst 70; own middle 1.4 1in20 2.0 worst 3; between middle 16.0 1in20 39
+LhallS 27s v1 4 what: 116 pictures, gap middle 23.2 1in20 66 worst 97; own middle 1.8 1in20 6.4 worst 30; between middle 21.0 1in20 61
+LhallS 27s v1 5 lights: 7 pictures, gap middle 36.0 1in20 91 worst 91; own middle 1.8 1in20 64.4 worst 64; between middle 32.6 1in20 43
+LhallS 27s v1 6 in: 61 pictures, gap middle 36.7 1in20 57 worst 90; own middle 19.2 1in20 30.2 worst 50; between middle 18.1 1in20 36
+LhallS 27s longest: 119(46) vr-session>hall-all +0.1, 98(1) photos>photos +8.2, 97(2) walls>sent +14.3, 96(9) hall-all>hall-all +0.2, 92(11) hall-all>hall-all +1.9, 92(3) hall-all>hall-all +1.8, 91(64) rehearsed>vr-frame +16.8, 82(2) hall-all>hall-all +0.7, 75(3) warm-tex>warm-tex +9.4, 74(4) sent>sent +15.9, 74(6) hall-all>hall-all +4.8, 72(0) sent>sent +16.0, 72(9) hall-all>hall-all +1.3, 72(2) hall-all>hall-all +3.1, 72(5) sent>sent +15.9, 70(1) warm-geo>warm-geo +13.1, 69(6) hall-all>hall-all +1.6, 68(1) photos>photos +7.9, 68(4) hall-all>hall-all +1.2, 67(30) sent>sent +14.4, 66(1) warm-refl>warm-geo +12.9, 66(5) ready>ready +16.4
+LhallS 28s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
