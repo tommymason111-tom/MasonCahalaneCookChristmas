@@ -1,0 +1,8 @@
+cd_newiphone 10s SAYS sharper: strips could not be checked
+cd_newiphone 18s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":false}
+cd_newiphone 36s stood: 133 pictures; work middle 9.1 1in20 12.1 worst 27; gap middle 20 1in20 32 worst 81; over 20 ms of work: 2
+cd_newiphone 36s grab: 55 pictures; work middle 20.7 1in20 40.9 worst 121; gap middle 31 1in20 54 worst 134; over 20 ms of work: 32
+cd_newiphone 36s thrown: 382 pictures; work middle 12.2 1in20 19.5 worst 36; gap middle 22 1in20 30 worst 49; over 20 ms of work: 17
+cd_newiphone 36s after: 127 pictures; work middle 11.2 1in20 16.8 worst 21; gap middle 21 1in20 27 worst 29; over 20 ms of work: 1
+cd_newiphone 36s most down at once 3 of the family; most of the others down at once 0
+cd_newiphone 36s PROBLEMS 1 warning sharper: strips could not be checked
