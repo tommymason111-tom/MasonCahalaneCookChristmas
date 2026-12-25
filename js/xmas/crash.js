@@ -233,7 +233,7 @@ export class Crash {
     if (this.live.length) for (const L of this.live) if (L.e && L.e.taken) { this.drop(L); break; }      // (somebody's driven off in it: the dream)
     if (this.suns) for (const q of this.suns) if (q.job) { if (q.job.next().done) q.job = null; break; }
     if (this.todo.length) { const f = this.todo.shift(); try { f(); } catch (e) { console.warn('crash', e); } }
-    this.over.update(dt); if (this.bits) { this.bits.update(dt); this.spray.update(dt); } if (this.alarms && this.alarms.L.length) this.alarms.update(dt, this.g.player.head); if (this.scr.k > 0 || this.scrape.on) { this.scrape.set(this.scr.p, this.scr.k); this.scr.k = 0; }
+    this.over.update(dt); if (this.bits) { this.bits.car = this.spray.car = this.D.now; this.bits.update(dt); this.spray.update(dt); } if (this.alarms && this.alarms.L.length) this.alarms.update(dt, this.g.player.head); if (this.scr.k > 0 || this.scrape.on) { this.scrape.set(this.scr.p, this.scr.k); this.scr.k = 0; }
     this.dtOf = dt; }
   // rocking on its springs. (In the headset hardly at all, for the one you're in)
   rock(b, xr = false) { const R = b.rk; if (!R) return false; const dt = Math.min(0.04, this.dtOf || 0.014); R.av += (-150 * R.a - 7.5 * R.av) * dt; R.a += R.av * dt; R.rv += (-150 * R.r - 7.5 * R.rv) * dt; R.r += R.rv * dt; const k = xr ? 0.25 : 1; b.body.rotation.x = R.a * k; b.body.rotation.z = (b === this.D.now ? xr ? 0 : -(b.roll || 0) : 0) + R.r * k; if (Math.abs(R.a) + Math.abs(R.r) + (Math.abs(R.av) + Math.abs(R.rv)) * 0.08 < 0.0012) { b.body.rotation.x = 0; b.rk = null; return false; } return true; }
