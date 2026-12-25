@@ -1,9 +1,0 @@
-LP5 34s in {"little":[true,0,101,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":168}
-LP5 78s h pt_out draws 549 triangles 2143282 mid 549,2176222 {"walls":627,"near":48,"from":35,"asked":387,"hid":122,"ready":true}
-LP5 78s v pt_out draws 369 triangles 1070215 
-LP5 96s h pt_in draws 404 triangles 1469323 mid 406,1469327 {"walls":627,"near":48,"from":35,"asked":214,"hid":15,"ready":true}
-LP5 96s v pt_in draws 199 triangles 689168 
-LP5 113s h pt_top draws 542 triangles 1868481 mid 544,1887157 {"walls":627,"near":48,"from":35,"asked":389,"hid":122,"ready":true}
-LP5 113s v pt_top draws 109 triangles 436858 
-LP5 113s memory {"geometries":670,"textures":416}
-LP5 113s PROBLEMS 1 warning sharper: strips could not be checked
