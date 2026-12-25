@@ -1,0 +1,12 @@
+fo_moreph 11s optic before {"do":"🥃 POUR WHITE RUM","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
+fo_moreph 16s optic after {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 24
+fo_moreph 18s double before {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 18s double after {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 13
+fo_moreph 19s ice before {"do":"🧊 ADD ICE","at":"145,357,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 19s ice after {"do":"","at":"","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 4
+fo_moreph 20s soda before {"do":"🥤 ADD COLA","at":"134,357,161,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 23s soda after {"do":"🫧 OPEN THE GLASSWASHER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Double white rum and cola","booze":true,"full":0.94,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 30
+fo_moreph 26s drunk {"do":"🥤 POUR COLA","at":"130,357,171,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
+fo_moreph 26s coffee before {"do":"☕ MAKE A COFFEE","at":"110,357,210,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
+fo_moreph 28s coffee after {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 624
+fo_moreph 30s milk before {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
