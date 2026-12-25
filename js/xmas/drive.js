@@ -175,7 +175,7 @@ export class Driving {
     R.rotation.set(0, c.ry + this.ride.yaw, 0); R.position.set(...(c.C.steer || c.C.eye)).applyMatrix4(c.group.matrixWorld).sub(_v.copy(this.ride.at).applyAxisAngle(_p.set(0, 1, 0), c.ry)); R.updateMatrixWorld(true); this.crash.jolt(R);
   }
   // (the lever and the sat nav's screen, made while you're about the house: getting in was a fifth of a second's work on a phone, all in the one picture)
-  async ahead() { this.early = true; try { await picture(); if (this.dead) return; if (!this.turbo.G) this.turbo.make(); await early(this.turbo.G, [], () => !this.dead && !this.now); if (this.dead || !this.nav.map) return; await early(this.nav.make(), [], () => !this.dead && !this.now); } catch (e) { console.warn('car, ahead', e); } }
+  async ahead() { this.early = true; try { await picture(); if (this.dead) return; if (!this.turbo.G) for (const _ of this.turbo.making()) { await picture(); if (this.dead || this.turbo.G) break; } if (this.dead) return; await early(this.turbo.G, [], () => !this.dead && !this.now); if (this.dead || !this.nav.map) return; await early(this.nav.make(), [], () => !this.dead && !this.now); } catch (e) { console.warn('car, ahead', e); } }
   update(dt) {
     if (this.dead) return; this.t += dt; if (this.t > 6 && !this.early && !this.now && this.cars.length) this.ahead(); this.crash.update(dt); const g = this.g, p = g.player, xr = g.renderer.xr.isPresenting, me = this.now, h = p.head;
     for (const c of this.cars) if (c !== me) c.near(Math.hypot(c.x - h.x, c.z - h.z));
