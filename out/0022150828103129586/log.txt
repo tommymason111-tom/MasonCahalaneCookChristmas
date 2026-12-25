@@ -1,0 +1,25 @@
+rle1 10s SAYS sharper: strips could not be checked
+rle1 35s in it mighty far view true homes true
+rle1 45s 0 m up, 42 yaw 20 (really 0, looked again 0): different dots 58 of 352800, most 40; 244 draws 776k, with it all 161 draws 556k
+rle1 46s 0 m up, 42 yaw 140 (really 0, looked again 0): different dots 4 of 352800, most 32; 150 draws 421k, with it all 155 draws 554k
+rle1 46s 0 m up, 42 yaw 260 (really 0, looked again 0): different dots 5 of 352800, most 40; 142 draws 384k, with it all 155 draws 554k
+rle1 47s 0 m up, 62 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 1; 142 draws 384k, with it all 155 draws 554k
+rle1 47s 0 m up, 62 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 144 draws 384k, with it all 157 draws 554k
+rle1 48s 0 m up, 62 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 144 draws 385k, with it all 157 draws 554k
+rle1 49s 0 m up, 85 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 144 draws 385k, with it all 157 draws 554k
+rle1 49s 0 m up, 85 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 144 draws 385k, with it all 157 draws 554k
+rle1 50s 0 m up, 85 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 144 draws 385k, with it all 157 draws 554k
+rle1 50s 0 m up, -42 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 144 draws 385k, with it all 157 draws 554k
+rle1 51s 0 m up, -42 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 142 draws 349k, with it all 155 draws 519k
+rle1 52s 0 m up, -42 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 142 draws 349k, with it all 152 draws 509k
+rle1 52s 0 m up, -62 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 339k, with it all 151 draws 509k
+rle1 53s 0 m up, -62 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 339k, with it all 151 draws 509k
+rle1 53s 0 m up, -62 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 339k, with it all 151 draws 509k
+rle1 54s 0 m up, -85 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 339k, with it all 151 draws 509k
+rle1 54s 0 m up, -85 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 138 draws 339k, with it all 151 draws 509k
+rle1 55s 0 m up, -85 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 137 draws 339k, with it all 150 draws 509k
+rle1 55s 30 m up, 42 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 1; 137 draws 339k, with it all 150 draws 509k
+rle1 56s 30 m up, 42 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 137 draws 339k, with it all 150 draws 509k
+rle1 57s 30 m up, 42 yaw 260 (really 0, looked again 0): different dots 0 of 352800, most 0; 137 draws 339k, with it all 150 draws 509k
+rle1 57s 30 m up, 62 yaw 20 (really 0, looked again 0): different dots 0 of 352800, most 0; 137 draws 339k, with it all 150 draws 509k
+rle1 58s 30 m up, 62 yaw 140 (really 0, looked again 0): different dots 0 of 352800, most 0; 139 draws 362k, with it all 152 draws 532k
