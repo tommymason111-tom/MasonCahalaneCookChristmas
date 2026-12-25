@@ -1,2 +1,0 @@
-n_flat 15s walk sandybay house 1 fingerprint 1933859794 points 600 clamp ms mean 0.0145 p99 0.100 some [[-8.6702,4.8724,0],[5.4469,-12.88,0],[-4.469,5.114,0.65],[-1.0795,-4.5685,0.65]]
-n_flat 15s PROBLEMS 1 warning sharper: strips could not be checked
