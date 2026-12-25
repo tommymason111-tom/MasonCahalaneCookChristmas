@@ -1,0 +1,22 @@
+SKYq5 32s in sunny xr true
+SKYq5 34s charging true 0.68 {"ms":3.3,"most":10.6,"n":36} [0,50,0,0,2]
+SKYq5 42s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_sunny_charge.jpg
+SKYq5 44s full? 1 true
+SKYq5 44s grown [0,1]
+SKYq5 45s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_sunny_ball.jpg
+SKYq5 45s thrown [[[2.17,1.43,-11.18],[0,0.74,-8.78]]] 0.91
+SKYq5 47s landed 1 {"ms":4.24,"most":12.1,"n":86} glasses ["lisa","joan","tommy"] chairs 0 flowers 0 sunflowers 0
+SKYq5 47s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_sunny_bloom.jpg
+SKYq5 52s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_sunny_sat.jpg
+SKYq5 52s sat ["lisa false talk","joan false talk","tommy false none"]
+SKYq5 52s beam true 1 {"ms":3.53,"most":7.6,"n":58} 0.93
+SKYq5 53s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_sunny_beam.jpg
+SKYq5 57s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_sunny_sunfly.jpg
+SKYq5 57s flying {"pos":[-10.52,7.9,-5.66],"sp":22.94,"under":7.73,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":21,"rig":7.9,"rot":[0,0]} {"ms":4.01,"most":6.8,"n":58} 1
+SKYq5 58s flying {"pos":[-32.48,21.63,2.57],"sp":45.51,"under":18.04,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":21,"rig":21.63,"rot":[0,0]} {"ms":4.76,"most":13.2,"n":58} 0.99
+SKYq5 58s flying {"pos":[-72.19,46.46,17.47],"sp":77.89,"under":42.87,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":25,"rig":46.46,"rot":[0,0]} {"ms":4.56,"most":7.8,"n":58} 0.97
+SKYq5 59s flying {"pos":[-129.66,82.31,39.01],"sp":89.01,"under":81.7,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":26,"rig":82.31,"rot":[0,0]} {"ms":5.91,"most":21.9,"n":58} 0.94
+SKYq5 59s empty true 0 true
+SKYq5 74s down after 25 {"pos":[-604.28,130,235.4],"sp":2.43,"under":130,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":25,"rig":130,"rot":[0,0]}
+SKYq5 75s off {"on":null,"own":false,"stride":1,"vis":false,"rig":0}
+SKYq5 75s no errors

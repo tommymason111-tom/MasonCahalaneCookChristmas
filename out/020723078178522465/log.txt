@@ -1,0 +1,19 @@
+SKYq4 39s in mighty xr true
+SKYq4 41s stood {"pos":[2,0,-10.36],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":21,"rig":0,"rot":[0,0]} {"ms":3.86,"most":25.4,"n":144}
+SKYq4 42s one fist {"pos":[0.83,0.77,-9.92],"sp":4.47,"under":0.73,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":0.77,"rot":[0,0]} {"ms":4.24,"most":17.4,"n":58}
+SKYq4 43s one fist {"pos":[-4,3.8,-8.11],"sp":9.91,"under":3.72,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":3.8,"rot":[0,0]} {"ms":4.08,"most":9,"n":58}
+SKYq4 43s one fist {"pos":[-12.72,9.25,-4.84],"sp":17.36,"under":9.12,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":9.25,"rot":[0,0]} {"ms":3.87,"most":11.5,"n":58}
+SKYq4 44s one fist {"pos":[-26.89,18.1,0.48],"sp":25.75,"under":13.73,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":18.1,"rot":[0,0]} {"ms":4.19,"most":11,"n":58}
+SKYq4 44s one fist {"pos":[-45.42,29.69,7.42],"sp":29.99,"under":29.47,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":29.69,"rot":[0,0]} {"ms":3.91,"most":8.9,"n":58}
+SKYq4 49s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_mighty_fly1.jpg
+SKYq4 49s flat out {"pos":[-61.77,34.59,13.56],"sp":33.74,"under":34.56,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":22,"rig":34.59,"rot":[0,0]} {"ms":3.58,"most":9.2,"n":43}
+SKYq4 49s flat out {"pos":[-84.61,35.23,22.12],"sp":47.48,"under":30.8,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":25,"rig":35.23,"rot":[0,0]} {"ms":2.96,"most":7.2,"n":43}
+SKYq4 50s flat out {"pos":[-115.44,36,33.68],"sp":62.5,"under":35.98,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":23,"rig":36,"rot":[0,0]} {"ms":3.73,"most":10.3,"n":43}
+SKYq4 50s flat out {"pos":[-154.26,36.96,48.24],"sp":75.28,"under":38.65,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":27,"rig":36.96,"rot":[0,0]} {"ms":4.12,"most":10.2,"n":43}
+SKYq4 50s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_mighty_flat.jpg
+SKYq4 51s flat out {"pos":[-198.42,38.05,64.8],"sp":80.99,"under":38.02,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":30,"rig":38.05,"rot":[0,0]} {"ms":3.82,"most":8.2,"n":43}
+SKYq4 51s flat out {"pos":[-243.7,39.17,81.78],"sp":81,"under":39.14,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":32,"rig":39.17,"rot":[0,0]} {"ms":3.03,"most":4.8,"n":43}
+SKYq4 52s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/c_quest_mighty_flatdown.jpg
+SKYq4 52s looks 101 0.56 3.1
+SKYq4 52s faces [[0.02,1,false,false],[0,1,false,false]]
+SKYq4 53s hover? {"pos":[-408.68,43.25,143.65],"sp":50.2,"under":43.24,"air":"fly","on":true,"two":false,"hov":true,"gr":false,"sq":32,"rig":43.25,"rot":[0,0]}
