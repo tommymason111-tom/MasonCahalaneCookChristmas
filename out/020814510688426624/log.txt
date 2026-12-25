@@ -1,8 +1,0 @@
-mpw7 41s ready {"secs":91,"S0":"[1,1,null,null,null,null,0.05,\"mine,canReach,canReachVR\",false,false,false,false,null]","strip":true,"wee":true,"hands":["left","right"]}
-mpw7 41s eat [1,"small","0.240","0.438","rim 0.96"]
-mpw7 51s small ["small","0.0325","eye 0.0520","sideways 0.0000",true,"big true","rim false","eyes 0.0500 1.000,0.0500 1.000"]
-mpw7 52s him ["tried to move 0.000","they moved 0.000","idle","shoe 0.104 lLegL","now 0.018","hand to shoe -0.0023"]
-mpw7 53s eyes [[0,0.056499999999999995],0.05199999999999999]
-mpw7 53s grab ["grabbed","part lLegL","fastest 3.5","head from me 0.94","head y 0.88"]
-mpw7 57s pull ["they went 0.56","fastest 3.0","nan 0","held true","let go true","speed 4.36","ko","idle"]
-mpw7 57s no errors
