@@ -1,9 +1,0 @@
-T2g 15s SAYS sharper: strips could not be checked
-T2g 69s ready on mighty powers true broke false
-T2g 69s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 1, first winnie, teddy true, crowds none
-T2g 69s ready to cut bits true, gore true, winnie myrtle kit true, models myrtle
-T2g 87s EVERY power at EVERY one of the family, gore on lisa: whole, joan: whole, tommy: whole, charli: whole, karen: whole, paul: whole, michael: whole, sophie: whole; the cutter was asked about one of them 0 times; in bits now: 
-T2g 88s LASER through a neighbour winnie cut after 0.30 s, pieces 2, others off: lisa run,tommy ,charli run,karen run,paul run,michael run,sophie run
-T2g 109s ... cleared, and back handed back after 4.1 s, kept true, back in 35.5; back after 46.5 s, whole true, joints 10
-T2g 110s BANG by three neighbours, then the suit off winnie in bits; pieces 6; after the suit's off: busy 0, inBits 0, joints 10, coming back in here
-T2g 110s PROBLEMS 1 warning sharper: strips could not be checked
