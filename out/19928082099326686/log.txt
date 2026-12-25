@@ -1,1 +1,3 @@
 c2.1 19s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+c2.1 51s h over draws 288 triangles 1121096 mid 288,1121096 {"walls":630,"near":48,"from":36,"asked":152,"hid":17,"ready":true}
+c2.1 51s v over draws 159 triangles 570815 

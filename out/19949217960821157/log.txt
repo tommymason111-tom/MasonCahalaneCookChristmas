@@ -1,0 +1,3 @@
+cupc 33s {"me":true,"view":true,"d":0.582500000000004,"button":true}
+cupc 33s FAILED touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.
+cupc 33s no errors
