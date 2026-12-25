@@ -1,0 +1,8 @@
+mrq10 49s ready {"ok":true,"ms":188,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.600000023841858,"s":1.026957653300294,"eyeB":[-0.001,1.553,0.1]}
+mrq10 49s red:hangtrue:1.9 {"name":"red","pose":"hangtrue","panes":"-8.84 -4.3 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":3.72,"spent":0.74,"tris":23339,"picks":"23339","n":1,"waiting":0,"who":[],"s":1.04,"eyeOff":0.005,"handOff":[0.023,0.021],"bob":0,"root":[-6.61,0,-4.13],"head":[-6.94,2.25,-4.3],"up":0}
+mrq10 76s yellow:familycost:1.15 {"name":"yellow","pose":"familycost","panes":"-8.81 -0.57 | -8.78 0.37 | -8.81 1.31 | -8.78 2.25","on":"yellow","bits":4,"away":2.22,"spent":0.84,"tris":49570,"picks":"23339 10632 4999 10600","n":4,"waiting":0,"who":["lisa","teddy","joan"],"s":1.04,"eyeOff":0.009,"handOff":[0,0],"bob":-0.01,"root":[-7.28,0,0.35],"head":[-7.63,2.25,0.37],"up":0}
+mrq10 85s drawn {"calls":260,"tris":1159620}
+mrq10 91s cost yellow {"pageWith":7.8,"pageWithout":6.5,"sendWith":12.5,"sendWithout":11.1,"glass":0.7,"ofThatYou":0.6,"tris":49570}
+mrq10 92s red:crouch:1.4 {"name":"red","pose":"crouch","panes":"-8.84 -4.3 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":2.72,"spent":0.6,"tris":23339,"picks":"23339","n":1,"waiting":0,"who":[],"s":1.036,"eyeOff":0,"handOff":[0,0],"bob":-0.49,"root":[-7.1,0,-4.13],"head":[-7.44,2.25,-4.3],"up":0}
+mrq10 99s drawn {"calls":274,"tris":825964}
+mrq10 100s no errors
