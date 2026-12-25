@@ -127,7 +127,7 @@ export default class Smash {
   get holding() { return this.cars.holding; }
   lift(hand) { return !this.dead && this.live !== false && !!this.cars.grab(hand); }
   drop(hand) { this.cars.let(hand, null); }
-  throw(hand, v) { this.cars.let(hand, v); }
+  throw(hand, v) { const B = this.H.body; this.cars.let(hand, v, B.own && !B.grounded ? B.vel : null); }
   spin(k = 1) { return this.cars.spin(k); }
   // a stamp on the floor: dust in a ring, everything little jumps, and so does everybody
   stomp(power = 1) {

@@ -33,7 +33,8 @@ export const carol = (name) => ({ ...TUNES[name], ...BAND[name], chords: CHORD }
 // each written out in half beats: what's played there, the chord it's over, and where in the bar it is
 const SCORE = ORDER.map(name => { const T = TUNES[name], B = BAND[name], pick = (B.pick || 0) * 2, at = [], ch = []; let q = 0; for (const [m, b] of T.n) { at[q] = [m, b]; q += b * 2; } let c = pick; for (const s of B.ch.split(' ')) { const [, n, l] = /^([A-G]b?m?7?):?(\d)$/.exec(s), k = l * 2; for (let i = 0; i < k; i++) ch[c + i] = { c: CHORD[n], first: !i }; c += k; } return { name, bpm: T.bpm, len: q, at, ch, pick, bar: B.bar * 2, key: B.key || 0 }; });
 // (somebody's playing a tune of their own: the music box waits this many seconds, then carries on where it was)
-let quiet = 0; export const hushCarols = (secs) => { const c = audioCtx(); if (c) quiet = c.currentTime + secs; };
+// (hero: it's the superheroes' music that's asking: hero/theme.js. otherTune: till when anybody else has the floor, so that one keeps quiet as well; heroTune.on: it's playing, so nobody strikes up outside)
+let quiet = 0, other = 0; export const hushCarols = (secs, hero = false) => { const c = audioCtx(); if (c) { quiet = c.currentTime + secs; if (!hero) other = quiet; } }, otherTune = () => other, heroTune = { on: false };
 
 // ---------------------------------------------------------------- what it's played on
 const ROUND = 100, LEN = 16384;      // (exactly a hundred times round, so it loops without a join: 3.01 and a half come out whole as well)

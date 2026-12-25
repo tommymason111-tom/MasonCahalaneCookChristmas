@@ -36,6 +36,7 @@ import { piecesOf } from './crowd_things.js';
 import FILES from './crowd_files.js';
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), _a = V(), _b = V(), _c = V(), _d = V(), _q = Q(), _r = Q(), _m = new THREE.Matrix4(), _s = V(), rnd = (a, b) => a + Math.random() * (b - a), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), ease = (k) => k * k * (3 - 2 * k);
 const N = 16, LIVE = 4, PARTS = 11, NEAR = [1.5, 3.4, 7.5], HALF = THREE.DataUtils.toHalfFloat;      // (N: numbers each of them has for the chip: where, what, looking where, whose colours)
+export const crowds = () => OPEN;      // (all there are just now: hero/folkhit.js)
 const OPEN = new Set(), STOCK = new Map();      // (STOCK: the tables on the chip, for as many crowds as use them)
  onLeave(() => { for (const C of [...OPEN]) C.dispose(); });
 
