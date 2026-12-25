@@ -1,2 +1,0 @@
-Lhouseq 400s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-Lhouseq 400s no errors
