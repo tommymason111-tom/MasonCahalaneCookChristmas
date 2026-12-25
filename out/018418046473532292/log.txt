@@ -1,1 +1,14 @@
 Bwalls_1 0s python there after 0 s, cores 4
+Bwalls_1 454s [   2.3] built
+[  18.7] joined
+[  23.2] seen [(24951, 20255, 1936), (1, 1, 0), (1, 1, 0)]
+[  30.9] unwrapped 20257
+[ 452.0] lit walls 2048 9 covered 0.64
+[ 452.2] _t triangles 33091
+[ 452.2] _t triangles 2
+[ 452.2] _t triangles 2
+Bwalls_1 454s back _t.npz 625
+Bwalls_1 454s back walls.npz 662851
+Bwalls_1 454s back walls.pic.npz 12887730
+Bwalls_1 454s done in 454 s
+Bwalls_1 454s no errors
