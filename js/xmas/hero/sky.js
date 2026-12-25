@@ -1,4 +1,4 @@
-// WHAT MIGHTY JIM AND JIMSHINE SHARE (mighty.js, sunny.js): their light and wind (beams.js), their sounds, what a beam comes up against, and what it does to it. Made once for a house, whichever of them's on.
+// WHAT THE FLYER AND THE SUN HERO SHARE (mighty.js, sunny.js): their light and wind (beams.js), their sounds, what a beam comes up against, and what it does to it. Made once for a house, whichever of them's on.
 //   const S = await Sky.of(H)
 //   S.cast(from, dir, far)     the first thing that way: { d, p, n, what }   what: 'person' (.who), 'food' (.item), 'candle' (.it), 'solid', or '' (nothing: out to far). One answer, used again: read it, don't keep it
 //   S.warm(hit, dt, kind)      a beam's been on that for dt: a candle lights, bread toasts, somebody hops

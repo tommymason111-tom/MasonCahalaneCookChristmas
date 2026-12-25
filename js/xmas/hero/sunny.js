@@ -1,46 +1,47 @@
-// JIMSHINE (hero.js says how a hero's made): runs on sunshine. White and marmalade orange, a sunrise on his chest that lights up ray by ray as he fills.
+// THE SUN HERO ('sunny': hero.js says how a hero's made, and what he's called): runs on sunshine. White and marmalade orange, a sunrise on his chest that lights up ray by ray as he fills.
 //   CHARGE      both hands held open up to the sky: it pours in, and the rays on his chest fill (this.E, 0 to 1). By the fire or a lamp works indoors, slower; so does a hot mince pie. Out of doors a little always trickles in
 //   THROW       hold a trigger: a ball of light grows in your hand; throw it and let go. Where it lands it blooms: flowers, candles, toast, and everybody near gets sunglasses and a deckchair
 //   SUNBEAM     both palms out in front, both triggers: a long warm beam from each
-//   FLY         as Mighty Jim does (flight.js), with a trail of light behind him, and flat out he's the fastest there is
+//   FLY         as the flyer does (flight.js), with a trail of light behind him, and flat out he's the fastest there is
 //   and out of sunshine he droops: down he comes, gently, and nothing works till he's topped up
 import * as THREE from 'three';
-import { Sky, LOOKS, UP } from './sky.js'; import { Flight } from './flight.js'; import { Things } from './sunny_things.js';
+import { Sky, LOOKS, UP } from './sky.js'; import { Flight } from './flight.js'; import { Things } from './sunny_things.js'; import { Strong, STRONG_MOVES } from './strong.js';
 import { early } from '../../early.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _v = V(), _d = V(), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), SUN = 0xffb52e, WARM = { life: 0.9, s0: 0.30, s1: 0.05, a: 0.7, col: 0xffa834, drag: 1.5, rise: 0.2, wob: 0.05, shape: 2, glow: 1 }, DROP = { life: 0.55, s0: 0.05, s1: 0.02, a: 0.9, col: 0xffd36b, drag: 0.01, shape: 2, glow: 1 }, STAR = { life: 1, s0: 0.10, s1: 0.02, a: 1, col: 0xffe08a, drag: 2.4, rise: -0.5, shape: 3, glow: 1 };
 const COST = { ball: 0.09, beam: 0.10, fly: 0.010, flat: 0.045 }, TRICKLE = 0.018, POUR = 0.24, FULL = 1, BALLS = 6;
 
-export default class Jimshine {
+export default class SunHero {
   static info = { id: 'sunny', moves: [
     { id: 'fly', name: 'FLY', big: true, hold: true, how: { vr: 'Hold a fist out in front of you and squeeze', phone: 'Hold FLY and look where you want to go', pc: 'Hold X and look where you want to go' } },
     { id: 'throw', name: 'SUN BALL', big: true, how: { vr: 'Hold a trigger, throw, and let go', phone: 'Look at something and tap SUN BALL', pc: 'Look at something and press C' } },
     { id: 'charge', name: 'CHARGE', big: true, hold: true, how: { vr: 'Hold both open hands up to the sky', phone: 'Hold CHARGE', pc: 'Hold V' } },
     { id: 'beam', name: 'SUNBEAM', hold: true, how: { vr: 'Both palms out in front, both triggers', phone: 'Hold SUNBEAM', pc: 'Hold B' } },
+    ...STRONG_MOVES,
     { id: 'flat', name: 'FLAT OUT', how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
     { id: 'hover', name: 'HOVER', how: { vr: 'Flying: open your hands, palms down', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
   ] };
   constructor(H) { this.H = H; this.S = this.F = this.T = null; this.E = 0.7; this.shown = -1; this.flat = false; this.balls = Array.from({ length: BALLS }, () => ({ p: V(), v: V(), t: 0, on: false, k: 1 })); this.grow = [0, 0]; this.btn = { charge: false, beam: false }; this.bk = 0; this.trail = 0; this.acc = 0; this.wasFull = false; this.palm = V(); this.lampT = 0; this.heat = 0; this.petals = 0; }
-  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 1 }); this.T = new Things(this.H, this.S); await early(this.T.root, [], () => !this.H.dead); }
+  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 1 }); this.T = new Things(this.H, this.S); this.X = new Strong(this.H, this.S); await early(this.T.root, [], () => !this.H.dead); }
   on() {
-    this.S.start(); const E = this.H.g.extras; if (E && E.all) { this.pie = { id: 'jimshine', ate: (def) => this.ate(def) }; E.all.push(this.pie); this.of = E; } }
-  off() { this.btn.charge = this.btn.beam = false; this.grow[0] = this.grow[1] = 0; for (const b of this.balls) b.on = false; if (this.F) this.F.off(); if (this.S) this.S.stop(); if (this.T) { this.T.dispose(); this.T = null; } if (this.of) { const i = this.of.all.indexOf(this.pie); if (i >= 0) this.of.all.splice(i, 1); this.of = null; } const w = this.H.g.wrist; if (w) w.how('hero', null); }
+    this.S.start(); const E = this.H.g.extras; if (E && E.all) { this.pie = { id: 'sunhero', ate: (def) => this.ate(def) }; E.all.push(this.pie); this.of = E; } }
+  off() { this.btn.charge = this.btn.beam = false; this.grow[0] = this.grow[1] = 0; for (const b of this.balls) b.on = false; if (this.X) this.X.off(); if (this.F) this.F.off(); if (this.S) this.S.stop(); if (this.T) { this.T.dispose(); this.T = null; } if (this.of) { const i = this.of.all.indexOf(this.pie); if (i >= 0) this.of.all.splice(i, 1); this.of = null; } const w = this.H.g.wrist; if (w) w.how('hero', null); }
   // (something hot, and he's bright again: a mince pie, a cup of tea, gravy...)
   ate(def) { if (/pie|tea|coffee|chocolate|soup|gravy|pudding|roast|turkey|mulled|pizza/i.test(def.name || def.id || '')) { this.add(0.3); this.S.snd.bloom(); this.H.say('topup'); } }
 
-  press(h, k) { if (k === 'grip') return h.out > 0.4 && h.dir.y > -0.5 && !this.handy(h); return !this.handy(h); }
+  press(h, k) { if (!this.flat && this.X.press(h, k)) return true; if (k === 'grip') return h.out > 0.4 && h.dir.y > -0.5 && !this.handy(h); return !this.handy(h); }
   handy(h) { const a = h.raw && h.raw.aim; return !!(a && a.near); }
-  release(h, k) { if (k === 'trigger') this.let(h); }
+  release(h, k) { this.X.release(h, k); if (k === 'trigger') this.let(h); }
   button(id, down) {
     if (id === 'fly') { if (down && this.flat) { this.H.say('empty'); return false; } return this.F.button(down); } if (id === 'charge' || id === 'beam') { this.btn[id] = down; return true; }
-    if (id === 'throw') { if (!down) return true; if (this.flat || !this.pay(COST.ball)) { this.H.say('empty'); return false; } const h = this.H.hands[1]; this.lob(_a.copy(h.palm), _v.copy(this.H.look).multiplyScalar(17).add(_b.set(0, 1.4, 0)), 1); return true; } return false; }
+    if (id === 'throw') { if (!down) return true; if (this.flat || !this.pay(COST.ball)) { this.H.say('empty'); return false; } const h = this.H.hands[1]; this.lob(_a.copy(h.palm), _v.copy(this.H.look).multiplyScalar(17).add(_b.set(0, 1.4, 0)), 1); return true; } if (this.flat) { if (down) this.H.say('empty'); return false; } return this.X.button(id, down); }
   pay(n) { if (this.E < n * 0.5) return false; this.add(-n); return true; }
   add(n) { this.E = clamp(this.E + n, 0, FULL); }
 
   update(dt) {
-    const H = this.H, S = this.S; this.charge(dt); if (!this.flat || this.F.held) this.F.update(dt); else { this.F.on = false; this.F.update(dt); } this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
+    const H = this.H, S = this.S; this.charge(dt); if (!this.flat || this.F.held) this.F.update(dt); else { this.F.on = false; this.F.update(dt); } if (!this.flat) this.X.update(dt, this.F); this.flying(dt); this.hands(dt); this.beam(dt); this.fling(dt); this.T.update(dt, H.eye); S.update(dt); this.show(dt); }
   // ---------------------------------------------------------------- filling up, and running out
   charge(dt) {
-    const H = this.H, S = this.S, xr = H.xr, [l, r] = H.hands, out = this.T.out(H.body.pos.x, H.body.pos.z); let on = this.btn.charge; if (xr) on = [l, r].every(h => h.here && !h.full && !h.trigger && !h.grip && h.dir.y > 0.55 && h.out > 0.35);
+    const H = this.H, S = this.S, xr = H.xr, [l, r] = H.hands, out = this.T.out(H.body.pos.x, H.body.pos.z); let on = this.btn.charge; if (xr) on = [l, r].every(h => h.here && !h.full && !h.trigger && !h.grip && !this.X.busy && h.dir.y > 0.55 && h.out > 0.35);
     let rate = out ? POUR : 0; if (!out) { if ((this.lampT -= dt) <= 0) { this.lampT = 0.5; this.warm = this.near(); } rate = 0.05 + (this.warm ? 0.12 : 0); } if (out) this.add(TRICKLE * dt); if (on) this.add(rate * dt); this.charging = on; H.lit('charge', on); S.snd.charge(on ? 1 : 0, this.E); if (on && !this.wasOn) H.did('charge'); this.wasOn = on;
     // (it comes down out of the sky into your hands)
     if (on) { this.acc += dt * 34; while (this.acc > 1) { this.acc -= 1; const h = H.hands[Math.random() < 0.5 ? 0 : 1]; _a.set(rnd(-0.5, 0.5), rnd(1.3, 2.1), rnd(-0.5, 0.5)); _v.copy(_a).multiplyScalar(-1 / DROP.life); S.B.puff(_a.add(h.palm), _v, DROP); } for (const h of H.hands) S.B.glow(h.palm, 0.10 + 0.10 * this.E, SUN, 0.35 + 0.3 * this.E); }
@@ -56,7 +57,7 @@ export default class Jimshine {
 
   // ---------------------------------------------------------------- balls of light
   // (one grows in your hand while you hold that trigger. The other as well, and it's the beam)
-  hands(dt) { const H = this.H; if (!H.xr) return; for (const h of H.hands) { const on = h.here && !h.full && h.mine.trigger && h.trigger && !h.grip && !this.flat && !this.beaming; const g = this.grow[h.i]; if (!on) { if (g > 0 && (h.grip || this.beaming || h.full)) this.grow[h.i] = 0; continue; } if (g === 0 && this.E < COST.ball * 0.5) continue; this.grow[h.i] = Math.min(1, g + dt / 0.55); _a.copy(h.palm).addScaledVector(h.aim, 0.09); this.S.B.glow(_a, 0.05 + 0.14 * this.grow[h.i], SUN, 0.95); if (g < 1 && this.grow[h.i] >= 1) H.buzz(h, 0.5, 50); } }
+  hands(dt) { const H = this.H; if (!H.xr) return; for (const h of H.hands) { const on = h.here && !h.full && h.mine.trigger && h.trigger && !h.grip && !this.flat && !this.beaming && !this.X.busy; const g = this.grow[h.i]; if (!on) { if (g > 0 && (h.grip || this.beaming || h.full)) this.grow[h.i] = 0; continue; } if (g === 0 && this.E < COST.ball * 0.5) continue; this.grow[h.i] = Math.min(1, g + dt / 0.55); _a.copy(h.palm).addScaledVector(h.aim, 0.09); this.S.B.glow(_a, 0.05 + 0.14 * this.grow[h.i], SUN, 0.95); if (g < 1 && this.grow[h.i] >= 1) H.buzz(h, 0.5, 50); } }
   let(h) { const g = this.grow[h.i]; this.grow[h.i] = 0; if (g < 0.12 || this.beaming || !this.pay(COST.ball * g)) return; const f = h.raw && h.raw.fast ? h.raw.fast : h.vel, own = this.H.body.air === 'walk' ? _d.set(0, 0, 0) : this.H.body.vel, s = Math.max(h.vel.length(), _b.subVectors(f, own).length()); _v.copy(s > h.vel.length() ? _b : h.vel);
     // (thrown: quicker than your hand was going, as if it weighed nothing. Only let go of: off it floats the way you're pointing)
     if (s > 0.9) _v.setLength(clamp(s * 4.2, 6, 26)); else _v.copy(h.aim).multiplyScalar(5); _v.add(own); this.lob(_a.copy(h.palm).addScaledVector(h.aim, 0.09), _v, 0.6 + 0.4 * g); }
