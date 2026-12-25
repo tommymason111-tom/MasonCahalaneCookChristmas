@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { Rope, plan, HOLD } from './tinsel_rope.js';
 import { tinselGeo, ropeMat, coilMat, baubleGeo, baubleTex } from './tinsel_look.js';
-import { Parcels } from './tinsel_parcel.js'; import { Climb } from './tinsel_climb.js';
+import { Parcels } from './tinsel_parcel.js'; import { Climb } from './tinsel_climb.js'; import { spot } from './spot.js';
 import { fxBus } from '../../audio.js'; import { KINDS } from '../../levels/park_treeshape.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _p = { x: 0, y: 0, z: 0 }, _d = { x: 0, y: 0, z: 0, fx: 0, fz: 0 }, _hit = { d: 0, x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0 }, clamp = THREE.MathUtils.clamp, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -133,12 +133,7 @@ export default class Tinsel {
     let up = clamp(far * 0.07, 0.35, 3); for (let i = 1; i < 14; i++) { const e = i / 14, y = this.world.top(P.x + (to.x - P.x) * e, P.z + (to.z - P.z) * e) + 0.5 - (P.y + (to.y - P.y) * e), b = 4 * e * (1 - e); if (y > up * b) up = Math.min(14, y / b); }
     this.zipping = { x0: P.x, y0: P.y, z0: P.z, x1: to.x, y1: to.y, z1: to.z, up, t: 0, T: clamp(0.5 + far / 21, 0.6, 2.6), h, stuck: 0 }; this.hook.set(to.x, to.y + 0.25, to.z); this.shoot(h, this.hook); this.real = 1;
     if (B.air !== 'swing' || B.grounded) { B.push(_a.set(0, 1, 0)); B.mode('swing'); } B.grounded = false; B.rope = this.tick; this.first = true; this.flying = true; this.keep.set(0, 0.5, 0); H.buzz(h, 0.7, 50); this.sound.bells(true, 1.2, 7); H.noise('zip', null, 0.7); H.did('zip'); return true; }
-  // where that'd put you: on top of what's pointed at
-  spot(from, way, out) {
-    const c = this.B.ray(from, way, FAR, _hit); if (c) out.set(c.x, c.y, c.z); else if (way.y < 0.35 && !this.indoors) { out.copy(from).addScaledVector(way, 26); out.y = this.world.top(out.x, out.z); } else return null;
-    if (c && Math.abs(c.ny) < 0.5) { const y = this.world.top(c.x - c.nx * 0.55, c.z - c.nz * 0.55); if (!this.indoors && y > c.y - 0.3 && y - c.y < 9) { out.set(c.x - c.nx * 0.55, y, c.z - c.nz * 0.55); } else { out.x += c.nx * 0.5; out.z += c.nz * 0.5; out.y = this.world.top(out.x, out.z); } }
-    else { if (c && c.ny < -0.5) { out.x -= way.x * 0.4; out.z -= way.z * 0.4; } out.y = Math.max(this.world.top(out.x, out.z), this.B.floor(out.x, out.z)); }
-    const O = this.world.outer; if (O) { out.x = clamp(out.x, O.x0 + 1, O.x1 - 1); out.z = clamp(out.z, O.z0 + 1, O.z1 - 1); } return out; }
+  spot(from, way, out) { return spot(this.H, from, way, FAR, out); }
   zoom(P, v, dt) { const Z = this.zipping; Z.t += dt; const e1 = clamp(Z.t / Z.T, 0, 1), e = e1 * e1 * e1 * (e1 * (e1 * 6 - 15) + 10), k = 1 / Math.max(dt, 1e-3) * Math.min(1, dt * 14 + ease(Z.t * 4)); _a.set(Z.x0 + (Z.x1 - Z.x0) * e, Z.y0 + (Z.y1 - Z.y0) * e + Z.up * 4 * e * (1 - e) + 0.02, Z.z0 + (Z.z1 - Z.z0) * e); v.set((_a.x - P.x) * k, (_a.y - P.y) * k, (_a.z - P.z) * k); const l = v.length(); if (l > 44) v.multiplyScalar(44 / l);
     if (_a.distanceTo(P) > 2.2) Z.stuck += dt; if (Z.t >= Z.T || Z.stuck > 0.3) { this.zipping = null; if (Z.stuck > 0.3) v.multiplyScalar(0.3); else v.set(0, -0.5, 0); this.rope.kick = 0; { const l = this.cur[Z.h.i]; if (l) l.drop(); } this.H.buzz(Z.h, 0.4, 40); } }
 

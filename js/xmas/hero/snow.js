@@ -9,9 +9,8 @@
 import * as THREE from 'three';
 import { Smoke, spotMat, trailGeo, trailMat } from './snow_look.js'; import { Hat } from './snow_hat.js'; import { Folk } from './folk.js'; import { spot } from './spot.js';
 import { fxBus } from '../../audio.js';
-const V = () => new THREE.Vector3(), _a = V(), _b = V(), clamp = THREE.MathUtils.clamp, pick = (L) => L[Math.floor(Math.random() * L.length)];
+const V = () => new THREE.Vector3(), _a = V(), _b = V(), clamp = THREE.MathUtils.clamp;
 const FAR = 60, ROW = 2.6, SKIPS = 3, QUICK = 1.3;
-const SWAPPED = { joan: ['Ooh! That tickled! Do it again!', 'Well I never! I was just over there!'], paul: ['Did that just save me the walk?', 'How much would that be on the train?'], karen: ['Jimmy! There\'s SNOW on my floor!', 'A bit of warning, please!'], lisa: ['Jimmy Cahalane! Put me BACK!', 'I\'d only just got comfy!'], michael: ['Wish I\'d had that on my round!', 'Special delivery! It\'s me!'], sophie: ['Can you do that to Oxford Circus?', 'My HAIR, Jimmy!'], charli: ['Cheaper than the train, that.', 'Is that covered on my insurance?'], tommy: ['Wait. WHAT?', 'Do that when I\'m losing at pool!'], _: ['Hang on. Where am I?', 'Was I over THERE?', 'I\'ve gone all tingly.', 'I\'d better sit down.'] };
 
 // (a soft whumph, and glass bells running up or down)
 function poof(k = 1, up = true) { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; f.type = 'lowpass'; f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(140, t + 0.42); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.75 * k, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); n.connect(f); f.connect(g); g.connect(out); n.start(t, Math.random() * 0.5); n.stop(t + 0.52);
@@ -19,10 +18,10 @@ function poof(k = 1, up = true) { const B = fxBus(); if (!B) return; const { ctx
 
 export default class Snow {
   static info = { id: 'snow', moves: [
-    { id: 'vanish', name: 'VANISH', big: true, hold: true, how: { vr: 'Point where you want to be, hold the trigger, and let go', phone: 'Hold VANISH, look where you want to be, and let go', pc: 'Hold it, look where you want to be, and let go' } },
-    { id: 'swap', name: 'SWAP', big: true, secs: 1, how: { vr: 'Point at somebody and squeeze the grip', phone: 'Look at somebody and tap SWAP', pc: 'Look at somebody and press it' } },
-    { id: 'hat', name: 'HAT', big: true, secs: 1, how: { vr: 'Reach up to your head and squeeze the grip. Then put your other hand in the hat, squeeze, and pull', phone: 'Tap HAT and see what comes out', pc: 'Press it and see what comes out' } },
-    { id: 'skip', name: 'SKIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } }] };
+    { id: 'vanish', key: 'X', name: 'VANISH', big: true, hold: true, how: { vr: 'Point where you want to be, hold the trigger, and let go', phone: 'Hold VANISH, look where you want to be, and let go', pc: 'Hold X, look where you want to be, and let go' } },
+    { id: 'swap', key: 'C', name: 'SWAP', big: true, secs: 1, how: { vr: 'Point at somebody and squeeze the grip', phone: 'Look at somebody and tap SWAP', pc: 'Look at somebody and press it' } },
+    { id: 'hat', key: 'V', name: 'HAT', big: true, secs: 1, how: { vr: 'Reach up to your head and squeeze the grip. Then put your other hand in the hat, squeeze, and pull', phone: 'Tap HAT and see what comes out', pc: 'Press it and see what comes out' } },
+    { id: 'skip', press: false, name: 'SKIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } }] };
 
   constructor(H) { this.H = H; this.B = H.body; this.t = 0; this.by = null; this.to = V(); this.good = false; this.row = 0; this.rowT = 0; this.skips = 0; this.look = 0; this.seen = null; this.smoke = null; this.hat = new Hat(H, this); this.folk = new Folk(H, 40); this.held = []; this.trailT = 0; }
   async load() {
@@ -47,7 +46,7 @@ export default class Snow {
     const H = this.H, B = this.B, from = _a.copy(B.pos), v = _b.copy(B.vel); if (small) { this.smoke.puff(from, 0.62); B.place(to.x, to.y, to.z); B.vel.copy(v); this.smoke.puff(B.pos, 0.6, true); poof(0.45, true); return true; }
     this.smoke.puff(from, 1.12); if (!B.jumpTo(to)) return false; this.smoke.puff(B.pos, 1, true); this.row = this.rowT > 0 ? this.row + 1 : 1; this.rowT = ROW; this.skips = 0; poof(1, this.row % 2 > 0); if (h) H.buzz(h, 0.7, 60); H.did('vanish');
     // (one, two, three)
-    if (this.row === 3) { this.row = 0; this.rowT = 0; const l = Math.hypot(H.look.x, H.look.z) || 1; _a.set(H.eye.x + H.look.x / l * 2.4, H.eye.y + 0.35, H.eye.z + H.look.z / l * 2.4); if (H.g.words) H.g.words.show('HAT TRICK!', _a, '#efeaff', 0.5, 1.8); this.smoke.puff(_a.setY(_a.y - 1), 0.8); H.noise('chime', null, 1); for (const q of H.hands) H.buzz(q, 0.8, 120); H.say('trick'); } return true; }
+    if (this.row === 3) { this.row = 0; this.rowT = 0; const l = Math.hypot(H.look.x, H.look.z) || 1; _a.set(H.eye.x + H.look.x / l * 2.4, H.eye.y + 0.35, H.eye.z + H.look.z / l * 2.4); if (H.g.words) H.g.words.show('HAT TRICK!', _a, '#efeaff', 0.5, 1.8); this.smoke.puff(_a.setY(_a.y - 1), 0.8); H.noise('chime', null, 1); for (const q of H.hands) H.buzz(q, 0.8, 120); H.say('combo'); } return true; }
   // on through the air
   jump(down) { if (!down || this.B.grounded || this.B.air === 'walk') return false; return this.skip(); }
   skip() {
@@ -56,7 +55,7 @@ export default class Snow {
   // ---------------------------------------------------------------- you for them
   swap(c, h) {
     const H = this.H, B = this.B; if (!this.folk.ok(c)) return false; const R = c.rag.root, x = R.x, z = R.z; _a.copy(B.pos); const at = { x: _a.x, z: _a.z }; H.g.player.lean.stop(at, null); this.folk.take(c); this.smoke.puff(_a, 1.05); this.smoke.puff(_b.set(x, this.folk.ground(x, z), z), 1, true); if (!B.jumpTo(_b.set(x, this.folk.ground(x, z), z))) { this.folk.free(c); return false; } const y = Math.atan2(B.pos.x - at.x, B.pos.z - at.z); c.rag.placeAt(at.x, at.z, y); c.faceYaw = y; this.held.push([c, 3.2]); this.row = 0; poof(1, false); if (h) H.buzz(h, 0.7, 60);
-    this.sayT = [c, 0.7]; H.did('swap'); H.say('swapped', { who: c }); return true; }
+    H.say('swap', { who: c }); H.did('swap'); return true; }
 
   update(dt) {
     const H = this.H, B = this.B; this.t += dt; this.rowT = Math.max(0, this.rowT - dt); if (B.grounded || !B.own) this.skips = 0; if (this.by && (!this.by.here)) this.by = null;
@@ -65,7 +64,6 @@ export default class Snow {
     // (who a squeeze would swap: a snowflake at their feet)
     if ((this.whoT = (this.whoT || 0) - dt) <= 0) { this.whoT = 0.12; let c = null; if (!this.by) { if (H.xr) { for (const h of H.hands) if (!c && h.here && !h.full && h.out > 0.45 && !h.grip) c = this.folk.aimed(h); } else c = this.folk.aimed(H.hands[1], H.eye, H.look, 0.3); } this.seen = c; H.lit('swap', !!c); } const c = this.seen; this.who.visible = !!(c && c.rag && c.rag.mesh); if (this.who.visible) { this.who.position.set(c.rag.root.x, this.folk.ground(c.rag.root.x, c.rag.root.z) + 0.03, c.rag.root.z); this.mm.uniforms.uT.value = this.t; }
     for (let i = this.held.length - 1; i >= 0; i--) { const q = this.held[i], p = q[0]; q[1] -= dt; p.slapCool = 0.2; if (q[1] <= 0 || p.down || !p.rag || p.rag.mode !== 'anim' || p.state === 'grabbed') { this.held.splice(i, 1); this.folk.free(p); } else p.active = false; }
-    if (this.sayT && (this.sayT[1] -= dt) <= 0) { const p = this.sayT[0]; this.sayT = null; if (p.rag) p.say(pick(SWAPPED[p.id] || SWAPPED._), 4); }
     // (a few flakes off his hands when they're quick, and off him when he is)
     if ((this.trailT -= dt) <= 0) { this.trailT = 0.05; for (const h of H.hands) if (H.xr && h.here && h.vel.length() > 1.3) this.smoke.flakes(h.palm, 1, 0.03, 0.05, 1.2); if (B.own && B.vel.length() > 4) this.smoke.flakes(_a.copy(B.pos).setY(B.pos.y + 0.6), 1, 0.3, 0.1, 1.6); }
     this.hat.update(dt); this.smoke.update(dt); }
