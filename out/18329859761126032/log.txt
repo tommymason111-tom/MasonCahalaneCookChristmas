@@ -1,0 +1,16 @@
+b0quest 8s in
+b0quest 14s living_a 5686
+b0quest 17s living_b 2328
+b0quest 19s kitchen_a 2093
+b0quest 21s kitchen_b 2209
+b0quest 22s dining_a 1508
+b0quest 25s dining_b 2347
+b0quest 27s hall 2459
+b0quest 29s inner 2169
+b0quest 31s bath 1789
+b0quest 33s spare 1737
+b0quest 35s nan 2109
+b0quest 37s study 1709
+b0quest 39s util 1811
+b0quest 40s garden_room 1301
+b0quest 40s no errors
