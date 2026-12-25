@@ -1,0 +1,2 @@
+q2pcwave 7s title {"asks":0,"title":true,"ls":[null,null]}
+q2pcwave 8s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[429,164,423,46],"ear":"flex"}
