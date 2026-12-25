@@ -1,2 +1,0 @@
-stopquest 125s {"slow":["35 0 45.7 family 2.2","55 0 49.8 family 25.9","115 2 59.1 family 1.8 park 6.1","151 2 67.5 family 2 park 1.7","285 4 67.4 family 36.2"],"first":{"n":61,"game":29.2,"draw":8.7,"cars":0.6,"nextDraw":9.5},"early":true,"worst":{"standing":45.7,"off to it":67.5,"round it":32.6,"beside it":67.4},"most":{"standing":868,"off to it":4941,"round it":2200,"beside it":90},"shown":{"shown":4,"whole":1},"n":292}
-stopquest 125s PROBLEMS 1 warning sharper: strips could not be checked
