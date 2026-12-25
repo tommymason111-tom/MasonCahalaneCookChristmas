@@ -1,0 +1,4 @@
+rt_iphone 15s ok 2 m/s Winnie: hit at 2.0/2.4, 0.3 m up, 1.2 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 19 ms; said ["Ooh!","up"]
+rt_iphone 15s ok 6 m/s Winnie: hit at 6.0/2.4, 0.5 m up, 9.8 m along, deepest in the car 0.00, up again after 5.4 s, car went 12.5 m; worst 6 ms; said ["Ooh!","up"]
+rt_iphone 15s ok 12 m/s Winnie: hit at 12.0/2.4, 1.6 m up, 2.4 m along, deepest in the car 0.00, up again after 5.0 s, car went 19.9 m; worst 6 ms; said ["Ooh!","up"]
+rt_iphone 15s PROBLEMS 1 warning sharper: strips could not be checked
