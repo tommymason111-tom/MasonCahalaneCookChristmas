@@ -1,0 +1,7 @@
+P1ph 21s overWall 0
+P1ph 21s blockers 339
+P1ph 21s in {"from":[-2.97,-8.8],"to":[-5.39,-10.23],"got":[-5.16,-10.14],"left":0.24,"stuck":0}
+P1ph 21s back {"from":[-5.39,-10.23],"to":[-2.97,-8.8],"got":[-3.1,-8.96],"left":0.21,"stuck":0}
+P1ph 21s unit {"from":[-2.97,-8.69],"to":[-4.07,-8.69],"got":[-3.51,-8.69],"left":0.56,"stuck":81}
+P1ph 21s family [{"left":0.6,"secs":5.4},{"left":0.59,"secs":5.5}]
+P1ph 21s PROBLEMS 1 warning sharper: strips could not be checked
