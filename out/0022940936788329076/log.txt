@@ -1,2 +1,14 @@
 dr2tewkes 7s SAYS sharper: strips could not be checked
 dr2tewkes 119s in tewkes, the shadow 1024
+dr2tewkes 216s door the garden room door (left); cupboard the oven; thing a satsuma; food undefined
+dr2tewkes 216s a door opened: was biggest 139 draws 391k triangles, 4.9 ms; usual 19 draws; the house again 4 in 94 || now biggest 134 draws 371k triangles, 1.9 ms; usual 19 draws; the house again 1, the loose lot 5 in 99
+dr2tewkes 216s shut again: was biggest 139 draws 382k triangles, 7.6 ms; usual 20 draws; the house again 1 in 89 || now biggest 42 draws 194k triangles, 5.3 ms; usual 20 draws; the house again 0, the loose lot 2 in 100
+dr2tewkes 216s a cupboard: was biggest 140 draws 422k triangles, 3.7 ms; usual 23 draws; the house again 8 in 81 || now biggest 43 draws 194k triangles, 4.1 ms; usual 21 draws; the house again 0, the loose lot 8 in 102
+dr2tewkes 216s a cupboard shut: was biggest 140 draws 441k triangles, 4.7 ms; usual 22 draws; the house again 4 in 89 || now biggest 136 draws 372k triangles, 6.4 ms; usual 19 draws; the house again 1, the loose lot 3 in 103
+dr2tewkes 216s picked up: was biggest 139 draws 399k triangles, 7.7 ms; usual 19 draws; the house again 2 in 95 || now biggest 42 draws 194k triangles, 5.9 ms; usual 19 draws; the house again 0, the loose lot 4 in 104
+dr2tewkes 216s thrown: was biggest 139 draws 382k triangles, 4.9 ms; usual 20 draws; the house again 1 in 98 || now biggest 42 draws 194k triangles, 6.2 ms; usual 18 draws; the house again 0, the loose lot 1 in 105
+dr2tewkes 216s food thrown: was biggest 139 draws 423k triangles, 4.4 ms; usual 20 draws; the house again 2 in 84 || now biggest 139 draws 382k triangles, 7.0 ms; usual 18 draws; the house again 1, the loose lot 1 in 102
+dr2tewkes 216s nothing at all: was biggest 143 draws 382k triangles, 2.2 ms; usual 19 draws; the house again 4 in 84 || now biggest 139 draws 382k triangles, 2.1 ms; usual 20 draws; the house again 1, the loose lot 3 in 107
+dr2tewkes 216s DOT BY DOT: 16 looks, 77 dots differ [0 0 0 0 0 0 15(15 between two of the new)(from all of it drawn afresh: new 0, old 15, in 512,489,516,495) 0 62(62 between two of the new)(from all of it drawn afresh: new 0, old 62, in 473,448,484,461) 0 0 0 0 0 0 0], of 261584 with something in them each; in the house 103, loose 21, moving 21
+dr2tewkes 216s lost false shader faults none seen
+dr2tewkes 216s PROBLEMS 1 warning sharper: strips could not be checked
