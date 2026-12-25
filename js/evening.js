@@ -20,14 +20,14 @@ const CLOUDS = './assets/light/tewkes_clouds.webp?v=1';
 // L D: the clouds' lit side and their shady one, and A how much cloud there is   F: how much of the haze far off is this colour (as it's seen), not the daytime's   O: the light on everything out of doors at Tewkes Road
 const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), hex = (h) => [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16) / 255));
 const R = (k, Z, M, H, G, B, L, D, A, F, O) => Float32Array.from([k, ...hex(Z), ...hex(M), ...hex(H), ...G, ...B, ...hex(L), ...hex(D), A, F[0], F[0] * F[1], F[0] * F[2], F[0] * F[3], ...O]);
-const N0 = [0, 0, 0], day = (k, Z, M, H) => R(k, Z, M, H, [1, 0.80, 0.52, 0.22], N0, '#ffffff', '#b4c2d4', 1, [0, 0, 0, 0], [1, 1, 1]), night = R(1, '#0b1740', '#162a5e', '#34508a', [0, 0, 0, 0], N0, '#46619e', '#1a2a58', 0.46, [1, 0.165, 0.245, 0.42], [0.29, 0.335, 0.51]);
+const N0 = [0, 0, 0], day = (k, Z, M, H) => R(k, Z, M, H, [1, 0.80, 0.52, 0.22], N0, '#ffffff', '#b4c2d4', 1, [0, 0, 0, 0], [1, 1, 1]), night = R(1, '#0b1740', '#162a5e', '#34508a', [0, 0, 0, 0], N0, '#46619e', '#1a2a58', 0.46, [1, 0.165, 0.245, 0.42], [0.62, 0.70, 1.08]);
 const looks = (Z, M, H) => [day(0, Z, M, H), day(0, Z, M, H),
   /* gold    */ R(1, '#3d6cab', '#93adc6', '#f4d2a0', [1.0, 0.62, 0.24, 0.78], [0.03, 0.01, 0], '#ffe4b8', '#a69cb0', 1, [0.8, 0.92, 0.80, 0.63], [0.99, 0.82, 0.60]),
   /* sunset  */ R(1, '#2c4c8a', '#7d78a6', '#f2a06c', [1.0, 0.42, 0.08, 1.15], [0.07, 0.015, 0.035], '#ffae78', '#78668e', 1, [1, 0.80, 0.56, 0.47], [0.72, 0.50, 0.41]),
-  /* after   */ R(1, '#1d3268', '#50568c', '#d2826f', [0.92, 0.30, 0.09, 0.8], [0.06, 0.016, 0.04], '#e2877f', '#494878', 0.95, [1, 0.50, 0.38, 0.44], [0.41, 0.335, 0.42]),
-  /* dusk    */ R(1, '#13224f', '#2b417a', '#6f6794', [0.45, 0.19, 0.12, 0.5], [0.012, 0.005, 0.014], '#626399', '#2b3666', 0.72, [1, 0.27, 0.28, 0.43], [0.32, 0.32, 0.47]),
+  /* after   */ R(1, '#1d3268', '#50568c', '#d2826f', [0.92, 0.30, 0.09, 0.8], [0.06, 0.016, 0.04], '#e2877f', '#494878', 0.95, [1, 0.50, 0.38, 0.44], [0.52, 0.42, 0.52]),
+  /* dusk    */ R(1, '#13224f', '#2b417a', '#6f6794', [0.45, 0.19, 0.12, 0.5], [0.012, 0.005, 0.014], '#626399', '#2b3666', 0.72, [1, 0.27, 0.28, 0.43], [0.66, 0.64, 0.92]),
   night, night,
-  /* first   */ R(1, '#15275a', '#33498a', '#7a7ba6', [0.40, 0.20, 0.17, 0.5], [0.012, 0.006, 0.014], '#6d70a4', '#2f3b6d', 0.70, [1, 0.29, 0.32, 0.47], [0.33, 0.35, 0.50]),
+  /* first   */ R(1, '#15275a', '#33498a', '#7a7ba6', [0.40, 0.20, 0.17, 0.5], [0.012, 0.006, 0.014], '#6d70a4', '#2f3b6d', 0.70, [1, 0.29, 0.32, 0.47], [0.68, 0.70, 0.98]),
   /* dawn    */ R(1, '#2e4c8c', '#8890be', '#f4bca4', [1.0, 0.52, 0.30, 0.8], [0.06, 0.018, 0.04], '#ffc6b4', '#74719e', 0.95, [1, 0.77, 0.64, 0.65], [0.60, 0.50, 0.50]),
   /* morning */ R(1, '#4577b8', '#9bbbd8', '#f3dfc2', [1.0, 0.74, 0.44, 0.6], [0.01, 0.004, 0], '#fff0d8', '#aeb2c6', 1, [0.6, 0.90, 0.85, 0.78], [0.97, 0.88, 0.75]),
   day(0, Z, M, H), day(0, Z, M, H)];
@@ -107,6 +107,8 @@ export class Evening {
     const O = this.O = { tC: this.tC, tMoon: { value: moonPic() }, uSunD: { value: new THREE.Vector3() }, uMoonD: { value: new THREE.Vector3(...M) }, uSunC: c3(), uOn: { value: new THREE.Vector4() }, uT: { value: 0 }, uThin: { value: 0 } };
     const s = this.lights = new THREE.Mesh(lights(place), new THREE.ShaderMaterial({ name: 'the sun, the moon and the stars', uniforms: O, vertexShader: LIT_V.replace('COVER', bay ? 'q.a' : 'q.b'), fragmentShader: LIT_F, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }));
     s.name = 'the sun, the moon and the stars'; s.renderOrder = -96; s.frustumCulled = false; s.raycast = () => {}; s.userData.live = true; rig.add(s);
+    // (the lawns: there's not much green in anything by moonlight. By how much they've been changed, not to what: they're muted a bit more once the light's come, lightout.js)
+    this.green = new Set(); this.dim = [1, 1, 1]; scene.traverse(o => { const m = o.isMesh && !Array.isArray(o.material) && o.material; if (m && m.color && (/^(lawn|turf)/.test(o.userData.bag || '') || /^(astro|grass|frost)$/.test(m.userData.surf || ''))) this.green.add(m); });
     // the light itself: what it all is in the daytime
     const col = (c) => c && { c, was: c.clone() }; this.sun = col(room.sun && room.sun.color); const h = bay && scene.getObjectByName('the sky, out of doors'); this.shade = h ? [col(h.color), col(h.groundColor)] : null; this.fog = scene.fog && col(scene.fog.color); this.back = scene.background && scene.background.isColor ? col(scene.background) : null;
     import('./xmas/stars.js').then(({ Stars }) => { if (this.dead) return; this.stars = new Stars(rig, { place, spots: CLEAR[place], field: 0, pace: step }); this.seen = -1; }).catch(() => {});      // (the family's own)
@@ -119,7 +121,11 @@ export class Evening {
   apply() {
     const L = mixed(this.L, _e), U = this.U, O = this.O, K = this.K, k = L[0], F = this.F, fk = F ? F.k : 0, ff = F ? F.f : 1, by = (c) => c ? (F ? c : ONE) : ONE; U.uK.value = k; setTo(U.uZ.value, L, 1); setTo(U.uM.value, L, 4); setTo(U.uH.value, L, 7); U.uG.value.set(L[10], L[11], L[12], L[13]); setTo(U.uB.value, L, 14); setTo(U.uL.value, L, 17); setTo(U.uD.value, L, 20); { const a = L[23]; U.uA.value = Math.sqrt(a); U.uThin.value = (1 - a) * 0.75; U.uOpen.value = 0.92 * DAY.night; }      // (at night the clouds clear away a good bit, till only the thick of them's left)
     const mul = (o, m, d) => { const q = by(d), a = o.was, c = o.c; c.r = a.r * m[0] * to(1, q[0], fk) * ff; c.g = a.g * m[1] * to(1, q[1], fk) * ff; c.b = a.b * m[2] * to(1, q[2], fk) * ff; };
-    if (this.sun) mul(this.sun, DAY.sun, F && F.sun); if (this.shade) for (const c of this.shade) mul(c, DAY.sky, F && F.shade);
+    if (this.sun) { mul(this.sun, DAY.sun, F && F.sun);
+      // (Tewkes Road: the day's sun is on the ground and the walls in the light worked out beforehand. Where somebody's in its way they go back to only the light from the sky (lightvol.js: how much of the sun is left), so once it's down the
+      // sun itself is turned so low it lights nothing, and then the rest of the way to nought: and all its long shadows fade out of the street with it)
+      if (!this.shade && !F && DAY.up < 1.6) { const c = this.sun.c, s = Math.max(0, (DAY.up + 2) / 3.6), left = Math.min(1, Math.max(0, (DAY.up + 9) / 7)), I = Math.max(0.01, this.room.sun.intensity); c.multiplyScalar(s); if ((c.r + c.g + c.b) * I < 1e-4 * left) c.setScalar(1e-4 * left / 3 / I); } }
+    { const n = DAY.night * (1 - fk), g = [1 + 0.12 * n, 1 - 0.27 * n, 1 + 0.6 * n]; for (const m of this.green) { const c = m.color; c.r *= g[0] / this.dim[0]; c.g *= g[1] / this.dim[1]; c.b *= g[2] / this.dim[2]; } this.dim = g; }      if (this.shade) for (const c of this.shade) mul(c, DAY.sky, F && F.shade);
     if (K.light) { const d = by(F && F.street); K.light.setRGB(L[28] * to(1, d[0], fk) * ff, L[29] * to(1, d[1], fk) * ff, L[30] * to(1, d[2], fk) * ff, THREE.LinearSRGBColorSpace); }
     { const d = by(F && F.cloud), a = this.tint, c = U.uTint.value; c.setRGB(a.r * to(1, d[0], fk) * ff, a.g * to(1, d[1], fk) * ff, a.b * to(1, d[2], fk) * ff, THREE.LinearSRGBColorSpace); if (this.dayC) ['uZen', 'uMid', 'uHor', 'uLow'].forEach((n, i) => { const q = by(F && F.dome && F.dome[n]), w = this.dayC[i]; U[n].value.setRGB(w.r * to(1, q[0], fk) * ff, w.g * to(1, q[1], fk) * ff, w.b * to(1, q[2], fk) * ff, THREE.LinearSRGBColorSpace); }); }
     // the haze: the fog, the park's own, and whatever's shiny enough to have the sky in it (nightly.js)
@@ -132,5 +138,5 @@ export class Evening {
   }
   // the dream: back to daytime as the light goes, whatever the time was, so it looks the same for everybody; and what time it was when it's over
   funny(k, f, by) { if (!by) { this.F = null; dream(0); this.seen = -1; if (!this.elsewhere()) this.apply(); return; } this.F = { ...by, k, f }; dream(k); this.apply(); }
-  dispose() { this.dead = true; this.F = null; dream(0); if (this.lamps) this.lamps.dispose(); if (this.stars) try { this.stars.dispose(); } catch (e) {} const K = this.K; this.O.tMoon.value.dispose(); this.none.dispose(); if (this.own) this.own.dispose(); this.lights.geometry.dispose(); this.lights.material.dispose(); if (K.clouds && K.clouds !== K.sky) { K.clouds.geometry.dispose(); if (K.clouds.material.map) K.clouds.material.map.dispose(); K.clouds.material.dispose(); } NIGHT.reset(); }
+  dispose() { this.dead = true; this.F = null; dream(0); this.green.clear(); if (this.lamps) this.lamps.dispose(); if (this.stars) try { this.stars.dispose(); } catch (e) {} const K = this.K; this.O.tMoon.value.dispose(); this.none.dispose(); if (this.own) this.own.dispose(); this.lights.geometry.dispose(); this.lights.material.dispose(); if (K.clouds && K.clouds !== K.sky) { K.clouds.geometry.dispose(); if (K.clouds.material.map) K.clouds.material.map.dispose(); K.clouds.material.dispose(); } NIGHT.reset(); }
 }
