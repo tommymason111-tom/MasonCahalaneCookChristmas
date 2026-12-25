@@ -1,0 +1,23 @@
+o_vr 0s as it was
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/mo_was/main.js.txt'
+    at Object.readFileSync (node:fs:440:20)
+    at /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/mo_old.js:3:214
+    at RouteHandler._handleInternal (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:60186:11)
+    at RouteHandler._handleImpl (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:60153:29)
+    at /opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:60147:59
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at _Zone.run (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:10364:40)
+    at RouteHandler.handle (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:60147:38)
+    at _BrowserContext._onRoute (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:62390:46)
+    at Proxy.<anonymous> (/opt/node-tools/node_modules/playwright-core/lib/coreBundle.js:62250:63) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/mo_was/main.js.txt'
+}
+
+Node.js v22.24.0
