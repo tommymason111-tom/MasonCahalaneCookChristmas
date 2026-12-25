@@ -7,3 +7,11 @@ K2questsandybay 87s NOT walking in {"tr":["0.5 n0.11 0","0.53 n0.03 0.15","0.57 
 K2questsandybay 87s OK  in the wood: up against the trees each side of it {"at":[2.13,2.83],"on":true,"ok":true}
 K2questsandybay 90s OK  walking out {"tr":["0.57 z3.76 0","0.6 z3.85 0.15","0.63 z3.92 0.3","0.67 z4 0.45","0.7 z4.07 0.61","0.73 z4.15 0.76","0.77 z4.22 0.91","0.8 n0.36 1","0.83 n0.48 1","0.87 n0.59 0.96","0.9 n0.71 0.9","0.93 n0.83 0.84","0.97 n0.94 0.79","1 n1.06 0.73","1.03 n1.18 0.68","1.07 n1.29 0.62","1.1 n1.41 0.57","1.13 n1.53 0.51","1.17 n1.64 0.46","1.2 n1.76 0.4","1.23 n1.88 0.34","1.27 n1.99 0.29","1.3 n2.11 0.23","1.33 n2.23 0.18","1.37 n2.34 0.12","1.4 n2.46 0.07","1.43 n2.58 0.01","1.47 n2.69 0","1.5 n2.81 0","1.53 n2.93 0"],"wentAt":3.76,"arrive":[0.36,-0.14],"facing":-0.1,"end":[2.93,-0.39],"y":2.25,"stride":1,"open":[true],"said":["WARM UP THE LAMP! | Walk up to the frozen lamp post, or point at it and pull the trigger","HOME AGAIN! | You've still got snow on your shoes"],"ok":true}
 K2questsandybay 91s OK  not straight back, then back again {"straight":false,"n":0.23,"again":true,"cleared":[false,0.5,-0.23,2.25,[false],1],"ok":true}
+K2questsandybay 93s OK  from one side, on a gentle stick, and stopped half way {"side":[false,-2.93,-0.27],"gentle":true,"half":[true,0.1],"cleared":[false,false,0.33,-0.23,0,[false]],"ok":true}
+K2questsandybay 94s OK  a tap still does it, and a tap home {"hit":true,"on":true,"at":[0,2.45,0],"home":true,"back":[true,0.36,-0.23,0],"ok":true}
+K2questsandybay 94s OK  a hand in for a coat, and leaning to look {"hand":false,"ok":true}
+K2questsandybay 98s NOT really stepping in, and out {"sim":0.7,"steps":0,"n":0.7,"on":false,"at":[-1277.14,-258.07],"k":0,"steps2":0,"z":3.2,"home":true,"back":[578.11,-261.5],"ok":false}
+K2questsandybay 98s OK  all put back {"box":[false],"stride":1,"on":false,"ok":true}
+K2questsandybay 98s PROBLEMS 3 warning sharper: strips could not be checked
+   walking in
+   really stepping in, and out
