@@ -1,0 +1,11 @@
+Jkwave 10s ok    title page: nothing asked {"asks":0,"note":"","xr":true}
+Jkwave 10s ok    PLAY IN VR, pressed once {"vr":{"ok":true,"asked":1,"waits":0,"inn":1},"asks":0}
+Jkwave 35s ok    by Nan, looking at her: asked the once {"st":{"odd":"4.8,0,-2.5 anim idle sit sat you 5.5,-3.4","st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":0,"log":"","see":"1 1.1 sat fit sees","bub":0},"where":["in VR"],"asks":1,"toast":"","ls":[null,"1"]}
+Jkwave 44s ok    the game carries on {"was":280,"f":541,"st":"off","toast":"","asks":1}
+Jkwave 46s       B {"on":true,"st":"off","asks":2,"toast":""}
+Jkwave 49s ok    out of VR {"ready":true,"note":"🎤 Tap here if you'd like to talk to Nan","asks":2,"where":["in VR","in VR"],"st":"off","line":0,"mic":0}
+Jkwave 50s ok    ENTER VR again {"vr":{"ok":true,"asked":2,"waits":0,"inn":2},"cls":"playing ready in-vr"}
+Jkwave 57s ok    title page, next visit {"asks":0,"note":"🎤 Tap here if you'd like to talk to Nan","ls":[null,"1"]}
+Jkwave 57s ok    PLAY IN VR, next visit {"ok":true,"asked":1,"waits":0,"inn":1}
+Jkwave 57s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
