@@ -3,3 +3,22 @@ FC9 50s --- a splash beside pearl goes 1
 FC9 50s     0.49 pearl OUT LOUD 1.7 : Ha! Is that bloody all you've got?
 FC9 57s --- a splash beside pearl goes 2
 FC9 57s     0.40 pearl OUT LOUD 1.8 : Son of a BITCH, that's fresh!
+FC9 69s     0.00 hettie bubble : Wheeeee! I mean, STOP IT!
+FC9 69s --- knocked hettie over, in front of ivy true goes 1
+FC9 69s     0.04 ivy OUT LOUD 3.9 : Hello, darling! Merry Christmas! Are you eating enough?
+FC9 70s     1.31 hettie OUT LOUD 1.5 : Flung about like a bloody cushion!
+FC9 72s     3.21 ivy OUT LOUD 1.7 : Leave them be, you rotten git!
+FC9 77s     8.23 ivy OUT LOUD 2.9 : I've wrapped everything. Even the bin.
+FC9 82s     0.00 hettie bubble : I can see my house from here!
+FC9 82s --- knocked hettie over, in front of ivy true goes 2
+FC9 83s     1.41 hettie OUT LOUD 1.8 : You AGAIN? Oh, sod off!
+FC9 85s     3.63 ivy OUT LOUD 1.7 : Leave them be, you rotten git!
+FC9 86s     4.54 hettie OUT LOUD 1.2 : I'm writing that down, you git!
+FC9 92s     9.96 ivy OUT LOUD 5.2 : Forty-one years a nurse. Nothing surprises me. Your driving comes close.
+FC9 95s     0.00 hettie bubble : I can see my house from here!
+FC9 95s --- knocked hettie over, in front of ivy true goes 3
+FC9 96s     1.40 hettie OUT LOUD 1.8 : Three times! You absolute arse!
+FC9 98s     3.59 ivy OUT LOUD 1.7 : Leave them be, you rotten git!
+FC9 102s     7.07 hettie OUT LOUD 1.7 : I've written that down. I've got a little book.
+FC9 105s     10.60 ivy OUT LOUD 3.4 : You look after that nan of yours. And bring back my big dish.
+FC9 108s no errors
