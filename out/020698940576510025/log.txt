@@ -3,3 +3,31 @@ fd 37s pointing: good true to 2.6 0.0 11.8 from 14.0 0.0 12.0
 fd 50s there 2.6 0.0 11.8 off by 0.00 turned 0.000
 fd 60s row 2 at 7.9 11.7
 fd 61s row 0 at 2.4 11.5
+fd 63s at a roof 24 m: to -10.5 2.9 16.3
+fd 67s on it 2.9 top 2.9 true
+fd 70s ms worst 23.2 over 12 10
+fd 71s leap true
+fd 72s skip true moved 4.8 up 1.5
+fd 74s true
+fd 75s true
+fd 75s fourth (no) false high 7.9
+fd 78s down true 0.0
+fd 78s pointing at lisa sees lisa
+fd 83s me 7.6,-0.8 to 5.7 -2.5 | them 5.7,-2.5 to 7.6 -0.8
+fd 90s back to normal true true idle
+fd 90s goose: dips true
+fd 91s   out 0.00 got  held false
+fd 100s   hat gone true
+fd 100s flags: dips true
+fd 101s   out 1.00 got flags held false
+fd 109s   hat gone true
+fd 109s tape: dips true
+fd 110s   out 1.00 got tape held false
+fd 114s   hat gone true
+fd 115s dinner: dips true
+fd 115s   out 1.00 got dinner held false
+fd 119s   hat gone true
+fd 119s ms worst 25.2 over 12 27
+fd 119s tap true
+fd 123s off: left in the scene 0 pace 1
+fd 123s no errors
