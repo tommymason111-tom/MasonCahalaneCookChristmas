@@ -9,3 +9,5 @@ a17.3 98s h next draws 240 triangles 719644 mid 240,719644 {"walls":630,"near":4
 a17.3 98s v next draws 133 triangles 331633 
 a17.3 109s h pebble draws 302 triangles 1047770 mid 302,1047778 {"walls":630,"near":48,"from":36,"asked":168,"hid":21,"ready":true}
 a17.3 109s v pebble draws 243 triangles 762306 
+a17.3 124s h over draws 280 triangles 1184901 mid 280,1184905 {"walls":630,"near":48,"from":36,"asked":151,"hid":17,"ready":true}
+a17.3 124s v over draws 161 triangles 570001 
