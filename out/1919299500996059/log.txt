@@ -3,3 +3,5 @@ ovD 26s    DROPPED DOWN flat: 0.141 thick, sticks out 0.51 m
 ovD 26s    tapped again from above: true
 ovD 26s    shut again, back where it was
 ovD 26s    by hand to 0.25 0.5 0.9: 0.32 0.57 0.97
+ovD 44s errors 0 
+ovD 44s PROBLEMS 1 warning sharper: strips could not be checked
