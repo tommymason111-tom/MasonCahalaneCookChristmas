@@ -30,6 +30,7 @@ export default class SunHero {
   ate(def) { if (/pie|tea|coffee|chocolate|soup|gravy|pudding|roast|turkey|mulled|pizza/i.test(def.name || def.id || '')) { this.add(0.3); this.S.snd.bloom(); this.H.say('topup'); } }
 
   press(h, k) { if (this.F.air) return true; if (!this.flat && this.X.press(h, k)) return true; if (k === 'grip') return h.out > 0.4 && h.dir.y > -0.5 && !this.handy(h); return !this.handy(h); }
+  jump() { return !this.flat && this.F.bound(12); }
   landed(hard) { this.F.land(hard); if (hard > 8 && !this.flat) this.X.stamp(Math.min(2, hard / 9)); }
   handy(h) { const a = h.raw && h.raw.aim; return !!(a && a.near); }
   release(h, k) { this.X.release(h, k); if (k === 'trigger') this.let(h); }

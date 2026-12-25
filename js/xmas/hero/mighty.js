@@ -25,6 +25,7 @@ export default class Flyer {
   button(id, down) { if (id === 'fly') return this.F.button(down); if (id === 'eyes') { this.btn = down; return true; } return this.L.button(id, down) || this.K.button(id, down) || this.X.button(id, down); }
   update(dt) { this.F.update(dt); const A = this.F.on && !this.F.hover, C = this.X.up ? 'sky' : null; this.S.arms.want(A && this.F.two ? 'fist' : C, A && !C ? 'fist' : C); this.L.update(dt); if (!this.L.hand) this.X.update(dt, this.F); this.K.update(dt, this.F); this.eyes(dt); this.S.update(dt); }
 
+  jump() { return this.F.bound(23); }
   landed(hard) { this.F.land(hard); if (hard > 8) this.X.stamp(Math.min(2, hard / 9)); }
 
   // ---------------------------------------------------------------- laser eyes
