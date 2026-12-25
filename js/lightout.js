@@ -10,24 +10,24 @@ import * as THREE from 'three'; import { fetch } from './line.js'; import { OUT 
 
 // ---------------------------------------------------------------- in the shaders (put in by lightvol.js, in the middle of its own)
 // (xmU: the air's corner and one over its size; how low it starts, one over its height, its layers, how much of all this there is; how bright the air and the pictures; the near ground: where it is on the
-// picture, its middle and half its size; the far ground: where it is on the picture, its edges; which way the sun is; the sun out here, as much brighter and whiter than the one that comes in at the windows)
-export const OUT_PARS = `uniform sampler3D xmOutVol; uniform sampler2D xmOutPic; uniform vec4 xmU[ 9 ];
+// picture, its middle and half its size; the far ground: where it is on the picture, its edges; which way the sun is; the sun out here, as much brighter and whiter than the one that comes in at the windows; the mood: MOOD below)
+export const OUT_PARS = `uniform sampler3D xmOutVol; uniform sampler2D xmOutPic; uniform vec4 xmU[ 10 ];
 #define xmE xmU[ 1 ]
 vec3 xmAir( const in vec3 q, const in float way ) { return texture( xmOutVol, vec3( q.xy, ( way + clamp( q.z, 0.5 / xmE.z, 1.0 - 0.5 / xmE.z ) ) / 6.0 ) ).rgb; }
 // (what's seen in a wet road: the sky, paler low down, the houses over the way along the bottom of it, and the sun)
 vec3 xmSkyIn( const in vec3 r ) { return mix( vec3( 0.46, 0.46, 0.45 ), vec3( 0.15, 0.18, 0.23 ), smoothstep( 0.08, 0.75, r.y ) ) * mix( 0.35, 1.0, smoothstep( 0.04, 0.24, r.y ) ) + vec3( 1.5, 1.2, 0.85 ) * pow( saturate( dot( r, xmU[ 7 ].xyz ) ), 40.0 ); }
 `;
 export const OUT_AIR = `    if ( xmE.w > 0.0 && ( xmOut || ! xmFlat ) ) { o = xmE.w * ( 1.0 - min( 1.0, s.a * 2.02 ) ); if ( o > 0.004 ) { vec3 e = vec3( ( xmW.xz + xmF.xz * 0.25 - xmU[ 0 ].xy ) * xmU[ 0 ].zw, sqrt( clamp( ( xmW.y + xmF.y * 0.1 - xmE.x ) * xmE.y, 0.0, 1.0 ) ) );
-        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= o * xmU[ 2 ].x / ( w.x + w.y + w.z );
+        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / ( w.x + w.y + w.z ) );
         xmTint = mix( vec3( 1.0 ), xmU[ 8 ].xyz, o ); material.diffuseColor = mix( vec3( dot( material.diffuseColor, vec3( 0.27, 0.60, 0.13 ) ) ), material.diffuseColor, 1.0 - 0.24 * o ); } }`;
 export const OUT_FLAT = `    if ( xmOut ) { bool ground = vXmLm.x < - 1.5; vec2 u = abs( vXmLm ), g = clamp( xmW.xz, xmU[ 6 ].xy, xmU[ 6 ].zw ); if ( ground ) u = all( lessThan( abs( g - xmU[ 4 ].xy ), xmU[ 4 ].zw ) ) ? xmU[ 3 ].xy + g * xmU[ 3 ].zw : xmU[ 5 ].xy + g * xmU[ 5 ].zw;
-      vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, vec3( - 0.40, 0.45, - 0.44 ) ), 0.35, 1.9 ) );
+      vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * xmU[ 9 ].xyz * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, vec3( - 0.40, 0.45, - 0.44 ) ), 0.35, 1.9 ) );
       // (where the sun gets to: only there's anybody's shadow worked out as you play)
       xmSun = 0.0; xmPeople = ground ? dot( p, vec3( 1.0 ) ) > 1.06 * dot( xmO, vec3( 1.0 ) ) : vXmLm.x > 0.0; xmDim = mix( p, min( p, xmO ), o ) * xmE.w; s = vec4( p, 1.0 ); xmK = xmE.w;
-      if ( ground && c.a < 0.98 ) { float q = 1.0 - c.a; vec3 V = xmT * geometryViewDir, n = normalize( mix( xmN, xmF, 0.35 + 0.6 * smoothstep( 0.5, 0.95, q ) ) ); xmShine = xmSkyIn( reflect( - V, n ) ) * ( ( 0.02 + 0.98 * pow( 1.0 - saturate( dot( V, n ) ), 5.0 ) ) * q * xmE.w ); } }`;
+      if ( ground && c.a < 0.98 ) { float q = 1.0 - c.a; vec3 V = xmT * geometryViewDir, n = normalize( mix( xmN, xmF, 0.35 + 0.6 * smoothstep( 0.5, 0.95, q ) ) ); xmShine = xmSkyIn( reflect( - V, n ) ) * xmU[ 9 ].xyz * ( ( 0.02 + 0.98 * pow( 1.0 - saturate( dot( V, n ) ), 5.0 ) ) * q * xmE.w ); } }`;
 
 // ---------------------------------------------------------------- the files
-const Z = { S: null, F: null, pic: null, vol: null, U: new Float32Array(36), want: 0, fade: 0, j: null, times: {} }, PIC = 13, VOL = 12, open = (b) => createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+const Z = { S: null, F: null, pic: null, vol: null, U: new Float32Array(40).fill(1, 36), want: 0, fade: 0, j: null, times: {} }, PIC = 13, VOL = 12, open = (b) => createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 async function file(place, size) { const buf = await (await fetch(`./assets/light/${place}_out.${size}.lit?v=${OUT[place][size]}`)).arrayBuffer(), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 export function start(place) { if (!OUT[place] || (Z.F && Z.F.place === place)) return; const f = Z.F = { place }; f.in = file(place, 'lo').then(d => (f.done = true, d)); f.in.catch(e => { console.warn('light out of doors', e); if (Z.F === f) Z.F = null; }); }
 export const here = () => !!(Z.F && Z.F.done);
@@ -74,8 +74,10 @@ export async function use(S, scene, { step = null, fade = 0 } = {}) { const f = 
   const lay = (q) => { const sx = q[6] / j.w / (q[2] - q[0]), sz = q[7] / j.h / (q[3] - q[1]); return [q[4] / j.w - q[0] * sx, q[5] / j.h - q[1] * sz, sx, sz]; }, m = 0.06, sun = Z.sun || [-0.6179, 0.3986, -0.6777];
   Z.U.set([a[0], a[2], 1 / (a[1] - a[0]), 1 / (a[3] - a[2]), a[4], 1 / a[5], j.air.n[1], 0, j.air.k, j.k, 1.0, 0, ...lay(n), (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, (n[2] - n[0]) / 2 - m, (n[3] - n[1]) / 2 - m, ...lay(r), r[0] + 0.2, r[1] + 0.2, r[2] - 0.2, r[3] - 0.2, ...sun, 0, ...(j.sun || [1, 1, 1]), 0]);
   Z.want = 1; Z.fade = fade; Z.U[7] = fade ? 0 : 1; S.changed(); Z.times = { use: Math.round(performance.now() - T0), flat: on }; if (Z.wait) { const w = Z.wait; Z.wait = null; w(); } return true; }
-export function tick(dt) { if (!Z.j || Z.U[7] === Z.want) return; Z.U[7] = Z.fade ? Math.min(Z.want, Z.U[7] + dt / Z.fade) : Z.want; Z.S.changed(); }
+// the colour all of it's multiplied by: white, but for the time in the dream when the light goes funny (show_dusk.js; tewkes.js hands it on)
+export const MOOD = new THREE.Color(1, 1, 1);
+export function tick(dt) { if (!Z.j) return; const f = Math.fround, U = Z.U, c = MOOD; if (U[36] !== f(c.r) || U[37] !== f(c.g) || U[38] !== f(c.b)) { U[36] = c.r; U[37] = c.g; U[38] = c.b; Z.S.changed(); } if (Z.U[7] === Z.want) return; Z.U[7] = Z.fade ? Math.min(Z.want, Z.U[7] + dt / Z.fade) : Z.want; Z.S.changed(); }
 // the full-size pictures take the small ones' place
 export async function sharpen(renderer, { after = null, pace = null } = {}) { const f = Z.F; if (!f || PHONE) return; if (after) await after; if (!Z.j) await new Promise(r => { Z.wait = r; }); if (Z.F !== f) return; let d; try { d = await file(f.place, 'hi'); } catch (e) { console.warn('light out of doors, full size', e); return; } const t = Z.F === f && await pictures(d, pace, () => Z.F === f); if (!t) return; const old = Z.pic; Z.pic = t; onto(Z.S.gl.TEXTURE_2D, PIC, t); Z.S.gl.deleteTexture(old); Z.full = true; }
-export function forget() { if (Z.S && Z.j) { const { gl } = Z.S; const a = Z.pic, b = Z.vol; [Z.pic, Z.vol] = Z.none; onto(gl.TEXTURE_2D, PIC, Z.pic); onto(gl.TEXTURE_3D, VOL, Z.vol); gl.deleteTexture(a); gl.deleteTexture(b); } Z.j = Z.F = Z.wait = null; Z.full = false; Z.want = Z.U[7] = 0; if (Z.S && Z.S.r) Z.S.changed(); }
+export function forget() { if (Z.S && Z.j) { const { gl } = Z.S; const a = Z.pic, b = Z.vol; [Z.pic, Z.vol] = Z.none; onto(gl.TEXTURE_2D, PIC, Z.pic); onto(gl.TEXTURE_3D, VOL, Z.vol); gl.deleteTexture(a); gl.deleteTexture(b); } MOOD.setRGB(1, 1, 1, THREE.LinearSRGBColorSpace); Z.U.fill(1, 36); Z.j = Z.F = Z.wait = null; Z.full = false; Z.want = Z.U[7] = 0; if (Z.S && Z.S.r) Z.S.changed(); }
 export const now = () => Z, amount = () => (Z.j ? Z.U[7] : 0);

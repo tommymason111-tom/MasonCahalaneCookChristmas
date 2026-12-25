@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import { Kit, brickTex, windyMerge, windyFlush } from './kit.js';
-import * as skypic from '../skypic.js';
+import * as skypic from '../skypic.js'; import { MOOD } from '../lightout.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
 import { mould } from './frame.js';
 import { photoSlot } from '../portraits.js';
@@ -291,7 +291,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     o.castShadow = !inside && !away && !m.transparent && !(m.isMeshBasicMaterial && !m.map); });
   ground.castShadow = false; ground.receiveShadow = true;
   scene.fog = new THREE.Fog(skypic.HAZE, 30, 75);
-  room.skyRefs = { sky, clouds: sky }; room.sharpen = (r, o) => skypic.sharpen(r, o);
+  room.skyRefs = { sky, clouds: sky, light: MOOD }; room.sharpen = (r, o) => skypic.sharpen(r, o);
   await step();
   room.indoors = (x, z) => RECTS.some(([, x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1) || G.indoors(x, z);
   // SIGNS BY DISTANCE: a small sign is only drawn within the distance it could be read from (about 28 times the size of its

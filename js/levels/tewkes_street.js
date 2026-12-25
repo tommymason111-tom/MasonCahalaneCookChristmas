@@ -36,13 +36,15 @@ export async function buildStreet(C, H) {
 
   await step();
   // ======================================================== THE ROAD, THE PAVEMENTS, THE KERBS
-  polyFloor([[[-90, ZPAVE], [90, ZPAVE], [90, ZROAD], [-90, ZROAD]], [[-90, ZROAD2], [90, ZROAD2], [90, ZPAVE2], [-90, ZPAVE2]], [[-49.5, -40], [-47.5, -40], [-47.5, ZPAVE], [-49.5, ZPAVE]], [[-41.5, -40], [-39.5, -40], [-39.5, ZPAVE], [-41.5, ZPAVE]],
+  // (the pavement stops under the kerbstones: right up to their face, it showed as a pale line along their foot)
+  const stones = surf('kerb', [0.9, 0.3], () => null), UNDER = stones ? 0.05 : 0;
+  polyFloor([[[-90, ZPAVE], [90, ZPAVE], [90, ZROAD - UNDER], [-90, ZROAD - UNDER]], [[-90, ZROAD2 + UNDER], [90, ZROAD2 + UNDER], [90, ZPAVE2], [-90, ZPAVE2]], [[-49.5, -40], [-47.5, -40], [-47.5, ZPAVE], [-49.5, ZPAVE]], [[-41.5, -40], [-39.5, -40], [-39.5, ZPAVE], [-41.5, ZPAVE]],
     [[44.5, ZPAVE2], [46.5, ZPAVE2], [46.5, 60], [44.5, 60]], [[52.5, ZPAVE2], [54.5, ZPAVE2], [54.5, 60], [52.5, 60]]], surf('drive', 2.2, TX.driveTex), 0.003, 2.2); await step();
   polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], surf('road', 2, () => surf('tarmac', 2, TX.tarmacTex, '#3f4043'), '#3f4043'), 0.0025, 2.0);
   // kerbs (dropped at the drives), the gullies, a give-way at each junction
   const drops = [[0.2, 5.4], [-14.0, -11.0], [12.0, 15.0], [-30.0, -27.2], [28.0, 30.8]];
   await step();
-  const stones = surf('kerb', [0.9, 0.3], () => null); if (stones) C.scene.add(kerbs(stones, drops)); else for (const [z, s] of [[ZROAD, 1], [ZROAD2, -1]]) { let a = -90; const cuts = s > 0 ? [[-47.5, -41.5], ...drops].sort((p, q) => p[0] - q[0]) : [[46.5, 52.5]];
+  if (stones) C.scene.add(kerbs(stones, drops)); else for (const [z, s] of [[ZROAD, 1], [ZROAD2, -1]]) { let a = -90; const cuts = s > 0 ? [[-47.5, -41.5], ...drops].sort((p, q) => p[0] - q[0]) : [[46.5, 52.5]];
     for (const [c0, c1] of cuts) { if (c0 > a) k.box(c0 - a, 0.12, 0.15, (a + c0) / 2, 0.06, z - s * 0.075, KERB); if (s > 0 && c1 - c0 < 5) k.box(c1 - c0, 0.04, 0.15, (c0 + c1) / 2, 0.02, z - s * 0.075, KERB); a = c1; } k.box(90 - a, 0.12, 0.15, (a + 90) / 2, 0.06, z - s * 0.075, KERB); }
   for (const x of [-20, 6, 30]) if (!stand(k, 'out-gully', x, 0.002, ZROAD + 0.25, 0, { out: true })) k.box(0.5, 0.01, 0.3, x, 0.005, ZROAD + 0.25, 0x222222);
   for (const [x, z, ry] of [[-44.5, ZROAD - 0.3, 0], [49.5, ZROAD2 + 0.3, 0]]) for (let i = 0; i < 6; i++) k.box(0.5, 0.006, 0.1, x - 2.5 + i, 0.006, z, 0xe8e8e0);
