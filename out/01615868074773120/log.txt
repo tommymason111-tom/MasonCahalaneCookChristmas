@@ -1,0 +1,11 @@
+z_wu 64s 213 cars in the park, 14 tried; of 60 drawn round about, not on the list 0; seats within 3 m of one 0
+z_wu 64s   pc-car-3 at 21.7,20.5 (18 m): offered 9 of 9; broken into from the front in 1.4 s, 8 goes; then the button gets you in true, driving it true
+z_wu 64s   pc-car-2 at 21.8,36.4 (30 m): offered 6 of 6; broken into from the front in 0.8 s, 7 goes; then the button gets you in true, driving it true
+z_wu 64s   pc-car-4 at 38.5,0.8 (34 m): offered 9 of 9; broken into from the back in 0.9 s, 6 goes; then the button gets you in true, driving it true
+z_wu 64s   pc-car-2 at -31.6,16.8 (38 m): offered 5 of 5
+z_wu 64s   pc-car-2 at 48.6,20.0 (44 m): offered 6 of 6
+z_wu 64s   pc-car-2 at -31.8,37.2 (46 m): offered 7 of 7
+z_wu 64s   pc-car-2 at 24.8,-32.1 (47 m): offered 9 of 9
+z_wu 64s   pc-car-4 at 48.5,35.9 (49 m): offered 8 of 8
+z_wu 64s walked up 116 times, offered 116 (slowest 0.03 s, over half a second 0); cars never 0; broken into 3 of 3; side 72/72, front 22/22, back 22/22
+z_wu 64s PROBLEMS 1 warning sharper: strips could not be checked
