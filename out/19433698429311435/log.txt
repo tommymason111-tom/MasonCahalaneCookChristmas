@@ -1,0 +1,9 @@
+a5.1 14s in {"little":[true,0,97,["M82 next door's inflatable snowman, wobbling: no garden next door"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a5.1 26s v road draws 367 triangles 961446 
+a5.1 28s v along draws 332 triangles 1030600 
+a5.1 32s v kerb draws 307 triangles 911221 
+a5.1 34s v drive draws 306 triangles 815715 
+a5.1 37s v deck draws 262 triangles 890391 
+a5.1 40s v boards draws 216 triangles 680816 
+a5.1 40s memory {"geometries":492,"textures":363}
+a5.1 40s PROBLEMS 1 warning sharper: strips could not be checked
