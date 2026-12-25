@@ -39,7 +39,7 @@ while True:
         if go:
             k = free[0]; R = f'{W}/root{k}'; os.makedirs(R, exist_ok=True); ix = dict(os.environ, GIT_INDEX_FILE=f'{W}/ix.{k}', GIT_WORK_TREE=R, GIT_DIR=git('rev-parse', '--absolute-git-dir')); subprocess.check_call(['git', 'read-tree', '--reset', '-u', f'{tip}:jobs/{i}/root'], cwd=R, env=ix); subprocess.check_call(['git', 'clean', '-fdxq'], cwd=R, env=ix)
             d = f'{O}/out/{i}'; os.makedirs(d, exist_ok=True); mark = time.time(); o0 = oom(); log = open(d + '/log.txt', 'wb'); sc = j['script']; sc = f'{S}/{sc}'
-            p = subprocess.Popen(['timeout', str(j.get('TO', 330)), 'node', 'run.cjs', sc, *j['args']], cwd=S + '/vrwork', stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, NODE_PATH=GR, WORK=S + '/vrwork', ROOT=R, NOTRACK='1', NODRAW='1', **j.get('env', {}))); run[k] = dict(id=i, p=p, t=mark, d=d, heavy=heavy, oom=o0); laststart = time.time(); say('started', i, sc.split('/')[-1], *j['args'][:2])
+            p = subprocess.Popen(['timeout', str(j.get('TO', 330)), 'node', 'run.cjs', sc, *j['args']], cwd=S + '/vrwork', stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, NODE_PATH=GR, WORK=S + '/vrwork', ROOT=R, NOTRACK='1', NODRAW='1', **j.get('env', {}))); run[k] = dict(id=i, lab=(j['args'] or [''])[0], p=p, t=mark, d=d, heavy=heavy, oom=o0); laststart = time.time(); say('started', i, sc.split('/')[-1], *j['args'][:2])
         for k in list(run):
             q = run[k]; c = q['p'].poll()
             if c is None: continue
@@ -53,11 +53,11 @@ while True:
                     try:
                         if f.endswith(('.jpg', '.png', '.txt', '.json', '.log', '.bin', '.csv')) and os.path.getmtime(p) >= q['t'] and os.path.getsize(p) < 12e6: files.append(p)
                     except OSError: pass
-            kit = set(git('ls-files', e={'GIT_INDEX_FILE': W + '/ix.kit'}).split('\n')); files = [f for f in files if os.path.relpath(f, S) not in kit]
+            kit = set(git('ls-files', e={'GIT_INDEX_FILE': W + '/ix.kit'}).split('\n')); mine = q['lab']; files = [f for f in files if (lambda r: r not in kit and not (r.startswith('hm/farm/') and r.split('/')[2] != mine))(os.path.relpath(f, S))]      # (never another job's half-made files)
             with tarfile.open(q['d'] + '/files.tgz', 'w:gz') as t:
                 for f in sorted(files, key=os.path.getsize):
                     size += os.path.getsize(f)
-                    if size > 40e6: break
+                    if size > 88e6: break
                     t.add(f, os.path.relpath(f, S))
             open(q['d'] + '/code', 'w').write(str(c)); done.add(q['id']); del run[k]; pend.append(q['id']); say('finished', q['id'], 'code', c, int(time.time() - q['t']), 's', len(files), 'files')
         if pend: send(); pend = []
