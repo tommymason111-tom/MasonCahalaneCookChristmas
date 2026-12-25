@@ -1,0 +1,10 @@
+rdb2_s 5s the list shaders.1d319693ce.bin
+rdb2_s 5s title page up at 4.4 s: made 85 (on the title page 85), left 389, three.js asked 18, there 16
+rdb2_s 9s VR pressed at 8.5 s: made 167 (on the title page 167), left 307, three.js asked 19, there 17
+rdb2_s 9s in the hallway at 8.8 s: made 170 (on the title page 168), left 304, three.js asked 19, there 17
+rdb2_s 12s last card picked at 12.1 s: made 183 (on the title page 168), left 291, three.js asked 88, there 81
+rdb2_s 21s THROUGH THE DOOR at 21.1 s: made 184 (on the title page 168), left 284, three.js asked 167, there 145
+rdb2_s 21s from the last card to the door 9.0 s; made in the hallway 14
+rdb2_s 41s 20 s in at 41.2 s: made 266 (on the title page 168), left 184, three.js asked 192, there 160
+rdb2_s 41s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
