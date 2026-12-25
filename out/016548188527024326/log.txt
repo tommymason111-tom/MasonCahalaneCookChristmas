@@ -1,0 +1,2 @@
+n_shoot 20s ready true cops true in 10329 ms
+n_shoot 24s {"road":242,"phase":"on","guns":true}
