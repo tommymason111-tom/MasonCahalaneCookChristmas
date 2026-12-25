@@ -34,6 +34,8 @@ export class Tunes {
     while (this.i < this.N.length && this.t < now + 0.2) { const [m, d] = this.N[this.i++], t = Math.max(now, this.t); if (m) for (let k = 1; k < 3; k++) { const s = c.createOscillator(), g = c.createGain(); s.type = k < 2 ? 'triangle' : 'sine'; s.frequency.value = 440 * Math.pow(2, (m - 69) / 12) * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k < 2 ? 1 : 0.3, t + 0.008); g.gain.setTargetAtTime(0, t + d * 0.7, 0.05); s.connect(g).connect(this.o); s.start(t); s.stop(t + d + 0.35); } this.t += d; } }
   hush() { const o = this.o; if (!o) return; this.o = null; o.gain.setTargetAtTime(0, o.context.currentTime, 0.03); setTimeout(() => o.disconnect(), 400); }
 }
+// somebody's face for F, read and unpacked off to one side (drawing one that's still packed holds everything up while it's undone). There's nothing to draw till it's here, and it's forgotten if it isn't wanted by then
+export function pic(F, id) { if (F[id]) return; const w = F[id] = {}; fetch(`./assets/faces/${id}.png`).then(r => r.blob()).then(b => createImageBitmap(b)).then(b => { if (F[id] === w) F[id] = b; }, () => {}); }
 // the noises in a programme, between a seconds into it and b: from the set, quietly
 export function cues(s, a, b, at, k = 1) { if (s.snd) for (const [t, n, v] of s.snd) if (t > a && t <= b) sfx(n, at, v * k); }
 // (and is there a song that starts in there?)
