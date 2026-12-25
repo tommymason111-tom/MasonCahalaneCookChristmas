@@ -1,0 +1,5 @@
+PWtewkes_roam 31s visit 1: picked to in 15.4 s; pictures looked at 154; [ms in | in the house | all of them ready to draw | still to come | why not]
+PWtewkes_roam 31s    0 ms: 8|8|0|
+PWtewkes_roam 31s    how far from you (m): lisa 4.5, joan 3.7, charli 9.6, karen 6.5, paul 17.5, michael 3.2, sophie 4.1, jimmy 18.4
+PWtewkes_roam 32s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
