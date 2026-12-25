@@ -1,0 +1,14 @@
+pl_a4_t_20_menu 40s RESULT v1 tewkes 20 Mbps menu 1500: title 639 pressed 6695 ready 15262 (8567 after) in 18942 (12247 after) all 19174 | MB down by ready 32.8 by in 42.5 files 257 total 88.2 | busy 4549 worst 1550 after ready worst 136
+pl_a4_t_20_menu 40s  marks menu-done 5244 | models-in 5246 | go 6688 | level 9913 | atlas 11601 | spawns 12161 | photos 12289 | warmup 12536 | warm-tex 13111 | warm-refl 14021 | warm-geo 14023 | warm-frame 15025 | waiting 15148 | chosen 15150 | ready 15152 | family 15227 | in-lisa 15229 | in-joan 15910 | in-tommy 16369 | in-karen 16758 | in-paul 17095 | in-michael 17441 | in-sophie 17886 | in-jimmy 18303 | photos-late 18933
+pl_a4_t_20_menu 40s  while choosing: busy 155 stops [[5274,100]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a4_t_20_menu 40s  long 370+196 9843+1550 11393+152 11601+436 12293+348 13111+535 14007+258 14266+246
+pl_a4_t_20_menu 40s  gpu {"shaders":141,"texs":263,"geos":463,"heap":248,"peak":0,"now":0}
+pl_a4_t_20_menu 40s  asked for before ready: things 6: 11.5; family 12: 8.5; ready 7: 7.4; js 211: 2.4; surfaces 2: 2.3; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a4_t_20_menu 52s RESULT v2 tewkes 20 Mbps menu 1500: title 477 pressed 6685 ready 7167 (482 after) in 9461 (2776 after) all 9701 | MB down by ready 0.0 by in 0.0 files 3 total 6.4 | busy 1734 worst 422 after ready worst 87
+pl_a4_t_20_menu 52s  marks menu-done 660 | models-in 667 | level 1056 | atlas 3884 | spawns 4478 | photos 4540 | warmup 4896 | warm-tex 5452 | warm-refl 6290 | warm-geo 6290 | go 6681 | warm-frame 6951 | waiting 7053 | chosen 7053 | ready 7056 | family 7135 | in-lisa 7136 | in-joan 7583 | in-tommy 7882 | in-karen 8118 | in-paul 8396 | in-michael 8669 | in-sophie 8927 | in-jimmy 9170 | photos-late 9434
+pl_a4_t_20_menu 52s  while choosing: busy 1339 stops [[546,105],[1149,75],[3975,422],[4587,119],[4845,108],[6284,89],[6373,305]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a4_t_20_menu 52s  long 130+218 3975+422 6373+305
+pl_a4_t_20_menu 52s  gpu {"shaders":91,"texs":216,"geos":379,"heap":222,"peak":0,"now":0}
+pl_a4_t_20_menu 52s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_a4_t_20_menu 53s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
