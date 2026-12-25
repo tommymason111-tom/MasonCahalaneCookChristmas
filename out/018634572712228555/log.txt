@@ -1,0 +1,2 @@
+hung_sandybay_quest 22s {"before":{"geo":332,"tex":293},"wait":315,"done":true,"after":{"geo":332,"tex":295},"on":[["hung-robe",-9.065,2.37,-4.297,7471,true,"in the wardrobe",true,true]],"pic":[[1024,1024,621378],[1024,1024,621378]],"kept":[11,11],"geo":230682}
+hung_sandybay_quest 22s PROBLEMS 1 warning sharper: strips could not be checked
