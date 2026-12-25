@@ -6,5 +6,5 @@ def show(K,pre):
     for q in L: C[q[1]]+=q[0]
     print(C)
 if hasattr(m,'skins'): m.skins(r)
-else: K.sheet(W,'paint',d=(.10,.115,.078),edge=.08); K.sheet(TOP,'paint','top',d=.13,edge=.08)
+else: K.sheet(W,'paint',d=(.10,.118,.080),edge=.095); K.sheet(TOP,'paint','top',d=.135,edge=.095)
 show(K,'body'); show(m.wheel(),'wheel')
