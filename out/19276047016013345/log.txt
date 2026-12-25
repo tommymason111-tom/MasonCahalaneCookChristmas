@@ -1,0 +1,17 @@
+os0 33s OV deck draws 154 tris 695741 over 0 top 0 calls 151 1 0 0 0 0 0 0 0 0 0 0 0
+os0 38s OV front draws 324 tris 921431 over 0 top 0 calls 313 1 0 0 0 0 0 0 0 0 0 0 0
+os0 41s OV frontnear draws 331 tris 920097 over 0 top 0 calls 320 1 0 0 0 0 0 0 0 0 0 0 0
+os0 42s OV drive draws 183 tris 509211 over 0 top 0 calls 177 1 0 0 0 0 0 0 0 0 0 0 0
+os0 43s OV hedgenear draws 117 tris 309363 over 0 top 0 calls 117 1 0 0 0 0 0 0 0 0 0 0 0
+os0 45s OV lawn draws 202 tris 627904 over 0 top 0 calls 196 1 0 0 0 0 0 0 0 0 0 0 0
+os0 45s OV laurelnear draws 123 tris 318610 over 0 top 0 calls 123 1 0 0 0 0 0 0 0 0 0 0 0
+os0 46s OV corner draws 115 tris 264288 over 0 top 0 calls 115 1 0 0 0 0 0 0 0 0 0 0 0
+os0 47s OV palm draws 165 tris 469806 over 0 top 0 calls 161 1 0 0 0 0 0 0 0 0 0 0 0
+os0 50s OV green draws 363 tris 1017774 over 0 top 0 calls 352 1 0 0 0 0 0 0 0 0 0 0 0
+os0 52s OV planter draws 317 tris 802111 over 0 top 0 calls 306 1 0 0 0 0 0 0 0 0 0 0 0
+os0 53s OV road draws 114 tris 311853 over 0 top 0 calls 114 1 0 0 0 0 0 0 0 0 0 0 0
+os0 54s OV lawnfeet draws 181 tris 688373 over 0 top 0 calls 178 1 0 0 0 0 0 0 0 0 0 0 0
+os0 57s OV lounge draws 288 tris 777324 over 0 top 0 calls 277 1 0 0 0 0 0 0 0 0 0 0 0
+os0 59s OV path draws 333 tris 1025601 over 0 top 0 calls 323 1 0 0 0 0 0 0 0 0 0 0 0
+os0 60s OV posy draws 103 tris 254128 over 0 top 0 calls 103 1 0 0 0 0 0 0 0 0 0 0 0
+os0 60s PROBLEMS 1 warning sharper: strips could not be checked
