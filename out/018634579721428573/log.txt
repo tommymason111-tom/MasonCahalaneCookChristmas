@@ -1,0 +1,2 @@
+seeT 51s {"pics":["hit1","hit2"],"hits":[{"id":"pc-car-1","was":true,"top":6.6,"worst":68.9,"knocked":true,"g":0,"shown":false,"meshes":[2,3],"names":["things","things: glass","Group","things",""],"moved":2.06},{"id":"pc-car-4","was":true,"top":6.6,"worst":6.6,"knocked":true,"g":0,"shown":false,"meshes":[2,3],"names":["things","things: glass","Group","things",""],"moved":4.98}],"walk":{"house":0,"draws":11},"kids":[300,436],"gone":{"left":0,"seein":"street","paint":true}}
+seeT 51s no errors
