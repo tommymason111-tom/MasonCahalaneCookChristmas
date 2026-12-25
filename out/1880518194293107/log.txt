@@ -1,1 +1,9 @@
 sb0quest 37s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+sb0quest 51s mid draws 157 triangles 549677
+sb0quest 53s near draws 150 triangles 507424
+sb0quest 56s far draws 175 triangles 559929
+sb0quest 57s low draws 154 triangles 538966
+sb0quest 59s close draws 145 triangles 480481
+sb0quest 62s whole draws 155 triangles 540745
+sb0quest 62s memory {"geometries":480,"textures":336}
+sb0quest 62s PROBLEMS 2 warning sharper: strips could not be checked
