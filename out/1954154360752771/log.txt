@@ -1,0 +1,8 @@
+cl 75s road perdot 4.758 small 234 ms 371 draws 984147 triangles; without the shadow picture 371 984147
+cl 91s along perdot 5.016 small 232 ms 341 draws 1074922 triangles; without the shadow picture 341 1074922
+cl 107s kerb perdot 7.479 small 204 ms 286 draws 887938 triangles; without the shadow picture 286 887938
+cl 120s drive perdot 4.794 small 167 ms 277 draws 727827 triangles; without the shadow picture 277 727827
+cl 135s deck perdot 5.417 small 198 ms 278 draws 912556 triangles; without the shadow picture 278 912556
+cl 150s back perdot 5.812 small 219 ms 354 draws 1078268 triangles; without the shadow picture 354 1078268
+cl 165s wall perdot 5.541 small 186 ms 289 draws 960798 triangles; without the shadow picture 289 960798
+cl 176s next perdot 4.561 small 112 ms 131 draws 332117 triangles; without the shadow picture 131 332117
