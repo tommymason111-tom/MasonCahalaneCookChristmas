@@ -1,0 +1,10 @@
+const T = XM.THREE, R = {}, D = XM.details.D, run = (n) => { for (let i = 0; i < n; i++) XM.sim(1 / 30); }, V = () => new T.Vector3();
+R.skipped = (D.skipped || []).filter(x => /M43|M7[1-6]|R18|M28|M12/.test(JSON.stringify(x))).slice(0, 8);
+const by = (n) => { const l = []; XM.scene.traverse(o => { if (o.name === n) l.push(o); }); return l; }, tri = (o) => (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+R.signs = by('signs').map(o => o.material.map.id + (o.parent === XM.scene ? ' ' : ' door ') + tri(o)).join(', '); R.sheets = [...new Set(by('signs').map(o => o.material.map.id + ':' + o.material.map.image.width + 'x' + o.material.map.image.height))];
+const birds = () => { const b = by('birds')[0]; if (!b) return null; let v = 0; for (let i = 0; i < b.instanceCount; i++) if (b.getVisibleAt(i)) v++; return b.instanceCount + ' of which there ' + v; }; R.birds = birds();
+const grp = []; XM.scene.traverse(o => { const k = o.children.slice(0, 3); if (o.children.length >= 3 && o.children.length <= 4 && k.every(c => c.children.length === 2 && c.children.every(q => q.children.length === 1 && q.children[0].children.length))) grp.push(o); }); R.cards = grp.length;
+if (grp[0]) { const g = grp[0], st = () => g.children.map(c => c.visible ? 1 : 0).join('') + ' ' + g.children[1].children[1].rotation.y.toFixed(2), P = g.children[1].getWorldPosition(V()).add(new T.Vector3(0, 0.07, 0)); R.at = P.toArray().map(v => +v.toFixed(2)); W.go(P.x, P.z - 0.8, P.x, P.z); run(4); R.shut = st();
+  const e = D.taps.list.filter(q => q.r === 0.06).map(q => [q, (typeof q.pos === 'function' ? q.pos(V()) : q.pos).distanceTo(P)]).sort((a, b) => a[1] - b[1])[0]; R.tap = e && +e[1].toFixed(3); e[0].onTap(); run(2); R.justOpen = st(); run(45); R.open = st(); e[0].onTap(); run(90); R.shutAgain = st(); if (OPEN) { e[0].onTap(); run(45); R.end = st(); } }
+if (OPEN) for (const d of XM.room.doors) if (/^the (fridge|freezer)'s door$/.test(d.name || '')) { d.open ? d.open() : d.toggle(); run(60); (R.doors = R.doors || []).push(d.name + ' open ' + d.isOpen); }
+return R;
