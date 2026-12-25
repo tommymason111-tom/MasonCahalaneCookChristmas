@@ -1,0 +1,9 @@
+h3quest 19s full 36
+h3quest 19s {"most":"11 samplers "}
+h3quest 19s in
+h3quest 26s street 6337 draws 142 triangles 237394
+h3quest 27s streetw 1248 draws 140 triangles 222626
+h3quest 34s front 6787 draws 352 triangles 1002299
+h3quest 35s fronte 1613 draws 356 triangles 1015171
+h3quest 37s spruce 2140 draws 288 triangles 833374
+h3quest 37s PROBLEMS 1 warning sharper: strips could not be checked
