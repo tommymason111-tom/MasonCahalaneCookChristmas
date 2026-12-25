@@ -1,0 +1,16 @@
+JdvT 65s made yes
+JdvT 65s stood {"d":"0.91","eye":"2.25"}
+JdvT 76s grab {"d":"0.06","held":true}
+JdvT 79s on {"st":"off","ok":true,"worn":true,"dark":0,"near":0.15277777777777782}
+JdvT 80s in {"ok":true,"calls":12,"tri":30626,"eye":[4.65,2.25,1.05],"was":[4.65,2.25,1.05],"yaw":-2.45,"was2":-2.45,"hands":[true,true]}
+JdvT 83s throw {"held":true,"v":[-6.6,-0.9,0.5],"st":"fly","fed":1,"score":400}
+JdvT 86s person {"held":true,"st":"fly","st2":"fly","st3":"potter"}
+JdvT 86s walk {"half":1.76,"turned":0.52}
+JdvT 87s menu {"still":true,"hot":2,"shut":false,"rows":["CARRY ON","TAKE THE HEADSET OFF","START AGAIN"]}
+JdvT 119s two {"ok":false,"level":1,"calls":12,"tri":30766}
+JdvT 151s three {"ok":false,"level":1,"calls":12,"tri":30766}
+JdvT 155s up {"out":["1 0.82,2.25,0.04","1 0.82,2.25,0.04","1 0.82,2.25,0.04"],"at1":[0.82,2.25,0.04],"at2":[0.82,2.25,0.04],"home":false,"moved":[0,0,0,0],"worn":false,"ui":false,"hands":["false/true","false/true"],"geo":33,"tex":21,"spin":false}
+JdvT 163s clear {"ok":true,"inside":false,"state":"off","dark":0,"worn":true,"moved":[0,0],"lost":0,"people":[]}
+JdvT 163s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
