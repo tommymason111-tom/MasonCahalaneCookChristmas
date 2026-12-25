@@ -1,2 +1,0 @@
-wt1 91s FAILED page.waitForFunction: Timeout 90000ms exceeded.
-wt1 91s PROBLEMS 2 warning sharper: strips could not be checked
