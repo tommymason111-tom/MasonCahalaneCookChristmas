@@ -175,7 +175,6 @@ if (SMALL_DEVICE) {
 // THE TEST READOUT (readout.js): only fetched if it's asked for (?stats=1, or developer mode's STATS)
 async function readout(on) { if (!on === !APP.meter) return APP.meter; if (!on) { APP.meter.stop(); APP.meter = null; return null; } const m = await import('./readout.js'); return APP.meter || (APP.meter = m.startReadout(renderer, APP_API)); }
 if (/[?&]stats=/.test(location.search) || /\/quest\//.test(location.pathname) || (() => { try { return sessionStorage.getItem('xm_stats') === '1'; } catch (e) { return false; } })()) import('./readout.js').then(m => readout(m.wanted())).catch(e => console.warn('readout', e));
-let starry = null; if (/[?&]stars=/.test(location.search)) import('./stars_try.js').then(m => { starry = m.tick; }).catch(e => console.warn('stars', e));      // (only for trying the constellations out)
 window.__app = APP_API;      // (for the tests: the page's own controls, whether there's a house yet or not)
 let againNow = () => {};      // (main.js's own way back, if the headset's can't be: chipLost() below)
 if (SMALL_DEVICE) { let gone = false; const again = () => { if (!gone || leaving || document.hidden || APP.mending) return; gone = false; let l = []; try { l = JSON.parse(sessionStorage.getItem('xm_lost') || '[]').filter(t => Date.now() - t < 3e5); l.push(Date.now()); sessionStorage.setItem('xm_lost', JSON.stringify(l)); } catch (e) {}
@@ -1010,7 +1009,6 @@ function frame(simDt) {
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt); lit.tick(dt, cast, room.floorAt, driving && driving.cars); { const to = lit.inside(_a.setFromMatrixPosition(camera.matrixWorld)) ? 0 : AO0, v = look.opts.ao + (to - look.opts.ao) * Math.min(1, dt * 3); look.opts.ao = Math.abs(to - v) < 0.02 ? to : v; }      // (the corners are as dark as they really are already where the light's as it really falls, so there's nothing left to work out on the screen, and it isn't)
   windTick(dt); if (taps) taps.update(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
-  if (starry) starry(dt0, room, scene, camera);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
