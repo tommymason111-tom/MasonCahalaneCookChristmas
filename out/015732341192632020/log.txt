@@ -1,9 +1,0 @@
-wh_s 59s there: sugar mincepie party globe wardrobe
-wh_s 59s me 7.70,2.22,-0.40 cam 7.70,2.22,-0.40 btn 8.96,2.02,-0.29 live true dead false t -0.016666666666666573 calm false phase off same room true
-wh_s 59s party tapped: true, going: true
-wh_s 59s ways in: coats -0.2,1.8 / the wardrobe -8.8,-4.3
-wh_s 59s POP: BRRR! THERE'S A DRAUGHT... | It's coming from behind the coats. Push through them!
-wh_s 59s POP: BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you.
-wh_s 59s pushed through: true
-wh_s 59s FAILED ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/tubs/where_sandybay_party.jpg'
-wh_s 59s no errors
