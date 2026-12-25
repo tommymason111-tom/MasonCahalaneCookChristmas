@@ -1,0 +1,15 @@
+WHAT1 35s k1 0.81,0.74 {"d":2.493,"at":[3.402,1.325,-1.551],"on":false,"who":"Mesh<Group<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":[0.004,0.004,0.005]}
+WHAT1 35s k1 0.81,0.74 {"d":2.493,"at":[3.402,1.325,-1.551],"on":true,"who":"door-batch<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":[0.004,0.004,0.005],"inst":13}
+WHAT1 35s k1 0.81,0.74 {"d":2.534,"at":[3.426,1.31,-1.58],"on":true,"who":"Mesh<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":[0.503,0.527,0.546]}
+WHAT1 35s k1 0.81,0.74 {"d":3.703,"at":[4.131,0.867,-2.401],"on":true,"who":"Mesh<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":null}
+WHAT1 35s k1 0.81,0.74 {"d":3.714,"at":[4.137,0.863,-2.409],"on":true,"who":"stood<Scene","mat":"MeshLambertMaterial:things","col":"ffffff","vc":null}
+WHAT1 35s k1 0.81,0.74 {"d":4.249,"at":[4.46,0.66,-2.785],"on":true,"who":"Mesh<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":null}
+WHAT1 35s k1 0.81,0.74 {"d":5.98,"at":[5.503,0.004,-4.001],"on":true,"who":"Mesh<Group<Scene","mat":"MeshBasicMaterial::clear1","col":"ffffff","vc":null}
+WHAT1 35s k1 0.8,0.7 {"d":2.519,"at":[3.406,1.411,-1.628],"on":true,"who":"Mesh<Group<Scene","mat":"MeshLambertMaterial::clear0.35","col":"3a2a20","vc":null}
+WHAT1 35s k1 0.8,0.7 {"d":2.603,"at":[3.456,1.382,-1.688],"on":true,"who":"Mesh<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":[0.023,0.01,0.005]}
+WHAT1 35s k1 0.8,0.7 {"d":3.732,"at":[4.131,0.997,-2.507],"on":true,"who":"Mesh<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":null}
+WHAT1 35s k1 0.8,0.7 {"d":3.743,"at":[4.137,0.993,-2.515],"on":true,"who":"stood<Scene","mat":"MeshLambertMaterial:things","col":"ffffff","vc":null}
+WHAT1 35s k1 0.8,0.7 {"d":4.72,"at":[4.721,0.66,-3.224],"on":true,"who":"Mesh<Scene","mat":"MeshLambertMaterial:","col":"ffffff","vc":null}
+WHAT1 35s k1 0.8,0.7 {"d":6.654,"at":[5.878,0,-4.627],"on":true,"who":"Mesh<Scene","mat":"MeshLambertMaterial:","col":"fff1c6","vc":null}
+WHAT1 35s k1 0.8,0.7 {"d":26.138,"at":[17.525,-6.646,-18.762],"on":true,"who":"Mesh<Group<Scene","mat":"ShaderMaterial:","vc":null}
+WHAT1 35s PROBLEMS 2 warning sharper: strips could not be checked
