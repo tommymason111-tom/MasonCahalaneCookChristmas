@@ -1,0 +1,5 @@
+d_easy2 19s console sharper: strips could not be checked
+d_easy2 36s up {"state":"here","ms":18259,"worst":27.2,"over40":0,"head":1.62}
+d_easy2 39s pinacolada 0 glass | Get the big curvy glass |  hand |  
+d_easy2 41s pinacolada 1 ice | Lift the lid off the ice |  hand |  
+d_easy2 41s pinacolada 1  | Tip the ice into the blender | auto  | scoop (waiting)
