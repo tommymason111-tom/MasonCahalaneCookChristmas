@@ -281,7 +281,7 @@ export async function buildRooms(C, H) {
     // turntable), a cupboard on top. The oven and the microwave are hinged on the left
     { const z0t = zT - TW, z1t = zT, DK = 0x1a1a1c;
       R(kW, z0t, fR, z0t + 0.018, 2.22, 1.11, CREAMU); R(kW, z1t - 0.018, fR, z1t, 2.22, 1.11, CREAMU); R(kW, z0t, kW + 0.018, z1t, 2.22, 1.11, CREAMU);
-      for (const [y, h] of [[0.11, 0.02], [0.81, 0.04], [1.40, 0.1], [1.885, 0.03], [2.21, 0.02]]) R(kW, z0t, fR, z1t, h, y, y === 1.40 ? 0x101012 : CREAMU);
+      for (const [y, h] of [[0.11, 0.02], [0.81, 0.04], [1.40, 0.1], [1.885, 0.03], [2.21, 0.02]]) y === 1.40 ? R(kW + 0.004, z0t + 0.003, fR, z1t - 0.003, h, y, 0x101012) : R(kW, z0t, fR, z1t, h, y, CREAMU);      // (the black one between the ovens stops just inside the housing's sides, or it showed through them)
       k.blockers.push({ x0: kW, x1: fR + 0.04, z0: z0t, z1: z1t, y1: 2.22, hard: true }); k.colliders.push({ min: new THREE.Vector3(kW, 0, z0t), max: new THREE.Vector3(fR, 2.22, z1t) });
       k.box(0.62, 0.05, TW + 0.04, (kW + fR) / 2 + 0.01, 2.245, zT - TW / 2, 0xe6dec4);
       // inside the oven: black enamel, two racks, the roasting tin and the turkey; inside the microwave: the glass turntable, a pudding
