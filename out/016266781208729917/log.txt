@@ -1,7 +1,0 @@
-mapq 10s tommy roam: ready-made, 187 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-mapq 16s karen hangry: ready-made, 139 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-mapq 21s joan roam: ready-made, 138 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-mapq 29s jimmy fling: ready-made, 219 ms, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
-mapq 37s lisa fling: ready-made, 194 ms, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
-mapq 37s the key is the same every time
-mapq 37s no errors
