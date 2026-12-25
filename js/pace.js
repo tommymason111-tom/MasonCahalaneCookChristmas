@@ -26,7 +26,7 @@ export const whilePlaying = (fn, ms = 3) => { play = fn; bit = ms; };
 // (playing: they take turns, whoever's waited longest first, and share the one bit of each picture between them. They used to be let go together, and then each had a bit of its own)
 const Q = [], C = []; let going = false, passed = false, ch = null; const now = () => performance.now(), rest = () => new Promise(r => { if (!ch) ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });      // (rest: till the one that's been let go has got to its next step())
 const most = () => (next ? (typeof slice === 'function' ? slice() : slice) : bit);
-const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const c0 = !w || chipFree() ? C.splice(0) : [], L = passed ? [...Q.splice(0), ...c0] : [...c0, ...Q.splice(0)]; passed = false; while (L.length) { const r = L.shift(); r(); await rest(); if (now() - t0 >= most()) break; }
+const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const c0 = !w || chipFree() ? C.splice(0) : [], L = passed ? [...Q.splice(0), ...c0] : [...c0, ...Q.splice(0)]; passed = false; while (L.length) { const r = L.shift(); r(); await rest(); if (now() - t0 >= most()) break; } spent += now() - t0;
   if (L.length) { const c = L.filter(r => r.chip), q = L.filter(r => !r.chip); C.unshift(...c); Q.unshift(...q); passed = q.length > 0; } } } finally { going = false; } };
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
 let off = false; export function callOff(on) { off = on; }
@@ -39,6 +39,7 @@ export async function still() { if (!next || !calmNow) return step(); do await t
 export async function step() { CALLED_OFF(); const t = now(), S = self.__steps; if (S) S.push([seg || t, t, new Error().stack]); const mine = !next && play && play();
   const fed = given() !== had && full(); had = given(); if ((!next && !mine) || (t - t0 < most() && !fed)) { if (S) seg = now(); return; }
   await turn(fed); if (S) seg = now(); }
+let spent = 0; export const worked = () => { const s = spent; spent = 0; return s; };      // (how many milliseconds have gone on it since this was last asked)
 let seg = 0;      // (window.__steps = []: how long each piece was between one step() and the next, and where, for finding the long ones)
 
 let house = 0; const leaving = [];

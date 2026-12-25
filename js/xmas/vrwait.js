@@ -10,7 +10,7 @@ import { LifeHall, here } from './vrhall_life.js';
 import { Menus, bulbs } from './vrmenu.js';
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { handsIn, handsIdle, handsReady, controllerOf } from '../player.js';
-import { Steady } from './steady.js';
+import { Steady } from './steady.js'; import { wasSent } from '../chipload.js'; import { worked } from '../pace.js';
 
 const YOU = { x: 0, z: 0.6 }, _f = new THREE.Vector3(), _p = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 // put you (your real head, wherever you're stood in your own room) at a spot, facing a way. Only inside a headset frame
@@ -63,13 +63,13 @@ export class Waiting {
   // how long there is between two pictures for getting a house ready, once the hallway's own drawing and a bit in hand are taken off:
   // less than that and nothing's ever held up by it
   // (steady.js: and less while you're moving, or when one's just been late. Nothing at all for the first moment you're stood in here)
-  spare(hz = 72) { this.steady.choosing = !!this.choosing; return this.steady.ms(this.own, hz); }
+  spare(hz = 72) { return this.steady.ms(this.own, hz); }
   rest() { return this.steady.rest(performance.now()); }
   // how far it's got: it only ever goes up
   at(k) { this.k = Math.max(this.k, Math.min(1, k)); }
   frame() {
-    const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000), xr = this.r.xr.isPresenting, gap = t - this.last; this.last = t; if (xr && !this.inXR) this.steady.hush(t); this.inXR = xr;
-    if (xr) { const c = this.r.xr.getCamera(), s = this.r.xr.getSession(); this.steady.picture(t, gap, (s && s.frameRate) || 72, { p: c.position, q: c.quaternion }, ['left', 'right'].map(k => { const h = controllerOf(k), o = h && (h.grip.visible ? h.grip : h.hand.joints && h.hand.joints.wrist); return o && o.visible ? { p: o.position } : null; })); }
+    const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000), xr = this.r.xr.isPresenting, gap = t - this.last; this.last = t; if (xr && !this.inXR) this.steady.hush(t); this.inXR = xr; this.steady.choosing = !!this.choosing;
+    if (xr) { const c = this.r.xr.getCamera(), s = this.r.xr.getSession(); this.steady.picture(t, gap, (s && s.frameRate) || 72, { p: c.position, q: c.quaternion }, ['left', 'right'].map(k => { const h = controllerOf(k), o = h && (h.grip.visible ? h.grip : h.hand.joints && h.hand.joints.wrist); return o && o.visible ? { p: o.position } : null; }), worked() < 1 && !wasSent()); }
     const C = this.comfort, M = this.menus; if (this.place && xr) { this.place = false; if (C) C.wear(this.cam); this.stand(); standAt(this.r, this.rig, YOU.x, this.rig.position.y, YOU.z, 0); } else if (xr) this.sticks(); if (C && xr) C.update(dt, 0);
     if (!xr) { const a = innerWidth / innerHeight; if (this.cam.aspect !== a) { this.cam.aspect = a; this.cam.updateProjectionMatrix(); } }
     this.hall.update(dt); if (this.piece.show) this.piece.show(!M.on); if (!M.on) this.piece.update(dt, this.k, this.words); M.update(dt); handsIdle(M.poses); this.r.render(this.scene, this.cam); this.own += (Math.min(12, performance.now() - t) - this.own) * 0.05;

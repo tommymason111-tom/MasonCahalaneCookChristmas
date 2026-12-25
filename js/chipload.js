@@ -8,6 +8,7 @@
 //   setCap(fn)        fn() says how much is enough for one picture ({ sh: shaders, mb: megabytes }), or null: as much as you like
 //   full()            has it had enough?
 //   sent()            has it been handed anything since the last picture?
+//   wasSent()         was anything handed over between the last two pictures (or is a shader still being made)?
 //   nextPicture()     (main.js's loop, once a picture)
 //   chipFree()        may another shader be begun? Not while one's still being made, nor straight after one, if setCap says how far apart ({ apart: pictures }): pace.js keeps those jobs back
 //   piece(n)          how many bytes to send in one go: n, or what a picture can take if that's less
@@ -17,7 +18,8 @@ export const setCap = (fn) => { cap = fn; };
 // (the shaders that are still being made. Asking whether one's done doesn't wait for it, where the browser can say; where it can't, they're given a few pictures)
 let gl0 = null, can = null, out = [], since = 99, begun = null; const DONE = 0x91B1; export const onShader = (fn) => { begun = fn; };
 function look() { since++; if (!out.length) return; if (can === null) can = !!gl0.getExtension('KHR_parallel_shader_compile'); out = out.filter(o => { if (++o.n > 150) return false; if (!can) return o.n < 4; try { return gl0.getProgramParameter(o.p, DONE) === false; } catch (e) { return false; } }); }
-export const nextPicture = () => { sh = mb = 0; look(); };
+let was = 0; export const nextPicture = () => { was = sh ? 99 : mb; sh = mb = 0; look(); };
+export const wasSent = () => was > 0.02 || out.length > 0;
 export function chipFree() { const c = cap && cap(); return !c || !c.apart || (!c.no && !out.length && since >= c.apart); }
 export const piece = (n) => { const c = cap && cap(); return c && c.apart ? Math.min(n, Math.max(0.06, c.mb) * 1048576) : n; };
 export const sent = () => sh > 0 || mb > 0.05;
