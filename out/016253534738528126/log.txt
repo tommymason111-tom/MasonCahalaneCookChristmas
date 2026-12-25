@@ -111,3 +111,19 @@ l5_rr 70s SAYS frame TypeError: Cannot read properties of undefined (reading 'se
     at Neighbours.update (http://localhost:43159/js/xmas/npc.js?v=be4e253f42:190:371)
     at Object.frame (http://localhost:43159/js/xmas/main.js?v=00686094af:947:16)
     at tick (http://localhost:43159/js/xmas/main.js?v=00686094
+l5_rr 73s road first go ["raygun: down at once 2","minigun: down at once 1","rpg: down at once 1"]
+l5_rr 73s ROAD FIRST GO pictures handed over: 1024x128 2048k x12, texSubImage2D 401k x2, texSubImage2D 1024k x1, texSubImage2D 64k x1
+l5_rr 73s ROAD FIRST GO (413 pictures, processor slowed 1x)
+   picture: middle 16.8 95th 29.4 99th 38.6 most 46.1 | over 8 405 over 11 391 over 16 229 over 33 12 | 8 more than usual 36
+   draws 315 most 319, triangles 1333k most 1356k, shapes 639>655, pictures 401>405, programs 189>189, bits of food 37>37 (most 37, moving at once 0), bodies 251>271 contacts most 19, to the chip: pictures 41.7 MB most 2.13, shapes 0.0 MB most 0.00, asked the chip about programs most 3.6 ms
+l5_rr 73s ROAD FIRST GO PROCESSOR TIME (412 pictures; thread clock true)
+   picture: middle 15.6 95th 20 99th 21.8 most 37.5 | over 8 407 over 11 395 over 16 174 over 33 1 | 8 more than usual 1
+   and side work: middle 15.7 95th 20.3 99th 22 most 37.5 | over 8 407 over 11 395 over 16 181 over 33 1 | 8 more than usual 1
+   every piece of work: middle 12.7 95th 19.1 99th 21.2 most 37.5 | over 8 408 over 11 395 over 16 174 over 33 1 | 8 more than usual 1
+   garbage: 8 stops over 1 ms, most 4.3, 0.1 a picture
+   longest: 37.5 take out raygun +1 | 24 raygun shot 1 at geoff 2.8m +64 | 23 rpg shot 2 at maureen 4.7m +2935 | 21.8 minigun shot 1 at maureen 7.0m +2671 | 21.8 raygun shot 2 at geoff 2.8m +166 | 21.4 raygun shot 2 at geoff 2.8m +1091 | 21.3 raygun shot 1 at geoff 2.8m +108 | 21.2 minigun shot 1 at maureen 7.0m +1307 | 21.1 raygun shot 2 at geoff 2.8m +19 | 21.1 minigun shot 1 at maureen 7.0m +772
+l5_rr 73s road first go by shot: take out raygun: mid 17.5 most 46.1 | raygun shot 1: mid 19.2 most 32.4 | raygun shot 2: mid 20 most 42.9 | take out minigun: mid 22.9 most 41.1 | minigun shot 1: mid 16.9 most 38.6 | take out rpg: mid 15.5 most 22.4 | rpg shot 1: mid 15.6 most 25 | rpg shot 2: mid 16.7 most 25.4
+l5_rr 73s PROBLEMS 13 warning sharper: strips could not be checked
+   error frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:43159/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:43159/js/character.js?v=e938254ef
