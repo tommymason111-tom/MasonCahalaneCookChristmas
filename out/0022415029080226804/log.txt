@@ -1,0 +1,751 @@
+ff1 8s SAYS sharper: strips could not be checked
+ff1 166s in, s 72 on mighty, warmed done, waited 93 s, shaders 250, shapes 569, pictures 514, tier undefined, raid true army true
+ff1 220s EYES 
+    hettie level: whole; his eye 1.61 m up, the middle of that head 1.42; beam on {"solid":47}, walk
+    hettie chest: CUT after 0.36 s; his eye 1.60 m up, the middle of that head 1.42; beam on {"hettie":8}, ko
+    hettie head: not here
+    hettie across: not here
+    len level: CUT after 0.35 s; his eye 1.60 m up, the middle of that head 1.60; beam on {"len":9}, ko
+    len chest: not here
+ff1 240s FIGHT done, neighbours 2
+ff1 240s WHAT BEFORE, nobody about 259 draws, 808k triangles, asked 163, hidden 30; about: shield heli; looking 0.00,0.00,-1.00
+    124 draws 380k  (x62) park
+    120 draws 376k  (x60) house and the rest
+    7 draws 24k  (x7) shadows
+    4 draws 18k  (x2) plants
+    2 draws 10k  (x1) neighbours
+    2 draws 0k  (x1) squad
+  -- most draws
+    34 draws 68k  (x17) food batch | things inst
+    12 draws 1k  (x6) ? | Lambert
+    10 draws 51k  (x5) park ground | park
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 11k  (x3) park ground < park | park
+    6 draws 6k  (x3) park: lights < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    6 draws 9k  (x3) park: thing < park | the park plants inst
+    6 draws 46k  (x3) park: the far view < park | park
+    4 draws 19k  (x2) stood | things
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 8k  (x2) army | Standard batch
+    4 draws 1k  (x2) ? | Shader
+    3 draws 3k  (x3) SHADOW ? | Depth
+    2 draws 7k  (x1) the plants | the plants
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 0k  (x1) park: streams < park | Shader
+    2 draws 0k  (x1) park: sea < park | Shader
+    2 draws 0k  (x1) park: the estuary < park | Shader
+    2 draws 6k  (x1) park: trees < park | park: trees
+    2 draws 0k  (x1) park: the far shore < park | Basic
+    2 draws 0k  (x1) park: street names < park | Lambert
+    2 draws 0k  (x1) park: numbers < park | Lambert
+    2 draws 3k  (x1) park: sign posts < park | Lambert inst
+    2 draws 11k  (x1) park: street lamps < park | park
+    2 draws 9k  (x1) park: red2 near < park | park inst
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    2 draws 0k  (x1) park: far car < park | park inst
+    2 draws 9k  (x1) park: blue2 near < park | park inst
+    2 draws 2k  (x1) park: yellow2 mid < park | park inst
+    2 draws 4k  (x1) park: red1 mid < park | park inst
+    2 draws 3k  (x1) park: red2 mid < park | park inst
+    2 draws 2k  (x1) park: pink2 mid < park | park inst
+    2 draws 2k  (x1) park: yellow1 far < park | park inst
+    2 draws 2k  (x1) park: yellow1 mid < park | park inst
+    2 draws 1k  (x1) park: yellow2 far < park | park inst
+    2 draws 3k  (x1) park: red1 far < park | park inst
+    2 draws 4k  (x1) park: blue2 far < park | park inst
+    2 draws 2k  (x1) park: red2 far < park | park inst
+    2 draws 0k  (x1) park: pink1 far < park | park inst
+  -- most triangles
+    2 draws 96k  (x1) folk bits alder | folk bits
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    2 draws 53k  (x1) Christmas round the park: road < park | the park's decorations
+    10 draws 51k  (x5) park ground | park
+    6 draws 46k  (x3) park: the far view < park | park
+    2 draws 35k  (x1) Christmas round the park: back < park | the park's decorations
+    2 draws 27k  (x1) dog biscuit | Lambert skin
+    2 draws 22k  (x1) ? | Basic inst
+    4 draws 19k  (x2) stood | things
+    2 draws 18k  (x1) l_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 18k  (x1) r_handMeshNode < Armature < Scene | suit: his own hand skin
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k  (x4) food batch | things: glass inst
+    1 draws 13k  (x1) SHADOW dog biscuit | Depth skin
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 11k  (x1) park: street lamps < park | park
+    6 draws 11k  (x3) park ground < park | park
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    2 draws 10k  (x1) crowd myrtle 3 < crowd round the park | crowd myrtle
+    2 draws 9k  (x1) park: blue2 near < park | park inst
+    2 draws 9k  (x1) park: red2 near < park | park inst
+    6 draws 9k  (x3) park: thing < park | the park plants inst
+    2 draws 9k  (x1) balloons < something to aim at | Physical inst
+    4 draws 8k  (x2) army | Standard batch
+    2 draws 8k  (x1) Christmas round the park: road, lights < park | fairy lights and candles
+    2 draws 8k  (x1) the sky | the sky
+    2 draws 8k  (x1) details vc:all | Lambert
+    2 draws 7k  (x1) the plants | the plants
+    2 draws 7k  (x1) Christmas round the park: back, lights < park | fairy lights and candles
+    2 draws 6k  (x1) park: trees < park | park: trees
+ff1 240s WHAT ALL COME 267 draws, 917k triangles, asked 168, hidden 30; about: shield heli shield swat soldier shield swat jet walker flyer walker; looking 0.00,0.00,-1.00
+    120 draws 415k  (x60) house and the rest
+    124 draws 380k  (x62) park
+    6 draws 60k  (x3) robots
+    9 draws 35k  (x9) shadows
+    4 draws 18k  (x2) plants
+    2 draws 10k  (x1) neighbours
+    2 draws 0k  (x1) squad
+  -- most draws
+    34 draws 68k  (x17) food batch | things inst
+    12 draws 1k  (x6) ? | Lambert
+    10 draws 51k  (x5) park ground | park
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 11k  (x3) park ground < park | park
+    6 draws 6k  (x3) park: lights < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    6 draws 9k  (x3) park: thing < park | the park plants inst
+    6 draws 46k  (x3) park: the far view < park | park
+    4 draws 19k  (x2) stood | things
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 47k  (x2) army | Standard batch
+    4 draws 1k  (x2) ? | Shader
+    4 draws 0k  (x2) robots: this way | Basic
+    3 draws 3k  (x3) SHADOW ? | Depth
+    2 draws 8k  (x2) SHADOW army | Depth batch
+    2 draws 7k  (x1) the plants | the plants
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 0k  (x1) park: streams < park | Shader
+    2 draws 0k  (x1) park: sea < park | Shader
+    2 draws 0k  (x1) park: the estuary < park | Shader
+    2 draws 6k  (x1) park: trees < park | park: trees
+    2 draws 0k  (x1) park: the far shore < park | Basic
+    2 draws 0k  (x1) park: street names < park | Lambert
+    2 draws 0k  (x1) park: numbers < park | Lambert
+    2 draws 3k  (x1) park: sign posts < park | Lambert inst
+    2 draws 11k  (x1) park: street lamps < park | park
+    2 draws 9k  (x1) park: red2 near < park | park inst
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    2 draws 0k  (x1) park: far car < park | park inst
+    2 draws 9k  (x1) park: blue2 near < park | park inst
+    2 draws 2k  (x1) park: yellow2 mid < park | park inst
+    2 draws 4k  (x1) park: red1 mid < park | park inst
+    2 draws 3k  (x1) park: red2 mid < park | park inst
+    2 draws 2k  (x1) park: pink2 mid < park | park inst
+    2 draws 2k  (x1) park: yellow1 far < park | park inst
+    2 draws 2k  (x1) park: yellow1 mid < park | park inst
+    2 draws 1k  (x1) park: yellow2 far < park | park inst
+    2 draws 3k  (x1) park: red1 far < park | park inst
+    2 draws 4k  (x1) park: blue2 far < park | park inst
+  -- most triangles
+    2 draws 96k  (x1) folk bits alder | folk bits
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    2 draws 60k  (x1) clatterjacks | Standard batch
+    2 draws 53k  (x1) Christmas round the park: road < park | the park's decorations
+    10 draws 51k  (x5) park ground | park
+    4 draws 47k  (x2) army | Standard batch
+    6 draws 46k  (x3) park: the far view < park | park
+    2 draws 35k  (x1) Christmas round the park: back < park | the park's decorations
+    2 draws 27k  (x1) dog biscuit | Lambert skin
+    2 draws 22k  (x1) ? | Basic inst
+    4 draws 19k  (x2) stood | things
+    2 draws 18k  (x1) l_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 18k  (x1) r_handMeshNode < Armature < Scene | suit: his own hand skin
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k  (x4) food batch | things: glass inst
+    1 draws 13k  (x1) SHADOW dog biscuit | Depth skin
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 11k  (x1) park: street lamps < park | park
+    6 draws 11k  (x3) park ground < park | park
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    2 draws 10k  (x1) crowd myrtle 3 < crowd round the park | crowd myrtle
+    2 draws 9k  (x1) park: blue2 near < park | park inst
+    2 draws 9k  (x1) park: red2 near < park | park inst
+    6 draws 9k  (x3) park: thing < park | the park plants inst
+    2 draws 9k  (x1) balloons < something to aim at | Physical inst
+    2 draws 8k  (x1) Christmas round the park: road, lights < park | fairy lights and candles
+    2 draws 8k  (x1) the sky | the sky
+    2 draws 8k  (x2) SHADOW army | Depth batch
+    2 draws 8k  (x1) details vc:all | Lambert
+    2 draws 7k  (x1) the plants | the plants
+ff1 240s WHAT FIGHTING 714 draws, 2730k triangles, asked 443, hidden 21; about: shield heli shield swat soldier swat jet walker flyer; looking -0.30,0.00,0.95
+    366 draws 1279k  (x183) house and the rest
+    180 draws 690k  (x90) park
+    130 draws 554k  (x130) shadows
+    24 draws 154k  (x12) neighbours
+    2 draws 36k  (x1) robots
+    6 draws 13k  (x3) plants
+    4 draws 5k  (x2) traffic
+    2 draws 0k  (x1) squad
+  -- most draws
+    80 draws 123k  (x40) ? | Lambert
+    50 draws 78k  (x50) SHADOW ? | Depth
+    40 draws 416k  (x20) stood | things
+    34 draws 68k  (x17) food batch | things inst
+    18 draws 1k  (x9) signs | Lambert
+    14 draws 0k  (x14) SHADOW signs | Depth
+    13 draws 193k  (x13) SHADOW stood | Depth
+    12 draws 54k  (x6) park ground | park
+    10 draws 90k  (x5) details things | things
+    8 draws 22k  (x4) park ground < park | park
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 6k  (x3) park: lights < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    6 draws 2k  (x3) ? | things
+    6 draws 74k  (x3) loose-batch | things batch
+    6 draws 7k  (x3) door-batch | Lambert batch
+    6 draws 39k  (x3) scooters out and about | things inst
+    6 draws 14k  (x3) porch things < porches | Lambert
+    6 draws 132k  (x3) park: the far view < park | park
+    6 draws 1k  (x3) ? | Shader
+    5 draws 23k  (x5) SHADOW park ground | Depth
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    4 draws 0k  (x2) ? | mirror: red
+    4 draws 29k  (x2) ? | Phong
+    4 draws 25k  (x2) ? | Basic inst
+    4 draws 37k  (x2) door-batch | things batch
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 2k  (x2) hero: the trunk | trunk
+    4 draws 9k  (x2) scooters out and about | Lambert inst
+    4 draws 74k  (x2) army | Standard batch
+    4 draws 1k  (x2) ? | things: glass
+    4 draws 2k  (x2) details things | things: glass
+    3 draws 66k  (x3) SHADOW park: the far view < park | Depth
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    2 draws 1k  (x2) SHADOW extra wrapping paper | Depth
+    2 draws 3k  (x2) SHADOW headset controllers | Depth
+    2 draws 9k  (x2) SHADOW army | Depth batch
+    2 draws 0k  (x1) the plants | the plants
+    2 draws 2k  (x1) the house plants | the house plants
+    2 draws 11k  (x1) the grass | the grass
+  -- most triangles
+    40 draws 416k  (x20) stood | things
+    13 draws 193k  (x13) SHADOW stood | Depth
+    6 draws 132k  (x3) park: the far view < park | park
+    80 draws 123k  (x40) ? | Lambert
+    10 draws 90k  (x5) details things | things
+    50 draws 78k  (x50) SHADOW ? | Depth
+    6 draws 74k  (x3) loose-batch | things batch
+    4 draws 74k  (x2) army | Standard batch
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    3 draws 66k  (x3) SHADOW park: the far view < park | Depth
+    12 draws 54k  (x6) park ground | park
+    2 draws 53k  (x1) Christmas round the park: road < park | the park's decorations
+    6 draws 39k  (x3) scooters out and about | things inst
+    4 draws 37k  (x2) door-batch | things batch
+    2 draws 36k  (x1) clatterjacks | Standard batch
+    1 draws 35k  (x1) SHADOW park: trees, far < park | Depth
+    2 draws 35k  (x1) Christmas round the park: back < park | the park's decorations
+    2 draws 33k  (x1) stood | things: glass
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    4 draws 29k  (x2) ? | Phong
+    2 draws 29k  (x1) crowd hazel 3 < crowd round the park | crowd hazel
+    2 draws 27k  (x1) park: red2 far < park | park inst
+    2 draws 27k  (x1) dog biscuit | Lambert skin
+    2 draws 26k  (x1) park: red1 far < park | park inst
+    4 draws 25k  (x2) ? | Basic inst
+    5 draws 23k  (x5) SHADOW park ground | Depth
+    8 draws 22k  (x4) park ground < park | park
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    2 draws 19k  (x1) crowd jasmine 3 < crowd park | crowd jasmine
+    2 draws 19k  (x1) crowd rowan 3 < crowd park | crowd rowan
+    2 draws 19k  (x1) crowd basil 3 < crowd round the park | crowd basil
+ff1 240s WHAT FIGHTING 799 draws, 2969k triangles, asked 502, hidden 39; about: shield heli shield swat soldier swat jet walker flyer; looking 0.17,0.00,0.99
+    478 draws 1637k  (x239) house and the rest
+    154 draws 643k  (x77) park
+    127 draws 454k  (x127) shadows
+    24 draws 191k  (x12) neighbours
+    6 draws 23k  (x3) plants
+    4 draws 14k  (x2) robots
+    2 draws 5k  (x1) traffic
+    4 draws 0k  (x2) squad
+  -- most draws
+    114 draws 123k  (x57) ? | Lambert
+    54 draws 615k  (x27) stood | things
+    50 draws 78k  (x50) SHADOW ? | Depth
+    34 draws 68k  (x17) food batch | things inst
+    26 draws 1k  (x13) signs | Lambert
+    18 draws 73k  (x9) park ground | park
+    14 draws 0k  (x14) SHADOW signs | Depth
+    14 draws 9k  (x7) ? | things
+    14 draws 40k  (x7) ? | Phong
+    13 draws 123k  (x13) SHADOW stood | Depth
+    10 draws 78k  (x5) details things | things
+    10 draws 0k  (x5) ? | Basic
+    8 draws 9k  (x4) park: thing < park | the park plants inst
+    8 draws 2k  (x4) ? | things: glass
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 22k  (x3) park ground < park | park
+    6 draws 10k  (x3) ? | things inst
+    6 draws 27k  (x3) ? | Basic inst
+    6 draws 137k  (x3) loose-batch | things batch
+    6 draws 13k  (x3) door-batch | Lambert batch
+    6 draws 2k  (x3) left wrist: the watch < wrist < Armature < Scene | Standard
+    6 draws 117k  (x3) park: the far view < park | park
+    6 draws 0k  (x3) ? | Sprite
+    6 draws 1k  (x3) ? | Shader
+    5 draws 19k  (x5) SHADOW park ground | Depth
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    4 draws 0k  (x2) left wrist: the watch < wrist < Armature < Scene | Basic
+    4 draws 5k  (x2) park: lights < park | park inst
+    4 draws 0k  (x2) ? | mirror: red
+    4 draws 50k  (x2) door-batch | things batch
+    4 draws 12k  (x2) ? | Lambert inst
+    4 draws 37k  (x2) scooter | things
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 34k  (x2) army | Standard batch
+    4 draws 2k  (x2) details things | things: glass
+    3 draws 58k  (x3) SHADOW park: the far view < park | Depth
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    2 draws 1k  (x2) SHADOW extra wrapping paper | Depth
+    2 draws 3k  (x2) SHADOW headset controllers | Depth
+    2 draws 10k  (x1) the plants | the plants
+  -- most triangles
+    54 draws 615k  (x27) stood | things
+    6 draws 137k  (x3) loose-batch | things batch
+    114 draws 123k  (x57) ? | Lambert
+    13 draws 123k  (x13) SHADOW stood | Depth
+    6 draws 117k  (x3) park: the far view < park | park
+    50 draws 78k  (x50) SHADOW ? | Depth
+    10 draws 78k  (x5) details things | things
+    18 draws 73k  (x9) park ground | park
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    3 draws 58k  (x3) SHADOW park: the far view < park | Depth
+    4 draws 50k  (x2) door-batch | things batch
+    2 draws 47k  (x1) <neighbour: tommy> | Lambert skin
+    2 draws 45k  (x1) <neighbour: karen> | Lambert skin
+    2 draws 42k  (x1) Christmas round the park: road < park | the park's decorations
+    2 draws 42k  (x1) <neighbour: michael> | Lambert skin
+    14 draws 40k  (x7) ? | Phong
+    4 draws 37k  (x2) scooter | things
+    2 draws 36k  (x1) park: red1 far < park | park inst
+    1 draws 35k  (x1) SHADOW park: trees, far < park | Depth
+    4 draws 34k  (x2) army | Standard batch
+    2 draws 33k  (x1) loose-batch | Phong batch
+    2 draws 33k  (x1) stood | things: glass
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    2 draws 31k  (x1) park: red2 far < park | park inst
+    6 draws 27k  (x3) ? | Basic inst
+    6 draws 22k  (x3) park ground < park | park
+    2 draws 21k  (x1) parked cars: outsides | things batch
+    2 draws 20k  (x1) park: reeds and shrubs < park | park: trees
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    5 draws 19k  (x5) SHADOW park ground | Depth
+    2 draws 19k  (x1) park: yellow1 far < park | park inst
+ff1 240s WHAT FIGHTING 323 draws, 1067k triangles, asked 381, hidden 215; about: shield heli shield swat soldier swat jet walker flyer; looking 0.96,0.00,0.29
+    150 draws 605k  (x75) park
+    146 draws 391k  (x73) house and the rest
+    6 draws 23k  (x3) plants
+    9 draws 21k  (x9) shadows
+    2 draws 14k  (x1) robots
+    6 draws 10k  (x3) neighbours
+    2 draws 3k  (x1) traffic
+    2 draws 0k  (x1) squad
+  -- most draws
+    34 draws 68k  (x17) food batch | things inst
+    18 draws 66k  (x9) park ground | park
+    10 draws 54k  (x5) ? | Lambert
+    10 draws 13k  (x5) park: thing < park | the park plants inst
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 17k  (x3) park ground < park | park
+    6 draws 5k  (x3) park: lights < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    6 draws 2k  (x3) left wrist: the watch < wrist < Armature < Scene | Standard
+    6 draws 113k  (x3) park: the far view < park | park
+    6 draws 1k  (x3) ? | Shader
+    4 draws 0k  (x2) left wrist: the watch < wrist < Armature < Scene | Basic
+    4 draws 12k  (x2) ? | Lambert inst
+    4 draws 37k  (x2) scooter | things
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 33k  (x2) army | Standard batch
+    3 draws 3k  (x3) SHADOW ? | Depth
+    2 draws 10k  (x1) the plants | the plants
+    2 draws 2k  (x1) the house plants | the house plants
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 0k  (x1) park: streams < park | Shader
+    2 draws 0k  (x1) park: sea < park | Shader
+    2 draws 0k  (x1) park: the estuary < park | Shader
+    2 draws 24k  (x1) park: reeds and shrubs < park | park: trees
+    2 draws 0k  (x1) park: the far shore < park | Basic
+    2 draws 0k  (x1) park: numbers < park | Lambert
+    2 draws 0k  (x1) park: street names < park | Lambert
+    2 draws 3k  (x1) park: sign posts < park | Lambert inst
+    2 draws 8k  (x1) park: street lamps < park | park
+    2 draws 3k  (x1) park: the park's gates, from afar < park: the park's gates < park | park
+    2 draws 2k  (x1) park: blue2 mid < park | park inst
+    2 draws 12k  (x1) park: red1 near < park | park inst
+    2 draws 10k  (x1) park: yellow1 near < park | park inst
+    2 draws 6k  (x1) park: red2 mid < park | park inst
+    2 draws 2k  (x1) park: yellow2 mid < park | park inst
+    2 draws 2k  (x1) park: pink2 mid < park | park inst
+    2 draws 0k  (x1) park: gate1 far < park | park inst
+    2 draws 0k  (x1) park: gate4 far < park | park inst
+    2 draws 0k  (x1) park: gate2 far < park | park inst
+    2 draws 0k  (x1) park: gate3 far < park | park inst
+  -- most triangles
+    6 draws 113k  (x3) park: the far view < park | park
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    18 draws 66k  (x9) park ground | park
+    10 draws 54k  (x5) ? | Lambert
+    2 draws 42k  (x1) Christmas round the park: road < park | the park's decorations
+    4 draws 37k  (x2) scooter | things
+    2 draws 36k  (x1) park: red1 far < park | park inst
+    4 draws 33k  (x2) army | Standard batch
+    2 draws 31k  (x1) park: red2 far < park | park inst
+    2 draws 24k  (x1) park: reeds and shrubs < park | park: trees
+    2 draws 22k  (x1) ? | Basic inst
+    2 draws 21k  (x1) parked cars: outsides | things batch
+    2 draws 18k  (x1) park: yellow1 far < park | park inst
+    2 draws 18k  (x1) l_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 18k  (x1) r_handMeshNode < Armature < Scene | suit: his own hand skin
+    6 draws 17k  (x3) park ground < park | park
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k  (x4) food batch | things: glass inst
+    2 draws 14k  (x1) clatterjacks | Standard batch
+    2 draws 13k  (x1) park: far car < park | park inst
+    10 draws 13k  (x5) park: thing < park | the park plants inst
+    2 draws 12k  (x1) park: blue2 far < park | park inst
+    2 draws 12k  (x1) park: red1 near < park | park inst
+    2 draws 12k  (x1) scooter | things inst
+    4 draws 12k  (x2) ? | Lambert inst
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 11k  (x1) birds | things batch
+    2 draws 10k  (x1) the plants | the plants
+    2 draws 10k  (x1) teddy < teddy | teddy skin
+    6 draws 10k  (x3) ? | things inst
+    2 draws 10k  (x1) park: yellow1 near < park | park inst
+ff1 240s WHAT FIGHTING 375 draws, 1078k triangles, asked 267, hidden 16; about: shield heli shield swat soldier swat jet walker flyer; looking -0.63,0.00,-0.77
+    127 draws 394k  (x127) shadows
+    120 draws 368k  (x60) park
+    108 draws 252k  (x54) house and the rest
+    8 draws 38k  (x4) neighbours
+    4 draws 14k  (x2) robots
+    4 draws 11k  (x2) plants
+    4 draws 0k  (x2) squad
+  -- most draws
+    50 draws 78k  (x50) SHADOW ? | Depth
+    34 draws 68k  (x17) food batch | things inst
+    14 draws 0k  (x14) SHADOW signs | Depth
+    13 draws 90k  (x13) SHADOW stood | Depth
+    10 draws 14k  (x5) park ground < park | park
+    8 draws 40k  (x4) park ground | park
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 5k  (x3) park: lights < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    6 draws 6k  (x3) park: thing < park | the park plants inst
+    6 draws 13k  (x3) scooters out and about | things inst
+    6 draws 2k  (x3) left wrist: the watch < wrist < Armature < Scene | Standard
+    6 draws 72k  (x3) park: the far view < park | park
+    5 draws 23k  (x5) SHADOW park ground | Depth
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 39k  (x2) army | Standard batch
+    4 draws 1k  (x2) ? | Shader
+    3 draws 36k  (x3) SHADOW park: the far view < park | Depth
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    2 draws 1k  (x2) SHADOW extra wrapping paper | Depth
+    2 draws 3k  (x2) SHADOW headset controllers | Depth
+    2 draws 0k  (x1) the plants | the plants
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 0k  (x1) left wrist: the watch < wrist < Armature < Scene | Basic
+    2 draws 0k  (x1) park: streams < park | Shader
+    2 draws 0k  (x1) park: the estuary < park | Shader
+    2 draws 0k  (x1) park: sea < park | Shader
+    2 draws 2k  (x1) park: trees < park | park: trees
+    2 draws 0k  (x1) park: the far shore < park | Basic
+    2 draws 0k  (x1) park: street names < park | Lambert
+    2 draws 0k  (x1) park: numbers < park | Lambert
+    2 draws 3k  (x1) park: sign posts < park | Lambert inst
+    2 draws 10k  (x1) park: street lamps < park | park
+    2 draws 12k  (x1) park: pink2 near < park | park inst
+    2 draws 2k  (x1) park: blue2 mid < park | park inst
+    2 draws 18k  (x1) park: red2 near < park | park inst
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    2 draws 1k  (x1) park: far car < park | park inst
+    2 draws 2k  (x1) park: yellow2 mid < park | park inst
+  -- most triangles
+    13 draws 90k  (x13) SHADOW stood | Depth
+    50 draws 78k  (x50) SHADOW ? | Depth
+    6 draws 72k  (x3) park: the far view < park | park
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    2 draws 44k  (x1) Christmas round the park: road < park | the park's decorations
+    8 draws 40k  (x4) park ground | park
+    4 draws 39k  (x2) army | Standard batch
+    3 draws 36k  (x3) SHADOW park: the far view < park | Depth
+    1 draws 35k  (x1) SHADOW park: trees, far < park | Depth
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    5 draws 23k  (x5) SHADOW park ground | Depth
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    2 draws 19k  (x1) crowd hazel 3 < crowd round the park | crowd hazel
+    2 draws 18k  (x1) park: red2 near < park | park inst
+    2 draws 18k  (x1) l_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 18k  (x1) r_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 16k  (x1) hero: going fast < hero: light and wind | hero going fast
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k  (x4) food batch | things: glass inst
+    10 draws 14k  (x5) park ground < park | park
+    2 draws 14k  (x1) clatterjacks | Standard batch
+    6 draws 13k  (x3) scooters out and about | things inst
+    2 draws 12k  (x1) park: pink2 near < park | park inst
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    2 draws 10k  (x1) park: yellow1 near < park | park inst
+    2 draws 10k  (x1) park: street lamps < park | park
+    2 draws 10k  (x1) <neighbour: maureen> | Lambert skin
+    2 draws 10k  (x1) crowd basil 3 < crowd round the park | crowd basil
+    1 draws 10k  (x1) SHADOW the plants | Depth
+ff1 240s WHAT BANG 389 draws, 1100k triangles, asked 273, hidden 14; about: shield heli shield swat soldier swat jet walker flyer; looking -0.63,0.00,-0.77
+    129 draws 402k  (x129) shadows
+    126 draws 386k  (x63) park
+    120 draws 274k  (x60) house and the rest
+    4 draws 17k  (x2) robots
+    4 draws 11k  (x2) plants
+    2 draws 10k  (x1) neighbours
+    4 draws 0k  (x2) squad
+  -- most draws
+    50 draws 78k  (x50) SHADOW ? | Depth
+    34 draws 68k  (x17) food batch | things inst
+    14 draws 0k  (x14) SHADOW signs | Depth
+    13 draws 90k  (x13) SHADOW stood | Depth
+    12 draws 45k  (x6) park ground | park
+    8 draws 11k  (x4) park ground < park | park
+    8 draws 7k  (x4) scrapes < knocked car < knocked car | Lambert
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 6k  (x3) park: lights < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    6 draws 7k  (x3) park: thing < park | the park plants inst
+    6 draws 2k  (x3) left wrist: the watch < wrist < Armature < Scene | Standard
+    6 draws 76k  (x3) park: the far view < park | park
+    5 draws 19k  (x5) SHADOW park ground | Depth
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 39k  (x2) army | Standard batch
+    4 draws 1k  (x2) ? | Shader
+    3 draws 38k  (x3) SHADOW park: the far view < park | Depth
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    2 draws 1k  (x2) SHADOW extra wrapping paper | Depth
+    2 draws 3k  (x2) SHADOW headset controllers | Depth
+    2 draws 0k  (x1) the plants | the plants
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 0k  (x1) left wrist: the watch < wrist < Armature < Scene | Basic
+    2 draws 0k  (x1) park: streams < park | Shader
+    2 draws 0k  (x1) park: the estuary < park | Shader
+    2 draws 0k  (x1) park: sea < park | Shader
+    2 draws 2k  (x1) park: trees < park | park: trees
+    2 draws 1k  (x1) park: reeds and shrubs < park | park: trees
+    2 draws 0k  (x1) park: the far shore < park | Basic
+    2 draws 0k  (x1) park: street names < park | Lambert
+    2 draws 0k  (x1) park: numbers < park | Lambert
+    2 draws 3k  (x1) park: sign posts < park | Lambert inst
+    2 draws 9k  (x1) park: street lamps < park | park
+    2 draws 12k  (x1) park: pink2 near < park | park inst
+    2 draws 1k  (x1) park: blue1 mid < park | park inst
+    2 draws 18k  (x1) park: red2 near < park | park inst
+    2 draws 2k  (x1) park: blue2 mid < park | park inst
+    2 draws 2k  (x1) park: far car < park | park inst
+  -- most triangles
+    13 draws 90k  (x13) SHADOW stood | Depth
+    50 draws 78k  (x50) SHADOW ? | Depth
+    6 draws 76k  (x3) park: the far view < park | park
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    2 draws 48k  (x1) Christmas round the park: road < park | the park's decorations
+    12 draws 45k  (x6) park ground | park
+    4 draws 39k  (x2) army | Standard batch
+    3 draws 38k  (x3) SHADOW park: the far view < park | Depth
+    1 draws 35k  (x1) SHADOW park: trees, far < park | Depth
+    5 draws 31k  (x5) SHADOW door-batch | Depth batch
+    3 draws 20k  (x3) SHADOW loose-batch | Depth batch
+    2 draws 20k  (x1) knocked car < knocked car | things inst
+    5 draws 19k  (x5) SHADOW park ground | Depth
+    2 draws 18k  (x1) park: red2 near < park | park inst
+    2 draws 18k  (x1) l_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 18k  (x1) r_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 17k  (x1) clatterjacks | Standard batch
+    2 draws 16k  (x1) hero: going fast < hero: light and wind | hero going fast
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k  (x4) food batch | things: glass inst
+    2 draws 12k  (x1) park: red1 near < park | park inst
+    2 draws 12k  (x1) park: pink2 near < park | park inst
+    2 draws 11k  (x1) the grass | the grass
+    8 draws 11k  (x4) park ground < park | park
+    6 draws 10k  (x3) ? | things inst
+    1 draws 10k  (x1) SHADOW knocked car < knocked car | Depth inst
+    2 draws 10k  (x1) crowd basil 3 < crowd round the park | crowd basil
+    1 draws 10k  (x1) SHADOW the plants | Depth
+    2 draws 9k  (x1) park: street lamps < park | park
+    2 draws 8k  (x1) hero: rings | Shader inst
+    2 draws 8k  (x1) Christmas round the park: way, lights < park | fairy lights and candles
+ff1 240s WHAT FLYING 280 draws, 797k triangles, asked 157, hidden 12; about: shield heli shield swat soldier swat jet walker flyer shield walker; looking -0.63,0.00,-0.77
+    122 draws 383k  (x61) park
+    126 draws 308k  (x63) house and the rest
+    8 draws 38k  (x4) neighbours
+    6 draws 36k  (x3) robots
+    10 draws 20k  (x10) shadows
+    4 draws 11k  (x2) plants
+    4 draws 0k  (x2) squad
+  -- most draws
+    34 draws 68k  (x17) food batch | things inst
+    12 draws 45k  (x6) park ground | park
+    8 draws 7k  (x4) scrapes < knocked car < knocked car | Lambert
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 11k  (x3) park ground < park | park
+    6 draws 6k  (x3) park: lights < park | park inst
+    6 draws 10k  (x3) ? | things inst
+    6 draws 7k  (x3) park: thing < park | the park plants inst
+    6 draws 13k  (x3) scooters out and about | things inst
+    6 draws 2k  (x3) left wrist: the watch < wrist < Armature < Scene | Standard
+    6 draws 76k  (x3) park: the far view < park | park
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 3k  (x2) scooters out and about | Lambert inst
+    4 draws 63k  (x2) army | Standard batch
+    4 draws 1k  (x2) ? | Shader
+    3 draws 3k  (x3) SHADOW ? | Depth
+    2 draws 0k  (x1) the plants | the plants
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 0k  (x1) left wrist: the watch < wrist < Armature < Scene | Basic
+    2 draws 0k  (x1) park: streams < park | Shader
+    2 draws 0k  (x1) park: the estuary < park | Shader
+    2 draws 0k  (x1) park: sea < park | Shader
+    2 draws 2k  (x1) park: trees < park | park: trees
+    2 draws 1k  (x1) park: reeds and shrubs < park | park: trees
+    2 draws 0k  (x1) park: the far shore < park | Basic
+    2 draws 0k  (x1) park: street names < park | Lambert
+    2 draws 0k  (x1) park: numbers < park | Lambert
+    2 draws 3k  (x1) park: sign posts < park | Lambert inst
+    2 draws 9k  (x1) park: street lamps < park | park
+    2 draws 12k  (x1) park: pink2 near < park | park inst
+    2 draws 1k  (x1) park: blue1 mid < park | park inst
+    2 draws 18k  (x1) park: red2 near < park | park inst
+    2 draws 2k  (x1) park: blue2 mid < park | park inst
+    2 draws 2k  (x1) park: far car < park | park inst
+    2 draws 12k  (x1) park: red1 near < park | park inst
+    2 draws 2k  (x1) park: yellow2 mid < park | park inst
+    2 draws 2k  (x1) park: yellow1 mid < park | park inst
+    2 draws 1k  (x1) park: red2 mid < park | park inst
+    2 draws 5k  (x1) park: red1 far < park | park inst
+    2 draws 7k  (x1) park: yellow1 far < park | park inst
+  -- most triangles
+    6 draws 76k  (x3) park: the far view < park | park
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    4 draws 63k  (x2) army | Standard batch
+    2 draws 48k  (x1) Christmas round the park: road < park | the park's decorations
+    12 draws 45k  (x6) park ground | park
+    2 draws 35k  (x1) clatterjacks | Standard batch
+    2 draws 20k  (x1) knocked car < knocked car | things inst
+    2 draws 18k  (x1) park: red2 near < park | park inst
+    2 draws 18k  (x1) l_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 18k  (x1) r_handMeshNode < Armature < Scene | suit: his own hand skin
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 13k  (x3) scooters out and about | things inst
+    2 draws 12k  (x1) park: red1 near < park | park inst
+    2 draws 12k  (x1) park: pink2 near < park | park inst
+    2 draws 11k  (x1) the grass | the grass
+    6 draws 11k  (x3) park ground < park | park
+    2 draws 10k  (x1) melons < something to aim at | Physical inst
+    6 draws 10k  (x3) ? | things inst
+    2 draws 10k  (x1) crowd hazel 3 < crowd round the park | crowd hazel
+    2 draws 10k  (x1) crowd jasmine 3 < crowd round the park | crowd jasmine
+    2 draws 10k  (x1) crowd basil 3 < crowd round the park | crowd basil
+    2 draws 10k  (x1) crowd alder 3 < crowd round the park | crowd alder
+    2 draws 9k  (x1) park: street lamps < park | park
+    2 draws 9k  (x1) balloons < something to aim at | Physical inst
+    2 draws 8k  (x1) Christmas round the park: way, lights < park | fairy lights and candles
+    2 draws 8k  (x1) Christmas round the park: road, lights < park | fairy lights and candles
+    2 draws 8k  (x1) the sky | the sky
+    6 draws 7k  (x3) park: thing < park | the park plants inst
+    2 draws 7k  (x1) park: yellow1 far < park | park inst
+    2 draws 7k  (x1) park: blue2 far < park | park inst
+ff1 240s WHAT FLYING 362 draws, 1071k triangles, asked 209, hidden 23; about: shield heli shield swat soldier swat jet walker flyer shield walker; looking -0.63,0.00,-0.77
+    188 draws 483k  (x94) house and the rest
+    130 draws 458k  (x65) park
+    18 draws 61k  (x9) neighbours
+    6 draws 27k  (x3) robots
+    10 draws 25k  (x10) shadows
+    6 draws 16k  (x3) plants
+    4 draws 0k  (x2) squad
+  -- most draws
+    34 draws 68k  (x17) food batch | things inst
+    20 draws 39k  (x10) ? | Lambert
+    12 draws 45k  (x6) park ground | park
+    10 draws 30k  (x5) stood | things
+    8 draws 0k  (x4) signs | Lambert
+    8 draws 8k  (x4) park: lights < park | park inst
+    8 draws 7k  (x4) scrapes < knocked car < knocked car | Lambert
+    8 draws 15k  (x4) food batch | things: glass inst
+    6 draws 11k  (x3) park ground < park | park
+    6 draws 10k  (x3) ? | things inst
+    6 draws 78k  (x3) park: the far view < park | park
+    6 draws 1k  (x3) ? | Shader
+    4 draws 2k  (x2) ? | things
+    4 draws 3k  (x2) park: thing < park | the park plants inst
+    4 draws 37k  (x2) scooter | things
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    4 draws 2k  (x2) left wrist: the watch < wrist < Armature < Scene | Standard
+    4 draws 39k  (x2) army | Standard batch
+    3 draws 3k  (x3) SHADOW ? | Depth
+    2 draws 8k  (x2) SHADOW army | Depth batch
+    2 draws 3k  (x1) the plants | the plants
+    2 draws 2k  (x1) the house plants | the house plants
+    2 draws 11k  (x1) the grass | the grass
+    2 draws 0k  (x1) left wrist: the watch < wrist < Armature < Scene | Basic
+    2 draws 0k  (x1) park: streams < park | Shader
+    2 draws 0k  (x1) park: the estuary < park | Shader
+    2 draws 0k  (x1) park: sea < park | Shader
+    2 draws 13k  (x1) park: trees, near < park | park: trees
+    2 draws 2k  (x1) park: trees < park | park: trees
+    2 draws 0k  (x1) park: the far shore < park | Basic
+    2 draws 0k  (x1) park: numbers < park | Lambert
+    2 draws 0k  (x1) park: street names < park | Lambert
+    2 draws 3k  (x1) park: sign posts < park | Lambert inst
+    2 draws 9k  (x1) park: street lamps < park | park
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    2 draws 5k  (x1) park: blue2 mid < park | park inst
+    2 draws 1k  (x1) park: blue1 mid < park | park inst
+    2 draws 2k  (x1) park: far car < park | park inst
+    2 draws 10k  (x1) park: yellow1 near < park | park inst
+    2 draws 4k  (x1) park: red1 mid < park | park inst
+  -- most triangles
+    6 draws 78k  (x3) park: the far view < park | park
+    2 draws 71k  (x1) park: trees, far < park | park: far trees
+    34 draws 68k  (x17) food batch | things inst
+    2 draws 64k  (x1) Christmas round the park: road < park | the park's decorations
+    12 draws 45k  (x6) park ground | park
+    20 draws 39k  (x10) ? | Lambert
+    4 draws 39k  (x2) army | Standard batch
+    4 draws 37k  (x2) scooter | things
+    2 draws 36k  (x1) Christmas round the park: back < park | the park's decorations
+    10 draws 30k  (x5) stood | things
+    2 draws 26k  (x1) clatterjacks | Standard batch
+    2 draws 23k  (x1) knocked car < knocked car | things
+    2 draws 22k  (x1) ? | Basic inst
+    2 draws 20k  (x1) knocked car < knocked car | things inst
+    2 draws 18k  (x1) l_handMeshNode < Armature < Scene | suit: his own hand skin
+    2 draws 18k  (x1) r_handMeshNode < Armature < Scene | suit: his own hand skin
+    4 draws 15k  (x2) suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k  (x4) food batch | things: glass inst
+    2 draws 13k  (x1) tin cans < something to aim at | Physical inst
+    2 draws 13k  (x1) park: trees, near < park | park: trees
+    2 draws 12k  (x1) park: red1 near < park | park inst
+    2 draws 12k  (x1) scooter | things inst
+    2 draws 11k  (x1) the grass | the grass
+    6 draws 11k  (x3) park ground < park | park
+    2 draws 11k  (x1) park: yellow2 near < park | park inst
+    2 draws 10k  (x1) melons < something to aim at | Physical inst
+    6 draws 10k  (x3) ? | things inst
+    2 draws 10k  (x1) park: yellow1 near < park | park inst
+    2 draws 10k  (x1) crowd jasmine 3 < crowd round the park | crowd jasmine
+    2 draws 10k  (x1) <neighbour: maureen> | Lambert skin
+    2 draws 10k  (x1) <neighbour: len> | Lambert skin
+    2 draws 10k  (x1) crowd myrtle 3 < crowd round the park | crowd myrtle
+ff1 240s PROBLEMS 1 warning sharper: strips could not be checked
