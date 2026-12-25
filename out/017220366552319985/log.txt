@@ -1,0 +1,15 @@
+i_pl 48s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+i_pl 48s RESULT v1 sandybay 60 Mbps menu 6000: title 477 pressed 24519 ready 25032 (513 after) in 27595 (3076 after) all 27792 | MB down by ready 62.9 by in 62.9 files 289 total 196.1 | busy 1338 worst 167 after ready worst 84
+i_pl 48s  marks menu-done 18565 | models-in 18568 | level 18869 | atlas 21008 | spawns 21269 | photos 21313 | warmup 21708 | warm-tex 22667 | warm-refl 24021 | warm-geo 24021 | go 24515 | warm-frame 24775 | waiting 24923 | chosen 24923 | ready 24925 | family 24978 | in-lisa 24980 | in-joan 25383 | in-tommy 25837 | in-karen 26153 | in-paul 26391 | in-michael 26677 | in-sophie 26956 | in-jimmy 27284 | photos-late 27590
+i_pl 48s  while choosing: busy 931 stops [[21069,167],[21664,113],[22043,126],[24015,166],[24181,73]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+i_pl 48s  long 288+154 21069+167 24015+166
+i_pl 49s  gpu {"shaders":153,"texs":290,"geos":436,"heap":372,"peak":0,"now":0,"parts":0}
+i_pl 49s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 8: 12.4; family 18: 12.0; js 217: 2.4; surfaces 2: 1.7; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+i_pl 78s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+i_pl 78s RESULT v2 sandybay 60 Mbps menu 6000: title 417 pressed 24453 ready 24551 (98 after) in 26363 (1910 after) all 26636 | MB down by ready 0.0 by in 0.0 files 3 total 2.0 | busy 1386 worst 453 after ready worst 73
+i_pl 78s  marks menu-done 537 | models-in 540 | level 940 | atlas 3271 | spawns 3511 | photos 3559 | warmup 3850 | warm-tex 4521 | warm-refl 5785 | warm-geo 5785 | warm-frame 6783 | waiting 6875 | go 24434 | chosen 24434 | ready 24447 | family 24505 | in-lisa 24506 | in-joan 24856 | in-tommy 25159 | in-karen 25349 | in-paul 25559 | in-michael 25781 | in-sophie 25965 | in-jimmy 26143 | photos-late 26359
+i_pl 78s  while choosing: busy 1165 stops [[1462,87],[3298,151],[3791,121],[5779,130],[5909,453]] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+i_pl 78s  long 95+168 3298+151 5909+453
+i_pl 78s  gpu {"shaders":104,"texs":213,"geos":343,"heap":295,"peak":0,"now":0,"parts":0}
+i_pl 78s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+i_pl 79s PROBLEMS 1 warning sharper: strips could not be checked
