@@ -2,3 +2,6 @@ SBmis 12s tommy roam: ready-made, 1701 ms, key fin|map sandybay|111.1brjje4yey0l
 SBmis 20s karen hangry: ready-made, 1211 ms, key fin|map sandybay|111.1brjje4yey0lu|b81df1f7f8.6b399e5c37.8ad883da80
 SBmis 32s joan roam: ready-made, 1867 ms, key fin|map sandybay|111.1brjje4yey0lu|b81df1f7f8.6b399e5c37.8ad883da80
 SBmis 46s jimmy fling: ready-made, 2172 ms, key fin|map sandybay fling|118.o6ea6uzkansx|b81df1f7f8.6b399e5c37.8ad883da80
+SBmis 56s lisa fling: ready-made, 1211 ms, key fin|map sandybay fling|118.o6ea6uzkansx|b81df1f7f8.6b399e5c37.8ad883da80
+SBmis 56s the ready-made map is used every time
+SBmis 56s no errors
