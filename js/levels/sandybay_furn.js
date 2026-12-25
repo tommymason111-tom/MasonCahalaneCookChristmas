@@ -452,7 +452,7 @@ export function framed(k, axis, c, a, y, w, h, d, tex, { frameCol = 0x1e1f21, mo
 }
 // a low LED downlight in a ceiling (a bright disc)
 // (a rolled white rim standing a few millimetres proud of the ceiling, sloping in to the lamp set back in the middle of it)
-let RIM = null;
+let RIM = null, DISC = null;
 export function downlight(k, x, y, z) {
-  if (!RIM) { RIM = new THREE.LatheGeometry([[0.0475, -0.001], [0.0465, -0.0052], [0.044, -0.0066], [0.0405, -0.006], [0.0375, -0.0035], [0.034, -0.0012]].map(p => new THREE.Vector2(...p)), 20); }
-  k.parts.push(part(RIM.clone(), 0xecebe6, [x, y, z])); k.cyl(0.0345, 0.0345, 0.001, x, y - 0.001, z, 0xd8d4ca, 20); k.lamp(x, y - 0.0022, z, 0xfff6e6, 0.026, false); }
+  if (!RIM) { RIM = new THREE.LatheGeometry([[0.0475, -0.001], [0.0465, -0.0052], [0.044, -0.0066], [0.0405, -0.006], [0.0375, -0.0035], [0.034, -0.0012]].map(p => new THREE.Vector2(...p)), 20); DISC = new THREE.CircleGeometry(0.0345, 20).rotateX(Math.PI / 2); }
+  k.parts.push(part(RIM.clone(), 0xecebe6, [x, y, z])); k.parts.push(part(DISC.clone(), 0xd8d4ca, [x, y - 0.0015, z])); k.lamp(x, y - 0.0022, z, 0xfff6e6, 0.026, false); }

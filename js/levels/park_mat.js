@@ -70,6 +70,7 @@ const VERT_MAIN = `
   if ( pkL == ${LAYERS.water ? LAYERS.water.index : 99} ) vPk.xy += uWater;
   if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = - 1.0; }      // (a colour lighter than its picture: kept in fours; its picture drawn softer, and dry)
   if ( pkL == ${LAYERS.tarmac.index} ) vTint *= vec3( 0.735, 0.613, 0.625 );      // (the map lays the roads 1.36, 1.63, 1.6 times as light as a plainer, bluer picture they once had: tools/parkmap/make.py. Now they're the very stones the paint's on)
+  if ( pkL == ${LAYERS.paving.index} && pkP != 8 ) vTint *= vec3( 0.92, 0.70, 0.62 );      // (brick-red blocks: the old light over them was browner than the sky is)
   if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
     float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
     vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 253.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, s > 253.5 && s < 254.5 ? - 1.0 : a ); }`;
@@ -146,7 +147,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => 'park-18'; return m;
+  m.customProgramCacheKey = () => 'park-19'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {

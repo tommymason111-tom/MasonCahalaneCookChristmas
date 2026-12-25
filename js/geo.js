@@ -2,6 +2,7 @@
 // vertex colours — that keeps draw calls tiny, which is what keeps the Quest at 72fps.
 import * as THREE from 'three';
 import './sunside.js';
+import { mark as twinMark } from './levels/twin.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
@@ -25,6 +26,7 @@ export function part(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 
   const arr = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
   g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+  if (!WIND_TAG.cur) twinMark(g, geo);      // (a moulding, or a box with soft edges: twin.js)
   if (WIND_TAG.cur) g.userData.wind = WIND_TAG.cur; else if (LOOK.cur) LOOK.cur(g, color, geo, rot, pos);
   return g;
 }

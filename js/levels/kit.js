@@ -12,6 +12,7 @@ import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js';
 import { onLeave, step } from '../pace.js';
 import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
+import { twins, twin } from './twin.js';
 
 // THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
 // each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
@@ -310,7 +311,7 @@ export class Kit {
     let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
     for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
-    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); this.scene.add(new THREE.Mesh(merge(list), walls.length ? PAINTED() : vcLambert)); await step(); }      // (a patch with painted walls in it is still one draw)
+    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); const t = twins(list), m = new THREE.Mesh(merge(t ? t.list : list), walls.length ? PAINTED() : vcLambert); this.scene.add(t ? twin(m, t) : m); await step(); }      // (a patch with painted walls in it is still one draw)
     await step(); windyFlush(this.scene); await step();
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);

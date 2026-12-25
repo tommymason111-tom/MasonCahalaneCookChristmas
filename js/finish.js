@@ -7,6 +7,7 @@
 //   looks({ colours, inside }) while a house is being built: which colours are what (js/levels/tewkes_looks.js), and crisp box edges rounded off; looks(null) after
 //   give(name, picture)        surfaces.js hands over the pictures (assets/surfaces/finish.*, made by tools/surfaces/finish.py) as they come
 import * as THREE from 'three';
+import { corners } from './levels/twin.js';
 import { vcLambert, LOOK } from './geo.js';
 
 // (joinery and wood: which way its strokes or its grain run)
@@ -72,7 +73,7 @@ export function moulding(P, len, m0 = 0, m1 = 0, o0 = 0, o1 = 0) { const pos = [
   for (let i = 0; i < n - 1; i++) { const a = P[i], b = P[i + 1], f = face(i), near = (g) => g[0] * f[0] + g[1] * f[1] > 0.8 ? g : f, na = near(soft(i)), nb = near(soft(i + 1)), A = [end(-1, a), a[1], a[0]], B = [end(1, a), a[1], a[0]], C = [end(1, b), b[1], b[0]], D = [end(-1, b), b[1], b[0]];
     for (const [p, q] of [[A, na], [B, na], [C, nb], [A, na], [C, nb], [D, nb]]) { pos.push(...p); nor.push(0, q[1], q[0]); } }
   for (const s of [-1, 1]) if (!(s < 0 ? m0 || o0 : m1 || o1)) for (let i = 1; i < n - 1; i++) { const T = [P[0], P[i], P[i + 1]]; if (s > 0) T.reverse(); for (const p of T) { pos.push(s * len / 2, p[1], p[0]); nor.push(s, 0, 0); } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3)); return g; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3)); g.userData.prof = { n, keep: corners(P), ends: [-1, 1].filter(s => !(s < 0 ? m0 || o0 : m1 || o1)).length, flip: [-1, 1].filter(s => !(s < 0 ? m0 || o0 : m1 || o1)).map(s => s > 0), count: pos.length / 3 }; return g; }
 
 // ---------------------------------------------------------------- while a house is being built
 // (everything made inside of(kind, () => { ... }) is made of that, whatever its colour: 'paint', 'wood', 'metal', 'gloss', 'cloth', or '' for nothing special)
