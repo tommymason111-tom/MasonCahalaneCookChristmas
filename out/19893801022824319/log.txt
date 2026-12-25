@@ -1,0 +1,3 @@
+q1ipa 15s SAYS sharper: strips could not be checked
+q1ipa 28s module {"got":0,"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"💬 Talk to Nan","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":"3.7"},"asks":0,"joan":true}
+q1ipa 29s label {"t":0,"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"💬 Talk to Nan","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":"3.4"}}

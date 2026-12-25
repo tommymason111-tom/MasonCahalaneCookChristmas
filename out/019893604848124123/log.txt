@@ -1,0 +1,22 @@
+Po3n1b 24s NEW tommy:tewkes:roam: button at 2 s, title 1500 ms, last card at 9833; IN 6556 ms after the last card, 8 there
+Po3n1b 24s    TITLE: 1501 ms, fair 1329 (ran 1249, stood in line 172; graphics ran 1305, in line 290)
+Po3n1b 24s    CARDS: 9834 ms, fair 8179 (ran 5084, stood in line 1655; graphics ran 10589, in line 7030)
+Po3n1b 24s    AFTER THE LAST: 6523 ms, fair 5439 (ran 2576, stood in line 1084; graphics ran 8985, in line 5913)
+Po3n1b 24s    FIRST SECONDS: 3203 ms, fair 2742 (ran 1662, stood in line 461; graphics ran 2037, in line 1177)
+Po3n1b 24s    211 shaders; early 42,99; rehearsed 103.8 48.3 36 20 15.8 19.1 11.7 9.4 9.2 8.7 9.4 9.4 16.6 9.3 25.2 18.3 17.7 16.7 13.7 13.8 10.1 10.1 12.4 15.2 11.2 11.2
+Po3n1b 24s    marks: menu-done -3606, models-in -3601, hall -3493, hall-made -3298, hall-hands -2297, level -1951, hall-up -1625, atlas -119, spawns -63, vr-click 6, vr-session 8, hall-all 20, photos 1176, light 2796, warmup 2796, family-ahead 2797, details 2808, warm-tex 6484, warm-refl 6489, level 7132, atlas 9163, spawns 9291, photos 9363, go 9462, light 9754, warmup 9755, family-ahead 9755, details 9756, warm-tex 12584, warm-refl 13731, warm-geo 14274, warm-frame 14852, made 14862, waiting 14862, chosen 14862, family 14863, in-joan 14864, in-lisa 14867, in-charli 14875, in-karen 14889, in-paul 14890, in-michael 14891, in-sophie 14893, in-jimmy 14894, photos-late 14895, all-in 14917, ready 14918, ready 14923, left-done 14992, walls 15092, sent 15320, nearly 16331, rehearsed 16331, vr-frame 16336
+Po3n1b 24s    choosing: 480 pictures, gap middle 18 1in20 46 worst 101, over 50: 15 over 100: 1; own middle 1.3
+Po3n1b 24s    lights: 268 pictures, gap middle 20 1in20 56 worst 98, over 50: 18 over 100: 0; own middle 0.9
+Po3n1b 24s    house: 121 pictures, gap middle 23 1in20 40 worst 51, over 50: 1 over 100: 0; own middle 11.6
+Po3n1b 24s    own in the house, each half second: 15.2 10.1 9.9 11.6 14.7 12.2
+Po3n1b 55s OLD tommy:tewkes:roam: button at 4 s, title 1500 ms, last card at 9938; IN 12191 ms after the last card, 8 there
+Po3n1b 55s    TITLE: 1502 ms, fair 785 (ran 407, stood in line 717; graphics ran 849, in line 895)
+Po3n1b 55s    CARDS: 9863 ms, fair 6105 (ran 3113, stood in line 3758; graphics ran 4941, in line 6292)
+Po3n1b 55s    AFTER THE LAST: 12209 ms, fair 8427 (ran 5418, stood in line 3782; graphics ran 6065, in line 5889)
+Po3n1b 55s    FIRST SECONDS: 3177 ms, fair 2016 (ran 1131, stood in line 1161; graphics ran 956, in line 1435)
+Po3n1b 55s    134 shaders; early ; rehearsed 145.1 54.2 41.3 19.5 21.7 25.4 41.5 21.1 28.4 20.1 21.7 30.3 22.4 17.9 19.3 27.2 40.7 22.7 30.9 17 18.2 18.1 29 47.7 24.9 15.2
+Po3n1b 55s    marks: menu-done -4801, models-in -4793, hall -4683, hall-made -4212, level -3123, hall-hands -2445, hall-up -1528, vr-click 9, vr-session 15, hall-all 93, atlas 5950, spawns 6246, photos 6503, level 7685, go 9524, level 10187, atlas 12740, spawns 12964, photos 13031, light 13616, warmup 13616, warm-tex 14618, warm-refl 15704, warm-geo 15704, warm-frame 16360, ready 16374, family 16390, in-lisa 16391, in-joan 16651, in-charli 17169, in-karen 17330, in-paul 17803, in-michael 18296, in-sophie 18443, in-jimmy 18942, photos-late 19073, details 19085, all-in 19094, ready 19094, left-done 20194, walls 20258, sent 20582, rehearsed 22061, vr-frame 22071
+Po3n1b 55s    choosing: 403 pictures, gap middle 22 1in20 49 worst 135, over 50: 19 over 100: 4; own middle 1.5
+Po3n1b 55s    lights: 477 pictures, gap middle 21 1in20 53 worst 125, over 50: 31 over 100: 4; own middle 1.0
+Po3n1b 55s    house: 66 pictures, gap middle 43 1in20 77 worst 88, over 50: 18 over 100: 0; own middle 23.9
+Po3n1b 55s    own in the house, each half second: 21.2 27.3 31.9 21.8 22.5 28.6
