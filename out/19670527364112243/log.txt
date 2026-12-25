@@ -1,0 +1,13 @@
+g6 38s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+g6 48s hedgenear draws 115 triangles 292765
+g6 49s laurelclose draws 122 triangles 316290
+g6 52s shrubs draws 157 triangles 483729
+g6 55s bay draws 277 triangles 780259
+g6 56s tree2 draws 109 triangles 298344
+g6 57s garland draws 153 triangles 579150
+g6 58s holly draws 153 triangles 568766
+g6 60s fern draws 175 triangles 629339
+g6 61s hallv draws 163 triangles 524177
+g6 62s box draws 160 triangles 554135
+g6 62s memory {"geometries":470,"textures":334}
+g6 62s PROBLEMS 1 warning sharper: strips could not be checked
