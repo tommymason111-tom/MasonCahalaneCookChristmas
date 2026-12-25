@@ -1,0 +1,5 @@
+ctw 28s {"cars":[["captur",5,3.52,0],["ecosport",-3.96,9.97,1.57],["juke",10.34,9.97,1.57],["bmw",-9.41,9.97,1.57]]}
+ctw 39s bmw f34 draws 170 triangles 415261
+ctw 41s bmw r34 draws 106 triangles 192774
+ctw 42s bmw side draws 118 triangles 207292
+ctw 42s PROBLEMS 2 warning sharper: strips could not be checked
