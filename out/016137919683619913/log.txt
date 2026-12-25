@@ -1,0 +1,10 @@
+ch_b 42s ok Barry over nearest 0.33 at 13.4 m/s; ouch_wah bonk
+ch_b 42s ok Des over nearest 0.39 at 12.3 m/s; body_fall ouch_oof ouch_wah bonk
+ch_b 42s ok Wilf over nearest 0.53 at 13.1 m/s; ouch_wah bonk
+ch_b 42s ok Barry over nearest 0.43 at 12.4 m/s; body_fall ouch_oof ouch_groan ouch_wah bonk
+ch_b 42s ok Des over nearest 0.52 at 12.8 m/s; body_fall ouch_oof ouch_groan ouch_wah bonk
+ch_b 42s ok Dot over nearest 0.51 at 11.9 m/s; ouch_up body_fall ouch_oof ouch_groan ouch_wah bonk
+ch_b 42s ok Geoff over nearest 0.43 at 13.5 m/s; body_fall ouch_oof ouch_up ouch_groan bonk
+ch_b 42s ok Barry over nearest 0.33 at 12.1 m/s; body_fall ouch_oof ouch_wah bonk
+ch_b 42s {"over":8,"jumped":0,"clear":0,"nothing":0}
+ch_b 42s no errors
