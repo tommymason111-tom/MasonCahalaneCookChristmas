@@ -1,0 +1,8 @@
+cost1_sandybay 51s old programs 144, pictures 258, shapes 381, in the air -
+cost1_sandybay 51s new programs 143, pictures 262, shapes 385, in the air 754
+cost1_sandybay 87s step           old: 141 draws 601560 tris, js 0.00 ms, chip 0.0 ms; new: 142 draws 602136 tris, js 0.00 ms, chip 0.0 ms; chip NaN%
+cost1_sandybay 88s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+cost1_sandybay 88s PROBLEMS 2 warning sharper: strips could not be checked
+   warning things scooter TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:43063/js/sharper.js?v=af8f9258bd:33:113)
+    at async Module.sharpen (http://localhost:43063/js/things.js

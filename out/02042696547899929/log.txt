@@ -1,0 +1,21 @@
+h5 56s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+h5 67s deck draws 143 triangles 616554
+h5 72s front draws 262 triangles 834273
+h5 74s frontnear draws 287 triangles 796588
+h5 75s drive draws 154 triangles 438688
+h5 76s hedgenear draws 104 triangles 270092
+h5 78s lawn draws 178 triangles 509195
+h5 79s laurelnear draws 111 triangles 295978
+h5 80s corner draws 106 triangles 254423
+h5 81s palm draws 144 triangles 381769
+h5 82s green draws 299 triangles 881376
+h5 84s planter draws 271 triangles 749913
+h5 85s road draws 101 triangles 272384
+h5 86s lawnfeet draws 137 triangles 517947
+h5 87s lounge draws 236 triangles 681873
+h5 89s path draws 292 triangles 973770
+h5 90s posy draws 96 triangles 249679
+h5 90s memory {"geometries":494,"textures":352}
+h5 90s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
