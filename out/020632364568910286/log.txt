@@ -58,3 +58,12 @@ gl_ud_t 56s 0 without patches 98 draws 258 755871 a folded shirt,a pair of jeans
 gl_ud_t 58s 0 with patches 98 draws 258 756079 a folded shirt,a pair of jeans,a folded jumper,a folded shirt,a folded jumper,a folded shirt
 gl_ud_t 60s 1 without patches 90 draws 133 400107 the fruit bowl,a satsuma,a satsuma,a satsuma,a satsuma,a satsuma
 gl_ud_t 62s 1 with patches 90 draws 134 400295 the fruit bowl,a satsuma,a satsuma,a satsuma,a satsuma,a satsuma
+gl_ud_t 63s 2 without patches 56 draws 132 315837 FOOD cokezero,FOOD lemonade,FOOD lemonade,FOOD beercan,FOOD j20,FOOD beercan
+gl_ud_t 65s 2 with patches 56 draws 133 315949 FOOD cokezero,FOOD lemonade,FOOD lemonade,FOOD beercan,FOOD j20,FOOD beercan
+gl_ud_t 66s 3 without patches 94 draws 198 519736 the kettle,a mug,a mug,a mug,the snow globe,FOOD choc
+gl_ud_t 68s 3 with patches 94 draws 196 518952 the kettle,a mug,a mug,a mug,the snow globe,FOOD choc
+gl_ud_t 71s 4 without patches 100 draws 244 670860 the pin cushion,a cotton reel,a cotton reel,a cotton reel,a cotton reel,a cotton reel
+gl_ud_t 73s 4 with patches 100 draws 246 687720 the pin cushion,a cotton reel,a cotton reel,a cotton reel,a cotton reel,a cotton reel
+gl_ud_t 74s 5 without patches 48 draws 109 217336 a jar of screws,a jar of nails,a jar of screws,a jar of nails,a jar of screws,a jar of nails
+gl_ud_t 75s 5 with patches 48 draws 110 217426 a jar of screws,a jar of nails,a jar of screws,a jar of nails,a jar of screws,a jar of nails
+gl_ud_t 75s PROBLEMS 1 warning sharper: strips could not be checked
