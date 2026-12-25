@@ -1,0 +1,20 @@
+p='js/xmas/extras/wood_folk.js'; t=open(p).read()
+def r(a,b,n=1):
+    global t; assert t.count(a)==n,(a[:70],t.count(a)); t=t.replace(a,b)
+r("this.in = new Way(TRACK); this.out = new Way([TRACK[TRACK.length - 2], TRACK[TRACK.length - 1], ...OFF]);","this.in = this.out = new Way([...TRACK, ...OFF]);")
+i=t.index("    // (the way off starts from where the way in stopped)\n"); j=t.index("  }\n",i); t=t[:i]+"    this.stop = this.from = new Way(TRACK).L + 1.1;      // (where she pulls up: just past the lamp, so you can see her without turning, on a phone too)\n"+t[j:]
+r("HOLD = 11.5, NIGH = 4.4;","HOLD = 11.5, NIGH = 9;")
+r("till he roars, and then till she's out of his way)","till he roars, when he comes on a step or two, clear of the way she'll go)")
+r("sled.s > sled.from + 6.5 || this.t > T + 4;","sled.s > sled.from + 4 || this.t > T + 4;"); r("this.hold === HOLD ? 1.7 : 2.4, 4, dt);","this.hold === HOLD ? 1.7 : 2.6, 4, dt);")
+r("faun.put(1.15, -1.9, -0.5);","faun.put(-1.0, -1.7, 0.3);"); r("this.come(faun, 0.30, 2.2, 2.0);","this.come(faun, -0.30, 2.3, 1.6);")
+r("W.halo(5, L.x, L.dy + 1.6, L.z, L.G.visible ? 3.1 : 0, 0.20 * k, 0.125 * k, 0.05 * k); }","W.halo(5, L.x, L.dy + 1.6, L.z, L.G.visible ? 3.1 + 3.2 * f : 0, (0.20 + 0.42 * f) * k, (0.125 + 0.25 * f) * k, (0.05 + 0.08 * f) * k); }")
+r("  warm(k) { const U = this.W.U, L = this.lion;","  warm(k) { const U = this.W.U, L = this.lion, f = L && L.act && L.act.n === 'roar' ? ease(L.act.t / 0.5) * (1 - ease((L.act.t - 1.6) / 1.4)) : 0;")
+open(p,'w').write(t)
+p='js/xmas/extras/wardrobe.js'; t=open(p).read()
+r("for (const k of [0.85, 0.62, 0.42]) for (let i = 0; i < 4; i++) col.push(0.50, 0.86, 1.45, k);","for (const [k, r, g, b] of [[1, 0.36, 0.78, 1.55], [0.50, 0.62, 1.05, 1.75], [0.72, 0.36, 0.78, 1.55]]) for (let i = 0; i < 4; i++) col.push(r, g, b, k);")
+r("m = (c.y0 + c.y1) / 2, h = (c.y1 - c.y0) / 2;","m = (c.y0 + c.y1) / 2, h = (c.y1 - c.y0) / 2, back = -Math.min(0.24, (c.d || 0.42) - 0.03);")
+a="four([-w * 0.80, m - h * 1.5, -0.24], [w * 0.80, m - h * 1.5, -0.24], [w * 0.80, m + h * 1.5, -0.24], [-w * 0.80, m + h * 1.5, -0.24]);"
+r(a,"four([-w * 0.95, m - h * 1.65, back], [w * 0.95, m - h * 1.65, back], [w * 0.95, m + h * 1.6, back], [-w * 0.95, m + h * 1.6, back]);")
+r("four([-w * 0.85, 0.014, 1.15], [w * 0.85, 0.014, 1.15], [w * 0.85, 0.014, -0.45], [-w * 0.85, 0.014, -0.45]);","four([-w * 1.05, 0.014, 1.30], [w * 1.05, 0.014, 1.30], [w * 1.05, 0.014, -0.50], [-w * 1.05, 0.014, -0.50]);")
+r("clamp((4.2 - bd) / 1.8, 0, 1)","clamp((6.2 - bd) / 2, 0, 1)")
+open(p,'w').write(t)
