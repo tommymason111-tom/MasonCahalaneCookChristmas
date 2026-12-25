@@ -1,0 +1,8 @@
+ny_dv 28s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":134}
+ny_dv 29s time ["night",0.55,1,1]
+ny_dv 61s h tw_bed night draws 358 triangles 1525809 mid 358,1525817 {"walls":534,"near":48,"from":81,"asked":224,"hid":60,"ready":true}
+ny_dv 61s v tw_bed night draws 259 triangles 600998 
+ny_dv 62s time ["night",0.55,1,1]
+ny_dv 82s h tw_liv night draws 349 triangles 1267567 mid 349,1267571 {"walls":534,"near":48,"from":81,"asked":183,"hid":21,"ready":true}
+ny_dv 82s v tw_liv night draws 194 triangles 456701 
+ny_dv 83s time ["night",0.55,1,1]

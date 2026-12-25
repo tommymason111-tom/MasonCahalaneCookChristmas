@@ -1,1 +1,6 @@
 lFtewkes 11s OLD SAYS sharper: strips could not be checked
+lFtewkes 33s OLD the picture it's known in: 36.8 ms, of which putting things on it 12.4; the 60 before the house was sorted: middle 19.1; 0 pictures getting it ready, middle 0.0 worst 0.0; things on the floor 4, sunk in it 0
+lFtewkes 65s NEW the picture it's known in: 22.5 ms, of which putting things on it 5.1; the 60 before the house was sorted: middle 18.8; 22 pictures getting it ready, middle 20.8 worst 56.0; things on the floor 4, sunk in it 0
+lFtewkes 94s NEW the picture it's known in: 19.9 ms, of which putting things on it 0.9; the 60 before the house was sorted: middle 14.9; 15 pictures getting it ready, middle 14.0 worst 19.5; things on the floor 4, sunk in it 0
+lFtewkes 126s OLD the picture it's known in: 69.3 ms, of which putting things on it 12.3; the 60 before the house was sorted: middle 18.3; 0 pictures getting it ready, middle 0.0 worst 0.0; things on the floor 4, sunk in it 0
+lFtewkes 126s PROBLEMS 1 warning sharper: strips could not be checked
