@@ -1,0 +1,1 @@
+fn_c 14s console sharper: strips could not be checked
