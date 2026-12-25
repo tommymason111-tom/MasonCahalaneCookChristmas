@@ -1,0 +1,15 @@
+sd_tewkes 64s 0 pictures
+sd_tewkes 64s BIG 2 times, at 0.2, 0.3 s: texSubImage2D 24576 KB (3553,0,0,0,6408,5121) Object.texSubImage2D  cdn.js 23738 < uploadTexture  cdn.js 25404 < WebGLTextures.setTexture2D  cdn.js 24790 < WebGLRenderer.initTexture  cdn.js 31676 < Hung.load  hung.js 36
+sd_tewkes 64s BIG 2 times, at 1.4, 3.0 s: texSubImage2D 2048 KB (3553,0,0,0,6408,5121) Object.texSubImage2D  cdn.js 23738 < uploadTexture  cdn.js 25404 < WebGLTextures.setTexture2D  cdn.js 24790 < WebGLRenderer.initTexture  cdn.js 31676 < Extras.ready  extras.js 74
+sd_tewkes 64s BIG 1 times, at 1.5 s: texSubImage2D 324 KB (3553,0,0,0,6408,5121) Object.texSubImage2D  cdn.js 23738 < uploadTexture  cdn.js 25404 < WebGLTextures.setTexture2D  cdn.js 24790 < WebGLRenderer.initTexture  cdn.js 31676 < Extras.ready  extras.js 74
+sd_tewkes 64s BIG 1 times, at 2.3 s: texSubImage2D 2534 KB (3553,0,0,0,6408,5121) Object.texSubImage2D  cdn.js 23738 < uploadTexture  cdn.js 25404 < WebGLTextures.setTexture2D  cdn.js 24790 < WebGLRenderer.initTexture  cdn.js 31676 < Extras.ready  extras.js 74
+sd_tewkes 64s BIG 1 times, at 2.8 s: texSubImage2D 1280 KB (3553,0,0,0,6408,5121) Object.texSubImage2D  cdn.js 23738 < uploadTexture  cdn.js 25404 < WebGLTextures.setTexture2D  cdn.js 24790 < WebGLRenderer.initTexture  cdn.js 31676 < Extras.ready  extras.js 74
+sd_tewkes 64s BIG 1 times, at 3.3 s: texSubImage2D 261 KB (3553,0,0,0,6408,5121) Object.texSubImage2D  cdn.js 23738 < uploadTexture  cdn.js 25404 < WebGLTextures.setTexture2D  cdn.js 24790 < WebGLRenderer.initTexture  cdn.js 31676 < Extras.ready  extras.js 74
+sd_tewkes 64s every: Infinity a picture texSubImage2D 256.0 KB (0,0,6408,5121)
+sd_tewkes 64s every: Infinity a picture texSubImage2D 128.0 KB (0,0,6408,5121)
+sd_tewkes 64s every: Infinity a picture texSubImage2D 64.0 KB (0,0,6408,5121)
+sd_tewkes 64s every: Infinity a picture texSubImage2D 16.0 KB (0,0,6408,5121)
+sd_tewkes 64s every: Infinity a picture texSubImage2D 4.0 KB (0,0,6408,5121)
+sd_tewkes 64s every: Infinity a picture texSubImage2D 1.0 KB (0,0,6408,5121)
+sd_tewkes 64s every: Infinity a picture texSubImage2D 0.0 KB (0,0,1,1,6408)
+sd_tewkes 64s no errors
