@@ -30,7 +30,7 @@ import { PEOPLE, STREET, TALKS } from './npc_people.js';
 import { PoolGame, pose as over, cue as along, down } from './npc_pool.js';
 import { sipOf } from './sips.js';
 import { Walkers } from './walkers.js'; import { ANYBODY } from './walkers_people.js'; import { ride, scoop } from './bonnet.js';
-import { ouch, loadOuch } from './ouch.js'; import { join } from './npcvoice.js'; import { cross, mutter, polite, witness, fist, clench, puddle } from './rude.js';
+import { ouch, loadOuch } from './ouch.js'; import { join } from './npcvoice.js'; import { cross, mutter, polite, witness, fist, arms, clench, puddle } from './rude.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _h = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const AT = './assets/folk/', IN = 42, OUT = 60, pace = () => (Ragdoll.pace ? Ragdoll.pace() : null), rnd = (a, b) => a + Math.random() * (b - a), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), pick = (L) => L[Math.floor(Math.random() * L.length)];
@@ -69,7 +69,7 @@ class Local extends SquadMember {
     this.rag.constrain = (root) => { if (this.seated || this.glide || this.fixed) return; const b = room.bounds; if (root.x > b.x0 && root.x < b.x1 && root.z > b.z0 && root.z < b.z1) near(root); if (park) { const g = park.good; park.good = me; park.push(root, 0.22); park.good = g; } };      // (good: the park's note of where YOU last stood)
     for (const q of this.rag.list) q.body.local = true; this.mem = N.memory(P.id); this.tag = tagOf(P.name, P.color); N.g.scene.add(this.tag);
     if (P.prop === 'cue') { this.cue = new THREE.Mesh(cueShape(), cueMat()); this.cue.castShadow = true; N.g.scene.add(this.cue); } else if (P.prop) { this.prop = new Item(P.prop === 'tea' ? 'coffee' : P.prop).obj; this.prop.scale.setScalar(1); N.g.scene.add(this.prop); }
-    { const R = this.rag, was = R.animate; R.animate = (...a) => { this.cup(a[0]); if (this.fistT > 0) clench(this); return was.apply(R, a); }; }
+    { const R = this.rag, was = R.animate; R.animate = (...a) => { this.cup(a[0]); if (this.fistT > 0 || this.rage) clench(this); return was.apply(R, a); }; }
     this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this); join(this);
   }
   // ---- words
@@ -81,18 +81,18 @@ class Local extends SquadMember {
   seatHere() { const s = this.home; return s.info || (s.info = { h: s.h, table: s.h > 0.7 ? 1.08 : s.h > 0.48 ? 0.74 : 0, seat: null, front: s.front || 0.2 }); }
   get atHome() { const r = this.rag.root, s = this.home; return Math.hypot(r.x - s.x, r.z - s.z) < 0.25; }
   // ---- what they do with themselves. (pickSpot: character.js asks where to wander to)
-  pickSpot() { const P = this.P; this.nextMove = rnd(7, 16); if (this.shot || this.seated || this.have || this.N.scene2 && this.N.scene2.who.includes(this)) return; const you = this.distToPlayer < 3.6 || this.speakT > 0;
+  pickSpot() { const P = this.P; this.nextMove = rnd(7, 16); if (this.rage || this.shot || this.seated || this.have || this.N.scene2 && this.N.scene2.who.includes(this)) return; const you = this.distToPlayer < 3.6 || this.speakT > 0;
     if (!this.home.h && this.home.way && !this.N.scare) { if (you) return; const L = this.home.way.filter(w => Math.hypot(w[0] - this.pos.x, w[1] - this.pos.z) > 0.8); if (L.length) { const w = pick(L); this.faceYaw = null; this.goTo(w[0], w[1], 0.72); this.settle = w[2]; } return; }
     if (!this.atHome) { const s = this.home; if (this.backTo(s.x, s.z, s.yaw, !!s.h) && s.h) this.sitAt(s); this.nextMove = 1.2; } }
   idleTick(dt) {
-    const s = this.home, N = this.N; if (this.glide) return; if (this.shot) { this.busyHands = true; this.activity = null; this.nextMove = 3; return; }      // (his go at the pool table: npc_pool.js has him)
+    const s = this.home, N = this.N; if (this.glide) return; if (this.rage) { this.busyHands = true; this.activity = null; return; } if (this.shot) { this.busyHands = true; this.activity = null; this.nextMove = 3; return; }      // (his go at the pool table: npc_pool.js has him)
     // (knocked off their stool: straight back to it once they're up, however many goes it takes)
     if ((s.h || !s.way) && !this.atHome && !this.seated && this.t - (this.upAt || 0) > 1.6 && this.nextMove > 1.2) this.nextMove = 0.4;
     if (s.h && this.atHome && !this.seated && !this.glide) this.sitAt(s);
     if (this.seated && s.h) this.faceYaw = s.yaw;
     // stood at something: facing it, till there's somebody to talk to
     else if (!s.way) this.faceYaw = this.distToPlayer < (this.P.does === 'serve' ? 5 : 2.6) && this.speakT > -1 && N.t - this.saidT < 7 ? null : this.atHome ? s.yaw : null;
-    this.busyHands = !!this.have || this.waveT > 0 || this.holdT > 0.02;
+    this.busyHands = !!this.have || this.waveT > 0 || this.holdT > 0.02 || this.fistT > 0;
     this.activity = this.have || this.waveT > 0 ? null : this.prop && this.P.prop !== 'glass' ? 'drink' : this.P.does === 'garden' && !this.prop && this.speakT <= 0 && this.distToPlayer > 3 && (this.t + this.idPh) % 31 < 11 ? 'watch' : null;
   }
   get idPh() { return this.P.id.charCodeAt(1) * 1.7; }
@@ -101,7 +101,7 @@ class Local extends SquadMember {
     if (this.P.does === 'serve' && this.activity === null && !this.waveT && !(this.speakT > 0) && !this.have && this.atHome) { const k = Math.sin(t * 7) * (((t + 2) % 9) < 6 ? 1 : 0); r.aim('uArmL', 0.18, -0.85, 0.5); r.aim('lArmL', -0.42, 0.18, 0.9); r.aim('uArmR', -0.2, -0.8, 0.55); r.aim('lArmR', 0.42 + k * 0.12, 0.26 + k * 0.05, 0.86); }      // (polishing a glass)
     if (this.waveT > 0) this.mug(); if (this.waveT > 0 && w > 0.05) { r.aim('uArmL', 0.62, 0.05, 0.45); r.aim('lArmL', 0.12 + Math.sin(t * 9.5) * 0.42, 1, 0.22); }
     if (this.cue && !this.seated) { r.aim('uArmR', -0.28, -0.8, 0.5); r.aim('lArmR', -0.12, 0.42, 0.9); if (this.shot) over(this, this.shot); }
-    if (this.fistT > 0 && !this.shot) fist(this, t);
+    if (this.rage) arms(this, t); else if (this.fistT > 0 && !this.shot) fist(this, t);
     // taking something off you, and having it
     const H = this.have; if (H) { const u = H.t; if (u < 1.2) { r.aim('uArmR', -0.12, -0.55, 0.75); r.aim('lArmR', -0.02, 0.12, 1); } else if (H.eat && u < 3.4) { r.aim('uArmR', -0.18, -0.28, 1); r.aim('lArmR', 0.36, 1, -0.22); } else { r.aim('uArmR', -0.2, -0.95, 0.3); r.aim('lArmR', -0.05, 0.1, 1); } }
     else if (this.holdT > 0.02) { const k = Math.min(1, this.holdT * 3); r.aim('uArmR', -0.12, -1 + 0.42 * k, 0.15 + 0.6 * k); r.aim('lArmR', -0.02, -0.6 + 0.72 * k, 1); }
@@ -110,6 +110,7 @@ class Local extends SquadMember {
   // (talking or waving with a mug or a pint in the other hand: it stays up in front of them, over the table, not down through it)
   mug() { if (!this.prop || this.P.prop === 'glass' || this.have || this.holdT > 0.02) return; const r = this.rag; r.aim('uArmR', -0.15, -1, 0.3); r.aim('lArmR', -0.05, 0.1, 1); }
   talkPose(t) { super.talkPose(t); this.mug(); }
+  walkPose(dt, v, k) { super.walkPose(dt, v, k); if (this.rage) arms(this, this.t); }
   wave() { this.waveT = 1.9; }
   // ---- knocked about: remembered (and told to the others: Neighbours.happened)
   knockOut(line) { super.knockOut(line); this.pendingLine = 'up'; this.lost(); }
@@ -129,7 +130,7 @@ class Local extends SquadMember {
   lost() { if (this.have) this.N.drop(this); this.waveT = this.holdT = 0; this.shot = null; this.crouchK = 0; }
   // ---- every picture
   update(dt, ctx) {
-    this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); if (this.fistT > 0) this.fistT -= dt; super.update(dt, ctx); if (this.cross) mutter(this, dt); if (this.rideT > 0 && this.bubble) this.bubble.material.opacity = 0; else if (this.bubble && this.bubble.material.opacity === 0) this.bubble.material.opacity = 1; const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
+    this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); if (this.fistT > 0) this.fistT -= dt; super.update(dt, ctx); if (this.cross || this.rage) mutter(this, dt); if (this.rideT > 0 && this.bubble) this.bubble.material.opacity = 0; else if (this.bubble && this.bubble.material.opacity === 0) this.bubble.material.opacity = 1; const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
     // (nobody starts getting up while they're still going through the air; a ray gun's lot come back up a few times first)
     if (this.flewT > 0) { this.flewT -= dt; const r = this.rag, q = r.parts.pelvis.body; if (this.state !== 'ko') { this.flewT = 0; this.boings = 0; } else { if (r.speed() > 1.6) this.stateT = Math.min(this.stateT, 0.9); if (this.boings > 0 && this.stateT > 0.2 && q.velocity.y < 0.4 && q.position.y - (F ? F(p.x, p.z) || 0 : 0) < 0.36) { const k = [0.42, 0.62, 0.85][--this.boings]; sfx('boing', p, 0.4 + k * 0.5); for (const b of r.list) { b.body.velocity.y = Math.max(b.body.velocity.y, 6 * k); b.body.velocity.x *= 0.9; b.body.velocity.z *= 0.9; } } } }
     // (coming down: a thud, whatever's on the ground flying up, and an oof; then a groan or two, lying there; and a grunt getting up)

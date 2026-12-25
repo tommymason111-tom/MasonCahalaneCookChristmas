@@ -72,6 +72,13 @@
   },
   {
    "who": "hettie",
+   "bank": "cross",
+   "line": "What the FUCK was that for?!",
+   "id": "z88hj0",
+   "say": "What the fuck was that for?!"
+  },
+  {
+   "who": "hettie",
    "bank": "oi",
    "line": "I SAW that, you rotten sod!",
    "id": "q7k4nc",
@@ -149,6 +156,13 @@
   },
   {
    "who": "ivy",
+   "bank": "cross",
+   "line": "Fucking hell, darling! What was THAT for?",
+   "id": "1oom2hl",
+   "say": "Fucking hell, darling! What was that for?"
+  },
+  {
+   "who": "ivy",
    "bank": "oi",
    "line": "Leave them be, you rotten git!",
    "id": "2bsitp",
@@ -223,6 +237,13 @@
    "line": "Right, you're off the bloody bus!",
    "id": "1mq0hii",
    "say": "Right, you're off the bloody bus!"
+  },
+  {
+   "who": "len",
+   "bank": "cross",
+   "line": "What the fuck was that, a speed bump?",
+   "id": "1c5zs4c",
+   "say": "What the fuck was that, a speed bump?"
   },
   {
    "who": "len",
@@ -309,6 +330,13 @@
   },
   {
    "who": "harold",
+   "bank": "cross",
+   "line": "I beg your fucking PARDON?",
+   "id": "1ghmb51",
+   "say": "I beg your fucking PARDON?"
+  },
+  {
+   "who": "harold",
    "bank": "oi",
    "line": "Unhand them, you utter knobhead!",
    "id": "1u54lw3",
@@ -383,6 +411,13 @@
    "line": "Right! Where's my bloody big mop?",
    "id": "78adej",
    "say": "Right! Where's my bloody big mop?"
+  },
+  {
+   "who": "queenie",
+   "bank": "cross",
+   "line": "Do you want to WEAR this fucking pint?",
+   "id": "jslo72",
+   "say": "Do you want to wear this fucking pint?"
   },
   {
    "who": "queenie",
@@ -463,6 +498,13 @@
   },
   {
    "who": "cyril",
+   "bank": "cross",
+   "line": "I was fucking COMFY!",
+   "id": "11bsekn",
+   "say": "I was fucking COMFY!"
+  },
+  {
+   "who": "cyril",
    "bank": "oi",
    "line": "Pack it in, you tosser!",
    "id": "b4p2lk",
@@ -537,6 +579,13 @@
    "line": "HOUSE! That's three, you tosser!",
    "id": "3o9srr",
    "say": "HOUSE! That's three, you tosser!"
+  },
+  {
+   "who": "marge",
+   "bank": "cross",
+   "line": "Shhh! I mean, what the FUCK?!",
+   "id": "r4ppc5",
+   "say": "Shhh! I mean, what the fuck?!"
   },
   {
    "who": "marge",
@@ -617,6 +666,13 @@
   },
   {
    "who": "olive",
+   "bank": "cross",
+   "line": "That is NOT how you fucking cha-cha!",
+   "id": "1uk5stb",
+   "say": "That is not how you fucking cha-cha!"
+  },
+  {
+   "who": "olive",
    "bank": "oi",
    "line": "Boo! Get off, you rotten sod!",
    "id": "1mhrs9n",
@@ -691,6 +747,13 @@
    "line": "Three fouls! You're bloody out!",
    "id": "1o1wntu",
    "say": "Three fouls! You're bloody out!"
+  },
+  {
+   "who": "clive",
+   "bank": "cross",
+   "line": "Son of a BITCH! What was that for?",
+   "id": "jmjjb6",
+   "say": "Son of a BITCH! What was that for?"
   },
   {
    "who": "clive",
@@ -791,6 +854,13 @@
   },
   {
    "who": "norman",
+   "bank": "cross",
+   "line": "Fuck. Sorry. No, actually. FUCK.",
+   "id": "1bxik6m",
+   "say": "Fuck. Sorry. No, actually. Fuck."
+  },
+  {
+   "who": "norman",
    "bank": "oi",
    "line": "Steady on, you rotten bugger!",
    "id": "3w9y5e",
@@ -865,6 +935,13 @@
    "line": "Right, you're going in, knobhead!",
    "id": "2mbqrm",
    "say": "Right, you're going in, knobhead!"
+  },
+  {
+   "who": "pearl",
+   "bank": "cross",
+   "line": "Son of a BITCH, that's fresh!",
+   "id": "aty8pr",
+   "say": "Son of a BITCH, that's fresh!"
   },
   {
    "who": "pearl",
@@ -945,6 +1022,13 @@
   },
   {
    "who": "reg",
+   "bank": "cross",
+   "line": "What the fuck's up with you?",
+   "id": "hak61i",
+   "say": "What the fuck's up with you?"
+  },
+  {
+   "who": "reg",
    "bank": "oi",
    "line": "Leave them alone, knobhead.",
    "id": "1tc4pkb",
@@ -1019,6 +1103,13 @@
    "line": "Three times! You're a right arse!",
    "id": "1vuzt9q",
    "say": "Three times! You're a right arse!"
+  },
+  {
+   "who": "winnie",
+   "bank": "cross",
+   "line": "What the fuck? I'm in my SLIPPERS!",
+   "id": "1mvy7t",
+   "say": "What the fuck? I'm in my SLIPPERS!"
   },
   {
    "who": "winnie",
@@ -1099,6 +1190,13 @@
   },
   {
    "who": "barry",
+   "bank": "cross",
+   "line": "Son of a BITCH! I've lost COUNT!",
+   "id": "1h0hm7r",
+   "say": "Son of a BITCH! I've lost COUNT!"
+  },
+  {
+   "who": "barry",
    "bank": "oi",
    "line": "Keep walking, you rotten sod!",
    "id": "1gsgt57",
@@ -1173,6 +1271,13 @@
    "line": "Right! I'll bloody race you for it!",
    "id": "1i1pv4c",
    "say": "Right! I'll bloody race you for it!"
+  },
+  {
+   "who": "dot",
+   "bank": "cross",
+   "line": "What the fuck are you, a hurdle?",
+   "id": "1kf1386",
+   "say": "What the fuck are you, a hurdle?"
   },
   {
    "who": "dot",
@@ -1253,6 +1358,13 @@
   },
   {
    "who": "wilf",
+   "bank": "cross",
+   "line": "What the fuck? I'm looking for a CAT!",
+   "id": "1tn3pwd",
+   "say": "What the fuck? I'm looking for a cat!"
+  },
+  {
+   "who": "wilf",
    "bank": "oi",
    "line": "Shame on you, you rotten arse!",
    "id": "1rkpzis",
@@ -1327,6 +1439,13 @@
    "line": "You can shove your stamps, knobhead!",
    "id": "zgfo9n",
    "say": "You can shove your stamps, knobhead!"
+  },
+  {
+   "who": "maureen",
+   "bank": "cross",
+   "line": "Oh, you fucking little RASCAL!",
+   "id": "1xfyibx",
+   "say": "Oh, you fucking little RASCAL!"
   },
   {
    "who": "maureen",
@@ -1407,6 +1526,13 @@
   },
   {
    "who": "geoff",
+   "bank": "cross",
+   "line": "Where the fuck did THAT come from?",
+   "id": "1hfrxm9",
+   "say": "Where the fuck did that come from?"
+  },
+  {
+   "who": "geoff",
    "bank": "oi",
    "line": "Oi! Even I know that's bloody wrong!",
    "id": "9uer0c",
@@ -1481,6 +1607,13 @@
    "line": "You're bloody DISQUALIFIED!",
    "id": "j4iw8u",
    "say": "You're bloody DISQUALIFIED!"
+  },
+  {
+   "who": "pam",
+   "bank": "cross",
+   "line": "Fuck! That's ALL your marks gone!",
+   "id": "1un1h9a",
+   "say": "Fuck! That's all your marks gone!"
   },
   {
    "who": "pam",
@@ -1561,6 +1694,13 @@
   },
   {
    "who": "des",
+   "bank": "cross",
+   "line": "What the fuck? I've got a hot drink!",
+   "id": "1xkctzc",
+   "say": "What the fuck? I've got a hot drink!"
+  },
+  {
+   "who": "des",
    "bank": "oi",
    "line": "Oi, knobhead! Calm down, have a tea!",
    "id": "1hiy2or",
@@ -1572,6 +1712,13 @@
    "line": "Ow! You're bloody NICKED!",
    "id": "16jz4lj",
    "say": "Ow! You're bloody NICKED!"
+  },
+  {
+   "who": "potts",
+   "bank": "hit",
+   "line": "Right! The fucking lights are going ON!",
+   "id": "1422zlj",
+   "say": "Right! The fucking lights are going on!"
   },
   {
    "who": "potts",
@@ -1589,6 +1736,13 @@
   },
   {
    "who": "mensah",
+   "bank": "hit",
+   "line": "What the fuck? I'm on my LUNCH!",
+   "id": "m350cx",
+   "say": "What the fuck? I'm on my LUNCH!"
+  },
+  {
+   "who": "mensah",
    "bank": "down",
    "line": "Shit. Tell my sandwich I tried.",
    "id": "lce1fg",
@@ -1600,6 +1754,13 @@
    "line": "That's assault, you tosser!",
    "id": "dmuyan",
    "say": "That's assault, you tosser!"
+  },
+  {
+   "who": "rao",
+   "bank": "hit",
+   "line": "Fuck! That's going in my notebook!",
+   "id": "19vhzlt",
+   "say": "Fuck! That's going in my notebook!"
   },
   {
    "who": "rao",
@@ -1617,6 +1778,13 @@
   },
   {
    "who": "small",
+   "bank": "hit",
+   "line": "Fucking hell! It's my first WEEK!",
+   "id": "ihqt22",
+   "say": "Fucking hell! It's my first week!"
+  },
+  {
+   "who": "small",
    "bank": "down",
    "line": "Bloody hell, that's my break!",
    "id": "1mnxjbe",
@@ -1628,6 +1796,13 @@
    "line": "Ow! My bloody doughnut!",
    "id": "1taz9u",
    "say": "Ow! My bloody doughnut!"
+  },
+  {
+   "who": "tan",
+   "bank": "hit",
+   "line": "You bastard! That was a JAM one!",
+   "id": "bkufsg",
+   "say": "You bastard! That was a jam one!"
   },
   {
    "who": "tan",
