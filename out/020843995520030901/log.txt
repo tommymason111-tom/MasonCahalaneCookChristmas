@@ -1,0 +1,10 @@
+fo 46s in it snow pace 1.3
+fo 47s pointing: good true to 2.6 0.0 11.8 from 14.0 0.0 12.0
+fo 59s there 2.6 0.0 11.8 off by 0.00 turned 0.000
+fo 68s row 2 at 7.9 11.7
+fo 69s row 0 at 2.4 11.5
+fo 71s at a roof 24 m: to -10.5 2.9 16.3
+fo 73s on it 2.9 top 2.9 true
+fo 75s ms worst 25.1 over 12 3
+fo 75s off: left in the scene 0 pace 1
+fo 75s no errors
