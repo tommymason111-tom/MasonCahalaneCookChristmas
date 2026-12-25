@@ -1,1 +1,4 @@
 csh5 12s SAYS sharper: strips could not be checked
+csh5 20s made 
+csh5 20s walls-sandybay 257 kB
+csh5 20s PROBLEMS 1 warning sharper: strips could not be checked
