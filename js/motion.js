@@ -377,14 +377,14 @@ export class Motion {
     // (the jaw in rig units: 0 shut, 1 about 17 degrees; never past JAW_MAX. The shrug in radians about the inner end of
     // the collarbone: 0.1 lifts the top of the shoulder about 1.2 cm)
     let jaw = 0, smile = 0.08, shr = 0.018 * this.b;
-    if (flung) { jaw = 0.3; smile = 0; }
+    if (flung && !(c.neighbour && !(c.air > 0) && c.speakT > 0.25)) { jaw = 0.3; smile = 0; }      // (the neighbours have something to say from the floor: rude.js)
     else if (k === 'yawn') { jaw = 0.4 * Math.sin(Math.PI * clamp((u - 0.12) / 0.62, 0, 1)) ** 1.5; smile = 0; shr += 0.12 * jaw; }
     else if (k === 'laugh') { jaw = 0.2 + 0.07 * Math.sin(ph * 23); smile = 1; shr += 0.03 + 0.025 * Math.sin(ph * 23); }
     else if (this.chewT > 0) { jaw = 0.17 * (0.5 - 0.5 * Math.cos(ph * Math.PI * 2 * 1.6)); smile = 0.25; }
     else if (k === 'sip' || (k === 'nibble' && h.drink)) { jaw = 0.06 * (k === 'sip' ? (u > 0.38 && u < 0.56 ? 1 : 0) : h.tilt > 0.4 ? 1 : 0); }
     else if (h && h.whistle) { jaw = 0.05 + 0.02 * Math.sin(ph * 31); smile = 0; }      // (moves.js: lips pursed for a tune, a breath blown out, an ooh)
     else if (h && (h.puff > 0.05 || h.ooh > 0.05)) { jaw = 0.16 * Math.max(h.puff || 0, h.ooh || 0); smile = 0.05; shr += 0.05 * (h.ooh || 0); }
-    else if (c.speakT > 0.25 || (h && h.talk)) {      // (syllables ~4.4 a second, each opening 0.15-0.3 (stressed ones wider), closing between; a short pause between phrases)
+    else if (c.speakT > 0.25 && !(c.vo && c.vo.spoke && !c.vo.on) || (h && h.talk)) {      // (somebody with a voice stops when it does, not when the bubble goes. Syllables ~4.4 a second, each opening 0.15-0.3 (stressed ones wider), closing between; a short pause between phrases)
       const syl = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2 * 4.4 + 0.8 * Math.sin(ph * 6.9)), acc = 0.5 + 0.5 * Math.sin(ph * 3.1 + 1.3 * Math.sin(ph * 1.7));
       const phrase = Math.sin(ph * 2.7 + this.bph) > -0.55 ? 1 : 0;
       jaw = syl * (0.15 + 0.15 * acc) * phrase; smile = 0.3;
