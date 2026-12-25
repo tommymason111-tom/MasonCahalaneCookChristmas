@@ -1,0 +1,28 @@
+sb00 40s {"q":"medium","build":"medium","doors":["shed 1","shed 2","drinks fridge","the sideboard","a kitchen cupboard","a drawer","a wall cupboard","the dishwasher","the oven","the freezer's door","the fridge's door","the living room door","the airing cupboard","the back door","the front door","the vanity cupboard","the wardrobe","a bedside drawer","the red bedroom door","the yellow bedroom door","the en-suite door","the bathroom door","the French doors"]}
+sb00 55s k_wide draws 256 triangles 691256 
+sb00 58s k_wide2 draws 281 triangles 982643 
+sb00 60s k_oven draws 217 triangles 620203 
+sb00 62s k_oven40 draws 215 triangles 622621 
+sb00 65s k_ovenopen draws 216 triangles 607623 the oven NaN
+sb00 67s k_hob draws 204 triangles 607790 
+sb00 69s k_hob40 draws 195 triangles 585808 
+sb00 71s k_hood draws 200 triangles 592914 
+sb00 73s k_fridge draws 236 triangles 673639 
+sb00 76s k_fridge40 draws 253 triangles 697347 
+sb00 79s k_fridgeopen draws 267 triangles 756067 the fridge's door NaN, the freezer's door NaN
+sb00 81s k_sink draws 158 triangles 553451 
+sb00 83s k_micro draws 182 triangles 540853 
+sb00 86s k_kettle draws 240 triangles 692657 
+sb00 88s l_wide draws 198 triangles 599656 
+sb00 90s l_tv draws 158 triangles 581084 
+sb00 92s l_fire40 draws 152 triangles 568076 
+sb00 94s l_win draws 191 triangles 866300 
+sb00 96s d_tv draws 178 triangles 762019 
+sb00 98s d_rad draws 184 triangles 845261 
+sb00 101s d_wide draws 208 triangles 805359 
+sb00 102s b_tv draws 178 triangles 522658 
+sb00 104s b_rad draws 157 triangles 438056 
+sb00 105s b_door draws 331 triangles 833368 
+sb00 107s s_kit draws 157 triangles 512824 
+sb00 107s memory {"geometries":506,"textures":351}
+sb00 107s PROBLEMS 1 warning sharper: strips could not be checked
