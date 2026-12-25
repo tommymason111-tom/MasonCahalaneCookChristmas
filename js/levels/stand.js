@@ -17,10 +17,10 @@ import * as THREE from 'three';
 import * as things from '../things.js';
 import * as firs from '../firs.js'; import * as spruce from '../streetfir.js';
 import * as greens from '../greens.js';
-import { step } from '../pace.js';
+import { step, slowly } from '../pace.js';
 import { windDepth, windWeights } from '../wind.js';
 import { quality } from '../quality.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { joined } from '../geo.js';
 
 export const has = (id) => [].concat(id).every(i => things.has(i));
 export function stand(k, id, x, y, z, ry = 0, how = null) { if (!things.has(id)) return false; (k.stood || (k.stood = [])).push({ id, x, y, z, ry, ...how }); return true; }
@@ -84,25 +84,28 @@ export async function standAll(room, scene) {      // (a thing at a time: all in
   // the few in one patch go in with the next one's, 24 m at a time)
   const few = new Map(); for (const [kk, e] of [...P]) { if (!e.lot || (!(e.lot === 'in' && e.mat.transparent) && e.list.reduce((n, g) => n + g.index.count / 3, 0) > FEW)) continue; const id = (e.lot === 'in' ? 'in' : Math.floor(e.lot[0] / 24) + ',' + Math.floor(e.lot[1] / 24)) + e.mat.uuid, h = few.get(id); if (!h) { few.set(id, e); continue; }
     const n = h.list.length; h.list.push(...e.list); for (const k of ['movers', 'firs', 'greens']) if (e[k]) (h[k] || (h[k] = [])).push(...e[k].map(([q, i, ...more]) => [q, i + n, ...more])); P.delete(kk); }
-  for (const { mat, list, out: o, windy, doors, movers, firs: trees, greens: grown } of P.values()) { await step(); const spot = (i) => list.slice(0, i).reduce((n, q) => n + q.index.count, 0), had = (grown || []).map(([s, i, at, g]) => ({ s, m: at, g, from: spot(i), n: list[i].index.count })), put = (trees || []).map(([s, i, at]) => [s, at, spot(i), list[i].index.count]), g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
+  const wait = new Map();      // (which of a shape's triangles are left out is written into its list once, when everything there's to leave out is known. It was all written out again for each)
+  for (const { mat, list, out: o, windy, doors, movers, firs: trees, greens: grown } of P.values()) { await step(); const spot = (i) => list.slice(0, i).reduce((n, q) => n + q.index.count, 0), had = (grown || []).map(([s, i, at, g]) => ({ s, m: at, g, from: spot(i), n: list[i].index.count })), put = (trees || []).map(([s, i, at]) => [s, at, spot(i), list[i].index.count]), g = list.length > 1 ? await slowly(joined(list)) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
     g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = windy ? 'windy stood' : 'stood'; m.userData.stood = true; if (windy) { m.userData.windy = 'plant'; m.customDepthMaterial = DEPTH || (DEPTH = windDepth('attr', {})); } if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); let top = m; if (doors) { m.userData.live = true; Object.defineProperty(m, 'visible', { get: () => doors.some(d => Math.abs(d.angle - d.closed) > 0.004), set: () => {} }); top = new THREE.Group(); top.name = 'in a wardrobe'; top.userData.live = true; top.add(m); } scene.add(top); out.push(m);
     if (movers) for (const [s, i] of movers) { if (mat.transparent && s.moves.mesh) continue; let from = 0; for (let j = 0; j < i; j++) from += list[j].attributes.position.count; s.moves.mesh = m; s.moves.from = from; s.moves.n = list[i].attributes.position.count; }      // (which of the patch's corners are its own: the stone animals over the road, extras/statues.js)
-    for (const [s, at, from, n] of put) aside(room, scene, s, at, m, from, n);
-    for (const p of had) { green.push(p); const a = p.g.attributes.position, I = p.g.index.array, keep = greens.keeps(p.s.id), at = (t, k) => (a.getComponent(I[t * 3], k) + a.getComponent(I[t * 3 + 1], k) + a.getComponent(I[t * 3 + 2], k)) / 3; hid.push(gone(room, m, p.from, p.n, (t) => keep(at(t, 0), at(t, 1), at(t, 2), t, p.g))); } }
-  await greens.plant(room, scene, green, (m, from, n, keep) => { hid.push(gone(room, m, from, n, keep)); }, () => { for (const f of hid.splice(0)) f(); });
+    for (const [s, at, from, n] of put) { await step(); aside(room, scene, s, at, m, from, n, wait); }
+    for (const p of had) { await step(); green.push(p); const a = p.g.attributes.position, I = p.g.index.array, keep = greens.keeps(p.s.id), at = (t, k) => (a.getComponent(I[t * 3], k) + a.getComponent(I[t * 3 + 1], k) + a.getComponent(I[t * 3 + 2], k)) / 3; hid.push(gone(room, m, p.from, p.n, (t) => keep(at(t, 0), at(t, 1), at(t, 2), t, p.g), wait)); } }
+  await greens.plant(room, scene, green, (m, from, n, keep) => { hid.push(gone(room, m, from, n, keep, wait)); }, () => { for (const f of hid.splice(0)) f(); });
+  for (const lay of wait.values()) { await step(); lay(); }
   return out;
 }
 // WHAT'S DRAWN ANOTHER WAY (a Christmas tree with real needles, js/firs.js; the hedges and plants, js/greens.js) in place of the plainer one: that's still among what it was joined up with, so the house is the
 // shape it always was, but its triangles aren't drawn (only those from..from + n that keep(t) says stay, if any do). What works out where things are (room.unseen: xmas/details.js) still has them all to go by.
 // What comes back puts them as they were, for if the new one's pictures never come
 const GONE = new WeakMap();
-function gone(room, m, from = 0, n = 0, keep = null) { const g = m.geometry, I = g.index; if (!n && !keep) { m.layers.mask = 0; return () => { m.layers.mask = 1; }; }      // (all of it: simply never drawn)
+// (wait: a Map to put the writing out of its list in, for whoever's got more to leave out of the same shape)
+function gone(room, m, from = 0, n = 0, keep = null, wait = null) { const g = m.geometry, I = g.index; if (!n && !keep) { m.layers.mask = 0; return () => { m.layers.mask = 1; }; }      // (all of it: simply never drawn)
   let G = GONE.get(g); if (!G) { const c = g.attributes.position.count; GONE.set(g, G = { was: I ? I.array.slice() : new (c > 65535 ? Uint32Array : Uint16Array)(c).map((v, i) => i), L: [], bare: !I }); if (!I) g.setIndex(new THREE.BufferAttribute(G.was.slice(), 1)); g.userData.asBuilt = I ? G.was : 0; g.userData.short = true; }      // (last, and stopped short of: farcopy.js)
-  n = n || G.was.length; const mine = { from, n, keep }, off = []; for (let t = 0; t < n / 3; t++) if (!keep || !keep(t)) for (let j = 0; j < 3; j++) off.push(G.was[from + t * 3 + j]); if (!off.length) return () => {};
+  n = n || G.was.length; const out = new Uint8Array(n / 3), mine = { from, n, out }, off = []; for (let t = 0; t < n / 3; t++) if (!keep || !keep(t)) { out[t] = 1; for (let j = 0; j < 3; j++) off.push(G.was[from + t * 3 + j]); } if (!off.length) return () => {};
   const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(new THREE.BufferAttribute(new G.was.constructor(off), 1)); const one = new THREE.Mesh(q, m.material); one.name = m.name; one.updateMatrixWorld(true); (room.unseen || (room.unseen = [])).push(one);
-  const lay = () => { const A = g.index.array, W = G.was, out = new Uint8Array(W.length / 3); for (const s of G.L) for (let t = 0; t < s.n / 3; t++) if (!s.keep || !s.keep(t)) out[s.from / 3 + t] = 1; let k = 0; for (let t = 0; t < out.length; t++) if (!out[t]) { A[k++] = W[t * 3]; A[k++] = W[t * 3 + 1]; A[k++] = W[t * 3 + 2]; } A.fill(W[0], k); g.index.needsUpdate = true; g.setDrawRange(0, G.L.length ? k : Infinity); m.layers.mask = k ? 1 : 0; };
-  G.L.push(mine); lay(); return () => { G.L.splice(G.L.indexOf(mine), 1); if (!G.L.length) { delete g.userData.asBuilt; GONE.delete(g); } if (room.unseen) room.unseen = room.unseen.filter(u => u !== one); if (G.bare && !G.L.length) { g.setIndex(null); g.setDrawRange(0, Infinity); m.layers.mask = 1; } else lay(); }; }
-function aside(room, scene, s, [x, y, z], m, from, n) { const back = gone(room, m, from, n), big = spruce.has(s.id);
+  const lay = () => { const A = g.index.array, W = G.was, out = new Uint8Array(W.length / 3); for (const s of G.L) for (let t = 0; t < s.out.length; t++) if (s.out[t]) out[s.from / 3 + t] = 1; let k = 0; for (let t = 0; t < out.length; t++) if (!out[t]) { A[k++] = W[t * 3]; A[k++] = W[t * 3 + 1]; A[k++] = W[t * 3 + 2]; } A.fill(W[0], k); g.index.needsUpdate = true; g.setDrawRange(0, G.L.length ? k : Infinity); m.layers.mask = k ? 1 : 0; };
+  G.L.push(mine); if (wait) wait.set(G, () => { if (GONE.get(g) === G) lay(); }); else lay(); return () => { G.L.splice(G.L.indexOf(mine), 1); if (!G.L.length) { delete g.userData.asBuilt; GONE.delete(g); } if (room.unseen) room.unseen = room.unseen.filter(u => u !== one); if (G.bare && !G.L.length) { g.setIndex(null); g.setDrawRange(0, Infinity); m.layers.mask = 1; } else lay(); }; }
+function aside(room, scene, s, [x, y, z], m, from, n, wait) { const back = gone(room, m, from, n, null, wait), big = spruce.has(s.id);
   if (!big) { let im = room.fairyLights && room.fairyLights.mesh, by = null; if (!im) scene.traverse(o => { if (o.isInstancedMesh && o.instanceColor && !o.userData.lampBalls && o.material.isMeshBasicMaterial && o.geometry.type === 'OctahedronGeometry') { im = o; by = [x, z]; } }); firs.bulbs(im, by); }      // (Sandy Bay's are all in one lot, wherever they are)
   (big ? spruce : firs).stand(s.id, x, y, z, scene, { sway: s.sway, ry: s.ry, fine() {}, back }); }
 // (where a moving bit goes on the thing it belongs to: across, up and forward of the middle of its bottom)

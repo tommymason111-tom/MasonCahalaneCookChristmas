@@ -10,6 +10,7 @@
 //
 // The things: a few of each, made while the house is got ready and shared round (nothing's made while you play). One picture for all the snaps and screens.
 import * as THREE from 'three';
+import { slowly, straight } from '../pace.js';
 import { HABITS, chestTurn, smA } from './habits.js';
 import { kit, front, turnAt } from './moves.js';
 import { shoulderAt } from './handto.js';
@@ -205,7 +206,9 @@ const W = 1024, HH = 512, SNAP = [240, 320], SCR = [100, 213];
 const CELL = { ryan: [0, 0, ...SNAP], greenhouse: [240, 0, ...SNAP], ibiza: [480, 0, ...SNAP], ryanB: [0, 320, 144, 192], greenhouseB: [144, 320, 144, 192], ibizaB: [288, 320, 144, 192] };
 ['boiler', 'callum', 'teddy', 'deal', 'tasha', 'game'].forEach((n, i) => { CELL[n] = [724 + (i % 3) * 100, Math.floor(i / 3) * 213, ...SCR]; }); CELL.drinks = [440, 320, 88, 187]; CELL.mum = [532, 320, 88, 187]; CELL.mumlog = [626, 320, 88, 187];
 const snapMat = () => MATS.snap || (MATS.snap = new THREE.MeshLambertMaterial({ map: atlas() })), scrMat = () => MATS.scr || (MATS.scr = new THREE.MeshBasicMaterial({ map: atlas() })), MATS = {};
-let TEX = null; const atlas = () => { if (TEX) return TEX; const cv = document.createElement('canvas'); cv.width = W; cv.height = HH; const x = cv.getContext('2d'); x.fillStyle = '#f7f4ec'; x.fillRect(0, 0, W, HH); for (const n in DRAW) { const [a, b, w, h] = CELL[n]; x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip(); x.translate(a, b); DRAW[n](x, w, h); x.restore(); } TEX = new THREE.CanvasTexture(cv); TEX.colorSpace = THREE.SRGBColorSpace; TEX.anisotropy = 4; return TEX; };
+let TEX = null; const atlas = () => TEX || straight(paint()), paint = function* () { const cv = document.createElement('canvas'); cv.width = W; cv.height = HH; const x = cv.getContext('2d'); x.fillStyle = '#f7f4ec'; x.fillRect(0, 0, W, HH); for (const n in DRAW) { const [a, b, w, h] = CELL[n]; x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip(); x.translate(a, b); DRAW[n](x, w, h); x.restore(); yield; } if (TEX) return TEX; TEX = new THREE.CanvasTexture(cv); TEX.colorSpace = THREE.SRGBColorSpace; TEX.anisotropy = 4; return TEX; };
+// (painted before they're wanted, one at a time: all of them at once held up a picture of the headset's hallway. main.js)
+export const snapsAhead = async () => TEX || slowly(paint());
 const box = (x, col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); }, disc = (x, col, a, b, r, ry = r, t = 0) => { x.fillStyle = col; x.beginPath(); x.ellipse(a, b, r, ry, t, 0, TAU); x.fill(); }, grad = (x, w, h, a, b, y0 = 0) => { const q = x.createLinearGradient(0, y0, 0, y0 + h); q.addColorStop(0, a); q.addColorStop(1, b); x.fillStyle = q; x.fillRect(0, y0, w, h); }, line = (x, col, w, ...p) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); }, words = (x, t, a, b, px, col = '#fff', font = '600', al = 'center') => { x.fillStyle = col; x.font = `${font} ${px}px system-ui, Arial, sans-serif`; x.textAlign = al; x.fillText(t, a, b); };
 // a made-up somebody: a head and shoulders, about s across the head, stood at (a, b: the chin)
 function face(x, a, b, s, o) {
