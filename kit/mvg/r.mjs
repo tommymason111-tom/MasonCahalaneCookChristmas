@@ -1,0 +1,1 @@
+import fs from 'fs'; const s = fs.readFileSync(process.env.R + '/js/xmas/moving_slats.js', 'utf8'); const i = s.indexOf('const ct = '); console.log(s.slice(i, i + 700)); const j = s.indexOf('return { n, ms'); console.log(s.slice(j, j + 900));
