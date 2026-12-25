@@ -3,3 +3,6 @@ phL_iphone 11s SAYS sharper: strips could not be checked
 phL_iphone 12s SAYS sharper: strips could not be checked
 phL_iphone 30s in {"stand":[6.46,1.19,-1.31],"hint":["btn-sprint","btn-zoom","btn-grab","btn-jump"]}
 phL_iphone 44s {"held":true,"word":"PHOTO","on":1,"stats":{"things":191,"hid":0,"turns":2,"most":93.43781818181819},"walls":true,"W":[true,814],"stats2":{"things":194,"hid":0,"turns":1,"most":93.43781818181819},"ms":[9.7,7,7.8,5.1,15.7,5.8,7.2,7.3,6.4,5.3,6.4,4.1,8.6,7.1,5.4,5.6,7.5,5.5,5.2,5.3,5.7,6.4,7.5,5.7,6.6,7.5,5.7,6.6,7.2,5.5,6.9,6.4,7,7.1,6.3,5,7.6,7.6,5.3,4.2],"who":"michael","U":["btn-eat:PHOTO","btn-grab:PUT DOWN"]}
+phL_iphone 69s {"a":[true,0],"shooting":true,"n":0,"white":1}
+phL_iphone 79s {"took":5,"n":1,"k":0.7777777777777779}
+phL_iphone 91s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":{"t":1798204695710,"who":"tommy","place":"sandybay"}}
