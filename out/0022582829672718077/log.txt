@@ -1,0 +1,4 @@
+X1c 10s SAYS sharper: strips could not be checked
+X1c 113s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"61.4","first bad guy":"61.4"}; now 3 bad, round run, broke false, warmed going, stages shaders 7602, files 0, mighty 2, tinsel 15045; pictures 2725, usual 15.5 one in 100 35.3
+X1c 226s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"59.7","first bad guy":"59.7"}; now 3 bad, round run, broke false, warmed going, stages shaders 0, files 1167, mighty 25003, tinsel 17372, snow 10926, sunny 10899, people and cars 7763, mighty the rest 0; pictures 2717, usual 14.8 one in 100 35.7
+X1c 227s PROBLEMS 1 warning sharper: strips could not be checked
