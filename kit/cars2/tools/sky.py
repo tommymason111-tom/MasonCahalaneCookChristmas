@@ -1,3 +1,3 @@
 def sky(r, g):
     b = (.7 + (.05 - .7) * g)[:, None]; y = r[:, 1:2]; st = lambda a, c, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (c - a), 0, 1)); hi = np.array([1.9, 1.95, 2.0]) + (np.array([.95, 1.12, 1.42]) - np.array([1.9, 1.95, 2.0])) * st(.05, .75, y); c = np.array([.15, .15, .155]) + (hi - np.array([.15, .15, .155])) * st(-.05 - b, .12 + b, y)
-    e = .13 + .05 * np.sin(r[:, :1] * 7 + 1.3) * np.sin(r[:, 2:] * 6); c = c * (1 - .52 * st(-.03, .05, y) * (1 - st(e, e + .03 + .3 * b, y))); s = np.maximum(0, r @ nz(np.array([.45, .72, .53])))[:, None]; return c + np.array([1.5, 1.42, 1.25]) * s ** 14
+    e = .13 + .05 * np.sin(r[:, :1] * 7 + 1.3) * np.sin(r[:, 2:] * 6); c = c * (1 - .68 * st(-.03, .05, y) * (1 - st(e, e + .02 + .3 * b, y))); s = np.maximum(0, r @ nz(np.array([.45, .72, .53])))[:, None]; return c + np.array([1.5, 1.42, 1.25]) * s ** 14
