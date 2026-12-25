@@ -1,2 +1,4 @@
 Khsi 20s SAYS sharper: strips could not be checked
 Khsi 21s SAYS sharper: strips could not be checked
+Khsi 34s made tris 9558
+Khsi 35s before {"geo":379,"tex":277,"at":[5.2272325618910775,1.217,1.748013923204704]}
