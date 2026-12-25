@@ -1,5 +1,0 @@
-hp 11s there [ true, [ [ 'left', false, false ], [ 'right', false, false ] ] ]
-hp 12s SAYS sharper: strips could not be checked
-hp 16s quick {"s1":{"stuck":true,"lid":0,"gun":false},"ok":true,"ms":1795,"W":{"open":19,"none":1,"first":false},"gun":true,"word":"TAKE IT"} 5s
-hp 25s FAILED u.split is not a function
-hp 25s PROBLEMS 1 warning sharper: strips could not be checked
