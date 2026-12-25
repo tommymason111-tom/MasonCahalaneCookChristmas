@@ -1,0 +1,17 @@
+jukeph 12s SAYS sharper: strips could not be checked
+jukeph 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8791}
+jukeph 31s 
+tap true
+playing 5 gain true ctx running k 3
+notes 7 said 0
+tap true
+another 1
+tap true
+same again stops -1
+tap true
+paints in 2s looking 17
+looking away 0 loud 0.151
+reset -1
+left 0 -1
+jukeph 31s errors 0
+jukeph 31s PROBLEMS 1 warning sharper: strips could not be checked
