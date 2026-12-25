@@ -17,7 +17,6 @@ import { tileTex } from './kit.js';
 import { part } from '../geo.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { houseDoor } from './tewkes_open.js';
-import { start as startLooks, mouldings } from './tewkes_looks.js';
 
 // a big heavy door: Sandy Bay's SwingDoor with its own (slower) speed, and a blocker that's there while it's shut and gone once it's open
 export class HeavyDoor extends SwingDoor {
@@ -40,7 +39,7 @@ import { DECKH, CEIL, EAVE, WT, IT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, 
 export const CREAM = 0xefe5cf, WHITE = 0xf6f5f0, ANTH = 0x3a3d42, CHROME = 0xd4d8dc, SKIRT = 0xf8f6f0;
 
 export async function buildHouse(C) {
-  startLooks(); const { k, Q, wall, skin, polyFloor, PI } = C, { trim, arch } = mouldings(C);
+  const { k, Q, wall, skin, trim, arch, polyFloor, PI } = C;
   const BRICK = C.mats.BRICK, REND = surf('render', 1.2, TX.renderTex, '#ecebe5'); await step();
   const doorMat = new THREE.MeshLambertMaterial({ map: TX.doorTex() }); await step();
   const blindMat = new THREE.MeshLambertMaterial({ map: TX.blindsTex(), transparent: true, alphaTest: 0.3, side: THREE.DoubleSide });
