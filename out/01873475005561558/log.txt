@@ -1,0 +1,7 @@
+ORSS 32s first load: most 1298 MB at 5.1s (page 560, gpu 538, net 76, browser 100); page alone most 602, gpu 538; at the end 1298 (page 560)
+ORSS 32s first play: most 3639 MB at 18.3s (page 811, gpu 2409, net 94, browser 305); page alone most 1047, gpu 2409; at the end 3631 (page 837)
+ORSS 32s ready 5197 all in 6588
+ORSS 65s second load: most 1611 MB at 1.6s (page 1012, gpu 138, net 102, browser 337); page alone most 1012, gpu 544; at the end 1504 (page 708)
+ORSS 65s second play: most 3741 MB at 16.5s (page 957, gpu 2372, net 92, browser 300); page alone most 1015, gpu 2382; at the end 3721 (page 963)
+ORSS 65s ready 3955 all in 4875
+ORSS 65s PROBLEMS 1 warning sharper: strips could not be checked
