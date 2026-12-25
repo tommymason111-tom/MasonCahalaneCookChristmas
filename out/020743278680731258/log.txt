@@ -3,3 +3,10 @@ _p3 42s {"run":22,"before":{"geo":-696017061,"nav":-566319634,"blockers":-913676
 _p3 56s {"hole":{"kind":"frame","a":-5.1,"hw":0.68,"n":34,"look":{"faces":[[0.8549926280975342,0.7605245113372803,0.715693473815918],[0.8549926280975342,0.7605245113372803,0.715693473815918]],"out":-1},"rims":1749,"side":1,"job":true,"shapes":0},"punchMs":27.3,"worstStep":12,"sim":[29.4,48.9,27.2,38.4,21.1,39.1,28.5,40.9,34,60,40.6,24.9]}
 _p3 60s {"done":true,"worst":12,"cost1":[1,1,0],"dust":false,"lumps":false,"shapes":[[116160,116577,1,""],[9371,9371,1,"i"],[29436,34188,1,""],[6376,6376,1,"i"],[1707,2337,1,""],[204,204,1,""],[1296,1470,1,""],[345,426,1,""]]}
 _p3 64s {"path":2,"sweep":false,"above":true,"solid":false,"walk":true}
+_p3 72s {"healMs":4.4,"after":{"geo":-285802958,"nav":-566319634,"blockers":-913676346,"nb":439,"colliders":2037868132,"nc":342,"gaps":0},"cost2":[1,1,0]}
+_p3 83s {"run":29,"before":{"geo":-928408856,"nav":-566319634,"blockers":-913676346,"nb":439,"colliders":2037868132,"nc":342,"gaps":0},"cost0":[1,1,0]}
+_p3 87s {"hole":{"kind":"frame","a":-6.21375,"hw":0.68,"n":1,"look":{"faces":[null,null],"out":1},"rims":0,"side":-1,"job":false,"shapes":2},"punchMs":9.8,"worstStep":7.4,"sim":[13.1,9.3,9.8,9.8,4.8,4.3,3.6,7.6,4.2,6.2,7.6,6.1]}
+_p3 90s {"done":true,"worst":7.4,"cost1":[1,1,0],"dust":false,"lumps":false,"shapes":[[24180,24327,1,""],[1296,1368,1,""]]}
+_p3 95s {"path":2.79,"sweep":false,"above":true,"solid":true,"walk":-0.15}
+_p3 101s {"healMs":0.7,"after":{"geo":516834755,"nav":-566319634,"blockers":-913676346,"nb":439,"colliders":2037868132,"nc":342,"gaps":0},"cost2":[1,1,0]}
+_p3 101s no errors
