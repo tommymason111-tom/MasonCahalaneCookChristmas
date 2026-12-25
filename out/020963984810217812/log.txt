@@ -1,0 +1,20 @@
+fy 8s SAYS sharper: strips could not be checked
+fy 8s SAYS sharper: strips could not be checked
+fy 16s in it: tinsel pitch -0.22
+fy 16s swing true
+fy 16s going 2.1 10.3 swing
+fy 24s down true 0.1
+fy 25s no wall
+fy 28s and: 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 now 0.0 roof 0.0 grounded true
+fy 30s glue true
+fy 30s it went 0.9 1.2 1.8 off paul who can be lisa joan tommy charli karen paul michael sophie state idle seat false
+fy 30s stuck 
+fy 39s yank  in hand true off my eye 0.5
+fy 39s at -6.1 0.0 -10.6 indoors true
+fy 39s rope the room true
+fy 47s now snow cord left 0
+fy 47s steal  in hand true
+fy 47s whirlwind true
+fy 52s vanished to 4.0 12.0
+fy 54s off: own false left 0
+fy 54s PROBLEMS 2 warning sharper: strips could not be checked
