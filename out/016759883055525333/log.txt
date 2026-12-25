@@ -1,0 +1,3 @@
+lg2_p3qcn 24s SAYS sharper: strips could not be checked
+lg2_p3qcn 52s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+lg2_p3qcn 71s club {"on":["olive idle 1.0 1.9m","marge idle 1.0 3.1m","clive walk 1.0 8.1m","cyril idle 1.0 8.3m","queenie idle 1.0 9.4m","norman idle 1.0 10.9m"],"club":"here"}
