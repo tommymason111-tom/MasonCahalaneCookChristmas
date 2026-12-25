@@ -23,6 +23,7 @@ function turned(up, front, out) { _y.copy(up).normalize(); _z.copy(front).addSca
 
 // a tool, a bottle or a jug that's been used and isn't wanted any more (never the drink itself)
 const spent = (P) => !!P.done && (!P.v || /^(tin|jug|pot)$/.test(P.id));
+const ONTO = [0.6, 0.95, 0.25, 1.3];
 export class Hands {
   constructor(bar) { this.bar = bar; this.g = bar.g; this.kit = bar.kit; this.root = bar.kit.root; this.t = 0; this.made = []; this.lids = {}; this.S = { left: this.fresh(), right: this.fresh() }; this.nIn = 0; this.said = {}; this.puddles = []; this.capsOff = []; this.catch = null; this.inv = new THREE.Matrix4().copy(this.root.matrixWorld).invert(); this.lent = null; this.dt = 0.014; }
   fresh() { return { P: null, kept: false, held: 0, down: 0, was: false, fresh: false, press: false, own: { w: v3(), len: 0.05, hold: false, bar: true } }; }
@@ -98,6 +99,8 @@ export class Hands {
   tick(h, t) { if (t > 0.45 && Math.floor(t / 0.2) !== Math.floor((t - this.dt) / 0.2)) h.pulse && h.pulse(0.12 + t * 0.2, 20); }
   // pointing at that spot, or your hand's on it
   points(h, at, r = 0.1) { if (this.hand(h, _a).distanceTo(at) < 0.2) return true; if (!h.ctrl || h.isHand) return false; h.ctrl.getWorldPosition(_b); _c.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); _d.copy(at).applyMatrix4(this.root.matrixWorld).sub(_b); const al = _d.dot(_c); return al > 0 && al < 5 && Math.sqrt(Math.max(0, _d.lengthSq() - al * al)) < r + al * 0.05; }
+  // pointed at anywhere up it, from its foot to the arrow over it (from further off than a hand's reach). Where: _mid
+  onto(q, P, y1) { for (const u of ONTO) { this.pt(P, 0, y1 * u, 0, _mid); if (_mid.distanceTo(this.hand(q, _a)) > 0.2 && this.points(q, _mid, 0.03)) return true; } return false; }
   easy(h) { h.pulse && h.pulse(0.8, 90); this.g.sfx('ding', null, 0.35); if (this.lent) this.unlend(); this.M.redo(h); }
 
   // LETTING GO. The job may be waiting for it (over the glass, on the mat); or it's stood where you've put it, if there's room; or it goes back by itself
@@ -122,7 +125,7 @@ export class Hands {
   // your hand's by it, anywhere along it: it's lit, and a press takes it, whatever else there is about
   near(P) { this.owned = this.t; const a = P.at, y1 = a.lies ? 0 : Math.max(0.01, P.v ? P.v.d.h : a.h || 0.03), jug = P.v && P.v.d.jug; for (const q of this.g.player.hands) { const S = this.S[q.handedness]; if (!S) continue; const free = q.tracked && !q.held && !q.door && !q.heldPart && !q.extra; if (free && (!q.own || q.own === S.own)) { this.hand(q, _a); if (jug) this.pt(P, 0.108, 0.05, 0, _b), this.pt(P, 0.108, 0.17, 0, _c); else if (a.lies) this.pt(P, 0, 0.02, -0.05, _b), this.pt(P, 0, 0.03, 0.13, _c); else this.pt(P, 0, 0, 0, _b), this.pt(P, 0, y1, 0, _c); _c.sub(_b); const u = clamp(_d.copy(_a).sub(_b).dot(_c) / Math.max(1e-6, _c.lengthSq()), 0, 1); _b.addScaledVector(_c, u); const d = _b.distanceTo(_a) - Math.min(0.045, a.r || 0.01); if (d < (q.own === S.own ? 0.11 : 0.095)) { q.own = S.own; this.root.localToWorld(S.own.w.copy(_b)); if (S.press) { q.own = null; this.g.player.takeItem(q, P.it, d > 0.06); return true; } continue; }
       // (or pointed at: it comes before any lid or door that's by it)
-      this.pt(P, 0, a.lies ? 0.02 : y1 * 0.6, 0, _mid); if (_mid.distanceTo(this.hand(q, _a)) > 0.2 && this.points(q, _mid, 0.03)) { q.own = S.own; this.root.localToWorld(S.own.w.copy(_mid)); if (S.press) { q.own = null; this.g.player.takeItem(q, P.it, true); return true; } continue; } } if (q.own === S.own) q.own = null; } return false; }
+      if (this.onto(q, P, a.lies ? 0.02 : y1)) { q.own = S.own; this.root.localToWorld(S.own.w.copy(_mid)); if (S.press) { q.own = null; this.g.player.takeItem(q, P.it, true); return true; } continue; } } if (q.own === S.own) q.own = null; } return false; }
   job(o, P, run, x = {}) { const M = this.M || this.bar.M, J = { hand: true, o, P, text: '', where: '', label: '', spot: v3(), at: () => _n.copy(J.spot), prog: () => M.k, reach: 9, slow: true, update: run, act: null, ...x }; J.start = () => { this.arrive(J); J.spot.copy(P.o.parent === this.root ? P.o.position : P.rest || P.home); x.begin && x.begin(); }; return J; }
   where(G) { return this.bar.M.whereIs(G); }
 
