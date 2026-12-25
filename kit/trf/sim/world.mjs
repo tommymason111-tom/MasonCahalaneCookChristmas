@@ -1,3 +1,4 @@
+globalThis.window = globalThis;
 import { register } from 'module'; register('./hook.mjs', import.meta.url); import fs from 'fs'; import zlib from 'zlib';
 const S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad', G = S + '/t/traffic'; const THREE = await import('three'), MAP = (await import(G + '/js/levels/parkmap.js')).default, PARK = (await import(G + '/js/levels/parkroads.js')).default;
 const clamp = THREE.MathUtils.clamp, src = fs.readFileSync(G + '/js/xmas/satnav.js', 'utf8'), cl = src.slice(src.indexOf('class Roads'), src.indexOf('\n}\n', src.indexOf('class Roads')) + 2); const Roads = new Function('clamp', '_v', 'return (' + cl + ')')(clamp, new THREE.Vector3());
