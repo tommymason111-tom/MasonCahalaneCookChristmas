@@ -1,3 +1,0 @@
-Lw_nanroam 21s nanroam ok: paul sandybay hangry, in 1823 ms; there at once 8; {"me":"paul","SEL":["paul","sandybay","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan karen lisa michael sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe","det":[1,null],"kids":572,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":174,"tex":359,"geo":495,"obj":""}
-Lw_nanroam 21s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
