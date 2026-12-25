@@ -31,3 +31,12 @@ n5_tewkes 85s gardenroom_b draws 114 triangles 249118
 n5_tewkes 87s deck_a draws 350 triangles 777597
 n5_tewkes 89s deck_b draws 141 triangles 339734
 n5_tewkes 90s garden_a draws 214 triangles 388536
+n5_tewkes 91s garden_b draws 228 triangles 613171
+n5_tewkes 93s side_a draws 200 triangles 390407
+n5_tewkes 94s side_b draws 268 triangles 682020
+n5_tewkes 96s front_a draws 225 triangles 513561
+n5_tewkes 97s front_b draws 326 triangles 811584
+n5_tewkes 99s road_a draws 177 triangles 397906
+n5_tewkes 100s road_b draws 326 triangles 892833
+n5_tewkes 100s programs after 141
+n5_tewkes 100s PROBLEMS 1 warning sharper: strips could not be checked
