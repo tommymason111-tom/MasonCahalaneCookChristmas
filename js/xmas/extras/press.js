@@ -8,7 +8,7 @@ export class Press {
   constructor(room, o) {
     this.o = o; this.in = 0; this.to = 0; this.t = 0; this.was = [false, false]; this.poked = [true, true]; this.dead = false;
     const base = room.doorTap; room.doorTap = (ray, max = 3) => {
-      if (!this.dead && this.live()) { const d = _p.subVectors(o.at, ray.origin).dot(ray.direction); if (d > 0 && d < Math.min(max + 0.3, o.reach || 3) && ray.distanceSqToPoint(o.at) < (o.r * 1.25) ** 2 && !this.door(room, ray, d)) { this.go(null); return true; } }
+      if (!this.dead && this.live()) { const d = _p.subVectors(o.at, ray.origin).dot(ray.direction); if (d > 0 && d < (max < 3 ? Math.min(max + 0.3, o.reach || 3) : o.reach || 3) && ray.distanceSqToPoint(o.at) < (o.r * 1.25) ** 2 && !this.door(room, ray, d)) { this.go(null); return true; } }
       return base ? base.call(room, ray, max) : false; };
     // (your hand's right at it: that squeeze is for the button, not for picking up whatever's nearest)
     const P = o.player, claim = P && P.claim; if (P) P.claim = (h, k) => { if (!this.dead && this.live() && this.at(h)) { this.go(h); return true; } return !!(claim && claim(h, k)); }; }

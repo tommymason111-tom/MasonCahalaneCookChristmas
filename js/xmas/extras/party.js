@@ -19,6 +19,7 @@ const AT = {
   'Tewkes Road': { btn: [-1.12, 1.4, -5.606, 0], ball: { x: -3.19, y: 2.05, z: -3.05, top: 2.396 }, room: { x0: -5.3, x1: -0.51, z0: -6.93, z1: -0.58 },
     planes: [[0, -1, 0, -0.02], [1, 0, 0, -0.515], [-1, 0, 0, 5.295], [0, 0, 1, -0.585], [0, 0, -1, 6.925], [0, 1, 0, 2.395]] },
 };
+const BIG = 1.55;      // (how much bigger than a real one: at its true size, nobody ever noticed it was there. details.js keeps this much wall clear)
 const SPOTS = 96, TAU = Math.PI * 2, DISCO = [0xff2f9e, 0x2fa8ff, 0xffb52a, 0x9b4dff, 0x2fe07a, 0xff4a3a].map(c => new THREE.Color(c)), WHITE = new THREE.Color(1, 1, 1), clamp = THREE.MathUtils.clamp, ease = (x) => x * x * (3 - 2 * x), rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _c = new THREE.Color(), _v2 = new THREE.Vector2();
 const SAY = { joan: ['Oh, I love this one!', 'Come on, darlings, everybody up!'], sophie: ['TUNE!', 'Oh my God, yes!'], jimmy: ["Right, who's put this on? Legend."], charli: ['This is my song!'], lisa: ['Ooh, turn it up!'], karen: ['Mind the carpet, everyone!'], paul: ['Watch and learn.'], tommy: ['Here we go!'], michael: ["Now that's what I call a party."] };
@@ -31,12 +32,12 @@ export default class Party {
     this.button(); await this.E.ready(this.btn); if (this.gone) return; this.makeBall(); await new Promise(r => setTimeout(r, 30)); if (this.gone) return; this.makeSpots();
     for (const o of [this.rig, this.spots]) { o.visible = true; const p = this.E.ready(o); o.visible = false; await p; if (this.gone) return; }
     const Z = A.room, lights = (g.room.kitLights && g.room.kitLights.lights) || []; this.lounge = lights.filter(L => { const p = L.l.position; return !L.flicker && !L.only && p.x > Z.x0 - 0.3 && p.x < Z.x1 + 0.3 && p.z > Z.z0 - 0.3 && p.z < Z.z1 + 0.3; }); this.amb = g.scene.children.find(o => o.isAmbientLight);
-    this.press = new Press(g.room, { at: new THREE.Vector3(A.btn[0], A.btn[1], A.btn[2]).addScaledVector(this.out, 0.012), out: this.out, r: 0.078, deep: 0.036, reach: 3.2, player: g.player, live: () => !this.E.calm, on: () => this.hit() });
+    this.press = new Press(g.room, { at: new THREE.Vector3(A.btn[0], A.btn[1], A.btn[2]).addScaledVector(this.out, 0.012 * BIG), out: this.out, r: 0.078 * BIG, deep: 0.036 * BIG, reach: 5.5, player: g.player, live: () => !this.E.calm, on: () => this.hit() });
   }
 
   // ---------------------------------------------------------------- the button
   button() {
-    const A = this.at, B = this.btn = new THREE.Group(); B.position.set(A.btn[0], A.btn[1], A.btn[2]); B.rotation.y = A.btn[3]; this.out = new THREE.Vector3(Math.sin(A.btn[3]), 0, Math.cos(A.btn[3]));
+    const A = this.at, B = this.btn = new THREE.Group(); B.position.set(A.btn[0], A.btn[1], A.btn[2]); B.rotation.y = A.btn[3]; B.scale.setScalar(BIG); this.out = new THREE.Vector3(Math.sin(A.btn[3]), 0, Math.cos(A.btn[3]));
     const tint = (geo, c) => { const n = geo.attributes.position.count, a = new Float32Array(n * 3), q = new THREE.Color(c); for (let i = 0; i < n; i++) q.toArray(a, i * 3); geo.setAttribute('color', new THREE.BufferAttribute(a, 3)); geo.deleteAttribute('uv'); return geo.index ? geo.toNonIndexed() : geo; };
     // the plate: brushed gold with round corners and a bevel, a black well in the middle of it, a chrome ring, and a screw in each corner
     const S = 0.098, R = 0.022, s = new THREE.Shape(); s.moveTo(-S + R, -S); s.lineTo(S - R, -S); s.absarc(S - R, -S + R, R, -Math.PI / 2, 0); s.lineTo(S, S - R); s.absarc(S - R, S - R, R, 0, Math.PI / 2); s.lineTo(-S + R, S); s.absarc(-S + R, S - R, R, Math.PI / 2, Math.PI); s.lineTo(-S, -S + R); s.absarc(-S + R, -S + R, R, Math.PI, Math.PI * 1.5);
@@ -47,7 +48,7 @@ export default class Party {
     B.add(new THREE.Mesh(mergeGeometries(parts), new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a7a5a })));
     // the dome: red plastic with a lamp behind it, and what it is written on it
     const P = [[0.0705, -0.012], [0.0705, 0.006], [0.0685, 0.0115]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; P.push([0.0675 * Math.cos(a) + 0.0001, 0.0125 + 0.0125 * Math.sin(a)]); } const dome = round(P, 48); { const p = dome.attributes.position, u = dome.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, 0.5 + p.getX(i) / 0.142, 0.5 + p.getY(i) / 0.142); }
-    const c = document.createElement('canvas'); c.width = c.height = 256; this.face(c.getContext('2d')); const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const c = document.createElement('canvas'); c.width = c.height = 512; { const g = c.getContext('2d'); g.scale(2, 2); this.face(g); } const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     this.domeM = new THREE.MeshPhongMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.35, shininess: 120, specular: 0x9a8080 }); this.dome = new THREE.Mesh(dome, this.domeM); this.dome.position.z = 0.018; B.add(this.dome);
     // little bulbs all the way round it, chasing each other when you're near
     const n = 16, I = this.bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0046, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }), n), m = new THREE.Matrix4(); for (let i = 0; i < n; i++) { const a = i / n * TAU + TAU / 32, e = 0.0915; m.makeTranslation(Math.cos(a) * e, Math.sin(a) * e, 0.0165); I.setMatrixAt(i, m); I.setColorAt(i, _c.setHex(0x6a4a20)); } I.computeBoundingSphere(); B.add(I);
