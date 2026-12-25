@@ -1,0 +1,5 @@
+poolph 32s {"me":true,"view":true,"d":0.582500000000004,"button":true}
+poolph 38s pic 0_near
+poolph 39s pic 0b_who
+poolph 40s down {"on":true,"mine":true,"mode":"hand","yaw":"-0.053","hit":0}
+poolph 41s pic 1_aim

@@ -1,7 +1,0 @@
-H4_club 12s console sharper: strips could not be checked
-H4_club 22s ["blind","stood",0.35,"hand off it",0.28,"blind","pressed",null]
-H4_club 22s ["lights","stood",0.35,"hand off it",0,"lights","pressed",null]
-H4_club 22s ["fan","stood",0.35,"hand off it",0,"fan","pressed",null]
-H4_club 22s ["juke","stood",0.35,"hand off it",0,"juke","pressed",null]
-H4_club 22s ["telly","stood",0.35,"hand off it",0.16,"telly","pressed",null]
-H4_club 22s PROBLEMS 1 warning sharper: strips could not be checked
