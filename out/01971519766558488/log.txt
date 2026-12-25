@@ -1,1 +1,28 @@
 dr_tewkes_54 35s 90 doors, trying 54 to 72
+dr_tewkes_54 123s go 1: before middle 7.7 1in20 20.3; opening middle 7.5 1in20 20.1 worst 43; shutting middle 7.2 1in20 20.2 worst 38
+dr_tewkes_54 123s   a drawer @1.9,-5.3: usual 15.3, worst 43 ms (in that one: 0 shaders, 21 pictures, 18 buffers, 176 KB); in all 0 shaders, 1420 picture sends, most 1274 KB in one, 95 KB each
+dr_tewkes_54 123s   a drawer @5.6,-6: usual 8.7, worst 36 ms (in that one: 0 shaders, 19 pictures, 17 buffers, 139 KB); in all 0 shaders, 1541 picture sends, most 1289 KB in one, 82 KB each
+dr_tewkes_54 123s   a drawer @1.9,-5.3: usual 11.4, worst 38 ms (in that one: 0 shaders, 21 pictures, 14 buffers, 146 KB); in all 0 shaders, 1029 picture sends, most 175 KB in one, 78 KB each
+dr_tewkes_54 123s   a drawer @1.9,-3.5: usual 9.3, worst 33 ms (in that one: 0 shaders, 22 pictures, 16 buffers, 158 KB); in all 0 shaders, 1522 picture sends, most 2205 KB in one, 138 KB each
+dr_tewkes_54 123s   the bathroom cabinet @4.3,0.6: usual 10.2, worst 33 ms (in that one: 0 shaders, 23 pictures, 13 buffers, 153 KB); in all 0 shaders, 1656 picture sends, most 163 KB in one, 73 KB each
+dr_tewkes_54 123s   a drawer @1.9,-5.3: usual 19.4, worst 40 ms (in that one: 0 shaders, 21 pictures, 15 buffers, 137 KB); in all 0 shaders, 1247 picture sends, most 2215 KB in one, 197 KB each
+dr_tewkes_54 123s   a cupboard @-5.8,-8.1: usual 9.3, worst 30 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 131 KB); in all 0 shaders, 1370 picture sends, most 2200 KB in one, 99 KB each
+dr_tewkes_54 123s   a drawer @5.6,-6: usual 8.5, worst 27 ms (in that one: 0 shaders, 19 pictures, 17 buffers, 158 KB); in all 0 shaders, 1373 picture sends, most 2205 KB in one, 132 KB each
+dr_tewkes_54 123s   a cupboard @-7.2,-8.5: usual 11.3, worst 28 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 174 KB); in all 0 shaders, 1350 picture sends, most 207 KB in one, 83 KB each
+dr_tewkes_54 123s   a cupboard @-5.7,-8.1: usual 7.7, worst 24 ms (in that one: 0 shaders, 18 pictures, 13 buffers, 146 KB); in all 0 shaders, 1458 picture sends, most 174 KB in one, 72 KB each
+dr_tewkes_54 123s   a drawer @1.9,-3.5: usual 10.0, worst 26 ms (in that one: 0 shaders, 22 pictures, 14 buffers, 151 KB); in all 0 shaders, 1544 picture sends, most 2206 KB in one, 134 KB each
+dr_tewkes_54 123s   a cupboard @-6.9,-8.3: usual 8.3, worst 24 ms (in that one: 0 shaders, 18 pictures, 13 buffers, 152 KB); in all 0 shaders, 1406 picture sends, most 2200 KB in one, 99 KB each
+dr_tewkes_54 123s go 2: before middle 7.1 1in20 20.7; opening middle 7.3 1in20 20.3 worst 88; shutting middle 7.1 1in20 19.2 worst 89
+dr_tewkes_54 123s   a cupboard @-5.7,-8.1: usual 7.2, worst 89 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 152 KB); in all 0 shaders, 1300 picture sends, most 2200 KB in one, 129 KB each
+dr_tewkes_54 123s   a cupboard @-7.2,-8.5: usual 7.1, worst 88 ms (in that one: 0 shaders, 18 pictures, 10 buffers, 131 KB); in all 0 shaders, 1494 picture sends, most 154 KB in one, 72 KB each
+dr_tewkes_54 123s   a cupboard @-5.8,-8.1: usual 7.2, worst 71 ms (in that one: 0 shaders, 18 pictures, 11 buffers, 131 KB); in all 0 shaders, 1566 picture sends, most 155 KB in one, 72 KB each
+dr_tewkes_54 123s   a drawer @5.6,-6: usual 10.0, worst 45 ms (in that one: 0 shaders, 22 pictures, 26 buffers, 1401 KB); in all 0 shaders, 1381 picture sends, most 1401 KB in one, 87 KB each
+dr_tewkes_54 123s   a cupboard @-6.9,-8.3: usual 9.4, worst 41 ms (in that one: 0 shaders, 18 pictures, 13 buffers, 153 KB); in all 0 shaders, 1386 picture sends, most 155 KB in one, 72 KB each
+dr_tewkes_54 123s   a cupboard @-6.7,-8.3: usual 10.4, worst 31 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 152 KB); in all 0 shaders, 1390 picture sends, most 2200 KB in one, 125 KB each
+dr_tewkes_54 123s   a drawer @1.9,-5.3: usual 13.1, worst 32 ms (in that one: 0 shaders, 20 pictures, 16 buffers, 149 KB); in all 0 shaders, 1527 picture sends, most 2196 KB in one, 124 KB each
+dr_tewkes_54 123s   the bathroom cabinet @4.3,0.6: usual 10.0, worst 28 ms (in that one: 0 shaders, 23 pictures, 13 buffers, 142 KB); in all 0 shaders, 1472 picture sends, most 170 KB in one, 75 KB each
+dr_tewkes_54 123s   a drawer @1.9,-3.5: usual 9.4, worst 26 ms (in that one: 0 shaders, 22 pictures, 13 buffers, 136 KB); in all 0 shaders, 1584 picture sends, most 168 KB in one, 76 KB each
+dr_tewkes_54 123s   a drawer @1.9,-3.5: usual 10.2, worst 27 ms (in that one: 0 shaders, 22 pictures, 15 buffers, 152 KB); in all 0 shaders, 1540 picture sends, most 165 KB in one, 75 KB each
+dr_tewkes_54 123s   a drawer @1.9,-5.3: usual 12.8, worst 28 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 148 KB); in all 0 shaders, 1160 picture sends, most 151 KB in one, 70 KB each
+dr_tewkes_54 123s   the bathroom cabinet @4.3,0.6: usual 10.2, worst 24 ms (in that one: 0 shaders, 23 pictures, 12 buffers, 146 KB); in all 0 shaders, 1587 picture sends, most 155 KB in one, 72 KB each
+dr_tewkes_54 123s no errors

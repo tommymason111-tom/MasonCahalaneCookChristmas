@@ -1,8 +1,0 @@
-fbR1 0s python there after 0 s, cores 4
-fbR1 9s 
-fbR1 9s back sb-shedfridge.npz 29508
-fbR1 9s back sb-shedfridge_c.png 110639
-fbR1 9s back sb-shedfridge_n.png 107368
-fbR1 9s back v_sb-shedfridge.png 90102
-fbR1 9s done in 9 s
-fbR1 9s no errors
