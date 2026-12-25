@@ -24,3 +24,6 @@ q ppS iphone t_people.js LppS tommy:sandybay:hangry 2
 q ppT iphone t_people.js LppT lisa:tewkes:roam 2 karen
 q ppC pc t_people.js LppC tommy:tewkes:hangry 2
 q grT iphone t_greet.js LgrT jimmy:tewkes:hangry
+q go1T quest ../mt/t_go1.js Lgo1T tewkes roam tommy 60
+q go1S quest ../mt/t_go1.js Lgo1S sandybay hangry karen 60
+q go1F quest ../mt/t_go1.js Lgo1F tewkes fling jimmy 60
