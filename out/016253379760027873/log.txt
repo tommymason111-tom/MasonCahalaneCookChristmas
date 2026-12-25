@@ -1,0 +1,2 @@
+b5_ig 11s SAYS sharper: strips could not be checked
+b5_ig 33s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
