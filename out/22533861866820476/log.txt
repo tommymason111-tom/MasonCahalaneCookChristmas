@@ -1,8 +1,0 @@
-plg_same 24s headset the same: 3 of 3, told true, read in 1675 ms (most of it off to the side), sliced 4.7 ms in all, the longest 4.3; pictures {"sheet":null} made sheet 512x96
-plg_same 24s scanner the same: 1 of 1, told true, read in 225 ms (most of it off to the side), sliced 0.4 ms in all, the longest 0.4; pictures {"sheet":null} made sheet 1020x636
-plg_same 24s suitcase the same: 14 of 14, told true, read in 265 ms (most of it off to the side), sliced 36.2 ms in all, the longest 34.9; pictures {"words":null,"sandPicture":null,"seaPicture":null,"skyPicture":null} made words 1024x512, sandPicture 256x256, seaPicture 256x256, skyPicture 1024x256
-plg_same 24s tricks the same: 27 of 27, told true, read in 217 ms (most of it off to the side), sliced 269.9 ms in all, the longest 106.3; pictures {"sheet":null} made sheet 512x512
-plg_same 24s trunk the same: 3 of 3, told true, read in 112 ms (most of it off to the side), sliced 0.3 ms in all, the longest 0.1; pictures {"sheet":null} made sheet 1024x1024
-plg_same 24s stars the same: 1 of 1, told true, read in 159 ms (most of it off to the side), sliced 0.2 ms in all, the longest 0.2; pictures {} made 
-plg_same 24s wood the same: 1 of 1, told true, read in 83 ms (most of it off to the side), sliced 0.2 ms in all, the longest 0.2; pictures {} made 
-plg_same 24s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
