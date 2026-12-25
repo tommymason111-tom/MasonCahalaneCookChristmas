@@ -1,8 +1,0 @@
-j_barq 13s SAYS sharper: strips could not be checked
-j_barq 22s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":9090}
-j_barq 43s 
-bar here board true
-wrist {"t":"Mojito","l":"Get a tall glass","s":"On the cloth with the clean glasses. Reach out (or point at it) and squeeze.","n":1,"of":8}
-put away false null
-j_barq 43s errors 0
-j_barq 43s PROBLEMS 1 warning sharper: strips could not be checked
