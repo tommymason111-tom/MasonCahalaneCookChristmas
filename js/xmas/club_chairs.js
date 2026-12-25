@@ -54,6 +54,9 @@ export default class {
   ghost(e) { if (e.moved) for (const o of e.solid) o.q.y1 = -9; }
   // (each one's shape got out ready, one at a time, before it's wanted all at once. False when there's none left to do)
   early() { const e = this.all.find(e => !e.part && !(e.none > 3)); if (!e) return false; e.part = this.shape(e); if (!e.part) e.none = (e.none || 0) + 1; return true; }
+  // (all of them like that, on the side, in small steps: step() waits its turn. It stops if one's been picked up or knocked over meanwhile, and carries on from there the next time it's asked)
+  async soon(step) { for (const e of this.all) { if (e.part || e.none > 3) continue; if (this.out.size || !this.C.lift.ok) return; const [w, a, b, h] = e.B, L = this.C.lift, p = await L.finds(PIECE(e.i), { x: e.at0[0], z: e.at0[1], yaw: e.yaw, w: w + 0.004, a: a - 0.004, b: b + 0.004, y0: 0, y1: h + 0.01 }); if (!L.ok) return;
+    if (!p) { e.none = (e.none || 0) + 1; continue; } if (e.part || this.out.size) { const i = L.parts.indexOf(p); if (i >= 0) L.parts.splice(i, 1); p.dispose(); continue; } e.part = p; await step(); if (L.ok && !p.mesh) p.make(); await step(); } }
   // nobody's got a chair through them: the one you're carrying's kept off them, and one that's thrown comes off them (an "oi", never a neighbour on the floor)
   clear(e, dt) {
     const L = this.L, c = L.centreOf(e, _a), half = (e.B[3] - FLOOR) / 2; if (e.vel && this.C.club.inside(c.x, c.z)) { _b.copy(c); if (this.C.club.bounce(c, e.vel, 0.25)) { e.mesh.position.x += c.x - _b.x; e.mesh.position.z += c.z - _b.z; e.mesh.updateMatrixWorld(true); } if (e.lie) { const top = this.C.club.roof(c.x, c.z) - half * 0.8; if (c.y > top) { e.mesh.position.y -= c.y - top; e.mesh.updateMatrixWorld(true); if (e.vel.y > 0) e.vel.y *= -0.35; } } }      // (off the walls and the tables: it's wider than most of what's thrown. And off the ceiling)

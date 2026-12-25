@@ -47,72 +47,88 @@ export class NavGrid {
   // off this frame walks straight at their goal for a frame and gets their route on the next: several people picking
   // somewhere to go in the same frame stuttered the game)
   get busy() { return this.spent > 3; }
-  path(x0, z0, x1, z1) { const t0 = performance.now(); try { return this.path1(x0, z0, x1, z1); } finally { this.spent = (this.spent || 0) + performance.now() - t0; } }
-  path1(x0, z0, x1, z1) {
-    const s = this.nearestFree(x0, z0), t = this.nearestFree(x1, z1);
-    if (s < 0 || t < 0) return null;
-    if (s === t) return [new THREE.Vector2(x1, z1)];
-    // (the search's working arrays are kept between searches, not made afresh: half a megabyte for the pub, every time
-    // anyone set off somewhere. A cell's g / came / closed only count if they were set in THIS search (its stamp))
-    const n = this.nx * this.nz;
-    if (!this._g || this._g.length !== n) { this._g = new Float32Array(n); this._f = new Float32Array(n); this._came = new Int32Array(n); this._seen = new Uint32Array(n); this._shut = new Uint32Array(n); this._gen = 0; }
-    const gen = ++this._gen; if (gen >= 0xffffffff) { this._seen.fill(0); this._shut.fill(0); this._gen = 1; }
-    const G = this._g, came = this._came, seen = this._seen, shut = this._shut, cur = this._gen;
-    const g = { get: (k) => seen[k] === cur ? G[k] : Infinity };
+  path(x0, z0, x1, z1) { const t0 = performance.now(); try { const J = this.look(this.one || (this.one = {}), x0, z0, x1, z1); return J.out !== undefined ? J.out : this.search(J, Infinity) ? this.pull(J) : null; } finally { this.spent = (this.spent || 0) + performance.now() - t0; } }
+  // THE SAME, A BIT AT A TIME, for whoever can wait a moment: undefined: not found yet, ask again next picture. A long way round (out of the garden, through the house and
+  // up the drive) is thousands of squares, and took a picture and a half by itself on a headset. `who`: they take turns. The same route as path() gives, from where they
+  // stood when they first asked
+  ask(who, x0, z0, x1, z1) {
+    if (this.busy) return undefined; const t0 = performance.now(); let J = this.job; if (J && J.who !== who) { if (t0 - J.t < 400) return undefined; J = null; }      // (somebody else's is half done; or was, and they've thought better of it)
+    try {
+      if (!J || J.x1 !== x1 || J.z1 !== z1) { J = this.look(this.two || (this.two = {}), x0, z0, x1, z1); if (J.out !== undefined) { this.job = null; return J.out; } J.who = who; J.found = false; this.job = J; }
+      if (!J.found) { const r = this.search(J, 1.5); if (r === null) { J.t = performance.now(); return undefined; } if (!r) { this.job = null; return null; } J.found = true; if (performance.now() - t0 > 0.7) { J.t = performance.now(); return undefined; } }
+      const out = this.pull(J, 1.5); if (out === undefined) { J.t = performance.now(); return undefined; } this.job = null; return out;
+    } finally { this.spent = (this.spent || 0) + performance.now() - t0; }
+  }
+  // (J: one search's own workings, kept between searches, not made afresh: half a megabyte for the pub, every time anyone set off somewhere. A cell's g / came / closed only
+  //  count if they were set in THIS search (its stamp))
+  look(J, x0, z0, x1, z1) {
+    const s = this.nearestFree(x0, z0), t = this.nearestFree(x1, z1); J.x1 = x1; J.z1 = z1; J.who = null; J.out = s < 0 || t < 0 ? null : s === t ? [new THREE.Vector2(x1, z1)] : undefined; if (J.out !== undefined) return J;
+    const n = this.nx * this.nz; if (!J.g || J.g.length !== n) { J.g = new Float32Array(n); J.f = new Float32Array(n); J.came = new Int32Array(n); J.seen = new Uint32Array(n); J.shut = new Uint32Array(n); J.gen = 0; J.heap = []; }
+    if (++J.gen >= 0xffffffff) { J.seen.fill(0); J.shut.fill(0); J.gen = 1; }
+    J.t1 = t; J.pts = J.way = null; J.a = 0; J.n = 0; J.iter = 0; J.seen[s] = J.gen; J.g[s] = 0; J.came[s] = -1; J.f[s] = 0; J.heap[J.n++] = s; return J;
+  }
+  // true: found, false: no way there, null: had its `most` milliseconds. On plain numbers, with nothing made and no little functions asked for each square
+  search(J, most) {
+    const G = J.g, f = J.f, came = J.came, seen = J.seen, shut = J.shut, cur = J.gen, heap = J.heap, t = J.t1, free = this.free, nx = this.nx, nz = this.nz, tx = t % nx, tz = (t - tx) / nx, till = most < 1e6 ? performance.now() + most : 0; let hn = J.n, iter = J.iter;
     // a binary heap of cells ordered by f (fast even across a whole pub)
-    const heap = [], push = (k) => { heap.push(k); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (f[heap[p]] <= f[k]) break; heap[i] = heap[p]; i = p; } heap[i] = k; };
-    const pop = () => {
-      const top = heap[0], last = heap.pop();
-      if (heap.length) { let i = 0; const fl = f[last];
+    while (hn > 0 && iter++ < 40000) {
+      if (till && (iter & 127) === 0 && performance.now() > till) { J.n = hn; J.iter = iter; return null; }
+      const k = heap[0], last = heap[--hn];
+      if (hn > 0) { let i = 0; const fl = f[last];
         for (;;) { const l = 2 * i + 1, r = l + 1; let m = -1, fm = fl;
-          if (l < heap.length && f[heap[l]] < fm) { m = l; fm = f[heap[l]]; }
-          if (r < heap.length && f[heap[r]] < fm) { m = r; }
+          if (l < hn && f[heap[l]] < fm) { m = l; fm = f[heap[l]]; }
+          if (r < hn && f[heap[r]] < fm) m = r;
           if (m < 0) break; heap[i] = heap[m]; i = m; }
         heap[i] = last; }
-      return top; };
-    seen[s] = cur; G[s] = 0; came[s] = -1;
-    const tx = t % this.nx, tz = Math.floor(t / this.nx);
-    const h = (k) => { const dx = Math.abs(k % this.nx - tx), dz = Math.abs(Math.floor(k / this.nx) - tz); return Math.max(dx, dz) + 0.414 * Math.min(dx, dz); };
-    const f = this._f; f[s] = h(s); push(s);
-    let found = false, iter = 0;
-    while (heap.length && iter++ < 40000) {
-      const k = pop();
-      if (k === t) { found = true; break; }
+      if (k === t) return true;
       if (shut[k] === cur) continue; shut[k] = cur;
-      const ki = k % this.nx, kj = Math.floor(k / this.nx);
-      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
-        if (!di && !dj) continue;
-        const i = ki + di, j = kj + dj;
-        if (i < 0 || j < 0 || i >= this.nx || j >= this.nz) continue;
-        const m = j * this.nx + i;
-        if (!this.free[m] || shut[m] === cur) continue;
-        if (di && dj && (!this.free[kj * this.nx + i] || !this.free[j * this.nx + ki])) continue;   // no corner cutting
-        const ng = G[k] + (di && dj ? 1.414 : 1);
-        if (ng < g.get(m)) { seen[m] = cur; G[m] = ng; came[m] = k; f[m] = ng + h(m); push(m); }
-      }
+      const ki = k % nx, kj = (k - ki) / nx, gk = G[k];
+      for (let dj = -1; dj <= 1; dj++) { const j = kj + dj; if (j < 0 || j >= nz) continue; const row = j * nx, az = j > tz ? j - tz : tz - j;
+        for (let di = -1; di <= 1; di++) {
+          if (!di && !dj) continue;
+          const i = ki + di; if (i < 0 || i >= nx) continue;
+          const m = row + i;
+          if (!free[m] || shut[m] === cur) continue;
+          if (di && dj && (!free[kj * nx + i] || !free[row + ki])) continue;   // no corner cutting
+          const ng = gk + (di && dj ? 1.414 : 1);
+          if (seen[m] !== cur || ng < G[m]) { seen[m] = cur; G[m] = ng; came[m] = k; const ax = i > tx ? i - tx : tx - i; f[m] = ng + (ax > az ? ax + 0.414 * az : az + 0.414 * ax);
+            let q = hn++; const fm = f[m]; while (q > 0) { const p = (q - 1) >> 1; if (f[heap[p]] <= fm) break; heap[q] = heap[p]; q = p; } heap[q] = m; }
+        } }
     }
-    if (!found) return null;
+    return false;
+  }
+  // the squares it goes through, down to the corners it turns at (undefined: had its `most` milliseconds, go on from there next time)
+  pull(J, most = Infinity) {
+    const x1 = J.x1, z1 = J.z1, came = J.came, t = J.t1, till = most < 1e6 ? performance.now() + most : 0; let pts = J.pts, out = J.way, a = J.a;
+    if (!pts) {
     const cells = []; for (let k = t; k !== -1; k = came[k]) cells.push(k);      // (every cell on the way was set in this search)
     cells.reverse();
     // string-pull: keep only the waypoints needed for straight walking
-    const pts = cells.map(k => this.center(k));
-    const out = []; let a = 0;
+    pts = J.pts = cells.map(k => this.center(k)); out = J.way = []; a = 0; }
+    // (looking back from the far end, one square nearer each time, what's in the way is nearly always the same thing in the same place: so that's looked at first
+    //  (_hit: how far along it was), instead of walking the whole line again to find it. The same answer, and most of what a long way round cost)
     while (a < pts.length - 1) {
-      let b = pts.length - 1;
+      if (till && a && performance.now() > till) { J.a = a; return undefined; }
+      let b = pts.length - 1; this._hit = 0;
       while (b > a + 1 && !this.clear(pts[a], pts[b])) b--;
       out.push(pts[b]); a = b;
     }
+    J.pts = J.way = null;
     { const tk = this.idx(x1, z1); if (tk >= 0 && this.free[tk]) out[out.length - 1] = new THREE.Vector2(x1, z1); }   // (a goal inside furniture: stop at the nearest free spot instead)
     return out;
   }
   // a straight line is only "clear" if a body's width either side of it is too: the line alone let a route graze a lamp
   // post or a door's corner closer than a body (0.22 m) fits, and whoever walked it was held on the corner till they gave up
   clear(a, b) {
-    const d = a.distanceTo(b), steps = Math.ceil(d / (this.cell * 0.5));
-    for (let s = 1; s < steps; s++) {
-      const t = s / steps, x = a.x + (b.x - a.x) * t, z = a.y + (b.y - a.y) * t;
-      for (let dz = -0.1; dz < 0.15; dz += 0.1) for (let dx = -0.1; dx < 0.15; dx += 0.1) { const k = this.idx(x + dx, z + dz); if (k < 0 || !this.free[k]) return false; }
-    }
+    const dx = b.x - a.x, dz = b.y - a.y, d = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)), steps = Math.ceil(d / (this.cell * 0.5)), h = this._hit;
+    if (h > 0) for (let s = Math.max(1, h - 1), e = Math.min(steps - 1, h + 1); s <= e; s++) if (!this.fits(a.x + dx * (s / steps), a.y + dz * (s / steps))) { this._hit = s; return false; }
+    for (let s = 1; s < steps; s++) if (!this.fits(a.x + dx * (s / steps), a.y + dz * (s / steps))) { this._hit = s; return false; }
+    return true;
+  }
+  fits(x, z) {
+    const free = this.free, x0 = this.x0, z0 = this.z0, c = this.cell, nx = this.nx, nz = this.nz;
+    for (let dz = -0.1; dz < 0.15; dz += 0.1) { const j = Math.floor((z + dz - z0) / c); if (j < 0 || j >= nz) return false;
+      for (let dx = -0.1; dx < 0.15; dx += 0.1) { const i = Math.floor((x + dx - x0) / c); if (i < 0 || i >= nx || !free[j * nx + i]) return false; } }
     return true;
   }
   // where a room's players start: n spots round (x, z), a body's width apart, all walkable and reached from there on foot

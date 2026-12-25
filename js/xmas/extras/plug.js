@@ -13,6 +13,7 @@ import { fxBus, sfx } from '../../audio.js';
 import { FOODS } from '../../config.js';
 import { EXTRA_GEO } from '../../foods.js';
 import { part } from '../../geo.js';
+import { step } from '../../pace.js';
 import { WET, DEEP, RY } from '../../levels/park_pool.js';
 import { Octo, ARMS } from './plug_octo.js';
 
@@ -47,13 +48,14 @@ export default class Plug {
   async bring() {
     await things.extra('plug'); if (this.dead) return; const E = this.E, G = new THREE.Group(), K = { G }; G.name = 'the pool plug'; G.userData.live = true; this.pool.world(AT[0], AT[1], G.position); G.position.y = 0;
     const add = (id) => { const o = things.build(id); o.traverse(q => { if (q.isMesh) q.castShadow = q.receiveShadow = true; }); G.add(o); return o; }; K.hole = add('pl-hole'); K.hole.position.y = DEEP; K.hole.rotation.y = RY; K.hole.traverse(q => { q.castShadow = false; }); K.plug = add('pl-plug'); K.buoy = add('pl-buoy');
-    const bead = things.parts('pl-bead')[0]; K.chain = new THREE.InstancedMesh(bead[0], bead[1], BEADS); K.chain.frustumCulled = false; G.add(K.chain);
+    await step(); const bead = things.parts('pl-bead')[0]; K.chain = new THREE.InstancedMesh(bead[0], bead[1], BEADS); K.chain.frustumCulled = false; G.add(K.chain);
     // (the whirlpool: a funnel with streaks winding down it)
     { const L = []; for (let i = 0; i <= 14; i++) { const r = lerp(0.17, 1.55, (i / 14) ** 1.6); L.push(new THREE.Vector2(r, -((0.17 / r) ** 1.15 - (0.17 / 1.55) ** 1.15) / (1 - (0.17 / 1.55) ** 1.15))); } const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'); for (let i = 0; i < 46; i++) { const x = (i * 97) % 256, w = 60 + (i * 53) % 120, a = 0.30 + ((i * 37) % 10) / 16, y0 = (i * 29) % 128; for (const o of [-256, 0, 256]) { g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 1 + (i % 4); g.lineCap = 'round'; g.beginPath(); g.moveTo(x + o, y0); g.lineTo(x + o + w, y0 + 34); g.stroke(); } }
       g.globalCompositeOperation = 'destination-over'; const b = g.createLinearGradient(0, 0, 0, 128); b.addColorStop(0, 'rgba(20,120,170,0.5)'); b.addColorStop(0.5, 'rgba(6,62,110,0.9)'); b.addColorStop(1, 'rgba(2,20,40,1)'); g.fillStyle = b; g.fillRect(0, 0, 256, 128); const f = g.createLinearGradient(0, 0, 0, 128); f.addColorStop(0, 'rgba(0,0,0,1)'); f.addColorStop(0.5, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = f; g.fillRect(0, 0, 256, 128); const t = K.tex = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.x = 3; t.colorSpace = THREE.SRGBColorSpace; K.whirl = new THREE.Mesh(new THREE.LatheGeometry(L, 48), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, fog: false })); K.whirl.renderOrder = 4; K.whirl.visible = false; K.whirl.name = 'whirlpool'; G.add(K.whirl); }
+    await step();
     // (being under the water: everything goes blue. It's just a tint: nothing moves)
     K.blue = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), new THREE.MeshBasicMaterial({ color: 0x0a76b4, transparent: true, opacity: 0.45, side: THREE.BackSide, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); K.blue.renderOrder = 60; K.blue.visible = false; K.blue.frustumCulled = false; G.add(K.blue);
-    K.octo = new Octo(things); K.octo.mesh.position.y = DEEP; K.octo.mesh.visible = false; G.add(K.octo.mesh); K.gurgle = new Gurgle(); await E.ready(G); if (this.dead) { this.scrap(K); return; } E.g.items.spawn && FOODS.choccoin; this.kit = K; this.away(); E.g.scene.add(G); things.sharpen(E.o.renderer, { pace: () => new Promise(r => setTimeout(r, 40)) }).catch(() => {});
+    K.octo = await Octo.slowly(things, step); if (this.dead) { this.scrap(K); return; } K.octo.mesh.position.y = DEEP; K.octo.mesh.visible = false; G.add(K.octo.mesh); K.gurgle = new Gurgle(); await E.ready(G); if (this.dead) { this.scrap(K); return; } E.g.items.spawn && FOODS.choccoin; this.kit = K; this.away(); E.g.scene.add(G); things.sharpen(E.o.renderer, { pace: () => new Promise(r => setTimeout(r, 40)) }).catch(() => {});
   }
   // the plug in its hole, the buoy on its chain, nobody about
   away() { const K = this.kit; if (!K) return; K.plug.position.set(0, DEEP + 0.004, 0); K.plug.rotation.set(0, 0.5, 0); K.buoy.position.set(TIE[0], this.level, TIE[1]); K.octo.mesh.visible = K.whirl.visible = K.blue.visible = false; K.octo.up = 0; this.bx = TIE[0]; this.bz = TIE[1]; this.links(true); }
@@ -140,6 +142,6 @@ export default class Plug {
   off() { this.stop(); }
   sweep() { const I = this.E.g.items; for (const it of this.coins) if (!it.dead && it.type === 'choccoin' && I.items.includes(it) && !it.heldBy) { if (this.pool) this.pool.afloat.delete(it); it.remoteOwner = null; I.remove(it); } this.coins.length = 0; }
   reset() { this.stop(); this.sweep(); }
-  scrap(K) { K.G.removeFromParent(); K.octo.dispose(); K.chain.dispose(); K.whirl.geometry.dispose(); K.whirl.material.dispose(); K.tex.dispose(); K.blue.geometry.dispose(); K.blue.material.dispose(); things.drop('plug'); }
+  scrap(K) { K.G.removeFromParent(); if (K.octo) K.octo.dispose(); K.chain.dispose(); K.whirl.geometry.dispose(); K.whirl.material.dispose(); K.tex.dispose(); K.blue.geometry.dispose(); K.blue.material.dispose(); things.drop('plug'); }
   dispose() { this.dead = true; this.reset(); if (this.kit) this.scrap(this.kit); this.kit = null; this.at = null; }
 }

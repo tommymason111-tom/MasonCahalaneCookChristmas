@@ -61,6 +61,7 @@ import { step, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
+import { press as pressHigh } from './stretch.js';      // (what's up high, for your hand)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
 import { tick as chalk } from './board.js';      // (the chalkboards: a line of writing a picture)
@@ -967,7 +968,7 @@ function frame(simDt) {
   }
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
   // (the little details you can press with a hand right at them. The doors are reach.js's: a handle that's lit up)
-  if (xr && room.doorHands) { tapHands.length = 0; for (const h of player.hands) { h._doorWas = true; if (h.door || h.extra || h.heldPart) h._detWas = true; else tapHands.push(h); } room.doorHands(tapHands); }
+  if (xr && room.doorHands) { tapHands.length = 0; for (const h of player.hands) { h._doorWas = true; if (h.door || h.extra || h.heldPart) h._detWas = true; else tapHands.push(h); } pressHigh(player, details, tapHands); room.doorHands(tapHands); }
   // (Michael's sit-downs are life.js's now, with everyone else's: michaelSits no longer runs)
   if (mode && !G.over) mode.update(dt);
   placeTags();

@@ -7,7 +7,7 @@ import { EXTRA_MESH } from '../foods.js';
 import { addHoldSpecs } from '../hold.js';
 import { Opener } from '../levels/sandybay_garden.js';
 import { CLUB } from '../levels/clubspec.js';
-import { thing, Vessel, KIND, mats, letGo, button, isThing } from './bar_things.js';
+import { thing, Vessel, KIND, mats, matsSlow, letGo, button, isThing } from './bar_things.js';
 import { SPOT, FRIDGE, NAMES } from './bar_spots.js';
 
 const V3 = THREE.Vector3, H = Math.PI / 2, nY = [0, -1, 0], X = [1, 0, 0], Z = [0, 0, 1], nZ = [0, 0, -1];
@@ -31,7 +31,7 @@ export class Kit {
   constructor(g) { this.g = g; this.P = new Map(); this.flying = []; this.made = []; this.doors = []; const R = this.root = new THREE.Group(); R.name = 'behind the bar'; R.position.set(CLUB.x, 0, CLUB.z); R.rotation.y = CLUB.ry; R.userData.live = true; R.updateMatrixWorld(true); }
   // a few at a time (step: a breather, so nothing's held up)
   async build(step) {
-    const R = this.root, own = []; mats(); await step(); for (const id of ['strawberry', 'scoopice']) { thing(id); await step(); }
+    const R = this.root, own = []; await matsSlow(step); for (const id of ['strawberry', 'scoopice']) { thing(id); await step(); }
     for (const id of OUT) { const o = thing(id === 'orangehot' ? 'orangeslice' : id); o.userData.id = id; this.P.set(id, this.put(id, o, null)); own.push(o); await step(); }
     // the ones that never move, and what they stand on: the tray, the brown mat, the front racks in the fridge, the cherries' dish, the straws' beaker
     const flat = (w, h, d, col, at, gl = 0.3) => { const g = new THREE.BoxGeometry(w, h, d), n = g.attributes.position.count, c = new THREE.Color(col), C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('aGl', new THREE.BufferAttribute(new Float32Array(n).fill(gl), 1)); const u = g.attributes.uv; for (let i = 0; i < n; i++) u.setXY(i, this.white[0], this.white[1]); const m = new THREE.Mesh(g, mats().solid); m.position.set(...at); this.made.push(g); return m; };
@@ -49,7 +49,7 @@ export class Kit {
   }
   put(id, o, v, at = SPOT[HOMES[id] || id]) { const r = POSE[id] || [0, H, 0]; o.rotation.set(r[0], r[1], r[2], 'YXZ'); o.position.set(...at); o.updateMatrix(); return { id, o, v, at: o.userData.at, home: o.position.clone(), hq: o.quaternion.clone(), it: null, ix: -1, ...{ name: NAMES[id] } }; }
   async batch(own, still, step) { const all = [...own, ...still]; let nv = 0, ni = 0; const seen = new Set(); for (const o of all) if (!seen.has(o.geometry)) { seen.add(o.geometry); nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; }
-    const B = this.bm = new THREE.BatchedMesh(all.length, nv, ni, mats().solid), G = new Map(); let n = 0; B.name = 'bar things'; B.frustumCulled = false; B.sortObjects = false; for (const o of all) { let g = G.get(o.geometry); if (g === undefined) { G.set(o.geometry, g = B.addGeometry(o.geometry)); if (++n % 8 === 0) await step(); } const i = B.addInstance(g); B.setMatrixAt(i, o.matrix); const P = this.P.get(o.userData.id); if (P && P.o === o) P.ix = i; } this.root.add(B); }
+    const B = this.bm = new THREE.BatchedMesh(all.length, nv, ni, mats().solid), G = new Map(); let n = 0; B.name = 'bar things'; B.frustumCulled = false; B.sortObjects = false; for (const o of all) { let g = G.get(o.geometry); if (g === undefined) { G.set(o.geometry, g = B.addGeometry(o.geometry)); if (++n % 2 === 0) await step(); } const i = B.addInstance(g); B.setMatrixAt(i, o.matrix); const P = this.P.get(o.userData.id); if (P && P.o === o) P.ix = i; } this.root.add(B); }
   part(id) { return this.P.get(id); }
   // a glass (fresh each drink)
   glass(kind, at) { const v = new Vessel(kind), P = this.put('glass', v.root, v, at); P.name = NAMES[kind]; this.root.add(v.root); return P; }

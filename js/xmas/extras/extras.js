@@ -23,6 +23,7 @@
 //   sfx: the sound it comes up with. card()  a menu's come up in the headset (Y): for the one that's changed your size
 import * as THREE from 'three';
 import { Popup } from './popup.js';
+import { picture } from '../../pace.js';
 const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'statues', 'scooter', 'plug', 'stars', 'clubhouse'];
 
 export class Extras {
@@ -63,6 +64,7 @@ export class Extras {
   sit() { if (this.small) return false; for (const it of this.all) if (typeof it.word === 'string' && it.word && this.ask(it, 'sit')) return true; return false; }
   // a new game, the secret mode, out of the headset: everything back as it was
   clear() { if (this.away) this.away.home({ now: true }); this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
-  async ready(o) { const R = this.o.renderer; if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) R.initTexture(x[k]); }); }
+  // (its pictures go to the graphics chip one to a picture of the game: a big one sent along with all the rest held that one up)
+  async ready(o) { const R = this.o.renderer, S = new Set(); if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; R.initTexture(t); await picture(); if (this.dead) return; } }
   dispose() { this.clear(); if (this.away) this.away.dispose(); this.away = null; if (this.g.player.mine === this.mine) this.g.player.mine = null; this.pop.dispose(); this.dead = true; for (const it of this.all) try { it.off && it.off(); it.dispose && it.dispose(); } catch (e) { console.warn('extras ' + it.id, e); } this.all = []; this.by = {}; }
 }

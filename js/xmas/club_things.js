@@ -12,6 +12,7 @@
 //   each class: constructor(C), async load(), update(dt), and if it wants them press(h, k), tap(ray), word, sit(), dim(k) (the lights: 1 on, less off), reset(), dispose()
 import * as THREE from 'three';
 import { sfx } from '../audio.js';
+import { more } from './stretch.js';
 import { Lift } from './club_lift.js';
 
 const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights', 'juke', 'fan', 'sway', 'tree', 'blinds', 'bingo', 'boards'];
@@ -45,7 +46,11 @@ export class ClubThings {
       let lo = 0, hi = s.far; for (const [p, q, h] of [[a, da, s.half.x + e], [b, db, s.half.y + e], [c, dc, s.half.z + e]]) { if (Math.abs(q) < 1e-6) { if (Math.abs(p) > h) hi = -1; continue; } const t0 = (-h - p) / q, t1 = (h - p) / q; lo = Math.max(lo, Math.min(t0, t1)); hi = Math.min(hi, Math.max(t0, t1)); } if (hi < lo || lo >= AIM.t) continue; AIM.t = lo; AIM.s = s; }
     if (AIM.s) AIM.at.copy(_d).multiplyScalar(AIM.t).add(_o); return AIM.s ? AIM : null;
   }
-  // a hand's own line: out of the front of its controller
+  // what a hand's on: right at it, it's that, whichever way the controller's pointing; or what it points at; or, up high, what it's nearly at
+  at(h) { return this.touch(h, 0.05) || this.handRay(h).pick(0.03) || this.touch(h, 0.08, 1); }
+  touch(h, r, up = 0) { this.local(h.pos, _o); let best = null, bd = 9; for (const s of this.spots) { if (s.on && !s.on()) continue; const x = _o.x - s.at.x, z = _o.z - s.at.z, a = x * s.c - z * s.s, b = _o.y - s.at.y, c = x * s.s + z * s.c, d = Math.hypot(Math.max(0, Math.abs(a) - s.half.x), Math.max(0, Math.abs(b) - s.half.y), Math.max(0, Math.abs(c) - s.half.z)), m = r + (up ? more(this.g.player, this.g.player.head.y + s.at.y - s.half.y - this.me.y) : 0); if (d > m || d - m >= bd) continue; bd = d - m; best = s;
+      const u = Math.max(-s.half.x, Math.min(s.half.x, a)), w = Math.max(-s.half.z, Math.min(s.half.z, c)); AIM.at.set(s.at.x + u * s.c + w * s.s, s.at.y + Math.max(-s.half.y, Math.min(s.half.y, b)), s.at.z - u * s.s + w * s.c); } if (!best) return null; AIM.s = best; AIM.t = 0; return AIM; }
+  // (its own line, out of the front of the controller)
   handRay(h) { h.ctrl.getWorldPosition(_p); _q.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_quat)); return this.ray(_p, _q); }
 
   // ---- every picture
@@ -54,12 +59,12 @@ export class ClubThings {
     if (this.xr) this.point(); else if ((this.lookT -= dt) < 0) { this.lookT = 0.12; this.look = null; const p = this.g.player; if (!calm && !p.seated && !(p.flatHolder && p.flatHolder.held) && !(this.g.loose && this.g.loose.held)) { const cam = this.E.o.camera; cam.getWorldPosition(_p); cam.getWorldDirection(_q); const A = this.ray(_p, _q).pick(0.03); if (A && A.s.word) { this.look = A.s; this.lookAt = (this.lookAt || V()).copy(A.at); } } }
   }
   point() {
-    const p = this.g.player, R = p.reach, off = this.calm || p.menuLock || p.handsOff || p.noGrab || p.wheelOpen || p.emoteLock; for (let i = 0; i < 2; i++) { const h = p.hands[i], S = R && R.sides[i]; let s = null; if (!off && S && free(h) && !(h.aim && h.aim.k) && !h.teddy) { const A = this.handRay(h).pick(0.03); if (A) { s = A.s;
+    const p = this.g.player, R = p.reach, off = this.calm || p.menuLock || p.handsOff || p.noGrab || p.wheelOpen || p.emoteLock; for (let i = 0; i < 2; i++) { const h = p.hands[i], S = R && R.sides[i]; let s = null; if (!off && S && free(h) && !(h.aim && h.aim.k) && !h.teddy) { const A = this.at(h); if (A) { s = A.s;
       this.world(s.at.x, s.at.y, s.at.z, _c); if (s.follow) this.world(A.at.x, A.at.y, A.at.z, _c); h.ctrl.getWorldPosition(_p); if (S.line) { const q = S.line.geometry.attributes.position; q.setXYZ(0, _p.x, _p.y, _p.z); q.setXYZ(1, _c.x, _c.y, _c.z); q.needsUpdate = true; S.line.visible = true; } if (S.ring && !s.noRing) { S.ring.material.color.setHex(0xffffff); this.E.o.camera.getWorldPosition(_p); S.ring.position.copy(_c); S.ring.lookAt(_p); S.ring.scale.setScalar(Math.max(0.8, Math.min(9, s.size / 0.052 * 0.8))); S.ring.visible = true; } } }
       if (s !== this.over[i]) { this.over[i] = s; if (s) { h.pulse(0.15, 18); if (s.hint) this.once(s.key || s.hint, s.hint); } } }
   }
   use(s, at, h, k) { if (h) h.pulse(0.6, 45); try { return s.use(at.clone(), h, k) !== false; } catch (e) { console.warn('clubhouse', e); return true; } }
-  press(h, k) { if (this.calm || !this.xr) return false; for (const it of this.parts) if (it.press && it.press(h, k)) return true; if (!free(h) || h.aim && h.aim.k || h.teddy) return false; const A = this.handRay(h).pick(0.03); if (!A) return false; const i = this.g.player.hands.indexOf(h); if (this.over[i] !== A.s) return false; return this.use(A.s, A.at, h, k); }
+  press(h, k) { if (this.calm || !this.xr) return false; for (const it of this.parts) if (it.press && it.press(h, k)) return true; if (!free(h) || h.aim && h.aim.k || h.teddy) return false; const A = this.at(h); if (!A) return false; const i = this.g.player.hands.indexOf(h); if (this.over[i] !== A.s) return false; return this.use(A.s, A.at, h, k); }
   // (ray: a real one. Somebody nearer than it, and it's them you tapped)
   tap(ray) { if (this.calm) return false; for (const it of this.parts) if (it.tap && it.tap(ray)) return true; const A = this.ray(ray.origin, ray.direction).pick(0.012); if (!A) return false; const s = A.s, at = A.at.clone(); if (this.someone(this.local(ray.origin, V()), at, 0.02)) return false; return this.use(s, at, null, 'tap'); }
   seatBy() { const h = this.g.player.head; for (const s of this.club.seats()) if (Math.hypot(s.x - h.x, s.z - h.z) < 1.25) return true; return false; }

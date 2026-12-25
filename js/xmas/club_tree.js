@@ -17,8 +17,8 @@ const V = () => new THREE.Vector3(), _a = V(), _m = new THREE.Matrix4(), _t = ne
 export default class {
   constructor(C) { this.C = C; this.bulbs = []; this.gifts = []; this.mode = 0; this.t = 0; this.step = 0; this.n = 0; this.quiet = 0; this.rung = 0; this.last = [V(), V()]; this.on = new THREE.Vector4(1, 1, 1, 1); }
   async load() {
-    const C = this.C, [x, z] = AT, wait = () => new Promise(r => setTimeout(r, 0)); for (const hue of HUES) { const p = C.lift.find('end', { lo: [x - 0.8, 0.3, z - 0.8], hi: [x + 0.8, 2.3, z + 0.8], hue }); if (p) this.bulbs.push(p); await wait(); if (!C.lift.ok) return; } this.glow();
-    for (const T of GIFTS) { const part = C.lift.find('end', { lo: T.lo, hi: T.hi }); await wait(); if (!C.lift.ok) return; if (!part) { console.warn('clubhouse: no present', T.id); continue; } const c = T.lo.map((v, i) => (v + T.hi[i]) / 2), e = { T, part, c, t: 0 }; this.gifts.push(e); C.spot({ key: 'gift', at: c, half: [(T.hi[0] - T.lo[0]) / 2, (T.hi[1] - T.lo[1]) / 2, (T.hi[2] - T.lo[2]) / 2], far: 3, size: 0.12, word: 'RATTLE', on: () => !e.away, use: () => { this.rattle(e); } }); }
+    const C = this.C, [x, z] = AT, wait = () => new Promise(r => setTimeout(r, 0)); for (const hue of HUES) { const p = await C.lift.finds('end', { lo: [x - 0.8, 0.3, z - 0.8], hi: [x + 0.8, 2.3, z + 0.8], hue }); if (p) this.bulbs.push(p); await wait(); if (!C.lift.ok) return; } this.glow();
+    for (const T of GIFTS) { const part = await C.lift.finds('end', { lo: T.lo, hi: T.hi }); await wait(); if (!C.lift.ok) return; if (!part) { console.warn('clubhouse: no present', T.id); continue; } const c = T.lo.map((v, i) => (v + T.hi[i]) / 2), e = { T, part, c, t: 0 }; this.gifts.push(e); C.spot({ key: 'gift', at: c, half: [(T.hi[0] - T.lo[0]) / 2, (T.hi[1] - T.lo[1]) / 2, (T.hi[2] - T.lo[2]) / 2], far: 3, size: 0.12, word: 'RATTLE', on: () => !e.away, use: () => { this.rattle(e); } }); }
     C.spot({ key: 'tree', at: [x, 1.25, z], half: [0.42, 0.9, 0.42], far: 2.8, size: 0.2, word: 'TREE LIGHTS', hint: 'The tree: press for its lights', use: () => { this.next(); } }); this.wat = C.world(x, 1.1, z);
   }
   glow() {

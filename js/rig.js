@@ -958,6 +958,8 @@ export class Rig {
 // carry it (its target), lagging and swinging with how the hips move, kept its length from the point above, pushed off the
 // legs, and never more than a hand's width from its target. Only for people drawn lately (anyone else's hangs where the
 // skinning puts it), and at the rate the person is updated (every other frame far away or off screen: main.js).
+// (Math.sqrt, not Math.hypot, all through the part that's done every picture: hypot makes something and throws it away every time, and this was a third of all the rubbish
+//  the browser had to stop and clear up)
 Rig.prototype.hemStep = function (dt, seen) {
   const H = this.spec.hem, K = H.K, J1 = H.J + 1, N = K * J1, kH = this.spec.kH;
   let C = this.cloth;
@@ -993,7 +995,7 @@ Rig.prototype.hemStep = function (dt, seen) {
     if (C.d0 && m % J1) { const sd = C.sd[m], fs = C.wm2 ? Math.min(1, 2 * ((Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[0] + (1 - Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[1])) : 0;
       if (sd * fs > 0) for (let ci = 0; ci < H.segs.length; ci++) { if ((H.segs[ci].a[0] > 0) !== (px > 0)) continue; const A = C.seg[ci][0], B = C.seg[ci][1], r = (C.d0[m * H.segs.length + ci] + SITOFF * kH) * sd * fs;
         const ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, t = Math.min(1, Math.max(0, ((tx - A.x) * ax + (ty - A.y) * ay + (tz - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
-        const dx = tx - (A.x + ax * t), dy = ty - (A.y + ay * t), dz = tz - (A.z + az * t), d = Math.hypot(dx, dy, dz);
+        const dx = tx - (A.x + ax * t), dy = ty - (A.y + ay * t), dz = tz - (A.z + az * t), d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (d < r && d > 1e-6) { const k = r / d; tx = A.x + ax * t + dx * k; ty = A.y + ay * t + dy * k; tz = A.z + az * t + dz * k; } } }
     T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
   // (THE LEGS UNDER THE CLOTH, for a model whose clothes and legs are separate pieces (legs.js): at each ring's height, where each
@@ -1006,7 +1008,7 @@ Rig.prototype.hemStep = function (dt, seen) {
     H.segs.forEach((c, ci) => { this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), C.seg[ci][0]); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), C.seg[ci][1]); });
     for (let j = 1; j < J1; j++) { let ox = 0, oy = 0, oz = 0; for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3; ox += T[o]; oy += T[o + 1]; oz += T[o + 2]; } ox /= K; oy /= K; oz /= K;
       for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, ux = Math.sin(th), uz = Math.cos(th), y = T[o + 1], now = (T[o] - ox) * ux + (T[o + 2] - oz) * uz, hc = Math.max(0.02 * kH, now * K2); let far = now;
-        for (let ci = 0; ci < H.segs.length; ci++) { const s = C.sit[ci >> 1]; if (s >= 1) continue; const A = C.seg[ci][0], B = C.seg[ci][1], hx = B.x - A.x, hz = B.z - A.z, r = C.own[ci] * (1 + Math.min(0.9, (Math.hypot(hx, hz) / (Math.abs(B.y - A.y) + 1e-3)) * 0.7) * Math.abs(hx * ux + hz * uz) / (Math.hypot(hx, hz) + 1e-6)), t = (y - A.y) / ((B.y - A.y) || 1e-6); if (t < -0.05 || t > 1.04) continue; const tt = Math.min(1, Math.max(0, t));
+        for (let ci = 0; ci < H.segs.length; ci++) { const s = C.sit[ci >> 1]; if (s >= 1) continue; const A = C.seg[ci][0], B = C.seg[ci][1], hx = B.x - A.x, hz = B.z - A.z, r = C.own[ci] * (1 + Math.min(0.9, (Math.sqrt(hx * hx + hz * hz) / (Math.abs(B.y - A.y) + 1e-3)) * 0.7) * Math.abs(hx * ux + hz * uz) / (Math.sqrt(hx * hx + hz * hz) + 1e-6)), t = (y - A.y) / ((B.y - A.y) || 1e-6); if (t < -0.05 || t > 1.04) continue; const tt = Math.min(1, Math.max(0, t));
           const cx = A.x + (B.x - A.x) * tt - ox, cz = A.z + (B.z - A.z) * tt - oz, al = cx * ux + cz * uz, pe = Math.abs(cx * uz - cz * ux), w = r + hc; if (al < 0 || pe >= w) continue;
           far = Math.max(far, now + (1 - s) * (al + r * Math.sqrt(1 - (pe / w) * (pe / w)) - now)); }
         PU[k * J1 + j] = far - now; }
@@ -1028,10 +1030,10 @@ Rig.prototype.hemStep = function (dt, seen) {
       const f = 1 - Math.exp(-(26 - 3 * j) * h);      // (the pull to where it should hang: firmer high up, looser at the hem)
       for (let c = 0; c < 3; c++) { const x = X[o + c], v = (x - PV[o + c]) * drag; PV[o + c] = x; X[o + c] = x + v + (T[o + c] - x - v) * f; }
       // (and never faster than 1.2 m/s against where it should hang: a sudden turn can't fling it out)
-      { const ex = X[o] - PV[o] - (T[o] - PT[o]), ey = X[o + 1] - PV[o + 1] - (T[o + 1] - PT[o + 1]), ez = X[o + 2] - PV[o + 2] - (T[o + 2] - PT[o + 2]), ev = Math.hypot(ex, ey, ez);
+      { const ex = X[o] - PV[o] - (T[o] - PT[o]), ey = X[o + 1] - PV[o + 1] - (T[o + 1] - PT[o + 1]), ez = X[o + 2] - PV[o + 2] - (T[o + 2] - PT[o + 2]), ev = Math.sqrt(ex * ex + ey * ey + ez * ez);
         if (ev > vmax) { const k = 1 - vmax / ev; X[o] -= ex * k; X[o + 1] -= ey * k; X[o + 2] -= ez * k; } }
       // (its length from the point above)
-      const u = o - 3; let dx = X[o] - X[u], dy = X[o + 1] - X[u + 1], dz = X[o + 2] - X[u + 2]; const L = Math.hypot(dx, dy, dz) || 1, R = C.rest[m];
+      const u = o - 3; let dx = X[o] - X[u], dy = X[o + 1] - X[u + 1], dz = X[o + 2] - X[u + 2]; const L = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1, R = C.rest[m];
       if (L > 1.03 * R || L < 0.85 * R) { const k = Math.min(1.03 * R, Math.max(0.85 * R, L)) / L; X[o] = X[u] + dx * k; X[o + 1] = X[u + 1] + dy * k; X[o + 2] = X[u + 2] + dz * k; }
       // (off the legs)
       let room = Infinity;
@@ -1040,14 +1042,14 @@ Rig.prototype.hemStep = function (dt, seen) {
         // (and never nearer the leg than where it should hang is, up to the leg's own thickness: a dress hanging close to the leg
         //  isn't left behind for the knee or calf to come through it)
         const tt = Math.min(1, Math.max(0, ((T[o] - A.x) * ax + (T[o + 1] - A.y) * ay + (T[o + 2] - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
-        const dT = Math.hypot(T[o] - (A.x + ax * tt), T[o + 1] - (A.y + ay * tt), T[o + 2] - (A.z + az * tt)), r = Math.max(rc, Math.min(0.98 * dT, H.caps[ci].own || 0));
+        const e0 = T[o] - (A.x + ax * tt), e1 = T[o + 1] - (A.y + ay * tt), e2 = T[o + 2] - (A.z + az * tt), dT = Math.sqrt(e0 * e0 + e1 * e1 + e2 * e2), r = Math.max(rc, Math.min(0.98 * dT, H.caps[ci].own || 0));
         room = Math.min(room, dT - (H.caps[ci].own || rc));
-        dx = X[o] - (A.x + ax * t); dy = X[o + 1] - (A.y + ay * t); dz = X[o + 2] - (A.z + az * t); const d = Math.hypot(dx, dy, dz);
+        dx = X[o] - (A.x + ax * t); dy = X[o + 1] - (A.y + ay * t); dz = X[o + 2] - (A.z + az * t); const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (d < r && d > 1e-6) { const k = r / d; X[o] = A.x + ax * t + dx * k; X[o + 1] = A.y + ay * t + dy * k; X[o + 2] = A.z + az * t + dz * k; } }
       // (never far from where it should hang)
       // (as far as it hangs off the nearest leg's skin: a dress close round the calf or the back of the knee can't be left behind
       //  for the leg to come through it between the chains)
-      dx = X[o] - T[o]; dy = X[o + 1] - T[o + 1]; dz = X[o + 2] - T[o + 2]; const e = Math.hypot(dx, dy, dz), lj = lim * j / H.J * Math.min(1, Math.max(0, room / (0.06 * kH)));
+      dx = X[o] - T[o]; dy = X[o + 1] - T[o + 1]; dz = X[o + 2] - T[o + 2]; const e = Math.sqrt(dx * dx + dy * dy + dz * dz), lj = lim * j / H.J * Math.min(1, Math.max(0, room / (0.06 * kH)));
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; }
       C.lj[m] = lj;
     }
@@ -1055,9 +1057,9 @@ Rig.prototype.hemStep = function (dt, seen) {
     //  between them can't fan out into a stretched panel; then back within reach of where each should hang. Close round the
     //  legs that reach is nearly nothing, so there it stretches only as the skinning itself does, never more)
     for (let it = 0; it < 3; it++) for (let m = 0; m < N; m++) { const j = m % J1; if (!j) continue; const q = ((Math.floor(m / J1) + 1) % K) * J1 + j, a = m * 3, b = q * 3;
-      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = Math.hypot(dx, dy, dz), mx = RINGMAX * C.ring[m];
+      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz), mx = RINGMAX * C.ring[m];
       if (d > mx) { const k = 0.5 * (d - mx) / d; X[a] += dx * k; X[a + 1] += dy * k; X[a + 2] += dz * k; X[b] -= dx * k; X[b + 1] -= dy * k; X[b + 2] -= dz * k; } }
-    for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.hypot(dx, dy, dz), lj = C.lj[m];
+    for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.sqrt(dx * dx + dy * dy + dz * dz), lj = C.lj[m];
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; } }
     PT.set(T); if (C.sitK) seatSwing(this.r, C, X, T, N, J1); onFloor(X, N, P[0].x, P[0].z, 0.008);
   }

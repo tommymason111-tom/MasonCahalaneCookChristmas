@@ -346,7 +346,8 @@ function handData(r, n) {
   // 10-12 the ring finger's, 13-15 the little finger's (on a re-cut hand: ragdoll.js handCut))
   const code = (b) => { const e = E[b - B]; if (!e || e.name !== n) return 0; const sg = e.seg || 0;
     return e.kind === 'fingers' ? (e.finger === 'ring' ? 10 : e.finger === 'pinky' ? 13 : 1) + sg : e.kind === 'middle' ? 4 + sg : e.kind === 'thumb' ? 7 + sg : 0; };
-  const idx = []; for (let i = 0; i < si.count; i++) { const e = E[si.getX(i) - B]; if (e && e.name === n && (e.kind === 'hand' || e.kind === 'fingers' || e.kind === 'middle' || e.kind === 'thumb')) idx.push(i); }
+  const idx = [], L = !si.isInterleavedBufferAttribute && !si.normalized ? si.array : null, z = si.itemSize;      // (straight off the list: every corner of them)
+  for (let i = 0, t = si.count; i < t; i++) { const e = E[(L ? L[i * z] : si.getX(i)) - B]; if (e && e.name === n && (e.kind === 'hand' || e.kind === 'fingers' || e.kind === 'middle' || e.kind === 'thumb')) idx.push(i); }
   const N = idx.length; if (N < 30) return (r[k] = null);
   const pos = new Float32Array(N * 3), bc = new Uint8Array(N * 2), bw = new Float32Array(N * 2), grp = new Uint8Array(N), A = new Float32Array(N), W = new Float32Array(N), Pp = new Float32Array(N);
   const v = new THREE.Vector3(), sW = ax.curlSign < 0 ? -1 : 1; let fwMin = 1e9, fwMax = -1e9, tipW = -1e9;      // (sW: which way across is the thumb's side)
@@ -418,16 +419,16 @@ function* thumbMeet(D) {
   const near = (A, B) => { let b = 1e9, pa = 0, pb = 0; for (const a of A) for (const q of B) { const d = (cur[a * 3] - cur[q * 3]) ** 2 + (cur[a * 3 + 1] - cur[q * 3 + 1]) ** 2 + (cur[a * 3 + 2] - cur[q * 3 + 2]) ** 2; if (d < b) { b = d; pa = a; pb = q; } } return [Math.sqrt(b), pa, pb]; };
   const ev = (c) => { curlHand(D, c.cf, c.cf, all, c.t, null, c.o, c.s); const a = near(TD, ix), b = md.length ? near(TD, md) : [a[0]]; c.sc = a[0] + 0.3 * b[0] + 0.002 * (Math.abs(c.o) + c.s); c.d = a[0]; c.pa = a[1]; c.pb = a[2]; return c; };
   let best = null; const cmp = (c) => { if (!best || c.sc < best.sc) best = { ...c }; };
-  for (const cf of [0.55, 0.7, 0.85]) { for (const s of [0, 0.25, 0.5, 0.75, 1]) for (const o of [-0.5, -0.25, 0, 0.25, 0.5, 0.75]) for (const t of [0, 0.2, 0.4, 0.6, 0.8]) cmp(ev({ cf, s, o, t })); yield; }
-  for (const st of [0.1, 0.05]) for (let it = 0; it < 3; it++) { for (const key of ['cf', 's', 'o', 't']) for (const d of [-st, st]) { const c = { ...best }; c[key] += d; if (c.s < 0 || c.t < 0 || c.cf < 0.3 || c.cf > 0.95) continue; cmp(ev(c)); } yield; }
+  for (const cf of [0.55, 0.7, 0.85]) { for (const s of [0, 0.25, 0.5, 0.75, 1]) for (const o of [-0.5, -0.25, 0, 0.25, 0.5, 0.75]) { for (const t of [0, 0.2, 0.4, 0.6, 0.8]) cmp(ev({ cf, s, o, t })); yield; } }      // (a breather every five, not every hundred and fifty: the first time somebody took a sweet it held the picture up for as long as three or four take)
+  for (const st of [0.1, 0.05]) for (let it = 0; it < 3; it++) { for (const key of ['cf', 's', 'o', 't']) { for (const d of [-st, st]) { const c = { ...best }; c[key] += d; if (c.s < 0 || c.t < 0 || c.cf < 0.3 || c.cf > 0.95) continue; cmp(ev(c)); } yield; } }
   ev(best); const m = new THREE.Vector3((cur[best.pa * 3] + cur[best.pb * 3]) / 2, (cur[best.pa * 3 + 1] + cur[best.pb * 3 + 1]) / 2, (cur[best.pa * 3 + 2] + cur[best.pb * 3 + 2]) / 2).sub(k);
   return (D.meet = best.d < 0.012 * D.kH ? { a: m.dot(ax.along), w: m.dot(ax.width), p: m.dot(ax.palm), s: +best.s.toFixed(3), o: +best.o.toFixed(3), cf: best.cf, t: best.t, d: best.d } : null);
 }
 // the fit itself, a little at a time (a generator: it gives the frame back every few steps, so working one out never holds
 // a frame up; they're worked out in the background, a couple of milliseconds a frame, before anyone needs them)
 function* fitGen(r, n, m, G) {
-  const D = handData(r, n); if (!D || !G.gq) return null; subLists(D);
-  const ax = D.ax, sdf = propSDF(m), kH = D.kH;
+  const D = handData(r, n); if (!D || !G.gq) return null; yield; subLists(D);
+  const ax = D.ax, sdf = propSDF(m), kH = D.kH; yield;
   gripBasis(n, ax.palm, ax.along, ax.width); mirror(n, G.gp, G.gq, _mp, _mq); _gm.makeBasis(_gx, _gy, _gz);
   const Q0 = new THREE.Quaternion().setFromRotationMatrix(_gm).multiply(_mq), GX = _gx.clone(), Q = new THREE.Quaternion(), _e4 = new THREE.Matrix4();
   let Rr = null, at = null;      // (world -> prop: the rotation's transpose, row by row; and where the prop's held point is)
@@ -466,12 +467,11 @@ function* fitGen(r, n, m, G) {
     base(a0, w0, hi); const Xs = X.clone(); if (lift) Xs.addScaledVector(ax.palm, lift); yield;
     // then the fingers close together until one of them touches it, and the one that hasn't yet goes on a little (the
     // fingers and the middle finger stay within a tenth of each other, or the skin between them would tear)
-    let good = 0.12, bad = null; for (let c = 0.2; c <= cap + 1e-6; c += 0.08) { if (deepAt(c, c, D.subFM, Xs) > 0.002) { bad = c; break; } good = c; } yield;
-    if (bad != null) for (let it = 0; it < 4; it++) { const c = (good + bad) / 2; if (deepAt(c, c, D.subFM, Xs) > 0.002) bad = c; else good = c; }
-    yield;
+    let good = 0.12, bad = null; for (let c = 0.2; c <= cap + 1e-6; c += 0.08) { if (deepAt(c, c, D.subFM, Xs) > 0.002) { bad = c; break; } good = c; yield; } yield;
+    if (bad != null) for (let it = 0; it < 4; it++) { const c = (good + bad) / 2; if (deepAt(c, c, D.subFM, Xs) > 0.002) bad = c; else good = c; yield; }
     let cf = good, cm = good;
-    const more = (isF1) => { let g2 = good; for (let c = good + 0.025; c <= Math.min(cap, good + 0.1) + 1e-6; c += 0.025) { if (deepAt(isF1 ? c : cf, isF1 ? cm : c, isF1 ? D.subF : D.subM, Xs) > 0.002) break; g2 = c; } return g2; };
-    cf = more(true); cm = more(false); yield;
+    const more = function* (isF1) { let g2 = good; for (let c = good + 0.025; c <= Math.min(cap, good + 0.1) + 1e-6; c += 0.025) { if (deepAt(isF1 ? c : cf, isF1 ? cm : c, isF1 ? D.subF : D.subM, Xs) > 0.002) break; g2 = c; yield; } return g2; };
+    cf = yield* more(true); cm = yield* more(false); yield;
     // (a re-cut hand: then each finger goes on by itself until it touches too, so the ring and little fingers wrap round
     // as well, not just the first finger to touch)
     let per = null;
@@ -480,9 +480,9 @@ function* fitGen(r, n, m, G) {
       //  it there; one that meets nothing just relaxes a little past the edge instead of lying out flat)
       const pcap = fist ? cap : Math.max(cap, 0.8), keep = (g2, hit, c0) => hit || fist ? g2 : Math.min(g2, Math.max(c0, cap) + 0.15);
       for (const fn of ['index', 'ring', 'pinky']) { const L = D.subOwn[fn]; if (!L.length) continue; let g2 = cf, hit = false;
-        for (let c2 = cf + 0.03; c2 <= Math.min(pcap, cf + (fist ? 1 : 0.5)) + 1e-6; c2 += 0.03) { per[fn] = c2; curlHand(D, cf, cm, L, T0, per); if (depth(D, sdf, Rr, Xs, L) > 0.002) { hit = true; break; } g2 = c2; }
+        for (let c2 = cf + 0.03; c2 <= Math.min(pcap, cf + (fist ? 1 : 0.5)) + 1e-6; c2 += 0.03) { per[fn] = c2; curlHand(D, cf, cm, L, T0, per); if (depth(D, sdf, Rr, Xs, L) > 0.002) { hit = true; break; } g2 = c2; yield; }
         per[fn] = keep(g2, hit, cf); }
-      { let g2 = cm, hit = false; for (let c2 = cm + 0.03; c2 <= Math.min(pcap, cm + 0.5) + 1e-6; c2 += 0.03) { curlHand(D, cf, c2, D.subM, T0, per); if (depth(D, sdf, Rr, Xs, D.subM) > 0.002) { hit = true; break; } g2 = c2; } cm = keep(g2, hit, cm); }      // (and the middle finger)
+      { let g2 = cm, hit = false; for (let c2 = cm + 0.03; c2 <= Math.min(pcap, cm + 0.5) + 1e-6; c2 += 0.03) { curlHand(D, cf, c2, D.subM, T0, per); if (depth(D, sdf, Rr, Xs, D.subM) > 0.002) { hit = true; break; } g2 = c2; yield; } cm = keep(g2, hit, cm); }      // (and the middle finger)
       yield; }
     // THE THUMB OPPOSES (a re-cut hand's own thumb): it closes round the other side until it touches, no further than a
     // fist's thumb (or, on the flat of the hand, just over the edge)
@@ -494,15 +494,15 @@ function* fitGen(r, n, m, G) {
     if (D.thumb) { const tcap = fist ? 0.9 : 0.6; let bt = null;
       const OS = ax.thumb.opp ? [0, -0.25, -0.5, -0.75, -1.0, 0.25, 0.5] : [0];
       const SW = !ax.thumb.sw ? [0] : pinch && meet ? [meet.s, meet.s - 0.15, meet.s + 0.15, meet.s - 0.3, meet.s + 0.3, 0].filter(x => x >= 0) : [0, 0.25, 0.5];
-      const tryT = (sw, o) => { let tg = T0, tb = null;
+      const tryT = function* (sw, o) { let tg = T0, tb = null;
         const dT = (c2) => { curlHand(D, cf, cm, D.subT, c2, per, o, sw); return depth(D, sdf, Rr, Xs, D.subT); };
         if (dT(T0) > 0.002) return false;      // (swung this far it's already in it: no further that way)
-        for (let c2 = T0 + 0.1; c2 <= tcap + 1e-6; c2 += 0.1) { if (dT(c2) > 0.002) { tb = c2; break; } tg = c2; }
-        if (tb != null) for (let it = 0; it < 4; it++) { const c2 = (tg + tb) / 2; if (dT(c2) > 0.002) tb = c2; else tg = c2; }
+        for (let c2 = T0 + 0.1; c2 <= tcap + 1e-6; c2 += 0.1) { if (dT(c2) > 0.002) { tb = c2; break; } tg = c2; yield; }
+        if (tb != null) for (let it = 0; it < 4; it++) { const c2 = (tg + tb) / 2; if (dT(c2) > 0.002) tb = c2; else tg = c2; yield; }
         const TL = D.subTd.length ? D.subTd : D.subT; curlHand(D, cf, cm, TL, tg, per, o, sw); const gap = Math.max(0, nearest(D, sdf, Rr, Xs, TL) - 0.002), sc = gap + 0.006 * Math.abs(o) + 0.004 * sw;
         if (!bt || sc < bt.sc) bt = { sc, tg, o, sw, gap }; return true; };
       thumbs: for (const sw of SW) { const os = pinch && meet ? [meet.o, meet.o - 0.25, meet.o + 0.25, 0] : OS;
-        for (const o of os) { if (!tryT(sw, o) && o > 0 && !(pinch && meet)) break; if (bt && bt.gap <= 0.0005) break thumbs; } yield; }
+        for (const o of os) { if (!(yield* tryT(sw, o)) && o > 0 && !(pinch && meet)) break; yield; if (bt && bt.gap <= 0.0005) break thumbs; } yield; }
       if (bt) { ct = bt.tg; co = bt.o; cs = bt.sw; } yield; }
     // what's touching it (all the hand's vertices)
     curlHand(D, cf, cm, D.every, ct, per, co, cs); yield;

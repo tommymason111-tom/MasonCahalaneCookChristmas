@@ -193,7 +193,7 @@ function treeLights(D) {
     const led = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2020 })); led.position.set(0.03, 0.033, -0.02); box.add(led);
     D.tick((dt) => { ledT += dt; led.material.color.setHex(MODES[mode] === 'OFF' ? 0x300808 : (Math.sin(ledT * 6) > -0.2 ? 0xff2020 : 0x601010)); }, box.position, 8);
     const btn = new THREE.Vector3(cx, cy + 0.04, cz);
-    D.taps.add({ pos: btn, r: 0.14, reach: 3, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; later(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
+    D.taps.add({ pos: btn, r: 0.14, reach: 3, hand: 0.14, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; later(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
   }
   return true;
 }
