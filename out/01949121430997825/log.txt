@@ -1,0 +1,13 @@
+n3light1 49s karen:sandybay:hangry: button at 2 s, title 1500 ms, last card at 9993; IN 31510 ms after the last card, 8 there
+n3light1 49s    TITLE: 1503 ms, fair 1474 (ran 1437, stood in line 29; graphics ran 1404, in line 57)
+n3light1 49s    CARDS: 9965 ms, fair 9851 (ran 9204, stood in line 114; graphics ran 5939, in line 436)
+n3light1 49s    AFTER THE LAST: 31402 ms, fair 26926 (ran 24421, stood in line 4476; graphics ran 22264, in line 11980)
+n3light1 49s    FIRST SECONDS: 3305 ms, fair 2639 (ran 2401, stood in line 666; graphics ran 935, in line 1020)
+n3light1 49s    153 shaders; ease 
+n3light1 49s    marks: menu-done -3315, models-in -3312, hall -3214, hall-made -3063, hall-hands -2084, level -1662, hall-up -1624, vr-click 14, vr-session 21, hall-all 29, go 9604, atlas 10917, spawns 11269, photos 11464, light 14667, warmup 14667, family-ahead 14682, details 14717, warm-tex 27075, warm-refl 32551, warm-geo 32551, warm-frame 34908, made 34923, waiting 34923, chosen 34923, family 34927, in-joan 34929, in-lisa 34975, in-tommy 34976, in-charli 35894, in-paul 35897, in-michael 35908, in-sophie 36165, in-jimmy 36169, photos-late 36171, all-in 36361, ready 36361, ready 36374, left-done 36730, walls 37824, sent 38596, nearly 41351, rehearsed 41352, vr-frame 41362
+n3light1 49s    choosing: 426 pictures, gap middle 21 1in20 46 worst 123, over 50: 14 over 100: 2; own middle 3.8
+n3light1 49s    lights: 860 pictures, gap middle 28 1in20 85 worst 266, over 50: 169 over 100: 28; own middle 3.3
+n3light1 49s    house: 34 pictures, gap middle 83 1in20 124 worst 204, over 50: 34 over 100: 10; own middle 50.1
+n3light1 49s    own in the house, each half second: 43.9 66.2 62.3 55.5 44.8 53.2
+n3light1 49s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
