@@ -1,5 +1,0 @@
-csw1 13s SAYS sharper: strips could not be checked
-csw1 74s medium sandybay undefined WAITING 144: usual 10.2, one in 20 21.1, slowest 26 31 34 44 49 60 AFTER 1066: usual 9.5, one in 20 16.2, slowest 21 24 26 26 28 36
-shaders 3 #define USE_BATCHING 43.2-48.0, shaders 3 42.8-48.5, ready robots: this way -0.8-0.2, ready clatterjacks 1.0-2.3, first robots 2.3-2.5, ready robots: bolts 2.5-5.2, robots -6.0-5.2, ready Mesh 6.4-6.5, ready Mesh 6.5-6.6, ready army 7.4-8.1, ready army: under their boots 8.1-8.2, ready army: tracers 8.2-8.3, ready clatterjacks 11.8-13.4, ready army: fire and smoke 23.2-23.3, first 23.3-23.3, first 23.3-23.4, army and all 5.2-23.4
-suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"2.5","first bad guy":"2.5","army":"23.5","machines":"23.5","five":"23.5"}; now 8 bad, round run, broke false, warmed going, stages files 0, mighty 0, bad guys 29469; pictures 1730, usual 9.6 one in 100 21.1
-csw1 74s PROBLEMS 1 warning sharper: strips could not be checked
