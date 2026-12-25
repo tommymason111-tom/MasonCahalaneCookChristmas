@@ -34,3 +34,10 @@ n9_sandybay 109s deck_a draws 331 triangles 985177
 n9_sandybay 111s deck_b draws 353 triangles 888262
 n9_sandybay 114s garden_a draws 364 triangles 1050574
 n9_sandybay 116s garden_b draws 337 triangles 860543
+n9_sandybay 118s lawn_a draws 316 triangles 909029
+n9_sandybay 119s lawn_b draws 278 triangles 720681
+n9_sandybay 122s sheds_a draws 368 triangles 1052662
+n9_sandybay 123s sheds_b draws 146 triangles 367383
+n9_sandybay 125s drive_a draws 329 triangles 1011216
+n9_sandybay 128s drive_b draws 226 triangles 636206
+n9_sandybay 130s front_a draws 322 triangles 997063
