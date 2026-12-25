@@ -1,7 +1,0 @@
-JbflatP 44s state {"flat":true,"stun":false,"drive":false,"d":0.2300043091623314,"mode":"roam","dead":false,"V":true,"same":true,"up":true,"vis":true,"T":true,"down":true,"xr":false}
-JbflatP 44s asked again true
-JbflatP 44s down on it true cue hand headset part fetched false
-JbflatP 44s dragged 80 px: turned -3.95 deg
-JbflatP 44s pulled to 0.59, let go: 3.43 m/s (meant 3.46), 0.00 deg off the line
-JbflatP 44s page errors 0
-JbflatP 44s no errors
