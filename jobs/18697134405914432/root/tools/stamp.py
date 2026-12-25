@@ -28,11 +28,6 @@ U = os.path.join(ROOT, 'assets/surfaces')
 if os.path.isdir(U):
     open(os.path.join(ROOT, 'js/surfpacks.js'), 'w').write('// (written by tools/stamp.py: the fingerprint of each file in assets/surfaces/)\nexport default ' + json.dumps({f: fp('assets/surfaces/' + f) for f in sorted(os.listdir(U))}) + ';\n')
 
-# (and for the headset's hallway: js/xmas/vrhall_life.js)
-H = os.path.join(ROOT, 'assets/hall')
-if os.path.isdir(H):
-    open(os.path.join(ROOT, 'js/hallpacks.js'), 'w').write('// (written by tools/stamp.py: the fingerprint of each file in assets/hall/)\nexport default ' + json.dumps({f: fp('assets/hall/' + f) for f in sorted(os.listdir(H))}) + ';\n')
-
 mods = sorted(os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/')
               for d, _, fs in os.walk(os.path.join(ROOT, 'js')) for f in fs if f.endswith('.js'))
 imports = {
