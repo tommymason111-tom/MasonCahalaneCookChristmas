@@ -1,0 +1,30 @@
+fsb1 35s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+fsb1 45s sofL draws 169 triangles 808343
+fsb1 46s sofC draws 159 triangles 779047
+fsb1 49s sofK draws 254 triangles 883638
+fsb1 50s cof draws 178 triangles 659354
+fsb1 51s chr draws 181 triangles 798919
+fsb1 53s side draws 145 triangles 504673
+fsb1 55s nbed draws 188 triangles 610273
+fsb1 56s nbd2 draws 187 triangles 780297
+fsb1 58s ybed draws 166 triangles 502838
+fsb1 59s ott draws 158 triangles 490449
+fsb1 61s yrug draws 209 triangles 692949
+fsb1 63s lounge_a draws 222 triangles 893541
+fsb1 65s lounge_b draws 324 triangles 816301
+fsb1 66s lounge_c draws 224 triangles 629146
+fsb1 69s lounge_d draws 339 triangles 1116156
+fsb1 70s kitchen_a draws 292 triangles 1046678
+fsb1 72s kitchen_b draws 310 triangles 811907
+fsb1 73s kitchen_c draws 294 triangles 732442
+fsb1 75s kitchen_d draws 325 triangles 1086499
+fsb1 76s redBedroom_a draws 349 triangles 1123542
+fsb1 78s redBedroom_b draws 168 triangles 539137
+fsb1 79s redBedroom_c draws 316 triangles 814823
+fsb1 81s redBedroom_d draws 186 triangles 590755
+fsb1 82s yellowBedroom_a draws 303 triangles 1071410
+fsb1 84s yellowBedroom_b draws 182 triangles 586337
+fsb1 85s yellowBedroom_c draws 348 triangles 892005
+fsb1 87s yellowBedroom_d draws 190 triangles 611947
+fsb1 87s memory {"geometries":509,"textures":348}
+fsb1 87s PROBLEMS 1 warning sharper: strips could not be checked
