@@ -1,1 +1,13 @@
 ttl_ft2 0s python there after 0 s, cores 4
+ttl_ft2 736s [   0.1] go
+[   0.7] house
+[   1.0] door
+[   2.0] tree
+[   3.0] firs
+[   5.5] all there 8148
+[  17.1] lights seen 241 of 682
+[ 734.9] drawn 1290 2796 40 2
+ttl_ft2 736s back lights.json 8325
+ttl_ft2 736s back tall_2.exr 10402267
+ttl_ft2 736s done in 736 s
+ttl_ft2 736s no errors
