@@ -42,3 +42,14 @@ nav_s 303s ok DRIVE to Escape ramp (its foot) from 115,370 keeping left: 640 m i
 nav_s 307s ok AND ON to Clubhouse from Nan's house: 311 m in 31 s, longest stood still 0.4 s, stopped at -251.6,42.3
 nav_s 311s ok AND ON to Escape ramp from Nan's house: 254 m in 30 s, longest stood still 3.4 s, backed up 1 times, stopped at 189.9,12.9
 nav_s 315s ok AND ON to Escape ramp (its foot) from Nan's house: 345 m in 31 s, longest stood still 0.2 s, stopped at 86.0,-40.2
+nav_s 320s ok AND ON to Nan's house from Clubhouse: 306 m in 32 s, longest stood still 0.4 s, stopped at 1.1,11.5
+nav_s 327s ok AND ON to Escape ramp from Clubhouse: 558 m in 55 s, longest stood still 0.4 s, stopped at 192.6,14.2
+nav_s 333s ok AND ON to Escape ramp (its foot) from Clubhouse: 450 m in 44 s, longest stood still 0.4 s, stopped at 87.1,-39.6
+nav_s 337s ok AND ON to Nan's house from Escape ramp: 249 m in 27 s, longest stood still 0.4 s, stopped at -2.8,11.4
+nav_s 343s ok AND ON to Clubhouse from Escape ramp: 578 m in 52 s, longest stood still 0.2 s, stopped at -251.6,42.3
+nav_s 345s ok AND ON to Escape ramp (its foot) from Escape ramp: 121 m in 10 s, longest stood still 0.1 s, stopped at 82.3,-41.5
+nav_s 348s ok AND ON to Nan's house from Escape ramp (its foot): 344 m in 31 s, longest stood still 0.2 s, stopped at 2.5,11.5
+nav_s 353s ok AND ON to Clubhouse from Escape ramp (its foot): 455 m in 43 s, longest stood still 0.2 s, stopped at -251.7,42.2
+nav_s 354s ok AND ON to Escape ramp from Escape ramp (its foot): 120 m in 14 s, longest stood still 0.6 s, stopped at 192.8,15.2
+nav_s 354s NAVCLEAR ALL RIGHT (sandybay)
+nav_s 354s no errors
