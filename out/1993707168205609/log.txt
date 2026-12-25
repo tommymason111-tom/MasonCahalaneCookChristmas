@@ -1,1 +1,3 @@
 tA.1 21s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":157}
+tA.1 36s h tw_step draws 222 triangles 509860 mid 222,509864 {"walls":542,"near":48,"from":81,"asked":120,"hid":19,"ready":true}
+tA.1 36s v tw_step draws 124 triangles 191246 
