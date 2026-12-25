@@ -1,0 +1,2 @@
+frd2 15s SAYS sharper: strips could not be checked
+frd2 78s 1 NEW in tier medium warmed going stages 0 astc true

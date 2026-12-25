@@ -1,0 +1,362 @@
+dW2_tewkes 66s    IS IT A QUEST: tier "medium", pictures {"packed":91,"plain":146}; the practice look round, ms each: 254 78.2 71.3 85.9 86.3 54.5 76.8 61.1 85.2 70.5 58 61.6 44.6
+dW2_tewkes 66s    marks from going in: menu-done -8038, models-in -8023, hall -7615, hall-made -7256, begun -6013, files -4387, level -4062, hall-hands -3930, hall-up -1799, vr-click 14, vr-session 23, hall-all 388, changed 9532, put-away 9547, cleared 9680, begun 9681, files 11410, level 11464, go 12770, atlas 25023, spawns 25861, photos 26589, light 31532, warmup 31533, family-ahead 31540, details 31633, compiled 35507, linked 35594, warm-geo 37469, warm-tex 37485, warm-refl 44270, shapes-gone 46270, warm-frame 46270, made 46342, waiting 46342, chosen 46342, family 46343, all-in 46438, ready 46438, ready 46446, left-done 46582, walls 46582, sent 48070, nearly 50425, rehearsed 50426, vr-frame 50428
+dW2_tewkes 66s    PIECE BY PIECE (ms; from PLAY IN VR). len: how long. pics: pictures. page: its sums. emu: the pretend headset. prog: the browser itself. idle: nothing on. longest: the longest between two pictures
+dW2_tewkes 66s     -8023 models-in    len 408 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 66s     -7615 hall         len 360 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 66s     -7256 hall-made    len 1242 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 66s     -6013 begun        len 1626 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 66s     -4387 files        len 326 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 66s     -4062 level        len 131 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 66s     -3930 hall-hands   len 2131 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 66s     -1799 hall-up      len 1813 pics 0 page 45 (own 0) emu 0 prog 3 gc 21 idle 9 longest 0; sent 0.00+0.00 MB, 0 shaders | 15 evaluate@:305 | 13 treesBit@park.js:283 | 13 setting@park_trees.js:114 | 12 click@:0 | 11 press@main.js:1463 | 11 initAudio@audio.js:41 | 9 distance@park.js:169 | 8 AudioContext@:0
+dW2_tewkes 66s        23 vr-session   len 365 pics 1 page 51 (own 48) emu 5 prog 314 gc 0 idle 0 longest 0; sent 53.68+5.60 MB, 95 shaders | 36 tick@main.js:221 | 27 frame@vrwait.js:72 | 15 update@vrmenu.js:133 | 11 next@vrmenu.js:43 | 11 renew@vrmenu.js:127 | 10 P.<computed>@:6 | 10 gl.<computed>@chipload.js:38 | 10 send@vrmenu.js:128 | 10 renew@vrmenu.js:44
+dW2_tewkes 66s       388 hall-all     len 9144 pics 162 page 3126 (own 1199) emu 54 prog 4987 gc 154 idle 816 longest 563; sent 37.63+2.53 MB, 24 shaders | 1033 tick@main.js:221 | 988 frame@vrwait.js:72 | 441 renderer.renderBufferDirect@stereo.js:69 | 336 buildSandyBay@sandybay.js:132 | 320 loose@sandybay.js:181 | 308 instead@stand.js:43 | 280 capture@sandybay.js:151 | 246 update@vrmenu.js:133 | 240 part@geo.js:19 | 239 canvasTex@textures.js:9 | 204 label@kit.js:182 | 187 run@shaderahead.js:44 | 175 signTex@textures.js:84 | 172 rbox@sandybay_rooms.js:18
+dW2_tewkes 66s      9547 put-away     len 133 pics 3 page 57 (own 27) emu 0 prog 63 gc 0 idle 14 longest 54; sent 0.00+0.02 MB, 1 shaders | 23 tick@main.js:221 | 21 frame@vrwait.js:72 | 14 chosen@main.js:1521 | 13 clearHouse@main.js:1394 | 10 renderer.renderBufferDirect@stereo.js:69 | 10 enqueue@:0 | 10 transform@line.js:48
+dW2_tewkes 66s      9681 begun        len 1730 pics 34 page 346 (own 208) emu 33 prog 1214 gc 23 idle 118 longest 114; sent 1.71+0.00 MB, 5 shaders | 168 tick@main.js:221 | 168 frame@vrwait.js:72 | 111 renderer.renderBufferDirect@stereo.js:69 | 55 run@shaderahead.js:44 | 39 P.<computed>@:13 | 28 getProgramParameter@:0 | 26 f@stereo.js:41 | 24 P.<computed>@:6 | 23 gl.<computed>@chipload.js:38 | 20 look@stereo.js:30
+dW2_tewkes 66s     11464 level        len 1307 pics 28 page 520 (own 158) emu 8 prog 736 gc 0 idle 44 longest 128; sent 4.11+0.00 MB, 4 shaders | 201 buildHouse@tewkes_house.js:44 | 168 tick@main.js:221 | 155 frame@vrwait.js:72 | 88 canvasTex@textures.js:9 | 75 renderer.renderBufferDirect@stereo.js:69 | 41 run@shaderahead.js:44 | 35 buildTewkesRoad@tewkes.js:44 | 35 finish@tewkes_house.js:59 | 33 trim@tewkes_looks.js:32 | 31 P.<computed>@:13 | 27 panel@tewkes_tex.js:320 | 27 getProgramParameter@:0
+dW2_tewkes 66s     12770 go           len 12253 pics 142 page 4112 (own 847) emu 45 prog 7211 gc 296 idle 596 longest 237; sent 16.00+0.01 MB, 88 shaders | 766 tick@main.js:221 | 739 frame@vrwait.js:72 | 664 run@shaderahead.js:44 | 540 buildRooms@tewkes_rooms.js:59 | 532 P.<computed>@:13 | 529 grow@greens_tewkes.js:57 | 509 getProgramParameter@:0 | 505 renderer.renderBufferDirect@stereo.js:69 | 474 standAll@stand.js:79
+dW2_tewkes 66s     25023 atlas        len 838 pics 11 page 250 (own 34) emu 1 prog 481 gc 4 idle 95 longest 166; sent 0.05+0.00 MB, 8 shaders | 53 makeWorld@main.js:237 | 48 tick@main.js:221 | 46 frame@vrwait.js:72 | 33 run@shaderahead.js:44 | 28 P.<computed>@:13 | 27 renderer.renderBufferDirect@stereo.js:69 | 25 atlasSigns@perf.js:90 | 18 drawImage@:0 | 16 Evening@evening.js:90 | 15 names@main.js:270 | 15 addStatic@physics.js:40 | 15 rest@evening.js:108 | 14 gl.<computed>@shaderahead.js:26 | 13 traverse@main.js:260
+dW2_tewkes 66s     25861 spawns       len 727 pics 7 page 286 (own 38) emu 0 prog 418 gc 20 idle 3 longest 138; sent 0.03+0.00 MB, 6 shaders | 89 makeWorld@main.js:237 | 46 foodBits@main.js:306 | 41 tick@main.js:221 | 36 shape@stars.js:170 | 34 run@shaderahead.js:44 | 33 frame@vrwait.js:72 | 32 P.<computed>@:13 | 30 foodSize@foods.js:885 | 26 room.indoors@tewkes.js:299 | 26 room.indoors@tewkes.js:368 | 24 names@main.js:270 | 23 sizedMesh@foods.js:496 | 23 parts@things.js:177 | 23 one@things.js:193
+dW2_tewkes 66s     26589 photos       len 4944 pics 104 page 1333 (own 376) emu 23 prog 3107 gc 118 idle 370 longest 87; sent 2.27+0.00 MB, 6 shaders | 335 tick@main.js:221 | 324 frame@vrwait.js:72 | 193 made@favprops.js:172 | 185 renderer.renderBufferDirect@stereo.js:69 | 140 makeWorld@main.js:237 | 84 names@main.js:270 | 79 making@chocshapes.js:70 | 79 ready@chocshapes.js:69 | 77 P.<computed>@:13 | 75 paint@vrcards.js:13 | 67 gl.<computed>@shaderahead.js:26 | 67 make@vrhouse.js:94
+dW2_tewkes 66s     31540 family-ahead len 93 pics 1 page 71 (own 2) emu 0 prog 25 gc 0 idle 0 longest 0; sent 3.00+0.00 MB, 0 shaders | 35 warmUp@main.js:969 | 15 settleMaterials@perf.js:217 | 14 sameFor@perf.js:208 | 13 sendPic@main.js:852 | 13 traverse@main.js:260 | 12 gl.<computed>@chipload.js:38 | 12 P.<computed>@:6 | 12 texSubImage2D@:0
+dW2_tewkes 66s     31633 details      len 3874 pics 66 page 1136 (own 281) emu 17 prog 2515 gc 62 idle 140 longest 139; sent 9.59+0.00 MB, 0 shaders | 288 getOn@main.js:1177 | 252 work2@details.js:140 | 242 build@details.js:155 | 242 tick@main.js:221 | 236 frame@vrwait.js:72 | 212 work@details.js:139 | 167 J@details.js:123 | 112 renderer.renderBufferDirect@stereo.js:69 | 108 dress@lightout.js:58 | 101 made@favprops.js:172 | 73 _loadModel@ragdoll.js:487 | 68 spot@details_more1.js:58 | 59 seek@details_more1.js:51
+dW2_tewkes 66s     35507 compiled     len 87 pics 1 page 59 (own 4) emu 0 prog 27 gc 1 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 39 warmUp@main.js:969 | 34 renderer.compileAsync@main.js:146 | 15 getOn@main.js:1177 | 15 build@details.js:155 | 15 J@details.js:123 | 15 work2@details.js:140 | 15 work@details.js:139 | 14 condensation@details_25.js:285 | 13 ownTex@details_core.js:365 | 13 mistTex@details_25.js:318
+dW2_tewkes 66s     35594 linked       len 1876 pics 35 page 465 (own 110) emu 2 prog 1319 gc 17 idle 72 longest 106; sent 21.20+0.00 MB, 0 shaders | 131 getOn@main.js:1177 | 127 build@details.js:155 | 127 work@details.js:139 | 127 work2@details.js:140 | 86 tick@main.js:221 | 84 frame@vrwait.js:72 | 71 cardStrings@details_25b.js:69 | 66 gl.<computed>@chipload.js:38 | 65 P.<computed>@:6 | 57 texSubImage2D@:0 | 56 J@details.js:123 | 53 renderer.renderBufferDirect@stereo.js:69 | 49 sendPic@main.js:852 | 46 wallClear@details_core.js:181
+dW2_tewkes 66s     37485 warm-tex     len 6785 pics 75 page 1116 (own 222) emu 6 prog 5460 gc 28 idle 178 longest 2704; sent 73.72+31.86 MB, 0 shaders | 300 P.<computed>@:6 | 294 getOn@main.js:1177 | 288 gl.<computed>@chipload.js:38 | 275 build@details.js:155 | 274 work2@details.js:140 | 248 warmDraw@main.js:972 | 247 into@main.js:167 | 247 work@details.js:139 | 243 drawAside@main.js:868 | 242 renderer.renderBufferDirect@stereo.js:69 | 208 J@details.js:123 | 207 texSubImage2D@:0 | 184 tick@main.js:221 | 183 inStrips@sharper.js:71
+dW2_tewkes 66s     44270 warm-refl    len 1999 pics 39 page 542 (own 85) emu 5 prog 1396 gc 6 idle 50 longest 258; sent 4.81+20.00 MB, 0 shaders | 271 drawAside@main.js:868 | 263 into@main.js:167 | 263 warmDraw@main.js:972 | 211 renderer.renderBufferDirect@stereo.js:69 | 84 handles@main.js:1184 | 83 ready@reach.js:114 | 79 handlesOf@reach.js:52 | 75 pieces@reach.js:35 | 66 tick@main.js:221 | 64 frame@vrwait.js:72 | 48 hiders@main.js:1185 | 47 work@occlude.js:91 | 45 sm.render@quality.js:503 | 45 find@occlude.js:79
+dW2_tewkes 66s     46270 warm-frame   len 72 pics 2 page 9 (own 5) emu 0 prog 63 gc 0 idle 0 longest 41; sent 0.01+0.02 MB, 0 shaders | 
+dW2_tewkes 66s     46343 family       len 95 pics 2 page 29 (own 4) emu 0 prog 64 gc 0 idle 1 longest 33; sent 0.01+0.00 MB, 0 shaders | 20 comeInto@main.js:1211
+dW2_tewkes 66s     46446 ready        len 136 pics 2 page 22 (own 4) emu 1 prog 111 gc 0 idle 1 longest 85; sent 0.01+0.00 MB, 2 shaders | 15 fitSome@habits.js:586 | 15 getOn@main.js:1177 | 14 warm@habits.js:577 | 10 prop@habits.js:653 | 9 makeProp@habits.js:54 | 9 getReady@main.js:939
+dW2_tewkes 66s     46582 walls        len 1488 pics 32 page 398 (own 75) emu 3 prog 1085 gc 0 idle 3 longest 114; sent 54.04+20.88 MB, 0 shaders | 135 into@main.js:167 | 133 drawAside@main.js:868 | 120 P.<computed>@:6 | 119 gl.<computed>@chipload.js:38 | 117 renderer.renderBufferDirect@stereo.js:69 | 108 inStrips@sharper.js:71 | 76 texSubImage2D@:0 | 73 putBy@main.js:857 | 64 tick@main.js:221 | 63 frame@vrwait.js:72 | 30 from@:7 | 28 sm.render@quality.js:503 | 23 getReady@main.js:939 | 21 calmly@main.js:215
+dW2_tewkes 66s     48070 sent         len 2355 pics 39 page 953 (own 176) emu 3 prog 1366 gc 17 idle 16 longest 141; sent 5.13+9.40 MB, 5 shaders | 657 rehearse@main.js:904 | 256 frame@main.js:1049 | 219 renderer.renderBufferDirect@stereo.js:69 | 159 tick@main.js:221 | 157 frame@vrwait.js:72 | 152 go@details_25b.js:514 | 152 face@main.js:905 | 137 updateCast@main.js:1026 | 132 update@character.js:480 | 129 S.through@stereo.js:99 | 129 into@main.js:167 | 82 c.update@ouch.js:99 | 72 sm.render@quality.js:503 | 63 Ragdoll.sync@still.js:25
+dW2_tewkes 66s     50428 vr-frame     len 1090 pics 1 page 121 (own 45) emu 2 prog 968 gc 0 idle 0 longest 0; sent 0.09+0.00 MB, 2 shaders | 111 frame@main.js:1049 | 111 tick@main.js:221 | 79 render@look.js:136 | 59 renderer.renderBufferDirect@stereo.js:69 | 34 gl.<computed>@shaderahead.js:26 | 31 P.<computed>@:13 | 27 getProgramParameter@:0 | 12 updateCast@main.js:1026 | 12 c.update@ouch.js:99 | 11 update@character.js:480
+dW2_tewkes 66s NEW jimmy:tewkes:roam: button at 8 s, IN 38231 ms after the last card, 8 there; asks for 72 pictures a second; drawn 1024,640,true,; shaders built in the background: false
+dW2_tewkes 66s   choosing: 236 pictures. PAGE'S TIME a picture: middle 15.5 1in20 49.8 worst 105.5; over 5 ms: 202, over 10: 162, over 25: 59. Its own drawing: middle 4.7 worst 72.1. gap middle 45 worst 563
+dW2_tewkes 66s      PICTURES SENT: 55.74 MB, worst 8.07 in one picture, biggest piece 2.61, over a quarter: 41. SHAPES: 2.56 MB, worst 1.17, biggest piece 0.21. SHADERS begun: 37, most in one picture 1, begun with one still out: 0, most out at once 0
+dW2_tewkes 66s      ASKED OF THE CHIP (each waits for an answer): 39, worst 3 in one picture, 224.0 ms in all, worst 21.9; of a shader not ready yet: 0. Read back 7. Mipmaps 29. New places to draw 3. DRAWN each picture: 52 draws, 481k triangles; on the side: 3 draws, worst 1 and 0k triangles. Rubbish: 448.49 MB, cleared in 202.9 ms, worst 40.7
+dW2_tewkes 66s   lights: 553 pictures. PAGE'S TIME a picture: middle 19.2 1in20 52.2 worst 147.2; over 5 ms: 437, over 10: 360, over 25: 181. Its own drawing: middle 2.5 worst 84.9. gap middle 54 worst 2704
+dW2_tewkes 66s      PICTURES SENT: 177.78 MB, worst 7.00 in one picture, biggest piece 2.79, over a quarter: 48. SHAPES: 82.15 MB, worst 6.81, biggest piece 1.27. SHADERS begun: 115, most in one picture 2, begun with one still out: 0, most out at once 0
+dW2_tewkes 66s      ASKED OF THE CHIP (each waits for an answer): 10385, worst 950 in one picture, 583.0 ms in all, worst 39.5; of a shader not ready yet: 0. Read back 0. Mipmaps 185. New places to draw 10. DRAWN each picture: 48 draws, 486k triangles; on the side: 15726 draws, worst 1000 and 1557k triangles. Rubbish: 1401.01 MB, cleared in 561.6 ms, worst 61.7
+dW2_tewkes 66s   house: 19 pictures. PAGE'S TIME a picture: middle 25.9 1in20 47.2 worst 47.2; over 5 ms: 19, over 10: 19, over 25: 10. Its own drawing: middle 24.2 worst 38.9. gap middle 137 worst 440
+dW2_tewkes 66s      PICTURES SENT: 3.20 MB, worst 0.84 in one picture, biggest piece 0.75, over a quarter: 3. SHAPES: 0.02 MB, worst 0.02, biggest piece 0.01. SHADERS begun: 6, most in one picture 1, begun with one still out: 0, most out at once 0
+dW2_tewkes 66s      ASKED OF THE CHIP (each waits for an answer): 5, worst 5 in one picture, 0.1 ms in all, worst 0.1; of a shader not ready yet: 0. Read back 0. Mipmaps 3. New places to draw 0. DRAWN each picture: 354 draws, 1373k triangles; on the side: 0 draws, worst 0 and 0k triangles. Rubbish: 24.40 MB, cleared in 4.4 ms, worst 4.4
+dW2_tewkes 66s    SENT 32.3 MB in 123, biggest 0.30: [walls] picture HTMLCanvasElement inStrips@sharper.js:78 < putBy@main.js:857
+dW2_tewkes 66s    SENT 26.5 MB in 186, biggest 1.27: [warm-tex] shape 
+dW2_tewkes 66s    SENT 20.0 MB in 10, biggest 2.00: [warm-tex] picture HTMLCanvasElement 2048x256 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 17.6 MB in 53, biggest 0.69: [walls] shape 
+dW2_tewkes 66s    SENT 15.8 MB in 86, biggest 0.82: [warm-refl] shape 
+dW2_tewkes 66s    SENT 11.1 MB in 54, biggest 0.32: [warm-tex] picture HTMLCanvasElement sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 10.0 MB in 5, biggest 2.00: [linked] picture HTMLCanvasElement 2048x256 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 9.2 MB in 10, biggest 1.00: [go] picture layersIn@sharper.js:109 < Module.ahead@lightvol.js:112
+dW2_tewkes 66s    SENT 8.8 MB in 14, biggest 0.75: [walls] picture 
+dW2_tewkes 66s    SENT 7.0 MB in 7, biggest 1.00: [warm-tex] picture HTMLCanvasElement 2048x128 inStrips@sharper.js:78
+dW2_tewkes 66s    SENT 7.0 MB in 10, biggest 0.70: [hall-all] picture HTMLCanvasElement 
+dW2_tewkes 66s    SENT 6.3 MB in 32, biggest 0.48: [walls] picture packed sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 66s    SENT 6.0 MB in 6, biggest 1.00: [warm-tex] picture HTMLCanvasElement 2048x128 inStrips@sharper.js:78 < D.sheet@details.js:132
+dW2_tewkes 66s    SENT 6.0 MB in 20, biggest 0.30: [walls] picture HTMLCanvasElement inStrips@sharper.js:78 < putBy@main.js:857 < calmly@main.js:215
+dW2_tewkes 66s    SENT 5.2 MB in 2, biggest 2.61: [hall-all] picture ImageBitmap 864x792 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 66s    SENT 5.1 MB in 3, biggest 1.69: [hall-all] picture HTMLCanvasElement 672x660 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 66s    SENT 4.5 MB in 10, biggest 0.50: [hall-all] picture packed sharper@sharper.js:33 < LifeHall.sharpen@vrhall_life.js:84
+dW2_tewkes 66s    SENT 4.2 MB in 32, biggest 0.23: [sent] shape 
+dW2_tewkes 66s    SENT 4.0 MB in 2, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1024x512 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 4.0 MB in 2, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1024x512 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 4.0 MB in 2, biggest 2.00: [warm-geo] picture HTMLCanvasElement 1552x337 inStrips@sharper.js:78 < sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 66s    SENT 3.5 MB in 5, biggest 0.70: [hall-all] picture HTMLCanvasElement send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 66s    SENT 3.2 MB in 25, biggest 0.64: [warm-tex] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 66s    SENT 3.1 MB in 2, biggest 1.57: [go] picture HTMLCanvasElement 744x552 
+dW2_tewkes 66s    SENT 3.1 MB in 11, biggest 0.31: [linked] picture HTMLCanvasElement sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 3.0 MB in 3, biggest 1.00: [level] picture ImageBitmap 2048x128 picInStrips@sharper.js:123 < Module.ahead@lightvol.js:112
+dW2_tewkes 66s    SENT 3.0 MB in 3, biggest 1.00: [warm-refl] picture HTMLCanvasElement 2048x128 inStrips@sharper.js:78
+dW2_tewkes 66s    SENT 3.0 MB in 14, biggest 0.41: [walls] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 66s    SENT 2.9 MB in 13, biggest 0.80: [details] picture packed sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 2.8 MB in 1, biggest 2.79: [linked] picture onto@lightout.js:47 < air@lightout.js:54 < Module.use@lightout.js:86
+dW2_tewkes 66s    SENT 2.6 MB in 4, biggest 0.75: [sent] picture 
+dW2_tewkes 66s    SENT 2.6 MB in 17, biggest 0.63: [warm-tex] picture packed sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 2.4 MB in 2, biggest 1.22: [linked] picture HTMLCanvasElement 640x500 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 2.4 MB in 2, biggest 1.21: [hall-all] picture ImageBitmap 504x630 send@vrmenu.js:128 < Screen.renew@vrmenu.js:44
+dW2_tewkes 66s    SENT 2.4 MB in 2, biggest 1.19: [hall-all] picture ImageBitmap 1272x246 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 66s    SENT 2.4 MB in 5, biggest 0.50: [linked] picture ImageBitmap onto@lightout.js:47 < pictures@lightout.js:50 < Module.use@lightout.js:86
+dW2_tewkes 66s    SENT 2.3 MB in 2, biggest 1.13: [warm-tex] picture HTMLCanvasElement 2048x144 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 2.2 MB in 1, biggest 2.15: [hall-all] picture HTMLCanvasElement 1344x420 Object.ahead@vrmenu.js:183
+dW2_tewkes 66s    SENT 2.0 MB in 1, biggest 2.00: [go] picture ImageBitmap 2048x256 picInStrips@sharper.js:123 < Module.ahead@lightvol.js:112
+dW2_tewkes 66s    SENT 1.9 MB in 1, biggest 1.88: [family-ahead] picture ImageBitmap 1536x320 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 1.8 MB in 1, biggest 1.85: [vr-session] picture ImageBitmap 1344x360 send@vrmenu.js:128 < Screen.renew@vrmenu.js:44
+dW2_tewkes 66s    SENT 1.8 MB in 18, biggest 0.21: [hall-all] shape 
+dW2_tewkes 66s    SENT 1.7 MB in 1, biggest 1.74: [warm-tex] picture HTMLCanvasElement 1552x294 inStrips@sharper.js:78 < sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 66s    SENT 1.6 MB in 1, biggest 1.57: [warm-tex] picture HTMLCanvasElement 1024x402 sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 66s    SENT 1.6 MB in 1, biggest 1.57: [begun] picture HTMLCanvasElement 744x552 Object.ahead@vrmenu.js:184
+dW2_tewkes 66s    SENT 1.6 MB in 1, biggest 1.57: [photos] picture HTMLCanvasElement 744x552 
+dW2_tewkes 66s    SENT 1.6 MB in 1, biggest 1.57: [details] picture HTMLCanvasElement 744x552 
+dW2_tewkes 66s    SENT 1.6 MB in 3, biggest 0.75: [vr-frame] picture HTMLCanvasElement 
+dW2_tewkes 66s    SENT 1.4 MB in 6, biggest 0.45: [hall-all] picture packed sharper@sharper.js:32 < LifeHall.sharpen@vrhall_life.js:84
+dW2_tewkes 66s    SENT 1.4 MB in 11, biggest 0.35: [warm-refl] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 66s    SENT 1.3 MB in 12, biggest 0.18: [sent] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 66s    SENT 1.3 MB in 1, biggest 1.25: [details] picture packed 1024x1280 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 1.2 MB in 1, biggest 1.22: [linked] picture HTMLCanvasElement 500x640 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 1.2 MB in 14, biggest 0.25: [warm-tex] picture HTMLCanvasElement sendPic@main.js:852 < warmUp@main.js:991
+dW2_tewkes 66s    SENT 1.1 MB in 1, biggest 1.13: [details] picture packed 1024x1152 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 1.1 MB in 1, biggest 1.12: [hall-all] picture ImageBitmap 1224x240 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 66s    SENT 1.1 MB in 1, biggest 1.10: [warm-tex] picture HTMLCanvasElement 640x452 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 1.1 MB in 1, biggest 1.09: [go] picture ImageBitmap 2048x140 picInStrips@sharper.js:123 < Module.ahead@lightvol.js:112
+dW2_tewkes 66s    SENT 1.1 MB in 1, biggest 1.05: [family-ahead] picture HTMLImageElement 1152x240 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 1.0 MB in 5, biggest 0.56: [linked] picture packed sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 1.0 MB in 1, biggest 1.00: [level] picture ImageBitmap 2048x128 picInStrips@sharper.js:123 < sendUp@lightvol.js:111 < Module.ahead@lightvol.js:112
+dW2_tewkes 66s    SENT 1.0 MB in 2, biggest 0.50: [details] picture ImageBitmap onto@lightout.js:47 < pictures@lightout.js:50 < Module.use@lightout.js:86
+dW2_tewkes 66s    SENT 0.9 MB in 1, biggest 0.88: [linked] picture packed 1024x896 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 0.8 MB in 1, biggest 0.81: [details] picture sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 0.8 MB in 1, biggest 0.75: [warm-refl] picture 
+dW2_tewkes 66s    SENT 0.7 MB in 1, biggest 0.73: [sent] picture HTMLCanvasElement Extras.ready@extras.js:74 < Extras.load@extras.js:35
+dW2_tewkes 66s    SENT 0.7 MB in 10, biggest 0.25: [warm-tex] picture HTMLCanvasElement sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 66s    SENT 0.7 MB in 4, biggest 0.32: [warm-tex] picture packed sendPic@main.js:852 < warmUp@main.js:991
+dW2_tewkes 66s    SENT 0.6 MB in 7, biggest 0.22: [sent] picture HTMLCanvasElement 
+dW2_tewkes 66s    SENT 0.5 MB in 10, biggest 0.11: [warm-tex] picture packed sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 66s    SENT 0.3 MB in 1, biggest 0.27: [hall-all] picture ImageBitmap 
+dW2_tewkes 66s    SENT 0.3 MB in 1, biggest 0.25: [walls] picture HTMLCanvasElement putBy@main.js:857
+dW2_tewkes 66s    SENT 0.3 MB in 1, biggest 0.25: [photos] picture ImageBitmap Ice.fetch@ice.js:31
+dW2_tewkes 66s    SENT 0.3 MB in 1, biggest 0.25: [warm-tex] picture ImageBitmap sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 0.2 MB in 3, biggest 0.11: [hall-all] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 66s    SENT 0.1 MB in 1, biggest 0.13: [warm-tex] picture HTMLCanvasElement inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    SENT 0.1 MB in 1, biggest 0.13: [warm-tex] picture HTMLCanvasElement 
+dW2_tewkes 66s    SENT 0.1 MB in 1, biggest 0.08: [warm-tex] picture Uint8Array sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 66s    SENT 0.1 MB in 1, biggest 0.08: [warm-tex] picture Uint8Array 
+dW2_tewkes 66s    SENT 0.1 MB in 1, biggest 0.06: [family-ahead] picture HTMLCanvasElement sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 66s    147.2 ms (rubbish 30.0) lights at 21568 in go: sent 0.00+0.00 MB, 1 shaders, asked 1/6.6 ms | 89.6 grow@greens_tewkes.js:57 | 80.1 out-cherry@greens_tewkes.js:41 | 59.1 middles@greens_bits.js:15 | 36.1 lumps@greens_bits.js:9 | 23.5 getZ@three.module.js:10230 | 18.5 boughs@greens_tewkes.js:24 | 14.7 getProgramParameter@:0 | 14.7 P.<computed>@:13 | 14.7 run@shaderahead.js:44 | 12.8 onAnimationFrame@three.module.js:27797 | 12.8 onAnimationFrame@three.module.js:13612 | 12.2 WebGLRenderer.render@three.module.js:29998
+dW2_tewkes 66s    108.4 ms (rubbish 0.0) lights at 22499 in go: sent 0.00+0.00 MB, 0 shaders, asked 0/0.0 ms | 108.4 out-hydrangea@greens_tewkes.js:35 | 108.4 grow@greens_tewkes.js:57 | 47.9 middles@greens_bits.js:15 | 29.5 head@greens_tewkes.js:17 | 24.6 dome@greens.js:111 | 20.6 bush@greens.js:147 | 15.3 key@greens_bits.js:15 | 14.5 top@greens_bits.js:15 | 13.8 sheet@greens.js:122 | 9.4 way@greens.js:147 | 6.8 corner@greens.js:102 | 4.1 sprig@greens.js:115
+dW2_tewkes 66s    HOUSE 47.2 ms at 1501: sent 0.84+0.00 MB, 1 shaders, asked 0/0.0 ms | 23.7 tick@main.js:221 | 23.7 onAnimationFrame@three.module.js:27797 | 23.7 onAnimationFrame@three.module.js:13612 | 23.4 frame@main.js:1049 | 12.7 renderer.render@stereo.js:87 | 12.7 R.render@early.js:19 | 12.7 render@look.js:136 | 11.7 WebGLRenderer.render@three.module.js:29998 | 11.7 renderer.render@lightvol.js:56 | 6.7 renderObject@three.module.js:30469 | 6.7 renderObjects@three.module.js:30446 | 6.7 renderScene@three.module.js:30298
+dW2_tewkes 102s    IS IT A QUEST: tier "medium", pictures {"packed":93,"plain":155}; the practice look round, ms each: 176 87.8 55 55.2 57.4 71.3 68.5 57.8 52.3 62.3 86.5 72.6 61.5 56.6 71.7 81.3 64 60.1 67.1 57.7 56.7 56.4 60.4 87.3 74.9 85.3
+dW2_tewkes 103s    marks from going in: menu-done -4058, models-in -4053, hall -3942, hall-made -3663, begun -2397, hall-hands -2361, files -2219, level -1826, hall-up -1676, vr-click 7, vr-session 12, hall-all 143, atlas 4841, spawns 5231, photos 5606, light 8014, warmup 8014, family-ahead 8015, details 8060, compiled 8086, linked 8123, go 10456, warm-tex 10676, warm-refl 14682, warm-geo 14682, warm-frame 19517, made 19644, waiting 19644, chosen 19645, family 19647, photos-late 19712, all-in 19958, ready 19959, ready 19967, left-done 20078, walls 20211, sent 20962, nearly 25068, rehearsed 25068, vr-frame 25071
+dW2_tewkes 103s    PIECE BY PIECE (ms; from PLAY IN VR). len: how long. pics: pictures. page: its sums. emu: the pretend headset. prog: the browser itself. idle: nothing on. longest: the longest between two pictures
+dW2_tewkes 103s     -4053 models-in    len 111 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 103s     -3942 hall         len 279 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 103s     -3663 hall-made    len 1267 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 103s     -2361 hall-hands   len 142 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 103s     -2219 files        len 393 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 103s     -1826 level        len 150 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 103s     -1676 hall-up      len 1683 pics 0 page 19 (own 0) emu 0 prog 6 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 103s        12 vr-session   len 131 pics 1 page 40 (own 22) emu 5 prog 85 gc 1 idle 0 longest 0; sent 57.08+5.60 MB, 134 shaders | 18 tick@main.js:221 | 9 update@carols.js:78 | 9 wave@carols.js:41 | 9 bell@carols.js:45 | 9 has@carols.js:71 | 9 buildGarden@tewkes_garden.js:33 | 8 instead@stand.js:43 | 8 trellis@tewkes_garden.js:193
+dW2_tewkes 103s       143 hall-all     len 4698 pics 173 page 1686 (own 674) emu 48 prog 2780 gc 69 idle 115 longest 210; sent 30.17+1.86 MB, 12 shaders | 606 tick@main.js:221 | 573 frame@vrwait.js:72 | 287 renderer.renderBufferDirect@stereo.js:69 | 273 standAll@stand.js:79 | 173 grow@greens_tewkes.js:57 | 105 update@vrmenu.js:133
+dW2_tewkes 103s      4841 atlas        len 391 pics 13 page 140 (own 29) emu 2 prog 205 gc 0 idle 43 longest 62; sent 0.06+0.00 MB, 0 shaders | 36 makeWorld@main.js:237 | 25 atlasSigns@perf.js:90 | 24 tick@main.js:221 | 24 frame@vrwait.js:72 | 14 renderer.renderBufferDirect@stereo.js:69 | 11 drawImage@:0 | 9 shape@stars.js:170 | 8 Evening@evening.js:90
+dW2_tewkes 103s      5231 spawns       len 375 pics 12 page 175 (own 39) emu 3 prog 165 gc 30 idle 2 longest 39; sent 0.05+0.00 MB, 0 shaders | 45 tick@main.js:221 | 45 frame@vrwait.js:72 | 38 renderer.renderBufferDirect@stereo.js:69 | 36 makeWorld@main.js:237 | 30 foodBits@main.js:306 | 24 EXTRA_MESH.<computed>@remade.js:34 | 24 meshFor@foods.js:419 | 24 sizedMesh@foods.js:496 | 24 one@things.js:189 | 24 parts@things.js:173 | 21 room.indoors@tewkes.js:299 | 21 room.indoors@tewkes.js:368 | 21 foodSize@foods.js:885 | 20 shape@stars.js:170
+dW2_tewkes 103s      5606 photos       len 2408 pics 105 page 802 (own 265) emu 19 prog 1391 gc 50 idle 145 longest 55; sent 2.84+0.70 MB, 0 shaders | 231 tick@main.js:221 | 221 frame@vrwait.js:72 | 131 renderer.renderBufferDirect@stereo.js:69 | 90 makeWorld@main.js:237 | 57 traverse@main.js:260 | 56 carsAhead@drive.js:43 | 54 paint@vrcards.js:13 | 41 ready@chocshapes.js:69 | 41 shape@stars.js:170 | 40 making@chocshapes.js:70 | 40 button@vrparts.js:58
+dW2_tewkes 103s      8123 linked       len 2332 pics 102 page 802 (own 269) emu 17 prog 1399 gc 49 idle 65 longest 50; sent 2.44+0.00 MB, 0 shaders | 222 tick@main.js:221 | 216 frame@vrwait.js:72 | 172 getOn@main.js:1165 | 157 work2@details.js:140 | 144 build@details.js:155 | 142 work@details.js:139 | 124 renderer.renderBufferDirect@stereo.js:69 | 104 J@details.js:123 | 83 _loadModel@ragdoll.js:487 | 74 dress@lightout.js:58 | 43 make@main.js:1172 | 42 spot@details_more1.js:58
+dW2_tewkes 103s     10456 go           len 220 pics 3 page 57 (own 28) emu 0 prog 148 gc 0 idle 15 longest 127; sent 0.50+0.01 MB, 0 shaders | 27 tick@main.js:221 | 27 frame@vrwait.js:72 | 20 getOn@main.js:1165 | 19 build@details.js:155 | 19 J@details.js:123 | 19 work2@details.js:140 | 17 treeLights@details_25.js:116 | 14 update@vrmenu.js:187 | 8 renderer.renderBufferDirect@stereo.js:69
+dW2_tewkes 103s     10676 warm-tex     len 4006 pics 104 page 1028 (own 229) emu 14 prog 2897 gc 30 idle 37 longest 81; sent 132.10+0.00 MB, 0 shaders | 310 getOn@main.js:1165 | 309 P.<computed>@:6 | 306 gl.<computed>@chipload.js:38 | 290 build@details.js:155 | 289 work@details.js:139 | 287 work2@details.js:140 | 262 sendPic@main.js:852 | 262 texSubImage2D@:0 | 235 J@details.js:123 | 191 inStrips@sharper.js:71 | 190 tick@main.js:221 | 185 frame@vrwait.js:72 | 127 warmUp@main.js:959 | 109 renderer.renderBufferDirect@stereo.js:69
+dW2_tewkes 103s     14682 warm-geo     len 4835 pics 46 page 843 (own 151) emu 6 prog 3961 gc 5 idle 19 longest 2152; sent 21.47+50.48 MB, 0 shaders | 480 drawAside@main.js:861 | 452 warmDraw@main.js:962 | 451 into@main.js:167 | 349 renderer.renderBufferDirect@stereo.js:69 | 147 tick@main.js:221 | 140 frame@vrwait.js:72 | 137 getOn@main.js:1165 | 129 P.<computed>@:6 | 128 build@details.js:155 | 127 work@details.js:139 | 127 work2@details.js:140 | 126 gl.<computed>@chipload.js:38 | 73 texSubImage2D@:0 | 64 sm.render@quality.js:503
+dW2_tewkes 103s     19517 warm-frame   len 127 pics 2 page 4 (own 3) emu 0 prog 123 gc 0 idle 0 longest 110; sent 0.01+0.31 MB, 0 shaders | 
+dW2_tewkes 103s     19647 family       len 65 pics 1 page 32 (own 1) emu 0 prog 30 gc 0 idle 1 longest 0; sent 0.00+0.00 MB, 0 shaders | 27 comeInto@main.js:1196 | 14 sync@ragdoll.js:1919 | 14 Ragdoll.sync@still.js:25 | 12 update@rig.js:916
+dW2_tewkes 103s     19712 photos-late  len 246 pics 7 page 27 (own 14) emu 0 prog 216 gc 0 idle 3 longest 43; sent 0.03+0.00 MB, 0 shaders | 9 frame@vrwait.js:72 | 9 tick@main.js:221
+dW2_tewkes 103s     19967 ready        len 111 pics 3 page 28 (own 8) emu 0 prog 77 gc 5 idle 0 longest 52; sent 0.01+0.00 MB, 2 shaders | 15 getOn@main.js:1165 | 15 warm@habits.js:577 | 15 fitSome@habits.js:586 | 13 prop@habits.js:653 | 13 makeProp@habits.js:54 | 9 tick@main.js:221
+dW2_tewkes 103s     20078 left-done    len 133 pics 3 page 59 (own 6) emu 1 prog 73 gc 0 idle 0 longest 44; sent 0.01+0.00 MB, 0 shaders | 52 getReady@main.js:930 | 51 work@occlude.js:91 | 48 find@occlude.js:79 | 17 corners@occlude.js:56 | 14 faces@occlude.js:23
+dW2_tewkes 103s     20211 walls        len 752 pics 17 page 209 (own 35) emu 2 prog 540 gc 0 idle 2 longest 103; sent 15.60+21.81 MB, 0 shaders | 125 into@main.js:167 | 124 drawAside@main.js:861 | 112 renderer.renderBufferDirect@stereo.js:69 | 33 sm.render@quality.js:503 | 31 drawCasters@quality.js:471 | 30 base@quality.js:502 | 30 tick@main.js:221 | 29 frame@vrwait.js:72 | 22 getReady@main.js:930 | 19 P.<computed>@:6 | 18 gl.<computed>@chipload.js:38 | 16 makeShadowGeo@quality.js:527 | 16 readyShadows@quality.js:548 | 15 handsSeen@main.js:881
+dW2_tewkes 103s     20962 sent         len 4105 pics 85 page 1531 (own 245) emu 16 prog 2487 gc 30 idle 44 longest 135; sent 15.91+13.69 MB, 20 shaders | 994 rehearse@main.js:897 | 410 frame@main.js:1037 | 316 renderer.renderBufferDirect@stereo.js:69 | 300 into@main.js:167 | 299 S.through@stereo.js:99 | 210 tick@main.js:221 | 202 frame@vrwait.js:72 | 151 updateCast@main.js:1014 | 149 update@character.js:480 | 129 go@details_25b.js:514 | 129 face@main.js:898 | 97 Ragdoll.sync@still.js:25 | 97 ready@reach.js:113 | 96 sync@ragdoll.js:1919
+dW2_tewkes 103s     25071 vr-frame     len 898 pics 0 page 53 (own 0) emu 0 prog 847 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 49 frame@main.js:1037 | 49 tick@main.js:221 | 29 render@look.js:136 | 23 renderer.renderBufferDirect@stereo.js:69 | 9 P.<computed>@:13 | 9 gl.<computed>@shaderahead.js:26
+dW2_tewkes 103s OLD jimmy:tewkes:roam: button at 3 s, IN 15061 ms after the last card, 8 there; asks for 72 pictures a second; drawn 1024,640,true,; shaders built in the background: false
+dW2_tewkes 103s   choosing: 416 pictures. PAGE'S TIME a picture: middle 8.7 1in20 22.8 worst 62.0; over 5 ms: 271, over 10: 175, over 25: 18. Its own drawing: middle 2.4 worst 21.7. gap middle 23 worst 210
+dW2_tewkes 103s      PICTURES SENT: 46.83 MB, worst 5.63 in one picture, biggest piece 2.61, over a quarter: 37. SHAPES: 2.56 MB, worst 1.17, biggest piece 0.21. SHADERS begun: 12, most in one picture 1, begun with one still out: 0, most out at once 0
+dW2_tewkes 103s      ASKED OF THE CHIP (each waits for an answer): 6905, worst 608 in one picture, 29.3 ms in all, worst 2.5; of a shader not ready yet: 0. Read back 6. Mipmaps 29. New places to draw 3. DRAWN each picture: 52 draws, 481k triangles; on the side: 3 draws, worst 1 and 0k triangles. Rubbish: 843.88 MB, cleared in 198.7 ms, worst 22.9
+dW2_tewkes 103s   lights: 264 pictures. PAGE'S TIME a picture: middle 12.8 1in20 35.1 worst 54.2; over 5 ms: 177, over 10: 145, over 25: 47. Its own drawing: middle 2.0 worst 50.3. gap middle 43 worst 2152
+dW2_tewkes 103s      PICTURES SENT: 174.73 MB, worst 7.49 in one picture, biggest piece 2.79, over a quarter: 52. SHAPES: 86.31 MB, worst 5.34, biggest piece 1.27. SHADERS begun: 24, most in one picture 3, begun with one still out: 0, most out at once 0
+dW2_tewkes 103s      ASKED OF THE CHIP (each waits for an answer): 3076, worst 380 in one picture, 45.2 ms in all, worst 7.8; of a shader not ready yet: 0. Read back 0. Mipmaps 147. New places to draw 10. DRAWN each picture: 48 draws, 486k triangles; on the side: 17512 draws, worst 844 and 1616k triangles. Rubbish: 424.60 MB, cleared in 71.4 ms, worst 14.0
+dW2_tewkes 103s   house: 20 pictures. PAGE'S TIME a picture: middle 25.8 1in20 45.3 worst 45.3; over 5 ms: 20, over 10: 20, over 25: 10. Its own drawing: middle 23.0 worst 41.6. gap middle 144 worst 212
+dW2_tewkes 103s      PICTURES SENT: 3.93 MB, worst 0.84 in one picture, biggest piece 0.75, over a quarter: 4. SHAPES: 1.31 MB, worst 1.17, biggest piece 0.28. SHADERS begun: 9, most in one picture 2, begun with one still out: 0, most out at once 0
+dW2_tewkes 103s      ASKED OF THE CHIP (each waits for an answer): 143, worst 138 in one picture, 5.7 ms in all, worst 5.7; of a shader not ready yet: 0. Read back 0. Mipmaps 4. New places to draw 0. DRAWN each picture: 384 draws, 1521k triangles; on the side: 0 draws, worst 0 and 0k triangles. Rubbish: 36.92 MB, cleared in 5.9 ms, worst 4.8
+dW2_tewkes 103s    SENT 41.4 MB in 270, biggest 1.27: [warm-geo] shape 
+dW2_tewkes 103s    SENT 30.0 MB in 15, biggest 2.00: [warm-tex] picture HTMLCanvasElement 2048x256 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 21.4 MB in 83, biggest 0.70: [warm-tex] picture HTMLCanvasElement sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 18.4 MB in 52, biggest 0.69: [walls] shape 
+dW2_tewkes 103s    SENT 12.0 MB in 6, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1024x512 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 10.0 MB in 10, biggest 1.00: [warm-geo] picture HTMLCanvasElement 2048x128 inStrips@sharper.js:78
+dW2_tewkes 103s    SENT 9.3 MB in 14, biggest 0.75: [walls] picture 
+dW2_tewkes 103s    SENT 8.1 MB in 50, biggest 0.80: [warm-tex] picture packed sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 6.0 MB in 6, biggest 1.00: [warm-geo] picture HTMLCanvasElement 2048x128 inStrips@sharper.js:78 < D.sheet@details.js:132
+dW2_tewkes 103s    SENT 6.0 MB in 3, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1204x435 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 6.0 MB in 3, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1176x445 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 5.9 MB in 31, biggest 0.48: [walls] picture packed sendPic@main.js:852 < sendPics@main.js:854
+dW2_tewkes 103s    SENT 5.6 MB in 8, biggest 0.70: [hall-all] picture HTMLCanvasElement 
+dW2_tewkes 103s    SENT 5.2 MB in 2, biggest 2.61: [hall-all] picture ImageBitmap 864x792 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 103s    SENT 5.1 MB in 3, biggest 1.69: [hall-all] picture HTMLCanvasElement 672x660 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 103s    SENT 4.9 MB in 7, biggest 0.70: [hall-all] picture HTMLCanvasElement send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 103s    SENT 4.5 MB in 36, biggest 0.64: [warm-geo] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 103s    SENT 4.2 MB in 32, biggest 0.23: [sent] shape 
+dW2_tewkes 103s    SENT 4.0 MB in 2, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1024x512 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 4.0 MB in 2, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1032x508 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 4.0 MB in 2, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1092x480 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 4.0 MB in 2, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1552x337 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 3.8 MB in 6, biggest 0.75: [sent] picture 
+dW2_tewkes 103s    SENT 3.6 MB in 2, biggest 1.78: [sent] picture packed 2048x2048 Hero.ready@hero.js:194 < Suit.fit@suit.js:145
+dW2_tewkes 103s    SENT 3.5 MB in 8, biggest 0.50: [hall-all] picture packed sharper@sharper.js:33 < LifeHall.sharpen@vrhall_life.js:84
+dW2_tewkes 103s    SENT 3.1 MB in 14, biggest 0.41: [walls] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 103s    SENT 2.9 MB in 3, biggest 0.97: [warm-tex] picture HTMLCanvasElement 1064x240 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 2.8 MB in 1, biggest 2.79: [warm-tex] picture onto@lightout.js:47 < air@lightout.js:54 < Module.use@lightout.js:86
+dW2_tewkes 103s    SENT 2.4 MB in 2, biggest 1.22: [warm-tex] picture HTMLCanvasElement 640x500 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 2.4 MB in 2, biggest 1.19: [hall-all] picture ImageBitmap 1272x246 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 103s    SENT 2.3 MB in 2, biggest 1.13: [warm-tex] picture HTMLCanvasElement 2048x144 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 2.2 MB in 1, biggest 2.15: [photos] picture HTMLCanvasElement 1344x420 Object.ahead@vrmenu.js:183
+dW2_tewkes 103s    SENT 2.0 MB in 4, biggest 0.50: [linked] picture ImageBitmap onto@lightout.js:47 < pictures@lightout.js:50 < Module.use@lightout.js:86
+dW2_tewkes 103s    SENT 2.0 MB in 1, biggest 1.98: [warm-tex] picture HTMLCanvasElement 1092x476 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.9 MB in 5, biggest 0.75: [vr-frame] picture HTMLCanvasElement 
+dW2_tewkes 103s    SENT 1.9 MB in 1, biggest 1.88: [warm-tex] picture ImageBitmap 1536x320 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.7 MB in 1, biggest 1.74: [warm-tex] picture HTMLCanvasElement 1552x294 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.6 MB in 14, biggest 0.20: [sent] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 103s    SENT 1.6 MB in 1, biggest 1.57: [warm-tex] picture HTMLCanvasElement 1024x402 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.6 MB in 1, biggest 1.57: [go] picture HTMLCanvasElement 744x552 
+dW2_tewkes 103s    SENT 1.6 MB in 1, biggest 1.57: [warm-geo] picture HTMLCanvasElement 744x552 
+dW2_tewkes 103s    SENT 1.6 MB in 1, biggest 1.57: [sent] picture HTMLCanvasElement 744x552 
+dW2_tewkes 103s    SENT 1.5 MB in 1, biggest 1.52: [warm-tex] picture HTMLCanvasElement 706x565 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.3 MB in 12, biggest 0.21: [hall-all] shape 
+dW2_tewkes 103s    SENT 1.3 MB in 10, biggest 0.28: [vr-frame] shape 
+dW2_tewkes 103s    SENT 1.3 MB in 1, biggest 1.25: [warm-tex] picture packed 1024x1280 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.2 MB in 1, biggest 1.22: [warm-tex] picture HTMLCanvasElement 500x640 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.2 MB in 1, biggest 1.20: [warm-tex] picture HTMLCanvasElement 1032x304 inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.1 MB in 1, biggest 1.13: [warm-tex] picture packed 1024x1152 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.1 MB in 1, biggest 1.12: [vr-session] picture ImageBitmap 1224x240 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 103s    SENT 1.1 MB in 4, biggest 0.45: [sent] picture packed Hero.ready@hero.js:194 < Suit.fit@suit.js:145
+dW2_tewkes 103s    SENT 1.1 MB in 1, biggest 1.05: [warm-tex] picture HTMLImageElement 1152x240 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.0 MB in 1, biggest 1.01: [warm-tex] picture HTMLCanvasElement 936x283 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 1.0 MB in 9, biggest 0.25: [warm-geo] picture HTMLCanvasElement sendPic@main.js:852 < sendPics@main.js:854
+dW2_tewkes 103s    SENT 1.0 MB in 1, biggest 0.97: [sent] picture HTMLCanvasElement 1092x232 Extras.ready@extras.js:74 < MincePie.load@mincepie.js:49
+dW2_tewkes 103s    SENT 1.0 MB in 3, biggest 0.42: [warm-tex] picture HTMLCanvasElement inStrips@sharper.js:78 < sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 0.9 MB in 1, biggest 0.88: [warm-tex] picture packed 1024x896 sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 0.9 MB in 2, biggest 0.50: [warm-tex] picture ImageBitmap onto@lightout.js:47 < pictures@lightout.js:50 < Module.use@lightout.js:86
+dW2_tewkes 103s    SENT 0.9 MB in 4, biggest 0.45: [hall-all] picture packed sharper@sharper.js:32 < LifeHall.sharpen@vrhall_life.js:84
+dW2_tewkes 103s    SENT 0.8 MB in 1, biggest 0.81: [warm-tex] picture sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 0.7 MB in 1, biggest 0.73: [sent] picture HTMLCanvasElement Extras.ready@extras.js:74 < Extras.load@extras.js:35
+dW2_tewkes 103s    SENT 0.7 MB in 1, biggest 0.66: [sent] picture HTMLCanvasElement Extras.ready@extras.js:74 < MincePie.load@mincepie.js:49
+dW2_tewkes 103s    SENT 0.7 MB in 1, biggest 0.66: [sent] picture HTMLCanvasElement Extras.ready@extras.js:74 < MincePie.load@mincepie.js:48
+dW2_tewkes 103s    SENT 0.6 MB in 2, biggest 0.45: [vr-frame] picture packed 
+dW2_tewkes 103s    SENT 0.5 MB in 6, biggest 0.22: [sent] picture HTMLCanvasElement 
+dW2_tewkes 103s    SENT 0.5 MB in 1, biggest 0.50: [go] picture ImageBitmap onto@lightout.js:47 < pictures@lightout.js:50 < Module.use@lightout.js:86
+dW2_tewkes 103s    SENT 0.5 MB in 1, biggest 0.50: [warm-geo] picture 
+dW2_tewkes 103s    SENT 0.5 MB in 1, biggest 0.50: [vr-session] picture packed sharper@sharper.js:33 < LifeHall.sharpen@vrhall_life.js:84
+dW2_tewkes 103s    SENT 0.5 MB in 6, biggest 0.12: [photos] shape 
+dW2_tewkes 103s    SENT 0.3 MB in 1, biggest 0.27: [hall-all] picture ImageBitmap 
+dW2_tewkes 103s    SENT 0.3 MB in 1, biggest 0.25: [photos] picture ImageBitmap Ice.fetch@ice.js:31
+dW2_tewkes 103s    SENT 0.3 MB in 1, biggest 0.25: [warm-tex] picture ImageBitmap sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 0.2 MB in 2, biggest 0.11: [hall-all] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 103s    SENT 0.1 MB in 1, biggest 0.08: [warm-tex] picture Uint8Array sendPic@main.js:852 < warmUp@main.js:978
+dW2_tewkes 103s    SENT 0.1 MB in 1, biggest 0.08: [warm-geo] picture Uint8Array 
+dW2_tewkes 103s    SENT 0.1 MB in 1, biggest 0.06: [sent] picture HTMLCanvasElement early@early.js:49 < Sky.load@sky.js:17
+dW2_tewkes 103s    SENT 0.1 MB in 1, biggest 0.06: [photos] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 103s    62.0 ms (rubbish 0.0) choosing at 8026 in family-ahead: sent 0.00+0.00 MB, 0 shaders, asked 0/0.0 ms | 42.8 warmUp@main.js:959 | 33.4 R.compile@early.js:20 | 33.2 WebGLRenderer.compile@three.module.js:29801 | 26.2 getProgram@three.module.js:30500 | 26.0 prepareMaterial@three.module.js:29779 | 21.8 traverse@three.module.js:7759 | 19.4 renderer.compileAsync@main.js:146 | 16.0 makeWorld@main.js:237 | 10.0 getProgramCacheKeyBooleans@three.module.js:21071 | 10.0 getProgramCacheKey@three.module.js:20978 | 8.2 Puffs@details_fx.js:34 | 8.2 initDetails@details.js:69
+dW2_tewkes 103s    54.2 ms (rubbish 0.3) lights at 14732 in warm-geo: sent 0.00+3.38 MB, 0 shaders, asked 380/0.4 ms | 42.0 drawAside@main.js:861 | 41.3 WebGLRenderer.render@three.module.js:29998 | 41.3 renderer.render@lightvol.js:56 | 41.3 renderer.render@stereo.js:87 | 41.3 R.render@early.js:19 | 40.4 into@main.js:167 | 40.4 warmDraw@main.js:962 | 21.2 WebGLRenderer.renderBufferDirect@three.module.js:29609 | 21.2 renderer.renderBufferDirect@stereo.js:69 | 20.6 renderScene@three.module.js:30298 | 20.3 renderObjects@three.module.js:30446 | 19.8 renderObject@three.module.js:30469
+dW2_tewkes 103s    HOUSE 45.3 ms at 786: sent 0.09+0.00 MB, 1 shaders, asked 138/5.7 ms | 44.5 onAnimationFrame@three.module.js:13612 | 44.1 frame@main.js:1037 | 44.1 tick@main.js:221 | 44.1 onAnimationFrame@three.module.js:27797 | 27.9 renderer.render@stereo.js:87 | 27.9 R.render@early.js:19 | 27.9 render@look.js:136 | 26.3 WebGLRenderer.render@three.module.js:29998 | 26.3 renderer.render@lightvol.js:56 | 17.6 renderObject@three.module.js:30469 | 17.6 renderObjects@three.module.js:30446 | 17.6 renderScene@three.module.js:30298
+dW2_tewkes 137s    IS IT A QUEST: tier "medium", pictures {"packed":91,"plain":150}; the practice look round, ms each: 243.9 56.3 64.6 55.3 75.1 74.6 77.3 79 83.9 66.7 62.8 93.8 61.3
+dW2_tewkes 137s    marks from going in: menu-done -3980, models-in -3975, hall -3871, hall-made -3511, hall-hands -2452, begun -2327, files -2171, level -1907, hall-up -1765, vr-click 15, vr-session 25, hall-all 34, atlas 3742, spawns 4241, photos 4709, light 7456, warmup 7457, family-ahead 7458, details 7522, compiled 9834, linked 9876, go 10364, warm-geo 11089, warm-tex 11107, warm-refl 15700, shapes-gone 17390, warm-frame 17390, made 19087, waiting 19088, chosen 19088, family 19169, all-in 19256, ready 19257, ready 19271, left-done 19317, walls 19317, sent 21081, nearly 23353, rehearsed 23353, vr-frame 23360
+dW2_tewkes 137s    PIECE BY PIECE (ms; from PLAY IN VR). len: how long. pics: pictures. page: its sums. emu: the pretend headset. prog: the browser itself. idle: nothing on. longest: the longest between two pictures
+dW2_tewkes 137s     -3975 models-in    len 104 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     -3871 hall         len 361 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     -3511 hall-made    len 1059 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     -2452 hall-hands   len 125 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     -2327 begun        len 157 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     -2171 files        len 264 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     -1907 level        len 141 pics 0 page 0 (own 0) emu 0 prog 0 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     -1765 hall-up      len 1780 pics 0 page 74 (own 0) emu 0 prog 10 gc 0 idle 3 longest 0; sent 0.00+0.00 MB, 0 shaders | 25 buildStreet@tewkes_street.js:32 | 15 evaluate@:305 | 15 canvasTex@textures.js:9 | 13 click@:0 | 12 streetSignTex@tewkes_tex.js:207 | 10 run@shaderahead.js:44 | 9 initAudio@audio.js:41 | 9 press@main.js:1463 | 8 buildTewkesRoad@tewkes.js:44 | 8 fillText@:0
+dW2_tewkes 137s        34 hall-all     len 3707 pics 120 page 1295 (own 478) emu 34 prog 2103 gc 63 idle 211 longest 234; sent 89.46+6.85 MB, 145 shaders | 440 tick@main.js:221 | 407 frame@vrwait.js:72 | 203 standAll@stand.js:79 | 199 renderer.renderBufferDirect@stereo.js:69 | 162 grow@greens_tewkes.js:57 | 73 update@vrmenu.js:133 | 71 buildTewkesRoad@tewkes.js:44 | 70 sprig@greens.js:115
+dW2_tewkes 137s      3742 atlas        len 499 pics 22 page 170 (own 57) emu 7 prog 263 gc 6 idle 53 longest 59; sent 0.09+0.00 MB, 0 shaders | 57 frame@vrwait.js:72 | 57 tick@main.js:221 | 37 renderer.renderBufferDirect@stereo.js:69 | 25 makeWorld@main.js:237 | 22 atlasSigns@perf.js:90 | 20 shape@stars.js:170 | 11 drawImage@:0 | 11 traverse@main.js:260
+dW2_tewkes 137s      4241 spawns       len 467 pics 20 page 169 (own 52) emu 3 prog 262 gc 8 idle 25 longest 50; sent 0.07+0.61 MB, 1 shaders | 60 makeWorld@main.js:237 | 44 tick@main.js:221 | 43 frame@vrwait.js:72 | 41 foodBits@main.js:306 | 27 foodSize@foods.js:885 | 25 EXTRA_MESH.<computed>@remade.js:34 | 25 meshFor@foods.js:419 | 25 sizedMesh@foods.js:496 | 24 one@things.js:193 | 24 parts@things.js:177 | 23 shape@stars.js:170 | 21 renderer.renderBufferDirect@stereo.js:69 | 14 items.spawn@feednan.js:313 | 13 spawn@foods.js:641
+dW2_tewkes 137s      4709 photos       len 2747 pics 104 page 959 (own 317) emu 31 prog 1494 gc 19 idle 244 longest 99; sent 0.69+0.70 MB, 0 shaders | 287 tick@main.js:221 | 277 frame@vrwait.js:72 | 151 renderer.renderBufferDirect@stereo.js:69 | 134 makeWorld@main.js:237 | 73 traverse@main.js:260 | 69 carsAhead@drive.js:43 | 60 ready@chocshapes.js:69 | 59 making@chocshapes.js:70 | 51 make@choctub.js:55 | 49 paint@vrcards.js:13
+dW2_tewkes 137s      7458 family-ahead len 64 pics 1 page 41 (own 6) emu 0 prog 23 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 14 warmUp@main.js:969 | 10 gl.<computed>@chipload.js:38 | 10 P.<computed>@:6 | 9 sendPic@main.js:852 | 9 texSubImage2D@:0
+dW2_tewkes 137s      7522 details      len 2312 pics 83 page 851 (own 264) emu 17 prog 1337 gc 52 idle 54 longest 111; sent 6.93+0.00 MB, 0 shaders | 249 tick@main.js:221 | 246 frame@vrwait.js:72 | 140 renderer.renderBufferDirect@stereo.js:69 | 118 getOn@main.js:1177 | 116 _loadModel@ragdoll.js:487 | 96 work2@details.js:140 | 95 dress@lightout.js:58 | 76 build@details.js:155 | 76 work@details.js:139
+dW2_tewkes 137s      9876 linked       len 488 pics 23 page 207 (own 52) emu 2 prog 260 gc 3 idle 16 longest 40; sent 4.14+0.00 MB, 0 shaders | 76 getOn@main.js:1177 | 74 J@details.js:123 | 74 work2@details.js:140 | 62 work@details.js:139 | 62 build@details.js:155 | 49 tick@main.js:221 | 48 frame@vrwait.js:72 | 27 spot@details_more1.js:58 | 25 _loadModel@ragdoll.js:487 | 24 renderer.renderBufferDirect@stereo.js:69 | 22 rect@details_core.js:240 | 22 print@details_25.js:49 | 21 seek@details_more1.js:51 | 13 fits@details_core.js:138
+dW2_tewkes 137s     10364 go           len 725 pics 13 page 159 (own 41) emu 4 prog 523 gc 4 idle 36 longest 106; sent 18.94+0.01 MB, 0 shaders | 40 tick@main.js:221 | 39 frame@vrwait.js:72 | 37 P.<computed>@:6 | 37 gl.<computed>@chipload.js:38 | 35 sendPic@main.js:852 | 30 texSubImage2D@:0 | 24 getOn@main.js:1177 | 22 build@details.js:155 | 22 J@details.js:123 | 22 work2@details.js:140 | 22 work@details.js:139 | 18 picsAhead@main.js:859 | 18 condensation@details_25.js:285 | 17 renderer.renderBufferDirect@stereo.js:69
+dW2_tewkes 137s     11107 warm-tex     len 4592 pics 47 page 708 (own 126) emu 11 prog 3790 gc 9 idle 74 longest 2287; sent 60.57+22.17 MB, 0 shaders | 170 P.<computed>@:6 | 166 getOn@main.js:1177 | 163 gl.<computed>@chipload.js:38 | 152 work2@details.js:140 | 142 build@details.js:155 | 142 work@details.js:139 | 134 drawAside@main.js:868 | 133 renderer.renderBufferDirect@stereo.js:69 | 124 into@main.js:167 | 124 warmDraw@main.js:972 | 114 texSubImage2D@:0 | 112 tick@main.js:221 | 111 inStrips@sharper.js:71 | 108 frame@vrwait.js:72
+dW2_tewkes 137s     15700 warm-refl    len 1691 pics 34 page 505 (own 97) emu 10 prog 1126 gc 11 idle 38 longest 152; sent 3.10+28.82 MB, 0 shaders | 269 drawAside@main.js:868 | 262 into@main.js:167 | 262 warmDraw@main.js:972 | 216 renderer.renderBufferDirect@stereo.js:69 | 103 tick@main.js:221 | 102 getOn@main.js:1177 | 99 frame@vrwait.js:72 | 97 J@details.js:123 | 97 work2@details.js:140 | 86 work@details.js:139 | 86 build@details.js:155 | 55 spot@details_more1.js:58 | 52 seek@details_more1.js:51 | 52 sm.render@quality.js:503
+dW2_tewkes 137s     17390 warm-frame   len 1697 pics 41 page 508 (own 119) emu 5 prog 1155 gc 9 idle 19 longest 79; sent 17.75+0.04 MB, 0 shaders | 154 getOn@main.js:1177 | 150 work2@details.js:140 | 138 work@details.js:139 | 138 build@details.js:155 | 116 handles@main.js:1184 | 114 ready@reach.js:114 | 103 handlesOf@reach.js:52 | 103 tick@main.js:221 | 99 frame@vrwait.js:72 | 95 pieces@reach.js:35 | 67 hiders@main.js:1185 | 66 work@occlude.js:91 | 63 find@occlude.js:79 | 61 J@details.js:123
+dW2_tewkes 137s     19088 chosen       len 81 pics 2 page 14 (own 5) emu 0 prog 67 gc 0 idle 0 longest 43; sent 0.01+0.00 MB, 0 shaders | 
+dW2_tewkes 137s     19169 family       len 87 pics 1 page 41 (own 3) emu 0 prog 41 gc 5 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 35 comeInto@main.js:1211 | 14 greetSpot@main.js:1156 | 14 greetSpots@main.js:1150 | 13 lineBlocked@main.js:665 | 10 Ragdoll.sync@still.js:25 | 9 sync@ragdoll.js:1919
+dW2_tewkes 137s     19317 walls        len 1764 pics 32 page 468 (own 87) emu 16 prog 1277 gc 0 idle 5 longest 199; sent 52.27+21.39 MB, 0 shaders | 174 into@main.js:167 | 169 drawAside@main.js:868 | 157 renderer.renderBufferDirect@stereo.js:69 | 154 gl.<computed>@chipload.js:38 | 153 P.<computed>@:6 | 147 inStrips@sharper.js:71 | 110 putBy@main.js:857 | 101 texSubImage2D@:0 | 66 tick@main.js:221 | 63 frame@vrwait.js:72 | 35 from@:7 | 31 sm.render@quality.js:503 | 29 calmly@main.js:215 | 27 drawCasters@quality.js:471
+dW2_tewkes 137s     21081 sent         len 2272 pics 39 page 920 (own 142) emu 6 prog 1280 gc 18 idle 47 longest 170; sent 7.03+9.71 MB, 13 shaders | 646 rehearse@main.js:904 | 234 frame@main.js:1049 | 200 renderer.renderBufferDirect@stereo.js:69 | 151 face@main.js:905 | 151 go@details_25b.js:514 | 132 into@main.js:167 | 130 S.through@stereo.js:99 | 127 tick@main.js:221 | 124 frame@vrwait.js:72 | 123 updateCast@main.js:1026 | 115 update@character.js:480 | 84 c.update@ouch.js:99 | 69 sm.render@quality.js:503 | 62 Ragdoll.sync@still.js:25
+dW2_tewkes 137s     23360 vr-frame     len 884 pics 0 page 78 (own 0) emu 0 prog 806 gc 0 idle 0 longest 0; sent 0.00+0.00 MB, 0 shaders | 66 frame@main.js:1049 | 66 tick@main.js:221 | 45 render@look.js:136 | 24 renderer.renderBufferDirect@stereo.js:69
+dW2_tewkes 137s NEW jimmy:tewkes:roam: button at 3 s, IN 13421 ms after the last card, 8 there; asks for 72 pictures a second; drawn 1024,640,true,; shaders built in the background: false
+dW2_tewkes 137s   choosing: 382 pictures. PAGE'S TIME a picture: middle 9.4 1in20 26.5 worst 80.0; over 5 ms: 266, over 10: 174, over 25: 24. Its own drawing: middle 2.6 worst 20.2. gap middle 25 worst 234
+dW2_tewkes 137s      PICTURES SENT: 61.57 MB, worst 8.97 in one picture, biggest piece 2.61, over a quarter: 37. SHAPES: 2.56 MB, worst 1.17, biggest piece 0.21. SHADERS begun: 9, most in one picture 1, begun with one still out: 0, most out at once 0
+dW2_tewkes 137s      ASKED OF THE CHIP (each waits for an answer): 6782, worst 554 in one picture, 50.4 ms in all, worst 8.6; of a shader not ready yet: 0. Read back 6. Mipmaps 46. New places to draw 3. DRAWN each picture: 52 draws, 481k triangles; on the side: 3 draws, worst 1 and 0k triangles. Rubbish: 805.60 MB, cleared in 153.0 ms, worst 32.6
+dW2_tewkes 137s   lights: 204 pictures. PAGE'S TIME a picture: middle 17.9 1in20 41.3 worst 78.6; over 5 ms: 138, over 10: 116, over 25: 49. Its own drawing: middle 2.3 worst 66.6. gap middle 48 worst 2287
+dW2_tewkes 137s      PICTURES SENT: 142.16 MB, worst 7.00 in one picture, biggest piece 2.79, over a quarter: 35. SHAPES: 82.14 MB, worst 6.27, biggest piece 1.27. SHADERS begun: 17, most in one picture 2, begun with one still out: 0, most out at once 0
+dW2_tewkes 137s      ASKED OF THE CHIP (each waits for an answer): 2842, worst 411 in one picture, 27.3 ms in all, worst 6.2; of a shader not ready yet: 0. Read back 0. Mipmaps 149. New places to draw 10. DRAWN each picture: 48 draws, 486k triangles; on the side: 13929 draws, worst 731 and 1617k triangles. Rubbish: 360.05 MB, cleared in 55.9 ms, worst 9.8
+dW2_tewkes 137s   house: 19 pictures. PAGE'S TIME a picture: middle 29.3 1in20 57.0 worst 57.0; over 5 ms: 19, over 10: 19, over 25: 11. Its own drawing: middle 24.7 worst 47.2. gap middle 154 worst 335
+dW2_tewkes 137s      PICTURES SENT: 2.64 MB, worst 0.83 in one picture, biggest piece 0.75, over a quarter: 2. SHAPES: 0.12 MB, worst 0.12, biggest piece 0.04. SHADERS begun: 8, most in one picture 2, begun with one still out: 0, most out at once 0
+dW2_tewkes 137s      ASKED OF THE CHIP (each waits for an answer): 143, worst 138 in one picture, 2.3 ms in all, worst 2.3; of a shader not ready yet: 0. Read back 0. Mipmaps 2. New places to draw 0. DRAWN each picture: 362 draws, 1396k triangles; on the side: 0 draws, worst 0 and 0k triangles. Rubbish: 46.52 MB, cleared in 8.3 ms, worst 7.7
+dW2_tewkes 137s    SENT 32.3 MB in 123, biggest 0.30: [walls] picture HTMLCanvasElement inStrips@sharper.js:78 < putBy@main.js:857
+dW2_tewkes 137s    SENT 26.0 MB in 13, biggest 2.00: [warm-tex] picture HTMLCanvasElement 2048x256 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 23.2 MB in 125, biggest 1.27: [warm-refl] shape 
+dW2_tewkes 137s    SENT 18.7 MB in 137, biggest 0.55: [warm-tex] shape 
+dW2_tewkes 137s    SENT 17.9 MB in 60, biggest 0.69: [walls] shape 
+dW2_tewkes 137s    SENT 10.0 MB in 10, biggest 1.00: [warm-frame] picture HTMLCanvasElement 2048x128 inStrips@sharper.js:78
+dW2_tewkes 137s    SENT 8.3 MB in 12, biggest 0.70: [hall-all] picture HTMLCanvasElement 
+dW2_tewkes 137s    SENT 8.0 MB in 12, biggest 0.75: [walls] picture 
+dW2_tewkes 137s    SENT 6.8 MB in 41, biggest 0.32: [warm-tex] picture HTMLCanvasElement sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 6.0 MB in 6, biggest 1.00: [warm-frame] picture HTMLCanvasElement 2048x128 inStrips@sharper.js:78 < D.sheet@details.js:132
+dW2_tewkes 137s    SENT 6.0 MB in 20, biggest 0.30: [walls] picture HTMLCanvasElement inStrips@sharper.js:78 < putBy@main.js:857 < calmly@main.js:215
+dW2_tewkes 137s    SENT 5.2 MB in 2, biggest 2.61: [hall-all] picture ImageBitmap 864x792 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 137s    SENT 5.2 MB in 27, biggest 0.48: [walls] picture packed sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 137s    SENT 5.1 MB in 3, biggest 1.69: [hall-all] picture HTMLCanvasElement 672x660 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 137s    SENT 4.2 MB in 32, biggest 0.23: [sent] shape 
+dW2_tewkes 137s    SENT 4.0 MB in 2, biggest 2.00: [go] picture HTMLCanvasElement 2048x256 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 4.0 MB in 2, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1024x512 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 4.0 MB in 2, biggest 2.00: [warm-geo] picture HTMLCanvasElement 1552x337 inStrips@sharper.js:78 < sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 137s    SENT 3.6 MB in 6, biggest 0.75: [sent] picture 
+dW2_tewkes 137s    SENT 3.1 MB in 11, biggest 0.31: [go] picture HTMLCanvasElement sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 2.9 MB in 15, biggest 0.41: [walls] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 137s    SENT 2.8 MB in 1, biggest 2.79: [go] picture onto@lightout.js:47 < air@lightout.js:54 < Module.use@lightout.js:86
+dW2_tewkes 137s    SENT 2.8 MB in 18, biggest 0.63: [warm-tex] picture packed sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 2.7 MB in 6, biggest 0.50: [hall-all] picture packed sharper@sharper.js:33 < LifeHall.sharpen@vrhall_life.js:84
+dW2_tewkes 137s    SENT 2.6 MB in 16, biggest 0.64: [warm-refl] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 137s    SENT 2.5 MB in 10, biggest 0.80: [go] picture packed sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 2.4 MB in 2, biggest 1.22: [go] picture HTMLCanvasElement 640x500 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 2.4 MB in 2, biggest 1.21: [hall-all] picture ImageBitmap 504x630 send@vrmenu.js:128 < Screen.renew@vrmenu.js:44
+dW2_tewkes 137s    SENT 2.4 MB in 2, biggest 1.19: [hall-all] picture ImageBitmap 1272x246 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 137s    SENT 2.3 MB in 2, biggest 1.13: [warm-tex] picture HTMLCanvasElement 2048x144 inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 2.2 MB in 1, biggest 2.15: [family-ahead] picture HTMLCanvasElement 1344x420 Object.ahead@vrmenu.js:183
+dW2_tewkes 137s    SENT 2.1 MB in 3, biggest 0.70: [hall-all] picture HTMLCanvasElement send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 137s    SENT 2.0 MB in 1, biggest 2.00: [warm-tex] picture HTMLCanvasElement 1024x512 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 2.0 MB in 9, biggest 0.31: [warm-tex] picture HTMLCanvasElement sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 137s    SENT 2.0 MB in 18, biggest 0.52: [warm-tex] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 137s    SENT 1.9 MB in 1, biggest 1.88: [family-ahead] picture ImageBitmap 1536x320 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 1.9 MB in 4, biggest 0.50: [go] picture ImageBitmap onto@lightout.js:47 < pictures@lightout.js:50 < Module.use@lightout.js:86
+dW2_tewkes 137s    SENT 1.7 MB in 1, biggest 1.74: [warm-tex] picture HTMLCanvasElement 1552x294 inStrips@sharper.js:78 < sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 137s    SENT 1.7 MB in 9, biggest 0.48: [warm-tex] picture packed sendPic@main.js:852 < warmUp@main.js:991
+dW2_tewkes 137s    SENT 1.6 MB in 1, biggest 1.57: [warm-tex] picture HTMLCanvasElement 1024x402 sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 137s    SENT 1.6 MB in 1, biggest 1.57: [go] picture HTMLCanvasElement 744x552 
+dW2_tewkes 137s    SENT 1.6 MB in 1, biggest 1.57: [warm-refl] picture HTMLCanvasElement 744x552 
+dW2_tewkes 137s    SENT 1.6 MB in 1, biggest 1.57: [sent] picture HTMLCanvasElement 744x552 
+dW2_tewkes 137s    SENT 1.5 MB in 14, biggest 0.18: [sent] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 137s    SENT 1.5 MB in 3, biggest 0.50: [linked] picture ImageBitmap onto@lightout.js:47 < pictures@lightout.js:50 < Module.use@lightout.js:86
+dW2_tewkes 137s    SENT 1.3 MB in 5, biggest 0.72: [linked] picture packed sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 1.3 MB in 1, biggest 1.25: [go] picture packed 1024x1280 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 1.2 MB in 3, biggest 0.75: [vr-frame] picture HTMLCanvasElement 
+dW2_tewkes 137s    SENT 1.2 MB in 1, biggest 1.22: [go] picture HTMLCanvasElement 500x640 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 1.1 MB in 1, biggest 1.13: [linked] picture packed 1024x1152 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 1.1 MB in 2, biggest 0.63: [warm-refl] picture 
+dW2_tewkes 137s    SENT 1.1 MB in 1, biggest 1.12: [hall-all] picture ImageBitmap 1224x240 send@vrmenu.js:128 < Screen.next@vrmenu.js:43
+dW2_tewkes 137s    SENT 1.1 MB in 1, biggest 1.05: [family-ahead] picture HTMLImageElement 1152x240 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.9 MB in 6, biggest 0.21: [hall-all] shape 
+dW2_tewkes 137s    SENT 0.9 MB in 1, biggest 0.88: [go] picture packed 1024x896 sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.9 MB in 4, biggest 0.45: [hall-all] picture packed sharper@sharper.js:32 < LifeHall.sharpen@vrhall_life.js:84
+dW2_tewkes 137s    SENT 0.8 MB in 1, biggest 0.81: [details] picture sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.7 MB in 1, biggest 0.73: [vr-frame] picture HTMLCanvasElement Extras.ready@extras.js:74 < Extras.load@extras.js:35
+dW2_tewkes 137s    SENT 0.7 MB in 8, biggest 0.25: [warm-tex] picture HTMLCanvasElement sendPic@main.js:852 < warmUp@main.js:991
+dW2_tewkes 137s    SENT 0.6 MB in 7, biggest 0.22: [sent] picture HTMLCanvasElement 
+dW2_tewkes 137s    SENT 0.6 MB in 6, biggest 0.13: [warm-tex] picture HTMLCanvasElement 
+dW2_tewkes 137s    SENT 0.5 MB in 6, biggest 0.12: [photos] shape 
+dW2_tewkes 137s    SENT 0.4 MB in 6, biggest 0.10: [spawns] shape 
+dW2_tewkes 137s    SENT 0.3 MB in 9, biggest 0.04: [warm-tex] picture packed sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 137s    SENT 0.3 MB in 1, biggest 0.27: [hall-all] picture ImageBitmap 
+dW2_tewkes 137s    SENT 0.3 MB in 1, biggest 0.25: [walls] picture HTMLCanvasElement putBy@main.js:857
+dW2_tewkes 137s    SENT 0.3 MB in 1, biggest 0.25: [photos] picture ImageBitmap Ice.fetch@ice.js:31
+dW2_tewkes 137s    SENT 0.3 MB in 1, biggest 0.25: [warm-tex] picture ImageBitmap sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.2 MB in 3, biggest 0.11: [details] picture packed sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.13: [warm-tex] picture HTMLCanvasElement inStrips@sharper.js:78 < sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.13: [warm-refl] picture HTMLCanvasElement 
+dW2_tewkes 137s    SENT 0.1 MB in 3, biggest 0.04: [vr-frame] shape 
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.11: [hall-all] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.08: [warm-tex] picture Uint8Array sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.08: [walls] picture Uint8Array sendPic@main.js:852 < sendPics@main.js:861
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.06: [family-ahead] picture HTMLCanvasElement sendPic@main.js:852 < picsAhead@main.js:859
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.06: [sent] picture HTMLCanvasElement early@early.js:49 < Sky.load@sky.js:17
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.06: [photos] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 137s    SENT 0.1 MB in 1, biggest 0.05: [spawns] shape renderer.renderBufferDirect@stereo.js:72
+dW2_tewkes 137s    80.0 ms (rubbish 32.6) choosing at 9393 in details: sent 0.00+0.00 MB, 0 shaders, asked 0/0.0 ms | 36.5 _loadModel@ragdoll.js:487 | 17.7 simplifyMesh@quality.js:225 | 17.7 decimate@quality.js:251 | 17.7 levelGeo@quality.js:105 | 17.7 setLevels@quality.js:110 | 17.7 charGeo@quality.js:95 | 11.2 shapeFp@quality.js:221 | 4.1 init@three.module.js:33117 | 4.1 Skeleton@three.module.js:33103 | 3.8 make@main.js:1187 | 3.6 finGeo@ragdoll.js:56 | 3.4 shadersFor@main.js:272
+dW2_tewkes 137s    78.6 ms (rubbish 0.0) lights at 21737 in sent: sent 3.69+3.07 MB, 0 shaders, asked 13/0.0 ms | 72.0 renderer.render@stereo.js:87 | 72.0 R.render@early.js:19 | 71.2 WebGLRenderer.render@three.module.js:29998 | 71.2 renderer.render@lightvol.js:56 | 70.6 rehearse@main.js:904 | 70.3 face@main.js:905 | 70.0 go@details_25b.js:514 | 32.7 renderer.renderBufferDirect@stereo.js:69 | 32.3 WebGLRenderer.renderBufferDirect@three.module.js:29609 | 29.8 renderObject@three.module.js:30469 | 29.8 renderObjects@three.module.js:30446 | 29.8 renderScene@three.module.js:30298
+dW2_tewkes 137s    HOUSE 57.0 ms at 1641: sent 0.33+0.00 MB, 1 shaders, asked 0/0.0 ms | 44.9 frame@main.js:1049 | 44.9 tick@main.js:221 | 44.9 onAnimationFrame@three.module.js:27797 | 44.9 onAnimationFrame@three.module.js:13612 | 23.6 WebGLRenderer.render@three.module.js:29998 | 23.6 renderer.render@lightvol.js:56 | 23.6 renderer.render@stereo.js:87 | 23.6 R.render@early.js:19 | 23.6 render@look.js:136 | 13.5 renderer.renderBufferDirect@stereo.js:69 | 13.1 WebGLRenderer.renderBufferDirect@three.module.js:29609 | 12.2 renderObject@three.module.js:30469
+dW2_tewkes 137s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
