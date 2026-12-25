@@ -169,7 +169,7 @@ def gd_desk(t):
         for j in range(10):
             a, b = arc[j], arc[j + 1]; s_ = lambda p: (p[0] + (0.65 + r - p[0]) / r * -i, p[1] + (0.65 + r - p[1]) / r * -i); a, b = s_(a), s_(b); c = (0.65 - i, 0.65 - i); x_ = j < 5; t.fan([(*XY(*p), z) for p in (c, a, b)], [((p[1], p[0]) if x_ else (p[0], p[1])) for p in (c, a, b)], wd, (0, 0, up), tint=[tn] * 3)
     # the drawers at the right-hand end: a carcass on a plinth, three drawers with a bead round each, brass handles, a lock in the top one
-    t.box(A(1.35, 0.3775, 0.325), (0.40, 0.60, 0.665), bd, 'z', 0.002, hide=('+z',)); t.box(A(1.35, 0.025, 0.31), (0.37, 0.55, 0.05), dk, 'x', 0.001, hide=('+z', '-z'))
+    t.box(A(1.35, 0.3805, 0.325), (0.398, 0.60, 0.671), bd, 'z', 0.002, hide=('+z',)); t.box(A(1.35, 0.025, 0.31), (0.37, 0.55, 0.05), dk, 'x', 0.001, hide=('+z', '-z'))
     for k in range(3):
         y = 0.150 + k * 0.222
         with t.at(*A(1.35, y, 0.6430), rx=90): t.frame(0.386, 0.212, [[(0, -0.018), (0, -0.0030), (0.0010, -0.0008), (0.0030, 0)]], bd); t.field(0.380, 0.206, bd, 0, 2, 'x'); t.frame(0.352, 0.182, [[(0, 0), (0.0012, 0.0026), (0.0030, 0.0036), (0.0048, 0.0026), (0.0060, 0)]], dk); bail(t, 0.090, br, (0, 0.004, 0))
