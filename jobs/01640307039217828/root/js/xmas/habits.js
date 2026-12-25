@@ -346,7 +346,8 @@ function handData(r, n) {
   // 10-12 the ring finger's, 13-15 the little finger's (on a re-cut hand: ragdoll.js handCut))
   const code = (b) => { const e = E[b - B]; if (!e || e.name !== n) return 0; const sg = e.seg || 0;
     return e.kind === 'fingers' ? (e.finger === 'ring' ? 10 : e.finger === 'pinky' ? 13 : 1) + sg : e.kind === 'middle' ? 4 + sg : e.kind === 'thumb' ? 7 + sg : 0; };
-  const idx = []; for (let i = 0; i < si.count; i++) { const e = E[si.getX(i) - B]; if (e && e.name === n && (e.kind === 'hand' || e.kind === 'fingers' || e.kind === 'middle' || e.kind === 'thumb')) idx.push(i); }
+  const idx = [], L = !si.isInterleavedBufferAttribute && !si.normalized ? si.array : null, z = si.itemSize;      // (straight off the list: every corner of them)
+  for (let i = 0, t = si.count; i < t; i++) { const e = E[(L ? L[i * z] : si.getX(i)) - B]; if (e && e.name === n && (e.kind === 'hand' || e.kind === 'fingers' || e.kind === 'middle' || e.kind === 'thumb')) idx.push(i); }
   const N = idx.length; if (N < 30) return (r[k] = null);
   const pos = new Float32Array(N * 3), bc = new Uint8Array(N * 2), bw = new Float32Array(N * 2), grp = new Uint8Array(N), A = new Float32Array(N), W = new Float32Array(N), Pp = new Float32Array(N);
   const v = new THREE.Vector3(), sW = ax.curlSign < 0 ? -1 : 1; let fwMin = 1e9, fwMax = -1e9, tipW = -1e9;      // (sW: which way across is the thumb's side)
@@ -426,8 +427,8 @@ function* thumbMeet(D) {
 // the fit itself, a little at a time (a generator: it gives the frame back every few steps, so working one out never holds
 // a frame up; they're worked out in the background, a couple of milliseconds a frame, before anyone needs them)
 function* fitGen(r, n, m, G) {
-  const D = handData(r, n); if (!D || !G.gq) return null; subLists(D);
-  const ax = D.ax, sdf = propSDF(m), kH = D.kH;
+  const D = handData(r, n); if (!D || !G.gq) return null; yield; subLists(D);
+  const ax = D.ax, sdf = propSDF(m), kH = D.kH; yield;
   gripBasis(n, ax.palm, ax.along, ax.width); mirror(n, G.gp, G.gq, _mp, _mq); _gm.makeBasis(_gx, _gy, _gz);
   const Q0 = new THREE.Quaternion().setFromRotationMatrix(_gm).multiply(_mq), GX = _gx.clone(), Q = new THREE.Quaternion(), _e4 = new THREE.Matrix4();
   let Rr = null, at = null;      // (world -> prop: the rotation's transpose, row by row; and where the prop's held point is)
