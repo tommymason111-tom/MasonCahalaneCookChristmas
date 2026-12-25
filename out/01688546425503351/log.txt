@@ -1,0 +1,16 @@
+pl_nb_4 65s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_nb_4 65s RESULT v1 sandybay 0 Mbps menu 1500: title 352 pressed 6411 ready 11676 (5265 after) in 14554 (8143 after) all 14766 | MB down by ready 62.9 by in 62.9 files 282 total 236.7 | busy 3731 worst 1098 after ready worst 88
+pl_nb_4 65s  marks menu-done 6400 | models-in 6403 | level 6919 | atlas 8637 | spawns 8873 | photos 8928 | warmup 9126 | warm-tex 9862 | warm-refl 10528 | warm-geo 10528 | warm-frame 11371 | ready 11547 | family 11644 | in-lisa 11645 | in-joan 12151 | in-tommy 12532 | in-karen 12869 | in-paul 13165 | in-michael 13506 | in-sophie 13873 | in-jimmy 14192 | photos-late 14548
+pl_nb_4 65s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_nb_4 65s  long 6854+252 7389+1098 8637+175 8937+282 9292+365 9902+325 10514+254
+pl_nb_4 65s  gpu {"shaders":154,"texs":283,"geos":432,"heap":321,"peak":[977,"xm:all-in"],"now":966,"parts":{"bmp":48,"cv":73,"tex":713,"rb":52,"buf":91}}
+pl_nb_4 65s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 8: 12.4; family 18: 12.0; js 210: 2.4; surfaces 2: 1.7; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_nb_4 81s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_nb_4 81s RESULT v2 sandybay 0 Mbps menu 1500: title 387 pressed 6419 ready 10517 (4098 after) in 12695 (6276 after) all 12911 | MB down by ready 0.0 by in 0.0 files 3 total 1.9 | busy 2722 worst 1128 after ready worst 63
+pl_nb_4 81s  marks menu-done 6408 | models-in 6411 | level 6862 | atlas 8756 | spawns 9009 | photos 9064 | warmup 9278 | warm-tex 9491 | warm-refl 9738 | warm-geo 9738 | warm-frame 10318 | ready 10422 | family 10480 | in-lisa 10483 | in-joan 10868 | in-tommy 11195 | in-karen 11448 | in-paul 11701 | in-michael 11961 | in-sophie 12178 | in-jimmy 12417 | photos-late 12662
+pl_nb_4 81s  while choosing: busy 55 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_nb_4 81s  long 6822+258 7475+1128 8756+181 9099+285 9840+261
+pl_nb_4 81s  gpu {"shaders":101,"texs":207,"geos":326,"heap":290,"peak":[493,"xm:all-in"],"now":473,"parts":{"bmp":48,"cv":100,"tex":221,"rb":52,"buf":72}}
+pl_nb_4 81s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_nb_4 82s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
