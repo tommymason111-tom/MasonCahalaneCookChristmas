@@ -20,3 +20,14 @@ Po4r1b 51s    choosing: 150 pictures, gap middle 20 1in20 61 worst 243, over 50:
 Po4r1b 51s    lights: 509 pictures, gap middle 21 1in20 54 worst 144, over 50: 35 over 100: 4; own middle 1.3
 Po4r1b 51s    house: 71 pictures, gap middle 39 1in20 65 worst 104, over 50: 14 over 100: 1; own middle 20.5
 Po4r1b 51s    own in the house, each half second: 23.5 18.4 19.1 23.1 20.5 21.1
+Po4r1b 74s NEW karen:tewkes:hangry: button at 2 s, title 0 ms, last card at 3645; IN 12748 ms after the last card, 8 there
+Po4r1b 74s    TITLE: 4 ms, fair 3 (ran 3, stood in line 1; graphics ran 1, in line 3)
+Po4r1b 74s    CARDS: 3666 ms, fair 2574 (ran 1642, stood in line 1092; graphics ran 2314, in line 1695)
+Po4r1b 74s    AFTER THE LAST: 12735 ms, fair 9574 (ran 5810, stood in line 3161; graphics ran 8398, in line 6523)
+Po4r1b 74s    FIRST SECONDS: 3152 ms, fair 2164 (ran 1347, stood in line 988; graphics ran 927, in line 1088)
+Po4r1b 74s    147 shaders; early 68; rehearsed 102.8 40 30 19.1 22.3 17.1 15.5 15.8 11.9 12.8 18 14 20 14.5 30 18.8 22.1 19.4 15.8 13.7 13.4 13.5 18.2 45.7 21.1 17.6
+Po4r1b 74s    marks: menu-done -2356, models-in -2350, hall -2180, hall-made -2054, hall-hands -708, level -574, hall-up -107, vr-click 4, vr-session 5, hall-all 113, go 3325, level 3427, atlas 5898, spawns 6021, photos 6203, light 7468, warmup 7468, family-ahead 7469, details 7483, warm-tex 12707, warm-refl 14208, warm-geo 14266, warm-frame 14703, made 14727, waiting 14727, chosen 14727, family 14728, in-joan 14728, in-lisa 14731, in-tommy 14737, in-charli 14745, in-paul 14746, in-michael 14746, in-sophie 14747, in-jimmy 14748, photos-late 14748, all-in 14751, ready 14751, ready 14757, left-done 14772, walls 14861, sent 15068, nearly 16249, rehearsed 16249, vr-frame 16251
+Po4r1b 74s    choosing: 160 pictures, gap middle 20 1in20 52 worst 124, over 50: 10 over 100: 2; own middle 1.7
+Po4r1b 74s    lights: 478 pictures, gap middle 21 1in20 61 worst 121, over 50: 42 over 100: 3; own middle 1.2
+Po4r1b 74s    house: 66 pictures, gap middle 43 1in20 77 worst 84, over 50: 20 over 100: 0; own middle 24.1
+Po4r1b 74s    own in the house, each half second: 28.3 22.4 23.5 22.6 37.1 23.6
