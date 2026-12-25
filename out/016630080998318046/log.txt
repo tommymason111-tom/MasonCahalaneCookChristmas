@@ -1,0 +1,11 @@
+pl_b4_s_0_go 33s RESULT v1 sandybay 0 Mbps go: ready 9405 in 12773 all 13021 | MB down by ready 57.9 by in 57.9 files 266 total 192.7 | busy 6072 worst 1737 after ready worst 158
+pl_b4_s_0_go 33s  marks menu-done 1484 | models-in 1502 | level 2393 | atlas 5088 | spawns 5422 | photos 5506 | warmup 5867 | warm-tex 6971 | warm-refl 8011 | warm-geo 8011 | warm-frame 9046 | ready 9214 | family 9337 | in-lisa 9338 | in-joan 10090 | in-tommy 10639 | in-karen 11000 | in-paul 11331 | in-michael 11674 | in-sophie 12152 | in-jimmy 12472 | photos-late 12765
+pl_b4_s_0_go 33s  long 2274+376 3166+1737 5088+233 5532+452 6145+656 7012+573 8000+318 8318+228 14645+158
+pl_b4_s_0_go 33s  gpu {"shaders":153,"texs":284,"geos":435,"heap":368,"peak":0,"now":0}
+pl_b4_s_0_go 33s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 6: 11.2; family 16: 10.7; js 210: 2.4; surfaces 2: 1.7; teddy 2: 1.2; hands 2: 0.9; photos 3: 0.3; faces 1: 0.1; other 2: 0.0; voices 1: 0.0
+pl_b4_s_0_go 44s RESULT v2 sandybay 0 Mbps go: ready 5616 in 7705 all 7904 | MB down by ready 0.0 by in 0.0 files 2 total 1.3 | busy 3555 worst 1325 after ready worst 106
+pl_b4_s_0_go 44s  marks menu-done 630 | models-in 632 | level 1368 | atlas 3514 | spawns 3852 | photos 3946 | warmup 4230 | warm-tex 4569 | warm-refl 4841 | warm-geo 4841 | warm-frame 5415 | ready 5501 | family 5589 | in-lisa 5590 | in-joan 5969 | in-tommy 6368 | in-karen 6556 | in-paul 6776 | in-michael 6990 | in-sophie 7248 | in-jimmy 7467 | photos-late 7680
+pl_b4_s_0_go 44s  long 1336+241 2019+1325 3514+255 3967+354 4967+313
+pl_b4_s_0_go 44s  gpu {"shaders":100,"texs":202,"geos":306,"heap":282,"peak":0,"now":0}
+pl_b4_s_0_go 44s  asked for before ready: other 1: 0.0; voices 1: 0.0
+pl_b4_s_0_go 45s PROBLEMS 1 warning sharper: strips could not be checked
