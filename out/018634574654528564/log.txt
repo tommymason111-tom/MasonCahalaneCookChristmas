@@ -1,0 +1,21 @@
+hop_tewkes_quest 16s HOP parked T3 72Hz: runs 27, 3.5 min, 0.76 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.037 at -19.63,21.39,-0.67,8.19 | yaw 0.8 up 0.000 | deepest 0  null (its own measure 0.020 at 3.6,2.48,-3.13) | held 27 times, longest to get out 0.47 s at 3.6,2.463,-3.128, over 2 s 0 (straight back: longest 0.97, no good 0), lifted out 1 | scraping at 11.07 m/s | knocks 201 fell 60 | most probes 81, mean ms 0.181, over 1 ms 280, over 3 162
+hop_tewkes_quest 17s HOP kerb T3 72Hz: runs 15, 1.7 min, 0.55 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.031 at -6.06,8.1,-1.75,0.4 | yaw 0.4 up 0.000 | deepest 0  null (its own measure 0.020 at 16.52,7.33,1.6) | held 15 times, longest to get out 0.46 s at 16.496,7.036,1.482, over 2 s 0 (straight back: longest 0.65, no good 0), lifted out 0 | scraping at 12.55 m/s | knocks 56 fell 7 | most probes 18, mean ms 0.088, over 1 ms 50, over 3 27
+hop_tewkes_quest 28s HOP about T3 72Hz: runs 30, 14.3 min, 4.63 km | over 5 cm 3, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.062 at -75.32,21.34,0.4,20.53 | yaw 1.0 up 0.000 | deepest 0.026 house -11.94,6.83,1.97 (its own measure 0.020 at 5.01,5.31,-2.3) | held 40 times, longest to get out 1.33 s at 5.304,6.809,1.459, over 2 s 0 (straight back: longest 0.47, no good 2), lifted out 11 | scraping at NaN m/s | knocks 869 fell 166 | most probes 81, mean ms 0.123, over 1 ms 457, over 3 281
+hop_tewkes_quest 28s 
+END tewkes 3
+trap LIFT from 87.960,3.592,1.701,8.220 stick 0.0 -1
+trap LIFT from -87.802,20.372,-1.387,40.200 stick 0.0 1
+trap LIFT from 87.604,21.114,1.098,35.675 stick 0.2 1
+trap LIFT from 87.820,23.736,1.145,15.668 stick 0.3 1
+trap LIFT from 87.642,5.583,1.527,36.117 stick 0.8 1
+trap LIFT from -87.556,9.519,-1.277,40.200 stick -0.9 1
+trap LIFT from -87.920,21.447,-1.673,18.883 stick 0.0 1
+trap LIFT from -87.706,7.239,-1.228,26.950 stick -0.9 1
+trap LIFT from 87.720,15.339,2.011,28.996 stick -0.8 1
+trap LIFT from 87.893,4.056,2.110,27.317 stick 0.7 1
+trap LIFT from 87.963,23.255,1.364,11.499 stick -0.7 1
+trap LIFT from 4.898,6.877,1.399,-0.026 stick -1.0 -1
+tr 0.059 D -0.382 0.088 k0 -0.381 -0.259 k1 -0.341 -0.086 v 33.2 24.1 k 0.0 0.0 -4.6 7.3 w 0.0 2.7 give 0.026
+tr 0.062 D 0.164 -0.042 k0 0.111 0.263 k1 0.078 -0.043 v 20.5 -0.8 k 0.0 0.0 5.9 -2.4 w 0.0 -1.9 give 0.021
+tr 0.059 D 0.078 0.240 k0 -0.320 0.252 k1 -0.007 0.179 v 29.3 8.5 k 0.0 0.0 6.2 7.7 w 0.0 0.6 give 0.027
+hop_tewkes_quest 28s PROBLEMS 1 warning sharper: strips could not be checked
