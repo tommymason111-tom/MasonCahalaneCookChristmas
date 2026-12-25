@@ -1,0 +1,6 @@
+gl_ow_s 26s seen true, ticks 597, slowest while it all came in 16.30 ms
+gl_ow_s 30s kitchen still: patches 0.040 ms of a 3.71 ms step (slowest 0.20); walking: patches 0.035 ms of a 3.28 ms step (slowest 0.40); 52 things, 0 on the move, 44 with a patch
+gl_ow_s 32s table still: patches 0.028 ms of a 2.15 ms step (slowest 1.60); walking: patches 0.023 ms of a 2.23 ms step (slowest 0.20); 48 things, 0 on the move, 46 with a patch
+gl_ow_s 34s lounge still: patches 0.032 ms of a 2.29 ms step (slowest 0.40); walking: patches 0.023 ms of a 1.80 ms step (slowest 0.20); 38 things, 0 on the move, 36 with a patch
+gl_ow_s 37s front still: patches 0.027 ms of a 2.35 ms step (slowest 0.20); walking: patches 0.025 ms of a 2.07 ms step (slowest 0.20); 7 things, 0 on the move, 7 with a patch
+gl_ow_s 37s PROBLEMS 1 warning sharper: strips could not be checked
