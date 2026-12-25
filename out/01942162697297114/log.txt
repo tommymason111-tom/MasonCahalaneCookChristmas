@@ -1,0 +1,30 @@
+flight2 19s karen:sandybay:hangry: button at 2 s, title 1500 ms, last card at 9550; IN 2511 ms after the last card, 8 there
+flight2 19s    TITLE: 1503 ms, fair 1485 (ran 1059, stood in line 18; graphics ran 1455, in line 64)
+flight2 19s    CARDS: 9531 ms, fair 9030 (ran 4282, stood in line 501; graphics ran 12461, in line 2699)
+flight2 19s    AFTER THE LAST: 2514 ms, fair 2404 (ran 1359, stood in line 110; graphics ran 2005, in line 340)
+flight2 19s    FIRST SECONDS: 3094 ms, fair 3060 (ran 1752, stood in line 34; graphics ran 2048, in line 205)
+flight2 19s    marks: menu-done -3052, models-in -3048, hall -2936, hall-made -2821, hall-hands -1955, hall-up -1529, level -1399, vr-click 4, vr-session 6, hall-all 40, atlas 1859, spawns 1963, photos 2020, light 2846, warmup 2846, family-ahead 2850, details 2859, warm-tex 6956, warm-refl 8518, warm-geo 8519, go 9231, warm-frame 9620, made 9637, waiting 9637, chosen 9637, family 9639, in-joan 9639, in-lisa 9644, in-tommy 9650, in-charli 9906, in-paul 9907, in-michael 9908, in-sophie 9909, in-jimmy 9912, photos-late 9913, all-in 9939, ready 9940, ready 9946, left-done 10153, walls 10470, sent 10717, nearly 11912, rehearsed 11912, vr-frame 11914
+flight2 19s    choosing: 491 pictures, gap middle 17 1in20 45 worst 122, over 50: 13 over 100: 1; own middle 1.2
+flight2 19s    lights: 94 pictures, gap middle 22 1in20 68 worst 132, over 50: 7 over 100: 2; own middle 1.1
+flight2 19s    house: 107 pictures, gap middle 26 1in20 48 worst 69, over 50: 4 over 100: 0; own middle 12.2
+flight2 19s    own in the house, each half second: 16.2 12.3 12.9 12.1 12.4 10.1
+flight2 40s karen:tewkes:hangry: button at 2 s, title 1500 ms, last card at 9763; IN 4718 ms after the last card, 8 there
+flight2 40s    TITLE: 1503 ms, fair 1483 (ran 1157, stood in line 20; graphics ran 1536, in line 92)
+flight2 40s    CARDS: 9773 ms, fair 9405 (ran 5526, stood in line 368; graphics ran 7514, in line 987)
+flight2 40s    AFTER THE LAST: 4686 ms, fair 4448 (ran 2308, stood in line 238; graphics ran 6665, in line 1523)
+flight2 40s    FIRST SECONDS: 3101 ms, fair 3056 (ran 1771, stood in line 45; graphics ran 1831, in line 217)
+flight2 40s    marks: menu-done -3054, models-in -3049, hall -2942, hall-made -2810, hall-hands -1898, hall-up -1556, level -1413, vr-click 4, vr-session 6, hall-all 43, atlas 1893, spawns 2038, photos 2112, light 2872, warmup 2872, family-ahead 2877, details 2889, warm-tex 5514, warm-refl 6415, warm-geo 6415, warm-frame 6494, level 6907, atlas 8896, spawns 8970, photos 9009, light 9155, warmup 9155, family-ahead 9158, details 9159, go 9445, warm-tex 11366, warm-refl 12331, warm-geo 12331, warm-frame 12893, made 12908, waiting 12908, chosen 12908, family 12909, in-joan 12909, in-lisa 12913, in-tommy 12914, in-charli 12919, in-paul 12931, in-michael 12932, in-sophie 12932, in-jimmy 12934, photos-late 12935, all-in 12948, ready 12949, ready 12953, left-done 12985, walls 13053, sent 13281, nearly 14373, rehearsed 14374, vr-frame 14377
+flight2 40s    choosing: 522 pictures, gap middle 17 1in20 39 worst 98, over 50: 9 over 100: 0; own middle 1.2
+flight2 40s    lights: 202 pictures, gap middle 20 1in20 51 worst 94, over 50: 12 over 100: 0; own middle 1.0
+flight2 40s    house: 118 pictures, gap middle 24 1in20 40 worst 64, over 50: 2 over 100: 0; own middle 11.0
+flight2 40s    own in the house, each half second: 14.9 11.4 10.4 10.7 10.9 10.6
+flight2 41s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:42123/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:42123/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:42123/js/pace.js?v=
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:42123/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:42123/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:42123/js/pace.js?v=3
