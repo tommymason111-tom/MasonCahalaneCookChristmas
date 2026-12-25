@@ -17,20 +17,19 @@ import { sfx } from '../audio.js';
 import { step, onLeave } from '../pace.js';
 import { ouch } from './ouch.js';
 import { nearest } from './clout.js';
-import { swing } from './swing.js';
 import { handTo } from './handto.js';
 import { KEYS } from './hud.js';
 import { kindOf, withOf } from './kinds.js';
 import { Local } from './npc.js';
-import { STAND, WIND, AFTER, ENDS, FLEE, march, strut, huff, sleeves, stare, laugh, lift } from './brawl_poses.js';
+import { STAND, WIND, AFTER, ENDS, FLEE, march, tuck, strut, huff, sleeves, stare, laugh, lift } from './brawl_poses.js';
 import { Things } from './brawl_things.js';
 import { SAY, PEOPLE } from './brawl_say.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _d = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0), { sin, cos, hypot, atan2, abs, min, max } = Math;
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x), wrap = (a) => atan2(sin(a), cos(a)), rnd = (a, b) => a + Math.random() * (b - a), pick = (L) => L[Math.floor(Math.random() * L.length)], ease = (k) => k * k * (3 - 2 * k);
 // (REACH: how far off they stand. CLEAR: the nearest anything gets to your eyes. LAND: how many of theirs, or yours, it takes. WIND, SWING: how long the swing's coming, and how long it takes to get there)
-const REACH = 1.34, CLEAR = 0.62, LAND = 3, WINDS = 1.25, SWING = 0.2, MOST = 2, LONG = { landed: 1.5, blocked: 1.8, missed: 2, hit: 1.15, pushed: 1.2 }, OVER = { shake: 5, hanky: 3.4, storm: 2.2, puffed: 3.8 }, BAG = 0.3, PAPER = 0.3;
-const COL = { bad: '#ff5a36', good: '#7ee081', say: '#ffd400' }, WORDS = [['HANDS UP!', COL.say], ['BLOCK!', COL.say], ['HERE IT COMES!', COL.say], ['BONK!', COL.bad], ['BOINK!', COL.bad], ['DOINK!', COL.bad], ['BLOCKED!', COL.good], ['MISSED!', COL.good], ['DUCKED!', COL.good], ['SHOVE!', COL.good], ['WHOOPS!', COL.say], ['BEEP BEEP!', COL.say], ['OOF!', COL.good]];
+const REACH = 1.38, CLEAR = 0.7, LAND = 3, WINDS = 1.25, SWING = 0.2, MOST = 2, LONG = { landed: 1.5, blocked: 1.8, missed: 2, hit: 1.15, pushed: 1.2 }, OVER = { shake: 5, hanky: 3.4, storm: 2.2, puffed: 3.8 }, BAG = 0.36, PAPER = 0.32;
+const COL = { bad: '#ff5a36', good: '#7ee081', say: '#ffd400' }, WORDS = [['HANDS UP!', COL.say], ['BLOCK!', COL.say], ['HERE IT COMES!', COL.say], ['BONK!', COL.bad], ['BOINK!', COL.bad], ['DOINK!', COL.bad], ['BLOCKED!', COL.good], ['MISSED!', COL.good], ['DUCKED!', COL.good], ['SHOVE!', COL.good], ['WHOOPS!', COL.say], ['BEEP BEEP!', COL.say], ['OOF!', COL.good], ['FRIENDS!', COL.good]];
 
 let LIVE = null; onLeave(() => { if (LIVE) LIVE.dispose(); LIVE = null; });
 export function join(N) { if (LIVE) LIVE.dispose(); wire(Local.prototype); return LIVE = new Brawl(N); }
@@ -51,7 +50,7 @@ function wire(P) {
 
 class Brawl {
   constructor(N) {
-    this.N = N; this.L = []; this.t = 0; this.on = false; this.turn = null; this.tall = 0; this.guardT = 0; this.told = 0; this.lifted = null; this.two = null; this.any = 0; this.last = {}; this.T = new Things(N.g.scene);
+    this.N = N; this.L = []; this.t = 0; this.on = false; this.turn = null; this.tall = 0; this.guardT = 0; this.told = 0; this.lifted = null; this.two = null; this.any = 0; this.last = {}; this.H = new Map(); this.T = new Things(N.g.scene);
     const mind = N.mind; N.mind = function (c, dt, h, d) { if (!c.brawl) mind.call(this, c, dt, h, d); };      // (what they'd be thinking about otherwise)
     const up = N.update; N.update = (dt) => { this.update(dt); up.call(N, dt); };      // (just before they're all moved)
     this.ready().catch(e => console.warn('fighting back', e));
@@ -105,7 +104,7 @@ class Brawl {
   update(dt) {
     const N = this.N, g = N.g, P = g.player, h = P.head; this.t += dt; this.on = N.o.mode() === 'roam' && !(g.dream && g.dream.on);
     if (this.any > 0 || this.L.length) this.T.update(dt); this.any = max(0, this.any - dt); if (this.xr) { const y = P.camera.position.y; this.tall = y > this.tall ? y : this.tall + (y - this.tall) * min(1, dt * 0.06); }
-    if (!this.L.length) { if (this.shown) this.button(false); if (this.guardT > 0) this.guard(dt); return; } if (!this.on) { this.stop(); return; } this.any = 1.5; const car = N.o.car && N.o.car();
+    if (!this.L.length) { if (this.shown) this.button(false); if (this.guardT > 0) this.guard(dt); return; } if (!this.on) { this.stop(); return; } this.any = 1.5; if (this.xr) this.palms(dt, h); const car = N.o.car && N.o.car();
     for (let i = this.L.length - 1; i >= 0; i--) { const S = this.L[i], c = S.c; if (c.gone || c.brawl !== S || c.kept || c.leaving || c.fadeTo === 0 || !N.on.includes(c)) { this.drop(S); continue; }
       S.dt = dt; S.t += dt; S.T += dt; const p = c.rag.root, dx = p.x - h.x, dz = p.z - h.z, f = P.fwd; S.d = hypot(dx, dz) || 0.01; S.a = atan2(dx, dz); S.f = atan2(f.x, f.z); S.rel = wrap(S.a - S.f); S.e = clamp(S.e + (S.k === 'done' ? -dt / 0.35 : dt / 0.28), 0, 1);
       if (S.k === 'done') { if (S.e <= 0 || c.down) this.drop(S); continue; } if (c.rage) c.rage = null; if (c.fistT > 0) c.fistT = 0; if (c.fidgetK) c.fidgetK = null; c.fidgetAt = c.t + 4; if (c.w) c.w.hold = 1; c.dodging = N.t + 0.5; c.closeT = 0;
@@ -113,6 +112,9 @@ class Brawl {
       if (S.vx || S.vz) { if (c.rag.mode === 'anim' && !c.seated) { p.x += S.vx * dt; p.z += S.vz * dt; } const k = Math.exp(-dt * 4.2); S.vx *= k; S.vz *= k; if (abs(S.vx) + abs(S.vz) < 0.02) S.vx = S.vz = 0; } }
     if (!this.xr) this.flat(dt); else if (this.shown) this.button(false);
   }
+  // how each of your hands is going, from your head (so walking and turning don't count): only while there's somebody to push
+  pushing(q) { return this.H.get(q) || ZERO; }
+  palms(dt, h) { for (const q of this.N.g.player.hands) { let s = this.H.get(q); if (!s) this.H.set(q, s = { p: V(), v: V(), on: false }); _a.subVectors(q.pos, h); if (s.on && q.tracked && dt > 0) s.v.lerp(_b.subVectors(_a, s.p).multiplyScalar(1 / dt).clampLength(0, 6), min(1, dt * 22)); else s.v.set(0, 0, 0); s.on = q.tracked; s.p.copy(_a); } }
   face(S, x, z) { S.c.faceYaw = atan2(x - S.c.rag.root.x, z - S.c.rag.root.z); }
   eye(S, h) { S.c.lookAt = h; S.c.lookUntil = S.c.t + 0.3; }
   stand(c) { if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; c.afterWalk = null; } }
@@ -151,8 +153,8 @@ class Brawl {
       case 'leave': { c.lookUntil = 0; const g = S.to; if ((S.nx -= dt) <= 0) { S.nx = 0.3; if (hypot(g.x - p.x, g.z - p.z) < 0.4 || S.t > 5.5 || this.moving(S) > 2) return this.finish(S); this.go(c, g.x, g.z, S.end === 'strut' ? 0.95 : S.end === 'huff' ? 1.7 : 1.05); } } break;
     }
   }
-  // on their toes: kept in front of you, a bit at a time, on their own feet; and if you come at them, back they go
-  shuffle(S, h, dt, sp) { const p = S.c.rag.root, q = this.spot(S, h, _c), dx = q.x - p.x, dz = q.z - p.z, l = hypot(dx, dz), near = S.d < REACH - 0.18, v = near ? 2.3 : l > 0.1 ? min(sp, l * 2.4) : 0; if (!v) return; const x = near ? sin(S.a) : dx / l, z = near ? cos(S.a) : dz / l; p.x += x * v * dt; p.z += z * v * dt; }
+  // on their toes: kept in front of you, a bit at a time, on their own feet. Step in and they'll stand there and be hit, or pushed; right up against them, and back they go
+  shuffle(S, h, dt, sp) { const p = S.c.rag.root, q = this.spot(S, h, _c), dx = q.x - p.x, dz = q.z - p.z, l = hypot(dx, dz), near = S.d < 1, v = near ? 2.3 : l > 0.1 && (S.d > REACH - 0.04 || l > 0.55) ? min(sp, l * 2.4) : 0; if (!v) return; const x = near ? sin(S.a) : dx / l, z = near ? cos(S.a) : dz / l; p.x += x * v * dt; p.z += z * v * dt; }
   // where it's going to land: in front of you at chest height, short of your face; and with something in their hand, that much shorter again
   aim(S, h) { const far = S.mv === 'handbag' ? BAG : S.mv === 'paper' ? PAPER : 0, k = S.c.rag.height / 1.68; S.to.set(h.x + sin(S.a) * (CLEAR + 0.03), h.y - 0.3 * k, h.z + cos(S.a) * (CLEAR + 0.03)); const R = S.R, Q = S.Q, dx = -sin(S.a), dz = -cos(S.a);
     R.at.set(S.to.x - dx * far, S.to.y + (far ? 0.12 : 0), S.to.z - dz * far); R.along.set(dx, -0.12, dz); R.thumb.set(0, 1, 0); R.on = 'knuckles'; if (S.mv === 'paper') { R.along.set(dx * 0.35 + dz * 0.8, -0.3, dz * 0.35 - dx * 0.8); R.thumb.set(dx, 0.12, dz); } R.pole.set(dz * 0.7, -0.7, -dx * 0.7); R.near = Q.near = false;
@@ -178,7 +180,7 @@ class Brawl {
   knock(dx, dz) { const N = this.N, P = N.g.player, away = (it) => { it.vel.set(dz * rnd(-1.4, 1.4) - dx * 0.4, rnd(2, 2.7), -dx * rnd(-1.4, 1.4) - dz * 0.4); it.thrownByPlayer = false; it.resting = false; it.spin && it.spin.set(rnd(-8, 8), rnd(-8, 8), rnd(-8, 8)); sfx('popout', it.pos, 0.6); };
     if (!this.xr) { const it = P.flatHolder && P.flatHolder.held; if (it && it.vel && !it.stick) { P.flatDrop(); away(it); } return; } let b = null; for (const h of P.hands) { const it = h.held; if (it && it.vel && it.def && !it.def.gun && !it.stick && !h.extra && (!b || h.pos.y > b.pos.y)) b = h; } if (b) { const it = b.held; P.release(b, true); if (!b.held) away(it); } }
   // a hand (or two) on them and pushing: back they go
-  shoved(S) { const P = this.N.g.player, c = S.c, dx = sin(S.a), dz = cos(S.a); if (this.t - (S.pushT || -9) < 1.1 || S.d > 1.25) return false; for (const q of P.hands) { if (!q.tracked || q.held || q.heldPart) continue; const v = swing(q, P.rig, this.N.g.G ? this.N.g.G.time : this.t).vel, k = v.x * dx + v.z * dz; if (k < 0.45 || k > 2.6 || nearest(c, q.pos).g > 0.07) continue;
+  shoved(S) { const P = this.N.g.player, c = S.c, dx = sin(S.a), dz = cos(S.a); if (this.t - (S.pushT || -9) < 1.1 || S.d > 1.25) return false; for (const q of P.hands) { if (!q.tracked || q.held || q.heldPart) continue; const v = this.pushing(q).v, k = v.x * dx + v.z * dz; if (k < 0.45 || k > 2.6 || nearest(c, q.pos).g > 0.12) continue;
       S.pushT = this.t; S.tired += 0.8; S.vx += dx * 4.6; S.vz += dz * 4.6; this.after(S, 'pushed'); this.word('SHOVE!', c, 0.2); sfx('tackle', c.pos, 0.5); sfx('skid', c.pos, 0.3); q.pulse && q.pulse(0.6, 100); this.N.later(0.3, () => !c.gone && !c.down && this.say(c, 'pushed')); return true; } return false; }
   // you've got one in
   struck(S, p, at, v, sp, was) {
@@ -188,7 +190,7 @@ class Brawl {
     if (S.K.strong >= 0.7 && sp < 2) { c.flinchDir = null; if (S.st === 'stance') this.say(c, 'still'); return r; }      // (that? that was nothing)
     S.got++; S.vx += v.x / sp * 1.7; S.vz += v.z / sp * 1.7; if (S.st === 'lift') this.down(S); this.after(S, 'hit'); this.T.burst(c.headPos(_a), sin(S.a), cos(S.a), 3); if (S.got < LAND) this.N.later(0.4, () => !c.gone && !c.down && this.say(c, 'hit')); return r;
   }
-  shook(S) { S.met = true; S.t = max(S.t, S.dur - 1.9); this.say(S.c, 'met'); sfx('clap', S.c.pos, 0.4); this.N.g.words.show('FRIENDS!', S.c.headPos(_a).add(_b.set(0, 0.36, 0)), COL.good, 0.2, 1.2); S.c.mem.sore = 0; }
+  shook(S) { S.met = true; S.t = max(S.t, S.dur - 1.9); this.say(S.c, 'met'); sfx('clap', S.c.pos, 0.4); this.N.g.words.show('FRIENDS!', S.c.rag.grip('lArmR', _a).add(_b.set(0, 0.16, 0)), COL.good, 0.14, 1.2); S.c.mem.sore = 0; }
   // THEY'VE HAD ENOUGH
   over(S) { const c = S.c; S.end = pick(['shake', 'hanky', 'puffed', 'storm'].filter(k => k !== this.last.end)); if (this.force) S.end = this.force; this.last.end = S.end; c.mem.beat = this.N.t; S.met = false; if (S.prop) this.T.put(S.prop); S.prop = S.end === 'hanky' ? this.T.take('hanky') : null; this.to(S, 'over', OVER[S.end]); this.say(c, S.end); sfx('fight_bell', c.pos, 0.3); }
   off(S, how) { const c = S.c, h = this.N.g.player.head, p = c.rag.root, s = c.home, hd = hypot(s.x - p.x, s.z - p.z), bk = c.w && c.w.out || s.x > 9e5 || hd < 1.5 || (s.x - h.x) * (p.x - h.x) + (s.z - h.z) * (p.z - h.z) < 0; if (S.prop) { this.T.put(S.prop); S.prop = null; } this.turn === S && (this.turn = null); S.end = how; const n = bk ? 5.5 : min(hd, 7); S.to.set(bk ? p.x + sin(S.a) * n : p.x + (s.x - p.x) / hd * n, 0, bk ? p.z + cos(S.a) * n : p.z + (s.z - p.z) / hd * n); S.nx = 0; S.stuck = 0; S.mt = this.t; this.to(S, 'leave'); c.faceYaw = null; }
@@ -205,7 +207,7 @@ class Brawl {
   // ---------------------------------------------------------------- RUN FOR IT
   bolt(S, open = '') { S.k = 'flee'; S.open = open; S.act = ''; S.ran++; this.rest(S); S.o = null; S.stuck = 0; this.to(S, 'jolt'); }
   flee(S, dt, h) {
-    const c = S.c, r = c.rag, p = r.root; if (S.st === 'act' && S.act === 'dead' && S.met) return this.dead(S, h);
+    const c = S.c, r = c.rag, p = r.root; if (S.st === 'act' && S.act === 'dead' && S.met) return this.dead(S, dt, h);
     if (c.down || r.mode !== 'anim') { S.st = 'down'; S.t = 0; return; } if (S.st === 'down') { if (S.trip === 1) { S.trip = 2; this.say(c, 'trip'); this.to(S, 'run'); } else this.to(S, 'jolt'); S.stuck = 0; S.mt = this.t; } if (S.T > 45) return this.finish(S);
     switch (S.st) {
       case 'jolt': this.stand(c); this.face(S, h.x, h.z); this.eye(S, h); if (!S.met) { S.met = true; c.jumpT = 0.4; ouch(c, 'wah'); } if (S.t < 0.5) break; S.met = false; this.say(c, S.open || 'run'); S.open = ''; this.to(S, 'run'); S.x = p.x; S.z = p.z; S.zt = 0; S.stuck = 0; S.mt = this.t; S.nx = 0; S.trips = S.trip ? 9 : Math.random() < 0.6 ? rnd(2.5, 5) : 99; if (this.force) S.trips = 3; break;
@@ -225,23 +227,25 @@ class Brawl {
   calm(S) { this.say(S.c, S.act === 'dead' ? 'alive' : 'calm'); S.o = null; this.to(S, 'calm'); }
   // (there yet? on their way, arms going, till they are)
   there(S, dt, x, z, near = 0.35) { const c = S.c, p = c.rag.root, d = hypot(x - p.x, z - p.z); if (d < near || S.stuck > 1 && d < 1.4) { this.stand(c); return true; } if (d > (S.met ? near + 0.7 : near) || !S.met) { if (this.moving(S) > 3) { S.act = 'dead'; S.t = 0; S.met = false; return false; } if ((S.nx -= dt) <= 0) { S.nx = 0.12; this.go(c, x, z, 2.2); } return false; } return true; }
-  hide(S, dt, h) { const c = S.c, o = S.o; if (o.gone || o.down || o.faded < 1) return this.calm(S); const q = o.pos, dx = q.x - h.x, dz = q.z - h.z, l = hypot(dx, dz) || 1; if (o.w) o.w.hold = max(o.w.hold, 0.5); if (!this.there(S, dt, q.x + dx / l * 0.56, q.z + dz / l * 0.56, 0.22)) return; this.face(S, h.x, h.z); this.eye(S, h); this.crouched(S, 'hide', o, h, 8); }
+  hide(S, dt, h) { const c = S.c, o = S.o; if (o.gone || o.down || o.faded < 1) return this.calm(S); const q = o.pos, dx = q.x - h.x, dz = q.z - h.z, l = hypot(dx, dz) || 1; if (o.w) o.w.hold = max(o.w.hold, 0.5); const k = S.zig * 0.17; if (!this.there(S, dt, q.x + dx / l * 0.52 + dz / l * k, q.z + dz / l * 0.52 - dx / l * k, 0.2)) return;      // (a bit to one side: you can see half of them)
+    this.face(S, h.x, h.z); this.eye(S, h); this.crouched(S, 'hide', o, h, 8); }
   bush(S, dt, h) { const dx = S.x - h.x, dz = S.z - h.z, l = hypot(dx, dz) || 1; if (!this.there(S, dt, S.x + dx / l * 1.75, S.z + dz / l * 1.75, 0.4)) return; this.face(S, h.x, h.z); this.eye(S, h); this.crouched(S, 'bush', null, h, 8); }
   crouched(S, k, o, h, n) { if (!S.met) { S.met = true; S.t = 0; this.say(S.c, k, o ? o.name : ''); if (o) this.N.look(o, S.c.pos, 3); } if (S.t > n) this.calm(S); else if (S.d < 1.9 && S.t > 1 && S.ran < 2) this.bolt(S); }
-  beg(S, dt, h) { const c = S.c, o = S.o; if (o.gone || o.down || o.faded < 1) return this.calm(S); const q = o.pos, p = c.rag.root, dx = p.x - q.x, dz = p.z - q.z, l = hypot(dx, dz) || 1; if (o.w) o.w.hold = max(o.w.hold, 0.5); if (!this.there(S, dt, q.x + dx / l * 0.78, q.z + dz / l * 0.78, 0.25)) return; this.face(S, q.x, q.z); c.lookAt = o.pos; c.lookUntil = c.t + 0.3; if (!S.met) { S.met = true; S.t = 0; this.say(c, 'beg', o.name); this.N.look(o, c.pos, 6); this.N.later(2.4, () => { if (!o.gone && !o.down && !o.brawl && o.speakT <= 0) o.speak('oi', 4, c.name); }); } if (S.t > 6) this.calm(S); else if (S.d < 1.7 && S.t > 1 && S.ran < 2) this.bolt(S); }
+  beg(S, dt, h) { const c = S.c, o = S.o; if (o.gone || o.down || o.faded < 1) return this.calm(S); const q = o.pos, p = c.rag.root, ux = q.z - h.z, uz = h.x - q.x, l = (hypot(ux, uz) || 1) * ((p.x - q.x) * ux + (p.z - q.z) * uz < 0 ? -1 : 1), dx = ux + (q.x - h.x) * 0.3, dz = uz + (q.z - h.z) * 0.3;      // (at their side, so you can see it all)
+    if (o.w) o.w.hold = max(o.w.hold, 0.5); if (!this.there(S, dt, q.x + dx / l * 0.78, q.z + dz / l * 0.78, 0.25)) return; this.face(S, q.x, q.z); c.lookAt = o.pos; c.lookUntil = c.t + 0.3; if (!S.met) { S.met = true; S.t = 0; this.say(c, 'beg', o.name); this.N.look(o, c.pos, 6); this.N.later(2.4, () => { if (!o.gone && !o.down && !o.brawl && o.speakT <= 0) o.speak('oi', 4, c.name); }); } if (S.t > 6) this.calm(S); else if (S.d < 1.7 && S.t > 1 && S.ran < 2) this.bolt(S); }
   // into the nearest car and away (it's not their car, and it doesn't go anywhere; but they do)
   car(S, dt, h) { const c = S.c, p = c.rag.root, dx = p.x - S.x, dz = p.z - S.z, l = hypot(dx, dz) || 1; if (!this.there(S, dt, S.x + dx / l * 1.25, S.z + dz / l * 1.25, 0.5)) return; this.face(S, S.x, S.z); if (!S.met) { S.met = true; S.t = 0; this.say(c, 'car'); sfx('land', c.pos, 0.5); c.jumpT = 0.5; } if (S.t < 0.9) return; const y = (c.rag.rootFloor() || 0) + 1.7; this.N.g.words.show('BEEP BEEP!', _a.set(S.x, y, S.z), COL.say, 0.26, 1.6); sfx('ph_honk', _a, 0.6); c.leaving = true; c.fadeTo = 0; this.drop(S); }
   // the back of a hand to the forehead, and over. One eye open, when they think you're not looking
-  dead(S, h) {
+  dead(S, dt, h) {
     const c = S.c, r = c.rag; if (!S.met) { this.stand(c); this.face(S, h.x, h.z); if (S.t < 0.05) this.say(c, 'dead'); if (S.t < 1.3) return; S.met = true; S.t = 0; c.knockOut('hit'); c.pendingLine = null; const a = r.yaw + Math.PI; r.shove(sin(a) * 1.1, 0.5, cos(a) * 1.1); S.back = 0; return; }
     if (c.state === 'recover' || c.state === 'idle') { this.lids(c, 0, false); if (c.state === 'idle') { if (S.poke && S.ran < 2) { this.say(c, 'alive'); this.bolt(S, 'alive'); } else this.calm(S); } return; } if (c.state !== 'ko') { this.lids(c, 0, false); S.act = ''; S.st = 'down'; return; }
     const n = S.poke ? 0.4 : 8.5; if (S.t < n) c.stateT = min(c.stateT, 1); else if (c.stateT < 2) c.stateT = 2; if (S.poke && S.t < 8) { S.t = 8.6; ouch(c, 'ow'); } const look = S.t > 2 && S.t % 2.6 > 1.2 && !(S.d < 1.6 && abs(S.rel) < 0.25); this.lids(c, 1, look); if (look && !S.back && S.d < 6) { S.back = 1; this.say(c, 'peep'); } }
   // (shut: how far. one: but not that one)
-  lids(c, shut, one) { const r = c.rag, l = r.rig && r.rig.lids, P = r.paint; if (!l) return; l.set(shut); const A = P && P.uEyeA1; if (!A) return; const w = A.value; if (one) { if (w.z > 0) { r._eyeW = w.z; w.z = -w.z; } } else if (w.z < 0) w.z = -w.z; }
+  lids(c, shut, one) { const r = c.rag, l = r.rig && r.rig.lids, P = r.paint; if (!l) return; l.set(shut); const A = P && P.uEyeA1; if (!A) return; const w = A.value; if (one) { if (w.z > 0.001) { r.eyeWas = w.z; w.z = 1e-4; } } else if (w.z < 0.001 && r.eyeWas) w.z = r.eyeWas; }      // (that eye's lid no wider than nothing)
 
   // ---------------------------------------------------------------- HOW THEY'RE STOOD (called with the rest of how they're standing: npc.js personalityPose, walkPose)
   pose(S, t) { const c = S.c, r = c.rag, e = ease(S.e), u = clamp(S.t / S.dur, 0, 1); if (c.down || r.mode === 'ragdoll' || e <= 0) return;
-    if (S.k === 'fight') switch (S.st) { case 'roused': return sleeves(S, r, u, t, e); case 'come': case 'stance': return STAND[S.how](S, r, t, e); case 'wind': case 'swing': return WIND[S.mv](S, r, S.st === 'wind' ? u : 1, t, e); case 'after': return AFTER[S.af || 'hit'](S, r, u, t, e); case 'over': return ENDS[S.end](S, r, u, t, e); case 'win': return ENDS.dust(S, r, u, t, e); case 'lift': return lift(S, r, u, t, e); case 'leave': return S.end === 'strut' ? strut(S, r, t, e) : undefined; }
+    if (S.k === 'fight') switch (S.st) { case 'roused': return sleeves(S, r, u, t, e); case 'come': case 'stance': STAND[S.how](S, r, t, e); return tuck(S, r, e, true); case 'wind': case 'swing': WIND[S.mv](S, r, S.st === 'wind' ? u : 1, t, e); return tuck(S, r, e, false); case 'after': return AFTER[S.af || 'hit'](S, r, u, t, e); case 'over': return ENDS[S.end](S, r, u, t, e); case 'win': return ENDS.dust(S, r, u, t, e); case 'lift': return lift(S, r, u, t, e); case 'leave': return S.end === 'strut' ? strut(S, r, t, e) : undefined; }
     else if (S.k === 'stare') stare(S, r, u, t, e); else if (S.k === 'laugh') laugh(S, r, u, t, e); else if (S.k === 'flee') { if (S.st === 'act') { if (S.act === 'dead') FLEE.swoon(S, r, clamp(S.t / 1.3, 0, 1), t, e); else if (S.met && FLEE[S.act === 'bush' ? 'hide' : S.act]) FLEE[S.act === 'bush' ? 'hide' : S.act](S, r, u, t, e); else FLEE.run(S, r, u, t, e); } else if (S.st === 'calm') ENDS.puffed(S, r, clamp(S.t / 2.4, 0, 1), t, e); else if (S.st === 'run') FLEE.run(S, r, u, t, e); }
     else if (S.k === 'done') c.crouchK = (c.crouchK || 0) * e; }
   walking(S) { const c = S.c, r = c.rag, t = c.t, e = ease(S.e); if (c.down) return; if (S.k === 'fight') { if (S.st === 'come' || S.st === 'wrong') march(S, r, t, e); else if (S.st === 'leave') { c.crouchK = 0; if (S.end === 'strut') strut(S, r, t, e); else if (S.end === 'huff') huff(S, r, t, e); } } else if (S.k === 'flee') { c.crouchK = 0; FLEE.run(S, r, 0, t, e); } }
@@ -250,7 +254,7 @@ class Brawl {
     const c = S.c, r = c.rag, m = S.prop, d = S.pd, dt = S.dt || 0.016, y = r.yaw, on = !c.down && c.faded === 1; m.visible = on; if (!on) return; r.grip('lArmR', _a); const want = _b, st = S.st, ang = (S.t / S.dur) ** 2 * Math.PI * 6;
     if (m.name === 'paper') { const ax = r.handAxes && r.handAxes.lArmR, hp = r.handPose && r.handPose.lArmR; if (ax) { r.partQuat('lArmR', _q); if (hp) _q.multiply(hp.q); want.copy(ax.width).applyQuaternion(_q); d.lerp(want, 1).normalize(); } _c.set(sin(y), 0, cos(y)); basis(m, _a, d, _c); return; }
     // (a bag's got some weight to it: it hangs, it's flung round, and it gets there after the hand does)
-    if (st === 'wind') want.set(cos(ang), 0.12, sin(ang)); else if (st === 'swing' || st === 'after' && S.t < 0.16) want.subVectors(S.to, _a).normalize(); else { S.pv.lerp(_d.subVectors(_a, m.position).multiplyScalar(dt > 0 ? 1 / dt : 0).clampLength(0, 3), 0.2); want.set(0, -1, 0).addScaledVector(S.pv, m.name === 'hanky' ? -0.55 : -0.32).normalize(); }
+    if (st === 'wind') want.set(cos(ang), 0.12, sin(ang)); else if (st === 'swing' || st === 'after' && S.t < 0.16) want.subVectors(S.to, _a).normalize(); else { S.pv.lerp(_d.subVectors(_a, m.position).multiplyScalar(dt > 0 ? 1 / dt : 0).clampLength(0, 3), 0.2); if (m.name === 'hanky') want.set(0, 0.8, 0).addScaledVector(S.pv, -0.6).normalize(); else want.set(0, -1, 0).addScaledVector(S.pv, -0.32).normalize(); }
     if (d.dot(want) < -0.95) d.x += 0.2; d.lerp(want, 1 - Math.exp(-dt * (st === 'swing' ? 40 : m.name === 'hanky' ? 14 : 20))).normalize(); _c.set(sin(y), 0, cos(y)); basis(m, _a, _d.copy(d).negate(), _c);
   }
 
@@ -265,7 +269,7 @@ class Brawl {
   guard(dt) { this.guardT -= dt; if (!this.L.some(S => S.st === 'wind' || S.st === 'swing')) this.guardT = min(this.guardT, 0.45); this.up(this.guardT > 0 && !this.xr); }
   up(on) { const P = this.N.g.player; if (!P || !P.flatMode && on) return; if (!on || P.flatHolder && P.flatHolder.held) { if (this.two && P.twoHands === this.two) { P.twoHands = null; P.extraPose = this.wasPose || null; } return; } const T = this.two || (this.two = { left: V(), right: V() }); if (P.twoHands && P.twoHands !== T) return; if (P.twoHands !== T) { P.twoHands = T; this.wasPose = P.extraPose; } const cam = P.camera, x = cam.aspect < 1 ? 0.095 : 0.15; cam.updateMatrixWorld(true); cam.localToWorld(T.left.set(-x, -0.075, -0.42)); cam.localToWorld(T.right.set(x, -0.075, -0.42)); }
 }
-const HOLD = [['chest', 0.24], ['pelvis', -0.14]], _x = V(), _y = V(), _z = V();
+const ZERO = { v: V() }, HOLD = [['chest', 0.24], ['pelvis', -0.14]], _x = V(), _y = V(), _z = V();
 // stood along y, its front as near as it'll go to facing f
 function basis(m, at, y, f) { _y.copy(y); _z.copy(f).addScaledVector(_y, -_y.dot(f)); if (_z.lengthSq() < 1e-4) _z.set(1, 0, 0).addScaledVector(_y, -_y.x); _z.normalize(); _x.crossVectors(_y, _z); _m.makeBasis(_x, _y, _z); m.quaternion.setFromRotationMatrix(_m); m.position.copy(at); }
 const CSS = `#btn-block { display: none; right: max(20px, env(safe-area-inset-right)); bottom: max(262px, calc(env(safe-area-inset-bottom) + 258px)); width: 124px; height: 124px; font-size: 19px; --bc: rgba(240,170,0,0.9); --glow: #ffd400; --key: 'B'; z-index: 3; } #btn-block.on { display: flex; } #btn-block::before { content: '✋'; font-size: 42px; }
