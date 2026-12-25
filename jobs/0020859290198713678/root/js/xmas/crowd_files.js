@@ -1,2 +1,0 @@
-// made by tools/crowd/bake.mjs: the crowd's moves (assets/folk/crowd/), and a fingerprint of each
-export default {"club_alder.bin":"6771e2b57a","club_basil.bin":"7a26ddc635","club_hazel.bin":"7c57158e1d","club_jasmine.bin":"6df02f5323","club_myrtle.bin":"7e3c009f63","club_rowan.bin":"061e798fab","core_alder.bin":"97d8865b6d","core_basil.bin":"abeb204aa4","core_hazel.bin":"fa18d28aa2","core_jasmine.bin":"e025f5ff5d","core_myrtle.bin":"0055d3d3d0","core_rowan.bin":"25c7bce2b3"};
