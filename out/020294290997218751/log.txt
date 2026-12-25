@@ -3,3 +3,6 @@ fvL_quest 77s console gave up on myrtle.lo.tex
 fvL_quest 77s console gave up on jimmy.hi.tex
 fvL_quest 114s 0 sandybay picture 23931 turned 30267 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":261,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":490,"textures":335}}
 fvL_quest 260s console gave up on both.hi.tex?v=eeff00a3d4
+fvL_quest 299s console the door: open without waiting any longer for getting ready
+fvL_quest 333s console gave up on myrtle.lo.tex
+fvL_quest 339s console gave up on sandybay.hi.tex?v=30c7dbad00
