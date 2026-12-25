@@ -1,0 +1,2 @@
+globalThis.self = globalThis.window = globalThis; const P = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'then' ? undefined : P()), apply: () => P() }); globalThis.document = P(); globalThis.addEventListener = () => {}; globalThis.localStorage = { getItem: () => null }; globalThis.matchMedia = () => ({ matches: false });
+const w = await import(process.argv[2] + '/js/xmas/hero/wardrobe.js'); console.log(w.drawnBy()); process.exit(0);

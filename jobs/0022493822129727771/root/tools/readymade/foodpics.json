@@ -1,0 +1,15 @@
+{
+ "what": "the pictures of the food",
+ "make": "node tools/foodpics.mjs",
+ "files": [
+  "assets/food"
+ ],
+ "from": [
+  "tools/foodpics.mjs",
+  "tools/foodpics.html",
+  "js/foods.js",
+  "js/xmas/xfood.js"
+ ],
+ "maybe": "Only if what a food looks like has changed.",
+ "since": "534f77cbf"
+}
