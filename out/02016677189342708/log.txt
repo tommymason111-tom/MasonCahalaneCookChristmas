@@ -1,0 +1,11 @@
+Pq2n1b 34s NEW karen:sandybay:hangry: button at 8 s, title 1500 ms, last card at 11184; IN 8693 ms after the last card, 8 there
+Pq2n1b 34s    TITLE: 1504 ms, fair 777 (ran 275, stood in line 727; graphics ran 1729, in line 4752)
+Pq2n1b 34s    CARDS: 11291 ms, fair 6576 (ran 3161, stood in line 4715; graphics ran 9961, in line 20343)
+Pq2n1b 34s    AFTER THE LAST: 8625 ms, fair 6369 (ran 3423, stood in line 2256; graphics ran 6253, in line 4506)
+Pq2n1b 34s    FIRST SECONDS: 3141 ms, fair 2410 (ran 1544, stood in line 731; graphics ran 1511, in line 1101)
+Pq2n1b 34s    156 shaders; early 73; rehearsed 118.9 59.7 31 33.6 26.6 26.4 28.4 19.9 19.7 20.3 16.1 17 16.5 16 38.9 18.8 20.9 21.8 25.5 19.6 16.8 31.1 29.3 56.5 31.9 43.8
+Pq2n1b 34s    marks: menu-done -9373, models-in -9365, hall -9214, hall-made -8601, begun -7567, files -6212, level -6029, hall-hands -3486, hall-up -1682, vr-click 28, vr-session 30, hall-all 82, atlas 7101, spawns 7226, photos 7572, light 10228, warmup 10228, family-ahead 10229, details 10229, go 10852, compiled 11278, linked 11326, warm-tex 11327, warm-refl 15588, warm-geo 15588, warm-frame 17227, made 17251, waiting 17251, chosen 17251, family 17253, in-joan 17254, in-lisa 17257, in-tommy 17258, in-charli 17674, in-paul 17675, in-michael 17677, in-sophie 17678, in-jimmy 17706, photos-late 17707, all-in 17788, ready 17789, ready 17794, left-done 17814, walls 17974, sent 18389, nearly 19728, rehearsed 19728, vr-frame 19734
+Pq2n1b 34s    choosing: 275 pictures, gap middle 35 1in20 92 worst 179, over 50: 67 over 100: 9; own middle 2.2
+Pq2n1b 34s    lights: 315 pictures, gap middle 23 1in20 59 worst 132, over 50: 22 over 100: 3; own middle 1.6
+Pq2n1b 34s    house: 83 pictures, gap middle 35 1in20 52 worst 61, over 50: 5 over 100: 0; own middle 18.6
+Pq2n1b 34s    own in the house, each half second: 22.1 18.8 15.0 19.5 16.8 19.2

@@ -1,0 +1,14 @@
+gl_z_sandybay 75s in {"bad":[],"programs":168,"tex":341,"geo":468,"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]}}
+gl_z_sandybay 97s v lounge_0 draws 250 triangles 1113886
+gl_z_sandybay 102s v lounge_1 draws 337 triangles 1123930
+gl_z_sandybay 104s v kitchen_0 draws 319 triangles 1271843
+gl_z_sandybay 106s v kitchen_1 draws 338 triangles 1076344
+gl_z_sandybay 108s v hall_0 draws 348 triangles 1290089
+gl_z_sandybay 110s v hall_1 draws 229 triangles 667587
+gl_z_sandybay 111s v corridor_0 draws 201 triangles 822020
+gl_z_sandybay 113s v corridor_1 draws 224 triangles 820461
+gl_z_sandybay 115s v bathroom_0 draws 263 triangles 1148441
+gl_z_sandybay 116s v bathroom_1 draws 216 triangles 632595
+gl_z_sandybay 118s v redBedroom_0 draws 365 triangles 1266368
+gl_z_sandybay 120s v redBedroom_1 draws 180 triangles 497839
+gl_z_sandybay 121s v ensuite_0 draws 359 triangles 1241461

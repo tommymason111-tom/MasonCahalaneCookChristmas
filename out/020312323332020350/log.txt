@@ -1,0 +1,16 @@
+Sout2 35s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":16706}
+Sout2 50s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+Sout2 90s 
+folk ["geoff stood 15.6,0.9,-37.3","wilf stood -23.3,0.9,1.9","olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 5.4,0.9,8.8","cyril sat 6.5,0.9,-5.9"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+Sout2 144s 
+people ["olive","marge","clive","cyril"]
+foods ["mincepie","beer","mincepie","beer"]
+loose ["a cushion","a cushion","the carriage clock","a little snowman"]
+chairs 6 bits 9
+trials 160 {"people":[640,0],"chairs":[64,0],"food":[122,0],"loose":[640,0]}
+Sout2 144s errors 0
+Sout2 144s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
