@@ -19,7 +19,7 @@ import { Towels } from './lido_things.js';
 const HX = 7.2, HZ = 12.32, DEEP = -1.3, EDGE = 0.045, clamp = MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), pick = (L) => L[Math.floor(Math.random() * L.length)], wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 const NAMES = ['pelvis', 'chest', 'head', 'uArmL', 'lArmL', 'uArmR', 'lArmR', 'uLegL', 'lLegL', 'uLegR', 'lLegR'], _o = { x: 0, z: 0 }, _p = { x: 0, z: 0 }, _h = new Vector3();
 // where each of them belongs, across the pool and along it, and which way they face (across, along). The way in and the four steps are at the near corner (-, -)
-const PLACE = { egg: [-7.62, -3.2, 1, 0.15], bomb: [1.4, -16.6, 0, 1], laps: [3.6, -9.6, 0, 1], val: [-4.7, 0.5, 0.6, 0.8], ken: [-2.7, 2.5, -0.6, -0.8], stuck: [-5.1, -9.5, -0.3, -1] }, STEPS = -5.6;
+const PLACE = { egg: [-7.62, -3.2, 1, 0.15], bomb: [1.4, -16.6, 0, 1], laps: [3.6, -9.6, 0, 1], lynn: [-4.7, 0.5, 0.6, 0.8], nige: [-2.7, 2.5, -0.6, -0.8], stuck: [-5.1, -9.5, -0.3, -1] }, STEPS = -5.6;
 const at = (P) => PLACE[P.dip === 'fight' ? P.id : P.dip];
 const way = (pool, a, b) => { pool.world(0, 0, _o); pool.world(a, b, _p); return Math.atan2(_p.x - _o.x, _p.z - _o.z); };
 export function lidoSpot(P, pool) { const q = at(P); pool.world(q[0], q[1], _p); const x = _p.x, z = _p.z; return { x, z, yaw: way(pool, q[2], q[3]), h: 0, first: 9 }; }
