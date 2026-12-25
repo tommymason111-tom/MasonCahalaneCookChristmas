@@ -34,8 +34,11 @@ export const MOUNT = {
 };
 
 const GRIP_TILT = 1.3;          // radians
+// the fist those fingers make, in the hand's own space as it's drawn (measured from its bones, tilt and all): the line down the middle of it, from the thumb's
+// side to the little finger's, and the way the knuckles face. (The right hand's: the left's is its mirror. hold.js puts things along it)
+export const FISTLINE = [-0.10497, -0.84778, 0.51986], KNUCKLES = [0.00001, -0.52275, -0.85248];
 const loader = new GLTFLoader();
-const _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _ax = new THREE.Vector3();
+const NOUGHT = new THREE.Vector3(), STILL = new THREE.Quaternion(), _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _ax = new THREE.Vector3();
 
 // The scanned hand stops in a ragged cut just past the wrist, and you look at your own hands from behind, straight into
 // it. So trim the hand to a clean ring and carry on with a short forearm, coloured from the skin at the ring, that fades
@@ -77,6 +80,8 @@ export class ControllerHand {
     this.root = new THREE.Group();
     this.root.visible = false;
     this.curl = { thumb: 0.2, index: 0.2, middle: 0.3, ring: 0.3, pinky: 0.3 };
+    this.opp = [0, 0]; this.oppTo = null; this.oppK = 0.35;
+    this.seat = new THREE.Group(); this.root.add(this.seat); this.seated = false; this.seatTo = null;      // (the whole hand turned to suit what's in it: palm up under a tray)
     this.ready = false;
   }
 
@@ -90,10 +95,11 @@ export class ControllerHand {
     this.rest = {};
     for (const [n, b] of Object.entries(this.bones)) this.rest[n] = { p: b.position.clone(), q: b.quaternion.clone() };
     this.model = model;
-    this.root.add(model);
+    this.seat.add(model);
     model.traverse(o => { if (o.isSkinnedMesh) this.arm = forearm(o, this.rest.wrist, this.rest['middle-finger-phalanx-proximal'].p); });
     if (this.arm) this.bones.wrist.add(this.arm);
     this.applyMount();
+    { const m = this.side === 'left' ? -1 : 1, w = this.bones.wrist.parent; this.root.updateMatrixWorld(true); _m.copy(w.matrixWorld).invert().multiply(this.root.matrixWorld); this.thumbA = new THREE.Vector3(...FISTLINE).setX(FISTLINE[0] * m).transformDirection(_m); this.thumbF = new THREE.Vector3(...KNUCKLES).transformDirection(_m); }
     this.ready = true;
     this.update();
   }
@@ -117,12 +123,20 @@ export class ControllerHand {
     this.model.matrix.copy(_m);
   }
 
+  // what this way of holding asks of the thumb and the hand itself (hold.js, grips.js). Asked afresh each picture: not asked, they go back to how they were
+  ask(pose) { this.oppTo = (pose && pose.opp) || null; this.seatTo = (pose && pose.seat && pose.seat[this.side]) || null; }
+
   // Simple forward kinematics: bend each finger at its knuckles.
   update() {
     if (!this.bones) return;
+    const T = this.seatTo; this.seatTo = null; if (T || this.seated) { const P = this.seat.position, R = this.seat.quaternion; if (T) { P.lerp(T.p, this.oppK); R.slerp(T.q, this.oppK); this.seated = true; } else { P.lerp(NOUGHT, this.oppK); R.slerp(STILL, this.oppK); if (P.lengthSq() < 1e-8 && Math.abs(R.w) > 0.99999) { P.set(0, 0, 0); R.identity(); this.seated = false; } } }
+    // the thumb, swung across to the far side of whatever's in the hand (oppTo: how far round the fist's line, and how far down towards the fingers, in
+    // radians: grips.js. Asked for afresh each picture, so it goes back by itself). Curling alone leaves it lying along the top of the fist
+    const O = this.oppTo, o = this.opp; for (let i = 0; i < 2; i++) o[i] += ((O ? O[i] : 0) - o[i]) * this.oppK; this.oppTo = null;
     for (const [finger, chain] of Object.entries(FINGERS)) {
       const c = THREE.MathUtils.clamp(this.curl[finger], 0, 1);
       const P = chain.map(n => this.rest[n].p.clone()), Q = chain.map(n => this.rest[n].q.clone());
+      if (finger === 'thumb' && (Math.abs(o[0]) > 0.001 || Math.abs(o[1]) > 0.001)) { const s = this.side === 'left' ? -1 : 1; _q.setFromAxisAngle(this.thumbA, o[0] * s).multiply(_q2.setFromAxisAngle(this.thumbF, o[1] * s)); for (let k = 1; k < 4; k++) P[k].sub(P[0]).applyQuaternion(_q).add(P[0]); for (let k = 0; k < 4; k++) Q[k].premultiply(_q); }
       for (const [j, full] of BENDS[finger]) {
         _ax.set(1, 0, 0).applyQuaternion(Q[j]);
         _q.setFromAxisAngle(_ax, -full * c);
@@ -139,7 +153,7 @@ export class ControllerHand {
     const b = gp.buttons, val = (i) => (b[i] ? b[i].value : 0), touch = (i) => !!(b[i] && (b[i].touched || b[i].pressed));
     const trig = val(0), grip = val(1);
     const k = 0.35;   // smoothing
-    if (holding && typeof holding === 'object') { for (const f in this.curl) this.curl[f] += ((holding[f] ?? 0.6) - this.curl[f]) * k; this.update(); return; }      // (a pose per grip: grips.js POSES)
+    if (holding && typeof holding === 'object') { this.ask(holding); for (const f in this.curl) this.curl[f] += ((holding[f] ?? 0.6) - this.curl[f]) * k; this.update(); return; }      // (a pose per grip: grips.js POSES)
     const tgt = {
       // holding: fingers close exactly round the item (holding = that curl), no further
       index: holding ? holding : 0.28 + 0.72 * trig,

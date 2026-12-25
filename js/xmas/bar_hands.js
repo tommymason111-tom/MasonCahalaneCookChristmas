@@ -137,11 +137,13 @@ export class Hands {
   h_glass(o) { const M = this.M, P = M.glassAt(o.v, o.hot); return [this.stand(o, P, o.hot ? 'hot' : 'mat', 'Stand it on the ' + (o.hot ? 'brown mat' : 'black mat'), 'Put it down and let go.', { R: 0.26, verb: 'Get ', where: o.hot ? 'by the coffee machine, at the front' : 'by the clean glasses, past the fruit board' })]; }
 
   // THE ICE: the lid, the scoop, into it, and over
+  // (it stays in the scoop while you lift it out, nose down as it is, and carry it across: it's only when you mean it, well over on its side or right down at the front, that it goes)
+  tipped(up, out, inIt) { if (inIt) this.fullT = this.t; return this.t - (this.fullT ?? -9) > 0.4 && (up < 0.36 || out.y < -0.66); }
   h_ice(o) {
     const M = this.M, P = this.kit.part('scoop'), G = M.vessel(o.into), max = Math.max(o.n, G.v.d.ice || 0), enough = Math.ceil(o.n * 0.6), L = this.lids.ice; let quiet = 0, wait = 0, dig = 0, over = 0; const I = P.o.userData.ice;
     return [this.job(o, P, (dt) => {
       const h = this.need(P, { lid: 'ice' }), n0 = G.v.cubes || 0; this.lend(G); if (!h) { return n0 >= enough && !this.moving(); } if (I) I.visible = false; this.frame(P); const b = this.pt(P, 0, 0.012, -0.055, _a), up = this.way(P, 0, 1, 0, _b).y, out = this.way(P, 0, 0, -1, _c); this.mouth(G, _d);
-      const inIt = b.x > TUB.x0 && b.x < TUB.x1 && b.z > TUB.z0 && b.z < TUB.z1 && b.y < TUB.y && L.t > 0.35, tip = !inIt && (up < 0.42 || out.y < -0.5);
+      const inIt = b.x > TUB.x0 && b.x < TUB.x1 && b.z > TUB.z0 && b.z < TUB.z1 && b.y < TUB.y && L.t > 0.35, tip = this.tipped(up, out, inIt) && !inIt;
       if (inIt) { if (this.nIn < 7 && (dig += dt) > 0.05) { dig = 0; this.nIn++; if (this.nIn % 3 === 1) this.sfx('ice_in', b, 0.35); h.pulse && h.pulse(0.35, 22); } } else if (tip && this.nIn > 0 && (wait -= dt) <= 0) { wait = 0.075; this.nIn--; this.pt(P, 0, 0.02, -0.08, _e); this.drop(_e, out, 0.32); h.pulse && h.pulse(0.25, 15); }
       if (n0 >= enough) this.say(this.nIn && tip ? 'Lovely! That\'s plenty' : 'That\'s plenty of ice', 'Let go of the scoop when you\'re done.', _d); else if (this.nIn === 0 && !this.moving()) this.say(n0 ? 'A bit more ice' : 'Push the scoop into the ice', 'Right down in it: it comes up full.', _e.set((TUB.x0 + TUB.x1) / 2, TUB.y + 0.03, (TUB.z0 + TUB.z1) / 2)); else this.say('Tip it ' + M.into(G), 'Hold the scoop over it and turn your hand.', _d);
       M.k = clamp(n0 / o.n, 0, 1); quiet = tip && this.nIn ? 0 : quiet + dt; return n0 >= enough && !this.moving() && quiet > 0.35; },
@@ -163,8 +165,8 @@ export class Hands {
   uncover(P) { const L = this.lids[P.id === 'scoop' ? 'ice' : P.id === 'berries' ? 'berries' : LID[P.id]]; if (L) L.open(); }
   // no drink on: the scoop's there to play with, and there'll be ice in any glass you tip it over
   scooping(P, h, dt, live, got) {
-    this.frame(P); const b = this.pt(P, 0, 0.012, -0.055, _a), up = this.way(P, 0, 1, 0, _b).y, out = this.way(P, 0, 0, -1, _c), inIt = b.x > TUB.x0 && b.x < TUB.x1 && b.z > TUB.z0 && b.z < TUB.z1 && b.y < TUB.y && this.lids.ice.t > 0.35; this.lids.ice.openFor = 0; this.sc = (this.sc || 0) - dt;
-    if (inIt) { if (this.nIn < 7 && this.sc <= 0) { this.sc = 0.05; this.nIn++; if (this.nIn % 3 === 1) this.sfx('ice_in', b, 0.35); h.pulse && h.pulse(0.35, 22); } return; } if (!(up < 0.42 || out.y < -0.5) || !this.nIn || this.sc > 0) return; this.sc = 0.075; this.nIn--; this.pt(P, 0, 0.02, -0.08, _e); this.drop(_e, out, 0.32); h.pulse && h.pulse(0.25, 15);
+    this.frame(P); const b = this.pt(P, 0, 0.012, -0.055, _a), up = this.way(P, 0, 1, 0, _b).y, out = this.way(P, 0, 0, -1, _c), inIt = b.x > TUB.x0 && b.x < TUB.x1 && b.z > TUB.z0 && b.z < TUB.z1 && b.y < TUB.y && this.lids.ice.t > 0.35, tip = this.tipped(up, out, inIt); this.lids.ice.openFor = 0; this.sc = (this.sc || 0) - dt;
+    if (inIt) { if (this.nIn < 7 && this.sc <= 0) { this.sc = 0.05; this.nIn++; if (this.nIn % 3 === 1) this.sfx('ice_in', b, 0.35); h.pulse && h.pulse(0.35, 22); } return; } if (!tip || !this.nIn || this.sc > 0) return; this.sc = 0.075; this.nIn--; this.pt(P, 0, 0.02, -0.08, _e); this.drop(_e, out, 0.32); h.pulse && h.pulse(0.25, 15);
     let G = null, bd = 0.2; for (const Q of live) { if (!Q.o.parent || Q.v.id === 'pot') continue; const q = flat(this.mouth(Q, _d), _e); if (q < bd && _d.y < _e.y + 0.1) { bd = q; G = Q; } } this.catch = G ? { G, more: 0.045, got: () => { const n = (G.v.cubes || 0) + 1; if (n > 6) { this.word('ice'); return false; } G.v.ice(n); got(G); this.sfx('ice_one', this.mouth(G, _e), 0.6); return true; } } : null; }
   floor(p) { const w = this.root.localToWorld(_s.copy(p)), I = this.g.items; return I && I.floor ? I.floor(w.x, w.z) : FRIDGE.floor; }
 
