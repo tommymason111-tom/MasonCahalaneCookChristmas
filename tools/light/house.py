@@ -16,6 +16,8 @@ PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12
     milk=[(-8.6, -4.2, 2.2, 3.3, -14.4, -9.3)], ways=[((-8.51, 3.25, -14.26), (4.24, 0, 0), (0, 0, 4.83)), ((-8.45, 1.75, -14.1), (0, 0, 4.6), (0, 0.6, 0))]),
     # (Nan's home at Sandy Bay. floor: it's up on its chassis. vault: the kitchen's and the living room's ceiling slopes up to a ridge: from x, to x, the ridge's z, how far down it each side, how high at the bottom and the top)
     'sandybay': dict(box=(-9.42, 9.14, 0.59, 4.19, -5.08, 2.88), floor=0.65, shut=[(-0.54, 0.68, 0.65, 2.74, 2.79, 2.79), (-0.13, 0.99, 0.65, 2.74, -4.99, -4.99)], cell=0.12, dot=0.02, least=0.10, eave=2.97, vault=(0.03, 9.14, -1.1, 3.865, 2.97, 4.17), mix=dict(sky=4.4, sun=2.4, lamps=4.4, tables=1.0, glow=[0.9, 0.93, 1.1]), balance=0.35, tame=0.45, bleed=0.6,
+    # (rooms: as Tewkes Road's, and how softly it changes where there's no wall. The kitchen's nearly all black units, and the en suite's grey tiles, so what light there is goes nowhere: a bit more in both, and in the living room, where faces were dim. x0 and x1 are in the thickness of a wall, or out past the end of the house)
+    rooms=[(0.35, -6.0, 4.07, 4.0, 1.35, 0.9), (4.07, -6.0, 10.0, 4.0, 1.12, 0.3), (-4.31, -6.0, -0.81, -2.86, 1.3), (-2.56, -2.86, -0.81, -1.1, 1.3)],
     # (shut: the front door and the back door)
     # (rects: its rooms, as it has no list of its own: the lounge, the kitchen, the red and the yellow bedroom, and the hall with the two bathrooms)
     rects=[('lounge', 4.07, -4.925, 8.98, 2.725), ('kitchen', 0.03, -4.925, 4.07, 2.725), ('red', -9.26, -4.925, -4.313, -1.1), ('yellow', -9.26, -1.1, -4.313, 2.725), ('hall', -4.313, -4.925, 0.03, 2.725)],

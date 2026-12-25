@@ -70,7 +70,13 @@ for ax, sg, a, b, c in H.get('tint', []):
     for k in L:
         if k['ax'] == ax and k['sg'] == sg and a < k['at'] < b: B[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1] *= np.array(c, 'f4')
 # (a room that comes out brighter or darker than anybody'd have it, small and white all over, or with no window: every dot and every box of air in it, times so much. Two rooms meet in the thickness of the wall)
-def ROOM(x, z): o = np.ones(np.broadcast(x, z).shape, 'f4'); [np.multiply(o, k, out=o, where=(x > a) & (x < c) & (z > b) & (z < d)) for a, b, c, d, k in H.get('rooms', [])]; return o
+# (soft: where a room runs straight on into the next with no wall between, how many metres it changes over, or there'd be a line across the floor)
+def ROOM(x, z):
+    o = np.ones(np.broadcast(x, z).shape, 'f4')
+    for a, b, c, d, k, *soft in H.get('rooms', []):
+        if soft: q = np.minimum(np.minimum(x - a, c - x), np.minimum(z - b, d - z)) / soft[0] + 0.5; q = np.clip(q, 0, 1); o *= (1 + (k - 1) * q * q * (3 - 2 * q)).astype('f4')
+        else: np.multiply(o, k, out=o, where=(x > a) & (x < c) & (z > b) & (z < d))
+    return o
 for k in L if H.get('rooms') else []:
     s = np.s_[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1]; u, q = [z for z in range(3) if z != k['ax']]; p = [None] * 3; p[k['ax']] = np.array([[k['at'] + k['sg'] * 0.03]]); p[u] = (k['u0'] + (np.arange(k['w'] + 2) - 0.5) / k['w'] * (k['u1'] - k['u0']))[None]; p[q] = (k['v0'] + (np.arange(k['h'] + 2) - 0.5) / k['h'] * (k['v1'] - k['v0']))[:, None]; B[s] *= np.broadcast_to(ROOM(np.clip(p[0], *sorted((k['u0'], k['u1']))) if u == 0 else p[0], np.clip(p[2], *sorted((k['v0'], k['v1']))) if q == 2 else p[2]), (k['h'] + 2, k['w'] + 2))[..., None]
 B = B + SUNF[..., None] * SUNC      # (the sun's own light: worked out dot by dot, so there's no grain in it)
