@@ -127,6 +127,10 @@ def car(tex=1024, thin=1.):
     # ---- the blue brakes (they don't go round, so they're the car's)
     for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .066, .150), .014, turn(rx=k * 14), (SP['track'] + .040, c - k * .138, WR + .040)), 'brake', smooth=30, k=.8)
     # ---- the wheels' hollows and the bottom
+    # ---- what opens: the doors (no frame round their glass), the big lid at the back, window and all, the bonnet; and what's under them
+    K.doors_(0); K.boot_([(0, .604), (.30, .610), (.596, .710), (.640, .82), (.660, .90), (.664, 1.03), (.648, 1.08), (.612, 1.125), (.612, 1.16), (0, 1.16)], (0, 1.475, 1.45), (1, 0, 0), 56, back=2.0, top=unary_union([BG.buffer(.016), sbox(-.01, 2.0, .612, 2.75)]))
+    K.bonnet_(np.array([(.730, -.915), (.775, -1.02), (.815, -1.25), (.838, -1.55), (.832, -1.80), (.800, -2.02), (.755, -2.15)]), lambda x: -1.075 + .34 * np.asarray(x) ** 2, [(0, .768), (.30, .770), (.48, .762), (.56, .770), (.90, .822), (1.25, .885)], (0, -1.00, .98), lamps=[LP])
+    K.engine(-2.30, -1.16, hw=.70, cover=(.46, .66)); K.load(1.36, 2.22, .52, .56, .606, [('tools', .22, 2.06, 0), ('red', -.24, 1.98, 10), ('leaf', -.22, 1.62, -8), ('gold', .08, 1.74, 16), ('rug', .30, 1.62, 0)])
     for c in (AF, AR): wells(K, c, .382, low=.19)
     under(K, [(0, .62, -2.30, 2.32, .20, .26), (.60, .905, AF + .36, AR - .36, .19, .19)])
     return K, W, TOP, dict(Sd=Sd, Fr=Fr, Bk=Bk, SY=SY, BS=BS, arch=arch)

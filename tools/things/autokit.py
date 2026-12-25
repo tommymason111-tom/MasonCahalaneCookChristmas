@@ -121,16 +121,16 @@ class Solid:
 
 # ------------------------------------------------------------------ a lot of shapes, all wearing one picture
 class Kit:
-    def __init__(s, id, tex): s.id, s.tex, s.isl, s.glass, s.stuff, s.thin = id, tex, [], [], dict(STUFF), 1.0
-    def add(s, V, Q, F, m, N=None, k=1., two=True, copies=None, paint=None, smooth=35, far=True, name='', page=0):
+    def __init__(s, id, tex): s.id, s.tex, s.isl, s.glass, s.stuff, s.thin = id, tex, [], [], dict(STUFF), 1.0; s.part = ''; s.moves = {}      # (part: what's being made just now, if it's something that opens or turns; moves: how each of those does)
+    def add(s, V, Q, F, m, N=None, k=1., two=True, copies=None, paint=None, smooth=35, far=True, name='', page=0, part=None):
         """V: its points. Q: the same points laid flat, in metres (its place on the picture). F: triangles. two: and the same again on the other side of the car. copies: [(3 x 3 turn, where to), ...]: it, again and again, all wearing the one bit of picture. far: is it still there from a way off"""
         V = np.asarray(V, float); F = np.asarray(F, int).reshape(-1, 3); Q = np.asarray(Q, float)
         if N is None: V, Q, F, N = normals(V, Q, F, smooth)
-        s.isl.append(dict(V=V, Q=Q, F=F, N=np.asarray(N, float), m=m, k=k * s.stuff[m][3], two=two, copies=copies or [(np.eye(3), np.zeros(3))], paint=paint or [], far=far, name=name)); return s.isl[-1]
-    def pane(s, V, F, col, a, N=None, two=True, far=True, smooth=60):
+        s.isl.append(dict(V=V, Q=Q, F=F, N=np.asarray(N, float), m=m, k=k * s.stuff[m][3], two=two, copies=copies or [(np.eye(3), np.zeros(3))], paint=paint or [], far=far, name=name, part=s.part if part is None else part)); return s.isl[-1]
+    def pane(s, V, F, col, a, N=None, two=True, far=True, smooth=60, part=''):
         V = np.asarray(V, float); F = np.asarray(F, int).reshape(-1, 3)
         if N is None: V, _, F, N = normals(V, V[:, :2], F, smooth)
-        s.glass.append(dict(V=V, N=np.asarray(N, float), F=F, c=np.r_[lin(srgb(col)), a], two=two, far=far))
+        s.glass.append(dict(V=V, N=np.asarray(N, float), F=F, c=np.r_[lin(srgb(col)), a], two=two, far=far, part=part))
     def many(s, L, m, **o):
         """a shape in several flat pieces (what the makers below give): their slopes worked out all together, so it's smooth across the joins"""
         n = 0; VV, FF, QQ, II = [], [], [], []
@@ -148,7 +148,7 @@ class Auto(Kit):
     def __init__(s, id, sp, solid, oblong, tex=1024):
         """oblong: (half-width, half-length, corners) of the rounded box the WALL is measured round"""
         Kit.__init__(s, id, tex); s.sp, s.f = sp, solid; s.SA, s.SL, s.SR = oblong; s.S1 = s.SA - s.SR; s.S2 = s.S1 + s.SR * math.pi / 2; s.S3 = s.S2 + 2 * (s.SL - s.SR); s.S4 = s.S3 + s.SR * math.pi / 2; s.SM = s.S4 + s.S1
-        s.press = []; s.press_top = []; s.ceil = None; s.turns = []; s.tree = None; s.guides = dict(wall=[], top=[]); s.deco = dict(wall=[], top=[]); s.cuts = []
+        s.press = []; s.press_top = []; s.ceil = None; s.turns = []; s.tree = None; s.guides = dict(wall=[], top=[]); s.deco = dict(wall=[], top=[]); s.cuts = []; s.todo = []; s.leaves = []
         g = np.arange(0, s.SM + .005, .01); z = np.arange(.10, 1.75, .02); S_, Z_ = np.meshgrid(g, z, indexing='ij'); P = s.wall(np.stack([S_.ravel(), Z_.ravel()], 1), bare=True)[0].reshape(len(g), len(z), 3); s.G = (g, z, P)
     def ring(s, q):
         """round the oblong: the spot, and which way's out"""
@@ -208,15 +208,24 @@ class Auto(Kit):
     # -------------------------------------------------------------- panels
     def sheet(s, G, m, how='wall', off=0, d=.12, rows=(), cols=(), edge=.05, lift=None, glass=None, paint=(), two=True, k=1., far=True, name='', deco=True, flip=False, side=0, guide=True):
         """a panel: the outline G (on the wall or the top), laid with triangles about d across (or one d for each piece it's cut in; cols, rows: lines of its net), wearing m. side: only on the left (1) or the right (-1) of the car. glass=(colour, how solid). lift: some other way of standing it up (points on the flat -> points, slopes)"""
+        o = dict(m=m, how=how, off=off, d=d, rows=rows, cols=cols, edge=edge, lift=lift, glass=glass, paint=(list(s.deco[how]) if deco and not lift else []) + list(paint), two=two, k=k, far=far, name=name, flip=flip, side=side, guide=guide)
+        if lift: return s._sheet(G, **o)
+        s.todo.append((G, o))      # (laid at the end, when it's known what opens: a panel's cut in two along the edge of a door)
+    def _sheet(s, G, m, how, off, d, rows, cols, edge, lift, glass, paint, two, k, far, name, flip, side, guide):
         up = lift or (lambda q: getattr(s, how)(q, off)); out = []; two = two and not side; C = [(np.diag([-1., 1, 1]), np.zeros(3))] if side < 0 else None; gd = s.guides[how] if guide and not lift else ()
         L = polys(poly(G))
         if how == 'wall' and s.cuts and not lift: e = [-1, *sorted(s.cuts), 99]; L = [q for g in L for a, b in zip(e[:-1], e[1:]) for q in polys(g.intersection(sbox(a, -1, b, 9)))]
+        P_ = []
         for g in L:
-            if g.area < 1e-6: continue
+            for lf in () if lift else s.leaves:
+                if lf.get(how) is not None: P_ += [(q, lf['name']) for q in polys(g.intersection(lf[how]))]; g = g.difference(lf[how])
+            P_ += [(q, s.part) for q in polys(g)]
+        for g, part in P_:
+            if g.area < 2e-6: continue
             Q, F = net(g, (d if np.isscalar(d) else d[int(np.searchsorted(sorted(s.cuts), g.centroid.x))]) * s.thin, cols, rows, edge * s.thin, gd); V, N = up(Q); a = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); bad = (a * N[F[:, 0]]).sum(1) < 0; F[bad] = F[bad][:, ::-1]
             if flip: F = F[:, ::-1]; N = -N
-            if glass: s.pane(V, F, *glass, N=N, two=two, far=far)
-            else: out.append(s.add(V, Q, F, m, N=N, k=k, two=two, copies=C, paint=(list(s.deco[how]) if deco and not lift else []) + list(paint), far=far, name=name))
+            if glass: s.pane(V, F, *glass, N=N, two=two, far=far, part=part)
+            else: out.append(s.add(V, Q, F, m, N=N, k=k, two=two, copies=C, paint=paint, far=far, name=name, part=part)); (s.glass if glass else s.isl)[-1]['sheet'] = True
         return out
     def loop(s, G, how='wall', off=0, edge=.05):
         """an outline's edge, stood on the skin: [(points, slopes), ...]"""
@@ -233,6 +242,85 @@ class Auto(Kit):
         L = dense(L, edge * s.thin, close); P, N = getattr(s, how)(L, off); T = np.roll(P, -1, 0) - np.roll(P, 1, 0)
         if not close: T[0] = P[1] - P[0]; T[-1] = P[-1] - P[-2]
         T = nz(T); X = nz(np.cross(T, N)); R = [P + X * a + N * b for a, b in prof]; return s.many(loft(R, close, across=True), m, two=two, k=k, smooth=smooth, far=far)
+    # -------------------------------------------------------------- what opens
+    def doors_(s, frame=.016, a=62):
+        """the four doors: cut along their own shut lines (s.doors: the front door's front edge, the line between them, the back door's back edge) and round over the windows. frame: how far round the glass the door goes (nought: the glass alone goes with it, and the frame stays)"""
+        y0 = s.S2 + s.SL - s.SR; L = [curve(q, 6) for q in s.doors]; D = s.DLO.buffer(frame) if frame else s.DLO; t = D.bounds[3] + .05; m = [np.array([(q[0][0], q[0][1])]) for q in L]; mid = np.concatenate([[(m[1][0, 0] + (s.lean if hasattr(s, 'lean') else -.055), t)], L[1]]); b = lambda i, j: min(L[i][-1][1], L[j][-1][1])
+        for nm, i, j in (('doorF', 0, 1), ('doorR', 1, 2)):
+            A, B = L[i], L[j]; low = Polygon(np.concatenate([A, B[::-1]])).buffer(0); side = Polygon(np.concatenate([[(m[1][0, 0] - 3, t)], mid, [(m[1][0, 0] - 3, mid[-1][1])]]) if i == 0 else np.concatenate([[(m[1][0, 0] + 3, t)], mid, [(m[1][0, 0] + 3, mid[-1][1])]])).buffer(0)
+            G = low.union(D.intersection(side)).buffer(.004).buffer(-.004); G = max(polys(G), key=lambda g: g.area); G = Polygon(G.exterior).simplify(.0008)
+            e = A[len(A) // 2]; P, N = s.wall([e]); belt = A[0][1]; s.leaves.append(dict(name=nm, wall=G, test=lambda P, G=G if frame else G.buffer(-.0035): (P[:, 0] > .60) & within(np.c_[P[:, 1] + y0, P[:, 2]], G)))
+            s.moves[nm] = dict(at=(P[0, 0] - .030, P[0, 1] + .012, e[1]), ax=(0, 0, -1), to=a, two=True)
+            for part, m_, deep_, inn in ((nm, 'paint', .085, .020), ('', 'paint', .125, -.004)):      # (the door's own edge; and the edge of the hole it leaves)
+                Q = dense(np.array(G.exterior.coords)[:-1], .10, True); Pa, Na = s.wall(Q, -.003); k = np.where(Q[:, 1] > belt + .02, .022 if part else .034, deep_)[:, None]; R = near(Q, polys(G.buffer(-inn))[0]); Pb, Nb = s.wall(R); s.many(loft([Pa, Pb - Nb * k], True), m_, k=.45, far=False, smooth=40, part=part, name='' if part else 'stays')
+    def turned_in(s, G, how, m, deep_, inn, part, name='', k=.4):
+        """the edge of a lid, or of the hole under it, turned in: none down the middle of the car, nor along the seam where the wall and the top are the one panel"""
+        for g in polys(G):
+            Q = dense(np.array(g.exterior.coords)[:-1], .10, True); up = getattr(s, how); P, N = up(Q, -.003); slim = g.area / g.length < .012; T_ = nz(np.roll(Q, -1, 0) - np.roll(Q, 1, 0)); R = Q + np.stack([-T_[:, 1], T_[:, 0]], 1) * (0 if slim else inn) * (1 if g.exterior.is_ccw else -1); R[:, 0] = np.maximum(R[:, 0], 0); dp = deep_ * (.4 if slim else 1); Pb, Nb = up(R); W = Pb - Nb * dp; n = len(Q); j = (np.arange(n) + 1) % n; mid = (Q + Q[j]) / 2
+            no = (P[:, 0] < .02) & (P[j, 0] < .02); no |= (mid[:, 1] > s.seam(mid[:, 0])[0] - .012) if how == 'wall' else np.array([s.TOP.exterior.distance(Point(q)) < .012 and q[0] > .02 for q in mid]); i = np.arange(n)[~no]; j = j[~no]
+            if not len(i): continue
+            u = np.r_[0, np.cumsum(np.linalg.norm(P[(np.arange(n) + 1) % n] - P, axis=1))]; V, Z, F = [], [], []
+            for a, b in zip(i, j): c = len(V); V += [P[a], P[b], W[b], W[a]]; Z += [(u[a], 0), (u[a + 1], 0), (u[a + 1], deep_), (u[a], deep_)]; F += [(c, c + 1, c + 2), (c, c + 2, c + 3)]
+            s.many([(np.array(V), np.array(Z), np.array(F))], m, k=k, far=False, smooth=40, part=part, name=name)
+    def boot_(s, L, at, ax, to, top=None, back=1.5, over=None):
+        """the boot: L: its edge as you see it from behind, from the middle of the bottom, out and up, to the middle of the top. top: the part of it that's on the roof's side of the seam (a liftback's window). over: (y, z) past which whatever's on the roof is the lid's too (its spoiler)"""
+        E = s.SM + .01; L = np.array(L, float); B = Polygon(np.concatenate([[(-1, L[0][1])], L, [(-1, L[-1][1])]])).buffer(0); W = Polygon(np.concatenate([[(E, L[0][1])], s.at('b', dense(L[1:-1], .05)), [(E, L[-1][1])]])).buffer(0); W = unary_union([W, sbox(s.at('b', *L[-2])[0], L[-2][1] - .03, E, 9)]).intersection(s.WALL).buffer(.003).buffer(-.003); W = max(polys(W), key=lambda g: g.area); t = Polygon(top).buffer(0) if top is not None else None; T2 = t.buffer(-.004) if t is not None else None
+        def test(P): q = np.c_[np.abs(P[:, 0]), P[:, 2]]; o = (P[:, 1] > back) & within(q, B) & (P[:, 0] > -2); o = o | ((P[:, 1] > over[0]) & (P[:, 2] > over[1])) if over else o; return o | (within(np.c_[np.abs(P[:, 0]), P[:, 1]], T2) & (P[:, 2] > s.f.T(np.abs(P[:, 0]), P[:, 1]) - .04)) if T2 is not None else o
+        s.lid('boot', W, t, test, at, ax, to)
+    def bonnet_(s, side, yc, front, at, to=48, lamps=()):
+        """the bonnet: side: its edge on the top, from the screen forward; yc: how far back it goes, by x; front: its edge on the wall, from the middle out: [(s, z), ...]"""
+        X = np.linspace(-.01, side[0][0] - .02, 8); t = Polygon(np.concatenate([np.c_[X, yc(X) - .050], side, [(side[-1][0], -3), (-.01, -3)]])).buffer(0); f = np.array(front, float); W = Polygon(np.concatenate([[(-.01, f[0][1])], f, [(f[-1][0], 1.4), (-.01, 1.4)]])).buffer(0)
+        for g in lamps: W = W.difference(g.buffer(.003))
+        W = max(polys(W.intersection(s.WALL)), key=lambda g: g.area, default=None); T2 = t.buffer(-.004); s.lid('bonnet', W, t, lambda P: within(np.c_[np.abs(P[:, 0]), P[:, 1]], T2) & (P[:, 2] > s.f.T(np.abs(P[:, 0]), P[:, 1]) - .02) & (P[:, 1] < -1), at, (-1, 0, 0), to)
+    def lid(s, name, W, t, test, at, ax, to):
+        s.leaves.append(dict(name=name, wall=unary_union([W, sbox(s.SM, W.bounds[1], s.SM + .2, W.bounds[3])]) if name == 'boot' else W, top=t, test=test)); s.moves[name] = dict(at=at, ax=ax, to=to, two=False)
+        for how, G, C in (('wall', W, s.WALL), ('top', t, s.TOP)):
+            if G is None: continue
+            G = unary_union([q for q in polys(G.intersection(C)) if q.area / q.length > .012]); s.turned_in(G, how, 'paint', .024, .012, name); s.turned_in(G, how, 'paint', .045, -.002, '', 'stays')
+    def put(s, sz, at, m, bev=.004, two=False, M=None, k=.5, **o): return s.many(boxy(sz, bev, M, at), m, two=two, k=k, far=False, smooth=30, name='stays', **o)
+    def engine(s, yf, yb, hw=.66, cover=(.58, .42), badge='satinchrome', turbo=True):
+        """what's under the bonnet: a dark pit, the engine under its cover, the battery, the bottles, the air box and its pipe, the tops of the springs. yf, yb: from the front to the bulkhead"""
+        z = lambda y, x=0.: float(s.f.T(np.array([x]), np.array([y]))[0]); y = lambda t: yf + (yb - yf) * t; s.stuff.update(bay=('#17181a', .22, 0, .4), cover=('#141517', .55, 0, .8), bottle=('#d9dcd6', .5, 0, .6), coolant=('#c9d6c4', .6, 0, .6), blue=('#1f62c9', .7, 0, .5), gold=('#c39a2b', .8, 0, .5), leaf=('#1c6b34', .5, 0, .5), carpet=('#1a1b1d', .04, 0, .45), kraft=('#a37a4c', .15, 0, .6), cloth=('#7c2430', .08, 0, .6), cream=('#e2d9c4', .15, 0, .6)); zt = lambda t, x=0.: z(y(t), x) - .06
+        A = np.array([(0, yf, zt(0)), (hw * .8, yf, zt(0, hw * .8)), (hw, y(.15), zt(.15, hw)), (hw, yb, zt(1, hw)), (0, yb, zt(1))]); B = A * (.93, 1, 0) + (0, 0, .50); s.many(loft([A, B], False), 'bay', k=.4, far=False, smooth=20, name='stays'); s.add(B, B[:, :2], [(0, 1, 2), (0, 2, 3), (0, 3, 4)], 'bay', k=.3, far=False, name='stays')
+        s.put((hw * 1.7, .075, .030), (0, y(.045), zt(.04) - .015), 'satin'); s.put((.10, .05, .02), (0, y(.05), zt(.04) + .004), 'steel'); s.put((hw * 1.86, .10, .05), (0, y(.95), zt(.95) - .045), 'satin')      # (the panel it catches on; the bulkhead's lip)
+        c = np.array([0., y(.46), zt(.46) - .055]); s.put((*cover, .085), c, 'cover', .018, k=.9); [s.put((cover[0] * .80, .016, .012), c + (0, d, .044), 'satin', .003) for d in (-.13, -.06, .06, .13)]; s.put((.15, .034, .008), c + (0, 0, .046), badge, .002)
+        s.put((.175, .245, .165), (-hw + .15, y(.72), zt(.72, hw) - .115), 'satin', .008); s.put((.17, .24, .02), (-hw + .15, y(.72), zt(.72, hw) - .026), 'cover', .004)      # (the battery, its two ends)
+        for d, m in ((-.085, 'red'), (.085, 'steel')): s.many(lathe([(.012, .022), (.014, 0)], 8, None, (-hw + .15, y(.72) + d, zt(.72, hw) - .016)), m, two=False, k=.5, far=False, smooth=30, name='stays')
+        s.put((.16, .20, .14), (hw - .14, y(.70), zt(.70, hw) - .10), 'coolant', .03); s.many(lathe([(.001, .030), (.026, .028), (.028, 0)], 12, None, (hw - .14, y(.70), zt(.70, hw) - .034)), 'satin', two=False, k=.5, far=False, smooth=40, name='stays')
+        s.many(lathe([(.001, .026), (.026, .024), (.028, 0), (.028, -.10)], 12, None, (hw - .10, y(.22), zt(.22, hw) - .05)), ['blue'], two=False, k=.5, far=False, smooth=40, name='stays'); s.put((.30, .26, .13), (-hw + .24, y(.24), zt(.24, hw) - .10), 'satin', .02)      # (the washers' blue cap; the air box)
+        if turbo: P = np.array([(-hw + .30, y(.30), zt(.3) - .06), (-.20, y(.20), zt(.2) - .055), (.06, y(.18), zt(.18) - .055), (.24, y(.26), zt(.26) - .065)]); s.many(tube(P, [.036] * 4, 8), 'rubber', two=False, k=.5, far=False, smooth=60, name='stays')
+        s.many(lathe([(.012, .030), (.030, .026), (.062, .010), (.070, 0), (.070, -.05)], 14, None, (hw - .115, y(.52), zt(.52, hw) - .045)), 'satin', k=.5, far=False, smooth=35, name='stays')
+    def load(s, yb, yr, hw, floor, sill, L):
+        """the boot: its floor and the sides under the trim, the sill you lift things over, and what's in it: L = [(what, x, y, turned), ...]"""
+        A = np.array([(0, yb, floor), (hw, yb, floor), (hw, yr, floor), (0, yr, floor)]); s.add(A, A[:, :2], [(0, 1, 2), (0, 2, 3)], 'carpet', k=.6, far=False, name='stays'); s.many(loft([A[1:3] + (0, 0, .30), A[1:3]], False), 'carpet', k=.4, far=False, name='stays'); s.many(loft([A[2:4] + (0, .02, sill - floor), A[2:4]], False), 'satin', k=.4, far=False, name='stays'); s.put((hw * 1.96, .07, .016), (0, yr + .045, sill), 'satin', .004)
+        for w, x, y, a in L:
+            M = turn(rz=a); at = np.array([x, y, floor]); p = lambda sz, d, m, b=.004: s.put(sz, at + M @ np.array(d, float), m, b, M=M, k=.6)
+            if w in ('red', 'leaf', 'gold', 'blue', 'cream'): z = dict(red=(.30, .24, .16), leaf=(.22, .22, .22), gold=(.26, .18, .10), blue=(.20, .16, .13), cream=(.34, .26, .09))[w]; r = 'gold' if w != 'gold' else 'red'; p(z, (0, 0, z[2] / 2), w); p((.022, z[1] + .004, z[2] + .004), (0, 0, z[2] / 2), r, .001); p((z[0] + .004, .022, z[2] + .004), (0, 0, z[2] / 2), r, .001); [p((.075, .030, .026), (d, 0, z[2] + .012), r, .008) for d in (-.036, .036)]      # (a present, its ribbon and bow)
+            elif w == 'box': p((.36, .28, .24), (0, 0, .12), 'kraft', .003); p((.36, .05, .002), (0, 0, .2415), 'cream', 0)
+            elif w == 'rug': [p((.40, .30, .035), (0, 0, .018 + i * .036), m, .014) for i, m in enumerate(('cloth', 'cream', 'cloth'))]
+            elif w == 'bag': s.many(loft([np.array([(-.17, -.09), (.17, -.09), (.17, .09), (-.17, .09)]) @ np.diag([k, k]) @ M[:2, :2].T @ np.array([[1, 0, 0], [0, 1, 0]]) + at + (0, 0, h) for k, h in ((.92, 0), (1, .16), (1.04, .27))][::-1], True), 'leaf', two=False, k=.6, far=False, smooth=20, name='stays'); p((.13, .10, .22), (-.07, 0, .14), 'cream', .01); p((.12, .09, .25), (.07, .01, .15), 'red', .01)
+            elif w == 'tools': p((.42, .20, .15), (0, 0, .075), 'red', .012); p((.42, .20, .012), (0, 0, .154), 'satin', .003); p((.16, .025, .025), (0, 0, .180), 'satin', .006)
+    def settle(s):
+        """what's to open's known: everything's laid, and whatever's on a door goes with it"""
+        for G, o in s.todo: s._sheet(G, **o)
+        s.todo = []
+        if not s.leaves: return
+        for L in (s.isl, s.glass):
+            for I in list(L):
+                if I['part'] or I['m' if 'm' in I else 'part'] in ('under', 'brake') or I.get('name') == 'stays': continue
+                if len(I.get('copies') or [1]) > 1: continue
+                M = np.asarray((I.get('copies') or [(np.eye(3), 0)])[0][0]); c = I['V'][I['F']].mean(1) * ((-1, 1, 1) if np.linalg.det(M) < 0 else (1, 1, 1)); lab = np.full(len(c), -1)
+                if I.get('sheet'): continue
+                for j, lf in enumerate(s.leaves): t = lf['test'](c) & (lab < 0); lab[t] = j
+                if (lab < 0).all(): continue
+                if not I['two']: j = np.bincount(lab + 1).argmax() - 1; lab[:] = j      # (something in the middle of the car, a spoiler, a badge, goes all together)
+                if (lab < 0).all(): continue
+                for j in np.unique(lab):
+                    if (lab == j).all(): I['part'] = s.leaves[j]['name']; break
+                    J = dict(I); u, i = np.unique(I['F'][lab == j], return_inverse=True); J.update(V=I['V'][u], N=I['N'][u], F=i.reshape(-1, 3), part='' if j < 0 else s.leaves[j]['name']); 
+                    if 'Q' in I: J['Q'] = I['Q'][u]
+                    L.append(J)
+                else: L[:] = [q for q in L if q is not I]
     def cut(s, *C): s.cuts += list(C)      # (where the wall's laid out in separate pieces on the picture: at these s)
 
 # ------------------------------------------------------------------ what every car has
@@ -265,7 +353,8 @@ def under(K, boxes):
 def wiper(K, A, E, up=.0, r=.011, two=False, m='satin'):
     """a wiper lying on the glass: its arm from A (on the car) to the middle of its blade; the blade: from E[0] to E[1], each (x, y)"""
     g = lambda q, h=0: (lambda P, N: P + N * h)(*[z[0] for z in K.top([(abs(q[0]), q[1])])]) * (1 if q[0] >= 0 else -1, 1, 1); B = [np.array(E[0]) * (1 - t) + np.array(E[1]) * t for t in np.linspace(0, 1, 6)]; P = np.array([g(q, .012) for q in B]); K.many(tube(P, [.004, .008, .009, .009, .008, .004], 4, up=(0, -.5, 1), flat_=1.3), m, two=two, k=.7, far=False); mid = (np.array(E[0]) + np.array(E[1])) / 2; a = np.array(A)
-    K.many(tube([g(a, up + .010), g(a + (mid - a) * .10, up + .026), g(a + (mid - a) * .55, .030), g(mid, .024)], [.015, .011, .009, .006], 5, up=(0, -.5, 1), flat_=.6), m, two=two, k=.7, far=False)
+    nm = f'wipe{sum(k.startswith("wipe") for k in K.moves)}'; [I.update(part=nm) for I in K.isl[-1:]]; q0 = len(K.isl); K.many(tube([g(a, up + .010), g(a + (mid - a) * .10, up + .026), g(a + (mid - a) * .55, .030), g(mid, .024)], [.015, .011, .009, .006], 5, up=(0, -.5, 1), flat_=.6), m, two=two, k=.7, far=False); [I.update(part=nm) for I in K.isl[q0:]]; t = math.radians(74); d = mid - a; v = np.array([d[0] * math.cos(t) + d[1] * math.sin(t), -d[0] * math.sin(t) + d[1] * math.cos(t)])      # (both lie the same way, so both go up the same way)
+    P0, P1, P2 = g(a, .010), g(mid, .012), g(a + v, .012); n = nz(np.cross(P1 - P0, P2 - P0)); c = np.clip(nz(P1 - P0) @ nz(P2 - P0), -1, 1); K.moves[nm] = dict(at=P0, ax=n, to=math.degrees(math.acos(c)), two=False)
 def mirror(K, at, half, deep_, body, foot, low=None, band=None, m2='black', swept=.30, seg=18, lift=0., taper=.18, square=.58, blunt=3.2):
     """a door mirror (the left one; and the same on the right): at = the middle of its glass (x, y, z), half = (half as wide, half as high), deep_ = how far it runs forward. low: what its bottom part's made of; band: the line of its indicator (what of, how high up it: -1..1, how thick)"""
     x0, y0, z0 = at; a = np.linspace(0, 2 * np.pi, seg, endpoint=False) + .001; cx, cz = np.sign(np.cos(a)) * np.abs(np.cos(a)) ** square, np.sign(np.sin(a)) * np.abs(np.sin(a)) ** square
@@ -454,6 +543,13 @@ def corners(K, mirror=True, glass=False, far=False):
                 V.append(v); N.append(k); X.append(np.tile(I['c'], (len(v), 1)) if glass else I.get('uv', I['Q'])); F.append(f + n); n += len(v)
     if not V: return np.zeros((0, 3)), np.zeros((0, 3)), np.zeros((0, 4 if glass else 2)), np.zeros((0, 3), int)
     return np.concatenate(V), np.concatenate(N), np.concatenate(X), np.concatenate(F)
+def labels(K, glass=False):
+    """which part each of those points belongs to: '' for what never moves, its name, or its name and a 2 for the right-hand twin"""
+    o = []
+    for I in (K.glass if glass else K.isl):
+        for M, t in I.get('copies', [(np.eye(3), np.zeros(3))]):
+            for sg in (1, -1) if I['two'] else (1,): q = I.get('part') or ''; o += [q + ('2' if q and K.moves.get(q, {}).get('two') and (sg < 0) != (np.linalg.det(np.asarray(M, float)) < 0) else '')] * len(I['V'])
+    return np.array(o)
 def same(L):
     """bits that are the very same shape (the slats of a grille, wheel nuts): they wear the one bit of picture"""
     seen = {}; o = []
@@ -503,6 +599,7 @@ def outward(K, n=8):
     print(f'[{K.id}: {len(t)} pieces turned the right way out', flush=True)
 def bake(K, rays=48, ao=.85, extra=None, far=1.2, foot=(0, 0), quick=False):
     """the picture: colours (with the shade in its corners), bumps, and how shiny. extra: more triangles that only cast shade; foot: half its width and length, for the shade under it"""
+    if hasattr(K, 'settle'): K.settle()
     outward(K); T = K.tex; L = same(K.isl); mm = pack(K, L); t0 = time.time()
     for I in K.isl: I['uv'] = uvs(I, I['Q'], T)
     V, N, X, F = corners(K); tri = V[F].reshape(-1, 9)
@@ -533,10 +630,16 @@ def bake(K, rays=48, ao=.85, extra=None, far=1.2, foot=(0, 0), quick=False):
 def save(K, size=None, set_='cars'):
     """out/<id>.npz and its pictures, for pack.py: y up, front to +z"""
     from PIL import Image
-    def tight(V, N, X, F): W = np.concatenate([V[:, [0, 2, 1]] * (1, 1, -1), N[:, [0, 2, 1]] * (1, 1, -1), X], 1); q = np.round(W * ([20000] * 3 + [90] * 3 + [5000] * X.shape[1])).astype('i8'); _, a, i = np.unique(q, axis=0, return_index=True, return_inverse=True); o = np.argsort(a); r = np.empty_like(o); r[o] = np.arange(len(o)); f = r[i.ravel()[F]]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]; return W[a[o]].astype('f4'), f.ravel().astype('u4')
-    D = {}; D['v'], D['i'] = tight(*corners(K)); g = corners(K, glass=True)
-    if len(g[0]): D['gv'], D['gi'] = tight(*g)
-    P = np.concatenate([D[k][:, :3] for k in ('v', 'gv') if k in D]); sz = P.max(0) - P.min(0); meta = dict(id=K.id, set=set_, tex=K.tex, size=[round(float(x), 5) for x in (size or sz)], tris=len(D['i']) // 3, glass=len(D.get('gi', [])) // 3); o = os.path.join(WORK, 'out', K.id); np.savez_compressed(o + '.npz', meta=json.dumps(meta), **D); Image.fromarray(K.c).save(o + '_c.png'); Image.fromarray(K.n).save(o + '_n.png'); print(f"[{K.id}: {meta['tris']} triangles and {meta['glass']} of glass, {len(D['v'])} points, {sz.round(3)}", flush=True); return meta
+    def tight(V, N, X, F, L): W = np.concatenate([V[:, [0, 2, 1]] * (1, 1, -1), N[:, [0, 2, 1]] * (1, 1, -1), X], 1); q = np.round(W * ([20000] * 3 + [90] * 3 + [5000] * X.shape[1])).astype('i8'); q = np.c_[q, np.unique(L, return_inverse=True)[1].ravel()]; _, a, i = np.unique(q, axis=0, return_index=True, return_inverse=True); o = np.argsort(a); r = np.empty_like(o); r[o] = np.arange(len(o)); f = r[i.ravel()[F]]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]; return by(W[a[o]].astype('f4'), f.ravel().astype('u4'), L[a[o]])
+    def by(V, I, L):      # (each part's corners all together, one run of them: js/xmas/car_parts.js turns that run and nothing else)
+        o = np.argsort(L, kind='stable'); r = np.empty_like(o); r[o] = np.arange(len(o)); l = L[o]; return V[o], r[I].astype('u4'), {k: [int(np.argmax(l == k)), int((l == k).sum())] for k in np.unique(l) if k}
+    D = {}; D['v'], D['i'], run = tight(*corners(K), labels(K)); g = corners(K, glass=True); grun = {}
+    if len(g[0]): D['gv'], D['gi'], grun = tight(*g, labels(K, True))
+    MV = {}
+    for k, m in getattr(K, 'moves', {}).items():      # (where it turns, about what, how many degrees: in the game's axes)
+        for q, e in ((k, 1), (k + '2', -1)) if m['two'] else ((k, 1),):
+            if q in run or q in grun: a, x = np.array(m['at'], float) * (e, 1, 1), np.array(m['ax'], float) * (1, e, e); MV[q] = dict(at=[round(float(v), 4) for v in (a[0], a[2], -a[1])], ax=[round(float(v), 4) for v in (x[0], x[2], -x[1])], to=round(float(m['to']), 1), **({'r': run[q]} if q in run else {}), **({'g': grun[q]} if q in grun else {}))
+    P = np.concatenate([D[k][:, :3] for k in ('v', 'gv') if k in D]); sz = P.max(0) - P.min(0); meta = dict(id=K.id, set=set_, tex=K.tex, size=[round(float(x), 5) for x in (size or sz)], tris=len(D['i']) // 3, glass=len(D.get('gi', [])) // 3, **({'moves': MV} if MV else {})); o = os.path.join(WORK, 'out', K.id); np.savez_compressed(o + '.npz', meta=json.dumps(meta), **D); Image.fromarray(K.c).save(o + '_c.png'); Image.fromarray(K.n).save(o + '_n.png'); print(f"[{K.id}: {meta['tris']} triangles and {meta['glass']} of glass, {len(D['v'])} points, {sz.round(3)}", flush=True); return meta
 def mid(K, want, set_='cars'):
     """it again for further off, thinned to about so many triangles, wearing the same picture: out/<id>-far.npz. (corners in the same place are made one first, so nothing comes apart; slopes: the full one's, nearest spot facing that way)"""
     V, N, X, F = corners(K, far=True); u, inv = np.unique(np.round(V * 5000).astype(int), axis=0, return_inverse=True); T = inv.ravel()[F]; ok = (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0]); s = np.sort(T, 1); _, a = np.unique(s, axis=0, return_index=True); one = np.zeros(len(T), bool); one[a] = True; ok &= one
