@@ -1,3 +1,7 @@
-sznew 63s 1_sandybay clicked 111594 bytes {"at":"sandybay","draw":true,"frame":335,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-sznew 80s FAILED page.waitForFunction: Target crashed 
-sznew 80s PROBLEMS 1 CRASH
+sznew 53s 1_sandybay clicked 116249 bytes {"at":"sandybay","draw":true,"frame":357,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+sznew 134s 2_tewkes clicked 110353 bytes {"at":"tewkes","draw":true,"frame":691,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+sznew 279s FAILED page.screenshot: Timeout 120000ms exceeded.
+Call log:
+[2m  - taking page screenshot[22m
+
+sznew 279s no errors
