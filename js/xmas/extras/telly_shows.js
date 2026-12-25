@@ -8,6 +8,7 @@ import A from './telly_a.js';
 import B from './telly_b.js';
 import C from './telly_c.js';
 import D from './telly_d.js';
+import HEROES from './telly_heroes.js';      // (Jimmy's superheroes)
 export { W, H };
 // somebody: their head and shoulders, stood on y, s high, nodding along as they talk
 function face(g, img, x, y, s, t, { talk = 1, turn = 0, flip = false } = {}) { if (!img || !img.width) return; const n = talk ? wave(t, 1.7, 0.018) + wave(t, 2.9, 0.012) : wave(t, 0.4, 0.012), up = talk ? Math.abs(wave(t, 2.3)) * s * 0.016 : 0; g.save(); g.beginPath(); g.rect(0, 0, W, 166); g.clip(); g.translate(x, y + 1); g.rotate(turn + n); if (flip) g.scale(-1, 1); g.drawImage(img, -s / 2, -s - up, s, s * 1.02); g.restore(); }
@@ -83,7 +84,7 @@ const FAMILY = [
       word(g, ['BALL. BALL. BALL. BALL. BALL.', 'THERE\'S A SQUIRREL. THERE IS. LOOK.', 'A BONE, FROM ALL SIDES (PART 9 OF 40)'][n], 192, 180, 18, '#fff', { w: 366 }); ticker(g, 'WOOF  🐾  WOOF WOOF  🐾  NEXT: SOMEONE AT THE DOOR  🐾  TONIGHT: THE POSTMAN (SCARY)  🐾', t, '#b04a14'); } },
 ];
 // (mixed up, so there's never two of a kind together: one of the family's every few. Any that aren't in the list go on the end)
-const ORDER = 'quiz sprouts pigeons choc ghosts half noir weather sitcom gravy court clean snooker choir space scan drizzle western oven jimmy news poodle duchess away darts shed magic bargain queues trays nearly roast social garden bodge teddy attic depot fit morning adverts testcard goodnight'.split(' '), ALL = [...FAMILY, ...A, ...B, ...C, ...D];
+const ORDER = 'quiz leftovers sprouts pigeons choc ghosts half noir binman weather sitcom gravy halfnine court clean snooker choir space scan drizzle western oven jimmy news poodle duchess away darts shed magic bargain queues trays nearly tuesday roast social garden bodge teddy attic depot fit morning adverts testcard goodnight'.split(' '), ALL = [...FAMILY, ...A, ...B, ...C, ...D, ...HEROES];
 export const SHOWS = [...ORDER.map(id => ALL.find(s => s.id === id)).filter(Boolean), ...ALL.filter(s => !ORDER.includes(s.id))];
 
 // between channels: a moment of snow
