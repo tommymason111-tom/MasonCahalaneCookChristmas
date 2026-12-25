@@ -1,0 +1,24 @@
+rdcost3 9s SAYS sharper: strips could not be checked
+rdcost3 54s ready on mighty powers true broke false xr true programs 187
+rdcost3 88s one at a time 
+nobody: middle 10.3 most 15.4 (picture 170, game 6.5) 
+nobody again: middle 9.7 most 27.4 (picture 158, game 5.4) 
+one walker (made in 0.9 ms): middle 10 most 26.3 (picture 0, game 8.2) NEW ? depth,highp,srgb-linear,false,,uv,false, ; antics lambert,highp,srgb,false,,uv,false,false
+one walker (made in 0.6 ms): middle 10.6 most 18.8 (picture 48, game 9.0) 
+one big (made in 0.3 ms): middle 10 most 14.0 (picture 10, game 6.8) 
+one flyer (made in 0.5 ms): middle 9.5 most 17.1 (picture 26, game 4.1) 
+one flyer (made in 0.3 ms): middle 9.2 most 13.4 (picture 22, game 6.4) 
+fighting: middle 9.4 most 26.3 (picture 290, game 11.5) 
+cut 2.3
+arm cut: middle 9.7 most 15.8 (picture 52, game 7.8) 
+rip 1.1
+head ripped: middle 11.3 most 18.5 (picture 0, game 8.6) 
+smash 3.1
+smashed: middle 9.8 most 15.9 (picture 4, game 9.1) 
+half 1.8
+big one in half: middle 8.8 most 14.5 (picture 16, game 7.4) 
+shots: middle 9.1 most 14.3 (picture 58, game 6.7) 
+eyes on: middle 10.3 most 26.6 (picture 0, game 18.8) 
+fx: middle 9.7 most 15.3 (picture 12, game 6.8) 
+rdcost3 89s head pulled head b true k 0.12 d 0.12 grip true, , head b true k 0.17 d 0.16 grip true, , head b true k 0.25 d 0.20 grip true, , head b true k 0.35 d 0.24 grip true, , head b true k 0.47 d 0.29 grip true, , head b true k 0.59 d 0.34 grip true, , head b true k 0.71 d 0.38 grip true, , head b true k 0.84 d 0.43 grip true, , head b true k 0.97 d 0.48 grip true, , head b false k 0.00 d null grip true, IN HAND, head b false k 0.00 d null grip true, IN HAND walker:held hp 2.0 off head d 1.0 y 0.3
+rdcost3 89s PROBLEMS 1 warning sharper: strips could not be checked
