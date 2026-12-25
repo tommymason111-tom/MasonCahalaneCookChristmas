@@ -1,9 +1,0 @@
-q1_sky 0s python there after 0 s, cores 4
-q1_sky 45s [   0.6] house 314009
-[   0.6] lit by ['sky'] 9
-[  20.7] flat things lit (1080, 2048, 3)
-[  43.9] air lit 207566
-q1_sky 45s back sky_1_air.npy 7472504
-q1_sky 45s back sky_1_flat.npy 13271168
-q1_sky 45s done in 44 s
-q1_sky 45s no errors
