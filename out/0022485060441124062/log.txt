@@ -7,3 +7,14 @@ n3 96s AFTER packed true | usual picture 12.7, slowest of 200 45.7 |
    myrtle (about already): got ready in 106 pictures, slowest 74.5 | first seen: 15.4 (drawing 9.7), 20.4 (drawing 13.8), 15.6 (drawing 9.2) | 
    rowan: got ready in 280 pictures, slowest 32.0 | first seen: 11.3 (drawing 7.2), 13.9 (drawing 8.3), 11.7 (drawing 6.3) | 
    the first pictures of the 3 new ones: middle 24.0, worst 55.5 ms | getting them ready: middle 45.0, worst 69.5 ms
+n3 147s BEFORE packed true | usual picture 13.0, slowest of 200 42.0 | 
+   alder (about already): got ready in 30 pictures, slowest 36.3 | first seen: 16.5 (drawing 9.2), 13.2 (drawing 7.6), 11.1 (drawing 7.1) | 
+   basil (about already): got ready in 34 pictures, slowest 23.4 | first seen: 12.7 (drawing 7.8), 15.3 (drawing 9.3), 14.6 (drawing 9.3) | 
+   hazel: got ready in 76 pictures, slowest 19.2 | first seen: 9.2 (drawing 5.1), 10.9 (drawing 6.1), 8.3 (drawing 4.9) | 
+   jasmine (about already): got ready in 32 pictures, slowest 38.2 | first seen: 11.2 (drawing 6.9), 17.6 (drawing 10.6), 12.5 (drawing 7.2) | 
+   myrtle: got ready in 82 pictures, slowest 29.3 | first seen: 11.3 (drawing 7.2), 12.6 (drawing 7.7), 9.3 (drawing 5.7) | 
+   rowan: got ready in 84 pictures, slowest 20.3 | first seen: 9.8 (drawing 6.2), 14.4 (drawing 8.7), 25.9 (drawing 21.1) | 
+   the first pictures of the 3 new ones: middle 12.6, worst 25.9 ms | getting them ready: middle 20.3, worst 29.3 ms
+n3 147s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
