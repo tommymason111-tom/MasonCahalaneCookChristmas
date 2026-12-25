@@ -1,0 +1,29 @@
+r_pc 3s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+r_pc 21s cars 213 good near 41 [["pc-car-3",21.72,20.52],["pc-car-2",21.83,36.36],["pc-car-2",-31.62,16.76],["pc-car-2",-31.78,37.21],["pc-car-4",38.51,0.83],["pc-car-2",48.56,20]]
+r_pc 21s far: word null near false kit false
+r_pc 21s near true spare in 263 ms word BREAK IN glow true 0.81 btn BREAK IN []
+r_pc 21s kind st-3 tris {"body":7735,"door":1356,"card":1283,"in":10752,"lid":264,"steer":1816,"wheel":256,"glass":586,"win":65}
+r_pc 21s tap 1 ms 5.3 true car true cracks 1 taken true
+r_pc 21s tap 2 true
+r_pc 21s broken true locked false live bits 62 alarm 1 in cars true
+r_pc 21s door 1.17 by st-3 btn DRIVE word null bits still 62
+r_pc 21s into before 0
+r_pc 21s in true phase stolen frames [52.9,7.7,9.7,4.1,10.2,2.6] into 0 was [-1.03,-1.03,1.02,1.01] now [1.28,1.03,1.29,1.15] glove x)}}GLOVE BOXpress V
+r_pc 21s door shut 0 eye 1.33 nav unit true turbo true wheel true
+r_pc 21s lid 1.3 yaw 0.76 -0.47 pill {} TAKE IT
+r_pc 21s go 0 1 [21.69,29.43,8.65,"into",0] on
+r_pc 21s go 0.5 1 [18.72,39.39,4.73,"into",0.02] on
+r_pc 21s go 0 1 [9.87,51.82,0.22,"into",0.02] on
+r_pc 21s go 0 -1 [17.36,47.02,-3.6,"into",0.01] on
+r_pc 21s go -1 1 [21.24,52.79,0.11,"into",0.02] on
+r_pc 21s out true blocks 4 dist from start 32.27 head to car 1.5
+r_pc 21s walked at it, stopped at -1.24 0.02
+r_pc 21s gone far: tucked  group true
+r_pc 21s second near pc-car-2 word BREAK IN
+r_pc 21s  word PULL! strain 0 btn PULL!
+r_pc 21s yanks 4 locked false door 1.23
+r_pc 21s door 1.2 to 1.2
+r_pc 21s in 2nd true on SAID ["🔒 Locked. Click the window to smash it, or press C to yank the door","Forward to go, back to stop, sideways to steer","Get everyone in the car! They'll come out to you, or GRAB them and drag them","🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Hold SWAP for the weapon wheel: all six guns are in it","Left click fires, right click aims. X puts it away","Tap Q for the next gun, hold it for the wheel","Come back! You've left 8 of them behind","🔒 Locked. Click the window to smash it, or press C to yank the door","🚗 SOMEBODY'S CAR"]
+r_pc 21s put back: differences [["cars",1324473587,3189114524],["bl",439,454],["co",342,372],["body",97,207],["free",371417902,2674510834],["shade",4136356448,524220804],["kids",420,667],["dc",4,9],["sq",[500501,423232929,297281834,0],[500501,3242970063,2362635288,0]]] word BREAK IN cars 0 pill false
+r_pc 21s hint again true
+r_pc 21s PROBLEMS 2 warning sharper: strips could not be checked
