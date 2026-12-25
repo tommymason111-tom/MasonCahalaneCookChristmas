@@ -1,1 +1,5 @@
 ny_b1 37s in {"little":[true,0,101,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":168}
+ny_b1 66s h sb_step draws 317 triangles 1495226 mid 317,1495226 {"walls":627,"near":48,"from":35,"asked":169,"hid":18,"ready":true}
+ny_b1 66s v sb_step draws 168 triangles 735503 
+ny_b1 93s h road draws 581 triangles 2350056 mid 555,2392264 {"walls":627,"near":48,"from":35,"asked":360,"hid":90,"ready":true}
+ny_b1 93s v road draws 357 triangles 960265 
