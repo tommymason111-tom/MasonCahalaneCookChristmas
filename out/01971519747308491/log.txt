@@ -1,3 +1,30 @@
-dr_tewkes_72 41s 90 doors, trying 72 to 90
-dr_tewkes_72 57s FAILED page.evaluate: Target crashed 
-dr_tewkes_72 57s PROBLEMS 1 CRASH
+dr_tewkes_72 30s 90 doors, trying 72 to 90
+dr_tewkes_72 113s go 1: before middle 8.6 1in20 12.9; opening middle 8.5 1in20 12.5 worst 20; shutting middle 8.5 1in20 12.5 worst 18
+dr_tewkes_72 113s   a cupboard @-5.9,-8.1: usual 11.6, worst 20 ms (in that one: 0 shaders, 17 pictures, 13 buffers, 143 KB); in all 0 shaders, 1438 picture sends, most 2191 KB in one, 166 KB each
+dr_tewkes_72 113s   a cupboard @-5.6,-8: usual 10.1, worst 18 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 143 KB); in all 0 shaders, 1616 picture sends, most 2194 KB in one, 206 KB each
+dr_tewkes_72 113s   a cupboard @-5.5,-8: usual 10.3, worst 18 ms (in that one: 0 shaders, 18 pictures, 11 buffers, 137 KB); in all 0 shaders, 1602 picture sends, most 185 KB in one, 68 KB each
+dr_tewkes_72 113s   the drinks fridge @-6.8,-15: usual 8.7, worst 16 ms (in that one: 0 shaders, 17 pictures, 10 buffers, 122 KB); in all 0 shaders, 1598 picture sends, most 174 KB in one, 67 KB each
+dr_tewkes_72 113s   the oak cupboard @-7,-15.7: usual 8.8, worst 15 ms (in that one: 0 shaders, 16 pictures, 14 buffers, 136 KB); in all 0 shaders, 1398 picture sends, most 145 KB in one, 67 KB each
+dr_tewkes_72 113s   the washing machine @-5.5,-8.1: usual 10.0, worst 16 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 143 KB); in all 0 shaders, 1642 picture sends, most 2191 KB in one, 113 KB each
+dr_tewkes_72 113s   a cupboard @-6.1,-6.7: usual 10.2, worst 16 ms (in that one: 0 shaders, 18 pictures, 10 buffers, 122 KB); in all 0 shaders, 1638 picture sends, most 180 KB in one, 68 KB each
+dr_tewkes_72 113s   a cupboard @-5.6,-8: usual 10.3, worst 16 ms (in that one: 0 shaders, 18 pictures, 13 buffers, 143 KB); in all 0 shaders, 1553 picture sends, most 2192 KB in one, 116 KB each
+dr_tewkes_72 113s   a cupboard @-5.4,-8.4: usual 9.7, worst 15 ms (in that one: 0 shaders, 17 pictures, 12 buffers, 143 KB); in all 0 shaders, 1535 picture sends, most 2191 KB in one, 113 KB each
+dr_tewkes_72 113s   a cupboard @-5.4,-8.3: usual 10.1, worst 16 ms (in that one: 0 shaders, 18 pictures, 13 buffers, 144 KB); in all 0 shaders, 1620 picture sends, most 158 KB in one, 68 KB each
+dr_tewkes_72 113s   Grandad's toolbox @8.7,-16: usual 9.0, worst 14 ms (in that one: 0 shaders, 17 pictures, 14 buffers, 136 KB); in all 1 shaders, 1599 picture sends, most 145 KB in one, 67 KB each
+dr_tewkes_72 113s   the tumble dryer @-7.3,-8.5: usual 9.9, worst 15 ms (in that one: 0 shaders, 17 pictures, 12 buffers, 142 KB); in all 0 shaders, 1564 picture sends, most 154 KB in one, 67 KB each
+dr_tewkes_72 113s   shaders made on opening: Grandad's toolbox 1
+dr_tewkes_72 113s go 2: before middle 8.6 1in20 12.5; opening middle 8.7 1in20 12.7 worst 19; shutting middle 8.8 1in20 12.5 worst 16
+dr_tewkes_72 113s   a cupboard @-6,-6.7: usual 10.3, worst 19 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 143 KB); in all 0 shaders, 1584 picture sends, most 151 KB in one, 68 KB each
+dr_tewkes_72 113s   a cupboard @-5.4,-8.3: usual 9.8, worst 18 ms (in that one: 1 shaders, 18 pictures, 13 buffers, 144 KB); in all 1 shaders, 1584 picture sends, most 248 KB in one, 69 KB each
+dr_tewkes_72 113s   Grandad's shed @7.6,-13.2: usual 8.6, worst 16 ms (in that one: 0 shaders, 18 pictures, 16 buffers, 127 KB); in all 0 shaders, 1674 picture sends, most 149 KB in one, 70 KB each
+dr_tewkes_72 113s   a cupboard @-6.1,-6.7: usual 10.6, worst 18 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 143 KB); in all 0 shaders, 1530 picture sends, most 151 KB in one, 68 KB each
+dr_tewkes_72 113s   a cupboard @-5.6,-8: usual 9.7, worst 16 ms (in that one: 0 shaders, 18 pictures, 12 buffers, 143 KB); in all 0 shaders, 1570 picture sends, most 2192 KB in one, 115 KB each
+dr_tewkes_72 113s   a cupboard @-5.9,-8.1: usual 10.2, worst 16 ms (in that one: 0 shaders, 17 pictures, 15 buffers, 128 KB); in all 0 shaders, 1568 picture sends, most 2197 KB in one, 115 KB each
+dr_tewkes_72 113s   a cupboard @-7.3,-8.2: usual 10.2, worst 16 ms (in that one: 0 shaders, 17 pictures, 14 buffers, 128 KB); in all 0 shaders, 1514 picture sends, most 156 KB in one, 70 KB each
+dr_tewkes_72 113s   the drinks fridge @-6.8,-15: usual 9.3, worst 15 ms (in that one: 0 shaders, 17 pictures, 9 buffers, 121 KB); in all 0 shaders, 1598 picture sends, most 145 KB in one, 67 KB each
+dr_tewkes_72 113s   a cupboard @-7.1,-8.2: usual 10.0, worst 15 ms (in that one: 0 shaders, 17 pictures, 16 buffers, 143 KB); in all 0 shaders, 1530 picture sends, most 149 KB in one, 70 KB each
+dr_tewkes_72 113s   the oak cupboard @-7,-15.7: usual 8.6, worst 14 ms (in that one: 0 shaders, 15 pictures, 11 buffers, 142 KB); in all 0 shaders, 1395 picture sends, most 143 KB in one, 67 KB each
+dr_tewkes_72 113s   Grandad's toolbox @8.7,-16: usual 9.0, worst 14 ms (in that one: 0 shaders, 17 pictures, 14 buffers, 142 KB); in all 0 shaders, 1586 picture sends, most 2190 KB in one, 111 KB each
+dr_tewkes_72 113s   a cupboard @-5.5,-8: usual 10.9, worst 16 ms (in that one: 0 shaders, 18 pictures, 13 buffers, 143 KB); in all 0 shaders, 1534 picture sends, most 2192 KB in one, 116 KB each
+dr_tewkes_72 113s   shaders made on opening: a cupboard 1
+dr_tewkes_72 113s no errors
