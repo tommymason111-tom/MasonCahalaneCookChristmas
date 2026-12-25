@@ -1,5 +1,0 @@
-ph_same 39s turns chip error 1282 said {"turned":7480,"same":3616,"across":397,"ahead":397} in the house {"turned":7401,"same":3616,"across":319,"ahead":319} first 0:0 0:0 0:0
-ph_same 48s &noturns=1 chip error 1282 said {"turned":0,"same":0,"across":0,"ahead":0} in the house {"turned":0,"same":0,"across":0,"ahead":0} first 0:0 0:0 0:0
-ph_same 49s THE SAME, picture by picture: 40 of 40 different ones among them: 1
-ph_same 49s PROBLEMS 81 warning sharper: strips could not be checked
-   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
