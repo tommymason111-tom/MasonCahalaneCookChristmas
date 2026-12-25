@@ -1,2 +1,0 @@
-SH9o 42s programs 164
-SH9o 42s PROBLEMS 2 warning sharper: strips could not be checked
