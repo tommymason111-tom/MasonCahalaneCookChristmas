@@ -2,3 +2,12 @@ sa2 1s   says Failed to load resource: the server responded with a status of 404
 sa2 5s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
 sa2 6s button there: {"asked":18,"there":16,"made":137,"early":137,"left":129}
 sa2 6s   says sharper: strips could not be checked
+sa2 10s 4 s on: {"asked":19,"there":17,"made":167,"early":167,"left":99}
+sa2 13s last card: {"asked":19,"there":17,"made":167,"early":167,"left":99}
+sa2 19s IN after 6.2 s
+sa2 20s in: {"asked":146,"there":144,"made":167,"early":167,"left":99}
+sa2 50s 30 s in: {"asked":168,"there":166,"made":167,"early":167,"left":99}
+sa2 50s 0 not there:
+sa2 50s gl error 0
+sa2 50s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
