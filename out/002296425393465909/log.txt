@@ -1,0 +1,3 @@
+rb_ab1 6s old SAYS sharper: strips could not be checked
+rb_ab1 97s old in ice true food 30 neighbours 0 walls true hide undefined shaders 237 tier undefined garden 3.3,-12.1
+rb_ab1 222s new in ice true food 30 neighbours 1 walls true hide undefined shaders 224 tier undefined garden 3.3,-12.1

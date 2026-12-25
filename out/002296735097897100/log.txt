@@ -1,0 +1,12 @@
+E1d 7s SAYS sharper: strips could not be checked
+E1d 19s old in 146 shaders, quality medium, headset true, version 2.128.0
+E1d 19s old opened after 18.7 s
+E1d 39s old FIRST 20 s, turning pictures 1331 usual 6.3 one in 20 9.8 one in 100 12.6 worst 32 16 14 over 13.9 0.5% over 25 1 | gaps one in 100 33.1 worst 56
+E1d 59s old GARDEN 20 s, turning pictures 1330 usual 6.0 one in 20 10.0 one in 100 12.1 worst 18 16 15 over 13.9 0.2% over 25 0 | gaps one in 100 34.2 worst 65
+E1d 99s old SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 3 pictures 2515 usual 6.8 one in 20 11.2 one in 100 14.5 worst 21 21 20 over 13.9 1.3% over 25 0 | gaps one in 100 34.4 worst 48
+E1d 115s new in 148 shaders, quality medium, headset true, version 2.129.0
+E1d 115s new opened after 16.1 s
+E1d 135s new FIRST 20 s, turning pictures 1229 usual 6.9 one in 20 11.3 one in 100 14.6 worst 30 21 20 over 13.9 1.4% over 25 1 | gaps one in 100 37.8 worst 44
+E1d 155s new GARDEN 20 s, turning pictures 1281 usual 6.3 one in 20 10.2 one in 100 13.8 worst 29 28 21 over 13.9 0.9% over 25 2 | gaps one in 100 39.0 worst 62
+E1d 196s new SUIT AND FIGHT 40 s, turning suit on 11 ms, bad 8 pictures 2411 usual 7.6 one in 20 11.6 one in 100 15.2 worst 27 24 22 over 13.9 1.8% over 25 1 | gaps one in 100 35.8 worst 85
+E1d 196s PROBLEMS 1 warning sharper: strips could not be checked
