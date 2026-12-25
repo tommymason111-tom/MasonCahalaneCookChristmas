@@ -1,0 +1,28 @@
+XTAP 19s in {"at":[1.47,0.64,-2.82],"phone":[-3.13,0.5275,-3.38]}
+XTAP 19s case tapped {"x":215,"y":361,"over":"CANVAS"}
+XTAP 19s went [true,"there",32]
+XTAP 19s walk 2.78
+XTAP 20s home tapped {"x":215,"y":363,"over":"CANVAS"}
+XTAP 20s back [true,"there","1217.05",false]
+XTAP 20s to phone FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'x')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:264)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+XTAP 20s phone tapped {"x":-678,"y":159,"over":null}
+XTAP 20s got [null,"EAT",0,0,0,"none"]
+XTAP 20s SELFIE tapped {"x":0,"y":0}
+XTAP 20s come FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:118)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+XTAP 20s snap ["off",0,false]
+XTAP 20s selfie again [null,"off"]
+XTAP 21s restart in selfie {"before":{"away":true,"selfie":"off","case":"there"},"ms":14,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+XTAP 22s beach again true
+XTAP 23s restart at beach {"before":{"away":true,"selfie":"off","case":"there"},"ms":6,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+XTAP 23s mid fade [false,true,"going"]
+XTAP 24s restart mid fade {"before":{"away":false,"selfie":"off","case":"going"},"ms":4,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":["lisa"],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+XTAP 24s closing {"on":true,"after":false,"dark":null,"mine":null,"loose":false,"tap":"(ray, reach = 3) => { if (this.can() && "}
+XTAP 24s PROBLEMS 3 warning sharper: strips could not be checked
+   to phone
+   come
