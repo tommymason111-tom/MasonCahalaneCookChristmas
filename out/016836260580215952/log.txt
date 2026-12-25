@@ -1,2 +1,15 @@
-lg2_first7road 98s FAILED page.evaluate: Target crashed 
-lg2_first7road 98s PROBLEMS 1 CRASH
+lg2_first7road 53s there 164 programs, used 105
+lg2_first7road 76s ANS 
+turning 195 | WAS THERE | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | differs: 
+turning 240 | NEW | park: signs | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light | differs: 
+out pistol | WAS THERE | ShaderMaterial | ShaderMaterial  dream fx Mesh    light | differs: 
+shot pistol | WAS THERE | MeshLambertMaterial | MeshLambertMaterial  dream shells Mesh  inst  light | differs: 
+out raygun | WAS THERE | ShaderMaterial | ShaderMaterial   Mesh gun ray   light | differs: 
+shot minigun | WAS THERE | ShaderMaterial | ShaderMaterial  gun red hot Mesh gun gn_mini_barrels   light | differs: 
+NAMES LOOKED UP LATE
+turning 195 | MeshBasicMaterial | MeshBasicMaterial   Mesh    light | was there | used 4 | basic,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,0,
+turning 240 | park: signs | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light | new | used 1 | lambert,highp,srgb,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,4,0,0,2,0,1,0,0,0,0,1,4,0
+UP
+turning 180 | texSubImage2D | 2048k | 1024x512 HTMLCanvasElement | 2.8 ms | SpriteMaterial   Sprite    light
+turning 240 | texSubImage2D | 4096k | 1024x1024 ImageBitmap | 2.1 ms | MeshLambertMaterial park: signs park: entrance signs Mesh park: entrance far   light
+lg2_first7road 76s no errors
