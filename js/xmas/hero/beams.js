@@ -107,7 +107,7 @@ export class Beams {
   // ---------------------------------------------------------------- rings of air
   ring(p, n, { r0 = 0.3, r1 = 3, life = 0.8, wide = 0.25, a = 0.6, go = 0 } = {}) { const L = this.rings, T = this.T.value, i = L.next(T, life); L.set(0, i, p.x, p.y, p.z, T); L.set(1, i, n.x, n.y, n.z, life); L.set(2, i, r0, r1, wide, a); L.set(3, i, go, 0, 0, 0); }
   // ----------------------------------------------------------------
-  update(dt) { this.T.value += dt; const T = this.T.value, L = this.beams; G = this.glows; L.top = this.on; L.end = G.end = 1e9; L.send(T); G.top = this.shine; G.send(T); this.on = this.shine = 0; this.bits.send(T); this.marks.send(T); this.rings.send(T); }
+  update(dt) { this.T.value += dt; const T = this.T.value, L = this.beams, G = this.glows; L.top = this.on; L.end = G.end = 1e9; L.send(T); G.top = this.shine; G.send(T); this.on = this.shine = 0; this.bits.send(T); this.marks.send(T); this.rings.send(T); }
   get live() { return this.lots.some(l => l.mesh.visible); }
   clear() { this.on = this.shine = 0; for (const l of this.lots) { l.top = l.at = 0; l.end = 0; l.lo = 1e9; l.hi = -1; l.g.instanceCount = 0; l.mesh.visible = false; } for (const q of this.trail) q.on = false; }
   dispose() { for (const l of this.lots) l.dispose(); this.sq.dispose(); this.rg.dispose(); this.all.removeFromParent(); if (ATLAS) { ATLAS.dispose(); ATLAS = null; } }
