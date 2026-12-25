@@ -1,5 +1,0 @@
-fB5 36s {"q":"medium","build":"medium","doors":["shed 1","shed 2","drinks fridge","the sideboard","a kitchen cupboard","a drawer","a wall cupboard","the dishwasher","the oven","the freezer's door","the fridge's door","the living room door","the airing cupboard","the back door","the front door","the vanity cupboard","the wardrobe","a bedside drawer","the red bedroom door","the yellow bedroom door","the en-suite door","the bathroom door","the French doors"]}
-fB5 45s k_oven40 draws 216 triangles 642168 
-fB5 47s x_ovennote draws 203 triangles 623728 
-fB5 47s memory {"geometries":385,"textures":332}
-fB5 47s PROBLEMS 1 warning sharper: strips could not be checked
