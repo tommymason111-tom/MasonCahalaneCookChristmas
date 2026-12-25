@@ -1,4 +1,0 @@
-T1q 60s in {"at":[-2.85,2.39,3.14],"k":0,"n":7,"t":20945,"fwd":[0,0,1]}
-T1q 73s open 1
-T1q 86s touch {"log":["1 1 tinsel false false true false true 0,-0.35,0 0.08,0,0.2","1 1 tinsel false false true false true 0,-0.35,0 0.08,0,0.2","1 1 tinsel false false true false true 0,-0.35,0 0.08,0,0.2","1 1 tinsel false false true false true 0,-0.35,0 0.08,0,0.2","1 1 tinsel false false true false true 0,-0.35,0 0.08,0,0.2","1 1 tinsel false false true false true 0,-0.35,0 0.08,0,0.2","3 1  false false true false true 0.083,-0.18,-0.565 0.08,0,0.2","3 1 sunny false false true false true 0,-0.35,0 0.08,0,0.2","3 1 sunny false false true false true 0,-0.35,0 0.08,0,0.2","3 1 sunny false false true false true 0,-0.35,0 0.08,0,0.2","3 1 sunny false false true false true 0,-0.35,0 0.08,0,0.2","3 1 sunny false false true false true 0,-0.35,0 0.08,0,0.2"],"tinsel":"tinsel","sunny":"sunny"}
-T1q 88s no errors
