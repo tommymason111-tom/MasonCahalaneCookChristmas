@@ -704,8 +704,9 @@ window.__ls = (k) => { const order = ['family', 'house', 'go'], i = order.indexO
     $('#ready-av').innerHTML = face(sel.me); $('#ready-av').style.setProperty('--c', f.color); $('#ready-who').textContent = DEV ? '>_ DEVELOPER MODE' : `You're ${f.name}`; $('#ready-what').textContent = `${m.ico} ${m.name} · ${p.ico} ${p.name}`; } };
 
 // ---------------------------------------------------------------- the settings cog: version, updates, developer mode
-const when = (v) => { const w = GAME_WHEN[v]; if (!w) return ''; const d = new Date(w + ':00Z');
-  return d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' }).replace(/ (am|pm)$/, '$1'); };
+// (one of the browser's date writers for the lot: it made a new one for every version there's ever been, a twentieth of a second and more of the title page's opening)
+const DAY = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' });
+const when = (v) => { const w = GAME_WHEN[v]; return w ? DAY.format(new Date(w + ':00Z')).replace(/ (am|pm)$/, '$1') : ''; };
 $('#set-version').textContent = 'v' + GAME_VERSION; $('#set-date').textContent = when(GAME_VERSION); $('#title-ver').textContent = (TEST ? 'TEST PAGE · v' : 'v') + GAME_VERSION; if (TEST) document.title = 'TEST · ' + document.title;
 $('#set-updates').innerHTML = GAME_UPDATES.map(([v, list]) => `<div class="upd"><b>v${v}${when(v) ? ` <i>${when(v)}</i>` : ''}</b><ul>${list.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('');
 // the book of surprises (book.js), under PLAY: how many have been found
