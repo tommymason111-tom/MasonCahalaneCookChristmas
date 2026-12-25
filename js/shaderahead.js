@@ -2,10 +2,10 @@
 // a tenth of a second or more over each one: after an update, when none of them are remembered from last time, that was most of the wait in the hallway. But they're the same ones every
 // time. So a list of them, finished, goes with the game (assets/ready/shaders.*.bin, tools/shaders.mjs), and they're started from the title page on, a few at a time, while the house is still coming
 // down and you're choosing who to be. When three.js comes to make one, and it's word for word the same, it's given the one that's there.
-//   shadersAhead(renderer, { place, how })     place(): the house most likely wanted.  how(): 'title' | 'hall' | 'go' | 'in', and 'no' for not now
+//   shadersAhead(renderer, { place, how })     place(): the house most likely wanted.  how(): 'title' | 'hall' | 'go' | 'in', 'soon' for not in this picture, and 'no' for not now
 //   .said()                                    how many were asked for, and how many were there already (the black box)
 // One that isn't on the list (or has changed since the list was made) is made the way it always was, and kept in mind on the device for next time.
-import LIST from './shaderlist.js';
+import LIST from './shaderlist.js'; import { chipBegun } from './chipload.js';
 const DB = 'xm-shaders', MOST = 160, key = (v, f, a) => a + '\u0000' + v + '\u0000' + f, PAR = 0x91B1;
 const db = () => new Promise((done, no) => { const q = indexedDB.open(DB, 1); q.onupgradeneeded = () => q.result.createObjectStore('s'); q.onsuccess = () => done(q.result); q.onerror = () => no(q.error); });
 const inDb = async (mode, fn) => { const d = await db(); try { return await new Promise((done, no) => { const t = d.transaction('s', mode), r = fn(t.objectStore('s')); t.oncomplete = () => done(r && r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };
@@ -30,18 +30,18 @@ export function shadersAhead(renderer, { place, how }) {
   // ---- the list
   const text = (L) => { let s = ''; for (let i = L[0]; i < L[1]; i++) s += (i > L[0] ? '\n' : '') + lines.t[lines.n[i]]; return s; }, names = new Set(), known = (k) => names.has(k);
   const made = (o) => { if (!o.v) { o.v = text(o.L[0]); o.f = text(o.L[1]); } if (!o.k) o.k = key(o.v, o.f, o.a); return o; };
-  const make = (o) => { const p = P.createProgram.call(gl), L = [[35633, o.v], [35632, o.f]].map(([t, x]) => { const s = P.createShader.call(gl, t); P.shaderSource.call(gl, s, x); P.compileShader.call(gl, s); P.attachShader.call(gl, p, s); return s; }); if (o.a) P.bindAttribLocation.call(gl, p, 0, o.a); P.linkProgram.call(gl, p); p.xmKey = o.k; for (const s of L) P.deleteShader.call(gl, s);
+  const make = (o) => { const p = P.createProgram.call(gl), L = [[35633, o.v], [35632, o.f]].map(([t, x]) => { const s = P.createShader.call(gl, t); P.shaderSource.call(gl, s, x); P.compileShader.call(gl, s); P.attachShader.call(gl, p, s); return s; }); if (o.a) P.bindAttribLocation.call(gl, p, 0, o.a); P.linkProgram.call(gl, p); chipBegun(p); p.xmKey = o.k; for (const s of L) P.deleteShader.call(gl, s);
     const h = pool.get(o.k); if (h) h.push(p); else pool.set(o.k, [p]); spare++; o.v = o.f = null; said.made++; return p; };
   const done = (g) => { if (par) return P.getProgramParameter.call(gl, g.p, PAR); if (!g.s) return true; const w = P.clientWaitSync.call(gl, g.s, 0, 0); if (w === 0x911B) return false; P.deleteSync.call(gl, g.s); return true; };
   const rest = (ms) => new Promise(r => setTimeout(r, ms));
   const run = async () => {
-    while (!dead) { const w = how(), at = place(); if (w === 'no') { await rest(100); continue; }
+    while (!dead) { const w = how(), at = place(); if (w === 'no') { await rest(100); continue; } if (w === 'soon') { await rest(6); continue; }      // (soon: not in this picture of the hallway. steady.js)
       for (const g of going) if (done(g) || performance.now() - g.at > 8000) going.delete(g);      // (never held up by one that doesn't answer)
       const few = w === 'title' ? 3 : w === 'go' ? 2 : 1; if (going.size >= few) { await rest(w === 'title' ? 4 : 12); continue; }
       const mine = (o) => o.h === '' || o.h.includes(at[0]), find = (f) => todo.findIndex(f); let i = find(o => !o.late && mine(o));      // (what this house is stood on; then, with nobody in the headset yet or only choosing, what the other one is; then what turns up once you're in and about)
       if (i < 0 && (w === 'title' || w === 'hall')) i = find(o => !o.late); if (i < 0 && w !== 'go') i = find(mine); if (i < 0) { if (!todo.length) return; await rest(w === 'in' ? 2000 : 300); continue; } const o = todo[i];
       todo.splice(i, 1); try { made(o); names.add(o.k); if (asked(o)) continue; const p = make(o); if (w === 'title') said.early++; going.add({ p, at: performance.now(), s: par ? null : P.fenceSync.call(gl, 0x9117, 0) }); P.flush.call(gl); } catch (e) { console.warn('shaders ahead', e); return; }
-      await rest(w === 'title' ? 0 : w === 'go' ? 8 : w === 'hall' ? 40 : 250); } };      // (you're stood in the hallway, or playing: one, then a breather)
+      await rest(w === 'title' ? 0 : w === 'go' ? 8 : w === 'hall' ? 14 : 250); } };      // (you're stood in the hallway, or playing: one, then a breather)
   const asked = (o) => { if (missed.has(o.k) && !o.twice) { missed.delete(o.k); return true; } return false; };      // (three.js got there first)
   const start = async () => { try { own = Object.values((await inDb('readonly', s => s.get('own'))) || {}); } catch (e) {}
     try { const r = await fetch(new URL('../assets/ready/' + LIST.f, import.meta.url)); if (r.ok) { const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(b).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); lines = { t: j.t, n: new Uint16Array(b.slice(4 + n)) }; todo = j.s.map(([v0, v1, f1, a, h, late]) => ({ L: [[v0, v1], [v1, f1]], a, h, late: !!late })); } } catch (e) { console.warn('shaders ahead', e); }
