@@ -1,0 +1,5 @@
+E1b 23s SAYS sharper: strips could not be checked
+E1b 51s old in 149 shaders, quality medium, headset true, version 2.128.0
+E1b 51s old opened after 51.3 s
+E1b 72s old FIRST 20 s, turning pictures 531 usual 19.1 one in 20 29.8 one in 100 42.5 worst 81 65 59 over 13.9 90.0% over 25 77 | gaps one in 100 84.1 worst 131
+E1b 92s old GARDEN 20 s, turning pictures 563 usual 14.9 one in 20 31.0 one in 100 43.5 worst 60 58 48 over 13.9 58.1% over 25 55 | gaps one in 100 107.5 worst 155
