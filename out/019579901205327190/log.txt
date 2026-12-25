@@ -1,0 +1,24 @@
+Lfling 41s visit 1: picked to in 18.8 s
+Lfling 44s visit 1: click to first picture 44 ms
+Lfling 44s v1 0 first 3s: 127 pictures, gap middle 23.0 1in20 56 worst 152; own middle 2.9 1in20 10.0 worst 46; between middle 19.5 1in20 50
+Lfling 44s v1 1 start: 137 pictures, gap middle 19.3 1in20 59 worst 99; own middle 1.6 1in20 6.1 worst 15; between middle 17.3 1in20 58
+Lfling 44s v1 2 who: 112 pictures, gap middle 28.0 1in20 79 worst 113; own middle 2.0 1in20 6.7 worst 10; between middle 24.6 1in20 78
+Lfling 44s v1 3 house: 117 pictures, gap middle 27.5 1in20 71 worst 205; own middle 1.9 1in20 5.8 worst 8; between middle 25.0 1in20 67
+Lfling 44s v1 4 what: 121 pictures, gap middle 23.2 1in20 68 worst 99; own middle 1.9 1in20 6.0 worst 99; between middle 20.7 1in20 58
+Lfling 44s v1 5 lights: 320 pictures, gap middle 42.5 1in20 154 worst 221; own middle 1.8 1in20 9.8 worst 138; between middle 40.3 1in20 144
+Lfling 44s v1 6 in: 38 pictures, gap middle 62.3 1in20 138 worst 139; own middle 34.2 1in20 58.5 worst 63; between middle 23.9 1in20 76
+Lfling 44s longest: 221(10) photos>photos +22.1, 212(6) spawns>spawns +21.3, 210(1) details>details +26.4, 205(0) details>warm-frame +13.5, 200(8) photos>photos +22.5, 194(3) photos>photos +23.1, 189(3) warm-tex>warm-geo +30.8, 189(138) vr-frame>vr-frame +35.2, 186(10) level>level +19.1, 183(1) photos>photos +22.3, 183(5) photos>photos +22.8, 180(3) details>details +26.1, 178(4) details>details +24.4, 175(1) details>details +27.1, 173(7) photos>photos +23.5, 159(1) details>details +25.1, 154(1) details>details +24.1, 152(46) vr-session>hall-all +0.0, 148(4) details>details +27.4, 145(109) rehearsed>vr-frame +35.1, 143(1) spawns>spawns +21.7, 141(4) details>details +26.9
+Lfling 44s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:43277/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:43277/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhost:43277/js/
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:43277/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:43277/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:43277/js/pace.
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:43277/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:43277/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:43277/js/pace.j
