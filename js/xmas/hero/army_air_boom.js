@@ -2,12 +2,19 @@
 //   B = new Boom(H)   await B.load()   B.bang(at, size)   B.smoke(p, size, dark, secs)   B.fire(p, size, v)   B.spark(p, v, size, hue)   B.foam(p, size, v)   B.streak(...)   B.ring(p, size)
 //   and for things that are there all the time, asked for afresh every picture:   B.disc(p, normal, radius, how much, tail)   B.flame(p, way, long, wide, how hot)   B.lamp(p, size, r, g, b)
 // IN THE HEADSET: nothing flashes over and over, a bang's bright for a quarter of a second and never all you can see; and any bit of it within a couple of metres of your eyes fades right out.
-import * as THREE from 'three'; import { step } from '../../pace.js';
+import * as THREE from 'three'; import { slowly } from '../../pace.js';
 const MOST = 460, N = 14, rnd = (a, b) => a + Math.random() * (b - a), V = () => new THREE.Vector3(), _v = V(), clamp = THREE.MathUtils.clamp;
 const SMOKE = 0, FIRE = 1, GLOW = 2, DISC = 3, FLAME = 4, RING = 5, FOAM = 6, STREAK = 7, CONE = 8;
 // (cloudy noise, the same on every side: four lots of it, each finer than the last, in one small picture)
-async function cloud() { const n = 128, D = new Uint8Array(n * n * 4), lat = (c, s) => { const g = new Float32Array(c * c); let q = s; for (let i = 0; i < g.length; i++) { q = (q * 16807) % 2147483647; g[i] = q / 2147483647; } return (x, y) => { const u = x * c / n, v = y * c / n, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, p = a * a * (3 - 2 * a), r = b * b * (3 - 2 * b), at = (i, j) => g[(j % c) * c + (i % c)]; return (at(i, j) * (1 - p) + at(i + 1, j) * p) * (1 - r) + (at(i, j + 1) * (1 - p) + at(i + 1, j + 1) * p) * r; }; };
-  const L = [0, 1].map(k => [4, 8, 16, 32].map((c, i) => lat(c, 7 + i * 31 + k * 977))); for (let y = 0; y < n; y++) { if (y % 8 === 7) await step(); for (let x = 0; x < n; x++) { const o = (y * n + x) * 4; for (let k = 0; k < 2; k++) { const s = L[k][0](x, y) * 0.5 + L[k][1](x, y) * 0.27 + L[k][2](x, y) * 0.15 + L[k][3](x, y) * 0.08; D[o + k] = clamp((s - 0.5) * 1.7 + 0.5, 0, 1) * 255; } D[o + 2] = L[0][3](x, y) * 255; D[o + 3] = 255; } }
+// (exactly the numbers it always had, a square of it at a time instead of a dot: each dot used to work out all over again where it was in eight different squares)
+function cloudRow(g, c, h, y, n, F, D) { const w = n / c, j = y / w | 0, b = y / w - j, r = b * b * (3 - 2 * b), A = j * c, B = (j + 1) % c * c; for (let i = 0, o = y * n; i < c; i++) { const e = (i + 1) % c, a0 = g[A + i], a1 = g[A + e], b0 = g[B + i], b1 = g[B + e]; for (let x = 0; x < w; x++, o++) { const a = x / w, p = a * a * (3 - 2 * a), s = (a0 * (1 - p) + a1 * p) * (1 - r) + (b0 * (1 - p) + b1 * p) * r; F[o] += s * h; if (D) D[o * 4 + 2] = s * 255; } } }
+function cloudPut(F, D, k, o, to) { for (; o < to; o++) { D[o * 4 + k] = clamp((F[o] - 0.5) * 1.7 + 0.5, 0, 1) * 255; D[o * 4 + 3] = 255; } }
+function* clouds(n) { const D = new Uint8Array(n * n * 4), F = new Float64Array(n * n), H = [0.5, 0.27, 0.15, 0.08];
+  for (let k = 0; k < 2; k++) { F.fill(0); for (let l = 0; l < 4; l++) { const c = 4 << l, g = new Float32Array(c * c); let q = 7 + l * 31 + k * 977; for (let i = 0; i < g.length; i++) { q = (q * 16807) % 2147483647; g[i] = q / 2147483647; }
+    for (let y = 0; y < n; y++) { if (y % 16 === 15) yield; cloudRow(g, c, H[l], y, n, F, l === 3 && !k ? D : null); } }
+    for (let y = 0; y < n; y += 32) { yield; cloudPut(F, D, k, y * n, (y + 32) * n); } }
+  return D; }
+async function cloud() { const n = 128, D = await slowly(clouds(n));
   const t = new THREE.DataTexture(D, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }
 const VERT = `attribute vec4 aP, aC, aK, aD; varying vec2 vP; varying vec4 vC; varying vec4 vK; varying float vN;
 void main() { float k = aK.x; vP = position.xy * 2.0; vC = aC; vK = aK; vec4 q;
