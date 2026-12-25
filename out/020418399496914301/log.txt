@@ -9,3 +9,38 @@ w3Sa 21s    choosing: 479 pictures, gap middle 17 1in20 42 worst 111, over 50: 1
 w3Sa 21s    lights: 20 pictures, gap middle 26 1in20 69 worst 69, over 50: 2 over 100: 0; own middle 1.1
 w3Sa 21s    house: 123 pictures, gap middle 22 1in20 37 worst 47, over 50: 0 over 100: 0; own middle 11.7
 w3Sa 21s    own in the house, each half second: 13.7 15.8 12.0 10.1 11.5 10.2
+w3Sa 42s NEW karen:sandybay:hangry: button at 3 s, title 1500 ms, last card at 9963; IN 2586 ms after the last card, 8 there
+w3Sa 42s    TITLE: 1503 ms, fair 823 (ran 664, stood in line 680; graphics ran 837, in line 800)
+w3Sa 42s    CARDS: 10012 ms, fair 7302 (ran 3929, stood in line 2710; graphics ran 7132, in line 6429)
+w3Sa 42s    AFTER THE LAST: 2550 ms, fair 1930 (ran 1178, stood in line 620; graphics ran 1226, in line 1112)
+w3Sa 42s    FIRST SECONDS: 3116 ms, fair 2456 (ran 1426, stood in line 660; graphics ran 1734, in line 1427)
+w3Sa 42s    147 shaders; early 73; rehearsed 115.4 55.3 23.9 38.7 20.9 25.9 14.7 14.4 20 15.5 16.3 18.7 15.5 14.1 30.6 18.8 22.2 16.7 19.3 11.1 21.1 20.6 19.1 18.6 20.2 15.5
+w3Sa 42s    marks: menu-done -4562, models-in -4558, hall -4469, hall-made -4263, begun -2954, files -2951, level -2905, hall-hands -2385, hall-up -1634, vr-click 5, vr-session 13, hall-all 93, atlas 2200, spawns 2382, photos 2536, light 4046, warmup 4046, family-ahead 4047, details 4047, compiled 6470, linked 6508, warm-tex 6509, warm-refl 9226, warm-geo 9226, go 9577, warm-frame 10457, made 10474, waiting 10474, chosen 10474, family 10478, in-joan 10479, in-lisa 10485, in-tommy 10505, in-charli 10875, in-paul 10876, in-michael 10877, in-sophie 10892, in-jimmy 10894, photos-late 10895, all-in 10908, ready 10908, ready 10912, left-done 10961, walls 11120, sent 11296, nearly 12448, rehearsed 12448, vr-frame 12451
+w3Sa 42s    choosing: 435 pictures, gap middle 19 1in20 53 worst 97, over 50: 29 over 100: 0; own middle 1.4
+w3Sa 42s    lights: 98 pictures, gap middle 26 1in20 47 worst 88, over 50: 2 over 100: 0; own middle 1.3
+w3Sa 42s    house: 100 pictures, gap middle 28 1in20 47 worst 71, over 50: 4 over 100: 0; own middle 13.8
+w3Sa 42s    own in the house, each half second: 16.7 15.3 12.1 13.3 10.9 13.0
+w3Sa 67s NEW karen:sandybay:hangry: button at 3 s, title 1500 ms, last card at 10001; IN 6229 ms after the last card, 8 there
+w3Sa 67s    TITLE: 1509 ms, fair 900 (ran 717, stood in line 609; graphics ran 956, in line 701)
+w3Sa 67s    CARDS: 10044 ms, fair 5731 (ran 3323, stood in line 4313; graphics ran 4906, in line 6977)
+w3Sa 67s    AFTER THE LAST: 6152 ms, fair 4192 (ran 1940, stood in line 1960; graphics ran 3599, in line 3951)
+w3Sa 67s    FIRST SECONDS: 3162 ms, fair 2228 (ran 1267, stood in line 934; graphics ran 1212, in line 1402)
+w3Sa 67s    148 shaders; early 75; rehearsed 161.7 70.9 33.2 27.3 38.8 41.6 25.8 23.2 12.3 17.5 13.4 11.5 12.7 12 23.8 24.7 24 18.2 22.9 16 21.5 22.8 24.3 50.3 23.6 46.5
+w3Sa 67s    marks: menu-done -3825, models-in -3819, hall -3689, hall-made -3553, hall-hands -2247, begun -2157, files -2154, level -2097, hall-up -1628, vr-click 12, vr-session 16, hall-all 31, atlas 3076, spawns 3182, photos 3432, light 6253, warmup 6253, family-ahead 6254, details 6254, compiled 7516, linked 7548, warm-tex 7548, go 9646, warm-refl 11864, warm-geo 11864, warm-frame 13536, made 13568, waiting 13568, chosen 13568, family 13569, in-joan 13569, in-lisa 13575, in-tommy 13585, in-charli 14137, in-paul 14140, in-michael 14141, in-sophie 14143, in-jimmy 14144, photos-late 14156, all-in 14167, ready 14168, ready 14173, left-done 14243, walls 14438, sent 14625, nearly 16057, rehearsed 16057, vr-frame 16063
+w3Sa 67s    choosing: 348 pictures, gap middle 25 1in20 60 worst 134, over 50: 35 over 100: 3; own middle 1.7
+w3Sa 67s    lights: 170 pictures, gap middle 30 1in20 95 worst 134, over 50: 32 over 100: 7; own middle 1.4
+w3Sa 67s    house: 87 pictures, gap middle 31 1in20 56 worst 77, over 50: 8 over 100: 0; own middle 16.5
+w3Sa 67s    own in the house, each half second: 18.6 20.7 13.7 14.1 17.8 14.3
+w3Sa 89s OLD karen:sandybay:hangry: button at 4 s, title 1500 ms, last card at 9791; IN 3477 ms after the last card, 8 there
+w3Sa 89s    TITLE: 1501 ms, fair 1212 (ran 1132, stood in line 289; graphics ran 1095, in line 394)
+w3Sa 89s    CARDS: 9856 ms, fair 6652 (ran 3207, stood in line 3204; graphics ran 5517, in line 5771)
+w3Sa 89s    AFTER THE LAST: 3449 ms, fair 2335 (ran 1261, stood in line 1114; graphics ran 1659, in line 1975)
+w3Sa 89s    FIRST SECONDS: 3151 ms, fair 2311 (ran 1375, stood in line 840; graphics ran 1175, in line 1173)
+w3Sa 89s    150 shaders; early 92; rehearsed 143 61 44 35.5 25.9 18.8 60 18.2 23.2 13.9 16 11 18.3 15.4 29.2 17.4 23.2 14.5 16.9 19.8 41.1 27.3 17.2 35.4 38.7 38.2
+w3Sa 89s    marks: menu-done -4893, models-in -4884, hall -4772, hall-made -4561, begun -3240, files -3238, level -3182, hall-hands -2372, hall-up -1598, atlas -120, spawns -67, vr-click 4, vr-session 6, hall-all 15, photos 1159, light 3289, warmup 3289, family-ahead 3290, details 3307, compiled 5564, linked 5613, warm-tex 5615, go 9498, warm-refl 9681, warm-geo 9842, warm-frame 10780, made 10797, waiting 10797, chosen 10797, family 10798, in-joan 10799, in-lisa 10802, in-tommy 10803, in-charli 11195, in-paul 11199, in-michael 11200, in-sophie 11201, in-jimmy 11202, photos-late 11203, all-in 11206, ready 11207, ready 11220, left-done 11269, walls 11481, sent 11729, nearly 13148, rehearsed 13157, vr-frame 13159
+w3Sa 89s    choosing: 400 pictures, gap middle 19 1in20 62 worst 107, over 50: 29 over 100: 1; own middle 1.4
+w3Sa 89s    lights: 102 pictures, gap middle 28 1in20 70 worst 165, over 50: 19 over 100: 2; own middle 1.4
+w3Sa 89s    house: 88 pictures, gap middle 33 1in20 55 worst 80, over 50: 8 over 100: 0; own middle 18.0
+w3Sa 89s    own in the house, each half second: 25.0 19.7 19.9 18.0 17.5 15.1
+w3Sa 89s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
