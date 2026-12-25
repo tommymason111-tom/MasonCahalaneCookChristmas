@@ -1,16 +1,17 @@
-// WHAT LIGHT AND WIND LOOK LIKE (mighty.js, sunny.js): beams, the glowing line they leave, sparks, steam, confetti and rings of air. Four drawings for all of it, however much there is, and none at all
+// WHAT LIGHT AND WIND LOOK LIKE (mighty.js, sunny.js): beams, the glowing line they leave, sparks, steam, confetti and rings of air. Five drawings for all of it, however much there is, and none at all
 // when there's nothing about: everything's one square (or one ring) copied, and the graphics chip works out where each has got to from when it set off. So a puff costs this side a dozen numbers, once.
 // All made once (ready), used over and over: nothing new is made while you're playing. No real lights.
 //
 //   B = new Beams(scene)              B.all: the lot, to be made ready before it's wanted (early.js)
 //   B.beam(i, a, b, o)                from a to b, this picture only: ask again each picture. i: which (0 to 5). o: LOOKS.eyes, .palm...
+//   B.glow(p, size, col, a)           a soft round light at p, this picture only (a ball of sunshine, a warm hand, where a beam lands)
 //   B.mark(i, p, n, w)                the beam's end is on something solid at p, facing n: the line it leaves goes on from where it was. B.lift(i): it's come away
 //   B.puff(p, v, o)                   one soft bit: { life, s0, s1, a, col, glow (0 in the way, 1 only light), drag, rise, wob, shape (0 puff, 1 a scrap of paper, 2 dot, 3 star) }
 //   B.sparks(p, n, many, col)   B.steam(p, k)   B.dust(p, n, many, k)   B.confetti(p, dir, many, k)
 //   B.ring(p, n, o)                   a ring of air: { r0, r1, life, wide, a, go (metres a second along n), col }
 //   B.update(dt)   B.clear()   B.dispose()
 import * as THREE from 'three';
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _v = V(), _c = new THREE.Color(), rnd = (a, b) => a + Math.random() * (b - a), BEAMS = 6, BITS = 420, MARKS = 260, RINGS = 10;
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _v = V(), _c = new THREE.Color(), rnd = (a, b) => a + Math.random() * (b - a), BEAMS = 6, GLOWS = 24, BITS = 420, MARKS = 260, RINGS = 10;
 // (warm as a toaster's bars; sunlight; and what's in the middle of each: nearly white)
 export const LOOKS = { eyes: { w: 0.017, mid: 0xfff0d2, col: 0xff7a1c, from: 0.42, a: 1 }, palm: { w: 0.075, mid: 0xfffbe8, col: 0xffb52e, from: 0.10, a: 0.95 }, hug: { w: 0.05, mid: 0xffffff, col: 0xffd98a, from: 0.1, a: 0.7 } };
 
@@ -45,6 +46,11 @@ const BIT_V = `attribute vec4 iA; attribute vec4 iB; attribute vec4 iC; attribut
 const BIT_F = `uniform sampler2D map; varying vec2 vUv; varying vec4 vC; varying float vG; void main() { float a = texture2D(map, vUv).a * vC.a; if (a < 0.004) discard; gl_FragColor = vec4(vC.rgb * a, a * (1.0 - vG));
   ${END}`;
 
+const GLOW_V = `attribute vec4 iA; attribute vec4 iB; varying vec2 vP; varying vec4 vC; void main() { vec4 m = modelViewMatrix * vec4(iA.xyz, 1.0); float w = max(iA.w, -m.z * 0.004); m.xy += position.xy * 2.0 * w; vP = position.xy * 2.0; vC = iB; vC.a *= smoothstep(0.06, 0.28, -m.z); gl_Position = projectionMatrix * m; }`;
+const GLOW_F = `uniform float T; varying vec2 vP; varying vec4 vC;\n${NOISE}
+  void main() { float r = length(vP); if (r > 1.0) discard; float a = atan(vP.y, vP.x), ray = 0.75 + 0.5 * n1((a + 3.1416) * 2.8648 + T * 1.5) * (1.0 - smoothstep(2.6, 3.14, abs(a))), core = 1.0 - smoothstep(0.10, 0.30, r), g = pow(1.0 - r, 2.2) * mix(1.0, ray, smoothstep(0.15, 0.5, r)); gl_FragColor = vec4((vC.rgb * g * 0.9 + vec3(1.0, 0.96, 0.84) * core) * vC.a, clamp(core * 0.85 + g * 0.35, 0.0, 1.0) * vC.a);
+  ${END}`;
+
 const MARK_V = `attribute vec4 iA; attribute vec4 iB; attribute vec4 iC; attribute vec4 iD; uniform float T; varying vec3 vP; varying float vU; varying float vT;
   void main() { float t = T - iA.w; if (t < 0.0 || t > iD.x) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } vec3 d = iB.xyz - iA.xyz; float l = length(d), w = iB.w; vec3 n = iC.xyz; d = l > 1e-4 ? d / l : normalize(abs(n.y) > 0.8 ? vec3(1.0, 0.0, 0.0) : cross(n, vec3(0.0, 1.0, 0.0))); vec3 s = normalize(cross(n, d));
     float x = position.x * 2.0 * w, y = (position.y + 0.5) * l + position.y * 2.0 * w; vP = vec3(x / w, y / w, l / w); vU = t / iD.x; vT = t; vec4 m = modelViewMatrix * vec4(iA.xyz + n * 0.003 + d * y + s * x, 1.0); m.xyz *= 0.9985; gl_Position = projectionMatrix * m; }`;      // (a hair nearer you than what it's on, so the two never fight)
@@ -77,13 +83,14 @@ const ringShape = () => { const N = 56, P = [], I = []; for (let i = 0; i <= N; 
 export class Beams {
   constructor(scene) {
     this.T = { value: 1 }; const sq = this.sq = new THREE.PlaneGeometry(1, 1), U = { T: this.T }, all = this.all = new THREE.Group(); all.name = 'hero: light and wind'; all.userData.live = true; all.matrixAutoUpdate = false; this.rg = ringShape();
-    this.beams = new Lot('beams', sq, BEAMS, ['iA', 'iB', 'iC', 'iD'], BEAM_V, BEAM_F, U, 8); this.bits = new Lot('bits', sq, BITS, ['iA', 'iB', 'iC', 'iD', 'iE'], BIT_V, BIT_F, { T: this.T, map: { value: atlas() } }, 7); this.marks = new Lot('marks', sq, MARKS, ['iA', 'iB', 'iC', 'iD'], MARK_V, MARK_F, U, 5); this.rings = new Lot('rings of air', this.rg, RINGS, ['iA', 'iB', 'iC', 'iD'], RING_V, RING_F, U, 6); this.lots = [this.beams, this.bits, this.marks, this.rings]; for (const l of this.lots) all.add(l.mesh);
-    this.on = 0; this.trail = Array.from({ length: BEAMS }, () => ({ p: V(), n: V(), on: false })); this.cols = new Map(); scene.add(all);
+    this.beams = new Lot('beams', sq, BEAMS, ['iA', 'iB', 'iC', 'iD'], BEAM_V, BEAM_F, U, 8); this.bits = new Lot('bits', sq, BITS, ['iA', 'iB', 'iC', 'iD', 'iE'], BIT_V, BIT_F, { T: this.T, map: { value: atlas() } }, 7); this.marks = new Lot('marks', sq, MARKS, ['iA', 'iB', 'iC', 'iD'], MARK_V, MARK_F, U, 5); this.rings = new Lot('rings of air', this.rg, RINGS, ['iA', 'iB', 'iC', 'iD'], RING_V, RING_F, U, 6); this.glows = new Lot('glows', sq, GLOWS, ['iA', 'iB'], GLOW_V, GLOW_F, U, 7); this.lots = [this.beams, this.bits, this.marks, this.rings, this.glows]; for (const l of this.lots) all.add(l.mesh);
+    this.on = this.shine = 0; this.trail = Array.from({ length: BEAMS }, () => ({ p: V(), n: V(), on: false })); this.cols = new Map(); scene.add(all);
   }
   get pics() { return [atlas()]; }
   col(c) { let q = this.cols.get(c); if (!q) { _c.set(c); this.cols.set(c, q = [_c.r, _c.g, _c.b]); } return q; }
   // ---------------------------------------------------------------- beams: only there while they're asked for
-  beam(i, a, b, o = LOOKS.eyes, k = 1) { const L = this.beams, c = this.col(o.col); L.set(0, this.on, a.x, a.y, a.z, o.w * (o.grow || 1)); L.set(1, this.on, b.x, b.y, b.z, 0); L.set(2, this.on, c[0], c[1], c[2], o.a * k); L.set(3, this.on, o.from, 0, 0, i * 0.37); L.touch(this.on); this.on = Math.min(BEAMS - 1, this.on + 1); this.lit = Math.max(this.lit | 0, this.on); }
+  beam(i, a, b, o = LOOKS.eyes, k = 1) { if (this.on >= BEAMS) return; const L = this.beams, c = this.col(o.col); L.set(0, this.on, a.x, a.y, a.z, o.w * (o.grow || 1)); L.set(1, this.on, b.x, b.y, b.z, 0); L.set(2, this.on, c[0], c[1], c[2], o.a * k); L.set(3, this.on, o.from, 0, 0, i * 0.37); L.touch(this.on); this.on++; }
+  glow(p, size, col = 0xffb52e, a = 1) { if (this.shine >= GLOWS) return; const L = this.glows, c = this.col(col), i = this.shine++; L.set(0, i, p.x, p.y, p.z, size); L.set(1, i, c[0], c[1], c[2], a); L.touch(i); }
   // ---------------------------------------------------------------- what they leave behind them
   mark(i, p, n, w = 0.014, stay = 8) {
     const L = this.marks, q = this.trail[i], T = this.T.value, d = q.on ? q.p.distanceTo(p) : 9; if (q.on && q.n.dot(n) > 0.8 && d < 1.4 && Math.abs(_v.subVectors(p, q.p).dot(n)) < 0.03 + d * 0.12) { if (d < w * 0.8) { if (T - q.t < 0.22) return; q.p.copy(p); }
@@ -100,9 +107,9 @@ export class Beams {
   // ---------------------------------------------------------------- rings of air
   ring(p, n, { r0 = 0.3, r1 = 3, life = 0.8, wide = 0.25, a = 0.6, go = 0 } = {}) { const L = this.rings, T = this.T.value, i = L.next(T, life); L.set(0, i, p.x, p.y, p.z, T); L.set(1, i, n.x, n.y, n.z, life); L.set(2, i, r0, r1, wide, a); L.set(3, i, go, 0, 0, 0); }
   // ----------------------------------------------------------------
-  update(dt) { this.T.value += dt; const T = this.T.value, L = this.beams; L.top = this.on; L.end = 1e9; L.send(T); this.on = 0; for (let i = 1; i < 4; i++) this.lots[i].send(T); }
+  update(dt) { this.T.value += dt; const T = this.T.value, L = this.beams; G = this.glows; L.top = this.on; L.end = G.end = 1e9; L.send(T); G.top = this.shine; G.send(T); this.on = this.shine = 0; this.bits.send(T); this.marks.send(T); this.rings.send(T); }
   get live() { return this.lots.some(l => l.mesh.visible); }
-  clear() { this.on = 0; for (const l of this.lots) { l.top = l.at = 0; l.end = 0; l.lo = 1e9; l.hi = -1; l.g.instanceCount = 0; l.mesh.visible = false; } for (const q of this.trail) q.on = false; }
+  clear() { this.on = this.shine = 0; for (const l of this.lots) { l.top = l.at = 0; l.end = 0; l.lo = 1e9; l.hi = -1; l.g.instanceCount = 0; l.mesh.visible = false; } for (const q of this.trail) q.on = false; }
   dispose() { for (const l of this.lots) l.dispose(); this.sq.dispose(); this.rg.dispose(); this.all.removeFromParent(); if (ATLAS) { ATLAS.dispose(); ATLAS = null; } }
 }
 const PAPERS = [0xc8203a, 0xf3e7cd, 0x2f8f4e, 0xf0b32c, 0x3a6fc4], PAPER = { life: 2, s0: 0.05, s1: 0.05, a: 1, col: 0, drag: 2.2, rise: -0.75, wob: 0.12, shape: 1, glow: 0 }, SPARK = { life: 0.4, s0: 0.022, s1: 0.004, a: 1, col: 0xffb347, drag: 1.2, rise: -7, shape: 2, glow: 1 },
