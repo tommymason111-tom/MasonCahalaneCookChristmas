@@ -1,0 +1,19 @@
+dn2_pc 12s SAYS sharper: strips could not be checked
+dn2_pc 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":8361}
+dn2_pc 32s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+dn2_pc 51s 
+ok  pistol hits
+ok  first shot: still up hp 0.44999999999999996 ouch_ow
+ok  second: over
+ok  pistol Des down 0.4 s; gone 5.2 s [false,false,-80] ; back 22.1 s; now walk faded 1 heard ouch_oof body_fall ouch_oof ouch_groan ouch_groan ph_poof
+ok  one shot: well again after a while
+ok  and it starts again hp 0.44999999999999996
+ok  rocket: near one out, edge one not Hettie true Pam  ko line for Pam
+ok  edge one up again 2.9
+ok  rocket Hettie down 0 s; gone 2.1 s [false,false,-80] ; back 21.8 s; now walk faded 1 heard ouch_wah ouch_oof body_fall ouch_oof body_fall ouch_oof ouch_groan ouch_groan ouch_up ph_poof
+ok  lying there
+ok  picked up: not gone walk
+11 ok, 0 not []
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+dn2_pc 51s errors 0
+dn2_pc 51s PROBLEMS 1 warning sharper: strips could not be checked
