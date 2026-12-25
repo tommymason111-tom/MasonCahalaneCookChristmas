@@ -1,0 +1,12 @@
+trHs 11s by the tree [["a present",8.62,0.84,-4.17],["a present",8.25,0.76,-3.92],["a present",7.9,0.72,-4.12],["a present",7.74,0.74,-4.63],["a present",8.23,0.75,-4.66],["a present",8.62,0.79,-3.66],["a present",8.65,0.83,-4.67],["a present",8.19,0.79,-3.5]]
+trHs 25s a present right {"hand":0.03} {"got":true,"other":"a present","moved":0.33,"fromHand":0.197} let go true
+trHs 33s a present left {"hand":0.03} {"got":true,"other":"a present","moved":0.27,"fromHand":0.116} let go true
+trHs 33s a present right {"hand":0.03} {"got":true,"other":"a present","moved":0.25,"fromHand":0.07} let go true
+trHs 34s a present left {"hand":0.03} {"got":true,"other":"a present","moved":0.26,"fromHand":0.09} let go true
+trHs 34s a present right {"hand":0.03} {"got":true,"other":"a present","moved":0.27,"fromHand":0.101} let go true
+trHs 35s a present left {"hand":0.03} {"got":false,"other":"a present","moved":0,"fromHand":0.228} let go true
+trHs 36s a present right {"hand":0.03} {"got":false,"other":null,"moved":0,"fromHand":0.228} let go true
+trHs 36s a present left {"hand":0.03} {"got":true,"other":"a present","moved":0.29,"fromHand":0.143} let go true
+trHs 36s 6 of 8 taken with a headset hand
+trHs 36s PROBLEMS 5 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
