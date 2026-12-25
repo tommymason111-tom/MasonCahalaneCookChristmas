@@ -1,0 +1,4 @@
+ro_b 16s ok 2.5 m/s Wilf: hit at 3.1/1.5, 0.1 m up, 3.0 m along, deepest in the car 0.00, up again after 4.5 s, car went 3.1 m; worst 19 ms; said ["Merry Christmas! Mind the bumps!","Mind the cat! Well, mind ME!","up"]
+ro_b 16s ok 9 m/s Des: hit at 8.0/4.3, 0.9 m up, 8.6 m along, deepest in the car 0.00, up again after 5.2 s, car went 24.9 m; worst 10 ms; said ["Careful! Hot drink!","up"]
+ro_b 16s ok 25 m/s Wilf: hit at 16.1/5.9, 1.9 m up, 37.9 m along, deepest in the car 0.02, up again after 6.2 s, car went 27.4 m; worst 12 ms; said ["Mind the cat! Well, mind ME!","up"]
+ro_b 16s PROBLEMS 1 warning sharper: strips could not be checked
