@@ -13,7 +13,7 @@ module.exports = async (o) => { const { log, bad, args } = o, vr = process.env.D
       await back(); await out(); await fr(30); ok('out again: you know now, so not said', !tip()); G.none(); await fr(10); return R; });
     for (const [n, v, x] of r) ok(n, v, x);
     // your own hands: nothing to press, so it's in your hand
-    if (pics) log('pictures: the page ones only');
+    
   } else { const Kt = require('./t_cops_kit.js'), pg = await Kt.open(o, {}); const ev = (f, a) => pg.evaluate(f, a);
     await ev(() => { const X = XM, d = window.d = X.dream, D = window.D = X.driving; window.G = d.guns; d.hurt = () => {}; window.wait = (ms) => new Promise(r => setTimeout(r, ms)); window.out_ = async () => { D.now.v = 0; D.getOut(); for (let i = 0; i < 40 && D.now; i++) { T.step(0.1); await wait(5); } }; window.back = async () => { const c = D.cars.find(q => q.stolen) || d.car; D.getIn(c); for (let i = 0; i < 30 && !D.now; i++) { T.step(0.1); await wait(20); } T.step(0.4); };
       window.tip = () => { const e = document.getElementById('gun-tip'); if (!e || !e.classList.contains('on')) return null; const r = e.getBoundingClientRect(); return { words: e.textContent, top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), of: [innerWidth, innerHeight], low: +(r.bottom / innerHeight).toFixed(3) }; }; window.seen = (id) => { const e = document.getElementById(id); return !!(e && e.getClientRects().length && getComputedStyle(e).display !== 'none'); };
