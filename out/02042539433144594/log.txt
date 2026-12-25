@@ -5,3 +5,4 @@ cost1_tewkes 94s street         old: 152 draws 292050 tris, js 3.90 ms, chip 304
 cost1_tewkes 125s lawn           old: 310 draws 724892 tris, js 3.20 ms, chip 348.5 ms; new: 312 draws 725710 tris, js 3.30 ms, chip 362.9 ms; chip 4.1%
 cost1_tewkes 151s lounge_a       old: 235 draws 536677 tris, js 3.00 ms, chip 382.5 ms; new: 234 draws 537741 tris, js 3.50 ms, chip 392.7 ms; chip 2.7%
 cost1_tewkes 173s lounge_b       old: 247 draws 649391 tris, js 2.60 ms, chip 349.5 ms; new: 241 draws 649632 tris, js 3.50 ms, chip 355.3 ms; chip 1.7%
+cost1_tewkes 204s dining_a       old: 325 draws 769062 tris, js 3.50 ms, chip 511.4 ms; new: 320 draws 769456 tris, js 3.10 ms, chip 526.8 ms; chip 3.0%
