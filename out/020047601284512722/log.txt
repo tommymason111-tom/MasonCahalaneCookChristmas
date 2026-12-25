@@ -20,3 +20,14 @@ Pi2n1b 48s    choosing: 432 pictures, gap middle 18 1in20 56 worst 142, over 50:
 Pi2n1b 48s    lights: 86 pictures, gap middle 28 1in20 65 worst 118, over 50: 12 over 100: 1; own middle 1.2
 Pi2n1b 48s    house: 76 pictures, gap middle 38 1in20 62 worst 71, over 50: 11 over 100: 0; own middle 18.3
 Pi2n1b 48s    own in the house, each half second: 22.8 13.8 18.4 22.3 18.7 17.1
+Pi2n1b 72s NEW karen:sandybay:hangry: button at 3 s, title 1500 ms, last card at 9453; IN 5311 ms after the last card, 8 there
+Pi2n1b 72s    TITLE: 1501 ms, fair 911 (ran 819, stood in line 590; graphics ran 911, in line 674)
+Pi2n1b 72s    CARDS: 9479 ms, fair 7407 (ran 3598, stood in line 2072; graphics ran 5248, in line 3592)
+Pi2n1b 72s    AFTER THE LAST: 5260 ms, fair 3759 (ran 1711, stood in line 1501; graphics ran 2829, in line 2645)
+Pi2n1b 72s    FIRST SECONDS: 3188 ms, fair 1973 (ran 1007, stood in line 1215; graphics ran 819, in line 1352)
+Pi2n1b 72s    153 shaders; early 44; rehearsed 138.2 94.3 62.8 53.5 44.9 70 66 48.3 26.7 33.7 39.9 39.4 24 36.1 74 54 43.1 66.5 54.4 56.7 66.9 67.7 62 40.1 15.5 16.3
+Pi2n1b 72s    marks: menu-done -4367, models-in -4360, hall -4254, hall-made -3862, begun -2746, files -2745, level -2698, hall-hands -2256, hall-up -1603, vr-click 15, vr-session 17, hall-all 21, atlas 1766, spawns 1943, photos 2102, light 4240, warmup 4240, family-ahead 4241, details 4242, compiled 7920, linked 7945, warm-tex 7945, go 9220, warm-refl 10091, warm-geo 10091, warm-frame 11595, made 11612, waiting 11612, chosen 11612, family 11614, in-joan 11615, in-lisa 11621, in-tommy 11631, in-charli 12077, in-paul 12092, in-michael 12093, in-sophie 12094, in-jimmy 12095, photos-late 12096, all-in 12098, ready 12098, ready 12101, left-done 12121, walls 12237, sent 12462, nearly 14611, rehearsed 14611, vr-frame 14620
+Pi2n1b 72s    choosing: 502 pictures, gap middle 17 1in20 36 worst 128, over 50: 11 over 100: 1; own middle 1.0
+Pi2n1b 72s    lights: 255 pictures, gap middle 17 1in20 44 worst 110, over 50: 7 over 100: 1; own middle 0.9
+Pi2n1b 72s    house: 73 pictures, gap middle 40 1in20 61 worst 67, over 50: 15 over 100: 0; own middle 21.7
+Pi2n1b 72s    own in the house, each half second: 27.3 28.1 17.7 16.5 17.5 18.3

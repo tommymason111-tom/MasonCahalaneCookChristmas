@@ -1,3 +1,0 @@
-Lw_pagevr 25s pagevr ok: michael sandybay roam, in 11522 ms; there at once 8; {"me":"michael","SEL":["michael","sandybay","roam"],"mode":"roam","hangryOK":true,"modeOn":null,"ids":"charli jimmy joan karen lisa paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":true,"ex":"globe mincepie party sugar telly wardrobe","det":[1,null],"kids":602,"light":8,"bodies":null,"xr":true,"cls":"ready in-vr playing","progs":170,"tex":345,"geo":494,"obj":""}
-Lw_pagevr 25s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
