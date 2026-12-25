@@ -1,0 +1,5 @@
+j_b1 95s along perdot 3.748 small 199 ms 337 draws 1026670 triangles; without the shadow picture 337 1026670
+j_b1 130s deck perdot 5.231 small 193 ms 270 draws 891716 triangles; without the shadow picture 270 891716
+j_b1 130s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
