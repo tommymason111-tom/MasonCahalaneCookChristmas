@@ -1,0 +1,13 @@
+INCt 71s made tris 9518
+INCt 71s before {"geo":459,"tex":268,"at":[-4.5746115464386605,0.6070000000000001,-2.3240920407139734]}
+INCt 85s taken true PUT IT ON
+INCt 88s on true 245 ms
+INCt 89s in {"ok":true,"ms":265,"tris":13956,"at":[-4.250000000000002,0,-3.2500000000000036],"calls":6,"tri":15038,"folk":"joan 0.0,0.0 michael 0.0,0.0 lisa 0.0,0.0 sophie 0.0,0.0 karen 0.0,0.0 paul 0.0,0.0 charli 0.0,0.0 tommy 0.0,0.0"}
+INCt 100s game {"took":120,"threw":102,"fed":80,"score":53125,"full":99,"state":"over","time":0,"best":53125,"err":[]}
+INCt 102s two {"lab":"PUT IT ON","ok":true,"tris":3708,"calls":5,"tri":4766}
+INCt 103s three {"ok":true,"tris":786,"calls":4,"tri":906}
+INCt 106s up {"out":[true,"2 -0.93,-2.43",true,"1 -3.43,-8.43",true,"home"],"at1":[-3.43,-8.43,-2.72],"geo":17,"tex":10,"moved":[0,0,0],"cls":"keys ready flat playing ui-grabmode ui-nothrow ui-noeat","spin":true}
+INCt 111s done {"spin":false,"lost":0,"people":[],"state":"off"}
+INCt 111s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
