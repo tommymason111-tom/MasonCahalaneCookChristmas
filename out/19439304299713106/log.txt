@@ -1,0 +1,32 @@
+fsb2 36s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+fsb2 46s deck draws 152 triangles 672134
+fsb2 48s deck2 draws 136 triangles 568130
+fsb2 49s dog draws 158 triangles 723869
+fsb2 50s fold draws 166 triangles 592970
+fsb2 52s vest draws 162 triangles 579646
+fsb2 53s stab draws 185 triangles 716870
+fsb2 54s kchr draws 186 triangles 826737
+fsb2 56s kchr2 draws 205 triangles 788344
+fsb2 57s nbed2 draws 171 triangles 586997
+fsb2 59s ybed2 draws 157 triangles 495961
+fsb2 60s chest draws 154 triangles 650217
+fsb2 61s nchest draws 147 triangles 421961
+fsb2 62s bside draws 182 triangles 775552
+fsb2 64s lounge_a draws 222 triangles 893473
+fsb2 66s lounge_b draws 318 triangles 815765
+fsb2 68s lounge_c draws 221 triangles 627700
+fsb2 70s lounge_d draws 338 triangles 1117858
+fsb2 71s kitchen_a draws 287 triangles 1043879
+fsb2 73s kitchen_b draws 305 triangles 810340
+fsb2 74s kitchen_c draws 289 triangles 731235
+fsb2 76s kitchen_d draws 321 triangles 1086334
+fsb2 77s redBedroom_a draws 346 triangles 1123874
+fsb2 79s redBedroom_b draws 168 triangles 543547
+fsb2 80s redBedroom_c draws 311 triangles 814927
+fsb2 82s redBedroom_d draws 186 triangles 593507
+fsb2 83s yellowBedroom_a draws 302 triangles 1072288
+fsb2 85s yellowBedroom_b draws 180 triangles 589147
+fsb2 86s yellowBedroom_c draws 348 triangles 893875
+fsb2 87s yellowBedroom_d draws 189 triangles 614363
+fsb2 87s memory {"geometries":510,"textures":350}
+fsb2 87s PROBLEMS 1 warning sharper: strips could not be checked
