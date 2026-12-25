@@ -1,0 +1,2 @@
+flN 18s a cupboard 1 handle -3.62,2.05,-7.81 box -3.68,1.90,-8.39 > -3.57,2.20,-7.76 scale 1.10,1.00,1.10
+flN 18s PROBLEMS 1 warning sharper: strips could not be checked
