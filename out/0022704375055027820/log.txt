@@ -1,3 +1,5 @@
 Z1d 11s SAYS sharper: strips could not be checked
 Z1d 30s old in 155 shaders, quality medium, headset true, version 2.125.0
 Z1d 30s old opened after 30.4 s
+Z1d 51s old FIRST 20 s, turning pictures 753 usual 12.8 one in 20 21.9 one in 100 28.7 worst 59 34 33 over 13.9 38.6% over 25 17 | gaps one in 100 62.5 worst 82
+Z1d 71s old GARDEN 20 s, turning pictures 785 usual 12.6 one in 20 19.6 one in 100 24.6 worst 56 44 35 over 13.9 30.8% over 25 7 | gaps one in 100 58.2 worst 88
