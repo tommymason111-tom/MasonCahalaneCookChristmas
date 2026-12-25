@@ -1,0 +1,26 @@
+cushot 158s 
+0 right trigger yaw -11 back 1.12 height 0.90: 0.00 deg off the cue, 1.04 off the hands' own line; pulled 0.08 m -> 1.30 m/s (meant 0.94)
+1 right trigger yaw 56 back 0.95 height 1.01: 0.02 deg off the cue, -0.95 off the hands' own line; pulled 0.14 m -> 1.95 m/s (meant 2.13)
+2 left trigger yaw 108 back 1.01 height 1.08: 0.00 deg off the cue, 0.10 off the hands' own line; pulled 0.2 m -> 3.87 m/s (meant 3.75)
+3 right squeeze yaw 162 back 0.95 height 1.23: -0.00 deg off the cue, 1.03 off the hands' own line; pulled 0.26 m -> 5.72 m/s (meant 5.71)
+4 right trigger yaw 209 back 0.96 height 0.90: 0.00 deg off the cue, 0.32 off the hands' own line; pulled 0.32 m -> 7.18 m/s (meant 7.20)
+5 left trigger yaw 267 back 0.95 height 1.01: -0.01 deg off the cue, 1.10 off the hands' own line; pulled 0.08 m -> 0.82 m/s (meant 0.94)
+6 right trigger yaw 317 back 1.12 height 1.09: -0.00 deg off the cue, -0.40 off the hands' own line; pulled 0.14 m -> 2.16 m/s (meant 2.13)
+7 right squeeze yaw 16 back 1.30 height 1.21: 0.01 deg off the cue, 1.07 off the hands' own line; pulled 0.2 m -> 3.49 m/s (meant 3.75)
+8 left trigger yaw 78 back 0.95 height 1.00: -0.00 deg off the cue, -0.98 off the hands' own line; pulled 0.26 m -> 5.47 m/s (meant 5.71)
+9 right trigger yaw 114 back 1.06 height 1.07: 0.00 deg off the cue, 1.11 off the hands' own line; pulled 0.32 m -> 7.18 m/s (meant 7.20)
+10 right trigger yaw 171 back 1.43 height 1.11: 0.00 deg off the cue, -1.58 off the hands' own line; pulled 0.08 m -> 0.95 m/s (meant 0.94)
+11 left squeeze yaw 237 back 1.29 height 1.24: 0.01 deg off the cue, 0.94 off the hands' own line; pulled 0.14 m -> 2.17 m/s (meant 2.13)
+12 right trigger yaw 294 back 0.95 height 0.98: 0.01 deg off the cue, -0.56 off the hands' own line; pulled 0.2 m -> 3.75 m/s (meant 3.75)
+13 right trigger yaw 341 back 0.95 height 1.04: 0.00 deg off the cue, 0.08 off the hands' own line; pulled 0.26 m -> 5.45 m/s (meant 5.71)
+14 left trigger yaw 26 back 1.34 height 1.15: -0.01 deg off the cue, 0.89 off the hands' own line; pulled 0.32 m -> 7.18 m/s (meant 7.20)
+15 right squeeze yaw 85 back 1.12 height 1.16: 0.03 deg off the cue, -0.52 off the hands' own line; pulled 0.08 m -> 0.92 m/s (meant 0.94)
+16 right trigger yaw 152 back 0.99 height 0.95: 0.01 deg off the cue, 1.18 off the hands' own line; pulled 0.14 m -> 2.52 m/s (meant 2.13)
+17 left trigger yaw 198 back 0.95 height 1.08: -0.00 deg off the cue, 0.25 off the hands' own line; pulled 0.2 m -> 3.79 m/s (meant 3.75)
+18 right trigger yaw 246 back 0.95 height 1.09: 0.00 deg off the cue, -1.60 off the hands' own line; pulled 0.26 m -> 5.89 m/s (meant 5.71)
+19 right squeeze yaw 294 back 0.95 height 1.23: -0.02 deg off the cue, 1.27 off the hands' own line; pulled 0.32 m -> 7.18 m/s (meant 7.20)
+the white against the cue: at most 0.03 deg; against the line the hands meant: 0.85 on average, 1.60 at most; power off by 5% on average, 38% at most   {69 ms}
+walked and turned about for 11 s with a button held: 0 hits; cue still in hand false   {29 ms}
+pushed through at 1.5 m/s: gone true at 1.59 m/s   {22 ms}
+92 of 92 right; slowest picture 22.2 ms, average 7.6   {22 ms}
+cushot 158s PROBLEMS 1 warning sharper: strips could not be checked

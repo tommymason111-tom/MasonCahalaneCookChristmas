@@ -1,0 +1,4 @@
+q1qa 54s module {"got":4.3,"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":"5.6"},"asks":0,"joan":true}
+q1qa 58s walk up {"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":"2.9"}
+q1qa 67s talk {"on":false,"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"first":null,"most":0}
+q1qa 77s heard {"t":false,"loud":0,"hush":0,"said":[],"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0}}
