@@ -6,16 +6,15 @@
 // it; what she says comes back as sound, played from where she's stood, with her bubble, her mouth and her hands going as they do for any line.
 // It's a line of its own, not one of the written ones: voices.js still never makes a voice on the fly.
 //   the ear      green: the mic's live. Gone: it's shut, and nothing's being sent
-//   B            (right controller), or the button on a phone, or B on a keyboard: her listening off and on
+// NOTHING TO PRESS (the owner): you just talk. B on the right controller (B on a keyboard, or the label on a phone) only turns her ears off and on, for a noisy room
 // It ends when you walk off, look away for a few seconds, say nothing for a while, pause, take the headset off, or after five minutes. The cost is by the
 // minute the line's open, so it's never left open. While she's talking the mic's sent as silence, or she'd hear herself out of the headset and answer that.
 // No key in here: the agent only answers this game's own web address, so many chats a day, and there's nothing else in the account it can reach.
 import * as THREE from 'three';
 import { audioCtx, chatBus, turnDown, HEAR_RANGE } from '../audio.js';
 import { Character } from '../character.js';
-import { Mic, allowed, ask, wanted, want } from './nanmic.js';
+import { Mic, AGENT, LINE, state, allowed, ask, wanted, want } from './nanmic.js';
 
-const AGENT = 'agent_0601map14mr7fj8s27zc12m92q5k', LINE = 'wss://api.elevenlabs.io/v1/convai/conversation?agent_id=';
 const NEAR = 1.9, FAR = 3.2, LOOK = 0.9, AWAY = 0.45, DWELL = 0.8, MOST = 300, TAIL = 0.35;      // (metres, how squarely you're looking at her, seconds)
 const SILENCE = 'A'.repeat(4267) + '=';      // (a tenth of a second of nothing: 3200 noughts)
 const WHO = { tommy: ['Tommy', 'Tommy is your grandson.'], charli: ['Charli', 'Charli is your granddaughter.'], karen: ['Karen', 'Karen is your daughter.'], paul: ['Paul', "Paul is your son-in-law, Karen's husband."],
@@ -27,13 +26,14 @@ const b64 = (buf) => { const u = new Uint8Array(buf); let s = ''; for (let i = 0
 
 export class NanTalk {
   constructor(g) {
-    this.g = g; this.st = 'off'; this.dwell = 0; this.awayT = 0; this.wait = 0; this.seen = now(); this.met = false; this.loud = 0; this.bWas = true; this.on = wanted(); this.ok = null; this.told = false; this.log = [];
-    this.g.talk = this; allowed().then(s => { this.ok = s; });
+    this.g = g; this.st = 'off'; this.dwell = 0; this.awayT = 0; this.wait = 0; this.seen = now(); this.met = false; this.loud = 0; this.bWas = true; this.on = wanted(); this.told = false; this.log = [];
+    this.g.talk = this; allowed();
     // (paused, or the headset's off: no pictures are being drawn, so nothing else would shut the mic)
     this.watch = setInterval(() => { if (this.st !== 'off' && now() - this.seen > 2) this.end('paused'); }, 400);
     this.hid = () => { if (document.hidden && this.st !== 'off') this.end('hidden'); }; document.addEventListener('visibilitychange', this.hid); addEventListener('pagehide', this.hid2 = () => this.end('gone'));
     this.key = (e) => { if (e.code === 'KeyB' && !e.repeat && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '') && this.close) this.toggle(); }; addEventListener('keydown', this.key);
   }
+  get ok() { return state(); }      // (asked each time: a house is often built before the browser's been told yes)
   nan() { const c = this.g.who('joan'); return c && c.rag && c.rag.mesh && c.rag.group.visible ? c : null; }
 
   update(dt) {
@@ -58,16 +58,22 @@ export class NanTalk {
   held(p) { for (const h of p.hands || []) if (h.heldPart) return true; return !!(p.flatHolder && p.flatHolder.heldPart); }
   press() { let b = false; for (const h of this.g.player.hands || []) if (h.handedness === 'right' && h.source && !h.isHand && h.source.gamepad) { const q = h.source.gamepad.buttons[5]; b = !!(q && q.pressed); } if (b && !this.bWas && this.close) this.toggle(); this.bWas = b; }
 
-  async toggle() {
-    if (this.ok !== 'yes') { if (this.g.renderer.xr.isPresenting) { this.g.hud.toast('🎤 To talk to Nan, turn the mic on from the title page first', 5); return; } const r = await ask(); this.ok = r === 'none' ? 'ask' : r; if (r !== 'yes') { this.g.hud.toast(r === 'none' ? '🎤 No microphone found' : '🎤 The microphone is blocked for this site', 4); return; } this.on = true; want(true); this.fresh = true; this.g.hud.toast('👂 Look at Nan and talk to her', 4); return; }
+  toggle() {
+    if (this.ok !== 'yes') { this.getMic(); return; }
     this.on = !this.on; want(this.on); this.fresh = true; this.g.sfx('notify', null, 0.4); if (!this.on && this.st !== 'off') this.end('switched off');
-    this.g.hud.toast(this.on ? '👂 Nan can hear you' : '🔇 Nan can’t hear you now', 2.5);
+    this.g.hud.toast(this.on ? '👂 Nan can hear you: just talk' : '🔇 Nan can’t hear you now', 2.5);
+  }
+  // (the browser hasn't been told yes yet: on a screen it asks now. In a headset it can't be seen, so it has to be done on the title page)
+  async getMic() {
+    if (await allowed() === 'yes') { this.on = true; this.fresh = true; return; }
+    if (this.g.renderer.xr.isPresenting) { if (!this.told) { this.told = true; this.g.hud.toast('🎤 Nan can’t hear you yet: come out of VR and tap Allow for the microphone', 6); } return; }
+    if (this.told) return; this.told = true; const q = await ask(); this.told = q === 'no'; if (q === 'yes') { this.on = true; this.fresh = true; } else if (q !== 'ask') this.g.hud.toast(q === 'none' ? '🎤 No microphone found' : '🎤 The microphone’s blocked for this site', 4);
   }
 
   // ---------------- she stops and turns to you ----------------
   begin(c) {
     this.fresh = false;
-    if (this.ok !== 'yes') { if (!this.told) { this.told = true; this.g.hud.toast(this.g.renderer.xr.isPresenting ? '🎤 To talk to Nan, turn the mic on from the title page first' : '🎤 Tap the button to talk to Nan', 5); } return; }
+    if (this.ok !== 'yes') { this.getMic(); return; }
     const ctx = audioCtx(); if (!ctx || ctx.state !== 'running' || !chatBus()) return;
     const L = this.g.life, H = L && L.habits; this.c = c; this.sat = !!c.seated; this.t = 0; this.awayT = 0;
     if (c.talkIn && L && L.talks) try { L.talks.stop(c.talkIn); } catch (e) {} if (H && c.habit) H.stop(c); this.was = c.active;
@@ -91,7 +97,7 @@ export class NanTalk {
     const bus = chatBus(), pan = this.pan = ctx.createPanner(); pan.panningModel = 'equalpower'; pan.distanceModel = 'linear'; pan.refDistance = 2; pan.maxDistance = HEAR_RANGE; pan.rolloffFactor = 1; this.gain = ctx.createGain(); this.gain.gain.value = 1.6; this.gain.connect(pan); pan.connect(bus.out);
     const late = setTimeout(() => { if (live() && this.st === 'opening') this.fail('slow'); }, 9000);
     const mic = this.mic = new Mic(ctx, (pcm, loud) => this.heard(pcm, loud)); mic.lost = () => { if (live()) this.fail('mic'); };
-    const up = mic.start().catch(e => { if (live()) { if (/NotAllowed/.test(e.name)) this.ok = 'no'; this.fail('mic'); } });
+    const up = mic.start().catch(e => { if (live()) { this.fail('mic'); } });
     let ws; try { ws = this.ws = new WebSocket((window.__nanLine || LINE) + AGENT, 'convai'); } catch (e) { clearTimeout(late); this.fail('line'); return; }
     ws.onopen = () => { if (!live()) return; const [who, note] = WHO[this.g.me] || ['darling', '']; const hi = pick(this.met ? AGAIN : HELLO).replace('NAME', who); this.met = true;
       ws.send(JSON.stringify({ type: 'conversation_initiation_client_data', dynamic_variables: { opening: hi, who, who_note: note, house: this.g.room && this.g.room.park ? 'your park home at Sandy Bay' : 'your old family house, where Karen and Lisa grew up' } })); };
@@ -146,9 +152,9 @@ export class NanTalk {
     E.visible = true; E.material.opacity = this.st === 'opening' ? 0.45 : this.left() > 0 ? 0.55 : 1; E.scale.setScalar(E.scale.x > 0.5 ? s : E.scale.x + (s - E.scale.x) * 0.3); E.position.set(_h.x + _d.x * 0.25, _h.y + 0.08, _h.z + _d.z * 0.25);
   }
   chip() {
-    const up = this.close && this.g.player.flatMode && !this.g.renderer.xr.isPresenting, s = !up ? '' : this.ok !== 'yes' ? '🎤 Talk to Nan' : !this.on ? '🔇 Nan can’t hear you' : this.st === 'opening' ? '👂 One moment…' : this.st === 'on' ? (this.left() > 0 ? '💬 Nan’s talking' : '👂 Nan’s listening') : '👂 Look at Nan to talk';
+    const up = this.close && this.g.player.flatMode && !this.g.renderer.xr.isPresenting, s = !up || this.ok !== 'yes' ? '' : !this.on ? '🔇 Nan can’t hear you' : this.st === 'opening' ? '👂 One moment…' : this.st === 'on' ? (this.left() > 0 ? '💬 Nan’s talking' : '👂 Nan’s listening: just talk') : '';      // (what's going on, not something to press)
     if (s === this.chipS) return; this.chipS = s; let b = this.btn; if (!b) { if (!s) return; b = this.btn = document.createElement('button'); b.id = 'nan-chip'; b.type = 'button';
-      b.style.cssText = 'position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 58px);z-index:40;padding:10px 14px;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(20,34,60,.88);color:#fff;font:800 14px/1.2 var(--fh,sans-serif);touch-action:manipulation';
+      b.style.cssText = 'position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 58px);z-index:40;padding:10px 14px;min-height:44px;border-radius:999px;border:0;background:rgba(20,34,60,.88);color:#fff;font:800 14px/1.2 var(--fh,sans-serif);touch-action:manipulation';
       for (const n of ['pointerdown', 'touchstart']) b.addEventListener(n, (e) => e.stopPropagation(), { passive: true }); b.addEventListener('click', (e) => { e.stopPropagation(); this.toggle(); }); document.body.appendChild(b); }
     b.hidden = !s; b.textContent = s; b.style.background = this.st === 'on' ? 'rgba(24,120,68,.94)' : 'rgba(20,34,60,.88)';
   }

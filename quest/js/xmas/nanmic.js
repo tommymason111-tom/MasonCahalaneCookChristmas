@@ -1,23 +1,28 @@
 // TALK TO NAN, the microphone's side of it (the conversation itself: nantalk.js). Only ever loaded on the Quest test page (/quest/).
-//   allowed()     has this browser said yes to the microphone? ('yes', 'ask' or 'no')
-//   ask()         ask for it. Only from a tap: it's best done on the title screen, before the headset goes into VR
+// THERE'S NO BUTTON TO TALK (the owner: you just walk up and talk). The browser has to be told yes to the microphone once, and it asks by itself as the page opens.
+//   allowed()     has this browser said yes to the microphone? ('yes', 'ask' or 'no')      state(): the same, as last heard, straight away
+//   ask()         have the browser ask. (On the title screen: once a headset's in VR it's too late to see it)
 //   Mic           the microphone while Nan can hear you: 16 kHz, one voice, a tenth of a second at a time. Shut (and its light out) the rest of the time
+//   check()       ?nancheck=1 on the title screen: does the line to Nan work? (no microphone needed: she says one line and that's it)
 // Nothing's kept, and nothing leaves the device but what nantalk.js sends while she's listening.
-let said = null;      // (what the browser's told us on this visit: an iPhone won't say beforehand)
-const ON = 'xm_nantalk';
+export const AGENT = 'agent_0601map14mr7fj8s27zc12m92q5k', LINE = 'wss://api.elevenlabs.io/v1/convai/conversation?agent_id=';
+let said = null, watching = false;      // (what the browser's told us on this visit: an iPhone won't say beforehand)
+const ON = 'xm_nanears';
 export const wanted = () => { try { return localStorage.getItem(ON) !== '0'; } catch (e) { return true; } };
 export const want = (on) => { try { localStorage.setItem(ON, on ? '1' : '0'); } catch (e) {} };
 const LIKE = { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } };
 
+export const state = () => said || 'ask';
 export async function allowed() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'no';
-  if (said) return said;
-  try { const p = await navigator.permissions.query({ name: 'microphone' }); return p.state === 'granted' ? 'yes' : p.state === 'denied' ? 'no' : 'ask'; } catch (e) { return 'ask'; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return said = 'no';
+  if (said === 'yes') return said;
+  try { const p = await navigator.permissions.query({ name: 'microphone' }), hear = () => { said = p.state === 'granted' ? 'yes' : p.state === 'denied' ? 'no' : said === 'yes' ? 'yes' : null; }; hear(); if (!watching) { watching = true; p.onchange = hear; } } catch (e) {}
+  return state();
 }
-export async function ask() {
-  try { const s = await navigator.mediaDevices.getUserMedia(LIKE); for (const t of s.getTracks()) t.stop(); said = 'yes'; }
-  catch (e) { said = e && /NotAllowed|Security/.test(e.name) ? 'no' : null; if (!said) return 'none'; }
-  return said;
+let asking = null;
+export function ask() {
+  return asking || (asking = (async () => { try { const s = await navigator.mediaDevices.getUserMedia(LIKE); for (const t of s.getTracks()) t.stop(); said = 'yes'; return said; }
+    catch (e) { if (!e || !/NotAllowed|Security/.test(e.name)) return 'none'; said = null; const s = await allowed(); return s === 'yes' ? 'no' : s; } finally { asking = null; } })());      // ('ask': waved away, not refused)
 }
 
 // off the main thread: whatever the device records at, brought down to 16 kHz (each number the average of the ones it stands for), 1600 at a time
@@ -44,16 +49,23 @@ export class Mic {
   stop() { this.gone = true; this.open = false; if (this.s) for (const t of this.s.getTracks()) { t.onended = null; t.stop(); } try { if (this.src) this.src.disconnect(); if (this.node) { this.node.port.onmessage = null; this.node.disconnect(); } if (this.off) this.off.disconnect(); } catch (e) {} this.s = this.src = this.node = this.off = null; }
 }
 
-// THE BUTTON ON THE TITLE SCREEN: the browser asks once, here, and not in the middle of a game with a headset on
-export function titleButton(under) {
-  if (!under || document.getElementById('nan-mic')) return;
-  const b = document.createElement('button'); b.id = 'nan-mic'; b.className = 'big'; b.type = 'button'; b.style.marginTop = '10px';
-  const n = document.createElement('div'); n.className = 'tag'; n.style.marginTop = '8px'; let st = 'ask';
-  const show = () => { const on = st === 'yes' && wanted();
-    b.textContent = st === 'no' ? '🎤 Microphone blocked' : on ? '👂 Nan can hear you: ON' : '🎤 Talk to Nan: turn on';
-    n.textContent = st === 'no' ? 'Allow the microphone for this site in your browser settings, then open the page again.'
-      : on ? 'Free Roam: walk up to Nan, look at her and talk. The mic is only live while the ear is over her head. Tap to turn off.'
-      : 'Test: have a chat with Nan, out loud. Your voice goes to ElevenLabs to be understood, only while she’s listening.'; };
-  b.addEventListener('click', async () => { if (st === 'yes') want(!wanted()); else { b.disabled = true; const r = await ask(); b.disabled = false; if (r === 'none') { b.textContent = '🎤 No microphone found'; return; } st = r; if (r === 'yes') want(true); } show(); });
-  under.appendChild(b); under.appendChild(n); show(); allowed().then(s => { st = s; show(); });
+// ON THE TITLE SCREEN: a line of writing, not a button. It asks for the microphone by itself, and only needs a tap if that was waved away, or to turn her ears off
+export function titleNote(under) {
+  if (!under || document.getElementById('nan-mic')) return; const n = document.createElement('div'); n.id = 'nan-mic'; n.className = 'tag'; n.style.cssText = 'margin-top:12px;min-height:44px;cursor:pointer'; let none = false;
+  const show = () => { const s = state(); n.textContent = none ? '🎤 No microphone found, so Nan can’t hear you on this one.' : s === 'no' ? '🎤 The microphone’s blocked for this site. Allow it in your browser settings, then open the page again.'
+    : s !== 'yes' ? '🎤 Tap Allow when it asks, so Nan can hear you. (Missed it? Tap here.)' : !wanted() ? '🔇 Nan can’t hear you. Tap here to turn her ears back on.' : '👂 Nan can hear you: in Free Roam, walk up to her and just talk. What you say goes to ElevenLabs, only while the green ear’s showing. Tap here to turn it off.'; };
+  const go = async () => { const r = await ask(); none = r === 'none'; show(); };
+  n.addEventListener('click', () => { if (state() === 'yes') { want(!wanted()); show(); } else go(); });
+  under.appendChild(n); show(); allowed().then(s => { show(); if (s === 'ask' && wanted()) go(); });
+  const play = document.getElementById('btn-play'); if (play) play.addEventListener('click', () => { if (state() === 'ask' && wanted() && !none) go(); });
+  if (/[?&]nancheck=1/.test(location.search)) check((t) => { let c = document.getElementById('nan-check'); if (!c) { c = document.createElement('div'); c.id = 'nan-check'; c.className = 'tag'; c.style.marginTop = '8px'; under.appendChild(c); } c.textContent = t; });
+}
+export function check(tell) {
+  let bytes = 0, words = '', rate = '', done = false; const t0 = performance.now(), end = (t) => { if (done) return; done = true; clearTimeout(late); try { ws.close(1000); } catch (e) {} tell(t); };
+  tell('Checking the line to Nan…'); const ws = new WebSocket((window.__nanLine || LINE) + AGENT, 'convai'), late = setTimeout(() => end('LINE CHECK: nothing back in 15 seconds. ' + bytes + ' bytes'), 15000);
+  ws.onopen = () => ws.send(JSON.stringify({ type: 'conversation_initiation_client_data', dynamic_variables: { opening: 'Hello, darling! I can hear you.', who: 'Tommy', who_note: 'Tommy is your grandson.', house: 'your park home at Sandy Bay' } }));
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.type === 'conversation_initiation_metadata') rate = m.conversation_initiation_metadata_event.agent_output_audio_format; else if (m.type === 'ping') ws.send(JSON.stringify({ type: 'pong', event_id: m.ping_event.event_id }));
+    else if (m.type === 'audio') bytes += m.audio_event.audio_base_64.length * 0.75; else if (m.type === 'agent_response') words = m.agent_response_event.agent_response;
+    if (bytes > 20000 && words) end('LINE CHECK: working. She said "' + words + '" (' + rate + ', ' + Math.round(bytes / 1000) + ' KB of voice, ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s)'); };
+  ws.onclose = (e) => end('LINE CHECK: shut, ' + e.code + ' ' + (e.reason || '(no reason given)'));
 }
