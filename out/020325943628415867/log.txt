@@ -1,1 +1,2 @@
 E4q 16s SAYS sharper: strips could not be checked
+E4q 48s {"begun":false,"been":0.1,"begunNear":true,"ready0":false,"busy":true,"dark":0.36,"there":7.84,"looks":142,"litWhileWaiting":0,"longest":169,"on":true,"light":0,"at":[0,2.45],"home":true}
