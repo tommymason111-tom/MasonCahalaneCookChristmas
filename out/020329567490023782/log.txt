@@ -1,0 +1,8 @@
+Yp3 2s   says Failed to load resource: the server responded with a status of 404 (Not Found)
+Yp3 6s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Yp3 8s button there: {"asked":18,"there":18,"made":141,"early":141,"left":135,"spare":125}
+Yp3 9s   says sharper: strips could not be checked
+Yp3 12s 4 s on: {"asked":19,"there":19,"made":239,"early":239,"left":37,"spare":222}
+Yp3 16s last card: {"asked":19,"there":19,"made":240,"early":240,"left":36,"spare":223}
+Yp3 29s IN after 13.3 s
+Yp3 29s in: {"asked":153,"there":147,"made":241,"early":240,"left":35,"spare":109}
