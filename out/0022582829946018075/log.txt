@@ -1,2 +1,4 @@
 X1a 8s SAYS sharper: strips could not be checked
 X1a 107s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"49.0","first bad guy":"49.0"}; now 3 bad, round run, broke false, warmed going, stages shaders 5129, files 0, mighty 0, tinsel 10284, snow 51606, sunny 7469; pictures 4299, usual 9.2 one in 100 19.6
+X1a 202s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"37.4","first bad guy":"37.4","army":"63.3","all warmed":"63.3","five":"63.4"}; now 5 bad, round run, broke false, warmed done, stages shaders 0, files 474, mighty 13020, tinsel 12294, snow 9366, sunny 8626, people and cars 4885, mighty the rest 0, tinsel the rest 4902, snow the rest 3073, sunny the rest 1011, bad guys 11500, solid 0, board 0; pictures 4430, usual 8.5 one in 100 18.7
+X1a 202s PROBLEMS 1 warning sharper: strips could not be checked
