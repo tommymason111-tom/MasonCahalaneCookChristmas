@@ -6,3 +6,10 @@ B2_cost_sb 172s    without its halos and air: old 411.7 new 404.6 -1.7%
 B2_cost_sb 172s lounge_a       old: 216 draws 776617 tris, js 5.60 ms, chip 400.2 ms; new: 208 draws 773482 tris, js 5.90 ms, chip 408.6 ms; chip 2.1%
 B2_cost_sb 227s    without its halos and air: old 411.2 new 412.9 0.4%
 B2_cost_sb 227s lounge_b       old: 311 draws 750087 tris, js 6.10 ms, chip 413.4 ms; new: 300 draws 747648 tris, js 5.50 ms, chip 431.0 ms; chip 4.3%
+B2_cost_sb 275s    without its halos and air: old 388.7 new 404.6 4.1%
+B2_cost_sb 275s kitchen_a      old: 287 draws 885956 tris, js 5.50 ms, chip 393.4 ms; new: 272 draws 880467 tris, js 5.30 ms, chip 388.9 ms; chip -1.1%
+B2_cost_sb 275s ALTOGETHER     old: 239.5 draws 751766 tris, js 5.37 ms, chip 382.6 ms; new: 231.3 draws 749005 tris, js 5.07 ms, chip 307.8 ms; chip -19.5%
+B2_cost_sb 275s old programs 141
+B2_cost_sb 276s new programs 140
+B2_cost_sb 276s PROBLEMS 5 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
