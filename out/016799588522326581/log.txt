@@ -1,0 +1,5 @@
+lg2_p4qro 17s SAYS sharper: strips could not be checked
+lg2_p4qro 47s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+lg2_p4qro 53s road {"on":["hettie idle 1.0 4.0m","des walk 1.0 66.8m","maureen walk 1.0 4.9m","pam idle 1.0 4.1m","ivy walk 1.0 18.8m"],"club":"away"}
+lg2_p4qro 61s road BEFORE: nothing going on ORDINARY 17 | 95th 19.4 99th 21.2 MOST 21.5 | 142 pictures | over 8 more than ordinary 0 | garbage: 2 stops over 1 ms, most 3, 4.7 in all, 0.03 a picture
+lg2_p4qro 61s road BEFORE: nothing going on by shot (most, without garbage): : 21.5 (21.5)

@@ -1,8 +1,0 @@
-wk_pc 59s here Hettie Barry* Geoff* Maureen* of Geoff,Barry,Maureen,Dot,Des
-wk_pc 59s Geoff: walked 151 m in 119.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 1, not about 0.5 s
-wk_pc 59s Barry: walked 130 m in 118.5 s, stood still 28 s (longest 7), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 9, put elsewhere 2, not about 1.5 s
-wk_pc 59s Maureen: walked 155 m in 118 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 3, not about 2 s
-wk_pc 59s Dot: walked 33 m in 17 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 1, put elsewhere 0, not about 103 s
-wk_pc 59s Des: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
-wk_pc 59s worst step 61.4 ms, on 5
-wk_pc 59s no errors
