@@ -1,0 +1,6 @@
+dm 16s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+dm 31s v road draws 365 triangles 948297 
+dm 35s v back draws 346 triangles 1128014 
+dm 38s v drive draws 305 triangles 817481 
+dm 38s done
+dm 38s PROBLEMS 1 warning sharper: strips could not be checked
