@@ -1,0 +1,5 @@
+(() => { const out = [], D = HAND(), J = JSON.stringify; const hw = 0.021, ht = 0.008;
+ const slab = (s, x, y) => { const S = Math.sin(s), C = Math.cos(s); return (p) => { const px = p[0] - x, py = p[1] - y, pz = p[2] - 0.033, w = px * C + pz * S, l = -px * S + pz * C; const a = Math.abs(w) - hw, b = Math.abs(py) - ht, c = Math.abs(l) - 0.085; const A = Math.max(a, 0), B = Math.max(b, 0), E = Math.max(c, 0); return Math.hypot(A, B, E) + Math.min(Math.max(a, b, c), 0); }; };
+ for (const s of [0.4, 0.7, 1.0]) { let b = null; for (let x = 0.0; x <= 0.045; x += 0.005) { let y = -0.01; for (; y < 0.05; y += 0.001) { const f = slab(s, x, y); let m = 1; for (const p of D.palm) m = Math.min(m, f(p)); if (m >= -0.002) break; } const q = fit(slab(s, x, y), { nothumb: true, from: 0.06 }); const sc = q.sc - Math.abs(x - 0.02) * 6; if (!b || sc > b.sc) b = { sc, x, y }; }
+  const q = fit(slab(s, b.x, b.y), { goal: [b.x + 0.024 * Math.sin(s) + 0.002, b.y + ht + 0.007, 0.033 - 0.024 * Math.cos(s)], pull: 25, from: 0.06 }); out.push(s + ' ' + J([+b.x.toFixed(4), +b.y.toFixed(4)]) + J(q)); }
+ return out.join('\n'); })()
