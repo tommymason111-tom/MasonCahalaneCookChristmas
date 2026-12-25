@@ -31,3 +31,16 @@ Po2r1a 82s    choosing: 143 pictures, gap middle 23 1in20 68 worst 161, over 50:
 Po2r1a 82s    lights: 524 pictures, gap middle 23 1in20 62 worst 135, over 50: 55 over 100: 5; own middle 1.3
 Po2r1a 82s    house: 68 pictures, gap middle 39 1in20 83 worst 105, over 50: 21 over 100: 2; own middle 18.9
 Po2r1a 82s    own in the house, each half second: 25.5 29.5 24.1 24.3 15.7 15.8
+Po2r1a 103s NEW karen:sandybay:hangry: button at 3 s, title 0 ms, last card at 3744; IN 10413 ms after the last card, 8 there
+Po2r1a 103s    TITLE: 4 ms, fair 3 (ran 3, stood in line 1; graphics ran 1, in line 5)
+Po2r1a 103s    CARDS: 3763 ms, fair 2532 (ran 1693, stood in line 1231; graphics ran 2090, in line 1927)
+Po2r1a 103s    AFTER THE LAST: 10401 ms, fair 7899 (ran 4625, stood in line 2502; graphics ran 6905, in line 4615)
+Po2r1a 103s    FIRST SECONDS: 3089 ms, fair 2895 (ran 1746, stood in line 194; graphics ran 1527, in line 536)
+Po2r1a 103s    157 shaders; early 73; rehearsed 95.6 55.1 41.5 23.3 33.6 20.5 16.8 18 12.6 17.6 14 11.2 11.8 12.7 29.7 16.8 16.3 22.2 15 14.2 10.3 11.5 24.4 22.9 26.6 17.4
+Po2r1a 103s    marks: menu-done -3089, models-in -3080, hall -2890, hall-made -2739, level -1334, hall-hands -850, hall-up -111, vr-click 10, vr-session 12, hall-all 177, go 3404, atlas 4374, spawns 4537, photos 4684, light 6284, warmup 6285, family-ahead 6286, details 6299, warm-tex 9686, warm-refl 11288, warm-geo 11322, warm-frame 11950, made 11971, waiting 11971, chosen 11971, family 11973, in-joan 11974, in-lisa 11979, in-tommy 11983, in-charli 12420, in-paul 12422, in-michael 12422, in-sophie 12423, in-jimmy 12424, photos-late 12425, all-in 12438, ready 12439, ready 12447, left-done 12535, walls 12708, sent 12995, nearly 14046, rehearsed 14047, vr-frame 14053
+Po2r1a 103s    choosing: 156 pictures, gap middle 20 1in20 47 worst 191, over 50: 7 over 100: 2; own middle 1.4
+Po2r1a 103s    lights: 405 pictures, gap middle 21 1in20 59 worst 107, over 50: 36 over 100: 1; own middle 1.1
+Po2r1a 103s    house: 112 pictures, gap middle 26 1in20 41 worst 50, over 50: 0 over 100: 0; own middle 12.3
+Po2r1a 103s    own in the house, each half second: 15.6 12.3 10.7 14.2 12.0 11.6
+Po2r1a 104s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
