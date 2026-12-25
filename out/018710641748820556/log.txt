@@ -1,1 +1,9 @@
 c1_sun_1 0s python there after 0 s, cores 4
+c1_sun_1 423s [   1.4] house 335847
+[   1.4] lit by ['sun'] 1
+[ 208.7] flat things lit (892, 2048, 3)
+[ 421.3] air lit 208176
+c1_sun_1 423s back sun_1_air.npz 2069936
+c1_sun_1 423s back sun_1_flat.npz 1541856
+c1_sun_1 423s done in 423 s
+c1_sun_1 423s no errors
