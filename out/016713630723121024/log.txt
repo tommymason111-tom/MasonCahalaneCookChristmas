@@ -1,2 +1,6 @@
 ga_8 23s up {"state":"here","ms":10647,"worst":13.1,"over40":0}
 ga_8 24s pointed {"ok":true,"L":[{"d":0.95,"i":3,"hot":3,"seen":true,"ng":true,"got":"pinacolada","want":"pinacolada","held":[null,null]},{"d":1.4,"i":9,"hot":9,"seen":true,"ng":true,"got":"hotchocolate","want":"hotchocolate","held":[null,null]}]}
+ga_8 132s given {"made":false,"at":"Push the scoop into the ice"}
+ga_8 135s cold {"open":true,"held":true,"ro":null,"drunk":true,"wait":23,"queued":[],"ok":true}
+ga_8 135s PROBLEMS 2 warning sharper: strips could not be checked
+   given
