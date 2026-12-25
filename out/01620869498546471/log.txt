@@ -1,2 +1,0 @@
-c3_a 14s {"over":0,"jumped":0,"clear":0,"nothing":0}
-c3_a 14s PROBLEMS 1 warning sharper: strips could not be checked
