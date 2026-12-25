@@ -1,5 +1,0 @@
-ro_d 51s ok 1.2 m/s Barry: hit at 2.3/1.1, 0.1 m up, 1.4 m along, deepest in the car 0.00, up again after 4.9 s, car went 2.1 m; worst 37 ms; said ["up"]
-ro_d 51s ok 2 m/s Dot: hit at 2.9/1.4, 0.1 m up, 2.0 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 26 ms; said ["OVERTAKE, then!","up"]
-ro_d 51s ok 2.5 m/s Barry: hit at 3.4/1.6, 0.1 m up, 2.8 m along, deepest in the car 0.00, up again after 4.5 s, car went 3.0 m; worst 20 ms; said ["I was mid-STEP!","up"]
-ro_d 51s ok 3 m/s Dot: hit at 3.7/1.7, 0.1 m up, 3.3 m along, deepest in the car 0.00, up again after 4.5 s, car went 4.2 m; worst 12 ms; said ["OVERTAKE, then!","up"]
-ro_d 51s no errors
