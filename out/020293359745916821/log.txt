@@ -1,0 +1,5 @@
+Zov2 20s visit 1: picked to in 3.7 s; pictures looked at 204; [ms in | in the house | all of them ready to draw | still to come | why not]
+Zov2 20s    0 ms: 8|8|0|
+Zov2 20s    how far from you (m): joan 9.9, lisa 9.2, charli 9.3, karen 6.3, paul 8.5, michael 9.3, sophie 7.1, jimmy 9.7
+Zov2 21s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

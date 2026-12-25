@@ -1,0 +1,2 @@
+gl_pc_tewkes 44s live {"live":true,"drawer":"a sideboard drawer","at":[-3.69,0.52,-6.5],"vis":false,"held":true,"tris":800,"size":0.07843489219148925,"coats":1}
+gl_pc_tewkes 44s open {"t":1,"vis":true,"free":true,"head":[-3.35,1.57,-5.95],"m":[-3.69,0.52,-6.18],"can":true}
