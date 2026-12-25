@@ -1,0 +1,4 @@
+E4i 12s SAYS sharper: strips could not be checked
+E4i 31s {"begun":false,"been":0,"begunNear":true,"ready0":false,"busy":true,"dark":0.33,"there":4.63,"looks":146,"litWhileWaiting":0,"longest":69,"on":true,"light":0,"at":[0,2.45],"home":true}
+E4i 56s {"mid":[true,1,false],"after":[false,false,0],"lost":[false,false,0]}
+E4i 56s PROBLEMS 1 warning sharper: strips could not be checked
