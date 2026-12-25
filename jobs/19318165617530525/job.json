@@ -1,0 +1,1 @@
+{"id": "19318165617530525", "root": "/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/cards", "script": "thg/pk_dump.js", "args": ["PD", "sandybay_out", "-30", "30", "-0.3", "8", "-27", "22"], "TO": 300, "env": {"DEV": "pc"}}
