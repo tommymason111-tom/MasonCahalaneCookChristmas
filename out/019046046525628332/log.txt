@@ -1,0 +1,12 @@
+GRsandybay_hangry 18s first: facing you lisa 4.1 m -1 deg; nearest two 1.24 m; nearest to you 4.0; out of doors none
+GRsandybay_hangry 18s again 1: facing you karen 4.1 m -1 deg; nearest two 1.08 m; nearest to you 3.3; out of doors none
+GRsandybay_hangry 18s again 2: facing you lisa 4.1 m -1 deg; nearest two 1.24 m; nearest to you 3.3; out of doors none
+GRsandybay_hangry 18s again 3: facing you charli 4.1 m -1 deg; nearest two 1.24 m; nearest to you 3.3; out of doors none
+GRsandybay_hangry 18s again 4: facing you karen 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_hangry 18s again 5: facing you charli 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_hangry 18s again 6: facing you charli 4.1 m -1 deg; nearest two 0.72 m; nearest to you 3.3; out of doors none
+GRsandybay_hangry 18s again 7: facing you karen 4.1 m -1 deg; nearest two 1.08 m; nearest to you 4.1; out of doors none
+GRsandybay_hangry 18s again 8: facing you michael 4.1 m -1 deg; nearest two 1.75 m; nearest to you 3.3; out of doors none
+GRsandybay_hangry 18s again 9: facing you karen 4.1 m -1 deg; nearest two 1.20 m; nearest to you 3.3; out of doors none
+GRsandybay_hangry 18s again 10: facing you charli 4.1 m -1 deg; nearest two 1.20 m; nearest to you 4.1; out of doors none
+GRsandybay_hangry 18s no errors
