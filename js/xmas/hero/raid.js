@@ -45,7 +45,7 @@ export class Raid {
   add(M) { M.f.mind = M; this.L.push(M); this.came++; this.places(); this.v++; return M; }
   // (what it sounds like, and what's said about it: the robots' own, unless it's got its own)
   noise(M, id, p, k) { if (M && M.sound) M.sound(id, p, k); else this.din(id, p, k); }
-  say(M, k, o) { if (M && M.says) M.says(k, o); else if (!M || M.F === this.F) this.H.say(k, o); }
+  say(M, k, o) { if (this.H.radio) this.H.radio.raid(M, k); if (M && M.says) M.says(k, o); else if (!M || M.F === this.F) this.H.say(k, o); }
 
   // ---------------------------------------------------------------- got ready, a bit a picture, while he's still trying his powers out
   load() { if (this.F || this.coming || !this.on) return this.coming; return this.coming = (async () => {
