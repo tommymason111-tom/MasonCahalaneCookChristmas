@@ -316,7 +316,7 @@ export function mirrorSlides({ k, W, opener }, xw, xf, z0, z1, h) {
   k.box(0.07, 0.1, len, xf - d * 0.02, h - 0.05, m, 0xf6f6f4); k.box(0.07, 0.02, len, xf - d * 0.02, 0.01, m, 0xc8ccd0);
   const n = 3, pw = len / n + 0.03;
   for (let i = 0; i < n; i++) { const zc = z0 + len * (i + 0.5) / n, x = xf - d * (i === 1 ? 0.045 : 0.014), ph = h - 0.12;
-    const panel = () => { W.tbox('mirror', 0.006, ph - 0.03, pw - 0.04, x + d * 0.003, 0.02 + ph / 2, zc, 1);
+    const panel = () => { W.tbox('mirRed', 0.006, ph - 0.03, pw - 0.04, x + d * 0.003, 0.02 + ph / 2, zc, 1);
       for (const s of [-1, 1]) k.box(0.02, ph, 0.022, x + d * 0.002, 0.02 + ph / 2, zc + s * (pw / 2 - 0.011), FR);
       k.box(0.02, 0.022, pw, x + d * 0.002, ph + 0.01, zc, FR); k.box(0.02, 0.03, pw, x + d * 0.002, 0.035, zc, FR); };
     if (opener && i === 0) behind(opener('the wardrobe', [x, 0, zc], { slide: [0, 0, len / n] }, panel), bay); else panel(); }
@@ -354,7 +354,7 @@ export function greyChest({ k, W, opener }, c, a, d, { w = 0.8, dep = 0.42, h = 
     else front(); }
   const y = h + 0.025, LK = 0.74; instead(k, ['lamp-base', 'lamp-shade', 'sc-dresser', 'sc-standmirror'], [[a - w * 0.32, y, z, 0.3, { k: LK }], [a - w * 0.32, y + LAMP_SHADE * LK, z, 0.3, { k: LK }], [a, y, z, FACE], [a + w * 0.33, y, z, FACE]], () => { k.cyl(0.05, 0.06, 0.2, a - w * 0.32, y + 0.1, z, 0xf2f2f0, 12); k.cyl(0.1, 0.13, 0.14, a - w * 0.32, y + 0.27, z, 0xf6f0e4, 16); k.lamp(a - w * 0.32, y + 0.24, z, 0xffe6b8, 0.0, true);
   [[0.05, 0x2a6a9a, 0.12], [0.1, 0xf4f4f2, 0.16], [0.15, 0xc8508a, 0.1], [0.2, 0x1a1a1a, 0.14]].forEach(([u, col, hh]) => k.cyl(0.022, 0.022, hh, a + u, y + hh / 2, z - d * 0.08, col, 10));
-  chromeCyl(W, 0.008, 0.18, a + w * 0.33, y + 0.09, z, null, 8); bag(W, 'mirror', new THREE.CylinderGeometry(0.09, 0.09, 0.006, 24).rotateX(Math.PI / 2), [a + w * 0.33, y + 0.26, z]); k.parts.push(part(new THREE.TorusGeometry(0.092, 0.006, 6, 24), 0xd8d8d8, [a + w * 0.33, y + 0.26, z])); });
+  chromeCyl(W, 0.008, 0.18, a + w * 0.33, y + 0.09, z, null, 8); bag(W, 'mirRed', new THREE.CylinderGeometry(0.09, 0.09, 0.006, 24).rotateX(Math.PI / 2), [a + w * 0.33, y + 0.26, z]); k.parts.push(part(new THREE.TorusGeometry(0.092, 0.006, 6, 24), 0xd8d8d8, [a + w * 0.33, y + 0.26, z])); });
   k.spawns.push(new THREE.Vector3(a + 0.05, y + 0.06, z + d * 0.08));
 }
 // a little white wooden heart hanging on a door lever by a pink ribbon (pos = where it hangs; ry = the way it faces)

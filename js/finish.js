@@ -68,10 +68,10 @@ export function eased(w, h, d, r) { const X = w / 2, Y = h / 2, Z = d / 2, P = [
 
 // a moulding: its outline P (how far off the wall, how high up it) drawn along x from -len/2 to len/2, its ends cut off square, or mitred by m0, m1 (how far each end
 // leans in for every metre of height)
-export function moulding(P, len, m0 = 0, m1 = 0) { const pos = [], nor = [], n = P.length, end = (s, [z, y]) => s < 0 ? -len / 2 + y * m0 : len / 2 - y * m1, soft = (i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; }, face = (i) => { const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; };
+export function moulding(P, len, m0 = 0, m1 = 0, o0 = 0, o1 = 0) { const pos = [], nor = [], n = P.length, end = (s, [z, y]) => s < 0 ? -len / 2 + y * m0 - z * o0 : len / 2 - y * m1 + z * o1, soft = (i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; }, face = (i) => { const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; };
   for (let i = 0; i < n - 1; i++) { const a = P[i], b = P[i + 1], f = face(i), near = (g) => g[0] * f[0] + g[1] * f[1] > 0.8 ? g : f, na = near(soft(i)), nb = near(soft(i + 1)), A = [end(-1, a), a[1], a[0]], B = [end(1, a), a[1], a[0]], C = [end(1, b), b[1], b[0]], D = [end(-1, b), b[1], b[0]];
     for (const [p, q] of [[A, na], [B, na], [C, nb], [A, na], [C, nb], [D, nb]]) { pos.push(...p); nor.push(0, q[1], q[0]); } }
-  for (const s of [-1, 1]) if (!(s < 0 ? m0 : m1)) for (let i = 1; i < n - 1; i++) { const T = [P[0], P[i], P[i + 1]]; if (s > 0) T.reverse(); for (const p of T) { pos.push(s * len / 2, p[1], p[0]); nor.push(s, 0, 0); } }
+  for (const s of [-1, 1]) if (!(s < 0 ? m0 || o0 : m1 || o1)) for (let i = 1; i < n - 1; i++) { const T = [P[0], P[i], P[i + 1]]; if (s > 0) T.reverse(); for (const p of T) { pos.push(s * len / 2, p[1], p[0]); nor.push(s, 0, 0); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3)); return g; }
 
 // ---------------------------------------------------------------- while a house is being built

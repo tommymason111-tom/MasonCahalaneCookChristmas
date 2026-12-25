@@ -353,7 +353,7 @@ export function mirrorWardrobe(k, axis, c, a0, a1, d, { h = 2.25, depth = 0.62, 
     for (let i = 0; i < n; i++) { const a = a0 + w * (i + 0.5), off = depth + 0.006 + (i % 2) * 0.028;
       B(w + 0.01, h - 0.05, 0.016, a, h / 2, off, FR);                                                    // the slim frame (it shows round the glass)
       const g = [w - 0.05, h - 0.13, 0.006, a, h / 2, off + 0.0085];                                      // the mirror glass: a real one, like the red bedroom's
-      if (k.bag) axis === 'x' ? k.bag.tbox('mirror', g[0], g[1], g[2], g[3], g[4], c + d * g[5], 1) : k.bag.tbox('mirror', g[2], g[1], g[0], c + d * g[5], g[4], g[3], 1);
+      if (k.bag) axis === 'x' ? k.bag.tbox('mirYel', g[0], g[1], g[2], g[3], g[4], c + d * g[5], 1) : k.bag.tbox('mirYel', g[2], g[1], g[0], c + d * g[5], g[4], g[3], 1);
       else B(...g, i % 2 ? 0xd9e2e7 : 0xd0dade);
     }
     B(len, 0.05, 0.07, m, h - 0.025, depth + 0.035, FR); B(len, 0.05, 0.07, m, 0.025, depth + 0.035, FR);     // the top and bottom tracks
@@ -387,7 +387,7 @@ export function vanity(k, axis, c, a, d, { w = 0.7 } = {}) {
   instead(k, w === 0.6 && has('basin-top') ? 'sc-ensvanity' : '', axis === 'x' ? [a, 0, c, d > 0 ? 0 : Math.PI] : [c, 0, a, d * Math.PI / 2], () => {
   if (has('basin-top')) { B(w, 0.49, 0.02, a, 0.545, 0.41, 0x8a8e92); B(w, 0.02, 0.4, a, 0.31, 0.2, 0x8a8e92); for (const s of [-1, 1]) B(0.02, 0.49, 0.4, a + s * (w / 2 - 0.01), 0.545, 0.2, 0x8a8e92); }      // (hollow, for the bowl to sink into)
   B(w - 0.06, 0.7, 0.02, a, 1.5, 0.012, 0xb8c6cc); B(w - 0.02, 0.74, 0.012, a, 1.5, 0.006, 0xfaf6ea); });
-  if (w === 0.6 && has(['basin-top', 'sc-ensvanity']) && k.bag) axis === 'x' ? k.bag.tbox('mirror', 0.54, 0.7, 0.002, a, 1.5, c + d * 0.0146, 1) : k.bag.tbox('mirror', 0.002, 0.7, 0.54, c + d * 0.0146, 1.5, a, 1);      // (its glass)
+  if (w === 0.6 && has(['basin-top', 'sc-ensvanity']) && k.bag) axis === 'x' ? k.bag.tbox('mirEns', 0.54, 0.7, 0.002, a, 1.5, c + d * 0.0146, 1) : k.bag.tbox('mirEns', 0.002, 0.7, 0.54, c + d * 0.0146, 1.5, a, 1);      // (its glass)
   k.lamp(axis === 'x' ? a : c + d * 0.03, 1.5, axis === 'x' ? c + d * 0.03 : a, 0xfff6e0, 0.0, false);
 }
 // a close-coupled toilet against a wall: the pan, the cistern with its lid and a chrome flush button, a soft-close seat

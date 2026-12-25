@@ -7,8 +7,8 @@ export const SKIRTING = [[0.019, 0], [0.019, 0.100], [0.0183, 0.1035], [0.0150, 
 export const COVE = [[0, -0.098], [0.007, -0.098], [0.007, -0.089], [0.0115, -0.088], ...[15, 30, 45, 60, 75].map(a => [0.088 - 0.0765 * Math.cos(a * Math.PI / 180), -0.088 + 0.0765 * Math.sin(a * Math.PI / 180)]), [0.088, -0.0115], [0.089, -0.007], [0.098, -0.007], [0.098, 0]];
 export const ARCHI = [[0, 0], [0.0105, 0], [0.0125, 0.0020], [0.0125, 0.0095], [0.0140, 0.0115], [0.0145, 0.0155], [0.0170, 0.0205], [0.0195, 0.0275], [0.0208, 0.0360], [0.0212, 0.0460], [0.0212, 0.0640], [0.0200, 0.0680], [0.0170, 0.0700], [0, 0.0700]];
 const M = new THREE.Matrix4(), V = (v) => new THREE.Vector3(...v);
-// a length of moulding: its middle at c, running along A, its height (or width) up U, facing N
-export function run(k, P, len, m0, m1, c, A, U, N, col) { let a = V(A), u = V(U), n = V(N); if (new THREE.Vector3().crossVectors(a, u).dot(n) < 0) { a.negate(); [m0, m1] = [m1, m0]; } const g = moulding(P, len, m0, m1); g.applyMatrix4(M.makeBasis(a, u, n).setPosition(...c)); k.parts.push(part(g, col)); }
+// a length of moulding: its middle at c, running along A, its height (or width) up U, facing N (o0, o1: 1 where it turns an outside corner, to meet the next piece)
+export function run(k, P, len, m0, m1, c, A, U, N, col, o0 = 0, o1 = 0) { let a = V(A), u = V(U), n = V(N); if (new THREE.Vector3().crossVectors(a, u).dot(n) < 0) { a.negate(); [m0, m1, o0, o1] = [m1, m0, o1, o0]; } const g = moulding(P, len, m0, m1, o0, o1); g.applyMatrix4(M.makeBasis(a, u, n).setPosition(...c)); k.parts.push(part(g, col)); }
 
 // A DOORWAY: its lining, and an architrave round it on both sides (mitred at the corners). A wall at c, t thick, the opening s0 to s1 and h high
 export function archway(k, axis, c, s0, s1, h = 2.05, t = 0.12, col = 0xf8f6f0, P = ARCHI) { const w = s1 - s0, mid = (s0 + s1) / 2, x = axis === 'x', at = (a, y, o) => x ? [a, y, c + o] : [c + o, y, a], along = x ? [1, 0, 0] : [0, 0, 1], back = x ? [-1, 0, 0] : [0, 0, -1];

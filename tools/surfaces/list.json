@@ -4,6 +4,7 @@
   "render": {"m": [1.2, 1.2]}
 },
 "mirrors": {"mi_hall": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "mi_study": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "mi_bath": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "mi_ensuite": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "mi_spare": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "mi_lounge": {"m": [1, 1], "flat": 1, "b": [6, 6], "halfc": 1}, "mi_garden": {"m": [1, 1], "flat": 1, "b": [6, 6], "halfc": 1}},
+"mirrors_sb": {"ms_red": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "ms_yellow": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "ms_lounge": {"m": [1, 1], "flat": 1, "b": [6, 6], "halfc": 1}, "ms_hall": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "ms_bath": {"m": [1, 1], "flat": 1, "b": [6, 6]}, "ms_ensuite": {"m": [1, 1], "flat": 1, "b": [6, 6]}},
 "finish": {"timber": {"m": [2, 0.5], "plain": 1, "lo": 512}, "brushed": {"m": [0.5, 0.5], "plain": 1}, "woven": {"m": [0.25, 0.25], "plain": 1}}, "sandybay": {
   "plank": {"m": [2.4, 2.4], "lo": 512},
   "herring": {"m": [1.6970563, 1.6970563]},

@@ -6,6 +6,7 @@
 // mirrors, chrome) go into the level's Bag by key, one draw each for the whole house. Built at floor level (y = 0).
 import * as THREE from 'three';
 import { louvres } from './joinery.js';
+import { silvery } from './mirrors.js';
 import { step } from '../pace.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph } from '../geo.js';
@@ -260,8 +261,8 @@ export function shoesByDoor({ k, loose }, x, z, rnd) {
 export function mirrorConsole({ k, W }, xw, zc, dir, rnd) {
   const w = 0.4, d = 0.34, h = 0.62, x = xw + dir * d / 2, SIL = 0xc6cacc;
   k.box(d - 0.02, h - 0.02, w - 0.02, x, h / 2, zc, 0x3a3e42, { block: true });
-  W.tbox('mirror', d, 0.008, w, x, h - 0.004, zc, 1); W.tbox('mirror', 0.006, h - 0.02, w, x + dir * (d / 2 - 0.003), h / 2, zc, 1);
-  for (const s of [-1, 1]) W.tbox('mirror', d, h - 0.02, 0.006, x, h / 2, zc + s * (w / 2 - 0.003), 1);
+  silvery(W.tbox('mirHall', d, 0.008, w, x, h - 0.004, zc, 1)); silvery(W.tbox('mirHall', 0.006, h - 0.02, w, x + dir * (d / 2 - 0.003), h / 2, zc, 1));
+  for (const s of [-1, 1]) silvery(W.tbox('mirHall', d, h - 0.02, 0.006, x, h / 2, zc + s * (w / 2 - 0.003), 1));
   for (const y of [h - 0.17, h - 0.33]) k.box(0.004, 0.006, w - 0.04, x + dir * (d / 2 + 0.001), y, zc, 0x5a5e60);
   for (const y of [h - 0.09, h - 0.25]) { k.parts.push(part(new THREE.IcosahedronGeometry(0.016, 1), 0xeef6fa, [x + dir * (d / 2 + 0.022), y, zc])); chromeCyl(W, 0.006, 0.02, x + dir * (d / 2 + 0.008), y, zc, [0, 0, Math.PI / 2], 8); }
   for (const s of [-1, 1]) { k.box(0.008, h, 0.008, x + dir * d / 2, h / 2, zc + s * w / 2, SIL); k.box(d, 0.008, 0.008, x, h, zc + s * w / 2, SIL); }
