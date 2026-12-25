@@ -346,6 +346,8 @@ export function itemReachable(room, it) {
 }
 // every couple of seconds (main.js, every game): anything lying somewhere you can't get to (under the house, behind
 // the units, on top of a wardrobe) goes back on a proper spot
+// (how big each loose thing is, measured one to a picture beforehand: the first bit of food to look for a place used to measure every one of them there and then)
+export function boxNext(game) { const L = game.loose && game.loose.list, k = game.__nhBoxes || 0; if (!L || k >= L.length) return false; game.__nhBoxes = k + 1; try { looseBox(L[k]); } catch (x) {} return true; }
 export function rescueFood(game, dt) {
   // fridge drinks waiting to come back: on a free spot of their own fridge
   const fq = game.items.__nhFridgeQ;
@@ -353,7 +355,7 @@ export function rescueFood(game, dt) {
     const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && !o.heldBy && Math.hypot(o.pos.x - f.pos.x, o.pos.z - f.pos.z) < 0.07 && Math.abs(o.pos.y - f.pos.y) < 0.16));
     if (!spots.length) { q.t = 3; continue; }      // (the fridge is full of them: it waits)
     fq.splice(i, 1); game.items.spawn(q.type, pick(spots).pos.clone()); }
-  const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) return 0; s.t = 2;
+  const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) { boxNext(game); return 0; } s.t = 2;
   const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
   let n = 0;
   for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
@@ -361,9 +363,9 @@ export function rescueFood(game, dt) {
     if (room.park && room.park.pool && room.park.pool.keeps(it.pos.x, it.pos.z)) continue;      // (on the bottom of the pool with the plug out)
     // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
     if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
-      const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; continue; }
+      const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; return 1; }      // (one to a picture: finding it a place is a good look round)
     if (itemReachable(room, it) && !(inKeepClear(room, it.pos, 0) && !nearFixedSpot(room, it.pos) && !it.thrownByPlayer)) continue;
-    const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; }
+    const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); s.t = 0.12; return 1; }
   return n;
 }
 

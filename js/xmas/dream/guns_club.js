@@ -4,21 +4,24 @@
 //   in(p)                 is that in there?       club: the place itself, if it's being shown       C: its things (club_things.js), once they're here
 //   cast(o, d, max, out)  from in there. 0: it's hit something (or nothing, as far as max) and out says what. More than 0: it's gone out of the open doors, that far along
 //   door(o, d, max)       from outside: how far along it goes in by the open doors (0: it doesn't. Less than 0: they're shut, and that's how far: stop(o, d, t, out))
+//   wall(o, d, out)       from outside: anything that says it goes further than the outside of the place is stopped there (clubshell.js)
+//   walled(a, b)          is there any of the outside of the place, its roof or its doors (if they're shut), between those two spots? (H, faces(n): where, and which way it faces)
 //   blast(P, kind), shot(P, d, power, bit)
 // Nobody's ever shut in: once it's all come to rest, if you couldn't walk from where you are to the doors, what's been knocked about can be walked through (a few hundred steps of the floor looked at a picture).
 import * as THREE from 'three';
 import { CLUB, POOL } from '../../levels/clubspec.js';
 import { DOORS } from '../../levels/park_builds.js';
+import { shell, side } from '../../levels/clubshell.js';
 import { SMALL_DEVICE } from '../../letgo.js';
 import { step } from '../../pace.js';
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _o = V(), _d = V(), _p = V(), _g = { a: 0, b: 0, nx: 0, nz: 0 }, _n = V(), rnd = (a, b = 0) => b + Math.random() * (a - b), C = Math.cos(CLUB.ry), N = Math.sin(CLUB.ry), R = CLUB.room, P = CLUB.porch, D = CLUB.door, H = CLUB.ceil, BACK = 3.3;
-const BOX = { x: 0, z: 0, c: 1, s: 0, w: 0, d: 0, y0: 0, y1: 0, r: 0 }, BEAM = { x: (H.beam[0] + H.beam[1]) / 2, z: 1.8, c: 1, s: 0, w: (H.beam[1] - H.beam[0]) / 2, d: 12, y0: H.beamY, y1: 3, r: 12.1 }, NORM = V(), CELL = 0.16, GX = Math.ceil((P.x1 - BACK) / CELL), GZ = Math.ceil((R.z1 - R.z0) / CELL);
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _o = V(), _d = V(), _p = V(), _g = { a: 0, b: 0, nx: 0, nz: 0 }, _n = V(), _g3 = V(), rnd = (a, b = 0) => b + Math.random() * (a - b), C = Math.cos(CLUB.ry), N = Math.sin(CLUB.ry), R = CLUB.room, P = CLUB.porch, D = CLUB.door, H = CLUB.ceil, BACK = 3.3;
+const ROOM = /^clubhouse: room/, BOX = { x: 0, z: 0, c: 1, s: 0, w: 0, d: 0, y0: 0, y1: 0, r: 0 }, BEAM = { x: (H.beam[0] + H.beam[1]) / 2, z: 1.8, c: 1, s: 0, w: (H.beam[1] - H.beam[0]) / 2, d: 12, y0: H.beamY, y1: 3, r: 12.1 }, NORM = V(), CELL = 0.16, GX = Math.ceil((P.x1 - BACK) / CELL), GZ = Math.ceil((R.z1 - R.z0) / CELL);
 const open = () => !!DOORS.length && DOORS[0].open > 0.3;
 export class Club {
-  constructor(G) { this.G = G; this.d = G.d; this.asked = null; this.hot = false; this.flood = null; this.dip = 0; this.wait = 0; this.t = 0; }
+  constructor(G) { this.G = G; this.d = G.d; this.asked = null; this.hot = false; this.flood = null; this.dip = 0; this.wait = 0; this.t = 0; this.H = { t: 0, nx: 0, ny: 0, nz: 0, inn: false, top: false }; this.W = { d: 0, normal: V(), what: '', on: null, pane: false }; }
   get club() { const K = this.d.g.room.park, c = K && K.club; return c && c.near ? c : null; }
   get C() { const E = this.d.g.extras, X = E && E.by && E.by.clubhouse; return X && X.C && X.C.lift.ok ? X.C : null; }
-  in(p) { const c = this.club; return !!c && p.y < 2.75 && c.inside(p.x, p.z); }
+  in(p) { if (!this.club) return false; const q = this.local(p, _g3); return side(q.x, q.y, q.z) === 1; }
   local(p, out) { const [a, b] = this.club.local(p.x, p.z); return out.set(a, p.y, b); }
   turn(d, out) { return out.set(d.x * C - d.z * N, d.y, d.x * N + d.z * C); }
   cast(o, d, max, out) {
@@ -27,15 +30,22 @@ export class Club {
     if (u < -1e-6) wall((a - BACK) / -u, 1, 0, 0);
     if (Math.abs(w) > 1e-6) { const s = Math.sign(w), n = -s; let t = ((s > 0 ? R.z1 : R.z0) - b) / w; if (a + u * t < R.x1 + 0.01) wall(t, 0, 0, n); t = ((s > 0 ? P.z1 : P.z0) - b) / w; const x = a + u * t; if (x > R.x1 && x < P.x1 + 0.01) wall(t, 0, 0, n); }
     if (u > 1e-6) { if (a < R.x1) { const t = (R.x1 - a) / u, z = b + w * t; if (!(z > P.z0 && z < P.z1 && y + v * t < 2.45)) wall(t, -1, 0, 0); } const t = Math.max(0.02, (P.x1 - a) / u), z = b + w * t; if (t < best && z > P.z0 && z < P.z1) { if (open() && Math.abs(z - D.z) < D.w / 2 && y + v * t < D.head) { best = t; what = ''; gone = t + 0.3; } else wall(t, -1, 0, 0); } }
+    const shell_ = best < max ? best : 0;
     for (const q of club.things) { if (q.y1 <= q.y0) continue; BOX.x = q.x; BOX.z = q.z; BOX.c = q.c; BOX.s = q.s; BOX.w = q.hw; BOX.d = q.hd; BOX.y0 = q.y0; BOX.y1 = q.y1; BOX.r = q.r; const h = this.box(BOX, best); if (h < best) wall(h, NORM.x, NORM.y, NORM.z); } { const h = this.box(BEAM, best); if (h < best) wall(h, NORM.x, NORM.y, NORM.z); }
     const X = this.C, B = X && X.by.bits; if (B && B.on) { const e = B.hit(_o, _d, best); if (e) { bit = e; wall(B.hitD, -u, -v, -w); } }
-    if (gone) return gone; out.on = null; out.glass = out.wheel = out.helped = false; out.tyre = out.tri = -1; out.who = null; out.d = best; out.what = what === 'floor' ? 'wall' : what; out.dir.copy(d); out.point.copy(o).addScaledVector(d, best); out.normal.set(_n.x * C + _n.z * N, _n.y, -_n.x * N + _n.z * C); out.bit = bit; return 0; }
+    if (gone) return gone; out.on = null; out.glass = out.wheel = out.helped = out.window = false; out.tyre = out.tri = -1; out.who = null; out.d = best; out.what = what === 'floor' ? 'wall' : what; out.dir.copy(d); out.point.copy(o).addScaledVector(d, best); out.normal.set(_n.x * C + _n.z * N, _n.y, -_n.x * N + _n.z * C); out.bit = bit; if (shell_ && best === shell_) this.face(o, d, best, out); return 0; }
+  // (what's really drawn there, for the mark to go on: the wall or the ceiling itself, a door, or a window's glass, that's set back in it. Till that's sorted, or where there's nothing of the kind, it's the flat of the wall, and no mark)
+  face(o, d, t, out) { const T = this.G.hits.true, W = this.W, k = Math.abs(d.dot(out.normal)), most = Math.min(4, 0.19 / Math.max(0.05, k)); W.d = t + most; W.on = null; W.pane = false; for (const m of this.sides()) { const Q = T.tree(m.geometry, 0, Infinity, true); if (Q && T.one(Q, m.matrixWorld, o, d, W)) W.on = m; } T.house(o, d, W); if (!W.on || W.d < t - most) return; out.d = W.d; out.on = W.on; out.window = W.pane; out.point.copy(o).addScaledVector(d, W.d); out.normal.copy(W.normal); W.on = null; }
+  sides() { const L = this.L || (this.L = []); L.length = 0; for (const q of this.club.pieces) { const m = q.near && q.near.visible ? q.near : q.far || q.near; if (m && ROOM.test(m.name)) L.push(m); } return L; }
+  walled(a, b) { const c = this.club; if (!c) return false; this.local(a, _o); this.local(b, _d); return shell(_o.x, _o.y, _o.z, _d.x - _o.x, _d.y - _o.y, _d.z - _o.z, this.H, false); }
+  faces(n) { const H = this.H; return n.set(H.nx * C + H.nz * N, H.ny, -H.nx * N + H.nz * C); }
+  wall(o, d, out) { const H = this.H, n = Math.min(out.d, 60); this.local(o, _o); this.turn(d, _d); if (!shell(_o.x, _o.y, _o.z, _d.x * n, _d.y * n, _d.z * n, H, false)) return; const t = H.t * n; if (out.d < t || (out.what && out.d < t + 0.5)) return; const k = Math.abs(_d.x * H.nx + _d.y * H.ny + _d.z * H.nz); if ((out.d - t) * k < 0.3 && out.what) return; this.stop(o, d, t, out); this.faces(out.normal); }
   // a turned box, from _o along _d: how far (Infinity: it doesn't), and NORM
   box(b, best) { const dx = _o.x - b.x, dz = _o.z - b.z, ox = dx * b.c - dz * b.s, oz = dx * b.s + dz * b.c, vx = _d.x * b.c - _d.z * b.s, vz = _d.x * b.s + _d.z * b.c; let t0 = -1e9, t1 = best, ax = -1, sg = 0;
     for (let i = 0; i < 3; i++) { const p = i === 0 ? ox : i === 1 ? _o.y : oz, v = i === 0 ? vx : i === 1 ? _d.y : vz, lo = i === 0 ? -b.w : i === 1 ? b.y0 : -b.d, hi = i === 0 ? b.w : i === 1 ? b.y1 : b.d; if (Math.abs(v) < 1e-9) { if (p < lo || p > hi) return Infinity; continue; } let a = (lo - p) / v, c = (hi - p) / v, q = -1; if (a > c) { const m = a; a = c; c = m; q = 1; } if (a > t0) { t0 = a; ax = i; sg = q; } if (c < t1) t1 = c; if (t0 > t1) return Infinity; }
     if (t0 <= 0.001) return Infinity; if (ax === 0) NORM.set(sg * b.c, 0, -sg * b.s); else if (ax === 1) NORM.set(0, sg, 0); else NORM.set(sg * b.s, 0, sg * b.c); return t0; }
   door(o, d, max) { if (!this.club) return 0; this.local(o, _o); this.turn(d, _d); if (_d.x > -1e-6 || _o.x < D.x) return 0; const t = (_o.x - D.x) / -_d.x, z = _o.z + _d.z * t, y = _o.y + _d.y * t; return t < max + 0.05 && Math.abs(z - D.z) < D.w / 2 - 0.02 && y > 0.02 && y < D.head ? open() ? t + 0.05 : -t : 0; }
-  stop(o, d, t, out) { out.on = null; out.glass = out.wheel = out.helped = false; out.tyre = out.tri = -1; out.who = null; out.d = t; out.what = 'wall'; out.dir.copy(d); out.point.copy(o).addScaledVector(d, t); out.normal.set(C, 0, -N); }
+  stop(o, d, t, out) { out.on = null; out.glass = out.wheel = out.helped = out.window = false; out.tyre = out.tri = -1; out.who = null; out.d = t; out.what = 'wall'; out.dir.copy(d); out.point.copy(o).addScaledVector(d, t); out.normal.set(C, 0, -N); }
 
   // ---- a bang in there (guns_folk.js has the people)
   get lite() { return SMALL_DEVICE || this.G.xr; }
@@ -66,7 +76,7 @@ export class Club {
         for (let x = Math.floor(x0 * 2) / 2 + 0.25; x < x1 + 0.25; x += 0.5) for (let z = Math.floor(z0 * 2) / 2 + 0.25; z < z1 + 0.25; z += 0.5) if (K.inside(x, z)) { F(x, z); await step(); if (!ok()) return; } }
       this.set = X; } catch (e) { this.set = X; console.warn('guns: the clubhouse, ready', e); } finally { this.busy = false; } }
   // (a table never lands on you, or on anybody sat there)
-  off(e) { const at = (h, r) => { const [a, b] = this.club.local(h.x, h.z), x = e.p.x - a, z = e.p.z - b, l = Math.hypot(x, z); if (l > r || l < 1e-4) return; e.p.x = a + x / l * r; e.p.z = b + z / l * r; const k = (e.v.x * x + e.v.z * z) / l; if (k < 0) { e.v.x -= x / l * k * 1.3; e.v.z -= z / l * k * 1.3; } }; at(this.d.g.player.head, 0.8); const n = this.d.g.npc; if (n) for (const c of n.on) if (c.seated && !c.down) at(c.pos, 0.62); }
+  off(e) { if (!this.club) return; const at = (h, r) => { const [a, b] = this.club.local(h.x, h.z), x = e.p.x - a, z = e.p.z - b, l = Math.hypot(x, z); if (l > r || l < 1e-4) return; e.p.x = a + x / l * r; e.p.z = b + z / l * r; const k = (e.v.x * x + e.v.z * z) / l; if (k < 0) { e.v.x -= x / l * k * 1.3; e.v.z -= z / l * k * 1.3; } }; at(this.d.g.player.head, 0.8); const n = this.d.g.npc; if (n) for (const c of n.on) if (c.seated && !c.down) at(c.pos, 0.62); }
   // can you still get to the doors? The floor looked over from where you are, a bit a picture
   way() {
     const club = this.club, me = this.d.g.player.head; let F = this.flood; if (!F) { if (!this.in(me)) { this.hot = false; return; } const [a, b] = club.local(me.x, me.z), i = Math.max(0, Math.min(GX - 1, Math.floor((a - BACK) / CELL))), j = Math.max(0, Math.min(GZ - 1, Math.floor((b - R.z0) / CELL))); F = this.flood = { seen: new Uint8Array(GX * GZ), q: [i + j * GX], n: 0 }; F.seen[F.q[0]] = 1; }

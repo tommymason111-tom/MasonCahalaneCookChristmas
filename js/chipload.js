@@ -25,7 +25,8 @@ let was = 0; export const nextPicture = () => { was = sh ? 99 : mb; sh = mb = 0;
 export const wasSent = () => was > 0.02 || out.length > 0;
 export function chipFree() { const c = cap && cap(); return !c || !c.apart || (!c.no && out.length < (c.out || 1) && since >= c.apart); }
 // (one that's begun without going through here: shaderahead.js)
-export const chipBegun = (p) => { sh++; since = 0; if (cap) out.push({ p, n: 0 }); if (begun) begun(); };
+export const chipBegun = (p) => { sh++; since = 0; if (cap && gl0) out.push({ p, n: 0 });      // (gl0: nothing's counted on a strong computer, so there's nobody to ask whether it's done)
+  if (begun) begun(); };
 export const piece = (n) => { const c = cap && cap(); return c && c.apart ? Math.min(n, Math.max(0.06, c.mb) * 1048576) : n; };
 // (behind the hallway, and there's still room in this picture for a bit more)
 export const roomy = () => { const c = cap && cap(); return !!(c && c.apart) && !full(); };

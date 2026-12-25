@@ -17,7 +17,7 @@ import { Lift } from './club_lift.js';
 
 const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights', 'juke', 'fan', 'sway', 'tree', 'blinds', 'bingo', 'boards'];
 const V = () => new THREE.Vector3(), _o = V(), _d = V(), _p = V(), _q = V(), _w = V(), _c = V(), _quat = new THREE.Quaternion(), AIM = { s: null, t: 0, at: V() };
-const free = (h) => h.tracked && !h.isHand && h.ctrl && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
+const free = (h) => h.tracked && !h.isHand && h.ctrl && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door && !(h.own && h.own.cue);
 export { free };
 
 export class ClubThings {

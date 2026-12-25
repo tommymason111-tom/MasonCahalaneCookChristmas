@@ -7,7 +7,7 @@
 //                     (and nobody who's making shaders has a go at all while it's still busy with the last one: chipFree(). Whoever's sending pictures and shapes does, up to what one picture of the hallway can take between them)
 //   setPace(fn, ms)   fn: the wait for the next picture (null: there's nothing to keep moving), ms: a slice (or a function that says)
 //   whilePlaying(fn, ms)   what step() does when nobody's set a pace and you're in and playing: fn() gives the wait for the next picture (or null: straight on)
-//                     and ms how much of each picture a job on the side can have. The clubhouse, the beach in a suitcase and the like are made then, and with
+//                     and ms how much of each picture a job on the side can have (or a function that says: main.js gives it what the last few pictures had to spare). The clubhouse, the beach in a suitcase and the like are made then, and with
 //                     no pace set each went through in one go, up to a fifth of a second of it, between one picture and the next
 //                     (more than one job at a time? They share the one slice of each picture between them, whoever's waited longest first. So the graphics chip's
 //                     shaders, a few a picture, the family and the little details all get on side by side: ages went on waiting for one before the next was begun. Whoever's
@@ -26,7 +26,7 @@ let next = null, slice = 12, t0 = 0, play = null, bit = 3;
 export const whilePlaying = (fn, ms = 3) => { play = fn; bit = ms; };
 // (playing: they take turns, whoever's waited longest first, and share the one bit of each picture between them. They used to be let go together, and then each had a bit of its own)
 const Q = [], C = []; let going = false, passed = false, ch = null; const now = () => performance.now(), rest = () => new Promise(r => { if (!ch) ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });      // (rest: till the one that's been let go has got to its next step())
-const most = () => (next ? (typeof slice === 'function' ? slice() : slice) : bit);
+const most = () => (next ? (typeof slice === 'function' ? slice() : slice) : typeof bit === 'function' ? bit() : bit);
 const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const all = Q.splice(0), chip = [...(!w || chipFree() ? C.splice(0) : []), ...all.filter(r => r.chip)], sums = all.filter(r => !r.chip), L = passed ? [...sums, ...chip] : [...chip, ...sums]; passed = false;
   const over = []; while (L.length) { const r = L.shift(); if (r.chip === 'mb' && w && fullOf() === 'mb') { over.push(r); continue; } r(); await rest(); if (now() - t0 >= most()) break; } spent += now() - t0; L.unshift(...over);
   if (L.length) { C.unshift(...L.filter(r => r.chip === 'sh')); Q.unshift(...L.filter(r => r.chip !== 'sh')); passed = L.some(r => !r.chip); } } } finally { going = false; } };
