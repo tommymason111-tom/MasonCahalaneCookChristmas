@@ -1,2 +1,0 @@
-S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; for i in $(seq 1 25); do n=$(grep -l "^exit" $S/rel285/e/*.txt | wc -l); [ $n = $(ls $S/rel285/e/*.txt | wc -l) ] && break; sleep 2; done
-echo "$(date -u +%T) second list $n of $(ls $S/rel285/e/*.txt | wc -l)"; grep -H "^exit" $S/rel285/e/*.txt | grep -v "exit 0"; bash $S/ed/hidden.sh $S/rel285/e 200 | grep -v "strips could not" | head -8; bash $S/rel285/prog.sh 0; echo "out: $(grep -L '^exit' $S/rel285/*.txt $S/rel285/e/*.txt | xargs -n1 basename | tr '\n' ' ')"
