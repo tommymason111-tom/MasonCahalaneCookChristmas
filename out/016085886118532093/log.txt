@@ -1,3 +1,0 @@
-b_guns_iphone 10s SAYS sharper: strips could not be checked
-b_guns_iphone 900s FAILED page.evaluate: Target page, context or browser has been closed
-b_guns_iphone 900s PROBLEMS 1 warning sharper: strips could not be checked
