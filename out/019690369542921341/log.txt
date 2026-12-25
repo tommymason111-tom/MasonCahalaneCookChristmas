@@ -1,0 +1,9 @@
+Hhouseq 41s 0 {"MB":56.9,"buf":238.8,"els":4534,"jsl":134,"geo":514,"tex":366,"bodies":108,"joints":0,"items":30,"nodes":3071,"ls":39,"iv":3,"prog":158}
+Hhouseq 106s 1 sandybay {"MB":87.5,"buf":387.5,"els":4750,"jsl":134,"geo":498,"tex":360,"bodies":119,"joints":0,"items":37,"nodes":2932,"ls":39,"iv":3,"prog":284}
+Hhouseq 167s 2 tewkes {"MB":67,"buf":258.1,"els":4549,"jsl":133,"geo":488,"tex":362,"bodies":108,"joints":0,"items":30,"nodes":3133,"ls":39,"iv":3,"prog":290}
+Hhouseq 221s 3 sandybay {"MB":86,"buf":388.9,"els":4757,"jsl":134,"geo":465,"tex":357,"bodies":119,"joints":0,"items":38,"nodes":3058,"ls":39,"iv":3,"prog":291}
+Hhouseq 283s 4 tewkes {"MB":69.3,"buf":258.4,"els":4550,"jsl":132,"geo":492,"tex":362,"bodies":108,"joints":0,"items":31,"nodes":3141,"ls":39,"iv":3,"prog":290}
+Hhouseq 283s house: heap 67 > 69.3 MB, buffers 258.1 > 258.4, geo 488 > 492, tex 362 > 362, bodies 108 > 108, listeners 133 > 132, elements 4549 > 4550, over 1
+Hhouseq 283s scene: Group 59>60, Sprite (hid) 53>55, loose-batch 4>5, food batch 24>26, Sprite 7>5, Group (hid) 58>59, extra Jimmy's controller 1>0, extra Jimmy's controller (hid) 0>1
+Hhouseq 283s PROBLEMS 2 heap grows 2.3 MB a time
+   geometries grow 4.0 a time
