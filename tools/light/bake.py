@@ -124,11 +124,18 @@ def LIGHTS(m):
     for i, l in enumerate(m['lamps']):
         p = l['p']
         if x0 < p[0] < x1 and z0 < p[2] < z1 and p[1] < 2.15 and l['s'] >= 0.02 and np.linalg.norm(at - p, axis=1).min() > 0.6: o.append(dict(p=p, c=l['c'], w=7.0 if l['s'] > 0.025 else 2.5, r=l['s'], lot='tables'))
+    # (fairy lights: small soft spots on the wall behind, nearly the white of the bulb, gone in a hand's length or so. The tree's are deep in it, so they come out of it as a few soft glows)
+    W = np.array([1, 0.84, 0.6]); T = m.get('tree'); tree = []; q = H.get('fairy', dict(w=0.35, tint=0.5, tree=3.0))
     for x, y, z, s, r, g, b, fairy in m['bulbs']:
-        if x0 < x < x1 and z0 < z < z1 and y < 2.7: o.append(dict(p=[x, y, z], c=[r, g, b], w=0.32 * (s / 0.013) ** 2 if s < 0.03 else 0.6, r=max(0.004, s), lot='glow'))
+        if not (x0 < x < x1 and z0 < z < z1 and y < 2.7 and inside(m, x, z, 0.1)): continue
+        v = np.array([r, g, b]); v = W * v.max() * (1 - q['tint']) + v * q['tint']
+        if T and np.hypot(x - T['x'], z - T['z']) < 0.95: tree.append((x, y, z)); continue
+        o.append(dict(p=[x, y, z], c=v.tolist(), w=q['w'] * (0.32 * (s / 0.013) ** 2 if s < 0.03 else 0.6), r=max(0.008, s), lot='glow'))
+    if T:
+        for k, y in enumerate((0.55, 0.75, 0.95, 1.15, 1.35, 1.55, 1.75)): a = k * 2.4; d = 0.62 * (1 - (y - 0.35) / 1.75); o.append(dict(p=[T['x'] + math.cos(a) * d, y, T['z'] + math.sin(a) * d], c=(W * 0.8 + 0.2 * np.array([(1, 0.5, 0.4), (0.6, 1, 0.6), (0.6, 0.7, 1)][k % 3])).tolist(), w=q['tree'] / 7, r=0.09, lot='glow'))
     b = H.get('balance', 1.0)
     for q in o:
-        if q['lot'] != 'glow': v = np.maximum(np.array(q['c'], float), 0.02); v = (v / v.max()) ** b * v.max(); q['c'] = [float(z) for z in v]
+        if q['lot'] != 'glow' or q['w'] > 2: v = np.maximum(np.array(q['c'], float), 0.02); v = (v / v.max()) ** b * v.max(); q['c'] = [float(z) for z in v]
     return o
 def bake_picture(bpy, S, P4, UV, w, h, kind):
     """light on little sheets (n x 4 corners, in the game's directions, facing the way they face; UV: where each is on a w x h picture)"""
