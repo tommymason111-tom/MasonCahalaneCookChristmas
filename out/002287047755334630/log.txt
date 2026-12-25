@@ -1,2 +1,22 @@
 lv6 12s SAYS sharper: strips could not be checked
 lv6 126s in {"walls":534,"near":48,"from":81,"asked":278,"hid":109,"ready":true} home undefined
+lv6 201s WRONG walking through, picture 13: 5 dots (as things were: 1; the next picture of it: 6) from -3.00,1.60,3.93: 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 4 specks gone, 1 unsure
+         unsure eye 0 dot 0,103 was 69,33,11 (78 from its neighbours) now 40,49,58 (56)
+         pinprick eye 0 dot 0,75 was 11,6,2 now 30,20,18: no name -3.33,0.74,-0.30 then tewkes living -3.35,0.69,-0.58
+         pinprick eye 0 dot 7,91 was 106,95,74 now 76,75,83: mover-batch batch -3.60,0.39,-6.40 then mover-batch batch -3.61,0.36,-6.64
+         pinprick eye 1 dot 9,101 was 78,80,82 now 72,66,69: no name -3.57,0.97,-6.71 then no name -3.57,0.97,-6.72
+         pinprick eye 0 dot 0,103 was 69,33,11 now 40,49,58: tewkes living -4.02,1.11,-6.84 then tewkes living -4.03,1.11,-6.92
+         pinprick eye 0 dot 1,103 was 43,28,11 now 39,49,58: tewkes living -3.98,1.11,-6.84 then tewkes living -3.98,1.10,-6.92
+       7 dots, 54 things with some left out
+         
+lv6 201s WRONG walking through, picture 20: 5 dots (as things were: 0; the next picture of it: 5) from -3.00,1.60,1.36: 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         pinprick eye 1 dot 0,146 was 2,2,2 now 182,172,159: tewkes living -4.93,1.59,-4.35 then tewkes living -4.96,1.59,-4.46
+         pinprick eye 0 dot 0,147 was 102,96,83 now 81,70,75: no name -4.93,1.62,-4.24 then tewkes living -4.96,1.62,-4.34
+         pinprick eye 0 dot 0,152 was 97,89,71 now 72,77,86: no name -4.93,1.80,-4.30 then tewkes living -4.96,1.80,-4.40
+         pinprick eye 0 dot 1,152 was 97,89,71 now 164,147,126: tewkes living -4.96,1.80,-4.48 then tewkes living -4.97,1.80,-4.50
+         pinprick eye 0 dot 2,152 was 97,89,71 now 160,146,124: tewkes living -4.96,1.81,-4.55 then tewkes living -4.97,1.81,-4.58
+       5 dots, 57 things with some left out
+         1 dots: tewkes dining (Mesh, 15054 corners, MeshLambertMaterial own shader)
+lv6 201s walking through: 29 pictures, 2 wrong (most dots 5; as things were most 4)
+lv6 201s ALL: 29 pictures looked at, 2 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 9 specks gone, 1 unsure; {"made":163,"pieces":2741,"waiting":0,"asked":0}
+lv6 201s PROBLEMS 1 warning sharper: strips could not be checked
