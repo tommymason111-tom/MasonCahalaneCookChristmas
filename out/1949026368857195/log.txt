@@ -6,3 +6,16 @@ fsb3 55s fold draws 157 triangles 559304
 fsb3 57s side draws 156 triangles 482940
 fsb3 59s chest draws 164 triangles 499814
 fsb3 61s nchest draws 155 triangles 432326
+fsb3 62s nbed2 draws 162 triangles 530013
+fsb3 64s ybed2 draws 154 triangles 473765
+fsb3 66s deck draws 151 triangles 647476
+fsb3 67s deck2 draws 142 triangles 635701
+fsb3 68s curt draws 165 triangles 526755
+fsb3 70s sofS draws 162 triangles 725746
+fsb3 73s lounge_a draws 226 triangles 928437
+fsb3 76s lounge_b draws 320 triangles 835661
+fsb3 77s lounge_c draws 218 triangles 621775
+fsb3 80s lounge_d draws 337 triangles 1111910
+fsb3 82s kitchen_a draws 286 triangles 1022531
+fsb3 83s kitchen_b draws 307 triangles 800797
+fsb3 84s kitchen_c draws 289 triangles 706737
