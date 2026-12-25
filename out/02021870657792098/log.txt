@@ -1,7 +1,0 @@
-NRSS 34s first load: most 1498 MB at 8.1s (page 664, gpu 623, net 73, browser 122); page alone most 670, gpu 623; at the end 1498 (page 664)
-NRSS 34s first play: most 3679 MB at 33.1s (page 862, gpu 2425, net 82, browser 295); page alone most 945, gpu 2448; at the end 3679 (page 862)
-NRSS 34s ready 8186 all in 8423
-NRSS 72s second load: most 1510 MB at 2.9s (page 977, gpu 115, net 84, browser 321); page alone most 977, gpu 619; at the end 1452 (page 625)
-NRSS 72s second play: most 3616 MB at 28.4s (page 888, gpu 2361, net 74, browser 282); page alone most 919, gpu 2378; at the end 3601 (page 886)
-NRSS 72s ready 10087 all in 10288
-NRSS 72s PROBLEMS 1 warning sharper: strips could not be checked
