@@ -1,1 +1,13 @@
 a13.2 30s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":165}
+a13.2 42s h boards draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":276,"hid":65,"ready":true}
+a13.2 42s v boards draws 215 triangles 653089 
+a13.2 47s h back draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":276,"hid":65,"ready":true}
+a13.2 47s v back draws 342 triangles 1112568 
+a13.2 51s h wall draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":276,"hid":65,"ready":true}
+a13.2 51s v wall draws 304 triangles 1030885 
+a13.2 55s h steps draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":276,"hid":65,"ready":true}
+a13.2 55s v steps draws 367 triangles 1165929 
+a13.2 55s memory {"geometries":509,"textures":374}
+a13.2 55s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
