@@ -1,0 +1,4 @@
+pls_old 9s SAYS sharper: strips could not be checked
+pls_old 64s bring longest hold-ups without: 32.9 28.8 27.2 26.9 26.1 ms; while it's fetched: 42.7 31.6 26.3 24.8 23.9 ms; ready in 440 ms, kit true; its own pieces: 
+pls_old 64s begin {"t":20.20000000000001,"sky":1,"pic":1}
+pls_old 77s PROBLEMS 1 warning sharper: strips could not be checked
