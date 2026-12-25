@@ -26,47 +26,66 @@ const R = 1.42, EYE = 1.6;      // (how far away the cards hang, and the height 
 const place = (o, a, y, r = R) => { o.position.set(Math.sin(a) * r, y, -Math.cos(a) * r); o.lookAt(0, y + (EYE - y) * 0.55, 0); };
 const cardArt = (it, w, h, hot, off) => V.print(w, h, (g, W, H) => { V.paper(g, W, H, { base: hot ? '#fffaf0' : V.CREAM }); const m = 13; V.BOX[it.kind](g, m, m, W - m * 2, H - m * 2 + (it.kind === 'big' ? 0 : 4), off ? { ...it, sub: off } : it, hot);
   if (off) { g.fillStyle = 'rgba(243,232,210,0.62)'; V.rr(g, m, m, W - m * 2, (H - m * 2) * 0.67, 4); g.fill(); } });
-const bannerDraw = ([big, small]) => (g, W, H) => { V.paper(g, W, H, { r: 9, inset: 8 }); V.holly(g, H * 0.32, H * 0.66, H / 70, -0.5); V.holly(g, W - H * 0.32, H * 0.66, H / 70, 0.5); g.fillStyle = V.RED; V.gilded(g, big, W / 2, H * (small ? 0.42 : 0.53), W - H * 1.25, H * (small ? 0.42 : 0.56)); if (small) { g.fillStyle = '#6d4d3e'; V.fit(g, small, W / 2, H * 0.76, W - H * 1.05, H * 0.21, V.TEXT, 600); } };
+const bannerDraw = ([big, small]) => (g, W, H) => { V.paper(g, W, H, { r: 9, inset: 8 }); V.holly(g, H * 0.30 + 20, H * 0.64, H / 84, -0.5); V.holly(g, W - H * 0.30 - 20, H * 0.64, H / 84, 0.5); g.fillStyle = V.RED; V.gilded(g, big, W / 2, H * (small ? 0.42 : 0.53), W - H * 1.25, H * (small ? 0.42 : 0.56)); if (small) { g.fillStyle = '#6d4d3e'; V.fit(g, small, W / 2, H * 0.76, W - H * 1.05, H * 0.21, V.TEXT, 600); } };
+// the real thing, if it's come (vrcards.js: fetchReal): what each needs, and how it's put together
+const needs = (it) => (it.kind === 'person' ? ['print', 'bokeh'] : [it.id]), realArt = (it, w, h, hot, off) => (it.kind === 'person' ? V.snap(it, w, h, hot) : it.kind === 'photo' ? V.written(it, w, h, off) : V.real(it.id));
 // (printed again on the same sheet: the real holly's come since)
 const reprint = (t, w, h, draw) => { const g = t.image.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.scale(V.PX / 1000, V.PX / 1000); V.solid(() => draw(g, w * 1000, h * 1000)); t.needsUpdate = true; };
 
 // ---------------- one screen of cards ----------------
-const BEHIND = -0.0148;      // (how far back the ribbon runs)
+const BEHIND = -0.0165;      // (how far back the ribbon runs)
 // built a card at a time (a generator), so it never holds a picture up
 class Screen {
-  constructor(id, host) { this.id = id; this.root = new THREE.Group(); this.root.visible = false; host.add(this.root); this.cards = []; this.things = []; this.t = 9; this.hot = -1; this.job = this.make(); this.done = false; }
+  constructor(id, host) { this.id = id; this.root = new THREE.Group(); this.root.visible = false; host.add(this.root); this.cards = []; this.things = []; this.t = 9; this.hot = -1; this.later = []; this.fades = []; this.fresh = []; this.job = this.make(); this.done = false; }
+  // a picture for something: the real one if it's here, else the painted one, and the real one put down for later. K[slot] is where it's kept, K.face what shows it
+  art(K, slot, need, real, painted) { const here = V.got(...need); K[slot] = here ? real() : painted(); if (slot === 'cool') this.fresh.push(K[slot]); if (!here) this.later.push({ K, slot, need, real }); return K[slot]; }
+  // one that's come since: over it goes, at once if nobody can see it, or gently if they can. False if it's being pointed at
+  next(hot, send) { for (const q of this.later) if (V.got(...q.need) && this.renew(q, hot, send)) return true; if (this.root.visible) this.fresh.length = 0; else if (this.fresh.length) { send(this.fresh.shift()); return true; } return false; }
+  renew(q, hot, send) { const { K, slot } = q, seen = this.root.visible, old = K[slot], T = this.things[hot]; if (!K.face || (seen && T && T.card === K)) return false; const t = q.real(); if (slot === 'cool') send(t); K[slot] = t; this.later.splice(this.later.indexOf(q), 1); const i = this.fresh.indexOf(old); if (i >= 0) this.fresh.splice(i, 1); if (K.face.map === old) { if (seen) { K.face.change(t); this.fades.push([K.face, old]); return true; } K.face.map = t; } old.dispose(); return true; }
   work() { if (!this.done && this.job.next().done) this.done = true; return this.done; }
   finish() { while (!this.work()); }
   *make() {
     const D = SCREENS[this.id], items = D.items(), root = this.root, peg = [], rows = [], dark = [];
-    const hang = (tex, w, h, a, y, r, torn) => { const o = new THREE.Group(), c = V.cardMesh(tex, w, h, { shadow: 0, torn }); root.add(o); o.add(c); place(o, a, y, r); dark.push([c, w, h]); return [o, c]; }; for (const f of V.FIRST) { f(); yield; }
-    const bn = (w, h, y, pegged) => { const draw = bannerDraw(D.t), late = !V.hasBits(), tex = V.print(w, h, draw), [o, c] = hang(tex, w, h, 0, y, R, true); if (late) V.when(() => reprint(tex, w, h, draw)); if (pegged) { for (const k of [-0.4, 0.4]) peg.push([o, k * w, h / 2 - 0.004]); rows.push([y + h / 2, [[o, w, h]]]); } return c; };
+    const hang = (tex, w, h, a, y, r, torn, photo) => { const o = new THREE.Group(), c = V.cardMesh(tex, w, h, { shadow: 0, torn, photo }); root.add(o); o.add(c); place(o, a, y, r); dark.push([c, w, h]); return [o, c]; }; for (const f of V.FIRST) { f(); yield; }
+    const bn = (w, h, y, pegged) => { const draw = bannerDraw(D.t), late = !V.hasBits(), n = 'banner_' + this.id, K = { cool: null }, tex = this.art(K, 'cool', [n], () => V.real(n), () => V.print(w, h, draw)), [o, c] = hang(tex, w, h, 0, y, R, true); K.face = c.card.material[0]; if (late && !tex.lit) V.when(() => { if (K.cool === tex) reprint(tex, w, h, draw); }); this.banner = { c, w, h }; if (pegged) { for (const k of [-0.4, 0.4]) peg.push([o, k * w, h / 2 - 0.004]); rows.push([y + h / 2, [[o, w, h]]]); } return c; };
     const row = function* (list, y, w, h, gap) { const n = list.length, st = (w + gap) / R, mine = []; for (let i = 0; i < n; i++) { const it = list[i], a = (i - (n - 1) / 2) * st, s = it.hero ? 1.16 : 1, W = w * s, H = h * s, sw = Math.sin(i * 2.3 + y * 5) * 0.022;
-        const [o, c] = hang(cardArt(it, W, H, false), W, H, a, y - 0.012 * Math.cos(a * 3) - H / 2 + 0.018, R); o.rotateZ(sw);
-        c.position.y = -H / 2; o.translateY(H / 2); const K = { o, c, w: W, h: H, it, pop: 0, face: c.card.material[0], cool: c.card.material[0].map, warm: null, seed: i * 1.7 + y }; const T = { o: c, w: W, h: H, it, card: K }; this.cards.push(K); this.things.push(T); mine.push([o, W, 0]); if (it.hero) V.when(() => { const s = V.sprig(0.30); s.position.set(0, H / 2 - 0.006, 0); c.add(s); });
+        const K = { cool: null, warm: null }, [o, c] = hang(this.art(K, 'cool', needs(it), () => realArt(it, W, H, false), () => cardArt(it, W, H, false)), W, H, a, y - 0.012 * Math.cos(a * 3) - H / 2 + 0.018, R, false, it.kind === 'person'); o.rotateZ(sw);
+        c.position.y = -H / 2; o.translateY(H / 2); Object.assign(K, { o, c, w: W, h: H, it, pop: 0, face: c.card.material[0], seed: i * 1.7 + y }); const T = { o: c, w: W, h: H, it, card: K }; this.cards.push(K); this.things.push(T); mine.push([o, W, 0]); if (it.hero) V.when(() => { const s = V.sprig(0.30); s.position.set(0, H / 2 - 0.006, 0); c.add(s); });
         for (const k of W > 0.4 ? [-0.36, 0.36] : [0]) peg.push([o, k * W, -0.004]); yield;
-        if (it.kind === 'person') { K.warm = cardArt(it, W, H, true); yield; } if (it.notNan) { K.no = cardArt(it, W, H, false, it.notNan); yield; } } rows.push([y, mine]); }.bind(this);
+        if (it.kind === 'person') { this.art(K, 'warm', needs(it), () => realArt(it, W, H, true), () => cardArt(it, W, H, true)); yield; } if (it.notNan) { this.art(K, 'no', needs(it), () => realArt(it, W, H, false, it.notNan), () => cardArt(it, W, H, false, it.notNan)); yield; } } rows.push([y, mine]); }.bind(this);
     if (items.length > 5) { bn(1.02, 0.20, 2.07); yield; yield* row(items.slice(0, 5), 1.90, 0.262, 0.355, 0.04); yield* row(items.slice(5), 1.46, 0.262, 0.355, 0.04); }
     else if (items[0].kind === 'big') { bn(1.12, 0.30, 1.95, true); yield; yield* row(items, 1.70, 0.36, 0.45, 0.10); }
     else { bn(1.06, 0.205, 2.05); yield; if (items.length === 2) yield* row(items, 1.87, 0.72, 0.66, 0.10); else yield* row(items, 1.86, 0.56, 0.55, 0.05); }
     // the ribbons, wall to wall, a centimetre behind every card (seen only between them and past them), and the pegs that nip card and ribbon together at the top edge
     const up = root.parent; up.updateWorldMatrix(true, true); const inv = root.matrixWorld.clone().invert(), at = (o, x, y, z) => o.localToWorld(new THREE.Vector3(x, y, z)).applyMatrix4(inv);
-    const rope = new V.Rope(), m = new THREE.Matrix4(), on = []; for (const [c, x, y] of peg) { on.push(at(c, x, y, 0)); rope.peg(m.makeScale(1, 1, 1.5).setPosition(x, y + 0.006, -0.0012).premultiply(c.matrixWorld).premultiply(inv), on.length); }
-    for (const [i, [y, list]] of rows.entries()) { const P = [new THREE.Vector3(-1.742, y + 0.13, -0.62)], flat = []; for (const [j, [o, w, h]] of list.entries()) { const past = 0.5 + 0.03 / w; flat.push([at(o, -w * 0.46, 0, 0), at(o, w * 0.46, 0, 0)]); for (const k of [...(j ? [] : [-past]), -0.5, -0.36, 0.36, 0.5, ...(j < list.length - 1 ? [] : [past])]) P.push(at(o, k * w * 0.99, (h ? h / 2 : 0) - 0.019, BEHIND)); } P.push(new THREE.Vector3(1.742, y + 0.13, -0.62));
-      rope.ribbon(P, 0.026, (p) => { let d = 1; for (const [a, b] of flat) d = Math.min(d, Math.max(a.x - p.x, p.x - b.x, 0) / 0.09); return d; }, 200, i + 1); for (const s of [-1, 1]) rope.stud(m.makeRotationY(-s * Math.PI / 2).setPosition(s * 1.748, y + 0.13, -0.62)); }
-    root.add(rope.mesh(), V.shadows(dark.map(([c, w, h]) => [new THREE.Matrix4().multiplyMatrices(inv, c.matrixWorld), w, h])));
+    const rope = new V.Rope(), m = new THREE.Matrix4(); let pn = 0; for (const [c, x, y] of peg) rope.peg(m.makeScale(1, 1, 1.5).setPosition(x, y + 0.006, -0.0012).premultiply(c.matrixWorld).premultiply(inv), ++pn);
+    const V3 = (x, y, z) => new THREE.Vector3(x, y, z), WX = 1.734, WZ = -0.62, wall = [], ease = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }; yield;
+    for (const [i, [y, list]] of rows.entries()) {
+      const wy = y + 0.13, P = [V3(-WX, wy, WZ)], flat = [], n = list.length, end = (s) => { const [o, w, h] = list[s < 0 ? 0 : n - 1]; return at(o, s * (w / 2 + 0.004), (h ? h / 2 : 0) - 0.019, BEHIND); }, A = end(-1), B = end(1), sag = (a, b, d, k) => a.clone().lerp(b, k).add(V3(0, -d * 4 * k * (1 - k), 0));
+      for (const k of [0.25, 0.5, 0.75]) P.push(sag(P[0], A, 0.045, k)); list.forEach(([o, w, h], j) => { const Y = (h ? h / 2 : 0) - 0.019; flat.push([at(o, -w / 2, 0, 0), at(o, w / 2, 0, 0)]); for (const k of w > 0.6 ? [-1, -0.5, 0, 0.5, 1] : [-1, 0, 1]) P.push(at(o, k * (w / 2 + 0.004), Y, BEHIND)); if (j < n - 1) { const [o2, w2, h2] = list[j + 1]; P.push(at(o, w / 2 + 0.004, Y, BEHIND).lerp(at(o2, -w2 / 2 - 0.004, (h2 ? h2 / 2 : 0) - 0.019, BEHIND), 0.5).add(V3(0, -0.004, -0.001))); } });
+      const E = V3(WX, wy, WZ); for (const k of [0.25, 0.5, 0.75]) P.push(sag(B, E, 0.045, k)); P.push(E);
+      // (how far past the nearest card it is; and on each long bit to the wall, how far along: it turns right over and back once, not in the same place on both, and rolls about a little)
+      const past = (p) => { let d = 1; for (const [a, b] of flat) d = Math.min(d, Math.max(a.x - p.x, p.x - b.x, 0)); return d; }, out = (p) => (p.x < A.x ? [-1, (A.x - p.x) / (A.x + WX)] : p.x > B.x ? [1, (p.x - B.x) / (WX - B.x)] : [0, 0]), sd = i * 1.9 + this.id.length;
+      yield* rope.satin(P, 0.026, 210, () => V3(0, 1, 0), { seed: i + 1, roll: (p) => { const [s, k] = out(p), a = (s < 0) === (i % 2 === 0) ? 0.30 : 0.44, b = a + 0.24; return s ? s * (Math.PI * (ease((k - a) / 0.17) + ease((k - b) / 0.17)) + 0.30 * Math.sin(k * 7 + sd) * Math.sin(k * Math.PI)) : 0; },
+        pinch: (p) => { const d = past(p), [, k] = out(p); return Math.max(d > 0 ? 0.75 * Math.exp(-d * 13) : 0.3, k > 0.93 ? (k - 0.93) / 0.07 : 0); }, dim: (p) => 0.40 + 0.60 * Math.min(1, past(p) * 26), wave: (p, k, s) => { const f = ease((past(p) - 0.01) / 0.12), x = p.x * 1.2 + p.z; return f * (0.0036 * Math.sin(x * 23 + sd + s * 0.5) + 0.0013 * Math.sin(x * 57 + sd * 2 - s * 0.8)); } });
+      for (const s of [-1, 1]) { yield* rope.bow(new THREE.Matrix4().makeRotationY(-s * Math.PI / 2 + s * 0.25).setPosition(s * (WX - 0.002), wy, WZ), 1 + i * 2 + s); const e = 0.034, q = (x, yy, w, h) => wall.push([new THREE.Matrix4().makeRotationY(-s * Math.PI / 2).setPosition(s * 1.7485, wy + yy, WZ + x), w, h, e, 0, 0.19]); q(-0.004, -0.010, 0.150, 0.050); q(-0.004, -0.105, 0.062, 0.130); }
+      yield;
+    }
+    // (a little of a peg's shadow on the card it's on)
+    for (const [c, x, y] of peg) wall.push([new THREE.Matrix4().makeTranslation(x + 0.004, y - 0.014, 0.0058).premultiply(c.matrixWorld).premultiply(inv), 0.010, 0.030, 0.0085, 0]);
+    root.add(rope.mesh(), V.shadows([...dark.map(([c, w, h]) => [new THREE.Matrix4().multiplyMatrices(inv, c.matrixWorld), w, h]), ...wall]));
     // back, underneath
     const by = items.length > 5 ? 0.98 : items[0].kind === 'big' ? 0 : 1.07; if (this.id === 'start') this.book = this.small(BOOK, 0.46, 0.132, 0, 1.06, { it: { id: 'book' } }); if (by) this.small({ name: 'Back', icon: 'back', color: '#8a5a1a' }, 0.34, 0.108, 0, by, { back: true });
   }
   // a small one, off the ribbons
-  small(art, w, h, a, y, t) { const o = new THREE.Group(), c = V.cardMesh(V.print(w, h, (g, W, H) => V.BOX.button(g, 0, 0, W, H, art, false)), w, h); this.root.add(o); o.add(c); place(o, a, y, R - 0.06); const T = { o: c, w, h, card: { o, c, w, h, pop: 0, seed: 0, still: true }, ...t }; this.things.push(T); return T; }
+  small(art, w, h, a, y, t) { const o = new THREE.Group(), n = t.back ? 'back' : art === BOOK ? 'book' : null, K = { cool: null }, draw = () => V.print(w, h, (g, W, H) => V.BOX.button(g, 0, 0, W, H, art, false)), c = V.cardMesh(n ? this.art(K, 'cool', [n], () => V.real(n), draw) : draw(), w, h); this.root.add(o); o.add(c); place(o, a, y, R - 0.06); const T = { o: c, w, h, card: Object.assign(K, { o, c, w, h, face: c.card.material[0], pop: 0, seed: 0, still: true }), ...t }; this.things.push(T); return T; }
   // (the test room's: looked at each time the screen comes up, as the code may only just have been typed in)
   tests(me) { const s = this.id === 'start', on = (s || (this.id === 'what' && me !== 'joan')) && !!window.xmasTest && window.xmasTest(); if (on && !this.test) this.test = s ? this.small({ name: 'Test room', sub: 'Try things out', icon: 'board', color: V.PLUM }, 0.46, 0.132, 0.19, 1.06, { it: { id: 'test' } }) : this.small({ name: 'Test room', icon: 'board', color: V.PLUM }, 0.40, 0.108, 0.34, 1.07, { it: { id: 'test' } }); if (this.test) { this.test.card.off = !on; this.test.card.o.visible = on; } if (this.book) place(this.book.card.o, on ? -0.19 : 0, 1.06, R - 0.06); }
   show(me) { this.finish(); this.tests(me); this.root.visible = true; this.t = 0; this.hot = -1; for (const K of this.cards) { const no = K.no && me === 'joan'; K.off = !!no; K.face.map = no ? K.no : K.cool; } for (const t of this.things) t.off = !!(t.card && t.card.off); }
   hide() { this.root.visible = false; }
   // (they swing on their pegs for a moment when they come out, and the one you're pointing at comes forward)
   update(dt, hot) {
-    this.t += dt; const s = this.t < 2.2 ? Math.exp(-this.t * 2.6) : 0;
+    if (this.fades.length) this.fades = this.fades.filter(([m, old]) => { if (!m.on(dt)) return true; old.dispose(); return false; }); this.t += dt; const s = this.t < 2.2 ? Math.exp(-this.t * 2.6) : 0;
     this.things.forEach((t, i) => { const K = t.card, h = i === hot ? 1 : 0; K.pop += (h - K.pop) * Math.min(1, dt * 14); K.c.position.z = K.pop * 0.03; K.c.scale.setScalar(1 + K.pop * 0.04); if (!K.still) { const a = K.c.rotation.x = s ? Math.sin(this.t * 8.5 - K.seed * 0.5) * 0.16 * s : 0; K.c.position.y = -K.h / 2 * Math.cos(a); K.c.position.z -= K.h / 2 * Math.sin(a); }      // (from its top edge, where the peg has it: never through the ribbon)
       if (K.warm && !K.off) { const m = h ? K.warm : K.cool; if (K.face.map !== m) K.face.map = m; } });
   }
@@ -104,12 +123,17 @@ export class Menus {
   said(o) { const P = this.pick; if (this.o.sofar) this.o.sofar({ ...P, ...o }); }
   finish() { const f = this.o.done, P = { ...this.pick }; this.close(); f && f(P); }
   get painted() { return this.made && ['start', 'who', 'house', 'what'].every(id => this.scr[id].done); }
+  // the real cards as they come, and whatever's not been sent to the graphics chip yet: one of them, then a rest, so nothing's ever held up by it. (The one on show first)
+  renew(dt, hot) {
+    if (!this.made || (this.rest = (this.rest || 0) - dt) > 0) return; this.rest = 0.12; const send = (t) => { try { this.wait.r.initTexture(t); } catch (e) {} }, s = this.scr[this.cur];
+    if (s && s.next(hot, send)) return; for (const id of ['start', 'who', 'house', 'what']) if (id !== this.cur && this.scr[id].next(-1, send)) return;
+  }
   // the next screens, painted while there's nothing else to do: a card's worth each picture
   ahead() { if (!this.made) return; for (const id of ['start', 'who', 'house', 'what']) { const s = this.scr[id]; if (!s.done) { s.work(); return; } } }
   update(dt) {
-    if (!this.on || !this.cur) { this.ahead(); this.pt.hide(); this.poses = {}; return; } this.t += dt;
+    if (!this.on || !this.cur) { this.ahead(); this.renew(dt, -1); this.pt.hide(); this.poses = {}; return; } this.t += dt;
     const S = this.scr[this.cur], P = this.cur === 'comfort' ? this.comf : this.cur === 'book' ? this.book : null, H = this.cur === 'how' ? this.how : null, things = S ? S.things : P ? P.things : H.things, r = this.pt.update(things); this.poses = this.pt.poses; if (r.hot >= 0) V.shine(this.pt.at.x, this.pt.at.y);
-    if (S) { S.update(dt, r.hot); const t = things[r.hot]; this.gold.visible = !!t; if (t) { const K = t.card; if (this.gold.parent !== K.c) K.c.add(this.gold); fitGlow(this.gold, K.w, K.h, -0.012, 0.045); } if (this.t > 1.2) this.ahead(); }
+    if (S) { S.update(dt, r.hot); const t = things[r.hot]; this.gold.visible = !!t; if (t) { const K = t.card; if (this.gold.parent !== K.c) K.c.add(this.gold); fitGlow(this.gold, K.w, K.h, -0.012, 0.045); } if (this.t > 1.2) this.ahead(); } this.renew(dt, S ? r.hot : -1);
     if (P) P.point(r.hot, dt); if (H && H.update(dt, r.hot)) { this.back(); return; }
     const t = r.pressed; if (!t || this.t < 0.25) return; if (S) { if (t.back) this.back(); else this.took(t.it); } else if (P) t.fn(); else if (H) { if (t.skip) this.back(); else H.next(); }
   }
@@ -120,10 +144,11 @@ class HowTo {
   constructor(root) {
     const G = this.root = new THREE.Group(); root.add(G); const w = 1.0, h = 0.74; this.w = w; this.h = h; this.map = V.print(w, h, (g, W, H) => howCard(g, W, H, 0), 1100);      // (one sheet, printed again for each: five of them, and their ticks, would be 40 MB on the graphics chip)
     this.c = V.cardMesh(this.map, w, h); this.c.position.set(0, 1.62, -1.40); this.c.lookAt(0, 1.62, 0); G.add(this.c); this.things = [];
-    const btn = (name, icon, color, x, o) => { const bw = 0.40, bh = 0.115, c = V.cardMesh(V.print(bw, bh, (g, W, H) => V.BOX.button(g, 0, 0, W, H, { name, icon, color }, false)), bw, bh); c.position.set(x, 1.10, -1.36); c.lookAt(x * 0.4, EYE, 0); G.add(c); const gl = glow(0, false); fitGlow(gl, bw, bh, -0.012, 0.03); c.add(gl); this.things.push({ o: c, w: bw, h: bh, gl, ...o }); };
+    const btn = (name, icon, color, x, o) => { const bw = 0.40, bh = 0.115, n = 'how' + name.toLowerCase(), c = V.cardMesh(V.got(n) ? V.real(n) : V.print(bw, bh, (g, W, H) => V.BOX.button(g, 0, 0, W, H, { name, icon, color }, false)), bw, bh); c.position.set(x, 1.10, -1.36); c.lookAt(x * 0.4, EYE, 0); G.add(c); const gl = glow(0, false); fitGlow(gl, bw, bh, -0.012, 0.03); c.add(gl); this.things.push({ o: c, w: bw, h: bh, gl, n, face: c.card.material[0], ...o }); };
     btn('Back', 'back', '#8a5a1a', -0.23, { skip: true }); btn('Next', 'play', V.RED, 0.23, {});
   }
-  start() { this.root.visible = true; this.i = -1; this.next(); }
+  start() { for (const { n, face } of this.things) if (!face.map.lit && V.got(n)) { const old = face.map; face.map = V.real(n); old.dispose(); }      // (the real ones, if they've come since)
+    this.root.visible = true; this.i = -1; this.next(); }
   next() { if (++this.i >= HOWTO.length) return; this.t = 0; this.did = 0; this.set(0); }
   set(d) { const g = this.map.image.getContext('2d'); V.solid(() => howCard(g, this.w * 1000, this.h * 1000, this.i, { done: !!d })); this.map.needsUpdate = true; }
   update(dt, hot) { this.things.forEach((t, k) => { t.gl.visible = k === hot; }); if (this.i >= HOWTO.length) return true; this.t += dt; const S = HOWTO[this.i], L = controllerOf('left'), Rr = controllerOf('right'), none = { axes: [], buttons: [] };
