@@ -1,3 +1,0 @@
-dt_d 65s drove 540 m at 9: people in front 1.5 on average, nobody in front 23% of the time (longest 3.5 s), most at once 5; put down again 27, of those close by 0; hit without trying 4
-dt_d 65s step 5.0 ms in the middle, 99 in 100 under 26.8, worst 110.0; geometries/textures 319/238 421/261 419/270 418/276
-dt_d 65s no errors
