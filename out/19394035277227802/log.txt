@@ -1,0 +1,10 @@
+kn2 34s settling 30
+kn2 34s hall first 335 10 34 middle 20 worst 335 new shaders 0 pictures -1 shapes 0
+kn2 34s front step first 22 7 31 middle 18 worst 994 new shaders 9 pictures 4 shapes 0
+kn2 34s pavement left first 255 9 11 middle 13 worst 255 new shaders 0 pictures 0 shapes 0
+kn2 34s pavement right first 785 8 38 middle 14 worst 785 new shaders 0 pictures 0 shapes 0
+kn2 34s the house first 16 16 30 middle 16 worst 193 new shaders 0 pictures 1 shapes 0
+kn2 34s garden first 38 6 19 middle 13 worst 708 new shaders 0 pictures 0 shapes 0
+kn2 34s garden back first 11 9 35 middle 12 worst 152 new shaders 0 pictures 0 shapes 0
+kn2 34s front step again first 11 7 15 middle 11 worst 56 new shaders 4 pictures 1 shapes 0
+kn2 34s PROBLEMS 1 warning sharper: strips could not be checked
