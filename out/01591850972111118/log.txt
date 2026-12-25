@@ -1,0 +1,4 @@
+rt_quest 37s ok 2 m/s Winnie: not hit, car went 2.3 m; worst 20 ms; said ["Ooh!"]
+rt_quest 37s ok 6 m/s Winnie: hit at 5.4/3.7, 0.7 m up, 6.3 m along, deepest in the car 0.00, up again after 4.9 s, car went 12.5 m; worst 11 ms; said ["Ooh!","Mind the geraniuuuums!","up"]
+rt_quest 37s ok 12 m/s Winnie: hit at 10.6/4.8, 1.2 m up, 2.6 m along, deepest in the car 0.00, up again after 5.5 s, car went 12.5 m; worst 12 ms; said ["Ooh!","Mind the geraniuuuums!","up"]
+rt_quest 37s no errors
