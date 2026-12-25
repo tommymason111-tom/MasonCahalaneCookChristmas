@@ -507,8 +507,8 @@ def football():
 
 
 # ================================================================== THE ELECTRIC FIRE on the wall: one for each house
-def fire(W, H, D, shelf):
-    """W wide, H high, D deep (its back on the wall). shelf: how thick the slab along its top is (0: none)"""
+def fire(W, H, D, shelf, pebbles=False):
+    """W wide, H high, D deep (its back on the wall). shelf: how thick the slab along its top is (0: none). pebbles: a bed of grey pebbles in it, not logs"""
     y0 = -D / 2; yb = D / 2; Ht = H - shelf; BK = mat('black', make=lambda n: dict(col=n.mix('#121214', '#1b1b1e', n.map(n.noise(0.06, 3), 0.35, 0.7)), gloss=0.34, bump=n.bump(n.noise(0.0016, 2), 0.00012)), texel=0.75); GL = mat('gloss', '#0a0a0b', 0.88, texel=0.7); DK = mat('soot', make=lambda n: (lambda x, y, z: dict(col=n.mix('#050506', '#1a120f', n.map(z, 0.12, 0.35, 0.9, 0)), gloss=0.25))(*n.xyz()), texel=0.6)
     side, bot = 0.058, 0.086; hw = W / 2
     # the outside, a wide band, its stepped edge going in to the glass's own thin frame
@@ -530,6 +530,19 @@ def fire(W, H, D, shelf):
     EM = mat('embers', make=ember, texel=1.5); yf = yg + 0.0012; dep = yr - yf; hz = lambda x, y: z0 - 0.003 + 0.034 * sm(yf, yr + 0.010, y) + 0.0045 * np.sin(x * 23 + 1) * np.cos(x * 9)
     def bed(U, V, fine): x = (U - 0.5) * 2 * xi; y = yf + V * dep; return x, y, hz(x, y) + n3(x, y, 0 * x, 0.022, 3, 2) * 0.0055 + (n3(x, y, 0 * x, 0.008, 5, 2) * 0.0030 if fine else 0)
     sheet('bed', bed, (420, 50), (30, 4), EM, smooth=180)
+    if pebbles:      # (smooth dark ones, heaped along it two and three deep, the glow coming up between them)
+        def stone(n):
+            x, y, z = n.xyz(); i = n.noise(0.045, 2, 0.4); c = n.ramp(n.add(n.mul(i, 0.8), n.mul(n.noise(0.0022, 4, 0.7), 0.2)), [(0.32, '#1c1e22'), (0.48, '#34373d'), (0.62, '#4d5159'), (0.76, '#6d727a')]); glow = n.map(n.math('SUBTRACT', z, n.mul(n.noise(0.02, 3), 0.012)), z0 - 0.002, z0 + 0.018, 1, 0)
+            return dict(col=n.mix(c, '#ff7a1c', n.mul(glow, 0.72)), gloss=0.46, bump=n.bump(n.noise(0.0016, 4, 0.7), 0.00025))
+        ST = mat('stone', make=stone, texel=1.3); g = random.Random(11); ym = (yf + yr) / 2; k = 0
+        for row, (n, dy, up, big) in enumerate(((17, -0.022, 0.0125, 1.0), (16, 0.012, 0.0170, 1.05), (11, -0.004, 0.0300, 0.95), (3, 0.008, 0.0425, 0.85))):
+            for i in range(n):
+                w = xi * 2 - 0.054; w *= 0.52 if row == 3 else 1; x = -w / 2 + w * (i + 0.5) / n + g.uniform(-0.008, 0.008) ; a = math.radians(g.uniform(-55, 55)); tl = math.radians(g.uniform(-16, 16)); R_ = [g.uniform(0.0205, 0.0290) * big, g.uniform(0.0165, 0.0205) * big, g.uniform(0.0125, 0.0165) * big]; c = (x, min(yr - 0.022, max(yf + 0.020, ym + dy + g.uniform(-0.004, 0.004))), float(hz(np.array(x), np.array(ym + dy))) + up); q = k * 1.7; k += 1
+                def pb(U, V, fine, a=a, tl=tl, R_=R_, c=c, q=q):
+                    A = (1 - U) * TAU; B_ = (V - 0.5) * math.pi; sq = 1 + 0.09 * np.sin(A * 2 + q) + 0.05 * np.sin(A * 3 + q * 2) * np.cos(B_); X_ = R_[0] * np.cos(B_) * np.cos(A) * sq; Y_ = R_[1] * np.cos(B_) * np.sin(A) * sq; Z_ = R_[2] * np.sin(B_) + X_ * math.tan(tl)
+                    return c[0] + X_ * math.cos(a) - Y_ * math.sin(a), np.minimum(yr - 0.001, c[1] + X_ * math.sin(a) + Y_ * math.cos(a)), c[2] + Z_
+                sheet('pb%d' % k, pb, (28, 16), None, ST, wrap=True, lu=np.linspace(0, 1, 7), lv=[0, 0.22, 0.5, 0.76, 1], smooth=180)
+        return
     def bark(n):
         u, v, _ = n.xyz(n.uv()); g = n.noise(0.0055, 5, 0.75, at=n.vec(n.mul(u, 0.030), n.mul(v, 0.055), 0), distort=0.6); f = n.noise(0.004, 4, 0.7); c = n.ramp(n.add(n.mul(g, 0.75), n.mul(f, 0.25)), [(0.30, '#1d1511'), (0.46, '#57443a'), (0.60, '#8a7363'), (0.78, '#b9a28c')]); x, y, z = n.xyz(); glow = n.map(n.math('SUBTRACT', z, n.mul(f, 0.02)), z0 - 0.006, z0 + 0.012, 1, 0); return dict(col=n.mix(c, '#f2701c', n.mul(glow, 0.8)), gloss=0.08, bump=n.bump(g, 0.0040))
     BA = mat('bark', make=bark, texel=1.3); CUT = mat('cut', make=lambda n: dict(col=n.ramp(n.noise(0.004, 4, 0.7), [(0.3, '#7a5238'), (0.5, '#b0835f'), (0.75, '#cfa680')]), gloss=0.08, bump=n.bump(n.noise(0.003, 4), 0.001)), texel=1.2); g = random.Random(int(W * 100)); ym = (yf + yr) / 2; k = dep / 0.09
@@ -544,7 +557,7 @@ def fire(W, H, D, shelf):
 @thing('fire-sandybay', set='sandybay', tex=512, tris=2300, ref='fire', cage=0.006, view=(28, 10), **O)
 def fire_sb(): fire(0.950, 0.532, 0.130, 0.012)
 @thing('fire-tewkes', set='tewkes', tex=512, tris=2300, ref='fire', cage=0.006, view=(28, 10), **O)
-def fire_tw(): fire(0.980, 0.560, 0.110, 0.0)
+def fire_tw(): fire(0.980, 0.560, 0.110, 0.0, pebbles=True)      # (Nan's old one has pebbles in it)
 
 
 if __name__ == '__main__': make()

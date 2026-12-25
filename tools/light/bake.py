@@ -4,7 +4,7 @@
 #   python bake.py look <place> <layer,layer> <samples> <out.png> x y z  x y z  [fov]        a plain picture of it, to look at
 import sys, os, json, math, time; import bpy, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from house import *
 T0 = time.time(); say = lambda *a: print(f'[{time.time() - T0:6.1f}]', *a, flush=True); WHAT, PLACE = sys.argv[1], sys.argv[2]; H = PLACES[PLACE]; g2b = lambda v: np.stack([v[..., 0], -v[..., 2], v[..., 1]], -1)
-WIDE, LIFT = 2048, 0.0015
+WIDE, LIFT, FLOOR = 2048, 0.0015, H.get('floor', 0.0)
 def pack(sizes):
     """a skyline: each (w, h) put as low as it'll go -> places, height"""
     sky = [[0, 0, WIDE]]; at = [None] * len(sizes); top = 0
@@ -30,7 +30,7 @@ def tree(P):
     from mathutils.bvhtree import BVHTree; n = len(P); return BVHTree.FromPolygons(P.reshape(-1, 3).tolist(), np.arange(n * 3).reshape(-1, 3).tolist(), all_triangles=True)
 def plan():
     from mathutils import Vector; from scipy import ndimage
-    m, P, C, what, mesh = load(PLACE); ok = solid(m, P, C, what, mesh) & ~fir(m, mesh); say('triangles', len(P), 'solid', ok.sum()); L = charts(m, P, PLACE, ok); say('flat things', len(L)); x0, x1, y0, y1, z0, z1 = H['box']
+    m, P, C, what, mesh = load(PLACE); ok = solid(m, P, C, what, mesh) & ~aside(m, mesh); say('triangles', len(P), 'solid', ok.sum()); L = charts(m, P, PLACE, ok); say('flat things', len(L)); x0, x1, y0, y1, z0, z1 = H['box']
     s = P[ok]; c = s.mean(1); near = (c[:, 0] > x0 - 3) & (c[:, 0] < x1 + 3) & (c[:, 2] > z0 - 3) & (c[:, 2] < z1 + 3); T = tree(s[near]); say('tree', near.sum()); d = H['dot']; keep = []; rg = np.random.default_rng(5); R = rg.normal(size=(24, 3)); R /= np.linalg.norm(R, axis=1)[:, None]; shut = 0
     WAYS = {}
     for ax in range(3):
@@ -40,7 +40,7 @@ def plan():
         w = max(2, int(round((q['u1'] - q['u0']) / d))) ; h = max(2, int(round((q['v1'] - q['v0']) / d))); ax, sg = q['ax'], q['sg']; a, b = [i for i in range(3) if i != ax]
         U, V = np.meshgrid(q['u0'] + (np.arange(w) + 0.5) / w * (q['u1'] - q['u0']), q['v0'] + (np.arange(h) + 0.5) / h * (q['v1'] - q['v0'])); p = np.zeros((h, w, 3)); p[..., a] = U; p[..., b] = V; p[..., ax] = q['at'] + sg * LIFT; n = np.zeros(3); n[ax] = sg; o = p + n * 0.05
         # (in a room, or it's not lit from in here)
-        top = eave(PLACE, o[..., 0], o[..., 2]); r = inside(m, o[..., 0], o[..., 2]) & (p[..., 1] < top) & (p[..., 1] > -0.03); see = np.zeros((h, w), bool); nv = Vector(n)
+        top = eave(PLACE, o[..., 0], o[..., 2]); r = inside(m, o[..., 0], o[..., 2]) & (p[..., 1] < top) & (p[..., 1] > FLOOR - 0.03); see = np.zeros((h, w), bool); nv = Vector(n)
         # (covered: something's right on top of it; or it's the inside of something)
         for j, i in zip(*np.nonzero(r)):
             hit = T.ray_cast(Vector(p[j, i]), nv, 30.0); see[j, i] = hit[0] is None or (hit[3] > 0.012 and hit[1].dot(nv) < 0.0)
@@ -64,7 +64,7 @@ def plan():
     mask = np.zeros((top, WIDE), bool)
     for k, (x, y) in zip(keep, at): k['x'], k['y'] = x + 1, y + 1; mask[y + 1:y + 1 + k['h'], x + 1:x + 1 + k['w']] = k['good']
     # the little boxes of air: which are in a room and not inside something
-    ce = H['cell']; nx, ny, nz = [int(round((b - a) / ce)) for a, b in ((x0, x1), (y0, y1), (z0, z1))]; X, Y, Z = np.meshgrid(x0 + (np.arange(nx) + 0.5) * (x1 - x0) / nx, y0 + (np.arange(ny) + 0.5) * (y1 - y0) / ny, z0 + (np.arange(nz) + 0.5) * (z1 - z0) / nz, indexing='ij'); air = inside(m, X, Z, -0.005) & (Y > 0.005) & (Y < H['eave'] - 0.02); D = [Vector(v) for v in ((1, 0.013, 0.021), (-1, 0.017, -0.011), (0.012, 1, 0.019), (0.015, -1, 0.01), (0.02, -0.013, 1), (-0.016, 0.011, -1))]; dist = np.zeros((6, nx, ny, nz), 'f4')
+    ce = H['cell']; nx, ny, nz = [int(round((b - a) / ce)) for a, b in ((x0, x1), (y0, y1), (z0, z1))]; X, Y, Z = np.meshgrid(x0 + (np.arange(nx) + 0.5) * (x1 - x0) / nx, y0 + (np.arange(ny) + 0.5) * (y1 - y0) / ny, z0 + (np.arange(nz) + 0.5) * (z1 - z0) / nz, indexing='ij'); air = inside(m, X, Z, -0.005) & (Y > FLOOR + 0.005) & (Y < (eave(PLACE, X, Z) if 'vault' in H else H['eave']) - 0.02); D = [Vector(v) for v in ((1, 0.013, 0.021), (-1, 0.017, -0.011), (0.012, 1, 0.019), (0.015, -1, 0.01), (0.02, -0.013, 1), (-0.016, 0.011, -1))]; dist = np.zeros((6, nx, ny, nz), 'f4')
     for i, j, k in zip(*np.nonzero(air)):
         p = Vector((X[i, j, k], Y[i, j, k], Z[i, j, k])); back = 0
         for f, v in enumerate(D):
@@ -87,7 +87,10 @@ def build(layers):
     me.polygons.foreach_set('material_index', mi); say('thin', int(weak.sum()), 'milky', nm)
     ob = bpy.data.objects.new('house', me); S.collection.objects.link(ob); say('house', n)
     W = bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; bg = W.node_tree.nodes.get('Background') or W.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[1].default_value = 0.0
-    def point(p, col, power, r, only=None): l = bpy.data.lights.new('p', 'POINT'); l.energy = power; l.color = [max(1e-4, v) for v in col]; l.shadow_soft_size = r; l.cycles.max_bounces = 1024; q = bpy.data.objects.new('p', l); q.location = g2b(np.array(p, 'f4')).tolist(); S.collection.objects.link(q); return q
+    def point(p, col, power, r, spot=None):
+        l = bpy.data.lights.new('p', 'SPOT' if spot else 'POINT'); l.energy = power; l.color = [max(1e-4, v) for v in col]; l.shadow_soft_size = r; l.cycles.max_bounces = 1024; q = bpy.data.objects.new('p', l); q.location = g2b(np.array(p, 'f4')).tolist(); S.collection.objects.link(q)      # (a spot: straight down)
+        if spot: l.spot_size = math.radians(spot[0]); l.spot_blend = spot[1]
+        return q
     if 'sky' in layers:
         bg.inputs[0].default_value = (0.80, 0.90, 1.0, 1); bg.inputs[1].default_value = 1.0; W.cycles.sampling_method = 'MANUAL'; W.cycles.sample_map_resolution = 64
         from mathutils import Matrix, Vector
@@ -96,13 +99,15 @@ def build(layers):
         mid = np.array([(H['box'][0] + H['box'][1]) / 2, 1.2, (H['box'][4] + H['box'][5]) / 2])
         for w in m['windows']:
             n3 = np.array([w['n']['x'], 0, w['n']['z']], float); c = np.array([w['c'][k] for k in 'xyz']) - n3 * 0.16; y = np.array([0, w['h'] + 0.1, 0]); x = np.cross(y / np.linalg.norm(y), -n3) * (w['w'] + 0.1); way(c, x, y)      # (light goes the other way to z: x cross y looks back out of doors)
+        if H.get('panes'):      # (a skylight's a picture of the sky in the game: here it's as bright as the sky is)
+            Q = np.array(H['panes'], float); pm = bpy.data.meshes.new('panes'); pm.from_pydata([tuple(v) for v in g2b(Q.reshape(-1, 3))], [], [tuple(range(i * 4, i * 4 + 4)) for i in range(len(Q))]); gm = bpy.data.materials.new('pane'); gm.use_nodes = True; N = gm.node_tree; N.nodes.clear(); e = N.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (0.80, 0.90, 1.0, 1); e.inputs[1].default_value = 1.0; u = N.nodes.new('ShaderNodeOutputMaterial'); N.links.new(e.outputs[0], u.inputs['Surface']); pm.materials.append(gm); S.collection.objects.link(bpy.data.objects.new('panes', pm))
         for c, x, y in H.get('ways', []):
             c, x, y = [np.array(v, float) for v in (c, x, y)]; mm = c + x / 2 + y / 2; way(mm, *((x, y) if np.dot(np.cross(x, y), mm - mid) > 0 else (y, x)))
     if 'sun' in layers:
         l = bpy.data.lights.new('sun', 'SUN'); l.energy = 1.0; l.angle = math.radians(1.0); l.color = m['sun']['c']; q = bpy.data.objects.new('sun', l); from mathutils import Vector; v = m['sun']['dir']; q.rotation_mode = 'QUATERNION'; q.rotation_quaternion = Vector((v[0], -v[2], v[1])).to_track_quat('Z', 'Y'); S.collection.objects.link(q)
     if 'lamps' in layers:
         for L in LIGHTS(m):
-            if L['lot'] == 'lamps': point(L['p'], L['c'], L['w'], L['r'])
+            if L['lot'] == 'lamps': point(L['p'], L['c'], L['w'], L['r'], L.get('spot'))
     for lot in ('tables', 'glow'):
         if lot in layers:
             for L in LIGHTS(m):
@@ -119,22 +124,28 @@ def LIGHTS(m):
             a, b, n = t['line']
             for k in range(n): o.append(dict(p=[a[j] + (b[j] - a[j]) * k / (n - 1) for j in range(3)], c=t.get('c', l['c']), w=l['i'] * 9.0 / n, r=t['r'], lot='lamps'))
             continue
+        if t.get('w') == 0: continue
         o.append(dict(p=t.get('p', [p[0], p[1] + t.get('up', 0), p[2]]), c=t.get('c', l['c']), w=t.get('w', l['i'] * 9.0), r=t.get('r', 0.05), lot=t.get('lot', 'glow' if l['flicker'] else 'lamps')))
     at = np.array([l['p'] for l in m['lights']])     # (the lamps on tables and by beds: the game's never had light from them, only the glow of the bulb)
     for i, l in enumerate(m['lamps']):
         p = l['p']
-        if x0 < p[0] < x1 and z0 < p[2] < z1 and p[1] < 2.15 and l['s'] >= 0.02 and np.linalg.norm(at - p, axis=1).min() > 0.6: o.append(dict(p=p, c=l['c'], w=7.0 if l['s'] > 0.025 else 2.5, r=l['s'], lot='tables'))
+        t = H.get('lamps', {}).get(i, {}); dn = H.get('down')
+        if dn and abs(l['s'] - dn['s']) < 1e-4:
+            if inside(m, p[0], p[2]): o.append(dict(p=[p[0], p[1] - 0.03, p[2]], c=dn['c'], w=dn['w'], r=dn['r'], lot='lamps', spot=(dn['angle'], dn['blend'])))
+            continue
+        if x0 < p[0] < x1 and z0 < p[2] < z1 and p[1] < 2.15 + FLOOR and l['s'] >= 0.02 and np.linalg.norm(at - p, axis=1).min() > 0.6: o.append(dict(p=p, c=l['c'], w=t.get('w', 7.0 if l['s'] > 0.025 else 2.5), r=l['s'], lot='tables'))
+    o += [dict(q) for q in H.get('more', [])]
     # (fairy lights: small soft spots on the wall behind, between the bulb's colour and white, gone in a hand's length or so)
     W = np.array([1, 0.84, 0.6]); T = m.get('tree'); q = H.get('fairy', dict(w=0.35, tint=0.5, tree=1.2))
-    for x, y, z, s, r, g, b, fairy in m['bulbs']:
-        if not (x0 < x < x1 and z0 < z < z1 and y < 2.7 and inside(m, x, z, 0.1)): continue
+    for x, y, z, s, r, g, b, fairy in (m['bulbs'] if 'halos' not in H else [(*h[:3], 0.013, *h[4:7], 1) for h in m['halos'] if H['halos'][0] < h[3] < H['halos'][1]]):
+        if not (x0 < x < x1 and z0 < z < z1 and y < 2.7 + FLOOR and inside(m, x, z, 0.1)): continue
         if max(r, g, b) < 0.3: continue      # (little round things that don't shine: the hours on a clock)
         v = np.array([r, g, b]); v = W * v.max() * (1 - q['tint']) + v * q['tint']
         if T and np.hypot(x - T['x'], z - T['z']) < 0.75: continue
         o.append(dict(p=[x, y, z], c=v.tolist(), w=q['w'] * (0.32 * (s / 0.013) ** 2 if s < 0.03 else 0.6), r=max(0.008, s), lot='glow'))
     if T:      # (the tree: hardly anything, nearly white, on the side of it that's towards the room. The colours on the wall by it are its own: js/firs.js)
         R = next(r for r in rooms(m) if r[1] <= T['x'] <= r[3] and r[2] <= T['z'] <= r[4]); a0 = math.atan2((R[2] + R[4]) / 2 - T['z'], (R[1] + R[3]) / 2 - T['x'])
-        for k in range(8): y = 0.5 + k * 0.17; a = a0 + ((k * 0.62) % 1 - 0.5) * 2.4; d = 0.5 * (1.15 - y / 2.3); o.append(dict(p=[T['x'] + math.cos(a) * d, y, T['z'] + math.sin(a) * d], c=[1, 0.88, 0.7], w=q['tree'] / 8, r=0.06, lot='glow'))
+        for k in range(8): y = 0.5 + k * 0.17; a = a0 + ((k * 0.62) % 1 - 0.5) * 2.4; d = 0.5 * (1.15 - y / 2.3); o.append(dict(p=[T['x'] + math.cos(a) * d, y + FLOOR, T['z'] + math.sin(a) * d], c=[1, 0.88, 0.7], w=q['tree'] / 8, r=0.06, lot='glow'))
     b = H.get('balance', 1.0)
     for q in o:
         if q['lot'] != 'glow' or q['w'] > 2: v = np.maximum(np.array(q['c'], float), 0.02); v = (v / v.max()) ** b * v.max(); q['c'] = [float(z) for z in v]
