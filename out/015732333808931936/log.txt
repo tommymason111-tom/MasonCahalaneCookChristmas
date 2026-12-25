@@ -1,2 +1,0 @@
-SMQ 39s {"ms":8.7,"ms2":4.7,"cast":"joan 7.3,-3.6 | lisa 4.4,0.5 | charli 7.0,-0.3 | karen 6.9,1.9 | paul 5.4,-0.2 | michael 6.1,-0.2 | sophie 10.0,-6.7 | jimmy 6.7,-2.9","extras":null,"again":4.6}
-SMQ 39s no errors
