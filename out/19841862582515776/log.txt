@@ -1,0 +1,5 @@
+tnquest 36s module {"got":0,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":0},"asks":1,"joan":true}
+tnquest 36s walk up {"st":"on","on":true,"able":true,"ear":true,"chip":"","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":"2.8"}
+tnquest 36s talk {"on":0,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":"2.8"},"first":{"opening":"Ooh! Careful, darling!","who":"Tommy","who_note":"Tommy is your grandson.","house":"your park home at Sandy Bay"},"most":1}
+tnquest 38s heard {"t":1.8,"loud":12,"hush":16,"said":["Ooh! Careful, darling!","Dinner's at two, love."],"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":0}}
+tnquest 50s own line while on {"a":false,"b":true,"lines":[[49.8,"Ooh, is that for me?","off"]]}
