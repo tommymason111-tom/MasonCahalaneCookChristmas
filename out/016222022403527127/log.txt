@@ -1,3 +1,0 @@
-TP1 21s ["coats",-0.2249999999999998,1.8458333333333332,"stood 0.13,1.85",[true,0.35,1],"went true after 0.47","on [object Object]"]
-TP1 21s ["the wardrobe",-8.839499950408936,-4.297500014305115,"stood -8.39,-4.10",[true,0.45,0.83],"went true after 0.47","on [object Object]"]
-TP1 21s PROBLEMS 1 warning sharper: strips could not be checked
