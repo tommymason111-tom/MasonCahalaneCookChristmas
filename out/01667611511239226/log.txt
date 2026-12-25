@@ -5,3 +5,19 @@ pl_ah1 32s fine: all ready for Feed Nan, then Free Roam as Lisa {"me":"lisa","pl
 pl_ah1 45s fine: Feed Nan, another person {"me":"karen","place":"tewkes","mode":"hangry","gm":"karen","gmode":"hangry","room":"tewkes","cast":8,"eye":1.59,"M":"Hangry","nan":false,"menu":true,"load":true,"hung":false,"flag":null,"q":""}
 pl_ah1 59s fine: the other house, then back again {"me":"tommy","place":"sandybay","mode":"roam","gm":"tommy","gmode":"roam","room":"sandybay","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":"?go=1&me=tommy&place=sandybay&mode=roam"}
 pl_ah1 73s fine: all ready, the other house, then back again {"me":"tommy","place":"sandybay","mode":"roam","gm":"tommy","gmode":"roam","room":"sandybay","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 83s fine: another house {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":"?go=1&me=tommy&place=tewkes&mode=roam"}
+pl_ah1 92s fine: Fling, the same as last time {"me":"paul","place":"tewkes","mode":"fling","gm":"paul","gmode":"fling","room":"tewkes","cast":8,"eye":1.59,"M":"Fling","nan":false,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 104s fine: Fling last time, now Free Roam {"me":"paul","place":"tewkes","mode":"roam","gm":"paul","gmode":"roam","room":"tewkes","cast":8,"eye":1.59,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":"?go=1&me=paul&place=tewkes&mode=roam"}
+pl_ah1 112s fine: pressed straight through, 0 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 119s fine: pressed straight through, 60 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 126s fine: pressed straight through, 300 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 134s fine: pressed straight through, 900 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 141s fine: pressed straight through, 1800 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 149s fine: pressed straight through, 2600 ms in {"me":"tommy","place":"tewkes","mode":"roam","gm":"tommy","gmode":"roam","room":"tewkes","cast":8,"eye":1.57,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+pl_ah1 211s NOT it stopped: page.waitForFunction: Timeout 60000ms exceeded.
+    at title (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_plah.js:6:294)
+    at async module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_plah.js:26:59)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncaha marks []
+pl_ah1 211s NOT RIGHT: 1
+pl_ah1 211s PROBLEMS 24 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

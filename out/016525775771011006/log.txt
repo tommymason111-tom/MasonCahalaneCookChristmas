@@ -1,2 +1,0 @@
-l4_s 35s {"ways":[["the wardrobe",-8.84,-4.3]],"leaks":[["the wardrobe",true,-8.84,-4.3]],"shut1.4":[[1,true]],"shut3":[[1,true]],"hallAt":false,"open":[[true],[0],1,true,1.18],"tap":true,"in":true,"home":true,"wall":[[0,"?",0.0035],[0.01,"?",0.0085]],"btnTap":true,"going":true,"stopped":true}
-l4_s 35s PROBLEMS 1 warning sharper: strips could not be checked
