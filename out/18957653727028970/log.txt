@@ -1,0 +1,11 @@
+trLt 21s -2 without ready 11555 everyone in 20121 [false,[["firs.js",524,616],["firs.lo.tex",1285,1348],["firs.lo.tex",1938,1989],["firs.lo.tex",4141,4156],["firs.lo.tex",5522,5536]]]
+trLt 40s -1 with ready 11518 everyone in 18992 [true,[["firs.js",429,467],["firs.lo.tex",1101,1155],["fir-tewkes.tex",1109,1179],["firs.lo.tex",1460,1494],["firs.lo.tex",1603,1623],["firs.lo.tex",4685,4725],["firs.lo.tex",6228,6255]]]
+trLt 60s 0 with ready 10490 everyone in 19651 [true,[["firs.js",676,750],["firs.lo.tex",1375,1454],["fir-tewkes.tex",1384,1502],["firs.lo.tex",1737,1806],["firs.lo.tex",2032,2114],["firs.lo.tex",5127,5240],["firs.lo.tex",6701,6738]]]
+trLt 76s 1 without ready 8765 everyone in 15710 [false,[["firs.js",505,633],["firs.lo.tex",1268,1354],["firs.lo.tex",2006,2041],["firs.lo.tex",4135,4182],["firs.lo.tex",5560,5593]]]
+trLt 93s 2 without ready 10425 everyone in 16835 [false,[["firs.js",520,603],["firs.lo.tex",1406,1479],["firs.lo.tex",2065,2127],["firs.lo.tex",5087,5110],["firs.lo.tex",6591,6625]]]
+trLt 108s 3 with ready 8283 everyone in 14503 [true,[["firs.js",573,684],["firs.lo.tex",1228,1277],["fir-tewkes.tex",1231,1279],["firs.lo.tex",1501,1552],["firs.lo.tex",1849,1882],["firs.lo.tex",4218,4249],["firs.lo.tex",5782,5814]]]
+trLt 124s 4 with ready 8485 everyone in 15821 [true,[["firs.js",492,563],["firs.lo.tex",1182,1238],["fir-tewkes.tex",1184,1245],["firs.lo.tex",1510,1562],["firs.lo.tex",1831,1852],["firs.lo.tex",4233,4262],["firs.lo.tex",5805,5841]]]
+trLt 141s 5 without ready 10097 everyone in 16465 [false,[["firs.js",629,713],["firs.lo.tex",1569,1666],["firs.lo.tex",2181,2208],["firs.lo.tex",4860,4892],["firs.lo.tex",6139,6169]]]
+trLt 141s tewkes without middle one of 3 ready 10097 everyone in 16465
+trLt 141s tewkes with middle one of 3 ready 8485 everyone in 15821
+trLt 141s no errors
