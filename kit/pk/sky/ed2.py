@@ -1,0 +1,11 @@
+p='tools/light/sky.py'; t=open(p).read()
+def ed(a,b):
+    global t; assert t.count(a)==1,(a[:70],t.count(a)); t=t.replace(a,b)
+ed("n3 = noise((N, N, NZ), 1.9, 16, 7)","n3 = noise((N, N, NZ), 1.45, 56, 7)")
+ed("0.26 * n3 * (0.35 + 0.65 * z)","0.24 * n3 * (0.4 + 0.6 * z)")
+ed("0.34 * ph[2] * np.exp(-o * 0.08))","0.62 * ph[2] * np.exp(-o * 0.07))")
+ed("sky0 = np.array([0.62, 0.78, 1.0]) * 0.62","sky0 = np.array([0.66, 0.80, 1.0]) * 0.85")
+ed("haze = np.array([0.93, 0.96, 1.0]) * 1.42 +","haze = np.array([0.80, 0.90, 1.0]) * 1.40 +")
+ed("o = (o * 0.80 + y * 0.20) * np.array([1.0, 1.02, 1.02]); hz = np.exp(-up / 0.10)[..., None] * 0.86","o = (o * 0.88 + y * 0.12) * np.array([1.0, 1.03, 1.03]) * 1.45 + np.array([0.03, 0.045, 0.06]); hz = np.exp(-up / 0.085)[..., None] * 0.80")
+ed("lit = S[..., None] * sunc * SUNL * 0.32 + K[..., None] * sky0 * 1.25","lit = S[..., None] * sunc * SUNL * 0.40 + K[..., None] * sky0 * 1.25")
+open(p,'w').write(t)
