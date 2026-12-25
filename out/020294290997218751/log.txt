@@ -14,3 +14,5 @@ fvL_quest 534s 2 sandybay picture 24428 turned 30566 moves {"at":"sandybay","poi
 fvL_quest 535s console gave up on basil.lo.tex
 fvL_quest 660s console the door: open without waiting any longer for getting ready
 fvL_quest 697s console gave up on both.hi.tex?v=eeff00a3d4
+fvL_quest 706s console gave up on cars.hi.tex?v=6de5442214
+fvL_quest 708s 3 tewkes picture 23138 turned 30789 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":2426,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":423,"textures":333}}
