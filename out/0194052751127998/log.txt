@@ -1,0 +1,2 @@
+cl3 35s pictures 8
+cl3 35s PROBLEMS 1 warning sharper: strips could not be checked
