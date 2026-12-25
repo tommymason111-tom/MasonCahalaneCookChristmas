@@ -5,3 +5,6 @@ JabS 21s point at a question mark {"hot":7,"t":7,"ok":true}
 JabS 23s back {"cur":"start","ok":true}
 JabS 58s in {"ok":true}
 JabS 59s Y {"h":1.026,"n":6,"ok":true}
+JabS 82s the book from Y {"ok":true,"off":1}
+JabS 82s there: found {"hot":1,"t":1,"ok":true}
+JabS 86s Done {"ok":true}
