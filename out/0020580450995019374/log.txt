@@ -1,4 +1,0 @@
-KpnS 21s in
-KpnS 31s bath 10225
-KpnS 35s ensuite 3939
-KpnS 35s PROBLEMS 1 warning sharper: strips could not be checked
