@@ -1,0 +1,9 @@
+L8vS 29s in {"little":[true,0,103,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":147}
+L8vS 34s time ["night",0.55,1,1,["ready",1,true]]
+L8vS 78s h sb_liv night draws 391 triangles 2045648 mid 391,2045648 {"walls":621,"near":48,"from":36,"asked":199,"hid":14,"ready":true}
+L8vS 78s v sb_liv night draws 203 triangles 620871 
+L8vS 79s time ["night",0.55,1,1,["ready",1,true]]
+L8vS 101s h sb_step night draws 295 triangles 1523352 mid 295,1523356 {"walls":621,"near":48,"from":36,"asked":162,"hid":19,"ready":true}
+L8vS 101s v sb_step night draws 160 triangles 782579 
+L8vS 101s memory {"geometries":494,"textures":415}
+L8vS 101s PROBLEMS 1 warning sharper: strips could not be checked
