@@ -1,0 +1,14 @@
+KXGT 29s surprises {"loaded":["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny","suitcase","selfie","statues","scooter","plug","stars"],"calls":["wardrobe","suitcase"],"other":["party"]}
+KXGT 32s right squeeze mincepie yes true let go
+KXGT 32s right squeeze cracker yes true let go
+KXGT 32s right squeeze mug yes true let go
+KXGT 32s right trigger mincepie yes true let go
+KXGT 32s right trigger cracker yes true let go
+KXGT 32s right trigger mug yes true let go
+KXGT 32s left squeeze mincepie yes true let go
+KXGT 32s left squeeze cracker yes true let go
+KXGT 32s left squeeze mug yes true let go
+KXGT 32s left trigger mincepie yes true let go
+KXGT 32s left trigger cracker yes true let go
+KXGT 32s left trigger mug yes true let go
+KXGT 32s PROBLEMS 1 warning sharper: strips could not be checked
