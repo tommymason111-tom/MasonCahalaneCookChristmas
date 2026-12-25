@@ -1,0 +1,6 @@
+trDsn 14s {"tree":false,"under":false,"short":[170628,"Infinity"],"on":["a present","a present","a present","a present","a present","a present"],"off":[[true,11.02],[true,10.64],[true,10.46],[true,11.03],[true,10.77],[true,11.39]]}
+trDsn 14s PROBLEMS 2 warning the tree TypeError: Failed to fetch
+    at now (http://localhost:46217/js/line.js?v=f1a168768e:36:58)
+    at http://localhost:46217/js/line.js?v=f1a168768e:37:46
+    at async get (http://localhost:46217/js/firs.js:23:83)
+   warning sharper: strips could not be checked
