@@ -1,3 +1,0 @@
-dt_c 22s drove 360 m at 4: people in front 1.5 on average, nobody in front 14% of the time (longest 9 s), most at once 4; put down again 17, of those close by 0; hit without trying 3
-dt_c 22s step 2.7 ms in the middle, 99 in 100 under 10.4, worst 64.8; geometries/textures 278/198 378/235 374/244 374/251 373/251 372/251
-dt_c 22s PROBLEMS 1 warning sharper: strips could not be checked
