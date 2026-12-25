@@ -5,3 +5,10 @@ cbK2 62s alder 5776ms bones 114 rows 680 1.28 -> 0.21 MB
 cbK2 68s basil 5829ms bones 114 rows 625 1.18 -> 0.21 MB
 cbK2 74s rowan 5345ms bones 114 rows 601 1.14 -> 0.18 MB
 cbK2 111s {"on":true,"n":32,"sorry":0}
+cbK2 158s selfie 11
+cbK2 162s wrestle [["wrestle","wrestle",0.105,0.96],["wrestle","wrestle",0.109,0.96],["wrestle","wrestle",0.111,0.95],["wrestle","wrestle",0.111,0.95],["wrestle","wrestle",0.109,0.96],["wrestle","wrestle",0.105,0.96],["wrestle","wrestle",0.102,0.95],["wrestle","wrestle",0.102,0.95]]
+cbK2 162s couples [{"a":"cb_winston","held":0.15,"move":["lead","follow"]},{"a":"cb_frank","held":0.141,"move":["lead","follow"]}]
+cbK2 163s kiss {"who":"cb_val","t":1.3186666666666653}
+cbK2 171s toast cb_maeve cb_maeve
+cbK2 173s conga [["cb_maeve","congaFirst",0,9,2.9],["cb_val","conga",0.58,9,3.5],["cb_glenda","conga",0.58,9,4],["cb_peggy","conga",0.58,9,4.6],["cb_winston","conga",0.58,9,5.2],["cb_frank","conga",0.58,9,5.8]]
+cbK2 182s no errors
