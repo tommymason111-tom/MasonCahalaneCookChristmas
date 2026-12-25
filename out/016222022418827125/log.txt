@@ -1,2 +1,0 @@
-co_lag0 23s {"hall":{"avg":2.825,"mid":2.5,"p95":4.6,"p99":7.3,"worst":17.8},"wood":{"avg":0.467,"mid":0.4,"p95":0.8,"p99":2,"worst":25.7},"done":false,"calls":24,"tris":348904,"geo":407,"tex":234,"prog":122}
-co_lag0 23s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,0 +1,2 @@
+B_cr 15s SAYS sharper: strips could not be checked
+B_cr 40s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
