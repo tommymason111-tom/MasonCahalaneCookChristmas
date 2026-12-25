@@ -1,1 +1,10 @@
 lt_sandybay_glow_2 0s python there after 0 s, cores 4
+lt_sandybay_glow_2 270s [   2.4] thin 32383 milky 0
+[   2.4] house 545656
+[   2.4] lit by ['glow'] 50
+[ 130.4] flat things lit (800, 2048, 3)
+[ 268.0] air lit 192532
+lt_sandybay_glow_2 270s back glow_2_air.npz 3353810
+lt_sandybay_glow_2 270s back glow_2_flat.npz 2727776
+lt_sandybay_glow_2 270s done in 270 s
+lt_sandybay_glow_2 270s no errors
