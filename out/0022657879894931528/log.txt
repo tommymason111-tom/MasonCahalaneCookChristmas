@@ -1,0 +1,5 @@
+rq1_s 8s the list shaders.dab48d38ce.bin
+rq1_s 8s title page up at 7.7 s: made 104 (on the title page 104), left 370, three.js asked 18, there 16
+rq1_s 12s VR pressed at 11.8 s: made 178 (on the title page 178), left 296, three.js asked 19, there 17
+rq1_s 12s in the hallway at 12.0 s: made 180 (on the title page 179), left 294, three.js asked 19, there 17
+rq1_s 16s last card picked at 16.1 s: made 186 (on the title page 179), left 288, three.js asked 19, there 17
