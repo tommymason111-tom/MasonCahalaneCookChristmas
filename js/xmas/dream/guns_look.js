@@ -39,21 +39,24 @@ export const HOLD = {
   mini: { right: { ...lean(12, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 }, left: { a: V(-0.57, 0, -0.82).normalize(), f: V(0.72, 0.45, -0.53).normalize(), at: at(168, 138, 0), curl: { ...GRIP, index: 0.80, thumb: 0.68 } } },
   ray: { right: { ...lean(15, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 } },
 };
-for (const k in HOLD) for (const s in HOLD[k]) { const H = HOLD[k][s]; H.f.addScaledVector(H.a, -H.f.dot(H.a)).normalize(); H.n = s === 'left' ? V().crossVectors(H.a, H.f) : V().crossVectors(H.f, H.a); H.m = new THREE.Matrix4().makeBasis(H.a, H.n, H.f).setPosition(H.at); }
+for (const k in HOLD) for (const s in HOLD[k]) { const H = HOLD[k][s]; H.f.addScaledVector(H.a, -H.f.dot(H.a)).normalize(); H.n = s === 'left' ? V().crossVectors(H.a, H.f) : V().crossVectors(H.f, H.a); H.m = new THREE.Matrix4().makeBasis(H.a, H.n, H.f).setPosition(H.at);
+  // (and the other way about, for whoever's got it in their left hand: the same grip in a mirror. at2: where the middle of the fist goes)
+  const flip = (v) => V(-v.x, v.y, v.z), a = flip(H.a), f = flip(H.f); H.at2 = flip(H.at); H.m2 = new THREE.Matrix4().makeBasis(a, s === 'left' ? V().crossVectors(f, a) : V().crossVectors(a, f), f).setPosition(H.at2); }
 const INV = {}; for (const s of ['left', 'right']) { const F = fist({ handedness: s }); INV[s] = new THREE.Matrix4().makeBasis(F.a, F.n, F.f).setPosition(F.at).invert(); }
 const _m = new THREE.Matrix4(), _p = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = V(), _v = V(), _u = V(), _w = V(), _d = V();
+// (as: which of HOLD's two that hand's doing: 'right' has hold of its grip, 'left' helps. Its own side, unless it's the left hand that's got the gun)
 // the drawn hand's own root, put so its fist is where that hand goes on this gun (k: how much of the way there, 0..1: eased on to it)
-export function handOn(root, side, gun, k = 1) {
-  const H = HOLD[gun.id][side]; if (!H || !root) return false; _m.copy(gun.root.matrixWorld).multiply(H.m).multiply(INV[side]); if (root.parent) { root.parent.updateWorldMatrix(true, false); _m.premultiply(_p.copy(root.parent.matrixWorld).invert()); }
+export function handOn(root, side, gun, k = 1, as = side) {
+  const H = HOLD[gun.id][as]; if (!H || !root) return false; _m.copy(gun.root.matrixWorld).multiply(as === side ? H.m : H.m2).multiply(INV[side]); if (root.parent) { root.parent.updateWorldMatrix(true, false); _m.premultiply(_p.copy(root.parent.matrixWorld).invert()); }
   _m.decompose(_v, _q, _s); if (k >= 1) { root.position.copy(_v); root.quaternion.copy(_q); } else { root.position.lerp(_v, k); root.quaternion.slerp(_q, k); } root.scale.copy(_s); root.updateMatrixWorld(true); return true;
 }
 const _pose = { left: {}, right: {} };
-export function poseOf(id, side, pull = 0) { const H = HOLD[inner(id)][side], P = _pose[side]; Object.assign(P, H.curl); if (side === 'right') P.index += (H.pull - P.index) * pull; return P; }
+export function poseOf(id, side, pull = 0, as = side) { const H = HOLD[inner(id)][as], P = _pose[side]; Object.assign(P, H.curl); if (as === 'right') P.index += (H.pull - P.index) * pull; return P; }
 // The thumb: on a gun it goes round the back of the grip and lies along the far side of it, pointing the way the barrel does. (Curling alone, as every
 // other grip in the game does, would leave it on top of the fist, in the middle of the gun.) After hand.update(): each joint turned to point where it should
 const THUMB = { right: [V(-0.36, 0.90, 0.24), V(-0.34, 0.26, 0.90), V(-0.10, -0.10, 0.98)], left: null }, CH = ['thumb-metacarpal', 'thumb-phalanx-proximal', 'thumb-phalanx-distal', 'thumb-tip'];
-export function thumb(hand, side) {
-  const D = THUMB[side], B = hand.bones; if (!D || !B || !B[CH[0]]) return; const F = fist({ handedness: side }); hand.root.updateMatrixWorld(true); const par = B[CH[0]].parent, im = _p.copy(par.matrixWorld).invert().multiply(hand.root.matrixWorld);      // (im: the hand's own space into its bones')
+export function thumb(hand, side, as = side) {
+  const D = THUMB[as], B = hand.bones; if (!D || !B || !B[CH[0]]) return; const F = fist({ handedness: side }); hand.root.updateMatrixWorld(true); const par = B[CH[0]].parent, im = _p.copy(par.matrixWorld).invert().multiply(hand.root.matrixWorld);      // (im: the hand's own space into its bones')
   for (let i = 0; i < 3; i++) { const b = B[CH[i]], c = B[CH[i + 1]]; if (!b || !c) return; _v.subVectors(c.position, b.position); const L = _v.length(); _v.normalize(); _d.set(0, 0, 0).addScaledVector(F.a, D[i].x).addScaledVector(F.n, D[i].y).addScaledVector(F.f, D[i].z).transformDirection(im); _q.setFromUnitVectors(_v, _d);
     for (let j = i; j < 4; j++) { const e = B[CH[j]]; if (!e) continue; if (j > i) e.position.sub(b.position).applyQuaternion(_q).add(b.position); e.quaternion.premultiply(_q); } }
 }
