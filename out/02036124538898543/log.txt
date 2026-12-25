@@ -3,3 +3,13 @@ j4 117s frontbed draws 317 triangles 755349
 j4 478s hydrangea draws 179 triangles 450078
 j4 480s photinia draws 273 triangles 668843
 j4 481s basket draws 151 triangles 291705
+j4 483s cordy draws 185 triangles 499915
+j4 484s privetnear draws 96 triangles 140787
+j4 485s shrubs draws 117 triangles 175567
+j4 486s jasmine draws 103 triangles 159523
+j4 487s cherryup draws 109 triangles 190144
+j4 489s boxcone draws 238 triangles 620525
+j4 491s littleplant draws 229 triangles 613585
+j4 492s fartree draws 75 triangles 98897
+j4 492s memory {"geometries":476,"textures":360}
+j4 492s PROBLEMS 1 warning sharper: strips could not be checked
