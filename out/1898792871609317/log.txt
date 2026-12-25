@@ -1,2 +1,0 @@
-trKsp 16s {"key":"fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049","kept":true,"placed":99,"skipped":["M42 a table lamp you can switch on and off: no room","M63 the Christmas pudding (tap: light the brandy): no room","M8 the After Eights: just the empty envelopes: no clear surface for it","M30 Nan's bingo dabbers and her bingo book: no clear surface for it","M65 party popper streamers on the table: no clear surface for it"]}
-trKsp 16s PROBLEMS 1 warning sharper: strips could not be checked
