@@ -1,0 +1,9 @@
+lg2_oi1 18s SAYS sharper: strips could not be checked
+lg2_oi1 46s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+lg2_oi1 63s club {"on":["olive idle 1.0 2.0m","marge idle 1.0 3.1m","clive walk 1.0 7.9m","cyril idle 1.0 8.4m","queenie idle 1.0 9.3m","norman idle 1.0 10.9m"],"club":"here"}
+lg2_oi1 71s club BEFORE: nothing going on ORDINARY 15.5 | 95th 19.5 99th 23.9 MOST 24.2 | 180 pictures | over 8 more than ordinary 3 | garbage: 1 stops over 1 ms, most 1.3, 2.3 in all, 0.01 a picture
+lg2_oi1 71s club BEFORE: nothing going on by shot (most, without garbage): : 24.2 (24.2)
+lg2_oi1 71s    24.2 
+        over the ordinary: +5.2 (anon) xmas/main.js:201 ; +3.7 WebGLRenderer.render 3:29998 ; +3.7 renderer.render stereo.js:87 ; +3.6 render look.js:136 ; +1.8 update character.js:480 ; +1.3 computeFK ragdoll.js:1742 ; +1.2 (program) :0 ; +1.1 renderObject 3:30469 ; +1.1 renderObjects 3:30446 ; +1.1 renderScene 3:30298 ; +1.1 updateCast xmas/main.js:893 ; +1.1 animate ragdoll.js:1800 ; +1.1 lpTick xmas/menu.js:635 ; +1.0 setFromMatrixPosition 3:4561
+lg2_oi1 71s    23.9 
+        over the ordinary: +7.9 (anon) xmas/main.js:201 ; +5.7 WebGLRenderer.render 3:29998 ; +5.7 renderer.render stereo.js:87 ; +5.6 render look.js:136 ; +3.2 setup 3:15263 ; +2.7 sm.render quality.js:503 ; +2.5 renderObject 3:22640 ; +2.4 WebGLShadowMap.render 3:22381 ; +2.4 base quality.js:502 ; +2.2 getBindingState 3:15320 ; +2.1 multiplyMatrices 3:6301 ; +1.6 update 3:18104 ; +1.6 WebGLRenderer.renderBufferDirect 3:29609 ; +1.5 update character.js:480
