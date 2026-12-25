@@ -1,0 +1,6 @@
+oA_sky_air_1 0s python there after 0 s, cores 4
+oA_sky_air_1 109s [   1.6] house 370636
+[   1.6] lit by [] 0
+oA_sky_air_1 109s back sky_air_1.npz 1477856
+oA_sky_air_1 109s done in 108 s
+oA_sky_air_1 109s no errors
