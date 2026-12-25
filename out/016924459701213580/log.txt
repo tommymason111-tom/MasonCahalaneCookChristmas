@@ -1,0 +1,5 @@
+ro_pc 62s ok 2 m/s Des: hit at 2.0/2.4, 0.3 m up, 2.1 m along, deepest in the car 0.00, up again after 5.1 s, car went 2.6 m; worst 75 ms; said ["Merry Christmas! Mind the bumps!","Careful! Hot drink!","up"]
+ro_pc 62s ok 6 m/s Wilf: hit at 6.0/2.4, 0.4 m up, 10.7 m along, deepest in the car 0.00, up again after 7.4 s, car went 12.5 m; worst 39 ms; said ["Mind the cat! Well, mind ME!","up"]
+ro_pc 62s ok 10 m/s Des: hit at 10.0/2.4, 0.6 m up, 25.8 m along, deepest in the car 0.00, up again after 8.9 s, car went 30.0 m; worst 26 ms; said ["Careful! Hot drink!","up"]
+ro_pc 62s ok 13.4 m/s Wilf: hit at 13.2/2.4, 0.6 m up, 15.7 m along, deepest in the car 0.00, up again after 5.8 s, car went 16.8 m; worst 12 ms; said ["Mind the cat! Well, mind ME!","up"]
+ro_pc 62s no errors
