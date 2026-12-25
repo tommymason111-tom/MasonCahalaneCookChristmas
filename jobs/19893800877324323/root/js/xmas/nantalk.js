@@ -19,7 +19,7 @@
 import * as THREE from 'three';
 import { audioCtx, chatBus, turnDown, HEAR_RANGE } from '../audio.js';
 import { Character } from '../character.js';
-import { Mic, line, other, state, allowed, ask, pending, wanted, want, refused, resting, rest, ready, titleNote } from './nanmic.js';
+import { Mic, line, other, state, allowed, ask, pending, certain, wanted, want, refused, resting, rest, ready, titleNote } from './nanmic.js';
 
 const NEAR = 1.9, FAR = 3.2, LOOK = 0.9, AWAY = 0.45, DWELL = 0.8, MOST = 300, TAIL = 0.35, BIT = 32000;      // (metres, how squarely you're looking at her, seconds. BIT: how much of her voice is unpacked in one go, three quarters of a second of it)
 const SILENCE = 'A'.repeat(4267) + '=';      // (a tenth of a second of nothing: 3200 noughts)
@@ -159,9 +159,11 @@ export class NanTalk {
   async connect(ctx) {
     this.ctx = ctx; const n = this.n = (this.n || 0) + 1, live = () => this.n === n && this.st !== 'off';
     const bus = chatBus(), pan = this.pan = ctx.createPanner(); pan.panningModel = 'equalpower'; pan.distanceModel = 'linear'; pan.refDistance = 2; pan.maxDistance = HEAR_RANGE; pan.rolloffFactor = 1; this.gain = ctx.createGain(); this.gain.gain.value = LOUD; this.gain.connect(pan); pan.connect(bus.out);
-    const late = this.late = setTimeout(() => { if (live() && this.st === 'opening') this.fail('slow'); }, 7000);
     const mic = this.mic = new Mic(ctx, (pcm, loud) => this.heard(pcm, loud)); mic.lost = () => { if (live()) this.fail('mic'); };
     const up = mic.start().catch(async e => { if (!live()) return; if (e && /NotAllowed|Security/.test(e.name) && await allowed() !== 'yes') want('no'); else if (live()) this.fail('mic'); });
+    // (the line's not opened till the microphone is, if the browser might be asking about it again: there are only so many talks a day. It's sure? Then both at once, and she's quicker)
+    if (!certain()) { this.late = setTimeout(() => { if (live() && !mic.open) this.end('no answer'); }, 20000); await up; if (!live()) return; clearTimeout(this.late); if (!mic.open) { this.end('no mic'); return; } }
+    const late = this.late = setTimeout(() => { if (live() && this.st === 'opening') this.fail('slow'); }, 7000);
     let ws; try { ws = this.ws = new WebSocket(line(), 'convai'); } catch (e) { this.fail('line'); return; }
     ws.onopen = () => { if (!live()) return; const [who, note] = WHO[this.g.me] || ['darling', '']; const hi = (this.hi || pick(other() ? (this.met ? CALM.again : CALM.hello) : this.met ? AGAIN : HELLO)).replace('NAME', who); this.met = true;
       ws.send(JSON.stringify({ type: 'conversation_initiation_client_data', dynamic_variables: { opening: hi, who, who_note: note, house: this.g.room && this.g.room.park ? 'your park home at Sandy Bay' : 'your old family house, where Karen and Lisa grew up' } })); };
@@ -237,7 +239,7 @@ export class NanTalk {
       else if (this.clear && this.fit && !this.none && this.ok === 'ask') { s = '💬 Talk to Nan'; k = 'ask'; }
     }
     if (!s && !this.chipS) return; const b = this.btn || (this.makeChip(), this.btn);
-    if (s !== this.chipS) { this.chipS = s; b.hidden = !s; if (s) { this.lab.textContent = s; b.className = k; } this.px = -999; } if (!s || !c) return;
+    if (s !== this.chipS) { this.chipS = s; b.hidden = !s; if (s) { this.lab.textContent = s; b.className = k; } this.px = this.py = -999; } if (!s || !c) return;
     // by her: over her middle, and kept off the edges, the words along the top and the buttons along the bottom
     c.headPos(_h); _h.y -= 0.5; const cam = this.g.camera; _d.copy(_h).applyMatrix4(cam.matrixWorldInverse); const back = _d.z > -0.05; _h.project(cam); const W = this.W, H = this.H, m = Math.min(130, W * 0.36), x = Math.max(m, Math.min(W - m, back ? W / 2 : (_h.x * 0.5 + 0.5) * W)), y = Math.max(150, Math.min(H - (H > W ? 330 : 150), back ? H : (0.5 - _h.y * 0.5) * H));
     if (Math.abs(x - this.px) + Math.abs(y - this.py) > 0.7) { this.px = x; this.py = y; b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; }

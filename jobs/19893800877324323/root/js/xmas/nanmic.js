@@ -53,12 +53,12 @@ export function ask(keep = false) {
   return asking || (asking = (async () => { try { const s = await getMic(); allowed(); if (keep && !document.hidden) { drop(); kept = s; keptT = setTimeout(drop, 1500); } else shut(s); if (get(ON) !== '1') want(true); return 'yes'; }
     catch (e) { if (!e || !/NotAllowed|Security/.test(e.name)) return 'none'; said = null; let s = await allowed(); if (s === 'yes' || APPLE || !navigator.permissions) s = said = 'no'; if (s === 'no') want('no'); return s; } finally { asking = null; } })());      // ('ask': waved away, not refused)
 }
-export const pending = () => !!asking;
+export const pending = () => !!asking, certain = () => sure || !!kept;      // (certain: the browser won't be asking anything if it's opened now)
 
-// off the main thread: whatever the device records at, brought down to 16 kHz (each number the average of the ones it stands for), 1600 at a time
+// off the main thread (and it's told when the talk's over, or it'd be running for good): whatever the device records at, brought down to 16 kHz (each number the average of the ones it stands for), 1600 at a time
 const WORK = `registerProcessor('nan-ear', class extends AudioWorkletProcessor {
-  constructor() { super(); this.k = sampleRate / 16000; this.b = new Int16Array(1600); this.n = 0; this.at = 0; this.sum = 0; this.c = 0; this.e = 0; }
-  process(ins) { const x = ins[0] && ins[0][0]; if (!x) return true;
+  constructor() { super(); this.k = sampleRate / 16000; this.b = new Int16Array(1600); this.n = 0; this.at = 0; this.sum = 0; this.c = 0; this.e = 0; this.port.onmessage = () => { this.gone = true; }; }
+  process(ins) { if (this.gone) return false; const x = ins[0] && ins[0][0]; if (!x) return true;
     for (let i = 0; i < x.length; i++) { this.sum += x[i]; this.c++; this.at += 1; if (this.at >= this.k) { this.at -= this.k; const v = Math.max(-1, Math.min(1, this.sum / this.c)); this.sum = 0; this.c = 0; this.e += v * v; this.b[this.n++] = v * 32767;
       if (this.n === 1600) { const o = this.b; this.port.postMessage({ pcm: o.buffer, loud: Math.sqrt(this.e / 1600) }, [o.buffer]); this.b = new Int16Array(1600); this.n = 0; this.e = 0; } } }
     return true; } });`;
@@ -79,7 +79,7 @@ export class Mic {
   }
   // (she's been knocked over or picked up, so her ear's out: the microphone hears nothing at all till it's back)
   hush(on) { this.deaf = on; if (this.s) for (const t of this.s.getAudioTracks()) t.enabled = !on; }
-  stop() { this.gone = true; shut(this.s); try { if (this.src) this.src.disconnect(); if (this.node) { this.node.port.onmessage = null; this.node.port.close(); this.node.disconnect(); } if (this.off) this.off.disconnect(); } catch (e) {} this.s = this.src = this.node = this.off = this.heard = null;
+  stop() { this.gone = true; shut(this.s); try { if (this.src) this.src.disconnect(); if (this.node) { this.node.port.onmessage = null; this.node.port.postMessage(0); this.node.disconnect(); } if (this.off) this.off.disconnect(); } catch (e) {} this.s = this.src = this.node = this.off = this.heard = null;
     const c = this.ctx, wake = () => { if (c.state === 'interrupted' && !document.hidden) c.resume().catch(() => {}); }; if (this.open !== null) { this.open = null; wake(); if (APPLE) setTimeout(wake, 900); } }      // (an iPhone's own word for it. Paused, it's 'suspended', and that's left alone)
 }
 
