@@ -51,7 +51,8 @@ for i, k in enumerate(L):
     sk, su, ba = [np.maximum(cl(a), 0) for a in pic]; E = sk * SKYK + (su + ba) * SUNC; k['sun'] = int(np.percentile(su[seen], 97) > 0.03); ax = k['ax']; a, b = [q for q in range(3) if q != ax]
     if WEAR:
         T = np.ones((h, w, 3), 'f4'); d = (k['u1'] - k['u0']) / w; n1, n2 = noise((h + 8, w + 8), 60, 1.5, i)[:h, :w], noise((h + 8, w + 8), 14, 1.2, i + 999)[:h, :w]
-        def tint(q, col): np.multiply(T, 1 + (np.array(col, 'f4') - 1) * np.clip(q, 0, 1)[..., None], out=T)
+        ww = 1 if TEW else 0.5      # (Nan keeps her home at Sandy Bay washed: half as grubby)
+        def tint(q, col): np.multiply(T, 1 + (np.array(col, 'f4') - 1) * np.clip(q, 0, 1)[..., None] * ww, out=T)
         if ax != 1:      # (upright: how high up each dot is, whichever way the picture lies; streaks run down)
             hi = (1, 0) if a == 1 else (0, 1); Y = (k['u0'] + (np.arange(w) + 0.5) / w * (k['u1'] - k['u0']))[None].repeat(h, 0) if a == 1 else (k['v0'] + (np.arange(h) + 0.5) / h * (k['v1'] - k['v0']))[:, None].repeat(w, 1); ya = 1 if a == 1 else 0; na = 1 - ya; st = np.random.default_rng(i + 5).normal(size=(h if na == 0 else w,)); st = ndimage.gaussian_filter1d(st, 1.2) * 1.5 + ndimage.gaussian_filter1d(st, 5) * 2.6; st = (st[:, None] if na == 0 else st[None]) + 0.35 * n2
             tint(0.45 + 0.35 * n1 + 0.15 * n2, (0.91, 0.90, 0.88)); tint(np.exp(-np.maximum(Y, 0) / 0.16) * (0.8 + 0.3 * n2), (0.55, 0.53, 0.45)); tint(step(0.1, 1.6, st) * 0.55, (0.86, 0.86, 0.84))
