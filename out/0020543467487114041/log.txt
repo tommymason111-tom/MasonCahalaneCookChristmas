@@ -5,3 +5,6 @@ Kphone 59s {"held":true,"word":"PHOTO","on":1,"stats":{"things":201,"hid":0,"tur
 Kphone 89s {"a":[true,0],"shooting":true,"n":0,"white":1}
 Kphone 107s {"took":8,"n":1,"k":0.7777777777777779}
 Kphone 123s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":{"t":1798205590356,"who":"tommy","place":"sandybay"}}
+Kphone 161s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
+Kphone 164s {"r":[1,0],"slide":0.5833333333333335}
+Kphone 190s {"m0":"cam","front":true,"live":0.9266666666666667}
