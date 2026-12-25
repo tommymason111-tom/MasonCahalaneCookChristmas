@@ -1,0 +1,16 @@
+fk3 51s ready on mighty powers true broke false
+fk3 51s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 3, first hettie, teddy true, crowds 1
+fk3 87s ready gore as it comes: true, saved null, neighbours hettie,geoff,pam,dot,len,ivy, ready myrtle 1,alder 1,rowan 1,hazel 1,jasmine 0
+fk3 88s sweep across the middle in a quarter of a second hettie: YES after 0.12 s; 2 pieces, off at chest (in half); beam on {"solid":4,"person":2}
+fk3 100s  ...cleared in bits 0
+fk3 100s hold on the head geoff: YES after 0.28 s; 2 pieces, off at head
+fk3 103s  ...cleared in bits 0
+fk3 103s punch hard pam: YES; 2 pieces, off at head
+fk3 106s  ...cleared in bits 0
+fk3 106s bang close by dot: YES; 6 pieces, off at head,uArmL,uArmR,uLegL,uLegR
+fk3 109s  ...cleared in bits 0
+fk3 109s stamp len: stamped true, YES; 6 pieces, off at head,uArmL,uArmR,uLegL,uLegR
+fk3 113s  ...cleared in bits 0
+fk3 113s the family after all that lisa whole, joan whole, tommy whole, charli whole, karen whole, paul whole, michael whole, sophie whole
+fk3 113s suit off in bits 0
+fk3 113s no errors
