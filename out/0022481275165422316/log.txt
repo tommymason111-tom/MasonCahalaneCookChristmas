@@ -1,1 +1,2 @@
 sh1s 13s SAYS sharper: strips could not be checked
+sh1s 109s in ok
