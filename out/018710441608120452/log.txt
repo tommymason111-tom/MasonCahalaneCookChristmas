@@ -1,9 +1,0 @@
-c1_glow_2 0s python there after 0 s, cores 4
-c1_glow_2 570s [   0.7] house 335847
-[   0.7] lit by ['glow'] 454
-[ 320.7] flat things lit (892, 2048, 3)
-[ 568.8] air lit 208176
-c1_glow_2 570s back glow_2_air.npz 4113221
-c1_glow_2 570s back glow_2_flat.npz 3431449
-c1_glow_2 570s done in 570 s
-c1_glow_2 570s no errors

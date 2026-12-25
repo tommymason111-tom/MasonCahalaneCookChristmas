@@ -1,1 +1,9 @@
 c2_glow_2 0s python there after 0 s, cores 4
+c2_glow_2 847s [   0.7] house 335847
+[   0.8] lit by ['glow'] 454
+[ 367.4] flat things lit (900, 2048, 3)
+[ 846.0] air lit 208176
+c2_glow_2 847s back glow_2_air.npz 4113221
+c2_glow_2 847s back glow_2_flat.npz 3456056
+c2_glow_2 847s done in 847 s
+c2_glow_2 847s no errors
