@@ -3,3 +3,15 @@ a20.3 49s h along draws 481 triangles 2214798 mid 485,2236800 {"walls":630,"near
 a20.3 49s v along draws 339 triangles 1015875 
 a20.3 67s h sheds draws 373 triangles 1218526 mid 373,1218526 {"walls":630,"near":48,"from":36,"asked":205,"hid":24,"ready":true}
 a20.3 67s v sheds draws 217 triangles 637102 
+a20.3 87s h steps draws 382 triangles 1777754 mid 383,1794418 {"walls":630,"near":48,"from":36,"asked":268,"hid":83,"ready":true}
+a20.3 87s v steps draws 371 triangles 1145723 
+a20.3 98s h next draws 243 triangles 722188 mid 245,723144 {"walls":630,"near":48,"from":36,"asked":133,"hid":16,"ready":true}
+a20.3 98s v next draws 133 triangles 331631 
+a20.3 109s h pebble draws 305 triangles 1049303 mid 305,1049303 {"walls":630,"near":48,"from":36,"asked":168,"hid":21,"ready":true}
+a20.3 109s v pebble draws 241 triangles 763576 
+a20.3 126s h over draws 285 triangles 1225851 mid 285,1225855 {"walls":630,"near":48,"from":36,"asked":151,"hid":17,"ready":true}
+a20.3 126s v over draws 161 triangles 569999 
+a20.3 138s h club draws 218 triangles 768866 mid 218,769481 {"walls":630,"near":48,"from":36,"asked":118,"hid":16,"ready":true}
+a20.3 138s v club draws 121 triangles 407653 
+a20.3 138s memory {"geometries":561,"textures":385}
+a20.3 138s PROBLEMS 1 warning sharper: strips could not be checked
