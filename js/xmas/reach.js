@@ -191,14 +191,14 @@ export class Reach {
     for (const D of this.doors) for (const H of D.handles) H.lit = 0; const taps = this.g.taps; if (taps) taps.unlit();
     p.hands.forEach((h, i) => { const A = h.aim, S = this.sides[i]; if (!A) return;
       if (h.door) this.holding(h, dt, off);
-      const free = !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door && !h.own;      // (own: { w, len, hold }: something that sees to itself has this hand, or it's right by it: a beer pump's handle, bar_pint.js. It's lit, and your hand's drawn to it, as a door's handle is)
+      const free = !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door && !h.own;      // (own: { w, len, hold }: something that sees to itself has this hand, or it's right by it: a beer pump's handle, bar_pint.js. It's lit, and your hand's drawn to it, as a door's handle is. plain: it lights itself: a pool cue, poolhands.js)
       if (free) { this.find(h); if (h.teddy && !A.near) A.k = A.x = A.H = null; } else { A.k = A.x = A.H = null; }      // (your hand's on Teddy: only what's right by it, nothing across the room)
       this.show(h, S, A, dt); this.lock(h, A, dt); });
     this.paint.opacity = (0.44 + 0.1 * this.pulse) * (p.hands.some(h => h.door) ? 0.5 : 1);
     for (const D of this.doors) for (const H of D.handles) if (H.mesh.visible !== H.lit > 0) H.mesh.visible = H.lit > 0;
   }
   show(h, S, A, dt) {
-    const H = h.door ? h.door.H : h.own || (A.k === 'door' || A.k === 'tap' ? A.H : null); if (H !== S.H && H && !h.door) h.pulse(A.near || h.own ? 0.35 : 0.15, 18);
+    const H = h.door ? h.door.H : (h.own && !h.own.plain && h.own) || (A.k === 'door' || A.k === 'tap' ? A.H : null); if (H !== S.H && H && !h.door) h.pulse(A.near || h.own ? 0.35 : 0.15, 18);
     S.H = H; if (H) { if (H.D) { H.lit = 1; this.where(H.D); } else if (H.cut !== undefined) this.g.taps.light(H); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.12 + Math.min(0.3, H.len) * 0.5); }
     const ted = A.k === 'teddy' && !h.door; if (ted) { if (!S.ted) h.pulse(0.15, 18); A.x.body.at('chest', 0, 0.28, 0.04, S.glow.position); S.glow.scale.setScalar(0.62); } S.ted = ted;
     S.a = (S.a || 0) + ((H || ted ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = (h.door ? 0.05 : h.own ? (h.own.hold ? 0.12 : 0.5) : 0.14) * S.a;      // (and all but gone once your hand's on it)
@@ -210,7 +210,7 @@ export class Reach {
   }
   // the hand's drawn to a handle it's close to, and holds on to it while you press
   lock(h, A, dt) {
-    const c = h.ctrlHand; if (!c || !h.grip) return; let k = 0; const H = h.door ? h.door.H : h.own || ((A.k === 'door' || A.k === 'tap') && A.near ? A.H : null), on = h.door || (h.own && h.own.hold);
+    const c = h.ctrlHand; if (!c || !h.grip) return; let k = 0; const H = h.door ? h.door.H : (h.own && !h.own.plain && h.own) || ((A.k === 'door' || A.k === 'tap') && A.near ? A.H : null), on = h.door || (h.own && h.own.hold);
     if (H) { _u.subVectors(H.w, h.pos); const d = _u.length(); if (on) k = d < 0.6 ? 1 : 0; else k = Math.max(0, 1 - d / 0.2) * 0.5; }
     if (k > 0) { h.grip.getWorldQuaternion(_q); _u.multiplyScalar(k).applyQuaternion(_q.invert()); } else _u.set(0, 0, 0);
     if (k > 0 || c.root.position.lengthSq() > 1e-8) { c.root.position.lerp(_u, Math.min(1, dt * (on ? 22 : 14))); if (!k && c.root.position.lengthSq() < 1e-6) c.root.position.set(0, 0, 0); }
