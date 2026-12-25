@@ -1,0 +1,15 @@
+tsbi 17s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+tsbi 24s lounge_a draws 276 triangles 583094
+tsbi 26s lounge_b draws 272 triangles 604342
+tsbi 28s lounge_c draws 322 triangles 657188
+tsbi 30s lounge_d draws 250 triangles 530153
+tsbi 33s kitchen_a draws 314 triangles 646360
+tsbi 34s kitchen_b draws 218 triangles 523625
+tsbi 36s kitchen_c draws 248 triangles 548245
+tsbi 38s kitchen_d draws 285 triangles 612454
+tsbi 39s garden_a draws 254 triangles 569538
+tsbi 41s garden_b draws 267 triangles 579232
+tsbi 42s garden_c draws 183 triangles 451629
+tsbi 44s garden_d draws 362 triangles 722712
+tsbi 44s memory {"geometries":437,"textures":240}
+tsbi 44s PROBLEMS 1 warning sharper: strips could not be checked
