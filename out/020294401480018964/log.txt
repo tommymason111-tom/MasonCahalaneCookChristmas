@@ -8,3 +8,10 @@ fvN_quest 131s console gave up on lisa.hi.tex
 fvN_quest 136s console gave up on myrtle.lo.tex
 fvN_quest 136s 0 sandybay picture 25110 turned 30425 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":249,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":471,"textures":340}}
 fvN_quest 147s console gave up on joan.hi.tex
+fvN_quest 269s console gave up on sandybay.hi.tex?v=2b33c33f9a
+fvN_quest 310s console the door: open without waiting any longer for getting ready
+fvN_quest 324s console gave up on tewkes.hi.tex?v=1471cbb98f
+fvN_quest 333s console gave up on mirrors.hi.tex?v=a741bb902e
+fvN_quest 353s console gave up on sandybay.hi.tex?v=2b33c33f9a
+fvN_quest 359s 1 tewkes picture 22213 turned 31252 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":1114,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":371,"textures":318}}
+fvN_quest 360s console gave up on tewkes.hi.tex?v=1471cbb98f
