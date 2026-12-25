@@ -1,0 +1,9 @@
+n3 13s SAYS sharper: strips could not be checked
+n3 96s AFTER packed true | usual picture 12.7, slowest of 200 45.7 | 
+   alder: got ready in 320 pictures, slowest 69.5 | first seen: 24.0 (drawing 10.9), 19.8 (drawing 11.8), 14.1 (drawing 9.3) | 
+   basil: got ready in 452 pictures, slowest 45.0 | first seen: 55.5 (drawing 24.9), 26.4 (drawing 18.8), 18.3 (drawing 9.6) | 
+   hazel (about already): got ready in 278 pictures, slowest 32.4 | first seen: 12.4 (drawing 8.2), 17.5 (drawing 11.0), 14.1 (drawing 8.9) | 
+   jasmine (about already): got ready in 256 pictures, slowest 26.2 | first seen: 16.2 (drawing 11.8), 22.2 (drawing 14.8), 15.2 (drawing 9.1) | 
+   myrtle (about already): got ready in 106 pictures, slowest 74.5 | first seen: 15.4 (drawing 9.7), 20.4 (drawing 13.8), 15.6 (drawing 9.2) | 
+   rowan: got ready in 280 pictures, slowest 32.0 | first seen: 11.3 (drawing 7.2), 13.9 (drawing 8.3), 11.7 (drawing 6.3) | 
+   the first pictures of the 3 new ones: middle 24.0, worst 55.5 ms | getting them ready: middle 45.0, worst 69.5 ms
