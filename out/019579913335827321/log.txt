@@ -1,0 +1,2 @@
+LSMT 22s {"ms":11.2,"ms2":8,"cast":"joan 2.4,-5.3 | lisa 1.4,-8.9 | charli -0.4,-13.2 | karen -0.5,-13.6 | paul 2.9,-1.2 | michael 1.2,-10.0 | sophie -0.3,-2.1 | jimmy 2.1,-1.7","extras":null,"again":7.4}
+LSMT 22s PROBLEMS 1 warning sharper: strips could not be checked
