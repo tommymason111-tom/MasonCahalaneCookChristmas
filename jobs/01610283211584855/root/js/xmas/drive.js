@@ -31,7 +31,7 @@ const FAST = 13.4, GRASS = 8.5, BACK = 3.6, PULL = 4.4, STOP = 9, EASE = 2.6, GR
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _b = new THREE.Box3(), _hit = new THREE.Vector3(), _ray = new THREE.Ray(), _inv = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0);
 const clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-function sign(text, w, h, px = 512) {
+export function sign(text, w, h, px = 512) {
   const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * h / w); const g = c.getContext('2d'), H = c.height, r = H * 0.28;
   g.fillStyle = 'rgba(18,24,38,0.92)'; g.beginPath(); g.roundRect(3, 3, px - 6, H - 6, r); g.fill(); g.lineWidth = 6; g.strokeStyle = '#ffd84a'; g.stroke(); const L = [].concat(text); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
   L.forEach((t, i) => { let s = H / (L.length + 0.7) * (i ? 0.62 : 0.86); const f = () => { g.font = `900 ${s}px "Arial Black", Arial, sans-serif`; }; f(); while (g.measureText(t).width > px * 0.9 && s > 10) { s -= 2; f(); } if (i) g.fillStyle = '#ffe9a8'; g.fillText(t, px / 2, H * (i + 0.72) / (L.length + 0.44)); });
@@ -220,7 +220,8 @@ export class Driving {
   }
   bump(v) { if (this.crash.bumped(v)) return; const B = fxBus(); if (B) { const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; f.type = 'lowpass'; f.frequency.value = 200; g.gain.setValueAtTime(Math.min(0.7, v * 0.25), t); g.gain.exponentialRampToValueAtTime(0.002, t + 0.2); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + 0.25); } const p = this.g.player; p.shake && p.shake(0.35); for (const h of p.hands) h.pulse && h.pulse(0.5, 80); }
   // stood by one: the sign by its door (the headset: on a screen the button says it), and pointing at it with the trigger
-  ask(xr) { const c = xr && (!this.o.allowed || this.o.allowed() === true) ? this.by(1.6) : null; for (const o of this.cars) { const on = o === c; if (o.sign.visible !== on) o.sign.visible = on; }
+  ask(xr) { const c = xr && (!this.o.allowed || this.o.allowed() === true) ? this.by(1.6) : null; for (const o of this.cars) { const on = o === c && !this.other; if (o.sign.visible !== on) o.sign.visible = on; }      // (other: stood nearer one of somebody else's. dream/steal.js)
+   
     if (!c || this.busy) { if (xr) for (const h of this.g.player.hands) h._in = h._gr = true; return; }
     { const s = Math.sin(c.ry), k = Math.cos(c.ry), h = this.g.player.head, lx = (h.x - c.x) * k - (h.z - c.z) * s, side = lx > 0 ? 1 : -1; c.sign.position.x = side * (c.C.W / 2 + 0.12); c.sign.rotation.y = side * Math.PI / 2; }
     for (const h of this.g.player.hands) { const b = h.source && h.source.gamepad && h.source.gamepad.buttons, on = !!(b && b[0] && b[0].pressed), was = h._in, sq = !!(b && b[1] && b[1].pressed), had = h._gr; h._in = on; h._gr = sq; if (sq && !had && !c.stolen && !h.held && !h.heldPart && !h.door && !h.extra && h.tracked && c.touch(h.palm)) { h.pulse && h.pulse(0.6, 50); this.getIn(c); return; } if (!on || was || h.held || h.heldPart || h.door || h.extra || !h.ctrl) continue; h.ctrl.getWorldPosition(_p); _ray.origin.copy(_p); _ray.direction.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); if (c.rayHit(_ray.clone()) < 2.5) { this.getIn(c); return; } } }
