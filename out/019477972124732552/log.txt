@@ -1,7 +1,0 @@
-s5quest 10s in
-s5quest 21s dining 10830
-s5quest 23s red 1471
-s5quest 26s red_b 2768
-s5quest 28s yellow 2053
-s5quest 29s yellow_b 1653
-s5quest 29s PROBLEMS 1 warning sharper: strips could not be checked
