@@ -34,6 +34,8 @@ import { wireDoors } from './sandybay_garden.js';
 import { has } from './stand.js';
 import { dressSigns } from './hang.js';
 import { CabDoor, SlideDrawer, LidHinge } from './tewkes_open.js';
+import { upvc, catchHandle, lay3 } from './fittings.js';
+import { of } from '../finish.js';
 
 const _skyV = new THREE.Vector3();
 const SC = 1.1;          // (the whole place is built at the plan's size, then made a tenth bigger across the ground: see the end)
@@ -146,13 +148,13 @@ export async function buildTewkesRoad(scene, sel = {}) {
     photoStrut(k, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], ry, h);   // the strut at the back
   }
   // a window in a hole: glazing, a white uPVC frame (a top opener), sill, nets on the room side
-  function glaze(axis, c, s0, s1, y0, y1, { frame: fc = WHITE, nets = 0, netSide = 1, bars = 1, sill = true, t = 0.25, mat = glassMat } = {}) {
+  function glaze(axis, c, s0, s1, y0, y1, { frame: fc = WHITE, nets = 0, netSide = 1, bars = 1, sill = true, t = 0.25, mat = glassMat, inside = 0 } = {}) {
     const w = s1 - s0, hh = y1 - y0, mid = (s0 + s1) / 2, my = (y0 + y1) / 2;
     Q.add(mat, w, hh, axis === 'x' ? mid : c, my, axis === 'x' ? c : mid, axis === 'x' ? 0 : PI / 2);
     k.colliders.push(axis === 'x' ? { min: new THREE.Vector3(s0, y0, c - 0.03), max: new THREE.Vector3(s1, y1, c + 0.03) } : { min: new THREE.Vector3(c - 0.03, y0, s0), max: new THREE.Vector3(c + 0.03, y1, s1) });      // (the glass stops thrown things)
-    const fb = (len, h, a, y, dep = 0.07) => axis === 'x' ? k.box(len, h, dep, a, y, c, fc) : k.box(dep, h, len, c, y, a, fc);
-    fb(w + 0.06, 0.07, mid, y1 - 0.035); fb(w + 0.06, 0.07, mid, y0 + 0.035); fb(0.07, hh, s0 + 0.035, my); fb(0.07, hh, s1 - 0.035, my);
-    for (let i = 1; i <= bars; i++) fb(0.07, hh, s0 + w * i / (bars + 1), my); fb(w, 0.06, mid, y1 - hh * 0.3, 0.075);              // mullions, the transom (top lights)
+    { const px = (i) => -w / 2 + w * i / (bars + 1), ty = hh / 2 - hh * 0.3, C = []; for (let i = 0; i <= bars; i++) { const x0 = i ? px(i) + 0.035 : -w / 2 + 0.07, x1 = i < bars ? px(i + 1) - 0.035 : w / 2 - 0.07; C.push([x0, x1, -hh / 2 + 0.07, ty - 0.03], [x0, x1, ty + 0.03, hh / 2 - 0.07]); }      // (a pane between each pair of mullions, and a top light over it that opens)
+      const F = upvc([-w / 2 - 0.03, w / 2 + 0.03, -hh / 2, hh / 2], C, { sash: C.map((_, i) => i).filter(i => i % 2) }), P = axis === 'x' ? [mid, my, c] : [c, my, mid], R = [0, axis === 'x' ? 0 : PI / 2, 0]; lay3(k, F, fc, P, R); lay3(k, F.seal, 0x1a1a1b, P, R);
+      if (inside) for (let i = 1; i < C.length; i += 2) { const x = (C[i][0] + C[i][1]) / 2, y = my + ty + 0.0155, o = inside * 0.044; of('gloss', () => lay3(k, catchHandle(), fc, axis === 'x' ? [mid + x, y, c + o] : [c + o, y, mid - x], [0, axis === 'x' ? (inside > 0 ? 0 : PI) : (inside > 0 ? PI / 2 : -PI / 2), 0])); } }
     if (sill) { axis === 'x' ? k.box(w + 0.16, 0.04, t + 0.12, mid, y0 - 0.02, c, fc) : k.box(t + 0.12, 0.04, w + 0.16, c, y0 - 0.02, mid, fc); }
     if (t > 0.15) { for (const a of [s0 + 0.01, s1 - 0.01]) axis === 'x' ? k.box(0.02, hh, t + 0.01, a, my, c, WHITE) : k.box(t + 0.01, hh, 0.02, c, my, a, WHITE); axis === 'x' ? k.box(w, 0.02, t + 0.01, mid, y1 - 0.01, c, WHITE) : k.box(t + 0.01, 0.02, w, c, y1 - 0.01, mid, WHITE); }
     if (nets) { const o = netSide * (t / 2 - 0.03); Q.add(laceMat, w - 0.04, hh - 0.06, axis === 'x' ? mid : c + o, my, axis === 'x' ? c + o : mid, axis === 'x' ? 0 : PI / 2);
@@ -322,7 +324,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   room.signLOD = signLOD;
   const baseUpdate = room.update.bind(room); let shT = 0;
-  room.update = (dt) => { baseUpdate(dt); fl.update(room.t); G.update && G.update(dt, room.t); RM.update && RM.update(dt); if ((signT -= dt) <= 0) { signT = 0.2; signLOD(); }
+  room.update = (dt) => { baseUpdate(dt); fl.update(room.t); G.update && G.update(dt, room.t); RM.update && RM.update(dt); if (RM.flames) RM.flames.update(room.t); if ((signT -= dt) <= 0) { signT = 0.2; signLOD(); }
     if ((shT -= dt) <= 0) { shT = 1; scene.traverse(o => { if ((o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) && !o.userData.shad) { o.castShadow = true; o.userData.shad = true; } }); } };
 
   // Nan's place: the seat nearest her tin (on the sofa: taken out of the others' seats)

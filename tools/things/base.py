@@ -25,6 +25,7 @@ def thing(id, **o):
     """@thing('mincepie', set='both', tex=256, tris=1200, ref='mincepie')
     set:  'both' | 'sandybay' | 'tewkes': which house's file it goes in.   tex: how big its picture is (128, 256, 384, 512).
     tris: how many triangles the light model's allowed.   ref: the photo it's from (ref/<ref>.png).
+    ss: baked this many times bigger and brought down to size, so print and edges come out smooth (1).
     ao: how dark the creases go (0 to 1, 0.8).   cage: how far the bake looks (metres; worked out from its size).   view: the camera (degrees round, degrees up)."""
     def deco(fn): THINGS[id] = dict(fn=fn, id=id, **{**dict(set='both', tex=256, tris=1200, ref=id, ao=0.8, cage=None, view=(25, 18)), **o}); return fn
     return deco
@@ -123,7 +124,7 @@ def svg(name, w, h, body):
     if not os.path.exists(f):
         css = os.path.join(WORK, 'fonts/fonts.css'); j = f + '.json'; json.dump([dict(out=f, w=w, h=h, svg=body, css=open(css).read() if os.path.exists(css) else '')], open(j, 'w'))
         env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip()); subprocess.run(['node', os.path.join(HERE, 'svg.cjs'), j], check=True, env=env); os.unlink(j)
-    return f
+    os.utime(f); return f      # (its date's when it was last used: which labels a job on another computer needs)
 
 
 # ------------------------------------------------------------------ shapes. Every one gives an object; o.lo is its light version (None: made by thinning it out)
@@ -423,7 +424,7 @@ def finish(T, quick=False):
     bpy.ops.uv.pack_islands(rotate=True, margin=2.5 / T['tex'], margin_method='FRACTION', shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT')
     for i, q in enumerate(own): me.materials[i] = q
     # baked
-    sz = T['tex']; img = {}; cage = T['cage'] or big * 0.02; halves = []
+    ss = T.get('ss', 1); sz = T['tex'] * ss; img = {}; cage = T['cage'] or big * 0.02; halves = []
     for g in (0, 1):
         if not any(d.value == g for d in L.data.attributes['grp'].data): continue
         q = _dup(L, f'B{g}'); b = bmesh.new(); b.from_mesh(q.data); at = b.faces.layers.int['grp']; bmesh.ops.delete(b, geom=[f for f in b.faces if f[at] != g], context='FACES'); b.to_mesh(q.data); b.free(); halves.append((g, q))
@@ -432,7 +433,7 @@ def finish(T, quick=False):
     for o in solid: o.hide_render = LOW.get(o.name) == 'same'      # (those are baked from themselves)
     HI = _join([_dup(o, 'H_' + o.name) for o in his], 'HIGH') if his else None
     for o in his: o.hide_render = True
-    for kind, smp in (('ALBEDO', 4), ('GLOSS', 2), ('AO', int(os.environ.get('AO', '48'))), ('NORMAL', 4)):
+    for kind, smp in (('ALBEDO', 4), ('GLOSS', 2), ('AO', int(os.environ.get('AO', '48' if ss == 1 else '32'))), ('NORMAL', 4)):
         im = bpy.data.images.new(kind, sz, sz, alpha=True, float_buffer=True, is_data=True); im.generated_color = (0, 0, 0, 0); im.colorspace_settings.name = 'Non-Color'; img[kind] = im; _surface(kind, None if kind == 'NORMAL' else kind); s.cycles.samples = smp
         for g, q in halves:
             q.hide_render = False
@@ -446,7 +447,7 @@ def finish(T, quick=False):
             elif HI: HI.hide_render = False
             for _, z in halves:
                 if z is not q: z.hide_render = g == 0      # (the plain parts still cast their shadow on the baked ones)
-            kw = dict(margin=6, margin_type='EXTEND', use_clear=False, uv_layer='bake', use_selected_to_active=g == 1, cage_extrusion=cage if g == 1 else 0, max_ray_distance=0 if g == 0 else cage * 2.5)
+            kw = dict(margin=6 * ss, margin_type='EXTEND', use_clear=False, uv_layer='bake', use_selected_to_active=g == 1, cage_extrusion=cage if g == 1 else 0, max_ray_distance=0 if g == 0 else cage * 2.5)
             try:
                 if kind in ('ALBEDO', 'GLOSS'): bpy.ops.object.bake(type='EMIT', **kw)
                 elif kind == 'AO': bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, **kw)
@@ -457,7 +458,14 @@ def finish(T, quick=False):
     nm = px['NORMAL'][..., :3].copy(); bad = px['NORMAL'][..., 3] < 0.5; nm[bad | ~ok] = (0.5, 0.5, 1); gl = np.clip(px['GLOSS'][..., 0], 0, 1); nn = np.stack([nm[..., 0], 1 - nm[..., 1], gl], -1)      # (green the other way: the game's pictures go down the page)
     from PIL import Image
     # (nothing drawn: filled with what's next to it, so nothing dark creeps in at the seams)
-    enc, nn = _fill(enc, ok), _fill(nn, ok); out = os.path.join(WORK, 'out', T['id']); Image.fromarray((np.clip(enc, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_c.png'); Image.fromarray((np.clip(nn, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_n.png')
+    enc, nn = _fill(enc, ok), _fill(nn, ok)
+    if ss > 1:      # (brought down to size: the colours as light, the bumps as directions; a dot that's part metal goes whichever way most of it is)
+        def down(a): return a.reshape(T['tex'], ss, T['tex'], ss, -1).mean((1, 3))
+        lin = np.where(enc <= 0.04045, enc / 12.92, ((np.clip(enc, 0, 1) + 0.055) / 1.055) ** 2.4); v = nn[..., :2] * 2 - 1; v = down(np.concatenate([v, np.sqrt(np.clip(1 - (v ** 2).sum(-1, keepdims=True), 0, 1))], -1)); v /= np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6)
+        g = nn[..., 2:]; met = (g > 0.5).astype('f4'); most = down(met) >= 0.5; w = np.where(np.repeat(np.repeat(most, ss, 0), ss, 1), met, 1 - met); g = down(g * w) / np.maximum(down(w), 1e-6); lin = down(lin); sz = T['tex']
+        enc = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.clip(lin, 0, None) ** (1 / 2.4) - 0.055); nn = np.concatenate([v[..., :2] * 0.5 + 0.5, g], -1)
+        px = {k: down(a) for k, a in px.items()}
+    out = os.path.join(WORK, 'out', T['id']); Image.fromarray((np.clip(enc, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_c.png'); Image.fromarray((np.clip(nn, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_n.png')
     # the shapes, for the game: y up, front to +z, the picture's v down the page
     def shape(o, color=False):
         me = o.data; me.calc_loop_triangles(); I = np.array([t.loops[:] for t in me.loop_triangles]).ravel(); vi = np.empty(len(me.loops), 'i4'); me.loops.foreach_get('vertex_index', vi); V = pts(o)[vi][I]; k = np.empty(len(me.loops) * 3, 'f'); me.corner_normals.foreach_get('vector', k); K = k.reshape(-1, 3)[I]; A = [V[:, [0, 2, 1]] * (1, 1, -1), K[:, [0, 2, 1]] * (1, 1, -1)]

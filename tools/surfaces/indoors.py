@@ -35,16 +35,22 @@ def herring():      # the hall: grey oak blocks, 0.6 x 0.1 m, herringbone, laid 
     return s.out(c, h * 2.4 + e, 0.5 - 0.2 * p - 0.14 * w['late'] - 0.4 * gap, k=0.8, mean=OLD('sb_herring'))
 
 @surface
-def carpet():      # a twist pile, in no colour of its own (each room's carpet is dyed in js/surfaces.js)
-    s = Sheet(1.0, 1.0, 1024, seed=21); lean = s.noise(0.16, slope=1.4); wob = s.grain(0.008); q = s.points(66000); d, i = s.near(q, 2, s.x + wob * 0.0006, s.y + np.roll(wob, 700, 0) * 0.0006)
-    dome = sat(1 - (d[..., 0] / 0.0031) ** 2); gap = step(0.0, 0.0012, d[..., 1] - d[..., 0]); tone = s.r.standard_normal(len(q)).astype(F)[i[..., 0]]; f = s.grain(0.0022); tall = s.r.random(len(q)).astype(F)[i[..., 0]]
-    h = (np.sqrt(dome) * 0.0022 * (0.6 + 0.7 * tall) + f * 0.00016) ; h = s.blur(h, 0.0004); v = (0.60 + 0.40 * step(0, 0.8, dome) * (0.55 + 0.45 * gap)) * (1 + 0.075 * tone + 0.05 * f + 0.028 * lean)
-    c = v[..., None] * np.array([1, 1, 1], F) * (1 + 0.006 * np.roll(tone, 1)[..., None] * np.array([1, 0, -1.3], F)); return s.out(c, h, 0.02, k=0.42, cav=0.10, mean=rgb((206, 206, 206)))
+def carpet():      # a twist pile, in no colour of its own (each room's carpet is dyed in js/surfaces.js): every tuft two yarns twisted together, cut off level, half a millimetre a dot so it stands being looked at from the floor
+    s = Sheet(0.5, 0.5, 1024, seed=21); w1, w2, u1, u2 = s.grain(0.008), s.grain(0.008), s.grain(0.0009), s.grain(0.0009); q = s.points(16400); x, y = s.x + w1 * 0.0006 + u1 * 0.00022, s.y + w2 * 0.0006 + u2 * 0.00022; d, i = s.near(q, 3, x, y)
+    def tuft(j):      # one tuft: how high it stands here, and its fibres (they fan out from the middle of each of its two yarns, winding round)
+        i0 = i[..., j]; r_ = np.random.default_rng(22); R = lambda a=0, b=1: r_.uniform(a, b, len(q)).astype(F)[i0]; dx = np.mod(x - q[:, 0].astype(F)[i0] + 0.25, 0.5) - 0.25; dy = np.mod(y - q[:, 1].astype(F)[i0] + 0.25, 0.5) - 0.25; la, tall, turn = R(0, 6.283), R(), R(0, 3.1416)
+        ax, ay = np.cos(turn), np.sin(turn); a, b = dx * ax + dy * ay, -dx * ay + dy * ax; a = np.abs(a) - 0.00085; r = np.hypot(a, b); th = np.arctan2(b, a) + r / 0.0024 * 1.5; hair = np.cos(5 * th + R(0, 6.283)) + np.cos(9 * th + R(0, 6.283)) + 0.8 * np.cos(14 * th + R(0, 6.283))      # (two yarns, side by side)
+        rr = np.hypot(dx, dy); return (sat(1 - (r / 0.0030) ** 2) ** 0.75 * 0.0013 + sat(1 - (rr / 0.0034) ** 2) * 0.0012) * (0.65 + 0.6 * tall) + hair * 0.00009 * sat(r / 0.0008), hair * sat(r / 0.0007)
+    H, K = zip(*(tuft(j) for j in range(3))); H, K = np.stack(H, -1), np.stack(K, -1); w = np.exp((H - H.max(-1, keepdims=True)) / 0.00016); w /= w.sum(-1, keepdims=True); h = (H * w).sum(-1); hair = (K * w).sum(-1); tone = (s.r.standard_normal(len(q)).astype(F)[i] * w).sum(-1)      # (where two meet, the taller one's on top and their fibres mix)
+    f, g = s.grain(0.0022), s.grain(0.0007); h = h + f * 0.00010 + g * 0.00004; h = s.blur(h, 0.0002); lit = step(0.0002, 0.0024, h)
+    v = (0.58 + 0.42 * lit) * (1 + 0.07 * tone + 0.03 * f + 0.03 * g + 0.075 * hair)
+    c = v[..., None] * np.array([1, 1, 1], F) * (1 + 0.006 * np.roll(tone, 1)[..., None] * np.array([1, 0, -1.3], F)); return s.out(c, h, 0.02, k=0.42, cav=0.12, mean=rgb((206, 206, 206)))
 
 @surface
-def plaster():      # painted walls: the stipple a roller leaves (bumps only; the blue is how high it stands)
-    s = Sheet(0.6, 0.6, 512, seed=31); a, b, c = s.grain(0.0032), s.grain(0.0075), s.noise(0.09, slope=2.0); h = step(-0.6, 1.9, a * 0.7 + b * 0.55) + 0.10 * c; h = s.blur(h, 0.0007)
-    d = s.out(np.ones(h.shape + (3,), F), h * 0.00042, 0, k=1.0); v = s.small(h); d['n'][..., 2] = (sat((v - v.mean()) / 6 / v.std() + 0.5) * 255).astype(np.uint8); del d['c']; return d
+def plaster():      # painted walls: the stipple a roller leaves (bumps only; the blue is how high it stands): soft peaks, a few run together, and between them the paint's own skin
+    s = Sheet(0.6, 0.6, 1024, seed=31); a, b, c, e, f = s.grain(0.0032), s.grain(0.0075), s.noise(0.09, slope=2.0), s.grain(0.0017), s.grain(0.0009)
+    peak = step(-0.5, 1.7, a * 0.62 + b * 0.5 + e * 0.30); h = peak + 0.10 * c + 0.045 * e + 0.014 * f; h = s.blur(h, 0.00042)
+    d = s.out(np.ones(h.shape + (3,), F), h * 0.00040, 0, k=1.0); v = s.small(h); d['n'][..., 2] = (sat((v - v.mean()) / 6 / v.std() + 0.5) * 255).astype(np.uint8); del d['c']; return d
 
 @surface
 def bfloor():      # light grey stone-effect sheet vinyl

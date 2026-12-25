@@ -128,7 +128,7 @@ def breadbin():
         for sy in (-1, 1): onto(cyl('foot%d%d' % (sx, sy), 0.012, 0.011, 0.004, DARK, (sx * 0.15, sy * 0.13, 0), seg=24))
 
 
-@thing('tk-sink', set='tewkes', tex=256, tris=1500, view=(20, 40), origin=(0, 0, 0), cage=0.006)
+@thing('tk-sink', set='fittk', tex=448, tris=2600, view=(20, 40), origin=(0, 0, 0), cage=0.006)
 def sink():
     """the oval beige composite sink let into the worktop (its rim at nought), the swan-neck tap behind it, the scourer by it"""
     A, Bb = 0.264, 0.185; ai, bi = 0.222, 0.150; DP = 0.150
@@ -137,7 +137,7 @@ def sink():
     def bowl(U, V):
         a = -U * TAU; x = np.interp(V, [0, 0.06, 0.12, 0.2, 0.27, 0.36, 0.55, 0.72, 0.84, 0.92, 1], [1.0, 1.0, 0.985, 0.93, 0.86, 0.835, 0.815, 0.78, 0.66, 0.42, 0.10]); z = np.interp(V, [0, 0.06, 0.12, 0.2, 0.27, 0.36, 0.55, 0.72, 0.84, 0.92, 1], [0.0005, 0.005, 0.0085, 0.0095, 0.004, -0.022, -0.082, -0.122, -0.141, -0.147, -0.150]); t = np.interp(V, [0, 0.27, 1], [0, 1, 1]); rx = A * x * (1 - t) + (ai / 0.86) * x * t; ry = Bb * x * (1 - t) + (bi / 0.86) * x * t
         return np.sin(a) * rx, -np.cos(a) * ry, z
-    grid('bowl', bowl, 128, 88, M, lo=(26, 11), wrap=True, smooth=70)
+    grid('bowl', bowl, 160, 110, M, lo=(44, 16), wrap=True, smooth=70)
     lathe('waste', [(0, -0.1475), (0.012, -0.1478), (0.0165, -0.1492), (0.021, -0.1468), (0.026, -0.1462), (0.03, -0.149)], CH, 48, 12); [onto(cyl('w%d' % i, 0.0028, 0.0028, 0.0008, DK, (math.sin(i * 1.047) * 0.0085, math.cos(i * 1.047) * 0.0085, -0.1475), seg=16)) for i in range(6)]
     onto(box('over', (0.036, 0.004, 0.008), DK, (0, 0.1555, -0.034), (18, 0, 0), r=0.0035)); onto(box('overr', (0.044, 0.002, 0.014), CH, (0, 0.1575, -0.0335), (18, 0, 0), r=0.006))
     tube('trap', [(0, 0, -0.150), (0, 0, -0.20), (0, 0.012, -0.235), (0, 0.045, -0.245), (0, 0.075, -0.225), (0, 0.09, -0.20), (0, 0.14, -0.195)], 0.017, mat('pipe', '#e6e6e0', 0.4, texel=0.4), 16, 7, 5, 1)

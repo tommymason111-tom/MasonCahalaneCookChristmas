@@ -58,12 +58,14 @@ def T(x, y, s, size, fill='#3a3d40', w=600, at='middle', font='Montserrat', extr
 # ------------------------------------------------------------------ THE WASHING MACHINE AND THE TUMBLE DRYER (Tewkes Road's utility): 59 x 85 x 63, the porthole's middle 42 up.
 # The door's its own thing (washer-door, dryer-door): nought is the middle of its bottom edge on the machine's front, its own hinge at the side
 FRONT, HOLE = -0.315, 0.42
-def machine(face, panel, drumcol, hole=0.158, gasket='#8b8f92'):
+def machine(face, panel, drumcol, hole=0.158, gasket='#8b8f92', kick=None):
     W = mat('white', '#f4f4f2', 0.62); side = mat('side', '#ececea', 0.5, texel=0.3); dark = mat('gap', '#2a2c2e', 0.1, texel=0.3)
     ring = lambda r, n: [(math.cos(i / n * TAU) * r, HOLE + math.sin(i / n * TAU) * r) for i in range(n)]
     # the front: a pressed sheet with the porthole in it, the panel over it
     fm = mat('front', make=lambda n: (lambda c: dict(col=c, gloss=0.62, bump=n.bump(c, 0.0012)))(n.img(face)[0]))
-    slab('front', [(-0.295, 0.03), (0.295, 0.03), (0.295, 0.733), (-0.295, 0.733)], 0.02, fm, (0, FRONT + 0.01, 0), bevel=0.003, holes=[ring(hole, 40)])
+    slab('front', [(-0.295, 0.1225), (0.295, 0.1225), (0.295, 0.733), (-0.295, 0.733)], 0.02, fm, (0, FRONT + 0.01, 0), bevel=0.003, holes=[ring(hole, 40)])
+    km = mat('kick', make=lambda n: (lambda c: dict(col=c, gloss=0.62, bump=n.bump(c, 0.0012)))(n.img(kick)[0]), texel=1.3); slab('kick', [(-0.295, 0.03), (0.295, 0.03), (0.295, 0.1195), (-0.295, 0.1195)], 0.02, km, (0, FRONT + 0.01, 0), bevel=0.003)      # (the plate along the foot, its own, with a gap over it)
+    onto(torus('press', 0.205, 0.0052, mat('white'), (0, FRONT + 0.0030, HOLE), FWD, seg=120, side=16)); onto(torus('press2', 0.224, 0.0040, mat('white'), (0, FRONT + 0.0026, HOLE), FWD, seg=120, side=14))      # (pressed round the porthole)
     pm = mat('panel', make=lambda n: dict(col=n.img(panel)[0], gloss=0.6), texel=2.1)
     slab('panel', [(-0.295, 0.737), (0.295, 0.737), (0.295, 0.85), (-0.295, 0.85)], 0.026, pm, (0, FRONT + 0.013, 0), bevel=0.004)
     same(box('behind', (0.58, 0.004, 0.02), dark, (0, FRONT + 0.016, 0.735)))
@@ -90,13 +92,13 @@ def washing(L, r=0.16):
 
 @thing('washing-machine', origin=(0, 0, 0), set='tewkes', tex=512, tris=2700, ref='-', view=(-20, 12), cage=0.005, ao=0.7)
 def washer():
-    g = '#d9d9d6'; face = art('face', 590, 703, f'<rect width="590" height="703" fill="#f5f5f3"/><circle cx="295" cy="313" r="214" fill="none" stroke="{g}" stroke-width="2.4"/><path d="M0 612H590" stroke="#c2c2be" stroke-width="3"/><rect x="428" y="628" width="122" height="54" rx="7" fill="#f1f1ee" stroke="#c0c0bc" stroke-width="2.4"/><rect x="474" y="634" width="30" height="7" rx="3.5" fill="#a9aaa8"/>', 3)
+    face = art('face2', 590, 611, '<rect width="590" height="611" fill="#f5f5f3"/>', 2); kick = art('kick', 590, 90, '<rect width="590" height="90" fill="#f3f3f1"/><rect x="428" y="17" width="122" height="54" rx="7" fill="#f3f3f0" stroke="#a9a9a5" stroke-width="3"/><rect x="471" y="24" width="36" height="9" rx="4.5" fill="#7c7d7b"/>', 5)
     ticks = ''.join(f'<path d="M{480 + math.sin(a) * 38:.1f} {56 - math.cos(a) * 38:.1f}L{480 + math.sin(a) * (44 if i % 2 else 46):.1f} {56 - math.cos(a) * (44 if i % 2 else 46):.1f}" stroke="#4a4d50" stroke-width="{1.6 if i % 2 else 2.4}"/>' for i, a in ((i, i / 16 * TAU) for i in range(16)))
     nums = ''.join(T(480 + sx * 58, y, s, 10.5, w=700) for s, sx, y in (('30', 1, 34), ('40', 1.12, 60), ('60', 1, 86), ('90', -1, 34), ('0', -1.08, 60), ('20', -1, 86)))
     knobs = ''.join(f'<circle cx="{x}" cy="78" r="6.5" fill="#dcdedd" stroke="#8d9194" stroke-width="1.4"/><circle cx="{x}" cy="78" r="2" fill="{c}"/>' for x, c in ((300, '#3a8a46'), (324, '#5a5e62'), (348, '#5a5e62'), (372, '#5a5e62')))
     panel = art('panel', 590, 113, f'<rect width="590" height="113" fill="#ececea"/><rect y="0" width="590" height="4" fill="#ffffff"/><rect x="16" y="14" width="172" height="86" rx="6" fill="#f4f4f2" stroke="#b7b9b8" stroke-width="2.4"/><rect x="52" y="74" width="100" height="16" rx="8" fill="#c3c6c6"/><rect x="52" y="74" width="100" height="6" rx="3" fill="#8f9394"/>'
         + T(102, 46, 'I &#160; II &#160; &#10047;', 17, '#6a6e72') + T(204, 46, 'WASHER &#160;40°', 21, '#26282a', 800, 'start') + f'<rect x="206" y="58" width="78" height="34" rx="4" fill="#15181a"/>' + T(245, 82, '0:42', 22, '#ff9a3a', 700, font='Oswald') + knobs + ticks + nums, 4)
-    machine(face, panel, ('#a9afb3', '#d5dadd')); W = mat('white', '#f4f4f2', 0.62)
+    machine(face, panel, ('#a9afb3', '#d5dadd'), kick=kick); W = mat('white', '#f4f4f2', 0.62)
     lathe('dial', [(0.032, 0), (0.032, 0.004), (0.0285, 0.006), (0.027, 0.02), (0.025, 0.0235), (0, 0.0242)], mat('dial', '#e4e6e6', 0.7), 72, 18); place(bpy.data.objects['dial'], (0.185, FRONT, 0.794), FWD)
     onto(torus('dialring', 0.030, 0.0022, CHR(), (0.185, FRONT - 0.005, 0.794), FWD)); onto(box('dialmark', (0.004, 0.002, 0.018), mat('mark', '#c8352c', 0.5), (0.185 + 0.006, FRONT - 0.0242, 0.794 + 0.009), (0, 34, 0)))
     washing([('#c62828', -0.075, -0.115, 0.17, 1.1, (10, 20, 0)), ('#f4f0e6', 0.05, -0.13, 0.13, 1.0, (0, -15, 30)), ('#2a3a5a', 0.0, -0.09, 0.22, 1.15, (20, 0, 60)), ('#e8b8c8', 0.1, -0.075, 0.2, 0.95, (0, -40, 10)), ('#6a8ab8', -0.02, -0.045, 0.16, 0.85, (30, 10, 0)), ('#f4f0e6', -0.115, -0.05, 0.22, 0.8, (0, 50, 0))])
@@ -122,14 +124,14 @@ def dryerdoor(): porthole(('#e9e9e7', '#9aa0a6'), ('#3d474e', 0.42), -1, '#8f959
 
 @thing('tumble-dryer', origin=(0, 0, 0), set='tewkes', tex=512, tris=2700, ref='-', view=(20, 12), cage=0.005, ao=0.7)
 def dryer():
-    slats = ''.join(f'<rect x="72" y="{628 + i * 9.5:.1f}" width="446" height="5" rx="2.5" fill="#8c908f"/>' for i in range(6))
-    face = art('dface', 590, 703, f'<rect width="590" height="703" fill="#f3f3f1"/><circle cx="295" cy="313" r="214" fill="none" stroke="#d9d9d6" stroke-width="2.4"/><path d="M0 612H590" stroke="#c2c2be" stroke-width="3"/>{slats}', 3)
+    slats = ''.join(f'<rect x="72" y="{17 + i * 9.5:.1f}" width="446" height="5" rx="2.5" fill="#8c908f"/>' for i in range(6))
+    face = art('dface2', 590, 611, '<rect width="590" height="611" fill="#f3f3f1"/>', 2); kick = art('dkick', 590, 90, f'<rect width="590" height="90" fill="#f3f3f1"/>{slats}', 5)
     cx = 110; ticks = ''.join(f'<path d="M{cx + math.sin(a) * 39:.1f} {57 - math.cos(a) * 39:.1f}L{cx + math.sin(a) * 47:.1f} {57 - math.cos(a) * 47:.1f}" stroke="#4a4d50" stroke-width="2"/>' for a in (i / 12 * TAU for i in range(12)))
     nums = ''.join(T(cx + math.sin(a) * 58, 61 - math.cos(a) * 55 * (0.86 if abs(math.cos(a)) > 0.9 else 1), s, 10, w=700) for s, a in (('20', 0.9), ('40', 1.62), ('60', 2.35), ('OFF', -0.98), ('100', -1.66), ('80', -2.3)))
     sun = f'<circle cx="222" cy="60" r="7" fill="none" stroke="#e08a1e" stroke-width="2.6"/>' + ''.join(f'<path d="M{222 + math.cos(a) * 10:.1f} {60 + math.sin(a) * 10:.1f}L{222 + math.cos(a) * 14:.1f} {60 + math.sin(a) * 14:.1f}" stroke="#e08a1e" stroke-width="2.4"/>' for a in (i / 8 * TAU for i in range(8)))
     lamps = ''.join(f'<circle cx="{x}" cy="60" r="4" fill="{c}"/>' for x, c in ((262, '#4ab05a'), (282, '#9a9d9f'), (302, '#9a9d9f')))
     panel = art('dpanel', 590, 113, f'<rect width="590" height="113" fill="#e6e7e6"/><rect y="0" width="590" height="4" fill="#fbfbfb"/><rect x="336" y="14" width="238" height="86" rx="6" fill="#f0f0ee" stroke="#b2b5b4" stroke-width="2.4"/><rect x="396" y="73" width="118" height="17" rx="8.5" fill="#bfc3c3"/><rect x="396" y="73" width="118" height="6" rx="3" fill="#8a8e8f"/>' + T(455, 52, 'DRYER', 27, '#26282a', 800) + sun + lamps + ticks + nums, 4)
-    machine(face, panel, ('#8f969b', '#b9c0c5'), gasket='#55595c')
+    machine(face, panel, ('#8f969b', '#b9c0c5'), gasket='#55595c', kick=kick)
     lathe('dial', [(0.032, 0), (0.032, 0.004), (0.0285, 0.006), (0.027, 0.02), (0.025, 0.0235), (0, 0.0242)], mat('dial', '#c9ccce', 0.75), 72, 18); place(bpy.data.objects['dial'], (-0.185, FRONT, 0.793), FWD)
     onto(torus('dialring', 0.030, 0.0022, CHR(), (-0.185, FRONT - 0.005, 0.793), FWD)); onto(box('dialmark', (0.004, 0.002, 0.018), mat('mark', '#33373a', 0.5), (-0.185 - 0.004, FRONT - 0.0242, 0.793 + 0.01), (0, -22, 0)))
     washing([('#f4f0e6', -0.07, -0.12, 0.15, 1.15, (10, 20, 0)), ('#2a3a5a', 0.06, -0.125, 0.18, 1.1, (0, -15, 30)), ('#e8b8c8', 0.0, -0.08, 0.2, 1.0, (20, 0, 60)), ('#6a8ab8', -0.12, -0.06, 0.2, 0.8, (0, 40, 10)), ('#c62828', 0.115, -0.065, 0.16, 0.75, (30, 10, 0))])

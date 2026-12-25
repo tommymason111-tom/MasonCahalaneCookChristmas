@@ -12,6 +12,7 @@ import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js';
 import { onLeave, step } from '../pace.js';
 import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
+import { nosed } from './fittings.js';
 
 // THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
 // each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
@@ -140,14 +141,14 @@ export class Kit {
     if (collide) this.colliders.push({ min: new THREE.Vector3(x - r * 0.7, y - h / 2, z - r * 0.7), max: new THREE.Vector3(x + r * 0.7, y + h / 2, z + r * 0.7) });
   }
   // a box with a texture repeating every `tile` metres (brick pillars, book walls, panelling)
-  texBox(w, h, d, x, y, z, tex, { tile = 1, collide = false, block = false, color = 0xffffff } = {}) {
+  texBox(w, h, d, x, y, z, tex, { tile = 1, collide = false, block = false, color = 0xffffff, nose = false } = {}) {
     const key = tex.uuid;
     this.texMats = this.texMats || new Map();
     if (!this.texMats.has(key)) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; this.texMats.set(key, surfMat(tex, { color })); }
-    const g = new THREE.BoxGeometry(w, h, d);
+    const g = nose ? nosed(w, h, d, tile) : new THREE.BoxGeometry(w, h, d);      // (nose: a worktop, its edges rolled over)
     // scale UVs per face so the pattern keeps its real-world size
     const uv = g.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
-    for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0] / tile, uv.getY(k) * dims[f][1] / tile); }
+    if (!nose) for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0] / tile, uv.getY(k) * dims[f][1] / tile); }
     const m = new THREE.Mesh(g, this.texMats.get(key));
     m.position.set(x, y, z); this.scene.add(m); (this.texMeshes = this.texMeshes || []).push(m);
     (this.boxRec = this.boxRec || []).push({ g: m, min: [x - w / 2, y - h / 2, z - d / 2], max: [x + w / 2, y + h / 2, z + d / 2] });

@@ -17,6 +17,7 @@ import { tileTex } from './kit.js';
 import { part } from '../geo.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { houseDoor } from './tewkes_open.js';
+import { upvc, sillBoard, lay3, radiator as panelRad } from './fittings.js';
 import { ceiling, ready as finished } from '../finish.js';
 import { start as startLooks, mouldings, slats, polycarb, skylight } from './tewkes_looks.js';
 
@@ -180,18 +181,19 @@ export async function buildHouse(C) {
   // blinds over each pane, and a pair of glazed doors in the middle, both open into the garden room
   { const z = ZDN, Y1 = 2.1, x0 = W + 0.07, x1 = XDK - 0.07, P = (a, b) => { const n = Math.max(1, Math.round((b - a) / 0.7)), w = (b - a) / n;
       for (let i = 0; i < n; i++) { const m = a + w * (i + 0.5); Q.add(glassMat, w - 0.06, Y1 - 0.14, m, (Y1 + 0.1) / 2, z, 0);  slats(k, 'x', z + 0.09, m - w / 2 + 0.04, m + w / 2 - 0.04, Y1 - 0.04 - (Y1 - 0.1) * 0.62, Y1 + 0.036); }
-      for (let i = 0; i <= n; i++) k.box(0.07, Y1, 0.1, a + w * i, Y1 / 2, z, WHITE); k.box(b - a, 0.1, 0.1, (a + b) / 2, 0.05, z, WHITE); k.box(b - a + 0.04, 0.05, 0.08, (a + b) / 2, Y1 + 0.06, z + 0.07, 0xf0ece0);
+      { const F = upvc([a - 0.035 - (a + b) / 2, b + 0.035 - (a + b) / 2, -Y1 / 2, Y1 / 2], Array.from({ length: n }, (_, i) => [a + w * i + 0.035 - (a + b) / 2, a + w * (i + 1) - 0.035 - (a + b) / 2, 0.1 - Y1 / 2, Y1 / 2 - 0.045]), { T: 0.05, leaf: true }); lay3(k, F, WHITE, [(a + b) / 2, Y1 / 2, z]); lay3(k, F.seal, 0x1a1a1b, [(a + b) / 2, Y1 / 2, z]);  }
+      k.box(b - a + 0.04, 0.05, 0.08, (a + b) / 2, Y1 + 0.06, z + 0.07, 0xf0ece0);
       k.blockers.push({ x0: a, x1: b, z0: z - 0.06, z1: z + 0.06, y1: 2.2, hard: true }); k.colliders.push({ min: new THREE.Vector3(a, 0, z - 0.05), max: new THREE.Vector3(b, Y1, z + 0.05) }); };
     P(x0, D.french.a0 - 0.04); P(D.french.a1 + 0.04, x1);
     for (const [a, b] of [[D.french.a0 - 0.08, D.french.a0 + 0.012], [D.french.a1 - 0.012, D.french.a1 + 0.08]]) C.late.push({ x0: a, x1: b, z0: z - 0.08, z1: z + 0.08, y1: 2.2, hard: true });      // (the doorway's jambs and architraves: the walking map's left as it was)
     k.box(x1 - x0, 0.12, 0.12, (x0 + x1) / 2, Y1 + 0.06, z, WHITE); k.box(x1 - x0, CEIL - Y1 - 0.12, 0.1, (x0 + x1) / 2, (CEIL + Y1 + 0.12) / 2, z, 0xf2f0ea);
     // the big white double doors: they really open (tap them, or grab a handle in VR), slowly, being big and heavy; shut, they block the way
     out.doors = out.doors || [];
-    const w = (D.french.a1 - D.french.a0) / 2 - 0.02;
+    const w = (D.french.a1 - D.french.a0) / 2 - 0.02, LEAF = upvc([-w / 2, w / 2, -1.0, 1.0], [[-w / 2 + 0.08, w / 2 - 0.08, -0.9, 0.9]], { T: 0.03, leaf: true });
     for (const [hx, closed, name] of [[D.french.a0 + 0.01, 0, 'the garden room door (left)'], [D.french.a1 - 0.01, PI, 'the garden room door (right)']]) {
       const blk = { x0: Math.min(hx, hx + (closed ? -w : w)), x1: Math.max(hx, hx + (closed ? -w : w)), z0: z - 0.05, z1: z + 0.05, y1: 2.0, hard: true }; (out.doorBlocks = out.doorBlocks || []).push(blk);      // (added after the walking map's made: the family can go through when it's open)
       out.doors.push(new HeavyDoor(C.scene, { name, hinge: [hx, 0.02, z], w, h: 2.0, t: 0.06, closed, open: PI / 2, speed: 7, blocker: blk, handle: [w - 0.08, 1.05, 0.05], glass: { w: w - 0.16, h: 1.72, x: w / 2, y: 1.04 },
-        build: (add) => { add(new THREE.BoxGeometry(w, 0.1, 0.06), WHITE, [w / 2, 0.05, 0]); add(new THREE.BoxGeometry(w, 0.1, 0.06), WHITE, [w / 2, 1.95, 0]); add(new THREE.BoxGeometry(0.08, 2.0, 0.06), WHITE, [0.04, 1.0, 0]); add(new THREE.BoxGeometry(0.08, 2.0, 0.06), WHITE, [w - 0.04, 1.0, 0]);
+        build: (add) => { add(LEAF.geo.clone(), WHITE, [w / 2, 1.0, 0]); add(LEAF.seal.geo.clone(), 0x1a1a1b, [w / 2, 1.0, 0]);
           for (const sd of [-1, 1]) {      // (a pull handle each side: a round bar on two stand-offs, on its plate)
             add(new THREE.BoxGeometry(0.036, 0.26, 0.004), 0xb8bcc2, [w - 0.05, 1.05, sd * 0.032]); { const g = new THREE.CylinderGeometry(0.0095, 0.0095, 0.2, 10); add(g, CHROME, [w - 0.05, 1.05, sd * 0.062]); }
             for (const dy of [-0.1, 0.1]) { add(new THREE.SphereGeometry(0.0125, 10, 6), CHROME, [w - 0.05, 1.05 + dy, sd * 0.062]); const g = new THREE.CylinderGeometry(0.007, 0.010, 0.03, 8); g.rotateX(sd * PI / 2); add(g, CHROME, [w - 0.05, 1.05 + dy * 0.8, sd * 0.047]); }
@@ -208,11 +210,11 @@ export async function buildHouse(C) {
   // a window in its hole: the frame (white or anthracite), the glazing (top-opening lights), a tiled sill outside, a
   // white window board inside, cream vertical blinds on the room side (drawn to the side or down)
   const window_ = (o, { inside = 1, col = WHITE, frost = false, blinds = 0.65, front = false } = {}) => {
-    const t = WT; C.glaze(o.ax, o.c, o.a0, o.a1, o.y0, o.y1, { frame: col, bars: Math.max(1, Math.round((o.a1 - o.a0) / 0.8)), sill: false, t, mat: frost ? frostMat : glassMat });
+    const t = WT; C.glaze(o.ax, o.c, o.a0, o.a1, o.y0, o.y1, { frame: col, bars: Math.max(1, Math.round((o.a1 - o.a0) / 0.8)), sill: false, t, mat: frost ? frostMat : glassMat, inside });
     const w = o.a1 - o.a0, mid = (o.a0 + o.a1) / 2, B = (bw, bh, bd, a, y, off, cl) => o.ax === 'x' ? k.box(bw, bh, bd, a, y, o.c + off, cl) : k.box(bd, bh, bw, o.c + off, y, a, cl);
     B(w + 0.12, 0.05, 0.16, mid, o.y0 - 0.03, -inside * (t / 2 + 0.06), front ? 0xf4f2ec : 0x9a4a32);      // the outside sill (red tiles round the back)
     if (!front) for (let i = 0; i < Math.round(w / 0.16); i++) B(0.15, 0.012, 0.165, o.a0 + 0.08 + i * (w / Math.round(w / 0.16)), o.y0 - 0.001, -inside * (t / 2 + 0.06), 0x6a2a1a);
-    { const bd = o === WIN.sink ? 0.1 : o === WIN.ens ? 0.06 : 0.2; B(w + 0.1, 0.025, bd, mid, o.y0 - 0.0125, inside * (t / 2 - 0.02 + bd / 2), WHITE); }      // the window board (a narrow one over the sink, behind the tap)
+    { const bd = o === WIN.sink ? 0.1 : o === WIN.ens ? 0.06 : 0.2; const f0 = 0.033, d0 = t / 2 - 0.02 - f0, R = [0, o.ax === 'x' ? (inside > 0 ? 0 : PI) : (inside > 0 ? PI / 2 : -PI / 2), 0], at = (d, y) => o.ax === 'x' ? [mid, y, o.c + inside * d] : [o.c + inside * d, y, mid]; lay3(k, sillBoard(w + 0.1, bd), WHITE, at(t / 2 - 0.02, o.y0), R); if (d0 > 0.01) k.parts.push(part(new THREE.BoxGeometry(w, 0.006, d0 + 0.02), WHITE, at(f0 + (d0 + 0.02) / 2 - 0.001, o.y0 - 0.0025), R)); }      // the window board (a narrow one over the sink, behind the tap), and on under the frame: the bare brick showed between them
     if (blinds) { const bh = (o.y1 - o.y0 + 0.12) * blinds, off = inside * (t / 2 + 0.11), f0 = o.c + inside * t / 2, f1 = o.c + inside * (t / 2 + 0.14);
       C.late.push(o.ax === 'x' ? { x0: o.a0 - 0.08, x1: o.a1 + 0.08, z0: Math.min(f0, f1), z1: Math.max(f0, f1), y0: o.y1 + 0.06 - bh, y1: 2.4, hard: true, hung: true } : { x0: Math.min(f0, f1), x1: Math.max(f0, f1), z0: o.a0 - 0.08, z1: o.a1 + 0.08, y0: o.y1 + 0.06 - bh, y1: 2.4, hard: true, hung: true });      // (the blind: your eye stops at it, not in it; from the blind's foot up, so the sill under it is still in reach)
       const P = o.ax === 'x' ? [mid, o.y1 + 0.06 - bh / 2, o.c + off] : [o.c + off, o.y1 + 0.06 - bh / 2, mid]; slats(k, o.ax, o.c + off, o.a0 - 0.05, o.a1 + 0.05, P[1] - bh / 2, o.y1 + 0.056, { turn: 0.5 });
@@ -226,7 +228,8 @@ export async function buildHouse(C) {
   out.wallItems = [];
   await step();
   const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { out.wallItems.push({ name: 'radiator', ax: axis, f, dir, a0: a - w / 2, a1: a + w / 2, y0, y1: y0 + h });
-    { const W1 = w * 1.1, [id, n] = [['tl-rad-long', 1.54], ['tl-rad-mid', 1.1], ['tl-rad-short', 0.55]].sort((p, q) => Math.abs(Math.log(W1 / p[1])) - Math.abs(Math.log(W1 / q[1])))[0], up = h / 0.5; if (stand(k, id, axis === 'x' ? a : f, y0 - 0.15 * up, axis === 'x' ? f : a, axis === 'x' ? (dir > 0 ? 0 : PI) : dir * PI / 2, { k: [W1 / n, up, 1] })) return; }      // (the remade one: its panel 0.15 off the floor)
+    if (has('ft-valve-l')) { const ry = axis === 'x' ? (dir > 0 ? 0 : PI) : dir * PI / 2, q = axis === 'x' ? dir : -dir, at = (d) => axis === 'x' ? [a + q * d, 0, f] : [f, 0, a + q * d], G = panelRad(w, h), [px, , pz] = at(0); lay3(k, G, 0xf4f4f2, [px, y0, pz], [0, ry, 0]); lay3(k, G.dark, 0x242424, [px, y0, pz], [0, ry, 0]);
+      for (const [id, s] of [['ft-valve-l', -1], ['ft-valve-r', 1]]) { const [x, , z] = at(s * w / 2); stand(k, id, x, y0 - 0.15, z, ry); } return; }
     const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];
     { const [x, y, z] = P(0.06); axis === 'x' ? k.box(w, h, 0.05, x, y, z, 0xf4f4f2) : k.box(0.05, h, w, x, y, z, 0xf4f4f2); }
     for (let i = 0; i < Math.round(w / 0.05); i++) { const s = -w / 2 + 0.025 + i * 0.05, [x, y, z] = P(0.088); axis === 'x' ? k.box(0.012, h - 0.04, 0.008, x + s, y, z, 0xe4e4e2) : k.box(0.008, h - 0.04, 0.012, x, y, z + s, 0xe4e4e2); }
@@ -311,6 +314,7 @@ export async function buildHouse(C) {
   // ======================================================== THE DINING ROOM: solid walls (white uPVC panelling outside, beige-peach in) with a strip of short HIGH windows on the left-hand side
   // just under the conservatory-style roof (three white panes a side), the hipped polycarbonate roof over it
   { const TOP = 2.3, WY0 = 1.74, WY1 = 2.22, x0 = W, x1 = XDK;
+    const frame3 = (axis, c, a0, a1, y0, y1, cells) => { const x = axis === 'x', m = (a0 + a1) / 2, my = (y0 + y1) / 2, F = upvc([(a0 - a1) / 2 - 0.035, (a1 - a0) / 2 + 0.035, y0 - my, y1 - my], cells.map(([p, q, u, v]) => x ? [p - m, q - m, u - my, v - my] : [m - q, m - p, u - my, v - my]), { T: 0.05 }); for (const [g, col] of [[F, WHITE], [F.seal, 0x1a1a1b]]) lay3(k, g, col, x ? [m, my, c] : [c, my, m], [0, x ? 0 : PI / 2, 0]); };      // (the plastic frames round their glass)
     const side = (axis, c, a0, a1, dir) => { const len = a1 - a0, m = (a0 + a1) / 2, B = (w, h, d, a, y, cl, o = 0, opts) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, opts) : k.box(d, h, w, c + o, y, a, cl, opts);
       B(len, WY0, 0.14, m, WY0 / 2, WHITE, 0, { collide: true }); B(len, TOP - WY1, 0.14, m, (TOP + WY1) / 2, WHITE);
       for (let i = 0; i < Math.round(len / 0.6); i++) B(0.008, WY0 - 0.2, 0.01, a0 + (i + 0.5) * len / Math.round(len / 0.6), WY0 / 2 + 0.05, 0xdcdcd8, -dir * 0.075);      // the panels' joints outside
@@ -318,13 +322,13 @@ export async function buildHouse(C) {
       B(len, 0.03, 0.2, m, WY0 + 0.015, WHITE, dir * 0.03);                                                                                                      // the window board
       for (let i = 0; i < 3; i++) { const a = a0 + len * (i + 0.5) / 3; Q.add(glassMat, len / 3 - 0.08, WY1 - WY0 - 0.06, axis === 'x' ? a : c, (WY0 + WY1) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2); }
       k.colliders.push(axis === 'x' ? { min: new THREE.Vector3(a0, WY0, c - 0.04), max: new THREE.Vector3(a1, WY1, c + 0.04) } : { min: new THREE.Vector3(c - 0.04, WY0, a0), max: new THREE.Vector3(c + 0.04, WY1, a1) });      // (the glass stops thrown things)
-      for (let i = 0; i <= 3; i++) B(0.07, WY1 - WY0, 0.1, a0 + len * i / 3, (WY0 + WY1) / 2, WHITE); B(len, 0.05, 0.1, m, WY0 + 0.025, WHITE); B(len, 0.05, 0.1, m, WY1 - 0.025, WHITE);
+      frame3(axis, c, a0, a1, WY0, WY1, Array.from({ length: 3 }, (_, i) => [a0 + len * i / 3 + 0.035, a0 + len * (i + 1) / 3 - 0.035, WY0 + 0.05, WY1 - 0.05]));
       const bi = c + dir * 0.135; k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: Math.min(c - dir * 0.08, bi), z1: Math.max(c - dir * 0.08, bi), y1: TOP, hard: true } : { x0: Math.min(c - dir * 0.08, bi), x1: Math.max(c - dir * 0.08, bi), z0: a0, z1: a1, y1: TOP, hard: true }); };      // (out to the window board's edge)
     // the garden side: the white uPVC conservatory glazing on its panelled dwarf wall, vertical blinds (as it always was); the left side: the high windows
     const sideGlass = (axis, c, a0, a1, dir) => { const DW = 0.62; { const len = a1 - a0, n = Math.max(2, Math.round(len / 0.72)), pw = len / n, B = (w, h, d, a, y, cl, o = 0) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, { collide: true }) : k.box(d, h, w, c + o, y, a, cl, { collide: true });
       B(len, DW, 0.12, (a0 + a1) / 2, DW / 2, WHITE); for (let i = 0; i < n; i++) B(pw - 0.08, DW - 0.12, 0.01, a0 + pw * (i + 0.5), DW / 2, 0xe8e8e4, dir * 0.065);
-      B(len + 0.06, 0.05, 0.2, (a0 + a1) / 2, DW + 0.025, WHITE); B(len, 0.12, 0.12, (a0 + a1) / 2, TOP - 0.06, WHITE); B(len, 0.06, 0.08, (a0 + a1) / 2, TOP - 0.55, WHITE);
-      for (let i = 0; i <= n; i++) B(0.07, TOP - DW, 0.1, a0 + pw * i, (TOP + DW) / 2, WHITE);
+      B(len + 0.06, 0.05, 0.2, (a0 + a1) / 2, DW + 0.025, WHITE); B(len, 0.12, 0.12, (a0 + a1) / 2, TOP - 0.06, WHITE);
+      frame3(axis, c, a0, a1, DW + 0.05, TOP - 0.12, Array.from({ length: n }, (_, i) => i).flatMap(i => [[a0 + pw * i + 0.035, a0 + pw * (i + 1) - 0.035, DW + 0.10, TOP - 0.58], [a0 + pw * i + 0.035, a0 + pw * (i + 1) - 0.035, TOP - 0.52, TOP - 0.17]]));
       for (let i = 0; i < n; i++) { const a = a0 + pw * (i + 0.5); Q.add(glassMat, pw - 0.07, TOP - DW - 0.12, axis === 'x' ? a : c, (TOP + DW) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2);
         slats(k, axis, c + dir * 0.115, a - pw / 2 + 0.02, a + pw / 2 - 0.02, TOP - 0.25 - (TOP - DW - 0.4), TOP - 0.252); }
       B(len, 0.045, 0.05, (a0 + a1) / 2, TOP - 0.23, WHITE, dir * 0.115);      // (the blinds' rail)

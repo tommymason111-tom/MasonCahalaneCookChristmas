@@ -4,6 +4,7 @@
 // A cupboard left open swings itself shut after a while (so nobody's left walking into an open door all evening).
 //   cabDoor(scene, o)   a side-hinged leaf (o: name, hinge [x, y, z], along [ax, az] (hinge -> the far edge), out [ox, oz]
 //                       (the way it opens), w, h, t, col, panel, knob)
+//                       (drop: how far it drops down, in radians, hinged along its bottom edge instead: an oven's door)
 //   SlideDrawer         a drawer: its front at `at` (the middle of the front's face), sliding out along `out` (look: 'bare': no front, only the box: a remade front goes on)
 //   LidHinge            a lid hinged along its back edge (the toolbox)
 import * as THREE from 'three';
@@ -12,10 +13,11 @@ import { SwingDoor } from './sandybay_garden.js';
 import { part, merge, vcLambert } from '../geo.js';
 import { has as hasThing, size as sizeOf, parts as thingParts } from '../things.js';
 import { has, stand } from './stand.js';
-import { panel as moulded } from './frame.js';
 import { cabFront } from './tewkes_looks.js';
+import { of } from '../finish.js';
+import { cottageFront, drawerFront, shadeIn, roomDoor, hangKnobs } from './fittings.js';
 
-const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3();
+const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3(), _q = new THREE.Quaternion();
 const AUTO = 25;      // (seconds an untouched cupboard stays open)
 // while a door or drawer is open or moving it's never culled (its bounds were worked out shut, inside the scaled level)
 const cull = (g, moving) => { if (g.userData.cullOff === moving) return; g.userData.cullOff = moving; g.traverse(o => { if (o.isMesh) o.frustumCulled = !moving; }); };
@@ -30,19 +32,44 @@ export class CabDoor extends SwingDoor {
   }
 }
 
+// an oven's door: hinged along its bottom edge, it drops down toward you till it's flat (`t`: 0 shut, 1 right down)
+export class DropDoor extends SwingDoor {
+  constructor(scene, o) { super(scene, o); this.drops = true; this.t = 0; this.target = 0; this.openT = 0; this.fall = o.fall ?? 1.54; this.fz = o.fz ?? 1;
+    this.th = o.t ?? 0.03; this.q0 = this.group.quaternion.clone(); this.q1 = this.q0.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), this.fz * this.fall)); }
+  toggle() { this.target = this.target > 0.5 ? 0 : 1; this.openT = 0; return this; }
+  open() { this.target = 1; } close() { this.target = 0; }
+  get isOpen() { return this.t > 0.1; }
+  turn() { this.group.quaternion.slerpQuaternions(this.q0, this.q1, this.t); }
+  rayHit(ray) {
+    this.group.updateMatrixWorld(true); _r.copy(ray).applyMatrix4(_m.copy(this.group.matrixWorld).invert());
+    _b.min.set(0, 0, -this.th / 2 - 0.02); _b.max.set(this.w, this.h, this.th / 2 + 0.02);
+    const p = _r.intersectBox(_b, _v); return p ? p.applyMatrix4(this.group.matrixWorld).distanceTo(ray.origin) : Infinity;
+  }
+  update(dt) {
+    if (!this.drag) { const d = this.target - this.t; if (Math.abs(d) > 1e-4) { this.t += d * Math.min(1, dt * 5); this.turn(); } }
+    if (this.isOpen && !this.drag) { if ((this.openT += dt) > AUTO) { this.close(); this.openT = 0; } } else this.openT = 0;
+    cull(this.group, !!this.drag || this.t > 0.005 || this.target > 0.005);
+  }
+  // (pulled down by hand: as far as the hand's gone out from the hinge)
+  follow(p) { _v.set(p.x, p.y, p.z).sub(this.group.position).applyQuaternion(_q.copy(this.q0).invert()); this.t = this.target = Math.max(0, Math.min(1, Math.atan2(_v.z * this.fz, _v.y) / this.fall)); this.turn(); }
+}
+
 // a turned knob, stood off the face at `at`: its little back plate, a waisted neck, a rounded mushroom top (one shape, as many triangles as a ball on a stick)
 const soft = (a, b) => new THREE.Color(a).lerp(new THREE.Color(b), 0.5);      // (a panel's own colour, half way to its frame's: the bevel round it does the rest)
 const KNOB = [[0.0155, 0], [0.0155, 0.0022], [0.0140, 0.0036], [0.0088, 0.0062], [0.0080, 0.0130], [0.0092, 0.0200], [0.0160, 0.0265], [0.0188, 0.0320], [0.0184, 0.0385], [0.0130, 0.0445], [0.0001, 0.0470]].map(p => new THREE.Vector2(...p));
 function turnedKnob(add, col, at, fz) { add(new THREE.LatheGeometry(KNOB, 12), col, at, [fz * Math.PI / 2, 0, 0]); }
 
-export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t = 0.02, col = 0xeee6cc, panel = 0xe2d9bc, knob = 0x1a1a1a, glass = null, look = 'shaker', open = 1.7, build = null, handleAt = null }) {
+export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t = 0.02, col = 0xeee6cc, panel = 0xe2d9bc, knob = 0x1a1a1a, glass = null, look = 'shaker', open = 1.7, build = null, handleAt = null, drop = 0 }) {
   const closed = Math.atan2(-along[1], along[0]);
   // which way round it swings: the far edge heads toward `out`
   const s = (-Math.sin(closed) * out[0] - Math.cos(closed) * out[1]) > 0 ? 1 : -1;
   // the leaf's own +z must face out when shut (its knob side): with a hinge on the right the leaf is flipped, so the knob goes on -z
-  const fz = (Math.sin(closed) * out[0] + Math.cos(closed) * out[1]) >= 0 ? 1 : -1;
-  const door = new CabDoor(scene, { name, hinge, w, h, t, closed, open: closed + s * open, handle: handleAt ? [handleAt[0], handleAt[1], fz * handleAt[2]] : [w - 0.05, h / 2, fz * 0.04], glass,
+  const fz = (Math.sin(closed) * out[0] + Math.cos(closed) * out[1]) >= 0 ? 1 : -1; let SHADE = null, KNOBS = null;
+  const door = new (drop ? DropDoor : CabDoor)(scene, { name, hinge, w, h, t, closed, fz, fall: drop, open: closed + s * open, handle: handleAt ? [handleAt[0], handleAt[1], fz * handleAt[2]] : [w - 0.05, h / 2, fz * 0.04], glass,
     build: (add) => { if (build) return build(add, fz);
+      // (the kitchen's: an arched panel of boards, a birdcage knob on the frame, low on a cupboard up on the wall; its hinges on the inside, seen when it's open)
+      if (look === 'cottage') { const f = cottageFront(w - 0.004, h, t, { n: h < 0.35 ? 0 : Math.max(2, Math.round((w - 0.11) / 0.062)), insY: Math.min(0.055, h * 0.2) }), q = [0, fz > 0 ? 0 : Math.PI, 0]; SHADE = f.shade; of('paint', () => add(f.geo, col, [w / 2, h / 2, 0], q));
+        KNOBS = [[[w - 0.0295, h > 0.5 ? (hinge[1] > 1.2 ? 0.085 : h - 0.085) : h / 2, fz * t / 2], fz > 0 ? 0 : Math.PI]]; of('metal', () => { for (const y of [0.09, h - 0.09]) { if (h < 0.35 && y > h / 2) continue; add(new THREE.CylinderGeometry(0.0175, 0.0175, 0.003, 12), 0x9a9ea2, [0.024, y, -fz * (t / 2 + 0.001)], [Math.PI / 2, 0, 0]); add(new THREE.BoxGeometry(0.046, 0.013, 0.011), 0x9a9ea2, [0.024, y, -fz * (t / 2 + 0.0055)]); } }); return; }
       if (look === 'shaker' && w > 0.16 && h > 0.16) cabFront(add, w - 0.004, h, t, [w / 2, h / 2, 0], fz, col, soft(panel, col), { n: Math.max(1, Math.round((w - 0.14) / 0.06)) });
       else add(new THREE.BoxGeometry(w - 0.004, h, t), col, [w / 2, h / 2, 0]);
       if (look === 'panel') { for (const yy of [0.25, 0.75]) add(new THREE.BoxGeometry(w - 0.1, h * 0.4, 0.006), panel, [w / 2, h * yy, fz * (t / 2 + 0.002)]); }
@@ -50,7 +77,7 @@ export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t
       turnedKnob(add, knob, [w - 0.05, ky, fz * t / 2], fz);
       add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.15, 0]); add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.85, 0]);      // the hinges
     } });
-  door.fz = fz; return door;
+  if (SHADE) shadeIn(door.group.children[0], SHADE); if (KNOBS) hangKnobs(door.group, knob, KNOBS); door.fz = fz; return door;
 }
 
 // a drawer: built in its own frame (x across, y up, z out: the front's face at z = 0, the box behind it to z = -d)
@@ -59,9 +86,11 @@ export class SlideDrawer {
     this.name = name; this.w = w; this.h = h; this.d = d; this.travel = travel ?? d * 0.75; this.drag = null; this.t = 0; this.target = 0; this.openT = 0;
     this.x0 = at[0]; this.y0 = at[1]; this.z0 = at[2]; this.ox = out[0]; this.oz = out[1];
     const parts = [], add = (g, c, p, r = [0, 0, 0]) => parts.push(part(g, c, p, r));
-    if (look === 'shaker') cabFront(add, w - 0.006, h - 0.006, 0.02, [0, 0, -0.01], 1, col, soft(panel, col), { ins: 0.045, insY: Math.min(0.035, h * 0.2) });
+    const cot = look.startsWith('cottage') ? (look === 'cottage-arch' ? cottageFront(w - 0.006, h - 0.006, 0.02, { n: Math.max(2, Math.round((w - 0.11) / 0.062)), insY: Math.min(0.055, h * 0.17) }) : drawerFront(w - 0.006, h - 0.006, 0.02)) : null;      // (the kitchen's: plain fronts with a line down each end, and boards under an arch on the bottom one)
+    if (cot) { of('paint', () => add(cot.geo, col, [0, 0, -0.01])); }
+    else if (look === 'shaker') cabFront(add, w - 0.006, h - 0.006, 0.02, [0, 0, -0.01], 1, col, soft(panel, col), { ins: 0.045, insY: Math.min(0.035, h * 0.2) });
     else if (look !== 'bare') add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
-    if (look !== 'bare') turnedKnob(add, knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0], 1);
+    if (look !== 'bare' && !cot) turnedKnob(add, knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0], 1);
     // the box: a floor, two sides, a back (the top's open), pale inside
     const bh = Math.max(0.06, h - 0.05), by = -h / 2 + 0.02 + bh / 2, IN = 0xf4ecd8;
     add(new THREE.BoxGeometry(w - 0.05, 0.012, d - 0.03), IN, [0, -h / 2 + 0.026, -0.02 - (d - 0.03) / 2]);
@@ -69,7 +98,7 @@ export class SlideDrawer {
     add(new THREE.BoxGeometry(w - 0.05, bh, 0.012), IN, [0, by, -d + 0.016]);
     if (contents) contents(add, { w: w - 0.07, d: d - 0.06, y: -h / 2 + 0.032, zc: -0.02 - (d - 0.03) / 2, h: bh });
     this.group = new THREE.Group(); this.group.position.set(...at); this.group.rotation.y = Math.atan2(out[0], out[1]); scene.add(this.group);
-    const mesh = new THREE.Mesh(merge(parts), vcLambert); mesh.castShadow = true; this.group.add(mesh);
+    const mesh = new THREE.Mesh(merge(parts), vcLambert); mesh.castShadow = true; this.group.add(mesh); if (cot) { shadeIn(mesh, cot.shade); hangKnobs(this.group, knob, [[[0, look === 'cottage' ? 0 : h / 2 - h * 0.09, 0], 0, true]]); }
     this.handleL = new THREE.Vector3(0, h > 0.3 ? h / 2 - 0.08 : 0, 0.04);
   }
   get isOpen() { return this.t > 0.1; }
@@ -214,13 +243,14 @@ export class HouseDoor extends SwingDoor {
   }
 }
 // hinge (hx, hz); the leaf open along (ox, oz) as it stands now, shut along (sx, sz); w wide, h tall; white moulded panels, chrome levers
-const white = new THREE.Color();
 export function houseDoor(scene, { name = 'a door', hinge, open: [ox, oz], shut: [sx, sz], w, h = 1.98, col = 0xf8f8f6, panel = 0xeeeeea, lever = 0xc8ccd0 }) {
   const oa = Math.atan2(-oz, ox); let ca = Math.atan2(-sz, sx); while (ca - oa > Math.PI) ca -= Math.PI * 2; while (oa - ca > Math.PI) ca += Math.PI * 2;
-  const MADE = hasThing('tl-lever'), D = new HouseDoor(scene, { name, hinge, w, h, t: 0.04, closed: ca, open: oa, start: oa, centre: [hinge[0] + sx * w / 2, hinge[2] + sz * w / 2], handle: [w - 0.07, 1.0, 0.05],
-    build: (add) => { add(new THREE.BoxGeometry(w, h, 0.038), col, [w / 2, h / 2, 0]);
-      for (const s of [-1, 1]) { for (const [py, ph] of [[h * 0.72, h * 0.4], [h * 0.26, h * 0.38]]) for (const [g, light] of moulded(w - 0.16, ph, py > h / 2 ? 0.075 : 0)) { if (s < 0) g.rotateY(Math.PI); add(g, white.set(panel).multiplyScalar(light), [w / 2, py, s * 0.019]); }
-        if (MADE) continue; add(new THREE.BoxGeometry(0.04, 0.16, 0.012), lever, [w - 0.07, 1.0, s * 0.025]); add(new THREE.BoxGeometry(0.12, 0.018, 0.02), lever, [w - 0.12, 1.04, s * 0.045]); } } });
+  const MADE = hasThing('tl-lever'), MADEOF = roomDoor(w, h, 0.038), D = new HouseDoor(scene, { name, hinge, w, h, t: 0.04, closed: ca, open: oa, start: oa, centre: [hinge[0] + sx * w / 2, hinge[2] + sz * w / 2], handle: [w - 0.07, 1.0, 0.05],
+    build: (add) => { add(MADEOF.geo.clone(), col, [w / 2, h / 2, 0]);
+      of('metal', () => { for (const y of [0.18, h / 2, h - 0.18]) { const g = new THREE.CylinderGeometry(0.0062, 0.0062, 0.1, 10); add(g, lever, [-0.0035, y, 0]); add(new THREE.BoxGeometry(0.0016, 0.1, 0.030), lever, [-0.0004, y, 0]); for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.0062, 8, 4), lever, [-0.0035, y + s * 0.0505, 0]); }      // (three hinges down its back edge, the latch in its front one)
+        add(new THREE.BoxGeometry(0.0012, 0.058, 0.0225), lever, [w, 1.0, 0]); add(new THREE.BoxGeometry(0.010, 0.0165, 0.0105), lever, [w + 0.0035, 1.0, 0]); });
+      if (!MADE) for (const s of [-1, 1]) { add(new THREE.BoxGeometry(0.04, 0.16, 0.012), lever, [w - 0.07, 1.0, s * 0.025]); add(new THREE.BoxGeometry(0.12, 0.018, 0.02), lever, [w - 0.12, 1.04, s * 0.045]); } } });
+  shadeIn(D.group.children[0], MADEOF.shade);
   if (MADE) for (const [g, m] of thingParts('tl-lever')) { const o = new THREE.Mesh(g, m); o.position.set(w - 0.07, 1.0, 0); o.scale.set(1 / 1.1, 1, 1 / 1.1); D.group.add(o); }      // (its handles, both sides)
   return D;
 }

@@ -34,7 +34,9 @@ import * as PT from '../portraits.js';
 import { CEIL, IT, WT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN } from './tewkes_plan.js';
 import { CREAM, WHITE, CHROME } from './tewkes_house.js';
 import { mirror } from './tewkes_mirrors.js';
-import { mark, KIND } from '../finish.js';
+import { mark, KIND, of } from '../finish.js';
+import { lay, PELMET, CORNICE } from './tewkes_looks.js';
+import { cottageFront, shadeIn, hangKnobs, oneSheet, leanGlass, telly, soundbar, lay3, flames } from './fittings.js';
 
 const glassOf = (...a) => mirror(...a) || new THREE.MeshLambertMaterial({ map: TX.mirrorTex() });      // (a mirror's glass)
 
@@ -89,12 +91,13 @@ export async function buildRooms(C, H) {
   // ======================================================== THE LIVING ROOM
   const fW = iL(LW, IT, 1), nZ = iL(ZS, IT, 1), sZ = iL(ZLF, WT, -1), eX = iL(XB, IT, -1);
   // ---- the TV on the wall over the sideboard, the soundbar, the set-top box
+  const tv3 = (w, h, zs, at, ry) => of('gloss', () => lay3(k, telly(w, h, zs), 0x121214, at, [0, ry, 0])), bar3 = (w, h, d, at, ry) => { const B = soundbar(w, h, d); of('cloth', () => lay3(k, B.cloth, 0x3a3b40, at, [0, ry, 0])); of('gloss', () => lay3(k, B.hard, 0x161618, at, [0, ry, 0])); };
   const TVX = -3.5, TVW = 1.22, TVH = 0.69, TVY = 1.58;
-  k.box(TVW + 0.03, TVH + 0.03, 0.05, TVX, TVY, nZ + 0.035, 0x121214); k.box(0.3, 0.2, 0.03, TVX, TVY, nZ + 0.012, 0x222222);
+  tv3(TVW, TVH, 0.062, [TVX, TVY, nZ], 0);
   const scr = { x: TVX, y: TVY, z: nZ + 0.062 };
   await step();
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(TVW, TVH), mirror('lounge', [scr.x, scr.y, scr.z], 0, TVW, TVH, 0.055)); m.position.set(scr.x, scr.y, scr.z); await step(); C.scene.add(m); m.userData.tv = { w: TVW, h: TVH }; }
-  k.box(0.9, 0.07, 0.08, TVX, 1.12, nZ + 0.045, 0x1a1a1c); for (let i = 0; i < 30; i++) k.box(0.02, 0.05, 0.004, TVX - 0.42 + i * 0.029, 1.12, nZ + 0.087, 0x2a2a2c);
+  bar3(0.9, 0.07, 0.085, [TVX, 1.12, nZ], 0);
   k.cyl(0.004, 0.004, 0.45, TVX - 0.1, 0.98, nZ + 0.02, 0x111111, 4);                     // the cable down the wall
   // the mahogany sideboard: two cupboards, three drawers between, brass drop handles, a rope-edge top
   { const x0 = TVX - 0.72, x1 = TVX + 0.72, d = 0.46, Hs = 0.78, z0 = nZ, z1 = nZ + d;
@@ -148,7 +151,8 @@ export async function buildRooms(C, H) {
   { const FR = has('fire-tewkes') ? sizeOf('fire-tewkes') : null; if (FR) stand(k, 'fire-tewkes', BX + 0.06, 0.64, FZ, PI / 2, { k: [0.98 / FR[0], 0.56 / FR[1], 1] });
     else { k.box(0.1, 0.56, 0.98, BX + 0.05, 0.92, FZ, 0x0e0e10); k.box(0.012, 0.42, 0.78, BX + 0.104, 0.92, FZ, 0x050506); }
     if (!FR) for (let i = 0; i < 26; i++) { k.parts.push(part(sph(0.025, 6, 4), [0x1a1a1c, 0x2a2a2c, 0x111112][i % 3], [BX + 0.07, 0.74 + (i % 2) * 0.018, FZ - 0.34 + (i * 0.027) % 0.68], [0, i, 0], [1.4, 0.7, 1.1])); await step(); }
-    k.label('electric fire', 0.72, 0.22, [BX + 0.116, 0.85, FZ], [0, PI / 2, 0], { tex: TX.fireTex(), glow: true }); await step(); k.light(BX + 0.5, 0.9, FZ, 0xff7a30, 1.0, 2.6, 0.25); k.halo(BX + 0.2, 0.86, FZ, 0.7, 0xff8030);
+    if (FR) { const FL = flames(0.74, 0.30); FL.mesh.position.set(BX + 0.052, 0.752, FZ); FL.mesh.rotation.y = PI / 2; C.scene.add(FL.mesh); out.flames = FL; }      // (its flames, standing up out of the pebbles)
+    else k.label('electric fire', 0.72, 0.22, [BX + 0.116, 0.85, FZ], [0, PI / 2, 0], { tex: TX.fireTex(), glow: true }); await step(); k.light(BX + 0.5, 0.9, FZ, 0xff7a30, 1.0, 2.6, 0.25); k.halo(BX + 0.2, 0.86, FZ, 0.7, 0xff8030);
     // the collage: a clear acrylic sheet on chrome stand-off bolts, family photos behind it
     const cy = 1.78, cw = 1.0, ch = 0.74; Q.add(C.mats.glassMat, cw, ch, BX + 0.035, cy, FZ, PI / 2); for (const [dy, dz] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) { const g = new THREE.CylinderGeometry(0.014, 0.014, 0.035, 8); g.rotateZ(PI / 2); k.parts.push(part(g, CHROME, [BX + 0.018, cy + dy * (ch / 2 - 0.03), FZ + dz * (cw / 2 - 0.03)])); } await step();
     const PH = [[['karen', 'lisa'], 'beach', 'Karen & Lisa'], [['joan'], 'studio', 'Nan'], [['tommy', 'charli'], 'xmas', 'Tommy & Charli'], [['sophie'], 'studio', 'Sophie'], [['jimmy'], 'studio', 'Jimmy'], [['paul', 'karen'], 'beach', 'Karen & Paul'], [['lisa', 'michael'], 'xmas', 'Lisa & Michael'], [['joan', 'karen', 'lisa'], 'studio', 'Nan & the girls'], [['tommy', 'charli', 'sophie', 'jimmy'], 'xmas', 'The grandkids']];
@@ -246,13 +250,15 @@ export async function buildRooms(C, H) {
     out.doors = out.doors || [];
     for (let i = 0; i < n; i++) { const a = a0 + dw * (i + 0.5);
       if (drawers) { for (let j = 0; j < drawers; j++) { const hh = (y1 - y0) / drawers, y = y0 + hh * (j + 0.5), at = axis === 'x' ? [a, y, f + dir * 0.02] : [f + dir * 0.02, y, a];
-          out.doors.push(new SlideDrawer(C.scene, { name: 'a drawer', at, out: o, w: dw, h: hh, d: Math.min(depth, 0.5), col: CREAMU, panel: 0xe4dcc2, contents: has(full[j] || 'none') ? null : DRAWER_FILL[Math.min(3, j)] })); if (has(full[j] || 'none')) inDrawer(out.doors[out.doors.length - 1], full[j]); } continue; }
+          out.doors.push(new SlideDrawer(C.scene, { name: 'a drawer', at, out: o, w: dw, h: hh, d: Math.min(depth, 0.5), col: CREAMU, look: j ? 'cottage' : 'cottage-arch', contents: has(full[j] || 'none') ? null : DRAWER_FILL[Math.min(3, j)] })); if (has(full[j] || 'none')) inDrawer(out.doors[out.doors.length - 1], full[j]); } continue; }
       const left = i % 2 === 0, edge = left ? a - dw / 2 + 0.002 : a + dw / 2 - 0.002, along = axis === 'x' ? [left ? 1 : -1, 0] : [0, left ? 1 : -1];
-      out.doors.push(cabDoor(C.scene, { name, hinge: axis === 'x' ? [edge, y0 + 0.004, f + dir * 0.012] : [f + dir * 0.012, y0 + 0.004, edge], along, out: o, w: dw - 0.006, h: y1 - y0 - 0.008, col: CREAMU, panel: 0xe4dcc2 })); } };
+      out.doors.push(cabDoor(C.scene, { name, hinge: axis === 'x' ? [edge, y0 + 0.004, f + dir * 0.012] : [f + dir * 0.012, y0 + 0.004, edge], along, out: o, w: dw - 0.006, h: y1 - y0 - 0.008, col: CREAMU, look: 'cottage' })); } };
   await step();
   // a slab in a run's own terms: a along the run, d out from the wall (0 = the wall)
   const slab = (axis, f, dir, a0, a1, d0, d1, h, y, col = 0xf2ead4) => { const za = f + dir * d0, zb = f + dir * d1; axis === 'x' ? R(a0, Math.min(za, zb), a1, Math.max(za, zb), h, y, col) : R(Math.min(za, zb), a0, Math.max(za, zb), a1, h, y, col); };
   let fillN = 0;
+  // (a door that opens, wearing its remade self: x, the middle of it from its hinge)
+  const remade = (d, id, x) => { if (!has(id)) return; for (const c of [...d.group.children]) { d.group.remove(c); c.geometry.dispose(); } wearThing(d.group, id, [x, 0, 0], { ry: d.fz < 0 ? PI : 0 }); };
   // a base run: a hollow carcass (back, floor, ends, a shelf), plinth, the fronts, the black worktop (0.92)
   const LOWS = ['tk-pans', 'tk-roasters', 'tk-mixing', 'tk-casserole', 'tk-frypans'], UPS = ['tk-cereal', 'tk-baking', 'tk-packets', 'tk-tins', 'tk-sauces'], WALL = ['tk-mugs', 'tk-plates', 'tk-glasses', 'tk-teaset', 'tk-bowls'], TOPS = ['tk-brews', 'tk-sauces', 'tk-canisters', 'tk-packets', 'tk-tins', 'tk-baking'];
   // (what: what's on its bottom, what's on its shelf (tewkes_larder.js); full: what's in its drawers, from the bottom one up; hole: a sink's let into its worktop)
@@ -266,7 +272,7 @@ export async function buildRooms(C, H) {
     for (const [s0, s1] of segs) if (s1 - s0 > 0.1) { front(axis, f + dir * dep, dir, s0, s1, 0.12, 0.88);
       fill(k, axis, s0 + 0.02, s1 - 0.02, 0.138, f + dir * 0.03, f + dir * (dep - 0.02), what[0], 'pans'); if (hole) continue;      // (under the sink: no shelf, the pipes are there)
       slab(axis, f, dir, s0 + 0.02, s1 - 0.02, 0.02, dep - 0.06, 0.016, 0.5); fill(k, axis, s0 + 0.02, s1 - 0.02, 0.508, f + dir * 0.03, f + dir * (dep - 0.06), what[1], ++fillN % 2 ? 'crockery' : 'food', { front: 0.03 }); }
-    if (hole) worktopHole(k, GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, hole.x, hole.z, hole.rx, hole.rz, hole.base); else if (!skipTop) axis === 'x' ? tb(GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true }) : tb(GRAN, dep + 0.03, 0.04, len + 0.02, f + dir * (dep + 0.03) / 2, 0.9, m, 0.6, { collide: true }); };
+    if (hole) worktopHole(k, GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, hole.x, hole.z, hole.rx, hole.rz, hole.base); else if (!skipTop) axis === 'x' ? tb(GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true, nose: true }) : tb(GRAN, dep + 0.03, 0.04, len + 0.02, f + dir * (dep + 0.03) / 2, 0.9, m, 0.6, { collide: true, nose: true }); };
   await step();
   const wallUnit = (axis, f, dir, a0, a1, y0 = 1.45, y1 = 2.2, dep = 0.32, what = [WALL, TOPS]) => { const ym = (y0 + y1) / 2;
     { const fa = Math.min(f, f + dir * (dep + 0.03)), fb = Math.max(f, f + dir * (dep + 0.03)); C.late.push(axis === 'x' ? { x0: a0, x1: a1, z0: fa, z1: fb, y0: y0 - 0.06, y1, hard: true, hung: true } : { x0: fa, x1: fb, z0: a0, z1: a1, y0: y0 - 0.06, y1, hard: true, hung: true }); }      // (your head stops at the cupboard doors: it's over the worktop, so nobody's feet notice)
@@ -274,55 +280,58 @@ export async function buildRooms(C, H) {
     fill(k, axis, a0 + 0.02, a1 - 0.02, y0 + 0.001, f + dir * 0.015, f + dir * (dep - 0.012), what[0], 'crockery', { front: 0.015 }); fill(k, axis, a0 + 0.02, a1 - 0.02, ym + 0.0085, f + dir * 0.015, f + dir * (dep - 0.03), what[1], ++fillN % 2 ? 'food' : 'tins', { front: 0.012 });
     front(axis, f + dir * dep, dir, a0, a1, y0, y1); axis === 'x' ? k.box(a1 - a0 + 0.04, 0.05, dep + 0.04, (a0 + a1) / 2, y1 + 0.025, f + dir * dep / 2, CREAMU) : k.box(dep + 0.04, 0.05, a1 - a0 + 0.04, f + dir * dep / 2, y1 + 0.025, (a0 + a1) / 2, CREAMU);
     axis === 'x' ? k.box(a1 - a0, 0.02, dep, (a0 + a1) / 2, y0 - 0.01, f + dir * dep / 2, 0xfff4d8) : k.box(dep, 0.02, a1 - a0, f + dir * dep / 2, y0 - 0.01, (a0 + a1) / 2, 0xfff4d8);
-    axis === 'x' ? k.box(a1 - a0 + 0.04, 0.05, 0.025, (a0 + a1) / 2, y0 - 0.02, f + dir * (dep + 0.02), CREAMU) : k.box(0.025, 0.05, a1 - a0 + 0.04, f + dir * (dep + 0.02), y0 - 0.02, (a0 + a1) / 2, CREAMU);              // the pelmet
-    axis === 'x' ? k.box(a1 - a0 + 0.06, 0.035, 0.03, (a0 + a1) / 2, y1 + 0.065, f + dir * (dep + 0.03), 0xe6dec4) : k.box(0.03, 0.035, a1 - a0 + 0.06, f + dir * (dep + 0.03), y1 + 0.065, (a0 + a1) / 2, 0xe6dec4); };   // the cornice
+    const at = (y, o) => axis === 'x' ? [(a0 + a1) / 2, y, f + dir * (dep + o)] : [f + dir * (dep + o), y, (a0 + a1) / 2], A = axis === 'x' ? [1, 0, 0] : [0, 0, 1], N = axis === 'x' ? [0, 0, dir] : [dir, 0, 0];
+    lay(k, PELMET, a1 - a0 + 0.04, 0, 0, at(y0 + 0.005, 0.0075), A, [0, 1, 0], N, CREAMU); lay(k, CORNICE, a1 - a0 + 0.06, 0, 0, at(y1 + 0.0475, 0.015), A, [0, 1, 0], N, 0xe6dec4); };              // the pelmet, the cornice
   await step();
   // the west run in the recess: the black oven tower, the tall fridge-freezer housing, a drawer stack and a cupboard
   const fR = XF - 0.04;
   { const z0 = iL(ZS, IT, -1), TW = 0.6, zT = z0 - 0.62, tallN = zT - TW;                // (from the living-room end: the fridge, then the oven tower)
     // the tall cream housing: a cupboard at the bottom, the built-in black oven, the black microwave over it, a cupboard on top
     // the tall cream housing, hollow: a cupboard at the bottom, the oven (its door opens: the turkey's in), the microwave (a pudding on the
-    // turntable), a cupboard on top. The oven and the microwave are hinged on the left
+    // turntable), a cupboard on top. The oven's door drops down, the microwave's is hinged on the left
     { const z0t = zT - TW, z1t = zT, DK = 0x1a1a1c;
       R(kW, z0t, fR, z0t + 0.018, 2.22, 1.11, CREAMU); R(kW, z1t - 0.018, fR, z1t, 2.22, 1.11, CREAMU); R(kW, z0t, kW + 0.018, z1t, 2.22, 1.11, CREAMU);
       for (const [y, h] of [[0.11, 0.02], [0.81, 0.04], [1.40, 0.1], [1.885, 0.03], [2.21, 0.02]]) y === 1.40 ? R(kW + 0.004, z0t + 0.003, fR, z1t - 0.003, h, y, 0x101012) : R(kW, z0t, fR, z1t, h, y, CREAMU);      // (the black one between the ovens stops just inside the housing's sides, or it showed through them)
       k.blockers.push({ x0: kW, x1: fR + 0.04, z0: z0t, z1: z1t, y1: 2.22, hard: true }); k.colliders.push({ min: new THREE.Vector3(kW, 0, z0t), max: new THREE.Vector3(fR, 2.22, z1t) });
       k.box(0.62, 0.05, TW + 0.04, (kW + fR) / 2 + 0.01, 2.245, zT - TW / 2, 0xe6dec4);
       // inside the oven: black enamel, two racks, the roasting tin and the turkey; inside the microwave: the glass turntable, a pudding
-      R(kW + 0.018, z0t + 0.018, kW + 0.03, z1t - 0.018, 0.52, 1.09, DK); for (const z of [z0t + 0.018, z1t - 0.03]) R(kW + 0.03, z, fR - 0.03, z + 0.012, 0.52, 1.09, DK); R(kW + 0.03, z0t + 0.03, fR - 0.03, z1t - 0.03, 0.01, 0.835, DK); R(kW + 0.03, z0t + 0.03, fR - 0.03, z1t - 0.03, 0.01, 1.345, DK);
+      instead(k, 'ft-oven-in', [fR, 0, zT - TW / 2, PI / 2], () => { R(kW + 0.018, z0t + 0.018, kW + 0.03, z1t - 0.018, 0.52, 1.09, DK); for (const z of [z0t + 0.018, z1t - 0.03]) R(kW + 0.03, z, fR - 0.03, z + 0.012, 0.52, 1.09, DK); R(kW + 0.03, z0t + 0.03, fR - 0.03, z1t - 0.03, 0.01, 0.835, DK); R(kW + 0.03, z0t + 0.03, fR - 0.03, z1t - 0.03, 0.01, 1.345, DK);
+        for (const z of [z0t + 0.018, z1t - 0.03]) R(kW + 0.03, z, fR - 0.03, z + 0.012, 0.4, 1.66, 0xb8bcc0); R(kW + 0.018, z0t + 0.018, kW + 0.03, z1t - 0.018, 0.4, 1.66, 0xb8bcc0); R(kW + 0.03, z0t + 0.03, fR - 0.03, z1t - 0.03, 0.01, 1.455, 0xc8ccd0); });
       const ox = (kW + fR) / 2, oz2 = zT - TW / 2; instead(k, ['tk-ovenrack', 'tk-ovenrack'], [0.95, 1.16].map(y => [ox - 0.005, y - 0.004, oz2, PI / 2, { k: [1, 1, 0.98] }]), () => { for (const y of [0.95, 1.16]) { R(kW + 0.04, z0t + 0.04, fR - 0.05, z1t - 0.04, 0.006, y, 0x8a8e92); for (let i = 0; i < 9; i++) R(kW + 0.04, z0t + 0.06 + i * 0.055, fR - 0.05, z0t + 0.066 + i * 0.055, 0.008, y + 0.004, 0xa8acb0); } });
       { const tx = (kW + fR) / 2 + 0.02, tz = zT - TW / 2; instead(k, 'tk-ovenin', [tx, 0.956, tz, PI / 2], () => { k.box(0.36, 0.06, 0.28, tx, 0.985, tz, 0x6a6e72); k.box(0.32, 0.004, 0.24, tx, 1.016, tz, 0x3a2a1a);
         const g = new THREE.SphereGeometry(0.11, 14, 10); g.scale(1.2, 0.8, 1); k.parts.push(part(g, 0xb8702a, [tx, 1.075, tz])); for (const s2 of [-1, 1]) { const d = new THREE.CylinderGeometry(0.025, 0.04, 0.12, 8); d.rotateZ(PI / 2 - 0.4); d.rotateY(s2 * 0.5); k.parts.push(part(d, 0xa8642a, [tx + 0.12, 1.06, tz + s2 * 0.05])); k.parts.push(part(sph(0.015, 6, 4), 0xf4f0e6, [tx + 0.18, 1.085, tz + s2 * 0.08])); }
         for (let i = 0; i < 6; i++) k.parts.push(part(sph(0.03, 8, 6), 0xd8a050, [tx - 0.13 + (i % 3) * 0.13, 1.03, tz + (i < 3 ? -0.1 : 0.1)])); }); }      // (roast potatoes round it)
       k.lamp(kW + 0.06, 1.3, zT - TW / 2, 0xff9a4a, 0.03, false); k.light(fR - 0.1, 1.1, zT - TW / 2, 0xffa860, 0.4, 0.9);
-      for (const z of [z0t + 0.018, z1t - 0.03]) R(kW + 0.03, z, fR - 0.03, z + 0.012, 0.4, 1.66, 0xb8bcc0); R(kW + 0.018, z0t + 0.018, kW + 0.03, z1t - 0.018, 0.4, 1.66, 0xb8bcc0); R(kW + 0.03, z0t + 0.03, fR - 0.03, z1t - 0.03, 0.01, 1.455, 0xc8ccd0);
       instead(k, 'tk-micropud', [ox, 1.461, oz2 - 0.06, PI / 2], () => { k.cyl(0.13, 0.13, 0.008, (kW + fR) / 2, 1.465, zT - TW / 2 - 0.06, 0xd8e8ee, 20); k.cyl(0.07, 0.05, 0.05, (kW + fR) / 2, 1.495, zT - TW / 2 - 0.06, 0xf4f0e6, 14); k.parts.push(part(sph(0.055, 10, 8), 0x3a1a0a, [(kW + fR) / 2, 1.53, zT - TW / 2 - 0.06], [0, 0, 0], [1, 0.8, 1])); });
       fill(k, 'z', z0t + 0.02, z1t - 0.02, 0.121, kW + 0.03, fR - 0.05, ['tk-roasters'], 'pans'); fill(k, 'z', z0t + 0.02, z1t - 0.02, 1.9, kW + 0.03, fR - 0.03, ['tk-canisters'], 'tins'); }
     const FX = fR + 0.005, oz = zT - TW / 2; front('z', fR, 1, zT - TW + 0.01, zT - 0.01, 0.1, 0.8); await step(); front('z', fR, 1, zT - TW + 0.01, zT - 0.01, 1.9, 2.2); await step();
-    { const z0t = zT - TW, ow = 0.58, oh = 0.53, oven = cabDoor(C.scene, { name: 'the oven', hinge: [fR + 0.017, 0.83, z0t + 0.01], along: [0, 1], out: [1, 0], w: ow, h: oh, t: 0.03, open: 1.6, handleAt: [ow / 2, oh - 0.05, 0.05],
+    { const z0t = zT - TW, ow = 0.58, oh = 0.53, oven = cabDoor(C.scene, { name: 'the oven', hinge: [fR + 0.017, 0.83, z0t + 0.01], along: [0, 1], out: [1, 0], w: ow, h: oh, t: 0.03, drop: 1.54, handleAt: [ow / 2, oh - 0.05, 0.05],
         build: (add, fz) => { add(new THREE.BoxGeometry(ow, oh, 0.03), 0x0c0c0e, [ow / 2, oh / 2, 0]); add(new THREE.BoxGeometry(0.46, 0.32, 0.006), 0x1a1c20, [ow / 2, oh / 2 - 0.04, fz * 0.017]); add(new THREE.BoxGeometry(0.42, 0.28, 0.004), 0x26282e, [ow / 2, oh / 2 - 0.04, fz * 0.02]);
           add(new THREE.BoxGeometry(0.44, 0.025, 0.04), CHROME, [ow / 2, oh - 0.05, fz * 0.045]); for (const dx of [-0.2, 0.2]) add(new THREE.BoxGeometry(0.02, 0.02, 0.03), CHROME, [ow / 2 + dx, oh - 0.05, fz * 0.03]); } });
-      out.doors.push(oven); { const m = k.label('TURKEY. 7KG. IN SINCE 6AM. DO NOT TOUCH.', 0.3, 0.08, [0, 0, 0], [0, 0, 0], { bg: '#fffbe8', fg: '#b71c1c', border: null, size: 48 }); oven.group.add(m); m.position.set(ow / 2, 0.1, oven.fz * 0.022); m.rotation.y = oven.fz > 0 ? 0 : PI; } await step();
+      remade(oven, 'ft-oven-door', ow / 2); leanGlass(oven.group); out.doors.push(oven); { const m = k.label('TURKEY. 7KG. IN SINCE 6AM. DO NOT TOUCH.', 0.3, 0.08, [0, 0, 0], [0, 0, 0], { bg: '#fffbe8', fg: '#b71c1c', border: null, size: 48 }); oven.group.add(m); m.position.set(ow / 2, 0.1, oven.fz * 0.022); m.rotation.y = oven.fz > 0 ? 0 : PI; } await step();
       const mw = 0.43, mh = 0.4, micro = cabDoor(C.scene, { name: 'the microwave', hinge: [fR + 0.017, 1.46, z0t + 0.01], along: [0, 1], out: [1, 0], w: mw, h: mh, t: 0.03, open: 1.5, handleAt: [mw - 0.03, mh / 2, 0.04],
         build: (add, fz) => { add(new THREE.BoxGeometry(mw, mh, 0.03), 0x0c0c0e, [mw / 2, mh / 2, 0]); add(new THREE.BoxGeometry(0.33, 0.27, 0.004), 0x1e2024, [mw / 2 - 0.03, mh / 2, fz * 0.017]); add(new THREE.BoxGeometry(0.02, 0.3, 0.025), 0x2a2a2c, [mw - 0.03, mh / 2, fz * 0.025]); } });
-      out.doors.push(micro); k.box(0.03, 0.42, 0.14, FX + 0.01, 1.66, z0t + 0.01 + mw + 0.08, 0x0c0c0e); k.box(0.004, 0.36, 0.12, FX + 0.027, 1.66, oz + 0.2, 0x141416); }
-    k.box(0.006, 0.07, 0.56, FX + 0.027, 1.39, oz, 0x101012); await step(); k.label('16:42', 0.07, 0.03, [FX + 0.032, 1.39, oz], [0, PI / 2, 0], { bg: '#050505', fg: '#ff2a1a', border: null, size: 60, glow: true }); await step();
-    for (let i = 0; i < 4; i++) k.cyl(0.012, 0.012, 0.02, FX + 0.035, 1.39, oz + (i < 2 ? -0.22 + i * 0.05 : 0.12 + (i - 2) * 0.05), 0x3a3a3a, 8);
-    k.label('0:30', 0.06, 0.025, [FX + 0.034, 1.78, oz + 0.2], [0, PI / 2, 0], { bg: '#050505', fg: '#ff2a1a', border: null, size: 60, glow: true }); for (let i = 0; i < 6; i++) k.box(0.006, 0.02, 0.03, FX + 0.03, 1.7 - Math.floor(i / 2) * 0.04, oz + 0.18 + (i % 2) * 0.04, 0x3a3a3a);
+      remade(micro, 'ft-micro-door', mw / 2); out.doors.push(micro); }
+    // (the controls on the front of them: the dials and the clock between the two doors, the microwave's buttons beside its own)
+    const FACE = has('ft-oven-face'); instead(k, 'ft-oven-face', [fR, 1.361, oz, PI / 2], () => { k.box(0.03, 0.42, 0.14, FX + 0.01, 1.66, oz + 0.22, 0x0c0c0e); k.box(0.004, 0.36, 0.12, FX + 0.027, 1.66, oz + 0.2, 0x141416); k.box(0.006, 0.07, 0.56, FX + 0.027, 1.39, oz, 0x101012);
+      for (let i = 0; i < 4; i++) k.cyl(0.012, 0.012, 0.02, FX + 0.035, 1.39, oz + (i < 2 ? -0.22 + i * 0.05 : 0.12 + (i - 2) * 0.05), 0x3a3a3a, 8); for (let i = 0; i < 6; i++) k.box(0.006, 0.02, 0.03, FX + 0.03, 1.7 - Math.floor(i / 2) * 0.04, oz + 0.18 + (i % 2) * 0.04, 0x3a3a3a); });
+    await step(); k.label('16:42', 0.07, 0.03, FACE ? [fR + 0.0322, 1.407, oz] : [FX + 0.032, 1.39, oz], [0, PI / 2, 0], { bg: '#050505', fg: '#ff2a1a', border: null, size: 60, glow: true }); await step();
+    k.label('0:30', 0.06, 0.025, FACE ? [fR + 0.0322, 1.7913, oz + 0.219] : [FX + 0.034, 1.78, oz + 0.2], [0, PI / 2, 0], { bg: '#050505', fg: '#ff2a1a', border: null, size: 60, glow: true });
     // the INTEGRATED FRIDGE, LEFT of the oven (as you face them): a tall cream tongue-and-groove door with an arched top rail and two
     // birdcage knobs that really opens (tap it, or grab the knob in VR), and a lit fridge inside full of Christmas
     const fz1 = z0, fz0 = z0 - 0.62, fzc = (fz0 + fz1) / 2, FB = 0.08, FT = 2.18, inX0 = kW + 0.04, inX1 = fR - 0.02;
     for (const [x0b, x1b, z0b, z1b, y0b, y1b] of [[kW, kW + 0.04, fz0, fz1, 0, 2.22], [kW, fR, fz0, fz0 + 0.03, 0, 2.22], [kW, fR, fz1 - 0.03, fz1, 0, 2.22], [kW, fR, fz0, fz1, 0, FB], [kW, fR, fz0, fz1, FT, 2.22]]) R(x0b, z0b, x1b, z1b, y1b - y0b, (y0b + y1b) / 2, CREAMU, { collide: true });
-    { const LH = FT - FB - 0.02, LY = (FT + FB) / 2, LC = 0xf6f8fa; R(inX0, fz0 + 0.03, inX0 + 0.006, fz1 - 0.03, LH, LY, LC); R(inX0, fz0 + 0.03, inX1, fz0 + 0.036, LH, LY, LC); R(inX0, fz1 - 0.036, inX1, fz1 - 0.03, LH, LY, LC); R(inX0, fz0 + 0.03, inX1, fz1 - 0.03, 0.006, FB + 0.003, LC); R(inX0, fz0 + 0.03, inX1, fz1 - 0.03, 0.006, FT - 0.003, LC); }   // the white liner (hollow: you see what's in it)
+    const FIN = has('ft-fridge-in'), inside = (f) => FIN ? instead(k, 'ft-fridge-in', null, f) : f(); if (FIN) stand(k, 'ft-fridge-in', fR, 0, fzc, PI / 2);      // (the remade one: liner, shelves, the salad drawer's front, the light's housing)
+    { const LH = FT - FB - 0.02, LY = (FT + FB) / 2, LC = 0xf6f8fa; inside(() => { R(inX0, fz0 + 0.03, inX0 + 0.006, fz1 - 0.03, LH, LY, LC); R(inX0, fz0 + 0.03, inX1, fz0 + 0.036, LH, LY, LC); R(inX0, fz1 - 0.036, inX1, fz1 - 0.03, LH, LY, LC); R(inX0, fz0 + 0.03, inX1, fz1 - 0.03, 0.006, FB + 0.003, LC); R(inX0, fz0 + 0.03, inX1, fz1 - 0.03, 0.006, FT - 0.003, LC); }); }   // the white liner (hollow: you see what's in it)
     k.box(0.62, 0.05, 0.66, (kW + fR) / 2 + 0.01, 2.245, fzc, 0xe6dec4);
     k.blockers.push({ x0: kW, x1: fR + 0.04, z0: fz0, z1: fz1, y1: 2.22, hard: true });      // (out to the fridge door's face)
-    const SH = [0.45, 0.85, 1.25, 1.65]; for (const y of SH) { R(inX0, fz0 + 0.04, inX1 - 0.02, fz1 - 0.04, 0.008, y, 0xd8e8f0); k.colliders.push({ min: new THREE.Vector3(inX0, y - 0.006, fz0 + 0.04), max: new THREE.Vector3(inX1 - 0.02, y + 0.006, fz1 - 0.04) }); }
-    { const dy = FB + 0.01; if (has('tk-salad')) { R(inX1 - 0.04, fz0 + 0.04, inX1 - 0.03, fz1 - 0.04, 0.055, dy + 0.245, 0xf4f8fa); R(inX1 - 0.04, fz0 + 0.04, inX1 - 0.03, fz1 - 0.04, 0.05, dy + 0.025, 0xf4f8fa); } else R(inX1 - 0.04, fz0 + 0.04, inX1 - 0.025, fz1 - 0.04, 0.28, dy + 0.14, 0xdfeaf0); k.box(0.08, 0.025, 0.012, inX1 - 0.02, dy + 0.25, fzc, 0xc8d4dc);      // the salad drawer's front, full of veg
+    const SH = [0.45, 0.85, 1.25, 1.65]; for (const y of SH) { inside(() => R(inX0, fz0 + 0.04, inX1 - 0.02, fz1 - 0.04, 0.008, y, 0xd8e8f0)); k.colliders.push({ min: new THREE.Vector3(inX0, y - 0.006, fz0 + 0.04), max: new THREE.Vector3(inX1 - 0.02, y + 0.006, fz1 - 0.04) }); }
+    { const dy = FB + 0.01; inside(() => { if (has('tk-salad')) { R(inX1 - 0.04, fz0 + 0.04, inX1 - 0.03, fz1 - 0.04, 0.055, dy + 0.245, 0xf4f8fa); R(inX1 - 0.04, fz0 + 0.04, inX1 - 0.03, fz1 - 0.04, 0.05, dy + 0.025, 0xf4f8fa); } else R(inX1 - 0.04, fz0 + 0.04, inX1 - 0.025, fz1 - 0.04, 0.28, dy + 0.14, 0xdfeaf0); k.box(0.08, 0.025, 0.012, inX1 - 0.02, dy + 0.25, fzc, 0xc8d4dc); });      // the salad drawer's front, full of veg
       instead(k, 'tk-salad', [inX0 + 0.35, dy, fzc, PI / 2], () => {
       for (let i = 0; i < 5; i++) { const g = new THREE.CylinderGeometry(0.004, 0.017, 0.17, 7); g.rotateZ(PI / 2); g.rotateY(0.3 * i); k.parts.push(part(g, 0xe8761a, [inX0 + 0.15 + (i % 2) * 0.03, dy + 0.03 + i * 0.012, fz0 + 0.14 + i * 0.03])); }
       for (let i = 0; i < 14; i++) k.parts.push(part(new THREE.SphereGeometry(0.019, 7, 5), [0x4a7a2a, 0x5a8a32, 0x3e6a24][i % 3], [inX0 + 0.1 + (i % 5) * 0.05, dy + 0.025 + Math.floor(i / 5) * 0.03, fzc + 0.1 + (i % 3) * 0.035]));
       k.parts.push(part(new THREE.SphereGeometry(0.075, 10, 8), 0x8ac04a, [inX0 + 0.32, dy + 0.07, fzc - 0.02])); k.parts.push(part(new THREE.SphereGeometry(0.05, 8, 6), 0xc8a060, [inX0 + 0.12, dy + 0.05, fzc - 0.06])); }); }                                                                                            // the salad drawer
-    k.lamp(inX1 - 0.25, FT - 0.06, fzc, 0xf0f8ff, 0.03, false); k.light(fR + 0.3, 1.2, fzc, 0xe8f4ff, 0.5, 1.4);
+    k.lamp(inX1 - 0.25, FT - (FIN ? 0.02 : 0.06), fzc, 0xf0f8ff, 0.03, false); k.light(fR + 0.3, 1.2, fzc, 0xe8f4ff, 0.5, 1.4);
     // what's in it: milk, the Baileys chilling, the trifle, the cheese board, a stack of yoghurts, the ham under foil, the sprouts (prepped since Tuesday)
     const SHT = 0.004; await instead(k, ['tk-fr-milk', 'tk-fr-trifle', 'tk-fr-cheese', 'tk-fr-ham'], [[inX0 + 0.13, SH[2] + SHT, fzc, PI / 2], [inX0 + 0.16, SH[1] + SHT, fzc + 0.03, PI / 2], [inX0 + 0.14, SH[0] + SHT, fzc, PI / 2], [inX0 + 0.17, SH[3] + SHT, fzc, PI / 2]], async () => {
     k.cyl(0.05, 0.05, 0.22, inX0 + 0.12, SH[2] + 0.11, fz0 + 0.12, 0xf8f8f8, 10); k.cyl(0.02, 0.02, 0.04, inX0 + 0.12, SH[2] + 0.24, fz0 + 0.12, 0x2a6ab8, 8);
@@ -335,17 +344,18 @@ export async function buildRooms(C, H) {
     for (let i = 0; i < 6; i++) k.cyl(0.03, 0.028, 0.06, inX0 + 0.1 + (i % 3) * 0.065, SH[0] + 0.03 + Math.floor(i / 3) * 0.06, fz1 - 0.12, [0xf4f0e8, 0xf0c8d8, 0xf4f0e8][i % 3], 10); });
     const fridgeSpawns = [['prosecco', SH[2], fzc + 0.12], ['baileys', SH[1], fz0 + 0.12], ['pudding', SH[3], fz0 + 0.12], ['beer', SH[0], fzc + 0.15], ['pigblanket', SH[3], fz1 - 0.14]].map(([id, y, z]) => ({ id, pos: new THREE.Vector3(inX1 - 0.12, y + 0.08, z) }));
     // the door
-    const door = new SwingDoor(C.scene, { name: 'the fridge', hinge: [fR + 0.012, FB - 0.02, fz1 - 0.004], w: 0.6, h: FT - FB + 0.06, t: 0.022, closed: PI / 2, open: PI / 2 - 1.4, handle: [0.54, 1.1, 0.06],      // (as far as its knobs touching the wall: any further and it went through it, with the height chart showing in the door)
+    const frontShade = [], door = new SwingDoor(C.scene, { name: 'the fridge', hinge: [fR + 0.012, FB - 0.02, fz1 - 0.004], w: 0.6, h: FT - FB + 0.06, t: 0.022, closed: PI / 2, open: PI / 2 - 1.4, handle: [0.54, 1.1, 0.06],      // (as far as its knobs touching the wall: any further and it went through it, with the height chart showing in the door)
      
-      build: (add) => { const w = 0.6, h = FT - FB + 0.06; add(new THREE.BoxGeometry(w, h, 0.022), CREAMU, [w / 2, h / 2, 0]); for (let j = 1; j < 9; j++) add(new THREE.BoxGeometry(0.004, h - 0.3, 0.003), 0xd8d0b6, [0.04 + j * 0.06, h / 2 - 0.05, 0.012]);
-        add(new THREE.BoxGeometry(w - 0.08, 0.04, 0.006), 0xe4dcc2, [w / 2, h - 0.2, 0.013]); add(new THREE.BoxGeometry(w - 0.1, 0.04, 0.006), 0xe4dcc2, [w / 2, 0.1, 0.013]);
-        { const sh = new THREE.Shape(); sh.moveTo(0.05, 0); sh.lineTo(0.05, 0.06); sh.quadraticCurveTo(w / 2, 0.16, w - 0.05, 0.06); sh.lineTo(w - 0.05, 0); sh.quadraticCurveTo(w / 2, 0.1, 0.05, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: false }); add(g, 0xe4dcc2, [0, h - 0.4, 0.011]); }
-        add(new THREE.BoxGeometry(w - 0.04, h - 0.06, 0.04), 0xe8eef2, [w / 2, h / 2, -0.03]); for (const y of [0.5, 0.95, 1.4]) add(new THREE.BoxGeometry(w - 0.12, 0.06, 0.08), 0xf4f8fa, [w / 2, y, -0.08]);   // the inside of the door: the shelves
-        for (const y of [1.2, 0.95]) { add(new THREE.CylinderGeometry(0.012, 0.012, 0.045, 8), 0x1a1a1a, [w - 0.06, y, 0.034], [PI / 2, 0, 0]); const b = new THREE.SphereGeometry(0.022, 10, 8); b.scale(1, 1.3, 1); add(b, 0x111111, [w - 0.06, y, 0.062]); } } });
+      build: (add) => { const w = 0.6, h = FT - FB + 0.06, J = 1.113;      // (two fronts on the one door, as they are: the fridge's over the freezer's, a knob each side of the join)
+        for (const [y0, y1] of [[0, J], [J + 0.004, h]]) { const f = cottageFront(w - 0.004, y1 - y0, 0.022, { n: 7, ins: 0.06 }); frontShade.push(f.shade); of('paint', () => add(f.geo, CREAMU, [w / 2, (y0 + y1) / 2, 0])); }
+        if (has('ft-fridge-door')) return;
+        add(new THREE.BoxGeometry(w - 0.04, h - 0.06, 0.04), 0xe8eef2, [w / 2, h / 2, -0.03]); for (const y of [0.5, 0.95, 1.4]) add(new THREE.BoxGeometry(w - 0.12, 0.06, 0.08), 0xf4f8fa, [w / 2, y, -0.08]); } });   // the inside of the door: the shelves
+    { let n = 0; for (const q of frontShade) { shadeIn(door.group.children[0], q, n); n += q.length; } } hangKnobs(door.group, 0x1a1a1a, [1.198, 1.028].map(y => [[0.568, y, 0.011]]));
     const notes = [[0.42, 1.55, 0.18, 0.11, "SOPHIE: BOXING DAY BRUNCH WITH THE GIRLS. SAVE NAN A CROISSANT.", '#fff8b0', '#222'], [0.18, 1.5, 0.17, 0.12, "TOMMY: NO SAYING 'SYNERGY' AT THE TABLE", '#d8f0ff', '#1a3a6a'], [0.42, 1.0, 0.18, 0.11, "PAUL: THE ANSWER IS NOT 'IT DEPENDS'", '#ffe0e0', '#8a1a1a'], [0.18, 1.05, 0.17, 0.1, '"I LITERALLY SAID THAT" — CHARLI, EVERY YEAR', '#f0e0ff', '#5a1a8a'], [0.3, 0.62, 0.24, 0.18, "JIMMY'S KIDS AT SCHOOL MADE HIM A CARD: 'BEST SIR EVER'. HE PRETENDS HE'S NOT CHUFFED.", '#fffef6', '#222']];
+    if (has('ft-fridge-door')) { wearThing(door.group, 'ft-fridge-door', [0.3, 0, 0]); const bins = door.group.children[door.group.children.length - 1]; if (bins.material.transparent) Object.defineProperty(bins, 'visible', { get: () => Math.abs(door.angle - door.closed) > 0.004, set: () => {} }); }      // (the clear bins aren't drawn while it's shut)
     for (const [id, y] of [['tk-fr-door', 1.43], ['tk-fr-doorb', 0.98]]) if (has(id)) wearThing(door.group, id, [0.3, y, -0.081], { ry: PI });      // (its shelves: jars and bottles)
     door.group.updateMatrixWorld(true); await step();
-    for (const [lx, ly, w, h, text, bg, fg] of notes) { const m = k.label(text, w, h, [0, 0, 0], [0, 0, 0], { bg, fg, border: null, size: 44 }); await step(); door.group.add(m); m.position.set(lx, ly, 0.016); m.rotation.set(0, 0, (rnd() - 0.5) * 0.12); delete m.userData.sign; }
+    const stuck = []; for (const [lx, ly, w, h, text, bg, fg] of notes) { const m = k.label(text, w, h, [0, 0, 0], [0, 0, 0], { bg, fg, border: null, size: 44 }); await step(); door.group.add(m); m.position.set(lx, ly, 0.016); m.rotation.set(0, 0, (rnd() - 0.5) * 0.12); delete m.userData.sign; stuck.push(m); } oneSheet(door.group, stuck);
     (out.doors = out.doors || []).push(door); out.fixedSpawns = fridgeSpawns;
     out.fridge = { x: fR + 0.35, z: fzc }; out.fridgeBox = { x0: kW, x1: fR + 0.05, z0: fz0, z1: fz1, y0: FB - 0.05, y1: FT + 0.05 };
     run('z', kW, 1, ZDU + IT / 2 + 0.02, tallN, { dep: fR - kW, drawers: [tallN - 0.5, tallN], what: [['tk-frypans', 'tk-casserole'], ['tk-bowls', 'tk-mugs']], full: ['tk-teatowels', 'tk-rolls', 'tk-utensils', 'tk-cutlery'] }); await step();
@@ -582,7 +592,7 @@ export async function buildRooms(C, H) {
   { const x0 = iL(W, WT, 1), x1 = iL(XDK, IT, -1), z0 = iL(ZDU, IT, 1), z1 = iL(ZS, IT, -1), WX = x1 - 0.6;
     // the worktops: right round the room from the window (left) to the far wall (right), cupboards under, wall cupboards over
     // (the washing machine and the dryer stand in gaps in the runs, under the worktop: the cupboards stop either side of them)
-    const WA = z0 + 0.35, DA = x0 + 0.95, topRun = (axis, f, dir, a0, a1, dep = 0.6) => axis === 'x' ? tb(GRAN, a1 - a0 + 0.02, 0.04, dep + 0.03, (a0 + a1) / 2, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true }) : tb(GRAN, dep + 0.03, 0.04, a1 - a0 + 0.02, f + dir * (dep + 0.03) / 2, 0.9, (a0 + a1) / 2, 0.6, { collide: true });
+    const WA = z0 + 0.35, DA = x0 + 0.95, topRun = (axis, f, dir, a0, a1, dep = 0.6) => axis === 'x' ? tb(GRAN, a1 - a0 + 0.02, 0.04, dep + 0.03, (a0 + a1) / 2, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true, nose: true }) : tb(GRAN, dep + 0.03, 0.04, a1 - a0 + 0.02, f + dir * (dep + 0.03) / 2, 0.9, (a0 + a1) / 2, 0.6, { collide: true, nose: true });
     run('x', z1, -1, x0, DA - 0.31, { dep: 0.6, skipTop: true, what: [['tk-undersink'], ['tk-laundry']] }); await step(); run('x', z1, -1, DA + 0.31, x1, { dep: 0.6, skipTop: true, what: [['tk-canisters', 'tk-roasters', 'tk-mixing', 'tk-pans'], ['tk-sewshelf', 'tk-linen', 'tk-tins', 'tk-baking']] }); await step(); topRun('x', z1, -1, x0, x1);      // along the back wall
     run('z', x0, 1, -7.62, z1 - 0.6, { dep: 0.6, what: [['tk-casserole'], ['tk-laundry']] }); await step();                                        // under the window (clear of the door's swing)
     run('z', x1, -1, WA + 0.31, z1 - 0.6, { dep: 0.6, skipTop: true, what: [['tk-laundry', 'tk-frypans'], ['tk-undersink', 'tk-linen']] }); topRun('z', x1, -1, z0, z1 - 0.6); await step();      // down the right-hand wall
@@ -712,20 +722,21 @@ export async function buildRooms(C, H) {
     { const xa = gx0 + 0.01, xb = xa + 0.45, za = -14.85, zb = -13.75; instead(k, 'tk-oakcup', [xa + 0.22, 0, (za + zb) / 2, PI / 2], () => { hollow(k, 'z', xa, 1, za, zb, 0, 0.86, 0.44, { col: 0xb88a52, inside: 0xd8b888, shelves: [0.45] }); k.box(0.47, 0.025, zb - za + 0.02, (xa + xb) / 2, 0.87, (za + zb) / 2, 0xa87a46); }); await step(); doorRow(C.scene, out.doors = out.doors || [], 'z', xb, 1, za, zb, 0.06, 0.84, { n: 2, col: 0xc89a62, panel: 0xb88a52, knob: 0xc0c0c0, name: 'the oak cupboard', model: 'tk-oakdoor' }); await step();
       fill(k, 'z', za + 0.03, zb - 0.03, 0.46, xa + 0.03, xb - 0.04, ['tk-teaset', 'tk-glasses'], 'crockery'); await step(); fill(k, 'z', za + 0.03, zb - 0.03, 0.0185, xa + 0.03, xb - 0.04, ['tk-linen', 'tk-plates'], 'linen');
       instead(k, 'tk-vase', [(xa + xb) / 2, 0.8825, za + 0.12, 0], () => k.cyl(0.05, 0.04, 0.2, (xa + xb) / 2, 0.98, za + 0.12, 0xd8c8a8, 10));
-      const TVW = 1.45, TVH = 0.82, tvz = (za + zb) / 2; k.box(0.05, TVH + 0.03, TVW + 0.03, gx0 + 0.035, 1.68, tvz, 0x121214);
+      const TVW = 1.45, TVH = 0.82, tvz = (za + zb) / 2; tv3(TVW, TVH, 0.062, [gx0, 1.68, tvz], PI / 2);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(TVW, TVH), mirror('garden', [gx0 + 0.062, 1.68, tvz], PI / 2, TVW, TVH, 0.055)); m.position.set(gx0 + 0.062, 1.68, tvz); m.rotation.y = PI / 2; C.scene.add(m); m.userData.tv = { w: TVW, h: TVH };
-      k.box(0.09, 0.07, 0.95, (xa + xb) / 2 + 0.05, 0.92, tvz, 0x1a1a1c); k.spawns.push(new THREE.Vector3((xa + xb) / 2, 0.92, zb - 0.12)); }
+      bar3(0.95, 0.07, 0.09, [(xa + xb) / 2 + 0.005, 0.9185, tvz], PI / 2); k.spawns.push(new THREE.Vector3((xa + xb) / 2, 0.92, zb - 0.12)); }
     instead(k, 'tk-leafart', [tx, 1.7, gz0 + 0.002, 0], () => { const wx = tx, wy = 1.7, wz = g.z0 + 0.08; stick(k, new THREE.Vector3(wx - 0.6, wy - 0.25, wz), new THREE.Vector3(wx + 0.6, wy + 0.2, wz), 0.01, 0.006, 0x3a2a1a, 4); for (let i = 0; i < 14; i++) { const t = i / 13, x = wx - 0.6 + t * 1.2, y = wy - 0.25 + t * 0.45 + (i % 2 ? 0.1 : -0.1); stick(k, new THREE.Vector3(x, wy - 0.25 + t * 0.45, wz), new THREE.Vector3(x + 0.05, y, wz + 0.01), 0.005, 0.004, 0x3a2a1a, 3); const lf = new THREE.SphereGeometry(0.05, 6, 4); lf.scale(1.6, 0.8, 0.2); k.parts.push(part(lf, [0xc89a3a, 0x8a5a2a, 0xa8743a, 0x6a3a1a][i % 4], [x + 0.06, y, wz + 0.02], [0, 0, (i % 2 ? 0.6 : -0.6)])); } });   // the metal leaf-and-branch wall art
     { const lx = gx1 - 0.9, LN = has('tk-lantern'), lz = LN ? gz0 + 0.034 : g.z0 + 0.09; if (LN) stand(k, 'tk-lantern', lx, 1.94, lz + 0.03, 0); else k.box(0.12, 0.2, 0.08, lx, 2.0, lz, 0x2a2a2a); k.lamp(lx, 1.94, lz + 0.03, 0xffe6b8, LN ? 0.028 : 0.04); }       // a wall light
     // THE DRINKS FRIDGE: a glass-door under-counter fridge against the left-hand wall (next to the oak cupboard), facing into the room,
     // lit, cans and bottles on three shelves behind the glass (the front row of each lower shelf is real: open it, tap it or grab it in VR)
     { const XB = gx0, XF = XB + 0.6, Z0 = -13.72, Z1 = Z0 + 0.6, H = 0.86, zc = (Z0 + Z1) / 2, D0 = 0x1a1a1c, LIN = 0xeef4f6;
+      const shelves = [0.09, 0.37, 0.61]; instead(k, 'ft-drinks', [XF, 0, zc, PI / 2], () => {
       for (const [x0b, x1b, z0b, z1b] of [[XB, XF, Z0, Z0 + 0.03], [XB, XF, Z1 - 0.03, Z1], [XB, XB + 0.03, Z0, Z1]]) R(x0b, z0b, x1b, z1b, H, H / 2, D0, { collide: true });
       R(XB, Z0, XF, Z1, 0.04, H - 0.02, D0, { collide: true }); R(XB, Z0, XF, Z1, 0.08, 0.04, D0, { collide: true });
       R(XB + 0.03, Z0 + 0.03, XB + 0.036, Z1 - 0.03, H - 0.14, H / 2, LIN); for (const z of [Z0 + 0.03, Z1 - 0.036]) R(XB + 0.03, z, XF - 0.03, z + 0.006, H - 0.14, H / 2, LIN);       // the white liner
       R(XB + 0.03, Z0 + 0.03, XF - 0.02, Z1 - 0.03, 0.006, 0.083, LIN);
-      k.blockers.push({ x0: XB, x1: XF + 0.04, z0: Z0, z1: Z1, y1: H, hard: true });
-      const shelves = [0.09, 0.37, 0.61]; for (const sy of shelves) { R(XB + 0.036, Z0 + 0.036, XF - 0.04, Z1 - 0.036, 0.008, sy, 0xc8dce4); k.box(0.012, 0.02, Z1 - Z0 - 0.07, XF - 0.046, sy, zc, 0xb8c4c8); k.colliders.push({ min: new THREE.Vector3(XB + 0.04, sy - 0.006, Z0 + 0.03), max: new THREE.Vector3(XF - 0.04, sy + 0.006, Z1 - 0.03) }); } await step();
+      for (const sy of shelves) { R(XB + 0.036, Z0 + 0.036, XF - 0.04, Z1 - 0.036, 0.008, sy, 0xc8dce4); k.box(0.012, 0.02, Z1 - Z0 - 0.07, XF - 0.046, sy, zc, 0xb8c4c8); k.colliders.push({ min: new THREE.Vector3(XB + 0.04, sy - 0.006, Z0 + 0.03), max: new THREE.Vector3(XF - 0.04, sy + 0.006, Z1 - 0.03) }); } });
+      k.blockers.push({ x0: XB, x1: XF + 0.04, z0: Z0, z1: Z1, y1: H, hard: true }); await step();
       const CAN = [0x141416, 0xc62828, 0xe8d020, 0x1e3a6a, 0x2e7d32, 0xf4f4f4, 0x7a1a4a], BOT = [0x2a5a2a, 0x6a3a1a, 0xe8e0c8, 0xd8a020];
       const can = (x, y, z, c) => { k.cyl(0.033, 0.033, 0.115, x, y + 0.06, z, c, 12); k.cyl(0.028, 0.033, 0.01, x, y + 0.122, z, 0xc8ccd0, 12); k.box(0.002, 0.03, 0.05, x + 0.033, y + 0.06, z, 0xf4f4f4); };
       instead(k, ['tk-fcans', 'tk-fcans', 'tk-fbottles'], [[XB + 0.23, shelves[0] + 0.004, zc, PI / 2], [XB + 0.23, shelves[1] + 0.004, zc, PI / 2, { k: [1, 1, 1] }], [XB + 0.29, shelves[2] + 0.004, zc, PI / 2]], () => shelves.forEach((sy, r) => { for (let i = 0; i < 5; i++) for (const [dd, n] of r === 2 ? [[0.42, 0], [0.3, 1], [0.16, 2]] : [[0.3, 1], [0.16, 0]]) { const z = Z0 + 0.09 + i * 0.105, x = XB + dd;
@@ -734,10 +745,10 @@ export async function buildRooms(C, H) {
       out.drinksAt = { x: XF + 0.12, y: 0.9, z: zc }; out.drinksBox = { x0: XB, x1: XF + 0.05, z0: Z0, z1: Z1, y0: 0, y1: H };
       const kinds = [['cokezero', 'lemonade', 'lemonade', 'beercan'], ['j20', 'beercan', 'cokezero', 'j20']]; out.fixedSpawns = out.fixedSpawns || [];
       for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) out.fixedSpawns.push({ id: kinds[r][i], pos: new THREE.Vector3(XF - 0.13, shelves[r] + 0.08, Z0 + 0.11 + i * 0.125) });
-      k.lamp(XB + 0.3, H - 0.07, zc, 0xe8f4ff, 0.05, false); k.light(XF - 0.2, 0.55, zc, 0xd8ecff, 0.7, 1.4);
+      k.lamp(XB + 0.3, H - 0.07, zc, 0xe8f4ff, 0.05, false); k.light(XF - 0.2, 0.55, zc, 0xd8ecff, 0.45, 1.4);
       const w = 0.58; out.doors = out.doors || [];
       out.doors.push(new SwingDoor(C.scene, { name: 'the drinks fridge', hinge: [XF + 0.016, 0.04, Z1 - 0.01], w, h: H - 0.06, t: 0.03, closed: PI / 2, open: PI / 2 - 1.6, handle: [w - 0.04, H / 2, 0.04], glass: { w: w - 0.08, h: H - 0.18, x: w / 2, y: (H - 0.06) / 2 },
-        build: (add) => { const hh = H - 0.06; add(new THREE.BoxGeometry(w, 0.05, 0.03), D0, [w / 2, 0.025, 0]); add(new THREE.BoxGeometry(w, 0.05, 0.03), D0, [w / 2, hh - 0.025, 0]); add(new THREE.BoxGeometry(0.04, hh, 0.03), D0, [0.02, hh / 2, 0]); add(new THREE.BoxGeometry(0.04, hh, 0.03), D0, [w - 0.02, hh / 2, 0]); add(new THREE.BoxGeometry(0.02, 0.3, 0.03), CHROME, [w - 0.04, hh / 2, 0.03]); } })); await step();
+        build: (add) => { const hh = H - 0.06; add(new THREE.BoxGeometry(w, 0.05, 0.03), D0, [w / 2, 0.025, 0]); add(new THREE.BoxGeometry(w, 0.05, 0.03), D0, [w / 2, hh - 0.025, 0]); add(new THREE.BoxGeometry(0.04, hh, 0.03), D0, [0.02, hh / 2, 0]); add(new THREE.BoxGeometry(0.04, hh, 0.03), D0, [w - 0.02, hh / 2, 0]); add(new THREE.BoxGeometry(0.02, 0.3, 0.03), CHROME, [w - 0.04, hh / 2, 0.03]); } })); remade(out.doors[out.doors.length - 1], 'ft-drinks-door', w / 2); await step();
       k.label("THE DRINKS FRIDGE. COKE ZERO, J2O, LEMONADE AND PAUL'S LAGER. HELP YOURSELF (NOT THE LAGER, TOMMY).", 0.5, 0.12, [XB + 0.3, H - 0.16, Z1 + 0.004], [0, 0, 0], { bg: '#fffaf0', fg: '#1e3a6a', border: null, size: 40 }); await step(); }
     pendant(tx, tz + 0.2, { light: 2.0 }); fl.string([g.x0 + 0.1, 2.3, g.z0 + 0.1], [g.x1 - 0.1, 2.3, g.z0 + 0.1], 26, { sag: 0.1, colors: [0xfff0c8] });
     k.spawns.push(new THREE.Vector3(tx + 0.3, 0.8, tz)); }
@@ -749,7 +760,7 @@ export async function buildRooms(C, H) {
     { x: -2.2, z: -7.2, yaw: -PI / 2, pose: 'phone' }, { x: 0.0, z: -1.5, yaw: PI, pose: 'chat' }, { x: -1.6, z: -12.0, yaw: PI, pose: 'phone' }, { x: 0.0, z: 2.3, yaw: 0, pose: 'phone' },
     { x: 2.2, z: -4.4, yaw: PI / 2, pose: 'chat' }, { x: -6.4, z: -13.6, yaw: 0, pose: 'drink' },
   ];
-  return { noDetail: [out.fridgeBox, out.drinksBox, out.sideboardTop].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], coats: out.coats, fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
+  return { flames: out.flames, noDetail: [out.fridgeBox, out.drinksBox, out.sideboardTop].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], coats: out.coats, fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
 }
 
 // a desk lamp (a black anglepoise): base, two arms, the shade with a warm glow
