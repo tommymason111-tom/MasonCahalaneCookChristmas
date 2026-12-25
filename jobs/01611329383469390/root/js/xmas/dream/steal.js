@@ -48,11 +48,11 @@ export class Steal {
   onFoot(dt, lock) {
     const p = this.p; if ((this.look -= dt) <= 0) { this.look = 0.14; const T = lock || p.seated ? null : this.find(), s = this.by1, held = this.arms.left.hold || this.arms.right.hold; if (T !== this.near) { if (T) this.turn(T, s); this.leave(T); } else if (T && !held && T.side !== s) { this.turn(T, s); this.leave(T); } }
     if (this.xr && !lock) for (const c of this.cars) if (!c.locked && !c.tucked) { let inn = false; c.both(() => { if (!(c.a > 0.6)) return; c.into(p.head, _v); if (_v.x > -c.C.W / 2 + 0.14 && _v.x < 0.3 && _v.y > 0.7 && _v.y < c.C.H + 0.1 && _v.z > -0.75 && _v.z < 0.35) inn = true; }); if (inn) { this.D.getIn(c); return; } }      // (or lean in through the door)
-    const T = this.near; if (!T) return; const locked = !T.car || T.car.locked; this.by += dt; if (this.by > 0.35 && locked) this.fetch(T);
+    const T = this.near; if (!T) return; const locked = this.D.other = !T.car || T.car.locked; this.by += dt; if (this.by > 0.35 && locked) this.fetch(T);
     if (this.by > 0.55 && locked && this.said < 6 && this.t - this.saidT > 20 && !lock) { this.said++; this.saidT = this.t; this.say(this.xr ? '🔒 Locked. Grab the handle and pull, punch the window, or keep pressing A' : matchMedia('(pointer: coarse)').matches ? '🔒 Locked. Tap the window to smash it, or BREAK IN to yank the door' : '🔒 Locked. Click the window to smash it, or press C to yank the door', 5); }
     this.word = !locked || this.xr ? null : T.car && T.car.give > 0.55 ? 'HARDER!' : T.car && T.car.give > 0 ? 'PULL!' : 'BREAK IN'; this.hint(locked && this.by > 0.2 && !lock ? T : null, dt); if (this.xr) { this.tag(locked && !lock && !(T.car && T.car.give > 0) ? T : null); if (lock) this.letGo(); else for (const h of p.hands) this.hand(h, T, dt); }
   }
-  leave(T = null) { this.near = T; this.D.other = !!T && !(T.car && !T.car.locked); if (!T) this.tag(null); this.by = 0; this.word = null; this.hint(null); if (!T) this.letGo(); for (const q of this.spare ? [this.spare] : []) if (q !== T && !q.car) this.unready(q); }
+  leave(T = null) { this.near = T; if (!T) { this.D.other = false; this.tag(null); } this.by = 0; this.word = null; this.hint(null); if (!T) this.letGo(); for (const q of this.spare ? [this.spare] : []) if (q !== T && !q.car) this.unready(q); }
   // which side of it you're stood
   turn(T, s) { T.side = s; for (const c of [T.car, T.spare]) if (c) c.side = s; }
   // every one that's parked about. (The list of them comes with the far view: if that's not got here yet, the ones on the squares round you)
@@ -170,7 +170,7 @@ export class Steal {
     G.visible = true; G.k = Math.min(1, G.k + dt * 3); G.material.opacity = G.k * (0.62 + 0.3 * Math.sin(this.t * 4.6)); }
   // (in a headset there's no button to say it: a sign, like the family's cars have. Over its door if you're stood along the side of it, or at whichever end you are)
   tag(T) { let S = this.board; if (!T) { if (S) S.visible = false; return; } if (!S) { S = this.board = sign(['BREAK IN', 'press  A  or  X'], 0.5, 0.17); S.name = 'a sign by it'; S.raycast = () => {}; this.d.g.scene.add(S); } const K = KIND[T.id], M = T.car ? T.car.group.matrixWorld : T.m, h = this.p.head, q = _b.copy(h).applyMatrix4(_inv.copy(M).invert()), side = Math.abs(q.x) >= K.W / 2;
-    if (side) _s.set(Math.sign(q.x) * (K.W / 2 + 0.08), K.H + 0.14, K.handle[2]); else _s.set(0, 1.2, q.z > 0 ? K.L / 2 - 0.45 : -K.L / 2 - 0.06); S.position.copy(_s.applyMatrix4(M)); S.rotation.set(0, Math.atan2(h.x - _s.x, h.z - _s.z), 0); S.visible = true; }
+    if (side) _s.set(Math.sign(q.x) * (K.W / 2 + 0.08), K.H + 0.14, K.handle[2]); else if (q.z > 0) _s.set(0, 1.5, K.L / 2 - 0.6); else _s.set(0, K.H + 0.14, 0.25 - K.L / 2); S.position.copy(_s.applyMatrix4(M)); S.rotation.set(0, Math.atan2(h.x - _s.x, h.z - _s.z), 0); S.visible = true; }
   // (rings of light, flat against its side: [where, how big, how far off it])
   spots(G, L) { const P = G.geometry.attributes.position; L.forEach(([at, r, o], i) => { for (let k = 0; k < 4; k++) { const a = k === 1 || k === 2 ? r : -r, b = k > 1 ? r : -r; P.setXYZ(i * 4 + k, at[0] - o + (i ? b * 0.5 : 0), at[1] + b, at[2] + a); } }); P.needsUpdate = true; G.geometry.computeBoundingSphere(); }
 
@@ -203,7 +203,7 @@ export class Steal {
 
   // ---------------------------------------------------------------- all of it put back: every car parked where it was, whole
   stop() {
-    this.gen++; const D = this.D, K = this.K; this.unsat(); this.inn = null; this.letGo(true); if (D && D.now && D.now.stolen) D.quit(); this.near = null; this.by = 0; this.word = null; this.hint(null); if (this.spare) this.unready(this.spare); while (this.cars.length) this.back(this.cars[this.cars.length - 1]); if (K) { K.shards.stop(); K.tossed.stop(); K.alarm.stop(); K.gaps.stop(); } this.said = 0; this.saidT = -99; this.toldBox = false; }
+    this.gen++; const D = this.D, K = this.K; this.unsat(); this.inn = null; this.letGo(true); if (D && D.now && D.now.stolen) D.quit(); this.leave(); if (this.spare) this.unready(this.spare); while (this.cars.length) this.back(this.cars[this.cars.length - 1]); if (K) { K.shards.stop(); K.tossed.stop(); K.alarm.stop(); K.gaps.stop(); } this.said = 0; this.saidT = -99; this.toldBox = false; }
   dispose() { this.stop(); this.dead = true; const K = this.K; if (K) { K.gaps.dispose(); K.shards.dispose(); K.C.letGo(); } if (this.board) { const S = this.board; S.removeFromParent(); S.geometry.dispose(); S.material.map.dispose(); S.material.dispose(); this.board = null; } this.D.other = false; for (const G of [this.glow, this.glint]) if (G) { G.removeFromParent(); G.geometry.dispose(); G.material.dispose(); } this.glow = this.glint = this.K = this.near = null; if (style) { style.remove(); style = null; } }
 }
 const POINT = new THREE.Ray(), wait = () => new Promise(r => setTimeout(r, 8)); let style = null, RING = null;
