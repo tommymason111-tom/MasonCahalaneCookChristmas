@@ -22,7 +22,7 @@ const NAMES = ['pelvis', 'chest', 'head', 'uArmL', 'lArmL', 'uArmR', 'lArmR', 'u
 const PLACE = { egg: [-7.62, -3.2, 1, 0.15], bomb: [1.4, -16.6, 0, 1], laps: [3.6, -9.6, 0, 1], lynn: [-4.7, 0.5, 0.6, 0.8], nige: [-2.7, 2.5, -0.6, -0.8], stuck: [-5.1, -9.5, -0.3, -1] }, STEPS = -5.6;
 const at = (P) => PLACE[P.dip === 'fight' ? P.id : P.dip];
 const way = (pool, a, b) => { pool.world(0, 0, _o); pool.world(a, b, _p); return Math.atan2(_p.x - _o.x, _p.z - _o.z); };
-export function lidoSpot(P, pool) { const q = at(P); pool.world(q[0], q[1], _p); const x = _p.x, z = _p.z; return { x, z, yaw: way(pool, q[2], q[3]), h: 0, first: 9 }; }
+export function lidoSpot(P, pool) { const q = at(P); pool.world(q[0], q[1], _p); const x = _p.x, z = _p.z; return { x, z, yaw: way(pool, q[2], q[3]), h: 0, first: P.dip === 'bomb' ? 17 : 9 }; }      // (first: how much nearer they count as being. A headset has six neighbours at once: the bomb's not to be the one left out)
 
 export function dip(c) { const P = c.P, pool = c.N.g.room.park && c.N.g.room.park.pool; if (!pool || !P.dip && P.id !== 'reg') return; const L = c.N.lido || (c.N.lido = new Lido(c.N, pool)); if (P.dip) new Dip(c, L); else L.towels(c); }
 
