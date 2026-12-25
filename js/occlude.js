@@ -70,6 +70,8 @@ const LOTS = /^(loose|mover|door)-batch$/, _box = new THREE.Box3(), NOBODY = [],
 // how much bigger than it is a thing's box is taken to be. A handle set right into a wall's face, and a panel drawn a touch nearer than it is so
 // it doesn't flicker on its door (polygonOffset), can both show at the very edge of the wall they're on. And a shader of its own may move it: a leaf in the wind
 const room = (m, own) => own ? 0.15 : m.polygonOffset ? 0.06 : 0.012;
+// put away: shrunk to nothing. (Not simply one with no volume: ice.js keeps which shape a flat piece is where its height would go, so all of it came out as nothing, and none was ever drawn in the headset)
+const away = (e) => Math.abs(e[0]) + Math.abs(e[1]) + Math.abs(e[2]) + Math.abs(e[4]) + Math.abs(e[5]) + Math.abs(e[6]) + Math.abs(e[8]) + Math.abs(e[9]) + Math.abs(e[10]) < 3e-5;
 const shown = (o) => { for (; o; o = o.parent) { if (!o.visible) return false; if (o.isScene) return true; } return false; };
 // (told whenever an attribute's really sent to the chip, as well as whoever was being told already)
 const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = function () { was.call(this); f(); }; };
@@ -173,17 +175,18 @@ export class Walls {
   // (what's on the chip is whatever was sent last, and that isn't always from here: a picture drawn the ordinary way in between (a phone's
   //  camera, the game on a screen before you put the headset on) sends its own. So it's noted each time anything's really sent, by whoever.
   //  Going by our own count alone, the next moves were taken for old news and never sent: food you threw stayed hanging in the air)
+  // (owed: it's changed since the chip last had it, as it was behind a wall. It's still to be sent, however many times it comes out the same after that)
   copies(scene) {
     if (!this.inst || ++this.instN > 90) { this.instN = 0; const L = this.inst = []; scene.traverse(o => { if (o.isInstancedMesh) L.push(o); }); }
-    for (const o of this.inst) { const a = o.instanceMatrix, n = o.count * 16; let r = this.sent.get(o); if (!r) { this.sent.set(o, r = { v: a.version, at: a.version, d: a.array.slice(0, Math.min(n, 4096)), n, boxes: null, c: null, cv: 0, cat: 0 }); onSent(a, () => { r.at = a.version; if (a.version !== r.v) r.n = -1; }); continue; }
+    for (const o of this.inst) { const a = o.instanceMatrix, n = o.count * 16; let r = this.sent.get(o); if (!r) { this.sent.set(o, r = { v: a.version, at: a.version, d: a.array.slice(0, Math.min(n, 4096)), n, boxes: null, c: null, cv: 0, cat: 0, owed: false, cowed: false }); onSent(a, () => { r.at = a.version; r.owed = false; if (a.version !== r.v) r.n = -1; }); continue; }
       if (r.v !== a.version || r.n !== n) { const A = a.array, d = r.d; let same = r.n === n && n <= d.length; for (let i = 0; same && i < n; i++) if (A[i] !== d[i]) same = false;
-        if (same) a.version = r.at; else { r.v = a.version; r.n = n; r.boxes = null; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else for (let i = 0; i < n; i++) d[i] = A[i]; } else r.d = NONE; } }
-      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; } else if (c.version !== r.cv) { const A = c.array, d = r.c; let same = m <= d.length; for (let i = 0; same && i < m; i++) if (A[i] !== d[i]) same = false; if (same) c.version = r.cat; else { r.cv = c.version; for (let i = 0; i < m && i < d.length; i++) d[i] = A[i]; } } } }
+        if (same) { if (r.owed) r.v = a.version; else a.version = r.at; } else { r.v = a.version; r.n = n; r.boxes = null; r.owed = true; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else for (let i = 0; i < n; i++) d[i] = A[i]; } else r.d = NONE; } }
+      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; r.cowed = false; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; r.cowed = true; } else if (c.version !== r.cv) { const A = c.array, d = r.c; let same = m <= d.length; for (let i = 0; same && i < m; i++) if (A[i] !== d[i]) same = false; if (same) { if (r.cowed) r.cv = c.version; else c.version = r.cat; } else { r.cv = c.version; r.cowed = true; for (let i = 0; i < m && i < d.length; i++) d[i] = A[i]; } } } }
   }
   hidesCopies(o, own) {
     const n = o.count, r = this.sent.get(o); if (!n) return true; if (!r || n > 64 || !(o.instanceMatrix.array)) return false; const e = o.matrixWorld.elements;
     if (!r.boxes || r.g !== o.geometry || r.e12 !== e[12] || r.e13 !== e[13] || r.e14 !== e[14] || r.e0 !== e[0] || r.e8 !== e[8] || r.e5 !== e[5]) { const g = o.geometry; if (!g.boundingBox) { if (!g.attributes.position.array) return false; g.computeBoundingBox(); }
-      r.g = g; r.e12 = e[12]; r.e13 = e[13]; r.e14 = e[14]; r.e0 = e[0]; r.e8 = e[8]; r.e5 = e[5]; const B = r.boxes = []; for (let i = 0; i < n; i++) { o.getMatrixAt(i, _m); if (Math.abs(_m.determinant()) < 1e-15) continue; _m.premultiply(o.matrixWorld); const b = new THREE.Box3().copy(g.boundingBox).applyMatrix4(_m); b.expandByScalar(room(o.material, own)); B.push(b); } }
+      r.g = g; r.e12 = e[12]; r.e13 = e[13]; r.e14 = e[14]; r.e0 = e[0]; r.e8 = e[8]; r.e5 = e[5]; const B = r.boxes = []; for (let i = 0; i < n; i++) { o.getMatrixAt(i, _m); if (away(_m.elements)) continue; _m.premultiply(o.matrixWorld); const b = new THREE.Box3().copy(g.boundingBox).applyMatrix4(_m); b.expandByScalar(room(o.material, own)); B.push(b); } }
     for (const b of r.boxes) if (!this.hidesBox(b)) return false; return true;
   }
   // is this thing behind a wall, or out of sight altogether? (anything it can't be sure of: no)
@@ -195,7 +198,7 @@ export class Walls {
   // (all the loose things in the house are a drawing or two, and so are its doors: gone altogether when you're across the park and every one of them's behind somebody's home. Their boxes are only put together again when one's moved)
   hidesLot(o, r) {
     const t = o._matricesTexture, I = o._instanceInfo; if (!t || !I || I.length > 900) return false; const e = o.matrixWorld.elements; let same = r.g === o.geometry && r.v === t.version && r.n === I.length; for (let i = 0; same && i < 16; i++) if (r.e[i] !== e[i]) same = false;
-    if (!same) { r.g = o.geometry; r.v = t.version; r.n = I.length; for (let i = 0; i < 16; i++) r.e[i] = e[i]; r.b.makeEmpty(); for (let i = 0; i < I.length; i++) { if (I[i].active === false) continue; o.getMatrixAt(i, _m); if (Math.abs(_m.determinant()) < 1e-15) continue; const b = o.getBoundingBoxAt(I[i].geometryIndex, _box); if (b) r.b.union(b.applyMatrix4(_m)); } if (!r.b.isEmpty()) r.b.applyMatrix4(o.matrixWorld).expandByScalar(0.15); }
+    if (!same) { r.g = o.geometry; r.v = t.version; r.n = I.length; for (let i = 0; i < 16; i++) r.e[i] = e[i]; r.b.makeEmpty(); for (let i = 0; i < I.length; i++) { if (I[i].active === false) continue; o.getMatrixAt(i, _m); if (away(_m.elements)) continue; const b = o.getBoundingBoxAt(I[i].geometryIndex, _box); if (b) r.b.union(b.applyMatrix4(_m)); } if (!r.b.isEmpty()) r.b.applyMatrix4(o.matrixWorld).expandByScalar(0.15); }
     return !r.b.isEmpty() && this.hidesBox(r.b);
   }
   look(o, m, r) {
