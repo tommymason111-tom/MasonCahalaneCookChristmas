@@ -1,0 +1,7 @@
+Lfirst 12s button there at 6.7 s; pressed 0s after it: first picture 123 ms
+Lfirst 12s   second 1: 18 pictures, gap middle 48 worst 111; own middle 4.5 worst 50
+Lfirst 12s   second 2: 17 pictures, gap middle 53 worst 139; own middle 9.1 worst 23
+Lfirst 12s   second 3: 23 pictures, gap middle 43 worst 70; own middle 4.5 worst 21
+Lfirst 12s   second 4: 23 pictures, gap middle 41 worst 74; own middle 4.5 worst 10
+Lfirst 12s   second 5: 25 pictures, gap middle 40 worst 80; own middle 3.4 worst 44
+Lfirst 12s   steps menu-done -5.9, models-in -5.9, hall -5.7, hall-made -5.4, begun -4.1, files -3.8, level -3.5, hall-hands -1.8, hall-up -0.2, vr-click 0.0, vr-session 0.0, hall-all 0.1

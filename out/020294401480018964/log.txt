@@ -19,3 +19,5 @@ fvN_quest 504s console the door: open without waiting any longer for getting rea
 fvN_quest 525s console gave up on sandybay.hi.tex?v=8b181f54a4
 fvN_quest 552s 2 sandybay picture 25820 turned 30687 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":1922,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":389,"textures":308}}
 fvN_quest 641s console gave up on both.hi.tex?v=eeff00a3d4
+fvN_quest 675s console the door: open without waiting any longer for getting ready
+fvN_quest 692s console gave up on seatstk.hi.tex?v=59274dd40c
