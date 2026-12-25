@@ -1,0 +1,12 @@
+z1 7s never answered: jimmy.lo.tex
+z1 7s never answered: jimmy.glb
+z1 14s   says gave up on jimmy.lo.tex
+z1 14s   says gave up on jimmy.glb
+z1 15s never answered: jimmy.lo.tex
+z1 15s never answered: jimmy.glb
+z1 22s   says gave up on jimmy.lo.tex
+z1 22s   says gave up on jimmy.glb
+z1 23s never answered: jimmy.lo.tex
+z1 23s never answered: jimmy.glb
+z1 31s   says gave up on jimmy.lo.tex
+z1 31s   says gave up on jimmy.glb
