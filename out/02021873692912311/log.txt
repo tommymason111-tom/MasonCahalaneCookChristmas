@@ -1,0 +1,6 @@
+Nnv4 3s   says 2.5 Failed to load resource: the server responded with a status of 404 (Not Found)
+Nnv4 3s   never answered 2.8 http://localhost:33753/assets/ready/shaders.8478ba69d1.bin
+Nnv4 6s   says 6.2 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Nnv4 7s title's button at 6.8 s, 31.2 MB
+Nnv4 8s   says 7.5 sharper: strips could not be checked
+Nnv4 11s last card at 10.6 s, 50.9 MB
