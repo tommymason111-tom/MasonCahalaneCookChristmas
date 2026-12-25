@@ -8,3 +8,9 @@ cartaps 33s broken, open [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","
 cartaps 36s ok DRIVE gets in
 cartaps 47s in it, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
 cartaps 49s ok GLOVE BOX opens it
+cartaps 55s glove box, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+cartaps 55s tap in 269,427
+cartaps 56s ok a tap on the pistol takes it
+cartaps 57s ok and looks back
+cartaps 61s taken, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","290,622,366,698","HORN"],["btn-sit","206,622,282,698","GET OUT"],["btn-fire","270,708,366,804","FIRE"],["btn-swap","182,746,258,822","SWAP"],["btn-away","182,570,282,614","PUT AWAY"]]
+cartaps 62s by pc-car-1
