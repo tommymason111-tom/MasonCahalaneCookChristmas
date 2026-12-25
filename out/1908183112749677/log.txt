@@ -1,2 +1,0 @@
-SH9 44s programs 159
-SH9 44s PROBLEMS 1 warning sharper: strips could not be checked
