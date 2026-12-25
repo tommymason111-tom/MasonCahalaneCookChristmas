@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; cd $S/vrwork; rm -f $S/li/bab.log; for i in $(seq 1 $1); do for k in old new unlit; do R=$S/t/light; X=; [ $k = old ] && R=$S/t/_next; [ $k = unlit ] && X='&lit=0'; DEV=quest NODE_PATH=$(npm root -g) WORK=$S/vrwork ROOT=$R NODRAW=1 NOTRACK=1 timeout 100 node run.cjs $S/li/t_busy.js $k tewkes tommy "$X" 2>&1 | grep "pictures, middle" | cut -c1-120 >> $S/li/bab.log; done; done; echo done >> $S/li/bab.log
