@@ -1,6 +1,0 @@
-k1t.1 16s in {"little":[true,0,97,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":159}
-k1t.1 22s v tw_step draws 123 triangles 188956 
-k1t.1 27s v tw_across draws 352 triangles 719433 
-k1t.1 29s v tw_back draws 184 triangles 438187 
-k1t.1 29s memory {"geometries":494,"textures":351}
-k1t.1 29s PROBLEMS 1 warning sharper: strips could not be checked
