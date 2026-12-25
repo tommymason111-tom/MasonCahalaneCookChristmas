@@ -1,0 +1,1 @@
+cd $(dirname $0); python3 gran.py & python3 maxx.py & wait; python3 build.py stars_new.js; node --check --input-type=module < stars_new.js && for w in max grandad; do node dump.mjs stars_new.js $w $w.d.json; for p in 22 40; do python3 draw.py $w.d.json ${w}_$p.png $p & done; done; wait; python3 cmp.py
