@@ -1,1 +1,3 @@
 l5_ig 18s SAYS sharper: strips could not be checked
+l5_ig 47s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+l5_ig 53s road {"on":["len idle 1.0 4.0m","des walk 1.0 36.6m","pam walk 1.0 37.6m","wilf walk 1.0 25.9m"],"club":"away"}
