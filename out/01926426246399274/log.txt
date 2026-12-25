@@ -1,0 +1,18 @@
+f1iphone 6s ready
+f1iphone 10s in
+f1iphone 18s living_a 7596
+f1iphone 20s living_b 2098
+f1iphone 21s kitchen_a 1602
+f1iphone 23s kitchen_b 1798
+f1iphone 25s dining_a 1524
+f1iphone 27s dining_b 2425
+f1iphone 30s hall 2146
+f1iphone 32s inner 1989
+f1iphone 33s bath 1740
+f1iphone 35s spare 2067
+f1iphone 37s nan 1645
+f1iphone 39s study 1670
+f1iphone 40s util 1517
+f1iphone 42s garden_room 1480
+f1iphone 43s tree 1357
+f1iphone 43s PROBLEMS 1 warning sharper: strips could not be checked
