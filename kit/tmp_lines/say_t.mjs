@@ -29,14 +29,15 @@
 //   vanish       gone in a puff of snow, and there in another     combo        three in a row                                   boo          turned up right beside somebody (who)
 //   take         somebody's come along (who)                      left         and been left on a roof (who)                    down         they're down off it again (who)
 //   steal        somebody's mince pie, gone (who)                 doubles      three of him, made of snow                       slump        somebody's touched one, and it's gone (who)
-//   swap         he's changed places with somebody (who)          hat          an arm in the top hat                            hat.goose, hat.flags, hat.tape, hat.dinner    ...and what's come out of it
+//   swap         he's changed places with somebody (who)          hat          an arm in the top hat                            hat.goose, hat.flags, hat.tape, hat.dinner    ...and what's come out of it (or 'hat' with { what: 'goose' })
 //   car.gone     a car's vanished (owner)                         car.roof     ...and it's on a roof (owner)                    storm        a snowstorm in a room
 //   tidy         and everything's back where it was
 // FLYING (mighty)
 //   hover        palms down, stopped in the air                   thump        landed hard enough to rattle the ornaments       laser        the beams from his eyes
 //   candle       a candle lit                                     pop          a balloon popped                                 toast        something toasted
 //   melt         snow melted                                      cut          through a lamp post                              singed       somebody's hat's smoking (who)
-//   cracker      the giant cracker's out, and somebody has the other end (who)                  bang         it's gone off      bigbang      both fists together: wind and confetti
+//   cracker      the giant cracker's out, and somebody has the other end (who)                  alone        it's out, and there's nobody to pull it
+//   cracked      it's gone off (who)                              bang         both fists together: wind and confetti               trick        the hat trick: three vanishings, landed
 //   blown        somebody's gone over in it (who)                 bend         a lamp post bent into a bow                      straight     and straightened out again
 //   juggle       juggling the gnomes                              finger       a car on one finger (owner)
 // SUN POWER (sunny)
@@ -71,7 +72,7 @@ export default class Say {
 
   // (his joke names: hero.js has them, and nobody else)
   named(l) { return l && l.indexOf('{') >= 0 ? l.replace(/\{(hero|tinsel|mighty|snow|sunny)\}/g, (_, k) => { const W = this.H.me(k === 'hero' ? undefined : k); return W ? W.name : 'Jimmy'; }) : l; }
-  say(m, o) { if (this.dead) return false; m = ALSO[m] || m; const S = SAY[m]; if (!S) return false; o = o || NONE; const was = this.last.get(m), gap = o.who ? Math.min(S.gap || 9, 2.5) : S.gap || 9; if (was !== undefined && this.t - was < gap && !o.must) return false; return this.go(m, S.by ? S.by[this.H.on] || S.by._ || NONE : S, o, m === 'off'); }
+  say(m, o) { if (this.dead) return false; m = ALSO[m] || m; o = o || NONE; if (o.what && SAY[m + '.' + o.what]) m += '.' + o.what; const S = SAY[m]; if (!S) return false; const was = this.last.get(m), gap = o.who ? Math.min(S.gap || 9, 2.5) : S.gap || 9; if (was !== undefined && this.t - was < gap && !o.must) return false; return this.go(m, S.by ? S.by[this.H.on] || S.by._ || NONE : S, o, m === 'off'); }
   go(m, M, o, now) {
     const first = !this.done.has(m), at = o.pos || o.at || null, w = o.who || null, me = this.g.me || 'jimmy', must = o.must || m === 'on' || now; this.done.add(m); this.last.set(m, this.t); if (m !== 'idle') this.idleT = 25; let any = false, own = null;
     // whoever it's happened to: straight away
