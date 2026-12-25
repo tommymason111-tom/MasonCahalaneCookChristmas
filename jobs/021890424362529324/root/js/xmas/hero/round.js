@@ -83,6 +83,7 @@ export class Round {
 
   // ---------------------------------------------------------------- on his wrist (card.js): along the top of the card, from x to x + w; and the watch's own face
   head(g, x, w) {
+    const K = this.H.g.wrist; if (K && K.big === this) return;      // (the big figures sit just here: wrist.js glance)
     const run = this.st === 'run', low = this.st === 'run' && this.sec <= LAST; if (!run) { g.fillStyle = '#ffffff'; words(g, this.said, x, 3, w, 24, 13, { most: 2, weight: 700, align: 'left', mid: true }); return; }
     g.fillStyle = low ? '#ffc2ae' : '#ffffff'; V.fit(g, clock(this.left), x, 15.6, w * 0.5, 23, V.TEXT, 700, 'left'); const m = this.run > 1; g.fillStyle = GOLD; V.fit(g, num(this.score), x + w * 0.54, m ? 11.6 : 15.6, w * 0.46, m ? 14 : 17, V.TEXT, 700, 'left'); if (m) { g.fillStyle = '#ffffff'; V.fit(g, 'x' + Math.min(MOST, this.run), x + w * 0.54, 23, w * 0.46, 8.6, V.TEXT, 700, 'left'); } }
   // the big figures over his wrist: the time, and the score smaller under it. The last ten seconds it's red all over. (wrist.js asks for it only while he's looking)
