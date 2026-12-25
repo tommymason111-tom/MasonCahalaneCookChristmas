@@ -1,0 +1,8 @@
+cd /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/qa10
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/wt10 TAG=WS9 IDS=sophie,lisa,joan N=8 timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=sandybay&mode=roam" "" 1280 720 ws.js > WS9.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/base10 TAG=BW2 IDS=sophie,lisa,joan N=8 timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=sandybay&mode=roam" "" 1280 720 ws.js > BW2.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/wt10 TAG=N9_tw IDS=sophie SCEN=tw timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=tewkes&mode=roam" "" 1280 720 dr.js > N9_tw.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/base10 TAG=B2_tw IDS=sophie SCEN=tw timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=tewkes&mode=roam" "" 1280 720 dr.js > B2_tw.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/wt10 TAG=CU9 IDS=sophie timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=sandybay&mode=roam" "" 1280 720 cu.js > CU9.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/base10 TAG=BCU IDS=sophie timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=sandybay&mode=roam" "" 1280 720 cu.js > BCU.log 2>&1
+echo DONE > batch.done

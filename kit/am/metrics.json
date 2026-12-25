@@ -1,0 +1,544 @@
+{
+ "setoff": {
+  "joan": {
+   "base": {
+    "wind-up before moving (s)": 0.133,
+    "weight shift sideways before moving (cm)": 0.0,
+    "sink before moving (cm)": 0.0,
+    "accel first step / peak": "1.90 / 1.90 m/s2"
+   },
+   "new": {
+    "wind-up before moving (s)": 0.333,
+    "weight shift sideways before moving (cm)": 2.5,
+    "sink before moving (cm)": 1.3,
+    "accel first step / peak": "2.35 / 2.35 m/s2"
+   }
+  },
+  "jimmy": {
+   "base": {
+    "wind-up before moving (s)": 0.133,
+    "weight shift sideways before moving (cm)": 0.1,
+    "sink before moving (cm)": 0.1,
+    "accel first step / peak": "1.90 / 1.90 m/s2"
+   },
+   "new": {
+    "wind-up before moving (s)": 0.533,
+    "weight shift sideways before moving (cm)": 3.1,
+    "sink before moving (cm)": 1.6,
+    "accel first step / peak": "1.49 / 1.49 m/s2"
+   }
+  },
+  "michael": {
+   "base": {
+    "wind-up before moving (s)": 0.133,
+    "weight shift sideways before moving (cm)": 0.3,
+    "sink before moving (cm)": 0.0,
+    "accel first step / peak": "1.90 / 1.90 m/s2"
+   },
+   "new": {
+    "wind-up before moving (s)": 0.633,
+    "weight shift sideways before moving (cm)": 3.0,
+    "sink before moving (cm)": 1.5,
+    "accel first step / peak": "1.27 / 1.27 m/s2"
+   }
+  },
+  "lisa": {
+   "base": {
+    "wind-up before moving (s)": 0.133,
+    "weight shift sideways before moving (cm)": 0.0,
+    "sink before moving (cm)": -0.0,
+    "accel first step / peak": "1.90 / 1.90 m/s2"
+   },
+   "new": {
+    "wind-up before moving (s)": 0.5,
+    "weight shift sideways before moving (cm)": 2.8,
+    "sink before moving (cm)": 1.4,
+    "accel first step / peak": "1.56 / 1.56 m/s2"
+   }
+  }
+ },
+ "stop": {
+  "joan": {
+   "base": {
+    "chest carries on past the stop (deg)": 0.2,
+    "rebound back past rest (deg)": 0.2,
+    "chest peak after stop (ms)": 933,
+    "head peak after stop (ms)": 800,
+    "hand swings on forward (cm)": 0.1
+   },
+   "new": {
+    "chest carries on past the stop (deg)": 4.3,
+    "rebound back past rest (deg)": -1.3,
+    "chest peak after stop (ms)": 67,
+    "head peak after stop (ms)": 433,
+    "hand swings on forward (cm)": 5.7
+   }
+  },
+  "jimmy": {
+   "base": {
+    "chest carries on past the stop (deg)": 6.3,
+    "rebound back past rest (deg)": -0.2,
+    "chest peak after stop (ms)": 0,
+    "head peak after stop (ms)": 0,
+    "hand swings on forward (cm)": 52.5
+   },
+   "new": {
+    "chest carries on past the stop (deg)": 12.7,
+    "rebound back past rest (deg)": -0.6,
+    "chest peak after stop (ms)": 67,
+    "head peak after stop (ms)": 0,
+    "hand swings on forward (cm)": 8.1
+   }
+  },
+  "michael": {
+   "base": {
+    "chest carries on past the stop (deg)": 0.6,
+    "rebound back past rest (deg)": -0.0,
+    "chest peak after stop (ms)": 300,
+    "head peak after stop (ms)": 633,
+    "hand swings on forward (cm)": 0.7
+   },
+   "new": {
+    "chest carries on past the stop (deg)": 2.8,
+    "rebound back past rest (deg)": -0.2,
+    "chest peak after stop (ms)": 0,
+    "head peak after stop (ms)": 400,
+    "hand swings on forward (cm)": 7.2
+   }
+  },
+  "lisa": {
+   "base": {
+    "chest carries on past the stop (deg)": 1.3,
+    "rebound back past rest (deg)": -0.4,
+    "chest peak after stop (ms)": 0,
+    "head peak after stop (ms)": 900,
+    "hand swings on forward (cm)": 0.2
+   },
+   "new": {
+    "chest carries on past the stop (deg)": 4.3,
+    "rebound back past rest (deg)": -0.9,
+    "chest peak after stop (ms)": 100,
+    "head peak after stop (ms)": 333,
+    "hand swings on forward (cm)": 32.2
+   }
+  }
+ },
+ "turn": {
+  "joan": {
+   "base": {
+    "turn (deg)": 142,
+    "body speed in first 1/30 s, % of peak (slow in)": 100,
+    "head ahead of body at 25% of the turn (deg)": -0.4,
+    "head dips mid-turn (deg)": 0.0,
+    "peak body turn speed (deg/s)": 430
+   },
+   "new": {
+    "turn (deg)": 143,
+    "body speed in first 1/30 s, % of peak (slow in)": 10,
+    "head ahead of body at 25% of the turn (deg)": 28.3,
+    "head dips mid-turn (deg)": 3.0,
+    "peak body turn speed (deg/s)": 266
+   }
+  },
+  "jimmy": {
+   "base": {
+    "turn (deg)": 142,
+    "body speed in first 1/30 s, % of peak (slow in)": 100,
+    "head ahead of body at 25% of the turn (deg)": -1.4,
+    "head dips mid-turn (deg)": 2.0,
+    "peak body turn speed (deg/s)": 430
+   },
+   "new": {
+    "turn (deg)": 143,
+    "body speed in first 1/30 s, % of peak (slow in)": 5,
+    "head ahead of body at 25% of the turn (deg)": 26.1,
+    "head dips mid-turn (deg)": 3.8,
+    "peak body turn speed (deg/s)": 227
+   }
+  },
+  "michael": {
+   "base": {
+    "turn (deg)": 142,
+    "body speed in first 1/30 s, % of peak (slow in)": 100,
+    "head ahead of body at 25% of the turn (deg)": 1.4,
+    "head dips mid-turn (deg)": 0.6,
+    "peak body turn speed (deg/s)": 430
+   },
+   "new": {
+    "turn (deg)": 143,
+    "body speed in first 1/30 s, % of peak (slow in)": 6,
+    "head ahead of body at 25% of the turn (deg)": 23.9,
+    "head dips mid-turn (deg)": 3.1,
+    "peak body turn speed (deg/s)": 234
+   }
+  },
+  "lisa": {
+   "base": {
+    "turn (deg)": 142,
+    "body speed in first 1/30 s, % of peak (slow in)": 100,
+    "head ahead of body at 25% of the turn (deg)": 0.0,
+    "head dips mid-turn (deg)": 0.1,
+    "peak body turn speed (deg/s)": 430
+   },
+   "new": {
+    "turn (deg)": 143,
+    "body speed in first 1/30 s, % of peak (slow in)": 7,
+    "head ahead of body at 25% of the turn (deg)": 24.9,
+    "head dips mid-turn (deg)": 4.0,
+    "peak body turn speed (deg/s)": 244
+   }
+  }
+ },
+ "sit": {
+  "joan": {
+   "base": {
+    "trunk hinges forward (deg)": 0.0,
+    "hips squash (%)": 0,
+    "volume kept (product)": 1
+   },
+   "new": {
+    "trunk hinges forward (deg)": 11.4,
+    "hips squash (%)": 1.6,
+    "volume kept (product)": 1.0
+   }
+  },
+  "jimmy": {
+   "base": {
+    "trunk hinges forward (deg)": 0.0,
+    "hips squash (%)": 0,
+    "volume kept (product)": 1
+   },
+   "new": {
+    "trunk hinges forward (deg)": 13.0,
+    "hips squash (%)": 2.3,
+    "volume kept (product)": 1.0
+   }
+  },
+  "michael": {
+   "base": {
+    "trunk hinges forward (deg)": 0.0,
+    "hips squash (%)": 0,
+    "volume kept (product)": 1
+   },
+   "new": {
+    "trunk hinges forward (deg)": 12.2,
+    "hips squash (%)": 2.0,
+    "volume kept (product)": 1.0
+   }
+  },
+  "lisa": {
+   "base": {
+    "trunk hinges forward (deg)": 0.0,
+    "hips squash (%)": 0,
+    "volume kept (product)": 1
+   },
+   "new": {
+    "trunk hinges forward (deg)": 12.5,
+    "hips squash (%)": 2.0,
+    "volume kept (product)": 1.0
+   }
+  }
+ },
+ "stand": {
+  "joan": {
+   "base": {
+    "trunk forward 8 deg at (ms)": 400,
+    "hips up 3 cm at (ms)": 33,
+    "peak trunk lean (deg)": 13.8
+   },
+   "new": {
+    "trunk forward 8 deg at (ms)": 67,
+    "hips up 3 cm at (ms)": 367,
+    "peak trunk lean (deg)": 30.2
+   }
+  },
+  "jimmy": {
+   "base": {
+    "trunk forward 8 deg at (ms)": 333,
+    "hips up 3 cm at (ms)": 33,
+    "peak trunk lean (deg)": 20.1
+   },
+   "new": {
+    "trunk forward 8 deg at (ms)": 67,
+    "hips up 3 cm at (ms)": 367,
+    "peak trunk lean (deg)": 30.7
+   }
+  },
+  "michael": {
+   "base": {
+    "trunk forward 8 deg at (ms)": 400,
+    "hips up 3 cm at (ms)": 33,
+    "peak trunk lean (deg)": 10.9
+   },
+   "new": {
+    "trunk forward 8 deg at (ms)": 67,
+    "hips up 3 cm at (ms)": 367,
+    "peak trunk lean (deg)": 30.9
+   }
+  },
+  "lisa": {
+   "base": {
+    "trunk forward 8 deg at (ms)": 400,
+    "hips up 3 cm at (ms)": 33,
+    "peak trunk lean (deg)": 13.7
+   },
+   "new": {
+    "trunk forward 8 deg at (ms)": 67,
+    "hips up 3 cm at (ms)": 367,
+    "peak trunk lean (deg)": 30.0
+   }
+  }
+ },
+ "react": {
+  "joan": {
+   "base": {
+    "recoil (deg)": 2.0,
+    "peak at (ms)": 533,
+    "rebound past upright (deg)": 0,
+    "chest hunch (%)": 0
+   },
+   "new": {
+    "recoil (deg)": 3.1,
+    "peak at (ms)": 233,
+    "rebound past upright (deg)": 1.3,
+    "chest hunch (%)": 1.5
+   }
+  },
+  "jimmy": {
+   "base": {
+    "recoil (deg)": 2.1,
+    "peak at (ms)": 600,
+    "rebound past upright (deg)": 0,
+    "chest hunch (%)": 0
+   },
+   "new": {
+    "recoil (deg)": 3.9,
+    "peak at (ms)": 533,
+    "rebound past upright (deg)": 0.6,
+    "chest hunch (%)": 3.0
+   }
+  },
+  "michael": {
+   "base": {
+    "recoil (deg)": 2.5,
+    "peak at (ms)": 567,
+    "rebound past upright (deg)": 2.4,
+    "chest hunch (%)": 0
+   },
+   "new": {
+    "recoil (deg)": 1.8,
+    "peak at (ms)": 600,
+    "rebound past upright (deg)": 0,
+    "chest hunch (%)": 1.8
+   }
+  },
+  "lisa": {
+   "base": {
+    "recoil (deg)": 1.9,
+    "peak at (ms)": 567,
+    "rebound past upright (deg)": 0,
+    "chest hunch (%)": 0
+   },
+   "new": {
+    "recoil (deg)": 4.7,
+    "peak at (ms)": 500,
+    "rebound past upright (deg)": 0.6,
+    "chest hunch (%)": 2.2
+   }
+  }
+ },
+ "reach": {
+  "joan": {
+   "base": {
+    "hand path bow (sagitta / chord, %)": 39.9,
+    "counter-movement before the reach (cm)": -0.0,
+    "reach (cm)": 91.9
+   },
+   "new": {
+    "hand path bow (sagitta / chord, %)": 37.9,
+    "counter-movement before the reach (cm)": 0.2,
+    "reach (cm)": 91.7
+   }
+  },
+  "jimmy": {
+   "base": {
+    "hand path bow (sagitta / chord, %)": 39.6,
+    "counter-movement before the reach (cm)": -0.0,
+    "reach (cm)": 105.8
+   },
+   "new": {
+    "hand path bow (sagitta / chord, %)": 38.0,
+    "counter-movement before the reach (cm)": 0.3,
+    "reach (cm)": 107.1
+   }
+  },
+  "michael": {
+   "base": {
+    "hand path bow (sagitta / chord, %)": 38.3,
+    "counter-movement before the reach (cm)": -0.0,
+    "reach (cm)": 103.4
+   },
+   "new": {
+    "hand path bow (sagitta / chord, %)": 0.0,
+    "counter-movement before the reach (cm)": -0.0,
+    "reach (cm)": 0.3
+   }
+  },
+  "lisa": {
+   "base": {
+    "hand path bow (sagitta / chord, %)": 38.0,
+    "counter-movement before the reach (cm)": -0.0,
+    "reach (cm)": 93.6
+   },
+   "new": {
+    "hand path bow (sagitta / chord, %)": 36.9,
+    "counter-movement before the reach (cm)": 0.2,
+    "reach (cm)": 93.1
+   }
+  }
+ },
+ "talk": {
+  "joan": {
+   "base": {
+    "body turned toward you (deg)": 0.0
+   },
+   "new": {
+    "body turned toward you (deg)": 86.4
+   }
+  },
+  "jimmy": {
+   "base": {
+    "body turned toward you (deg)": 0.0
+   },
+   "new": {
+    "body turned toward you (deg)": 86.3
+   }
+  },
+  "michael": {
+   "base": {
+    "body turned toward you (deg)": 0.0
+   },
+   "new": {
+    "body turned toward you (deg)": 85.9
+   }
+  },
+  "lisa": {
+   "base": {
+    "body turned toward you (deg)": 0.0
+   },
+   "new": {
+    "body turned toward you (deg)": 86.4
+   }
+  }
+ },
+ "idle": {
+  "joan": {
+   "base": {
+    "ribcage widening front-back (%)": 0,
+    "breath period (s)": null,
+    "volume drift (max |prod-1|)": 0,
+    "L/R arm mirror difference (deg, 0 = twins)": 13.4,
+    "shoulder tilt range (deg)": 4.0,
+    "hip tilt range (deg)": 5.2
+   },
+   "new": {
+    "ribcage widening front-back (%)": 1.31,
+    "breath period (s)": 3.47,
+    "volume drift (max |prod-1|)": 0.0,
+    "L/R arm mirror difference (deg, 0 = twins)": 11.5,
+    "shoulder tilt range (deg)": 5.8,
+    "hip tilt range (deg)": 7.5
+   }
+  },
+  "jimmy": {
+   "base": {
+    "ribcage widening front-back (%)": 0,
+    "breath period (s)": null,
+    "volume drift (max |prod-1|)": 0,
+    "L/R arm mirror difference (deg, 0 = twins)": 8.4,
+    "shoulder tilt range (deg)": 4.0,
+    "hip tilt range (deg)": 5.2
+   },
+   "new": {
+    "ribcage widening front-back (%)": 1.2,
+    "breath period (s)": 5.33,
+    "volume drift (max |prod-1|)": 0.0,
+    "L/R arm mirror difference (deg, 0 = twins)": 20.4,
+    "shoulder tilt range (deg)": 5.8,
+    "hip tilt range (deg)": 7.5
+   }
+  },
+  "michael": {
+   "base": {
+    "ribcage widening front-back (%)": 0,
+    "breath period (s)": null,
+    "volume drift (max |prod-1|)": 0,
+    "L/R arm mirror difference (deg, 0 = twins)": 8.6,
+    "shoulder tilt range (deg)": 12.0,
+    "hip tilt range (deg)": 14.9
+   },
+   "new": {
+    "ribcage widening front-back (%)": 1.2,
+    "breath period (s)": 4.13,
+    "volume drift (max |prod-1|)": 0.0,
+    "L/R arm mirror difference (deg, 0 = twins)": 22.2,
+    "shoulder tilt range (deg)": 9.9,
+    "hip tilt range (deg)": 18.7
+   }
+  },
+  "lisa": {
+   "base": {
+    "ribcage widening front-back (%)": 0,
+    "breath period (s)": null,
+    "volume drift (max |prod-1|)": 0,
+    "L/R arm mirror difference (deg, 0 = twins)": 16.6,
+    "shoulder tilt range (deg)": 4.0,
+    "hip tilt range (deg)": 5.2
+   },
+   "new": {
+    "ribcage widening front-back (%)": 1.2,
+    "breath period (s)": 4.1,
+    "volume drift (max |prod-1|)": 0.0,
+    "L/R arm mirror difference (deg, 0 = twins)": 16.8,
+    "shoulder tilt range (deg)": 2.9,
+    "hip tilt range (deg)": 3.7
+   }
+  },
+  "paul": {
+   "base": {
+    "ribcage widening front-back (%)": 0,
+    "breath period (s)": null,
+    "volume drift (max |prod-1|)": 0,
+    "L/R arm mirror difference (deg, 0 = twins)": 3.8,
+    "shoulder tilt range (deg)": 4.0,
+    "hip tilt range (deg)": 5.2
+   },
+   "new": {
+    "ribcage widening front-back (%)": 1.2,
+    "breath period (s)": 4.37,
+    "volume drift (max |prod-1|)": 0.0,
+    "L/R arm mirror difference (deg, 0 = twins)": 15.7,
+    "shoulder tilt range (deg)": 5.8,
+    "hip tilt range (deg)": 7.5
+   }
+  },
+  "karen": {
+   "base": {
+    "ribcage widening front-back (%)": 0,
+    "breath period (s)": null,
+    "volume drift (max |prod-1|)": 0,
+    "L/R arm mirror difference (deg, 0 = twins)": 4.0,
+    "shoulder tilt range (deg)": 4.0,
+    "hip tilt range (deg)": 5.2
+   },
+   "new": {
+    "ribcage widening front-back (%)": 1.2,
+    "breath period (s)": 4.17,
+    "volume drift (max |prod-1|)": 0.0,
+    "L/R arm mirror difference (deg, 0 = twins)": 20.4,
+    "shoulder tilt range (deg)": 5.8,
+    "hip tilt range (deg)": 7.5
+   }
+  }
+ }
+}
