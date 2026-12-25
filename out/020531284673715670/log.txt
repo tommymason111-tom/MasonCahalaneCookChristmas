@@ -1,0 +1,47 @@
+B_look_tw 5s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+B_look_tw 21s programs 107 memory {"geometries":288,"textures":225}
+B_look_tw 32s step draws 108 triangles 213399
+B_look_tw 45s across draws 329 triangles 808243
+B_look_tw 47s street draws 201 triangles 460986
+B_look_tw 50s street2 draws 229 triangles 575582
+B_look_tw 52s back draws 166 triangles 389189
+B_look_tw 54s lawn draws 316 triangles 745154
+B_look_tw 56s wbed draws 176 triangles 344241
+B_look_tw 58s wkit draws 172 triangles 447730
+B_look_tw 61s wroof draws 357 triangles 821986
+B_look_tw 64s lounge_a draws 240 triangles 579183
+B_look_tw 65s lounge_b draws 260 triangles 635785
+B_look_tw 68s hall_a draws 173 triangles 439009
+B_look_tw 70s hall_b draws 296 triangles 688462
+B_look_tw 72s dining_a draws 343 triangles 781506
+B_look_tw 74s dining_b draws 139 triangles 394041
+B_look_tw 76s kitchen_a draws 296 triangles 684290
+B_look_tw 78s kitchen_b draws 198 triangles 541852
+B_look_tw 80s bed_a draws 203 triangles 461130
+B_look_tw 82s bed_b draws 255 triangles 636821
+B_look_tw 84s ensuite_a draws 256 triangles 594007
+B_look_tw 85s ensuite_b draws 185 triangles 435349
+B_look_tw 87s bed2_a draws 186 triangles 452944
+B_look_tw 89s bed2_b draws 311 triangles 724733
+B_look_tw 90s bath_a draws 158 triangles 322361
+B_look_tw 93s bath_b draws 310 triangles 723730
+B_look_tw 95s study_a draws 277 triangles 610312
+B_look_tw 96s study_b draws 172 triangles 503573
+B_look_tw 98s utility_a draws 339 triangles 757746
+B_look_tw 100s utility_b draws 156 triangles 461072
+B_look_tw 102s gardenroom_a draws 364 triangles 837618
+B_look_tw 103s gardenroom_b draws 112 triangles 227859
+B_look_tw 105s deck_a draws 343 triangles 767763
+B_look_tw 106s deck_b draws 147 triangles 336220
+B_look_tw 108s garden_a draws 222 triangles 420818
+B_look_tw 110s garden_b draws 225 triangles 612043
+B_look_tw 111s side_a draws 203 triangles 393309
+B_look_tw 112s side_b draws 266 triangles 680730
+B_look_tw 114s front_a draws 226 triangles 505045
+B_look_tw 116s front_b draws 327 triangles 815044
+B_look_tw 117s road_a draws 179 triangles 400772
+B_look_tw 119s road_b draws 340 triangles 882699
+B_look_tw 119s programs after 141
+B_look_tw 119s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
