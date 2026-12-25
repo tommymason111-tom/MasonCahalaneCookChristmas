@@ -24,7 +24,7 @@
 //   sfx: the sound it comes up with. card()  a menu's come up in the headset (Y): for the one that's changed your size
 import * as THREE from 'three';
 import { Popup } from './popup.js';
-import { picture } from '../../pace.js'; import { shaders } from '../../early.js';
+import { picture } from '../../pace.js'; import { shaders } from '../../early.js'; import { inStrips, picInStrips } from '../../sharper.js';
 import { found as inBook } from '../book.js';
 const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'phone', 'scooter', 'plug', 'headset', 'stars', 'clubhouse', 'decor', 'glue', 'comics'];
 
@@ -71,6 +71,6 @@ export class Extras {
   // a new game, the secret mode, out of the headset: everything back as it was
   clear() { if (this.away) this.away.home({ now: true }); this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
   // (its shaders are made one to a picture of the game, and its pictures go to the graphics chip the same way: the wood has nine, and all at once they held up whichever picture of the street you were in the middle of)
-  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; R.initTexture(t); await picture(); if (this.dead) return; } }
+  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await inStrips(R, t, picture, 0.5, 2e5) && !await picInStrips(R, t, picture, () => 1, 5e5)) R.initTexture(t); await picture(); if (this.dead) return; } }      // (the sheet of words for the suitcase and the beach is 2 MB, and it went all at once: half a megabyte a picture)
   dispose() { this.clear(); if (this.away) this.away.dispose(); this.away = null; if (this.g.player.mine === this.mine) this.g.player.mine = null; this.pop.dispose(); this.dead = true; for (const it of this.all) try { it.off && it.off(); it.dispose && it.dispose(); } catch (e) { console.warn('extras ' + it.id, e); } this.all = []; this.by = {}; }
 }
