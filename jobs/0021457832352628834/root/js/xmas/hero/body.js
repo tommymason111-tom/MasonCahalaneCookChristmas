@@ -33,6 +33,8 @@ export class Body {
   mode(m) { this.take(); this.air = m === 'fly' ? 'fly' : 'swing'; }      // (walk: let go, and he'll be on his feet when he's down)
   push(v) { this.take(); if (this.air === 'walk') this.air = 'swing'; this.vel.add(v); if (v.y > 0) this.grounded = false; }
   set(v, k = 14) { this.easy = 0; if (this.air === 'swing' && this.rope) { this.vel.copy(v); return; } if (this.air !== 'fly') this.mode('fly'); this.want.copy(v); this.k = k; this.asked = true; }
+  // is it open above him? (not indoors, nor under the porch or the eaves)
+  sky() { const P = this.pos, S = this.H.g.solid; if (this.inside) return false; if (!S || !S.done || P.y > SKY) return true; _a.set(P.x, P.y + this.eyeUp - 0.15, P.z); _d.set(P.x, _a.y + 1, P.z); return !S.hits(_a, _d, 7, _o); }
   // the big leap: up, and the way you're walking
   leap() {
     const p = this.p; if (p.seat || p.seatAnim || p.drive || p.menuLock || p.stunned || !this.grounded || this.air === 'fly' || p.jumpY > 0) return false; this.stood(); this.steer(_d); const up = this.inside ? 3.6 : this.H.xr ? LEAP_VR : LEAP, on = this.inside ? 2 : 6.5;

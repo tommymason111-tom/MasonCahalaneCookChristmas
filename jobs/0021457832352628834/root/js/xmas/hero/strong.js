@@ -29,7 +29,7 @@ export class Strong {
     // (the quickest of the last fifth of a second: a hand's already slowing as it lets go)
     for (const h of H.hands) { const b = this.best[h.i]; b.t += dt; if (b.t > 0.2 || h.vel.lengthSq() >= b.v.lengthSq()) { b.v.copy(h.vel); b.t = 0; } }
     for (const h of H.hands) { this.wait[h.i] -= dt; if (!H.xr || !h.here || !h.grip || h.full || this.got[h.i] || this.wait[h.i] > 0) continue; const s = h.vel.length(); if (s < QUICK) continue; _d.copy(h.vel).divideScalar(s); if (_d.y < -0.8 && h.palm.y < H.eye.y - 0.5 && B.grounded) { this.wait[h.i] = 0.7; this.stamp(Math.min(2, s / 3)); continue; } if (_d.dot(h.dir) < 0.55) continue; const R = this.sky.cast(_p.copy(h.palm).addScaledVector(_d, -0.06), _d, 0.34); if (!R.what || R.what === 'food' || R.what === 'candle' || R.what === 'kit') continue; this.wait[h.i] = 0.45; H.buzz(h, 1, 90); this.hit(_p, _d, clamp(s / 4, 0.7, 1.8), 0.4); }
-    // flying at something with both fists out (with one he's lifted over it: body.js)
+    // flying right up to something with both fists out (from further off he's lifted over it: body.js lift)
     this.through -= dt; if (F && F.on && !F.hover && F.two && this.through <= 0 && B.air === 'fly') { const s = F.speed || B.vel.length(); if (s > 5 || F.want > 7) { _p.copy(B.pos).setY(H.eye.y - 0.3); _d.copy(F.dir); const R = this.sky.cast(_p, _d, 1.1 + s * 0.05); if (R.what === 'solid' && Math.abs(R.n.y) < 0.5) { this.through = 0.6; this.hit(_p, _d, 1.6, 1.2 + s * 0.05); } } } }
   off() { for (const h of this.H.hands) if (this.got[h.i] && this.M) this.M.drop(h); if (this.up && this.M) this.M.drop(this.H.hands[1]); this.got[0] = this.got[1] = this.up = false; }
 }
