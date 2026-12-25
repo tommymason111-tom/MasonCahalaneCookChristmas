@@ -44,7 +44,7 @@ const turns = async () => { going = true; try { while (Q.length || C.length) { c
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
 let off = false; export function callOff(on) { off = on; }
 const CALLED_OFF = () => { if (off) throw new Error('called off'); };
-const turn = async (chip = false, fav = !!(cur && cur.fav)) => { await new Promise(r => { r.chip = chip; r.fav = fav; r.no = count++; (chip === 'sh' ? C : Q).push(r); if (!going) turns(); }); had = given(); CALLED_OFF(); }; let had = 0;
+const turn = async (chip = false, fav = !!(cur && cur.fav)) => { const __t = performance.now(); await new Promise(r => { r.chip = chip; r.fav = fav; r.no = count++; (chip === 'sh' ? C : Q).push(r); if (!going) turns(); }); if (self.__t0 && !self.__turns) self.__turns = { fav: [0, 0, 0], not: [0, 0, 0] }; if (self.__t0) { const q = self.__turns[fav ? 'fav' : 'not'], d = performance.now() - __t; q[0]++; q[1] += d; q[2] = Math.max(q[2], d); } had = given(); CALLED_OFF(); }; let had = 0;
 export const picture = () => (!next && play && play() ? turn() : step());
 export const favour = () => (!next && play && play() ? turn(false, true) : step());
 export const another = () => (next || (play && play()) ? turn('sh') : step());
