@@ -1,0 +1,1 @@
+LP3 40s in {"little":[true,0,100,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":168}
