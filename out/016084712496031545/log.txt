@@ -1,3 +1,0 @@
-c_new3 15s stolen CARD 37..61 left, -18..0 up, 0.8 m | sat nav 22..36 left, -29..-13 up, 0.8 m | turbo 29..52 left, -51..-21 up, 0.6 m | wheel -21..21 left, -48..-16 up, 0.5 m | switch -31..-19 left, -25..-18 up, 0.7 m | straight ahead -25..25 left, -12..15 up, 0 m | IN THE WAY OF: nothing | eyes off by 0.00
-c_new3 28s PROBLEMS 2 warning sharper: strips could not be checked
-   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
