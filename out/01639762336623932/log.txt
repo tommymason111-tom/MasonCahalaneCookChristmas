@@ -1,0 +1,5 @@
+TAPC 12s SAYS sharper: strips could not be checked
+TAPC 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":8662}
+TAPC 21s 
+phone, clubhouse: checked 63 no way to tap 0
+TAPC 21s PROBLEMS 1 warning sharper: strips could not be checked
