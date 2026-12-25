@@ -1,0 +1,5 @@
+PWsandybay_hangry 26s visit 1: picked to in 9.9 s; pictures looked at 204; [ms in | in the house | all of them ready to draw | still to come | why not]
+PWsandybay_hangry 26s    0 ms: 8|8|0|
+PWsandybay_hangry 26s    how far from you (m): joan 7.3, lisa 4.1, charli 5.1, karen 5.3, paul 10.3, michael 9.6, sophie 10, jimmy 9.7
+PWsandybay_hangry 26s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
