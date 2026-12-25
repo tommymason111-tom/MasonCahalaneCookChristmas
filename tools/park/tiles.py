@@ -54,8 +54,6 @@ def mud():
     h = noise(2, 200, 1.5) * .008; wet = sm(-.2, -1.4, h / .008); c = mix(full('6d5a42') * (1 + .1 * noise(4, 400, .8))[..., None], col('40352a'), wet * .75); d, i, _ = cells(5000); st = sm(px(.008, 'mud'), px(.004, 'mud'), d[..., 0]) * (each(i[..., 0], 0, 1) > .7); c = mix(c, col('93866f'), st * .8); return level(cavity(c, h, 12, .14)), blur(h + st * .003, .8), wet * .85
 def gravel():
     d, i, p = cells(26000); e = d[..., 1] - d[..., 0]; r = sm(0, 9, e); h = (r * each(i[..., 0], .5, 1.2)) * .007; pal = np.array([col(c) for c in ('b7a88d', '9a8d78', 'cdbfa4', '8d857a', 'a98f6d', 'd9d0bf', '77706a')]); c = pal[R.integers(0, len(pal), i.max() + 1)][i[..., 0]] * each(i[..., 0], .8, 1.1)[..., None] * (.4 + .6 * sm(0, 6, e))[..., None]; c *= (1 + .06 * noise(200, 1024, 0))[..., None]; return level(np.clip(c, 0, 1)), blur(h, 1.2), np.full((S, S), .15)
-def tarmac():
-    d, i, p = cells(120000); e = d[..., 1] - d[..., 0]; t = each(i[..., 0], 0, 1); up = sm(0, 3.5, e) * (.4 + .6 * t); c = ramp(t, [(0, '35363a'), (.6, '4a4b4f'), (.9, '66666a'), (1, '8f8c86')]) * (.62 + .38 * sm(0, 3, e))[..., None]; c = mix(c, col('303135'), .35 + .12 * np.clip(noise(3, 40, 1), -1, 1)); return level(np.clip(c * 1.02, 0, 1)), blur(up, .8) * .0035, .2 + .18 * up
 def paving():      # (herringbone: 200 x 100 concrete blocks, some orange, some buff, some grey-green, gritty, each a little out of true, moss in the joints. The tint it's laid with is the average one's colour)
     w = S / 24; wx = noise(6, 60, 1.0) * 1.5; wy = noise(6, 60, 1.0) * 1.5; ax, ay = (xx + wx) % S, (yy + wy) % S; X, Y = np.floor(ax / w).astype(int), np.floor(ay / w).astype(int); k = (X - Y) % 4; lx, ly = ax / w - X, ay / w - Y
     ox = np.where(k == 1, X - 1, X) % 24; oy = np.where(k == 2, Y - 1, Y) % 24; i = oy * 24 + ox + 576 * (k > 1); u = np.where(k == 1, lx + 1, lx); v = np.where(k == 2, ly + 1, ly)      # (which block, and where in it)
@@ -64,18 +62,6 @@ def paving():      # (herringbone: 200 x 100 concrete blocks, some orange, some 
     g1, g2, g3 = noise(90, 420, .15), noise(200, 1000, .05), noise(300, 1024, 0); c = c * (1 + .075 * g1 + .07 * g2)[..., None]; pit = sm(1.35, 2.3, g1); c = mix(c, c * .6, pit * .7); c = mix(c, col('e2dccf'), sm(1.75, 2.5, g2) * .62); c = mix(c, col('4a443b'), sm(1.95, 2.7, g3) * .55)      # (its grit: pits, pale stones and dark ones)
     chip = sm(1.2, 2.2, noise(30, 160, .5)); edge = sm(13, 1, d); c = c * (1 - .16 * edge)[..., None]; c = mix(c, c * 1.16, chip * edge * .8); moss = np.clip(noise(3, 30, 1.0) * .45 + .3, 0, 1); joint = mix(full('5b5246'), col('575a40'), .7 * moss * sm(-.8, 1.2, noise(60, 400, .4))) * (1 + .12 * g2)[..., None]; c = mix(c, joint, sm(2.4, -1.4, d) * .93)
     c = mix(c, col('6a6b52'), sm(8, 0, d) * moss * .22); h = sm(-2, 11, d) * .0042 + each(i, 0, .0011) - pit * .0007 - chip * edge * .0008 + g2 * .00034 + g1 * .0003; c = level(cavity(c, h, 7, .1)); return c * (col('968e85') / c.mean((0, 1))), h, .05 * sm(0, 6, d)
-def slabs():
-    w = S / 4; d, i, lx, ly = bricks(w, w, 0, 11, .4, 5); riv = noise(3, 60, 1.4); hh = sm(-2, 10, d) * .008 + riv * .0009 * sm(0, 14, d) + noise(200, 900, .3) * .0002; c = ramp(.5 + .16 * noise(4, 200, .9), [(0, '9c9384'), (.5, 'b9ae9b'), (1, 'd0c7b6')]) * each(i, .93, 1.06)[..., None] * (1 + .04 * noise(200, 1024, .1))[..., None]; c = mix(c, col('6f685b'), sm(2, -2, d) * .85); return level(cavity(c, hh, 9, .07)), hh, .1 * sm(0, 6, d)
-def kerb():
-    w = S / 2; d, i, lx, ly = bricks(w, S, 0, 9, .3, 5); d = np.minimum(lx * w, (1 - lx) * w) - 4.5; c = full('b3aea4') * (1 + .05 * noise(3, 100, 1) + .07 * noise(200, 1024, .1))[..., None] * each(i, .95, 1.05)[..., None]; pit = sm(2.2, 2.8, noise(150, 600, .3)); c = mix(c, col('79746b'), pit * .5); c = mix(c, col('6a665f'), sm(2, -2, d) * .8); h = sm(-2, 8, d) * .006 - pit * .0012 + noise(100, 900, .5) * .0004; return level(c), h, np.full((S, S), .05)
-def paint():      # (what's painted on the road, on a piece of that same road, so it fades into it far off. 2.5 m square: along the bottom half metre a double yellow line, the kerb below it; above that a white 5 in an oval, its top to the right)
-    a = np.asarray(Image.open(f'{WORK}/tarmac_c.png').convert('RGB').resize((S, S), Image.LANCZOS)).astype('f4') / 255; b = np.asarray(Image.open(f'{WORK}/tarmac_n.png').convert('RGB').resize((S, S), Image.LANCZOS)).astype('f4') / 255; lin = lambda s: np.where(s <= .04045, s / 12.92, ((s + .055) / 1.055) ** 2.4); gam = lambda l: np.where(l <= .0031308, l * 12.92, 1.055 * np.maximum(l, 1e-9) ** (1 / 2.4) - .055)
-    g = a.mean(-1, keepdims=True); road = lin(a); road = road * next(t['mean'] for t in T if t['n'] == 'tarmac') / road.mean(); m = 2.5; u = xx / S * m; v = (S - yy) / S * m; soft = .004
-    band = lambda c, w: sm(w / 2 + soft, w / 2 - soft, np.abs(v - c)); yellow = np.maximum(band(.13, .078), band(.31, .078)); ox, oy = (u - 1.25) / 1.12, (v - 1.5) / .8; q = np.hypot(ox, oy); ring = sm(1.0, .992, q) * sm(.868, .876, q)
-    f = Image.new('L', (S, S)); from PIL import ImageDraw, ImageFont; D = ImageDraw.Draw(f); F = ImageFont.truetype('LiberationSans-Bold.ttf' if os.path.exists('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf') else 'DejaVuSans-Bold.ttf', int(S * .3)); x0, y0, x1, y1 = D.textbbox((0, 0), '5', font=F); t = Image.new('L', (x1 - x0, y1 - y0)); ImageDraw.Draw(t).text((-x0, -y0), '5', font=F, fill=255)
-    pw, ph = int(.62 / m * S), int(1.02 / m * S); t = t.resize((pw, ph), Image.LANCZOS).rotate(-90, expand=True); f.paste(t, (int(1.25 / m * S - t.width / 2), int(S - 1.5 / m * S - t.height / 2))); white = np.maximum(ring, np.asarray(f).astype('f4') / 255)
-    worn = np.clip(1.02 - .5 * sm(.9, 2.6, noise(60, 700, .35)) - .16 * sm(.4, 2, noise(4, 40, 1)) - .35 * sm(.62, .2, g[..., 0] / g.mean() * .55), 0, 1); dirt = 1 - .1 * np.clip(noise(3, 60, 1), -1, 1.5); y_, w_ = lin(col('deb94e')), lin(col('d9d8d2')); k = (np.maximum(yellow, white) * worn)[..., None]; c = road * (1 - k) + np.where((white > yellow)[..., None], w_, y_) * dirt[..., None] * k
-    return gam(np.clip(c, 0, 1)), (b, k[..., 0]), None
 def hedge():
     n = 16000; g = R.random((n, 1)); c = mix(col('2f5a22'), col('6f9a3c'), g ** 1.6) * R.uniform(.75, 1.15, (n, 1)); C, H = strokes(n, px(.036, 'hedge'), px(.0075, 'hedge'), None, c.astype('f4'), lambda n: R.random(n) * .05, .35, 44); b = H == 0; C[b] = col('14200d'); sh = sm(.0, .045, blur(H, 2)); C = C * (.42 + .62 * sh)[..., None]; return level(np.clip(C, 0, 1), k=.6), blur(H, 1.0) * .5, .5 * sm(.012, .03, H)
 def water():
@@ -110,20 +96,18 @@ def tiles():      # (flat interlocking tiles, eight across, eight courses of 30 
 def pantile():      # (pressed roll tiles: eight rolls across, eight courses of 30 cm; gritty)
     w = S / 8; r = np.floor(yy / w).astype(int); ly = yy / w - r; lx = xx / w - np.floor(xx / w); c0 = np.floor(xx / w).astype(int); i = (r % 8) * 8 + c0 % 8; roll = np.where(lx < .42, np.sin(lx / .42 * np.pi) ** .8, 0) * .03 + np.where(lx >= .42, -(1 - ((lx - .71) / .29) ** 2) * .005, 0); g = noise(150, 1024, .1); h = roll + ly * .016 + g * .00035; h = np.where(ly > .975, h - (ly - .975) / .025 * .014, h); c = np.ones((S, S, 3), 'f4') * .74 * each(i, .92, 1.07)[..., None] * (1 + .07 * g + .05 * noise(3, 60, 1))[..., None]
     edge = sm(.05, 0, np.abs(lx - .44)) * .4 + sm(.05, 0, np.minimum(lx, 1 - lx)) * .3; sh = .38 + .62 * sm(0, .08, ly + (roll - .01) * 1.2); c = c * (sh * (1 - edge) * (1 - .3 * sm(.965, .99, ly)))[..., None]; return np.clip(c, 0, 1), h, np.full((S, S), .18)
-def deck():      # (twelve boards of 15 cm, lying along; fine grooves; a dark gap between)
-    n = 12; w = S / n; r = np.floor(yy / w).astype(int); ly = yy / w - r; e = np.minimum(ly, 1 - ly) * w; g = noise(5, 600, .8, 1, .03); gr = .5 + .5 * np.cos(ly * 2 * np.pi * 15); gap = sm(5.5, 2.5, e); h = sm(2, 9, e) * .006 + gr * .0011 + g * .00015; c = np.ones((S, S, 3), 'f4') * .8 * R.uniform(.9, 1.08, n).astype('f4')[r % n][..., None] * (1 + .035 * g - .1 * (1 - gr))[..., None]; c *= (1 - .88 * gap)[..., None]; j = np.zeros((S, S), 'f4')
-    for k in range(n): x0 = R.random() * S; dd = np.abs((xx - x0 + S / 2) % S - S / 2); j = np.maximum(j, sm(3.5, 1.5, dd) * (r % n == k))
-    c *= (1 - .8 * j)[..., None]; return np.clip(c, 0, 1), h - j * .004, .1 * (1 - gap)
 def upvc():
     c = np.ones((S, S, 3), 'f4') * .95 * (1 + .007 * noise(2, 14, 1, .25, 1.0) - .012 * np.clip(noise(3, 200, .8, .12, 1.0), 0, 3))[..., None]; return np.clip(c, 0, 1), noise(3, 40, 1) * .00004, np.full((S, S), .62)
 def plain(): return np.ones((S, S, 3), 'f4'), np.zeros((S, S), 'f4'), np.zeros((S, S))
 
 def save(n, c, h, g):
-    if isinstance(h, tuple):      # (laid over another's bumps: those, half filled in under the paint)
-        b, k = h; b = b.copy(); b[..., :2] = .5 + (b[..., :2] - .5) * (1 - .5 * k)[..., None]; small = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('u1')).resize((OUT, OUT), Image.BOX); small(c).save(f'{WORK}/{n}_c.png'); small(b).save(f'{WORK}/{n}_n.png'); return
     d = M[n] / S; k = 1.0; gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * d); gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * d); nx, ny = -gx * k, gy * k; l = np.sqrt(nx * nx + ny * ny + 1); N = np.stack([nx / l, ny / l], -1); half = lambda a: (a[0::2, 0::2] + a[1::2, 0::2] + a[0::2, 1::2] + a[1::2, 1::2]) / 4
     lin = lambda s: np.where(s <= .04045, s / 12.92, ((np.maximum(s, 0) + .055) / 1.055) ** 2.4); gam = lambda l: np.where(l <= .0031308, l * 12.92, 1.055 * np.maximum(l, 1e-9) ** (1 / 2.4) - .055)
     C = gam(half(lin(np.clip(c, 0, 1)))); N = half(N); g = half(np.asarray(g, 'f4')); os.makedirs(WORK, exist_ok=True)
     Image.fromarray((np.clip(C, 0, 1) * 255 + .5).astype('u1')).save(f'{WORK}/{n}_c.png'); Image.fromarray((np.clip(np.dstack([N[..., 0] * .5 + .5, N[..., 1] * .5 + .5, np.clip(g, 0, 1) * .45]), 0, 1) * 255 + .5).astype('u1')).save(f'{WORK}/{n}_n.png')
 if __name__ == '__main__':
-    for n in sys.argv[1:] or [t['n'] for t in T if not t.get('flat')]: seed(n); save(n, *globals()[n]()); print(n, flush=True)
+    import ground      # (the road, what's painted on it, the kerbs, the slabs and the decking: stone by stone)
+    for n in sys.argv[1:] or [t['n'] for t in T if not t.get('flat')]:
+        if n in ground.MADE: q = ground.MADE[n](); os.makedirs(WORK, exist_ok=True); [Image.fromarray(q[k]).save(f'{WORK}/{n}_{k}.png') for k in 'cn']
+        else: seed(n); save(n, *globals()[n]())
+        print(n, flush=True)

@@ -10,7 +10,7 @@
 //   the side      the brick path, the grass strip with the green rotary line (yellow lines) and a patch of artificial grass,
 //                 the green & white metal shed, the black side gate, a bike against the wall
 //   the front     the red block-paved drive, the conifer (lit up for Christmas), the pink hydrangea, the box balls and a
-//                 photinia in a curved bed, a cordyline in a cobalt pot by the porch, hanging baskets, the privet hedge, and
+//                 photinia in a curved bed, a cordyline in a cobalt pot under the front wall, hanging baskets, the privet hedge, and
 //                 Nan's silver little hatchback on the drive
 import * as THREE from 'three';
 import { step } from '../pace.js';
@@ -327,8 +327,9 @@ export async function buildGarden(C, H) {
     for (const [x, z] of [[cx - 1.6, z0 - 0.3], [cx + 0.2, z0 - 0.28], [cx + 1.8, z0 - 0.3]]) { instead(k, ['out-whitepot', 'out-basket-plant'], [set(x, 0.29, z), grow(x, 0.49, z, x * 5, 0.52, { by: 0.012 })], () => { k.box(0.26, 0.24, 0.26, x, 0.12, z, 0xf4f4f0); bush(x, 0.3, z, 0.14, [0x3a6a2a, 0x2e5a22], 10); }); k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: 0.4 }); await step(); } }
   await step();
   out.bed = BED;
-  // the cobalt blue pot with the cordyline by the porch, hanging baskets on the brick corners, a wreath on the porch post
-  { const px = -1.3, pz = 0.5; instead(k, ['out-bluepot', 'out-cordyline'], [set(px, 0, pz), grow(px, 0.395, pz, 0.8, 1, { by: 0.05, leaves: 0.004 })], () => { k.cyl(0.22, 0.16, 0.42, px, 0.21, pz, 0x1a3aa8, 16); k.cyl(0.22, 0.22, 0.02, px, 0.42, pz, 0x2a1e14, 16); for (let i = 0; i < 26; i++) { const a = i * 2.4, up = 0.3 + (i % 5) * 0.12; stick(k, new THREE.Vector3(px, 0.6, pz), new THREE.Vector3(px + Math.cos(a) * 0.45, 0.6 + up + 0.4, pz + Math.sin(a) * 0.45), 0.012, 0.004, [0x4a6a2a, 0x5a7a32, 0x3a5a24][i % 3], 3); } stick(k, new THREE.Vector3(px, 0.42, pz), new THREE.Vector3(px, 0.75, pz), 0.04, 0.035, 0x6a5a3a, 6); });
+  // the cobalt blue pot with the cordyline against the front wall, at the far end of the living room's window (by the porch it stood in the way out to the left, and the view),
+  // hanging baskets on the brick corners, a wreath on the porch post
+  { const px = -4.6, pz = 0.14; instead(k, ['out-bluepot', 'out-cordyline'], [set(px, 0, pz), grow(px, 0.395, pz, 0.8, 1, { by: 0.05, leaves: 0.004 })], () => { k.cyl(0.22, 0.16, 0.42, px, 0.21, pz, 0x1a3aa8, 16); k.cyl(0.22, 0.22, 0.02, px, 0.42, pz, 0x2a1e14, 16); for (let i = 0; i < 26; i++) { const a = i * 2.4, up = 0.3 + (i % 5) * 0.12; stick(k, new THREE.Vector3(px, 0.6, pz), new THREE.Vector3(px + Math.cos(a) * 0.45, 0.6 + up + 0.4, pz + Math.sin(a) * 0.45), 0.012, 0.004, [0x4a6a2a, 0x5a7a32, 0x3a5a24][i % 3], 3); } stick(k, new THREE.Vector3(px, 0.42, pz), new THREE.Vector3(px, 0.75, pz), 0.04, 0.035, 0x6a5a3a, 6); });
     k.blockers.push({ x0: px - 0.25, x1: px + 0.25, z0: pz - 0.25, z1: pz + 0.25, y1: 1.2 }); }
   for (const [x, z] of [[XHW - 0.25, 0.2], [E + 0.2, 0.2]]) { const wx = x > 0 ? E - 0.12 : XHW + 0.06; instead(k, ['out-basket', 'out-basket-plant'], [set(wx, 1.6, ZF + 0.125), grow(wx, 1.585, ZF + 0.125 + 0.273, x * 2, 1, { by: 0.02, leaves: 0.008 })], () => { k.box(0.4, 0.03, 0.03, x, 1.95, z - 0.0, 0x1a1a1a); k.cyl(0.006, 0.006, 0.3, x + (x > 0 ? 0.15 : -0.15), 1.8, z + 0.2, 0x333333, 4); k.cyl(0.2, 0.13, 0.18, x + (x > 0 ? 0.15 : -0.15), 1.6, z + 0.2, 0x2a2a1e, 12); bush(x + (x > 0 ? 0.15 : -0.15), 1.65, z + 0.2, 0.22, [0x3a6a2a, 0x4a7a30], 18); for (let i = 0; i < 12; i++) k.parts.push(part(sph(0.03, 5, 4), [0xc62828, 0xf4f4f4, 0xe87aa8][i % 3], [x + (x > 0 ? 0.15 : -0.15) + Math.cos(i) * 0.2, 1.6 + Math.sin(i * 2) * 0.1, z + 0.2 + Math.sin(i) * 0.2])); }); }
   await step();

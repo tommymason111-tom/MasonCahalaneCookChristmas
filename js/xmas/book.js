@@ -12,7 +12,7 @@ const PAGES = [
   ['mincepie', '🥧', 'The tiny mince pie', "You shrink to the size of a toy soldier. Have a look under the sofa!", ROAM + 'eat the mince pie with a note by it, on the coffee table.'],
   ['party', '🪩', 'The party button', 'Down comes the mirror ball, and everybody dances.', 'Press the little red button on the wall, in the corner by the Christmas tree.'],
   ['globe', '❄️', 'The snow globe', 'It snows. Indoors!', 'Shake the snow globe in the living room.'],
-  ['wardrobe', '🚪', 'Back of the wardrobe', 'A snowy wood, a lamp post, and somebody to talk to.', ROAM + 'push through the coats. Sandy Bay: the wardrobe in the red bedroom. Tewkes Road: the corner cupboard in the spare room.'],
+  ['wardrobe', '🚪', 'Back of the wardrobe', 'A snowy wood, a lamp post, and somebody to talk to.', ROAM + 'walk in between the coats. Sandy Bay: the wardrobe in the red bedroom. Tewkes Road: the corner cupboard in the spare room.'],
   ['telly', '📺', "Nan's telly", "Dozens of channels, and somebody you know's on some of them.", 'Pick up the remote in the living room and change the channel.'],
   ['cheats', '🎮', "Jimmy's cheat codes", 'Big heads, moon gravity, and everybody bouncy.', ROAM + "pick up Jimmy's controller in the living room."],
   ['scanner', '🏷️', "Lisa's scanner", 'Beep somebody, and see what they cost.', 'Pick up the scanner in the kitchen and point it at somebody.'],
@@ -22,6 +22,7 @@ const PAGES = [
   ['selfie', '📸', 'The phone', "It takes real pictures, and keeps them till the page is refreshed.", ROAM + 'pick up the phone on the little pink stand in the living room.'],
   ['scooter', '🛵', 'The souped-up scooter', 'Faster than any car in the park.', "Sandy Bay, Free Roam: ride one of the scooters with flames down the side, near Nan's or outside the clubhouse."],
   ['plug', '🛁', 'The great big plug', 'Out goes all the water, and somebody pops up to say hello.', 'Sandy Bay: pull the plug at the bottom of the swimming pool.'],
+  ['headset', '🥽', "Tommy's headset", "It's Christmas Day in there as well. And in there, on the same chair...", ROAM + "put on the headset with the tape on it. Sandy Bay: the chair by the living room door. Tewkes Road: the wicker chair by the tree."],
   ['stars', '⭐', 'Max and Archie', 'Two bright stars, still keeping an eye on everybody.', 'Go outside and look up at the sky for a little while. Some days they come out.'],
   ['dream', '💭', 'The weird dream', "Nobody else remembers a thing about it.", "Sandy Bay, Free Roam: drive off in a car that isn't the family's.", true],
 ].map(([id, icon, name, what, how, extra]) => ({ id, icon, name, what, how, extra: !!extra }));

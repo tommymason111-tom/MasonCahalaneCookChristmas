@@ -1,5 +1,5 @@
 // THE LIGHT GOES FUNNY: as the dream starts the sun flickers, and comes back low and orange, with a violet sky. Nothing's added and nothing's built again: it's only the colours the
-// sun, the sky and the clouds already have, moved along a bit, and put back to exactly what they were. (levels/outsun.js: the sky's own light; levels/sandybay.js: the dome; lightout.js: Tewkes Road's street)
+// sun, the sky and the clouds already have, moved along a bit, and put back to exactly what they were. (levels/outsun.js: the sky's own light; levels/sandybay.js: the dome; lightout.js: the street and Nan's own garden)
 import * as THREE from 'three';
 const C = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.LinearSRGBColorSpace), ease = (k) => k * k * (3 - 2 * k), SECS = 5;
 // what each is multiplied by at the end of it

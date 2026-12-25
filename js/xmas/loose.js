@@ -273,7 +273,7 @@ export class Loose {
       if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;
         (f.hit || (f.hit = new Set())).add(who);
         const m = f.mass || 0.3, k = m * (m >= 1 ? 6 : 3.5) * (who.id === 'michael' ? 0.6 : 1);      // (a mug: a bonk and a word; a chair or a spade: over they go)      // (Michael's wobbly: only a proper whack knocks him down)
-        const res = who.hitBy(part, _hp.copy(c), _hv.copy(f.vel).multiplyScalar(k), false);
+        if (g.feel) g.feel('prop', spd, (f.kind || '') + ' ' + (f.name || ''), part); const res = who.hitBy(part, _hp.copy(c), _hv.copy(f.vel).multiplyScalar(k), false);
         const hw = hitWord(res === 'ko' ? 'heavy' : spd * m > 2 ? 'medium' : 'light', (f.kind || '') + ' ' + (f.name || '')); g.sfx(hw.sfx, c, hw.vol); showHit(g.words, hw, c.clone().add({ x: 0, y: 0.3, z: 0 }), who.id);
         f.vel.multiplyScalar(-0.25); break; }
       const q = _fq.copy(f.mesh.quaternion);
