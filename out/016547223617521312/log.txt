@@ -1,7 +1,0 @@
-seemodes 18s {"tag":"hangry sandybay","mode":"","dream":true,"car":"pc-car-3","shown":1,"whole":1,"frames":147,"batches":3,"geoms":382,"tex":240}
-seemodes 35s {"tag":"fling sandybay","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":213,"batches":3,"geoms":287,"tex":185,"changed":true}
-seemodes 55s {"tag":"hangry tewkes","mode":"","dream":false,"car":"pc-car-1","shown":1,"whole":1,"frames":218,"batches":3,"geoms":397,"tex":229,"changed":true}
-seemodes 72s {"tag":"roam sandybay","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":211,"batches":3,"geoms":376,"tex":229,"changed":true}
-seemodes 85s {"tag":"fling tewkes","mode":"","dream":false,"car":"pc-car-1","shown":1,"whole":1,"frames":211,"batches":3,"geoms":374,"tex":184,"changed":true}
-seemodes 100s {"tag":"roam sandybay again","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":208,"batches":3,"geoms":377,"tex":229,"changed":true}
-seemodes 100s PROBLEMS 1 warning sharper: strips could not be checked
