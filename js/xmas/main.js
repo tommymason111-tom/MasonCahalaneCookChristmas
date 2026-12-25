@@ -6,7 +6,7 @@ import '../cheapcopy.js';      // (and this: every shape copied after it is copi
 import * as THREE from 'three';
 import { Bar } from './bar.js';
 import { TUNING } from '../config.js';
-import { ItemManager, foodSize } from '../foods.js';
+import { ItemManager, foodSize } from '../foods.js'; import '../foodview.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
 import { readyAside, asideTick } from '../paintaside.js';
