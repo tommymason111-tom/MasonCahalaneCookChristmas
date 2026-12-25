@@ -7,7 +7,7 @@
 //
 // The dogs themselves are their own photographs turned to starlight (tools/starlight.py -> assets/stars/dogs.webp); everything here about where their stars are is in those photographs' dots.
 import * as THREE from 'three';
-import { fxBus } from '../../audio.js';
+import { fxBus } from '../../audio.js'; import { step, picture } from '../../pace.js';
 
 const LOOK = 2.6, UP = 0.42, CHANCE = 0.45, REST = 260, AGAIN = 18;      // (seconds looking up before it might; how far up that is; how likely, each look; how long till it could again; and between looks)
 const GOLD = [1, 0.84, 0.5], ROSE = [1, 0.5, 0.45], WHITE = [1, 1, 1], ICE = [0.86, 0.9, 1];
@@ -39,20 +39,23 @@ const FRAG = `uniform sampler2D tDogs; uniform float uT, uSky, uTwo, uStar, uLin
     #include <colorspace_fragment>
   }`;
 
-function shape() {
+// (a little at a time: all in one go it held up the picture you were looking at the sky in)
+async function shape() {
   const P = [], U = [], A = [], B = [], C = [], I = [], v = (x, y, u, w, a, b, c) => { P.push(x, y, 0); U.push(u, w); A.push(...a); B.push(...b, 0, 0); C.push(...c); return P.length / 3 - 1; }, quad = (i) => I.push(i, i + 1, i + 2, i, i + 2, i + 3); let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   // soft clouds of light, for the evening to be made of
   const G = Array.from({ length: 400 }, rnd), n1 = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, q = (a, b) => G[(((a % 20) + 20) % 20) * 20 + ((b % 20) + 20) % 20], u = f * f * (3 - 2 * f), w = g * g * (3 - 2 * g); return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - w) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * w; }, fog = (x, y) => n1(x * 3 + 4, y * 3 + 9) * 0.55 + n1(x * 7 + 1, y * 7) * 0.3 + n1(x * 15, y * 15 + 3) * 0.15;
-  { const NX = 56, NY = 44, W = 1.42, H = 1.12, m = (a, b, k) => a.map((q, i) => q + (b[i] - q) * k); for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const x = (i / NX * 2 - 1) * W, y = (j / NY * 2 - 1) * H, r = Math.hypot(x / W, y / H) + (fog(x + 3, y) - 0.5) * 0.30, al = (1 - ss(0.52, 0.97, r)) * 0.955 * (i && j && i < NX && j < NY ? 1 : 0), band = Math.exp(-(((y - 0.42 * x - 0.10) / 0.26) ** 2)) * ss(0.38, 0.75, fog(x, y)); let c = m([0.035, 0.055, 0.165], [0.13, 0.13, 0.33], ss(-0.15, -0.95, y)); c = m(c, [0.34, 0.30, 0.56], ss(0.42, 0.95, r) * 0.75); c = m(c, [0.27, 0.30, 0.52], band * 0.42); v(x, y, 0, 0, [0, al, -1, 0], [0, 0], c); }
+  { const NX = 56, NY = 44, W = 1.42, H = 1.12, m = (a, b, k) => a.map((q, i) => q + (b[i] - q) * k); for (let j = 0; j <= NY; j++) { await step(); for (let i = 0; i <= NX; i++) { const x = (i / NX * 2 - 1) * W, y = (j / NY * 2 - 1) * H, r = Math.hypot(x / W, y / H) + (fog(x + 3, y) - 0.5) * 0.30, al = (1 - ss(0.52, 0.97, r)) * 0.955 * (i && j && i < NX && j < NY ? 1 : 0), band = Math.exp(-(((y - 0.42 * x - 0.10) / 0.26) ** 2)) * ss(0.38, 0.75, fog(x, y)); let c = m([0.035, 0.055, 0.165], [0.13, 0.13, 0.33], ss(-0.15, -0.95, y)); c = m(c, [0.34, 0.30, 0.56], ss(0.42, 0.95, r) * 0.75); c = m(c, [0.27, 0.30, 0.52], band * 0.42); v(x, y, 0, 0, [0, al, -1, 0], [0, 0], c); } }
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const q = j * (NX + 1) + i; I.push(q, q + 1, q + NX + 2, q, q + NX + 2, q + NX + 1); } }
   const at = (D, x, y) => [D.x + (x - 330) * D.s, D.y + (D.base - y) * D.s], star = (p, r, t0, dog, tail, c) => { const i = P.length / 3; for (const [u, w] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) v(p[0], p[1], u, w, [3, t0, dog, tail], [u * r, w * r], c); quad(i); };
   const small = []; for (let i = 0; i < 330; i++) { const x = (rnd() * 2 - 1) * 1.12, y = (rnd() * 2 - 1) * 0.86; if (Math.hypot(x / 1.12, y / 0.86) < 1) small.push([x, y, 0.010 + 0.016 * rnd() ** 3, rnd(), rnd()]); } for (const q of small) star(q, q[2], q[3] * 0.98, -1, 0, [0.78, 0.88, 1].map((k, i) => (k + (1 - k) * q[4]) * (0.35 + 0.6 * q[4]) * (1 - ss(0.46, 0.80, Math.hypot(q[0] / 1.42, q[1] / 1.12)))));      // (none out in the blue)
+  await step();
   // each dog: its tail, then itself in front (a grid, so its head can go over to one side), in photograph dots
-  DOGS.forEach((D, d) => { const T = D.tail, L = T.size, x0 = T.at[0] - T.root[0] / 512 * L, y0 = T.at[1] - T.root[1] / 512 * L, sheet = (x, y, w, h, n, u0, v0, u1, v1, tail) => { const s = P.length / 3; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const a = i / n, b = j / n, p = at(D, x + a * w, y + b * h); v(p[0], p[1], u0 + (u1 - u0) * a, 1 - (v0 + (v1 - v0) * b), [1, tail ? 0.35 + 0.65 * a : b * 0.75, d, tail], [0, 0], [1, 1, 1]); } for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = s + j * (n + 1) + i; I.push(q, q + 1, q + n + 2, q, q + n + 2, q + n + 1); } }, e = 1 / 1024; sheet(x0, y0, L, L, 14, 0.75 + e, d * 0.5 + 2 * e, 1 - e, d * 0.5 + 0.5 - 2 * e, 1); sheet(0, 0, 660, 880, 16, d * 0.375 + e, 0, d * 0.375 + 0.375 - e, 1, 0); });
+  DOGS.forEach((D, d) => { const T = D.tail, L = T.size, x0 = T.at[0] - T.root[0] / 512 * L, y0 = T.at[1] - T.root[1] / 512 * L, sheet = (x, y, w, h, n, u0, v0, u1, v1, tail) => { const s = P.length / 3; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const a = i / n, b = j / n, p = at(D, x + a * w, y + b * h); v(p[0], p[1], u0 + (u1 - u0) * a, v0 + (v1 - v0) * b, [1, tail ? 0.35 + 0.65 * a : b * 0.75, d, tail], [0, 0], [1, 1, 1]); } for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = s + j * (n + 1) + i; I.push(q, q + 1, q + n + 2, q, q + n + 2, q + n + 1); } }, e = 1 / 1024; sheet(x0, y0, L, L, 14, 0.75 + e, d * 0.5 + 2 * e, 1 - e, d * 0.5 + 0.5 - 2 * e, 1); sheet(0, 0, 660, 880, 16, d * 0.375 + e, 0, d * 0.375 + 0.375 - e, 1, 0); });
+  await step();
   DOGS.forEach((D, d) => { const N = D.stars.length, S = [...D.stars, ...D.tail.stars], F = D.lines.concat(D.tail.stars.map((q, i) => [i ? N + i - 1 : D.tail.from, N + i]));
     F.forEach(([i, j], k) => { const p = at(D, S[i][0], S[i][1]), q = at(D, S[j][0], S[j][1]), dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, g = Math.min(0.011, l * 0.2), w = 0.0042, t = k / F.length * 0.94, s = P.length / 3; for (const [e, m] of [[0, -1], [1, -1], [1, 1], [0, 1]]) { const o = e ? q : p, z = e ? -g : g, on = e ? j : i; v(o[0], o[1], e, m, [2, t, d, on >= N ? 1 : 0], [ux * z - uy * w * m, uy * z + ux * w * m], [1, 1, 1]); } quad(s); });
     S.forEach((q, i) => { const two = i === D.two; star(at(D, q[0], q[1]), q[2] * (two ? 0.0125 : 0.0098), two ? -1 : 0.1 + 0.75 * rnd(), d, i >= N ? 1 : 0, q[3] || WHITE); }); });
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('a', new THREE.Float32BufferAttribute(A, 4)); g.setAttribute('b', new THREE.Float32BufferAttribute(B, 4)); g.setAttribute('c', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return g;
+  await step(); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('a', new THREE.Float32BufferAttribute(A, 4)); g.setAttribute('b', new THREE.Float32BufferAttribute(B, 4)); g.setAttribute('c', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return g;
 }
 
 // ---- soft bells, a long way up: a slow little tune of its own, with an echo. And, very far off, one happy bark (Max always did have something to say)
@@ -68,10 +71,11 @@ export default class Stars {
   constructor(E) { this.E = E; this.up = 0; this.rest = 25; this.luck = CHANCE; this.tried = false; this.t = -1; this.kit = null; this.going = null; this.dead = false; this.away = 0; }
   // fetched the first time you look up (there's time: it's a while before anything happens)
   async bring() {
-    const t = await new THREE.TextureLoader().loadAsync(new URL('../../../assets/stars/dogs.webp', import.meta.url).href); if (this.dead) { t.dispose(); return; } t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace;      // (its colours are used just as they are)
+    const f = await fetch(new URL('../../../assets/stars/dogs.webp', import.meta.url).href); if (!f.ok) throw new Error('dogs ' + f.status); const b = await createImageBitmap(await f.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = new THREE.Texture(b), bin = () => { t.dispose(); b.close(); }; if (this.dead) { bin(); return; } t.flipY = false; t.needsUpdate = true; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace;      // (unpacked out of the way, not as it's sent to the chip. Top row first. Its colours are used just as they are)
     const V4 = THREE.Vector4, at = (D, x, y) => [D.x + (x - 330) * D.s, D.y + (D.base - y) * D.s], u = { tDogs: { value: t }, uS: { value: 1 }, uT: { value: 0 }, uRoot: { value: DOGS.map(D => new V4(...at(D, ...D.tail.at), ...D.wag)) }, uNeck: { value: DOGS.map((D, i) => { const [x, y, r] = i ? [330, 560, 420] : [330, 590, 420]; return new V4(...at(D, x, y), r * D.s, 0); }) } }; for (const k in WHEN) u[k] = { value: 0 };
-    const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, premultipliedAlpha: true, toneMapped: false }), o = new THREE.Mesh(shape(), m); o.name = 'two bright stars'; o.renderOrder = -96; o.frustumCulled = false; o.raycast = () => {}; o.userData.live = true; o.rotation.order = 'YXZ';
-    this.E.o.renderer.initTexture(t); await this.E.ready(o); if (this.dead) { o.geometry.dispose(); m.dispose(); t.dispose(); return; } this.kit = { o, u, t, m, bells: new Bells() };
+    const s = await shape(); if (this.dead) { s.dispose(); bin(); return; }
+    const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, premultipliedAlpha: true, toneMapped: false }), o = new THREE.Mesh(s, m); o.name = 'two bright stars'; o.renderOrder = -96; o.frustumCulled = false; o.raycast = () => {}; o.userData.live = true; o.rotation.order = 'YXZ';
+    await picture(); if (!this.dead) { this.E.o.renderer.initTexture(t); await this.E.ready(o); } if (this.dead) { s.dispose(); m.dispose(); bin(); return; } this.kit = { o, u, t, m, bells: new Bells() };
   }
   // are you out of doors, with nothing over you?
   get out() { const g = this.E.g, h = g.player.head; return !(g.room.indoors && g.room.indoors(h.x, h.z)); }
@@ -99,5 +103,5 @@ export default class Stars {
   // (stopped early: it goes softly, but it goes)
   off() { if (this.t < 0) return; this.rest = REST; this.tried = true; if (this.t >= END) this.gone(); else { this.quick = true; this.fast = 1; this.kit.bells.stop(); } }
   reset() { if (this.t >= 0) { this.rest = REST; this.gone(); } }
-  dispose() { this.dead = true; if (this.t >= 0) this.gone(); const K = this.kit; this.kit = null; if (K) { K.o.geometry.dispose(); K.m.dispose(); K.t.dispose(); } }
+  dispose() { this.dead = true; if (this.t >= 0) this.gone(); const K = this.kit; this.kit = null; if (K) { K.o.geometry.dispose(); K.m.dispose(); K.t.dispose(); if (K.t.image.close) K.t.image.close(); } }
 }

@@ -16,7 +16,7 @@ export function start(A, f, x, z) {
   else if (f.kind === 'jet') { f.pos.set(e.x, e.y + 32, e.z); aimPass(A, f); const L = f.line; f.pos.set(L.x - L.dx * 170, e.y + 34, L.z - L.dz * 170); f.yaw = Math.atan2(L.dx, L.dz); f.sp = 46; set(f, 'pass'); f.hot = 1; }
   else { if (!f.asked && !A.spot(f.to, 2.4, 8, 15)) f.to.set(e.x + Math.sin(l) * 9, 0, e.z + Math.cos(l) * 9); f.yaw = Math.atan2(e.x - f.to.x, e.z - f.to.z) + rnd(-0.9, 0.9); f.pos.set(f.to.x, bd.floor(f.to.x, f.to.z) + 46, f.to.z); f.vel.set(0, -12, 0); f.open3 = 0; f.back = f.front = 0; f.cool = 2.5; set(f, 'drop'); } upright(f); }
 
-export function fly(A, f, dt) { if (f.ride) { f.ride.pilot(A, f, dt); return; } f.sT += dt; f.cool -= dt; const M = f.mind; f.wob *= Math.exp(-dt * 1.6); if (M.st === 'reel' || M.st === 'lost' || M.st === 'blind') f.wob = Math.max(f.wob, 0.5); if (f.kind === 'heli') heli(A, f, dt); else if (f.kind === 'jet') jet(A, f, dt); else truck(A, f, dt); }
+export function fly(A, f, dt) { f.sT += dt; f.cool -= dt; const M = f.mind; f.wob *= Math.exp(-dt * 1.6); if (M.st === 'reel' || M.st === 'lost' || M.st === 'blind') f.wob = Math.max(f.wob, 0.5); if (f.kind === 'heli') heli(A, f, dt); else if (f.kind === 'jet') jet(A, f, dt); else truck(A, f, dt); }
 
 // ---------------------------------------------------------------- THE HELICOPTER
 function heli(A, f, dt) {
