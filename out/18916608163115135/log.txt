@@ -4,3 +4,7 @@ SB5p3 48s e1 draws 340 triangles 1078919
 SB5p3 50s dk1 draws 247 triangles 876868
 SB5p3 51s dk2 draws 218 triangles 884376
 SB5p3 53s fr1 draws 327 triangles 923536
+SB5p3 55s fr2 draws 349 triangles 963259
+SB5p3 57s ga1 draws 348 triangles 1099626
+SB5p3 57s memory {"geometries":439,"textures":243}
+SB5p3 57s PROBLEMS 2 warning sharper: strips could not be checked
