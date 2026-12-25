@@ -1,0 +1,3 @@
+f3 11s playing at 0.1 s; cars known 213
+f3 11s nearest car 18 m off; driving there 0.1, everybody in 3.0, breaking in ready 1.3, offered 1.3
+f3 11s no errors
