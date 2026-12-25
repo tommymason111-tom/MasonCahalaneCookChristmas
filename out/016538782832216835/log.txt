@@ -31,3 +31,8 @@ fe_c 60s latte 3 strain | Pick up the steel milk jug |  hand |
 fe_c 61s latte 3  | Pour it into the glass | auto  | pot (waiting)
 fe_c 63s latte 4 drop | Pick up the spoon |  hand |  
 fe_c 64s latte 4  | Tip it into the glass | auto  | sugarspoon (waiting)
+fe_c 65s latte 5 stir | Pick up the spoon |  hand |  
+fe_c 66s latte 5  | Stir it round | auto  | spoon (waiting)
+fe_c 67s latte 6  | There you are: a latte! | auto  |  (waiting)
+fe_c 67s latte EASY {"made":true,"secs":36,"full":0.86,"on":[],"cubes":0,"held":[null,"barDrink_w36"],"worst":35.9}
+fe_c 67s PROBLEMS 2 warning sharper: strips could not be checked
