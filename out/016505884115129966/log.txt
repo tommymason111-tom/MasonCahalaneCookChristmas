@@ -18,3 +18,17 @@ nv_s 125s ok DRIVE to Nan's house from 115,370 keeping left: 655 m in 63 s, long
 nv_s 132s ok DRIVE to Clubhouse from -550,220: 450 m in 44 s, longest stood still 0.2 s, stopped at -254.4,42.1
 nv_s 145s ok DRIVE to Clubhouse from 326,473 keeping left: 954 m in 86 s, longest stood still 0.2 s, stopped at -255.7,41.7
 nv_s 150s ok DRIVE to Clubhouse from 11,-61: 380 m in 37 s, longest stood still 0.2 s, stopped at -251.5,42.2
+nv_s 158s ok DRIVE to Clubhouse from -462,-227 keeping left: 649 m in 60 s, longest stood still 0.2 s, stopped at -258.1,41.9
+nv_s 167s ok DRIVE to Clubhouse from -114,375: 536 m in 53 s, longest stood still 0.2 s, stopped at -254.9,42.1
+nv_s 177s ok DRIVE to Clubhouse from 256,154 keeping left: 659 m in 63 s, longest stood still 0.4 s, stopped at -251.0,42.8
+nv_s 187s ok DRIVE to Clubhouse from 115,370: 713 m in 68 s, longest stood still 0.2 s, stopped at -256.1,42.2
+nv_s 194s ok DRIVE to Clubhouse from -73,149 keeping left: 356 m in 45 s, longest stood still 0.5 s, stopped at -256.1,41.7
+nv_s 206s ok DRIVE to Escape ramp from -550,220: 967 m in 99 s, longest stood still 0.2 s, stopped at 191.0,13.4
+nv_s 214s ok DRIVE to Escape ramp from 326,473 keeping left: 551 m in 50 s, longest stood still 0.2 s, stopped at 192.2,14.6
+nv_s 216s ok DRIVE to Escape ramp from 11,-61: 195 m in 16 s, longest stood still 0.1 s, stopped at 192.5,15.0
+nv_s 231s ok DRIVE to Escape ramp from -462,-227 keeping left: 1167 m in 114 s, longest stood still 0.3 s, stopped at 191.8,14.4
+nv_s 240s ok DRIVE to Escape ramp from -114,375: 686 m in 64 s, longest stood still 0.2 s, stopped at 190.8,13.3
+nv_s 243s ok DRIVE to Escape ramp from 256,154 keeping left: 214 m in 25 s, longest stood still 0.2 s, stopped at 191.0,14.0
+nv_s 251s ok DRIVE to Escape ramp from -283,48: 591 m in 57 s, longest stood still 0.4 s, stopped at 192.4,14.1
+nv_s 259s ok DRIVE to Escape ramp from 115,370 keeping left: 522 m in 54 s, longest stood still 0.2 s, stopped at 191.6,14.3
+nv_s 271s ok DRIVE to Escape ramp (its foot) from -550,220: 906 m in 86 s, longest stood still 0.2 s, stopped at 85.9,-40.3
