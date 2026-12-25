@@ -1,2 +1,4 @@
 csf2 7s SAYS sharper: strips could not be checked
 csf2 62s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"8.7","first bad guy":"8.7","army":"27.5","five":"27.9"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 6056; pictures 1759, usual 11.2 one in 100 27.6
+csf2 163s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"40.0","first bad guy":"40.0","army":"69.2","all warmed":"69.2","five":"69.2"}; now 5 bad, round run, broke false, warmed done, stages shaders 0, files 434, mighty 15784, tinsel 12788, snow 8985, sunny 10281, people and cars 1930, mighty the rest 0, tinsel the rest 5508, snow the rest 3929, sunny the rest 1103, bad guys 14276, solid 0, board 0; pictures 4332, usual 9.3 one in 100 19.4
+csf2 164s PROBLEMS 1 warning sharper: strips could not be checked
