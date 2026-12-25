@@ -1,7 +1,0 @@
-fam_ip_tewkes 13s everybody in yet: false; cars you can drive: captur ecosport juke bmw
-fam_ip_tewkes 13s captur: DRIVE 16 of 16; gets you in true
-fam_ip_tewkes 13s ecosport: DRIVE 16 of 16; gets you in true
-fam_ip_tewkes 13s juke: DRIVE 16 of 16; gets you in true
-fam_ip_tewkes 13s bmw: DRIVE 16 of 16; gets you in true
-fam_ip_tewkes 13s all 64 of 64, late 0
-fam_ip_tewkes 13s PROBLEMS 1 warning sharper: strips could not be checked
