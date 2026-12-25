@@ -3,7 +3,7 @@
 // place in it. Whoever you go up to, hit, grab, shoot or drive at is a full one (npc.js) by the time you get there, in the very same picture, stood just as they were; and afterwards they're one of the crowd again.
 //
 //   C = new Crowd(g, { packs: ['core', 'club'], full: 4, far: 45, max: 64, floor, name })      g: the game (g.npc: the Neighbours, whose models they are). full: how many can be full ones at once. far: not drawn
-//                             beyond that. max: the most there'll ever be. floor: how high the ground is: a number, or (x, z) => one. The packs: tools/crowd/moves_<pack>.js, made by tools/crowd/bake.mjs
+//                             beyond that. hold: nor what's in their hands beyond that (11). max: the most there'll ever be. floor: how high the ground is: a number, or (x, z) => one. The packs: tools/crowd/moves_<pack>.js, made by tools/crowd/bake.mjs
 //   await C.ready(step)       everything fetched, made and on the graphics chip, a bit to a picture (step: pace.js). Do it before anybody can see where they'll be; people can be add()ed before or after
 //   p = C.add({ who, x, z, y, yaw, sit, move, at, prop, group })
 //        who    { id, name, m (which model), pitch, color, dye: { top, under, legs, hair, shoes, white }, lines: { hello, chat, hit, up ... } } as in npc_people.js. No two with the same id
@@ -229,7 +229,7 @@ export class Crowd {
     for (const p of L) { const M = this.models.get(p.m), n = M.lods.length, w = (q) => NEAR[q] * km * (p.lod <= q ? 1.08 : 0.92); p.lod = Math.min(n - 1, p.d3 < w(0) ? 0 : p.d3 < w(1) ? 1 : p.d3 < w(2) ? 2 : 3); tris += M.lods[p.lod].tris; }
     for (let q = 0; q < 3 && tris > most; q++) for (let i = L.length - 1; i >= 0 && tris > most; i--) { const p = L[i], M = this.models.get(p.m); if (p.lod <= q && p.lod < M.lods.length - 1) { tris -= M.lods[p.lod].tris - M.lods[p.lod + 1].tris; p.lod++; } }
     for (const p of L) { const M = this.models.get(p.m), l = M.lods[p.lod], a = l.a, o = l.n++ * N, two = p.k > 0 && p.B.M; a[o] = p.x; a[o + 1] = p.y; a[o + 2] = p.z; a[o + 3] = p.yaw; a[o + 4] = this.rowOf(p.A); a[o + 5] = two ? this.rowOf(p.B) : 0; a[o + 6] = two ? ease(Math.min(1, p.k)) : 0; a[o + 7] = p.big; a[o + 8] = p.ly; a[o + 9] = p.lp; a[o + 10] = p.talk; a[o + 11] = p.lid; a[o + 12] = p.dyeRow; a[o + 13] = p.wide;
-      if (this.blobs && p.d3 < 14) { _m.makeTranslation(p.x, p.y + 0.006, p.z); this.blobs.setMatrixAt(nb++, _m); } if (p.d3 < 11) this.carry(p); }
+      if (this.blobs && p.d3 < 14) { _m.makeTranslation(p.x, p.y + 0.006, p.z); this.blobs.setMatrixAt(nb++, _m); } if (p.d3 < (this.o.hold || 11)) this.carry(p); }
     for (const c of this.lent) if (c.who && !c.have && !c.down && c.off < 9) this.carry(c.who, c);
     for (const M of this.models.values()) for (const l of M.lods) { l.g.instanceCount = l.n; l.o.visible = l.n > 0; if (l.n) { l.b.clearUpdateRanges(); l.b.addUpdateRange(0, l.n * N); l.b.needsUpdate = true; } } if (this.blobs) { this.blobs.count = nb; this.blobs.visible = nb > 0; this.blobs.instanceMatrix.needsUpdate = true; } for (const X of this.things.values()) for (const o of X.L) { o.count = X.n; o.visible = X.n > 0; if (X.n) o.instanceMatrix.needsUpdate = true; } this.stats.drawn = L.length; this.stats.tris = tris; this.stats.full = this.lent.length; }
   // what's in their hands: where it was, that moment, when the move was made
