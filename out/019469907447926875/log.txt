@@ -2,3 +2,22 @@ Wlightchange 28s change ok: lisa sandybay roam, in 4328 ms; there at once 8; {"m
 Wlightchange 58s house ok: karen sandybay hangry, in 6628 ms; there at once 8; {"me":"karen","SEL":["karen","sandybay","hangry"],"mode":"hangry","modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":true,"ex":null,"det":[1,null],"kids":579,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":250,"tex":355,"geo":503,"obj":""}
 Wlightchange 85s toroam ok: tommy sandybay roam, in 7801 ms; there at once 8; {"me":"tommy","SEL":["tommy","sandybay","roam"],"mode":"roam","modeOn":null,"ids":"charli jimmy joan karen lisa michael paul sophie","seen":8,"pend":[],"sure":false,"pad":false,"ex":null,"det":[1,null],"kids":594,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":163,"tex":356,"geo":494,"obj":""}
 Wlightchange 113s tohangry ok: tommy sandybay hangry, in 7312 ms; there at once 8; {"me":"tommy","SEL":["tommy","sandybay","hangry"],"mode":"hangry","modeOn":"Hangry","ids":"charli jimmy joan karen lisa michael paul sophie","seen":8,"pend":[],"sure":false,"pad":true,"ex":null,"det":[1,null],"kids":580,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":165,"tex":353,"geo":501,"obj":""}
+Wlightchange 139s fling ok: sophie sandybay fling, in 7146 ms; there at once 8; {"me":"sophie","SEL":["sophie","sandybay","fling"],"mode":"fling","modeOn":"Fling","ids":"charli jimmy joan karen lisa michael paul tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":null,"det":[1,null],"kids":554,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":148,"tex":345,"geo":517,"obj":""}
+Wlightchange 139s PROBLEMS 13 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:33681/js/pace.js?v=38d22b1d50:29:43)
+    at turn (http://localhost:33681/js/pace.js?v=38d22b1d50:30:89)
+    at async warmUp (http://localhost:33681/js/x
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:33681/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:33681/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:33681/js/pace.js?v=
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:33681/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:33681/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:33681/js/pace.js?v=3
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:33681/js/pace.js?v=38d22b1d50:29:43)
+    at turn (http://localhost:33681/js/pace.js?v=38d22b1d50:30:89)
+    at async warmUp (http://localhost:33681/js/
