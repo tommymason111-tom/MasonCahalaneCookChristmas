@@ -1,2 +1,4 @@
 b3.3 21s in {"little":[true,0,102,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":160}
 b3.3 32s v far draws 136 triangles 313835 
+b3.3 35s v reception draws 84 triangles 225434 
+b3.3 38s v club draws 113 triangles 329100 
