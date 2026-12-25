@@ -1,0 +1,10 @@
+lt_tewkes_sun_2 0s python there after 0 s, cores 4
+lt_tewkes_sun_2 464s [   4.4] thin 61453 milky 5
+[   4.4] house 406327
+[   4.4] lit by ['sun'] 1
+[ 248.8] flat things lit (908, 2048, 3)
+[ 461.9] air lit 207329
+lt_tewkes_sun_2 464s back sun_2_air.npz 2046701
+lt_tewkes_sun_2 464s back sun_2_flat.npz 1540718
+lt_tewkes_sun_2 464s done in 464 s
+lt_tewkes_sun_2 464s no errors
