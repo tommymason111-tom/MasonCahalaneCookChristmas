@@ -600,7 +600,7 @@ let resolve; window.xmasMenu = new Promise(r => { resolve = r; });
 window.xmasSure = !!saved.place;      // (is it known which house they'll want? The one from last time, or once they've been past that page: 'xm-sure'. ahead.js)
 window.xmasSel = sel;      // (what's picked so far: main.js gets a headset's house going while you're still choosing, and hears of a change by 'xm-pick')
 const screens = ['title', 'who', 'where', 'what'];
-// screen changes: the old one slips out (170ms), the new one slides in from the side you're heading, cards dealt in
+// screen changes: the old one slips out (80ms: a tap's answered at once), the new one slides in from the side you're heading, cards dealt in
 let cur = null, swapT = 0;
 const restart = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
 function show(id) {
@@ -608,7 +608,7 @@ function show(id) {
   clearTimeout(swapT); cur = id;
   const swap = () => { for (const s of screens) { const el = $('#sc-' + s); el.hidden = s !== id; el.classList.remove('in-f', 'in-b', 'out-f', 'out-b'); }
     restart($('#sc-' + id), 'in-' + dir); $('#menu').scrollTop = 0; };
-  if (old && !old.hidden) { old.classList.add('out-' + dir); swapT = setTimeout(swap, 170); } else swap();
+  if (old && !old.hidden) { old.classList.add('out-' + dir); swapT = setTimeout(swap, 80); } else swap();
   blip();
 }
 function blip() { try { const a = blip.ctx || (blip.ctx = new (window.AudioContext || window.webkitAudioContext)()); const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = 660 + Math.random() * 200; g.gain.setValueAtTime(0.05, a.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.15); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.16); } catch (e) {} }
