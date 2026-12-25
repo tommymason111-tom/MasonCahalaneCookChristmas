@@ -1,0 +1,2 @@
+gd 19s [[["start",0,2880,null],["real, no blend",0],["twin, no blend",0,[true,true,true,true],36064],["twin, blend",0],["start",0,27129,null],["real, no blend",0],["twin, no blend",0,[true,true,true,true],36064],["twin, blend",0]]]
+gd 19s PROBLEMS 1 warning sharper: strips could not be checked
