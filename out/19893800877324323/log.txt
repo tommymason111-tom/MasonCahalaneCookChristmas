@@ -8,3 +8,8 @@ q1qa 126s look away {"t":0,"st":{"st":"off","on":true,"able":true,"ear":false,"c
 q1qa 129s kept line after [[51.1,"There they all are! Oh, I've been lookin","-"],[104.9,"Tommy, love, I've pressed something and ","off"],[104.9,"Ooh, is that for me?","off"]]
 q1qa 145s pause {"on":false,"now":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"s":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0}}
 q1qa 160s hidden {"on":false,"s":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0}}
+q1qa 186s B {"on":false,"off":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"kept":null,"still":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0}}
+q1qa 194s drop halfway FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'shut')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:109)
+    at async <anonymous>:337:30
+q1qa 194s PROBLEMS 1 drop halfway
