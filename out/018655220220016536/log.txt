@@ -1,0 +1,10 @@
+Tnew1 43s visit 1: picked to in 21.8 s
+Tnew1 46s visit 1: click to first picture 69 ms
+Tnew1 46s v1 0 first 3s: 90 pictures, gap middle 33.6 1in20 81 worst 205; own middle 2.8 1in20 13.1 worst 71; between middle 29.5 1in20 70
+Tnew1 46s v1 1 start: 126 pictures, gap middle 26.5 1in20 48 worst 97; own middle 1.5 1in20 6.7 worst 38; between middle 24.3 1in20 44
+Tnew1 46s v1 2 who: 122 pictures, gap middle 27.0 1in20 59 worst 89; own middle 1.6 1in20 8.6 worst 29; between middle 23.9 1in20 57
+Tnew1 46s v1 3 house: 87 pictures, gap middle 34.2 1in20 83 worst 163; own middle 2.0 1in20 10.1 worst 32; between middle 29.9 1in20 82
+Tnew1 46s v1 4 what: 97 pictures, gap middle 28.7 1in20 74 worst 143; own middle 1.6 1in20 7.4 worst 143; between middle 24.1 1in20 60
+Tnew1 46s v1 5 lights: 542 pictures, gap middle 31.2 1in20 96 worst 227; own middle 1.3 1in20 6.2 worst 170; between middle 28.7 1in20 91
+Tnew1 46s v1 6 in: 26 pictures, gap middle 90.6 1in20 159 worst 163; own middle 45.3 1in20 68.3 worst 89; between middle 49.3 1in20 84
+Tnew1 46s longest: 227(170) rehearsed>vr-frame +38.1, 205(40) vr-session>hall-all +0.1, 163(1) level>level +11.5, 162(2) go>go +17.3, 160(1) photos>photos +22.2, 155(2) ready>ready +34.0, 152(1) warm-tex>warm-geo +27.0, 150(43) sent>sent +35.4, 148(1) sent>sent +37.1, 143(143) go>go +16.9, 142(84) vr-frame>vr-frame +38.3, 138(4) sent>sent +36.8, 132(2) sent>sent +37.2, 128(2) ready>ready +32.9, 124(22) atlas>atlas +21.6, 121(1) go>go +17.6, 120(2) photos>photos +11.2, 119(44) atlas>atlas +21.5, 119(1) walls>sent +35.2, 116(71) hall-all>hall-all +2.2, 114(8) warmup>warmup +23.8, 112(1) warmup>warmup +23.9
