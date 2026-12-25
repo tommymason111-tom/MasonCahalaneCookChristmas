@@ -1,0 +1,4 @@
+STtommy_sandybay_roam 26s a {"at":[0.1,3.6],"n":8,"inFrame":["lisa 8.9","karen 4.7","jimmy 5.7"],"all":["lisa 5.9,-3.1 enter","joan 8.3,-0.8 enter","charli 6.1,0.8 enter","karen 0.8,-1.1 enter","paul 4.9,0.4 enter","michael 7.4,-0.1 enter","sophie 8.3,-3.1 enter","jimmy 2.8,-1.3 enter"]}
+STtommy_sandybay_roam 28s b {"at":[0.1,3.6],"n":8,"inFrame":["lisa 8.9","karen 4.7","jimmy 5.7"],"all":["lisa 5.9,-3.1 enter","joan 8.3,-0.8 idle","charli 6.1,0.8 idle","karen 0.8,-1.1 idle","paul 4.9,0.4 enter","michael 7.4,-0.1 idle","sophie 8.3,-3.1 enter","jimmy 2.8,-1.3 enter"]}
+STtommy_sandybay_roam 32s c {"at":[0.1,3.6],"n":8,"inFrame":["lisa 8.9","karen 4.7","jimmy 5.7"],"all":["lisa 5.9,-3.1 idle","joan 8.0,-1.2 walk","charli 6.1,0.7 walk","karen 0.8,-1.1 idle","paul 4.9,0.4 idle","michael 7.4,-0.1 idle","sophie 8.3,-3.1 idle","jimmy 2.8,-1.3 idle"]}
+STtommy_sandybay_roam 32s no errors
