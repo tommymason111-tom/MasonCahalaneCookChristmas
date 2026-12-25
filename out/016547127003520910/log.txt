@@ -1,0 +1,1 @@
+VRB 27s console sharper: strips could not be checked
