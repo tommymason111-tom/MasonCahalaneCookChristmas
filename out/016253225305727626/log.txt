@@ -11,3 +11,27 @@ b5_rp 53s road BEFORE: nothing going on PROCESSOR TIME (189 pictures; thread clo
    every piece of work: middle 10.2 95th 14 99th 17.5 most 20.2 | over 8 189 over 11 88 over 16 3 over 33 0 | 8 more than usual 1
    garbage: 3 stops over 1 ms, most 2, 0 a picture
    longest: 20.2  | 18.1  | 17.5  | 15.6  | 15.5  | 15.3  | 14.9  | 14.9  | 14.6  | 14.6 
+b5_rp 61s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:46211/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:46211/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:46211/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:46211/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:46211/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:46211/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at Guns.land (http://localhost:46211/js/xmas/dre
+b5_rp 67s road first go ["pistol: down at once 0","shotgun: down at once 0","ak: down at once 0"]
+b5_rp 67s ROAD FIRST GO pictures handed over: 1024x128 2048k x12, texSubImage2D 1024k x1, texSubImage2D 401k x1
+b5_rp 67s ROAD FIRST GO (340 pictures, processor slowed 1x)
+   picture: middle 13.9 95th 23.6 99th 29.8 most 39.5 | over 8 338 over 11 268 over 16 111 over 33 2 | 8 more than usual 31
+   draws 299 most 325, triangles 1285k most 1290k, shapes 636>651, pictures 394>395, programs 189>189, bits of food 37>37 (most 37, moving at once 0), bodies 251>251 contacts most 0, to the chip: pictures 32.7 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 2.4 ms
+b5_rp 67s ROAD FIRST GO PROCESSOR TIME (339 pictures; thread clock true)
+   picture: middle 12.4 95th 16.6 99th 20 most 34.9 | over 8 338 over 11 273 over 16 30 over 33 1 | 8 more than usual 2
+   and side work: middle 12.5 95th 16.8 99th 20.2 most 35.1 | over 8 338 over 11 277 over 16 34 over 33 1 | 8 more than usual 2
+   every piece of work: middle 11 95th 16.2 99th 19 most 34.9 | over 8 339 over 11 273 over 16 30 over 33 1 | 8 more than usual 2
+   garbage: 6 stops over 1 ms, most 4.9, 0 a picture
+   longest: 34.9 take out pistol +2 | 23.2 pistol shot 1 at hettie 3.0m +0 | 21.7 take out ak +385 | 20 take out pistol +54 | 19.9 shotgun shot 1 at hettie 3.0m +744 | 19 pistol shot 2 at hettie 3.0m +83 | 18.5 take out pistol +90 | 18.5 shotgun shot 2 at hettie 3.0m +65 | 18.3 pistol shot 2 at hettie 3.0m +938 | 17.4 take out shotgun +84
+b5_rp 67s road first go by shot: take out pistol: mid 12.1 most 35.7 | pistol shot 1: mid 15.1 most 22.7 | pistol shot 2: mid 14.1 most 27.6 | take out shotgun: mid 14 most 25.4 | shotgun shot 1: mid 16.3 most 39.5 | shotgun shot 2: mid 13.3 most 24.5 | take out ak: mid 18.5 most 27.8 | ak shot 1: mid 13.1 most 30.1
+b5_rp 67s PROBLEMS 2 warning sharper: strips could not be checked
+   error frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:46211/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:46211/js/character.js?v=e938254ef
