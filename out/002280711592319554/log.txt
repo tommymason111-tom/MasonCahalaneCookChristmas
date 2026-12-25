@@ -1,0 +1,27 @@
+hd2 6s SAYS sharper: strips could not be checked
+hd2 114s in {"walls":621,"near":48,"from":36,"asked":255,"hid":57,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 120s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+hd2 240s front from 1.20,1.62,6.44 facing 0.20: 10 dots wrong (0 by themselves), 63 things left out; with all of them put back 0
+      10 dots: no name (Mesh, 4 corners, MeshLambertMaterial) box 1.05,1.93,0.78 to 1.18,2.57,1.66; behind z=2.86+ x 1.03..1.81 y 0.00..3.06 of no name joined 1010
+hd2 240s looked 52 of 146 ways, 1 with something wrong
+hd2 240s    1 times: no name (Mesh, 4 corners, MeshLambertMaterial)
+hd2 240s PROBLEMS 91 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
