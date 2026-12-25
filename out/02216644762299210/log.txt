@@ -1,0 +1,6 @@
+ti_pc4 4s before round 0 visit 1 {"shown":404,"press":572,"titleKB":0,"titleFiles":0,"fromDevice":0,"gapMiddle":50,"gap95":117,"pictures":49,"moving":38,"tap":{"moves":29,"next":211}}
+ti_pc4 8s after round 0 visit 1 {"shown":336,"press":534,"picture":230,"which":"wide.avif","titleKB":417,"titleFiles":13,"fromDevice":0,"gapMiddle":33,"gap95":83,"pictures":56,"moving":14,"tap":{"moves":31,"next":115}}
+ti_pc4 12s after round 1 visit 1 {"shown":272,"press":381,"picture":203,"which":"wide.avif","titleKB":417,"titleFiles":13,"fromDevice":0,"gapMiddle":33,"gap95":100,"pictures":59,"moving":14,"tap":{"moves":26,"next":106}}
+ti_pc4 24s after round 1 visit 2 {"shown":296,"press":636,"picture":252,"which":"wide.avif","titleKB":417,"titleFiles":13,"fromDevice":0,"gapMiddle":33,"gap95":83,"pictures":57,"moving":14,"tap":{"moves":25,"next":104}}
+ti_pc4 81s after round 1 from the first moment to the start button 59.9 s, from LET'S GO 51.5 s
+ti_pc4 145s after round 1 in the game: {"playing":"keys ready flat playing ui-grabmode ui-noeat ui-nothrow","running":0,"menu":"none","snow":"none"}
