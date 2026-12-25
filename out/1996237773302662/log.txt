@@ -1,5 +1,0 @@
-i4 149s locals plain: 12 of 50 counted, 4 counted twice, 0 hit somebody else
-i4 149s by kind [tried, counted, twice] {"past":[9,0,0],"grab":[3,2,0],"reach":[7,1,0],"pat":[3,0,0],"stepin":[6,0,0],"wave":[2,0,0],"point":[3,0,0],"hug":[5,5,3],"away":[5,2,0],"holdnear":[1,1,0],"give":[2,0,0],"turn":[3,1,1],"shake":[1,0,0]}
-i4 149s wrongly [["grab","hettie",[1,1.55,"chest","slap"],0.082,1.58],["reach","hettie",[1,1.47,"lArmL","slap"],0.005,1.77],["grab","hettie",[1,1.41,"chest","slap"],0,1.53],["hug","hettie",[1,1.75,"lArmR","slap"],0,2.1],["away","hettie",[1,1.93,"chest","slap"],0,3.97],["holdnear","hettie",[1,1.56,"lArmR","slap"],0.005,2.68],["hug","hettie",[1,1.42,"chest","slap"],-0.044,1.7],["away","hettie",[1,1.4,"chest","slap"],0,2.88],["turn","hettie",[1,1.42,"lArmR","slap"],0.085,1.77],["hug","hettie",[1,1.42,"chest","slap"],-0.034,1.58],["hug","hettie",[1,1.41,"chest","slap"],-0.028,1.5],["hug","hettie",[1,1.52,"lArmR","slap"],0,2.08]]
-i4 149s ko 0 who ["hettie"]
-i4 149s no errors

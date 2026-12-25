@@ -2,3 +2,10 @@ uiph 15s SAYS sharper: strips could not be checked
 uiph 37s taps {"on them":"18 of 20","4 cm beside":"17 of 20","10 cm beside":"7 of 20","25 cm beside":"0 of 20","60 cm beside":"0 of 20"}
 uiph 37s {"label":"🤖 DUSTIN","at":[144,495,126,44],"showing":"flex","over":[]}
 uiph 58s pressed ["vac","nobody",4.9]
+uiph 67s pressed again, too soon ["nothing",null,2.5]
+uiph 68s after ["🚁 DRONE","tbtn show","idle",false]
+uiph 68s the other one ["drone","nobody",4.9]
+uiph 75s 360x740 [["stick",12,582,142,712],["btn-sprint",26,496,126,540],["btn-zoom",236,546,336,590],["btn-grab",160,634,244,718],["btn-jump",170,558,234,622],["btn-trick",132,496,258,540]]
+uiph 80s 412x915 [["stick",24,757,154,887],["btn-sprint",36,671,136,715],["btn-zoom",288,721,388,765],["btn-grab",196,809,280,893],["btn-jump",206,733,270,797],["btn-trick",144,671,270,715]]
+uiph 86s 844x390 [["stick",24,232,154,362],["btn-sprint",166,318,266,362],["btn-zoom",720,196,820,240],["btn-grab",628,284,712,368],["btn-jump",638,208,702,272],["btn-trick",166,266,292,310]]
+uiph 92s PROBLEMS 1 warning sharper: strips could not be checked
