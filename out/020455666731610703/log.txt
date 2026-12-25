@@ -1,0 +1,2 @@
+XsiphoneS 14s {"ms":5.8,"ms2":5.3,"cast":"lisa 1.7,0.7 | joan 1.2,-0.1 | charli 5.9,-2.3 | karen 6.5,-3.0 | paul 1.4,-1.0 | michael 8.2,-0.9 | sophie 6.9,-0.6 | jimmy 2.9,-0.3","extras":null,"again":3.6}
+XsiphoneS 14s PROBLEMS 2 warning sharper: strips could not be checked

@@ -1,2 +1,3 @@
 phL_pc 54s in {"stand":[6.46,1.19,-1.31],"hint":["btn-sprint","btn-zoom","btn-grab","btn-jump"]}
 phL_pc 67s {"held":true,"word":"PHOTO","on":1,"stats":{"things":197,"hid":0,"turns":2,"most":431.02636363636356},"walls":true,"W":[true,814],"stats2":{"things":203,"hid":0,"turns":2,"most":431.02636363636356},"ms":[7.2,14,14.9,18.8,11.6,17.2,13.8,11.2,10.2,5.1,9.6,16.3,7.7,13.4,10.7,5.3,9,5.8,4.9,8,5.5,5.2,9.3,5.5,4.8,18.7,13.6,9.9,8.7,8.9,13.5,9.3,5.7,4.4,13.2,7.8,12.3,8.4,14,5.1],"who":"jimmy","U":["btn-eat:PHOTO","btn-grab:PUT DOWN"]}
+phL_pc 97s {"a":[true,0],"shooting":false,"n":1,"white":0.8484848484848484}
