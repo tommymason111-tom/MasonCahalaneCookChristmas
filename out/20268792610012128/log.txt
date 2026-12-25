@@ -2,3 +2,8 @@ s1 86s drone [[0.6,"pad",0.6,"idle","",0,0,""],[1.5,"pad",1.5,"idle","",0,0,"l:s
 s1 86s drone {"took":4.5,"left":[0,0],"shown":0,"after":[["tommy","idle",true,"none",false,false],["lisa","idle",true,"none",false,false]]}
 s1 105s case [[0.6,"push",0.6,"idle","",0,0,""],[1.1,"push",1.1,"idle","",0,0,""],[1.6,"push",1.6,"ko","",0,0,""],[2.2,"push",2.2,"ko","",0,0,""],[3.2,"push",3.2,"ko","over",0,0,""]]
 s1 105s case {"took":3.2,"left":[0,0],"shown":0,"after":[["charli","idle",true,"talk",false,false],["jimmy","idle",true,"talk",false,false]]}
+s1 123s dust [[0.5,"spin",0.5,"idle","",0,0,""],[1.2,"spin",1.2,"idle","",0,0,""],[1.9,"spin",1.9,"idle","",0,0,""],[2.6,"spin",2.6,"idle","",0,0,""],[3.6,"spin",3.6,"idle","",0,0,""]]
+s1 123s dust {"took":4.3,"left":[0,0],"shown":0,"after":[["karen","idle",true,"none",false,false],["paul","recover",true,"none",true,false]]}
+s1 123s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
