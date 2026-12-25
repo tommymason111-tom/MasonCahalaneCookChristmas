@@ -1,0 +1,5 @@
+lv7 8s SAYS sharper: strips could not be checked
+lv7 118s in {"walls":621,"near":48,"from":36,"asked":244,"hid":58,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+lv7 158s NO WALLS TO SMASH
+lv7 158s ALL: 0 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":147,"pieces":2935,"waiting":0,"asked":643}
+lv7 158s PROBLEMS 1 warning sharper: strips could not be checked
