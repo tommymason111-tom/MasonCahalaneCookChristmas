@@ -1,9 +1,0 @@
-b2_glow_2 0s python there after 0 s, cores 4
-b2_glow_2 1051s [   1.4] house 314009
-[   1.5] lit by ['glow'] 454
-[ 617.7] flat things lit (992, 2048, 3)
-[1049.4] air lit 207566
-b2_glow_2 1051s back glow_2_air.npy 7472504
-b2_glow_2 1051s back glow_2_flat.npy 12189824
-b2_glow_2 1051s done in 1051 s
-b2_glow_2 1051s no errors
