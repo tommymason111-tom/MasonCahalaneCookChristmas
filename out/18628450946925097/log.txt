@@ -1,1 +1,6 @@
 cfc 0s python there after 0 s, cores 4
+cfc 516s [   3.7] hall built
+[ 514.1] done banner_what (246, 1272, 3)
+cfc 516s back banner_what.npy 1877600
+cfc 516s done in 515 s
+cfc 516s no errors
