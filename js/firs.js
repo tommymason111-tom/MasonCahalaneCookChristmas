@@ -9,6 +9,7 @@
 //   has(id)                        is there one to stand where this thing (js/things.js) goes. No: the plainer remade one's stood there, as before
 //   stand(id, x, y, z, scene)      put there. Gives back the tree
 //   pictures() / sharpen(renderer) its pictures; the full-size ones (things.js asks for them with its own)
+//   picture()                      the picture they're made from, once it's in (null: it never came)
 //   glow(k)                        how bright its lights are just now, 0..1 (the details' twinkling: xmas/details_25.js)
 import * as THREE from 'three';
 import { canAstc } from './famtex.js';
@@ -35,6 +36,8 @@ export const has = (id) => { const g = /^tree-/.test(id) && G.get(id.slice(5)); 
 export const pictures = async () => { const me = P, on = ON; if (!on) return; if (me) await me.in.catch(() => {}); if (me && me.ok) { M.uniforms.map.value = me.t; if (on.old) { on.old.fine(); on.old = null; } } else if (on.old) { on.old.back(); on.old = null; on.mesh.removeFromParent(); on.shade && on.shade.removeFromParent(); ON = null; } };
 export function forget() { if (P && P.t) P.t.dispose(); if (M) M.dispose(); P = M = ON = null; G.clear(); }
 export async function sharpen(renderer, { pace = null } = {}) { const me = P; if (!me || !me.ok || !me.hi || !ON) return; const hi = me.hi; me.hi = null; try { const F = await open(await (hi === 'later' ? get('firs.hi.tex') : hi)); if (P !== me) return; if (pace) await pace(); await sharper(renderer, me.t, levels(F), me.lo, { block: me.block, pace, alive: () => P === me }); me.lo = null; } catch (e) { console.warn('the tree', e); } }
+// (the pictures, for whoever else makes things of fir and tinsel: xmas/decor_look.js. They're Sandy Bay's and Tewkes Road's own, never thrown away by whoever's borrowed them)
+export async function picture() { if (!P) start('sandybay'); const me = P; if (!me) return null; await me.in.catch(() => {}); return me.ok ? me.t : null; }
 export const here = () => ON, glow = (k) => { if (ON) M.uniforms.uGlow.value = k; };
 
 // ---------------------------------------------------------------- what it's drawn with

@@ -119,6 +119,14 @@ other side now and then, round the corners, stopping for a chat, and round anybo
 the rest (`js/xmas/npc.js`). Drive into any of them faster than a crawl and they go over the bonnet, then get up and say what they think of it; about one in
 three jumps clear. The family are left alone: the car stops for them.
 
+### The neighbours' cars
+
+In Free Roam some of the cars parked round Sandy Bay are out on the road (five at a time in the headset and on a phone, nine on a computer), with a neighbour at the wheel:
+on the left, slowing for the bends, giving way at the junctions, stopping for anybody in the road, off their drives and home again (`js/xmas/traffic.js`; where
+they go is `traffic_ways.js`, what they look like `traffic_look.js`). Come at one fast and it brakes, hoots and swerves on to the grass, and there's a fist shaken. Hit it and it
+crumples and spins as yours does, then drives off grumbling. Each is one of the park's own (`park.cars`), borrowed and put back; the drivers are made by
+`tools/things/drivers.mjs`.
+
 ## Code map
 
 ```

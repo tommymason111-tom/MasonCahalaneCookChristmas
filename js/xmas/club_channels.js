@@ -1,5 +1,5 @@
 // WHAT THE CLUBHOUSE'S TELLIES GET that Nan's doesn't: the match, and a log fire. (After those it's the family's own channels: extras/telly_shows.js, which says what a show is.)
-import { W, H } from './extras/telly_shows.js';
+import { W, H } from './extras/telly_pens.js';
 const TAU = Math.PI * 2, FONT = '"Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif', clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const word = (g, s, x, y, px, col, al = 'center', w = 999) => { g.font = `900 ${px}px ${FONT}`; const m = g.measureText(s).width; if (m > w) g.font = `900 ${px * w / m}px ${FONT}`; g.textAlign = al; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); };
 let wide = 0; const LINE = "HALF TIME: MINCE PIES  ⚽  THE REF'S ASKED NAN FOR A SPROUT  ⚽  LATE SUB: SOMEBODY'S GRANDSON  ⚽  THE BALL'S IN THE POOL AGAIN  ⚽";
