@@ -1,2 +1,9 @@
 X_nexttohangry 40s tohangry ok: tommy sandybay hangry, in 16955 ms; there at once 8; {"me":"tommy","SEL":["tommy","sandybay","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan karen lisa michael paul sophie","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe","det":[1,null],"kids":577,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":165,"tex":360,"geo":499,"obj":""}
 X_nexttohangry 74s fling ok: sophie sandybay fling, in 12452 ms; there at once 8; {"me":"sophie","SEL":["sophie","sandybay","fling"],"mode":"fling","hangryOK":true,"modeOn":"Fling","ids":"charli jimmy joan karen lisa michael paul tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe wrap","det":[1,null],"kids":551,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":141,"tex":338,"geo":517,"obj":""}
+X_nexttohangry 108s toroam2 ok: joan sandybay roam, in 13488 ms; there at once 8; {"me":"joan","SEL":["joan","sandybay","roam"],"mode":"roam","hangryOK":true,"modeOn":null,"ids":"charli jimmy karen lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":true,"ex":"cheats globe mincepie party sugar telly wardrobe","det":[1,null],"kids":606,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":159,"tex":350,"geo":491,"obj":""}
+X_nexttohangry 108s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:39029/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:39029/js/pace.js?v=196c22db0b:29:73)
+    at async standAll (http://localhost:39029/js/levels
