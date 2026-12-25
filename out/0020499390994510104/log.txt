@@ -1,2 +1,0 @@
-X2iphoneS 21s {"ms":9.7,"ms2":7.6,"cast":"lisa 4.8,-1.9 | joan 4.1,0.0 | charli 8.6,-1.1 | karen 6.7,0.1 | paul 6.8,-2.1 | michael 7.6,-1.6 | sophie 8.1,-0.0 | jimmy 5.9,0.4","extras":null,"again":6.7}
-X2iphoneS 21s PROBLEMS 2 warning sharper: strips could not be checked
