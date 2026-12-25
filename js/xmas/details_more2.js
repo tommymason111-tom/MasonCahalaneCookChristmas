@@ -12,6 +12,7 @@
 //  M69 Christmas socks and a jumper drying on the airer   M70 the biscuit tin (that's Nan's sewing kit, obviously)
 import * as THREE from 'three';
 import * as things from '../things.js';
+import * as firs from '../firs.js';
 import { TOASTER_LEVER, TOASTER_DOWN, LAMP_SHADE } from '../levels/stand.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { TAU, rng, clamp, smooth, ownTex } from './details_core.js';
@@ -110,6 +111,7 @@ export function buildMore2(D, run) {
     for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 0.4, y = fy + 0.7 + (i % 3) * 0.35; let r = null; for (let d = 1.1; d > 0.12; d -= 0.02) { const i2 = D.map.idx(T.x + Math.cos(a) * d, T.z + Math.sin(a) * d); if (i2 >= 0 && D.map.top[i2] > y - 0.05 && D.map.top[i2] < y + 1.5 && !D.map.isFloor(i2)) { r = d; break; } }
       if (r == null) continue; const px = T.x + Math.cos(a) * (r + 0.02), pz = T.z + Math.sin(a) * (r + 0.02); if (D.room.indoors(px, pz) !== tIn) continue;
       list.push({ p: new THREE.Vector3(px, y + 0.05, pz), col: [0xc8102e, 0xd4af37, 0xc0c8d0, 0x1e4ea8][i % 4], a: 0, v: 0, cool: 0 }); }
+    const F = firs.here(); if (F) { list.length = 0; F.spare.forEach(([x, y, z], i) => list.push({ p: new THREE.Vector3(x, y + 0.06, z), col: [0xc8102e, 0xd4af37, 0xc0c8d0, 0x1e4ea8][i % 4], a: 0, v: 0, cool: 0 })); }      // (a real-needled tree says where there's room for them)
     if (!list.length) return 'no branches to hang them on';
     const parts = [new THREE.SphereGeometry(0.03, 14, 10).translate(0, -0.06, 0), new THREE.CylinderGeometry(0.007, 0.007, 0.01, 6).translate(0, -0.028, 0), new THREE.CylinderGeometry(0.0007, 0.0007, 0.025, 3).translate(0, -0.0115, 0)].map(g => g.toNonIndexed());
     const geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) { let n = 0; for (const g of parts) n += g.attributes[k].array.length; const A2 = new Float32Array(n); let o = 0; for (const g of parts) { A2.set(g.attributes[k].array, o); o += g.attributes[k].array.length; } geo.setAttribute(k, new THREE.BufferAttribute(A2, 3)); }
@@ -186,7 +188,8 @@ export function buildMore2(D, run) {
     const fy = floorY(D, tv.x + nx, tv.z + nz), glow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), glowMat(0x88aaff, 0.2)); glow.rotation.x = -Math.PI / 2; glow.position.set(tv.x + nx * 1.4, fy + 0.006, tv.z + nz * 1.4); D.scene.add(glow);
     const C = [0x88aaff, 0xffc890, 0xa0ffb0, 0xffffff, 0xff9090]; let t = 0, c = new THREE.Color(0x88aaff);
     D.tick((dt) => { glow.visible = D.tvOn !== false; if ((t -= dt) < 0) { t = 0.4 + Math.random() * 1.6; c.setHex(pick(C)); } glow.material.color.lerp(c, dt * 4); glow.material.opacity = 0.14 + Math.random() * 0.03; }, glow.position, 9); return true; });
-  run('M57', "the tree's lights glowing on the wall behind", () => { const T = D.room.tree; if (!T) return 'no tree'; const fy = floorY(D, T.x, T.z); const ws = wallsAround(D, T.x, fy + 1.1, T.z, 1.6).filter(w => w.d < 1.4); if (!ws.length) return 'no wall behind the tree';
+  run('M57', "the tree's lights glowing on the wall behind", () => { const T = D.room.tree; if (!T) return 'no tree'; if (firs.here()) { D.tick(() => firs.glow(D.treeGlow ?? 1)); return true; }      // (a real-needled one has its own light on the walls and the floor)
+    const fy = floorY(D, T.x, T.z); const ws = wallsAround(D, T.x, fy + 1.1, T.z, 1.6).filter(w => w.d < 1.4); if (!ws.length) return 'no wall behind the tree';
     const ms = ws.slice(0, 2).map((w, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8), glowMat([0xffb060, 0xff7090][i], 0.22)); m.position.set(w.x + w.nx * 0.01, fy + 1.1, w.z + w.nz * 0.01); m.lookAt(m.position.clone().add(new THREE.Vector3(w.nx, 0, w.nz))); D.scene.add(m); return m; });
     D.tick(() => { const k = D.treeGlow ?? 1; ms.forEach((m, i) => { m.material.opacity = 0.05 + 0.2 * k * (0.85 + 0.15 * Math.sin(D.t * (2 + i))); }); }, new THREE.Vector3(T.x, fy + 1, T.z), 12); return true; });
   run('M58', 'the kitchen timer (TURKEY RESTING)', () => { const s = spot(D, [A.kc, A.island], 0.1, 0.1, 0.1, { anywhere: false, lo: 0.8, hi: 1.1 }); if (!s) return 'no room';
