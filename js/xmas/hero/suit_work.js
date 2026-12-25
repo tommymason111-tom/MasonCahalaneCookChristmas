@@ -42,6 +42,8 @@ const WORK = `const B = (${BENCH})(), give = (r, L = []) => { for (const v of Ob
 onmessage = async (e) => { const [n, k, m] = e.data; try { const r = await B[k](m); postMessage([n, r], give(r)); } catch (x) { postMessage([n, null]); } };`;
 let W = null, here = null, count = 0, idle = 0; const asked = new Map();
 const letGo = () => { clearTimeout(idle); if (W) W.terminate(); W = null; const L = [...asked.values()]; asked.clear(); for (const q of L) q(null); };
+// (the words of it: what's been made beforehand by it goes by these, shelf.js)
+export const words = () => String(BENCH);
 export const sumNow = (kind, m) => (here || (here = BENCH()))[kind](m);
 export async function sum(kind, m) {
   const r = await new Promise(done => { try {
