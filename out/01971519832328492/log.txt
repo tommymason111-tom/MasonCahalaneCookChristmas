@@ -1,1 +1,30 @@
 dr_sandybay_18 42s 45 doors, trying 18 to 36
+dr_sandybay_18 130s go 1: before middle 8.9 1in20 22.5; opening middle 7.9 1in20 23.5 worst 89; shutting middle 8.5 1in20 22.4 worst 92
+dr_sandybay_18 130s   the vanity cupboard @-3,2: usual 16.3, worst 92 ms (in that one: 0 shaders, 34 pictures, 17 buffers, 200 KB); in all 0 shaders, 1043 picture sends, most 1271 KB in one, 80 KB each
+dr_sandybay_18 130s   the front door @1.3,3.7: usual 15.6, worst 89 ms (in that one: 1 shaders, 41 pictures, 15 buffers, 2213 KB); in all 2 shaders, 1615 picture sends, most 3415 KB in one, 159 KB each
+dr_sandybay_18 130s   the living room door @1.4,0.3: usual 14.5, worst 68 ms (in that one: 0 shaders, 29 pictures, 10 buffers, 121 KB); in all 0 shaders, 1535 picture sends, most 2169 KB in one, 138 KB each
+dr_sandybay_18 130s   the wardrobe @-8.1,-4: usual 12.0, worst 34 ms (in that one: 0 shaders, 26 pictures, 27 buffers, 507 KB); in all 0 shaders, 1762 picture sends, most 507 KB in one, 69 KB each
+dr_sandybay_18 130s   the living room door @3.2,-0.2: usual 13.8, worst 35 ms (in that one: 0 shaders, 30 pictures, 12 buffers, 128 KB); in all 0 shaders, 1752 picture sends, most 131 KB in one, 65 KB each
+dr_sandybay_18 130s   the back door @0.2,-2.6: usual 12.3, worst 34 ms (in that one: 0 shaders, 26 pictures, 15 buffers, 137 KB); in all 0 shaders, 1606 picture sends, most 156 KB in one, 68 KB each
+dr_sandybay_18 130s   the airing cupboard @-3.2,-1.4: usual 13.6, worst 33 ms (in that one: 0 shaders, 27 pictures, 12 buffers, 128 KB); in all 0 shaders, 1611 picture sends, most 2182 KB in one, 115 KB each
+dr_sandybay_18 130s   a bedside drawer @-4.9,-0.9: usual 12.2, worst 31 ms (in that one: 0 shaders, 25 pictures, 12 buffers, 125 KB); in all 0 shaders, 1473 picture sends, most 125 KB in one, 62 KB each
+dr_sandybay_18 130s   a bedside drawer @-4.9,-0.9: usual 11.6, worst 28 ms (in that one: 0 shaders, 25 pictures, 12 buffers, 125 KB); in all 0 shaders, 1945 picture sends, most 125 KB in one, 62 KB each
+dr_sandybay_18 130s   a bedside drawer @-8.3,-2: usual 10.2, worst 25 ms (in that one: 0 shaders, 24 pictures, 13 buffers, 125 KB); in all 0 shaders, 1629 picture sends, most 125 KB in one, 62 KB each
+dr_sandybay_18 130s   the oven @3.4,-0.9: usual 14.6, worst 29 ms (in that one: 0 shaders, 30 pictures, 10 buffers, 130 KB); in all 1 shaders, 1760 picture sends, most 149 KB in one, 63 KB each
+dr_sandybay_18 130s   the freezer's door @0.7,-1.9: usual 12.6, worst 27 ms (in that one: 0 shaders, 34 pictures, 12 buffers, 1066 KB); in all 0 shaders, 2005 picture sends, most 2440 KB in one, 160 KB each
+dr_sandybay_18 130s   shaders made on opening: the front door 2, the oven 1
+dr_sandybay_18 130s go 2: before middle 10.6 1in20 21.6; opening middle 8.8 1in20 20.2 worst 77; shutting middle 8.8 1in20 20.2 worst 34
+dr_sandybay_18 130s   the front door @1.3,3.7: usual 11.5, worst 77 ms (in that one: 1 shaders, 40 pictures, 15 buffers, 201 KB); in all 2 shaders, 1998 picture sends, most 2176 KB in one, 141 KB each
+dr_sandybay_18 130s   a bedside drawer @-8.3,-2: usual 11.7, worst 35 ms (in that one: 0 shaders, 24 pictures, 15 buffers, 126 KB); in all 0 shaders, 1701 picture sends, most 128 KB in one, 63 KB each
+dr_sandybay_18 130s   the vanity cupboard @-3,2: usual 14.3, worst 34 ms (in that one: 0 shaders, 28 pictures, 18 buffers, 127 KB); in all 0 shaders, 1648 picture sends, most 134 KB in one, 63 KB each
+dr_sandybay_18 130s   a drawer @-7.8,-4.1: usual 10.6, worst 28 ms (in that one: 0 shaders, 24 pictures, 12 buffers, 125 KB); in all 0 shaders, 1565 picture sends, most 132 KB in one, 62 KB each
+dr_sandybay_18 130s   a bedside drawer @-4.9,-0.9: usual 13.0, worst 30 ms (in that one: 0 shaders, 25 pictures, 13 buffers, 135 KB); in all 0 shaders, 1523 picture sends, most 2184 KB in one, 115 KB each
+dr_sandybay_18 130s   a bedside drawer @-4.9,-0.9: usual 13.5, worst 28 ms (in that one: 0 shaders, 25 pictures, 14 buffers, 126 KB); in all 0 shaders, 1645 picture sends, most 154 KB in one, 63 KB each
+dr_sandybay_18 130s   the fridge's door @0.7,-1.4: usual 11.1, worst 25 ms (in that one: 0 shaders, 28 pictures, 8 buffers, 121 KB); in all 0 shaders, 2126 picture sends, most 2170 KB in one, 115 KB each
+dr_sandybay_18 130s   a bedside drawer @-8.3,-2: usual 12.5, worst 26 ms (in that one: 0 shaders, 24 pictures, 14 buffers, 125 KB); in all 0 shaders, 1652 picture sends, most 128 KB in one, 63 KB each
+dr_sandybay_18 130s   the wardrobe @-8.1,-4: usual 10.7, worst 24 ms (in that one: 0 shaders, 24 pictures, 12 buffers, 125 KB); in all 0 shaders, 1820 picture sends, most 135 KB in one, 63 KB each
+dr_sandybay_18 130s   the oven @3.4,-0.9: usual 13.1, worst 26 ms (in that one: 0 shaders, 30 pictures, 15 buffers, 126 KB); in all 0 shaders, 2004 picture sends, most 126 KB in one, 63 KB each
+dr_sandybay_18 130s   the oven @3.4,-0.9: usual 12.6, worst 23 ms (in that one: 0 shaders, 30 pictures, 14 buffers, 126 KB); in all 0 shaders, 2094 picture sends, most 133 KB in one, 63 KB each
+dr_sandybay_18 130s   a bedside drawer @-7.8,0: usual 13.0, worst 23 ms (in that one: 0 shaders, 26 pictures, 13 buffers, 125 KB); in all 0 shaders, 1971 picture sends, most 153 KB in one, 63 KB each
+dr_sandybay_18 130s   shaders made on opening: the front door 2
+dr_sandybay_18 130s no errors
