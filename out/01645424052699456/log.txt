@@ -1,2 +1,0 @@
-stopiphone 89s {"slow":["34 0 78.7 family 4.4","52 0 52.3 family 1","56 0 52.9 family 1.9","113 0 46.4 family 2.1 park 1.5","129 0 53.4 family 12.3 park 4.9","182 2 57.7 family 35.2"],"first":{"n":144,"game":6.1,"draw":4.4,"cars":0.5,"nextDraw":8.9},"early":true,"worst":{"standing":78.7,"off to it":57.7,"round it":24.7,"beside it":20},"most":{"standing":868,"off to it":7541,"round it":840,"beside it":104},"shown":{"shown":4,"whole":1},"n":292}
-stopiphone 89s PROBLEMS 1 warning sharper: strips could not be checked
