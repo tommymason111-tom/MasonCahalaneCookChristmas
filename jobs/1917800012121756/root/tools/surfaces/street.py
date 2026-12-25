@@ -15,11 +15,11 @@ def stones(s, n, rad, seed, layers=6, deep=0.004, squash=(0.6, 1.0), how=2.6, do
     return top.astype(F), who, far.astype(F), n
 
 @surface
-def tarmac():      # 8 to 14 mm stones rolled into black, their tops worn bare and grey, some sunk or gone; grit and dust in between
+def road():      # 8 to 14 mm stones rolled into black, their tops worn bare and grey, some sunk or gone; grit and dust in between
     s = Sheet(1.5, 1.5, 1024, seed=501); top, who, e, n = stones(s, 21000, (0.0042, 0.0074), 502, layers=4, deep=0.0030, squash=(0.65, 1.0), how=5, dome=0.30, tip=0.22, wob=0.0011); r = np.random.default_rng(503); pick = lambda a: a.astype(F)[who]
     kind = r.random(n); base = np.where((kind < 0.50)[:, None], rgb((88, 88, 89)), np.where((kind < 0.74)[:, None], rgb((80, 81, 84)), np.where((kind < 0.95)[:, None], rgb((97, 92, 86)), rgb((118, 115, 110))))).astype(F); tone = pick(r.normal(1, 0.10, n)); b, m, f, g = s.noise(0.5, slope=1.8), s.noise(0.06, slope=1.5), s.grain(0.0020), s.grain(0.0045); sunk = pick(r.random(n)) < 0.17 + 0.05 * m
     bare = np.where(top > -0.5, step(0.0012, 0.0036, top), 0) * ~sunk; edge = 1 - step(0.72, 1.0, e); wear = bare * (0.50 + 0.50 * edge) * (0.86 + 0.10 * b + 0.10 * m); bit = rgb((54, 54, 54)) * (1 + 0.16 * f + 0.14 * g)[..., None]; dust = step(0.2, 1.8, g + 0.5 * m) * (1 - bare) * 0.35; bit = lay(bit, rgb((92, 87, 78)), dust)
-    c = lay(bit, base[who] * (tone * (1 + 0.09 * f))[..., None], sat(wear)); h = np.where(top > -0.5, np.where(sunk, top * 0.35, top), 0); h = s.blur(np.maximum(h, 0.0006 + 0.0003 * g), 0.0005) + f * 0.00006; return s.out(c, h, 0.05, k=0.85, mean=OLD('sb_tarmac'))
+    c = lay(bit, base[who] * (tone * (1 + 0.09 * f))[..., None], sat(wear)); h = np.where(top > -0.5, np.where(sunk, top * 0.35, top), 0); h = s.blur(np.maximum(h, 0.0006 + 0.0003 * g), 0.0005) + f * 0.00006; return s.out(c, h, 0.05, k=0.85, mean=OLD('sb_tarmac'))      # (as light as the one before it)
 
 @surface
 def gravel():      # rounded river stones, 8 to 20 mm, honey and grey and brown with a few white ones, two and three deep

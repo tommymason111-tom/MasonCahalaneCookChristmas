@@ -1,10 +1,17 @@
-# NAN'S PLOT AT SANDY BAY, OUT OF DOORS (the park round it has its own: js/levels/park_mat.js) (Tewkes Road's street: street.py): laid out as the drawn ones were (js/levels/sandybay_tex.js)
+# NAN'S PLOT AT SANDY BAY, OUT OF DOORS (the park round it has its own: js/levels/park_mat.js), and Tewkes Road's tarmac: laid out as the drawn ones were (js/levels/sandybay_tex.js)
 from lib import *
 from indoors import tiles, setin, stone, edge
 from tewkes import blocks, blades, grassy, pick, one, NEUTRAL
 OLD = None
 MADE = {}
 def surface(f): MADE[f.__name__] = f; return f
+
+@surface
+def tarmac():      # stones in black bitumen, worn grey on top.
+    s = Sheet(1.5, 1.5, 1024, seed=501); wob = s.noise(0.006, slope=1.2) * 0.0009; q = s.points(52000); n = len(q); r = np.random.default_rng(502); d, i = s.near(q, 2, s.x + wob, s.y + np.roll(wob, 333, 0)); j = i[..., 0]; gap = d[..., 1] - d[..., 0]; st = step(0.0004, 0.0022, gap); dome = sat(1 - (d[..., 0] / 0.0058) ** 2)
+    z = r.random(n).astype(F)[j]; tone = r.standard_normal(n).astype(F)[j]; pale = (r.random(n) < 0.10)[j]; warm = r.standard_normal(n).astype(F)[j]; b, m = s.noise(0.5, slope=1.8), s.noise(0.07, slope=1.5); f = s.grain(0.0022); worn = step(-0.4, 1.6, z * 2 - 1 + 0.35 * m + 0.25 * b)
+    c = rgb((58, 59, 61)) * (1 + 0.17 * tone + 0.10 * f + 0.05 * b)[..., None] * (1 + 0.025 * warm[..., None] * np.array([1, 0.1, -1], F)); c = np.where(pale[..., None], c * 1.75, c); c = c * (0.86 + 0.28 * worn)[..., None]; c = lay(rgb((34, 34, 36)) * (1 + 0.15 * f)[..., None], c, st * (0.25 + 0.75 * step(0.1, 0.4, z)))
+    return s.out(c, st * (0.0009 + dome * 0.0011) * (0.35 + 0.8 * z) + f * 0.00008, 0.05, k=0.75, mean=OLD('sb_tarmac'))
 
 @surface
 def roof():      # charcoal concrete tiles: four courses of three to the metre, in line, a roll down each

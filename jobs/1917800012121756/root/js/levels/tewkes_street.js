@@ -38,7 +38,7 @@ export async function buildStreet(C, H) {
   // ======================================================== THE ROAD, THE PAVEMENTS, THE KERBS
   polyFloor([[[-90, ZPAVE], [90, ZPAVE], [90, ZROAD], [-90, ZROAD]], [[-90, ZROAD2], [90, ZROAD2], [90, ZPAVE2], [-90, ZPAVE2]], [[-49.5, -40], [-47.5, -40], [-47.5, ZPAVE], [-49.5, ZPAVE]], [[-41.5, -40], [-39.5, -40], [-39.5, ZPAVE], [-41.5, ZPAVE]],
     [[44.5, ZPAVE2], [46.5, ZPAVE2], [46.5, 60], [44.5, 60]], [[52.5, ZPAVE2], [54.5, ZPAVE2], [54.5, 60], [52.5, 60]]], surf('drive', 2.2, TX.driveTex), 0.003, 2.2); await step();
-  polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], surf('tarmac', 2, TX.tarmacTex, '#3f4043'), 0.0025, 2.0);
+  polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], surf('road', 2, () => surf('tarmac', 2, TX.tarmacTex, '#3f4043'), '#3f4043'), 0.0025, 2.0);
   // kerbs (dropped at the drives), the gullies, a give-way at each junction
   const drops = [[0.2, 5.4], [-14.0, -11.0], [12.0, 15.0], [-30.0, -27.2], [28.0, 30.8]];
   await step();
