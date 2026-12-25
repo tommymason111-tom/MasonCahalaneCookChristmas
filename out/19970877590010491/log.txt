@@ -7,3 +7,7 @@ b18.1 131s h drive draws 382 triangles 1331470 mid 385,1334010 {"walls":627,"nea
 b18.1 131s v drive draws 296 triangles 796173 
 b18.1 148s h far draws 267 triangles 753806 mid 268,760934 {"walls":627,"near":48,"from":35,"asked":148,"hid":17,"ready":true}
 b18.1 148s v far draws 136 triangles 351015 
+b18.1 176s h sky draws 469 triangles 1899682 mid 469,1899690 {"walls":627,"near":48,"from":35,"asked":288,"hid":56,"ready":true}
+b18.1 176s v sky draws 333 triangles 919836 
+b18.1 176s memory {"geometries":527,"textures":383}
+b18.1 176s PROBLEMS 1 warning sharper: strips could not be checked
