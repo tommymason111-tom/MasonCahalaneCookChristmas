@@ -1,3 +1,0 @@
-Jg3h 48s fetched before everybody was in 0 
-Jg3h 59s other mode {"talk":"none","asks":0,"line":0,"own":false,"r":true,"lines":[[56.9,"Ooh! Tommy! You cheeky monkey!","-"]],"mode":["g","tapReach","noEat","clock","fed","wrong"]}
-Jg3h 59s no errors
