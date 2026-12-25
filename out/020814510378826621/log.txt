@@ -1,0 +1,6 @@
+mpd7 49s small ["small","0.0331"]
+mpd7 55s joan 3.1 ["floor 36/36","steps 11","they moved 0.27","walking themselves in 11","nearest -0.023","old rule true","aim joan","got joan","I went 1.03","they went 1.02","fastest 2.7","still held true","steps let 120","stopped 0",{}]
+mpd7 62s joan 1.6 ["floor 36/36","steps 19","they moved 0.00","walking themselves in 0","nearest 0.002","old rule true","aim joan","got joan","I went 1.03","they went 0.77","fastest 9.1","still held true","steps let 120","stopped 0",{}]
+mpd7 66s joan 0.0 ["floor 36/36","steps 9","they moved 0.00","walking themselves in 0","nearest 0.013","old rule true","aim joan","got joan","I went 1.03","they went 0.15","fastest 1.4","still held true","steps let 120","stopped 0",{}]
+mpd7 70s paul 3.1 ["floor 36/36","steps 6","they moved 0.00","walking themselves in 0","nearest 0.019","old rule true","aim paul","got paul","I went 1.03","they went 0.70","fastest 1.7","still held true","steps let 120","stopped 0",{}]
+mpd7 74s paul 1.6 ["floor 36/36","steps 19","they moved 0.00","walking themselves in 0","nearest 0.104","old rule false","aim null","got null","I went 1.03","they went 4.11","fastest 3.8","still held false","steps let 120","stopped 0",{}]
