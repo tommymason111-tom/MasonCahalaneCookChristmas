@@ -1,8 +1,0 @@
-mrq6 42s ready {"ok":true,"ms":8397,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.600000023841858,"s":0.9130596192780313,"eyeB":[0.011,1.747,0.11]}
-mrq6 62s suit mighty
-mrq6 65s red:walk:1.2 {"name":"red","pose":"walk","walk":{"jerkMm":{"pelvis":104.3,"chest":103.7,"head":104.2,"lLegL":127.1,"lLegR":82.5},"eyesOutMm":104.4,"moved":0},"panes":"-8.84 -4.3 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":2.32,"spent":0.23,"tris":71701,"picks":"44501 27200","n":2,"waiting":0,"who":[],"s":0.924,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-8.2,0,-4.64],"head":[-7.64,2.25,-4.3],"up":0}
-mrq6 80s drawn {"calls":284,"tris":962820}
-mrq6 80s yellow:fists:1.15 {"name":"yellow","pose":"fists","walk":{"jerkMm":{"pelvis":104.3,"chest":103.7,"head":104.2,"lLegL":127.1,"lLegR":82.5},"eyesOutMm":104.4,"moved":0},"panes":"-8.81 -0.57 | -8.78 0.37 | -8.81 1.31 | -8.78 2.25","on":"yellow","bits":4,"away":0.4,"spent":0.34,"tris":71701,"picks":"44501 27200","n":2,"waiting":0,"who":[],"s":0.933,"eyeOff":0.077,"handOff":[0,0],"bob":-0.09,"root":[-9.09,0,0.41],"head":[-8.54,2.81,0.37],"up":0.56}
-mrq6 88s drawn {"calls":258,"tris":889578}
-mrq6 89s cost {"pageWith":3.2,"pageWithout":3.1,"glass":0.3,"ofThatYou":0.2,"tris":71701}
-mrq6 89s no errors
