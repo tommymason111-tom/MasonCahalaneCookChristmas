@@ -20,7 +20,7 @@ export class Flight {
       if (!on && B.air === 'fly' && !B.grounded && [l, r].every(h => h.here && !h.grip && !h.trigger && !h.full && (h.face.y < -0.5 && h.out > 0.18 || h.out > 0.5 && Math.abs(h.dir.y) < 0.65))) { on = still = true; } }
     else if (this.held) { on = true; _d.copy(H.look); const m = H.g.player.flatMove || H.stick, z = m ? m.z : 0; two = z < -0.45; still = z > 0.45; }
     if (on && !this.on) { this.t = this.t2 = 0; this.dir.copy(still ? this.dir : _d); this.sky.snd.up(); this.flew = true; if (B.under < 1) { H.did('fly'); H.say('up'); } }
-    this.on = on; this.two = two; this.hover = still; H.lit('fly', on && !still); H.lit('flat', two && !still); H.lit('hover', still);
+    this.on = on; this.two = two; this.hover = still; H.lit('fly', on && !still); H.lit('flat', two && !still); if (still && !this.hung) H.say('hover'); this.hung = still; H.lit('hover', still);
     if (on) {
       this.t += dt; this.t2 = two && !still ? Math.min(6, this.t2 + dt) : Math.max(0, this.t2 - dt * 2.5);
       if (still) { this.want = 0; _v.set(0, 0, 0); if (B.under < 1.2) _v.y = 0.8; B.set(_v, 12); }
@@ -40,7 +40,7 @@ export class Flight {
     if (air) { this.high = Math.max(this.high, B.under); this.vy = Math.min(v.y, this.vy * 0.92); } if (B.grounded && this.flew && !on) { if (this.high > 2 && !this.thud) this.land(1); this.flew = this.thud = false; this.high = 0; this.vy = 0; }
     this.was = sp; this.ahead(v, sp); this.sky.snd.wind(air ? sp : 0); }
   // (body.js says it, thumps and buzzes if it was hard; this is what you see of it. hard: how fast you came down, m/s)
-  land(hard) { const H = this.H, k = clamp(hard / 14, 0.15, 1), p = _p.copy(H.body.pos); this.thud = hard > 3; p.y += 0.05; const up = _d.set(0, 1, 0); if (hard > 3) { this.sky.B.ring(p, up, { r0: 0.3, r1: 3.6 * k + 1, life: 0.7, wide: 0.35, a: 0.6 }); this.sky.wobble(H.body.pos, k); } this.sky.B.dust(p, up, Math.round(4 + 10 * k), 0.8 * k + 0.2); }
+  land(hard) { const H = this.H, k = clamp(hard / 14, 0.15, 1), p = _p.copy(H.body.pos); this.thud = hard > 3; p.y += 0.05; const up = _d.set(0, 1, 0); if (hard > 3) { this.sky.B.ring(p, up, { r0: 0.3, r1: 3.6 * k + 1, life: 0.7, wide: 0.35, a: 0.6 }); this.sky.wobble(H.body.pos, k); if (hard > 6) H.say('thump'); } this.sky.B.dust(p, up, Math.round(4 + 10 * k), 0.8 * k + 0.2); }
   // the park's told where you'll be in a second, so it's there when you are (levels/park.js: as a car does)
   ahead(v, sp) { const P = this.H.g.room.park, A = P && (P.ahead || (P.ahead = { x: 0, z: 0 })), D = this.H.o.driving; if (!A || (D && D.driving)) return; const k = sp > 9 ? 0.9 : 0; P.high = this.H.body.air === 'walk' ? 0 : this.H.body.under; if (k || this.told) { A.x = v.x * k; A.z = v.z * k; this.told = !!k; } }
   off() { this.on = this.held = this.two = this.hover = this.flew = false; const P = this.H.g.room.park; if (this.told && P && P.ahead) P.ahead.x = P.ahead.z = 0; if (P) P.high = 0; this.told = false; this.sky.snd.wind(0); }

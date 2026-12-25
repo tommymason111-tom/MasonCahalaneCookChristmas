@@ -32,7 +32,7 @@ export default class Flyer {
   asked() { const H = this.H; if (this.X.busy || this.K.busy) return false; if (!H.xr) return this.btn; const [l, r] = H.hands, a = l.here && l.trigger && !l.full, b = r.here && r.trigger && !r.full; return this.F.on && !this.F.hover ? (a && !l.fist && r.fist) || (b && !r.fist && l.fist) : a && b && !l.grip && !r.grip; }
   eyes(dt) {
     const H = this.H, S = this.S, on = this.asked(); this.k = clamp(this.k + (on ? dt / 0.12 : -dt / 0.1), 0, 1); S.snd.eyes(this.k); H.lit('eyes', on); if (this.k <= 0) { if (this.was) { this.was = false; S.B.lift(0); S.snd.sizzle(0); this.fresh = true; } return; }
-    if (!this.was) { this.was = true; this.fresh = true; H.did('eyes'); if (H.xr) for (const h of H.hands) H.buzz(h, 0.35, 40); }
+    if (!this.was) { this.was = true; this.fresh = true; H.did('eyes'); H.say('laser'); if (H.xr) for (const h of H.hands) H.buzz(h, 0.35, 40); }
     // (where you're looking, followed a touch smoothly: your head's never quite still)
     if (this.fresh) { this.at.copy(H.look); this.fresh = false; } this.at.lerp(H.look, 1 - Math.exp(-dt * 26)).normalize(); const d = this.at, R = S.cast(H.eye, d, 130);
     // out of your own eyes: a bit below where you see from, and set off a little way in front, or you'd be looking down the middle of them
