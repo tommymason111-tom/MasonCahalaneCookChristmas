@@ -2,3 +2,9 @@ Jc2np 7s title {"asks":0,"title":true,"ls":[null,null]}
 Jc2np 8s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[429,164,423,46],"ear":"flex"}
 Jc2np 9s switch 1 {"cls":"setrow row","say":"","ls":"0","asks":0,"open":0}
 Jc2np 9s switch 2 {"cls":"setrow row","say":"The microphone's blocked for this page. Allow it in your browser's settings, then try again.","ls":"no","asks":1,"open":0}
+Jc2np 44s by her {"t":4,"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"💬 Talk to Nan\nT","mic":0,"asks":0,"line":0,"n":0,"log":"","see":"1 1.2 up fit sees","bub":0},"toast":"","told":false}
+Jc2np 44s label {"x":554.5234375,"y":548,"width":170.953125,"height":44}
+Jc2np 49s after {"s":{"st":"off","on":false,"able":false,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":0,"log":"","see":"1 1.8 up fit sees","bub":0},"st":{"st":"off","on":false,"able":false,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":0,"log":"","see":"1 3.1 sat fit sees","bub":"3.8"},"ls":["no","0"],"toast":"","lines":[[38.7,"Lovely. Now nobody ask me to get up.","off"]]}
+Jc2np 58s later, walked up again {"st":{"odd":"1.2,0,-2.1 anim idle sit sat you 0.4,1.1","st":"off","on":false,"able":false,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":0,"log":"","see":"1 1.3 sat fit sees","bub":0},"more":0,"lines":[[38.7,"Lovely. Now nobody ask me to get up.","off"]]}
+Jc2np 61s knocked, as ever {"r":true,"lines":[[51,"Ooh! Careful, darling!","off"]]}
+Jc2np 61s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
