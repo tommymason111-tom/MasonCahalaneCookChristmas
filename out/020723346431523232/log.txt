@@ -1,0 +1,35 @@
+cuwhackB 109s 
+clive true norman true in there: dot,clive,norman,marge
+playing You v Clive you   {16 ms}
+one hand: norman lArmL 8 true | state you shots 0
+  said: nothing   {24 ms}
+the trigger held down all through it: norman chest 8 true | state you shots 0   {27 ms}
+both hands on it, the grip held: norman lArmL 8 true | state you shots 0
+  WRONG both hands on it, the grip held: no shot, game still on, cue still in hand shots 0 on true hand false
+the other way, quite gently: nobody hit (idle, 0.60 m off, head at 1.62, had 1, on true) | state you shots 0   {83 ms}
+  WRONG the other way, quite gently 
+  WRONG the other way, quite gently: no shot, game still on, cue still in hand shots 0 on true hand false
+up over your head and down: nobody hit (idle, 1.22 m off, head at 1.62, had 1, on true) | state you shots 0   {22 ms}
+  WRONG up over your head and down 
+  WRONG up over your head and down: no shot, game still on, cue still in hand shots 0 on true hand false
+Clive: nobody hit (idle, 1.23 m off, head at 1.62, had 1, on true) | state you shots 0   {27 ms}
+  WRONG Clive 
+  WRONG Clive: no shot, game still on, cue still in hand shots 0 on true hand false
+  said: clive: Norman's won one game since 1994 and he's had it framed.
+  WRONG on the white after all that    {52 ms}
+pulled right back with the trigger down, and then swung round instead: nobody hit | state you shots 0   {17 ms}
+  (it was pulled to 0.00)
+whose go: me you   {16 ms}
+  WRONG waving it about slowly [{"id":"norman","cue":true,"part":"lArmL","s":5.73,"r":true,"what":"pool cue"}]   {19 ms}
+  WRONG practice strokes, along it, right at him [{"id":"norman","cue":true,"part":"lArmL","s":5.73,"r":true,"what":"pool cue"}]
+  WRONG turning your whole self round with it in your hand [{"id":"norman","cue":true,"part":"lArmL","s":5.73,"r":true,"what":"pool cue"}]
+  WRONG the front hand whipped off to the side lets go two before true, after false
+over by the bar, 5.37 m off: cue in hand true game on true
+somebody at the bar (marge): marge uArmL 8 true | state you shots 1   {20 ms}
+  said: clive: Joan holds the pool cue like a rolling pin. Terrifying. / norman: I was a weatherman. It'll be dark later. / clive: Your nan potted the black off the break once. She thought it was a liquorice. / clive: Nice swing. Shame about your pool. / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / marge: Ooh, it's Charli! Olive, it's Charli! Olive! / marge: Merry Christmas! Sit down, sit down, you're making the place look untidy. / clive: Nice swing. Shame about your pool.   {17 ms}
+Nan is here true 83 ms at 1982: you clive rest   {33 ms}
+cue in hand true on true You,Nan
+six swings at Nan: 1 hits; she said marge: I've cancelled your jumper.
+left with false,false
+18 of 30 right; slowest picture 0.0 ms, average 5.6, over 13.9: 0
+cuwhackB 109s PROBLEMS 1 warning sharper: strips could not be checked
