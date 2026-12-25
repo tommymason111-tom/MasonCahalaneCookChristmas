@@ -1,0 +1,23 @@
+cap6 36s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:51861","ecosport:true:65390","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
+cap6 52s traf {"none":[]}
+cap6 52s FAIL traf2 page.evaluate: TypeError: Cannot read properties of null (reading 'x')
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:110)
+    at async <anonymous>:337:30
+    at shot (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:17:67)
+    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_traf.js:4:9)
+    at async module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/ca_a.js:18:3)
+    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543
+cap6 69s dash {"ok":true,"was":[-12.32,3.4100000000000006],"now":["pc-car-1",-10.890880054788463,2.8180527673754856,0.7079165330989154],"L":[{"id":"pc-car-1","dose":0,"slot":0,"o":true,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-1",2.3],"top":0,"count":{"cut":0,"up":0,"worst":2.2141976629573006},"progs":238}
+cap6 87s SAYS mirror: a lighter suit TypeError: Cannot read properties of null (reading 'array')
+    at GlassLive.simpler (http://localhost:46031/js/levels/glass_live.js?v=0b0a5c4b50:84:137)
+    at async GlassLive.cut (http://localhost:46031/js/levels/glass_live.js?v=0b0a5c4b50:80:44)
+    at async GlassLive.change (http://localhost:46031/js/levels/glass_live.js?v=0b0a5c4b50:118:135)
+cap6 87s CON mirror: a lighter suit TypeError: Cannot read properties of null (reading 'array')
+    at GlassLive.simpler (http://localhost:46031/js/levels/glass_live.js?v=0b0a5c4b50:84:137)
+    at async GlassLive.cut (http://localhost:46031/js/levels/glass_live.js?v=0b0a5c4b50:80:44)
+    at async GlassLive.change (http://localhost:46031/js/levels/glass_live.js?v=0b0a5c4b50:118:135)
+cap6 88s again {"out":["mighty pc-car-1 true false,pc-car-4 true false","snow pc-car-4 true false","mighty pc-car-4 true false"]}
+cap6 88s back {"L":0,"live":0,"traffic":0,"parked":["captur,,false,true,true","ecosport,,false,true,true","juke,,false,true,true","bmw,,false,true,true"]}
+cap6 88s PROBLEMS 1 warning mirror: a lighter suit TypeError: Cannot read properties of null (reading 'array')
+    at GlassLive.simpler (http://localhost:46031/js/levels/glass_live.js?v=0b0a5c4b50:84:137)
+    at async GlassLive.cut (http://localhos
