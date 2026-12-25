@@ -1,1 +1,8 @@
 pA_sun_ground_2 0s python there after 0 s, cores 4
+pA_sun_ground_2 265s [   1.3] thin 0 milky 0
+[   1.3] house 586394
+[   1.3] lit by [] 0
+pA_sun_ground_2 265s back back_ground_2.npz 2506296
+pA_sun_ground_2 265s back sun_ground_2.npz 149503
+pA_sun_ground_2 265s done in 265 s
+pA_sun_ground_2 265s no errors
