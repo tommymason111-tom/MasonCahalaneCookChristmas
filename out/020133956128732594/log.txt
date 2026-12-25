@@ -1,0 +1,28 @@
+JewhyS 39s {"at":[4.65,1.65],"eye":1.16,"hit":["Tommy's headset",1.11],"doors":[["the French doors",1.83,"9.2,0.7,2"]],"held":false,"can":true}
+JewhyS 39s {"at":[4.65,1.35],"eye":1.22,"hit":["Tommy's headset",1.17],"doors":[["the French doors",1.93,"9.2,0.7,2"]],"held":false,"can":true}
+JewhyS 39s {"at":[4.65,2.25],"eye":1.26,"hit":["Tommy's headset",1.19],"doors":[["the French doors",1.99,"9.2,0.7,2"]],"held":false,"can":false}
+JewhyS 39s {"at":[5.85,1.05],"eye":1.37,"hit":["Tommy's headset",1.31],"doors":[["the French doors",2.16,"9.2,0.7,2"]],"held":false,"can":true}
+JewhyS 39s {"at":[4.95,0.75],"eye":0.79,"hit":["Tommy's headset",1.37],"doors":[["the French doors",2.27,"9.2,0.7,2"]],"held":true,"can":true}
+JewhyS 39s {"at":[6.15,1.05],"eye":0.8,"hit":["Tommy's headset",1.47],"doors":[["the French doors",2.41,"9.2,0.7,2"]],"held":true,"can":true}
+JewhyS 39s {"at":[5.25,0.45],"eye":0.8,"hit":["Tommy's headset",1.57],"doors":[["the French doors",2.58,"9.2,0.7,2"]],"held":true,"can":true}
+JewhyS 39s {"at":[5.55,0.45],"eye":0.79,"hit":["Tommy's headset",1.61],"doors":[["the French doors",2.63,"9.2,0.7,2"]],"held":true,"can":true}
+JewhyS 39s {"at":[6.45,1.05],"eye":0.8,"hit":["Tommy's headset",1.67],"doors":[["the French doors",2.72,"9.2,0.7,2"]],"held":true,"can":true}
+JewhyS 39s {"at":[5.55,3.15],"eye":1.75,"hit":["Tommy's headset",1.68],"doors":[["the French doors",0.39,"9.2,0.7,2"]],"held":false,"can":false}
+JewhyS 39s {"at":[5.85,3.15],"eye":1.83,"hit":["Tommy's headset",1.76],"doors":[],"held":false,"can":false}
+JewhyS 39s {"at":[6.75,1.35],"eye":0.79,"hit":["Tommy's headset",1.81],"doors":[],"held":true,"can":true}
+JewhyS 39s {"at":[5.25,0.15],"eye":1.89,"hit":["Tommy's headset",1.82],"doors":[["the French doors",0.3,"9.2,0.7,0.4"]],"held":false,"can":true}
+JewhyS 39s {"at":[4.35,3.15],"eye":1.93,"hit":["Tommy's headset",1.91],"doors":[],"held":false,"can":false}
+JewhyS 39s {"at":[4.65,0.15],"eye":0.8,"hit":["Tommy's headset",1.89],"doors":[],"held":true,"can":true}
+JewhyS 39s {"at":[4.95,3.45],"eye":1.99,"hit":["Tommy's headset",1.92],"doors":[],"held":false,"can":false}
+JewhyS 39s {"at":[6.45,0.45],"eye":2.05,"hit":["Tommy's headset",1.99],"doors":[],"held":false,"can":true}
+JewhyS 39s {"at":[6.75,0.75],"eye":2.08,"hit":["Tommy's headset",2.03],"doors":[],"held":false,"can":true}
+JewhyS 39s {"at":[6.15,0.15],"eye":2.1,"hit":["Tommy's headset",2.05],"doors":[],"held":false,"can":true}
+JewhyS 39s {"at":[5.25,-0.15],"eye":2.15,"hit":["Tommy's headset",2.08],"doors":[],"held":false,"can":true}
+JewhyS 39s {"at":[6.15,3.45],"eye":2.18,"hit":["Tommy's headset",2.1],"doors":[],"held":false,"can":false}
+JewhyS 39s {"at":[5.85,-0.15],"eye":0.79,"hit":["Tommy's headset",2.18],"doors":[],"held":true,"can":true}
+JewhyS 39s {"at":[6.45,0.15],"eye":2.25,"hit":["Tommy's headset",2.2],"doors":[],"held":false,"can":true}
+JewhyS 39s {"at":[3.75,3.15],"eye":2.27,"hit":["Tommy's headset",2.17],"doors":[],"held":false,"can":false}
+JewhyS 39s {"at":[7.05,0.75],"eye":2.31,"hit":["Tommy's headset",2.26],"doors":[],"held":false,"can":true}
+JewhyS 39s {"at":[5.85,3.75],"eye":2.32,"hit":["Tommy's headset",2.24],"doors":[],"held":false,"can":false}
+JewhyS 39s {"at":[3.75,0.15],"eye":2.4,"hit":["Tommy's headset",2.31],"doors":[["the living room door",0.92,"4.2,0.7,1.3"]],"held":false,"can":false}
+JewhyS 39s no errors
