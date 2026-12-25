@@ -48,7 +48,7 @@ export class Round {
   // ---------------------------------------------------------------- each picture, before the raids
   update(dt) {
     const H = this.H, R = H.raid; if (!H.on) { if (this.st !== 'off') this.clear(); return; }
-    if (this.st === 'end') { if (!R.fighting) R.wait = Math.max(R.wait, 3); this.board(dt); this.show(); return; }
+    if (this.st === 'end') { if (R.fighting) { R.fighting = false; R.away(); } R.wait = Math.max(R.wait, 3); this.board(dt); this.show(); return; }
     if (!R.on || R.broke) { if (this.st !== 'off') { this.fresh('off'); this.show(); } return; } this.rest = false; if (this.st === 'off') this.fresh('wait'); const stop = this.choosing;
     if (this.st !== 'run' || stop) { if (!R.fighting) R.wait = Math.max(R.wait, 2); }
     if (this.st === 'wait') { const s = this.said; if (s !== this.saidWas) { this.saidWas = s; this.v++; } if (R.P && !R.inside && R.under < HIGH && R.outT > 0.8 && !R.spent && !stop) this.count(); }
@@ -65,7 +65,7 @@ export class Round {
     this.run++; this.runT = CHAIN; this.top = Math.max(this.top, this.run); const x = Math.min(MOST, this.run), n = (K[2] + more) * x; this.score += n; this.beaten++; this.style += more; this.tally.set(K, (this.tally.get(K) || 0) + 1); this.v++; snd('points', x);
     const w = this.H.g.words; if (w) w.show('+' + n + (x > 1 ? ' x' + x : ''), _p.copy(at).setY(at.y + 0.5), '#ffd84a', 0.3, 1, 'round'); }
   finish() {
-    const H = this.H, R = H.raid, B = H.body, w = get(); this.st = 'end'; this.left = 0; this.endT = 0; this.step = 0; this.isBest = this.score > w; this.best = Math.max(w, this.score); if (this.isBest) put(this.best); this.v++; R.fighting = false; R.away(); R.v++;
+    const H = this.H, R = H.raid, B = H.body, w = get(); this.st = 'end'; this.left = 0; this.endT = 0; this.step = 0; this.isBest = this.score > w; this.best = Math.max(w, this.score); if (this.isBest) put(this.best); this.v++; R.fighting = false; R.wait = 3; R.away(); R.v++;      // (the wait as well: it may have run out already, and the next lot would be here this very picture)
     // (up in the air, on a rope or up a wall? He's let go of, and brought gently to a stop where he is: still)
     H.screen.letGo(); for (const h of H.hands) { H.letGo(h); H.buzz(h, 0.8, 350); } if (H.who && H.who.stopRopes) try { H.who.stopRopes(); } catch (e) { console.warn('round', e); } if (H.who && H.who.climb && H.who.climb.on) H.who.climb.free(); this.loose[0] = this.loose[1] = false; this.hang = B.own && !B.grounded; if (this.hang) { this.brake = clamp(B.vel.length() / 1.6, 10, 45); B.rope = null; B.mode('fly'); }
     snd('time'); H.noise('cheer', R.near(), 0.7); H.say(this.isBest ? 'round.best' : 'round.end', { must: true }); }
@@ -120,14 +120,15 @@ export class Round {
     this.at.set(e.x + Math.sin(b.a) * Math.cos(el) * AWAY, e.y + Math.sin(el) * AWAY, e.z + Math.cos(b.a) * Math.cos(el) * AWAY); this.turn.setFromRotationMatrix(_m.lookAt(e, this.at, UP)); rig.updateMatrixWorld(true); rig.worldToLocal(this.at); this.turn.premultiply(rig.getWorldQuaternion(_q).invert()); this.fit = this.roomK = b.k; this.lookT = 0.25; }
   carry(dt) {
     const H0 = this.H, P = this.P, p = H0.g.player, e = p.head, rig = p.rig; rig.updateMatrixWorld(true); _p.copy(this.at); rig.localToWorld(_p); _a.subVectors(_p, e); const d = _a.length() || 1, flat = Math.hypot(_a.x, _a.z) || 1e-3;
-    // (he's walked off from it, or turned right away: it comes round in front of him again)
-    if (d > 2.7 || d < 0.3 || _a.dot(p.fwd) / d < 0.1) { if ((this.offT += dt) > 1) { this.offT = 0; this.k = 0; this.place(); this.carry(0); return; } } else this.offT = 0;
+    // (he's walked off from it, turned right away, or sat up from lying down so it's side on to him: it comes round in front of him again)
+    const face = -_b.set(0, 0, 1).applyQuaternion(this.turn).applyQuaternion(rig.getWorldQuaternion(_q)).dot(_a) / d;
+    if (d > 2.7 || d < 0.3 || face < 0.8 || _a.dot(p.fwd) / d < 0.1) { if ((this.offT += dt) > 1) { this.offT = 0; this.k = 0; this.place(); this.carry(0); return; } } else this.offT = 0;
     // (something solid between him and it: it's that much nearer, and smaller, so it looks just the same)
     const dx = _a.x / flat, dz = _a.z / flat, el = Math.atan2(_a.y, flat), x = _a.x, y = _a.y, z = _a.z; if ((this.lookT -= dt) <= 0) { this.lookT = 0.2; this.roomK = this.room(dx, dz, el); } this.fit = this.roomK < this.fit ? this.roomK : this.fit + (this.roomK - this.fit) * Math.min(1, dt * 3);
     P.root.position.set(e.x + x * this.fit, e.y + y * this.fit, e.z + z * this.fit); const g = H0.body.floor(P.root.position.x, P.root.position.z) + 0.04 + HH * this.fit; if (P.root.position.y < g) P.root.position.y = g; P.root.quaternion.copy(rig.getWorldQuaternion(_q)).multiply(this.turn); this.k = Math.min(1, this.k + dt * 5); const q = this.k * this.k * (3 - 2 * this.k); P.root.scale.setScalar(BIG * this.fit * (0.6 + 0.4 * q)); P.card.material.opacity = q; for (const t of P.things) t.no.material.opacity = q; P.root.updateMatrixWorld(true); }
   // held where he is till the board's done with (hero.js calls it after his own flying, whatever his fists say: they were out when time was called). On his feet, or once he lets go and squeezes again somewhere that isn't the board, he's his own again
   still() {
-    if (!this.hang) return; const H0 = this.H, B = H0.body; if (this.st !== 'end' || !B.own || B.grounded) { this.hang = false; return; } if (H0.xr) for (const h of H0.hands) { const r = h.raw, on = !!r && (r.sel || r.sq); if (!on) this.loose[h.i] = true; else if (this.loose[h.i] && this.up === 'xr' && !this.near[h.side] && !this.aimed(h.side)) { this.hang = false; return; } }
+    const Q = this.H.raid.P; if (this.st === 'end' && Q && Q.arrow) Q.arrow.visible = false; if (!this.hang) return; const H0 = this.H, B = H0.body; if (this.st !== 'end' || !B.own || B.grounded) { this.hang = false; return; } if (H0.xr) for (const h of H0.hands) { const r = h.raw, on = !!r && (r.sel || r.sq); if (!on) this.loose[h.i] = true; else if (this.loose[h.i] && this.up === 'xr' && !this.near[h.side] && !this.aimed(h.side)) { this.hang = false; return; } }
     B.rope = null; if (B.air !== 'fly') B.mode('fly'); B.set(_b.set(0, B.under < 1 ? -0.6 : 0, 0), this.brake); B.guide = false; }
   // a finger on it, either hand's; or pointed at from where he is. The button that's pressed, or -1
   point(dt) {
