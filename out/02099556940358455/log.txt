@@ -1,0 +1,39 @@
+kngo6 146s 0.0s no round
+3.6s off sorry0   walks 0
+4.2s coming sorry0   walks 0
+4.5s coming sorry0 fleet  walks 0
+15.5s coming sorry0 fleet made  walks 0
+18.3s coming sorry0 fleet made models 0/1 ready false walks 0
+37.0s coming sorry0 fleet made models 1/1 ready false walks 0
+37.4s coming sorry0 fleet made models 1/2 ready false walks 0
+54.6s coming sorry0 fleet made models 2/3 ready false walks 0
+66.0s coming sorry0 fleet made models 3/4 ready false walks 0
+88.7s coming sorry0 fleet made models 4/4 ready false walks 0
+98.5s on sorry0 fleet made models 4/5 ready true walks 0
+106.3s on sorry0 fleet made models 5/6 ready true walks 0
+110.9s on sorry0 fleet made models 6/6 ready true walks 0
+113.3s on sorry0 fleet made models 6/6 ready true walks 7
+kngo6 146s [true,true,[24364,13497,6513]]
+kngo6 151s road [3,[["-96","44","-0.10","1.0",{"W":0.64,"L":1.46}],["-161","72","1.39","0.9",{"W":0.64,"L":1.46}],["-162","73","1.39","1.3",{"W":0.64,"L":1.46}]],14]
+kngo6 156s car park ok
+kngo6 156s who {"Humphrey":{"n":1012,"off":0,"v":0.89,"worst":1.5294658107040795,"at":[],"st":{"go":1012}},
+"Muriel":{"n":1012,"off":0,"v":0.87,"worst":2.00955235325574,"at":[],"st":{"go":1012}},
+"Blanche":{"n":1500,"off":0,"v":3.6,"worst":4.914224818809802,"at":[],"st":{"go":1500}},
+"family":{"n":656,"off":0,"v":0.71,"worst":2.2783681068739137,"at":[],"mv":{"stand":35,"walk":3175,"kick":70}},
+"Mabel":{"n":400,"off":0,"v":2.09,"worst":2.452366689253262,"at":[],"st":{"go":400}},
+"frame":{"n":968,"off":0,"v":0.36,"worst":1.8411084019420287,"at":[],"mv":{"frameStand":14,"frameWalk":954}},
+"ahead":{"n":384,"off":0,"v":0.88,"worst":3.1723930398664635,"at":[],"mv":{"hips":7,"stand":1,"walk":760}},
+"chips":{"n":368,"off":0,"v":0.6,"worst":4.8860358571671725,"at":[],"mv":{"chipStand":7,"listen":7,"chipWalk":361,"chipNick":361}},
+"trolley":{"n":840,"off":0,"v":0.71,"worst":6.3500000000000005,"at":[],"mv":{"trolleyStand":15,"trolleyWalk":825}},
+"stick":{"n":136,"off":0,"v":0.57,"worst":6.3500000000000005,"at":[],"mv":{"stickStand":7,"stickWalk":129}}}
+kngo6 177s pictures ["wrists apart 0.022..0.023","hands handR,handL","wrists apart 0.022..0.023","hands handR,handL","chips chipWalk,chipNick","stick stickWalk","trolley trolleyWalk","frame frameWalk"]
+kngo6 182s hits near true stand,false stand
+hit true stand,true stand
+after false handR 0.3,false handL 0.3 v0.70
+scooter knocked 2.9 rideWob | knocked 0.0 rideWob | go 0.0 rideChat | go 0.0 rideChat | go 0.0 rideChat | go 0.0 rideChat | go 0.0 rideChat
+kngo6 182s ready to time {"porches":"coming","busy":true,"people":14,"seen":5,"pictures":467,"shapes":630,"heap":768}
+kngo6 266s by the clubhouse OUT  the game 3.20 ms (worst twentieth 4.80), handing over 7.50 ms, chip 359 ms, draws 158, triangles 532757; scooters near 1 1 1 1, on foot 3 3 3 3
+kngo6 266s by the clubhouse AWAY the game 2.80 ms (worst twentieth 4.60), handing over 6.82 ms, chip 338 ms, draws 153, triangles 515543; scooters near 1 1 1 1, on foot 3 3 3 3
+kngo6 382s middle of Wave Road OUT  the game 2.40 ms (worst twentieth 3.80), handing over 7.05 ms, chip 531 ms, draws 217, triangles 924030; scooters near 3 3 3 3, on foot 5 5 5 5
+kngo6 382s middle of Wave Road AWAY the game 2.40 ms (worst twentieth 4.00), handing over 6.97 ms, chip 476 ms, draws 206, triangles 836002; scooters near 3 3 3 3, on foot 5 5 5 5
+kngo6 382s no errors
