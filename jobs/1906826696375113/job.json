@@ -1,0 +1,1 @@
+{"id": "1906826696375113", "root": "/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/outside", "script": "thg/t_py.js", "args": ["fir_b", "fir_b", "tools/trees/boughs.py", "shots", "@OUT", "640", "48", "b"], "TO": 1500, "env": {"THR": "4", "DEV": "pc"}}
