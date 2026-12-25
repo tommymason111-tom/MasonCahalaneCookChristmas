@@ -1,1 +1,3 @@
 gbK4_s 10s SAYS sharper: strips could not be checked
+gbK4_s 52s {"people":[],"lost":[],"got":"lisa idle 21207, joan walk 61411, tommy walk 54791, charli idle 55979, karen idle 47799, paul walk 56591, michael idle 68439, sophie idle 67095, dog 11911, start 37855, start, behind 53891, my hand 50303, garden 0 49671, garden 1 51403, garden 2 47327, garden 3 49967"}
+gbK4_s 52s PROBLEMS 1 warning sharper: strips could not be checked
