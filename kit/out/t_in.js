@@ -1,0 +1,6 @@
+// into the wood and home again: does it still come up, what's built on the way in, how long's the longest picture
+const K = require('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/wl_kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'tewkes', pg = await K.open(o, place);
+  const r = await pg.evaluate(async () => { const E = XM.game.extras, w = E.by.wardrobe, A = E.away, R = XM.renderer, out = {}; const t0 = performance.now(); for (let i = 0; i < 900 && !(w.P && w.P.ready); i++) await new Promise(r => setTimeout(r, 50)); out.ready = !!(w.P && w.P.ready); out.waited = Math.round(performance.now() - t0); if (!out.ready) return out;
+    const n0 = R.info.programs.length, c = w.ways[0]; W.go(c.x + c.nx * 0.8, c.z + c.nz * 0.8, c.x, c.z, -0.1); W.run(0.4); w.at = c; w.go(); for (let i = 0; i < 90 && !A.on; i++) W.run(1 / 30); W.run(3); out.on = !!A.on; out.built = R.info.programs.length - n0; out.names = R.info.programs.slice(n0).map(p => p.name).slice(0, 12); if (window.__draw) W.pic && (out.pic = String(W.pic(900, 600, null, null, 75)).slice(0, 30)); E.clear(); W.run(1); out.home = !A.on; return out; });
+  log(JSON.stringify(r)); };
