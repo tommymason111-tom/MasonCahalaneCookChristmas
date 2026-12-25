@@ -1,0 +1,58 @@
+oe0 32s    0 Mesh||ShaderMaterial|-100 1 960
+oe0 32s    26 park: blue1 near||park|0 0.437 4995
+oe0 32s    10 park ground||park|0 0.184 3558
+oe0 32s    104 Mesh||MeshBasicMaterial|-98 0.091 992
+oe0 32s    4 park: trees||park: trees|0 0.049 1024
+oe0 32s    27 park: blue2 near||park|0 0.033 4658
+oe0 32s    29 park: yellow2 mid||park|0 0.021 857
+oe0 32s    15 park ground||park|0 0.016 5236
+oe0 32s    28 park: yellow1 mid||park|0 0.012 801
+oe0 32s    14 park ground||park|0 0.007 5524
+oe0 32s    25 park: red2 mid||park|0 0.007 640
+oe0 32s    16 park ground||park|0 0.002 6030
+oe0 32s OV hedgenear draws 115 tris 298072 over 1.864 top 31 calls 115 0 0.431 0.397 0.111 0.042 0.01 0.003 0.001 0 0 0 0.003
+oe0 37s    0 Mesh||ShaderMaterial|-100 1 960
+oe0 37s    22 park ground||park|0 0.117 3558
+oe0 37s    164 Mesh||ShaderMaterial|2 0.018 2
+oe0 37s    161 Mesh||MeshBasicMaterial|0 0.002 2
+oe0 37s    162 Mesh||MeshBasicMaterial|0 0.001 2
+oe0 37s    1 park: streams||ShaderMaterial|0 0 150
+oe0 37s    2 park: the estuary||ShaderMaterial|0 0 72
+oe0 37s    3 park: sea||ShaderMaterial|0 0 27
+oe0 37s    4 park: trees||park: trees|0 0 1024
+oe0 37s    5 park: the far shore||MeshBasicMaterial|0 0 144
+oe0 37s    6 park: street names||MeshLambertMaterial|0 0 236
+oe0 37s    7 park: numbers||MeshLambertMaterial|0 0 4
+oe0 37s OV lawnfeet draws 180 tris 672107 over 1.138 top 255 calls 177 0 0.919 0.042 0.039 0 0 0 0 0 0 0 0
+oe0 39s    0 Mesh||ShaderMaterial|-100 1 960
+oe0 39s    10 park ground||park|0 0.3 3558
+oe0 39s    102 Mesh||MeshBasicMaterial|-98 0.241 992
+oe0 39s    13 park: red2 near||park|0 0.085 4624
+oe0 39s    32 park: red1 near||park|0 0.032 5907
+oe0 39s    16 park: blue2 mid||park|0 0.018 850
+oe0 39s    14 park ground||park|0 0.015 5395
+oe0 39s    18 park ground||park|0 0.014 5044
+oe0 39s    106 park: red2 glass||park: glass|3 0.009 12
+oe0 39s    3 park: the estuary||ShaderMaterial|0 0.006 72
+oe0 39s    34 park: yellow1 far||park|0 0.006 304
+oe0 39s    5 park: the far shore||MeshBasicMaterial|0 0.003 144
+oe0 39s OV corner draws 114 tris 261709 over 1.743 top 9 calls 114 0 0.362 0.571 0.044 0.014 0.005 0.003 0.001 0 0 0 0
+oe0 47s    0 Mesh||ShaderMaterial|-100 1 960
+oe0 47s    257 Mesh||MeshBasicMaterial|-98 0.239 992
+oe0 47s    43 park ground||park|0 0.147 3558
+oe0 47s    62 park: red2 mid||park|0 0.061 640
+oe0 47s    310 Mesh||ShaderMaterial|4 0.061 26
+oe0 47s    299 Mesh||ShaderMaterial|3 0.037 2
+oe0 47s    61 park: yellow1 near||park|0 0.02 4819
+oe0 47s    48 park ground||park|0 0.012 5395
+oe0 47s    59 park: red1 mid||park|0 0.012 1095
+oe0 47s    290 Mesh||ShaderMaterial|2 0.009 2
+oe0 47s    3 park: the estuary||ShaderMaterial|0 0.008 72
+oe0 47s    45 park ground||park|0 0.007 5524
+oe0 47s OV path draws 323 tris 975625 over 1.662 top 255 calls 313 0 0.561 0.307 0.096 0.017 0.009 0.005 0.003 0.002 0.001 0 0
+oe0 47s rest [null,32]
+oe0 47s PROBLEMS 254 warning sharper: strips could not be checked
+   warning [.WebGL-0x2c9c03412400] GL_INVALID_OPERATION: glDrawElements: Two textures of different types use the same sampler location.
+   warning [.WebGL-0x2c9c03412400] GL_INVALID_OPERATION: glDrawElementsInstanced: Two textures of different types use the same sampler location.
+   warning [.WebGL-0x2c9c03412400] GL_INVALID_OPERATION: glDrawArrays: Two textures of different types use the same sampler location.
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
