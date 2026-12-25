@@ -1,0 +1,2 @@
+cbZ2 40s {"ms":10,"ms2":5.5,"cast":"lisa -2.5,-7.5 | joan -2.0,-4.1 | charli 2.6,-12.3 | karen 1.4,-9.9 | paul -1.6,-5.8 | michael -2.4,-8.2 | sophie -1.5,-1.2 | jimmy -2.9,-4.2","extras":null,"again":4.8}
+cbZ2 40s no errors
