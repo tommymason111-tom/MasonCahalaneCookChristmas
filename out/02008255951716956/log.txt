@@ -9,3 +9,8 @@ JabS 82s the book from Y {"ok":true,"off":1}
 JabS 82s there: found {"hot":1,"t":1,"ok":true}
 JabS 86s Done {"ok":true}
 JabS 93s the party button, in the headset {"SAID":[["Party time!","Everybody dance! Press the button again to stop."],["In the book!","That's 6 of 15 surprises. The book's in the menu"]],"party":{"t":1798201072375,"who":"tommy","place":"sandybay"},"ok":true}
+JabS 113s find two more, and the secret page {"quiet":true,"ms":15.5,"off":0,"again":true,"ok":true}
+JabS 113s the secret page {"hot":16,"t":16,"ok":true}
+JabS 116s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
