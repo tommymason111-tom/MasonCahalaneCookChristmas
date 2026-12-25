@@ -31,3 +31,20 @@ w5Ta 122s    choosing: 314 pictures, gap middle 30 1in20 64 worst 104, over 50: 
 w5Ta 122s    lights: 481 pictures, gap middle 26 1in20 56 worst 126, over 50: 45 over 100: 1; own middle 1.6
 w5Ta 122s    house: 72 pictures, gap middle 39 1in20 70 worst 73, over 50: 14 over 100: 0; own middle 20.9
 w5Ta 122s    own in the house, each half second: 25.6 19.0 24.0 20.3 23.1 15.9
+w5Ta 156s OLD karen:tewkes:hangry: button at 5 s, title 1500 ms, last card at 10169; IN 13254 ms after the last card, 8 there
+w5Ta 156s    TITLE: 1506 ms, fair 738 (ran 655, stood in line 768; graphics ran 924, in line 700)
+w5Ta 156s    CARDS: 10195 ms, fair 6293 (ran 3303, stood in line 3902; graphics ran 5510, in line 6707)
+w5Ta 156s    AFTER THE LAST: 13210 ms, fair 9063 (ran 5425, stood in line 4147; graphics ran 8142, in line 7483)
+w5Ta 156s    FIRST SECONDS: 3131 ms, fair 2230 (ran 1295, stood in line 901; graphics ran 1004, in line 1294)
+w5Ta 156s    195 shaders; early 116; rehearsed 144 77.2 69.9 31.6 29.6 29.4 22.1 33.2 18.3 20.2 22.2 25.6 33.3 28.9 51.3 30.1 31.2 29.7 20.2 28.8 32.4 22 34 57.6 32.7 30.3
+w5Ta 156s    marks: menu-done -6073, models-in -6068, hall -5625, hall-made -5439, begun -4103, files -4098, level -4068, hall-hands -2398, hall-up -1633, vr-click 18, vr-session 21, hall-all 125, atlas 4297, spawns 4508, photos 4748, changed 6612, put-away 6659, cleared 6769, begun 6770, files 7946, level 7976, go 9773, atlas 12799, spawns 13018, photos 13159, light 14200, warmup 14201, family-ahead 14202, details 14217, compiled 15337, linked 15405, warm-tex 17151, warm-refl 19068, warm-geo 19247, warm-frame 20481, made 20505, waiting 20506, chosen 20506, family 20506, in-joan 20508, in-lisa 20517, in-tommy 20538, in-charli 20539, in-paul 20560, in-michael 20585, in-sophie 20593, in-jimmy 20638, photos-late 20638, all-in 20681, ready 20681, ready 20691, left-done 20742, walls 21126, sent 21654, nearly 23348, rehearsed 23350, vr-frame 23359
+w5Ta 156s    choosing: 366 pictures, gap middle 25 1in20 58 worst 183, over 50: 26 over 100: 2; own middle 2.6
+w5Ta 156s    lights: 433 pictures, gap middle 26 1in20 62 worst 120, over 50: 49 over 100: 5; own middle 1.5
+w5Ta 156s    house: 76 pictures, gap middle 38 1in20 61 worst 73, over 50: 8 over 100: 0; own middle 20.7
+w5Ta 156s    own in the house, each half second: 21.8 19.3 22.4 22.9 20.5 14.1
+w5Ta 156s PROBLEMS 9 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:37781/_old/js/pace.js?v=42bbadff5d:30:43)
+    at turn (http://localhost:37781/_old/js/pace.js?v=42bbadff5d:31:144)
+    at async step (http://localhost:37781/_old
