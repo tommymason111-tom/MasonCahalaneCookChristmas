@@ -1,0 +1,7 @@
+wreck 18s ready true cops true in 9912 ms
+wreck 32s [{"spots":43,"glass":9,"doors":11,"life":1},{"secs":130,"at":{"0.75":12,"0.5":24},"life":0.3,"N":{"shot":0.51,"hits":270,"knock":0.19,"knocks":18},"holes":26,"worst":0.8,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Press T for TURBO","⚠️ Your car's taking a beating! It'll keep going, though","Ten seconds out of their sight and you've lost them","💨 There's smoke coming out of it, but it'll keep going!","You can get out and run for it: C","Wedged in! Gave you a push out","Wedged in! Gave you a push out"]}]
+wreck 39s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading '0')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:703)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+wreck 39s PROBLEMS 1 warning sharper: strips could not be checked
