@@ -3,3 +3,10 @@ Z1d 30s old in 155 shaders, quality medium, headset true, version 2.125.0
 Z1d 30s old opened after 30.4 s
 Z1d 51s old FIRST 20 s, turning pictures 753 usual 12.8 one in 20 21.9 one in 100 28.7 worst 59 34 33 over 13.9 38.6% over 25 17 | gaps one in 100 62.5 worst 82
 Z1d 71s old GARDEN 20 s, turning pictures 785 usual 12.6 one in 20 19.6 one in 100 24.6 worst 56 44 35 over 13.9 30.8% over 25 7 | gaps one in 100 58.2 worst 88
+Z1d 111s old SUIT AND FIGHT 40 s, turning suit on 13 ms, bad 0 pictures 1777 usual 11.3 one in 20 17.4 one in 100 23.0 worst 47 44 33 over 13.9 20.2% over 25 7 | gaps one in 100 48.3 worst 74
+Z1d 128s new in 148 shaders, quality medium, headset true, version 2.128.0
+Z1d 128s new opened after 16.4 s
+Z1d 148s new FIRST 20 s, turning pictures 925 usual 10.4 one in 20 15.2 one in 100 18.6 worst 28 26 25 over 13.9 10.4% over 25 2 | gaps one in 100 46.2 worst 65
+Z1d 168s new GARDEN 20 s, turning pictures 919 usual 10.9 one in 20 15.1 one in 100 18.3 worst 28 27 23 over 13.9 11.0% over 25 2 | gaps one in 100 44.2 worst 61
+Z1d 208s new SUIT AND FIGHT 40 s, turning suit on 12 ms, bad 8 pictures 1635 usual 13.1 one in 20 19.0 one in 100 25.5 worst 40 36 33 over 13.9 38.6% over 25 18 | gaps one in 100 48.9 worst 63
+Z1d 208s PROBLEMS 1 warning sharper: strips could not be checked
