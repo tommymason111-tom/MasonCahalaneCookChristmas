@@ -1,0 +1,26 @@
+houseiphone 10s SAYS sharper: strips could not be checked
+houseiphone 13s 0 {"MB":53.9,"buf":290.1,"els":4224,"jsl":88,"geo":400,"tex":249,"bodies":141,"joints":0,"items":34,"nodes":3020,"ls":40,"iv":3,"prog":129}
+houseiphone 27s 1 tewkes {"MB":71.3,"buf":418.1,"els":4413,"jsl":89,"geo":296,"tex":171,"bodies":108,"joints":0,"items":30,"nodes":2739,"ls":40,"iv":3,"prog":168}
+houseiphone 38s 2 sandybay {"MB":71.3,"buf":393,"els":4395,"jsl":89,"geo":246,"tex":176,"bodies":108,"joints":0,"items":37,"nodes":2554,"ls":40,"iv":3,"prog":195}
+houseiphone 48s 3 tewkes {"MB":74.1,"buf":392.1,"els":4408,"jsl":89,"geo":296,"tex":170,"bodies":108,"joints":0,"items":30,"nodes":2736,"ls":40,"iv":3,"prog":193}
+houseiphone 58s 4 sandybay {"MB":74,"buf":396.6,"els":4397,"jsl":89,"geo":246,"tex":177,"bodies":108,"joints":0,"items":37,"nodes":2559,"ls":40,"iv":3,"prog":196}
+houseiphone 68s 5 tewkes {"MB":75.7,"buf":386.5,"els":4406,"jsl":89,"geo":298,"tex":169,"bodies":97,"joints":0,"items":30,"nodes":2615,"ls":40,"iv":3,"prog":191}
+houseiphone 78s 6 sandybay {"MB":75.2,"buf":394.8,"els":4394,"jsl":89,"geo":246,"tex":176,"bodies":108,"joints":0,"items":37,"nodes":2555,"ls":40,"iv":3,"prog":197}
+houseiphone 88s 7 tewkes {"MB":77.7,"buf":390.6,"els":4411,"jsl":89,"geo":296,"tex":171,"bodies":108,"joints":0,"items":30,"nodes":2736,"ls":40,"iv":3,"prog":194}
+houseiphone 98s 8 sandybay {"MB":77,"buf":410.4,"els":4399,"jsl":89,"geo":246,"tex":176,"bodies":108,"joints":0,"items":37,"nodes":2562,"ls":40,"iv":3,"prog":197}
+houseiphone 108s 9 tewkes {"MB":78.5,"buf":391.1,"els":4410,"jsl":89,"geo":295,"tex":169,"bodies":108,"joints":0,"items":30,"nodes":2736,"ls":40,"iv":3,"prog":194}
+houseiphone 118s 10 sandybay {"MB":77.7,"buf":397.9,"els":4399,"jsl":89,"geo":246,"tex":177,"bodies":108,"joints":0,"items":37,"nodes":2566,"ls":40,"iv":3,"prog":197}
+houseiphone 128s 11 tewkes {"MB":79.3,"buf":405,"els":4414,"jsl":89,"geo":298,"tex":170,"bodies":108,"joints":0,"items":30,"nodes":2741,"ls":40,"iv":3,"prog":194}
+houseiphone 138s 12 sandybay {"MB":78.2,"buf":408.7,"els":4400,"jsl":89,"geo":246,"tex":176,"bodies":108,"joints":0,"items":37,"nodes":2555,"ls":40,"iv":3,"prog":197}
+houseiphone 148s 13 tewkes {"MB":79.3,"buf":381.5,"els":4406,"jsl":89,"geo":298,"tex":169,"bodies":97,"joints":0,"items":30,"nodes":2612,"ls":40,"iv":3,"prog":192}
+houseiphone 158s 14 sandybay {"MB":78.7,"buf":393.7,"els":4394,"jsl":89,"geo":246,"tex":176,"bodies":108,"joints":0,"items":37,"nodes":2556,"ls":40,"iv":3,"prog":197}
+houseiphone 168s 15 tewkes {"MB":79.5,"buf":395.6,"els":4403,"jsl":89,"geo":296,"tex":168,"bodies":97,"joints":0,"items":30,"nodes":2610,"ls":40,"iv":3,"prog":192}
+houseiphone 178s 16 sandybay {"MB":79.5,"buf":395.8,"els":4396,"jsl":89,"geo":244,"tex":176,"bodies":108,"joints":0,"items":37,"nodes":2556,"ls":40,"iv":3,"prog":197}
+houseiphone 188s 17 tewkes {"MB":80.9,"buf":389.9,"els":4409,"jsl":89,"geo":298,"tex":170,"bodies":108,"joints":0,"items":30,"nodes":2732,"ls":40,"iv":3,"prog":194}
+houseiphone 198s 18 sandybay {"MB":98.4,"buf":575.6,"els":4622,"jsl":91,"geo":246,"tex":177,"bodies":108,"joints":0,"items":37,"nodes":2554,"ls":40,"iv":3,"prog":197}
+houseiphone 208s 19 tewkes {"MB":81.6,"buf":390,"els":4412,"jsl":89,"geo":295,"tex":169,"bodies":108,"joints":0,"items":30,"nodes":2736,"ls":40,"iv":3,"prog":194}
+houseiphone 218s 20 sandybay {"MB":99.1,"buf":575.5,"els":4624,"jsl":91,"geo":246,"tex":177,"bodies":108,"joints":0,"items":37,"nodes":2551,"ls":40,"iv":3,"prog":197}
+houseiphone 218s house: heap 71.3 > 99.1 MB, buffers 393 > 575.5, geo 246 > 246, tex 176 > 177, bodies 108 > 108, listeners 89 > 91, elements 4395 > 4624, over 9
+houseiphone 218s scene: Group 165>166, Sprite (hid) 53>54, Sprite 7>6, Group (hid) 50>48
+houseiphone 218s PROBLEMS 2 warning sharper: strips could not be checked
+   heap grows 3.1 MB a time
