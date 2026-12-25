@@ -1,9 +1,0 @@
-csh2 15s SAYS sharper: strips could not be checked
-csh2 116s made mighty 19553, tinsel 7844, snow 42560, sunny 10037, trunk true
-csh2 116s mighty 704 kB
-csh2 116s sky 159 kB
-csh2 116s tinsel 640 kB
-csh2 116s snow 919 kB
-csh2 116s trunk 128 kB
-csh2 116s sunny 816 kB
-csh2 116s PROBLEMS 1 warning sharper: strips could not be checked
