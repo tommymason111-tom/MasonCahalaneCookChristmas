@@ -1,1 +1,10 @@
 lt_sbdup 0s python there after 0 s, cores 4
+lt_sbdup 353s [   2.4] thin 32383 milky 0
+[   2.4] house 545656
+[   2.4] lit by ['tables'] 14
+[ 172.1] flat things lit (800, 2048, 3)
+[ 351.8] air lit 192532
+lt_sbdup 353s back tables_3_air.npz 3643962
+lt_sbdup 353s back tables_3_flat.npz 3227725
+lt_sbdup 353s done in 353 s
+lt_sbdup 353s no errors

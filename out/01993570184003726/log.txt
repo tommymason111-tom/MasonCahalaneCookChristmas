@@ -1,0 +1,35 @@
+rm6 3s   says 3.1 Failed to load resource: the server responded with a status of 404 (Not Found)
+rm6 9s   says 8.4 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+rm6 10s title's button at 9.7 s, 43.7 MB
+rm6 10s   never answered 10.2 http://localhost:43667/assets/family/astc/lisa.lo.tex
+rm6 11s   never answered 10.5 http://localhost:43667/assets/family/astc/lisa.glb
+rm6 11s   never answered 10.5 http://localhost:43667/assets/ready/lisa.6b5594e701.bin
+rm6 11s   says 10.9 sharper: strips could not be checked
+rm6 15s last card at 14.5 s, 63.5 MB
+rm6 17s   says 17.2 gave up on lisa.lo.tex
+rm6 17s   failed 17.2 http://localhost:43667/assets/family/astc/lisa.lo.tex net::ERR_ABORTED
+rm6 18s   says 17.5 gave up on lisa.glb
+rm6 18s   failed 17.5 http://localhost:43667/assets/family/astc/lisa.glb net::ERR_ABORTED
+rm6 18s   says 17.5 gave up on lisa.6b5594e701.bin
+rm6 18s   failed 17.5 http://localhost:43667/assets/ready/lisa.6b5594e701.bin net::ERR_ABORTED
+rm6 21s   never answered 20.5 http://localhost:43667/assets/family/astc/lisa.lo.tex
+rm6 22s   never answered 21.5 http://localhost:43667/assets/family/astc/lisa.glb
+rm6 28s   says 27.6 gave up on lisa.lo.tex
+rm6 28s   failed 27.7 http://localhost:43667/assets/family/astc/lisa.lo.tex net::ERR_ABORTED
+rm6 29s   says 28.5 gave up on lisa.glb
+rm6 29s   failed 28.6 http://localhost:43667/assets/family/astc/lisa.glb net::ERR_ABORTED
+rm6 29s   never answered 28.8 http://localhost:43667/assets/family/astc/lisa.lo.tex
+rm6 30s   never answered 29.8 http://localhost:43667/assets/family/astc/lisa.glb
+rm6 36s   says 36.0 gave up on lisa.lo.tex
+rm6 36s   failed 36.0 http://localhost:43667/assets/family/astc/lisa.lo.tex net::ERR_ABORTED
+rm6 37s   says 36.8 gave up on lisa.glb
+rm6 37s   failed 36.8 http://localhost:43667/assets/family/astc/lisa.glb net::ERR_ABORTED
+rm6 38s   never answered 37.8 http://localhost:43667/assets/family/astc/lisa.lo.tex
+rm6 39s   never answered 38.6 http://localhost:43667/assets/family/astc/lisa.glb
+rm6 45s   says 44.8 gave up on lisa.lo.tex
+rm6 45s   failed 44.8 http://localhost:43667/assets/family/astc/lisa.lo.tex net::ERR_ABORTED
+rm6 46s   says 45.6 gave up on lisa.glb
+rm6 46s   failed 45.6 http://localhost:43667/assets/family/astc/lisa.glb net::ERR_ABORTED
+rm6 47s   says 47.2 ready-made pictures Error: gone quiet: ./assets/family/astc/lisa.lo.tex
+    at http://localhost:43667/js/line.js?v=bfeaae774e:41:266
+rm6 47s   never answered 47.2 http://localhost:43667/assets/family/lisa.glb

@@ -1,2 +1,5 @@
 sws 43s ready
 sws 51s in
+sws 68s 1_lounge 16854 {"at":"sandybay","amount":1,"box":[-9.42,9.14,0.59,4.19,-5.08,2.88]}
+sws 96s went to tewkes
+sws 111s 2_living 14323 {"at":"tewkes","amount":1,"box":[-8.7,5.22,-0.06,2.7,-17.7,0.3]}
