@@ -67,7 +67,8 @@ export class Carols {
     if (loop) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + secs); s.start(t); s.stop(t + secs + 0.05); } else { g.gain.value = vol; s.start(t); }
     this.live.add(n); s.onended = () => { this.live.delete(n); s.disconnect(); g.disconnect(); };
   }
-  has(c) { if (this.kit && this.kit.ctx === c.ctx) return this.kit; const K = this.kit = { ctx: c.ctx, f0: ROUND * c.ctx.sampleRate / LEN }; for (const k in KIT) K[k] = KIT[k](c.ctx); return K; }
+  // (one: only one of them made just now, and nothing back till they all are. All four held up the first picture of the headset's hallway)
+  has(c, one = false) { const K = this.kit && this.kit.ctx === c.ctx ? this.kit : (this.kit = { ctx: c.ctx, f0: ROUND * c.ctx.sampleRate / LEN, todo: Object.keys(KIT) }); while (K.todo.length) { const k = K.todo.shift(); K[k] = KIT[k](c.ctx); if (one) return null; } return K; }
   rate(m) { return 440 * Math.pow(2, (m - 69) / 12) * (1 + (rush.beat - 1) * 0.5) / this.kit.f0; }
   bell(c, m, t, secs, vol = 1, o) { this.sound(c, this.kit.bell, this.rate(m), t, this.vol * vol, secs, o); }
   pluck(c, m, t, secs, vol, o) { this.sound(c, this.kit.pluck, this.rate(m), t, this.vol * vol, secs, { attack: 0.006, ...o }); }
@@ -76,7 +77,7 @@ export class Carols {
   // called every picture: works out the next few notes ahead of time
   update() {
     const c = this.able; if (!c) { if (this.bus) this.cut(0.1); return; }
-    const { now } = c, dt = Math.max(0, Math.min(0.25, now - this.was)), M = this.is, W = now - this.heard < 0.5 ? this.want : CALM; this.was = now; for (const k in SLOW) M[k] += (W[k] - M[k]) * (1 - Math.exp(-dt / SLOW[k])); this.has(c);
+    const { now } = c, dt = Math.max(0, Math.min(0.25, now - this.was)), M = this.is, W = now - this.heard < 0.5 ? this.want : CALM; this.was = now; for (const k in SLOW) M[k] += (W[k] - M[k]) * (1 - Math.exp(-dt / SLOW[k])); if (!this.has(c, !this.io)) return;
     if (now - this.heard >= 0.5) { this.run = 0; this.air = false; }
     if (this.air) { this.shimmer(c); return; } if (this.runs || this.run > 0.12) { this.running(c, dt); return; }
     if (this.next < now) this.next = now + 0.1; if (this.next < this.till) this.next = this.till;

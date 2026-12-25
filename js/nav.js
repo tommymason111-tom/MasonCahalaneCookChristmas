@@ -160,14 +160,9 @@ export class NavGrid {
     return null; }
   // spread-out hang-out spots with some elbow room
   sampleSpots(n, minGap = 2.2) {
-    const out = [], cand = [];
-    for (let k = 0; k < this.free.length; k++) {
-      if (!this.free[k]) continue;
-      const i = k % this.nx, j = Math.floor(k / this.nx);
-      let room = true;
-      for (let dj = -2; dj <= 2 && room; dj++) for (let di = -2; di <= 2; di++) { const m = (j + dj) * this.nx + (i + di); if (i + di < 0 || i + di >= this.nx || j + dj < 0 || j + dj >= this.nz || !this.free[m]) { room = false; break; } }
-      if (room) cand.push(k);
-    }
+    const out = [], cand = [], F = this.free, X = this.nx, five = new Uint8Array(X);
+    // (every square in the middle of five by five free ones, found in one look over the whole plot: five free in a row along it, and that five rows running. Asking all twenty-five round each was most of a slow picture in the headset's hallway, a park this size)
+    for (let k = 0, j = 0; j < this.nz; j++) for (let i = 0, run = 0; i < X; i++, k++) { run = F[k] ? run + 1 : 0; if (i < 4) continue; if (run < 5) five[i - 2] = 0; else if (++five[i - 2] >= 5) { five[i - 2] = 5; cand.push(k - 2 - 2 * X); } }
     for (let tries = 0; tries < 3000 && out.length < n && cand.length; tries++) {
       const p = this.center(cand[Math.floor(Math.random() * cand.length)], _spot); let clear = true;
       for (let q = 0; q < out.length; q++) { const dx = out[q].x - p.x, dy = out[q].y - p.y; if (dx * dx + dy * dy <= minGap * minGap) { clear = false; break; } }      // (up to three thousand goes, each asked of all there are so far)
