@@ -1,5 +1,0 @@
-fa_a 51s road at -25.5,7.8 run 12.6
-fa_a 51s ok  0.6 m/s joan: only nudged 1.19 m; worst 124 ms; said ["That's the Sandy Bay newsletter. I deliver it. I'm very important."]
-fa_a 51s ok  1.3 m/s paul: on the car 0.00 s, 0.9 m up, 1.7 m along, deepest 0.00, up after 4.3, back after 4.3; worst 68 ms; said ["Never mind me, is the bumper all right?"]
-fa_a 51s ok  4 m/s jimmy: on the car 0.42 s, 1.2 m up, 3.5 m along, deepest 0.00, up after 4.6, back after 4.6; worst 33 ms; said ["RAGE QUIIIIT—","Ragdoll physics: ten out of ten."]
-fa_a 51s no errors

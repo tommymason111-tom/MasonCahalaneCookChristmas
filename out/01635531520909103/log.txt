@@ -1,1 +1,11 @@
 WCOST 13s SAYS sharper: strips could not be checked
+WCOST 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8364}
+WCOST 32s 
+darts jobs 6 slowest ms [0.8,0.5,0.5] usual 0.2 picture 515x713
+pool jobs 7 slowest ms [1.8,1,0.8] usual 0.2 picture 750x584
+signs jobs 5 slowest ms [0.5,0.5,0.5] usual 0.3 picture 429x618
+a look to see if anything has changed: ms 0 worst 0.1
+wrist: worst ms on a new step [0.4,0.3,0.2]
+draw calls looking at the darts: with 243 without 239
+WCOST 32s errors 0
+WCOST 32s PROBLEMS 1 warning sharper: strips could not be checked
