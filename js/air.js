@@ -5,7 +5,7 @@
 //   new Air(halos, pools).build(scene)      the house's lamps (glow.js lists: x, y, z, size, r, g, b), with room for the rest (levels/kit.js)
 //   add(what, o)                            one more: its number, or -1 if it's full. What each needs is by its name below
 //   lit(i, r, g, b) / move(i, x, y, z)      a change to one of them (only that one's handed over)
-import * as THREE from 'three';
+import * as THREE from 'three'; import './haze.js';
 
 // ---------------------------------------------------------------- the picture (one number a dot: how much), made once: every halo, bank of mist and patch of frost there is
 export const W = 256, H = 320, CELL = { halo: [0, 0, 64, 64], pool: [64, 0, 64, 64], grime: [128, 0, 128, 64], shaft: [0, 64, 64, 128], mist: [64, 64, 192, 64], mist2: [64, 128, 192, 64], frost: [0, 192, 128, 128], frost2: [128, 192, 128, 128] };
