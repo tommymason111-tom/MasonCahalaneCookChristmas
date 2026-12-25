@@ -1,0 +1,2 @@
+LSMQ 45s {"ms":9.5,"ms2":11.8,"cast":"lisa -3.1,-13.5 | joan 3.1,-4.2 | charli -2.0,-4.8 | karen -3.1,-1.5 | paul -2.2,-3.9 | michael -2.7,-6.4 | sophie -1.8,-6.1 | jimmy -3.4,-5.4","extras":null,"again":10.3}
+LSMQ 45s no errors
