@@ -1,0 +1,174 @@
+fe_b 10s console sharper: strips could not be checked
+fe_b 18s up {"state":"here","ms":8296,"worst":16.1,"over40":0,"head":1.62}
+fe_b 18s shirley 0 glass | Get a tall glass |  hand |  
+fe_b 20s shirley 0 glass | Stand it on the black mat |  hand | glass 
+fe_b 20s shirley 1 ice | Lift the lid off the ice |  hand |  
+fe_b 21s shirley 1 ice | Pick up the ice scoop |  hand |  
+fe_b 22s shirley 1 ice | Push the scoop into the ice |  hand | scoop 
+fe_b 22s shirley 1  | Tip the ice into the glass | auto  | scoop (waiting)
+fe_b 23s shirley 2 pour | Pick up the grenadine (the red syrup) |  hand |  
+fe_b 24s shirley 2 pour | Tip it over the glass |  hand | grenadine 
+fe_b 24s shirley 2  | Pour it into the glass | auto  | grenadine (waiting)
+fe_b 25s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 25s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 25s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 26s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 26s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 26s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 26s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 27s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 27s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 27s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 27s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 27s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 28s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 28s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 28s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 28s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 29s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 29s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 29s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 29s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 29s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 30s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 30s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 30s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 30s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 30s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 31s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 31s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 31s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 31s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 32s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 32s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 32s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 32s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 32s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 33s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 33s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 33s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 33s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 34s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 34s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 34s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 34s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 34s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 35s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 35s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 35s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 35s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 35s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 36s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 36s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 36s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 36s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 37s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 37s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 37s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 37s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 37s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 38s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 38s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 38s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 38s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 39s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 39s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 39s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 39s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 39s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 40s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 40s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 40s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 40s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 40s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 41s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 41s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 41s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 41s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 42s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 42s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 42s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 42s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 42s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 43s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 43s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 43s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 43s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 44s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 44s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 44s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 44s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 44s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 45s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 45s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 45s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 45s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 46s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 46s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 46s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 46s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 46s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 47s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 47s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 47s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 47s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 47s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 48s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 48s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 48s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 48s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 49s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 49s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 49s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 49s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 49s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 50s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 50s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 50s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 50s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 51s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 51s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 51s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 51s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 51s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 52s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 52s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 52s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 52s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 52s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 53s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 53s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 53s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 53s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 54s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 54s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 54s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 54s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 54s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 55s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 55s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 55s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 55s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 56s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 56s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 56s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 56s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 56s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 57s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 57s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 57s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 57s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 58s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 58s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 58s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 58s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 58s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 59s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 59s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 59s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 59s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 60s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 60s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 60s shirley 3 pour | Open the tall fridge |  hand |  
+fe_b 60s shirley 3 pour | Pick up the ginger ale |  hand |  
+fe_b 60s shirley 3 pour | Open the tall fridge |  hand |  
