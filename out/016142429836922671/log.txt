@@ -1,0 +1,7 @@
+fam_pc_tewkes 28s everybody in yet: false; cars you can drive: captur ecosport juke bmw
+fam_pc_tewkes 28s captur: DRIVE 16 of 16; gets you in true
+fam_pc_tewkes 28s ecosport: DRIVE 16 of 16; gets you in true
+fam_pc_tewkes 28s juke: DRIVE 16 of 16; gets you in true
+fam_pc_tewkes 28s bmw: DRIVE 16 of 16; gets you in true
+fam_pc_tewkes 28s all 64 of 64, late 0
+fam_pc_tewkes 28s no errors
