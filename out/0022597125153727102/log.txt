@@ -1,0 +1,5 @@
+rdn2_t 11s the list shaders.dab48d38ce.bin
+rdn2_t 11s title page up at 10.6 s: made 115 (on the title page 115), left 359, three.js asked 18, there 16
+rdn2_t 15s VR pressed at 14.6 s: made 170 (on the title page 170), left 304, three.js asked 19, there 17
+rdn2_t 15s in the hallway at 15.0 s: made 173 (on the title page 171), left 301, three.js asked 19, there 17
+rdn2_t 21s last card picked at 20.5 s: made 184 (on the title page 171), left 290, three.js asked 19, there 17
