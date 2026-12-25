@@ -1,3 +1,4 @@
 gl_cf_s 0s old files js/lightfeet.js js/xmas/main.js js/xmas/teddy.js
 gl_cf_s 68s old programs 167, pictures 357, shapes 450, in the air -
 gl_cf_s 68s new programs 168, pictures 353, shapes 455, in the air -
+gl_cf_s 133s kitchen        old: 256 draws 672848 tris, js 3.70 ms, chip 372.9 ms, step 3.30 (slow ones 5.60) ms; new: 259 draws 674380 tris, js 3.40 ms, chip 374.3 ms, step 3.10 (slow ones 5.60) ms; chip 0.4%
