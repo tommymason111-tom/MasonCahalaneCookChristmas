@@ -1,0 +1,1 @@
+{"id": "02038503852028060", "root": "/dev/shm/pair", "script": "thg/jn_pair.js", "args": ["Wp2", "jn_in.js", "4", "tommy:sandybay:roam"], "TO": 900, "env": {"DEV": "quest"}}
