@@ -1,0 +1,16 @@
+Bfirst 10s button there at 4.6 s; pressed tommy:tewkes:roams after it: first picture 30 ms
+Bfirst 10s   second 1: 31 pictures, gap middle 22 worst 206; own middle 1.9 worst 48
+Bfirst 10s   second 2: 37 pictures, gap middle 28 worst 55; own middle 2.9 worst 9
+Bfirst 10s   second 3: 37 pictures, gap middle 24 worst 50; own middle 2.5 worst 12
+Bfirst 10s   second 4: 39 pictures, gap middle 25 worst 68; own middle 2.5 worst 13
+Bfirst 10s   second 5: 42 pictures, gap middle 23 worst 80; own middle 1.4 worst 6
+Bfirst 10s   steps menu-done -3.5, models-in -3.5, hall -3.2, hall-made -2.9, level -1.6, hall-hands -1.1, hall-up -0.0, vr-click 0.0, vr-session 0.0, hall-all 0.2
+Bfirst 20s button there at 4.2 s; pressed 1s after it: first picture 62 ms
+Bfirst 20s   second 1: 33 pictures, gap middle 25 worst 102; own middle 3.8 worst 30
+Bfirst 20s   second 2: 35 pictures, gap middle 24 worst 67; own middle 2.7 worst 17
+Bfirst 20s   second 3: 40 pictures, gap middle 24 worst 44; own middle 2.6 worst 12
+Bfirst 20s   second 4: 39 pictures, gap middle 23 worst 93; own middle 1.6 worst 5
+Bfirst 20s   second 5: 35 pictures, gap middle 26 worst 48; own middle 2.0 worst 6
+Bfirst 20s   steps menu-done -4.1, models-in -4.0, hall -3.8, hall-made -3.6, level -2.3, hall-hands -1.8, hall-up -1.0, vr-click 0.0, vr-session 0.0, hall-all 0.1
+Bfirst 20s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
