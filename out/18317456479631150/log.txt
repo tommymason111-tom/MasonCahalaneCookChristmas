@@ -9,3 +9,13 @@ bktitle 27s   book ok {"n":"6 of 16 found","cards":6,"q":10,"first":"Nan's telly
 bktitle 32s some 375x667 ok {"view":[375,667],"play":[37,413,338,479],"book":[37,489,338,537],"ver":[16,624,359,639],"words":"📖 Book of surprises 6 of 16","wide":375,"tall":0,"menu":0,"ok":true}
 bktitle 34s   book ok {"n":"6 of 16 found","cards":6,"q":10,"first":"Nan's telly","dream":false,"box":[12,12,363,655],"wide":0,"tall":937,"x":46,"font":true}
 bktitle 38s some 320x568 ok {"view":[320,568],"play":[37,432,283,498],"book":[37,508,283,556],"ver":[16,661,304,676],"words":"📖 Book of surprises 6 of 16","wide":320,"tall":0,"menu":128,"ok":true}
+bktitle 40s   book ok {"n":"6 of 16 found","cards":6,"q":10,"first":"Nan's telly","dream":false,"box":[12,12,308,556],"wide":0,"tall":1420,"x":46,"font":true}
+bktitle 45s all 390x844 ok {"view":[390,844],"play":[37,507,353,573],"book":[37,583,353,631],"ver":[16,717,374,732],"words":"📖 Book of surprises 16 of 16","wide":390,"tall":0,"menu":0,"ok":true}
+bktitle 46s   book ok {"n":"16 of 16 found","cards":16,"q":0,"first":"Max and Archie","dream":false,"box":[12,12,378,832],"wide":0,"tall":2426,"x":46,"font":true}
+bktitle 51s secret 390x844 ok {"view":[390,844],"play":[37,507,353,573],"book":[37,583,353,631],"ver":[16,717,374,732],"words":"📖 Book of surprises 16 of 16","wide":390,"tall":0,"menu":0,"ok":true}
+bktitle 52s   book ok {"n":"16 of 16 found","cards":17,"q":0,"first":"The weird dream","dream":true,"box":[12,12,378,832],"wide":0,"tall":2602,"x":46,"font":true}
+bktitle 57s secret3 390x844 ok {"view":[390,844],"play":[37,507,353,573],"book":[37,583,353,631],"ver":[16,717,374,732],"words":"📖 Book of surprises 3 of 16","wide":390,"tall":0,"menu":0,"ok":true}
+bktitle 58s   book ok {"n":"3 of 16 found","cards":4,"q":13,"first":"The weird dream","dream":true,"box":[12,12,378,832],"wide":0,"tall":397,"x":46,"font":true}
+bktitle 61s rubbish 📖 Book of surprises 0 of 16
+bktitle 62s odd 1 of 16 found Found
+bktitle 62s PROBLEMS 16 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
