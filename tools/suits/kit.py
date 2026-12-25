@@ -50,7 +50,7 @@ def cells(shape, cell, seed=0):      # (nearest and second nearest of one point 
 
 class Art:      # one sheet's picture: (h, w) dots. X: where each dot is on him (metres); S across and T down it, in metres
     def __init__(s, P, w, h, closed=True, pv=None):
-        nv, nu = P.shape[0] - 1, P.shape[1] - 1; s.w, s.h = w, h; y = (np.arange(h) + 0.5) / h; pv = np.linspace(0, 1, nv + 1) if pv is None else pv; x = (np.arange(w) + 0.5) / w; s.V, s.U = np.meshgrid(y, x, indexing='ij'); s.X = np.stack([ndi.map_coordinates(P[..., k], [np.interp(s.V, pv, np.arange(nv + 1)), s.U * nu], order=1, mode='nearest') for k in range(3)], -1)
+        nv, nu = P.shape[0] - 1, P.shape[1] - 1; s.w, s.h = w, h; y = (np.arange(h) + 0.5) / h; pv = np.linspace(0, 1, nv + 1) if pv is None else pv; x = (np.arange(w) + 0.5) / w; s.V, s.U = np.meshgrid(y, x, indexing='ij'); p, q = np.clip(np.interp(s.V, pv, np.arange(nv + 1)), 0, nv - 1e-6), np.clip(s.U * nu, 0, nu - 1e-6); i, j = p.astype(int), q.astype(int); f, g = (p - i)[..., None], (q - j)[..., None]; A, B, C, D = P[i, j], P[i, j + 1], P[i + 1, j], P[i + 1, j + 1]; s.X = np.where(f + g <= 1, A + g * (B - A) + f * (C - A), D + (1 - g) * (C - D) + (1 - f) * (B - D))      # (by the same triangles as it's drawn with (Piece.tris), so a line at one height is straight on him too)
         s.du = np.maximum(ndi.gaussian_filter(np.linalg.norm(np.gradient(s.X, axis=1), axis=-1), 5), 1e-5); s.dv = np.maximum(ndi.gaussian_filter(np.linalg.norm(np.gradient(s.X, axis=0), axis=-1), 5), 1e-5); s.wide = float(np.median(s.du) * w); s.long = float(np.median(s.dv) * h); s.S = (s.U - 0.5) * s.wide; s.T = np.cumsum(s.dv, 0)
         s.col = np.ones((h, w, 3)) * 0.5; s.hgt = np.zeros((h, w)); s.shine = np.zeros((h, w)); s.metal = np.zeros((h, w)); s.glow = np.zeros((h, w)); s.ao = np.ones((h, w)); s.res = float(np.median(s.dv)); s.wrap = 'wrap' if closed else 'nearest'
     def paint(s, c, m=1.0): c = hexc(c) if isinstance(c, str) else np.asarray(c); m = np.asarray(m, float); s.col = s.col * (1 - m[..., None] if m.ndim else 1 - m) + c * (m[..., None] if m.ndim else m); return s
@@ -192,7 +192,16 @@ def boot(B, sd, top=0.36, rows=30, nu=32, off=0.006, leg=None, sole=0.012):     
         k = i / n2; s2 = mix(f0, f1, 1 - (1 - k) ** 1.7); o = heel * [1, 0, 1] + d * min(s2, tip - 0.004) + up * mix(0.05, 0.026, k); r = B.ring('boot', o, up, side, 48, 0.2, 0.003, 0.12); r = smoothgrid(r[None], 1.6, 0)[0]; rr = np.interp((q % (2 * np.pi)) / (2 * np.pi) * 48, np.arange(49), np.r_[r, r[0]]) + off
         z = np.clip((s2 - (tip - 0.022)) / (0.022 + off * 0.8), 0, 1); rr = rr * max(0.02, np.sqrt(1 - z * z))      # (round at the toe)
         o = heel * [1, 0, 1] + d * s2 + up * o[1]; P.append(o + up * (np.cos(q) * rr)[:, None] + side * (np.sin(q) * rr)[:, None])
-    P = np.array(P); P = np.concatenate([ndi.gaussian_filter1d(P[:, :-1], 0.8, axis=0, mode='nearest'), ndi.gaussian_filter1d(P[:, :1], 0.8, axis=0, mode='nearest')], 1); P[..., 1] = np.maximum(P[..., 1], 0.0 if sole is None else -sole * 0.35); return P
+    P = np.array(P); P = np.concatenate([ndi.gaussian_filter1d(P[:, :-1], 0.8, axis=0, mode='nearest'), ndi.gaussian_filter1d(P[:, :1], 0.8, axis=0, mode='nearest')], 1); P[..., 1] = np.maximum(P[..., 1], 0.0 if sole is None else -sole * 0.35); return P if sole is None else soled(P, heel, d, side, tip, back)
+def soled(P, heel, d, side, tip, back, top=0.036, lip=0.0042):      # a proper sole: his own model stands with its heels off the floor and its shoes rounded underneath. Flat from the heel to the toe instead, an upright edge all round it that stands out a little, and the toe not so pointed
+    y = P[..., 1]; s = (P - heel) @ d; low = y < 0.06; at = np.linspace(back, tip, 40); m = np.array([y[low & (np.abs(s - a) < 0.012)].min() if (low & (np.abs(s - a) < 0.012)).any() else 0.03 for a in at]); m = np.minimum(ndi.gaussian_filter1d(m, 1.2, mode='nearest'), 0.026); mm = np.interp(s, at, m); t = np.clip((y - mm) / (top - mm), 0, 1); y2 = np.where(y < top, -0.003 + (top + 0.003) * t ** 1.7, y)
+    w = sm(0.034, 0.020, y2) * (y < top); c = (P - heel) @ side; mid = np.interp(s, at, ndi.gaussian_filter1d(np.array([(lambda q: (q.max() + q.min()) / 2 if q.size else 0.0)(c[low & (np.abs(s - a) < 0.014)]) for a in at]), 2, mode='nearest')); k = np.clip((c - mid) / 0.03, -1, 1); Q = P.copy(); Q[..., 1] = y2
+    Q = Q + side * (k * lip * w)[..., None] + d * ((sm(tip - 0.035, tip, s) - sm(back + 0.03, back, s)) * lip * w)[..., None]; E = 0.0225
+    for r in Q:      # (a point of every ring right on the sole's edge, so the line round it's straight)
+        for j in range(1, len(r) - 2):
+            a, b = r[j, 1] - E, r[j + 1, 1] - E
+            if a * b < 0: f = a / (a - b); r[j if f < 0.5 else j + 1] = r[j] * (1 - f) + r[j + 1] * f
+    return Q
 def tube(path, r, nu=14, up=None, close=False, squash=None, twist=0.0):      # a pipe along a line; r a number or one for each point; squash: (wide, thick) for each
     p = np.asarray(path, float); n = len(p); t = np.gradient(p, axis=0)
     if close: t = (np.roll(p, -1, 0) - np.roll(p, 1, 0))

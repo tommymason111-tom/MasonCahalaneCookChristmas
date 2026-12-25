@@ -1,24 +1,23 @@
-# MIDNIGHT VIOLET AND WHITE: a stage magician's evening clothes. A tailcoat, cut away at the front, its two tails free to swing; snow embroidered up it from the hems and the cuffs, thinning out as it goes; white satin on the
-# lapels, a white waistcoat with his badge, a wing collar and a white bow tie, white cuffs, his own bare hands; white spats
+# MIDNIGHT VIOLET AND WHITE: a stage magician's evening clothes. A tailcoat, cut away at the front, its two tails free to swing; curls of silver smoke embroidered up it from the hems and the cuffs, thinning out as they go; white satin on
+# the lapels, a white waistcoat with his badge, a wing collar and a white bow tie, white cuffs, white spats; and his own hands, gone dark blue
 from kit import *
-VIOLET, NIGHT, LILAC, WHITE, IVORY, STEEL = '#3a2a6e', '#221645', '#8f86cf', '#fbfbff', '#eceaf6', '#cfd6ea'
+VIOLET, NIGHT, LILAC, WHITE, IVORY, STEEL, SMOKE, BLUE = '#3f2a78', '#221645', '#8f86cf', '#fbfbff', '#eceaf6', '#cfd6ea', '#c4c8e2', '#142a63'
 R = np.radians
-def flake(a, u, v, r, turn=0.0, seed=0, m=1.0, c=WHITE, glow=0.0):      # one snowflake sewn on: six arms, each with its branches
-    w, l = a.here(u, v); X, Y = (a.U - u) * w, (a.V - v) * l; box = (np.abs(X) < r * 1.2) & (np.abs(Y) < r * 1.2)
+def curl(a, u, v, r, turn=0.0, way=1, m=1.0, c=SMOKE):      # one curl of smoke sewn on: a spiral opening out into a tail that goes off up the cloth, thick in the middle of it and thin at both ends
+    w, l = a.here(u, v); X, Y = (a.U - u) * w, (a.V - v) * l; box = (np.abs(X) < r * 2.6) & (np.abs(Y) < r * 2.6)
     if not box.any(): return
-    i = np.where(box.any(1))[0]; j = np.where(box.any(0))[0]; sl = (slice(i[0], i[-1] + 1), slice(j[0], j[-1] + 1)); X, Y = X[sl], Y[sl]; rr = np.hypot(X, Y); an = (np.arctan2(Y, X) + turn) % (np.pi / 3) - np.pi / 6; x, y = rr * np.cos(an), np.abs(rr * np.sin(an)); t = max(r * 0.055, a.px * 0.75); d = np.where(x < r, y, 9.0); rng = np.random.default_rng(seed)
-    for p, q in ((0.42, 0.30), (0.68, 0.24)) if rng.random() < 0.6 else ((0.34, 0.20), (0.58, 0.34), (0.82, 0.14)): p2, q2 = p * r, q * r; e = np.clip(((x - p2) * 0.5 + y * 0.866), 0, q2); d = np.minimum(d, np.hypot(x - p2 - e * 0.5, y - e * 0.866))
-    k = (1 - sm(t * 0.75, t * 1.3, d)) * m; hexc_c = hexc(c); a.col[sl] = a.col[sl] * (1 - k[..., None]) + hexc_c * k[..., None]; a.hgt[sl] += 0.0006 * k; a.shine[sl] = mix(a.shine[sl], 0.35, k); a.glow[sl] = np.maximum(a.glow[sl], glow * k)
-def fall(a, where, n, seed=1, big=0.013, small=0.004):      # snow all over it: thick where `where` is 1, none where it's 0
-    rng = np.random.default_rng(seed); k = 0; P = []
+    i = np.where(box.any(1))[0]; j = np.where(box.any(0))[0]; sl = (slice(i[0], i[-1] + 1), slice(j[0], j[-1] + 1)); X, Y = X[sl], Y[sl]; t = np.linspace(0, 1, 30); q = turn + way * t * 2.6 * np.pi; k = np.minimum(1, t / 0.72); R = r * (0.16 + 0.84 * k ** 1.1) * (1 + 0.55 * np.maximum(0, t - 0.72) / 0.28); p = np.stack([np.cos(q) * R, np.sin(q) * R], 1); d = np.full(X.shape, 9.0); at = np.zeros(X.shape)
+    for n, (s, e) in enumerate(zip(p[:-1], p[1:])): b = e - s; f = np.clip(((X - s[0]) * b[0] + (Y - s[1]) * b[1]) / (b @ b), 0, 1); z = np.hypot(X - s[0] - f * b[0], Y - s[1] - f * b[1]); g = z < d; d = np.where(g, z, d); at = np.where(g, (n + f) / 29, at)
+    th = np.maximum(r * 0.115 * np.sin(np.pi * np.clip(at * 0.93 + 0.05, 0, 1)) ** 0.7, a.px * 0.55); k = (1 - sm(th * 0.7, th * 1.25, d)) * m; hc = hexc(c); a.col[sl] = a.col[sl] * (1 - k[..., None]) + hc * k[..., None]; a.hgt[sl] += 0.0006 * k * np.sqrt(np.clip(1 - (d / (th * 1.3)) ** 2, 0, 1)); a.shine[sl] = mix(a.shine[sl], 0.38, k)
+def smoke(a, where, n, seed=1, big=0.019, small=0.007):      # smoke all up it: thick where `where` is 1, none where it's 0. A soft haze, and the curls over it
+    sh = a.col.shape[:2]; h = fbm(sh, 0.05 / a.px, seed + 40); a.paint(SMOKE, np.clip(where, 0, 1) * np.clip(0.26 + 0.30 * h, 0, 0.6)); rng = np.random.default_rng(seed); k = 0; P = []
     for _ in range(n * 30):
         u, v = rng.random(), rng.random(); w = where[int(v * (a.h - 1)), int(u * (a.w - 1))]
         if rng.random() > w: continue
-        r = mix(small, big, rng.random() ** 2.2 * (0.35 + 0.65 * w)); X, Y = u * a.wide, v * a.long
-        if any((X - x) ** 2 + (Y - y) ** 2 < (r + q) ** 2 * 1.15 for x, y, q in P): continue
-        P.append((X, Y, r)); k += 1; (flake(a, u, v, r, rng.random() * 6, int(rng.integers(1e6))) if r > 0.0062 else spot(a, u, v, r * 0.30))
+        r = mix(small, big, rng.random() ** 1.6 * (0.35 + 0.65 * w)); X, Y = u * a.wide, v * a.long
+        if any((X - x) ** 2 + (Y - y) ** 2 < (r + q) ** 2 * 1.25 for x, y, q in P): continue
+        P.append((X, Y, r)); k += 1; curl(a, u, v, r, rng.random() * 6.3, 1 if rng.random() < 0.5 else -1, 0.55 + 0.45 * w, SMOKE if rng.random() < 0.7 else WHITE)
         if k >= n: break
-def spot(a, u, v, r): d = a.disc(u, v, 0); r = max(r, a.px * 0.9); m = 1 - sm(r * 0.7, r * 1.3, d); a.paint(WHITE, m); a.bump(0.0004 * m)
 def velvet(a, c=VIOLET, seed=5): a.cloth(c, seed, thread=0.0013, shine=0.13); sh = a.col.shape[:2]; a.lit(1 + 0.05 * fbm(sh, 0.03 / a.px, seed + 2)); return a
 def satin(a, m=1.0, c=IVORY): a.paint(c, m); sh = a.col.shape[:2]; a.lit(1 + 0.04 * noise(sh, (sh[0] / 9, 3), 7), m); a.gloss(0.42, m); return a
 def make(B):
@@ -30,24 +29,23 @@ def make(B):
         s = sm(-0.001, 0.001, vee); a.paint(WHITE, s); pl = np.abs(((x / 0.0135) % 1) - 0.5) * 2; a.hgt = mix(a.hgt, 0.0011 * pl, s); a.lit(0.90 + 0.12 * pl, s); a.gloss(0.08, s); a.lit(0.6, np.exp(-(vee / 0.003) ** 2) * (vee > 0)); d = np.abs(vee + 0.006) * 0.47; m = 1 - sm(0.0016, 0.0022, d); a.paint(LILAC, m)
         a.seam([(0.5, a.vat(neck)), (0.5, 0.0)], None); a.seam([(0.5, a.vat(neck)), (0.5, 1.0)], None) if a.vat(neck) > 0.5 else None
         vb = a.vat(1.292); stamp(a, 'badge_snow.png', 0.5, vb, 0.150, raised=0.0024); a.hoop(0.5, vb, 0.0765, STEEL, 0.0030, 0.8)
-        for yy in (1.185, 1.145, 1.105, 1.065): v = a.vat(yy); a.rivet(0.5 + 0.012 / a.here(0.5, v)[0], v, 0.0068, '#e8ecf6'); flake(a, 0.5 + 0.012 / a.here(0.5, v)[0], v, 0.0048, 0, 3, c='#7f86b8')
+        for yy in (1.185, 1.145, 1.105, 1.065): v = a.vat(yy); a.rivet(0.5 + 0.012 / a.here(0.5, v)[0], v, 0.0068, '#e8ecf6')
         for sg in (-1, 1): c = [(0.5 + sg * 0.085 / a.wide, a.vat(1.118)), (0.5 + sg * 0.135 / a.wide, a.vat(1.126))]; a.piping(c, LILAC, 0.0034, shine=0.3)
     S.add('waistcoat', vest, (640, 900), closed=False, draw=dv, out=np.array([0, 1.3, -0.012]))
-    # ---- the coat: cut away in front, a seam at the waist, his snow coming up it
+    # ---- the coat: cut away in front, a seam at the waist, smoke coming up it
     J = torso(B, np.r_[1.010, 1.016, np.linspace(1.032, 1.36, 15)], nu=84, top=R(np.linspace(5, 62, 14)), fit=fit, off=0.0135, cap=0.198, soft=(2.0, 1.4)); rows = len(J); gap = np.interp(np.arange(rows), [0, 3, 7, 11, 16, 22, rows - 1], [0.92, 0.80, 0.62, 0.56, 0.56, 0.62, 0.82]); J = openfront(J, gap, 65, turn=0.010); ang = np.linspace(-1, 1, J.shape[1]); J[..., 1] -= 0.030 * np.maximum(0, 1 - np.abs(np.abs(ang) - 0.90) / 0.22)[None] * sm(1.12, 1.01, J[..., 1]); J = hem(J, 0.010, 1, end=False)
     def dj(a):
-        velvet(a); Y = a.X[..., 1]; e = np.minimum(a.U, 1 - a.U); W = a.wide; vy = lambda y, u=0.5: a.vat(y, u); creases(a, 0.6 * sm(0.11, 0.17, np.abs(a.X[..., 0])) * sm(1.15, 1.3, Y), stretch=(7, 9)); fall(a, sm(1.24, 1.02, Y) ** 1.5 * sm(0.03, 0.06, e), 190, 3, 0.0135, 0.0040); a.seam([(0.0, vy(1.075, 0.02)), (0.25, vy(1.075, 0.25)), (0.5, vy(1.085)), (0.75, vy(1.075, 0.75)), (1.0, vy(1.075, 0.98))], LILAC, 0.004, both=False, k=0.7); a.seam([(0.5, 0.0), (0.5, 1.0)], None, k=0.8)
+        velvet(a); Y = a.X[..., 1]; e = np.minimum(a.U, 1 - a.U); W = a.wide; vy = lambda y, u=0.5: a.vat(y, u); creases(a, 0.6 * sm(0.11, 0.17, np.abs(a.X[..., 0])) * sm(1.15, 1.3, Y), stretch=(7, 9)); smoke(a, sm(1.26, 1.02, Y) ** 1.5 * sm(0.03, 0.06, e), 90, 3); a.seam([(0.0, vy(1.075, 0.02)), (0.25, vy(1.075, 0.25)), (0.5, vy(1.085)), (0.75, vy(1.075, 0.75)), (1.0, vy(1.075, 0.98))], LILAC, 0.004, both=False, k=0.7); a.seam([(0.5, 0.0), (0.5, 1.0)], None, k=0.8)
         for s in (-1, 1): a.seam([(0.5 + s * 0.10, 0.0), (0.5 + s * 0.13, vy(1.25)), (0.5 + s * 0.20, vy(1.42))], None, k=0.8); [a.rivet(0.5 + s * 0.045, vy(1.09), 0.0085, STEEL)]
-        # (the lapels: white satin, wide at the chest, to a point; a snowflake on each)
+        # (the lapels: white satin, wide at the chest, to a point)
         w = np.interp(Y, [1.12, 1.17, 1.34, 1.385, 1.392, 1.50], [0.0, 0.020, 0.066, 0.080, 0.058, 0.055]); d = w - e * W; m = sm(-0.0008, 0.0008, d) * (Y > 1.12); a.lit(0.45, np.exp(-(np.minimum(d, 0) / 0.0045) ** 2) * (d < 0) * (Y > 1.13) * 0.9); a.hgt = mix(a.hgt, 0.0030, m); satin(a, m); q2 = np.exp(-((d - 0.0035) / 0.0012) ** 2) * m; a.lit(0.75, q2); a.bump(-0.0005 * q2); a.lit(0.55, np.exp(-((Y - 1.389) / 0.0016) ** 2) * m * (e * W > 0.03) * 0.9)
-        for s in (-1, 1): flake(a, 0.5 + s * (0.5 - 0.040 / W), vy(1.345, 0.5 + s * 0.46), 0.0165, 0.3, 11, c='#7a72c4')
         # (a white handkerchief at his chest)
         for i, (x0, h) in enumerate(((0.000, 0.022), (0.013, 0.030), (0.026, 0.020))): u0 = 1 - (0.108 + x0) / W; v0 = vy(1.352, u0); X, T = (a.U - u0) * a.here(u0, v0)[0], (Y - 1.352); m = (np.abs(X) < 0.011 * np.clip(1 - T / h, 0, 1)) & (T > 0); m = ndi.gaussian_filter(m.astype(float), 0.8); a.paint(WHITE, m); a.lit(0.9 + 0.1 * i / 2, m); a.bump(0.0014 * m)
         a.piping([(1 - 0.140 / W, vy(1.351, 1 - 0.14 / W)), (1 - 0.092 / W, vy(1.351, 1 - 0.1 / W))], NIGHT, 0.0032)
     S.add('coat', J, (1040, 640), closed=False, draw=dj, out=np.array([0, 1.3, -0.012]))
     xs = np.r_[np.linspace(0.150, 0.43, 14), np.linspace(0.445, 0.575, 13), np.linspace(0.59, 0.735, 10)]
     def ds(a):
-        velvet(a, seed=8); x = np.abs(a.X[..., 0]); creases(a, np.exp(-((x - 0.505) / 0.06) ** 2) + 0.3); fall(a, sm(0.42, 0.74, x) ** 1.4, 110, 5, 0.0125, 0.0038); vx = lambda x0: float(np.interp(x0, x[:, 0], a.V[:, 0])); a.seam([(0, vx(0.196)), (0.25, vx(0.187)), (0.5, vx(0.175)), (0.75, vx(0.187)), (1, vx(0.196))], None); a.seam([(0.80, 0), (0.80, 1)], None, k=0.7)
+        velvet(a, seed=8); x = np.abs(a.X[..., 0]); creases(a, np.exp(-((x - 0.505) / 0.06) ** 2) + 0.3); smoke(a, sm(0.42, 0.74, x) ** 1.4, 60, 5, 0.017, 0.0065); vx = lambda x0: float(np.interp(x0, x[:, 0], a.V[:, 0])); a.seam([(0, vx(0.196)), (0.25, vx(0.187)), (0.5, vx(0.175)), (0.75, vx(0.187)), (1, vx(0.196))], None); a.seam([(0.80, 0), (0.80, 1)], None, k=0.7)
         for x0 in (0.690, 0.707, 0.724): a.rivet(0.86, vx(x0), 0.0052, STEEL)
         d = np.abs(x - 0.667); m = 1 - sm(0.0016, 0.0022, d); a.paint(WHITE, m); a.gloss(0.35, m)
     def dcf(a): a.cloth(WHITE, 9, shine=0.14); d = np.abs(a.V - 0.62) * a.long; a.stitch(d, a.S, STEEL, 0.0); a.rivet(0.86, 0.42, 0.0062, STEEL)
@@ -73,13 +71,19 @@ def make(B):
         for yy in (0.20, 0.165, 0.13, 0.10): a.rivet(0.665, a.vat(yy, 0.665, lo=0, hi=0.75), 0.0055, STEEL)
         a.seam([(0.63, 0.0), (0.64, float(np.clip(c, 0, 1)))], STEEL, 0.004, both=False); s = sm(0.0235, 0.0215, Y); a.paint('#120d20', s); a.gloss(0.15, s); a.lit(0.6, np.exp(-((Y - 0.0235) / 0.002) ** 2) * 0.8)
     for sd in 'LR': b = boot(B, sd, top=0.24, rows=34, nu=32, off=0.007); S.add('shoe' + sd, b, (440, 620), share=None if sd == 'L' else 'shoeL', draw=dsh, out=ndi.gaussian_filter1d(b.mean(1), 2, axis=0)[:, None])
-    # ---- the tails: free at the bottom (suit.js swings them), all over snow by the end
+    # ---- the tails: free at the bottom (suit.js swings them), all over smoke by the end
     for i in range(2):
         P, E = cloth(i, 0.62, 0.190, 16, 6, taper=lambda t: 1.0 - 0.38 * t ** 1.5)
-        def dta(a): velvet(a, seed=14); fall(a, sm(-0.10, 1.0, a.V) ** 1.2, 130, 9, 0.0145, 0.0042); e = np.minimum(a.U, 1 - a.U) * a.wide; q = np.minimum(e, (1 - a.V) * a.long); m = np.exp(-((q - 0.005) / 0.0011) ** 2); a.paint(LILAC, m * 0.8); a.lit(0.8, (q < 0.0025) * 1.0)
+        def dta(a): velvet(a, seed=14); smoke(a, sm(-0.10, 1.0, a.V) ** 1.2, 60, 9, 0.021, 0.008); e = np.minimum(a.U, 1 - a.U) * a.wide; q = np.minimum(e, (1 - a.V) * a.long); m = np.exp(-((q - 0.005) / 0.0011) ** 2); a.paint(LILAC, m * 0.8); a.lit(0.8, (q < 0.0025) * 1.0)
         S.add('tail%d' % i, P, (230, 640), closed=False, share=None if i == 0 else 'tail0', draw=dta, extra=E, w=B.bone('pelvis'), flip=False, ao=0.0)
-    fp(S, B, ds, dcf); return S
+    # ---- his own hands, dark blue: his skin, the lines in it, his nails
+    def dk(a, back):
+        a.paint(BLUE); sh = a.col.shape[:2]; a.gloss(0.22); a.lit(1 + 0.07 * fbm(sh, 0.018 / a.px, 71) + 0.03 * noise(sh, 1.4, 72)); x = a.X[..., 0]
+        for x0, d in ((0.861, 0.0011), (0.903, 0.0010), (0.927, 0.0008)): q = np.exp(-((x - x0 - 0.002 * np.sin(a.X[..., 2] * 160)) / d) ** 2); a.lit(0.80, q); a.bump(-0.0004 * q)
+        if back: a.lit(1.10, np.exp(-((x - 0.850) / 0.008) ** 2)); a.bump(0.0005 * np.sin(a.X[..., 2] * 300) * sm(0.785, 0.80, x) * sm(0.85, 0.835, x))
+        else: a.lit(1.14)
+    gloves(S, B, dk, off=0.0003); fp(S, B, ds, dcf); return S
 def fp(S, B, ds, dcf):
-    J = {k: np.array(v) for k, v in json.load(open(WORK + 'hand_joints.json')).items()}; S.meta['bare'] = {'big': 1.0}      # (no gloves: his own hands)
+    J = {k: np.array(v) for k, v in json.load(open(WORK + 'hand_joints.json')).items()}; S.meta['bare'] = {'big': 1.0, 'skin': [round(float(v), 4) for v in np.where(hexc(BLUE) <= 0.04045, hexc(BLUE) / 12.92, ((hexc(BLUE) + 0.055) / 1.055) ** 2.4)]}      # (no gloves: his own hands, dark blue)
     al = [-0.010, -0.003, 0.002, 0.008, 0.030, 0.046, 0.052]; rr = [0.029, 0.033, 0.0375, 0.0385, 0.0405, 0.0415, 0.0405]; al2 = np.r_[0.024, 0.022, 0.030, np.linspace(0.044, 0.285, 24)]; r2 = np.interp(al2, [0.022, 0.03, 0.12, 0.2, 0.285], [0.0440, 0.0465, 0.0500, 0.0550, 0.060]); r2[0] = 0.040
-    S.sleeve([('fcuff', fpring(J, al, rr, 30), (320, 60), 'cuffL'), ('farm', fpring(J, al2, r2, wob=folds(0.8)), (480, 440), lambda a: (velvet(a, seed=8), creases(a, 0.35, stretch=(14, 4)), fall(a, sm(0.95, 0.0, a.V) ** 1.3, 80, 25, 0.0105, 0.0034), [a.rivet(0.14, v, 0.0050, STEEL) for v in (0.13, 0.20, 0.27)], a.piping([(0, 0.38), (1, 0.38)], WHITE, 0.0018)))])
+    S.sleeve([('fcuff', fpring(J, al, rr, 30), (320, 60), 'cuffL'), ('farm', fpring(J, al2, r2, wob=folds(0.8)), (480, 440), lambda a: (velvet(a, seed=8), creases(a, 0.35, stretch=(14, 4)), smoke(a, sm(0.95, 0.0, a.V) ** 1.3, 42, 25, 0.0135, 0.0055), [a.rivet(0.14, v, 0.0050, STEEL) for v in (0.13, 0.20, 0.27)], a.piping([(0, 0.38), (1, 0.38)], WHITE, 0.0018)))])
