@@ -1,0 +1,3 @@
+STORYVR 14s in
+STORYVR 27s {"phase":"on","stage":"collect"}
+STORYVR 31s {"stage":"run","in":8,"up":true,"risen":true,"w":0}
