@@ -25,7 +25,7 @@ import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds 
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
 import { step, slowly, onLeave } from '../pace.js'; import { PHONE } from '../quality.js'; import { NIGHT } from '../nightly.js';
 import { waterMaterial } from './outdoor.js';
-import { shade, SUN } from './outsun.js'; import { Near } from './park_near.js';
+import { shade, SUN } from './outsun.js'; import { ownFor } from '../perf.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
 import { posy, tuft, mown, farCar, POSIES } from './park_bits.js';
 import MAP from './parkmap.js';
@@ -106,7 +106,7 @@ class Many {      // (things: the shape's shared, each has its own place, size a
   constructor(root, geo, mat, tinted = true) { this.root = root; this.geo = geo; this.mat = mat; this.tinted = tinted; this.list = []; this.n = 0; this.room = 0; this.m = null; }
   add(t) { this.list[this.n++] = t; }
   clear() { this.n = 0; }
-  show() { const n = this.n, L = this.list; if (n > this.room) { this.room = Math.ceil(n * 1.5) + 8; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = new THREE.InstancedMesh(this.geo, this.mat, this.room); if (this.tinted) m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 3), 3); m.name = 'park: ' + (this.geo.userData.thing || 'thing'); m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.receiveShadow = true; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(m); }
+  show() { const n = this.n, L = this.list; if (n > this.room) { this.room = Math.ceil(n * 1.5) + 8; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = new THREE.InstancedMesh(this.geo, this.mat, this.room); if (this.tinted) m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 3), 3); m.name = 'park: ' + (this.geo.userData.thing || 'thing'); m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.receiveShadow = true; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(ownFor(m)); }
     const m = this.m; if (!m) return; m.visible = n > 0; m.count = n; if (!n) return; const A = m.instanceMatrix.array, C = this.tinted ? m.instanceColor.array : null; let o = 0, q = 0;
     for (let i = 0; i < n; i++) { const t = L[i], g = t.g ?? 1; A[o] = t.c * g; A[o + 1] = 0; A[o + 2] = -t.s * g; A[o + 3] = 0; A[o + 4] = 0; A[o + 5] = t.k * g; A[o + 6] = 0; A[o + 7] = 0; A[o + 8] = t.s * g; A[o + 9] = 0; A[o + 10] = t.c * g; A[o + 11] = 0; A[o + 12] = t.x; A[o + 13] = t.y || 0; A[o + 14] = t.z; A[o + 15] = 1; o += 16; if (C) { const c = t.col; C[q++] = c[0]; C[q++] = c[1]; C[q++] = c[2]; } }
     sendOn(m.instanceMatrix, n * 16); if (C) sendOn(m.instanceColor, n * 3); }
@@ -116,7 +116,7 @@ class Dyed {      // (each with its own few colours: flowers, rough grass, the f
   constructor(root, geo, shade = false) { this.root = root; this.geo = geo; this.shade = shade; this.list = []; this.n = 0; this.room = 0; this.m = null; }
   add(t) { this.list[this.n++] = t; }
   clear() { this.n = 0; }
-  show() { const n = this.n, L = this.list; if (n > this.room) { this.room = Math.ceil(n * 1.4) + 16; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = dyedMesh(this.geo, this.room); m.name = 'park: ' + this.geo.userData.thing; m.receiveShadow = this.shade; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(m); }
+  show() { const n = this.n, L = this.list; if (n > this.room) { this.room = Math.ceil(n * 1.4) + 16; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = dyedMesh(this.geo, this.room); m.name = 'park: ' + this.geo.userData.thing; m.receiveShadow = this.shade; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(ownFor(m)); }
     const m = this.m; if (!m) return; m.visible = n > 0; m.count = n; if (!n) return; const a = m.instanceMatrix, h = m.geometry.attributes.home, A = a.array, H = h.array; let o = 0, q = 0;
     for (let i = 0; i < n; i++) { const t = L[i], g = (t.g ?? 1) * (t.fk || 1), dye = t.dye; A[o] = A[o + 10] = t.c * g; A[o + 2] = -t.s * g; A[o + 8] = t.s * g; A[o + 5] = t.k * g; A[o + 12] = t.x; A[o + 13] = t.y || 0; A[o + 14] = t.z; A[o + 15] = 1; o += 16; H[q++] = dye[0]; H[q++] = dye[1]; H[q++] = dye[2]; H[q++] = dye[3]; }
     sendOn(a, n * 16); sendOn(h, n * 4); }
@@ -126,7 +126,7 @@ class Row {      // (homes: park_homes.js makes the drawing)
   constructor(root, make) { this.root = root; this.make = make; this.list = []; this.n = 0; this.room = 0; this.m = null; }
   add(t) { this.list[this.n++] = t; }
   clear() { this.n = 0; }
-  show() { const n = this.n, L = this.list; if (n > this.room) { this.room = Math.ceil(n * 1.5) + 2; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } this.m = this.make(this.room); if (!this.m) { this.room = 0; return; } const m = this.m; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(m); }
+  show() { const n = this.n, L = this.list; if (n > this.room) { this.room = Math.ceil(n * 1.5) + 2; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } this.m = this.make(this.room); if (!this.m) { this.room = 0; return; } const m = this.m; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(ownFor(m)); }
     const m = this.m; if (!m) return; m.visible = n > 0; if (!n) { m.count = 0; return; } for (let i = 0; i < n; i++) { const h = L[i]; putHome(m, i, h.m, h.c, h.pick); } m.userData.done(n); }
   dispose() { if (this.m) { this.m.removeFromParent(); this.m.dispose(); } }
 }

@@ -179,7 +179,8 @@ export function nearBlockers(room, x, z) {
   // (a few of them looked at again each time: a big door's own box is put away while it stands open and comes back as it shuts, so it's sorted in wherever it's turned up since)
   for (let i = 0; i < 3 && g.L.length; i++) { const e = g.L[g.at = (g.at + 1) % g.L.length], b = e.b; if (b.x0 > -9000 && (Math.floor((b.x0 - MARGIN) / GRID) < e.x0 || Math.floor((b.x1 + MARGIN) / GRID) > e.x1 || Math.floor((b.z0 - MARGIN) / GRID) < e.z0 || Math.floor((b.z1 + MARGIN) / GRID) > e.z1)) lay(g, e); }
   const l = g.cells.get(Math.floor(x / GRID) * 100003 + Math.floor(z / GRID));
-  const out = g.out; out.length = 0; if (l) for (const e of l) out.push(e.b);
+  const out = g.out, n = l ? l.length : 0; for (let i = 0; i < n; i++) out[i] = l[i].b; if (out.length !== n) out.length = n;      // (filled in over the last lot: emptied first, the browser threw the list's room away and made it again, for everyone, every picture)
+ 
   return out;
 }
 // one box into every square it's near (after the ones that were there before it)
@@ -214,6 +215,10 @@ export function sameFor(m, o) {
   else { const u = m.userData; m.userData = {}; c = m.clone(); m.userData = c.userData = u; for (const f of ['onBeforeCompile', 'customProgramCacheKey']) if (Object.prototype.hasOwnProperty.call(m, f)) c[f] = m[f]; copies.set(c, m); }
   K.set(k, c); return c;
 }
+// (something put up once the game's going, in a material that other kinds of thing are in: the park's cars and homes, the porches. The plain ones keep the material itself. Eight times a picture three.js
+// was working out from scratch which shader it wanted: a list of a hundred names and a string of them all, each time)
+const PLAIN = {}, ownOne = (m, o) => { if (m) sameFor(m, PLAIN); return sameFor(m, o); };
+export function ownFor(o) { o.material = Array.isArray(o.material) ? o.material.map(m => ownOne(m, o)) : ownOne(o.material, o); return o; }
 export function settleMaterials(root) {
   const plain = [], rest = [];
   root.traverse(o => { if (!o.material || !(o.isMesh || o.isLine || o.isPoints)) return; (o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh ? rest : plain).push(o); });
@@ -227,5 +232,6 @@ export function sortByShader(renderer) {
   const rank = (m) => { const p = renderer.properties.get(m).currentProgram; if (!p) return 0; Object.defineProperty(m, '__shader', { value: p.id, writable: true, enumerable: false, configurable: true }); return p.id; };
   // (kind: one thing, copies of a thing, a person. Two kinds in the same material want two shaders, and three.js works out which it wants all over again at every change from one to the other: so each material's are kept together)
   const kind = (o) => o.isInstancedMesh ? 1 : o.isBatchedMesh ? 2 : o.isSkinnedMesh ? 3 : 0;
-  renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.material.__shader ?? rank(a.material)) - (b.material.__shader ?? rank(b.material)) || a.material.id - b.material.id || kind(a.object) - kind(b.object) || a.z - b.z || a.id - b.id);
+  renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.material.__shader ?? rank(a.material)) - (b.material.__shader ?? rank(b.material)) || a.material.id - b.material.id || kind(a.object) - kind(b.object) || (a.z < b.z ? -1 : a.z > b.z ? 1 : a.id - b.id));      // (1 or -1, not how much further: a number with a point in it was made and thrown away for every pair)
+  renderer.setTransparentSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.z < b.z ? 1 : a.z > b.z ? -1 : a.id - b.id));      // (three.js's own order, asked the same way)
 }

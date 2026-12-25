@@ -7,7 +7,7 @@
 //   T.boxes                         what you can't walk through: { x, z, c, s, x0, x1, z0, z1, y1, base }
 //   T.update(dt, t, head, reach)  (reach: how far off anything's drawn)   T.show(on)  T.dispose()
 import * as THREE from 'three';
-import { Shape } from './out_hold.js';
+import { Shape } from './out_hold.js'; import { ownFor } from '../../perf.js';
 const V = () => new THREE.Vector3(), { sin, cos, PI, floor, abs, min, max, hypot, sqrt } = Math, TAU = PI * 2, hash = (x, y = 0) => { const s = sin(x * 127.1 + y * 311.7) * 43758.5453; return s - floor(s); }, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = V(), _s = V();
 const WOOD = [0x9a6b3f, 0xa57548, 0x8d6038, 0xb08052], WHITE = [0xf2f0ea, 0xe9e6de, 0xf5f3ee, 0xe4e0d8], BULB = [0xff4a3a, 0xffd23a, 0x4aff7a, 0x4ab4ff, 0xff7ae0];
 const rod = (S, a, b, r, col, n = 7) => S.tube([a, b], r, col, n);
@@ -83,7 +83,7 @@ export class Things {
     this.smoke();
   }
   mesh(S, name, mat = this.day, loose = false) { const m = new THREE.Mesh(S.done(), mat); m.name = name; m.raycast = () => {}; m.userData.live = m.userData.details = true; if (!loose) { m.matrixAutoUpdate = false; this.root.add(m); } this.own.push(m.geometry); return m; }
-  many(S, n, name) { const m = new THREE.InstancedMesh(S.done(), this.day, n); m.name = name; m.raycast = () => {}; m.frustumCulled = false; m.userData.live = m.userData.details = true; m.matrixAutoUpdate = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.root.add(m); this.own.push(m.geometry, m); return m; }
+  many(S, n, name) { const m = new THREE.InstancedMesh(S.done(), this.day, n); m.name = name; m.raycast = () => {}; m.frustumCulled = false; m.userData.live = m.userData.details = true; m.matrixAutoUpdate = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.root.add(ownFor(m)); this.own.push(m.geometry, m); if (m.material !== this.day) this.own.push(m.material); return m; }
   // tipped back by a, rolling along on its rockers as it goes
   rock(i, a) { const R = this.rockers[i]; if (!R) return; _q.setFromEuler(_e.set(-a, R.ry, 0, 'YXZ')); const z = -a * ROCK, y = ROCK; _p.set(0, ROCK, 0).applyQuaternion(_q); _p.set(R.x - _p.x + sin(R.ry) * z, R.y + y - _p.y, R.z - _p.z + cos(R.ry) * z); _m.compose(_p, _q, _s.setScalar(1)); this.chairs.setMatrixAt(i, _m); this.chairs.instanceMatrix.needsUpdate = true; }
   scooter(x, y, z, yaw, tip = 0) { const o = this.scoot; o.visible = true; o.position.set(x, y, z); o.rotation.set(tip, yaw, 0, 'YXZ'); }
