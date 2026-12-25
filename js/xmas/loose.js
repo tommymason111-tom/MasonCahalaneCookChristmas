@@ -136,7 +136,7 @@ export class Loose {
     const pl = this.g.player; if (pl.flatMode) { if (vel && vel.lengthSq() > 4) pl.swingHand && pl.swingHand(vel.length()); else pl.lowerHand && pl.lowerHand(); }      // (a throw's follow-through, or a put-down)
   }
   throw() {
-    if (!this.held) return false; if (this.held.scrub && this.held.scrub()) return true; if (this.held.keepsake) { this.putBack(); return true; }      // (scrub: something to do with it, there and then: the mop. A keepsake: PLACE, back where it was)
+    if (!this.held) return false; if (this.held.scrub && this.held.scrub()) return true; if (this.held.keepsake) { this.putBack(); return true; } if (this.held.putDown) { this.drop(); return true; }      // (scrub: something to do with it, there and then: the mop. A keepsake: PLACE, back where it was)
     const c = this.g.camera, d = c.getWorldDirection(new THREE.Vector3()); const m = THREE.MathUtils.clamp(1.2 / Math.sqrt(this.held.mass || 0.3), 0.35, 1.4);      // (a chair goes a couple of metres; a mug flies)
     this.drop(d.multiplyScalar(7 * m).add({ x: 0, y: 1.2 + 0.6 * m, z: 0 })); this.g.sfx('throw', null, 0.6); return true;
   }
@@ -273,7 +273,7 @@ export class Loose {
       if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;
         (f.hit || (f.hit = new Set())).add(who);
         const m = f.mass || 0.3, k = m * (m >= 1 ? 6 : 3.5) * (who.id === 'michael' ? 0.6 : 1);      // (a mug: a bonk and a word; a chair or a spade: over they go)      // (Michael's wobbly: only a proper whack knocks him down)
-        const res = who.hitBy(part, _hp.copy(c), _hv.copy(f.vel).multiplyScalar(k), false);
+        if (g.feel) g.feel('prop', spd, (f.kind || '') + ' ' + (f.name || ''), part); const res = who.hitBy(part, _hp.copy(c), _hv.copy(f.vel).multiplyScalar(k), false);
         const hw = hitWord(res === 'ko' ? 'heavy' : spd * m > 2 ? 'medium' : 'light', (f.kind || '') + ' ' + (f.name || '')); g.sfx(hw.sfx, c, hw.vol); showHit(g.words, hw, c.clone().add({ x: 0, y: 0.3, z: 0 }), who.id);
         f.vel.multiplyScalar(-0.25); break; }
       const q = _fq.copy(f.mesh.quaternion);
