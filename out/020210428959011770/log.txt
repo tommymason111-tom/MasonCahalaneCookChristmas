@@ -1,1 +1,2 @@
 sxN 59s 1_sandybay clicked 79669 bytes {"at":"sandybay","draw":true,"frame":265,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+sxN 145s 2_tewkes clicked 91582 bytes {"at":"tewkes","draw":true,"frame":500,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
