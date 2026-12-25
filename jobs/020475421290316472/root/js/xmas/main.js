@@ -804,8 +804,8 @@ async function drawAside(draw, long, rest) {      // (long: how long at a time, 
     let t0 = performance.now(); scene.updateMatrixWorld();
     while (todo.length) { const some = new Set(), culled = []; let n = 0; do { const o = todo.shift(); some.add(o); drawnAside.add(o); n += sizeOf(o); } while (todo.length && some.size < 6 && n < 1.2e6);
       for (const o of all) { was.set(o, o.visible); o.visible = some.has(o); } scene.matrixWorldAutoUpdate = false;
-      for (const o of some) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } });
-      try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled) x.frustumCulled = true; back(); }
+      const shut = []; for (const o of some) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } const f = x.userData.ahead; if (f) { shut.push(f); f(true); x.userData.ahead = null; } });      // (ahead: what's not seen till a door's opened: the door on its own, loose.js, and what's in the wardrobe, stand.js. All of it went to the chip in the picture the door first moved in)
+      try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled) x.frustumCulled = true; for (const f of shut) f(false); back(); }
       if (performance.now() - t0 > long() || full()) { await rest(); if (W.dead || W.enough) return; t0 = performance.now(); } } } catch (e) { console.warn('warm: batches', e); }
 }
 // (your hands, drawn once in this house's light, with their shadow, and the ring, line and glow that show what they're pointing at. They're the ones you've got in the hallway: lent for the one drawing, and given straight back)
@@ -973,7 +973,7 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   player.update(xr ? dt0 : dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); if (seein) seein.update(dt, XM.allIn); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
-  if (!room.floorSeen && XM.allIn) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
+  if (!room.floorSeen && XM.allIn) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) slaps();

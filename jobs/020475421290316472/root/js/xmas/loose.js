@@ -83,7 +83,7 @@ export class Loose {
       for (const o of list) for (const g of [o.geometry, o.userData.far]) if (g && !geos.has(g)) { geos.set(g, -1); nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
       const bm = new THREE.BatchedMesh(list.length, nv, Math.max(1, ni), mat);
       for (const g of geos.keys()) geos.set(g, bm.addGeometry(g));
-      for (const o of list) { const id = bm.addInstance(geos.get(o.geometry)), F = o.userData.far; bm.setMatrixAt(id, o.matrixWorld); this.movers.push({ bm, id, o, m: o.matrixWorld.clone(), out: false, ...(F ? { far: geos.get(F), fine: geos.get(o.geometry), near: true } : {}) }); o.visible = false; }
+      for (const o of list) { const id = bm.addInstance(geos.get(o.geometry)), F = o.userData.far; bm.setMatrixAt(id, o.matrixWorld); this.movers.push({ bm, id, o, m: o.matrixWorld.clone(), out: false, ...(F ? { far: geos.get(F), fine: geos.get(o.geometry), near: true } : {}) }); o.visible = false; o.userData.ahead = (on) => { o.visible = on; }; }
       bm.castShadow = list[0].castShadow; bm.receiveShadow = list[0].receiveShadow; bm.userData.live = true; bm.name = 'mover-batch'; bm.frustumCulled = false; bm.perObjectFrustumCulled = true;
       this.g.scene.add(bm);
     }

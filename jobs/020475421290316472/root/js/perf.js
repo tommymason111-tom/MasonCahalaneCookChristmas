@@ -171,15 +171,23 @@ const GRID = 2, MARGIN = 1.2;
 export function nearBlockers(room, x, z) {
   const B = room.blockers || [];
   let g = room.__bgrid;
-  if (!g || g.arr !== B || g.len !== B.length) {
-    g = room.__bgrid = { arr: B, len: B.length, cells: new Map(), out: [] };
-    B.forEach((b, i) => { for (let cx = Math.floor((b.x0 - MARGIN) / GRID); cx <= Math.floor((b.x1 + MARGIN) / GRID); cx++) for (let cz = Math.floor((b.z0 - MARGIN) / GRID); cz <= Math.floor((b.z1 + MARGIN) / GRID); cz++) {
-      const k = cx * 100003 + cz; let l = g.cells.get(k); if (!l) g.cells.set(k, l = []); l.push(i); } });
-  }
+  if (!g || g.arr !== B || ((g.L.length !== B.length || (B.length && g.L[B.length - 1].b !== B[B.length - 1])) && !caughtUp(g, B))) { g = room.__bgrid = { arr: B, L: [], n: 0, at: 0, cells: new Map(), out: [] }; for (const b of B) sortIn(g, b); }
+  // (a few of them looked at again each time: a big door's own box is put away while it stands open and comes back as it shuts, so it's sorted in wherever it's turned up since)
+  for (let i = 0; i < 3 && g.L.length; i++) { const e = g.L[g.at = (g.at + 1) % g.L.length], b = e.b; if (b.x0 > -9000 && (Math.floor((b.x0 - MARGIN) / GRID) < e.x0 || Math.floor((b.x1 + MARGIN) / GRID) > e.x1 || Math.floor((b.z0 - MARGIN) / GRID) < e.z0 || Math.floor((b.z1 + MARGIN) / GRID) > e.z1)) lay(g, e); }
   const l = g.cells.get(Math.floor(x / GRID) * 100003 + Math.floor(z / GRID));
-  const out = g.out; out.length = 0; if (l) for (const i of l) out.push(B[i]);
+  const out = g.out; out.length = 0; if (l) for (const e of l) out.push(e.b);
   return out;
 }
+// one box into every square it's near (after the ones that were there before it)
+function lay(g, e) { const b = e.b, x0 = Math.floor((b.x0 - MARGIN) / GRID), x1 = Math.floor((b.x1 + MARGIN) / GRID), z0 = Math.floor((b.z0 - MARGIN) / GRID), z1 = Math.floor((b.z1 + MARGIN) / GRID);
+  for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) { const k = cx * 100003 + cz; let l = g.cells.get(k); if (!l) g.cells.set(k, l = []); let i = l.length; while (i > 0 && l[i - 1].n > e.n) i--; if (i && l[i - 1] === e) continue; if (i === l.length) l.push(e); else l.splice(i, 0, e); }
+  if (!e.in) { e.in = true; e.x0 = x0; e.x1 = x1; e.z0 = z0; e.z1 = z1; } else { e.x0 = Math.min(e.x0, x0); e.x1 = Math.max(e.x1, x1); e.z0 = Math.min(e.z0, z0); e.z1 = Math.max(e.z1, z1); } }
+function sortIn(g, b) { const e = { b, n: g.n++, in: false, x0: 0, x1: 0, z0: 0, z1: 0 }; g.L.push(e); lay(g, e); }
+// A CUPBOARD OPENED (or a drawer, or shut again) puts one box in the list or takes one out. Every one of the house's and the park's used to be sorted all over again for it, in the very picture it
+// started to open and again as it shut: only the one that's come or gone is, now. (more than a few at once: all of them, as ever)
+function caughtUp(g, B) { const L = g.L; let j = 0, gone = null; for (let i = 0; i < L.length; i++) if (j < B.length && L[i].b === B[j]) j++; else { (gone || (gone = [])).push(i); if (gone.length > 8) return false; } if (B.length - j > 24) return false;
+  if (gone) for (let k = gone.length - 1; k >= 0; k--) { const e = L[gone[k]]; L.splice(gone[k], 1); for (let cx = e.x0; cx <= e.x1; cx++) for (let cz = e.z0; cz <= e.z1; cz++) { const l = g.cells.get(cx * 100003 + cz), i = l ? l.indexOf(e) : -1; if (i >= 0) l.splice(i, 1); } }
+  for (; j < B.length; j++) sortIn(g, B[j]); return true; }
 
 // ONE KIND OF THING PER MATERIAL, FOR THE SAME PICTURE. three.js keeps one shader per material: when the same material is on a
 // plain mesh, then an instanced one, then a batched one (the house's vertex-coloured material is on all three), it works out
