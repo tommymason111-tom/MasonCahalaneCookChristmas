@@ -1,4 +1,0 @@
-pls_new 10s SAYS sharper: strips could not be checked
-pls_new 71s bring longest hold-ups without: 33.2 30.4 29.3 27.5 25.5 ms; while it's fetched: 34.9 29.5 28.5 28.3 28.2 ms; ready in 1336 ms, kit true; its own pieces: 3.2 2.4 1.4 1 0.8 0.6
-pls_new 71s begin {"t":20.20000000000001,"sky":1,"pic":1}
-pls_new 83s PROBLEMS 1 warning sharper: strips could not be checked
