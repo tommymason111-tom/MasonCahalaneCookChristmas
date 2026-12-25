@@ -1,0 +1,16 @@
+exec(open('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ld/edit9.py').read().split("# ---- the hallway")[0])
+def one(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:100]); s=s.replace(a,b)
+s=load('js/chipload.js')
+one("export const sent = () =>","// (behind the hallway, and there's still room in this picture for a bit more)\nexport const roomy = () => { const c = cap && cap(); return !!(c && c.apart) && !full(); };\nexport const sent = () =>")
+one("//   given()           how many","//   roomy()           the hallway's up and this picture can take more: the next strip needn't wait for another\n//   given()           how many")
+save('js/chipload.js',s)
+s=load('js/sharper.js')
+one("import { piece } from './chipload.js';","import { piece, roomy } from './chipload.js';")
+one("if (y) await pace(); if (!mine()) return true; h = Math.min(each(), H - y);","if (y && !roomy()) await pace(); if (!mine()) return true; h = Math.min(each(), H - y);")
+one("if (!first && row * Math.min(each, rows) > 60000) await pace();","if (!first && row * Math.min(each, rows) > 60000 && !roomy()) await pace();")
+one("if (z) await pace(); if (P.get(t)","if (z && !roomy()) await pace(); if (P.get(t)")
+one("if (!off) try { await pace(); } catch (e) { off = e; } if (!mine()) break; h =","if (!off && !roomy()) try { await pace(); } catch (e) { off = e; } if (!mine()) break; h =")
+one("if (!off && h < H) try { await pace(); }","if (!off && h < H && !roomy()) try { await pace(); }")
+save('js/sharper.js',s)
