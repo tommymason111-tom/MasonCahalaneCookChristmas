@@ -1,0 +1,1 @@
+{"id": "020281153816827772", "root": "/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/plants", "script": "thg/ld_plants.js", "args": ["LP7", "out=ldpn", "place=tewkes", "only=ts_door,ts_left,ts_path,ts_pot", "size=900x620"], "TO": 300, "env": {"DEV": "quest"}}
