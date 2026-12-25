@@ -1,0 +1,2 @@
+FC5 22s {"ms":10,"ms2":7.9,"cast":"lisa 6.5,-7.8 | joan -2.3,-10.5 | charli -2.6,-11.4 | karen -4.6,-2.3 | paul -2.7,-8.5 | michael -5.5,-12.9 | sophie -0.8,-2.1 | jimmy 1.9,-12.7","extras":null,"again":8.1}
+FC5 22s PROBLEMS 1 warning sharper: strips could not be checked

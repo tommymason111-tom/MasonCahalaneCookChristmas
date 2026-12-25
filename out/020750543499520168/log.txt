@@ -1,2 +1,5 @@
 ny_fci 37s old programs 119, pictures 245, shapes 315, in the air -
 ny_fci 37s new programs 93, pictures 223, shapes 308, in the air -
+ny_fci 60s step       LIVE    106 draws 166459 tris, js 2.20 ms, chip 128.8 ms  shaders 128
+ny_fci 60s step       day     108 draws 169865 tris, js 1.60 ms, chip 130.5 ms 1.3% shaders 110
+ny_fci 60s step       night   113 draws 172381 tris, js 1.90 ms, chip 130.5 ms 1.3% shaders 111
