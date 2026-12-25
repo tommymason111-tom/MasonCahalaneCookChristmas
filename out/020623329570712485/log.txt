@@ -24,3 +24,7 @@ ncQ 492s console gave up on basil.hi.tex
 ncQ 501s console gave up on basil.hi.tex
 ncQ 501s console gave up on basil.lo.tex
 ncQ 503s 2 sandybay picture 24866 turned 31269 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":1888,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":468,"textures":341}}
+ncQ 602s console gave up on cars.hi.tex?v=6de5442214
+ncQ 617s console gave up on hungtk.hi.tex?v=327f29d34d
+ncQ 658s console gave up on both.hi.tex?v=eeff00a3d4
+ncQ 664s 3 tewkes picture 23502 turned 31762 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":2580,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":486,"textures":349}}
