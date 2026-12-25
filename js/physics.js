@@ -111,7 +111,8 @@ export function createPhysics(room) {
       for (const list of grid.values()) { const j = list.indexOf(e); if (j >= 0) list.splice(j, 1); } } }
   };
   // ...and back again (the beer garden's patio furniture, put back after the Boss Fight)
-  const addBox = (x0, x1, z0, z1, h = 0.5) => addStatic(new CANNON.Box(new CANNON.Vec3((x1 - x0) / 2, h / 2, (z1 - z0) / 2)), (x0 + x1) / 2, h / 2, (z0 + z1) / 2, null, true);
+  // (y0: how far off the floor it starts, for what's left over a hole in a wall: hero/smash.js)
+  const addBox = (x0, x1, z0, z1, h = 0.5, y0 = 0) => addStatic(new CANNON.Box(new CANNON.Vec3((x1 - x0) / 2, (h - y0) / 2, (z1 - z0) / 2)), (x0 + x1) / 2, (h + y0) / 2, (z0 + z1) / 2, null, true);
   return {
     world, removeBox, addBox,
     step(dt, even = false) {

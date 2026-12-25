@@ -12,7 +12,9 @@ const CELL = 0.5, TOP = 8.5, LOW = -0.6, _box = new THREE.Box3(), _m = new THREE
 function* boxOf(g) { const p = g.attributes.position, b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { b.expandByPoint(v.fromBufferAttribute(p, i)); if (i % 400 === 399) yield; } g.boundingBox = b; }
 export class Solid {
   // skip(object) -> true for what doesn't count
-  constructor(scene, skip) { this.scene = scene; this.skip = skip; this.done = false; this.job = this.build(); this.t = 0; this.mark = 0; }
+  constructor(scene, skip) { this.scene = scene; this.skip = skip; this.done = false; this.job = this.build(); this.t = 0; this.mark = 0; this.gaps = []; }
+  // (a hole's been knocked through here: hero/smash.js. n: which way the wall faces (0 x, 2 z), d0..d1 from one side of it to the other, has(along, up))
+  gap(x, y, z) { for (const h of this.gaps) { const d = h.n ? z : x; if (d > h.d0 && d < h.d1 && h.has(h.n ? x : z, y)) return true; } return false; }
   // a bit more sorting, for this many milliseconds. True once it's ready
   tick(ms) { if (this.done) return true; const end = performance.now() + ms; do { if (this.job.next().done) { this.done = true; this.job = null; break; } } while (performance.now() < end); return this.done; }
   * build() {
@@ -51,7 +53,7 @@ export class Solid {
         const o = T * 9, ex = (V[o + 3] - V[o]) * U, ey = (V[o + 4] - V[o + 1]) * U, ez = (V[o + 5] - V[o + 2]) * U, fx = (V[o + 6] - V[o]) * U, fy = (V[o + 7] - V[o + 1]) * U, fz = (V[o + 8] - V[o + 2]) * U;
         const px = dy * fz - dz * fy, py = dz * fx - dx * fz, pz = dx * fy - dy * fx, det = ex * px + ey * py + ez * pz; if (det > -1e-10 && det < 1e-10 || side[T] * det < 0) continue;      // (edge on, or the back of a one-sided face)
         const inv = 1 / det, qx = a.x - V[o] * U - cx, qy = a.y - V[o + 1] * U, qz = a.z - V[o + 2] * U - cz, u = (qx * px + qy * py + qz * pz) * inv; if (u < 0 || u > 1) continue;
-        const rx = qy * ez - qz * ey, ry = qz * ex - qx * ez, rz = qx * ey - qy * ex, w = (dx * rx + dy * ry + dz * rz) * inv; if (w < 0 || u + w > 1) continue; const d = (fx * rx + fy * ry + fz * rz) * inv; if (d >= 0 && d <= far) { if (!out) return true; far = out.d = d; hit = true; const g = det < 0 ? -1 : 1; out.nx = (ey * fz - ez * fy) * g; out.ny = (ez * fx - ex * fz) * g; out.nz = (ex * fy - ey * fx) * g; } }
+        const rx = qy * ez - qz * ey, ry = qz * ex - qx * ez, rz = qx * ey - qy * ex, w = (dx * rx + dy * ry + dz * rz) * inv; if (w < 0 || u + w > 1) continue; const d = (fx * rx + fy * ry + fz * rz) * inv; if (d >= 0 && d <= far && !(this.gaps.length && this.gap(a.x + dx * d, a.y + dy * d, a.z + dz * d))) { if (!out) return true; far = out.d = d; hit = true; const g = det < 0 ? -1 : 1; out.nx = (ey * fz - ez * fy) * g; out.ny = (ez * fx - ex * fz) * g; out.nz = (ex * fy - ey * fx) * g; } }
       if (tx < ty && tx < tz) { t = tx; tx += ax; i += si; } else if (ty < tz) { t = ty; ty += ay; j += sj; } else { t = tz; tz += az; k += sk; } }
     return hit;
   }
