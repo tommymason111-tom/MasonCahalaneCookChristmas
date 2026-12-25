@@ -1,2 +1,0 @@
-PANEsb95 72s {"at":[3.43,1.09,-1.63],"n":[-1,0,0],"w":0.4870799851417541,"h":0.3312000274658203}
-PANEsb95 72s PROBLEMS 2 warning sharper: strips could not be checked
