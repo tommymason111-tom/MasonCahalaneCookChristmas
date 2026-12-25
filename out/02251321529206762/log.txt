@@ -1,3 +1,0 @@
-rmw_sandybay 10s SAYS sharper: strips could not be checked
-rmw_sandybay 78s {"m":" solid after 13.2 looked for 11.0,  at {\"x\":-2.8500000000000014,\"y\":0.65,\"z\":2.394859375000002,\"yaw\":3.141592653589793,\"sc\":-6.418587091808769,\"from\":[-2.85,2.25,2]},  solid true, trunk plain 1024, trunk: suits plain 0","k":1,"secs":"51.2"}
-rmw_sandybay 78s PROBLEMS 1 warning sharper: strips could not be checked
