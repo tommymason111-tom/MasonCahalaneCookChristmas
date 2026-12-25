@@ -1,2 +1,0 @@
-mv6s_tewkes_fling 18s {"ms":7.9,"ms2":6.3,"cast":"lisa 7.8,-14.8 | joan 15.9,-14.1 | charli 8.8,-14.3 | karen -6.4,-15.3 | paul -2.7,-5.7 | michael 6.8,-8.7 | sophie -3.3,-5.2 | jimmy -5.4,-15.1","extras":null,"again":5.4}
-mv6s_tewkes_fling 18s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,0 +1,2 @@
+SKYq3 58s in sunny xr true
+SKYq3 60s charging true 0.68 {"ms":6.09,"most":14.6,"n":36} [0,50,0,0,2]
