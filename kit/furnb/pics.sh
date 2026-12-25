@@ -1,6 +1,7 @@
 #!/bin/bash
 # pics.sh OUT names(comma, or all1/all2)  : my shots of the worktree as it is now
 S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; O=$1; P=${PLACE:-tewkes}
+R=${ROOT:-$S/t/furnb}
 SH=$(python3 - "$2" "$P" <<'P'
 import sys, glob
 S='/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/furnb/'; w,p=sys.argv[1:]; k='tk' if p=='tewkes' else 'sb'
@@ -12,4 +13,4 @@ for f in sorted(glob.glob(S+'shots_%s*.txt'%k)):
 print(';'.join(L))
 P
 )
-cd $S/t/furnb && python3 tools/stamp.py >/dev/null; DEV=${DEV:-quest} bash $S/far/far.sh draw $S/t/furnb fb_pics.js $O out=$O place=$P size=${SIZE:-1000x800} "shots=$SH" > $S/furnb/$O.log 2>&1; tail -3 $S/furnb/$O.log
+cd $R && { [ "$ROOT" ] || python3 tools/stamp.py >/dev/null; }; DEV=${DEV:-quest} bash $S/far/far.sh draw $R fb_pics.js $O out=$O place=$P size=${SIZE:-1000x800} "shots=$SH" > $S/furnb/$O.log 2>&1; tail -3 $S/furnb/$O.log
