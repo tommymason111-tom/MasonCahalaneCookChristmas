@@ -2,3 +2,9 @@ V1d 9s SAYS sharper: strips could not be checked
 V1d 24s old in 154 shaders, quality medium, headset true, version 2.125.0
 V1d 24s old opened after 24.0 s
 V1d 44s old FIRST 20 s, turning pictures 851 usual 10.9 one in 20 17.3 one in 100 23.1 worst 58 37 28 over 13.9 19.0% over 25 5 | gaps one in 100 65.8 worst 87
+V1d 64s old GARDEN 20 s, turning pictures 1017 usual 8.9 one in 20 13.1 one in 100 15.9 worst 28 27 19 over 13.9 3.3% over 25 2 | gaps one in 100 48.6 worst 75
+V1d 104s old SUIT AND FIGHT 40 s, turning suit on 9 ms, bad 3 pictures 2119 usual 9.0 one in 20 13.3 one in 100 15.9 worst 28 27 25 over 13.9 3.8% over 25 2 | gaps one in 100 39.8 worst 68
+V1d 120s new in 146 shaders, quality medium, headset true, version 2.127.0
+V1d 120s new opened after 15.6 s
+V1d 140s new FIRST 20 s, turning pictures 957 usual 9.6 one in 20 14.8 one in 100 19.5 worst 30 25 25 over 13.9 7.3% over 25 1 | gaps one in 100 47.9 worst 64
+V1d 160s new GARDEN 20 s, turning pictures 917 usual 9.4 one in 20 16.5 one in 100 20.8 worst 29 27 26 over 13.9 12.0% over 25 3 | gaps one in 100 51.2 worst 73
