@@ -1,1 +1,11 @@
 cb6 39s {"cars":[["captur",-12.1,3.9,0],["ecosport",-3.7,8.56,1.57],["juke",4.7,8.56,1.57],["bmw",10.65,8.56,1.57]]}
+cb6 53s bmw f34 draws 185 triangles 641014
+cb6 55s bmw side draws 161 triangles 534460
+cb6 57s bmw r34 draws 140 triangles 580628
+cb6 59s bmw grille draws 146 triangles 447736
+cb6 63s bmw wheel draws 290 triangles 835082
+cb6 65s bmw seat draws 172 triangles 656785
+cb6 67s bmw lamp draws 167 triangles 537134
+cb6 69s bmw tail draws 129 triangles 461060
+cb6 71s bmw back draws 139 triangles 411389
+cb6 71s PROBLEMS 1 warning sharper: strips could not be checked

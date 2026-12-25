@@ -18,3 +18,6 @@ ny_a3 89s time ["night",0.55,1,1]
 ny_a3 99s h tw_step night draws 220 triangles 688214 mid 220,688222 {"walls":534,"near":48,"from":81,"asked":117,"hid":15,"ready":true}
 ny_a3 99s v tw_step night draws 121 triangles 297980 
 ny_a3 99s time ["night",0.55,1,1]
+ny_a3 125s h tw_moon night draws 386 triangles 1358584 mid 386,1358588 {"walls":534,"near":48,"from":81,"asked":274,"hid":88,"ready":true}
+ny_a3 125s v tw_moon night draws 337 triangles 1078297 
+ny_a3 125s time ["sunset",0.325,0.12,0.1]
