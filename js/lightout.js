@@ -25,8 +25,8 @@ export const OUT_AIR = `    if ( xmE.w > 0.0 && ( xmOut || ! xmFlat ) ) { o = xm
 #if NUM_HEMI_LIGHTS == 2
         o *= 1.0 - smoothstep( 0.42, 0.5, max( abs( e.x - 0.5 ), abs( e.y - 0.5 ) ) );
 #endif
-       
-        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / ( w.x + w.y + w.z ) );
+        if ( xmOut ) w = step( 0.5, xmF * xmF );      // (a wall or the ground faces one way: one look at the air, not three. Its bumps are in its picture's own light, below)
+        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / max( w.x + w.y + w.z, 0.01 ) );
         xmTint = mix( vec3( 1.0 ), xmU[ 8 ].xyz, o ); material.diffuseColor = mix( vec3( dot( material.diffuseColor, vec3( 0.27, 0.60, 0.13 ) ) ), material.diffuseColor, 1.0 - 0.24 * o ); } }`;
 export const OUT_FLAT = `    if ( xmOut ) { bool ground = vXmLm.x < - 1.5; vec2 u = abs( vXmLm ), g = clamp( xmW.xz, xmU[ 6 ].xy, xmU[ 6 ].zw ); if ( ground ) u = all( lessThan( abs( g - xmU[ 4 ].xy ), xmU[ 4 ].zw ) ) ? xmU[ 3 ].xy + g * xmU[ 3 ].zw : xmU[ 5 ].xy + g * xmU[ 5 ].zw;
       vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * xmU[ 9 ].xyz * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, xmU[ 7 ].xyz * vec3( 0.646, 1.13, 0.646 ) ), 0.35, 1.9 ) );
@@ -73,7 +73,7 @@ function tell(p, gl) { let u = p.xmOutAt; if (!u) { u = p.xmOutAt = { U: gl.getU
 // before anything's drawn: two empty pictures in their places
 export function install(S) { Z.S = S; S.more = tell; const one = new Uint8Array(4); Z.none = [raw(S.gl.TEXTURE_2D, PIC, g => g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one)), raw(S.gl.TEXTURE_3D, VOL, g => g.texImage3D(g.TEXTURE_3D, 0, g.RGBA8, 1, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one))]; Z.pic = Z.none[0]; Z.vol = Z.none[1]; }
 // (in real light their old colours are too strong, and black paint's never quite black: how much of each is left)
-const COLOURS = { astro: [1.24, 0.75, 1.0], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95], cdeck: [2.5, 2.35, 2.1], turf: [1.0, 0.98, 0.78] };
+const COLOURS = { astro: [1.24, 0.75, 1.0], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95], cdeck: [2.5, 2.35, 2.1], turf: [0.78, 1.04, 0.58], lawn: [0.86, 1.05, 0.66] };
 // put on the chip, every wall and bit of ground told where it is on the pictures, then faded up
 export async function use(S, scene, { step = null, fade = 0 } = {}) { const f = Z.F; if (!f || f.used) return false; let d; try { d = await f.in; } catch (e) { return false; } if (Z.F !== f || f.used) return false; f.used = true; const { j } = d, T0 = performance.now(), n = j.near, r = j.far, a = j.air.box, still = () => Z.F === f;
   const on = await dress(scene, step, j); if (!still()) return false;
