@@ -1,0 +1,4 @@
+iw_pc 49s ok Wilf (0 to the side): past after 30.5 s, stood 22 s, closest 0.90 m; -4.4 w, -4.2h i, -4.2h i, -4.2h i, -2.9 w, -2.3h i, -2.3h i, -2.3h i, -2.3 w, -2.2h i, -2.2h i, -2.1 w, 0.1 w, 0.1 w, 0.8 w, 2.7 w; 0.0 Merry Christmas, Tommy. You haven't seen a cat, ha | 8.5 He sits outside your nan's when she's got the ham  | 16.0 He'll be in the airing cupboard. He's always in th
+iw_pc 49s ok Barry (0.3 to the side): past after 23.5 s, stood 16.5 s, closest 0.90 m; -4.2 w, -1.9 w, -1.9h i, -1.9h i, -1.8h i, -1.8h i, -1.8h i, -1.8h i, -1.5 w, 0.3 i, 0.3 i, 1.4 w; 2.0 Merry Christmas, Tommy! Nine thousand and four. Ni | 8.5 Joan gave me a mince pie at the gate. That's two l
+iw_pc 49s ok Pam CAR in it -0.06 (-0.3 to the side): past after 23 s, stood 17.5 s, closest 9.00 m; -4.5 w, -2.6 w, -1.5 w, -1.3 w, -1.3 w, -1.3 w, -1.3 w, -1.3 w, -1.4 w, -1.3 w, -1.3 w, -1.3 w; 
+iw_pc 49s no errors
