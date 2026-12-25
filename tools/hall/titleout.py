@@ -12,7 +12,7 @@ def lights(sh, w, h):
     for i in range(3): lot(T[i::3][:13], R, '#ffb65c')
     for i in range(2): lot(E[i::2][:16], R * 0.8, '#ffc988')
     lot(C, R * 2.1, '#ffb050'); return out
-for sh in ('tall', 'wide'):
+for sh in ('tall', 'wide') if 'pictures' not in os.environ.get('KEEP', '') else ():
     p = Image.open(f'{A}/{sh}.png').convert('RGB'); w, h = p.size; p.save(f'{O}/{sh}.avif', quality=Q, speed=3, subsampling='4:4:4'); p.save(f'{O}/{sh}.webp', quality=min(90, Q), method=6); s = p.resize((20, round(20 * h / w)) if sh == 'tall' else (36, round(36 * h / w)), Image.BOX); b = io.BytesIO(); s.save(b, 'WEBP', quality=50, method=6); d = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode(); print(sh, w, h, 'avif', size(sh + '.avif'), 'KB, webp', size(sh + '.webp'), 'KB, stand-in', len(d), 'letters'); K = lights(sh, w, h); rule = f"#scene .pic {{ --ar: {w / h:.5f}; background-image: url({d}); }}\n" + '\n'.join(f'#scene .l{i} {{ {k} }}' for i, k in enumerate(K)); css.append(rule if sh == 'tall' else '@media (min-aspect-ratio: 1/1) {\n' + rule + '\n}')
 def png(n): return Image.open(f'{B}/{n}.png').convert('RGBA')
 def save(im, n, q=84): im.save(f'{O}/{n}.webp', quality=q, method=6, alpha_quality=92, exact=False); print(n, im.size, size(n + '.webp'), 'KB')
@@ -22,14 +22,14 @@ save(png('cog').resize((180, 180), Image.LANCZOS), 'cog'); save(png('gift').resi
 off = png('lights'); n0 = np.asarray(off.convert('RGB'), 'f4'); save(off.resize((360, 192), Image.LANCZOS), 'lights', 78)
 for k in 'ab':
     im = png('lights_' + k); n = np.asarray(im, 'f4'); al = n[..., 3:] / 255; d = np.clip(n[..., :3] - n0 - 18, 0, 255) * al; t = np.concatenate([d, d, d], 1); g = np.stack([np.asarray(Image.fromarray(t[..., c].clip(0, 255).astype('u1')).filter(ImageFilter.GaussianBlur(15)), 'f4') for c in range(3)], -1)[:, d.shape[1]:2 * d.shape[1]] * 2.0; ga = np.clip(g.max(-1, keepdims=True) / 255, 0, 0.8); gc = np.clip(g / np.maximum(ga, 1e-3), 0, 255); oa = al + ga * (1 - al); rgb = (np.minimum(n[..., :3] + g * 0.55, 255) * al + gc * ga * (1 - al)) / np.maximum(oa, 1e-3); im = Image.fromarray(np.concatenate([rgb, oa * 255], -1).clip(0, 255).astype('u1'), 'RGBA'); save(im.resize((360, 192), Image.LANCZOS), 'lights_' + k, 78)
-# the snow that falls in front: three tiles of flakes, 360 x 720, no two alike and never in rows (the edges join up)
-for n, k, lo, hi, soft, al, seed in (('far', 46, 0.7, 1.5, 0.45, 0.85, 3), ('mid', 17, 1.3, 2.5, 0.55, 0.85, 7), ('near', 6, 2.8, 5.2, 1.3, 0.62, 12)):
-    r = np.random.default_rng(seed); W, H = 720, 1440; a = np.zeros((H, W), 'f4'); Y, X = np.mgrid[0:H, 0:W]; pts = []
+# the snow that falls in front: three tiles of flakes, 720 high and each a different width so a wide screen never shows them side by side, no two alike and never in rows (the edges join up)
+for n, wd, k, lo, hi, soft, al, seed in (('far', 520, 66, 0.7, 1.5, 0.45, 0.85, 3), ('mid', 740, 35, 1.3, 2.5, 0.55, 0.85, 7), ('near', 1060, 17, 2.8, 5.2, 1.3, 0.62, 12)):
+    r = np.random.default_rng(seed); W, H = wd * 2, 1440; a = np.zeros((H, W), 'f4'); Y, X = np.mgrid[0:H, 0:W]; pts = []
     while len(pts) < k:      # (kept apart from one another)
         q = r.random(2) * (W, H); d = min([9e9] + [math.hypot(min(abs(q[0] - p[0]), W - abs(q[0] - p[0])), min(abs(q[1] - p[1]), H - abs(q[1] - p[1]))) for p in pts])
         if d > 0.55 * math.sqrt(W * H / k): pts.append(q)
     for q in pts:
         R = 2 * r.uniform(lo, hi); dx = np.abs(X - q[0]); dx = np.minimum(dx, W - dx); dy = np.abs(Y - q[1]); dy = np.minimum(dy, H - dy); an = np.arctan2(dy, dx); d = np.hypot(dx, dy) / (R * (1 + 0.12 * np.sin(an * 3 + r.random() * 6))); a = np.maximum(a, al * r.uniform(0.6, 1.0) * np.clip((1 + soft * 0.5 - d) / (soft + 0.25), 0, 1) ** 1.4)
-    im = Image.fromarray(np.concatenate([np.full((H, W, 3), 255, 'u1'), (a * 255).astype('u1')[..., None]], -1), 'RGBA'); save(im if n == 'far' else im.resize((360, 720), Image.LANCZOS), 'flakes_' + n, 60)
+    im = Image.fromarray(np.concatenate([np.full((H, W, 3), 255, 'u1'), (a * 255).astype('u1')[..., None]], -1), 'RGBA'); save(im if n == 'far' else im.resize((wd, 720), Image.LANCZOS), 'flakes_' + n, 60)
 f = ROOT + '/index.html'; t = open(f).read(); a, b = '/* (made by tools/hall/titleout.py: */', '/* :made by tools/hall/titleout.py) */'
-if a in t: t = t[:t.index(a) + len(a)] + '\n' + '\n'.join(css) + '\n    ' + t[t.index(b):]; open(f, 'w').write(t); print('written into index.html', sum(map(len, css)), 'letters')
+if a in t and css: t = t[:t.index(a) + len(a)] + '\n' + '\n'.join(css) + '\n    ' + t[t.index(b):]; open(f, 'w').write(t); print('written into index.html', sum(map(len, css)), 'letters')
