@@ -1,0 +1,22 @@
+gpc 11s SAYS sharper: strips could not be checked
+gpc 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":8292}
+gpc 31s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+gpc 46s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.6,0.9,8.6","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5","norman stood 4.1,1,11.8"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41}
+ok  400 shots from inside stay inside out 0 by the door or far 0
+ok  pistol knocks them over marge cross on them true true down 1 up to 0.96
+ok  ak knocks them over marge cross on them true true down 1 up to 0.96
+ok  shotgun knocks them over olive cross on them true true down 1 up to 0.97
+ok  minigun knocks them over olive cross on them true true down 1 up to 0.96
+ok  raygun knocks them over marge cross on them true true down 2 up to 2.15
+ok  rpg knocks them over marge cross on them true true down 2 up to 2.33
+ok  everybody up again 4.0 s ["olive idle 9.1,0.8,12.6","marge idle 9.3,0.9,12.2","clive idle 4,0.9,8.6","cyril idle 6.5,0.9,-6","queenie idle 5,0.8,-6.4","norman idle 5.3,1,8.8"]
+said ["marge: My glasses are for seeing. The chain's for style.","olive: Is that my cue?","olive: Leave Marge alone, you great wardrobe!","marge: up","olive: Leave Marge alone, you great wardrobe!","marge: up","clive: Norman! Was that your knee?","marge: Put Olive DOWN! In the correct PLACE!","olive: up","marge: I've cancelled your jumper.","clive: Norman! Was that your knee?","marge: Put Olive DOWN! In the correct PLACE!","olive: up","marge: Your nan's a demon at bingo. She doesn't need glasses, she can smell a full house.","olive: And jazz haaaaands!","marge: Two little duuuucks!","clive: Norman! Was that your knee?","cyril: Not me. I've only had the one.","queenie: That's not the coffee machine again?","norman: Thunder. I should've said.","marge: Who ordered the FIREWORKS?","olive: up","clive: Norman! Was that your knee?","cyril: Not me. I've only had the one.","queenie: That's not the coffee machine again?","norman: Thunder. I should've said.","olive: And jazz haaaaands!","marge: Two little duuuucks!","norman: I say, that's a bit much. Are you alright, Marge?","marge: I'm watching you over the TOP of my glasses, Tommy. That's the serious way.","marge: Tommy! Was that the pudding?","olive: up"]
+counted for the police 0 ,, ,,
+ok  nobody in the family can be hit 8 looked at
+ok  a bang at Nan's does nothing to them ["idle","idle","idle","idle","idle","idle","idle","walk"]
+10 ok, 0 not []
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+gpc 46s errors 0
+gpc 46s PROBLEMS 1 warning sharper: strips could not be checked
