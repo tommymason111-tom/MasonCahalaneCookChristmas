@@ -37,7 +37,7 @@ export default class SunHero {
   release(h, k) { this.X.release(h, k); if (k === 'trigger') this.let(h); }
   button(id, down) {
     if (id === 'fly') { if (down && this.flat) { this.H.say('dim'); return false; } return this.F.button(down); } if (id === 'charge' || id === 'beam') { this.btn[id] = down; return true; }
-    if (id === 'throw') { if (!down) return true; if (this.flat || !this.pay(COST.ball)) { this.H.say('dim'); return false; } const h = this.H.hands[1]; this.S.arms.jab(); this.lob(_a.copy(h.palm), _v.copy(this.H.look).multiplyScalar(17).add(_b.set(0, 1.4, 0)), 1); return true; } if (this.flat) { if (down) this.H.say('dim'); return false; } return this.X.button(id, down); }
+    if (id === 'throw') { if (!down) return true; if (this.flat || !this.pay(COST.ball)) { this.H.say('dim'); return false; } const h = this.H.hands[1]; this.S.arms.jab(1); this.lob(_a.copy(h.palm), _v.copy(this.H.look).multiplyScalar(17).add(_b.set(0, 1.4, 0)), 1); return true; } if (this.flat) { if (down) this.H.say('dim'); return false; } return this.X.button(id, down); }
   pay(n) { if (this.E < n * 0.5) return false; this.add(-n); return true; }
   add(n) { this.E = clamp(this.E + n, 0, FULL); }
 

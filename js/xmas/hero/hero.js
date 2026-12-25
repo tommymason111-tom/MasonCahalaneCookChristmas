@@ -39,6 +39,7 @@
 //               The house being shut calls dispose(): put every wall back
 //   SUITS       suit.js is yours: `export default class Suit { constructor(H), async load(id), on(id), off(), update(dt), glow(k), pose(name) }`, H.suit while one's on, and beside it: badge(id) a canvas, 256 square; pic(id, move) a canvas, 128 square;
 //               async trunk(H) { obj, open(k) 0 to 1 the lid and the rail, suits: [a mesh or group for each, in ORDER] }. trunk.js puts it in the house and works it
+//   H.flow      flow.js: how his body leans, banks, trails and gives with what he's doing (sprung). Read by the mirrors' body and a screen's arms; it moves nothing itself
 //   LINES       say.js is yours: `export default class Say { constructor(H), async load(), on(id), off(id), update(dt), say(moment, o), dispose() }`: H.say(moment, o) comes to you, from everybody. Moments so far: on, off, up, fast, land, leap, wall, roof, edge
 //               and each move's own id as it's done; o { who, pos } if there's somebody it's about
 //   H.raid      raid.js: the bad robots that come for him. H.raid.now is what his powers do to them (raid_powers.js) while there are any about, null when there aren't: a line apiece in your own file. H.raid.spent: his suit's run down, nothing works
@@ -68,7 +69,7 @@ class Hand {
 
 export class Hero {
   constructor(g, o) {
-    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.busy = null; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = null; this.lits = new Map(); this.waits = new Map(); this.tones = new WeakMap(); this.stick = { x: 0, z: 0 }; this.noises = null; this.card = new Card(this); this.screen = new Screen(this); this.trunk = new Trunk(this); this.raid = new Raid(this); this.round = new Round(this);
+    this.g = g; this.o = o; this.on = null; this.who = null; this.info = null; this.busy = null; this.dead = false; this.t = 0; this.eye = V(); this.look = V().set(0, 0, -1); this.hands = [new Hand(0), new Hand(1)]; this.body = new Body(this); this.fx = this.smash = this.suit = this.lines = this.flow = null; this.lits = new Map(); this.waits = new Map(); this.tones = new WeakMap(); this.stick = { x: 0, z: 0 }; this.noises = null; this.card = new Card(this); this.screen = new Screen(this); this.trunk = new Trunk(this); this.raid = new Raid(this); this.round = new Round(this);
     // (the dream's asked first, then us, then the little surprises: player.js wire.down)
     const P = g.player, was = P.claim, H = this; this.claim = P.claim = (h, k) => !!(was && was(h, k)) || (!H.dead && H.pressed(h, k)); this.wasClaim = was; }
   get xr() { return this.o.renderer.xr.isPresenting; }
@@ -85,7 +86,7 @@ export class Hero {
   // ---------------------------------------------------------------- into a suit, and out of it
   // what all four of them need, once
   base() { return this.based || (this.based = (async () => {
-    const [fx, no, sm, su, sa] = await Promise.all([import('./fx.js'), import('./noise.js'), import('./smash.js'), import('./suit.js'), import('./say.js')]); if (this.dead) return; if (!this.suit) this.suit = new su.default(this);
+    const [fx, no, sm, su, sa, fl] = await Promise.all([import('./fx.js'), import('./noise.js'), import('./smash.js'), import('./suit.js'), import('./say.js'), import('./flow.js')]); if (this.dead) return; if (!this.flow) this.flow = new fl.Flow(this); if (!this.suit) this.suit = new su.default(this);
     if (!this.smash) { this.smash = new sm.default(this); this.smash.load().catch(e => console.warn('hero smash', e)); }      // (every wall in the place gone through, a sliver a picture: he needn't wait for it, a punch does)
     if (!this.lines) { const l = new sa.default(this); await l.load(); this.lines = l; } if (this.dead || this.fx) return; const f = new fx.Fx(this); await f.load(); if (this.dead) { f.dispose(); return; } this.fx = f; this.noises = no; })().catch(e => { this.based = null; throw e; })); }
   // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
@@ -103,7 +104,7 @@ export class Hero {
       const [m] = await Promise.all([FILES[id](), this.base()]); const gone = () => this.dead || this.busy !== mine; if (gone()) return false;
       lap('effects'); const h = new m.default(this); await Promise.all([this.sorted(gone).then(() => lap('solid')), this.suit.load(id).then(() => lap('suit')), h.load().then(() => lap('moves')), this.card.pics.ahead(id, m.default.info.moves).then(() => lap('pictures'))]); if (gone()) return false;      // (all at once: each has its turn a picture at a time)
       if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; this.body.off(); return false; }
-      this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); h.on(); this.lines.on(id); this.flash(id); this.say('on'); this.busy = null; this.raid.start(); this.card.turned(); this.screen.turned(); return true;
+      this.flow.clear(); this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); h.on(); this.lines.on(id); this.flash(id); this.say('on'); this.busy = null; this.raid.start(); this.card.turned(); this.screen.turned(); return true;
     } catch (e) { console.warn('hero ' + id, e); return false; } finally { if (this.busy === mine) this.busy = null; } }
   // (quick: into another one, not back to his jumper)
   off(quick = false) {
@@ -118,7 +119,7 @@ export class Hero {
     for (let i = 0; i < 10; i++) { const q = i * 0.628; F.gust(_b.set(p.x + Math.cos(q) * 0.5, f + 0.5, p.z + Math.sin(q) * 0.5), _c.set(Math.cos(q), 0.45, Math.sin(q)).multiplyScalar(0.5 * k), 3, i & 1 ? a : b); } this.noise('change', null, 0.8 * k); }
 
   // ---------------------------------------------------------------- each picture. move: before the player's own (player.js), so your hands and what's in them are where you've got to; update: after it
-  move(dt) { if (this.on) this.body.move(dt); }
+  move(dt) { if (!this.on) return; this.body.move(dt); this.flow.update(dt); }
   update(dt) {
     this.t += dt; if (!this.warmed && this.t > 1.5 && this.still && this.g.modeId === 'roam' && !this.calm) { this.warmed = 'going'; this.warm(); } if (this.on && (this.calm || this.g.modeId !== 'roam')) { const D = this.o.driving, w = this.g.player.scale < 0.5 ? "You're too small for the suit: it's off" : D && D.driving ? "You can't drive in the suit: it's off" : "The suit's off for now"; this.off(); if (this.o.hud && this.o.hud.toast) this.o.hud.toast(w, 3); } this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); this.guard(this.round, 'update', dt); this.guard(this.raid, 'update', dt); if (!this.on) return;
     this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); this.reach(dt); this.guard(this.who, 'update', dt); this.guard(this.round, 'still'); this.guard(this.smash, 'update', dt); this.guard(this.suit, 'update', dt); this.guard(this, 'shade', dt); this.guard(this.lines, 'update', dt); this.fx.update(dt); }
