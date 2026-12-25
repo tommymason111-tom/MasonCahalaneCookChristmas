@@ -1,0 +1,10 @@
+H3_sb 9s console sharper: strips could not be checked
+H3_sb 13s ["the front door","high",1.71,"hand off it",0,"lit","door","opened"]
+H3_sb 13s ["the vanity cupboard","middle",1.25,"hand off it",0.15,"lit","door","opened"]
+H3_sb 13s ["the vanity cupboard","middle",1.25,"hand off it",0.15,"lit","door","opened"]
+H3_sb 13s ["the oven","high",1.83,"hand off it",0,"lit","door","opened"]
+H3_sb 13s ["stand",0.8500000000000001,[0,1]]
+H3_sb 13s ["takes instead","loose","a present","loose near it",[["a present",0.38],["a present",0.23]]]
+H3_sb 13s ["right on it",null,null]
+H3_sb 13s ["the tree's switch","hand off it",0.03,"pressed",1]
+H3_sb 13s PROBLEMS 1 warning sharper: strips could not be checked
