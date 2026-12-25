@@ -1,0 +1,13 @@
+cugameB 182s 
+clive true norman false
+the card: Who are you playing? ; the cue stood up 0.99
+playing You v Clive state told
+my go: You break. Hit it hard! ; on the wrist and on the board
+foul: Foul!   {25 ms}
+two false on false in hand true mine true near 2 hands off false carrying true   {18 ms}
+the white, pointed at with the cue hand (two false on false ): from 0.00,-0.58 to 0.20 -0.70
+9 goes of mine, 7 of theirs; state told   {25 ms}
+  WRONG left it: cue back    {32 ms}
+hands as they were: 1.000 0.000 | 0.506 0.038
+28 of 29 right; average picture 5.7
+cugameB 182s PROBLEMS 1 warning sharper: strips could not be checked
