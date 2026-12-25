@@ -71,7 +71,7 @@ def odoor(h, name):
     frame('glass', ww, wh, 0.008, W, h - 0.003, 0.0025, 0.0065, G, (0, -0.0060, zc), cz=wz - zc, bevel=0.0009)
     if name: onto(text('name', 'NANSWORTH', 0.0125, 0.0004, mat('oname', '#d6d9dc', 0.7), (0, -0.0094, 0.030)))
     frame('body', ww - 0.010, wh - 0.010, 0.008, W - 0.010, h - 0.014, 0.004, 0.0060, IN, (0, -0.0002, zc), cz=wz - zc, bevel=0.0008); LN = PLAST('oliner', '#24262a', 0.62)
-    slab('pane', rrect(ww + 0.001, wh + 0.001, 0.008, 3), 0.0004, mat('ovglass', glass=('#120c08', 0.44)), (0, -0.0066, wz)); same(bpy.data.objects['pane'])
+    slab('pane', rrect(ww + 0.001, wh + 0.001, 0.008, 3), 0.0004, mat('ovglass', glass=('#1a0f08', 0.24)), (0, -0.0066, wz)); same(bpy.data.objects['pane'])
     hz = h - 0.045; B_ = slab('bar', rrect(0.460, 0.026, 0.0060, 4), 0.0110, ST, (0, -0.0480, hz), bevel=0.0035, seg=4)
     for s in (-1, 1): box(f'post{s}', (0.020, 0.036, 0.018), ST, (s * 0.200, -0.0270, hz), r=0.003, lo=1)
     for s in (-1, 1): slab(f'arm{s}', [(0.004, 0.092), (0.008, 0.101), (0.018, 0.099), (0.036, 0.046), (0.054, -0.024), (0.054, -0.034), (0.044, -0.036), (0.038, -0.028), (0.022, 0.038), (0.004, 0.072)], 0.0030, ST, (s * 0.2620, 0, 0), (0, 0, 90), bevel=0.0006, lo=0); onto(cyl(f'pin{s}', 0.0045, 0.0045, 0.0046, ST, (s * 0.2620 - 0.0023, 0.0130, 0.088), (0, 90, 0), seg=24, bevel=0.0008))
@@ -222,5 +222,38 @@ def sc_tv():      # (its two leads bend instead of going round in corners)
     was = more_sc.tube; more_sc.tube = lambda name, P, r, m, *a, **k: was(name, P, r, m, 12, 5, 16, 4) if name in ('c1', 'c2') else was(name, P, r, m, *a, **k)
     try: WAS['sc-tv']['fn']()
     finally: more_sc.tube = was
+
+
+# ------------------------------------------------------------------ THE DRINKS FRIDGE in the shed: a small black one on its step, wire shelves at 0.13, 0.30 and 0.50. x 0 its middle, y 0 its front (the box; its door hangs in front), z 0 its foot
+@thing('sb-shedfridge', set='fitsb', tex=352, tris=1300, origin=(0, 0, 0), cage=0.006, ao=0.5, view=(20, 14))
+def shedfridge():
+    W, D, H = 0.520, 0.550, 0.840; BK = mat('blackcase', texel=0.75, make=lambda n: dict(col=n.mix('#151617', '#202124', n.noise(0.003, 2)), gloss=n.math('SUBTRACT', 0.50, smears(n, 0.15, 0.05)), bump=n.bump(n.noise(0.0016, 2), 0.00008))); LN = PLAST('sliner', '#e8eef2', 0.6); DK = mat('ddk', '#050506', 0.1); SV = STEEL('dsil', '#c4c9cd', 0, 0.75, 1.1); GY = PLAST('dgrey', '#9aa4aa', 0.4); WR = mat('wire', '#9ea5aa', 0.62)
+    t = 0.030; yb = D / 2
+    for s in (-1, 1): box(f'side{s}', (t, D, H), BK, (s * (W / 2 - t / 2), yb, H / 2), r=0.004, lo=1)
+    box('topb', (W - 0.004, D, 0.036), BK, (0, yb, H - 0.018), r=0.004, lo=1); box('back', (W - 0.01, 0.024, H - 0.01), BK, (0, D - 0.012, H / 2), r=0); box('base', (W - 0.004, D, 0.066), BK, (0, yb, 0.034), r=0.004, lo=1)
+    for i in range(20): onto(box(f'kr{i}', (0.0100, 0.005, 0.030), DK, (-0.190 + i * 0.020, 0.0008, 0.034), r=0.002))
+    X, Y0, Y1, Z0, Z1, R = W / 2 - t - 0.0015, 0.012, D - 0.028, 0.0700, H - 0.0390, 0.020
+    prof = [(-X, Y0)] + [(-X + R - R * math.cos(a), Y1 - R + R * math.sin(a)) for a in np.linspace(0, math.pi / 2, 6)] + [(X - R + R * math.sin(a), Y1 - R + R * math.cos(a)) for a in np.linspace(0, math.pi / 2, 6)] + [(X, Y0)]; lo = [prof[0]] + [prof[i] for i in (1, 3, 6, 7, 9, 12)] + [prof[-1]]
+    def wrap_(nm, L): V = [(x, y, z) for z in (Z0, Z1) for x, y in L]; n = len(L); return mesh(nm, V, [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], LN, 50)
+    o = wrap_('dl', prof); LOW[o.name] = wrap_('dll', lo); box('dfl', (X * 2, Y1 - Y0, 0.004), LN, (0, (Y0 + Y1) / 2, Z0), r=0); box('dcl', (X * 2, Y1 - Y0, 0.004), LN, (0, (Y0 + Y1) / 2, Z1), r=0)
+    frame('dlip', X * 2 - 0.004, Z1 - Z0 - 0.004, 0.010, X * 2 + 0.014, Z1 - Z0 + 0.014, 0.004, 0.010, LN, (0, 0.008, (Z0 + Z1) / 2), bevel=0.0022)
+    box('step', (X * 2 - 0.004, 0.150, 0.052), PLAST('dstep', '#2a2c2e', 0.35), (0, Y1 - 0.078, Z0 + 0.026), r=0.006, lo=1)      # (over the compressor, at the back)
+    onto(slab('dplate', rrect(0.34, 0.24, 0.02, 5), 0.006, LN, (0, Y1 - 0.002, 0.640), bevel=0.0025)); [onto(box(f'drib{i}', (0.300, 0.004, 0.004), LN, (0, Y1 - 0.006, 0.560 + i * 0.032), r=0.0018)) for i in range(6)]
+    for z in (0.13, 0.30, 0.50):      # wire shelves on a moulded ledge each side
+        for s in (-1, 1): box(f'dld{s}{z}', (0.012, 0.455, 0.010), LN, (s * (X - 0.004), 0.275, z - 0.0090), r=0.0035, lo=0)
+        for y, r in ((0.052, 0.0032), (0.270, 0.0024), (0.496, 0.0032)): o = cyl(f'wx{z}{y}', r, r, X * 2 - 0.012, WR, (-(X - 0.006), y, z - 0.0030), (0, 90, 0), seg=16, lo=4, bevel=0)
+        for i in range(9): cyl(f'wy{z}{i}', 0.0019, 0.0019, 0.446, WR, (-0.196 + i * 0.049, 0.496, z), (90, 0, 0), seg=12, lo=3, bevel=0)
+    for z in (0.215, 0.400, 0.590): [onto(box(f'dle{s}{z}', (0.009, 0.45, 0.008), LN, (s * X, 0.275, z - 0.009), r=0.0035)) for s in (-1, 1)]
+    box('dlamp', (0.200, 0.060, 0.012), mat('dlens', '#fbfdff', 0.8), (0, 0.390, Z1 - 0.007), r=0.005, lo=1); lathe('ddial', [(0.016, 0), (0.016, 0.006), (0.0135, 0.009), (0, 0.0092)], GY, 40, 12); place(bpy.data.objects['ddial'], rot=(180, 0, 0)); place(bpy.data.objects['ddial'], (0.150, 0.160, Z1))
+    for z in (0.012, H - 0.0045): box(f'dhin{z}', (0.050, 0.046, 0.0065), mat('dhinge', '#4a4d50', 0.5), (0.225, -0.012, z), r=0.0015, lo=0)
+# its door, hung on its right as you look at it: x 0 its middle, y 0 the middle of the leaf, z 0 its foot
+@thing('sb-shedfridge-door', set='fitsb', tex=256, tris=620, origin=(0, 0, 0), cage=0.006, ao=0.6, view=(-24, 12))
+def shedfridge_door():
+    W, H, T = 0.520, 0.800, 0.030; zc = H / 2; ww, wh = 0.430, 0.700; BK = PLAST('dframe', '#1a1b1d', 0.55, 1.0); SV = STEEL('dbar', '#c4c9cd', 2, 0.72, 1.0); GK = PLAST('dgasket', '#6a7074', 0.25)
+    frame('fr', ww, wh, 0.012, W, H, 0.006, T, BK, (0, 0, zc), bevel=0.003); ring('bead', ww + 0.001, wh + 0.001, 0.0125, -0.0080, 0.0030, mat('dseal', '#08080a', 0.3), cz=zc, lo=4, n=4); ring('bead2', ww + 0.001, wh + 0.001, 0.0125, 0.0095, 0.0030, mat('dseal'), cz=zc, lo=4, n=4)
+    slab('dpane', rrect(ww + 0.004, wh + 0.004, 0.012, 3), 0.0004, mat('dglass', glass=('#dcebee', 0.10)), (0, -0.0055, zc)); same(bpy.data.objects['dpane'])
+    ring('dgk', W - 0.036, H - 0.036, 0.014, T / 2 + 0.0035, 0.0070, GK, cz=zc, lo=4, n=4)
+    hx = -(W / 2 - 0.040); box('hbar', (0.020, 0.012, 0.500), SV, (hx, -0.0440, zc), r=0.0050, lo=1)
+    for s in (-1, 1): box(f'hf{s}', (0.014, 0.026, 0.018), SV, (hx, -0.0275, zc + s * 0.215), r=0.003, lo=0)
 
 if __name__ == '__main__': make()
