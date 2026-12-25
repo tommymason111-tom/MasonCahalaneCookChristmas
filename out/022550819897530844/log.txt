@@ -1,1 +1,5 @@
 csa1 9s 1 none  SAYS sharper: strips could not be checked
+csa1 24s 1 none  the door ready 20.97 s, asked for by then: mighty.shelf 20.9 sky.shelf 20.9 mighty.geo 20.9 mighty.tex 20.9
+csa1 24s 1 none  in hero true warmed undefined t 1.0 xr true in false
+csa1 26s 1 none  COLD mighty  seen 26 on 26 hands 26 power 26 ms, first picture 25.7 (made 3.5), next 15 12 13 11 13, 66 pictures, over 13.9: 16 (usual 12.2, after 11.5), slowest 27.5@996(game 15.4 draw 12.1 tx 19) 25.7@26(made 3.5 game 11.7 draw 10.5 tx 19 geo 6) 19.6@1049(game 6.7 draw 12.9 tx 19) | suit 2, moves 3 | bad 0 wait warmed undefined kits mighty 1231
+csa1 28s 1 none  cold off off     seen 18 on 18 hands 18 power 18 ms, first picture 17.4 (made 3.6), next 12 11 13 11 13, 74 pictures, over 13.9: 2 (usual 10.8, after 10.7), slowest 17.4@18(made 3.6 game 5.0 draw 8.8 tx 20) 15.0@563(game 4.9 draw 10.1 tx 19) 13.2@241(game 5.5 draw 7.7 tx 20) | suit 2, moves 3 | bad 0 off warmed undefined kits mighty 1231
