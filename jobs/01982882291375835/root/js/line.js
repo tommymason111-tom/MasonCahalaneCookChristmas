@@ -16,6 +16,11 @@ const RANKS = [      // (the first that fits. Up to 7 is needed at the door)
   [/\/(rest\.sqs|builds\.|clubin)/, 6], [/\/ready\/house/, 0.5], [/\/ready\/photos/, 2.4], [/\/things\/[^?]*\.lo\./, 2.5], [/\/(surfaces|things)\//, 1], [/\/park\/(near|park\.lo|homes|shade|far|wear|clouds)/, 2], [/joan/, 3], [/\/park\/trees/, 2.9], [/\/teddy\//, 4], [/\/park\//, 4.5], [/\/ready\/map-|\/parked\//, 5.9]];      // (the things' shapes first, then the park, then the things' pictures: that's the order the house wants them in, things.js. And the park's trees before anybody: they used to come up in the windows five seconds after you were in)
 // (somebody's model, pictures and ready-made skin one after another, so they can be on their way in while the next one's are coming down: the skins used to come after
 //  everybody's models, and on a slow line they all stood waiting till the end. The first two ahead of Teddy and the odds and ends, the rest after)
+// (UNTIL YOU'RE IN, NOTHING THAT CAN WAIT COMES DOWN AT ALL. They used to start in any quiet moment while you were choosing: on a first visit, or the first after an
+//  update, two of them at 26 MB each were still coming when the last card was pressed, and the house stood in the hallway waiting behind 90 MB nobody needs to walk in.
+//  What's kept on the device already doesn't touch the wifi, so that's still read in those moments, and it's sharp as you walk in)
+let inside = false; const KEPT = (async () => { try { return new Set((await (await caches.open('xm-assets-1')).keys()).map(r => r.url)); } catch (e) { return new Set(); } })();
+const kept = async (u) => { try { const a = new URL(u, location.href), h = a.searchParams.get('v'); if (!h) return false; return (await KEPT).has(new URL(a.pathname + '?h=' + h, a).href); } catch (e) { return false; } };
 let ORDER = [], soon = false; const PERSON = /\/(?:family|ready)\/(?:astc\/)?([a-z]+)\.(?!hi)/;
 const rankOf = (u) => { const p = PERSON.exec(u), i = p ? ORDER.indexOf(p[1]) : -1; if (i >= 0) return (i < 2 ? 3 : 5) + i / 10; for (const [re, r] of RANKS) if (re.test(u)) return r; return 5; };
 const LATE = 8, AT_ONCE = 6, FEW = 4, HUSH = 300;      // (HUSH: how long it's been quiet, in thousandths of a second, before anything that can wait is started: a house asks for one thing after another)
@@ -28,14 +33,14 @@ const can = (w) => { if (w.rank >= LATE || on.size >= (w.rank < 3 ? AT_ONCE : FE
 export function order(ids) { ORDER = ids; open = true; for (const w of wait) if (w.u) w.rank = rankOf(w.u); wait.sort((a, b) => a.rank - b.rank || a.n - b.n); next(); }
 const next = () => {
   while (wait.length && can(wait[0])) { const w = wait.shift(); near++; on.add(w); w.go().finally(() => { near--; on.delete(w); since = performance.now(); next(); }); }
-  if (!wait.length || near || far || tm || wait[0].rank < LATE) return;
+  if (!wait.length || near || far || tm || wait[0].rank < LATE) return; const k = inside ? 0 : wait.findIndex(w => w.here); if (k < 0) return;
   const t = performance.now(), left = Math.max(since + HUSH, held) - t; if (left > 0) { tm = setTimeout(() => { tm = 0; next(); }, left); return; }
-  const w = wait.shift(); far++; w.go().finally(() => { far--; next(); }); };
-export function job(fn, rank = 5, u = '') { return new Promise((done, no) => { const w = { rank, u, n: n++, go: () => Promise.resolve().then(fn).then(done, no) }; let i = wait.length; while (i && (wait[i - 1].rank > rank)) i--; wait.splice(i, 0, w); if (!soon) { soon = true; queueMicrotask(() => { soon = false; next(); }); } }); }      // (once everything asked for in the same breath has been: the first of them isn't always the one that matters)
+  const w = wait.splice(k, 1)[0]; far++; w.go().finally(() => { far--; next(); }); };
+export function job(fn, rank = 5, u = '') { return new Promise((done, no) => { const w = { rank, u, n: n++, go: () => Promise.resolve().then(fn).then(done, no) }; let i = wait.length; while (i && (wait[i - 1].rank > rank)) i--; wait.splice(i, 0, w); if (rank >= LATE && u && !inside) kept(u).then(ok => { if (ok) { w.here = true; next(); } }); if (!soon) { soon = true; queueMicrotask(() => { soon = false; next(); }); } }); }      // (once everything asked for in the same breath has been: the first of them isn't always the one that matters)
 const web = globalThis.fetch.bind(globalThis);
 export const now = async (url, how) => { const r = await web(url, how); if (!r.ok) return r; return new Response(await r.blob(), { status: r.status, headers: r.headers }); };
 export const fetch = (url, how) => job(() => now(url, how), rankOf(String(url)), String(url));
-export function hurry(on) { held = on ? performance.now() + 30000 : 0; if (tm) { clearTimeout(tm); tm = 0; } next(); }      // (never for longer than half a minute, whatever goes wrong)
+export function hurry(on) { held = on ? performance.now() + 30000 : 0; if (!on) inside = true; if (tm) { clearTimeout(tm); tm = 0; } next(); }      // (never for longer than half a minute, whatever goes wrong)
 
 // ---- kept on the device (sw.js), a lot at a time, each answered when it's done
 const sw = () => { try { return navigator.serviceWorker && navigator.serviceWorker.controller; } catch (e) { return null; } };
