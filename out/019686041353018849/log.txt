@@ -31,3 +31,16 @@ Pg1r1b 70s    choosing: 146 pictures, gap middle 24 1in20 55 worst 139, over 50:
 Pg1r1b 70s    lights: 350 pictures, gap middle 32 1in20 81 worst 148, over 50: 84 over 100: 6; own middle 1.9
 Pg1r1b 70s    house: 47 pictures, gap middle 56 1in20 111 worst 151, over 50: 29 over 100: 3; own middle 28.6
 Pg1r1b 70s    own in the house, each half second: 51.0 38.9 34.1 38.4 25.4 20.8
+Pg1r1b 96s OLD karen:sandybay:hangry: button at 5 s, title 0 ms, last card at 3860; IN 12394 ms after the last card, 8 there
+Pg1r1b 96s    TITLE: 5 ms, fair 0 (ran 2, stood in line 5; graphics ran 1, in line 7)
+Pg1r1b 96s    CARDS: 3854 ms, fair 2626 (ran 1556, stood in line 1228; graphics ran 2653, in line 1813)
+Pg1r1b 96s    AFTER THE LAST: 12388 ms, fair 10156 (ran 6594, stood in line 2232; graphics ran 8241, in line 4674)
+Pg1r1b 96s    FIRST SECONDS: 3098 ms, fair 2606 (ran 1569, stood in line 492; graphics ran 1465, in line 875)
+Pg1r1b 96s    153 shaders; early 
+Pg1r1b 96s    marks: menu-done -4611, models-in -4597, hall -4263, hall-made -3913, level -2719, hall-hands -981, hall-up -49, vr-click 10, vr-session 17, hall-all 181, level 2689, go 3496, atlas 5965, spawns 6181, photos 6263, light 7389, warmup 7389, warm-tex 8138, warm-refl 9564, warm-geo 9564, warm-frame 10361, ready 10387, family 10403, in-joan 10404, in-lisa 10631, in-tommy 11192, in-charli 11375, in-paul 11916, in-michael 12431, in-sophie 12622, in-jimmy 13146, photos-late 13309, details 13430, all-in 13438, ready 13439, left-done 14544, walls 14663, sent 14861, rehearsed 16147, vr-frame 16153
+Pg1r1b 96s    choosing: 160 pictures, gap middle 19 1in20 64 worst 133, over 50: 11 over 100: 1; own middle 2.1
+Pg1r1b 96s    lights: 491 pictures, gap middle 20 1in20 54 worst 134, over 50: 34 over 100: 2; own middle 1.4
+Pg1r1b 96s    house: 74 pictures, gap middle 38 1in20 65 worst 92, over 50: 14 over 100: 0; own middle 19.5
+Pg1r1b 96s    own in the house, each half second: 20.5 26.9 20.0 17.7 20.6 15.5
+Pg1r1b 96s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
