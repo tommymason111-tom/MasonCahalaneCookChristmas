@@ -2,7 +2,8 @@
 // a tenth of a second or more over each one: after an update, when none of them are remembered from last time, that was most of the wait in the hallway. But they're the same ones every
 // time. So a list of them, finished, goes with the game (assets/ready/shaders.*.bin, tools/shaders.mjs), and they're started from the title page on, a few at a time, while the house is still coming
 // down and you're choosing who to be. When three.js comes to make one, and it's word for word the same, it's given the one that's there.
-//   shadersAhead(renderer, { place, how })     place(): the house most likely wanted.  how(): 'title' | 'hall' | 'go' | 'in', 'soon' for not in this picture, and 'no' for not now
+//   shadersAhead(renderer, { place, how })     place(): the house most likely wanted.  how(): 'title' | 'hall' | 'still' | 'idle' | 'go' | 'in', 'soon' for not in this picture, and 'no' for not now
+//                                              (at the cards. hall: moving about, still: not, idle: and the house behind it's ready)
 //   .said()                                    how many were asked for, and how many were there already (the black box)
 // One that isn't on the list (or has changed since the list was made) is made the way it always was, and kept in mind on the device for next time.
 import LIST from './shaderlist.js'; import { chipBegun } from './chipload.js';
@@ -38,10 +39,11 @@ export function shadersAhead(renderer, { place, how }) {
     while (!dead) { const w = how(), at = place(); if (w === 'no') { await rest(100); continue; } if (w === 'soon') { await rest(6); continue; }      // (soon: not in this picture of the hallway. steady.js)
       for (const g of going) if (done(g)) { going.delete(g); if (w !== 'in') P.getProgramParameter.call(gl, g.p, 0x8B86); } else if (performance.now() - g.at > 8000) going.delete(g);      // (never held up by one that doesn't answer. Done: what it calls its things is asked for now. The browser fetches the lot the first time, which is a wait, and has them by it from then on)
       const few = w === 'title' ? 3 : w === 'go' ? 2 : 1; if (going.size >= few) { await rest(w === 'title' ? 4 : 12); continue; }
-      const mine = (o) => o.h === '' || o.h.includes(at[0]), find = (f) => todo.findIndex(f); let i = find(o => !o.late && mine(o));      // (what this house is stood on; then, with nobody in the headset yet or only choosing, what the other one is; then what turns up once you're in and about)
-      if (i < 0 && (w === 'title' || w === 'hall')) i = find(o => !o.late); if (i < 0 && w !== 'go') i = find(mine); if (i < 0) { if (!todo.length) return; await rest(w === 'in' ? 2000 : 300); continue; } const o = todo[i];
+      const mine = (o) => o.h === '' || o.h.includes(at[0]), find = (f) => todo.findIndex(f); let i = find(o => !o.late && mine(o));      // (what this house is stood on; then, with nobody in the headset yet or stood still at the cards, what the other one is; then what turns up once you're in and about.
+      //  Each one's a picture of the hallway that nothing else can be sent in, so while this house still has a lot to send that's all there is: the other sixty held its pictures up by a second or two)
+      if (i < 0 && (w === 'title' || w === 'still' || w === 'idle')) i = find(o => !o.late); if (i < 0 && (w === 'title' || w === 'idle' || w === 'in')) i = find(mine); if (i < 0) { if (!todo.length) return; await rest(w === 'in' ? 2000 : 300); continue; } const o = todo[i];
       todo.splice(i, 1); try { made(o); names.add(o.k); if (asked(o)) continue; const p = make(o); if (w === 'title') said.early++; going.add({ p, at: performance.now(), s: par ? null : P.fenceSync.call(gl, 0x9117, 0) }); P.flush.call(gl); } catch (e) { console.warn('shaders ahead', e); return; }
-      await rest(w === 'title' ? 0 : w === 'go' ? 8 : w === 'hall' ? 14 : 250); } };      // (you're stood in the hallway, or playing: one, then a breather)
+      await rest(w === 'title' ? 0 : w === 'go' ? 8 : w === 'hall' || w === 'still' ? 14 : w === 'idle' ? 40 : 250); } };      // (you're stood in the hallway, or playing: one, then a breather)
   const asked = (o) => { if (missed.has(o.k) && !o.twice) { missed.delete(o.k); return true; } return false; };      // (three.js got there first)
   const start = async () => { try { own = Object.values((await inDb('readonly', s => s.get('own'))) || {}); } catch (e) {}
     try { const r = await fetch(new URL('../assets/ready/' + LIST.f, import.meta.url)); if (r.ok) { const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(b).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); lines = { t: j.t, n: new Uint16Array(b.slice(4 + n)) }; todo = j.s.map(([v0, v1, f1, a, h, late]) => ({ L: [[v0, v1], [v1, f1]], a, h, late: !!late })); } } catch (e) { console.warn('shaders ahead', e); }

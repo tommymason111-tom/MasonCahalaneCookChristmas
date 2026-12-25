@@ -158,7 +158,7 @@ renderer.xr.setFoveation(1); sortByShader(renderer);
 try { renderer.debug.checkShaderErrors = sessionStorage.getItem('xm_dev') === '1'; } catch (e) { renderer.debug.checkShaderErrors = false; }
 const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext());
 // (the headset: the house's shaders, started from here on, long before the house wants them: shaderahead.js)
-const AHEADS = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick).place, how: () => (APP.lost || APP.away ? 'no' : window.XM && XM.allIn && !APP.busy && !waiting() ? 'in' : waiting() ? (renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : APP.wait.choosing ? 'hall' : 'go') : 'title') }) : null; APP_API.shaders = AHEADS;
+const AHEADS = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick).place, how: () => (APP.lost || APP.away ? 'no' : window.XM && XM.allIn && !APP.busy && !waiting() ? 'in' : waiting() ? (renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : !APP.wait.choosing ? 'go' : APP.gotReady ? 'idle' : APP.wait.steady.moving ? 'hall' : 'still') : 'title') }) : null; APP_API.shaders = AHEADS;
 // (something drawn where nobody sees it, so all it needs is on the chip by the time it's wanted: into a little picture of its own, of the headset's kind, never the headset's)
 function asideTarget() { const t = new THREE.WebGLRenderTarget(64, 64); t.texture.colorSpace = THREE.SRGBColorSpace; t.isXRRenderTarget = true; return t; }
 const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false; renderer.setRenderTarget(aside); try { fn(); } finally { renderer.setRenderTarget(rt); renderer.xr.enabled = xr; } };
@@ -231,7 +231,7 @@ const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if 
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
 // built behind the headset's hallway). Gives back what the page needs to run it, and to clear it away (dispose)
 async function buildWorld(SEL, W) { try { return await makeWorld(SEL, W); } catch (e) { if (W.tidy) await W.tidy(); throw e; } }      // (called off, or gone wrong: as much of it as there is put away)
-async function makeWorld(SEL, W) { PM('begun'); const without = new Promise(r => { W.leave = () => { W.without = true; r(); }; });      // (without: somebody whose files won't come isn't waited for any longer)
+async function makeWorld(SEL, W) { PM('begun'); APP.gotReady = false; const without = new Promise(r => { W.leave = () => { W.without = true; r(); }; });      // (without: somebody whose files won't come isn't waited for any longer)
  
 let ME = SEL.me; const first = W.first; W.tidy = dispose; askAhead(SEL);
 // (W.early: nobody's pressed LET'S GO yet, so there's no loading screen up to keep moving, only the menu: small slices)
@@ -916,7 +916,7 @@ async function getReady() {
     await quality.readyShadows(step); if (sharps.length) await Promise.race([Promise.all(sharps), orOver(W, W.early ? 4000 : 600)]);
     await drawAside((fn) => into(aside, fn), SLICE, restChip); await stoodStill(); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
     for (let i = 0; i < 300 && W.settled && !W.early && !decided && !W.dead; i++) await sleep(15);      // (the last card's in: which game it is is being seen to this moment)
-    const known = !W.settled || decided; await stoodStill(); if (known && SEL.mode === 'hangry') { openAhead(); await stoodStill(); } readyAside(); await stoodStill(); await rehearse(aside, REHEARSE); if (known && SEL.mode !== 'hangry') openAhead(); open1 = known; APP.rehearsed = true; PM('nearly'); } finally { aside.dispose(); }
+    const known = !W.settled || decided; await stoodStill(); if (known && SEL.mode === 'hangry') { openAhead(); await stoodStill(); } readyAside(); await stoodStill(); await rehearse(aside, REHEARSE); if (known && SEL.mode !== 'hangry') openAhead(); open1 = known; APP.rehearsed = APP.gotReady = true; PM('nearly'); } finally { aside.dispose(); }
   spareTime().catch(e => { if (!W.dead) console.warn('spare time', e); });
 }
 // (EVERYTHING'S READY, AND YOU'RE STILL AT THE CARDS: the odd jobs that would come up in the first few minutes you're in there, a sliver between two pictures of the hallway. How far out everybody's clothes come, how big each
