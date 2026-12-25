@@ -87,7 +87,9 @@ export class NanTalk {
   sort(off) { const a = audioCtx(), up = this.on && !(this.g.hud && this.g.hud.muted) && !!a && a.state === 'running'; this.may = this.on && resting() <= 0; this.able = up && this.may && state() === 'yes'; if (!off) { if (this.g.hud && this.g.hud.muted) this.end('muted'); return; }
     this.clear = this.close && this.may && this.flat < 2.8 && this.look > 0.6 && (this.able || state() === 'ask') && this.sees(); if (this.able && this.clear) ready(a).catch(() => {}); }
   sees() { const c = this.nan(), p = this.g.player; return !!c && (!p.canReach || p.canReach(c.headPos(_h))); }
-  press() { let b = false; for (const h of this.g.player.hands || []) if (h.handedness === 'right' && h.source && !h.isHand && h.source.gamepad) { const q = h.source.gamepad.buttons[5]; b = !!(q && q.pressed); } if (b && !this.bWas && this.close && !(this.g.vr && this.g.vr.open)) this.toggle(); this.bWas = b; }
+  // (the one time B's not hers: something else of yours opens with it then, dream/guns.js)
+  get lent() { const D = this.g.dream; return !!D && (D.on || (D.phase === 'stolen' && !!D.guns && D.guns.have.length > 0)); }
+  press() { let b = false; for (const h of this.g.player.hands || []) if (h.handedness === 'right' && h.source && !h.isHand && h.source.gamepad) { const q = h.source.gamepad.buttons[5]; b = !!(q && q.pressed); } if (b && !this.bWas && this.close && !this.lent && !(this.g.vr && this.g.vr.open)) this.toggle(); this.bWas = b; }
 
   toggle() {
     if (this.ok !== 'yes') { this.getMic(); return; }
