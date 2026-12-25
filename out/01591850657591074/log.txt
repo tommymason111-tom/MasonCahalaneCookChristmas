@@ -1,6 +1,0 @@
-wk_iphone 20s here Hettie Barry* Maureen* Dot* of Barry,Maureen,Dot
-wk_iphone 20s Barry: walked 35 m in 120 s, stood still 84 s (longest 11), off the road 0 s, over the kerb 85.5 s (well over 5, last 1.5,14.9 0.5), crossed 21, put elsewhere 0, not about 0 s
-wk_iphone 20s Maureen: walked 126 m in 119.5 s, stood still 21.5 s (longest 6), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 9, put elsewhere 1, not about 0.5 s
-wk_iphone 20s Dot: walked 232 m in 117.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 4, not about 2.5 s
-wk_iphone 20s worst step 52.4 ms, on 6
-wk_iphone 20s PROBLEMS 1 warning sharper: strips could not be checked
