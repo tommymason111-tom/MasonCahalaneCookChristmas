@@ -1,1 +1,11 @@
 a14.3 22s in {"little":[true,0,99,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a14.3 54s h along draws 479 triangles 2256618 mid 479,2256618 {"walls":630,"near":48,"from":36,"asked":296,"hid":64,"ready":true}
+a14.3 54s v along draws 340 triangles 1014195 
+a14.3 70s h sheds draws 371 triangles 1220486 mid 371,1220494 {"walls":630,"near":48,"from":36,"asked":205,"hid":24,"ready":true}
+a14.3 70s v sheds draws 216 triangles 638562 
+a14.3 84s h next draws 248 triangles 669180 mid 247,676244 {"walls":630,"near":48,"from":36,"asked":136,"hid":16,"ready":true}
+a14.3 84s v next draws 135 triangles 331899 
+a14.3 102s h over draws 284 triangles 1153631 mid 284,1153631 {"walls":630,"near":48,"from":36,"asked":151,"hid":17,"ready":true}
+a14.3 102s v over draws 159 triangles 570243 
+a14.3 102s memory {"geometries":523,"textures":385}
+a14.3 102s PROBLEMS 1 warning sharper: strips could not be checked
