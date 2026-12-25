@@ -1,4 +1,0 @@
-cn_nq1 81s FAILED page.evaluate: Error: the clubhouse never opened
-    at eval (eval at evaluate (:311:30), <anonymous>:2:668)
-    at async <anonymous>:337:30
-cn_nq1 81s no errors
