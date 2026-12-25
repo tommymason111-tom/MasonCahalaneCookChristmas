@@ -1,0 +1,15 @@
+V1q 44s ready on mighty powers true broke false
+V1q 48s arrives drop > land > look > come > go > wind walker:wind hp 2.0 off  d 1.4 y 0.0 hits 0
+V1q 59s hits you hits 1 hp 0.90 text "1 robot left"
+V1q 61s arm off 3.0 s walker:tied hp 2.0 off  d 3.2 y 0.0
+V1q 65s head off 1.2 s walker:tied hp 2.0 off head d 3.2 y 0.0 > walker:reel DONE hp 2.0 off head d 2.9 y 0.0 {"sever":3,"cut":3} 
+V1q 66s in half 1.5 s big:tied DONE hp 6.0 off armL d 3.7 y 0.0 {"sever":2,"cut":2} 
+V1q 67s . ok
+V1q 70s rip armL true k 0.45
+V1q 71s ripped walker:held hp 2.0 off armL d 0.9 y 0.2 arm in hand true
+V1q 75s launch on it true walker:roped hp 2.0 off  d 4.0 y 0.7
+V1q 77s launched flew 27.3 m, 3.8 high: walker:thrown DONE hp -7.0 off  d 31.3 y -0.6 {"hold:true":1,"fling":1,"smash":1} ground at 18.2 m/s 
+V1q 78s spent true "Suit run down: back in 5" walker:jeer hp 2.0 off  d 3.0 y 0.0 > spent false hp 1 walker:reel hp 2.0 off  d 3.9 y 0.0
+V1q 89s a whole one most 4 hp 0.49 then 2.7 s of eyes: beaten 4 left 0 text "7 robots beaten" next in 40 s hits 4
+V1q 89s lost none
+V1q 89s no errors
