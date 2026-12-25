@@ -84,6 +84,13 @@ class Reg:      # one of the pictures: painted in its own metres (a sheet) or fr
         x, y, w, h = s.q['x'], s.q['y'], s.w, s.h; p = 2
         for A, a in ((col, s.c), (hgt, s.b), (rough, np.clip(s.r, .04, 1)), (metal, np.clip(s.m, 0, 1)), (glow, np.clip(s.g, 0, 1))): e = np.pad(a, ((p, p), (p, p)) + ((0, 0),) * (a.ndim - 2), 'edge'); A[y - p:y + h + p, x - p:x + w + p] = e[: N - y + p, : N - x + p]
 
+def shield(s, cx, cy, r, c=WHITE, edge=True):      # five-sided, a little cape flying on it
+    A = s.h / s.w; P = lambda x, y: s.back(((cx + x * r * A) * s.w, (cy + y * r) * s.h))      # (cx, cy, r: how far across the picture, and how much of its height)
+   ; K = lambda L: [P(*p) for p in L]; out = [(-.86, -.92), (.86, -.92), (.86, .12), (0, 1.06), (-.86, .12)]
+    if edge: s.paint(s.mask(lambda d: d.poly(K([(x * 1.16, y * 1.13 + .02) for x, y in out]))), C(.5, .035, .02), .45, 0)
+    k = s.mask(lambda d: d.poly(K(out))); s.paint(k, c, .42, 0); s.b += blur(k, .7) * .9
+    cape = [(-.12, -.60), (.30, -.62), (.40, -.44), (.52, .02), (.44, .30), (.24, .12), (.10, .46), (-.10, .16), (-.34, .42), (-.52, .08), (-.36, -.06), (-.18, -.34)]; s.paint(s.mask(lambda d: (d.poly(K(cape)), d.dot(P(.10, -.66), r * s.h * .13))), C(.030, .036, .050), .45, 0); s.paint(s.mask(lambda d: d.line(K([(.02, -.44), (-.06, -.06), (-.26, .24)]), 1.6)), c, .45, 0)
+
 # ================================================================ THE HELICOPTER: near enough black, a grey belly, one white band round its tail
 HC, HB = C(.040, .046, .056), C(.075, .082, .09)
 s = Reg('heliSide', 11); s.base(HC, .42); s.paint(step(-.42, -.62, s.V + .10 * np.sin(s.Ud * 1.3)), HB, .5)
@@ -121,7 +128,7 @@ for nm, sd in (('jetTop', 22), ('jetBot', 23)):
 s = Reg('jetFront', 24); camo(s, 24); s.paint(step(.2, .14, s.Ud), JN, .55); s.finish(1., .6)
 s = Reg('jetWing', 25); camo(s, 25, big=1.1); s.seam([(-.98, 0), (-.98, 2.45)], [(-.62, 0), (-.74, 2.4)], rivets=10); s.seam([(1.42, 0), (-.5, 2.42)], w=1); s.seam([(.9, .1), (-.62, 2.36)], rivets=11)
 for x in (.42, .9, 1.45, 2.0): s.seam([(1.2, x), (-1.3, x)], rivets=10)
-s.stripe([(-1.36, .5), (-1.36, .54), (.2, .54), (.2, .5)], C(.5, .05, .02)); s.panel([(-.1, .55), (-.1, .8), (.3, .8), (.3, .55)], .88, .2, 6); s.panel([(-.55, 1.6), (-.55, 1.85), (-.25, 1.85), (-.25, 1.6)], 1.12, .2, 6); s.text((-.8, 1.2), 'NO STEP', .075, C(.06, .06, .06), turn=90); s.text((-.3, 1.2), 'C.A.P.E.', .30, C(.6, .6, .58), turn=90, k=.85); s.wear += blur(s.mask(lambda d: d.line([(1.42, 0), (.78, .5), (.1, 1.5), (-.5, 2.42)], 5)), 2) * 1.2; s.finish(1., 1., run=0)
+s.stripe([(-1.36, .5), (-1.36, .54), (.2, .54), (.2, .5)], C(.5, .05, .02)); s.panel([(-.1, .55), (-.1, .8), (.3, .8), (.3, .55)], .88, .2, 6); s.panel([(-.55, 1.6), (-.55, 1.85), (-.25, 1.85), (-.25, 1.6)], 1.12, .2, 6); s.text((-.8, 1.2), 'NO STEP', .075, C(.06, .06, .06), turn=90); shield(s, *[(q[0] / s.w, q[1] / s.h) for q in [s.px((.12, 1.18))]][0], .11, C(.62, .62, .6)); s.wear += blur(s.mask(lambda d: d.line([(1.42, 0), (.78, .5), (.1, 1.5), (-.5, 2.42)], 5)), 2) * 1.2; s.finish(1., 1., run=0)
 s = Reg('jetFin', 26); camo(s, 26, big=.7); s.seam([(-.55, 0), (-.82, 1.36)], rivets=9); s.seam([(.8, .35), (-1, .35)], [(.4, 1.02), (-1, 1.02)], rivets=9); s.stripe([(.6, 1.12), (-1.1, 1.12), (-1.1, 1.24), (.6, 1.24)], C(.5, .035, .02)); s.wear += blur(s.mask(lambda d: d.line([(.82, 0), (.36, .5), (-.36, 1.34)], 5)), 2) * 1.2; s.finish(1., 1., run=0)
 s = Reg('jetStab', 27); camo(s, 27, big=.6); s.seam([(-.5, 0), (-.8, 1.25)], rivets=9); s.seam([(.5, .3), (-1, .3)], [(.2, .8), (-1.1, .8)], rivets=9); s.wear += blur(s.mask(lambda d: d.line([(.54, 0), (-.44, 1.22)], 5)), 2); s.finish(1., 1., run=0)
 
@@ -135,11 +142,6 @@ s.seam([(-2.7, .82), (1.1, .82)], rivets=12); s.panel([(1.7, .06), (1.7, .36), (
 s = Reg('truckFront', 33); s.base(TC, .46); s.glass([(.05, .46), (.05, 1.08), (.76, 1.08), (.84, .46)], 4.2); s.seam([(0, .36), (1, .36)], [(.93, .3), (.93, 1.2)], rivets=11); s.text((.42, 1.145), 'C.A.P.E.', .07, WHITE); s.dirt += step(.2, -.5, s.V); s.finish(1.1, 1.2, dust=.05)
 
 # ================================================================ the small ones: from 0 to 1, top left to bottom right
-def shield(s, cx, cy, r, c=WHITE, edge=True):      # five-sided, a little cape flying on it
-    A = s.h / s.w; P = lambda x, y: (cx + x * r * A, cy + y * r); K = lambda L: [P(*p) for p in L]; out = [(-.86, -.92), (.86, -.92), (.86, .12), (0, 1.06), (-.86, .12)]
-    if edge: s.paint(s.mask(lambda d: d.poly(K([(x * 1.16, y * 1.13 + .02) for x, y in out]))), C(.5, .035, .02), .45, 0)
-    k = s.mask(lambda d: d.poly(K(out))); s.paint(k, c, .42, 0); s.b += blur(k, .7) * .9
-    cape = [(-.12, -.60), (.30, -.62), (.40, -.44), (.52, .02), (.44, .30), (.24, .12), (.10, .46), (-.10, .16), (-.34, .42), (-.52, .08), (-.36, -.06), (-.18, -.34)]; s.paint(s.mask(lambda d: (d.poly(K(cape)), d.dot(P(.10, -.66), r * s.h * .13))), C(.030, .036, .050), .45, 0); s.paint(s.mask(lambda d: d.line(K([(.02, -.44), (-.06, -.06), (-.26, .24)]), 1.6)), c, .45, 0)
 def framed(s, c, r=.45, tone=1.): s.base(c, r); s.seam([(.03, .025), (.97, .025), (.97, .975), (.03, .975), (.03, .025)], rivets=11, off=-4)
 s = Reg('heliDoor', 41); framed(s, HC * 1.15); s.glass([(.17, .07), (.83, .07), (.83, .30), (.17, .30)], 3.4); shield(s, .5, .55, .135); s.text((.5, .775), 'C.A.P.E.', 34); s.text((.5, .87), 'COSTUMED AND POWERED', 9.5, C(.6, .58, .5)); s.text((.5, .915), 'EMERGENCIES', 9.5, C(.6, .58, .5)); s.finish(1., 1.)
 s = Reg('truckSign', 42); s.base(TC * .9, .42); s.stripe([(0, .06), (1, .06), (1, .12), (0, .12)], WHITE); s.stripe([(0, .88), (1, .88), (1, .94), (0, .94)], WHITE); shield(s, .13, .50, .30); s.text((.60, .43), 'C.A.P.E.', 62); s.text((.60, .76), 'COSTUMED AND POWERED EMERGENCIES', 12.5, C(.62, .6, .55)); s.finish(.9, 1.1)
