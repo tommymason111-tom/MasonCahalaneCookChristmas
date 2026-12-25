@@ -1,0 +1,6 @@
+st_first 49s mighty {"on":"mighty","busy":null,"calm":false,"ms":19735,"big":[1.2,1,1.2]}
+st_first 63s tinsel {"on":"tinsel","busy":null,"calm":false,"ms":2799,"big":[1,0,1]}
+st_first 66s snow {"on":"snow","busy":null,"calm":false,"ms":2519,"big":[1,0,1]}
+st_first 69s sunny {"on":"sunny","busy":null,"calm":false,"ms":1639,"big":[1,0,1]}
+st_first 72s off {"on":null,"shrinking":true,"after":false,"suited":false,"scale":1}
+st_first 73s no errors
