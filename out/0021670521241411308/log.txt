@@ -7,3 +7,9 @@ rdplT2 70s in half 2.0 s big:tied DONE hp 6.0 off armL d 3.9 y 0.0 {"sever":3,"c
 rdplT2 71s . ok
 rdplT2 73s rip armL true k 0.48
 rdplT2 74s ripped walker:held hp 2.0 off armL d 0.9 y 0.2 arm in hand true
+rdplT2 78s launch on it true walker:roped hp 2.0 off  d 4.0 y 0.7
+rdplT2 79s launched flew 27.3 m, 3.8 high: walker:thrown DONE hp -7.0 off  d 31.3 y -0.6 {"hold:true":1,"fling":1,"smash":1} ground at 18.2 m/s 
+rdplT2 80s spent true "Suit run down: back in 5" walker:jeer hp 2.0 off  d 3.0 y 0.0 > spent false hp 1 walker:reel hp 2.0 off  d 3.9 y 0.0
+rdplT2 87s a whole one most 4 hp 0.55 then 3.4 s of eyes: beaten 4 left 0 text "7 robots beaten" next in 42 s hits 3
+rdplT2 87s lost none
+rdplT2 87s no errors
