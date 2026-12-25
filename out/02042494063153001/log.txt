@@ -16,3 +16,7 @@ a3_iphone 102s front {"eye":[1.2,1.6,6.44],"faces":[[46,126,187],[33,70,102]],"w
 a3_iphone 108s porch {"eye":[0.1,2.25,4],"faces":[[52,127,190],[38,119,181]],"wall":[12,161,176],"floor":[66,87,102],"ceil":[8,111,166],"thing":[7,17,153],"all":[13,94,176],"burnt":0,"black":6.1,"dim":16.8}
 a3_iphone 114s back_door {"eye":[0.4,1.93,-6.2],"faces":[[41,93,136],[35,86,116]],"wall":[32,210,244],"floor":[135,169,210],"ceil":[27,163,208],"thing":[38,152,217],"all":[40,176,243],"burnt":0,"black":0.8,"dim":2.9}
 a3_iphone 119s deck_front {"eye":[7,2.25,4.3],"faces":[[42,116,185],[58,136,197]],"wall":[11,163,186],"floor":[47,94,163],"ceil":[11,25,174],"thing":[12,56,208],"all":[17,112,186],"burnt":0,"black":3.5,"dim":10.6}
+a3_iphone 125s dining {"eye":[2.4,2.25,1],"faces":[[59,114,166],[44,106,150]],"wall":[30,157,237],"floor":[102,187,219],"ceil":[122,191,226],"thing":[64,159,242],"all":[40,172,236],"burnt":0,"black":1.4,"dim":3.6}
+a3_iphone 131s kitchen_far {"eye":[2,2.25,-4],"faces":[[68,145,187],[55,124,174]],"wall":[21,90,205],"floor":[88,171,210],"ceil":[95,176,212],"thing":[38,96,243],"all":[31,127,227],"burnt":0,"black":2.4,"dim":4.7}
+a3_iphone 136s walkway {"eye":[-3,1.6,-6.6],"faces":[[40,90,125],[42,102,140]],"wall":[63,234,245],"floor":[102,185,215],"ceil":[17,91,177],"thing":[32,154,237],"all":[69,205,244],"burnt":0,"black":0.2,"dim":1.6}
+a3_iphone 136s PROBLEMS 9 warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
