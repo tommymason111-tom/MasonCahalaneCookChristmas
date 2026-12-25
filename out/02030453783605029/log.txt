@@ -8,3 +8,5 @@ INCM 22s asleep {"up":"in 1","same":true,"out":true,"woke":true}
 INCM 23s up in 2
 INCM 40s now tewkes {"inside":false,"st":"off","cls":"ready ui-grabmode ui-noeat ui-nothrow flat playing","inc":"","geo":426,"tex":258,"ui":false,"lost":0,"bad":0,"place":"tewkes","old":false,"oldI":false}
 INCM 41s up in 2
+INCM 55s now sandybay {"inside":false,"st":"off","cls":"ready ui-grabmode ui-noeat ui-nothrow flat playing","inc":"","geo":389,"tex":283,"ui":false,"lost":0,"bad":0,"place":"sandybay","old":false,"oldI":false}
+INCM 55s PROBLEMS 1 warning sharper: strips could not be checked
