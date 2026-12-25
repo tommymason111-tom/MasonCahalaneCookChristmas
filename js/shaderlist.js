@@ -1,2 +1,2 @@
 // (written by tools/shaders.mjs)
-export default { f: 'shaders.dab48d38ce.bin' };
+export default { f: 'shaders.eaccadfaaf.bin' };
