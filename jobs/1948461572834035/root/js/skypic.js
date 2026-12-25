@@ -1,0 +1,21 @@
+// THE SKY OVER BOTH HOUSES: a bright late morning in December, white heaps of cloud with clear pale blue between, a low sun and haze along the bottom (made by us: tools/light/sky.py). One picture on the inside of a ball, where
+// there used to be a worked-out sky, a ball of clouds and a disc for the sun one over another. It's drawn last of all the solid things, right at the back, so only the bits of sky you can see cost anything.
+// A small one's in the page from the start; the full-size one takes its place once everybody's in.
+//   dome(turn)           the ball. It goes round whichever eye's looking (its group does: tewkes.js, stereo.js). turn: how far round it's put, so its sun is where that house's is (Sandy Bay's: outsun.js)
+//   PIC                  the picture that's up now, for whatever's shiny to have the same sky in it (a uniform: park_mat.js); IN: the code to look it up, given which way
+
+//   sharpen(renderer)    the full-size picture
+//   HAZE                 the colour far-off things go
+import * as THREE from 'three'; import { fetch } from './line.js'; import { SMALL, FULL } from './skysmall.js'; import { PHONE, postOn } from './quality.js';
+export const HAZE = 0xcbd3da; const LOW = -6 * Math.PI / 180, TOP = Math.PI / 2, ROWS = 28, COLS = 48; let mesh = null;
+export const PIC = { value: null };
+// (as bright as it really is, not as it's shown: a window only gives a bit of it back)
+export const IN = (name, turn) => `vec3 ${name}( const in vec3 r ) { vec3 s = texture2D( tS, vec2( atan( r.x, r.z ) * 0.1591549 - ${(turn / Math.PI / 2).toFixed(5)}, pow( ( asin( clamp( r.y, - 0.1, 1.0 ) ) + 0.1047198 ) * 0.5968310, 0.5882353 ) ) ).rgb; return s * ( 1.6 + 1.7 * s ); }`;
+const made = (t) => { t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; return t; };
+export function dome(turn = 0) { const P = [], U = [], I = []; for (let j = 0; j <= ROWS; j++) { const t = j / ROWS, e = LOW + (TOP - LOW) * t ** 1.7; for (let i = 0; i <= COLS; i++) { const a = i / COLS * Math.PI * 2; P.push(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)); U.push(i / COLS, t); } }      // (the picture's rows are closer together lower down, where you look: as sky.py laid them out)
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const a = j * (COLS + 1) + i, b = a + COLS + 1; I.push(a, b, a + 1, a + 1, b, b + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
+  const m = new THREE.MeshBasicMaterial({ map: made(new THREE.TextureLoader().load(SMALL)), side: THREE.DoubleSide, fog: false, toneMapped: false, depthWrite: false }); m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  gl_Position.z = gl_Position.w * 0.9999995;'); }; m.customProgramCacheKey = () => 'sky picture'; if (postOn()) m.color.setScalar(0.9);      // (phones and computers put a glow round whatever's bright (look.js): just the sun, not half the sky)
+ 
+  mesh = new THREE.Mesh(g, m); mesh.name = 'the sky'; mesh.rotation.y = turn; PIC.value = m.map; mesh.scale.setScalar(30); mesh.renderOrder = 90; mesh.frustumCulled = false; mesh.raycast = () => {}; mesh.castShadow = mesh.receiveShadow = false; return mesh; }
+export async function sharpen(renderer, { after = null, pace = null } = {}) { const o = mesh; if (after) await after; if (!o || o !== mesh) return; try { const b = await (await fetch(`./assets/light/tewkes_sky.webp?v=${FULL}`)).blob(), p = await createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(PHONE ? { resizeWidth: 2048, resizeHeight: 426, resizeQuality: 'high' } : {}) }); if (pace) await pace(); if (o !== mesh || !o.parent) { p.close(); return; }
+    const t = made(new THREE.Texture(p)); t.flipY = false; t.needsUpdate = true; renderer.initTexture(t); p.close(); t.source.data = { width: p.width, height: p.height }; const was = o.material.map; o.material.map = PIC.value = t; was.dispose(); } catch (e) { console.warn('the sky, full size', e); } }
