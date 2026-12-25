@@ -1,0 +1,11 @@
+flJ2 8s SAYS sharper: strips could not be checked
+flJ2 13s jump high 11.6 at 1.8 s, in all 4.1 s, comes down at -4.1 went 0  landed height/speed 5.4/12.2 9/6.3 10.7/3.2 11.5/1 11.5/1.2 10.5/3.4 8.5/6.7 5.2/8.5 2.3/5.9 0.4/4.2
+flJ2 15s with the stick high 11.6 at 1.8 s, in all 4.2 s, comes down at -4.1 went 28.3  landed height/speed 5.4/12.9 9/9 10.7/8.1 11.5/8 11.5/8.3 10.5/9 8.5/10.7 5.5/11.5 2.6/9.2 0.6/6.6
+flJ2 19s twice more in the air high 28 at 4.7 s, in all 8.4 s, comes down at -4.1 went 0  landed height/speed 5.4/12.2 9/6.3 10.7/3.2 11.5/14.3 16/8.4 18.2/4.1 19.4/1.9 19.6/0.3 24/9.4 26.5/4.2 27.7/2 28/0.2 27.4/2.4 25.9/5.1 23/9 18.6/12.9 13.2/13.6 8/11.5 4.2/7.8 1.7/5.3 0/0
+flJ2 22s a fist at the top high 11.6 at 1.8 s, in all 4.9 s, comes down at 0 went 30 slowest once flying 3.6  height/speed 5.4/12.2 9/6.3 10.7/3.2 11.5/1 11.5/1.9 11.3/13.1 11.3/22 11.3/22 11.3/22 11.4/14.5 11.4/21.4 11.4/22
+flJ2 24s a fist straight away high 10.3 at 3.3 s, in all 3.3 s, comes down at 0.3 went 21.3 slowest once flying 17.4  height/speed 15.4/15.4 16.3/22 16.3/22 16.3/22 16.4/22 17.8/22 20.2/22 20.2/22
+flJ2 26s indoors false up by 0.2
+flJ2 27s both fists at the wall 0/0 10.7/1 15.6/3.3 19.9/5.9 21.9/7.8 22/8.8 22/9.3 22/9.6 22/9.7 22/9.7 22/9.7 22/9.7 22/9.7 22/9.7 22/9.7 holes 0 from [3.3,-14] to [-2.3,9.7,13.7]
+flJ2 30s one fist [22,"k 1","len 5.7","top 1","showing",true,"fov",113]
+flJ2 31s flat out [2.4,"k 0.39","len 2.1","top 0","showing",true,"fov",105.7]
+flJ2 31s PROBLEMS 1 warning sharper: strips could not be checked
