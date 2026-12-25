@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>faces</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body style="margin:0;background:#222">
+<script type="module">
+// Head-and-shoulders portraits of every family member, rendered from their own 3D models (for the menu's cards).
+// tools/faces.mjs saves them as assets/faces/<id>.png. ?show=1 draws them all on the page.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { FAMILY, FAMILY_IDS } from '../js/xmas/family.js';
+const S = 320, r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(S, S); r.setPixelRatio(1);
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.setClearColor(0x000000, 0);
+const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder);
+const out = {}, show = new URLSearchParams(location.search).get('show');
+for (const id of FAMILY_IDS) {
+  const g = await ld.loadAsync('../' + FAMILY[id].model.replace('./', ''));
+  let src = null; g.scene.traverse(o => { if (o.isMesh && !src) src = o; }); src.updateWorldMatrix(true, false);
+  const geo = src.geometry.clone(); for (const k of Object.keys(geo.attributes)) { const a = geo.attributes[k]; if (a.array instanceof Float32Array && !a.normalized) continue;
+    const n = a.count, sz = a.itemSize, f = new Float32Array(n * sz); for (let i = 0; i < n; i++) for (let j = 0; j < sz; j++) f[i * sz + j] = a.getComponent(i, j); geo.setAttribute(k, new THREE.BufferAttribute(f, sz)); }
+  geo.applyMatrix4(src.matrixWorld); geo.deleteAttribute('skinIndex'); geo.deleteAttribute('skinWeight'); geo.computeVertexNormals();
+  geo.computeBoundingBox(); const b = geo.boundingBox, pa = geo.attributes.position, mx = (b.min.x + b.max.x) / 2, bh = b.max.y - b.min.y;
+  let top = -Infinity; for (let i = 0; i < pa.count; i++) if (Math.abs(pa.getX(i) - mx) < 0.07 * bh) top = Math.max(top, pa.getY(i));      // (the top of the head, not raised hands)
+  const H = top - b.min.y;
+  // the face: centre of the head band, front to back
+  let cz = 0, cn = 0, cx = 0; for (let i = 0; i < pa.count; i++) { const y = (pa.getY(i) - b.min.y) / H; if (y > 0.88 && y < 0.97 && Math.abs(pa.getX(i) - mx) < 0.08 * H) { cz += pa.getZ(i); cx += pa.getX(i); cn++; } } cz /= cn; cx /= cn;
+  // (arms held up beside the head, like Tommy's scan, are left out: only triangles near the middle above the shoulders)
+  if (geo.index) { const ix = geo.index.array, keep = []; for (let f = 0; f < ix.length; f += 3) { let sx = 0, sy = 0; for (let j = 0; j < 3; j++) { sx += pa.getX(ix[f + j]); sy += pa.getY(ix[f + j]); } sx /= 3; sy /= 3;
+      if ((sy - b.min.y) / H > 0.8 && Math.abs(sx - cx) > 0.13 * H) continue; keep.push(ix[f], ix[f + 1], ix[f + 2]); } geo.setIndex(keep); }
+  const m = src.material, mat = new THREE.MeshStandardMaterial({ map: m.map || null, vertexColors: !m.map && !!geo.attributes.color, roughness: 0.75, side: THREE.DoubleSide });
+  const scene = new THREE.Scene(); scene.add(new THREE.Mesh(geo, mat));
+  scene.add(new THREE.HemisphereLight(0xfff4e8, 0x5a4a48, 1.6)); const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(cx - 0.6, top + 0.5, cz + 2); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffd8a0, 1.0); rim.position.set(cx + 1, top + 0.3, cz - 1.5); scene.add(rim);
+  // framed from just over the head to the top of the chest, square
+  const span = 0.25 * H, cy = top - span / 2 + 0.025 * H, cam = new THREE.PerspectiveCamera(24, 1, 0.01, 50), dist = (span / 2) / Math.tan(THREE.MathUtils.degToRad(12));
+  cam.position.set(cx, cy + 0.01 * H, cz + dist); cam.lookAt(cx, cy, cz);
+  r.render(scene, cam); out[id] = r.domElement.toDataURL('image/png');
+  if (show) { const im = new Image(); im.src = out[id]; im.style.cssText = 'width:160px;height:160px;background:#456;margin:4px;border-radius:50%'; document.body.appendChild(im); }
+}
+window.FACES = out; document.title = 'ready';
+</script></body></html>
