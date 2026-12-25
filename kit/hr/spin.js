@@ -1,5 +1,5 @@
 
-const run=(src,name)=>{ const mk=new Function('window','XM',src+'; return { turning, looked };');
+const run=(src,name)=>{ const mk=new Function('window','XM',src+'\n return { turning, looked };');
  for (const [w,gaps] of [['14 ms',[14]],['25 ms',[25]],['14,25 by turns',[14,25]],['14 with a 40 now and then',[14,14,14,14,40]],['25 with a 60 now and then',[25,25,25,60]],['4,4,4,20',[4,4,4,20]]]) for (const deg of [0,40,60,90,150]) {
   const XM={player:{fwd:{x:0,y:0,z:-1}}},o=mk({XM},XM); let T=0,on=0,n=0,a=0,prev=0; const f=XM.player.fwd; for(let i=0;i<600;i++){ const gap=gaps[i%gaps.length]; T+=gap; o.looked(gap/1000); if(i>20){n++; if(o.turning())on++;} a=deg*Math.PI/180*T/1000; f.x=Math.sin(a); f.z=-Math.cos(a); }
   console.log(name,w,deg+' deg/s: counts as turning in',(100*on/n).toFixed(0)+'%'); } };

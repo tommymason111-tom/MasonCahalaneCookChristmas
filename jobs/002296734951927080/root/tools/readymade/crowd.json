@@ -1,0 +1,25 @@
+{
+ "what": "the crowd's moves",
+ "make": "node tools/crowd/bake.mjs LIBS",
+ "files": [
+  "assets/folk/crowd/*"
+ ],
+ "from": [
+  "tools/crowd/*",
+  "assets/folk/*.glb",
+  "assets/folk/folk.json",
+  "js/ragdoll.js",
+  "js/rig.js",
+  "js/gait.js",
+  "js/character.js",
+  "js/squad.js",
+  "js/xmas/moves.js",
+  "js/xmas/gestures.js",
+  "js/xmas/habits.js",
+  "js/xmas/handto.js",
+  "js/xmas/sips.js",
+  "js/xmas/crowd_things.js"
+ ],
+ "maybe": "Most of these change without any move changing: only make them again if how somebody stands, sits, walks or holds something did.",
+ "since": "652c34fac"
+}
