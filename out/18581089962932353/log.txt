@@ -1,0 +1,9 @@
+cD 0s python there after 0 s, cores 4
+cD 13s [  10.6] hall built
+  File "/tmp/far/root2/tools/cards/make.py", line 91, in <module>
+  File "/tmp/far/root2/tools/cards/make.py", line 88, in bokeh
+  File "/tmp/far/root2/tools/cards/make.py", line 84, in render
+TypeError: bpy_struct: item.attr = val: enum "32" not found in ('8', '16')
+EXIT 1 
+cD 13s done in 13 s
+cD 13s no errors
