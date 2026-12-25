@@ -1,1 +1,14 @@
 n4m 13s SAYS sharper: strips could not be checked
+n4m 24s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":11882}
+n4m 39s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+n4m 48s 
+folk ["maureen stood 14.4,0.8,33","dot stood -18,0.8,-16","olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4.6,0.9,8.6","cyril sat 6.5,0.9,-5.9"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+n4m 49s 
+bang outside, somebody in there {"n":284,"hit":0} the other way {"n":284,"hit":0} both in there, and safe {"n":284,"safe":0} ms 0.007 0.60
+in there ["olive","marge","clive","cyril"]
+real people in there, bangs outside 116 thrown 0
+and in there 4
+things in there before {"chairsOut":1,"moved":2,"tipped":2,"bitsFlying":9,"bitsAway":9,"broken":0,"tables":8,"swaying":12,"down":[]} after 40 bangs outside {"chairsOut":9,"moved":11,"tipped":11,"bitsFlying":2,"bitsAway":23,"broken":6,"tables":11,"swaying":19,"down":["olive","marge"]}
+police shots at somebody in there 300 went through 1
+arm through a wall {"n":600,"poked":14,"wrong":0}
