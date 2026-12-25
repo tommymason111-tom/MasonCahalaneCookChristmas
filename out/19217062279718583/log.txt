@@ -1,0 +1,7 @@
+a1.3 25s in {"park":"hi","out":false,"sky":true,"bad":[],"programs":160}
+a1.3 37s v far draws 113 triangles 274567 
+a1.3 40s v reception draws 91 triangles 224188 
+a1.3 45s v club draws 116 triangles 339125 
+a1.3 48s v prom draws 78 triangles 183157 
+a1.3 61s v sky draws 335 triangles 935322 
+a1.3 66s car {"id":"captur","was":[-12.1,3.9],"now":[-40,11.2,1.5707963267948966],"eye":[-40.21,1.2649999999999997,11.565]}

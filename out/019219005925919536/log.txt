@@ -1,0 +1,2 @@
+FSMS 26s {"ms":15.9,"ms2":9.1,"cast":"lisa 0.3,-2.6 | joan 4.8,-1.2 | charli 6.0,-1.9 | karen 0.6,-3.6 | paul 0.7,-1.0 | michael 1.0,-0.5 | sophie 6.1,-2.9 | jimmy 6.3,1.9","extras":null,"again":8.2}
+FSMS 26s PROBLEMS 2 warning sharper: strips could not be checked
