@@ -4,7 +4,6 @@
 //   await early(o, pics, on)     o: what's been made, not showing yet. Its shaders are made off to the side; then its pictures (and pics: any its own shaders have), and then its shapes,
 //                                go to the graphics chip, one to a picture. on(): is it still wanted?
 //   await shaders(o, on)         only the first bit of that
-//                                (first, for either: a function that says if somebody's waiting for it now. It goes in front of the rest)
 //   await inParts(o, on)         a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
 import * as THREE from 'three';
 import { picture, onLeave } from './pace.js';
