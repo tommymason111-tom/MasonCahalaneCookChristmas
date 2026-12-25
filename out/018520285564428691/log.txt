@@ -1,9 +1,0 @@
-b2_lamps_5 0s python there after 0 s, cores 4
-b2_lamps_5 171s [   0.7] house 314009
-[   0.7] lit by ['lamps'] 16
-[  76.3] flat things lit (992, 2048, 3)
-[ 169.4] air lit 207566
-b2_lamps_5 171s back lamps_5_air.npz 4021543
-b2_lamps_5 171s back lamps_5_flat.npz 3664878
-b2_lamps_5 171s done in 171 s
-b2_lamps_5 171s no errors
