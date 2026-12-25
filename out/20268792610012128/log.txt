@@ -1,0 +1,4 @@
+s1 86s drone [[0.6,"pad",0.6,"idle","",0,0,""],[1.5,"pad",1.5,"idle","",0,0,"l:sprout f:sprout"],[2.3,"pad",2.3,"idle","",0,0,"l:sprout l:sprout l:sprout l:sprout f:sprout"],[3,"pad",3,"idle","",0,0,"l:sprout l:sprout l:sprout l:sprout f:sprout"],[4,"pad",4,"ko","",0,0,"l:sprout"]]
+s1 86s drone {"took":4.5,"left":[0,0],"shown":0,"after":[["tommy","idle",true,"none",false,false],["lisa","idle",true,"none",false,false]]}
+s1 105s case [[0.6,"push",0.6,"idle","",0,0,""],[1.1,"push",1.1,"idle","",0,0,""],[1.6,"push",1.6,"ko","",0,0,""],[2.2,"push",2.2,"ko","",0,0,""],[3.2,"push",3.2,"ko","over",0,0,""]]
+s1 105s case {"took":3.2,"left":[0,0],"shown":0,"after":[["charli","idle",true,"talk",false,false],["jimmy","idle",true,"talk",false,false]]}
