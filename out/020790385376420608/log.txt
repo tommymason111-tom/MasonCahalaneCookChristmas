@@ -1,7 +1,0 @@
-UC 101s stood there                        usual 4.3  95% 9.1  99% 12  worst 14.5
-UC 101s case (yours)                       usual 4.8  95% 9.4  99% 12.4  worst 17.7
-UC 101s vac (yours)                        usual 3.9  95% 7.8  99% 10.9  worst 31.4
-UC 101s all eight at once                  usual 4.7  95% 9.6  99% 15.3  worst 18.2
-UC 101s the same ones just knocked over    usual 4.3  95% 8.7  99% 10.8  worst 12
-UC 101s {"readyIn":[134,28839,1058],"programs":[194,194],"textures":[410,415],"geometries":[595,595],"left":[0,0]}
-UC 101s no errors
