@@ -22,3 +22,8 @@ mvr 72s 19till ms 7 {"pumps":0.1,"bar":2.7,"more":2.7,"ui":0.1} {"t":1}
 mvr 75s 20washer ms 36 {"more":0.6,"bar":2.1,"pumps":1.3,"ui":0.9,"kit":0.1} {"door":false,"held":true,"t":0.9774282723715723}
 mvr 81s 21shut ms 19 {"more":1,"bar":2.3,"pumps":2.2,"ui":0.1,"kit":0.1} {"t0":1,"w":{"on":5.06944444444439,"hot":0,"was":0,"n":0,"open":false,"go":50.95555555555229},"after":{"on":-7.262940249219696e-14,"hot":58.40277777777814,"was":0,"n":1,"open":false,"go":55.56666666666235}}
 mvr 83s 22bell ms 11 {"pumps":0.2,"ui":0.2,"bar":1,"more":1} {"own":true,"rings":1,"a":0.3270607666761424,"q":3}
+mvr 85s 23after ms 23 {"pumps":2.6,"ui":0.1,"bar":2.7,"more":2.6,"kit":0.1} {"rings":1,"a":0.06,"q":2}
+mvr 88s 24towel ms 10 {"more":0.5,"ui":1.8,"bar":1.8,"pumps":0.2,"kit":0.1} {"o0":true,"aim":["item","bar_lay"],"held":"bar_lay","s":1.4583333333333302}
+mvr 92s 25blender ms 22 {"more":4.3,"ui":0.2,"bar":4.3,"pumps":3.9,"kit":0.1} {"on":2.152777777777779,"after":0,"home":0,"towel":"6.65","it":true}
+mvr 93s frames {"max":0,"over":0,"n":6065}
+mvr 93s PROBLEMS 1 warning sharper: strips could not be checked
