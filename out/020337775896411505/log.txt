@@ -20,3 +20,27 @@ w1Sa 50s    choosing: 497 pictures, gap middle 18 1in20 38 worst 69, over 50: 10
 w1Sa 50s    lights: 53 pictures, gap middle 28 1in20 54 worst 96, over 50: 3 over 100: 0; own middle 1.3
 w1Sa 50s    house: 127 pictures, gap middle 22 1in20 37 worst 53, over 50: 1 over 100: 0; own middle 10.8
 w1Sa 50s    own in the house, each half second: 15.0 11.9 10.8 9.9 10.3 10.0
+w1Sa 71s NEW karen:sandybay:hangry: button at 2 s, title 1500 ms, last card at 9978; IN 2852 ms after the last card, 8 there
+w1Sa 71s    TITLE: 1502 ms, fair 910 (ran 818, stood in line 592; graphics ran 954, in line 571)
+w1Sa 71s    CARDS: 9957 ms, fair 6894 (ran 3781, stood in line 3063; graphics ran 5827, in line 5090)
+w1Sa 71s    AFTER THE LAST: 2839 ms, fair 2296 (ran 1251, stood in line 543; graphics ran 1565, in line 972)
+w1Sa 71s    FIRST SECONDS: 3096 ms, fair 2671 (ran 1532, stood in line 425; graphics ran 1447, in line 927)
+w1Sa 71s    146 shaders; early 62; rehearsed 109.6 47.4 28.6 24.1 30.6 28.7 18.2 13.1 12 14.7 11.8 12.4 13.1 9.9 29.2 18.5 27.7 14.1 13.1 13.4 14.3 12.2 14.8 15.3 24.7 14.3
+w1Sa 71s    marks: menu-done -3698, models-in -3695, hall -3576, hall-made -3431, hall-hands -2173, begun -2008, files -2008, level -1951, hall-up -1530, vr-click 5, vr-session 9, hall-all 87, atlas 2983, spawns 3185, photos 3339, light 5080, warmup 5081, family-ahead 5081, details 5081, compiled 6668, linked 6706, warm-tex 6707, warm-refl 9491, warm-geo 9491, go 9684, warm-frame 10720, made 10726, waiting 10726, chosen 10726, family 10727, in-joan 10728, in-lisa 10730, in-tommy 10734, in-charli 11068, in-paul 11069, in-michael 11071, in-sophie 11072, in-jimmy 11073, photos-late 11079, all-in 11090, ready 11091, ready 11094, left-done 11110, walls 11241, sent 11676, nearly 12707, rehearsed 12707, vr-frame 12713
+w1Sa 71s    choosing: 432 pictures, gap middle 20 1in20 52 worst 96, over 50: 23 over 100: 0; own middle 1.4
+w1Sa 71s    lights: 126 pictures, gap middle 19 1in20 45 worst 87, over 50: 4 over 100: 0; own middle 1.1
+w1Sa 71s    house: 122 pictures, gap middle 23 1in20 34 worst 43, over 50: 0 over 100: 0; own middle 11.4
+w1Sa 71s    own in the house, each half second: 15.5 11.6 10.9 9.9 10.1 12.0
+w1Sa 95s OLD karen:sandybay:hangry: button at 3 s, title 1500 ms, last card at 10037; IN 5249 ms after the last card, 8 there
+w1Sa 95s    TITLE: 1509 ms, fair 1016 (ran 910, stood in line 493; graphics ran 1092, in line 445)
+w1Sa 95s    CARDS: 10046 ms, fair 6737 (ran 3393, stood in line 3309; graphics ran 5385, in line 6137)
+w1Sa 95s    AFTER THE LAST: 5127 ms, fair 3356 (ran 1523, stood in line 1771; graphics ran 2349, in line 3277)
+w1Sa 95s    FIRST SECONDS: 3177 ms, fair 2184 (ran 1222, stood in line 993; graphics ran 1031, in line 1418)
+w1Sa 95s    150 shaders; early 88; rehearsed 138.9 105.1 39.6 50.6 22.4 42.8 25.7 38.6 15.8 15.5 19.7 19.2 27.9 21.5 52.9 22.9 27.8 20.1 27.4 17.6 31.5 31.5 39.8 62.6 41.4 32.8
+w1Sa 95s    marks: menu-done -4584, models-in -4579, hall -4515, hall-made -4138, begun -3008, files -3007, level -2973, hall-hands -2311, hall-up -1585, vr-click 10, vr-session 12, hall-all 18, atlas 1591, spawns 1729, photos 1894, light 3948, warmup 3948, family-ahead 3985, details 4012, compiled 5926, linked 5958, warm-tex 5958, go 9636, warm-refl 10899, warm-geo 11003, warm-frame 11824, made 11848, waiting 11848, chosen 11848, family 11849, in-joan 11852, in-lisa 11856, in-tommy 11858, in-charli 12409, in-paul 12415, in-michael 12419, in-sophie 12468, in-jimmy 12472, photos-late 12489, all-in 12557, ready 12560, ready 12568, left-done 12617, walls 12884, sent 13195, nearly 14902, rehearsed 14902, vr-frame 14909
+w1Sa 95s    choosing: 406 pictures, gap middle 19 1in20 62 worst 151, over 50: 36 over 100: 3; own middle 1.4
+w1Sa 95s    lights: 141 pictures, gap middle 29 1in20 80 worst 145, over 50: 29 over 100: 6; own middle 1.4
+w1Sa 95s    house: 83 pictures, gap middle 36 1in20 53 worst 58, over 50: 8 over 100: 0; own middle 19.1
+w1Sa 95s    own in the house, each half second: 21.4 21.7 20.1 12.3 22.1 19.1
+w1Sa 95s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
