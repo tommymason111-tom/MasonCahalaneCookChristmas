@@ -9,3 +9,9 @@ ny_dv 83s time ["night",0.55,1,1]
 ny_dv 106s h tw_kit night draws 360 triangles 1437881 mid 362,1437885 {"walls":534,"near":48,"from":81,"asked":182,"hid":15,"ready":true}
 ny_dv 106s v tw_kit night draws 187 triangles 474372 
 ny_dv 106s time ["day",0,0,0]
+ny_dv 121s h tw_shed day draws 221 triangles 587721 mid 222,604373 {"walls":534,"near":48,"from":81,"asked":122,"hid":21,"ready":true}
+ny_dv 121s v tw_shed day draws 141 triangles 259664 
+ny_dv 121s time ["night",0.55,1,1]
+ny_dv 135s h tw_shed night draws 232 triangles 609377 mid 232,609381 {"walls":534,"near":48,"from":81,"asked":129,"hid":23,"ready":true}
+ny_dv 135s v tw_shed night draws 146 triangles 262148 
+ny_dv 135s time ["night",0.55,1,1]
