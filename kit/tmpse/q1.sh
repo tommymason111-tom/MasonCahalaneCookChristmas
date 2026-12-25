@@ -15,3 +15,4 @@ r iphone nodraw n_whp se_wheel.js seGd
 r quest nodraw n_whv se_wheel_vr.js seGe
 r quest draw n_tipvr se_tip_vr.js seGf
 r pc nodraw n_down se_shoot.js seGg 3 down
+r pc nodraw shoot_after se_shoot.js seGh 3
