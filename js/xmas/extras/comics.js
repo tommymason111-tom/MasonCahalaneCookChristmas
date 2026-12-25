@@ -7,6 +7,7 @@ import { sfx } from '../../audio.js';
 import { fingerTip } from '../../player.js';
 import { KEYS } from '../hud.js';
 import { wallsAround, clearOfSigns } from '../details_find.js';
+import { size } from '../../things.js';
 import { Held } from './held.js';
 import { COMICS, page, poster, PW, PH, PAGES } from './comics_look.js';
 
@@ -50,10 +51,12 @@ export default class Comics {
     const inside = (x, y) => x > z.x0 && x < z.x1 && y > z.z0 && y < z.z1 && (!R.indoors || R.indoors(x, y)) && (!floor || wall(x, y));
     for (const [x, y] of P) { const fy = R.floorAt ? R.floorAt(x, y) || 0 : 0, s = M.place(x, y, CW + 0.02, CH + 0.02, 0.22, { rad: 0.45, step: 0.09, ry: Math.random() * 6.28, turns: true, floorOnly: floor, notFloor: !floor, lo: floor ? -9 : fy + 0.3, hi: floor ? 99 : fy + 1.1, inside, anySide: true }); yield; if (s) return s; }
     return null; }
+  // (nor is what's hung on a wall on the map: Nan's silver mirror had half the poster behind it)
+  bare(w, a, b) { const R = this.g.room, S = R.scale || 1; for (const q of R.stood || []) { const x = q.x * S - w.x, z = q.z * S - w.z, off = x * w.nx + z * w.nz; if (off < -0.12 || off > 0.35) continue; const d = size(q.id); if (!d) continue; const k = q.k || 1, up = d[1] * (k[1] || k), wide = Math.max(d[0] * (k[0] || k), d[2] * (k[2] || k)) / 2; if (q.y - up < b && q.y + up > a && Math.abs(z * w.nx - x * w.nz) < POST[0] / 2 + wide + 0.04) return false; } return true; }
   // a clear bit of wall for the poster
   *wall(D, z) {
     if (!z) return null; const R = this.g.room, M = D.map, cx = (z.x0 + z.x1) / 2, cz = (z.z0 + z.z1) / 2, fy = R.floorAt ? R.floorAt(cx, cz) || 0 : 0, Y = fy + 1.5, a = Y - POST[1] / 2, b = Y + POST[1] / 2;
-    for (const h of wallsAround(D, cx, Y, cz, 5).sort((p, q) => p.d - q.d)) for (const o of [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2]) { yield; const tx = -h.nz, tz = h.nx, w = M.wallRay(h.x + tx * o + h.nx * 0.3, Y, h.z + tz * o + h.nz * 0.3, -h.nx, -h.nz, 0.6); if (!w || w.see) continue; const px = w.x + w.nx * 0.2, pz = w.z + w.nz * 0.2; if (px < z.x0 || px > z.x1 || pz < z.z0 || pz > z.z1) continue; if (M.wallClear(w, POST[0] / 2 + 0.03, a, b, 0.2) && clearOfSigns(D, w, POST[0] / 2 + 0.03, a, b)) return { ...w, y: Y }; }
+    for (const h of wallsAround(D, cx, Y, cz, 5).sort((p, q) => p.d - q.d)) for (const o of [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2, 1.5, -1.5]) { yield; const tx = -h.nz, tz = h.nx, w = M.wallRay(h.x + tx * o + h.nx * 0.3, Y, h.z + tz * o + h.nz * 0.3, -h.nx, -h.nz, 0.6); if (!w || w.see) continue; const px = w.x + w.nx * 0.2, pz = w.z + w.nz * 0.2; if (px < z.x0 || px > z.x1 || pz < z.z0 || pz > z.z1) continue; if (M.wallClear(w, POST[0] / 2 + 0.03, a, b, 0.2) && clearOfSigns(D, w, POST[0] / 2 + 0.03, a, b) && this.bare(w, a, b)) return { ...w, y: Y }; }
     return null; }
   put(id, s) {
     const n = COMICS.findIndex(c => c.id === id), C = COMICS[n], m = new THREE.Mesh(shape(n), this.mat); m.castShadow = m.receiveShadow = true; const q = new THREE.Quaternion().setFromAxisAngle(UP, s.ry).multiply(_q.setFromAxisAngle(X, -Math.PI / 2)), at = V().set(0, -MID, 0).applyQuaternion(q).add(_a.set(s.x, s.y + F + 0.0015, s.z));
