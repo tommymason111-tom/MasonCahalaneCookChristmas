@@ -1,0 +1,10 @@
+csh8 7s SAYS sharper: strips could not be checked
+csh8 94s made mighty 12734, tinsel 9413, snow 6876, sunny 5846, trunk true, walls true
+csh8 94s sky 223 kB
+csh8 94s mighty 1177 kB
+csh8 94s tinsel 1680 kB
+csh8 94s trunk 128 kB
+csh8 94s snow 919 kB
+csh8 94s sunny 816 kB
+csh8 94s walls-sandybay 296 kB
+csh8 94s PROBLEMS 1 warning sharper: strips could not be checked
