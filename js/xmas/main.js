@@ -77,7 +77,7 @@ import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hall
 import { Clout } from './clout.js';      // (your hands in the headset: what's a smack and what isn't)
 import { practise } from './practise.js';      // (a pile-up of people nobody sees, so the first one you make isn't slow)
 import { ahead, sameHouse } from './ahead.js';      // (a phone: the house got ready while you choose)
-import { shadersAhead } from '../shaderahead.js'; import * as chipLoad from '../chipload.js'; import * as line from '../line.js';      // (what's fetched first, and what waits)
+import { shadersAhead } from '../shaderahead.js'; import PHONELIST from '../shaderlist_phone.js'; import * as chipLoad from '../chipload.js'; import * as line from '../line.js';      // (what's fetched first, and what waits)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
 
 addChristmasFood();
@@ -161,7 +161,8 @@ renderer.xr.setFoveation(1); sortByShader(renderer);
 try { renderer.debug.checkShaderErrors = sessionStorage.getItem('xm_dev') === '1'; } catch (e) { renderer.debug.checkShaderErrors = false; }
 const stereo = bothEyesAtOnce(renderer); if (SMALL_DEVICE) countOn(renderer.getContext());
 // (the headset: the house's shaders, started from here on, long before the house wants them: shaderahead.js)
-const AHEADS = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick).place, how: () => (APP.lost || APP.away ? 'no' : window.XM && XM.allIn && !APP.busy && !waiting() ? 'in' : waiting() ? (renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : !APP.wait.choosing ? 'go' : APP.gotReady ? 'idle' : APP.wait.steady.moving ? 'hall' : 'still') : renderer.xr.isPresenting ? 'go' : 'title') }) : null; APP_API.shaders = AHEADS;
+const pickNow = () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick);      // (a phone has its own list, made behind the title page and the loading screen)
+const AHEADS = /OculusBrowser|Quest/i.test(navigator.userAgent) && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => (APP.busy || APP.world ? APP.pick : window.xmasSel || APP.pick).place, how: () => (APP.lost || APP.away ? 'no' : window.XM && XM.allIn && !APP.busy && !waiting() ? 'in' : waiting() ? (renderer.xr.isPresenting && !chipLoad.chipFree() ? 'soon' : !APP.wait.choosing ? 'go' : APP.gotReady ? 'idle' : APP.wait.steady.moving ? 'hall' : 'still') : renderer.xr.isPresenting ? 'go' : 'title') }) : quality.PHONE && !/[?&]noahead=1/.test(location.search) ? shadersAhead(renderer, { place: () => pickNow().place, how: () => (APP.lost || document.hidden ? 'no' : window.XM && XM.allIn && !APP.busy ? 'in' : 'title'), list: PHONELIST, blind: true, mode: () => pickNow().mode, also: () => { const p = pickNow(); return p.me === 'jimmy' && p.mode === 'roam' ? [2, 3] : null; } }) : null; APP_API.shaders = AHEADS;
 // (something drawn where nobody sees it, so all it needs is on the chip by the time it's wanted: into a little picture of its own, of the headset's kind, never the headset's)
 function asideTarget() { const t = new THREE.WebGLRenderTarget(64, 64); t.texture.colorSpace = THREE.SRGBColorSpace; t.isXRRenderTarget = true; return t; }
 const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false; renderer.setRenderTarget(aside); try { fn(); } finally { renderer.setRenderTarget(rt); renderer.xr.enabled = xr; } };
@@ -951,10 +952,11 @@ if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted
 if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, replay: () => replay(), placing: () => !!W.place || held, hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
 PM('light'); const lightCome = () => lit.dress(scene, step).then(() => W.dead ? false : lit.use(scene, room, { step, fade: APP.world === null || hid() ? 0 : 0.8 })).catch(e => console.warn('light', e)); const outCome = () => W.dead || lit.outside(scene, { step, fade: APP.world === null || hid() ? 0 : 0.8 }); const LIGHTIN = (lit.here() ? lightCome() : lit.come().then(ok => ok && !W.dead && lightCome())).then(outCome);      // (worked out aside while the shaders are built, and waited for before any shape goes to the chip. It's nearly always here by now. If it isn't nobody waits for it: it's faded up when it comes. Then the same out of doors)
 PM('warmup');
+const seenIn = () => quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent) && quality.postOn() && !renderer.xr.isPresenting, asSeen = (fn) => (seenIn() ? look.aside(fn) : fn());      // (a phone: into the picture the house is really drawn in. look.js)
 async function warmUp(again = false) {
   warming = true; if (window.__early) window.__early.push(renderer.info.programs.length); await AHEADSH;
   let aside = null; const yieldF = async () => { if (hid()) return restChip(); if (AHEAD && W.early) return feed(); await nextFrame(); await step(); }, long = () => (hid() ? SLICE() : W.early ? 14 : 30);
-  const warmDraw = (fn) => (!first || renderer.xr.isPresenting ? into(aside || (aside = asideTarget()), fn) : fn());
+  const warmDraw = (fn) => (seenIn() ? look.aside(fn) : !first || renderer.xr.isPresenting ? into(aside || (aside = asideTarget()), fn) : fn());
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, again && look.rich ? { was: look.rich, yieldF } : { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
   // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
@@ -1248,7 +1250,7 @@ const bringing = (async () => {
   const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel, nearest); const shapes = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}), fine = Promise.resolve(surfaces.sharpen(renderer, { after: shapes, pace: pause })).catch(() => {}); lit.sharpen(renderer, { after: shapes, pace: pause }).catch(e => console.warn('light out of doors, full size', e)); shapes.then(() => W.dead || sharpenTeddy(renderer, pause)).catch(e => console.warn('teddy, full size', e)); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { if (W.dead) return; PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } inAt(); }
   if (comers) await comers; if (W.dead) return;
-  if (APP.cover && !waiting() && !renderer.xr.isPresenting) { PM('family-sent'); await drawAside((fn) => fn(), () => 30, breathe); if (W.dead) return; }      // (their pictures and shapes on the graphics chip now, behind the loading screen, not in your first picture of the room)
+  if (APP.cover && !waiting() && !renderer.xr.isPresenting) { PM('family-sent'); await drawAside(asSeen, () => 30, breathe); if (W.dead) return; }      // (their pictures and shapes on the graphics chip now, behind the loading screen, not in your first picture of the room)
   if (wantStart) startMode();
   // (the family photos still to take. Behind the headset's hallway or the loading screen, where nobody's looking, the family pose for them themselves;
   //  otherwise they're in the room with you by now, so each is loaded a second time for the studio)

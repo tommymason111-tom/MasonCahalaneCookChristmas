@@ -5,8 +5,8 @@
 //                                go to the graphics chip, one to a picture. on(): is it still wanted?
 //   await shaders(o, on)         only the first bit of that
 import * as THREE from 'three';
-import { picture, onLeave } from './pace.js';
-const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
+import { picture, onLeave } from './pace.js'; import { PHONE } from './quality.js';
+const HEADSET = typeof navigator !== 'undefined' && /OculusBrowser|Quest/i.test(navigator.userAgent), WHITE = new THREE.Color(1, 1, 1), KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
 let G = null, queue = null; export const earlyFor = (game) => { G = game; quick(game.renderer); }; onLeave(() => { G = queue = null; });
 // (ASKING FOR A SHADER went through everything there is, every time, looking for what lights are on: thousands of things, for each one of them. The lights are looked for
 //  once, and remembered for a third of a second: which of them are on is still asked each time)
@@ -38,7 +38,9 @@ export async function early(o, pics = [], on = () => true) {
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
   for (const t of pics) { if (!on()) return; renderer.initTexture(t); await picture(); }
   // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
-  const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isBatchedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
-  for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
-    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } }      // (emptied first: or its numbers would go from the chip with it)
+  // (a phone: one triangle of it, squashed to nothing. The last of a shader is only made when something's really drawn with it, and an iPhone stops for that; with none of it drawn, that was still to come. The same goes for crowds of
+  //  one thing and for people, by a stand-in of the same sort)
+  const L = new Map(), P = PHONE && !HEADSET; o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isBatchedMesh && !Array.isArray(m.material) && (P ? !m.geometry.isInstancedBufferGeometry && !m.morphTargetInfluences : !m.isInstancedMesh && !m.isSkinnedMesh)) L.set(m.geometry, m); });
+  for (const [g, w] of L) { if (!on() || !G || G.scene !== scene) return; const m = w.material, b = new THREE.BufferGeometry(), q = !P ? new THREE.Mesh(b, m) : w.isInstancedMesh ? new THREE.InstancedMesh(b, m, 1) : w.isSkinnedMesh && w.skeleton ? new THREE.SkinnedMesh(b, m) : new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, P ? 3 : 0); if (P) { q.matrix.makeScale(0, 0, 0); q.receiveShadow = w.receiveShadow; if (q.isInstancedMesh && w.instanceColor) q.setColorAt(0, WHITE); if (q.isSkinnedMesh) { q.skeleton = w.skeleton; q.bindMode = 'detached'; q.bindMatrix.copy(w.bindMatrix); q.bindMatrixInverse.copy(w.bindMatrixInverse); } }
+    q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); if (q.isInstancedMesh) q.dispose(); } }      // (emptied first: or its numbers would go from the chip with it)
 }

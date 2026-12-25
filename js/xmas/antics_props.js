@@ -108,7 +108,7 @@ const SHAPE = {
 
 const GEO = {}, SHELF = {};
 // (made in this order: whatever's yours to use first)
-export async function ahead(rest, first = []) { sheet(); if (!MAT.map || MAT.map !== SHEET) { MAT.map = SHEET; } for (const id of new Set([...first, ...Object.keys(SHAPE)])) { if (GEO[id]) continue; const L = []; for (const p of SHAPE[id]()) { L.push(p); if (L.length % 3 === 0) await rest(); } await rest(); GEO[id] = join(L); await rest(); } }
+export async function ahead(rest, first = []) { sheet(); await rest(); if (!MAT.map || MAT.map !== SHEET) { MAT.map = SHEET; } for (const id of new Set([...first, ...Object.keys(SHAPE)])) { if (GEO[id]) continue; const L = []; for (const p of SHAPE[id]()) { L.push(p); if (L.length % 3 === 0) await rest(); } await rest(); GEO[id] = join(L); await rest(); } }
 export const made = (id) => !!GEO[id];
 export const IDS = Object.keys(SHAPE);
 export function fresh(id) { const m = new THREE.Mesh(GEO[id], MAT); m.name = 'trick ' + id; m.userData.id = id; m.userData.live = true; m.raycast = () => {}; m.visible = false; m.rotation.order = 'YXZ'; return m; }
