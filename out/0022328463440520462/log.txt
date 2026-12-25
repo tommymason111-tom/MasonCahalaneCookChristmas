@@ -1,0 +1,6 @@
+ed2s 6s SAYS sharper: strips could not be checked
+ed2s 60s in ok
+ed2s 114s lounge: 1 pictures, turned 9.4 degrees since the last (most 9.4) | at the edges, of 48222 dots: 0 differ from nothing left out (most 0) | in the middle: 0 (most 0) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed2s 114s front: 6 pictures, turned 6.7 degrees since the last (most 7.6) | at the edges, of 48222 dots: 2 differ from nothing left out (most 2847) | in the middle: 4 (most 2157) | black that shouldn't be: most 0 | drawn twice the same way: edges most 2, middle most 0
+ed2s 114s park: 6 pictures, turned 9.0 degrees since the last (most 10.2) | at the edges, of 48222 dots: 0 differ from nothing left out (most 0) | in the middle: 0 (most 2) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed2s 114s PROBLEMS 1 warning sharper: strips could not be checked
