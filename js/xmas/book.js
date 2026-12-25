@@ -13,7 +13,7 @@ const PAGES = [
   ['party', '🪩', 'The party button', 'Down comes the mirror ball, and everybody dances.', 'Press the little red button on the wall, in the corner by the Christmas tree.'],
   ['globe', '❄️', 'The snow globe', 'It snows. Indoors!', 'Shake the snow globe in the living room.'],
   ['wardrobe', '🚪', 'Back of the wardrobe', 'A snowy wood, a lamp post, and somebody to talk to.', ROAM + 'push through the coats. Sandy Bay: the wardrobe in the red bedroom. Tewkes Road: the corner cupboard in the spare room.'],
-  ['telly', '📺', "Nan's telly", "Every channel's got somebody you know on it.", 'Pick up the remote in the living room and change the channel.'],
+  ['telly', '📺', "Nan's telly", "Dozens of channels, and somebody you know's on some of them.", 'Pick up the remote in the living room and change the channel.'],
   ['cheats', '🎮', "Jimmy's cheat codes", 'Big heads, moon gravity, and everybody bouncy.', ROAM + "pick up Jimmy's controller in the living room."],
   ['scanner', '🏷️', "Lisa's scanner", 'Beep somebody, and see what they cost.', 'Pick up the scanner in the kitchen and point it at somebody.'],
   ['wrap', '🎁', 'Wrap somebody up', "They're a present, bow and all, till they burst out of it.", ROAM + 'take the wrapping paper by the Christmas tree round and round somebody.'],
