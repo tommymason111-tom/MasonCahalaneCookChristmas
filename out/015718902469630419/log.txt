@@ -1,0 +1,8 @@
+tg2 12s selectbox ["[OPEN] selectbox -> selectbox (79 left)","[TAKE ONE] selectbox -> minihero (78 left)","[EAT] minihero EATEN in 4 -> nothing (78 left)","[EAT] nothing -> selectbox (78 left)","[TAKE ONE] selectbox -> minihero (77 left)","[EAT] minihero EATEN in 4 -> nothing (77 left)"]
+tg2 13s nantub ["[OPEN] nantub -> nantub (94 left)","[TAKE ONE] nantub -> qstreet (93 left)","[EAT] qstreet EATEN in 4 -> nothing (93 left)","[EAT] nothing -> nantub (93 left)","[TAKE ONE] nantub -> qstreet (92 left)","[EAT] qstreet EATEN in 4 -> nothing (92 left)"]
+tg2 13s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'n')
+    at Tubs.openUp (http://localhost:33085/js/xmas/choctub.js?v=f9584f9a27:78:126)
+    at Tubs.act (http://localhost:33085/js/xmas/choctub.js?v=f9584f9a27:151:30)
+    at eval (eval at evaluate (:311:30), <anonymous>:3:127)
+ 
+tg2 13s no errors
