@@ -1,0 +1,8 @@
+pl_a9_tp7 45s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_a9_tp7 45s RESULT v1 tewkes 0 Mbps menu 1500: title 657 pressed 6890 ready 17816 (10926 after) in 38595 (31705 after) all 42524 | MB down by ready 102.3 by in 103.9 files 286 total 107.2 | busy 7417 worst 2024 after ready worst 479
+pl_a9_tp7 45s  marks menu-done 6863 | models-in 6871 | level 9686 | atlas 11791 | spawns 12348 | photos 12472 | warmup 12813 | warm-tex 13987 | warm-refl 16258 | warm-geo 16258 | warm-frame 17563 | ready 17706 | family 17773 | in-lisa 17775 | in-joan 20630 | in-tommy 23734 | in-karen 26858 | in-paul 29551 | in-michael 31716 | in-sophie 33568 | in-jimmy 36004 | photos-late 38471
+pl_a9_tp7 45s  while choosing: busy 750 stops [[2440,524]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_a9_tp7 45s  long 435+157 2440+524 6919+158 9519+2024 11543+208 11791+312 12475+472 14324+321 14654+279 14980+189 15192+246 16253+200 16454+496 18008+440 19421+479 20347+153 20636+201 20940+203 21252+321 21711+176 22608+461 24213+227 24476+264 25078+181 26138+185 26864+154 27172+234 27541+161 28600+373 29980+155 30135+283 31727+215 32062+179 32356+175 34038+298 35189+445 36432+237 39448+223 40393+313 41132+213 41345+194 43629+193
+pl_a9_tp7 45s  gpu {"shaders":97,"texs":240,"geos":426,"heap":202,"peak":0,"now":0}
+pl_a9_tp7 45s  asked for before ready: things 17: 39.1; park 11: 16.7; family 9: 16.4; ready 12: 13.4; surfaces 5: 10.5; js 211: 2.4; teddy 4: 1.6; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_a9_tp7 46s no errors
