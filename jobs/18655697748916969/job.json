@@ -1,0 +1,1 @@
+{"id": "18655697748916969", "root": "/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/trees", "script": "thg/t_py.js", "args": ["tr_sp_c", "tr_sp_c", "tools/trees/sprigs.py", "@OUT", "1900", "160", "b2,s2"], "TO": 1400, "env": {"DEV": "pc"}}
