@@ -10,6 +10,7 @@
 // It's all in Life (life.js) and their own legs and voices (character.js). Nobody's made to stay: anything that wants them has them.
 import * as THREE from 'three';
 import { CHATS, ASK, YES, NO, HMM, CUT, says } from './chats.js';
+import { FAN_CHATS } from './hero/fan.js';
 import { KIND, bag, finish, toward } from './gestures.js';
 import { onLeave } from '../pace.js';
 
@@ -37,7 +38,7 @@ export class Chatting {
     this.things = null; try { this.things = bag(life.habits); } catch (e) { console.warn('chat things', e); } }
   get me() { return this.g.me; }
   // the ones that could come up just now (not whoever you are; and in Feed Nan, Nan's busy being fed)
-  all() { const n = this.g.cast.length, m = this.g.modeId; if (this._all && this._n === n && this._m === m) return this._all; this._n = n; this._m = m; return (this._all = CHATS.filter(d => d.who.every(id => id !== this.me && this.life.who(id) && !(id === 'joan' && m === 'hangry')))); }
+  all() { const n = this.g.cast.length, m = this.g.modeId; if (this._all && this._n === n && this._m === m) return this._all; this._n = n; this._m = m; return (this._all = CHATS.concat(FAN_CHATS).filter(d => (!d.me || d.me === this.me) && d.who.every(id => id !== this.me && this.life.who(id) && !(id === 'joan' && m === 'hangry')))); }
   // nothing on, up on their feet, and not on their way to anything that matters?
   free(c) { const L = c.life && c.life.k; return c.active && !c.talkIn && !c.down && (!c.seated || this.upSoon(c)) && !c.glide && c.rag.mode === 'anim' && !!c.rag.mesh && (c.state === 'idle' || c.state === 'walk') && !c.emote && !(c.stoopK > 0.05) && !(c.gait && c.gait.nf > 0) && !c.birdPair && !c.mvNext && !((c.asideCool || 0) > this.life.t)
     && (!c.habit || !/^(fv_|nh_|hug|cuddle|doze|teddy|helpNan|nanPhone|patted|takeChoc|whisper|offerChoc|patArm)/.test(c.habit.kind)) && (!L || (c.seated ? L === 'sit' : ['none', 'start', 'wander', 'chat', 'follow'].includes(L))) && !(c.stick && c.stick.mode !== 'hand' && c.stick.mode !== 'parked' && !(c.seated && c.stick.mode === 'lean')); }
