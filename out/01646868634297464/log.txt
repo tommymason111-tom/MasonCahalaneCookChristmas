@@ -1,7 +1,0 @@
-j_bari 18s SAYS sharper: strips could not be checked
-j_bari 19s SAYS sharper: strips could not be checked
-j_bari 27s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":10454}
-j_bari 51s 
-bar here board true
-j_bari 51s errors 0
-j_bari 51s PROBLEMS 2 warning sharper: strips could not be checked
