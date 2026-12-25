@@ -1,0 +1,12 @@
+ed1t 7s SAYS sharper: strips could not be checked
+ed1t 60s in ok
+ed1t 73s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ed1t 73s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ed1t 74s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ed1t 74s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ed1t 74s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ed1t 108s lounge: 2 pictures, turned 8.6 degrees since the last (most 8.6) | at the edges, of 48222 dots: 0 differ from nothing left out (most 0) | in the middle: 1 (most 1) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed1t 108s front: 4 pictures, turned 6.9 degrees since the last (most 7.3) | at the edges, of 48222 dots: 0 differ from nothing left out (most 0) | in the middle: 0 (most 0) | black that shouldn't be: most 0 | drawn twice the same way: edges most 0, middle most 0
+ed1t 108s street: 9 pictures, turned 9.0 degrees since the last (most 14.4) | at the edges, of 48222 dots: 0 differ from nothing left out (most 1) | in the middle: 0 (most 3) | black that shouldn't be: most 0 | drawn twice the same way: edges most 1, middle most 2
+ed1t 108s PROBLEMS 6 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
