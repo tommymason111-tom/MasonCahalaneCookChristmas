@@ -551,12 +551,12 @@ export function drawLock(g, w, h, name, msg, accent, lit) {
 function teaRings(D) {
   const ct = coffeeTable(D); if (!ct) return 'no coffee table found';
   const uvs = [0, 1, 2].map(k => print(D, 96, 96, (g, w, h) => { g.clearRect(0, 0, w, h); const R2 = rng(k * 7 + 3); g.lineCap = 'round';
-    for (let r = 0; r < (k === 2 ? 2 : 1); r++) { const cx = w / 2 + (r ? 10 : 0), cy = h / 2 + (r ? -6 : 0), rad = 34 - r * 2; for (let i = 0; i < 70; i++) { const a0 = i / 70 * TAU, a1 = a0 + 0.12; g.strokeStyle = `rgba(110,70,35,${(0.25 + R2() * 0.4) * (k === 1 && a0 > 4 ? 0.2 : 1)})`; g.lineWidth = 2 + R2() * 3; g.beginPath(); g.arc(cx, cy, rad + R2() * 1.5, a0, a1); g.stroke(); }
+    for (let r = 0; r < (k === 2 ? 2 : 1); r++) { const cx = w / 2 + (r ? 10 : 0), cy = h / 2 + (r ? -6 : 0), rad = 34 - r * 2; for (let i = 0; i < 70; i++) { const a0 = i / 70 * TAU, a1 = a0 + 0.12; g.strokeStyle = `rgba(${164 + R2() * 22 | 0},${128 + R2() * 20 | 0},${82 + R2() * 18 | 0},${k === 1 && a0 > 4 ? 0.2 : 0.95})`; g.lineWidth = 2.6 + R2() * 2.6; g.beginPath(); g.arc(cx, cy, rad + R2() * 1.5, a0, a1); g.stroke(); }
       g.fillStyle = 'rgba(140,95,50,0.08)'; g.beginPath(); g.arc(cx, cy, rad - 2, 0, TAU); g.fill(); } }));
   let n = 0; const b = D.builder();
   for (let k = 0; k < 5; k++) {
     const x = ct.x0 + 0.08 + Math.random() * Math.max(0.01, ct.x1 - ct.x0 - 0.16), z = ct.z0 + 0.08 + Math.random() * Math.max(0.01, ct.z1 - ct.z0 - 0.16);
-    const sp = D.map.place(x, z, 0.085, 0.085, 0.01, { rad: 0.25, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0.005 }) || D.map.place(x, z, 0.085, 0.085, 0.004, { rad: 0.3, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0, allowUsed: true }); if (!sp) continue;
+    const sp = D.map.place(x, z, 0.085, 0.085, 0.01, { rad: 0.25, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0.005 }) || D.map.place(x, z, 0.085, 0.085, 0.004, { rad: 0.3, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0, allowUsed: true }); if (!sp || sp.x < ct.x0 + 0.055 || sp.x > ct.x1 - 0.055 || sp.z < ct.z0 + 0.055 || sp.z > ct.z1 - 0.055) continue;      // (never hanging over the edge)
     b.flat(uvs[k % 3], 0.085, 0.085, sp.x, sp.y + 0.0012, sp.z, Math.random() * TAU); n++;
   }
   D.statics.add(b);
