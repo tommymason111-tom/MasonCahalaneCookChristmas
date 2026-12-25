@@ -1,0 +1,14 @@
+a1quest 13s {"most":"11 samplers "}
+a1quest 13s in
+a1quest 19s street 6093 draws 146 triangles 268631
+a1quest 21s streetw 1355 draws 143 triangles 253863
+a1quest 27s front 6034 draws 346 triangles 1002605
+a1quest 28s fronte 1582 draws 351 triangles 1016293
+a1quest 30s garden 1527 draws 172 triangles 506949
+a1quest 32s gardenh 2198 draws 347 triangles 961472
+a1quest 34s deck 1647 draws 246 triangles 738562
+a1quest 36s side 1651 draws 232 triangles 665777
+a1quest 37s gate 1903 draws 285 triangles 861237
+a1quest 39s win 1721 draws 171 triangles 487015
+a1quest 41s close 1892 draws 121 triangles 226426
+a1quest 41s PROBLEMS 1 warning sharper: strips could not be checked
