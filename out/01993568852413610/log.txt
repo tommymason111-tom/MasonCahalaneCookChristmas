@@ -1,2 +1,0 @@
-KSMT 21s {"ms":11,"ms2":7.2,"cast":"joan -2.5,-13.5 | lisa -1.9,-5.7 | charli -1.1,-13.0 | karen -1.8,-13.4 | paul 2.8,-13.3 | michael 2.1,-13.4 | sophie -0.3,-13.4 | jimmy -2.4,-10.6","extras":null,"again":7.8}
-KSMT 21s PROBLEMS 1 warning sharper: strips could not be checked
