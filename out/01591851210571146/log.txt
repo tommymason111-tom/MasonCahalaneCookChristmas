@@ -1,3 +1,0 @@
-dt_b 52s drove 1170 m at 13: people in front 0.5 on average, nobody in front 48% of the time (longest 6 s), most at once 1; put down again 16, of those close by 0; hit without trying 1
-dt_b 52s step 3.5 ms in the middle, 99 in 100 under 20.3, worst 119.3; geometries/textures 409/325 512/351 510/362 510/366 510/366 510/372
-dt_b 52s no errors
