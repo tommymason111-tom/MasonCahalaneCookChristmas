@@ -1,7 +1,0 @@
-TWnew3 37s first load: most 995 MB at 9.9s (page 443, gpu 396, net 67, browser 76); page alone most 484, gpu 396; at the end 995 (page 443)
-TWnew3 37s first play: most 2930 MB at 29.7s (page 708, gpu 1899, net 76, browser 233); page alone most 745, gpu 1899; at the end 2911 (page 693)
-TWnew3 37s ready 9959 all in 11748
-TWnew3 74s second load: most 1310 MB at 3.5s (page 839, gpu 121, net 85, browser 252); page alone most 839, gpu 353; at the end 1160 (page 596)
-TWnew3 74s second play: most 2896 MB at 25.9s (page 711, gpu 1868, net 80, browser 223); page alone most 756, gpu 1868; at the end 2875 (page 698)
-TWnew3 74s ready 7134 all in 8633
-TWnew3 74s PROBLEMS 1 warning sharper: strips could not be checked
