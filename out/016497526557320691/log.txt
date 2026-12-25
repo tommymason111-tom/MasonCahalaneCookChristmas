@@ -1,0 +1,14 @@
+pl_b1_s_mem 33s RESULT v1 sandybay 0 Mbps menu 1500: title 345 pressed 6382 ready 10309 (3927 after) in 12417 (6035 after) all 12621 | MB down by ready 62.9 by in 62.9 files 282 total 236.7 | busy 2712 worst 813 after ready worst 135
+pl_b1_s_mem 33s  marks menu-done 6375 | models-in 6377 | level 6747 | atlas 8062 | spawns 8266 | photos 8301 | warmup 8458 | warm-tex 8920 | warm-refl 9334 | warm-geo 9334 | warm-frame 10074 | ready 10202 | family 10292 | in-lisa 10294 | in-joan 10670 | in-tommy 10947 | in-karen 11213 | in-paul 11387 | in-michael 11629 | in-sophie 11907 | in-jimmy 12154 | photos-late 12413
+pl_b1_s_mem 33s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b1_s_mem 33s  long 6711+190 7122+813 8062+155 8305+246 8569+198 8967+215 9314+174 9489+182
+pl_b1_s_mem 33s  gpu {"shaders":154,"texs":284,"geos":437,"heap":319,"peak":[981,"xm:all-in"],"now":966}
+pl_b1_s_mem 33s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 8: 12.4; family 18: 12.0; js 210: 2.4; surfaces 2: 1.7; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b1_s_mem 47s RESULT v2 sandybay 0 Mbps menu 1500: title 301 pressed 6324 ready 9440 (3116 after) in 10968 (4644 after) all 11142 | MB down by ready 0.0 by in 0.0 files 3 total 1.5 | busy 2037 worst 945 after ready worst 67
+pl_b1_s_mem 47s  marks menu-done 6318 | models-in 6320 | level 6635 | atlas 8161 | spawns 8385 | photos 8423 | warmup 8571 | warm-tex 8769 | warm-refl 8942 | warm-geo 8942 | warm-frame 9285 | ready 9367 | family 9412 | in-lisa 9414 | in-joan 9753 | in-tommy 10020 | in-karen 10185 | in-paul 10346 | in-michael 10515 | in-sophie 10641 | in-jimmy 10800 | photos-late 10948
+pl_b1_s_mem 47s  while choosing: busy 0 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b1_s_mem 47s  long 6603+170 7068+945 8161+173 8426+224
+pl_b1_s_mem 47s  gpu {"shaders":103,"texs":211,"geos":341,"heap":293,"peak":[527,"xm:all-in"],"now":527}
+pl_b1_s_mem 47s  asked for before ready: other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b1_s_mem 48s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
