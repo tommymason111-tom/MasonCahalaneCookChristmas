@@ -1,1 +1,9 @@
 b15.2 22s in {"little":[true,0,99,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":false,"sky":false,"bad":[],"programs":153}
+b15.2 47s h reception draws 162 triangles 524728 mid 162,524728 {"walls":627,"near":48,"from":35,"asked":90,"hid":16,"ready":true}
+b15.2 47s v reception draws 84 triangles 231034 
+b15.2 52s car {"id":"captur","was":[-12.1,3.9],"now":[-40,11.2,1.5707963267948966],"eye":[-40.21,1.2649999999999997,11.565]}
+b15.2 71s v car draws 393 triangles 915128 at -40.21,1.26,11.56
+b15.2 71s memory {"geometries":534,"textures":374}
+b15.2 71s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
