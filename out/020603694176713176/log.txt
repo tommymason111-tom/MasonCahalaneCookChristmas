@@ -1,9 +1,0 @@
-ny_dcs2 62s old programs 167, pictures 358, shapes 457, in the air -
-ny_dcs2 62s new programs 167, pictures 355, shapes 451, in the air -
-ny_dcs2 303s step       LIVE    154 draws 708475 tris, js 4.90 ms, chip 482.7 ms  shaders 169
-ny_dcs2 303s step       day     153 draws 710415 tris, js 2.90 ms, chip 477.4 ms -1.1% shaders 170
-ny_dcs2 303s step       sunset  154 draws 711479 tris, js 4.00 ms, chip 476.7 ms -1.2% shaders 170
-ny_dcs2 303s step       night   154 draws 712999 tris, js 3.70 ms, chip 601.5 ms 24.6% shaders 170
-ny_dcs2 304s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
-ny_dcs2 304s PROBLEMS 7 warning sharper: strips could not be checked
-   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
