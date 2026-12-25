@@ -1,0 +1,12 @@
+tc 16s SAYS sharper: strips could not be checked
+tc 34s stood pictures handed over: 1024x128 2048k x12, compressedTexSubImage2D 58k x5, compressedTexSubImage2D 230k x5, compressedTexSubImage2D 914k x3, texSubImage2D 2048k x1, compressedTexSubImage2D 84k x1, compressedTexSubImage2D 330k x1, compressedTexSubImage2D 1313k x1, compressedTexSubImage2D 5253k x1, compressedTexSubImage2D 32k x1, compressedTexSubImage2D 124k x1, compressedTexSubImage2D 493k x1
+tc 34s stood (136 pictures, processor slowed 1x)
+   picture: middle 18.8 95th 28.1 99th 45 most 45.5 | over 8 136 over 11 136 over 16 109 over 33 4 | 8 more than usual 10
+   draws 411 most 535, triangles 1783k most 2332k, shapes 478>482, pictures 349>360, programs 167>172, bits of food 36>37 (most 37, moving at once 0), bodies 163>163 contacts most 0, to the chip: pictures 29.4 MB most 2.13, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+tc 34s stood PROCESSOR TIME (135 pictures; thread clock true)
+   picture: middle 16.8 95th 22.8 99th 23.5 most 23.5 | over 8 134 over 11 134 over 16 96 over 33 0 | 8 more than usual 0
+   and side work: middle 17.8 95th 24.2 99th 29.4 most 31.4 | over 8 134 over 11 134 over 16 109 over 33 0 | 8 more than usual 3
+   every piece of work: middle 0.4 95th 19.4 99th 23.2 most 23.5 | over 8 136 over 11 134 over 16 96 over 33 0 | 8 more than usual 0
+   garbage: 5 stops over 1 ms, most 4, 0.1 a picture
+   longest: 23.5  | 23.5  | 23.4  | 23.3  | 23.2  | 23  | 22.8  | 22.7  | 21.9  | 21.9 
+tc 34s PROBLEMS 1 warning sharper: strips could not be checked
