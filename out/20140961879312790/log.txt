@@ -1,0 +1,5 @@
+ny_a3 31s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":161}
+ny_a3 32s time ["day",0,0,0]
+ny_a3 48s h tw_step day draws 220 triangles 606012 mid 220,606024 {"walls":534,"near":48,"from":81,"asked":114,"hid":15,"ready":true}
+ny_a3 48s v tw_step day draws 118 triangles 236863 
+ny_a3 48s time ["gold",0.265,0,0]
