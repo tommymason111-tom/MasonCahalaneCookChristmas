@@ -1,1 +1,2 @@
 l2 13s SAYS sharper: strips could not be checked
+l2 47s there [ true, 4, 174, 'function' ]
