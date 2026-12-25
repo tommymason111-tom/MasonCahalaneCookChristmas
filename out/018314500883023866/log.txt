@@ -2,3 +2,10 @@ nx_vr 24s in
 nx_vr 25s start [2.85,2.25,-0.75]
 nx_vr 30s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":84}
 nx_vr 31s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 35s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 37s a sweet {"n":84,"at":"sweet","held":"minihero","n2":83,"eaten":true,"after":0,"wrap":1}
+nx_vr 39s several [["minihero","minihero","minihero"],80]
+nx_vr 43s tip it up {"was":80,"left":36,"bits":26}
+nx_vr 45s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 56s radar {"asks":["ask","5.8","0.89"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"wander"],"said":["joan: Is that my tin? Wait for me!","tommy: We said that last Christmas.","sophie: And the one before.","joan: Is there a Dairy Milk in there? No rush. Well, a bit of a rush.","joan: Ooh, you ARE good to me.","tommy: I'll send you an invite.","jimmy: I could build Nan a gaming PC. She'd smash Fortnite.","sophie: I'll put \"maybe\"."]}
+nx_vr 56s PROBLEMS 1 warning sharper: strips could not be checked
