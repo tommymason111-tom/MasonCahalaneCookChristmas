@@ -1,0 +1,5 @@
+X2fT 39s built
+X2fT 59s 0 tewkes picture 34661 turned 43298 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":158,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":340,"textures":225}}
+X2fT 123s CRASHED
+X2fT 123s FAILED page.waitForFunction: Target crashed 
+X2fT 123s no errors

@@ -1,7 +1,0 @@
-SBmqs 17s tommy roam: ready-made, 1398 ms, key fin|map sandybay|108.1574sdz1bwml6d|b81df1f7f8.6b399e5c37.8ad883da80
-SBmqs 31s karen hangry: ready-made, 3404 ms, key fin|map sandybay|108.1574sdz1bwml6d|b81df1f7f8.6b399e5c37.8ad883da80
-SBmqs 45s joan roam: ready-made, 2219 ms, key fin|map sandybay|108.1574sdz1bwml6d|b81df1f7f8.6b399e5c37.8ad883da80
-SBmqs 65s jimmy fling: ready-made, 4081 ms, key fin|map sandybay fling|115.guphnhk5fu12|b81df1f7f8.6b399e5c37.8ad883da80
-SBmqs 85s lisa fling: ready-made, 3505 ms, key fin|map sandybay fling|115.guphnhk5fu12|b81df1f7f8.6b399e5c37.8ad883da80
-SBmqs 85s the ready-made map is used every time
-SBmqs 85s PROBLEMS 1 warning sharper: strips could not be checked
