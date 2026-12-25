@@ -1,3 +1,0 @@
-m_guns 11s SAYS sharper: strips could not be checked
-m_guns 800s FAILED page.evaluate: Target page, context or browser has been closed
-m_guns 800s PROBLEMS 1 warning sharper: strips could not be checked
