@@ -1,0 +1,2 @@
+cd /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/rel2990/steps
+for f in $(ls k_*.txt | grep -vE "k_(never|no|wave|yes)"); do [ -s $f ] && echo "$(basename $f .txt): $(tail -1 $f) $(grep -hE "FAILED|PROBLEMS|ERR|PAGE|MEMORY|WRONG|STUCK|CRASH" $f | grep -v "strips could not\|AudioContext" | cut -c1-260 | head -3 | tr '\n' '|')"; done; echo -n "waiting: "; for f in $(ls k_*.txt | grep -vE "k_(never|no|wave|yes)"); do [ -s $f ] || echo -n "$(basename $f .txt) "; done; echo
