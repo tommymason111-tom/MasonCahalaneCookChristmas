@@ -1,1 +1,6 @@
 HELI 24s ready true cops true in 10774 ms
+HELI 36s ["sea spots 734",{"mode":"fly","off":14,"up":33,"v":19,"lean":0.05,"tip":0.02,"lit":1,"lock":true,"spot":0.9},{"lockedShare":0.56,"near":12,"far":24,"lo":26,"hi":34,"worst":5.4,"mean":0.073,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","🚁 A helicopter! Keep out of its light","Want to go faster? Press T for TURBO","🔦 It’s got its light on you! Shake it off, or get indoors","Ten seconds out of their sight and you've lost them"]},{"mode":"fly","off":20,"up":27,"v":13,"lean":0.45,"tip":-0.02,"lit":1,"lock":true,"spot":0}]
+HELI 38s [{"d":31,"who":"the helicopter"},"sore","🚁 It’s backing off!","six seconds on, off 123","fly",25,"rocket: down after 0.9","🚁 It’s backing off!|🚁💥 Mayday! Mayday!",{"x":-111.56818701879263,"z":74.1903840904547,"wet":false}]
+HELI 39s ["down in 7.1","lies",[-112.1,0,74.4],"clear 6.4","police down"]
+HELI 42s ["off",13.033333333333298,"later off",54.948100898773696,"off",{"mode":"off","seen":[false,false,false],"snd":false,"cars":3},{"left":0}]
+HELI 43s PROBLEMS 1 warning sharper: strips could not be checked
