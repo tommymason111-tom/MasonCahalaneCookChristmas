@@ -1,0 +1,11 @@
+{
+ "what": "the headset's hallway",
+ "make": "tools/hall/bake.py, then tools/hall/pack.py",
+ "files": [
+  "assets/hall"
+ ],
+ "from": [
+  "tools/hall/*"
+ ],
+ "since": "2c7b90994"
+}
