@@ -34,6 +34,4 @@ const DRAW = {
     g.beginPath(); g.arc(0, 24, 45, Math.PI, 0); g.closePath(); g.fillStyle = '#f2820f'; g.fill(); g.beginPath(); g.arc(0, 24, 38, Math.PI, 0); g.closePath(); g.fillStyle = '#ffc52e'; g.fill(); g.beginPath(); g.arc(0, 24, 27, Math.PI, 0); g.closePath(); g.fillStyle = '#ffe07a'; g.fill();
     g.fillStyle = '#e8720c'; for (const [y, w, h] of [[24, 78, 7], [38, 58, 6.5], [51, 40, 6], [63, 23, 5.5]]) { g.beginPath(); g.roundRect(-w, y, w * 2, h, h / 2); g.fill(); } g.restore(); },
 };
-// (every word of how they're drawn: for whatever's been made from them beforehand, to know if it's still right: wardrobe.js)
-export const how = () => [star, poly, disc, cord, ...Object.values(DRAW)].join('\n');
 export function badge(g, S, id) { if (!DRAW[id]) return; g.save(); g.translate(S / 2, S / 2); g.scale(S / 206, S / 206); DRAW[id](g); g.restore(); }

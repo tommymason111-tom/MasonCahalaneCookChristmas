@@ -1,17 +1,14 @@
 // POWERS ON YOUR LEFT WRIST (the headset). Turn your wrist and look at it (wrist.js): the four to choose from; and once you've one on, what you can do and how, with a little picture of each, lit up as you do it.
 // Touch it with a finger of your other hand (or point that finger at it and pull the trigger): a power to put it on, a move to see it bigger. CHANGE goes back to the four, TAKE IT OFF is off. It's there under everything else the wrist is asked to show
 import * as V from '../vrcards.js'; import { words } from '../wrist.js'; import { picture } from '../../pace.js';
-import { WHO, offered, HEAD, NOTE } from './hero.js'; import { numbers } from './shelf.js'; import { how } from './movepics.js';
+import { WHO, offered, HEAD, NOTE } from './hero.js';
 // (its own look, plain and strong: a pale card with a dark band along the top. Nothing of the season on it)
 const INK = '#1b2530', SOFT = '#46525f', BAND = '#22303f', GREY = '#5b6875', DARK = '#33506e', STOP = '#a3262e', ROWS = 4;
 // the badges, and the little pictures of the moves (suit.js draws them): once each, kept. (also for the screen's: screen.js)
 export class Pics { constructor(H) { this.H = H; this.b = new Map(); this.m = new Map(); this.S = null; this.v = 0; }
   async start() { if (this.S || this.going) return; this.going = true; try { this.S = await import('./suit.js'); for (const id of offered()) { if (this.H.dead) return; await picture(); const c = this.S.badge(id); if (c) { c.key = id; this.b.set(id, c); this.v++; } } } catch (e) { console.warn('hero badges', e); } }
-  // (his moves' pictures, before he's in the suit. They're drawn beforehand and only copied out (shelf.js): one a picture was a wait of a dozen pictures. Not there? Drawn here, one a picture)
-  async ahead(id, moves) {
-    await this.start(); const W = WHO[id] || {}, M = moves.map(m => m.id), dots = (c) => new Uint8Array(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.buffer);
-    const L = await numbers(id, 'moves', async () => { const o = {}; for (const m of M) { if (this.H.dead) return o; await picture(); const c = this.move(id, m); if (c && self.__shelf) o[m] = dots(c); } return o; }, how(), M, [W.row, W.colours, W.trim]);
-    for (const m of M) { const k = id + '/' + m, d = L[m]; if (!d || this.m.has(k)) continue; const c = document.createElement('canvas'), n = c.width = c.height = Math.sqrt(d.length / 4); c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(d.buffer, d.byteOffset, d.length), n, n), 0, 0); this.m.set(k, c); } }
+  // (his moves' pictures, before he's in the suit: one a picture)
+  async ahead(id, moves) { await this.start(); for (const m of moves) { if (this.H.dead) return; await picture(); this.move(id, m.id); } }
   badge(id) { return this.b.get(id) || null; }
   move(id, m) { const k = id + '/' + m; let c = this.m.get(k); if (c === undefined && this.S) { try { c = this.S.pic(id, m) || null; } catch (e) { c = null; } this.m.set(k, c); } return c || null; } }
 
