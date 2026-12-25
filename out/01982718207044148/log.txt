@@ -1,6 +1,0 @@
-seo 14s never answered: tewkes.geo.tex?v=ee731e262a
-seo 106s karen:tewkes:hangry (got ready: sandybay): NOT IN after 90 s: STUCK, 0 there; 0 shaders
-seo 106s    bulbs: 0:0
-seo 106s    
-seo 106s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
