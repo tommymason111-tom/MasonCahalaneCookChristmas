@@ -1,0 +1,32 @@
+LlaneF 17s NEW lisa:sandybay:fling: button at 2 s, title 0 ms, last card at 3203; IN 8517 ms after the last card, 8 there
+LlaneF 17s    TITLE: 3 ms, fair 3 (ran 0, stood in line 0; graphics ran 3, in line 0)
+LlaneF 17s    CARDS: 3209 ms, fair 3082 (ran 1897, stood in line 127; graphics ran 2186, in line 296)
+LlaneF 17s    AFTER THE LAST: 8481 ms, fair 8109 (ran 4552, stood in line 372; graphics ran 11246, in line 2396)
+LlaneF 17s    FIRST SECONDS: 3082 ms, fair 2988 (ran 1638, stood in line 94; graphics ran 1878, in line 301)
+LlaneF 17s    130 shaders; early 75
+LlaneF 17s    choosing: 176 pictures, gap middle 17 1in20 33 worst 110, over 50: 3 over 100: 1; own middle 1.1
+LlaneF 17s    lights: 289 pictures, gap middle 25 1in20 68 worst 252, over 50: 41 over 100: 2; own middle 1.0
+LlaneF 17s    house: 93 pictures, gap middle 30 1in20 49 worst 63, over 50: 4 over 100: 0; own middle 13.2
+LlaneF 17s    own in the house, each half second: 15.3 17.2 12.4 13.6 14.4 10.6
+LlaneF 37s NEW joan:sandybay:roam: button at 1 s, title 0 ms, last card at 3543; IN 10222 ms after the last card, 8 there
+LlaneF 37s    TITLE: 3 ms, fair 1 (ran 1, stood in line 2; graphics ran 4, in line 0)
+LlaneF 37s    CARDS: 3499 ms, fair 3358 (ran 2280, stood in line 141; graphics ran 2359, in line 330)
+LlaneF 37s    AFTER THE LAST: 10225 ms, fair 7704 (ran 4195, stood in line 2521; graphics ran 7208, in line 5732)
+LlaneF 37s    FIRST SECONDS: 3126 ms, fair 2700 (ran 1513, stood in line 426; graphics ran 1647, in line 992)
+LlaneF 37s    150 shaders; early 71
+LlaneF 37s    choosing: 181 pictures, gap middle 17 1in20 45 worst 168, over 50: 6 over 100: 1; own middle 1.1
+LlaneF 37s    lights: 310 pictures, gap middle 27 1in20 82 worst 163, over 50: 51 over 100: 9; own middle 1.1
+LlaneF 37s    house: 84 pictures, gap middle 33 1in20 65 worst 80, over 50: 11 over 100: 0; own middle 14.8
+LlaneF 37s    own in the house, each half second: 19.0 15.7 15.6 14.3 18.1 13.1
+LlaneF 59s NEW jimmy:tewkes:roam: button at 2 s, title 0 ms, last card at 3497; IN 12751 ms after the last card, 8 there
+LlaneF 59s    TITLE: 4 ms, fair 1 (ran 3, stood in line 3; graphics ran 4, in line 0)
+LlaneF 59s    CARDS: 3492 ms, fair 2807 (ran 1749, stood in line 685; graphics ran 2179, in line 1281)
+LlaneF 59s    AFTER THE LAST: 12741 ms, fair 8962 (ran 4536, stood in line 3779; graphics ran 10578, in line 12516)
+LlaneF 59s    FIRST SECONDS: 3104 ms, fair 2162 (ran 1204, stood in line 942; graphics ran 1255, in line 1610)
+LlaneF 59s    143 shaders; early 82
+LlaneF 59s    choosing: 167 pictures, gap middle 18 1in20 44 worst 145, over 50: 5 over 100: 1; own middle 1.2
+LlaneF 59s    lights: 341 pictures, gap middle 31 1in20 90 worst 161, over 50: 76 over 100: 14; own middle 1.0
+LlaneF 59s    house: 69 pictures, gap middle 37 1in20 81 worst 113, over 50: 22 over 100: 1; own middle 19.1
+LlaneF 59s    own in the house, each half second: 20.4 23.1 33.2 18.7 12.7 14.6
+LlaneF 59s PROBLEMS 6 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
