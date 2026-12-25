@@ -647,7 +647,7 @@ let hung = null; const wakeHung = () => { if (hung || W.dead) return; import('./
 let antics = null; const wakeAntics = () => { if (antics || W.dead || SEL.mode === 'fling') return; import('./antics.js').then(m => { if (!W.dead && !antics) antics = game.antics = XM.antics = new m.Antics(game, { everyone, mode: () => mode }); }).catch(e => console.warn('antics', e)); };      // (everybody's own tricks, on their own button: antics.js)
 let mum = null; const wakeMum = () => { if (mum || W.dead || SEL.mode === 'fling') return; import('./mumcalls.js').then(m => { if (!W.dead && !mum) mum = game.mum = XM.mum = new m.MumCalls(game); }).catch(e => console.warn('mum', e)); };      // (Michael's mum rings him: mumcalls.js)
 let extras = null; const wakeExtras = () => { if (extras || W.dead) return; import('./extras/extras.js').then(m => { if (W.dead || extras) return; extras = game.extras = new m.Extras(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose, zoom, details: () => details }); return extras.load(); }).catch(e => console.warn('extras', e)); };      // (little things to find, fetched once you're in: extras/extras.js)
-let hero = null, heroing = false, heroAsked = false; const wakeHero = () => { if (hero || heroing || W.dead || SEL.mode !== 'roam' || ME !== 'jimmy') return; heroing = true; import('./hero/hero.js').then(m => { if (!W.dead && SEL.mode === 'roam') hero = game.hero = m.open(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose: () => loose, still: () => XM.allIn && !hushed() }); }).catch(e => console.warn('hero', e)).finally(() => { heroing = false; }); };      // (Jimmy's powers: his menu's there half a second after he is, before the rest of the family; the file's fetched while the door's still shut: hero/hero.js)
+let glassy = null, hero = null, heroing = false, heroAsked = false; const wakeHero = () => { if (hero || heroing || W.dead || SEL.mode !== 'roam' || ME !== 'jimmy') return; heroing = true; import('./hero/hero.js').then(m => { if (!W.dead && SEL.mode === 'roam') hero = game.hero = m.open(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose: () => loose, still: () => XM.allIn && !hushed() }); }).catch(e => console.warn('hero', e)).finally(() => { heroing = false; }); };      // (Jimmy's powers: his menu's there half a second after he is, before the rest of the family; the file's fetched while the door's still shut: hero/hero.js)
 let traffic = null, trafficking = false; const wakeTraffic = () => { if (traffic || trafficking || W.dead || !driving || !room.park || SEL.mode !== 'roam') return; trafficking = true; import('./traffic.js').then(m => m.Traffic.open(game, { driving, camera, renderer, mode: () => SEL.mode })).then(t => { if (!t) return; if (W.dead) return t.dispose(); traffic = game.traffic = XM.traffic = t; }).catch(e => console.warn('traffic', e)); };      // (the neighbours out in their cars: traffic.js)
 // a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
 const _dr = new THREE.Ray();
@@ -1102,8 +1102,10 @@ function frame(simDt) {
   quality.frame && quality.frame(simDt, false, camera);
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (xr && APP.ui) APP.ui.late();
+  if (glassy) glassy.update(dt);      // (you, and whoever's in the room, in the mirrors: levels/glass_live.js. Last of all: everything's where it'll be drawn)
   if (simDt == null) look.render(scene, camera);
 }
+function wakeGlass() { if (glassy || W.dead) return; import('../levels/glass_live.js').then(m => { if (!W.dead) glassy = XM.glass = new m.GlassLive(game); }).catch(e => console.warn('mirrors', e)); }
 
 // ---------------- the family arrive ----------------
 // EVERYBODY'S THERE WHEN YOU ARE (the owner, 25 Dec: "i need them to be right away not a few seconds to spawn in"): they're all brought in before
@@ -1256,7 +1258,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeAntics, 400, gone); calmly(wakeNotes, 1000, gone); calmly(wakeGlass, 2200, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeMoving, 3000, gone); calmly(wakeTraffic, 3500, gone); calmly(wakeHung, 5000, gone); wakeHero(); calmly(wakeMum, 7000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
