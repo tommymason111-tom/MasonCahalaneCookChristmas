@@ -1,0 +1,2 @@
+Y1i 12s SAYS sharper: strips could not be checked
+Y1i 27s in ["mighty",false,["walker","heli","shield","walker","squad","flyer","squad"]]

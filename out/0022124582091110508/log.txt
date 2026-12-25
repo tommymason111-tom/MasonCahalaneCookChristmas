@@ -1,0 +1,21 @@
+fb1 37s ready on mighty powers true broke false
+fb1 43s who folkhit true, family lisa,joan,tommy,charli,karen,paul,michael,sophie, neighbours 1, first hettie, teddy true, crowds 0
+fb1 44s LASER EYES on each {"hettie":14,"solid":42}
+    hettie: stood went 0.1 m, up 0.1, on feet - s, back 0.0, soot 1 frizz [>hop] "Ow! You cheeky little sod!"
+    tommy: stood went 1.8 m, up 0.0, on feet - s, back NOT, soot 0 [] ""
+    michael: stood went 1.1 m, up 0.1, on feet - s, back 0.0, soot 0 [] ""
+    joan: stood went 0.1 m, up 0.0, on feet - s, back 0.0, soot 0 [] ""
+fb1 49s ... and later 
+    hettie: stood went 6.3 m, up 0.1, on feet - s, back NOT, soot 1 frizz [>hop>run>back] "Ow! You cheeky little sod!"
+    tommy: stood went 11.7 m, up 0.0, on feet - s, back NOT, soot 0 [] ""
+    michael: stood went 10.1 m, up 0.1, on feet - s, back NOT, soot 0 [] "wobble"
+    joan: stood went 0.7 m, up 0.0, on feet - s, back 0.0, soot 0 [] "chatter"
+fb1 53s kept on Tommy, and on Michael 
+    hettie: stood went 0.0 m, up 0.0, on feet - s, back 0.0, soot 0 [] ""
+    tommy: stood went 12.0 m, up 0.0, on feet - s, back NOT, soot 0 [] ""
+    michael: stood went 10.4 m, up 0.0, on feet - s, back NOT, soot 0 [] "Forty years I did that round. Never on Christmas Day."
+    joan: stood went 0.6 m, up 0.0, on feet - s, back 0.0, soot 0 [] "chatter"
+fb1 56s PUNCH the neighbour, face on 
+    hettie: over went 3.8 m, up 1.6, on feet 5.2 s, back NOT, soot 0 stars [>thrown>back] "What the FUCK was that for?!"
+fb1 56s suit off patches out 0 people 0
+fb1 56s no errors
