@@ -1,0 +1,20 @@
+r7 45s there [ 'on', true, 9, true, 213 ]
+r7 47s C one of the police [[-15.895012690636475,71.18250425422092],true,"drive",8,true] 2s
+r7 60s   rocket 1 {"hp":5.32,"mode":"drive","rockets":1,"singed":false,"slow":{"most":24,"at":1,"usual":6.3,"n":27},"on":true,"x":-20.9718439922294,"z":72.7389361422582} 1s
+r7 64s    close to 1 2s
+r7 68s    off again 1 0s
+r7 69s   rocket 2 {"hp":2.65,"mode":"drive","rockets":2,"singed":true,"slow":{"most":10.3,"at":10,"usual":5.7,"n":27},"on":true,"x":-18.53202708526001,"z":73.3035166854044} 0s
+r7 73s    close to 1 2s
+r7 75s    off again 1 0s
+r7 76s   rocket 3 {"hp":-0.03,"mode":"dead","rockets":0,"singed":false,"slow":{"most":11.7,"at":9,"usual":5.2,"n":27},"on":true,"x":-18.074597985056926,"z":74.6182533043866} 0s
+r7 80s   over {"on":true,"mode":"dead","a":274,"still":true,"y":0.25} 2s
+r7 82s   used again {"w":false,"flip":false,"mat":true,"pane":true,"pos":[0,0,0],"wh":[0,0,0]} 0s
+r7 86s R the lot of them in it {"stage":"run","in":8,"all":8,"cl":1.69,"tucked":false,"at":[21.83,36.36]} 2s
+r7 97s   bang 1 0s
+r7 114s    mine [{"w":false,"a":null,"y":null,"still":null,"x":21.83,"z":36.36,"adrift":false,"harm":0,"into":0},{"w":true,"a":68,"y":1.26,"still":false,"x":21.51,"z":37.33,"adrift":true,"harm":0,"into":0.22},{"w":true,"a":159,"y":1.57,"still":false,"x":21.51,"z":37.33,"adrift":false,"harm":0,"into":0},{"w":true,"a":244,"y":0.56,"still":false,"x":21.51,"z":37.33,"adrift":false,"harm":0,"into":0},{"w":true,"a":275,"y":0.3,"still":true,"x":21.51,"z":37.33,"adrift":false,"harm":0,"into":0}]
+r7 114s   them {"slow":{"most":43.5,"at":93,"usual":10.1,"n":123},"stage":"collect","did":"FIND ANOTHER CAR · they're all fine","aboard":0,"them":["j wait recover 3.5m y0.7","k wait recover 4.7m y0.6","j wait recover 6.4m y0.7","c wait recover 5.1m y0.7","l wait recover 5.3m y0.6","s wait recover 4.3m y0.8","m wait recover 3.5m y0.7","p wait recover 4.0m y0.6"]} 0s
+r7 135s   another car, and in they get {"at":[1.55,5.8,0],"when":[8,8,8,8,8,8,8,8],"s":true,"stage":"run","aboard":8,"all":8,"them":"j in idle anim, k in idle anim, j in idle anim, c in idle anim, l in idle anim, s in idle anim, m in idle anim, p in idle anim","old":{"w":true,"in":true}} 21s
+r7 140s   the old one goes back {"n":2,"now":1,"L":0,"D":10} 1s
+r7 142s M begun again with three of them gone up {"n":3,"L":0,"live":0,"KL":0,"back":[0,0,0],"wreck":[false,false,false]} 2s
+r7 143s   and in the house stopped "off" 1s
+r7 143s no errors
