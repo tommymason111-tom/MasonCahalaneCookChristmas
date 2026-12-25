@@ -1,7 +1,0 @@
-fir2_c 0s python there after 0 s, cores 4
-fir2_c 17s [ c 333 625 [-0.12396465241909027, 0.165438711643219, -0.004301672801375389, 0.5386236906051636]
-[ done
-fir2_c 17s back boughs.c.json 91
-fir2_c 17s back c.exr 1511784
-fir2_c 17s done in 17 s
-fir2_c 17s no errors
