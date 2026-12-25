@@ -516,7 +516,7 @@ const HALO_MAT = (() => { const c = document.createElement('canvas'); c.width = 
   m.customProgramCacheKey = () => 'halo-billboard3';
   return m; })();
 export const foodGlow = (t) => { HALO_MAT.opacity = 0.34 + Math.sin(t * 2.6) * 0.12; };
-const _sf = {}, _bc = new THREE.Vector3(), _bp = new THREE.Vector3();
+const _sf = {}, _bc = new THREE.Vector3(), _bp = new THREE.Vector3(), _ff = new THREE.Frustum(), _fm = new THREE.Matrix4(), _fs = new THREE.Sphere(new THREE.Vector3(), 1.2);
 const HALO_MAX = 2048, _hm = new THREE.Matrix4(), _hp = new THREE.Vector3(), _hq = new THREE.Quaternion(), _hs = new THREE.Vector3();
 function haloLayer(scene) {
   const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1, 1, 2), HALO_MAT, HALO_MAX);
@@ -591,8 +591,12 @@ export class ItemManager {
   // the picture's drawn (scene.onBeforeRender: everything's in its final place by then, for whichever camera's
   // drawing). Each food's own shape stays where it was (the game moves it, holds it, scales it as it's eaten), just
   // not drawn itself. The close-up / far-away detail is picked the same way the LOD did (HI_NEAR from the camera).
+  // (In a headset only what could be in view is drawn: it was all of it whichever way you faced, 44 draws a picture with the whole kitchen behind you. The view's the one
+  // everything else is held up against (both eyes'), with over a metre to spare round each. Never till a batch has been drawn whole a few times, so nothing's sent to
+  // the chip as you turn; and never for a mirror or a camera, which can be drawn halfway through the headset's own picture and see other food. every: the phone's in your hand, and its
+  // camera draws what's in these batches as they are, whichever way it's pointing: extras/phone.js)
   syncDraw(camera) {
-    const B = this.batches; for (const b of B.values()) b.n = 0;
+    const B = this.batches, F = this.inView = camera.isArrayCamera && !this.every ? _ff.setFromProjectionMatrix(_fm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)) : null; for (const b of B.values()) b.n = b.all = 0;
     const cam = _bc.setFromMatrixPosition(camera.matrixWorld), zoom = camera.zoom || 1;
     for (const it of this.items) {
       const o = it.obj; if (it.dead || !o.parent) continue;
@@ -608,15 +612,15 @@ export class ItemManager {
         m.updateWorldMatrix(true, false); this.inBatch(m);      // (not drawn itself: moved to a layer no camera draws. It used to be hidden, which the check above then took for 'hidden for a moment', so a plain-shaped food (no near/far versions: the pudding, the selection box...) vanished for good after the first picture, on the table and in your hand)
       }
     }
-    for (const b of B.values()) { if (!b.im) continue; b.im.count = b.n; b.im.visible = b.n > 0; if (b.n) b.im.instanceMatrix.needsUpdate = true; }
+    for (const b of B.values()) { if (!b.im) continue; b.im.count = b.n; b.im.visible = b.n > 0; if (b.n) b.im.instanceMatrix.needsUpdate = true; if (F && b.whole > 0) b.whole--; }
   }
-  inBatch(m) { m.layers.set(31); const B = this.batches; let b = B.get(m.geometry); if (!b) B.set(m.geometry, b = { im: null, n: 0, cap: 0, mat: m.material, order: m.renderOrder });
-    if (b.n >= b.cap) this.growBatch(b, m.geometry, Math.max(8, b.cap * 2)); b.im.setMatrixAt(b.n++, m.matrixWorld); }
+  inBatch(m) { m.layers.set(31); const B = this.batches; let b = B.get(m.geometry); if (!b) B.set(m.geometry, b = { im: null, n: 0, all: 0, whole: 0, cap: 0, mat: m.material, order: m.renderOrder });
+    if (b.all >= b.cap) this.growBatch(b, m.geometry, Math.max(8, b.cap * 2)); b.all++; if (this.inView && !b.whole) { _fs.center.setFromMatrixPosition(m.matrixWorld); if (!this.inView.intersectsSphere(_fs)) return; } b.im.setMatrixAt(b.n++, m.matrixWorld); }
   growBatch(b, geo, cap) {
     const im = new THREE.InstancedMesh(geo, b.mat, cap); im.material = sameFor(b.mat, im); im.renderOrder = b.order || 0; im.frustumCulled = false; im.raycast = () => {}; im.name = 'food batch'; im.count = 0;
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     if (b.im) { im.instanceMatrix.array.set(b.im.instanceMatrix.array.subarray(0, b.n * 16)); this.scene.remove(b.im); b.im.dispose(); }
-    b.im = im; b.cap = cap; this.scene.add(im);
+    b.im = im; b.cap = cap; b.whole = 4; this.scene.add(im);
   }
   // WHAT'S UNDER IT, AS IT'S DRAWN: a sofa, a chair, a bed, a bin's lid. They've no box for food to land on (or one that's only roughly their shape),
   // so it used to go down through them to the floor. The highest flat thing between where it was and its lowest point, if there's enough of it to
