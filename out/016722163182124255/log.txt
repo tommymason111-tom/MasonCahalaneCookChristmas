@@ -1,0 +1,11 @@
+nx_vr 11s in
+nx_vr 11s start [2.85,2.25,-0.75]
+nx_vr 13s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":82}
+nx_vr 14s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 16s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 17s a sweet {"n":82,"at":"sweet","held":"minihero","n2":81,"eaten":true,"after":0,"wrap":0}
+nx_vr 19s several [["sweetwrap","minihero","minihero"],79]
+nx_vr 21s tip it up {"was":79,"left":35,"bits":26}
+nx_vr 23s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 31s radar {"asks":["ask","3.5","0.85"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"sit"],"said":["joan: Is that my tin? Wait for me!","lisa: I can't tell you that, Paul. I'd lose my job.","joan: Is there a Creme Egg in there? No rush. Well, a bit of a rush.","joan: Lovely. That'll keep me going till dinner.","sophie: Mum, stop. I can find my own boyfriend. ...Who were you going to say?","lisa: ...Half past seven. By the bread.","paul: You're a saint, you are."]}
+nx_vr 31s PROBLEMS 1 warning sharper: strips could not be checked
