@@ -1,0 +1,15 @@
+exec(open('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ld/edit9.py').read().split("# ---- the hallway")[0])
+reps('js/xmas/main.js',[
+("async function make(id, again = false) {","async function make(id, again = false, early = false) {      // (early: got ready before the last card, so there's no harm in leaving them for now)"),
+("for (const t = performance.now(); !c.rag.mesh && performance.now() - t < 40000;) { if (gone && AHEAD) { c.dispose(); if (again) throw new Error('no model: ' + id); return make(id, true); } if (W.dead) {",
+ "for (const t = performance.now(); !c.rag.mesh && performance.now() - t < 40000;) { if (gone && AHEAD) { c.dispose(); if (again) throw new Error('no model: ' + id); return make(id, true, early); } if (W.dead || (early && W.alone)) {"),
+("const kin = (async () => { for (const id of ORDER) { if (W.dead) break; try { const m = await make(id); if (m) made.set(id, m); } catch (e) { console.warn('ahead ' + id, e); if (W.dead) throw e; } } })();",
+ """const came = new Map(ORDER.map(id => [id, fetchModel(FAMILY[id].model).then(() => id, () => id)])); let on; const alone = new Promise(r => { on = r; });      // (whoever's come down first is made first)
+  const kin = (async () => { while (came.size && !W.dead) { const id = await Promise.race([...came.values(), alone]); if (!id) break; try { const m = await make(id, false, true); if (m) made.set(id, m); } catch (e) { console.warn('ahead ' + id, e); if (W.dead) throw e; } came.delete(id); } })();
+  // (somebody whose files have stopped coming: once all the rest's done and every card's been picked, five seconds of nothing coming down, or fifteen whatever, and the house is on without them. They come in by themselves after)
+  const notForEver = async (rest) => { await Promise.allSettled(rest); await W.who; for (let t = 0, still = 0, was = line.came(); came.size && !W.dead; ) { await sleep(200); t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (still < 5000 && t < 15000) continue; console.warn('the house: on without waiting for ' + [...came.keys()].join(' ')); W.alone = true; break; } on(null); };"""),
+("try { await Promise.all([kin, bits, WARM]); } catch (e) {","if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) {"),
+("let t = 0, k = 0, at = 0, end, r = null, what = 'people';","let t = 0, k = 0, at = 0, heard = 0, was = line.came(), end, r = null, what = 'people';"),
+("if (n > k + 0.001) { k = n; at = t; } if (t >= 40000 || (t >= 20000 && t - at >= 5000)) go(false);","if (n > k + 0.001) { k = n; at = t; } if (line.came() !== was) { was = line.came(); heard = t; } if (t >= 40000 || (t - at >= 5000 && (t >= 20000 || (what === 'people' && t - heard >= 5000)))) go(false);"),
+("seconds if the bulbs have stopped coming on, forty if they haven't (not","seconds if the bulbs have stopped coming on, forty if they haven't, or five if it's somebody we're waiting for and nothing at all's coming down (not"),
+])
