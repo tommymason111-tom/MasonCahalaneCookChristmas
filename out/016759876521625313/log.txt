@@ -1,1 +1,2 @@
 lg2_p2qpo 23s SAYS sharper: strips could not be checked
+lg2_p2qpo 52s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
