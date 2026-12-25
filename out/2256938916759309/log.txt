@@ -11,3 +11,19 @@ plg_look2 123s before words drawn
 plg_look2 125s before beach drawn
 plg_look2 125s before beach2 drawn
 plg_look2 126s before trunk drawn
+plg_look2 192s after wait 41 s, {"tricks":true,"scanner":true,"trunk":true,"suitcase":true,"headset":true} sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase phone scooter plug headset trunk true
+plg_look2 192s after put ok
+plg_look2 192s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+plg_look2 192s after headset drawn
+plg_look2 193s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+plg_look2 193s after scanner drawn
+plg_look2 194s after sheet drawn
+plg_look2 195s after tricksheet drawn
+plg_look2 195s after tricks drawn
+plg_look2 196s after suitcase drawn
+plg_look2 196s after words drawn
+plg_look2 197s after beach drawn
+plg_look2 207s after beach2 drawn
+plg_look2 208s after trunk drawn
+plg_look2 208s PROBLEMS 3 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
