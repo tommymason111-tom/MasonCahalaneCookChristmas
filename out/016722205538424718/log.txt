@@ -14,3 +14,21 @@ bartex 77s coffee after {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act"
 bartex 77s milk before {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
 bartex 79s milk after {"do":"","at":"","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 26
 bartex 79s till before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 80s till after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.57,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 7
+bartex 80s till2 before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 80s till2 after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 7
+bartex 81s wash before {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 81s wash after {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 4
+bartex 82s wash2 before {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 84s wash2 after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 10
+bartex 84s blender before {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 84s blender after {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 7
+bartex 85s towel before {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 88s towel after {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 12
+bartex 89s bell before {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 89s bell after {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 7
+bartex 90s handles {"arms":[32,32],"near":true}
+bartex 91s away and back [["here",true,49],"here",true,49,"🥃 ADD GIN"]
+bartex 91s PROBLEMS 3 warning EMPTY PICTURE watch put on at 4 s
+   warning sharper: strips could not be checked
+   soda: White rum and cola
