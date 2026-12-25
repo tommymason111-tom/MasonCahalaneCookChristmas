@@ -1,0 +1,9 @@
+b2_lamps_2 0s python there after 0 s, cores 4
+b2_lamps_2 475s [   1.5] house 314009
+[   1.5] lit by ['lamps'] 16
+[ 243.0] flat things lit (992, 2048, 3)
+[ 473.3] air lit 207566
+b2_lamps_2 475s back lamps_2_air.npy 7472504
+b2_lamps_2 475s back lamps_2_flat.npy 12189824
+b2_lamps_2 476s done in 475 s
+b2_lamps_2 476s no errors
