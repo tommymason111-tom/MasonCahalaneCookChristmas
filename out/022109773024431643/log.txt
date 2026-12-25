@@ -1,5 +1,0 @@
-ti_q 4s page {"body":"","scene":"block","going":7,"session":false,"menuJS":"function"}
-ti_q 14s hallway {"body":"in-vr playing hangry-on","scene":"none","going":0,"session":true,"menuJS":"function"}
-ti_q 30s in the house {"body":"ready in-vr playing","on":true,"scene":"none"}
-ti_q 30s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked

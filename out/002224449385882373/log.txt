@@ -1,0 +1,4 @@
+cap10 34s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:60079","ecosport:true:65390","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
+cap10 65s sun {"out":[[0.9767918285526347,"0.1,-0.18,-0.98"],[0.9770122331406476,"0.2,-0.18,-0.96"]],"beaming":true,"what":null,"L":[],"hit":null,"top":0,"count":{"cut":0,"up":0,"worst":3.0886415647886456},"progs":222}
+cap10 66s back {"L":0,"live":0,"traffic":0,"parked":["captur,,false,true,true","ecosport,,false,true,true","juke,,false,true,true","bmw,,false,true,true"]}
+cap10 66s no errors
