@@ -7,3 +7,6 @@ C1b 99s old SUIT AND FIGHT 40 s, turning suit on 5 ms, bad 3 pictures 2337 usual
 C1b 120s new in 150 shaders, quality medium, headset true, version 2.129.0
 C1b 120s new opened after 20.1 s
 C1b 140s new FIRST 20 s, turning pictures 963 usual 9.3 one in 20 15.3 one in 100 19.2 worst 32 24 24 over 13.9 8.1% over 25 1 | gaps one in 100 45.1 worst 67
+C1b 160s new GARDEN 20 s, turning pictures 1145 usual 6.7 one in 20 12.1 one in 100 16.2 worst 40 35 23 over 13.9 2.0% over 25 2 | gaps one in 100 40.1 worst 84
+C1b 200s new SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 0 pictures 2470 usual 6.1 one in 20 11.8 one in 100 14.4 worst 32 25 23 over 13.9 1.1% over 25 1 | gaps one in 100 37.8 worst 91
+C1b 200s PROBLEMS 1 warning sharper: strips could not be checked
