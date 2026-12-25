@@ -1,1 +1,31 @@
 dr_tewkes_36 48s 90 doors, trying 36 to 54
+dr_tewkes_36 132s go 1: before middle 9.6 1in20 16.7; opening middle 10.4 1in20 17.2 worst 49; shutting middle 9.6 1in20 16.7 worst 24
+dr_tewkes_36 132s   the cupboard over the bed @5.7,-9.1: usual 10.1, worst 49 ms (in that one: 0 shaders, 22 pictures, 23 buffers, 1368 KB); in all 0 shaders, 1532 picture sends, most 1368 KB in one, 82 KB each
+dr_tewkes_36 132s   a cupboard @-2.4,-8.2: usual 13.0, worst 37 ms (in that one: 0 shaders, 22 pictures, 13 buffers, 144 KB); in all 0 shaders, 1322 picture sends, most 195 KB in one, 77 KB each
+dr_tewkes_36 132s   Nan's wardrobe @4.1,-6.7: usual 11.5, worst 28 ms (in that one: 0 shaders, 20 pictures, 13 buffers, 136 KB); in all 0 shaders, 1580 picture sends, most 158 KB in one, 75 KB each
+dr_tewkes_36 132s   a wardrobe @1.2,-7.9: usual 12.3, worst 26 ms (in that one: 0 shaders, 20 pictures, 14 buffers, 137 KB); in all 0 shaders, 1360 picture sends, most 158 KB in one, 75 KB each
+dr_tewkes_36 132s   Nan's wardrobe @3.3,-10.5: usual 10.7, worst 24 ms (in that one: 0 shaders, 35 pictures, 16 buffers, 155 KB); in all 1 shaders, 1479 picture sends, most 1295 KB in one, 97 KB each
+dr_tewkes_36 132s   a cupboard @-2.4,-8.3: usual 13.6, worst 26 ms (in that one: 0 shaders, 20 pictures, 16 buffers, 137 KB); in all 0 shaders, 1324 picture sends, most 2257 KB in one, 122 KB each
+dr_tewkes_36 132s   a wardrobe @2,-8: usual 13.9, worst 24 ms (in that one: 0 shaders, 20 pictures, 14 buffers, 136 KB); in all 0 shaders, 1284 picture sends, most 2205 KB in one, 139 KB each
+dr_tewkes_36 132s   a wardrobe @2.1,-8: usual 13.0, worst 22 ms (in that one: 0 shaders, 20 pictures, 16 buffers, 157 KB); in all 0 shaders, 1369 picture sends, most 2215 KB in one, 197 KB each
+dr_tewkes_36 132s   the wardrobe @1.1,-4.8: usual 12.4, worst 21 ms (in that one: 0 shaders, 22 pictures, 17 buffers, 2197 KB); in all 0 shaders, 1605 picture sends, most 2197 KB in one, 178 KB each
+dr_tewkes_36 132s   the wardrobe @1.1,-6.1: usual 12.0, worst 20 ms (in that one: 0 shaders, 21 pictures, 16 buffers, 158 KB); in all 0 shaders, 1562 picture sends, most 2206 KB in one, 187 KB each
+dr_tewkes_36 132s   a wardrobe @1,-7.6: usual 12.7, worst 21 ms (in that one: 0 shaders, 20 pictures, 18 buffers, 168 KB); in all 0 shaders, 1504 picture sends, most 2205 KB in one, 134 KB each
+dr_tewkes_36 132s   the wardrobe @1.1,-4.7: usual 12.4, worst 21 ms (in that one: 0 shaders, 21 pictures, 15 buffers, 148 KB); in all 0 shaders, 1596 picture sends, most 177 KB in one, 71 KB each
+dr_tewkes_36 132s   shaders made on opening: Nan's wardrobe 1
+dr_tewkes_36 132s go 2: before middle 10.9 1in20 14.1; opening middle 10.4 1in20 14.0 worst 49; shutting middle 10.3 1in20 13.9 worst 19
+dr_tewkes_36 132s   the cupboard over the bed @5.7,-9.1: usual 10.9, worst 49 ms (in that one: 0 shaders, 22 pictures, 22 buffers, 1353 KB); in all 0 shaders, 1489 picture sends, most 1353 KB in one, 92 KB each
+dr_tewkes_36 132s   a cupboard @-2.4,-8.2: usual 12.0, worst 33 ms (in that one: 0 shaders, 19 pictures, 13 buffers, 127 KB); in all 0 shaders, 1484 picture sends, most 2196 KB in one, 97 KB each
+dr_tewkes_36 132s   Nan's wardrobe @4.1,-6.7: usual 11.7, worst 20 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 137 KB); in all 0 shaders, 1539 picture sends, most 166 KB in one, 74 KB each
+dr_tewkes_36 132s   Nan's wardrobe @4.1,-6.9: usual 12.5, worst 20 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 127 KB); in all 0 shaders, 1524 picture sends, most 2204 KB in one, 122 KB each
+dr_tewkes_36 132s   a wardrobe @1.2,-7.9: usual 11.5, worst 18 ms (in that one: 0 shaders, 20 pictures, 18 buffers, 168 KB); in all 0 shaders, 1620 picture sends, most 186 KB in one, 79 KB each
+dr_tewkes_36 132s   Nan's wardrobe @3.3,-10.3: usual 10.9, worst 17 ms (in that one: 0 shaders, 18 pictures, 21 buffers, 156 KB); in all 0 shaders, 1514 picture sends, most 156 KB in one, 70 KB each
+dr_tewkes_36 132s   a wardrobe @2.1,-8: usual 11.5, worst 18 ms (in that one: 0 shaders, 20 pictures, 18 buffers, 158 KB); in all 0 shaders, 1664 picture sends, most 2206 KB in one, 124 KB each
+dr_tewkes_36 132s   Nan's wardrobe @3.3,-10.5: usual 10.9, worst 17 ms (in that one: 0 shaders, 18 pictures, 16 buffers, 130 KB); in all 0 shaders, 1588 picture sends, most 2196 KB in one, 117 KB each
+dr_tewkes_36 132s   a cupboard @-2.4,-8.3: usual 12.3, worst 18 ms (in that one: 0 shaders, 19 pictures, 15 buffers, 148 KB); in all 0 shaders, 1501 picture sends, most 166 KB in one, 73 KB each
+dr_tewkes_36 132s   the wardrobe @1.1,-6.1: usual 11.8, worst 17 ms (in that one: 0 shaders, 21 pictures, 18 buffers, 158 KB); in all 0 shaders, 1726 picture sends, most 2206 KB in one, 126 KB each
+dr_tewkes_36 132s   the wardrobe @1.1,-4.8: usual 11.7, worst 17 ms (in that one: 0 shaders, 21 pictures, 15 buffers, 142 KB); in all 0 shaders, 1785 picture sends, most 159 KB in one, 73 KB each
+dr_tewkes_36 132s   a wardrobe @2,-8: usual 12.2, worst 17 ms (in that one: 0 shaders, 20 pictures, 17 buffers, 152 KB); in all 0 shaders, 1688 picture sends, most 2206 KB in one, 173 KB each
+dr_tewkes_36 132s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
