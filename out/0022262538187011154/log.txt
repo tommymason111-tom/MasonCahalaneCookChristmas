@@ -1,0 +1,10 @@
+tewkes 23s in xr false
+tewkes 29s time 1 mighty whole true fly:y*3.7 eyes:y*10.2 clap:y*2.9 bang:no0.9 punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at 0.0,-18.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 33s time 1 tinsel whole true swing:y*1.0 zip:no0.5 parcel:no bauble:y* yank:no dress:no | walk | showing glue: a splat | after off nothing (0 before) head 1.77 at 0.1,-18.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 36s time 1 snow whole true vanish:y swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.77 at 0.1,-18.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 40s time 1 sunny whole true fly:y*1.2 throw:y*0.6 charge:y* beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers | after off nothing (0 before) head 1.77 at 0.0,-17.8 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 43s time 2 mighty whole true fly:y*1.2 eyes:y*0.5 clap:y* bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at 0.1,-18.4 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 45s time 2 tinsel whole true swing:y*0.9 zip:no0.5 parcel:no bauble:y* yank:no dress:no | walk | showing glue: a splat | after off nothing (0 before) head 1.77 at -0.1,-18.6 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 46s time 2 snow whole true vanish:y swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke,vanishing: flags | after off nothing (0 before) head 1.77 at -0.1,-18.6 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 49s time 2 sunny whole true fly:y*1.4 throw:y*0.5 charge:y* beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers | after off nothing (0 before) head 1.77 at 0.2,-18.3 ground 0.00 floorY 0.00 own false air walk rise 0.00
+tewkes 49s no errors
