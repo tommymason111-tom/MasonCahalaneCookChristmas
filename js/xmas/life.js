@@ -16,6 +16,7 @@ import { Habits } from './habits.js';
 import { BirdPair } from './birdpair.js';
 import { Chatting } from './chatting.js';      // (them talking to each other)
 import { findWall, movesClock } from './moves.js';
+import './sips.js';      // (how anybody drinks anything)
 import { fitSeats } from '../seating.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
