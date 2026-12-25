@@ -1,0 +1,7 @@
+cbP2 97s in {"on":true,"secs":30,"state":"on","sorry":0,"near":true,"tex":412,"geo":517,"progs":206,"bodies":229}
+cbP2 102s grab {"near":{"full":true,"state":"idle","down":false,"home":0,"hid":false},"held":"grabbed","up":"grabbed","off":"ko","six":{"full":true,"state":"idle","down":false,"home":0,"hid":false},"after":{"full":false,"state":"pint","down":false,"home":0.09,"hid":false},"fulls":3}
+cbP2 103s slap {"near":{"full":false,"state":"sitGiggle","down":false,"home":0,"hid":false}}
+cbP2 107s food {"what":"turkeyleg","before":{"full":false,"state":"sitCheer","down":false,"home":0,"hid":false},"full":{"full":true,"state":"idle","down":false,"home":0,"hid":false},"then":{"full":true,"state":"idle","down":false,"home":0,"hid":false},"others":"30 looking","after":{"full":false,"state":"sitTell","down":false,"home":0,"hid":false}}
+cbP2 110s bang {"ducked":27,"still":0,"away":["cb_babs laugh"]}
+cbP2 118s walk {"n":934,"mid":6.1,"p99":14.2,"worst":17,"nan":0,"fulls":3,"people":[],"lost":[]}
+cbP2 118s again {"crowds":0,"tex":408,"geo":517,"bodies":97}
