@@ -1,1 +1,22 @@
 dr_sandybay_36 47s 45 doors, trying 36 to 45
+dr_sandybay_36 89s go 1: before middle 6.2 1in20 12.1; opening middle 6.4 1in20 11.7 worst 26; shutting middle 6.0 1in20 11.8 worst 20
+dr_sandybay_36 89s   a bedside drawer @-4.8,-0.8: usual 7.4, worst 26 ms (in that one: 0 shaders, 26 pictures, 13 buffers, 127 KB); in all 0 shaders, 2300 picture sends, most 912 KB in one, 83 KB each
+dr_sandybay_36 89s   the French doors @5.4,0: usual 8.7, worst 22 ms (in that one: 0 shaders, 30 pictures, 14 buffers, 128 KB); in all 0 shaders, 2729 picture sends, most 2176 KB in one, 109 KB each
+dr_sandybay_36 89s   the French doors @4.6,2.2: usual 7.9, worst 20 ms (in that one: 0 shaders, 32 pictures, 15 buffers, 130 KB); in all 0 shaders, 2940 picture sends, most 135 KB in one, 64 KB each
+dr_sandybay_36 89s   a bedside drawer @-7.8,0: usual 8.2, worst 18 ms (in that one: 0 shaders, 26 pictures, 13 buffers, 125 KB); in all 0 shaders, 2426 picture sends, most 2173 KB in one, 151 KB each
+dr_sandybay_36 89s   the en-suite door @-3,-4.5: usual 6.8, worst 14 ms (in that one: 0 shaders, 27 pictures, 14 buffers, 128 KB); in all 0 shaders, 2439 picture sends, most 138 KB in one, 66 KB each
+dr_sandybay_36 89s   the bathroom door @-2.5,0.8: usual 7.6, worst 14 ms (in that one: 0 shaders, 30 pictures, 14 buffers, 129 KB); in all 0 shaders, 2818 picture sends, most 2182 KB in one, 151 KB each
+dr_sandybay_36 89s   the yellow bedroom door @-4.7,1.1: usual 6.6, worst 13 ms (in that one: 0 shaders, 28 pictures, 13 buffers, 129 KB); in all 0 shaders, 2598 picture sends, most 157 KB in one, 65 KB each
+dr_sandybay_36 89s   a bedside drawer @-4.8,-0.8: usual 6.6, worst 12 ms (in that one: 0 shaders, 25 pictures, 15 buffers, 125 KB); in all 0 shaders, 2323 picture sends, most 1667 KB in one, 95 KB each
+dr_sandybay_36 89s   the red bedroom door @-4.5,-2.2: usual 6.2, worst 12 ms (in that one: 0 shaders, 27 pictures, 12 buffers, 128 KB); in all 0 shaders, 2510 picture sends, most 2176 KB in one, 108 KB each
+dr_sandybay_36 89s go 2: before middle 6.3 1in20 13.2; opening middle 5.9 1in20 12.2 worst 21; shutting middle 6.4 1in20 11.6 worst 21
+dr_sandybay_36 89s   the yellow bedroom door @-4.7,1.1: usual 7.3, worst 21 ms (in that one: 0 shaders, 28 pictures, 16 buffers, 129 KB); in all 0 shaders, 2567 picture sends, most 132 KB in one, 64 KB each
+dr_sandybay_36 89s   a bedside drawer @-4.8,-0.8: usual 6.6, worst 19 ms (in that one: 0 shaders, 25 pictures, 14 buffers, 125 KB); in all 0 shaders, 2327 picture sends, most 2183 KB in one, 110 KB each
+dr_sandybay_36 89s   the bathroom door @-2.5,0.8: usual 7.8, worst 20 ms (in that one: 0 shaders, 30 pictures, 17 buffers, 136 KB); in all 0 shaders, 2718 picture sends, most 136 KB in one, 64 KB each
+dr_sandybay_36 89s   the red bedroom door @-4.5,-2.2: usual 6.8, worst 19 ms (in that one: 0 shaders, 27 pictures, 13 buffers, 128 KB); in all 0 shaders, 2510 picture sends, most 2176 KB in one, 152 KB each
+dr_sandybay_36 89s   the French doors @4.6,2.2: usual 9.3, worst 21 ms (in that one: 0 shaders, 32 pictures, 15 buffers, 128 KB); in all 0 shaders, 2970 picture sends, most 136 KB in one, 64 KB each
+dr_sandybay_36 89s   a bedside drawer @-4.8,-0.8: usual 6.3, worst 17 ms (in that one: 0 shaders, 25 pictures, 13 buffers, 125 KB); in all 0 shaders, 2322 picture sends, most 127 KB in one, 62 KB each
+dr_sandybay_36 89s   a bedside drawer @-7.8,0: usual 6.3, worst 14 ms (in that one: 0 shaders, 25 pictures, 13 buffers, 123 KB); in all 0 shaders, 2467 picture sends, most 125 KB in one, 62 KB each
+dr_sandybay_36 89s   the French doors @5.4,0: usual 8.1, worst 15 ms (in that one: 0 shaders, 30 pictures, 14 buffers, 128 KB); in all 0 shaders, 2848 picture sends, most 2176 KB in one, 107 KB each
+dr_sandybay_36 89s   the en-suite door @-3,-4.5: usual 6.6, worst 12 ms (in that one: 0 shaders, 27 pictures, 14 buffers, 128 KB); in all 0 shaders, 2418 picture sends, most 145 KB in one, 68 KB each
+dr_sandybay_36 89s no errors
