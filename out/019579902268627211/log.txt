@@ -1,5 +1,0 @@
-Ypage 500s page FAILED TimeoutError: page.waitForFunction: Timeout 100000ms exceeded. 
-Ypage 500s FAILED browserContext.newPage: Protocol error (Target.createTarget): Not supported
-Ypage 500s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   page
