@@ -1,0 +1,1 @@
+n3_sandybay 6s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
