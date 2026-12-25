@@ -133,8 +133,7 @@ export async function buildHouse(C) {
   // the kitchen: cream, white metro tiles to the ceiling round the sink and the back door, and between the worktops and the wall units
   { const MET = surf('metrok', 0.5, TX.metroTex);
     finish([['x', iL(ZN, WT, 1), XDK, XKE, 1]], MET, { tile: 0.5 });
-    finish([['z', iL(XDK, IT, 1), ZN, ZDU, 1], ['z', iL(XKE, 0.2, -1), ZN, ZS, -1], ['x', iL(ZS, IT, -1), XF, XKE, -1], ['x', iL(ZDU, IT, -1), XDK, XF, -1]], 0xf2ead6, { trimOpts: TRIM });
-    k.blockers.push({ x0: XDK, x1: XF, z0: iL(ZDU, IT, -1), z1: iL(ZDU, IT, -1) + 0.03, y1: CEIL, hard: true });      // (the recess's end wall, floor to ceiling: solid in a headset too)
+    finish([['z', iL(XDK, IT, 1), ZN, ZDU, 1], ['z', iL(XKE, 0.2, -1), ZN, ZS, -1], ['x', iL(ZS, IT, -1), XF, XKE, -1]], 0xf2ead6, { trimOpts: TRIM });      // (the owner, 25 Dec: no wall at the end of the recess, it poked out over the way through to the dining room; the units have finished ends instead: tewkes_rooms.js)
     finish([['z', iL(XKE, 0.2, -1) - 0.002, ZN, -6.5, -1]], MET, { y0: 0.92, y1: 1.5, tile: 0.5 });
     finish([['z', iL(XDK, IT, 1), ZDU, ZS, 1], ['x', iL(ZS, IT, -1), XDK, XF, -1]], 0xf2ead6, {}); }
   await step();
