@@ -10,8 +10,8 @@ import { MOVES as CORE, w, wave, nod, grip, carry } from './moves_core.js';
 add(THINGS);
 const { arm, hips, touch, sm } = kit, X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), SD = ['L', 'R'], G = { L: 1, R: -1 }, { sin, cos, PI, sqrt, max, min } = Math, TAU = PI * 2;
 const it = (...k) => Object.fromEntries(k.map(n => [n, THINGS[n]])), k1 = (r) => r.height / 1.68, _v = new THREE.Vector3(), _d = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _x = new THREE.Vector3(), _z = new THREE.Vector3();
-// a hand put exactly there (metres, for somebody 1.68 tall; x to their left, z in front): al which way its fingers go, th its thumb, po its elbow
-const hand = (c, r, sd, x, y, z, al, th, on = 'web', po = [G[sd] * 0.5, -0.7, -0.5], e = 1) => { const k = k1(r); touch(c, sd, e, null, on).at(x * k, y * k, z * k).al(...al).th(...th).po(...po); };
+// a hand put exactly there (metres, for somebody 1.68 tall; x to their left, z in front, from where they've walked to: with no part of them named, touch() is where in the world): al which way its fingers go, th its thumb, po its elbow
+const hand = (c, r, sd, x, y, z, al, th, on = 'web', po = [G[sd] * 0.5, -0.7, -0.5], e = 1) => { const k = k1(r); touch(c, sd, e, null, on).at(r.root.x + x * k, y * k, r.root.z + z * k).al(...al).th(...th).po(...po); };
 const sway = (c, r, t, s, k = 1) => { hips(r, 0.028 * k * wave(t, s), 0.02 * k * wave(t, s)); chestTurn(r, Z, -0.02 * k * wave(t, s)); };
 const world = (r, o, x, y, z) => o.position.set(r.root.x + x, y, r.root.z + z);
 // something long, from its middle at a to b (its y along that), its z as near as can be to in front
@@ -49,12 +49,13 @@ const ALL = {
   // ---- the shopping, on wheels, behind
   trolleyWalk: { s: 2.2, fps: 15, walk: 0.74, strides: 2, things: it('trolley'), pose: (c, r) => { hand(c, r, 'R', -0.25, 0.80, -0.12, [0.1, -0.75, -0.65], [0.98, 0, 0.1], 'web', [-0.35, -0.3, -0.9]); grip(c, 'R', 0.92, 0.55, 0.5); chestTurn(r, X, 0.04); }, place: (c, r, t, L) => trolley(r, L) },
   trolleyStand: { s: 6, fps: 8, things: it('trolley'), pose: (c, r, t) => { hand(c, r, 'R', -0.27, 0.87, 0.05, [0.2, -0.6, 0.78], [0.98, 0.1, 0], 'web', [-0.4, -0.4, -0.8]); grip(c, 'R', 0.9, 0.55, 0.5); sway(c, r, t, 6); chatty(c, r, t, 6); }, place: (c, r, t, L) => { const k = k1(r); world(r, L.trolley, -0.27 * k, 0, 0.02 * k); L.trolley.quaternion.setFromAxisAngle(Y, PI); L.trolley.scale.setScalar(0.92 * k); } },
-  // ---- hand in hand: whoever's on the right has their left hand out, and the other their right
-  handL: { s: 2.2, fps: 15, walk: 0.7, strides: 2, pose: (c, r) => { hand(c, r, 'L', 0.29, 0.79, 0.03 + 0.10 * sin(c.gait.ph * TAU), [0, -0.93, 0.35], [0.15, 0.3, 0.94], 'palm', [0.5, -0.3, -0.8]); grip(c, 'L', 0.5, 0.35, 0.3); } },
-  handR: { s: 2.2, fps: 15, walk: 0.7, strides: 2, pose: (c, r) => { hand(c, r, 'R', -0.29, 0.79, 0.03 + 0.10 * sin(c.gait.ph * TAU), [0, -0.93, 0.35], [-0.15, 0.3, 0.94], 'palm', [-0.5, -0.3, -0.8]); grip(c, 'R', 0.5, 0.35, 0.3); } },
+  // ---- hand in hand: whoever's on the right has their left hand out, and the other their right. The two of them are 0.56 apart (people.js: a) and not the same height, so where their hands meet is so many
+  // metres off the ground and not how tall they are; the taller's palm to the back, the other's to the front (and they don't swing: the two moves aren't worked out together)
+  handL: { s: 2.2, fps: 15, walk: 0.7, strides: 2, pose: (c, r) => { const k = k1(r); hand(c, r, 'L', 0.28 / k, 0.80 / k, 0.05 / k, [0, -0.95, 0.24], [0.94, 0.05, 0.25], 'palm', [0.5, -0.3, -0.8]); grip(c, 'L', 0.55, 0.4, 0.3); } },
+  handR: { s: 2.2, fps: 15, walk: 0.7, strides: 2, pose: (c, r) => { const k = k1(r); hand(c, r, 'R', -0.28 / k, 0.80 / k, 0.05 / k, [0, -0.95, 0.24], [0.94, 0.05, 0.25], 'palm', [-0.5, -0.3, -0.8]); grip(c, 'R', 0.55, 0.4, 0.3); } },
   // ---- a bag of chips between two: whoever's on the right has it in their left hand, and the other's fingers are always in it
   chipWalk: { s: 4.4, fps: 15, walk: 0.62, strides: 4, things: it('chips'), pose: (c, r, t) => { cone(c, r); const u = munch(c, r, t - 0.5, { x: CHIPS.x, y: CHIPS.y, z: CHIPS.z }); nod(c, 0.12 * w(t, 2.6, 4.2, 0.4), 0.16 * w(t, 0.3, 1.3, 0.3) - 0.04 * u, 0); }, place: (c, r, t, L) => setCone(r, L) },
-  chipNick: { s: 4.4, fps: 15, walk: 0.62, strides: 4, pose: (c, r, t) => { const u = munch(c, r, t - 2.3, { x: CHIPS.x - 0.55, y: CHIPS.y, z: CHIPS.z }); chestTurn(r, Y, -0.16 * w(t, 2.2, 3.2, 0.35)); nod(c, -0.45 * w(t, 1.9, 3.1, 0.35) + 0.1 * wave(t, 4.4), 0.12 * w(t, 2, 3, 0.3) - 0.04 * u, 0); } },
+  /* (the bag's hers, so where it is is by her height) */ chipNick: { s: 4.4, fps: 15, walk: 0.62, strides: 4, pose: (c, r, t) => { const u = munch(c, r, t - 2.3, { x: -0.43 / k1(r), y: 0.985 / k1(r), z: 0.278 / k1(r) }); chestTurn(r, Y, -0.16 * w(t, 2.2, 3.2, 0.35)); nod(c, -0.45 * w(t, 1.9, 3.1, 0.35) + 0.1 * wave(t, 4.4), 0.12 * w(t, 2, 3, 0.3) - 0.04 * u, 0); } },
   chipStand: { s: 6, fps: 10, things: it('chips'), pose: (c, r, t) => { cone(c, r); munch(c, r, t - 1, { x: CHIPS.x, y: CHIPS.y, z: CHIPS.z }); munch(c, r, t - 3.6, { x: CHIPS.x, y: CHIPS.y, z: CHIPS.z }); sway(c, r, t, 6); nod(c, 0.12 * wave(t, 6), 0.1 * w(t, 0.7, 1.8, 0.3), 0.03); }, place: (c, r, t, L) => setCone(r, L) },
 };
 function trolley(r, L) { const k = k1(r), hx = -0.25 * k, hy = 0.785 * k, hz = -0.12 * k, len = TROLLEY * k, dz = sqrt(len * len - hy * hy); world(r, L.trolley, hx, 0, hz - dz); const a = Math.atan2(dz, hy); L.trolley.quaternion.setFromAxisAngle(Y, PI).multiply(_q.setFromAxisAngle(X, -a)); L.trolley.scale.setScalar(k); }

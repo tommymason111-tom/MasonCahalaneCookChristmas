@@ -6,7 +6,7 @@ import { THINGS } from '../../js/xmas/crowd_things.js';
 import { FAMILY } from '../../js/xmas/round/people.js';
 import { MOVES as CORE, w, wave, nod, grip } from './moves_core.js';
 const { arm, hips, touch, sm } = kit, X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), G = { L: 1, R: -1 }, k1 = (r) => r.height / 1.68;
-const hand = (c, r, sd, x, y, z, al, th, on = 'web', po = [G[sd] * 0.6, -0.7, -0.1], e = 1) => { const k = k1(r); touch(c, sd, e, null, on).at(x * k, y * k, z * k).al(...al).th(...th).po(...po); };
+const hand = (c, r, sd, x, y, z, al, th, on = 'web', po = [G[sd] * 0.6, -0.7, -0.1], e = 1) => { const k = k1(r); touch(c, sd, e, null, on).at(r.root.x + x * k, y * k, r.root.z + z * k).al(...al).th(...th).po(...po); };
 const ALL = {
   // the right foot back and through it (the ball goes 0.42 of a second in)
   kick: { s: 1.3, fps: 18, once: true, pose: (c, r, t) => { const b = w(t, 0, 0.44, 0.2), f = sm(0.34, 0.5, t) * (1 - sm(0.72, 1.25, t)); chestTurn(r, X, -0.06 * f + 0.05 * b); chestTurn(r, Y, 0.22 * f - 0.16 * b); hips(r, 0.045 * Math.max(b, f), 0.02); arm(r, 'L', 0.7, -0.6 + 0.35 * f, 0.35 * f, 0.5, -0.1, 0.7, Math.max(b, f)); arm(r, 'R', 0.6, -0.7, -0.35 * f, 0.4, -0.5, 0.2, Math.max(b, f)); nod(c, 0, 0.2 * (1 - f)); c.kick_ = [b, f]; }, late: (c, r) => { const [b, f] = c.kick_ || [0, 0]; if (b > 0.01) { aimMix(r, 'uLegR', -0.05, -1, -0.38, b * (1 - f)); aimMix(r, 'lLegR', -0.03, -0.62, -0.8, b * (1 - f)); } if (f > 0.01) { aimMix(r, 'uLegR', 0.03, -0.86, 0.62, f); aimMix(r, 'lLegR', 0.03, -0.9, 0.55, f); } } },
