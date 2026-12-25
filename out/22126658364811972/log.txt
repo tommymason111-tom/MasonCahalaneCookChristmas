@@ -1,0 +1,6 @@
+plc1 14s hero there 0 ms, warmed undefined
+plc1 15s SAYS sharper: strips could not be checked
+plc1 54s warm 40004 ms going
+plc1 67s first mighty suit 4609 ms, first power 4820 ms (effects 255, solid 255, moves 1433, suit 1952, pictures 4589)
+plc1 83s first tinsel suit 8316 ms, first power 8322 ms (effects 175, solid 194, suit 2289, pictures 3318, moves 8304)
+plc1 103s first snow suit 12287 ms, first power 15322 ms (effects 102, solid 105, suit 1156, pictures 2489, moves 12246)
