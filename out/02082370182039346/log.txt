@@ -1,0 +1,16 @@
+f1q 50s in [true,true,"[\"left:MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+MeshBasicMaterial\",\"right:MeshStandardMaterial+MeshStandardMaterial\"]"]
+f1q 50s menu {"open":true,"now":"hero"}
+f1q 82s mighty ["mighty",18734,["left:suit: his own hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: his own hand+suit: arm"]]
+f1q 88s mighty move ["mighty walk 0,0,14 0","mighty fly 0.3,3.1,10.1 9.3"]
+f1q 97s mighty down mighty walk 0.3,3.5,3.7 0
+f1q 99s tinsel ["tinsel",1984,["left:suit: hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: hand+suit: arm"]]
+f1q 101s tinsel move ["tinsel walk 0,0,14 0","tinsel swing 0,2.2,11 10.4"]
+f1q 102s tinsel down tinsel walk 0,0,6.2 7.9
+f1q 104s snow ["snow",1795,["left:suit: his own hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: his own hand+suit: arm"]]
+f1q 106s snow move ["snow walk 0,0,14 0","snow walk 0.1,0,13.5 0"]
+f1q 107s snow down snow walk 0.1,0,13.5 0
+f1q 108s sunny ["sunny",1230,["left:suit: hand+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial+suit: arm","right:suit: hand+suit: arm"]]
+f1q 110s sunny move ["sunny walk 0,0,14 0","sunny fly 0.3,3.1,10.1 9.3"]
+f1q 118s sunny down sunny walk 0.3,3.5,3.7 0
+f1q 118s off [null,false,["left:MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshStandardMaterial+MeshBasicMaterial","right:MeshStandardMaterial+MeshStandardMaterial"]]
+f1q 119s no errors
