@@ -11,8 +11,8 @@ def dots(p):
     o={}
     for f in glob.glob(S+p):
         for m in re.finditer(r' (\w+) perdot ([\d.]+)',open(f).read()): o.setdefault(m[1],[]).append(float(m[2]))
-    return {k:min(v) for k,v in o.items()}
-a,b=rd(sys.argv[1],'v'),rd(sys.argv[2],'v'); A,B=dots('g_b*.log'),dots('g_a*.log')
+    return {k:sorted(v)[len(v)//2] for k,v in o.items()}
+a,b=rd(sys.argv[1],'v'),rd(sys.argv[2],'v'); A,B=dots('[egi]_b*.log'),dots('[egi]_a*.log')
 print('(the average of',sys.argv[1],'and of',sys.argv[2]+')'); print('view       draws          triangles (thousands)     each dot (yardstick)')
 for k in a:
     if k in b: print('%-10s %3d -> %3d %+3d  %7.1f -> %7.1f %+6.1f   %s'%(k,a[k][0],b[k][0],b[k][0]-a[k][0],a[k][1]/1e3,b[k][1]/1e3,(b[k][1]-a[k][1])/1e3,'%.2f -> %.2f %+.0f%%'%(A[k],B[k],100*(B[k]/A[k]-1)) if k in A and k in B else ''))
