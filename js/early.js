@@ -4,10 +4,13 @@
 //   await early(o, pics, on)     o: what's been made, not showing yet. Its shaders are made off to the side; then its pictures (and pics: any its own shaders have), and then its shapes,
 //                                go to the graphics chip, one to a picture. on(): is it still wanted?
 //   await shaders(o, on)         only the first bit of that
+//   await inParts(o, on)         a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
 import * as THREE from 'three';
-import { picture, onLeave } from './pace.js';
+import { picture, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
-let G = null, queue = null; export const earlyFor = (game) => { G = game; quick(game.renderer); }; onLeave(() => { G = queue = null; });
+let G = null; export const earlyFor = (game) => { G = game; quick(game.renderer); };
+// (one asker at a time, in the order they asked: but one that's being waited for this very moment, first(), goes in front, and whoever's in the middle of a lot of them lets it by)
+let T = { busy: false, L: [] }; onLeave(() => { G = null; T = { busy: false, L: [] }; }); const NO = () => false, go = (Q) => { let i = Q.L.findIndex(r => r.first()); if (i < 0) i = 0; const r = Q.L.splice(i, 1)[0]; if (r) r(); else Q.busy = false; }, mine = (Q, first, front) => { if (!Q.busy) { Q.busy = true; return null; } return new Promise(r => { r.first = first; if (front) Q.L.unshift(r); else Q.L.push(r); }); };
 // (ASKING FOR A SHADER went through everything there is, every time, looking for what lights are on: thousands of things, for each one of them. The lights are looked for
 //  once, and remembered for a third of a second: which of them are on is still asked each time)
 function quick(R) {
@@ -22,23 +25,32 @@ function quick(R) {
   };
 }
 // just the shaders of it (true: they're made, and it's still wanted)
-export async function shaders(o, on = () => true) {
+export async function shaders(o, on = () => true, first = NO) {
   if (!G) return false; const { renderer, camera, scene } = G;
   // (one shader to a picture: the see-through cars have eight between them, and all at once they were over a tenth of a second. Whoever's asking: they wait for each other, or four things asked for together are four in the one picture)
-  { const S = new Map(), before = queue; let next; queue = new Promise(r => { next = r; }); if (before) await before; if (!on() || !G || G.scene !== scene) { next(); return false; }
+  { const S = new Map(), Q = T, w = mine(Q, first), next = () => go(Q); if (w) await w; if (!on() || !G || G.scene !== scene) { next(); return false; }
     try { o.traverse(m => { for (const x of [].concat(m.material || [])) { const k = [x.uuid, m.type, !!m.isBatchedMesh, !!m.instanceColor, m.receiveShadow, m.geometry && Object.keys(m.geometry.attributes).sort()].join(); if (!S.has(k)) S.set(k, m); } });
-    for (const m of S.values()) { const n = renderer.info.programs.length; try { renderer.compile({ traverse(f) { f(m); }, traverseVisible() {} }, camera, scene); } catch (e) {} if (renderer.info.programs.length > n) await picture(); if (!on() || !G || G.scene !== scene) return false; } } finally { next(); } }
+    for (const m of S.values()) { const n = renderer.info.programs.length; try { renderer.compile({ traverse(f) { f(m); }, traverseVisible() {} }, camera, scene); } catch (e) {} if (renderer.info.programs.length > n) await picture(); if (Q.L.length && !first() && Q.L.some(r => r.first())) { const w = mine(Q, first, true); next(); await w; } if (!on() || !G || G.scene !== scene) return false; } } finally { next(); } }
   await renderer.compileAsync(o, camera, scene).catch(() => {});
   // (and what each shader calls its bits: asked the first time it's drawn, otherwise, all of them in the one picture)
   { const S = new Set(); o.traverse(m => { for (const x of [].concat(m.material || [])) S.add(x); }); for (const m of S) for (const p of [...(renderer.properties.get(m).programs || new Map()).values()]) { if (!on() || !G || G.scene !== scene) return false; if (!p.program || !p.isReady()) continue; const t0 = performance.now(); p.getUniforms(); p.getAttributes(); if (performance.now() - t0 > 0.5) await picture(); } }
   return on() && !!G && G.scene === scene;
 }
-export async function early(o, pics = [], on = () => true) {
-  if (!await shaders(o, on)) return; const { renderer, scene } = G;
+// (a shape's lists of numbers, up to half a megabyte of them to a picture. By a stand-in that's never seen: nothing's drawn of it, so there's no shader wanted either, but its numbers have gone)
+async function sendOff(g, ok) {
+  const { scene } = G, b = new THREE.BufferGeometry(), m = new THREE.MeshBasicMaterial(), q = new THREE.Mesh(b, m), L = Object.keys(g.attributes), big = (k) => { const a = g.attributes[k]; return ((a.data ? a.data.array : a.array) || L).byteLength || 0; }; m.visible = false; b.boundingSphere = new THREE.Sphere(); q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {};
+  try { while (L.length) { if (!ok()) return; const now = {}; let n = 0; do { n += big(L[0]); now[L[0]] = g.attributes[L.shift()]; } while (L.length && n + big(L[0]) < 524288); b.attributes = now; scene.add(q); await picture(); } } finally { q.removeFromParent(); b.attributes = {}; b.dispose(); m.dispose(); } }
+export async function inParts(o, on = () => true) {
+  if (!G) return; const { scene } = G, ok = () => on() && !!G && G.scene === scene; await sendOff(o.geometry, ok);
+  if (!ok() || o._multiDrawCount) return; const was = [o.visible, o.frustumCulled, o.castShadow, o.parent]; o.visible = true; o.frustumCulled = false; try { for (const s of was[2] ? [false, true] : [false]) { if (!ok()) return; o.castShadow = s; scene.add(o); await picture(); } } finally { [o.visible, o.frustumCulled, o.castShadow] = was; if (was[3] !== scene) { o.removeFromParent(); if (was[3]) was[3].add(o); } } }
+export async function early(o, pics = [], on = () => true, first = NO) {
+  if (!await shaders(o, on, first)) return; const { renderer, scene } = G;
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
-  for (const t of pics) { if (!on()) return; renderer.initTexture(t); await picture(); }
+  for (const t of pics) { if (!on()) return; if (!await picInStrips(renderer, t, picture, () => 1, 5e5) && !await packedInStrips(renderer, t, picture)) renderer.initTexture(t); await picture(); }      // (a big one: a strip a picture)
   // (a shape's sent when it's first drawn: so it's drawn, none of it, for the one picture. By a stand-in with the same numbers in it: the shape itself may be somewhere else as well, and in view)
   const L = new Map(); o.traverse(m => { if (m.isMesh && m.geometry.attributes.position && !m.isInstancedMesh && !m.isBatchedMesh && !m.isSkinnedMesh && !Array.isArray(m.material)) L.set(m.geometry, m.material); });
   for (const [g, m] of L) { if (!on() || !G || G.scene !== scene) return; const b = new THREE.BufferGeometry(), q = new THREE.Mesh(b, m); b.attributes = g.attributes; b.index = g.index; b.boundingSphere = g.boundingSphere || new THREE.Sphere(); b.setDrawRange(0, 0);
     q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {}; scene.add(q); try { await picture(); } finally { q.removeFromParent(); b.attributes = {}; b.index = null; b.dispose(); } }      // (emptied first: or its numbers would go from the chip with it)
+  // (lots of the same thing, or something with bones: the same, but its numbers only. They used to go the moment the first of them was seen)
+  { const S = new Set(); o.traverse(m => { if (m.isMesh && (m.isInstancedMesh || m.isSkinnedMesh) && m.geometry.attributes.position) S.add(m.geometry); }); for (const g of S) { if (!on() || !G || G.scene !== scene) return; await sendOff(g, () => on() && !!G && G.scene === scene); } }
 }

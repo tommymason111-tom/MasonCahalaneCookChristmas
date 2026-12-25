@@ -17,6 +17,7 @@
 //   await picture()   playing: the next picture, however little of this one's been used (for what the graphics chip's handed). Any other time it's step()
 //   await still()     before a job that's long and can't be cut up: when whoever's in the headset's hallway isn't turning their head (steady.js), and at the start of a picture's slice. Any other time, straight on
 //   whenStill(fn)     fn() says if they are
+//   await slowly(job)   a long job written as function*, with a yield everywhere it may stop: got on with a slice at a time, and what it gives back. straight(job): all of it now, for whoever can't wait
 //   callOff(true)     somebody's changed their mind: the job stops where it is (its next step() throws), till callOff(false)
 //   later(fn, ms)     setTimeout for something that belongs to this house: forgotten if you've left it by then
 //   nextHouse()       you're leaving: everything still waiting in later() is forgotten
@@ -42,6 +43,8 @@ export async function still() { if (!next || !calmNow) return step(); do await t
 export async function step() { CALLED_OFF(); const t = now(), S = self.__steps; if (S) S.push([seg || t, t, new Error().stack]); const mine = !next && play && play();
   const fed = given() !== had && fullOf(); had = given(); if ((!next && !mine) || (t - t0 < most() && !fed)) { if (S) seg = now(); return; }
   await turn(fed); if (S) seg = now(); }
+export async function slowly(job) { for (;;) { const r = job.next(); if (r.done) return r.value; await step(); } }
+export function straight(job) { let r; do r = job.next(); while (!r.done); return r.value; }
 let spent = 0; export const worked = () => { const s = spent; spent = 0; return s; };      // (how many milliseconds have gone on it since this was last asked)
 let seg = 0;      // (window.__steps = []: how long each piece was between one step() and the next, and where, for finding the long ones)
 

@@ -51,8 +51,8 @@ export class FairyLights {
   update(t) {
     if (!this.mesh) return;
     if ((this._t = (this._t || 0) + 1) % 3) return;              // (a twinkle doesn't need every frame)
-    const c = new THREE.Color();
-    for (let i = 0; i < this.base.length; i += 1) { const k = 0.55 + 0.45 * Math.max(0, Math.sin(t * 1.7 + this.ph[i])); c.copy(this.base[i]).multiplyScalar(k); this.mesh.setColorAt(i, c); }
+    const A = this.mesh.instanceColor.array, B = this.base, P = this.ph;      // (straight into the list: nothing made for each bulb, to be cleared away later)
+    for (let i = 0, o = 0; i < B.length; i += 1, o += 3) { const k = 0.55 + 0.45 * Math.max(0, Math.sin(t * 1.7 + P[i])), c = B[i]; A[o] = c.r * k; A[o + 1] = c.g * k; A[o + 2] = c.b * k; }
     this.mesh.instanceColor.needsUpdate = true;
   }
 }

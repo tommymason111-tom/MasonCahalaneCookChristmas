@@ -19,7 +19,7 @@ import { Item } from '../foods.js';
 import { pintSoon } from '../pint.js';
 import { shapeSoon } from './moves.js';
 import { quality } from '../quality.js';
-import * as famtex from '../famtex.js';
+import * as famtex from '../famtex.js'; import { early } from '../early.js';
 import { sfx } from '../audio.js';
 import { onLeave } from '../pace.js';
 import { SMALL_DEVICE } from '../letgo.js';
@@ -44,10 +44,10 @@ const POOLSIDE = [[-232.1, 85.8, 2.6, -232.5, 88.0], [-231.4, 84.1, -0.4, -231.0
 // 5 shoes, in eighths). Each person's own colours are four bytes a point; nothing else about them is their own.
 const REGION = new WeakMap(), PIECE = ['', 'top', 'under', 'legs', 'hair', 'shoes', 'hat', 'bobble', 'skin'], PALE = 0.56;
 export function regions(G) { let R = REGION.get(G); if (R !== undefined) return R; let m = null; G.scene.traverse(o => { if (o.isMesh && !m) m = o; }); const a = m && m.geometry.attributes._headw; R = null;
-  if (a && a.itemSize > 3) { R = new Uint8Array(a.count); for (let i = 0; i < a.count; i++) { R[i] = Math.round(a.getW(i) * 8); a.setW(i, 0); } }      // (and wiped, once read: to the ragdoll that number's how bare a leg is)
+  if (a && a.itemSize > 3) { const n = a.count, A = a.array; R = new Uint8Array(n); if (A instanceof Uint8Array && a.normalized && !a.isInterleavedBufferAttribute) for (let i = 0, o = 3; i < n; i++, o += a.itemSize) { R[i] = Math.round(A[o] / 255 * 8); A[o] = 0; } else for (let i = 0; i < n; i++) { R[i] = Math.round(a.getW(i) * 8); a.setW(i, 0); } }      // (and wiped, once read: to the ragdoll that number's how bare a leg is)
   REGION.set(G, R); return R; }
 export function colours(R, dye, n) { const c = new Uint8Array(n * 4), k = new THREE.Color(), by = PIECE.map((p, i) => { const h = i && dye[p]; if (!h) return [191, 191, 191, 0]; k.set(h); return [Math.sqrt(k.r) * 255, Math.sqrt(k.g) * 255, Math.sqrt(k.b) * 255, (i === 1 || i === 6) && dye.white ? 255 : 0]; });
-  for (let i = 0; i < n; i++) c.set(by[R[i]] || by[0], i * 4); return new THREE.BufferAttribute(c, 4, true); }
+  for (let i = 0, o = 0; i < n; i++, o += 4) { const q = by[R[i]] || by[0]; c[o] = q[0]; c[o + 1] = q[1]; c[o + 2] = q[2]; c[o + 3] = q[3]; } return new THREE.BufferAttribute(c, 4, true); }
 const DYE = `{ vec3 dk = vColor.rgb * vColor.rgb * ${(1 / PALE).toFixed(3)}; diffuseColor.rgb = mix( diffuseColor.rgb * dk, diffuseColor.rgb, vColor.a * smoothstep( 0.66, 0.8, diffuseColor.g ) ); }`;      // (vColor.a: a pattern knitted in white stays white)
 export function dyed(m) { const was = m.onBeforeCompile, key = m.customProgramCacheKey.call(m); m.vertexColors = true; m.onBeforeCompile = function (s, r) { was.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', DYE); }; m.customProgramCacheKey = () => key + '|neighbours'; return m; }
 
@@ -231,6 +231,7 @@ export class Neighbours {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return null; regions(G); await pace(); if (gone()) return null;
       if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return null; } this.seat(spot); c = new Local(this, P, this.bodies[P.m], spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; if (c.rag.finKey && c.rag.rig && c.rag.rig.lids) { giveData('eyes|' + c.rag.finKey, FOLK_EYES[P.m]); c.rag.rig.lids.set(0); await pace(); } await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
+      { const S = this.shapes.get(P.m); if (S) S.crowd = (S.crowd || 0) + 1; try { await early(c.rag.mesh, [], () => !gone()); } finally { if (S) S.crowd--; } } if (gone()) throw null;      // (their pictures and their shape, to the chip a bit at a time: they all went in the first picture you saw them in, 32 MB of it)
       c.faded = 0.99; c.fade(0); c.skip = 0; famtex.settle(url, g.renderer, pace).catch(() => {}); return c;
     } catch (e) { if (c) c.dispose(); throw e; }
   }
