@@ -1,0 +1,2 @@
+Jiwave 9s ok    title page: nothing asked {"asks":0,"note":"","xr":true}
+Jiwave 9s ok    PLAY IN VR, pressed once {"vr":{"ok":true,"asked":1,"waits":0,"inn":1},"asks":0}

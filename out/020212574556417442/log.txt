@@ -43,3 +43,16 @@ gl_und2_s 57s 1 without patches 88 draws 165 704830 a mug,a bottle,a glass,the T
 gl_und2_s 59s 1 with patches 87 draws 167 731031 a mug,a bottle,a glass,the TV remote,the other remote,a phone
 gl_und2_s 61s 2 without patches 86 draws 167 485931 a pillar candle,a vase of flowers,Max (photo),Grandad (photo),Archie (photo)
 gl_und2_s 62s 2 with patches 86 draws 169 531469 a pillar candle,a vase of flowers,Max (photo),Grandad (photo),Archie (photo)
+gl_und2_s 64s 3 without patches 76 draws 162 565006 a present,a present,a present,a present,a present
+gl_und2_s 65s 3 with patches 76 draws 163 565162 a present,a present,a present,a present,a present
+gl_und2_s 67s 4 without patches 74 draws 179 607529 Nan's black puffer coat,a red mac,a camel coat,a grey jacket,a navy coat
+gl_und2_s 68s 4 with patches 73 draws 180 607671 Nan's black puffer coat,a red mac,a camel coat,a grey jacket,a navy coat
+gl_und2_s 72s 5 without patches 62 draws 258 1061346 a bottle of shampoo,a bottle of conditioner,a bottle of bubble bath,a bottle of body wash
+gl_und2_s 73s 5 with patches 62 draws 258 1061324 a bottle of shampoo,a bottle of conditioner,a bottle of bubble bath,a bottle of body wash
+gl_und2_s 75s 6 without patches 91 draws 187 604499 the chopping board,FOOD sausageroll,FOOD mincepie,FOOD mincepie
+gl_und2_s 76s 6 with patches 91 draws 189 651356 the chopping board,FOOD sausageroll,FOOD mincepie,FOOD mincepie
+gl_und2_s 77s 7 without patches 75 draws 166 715204 the carriage clock,a little snowman,a little Santa
+gl_und2_s 79s 7 with patches 75 draws 168 735357 the carriage clock,a little snowman,a little Santa
+gl_und2_s 80s 8 without patches 75 draws 155 473613 a present,a present,a present
+gl_und2_s 81s 8 with patches 75 draws 156 473765 a present,a present,a present
+gl_und2_s 81s PROBLEMS 1 warning sharper: strips could not be checked
