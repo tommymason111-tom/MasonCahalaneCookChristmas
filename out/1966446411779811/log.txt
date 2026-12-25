@@ -1,1 +1,7 @@
 d11b 19s in {"little":[true,0,101,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":157}
+d11b 33s v road draws 363 triangles 927681 
+d11b 37s v back draws 342 triangles 1106602 
+d11b 40s v drive draws 305 triangles 800469 
+d11b 43s v deck draws 268 triangles 891614 
+d11b 43s done
+d11b 43s PROBLEMS 1 warning sharper: strips could not be checked
