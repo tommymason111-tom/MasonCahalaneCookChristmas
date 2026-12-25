@@ -1,2 +1,0 @@
-c2-smt 26s {"ms":15.2,"ms2":10.9,"cast":"lisa -2.4,-10.8 | joan -1.3,-3.3 | charli -3.1,-1.5 | karen 1.4,-9.6 | paul -1.9,-16.1 | michael -1.2,-13.7 | sophie 1.1,-8.7 | jimmy -1.0,-13.0","extras":null,"again":9.5}
-c2-smt 26s PROBLEMS 2 warning sharper: strips could not be checked
