@@ -1,9 +1,19 @@
-B_cost_tw 50s old programs 120, pictures 244, shapes 297, in the air -
-B_cost_tw 50s new programs 84, pictures 219, shapes 291, in the air 607
-B_cost_tw 87s    without its halos and air: old 198.8 new 175.1 -11.9%
-B_cost_tw 87s step           old: 98 draws 178199 tris, js 4.80 ms, chip 217.0 ms; new: 98 draws 178507 tris, js 5.80 ms, chip 5.8 ms; chip -97.3%
-B_cost_tw 117s    without its halos and air: old 0.0 new 0.0 NaN%
-B_cost_tw 117s street         old: 151 draws 292970 tris, js 6.20 ms, chip 344.9 ms; new: 151 draws 301490 tris, js 4.60 ms, chip 339.8 ms; chip -1.5%
-B_cost_tw 118s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
-B_cost_tw 118s PROBLEMS 31 warning sharper: strips could not be checked
+B_cost_tw 28s old programs 118, pictures 239, shapes 301, in the air -
+B_cost_tw 28s new programs 81, pictures 215, shapes 291, in the air 607
+B_cost_tw 64s    without its halos and air: old 180.2 new 168.4 -6.5%
+B_cost_tw 64s step           old: 101 draws 179569 tris, js 4.00 ms, chip 185.4 ms; new: 98 draws 177421 tris, js 3.70 ms, chip 3.7 ms; chip -98.0%
+B_cost_tw 106s    without its halos and air: old 344.8 new 338.7 -1.8%
+B_cost_tw 106s street         old: 154 draws 294342 tris, js 4.40 ms, chip 341.6 ms; new: 150 draws 292152 tris, js 4.20 ms, chip 338.9 ms; chip -0.8%
+B_cost_tw 160s    without its halos and air: old 442.2 new 442.7 0.1%
+B_cost_tw 160s lounge_a       old: 244 draws 538508 tris, js 5.40 ms, chip 446.4 ms; new: 239 draws 538788 tris, js 5.20 ms, chip 449.9 ms; chip 0.8%
+B_cost_tw 206s    without its halos and air: old 406.5 new 396.0 -2.6%
+B_cost_tw 206s lounge_b       old: 248 draws 651637 tris, js 5.10 ms, chip 410.1 ms; new: 249 draws 650863 tris, js 5.20 ms, chip 409.8 ms; chip -0.1%
+B_cost_tw 270s    without its halos and air: old 584.4 new 591.1 1.1%
+B_cost_tw 270s kitchen_a      old: 289 draws 651718 tris, js 6.20 ms, chip 597.5 ms; new: 289 draws 653631 tris, js 5.80 ms, chip 582.1 ms; chip -2.6%
+B_cost_tw 308s    without its halos and air: old 347.2 new 342.2 -1.4%
+B_cost_tw 308s bed_a          old: 188 draws 373471 tris, js 4.80 ms, chip 358.2 ms; new: 180 draws 371249 tris, js 4.80 ms, chip 356.3 ms; chip -0.5%
+B_cost_tw 308s ALTOGETHER     old: 204.0 draws 448208 tris, js 4.98 ms, chip 389.9 ms; new: 200.8 draws 447351 tris, js 4.82 ms, chip 356.8 ms; chip -8.5%
+B_cost_tw 308s old programs 141
+B_cost_tw 309s new programs 142
+B_cost_tw 309s PROBLEMS 31 warning sharper: strips could not be checked
    warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
