@@ -8,3 +8,5 @@ _p5 57s {"run":29,"before":{"geo":1014363354,"nav":-566319634,"blockers":-913676
 _p5 62s {"hole":{"kind":"frame","a":-7,"hw":0.68,"n":36,"look":{"faces":[null,null],"out":1},"rims":2100,"side":-1,"job":false,"shapes":6},"punchMs":2,"worstStep":9.4,"sim":[23.5,14.8,9.8,7.7,3.9,4.6,4.9,4.6,6.1,14.8,3.3,6.5],"TM":{},"left":"done"}
 _p5 65s {"done":true,"worst":9.4,"cost1":[1,1,0],"dust":false,"lumps":false,"shapes":[[6713,6713,1,"i"],[24180,2424,1,""],[1707,2343,1,""],[1296,1440,1,""],[246,354,1,""],[345,507,1,""]]}
 _p5 70s {"path":2,"sweep":false,"above":true,"solid":false,"walk":true}
+_p5 75s {"diff":["? v261 was -357202013 geo same","? v621 was 660187987 geo same"],"nd":2,"healMs":1.3,"after":{"geo":-414555949,"nav":-566319634,"blockers":-913676346,"nb":439,"colliders":2037868132,"nc":342,"gaps":0},"cost2":[1,1,0]}
+_p5 75s no errors
