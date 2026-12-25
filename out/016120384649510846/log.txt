@@ -1,2 +1,8 @@
 seBv 26s {"phase":"on","in":true}
 seBv 28s {"stage":"run","risen":true}
+seBv 34s {"stage":"done","phase":"over","sandy":8}
+seBv 34s {"phase":"free","paused":false,"out":true,"eye":1.6}
+seBv 40s [["joan","2 m/s","felt it","stayed up","hits 0>0",{"up":0,"low":9,"high":0}],["tommy","5.5 m/s","felt it","ko at 0.00","hits 1>1",{"up":3.9,"low":0.05,"high":0.72}],["paul","5.5 m/s","felt it","ko at 0.23","hits 0>1",{"up":4.2,"low":0.06,"high":1.35}],["sophie","5.5 m/s","felt it","ko at 0.31","hits 0>1",{"up":4.2,"low":0.06,"high":1.38}],["michael","5.5 m/s","felt it","stayed up","hits 0>0",{"up":0,"low":9,"high":0}]]
+seBv 53s [["karen","squeeze","grabbed","low 0.09","let go: ko",{"up":4.3,"low":0.05,"high":1.5},"landed 1.7 m off","idle shimmy","from spot 1.7"],["jimmy","squeeze","grabbed","low 0.07","let go: ko",{"up":3.1,"low":0.03,"high":1.35},"landed 0.5 m off","idle floss","from spot 0.5"],["joan","squeeze","grabbed","low 0.07","let go: ko",{"up":3.5,"low":0.06,"high":1.82},"landed 3.0 m off","idle conduct","from spot 0.0"]]
+seBv 55s {"allUp":{"mid":2.3,"p95":3.3},"threeDown":{"mid":2.6,"p95":3.7}}
+seBv 55s PROBLEMS 1 warning sharper: strips could not be checked
