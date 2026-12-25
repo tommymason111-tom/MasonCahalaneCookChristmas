@@ -9,3 +9,8 @@ fvL_quest 339s console gave up on sandybay.hi.tex?v=30c7dbad00
 fvL_quest 371s 1 tewkes picture 22859 turned 30177 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":1109,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":415,"textures":331}}
 fvL_quest 372s console gave up on both.hi.tex?v=eeff00a3d4
 fvL_quest 496s console the door: open without waiting any longer for getting ready
+fvL_quest 525s console gave up on myrtle.hi.tex
+fvL_quest 534s 2 sandybay picture 24428 turned 30566 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":1789,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":403,"textures":313}}
+fvL_quest 535s console gave up on basil.lo.tex
+fvL_quest 660s console the door: open without waiting any longer for getting ready
+fvL_quest 697s console gave up on both.hi.tex?v=eeff00a3d4
