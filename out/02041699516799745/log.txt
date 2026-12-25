@@ -1,1 +1,7 @@
 Vp2 0s versions undefined undefined
+Vp2 40s old first visit 4.8 second 2.4 load 10.4 
+Vp2 89s new first visit 14 second 4 load 11.3 
+Vp2 146s new first visit 14.8 second 7.2 load 11.9 
+Vp2 205s old first visit 15.8 second 7.1 load 12.8 
+Vp2 256s old first visit 13.2 second 4.1 load 12.5 
+Vp2 304s new first visit 11.3 second 3.4 load 12.8 

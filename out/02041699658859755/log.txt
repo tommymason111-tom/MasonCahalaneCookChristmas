@@ -1,0 +1,6 @@
+Vp3 0s versions undefined undefined
+Vp3 44s old first visit 7 second 5.1 load 10.9 
+Vp3 98s new first visit 14.4 second 4.9 load 11.3 
+Vp3 156s new first visit 16.6 second 5 load 11.4 
+Vp3 208s old first visit 14.2 second 4 load 13.1 
+Vp3 257s old first visit 12.4 second 3.4 load 13.2 
