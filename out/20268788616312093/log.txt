@@ -1,5 +1,0 @@
-y_lisa 72s trolley [[0.4,"throw",0.4,"idle","",0,0,""],[0.9,"throw",0.9,"ko","",0,0,""],[1.5,"throw",1.5,"ko","",0,0,"l:cereal l:loaf"],[2.2,"throw",2.2,"ko","",0,0,"l:cereal l:loaf l:veg"],[3.2,"throw",3.2,"ko","",0,0,"l:loaf l:veg l:cereal"]]
-y_lisa 72s trolley {"took":4.5,"left":[0,0],"shown":0,"after":[["jimmy","walk",true,"wander",false,false]]}
-y_lisa 72s no errors
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
