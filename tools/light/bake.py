@@ -30,7 +30,7 @@ def tree(P):
     from mathutils.bvhtree import BVHTree; n = len(P); return BVHTree.FromPolygons(P.reshape(-1, 3).tolist(), np.arange(n * 3).reshape(-1, 3).tolist(), all_triangles=True)
 def plan():
     from mathutils import Vector; from scipy import ndimage
-    m, P, C, what, mesh = load(PLACE); ok = solid(m, P, C, what, mesh); say('triangles', len(P), 'solid', ok.sum()); L = charts(m, P, PLACE, ok); say('flat things', len(L)); x0, x1, y0, y1, z0, z1 = H['box']
+    m, P, C, what, mesh = load(PLACE); ok = solid(m, P, C, what, mesh) & ~fir(m, mesh); say('triangles', len(P), 'solid', ok.sum()); L = charts(m, P, PLACE, ok); say('flat things', len(L)); x0, x1, y0, y1, z0, z1 = H['box']
     s = P[ok]; c = s.mean(1); near = (c[:, 0] > x0 - 3) & (c[:, 0] < x1 + 3) & (c[:, 2] > z0 - 3) & (c[:, 2] < z1 + 3); T = tree(s[near]); say('tree', near.sum()); d = H['dot']; keep = []; rg = np.random.default_rng(5); R = rg.normal(size=(24, 3)); R /= np.linalg.norm(R, axis=1)[:, None]; shut = 0
     WAYS = {}
     for ax in range(3):
@@ -124,15 +124,17 @@ def LIGHTS(m):
     for i, l in enumerate(m['lamps']):
         p = l['p']
         if x0 < p[0] < x1 and z0 < p[2] < z1 and p[1] < 2.15 and l['s'] >= 0.02 and np.linalg.norm(at - p, axis=1).min() > 0.6: o.append(dict(p=p, c=l['c'], w=7.0 if l['s'] > 0.025 else 2.5, r=l['s'], lot='tables'))
-    # (fairy lights: small soft spots on the wall behind, nearly the white of the bulb, gone in a hand's length or so. The tree's are deep in it, so they come out of it as a few soft glows)
-    W = np.array([1, 0.84, 0.6]); T = m.get('tree'); tree = []; q = H.get('fairy', dict(w=0.35, tint=0.5, tree=3.0))
+    # (fairy lights: small soft spots on the wall behind, between the bulb's colour and white, gone in a hand's length or so)
+    W = np.array([1, 0.84, 0.6]); T = m.get('tree'); q = H.get('fairy', dict(w=0.35, tint=0.5, tree=1.2))
     for x, y, z, s, r, g, b, fairy in m['bulbs']:
         if not (x0 < x < x1 and z0 < z < z1 and y < 2.7 and inside(m, x, z, 0.1)): continue
+        if max(r, g, b) < 0.3: continue      # (little round things that don't shine: the hours on a clock)
         v = np.array([r, g, b]); v = W * v.max() * (1 - q['tint']) + v * q['tint']
-        if T and np.hypot(x - T['x'], z - T['z']) < 0.95: tree.append((x, y, z)); continue
+        if T and np.hypot(x - T['x'], z - T['z']) < 0.75: continue
         o.append(dict(p=[x, y, z], c=v.tolist(), w=q['w'] * (0.32 * (s / 0.013) ** 2 if s < 0.03 else 0.6), r=max(0.008, s), lot='glow'))
-    if T:
-        for k, y in enumerate((0.55, 0.75, 0.95, 1.15, 1.35, 1.55, 1.75)): a = k * 2.4; d = 0.62 * (1 - (y - 0.35) / 1.75); o.append(dict(p=[T['x'] + math.cos(a) * d, y, T['z'] + math.sin(a) * d], c=(W * 0.8 + 0.2 * np.array([(1, 0.5, 0.4), (0.6, 1, 0.6), (0.6, 0.7, 1)][k % 3])).tolist(), w=q['tree'] / 7, r=0.09, lot='glow'))
+    if T:      # (the tree: hardly anything, nearly white, on the side of it that's towards the room. The colours on the wall by it are its own: js/firs.js)
+        R = next(r for r in rooms(m) if r[1] <= T['x'] <= r[3] and r[2] <= T['z'] <= r[4]); a0 = math.atan2((R[2] + R[4]) / 2 - T['z'], (R[1] + R[3]) / 2 - T['x'])
+        for k in range(8): y = 0.5 + k * 0.17; a = a0 + ((k * 0.62) % 1 - 0.5) * 2.4; d = 0.5 * (1.15 - y / 2.3); o.append(dict(p=[T['x'] + math.cos(a) * d, y, T['z'] + math.sin(a) * d], c=[1, 0.88, 0.7], w=q['tree'] / 8, r=0.06, lot='glow'))
     b = H.get('balance', 1.0)
     for q in o:
         if q['lot'] != 'glow' or q['w'] > 2: v = np.maximum(np.array(q['c'], float), 0.02); v = (v / v.max()) ** b * v.max(); q['c'] = [float(z) for z in v]
