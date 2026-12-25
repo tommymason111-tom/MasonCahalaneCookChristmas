@@ -1,0 +1,6 @@
+Vp1 0s versions undefined undefined
+Vp1 40s old first visit 5.2 second 6.4 load 8.2 
+Vp1 94s new first visit 15.2 second 5 load 9.2 
+Vp1 145s new first visit 14.3 second 4 load 10.1 
+Vp1 193s old first visit 12.1 second 4.4 load 10.8 
+Vp1 243s old first visit 12.8 second 4.4 load 10.8 

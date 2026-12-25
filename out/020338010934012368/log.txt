@@ -1,3 +1,0 @@
-vshape 9s {"same":25,"of":25,"ne":[],"oneGo":{"fvframe":12.6,"bubble":0.2,"fvshaker":6.1,"cocktail":2.1,"fvpump":6.6,"barrel":6.9,"plate":10.3,"fvstamp":8.5,"passport":7.8,"fvaerial":7.1,"telly":32.8,"fvpost":0.9,"rack":20.6,"robin":10.8,"robinwing":13.7,"jingle":45.5,"jdome":0.7,"tree":25.7,"tinsel":3.1,"fvtinsel":2.6,"fvbisc":6.6,"fvteapot":7.4,"teacup":2.9,"tea":0.1,"stream":0.1},"goes":62,"longest":[7.7,6.9,6,5.9,5.2,5.1,4.7,4.5,4.4,4.2,3.9,3.5],"all":173}
-vshape 9s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
