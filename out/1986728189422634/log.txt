@@ -3,3 +3,7 @@ a17.1 65s h road draws 530 triangles 2264608 mid 530,2264608 {"walls":630,"near"
 a17.1 65s v road draws 364 triangles 910531 
 a17.1 85s h kerb draws 467 triangles 2076924 mid 467,2076924 {"walls":630,"near":48,"from":36,"asked":278,"hid":49,"ready":true}
 a17.1 85s v kerb draws 306 triangles 874275 
+a17.1 98s h drive draws 382 triangles 1251792 mid 383,1268452 {"walls":630,"near":48,"from":36,"asked":232,"hid":45,"ready":true}
+a17.1 98s v drive draws 301 triangles 773011 
+a17.1 108s h far draws 266 triangles 746502 mid 266,746510 {"walls":630,"near":48,"from":36,"asked":145,"hid":16,"ready":true}
+a17.1 108s v far draws 135 triangles 348875 

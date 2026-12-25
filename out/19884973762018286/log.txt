@@ -1,0 +1,4 @@
+hA 42s run: {"p":{},"names":["drinks fridge","the oven","the oven","the freezer's door","the fridge's door"],"shed":["drinks fridge",-9.07,0.12,-12.65],"found":0}
+hA 52s a draws 129 triangles 576225 listed 280
+hA 52s memory {"geometries":415,"textures":337}
+hA 52s PROBLEMS 1 warning sharper: strips could not be checked

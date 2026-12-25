@@ -1,0 +1,1 @@
+rk5 2s ERR 2.2 SyntaxError: Identifier 'fetch' has already been declared
