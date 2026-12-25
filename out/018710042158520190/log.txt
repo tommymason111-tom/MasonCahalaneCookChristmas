@@ -1,1 +1,9 @@
 c1_sky_2 0s python there after 0 s, cores 4
+c1_sky_2 508s [   0.8] house 335847
+[   0.8] lit by ['sky'] 9
+[ 284.3] flat things lit (892, 2048, 3)
+[ 507.5] air lit 208176
+c1_sky_2 508s back sky_2_air.npz 3264255
+c1_sky_2 508s back sky_2_flat.npz 2407932
+c1_sky_2 508s done in 508 s
+c1_sky_2 508s no errors
