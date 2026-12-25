@@ -164,8 +164,8 @@ export const BUTTON = [[-0.077, -0.024], [0.077, -0.024], [-0.077, -0.133], [0.0
 const GEO = {};
 export const shape = (id) => GEO[id] || (GEO[id] = SHAPE[id]());
 // (the ones that are drawn for them rather than picked up (favours2.js), ahead of time and one after another: rest() lets the headset's hallway have its
-// next picture, but only once there's a good slice done, or it's all stopping and starting)
-export async function shapesAhead(rest) { let t = performance.now(); for (const id in SHAPE) if (!GEO[id] && (id === 'fvpost' || !id.startsWith('fv'))) { shape(id); if (performance.now() - t > 14) { await rest(); t = performance.now(); } }
+// next picture once a slice of this one's been used: it carries straight on otherwise)
+export async function shapesAhead(rest) { for (const id in SHAPE) if (!GEO[id] && (id === 'fvpost' || !id.startsWith('fv'))) { shape(id); await rest(); }
   later(async () => { try { for (const id in SHAPE) if (!GEO[id]) { await rest(); shape(id); } } catch (e) {} }, 5000); }      // (and the ones that are, on the side once you're playing: the first favour was a picture twice as long)
 export const mesh = (id) => { const m = new THREE.Mesh(shape(id), MAT); m.name = 'favour ' + id; return m; };
 
