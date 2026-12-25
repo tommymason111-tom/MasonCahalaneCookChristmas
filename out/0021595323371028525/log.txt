@@ -1,0 +1,15 @@
+sandybay 49s ready on mighty powers true broke false, loaded in 880 ms, sets 2
+sandybay 51s heli in heli come hp 4.0 off  at 123.7 m, up 31.6 v 20.0 > 4.2 s heli hover hp 4.0 off  at 102.2 m, up 6.9 v 0.2 ready true seats pilot 0.0, doorL 0.0, doorR 0.0, ropeL 7.5, ropeR 7.5; slots 13 draws 11+0 tris 132 bits 0 crew 0 shots 0 L 1 ends 
+sandybay 61s heli tail 4.0 s heli round hp 4.0 off  at 66.9 m, up 7.1 v 8.5; slots 11 draws 9+0 tris 108 bits 0 crew 0 shots 0 L 1 ends 
+sandybay 64s heli bang 9.0 s heli low hp 4.0 off  at 4.8 m, up 3.8 v 1.7; slots 11 draws 9+0 tris 108 bits 0 crew 0 shots 0 L 1 ends 
+sandybay 66s jet in 3.9 s jet pass hp 2.0 off  at 10.7 m, up 8.8 v 16.5 nearest 10.7; slots 13 draws 13+0 tris 156 bits 0 crew 0 shots 2 L 1 ends 
+sandybay 75s jet caught 30.0 s nearest 4.12 held false jet pass hp 2.0 off  at 12.8 m, up 8.3 v 17.7 rope null face 8.55; slots 11 draws 11+0 tris 132 bits 0 crew 0 shots 0 L 1 ends 
+sandybay 77s jet thrown at heli none
+sandybay 79s truck in truck drop hp 4.0 off  at 45.9 m, up 46.0 v 12.0 > truck drop hp 4.0 off  at 18.0 m, up 15.3 v 13.0; slots 14 draws 14+0 tris 1364 bits 0 crew 0 shots 0 L 1 ends 
+sandybay 80s truck out 2.9 s truck stop hp 4.0 off  at 11.8 m, up 1.2 v 0.0 ready true; slots 14 draws 14+0 tris 1364 bits 0 crew 0 shots 0 L 1 ends 
+sandybay 81s truck by its bumper held true truck stop hp 0.7 off  at 3.7 m, up 3.5 v 1.7 face 0.75; slots 25 draws 23+0 tris 452 bits 0 crew 2 shots 0 L 1 ends 
+sandybay 83s truck thrown 0.9 s truck stop DONE doomed fuse hp -8.3 off  at 17.1 m, up 5.3 v 15.3; slots 32 draws 28+2 tris 536 bits 18 crew 2 shots 0 L 0 ends truck:smash
+sandybay 92s all of them, and the line heli low hp 4.0 off  at 13.4 m, up 7.5 v 5.1 | jet turn hp 2.0 off  at 71.9 m, up 34.0 v 44.0 | jet pass hp 2.0 off  at 15.2 m, up 9.2 v 21.1 | truck stop hp 4.0 off  at 8.0 m, up 1.2 v 0.0 fourth jet false slots 45 draws 43+0 tris 692 bits 0 crew 0 shots 4 L 4 ends ; slung 30 m/s, 1.5 s heli low DONE doomed fuse hp 4.0 off  at 28.1 m, up 1.1 v 20.5; slots 74 draws 66+6 tris 2356 bits 32 crew 6 shots 0 L 0 ends heli:smash,truck:smash,jet:smash,jet:smash
+sandybay 96s suit off heli come hp 4.0 off  at 52.5 m, up 13.9 v 24.8 then heli come DONE hp 4.0 off  at 28.5 m, up 10.1 v 22.8; slots 0 draws 0+0 tris 0 bits 0 crew 0 shots 0 L 0 ends 
+sandybay 96s lost none
+sandybay 96s no errors
