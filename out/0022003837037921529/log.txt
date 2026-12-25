@@ -42,3 +42,9 @@ sm1s 747s ALL new: game 163.86 drawing 243.98 all 409.33 1 in 20 over 10346.98 |
 sm1s 820s chip old lounge   1050 1163 1308 1065 ms (4 ways) | with no grass 1030 1116 1113 973 | shaders 225
 sm1s 889s chip new lounge   1003 1356 1213 1089 ms (4 ways) | with no grass 1102 1149 1155 1064 | shaders 234
 sm1s 930s chip new hall     677 739 745 780 ms (4 ways) | with no grass 684 732 752 763 | shaders 234
+sm1s 972s chip old hall     626 737 737 763 ms (4 ways) | with no grass 642 749 786 810 | shaders 225
+sm1s 1009s chip old bedroom  466 803 999 605 ms (4 ways) | with no grass 457 760 900 560 | shaders 225
+sm1s 1044s chip new bedroom  520 802 861 570 ms (4 ways) | with no grass 508 791 886 581 | shaders 234
+sm1s 1097s chip new kitchen  797 849 1024 1302 ms (4 ways) | with no grass 792 908 1025 1378 | shaders 233
+sm1s 1148s chip old kitchen  890 1043 979 1107 ms (4 ways) | with no grass 1009 983 971 1124 | shaders 225
+sm1s 1193s chip old front    856 803 801 909 ms (4 ways) | with no grass 925 797 750 954 | shaders 226
