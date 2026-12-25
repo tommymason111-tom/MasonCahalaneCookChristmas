@@ -1,0 +1,16 @@
+VPb 32s packs asked for before anybody's about: 0
+VPb 48s sound: running
+VPb 48s ok  5 in: hettie des dot wilf pam
+VPb 48s ok  packs here: hettie des dot wilf pam barry, 1.58 MB
+VPb 48s ok  38 lines spoken
+VPb 48s ok  from saying it to hearing it (ms): middle 8, longest 42
+VPb 48s ok  hit by a car in the middle of it: was talking true, and after false
+VPb 48s ok  and once they're up: You could have just BEEPED! (state idle)
+VPb 48s     slapped: ouch_ow > said_hettie, the words 494 ms on: I've been slapped by better than you, dear.
+VPb 48s     hettie told to say "Good as new. Bit of a squeak in the knee.": "I'm back! Had a sit down and a cup of tea."
+VPb 48s     hettie told to say "Who ordered the FIREWORKS?": "Well! THAT blew the cobwebs out!"
+VPb 48s     hettie told to say "OW! That STINGS!": "Oi! That's my good cardigan!"
+VPb 48s ok  8 told to talk at once: 1 heard (whoever's within 16 m), longest gap between pictures 36 ms
+VPb 48s ok  everybody gone: 0 packs kept, 0 talking
+VPb 48s packs fetched: 8 
+VPb 48s no errors
