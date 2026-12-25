@@ -1,9 +1,0 @@
-const nul = () => {}; const g2 = new Proxy({}, { get: (t, k) => k === 'measureText' ? () => ({ width: 1 }) : k in t ? t[k] : (k === 'createLinearGradient' || k === 'createRadialGradient' || k === 'createPattern') ? () => ({ addColorStop: nul }) : k === 'getImageData' || k === 'createImageData' ? (a, b, c, d) => ({ data: new Uint8ClampedArray(4 * 65536) }) : () => g2, set: (t, k, v) => (t[k] = v, true) });
-globalThis.document = { createElement: () => ({ getContext: () => g2 }) };
-const A = await import('./old.js'), B = await import('./new.js'); const src = (await import('fs')).readFileSync('./new.js', 'utf8'); const ids = [...src.matchAll(/^  ([a-z]+)\(/gm)].map(m => m[1]);
-const C = await import('./new.js?x=2');
-const bits = []; const T = {}; for (const id of ids) { const t = performance.now(); try { A.shape(id); } catch (e) { console.log('old', id, e.message); } T[id] = +(performance.now() - t).toFixed(1); }
-let t0 = performance.now(); const rest = async () => { bits.push(performance.now() - t0); await new Promise(r => setImmediate(r)); t0 = performance.now(); };
-await B.shapesAhead(rest); t0 = performance.now(); await globalThis.__later();
-let same = 0; for (const id of ids) { const a = A.shape(id), b = B.shape(id), c = C.shape(id); let ok = !!a && !!b; for (const q of [b, c]) { for (const k in a.attributes) { const x = a.attributes[k].array, y = q.attributes[k]?.array; if (!y || x.length !== y.length || x.some((v, i) => v !== y[i] && !(v !== v && y[i] !== y[i]))) ok = false; } if (a.index && a.index.array.some((v, i) => v !== q.index.array[i])) ok = false; } if (ok) same++; else console.log('DIFFERENT', id); }
-console.log('same', same, 'of', ids.length, '; goes', bits.length, 'longest', bits.sort((a, b) => b - a).slice(0, 10).map(x => x.toFixed(1)).join(' '), 'all', bits.reduce((a, b) => a + b, 0).toFixed(0), '; one go each:', Object.entries(T).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x.join(' ')).join(', '));
