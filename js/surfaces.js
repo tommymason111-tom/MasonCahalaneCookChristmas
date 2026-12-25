@@ -17,7 +17,7 @@ import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { vcLambert } from './geo.js';
 import { wear, give } from './finish.js';      // (what the coloured shapes are made of)
-import PACKS from './surfpacks.js';
+import PACKS from './surfpacks.js'; import * as round from './roundroom.js';      // (the room that's in a polished floor)
 import { fetch } from './line.js';      // (each in its turn)
 
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format }, BASE = './assets/surfaces/';
@@ -60,23 +60,22 @@ const LIT = `
   float suF = pow( 1.0 - saturate( dot( normal, geometryViewDir ) ), 5.0 ), suG = min( suN.z / 0.45, 1.0 ) / ( 1.0 + 18.0 * ( suW.x + suW.y ) ), suS = mix( 0.8, 0.06, suG );`;      // (further off it's duller: never a sparkle)
 // (a room: a pale ceiling, darker walls, soft windows on every side, softer the duller it is)
 const IN = LIT + `
-  { vec2 a = abs( suR.xz ); vec3 e = mix( vec3( 0.36, 0.31, 0.27 ), vec3( 0.98, 0.95, 0.90 ), smoothstep( - 0.1 - suS * 0.6, 0.45 + suS * 0.5, suR.y ) );
-    float w = smoothstep( 0.10 + suS * 0.35, 0.0, abs( suR.y - 0.30 ) - 0.13 ) * smoothstep( 0.12 + suS * 0.4, 0.0, abs( a.x - a.y * 0.55 ) - 0.10 ); e += vec3( 0.95, 1.0, 1.08 ) * w * 3.2 / ( 1.0 + suS * 6.0 );
-    outgoingLight = outgoingLight * ( 1.0 - 0.3 * suF * suG ) + e * suLit * suC.x * ( 0.045 + 0.55 * suF * suG ) * suG * suG; }`;
-// (out of doors: the sky, brightest low down)
-const OUT = LIT + `
-  { vec3 e = mix( vec3( 0.25, 0.25, 0.24 ), mix( vec3( 1.45, 1.45, 1.45 ), vec3( 0.75, 0.9, 1.15 ), smoothstep( 0.05, 0.75, suR.y ) ), smoothstep( - 0.05 - suS, 0.12 + suS, suR.y ) );
-    outgoingLight = outgoingLight * ( 1.0 - 0.3 * suF * suG ) + e * suLit * suC.x * ( 0.045 + 0.55 * suF * suG ) * suG * suG; }`;
+  outgoingLight *= 1.0 - 0.3 * suF * suG; if ( suG > 0.06 ) { vec3 suP = rrAt(), e = vec3( 0.0 ); float suI = suC.y > 0.5 || rrC.w > 0.0 ? 0.0 : rrIn( suP );      // (dull, or so far off that it's dull: nothing to see in it, so it's not worked out)
+    if ( suC.y > 0.5 ) e = mix( vec3( 0.25, 0.25, 0.24 ), mix( vec3( 1.45, 1.45, 1.45 ), vec3( 0.75, 0.9, 1.15 ), smoothstep( 0.05, 0.75, suR.y ) ), smoothstep( - 0.05 - suS, 0.12 + suS, suR.y ) );      // (out of doors: the sky, brightest low down)
+    else if ( suI < 1.0 ) { vec2 a = abs( suR.xz ); e = mix( vec3( 0.36, 0.31, 0.27 ), vec3( 0.98, 0.95, 0.90 ), smoothstep( - 0.1 - suS * 0.6, 0.45 + suS * 0.5, suR.y ) );
+      float w = smoothstep( 0.10 + suS * 0.35, 0.0, abs( suR.y - 0.30 ) - 0.13 ) * smoothstep( 0.12 + suS * 0.4, 0.0, abs( a.x - a.y * 0.55 ) - 0.10 ); e += vec3( 0.95, 1.0, 1.08 ) * w * 3.2 / ( 1.0 + suS * 6.0 ); }
+    if ( suI > 0.0 ) e = mix( e, rrSee( suP, suR, suS * 6.0 ), suI );
+    outgoingLight += e * suLit * suC.x * ( 0.045 + 0.55 * suF * suG ) * suG * suG; }`;
 const MATTE = 'outgoingLight *= 1.0 + suC.y * pow( 1.0 - saturate( dot( nonPerturbedNormal, geometryViewDir ) ), 3.0 );';
 const STRIPES = 'diffuseColor.rgb *= 1.0 + suC.z * clamp( 9.0 * sin( vMapUv.x * suA.x * suC.w ), -1.0, 1.0 );';
-const PARTS = { in: IN, out: OUT, matte: MATTE };
+const PARTS = { in: IN, out: IN, matte: MATTE };      // (in and out are the one shader: suC.y says which)
 function dress(m, L, stripe) { const name = L.name, h = HOW[name] || { sort: 'matte' }, S = T.get(name), p = S.m;
-  const A = new THREE.Vector4(p[0], p[1], h.big || 0, h.each || 0), B = new THREE.Vector4(h.boards ? 0 : h.cols || 0, h.rows || 0, h.bond || 0, h.boards ? 1 : 0), C = new THREE.Vector4(h.shine || 0, h.fuzz || 0, stripe ? stripe[0] : 0, stripe ? Math.PI / stripe[1] : 0), K = L.k;
+  const A = new THREE.Vector4(p[0], p[1], h.big || 0, h.each || 0), B = new THREE.Vector4(h.boards ? 0 : h.cols || 0, h.rows || 0, h.bond || 0, h.boards ? 1 : 0), C = new THREE.Vector4(h.shine || 0, h.sort === 'out' ? 1 : h.fuzz || 0, stripe ? stripe[0] : 0, stripe ? Math.PI / stripe[1] : 0), K = L.k;
   m.userData.solid = true; m.userData.surf = name; m.userData.noRelief = true;      // (solid: it's where it says it is, so it hides what's behind it: occlude.js)
-  m.onBeforeCompile = (sh) => { sh.uniforms.suA = { value: A }; sh.uniforms.suB = { value: B }; sh.uniforms.suC = { value: C }; sh.uniforms.suK = { value: K };
+  m.onBeforeCompile = (sh) => { sh.uniforms.suA = { value: A }; sh.uniforms.suB = { value: B }; sh.uniforms.suC = { value: C }; sh.uniforms.suK = { value: K }; if (h.sort !== 'matte') round.give(sh);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n  uniform vec2 suK;').replace('#include <uv_vertex>', '#include <uv_vertex>\n  vMapUv *= suK; vNormalMapUv = vMapUv;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + DRIFT).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= suTone( vMapUv );\n  ' + (h.sort === 'matte' ? STRIPES : '')).replace('#include <normal_fragment_maps>', NORMAL).replace('#include <envmap_fragment>', PARTS[h.sort]); };
-  m.customProgramCacheKey = () => 'surf-' + h.sort; return m; }
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + DRIFT + (h.sort !== 'matte' ? round.SEE : '')).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= suTone( vMapUv );\n  ' + (h.sort === 'matte' ? STRIPES : '')).replace('#include <normal_fragment_maps>', NORMAL).replace('#include <envmap_fragment>', PARTS[h.sort]); };
+  m.customProgramCacheKey = () => (h.sort === 'matte' ? 'surf-matte' : 'surf-in'); return m; }
 
 // ---------------------------------------------------------------- fetching and unpacking (as js/things.js does)
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');
@@ -97,10 +96,10 @@ function open(name) {
   S.in.catch(e => { SETS.delete(name); console.warn('surfaces', name, e); }); return S;
 }
 const names = (place) => ['both', 'finish', place, { tewkes: 'mirrors', sandybay: 'mirrors_sb' }[place], place === 'tewkes' && 'street'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
-export function start(place) { if (OFF) return; try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
+export function start(place) { if (OFF) return; if (place) round.start(place); try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
-export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all(want.map(n => open(n).in.catch(() => {}))); }
-export function forget() { for (const S of [...SETS.values()]) drop(S); LOOKS.clear(); }
+export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all([...want.map(n => open(n).in.catch(() => {})), round.load(place)]); }
+export function forget() { for (const S of [...SETS.values()]) drop(S); LOOKS.clear(); round.forget(); }
 export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi), true); S.hi = null;
   for (const [n, k, t] of S.pics) { if (SETS.get(S.name) !== S) break; const hi = levels(F, n, k); if (!hi.length) continue; if (pace) { await pace(); if (SETS.get(S.name) !== S) break; } t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, n, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } S.lo = F = null; } catch (e) { console.warn('surfaces', S.name, e); } } }
 
