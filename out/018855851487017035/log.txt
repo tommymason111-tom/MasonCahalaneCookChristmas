@@ -1,0 +1,10 @@
+d1_lamps_5 0s python there after 0 s, cores 4
+d1_lamps_5 408s [   1.2] thin 51356 milky 5
+[   1.2] house 334097
+[   1.2] lit by ['lamps'] 24
+[ 158.9] flat things lit (904, 2048, 3)
+[ 407.1] air lit 208220
+d1_lamps_5 408s back lamps_5_air.npz 3894699
+d1_lamps_5 408s back lamps_5_flat.npz 3423689
+d1_lamps_5 408s done in 408 s
+d1_lamps_5 408s no errors
