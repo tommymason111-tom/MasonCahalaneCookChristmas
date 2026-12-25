@@ -160,8 +160,36 @@ def sprays():
 FIR = []      # every spray that's put up: (which, its place, for whom): the game's cards go exactly here
 def put(k, p, d, up, s, roll, who): 
     y = Vector(d).normalized(); z = Vector(up); z = (z - y * z.dot(y)).normalized(); x = y.cross(z); Mx = Matrix((x, y, z)).transposed().to_4x4(); Mx = Matrix.Translation(Vector(p)) @ Mx @ Matrix.Rotation(roll, 4, 'Y') @ Matrix.Scale(s, 4); o = inst(sprays()[k], Mx, 'fir ' + who); grp('fir ' + who, o); FIR.append((k, Mx.copy(), who)); return Mx
+def thick(B, tx, ty, z0, top):
+    """so you can't see through it: shoots all the way in along every bough, some standing up off it and some hanging under it, shorter boughs in the gaps between, and a bushy middle round the trunk"""
+    q = random.Random(21); up = Vector((0, 0, 1)); ok = lambda p: p.x > X0 + 0.02 and p.y < Y1 - 0.02
+    def along(b0, d, L, dr, u): return b0 + d * L * u + Vector((0, 0, -dr * L * u * u))
+    def one(k, p, dd, s, r=0.4):
+        dd = dd.normalized(); e = p + dd * 0.28 * s
+        if ok(p) and e.x < X0 + 0.015: dd.x += (X0 + 0.015 - e.x) / (0.28 * s); dd.normalize()
+        if ok(p): put(k, p, dd, up, s, q.gauss(0, r), 'tree')
+    for b0, d, L, dr, u0, t, s in B:
+        side = up.cross(d).normalized(); x = u0 * L - 0.05; j = 0; ax = lambda u: (along(b0, d, L, dr, min(1.05, u + 0.05)) - along(b0, d, L, dr, u - 0.05)).normalized()
+        while x > 0.05:
+            u = x / L; p = along(b0, d, L, dr, u); a = ax(u); big = min(1, 0.50 + 0.30 * u) * (0.82 + 0.18 * (1 - t))
+            for sd in (-1, 1): one(q.choice(['t2', 't1']), p, a + side * sd * q.uniform(0.65, 1.0) + up * q.gauss(0.10, 0.18), big * q.uniform(0.85, 1.1))
+            if j % 2 == 0: one('t2', p, a + side * q.uniform(-0.5, 0.5) + up * q.uniform(0.35, 0.8), big * 0.72)
+            else: one('t2', p, a + side * q.uniform(-0.6, 0.6) - up * q.uniform(0.25, 0.55), big * 0.72)
+            x -= 0.078; j += 1
+        p = along(b0, d, L, dr, max(u0, 0.35) + 0.10); a = ax(0.8); one('t2', p, a + side * q.uniform(-0.3, 0.3) + up * 0.45, 0.62 * s); one('t2', p, a + side * q.choice((-0.7, 0.7)) - up * 0.10, 0.62 * s)
+    # the gaps: a shorter bough between each and the next, a little higher
+    for (b0, d, L, dr, u0, t, s), nx in zip(B, B[1:]):
+        m = (d + nx[1]).normalized() if d.dot(nx[1]) > 0.1 else d; b = b0 + Vector((0, 0, 0.045)); l = L * q.uniform(0.70, 0.86)
+        if l < 0.12: continue
+        side = up.cross(m).normalized(); v = max(0.0, 1 - 0.28 * s / l)
+        for u, k, sz, sw in ((v, 't1', 0.92 * s, 0), (v * 0.92, 't2', 0.66 * s, 0.8), (v * 0.92, 't2', 0.66 * s, -0.8), (v * 0.5, 't2', 0.62, 0.7), (v * 0.5, 't2', 0.62, -0.7)): one(k, along(b, m, l, dr, u), m - up * dr * 1.2 * u + side * sw + up * q.gauss(0.05, 0.12), sz)
+    # the middle
+    n = 34
+    for i in range(n):
+        h = i / (n - 1); z = z0 - 0.03 + (top - z0 - 0.16) * h; w = 0.62 * (1 - h) + 0.34
+        for j in range(5): a = i * 2.4 + j / 5 * TAU + q.gauss(0, 0.2); o = Vector((math.cos(a), math.sin(a), 0)); one(q.choice(['t2', 't1']), Vector((tx, ty, z)) + o * 0.03, o + up * q.uniform(-0.15, 0.45), min(0.95, w * 1.35), 0.8)
 def tree():
-    rng = random.Random(8); tx, ty = TREE; z0, top = 0.40, 2.02; up = Vector((0, 0, 1)); hang = []; pot()
+    rng = random.Random(8); tx, ty = TREE; z0, top = 0.40, 2.02; up = Vector((0, 0, 1)); hang = []; B = []; pot()
     grp('bits', tube('trunk', [(tx + 0.006 * math.sin(i), ty + 0.005 * math.cos(i * 1.3), 0.26 + i / 14 * (top - 0.30)) for i in range(15)], lambda t: 0.027 * (1 - t) + 0.006, M('twig'), 12)); tiers = 17; k = 0
     for i in range(tiers):
         t = i / (tiers - 1); z = z0 + (top - z0 - 0.10) * (t ** 0.92); R = 0.575 * (1 - t) ** 0.88 + 0.085; n = max(4, round(9.5 * (1 - t) + 4)); off = i * 1.17
@@ -174,7 +202,8 @@ def tree():
                 u = u0 - q * 0.15 / L
                 if u < 0.10: break
                 for sd in (-1, 1): dd = (di(u) + up.cross(d).normalized() * sd * 0.85 + up * rng.gauss(0.05, 0.12)).normalized(); put(rng.choice(['t2', 't1']), at(u), dd, up, min(1, 0.52 + 0.2 * u) * (0.8 + 0.2 * (1 - t)), rng.gauss(0, 0.3), 'tree')
-            hang.append((e, d, t, a, L)); k += 1
+            hang.append((e, d, t, a, L)); k += 1; B.append((b0, d, L, dr, u0, t, s))
+    thick(B, tx, ty, z0, top)
     for j in range(5): a = j / 5 * TAU; put('t2', (tx, ty, top - 0.16 + 0.01 * j), (math.cos(a) * 0.42, math.sin(a) * 0.42, 1), (math.cos(a), math.sin(a), 0), 0.62, 0, 'tree')
     put('t0', (tx, ty, top - 0.20), (0.02, 0, 1), (1, 0, 0), 0.72, 0, 'tree'); star((tx, ty, top + 0.115))
     # the lights: one string, round and round it from the bottom, in and out of the boughs
