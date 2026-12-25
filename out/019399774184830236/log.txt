@@ -1,0 +1,20 @@
+pq_yes3 57s 1: picture middle 0.7 1in20 2.2 worst 10.9; step worst 10.9; touching most 30 + rubbing 60
+pq_yes3 57s 2: picture middle 0.8 1in20 2 worst 12.4; step worst 12.3; touching most 29 + rubbing 58
+pq_yes3 57s 3: picture middle 0.6 1in20 1.1 worst 1.7; step worst 1.4; touching most 28 + rubbing 56
+pq_yes3 57s   2: 12.3 = near 0.4 touch 0.4 (boxes 43, 0.1) solve 10.6 (234 sums x16) move 0.1; dyn 33 at 229
+pq_yes3 57s   1: 10.9 = near 0.0 touch 10.4 (boxes 36, 10.2) solve 0.3 (159 sums x16) move 0.2; dyn 33 at 32
+pq_yes3 57s   1: 6.5 = near 0.0 touch 0.2 (boxes 28, 0.0) solve 0.2 (183 sums x16) move 0.0; dyn 33 at 187
+pq_yes3 57s   1: 4.6 = near 0.1 touch 0.2 (boxes 29, 0.0) solve 3.8 (165 sums x16) move 0.0; dyn 33 at 43
+pq_yes3 57s   1: 3.5 = near 0.0 touch 0.6 (boxes 33, 0.2) solve 0.5 (168 sums x16) move 0.0; dyn 33 at 51
+pq_yes3 57s   1: 3.5 = near 0.1 touch 3.0 (boxes 45, 0.2) solve 0.3 (177 sums x16) move 0.1; dyn 33 at 60
+pq_yes3 57s   1: 2.8 = near 0.0 touch 0.2 (boxes 29, 0.1) solve 2.4 (174 sums x16) move 0.1; dyn 33 at 44
+pq_yes3 57s   1: 2.7 = near 0.7 touch 0.4 (boxes 38, 0.1) solve 0.7 (156 sums x16) move 0.1; dyn 33 at 0
+pq_yes3 57s   2: 2.4 = near 0.2 touch 0.3 (boxes 36, 0.2) solve 1.3 (189 sums x16) move 0.2; dyn 33 at 373
+pq_yes3 57s   1: 2.2 = near 0.0 touch 0.6 (boxes 52, 0.6) solve 0.4 (207 sums x16) move 0.1; dyn 33 at 36
+pq_yes3 57s   2: 1.9 = near 0.1 touch 0.8 (boxes 41, 0.7) solve 0.8 (234 sums x16) move 0.0; dyn 33 at 428
+pq_yes3 57s   2: 1.9 = near 0.0 touch 0.8 (boxes 36, 0.7) solve 0.9 (183 sums x16) move 0.1; dyn 33 at 371
+pq_yes3 57s   2: 1.9 = near 0.1 touch 0.6 (boxes 39, 0.2) solve 0.8 (189 sums x16) move 0.1; dyn 33 at 432
+pq_yes3 57s   2: 1.8 = near 0.0 touch 0.4 (boxes 42, 0.4) solve 0.9 (228 sums x16) move 0.0; dyn 33 at 421
+pq_yes3 57s ALL: picture middle 0.7 1in20 1.7 1in100 4.3 worst 12.4; over 5 ms 4, over 10 ms 2 of 549; physics in all 477 ms, steps 687
+pq_yes3 57s joints apart at most 0.277 m, under the floor 0.000 m, fastest 10.9 m/s, all up after 0 s: yes
+pq_yes3 57s no errors
