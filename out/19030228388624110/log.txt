@@ -1,0 +1,5 @@
+feet2 19s as 0 44 true true
+feet2 20s red 0 44 true true
+feet2 20s nodepth 0 44 true true
+feet2 21s noscale 0 44 true true
+feet2 21s PROBLEMS 1 warning sharper: strips could not be checked
