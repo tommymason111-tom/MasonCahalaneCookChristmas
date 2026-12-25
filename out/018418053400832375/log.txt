@@ -1,4 +1,0 @@
-env2 0s python there after 0 s, cores 4
-env2 900s [   2.7] built
-env2 900s done in 900 s
-env2 900s no errors
