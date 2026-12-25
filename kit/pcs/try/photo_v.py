@@ -7,7 +7,9 @@ def crisp(im, w, h, k=0.35):
     """brought down in proper light (not in screen numbers, which darkens thin bright things), then what that softened put back"""
     a = np.asarray(im).astype('f4') / 255; a = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4); a = np.dstack([np.asarray(Image.fromarray(a[..., c].astype('f4'), 'F').resize((w, h), Image.LANCZOS)) for c in range(3)]).clip(0, 1); a = np.where(a <= 0.0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - 0.055)
     from scipy import ndimage as nd; y = a @ [0.299, 0.587, 0.114]; d = y - nd.gaussian_filter(y, 0.8); return np.clip(a + np.clip(d * k, -0.05, 0.05)[..., None], 0, 1)
-u8 = lambda a: np.clip(a * 255 + (rng.random(a.shape[:2] + (1,)) if 0 else 0.5), 0, 255).astype('u1')
+def quiet(a, t):
+    from scipy import ndimage as nd; b = np.dstack([nd.gaussian_filter(a[..., c], 1.1) for c in range(3)]); d = a - b; return b + np.sign(d) * np.maximum(np.abs(d) - t, 0) * 1.0
+u8 = lambda a: np.clip(a * 255 + rng.random(a.shape[:2] + (1,)), 0, 255).astype('u1')
 def lighter(save, cap, qs):
     """the best it can be, and no heavier than the one that's there"""
     for q in qs:
@@ -18,7 +20,7 @@ j, c = f'{M}{n}.jpg', f'{M}cards/{n}.webp'; was = [int(os.environ.get('CAP_JPG',
 s = Image.fromarray(u8(crisp(P, 768, 512))); lighter(lambda q: s.save(j, quality=q, optimize=True, progressive=True, subsampling=0 if q > 90 else 2), (j, was[0]), range(94, 60, -1))
 # ---- the real card. Its photo's window, in the card's own thousandths of a metre (layers.cjs): 13 in from the left and the top, and two thirds of the way down
 B = np.asarray(Image.open(c).convert('RGB')).astype('f4') / 255; h, w = B.shape[:2]; k = w / 720; x0, y0, x1, y1, r = 13 * k, 13 * k, w - 13 * k, 13 * k + (660 - 22) * 0.67 * k, 3 * k
-pw, ph = round(x1 - x0) + 2, round((x1 - x0 + 2) / 1.5); a = crisp(P, pw, ph, 0); t = round((ph - (y1 - y0)) / 2); L = np.zeros_like(B); ox, oy = int(x0), int(y0); q = a[t:t + int(y1 - oy) + 2]; q = q[:h - oy, :w - ox]; L[oy:oy + q.shape[0], ox:ox + q.shape[1]] = q
+pw, ph = round(x1 - x0) + 2, round((x1 - x0 + 2) / 1.5); a = quiet(crisp(P, pw, ph, 0.25), 0.05); t = round((ph - (y1 - y0)) / 2); L = np.zeros_like(B); ox, oy = int(x0), int(y0); q = a[t:t + int(y1 - oy) + 2]; q = q[:h - oy, :w - ox]; L[oy:oy + q.shape[0], ox:ox + q.shape[1]] = q
 y, x = np.mgrid[:h, :w] + 0.5; dx, dy = np.maximum(np.abs(x - (x0 + x1) / 2) - (x1 - x0) / 2 + r, 0), np.maximum(np.abs(y - (y0 + y1) / 2) - (y1 - y0) / 2 + r, 0); m = np.clip(r - np.hypot(dx, dy) + 0.5, 0, 1)[..., None]
 # (the lamps' light across it, from the board either side and below)
 g = B @ [0.299, 0.587, 0.114]; e = lambda a_, b_: float(np.median(g[a_, b_])); tl, tr = e(slice(4, 9), slice(20, 200)), e(slice(4, 9), slice(w - 200, w - 20)); bl, br = e(slice(int(y1) + 14, int(y1) + 24), slice(20, 200)), e(slice(int(y1) + 14, int(y1) + 24), slice(w - 200, w - 20)); fx, fy = x / w, np.clip(y / y1, 0, 1); lit = (tl * (1 - fx) + tr * fx) * (1 - fy) + (bl * (1 - fx) + br * fx) * fy; lit = (lit / lit[oy:int(y1), ox:int(x1)].max())[..., None]
