@@ -45,8 +45,10 @@ const sent = (A, p) => { A.addUpdateRange(p.from * 3, p.n * 3); A.needsUpdate = 
 export class Still {
   constructor(D) { this.D = D; this.list = []; this.all = []; this.n = 0; this.mesh = null; }
   add(parts, x, y, z, ry = 0) { const g = parts.length > 1 ? mergeGeometries(parts, false) : parts[0].clone(); g.rotateY(ry); g.translate(x, y, z); const p = { from: this.n, n: g.attributes.position.count, at: new THREE.Vector3(x, y, z), ry }; this.n += p.n; this.list.push(g); this.all.push(p); return p; }
-  up() { if (!this.n) return; const a = this.list[0].attributes.position.array; this.first = [a[0], a[1], a[2]]; for (const g of this.list) { const b = this.D.builder(); b.vc.push(g); this.D.statics.add(b); } this.list = []; }
-  find() { if (this.mesh || !this.n) return !!this.mesh; const m = this.D.statics.meshes.find(o => o.name === 'details vc:all'), P = m && m.geometry.attributes.position, at = P ? P.count - this.n : -1; if (at < 0 || m.geometry.index || this.first.some((v, i) => Math.abs(P.array[at * 3 + i] - v) > 1e-4)) { console.warn('moving: the still ones are not where they were put'); return false; } for (const p of this.all) p.from += at; this.mesh = m; return true; }
+  up() { if (!this.n) return; const a = this.list[0].attributes.position.array; this.first = Array.from(a.subarray(0, 9)); for (const g of this.list) { const b = this.D.builder(); b.vc.push(g); this.D.statics.add(b); } this.list = []; }
+  find() { if (this.mesh || !this.n) return !!this.mesh; const m = this.D.statics.meshes.find(o => o.name === 'details vc:all'), P = m && m.geometry.attributes.position, F = this.first, here = (q) => { for (let i = 0; i < F.length; i++) if (!(Math.abs(P.array[q * 3 + i] - F[i]) <= 1e-4)) return false; return true; };
+    let at = P && !m.geometry.index ? P.count - this.n : -1; while (at >= 0 && !here(at)) at--;      // (last of all, unless something else was put down after them while the printed sheet was going to the chip: then they're a bit further back)
+    if (at < 0) { console.warn('moving: the still ones are not where they were put'); return false; } for (const p of this.all) p.from += at; this.mesh = m; return true; }
 }
 export class Stir {
   constructor(K, pieces, scene, name) {
