@@ -1,0 +1,2 @@
+sm7sn 12s SAYS sharper: strips could not be checked
+sm7sn 97s new in shaders changed badly 0, mirror true
