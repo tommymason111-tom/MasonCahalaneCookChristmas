@@ -1,5 +1,0 @@
-XFD 15s in
-XFD 21s extras 1
-XFD 21s == dig
-XFD 21s {"fail":"not live"}
-XFD 21s PROBLEMS 1 warning sharper: strips could not be checked

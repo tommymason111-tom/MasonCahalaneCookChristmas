@@ -1,0 +1,23 @@
+backS 46s -246.7,60.1: gave 13, put back 14, all as it was
+backS 46s -194.5,83.9: gave 6, put back 6, all as it was
+backS 46s -256,87: gave 6, put back 6, all as it was
+backS 46s   not through club 0.14x0.14 at -250.8,95.4, held at -251.1,95.8
+backS 46s -245.1,94.5: gave 8, put back 8, all as it was
+backS 46s -236.8,72.4: gave 18, put back 19, all as it was
+backS 46s -243.6,80: gave 12, put back 12, all as it was
+backS 46s -175.2,124.5: gave 6, put back 6, all as it was
+backS 46s -95.1,168.1: gave 2, put back 2, all as it was
+backS 46s -291.8,-103.5: gave 5, put back 10, all as it was
+backS 46s -116.8,87.3: gave 7, put back 7, all as it was
+backS 46s 3,-13.4: gave 4, put back 4, all as it was
+backS 46s 13.5,-8.2: gave 9, put back 9, all as it was
+backS 46s -227.4,60: gave 12, put back 12, all as it was
+backS 46s -222,103: gave 7, put back 7, all as it was
+backS 46s -205,88: gave 0, put back 0, all as it was
+backS 46s -104,139.9: gave 5, put back 5, all as it was
+backS 46s -381.2,132.6: gave 8, put back 9, all as it was
+backS 46s 54.7,-49.1: gave 11, put back 11, all as it was
+backS 46s 25.1,-17.4: gave 2, put back 2, all as it was
+backS 46s about: 54 more gave, heaps 31128/74088 0/0 0/0 0/0 moving 0 recs 62
+backS 46s 141 hits gave; drove 780 s; in what's solid: {}; walked through 38, not 1
+backS 46s no errors
