@@ -1,0 +1,5 @@
+LIE 3s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+LIE 20s {"ms":9571,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[267,267]}
+LIE 65s {"at":[["shotgun",-250,91,0],["raygun",-236,97,0],["ak",-268,171,0],["pistol",-164,128,0],["rpg",-468,99,0],["ak",-60,58,0],["minigun",-17,-101,0],["raygun",-17,-117,0],["shotgun",40,-26,0],["rpg",261,328,0],["pistol",-54,418,0],["minigun",207,113,0],["ak",-244,-141,0],["raygun",41,212,0],["shotgun",-153,-41,0],["rpg",46,82,1],["pistol",160,4,0],["minigun",-90,271,0],["ak",-45,-25,0],["raygun",115,403,0],["shotgun",-320,-24,0],["rpg",-58,154,0],["pistol",176,238,0],["minigun",123,152,0],["ak",-132,36,0],["raygun",20,319,0],["ak",25,55,1],["shotgun",33,58,1],["raygun",-4,57,1],["rpg",56,68,1]],"shotgun0":[0.92,0],"raygun0":[0.92,0],"minigun0":[3.28,2.3],"pistol0":[0.92,0],"rpg0":[0.92,0]}
+LIE 66s saved -
+LIE 66s PROBLEMS 1 warning sharper: strips could not be checked
