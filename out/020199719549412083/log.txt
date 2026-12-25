@@ -1,2 +1,34 @@
 OCiphone 14s SAYS sharper: strips could not be checked
 OCiphone 14s SAYS sharper: strips could not be checked
+OCiphone 26s sound running 44100
+OCiphone 26s slaps in true
+OCiphone 26s   fetched slap.js at 17.5 s
+OCiphone 26s   fetched slaps.mp3?v=669d8f6a at 17.6 s
+OCiphone 26s tap chest karen chest 4.2 ko | heard: ko slap_body4 | 1.0 ms 0.26s x0.92, 1.0 ms 0.95s x0.94 | word WHAPPP! k 0.89 vol 0.93
+OCiphone 26s tap head karen head 4.2 ko | heard: ko slap_face5 | 0.1 ms 0.26s x0.91, 0.3 ms 0.95s x0.92 | word SLAAAP! k 0.93 vol 0.96
+OCiphone 26s tap chest karen chest 4.2 ko | heard: ko slap_body1 | 0.1 ms 0.26s x0.95, 0.4 ms 0.95s x0.94 | word SMAAACK! k 0.81 vol 0.88
+OCiphone 26s tap head karen head 4.2 ko | heard: ko slap_face5 | 0.1 ms 0.26s x0.96, 0.2 ms 0.95s x0.96 | word SLAAAP! k 0.77 vol 0.86
+OCiphone 26s tap chest karen chest 4.2 ko | heard: ko slap_body2 | 0.2 ms 0.26s x1.00, 0.3 ms 0.95s x0.98 | word KER-SLAP! k 0.66 vol 0.80
+OCiphone 26s tap head karen head 4.2 ko | heard: ko slap_face4 | 0.0 ms 0.26s x0.94, 0.4 ms 0.95s x0.92 | word SMAAACK! k 0.63 vol 0.78
+OCiphone 26s tap chest karen chest 4.2 ko | heard: ko slap_body5 | 0.0 ms 0.26s x0.92, 0.1 ms 0.95s x0.93 | word WHAPPP! k 0.87 vol 0.92
+OCiphone 26s tap head karen head 4.2 ko | heard: ko slap_face1 | 0.0 ms 0.26s x0.97, 0.0 ms 0.95s x0.98 | word SMAAACK! k 0.74 vol 0.85
+OCiphone 26s tap chest karen chest 4.2 ko | heard: ko slap_body4 | 0.1 ms 0.26s x0.96, 0.2 ms 0.95s x0.98 | word KER-SLAP! k 0.86 vol 0.92
+OCiphone 26s tap head karen head 4.2 ko | heard: ko slap_face5 | 0.1 ms 0.26s x0.97, 0.2 ms 0.95s x0.99 | word WHAPPP! k 0.88 vol 0.93
+OCiphone 26s tap chest karen chest 4.2 ko | heard: ko slap_body1 | 0.1 ms 0.26s x0.95, 0.2 ms 0.95s x0.96 | word SMAAACK! k 0.79 vol 0.87
+OCiphone 26s tap head karen head 4.2 ko | heard: ko slap_face2 | 0.1 ms 0.26s x0.99, 0.1 ms 0.95s x0.98 | word SLAAAP! k 0.63 vol 0.78
+OCiphone 26s   punch: peak 0.19 loudest tenth -29.5 dB
+OCiphone 26s   slap: peak 0.17 loudest tenth -35.4 dB
+OCiphone 26s   ko: peak 0.14 loudest tenth -33.2 dB
+OCiphone 26s   thwack: peak 0.15 loudest tenth -32.2 dB
+OCiphone 26s   smash: peak 0.20 loudest tenth -25.4 dB
+OCiphone 26s   face 1 how hard 0.1: peak 0.18 loudest tenth -28.7 dB
+OCiphone 26s   face 2 how hard 0.5: peak 0.21 loudest tenth -23.6 dB
+OCiphone 26s   face 3 how hard 1: peak 0.41 loudest tenth -19.3 dB
+OCiphone 26s   face 4 how hard 1: peak 0.40 loudest tenth -18.5 dB
+OCiphone 26s   face 5 how hard 1: peak 0.38 loudest tenth -18.8 dB
+OCiphone 26s   body 1 how hard 0.1: peak 0.15 loudest tenth -27.6 dB
+OCiphone 26s   body 2 how hard 0.5: peak 0.22 loudest tenth -22.8 dB
+OCiphone 26s   body 3 how hard 1: peak 0.44 loudest tenth -19.1 dB
+OCiphone 26s   body 4 how hard 1: peak 0.40 loudest tenth -18.8 dB
+OCiphone 26s   body 5 how hard 1: peak 0.47 loudest tenth -17.3 dB
+OCiphone 27s PROBLEMS 2 warning sharper: strips could not be checked
