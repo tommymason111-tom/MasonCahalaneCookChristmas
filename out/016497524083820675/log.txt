@@ -1,0 +1,15 @@
+pl_a1_s_go 32s RESULT v1 sandybay 0 Mbps go: ready 8552 in 11521 all 11837 | MB down by ready 57.9 by in 57.9 files 267 total 189.4 | busy 5281 worst 1428 after ready worst 137
+pl_a1_s_go 32s  marks menu-done 1256 | models-in 1270 | level 1967 | atlas 4250 | spawns 4633 | photos 4793 | warmup 5167 | warm-tex 5974 | warm-refl 7004 | warm-geo 7005 | warm-frame 8299 | ready 8494 | family 8547 | in-lisa 8547 | in-joan 9053 | in-tommy 9526 | in-karen 9921 | in-paul 10193 | in-michael 10598 | in-sophie 10894 | in-jimmy 11193 | photos-late 11516
+pl_a1_s_go 32s  long 1905+207 2609+1428 4250+265 4821+422 5363+464 6192+458 6986+325 7311+312
+pl_a1_s_go 32s  gpu {"shaders":154,"texs":286,"geos":438,"heap":364,"peak":0,"now":0}
+pl_a1_s_go 32s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 6: 11.2; family 16: 10.7; js 211: 2.4; surfaces 2: 1.7; teddy 2: 1.2; hands 2: 0.9; photos 3: 0.3; faces 1: 0.1; other 2: 0.0; voices 1: 0.0
+pl_a1_s_go 44s RESULT v2 sandybay 0 Mbps go: ready 6167 in 8524 all 8720 | MB down by ready 0.0 by in 0.0 files 2 total 1.4 | busy 3490 worst 1270 after ready worst 74
+pl_a1_s_go 44s  marks menu-done 753 | models-in 763 | level 1809 | atlas 3968 | spawns 4303 | photos 4403 | warmup 4712 | warm-tex 5011 | warm-refl 5316 | warm-geo 5316 | warm-frame 5972 | ready 6104 | family 6141 | in-lisa 6142 | in-joan 6721 | in-tommy 7018 | in-karen 7250 | in-paul 7502 | in-michael 7752 | in-sophie 8040 | in-jimmy 8289 | photos-late 8486
+pl_a1_s_go 44s  long 1770+231 2532+1270 3968+236 4406+387 5414+290
+pl_a1_s_go 44s  gpu {"shaders":100,"texs":198,"geos":302,"heap":285,"peak":0,"now":0}
+pl_a1_s_go 44s  asked for before ready: other 1: 0.0; voices 1: 0.0
+pl_a1_s_go 45s PROBLEMS 3 error frame ReferenceError: EYE is not defined
+    at Object.frame (http://localhost:44853/js/xmas/main.js?v=f98ae71b08:932:187)
+    at tick (http://localhost:44853/js/xmas/main.js?v=f98ae71b08:198:144)
+    at http://localhost
+   warning sharper: strips could not be checked
