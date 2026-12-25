@@ -1,0 +1,80 @@
+LSMQS 3s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 4s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 4s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 4s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 4s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 5s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 5s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 5s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 5s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 5s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 6s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 6s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 6s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 6s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 6s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 7s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 7s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 7s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 7s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
+LSMQS 7s ERR TypeError: Cannot read properties of null (reading 'getExtension')
+    at look (http://localhost:37757/js/chipload.js?v=8290fe879a:23:83)
+    at nextPicture (http://localhost:37757/js/chipload.js?v=8290fe879a:24:82)
+    at http://localhost:37757/js/xmas/main.js?v=4a79b82280:194:200
