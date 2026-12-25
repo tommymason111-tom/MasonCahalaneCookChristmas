@@ -1,0 +1,7 @@
+ovB 241s FAILED page.waitForFunction: Timeout 240000ms exceeded.
+ovB 241s PROBLEMS 3 warning built ahead ReferenceError: of is not defined
+    at http://localhost:35237/js/levels/fittings.js?v=6e52017379:80:197
+    at Array.map (<anonymous>)
+    at hangKnobs (http://localhost:35237/js/levels/fittings.js?v=6e5201
+   PAGEERR of is not defined
+   warning sharper: strips could not be checked
