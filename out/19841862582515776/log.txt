@@ -7,3 +7,11 @@ tnquest 66s knock {"down":{"st":"off","on":true,"able":true,"ear":false,"chip":"
 tnquest 66s look away {"t":0,"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0}}
 tnquest 69s kept line after [[37.9,"Dinner's at two, love.","on"],[49.8,"Ooh, is that for me?","off"]]
 tnquest 81s pause {"on":false,"now":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"s":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0}}
+tnquest 94s hidden {"on":false,"s":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0}}
+tnquest 117s B {"on":false,"off":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"kept":null,"still":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0}}
+tnquest 125s drop halfway FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'shut')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:109)
+    at async <anonymous>:337:30
+tnquest 139s line limit {"op":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"lines":[],"rest":-1798198568,"toast":false,"tried":0}
+tnquest 153s line refuse {"op":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"lines":[],"rest":-1798198582,"toast":false,"tried":0}
+tnquest 167s line slow {"op":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"lines":[],"rest":-1798198596,"toast":false,"tried":0}

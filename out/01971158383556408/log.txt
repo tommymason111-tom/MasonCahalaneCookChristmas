@@ -1,6 +1,0 @@
-dr_tewkes 34s 90 doors, trying 0 to 90
-dr_tewkes 400s FAILED page.evaluate: Target page, context or browser has been closed
-Browser logs:
-
-<launching> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-bac
-dr_tewkes 400s no errors
