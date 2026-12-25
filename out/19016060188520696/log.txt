@@ -1,5 +1,0 @@
-DKn 28s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading '0')
-    at eval (eval at evaluate (:311:30), <anonymous>:1:59)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-DKn 28s PROBLEMS 2 warning sharper: strips could not be checked
