@@ -1,2 +1,14 @@
 blindsvr 13s SAYS sharper: strips could not be checked
 blindsvr 27s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":14209}
+blindsvr 65s 
+blinds 10
+over [null,"blind"] null
+half way 0.46
+down 1
+over ["blind","blind"] null
+up 0 other 1 true
+reset true false
+all ten at once, a picture 0.077 ms
+left 0
+blindsvr 65s errors 0
+blindsvr 65s PROBLEMS 1 warning sharper: strips could not be checked
