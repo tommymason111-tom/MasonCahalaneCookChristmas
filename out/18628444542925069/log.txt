@@ -1,1 +1,6 @@
 cfb 0s python there after 0 s, cores 4
+cfb 676s [  13.3] hall built
+[ 673.9] done roam (660, 672, 3)
+cfb 676s back roam.npy 2661248
+cfb 676s done in 676 s
+cfb 676s no errors
