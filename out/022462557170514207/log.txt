@@ -1,0 +1,2 @@
+cpr2 15s SAYS sharper: strips could not be checked
+cpr2 36s in t 1.1 warmed undefined stages 

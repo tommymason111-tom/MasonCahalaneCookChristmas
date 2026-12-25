@@ -1,1 +1,478 @@
 fs1 11s SAYS sharper: strips could not be checked
+fs1 173s in, s 75 on mighty, warmed done, waited 98 s, shaders 254, shapes 583, pictures 517, tier undefined, raid true army true
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36551/__iwer.js:6192:57)
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 225s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 226s PAGE ERROR TypeError: Cannot read properties of null (reading '0')
+fs1 245s SEE lawn {"x0":-6.15,"x1":10.15,"z0":-13,"z1":-7.715}, home -9.7025,9.4225,-5.364999999999999,3.1649999999999996, start {"x":0.06799999999999995,"z":3.6149999999999998,"yaw":0}
+fs1 245s SEEN garden 3.14: from 2.0,1.6,-10.4 looking -0.00,0.00,1.00: drawn 508 draws 2225k; of that really seen 274 draws 1390k; left out by the walls 81. {"walls":755,"near":48,"from":38,"asked":332,"hid":81,"ready":true} unanswered 0 
+    6 draws 113k, seen 0 draws 0k  park: the far view < park | park
+    2 draws 71k, seen 0 draws 0k  park: trees, far < park | park: far trees
+    34 draws 69k, seen 0 draws 0k  food batch | things inst
+    2 draws 62k, seen 0 draws 0k  in the mirror < in the mirror | in the mirror: MeshLambertMaterial skin
+    2 draws 56k, seen 0 draws 0k  <neighbour: charli> | Lambert skin
+    2 draws 55k, seen 0 draws 0k  Christmas round the park: road < park | the park's decorations
+    2 draws 45k, seen 0 draws 0k  <neighbour: karen> | Lambert skin
+    2 draws 35k, seen 0 draws 0k  Christmas round the park: back < park | the park's decorations
+    2 draws 33k, seen 0 draws 0k  loose-batch | Phong batch
+    2 draws 33k, seen 0 draws 0k  stood | things: glass
+    2 draws 32k, seen 0 draws 0k  park: red1 far < park | park inst
+    2 draws 15k, seen 0 draws 0k  park: yellow1 far < park | park inst
+    4 draws 15k, seen 0 draws 0k  suit: sleeve < wrist < Armature < Scene | suit: arm
+    8 draws 15k, seen 0 draws 0k  food batch | things: glass inst
+    2 draws 12k, seen 0 draws 0k  park: far car < park | park inst
+    4 draws 12k, seen 0 draws 0k  ? | Lambert inst
+    2 draws 10k, seen 0 draws 0k  car bmw | things
+    2 draws 10k, seen 0 draws 0k  car ecosport | things
+    2 draws 10k, seen 0 draws 0k  teddy < teddy | teddy skin
+    2 draws 9k, seen 0 draws 0k  park: blue2 near < park | park inst
+    2 draws 9k, seen 0 draws 0k  park: blue2 far < park | park inst
+    2 draws 9k, seen 0 draws 0k  balloons < something to aim at | Physical inst
+    2 draws 9k, seen 0 draws 0k  park: green2 far < park | park inst
+    2 draws 8k, seen 0 draws 0k  Christmas round the park: road, lights < park | fairy lights and candles
+    4 draws 7k, seen 0 draws 0k  park: thing < park | the park plants inst
+    2 draws 7k, seen 0 draws 0k  loose-batch | things: glass batch
+  -- one by one, biggest
+    112.9k UNSEEN | park: the far view < park | park | -1500.0,-2.0,-1500.0 to 1500.0,12.0,1500.0 | 0.0 | ffffff |  | 6
+    102.0k seen | stood | things | -0.4,0.6,-4.9 to 4.0,3.7,2.7 | 5.4 | ffffff |  | 2
+    91.7k seen | loose-batch | things batch | many | 10.4 | ffffff |  | 2
+    70.8k UNSEEN | park: trees, far < park | park: far trees | 0.0,0.0,0.0 to 0.0,0.0,0.0 | 10.7 | ffffff |  | 2
+    70.7k seen | <neighbour: joan> | Lambert skin | -0.9,-0.0,-0.3 to 0.9,1.6,0.4 | 10.1 | e6e6e6 |  | 2
+    62.1k seen | <neighbour: paul> | Lambert skin | -0.9,-0.0,-0.2 to 0.9,1.7,0.5 | 10.2 | e6e6e6 |  | 2
+    61.9k UNSEEN | in the mirror < in the mirror | in the mirror: MeshLambertMaterial skin | -0.8,-0.0,-0.2 to 0.8,1.6,0.3 | 10.2 | e6e6e6 |  | 2
+    55.8k UNSEEN | <neighbour: charli> | Lambert skin | -0.9,-0.0,-0.2 to 0.9,1.7,0.4 | 10.2 | e6e6e6 |  | 2
+    55.2k UNSEEN | Christmas round the park: road < park | the park's decorations | -56.7,-0.1,2.6 to 58.6,4.6,19.5 | 12.9 |  |  | 2
+    48.9k seen | stood | things | -3.2,-0.0,13.6 to -0.0,1.3,16.3 | 24.1 | ffffff |  | 2
+    46.7k seen | <neighbour: tommy> | Lambert skin | -0.9,-0.0,-0.2 to 0.9,1.7,0.4 | 10.2 | e6e6e6 |  | 2
+    45.4k UNSEEN | <neighbour: karen> | Lambert skin | -0.9,-0.0,-0.2 to 0.9,1.7,0.4 | 10.2 | e6e6e6 |  | 2
+    45.2k seen | ? | Lambert | -7.9,0.7,-4.9 to 9.0,3.0,2.7 | 5.4 | ffffff |  | 2
+    42.0k seen | details things | things | 0.1,0.6,-5.7 to 9.0,2.3,-1.0 | 4.7 | ffffff |  | 2
+    39.2k seen | door-batch | things batch | many | 9.5 | ffffff |  | 2
+    37.6k seen | stood | things | 4.1,0.6,-4.9 to 8.0,1.7,2.6 | 5.8 | ffffff |  | 2
+    35.4k seen | stood | things | 1.5,0.6,0.3 to 3.6,1.7,2.3 | 10.6 | ffffff |  | 2
+    35.3k UNSEEN | Christmas round the park: back < park | the park's decorations | -88.1,-0.1,37.5 to 43.1,4.6,48.6 | 47.8 |  |  | 2
+    33.3k UNSEEN | loose-batch | Phong batch | many | 10.4 | ffffff |  | 2
+    32.6k UNSEEN | stood | things: glass | -1.9,0.7,-4.8 to 4.0,2.7,2.1 | 5.5 | ffffff | clear | 2
+    32.1k UNSEEN | park: red1 far < park | park inst | many | 4.3 | ffffff |  | 2
+    31.9k seen | stood | things | 4.1,0.6,-4.9 to 9.0,3.3,2.7 | 5.8 | ffffff |  | 2
+    29.3k seen | ? | Phong | -9.1,0.9,-4.9 to 8.9,2.9,2.7 | 5.5 | c4c8cc |  | 2
+    28.9k seen | park: red2 far < park | park inst | many | 4.3 | ffffff |  | 2
+    28.4k seen | ? | Lambert | -0.2,-0.0,-6.7 to 11.2,4.7,2.8 | 3.6 | ffffff |  | 2
+    24.0k seen | ? | Lambert | -9.9,-0.0,-6.9 to 9.5,4.7,3.2 | 3.4 | ffffff |  | 2
+    23.5k seen | stood | things | 1.0,1.4,-4.9 to 4.0,3.3,2.1 | 5.4 | ffffff |  | 2
+    23.5k seen | stood | things | -0.0,0.0,0.8 to 11.8,2.8,6.3 | 11.2 | ffffff |  | 2
+    23.2k seen | details things | things | -0.1,0.6,0.1 to 9.8,1.9,2.8 | 10.4 | ffffff |  | 2
+    21.8k seen | ? | Basic inst | many | 9.4 | ffffff |  | 2
+    20.6k seen | stood | things | -4.3,0.6,-2.9 to -0.1,3.0,0.1 | 7.8 | ffffff |  | 2
+    18.1k seen | stood | things | -4.3,0.6,0.2 to -0.8,2.7,2.7 | 10.9 | ffffff |  | 2
+    18.1k seen | l_handMeshNode < Armature < Scene | suit: his own hand skin | 2.1,1.0,-10.2 to 2.3,1.3,-9.9 | 0.4 | cecece |  | 2
+    18.1k seen | r_handMeshNode < Armature < Scene | suit: his own hand skin | 1.7,1.0,-10.2 to 1.9,1.3,-9.9 | 0.4 | cecece |  | 2
+    17.8k seen | loose-batch | things batch | many | 10.4 | ffffff |  | 2
+    17.7k seen | stood | things | 4.1,0.8,-3.4 to 9.0,3.0,-0.6 | 7.3 | ffffff |  | 2
+    16.4k seen | park: trees < park | park: trees | 0.0,0.0,0.0 to 0.0,0.0,0.0 | 10.7 | ffffff |  | 2
+    15.8k seen | stood | things | 9.3,0.6,3.6 to 11.6,1.5,5.3 | 15.7 | ffffff |  | 2
+    15.8k seen | ? | Lambert | -9.9,-0.0,-1.1 to 9.5,4.3,7.3 | 9.3 | ffffff |  | 2
+    15.5k seen | stood | things | -0.7,0.7,-4.9 to -0.2,2.6,-3.1 | 5.9 | ffffff |  | 2
+    15.2k UNSEEN | park: yellow1 far < park | park inst | many | 4.3 | ffffff |  | 2
+    14.5k seen | details things | things | -7.9,1.6,-4.9 to -0.2,2.2,-1.3 | 5.9 | ffffff |  | 2
+    14.4k seen | ? | Lambert | -1.0,-0.0,-1.1 to 9.5,4.7,4.3 | 9.2 | ffffff |  | 2
+    14.3k seen | stood | things | -8.3,0.6,-4.9 to -0.3,2.9,2.7 | 5.9 | ffffff |  | 2
+    13.6k seen | stood | things | -9.5,-0.0,1.9 to -0.0,2.8,6.3 | 12.4 | ffffff |  | 2
+    12.3k seen | stood | things | -8.7,1.2,-4.9 to -4.8,2.1,-1.2 | 8.7 | ffffff |  | 2
+    12.0k UNSEEN | park: far car < park | park inst | many | 8.4 | ffffff |  | 2
+    11.8k seen | park: red1 near < park | park inst | many | 4.5 | ffffff |  | 2
+    11.7k seen | stood | things | -13.7,0.8,-4.8 to 10.0,2.6,6.2 | 5.6 | ffffff |  | 2
+    11.5k seen | stood | things | -8.3,0.6,-4.9 to -4.4,3.0,-1.1 | 8.4 | ffffff |  | 2
+    11.4k seen | the grass | the grass | -1.0,0.0,3.8 to 1.0,1.0,10.0 | 14.2 |  |  | 2
+    11.0k seen | the plants | the plants | -15.7,-0.2,-14.0 to 22.9,2.8,23.5 | 0.0 |  |  | 2
+    11.0k seen | park: street lamps < park | park | -100.7,-0.2,-78.6 to 127.8,4.4,108.2 | 0.0 | ffffff |  | 2
+    10.9k seen | park: red1 mid < park | park inst | many | 4.5 | ffffff |  | 2
+    10.8k seen | park ground | park | -40.0,-1.8,24.0 to 40.0,2.4,104.0 | 34.4 | ffffff |  | 2
+    10.8k seen | park ground | park | 24.0,0.0,-40.0 to 104.0,2.5,40.0 | 22.0 | ffffff |  | 2
+    10.5k seen | stood | things | -0.4,0.0,-11.6 to 12.9,2.8,0.9 | 0.0 | ffffff |  | 2
+    10.5k seen | park ground | park | -104.0,0.0,-40.0 to -24.0,2.4,40.0 | 26.0 | ffffff |  | 2
+    10.1k UNSEEN | food batch | things: glass inst | many | 10.6 | ffffff | clear | 2
+    10.0k UNSEEN | car bmw | things | 8.1,0.2,7.5 to 13.2,1.6,9.6 | 18.9 | ffffff |  | 2
+  -- one by one, unseen, the rest
+    10.0k UNSEEN | car ecosport | things | -5.9,0.2,7.5 to -1.7,2.0,9.6 | 18.3 | ffffff |  | 2
+    10.0k UNSEEN | teddy < teddy | teddy skin | 1.9,0.4,-0.8 to 3.3,1.5,0.6 | 9.6 | ffffff |  | 2
+    9.4k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    9.3k UNSEEN | park: blue2 near < park | park inst | many | 4.5 | ffffff |  | 2
+    9.3k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    9.2k UNSEEN | park: blue2 far < park | park inst | many | 4.3 | ffffff |  | 2
+    8.8k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    8.6k UNSEEN | balloons < something to aim at | Physical inst | many | 1.4 | ffffff |  | 2
+    8.6k UNSEEN | park: green2 far < park | park inst | many | 4.3 | ffffff |  | 2
+    8.2k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    8.0k UNSEEN | Christmas round the park: road, lights < park | fairy lights and candles | -56.7,-0.1,2.6 to 58.6,4.6,19.5 | 12.9 |  | clear | 2
+    7.7k UNSEEN | ? | Lambert inst | many | 10.7 | ffffff |  | 2
+    7.6k UNSEEN | suit: sleeve < wrist < Armature < Scene | suit: arm | 1.7,0.8,-10.6 to 1.9,1.2,-10.1 | 0.4 | e6e6e6 |  | 2
+    7.6k UNSEEN | suit: sleeve < wrist < Armature < Scene | suit: arm | 2.1,0.6,-10.6 to 2.3,1.1,-10.0 | 0.5 | e6e6e6 |  | 2
+    7.2k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    6.5k UNSEEN | loose-batch | things: glass batch | many | 10.6 | ffffff | clear | 2
+    6.5k UNSEEN | Christmas round the park: back, lights < park | fairy lights and candles | -88.1,-0.1,37.5 to 43.1,4.6,48.6 | 47.8 |  | clear | 2
+    6.1k UNSEEN | park: blue1 far < park | park inst | many | 4.3 | ffffff |  | 2
+    5.7k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    5.0k UNSEEN | loose-batch | things batch | many | 10.4 | ffffff |  | 2
+    5.0k UNSEEN | park: yellow2 far < park | park inst | many | 4.3 | ffffff |  | 2
+    5.0k UNSEEN | car ecosport | things inst | many | 19.6 | ffffff |  | 2
+    5.0k UNSEEN | car juke | things inst | many | 19.0 | ffffff |  | 2
+    5.0k UNSEEN | car bmw | things inst | many | 20.6 | ffffff |  | 2
+    5.0k UNSEEN | car captur | things inst | many | 19.8 | ffffff |  | 2
+    4.3k UNSEEN | door-batch | Lambert batch | many | 9.4 | ffffff |  | 2
+    3.9k UNSEEN | park: thing < park | the park plants inst | many | 10.4 |  |  | 2
+    3.8k UNSEEN | ? | Lambert inst | many | 10.7 | ffffff |  | 2
+    3.1k UNSEEN | food batch | things inst | many | 10.7 | ffffff |  | 2
+    3.1k UNSEEN | park: thing < park | the park plants inst | many | 9.8 |  |  | 2
+    2.9k UNSEEN | ? | Basic inst | many | 10.7 | ffffff |  | 2
+    2.7k UNSEEN | park: pc-car-4-far < park | things inst | many | 8.7 | ffffff |  | 2
+    2.6k UNSEEN | windy stood | things | -15.8,0.0,-16.7 to 27.6,4.8,7.3 | 0.0 | ffffff |  | 2
+    2.5k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    2.4k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    2.2k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    2.1k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    2.1k UNSEEN | park: pink2 far < park | park inst | many | 4.3 | ffffff |  | 2
+    2.0k UNSEEN | door-batch | things batch | many | 10.5 | ffffff |  | 2
+    2.0k UNSEEN | food batch | things: glass inst | many | 10.6 | ffffff | clear | 2
+    2.0k UNSEEN | strings, a plank and stumps < something to aim at | Standard | 0.5,-0.0,-10.8 to 3.5,1.6,-9.3 | 0.0 | ffffff |  | 2
+    1.8k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    1.7k UNSEEN | park: yellow2 mid < park | park inst | many | 4.5 | ffffff |  | 2
+    1.7k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    1.6k UNSEEN | car bmw | things: glass | 8.2,0.6,7.7 to 13.1,1.5,9.5 | 19.1 | ffffff | clear | 2
+    1.6k UNSEEN | park: yellow1 mid < park | park inst | many | 4.5 | ffffff |  | 2
+    1.6k UNSEEN | park: pink1 far < park | park inst | many | 4.3 | ffffff |  | 2
+    1.4k UNSEEN | food batch | things: glass inst | many | 10.6 | ffffff | clear | 2
+    1.4k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    1.3k UNSEEN | ? | things: glass | -0.2,1.2,-1.4 to -0.1,1.2,-1.3 | 9.2 | ffffff | clear | 2
+    1.3k UNSEEN | park: pc-car-1-far < park | things inst | many | 8.4 | ffffff |  | 2
+    1.2k UNSEEN | food batch | things: glass inst | many | 10.6 | ffffff | clear | 2
+    1.1k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    1.0k UNSEEN | car ecosport | things: glass | -5.6,0.8,7.7 to -1.8,1.5,9.4 | 18.4 | ffffff | clear | 2
+    1.0k UNSEEN | food batch | things inst | many | 10.7 | ffffff |  | 2
+    0.8k UNSEEN | food batch | things inst | many | 10.6 | ffffff |  | 2
+    0.4k UNSEEN | park: gate1 far < park | park inst | many | 5.3 | ffffff |  | 2
+    0.3k UNSEEN | ? | Lambert | -5.6,-0.0,-6.7 to 11.7,0.6,5.4 | 3.8 | ffffff |  | 2
+    0.3k UNSEEN | park: the far shore < park | Basic | -391.8,-1.0,-2277.2 to 2699.6,55.0,2700.0 | 0.0 | ffffff |  | 2
+    0.3k UNSEEN | park: op-bench-far < park | things inst | many | 10.2 | ffffff |  | 2
+fs1 245s SEEN garden 2.36: from 2.0,1.6,-10.4 looking -0.71,0.00,0.71: drawn 0 draws 0k; of that really seen 0 draws 0k; left out by the walls 0. {"walls":755,"near":48,"from":38,"asked":276,"hid":47,"ready":true} unanswered 0 
+
+  -- one by one, biggest
+
+  -- one by one, unseen, the rest
+
+fs1 245s SEEN garden 3.93: from 0.0,1.6,0.0 looking -0.71,0.00,0.71: drawn 82 draws 159k; of that really seen 0 draws 0k; left out by the walls 0. {"walls":755,"near":48,"from":38,"asked":276,"hid":47,"ready":true} unanswered 0 
+    18 draws 48k, seen 0 draws 0k (9 not asked)  ? | Standard
+    4 draws 29k, seen 0 draws 0k (2 not asked)  ? | Basic inst
+    2 draws 18k, seen 0 draws 0k (1 not asked)  l_handMeshNode < Armature < Scene | Standard skin
+    2 draws 18k, seen 0 draws 0k (1 not asked)  r_handMeshNode < Armature < Scene | Standard skin
+    2 draws 16k, seen 0 draws 0k (1 not asked)  ? | ribbon and pegs
+    2 draws 12k, seen 0 draws 0k (1 not asked)  ? | bulbs inst
+    6 draws 7k, seen 0 draws 0k (3 not asked)  ? | Standard inst
+    4 draws 5k, seen 0 draws 0k (2 not asked)  ? | card
+    4 draws 4k, seen 0 draws 0k (2 not asked)  forearm < wrist < Armature < Scene | Standard
+    6 draws 2k, seen 0 draws 0k (3 not asked)  left wrist: the watch < wrist < Armature < Scene | Standard
+    24 draws 0k, seen 0 draws 0k (12 not asked)  ? | Basic
+    2 draws 0k, seen 0 draws 0k (1 not asked)  left wrist: the watch < wrist < Armature < Scene | Basic
+    6 draws 0k, seen 0 draws 0k (3 not asked)  ? | Points
+  -- one by one, biggest
+    25.3k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    18.1k NOT ASKED | l_handMeshNode < Armature < Scene | Standard skin | -0.2,1.0,0.2 to -0.1,1.3,0.5 | 0.4 | ffffff |  | 2
+    18.1k NOT ASKED | r_handMeshNode < Armature < Scene | Standard skin | 0.2,1.1,0.2 to 0.3,1.3,0.4 | 0.4 | ffffff |  | 2
+    17.7k NOT ASKED | ? | Standard | -1.6,-0.0,-2.5 to -1.0,2.1,-1.9 | 2.2 | ffffff |  | 2
+    15.9k NOT ASKED | ? | ribbon and pegs | -1.7,1.7,-0.9 to 1.7,2.0,-0.1 | 0.2 |  |  | 2
+    11.9k NOT ASKED | ? | Standard | -0.8,1.9,-2.6 to 0.8,2.3,-2.4 | 2.5 | ffffff |  | 2
+    11.5k NOT ASKED | ? | bulbs inst | many | 1.7 |  |  | 2
+    8.7k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,2.1,1.7 | 0.0 | ffffff |  | 2
+    7.8k NOT ASKED | ? | Standard | -0.3,1.2,-2.6 to 0.2,1.8,-2.4 | 2.4 | ffffff |  | 2
+    4.6k NOT ASKED | ? | card | -0.5,1.8,-0.9 to 0.5,2.1,-0.8 | 0.8 |  |  | 2
+    3.7k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    3.6k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.5 | 0.6 | ffffff | clear | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | 0.2,1.0,0.4 to 0.3,1.1,0.5 | 0.6 | ffffff | clear | 2
+    1.8k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard | 0.3,1.0,-2.5 to 0.4,1.0,-2.4 | 2.6 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard inst | many | 2.5 | ffffff |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | e2b45a |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | 9c1a2c |  | 2
+    0.4k NOT ASKED | ? | card | 0.7,1.2,-0.8 to 1.0,1.6,-0.2 | 0.7 |  |  | 2
+    0.3k NOT ASKED | ? | Standard | 1.5,0.8,-1.8 to 1.6,1.1,-1.6 | 2.3 | ffffff |  | 2
+    0.2k NOT ASKED | ? | Standard | -0.4,0.0,-2.7 to 0.4,2.0,-2.5 | 2.6 | ffffff |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.1,0.4 to -0.2,1.1,0.4 | 0.7 | e2b45a |  | 2
+    0.1k NOT ASKED | ? | Basic | -1.8,2.3,-2.7 to 1.8,2.4,1.7 | 0.7 | ffffff |  | 2
+    0.1k NOT ASKED | ? | Basic | 1.4,1.0,-1.8 to 1.7,1.2,-1.6 | 2.2 | ffe2b0 |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Basic | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.5,1.7,-0.9 to 0.5,2.1,-0.8 | 0.8 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | 0.7,1.1,-0.8 to 1.1,1.7,-0.2 | 0.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,0.0,1.7 | 1.6 | e6d6c6 |  | 2
+    0.0k NOT ASKED | ? | Standard | -0.5,0.0,-2.5 to 0.5,0.0,1.0 | 1.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to 1.8,2.4,-2.7 | 2.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to -1.7,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | 1.7,-0.0,-2.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,1.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,2.4,-2.7 to 1.8,2.4,1.7 | 0.8 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.4,0.0,-2.7 to 0.4,2.0,-2.7 | 2.7 | ffdc9a |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.2,-0.7,-2.7 to 1.2,2.8,-2.7 | 2.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | -0.8,0.0,-3.2 to 0.9,0.0,-0.6 | 1.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,0.4,-2.5 to -1.0,1.8,-1.9 | 2.1 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,-50.0,-0.9 to 1.7,1.9,-0.3 | 0.3 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,1.2,-2.6 to 1.7,2.3,1.5 | 0.0 | ffffff | clear | 2
+  -- one by one, unseen, the rest
+
+fs1 245s SEEN from the road: from 0.0,1.6,0.0 looking -0.71,0.00,0.71: drawn 82 draws 159k; of that really seen 0 draws 0k; left out by the walls 0. {"walls":755,"near":48,"from":38,"asked":276,"hid":47,"ready":true} unanswered 0 
+    18 draws 48k, seen 0 draws 0k (9 not asked)  ? | Standard
+    4 draws 29k, seen 0 draws 0k (2 not asked)  ? | Basic inst
+    2 draws 18k, seen 0 draws 0k (1 not asked)  l_handMeshNode < Armature < Scene | Standard skin
+    2 draws 18k, seen 0 draws 0k (1 not asked)  r_handMeshNode < Armature < Scene | Standard skin
+    2 draws 16k, seen 0 draws 0k (1 not asked)  ? | ribbon and pegs
+    2 draws 12k, seen 0 draws 0k (1 not asked)  ? | bulbs inst
+    6 draws 7k, seen 0 draws 0k (3 not asked)  ? | Standard inst
+    4 draws 5k, seen 0 draws 0k (2 not asked)  ? | card
+    4 draws 4k, seen 0 draws 0k (2 not asked)  forearm < wrist < Armature < Scene | Standard
+    6 draws 2k, seen 0 draws 0k (3 not asked)  left wrist: the watch < wrist < Armature < Scene | Standard
+    24 draws 0k, seen 0 draws 0k (12 not asked)  ? | Basic
+    2 draws 0k, seen 0 draws 0k (1 not asked)  left wrist: the watch < wrist < Armature < Scene | Basic
+    6 draws 0k, seen 0 draws 0k (3 not asked)  ? | Points
+  -- one by one, biggest
+    25.3k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    18.1k NOT ASKED | l_handMeshNode < Armature < Scene | Standard skin | -0.2,1.0,0.2 to -0.1,1.3,0.5 | 0.4 | ffffff |  | 2
+    18.1k NOT ASKED | r_handMeshNode < Armature < Scene | Standard skin | 0.2,1.1,0.2 to 0.3,1.3,0.4 | 0.4 | ffffff |  | 2
+    17.7k NOT ASKED | ? | Standard | -1.6,-0.0,-2.5 to -1.0,2.1,-1.9 | 2.2 | ffffff |  | 2
+    15.9k NOT ASKED | ? | ribbon and pegs | -1.7,1.7,-0.9 to 1.7,2.0,-0.1 | 0.2 |  |  | 2
+    11.9k NOT ASKED | ? | Standard | -0.8,1.9,-2.6 to 0.8,2.3,-2.4 | 2.5 | ffffff |  | 2
+    11.5k NOT ASKED | ? | bulbs inst | many | 1.7 |  |  | 2
+    8.7k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,2.1,1.7 | 0.0 | ffffff |  | 2
+    7.8k NOT ASKED | ? | Standard | -0.3,1.2,-2.6 to 0.1,1.8,-2.2 | 2.3 | ffffff |  | 2
+    4.6k NOT ASKED | ? | card | -0.5,1.8,-0.9 to 0.5,2.1,-0.8 | 0.8 |  |  | 2
+    3.7k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    3.6k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.5 | 0.6 | ffffff | clear | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | 0.2,1.0,0.4 to 0.3,1.1,0.5 | 0.6 | ffffff | clear | 2
+    1.8k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard | 0.2,1.0,-2.3 to 0.3,1.0,-2.3 | 2.4 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard inst | many | 2.4 | ffffff |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | e2b45a |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | 9c1a2c |  | 2
+    0.4k NOT ASKED | ? | card | 0.7,1.2,-0.8 to 1.0,1.6,-0.2 | 0.7 |  |  | 2
+    0.3k NOT ASKED | ? | Standard | 1.5,0.8,-1.8 to 1.6,1.1,-1.6 | 2.3 | ffffff |  | 2
+    0.2k NOT ASKED | ? | Standard | -0.4,0.0,-2.7 to 0.4,2.0,-2.3 | 2.3 | ffffff |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.1,0.4 to -0.2,1.1,0.4 | 0.7 | e2b45a |  | 2
+    0.1k NOT ASKED | ? | Basic | -1.8,2.3,-2.7 to 1.8,2.4,1.7 | 0.7 | ffffff |  | 2
+    0.1k NOT ASKED | ? | Basic | 1.4,1.0,-1.8 to 1.7,1.2,-1.6 | 2.2 | ffe2b0 |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Basic | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.5,1.7,-0.9 to 0.5,2.1,-0.8 | 0.8 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | 0.7,1.1,-0.8 to 1.1,1.7,-0.2 | 0.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,0.0,1.7 | 1.6 | e6d6c6 |  | 2
+    0.0k NOT ASKED | ? | Standard | -0.5,0.0,-2.5 to 0.5,0.0,1.0 | 1.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to 1.8,2.4,-2.7 | 2.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to -1.7,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | 1.7,-0.0,-2.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,1.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,2.4,-2.7 to 1.8,2.4,1.7 | 0.8 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.4,0.0,-2.7 to 0.4,2.0,-2.7 | 2.7 | ffdc9a |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.2,-0.7,-2.7 to 1.2,2.8,-2.7 | 2.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | -0.8,0.0,-3.2 to 0.9,0.0,-0.6 | 1.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,0.4,-2.5 to -1.0,1.8,-1.9 | 2.1 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,-50.0,-0.9 to 1.7,1.9,-0.3 | 0.3 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,1.2,-2.6 to 1.7,2.3,1.5 | 0.0 | ffffff | clear | 2
+  -- one by one, unseen, the rest
+
+fs1 245s SEEN flying: from 0.0,1.6,0.0 looking -0.71,0.00,0.71: drawn 82 draws 159k; of that really seen 0 draws 0k; left out by the walls 0. {"walls":755,"near":48,"from":38,"asked":276,"hid":47,"ready":true} unanswered 0 
+    18 draws 48k, seen 0 draws 0k (9 not asked)  ? | Standard
+    4 draws 29k, seen 0 draws 0k (2 not asked)  ? | Basic inst
+    2 draws 18k, seen 0 draws 0k (1 not asked)  l_handMeshNode < Armature < Scene | Standard skin
+    2 draws 18k, seen 0 draws 0k (1 not asked)  r_handMeshNode < Armature < Scene | Standard skin
+    2 draws 16k, seen 0 draws 0k (1 not asked)  ? | ribbon and pegs
+    2 draws 12k, seen 0 draws 0k (1 not asked)  ? | bulbs inst
+    6 draws 7k, seen 0 draws 0k (3 not asked)  ? | Standard inst
+    4 draws 5k, seen 0 draws 0k (2 not asked)  ? | card
+    4 draws 4k, seen 0 draws 0k (2 not asked)  forearm < wrist < Armature < Scene | Standard
+    6 draws 2k, seen 0 draws 0k (3 not asked)  left wrist: the watch < wrist < Armature < Scene | Standard
+    24 draws 0k, seen 0 draws 0k (12 not asked)  ? | Basic
+    2 draws 0k, seen 0 draws 0k (1 not asked)  left wrist: the watch < wrist < Armature < Scene | Basic
+    6 draws 0k, seen 0 draws 0k (3 not asked)  ? | Points
+  -- one by one, biggest
+    25.3k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    18.1k NOT ASKED | l_handMeshNode < Armature < Scene | Standard skin | -0.2,1.0,0.2 to -0.1,1.3,0.5 | 0.4 | ffffff |  | 2
+    18.1k NOT ASKED | r_handMeshNode < Armature < Scene | Standard skin | 0.2,1.1,0.2 to 0.3,1.3,0.4 | 0.4 | ffffff |  | 2
+    17.7k NOT ASKED | ? | Standard | -1.6,-0.0,-2.5 to -1.0,2.1,-1.9 | 2.2 | ffffff |  | 2
+    15.9k NOT ASKED | ? | ribbon and pegs | -1.7,1.7,-0.9 to 1.7,2.0,-0.1 | 0.2 |  |  | 2
+    11.9k NOT ASKED | ? | Standard | -0.8,1.9,-2.6 to 0.8,2.3,-2.4 | 2.5 | ffffff |  | 2
+    11.5k NOT ASKED | ? | bulbs inst | many | 1.7 |  |  | 2
+    8.7k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,2.1,1.7 | 0.0 | ffffff |  | 2
+    7.8k NOT ASKED | ? | Standard | -0.3,1.2,-2.6 to 0.1,1.8,-2.2 | 2.3 | ffffff |  | 2
+    4.6k NOT ASKED | ? | card | -0.5,1.8,-0.9 to 0.5,2.1,-0.8 | 0.8 |  |  | 2
+    3.7k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    3.6k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.5 | 0.6 | ffffff | clear | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | 0.2,1.0,0.4 to 0.3,1.1,0.5 | 0.6 | ffffff | clear | 2
+    1.8k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard | 0.2,1.0,-2.3 to 0.3,1.0,-2.2 | 2.4 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard inst | many | 2.4 | ffffff |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | e2b45a |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | 9c1a2c |  | 2
+    0.4k NOT ASKED | ? | card | 0.7,1.2,-0.8 to 1.0,1.6,-0.2 | 0.7 |  |  | 2
+    0.3k NOT ASKED | ? | Standard | 1.5,0.8,-1.8 to 1.6,1.1,-1.6 | 2.3 | ffffff |  | 2
+    0.2k NOT ASKED | ? | Standard | -0.4,0.0,-2.7 to 0.4,2.0,-2.3 | 2.3 | ffffff |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.1,0.4 to -0.2,1.1,0.4 | 0.7 | e2b45a |  | 2
+    0.1k NOT ASKED | ? | Basic | -1.8,2.3,-2.7 to 1.8,2.4,1.7 | 0.7 | ffffff |  | 2
+    0.1k NOT ASKED | ? | Basic | 1.4,1.0,-1.8 to 1.7,1.2,-1.6 | 2.2 | ffe2b0 |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Basic | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.5,1.7,-0.9 to 0.5,2.1,-0.8 | 0.8 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | 0.7,1.1,-0.8 to 1.1,1.7,-0.2 | 0.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,0.0,1.7 | 1.6 | e6d6c6 |  | 2
+    0.0k NOT ASKED | ? | Standard | -0.5,0.0,-2.5 to 0.5,0.0,1.0 | 1.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to 1.8,2.4,-2.7 | 2.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to -1.7,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | 1.7,-0.0,-2.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,1.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,2.4,-2.7 to 1.8,2.4,1.7 | 0.8 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.4,0.0,-2.7 to 0.4,2.0,-2.7 | 2.7 | ffdc9a |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.2,-0.7,-2.7 to 1.2,2.8,-2.7 | 2.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | -0.8,0.0,-3.2 to 0.9,0.0,-0.6 | 1.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,0.4,-2.5 to -1.0,1.8,-1.9 | 2.1 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,-50.0,-0.9 to 1.7,1.9,-0.3 | 0.3 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,1.2,-2.6 to 1.7,2.3,1.5 | 0.0 | ffffff | clear | 2
+  -- one by one, unseen, the rest
+
+fs1 245s SEEN flying 2: from 0.0,1.6,0.0 looking -0.71,0.00,0.71: drawn 82 draws 159k; of that really seen 0 draws 0k; left out by the walls 0. {"walls":755,"near":48,"from":38,"asked":276,"hid":47,"ready":true} unanswered 0 
+    18 draws 48k, seen 0 draws 0k (9 not asked)  ? | Standard
+    4 draws 29k, seen 0 draws 0k (2 not asked)  ? | Basic inst
+    2 draws 18k, seen 0 draws 0k (1 not asked)  l_handMeshNode < Armature < Scene | Standard skin
+    2 draws 18k, seen 0 draws 0k (1 not asked)  r_handMeshNode < Armature < Scene | Standard skin
+    2 draws 16k, seen 0 draws 0k (1 not asked)  ? | ribbon and pegs
+    2 draws 12k, seen 0 draws 0k (1 not asked)  ? | bulbs inst
+    6 draws 7k, seen 0 draws 0k (3 not asked)  ? | Standard inst
+    4 draws 5k, seen 0 draws 0k (2 not asked)  ? | card
+    4 draws 4k, seen 0 draws 0k (2 not asked)  forearm < wrist < Armature < Scene | Standard
+    6 draws 2k, seen 0 draws 0k (3 not asked)  left wrist: the watch < wrist < Armature < Scene | Standard
+    24 draws 0k, seen 0 draws 0k (12 not asked)  ? | Basic
+    2 draws 0k, seen 0 draws 0k (1 not asked)  left wrist: the watch < wrist < Armature < Scene | Basic
+    6 draws 0k, seen 0 draws 0k (3 not asked)  ? | Points
+  -- one by one, biggest
+    25.3k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    18.1k NOT ASKED | l_handMeshNode < Armature < Scene | Standard skin | -0.2,1.0,0.2 to -0.1,1.3,0.5 | 0.4 | ffffff |  | 2
+    18.1k NOT ASKED | r_handMeshNode < Armature < Scene | Standard skin | 0.2,1.1,0.2 to 0.3,1.3,0.4 | 0.4 | ffffff |  | 2
+    17.7k NOT ASKED | ? | Standard | -1.6,-0.0,-2.5 to -1.0,2.1,-1.9 | 2.2 | ffffff |  | 2
+    15.9k NOT ASKED | ? | ribbon and pegs | -1.7,1.7,-0.9 to 1.7,2.0,-0.1 | 0.2 |  |  | 2
+    11.9k NOT ASKED | ? | Standard | -0.8,1.9,-2.6 to 0.8,2.3,-2.4 | 2.5 | ffffff |  | 2
+    11.5k NOT ASKED | ? | bulbs inst | many | 1.7 |  |  | 2
+    8.7k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,2.1,1.7 | 0.0 | ffffff |  | 2
+    7.8k NOT ASKED | ? | Standard | -0.5,1.2,-2.5 to -0.1,1.8,-2.0 | 2.1 | ffffff |  | 2
+    4.6k NOT ASKED | ? | card | -0.5,1.8,-0.9 to 0.5,2.1,-0.8 | 0.8 |  |  | 2
+    3.7k NOT ASKED | ? | Basic inst | many | 1.6 | ffffff |  | 2
+    3.6k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.5 | 0.6 | ffffff | clear | 2
+    2.1k NOT ASKED | forearm < wrist < Armature < Scene | Standard | 0.2,1.0,0.4 to 0.3,1.1,0.5 | 0.6 | ffffff | clear | 2
+    1.8k NOT ASKED | ? | Standard inst | many | 0.6 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard | -0.1,1.0,-2.0 to 0.0,1.0,-1.9 | 2.1 | ffffff |  | 2
+    1.2k NOT ASKED | ? | Standard inst | many | 2.2 | ffffff |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | e2b45a |  | 2
+    1.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | 9c1a2c |  | 2
+    0.4k NOT ASKED | ? | card | 0.7,1.2,-0.8 to 1.0,1.6,-0.2 | 0.7 |  |  | 2
+    0.3k NOT ASKED | ? | Standard | 1.5,0.8,-1.8 to 1.6,1.1,-1.6 | 2.3 | ffffff |  | 2
+    0.2k NOT ASKED | ? | Standard | -0.4,0.0,-2.7 to 0.1,2.0,-1.9 | 2.0 | ffffff |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Standard | -0.2,1.1,0.4 to -0.2,1.1,0.4 | 0.7 | e2b45a |  | 2
+    0.1k NOT ASKED | ? | Basic | -1.8,2.3,-2.7 to 1.8,2.4,1.7 | 0.7 | ffffff |  | 2
+    0.1k NOT ASKED | ? | Basic | 1.4,1.0,-1.8 to 1.7,1.2,-1.6 | 2.2 | ffe2b0 |  | 2
+    0.1k NOT ASKED | left wrist: the watch < wrist < Armature < Scene | Basic | -0.2,1.0,0.4 to -0.2,1.1,0.4 | 0.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.5,1.7,-0.9 to 0.5,2.1,-0.8 | 0.8 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | 0.7,1.1,-0.8 to 1.1,1.7,-0.2 | 0.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Standard | -1.8,-0.0,-2.7 to 1.8,0.0,1.7 | 1.6 | e6d6c6 |  | 2
+    0.0k NOT ASKED | ? | Standard | -0.5,0.0,-2.5 to 0.5,0.0,1.0 | 1.6 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to 1.8,2.4,-2.7 | 2.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,-2.7 to -1.7,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | 1.7,-0.0,-2.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,-0.0,1.7 to 1.8,2.4,1.7 | 1.7 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.8,2.4,-2.7 to 1.8,2.4,1.7 | 0.8 | ffffff |  | 2
+    0.0k NOT ASKED | ? | Basic | -0.4,0.0,-2.7 to 0.4,2.0,-2.7 | 2.7 | ffdc9a |  | 2
+    0.0k NOT ASKED | ? | Basic | -1.2,-0.7,-2.7 to 1.2,2.8,-2.7 | 2.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Basic | -0.8,0.0,-3.2 to 0.9,0.0,-0.6 | 1.7 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,0.4,-2.5 to -1.0,1.8,-1.9 | 2.1 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,-50.0,-0.9 to 1.7,1.9,-0.3 | 0.3 | ffffff | clear | 2
+    0.0k NOT ASKED | ? | Points | -1.7,1.2,-2.6 to 1.7,2.3,1.5 | 0.0 | ffffff | clear | 2
+  -- one by one, unseen, the rest
+
+fs1 245s PROBLEMS 315 warning sharper: strips could not be checked
+   PAGEERR Cannot read properties of null (reading '0')
+   warning WebGL: INVALID_OPERATION: delete: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: bindTexture: object does not belong to this context
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
