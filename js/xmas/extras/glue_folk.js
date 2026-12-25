@@ -26,18 +26,20 @@ export class Folk {
     const r = { c, up, sd, full, was, t: 0, k: 0, vx: 0, vz: 0, sp: 0, still: 0, gap: 0, far: 0, lost: 0, look: rnd(0, 0.4), trip: rnd(1.2, 2.6), pull: rnd(2, 4), tug: 0, next: null, go: false, J: V(), hands: null }; if (up) up.next = r; this.list.push(r);
     r.hands = new TheirHands(c, (dt) => this.hold(r, dt)); r.act = (dt) => this.drag(r, dt);
     c.say(pick((SAY[c.id] || SAY._).stuck), 5); this.talk = rnd(3.6, 5); if (up) { this.talkUp = { c: up.c, t: 1.7 }; } return true; }
-  // their own again
-  give(c) { delete c.actUpdate; c.wrapped = false; c.faceYaw = null; c.crouchK = 0; if (c.state === 'act') { c.state = 'idle'; c.stateT = 0; } c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = rnd(1.5, 4); c.path = null; }
+  // their own again. act: what we had them doing; if something else has taken them over since (a slip on the soapy floor), it keeps them
+  give(c, act) { if (act && c.actUpdate !== act && Object.hasOwn(c, 'actUpdate')) { c.wrapped = false; c.active = true; return; } delete c.actUpdate; c.wrapped = false; c.faceYaw = null; c.crouchK = 0; if (c.state === 'act') { c.state = 'idle'; c.stateT = 0; } c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = rnd(1.5, 4); c.path = null; }
   // off with a pop. now: no fuss (the house is closing, or the secret mode's starting)
   free(r, now = false) {
     const i = this.list.indexOf(r); if (i < 0) return; this.list.splice(i, 1); const c = r.c; if (r.up && r.up.next === r) r.up.next = null; if (r.next) r.next.lost = 9; this.cool.set(c, this.t + 3); if (r.hands) { if (now) r.hands.gone(); else r.hands.off(); }
-    if (c.gone || c.disposed) { c.wrapped = false; return; } const mine = c.state === 'act' && c.actUpdate === r.act; if (now || !mine) { if (!mine) delete c.actUpdate; const st = c.state; this.give(c); if (!mine) c.state = st; return; }
+    if (c.gone || c.disposed) { c.wrapped = false; return; } const mine = c.state === 'act' && c.actUpdate === r.act; if (now || !mine) { const st = c.state; this.give(c, r.act); if (!mine) c.state = st; return; }
     // (staggering back from whatever they were stuck to, arms going round like a windmill)
-    const p = c.rag.root, A = r.up ? r.up.c.rag.root : this.g.player.head, dx = p.x - A.x, dz = p.z - A.z, l = Math.hypot(dx, dz) || 1, S = { c, t: 0, x: dx / l, z: dz / l }; this.going.push(S); S.act = c.actUpdate = (dt) => this.stagger(S, dt); c.stateT = 0;
+    const p = c.rag.root, A = r.up ? r.up.c.rag.root : this.g.player.head, dx = p.x - A.x, dz = p.z - A.z, l = Math.hypot(dx, dz) || 1; this.back(c, dx / l, dz / l); }
+  // (lean: which way they're off balance)
+  back(c, x, z, lean = -0.34) { const S = { c, t: 0, x, z, lean }; this.going.push(S); S.act = c.actUpdate = (dt) => this.stagger(S, dt); c.stateT = 0;
     if (c.speakT < 0.8 || Math.random() < 0.5) c.say(pick((SAY[c.id] || SAY._).free), 5); }
   stagger(S, dt) {
     const c = S.c, r = c.rag; S.t += dt; const u = S.t / 0.95, v = 1.9 * (1 - u) ** 1.4; if (u >= 1) { this.done(S); return; } r.moveVel.set(S.x * v, 0, S.z * v); c.walkPose(dt, v); this.mill(c, S.t * 13, ['L', 'R'], Math.min(1, S.t * 8) * (1 - u * u), S);
-    r.pose.chest.premultiply(_q.setFromAxisAngle(X, -0.34 * Math.sin(Math.min(1, u * 1.5) * Math.PI))); }
+    r.pose.chest.premultiply(_q.setFromAxisAngle(X, S.lean * Math.sin(Math.min(1, u * 1.5) * Math.PI))); }
   done(S) { const i = this.going.indexOf(S); if (i < 0) return; this.going.splice(i, 1); if (S.c.actUpdate === S.act) this.give(S.c); else { S.c.wrapped = false; if (S.c.active === false) S.c.active = true; } }
   mill(c, a, sides, k, r) { const R = c.rag; for (const sd of sides) { if (sd === 'R' && (r.full || c.stick && c.stick.mode === 'hand')) continue; const s = sd === 'L' ? 1 : -1, o = sd === 'L' ? 0 : 2.4, u = R.pose['uArm' + sd], f = R.pose['lArm' + sd]; _qa.copy(u); _qb.copy(f); R.aim('uArm' + sd, s * 0.66, Math.sin(a + o) * 0.95 + 0.1, Math.cos(a + o) * 0.8); R.aim('lArm' + sd, s * 0.45, Math.sin(a + o - 0.6), Math.cos(a + o - 0.6)); u.copy(_qa.slerp(u, k)); f.copy(_qb.slerp(f, k)); } }
 
