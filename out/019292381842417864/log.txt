@@ -1,6 +1,0 @@
-f3cquest 9s in
-f3cquest 15s c_bedlamps 6515
-f3cquest 17s c_bedlamp1 2039
-f3cquest 19s c_bedlamp2 1733
-f3cquest 23s c_nanbed 3461
-f3cquest 23s PROBLEMS 1 warning sharper: strips could not be checked
