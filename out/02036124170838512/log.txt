@@ -1,0 +1,7 @@
+mo_tewkes 14s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'toFixed')
+    at eval (eval at evaluate (:311:30), <anonymous>:3:102)
+    at Array.map (<anonymous>)
+    at eval (eval at evaluate (:311:30), <anonymous>:3:90)
+    at Array.map (<anonymous>)
+    at by (eval at evaluate (:311:30)
+mo_tewkes 14s PROBLEMS 1 warning sharper: strips could not be checked
