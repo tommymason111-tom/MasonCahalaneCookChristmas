@@ -1,0 +1,6 @@
+Xp3 0s versions undefined undefined
+Xp3 47s old first visit 7.2 second 7 load 10.1 
+Xp3 106s new first visit 18.8 second 4.1 load 11.7 
+Xp3 162s new first visit 16.3 second 5 load 11.8 
+Xp3 220s old first visit 17.6 second 5.4 load 12.0 
+Xp3 283s old first visit 18.8 second 8.6 load 12.6 
