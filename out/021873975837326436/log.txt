@@ -1,0 +1,23 @@
+nf_w 72s in ["mighty","powers true","in false","count Starting in 3 150.0 0 x0 wave 0 wait 44.0 fight false L  due 0 mighty walk up 0.0","no board yet"]
+nf_w 72s start run 
+nf_w 73s SuperJim gripping down before, up after 0.042 s; SHOWN run11 card open wrist 0.38 m off, clock 0.36 m, figures 21.7 mm, upright 0.99, facing 1.00
+nf_w 79s gone
+nf_w 80s SAYS Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+nf_w 80s SuperJim open hand down before, up after 0.056 s; SHOWN run13 card open wrist 0.38 m off, clock 0.36 m, figures 21.7 mm, upright 0.99, facing 1.00
+nf_w 81s gone
+nf_w 83s FLYING going 53 m/s, clock up while he looks ahead: 0 pictures; a look at his wrist, right fist still out: going 95 m/s, down before, up after 0.056 s; SHOWN run17 card open wrist 0.38 m off, clock 0.36 m, figures 21.8 mm, upright 0.99, facing 1.00
+nf_w 84s gone
+nf_w 85s Jimtry sunny
+nf_w 86s Jimtry gripping down before, up after 0.056 s; SHOWN run21 card open wrist 0.39 m off, clock 0.37 m, figures 22.0 mm, upright 0.99, facing 1.00
+nf_w 87s gone
+nf_w 88s Jimtry open hand down before, up after 0.056 s; SHOWN run23 card open wrist 0.39 m off, clock 0.37 m, figures 22.0 mm, upright 0.99, facing 1.00
+nf_w 88s gone
+nf_w 90s LAST TEN down before, up after 0.056 s; SHOWN run27 card open wrist 0.39 m off, clock 0.37 m, figures 22.2 mm, upright 0.99, facing 1.00 taps at 6.4 6.0 5.4 5.0 4.7 4.0 key run28
+nf_w 93s AFTER big false watch shows his badge; down before, up after 0.000 s; not shown run28 card open wrist 0.39 m off, clock 86.50 m, figures 21.8 mm, upright 0.79, facing -0.03 run  big true
+nf_w 98s THE ARMY army here after 17.6 s: truck more 4 | n 1 | score 15100 | 9 kinds | ["Clatterjack 4","Shield 1","Squad 3","Truck 1","Jet 2","Soldier 2","Helicopter 1","Whirrjack 1","Thumpjack 1"] | rows [["Jets",2],["Helicopter",1],["Clatterjacks",4],["Truck",1],["Thumpjack",1],["Others",7],["Best run","13 in a row"],["For style","+100"]]
+nf_w 99s TIME about shield+heli+jet+truck+shield+soldier+squad | board up after 0.3 s | power 1 | score kept | arrow false | rows [["Jets",2],["Helicopter",1],["Clatterjacks",4],["Truck",1],["Thumpjack",1],["Others",7],["Best run","13 in a row"],["For style","+100"]] | New best!
+nf_w 101s go again by the left trigger: hot 0 beam true left -> count on sunny bad guys true
+nf_w 102s AGAIN 6 still going; go after 2.3 s, first down 2.9 s after that, score 0, n 0, last lot gone by 5.2
+nf_w 104s LYING DOWN run  eyes at 0.40 looking up 0.99 was going 1.9; up at 0.4 s, 1.59 m off, 20 deg from the middle, 1.38 above his eyes, turned 0 deg from facing him, wide 0.65, bottom 1.31 off the ground, speed 0.0, walk hang false || and up on his feet again: up at 0.4 s, 1.60 m off, 0 deg from the middle, 0.00 above his eyes, turned 0 deg from facing him, wide 0.65, bottom 1.13 off the ground, speed 0.0, walk hang false
+nf_w 104s take it off by the right trigger: hot -1 beam true left -> off on null bad guys true
+nf_w 104s PROBLEMS 1 warning Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
