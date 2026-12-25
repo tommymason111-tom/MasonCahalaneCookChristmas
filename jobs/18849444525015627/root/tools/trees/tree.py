@@ -167,7 +167,7 @@ def ground():
         for a in h: hid_ += 1 - np.exp(-look(q[:, None] + w * 0.01 + a * far[None, :, None]).sum(1) * 0.045)
         hid_ /= len(h); L = np.zeros((len(q), 3))
         for b, c in zip(bl, bc): e = b - q; r = np.linalg.norm(e, axis=1); f = np.maximum(e @ w, 0) / r; T_ = np.exp(-look(q[:, None] + e[:, None] * ((np.arange(16) + 0.5) / 16)[None, :, None]).sum(1) * r / 16); L += (f * T_ / (r * r + 0.004) * HS["bright"] * 0.45)[:, None] * c
-        edge = np.clip((0.8 - np.abs(uu.ravel())) / 0.35, 0, 1); edge = edge * (np.clip((0.8 - np.abs(vv.ravel())) / 0.35, 0, 1) if n[1] else np.clip((2.45 - vv.ravel()) / 0.4, 0, 1)); edge = edge * edge * (3 - 2 * edge); o = sum(map(len, P)); P.append(q); L = L * 0.6 + L.mean(1, keepdims=True) * V(1.05, 0.95, 0.85) * 0.4; C.append(np.c_[L * 0.45 * edge[:, None], hid_ * 0.78 * edge]); a = len(us)
+        edge = np.clip((0.8 - np.abs(uu.ravel())) / 0.35, 0, 1); edge = edge * (np.clip((0.8 - np.abs(vv.ravel())) / 0.35, 0, 1) if n[1] else np.clip((2.45 - vv.ravel()) / 0.4, 0, 1)); edge = edge * edge * (3 - 2 * edge); o = sum(map(len, P)); P.append(q); L = L * 0.35 + L.mean(1, keepdims=True) * V(1.14, 0.96, 0.70) * 0.65; C.append(np.c_[L * 0.45 * edge[:, None], hid_ * 0.78 * edge]); a = len(us)
         for j in range(len(vs) - 1):
             for i in range(a - 1): e = o + j * a + i; I.extend([e, e + 1, e + a + 1, e, e + a + 1, e + a])
     P, C = np.concatenate(P), np.concatenate(C); top = float(C[:, :3].max()); print('round it: dark', np.percentile(C[:, 3], [50, 90, 100]).round(3), 'lit', np.percentile(C[:, :3].max(1), [50, 90, 100]).round(3), 'corners', len(P)); return P.astype('f4'), np.c_[u8(np.sqrt(C[:, :3] / top)), u8(C[:, 3])], np.array(I, 'u2'), top
