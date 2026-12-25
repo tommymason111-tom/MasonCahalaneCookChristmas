@@ -1,0 +1,2 @@
+q2qno 7s title {"note":"That's fine. If you change your mind, it's in Settings: Talk to Nan","hid":false,"asks":1,"title":true,"ls":["no","1"]}
+q2qno 8s settings {"open":true,"on":"setrow row","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[301,165,422,46],"ear":"flex"}
