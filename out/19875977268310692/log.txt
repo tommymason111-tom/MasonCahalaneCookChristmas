@@ -5,3 +5,16 @@ n4aout 38s
 folk ["maureen stood -21.5,0.8,20.1","barry stood 13.4,0.9,51","olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.8,0.9,8.6","cyril sat 6.5,0.9,-5.9"]
 bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
 SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+n4aout 58s 
+people ["olive","marge","clive","cyril"]
+foods ["mincepie","beer","mincepie","beer"]
+loose ["a cushion","a cushion","the carriage clock","a little snowman"]
+chairs 6 bits 9
+trials 60 {"chairs":[21,8],"people":[240,0],"food":[142,0],"loose":[240,0]}
+   chairs out to in by 13.18,2.61,6.35 | from 19.5,2.0,7.4 v 14.8 dt 1/72 pic 35
+   chairs out to in by 13.25,2.33,-6.82 | from 15.2,2.3,-6.8 v 15.5 dt 1/30 pic 3
+   chairs out to in by 13.88,2.61,0.02 | from 16.6,2.4,-6.2 v 13.1 dt 1/72 pic 38
+   chairs out to in by 13.17,2.62,5.82 | from 16.9,2.2,1.1 v 15.0 dt 1/45 pic 18
+   chairs out to in by 13.25,2.61,-0.92 | from 15.5,2.2,-3.5 v 16.1 dt 1/30 pic 7
+n4aout 58s errors 0
+n4aout 58s PROBLEMS 1 warning sharper: strips could not be checked
