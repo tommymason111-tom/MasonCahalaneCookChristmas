@@ -1,0 +1,9 @@
+cbS1 69s {"npc":0,"party":true,"state":"on","sorry":0,"long":[]}
+cbS1 69s {"club":true,"on":true,"st":{"drawn":31,"tris":148784,"calls":0,"full":0},"n":32,"y":[0.02,0.02],"moves":"queenie:polish vince:pull sheila:lean roy:pintTalk cyril:stoolPint stan:stoolTalk doreen:stoolTalk marge:sitTalk olive:sit monty:call beryl:bingo gordon:bingo eileen:bingo alf:sitSleep mavis:sitTell bert:wrestle gwen:wrestle trish:sitClap sid:domino brenda:domino lionel:domino winston:lead val:follow frank:lead peggy:follow maeve:twist glenda:sing ken:pint babs:folded terry:aim jan:selfie sue:posing"}
+cbS1 89s {"crowdMs":0.0849999999627471,"partyMs":0.0433333333581686,"calls":376,"tris":1731964,"st":{"drawn":22,"tris":117989,"calls":0,"full":4},"on":["des","geoff","wilf","cb_sid","cb_maeve","cb_peggy","cb_val"]}
+cbS1 95s conga {"ok":true,"on":false,"st":{"drawn":14,"tris":116791,"calls":0,"full":4},"who":null}
+cbS1 97s kiss {"ok":false,"on":false,"st":{"drawn":14,"tris":116791,"calls":0,"full":4},"who":null}
+cbS1 98s toast {"ok":true,"on":true,"st":{"drawn":14,"tris":116791,"calls":0,"full":4}}
+cbS1 99s bang {"al":3.302321640639371,"mv":"duck duck duck duck stool stool stool sitDuck sitTalk duck sitDuck sitDuck sitDuck sitSleep sitDuck sitDuck sitDuck sitDuck domino sitDuck sitDuck congaFirst duck conga duck duck duck duck duck duck duck duck"}
+cbS1 101s after {"al":-0.19767835936062933,"away":["cb_winston congaFirst 9.0,2.5","cb_frank conga 9.0,2.4"]}
+cbS1 101s no errors

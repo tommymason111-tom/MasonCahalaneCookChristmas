@@ -1,1 +1,20 @@
 b5_sandybay 8s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+b5_sandybay 26s programs 146 memory {"geometries":396,"textures":273}
+b5_sandybay 41s deck draws 255 triangles 886350
+b5_sandybay 44s road draws 358 triangles 978062
+b5_sandybay 46s along draws 327 triangles 1001650
+b5_sandybay 48s step draws 151 triangles 633491
+b5_sandybay 50s back draws 339 triangles 993512
+b5_sandybay 52s far draws 107 triangles 297127
+b5_sandybay 54s prom draws 71 triangles 189504
+b5_sandybay 56s club draws 105 triangles 396180
+b5_sandybay 58s sun draws 313 triangles 872230
+b5_sandybay 61s lounge_a draws 237 triangles 823409
+b5_sandybay 63s lounge_b draws 336 triangles 815451
+b5_sandybay 65s kitchen_a draws 299 triangles 915122
+b5_sandybay 67s kitchen_b draws 331 triangles 784392
+b5_sandybay 69s hall_a draws 337 triangles 981694
+b5_sandybay 71s hall_b draws 229 triangles 647814
+b5_sandybay 72s corridor_a draws 206 triangles 850915
+b5_sandybay 74s corridor_b draws 292 triangles 737611
+b5_sandybay 76s bathroom_a draws 258 triangles 905608
