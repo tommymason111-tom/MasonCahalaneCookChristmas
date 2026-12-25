@@ -1,0 +1,2 @@
+b5_it 9s SAYS sharper: strips could not be checked
+b5_it 19s in {"homes":["nantub 4.50,1.21,-3.40","selectbox 6.32,1.10,-1.14","celebtub 6.59,1.10,-1.00"],"cast":8,"npc":true,"items":37}
