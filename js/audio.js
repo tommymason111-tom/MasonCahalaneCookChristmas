@@ -1096,6 +1096,8 @@ export function duckVoice(key, secs) { const s = VPLAY.get(key); if (!s || !s._g
 // everything but the voices turned down a bit while somebody's saying something that matters, then back up again (secs: how long. 0: now)
 export function turnDown(secs, k = 0.45) { if (!ctx || hush) return; const t = ctx.currentTime; for (const b of ['fx', 'ambience', 'music']) { if (!BUS[b]) continue; const g = BUS[b].gain; g.cancelScheduledValues(t); if (secs > 0) g.setTargetAtTime(MIX[b] * k, t, 0.06); g.setTargetAtTime(MIX[b], t + Math.max(0, secs), 0.2); } }
 export const voicePlaying = (key) => VPLAY.has(key);
+// (stopped, but not with a click: down to nothing over so many seconds)
+export function fadeVoice(key, secs = 0.06) { const s = VPLAY.get(key); if (!s) return; if (!s._g || !ctx) { stopVoice(key); return; } VPLAY.delete(key); const t = ctx.currentTime, g = s._g.gain; try { g.cancelScheduledValues(t); g.setValueAtTime(s._v, t); g.linearRampToValueAtTime(0, t + secs); s.stop(t + secs + 0.01); } catch (e) {} }
 export function stopVoice(key) { const s = VPLAY.get(key); if (s) { try { s.stop(); } catch (e) {} VPLAY.delete(key); } }
 
 // ---- BOSS FIGHT music (boss.js): an original driving loop (drums, a pulsing bass, a minor-key riff), faster each phase
