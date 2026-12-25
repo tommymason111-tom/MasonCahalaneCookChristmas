@@ -1,0 +1,6 @@
+str2 6s from sharper.js?v=3d1459e112 chipload.js?v=1ab90d07bb
+str2 6s astc 4x4 colour: sent in strips true, rests 5, levels 12, dots that differ 0, dots not black 2152447, one spoilt on purpose differs by 12288, fault 0
+str2 6s astc 6x6 plain: sent in strips true, rests 5, levels 12, dots that differ 0, dots not black 2292023, one spoilt on purpose differs by 12576, fault 0
+str2 6s two numbers, smaller copies: sent in strips true, rests 7, levels 5, dots that differ 0, dots not black 654859, one spoilt on purpose differs by 8192, fault 0
+str2 6s four numbers: sent in strips true, rests 3, levels 1, dots that differ 0, dots not black 195840, one spoilt on purpose differs by 16384, fault 0
+str2 6s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
