@@ -103,6 +103,10 @@ def car(tex=1024, thin=1.):
     fl = rounded(Sd([(1.450, 1.000), (1.610, 1.005), (1.600, .870), (1.462, .866)]), .022, 3); fb = Polygon(fl).buffer(.028).envelope      # (the fuel flap)
     if W.contains(fb): W = W.difference(fb); K.sheet(fb, 'paint', side=1, d=.12, paint=[gap(fl, .0045, True)]); K.sheet(fb, 'paint', side=-1, d=.12)
     for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .062, .120), .014, turn(rx=k * 14), (SP['track'] + .026, c - k * .108, WR + .034)), 'brake', smooth=30, k=.8, far=False)
+    # ---- what opens: the doors, the back door (hinged at the side, its spare wheel and all), the bonnet; and what's under them
+    K.doors_(); K.boot_([(0, .632), (.40, .638), (.565, .652), (.592, .70), (.600, .97), (.576, 1.055), (.645, 1.112), (.655, 1.17), (.625, 1.30), (.600, 1.452), (.575, 1.486), (0, 1.492)], (.640, 1.80, 1.0), (0, 0, -1), 82)
+    K.bonnet_(np.array([(.735, -.870), (.764, -1.02), (.778, -1.22), (.768, -1.43), (.735, -1.62), (.690, -1.76)]), lambda x: -.98 + .28 * np.asarray(x) ** 2, np.concatenate([[(0, .941)], FL([(.20, .944), (.40, .963), (.62, .974), (.80, .990)])]), (0, -.92, 1.0), lamps=[LP])
+    K.engine(-1.80, -1.06); K.load(1.10, 1.76, .48, .60, .640, [('box', -.22, 1.50, 6), ('cream', .18, 1.58, -10), ('blue', .16, 1.32, 18), ('red', -.22, 1.22, 0)])
     for c in (AF, AR): wells(K, c, RA[0], low=.20)
     K.many(tube([(.42, 1.60, .27), (.42, 1.86, .275), (.42, 1.955, .262)], [.026, .026, .025], 10), 'steel', two=False, smooth=60, k=.7, far=False); under(K, [(0, .58, -1.83, 1.86, .225, .28), (.56, .84, AF + .36, AR - .36, .225, .225)]); return K, W, TOP, dict(Sd=Sd, Fr=Fr, Bk=Bk, SY=SY, arch=arch)
 def wheel():

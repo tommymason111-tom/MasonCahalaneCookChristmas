@@ -163,7 +163,7 @@ export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); retu
 const _m = new THREE.Matrix4(), _e = new THREE.Euler(), _b = new THREE.Box3(), _c = new THREE.Vector3();
 export function parts(id, how = null) {
   const t = T.get(id); if (!t) return null; const key = id + (how ? JSON.stringify(how) : ''), had = MADE.get(key); if (had) return had.list;
-  const raw = t.raw || (t.raw = [[shape(t.F, t.r.s), t.set.mat], ...(t.r.g ? [[shape(t.F, t.r.g), clear(t.set.car)]] : [])]); let list = raw;
+  const raw = t.raw || (t.raw = [[shape(t.F, t.r.s), t.set.mat], ...(t.r.g ? [[shape(t.F, t.r.g), clear(t.set.car)]] : [])]); if (t.r.mv) raw.forEach(([g], i) => { g.userData.mv = t.r.mv; g.userData.pane = i > 0; }); let list = raw;      // (mv: what opens on it: xmas/car_parts.js)
   if (how) { list = raw.map(([g, m]) => [g.clone(), m]); const go = () => { for (const [g] of list) g.applyMatrix4(_m); };
     if (how.k) { _m.makeScale(how.k, how.k, how.k); go(); } if (how.turn) { _m.makeRotationFromEuler(_e.set(...how.turn)); go(); }
     if (how.mid) { _b.makeEmpty(); for (const [g] of list) { g.computeBoundingBox(); _b.union(g.boundingBox); } _b.getCenter(_c); _m.makeTranslation(-_c.x, -_c.y, -_c.z); go(); }

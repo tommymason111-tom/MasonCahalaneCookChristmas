@@ -111,6 +111,8 @@ Nan's Captur, Karen's EcoSport, Jimmy's Juke and Paul's BMW 630d GT are parked o
 walk up to one and press DRIVE (headset: A or X by the door). Forward to go, back to stop and reverse, sideways to steer, and the
 same button gets you out. The sat nav takes you to Nan's or the clubhouse. Knock into
 things and they move. The car stops for people, and goes straight through Teddy.
+Tap the boot, the bonnet or a back door (headset: squeeze it, or point and press the trigger) and it opens; again and it shuts. Your own door
+shuts behind you as you get in and out, and sat in the car a tap on a side window winds it down (`js/xmas/car_parts.js`).
 
 ### People out for a walk, and running into them
 
