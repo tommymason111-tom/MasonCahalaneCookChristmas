@@ -62,7 +62,7 @@ def sky(w, h, cov=0.0):
     d = ways(w, h); o = air(d); mu = d @ SUN; ang = np.degrees(np.arccos(np.clip(mu, -1, 1))); k = 1.0 / np.median(o[-1 - h // 3]); o = o * k
     up = np.maximum(d[..., 1], 0); sunc = np.array([1.0, 0.905, 0.76]); SUNL = 2.3; sky0 = np.array([0.66, 0.80, 1.0]) * 0.85      # (how bright the sun is on the clouds, and the sky behind them on their other side)
     haze = np.array([0.79, 0.90, 1.0]) * 1.95 + np.array([1.0, 0.86, 0.66]) * (0.55 * np.exp(-ang / 38) + 0.9 * np.exp(-ang / 11))[..., None]
-    y = (o @ np.array([0.25, 0.6, 0.15]))[..., None]; o = (o * 0.88 + y * 0.12) * np.array([1.0, 1.03, 1.03]) * 1.45 + np.array([0.03, 0.045, 0.06]); hz = np.exp(-up / 0.085)[..., None] * 0.80; o = o * (1 - hz) + haze * hz
+    y = (o @ np.array([0.25, 0.6, 0.15]))[..., None]; o = np.maximum(o * 1.16 - y * 0.16, 0) * np.array([1.0, 1.05, 1.05]) * 1.5 + np.array([0.03, 0.05, 0.07]); hz = np.exp(-up / 0.085)[..., None] * 0.80; o = o * (1 - hz) + haze * hz
     # (the glow round the sun, through the haze and the thin ice; the sun itself's a soft small disc too bright to look at)
     glow = 0.65 * np.exp(-ang / 13) + 1.9 * np.exp(-(ang / 4.2)) + 26 * np.exp(-(ang / 1.35) ** 2) ; o = o + glow[..., None] * np.array([1.0, 0.90, 0.72])
     s = streaks(d)[..., None]; o = o * (1 - s) + s * (np.array([0.93, 0.96, 1.0]) * 0.95 + sunc * (1.3 * np.exp(-ang / 16) + 0.25)[..., None]) + s * 9 * np.exp(-(ang / 2.0) ** 2)[..., None] * sunc
