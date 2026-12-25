@@ -1,4 +1,0 @@
-ey_t 79s kinds things,lamp,snap,hedge,sign
-ey_t 79s hit at 0.3 m/s; ahead of the bumper/height each picture: 1.5/0.0 0.6/0.0 0.2/0.0 -0.4/0.0 -1.0/0.0 -1.6/0.0 -1.8/0.0 -2.0/0.0 -2.1/0.0 -2.1/0.0 -2.2/0.0 -2.2/0.0 -2.3/0.0 -2.3/0.0 -2.3/0.0 -2.3/0.0 -2.3/0.0 -2.3/0.0
-ey_t 79s 18 pictures
-ey_t 79s no errors
