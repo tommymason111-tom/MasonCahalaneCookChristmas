@@ -1,0 +1,9 @@
+ld_t 12s first tewkes 0 Mbps page 664 ready 4169 in 5952 | MB before ready 1.9 files 256 to in 0.0 after 0.0 | busy before ready 2502 to in 135 worst 902 q null
+ld_t 12s  times []
+ld_t 12s  before ready: js 208 files 1.88; other 2 files 0.00; photos 3 files 0.00; voices 1 files 0.00; teddy 2 files 0.00; things 6 files 0.00; ready packs 12 files 0.00; surfaces 2 files 0.00; family 16 files 0.00; hands 3 files 0.00; faces 1 files 0.00
+ld_t 12s  biggest: 1.31 build/three.module.js @342; 0.35 dist/cannon-es.js @187; 0.11 loaders/GLTFLoader.js @185; 0.03 meshoptimizer@0.22.0/meshopt_simplifier.module.js @632; 0.03 utils/BufferGeometryUtils.js @186; 0.02 libs/meshopt_decoder.module.js @185; 0.01 objects/Sky.js @319; 0.00 geometries/RoundedBoxGeometry.js @320; 0.00 webxr/XRHandMeshModel.js @451; 0.00 webxr/XRHandPrimitiveModel.js @451; 0.00 webxr/XRHandModelFactory.js @177; 0.00 index.html @19; 0.00 xmas/menu.js @145; 0.00 xmas/family.js @185
+ld_t 22s second tewkes 0 Mbps page 634 ready 2805 in 3941 | MB before ready 1.9 files 243 to in 0.0 after 0.0 | busy before ready 1465 to in 0 worst 688 q null
+ld_t 22s  times []
+ld_t 22s  before ready: js 208 files 1.88; other 2 files 0.00; photos 3 files 0.00; voices 1 files 0.00; teddy 2 files 0.00; things 6 files 0.00; surfaces 2 files 0.00; family 16 files 0.00; hands 2 files 0.00; faces 1 files 0.00
+ld_t 22s  biggest: 1.31 build/three.module.js @339; 0.35 dist/cannon-es.js @267; 0.11 loaders/GLTFLoader.js @267; 0.03 meshoptimizer@0.22.0/meshopt_simplifier.module.js @613; 0.03 utils/BufferGeometryUtils.js @269; 0.02 libs/meshopt_decoder.module.js @268; 0.01 objects/Sky.js @269; 0.00 geometries/RoundedBoxGeometry.js @269; 0.00 webxr/XRHandMeshModel.js @410; 0.00 webxr/XRHandPrimitiveModel.js @409; 0.00 webxr/XRHandModelFactory.js @265; 0.00 index.html @9; 0.00 xmas/family.js @274; 0.00 xmas/blackbox.js @274
+ld_t 22s PROBLEMS 1 warning sharper: strips could not be checked
