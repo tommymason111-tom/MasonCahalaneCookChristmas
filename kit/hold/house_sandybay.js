@@ -16,4 +16,4 @@
         for (const d of [V(-0.25 * m, 0.42, 0.5), V(-0.6 * m, 0.1, -0.05)]) { cam.position.copy(mid).add(d.normalize().multiplyScalar(far)); cam.lookAt(mid); shot(g, cx + k * cell, cy); k++; } c.removeFromParent(); }
       g.font = '11px sans-serif'; g.fillStyle = '#b00000'; g.fillText((e.name || '?').slice(0, 40) + ' (' + e.grip.type + ')', cx + 3, cy + 12); });
     out[w].push(cv.toDataURL('image/jpeg', 0.8)); }
-  R.setRenderTarget(was); R.xr.enabled = xr; if (window.__draw) __draw.on = d0; rt.dispose(); return out; }; window.HS = S; const r = await S({ old: false }); window.OUT = r; return r.n + ' ' + JSON.stringify(r.bad) + '\n' + r.names.join('\n'); })()
+  R.setRenderTarget(was); R.xr.enabled = xr; if (window.__draw) __draw.on = d0; rt.dispose(); return out; }; window.HS = S; const r = await S({ old: false, only: window.ONLY || null, cell: window.CELL || 140 }); window.OUT = r; return r.n + ' ' + JSON.stringify(r.bad) + '\n' + r.names.join('\n'); })()
