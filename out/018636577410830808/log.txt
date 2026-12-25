@@ -1,1 +1,9 @@
 b3t_tables_4 0s python there after 0 s, cores 4
+b3t_tables_4 931s [   2.4] house 314009
+[   2.4] lit by ['tables'] 8
+[ 490.9] flat things lit (992, 2048, 3)
+[ 928.6] air lit 207566
+b3t_tables_4 931s back tables_4_air.npz 3812775
+b3t_tables_4 931s back tables_4_flat.npz 3294935
+b3t_tables_4 931s done in 931 s
+b3t_tables_4 931s no errors
