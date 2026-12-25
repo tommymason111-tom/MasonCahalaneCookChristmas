@@ -1,0 +1,5 @@
+E2t 134s going down {"keys":["DAY","TIMES","dream","hold","mixed","on","set","tick","now"],"st":[0.55,1,1],"shaders":[195,205],"fresh":"MeshLambertMaterial ShaderMaterial ShaderMaterial MeshLambertMaterial ShaderMaterial ShaderMaterial MeshBasicMaterial MeshStandardMaterial MeshStandardMaterial MeshBasicMaterial","rooms":true,"lamps":true,"stops":0,"worst":[]}
+E2t 135s rooms {"state":"ready","k":1,"on":true,"n":32,"strips":8,"lots":35}
+E2t 135s people [[],[],8]
+E2t 136s again {"again":8,"nowhere":false,"night":true}
+E2t 136s no errors
