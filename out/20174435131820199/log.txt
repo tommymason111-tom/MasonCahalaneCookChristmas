@@ -1,0 +1,183 @@
+rkc 39s there [ 'on', true, 9, true, 213 ]
+rkc 41s R the lot of them in it {"stage":"run","in":8,"all":8,"cl":1.69,"at":[21.83,36.36]} 2s
+rkc 60s   bang 1 0s
+rkc 66s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 66s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 66s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 66s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 69s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 69s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 69s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 69s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 69s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 69s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 69s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht
+rkc 72s SAYS SIM TypeError: Cannot read properties of undefined (reading 'get')
+    at Tumble.ground (http://localhost:38509/js/levels/park.js?v=ac9242861c:276:36)
+    at Tumble.step (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:87:315)
+    at Tumble.update (http://localhost:38509/js/xmas/crash_fx.js?v=c62dba5f29:84:168)
+    at http://localhost:38509/js/xmas/dream/guns_cars.js:103:308
+    at Array.forEach (<anonymous>)
+    at Cars.litter (http://localhost:38509/js/xmas/dream/guns_cars.js:103:144)
+    at Cars.update (http://localhost:38509/js/xmas/dream/guns_cars.js:115:10)
+    at Guns.update (ht

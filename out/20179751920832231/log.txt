@@ -1,0 +1,4 @@
+Eiphone 12s SAYS sharper: strips could not be checked
+Eiphone 26s {"begun":false,"been":0,"begunNear":true,"ready0":false,"busy":true,"dark":0.32,"there":2.49,"looks":108,"litWhileWaiting":0,"longest":49,"on":true,"light":0,"at":[0,2.45],"home":true}
+Eiphone 49s {"mid":[true,1,false],"after":[false,false,0],"lost":[false,false,0]}
+Eiphone 49s PROBLEMS 1 warning sharper: strips could not be checked
