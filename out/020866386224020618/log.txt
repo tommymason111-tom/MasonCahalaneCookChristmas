@@ -1,0 +1,7 @@
+fp 47s in it: tinsel calm false
+fp 47s stood at 14.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
+fp 48s at the wall 24.9 2.6 n 0.0 1.0 facing 0.0 -1.0 own false
+fp 48s hand 0.4 off my eye; wall that way 0.60 home 1.7 out of doors true q 24.95 3.32 me 24.95 2.59
+fp 61s climbed: no grip 7.2, no grip 6.5, no grip 7.3, no grip 7.0, 7.2, no grip 7.2, no grip 8.3, no grip 8.7, no grip 7.8, no grip 7.2, no grip 6.6, no grip 6.3 | now 0.1 top 0.1 grounded false furthest in one picture 5.57
+fp 62s off: rope  own false left in the scene 0
+fp 62s no errors

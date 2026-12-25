@@ -1,0 +1,11 @@
+ny_ht 27s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":141}
+ny_ht 27s time ["day",0,0,0,["wait",0,false]]
+ny_ht 47s h tw_road day draws 223 triangles 487136 mid 223,487136 {"walls":534,"near":48,"from":81,"asked":117,"hid":18,"ready":true}
+ny_ht 47s v tw_road day draws 116 triangles 169574 
+ny_ht 52s time ["dusk",0.395,0.7,0.9,["ready",0.96,true]]
+ny_ht 65s h tw_road dusk draws 236 triangles 582154 mid 236,582154 {"walls":534,"near":48,"from":81,"asked":125,"hid":18,"ready":true}
+ny_ht 65s v tw_road dusk draws 125 triangles 240292 
+ny_ht 65s time ["night",0.55,1,1,["ready",1,true]]
+ny_ht 77s h tw_road night draws 234 triangles 569446 mid 236,582162 {"walls":534,"near":48,"from":81,"asked":126,"hid":18,"ready":true}
+ny_ht 77s v tw_road night draws 124 triangles 239400 
+ny_ht 77s time ["night",0.55,1,1,["ready",1,true]]
