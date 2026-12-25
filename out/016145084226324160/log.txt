@@ -1,0 +1,3 @@
+blindsvr 14s SAYS sharper: strips could not be checked
+blindsvr 15s SAYS sharper: strips could not be checked
+blindsvr 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7409}
