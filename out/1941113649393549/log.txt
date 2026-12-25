@@ -1,0 +1,4 @@
+WH 15s in {"little":[true,0,99,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":false,"sky":true,"bad":[],"programs":160}
+WH 30s v along draws 336 triangles 1010804 
+WH 30s what [[[26.57,"park ground","park",0,null,[6.65,0.03,26.25],"",[9,0],[241,241,241]],[27.07,"park ground","park",0,null,[7.03,0,26.57],"",[1,8],[130,82,73]]],[[30.42,"park ground","park",0,null,[8.04,0,30.5],"",[1,8],[130,82,73]]],[[28.75,"park ground","park",0,null,[10.67,0,24.29],"",[1,8],[62,39,34]]],[]]
+WH 30s PROBLEMS 1 warning sharper: strips could not be checked
