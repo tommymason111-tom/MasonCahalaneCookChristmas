@@ -11,3 +11,7 @@ os0 69s OV green draws 368 tris 1020730 over 0 top 0 calls 357 1 0 0 0 0 0 0 0 0
 os0 72s OV planter draws 318 tris 800636 over 0 top 0 calls 307 1 0 0 0 0 0 0 0 0 0 0 0
 os0 73s OV road draws 111 tris 288619 over 0 top 0 calls 111 1 0 0 0 0 0 0 0 0 0 0 0
 os0 75s OV lawnfeet draws 183 tris 689521 over 0 top 0 calls 180 1 0 0 0 0 0 0 0 0 0 0 0
+os0 77s OV lounge draws 290 tris 780267 over 0 top 0 calls 279 1 0 0 0 0 0 0 0 0 0 0 0
+os0 80s OV path draws 340 tris 1028611 over 0 top 0 calls 330 1 0 0 0 0 0 0 0 0 0 0 0
+os0 81s OV posy draws 103 tris 255258 over 0 top 0 calls 103 1 0 0 0 0 0 0 0 0 0 0 0
+os0 81s PROBLEMS 1 warning sharper: strips could not be checked

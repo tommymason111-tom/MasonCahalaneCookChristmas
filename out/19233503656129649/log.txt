@@ -1,2 +1,5 @@
 on0 41s OV deck draws 152 tris 673318 over 0 top 0 calls 149 1 0 0 0 0 0 0 0 0 0 0 0
 on0 48s OV front draws 317 tris 892769 over 0 top 0 calls 306 1 0 0 0 0 0 0 0 0 0 0 0
+on0 50s OV frontnear draws 330 tris 893673 over 0 top 0 calls 319 1 0 0 0 0 0 0 0 0 0 0 0
+on0 52s OV drive draws 183 tris 506121 over 0 top 0 calls 177 1 0 0 0 0 0 0 0 0 0 0 0
+on0 53s OV hedgenear draws 113 tris 297300 over 0 top 0 calls 113 1 0 0 0 0 0 0 0 0 0 0 0
