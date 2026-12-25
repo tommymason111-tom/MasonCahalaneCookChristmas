@@ -12,9 +12,6 @@
 //                     (more than one job at a time? They share the one slice of each picture between them, whoever's waited longest first. So the graphics chip's
 //                     shaders, a few a picture, the family and the little details all get on side by side: ages went on waiting for one before the next was begun. Whoever's
 //                     feeding the chip goes first, as that's soon done and it's got on with meanwhile; if that's taken all there was, the others go first next time)
-//                     (IN A HEADSET, ONE JOB A PICTURE: whilePlaying's third, { on(), ok() }. Getting things ready for later is never worth a late picture now. So while on() says so, whoever's turn it is has the picture to
-//                     itself, two thousandths of a second at most; one that couldn't stop in time is made up for, with nothing at all for as many pictures as it took too long by; and there's nothing in a picture that's late, or while you're turning your
-//                     head fast (main.js waits for those in fn). newPicture(): there's been another. myTurn('floor'): the same, for a job that isn't waiting in here: may it have this picture? Turn about with whoever's waiting. fine(): is this one all right for something he's asked for? That may have more, just not in a late one)
 //   await another()   the next picture whatever's left of this one's slice (or, with nothing to keep moving, straight on)
 //   await feed()      the same, for whoever's sending pictures and shapes: it only waits for the last shader to be done if it's just begun one
 //   await picture()   playing: the next picture, however little of this one's been used (for what the graphics chip's handed). Any other time it's step()
@@ -26,22 +23,18 @@
 //   nextHouse()       you're leaving: everything still waiting in later() is forgotten
 //   onLeave(fn)       something kept in a file's own store that belongs to one house: fn puts it back as it started
 import { full, fullOf, given, chipFree } from './chipload.js';
-let next = null, slice = 12, t0 = 0, play = null, bit = 3, lone = null, shown = 0, usedIn = -1, usedBy = '', owed = 0;
-export const whilePlaying = (fn, ms = 3, one = null) => { play = fn; bit = ms; lone = one; };
-const single = () => !next && !!lone && !!play && !!play() && lone.on(), LONE = 2;
-export const fine = () => !single() || lone.ok();
-export const newPicture = () => { shown++; if (owed > 0) owed--; };
-export const myTurn = (k) => { if (!single()) return true; if (usedIn === shown || owed > 0 || !lone.ok() || (usedBy === k && Q.length + C.length)) return false; usedIn = shown; usedBy = k; return true; };
+let next = null, slice = 12, t0 = 0, play = null, bit = 3;
+export const whilePlaying = (fn, ms = 3) => { play = fn; bit = ms; };
 // (playing: they take turns, whoever's waited longest first, and share the one bit of each picture between them. They used to be let go together, and then each had a bit of its own)
 const Q = [], C = []; let going = false, passed = false, ch = null; const now = () => performance.now(), rest = () => new Promise(r => { if (!ch) ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });      // (rest: till the one that's been let go has got to its next step())
-const most = () => { if (next) return typeof slice === 'function' ? slice() : slice; const m = typeof bit === 'function' ? bit() : bit; return single() ? Math.min(LONE, m) : m; };
-const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); while (w && single() && (owed > 0 || usedIn === shown)) await w(); const one = !!w && single(); if (one) { usedIn = shown; usedBy = ''; } t0 = seg = now(); const all = Q.splice(0), chip = [...(!w || chipFree() ? C.splice(0) : []), ...all.filter(r => r.chip)], sums = all.filter(r => !r.chip), L = passed ? [...sums, ...chip] : [...chip, ...sums]; passed = false; if (one) L.sort((a, b) => a.no - b.no);
-  const over = []; while (L.length) { const r = L.shift(); if (r.chip === 'mb' && w && fullOf() === 'mb') { over.push(r); continue; } const a = now(); r(); await rest(); if (now() - t0 >= most() || (one && now() - a > 0.2)) break; } spent += now() - t0; if (one) owed = Math.min(6, Math.floor((now() - t0) / LONE) + 1); L.unshift(...over);
+const most = () => (next ? (typeof slice === 'function' ? slice() : slice) : typeof bit === 'function' ? bit() : bit);
+const turns = async () => { going = true; try { while (Q.length || C.length) { const w = next || (play && play()); if (w) await w(); t0 = seg = now(); const all = Q.splice(0), chip = [...(!w || chipFree() ? C.splice(0) : []), ...all.filter(r => r.chip)], sums = all.filter(r => !r.chip), L = passed ? [...sums, ...chip] : [...chip, ...sums]; passed = false;
+  const over = []; while (L.length) { const r = L.shift(); if (r.chip === 'mb' && w && fullOf() === 'mb') { over.push(r); continue; } r(); await rest(); if (now() - t0 >= most()) break; } spent += now() - t0; L.unshift(...over);
   if (L.length) { C.unshift(...L.filter(r => r.chip === 'sh')); Q.unshift(...L.filter(r => r.chip !== 'sh')); passed = L.some(r => !r.chip); } } } finally { going = false; } };
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
 let off = false; export function callOff(on) { off = on; }
 const CALLED_OFF = () => { if (off) throw new Error('called off'); };
-const turn = async (chip = false) => { await new Promise(r => { r.chip = chip; r.no = count++; (chip === 'sh' ? C : Q).push(r); if (!going) turns(); }); had = given(); CALLED_OFF(); }; let had = 0, count = 0;
+const turn = async (chip = false) => { await new Promise(r => { r.chip = chip; (chip === 'sh' ? C : Q).push(r); if (!going) turns(); }); had = given(); CALLED_OFF(); }; let had = 0;
 export const picture = () => (!next && play && play() ? turn() : step());
 export const another = () => (next || (play && play()) ? turn('sh') : step());
 export const feed = () => (next || (play && play()) ? turn(fullOf() || 'mb') : step());
