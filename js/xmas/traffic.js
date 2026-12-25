@@ -191,6 +191,7 @@ export class Traffic {
     for (let i = this.lost.length - 1; i >= 0; i--) { const q = this.lost[i]; if (!q.e.taken) { this.homeAgain(q.e, q.keep); this.lost.splice(i, 1); } }
     for (let i = this.cars.length - 1; i >= 0; i--) { const c = this.cars[i], d = Math.hypot(c.x - h.x, c.z - h.z), un = this.unseen(c.x, c.z); if (c.mode === 'home') { c.homeT -= 0.35; if (un && this.unseen(c.keep.x, c.keep.z)) this.away(c); else if (c.homeT < 0 && c.way) { c.begin('out'); this.count.outs++; } continue; }
       if (d > 235 || un && c.still > 40 || un && d > 150 && this.unseen(c.keep.x, c.keep.z, 60)) { this.away(c); continue; } if (c.mode === 'road' && !c.goal && c.roadT > c.roadFor && c.way && c.q.length > 1 && c.v > 1) { const last = c.q[c.q.length - 1]; if (last.d !== c.way.d) { const R = this.W.route(last.d, c.way.d); if (R && R.length < 9) { c.list = R; c.goal = c.way; this.count.homes++; } else c.roadT = c.roadFor - 25; } } }
+    if (!this.suns.length) for (const c of this.cars) { const T = c.sunT; if (T && T.far && Math.hypot(T.x - h.x, T.z - h.z) < 85) { T.far = false; this.suns.push(T); break; } }
     if (this.cars.length < this.most && !this.trying && (this.nextT -= 0.35) <= 0) { this.nextT = 0.2; this.add(h); } }
   // another one: somebody's car from round about. Either it's just off out, or (nobody looking) it's been out a while
   add(h) {
@@ -210,7 +211,7 @@ export class Traffic {
   // the secret bit: somebody's helped themselves to it
   stolen(c) { this.say(c, 'taken', 1); this.lost.push({ e: c.lot, keep: c.keep }); this.away(c, true); }
   // the long shadow it throws at home is in the park's own picture of them: lifted off while it's out, and put back (crash.js: sunny)
-  sun(c, off) { const X = this.D.crash, k = c.keep; if (off) { const T = { e: c.lot, x: k.x, z: k.z, s: k.s, c: k.c, y: k.y }; T.job = X.sunny(T); c.sunT = T; this.suns.push(T); } else if (c.sunT) { c.sunT.back = true; if (!this.suns.includes(c.sunT)) this.suns.push(c.sunT); } }
+  sun(c, off) { const X = this.D.crash, k = c.keep; if (off) { const T = { e: c.lot, x: k.x, z: k.z, s: k.s, c: k.c, y: k.y }; T.job = X.sunny(T); T.far = true; c.sunT = T; } else if (c.sunT) { const T = c.sunT; T.back = true; if (!T.far && !this.suns.includes(T)) this.suns.push(T); c.sunT = null; } }      // (far: it's not done till you're somewhere it could be seen from. See plan)
   shadows() { const T = this.suns[0]; if (T.job) { if (T.job.next().done) T.job = null; if (T.job || T.back) return; this.suns.shift(); return; } this.suns.shift(); if (T.back && T.was && T.was.length) this.unsun(T); }
   unsun(T) { const t = shade.uniforms.osField.value, I = t && t.image; if (!I || !I.data) return; for (let i = 0; i < T.was.length; i += 3) I.data[T.was[i]] = T.was[i + 1]; this.D.crash.shaded(T, I, t); T.was = null; }
 
