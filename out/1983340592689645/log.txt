@@ -5,3 +5,13 @@ n4ain 46s
 folk ["olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5","norman stood 4.1,1,11.8"]
 bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
 SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+n4ain 59s 
+people ["olive","marge","clive","cyril","queenie"]
+foods ["mincepie","beer","mincepie","beer"]
+loose ["a cushion","a cushion","the carriage clock","a little snowman"]
+chairs 6 bits 9
+trials 24 {"people":[120,0],"tables":[72,0],"bottles":[44,1],"food":[96,1],"loose":[96,0]}
+   food ended out 8.20,0.06,13.67 from 11.7,1.9,5.2 dt 1/15
+   bottles in to out by 13.58,1.43,3.87 | from 11.5,1.7,-0.7 v 17.1 dt 1/15 pic 5
+n4ain 59s errors 0
+n4ain 59s PROBLEMS 1 warning sharper: strips could not be checked
