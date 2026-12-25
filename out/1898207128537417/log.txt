@@ -1,0 +1,10 @@
+trNsold 29s old ["6.7,2.26,-2.6>8.3,1.85,-4.15",158,569692,{"park: trees":1024,"basic":11,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"park: trees, far":35404}]
+trNsold 29s old ["7.35,2.26,-3.2>8.35,1.95,-4.2",155,530702,{"park: trees":1024,"basic":10,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"park: trees, far":35404}]
+trNsold 29s old ["4.6,2.26,-1.0>8.0,1.7,-4.0",182,607960,{"park: trees":1024,"basic":14,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"park: trees, far":35404}]
+trNsold 29s old ["7.1,1.35,-3.0>8.3,1.2,-4.2",160,562274,{"park: trees":1024,"basic":11,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"park: trees, far":35404}]
+trNsold 29s old ["2.5,2.26,1.0>0.5,2.0,0.5",246,764906,{"park: trees":1024,"basic":13,"park: street names":236,"park: street lamps":3808,"park: op-baytree":1021,"park: trees, far":35404}]
+trNsold 29s PROBLEMS 2 warning the tree TypeError: Failed to fetch
+    at now (http://localhost:46817/js/line.js?v=f1a168768e:36:58)
+    at http://localhost:46817/js/line.js?v=f1a168768e:37:46
+    at async get (http://localhost:46817/js/firs.js:23:83)
+   warning sharper: strips could not be checked
