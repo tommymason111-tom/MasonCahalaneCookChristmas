@@ -1,0 +1,14 @@
+Lagain 7s SAYS sharper: strips could not be checked
+Lagain 9s 0 {"MB":48.8,"buf":246.7,"els":4415,"jsl":101,"geo":439,"tex":263,"bodies":108,"joints":0,"items":30,"nodes":2826,"ls":41,"iv":3,"prog":123}
+Lagain 12s 1 {"MB":51.9,"buf":237.6,"els":4424,"jsl":100,"geo":439,"tex":267,"bodies":108,"joints":0,"items":30,"nodes":2837,"ls":41,"iv":3,"prog":134}
+Lagain 14s 2 {"MB":54.4,"buf":253.4,"els":4434,"jsl":98,"geo":439,"tex":278,"bodies":108,"joints":0,"items":30,"nodes":2915,"ls":41,"iv":3,"prog":148}
+Lagain 16s 3 {"MB":54.6,"buf":242.3,"els":4437,"jsl":99,"geo":439,"tex":282,"bodies":108,"joints":0,"items":29,"nodes":2915,"ls":41,"iv":3,"prog":149}
+Lagain 18s 4 {"MB":55.3,"buf":263,"els":4437,"jsl":96,"geo":439,"tex":283,"bodies":108,"joints":0,"items":30,"nodes":2917,"ls":41,"iv":3,"prog":149}
+Lagain 20s 5 {"MB":55.6,"buf":252.7,"els":4437,"jsl":99,"geo":439,"tex":284,"bodies":108,"joints":0,"items":29,"nodes":2918,"ls":41,"iv":3,"prog":149}
+Lagain 22s 6 {"MB":56,"buf":270.5,"els":4437,"jsl":99,"geo":439,"tex":283,"bodies":108,"joints":0,"items":29,"nodes":2918,"ls":41,"iv":3,"prog":149}
+Lagain 24s 7 {"MB":55.9,"buf":240.3,"els":4437,"jsl":92,"geo":439,"tex":285,"bodies":108,"joints":0,"items":29,"nodes":2918,"ls":41,"iv":3,"prog":149}
+Lagain 26s 8 {"MB":56.6,"buf":226.7,"els":4437,"jsl":99,"geo":439,"tex":286,"bodies":108,"joints":0,"items":31,"nodes":2923,"ls":41,"iv":3,"prog":149}
+Lagain 26s again: heap 51.9 > 56.6 MB, buffers 237.6 > 226.7, geo 439 > 439, tex 267 > 286, bodies 108 > 108, listeners 100 > 99, elements 4424 > 4437, over 7
+Lagain 26s scene: Group 60>62, Sprite (hid) 56>57, loose-batch 3>4, Mesh (hid) 59>60, Sprite 4>3, Group (hid) 51>60, hung up 0>1, extra wrapping paper 0>1, broken (hid) 0>1, Mop (hid) 0>1, Bucket of suds (hid) 0>1, shiny floor (hid) 0>1, Charli's suitcase 0>1, extra Phone 0>1
+Lagain 26s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 2.7 a time
