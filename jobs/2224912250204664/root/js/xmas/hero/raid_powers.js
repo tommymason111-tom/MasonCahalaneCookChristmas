@@ -14,7 +14,7 @@ export class Powers {
   async load() {
     // (which way there's one you can't see: a small arrow, low down in front of you, never in the way of what you're looking at)
     const s = new THREE.Shape(); s.moveTo(0, 0.14); s.lineTo(0.1, -0.06); s.lineTo(0.035, -0.035); s.lineTo(0.035, -0.12); s.lineTo(-0.035, -0.12); s.lineTo(-0.035, -0.035); s.lineTo(-0.1, -0.06); const g = new THREE.ShapeGeometry(s); g.rotateX(-Math.PI / 2); g.rotateY(Math.PI);
-    const m = this.arrow = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); m.name = 'robots: this way'; m.renderOrder = 13; m.userData.live = true; m.raycast = () => {}; const all = new THREE.Group(); all.add(m); await this.H.ready(all); m.visible = false; this.H.g.scene.add(m); }
+    const m = this.arrow = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false, fog: false })); m.name = 'robots: this way'; m.renderOrder = 13; m.userData.live = true; m.raycast = () => {}; const all = new THREE.Group(); all.add(m); await this.H.ready(all); m.visible = false; this.H.g.scene.add(m); }
   // (something still going on, with none of them left: an arm in his hand, or one in the air)
   get going() { return !!(this.club || this.flung.length || this.lines.length); }
   mind(f) { return f.mind || this.R.L.find(M => M.f === f); }
