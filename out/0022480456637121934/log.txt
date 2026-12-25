@@ -1,1 +1,12 @@
 tewkes 18s SAYS sharper: strips could not be checked
+tewkes 36s old in 141 shaders, quality medium, headset true, version 2.121.0
+tewkes 36s old opened after 35.5 s
+tewkes 56s old FIRST 20 s, turning pictures 533 usual 18.4 one in 20 29.4 one in 100 34.7 worst 61 44 36 over 13.9 88.0% over 25 81 | gaps one in 100 79.9 worst 98
+tewkes 76s old GARDEN 20 s, turning pictures 647 usual 13.8 one in 20 25.6 one in 100 36.2 worst 58 46 42 over 13.9 49.0% over 25 37 | gaps one in 100 74.6 worst 95
+tewkes 116s old SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 0 pictures 1333 usual 14.3 one in 20 23.3 one in 100 28.7 worst 46 41 33 over 13.9 54.7% over 25 40 | gaps one in 100 66.8 worst 99
+tewkes 150s new in 156 shaders, quality medium, headset true, version 2.125.0
+tewkes 150s new opened after 33.7 s
+tewkes 170s new FIRST 20 s, turning pictures 413 usual 24.6 one in 20 46.6 one in 100 66.8 worst 81 77 75 over 13.9 97.1% over 25 198 | gaps one in 100 124.4 worst 190
+tewkes 190s new GARDEN 20 s, turning pictures 479 usual 19.0 one in 20 36.7 one in 100 46.4 worst 75 54 54 over 13.9 86.4% over 25 107 | gaps one in 100 111.1 worst 144
+tewkes 230s new SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 0 pictures 1014 usual 17.7 one in 20 38.3 one in 100 56.6 worst 89 83 70 over 13.9 74.4% over 25 195 | gaps one in 100 132.2 worst 199
+tewkes 231s PROBLEMS 1 warning sharper: strips could not be checked
