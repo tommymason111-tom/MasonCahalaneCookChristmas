@@ -1,5 +1,5 @@
 {
- "what": "the headset, scanner, suitcase and its beach, tricks' things, costume trunk and the wood's floor",
+ "what": "the headset, scanner, suitcase and its beach, tricks' things and the wood's floor",
  "make": "node tools/gadgets/make.mjs LIBS",
  "files": [
   "assets/made/*.bin",
@@ -14,8 +14,6 @@
   "js/xmas/dream/leap_shape.js",
   "js/xmas/antics_props.js",
   "js/xmas/favprops.js",
-  "js/xmas/hero/wardrobe.js",
-  "js/xmas/hero/badges.js",
   "js/xmas/extras/wood_look.js"
  ],
  "made": {
@@ -23,27 +21,23 @@
   "assets/made/scanner.bin": "87338dd73f",
   "assets/made/suitcase.bin": "9572a9d651",
   "assets/made/tricks.bin": "9ed28b34b9",
-  "assets/made/trunk.bin": "6185a3bf70",
   "assets/made/wood.bin": "fad2cfc556",
   "assets/made/headset.tex": "1db9e5e53a",
   "assets/made/scanner.tex": "dc726c215a",
   "assets/made/suitcase.tex": "b8c1843366",
-  "assets/made/tricks.tex": "b180ebb36f",
-  "assets/made/trunk.tex": "e27680f44f"
+  "assets/made/tricks.tex": "b180ebb36f"
  },
  "was": {
-  "tools/gadgets/make.mjs": "f91f66a737",
-  "tools/gadgets/page.js": "ae4910a125",
+  "tools/gadgets/make.mjs": "5a0c9bed5d",
+  "tools/gadgets/page.js": "4633109a09",
   "tools/gadgets/tex.py": "ccc585e337",
   "js/xmas/extras/headset_shapes.js": "ed422545f8",
   "js/xmas/extras/scanner_shapes.js": "f38facac52",
   "js/xmas/extras/scanner_prices.js": "2712e801eb",
-  "js/xmas/extras/beach_shapes.js": "d10e80e4d5",
+  "js/xmas/extras/beach_shapes.js": "13f6d2b4ae",
   "js/xmas/dream/leap_shape.js": "91cc2e3fa5",
   "js/xmas/antics_props.js": "e3ec31c586",
   "js/xmas/favprops.js": "434a31aa7d",
-  "js/xmas/hero/wardrobe.js": "786679c5ff",
-  "js/xmas/hero/badges.js": "ea74f191f0",
-  "js/xmas/extras/wood_look.js": "69b9258689"
+  "js/xmas/extras/wood_look.js": "b3e0830511"
  }
 }

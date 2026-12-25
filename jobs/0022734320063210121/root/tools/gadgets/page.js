@@ -8,13 +8,11 @@ const shape = (g) => { if (!g.boundingBox) g.computeBoundingBox(); if (!g.boundi
 const picture = (t, o = {}) => { const c = t.isTexture ? t.image : t, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; return { w: c.width, h: c.height, rgba: b64(new Uint8Array(d.buffer)), aniso: t.isTexture ? t.anisotropy : 4, again: !!t.isTexture && t.wrapS === THREE.RepeatWrapping, srgb: t.isTexture ? t.colorSpace === THREE.SRGBColorSpace : true, mips: !t.isTexture || t.generateMipmaps, ...o }; };
 const own = { own: true };      // (its words are in the device's own letters: a headset's, make.mjs brings them)
 export async function all() {
-  const [H, G, P, B, A, T, W] = await Promise.all(['extras/headset_shapes.js', 'extras/scanner_shapes.js', 'extras/scanner_prices.js', 'extras/beach_shapes.js', 'antics_props.js', 'hero/wardrobe.js', 'extras/wood_look.js'].map(f => import(X + f))), out = {};
+  const [H, G, P, B, A, W] = await Promise.all(['extras/headset_shapes.js', 'extras/scanner_shapes.js', 'extras/scanner_prices.js', 'extras/beach_shapes.js', 'antics_props.js', 'extras/wood_look.js'].map(f => import(X + f))), out = {};
   { const [r, l] = await H.controllers(); out.headset = { from: ['js/xmas/extras/headset_shapes.js'], shapes: { visor: shape(await H.visor()), right: shape(r), left: shape(l) }, pictures: { sheet: picture(H.sheet()) } }; }
   { const g = await G.gun(); out.scanner = { from: ['js/xmas/extras/scanner_shapes.js', 'js/xmas/extras/scanner_prices.js'], shapes: { gun: shape(g) }, pictures: { sheet: picture(await P.drawSheet(async () => {}), own) }, told: { screen: g.userData.screen } }; }
   { const K = B.MAKE, C = await B.caseShapes(), c = await K.castle(), O = out.suitcase = { from: ['js/xmas/extras/beach_shapes.js', 'js/xmas/dream/leap_shape.js'], shapes: { castle: shape(c.g) }, pictures: { words: picture((await B.pictures()).words) }, told: { castle: c.at } };
     for (const k in C) O.shapes[k] = shape(C[k]); for (const k in K) if (k !== 'castle') { const m = await K[k](); if (m.isTexture) O.pictures[k] = picture(m); else O.shapes[k] = shape(m); } }
   { await A.ahead(async () => {}); const O = out.tricks = { from: ['js/xmas/antics_props.js', 'js/xmas/favprops.js'], shapes: {}, pictures: { sheet: picture(A.painted(), own) } }; for (const id of A.IDS) O.shapes[id] = shape(A.fresh(id).geometry); }
-  { const O = out.trunk = { from: ['js/xmas/hero/wardrobe.js', 'js/xmas/hero/badges.js'], shapes: {}, pictures: { sheet: picture(await T.paint(), { block: 5 }) } };      // (a big weave of cloth: it'd be a megabyte to fetch at 4)
-    for (const k in T.MAKE) O.shapes[k] = shape(T.MAKE[k]()); }
   { const w = new W.Wood(false); w.geo = () => new THREE.BufferGeometry(); w.M = { fir0: {}, fir1: {}, fir2: {}, far1: {} }; await w.trees(); out.wood = { from: ['js/xmas/extras/wood_look.js'], shapes: { floor: shape(await w.snowy()) }, pictures: {} }; }
   return out; }
