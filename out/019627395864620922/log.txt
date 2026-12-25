@@ -31,3 +31,16 @@ Pf1r1b 75s    choosing: 161 pictures, gap middle 19 1in20 44 worst 109, over 50:
 Pf1r1b 75s    lights: 314 pictures, gap middle 27 1in20 69 worst 144, over 50: 51 over 100: 2; own middle 1.2
 Pf1r1b 75s    house: 83 pictures, gap middle 31 1in20 68 worst 95, over 50: 12 over 100: 0; own middle 14.4
 Pf1r1b 75s    own in the house, each half second: 22.6 13.9 14.3 14.4 14.9 12.4
+Pf1r1b 94s OLD karen:sandybay:hangry: button at 3 s, title 0 ms, last card at 3401; IN 9715 ms after the last card, 8 there
+Pf1r1b 94s    TITLE: 1 ms, fair 1 (ran 0, stood in line 0; graphics ran 0, in line 0)
+Pf1r1b 94s    CARDS: 3384 ms, fair 3191 (ran 1961, stood in line 193; graphics ran 2570, in line 508)
+Pf1r1b 94s    AFTER THE LAST: 9706 ms, fair 9601 (ran 5929, stood in line 105; graphics ran 7091, in line 511)
+Pf1r1b 94s    FIRST SECONDS: 3071 ms, fair 2980 (ran 1569, stood in line 91; graphics ran 1797, in line 266)
+Pf1r1b 94s    153 shaders; early 
+Pf1r1b 94s    marks: menu-done -2599, models-in -2595, hall -2450, hall-made -2260, level -899, hall-hands -759, hall-up -56, vr-click 5, vr-session 7, hall-all 28, level 2278, go 3074, atlas 4765, spawns 4903, photos 4967, light 5873, warmup 5873, warm-tex 6610, warm-refl 7869, warm-geo 7869, warm-frame 8507, family 8522, in-joan 8523, ready 8535, in-lisa 8726, in-tommy 9168, in-charli 9538, in-paul 9659, in-michael 10118, in-sophie 10218, in-jimmy 10620, photos-late 10918, details 10919, all-in 10925, ready 10926, left-done 11747, walls 11809, sent 11970, rehearsed 13027, vr-frame 13031
+Pf1r1b 94s    choosing: 172 pictures, gap middle 17 1in20 37 worst 112, over 50: 4 over 100: 1; own middle 1.4
+Pf1r1b 94s    lights: 421 pictures, gap middle 18 1in20 50 worst 106, over 50: 20 over 100: 1; own middle 1.0
+Pf1r1b 94s    house: 90 pictures, gap middle 30 1in20 58 worst 105, over 50: 6 over 100: 1; own middle 12.8
+Pf1r1b 94s    own in the house, each half second: 16.6 15.5 12.3 12.8 12.4 11.2
+Pf1r1b 94s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
