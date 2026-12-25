@@ -1,0 +1,30 @@
+foA1 29s in {"ok":true,"ms":1090,"bad":[],"hero":true,"verts":960,"prog":2}
+foA1 38s line {"calls":1,"tris":480,"slots":"40+0","left":3}
+foA1 38s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 38s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 38s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 39s walk {"calls":1,"tris":180,"slots":"15+0","left":1}
+foA1 39s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 40s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 41s swing {"calls":1,"tris":360,"slots":"30+0","left":2}
+foA1 41s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 43s burn {"alive":true,"has":{"head":true,"armL":true,"armR":true,"legL":true,"legR":true},"calls":1,"tris":180,"slots":"15+0","left":1}
+foA1 43s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 43s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 44s arm {"c":true,"has":{"head":true,"armL":false,"armR":true,"legL":true,"legR":true},"calls":2,"tris":192,"slots":"14+2","left":1}
+foA1 44s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 44s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 45s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 46s half {"c":true,"calls":2,"tris":192,"slots":"14+2","left":0}
+foA1 46s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 48s down {"at":["0.04,0.51,0.06 still","0.54,0.15,-0.53 still"],"calls":2,"tris":192,"slots":"14+2","left":0}
+foA1 48s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 48s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 50s middle {"c":true,"calls":2,"tris":216,"slots":"12+6","left":0}
+foA1 50s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 50s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 50s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 51s five {"calls":1,"tris":840,"slots":"70+0","left":5}
+foA1 51s SAYS [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
+foA1 51s errors [0,157]
+foA1 51s PROBLEMS 18 warning [.WebGL-0x253c0038c200] GL_INVALID_OPERATION: glBlitFramebuffer: Attempt to blit from a multisampled framebuffer and the bounds or format of the color buffer don't match with the draw framebuffer.
