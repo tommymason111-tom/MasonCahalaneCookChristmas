@@ -1,0 +1,26 @@
+L_po 15s SAYS sharper: strips could not be checked
+L_po 40s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+L_po 45s road {"on":["hettie walk 1.0 4.0m","ivy idle 1.0 20.5m","geoff walk 1.0 42.6m","dot walk 1.0 35.7m","barry walk 1.0 64.2m"],"club":"away"}
+L_po 53s road BEFORE: nothing going on pictures handed over: 1024x128 2048k x8
+L_po 53s road BEFORE: nothing going on (163 pictures, processor slowed 1x)
+   picture: middle 14.9 95th 20.5 99th 23.8 most 25.6 | over 8 163 over 11 157 over 16 48 over 33 0 | 8 more than usual 3
+   draws 287 most 287, triangles 1279k most 1279k, shapes 622>622, pictures 396>397, programs 189>189, bits of food 37>37 (most 37, moving at once 0), bodies 240>240 contacts most 0, to the chip: pictures 11.3 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+L_po 53s road BEFORE: nothing going on PROCESSOR TIME (160 pictures; thread clock true)
+   picture: middle 15.3 95th 19.4 99th 20.9 most 22.6 | over 8 160 over 11 160 over 16 67 over 33 0 | 8 more than usual 0
+   and side work: middle 15.5 95th 19.7 99th 22.8 most 22.9 | over 8 160 over 11 160 over 16 69 over 33 0 | 8 more than usual 1
+   every piece of work: middle 13.4 95th 19 99th 20.7 most 22.6 | over 8 161 over 11 161 over 16 67 over 33 0 | 8 more than usual 0
+   garbage: 2 stops over 1 ms, most 3.4, 0 a picture
+   longest: 22.6  | 20.9  | 20.7  | 20.4  | 20  | 19.6  | 19.5  | 19.4  | 19.3  | 19.3 
+L_po 63s road first go ["pistol: down at once 0","ak: down at once 0"]
+L_po 63s ROAD FIRST GO pictures handed over: 1024x128 2048k x12, texSubImage2D 1024k x1, texSubImage2D 401k x1
+L_po 63s ROAD FIRST GO (200 pictures, processor slowed 1x)
+   picture: middle 17.6 95th 28.6 99th 36.1 most 42.3 | over 8 200 over 11 198 over 16 129 over 33 6 | 8 more than usual 16
+   draws 301 most 305, triangles 1288k most 1295k, shapes 622>633, pictures 397>398, programs 189>189, bits of food 37>37 (most 37, moving at once 0), bodies 240>240 contacts most 0, to the chip: pictures 30.2 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 2.9 ms
+L_po 63s ROAD FIRST GO PROCESSOR TIME (201 pictures; thread clock true)
+   picture: middle 17.5 95th 23.5 99th 26.2 most 33.1 | over 8 199 over 11 199 over 16 137 over 33 1 | 8 more than usual 3
+   and side work: middle 17.6 95th 24.5 99th 26.3 most 33.2 | over 8 200 over 11 200 over 16 143 over 33 1 | 8 more than usual 4
+   every piece of work: middle 0.3 95th 21.9 99th 25.1 most 33.1 | over 8 200 over 11 199 over 16 137 over 33 1 | 8 more than usual 3
+   garbage: 3 stops over 1 ms, most 2.6, 0 a picture
+   longest: 33.1 take out pistol +2 | 27.4 pistol shot 1 at hettie 4.1m +0 | 26.2 ak shot 1 at hettie 4.1m +2629 | 25.4 pistol shot 2 at hettie 4.1m +2 | 25.1 take out pistol +467 | 24.9 pistol shot 2 at hettie 4.1m +754 | 24.7 ak shot 1 at hettie 4.1m +3669 | 24.6 ak shot 1 at hettie 4.1m +1372 | 24.5 ak shot 1 at hettie 4.1m +0 | 24.3 take out pistol +53
+L_po 63s road first go by shot: take out pistol: mid 17.6 most 34 | pistol shot 1: mid 19.2 most 36.1 | pistol shot 2: mid 18.2 most 42.3 | take out ak: mid 18.2 most 23 | ak shot 1: mid 17.1 most 32.8
+L_po 63s PROBLEMS 1 warning sharper: strips could not be checked
