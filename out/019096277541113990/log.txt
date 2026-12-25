@@ -1,0 +1,4 @@
+Told1 34s first load: most 1279 MB at 6.9s (page 580, gpu 517, net 70, browser 98); page alone most 595, gpu 517; at the end 1279 (page 580)
+Told1 34s first play: most 3671 MB at 32.7s (page 908, gpu 2366, net 78, browser 303); page alone most 984, gpu 2385; at the end 3670 (page 908)
+Told1 34s ready 6999 all in 8350
+Told1 34s 0s 60/19  1s 218/88  2s 350/88  3s 553/89  5s 595/143  6s 553/421  7s 580/517  8s 713/576  9s 686/660  10s 711/703  12s 801/951  13s 780/1048  14s 815/1162  15s 858/1223  16s 873/1336  17s 920/1651  19s 828/1917  20s 863/2078  21s 876/2385  22s 897/2367  23s 896/2366  25s 895/2366  26s 896/2366  27s 898/2366  28s 898/2366  30s 901/2366  31s 902/2366  32s 908/2366  33s 908/2366
