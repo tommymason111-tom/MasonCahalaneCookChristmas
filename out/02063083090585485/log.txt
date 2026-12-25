@@ -1,0 +1,2 @@
+B2_smk_sb 61s FAILED page.waitForFunction: Target crashed 
+B2_smk_sb 61s PROBLEMS 1 CRASH
