@@ -1,2 +1,33 @@
-kngo 47s FAILED page.waitForFunction: Target crashed 
-kngo 47s PROBLEMS 1 CRASH
+kngo 98s SAYS round the park TypeError: THINGS[kind] is not a function
+    at piecesOf (http://localhost:46021/js/xmas/crowd_things.js:21:25)
+    at Crowd.thing (http://localhost:46021/js/xmas/crowd.js:147:24)
+    at Crowd.ready (http://localhost:46021/js/xmas/crowd.js:135:207)
+    at async Round.open (http://localhost:46021/js/xmas/round/round.js:57:50)
+kngo 136s SAYS round the park TypeError: THINGS[kind] is not a function
+    at piecesOf (http://localhost:46021/js/xmas/crowd_things.js:21:25)
+    at Crowd.thing (http://localhost:46021/js/xmas/crowd.js:147:24)
+    at Crowd.ready (http://localhost:46021/js/xmas/crowd.js:135:207)
+    at async Round.open (http://localhost:46021/js/xmas/round/round.js:57:50)
+kngo 242s 0.0s no round
+3.7s off sorry0   walks 0
+4.2s coming sorry0   walks 0
+4.4s coming sorry0 fleet  walks 0
+10.2s coming sorry0 fleet made  walks 0
+12.9s coming sorry0 fleet made models 0/1 ready false walks 0
+24.0s coming sorry0 fleet made models 1/2 ready false walks 0
+37.7s coming sorry0 fleet made models 2/3 ready false walks 0
+45.0s coming sorry0 fleet made models 3/4 ready false walks 0
+56.5s off sorry1   walks 0
+68.8s coming sorry1 fleet  walks 0
+73.1s coming sorry1 fleet made  walks 0
+73.7s coming sorry1 fleet made models 0/1 ready false walks 0
+80.5s coming sorry1 fleet made models 1/1 ready false walks 0
+80.6s coming sorry1 fleet made models 1/2 ready false walks 0
+86.8s coming sorry1 fleet made models 2/3 ready false walks 0
+89.5s coming sorry1 fleet made models 3/4 ready false walks 0
+94.0s off sorry2   walks 0
+kngo 242s [false,null,null]
+kngo 242s PROBLEMS 2 warning round the park TypeError: THINGS[kind] is not a function
+    at piecesOf (http://localhost:46021/js/xmas/crowd_things.js:21:25)
+    at Crowd.thing (http://localhost:46021/js/xmas/crowd.js:147:24)
+    at Crowd.ready (http
