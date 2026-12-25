@@ -1,2 +1,4 @@
-_x2 25s FAILED page.waitForFunction: Target crashed 
-_x2 25s PROBLEMS 1 CRASH
+_x2 21s {"posts":46,"out":[]}
+_x2 21s {"back":0,"stomp":true,"ms":2,"flying":1,"said":["stomp"]}
+_x2 33s {"gotA":true,"gotB":true,"me":[6.4,1.79,3.52],"over":{"x":-0.23,"z":0,"up":2.06,"a":-0.02,"ry":0},"shook":["car.shake:captur"],"turned":{"x":-0.22,"z":0,"up":2.07,"a":0.01,"ry":0.35},"still":true,"gone":true,"mid":{"x":-2.92,"z":0,"up":2.18,"a":0,"ry":0.42},"end":{"x":-3.05,"z":-0.76,"up":0,"a":0,"ry":0.24},"said":["car.shake:captur","car.throw:captur"],"home":[0,0,0]}
+_x2 33s no errors
