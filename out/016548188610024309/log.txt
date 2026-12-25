@@ -1,0 +1,2 @@
+n_wrist 18s SAYS sharper: strips could not be checked
+n_wrist 33s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":15466}
