@@ -1,2 +1,0 @@
-JfS 70s {"ms":14.5,"ms2":7.4,"cast":"lisa 0.4,-0.1 | joan 6.8,0.4 | charli 5.8,-2.5 | karen 6.2,-0.2 | paul 6.4,-3.4 | michael 6.9,1.9 | sophie 5.9,0.6 | jimmy 1.4,-0.5","extras":null,"again":11.8}
-JfS 70s no errors
