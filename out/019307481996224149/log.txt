@@ -1,8 +1,0 @@
-oIh 17s {"cx":-3.1,"cz":-4.5,"came":0,"cast":8,"xr":false}
-oIh 18s SAYS sharper: strips could not be checked
-oIh 38s stood: 71 pictures; work middle 18.4 1in20 36.3 worst 68; gap middle 38 1in20 73 worst 134; over 20 ms of work: 31
-oIh 38s grab: 64 pictures; work middle 16.6 1in20 46.1 worst 66; gap middle 32 1in20 71 worst 89; over 20 ms of work: 18
-oIh 38s thrown: 305 pictures; work middle 16.5 1in20 30.4 worst 54; gap middle 32 1in20 56 worst 135; over 20 ms of work: 83
-oIh 38s after: 104 pictures; work middle 15.9 1in20 27.0 worst 51; gap middle 32 1in20 60 worst 99; over 20 ms of work: 24
-oIh 38s most down at once 3 of the family; others down at the end 0
-oIh 38s PROBLEMS 1 warning sharper: strips could not be checked
