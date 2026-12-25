@@ -210,7 +210,7 @@ export class Park {
   look(x, z, fx, fz, all) {
     const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const ST = this.stats; ST.looks++; ST.homes = ST.things = 0; const BL = []; for (const r of this.rows.values()) r.list.length = 0; for (const m of this.many.values()) m.list.length = 0; const plates = [];
     // (in view: within about 72 degrees of straight ahead, with its own size and the bit you can turn before the next look allowed for; looking well up or down, all round, but only what's fairly near behind you)
-    const C = 0.3, seen = (dx, dz, r) => { const d = Math.hypot(dx, dz); return all ? d < 70 || dx * fx + dz * fz > -0.25 * d : dx * fx + dz * fz > C * d - r * 1.1 - 1.5; }, D = this.dyed; if (D) for (const m of Object.values(D)) m.list.length = 0;
+    const C = 0.3, seen = (dx, dz, r) => { const d = Math.hypot(dx, dz); return all ? d < 70 || dx * fx + dz * fz > -0.25 * d : dx * fx + dz * fz > C * d - r * 1.1 - 1.5; }, D = this.dyed; const VW = seen.v = this.vw || (this.vw = new Float64Array(3)); VW[0] = fx; VW[1] = fz; VW[2] = all ? 1 : 0; if (D) for (const m of Object.values(D)) m.list.length = 0;
     const homes = (L, lim) => { for (const h of L) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > lim || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;
       if (d < 62 + 70 * NIGHT.lamps.value && LIT(h.id) && !h.d.colours) this.lights(h, d);
       h.row = this.row(h.d, h.lv); h.row.list.push(h); h.on = ST.looks; BL.push(h); if (h.lv === 0 && h.d.glass) this.row(h.d, 3).list.push(h); if (d < 22 && h.num !== '?' && plates.length < 24) plates.push(h); } };
