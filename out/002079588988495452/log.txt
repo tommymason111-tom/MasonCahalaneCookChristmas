@@ -1,0 +1,9 @@
+Vpic_iphonesbout 8s ready
+Vpic_iphonesbout 12s in
+Vpic_iphonesbout 25s deck_out 12903
+Vpic_iphonesbout 27s deck_rail 1679
+Vpic_iphonesbout 29s front 2186
+Vpic_iphonesbout 31s back 2054
+Vpic_iphonesbout 33s through 1602
+Vpic_iphonesbout 35s door_in 2112
+Vpic_iphonesbout 35s no errors
