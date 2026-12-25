@@ -2,7 +2,9 @@
 import gzip, json, glob, os, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = HERE + '/work'
 # how each house is measured up: the block of little boxes of light (cell: how big; box: what it covers), the light pictures (dot: metres to a dot; least: the smallest patch that has one, in square metres)
-PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12, dot=0.02, least=0.10, eave=2.46)}
+PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12, dot=0.02, least=0.10, eave=2.46, mix=dict(sky=3.0, sun=1.0, lamps=3.0, glow=3.0),
+    # (milk: roofs that let the daylight through without being clear. ways: where it comes in besides the windows the house has a list of: a corner, two edges, which way in)
+    milk=[(-8.6, -4.2, 2.2, 3.3, -14.4, -9.3)], ways=[((-8.51, 3.25, -14.26), (4.24, 0, 0), (0, 0, 4.83)), ((-8.45, 1.75, -14.1), (0, 0, 4.6), (0, 0.6, 0))])}
 CUT, BASIC, CLEAR, TWO, HOLE = 1, 2, 4, 8, 16
 def load(place):
     m = json.load(open(f'{WORK}/{place}.json')); raw = gzip.decompress(b''.join(open(f'{WORK}/{place}.{k}.bin', 'rb').read() for k in range(len(glob.glob(f'{WORK}/{place}.[0-9]*.bin')))))
@@ -11,6 +13,13 @@ def load(place):
 def rooms(m):
     """the rooms' rectangles in the world: (name, x0, z0, x1, z1)"""
     s = m['scale']; return [(r[0], *(v * s for v in r[1:])) for r in m['rects']]
+def milky(P, what, place):
+    o = np.zeros(len(P), bool)
+    for x0, x1, y0, y1, z0, z1 in PLACES[place].get('milk', []): o |= (P[:, :, 0].min(1) > x0) & (P[:, :, 0].max(1) < x1) & (P[:, :, 1].min(1) > y0) & (P[:, :, 1].max(1) < y1) & (P[:, :, 2].min(1) > z0) & (P[:, :, 2].max(1) < z1)
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); return o & ((what & CLEAR) > 0) & (np.linalg.norm(n, axis=1) > 0.2)
+def apart(P):
+    """two flat things in exactly the same place shut each other's light out: each goes back a hair's breadth of its own"""
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); l = np.linalg.norm(n, axis=1); n = n / np.maximum(l, 1e-12)[:, None]; big = (np.abs(n).max(1) > 0.9999) & (l > 0.01); k = (np.arange(len(P)) // 2) % 7; return P - (n * (k * 0.0002 * big)[:, None])[:, None]
 def solid(m, P, C, what, mesh):
     """what light can land on: not the see-through things, the lamps themselves, the sky"""
     bad = np.array([bool(x.get('shader')) for x in m['meshes']]); ok = (what & (BASIC | CLEAR | HOLE)) == 0; ok &= ~bad[mesh]; n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); ok &= np.linalg.norm(n, axis=1) > 1e-9; return ok
