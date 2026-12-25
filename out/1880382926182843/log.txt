@@ -1,0 +1,6 @@
+trVnew 22s new -3.4/-2.3/2.27 frames 48: 272.0 drawings 883800 triangles | stood 18.0d 277274 | fairy lights 2.0d 5052 | the tree 2.0d 11072 | windy stood 2.0d 111440 | under the tree 2.0d 2460
+trVnew 34s new -4.0/-1.75/2.23 frames 54: 248.0 drawings 826715 triangles | stood 14.0d 275322 | fairy lights 2.0d 5052 | the tree 2.0d 11072 | windy stood 2.0d 111440 | under the tree 2.0d 2460
+trVnew 38s new -2.2/-4.2/2.44 frames 54: 324.0 drawings 983910 triangles | stood 30.0d 357882 | fairy lights 2.0d 5052 | the tree 2.0d 10884 | windy stood 2.0d 111440 | under the tree 2.0d 2460
+trVnew 42s new -0.8/-6.2/2.47 frames 33: 310.0 drawings 948171 triangles | stood 20.0d 359074 | fairy lights 2.0d 5052 | the tree 2.0d 6932 | windy stood 2.0d 111440 | under the tree 2.0d 2460
+trVnew 45s programs {"p":161,"m":{"geometries":514,"textures":343}}
+trVnew 45s PROBLEMS 1 warning sharper: strips could not be checked
