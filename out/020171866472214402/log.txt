@@ -1,0 +1,5 @@
+Jh4S 56s arrived {"before":false,"s":4.7,"E":{"makeEar":{"n":1,"first":7.7,"most":7.7,"sum":7.699999995529652},"update":{"n":3,"first":7.9,"most":7.9,"sum":12.199999995529652},"sees":{"n":1,"first":1.6,"most":1.6,"sum":1.6000000014901161},"sort":{"n":1,"first":2.5,"most":2.5,"sum":2.5}}}
+Jh4S 60s ear up {"on":1.2,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"","mic":1,"asks":1,"line":1,"n":1,"log":"","see":"1 1.3 up fit sees","bub":0},"E":{"makeEar":[1,7.7,7.7,7.7],"update":[103,7.9,0.212,7.9],"sees":[3,1.6,0.633,1.6],"sort":[9,2.5,0.356,2.5],"connect":[1,0.6,0.6,0.6],"begin":[1,1.1,1.1,1.1]},"made":["things","things","things","things: glass","things: glass","","wood","wood firs","wood snow","wood sky","wood marks","wood halos","wood flowers"],"earIsOld":true,"name":"","sprites":[]}
+Jh4S 60s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
