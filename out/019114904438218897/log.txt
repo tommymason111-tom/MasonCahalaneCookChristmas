@@ -1,7 +1,0 @@
-OVk 6s tommy roam: ready-made, 327 ms, key fin|map tewkes|145.w6c0ihjc7kgd|a900865828.6b399e5c37.d07e221164
-OVk 12s karen hangry: ready-made, 368 ms, key fin|map tewkes|145.w6c0ihjc7kgd|a900865828.6b399e5c37.d07e221164
-OVk 17s joan roam: ready-made, 398 ms, key fin|map tewkes|145.w6c0ihjc7kgd|a900865828.6b399e5c37.d07e221164
-OVk 22s jimmy fling: ready-made, 341 ms, key fin|map tewkes fling|158.yrnxor10nf3gg|a900865828.6b399e5c37.d07e221164
-OVk 27s lisa fling: ready-made, 350 ms, key fin|map tewkes fling|158.yrnxor10nf3gg|a900865828.6b399e5c37.d07e221164
-OVk 27s the ready-made map is used every time
-OVk 27s PROBLEMS 1 warning sharper: strips could not be checked

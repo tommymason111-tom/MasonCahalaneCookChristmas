@@ -1,2 +1,10 @@
 s0iphone 8s ready
 s0iphone 12s in
+s0iphone 22s lounge_a 9616
+s0iphone 25s lounge_b 3200
+s0iphone 27s lounge_c 2132
+s0iphone 29s kitchen_a 1531
+s0iphone 31s kitchen_b 2264
+s0iphone 33s dining 1667
+s0iphone 35s hall 1869
+s0iphone 37s entry 1586
