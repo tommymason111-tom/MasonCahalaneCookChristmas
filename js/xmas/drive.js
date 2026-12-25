@@ -15,7 +15,7 @@ import * as things from '../things.js';
 import { fxBus } from '../audio.js';
 import { carBlocks } from '../levels/stand.js';
 import { topOf } from '../levels/carshape.js';
-import { SatNav } from './satnav.js';
+import { SatNav, unitAhead } from './satnav.js';
 import { Wheel } from './wheel.js';
 import { Turbo } from './turbo.js';
 import { Crash } from './crash.js'; import { CarFamily } from './car_family.js'; import { satAs } from './dashkit.js'; import { early } from '../early.js'; import { picture } from '../pace.js';
@@ -37,6 +37,9 @@ export function sign(text, w, h, px = 512) {
   L.forEach((t, i) => { let s = H / (L.length + 0.7) * (i ? 0.62 : 0.86); const f = () => { g.font = `900 ${s}px "Arial Black", Arial, sans-serif`; }; f(); while (g.measureText(t).width > px * 0.9 && s > 10) { s -= 2; f(); } if (i) g.fillStyle = '#ffe9a8'; g.fillText(t, px / 2, H * (i + 0.72) / (L.length + 0.44)); });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = 8; return m;
 }
+// (ahead of time, a bit at a time: every car's shapes, its sign and its stuck-on sat nav. rest(): somewhere to stop for the headset's hallway. All in one go it was a picture that didn't come)
+const signs = new Map(), signOf = (C) => sign([C.hop || 'DRIVE ' + C.own, 'press  A  or  X'], 0.62, 0.2);
+export async function carsAhead(cars, rest) { signs.clear(); for (const { id } of cars) { if (!things.has(id) || !CARS[id]) continue; for (const [n, how] of [['', null], ['-in', null], ['-steer', null], ['-wheel', { mid: true }]]) { things.parts(id + n, how); await rest(); } signs.set(id, signOf(CARS[id])); await rest(); unitAhead(id); await rest(); } }
 
 export class Car {
   constructor(id, at, scene, xr) {
@@ -48,7 +51,7 @@ export class Car {
     const sw = things.build(id + '-steer'); if (sw) { const p = new THREE.Group(); p.position.set(...C.steer); p.rotation.x = THREE.MathUtils.degToRad(C.tilt); this.rim = new THREE.Group(); this.rim.add(sw); p.add(this.rim); body.add(p); this.steerG = p; }
     // the four road wheels, one draw
     const W = things.parts(id + '-wheel', { mid: true }); if (W) { this.wheels = new THREE.InstancedMesh(W[0][0], W[0][1], 4); this.wheels.castShadow = true; this.wheels.frustumCulled = false; G.add(this.wheels); }
-    this.spin = 0; this.sign = sign([C.hop || 'DRIVE ' + C.own, 'press  A  or  X'], 0.62, 0.2); this.sign.visible = false; this.sign.position.set(-C.W / 2 - 0.12, 1.32, -0.1); this.sign.rotation.y = -Math.PI / 2; G.add(this.sign); this.xr = xr;
+    this.spin = 0; this.sign = signs.get(id) || signOf(C); signs.delete(id); this.sign.visible = false; this.sign.position.set(-C.W / 2 - 0.12, 1.32, -0.1); this.sign.rotation.y = -Math.PI / 2; G.add(this.sign); this.xr = xr;
     // (what's drawn on its dashboard: the speed)
     if (this.in) { const c = document.createElement('canvas'); c.width = 128; c.height = 64; this.dial = { g: c.getContext('2d'), t: new THREE.CanvasTexture(c), was: -1 }; this.dial.t.colorSpace = THREE.SRGBColorSpace; const o = at.dash || C.dash; if (o) { const m = new THREE.Mesh(new THREE.PlaneGeometry(o.w, o.w / 2), new THREE.MeshBasicMaterial({ map: this.dial.t, transparent: true, depthWrite: false, toneMapped: false, fog: false })); m.position.set(...o.at); m.rotation.set(o.tip || 0, Math.PI, 0, 'YXZ'); m.renderOrder = 4; body.add(m); this.dial.m = m; } }
     // (and the two hands on a clock-faced one: miles an hour (0 to 140) and how hard the engine's working (0 to 7), each from so many degrees one side of the top (hands.deg, 128) to the same the other)

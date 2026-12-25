@@ -44,7 +44,7 @@ import { Look, richMaterials } from '../look.js';      // (HIGH / ULTRA: soft sh
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
 import { SeeIn } from '../levels/seein.js';      // (the neighbours' parked cars: windows you can see through, when you're near)
-import { Driving } from './drive.js';      // (the family's cars, and driving them)
+import { Driving, carsAhead } from './drive.js';      // (the family's cars, and driving them)
 import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
 import { initDetails, asBuilt } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
@@ -622,8 +622,8 @@ player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if ((drivi
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
-// (the cars' shapes, unpacked one at a time first: each is a good few thousand corners)
-for (const c of room.cars || []) for (const [n, how] of [['', null], ['-in', null], ['-steer', null], ['-wheel', { mid: true }]]) { things.parts(c.id + n, how); await step(); }
+// (the cars' shapes and signs, one at a time first)
+await carsAhead(room.cars || [], step);
 await still(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 const seein = room.seein = room.park || room.parked ? new SeeIn({ scene, renderer, camera, room }) : null;
 // (a secret, at Sandy Bay: dream/dream.js)
