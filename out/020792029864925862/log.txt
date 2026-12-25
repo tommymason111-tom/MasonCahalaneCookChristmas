@@ -3,3 +3,8 @@ ny_gtq 43s daytime again          {"from":0.029,"to":0.037,"whole":{"mid":2.9,"p
 ny_gtq 47s a minute in            {"from":0.049,"to":0.058,"whole":{"mid":2.7,"p95":5.2,"p99":7.4,"worst":11},"clock":{"mid":0,"p95":0.1,"p99":0.2,"worst":0.7},"where":[],"rooms":["wait","wait",0]}
 ny_gtq 55s the night's file comes {"from":0.27,"to":0.286,"whole":{"mid":2.7,"p95":4.9,"p99":7.1,"worst":12},"clock":{"mid":0,"p95":0.2,"p99":0.4,"worst":2.2},"where":[[631,2.2,"ready"]],"rooms":["wait","ready",0.051]}
 ny_gtq 62s sunset                 {"from":0.325,"to":0.342,"whole":{"mid":2.7,"p95":4.4,"p99":7.3,"worst":30.3},"clock":{"mid":0,"p95":0.2,"p99":0.3,"worst":2.2},"where":[[461,2.2,"ready"]],"rooms":["ready","ready",0.311]}
+ny_gtq 69s the lamps coming on    {"from":0.36,"to":0.377,"whole":{"mid":2.7,"p95":4.2,"p99":5.4,"worst":21.3},"clock":{"mid":0,"p95":0.2,"p99":0.3,"worst":0.5},"where":[],"rooms":["ready","ready",0.705]}
+ny_gtq 75s dusk                   {"from":0.4,"to":0.412,"whole":{"mid":2.8,"p95":4,"p99":4.7,"worst":8.5},"clock":{"mid":0,"p95":0.1,"p99":0.2,"worst":0.4},"where":[],"rooms":["ready","ready",1]}
+ny_gtq 78s night                  {"from":0.5,"to":0.509,"whole":{"mid":2.6,"p95":3.8,"p99":4.5,"worst":6.1},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.2},"where":[],"rooms":["ready","ready",1]}
+ny_gtq 82s daytime after          {"from":0.03,"to":0.039,"whole":{"mid":2.9,"p95":4.3,"p99":5.2,"worst":7.6},"clock":{"mid":0,"p95":0.2,"p99":0.3,"worst":0.4},"where":[],"rooms":["ready","ready",0]}
+ny_gtq 82s PROBLEMS 1 warning sharper: strips could not be checked
