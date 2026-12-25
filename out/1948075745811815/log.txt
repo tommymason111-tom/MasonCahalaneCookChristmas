@@ -1,1 +1,17 @@
 fbR1 0s python there after 0 s, cores 4
+fbR1 13s 
+fbR1 13s back sc-radiator-s.npz 9319
+fbR1 13s back sc-radiator-s_c.png 50756
+fbR1 13s back sc-radiator-s_n.png 75391
+fbR1 13s back sc-radiator.npz 9359
+fbR1 13s back sc-radiator_c.png 77929
+fbR1 13s back sc-radiator_n.png 114194
+fbR1 13s back sc-tv.npz 17874
+fbR1 13s back sc-tv_c.png 48411
+fbR1 13s back sc-tv_n.png 62247
+fbR1 13s back v__sc-radiator.png 169841
+fbR1 13s back v_sc-radiator-s.png 62903
+fbR1 13s back v_sc-radiator.png 62242
+fbR1 13s back v_sc-tv.png 45389
+fbR1 13s done in 13 s
+fbR1 13s no errors
