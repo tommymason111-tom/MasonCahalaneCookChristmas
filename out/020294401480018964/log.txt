@@ -27,3 +27,6 @@ fvN_quest 854s console the door: open without waiting any longer for getting rea
 fvN_quest 883s console gave up on sandybay.hi.tex?v=8b181f54a4
 fvN_quest 891s console gave up on myrtle.hi.tex
 fvN_quest 891s 4 sandybay picture 25192 turned 30427 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":3321,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":387,"textures":315}}
+fvN_quest 1020s console the door: open without waiting any longer for getting ready
+fvN_quest 1036s console gave up on myrtle.lo.tex
+fvN_quest 1048s console gave up on myrtle.lo.tex
