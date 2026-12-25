@@ -14,3 +14,18 @@ whoa1 165s kerb who 1.4% cost 0.640 each 46.85 park MeshLambertMaterial  park-19
 whoa1 165s kerb who 1.1% cost -0.348 each -30.66 things MeshLambertMaterial map+normalMap thing | 20 stood -3.2..-0.0 -0.0..1.3 13.6..16.3
 whoa1 165s kerb who 1.0% cost 0.222 each 23.25  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
 whoa1 165s kerb who 0.6% cost 0.261 each 40.20  MeshLambertMaterial  finish | 2 door-batch -1.1..1.1 -0.0..2.2 -1.0..1.1
+whoa1 287s back who 100.0% cost 5.205 each 5.20 ALL | 
+whoa1 287s back who 35.4% cost -0.378 each -1.07  MeshBasicMaterial map sky picture | 1 the sky -1.0..1.0 -0.1..1.0 -1.0..1.0
+whoa1 287s back who 31.3% cost -0.165 each -0.53  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..13.4 -0.0..0.0 -13.1..-5.1
+whoa1 287s back who 8.6% cost 0.430 each 5.03  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.7..4.7 -5.1..4.1
+whoa1 287s back who 6.2% cost 0.035 each 0.57  MeshLambertMaterial map+normalMap surf-matte | 1  -14.0..11.8 0.0..0.0 -13.1..7.3
+whoa1 287s back who 3.8% cost -0.975 each -25.43  MeshLambertMaterial  finish | 4  -9.9..9.5 -0.0..4.3 -1.1..7.3
+whoa1 287s back who 3.0% cost 0.606 each 20.49  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..9.5 2.9..4.7 -5.4..4.2
+whoa1 287s back who 2.8% cost -0.268 each -9.64  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.0..0.7 -5.1..2.9
+whoa1 287s back who 2.2% cost -0.296 each -13.31 things MeshLambertMaterial map+normalMap thing | 20 stood -3.2..-0.0 -0.0..1.3 13.6..16.3
+whoa1 287s back who 1.8% cost 0.220 each 12.30  MeshLambertMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 6  4.3..4.8 0.2..1.9 -0.4..-0.4
+whoa1 287s back who 1.0% cost 0.659 each 69.27  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whoa1 287s back who 0.9% cost 0.353 each 39.70 park MeshLambertMaterial  park-19 | 21 park: posy -0.2..0.2 -0.0..0.2 -0.2..0.2
+whoa1 287s back who 0.7% cost -0.045 each -6.86  MeshLambertMaterial  finish | 2 door-batch -1.1..1.1 -0.0..2.2 -1.0..1.1
+whoa1 287s back who 0.6% cost -0.577 each -95.63 things MeshLambertMaterial map+normalMap thingxmwind:attr | 1 windy stood -15.8..27.6 0.0..4.8 -16.7..7.3
+whoa1 287s back who 0.4% cost -0.965 each -220.69  MeshLambertMaterial  finish | 18  -0.0..0.5 -0.0..0.8 -0.0..0.1
