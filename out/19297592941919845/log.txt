@@ -1,0 +1,2 @@
+gd 17s [["all",0],["no first",0],["no fresh",0],["no bg",178.5],["no sh",0],["no ov",0],["no reset",0],["no cc",215.75],["none",178.5]]
+gd 17s PROBLEMS 1 warning sharper: strips could not be checked
