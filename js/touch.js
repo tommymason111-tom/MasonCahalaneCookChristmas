@@ -160,7 +160,7 @@ export function setupTouch(cb) {
   });
   window.addEventListener('keyup', (e) => { keys.delete(e.code); updKeys(); });
 
-  return {
+  let hushed = false; return {
     show(on) { root.classList.toggle('on', on); },
     busy(on) { if (root.classList.contains('busy') !== on) { root.classList.toggle('busy', on); if (stickId !== null) { stickId = null; setKnob(0, 0); } } },      // (let go of the stick when they hide or come back)
     setSprint: showSprint,
@@ -177,7 +177,9 @@ export function setupTouch(cb) {
     setSit(avail, seated, word = '') { const on = !!(avail || seated); if (sit.classList.contains('show') !== on) sit.classList.toggle('show', on); showSit(!!seated, word); },
     // Fling the Family: GRAB, and THROW once you're holding someone (hot: you're at a sprint, or right at the line)
     setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
-    hint(txt) { hint.textContent = mine(txt); hint.classList.add('on');
+    // (not in the middle of a superhero round: hero/round.js)
+    hush(on) { hushed = on; if (on) hint.classList.remove('on'); },
+    hint(txt) { if (hushed) return; hint.textContent = mine(txt); hint.classList.add('on');
       // (under the HUD's top line, and whatever else is up there where it'd be: never over it)
       const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; const r = hint.getBoundingClientRect(); let y = r.top; if (r.height) for (const el of document.querySelectorAll('#hud-toast.on, #satnav, #xpop.on, #nh-gps, #nh-dzb')) { const q = el.getBoundingClientRect(); if (q.height && q.left < r.right && q.right > r.left && q.bottom + 8 > y && q.top < y + r.height) y = q.bottom + 8; } if (y > r.top) hint.style.top = Math.round(y) + 'px'; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
   };
