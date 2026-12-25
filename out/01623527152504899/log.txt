@@ -1,5 +1,0 @@
-ro_pc 63s ok 2 m/s Maureen: hit at 2.0/2.4, 0.3 m up, 1.5 m along, deepest in the car 0.00, up again after 4.6 s, car went 2.6 m; worst 20 ms; said ["Oh! Mind my envelopes!","up"]
-ro_pc 63s ok 6 m/s Dot: hit at 6.0/2.4, 0.4 m up, 3.7 m along, deepest in the car 0.00, up again after 5.5 s, car went 6.0 m; worst 67 ms; said ["OVERTAKE, then!","up"]
-ro_pc 63s ok 10 m/s Maureen: hit at 10.0/2.4, 0.7 m up, 20.4 m along, deepest in the car 0.00, up again after 6.3 s, car went 30.0 m; worst 96 ms; said ["Oh! Mind my envelopes!","up"]
-ro_pc 63s ok 13.4 m/s Dot: hit at 13.4/2.4, 0.8 m up, 29.5 m along, deepest in the car 0.00, up again after 6.5 s, car went 50.5 m; worst 15 ms; said ["OVERTAKE, then!","up"]
-ro_pc 63s no errors
