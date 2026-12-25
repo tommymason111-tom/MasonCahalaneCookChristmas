@@ -231,7 +231,7 @@ const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if 
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
 // built behind the headset's hallway). Gives back what the page needs to run it, and to clear it away (dispose)
 async function buildWorld(SEL, W) { try { return await makeWorld(SEL, W); } catch (e) { if (W.tidy) await W.tidy(); throw e; } }      // (called off, or gone wrong: as much of it as there is put away)
-async function makeWorld(SEL, W) { PM('begun'); APP.gotReady = false; const without = new Promise(r => { W.leave = () => { W.without = true; r(); }; });      // (without: somebody whose files won't come isn't waited for any longer)
+async function makeWorld(SEL, W) { PM('begun'); APP.gotReady = false; W.coming = new Map(); const without = new Promise(r => { W.leave = () => { W.without = true; r(); }; });      // (without: somebody whose files won't come isn't waited for any longer. coming: who's being waited for, and since when)
  
 let ME = SEL.me; const first = W.first; W.tidy = dispose; askAhead(SEL);
 // (W.early: nobody's pressed LET'S GO yet, so there's no loading screen up to keep moving, only the menu: small slices)
@@ -522,9 +522,12 @@ function hits() {
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }
 }
+// (the noise of a hand on somebody: open, it's a slap (slap.js, fetched once you've settled in); a fist's a punch)
+let slap = null; const wakeSlap = () => import('./slap.js').then(m => { slap = XM.slap = m; return m.load(); }).catch(e => console.warn('slap', e)), smack = (hw, part, at, speed, res, h) => (slap ? slap.land(hw, part, at, speed, res, h) : sfx(h && h.sq ? hw.sfx : 'slap', at, hw.vol));
+const smackable = () => { const D = dream && dream.cops, L = everyone(); if (!D || !D.running) return L; SM.length = 0; for (const c of L) SM.push(c); for (const o of D.cops) if (o.up || o.mode === 'down') SM.push(o.c); return SM; }, SM = [];      // (whoever a hand can land on)
 // VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
-const clout = new Clout(player, { everyone, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
-  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, at, hw.vol); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
+const clout = new Clout(player, { everyone: smackable, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
+  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
 player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
@@ -540,7 +543,7 @@ const touch = useTouch({
   onTurbo: () => { if (driving && driving.driving && !player.menuLock) driving.turbo.next(); },
   onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton(); return; } grabOrThrow(); },
   onGrab: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton && mode.onGrabButton(); return; } grabOrThrow(); },      // (food in your hand in Fling: you throw that)
-  onJump: () => jump(),
+  onJump: () => { if (loose && loose.held && loose.held.shoot) { loose.held.use.go(null); return; } jump(); },      // (the phone: SPACE takes a picture. extras/phone.js)
   onSit: () => toggleSit(),
   onPinch: (k) => { zoom.goal = THREE.MathUtils.clamp(zoom.goal * k, 1, ZOOM_MAX); return zoom.goal > 1.05; },
   onEmote: () => {},
@@ -562,7 +565,7 @@ const touch = useTouch({
       const along = _a.subVectors(it.pos, ray.origin).dot(ray.direction);
       if (along > 0 && along < bd && ray.distanceSqToPoint(it.pos) < (it.radius + 0.07) ** 2) { bd = along; best = it; } }
     let part = null, c = null;
-    for (const x2 of everyone()) for (const p of x2.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z);
+    for (const x2 of smackable()) for (const p of x2.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z);
       const along = _a.subVectors(_b, ray.origin).dot(ray.direction);
       if (along > 0 && along < bd && ray.distanceSqToPoint(_b) < (p.radius + 0.05) ** 2) { bd = along; part = p; c = x2; best = null; } }
     // Teddy: a tap on him is always a pet (never a slap, never a fling)
@@ -712,7 +715,7 @@ function updateTouchUI() {
     const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), ted = !!(teddy && teddy.play.holding), holding = !!(held || lh || ted || (carrier && carrier.who)), B = document.body.classList;
     // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
     if (!B.contains('ui-grabmode')) B.add('ui-grabmode');
-    touch.setGrab(holding ? (ted ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : lh && lh.scrub && lh.scrub(true) ? 'SCRUB' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
+    touch.setGrab(holding ? (ted || lh && lh.putDown ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : lh && lh.scrub && lh.scrub(true) ? 'SCRUB' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
     if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); const w = lh.use && lh.use.word; if (w) { if (eat.textContent !== w || eat.classList.contains('off')) touch.setEatLabel(w, true); } if (B.contains('ui-noeat') !== !w) B.toggle('ui-noeat', !w); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
@@ -751,11 +754,11 @@ function startFlat() {
 function hitPerson(c, part, ray) {
   if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
   const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
-  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; sfx(hw.sfx, _b, hw.vol); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
+  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
 }
 function justMissed(ray, reach) {
   let got = null, bg = 0.16;
-  for (const c of everyone()) { const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - ray.origin.x) > reach + 1 || Math.abs(r.z - ray.origin.z) > reach + 1) continue; for (const p of c.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z); const along = _a.subVectors(_b, ray.origin).dot(ray.direction); if (along < 0 || along > reach) continue; const g = Math.sqrt(ray.distanceSqToPoint(_b)) - p.radius; if (g < bg) { bg = g; got = { c, part: p }; } } }
+  for (const c of smackable()) { const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - ray.origin.x) > reach + 1 || Math.abs(r.z - ray.origin.z) > reach + 1) continue; for (const p of c.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z); const along = _a.subVectors(_b, ray.origin).dot(ray.direction); if (along < 0 || along > reach) continue; const g = Math.sqrt(ray.distanceSqToPoint(_b)) - p.radius; if (g < bg) { bg = g; got = { c, part: p }; } } }
   return got && player.canGrabNow(player.head, got.part.body.position) ? got : null;      // (not through a wall)
 }
 game.touch = touch;
@@ -1012,6 +1015,7 @@ function windTick(dt) {
   _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
 }
 function frame(simDt) {
+  if (extras && extras.inside) return extras.inside.frame(simDt, paused || held);      // (Tommy's headset: the house is asleep while it's on you. extras/headset.js)
   const dt0 = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1), pace = extras ? extras.pace : 1, dt = pace === 1 ? dt0 : Math.min(0.06, dt0 * pace);      // (developer mode's slow motion; the dream's. pace: a sugar rush, everything going faster but the clock on it, and you in a headset: extras/sugar.js)
   if (!(paused || held) || simDt != null) band.update(dt0); carols.update();
   const xr = renderer.xr.isPresenting;
@@ -1150,7 +1154,7 @@ async function make(id, again = false, early = false) {      // (early: got read
   c.fam = FAMILY[id];
   const held = [c.prop, c.stick && c.stick.mesh].filter(Boolean); c.rag.group.visible = false; for (const o of held) o.visible = false;
   fetchModel(FAMILY[id].model).catch(() => { gone = true; });      // (it couldn't be fetched? Then it's asked for once more, and if that's no good everybody else comes in without them. They all used to stand waiting forty seconds for the one)
-  for (const t = performance.now(); !c.rag.mesh && performance.now() - t < 40000;) { if (gone && AHEAD) { c.dispose(); if (again) throw new Error('no model: ' + id); return make(id, true, early); } if (W.dead || (early && W.alone)) { c.dispose(); return null; } await (covered() ? sleep(4) : nextFrame()); }      // (their model downloaded and skinned)
+  W.coming.set(id, performance.now()); for (const t = performance.now(); !c.rag.mesh && performance.now() - t < 40000;) { if (gone && AHEAD) { c.dispose(); if (again) throw new Error('no model: ' + id); return make(id, true, early); } if (W.dead || (early && W.alone)) { c.dispose(); return null; } await (covered() ? sleep(4) : nextFrame()); } W.coming.delete(id);      // (their model downloaded and skinned)
   shadowOn(c);
   const sharp = famtex.settle(FAMILY[id].model, renderer, pause).catch(() => {}); if (SIDE) sharps.push(sharp); else await Promise.race([sharp, sleep(covered() ? 400 : 1500)]);      // (at full size straight away, if the big pictures are here; but nobody's kept outside for it. Got ready behind the headset's cards, the next one's made meanwhile: they're all waited for together, in getReady)
   // (a computer: their pictures aren't packed for the chip as a phone's are, and there's up to 96 MB of them each. They went when somebody was first in view: a stop for each of them, and if they
@@ -1237,7 +1241,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
@@ -1380,13 +1384,13 @@ const vrBtn = document.getElementById('enter-vr');
 // seconds if the bulbs have stopped coming on, forty if they haven't, or five if it's somebody we're waiting for and nothing at all's coming down (not counting any with the headset off): then in you go, whoever's still on their way comes in after you, and what wasn't got ready is done as it's first seen
 async function letIn(w, only = false) {      // (only: just the people)
   const W = w.W, sorry = (what) => { console.warn('the door: open without waiting any longer for ' + what); blackbox.step('late: ' + what); };
-  if (!W.without && !await inTime(w.peopleIn.catch(e => console.warn('people', e)), W.alone ? 1500 : 5000)) { sorry('people'); W.leave(); }
+  if (!W.without && !await inTime(w.peopleIn.catch(e => console.warn('people', e)), () => (W.alone ? 1500 : [...W.coming.values()].some(t => performance.now() - t > 4000) ? 5000 : 0))) { sorry('people'); W.leave(); }
   if (only) return; const r = w.ready().catch(e => console.warn('ready', e)); if (!await inTime(r)) { sorry('getting ready'); W.enough = true; await Promise.race([r, sleep(2000)]); } try { sessionStorage.removeItem('xm_rebuilt'); } catch (e) {}
 }
-// (true: p's done. False: it's not worth waiting for. quick: so long with no more bulbs and nothing coming down is enough)
-async function inTime(p, quick = 0) {
+// (true: p's done. False: it's not worth waiting for. quick(): so long with no more bulbs and nothing coming down is enough, or 0. Only for somebody whose files haven't come: a slow headset that's still busy making them gets them all in first)
+async function inTime(p, quick = () => 0) {
   let t = 0, k = 0, at = 0, heard = 0, was = line.came(), end; const ok = await Promise.race([p.then(() => true), new Promise(go => { end = setInterval(() => { if (!APP.away && !document.hidden) t += 250; const n = APP.wait ? APP.wait.k : 0; if (n > k + 0.001) { k = n; at = t; } if (line.came() !== was) { was = line.came(); heard = t; }
-    if (t >= 40000 || (t - at >= 5000 && t >= 20000) || (quick && t - Math.max(at, heard) >= quick)) go(false); }, 250); })]); clearInterval(end); return ok;
+    if (t >= 40000 || (t - at >= 5000 && t >= 20000) || (quick() && t - Math.max(at, heard) >= quick())) go(false); }, 250); })]); clearInterval(end); return ok;
 }
 // in: straight into the house if everyone's there, or the hallway till they are
 async function enterVR() {
