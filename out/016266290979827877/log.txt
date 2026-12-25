@@ -1,0 +1,2 @@
+Piphone 18s by it {"act":"🍺 PULL A PINT","pad":false,"card":"","tilt":null,"pull":null,"tap":null,"held":null,"eat":"EAT","handles":23}
+Piphone 32s pressed {"act":"","pad":true,"card":"Press and hold the tilted glass / It tilts the glass and pulls the handle.","beer":0,"foam":0,"tilt":0,"pull":0,"tap":"ale","held":null,"eat":"EAT","handles":23}
