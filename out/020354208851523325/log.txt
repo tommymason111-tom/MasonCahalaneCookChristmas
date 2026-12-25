@@ -1,1 +1,70 @@
 n3_sandybay 6s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+n3_sandybay 27s programs 145 memory {"geometries":392,"textures":260}
+n3_sandybay 44s deck draws 252 triangles 874660
+n3_sandybay 44s       9 18 Mesh|Basic||0|
+n3_sandybay 44s       7 143 Mesh|Lambert||2|
+n3_sandybay 44s       4 7344 food batch|things: glass||3|
+n3_sandybay 44s       2 756 details things|things: glass||3|
+n3_sandybay 44s       1 992 Mesh|Basic||-98|
+n3_sandybay 44s       1 2 Sprite|Sprite||-97|
+n3_sandybay 44s       1 2 teddy|Basic||0|
+n3_sandybay 44s       1 2 Mesh|Phong||0|
+n3_sandybay 44s       1 2938 loose-batch|things: glass||0|
+n3_sandybay 44s       1 1202 under the tree|under the tree||1|
+n3_sandybay 44s       1 640 Mesh|Shader||2|x320
+n3_sandybay 44s       1 36 park: yellow1 glass|park: glass||3|
+n3_sandybay 44s       1 327 car bmw|things: glass||3|
+n3_sandybay 44s       1 293 car juke|things: glass||3|
+n3_sandybay 44s       1 16055 stood|things: glass||3|
+n3_sandybay 44s       1 1420 the air|air||3|x710
+n3_sandybay 44s       1 8 park: blue2 glass|park: glass||3|
+n3_sandybay 44s       1 26 Mesh|Shader||4|
+n3_sandybay 44s       1 46 Mesh|Shader||6|x23
+n3_sandybay 44s       1 2 extra Phone|Basic||7|
+n3_sandybay 48s road draws 356 triangles 973309
+n3_sandybay 48s       14 120 Mesh|Basic||0|
+n3_sandybay 48s       9 153 Mesh|Lambert||2|
+n3_sandybay 48s       4 7344 food batch|things: glass||3|
+n3_sandybay 48s       4 1202 details things|things: glass||3|
+n3_sandybay 48s       3 222 Mesh|Phong||0|
+n3_sandybay 48s       2 4 Mesh|Lambert||0|
+n3_sandybay 48s       1 992 Mesh|Basic||-98|
+n3_sandybay 48s       1 2 Sprite|Sprite||-97|
+n3_sandybay 48s       1 3274 loose-batch|things: glass||0|
+n3_sandybay 48s       1 2 teddy|Basic||0|
+n3_sandybay 48s       1 672 Mesh|things: glass||0|
+n3_sandybay 48s       1 1202 under the tree|under the tree||1|
+n3_sandybay 48s       1 640 Mesh|Shader||2|x320
+n3_sandybay 48s       1 36 park: yellow1 glass|park: glass||3|
+n3_sandybay 48s       1 16055 stood|things: glass||3|
+n3_sandybay 48s       1 1420 the air|air||3|x710
+n3_sandybay 48s       1 327 car bmw|things: glass||3|
+n3_sandybay 48s       1 293 car juke|things: glass||3|
+n3_sandybay 48s       1 281 car ecosport|things: glass||3|
+n3_sandybay 48s       1 26 Mesh|Shader||4|
+n3_sandybay 48s       1 2 car ecosport|Basic||4|
+n3_sandybay 48s       1 26 Mesh|Shader||6|x13
+n3_sandybay 48s       1 2 extra Phone|Basic||7|
+n3_sandybay 50s along draws 319 triangles 985173
+n3_sandybay 50s       11 114 Mesh|Basic||0|
+n3_sandybay 50s       8 151 Mesh|Lambert||2|
+n3_sandybay 50s       4 1202 details things|things: glass||3|
+n3_sandybay 50s       4 7344 food batch|things: glass||3|
+n3_sandybay 50s       3 222 Mesh|Phong||0|
+n3_sandybay 50s       1 992 Mesh|Basic||-98|
+n3_sandybay 50s       1 2 Sprite|Sprite||-97|
+n3_sandybay 50s       1 3274 loose-batch|things: glass||0|
+n3_sandybay 50s       1 2 teddy|Basic||0|
+n3_sandybay 50s       1 672 Mesh|things: glass||0|
+n3_sandybay 50s       1 2 Mesh|Lambert||0|
+n3_sandybay 50s       1 1202 under the tree|under the tree||1|
+n3_sandybay 50s       1 640 Mesh|Shader||2|x320
+n3_sandybay 50s       1 327 car bmw|things: glass||3|
+n3_sandybay 50s       1 293 car juke|things: glass||3|
+n3_sandybay 50s       1 16055 stood|things: glass||3|
+n3_sandybay 50s       1 1420 the air|air||3|x710
+n3_sandybay 50s       1 281 car ecosport|things: glass||3|
+n3_sandybay 50s       1 8 park: blue2 glass|park: glass||3|
+n3_sandybay 50s       1 26 Mesh|Shader||4|
+n3_sandybay 50s       1 30 Mesh|Shader||6|x15
+n3_sandybay 50s       1 2 extra Phone|Basic||7|

@@ -1,0 +1,2 @@
+mo_sandybay 24s {"room":10000,"all":38820,"pieces":8795,"tried":15008,"over":3604,"most":[[17480,13.8,-12,135,10000],[17370,12.6,-13.2,135,10000],[17298,13.8,-13.2,135,10000],[16970,-13.8,-13.2,225,10000],[16850,12.6,-12,135,10000]],"mid":5106,"grass":true,"house":860}
+mo_sandybay 24s PROBLEMS 1 warning sharper: strips could not be checked
