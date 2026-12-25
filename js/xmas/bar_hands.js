@@ -11,7 +11,7 @@ import { thing, mats, hasTop, TOPPED, inR } from './bar_things.js';
 import { Opener } from '../levels/sandybay_garden.js';
 
 const V3 = THREE.Vector3, v3 = (...a) => new V3(...a), clamp = (x, a, b) => (x < a ? a : x > b ? b : x), UP = v3(0, 1, 0), at3 = (s) => v3(...(Array.isArray(s) ? s : SPOT[s])), never = () => {};
-const _a = v3(), _b = v3(), _c = v3(), _d = v3(), _e = v3(), _n = v3(), _x = v3(), _y = v3(), _z = v3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _s = v3(), _ray = new THREE.Ray();
+const _a = v3(), _b = v3(), _c = v3(), _d = v3(), _e = v3(), _n = v3(), _x = v3(), _y = v3(), _z = v3(), _mid = v3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _s = v3(), _ray = new THREE.Ray();
 const cap = (s) => s[0].toUpperCase() + s.slice(1), pick = (L) => L[Math.floor(Math.random() * L.length)], flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), ease = (u) => u * u * (3 - 2 * u), deg = Math.PI / 180;
 const C = SPOT.glass[1], EDGE = 4.19, G9 = 9.8, EASY = 1.5, CLICK = 0.35, TUB = { x0: 3.71, x1: 3.995, z0: -1.495, z1: -1.125, y: 1.15 }, CUBE = 0.0208, ORDER = ['vodka', 'white rum', 'gin', 'tequila'];
 // the bits of the counter that have something on them already: [x0, x1, z0, z1]
@@ -21,6 +21,8 @@ const OOPS = { spill: ['Oops! The bar\'s had one too.', 'That\'s for the bar tow
 // so that its own `up` way points up, and its front as near as can be to `front`
 function turned(up, front, out) { _y.copy(up).normalize(); _z.copy(front).addScaledVector(_y, -_y.dot(front)); if (_z.lengthSq() < 1e-5) _z.set(1, 0, 0).addScaledVector(_y, -_y.x); _z.normalize(); _x.crossVectors(_y, _z); return out.setFromRotationMatrix(_m.makeBasis(_x, _y, _z)); }
 
+// a tool, a bottle or a jug that's been used and isn't wanted any more (never the drink itself)
+const spent = (P) => !!P.done && (!P.v || /^(tin|jug|pot)$/.test(P.id));
 export class Hands {
   constructor(bar) { this.bar = bar; this.g = bar.g; this.kit = bar.kit; this.root = bar.kit.root; this.t = 0; this.made = []; this.lids = {}; this.S = { left: this.fresh(), right: this.fresh() }; this.nIn = 0; this.said = {}; this.puddles = []; this.capsOff = []; this.catch = null; this.inv = new THREE.Matrix4().copy(this.root.matrixWorld).invert(); this.lent = null; this.dt = 0.014; }
   fresh() { return { P: null, kept: false, held: 0, down: 0, was: false, fresh: false, press: false, own: { w: v3(), len: 0.05, hold: false, bar: true } }; }
@@ -58,7 +60,7 @@ export class Hands {
   heap(P, on, batch = false) { if (!P) return; const g = thing(on ? P.id : 'spoon').geometry; P.o.geometry = g; P.full = on; if (batch) { const B = this.kit.bm, G = this.kit.geo, i = G && G.get(g); if (i !== undefined && B.setGeometryIdAt) B.setGeometryIdAt(P.ix, i); } }
   // everything of this drink's let go of
   reset() { this.fl.on = false; this.nIn = 0; this.line.visible = false; this.catch = null; this.J0 = null; if (this.lent) this.unlend(); for (const s of ['left', 'right']) { const S = this.S[s]; for (const h of this.g.player.hands) if (h.own === S.own) h.own = null; S.P = null; S.kept = false; S.fresh = false; } for (const id of HEAP) this.heap(this.kit.part(id), false); for (const P of this.kit.P.values()) { P.done = false; if (P.open) this.close(P); } const I = this.kit.part('scoop'); if (I && I.o.userData.ice) I.o.userData.ice.visible = false; for (const k in this.lids) if (this.lids[k].target > 0.5) this.lids[k].close(); this.want = null; this.lev = 0; }
-  dispose() { this.dead = true; for (const h of this.g.player.hands) if (h.own && h.own.bar) h.own = null; for (const o of this.made) o.dispose(); this.ice.dispose(); for (const c of this.capsOff) c.m.removeFromParent(); this.capsOff.length = 0; }
+  dispose() { this.dead = true; if (this.mine) { this.mine.it.stick = false; this.mine = null; } for (const h of this.g.player.hands) if (h.own && h.own.bar) h.own = null; for (const o of this.made) o.dispose(); this.ice.dispose(); for (const c of this.capsOff) c.m.removeFromParent(); this.capsOff.length = 0; }
 
   // ---------------------------------------------------------------- where things are, in the building's own frame
   frame(P) { P.o.updateWorldMatrix(true, false); return (P.L || (P.L = new THREE.Matrix4())).multiplyMatrices(this.inv, P.o.matrixWorld); }
@@ -73,19 +75,25 @@ export class Hands {
 
   // ---------------------------------------------------------------- your hands: what's just been taken, let go of, or held down
   hands(dt) {
-    this.dt = dt; const p = this.g.player, M = this.M, vr = this.g.renderer.xr.isPresenting; if (!vr || !M || M.over) { if (this.lent) this.unlend(); return; } const J = this.J; if (J !== this.J0) this.arrive(J);
+    this.dt = dt; if (this.mine) this.keep(dt); const p = this.g.player, M = this.M, vr = this.g.renderer.xr.isPresenting; if (!vr || !M || M.over) { if (this.lent) this.unlend(); return; } const J = this.J; if (J !== this.J0) this.arrive(J);
     for (const h of p.hands) {
       const S = this.S[h.handedness]; if (!S) continue; const it = h.held, P = it && it.bar && it.stick && it.remoteOwner === 'bar' ? it.bar : null, dn = !!(h.tracked && (h.sel || h.sq)), n = (h.sel ? 1 : 0) + (h.sq ? 1 : 0); S.press = n > (S.n || 0) && h.tracked; S.n = h.tracked ? n : 0;
-      if (P !== S.P) { const Q = S.P; S.P = P; S.kept = S.fresh = false; S.held = S.down = 0; if (P) { P.idle = 0; (S.from || (S.from = v3())).copy(this.hand(h, _a)); this.sfx(/^(scoop|spoon|barspoon|tin|pot)$/.test(P.id) || HEAP.includes(P.id) ? 'glass_stack' : P.v ? 'clink' : 'pickup', this.hand(h, _a), 0.25); } if (Q && Q.it && !Q.it.heldBy && !Q.it.dead) { this.letGo(Q, h); continue; } }
+      if (P !== S.P) { const Q = S.P; S.P = P; S.kept = S.fresh = false; S.held = S.down = 0; if (P) { P.idle = 0; (S.from || (S.from = v3())).copy(this.hand(h, _a)); S.far = S.from.distanceTo(P.rest || P.home) > 0.35; this.sfx(/^(scoop|spoon|barspoon|tin|pot)$/.test(P.id) || HEAP.includes(P.id) ? 'glass_stack' : P.v ? 'clink' : 'pickup', this.hand(h, _a), 0.25); } if (Q && Q.it && !Q.it.heldBy && !Q.it.dead) { this.letGo(Q, h); continue; } }
       if (P) {
-        if (S.press && S.held > 0.05) { S.fresh = true; S.down = 0; }
-        if (!S.kept) { if (dn) S.held += dt; else if (S.held < CLICK && this.hand(h, _a).distanceTo(S.from) < 0.13) { S.kept = true; S.fresh = false; } else { this.letGo(P, h); continue; } }
+        if (S.press && (S.held > 0 || S.kept)) { S.fresh = true; S.down = 0; }
+        if (!S.kept) { const still = this.hand(h, _a).distanceTo(S.from) < 0.13;      // (it came to you, and you've not moved: it's yours till you say. Keep hold of the trigger, stood still, and the rest of it's done for you)
+          if (dn) { S.held += dt; if (S.far && still && h.sel && P === (J || M.job || {}).P) { this.tick(h, S.held - 0.6); if (S.held > EASY + 0.6) { S.kept = true; S.fresh = false; this.easy(h); return; } } } else if (still && (S.held < CLICK || S.far)) { S.kept = true; S.fresh = false; } else { this.letGo(P, h); continue; } }
         else if (!dn && S.was && S.fresh) { S.fresh = false; if (S.down < 0.5) { this.letGo(P, h); continue; } }
         if (S.fresh && dn) { S.down += dt; if (P === (J || M.job || {}).P && S.down > EASY) { S.fresh = false; S.kept = true; this.easy(h); return; } this.tick(h, S.down); } else if (!dn) S.fresh = false;
         // (finished with, and nobody's holding on to it: it goes home by itself)
-        if (S.kept && !S.fresh && P.done && !P.v && (P.idle = (P.idle || 0) + dt) > 0.7) { this.letGo(P, h); continue; }
+        if (S.kept && !S.fresh && spent(P) && (P.idle = (P.idle || 0) + dt) > 0.7) { this.letGo(P, h); continue; }
       } else if (!it && !h.heldPart && !h.door && !h.extra) { const T = J ? J.spot : M.job && M.job.at && !M.job.hide && M.job.at(); if (S.press) { S.fresh = !!T && this.points(h, T); S.down = 0; } if (S.fresh && dn && T && this.points(h, T)) { S.down += dt; if (S.down > EASY) { S.fresh = false; this.easy(h); return; } this.tick(h, S.down); } else S.fresh = false; }
       S.was = dn; } }
+  // the drink itself, once it's made: taken with a click it stays in your hand till the next one. Taken with a squeeze and carried off, it's let go of like anything else
+  yours(it) { if (!it.heldBy || it.heldBy.isFlat) return; if (this.mine) this.mine.it.stick = false; it.stick = true; this.mine = { it, h: it.heldBy, t: 0, up: false, was: false, dn: 0, at: this.hand(it.heldBy, v3()) }; }
+  keep(dt) {
+    const o = this.mine, h = o.h, dn = !!(h.sel || h.sq); if (o.it.dead || o.it.heldBy !== h) { o.it.stick = false; this.mine = null; return; } if (!h.tracked) return; let go = false; if (!o.up) { if (dn) o.t += dt; else { o.up = true; go = o.t > CLICK && this.hand(h, _a).distanceTo(o.at) > 0.13; } } else if (dn) o.dn += dt; else { go = o.was && o.dn < 0.6; o.dn = 0; }
+    o.was = dn; if (go) { o.it.stick = false; this.mine = null; this.g.player.release(h); } }
   arrive(J) { if (J === this.J0) return; this.J0 = J; this.line.visible = false; this.fl.on = false; this.catch = null; if (this.lent) this.unlend(); if (!J || !J.scoop) this.nIn = 0; }
   tick(h, t) { if (t > 0.45 && Math.floor(t / 0.2) !== Math.floor((t - this.dt) / 0.2)) h.pulse && h.pulse(0.12 + t * 0.2, 20); }
   // pointing at that spot, or your hand's on it
@@ -94,7 +102,7 @@ export class Hands {
 
   // LETTING GO. The job may be waiting for it (over the glass, on the mat); or it's stood where you've put it, if there's room; or it goes back by itself
   letGo(P, h) {
-    const K = this.kit, J = this.J, S = this.S[h.handedness]; if (S) { S.P = null; S.kept = S.fresh = false; } if (P === this.lent) this.lent = null; K.free(P); h.pulse && h.pulse(0.2, 20); const b = P.o.position; if (J && J.drop && J.drop(P, h)) return; if (P.done && !P.v) { this.home(P); return; }
+    const K = this.kit, J = this.J, S = this.S[h.handedness]; if (S) { S.P = null; S.kept = S.fresh = false; } if (P === this.lent) this.lent = null; K.free(P); h.pulse && h.pulse(0.2, 20); const b = P.o.position; if (J && J.drop && J.drop(P, h)) return; if (spent(P)) { this.home(P); return; }
     const s = this.room(P, b); if (s) { P.rest = s; P.restq = P.hq.clone(); K.fly(P, s, P.hq, 0.12, () => this.sfx(P.v && !P.v.d.steel ? 'clink' : 'clack', s, 0.35)); return; } this.back(P); }
   back(P) { if (P.rest) this.kit.fly(P, P.rest, P.restq || P.hq, 0.4); else this.home(P); }
   home(P) { P.done = false; const K = this.kit; if (P.id === 'glass' || P.id === 'cup') { this.back(P); return; } P.rest = null; if (P.ix >= 0) K.fly(P, P.home, P.hq, 0.5, () => { this.close(P); if (HEAP.includes(P.id)) this.heap(P, false); K.loose(P, false); }); else K.fly(P, P.home, P.hq, 0.5); }
@@ -112,7 +120,9 @@ export class Hands {
     if (D && (D.target < 0.5 || D.t < 0.3)) { this.root.worldToLocal(_e.copy(D.handle())); _e.y += 0.02; if (D.side) this.say('Open the tall fridge', (D.side > 0 ? 'The left-hand door' : 'The right-hand door') + ': take its handle and pull.', _e); else this.say(D.say[0], D.say[1], _e); return null; } if (D) D.openFor = 0;
     if (!P.it || P.it.dead) { if (K.flying.some(f => f.P === P)) return null; K.offer(P); } if (!P.it) return null; this.frame(P); if (this.near(P)) return M.holding(P); this.pt(P, 0, P.at.lies ? 0.06 : P.at.h || 0.05, 0, _e); const H = this.g.player.hands, full = H.filter(q => q.held).length > 1; if (full) { const Q = [H.map(q => q.held.bar)].map(L => L.find(q => q && q.done) || L.find(q => q && q !== M.glass))[0] || null, n = Q && Q.name ? Q.name[0].replace(/ \(.*/, '').replace(/^(a|an|some) /, 'the ') : 'something'; this.say('Put ' + n + ' down first', 'Let go of it (or click): it goes back by itself.', _e); } else { const nm = o.name || P.name || ['it', '']; this.say((o.verb || 'Pick up ') + nm[0], cap(o.where || (P.rest && P.ix >= 0 ? 'standing ready, just left of the black mat' : nm[1])) + '.', _e); } return null; }
   // your hand's by it, anywhere along it: it's lit, and a press takes it, whatever else there is about
-  near(P) { this.owned = this.t; const a = P.at, y1 = a.lies ? 0 : Math.max(0.01, P.v ? P.v.d.h : a.h || 0.03), jug = P.v && P.v.d.jug; for (const q of this.g.player.hands) { const S = this.S[q.handedness]; if (!S) continue; const free = q.tracked && !q.held && !q.door && !q.heldPart && !q.extra; if (free && (!q.own || q.own === S.own)) { this.hand(q, _a); if (jug) this.pt(P, 0.108, 0.05, 0, _b), this.pt(P, 0.108, 0.17, 0, _c); else if (a.lies) this.pt(P, 0, 0.02, -0.05, _b), this.pt(P, 0, 0.03, 0.13, _c); else this.pt(P, 0, 0, 0, _b), this.pt(P, 0, y1, 0, _c); _c.sub(_b); const u = clamp(_d.copy(_a).sub(_b).dot(_c) / Math.max(1e-6, _c.lengthSq()), 0, 1); _b.addScaledVector(_c, u); const d = _b.distanceTo(_a) - Math.min(0.045, a.r || 0.01); if (d < (q.own === S.own ? 0.11 : 0.095)) { q.own = S.own; this.root.localToWorld(S.own.w.copy(_b)); if (S.press) { q.own = null; this.g.player.takeItem(q, P.it, d > 0.06); return true; } continue; } } if (q.own === S.own) q.own = null; } return false; }
+  near(P) { this.owned = this.t; const a = P.at, y1 = a.lies ? 0 : Math.max(0.01, P.v ? P.v.d.h : a.h || 0.03), jug = P.v && P.v.d.jug; for (const q of this.g.player.hands) { const S = this.S[q.handedness]; if (!S) continue; const free = q.tracked && !q.held && !q.door && !q.heldPart && !q.extra; if (free && (!q.own || q.own === S.own)) { this.hand(q, _a); if (jug) this.pt(P, 0.108, 0.05, 0, _b), this.pt(P, 0.108, 0.17, 0, _c); else if (a.lies) this.pt(P, 0, 0.02, -0.05, _b), this.pt(P, 0, 0.03, 0.13, _c); else this.pt(P, 0, 0, 0, _b), this.pt(P, 0, y1, 0, _c); _c.sub(_b); const u = clamp(_d.copy(_a).sub(_b).dot(_c) / Math.max(1e-6, _c.lengthSq()), 0, 1); _b.addScaledVector(_c, u); const d = _b.distanceTo(_a) - Math.min(0.045, a.r || 0.01); if (d < (q.own === S.own ? 0.11 : 0.095)) { q.own = S.own; this.root.localToWorld(S.own.w.copy(_b)); if (S.press) { q.own = null; this.g.player.takeItem(q, P.it, d > 0.06); return true; } continue; }
+      // (or pointed at: it comes before any lid or door that's by it)
+      this.pt(P, 0, a.lies ? 0.02 : y1 * 0.6, 0, _mid); if (_mid.distanceTo(this.hand(q, _a)) > 0.2 && this.points(q, _mid, 0.03)) { q.own = S.own; this.root.localToWorld(S.own.w.copy(_mid)); if (S.press) { q.own = null; this.g.player.takeItem(q, P.it, true); return true; } continue; } } if (q.own === S.own) q.own = null; } return false; }
   job(o, P, run, x = {}) { const M = this.M || this.bar.M, J = { hand: true, o, P, text: '', where: '', label: '', spot: v3(), at: () => _n.copy(J.spot), prog: () => M.k, reach: 9, slow: true, update: run, act: null, ...x }; J.start = () => { this.arrive(J); J.spot.copy(P.o.parent === this.root ? P.o.position : P.rest || P.home); x.begin && x.begin(); }; return J; }
   where(G) { return this.bar.M.whereIs(G); }
 

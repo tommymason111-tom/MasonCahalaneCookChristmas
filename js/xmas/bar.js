@@ -37,7 +37,7 @@ export class Bar {
     if ((this.due -= dt) <= 0) { this.due = 0.3; [_p.x, _p.z] = clubLocal(p.head.x, p.head.z); this.d = gap(_p.x, _p.z); this.near = this.d < 2.3 && !p.drive && _p.x < CLUB.room.x1; }
     if (this.state === 'away') { if (this.d < IN && !p.drive && (club.near !== false || this.d < 6)) this.build(); return; } if (this.state !== 'here') return;
     if (this.d > OUT && !this.M && !this.done.some(D => D.it.heldBy)) { this.awayT += dt; if (this.awayT > 4) { this.awayT = 0; this.drop(); return; } } else this.awayT = 0;
-    if (!this.H && this.ui.vr && !this.getting) { this.getting = true; const gen = this.gen; this.hands(async () => { await breather(); if (gen !== this.gen || this.dead) throw null; }).catch(e => e && console.warn('the bar', e)).finally(() => { this.getting = false; }); }
+    if (!this.H && this.ui.vr && !this.getting) { this.getting = true; const gen = this.gen; this.hands(async () => { await breather(); if (gen !== this.gen || this.dead) throw null; }).then(() => early(this.kit.root, [], () => gen === this.gen && !this.dead)).catch(e => e && console.warn('the bar', e)).finally(() => { this.getting = false; }); }
     if (!this.board) this.board = new BarBoard(this);      // (the blackboard over the bottles)
     this.kit.update(dt); const H = this.H; if (H) H.hands(dt); if (this.M) this.M.update(dt); if (!this.kit) return; if (H) H.update(dt); this.cold(dt); this.pumps.update(dt); this.more.update(dt); if (this.done.length) this.mine(dt); if (this.cardT > 0 && (this.cardT -= dt) <= 0 && !this.M && !this.pumps.M) this.told(null); this.ui.update(dt, this.M || this.pumps.M || (this.cardT > 0 ? this.last : null), this.near);
   }
