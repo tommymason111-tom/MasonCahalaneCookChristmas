@@ -1,0 +1,5 @@
+gl_f_s 34s in
+gl_f_s 51s lounge 6.22,1.81,-0.77 floor 0.663 light 0.416
+gl_f_s 53s kitchen 2.00,1.81,-1.08 floor 0.660 light 0.435
+gl_f_s 55s hall -2.35,1.81,-1.65 floor 0.660 light 0.057
+gl_f_s 57s corridor 0.15,1.81,1.58 floor 0.660 light 0.581

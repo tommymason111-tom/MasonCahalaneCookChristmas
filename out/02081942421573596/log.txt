@@ -1,0 +1,29 @@
+cuwhackC 125s 
+clive true norman true in there: maureen,dot,barry,clive,norman
+playing You v Clive you
+one hand: norman lArmL 8 true | state you shots 0   {23 ms}
+  said: nothing
+the trigger held down all through it: norman chest 8 true | state you shots 0
+both hands on it, the grip held: norman lArmL 8 true | state you shots 0   {42 ms}
+the other way, quite gently: nobody hit (idle, 1.25 m off, head at 1.62, had 0, on false) | state you shots 0   {23 ms}
+  WRONG the other way, quite gently 
+up over your head and down: norman head 7.54 true | state you shots 0
+Clive: clive uArmL 8 true | state you shots 0   {17 ms}
+  said: norman: Outlook: unsettled, with a chance of you. / clive: Careful, Charli. I've got a stick.   {22 ms}
+pulled right back with the trigger down, and then swung round instead: nobody hit | state you shots 0
+  (it was pulled to 0.75)
+whose go: clive them
+Clive in the middle of his own go: clive uArmL 8 true | state them shots 1
+  said: norman: I like the clicky noise. I don't really mind who wins. / clive: Careful, Charli. I've got a stick. / norman: I won once. Third of May, 1994. A Tuesday. / clive: Foul! FOUL! That's two shots to me! / norman: I was a weatherman. It'll be dark later. / clive: Careful, Charli. I've got a stick. / norman: Clive says it's the angles. I just hit it and say sorry. / clive: I was a plumber. I've always been good at getting things down a hole. / norman: Joan clapped when I missed. She said it was for trying. / clive: Your nan potted the black off the break once. She thought it was a liquorice. / norman: I grow leeks. I brought photos. No? Another time. | then you   {18 ms}
+over by the bar, 5.37 m off: cue in hand true game on true
+somebody at the bar (marge): marge uArmR 8 true | state you shots 1
+  said: clive: Norman's won one game since 1994 and he's had it framed. / norman: I like the clicky noise. I don't really mind who wins. / clive: My granddaughter knitted this. She's forty. She's still learning. / norman: Your nan gave me a chocolate once. An orange one. I've never forgotten it. / clive: Leave them be. We've a game on.
+Nan is here true 
+cue in hand true on true You,Nan
+   Nan 1.62 m off, speakT 0.00 walk had 
+   Nan 1.07 m off, speakT 0.00 ko had    {17 ms}
+   Nan 0.21 m off, speakT 0.00 ko had 
+six swings at Nan: 2 hits; she said marge: I've cancelled your jumper. / clive: You going to take that shot, Norman? / norman: I'm waiting for the weather to change.
+left with false,false
+32 of 33 right; slowest picture 0.0 ms, average 4.4, over 13.9: 0
+cuwhackC 125s PROBLEMS 1 warning sharper: strips could not be checked
