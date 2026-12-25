@@ -1,3 +1,0 @@
-rmx_tewkes 10s SAYS sharper: strips could not be checked
-rmx_tewkes 60s solid after 12.9, looked for 0.01, at {"x":0.7243906250000021,"y":0,"z":-8.950000000000003,"yaw":1.5707963267948966,"sc":11,"from":[0.85,-8.95,1]}, there 24.0, astc true, drawn by i4wnas0v0k file 24s3ot1n43s, trunk plain 1024, trunk: suits plain 0, packed and drawn differ by 7.93 of 255
-rmx_tewkes 60s PROBLEMS 1 warning sharper: strips could not be checked
