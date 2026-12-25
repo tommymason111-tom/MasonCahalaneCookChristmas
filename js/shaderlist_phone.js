@@ -1,2 +1,2 @@
 // (written by tools/shaders.mjs)
-export default { f: 'shaders-phone.be84f62655.bin' };
+export default { f: 'shaders-phone.6c2d88489b.bin' };
