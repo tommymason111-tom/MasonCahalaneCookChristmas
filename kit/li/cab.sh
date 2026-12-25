@@ -1,0 +1,3 @@
+#!/bin/bash
+# cab.sh rounds : what a picture costs, 2.95.0 and mine by turns, on the headset's settings
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; cd $S/vrwork; rm -f $S/li/cab.log; for i in $(seq 1 $1); do for k in old new; do R=$S/t/light; [ $k = old ] && R=$S/t/_next; DEV=${DEV:-quest} NODE_PATH=$(npm root -g) WORK=$S/vrwork ROOT=$R NODRAW=1 NOTRACK=1 timeout 200 node run.cjs $S/li/t_cost2.js $k views_tewkes.json tewkes "hall,living_b,kitchen_a,dining_a,nan,spare" 2>&1 | grep " ms \|shaders" >> $S/li/cab.log; done; done; echo done >> $S/li/cab.log
