@@ -1,0 +1,15 @@
+hrlastp 29s in [true,false,"[\"right:MeshStandardMaterial+MeshStandardMaterial\",\"left:MeshStandardMaterial+MeshStandardMaterial\"]"]
+hrlastp 36s mighty ["mighty",7427,"effects 2173, solid 2176, pictures 5005, suit 6451, moves 7387",["right:suit: his own hand+suit: arm","left:suit: his own hand+suit: arm"]]
+hrlastp 47s mighty move ["mighty walk 3.3,0,-12.1 0","mighty fly 3.3,3.8,-16.1 4.5"]
+hrlastp 63s mighty down mighty walk 3.3,0.5,-16.7 0
+hrlastp 64s tinsel ["tinsel",796,"effects 2, solid 12, suit 440, pictures 704, moves 756",["right:suit: hand+suit: arm","left:suit: hand+suit: arm"]]
+hrlastp 65s tinsel move ["tinsel walk 3.3,0,-12.1 0","tinsel swing 2.8,3.5,-11.2 4.3"]
+hrlastp 81s tinsel down tinsel walk 1.7,3.8,-9.4 0
+hrlastp 82s snow ["snow",931,"effects 1, solid 96, suit 441, pictures 574, moves 893",["right:suit: his own hand+suit: arm","left:suit: his own hand+suit: arm"]]
+hrlastp 84s snow move ["snow walk 3.3,0,-12.1 0","snow walk 3.3,0.5,-16.9 0"]
+hrlastp 100s snow down snow walk 3.3,0.5,-16.9 0
+hrlastp 101s sunny ["sunny",663,"effects 2, solid 2, moves 157, suit 357, pictures 624",["right:suit: hand+suit: arm","left:suit: hand+suit: arm"]]
+hrlastp 105s sunny move ["sunny walk 3.3,0,-12.1 0","sunny fly 3.3,3.8,-16.1 4.5"]
+hrlastp 121s sunny down sunny walk 3.3,0.5,-16.7 0
+hrlastp 121s off [null,true,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]
+hrlastp 122s no errors
