@@ -1,5 +1,0 @@
-p1 36s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'applyMatrix4')
-    at BatchedMesh.computeBoundingSphere (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:34037:53)
-    at projectObject (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30243:54)
-    
-p1 36s no errors
