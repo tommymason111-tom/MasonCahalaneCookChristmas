@@ -1,1 +1,6 @@
 rfc1 9s SAYS sharper: strips could not be checked
+rfc1 110s FAILED page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-bac
+rfc1 110s PROBLEMS 1 warning sharper: strips could not be checked
