@@ -10,7 +10,7 @@
 // What you're given's your own: a copy, to do as you like with.
 import * as THREE from 'three'; import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { short } from '../../piccache.js'; import { onLeave } from '../../pace.js';
 
-const BASE = new URL('../../../assets/suits/', import.meta.url).href, OPEN = new Map(), HAVE = [];      // (which there are: tools/suits/shelf.mjs)
+const BASE = new URL('../../../assets/suits/', import.meta.url).href, OPEN = new Map(), HAVE = ['mighty', 'sky', 'snow', 'sunny', 'tinsel', 'trunk', 'walls-sandybay', 'walls-tewkes'];      // (which there are: tools/suits/shelf.mjs)
 const KIND = { f4: Float32Array, u4: Uint32Array, u2: Uint16Array, u1: Uint8Array, i4: Int32Array, i2: Int16Array, i1: Int8Array, c1: Uint8ClampedArray }, nameOf = (a) => Object.keys(KIND).find(k => a instanceof KIND[k]);
 onLeave(() => OPEN.clear());
 export function open(id) { let p = OPEN.get(id); if (!p) { OPEN.set(id, p = read(id)); p.then(S => { p.S = S; }); } return p; }
