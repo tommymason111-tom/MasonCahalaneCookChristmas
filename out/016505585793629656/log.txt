@@ -6,3 +6,30 @@ ft_15 48s espressomartini 1 ice | Lift the lid off the ice | opened
 ft_15 48s espressomartini 1 ice | Pick up the ice scoop | took
 ft_15 49s espressomartini 1 ice | Push the scoop into the ice | scooped 7
 ft_15 50s espressomartini 1 ice | Tip it into the shaker | tipped 3,3
+ft_15 51s espressomartini 1 ice | Lovely! That's plenty | tipped 0,5
+ft_15 51s espressomartini 2 optic | Pick up the shaker | took
+ft_15 52s espressomartini 2 optic | Push it up under the vodka | measured
+ft_15 52s espressomartini 3 pour |  | waiting
+ft_15 52s espressomartini 3 pour | Put the ice scoop down first | let go
+ft_15 53s espressomartini 3 pour | Pick up the coffee liqueur | took
+ft_15 54s espressomartini 3 pour | Tip it over the shaker | half 0.50
+ft_15 54s espressomartini 3 pour | Keep pouring... | poured
+ft_15 54s espressomartini 4 brew |  | waiting
+ft_15 55s espressomartini 4 brew | Put the coffee liqueur down first | let go
+ft_15 55s espressomartini 4 brew | Get the little coffee cup | took
+ft_15 55s espressomartini 4 brew | Stand it under the left-hand spout | stood
+ft_15 56s espressomartini 4  | Press the orange button | pressed
+ft_15 56s espressomartini 4  | Here it comes... | waited
+ft_15 57s espressomartini 4  | Here it comes... | waited
+ft_15 58s espressomartini 4  | Here it comes... | waited
+ft_15 58s espressomartini 4  | Here it comes... | waited
+ft_15 59s espressomartini 5 strain | Pick up the little coffee | took
+ft_15 59s espressomartini 5 strain | Pour it into the shaker | half 0.51
+ft_15 60s espressomartini 5 strain | Keep pouring... | poured
+ft_15 60s espressomartini 6 lid |  | waiting
+ft_15 60s espressomartini 6 lid | Put the little coffee cup down first | let go
+ft_15 60s espressomartini 6 lid | Pick up the shaker's lid | took
+ft_15 61s espressomartini 6 lid | Put the lid on the shaker | lid true
+ft_15 61s espressomartini 6  | Pick up the shaker | took
+ft_15 62s espressomartini 6  | SHAKE IT! | shook 0.20
+ft_15 62s espressomartini 6  | SHAKE IT! | shook 0.42

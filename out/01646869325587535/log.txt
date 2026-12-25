@@ -2,3 +2,16 @@ j_voc 17s SAYS sharper: strips could not be checked
 j_voc 18s SAYS sharper: strips could not be checked
 j_voc 29s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":13216}
 j_voc 45s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+j_voc 85s 
+sound running
+in ["olive sat 9.9,0.7,3.7","marge sat 10.5,0.7,4.7","clive stood 4.1,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.4","norman stood 4.1,1,11.8"]
+ok  packs potts mensah rao small tan olive marge clive cyril queenie norman 3.98 MB
+ok  all said out loud 4 things only the ladies say babbled; 120 said; babbled: ["clive thing: Mind my hair, darling!","clive thing: Leave that on, my knees like it.","norman thing: Mind my hair, darling!","norman thing: Leave that on, my knees like it."]
+ok  a chat marge: Snap! / olive: We're not playing yet. / marge: I'm practising. / marge: My glasses are for seeing. The chain's for style. / olive: It says "lilac mist" on the box. My hairdresser calls it "an accident". / marge: I went in that pool in July. I'm still warming up. ; talking over each other by 0 s
+    all 6 told to talk at once: 6 heard; longest gap between pictures 21 ms
+ok  no hitch with nobody talking 13 ms
+ok  let go of the police stay ready: 5 packs kept
+5 ok, 0 not []
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+j_voc 85s errors 0
+j_voc 85s PROBLEMS 2 warning sharper: strips could not be checked
