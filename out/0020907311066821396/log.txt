@@ -1,3 +1,0 @@
-H3q 83s up {"state":"making","ms":64247,"worst":13.9,"over40":0}
-H3q 83s PROBLEMS 2 warning sharper: strips could not be checked
-   not built
