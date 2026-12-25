@@ -1,0 +1,19 @@
+ip_t2 38s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+ip_t2 52s front draws 312 triangles 764898
+ip_t2 54s bed draws 315 triangles 755354
+ip_t2 56s bednear draws 295 triangles 691461
+ip_t2 57s drive draws 287 triangles 712862
+ip_t2 58s privet draws 131 triangles 266004
+ip_t2 59s porch draws 240 triangles 556262
+ip_t2 60s deck draws 149 triangles 263487
+ip_t2 61s lawn draws 126 triangles 219506
+ip_t2 62s jasmine draws 104 triangles 160867
+ip_t2 63s strip draws 136 triangles 237114
+ip_t2 64s stripnear draws 103 triangles 151240
+ip_t2 66s streetl draws 108 triangles 180522
+ip_t2 66s streetr draws 101 triangles 145808
+ip_t2 67s over draws 89 triangles 130967
+ip_t2 69s lounge draws 182 triangles 407058
+ip_t2 69s overnear draws 76 triangles 103545
+ip_t2 69s memory {"geometries":397,"textures":249}
+ip_t2 69s PROBLEMS 1 warning sharper: strips could not be checked
