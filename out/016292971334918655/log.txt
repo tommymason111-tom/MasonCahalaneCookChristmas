@@ -1,7 +1,0 @@
-W2tewkes 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
-W2tewkes 4s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-W2tewkes 7s in {"at":[0,1.72,1.16],"cast":1}
-W2tewkes 20s 
-celebration [-4.194,0.96,-8.55]
-nantub [-0.869,0.697,-5.365]
-W2tewkes 20s no errors
