@@ -71,6 +71,8 @@ export class Hero {
     // (the dream's asked first, then us, then the little surprises: player.js wire.down)
     const P = g.player, was = P.claim, H = this; this.claim = P.claim = (h, k) => !!(was && was(h, k)) || (!H.dead && H.pressed(h, k)); this.wasClaim = was; }
   get xr() { return this.o.renderer.xr.isPresenting; }
+  // (everybody's in and it's settled down: time to get things ready. The menu's there before that: it's here as soon as you are)
+  get still() { return !this.o.still || this.o.still(); }
   get calm() { const g = this.g, d = g.dream, D = this.o.driving, E = g.extras; return !!((d && d.phase !== 'off') || (D && D.driving) || g.player.scale < 0.5 || (E && E.away && (E.away.on || E.away.busy))); }
   me(id = this.on) { return WHO[id] || null; }
   can(id) { return !!WHO[id] && !this.busy && !this.calm && this.g.modeId === 'roam'; }
@@ -117,7 +119,7 @@ export class Hero {
   // ---------------------------------------------------------------- each picture. move: before the player's own (player.js), so your hands and what's in them are where you've got to; update: after it
   move(dt) { if (this.on) this.body.move(dt); }
   update(dt) {
-    this.t += dt; if (!this.warmed && this.t > 1.5 && this.g.modeId === 'roam' && !this.calm) { this.warmed = 'going'; this.warm(); } if (this.on && (this.calm || this.g.modeId !== 'roam')) { const D = this.o.driving, w = this.g.player.scale < 0.5 ? "You're too small for the suit: it's off" : D && D.driving ? "You can't drive in the suit: it's off" : "The suit's off for now"; this.off(); if (this.o.hud && this.o.hud.toast) this.o.hud.toast(w, 3); } this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); this.guard(this.raid, 'update', dt); if (!this.on) return;
+    this.t += dt; if (!this.warmed && this.t > 1.5 && this.still && this.g.modeId === 'roam' && !this.calm) { this.warmed = 'going'; this.warm(); } if (this.on && (this.calm || this.g.modeId !== 'roam')) { const D = this.o.driving, w = this.g.player.scale < 0.5 ? "You're too small for the suit: it's off" : D && D.driving ? "You can't drive in the suit: it's off" : "The suit's off for now"; this.off(); if (this.o.hud && this.o.hud.toast) this.o.hud.toast(w, 3); } this.card.update(dt); this.screen.update(dt); this.guard(this.trunk, 'update', dt); this.guard(this.raid, 'update', dt); if (!this.on) return;
     this.look.copy(this.g.player.fwd); this.eye.copy(this.g.player.head); this.reach(dt); this.guard(this.who, 'update', dt); this.guard(this.smash, 'update', dt); this.guard(this.suit, 'update', dt); this.guard(this, 'shade', dt); this.guard(this.lines, 'update', dt); this.fx.update(dt); }
   // (his own bare hands, out in full sun: they bleached nearly white held up in front of the sky. They keep their colour: eased down outdoors, and back again in the house)
   shade(dt) { const S = this.suit && this.suit.S; if (!S || !S.skins || !S.skins.size) return; const R = this.g.room, e = this.eye, out = R.indoors && R.indoors(e.x, e.z) && e.y < 3.2 ? 0 : 1; this.sun = this.sun == null ? out : this.sun + (out - this.sun) * Math.min(1, dt * 2.5); for (const m of S.skins.values()) { let c = this.tones.get(m); if (!c) this.tones.set(m, c = m.color.clone()); m.color.copy(c).multiplyScalar(1 - (S.J.bare && S.J.bare.skin ? 0.1 : 0.38) * this.sun); } }
