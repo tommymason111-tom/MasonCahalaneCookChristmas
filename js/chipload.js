@@ -18,9 +18,9 @@
 //   given()           how many things it's ever been handed: the same twice running, and whoever's asking hasn't handed it anything in between
 let sh = 0, mb = 0, cap = null, n = 0; export const given = () => n;
 export const setCap = (fn) => { cap = fn; };
-// (the shaders that are still being made. Asking whether one's done doesn't wait for it, where the browser can say; where it can't, they're given a few pictures)
+// (the shaders that are still being made. Asking whether one's done doesn't wait for it, where the browser can say; where it can't, they're given four pictures, or two once the last card's been picked and it's only the door that's being waited for)
 let gl0 = null, can = null, out = [], since = 99, begun = null; const DONE = 0x91B1; export const onShader = (fn) => { begun = fn; };
-function look() { since++; if (!out.length) return; if (can === null) can = !!gl0.getExtension('KHR_parallel_shader_compile'); out = out.filter(o => { if (++o.n > 150) return false; if (!can) return o.n < 4; try { return gl0.getProgramParameter(o.p, DONE) === false; } catch (e) { return false; } }); }
+function look() { since++; if (!out.length) return; if (can === null) can = !!gl0.getExtension('KHR_parallel_shader_compile'); const c = cap && cap(), few = c && c.out > 2 ? 2 : 4; out = out.filter(o => { if (++o.n > 150) return false; if (!can) return o.n < few; try { return gl0.getProgramParameter(o.p, DONE) === false; } catch (e) { return false; } }); }
 let was = 0; export const nextPicture = () => { was = sh ? 99 : mb; sh = mb = 0; look(); };
 export const wasSent = () => was > 0.02 || out.length > 0;
 export function chipFree() { const c = cap && cap(); return !c || !c.apart || (!c.no && out.length < (c.out || 1) && since >= c.apart); }
