@@ -1,0 +1,3 @@
+fvL_quest 42s built
+fvL_quest 77s console gave up on myrtle.lo.tex
+fvL_quest 77s console gave up on jimmy.hi.tex
