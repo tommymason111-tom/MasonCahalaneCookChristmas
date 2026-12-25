@@ -6,3 +6,6 @@ ny_gv 70s time ["dusk",0.395,0.7,0.9,["ready",0.96,true]]
 ny_gv 92s h tw_bed dusk draws 368 triangles 1446130 mid 372,1446142 {"walls":534,"near":48,"from":81,"asked":244,"hid":70,"ready":true}
 ny_gv 92s v tw_bed dusk draws 269 triangles 645396 
 ny_gv 93s time ["night",0.55,1,1,["ready",1,true]]
+ny_gv 111s h tw_bed night draws 373 triangles 1426388 mid 372,1489730 {"walls":534,"near":48,"from":81,"asked":242,"hid":69,"ready":true}
+ny_gv 111s v tw_bed night draws 273 triangles 649732 
+ny_gv 113s time ["day",0,0,0,["ready",0,true]]
