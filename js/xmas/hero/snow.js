@@ -4,10 +4,12 @@
 //            Three in a row, one straight after the other, and it's a HAT TRICK
 //   SKIP     jump, in the air: a little vanish, on and up the way you're going, three of them before you've to land. He's quicker on his feet as well
 //   SWAP     point at somebody and squeeze the grip: they're where you were and you're where they were
+//   STEAL    point at something to eat, or anything lying about, and squeeze the grip: gone from there, and in your hand (snow_more.js, and the storm)
+//   STORM    both hands up in the air and both triggers: a snowstorm all round the room, and everything's back where it lives
 //   HAT      reach up to your head and squeeze: snow_hat.js
 // In a headset it's one clean change of view: no rush, nothing goes dark, and you're still facing the same way.
 import * as THREE from 'three';
-import { Smoke, spotMat, trailGeo, trailMat } from './snow_look.js'; import { Hat } from './snow_hat.js'; import { Folk } from './folk.js'; import { spot } from './spot.js';
+import { Smoke, spotMat, trailGeo, trailMat } from './snow_look.js'; import { Hat } from './snow_hat.js'; import { Folk, thing } from './folk.js'; import { More } from './snow_more.js'; import { spot } from './spot.js';
 import { fxBus } from '../../audio.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), clamp = THREE.MathUtils.clamp;
 const FAR = 60, ROW = 2.6, SKIPS = 3, QUICK = 1.3;
@@ -21,9 +23,11 @@ export default class Snow {
     { id: 'vanish', key: 'X', name: 'VANISH', big: true, hold: true, how: { vr: 'Point where you want to be, hold the trigger, and let go', phone: 'Hold VANISH, look where you want to be, and let go', pc: 'Hold X, look where you want to be, and let go' } },
     { id: 'swap', key: 'C', name: 'SWAP', big: true, secs: 1, how: { vr: 'Point at somebody and squeeze the grip', phone: 'Look at somebody and tap SWAP', pc: 'Look at somebody and press it' } },
     { id: 'hat', key: 'V', name: 'HAT', big: true, secs: 1, how: { vr: 'Reach up to your head and squeeze the grip. Then put your other hand in the hat, squeeze, and pull', phone: 'Tap HAT and see what comes out', pc: 'Press it and see what comes out' } },
+    { id: 'steal', name: 'STEAL', key: 'B', how: { vr: 'Point at a mince pie, or anything lying about, and squeeze the grip', phone: 'Look at a mince pie, or anything lying about, and tap', pc: 'Look at a mince pie, or anything lying about, and press B' } },
+    { id: 'storm', name: 'SNOWSTORM', key: 'G', secs: 3.5, how: { vr: 'Both hands up in the air and both triggers: everything goes back where it lives', phone: 'Tap, and everything goes back where it lives', pc: 'Press G, and everything goes back where it lives' } },
     { id: 'skip', press: false, name: 'SKIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } }] };
 
-  constructor(H) { this.H = H; this.B = H.body; this.t = 0; this.by = null; this.to = V(); this.good = false; this.row = 0; this.rowT = 0; this.skips = 0; this.look = 0; this.seen = null; this.smoke = null; this.hat = new Hat(H, this); this.folk = new Folk(H, 40); this.held = []; this.trailT = 0; }
+  constructor(H) { this.H = H; this.B = H.body; this.t = 0; this.by = null; this.to = V(); this.good = false; this.row = 0; this.rowT = 0; this.skips = 0; this.look = 0; this.seen = null; this.smoke = null; this.hat = new Hat(H, this); this.folk = new Folk(H, 40); this.more = new More(H, this); this.up = [false, false]; this.held = []; this.trailT = 0; }
   async load() {
     const S = this.H.g.scene, K = this.smoke = new Smoke(); K.puff2 = (p) => { K.billows(p, 9, 0.8, 1.1); K.flakes(p, 16, 0.14, 0.5); }; S.add(K.mesh);
     this.mark = new THREE.Mesh(this.mg = new THREE.CircleGeometry(1, 48), this.mm = spotMat()); this.string = new THREE.Mesh(this.sg = trailGeo(), this.sm = trailMat()); for (const [m, n] of [[this.mark, 'the spot'], [this.string, 'the string']]) { m.name = 'vanishing: ' + n; m.visible = false; m.userData.live = true; m.raycast = () => {}; m.renderOrder = 10; S.add(m); } this.string.frustumCulled = false; this.mark.rotation.x = -Math.PI / 2;
@@ -31,12 +35,12 @@ export default class Snow {
     this.who = this.mark.clone(); this.who.scale.setScalar(0.55); this.who.visible = false; S.add(this.who);
     await this.hat.load(); const all = new THREE.Group(); for (const m of [K.mesh, this.mark, this.string]) { const q = new THREE.Mesh(m.geometry, m.material); q.frustumCulled = false; all.add(q); } await this.H.ready(all); all.clear(); }
   on() { this.live = true; this.pace = this.H.g.player.speedMul; this.H.g.player.speedMul = QUICK; this.smoke.puff(this.B.pos, 1, true); poof(0.7); }
-  off() { this.live = false; if (this.H.g.player.speedMul === QUICK) this.H.g.player.speedMul = this.pace || 1; this.by = null; for (const [c, t] of this.held) this.folk.free(c); this.held = []; this.hat.off(); for (const m of [this.mark, this.string, this.who]) if (m) m.removeFromParent(); for (const o of [this.mg, this.mm, this.sg, this.sm]) o && o.dispose(); if (this.smoke) this.smoke.dispose(); }
+  off() { this.live = false; if (this.H.g.player.speedMul === QUICK) this.H.g.player.speedMul = this.pace || 1; this.by = null; for (const [c, t] of this.held) this.folk.free(c); this.held = []; this.hat.off(); this.more.off(); for (const m of [this.mark, this.string, this.who]) if (m) m.removeFromParent(); for (const o of [this.mg, this.mm, this.sg, this.sm]) o && o.dispose(); if (this.smoke) this.smoke.dispose(); }
 
   press(h, k) {
-    if (k === 'trigger') { this.by = h; this.look = 0; this.find(); return true; } if (this.hat.dips(h)) return this.hat.pull(h); if (this.hat.reach(h)) return this.hat.doff(h); const c = this.folk.aimed(h); if (c) return this.swap(c, h); return false; }
-  release(h, k) { if (k === 'trigger') { if (this.by === h) { this.find(); this.by = null; if (this.good) this.vanish(this.to, h); else this.H.buzz(h, 0.15, 20); } } else this.hat.release(h); }
-  button(id, down) { const H = this.H, h = H.hands[1]; if (id === 'vanish') { if (down) { this.by = h; this.look = 0; this.find(); } else this.release(h, 'trigger'); return true; } if (id === 'skip') return down ? this.skip() : true; if (!down) return true; if (id === 'swap') { const c = this.folk.aimed(h, H.eye, H.look, 0.3); return c ? this.swap(c, h) : false; } if (id === 'hat') return this.hat.tap(); return false; }
+    if (k === 'trigger') { const high = (q) => q.here && q.palm.y > this.H.eye.y + 0.12; if (high(h) && high(this.H.hands[1 - h.i]) && !this.hat.by) { this.up[h.i] = true; if (this.up[1 - h.i]) { this.up[0] = this.up[1] = false; this.more.storm(); } return true; } this.by = h; this.look = 0; this.find(); return true; } if (this.hat.dips(h)) return this.hat.pull(h); if (this.hat.reach(h)) return this.hat.doff(h); const c = this.folk.aimed(h); if (c) return this.swap(c, h); const q = thing(this.H, h.palm, h.aim); return q ? this.more.steal(q, h) : false; }
+  release(h, k) { if (k === 'trigger') this.up[h.i] = false; if (k === 'trigger') { if (this.by === h) { this.find(); this.by = null; if (this.good) this.vanish(this.to, h); else this.H.buzz(h, 0.15, 20); } } else this.hat.release(h); }
+  button(id, down) { const H = this.H, h = H.hands[1]; if (id === 'vanish') { if (down) { this.by = h; this.look = 0; this.find(); } else this.release(h, 'trigger'); return true; } if (id === 'skip') return down ? this.skip() : true; if (!down) return true; if (id === 'swap') { const c = this.folk.aimed(h, H.eye, H.look, 0.3); return c ? this.swap(c, h) : false; } if (id === 'hat') return this.hat.tap(); if (id === 'steal') { const q = thing(H, H.eye, H.look, 14); return q ? this.more.steal(q, h) : false; } if (id === 'storm') return this.more.storm(); return false; }
 
   // where it'd be, from where that hand's pointing now
   find() { const H = this.H, h = this.by; if (!h) return; const q = H.xr ? spot(H, h.palm, h.aim, FAR, this.to) : spot(H, H.eye, H.look, FAR, this.to); this.good = false; if (!q) return; const B = this.B, f = B.floor(q.x, q.z); if (q.y - f < 1) { _b.set(q.x, 0, q.z); H.g.player.lean.stop(_b, null); if (Math.hypot(_b.x - q.x, _b.z - q.z) < 3) { q.x = _b.x; q.z = _b.z; } } this.good = Math.hypot(q.x - B.pos.x, q.y - B.pos.y, q.z - B.pos.z) > 0.5; }
@@ -66,6 +70,6 @@ export default class Snow {
     for (let i = this.held.length - 1; i >= 0; i--) { const q = this.held[i], p = q[0]; q[1] -= dt; p.slapCool = 0.2; if (q[1] <= 0 || p.down || !p.rag || p.rag.mode !== 'anim' || p.state === 'grabbed') { this.held.splice(i, 1); this.folk.free(p); } else p.active = false; }
     // (a few flakes off his hands when they're quick, and off him when he is)
     if ((this.trailT -= dt) <= 0) { this.trailT = 0.05; for (const h of H.hands) if (H.xr && h.here && h.vel.length() > 1.3) this.smoke.flakes(h.palm, 1, 0.03, 0.05, 1.2); if (B.own && B.vel.length() > 4) this.smoke.flakes(_a.copy(B.pos).setY(B.pos.y + 0.6), 1, 0.3, 0.1, 1.6); }
-    this.hat.update(dt); this.smoke.update(dt); }
+    this.hat.update(dt); this.more.update(dt); this.smoke.update(dt); }
 }
 const V1 = V(), to = V(), HIT = {}, UP = V().set(0, 1, 0);

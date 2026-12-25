@@ -62,7 +62,7 @@ export default class Tinsel {
     { id: 'flip', press: false, name: 'FLIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } },
     { id: 'parcel', key: 'V', name: 'PARCEL', big: true, secs: 1.2, how: { vr: 'Point at somebody and pull the trigger', phone: 'Look at somebody and tap PARCEL', pc: 'Look at somebody and press it' } },
     { id: 'bauble', name: 'BAUBLE BOMB', key: 'B', secs: 0.5, how: { vr: 'Point down at the ground, or at a table, and pull the trigger', phone: 'Look where you want it and tap', pc: 'Look where you want it and press B' } },
-    { id: 'yank', name: 'YANK', key: 'G', how: { vr: 'Point at something to eat or drink and pull the trigger', phone: 'Look at something to eat or drink and tap', pc: 'Look at something to eat or drink and press G' } },
+    { id: 'yank', name: 'YANK', key: 'G', how: { vr: 'Point at food, or anything lying about, and pull the trigger', phone: 'Look at food, or anything lying about, and tap', pc: 'Look at food, or anything lying about, and press G' } },
     { id: 'dress', name: 'DRESS IT UP', key: 'H', secs: 2, how: { vr: 'Arms straight out to the sides, and both triggers: the room, or the car in front of you', phone: 'In a room, or looking at a parked car', pc: 'In a room, or looking at a parked car' } },
     { id: 'reel', press: false, name: 'PULL IN', how: { vr: 'Squeeze the grip as you swing, to go faster', phone: 'Push the stick forwards as you swing', pc: 'Hold W as you swing, to go faster' } }] };
 

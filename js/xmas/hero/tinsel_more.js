@@ -1,7 +1,7 @@
 // THE REST OF WHAT THE TINSEL DOES (tinsel.js): whipping a thing across to your hand, bauble bombs that burst into glitter and leave whoever's near done up like a tree, and dressing a whole room, or a parked car, in one go.
 import * as THREE from 'three';
 import { swagGeo, swagMat, coilMat } from './tinsel_look.js';
-import { sfx } from '../../audio.js';
+import { thing, where, carry, give } from './folk.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = V(), clamp = THREE.MathUtils.clamp, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, rnd = (a, b) => a + Math.random() * (b - a), UP = V().set(0, 1, 0);
 const SWAGS = 150, TREES = 4, HUNG = 13, LASTS = 24, REACH = 14, NEAR = 2.5;      // (lengths of tinsel up at once; people done up like trees at once, and baubles on each; how long for; how far off a thing can be whipped from; how near a bomb you've to be)
 
@@ -15,11 +15,11 @@ export class More {
     for (const m of [s, h, ...this.bombs.map(b => b.m), ...this.spare.map(q => q.m)]) { m.visible = false; m.userData.live = true; m.raycast = () => {}; S.add(m); } const all = new THREE.Group(), k = new THREE.Mesh(this.sg, this.sm); k.frustumCulled = false; const j = new THREE.InstancedMesh(T.bg, h.material, 1); j.setColorAt(0, C[0]); all.add(k, j); await this.H.ready(all); all.clear(); }
   off() { for (const t of [...this.trees]) this.bare(t, true); this.pull = null; for (const m of [this.swags, this.hung, ...this.bombs.map(b => b.m), ...this.spare.map(q => q.m)]) if (m) m.removeFromParent(); for (const o of [this.sg, this.sm, this.hung && this.hung.material, this.hung, ...this.spare.map(q => q.mat)]) if (o) o.dispose(); }
 
-  // ---------------------------------------------------------------- whipped into your hand: food and drink, wherever it is, even out of somebody else's
-  thing(from, way) { let best = null, bs = 0.985; for (const it of this.H.g.items.items) { if (it.dead || it.heldBy && it.heldBy.pos) continue; _a.subVectors(it.pos, from); const d = _a.length(); if (d < 0.7 || d > REACH) continue; const c = _a.dot(way) / d, s = c - d * 0.0006; if (c > 1 - 0.0022 - 0.006 / d && s > bs) { bs = s; best = it; } } if (best) { _a.subVectors(best.pos, from); const d = _a.length(); if (this.H.body.ray(from, _a.divideScalar(d), Math.max(0.1, d - 0.35), this.hit || (this.hit = {}))) return null; } return best; }
-  yank(it, h) { const l = this.T.shoot(h, it.pos); this.pull = { it, h, l, t: 0, from: V().copy(it.pos) }; this.T.sound.bells(true, 0.8); this.H.buzz(h, 0.5, 40); this.H.did('yank'); return true; }
-  yanking(dt) { const p = this.pull, it = p.it, h = p.h, g = this.H.g.player; if (!it || it.dead || !h.here) { if (p.l) p.l.drop(); this.pull = null; return; } p.t += dt; if (p.t < 0.14) { if (p.l) p.l.end.copy(it.pos); p.from.copy(it.pos); return; } const e = clamp((p.t - 0.14) / 0.34, 0, 1), k = e * e; if (it.heldBy && it.heldBy.held === it) it.heldBy.held = null; it.heldBy = null; it.resting = false; it.shelf = false; it.vel.set(0, 0, 0); it.pos.lerpVectors(p.from, h.palm, k); it.pos.y += Math.sin(e * Math.PI) * 0.35; if (it.prev) it.prev.copy(it.pos); if (p.l) p.l.end.copy(it.pos);
-    if (e >= 1) { if (p.l) p.l.hide(); this.pull = null; if (h.raw) { if (!h.raw.held && h.trigger) g.takeItem(h.raw, it, true); } else if (g.flatGrab && !(g.flatHolder && g.flatHolder.held)) g.flatGrab(it); this.H.buzz(h, 0.7, 40); this.H.noise('pop', it.pos, 0.4); } }
+  // ---------------------------------------------------------------- whipped into your hand: food and drink, and anything lying about that isn't too big
+  thing(from, way) { return thing(this.H, from, way, REACH); }
+  yank(q, h) { const from = where(q, V()), l = this.T.shoot(h, from); this.pull = { q, h, l, t: 0, from }; this.T.sound.bells(true, 0.8); this.H.buzz(h, 0.5, 40); this.H.did('yank'); return true; }
+  yanking(dt) { const p = this.pull, h = p.h, q = p.q; if (!q.it || q.it.dead || !h.here) { if (p.l) p.l.drop(); this.pull = null; return; } p.t += dt; if (p.t < 0.14) { where(q, p.from); if (p.l) p.l.end.copy(p.from); return; } const e = clamp((p.t - 0.14) / 0.34, 0, 1); _a.lerpVectors(p.from, h.palm, e * e); _a.y += Math.sin(e * Math.PI) * 0.35; carry(q, _a); if (p.l) p.l.end.copy(_a);
+    if (e >= 1) { if (p.l) p.l.hide(); this.pull = null; give(this.H, q, h, !this.H.xr || h.trigger); this.H.buzz(h, 0.7, 40); this.H.noise('pop', _a, 0.4); } }
 
   // ---------------------------------------------------------------- a bauble bomb: it goes where you point, and bursts
   bomb(h, from, way) {
