@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { canAstc } from '../../famtex.js'; import { onLeave } from '../../pace.js';
 import { WHO, ORDER } from './who.js'; import { badge as drawBadge } from './badges.js'; import { movepic } from './movepics.js'; import { ends } from './cloth.js';
 
-const V3 = THREE.Vector3, BASE = new URL('../../../assets/suits/', import.meta.url).href, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, SETS = new Map(), PACKED = false /* true once assets/suits/<id>.tex are back (branch t-suits has them): 13.5 MB of the site, and an eighth of the room on the chip */, CH = 2, PTS = 8, _q = new THREE.Quaternion();
+const V3 = THREE.Vector3, BASE = new URL('../../../assets/suits/', import.meta.url).href, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, SETS = new Map(), PACKED = true /* assets/suits/<id>.tex: an eighth of the room on the chip that the plain pictures take (tools/suits/pack.py) */, CH = 2, PTS = 8, _q = new THREE.Quaternion();
 // (a house shut: all of it goes)
 onLeave(() => { for (const p of SETS.values()) p.then(drop, () => {}); SETS.clear(); });
 const drop = (S) => { if (!S) return; for (const t of [S.map, S.nrm]) t.dispose(); for (const m of Object.values(S.mats)) m.dispose(); for (const m of S.skins.values()) m.dispose(); for (const g of [S.body, S.armL, S.armR]) if (g) g.dispose(); for (const g of S.hands.values()) g.dispose(); };
