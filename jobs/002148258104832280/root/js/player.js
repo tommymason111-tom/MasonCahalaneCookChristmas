@@ -83,9 +83,6 @@ export function handsIn(rig, r) { lent = true; makeHands(r); for (const X of XRI
 export function handsIdle(poses = {}) { for (const X of XRIN) { const d = X.data; if (!d || d.hand) continue; const ch = handModel(d.handedness === 'left' ? 'left' : 'right'); if (ch.root.parent !== X.grip) X.grip.add(ch.root); ch.root.visible = X.grip.visible; if (ch.ready) ch.fromGamepad(d.gamepad, poses[d.handedness] || 0); } }
 // (where a hand's pointing finger ends, in the world: false if the hand's not there yet)
 export function fingerTip(side, out) { const h = HANDS[side], b = h && h.ready && h.root.visible && h.root.parent && h.bones['index-finger-tip']; return b ? b.getWorldPosition(out) : false; }
-// (and which way that finger points: knuckle to tip)
-const _kn = new THREE.Vector3();
-export function fingerWay(side, out) { const h = HANDS[side], a = h && h.ready && h.bones['index-finger-phalanx-proximal']; if (!a || !fingerTip(side, out)) return false; return out.sub(a.getWorldPosition(_kn)).normalize(); }
 // (which controller's in which hand: { ctrl, grip, data } or null)
 export const controllerOf = (side) => XRIN.find(X => X.data && X.data.handedness === side) || null;
 export const xrThings = () => [...XRIN.flatMap(X => [X.ctrl, X.grip, X.hand]), ...Object.values(HANDS).map(h => h.root)];
