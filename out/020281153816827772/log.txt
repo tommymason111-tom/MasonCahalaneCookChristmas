@@ -1,1 +1,3 @@
 LP7 29s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":false,"bad":[],"programs":132}
+LP7 58s h ts_pot draws 434 triangles 1486981 mid 434,1486985 {"walls":534,"near":48,"from":81,"asked":289,"hid":84,"ready":true}
+LP7 58s v ts_pot draws 290 triangles 700328 
