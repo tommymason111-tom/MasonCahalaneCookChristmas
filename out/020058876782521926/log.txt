@@ -1,0 +1,5 @@
+s4qS2 44s arrived {"before":false,"s":2.3,"E":{"makeEar":{"n":1,"first":4.7,"most":4.7,"sum":4.699999995529652},"update":{"n":3,"first":4.8,"most":4.8,"sum":8.300000004470348},"sees":{"n":1,"first":1.4,"most":1.4,"sum":1.3999999985098839},"sort":{"n":1,"first":2.8,"most":2.8,"sum":2.7999999970197678}}}
+s4qS2 48s ear up {"on":1.1,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"","mic":1,"asks":1,"line":1,"n":1,"log":"","see":"1 1.4 up fit sees","bub":0},"E":{"makeEar":[1,4.7,4.7,4.7],"update":[174,4.8,0.095,4.8],"sees":[4,1.4,0.425,1.4],"sort":[9,2.8,0.367,2.8],"connect":[1,0.8,0.8,0.8],"begin":[1,1.2,1.2,1.2]},"made":["things","things","things","things: glass","things: glass","","","","","","","",""],"earIsOld":true,"name":"","sprites":[]}
+s4qS2 48s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
