@@ -1,0 +1,2 @@
+B_smk_sb_iphone 15s {"ms":6.5,"ms2":4.8,"cast":"lisa 7.1,-0.6 | joan 1.7,0.7 | charli 5.9,-3.7 | karen 7.9,-0.8 | paul 4.7,1.1 | michael 5.5,-3.1 | sophie 4.4,0.3 | jimmy 6.3,-2.5","extras":null,"again":3.9}
+B_smk_sb_iphone 15s PROBLEMS 2 warning sharper: strips could not be checked
