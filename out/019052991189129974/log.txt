@@ -1,0 +1,11 @@
+FhouseS 7s SAYS sharper: strips could not be checked
+FhouseS 9s 0 {"MB":50.8,"buf":292.8,"els":4518,"jsl":109,"geo":408,"tex":264,"bodies":97,"joints":0,"items":34,"nodes":2617,"ls":41,"iv":3,"prog":125}
+FhouseS 12s 1 {"MB":52.3,"buf":286.2,"els":4547,"jsl":110,"geo":408,"tex":271,"bodies":97,"joints":0,"items":36,"nodes":2679,"ls":41,"iv":3,"prog":132}
+FhouseS 14s 2 {"MB":53.9,"buf":284.2,"els":4572,"jsl":105,"geo":408,"tex":272,"bodies":97,"joints":0,"items":37,"nodes":2681,"ls":41,"iv":3,"prog":132}
+FhouseS 16s 3 {"MB":54.7,"buf":281.7,"els":4526,"jsl":105,"geo":408,"tex":274,"bodies":97,"joints":0,"items":34,"nodes":2675,"ls":41,"iv":3,"prog":134}
+FhouseS 18s 4 {"MB":55,"buf":280.6,"els":4526,"jsl":107,"geo":408,"tex":274,"bodies":97,"joints":0,"items":37,"nodes":2684,"ls":41,"iv":3,"prog":134}
+FhouseS 19s 5 {"MB":55,"buf":301.2,"els":4526,"jsl":105,"geo":408,"tex":274,"bodies":97,"joints":0,"items":36,"nodes":2683,"ls":41,"iv":3,"prog":134}
+FhouseS 21s 6 {"MB":54.4,"buf":290.6,"els":4526,"jsl":101,"geo":408,"tex":275,"bodies":97,"joints":0,"items":36,"nodes":2682,"ls":41,"iv":3,"prog":134}
+FhouseS 21s again: heap 52.3 > 54.4 MB, buffers 286.2 > 290.6, geo 408 > 408, tex 271 > 275, bodies 97 > 97, listeners 110 > 101, elements 4547 > 4526, over 5
+FhouseS 21s scene: Group 165>167, Sprite (hid) 50>47, Sprite 5>8, Group (hid) 57>56, parked cars: outsides 1>0, parked cars: outsides (hid) 0>1
+FhouseS 21s PROBLEMS 1 warning sharper: strips could not be checked
