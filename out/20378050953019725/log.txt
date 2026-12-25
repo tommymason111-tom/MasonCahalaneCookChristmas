@@ -1,2 +1,0 @@
-ny_ccit 301s FAILED page.waitForFunction: Timeout 300000ms exceeded.
-ny_ccit 301s no errors
