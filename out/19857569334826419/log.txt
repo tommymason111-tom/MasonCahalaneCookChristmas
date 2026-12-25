@@ -1,1 +1,5 @@
 c1.3 24s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":165}
+c1.3 73s h x_deckstep draws 512 triangles 2259040 mid 514,2259044 {"walls":630,"near":48,"from":36,"asked":386,"hid":140,"ready":true}
+c1.3 73s v x_deckstep draws 372 triangles 1022353 
+c1.3 92s h x_porch draws 455 triangles 1702244 mid 455,1702248 {"walls":630,"near":48,"from":36,"asked":317,"hid":94,"ready":true}
+c1.3 92s v x_porch draws 315 triangles 794999 
