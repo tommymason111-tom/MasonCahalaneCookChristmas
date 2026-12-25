@@ -8,3 +8,5 @@ sandybay 133s new in 155 shaders, quality medium, headset true, version 2.125.0
 sandybay 133s new opened after 23.5 s
 sandybay 153s new FIRST 20 s, turning pictures 694 usual 14.5 one in 20 22.5 one in 100 29.0 worst 33 33 33 over 13.9 56.1% over 25 20 | gaps one in 100 66.4 worst 84
 sandybay 173s new GARDEN 20 s, turning pictures 775 usual 11.1 one in 20 20.7 one in 100 30.6 worst 38 36 34 over 13.9 25.8% over 25 13 | gaps one in 100 62.0 worst 87
+sandybay 213s new SUIT AND FIGHT 40 s, turning suit on 6 ms, bad 0 pictures 1319 usual 13.7 one in 20 27.6 one in 100 41.3 worst 73 65 65 over 13.9 48.0% over 25 105 | gaps one in 100 87.1 worst 153
+sandybay 213s PROBLEMS 1 warning sharper: strips could not be checked
