@@ -1,5 +1,5 @@
 // t_where.js LABEL place: pictures of where the party button and the coats are, seen as you'd see them, and do both work with a tap / a push?
-const fs = require('fs'), O = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/tubs/';
+const fs = require('fs'), O = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/tubs/'; fs.mkdirSync(O, { recursive: true });
 module.exports = async ({ fresh, url, log, ready, allIn, args, bad }) => { const [place = 'sandybay'] = args; const pg = await fresh(); pg.on('pageerror', e => { log('NOT', String(e).slice(0, 300)); bad.push('page error'); });
   await pg.goto(url(`?go=1&q=high&me=tommy&place=${place}&mode=roam`)); await ready(pg); await pg.evaluate(() => { const f = document.getElementById('play-flat'); f && f.click(); }); await allIn(pg);
   const r = await pg.evaluate(async (place) => { const X = XM, P = X.player, T = X.THREE, w8 = (ms) => new Promise(r => setTimeout(r, ms)), out = { pics: {}, say: [] }; for (let i = 0; i < 300 && !(X.game.extras && X.game.extras.by && X.game.extras.by.wardrobe && X.game.extras.by.wardrobe.P); i++) await w8(100); const E = X.game.extras; out.say.push('there: ' + Object.keys(E.by).join(' ')); X.renderer.setAnimationLoop(null); window.__draw && (window.__draw.on = true);
