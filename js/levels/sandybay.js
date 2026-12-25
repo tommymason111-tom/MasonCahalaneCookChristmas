@@ -56,7 +56,7 @@ const MODELS_L = (h) => MODELS[h.model].L;
 import { nissan } from './nissan.js';
 import { L, car, metreUV2 } from './sandybay_resort.js';
 import { openPark } from './park.js';
-import * as skypic from '../skypic.js';
+import * as skypic from '../skypic.js'; import { MOOD } from '../lightout.js';
 import * as F from './sandybay_furn.js';
 import * as RM from './sandybay_rooms.js';
 import * as KR2 from './sandybay_rooms2.js';
@@ -1391,7 +1391,7 @@ export async function buildSandyBay(scene, sel = {}) {
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   scene.traverse(o => { if (o.isMesh && o !== sky) { const bigFlat = o.userData.bag && /^(lawn|tarmac|paving|slab|turf|sand|pool|coping|carpet|vinyl|tng|marble|rugL|herring|plank|bfloor|rugS)/.test(o.userData.bag); o.castShadow = !o.material.transparent && !o.isInstancedMesh && !bigFlat; o.receiveShadow = true; } });
   scene.fog = new THREE.Fog(skypic.HAZE, 260, 9000);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
-  room.skyRefs = { sky, clouds: sky };
+  room.skyRefs = { sky, clouds: sky, light: MOOD };
   // raised floors: the home, the L of decking, the decking stairs, the deck's back stairs, the back door's steps
   const inHome = (x, z) => x > HX0 && x < HX1 && z > HZ0 && z < HZ1;
   scene.userData.home = [HX0 - 0.3, HX1 + 0.3, HZ0 - 0.3, HZ1 + 0.3];      // (her walls: from far off, what's behind them is worked out on a chart of just the house: occlude.js)
