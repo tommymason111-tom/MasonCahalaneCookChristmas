@@ -1,0 +1,13 @@
+d_off 13s console sharper: strips could not be checked
+d_off 13s console sharper: strips could not be checked
+d_off 27s up {"state":"here","ms":14078,"worst":29.3,"over40":0,"head":1.62}
+d_off 28s Get a tall glass | took
+d_off 28s Stand it on the black mat | stood
+d_off 29s Pick up a sprig of mint | took
+d_off 29s Drop it into the glass | dropped
+d_off 29s Pick up a wedge of lime | took
+d_off 30s Drop it into the glass | dropped
+d_off 30s Pick up the sugar syrup | took
+d_off 31s Tip it over the glass | half 0.50
+d_off 31s Keep pouring... | poured
+d_off 33s headset off {"h0":[null,"bar_w36"],"shown":true,"flat":true,"pres":false,"M":true,"H":true,"i":3,"t":""}
