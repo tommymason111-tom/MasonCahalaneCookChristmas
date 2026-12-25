@@ -37,12 +37,16 @@ else:
     n3 = noise((N, N, NZ), 1.45, 56, 7); z = (np.arange(NZ) + 0.5) / NZ; D = base[..., None] - 1.75 * z ** 1.3 + 0.21 * n3 * (0.4 + 0.6 * z); D = np.clip(D * 2.6, 0, 1) * np.clip(z / 0.10, 0.25, 1); np.save(f, D.astype('f2')); print('cloud over', float((D.max(-1) > 0.15).mean()))
 D = D.astype('f4'); EXT = 0.017      # (how fast it swallows light, a metre)
 big = noise((512, 512), 1.9, 2, 11); far1, far2 = [ndimage.gaussian_filter(noise((512, 512), 2.6, 2, s), 3, mode='wrap') for s in (12, 13)]; STEP = DEEP / NZ
+# (and they billow every way, not only upwards: round puffs of two sizes, which the edges are eaten away between)
+def puffs(m, n, seed): g = np.random.default_rng(seed); d, _ = cKDTree(g.random((n, 3)) * m, boxsize=m).query(np.stack(np.meshgrid(*[np.arange(m)] * 3, indexing='ij'), -1).reshape(-1, 3), k=1, workers=-1); q = 1 - np.clip(d / (m / n ** (1 / 3)) / 0.95, 0, 1) ** 2; return ((q - q.mean()) / q.std()).reshape(m, m, m).astype('f4')
+P1, P2 = puffs(96, 300, 51), puffs(96, 420, 52)
 def at(a, p, order=1): return ndimage.map_coordinates(a, p, order=order, mode='grid-wrap')
 # how thick the cloud is between each spot in it and the sun
 sh = np.zeros_like(D); acc = np.zeros((N, N), 'f4'); hx, hz = SUN[0] / SUN[1] * STEP / CELL, SUN[2] / SUN[1] * STEP / CELL
 for k in range(NZ - 1, -1, -1):
     acc = ndimage.shift(acc, (-hx, -hz), order=1, mode='grid-wrap') if k < NZ - 1 else acc; sh[..., k] = acc + D[..., k] * 0.5; acc = acc + D[..., k]
 sh *= EXT * STEP / SUN[1]
+PUFF = float(os.environ.get('PUFF', '0.26'))
 def clouds(d, cov):
     """-> how much gets through, and what it adds (sunlight, skylight)"""
     h, w = d.shape[:2]; up = np.maximum(d[..., 1], 0.012); R = 6371e3; dist = lambda H: -R * up + np.sqrt((R * up) ** 2 + 2 * R * H)      # (the world's round: it comes down to the horizon)
@@ -51,7 +55,9 @@ def clouds(d, cov):
     for i in range(n):
         z = (i + jit) / n; H = BASE + DEEP * z; s = dist(H); x, y = d[..., 0] * s, d[..., 2] * s; q = [x / 420, y / 420]; ax, ay = at(far1, q) * 3600, at(far2, q) * 3600      # (pulled about over the country)
         c = at(big, [x / 260, y / 260]) * 0.22 + cov - 0.9 * np.exp(-((x - mid[0]) ** 2 + (y - mid[2]) ** 2) / 1500 ** 2) - 0.75 * np.clip((s - 6000) / 22000, 0, 1) ** 0.7      # (thicker here, thinner there; none in front of the sun; and fewer a long way off, or they'd stand in rows along the bottom)
-        p = [(x + ax) / CELL, (y + ay) / CELL, np.clip(z * NZ - 0.5, 0, NZ - 1)]; q = at(D, p); de = np.clip(q + c * (q > 0.001), 0, 1.0); st = np.minimum(DEEP / n / up, 700.0); a = 1 - np.exp(-de * EXT * st); o = at(sh, p) * np.clip(1 + c, 0.1, 1.3)
+        p = [(x + ax) / CELL, (y + ay) / CELL, np.clip(z * NZ - 0.5, 0, NZ - 1)]; q = at(D, p)
+        u1, u2 = 1250 / 96, 420 / 96; X1, Y1 = x + ax * 0.7 + 0.30 * H, y + ay * 0.7; b1 = at(P1, [X1 / u1, Y1 / u1, np.broadcast_to(H, x.shape) / u1]); b2 = at(P2, [(X1 + 14 * b1) / u2, (Y1 - 14 * b1) / u2, np.broadcast_to(H, x.shape) / u2]); bil = b1 + 0.55 * b2 * np.clip(1.5 - s / 16000, 0, 1)
+        de = np.clip(q + c * (q > 0.001) + PUFF * bil * (q > 0.001) * (1 - 0.55 * q), 0, 1.0); st = np.minimum(DEEP / n / up, 700.0); a = 1 - np.exp(-de * EXT * st); o = at(sh, p) * np.clip(1 + c, 0.1, 1.3) * np.clip(1 - 0.16 * bil, 0.4, 1.6)
         sun = 4 * math.pi * (ph[0] * np.exp(-o) + 0.55 * ph[1] * np.exp(-o * 0.32) + 0.62 * ph[2] * np.exp(-o * 0.07)); S += t * a * sun; K += t * a * (0.45 + 0.55 * z); t *= 1 - a
     return t, S, K, dist(BASE)
 def streaks(d):
