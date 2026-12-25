@@ -1,0 +1,9 @@
+pl_ma_4 13s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_ma_4 13s RESULT v1 sandybay 0 Mbps menu 1500: title 295 pressed 6333 ready 8785 (2452 after) in 10810 (4477 after) all 10896 | MB down by ready 62.9 by in 62.9 files 283 total 83.4 | busy 1764 worst 308 after ready worst 88
+pl_ma_4 13s  marks menu-done 4878 | models-in 4879 | level 5099 | go 6329 | atlas 6671 | spawns 6922 | photos 6966 | warmup 7106 | warm-tex 7559 | warm-refl 8059 | warm-geo 8062 | warm-frame 8662 | waiting 8778 | chosen 8778 | ready 8780 | family 8835 | in-lisa 8836 | in-joan 9256 | in-tommy 9548 | in-karen 9758 | in-paul 9995 | in-michael 10250 | in-sophie 10399 | in-jimmy 10601 | photos-late 10793
+pl_ma_4 13s  while choosing: busy 60 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_ma_4 13s  long 6345+308 6671+204 6968+237 7275+193 7607+273
+pl_ma_4 13s  gpu {"shaders":104,"texs":204,"geos":343,"heap":294,"peak":[522,"xm:all-in"],"now":517}
+pl_ma_4 13s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 8: 12.4; family 18: 12.0; js 211: 2.4; surfaces 2: 1.7; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_ma_4 14s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
