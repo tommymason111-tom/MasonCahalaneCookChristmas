@@ -1,0 +1,19 @@
+tsb2 14s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+tsb2 21s dining_a draws 356 triangles 700411
+tsb2 22s dining_b draws 161 triangles 437496
+tsb2 24s dining_c draws 218 triangles 531874
+tsb2 25s dining_d draws 257 triangles 569686
+tsb2 28s gardenroom_a draws 369 triangles 747392
+tsb2 29s gardenroom_b draws 136 triangles 258058
+tsb2 30s gardenroom_c draws 180 triangles 370225
+tsb2 31s gardenroom_d draws 235 triangles 533302
+tsb2 34s utility_a draws 346 triangles 671330
+tsb2 35s utility_b draws 175 triangles 457150
+tsb2 37s utility_c draws 308 triangles 644713
+tsb2 39s utility_d draws 180 triangles 440229
+tsb2 41s study_a draws 303 triangles 603702
+tsb2 42s study_b draws 188 triangles 475480
+tsb2 44s study_c draws 310 triangles 628921
+tsb2 45s study_d draws 192 triangles 436774
+tsb2 45s memory {"geometries":442,"textures":248}
+tsb2 45s PROBLEMS 2 warning sharper: strips could not be checked
