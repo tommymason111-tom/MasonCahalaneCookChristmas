@@ -1,2 +1,0 @@
-plg_mk3 7s made 27.2 MB of words in 3074 ms
-plg_mk3 7s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
