@@ -1,0 +1,36 @@
+mvd2_tewkes 33s SAYS built ahead ReferenceError: still is not defined
+    at http://localhost:43965/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:43965/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:43965/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:43965/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:43965/
+mvd2_tewkes 44s SAYS built ReferenceError: still is not defined
+    at http://localhost:43965/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:43965/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:43965/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:43965/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:43965/js/xma
+mvd2_tewkes 60s SAYS built ahead ReferenceError: still is not defined
+    at http://localhost:43965/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:43965/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:43965/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:43965/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:43965/
+mvd2_tewkes 69s SAYS built ReferenceError: still is not defined
+    at http://localhost:43965/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:43965/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:43965/js/xmas/details.js?v=e33362e878:134:92)
+    at Object.build (http://localhost:43965/js/xmas/details.js?v=e33362e878:149:55)
+    at getOn (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1078:46)
+    at async Promise.all (index 1)
+    at async makeWorld (http://localhost:43965/js/xmas/main.js?v=6229fbda9c:1138:123)
+    at async buildWorld (http://localhost:43965/js/xma
