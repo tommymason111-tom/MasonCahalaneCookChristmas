@@ -9,3 +9,11 @@ a18.3 113s h next draws 239 triangles 712586 mid 241,713542 {"walls":630,"near":
 a18.3 113s v next draws 132 triangles 331629 
 a18.3 125s h pebble draws 309 triangles 1058724 mid 309,1058728 {"walls":630,"near":48,"from":36,"asked":170,"hid":21,"ready":true}
 a18.3 125s v pebble draws 236 triangles 759257 
+a18.3 141s h over draws 283 triangles 1187447 mid 283,1187447 {"walls":630,"near":48,"from":36,"asked":151,"hid":17,"ready":true}
+a18.3 141s v over draws 160 triangles 569999 
+a18.3 153s h club draws 218 triangles 769468 mid 222,778451 {"walls":630,"near":48,"from":36,"asked":120,"hid":16,"ready":true}
+a18.3 153s v club draws 121 triangles 407651 
+a18.3 163s h prom draws 188 triangles 547069 mid 188,547073 {"walls":630,"near":48,"from":36,"asked":104,"hid":17,"ready":true}
+a18.3 163s v prom draws 94 triangles 223838 
+a18.3 163s memory {"geometries":556,"textures":385}
+a18.3 163s PROBLEMS 1 warning sharper: strips could not be checked
