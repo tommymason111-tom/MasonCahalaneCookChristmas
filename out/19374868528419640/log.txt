@@ -1,0 +1,19 @@
+c0 44s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+c0 59s bay draws 256 triangles 758412
+c0 60s planter2 draws 222 triangles 706307
+c0 62s palm1 draws 142 triangles 435938
+c0 63s palm2 draws 156 triangles 565688
+c0 64s shrub1 draws 145 triangles 478430
+c0 65s shrub3 draws 145 triangles 485255
+c0 66s shrub2 draws 179 triangles 708075
+c0 67s shrub1b draws 197 triangles 863343
+c0 68s rose draws 144 triangles 477545
+c0 70s garland draws 153 triangles 583407
+c0 71s houseplant draws 177 triangles 650561
+c0 72s sidevase draws 143 triangles 478328
+c0 73s twigvase draws 150 triangles 578314
+c0 74s tree2 draws 104 triangles 254943
+c0 75s holly draws 149 triangles 574851
+c0 76s hallvase draws 163 triangles 514863
+c0 76s memory {"geometries":479,"textures":338}
+c0 76s PROBLEMS 1 warning sharper: strips could not be checked
