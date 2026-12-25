@@ -7,3 +7,11 @@ a17.1 98s h drive draws 382 triangles 1251792 mid 383,1268452 {"walls":630,"near
 a17.1 98s v drive draws 301 triangles 773011 
 a17.1 108s h far draws 266 triangles 746502 mid 266,746510 {"walls":630,"near":48,"from":36,"asked":145,"hid":16,"ready":true}
 a17.1 108s v far draws 135 triangles 348875 
+a17.1 128s h sky draws 470 triangles 1998716 mid 470,1998720 {"walls":630,"near":48,"from":36,"asked":280,"hid":50,"ready":true}
+a17.1 128s v sky draws 331 triangles 915194 
+a17.1 148s h x_rail draws 315 triangles 1503819 mid 315,1503823 {"walls":630,"near":48,"from":36,"asked":170,"hid":19,"ready":true}
+a17.1 148s v x_rail draws 162 triangles 726442 
+a17.1 162s h x_nwin draws 259 triangles 1050895 mid 263,1050951 {"walls":630,"near":48,"from":36,"asked":141,"hid":17,"ready":true}
+a17.1 162s v x_nwin draws 134 triangles 426438 
+a17.1 162s memory {"geometries":534,"textures":383}
+a17.1 162s PROBLEMS 1 warning sharper: strips could not be checked
