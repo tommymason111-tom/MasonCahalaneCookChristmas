@@ -1,0 +1,14 @@
+f2cquest 10s in
+f2cquest 17s c_bedlamps 7010
+f2cquest 20s c_bedlamp1 2232
+f2cquest 22s c_bedlamp2 2350
+f2cquest 24s c_studylamp 2485
+f2cquest 26s c_gardenlamp 1570
+f2cquest 29s c_sofas 2855
+f2cquest 34s c_sofas2 5049
+f2cquest 36s c_chairs 2123
+f2cquest 39s c_chairs2 2753
+f2cquest 41s c_nanbed 2046
+f2cquest 43s c_sideboard 1864
+f2cquest 45s c_under 2333
+f2cquest 45s PROBLEMS 1 warning sharper: strips could not be checked
