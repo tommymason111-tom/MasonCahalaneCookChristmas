@@ -8,3 +8,8 @@ INCV 62s person {"held":true,"st":"fly","st2":"pop","st3":"potter"}
 INCV 62s walk {"half":0.47,"turned":0.52}
 INCV 63s menu {"still":true,"hot":2,"ho":[5.56,1.98,2.2],"hd":[0.97,0.23,-0.12],"mp":[6.99,1.91,1.92],"ry":[0.334,0.208,0.082],"dn":1.21,"shut":false,"rows":["CARRY ON","TAKE THE HEADSET OFF","START AGAIN"]}
 INCV 95s two {"ok":false,"level":1,"calls":12,"tri":30738}
+INCV 127s three {"ok":false,"level":1,"calls":12,"tri":30738}
+INCV 131s up {"out":["1 5.52,2.25,2.21","1 5.52,2.25,2.21","1 5.52,2.25,2.21"],"at1":[5.52,2.25,2.21],"at2":[5.52,2.25,2.21],"home":false,"moved":[0,0,0,0],"worn":false,"ui":false,"hands":["false/true","false/true"],"geo":29,"tex":14,"spin":false}
+INCV 137s again [[-6,-1,true],[0,0,true]]
+INCV 144s clear {"ok":true,"inside":false,"state":"off","dark":0,"worn":true,"moved":[0,0],"lost":0,"people":[]}
+INCV 144s no errors
