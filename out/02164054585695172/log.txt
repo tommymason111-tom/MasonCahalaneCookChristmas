@@ -1,0 +1,12 @@
+mrq4 64s ready {"ok":true,"ms":25401,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.600000023841858,"s":0.9130596192780313,"eyeB":[0.011,1.747,0.11]}
+mrq4 74s suit mighty
+mrq4 75s yellow:stand:1.7 {"name":"yellow","pose":"stand","panes":"-8.81 -0.57 | -8.78 0.37 | -8.81 1.31 | -8.78 2.25","on":"yellow","bits":4,"away":3.32,"spent":0.37,"tris":71701,"picks":"44501 27200","n":2,"waiting":0,"who":[],"s":0.924,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-7.59,0,0.4],"head":[-7.08,2.25,0.37],"up":0}
+mrq4 89s drawn {"calls":262,"tris":991174}
+mrq4 90s yellow:door:1.7 {"name":"yellow","pose":"door","door":"the wardrobe","panes":"-8.81 -0.57 | -8.78 0.37 | -8.81 1.31 | -8.78 2.25","on":"yellow","bits":4,"away":3.32,"spent":0.3,"tris":76700,"picks":"44501 27200 4999","n":3,"waiting":0,"who":["teddy"],"s":0.924,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-7.59,0,0.39],"head":[-7.08,2.25,0.37],"up":0}
+mrq4 95s drawn {"calls":268,"tris":1103200}
+mrq4 96s hall:small:0.6 {"name":"hall","pose":"small","door":"the wardrobe","panes":"-1.44 0.09","on":"hall","bits":1,"away":1.16,"spent":0.31,"tris":55282,"picks":"55282","n":1,"waiting":0,"who":[],"s":0.416,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-3.47,0,-1.3],"head":[-1.44,1.37,-0.51],"up":0}
+mrq4 104s drawn {"calls":280,"tris":1273754}
+mrq4 105s red:walk:1.6 {"name":"red","pose":"walk","walk":{"biggest":0.052,"jumps":3},"door":"the wardrobe","panes":"-8.84 -3.04 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":3.12,"spent":0.32,"tris":27641,"picks":"27641","n":1,"waiting":0,"who":[],"s":0.924,"eyeOff":0.015,"handOff":[0.543,0.546],"bob":-0.01,"root":[-7.76,0,-4.68],"head":[-7.24,2.25,-4.32],"up":0}
+mrq4 112s drawn {"calls":270,"tris":850954}
+mrq4 113s cost {"inFront":0.4,"none":0}
+mrq4 113s no errors
