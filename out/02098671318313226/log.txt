@@ -1,9 +1,0 @@
-hrstrong3 8s SAYS sharper: strips could not be checked
-hrstrong3 22s ahead {"warmed":"done","ms":8553,"textures":[244,263],"sky":true}
-hrstrong3 22s on ["mighty",456,"effects 1, solid 1, moves 224, suit 274, pictures 436","walls ready true"]
-hrstrong3 22s stamp {"a":[null,0,0],"b":[0.49999999999999994,0,10],"lit":true,"grounded":true,"at":[-7.2,1.8,-15.9]}
-hrstrong3 23s punch [[0,0,1,true]]
-hrstrong3 32s car {"best":{"x":3.6565,"z":3.5200000000000005,"yaw":-1.5707963267948966,"free":true},"id":"captur","held":true,"up":2.05}
-hrstrong3 35s throw {"holding":false,"flew":1.8,"holes":0,"backTo":0,"off":null}
-hrstrong3 36s again ["sunny",448,"effects 8, solid 8, moves 85, suit 295, pictures 428"]
-hrstrong3 36s PROBLEMS 1 warning sharper: strips could not be checked
