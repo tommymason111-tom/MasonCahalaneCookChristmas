@@ -1,8 +1,0 @@
-PLb2 9s SAYS sharper: strips could not be checked
-PLb2 10s SAYS sharper: strips could not be checked
-PLb2 16s in the front room: {"stood":[-3.35,1.57,-2.05],"indoors":true,"fromTheWindow":1.61,"sideways":0.11,"found":true,"turned":0}
-PLb2 26s tapped: {"finger":[215,369],"turned":0.46}
-PLb2 28s and on: {"turned":1}
-PLb2 30s tapped again: {"turned":0}
-PLb2 34s the other blinds, each from inside: {"the bathroom blind":"0 > 1","the office blind":"0 > 1","the kitchen blind":"0 > 1","Nan's blind":"0 > 1","the spare room blind":"0 > 1"}
-PLb2 34s PROBLEMS 2 warning sharper: strips could not be checked
