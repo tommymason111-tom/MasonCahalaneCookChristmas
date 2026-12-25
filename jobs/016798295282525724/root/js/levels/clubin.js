@@ -96,6 +96,7 @@ async function shape(F, r) {      // (a bit at a time: you're driving up to it)
 }
 
 // ---------------------------------------------------------------- it
+const facing = (p, nx, nz) => { p.nx = nx; p.nz = nz; return true; };      // (out(): which way what it was in faces)
 export class ClubInside {
   constructor(root, spec = CLUB) {
     this.near = false; this.state = 'away'; this.pool = null; this.gen = 0; this.pieces = []; this.t = 0; this.again = 0; const g = this.group = new THREE.Group(); g.name = 'the clubhouse, inside'; g.position.set(spec.x, 0, spec.z); g.rotation.y = spec.ry; g.updateMatrixWorld(true); g.matrixAutoUpdate = false; g.visible = false; g.userData.live = g.userData.park = true; root.add(g);
@@ -130,17 +131,17 @@ export class ClubInside {
   // ---- what's solid
   solids() { return this.things.filter(b => b.y0 < 0.6).map(b => ({ x: CLUB.x + b.x * C + b.z * N, z: CLUB.z - b.x * N + b.z * C, w: b.hw * 2, d: b.hd * 2, ry: b.ry + CLUB.ry, y1: b.y1 })); }
   // (p: { a, b } in the building's own metres, moved out of anything solid lower than y; true if it was in something)
-  out(p, wide, y, lo = wide) { let hit = false; const n = (nx, nz) => { p.nx = nx; p.nz = nz; hit = true; }, W = wide;
+  out(p, wide, y, lo = wide) { let hit = false; const W = wide;
     for (const q of this.things) { if (y > q.y1 - 0.02 || y < q.y0 - 0.02) continue; const r = q.y1 > 1.6 ? W : lo, dx = p.a - q.x, dz = p.b - q.z; if (dx * dx + dz * dz > (q.r + r) ** 2) continue; const u = dx * q.c - dz * q.s, w = dx * q.s + dz * q.c, cu = Math.min(q.hw, Math.max(-q.hw, u)), cw = Math.min(q.hd, Math.max(-q.hd, w)), eu = u - cu, ew = w - cw, d = Math.hypot(eu, ew); if (d >= r) continue; let nu, nw, k;
       if (d > 1e-5) { nu = eu / d; nw = ew / d; k = r - d; } else if (q.hw - Math.abs(u) < q.hd - Math.abs(w)) { nu = Math.sign(u || 1); nw = 0; k = q.hw - Math.abs(u) + r; } else { nu = 0; nw = Math.sign(w || 1); k = q.hd - Math.abs(w) + r; }
-      const X = nu * q.c + nw * q.s, Z = -nu * q.s + nw * q.c; p.a += X * k; p.b += Z * k; n(X, Z); }
+      const X = nu * q.c + nw * q.s, Z = -nu * q.s + nw * q.c; p.a += X * k; p.b += Z * k; p.nx = X; p.nz = Z; hit = true; }
     const r = W, way = D.w / 2 - r;
     if (p.a > P.x1 - r && Math.abs(p.b - D.z) < D.w / 2) {      // (the doorway: between its posts; shut in your face if the doors are)
-      if (!(DOORS.length && DOORS[0].open > 0.3)) { p.a = P.x1 - r; n(-1, 0); } else if (p.a > P.x1 - 0.02 && Math.abs(p.b - D.z) > way) { const q = Math.sign(p.b - D.z); p.b = D.z + q * way; n(0, -q); } }
+      if (!(DOORS.length && DOORS[0].open > 0.3)) { p.a = P.x1 - r; hit = facing(p, -1, 0); } else if (p.a > P.x1 - 0.02 && Math.abs(p.b - D.z) > way) { const q = Math.sign(p.b - D.z); p.b = D.z + q * way; hit = facing(p, 0, -q); } }
     else if (p.a > R.x1 - r && p.b > P.z0 && p.b < P.z1) {      // (the porch)
-      if (p.a > P.x1 - r) { p.a = P.x1 - r; n(-1, 0); } if (p.a > R.x1) { if (p.b < P.z0 + r) { p.b = P.z0 + r; n(0, 1); } if (p.b > P.z1 - r) { p.b = P.z1 - r; n(0, -1); } } }
-    else { if (p.a > R.x1 - r) { p.a = R.x1 - r; n(-1, 0); } if (p.b < R.z0 + r) { p.b = R.z0 + r; n(0, 1); } if (p.b > R.z1 - r) { p.b = R.z1 - r; n(0, -1); }
-      if (p.a < BACK + r) { p.a = BACK + r; n(1, 0); } }
+      if (p.a > P.x1 - r) { p.a = P.x1 - r; hit = facing(p, -1, 0); } if (p.a > R.x1) { if (p.b < P.z0 + r) { p.b = P.z0 + r; hit = facing(p, 0, 1); } if (p.b > P.z1 - r) { p.b = P.z1 - r; hit = facing(p, 0, -1); } } }
+    else { if (p.a > R.x1 - r) { p.a = R.x1 - r; hit = facing(p, -1, 0); } if (p.b < R.z0 + r) { p.b = R.z0 + r; hit = facing(p, 0, 1); } if (p.b > R.z1 - r) { p.b = R.z1 - r; hit = facing(p, 0, -1); }
+      if (p.a < BACK + r) { p.a = BACK + r; hit = facing(p, 1, 0); } }
     return hit; }
   roof(x, z) { const a = this.local(x, z)[0], H = CLUB.ceil; return a > H.beam[0] - 0.15 && a < H.beam[1] + 0.15 ? H.beamY : Math.min(H.joist, a < H.beam[0] ? H.back : H.front); }      // (what's over your head when you jump: ../jump.js)
   push(at, r = 0.22, lo = r) { const [a, b] = this.local(at.x, at.z), p = { a, b }; let hit = false; for (let i = 0; i < 3 && this.out(p, r, 0.3, lo); i++) hit = true; if (hit) { at.x = CLUB.x + p.a * C + p.b * N; at.z = CLUB.z - p.a * N + p.b * C; } return hit; }
