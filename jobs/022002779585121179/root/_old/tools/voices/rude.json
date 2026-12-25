@@ -1,0 +1,1817 @@
+{
+ "lines": [
+  {
+   "who": "hettie",
+   "bank": "light",
+   "line": "Ow! You cheeky little sod!",
+   "id": "1172l7f",
+   "say": "Ow! You cheeky little sod!"
+  },
+  {
+   "who": "hettie",
+   "bank": "light",
+   "line": "Bugger off, you horror!",
+   "id": "1ke0w8w",
+   "say": "Bugger off, you horror!"
+  },
+  {
+   "who": "hettie",
+   "bank": "wallop",
+   "line": "Bloody hell! I saw stars!",
+   "id": "1ffw3ua",
+   "say": "Bloody hell! I saw stars!"
+  },
+  {
+   "who": "hettie",
+   "bank": "wallop",
+   "line": "I'm writing that down, you git!",
+   "id": "1ssqw8p",
+   "say": "I'm writing that down, you git!"
+  },
+  {
+   "who": "hettie",
+   "bank": "thrown",
+   "line": "Flung about like a bloody cushion!",
+   "id": "5sze3",
+   "say": "Flung about like a bloody cushion!"
+  },
+  {
+   "who": "hettie",
+   "bank": "car",
+   "line": "It's five miles an hour, knobhead!",
+   "id": "14lar4",
+   "say": "It's five miles an hour, knobhead!"
+  },
+  {
+   "who": "hettie",
+   "bank": "food",
+   "line": "Who's throwing their bloody dinner?",
+   "id": "1r9ie9z",
+   "say": "Who's throwing their bloody dinner?"
+  },
+  {
+   "who": "hettie",
+   "bank": "wet",
+   "line": "My hair's had it, you git!",
+   "id": "yl7y1l",
+   "say": "My hair's had it, you git!"
+  },
+  {
+   "who": "hettie",
+   "bank": "again",
+   "line": "You AGAIN? Oh, sod off!",
+   "id": "8qc6nm",
+   "say": "You AGAIN? Oh, sod off!"
+  },
+  {
+   "who": "hettie",
+   "bank": "third",
+   "line": "Three times! You absolute arse!",
+   "id": "1iw9xjm",
+   "say": "Three times! You absolute arse!"
+  },
+  {
+   "who": "hettie",
+   "bank": "cross",
+   "line": "What the FUCK was that for?!",
+   "id": "z88hj0",
+   "say": "What the fuck was that for?!"
+  },
+  {
+   "who": "hettie",
+   "bank": "oi",
+   "line": "I SAW that, you rotten sod!",
+   "id": "q7k4nc",
+   "say": "I saw that, you rotten sod!"
+  },
+  {
+   "who": "ivy",
+   "bank": "light",
+   "line": "Ow! What the hell was that?",
+   "id": "1lp1beh",
+   "say": "Ow! What the hell was that?"
+  },
+  {
+   "who": "ivy",
+   "bank": "light",
+   "line": "Hands off, you cheeky git!",
+   "id": "u5lunz",
+   "say": "Hands off, you cheeky git!"
+  },
+  {
+   "who": "ivy",
+   "bank": "wallop",
+   "line": "Bloody hell! Fetch me an ice pack!",
+   "id": "15f5x5i",
+   "say": "Bloody hell! Fetch me an ice pack!"
+  },
+  {
+   "who": "ivy",
+   "bank": "wallop",
+   "line": "I'd not bandage you, you sod!",
+   "id": "kuyrdj",
+   "say": "I'd not bandage you, you sod!"
+  },
+  {
+   "who": "ivy",
+   "bank": "thrown",
+   "line": "I'm a nurse, not a bloody frisbee!",
+   "id": "1p3onu",
+   "say": "I'm a nurse, not a bloody frisbee!"
+  },
+  {
+   "who": "ivy",
+   "bank": "car",
+   "line": "Eyes on the road, you tosser!",
+   "id": "ad2fx9",
+   "say": "Eyes on the road, you tosser!"
+  },
+  {
+   "who": "ivy",
+   "bank": "food",
+   "line": "You EAT it, you daft sod!",
+   "id": "8ai8u8",
+   "say": "You eat it, you daft sod!"
+  },
+  {
+   "who": "ivy",
+   "bank": "wet",
+   "line": "I'm bloody dripping here!",
+   "id": "1r3qo5f",
+   "say": "I'm bloody dripping here!"
+  },
+  {
+   "who": "ivy",
+   "bank": "again",
+   "line": "You again? Piss off, darling!",
+   "id": "3jej95",
+   "say": "You again? Piss off, darling!"
+  },
+  {
+   "who": "ivy",
+   "bank": "third",
+   "line": "Three times? You're taking the piss!",
+   "id": "wg3672",
+   "say": "Three times? You're taking the piss!"
+  },
+  {
+   "who": "ivy",
+   "bank": "cross",
+   "line": "Fucking hell, darling! What was THAT for?",
+   "id": "1oom2hl",
+   "say": "Fucking hell, darling! What was that for?"
+  },
+  {
+   "who": "ivy",
+   "bank": "oi",
+   "line": "Leave them be, you rotten git!",
+   "id": "2bsitp",
+   "say": "Leave them be, you rotten git!"
+  },
+  {
+   "who": "len",
+   "bank": "light",
+   "line": "Oi! Bugger off!",
+   "id": "16lxcz0",
+   "say": "Oi! Bugger off!"
+  },
+  {
+   "who": "len",
+   "bank": "light",
+   "line": "Leave off, you daft sod!",
+   "id": "1prybi2",
+   "say": "Leave off, you daft sod!"
+  },
+  {
+   "who": "len",
+   "bank": "wallop",
+   "line": "Bloody hell. End of the line.",
+   "id": "tlepbu",
+   "say": "Bloody hell. End of the line."
+  },
+  {
+   "who": "len",
+   "bank": "wallop",
+   "line": "Ding bloody dong! Who hit me?",
+   "id": "18csibf",
+   "say": "Ding bloody dong! Who hit me?"
+  },
+  {
+   "who": "len",
+   "bank": "thrown",
+   "line": "That's no bloody way to travel!",
+   "id": "1490cqf",
+   "say": "That's no bloody way to travel!"
+  },
+  {
+   "who": "len",
+   "bank": "car",
+   "line": "Learn to bloody drive, you tosser!",
+   "id": "alc7iv",
+   "say": "Learn to bloody drive, you tosser!"
+  },
+  {
+   "who": "len",
+   "bank": "food",
+   "line": "Oi! No bloody eating on the bus!",
+   "id": "10uc68f",
+   "say": "Oi! No bloody eating on the bus!"
+  },
+  {
+   "who": "len",
+   "bank": "wet",
+   "line": "It's pissing it down in here!",
+   "id": "1183j9g",
+   "say": "It's pissing it down in here!"
+  },
+  {
+   "who": "len",
+   "bank": "again",
+   "line": "You again? Sod right off.",
+   "id": "kweby",
+   "say": "You again? Sod right off."
+  },
+  {
+   "who": "len",
+   "bank": "third",
+   "line": "Right, you're off the bloody bus!",
+   "id": "1mq0hii",
+   "say": "Right, you're off the bloody bus!"
+  },
+  {
+   "who": "len",
+   "bank": "cross",
+   "line": "What the fuck was that, a speed bump?",
+   "id": "1c5zs4c",
+   "say": "What the fuck was that, a speed bump?"
+  },
+  {
+   "who": "len",
+   "bank": "oi",
+   "line": "Oi, knobhead! Pack it in!",
+   "id": "1nkjh1a",
+   "say": "Oi, knobhead! Pack it in!"
+  },
+  {
+   "who": "harold",
+   "bank": "light",
+   "line": "I say! Bugger off!",
+   "id": "yxcd06",
+   "say": "I say! Bugger off!"
+  },
+  {
+   "who": "harold",
+   "bank": "light",
+   "line": "How bloody DARE you!",
+   "id": "1wjmy4c",
+   "say": "How bloody dare you!"
+  },
+  {
+   "who": "harold",
+   "bank": "wallop",
+   "line": "Bollocks to that! Order! Order!",
+   "id": "11c2uh9",
+   "say": "Bollocks to that! Order! Order!"
+  },
+  {
+   "who": "harold",
+   "bank": "wallop",
+   "line": "That was bloody out of order!",
+   "id": "1c9ir2c",
+   "say": "That was bloody out of order!"
+  },
+  {
+   "who": "harold",
+   "bank": "thrown",
+   "line": "I've never been so bloody airborne!",
+   "id": "17moiy0",
+   "say": "I've never been so bloody airborne!"
+  },
+  {
+   "who": "harold",
+   "bank": "car",
+   "line": "You drive like an absolute arse!",
+   "id": "u1sbzx",
+   "say": "You drive like an absolute arse!"
+  },
+  {
+   "who": "harold",
+   "bank": "food",
+   "line": "That's my best bloody suit!",
+   "id": "3m4t11",
+   "say": "That's my best bloody suit!"
+  },
+  {
+   "who": "harold",
+   "bank": "wet",
+   "line": "I am bloody drenched, you oaf!",
+   "id": "kixn48",
+   "say": "I am bloody drenched, you oaf!"
+  },
+  {
+   "who": "harold",
+   "bank": "again",
+   "line": "Not you again! Oh, piss off!",
+   "id": "q13iky",
+   "say": "Not you again! Oh, piss off!",
+   "keep": [
+    [
+     0,
+     3.6
+    ]
+   ]
+  },
+  {
+   "who": "harold",
+   "bank": "third",
+   "line": "All in favour of you sodding off?",
+   "id": "1kyex46",
+   "say": "All in favour of you sodding off?"
+  },
+  {
+   "who": "harold",
+   "bank": "cross",
+   "line": "I beg your fucking PARDON?",
+   "id": "1ghmb51",
+   "say": "I beg your fucking PARDON?"
+  },
+  {
+   "who": "harold",
+   "bank": "oi",
+   "line": "Unhand them, you utter knobhead!",
+   "id": "1u54lw3",
+   "say": "Unhand them, you utter knobhead!"
+  },
+  {
+   "who": "queenie",
+   "bank": "light",
+   "line": "Oi! Watch it, you cheeky sod!",
+   "id": "eezwd9",
+   "say": "Oi! Watch it, you cheeky sod!"
+  },
+  {
+   "who": "queenie",
+   "bank": "light",
+   "line": "Ow! Do you want a bloody slap?",
+   "id": "1aqkbqr",
+   "say": "Ow! Do you want a bloody slap?"
+  },
+  {
+   "who": "queenie",
+   "bank": "wallop",
+   "line": "Right, you're bloody BARRED!",
+   "id": "1iptek",
+   "say": "Right, you're bloody BARRED!"
+  },
+  {
+   "who": "queenie",
+   "bank": "wallop",
+   "line": "Is that all you've got, tosser?",
+   "id": "1ev85xh",
+   "say": "Is that all you've got, tosser?"
+  },
+  {
+   "who": "queenie",
+   "bank": "thrown",
+   "line": "I throw people out, you arse! ME!",
+   "id": "1wgsfa9",
+   "say": "I throw people out, you arse! Me!"
+  },
+  {
+   "who": "queenie",
+   "bank": "car",
+   "line": "This isn't a bloody drive-through!",
+   "id": "1b0kq39",
+   "say": "This isn't a bloody drive-through!"
+  },
+  {
+   "who": "queenie",
+   "bank": "food",
+   "line": "The kitchen's shut, knobhead!",
+   "id": "15iadxl",
+   "say": "The kitchen's shut, knobhead!"
+  },
+  {
+   "who": "queenie",
+   "bank": "wet",
+   "line": "That's good drink, you daft sod!",
+   "id": "1q9ew4q",
+   "say": "That's good drink, you daft sod!"
+  },
+  {
+   "who": "queenie",
+   "bank": "again",
+   "line": "You again? Piss off home!",
+   "id": "17ucnc9",
+   "say": "You again? Piss off home!"
+  },
+  {
+   "who": "queenie",
+   "bank": "third",
+   "line": "Right! Where's my bloody big mop?",
+   "id": "78adej",
+   "say": "Right! Where's my bloody big mop?"
+  },
+  {
+   "who": "queenie",
+   "bank": "cross",
+   "line": "Do you want to WEAR this fucking pint?",
+   "id": "jslo72",
+   "say": "Do you want to wear this fucking pint?"
+  },
+  {
+   "who": "queenie",
+   "bank": "oi",
+   "line": "Oi! Not in MY bloody pub!",
+   "id": "3jolo9",
+   "say": "Oi! Not in my bloody pub!"
+  },
+  {
+   "who": "cyril",
+   "bank": "light",
+   "line": "Oi! Sod off!",
+   "id": "19207qq",
+   "say": "Oi! Sod off!"
+  },
+  {
+   "who": "cyril",
+   "bank": "light",
+   "line": "Mind the bloody pint!",
+   "id": "g95ysx",
+   "say": "Mind the bloody pint!"
+  },
+  {
+   "who": "cyril",
+   "bank": "wallop",
+   "line": "Bugger. I was nearly asleep.",
+   "id": "13gf3rs",
+   "say": "Bugger. I was nearly asleep."
+  },
+  {
+   "who": "cyril",
+   "bank": "wallop",
+   "line": "Ow! My bloody arse!",
+   "id": "ya87z5",
+   "say": "Ow! My bloody arse!"
+  },
+  {
+   "who": "cyril",
+   "bank": "thrown",
+   "line": "Land me near the bar, you git!",
+   "id": "oddjkc",
+   "say": "Land me near the bar, you git!"
+  },
+  {
+   "who": "cyril",
+   "bank": "car",
+   "line": "Bloody hell! Who's driving?",
+   "id": "q2q8yq",
+   "say": "Bloody hell! Who's driving?"
+  },
+  {
+   "who": "cyril",
+   "bank": "food",
+   "line": "Ooh. Is that bloody pie?",
+   "id": "u2tycy",
+   "say": "Ooh. Is that bloody pie?"
+  },
+  {
+   "who": "cyril",
+   "bank": "wet",
+   "line": "Waste of beer, you sod!",
+   "id": "4wql88",
+   "say": "Waste of beer, you sod!"
+  },
+  {
+   "who": "cyril",
+   "bank": "again",
+   "line": "You again? Bugger off.",
+   "id": "18insrs",
+   "say": "You again? Bugger off."
+  },
+  {
+   "who": "cyril",
+   "bank": "third",
+   "line": "I'm too full for this shit.",
+   "id": "7qoe0",
+   "say": "I'm too full for this shit."
+  },
+  {
+   "who": "cyril",
+   "bank": "cross",
+   "line": "I was fucking COMFY!",
+   "id": "11bsekn",
+   "say": "I was fucking COMFY!"
+  },
+  {
+   "who": "cyril",
+   "bank": "oi",
+   "line": "Pack it in, you tosser!",
+   "id": "b4p2lk",
+   "say": "Pack it in, you tosser!"
+  },
+  {
+   "who": "marge",
+   "bank": "light",
+   "line": "Shhh! I mean, piss off!",
+   "id": "1ywo1xy",
+   "say": "Shhh! I mean, piss off!"
+  },
+  {
+   "who": "marge",
+   "bank": "light",
+   "line": "Ow! You ill-mannered sod!",
+   "id": "13ertom",
+   "say": "Ow! You ill-mannered sod!"
+  },
+  {
+   "who": "marge",
+   "bank": "wallop",
+   "line": "That's a bloody big fine!",
+   "id": "1ts11np",
+   "say": "That's a bloody big fine!"
+  },
+  {
+   "who": "marge",
+   "bank": "wallop",
+   "line": "Bollocks! I've dropped a stitch!",
+   "id": "11j29cb",
+   "say": "Bollocks! I've dropped a stitch!"
+  },
+  {
+   "who": "marge",
+   "bank": "thrown",
+   "line": "Who flings a bloody librarian?",
+   "id": "a6a3yp",
+   "say": "Who flings a bloody librarian?"
+  },
+  {
+   "who": "marge",
+   "bank": "car",
+   "line": "It's a road, not a bowling alley, git!",
+   "id": "veff07",
+   "say": "It's a road, not a bowling alley, git!"
+  },
+  {
+   "who": "marge",
+   "bank": "food",
+   "line": "It's all over my bloody cardigan!",
+   "id": "19yzmb4",
+   "say": "It's all over my bloody cardigan!"
+  },
+  {
+   "who": "marge",
+   "bank": "wet",
+   "line": "I'm soaked to my sodding socks!",
+   "id": "6z21sw",
+   "say": "I'm soaked to my sodding socks!"
+  },
+  {
+   "who": "marge",
+   "bank": "again",
+   "line": "You again? Bugger off and read!",
+   "id": "hmfovc",
+   "say": "You again? Bugger off and read!"
+  },
+  {
+   "who": "marge",
+   "bank": "third",
+   "line": "HOUSE! That's three, you tosser!",
+   "id": "3o9srr",
+   "say": "HOUSE! That's three, you tosser!"
+  },
+  {
+   "who": "marge",
+   "bank": "cross",
+   "line": "Shhh! I mean, what the FUCK?!",
+   "id": "r4ppc5",
+   "say": "Shhh! I mean, what the fuck?!"
+  },
+  {
+   "who": "marge",
+   "bank": "oi",
+   "line": "Do you mind? What an ARSE!",
+   "id": "1rthzr1",
+   "say": "Do you mind? What an arse!"
+  },
+  {
+   "who": "olive",
+   "bank": "light",
+   "line": "Cheeky bugger!",
+   "id": "4u1gm3",
+   "say": "Cheeky bugger!"
+  },
+  {
+   "who": "olive",
+   "bank": "light",
+   "line": "Ow! Mind my bloody toes!",
+   "id": "7qcjxf",
+   "say": "Ow! Mind my bloody toes!"
+  },
+  {
+   "who": "olive",
+   "bank": "wallop",
+   "line": "Five, six, seven, SHIT!",
+   "id": "16idu85",
+   "say": "Five, six, seven, shit!"
+  },
+  {
+   "who": "olive",
+   "bank": "wallop",
+   "line": "Bollocks! I missed my cue!",
+   "id": "16sly2v",
+   "say": "Bollocks! I missed my cue!"
+  },
+  {
+   "who": "olive",
+   "bank": "thrown",
+   "line": "Who taught you to lift, you git?",
+   "id": "1ie3p0b",
+   "say": "Who taught you to lift, you git?"
+  },
+  {
+   "who": "olive",
+   "bank": "car",
+   "line": "You danced right over me, you arse!",
+   "id": "1weyvow",
+   "say": "You danced right over me, you arse!"
+  },
+  {
+   "who": "olive",
+   "bank": "food",
+   "line": "I said flowers, not bloody food!",
+   "id": "oqp1m6",
+   "say": "I said flowers, not bloody food!"
+  },
+  {
+   "who": "olive",
+   "bank": "wet",
+   "line": "I'm not doing bloody Swan Lake!",
+   "id": "rc7wjs",
+   "say": "I'm not doing bloody Swan Lake!"
+  },
+  {
+   "who": "olive",
+   "bank": "again",
+   "line": "You again? Oh, bugger off, dear!",
+   "id": "beaoro",
+   "say": "You again? Oh, bugger off, dear!"
+  },
+  {
+   "who": "olive",
+   "bank": "third",
+   "line": "That's my encore, so piss off!",
+   "id": "1j7rlhl",
+   "say": "That's my encore, so piss off!"
+  },
+  {
+   "who": "olive",
+   "bank": "cross",
+   "line": "That is NOT how you fucking cha-cha!",
+   "id": "1uk5stb",
+   "say": "That is not how you fucking cha-cha!"
+  },
+  {
+   "who": "olive",
+   "bank": "oi",
+   "line": "Boo! Get off, you rotten sod!",
+   "id": "1mhrs9n",
+   "say": "Boo! Get off, you rotten sod!"
+  },
+  {
+   "who": "clive",
+   "bank": "light",
+   "line": "Oi! Piss off, I'm on a break!",
+   "id": "1drd0dv",
+   "say": "Oi! Piss off, I'm on a break!"
+  },
+  {
+   "who": "clive",
+   "bank": "light",
+   "line": "Leave it out, you tosser!",
+   "id": "1c49iir",
+   "say": "Leave it out, you tosser!"
+  },
+  {
+   "who": "clive",
+   "bank": "wallop",
+   "line": "Bollocks! Right in the pocket!",
+   "id": "sxdkvg",
+   "say": "Bollocks! Right in the pocket!"
+  },
+  {
+   "who": "clive",
+   "bank": "wallop",
+   "line": "Bloody hell! Who broke off?",
+   "id": "1lnppap",
+   "say": "Bloody hell! Who broke off?"
+  },
+  {
+   "who": "clive",
+   "bank": "thrown",
+   "line": "Potted by some bloody idiot!",
+   "id": "qp57c1",
+   "say": "Potted by some bloody idiot!"
+  },
+  {
+   "who": "clive",
+   "bank": "car",
+   "line": "You drive like shit, mate!",
+   "id": "1g85zr5",
+   "say": "You drive like shit, mate!"
+  },
+  {
+   "who": "clive",
+   "bank": "food",
+   "line": "That's a foul, you messy sod!",
+   "id": "kc10to",
+   "say": "That's a foul, you messy sod!"
+  },
+  {
+   "who": "clive",
+   "bank": "wet",
+   "line": "I stop leaks for a living, you git!",
+   "id": "i1obbb",
+   "say": "I stop leaks for a living, you git!"
+  },
+  {
+   "who": "clive",
+   "bank": "again",
+   "line": "You again? Do one, knobhead!",
+   "id": "6zui63",
+   "say": "You again? Do one, knobhead!"
+  },
+  {
+   "who": "clive",
+   "bank": "third",
+   "line": "Three fouls! You're bloody out!",
+   "id": "1o1wntu",
+   "say": "Three fouls! You're bloody out!"
+  },
+  {
+   "who": "clive",
+   "bank": "cross",
+   "line": "Son of a BITCH! What was that for?",
+   "id": "jmjjb6",
+   "say": "Son of a BITCH! What was that for?"
+  },
+  {
+   "who": "clive",
+   "bank": "oi",
+   "line": "Oi, knobhead! Wait your turn!",
+   "id": "frx0us",
+   "say": "Oi, knobhead! Wait your turn!"
+  },
+  {
+   "who": "norman",
+   "bank": "light",
+   "line": "Ow. Bugger. Sorry.",
+   "id": "9gk8g2",
+   "say": "Ow. Bugger. Sorry.",
+   "keep": [
+    [
+     0,
+     0.7
+    ],
+    [
+     6.4,
+     7.9
+    ]
+   ]
+  },
+  {
+   "who": "norman",
+   "bank": "light",
+   "line": "Piss off. Please.",
+   "id": "sgfop",
+   "say": "Piss off. Please."
+  },
+  {
+   "who": "norman",
+   "bank": "wallop",
+   "line": "Bloody hell! Pardon my language.",
+   "id": "9bphy2",
+   "say": "Bloody hell! Pardon my language.",
+   "keep": [
+    [
+     0,
+     0.95
+    ],
+    [
+     3.65,
+     5.06
+    ]
+   ]
+  },
+  {
+   "who": "norman",
+   "bank": "wallop",
+   "line": "Outlook: bloody painful.",
+   "id": "nl8x3k",
+   "say": "Outlook: bloody painful."
+  },
+  {
+   "who": "norman",
+   "bank": "thrown",
+   "line": "I did not bloody forecast THAT!",
+   "id": "xuxv84",
+   "say": "I did not bloody forecast that!"
+  },
+  {
+   "who": "norman",
+   "bank": "car",
+   "line": "Oh, bollocks. Was I in your way?",
+   "id": "1smfaon",
+   "say": "Oh, bollocks. Was I in your way?"
+  },
+  {
+   "who": "norman",
+   "bank": "food",
+   "line": "I'd have liked a plate, you sod.",
+   "id": "y0lvu0",
+   "say": "I'd have liked a plate, you sod."
+  },
+  {
+   "who": "norman",
+   "bank": "wet",
+   "line": "I did say scattered bloody showers.",
+   "id": "caziun",
+   "say": "I did say scattered bloody showers."
+  },
+  {
+   "who": "norman",
+   "bank": "again",
+   "line": "You again? Oh, do sod off.",
+   "id": "17a94ng",
+   "say": "You again? Oh, do sod off."
+  },
+  {
+   "who": "norman",
+   "bank": "third",
+   "line": "I'm quite bloody cross now. Sorry.",
+   "id": "2fun5u",
+   "say": "I'm quite bloody cross now. Sorry."
+  },
+  {
+   "who": "norman",
+   "bank": "cross",
+   "line": "Fuck. Sorry. No, actually. FUCK.",
+   "id": "1bxik6m",
+   "say": "Fuck. Sorry. No, actually. Fuck."
+  },
+  {
+   "who": "norman",
+   "bank": "oi",
+   "line": "Steady on, you rotten bugger!",
+   "id": "3w9y5e",
+   "say": "Steady on, you rotten bugger!"
+  },
+  {
+   "who": "pearl",
+   "bank": "light",
+   "line": "Ooh, you cheeky sod! Bracing!",
+   "id": "1cvmi0h",
+   "say": "Ooh, you cheeky sod! Bracing!"
+  },
+  {
+   "who": "pearl",
+   "bank": "light",
+   "line": "Ow! Bloody jellyfish!",
+   "id": "1co4tx6",
+   "say": "Ow! Bloody jellyfish!"
+  },
+  {
+   "who": "pearl",
+   "bank": "wallop",
+   "line": "Bloody hell! That woke me up!",
+   "id": "16665rx",
+   "say": "Bloody hell! That woke me up!"
+  },
+  {
+   "who": "pearl",
+   "bank": "wallop",
+   "line": "I've had bigger waves, you git!",
+   "id": "16ugqoz",
+   "say": "I've had bigger waves, you git!"
+  },
+  {
+   "who": "pearl",
+   "bank": "thrown",
+   "line": "Shit! I'd have brought my goggles!",
+   "id": "6we3u0",
+   "say": "Shit! I'd have brought my goggles!"
+  },
+  {
+   "who": "pearl",
+   "bank": "car",
+   "line": "Stick to the road, you tosser!",
+   "id": "y4wajp",
+   "say": "Stick to the road, you tosser!"
+  },
+  {
+   "who": "pearl",
+   "bank": "food",
+   "line": "No swimming after that, you git!",
+   "id": "1e2fm98",
+   "say": "No swimming after that, you git!"
+  },
+  {
+   "who": "pearl",
+   "bank": "wet",
+   "line": "Ha! Is that bloody all you've got?",
+   "id": "1ic9brg",
+   "say": "Ha! Is that bloody all you've got?"
+  },
+  {
+   "who": "pearl",
+   "bank": "again",
+   "line": "You again? Go and jump in, you arse!",
+   "id": "ur0tzk",
+   "say": "You again? Go and jump in, you arse!"
+  },
+  {
+   "who": "pearl",
+   "bank": "third",
+   "line": "Right, you're going in, knobhead!",
+   "id": "2mbqrm",
+   "say": "Right, you're going in, knobhead!"
+  },
+  {
+   "who": "pearl",
+   "bank": "cross",
+   "line": "Son of a BITCH, that's fresh!",
+   "id": "aty8pr",
+   "say": "Son of a BITCH, that's fresh!"
+  },
+  {
+   "who": "pearl",
+   "bank": "oi",
+   "line": "Oi! No bloody bombing!",
+   "id": "1gju02x",
+   "say": "Oi! No bloody bombing!"
+  },
+  {
+   "who": "reg",
+   "bank": "light",
+   "line": "Give over, you daft sod.",
+   "id": "k129ja",
+   "say": "Give over, you daft sod."
+  },
+  {
+   "who": "reg",
+   "bank": "light",
+   "line": "Ow. Piss off.",
+   "id": "128k2qh",
+   "say": "Ow. Piss off."
+  },
+  {
+   "who": "reg",
+   "bank": "wallop",
+   "line": "Well, that was shit.",
+   "id": "e562h",
+   "say": "Well, that was shit."
+  },
+  {
+   "who": "reg",
+   "bank": "wallop",
+   "line": "By heck, that bloody hurt.",
+   "id": "seawqq",
+   "say": "By heck, that bloody hurt."
+  },
+  {
+   "who": "reg",
+   "bank": "thrown",
+   "line": "I've had softer bloody landings.",
+   "id": "1at57cd",
+   "say": "I've had softer bloody landings."
+  },
+  {
+   "who": "reg",
+   "bank": "car",
+   "line": "My milk float's got better brakes, git.",
+   "id": "cogslo",
+   "say": "My milk float's got better brakes, git."
+  },
+  {
+   "who": "reg",
+   "bank": "food",
+   "line": "I've had my dinner, you daft bugger.",
+   "id": "133sx61",
+   "say": "I've had my dinner, you daft bugger."
+  },
+  {
+   "who": "reg",
+   "bank": "wet",
+   "line": "Good job I'm on bloody towels.",
+   "id": "z85n5q",
+   "say": "Good job I'm on bloody towels."
+  },
+  {
+   "who": "reg",
+   "bank": "again",
+   "line": "Oh, bugger. It's you again.",
+   "id": "1ocmemu",
+   "say": "Oh, bugger. It's you again."
+  },
+  {
+   "who": "reg",
+   "bank": "third",
+   "line": "Three pints of piss off, please.",
+   "id": "1dncfwi",
+   "say": "Three pints of piss off, please."
+  },
+  {
+   "who": "reg",
+   "bank": "cross",
+   "line": "What the fuck's up with you?",
+   "id": "hak61i",
+   "say": "What the fuck's up with you?"
+  },
+  {
+   "who": "reg",
+   "bank": "oi",
+   "line": "Leave them alone, knobhead.",
+   "id": "1tc4pkb",
+   "say": "Leave them alone, knobhead."
+  },
+  {
+   "who": "winnie",
+   "bank": "light",
+   "line": "Cheeky sod! No biscuit for you!",
+   "id": "1f4pqve",
+   "say": "Cheeky sod! No biscuit for you!"
+  },
+  {
+   "who": "winnie",
+   "bank": "light",
+   "line": "Oi! Bugger off my path!",
+   "id": "180ueqr",
+   "say": "Oi! Bugger off my path!"
+  },
+  {
+   "who": "winnie",
+   "bank": "wallop",
+   "line": "Bloody hell! Did anybody see that?",
+   "id": "ypfm8q",
+   "say": "Bloody hell! Did anybody see that?"
+  },
+  {
+   "who": "winnie",
+   "bank": "wallop",
+   "line": "I've lost a bloody slipper now!",
+   "id": "1qqf2zo",
+   "say": "I've lost a bloody slipper now!"
+  },
+  {
+   "who": "winnie",
+   "bank": "thrown",
+   "line": "I'm not a bloody parcel, you git!",
+   "id": "7rtwiw",
+   "say": "I'm not a bloody parcel, you git!"
+  },
+  {
+   "who": "winnie",
+   "bank": "car",
+   "line": "The road's over THERE, you tosser!",
+   "id": "pu8xso",
+   "say": "The road's over THERE, you tosser!"
+  },
+  {
+   "who": "winnie",
+   "bank": "food",
+   "line": "I've just swept that, you sod!",
+   "id": "rx76b8",
+   "say": "I've just swept that, you sod!"
+  },
+  {
+   "who": "winnie",
+   "bank": "wet",
+   "line": "I've got bloody washing out!",
+   "id": "q1r6ur",
+   "say": "I've got bloody washing out!"
+  },
+  {
+   "who": "winnie",
+   "bank": "again",
+   "line": "Not you again! Oh, sod off, love!",
+   "id": "ufnv7t",
+   "say": "Not you again! Oh, sod off, love!"
+  },
+  {
+   "who": "winnie",
+   "bank": "third",
+   "line": "Three times! You're a right arse!",
+   "id": "1vuzt9q",
+   "say": "Three times! You're a right arse!"
+  },
+  {
+   "who": "winnie",
+   "bank": "cross",
+   "line": "What the fuck? I'm in my SLIPPERS!",
+   "id": "1mvy7t",
+   "say": "What the fuck? I'm in my SLIPPERS!"
+  },
+  {
+   "who": "winnie",
+   "bank": "oi",
+   "line": "The whole street saw that, you git!",
+   "id": "1si4uny",
+   "say": "The whole street saw that, you git!"
+  },
+  {
+   "who": "barry",
+   "bank": "light",
+   "line": "Oi! You've stopped my bloody watch!",
+   "id": "1d83qp",
+   "say": "Oi! You've stopped my bloody watch!"
+  },
+  {
+   "who": "barry",
+   "bank": "light",
+   "line": "Piss off, I'm counting!",
+   "id": "1at4new",
+   "say": "Piss off, I'm counting!"
+  },
+  {
+   "who": "barry",
+   "bank": "wallop",
+   "line": "Bugger! There go my steps!",
+   "id": "61b9e0",
+   "say": "Bugger! There go my steps!"
+  },
+  {
+   "who": "barry",
+   "bank": "wallop",
+   "line": "My heart rate's bloody massive!",
+   "id": "1mqn7gx",
+   "say": "My heart rate's bloody massive!"
+  },
+  {
+   "who": "barry",
+   "bank": "thrown",
+   "line": "That counts as a bloody flight!",
+   "id": "1mprzn",
+   "say": "That counts as a bloody flight!"
+  },
+  {
+   "who": "barry",
+   "bank": "car",
+   "line": "I'd nearly done nine thousand, you arse!",
+   "id": "1cqtdhz",
+   "say": "I'd nearly done nine thousand, you arse!"
+  },
+  {
+   "who": "barry",
+   "bank": "food",
+   "line": "That's my bloody diet ruined!",
+   "id": "1f94ut9",
+   "say": "That's my bloody diet ruined!"
+  },
+  {
+   "who": "barry",
+   "bank": "wet",
+   "line": "This watch isn't bloody waterproof!",
+   "id": "1ieg71o",
+   "say": "This watch isn't bloody waterproof!"
+  },
+  {
+   "who": "barry",
+   "bank": "again",
+   "line": "You again? Walk on, tosser!",
+   "id": "19lvg26",
+   "say": "You again? Walk on, tosser!"
+  },
+  {
+   "who": "barry",
+   "bank": "third",
+   "line": "Three! I'm counting them, knobhead!",
+   "id": "1aff59d",
+   "say": "Three! I'm counting them, knobhead!"
+  },
+  {
+   "who": "barry",
+   "bank": "cross",
+   "line": "Son of a BITCH! I've lost COUNT!",
+   "id": "1h0hm7r",
+   "say": "Son of a BITCH! I've lost COUNT!"
+  },
+  {
+   "who": "barry",
+   "bank": "oi",
+   "line": "Keep walking, you rotten sod!",
+   "id": "1gsgt57",
+   "say": "Keep walking, you rotten sod!"
+  },
+  {
+   "who": "dot",
+   "bank": "light",
+   "line": "Shift it, you daft sod!",
+   "id": "1octyb9",
+   "say": "Shift it, you daft sod!"
+  },
+  {
+   "who": "dot",
+   "bank": "light",
+   "line": "Ow! Keep your bloody hands in!",
+   "id": "171t219",
+   "say": "Ow! Keep your bloody hands in!"
+  },
+  {
+   "who": "dot",
+   "bank": "wallop",
+   "line": "Bollocks! That's my best time gone!",
+   "id": "1clismn",
+   "say": "Bollocks! That's my best time gone!"
+  },
+  {
+   "who": "dot",
+   "bank": "wallop",
+   "line": "Is that it? My ARSE!",
+   "id": "1l5jbfg",
+   "say": "Is that it? My arse!"
+  },
+  {
+   "who": "dot",
+   "bank": "thrown",
+   "line": "That's a bloody personal best!",
+   "id": "4rnnfd",
+   "say": "That's a bloody personal best!"
+  },
+  {
+   "who": "dot",
+   "bank": "car",
+   "line": "Overtake properly, you tosser!",
+   "id": "tdd13j",
+   "say": "Overtake properly, you tosser!"
+  },
+  {
+   "who": "dot",
+   "bank": "food",
+   "line": "I said drinks station, you git!",
+   "id": "nbbgpq",
+   "say": "I said drinks station, you git!"
+  },
+  {
+   "who": "dot",
+   "bank": "wet",
+   "line": "That's not bloody sweat, that's you!",
+   "id": "b2yh75",
+   "say": "That's not bloody sweat, that's you!"
+  },
+  {
+   "who": "dot",
+   "bank": "again",
+   "line": "You again? Piss off, I'm on a lap!",
+   "id": "1easln8",
+   "say": "You again? Piss off, I'm on a lap!"
+  },
+  {
+   "who": "dot",
+   "bank": "third",
+   "line": "Right! I'll bloody race you for it!",
+   "id": "1i1pv4c",
+   "say": "Right! I'll bloody race you for it!"
+  },
+  {
+   "who": "dot",
+   "bank": "cross",
+   "line": "What the fuck are you, a hurdle?",
+   "id": "1kf1386",
+   "say": "What the fuck are you, a hurdle?"
+  },
+  {
+   "who": "dot",
+   "bank": "oi",
+   "line": "Pick on somebody quicker, you arse!",
+   "id": "c9sg8o",
+   "say": "Pick on somebody quicker, you arse!"
+  },
+  {
+   "who": "wilf",
+   "bank": "light",
+   "line": "Ow! The cat hits harder, you git!",
+   "id": "jos1vb",
+   "say": "Ow! The cat hits harder, you git!"
+  },
+  {
+   "who": "wilf",
+   "bank": "light",
+   "line": "Sod off, I'm busy looking!",
+   "id": "ptbmnw",
+   "say": "Sod off, I'm busy looking!"
+  },
+  {
+   "who": "wilf",
+   "bank": "wallop",
+   "line": "Bugger! Now I can see TWO cats!",
+   "id": "ojhsos",
+   "say": "Bugger! Now I can see two cats!"
+  },
+  {
+   "who": "wilf",
+   "bank": "wallop",
+   "line": "Bloody hell! Was that the cat?",
+   "id": "cp19he",
+   "say": "Bloody hell! Was that the cat?"
+  },
+  {
+   "who": "wilf",
+   "bank": "thrown",
+   "line": "Cats land on their bloody feet!",
+   "id": "19qg0xu",
+   "say": "Cats land on their bloody feet!"
+  },
+  {
+   "who": "wilf",
+   "bank": "car",
+   "line": "You'll scare the cat, you tosser!",
+   "id": "jfg4t6",
+   "say": "You'll scare the cat, you tosser!"
+  },
+  {
+   "who": "wilf",
+   "bank": "food",
+   "line": "The cat can lick that off, you sod!",
+   "id": "1p0uea1",
+   "say": "The cat can lick that off, you sod!"
+  },
+  {
+   "who": "wilf",
+   "bank": "wet",
+   "line": "No bloody wonder he hates baths!",
+   "id": "ga2z1z",
+   "say": "No bloody wonder he hates baths!"
+  },
+  {
+   "who": "wilf",
+   "bank": "again",
+   "line": "You again? Bugger off, he's shy!",
+   "id": "shw32w",
+   "say": "You again? Bugger off, he's shy!"
+  },
+  {
+   "who": "wilf",
+   "bank": "third",
+   "line": "I'll set the bloody cat on you!",
+   "id": "huo9zk",
+   "say": "I'll set the bloody cat on you!"
+  },
+  {
+   "who": "wilf",
+   "bank": "cross",
+   "line": "What the fuck? I'm looking for a CAT!",
+   "id": "1tn3pwd",
+   "say": "What the fuck? I'm looking for a cat!"
+  },
+  {
+   "who": "wilf",
+   "bank": "oi",
+   "line": "Shame on you, you rotten arse!",
+   "id": "1rkpzis",
+   "say": "Shame on you, you rotten arse!"
+  },
+  {
+   "who": "maureen",
+   "bank": "light",
+   "line": "Ooh! You little SHIT!",
+   "id": "1nscobs",
+   "say": "Ooh! You little shit!"
+  },
+  {
+   "who": "maureen",
+   "bank": "light",
+   "line": "Bugger off, I'm posting!",
+   "id": "zmlod4",
+   "say": "Bugger off, I'm posting!"
+  },
+  {
+   "who": "maureen",
+   "bank": "wallop",
+   "line": "I'm crossing you off, you git!",
+   "id": "1ny46eg",
+   "say": "I'm crossing you off, you git!"
+  },
+  {
+   "who": "maureen",
+   "bank": "wallop",
+   "line": "Bloody hell! My cards!",
+   "id": "ua85wg",
+   "say": "Bloody hell! My cards!"
+  },
+  {
+   "who": "maureen",
+   "bank": "thrown",
+   "line": "Return to bloody sender!",
+   "id": "rg8buv",
+   "say": "Return to bloody sender!"
+  },
+  {
+   "who": "maureen",
+   "bank": "car",
+   "line": "That's not first class, you arse!",
+   "id": "91366a",
+   "say": "That's not first class, you arse!"
+  },
+  {
+   "who": "maureen",
+   "bank": "food",
+   "line": "I said cards, not bloody custard!",
+   "id": "1m4xrtl",
+   "say": "I said cards, not bloody custard!"
+  },
+  {
+   "who": "maureen",
+   "bank": "wet",
+   "line": "My ink's run, you rotten sod!",
+   "id": "bjmk0a",
+   "say": "My ink's run, you rotten sod!"
+  },
+  {
+   "who": "maureen",
+   "bank": "again",
+   "line": "You again? No card for you, tosser!",
+   "id": "efqr0t",
+   "say": "You again? No card for you, tosser!"
+  },
+  {
+   "who": "maureen",
+   "bank": "third",
+   "line": "You can shove your stamps, knobhead!",
+   "id": "zgfo9n",
+   "say": "You can shove your stamps, knobhead!"
+  },
+  {
+   "who": "maureen",
+   "bank": "cross",
+   "line": "Oh, you fucking little RASCAL!",
+   "id": "1xfyibx",
+   "say": "Oh, you fucking little RASCAL!"
+  },
+  {
+   "who": "maureen",
+   "bank": "oi",
+   "line": "It's coal for you this year, you git!",
+   "id": "177i6qm",
+   "say": "It's coal for you this year, you git!"
+  },
+  {
+   "who": "geoff",
+   "bank": "light",
+   "line": "Ow! I only asked the bloody way!",
+   "id": "1s3dall",
+   "say": "Ow! I only asked the bloody way!"
+  },
+  {
+   "who": "geoff",
+   "bank": "light",
+   "line": "Sod off! After you've helped me.",
+   "id": "wvcml0",
+   "say": "Sod off! After you've helped me."
+  },
+  {
+   "who": "geoff",
+   "bank": "wallop",
+   "line": "Now I'm bloody lost AND sore!",
+   "id": "xw8ag8",
+   "say": "Now I'm bloody lost and sore!"
+  },
+  {
+   "who": "geoff",
+   "bank": "wallop",
+   "line": "Shit! Which way's up?",
+   "id": "y7ijd4",
+   "say": "Shit! Which way's up?"
+  },
+  {
+   "who": "geoff",
+   "bank": "thrown",
+   "line": "Well, it's not bloody here either!",
+   "id": "1jke02c",
+   "say": "Well, it's not bloody here either!"
+  },
+  {
+   "who": "geoff",
+   "bank": "car",
+   "line": "You could've offered a lift, you arse!",
+   "id": "g9d3dt",
+   "say": "You could've offered a lift, you arse!"
+  },
+  {
+   "who": "geoff",
+   "bank": "food",
+   "line": "I went out for milk, you tosser!",
+   "id": "18i7kag",
+   "say": "I went out for milk, you tosser!"
+  },
+  {
+   "who": "geoff",
+   "bank": "wet",
+   "line": "That's not bloody milk!",
+   "id": "41s3zw",
+   "say": "That's not bloody milk!"
+  },
+  {
+   "who": "geoff",
+   "bank": "again",
+   "line": "You again? Bugger. I've gone in circles!",
+   "id": "fhuyhq",
+   "say": "You again? Bugger. I've gone in circles!"
+  },
+  {
+   "who": "geoff",
+   "bank": "third",
+   "line": "Three times round, you daft git!",
+   "id": "1b5n3qo",
+   "say": "Three times round, you daft git!"
+  },
+  {
+   "who": "geoff",
+   "bank": "cross",
+   "line": "Where the fuck did THAT come from?",
+   "id": "1hfrxm9",
+   "say": "Where the fuck did that come from?"
+  },
+  {
+   "who": "geoff",
+   "bank": "oi",
+   "line": "Oi! Even I know that's bloody wrong!",
+   "id": "9uer0c",
+   "say": "Oi! Even I know that's bloody wrong!"
+  },
+  {
+   "who": "pam",
+   "bank": "light",
+   "line": "Minus ten, you cheeky sod!",
+   "id": "1i7umq1",
+   "say": "Minus ten, you cheeky sod!"
+  },
+  {
+   "who": "pam",
+   "bank": "light",
+   "line": "Don't touch the judge, tosser!",
+   "id": "14zszcd",
+   "say": "Don't touch the judge, tosser!"
+  },
+  {
+   "who": "pam",
+   "bank": "wallop",
+   "line": "Bloody hell! Nought out of ten!",
+   "id": "1dwaaxy",
+   "say": "Bloody hell! Nought out of ten!"
+  },
+  {
+   "who": "pam",
+   "bank": "wallop",
+   "line": "That was a shit punch. Two.",
+   "id": "1ojgdyy",
+   "say": "That was a shit punch. Two."
+  },
+  {
+   "who": "pam",
+   "bank": "thrown",
+   "line": "Lovely height. You're still an arse.",
+   "id": "v75lvs",
+   "say": "Lovely height. You're still an arse."
+  },
+  {
+   "who": "pam",
+   "bank": "car",
+   "line": "Your parking's bollocks as well!",
+   "id": "ovnmqi",
+   "say": "Your parking's bollocks as well!"
+  },
+  {
+   "who": "pam",
+   "bank": "food",
+   "line": "Presentation? Bloody awful!",
+   "id": "1wck9w9",
+   "say": "Presentation? Bloody awful!"
+  },
+  {
+   "who": "pam",
+   "bank": "wet",
+   "line": "You lose bloody points for damp!",
+   "id": "99kw0x",
+   "say": "You lose bloody points for damp!"
+  },
+  {
+   "who": "pam",
+   "bank": "again",
+   "line": "You again? You've lost, so piss off!",
+   "id": "t6het9",
+   "say": "You again? You've lost, so piss off!"
+  },
+  {
+   "who": "pam",
+   "bank": "third",
+   "line": "You're bloody DISQUALIFIED!",
+   "id": "j4iw8u",
+   "say": "You're bloody DISQUALIFIED!"
+  },
+  {
+   "who": "pam",
+   "bank": "cross",
+   "line": "Fuck! That's ALL your marks gone!",
+   "id": "1un1h9a",
+   "say": "Fuck! That's all your marks gone!"
+  },
+  {
+   "who": "pam",
+   "bank": "oi",
+   "line": "I'm docking you for that, you git!",
+   "id": "jei38g",
+   "say": "I'm docking you for that, you git!"
+  },
+  {
+   "who": "des",
+   "bank": "light",
+   "line": "Oi! Hot bloody tea!",
+   "id": "15x7daj",
+   "say": "Oi! Hot bloody tea!"
+  },
+  {
+   "who": "des",
+   "bank": "light",
+   "line": "Leave it out! Sod off!",
+   "id": "1lq1bu6",
+   "say": "Leave it out! Sod off!"
+  },
+  {
+   "who": "des",
+   "bank": "wallop",
+   "line": "Bollocks! That was a fresh cup!",
+   "id": "147ugg3",
+   "say": "Bollocks! That was a fresh cup!"
+  },
+  {
+   "who": "des",
+   "bank": "wallop",
+   "line": "I came out for some peace, you git!",
+   "id": "11fn1o7",
+   "say": "I came out for some peace, you git!"
+  },
+  {
+   "who": "des",
+   "bank": "thrown",
+   "line": "My tea's up a bloody tree!",
+   "id": "rd47hp",
+   "say": "My tea's up a bloody tree!"
+  },
+  {
+   "who": "des",
+   "bank": "car",
+   "line": "You owe me a brew, you tosser!",
+   "id": "189o8mm",
+   "say": "You owe me a brew, you tosser!"
+  },
+  {
+   "who": "des",
+   "bank": "food",
+   "line": "I said a biscuit, you daft sod!",
+   "id": "g060gm",
+   "say": "I said a biscuit, you daft sod!"
+  },
+  {
+   "who": "des",
+   "bank": "wet",
+   "line": "That's bloody cold! Mine's hot!",
+   "id": "vszk4h",
+   "say": "That's bloody cold! Mine's hot!"
+  },
+  {
+   "who": "des",
+   "bank": "again",
+   "line": "You again? I'd rather hoover. Piss off!",
+   "id": "1sdek45",
+   "say": "You again? I'd rather hoover. Piss off!"
+  },
+  {
+   "who": "des",
+   "bank": "third",
+   "line": "Right! NOW I'm bloody boiling!",
+   "id": "1wlso13",
+   "say": "Right! Now I'm bloody boiling!"
+  },
+  {
+   "who": "des",
+   "bank": "cross",
+   "line": "What the fuck? I've got a hot drink!",
+   "id": "1xkctzc",
+   "say": "What the fuck? I've got a hot drink!"
+  },
+  {
+   "who": "des",
+   "bank": "oi",
+   "line": "Oi, knobhead! Calm down, have a tea!",
+   "id": "1hiy2or",
+   "say": "Oi, knobhead! Calm down, have a tea!"
+  },
+  {
+   "who": "potts",
+   "bank": "hit",
+   "line": "Ow! You're bloody NICKED!",
+   "id": "16jz4lj",
+   "say": "Ow! You're bloody NICKED!"
+  },
+  {
+   "who": "potts",
+   "bank": "hit",
+   "line": "Right! The fucking lights are going ON!",
+   "id": "1422zlj",
+   "say": "Right! The fucking lights are going on!"
+  },
+  {
+   "who": "potts",
+   "bank": "down",
+   "line": "Bugger. I'll lie here, then.",
+   "id": "18t9c5o",
+   "say": "Bugger. I'll lie here, then."
+  },
+  {
+   "who": "mensah",
+   "bank": "hit",
+   "line": "Oi! That bloody stings!",
+   "id": "1t0qc5h",
+   "say": "Oi! That bloody stings!"
+  },
+  {
+   "who": "mensah",
+   "bank": "hit",
+   "line": "What the fuck? I'm on my LUNCH!",
+   "id": "m350cx",
+   "say": "What the fuck? I'm on my LUNCH!"
+  },
+  {
+   "who": "mensah",
+   "bank": "down",
+   "line": "Shit. Tell my sandwich I tried.",
+   "id": "lce1fg",
+   "say": "Shit. Tell my sandwich I tried."
+  },
+  {
+   "who": "rao",
+   "bank": "hit",
+   "line": "That's assault, you tosser!",
+   "id": "dmuyan",
+   "say": "That's assault, you tosser!"
+  },
+  {
+   "who": "rao",
+   "bank": "hit",
+   "line": "Fuck! That's going in my notebook!",
+   "id": "19vhzlt",
+   "say": "Fuck! That's going in my notebook!"
+  },
+  {
+   "who": "rao",
+   "bank": "down",
+   "line": "Bollocks! I'd just got up!",
+   "id": "7lm467",
+   "say": "Bollocks! I'd just got up!"
+  },
+  {
+   "who": "small",
+   "bank": "hit",
+   "line": "Piss off! I'm new!",
+   "id": "5003e8",
+   "say": "Piss off! I'm new!"
+  },
+  {
+   "who": "small",
+   "bank": "hit",
+   "line": "Fucking hell! It's my first WEEK!",
+   "id": "ihqt22",
+   "say": "Fucking hell! It's my first week!"
+  },
+  {
+   "who": "small",
+   "bank": "down",
+   "line": "Bloody hell, that's my break!",
+   "id": "1mnxjbe",
+   "say": "Bloody hell, that's my break!"
+  },
+  {
+   "who": "tan",
+   "bank": "hit",
+   "line": "Ow! My bloody doughnut!",
+   "id": "1taz9u",
+   "say": "Ow! My bloody doughnut!"
+  },
+  {
+   "who": "tan",
+   "bank": "hit",
+   "line": "You bastard! That was a JAM one!",
+   "id": "bkufsg",
+   "say": "You bastard! That was a jam one!"
+  },
+  {
+   "who": "tan",
+   "bank": "down",
+   "line": "Arse. I landed on my chips.",
+   "id": "tfcrxj",
+   "say": "Arse. I landed on my chips."
+  }
+ ],
+ "sets": {},
+ "own": {}
+}
