@@ -1,6 +1,0 @@
-wk 17s here Des* Maureen* Dot* of Des,Maureen,Dot
-wk 17s Des: walked 131 m in 119.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 1, not about 0.5 s
-wk 17s Maureen: walked 155 m in 118 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 3, not about 2 s
-wk 17s Dot: walked 167 m in 119 s, stood still 31 s (longest 9), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 10, put elsewhere 1, not about 1 s
-wk 17s worst step 78.0 ms, on 5
-wk 17s PROBLEMS 1 warning sharper: strips could not be checked
