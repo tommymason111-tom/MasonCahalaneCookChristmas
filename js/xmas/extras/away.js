@@ -3,7 +3,7 @@
 // You really go, and so does everybody who comes with you: the place stands on its own, a long way past the end of the park, so people can be slapped, picked up and talked to there just as
 // they are at home. It happens in the dark (a quick soft fade: vrcomfort.js in the headset, a dark sheet over the page on a screen). While you're away the game's house is the place: what's
 // solid, how high the ground is, the sun, the way about. The real one waits just as you left it, not drawn and not running; coming home puts every one of those back exactly as it was,
-// and you and everybody where you were stood, facing the same way.
+// and you and everybody where you were stood, facing the same way. The food in your hands goes there and back with you (took).
 //
 //   const A = Away.of(E)
 //   await A.prepare(place, breath)  in your load(): ground, solid things and shaders all worked out ahead, so nothing stops when you go (breath: asked now and then, to stop for the next picture)
@@ -33,7 +33,7 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Away {
   static of(E) { return E.away || (E.away = new Away(E)); }
-  constructor(E) { this.E = E; this.g = E.g; this.on = null; this.busy = false; this.n = 0; this.x = this.z = 0; this.log = null; this.folk = []; this.hid = []; this.keep = new Set(); this.before = new Set(); this.house = []; this.todo = null; this.k = 0; this.sheet = null; this.places = []; }
+  constructor(E) { this.E = E; this.g = E.g; this.on = null; this.busy = false; this.n = 0; this.x = this.z = 0; this.log = null; this.folk = []; this.hid = []; this.keep = new Set(); this.before = new Set(); this.house = []; this.todo = null; this.k = 0; this.sheet = null; this.places = []; this.took = new Set(); }
   get xr() { return this.g.renderer.xr.isPresenting; }
 
   // ---------------------------------------------------------------- ahead of time
@@ -59,7 +59,7 @@ export class Away {
   put(o, k, v) { if (!o) return; const d = Object.getOwnPropertyDescriptor(o, k); this.log.push(() => { if (d) Object.defineProperty(o, k, d); else delete o[k]; }); Object.defineProperty(o, k, { value: v, writable: true, configurable: true, enumerable: true }); }
   undo(fn) { this.log.push(fn); }
   leave(P, at = P.start) {
-    const g = this.g, p = g.player, R = g.room, S = g.scene, I = g.items, L = g.loose, X = this.x = P.x, Z = this.z = P.z; this.empty(); this.log = [];
+    const g = this.g, p = g.player, R = g.room, S = g.scene, I = g.items, L = g.loose, X = this.x = P.x, Z = this.z = P.z, T = this.took; T.clear(); for (const h of [...p.hands, p.flatHolder]) if (h && h.held && !h.held.dead && !h.held.stick && !h.held.bar && !h.held.tiny) T.add(h.held); this.empty(T); this.log = [];      // (T: the food in your hands comes with you)
     // (whatever they were all in the middle of at home is over first: a food fight, a party, squeezing in for a picture, being wrapped up)
     if (g.fight) g.fight.stop(true); for (const n of ['party', 'selfie']) { const it = this.E.by[n]; if (it && this.E.on.has(it)) this.E.stop(it); } { const w = this.E.by.wrap; if (w && w.held) { w.letGo(true); for (const p of [...w.on]) w.unbox(p, true); } }
     this.was = { x: p.head.x, z: p.head.z, rot: p.rig.rotation.y, yaw: p.flatYaw, pitch: p.flatPitch };
@@ -68,7 +68,7 @@ export class Away {
     // the ground, what's solid, the way about
     for (const k in P.room) this.put(R, k, P.room[k]); this.put(FLOOR, 'at', P.room.floorAt); if (g.crumbs) this.put(g.crumbs, 'floor', P.room.floorAt); this.put(S.userData, 'home', undefined);
     // the food and the loose things wait where they are (even something half way through the air)
-    if (I) { this.put(I, 'items', []); this.put(I, 'respawnQueue', []); this.put(I, 'minFood', 0); this.put(I, 'queueRespawn', () => {}); } if (L) this.put(L, 'flying', new Set());
+    if (I) { this.put(I, 'items', [...T]); this.put(I, 'respawnQueue', []); this.put(I, 'minFood', 0); this.put(I, 'queueRespawn', () => {}); } if (L) this.put(L, 'flying', new Set());
     if (g.tubs) this.put(g.tubs, 'update', () => {});      // (or it'd find Nan's chocolates gone, and put another tub out every time you go)
     // the physics: its walls and its ceiling are taken well out of the way, and there's ground to land on
     const phys = g.physics; if (phys) { for (const b of phys.world.bodies) { const s = b.shapes[0]; if (!s || s.type !== 2 || b.type !== 2) continue; const n = b.quaternion.vmult({ x: 0, y: 0, z: 1 }); if (n.y > 0.5) continue; const { x, y, z } = b.position; b.position.set(x - n.x * 1e5, y - n.y * 1e5, z - n.z * 1e5); b._pl = undefined; b.aabbNeedsUpdate = true; this.undo(() => { b.position.set(x, y, z); b._pl = undefined; b.aabbNeedsUpdate = true; }); }
@@ -89,11 +89,12 @@ export class Away {
     if (!this.on || this.busy) return false; this.busy = true; this.cover(() => { this.busy = false; if (this.on) this.back(to && to()); if (done) done(); }, null, { out, hold, back }); return true;
   }
   back(to = null) {
-    const P = this.on, g = this.g, I = g.items, W = this.was, log = this.log || []; try { this.empty(); } catch (e) { console.warn('away', e); } this.unhide(); try { if (P && P.left) P.left(this); } catch (e) { console.warn('away', e); }
-    if (P && I) for (const it of I.items.slice()) I.remove(it);      // (anything of the place's own; the house's is all still waiting)
+    const P = this.on, g = this.g, I = g.items, W = this.was, log = this.log || [], T = this.took; try { this.empty(T); } catch (e) { console.warn('away', e); } this.unhide(); try { if (P && P.left) P.left(this); } catch (e) { console.warn('away', e); }
+    if (P && I) for (const it of I.items.slice()) if (!T.has(it)) I.remove(it);      // (anything of the place's own; the house's is all still waiting)
     this.log = null; this.on = null; for (let i = log.length - 1; i >= 0; i--) try { log[i](); } catch (e) { console.warn('away', e); }
     this.keep.clear(); this.before.clear(); this.house = []; if (!W) return; this.was = null;
     if (to) this.stand1(to.x, to.z, to.yaw, null, to.turn); else this.stand1(W.x, W.z, null, W);
+    if (I) for (const it of T) if (it.dead) { const i = I.items.indexOf(it); if (i >= 0) I.items.splice(i, 1); I.queueRespawn(it.type); } else if (!it.heldBy) { const h = g.player.head; it.obj.position.set(h.x, h.y - 0.6, h.z); it.prev.copy(it.obj.position); it.vel.set(0, 0, 0); it.resting = false; } T.clear();      // (eaten while you were there: there'll be another one along. Put down there: it's at your feet)
     for (const f of this.folk) { delete f.c.stayPut; f.c._seat = null; g.onFeet(f.c, f.x, f.z, f.yaw); if (f.sat) this.sitBack(f); } this.folk = [];
     const td = g.teddy; if (td && this.dog) { td.carriedBy = null; td.place(this.dog.x, this.dog.z); td.yaw = this.dog.yaw; td.setMode('follow'); } this.dog = null;
   }
@@ -117,11 +118,11 @@ export class Away {
     if (p.flatMode) p.camera.rotation.set(p.flatPitch, p.flatYaw, 0, 'YXZ'); r.position.y += f - (p.floorY || 0); p.floorY = f;
     r.updateMatrixWorld(true); p.camera.getWorldPosition(_v); r.position.x += x - _v.x; r.position.z += z - _v.z; r.updateMatrixWorld(true); p.camera.getWorldPosition(p.head); p.camera.getWorldDirection(p.fwd); if (p.resetHandHistory) p.resetHandHistory(); p.puSpeed = undefined;
   }
-  // nothing and nobody in your hands
-  empty() {
+  // nothing and nobody in your hands (but for what's to be kept)
+  empty(keep = null) {
     const g = this.g, p = g.player, L = g.loose;
-    for (const h of p.hands) { if (h.heldPart || h.remoteGrab || h.joint) p.releaseTommy(h); if (h.held) p.release(h, true); if (h.extra && !h.extra.gun) { if (p.releaseExtra) p.releaseExtra(h); h.extra = null; } h.door = null; }
-    if (p.flatDrop) p.flatDrop(); if (g.carrier && g.carrier.who) g.carrier.drop(); if (L && L.held) L.drop();
+    for (const h of p.hands) { if (h.heldPart || h.remoteGrab || h.joint) p.releaseTommy(h); if (h.held && !(keep && keep.has(h.held))) p.release(h, true); if (h.extra && !h.extra.gun) { if (p.releaseExtra) p.releaseExtra(h); h.extra = null; } h.door = null; }
+    if (p.flatDrop && !(keep && p.flatHolder && keep.has(p.flatHolder.held))) p.flatDrop(); if (g.carrier && g.carrier.who) g.carrier.drop(); if (L && L.held) L.drop();
   }
 
   // ---------------------------------------------------------------- the light. (Sandy Bay's sun is stronger out of doors than its lamp says, and its shade has a light of its own: levels/outsun.js. So the place looks the same whichever house you've come from)
@@ -138,7 +139,7 @@ export class Away {
     const g = this.g, S = g.scene, K = this.keep, me = this; K.clear(); this.before.clear(); const street = new Set(); for (const o of S.children) { this.before.add(o); if (!o.isLight && o !== g.player.rig) o.traverse(q => { if (q.isLight) street.add(o); }); }
     const mine = (x, deep = 1) => { if (!x || typeof x !== 'object') return; if (x.isObject3D) { let o = x; while (o.parent && o.parent !== S) o = o.parent; if (o.parent === S) K.add(street.has(o) ? x : o); return; } if (deep < 0 || x === g || x === S || x.scene === S && deep < 1) return; const list = Array.isArray(x) || x instanceof Map || x instanceof Set ? [...x.values()] : Object.values(x); if (list.length > 400) return; for (const v of list) if (v && typeof v === 'object') { if (v.isObject3D) mine(v); else if (Array.isArray(v) || v instanceof Map || v instanceof Set) mine(v, deep - 1); } };
     for (const o of S.children) if (o.isLight || o.isCamera || /^food batch$|^headset|^comfort|pop-up|^item halos|contact/.test(o.name)) K.add(o); K.add(g.player.rig); if (g.room.sun) K.add(g.room.sun.target);
-    for (const c of g.cast) { mine(c); mine(c.rag); mine(c.stick); mine(c.props); mine(c.motion); } for (const x of [g.words, g.crumbs, g.tint, g.items, g.carrier, g.teddy, g.teddy && g.teddy.body, g.teddy && g.teddy.play, g.player, g.player.reach, g.hud, this.E.pop, this.E.o.app && this.E.o.app.ui, this.E.o.zoom, g.life, g.life && g.life.habits, ...(this.E.keeps || [])]) mine(x); this.sort();
+    for (const c of g.cast) { mine(c); mine(c.rag); mine(c.stick); mine(c.props); mine(c.motion); } for (const x of [g.words, g.crumbs, g.tint, g.items, g.carrier, g.teddy, g.teddy && g.teddy.body, g.teddy && g.teddy.play, g.player, g.player.reach, g.hud, this.E.pop, this.E.o.app && this.E.o.app.ui, this.E.o.zoom, g.life, g.life && g.life.habits, ...(this.E.keeps || [])]) mine(x); for (const it of this.took) K.add(it.obj); this.sort();
     const b0 = S.onBeforeRender, a0 = S.onAfterRender; this.put(S, 'onBeforeRender', function (...a) { b0.apply(S, a); me.hide(); }); this.put(S, 'onAfterRender', function (...a) { me.unhide(); a0.apply(S, a); });
   }
   // (Tewkes Road's lights are inside the street itself, so it's the rest of the street that's hidden, thing by thing: the lights stay, the same number of them, or every shader in the game would be built again)
