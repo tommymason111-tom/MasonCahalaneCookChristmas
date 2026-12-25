@@ -5,7 +5,7 @@
 //                                go to the graphics chip, one to a picture. on(): is it still wanted?
 //   await shaders(o, on)         only the first bit of that
 //                                (first, for either: a function that says if somebody's waiting for it now. It goes in front of the rest; first.turn: what it waits for the next picture with, if not pace.js's)
-//   await inParts(o, on)         a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
+//   await inParts(o, on, first)  a great lot of shapes that are drawn all together (a BatchedMesh with nothing of it showing yet): what they're made of, one list of it to a picture, and then it's drawn, none of it
 import * as THREE from 'three';
 import { picture as turn, onLeave } from './pace.js'; import { picInStrips, packedInStrips } from './sharper.js';
 const KINDS = ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap'];
@@ -41,9 +41,9 @@ export async function shaders(o, on = () => true, first = NO) {
 async function sendOff(g, ok, picture = turn) {
   const { scene } = G, b = new THREE.BufferGeometry(), m = new THREE.MeshBasicMaterial(), q = new THREE.Mesh(b, m), L = Object.keys(g.attributes), big = (k) => { const a = g.attributes[k]; return ((a.data ? a.data.array : a.array) || L).byteLength || 0; }; m.visible = false; b.boundingSphere = new THREE.Sphere(); q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {};
   try { while (L.length) { if (!ok()) return; const now = {}; let n = 0; do { n += big(L[0]); now[L[0]] = g.attributes[L.shift()]; } while (L.length && n + big(L[0]) < 524288); b.attributes = now; scene.add(q); await picture(); } } finally { q.removeFromParent(); b.attributes = {}; b.dispose(); m.dispose(); } }
-export async function inParts(o, on = () => true) {
-  if (!G) return; const { scene } = G, ok = () => on() && !!G && G.scene === scene; await sendOff(o.geometry, ok);
-  if (!ok() || o._multiDrawCount) return; const was = [o.visible, o.frustumCulled, o.castShadow, o.parent]; o.visible = true; o.frustumCulled = false; try { for (const s of was[2] ? [false, true] : [false]) { if (!ok()) return; o.castShadow = s; scene.add(o); await turn(); } } finally { [o.visible, o.frustumCulled, o.castShadow] = was; if (was[3] !== scene) { o.removeFromParent(); if (was[3]) was[3].add(o); } } }
+export async function inParts(o, on = () => true, first = NO) {
+  if (!G) return; const { scene } = G, picture = first.turn || turn, ok = () => on() && !!G && G.scene === scene; await sendOff(o.geometry, ok, picture);
+  if (!ok() || o._multiDrawCount) return; const was = [o.visible, o.frustumCulled, o.castShadow, o.parent]; o.visible = true; o.frustumCulled = false; try { for (const s of was[2] ? [false, true] : [false]) { if (!ok()) return; o.castShadow = s; scene.add(o); await picture(); } } finally { [o.visible, o.frustumCulled, o.castShadow] = was; if (was[3] !== scene) { o.removeFromParent(); if (was[3]) was[3].add(o); } } }
 export async function early(o, pics = [], on = () => true, first = NO) {
   if (!await shaders(o, on, first)) return; const { renderer, scene } = G, picture = first.turn || turn;
   { const S = new Set(pics); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of KINDS) if (x[k] && x[k].image) S.add(x[k]); }); pics = [...S].filter(t => !renderer.properties.get(t).__webglTexture); }
