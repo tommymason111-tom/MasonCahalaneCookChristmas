@@ -1,0 +1,17 @@
+j2 127s locals swings: 44 of 50 counted, 0 counted twice, 0 hit somebody else
+j2 127s by kind [tried, counted, twice] {"jab":[15,12,0],"slap":[17,16,0],"back":[9,9,0],"upper":[4,2,0],"chop":[5,5,0]}
+j2 127s   0.8-1.5 m/s: 7 of 9
+j2 127s   1.5-2.2 m/s: 7 of 9
+j2 127s   2.2-3.2 m/s: 19 of 21
+j2 127s   3.2-5 m/s: 11 of 11
+j2 127s   nearest -1..0.03 m: 9 of 9
+j2 127s   nearest 0.03..0.09 m: 11 of 14
+j2 127s   nearest 0.09..0.16 m: 17 of 20
+j2 127s   nearest 0.16..0.25 m: 7 of 7
+j2 127s   nearest 0.25..9 m: 0 of 0
+j2 127s   open: 29 of 33, took hold of them 0, of something else 0
+j2 127s   fist: 10 of 11, took hold of them 0, of something else 0
+j2 127s   late: 5 of 6, took hold of them 1, of something else 0
+j2 127s missed [["jab",1.1,0.035,0.96,"maureen"],["jab",1.6,0.118,1.36,"maureen"],["upper",2.5,0.126,2.72,"maureen"],["slap",1.8,0.139,0,"maureen"],["upper",1,0.049,1.08,"maureen"],["jab",2.2,0.036,1.84,"maureen"]]
+j2 127s ko 4 who ["maureen"]
+j2 127s no errors
