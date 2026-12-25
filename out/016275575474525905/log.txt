@@ -1,0 +1,4 @@
+H_sb 13s console sharper: strips could not be checked
+H_sb 14s ["the front door","high",1.71,"hand off it",0,"lit","door","opened"]
+H_sb 14s NOT ["the tree's switch","NOT anywhere to stand"]
+H_sb 14s PROBLEMS 1 warning sharper: strips could not be checked
