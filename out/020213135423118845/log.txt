@@ -1,6 +1,0 @@
-Jionever 9s WRONG title page: nothing asked {"asks":1,"where":["title"],"note":"🎤 Tap Allow, so you can talk to Nan","xr":true}
-Jionever 34s WRONG PLAY IN VR, pressed once {"vr":{"ok":false,"asked":1,"waits":1,"inn":0},"asks":1}
-Jionever 34s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   title page: nothing asked
-   PLAY IN VR, pressed once
