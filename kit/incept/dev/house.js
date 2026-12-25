@@ -1,0 +1,7 @@
+if (window.__draw) window.__draw.on = true;
+import * as THREE from 'three'; import { Art } from './js/xmas/incept/art.js'; import { Look, Blobs } from './js/xmas/incept/blocks.js'; import { House } from './js/xmas/incept/house.js';
+const [place, simple, views] = ARGS; const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); document.body.appendChild(R.domElement); window.OUT = [];
+const art = await new Art().make(), look = new Look(art), SC = new THREE.Scene(); let t0 = performance.now(); const H = await new House(art, place, simple === '1').make(); console.log('#house', Math.round(performance.now() - t0), 'ms', H.tris, 'tris', H.solids.length, 'solids', H.spots.length, 'spots');
+simple === '1' ? look.tones([0x20124e, 0x6a3c9c, 0xe87ca4, 0xfff0c0], 0xf6a8b0, 10, 46, 0.75) : look.tones(null, 0xaee0ff, 22, 90, 0.55); SC.add(new THREE.Mesh(H.geo, look.still)); const b = new Blobs(look, 200); b.begin(); for (const s of H.shade) b.put(...s); b.end(); SC.add(b.mesh);
+const cam = new THREE.PerspectiveCamera(75, 1.5, 0.05, 120), W = 960, HH = 640; R.setSize(W, HH, false); for (const v of views.split(';')) { const [x, y, z, a, c, d] = v.split(',').map(Number); cam.position.set(x, y, z); cam.lookAt(a, c, d); cam.updateMatrixWorld(); R.render(SC, cam); OUT.push(R.domElement.toDataURL('image/jpeg', 0.9)); } console.log('#draws', R.info.render.calls, R.info.render.triangles);
+window.DONE = 1;

@@ -3,6 +3,6 @@ S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f
 $S/bl/venv/bin/python - "$1" <<'P'
 import sys, glob, os
 from PIL import Image
-for p in glob.glob(sys.argv[1] + '/mi_*.png'): Image.open(p).convert('RGB').transpose(Image.FLIP_TOP_BOTTOM).save(os.environ['SURF_WORK'] + '/' + os.path.basename(p)[:-4] + '_c.png'); print(os.path.basename(p))
+for p in glob.glob(sys.argv[1] + '/m[is]_*.png'): Image.open(p).convert('RGB').transpose(Image.FLIP_TOP_BOTTOM).save(os.environ['SURF_WORK'] + '/' + os.path.basename(p)[:-4] + '_c.png'); print(os.path.basename(p))
 P
-$S/bl/venv/bin/python tools/surfaces/pack.py mirrors; python3 $S/tspic/packs.py
+$S/bl/venv/bin/python tools/surfaces/pack.py ${2:-mirrors}; python3 $S/tspic/packs.py

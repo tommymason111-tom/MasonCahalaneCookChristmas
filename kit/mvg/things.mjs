@@ -1,0 +1,11 @@
+import fs from 'fs'; import zlib from 'zlib';
+const B = process.argv[2] + '/assets/things/';
+export function open(name) { let b = fs.readFileSync(B + name + '.geo.tex'); b = zlib.gunzipSync(b); const n = b.readUInt32LE(0); return { list: JSON.parse(b.subarray(4, 4 + n)), buf: b.buffer.slice(b.byteOffset, b.byteOffset + b.length), at: 4 + n }; }
+export function shape(F, r) { const P = new Uint16Array(F.buf, F.at + r.p, r.n * 3), I = r.n < 65536 ? new Uint16Array(F.buf, F.at + r.i, r.t * 3) : new Uint32Array(F.buf, F.at + r.i, r.t * 3), p = new Float32Array(r.n * 3); for (let i = 0; i < p.length; i++) { const a = i % 3; p[i] = r.lo[a] + P[i] / 65535 * r.d[a]; } return { p, i: I }; }
+export function pieces({ p, i: ix }) { const at = new Map(), par = [], id = []; const find = (a) => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; };
+  for (let i = 0; i < p.length / 3; i++) { const k = [0, 1, 2].map(j => Math.round(p[i * 3 + j] * 8000)).join(); let j = at.get(k); if (j === undefined) { j = par.length; par.push(j); at.set(k, j); } id[i] = j; }
+  for (let i = 0; i < ix.length; i += 3) { const a = find(id[ix[i]]); par[find(id[ix[i + 1]])] = a; par[find(id[ix[i + 2]])] = find(a); }
+  const G = new Map(); for (let i = 0; i < ix.length; i += 3) { const f = find(id[ix[i]]); let c = G.get(f); if (!c) G.set(f, c = { n: 0, lo: [9e9, 9e9, 9e9], hi: [-9e9, -9e9, -9e9] }); c.n++; for (let j = 0; j < 3; j++) for (let a = 0; a < 3; a++) { const v = p[ix[i + j] * 3 + a]; c.lo[a] = Math.min(c.lo[a], v); c.hi[a] = Math.max(c.hi[a], v); } }
+  return [...G.values()]; }
+if (process.argv[3] === 'names') for (const n of process.argv.slice(4)) { const F = open(n); console.log(n, Object.entries(F.list.things).map(([k, r]) => `${k} ${r.s.t}${r.g ? '+g' : ''}`).join(', ')); }
+if (process.argv[3] === 'pieces') { const [n, ...ids] = process.argv.slice(4); const F = open(n); for (const id of ids) { const r = F.list.things[id]; if (!r) { console.log(id, 'none'); continue; } console.log(id, 'tris', r.s.t, 'size', r.size.map(v => v.toFixed(3)).join(' '), 'keys', Object.keys(r).join()); const L = pieces(shape(F, r.s)).sort((a, b) => b.n - a.n); console.log('  ' + L.length + ' pieces'); for (const c of L.slice(0, +(process.env.N || 40))) console.log('  ', c.n, c.lo.map(v => v.toFixed(3)).join(' '), '|', c.hi.map(v => v.toFixed(3)).join(' ')); } }

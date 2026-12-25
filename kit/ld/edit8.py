@@ -1,0 +1,20 @@
+def load(p): return open(p,encoding='utf8').read()
+p='js/xmas/favprops.js'; s=load(p)
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+rep("next picture, but only once there's a good slice done, or it's all stopping and starting)","next picture once a slice of this one's been used: it carries straight on otherwise)")
+rep("export async function shapesAhead(rest) { let t = performance.now(); for (const id in SHAPE) if (!GEO[id] && (id === 'fvpost' || !id.startsWith('fv'))) { shape(id); if (performance.now() - t > 14) { await rest(); t = performance.now(); } }","export async function shapesAhead(rest) { for (const id in SHAPE) if (!GEO[id] && (id === 'fvpost' || !id.startsWith('fv'))) { shape(id); await rest(); }")
+open(p,'w',encoding='utf8').write(s)
+p='js/xmas/main.js'; s=load(p)
+rep("let life = null; try { life = new Life(game);","await step(); let life = null; try { life = new Life(game);")
+rep("let loose = null; try { loose = new Loose(game);","await step(); let loose = null; try { loose = new Loose(game);")
+rep("let fight = null; try { fight = new FoodFight(game);","await step(); let fight = null; try { fight = new FoodFight(game);")
+rep("if (loose && room.doors && room.doors.length) try { loose.batchMovers(","await step(); if (loose && room.doors && room.doors.length) try { loose.batchMovers(")
+rep("const carrier = SEL.mode === 'fling' ? null : new Carry(game);","await step(); const carrier = SEL.mode === 'fling' ? null : new Carry(game);")
+rep("let tipsy = null; try { tipsy = game.tipsy = new Tipsy(","await step(); let tipsy = null; try { tipsy = game.tipsy = new Tipsy(")
+rep("  PM('warm-geo'); await drawAside(warmDraw, long, yieldF);","""  // (and what each shader calls its bits: asked the first time it's drawn, otherwise, and a big batch could ask for a dozen in the one picture)
+  if (AHEAD) try { for (const p of renderer.info.programs.slice()) if (p.program && !asked.has(p)) { asked.add(p); p.getUniforms(); p.getAttributes(); await step(); } } catch (e) { if (W.dead) throw e; console.warn('warm: names', e); }
+  PM('warm-geo'); await drawAside(warmDraw, long, yieldF);""")
+rep("const drawnAside = new WeakSet(),","const asked = new WeakSet(), drawnAside = new WeakSet(),")
+open(p,'w',encoding='utf8').write(s)

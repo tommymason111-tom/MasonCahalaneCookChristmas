@@ -1,0 +1,4 @@
+import fs from 'fs'; import zlib from 'zlib';
+const [root, set, id, ...b] = process.argv.slice(2); let q = zlib.gunzipSync(fs.readFileSync(root + '/assets/things/' + set + '.geo.tex')); const n = q.readUInt32LE(0), list = JSON.parse(q.subarray(4, 4 + n)), buf = q.buffer.slice(q.byteOffset, q.byteOffset + q.length), at = 4 + n, r = list.things[id].s, P = new Uint16Array(buf, at + r.p, r.n * 3), I = new Uint16Array(buf, at + r.i, r.t * 3), B = b.map(Number); const S = new Set(), p = (i) => [0, 1, 2].map(a => r.lo[a] + P[i * 3 + a] / 65535 * r.d[a]);
+for (let t = 0; t < r.t; t++) { const v = [0, 1, 2].map(j => p(I[t * 3 + j])); if (v.every(w => w.every((c, a) => c >= B[a] - 0.001 && c <= B[a + 3] + 0.001))) for (const w of v) S.add(w.map(c => c.toFixed(3)).join(' ')); }
+console.log(id, S.size); console.log([...S].sort().join(' | ').slice(0, 2600));

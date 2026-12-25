@@ -1,0 +1,12 @@
+// kitchen <-> dining at Tewkes Road with the recess's end wall gone: is where it stood free, do you walk straight through, do the family find their way, do the units still stop you
+const K = require('./wl_kit.js');
+module.exports = async (o) => { const { log } = o, pg = await K.open(o, 'tewkes');
+  const r = await pg.evaluate(async () => { if (window.__hi) await window.__hi; const P = XM.player, R = XM.room, out = {}, L = 1.1, Z = R.zones; for (const c of XM.cast) if (c !== P.char) c.nextMove = 1e6;
+    const put = (x, z, tx, tz) => W.go(x, z, tx, tz), pos = () => [+P.head.x.toFixed(2), +P.head.z.toFixed(2)];
+    const walk = (x, z, tx, tz, secs) => { put(x, z, tx, tz); const d = Math.hypot(tx - x, tz - z); let far = 0, stuck = 0, last = null; for (let t = 0; t < secs; t += 1 / 30) { const dx = tx - P.head.x, dz = tz - P.head.z, q = Math.hypot(dx, dz); if (q < 0.25) break; P.rig.position.x += dx / q * 1.6 / 30; P.rig.position.z += dz / q * 1.6 / 30; XM.sim(1 / 30); const p = pos(); if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 0.01) stuck++; last = p; } return { from: [+x.toFixed(2), +z.toFixed(2)], to: [+tx.toFixed(2), +tz.toFixed(2)], got: pos(), left: +Math.hypot(tx - P.head.x, tz - P.head.z).toFixed(2), stuck }; };
+    const bz = R.blockers || (R.k && R.k.blockers) || [], nx = -3.65 * L, nz = -8.62 * L; out.overWall = bz.filter(b => b.y1 > 2.3 && nx > b.x0 && nx < b.x1 && nz > b.z0 - 0.06 && nz < b.z1 + 0.06).length; out.blockers = bz.length;
+    out.in = walk(-2.7 * L, -8.0 * L, -4.9 * L, -9.3 * L, 6); out.back = walk(-4.9 * L, -9.3 * L, -2.7 * L, -8.0 * L, 6); out.unit = walk(-2.7 * L, -7.9 * L, -3.7 * L, -7.9 * L, 3);
+    const j = XM.cast.find(c => c !== P.char && !c.seated) || XM.cast[1]; const G = XM.game.life; if (G && G.release) G.release(j); j.seated = false; j.glide = null; j.active = true; j.state = 'idle'; j.path = null; put(-1.9 * L, -6.9 * L, -4 * L, -9 * L);
+    const go = (x, z, tx, tz) => { j.rag.placeAt(x, z, 0); j.nextMove = 1e6; W.run(0.6); j.goTo(tx, tz, 0.5); let t = 0; for (; t < 14; t += 1 / 30) { XM.sim(1 / 30); j.nextMove = 1e6; if (Math.hypot(j.rag.root.x - tx, j.rag.root.z - tz) < 0.6) break; } return { left: +Math.hypot(j.rag.root.x - tx, j.rag.root.z - tz).toFixed(2), secs: +t.toFixed(1) }; };
+    out.family = [go(-2.6 * L, -8.0 * L, -5.0 * L, -9.4 * L), go(-5.0 * L, -9.4 * L, -2.6 * L, -8.0 * L)]; return out; });
+  for (const [k, v] of Object.entries(r)) log(k, JSON.stringify(v)); };

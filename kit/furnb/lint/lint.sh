@@ -1,0 +1,3 @@
+#!/bin/bash
+# lint.sh files.. : names nobody's declared
+rm -rf /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/furnb/lint/src; mkdir -p /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/furnb/lint/src; for f in "$@"; do cp $f /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/furnb/lint/src/$(echo $f | tr / _); done; cd /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/furnb/lint && npx eslint src 2>&1 | grep -v "^$" | head -30

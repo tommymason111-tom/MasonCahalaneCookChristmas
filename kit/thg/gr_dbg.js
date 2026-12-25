@@ -1,0 +1,3 @@
+const K = require('./wl_kit.js');
+module.exports = async (o) => { const { log, args } = o; const pg = await K.open(o, 'sandybay'); log(JSON.stringify(await pg.evaluate(async () => { const P = XM.room.park; W.go(34.8, -22.8, 36.5, -24.1); for (let i = 0; i < 30; i++) XM.sim(1 / 30); const im = (a, b, c) => W.pic(64, 64, a, b, c); im([34.8, 1.6, -22.8], [36.5, 0.9, -24.1], 60); const r = { plants: !!P.plants, lots: P.lots && [...P.lots.keys()], near: [] }; for (const s of P.sq.values()) for (const t of s.things) if (Math.hypot(t.x - 36.5, t.z + 24.1) < 3) r.near.push([t.id, t.x, t.z, t.y, t.taken, t.g, t.lv, t.far]); r.many = [...P.many].filter(([k]) => /bay|palm|plant/.test(k)).map(([k, m]) => [k, m.list.length, m.m && m.m.visible, m.m && m.m.count]); return r; })))
+};
