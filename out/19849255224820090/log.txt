@@ -1,0 +1,4 @@
+gss 17s statue-planter things,false,908
+gss 17s sb-hallvase things,false,962
+gss 17s sb-twigvase things,false,1610
+gss 17s PROBLEMS 1 warning sharper: strips could not be checked
