@@ -1,0 +1,5 @@
+p4 249s locals plain: 9 of 100 counted, 0 counted twice, 0 hit somebody else
+p4 249s by kind [tried, counted, twice] {"past":[15,1,0],"grab":[5,2,0],"reach":[15,2,0],"pat":[6,0,0],"stepin":[7,0,0],"wave":[8,0,0],"point":[6,0,0],"hug":[9,0,0],"away":[8,3,0],"holdnear":[5,1,0],"give":[6,0,0],"turn":[5,0,0],"shake":[4,0,0],"eat":[1,0,0]}
+p4 249s wrongly [["grab","hettie",[1,1.55,"chest","slap"],0,1.58],["grab","hettie",[1,1.55,"chest","slap"],0.01,1.53],["away","hettie",[1,1.55,"chest","slap"],0,3.89],["reach","hettie",[1,1.55,"chest","slap"],0.007,2.07],["holdnear","hettie",[1,1.55,"chest","slap"],0.035,2.05],["away","hettie",[1,1.55,"lArmR","slap"],-0.026,2.19],["reach","hettie",[1,1.55,"chest","slap"],0,2.41],["past","hettie",[1,1.55,"uArmL","slap"],0.044,6.53],["away","hettie",[1,1.55,"uArmL","slap"],0.002,3.28]]
+p4 249s ko 0 who ["hettie"]
+p4 249s no errors
