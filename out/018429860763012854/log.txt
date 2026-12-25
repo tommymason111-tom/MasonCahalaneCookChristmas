@@ -1,0 +1,10 @@
+a1quest 19s in
+a1quest 29s living_a 9950
+a1quest 33s living_b 3635
+a1quest 37s kitchen_a 4102
+a1quest 41s kitchen_b 4019
+a1quest 44s dining_a 2247
+a1quest 47s dining_b 3198
+a1quest 49s hall 2587
+a1quest 53s inner 3187
+a1quest 55s bath 2547
