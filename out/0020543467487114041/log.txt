@@ -3,3 +3,5 @@ Kphone 17s SAYS sharper: strips could not be checked
 Kphone 38s in {"stand":[6.46,1.19,-1.31],"hint":["btn-sprint","btn-zoom","btn-grab","btn-jump"]}
 Kphone 59s {"held":true,"word":"PHOTO","on":1,"stats":{"things":201,"hid":0,"turns":3,"most":90.342},"walls":false,"W":[false,0],"stats2":{"things":240,"hid":0,"turns":5,"most":90.342},"ms":[10.6,6.8,5.9,9.5,13.3,12.5,6.1,8.1,11.2,8.7,11.8,8,14.9,9.5,9.1,8,11.8,8,12.1,12.3,14.8,6.3,7.2,5.5,6.1,18.4,6.6,10.5,8.5,8,13.1,9,11,11.4,8.3,5.8,6.5,6.9,6,5.1],"who":"paul","U":["btn-eat:PHOTO","btn-grab:PUT DOWN"]}
 Kphone 89s {"a":[true,0],"shooting":true,"n":0,"white":1}
+Kphone 107s {"took":8,"n":1,"k":0.7777777777777779}
+Kphone 123s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":{"t":1798205590356,"who":"tommy","place":"sandybay"}}
