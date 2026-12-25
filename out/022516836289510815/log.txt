@@ -1,1 +1,9 @@
 csh3 8s SAYS sharper: strips could not be checked
+csh3 70s made mighty 10533, tinsel 8598, snow 23386, sunny 5790, trunk true
+csh3 70s sky 223 kB
+csh3 70s mighty 1177 kB
+csh3 70s tinsel 1680 kB
+csh3 70s snow 919 kB
+csh3 70s trunk 128 kB
+csh3 70s sunny 816 kB
+csh3 70s PROBLEMS 1 warning sharper: strips could not be checked
