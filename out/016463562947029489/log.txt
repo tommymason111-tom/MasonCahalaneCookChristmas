@@ -10,3 +10,21 @@ fo_moreph 26s drunk {"do":"🥤 POUR COLA","at":"130,357,171,52","act":"🍸 MAK
 fo_moreph 26s coffee before {"do":"☕ MAKE A COFFEE","at":"110,357,210,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
 fo_moreph 28s coffee after {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 624
 fo_moreph 30s milk before {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 32s milk after {"do":"","at":"","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 14
+fo_moreph 33s till before {"do":"💷 OPEN THE TILL","at":"117,357,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 33s till after {"do":"SHUT THE TILL","at":"129,357,172,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 13
+fo_moreph 34s till2 before {"do":"SHUT THE TILL","at":"129,357,172,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 34s till2 after {"do":"💷 OPEN THE TILL","at":"117,357,196,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 6
+fo_moreph 35s wash before {"do":"🫧 OPEN THE GLASSWASHER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 35s wash after {"do":"🫧 SHUT IT: WASH THEM","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 6
+fo_moreph 36s wash2 before {"do":"🫧 SHUT IT: WASH THEM","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 38s wash2 after {"do":"🫧 OPEN THE GLASSWASHER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 8
+fo_moreph 39s blender before {"do":"🌀 WHIZZ THE BLENDER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 39s blender after {"do":"🌀 WHIZZ THE BLENDER","at":"113,354,204,54","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 10
+fo_moreph 40s towel before {"do":"🧽 WIPE THE BAR","at":"118,357,193,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 47s towel after {"do":"🧽 WIPE THE BAR","at":"118,357,193,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 16
+fo_moreph 51s bell before {"do":"🔔 RING THE BELL","at":"117,357,196,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+fo_moreph 51s bell after {"do":"🔔 RING THE BELL","at":"122,358,186,49","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 7
+fo_moreph 53s handles {"arms":[32,32],"near":true}
+fo_moreph 54s away and back [["here",true,49],"here",true,49,"🌀 WHIZZ THE BLENDER"]
+fo_moreph 54s PROBLEMS 1 warning sharper: strips could not be checked
