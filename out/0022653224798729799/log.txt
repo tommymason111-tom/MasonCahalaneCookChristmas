@@ -1,0 +1,2 @@
+bt6 8s SAYS sharper: strips could not be checked
+bt6 69s in {"walls":534,"near":110,"from":81,"asked":287,"hid":128,"ready":true} home undefined
