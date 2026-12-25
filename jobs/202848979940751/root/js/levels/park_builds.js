@@ -11,7 +11,7 @@
 //   seeThrough(on)                   the clubhouse's glass: clear (once there's an inside to see), or dark
 //   forgetBuilds()                   the graphics chip was taken away and given back: the sheet's read again by the next loadBuilds()
 import * as THREE from 'three';
-import { LAYERS, material, water, glass, sunny } from './park_mat.js';
+import { NIGHT } from '../nightly.js'; import { LAYERS, material, water, glass, sunny } from './park_mat.js';
 import { canAstc } from '../famtex.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { step } from '../pace.js';
@@ -86,7 +86,7 @@ function ripples() {
 // ---- glass: clear or dark; and the clubhouse's doors
 // (the windows on the terrace: what's in front of them, mirrored where it really is for your own eyes: the paving, two rows of picnic benches, the brick wall and its railings, the trees and the sky. Dark behind till there's an inside to see)
 const TERRACE = `
-  varying vec3 vWp, vWn;
+  varying vec3 vWp, vWn; uniform vec3 uSkyIs; uniform float uLampsOn;
   vec3 terrace( vec3 o, vec3 r, vec3 n, float far ) {
     float k = max( 0.03, dot( r, n ) ), y = r.y / k; vec3 s = vec3( - n.z, 0.0, n.x ); float a = dot( r, s ) / k, at = dot( o - vec3( - 269.46, 0.0, 72.61 ), s ), px = ( far + 9.0 ) * 0.0012 / max( 0.25, k );
     float tree = 0.115 + 0.05 * sin( a * 1.9 + 0.6 ) + 0.035 * sin( a * 4.7 + sin( a * 2.0 ) * 2.0 ) + 0.05 * sin( a * 61.0 + sin( y * 37.0 + a * 9.0 ) * 2.5 ) * sin( a * 23.0 - y * 31.0 ); vec3 c = mix( vec3( 0.62, 0.6, 0.57 ), vec3( 0.38, 0.44, 0.53 ), smoothstep( 0.05, 0.9, y ) );
@@ -103,13 +103,13 @@ const TERRACE = `
 const PANES = [null, null];
 function windows() {      // ([0] dark behind, [1] seen through)
   const i = clear ? 1 : 0; if (PANES[i]) return PANES[i]; const m = PANES[i] = new THREE.MeshBasicMaterial(clear ? { transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true } : {}); m.name = 'park: terrace windows'; m.userData.eyeOwn = true; m.userData.keep = true;
-  m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp, vWn;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvWp = ( modelMatrix * vec4( position, 1.0 ) ).xyz; vWn = mat3( modelMatrix ) * normal;');
+  m.onBeforeCompile = (sh) => { sh.uniforms.uSkyIs = NIGHT.sky; sh.uniforms.uLampsOn = NIGHT.lamps; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp, vWn;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvWp = ( modelMatrix * vec4( position, 1.0 ) ).xyz; vWn = mat3( modelMatrix ) * normal;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + TERRACE).replace('#include <envmap_fragment>', `
       vec3 wn = normalize( vWn ), see = vWp - cameraPosition; float off = length( see ), out_ = gl_FrontFacing ? 1.0 : 0.0; see /= off; vec2 bow = sin( vWp.xz * 2.7 + vWp.y * 1.9 ) * 0.002; vec3 r = reflect( see, normalize( wn + vec3( bow.x, bow.y * 0.6, bow.y ) ) );
       float fr = mix( 0.09, 0.32, out_ ); fr += ( 1.0 - fr ) * pow( 1.0 - min( 1.0, abs( dot( see, wn ) ) ), 5.0 ) * mix( 0.4, 1.0, out_ ); vec3 mir = out_ > 0.5 ? terrace( vWp, r, wn, off ) : vec3( 0.1, 0.085, 0.07 );
-      float up = out_ * step( 2.6, vWp.y ); mir = mix( mir, vec3( 0.80, 0.76, 0.70 ) * ( 0.8 + 0.09 * ( vWp.y - 2.6 ) + 0.05 * sin( vWp.y * 5.0 + dot( vWp.xz, vec2( 1.7, 2.3 ) ) ) ), up ); fr = mix( fr, 0.62, up );      // (the gable's lights, high up, have nothing in them but cloud)
-      ${clear ? 'float a = mix( fr + 0.05, 1.0 - ( 1.0 - fr ) * mix( 0.36, 0.2, up ), out_ ); outgoingLight = mir * mix( 1.0, fr / a, out_ ); diffuseColor.a = a;' : 'outgoingLight = mix( vec3( 0.022, 0.019, 0.017 ), mir, fr );'}`); };
-  m.customProgramCacheKey = () => 'park-windows-3' + i; return m;
+      float up = out_ * step( 2.6, vWp.y ); mir = mix( mir, vec3( 0.80, 0.76, 0.70 ) * ( 0.8 + 0.09 * ( vWp.y - 2.6 ) + 0.05 * sin( vWp.y * 5.0 + dot( vWp.xz, vec2( 1.7, 2.3 ) ) ) ), up ); fr = mix( fr, 0.62, up ); mir *= out_ > 0.5 ? uSkyIs : vec3( 1.0 );      // (the gable's lights, high up, have nothing in them but cloud)
+      ${clear ? 'float a = mix( fr + 0.05, 1.0 - ( 1.0 - fr ) * mix( 0.36, 0.2, up ), out_ ); outgoingLight = mir * mix( 1.0, fr / a, out_ ); diffuseColor.a = a;' : 'outgoingLight = mix( mix( vec3( 0.022, 0.019, 0.017 ), vec3( 0.86, 0.50, 0.22 ) * ( 0.62 + 0.25 * sin( dot( vWp.xz, vec2( 0.9, 1.3 ) ) ) * sin( vWp.y * 1.7 ) ), smoothstep( 0.35, 0.45, uLampsOn ) ), mir, fr );'}`); };
+  m.customProgramCacheKey = () => 'park-windows-4' + i; return m;
 }
 let panes = [], clear = false;   // (held loosely: a list that held them tightly kept every house you'd left in memory)
  const pane = (g, name) => { const m = new THREE.Mesh(g, windows()); m.name = name; if (clear) m.renderOrder = 2; panes.push(new WeakRef(m)); return m; };
