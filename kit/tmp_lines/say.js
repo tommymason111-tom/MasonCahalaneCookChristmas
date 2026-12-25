@@ -14,41 +14,43 @@
 //   leap         a big jump                                       land         down on his feet from a height                   roof         he's stood on a roof
 //   up           off the ground, flying                           fast         flat out                                         edge         turned back at the edge of the map
 //   bump         into something solid, in the air                 ceiling      up into a ceiling                                low          skimming over somebody's head (who)
+//   tree         through the leaves of one
 //   past         right past somebody, fast (who)                  shelf        got something down for somebody (who)            cant         a move that won't work just here
 //   idle         stood about in the suit (it says this one by itself)
-// THE TINSELATOR
+// SWINGING (tinsel)
+//   climb        up a wall, hand over hand                        flip         a flip or a roll in the air
 //   swing        the tinsel's caught and he's away                catch        the next one, with the other hand                big          the bottom of a really big one
 //   miss         nothing there to stick to                        zip          straight to a spot                               yank         something whipped out of somebody's hand (who)
 //   wrap         somebody done up like a parcel (who)             unwrap       they're out of it (who)                          hang         hung gently from a branch (who)
 //   hammock      a hammock between two posts                      bounce       bouncing on it                                   bauble       a bauble bomb's burst
 //   decorated    ...and somebody's done up like a tree (who)      dress        a whole room in tinsel                           dress.car    a car in tinsel (owner)
 //   lasso        a runaway trolley, or whatever it is, caught
-// JIMVISIBLE
+// VANISHING (snow)
 //   vanish       gone in a puff of snow, and there in another     combo        three in a row                                   boo          turned up right beside somebody (who)
 //   take         somebody's come along (who)                      left         and been left on a roof (who)                    down         they're down off it again (who)
 //   steal        somebody's mince pie, gone (who)                 doubles      three of him, made of snow                       slump        somebody's touched one, and it's gone (who)
 //   swap         he's changed places with somebody (who)          hat          an arm in the top hat                            hat.goose, hat.flags, hat.tape, hat.dinner    ...and what's come out of it
 //   car.gone     a car's vanished (owner)                         car.roof     ...and it's on a roof (owner)                    storm        a snowstorm in a room
 //   tidy         and everything's back where it was
-// MIGHTY JIM
+// FLYING (mighty)
 //   hover        palms down, stopped in the air                   thump        landed hard enough to rattle the ornaments       laser        the beams from his eyes
 //   candle       a candle lit                                     pop          a balloon popped                                 toast        something toasted
 //   melt         snow melted                                      cut          through a lamp post                              singed       somebody's hat's smoking (who)
 //   cracker      the giant cracker's out, and somebody has the other end (who)                  bang         it's gone off      bigbang      both fists together: wind and confetti
 //   blown        somebody's gone over in it (who)                 bend         a lamp post bent into a bow                      straight     and straightened out again
 //   juggle       juggling the gnomes                              finger       a car on one finger (owner)
-// JIMSHINE
+// SUN POWER (sunny)
 //   charge       hands open to the sky, filling up                full         as full as he'll go                              ball         a ball of light
 //   beam         a long one, from both palms                      slide        a slide made of sunbeam                          warmed       somebody dried off, or warmed up (who)
 //   flowers      flowers up through the snow                      lights       every light in the house on                      shades       sunglasses and a deckchair (who)
 //   sunflowers   they've turned to look at him                    dim          running low                                      droop        run out: the slump
 //   topup        filling up again (o.by: 'fire', 'lamp', 'pie', 'sky')
-// STRONG (MIGHTY JIM and JIMSHINE: H.smash)
+// STRONG (flying and sun power: H.smash)
 //   punch        a punch at nothing much                          wall         a hole in the wall                               through      straight through it
 //   mend         Paul's come with the filler                      car.up       a car over his head (owner)                      car.shake    shaking it (owner)
 //   car.spin     spinning it (owner)                              car.throw    thrown it (owner)                                car.down     put down nicely (owner)
 //   shed         a shed roof off                                  lamp         a lamp post up                                   bench        a bench up
-//   tree         the big tree up                                  sofa         a sofa, with somebody on it (who)                lift         somebody picked up (who)
+//   bigtree      the big Christmas tree up                           sofa         a sofa, with somebody on it (who)                lift         somebody picked up (who)
 //   throw        and thrown (who)                                 soft         landed somewhere soft (who)                      stomp        a stamp on the floor
 // ================================================================
 import * as THREE from 'three';
