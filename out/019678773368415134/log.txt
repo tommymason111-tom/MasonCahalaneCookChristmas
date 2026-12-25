@@ -1,0 +1,16 @@
+LhallT 24s visit 1: picked to in 5.6 s
+LhallT 27s visit 1: click to first picture 26 ms
+LhallT 27s v1 0 first 3s: 183 pictures, gap middle 16.8 1in20 34 worst 136; own middle 1.4 1in20 4.1 worst 14; between middle 15.6 1in20 31
+LhallT 27s v1 1 start: 150 pictures, gap middle 17.2 1in20 58 worst 89; own middle 1.1 1in20 1.9 worst 4; between middle 16.2 1in20 57
+LhallT 27s v1 2 who: 172 pictures, gap middle 16.7 1in20 46 worst 67; own middle 1.1 1in20 1.9 worst 4; between middle 15.8 1in20 45
+LhallT 27s v1 3 house: 173 pictures, gap middle 16.8 1in20 47 worst 119; own middle 1.2 1in20 2.5 worst 6; between middle 15.6 1in20 46
+LhallT 27s v1 4 what: 158 pictures, gap middle 17.2 1in20 45 worst 72; own middle 1.1 1in20 1.8 worst 43; between middle 16.0 1in20 40
+LhallT 27s v1 5 lights: 171 pictures, gap middle 24.1 1in20 66 worst 104; own middle 1.1 1in20 2.6 worst 62; between middle 22.1 1in20 57
+LhallT 27s v1 6 in: 56 pictures, gap middle 41.6 1in20 84 worst 96; own middle 21.1 1in20 37.4 worst 45; between middle 19.4 1in20 54
+LhallT 27s longest: 136(14) vr-session>hall-all +0.0, 119(1) left-done>left-done +12.3, 104(1) sent>sent +20.3, 93(1) warm-refl>warm-geo +11.2, 93(1) sent>sent +20.9, 91(1) photos>details +16.9, 89(2) details>details +6.0, 87(1) details>details +17.4, 85(62) rehearsed>vr-frame +21.4, 82(1) details>details +17.7, 79(30) sent>sent +20.4, 77(1) hall-all>hall-all +3.1, 74(1) details>details +6.2, 72(4) go>photos +16.3, 71(3) hall-all>hall-all +1.3, 71(1) details>details +5.4, 70(1) photos>photos +4.4, 69(1) photos>photos +5.0, 69(0) walls>nearly +13.2, 67(1) details>details +7.0, 67(2) photos>photos +4.4, 66(2) details>details +18.4
+LhallT 27s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:36403/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:36403/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async drawAside (http://localhost:36403/
