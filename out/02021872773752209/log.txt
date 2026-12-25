@@ -1,5 +1,0 @@
-NvrS 40s visit 1: picked to in 16.9 s; pictures looked at 177; [ms in | in the house | all of them ready to draw | still to come | why not]
-NvrS 40s    0 ms: 8|8|0|
-NvrS 40s    how far from you (m): joan 4.7, lisa 5.4, charli 4.2, karen 7.6, paul 7.4, michael 8.9, sophie 6.5, jimmy 9.5
-NvrS 41s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
