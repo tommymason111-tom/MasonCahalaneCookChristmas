@@ -1,0 +1,15 @@
+exec(open('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ld/edit9.py').read().split("# ---- the hallway")[0])
+s=load('js/piccache.js')
+def one(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:100]); s=s.replace(a,b)
+one("There, they wait till you're in and\n// playing, one every half a second. quietNow(fn): fn() says whether now's a good time; nobody's said: straight away, as ever)","There, they wait till you've been in and\n// playing a while, then one every half a second. quietNow(fn): fn() says whether now's a good time (false: no. true: one of them. 'all': the lot, there's nobody looking); nobody's said: straight away, as ever)")
+one("if (!good || good()) { const q = toKeep.shift(); if (q) putNow(...q); }","const g = good ? good() : 'all'; if (g === 'all') for (const q of toKeep.splice(0)) putNow(...q); else if (g) { const q = toKeep.shift(); if (q) putNow(...q); }")
+one("if (!late) late = setTimeout(putSome, 500); }\n","if (!late) late = setTimeout(putSome, 500); }\naddEventListener('visibilitychange', () => { if (document.hidden && late) { clearTimeout(late); putSome(); } });\n")
+save('js/piccache.js',s)
+s=load('js/xmas/main.js')
+one("if (AHEAD) piccache.quietNow(() => !APP.busy && !waiting());","if (AHEAD) { let inFor = 0; piccache.quietNow(() => { if (document.hidden || APP.away) return 'all'; if (!renderer.xr.isPresenting) return true; if (APP.busy || waiting() || !(window.XM && XM.allIn)) { inFor = 0; return false; } const t = performance.now(); if (!inFor) inFor = t; return t - inFor > 15000 && APP.gap < 1400 / ((APP.session && APP.session.frameRate) || 72); }); }      // (what's kept on the device for next time: not till you've been in fifteen seconds, and not in a picture that's late. Took the headset off? All of it)\n ")
+one("const wake = () => { drawnAt = performance.now(); nextPicture();","const wake = () => { const t = performance.now(); APP.gap = t - drawnAt; drawnAt = t; nextPicture();")
+one("const HALLWAY = { sh: 1, mb: 0.25, apart: 1, out: 1 }","const HALLWAY = { sh: 1, mb: 2, apart: 1, out: 1 }")
+one("Object.assign(HALLWAY, { mb: APP.wait.steady.mb,","Object.assign(HALLWAY, { sh: APP.wait.steady.out > 2 ? 2 : 1, mb: APP.wait.steady.mb,")
+save('js/xmas/main.js',s)
