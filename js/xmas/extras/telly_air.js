@@ -10,7 +10,7 @@ import { fxBus, sfx } from '../../audio.js';
 export const PX = 512, PY = 288;
 const K = PX / W, sheet = () => { const c = document.createElement('canvas'); c.width = PX; c.height = PY; const g = c.getContext('2d'); g.setTransform(K, 0, 0, K, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); return { c, g }; };
 // the programmes themselves (telly_shows.js): a lot of drawing to read, so not till somebody's got the remote in their hand, and then a file at a time with a rest between
-let got = null; export const shows = () => got || (got = (async () => { for (const n of 'abcd') { await import(`./telly_${n}.js`); await new Promise(r => setTimeout(r, 40)); } return import('./telly_shows.js'); })().catch(e => { got = null; throw e; }));
+let got = null; export const shows = () => got || (got = (async () => { for (const n of ['a', 'b', 'c', 'd', 'heroes']) { await import(`./telly_${n}.js`); await new Promise(r => setTimeout(r, 40)); } return import('./telly_shows.js'); })().catch(e => { got = null; throw e; }));
 export const secs = (s) => { let d = 0; if (s.cuts) for (const c of s.cuts) d += c[0]; return d || 60; };
 export class Air {
   constructor() { this.a = sheet(); this.p = this.q = null; this.c = this.a.c; this.g = this.a.g; this.S = { n: 0, u: 0, k: 0, d: 1, r: 0 }; this.s = null; this.have = this.next = -1; this.job = null; this.t = 0; }
