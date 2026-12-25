@@ -11,3 +11,8 @@ mph 52s coffee before {"do":"☕ MAKE A COFFEE","at":"110,357,210,52","act":"�
 mph 55s coffee after {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 16
 mph 56s milk before {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
 mph 58s milk after {"do":"","at":"","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 20
+mph 62s till before {"do":"💷 OPEN THE TILL","at":"117,357,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 62s till after {"do":"SHUT THE TILL","at":"129,357,172,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 8
+mph 63s till2 before {"do":"SHUT THE TILL","at":"129,357,172,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 64s till2 after {"do":"💷 OPEN THE TILL","at":"117,357,196,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 9
+mph 65s wash before {"do":"🫧 OPEN THE GLASSWASHER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
