@@ -3,15 +3,16 @@
 //
 //   W = new LidoWater(scene, sort)            sort(renderer, camera): its shader, made ahead off to one side
 //   W.splash(x, y, z, k, dx, dz)              k: how big (0.1 a slap, 1 somebody going in, 1.5 the bomb). dx, dz: thrown that way (a handful at somebody), or straight up and out
+//   W.ring(x, z, k, wait)                     rings going out over the top
 //   W.steam(i, x, y, z, much), W.collar(i, x, z, r, much)      the i'th person's
 //   W.update(dt, level, eye), W.dispose()
 //
 // A splash: a sheet of water that goes up in a ring and tears, drops thrown up out of it on proper arcs (drawn out long by how fast they're going), and a patch of froth that spreads and dies away.
 import * as THREE from 'three';
 
-const SLOTS = 7, FOLK = 8, DROPS = 74, PUFFS = 5, RIM = 30, TAU = Math.PI * 2;
+const SLOTS = 7, FOLK = 8, DROPS = 74, PUFFS = 5, RIM = 30, RINGS = 12, TAU = Math.PI * 2;
 const VERT = `
-  uniform float uT, uW; uniform vec4 uA[${SLOTS}], uB[${SLOTS}], uP[${FOLK}], uQ[${FOLK}];
+  uniform float uT, uW; uniform vec4 uA[${SLOTS}], uB[${SLOTS}], uP[${FOLK}], uQ[${FOLK}], uR[${RINGS}];
   attribute vec4 aS; varying vec4 vK; varying vec2 vU; varying float vA;
   float hash(float n) { return fract(sin(n * 91.345) * 47453.5453); }
   void main() {
@@ -35,6 +36,8 @@ const VERT = `
       int i = int(aS.x + 0.5); vec4 A = uP[i]; float f = uT * (0.30 + aS.z * 0.08) + aS.y + aS.x * 0.37, q = fract(f), n = floor(f), h = hash(n + aS.y * 40.0 + aS.x * 7.0), h2 = hash(n * 1.7 + aS.y * 11.0);
       vec3 at = A.xyz + vec3((h - 0.5) * 0.34, -0.20 + q * 0.62, (h2 - 0.5) * 0.34) + vec3(0.30, 0.0, 0.12) * q * q + vec3(sin(q * 5.0 + h * 6.0), 0.0, cos(q * 4.0 + h2 * 6.0)) * 0.04; float r = 0.085 + 0.20 * q, turn = h * 6.3 + q * 0.9, d = -(viewMatrix * vec4(at, 1.0)).z;
       vec2 e = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * c; p = at + (rt * c.x + up * c.y) * r; vU = e; vA = A.w * sin(3.14159 * pow(q, 0.7)) * smoothstep(0.35, 1.0, d); vK.y = h * 30.0; vK.z = q; gone = A.w < 0.01 || vA < 0.004; }
+    else if (kind > 4.5) {      // the rings that go out from a splash
+      int i = int(aS.x + 0.5); vec4 A = uR[i]; float t = uT - A.w, k = A.z, life = 1.3 + 0.9 * min(k, 1.6), u = t / life, r = 0.18 + (0.55 + 0.75 * k) * sqrt(max(t, 0.0)) * 1.25; p = vec3(A.x + c.x * r, uW + 0.008, A.y + c.y * r); vA = (1.0 - u) * (1.0 - u) * smoothstep(0.0, 0.08, t) * min(1.0, 0.35 + 0.65 * k); vK.y = r; vK.z = u; gone = t < 0.0 || u > 1.0; }
     else {      // the ripples round somebody stood in it
       int i = int(aS.x + 0.5); vec4 A = uQ[i]; float r = A.z * 2.6; p = vec3(A.x + c.x * r, uW + 0.010 + 0.0006 * aS.x, A.y + c.y * r); vA = A.w; vK.y = aS.x * 2.1; vK.z = 1.0 / 2.6; gone = A.w < 0.01; }
     gl_Position = gone ? vec4(0.0, 0.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(p, 1.0);
@@ -49,7 +52,8 @@ const FRAG = `
     else if (kind < 1.5) { float n = ns(vec2(vK.y * 7.0, vU.y * 3.0 - uT * 5.0)) * 0.6 + ns(vec2(vK.y * 19.0, vU.y * 8.0 - uT * 7.0)) * 0.4, tear = smoothstep(vK.z * 0.75 + vU.y * 0.30 - 0.08, vK.z * 0.75 + vU.y * 0.30 + 0.14, n); if (tear < 0.02) discard; a *= tear * (0.40 + 0.60 * smoothstep(0.55, 1.0, vU.y)); c = mix(vec3(0.60, 0.82, 0.95), vec3(1.0), 0.35 + 0.65 * vU.y); }
     else if (kind < 2.5) { float d = length(vU); if (d > 1.0) discard; vec2 q = vU * vK.w; float n = ns(q * 9.0 + vK.y) * 0.55 + ns(q * 23.0 - vK.y) * 0.45, web = 1.0 - smoothstep(0.03, 0.17 + 0.05 * (1.0 - vK.z), abs(n - 0.5)); a *= smoothstep(1.0, 0.55, d) * max(web, smoothstep(0.65 + vK.z, 0.2, d) * 0.7); }
     else if (kind < 3.5) { float d = length(vU); if (d > 1.0) discard; float n = ns(vU * 1.9 + vK.y + uT * 0.12) * 0.65 + ns(vU * 4.3 - vK.y) * 0.35, s = smoothstep(1.0, 0.15, d); a *= s * s * (0.35 + 0.95 * n) * 0.30; c = vec3(1.0); }
-    else { float d = length(vU); if (d > 1.0) discard; float ph = (d - vK.z * 0.7) * 30.0 - uT * 4.6 + ns(vU * 3.0 + vK.y) * 2.2, w = sin(ph), rim = smoothstep(0.10, 0.0, abs(d - vK.z * (1.0 + 0.10 * ns(vU * 5.0 + uT)))) * (0.4 + 0.6 * ns(vU * 14.0 + uT * 0.7)); a *= max(rim * 0.55, smoothstep(0.35, 1.0, w) * 0.30 * smoothstep(1.0, 0.35, d) * smoothstep(vK.z * 0.75, vK.z, d)); }
+    else if (kind > 4.5) { float d = length(vU); if (d > 1.0) discard; float w = 0.16 / max(0.35, vK.y), q = (1.0 - d) / w, wave = cos(q * 3.0 - 1.5) * exp(-q * 0.42) * smoothstep(0.0, 0.5, q) * (0.75 + 0.5 * ns(vU * 4.0 + vK.y)); a *= abs(wave) * (wave > 0.0 ? 0.55 : 0.30); c = wave > 0.0 ? vec3(0.95, 1.0, 1.0) : vec3(0.02, 0.20, 0.34); }
+    else { float d = length(vU); if (d > 1.0) discard; float ph = (d - vK.z * 0.7) * 17.0 - uT * 3.6 + ns(vU * 3.0 + vK.y) * 2.2, w = sin(ph), rim = smoothstep(0.10, 0.0, abs(d - vK.z * (1.0 + 0.10 * ns(vU * 5.0 + uT)))) * (0.4 + 0.6 * ns(vU * 14.0 + uT * 0.7)); a *= max(rim * 0.55, smoothstep(0.35, 1.0, w) * 0.30 * smoothstep(1.0, 0.35, d) * smoothstep(vK.z * 0.75, vK.z, d)); }
     if (a < 0.004) discard;
     gl_FragColor = vec4(c * uLit, min(a, 0.95));
     #include <tonemapping_fragment>
@@ -57,22 +61,23 @@ const FRAG = `
   }`;
 function shape() {
   const P = [], S = [], I = []; let n = 0, q = 11; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647, quad = (kind, s) => { for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(kind, a, b); S.push(...s); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); n += 4; };
-  for (let i = 0; i < FOLK; i++) quad(4, [i, 0, 0, 0]);
+  for (let i = 0; i < FOLK; i++) quad(4, [i, 0, 0, 0]); for (let i = 0; i < RINGS; i++) quad(5, [i, 0, 0, 0]);
   for (let i = 0; i < SLOTS; i++) { quad(2, [i, i * 0.31, 0, 0]); const o = n; for (let j = 0; j <= RIM; j++) for (const y of [0, 0.5, 1]) { P.push(1, j / RIM, y); S.push(i, i * 0.17, 0, 0); n++; } for (let j = 0; j < RIM; j++) for (let y = 0; y < 2; y++) { const a = o + j * 3 + y; I.push(a, a + 3, a + 1, a + 1, a + 3, a + 4); } for (let j = 0; j < DROPS; j++) quad(0, [i, rnd(), j / DROPS, rnd()]); }
   for (let i = 0; i < FOLK; i++) for (let j = 0; j < PUFFS; j++) quad(3, [i, j / PUFFS, rnd(), 0]);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('aS', new THREE.BufferAttribute(new Float32Array(S), 4)); g.setIndex(I); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1); return g;
 }
 export class LidoWater {
   constructor(scene) {
-    this.scene = scene; this.t = 10; this.next = 0; this.litT = 0; const four = (n, w = 0) => Array.from({ length: n }, () => new THREE.Vector4(0, 0, 0, w));
-    const m = this.mat = new THREE.ShaderMaterial({ name: 'swimmers\' water', vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uW: { value: -0.1 }, uLit: { value: new THREE.Color(1, 1, 1) }, uA: { value: four(SLOTS, -99) }, uB: { value: four(SLOTS) }, uP: { value: four(FOLK) }, uQ: { value: four(FOLK) } } }); m.forceSinglePass = true;
+    this.scene = scene; this.t = 10; this.next = this.nextR = 0; this.litT = 0; const four = (n, w = 0) => Array.from({ length: n }, () => new THREE.Vector4(0, 0, 0, w));
+    const m = this.mat = new THREE.ShaderMaterial({ name: 'swimmers\' water', vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uW: { value: -0.1 }, uLit: { value: new THREE.Color(1, 1, 1) }, uA: { value: four(SLOTS, -99) }, uB: { value: four(SLOTS) }, uP: { value: four(FOLK) }, uQ: { value: four(FOLK) }, uR: { value: four(RINGS, -99) } } }); m.forceSinglePass = true;
     this.U = m.uniforms; const o = this.mesh = new THREE.Mesh(shape(), m); o.name = 'swimmers\' water'; o.renderOrder = 5; o.frustumCulled = false; o.raycast = () => {}; o.userData.live = o.userData.details = true; o.castShadow = o.receiveShadow = false; o.visible = false; o.matrixAutoUpdate = false; scene.add(o);
   }
   splash(x, y, z, k, dx = 0, dz = 0, dry = 0) { const i = this.next; this.next = (i + 1) % SLOTS; this.U.uA.value[i].set(x, y, z, this.t); this.U.uB.value[i].set(k, dx, dz, dry); }
+  ring(x, z, k, wait = 0) { const i = this.nextR; this.nextR = (i + 1) % RINGS; this.U.uR.value[i].set(x, z, k, this.t + wait); }
   steam(i, x, y, z, much) { if (i < FOLK) this.U.uP.value[i].set(x, y, z, much); }
   collar(i, x, z, r, much) { if (i < FOLK) this.U.uQ.value[i].set(x, z, r, much); }
   // how light it is out: what somebody in white would look like, from the sky and the sun there are
   lit() { const c = this.U.uLit.value; let r = 0, g = 0, b = 0; for (const l of this.scene.children) { if (!l.isLight || !l.visible) continue; const k = l.intensity * (l.isDirectionalLight ? 0.45 : l.isHemisphereLight && /out of doors/.test(l.name) ? 1 : 0) / Math.PI; r += l.color.r * k; g += l.color.g * k; b += l.color.b * k; } if (r + g + b > 0.001) c.setRGB(r, g, b); }
-  update(dt, level, on) { this.t += dt; if (this.t > 900) { this.t -= 890; for (const a of this.U.uA.value) a.w -= 890; } this.U.uT.value = this.t; this.U.uW.value = level; if (this.mesh.visible !== on) this.mesh.visible = on; if (on && (this.litT -= dt) < 0) { this.litT = 0.7; this.lit(); } }
+  update(dt, level, on) { this.t += dt; if (this.t > 900) { this.t -= 890; for (const L of [this.U.uA.value, this.U.uR.value]) for (const a of L) a.w -= 890; } this.U.uT.value = this.t; this.U.uW.value = level; if (this.mesh.visible !== on) this.mesh.visible = on; if (on && (this.litT -= dt) < 0) { this.litT = 0.7; this.lit(); } }
   dispose() { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); this.mat.dispose(); }
 }

@@ -34,6 +34,7 @@ class Lido {
     pool.skirt = (c, o, dt) => { if (!c.dips) Object.getPrototypeOf(pool).skirt.call(pool, c, o, dt); };
     // (and every splash in it, theirs and yours, is proper water while they're about)
     pool.splash = (x, z, k = 1) => { const g = pool.g, cr = g.crumbs; if (this.ready) { this.fx.splash(x, pool.level, z, k); g.crumbs = null; } try { Object.getPrototypeOf(pool).splash.call(pool, x, z, k); } finally { g.crumbs = cr; } };
+    pool.ring = (x, z, r0, r1, k, wait = 0) => { if (this.ready) { if (!(wait > 0)) this.fx.ring(x, z, Math.max(0.12, r1 * k * 0.55)); } else Object.getPrototypeOf(pool).ring.call(pool, x, z, r0, r1, k, wait); };      // (soft ones, that catch the light, not a line drawn round)
     this.fx = new LidoWater(this.g.scene); this.ready = false; const m = this.fx.mesh, R = this.g.renderer; m.visible = true; (R.compileAsync ? R.compileAsync(m, this.g.camera, this.g.scene) : Promise.resolve()).then(() => { this.ready = true; }, () => { this.ready = true; }); m.visible = false;
   }
   local(x, z) { return this.pool.local(x, z); }
@@ -43,7 +44,7 @@ class Lido {
   get low() { return this.pool.level < -0.45; }      // (the water's gone down)
   join(D) { let i = 0; while (this.list.some(d => d.i === i)) i++; D.i = i; this.list.push(D); }
   leave(D) { const i = this.list.indexOf(D); if (i >= 0) this.list.splice(i, 1); this.fx.steam(D.i, 0, 0, 0, 0); this.fx.collar(D.i, 0, 0, 1, 0); this.done(); }
-  done() { if (this.list.length || this.reg) return; delete this.pool.skirt; delete this.pool.splash; this.fx.dispose(); if (this.N.lido === this) this.N.lido = null; }
+  done() { if (this.list.length || this.reg) return; delete this.pool.skirt; delete this.pool.splash; delete this.pool.ring; this.fx.dispose(); if (this.N.lido === this) this.N.lido = null; }
   by(id) { for (const d of this.list) if (d.c.P.id === id) return d; return null; }
   // somebody has something to say, if nobody else is talking and you're near enough to hear it
   say(c, bank, pri = 2) { const N = this.N, B = c.P.say ? c.P.say[bank] : TOWELS[bank]; if (!B || c.off > 15 || c.down || c.speakT > 0 || pri < 4 && N.quiet > 0 || c.faded < 1) return false; const ok = c.say(c.fill(c.pickFrom(B)), pri); if (ok) { c.saidT = N.t; N.quiet = Math.max(N.quiet, 1.6); } return ok; }
