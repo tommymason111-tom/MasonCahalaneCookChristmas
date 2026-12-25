@@ -3,3 +3,6 @@ Z2b 26s old in 149 shaders, quality medium, headset true, version 2.125.0
 Z2b 26s old opened after 26.4 s
 Z2b 46s old FIRST 20 s, turning pictures 735 usual 13.8 one in 20 21.4 one in 100 26.3 worst 30 29 28 over 13.9 48.7% over 25 10 | gaps one in 100 62.3 worst 70
 Z2b 67s old GARDEN 20 s, turning pictures 846 usual 10.9 one in 20 18.2 one in 100 23.5 worst 44 39 32 over 13.9 20.4% over 25 5 | gaps one in 100 51.7 worst 79
+Z2b 107s old SUIT AND FIGHT 40 s, turning suit on 11 ms, bad 0 pictures 1579 usual 12.4 one in 20 21.0 one in 100 27.4 worst 36 35 35 over 13.9 33.4% over 25 33 | gaps one in 100 54.1 worst 79
+Z2b 132s new in 150 shaders, quality medium, headset true, version 2.128.0
+Z2b 132s new opened after 24.8 s
