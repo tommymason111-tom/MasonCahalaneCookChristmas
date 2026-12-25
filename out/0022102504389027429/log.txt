@@ -1,0 +1,3 @@
+caq4 45s ready {"a":"on mighty powers true broke false","n":0,"ok":true,"grids":["captur:true:51861","ecosport:true:56213","juke:true:54052","bmw:true:55323"],"stage":5,"bad":[]}
+caq4 70s scorch {"at":[-12.32,3.4100000000000006,"pc-car-1"],"eye":[-8.120000000000001,1.7500000238418578,4.460000000000001],"L":[{"id":"pc-car-1","dose":0.1,"slot":0,"o":false,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":["pc-car-1",3.72],"top":5,"count":{"cut":0,"up":0,"worst":2.8030096804474116},"progs":224}
+caq4 74s scorch2 {"L":[{"id":"pc-car-1","dose":0,"slot":0,"o":false,"C":false,"halves":null,"up":false,"flat":0,"segs":null,"many":null}],"hit":null,"top":5,"count":{"cut":0,"up":0,"worst":2.623897226966817},"progs":224}
