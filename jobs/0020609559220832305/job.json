@@ -1,0 +1,1 @@
+{"id": "0020609559220832305", "root": "/dev/shm/j2101", "script": "thg/t_smoke.js", "args": ["NsiphoneS", "sandybay", "roam"], "TO": 330, "env": {"DEV": "iphone"}}

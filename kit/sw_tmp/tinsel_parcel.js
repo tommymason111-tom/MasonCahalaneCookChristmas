@@ -1,4 +1,4 @@
-// SOMEBODY DONE UP IN TINSEL (THE TINSELATOR: tinsel.js). Round and round them it goes, from their ankles to their shoulders, and there's a big bow on the front. They wriggle, they've something to say about it, and in a quarter
+// SOMEBODY DONE UP IN TINSEL (tinsel.js). Round and round them it goes, from their ankles to their shoulders, and there's a big bow on the front. They wriggle, they've something to say about it, and in a quarter
 // of a minute they're out of it in a shower of glitter. They're only ever stood still in it: nobody's hurt.
 import * as THREE from 'three';
 import { tinselGeo, coilMat, bowGeo } from './tinsel_look.js';
@@ -23,7 +23,7 @@ export class Parcels {
   ground(x, z) { const R = this.H.g.room; return R.floorAt ? R.floorAt(x, z) || 0 : 0; }
   wrap(c, h) {
     const H = this.H, L = H.g.life; if (!this.ok(c)) return false; if (!this.free.length) this.out(this.on[0], true); const m = this.free.pop(); if (!m) return false; if (L && c.life) { if (L.habits && c.habit) L.habits.stop(c); L.release(c); } c.active = false; c.wrapped = true; c.moveTarget = null; c.path = null; if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; }
-    const p = { c, m, t: LASTS, k: 0, bow: 0, say: 1.6, spin: 0, h, wait: c.glide ? 1.4 : 0.12, seed: Math.random() * 9, yaw: c.rag.yaw }; this.on.push(p); this.T.lines[h.i].shoot(h, _a.set(c.rag.root.x, this.ground(c.rag.root.x, c.rag.root.z) + 0.9, c.rag.root.z)); p.line = this.T.lines[h.i]; H.buzz(h, 0.5, 40); this.T.sound.bells(true); H.did('parcel'); H.say('parcel', { who: c }); return true; }
+    const p = { c, m, t: LASTS, k: 0, bow: 0, say: 1.6, spin: 0, h, wait: c.glide ? 1.4 : 0.12, seed: Math.random() * 9, yaw: c.rag.yaw }; this.on.push(p); p.line = this.T.shoot(h, _a.set(c.rag.root.x, this.ground(c.rag.root.x, c.rag.root.z) + 0.9, c.rag.root.z)); H.buzz(h, 0.5, 40); this.T.sound.bells(true); H.did('parcel'); H.say('parcel', { who: c }); return true; }
   update(dt) { for (let i = this.on.length - 1; i >= 0; i--) this.one(this.on[i], dt); }
   one(p, dt) {
     const { c, m } = p, r = c.rag; if (!r || !r.group.parent || !r.group.visible || c.down || r.mode !== 'anim' || c.state === 'grabbed' || c.state === 'ko' || c.hidden) return this.out(p, !r || !r.group.parent || !r.group.visible); c.active = false; c.slapCool = 0.2; if (c.glide) return; if ((p.wait -= dt) > 0) return;
