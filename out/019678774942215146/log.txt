@@ -1,0 +1,4 @@
+LquickT 22s tommy:tewkes:roam: pressed VR to in the house 15.2 s, last card to in 11.5 s
+LquickT 22s    choosing: 160 pictures, gap middle 21 1in20 50 worst 101, over 100 ms: 1; own middle 1.6
+LquickT 22s    lights: 337 pictures, gap middle 30 1in20 86 worst 124, over 100 ms: 8; own middle 1.4
+LquickT 22s    house: 68 pictures, gap middle 43 1in20 68 worst 83, over 100 ms: 0; own middle 19.2
