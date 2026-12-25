@@ -1,6 +1,0 @@
-wk_iphone 26s here Hettie Des* Dot* Maureen* of Des,Dot,Maureen
-wk_iphone 26s Des: walked 100 m in 120 s, stood still 27 s (longest 13), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 0, not about 0 s
-wk_iphone 26s Dot: walked 237 m in 119 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 2, not about 1 s
-wk_iphone 26s Maureen: walked 154 m in 118 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 3, not about 2 s
-wk_iphone 26s worst step 32.1 ms, on 4
-wk_iphone 26s PROBLEMS 1 warning sharper: strips could not be checked
