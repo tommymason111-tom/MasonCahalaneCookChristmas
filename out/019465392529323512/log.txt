@@ -1,0 +1,17 @@
+LvrT 25s visit 1: picked to in 9.2 s; pictures looked at 185; [ms in | in the house | all of them ready to draw | still to come | why not]
+LvrT 25s    0 ms: 8|8|0|
+LvrT 25s    how far from you (m): joan 4.6, lisa 5.8, tommy 4.6, charli 4.1, paul 8.6, michael 3.6, sophie 2.6, jimmy 18.3
+LvrT 25s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:34661/js/pace.js?v=38d22b1d50:29:43)
+    at turn (http://localhost:34661/js/pace.js?v=38d22b1d50:30:89)
+    at async warmUp (http://localhost:34661/js/x
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:34661/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:34661/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:34661/js/pace.js?v=
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:34661/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:34661/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:34661/js/pace.js?v=3
