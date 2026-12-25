@@ -1,0 +1,2 @@
+CTC3 11s SAYS sharper: strips could not be checked
+CTC3 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":9498}
