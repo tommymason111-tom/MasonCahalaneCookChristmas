@@ -1,0 +1,2 @@
+await sim(0.3);
+log(await ev(() => { const M = XM.mode; M.place(new XM.THREE.Vector3(0, 1, 0)); const C = M.cont; return C.list.filter(e => e.c.distanceTo(new XM.THREE.Vector3(-0.3, 1.5, -1.5)) < 2.5).map(e => [e.name, e.kind, e.c.toArray().map(v => v.toFixed(2)).join(','), e.sz.toArray().map(v => v.toFixed(2)).join(','), JSON.stringify(e.out), e.w.toFixed(2)].join(' ')).join('\n') + '\nmarks: ' + C.marks.map(m => m.name).join(','); }));
