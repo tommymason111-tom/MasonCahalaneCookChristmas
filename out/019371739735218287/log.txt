@@ -1,8 +1,0 @@
-o3quest 22s in
-o3quest 42s deck_out 20143
-o3quest 44s deck_rail 1984
-o3quest 46s front 2257
-o3quest 48s back 1807
-o3quest 50s through 2143
-o3quest 52s door_in 1742
-o3quest 52s PROBLEMS 1 warning sharper: strips could not be checked

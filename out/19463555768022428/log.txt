@@ -1,0 +1,37 @@
+pfoutside 22s at the start 124 all in true
+pfoutside 22s 60 all in
+pfoutside 22s 90 usual hall 2: 12 draws 0 
+pfoutside 22s 1781 SLOW hall 34: 812 draws 0 compressedTexSubImage2D x11 0ms 308KB
+pfoutside 22s 3075 SLOW hall 58: 836 draws 0 compressedTexSubImage2D x11 0ms 442KB
+pfoutside 22s 3177 usual front step 2: 16 draws 0 compressedTexSubImage2D x1 1ms 5253KB, texSubImage2D x2 0ms 2048KB
+pfoutside 22s 3557 SLOW front step 8: 344 draws 0 
+pfoutside 22s 4189 usual left 2: 9 draws 0 compressedTexSubImage2D x10 1ms 112KB
+pfoutside 22s 4934 SLOW left 24: 409 draws 0 
+pfoutside 22s 5055 usual right 2: 14 draws 0 compressedTexSubImage2D x1 0ms 914KB
+pfoutside 22s 5974 usual house 2: 16 draws 0 
+pfoutside 22s 6460 SLOW house 14: 319 draws 0 
+pfoutside 22s 6478 house 16 | wood | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,132097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6496 house 18 | wood firs | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,3,134145,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6574 house 20 | wood snow | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,132097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6590 house 22 | wood sky | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,136193,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6607 house 24 | wood marks | worn by 0:  | nearest differs none like it | ,false,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6622 house 26 | wood halos | worn by 0:  | nearest differs none like it | ,false,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,3073,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6642 house 28 | wood flowers | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,3,134145,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6724 garden 0 | wood folk | worn by 0:  | nearest differs none like it | alse,false,false,false,false,false,false,false,false,,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,1,132129,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 6740 usual garden 2: 14 draws 0 compressedTexSubImage2D x11 0ms 308KB
+pfoutside 22s 6741 garden 2 | snowballs | worn by 0:  | nearest differs none like it | ,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,0,0,0,0,2051,132097,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}
+pfoutside 22s 7208 usual garden back 2: 14 draws 0 
+pfoutside 22s 7556 SLOW garden back 8: 313 draws 0 compressedTexSubImage2D x11 0ms 442KB
+pfoutside 22s 8030 SLOW garden back 18: 339 draws 0 compressedTexSubImage2D x11 0ms 914KB
+pfoutside 22s 8621 usual kitchen 2: 10 draws 0 
+pfoutside 22s 9504 usual hall again 2: 12 draws 0 
+pfoutside 22s IN hall 22 64 | itself: getParameter@:-1 51, shapeSoon@moves.js:64 1, multiplyMatrices@three.module.js:6300 1, update@character.js:479 1, build@solid.js:17 1 | under: (root)@:-1 64, onDeviceFrame@__iwer.js:6133 59, getParameter@:-1 51, frame@main.js:925 8, sim@main.js:392 8, @:0 8, onAnimationFrame@three.module.js:27796 8, onAnimationFrame@three.module.js:13611 8, update@character.js:479 3
+pfoutside 22s IN hall 34 812 | itself: (program)@:-1 802, getParameter@:-1 3, setFromRotationMatrix@three.module.js:6966 1, toArray@three.module.js:9157 1, compressedTexSubImage2D@:-1 1 | under: (root)@:-1 812, (program)@:-1 802, onDeviceFrame@__iwer.js:6133 9, frame@main.js:925 6, sim@main.js:392 6, @:0 6, onAnimationFrame@three.module.js:27796 6, onAnimationFrame@three.module.js:13611 6, getParameter@:-1 3
+pfoutside 22s IN hall 58 836 | itself: (program)@:-1 816, getParameter@:-1 12, @pace.js:19 1, solve@teddybody.js:231 1, afterPose@squad.js:654 1 | under: (root)@:-1 837, (program)@:-1 816, onDeviceFrame@__iwer.js:6133 18, getParameter@:-1 12, frame@main.js:925 7, sim@main.js:392 7, @:0 7, onAnimationFrame@three.module.js:13611 7, onAnimationFrame@three.module.js:27796 6
+pfoutside 22s IN front step 8 344 | itself: (program)@:-1 335, shapeSoon@moves.js:64 2, (idle)@:-1 1, getParameter@:-1 1 | under: (root)@:-1 339, (program)@:-1 335, shapeSoon@moves.js:64 2, (idle)@:-1 1, getParameter@:-1 1, onDeviceFrame@__iwer.js:6133 1
+pfoutside 22s IN left 24 409 | itself: (program)@:-1 405, getParameter@:-1 1, setFromQuaternion@three.module.js:7099 1, set@three.module.js:3985 1, build@solid.js:17 1 | under: (root)@:-1 409, (program)@:-1 405, onDeviceFrame@__iwer.js:6133 4, frame@main.js:925 3, sim@main.js:392 3, @:0 3, onAnimationFrame@three.module.js:27796 3, onAnimationFrame@three.module.js:13611 3, getParameter@:-1 1
+pfoutside 22s IN right 18 132 | itself: (program)@:-1 125, getParameter@:-1 1, F.update@motion.js:281 1, texSubImage2D@:-1 1, step@teddybody.js:165 1 | under: (root)@:-1 131, (program)@:-1 125, onDeviceFrame@__iwer.js:6133 3, frame@main.js:925 2, sim@main.js:392 2, @:0 2, onAnimationFrame@three.module.js:27796 2, onAnimationFrame@three.module.js:13611 2, pictures@lightout.js:36 2
+pfoutside 22s IN house 14 319 | itself: (program)@:-1 315, sync@ragdoll.js:1918 1, updateWorldMatrix@three.module.js:7850 1, updateCast@main.js:902 1, XRFrame@__iwer.js:3974 1 | under: (root)@:-1 319, (program)@:-1 315, onDeviceFrame@__iwer.js:6133 4, frame@main.js:925 3, sim@main.js:392 3, @:0 3, onAnimationFrame@three.module.js:27796 3, onAnimationFrame@three.module.js:13611 3, updateCast@main.js:902 2
+pfoutside 22s IN garden back 8 313 | itself: (program)@:-1 293, getParameter@:-1 17, update@character.js:479 1, F.update@motion.js:281 1, late@gait.js:653 1 | under: (root)@:-1 313, (program)@:-1 293, onDeviceFrame@__iwer.js:6133 20, getParameter@:-1 17, frame@main.js:925 4, sim@main.js:392 4, @:0 4, onAnimationFrame@three.module.js:13611 4, update@character.js:479 3
+pfoutside 22s IN garden back 18 339 | itself: (program)@:-1 324, getParameter@:-1 10, rightly@sharper.js:47 1, setFromRotationMatrix@three.module.js:6966 1, @ragdoll.js:1941 1 | under: (root)@:-1 340, (program)@:-1 324, onDeviceFrame@__iwer.js:6133 14, getParameter@:-1 10, frame@main.js:925 5, sim@main.js:392 5, @:0 5, onAnimationFrame@three.module.js:13611 5, onAnimationFrame@three.module.js:27796 4
+pfoutside 22s PROBLEMS 1 warning sharper: strips could not be checked
