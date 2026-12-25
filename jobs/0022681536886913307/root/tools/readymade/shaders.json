@@ -1,0 +1,12 @@
+{
+ "what": "the list of shaders",
+ "make": "tools/shaders.mjs, from headset runs",
+ "files": [
+  "assets/ready/shaders.*.bin"
+ ],
+ "from": [
+  "js"
+ ],
+ "maybe": "Only a headset run can tell which of these matter: any shader that's changed is made the old way when it's wanted. Make the list again after any change to how things look.",
+ "since": "03bfde96f"
+}
