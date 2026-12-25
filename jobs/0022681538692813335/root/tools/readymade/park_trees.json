@@ -1,0 +1,12 @@
+{
+ "what": "the park's trees",
+ "make": "tools/park/trees_pack.py",
+ "files": [
+  "assets/park/trees.*"
+ ],
+ "from": [
+  "tools/park/trees_*",
+  "js/levels/park_treeshape.js"
+ ],
+ "since": "a059ddcfd"
+}
