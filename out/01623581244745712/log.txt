@@ -1,1 +1,12 @@
 v_car 20s ready true cops true in 10588 ms
+v_car 23s {"road":242,"new":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":null,"flat":0,"hit":false}}
+v_car 28s {"minute":1,"stars":5,"life":0.3,"holes":26,"shots":154,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":["todo GET THE FAMILY · follow the sat nav to Nan's","🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Press T for TURBO","⚠️ Your car's taking a beating! It'll keep going, though","Wedged in! Gave you a push out","Ten seconds out of their sight and you've lost them","💨 There's smoke coming out of it, but it'll keep going!","You can get out and run for it: C"]}
+v_car 34s {"minute":2,"stars":5,"life":0.3,"holes":26,"shots":248,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":["Wedged in! Gave you a push out"]}
+v_car 38s {"minute":3,"stars":5,"life":0.3,"holes":26,"shots":578,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":[]}
+v_car 42s {"minute":4,"stars":5,"life":0.3,"holes":26,"shots":644,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":[]}
+v_car 45s {"the worst it can be, on flat tyres":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":0.3,"flat":12,"hit":false},"new":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":null,"flat":0,"hit":false},"same":true}
+v_car 46s ["on the road: away in 2.6 s, 7.2 m, life 0.30","against a hedge: away in 2.4 s, 7.3 m, life 0.30"]
+v_car 48s {"rockets":5,"after":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":0.3,"flat":12,"hit":false},"in":true}
+v_car 48s {"out":true,"stillThere":true,"by":true,"backIn":true,"v":4.4}
+v_car 51s {"ends":"over","after":15,"said":["🔦 It’s got its light on you! Shake it off, or get indoors","You're hurt. Get out of the way for a bit and you'll feel better"]}
+v_car 51s PROBLEMS 1 warning sharper: strips could not be checked
