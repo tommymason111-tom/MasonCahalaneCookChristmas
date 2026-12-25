@@ -230,7 +230,7 @@ function windChimes(D) {
   if (!spot) return 'nowhere on the deck to hang them';
   if (bracket) { const b = D.builder(), ry = Math.atan2(bracket.nx, bracket.nz); b.box(0.06, 0.1, 0.012, 0, 0, 0.006, 0x1a1a1a); b.box(0.012, 0.012, 0.44, 0, 0.0, 0.22, 0x1a1a1a); b.geo(new THREE.TorusGeometry(0.03, 0.006, 5, 10, Math.PI), 0x1a1a1a, [0, -0.03, 0.42], [0, Math.PI / 2, 0]); put(D, b, bracket.x, spot.y, bracket.z, ry); spot.y -= 0.06; }
   // the chime: a wooden top, six silver tubes of different lengths on cords, a striker and a wind sail
-  // (all one shape, one thing to draw, and not drawn at all from further off than you'd see them: lot.js)
+  // (drawn along with the doors, so nothing extra to draw, and not at all from further off than you'd see them: lot.js)
   const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6, at = new THREE.Vector3(spot.x, spot.y, spot.z), lot = new Lot(D.scene, 'the wind chimes', 24, real ? things.parts('chime-top')[0][1] : undefined);
   const got = (id, f) => { const g = things.parts(id)[0][0].clone(); if (f) f(g); return g; };
   lot.add(real ? [got('chime-top')] : [part(new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]), part(new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0])], at.x, at.y, at.z);
@@ -241,7 +241,7 @@ function windChimes(D) {
   lot.build(); D.chimes = { at, lot, push(x, z) { svx += x; svz += z; } }; const E = new THREE.Euler(), q = new THREE.Quaternion(), turn = (p, x, z) => lot.turn(p, q.setFromEuler(E.set(x, 0, z))); let lookT = 0;      // (push: a hand through them, moving_bits.js)
   let gust = 0, gT = 3, sx = 0, sz = 0, svx = 0, svz = 0, cool = 0;
   D.tick((dt) => {
-    if ((lookT -= dt) < 0) { lookT = 0.3; lot.look(D.cam); } if (!lot.mesh.visible) return; const by = D.near(at, 9);      // (from further off nobody can see them stir)
+    if ((lookT -= dt) < 0) { lookT = 0.3; lot.look(D.cam); } if (!lot.on) return; const by = D.near(at, 9);      // (from further off nobody can see them stir)
     if ((gT -= dt) < 0) { gT = 2 + Math.random() * 6; gust = 0.4 + Math.random() * 1.1; } gust *= Math.exp(-dt * 0.6);
     const wx = D.wind.x * (0.3 + gust) + Math.sin(D.t * 1.3) * 0.1, wz = D.wind.z * (0.3 + gust) + Math.cos(D.t * 1.1) * 0.1;
     // the striker (light, with its sail: the wind catches it), the tubes (heavy pendulums)

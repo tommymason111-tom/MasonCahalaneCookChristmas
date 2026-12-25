@@ -121,6 +121,7 @@ export function initDetails(game) {
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
     // (the sheet everything printed is on goes to the chip first, a strip a picture: it's 16 MB. What's printed isn't seen till it's all there, as before, and what never moves goes in after it)
+    if (game.modeId !== 'fling') jobs.push(() => still(D));      // (the clock, the switches' rockers, the windmill: last in, so they know which corners of the one big shape are theirs. moving_bits.js)
     jobs.push(function* () { yield* D.sheet(); yield* D.statics.steps(); yield 1; D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.sheet = function* () { const A = D.atlas, R = game.renderer; A.finish(); if (D.now || !R) return; let go = null, sent = false; inStrips(R, A.tex, () => new Promise(r => { go = r; }), 1).then(() => { sent = true; }, () => { sent = true; });

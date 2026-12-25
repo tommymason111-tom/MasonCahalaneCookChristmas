@@ -30,3 +30,16 @@ export function cutOut(m, from, to, back, boxes, at, parent, paint, slice = fals
     out(yes, stay = false) { if (!yes && !stay) back0(); if (away === yes) return; away = yes; const cur = I.array; tri.forEach((t, k) => { const c = keep[k]; cur[t] = c[0]; cur[t + 1] = yes ? c[0] : c[1]; cur[t + 2] = yes ? c[0] : c[2]; }); I.addUpdateRange(lo, N); I.needsUpdate = true; o.visible = yes; },
     get away() { return away; }, light(on) { over.visible = on; }, dispose() { this.out(false); o.removeFromParent(); over.removeFromParent(); q.dispose(); } };
 }
+
+// the same for a piece of the painted details (lot.js Still): its corners are all in a row, so there's nothing to look for
+export function cutRun(m, p, at, parent, paint) {
+  const g = m.geometry, P = g.attributes.position, G = g.attributes.normal, q = new THREE.BufferGeometry(), a0 = p.from * 3, l = p.n * 3; for (const k in g.attributes) { const A = g.attributes[k], s = A.itemSize; q.setAttribute(k, new THREE.BufferAttribute(A.array.slice(p.from * s, (p.from + p.n) * s), s, A.normalized)); }
+  const p0 = q.attributes.position.array.slice(), n0 = q.attributes.normal.array.slice(); q.translate(-at.x, -at.y, -at.z); q.computeBoundingSphere(); const Q = q.attributes.position, QN = q.attributes.normal;
+  const o = new THREE.Mesh(q, m.material), over = new THREE.Mesh(q, paint || m.material); for (const w of [o, over]) { w.visible = false; w.raycast = no; w.userData.live = w.userData.details = true; w.matrixAutoUpdate = false; w.position.copy(at); parent.add(w); w.updateMatrix(); w.updateMatrixWorld(true); } o.name = 'something moved'; o.receiveShadow = m.receiveShadow; over.renderOrder = 3; over.userData.reach = true;
+  let away = false, parked = false; const send = (...L) => { for (const A of L) { A.addUpdateRange(a0, l); A.needsUpdate = true; } }, flat = () => { const x = P.array[a0], y = P.array[a0 + 1], z = P.array[a0 + 2]; for (let i = a0; i < a0 + l; i += 3) { P.array[i] = x; P.array[i + 1] = y; P.array[i + 2] = z; } };
+  return { mesh: o, over, tris: p.n / 3,
+    put(r, d) { for (const w of [o, over]) { w.quaternion.copy(r); w.position.copy(at); if (d) w.position.add(d); w.updateMatrix(); w.matrixWorld.multiplyMatrices(parent.matrixWorld, w.matrix); } },
+    stretch() {},
+    park() { if (!away) return false; for (let i = 0; i < p.n; i++) { _a.fromBufferAttribute(Q, i).applyMatrix4(o.matrix).toArray(P.array, a0 + i * 3); _a.fromBufferAttribute(QN, i).applyQuaternion(o.quaternion).toArray(G.array, a0 + i * 3); } away = false; parked = true; o.visible = false; send(P, G); return true; },
+    out(yes) { if (away === yes && !(parked && !yes)) return; away = yes; o.visible = yes; if (yes) { flat(); send(P); } else { P.array.set(p0, a0); G.array.set(n0, a0); send(P, G); } parked = false; },
+    get away() { return away; }, light(yes) { over.visible = yes; }, dispose() { if (away || parked) this.out(false); for (const w of [o, over]) w.removeFromParent(); q.dispose(); } }; }

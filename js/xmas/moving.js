@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { matrixOf } from '../levels/stand.js';
 import { snd, loop } from './details_sound.js';
 import './moving_sound.js';
-import { cutOut } from './moving_cut.js';
+import { cutOut, cutRun } from './moving_cut.js';
 import { PARTS, extras } from './moving_parts.js';
 
 const V = () => new THREE.Vector3(), clamp = (v, a, b) => v < a ? a : v > b ? b : v, TAU = Math.PI * 2;
@@ -70,7 +70,7 @@ export class Moving {
   // (one said over and over is said once)
   say(P, name, vol = 1, gap = 0.08) { if (!name || this.t - P.said < gap) return; P.said = this.t; snd(name, P.w, vol); }
   // its own few triangles, found the first time they're wanted
-  find(P) { if (P.cut !== undefined) return P.cut; P.cut = null; if (P.bit) return null; const m = P.s.moves; if (!m || !m.mesh || !m.mesh.geometry) return null; const R = this.g.player.reach; try { P.cut = cutOut(m.mesh, m.from, m.from + m.n, P.Mi, P.box, P.at, this.g.scene, R && R.paint, P.T.slice); if (!P.cut) console.warn('moving: nothing there', P.s.id, P.T.name); } catch (e) { console.warn('moving', P.s.id, e); } return P.cut; }
+  find(P) { if (P.cut !== undefined) return P.cut; P.cut = null; if (P.bit) return null; const R = this.g.player.reach; if (P.s.run) return P.cut = cutRun(P.s.still, P.s.run, P.at, this.g.scene, R && R.paint); const m = P.s.moves; if (!m || !m.mesh || !m.mesh.geometry) return null; try { P.cut = cutOut(m.mesh, m.from, m.from + m.n, P.Mi, P.box, P.at, this.g.scene, R && R.paint, P.T.slice); if (!P.cut) console.warn('moving: nothing there', P.s.id, P.T.name); } catch (e) { console.warn('moving', P.s.id, e); } return P.cut; }
   go(P) { this.find(P); this.going.add(P); }
 
   // ---------------------------------------------------------------- touched
@@ -118,9 +118,9 @@ export class Moving {
     // let go: a press if it hardly moved, or its own weight has it
     h.door = null; P.held = Math.max(0, P.held - 1); h.pulse(0.3, 25); const quick = o.far < 0.03 || (o.t < 0.25 && o.far < 0.05); if (T.yank) P.d.y = 0; if (quick && !o.yanked) { P.to = o.to; this.press(P, _d.set(0, 0, -1).applyQuaternion(h.quat)); return; }
     if (T.how === 'lid') { const dn = T.down || 0, b = T.balance ?? 0.85, f = dn ? 1 - P.u : P.u; P.to = f > b ? 1 - dn : dn; } else if (T.how === 'turn') P.to = P.u > 0.5 ? 1 : 0; else if (T.how === 'pull') P.to = P.u; if (T.does && T.how !== 'swing') T.does(P, this); }
-  unlit() { for (const P of this.lots || NONE) { P.lit = 0; if (P.cut) P.cut.light(false); } if (this.lots) this.lots.length = 0; }
+  unlit() { for (const P of this.shone || NONE) { P.lit = 0; if (P.cut) P.cut.light(false); } if (this.shone) this.shone.length = 0; }
   // (a big thing only has the soft glow where you'd take hold of it: a whole curtain lit up would be daft)
-  light(P) { if (P.lit || P.big) return; P.lit = 1; (this.lots || (this.lots = [])).push(P); const C = this.find(P); if (C) C.light(true); }
+  light(P) { if (P.lit || P.big) return; P.lit = 1; (this.shone || (this.shone = [])).push(P); const C = this.find(P); if (C) C.light(true); }
 
   // ---------------------------------------------------------------- a picture's worth
   update(dt) {
@@ -144,6 +144,6 @@ export class Moving {
 
   dispose() {
     this.dead = true; if (this.room.doorTap === this.mine) this.room.doorTap = this.base; for (const h of this.g.player.hands || []) if (h.door && h.door.H && h.door.H.by === this) h.door = null;
-    for (const P of this.all) { if (P.sound) P.sound.end(); if (P.cut) P.cut.dispose(); if (P.end) P.end(); } for (const b of this.bits) b.dispose(); this.all.length = this.near.length = this.idle.length = this.bits.length = this.jobs.length = this.waits.length = 0; this.going.clear(); if (this.lots) this.lots.length = 0; }
+    for (const P of this.all) { if (P.sound) P.sound.end(); if (P.cut) P.cut.dispose(); if (P.end) P.end(); } for (const b of this.bits) b.dispose(); this.all.length = this.near.length = this.idle.length = this.bits.length = this.jobs.length = this.waits.length = 0; this.going.clear(); if (this.shone) this.shone.length = 0; }
 }
 const NONE = [], _ray2 = new THREE.Ray();
