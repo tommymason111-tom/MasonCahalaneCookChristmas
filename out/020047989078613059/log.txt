@@ -1,2 +1,24 @@
 livequestsandybay 39s in
 livequestsandybay 109s lounge {"eye":[6.45,2.25,0.15],"faces":[[42,86,135],[45,107,159]],"wall":[40,170,213],"floor":[95,173,197],"ceil":[159,171,191],"thing":[53,185,217],"all":[56,172,212],"burnt":0,"black":0.6,"dim":2.3}
+livequestsandybay 766s console gave up on lisa.hi.tex
+livequestsandybay 769s kitchen {"eye":[2.05,2.25,-1.1],"faces":[[39,91,140],[49,113,168]],"wall":[9,143,203],"floor":[157,172,185],"ceil":[163,174,187],"thing":[23,60,207],"all":[9,159,200],"burnt":0.1,"black":7.7,"dim":9.2}
+livequestsandybay 776s hall {"eye":[-2.7,2.25,-0.4],"faces":[[46,114,169],[42,104,164]],"wall":[49,174,227],"floor":[76,102,174],"ceil":[163,180,194],"thing":[40,43,200],"all":[47,174,226],"burnt":0,"black":0.2,"dim":1.4}
+livequestsandybay 782s corridor {"eye":[0.2,2.25,1.4],"faces":[[30,66,104],[28,70,104]],"wall":[99,181,191],"floor":[42,55,169],"ceil":[76,126,174],"thing":[1,54,196],"all":[47,180,191],"burnt":0,"black":2.2,"dim":2.7}
+livequestsandybay 790s bathroom {"eye":[-2.52,2.25,1.51],"faces":[[32,68,113],[42,100,155]],"wall":[80,152,186],"floor":[88,166,174],"ceil":[152,171,184],"thing":[22,195,207],"all":[79,158,189],"burnt":0,"black":0.1,"dim":2}
+livequestsandybay 798s redBedroom {"eye":[-6.6,2.25,-3.9],"faces":[[27,69,124],[51,87,120]],"wall":[30,161,205],"floor":[132,141,149],"ceil":[158,172,196],"thing":[104,173,217],"all":[34,170,206],"burnt":0,"black":0.3,"dim":2.9}
+livequestsandybay 806s ensuite {"eye":[-3.05,2.25,-3.55],"faces":[[30,68,102],[33,77,111]],"wall":[107,164,183],"floor":[138,164,171],"ceil":[138,170,172],"thing":[76,193,202],"all":[110,165,183],"burnt":0,"black":0.3,"dim":1.7}
+livequestsandybay 812s yellowBedroom {"eye":[-6.6,2.25,2.1],"faces":[[182,183,183],[29,66,97]],"wall":[10,150,183],"floor":[142,153,203],"ceil":[46,172,190],"thing":[40,187,207],"all":[10,160,194],"burnt":0,"black":3.3,"dim":15.8}
+livequestsandybay 819s deck {"eye":[5,2.25,4.4],"faces":[[38,111,187],[44,137,193]],"wall":[6,146,168],"floor":[39,51,94],"ceil":[2,2,135],"thing":[8,27,146],"all":[6,143,167],"burnt":0,"black":5.2,"dim":19.4}
+livequestsandybay 824s garden {"eye":[0.4,1.6,-8],"faces":[[25,58,89],[28,63,118]],"wall":[32,154,236],"floor":[102,169,206],"ceil":[2,33,166],"thing":[49,189,218],"all":[37,169,231],"burnt":0,"black":0.8,"dim":2.4}
+livequestsandybay 830s lawn {"eye":[2,1.6,-10.36],"faces":[[45,134,191],[35,124,187]],"wall":[28,41,73],"floor":[96,114,177],"ceil":null,"thing":[37,90,153],"all":[33,106,176],"burnt":0,"black":0,"dim":2.3}
+livequestsandybay 839s sheds {"eye":[-6.8,1.6,-10.5],"faces":[[25,57,88],[35,124,187]],"wall":[16,95,224],"floor":[116,134,157],"ceil":[3,46,93],"thing":[5,34,184],"all":[10,93,224],"burnt":0,"black":2.8,"dim":11.4}
+livequestsandybay 844s drive {"eye":[-10.2,1.6,-3],"faces":[[29,63,120],[48,137,192]],"wall":[65,145,150],"floor":[125,161,207],"ceil":[2,9,122],"thing":[3,96,193],"all":[71,146,202],"burnt":0,"black":0.7,"dim":2.6}
+livequestsandybay 850s front {"eye":[1.2,1.6,6.44],"faces":[[36,123,186],[25,58,90]],"wall":[4,33,89],"floor":[57,103,147],"ceil":null,"thing":[9,57,114],"all":[6,69,136],"burnt":0,"black":8.1,"dim":16.6}
+livequestsandybay 857s porch {"eye":[0.1,2.25,4],"faces":[[44,137,194],[33,122,187]],"wall":[7,149,173],"floor":[36,54,169],"ceil":[2,108,170],"thing":[2,25,146],"all":[7,144,173],"burnt":0,"black":4.6,"dim":16.1}
+livequestsandybay 862s back_door {"eye":[0.4,1.93,-6.2],"faces":[[25,60,92],[30,66,120]],"wall":[23,223,237],"floor":[160,172,207],"ceil":[2,139,177],"thing":[10,169,217],"all":[26,180,237],"burnt":0,"black":3,"dim":5.5}
+livequestsandybay 868s deck_front {"eye":[7,2.25,4.3],"faces":[[37,113,188],[44,136,195]],"wall":[6,146,164],"floor":[45,78,170],"ceil":[2,2,157],"thing":[10,84,199],"all":[6,143,165],"burnt":0,"black":3.8,"dim":13.1}
+livequestsandybay 874s dining {"eye":[2.4,2.25,1],"faces":[[44,79,123],[32,67,106]],"wall":[8,141,194],"floor":[161,177,188],"ceil":[108,173,213],"thing":[38,72,201],"all":[9,146,196],"burnt":0.1,"black":6.5,"dim":7.6}
+livequestsandybay 880s kitchen_far {"eye":[2,2.25,-4],"faces":[[33,70,128],[46,99,149]],"wall":[12,148,189],"floor":[151,172,187],"ceil":[76,179,227],"thing":[31,78,211],"all":[12,150,202],"burnt":0.1,"black":3.3,"dim":7.7}
+livequestsandybay 885s walkway {"eye":[-3,1.6,-6.6],"faces":[[26,59,90],[28,65,119]],"wall":[34,230,232],"floor":[152,172,207],"ceil":[2,2,175],"thing":[34,188,229],"all":[44,200,232],"burnt":0,"black":1.1,"dim":3.1}
+livequestsandybay 885s PROBLEMS 2 warning sharper: strips could not be checked
+   warning gave up on lisa.hi.tex
