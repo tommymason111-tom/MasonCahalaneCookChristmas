@@ -1,0 +1,13 @@
+// the constellations as seen from the garden, the decking, the road and the park: st_look.js LABEL place=tewkes lit=0 night=1 stands=garden,deck
+const L = require('./jc_lib.js'), fs = require('fs'); const S = __dirname + '/..';
+module.exports = async (o) => { const { log, args } = o, A = Object.fromEntries(args.map(a => [a.split('=')[0], a.slice(a.indexOf('=') + 1)])), place = A.place || 'tewkes', q = process.env.DEV === 'quest', tag = `${A.tag || 's'}_${process.env.DEV || 'pc'}_${place}`;
+  const pg = await L.open(o, { place, mode: 'roam', me: 'tommy', extra: `&stars=${A.night || 1}` });
+  log(JSON.stringify(await pg.evaluate(() => { const Z = XM.room.zones || [], r = (v) => Math.round(v * 10) / 10; const out = {}; for (const [k, z] of (Array.isArray(Z) ? Z.map((z, i) => [z.id || z.name || i, z]) : Object.entries(Z))) out[k] = [z.x, z.z, z.x0, z.z0, z.x1, z.z1].filter(v => v != null).map(r); return { zones: out, garden: XM.room.gardenStart, start: XM.room.start, lawn: XM.room.lawn, places: (XM.room.places || []).map(p => [p.id || p.name, r(p.x), r(p.z)]) }; })));
+  await pg.waitForFunction(() => window.__stars, null, { timeout: 20000 }); await pg.evaluate(() => __stars.ready);
+  log(JSON.stringify(await pg.evaluate(() => ({ verts: __stars.mesh.geometry.attributes.position.count, vis: __stars.mesh.visible }))));
+  const T = place === 'tewkes' ? { garden: [3.6, -11.4], deck: [-2.2, -12.4], step: [0, 1.4], road: [0, 9] } : { garden: [2, -8.5], deck: [1, 4.2], side: [9.4, 0], drive: [-9, 6], park: [-20, 40] };
+  for (const s of (A.stands || Object.keys(T).join()).split(',')) for (const id of (A.who || 'grandad,archie,max').split(',')) {
+    const u = await pg.evaluate(async ([at, id, lit, q, W, H, fov]) => { const w = __stars.who.find(w => w.id === id), d = w.dir, yaw = Math.atan2(-d.x, -d.z), pitch = Math.asin(d.y); window.__draw && (window.__draw.on = true); const free = J.by(at[0], at[1], 0); J.at(free.x, free.z, yaw); if (!q) { XM.player.flatPitch = pitch * 0.86; } await J.run(0.4); for (const k of __stars.who) k.lit = k.stare = 0; if (lit) { w.stare = 3; w.lit = 1; } __stars.update(0, XM.camera);
+      return { u: q ? await K.see({ W, H, fov, pitch: pitch * 0.86 }) : await J.pic(W), at: [XM.player.head.x, XM.player.head.y, XM.player.head.z].map(v => +v.toFixed(1)), pit: XM.player.flatPitch, fov: XM.camera.fov, calls: XM.renderer.info.render.calls }; }, [T[s], id, +(A.lit || 0), q, +(A.W || (process.env.DEV === 'iphone' ? 500 : 1100)), +(A.H || 1000), +(A.fov || 80)]);
+    fs.mkdirSync(S + '/st/pics', { recursive: true }); fs.writeFileSync(`${S}/st/pics/${tag}_${s}_${id}${+(A.lit || 0) ? '_lit' : ''}.jpg`, Buffer.from(u.u.split(',')[1], 'base64')); delete u.u; log(s, id, JSON.stringify(u)); }
+};
