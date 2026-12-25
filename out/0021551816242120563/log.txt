@@ -1,0 +1,13 @@
+rdset1 47s ready on mighty powers true broke false
+rdset1 48s second lot sets 2
+rdset1 49s laser on theirs, robot behind 1.1 s theirs walker:tied DONE hp 2.0 off armR d 3.2 y 0.0 robot walker:tied hp 2.0 off legR d 5.1 y 0.0 said raid.arm,raid.cut heard cut,wreck,die flecks 1 count 1 text "1 robot left"
+rdset1 52s grab theirs, rip, gap armL true > walker:held hp 2.0 off armL d 0.9 y 0.2 club true gap at once 0.3 cm, then 0.0 cm; said raid.lift,raid.rip,raid.arm
+rdset1 60s gap when it is swung 0.0 0.0 0.0 cm
+rdset1 63s off: head body true > walker:held DONE hp 2.0 off  d 0.9 y 0.3 club false gap - cm
+rdset1 65s off: legL legL true > walker:held hp 2.0 off  d 0.9 y 0.3 club false gap - cm
+rdset1 68s robot thrown at theirs robot walker:thrown DONE hp -7.0 off  d 4.1 y 0.2 theirs walker:tied hp 2.0 off  d 7.0 y 0.0
+rdset1 70s an army robots "1 robot left" L 1 | then "4 robots beaten" fighting false | army "2 left" L 2 | then "6 beaten" fighting false calls turn,turn,won gore true>0>1
+rdset1 76s zip walker 9: zip true at it false nearest 4.23 went 5.6 m in 1.0 s walker:tied hp 2.0 off  d 3.7 y 0.0 | walker 12: zip true at it false nearest 7.19 went 5.7 m in 1.0 s walker:tied hp 2.0 off  d 6.9 y 0.0 | flyer 9: zip true at it false nearest 4.65 went 5.6 m in 1.0 s flyer:tied hp 1.0 off  d 3.8 y 0.5
+rdset1 77s suit off robot walker:leave hp 2.0 off  d 4.8 y 4.2 theirs walker:come hp 2.0 off  d 4.1 y 0.0 calls clear,clear,away
+rdset1 77s lost none
+rdset1 77s no errors
