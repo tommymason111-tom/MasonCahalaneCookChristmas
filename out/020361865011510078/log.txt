@@ -4,3 +4,5 @@ p2 50s SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
 p2 50s SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
 p2 50s SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
 p2 50s SAYS WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+p2 61s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
+p2 65s SAYS WebGL: INVALID_OPERATION: useProgram: program not valid
