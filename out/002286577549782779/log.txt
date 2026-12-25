@@ -1,0 +1,10 @@
+A1c 9s SAYS sharper: strips could not be checked
+A1c 19s new in 146 shaders, quality medium, headset true, version 2.128.0
+A1c 19s new opened after 19.0 s
+A1c 39s new FIRST 20 s, turning pictures 1415 usual 5.7 one in 20 8.6 one in 100 10.7 worst 17 17 16 over 13.9 0.4% over 25 0 | gaps one in 100 34.2 worst 48
+A1c 59s new GARDEN 20 s, turning pictures 1335 usual 6.2 one in 20 9.8 one in 100 12.8 worst 16 15 15 over 13.9 0.4% over 25 0 | gaps one in 100 33.5 worst 53
+A1c 99s new SUIT AND FIGHT 40 s, turning suit on 18 ms, bad 3 pictures 2106 usual 8.4 one in 20 16.4 one in 100 22.9 worst 40 36 35 over 13.9 10.8% over 25 14 | gaps one in 100 48.5 worst 66
+A1c 119s old in 148 shaders, quality medium, headset true, version 2.128.0
+A1c 119s old opened after 19.0 s
+A1c 139s old FIRST 20 s, turning pictures 1063 usual 8.6 one in 20 15.0 one in 100 18.2 worst 24 21 21 over 13.9 7.6% over 25 0 | gaps one in 100 42.4 worst 69
+A1c 159s old GARDEN 20 s, turning pictures 1215 usual 7.0 one in 20 12.3 one in 100 15.5 worst 25 22 20 over 13.9 2.5% over 25 0 | gaps one in 100 38.8 worst 51
