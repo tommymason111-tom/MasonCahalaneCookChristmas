@@ -201,8 +201,9 @@ export class Park {
     if (!this.built && !(this.askB > this.t)) { this.askB = this.t + 1.5; if (by(x, z, 170)) this.buildings().catch(e => { this.askB = this.t + 6; console.warn('park buildings', e); }); }      // (on your way there already: they jump the queue)
     if (!(this.next > this.t)) { this.next = this.t + (this.ahead && (this.ahead.x || this.ahead.z) ? 0.1 : 0.25); if (!(this.wait > this.t)) { let n = this.coming.size; const A = this.ahead, fx = A ? A.x : 0, fz = A ? A.z : 0; for (const [, i, j] of this.want(x + fx, z + fz, SEE + 6)) { if (n >= (fx || fz ? 6 : 4)) break; if (!this.sq.has(K(i, j)) && !this.coming.has(K(i, j))) { this.fetch(i, j); n++; } } }
       for (const [k, s] of this.sq) if (!s.home && Math.max(Math.abs(x - s.x), Math.abs(z - s.z)) > SEE + HALF + 20) { s.dispose(); this.sq.delete(k); this.farOut(k, false); this.dirty = true; break; } }
+    // (going fast, every few metres rather than every one: at ninety metres a second that was nearly every picture. ahead: where you will be in a second, near enough. high: how far up you are, flying: no blades of grass from up there)
     const a = Math.atan2(_d.x, _d.z), A = this.at, up = Math.abs(_d.y) > 0.62; let turn = Math.abs(a - A.a); if (turn > Math.PI) turn = 2 * Math.PI - turn;
-    if (this.dirty || up !== A.up || (x - A.x) ** 2 + (z - A.z) ** 2 > 1 || (!up && turn > 0.12)) { A.x = x; A.z = z; A.a = a; A.up = up; this.dirty = false; this.look(x, z, _d.x, _d.z, up); }
+    if (this.dirty || up !== A.up || (x - A.x) ** 2 + (z - A.z) ** 2 > (this.ahead ? Math.max(1, (this.ahead.x ** 2 + this.ahead.z ** 2) * 0.0018) : 1) || (!up && turn > 0.12)) { A.x = x; A.z = z; A.a = a; A.up = up; this.dirty = false; this.look(x, z, _d.x, _d.z, up); }
   }
   // ---- what's in front of you, and how finely
   look(x, z, fx, fz, all) {
@@ -217,7 +218,7 @@ export class Park {
     if (this.homes) { homes(this.homes, 1e9); lods(this.cars, CAR, () => D.car); if (S) S.show(); }      // (S: the ones near you have windows you can see through, seein.js)
     for (const s of this.sq.values()) { const sx = s.x - x, sz = s.z - z, near = Math.hypot(Math.max(0, Math.abs(sx) - HALF), Math.max(0, Math.abs(sz) - HALF)); s.fine(near < (s.close ? 48 : 42)); if (near > SEE + 16 || !seen(sx, sz, 46)) continue; if (!this.homes) homes(s.homes, SEE);
       for (const t of s.things) { if (t.taken || (this.homes && t.big) || (t.tree && (!this.homes || this.away.has(t.sort)))) continue; const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz, F = t.F || (t.F = FAR[t.id.replace(/-\d+$/, '')] || [30, SEE]); if (q > F[1] * F[1] || !seen(dx, dz, 3)) continue; t.g = Math.min(1, Math.max(0.02, (F[1] - Math.sqrt(q)) / GROW)); if (this.under && q < 60 && SOFT.test(t.id) && this.pressed(t.x, t.z)) t.g *= 0.16; if (t.id === 'posy') { if (D) { ST.things++; D.posy.list.push(t); } continue; } const lim = F[0] + (t.far ? 0 : LAG); t.far = q > lim * lim; const L = this.lot(t.id, t.far); if (L) { ST.things++; for (const m of L) m.list.push(t); } } }
-    if (D) { this.grass(x, z, seen, D.tuft.list, D.mown.list); for (const m of Object.values(D)) m.show(); }
+    if (D) { if (!(this.high > 16)) this.grass(x, z, seen, D.tuft.list, D.mown.list); for (const m of Object.values(D)) m.show(); }
     for (const r of this.rows.values()) r.show(); for (const m of this.many.values()) m.show(); this.number(plates);
     if (this.built) for (const b of this.built) { const dx = b.x - x, dz = b.z - z, d = Math.hypot(dx, dz) - b.r, on = seen(dx, dz, b.r + 1); b.lv = d < 38 + (b.lv === 0 ? LAG : 0) ? 0 : 1; b.m[0].visible = on && b.lv === 0; b.m[1].visible = on && b.lv === 1; }
   }

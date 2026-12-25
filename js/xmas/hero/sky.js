@@ -6,18 +6,18 @@
 //   S.wobble(pos, k)           the ornaments shake
 import * as THREE from 'three';
 import { early } from '../../early.js'; import { onLeave } from '../../pace.js';
-import { Beams, LOOKS } from './beams.js'; import { SkySound } from './sky_sound.js';
+import { Beams, LOOKS } from './beams.js'; import { Arms } from './arms.js'; import { SkySound } from './sky_sound.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _o = { d: 0, nx: 0, ny: 0, nz: 0 }, _i = V(), rnd = (a, b) => a + Math.random() * (b - a), TOAST = new THREE.Color(0.50, 0.27, 0.11);
 const TOASTY = /^(bap|roll|bread|toast|crumpet|muffin|bun|stuffing|yorkshire|sausageroll|mincepie|pigs|roast|marsh|pizza|doughnut|cookie|biscuit|cheese)/i;
 let CUR = null; onLeave(() => { if (CUR) { CUR.dispose(); CUR = null; } });
 
 export class Sky {
   static async of(H) { if (!CUR || CUR.H !== H) { if (CUR) CUR.dispose(); CUR = new Sky(H); } const S = CUR; if (!S.ok) await S.load(); return S; }
-  constructor(H) { this.H = H; this.g = H.g; this.snd = new SkySound(); this.t = 0; this.B = new Beams(H.g.scene); this.hits = null; this.hit = { d: 0, p: V(), n: V(0, 1, 0), what: '', who: null, item: null, it: null, far: false }; this.hot = new Map(); this.hopT = new Map(); this.toast = []; this.shake = 0; this.dead = false; this.ok = false; this.on = false; }
+  constructor(H) { this.H = H; this.g = H.g; this.snd = new SkySound(); this.arms = new Arms(H); this.t = 0; this.B = new Beams(H.g.scene); this.hits = null; this.hit = { d: 0, p: V(), n: V(0, 1, 0), what: '', who: null, item: null, it: null, far: false }; this.hot = new Map(); this.hopT = new Map(); this.toast = []; this.shake = 0; this.dead = false; this.ok = false; this.on = false; }
   async load() { const on = () => !this.dead; await early(this.B.all, this.B.pics, on); if (this.dead) return; if (this.g.room.park && !this.hits) try { const m = await import('../dream/guns_hits.js'); if (!this.dead) { const o = this.H.o; this.hits = new m.Hits({ g: this.g, o: { driving: o.driving }, guns: null, cops: null }); } } catch (e) { console.warn('hero, what is out there', e); } this.ok = true; }
-  dispose() { this.dead = true; this.snd.off(); this.B.dispose(); this.untoast(); this.hits = null; }
-  start() { this.on = true; }
-  stop() { this.on = false; this.snd.off(); this.B.clear(); this.untoast(); this.hot.clear(); this.hopT.clear(); }
+  dispose() { this.dead = true; this.arms.off(); this.snd.off(); this.B.dispose(); this.untoast(); this.hits = null; }
+  start() { this.on = true; this.arms.on(); }
+  stop() { this.on = false; this.arms.off(); this.snd.off(); this.B.clear(); this.untoast(); this.hot.clear(); this.hopT.clear(); }
   update(dt) { this.t += dt; this.B.update(dt); this.settle(dt); const H = this.hits, p = this.g.player.head; if (H && !(this.g.room.indoors && this.g.room.indoors(p.x, p.z))) this.sort(p); }
   // (the park's own triangles, sorted a bit at a time while there's a suit on, so a beam ends on what you can see. As often as every other picture's spare time: guns_true.js says how much)
   sort(p) { const T = this.hits.true; this.odd = !this.odd; if (this.odd || T.bad) return; try { T.tick(p); } catch (e) { T.bad = true; console.warn('hero, sorting', e); } }
