@@ -1,1 +1,18 @@
 Bthings_11 0s python there after 0 s, cores 4
+Bthings_11 642s [   4.8] built
+[  88.3] joined
+[  95.6] seen [(22780, 15104, 2013), (180, 134, 2), (2238, 1734, 92), (144, 103, 0), (144, 102, 0), (144, 99, 0)]
+[ 101.8] unwrapped 17276
+[ 639.3] lit things 2048 9 covered 0.72
+[ 639.6] _t triangles 30129
+[ 639.6] _t triangles 268
+[ 639.7] _t triangles 3468
+[ 639.7] _t triangles 206
+[ 639.7] _t triangles 204
+[ 639.7] _t triangles 198
+Bthings_11 642s back _t.npz 4745
+Bthings_11 642s back door.npz 84437
+Bthings_11 642s back things.npz 630660
+Bthings_11 642s back things.pic.npz 14921620
+Bthings_11 642s done in 642 s
+Bthings_11 642s no errors
