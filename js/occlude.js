@@ -26,7 +26,7 @@ function* faces(mesh, src, planes) {
   const tri = (t, o) => { for (let k = 0; k < 3; k++) { const i = (I ? I[t + k] : t + k) * st, x = a[i], y = a[i + 1], z = a[i + 2]; if (still) { v[o + k * 3] = x; v[o + k * 3 + 1] = y; v[o + k * 3 + 2] = z; } else { v[o + k * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; v[o + k * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; v[o + k * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; } } };
   const flat = (o) => { for (let x = 0; x < 3; x++) if (Math.abs(v[o + x] - v[o + 3 + x]) < 1e-4 && Math.abs(v[o + x] - v[o + 6 + x]) < 1e-4) return x; return -1; };
   const turn = (o, x) => { const p = (x + 1) % 3, q = (x + 2) % 3; return ((v[o + 3 + p] - v[o + p]) * (v[o + 6 + q] - v[o + q]) - (v[o + 3 + q] - v[o + q]) * (v[o + 6 + p] - v[o + p])) / 2; };      // (its area, + if it faces up the axis)
-  for (let t = 0, c = 0; t + 5 < n; t += 3) { if (++c % 1500 === 0) yield;
+  for (let t = 0, c = 0; t + 5 < n; t += 3) { if (++c % 400 === 0) yield;
     tri(t, 0); const x = flat(0); if (x < 0) continue; const A = turn(0, x); if (Math.abs(A) < 0.12) continue;
     tri(t + 3, 9); if (flat(9) !== x || Math.abs(v[x] - v[9 + x]) > 1e-4) continue; const B = turn(9, x); if (A * B <= 0) continue;
     const p = (x + 1) % 3, q = (x + 2) % 3; let u0 = Infinity, u1 = -Infinity, w0 = Infinity, w1 = -Infinity; for (let k = 0; k < 6; k++) { const u = v[k * 3 + p], w = v[k * 3 + q]; if (u < u0) u0 = u; if (u > u1) u1 = u; if (w < w0) w0 = w; if (w > w1) w1 = w; }
@@ -56,7 +56,7 @@ function* join(planes, out) {
 function* corners(W) {
   const at = new Map(), cell = (x, c) => x + ':' + Math.floor(c / 0.5); W.forEach((w, i) => { w.i = i; const k = cell(w.x, w.c); (at.get(k) || at.set(k, []).get(k)).push(w); }); const P = [0, 0, 0]; let c = 0;
   for (const w of W) { w.meet = [null, null, null, null]; const p = (w.x + 1) % 3, q = (w.x + 2) % 3;
-    for (let e = 0; e < 4; e++) { if (++c % 40 === 0) yield; const alongU = e < 2, fix = e === 0 ? w.w0 : e === 1 ? w.w1 : e === 2 ? w.u0 : w.u1, out = e === 0 || e === 2 ? -1 : 1, a0 = alongU ? w.u0 : w.w0, a1 = alongU ? w.u1 : w.w1, n = Math.max(2, Math.min(40, Math.ceil((a1 - a0) / 0.4) + 1)), got = new Set(); const fa = alongU ? q : p, la = alongU ? p : q;
+    for (let e = 0; e < 4; e++) { if (++c % 6 === 0) yield; const alongU = e < 2, fix = e === 0 ? w.w0 : e === 1 ? w.w1 : e === 2 ? w.u0 : w.u1, out = e === 0 || e === 2 ? -1 : 1, a0 = alongU ? w.u0 : w.w0, a1 = alongU ? w.u1 : w.w1, n = Math.max(2, Math.min(40, Math.ceil((a1 - a0) / 0.4) + 1)), got = new Set(); const fa = alongU ? q : p, la = alongU ? p : q;
       // (walls square on to this edge, in the plane it ends at; and ones as good as in the same plane, carrying on past it)
       const L = []; for (const [x, v] of [[fa, fix], [w.x, w.c]]) for (const dv of [-0.03, 0.03]) { const l = at.get(cell(x, v + dv)); if (l) for (const o of l) if (o !== w && !L.includes(o) && Math.abs(o.c - v) < 0.03) L.push(o); }
       let all = true; for (let i = 0; all && i < n; i++) { P[la] = a0 + (a1 - a0) * i / (n - 1); let hit = null;

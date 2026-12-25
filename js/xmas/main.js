@@ -35,7 +35,7 @@ import { Hud } from './hud.js';
 import { Carols } from './carols.js'; import { MusicFollow } from './music_follow.js';
 import { Teddy } from './teddy.js';
 import { sharpenTeddy, forgetTeddy } from './teddybody.js';
-import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
+import { snapsAhead } from './gestures.js'; import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 import { Under } from './under.js'; import { Ice } from './ice.js'; import * as roundroom from '../roundroom.js'; import { dressPanes } from '../panes.js'; import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 import { FoodFight } from './foodfight.js';      // (throw a few too many bits of food and three or four of them throw it back)
 import { sweep } from '../sweep.js';
@@ -410,7 +410,7 @@ let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('ted
 // (Lisa's not here yet (bringIn, below): Teddy waits at the far end of the house from you, not at your feet)
 if (teddy && !who('lisa')) try { const far = (inside.length ? inside : spots0).slice().sort((p, q) => Math.hypot(q.x - room.start.x, q.y - room.start.z) - Math.hypot(p.x - room.start.x, p.y - room.start.z))[0]; if (far) teddy.place(far.x, far.y); } catch (e) {}
 game.teddy = teddy;
-await still(); let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
+await snapsAhead(); await still(); let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
 await still(); let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
 game.loose = loose; spawnGuard.loose = loose;
 await step(); let under = null, ice = null; try { under = new Under(game); ice = new Ice(game); dressPanes(scene); } catch (e) { console.warn('under', e); }      // (the soft dark under things: under.js)
@@ -1224,7 +1224,7 @@ if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map
   const kin = (async () => { while (came.size && !W.dead) { const id = await Promise.race([...came.values(), alone]); if (!id) break; try { const m = await make(id, false, true); if (m) made.set(id, m); } catch (e) { console.warn('ahead ' + id, e); if (W.dead) throw e; } came.delete(id); } })();
   // (somebody whose files have stopped coming: once all the rest's done and every card's been picked, five seconds of nothing coming down, or fifteen whatever, and the house is on without them. They come in by themselves after)
   const notForEver = async (rest) => { await Promise.allSettled(rest); await W.who; for (let t = 0, still = 0, was = line.came(); came.size && !W.dead; ) { await sleep(200); t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (still < 5000 && t < 15000) continue; console.warn('the house: on without waiting for ' + [...came.keys()].join(' ')); W.alone = true; break; } on(null); };
-  if (SIDE) { game.afterWarm = null; startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
+  if (SIDE) { game.afterWarm = null; await nextFrame(); startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
   PM('waiting'); const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; if (ME === 'jimmy' && p.mode === 'roam') import('./hero/hero.js').catch(() => {}); SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); askAhead(p); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
   if (W.alone) ORDER.sort((a, b) => made.has(b) - made.has(a));      // (whoever's here comes in first, not after somebody who may never come)
   if (AHEAD) await settle(p); else if (p.mode !== SEL.mode) { if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode; if (p.mode === 'hangry') { await shapesAhead(step); mode = new Hangry(game); } else hud.objective(''); window.XM.mode = mode; hud.setMode(p.mode); await warmUp(true); }
