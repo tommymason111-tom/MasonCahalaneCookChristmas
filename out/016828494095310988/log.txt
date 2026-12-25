@@ -1,0 +1,3 @@
+lg2_p9qpo 21s SAYS sharper: strips could not be checked
+lg2_p9qpo 47s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+lg2_p9qpo 53s road {"on":["len idle 1.0 4.1m","wilf walk 1.0 37.2m","maureen walk 1.0 46.0m","pam walk 1.0 43.9m","ivy idle 1.0 51.8m"],"club":"away"}
