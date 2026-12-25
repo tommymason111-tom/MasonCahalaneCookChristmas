@@ -46,3 +46,20 @@ whoa2 190s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer shoul
 whoa2 190s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
 whoa2 190s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
 whoa2 190s back who 100.0% cost -Infinity each -Infinity ALL | 
+whoa2 345s wall who 100.0% cost 6.641 each 6.64 ALL | 
+whoa2 345s wall who 28.7% cost 0.683 each 2.38  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.7..4.7 -5.1..4.1
+whoa2 345s wall who 27.5% cost -0.775 each -2.82  MeshLambertMaterial map+normalMap surf-matte | 1  -14.0..11.8 0.0..0.0 -13.1..7.3
+whoa2 345s wall who 15.8% cost 1.760 each 11.11  MeshBasicMaterial map sky picture | 1 the sky -1.0..1.0 -0.1..1.0 -1.0..1.0
+whoa2 345s wall who 10.0% cost -3.893 each -38.88  MeshLambertMaterial  finish | 4  -9.9..9.5 -0.0..4.3 -1.1..7.3
+whoa2 345s wall who 8.8% cost 2.034 each 22.99  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.0..0.7 -5.1..2.9
+whoa2 345s wall who 2.2% cost -1.760 each -80.75  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..13.4 -0.0..0.0 -13.1..-5.1
+whoa2 345s wall who 1.7% cost -0.671 each -39.40  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whoa2 345s wall who 1.6% cost -1.165 each -70.84  MeshLambertMaterial  finish | 2 door-batch -1.1..1.1 -0.0..2.2 -1.0..1.1
+whoa2 345s wall who 1.4% cost 1.379 each 102.18 things MeshLambertMaterial map+normalMap thingxmwind:attr | 1 windy stood -15.8..27.6 0.0..4.8 -16.7..7.3
+whoa2 345s wall who 0.8% cost -0.935 each -120.30 things MeshLambertMaterial map+normalMap thing | 20 stood -3.2..-0.0 -0.0..1.3 13.6..16.3
+whoa2 345s wall who 0.4% cost 0.912 each 209.22  MeshLambertMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 6  4.3..4.8 0.2..1.9 -0.4..-0.4
+whoa2 345s wall who 0.3% cost 1.899 each 551.34  MeshBasicMaterial map onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whoa2 345s wall who 0.1% cost -0.125 each -111.21 things MeshLambertMaterial map+normalMap thing | 63 stood -0.3..1.8 0.6..2.6 2.9..3.5
+whoa2 345s wall who 0.1% cost -0.192 each -272.68 fairy lights ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} | 1  -1.0..1.0 -1.0..1.0 0.0..0.0
+whoa2 345s PROBLEMS 32 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

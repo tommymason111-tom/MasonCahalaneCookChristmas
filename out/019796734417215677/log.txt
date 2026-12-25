@@ -1,0 +1,5 @@
+st3 3s   says 2.9 Failed to load resource: the server responded with a status of 404 (Not Found)
+st3 8s   says 8.2 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+st3 10s title's button at 9.7 s, 44.2 MB
+st3 12s   says 11.4 sharper: strips could not be checked
+st3 15s last card at 15.0 s, 74.3 MB
