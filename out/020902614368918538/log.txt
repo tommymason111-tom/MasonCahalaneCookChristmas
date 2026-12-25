@@ -1,0 +1,8 @@
+hrpick1 35s in [true,true,"hero","choose",5]
+hrpick1 83s pick mighty {"before":[null,"choose",5],"seen":"0.09/0/-1 0.06/1/-1 0.035/1/-1 0.022/1/-1 0.016/1/-1 0.009/1/-1 0.003/1/-1 -0.003/1/-1 0.012/1/-1 0.04/1/-1 0.09/1/-1","st":[null,null],"on":null,"ms":47435,"took":"","open":true,"now":"teddy","page":"choose"}
+hrpick1 141s pick tinsel {"before":[null,"choose",5],"seen":"0.09/0/-1 0.06/0/-1 0.035/0/-1 0.022/0/-1 0.016/0/-1 0.009/0/-1 0.003/0/-1 -0.003/0/-1 0.012/0/-1 0.04/0/-1 0.09/0/-1","st":[null,null],"on":null,"ms":47076,"took":"","open":true,"now":"trick","page":"choose"}
+hrpick1 188s pick snow {"before":[null,"choose",5],"seen":"0.09/0/-1 0.06/0/-1 0.035/0/-1 0.022/0/-1 0.016/0/-1 0.009/0/-1 0.003/0/-1 -0.003/0/-1 0.012/0/-1 0.04/0/-1 0.09/0/-1","st":[null,null],"on":null,"ms":46825,"took":"","open":true,"now":"trick","page":"choose"}
+hrpick1 235s pick sunny {"before":[null,"choose",5],"seen":"0.09/0/-1 0.06/0/-1 0.035/0/-1 0.022/0/-1 0.016/0/-1 0.009/0/-1 0.003/0/-1 -0.003/0/-1 0.012/0/-1 0.04/0/-1 0.09/0/-1","st":[null,null],"on":null,"ms":46844,"took":"","open":true,"now":"teddy","page":"choose"}
+hrpick1 235s a move ["choose",null,"0.09/0/-1 0.06/0/-1 0.035/0/-1 0.022/0/-1 0.016/0/-1 0.009/0/-1 0.003/0/-1 -0.003/0/-1 0.012/0/-1 0.04/0/-1 0.09/0/-1"]
+hrpick1 262s pointed at and squeezed [-1,null]
+hrpick1 262s no errors
