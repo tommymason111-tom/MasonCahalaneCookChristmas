@@ -17,12 +17,13 @@
 // IN THE HEADSET nothing's ever done to what you see: being hit is a buzz, a noise, sparks on your hands and your power. None of them comes nearer than arm's length, and one behind you growls, with an arrow to say where.
 import * as THREE from 'three';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _g = { x: 0, z: 0 }, HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const ARMY = false;      // (true once army.js is there: then it's all 'bad guys', not just robots)
 // (on every hero's list of moves: hero.js)
-const HOW = (vr, phone, pc) => ({ vr, phone, pc });
-export const RIP = { id: 'rip', name: 'RIP A ROBOT', press: false, how: HOW('Squeeze one hand on a bad robot, and pull an arm, a leg or its head off with the other. Both hands on its body: in half', 'Right by a bad robot: tap GRAB, then RIP or THROW', 'Right by a bad robot: press R, then R to rip or T to throw') };
-export const LAUNCH = { id: 'launch', name: 'LAUNCH A ROBOT', press: false, how: HOW('Point at a bad robot and hold the trigger. Swing your arm, and let go', 'Look at a bad robot and hold TIE UP. Look where you want it to go, and let go', 'Look at a bad robot and hold V. Look where you want it to go, and let go') };
+const HOW = (vr, phone, pc) => ({ vr, phone, pc }), ONE = ARMY ? 'bad guy' : 'bad robot';
+export const RIP = { id: 'rip', name: ARMY ? 'RIP ONE APART' : 'RIP A ROBOT', press: false, how: HOW(`Squeeze one hand on a ${ONE}, and pull an arm, a leg or the head off with the other. Both hands on the body: in half`, `Right by a ${ONE}: tap GRAB, then RIP or THROW`, `Right by a ${ONE}: press R, then R to rip or T to throw`) };
+export const LAUNCH = { id: 'launch', name: ARMY ? 'LAUNCH ONE' : 'LAUNCH A ROBOT', press: false, how: HOW(`Point at a ${ONE} and hold the trigger. Swing your arm, and let go`, `Look at a ${ONE} and hold TIE UP. Look where you want it to go, and let go`, `Look at a ${ONE} and hold V. Look where you want it to go, and let go`) };
 const HINT = { mighty: ['Look at it and hold both triggers', 'Look at it and hold LASER EYES'], tinsel: ['Point at it and pull the trigger. Or hold it, swing your arm, and let go', 'Look at it and tap TIE UP. Or hold it, look away, and let go'], snow: ['Point at it and squeeze: that\'s its arm gone', 'Look at it and tap STEAL: that\'s its arm gone'], sunny: ['Hold a trigger, throw at it, and let go', 'Look at it and tap SUN BALL'] };
-const LOTS = [['walker'], ['walker', 'walker'], ['walker', 'flyer', 'walker'], ['walker', 'walker', 'flyer', 'big'], ['walker', 'flyer', 'walker', 'big', 'flyer']], FIRST = 45, SPENT = 5, ARMY = false;      // (true once army.js is there)
+const LOTS = [['walker'], ['walker', 'walker'], ['walker', 'flyer', 'walker'], ['walker', 'walker', 'flyer', 'big'], ['walker', 'flyer', 'walker', 'big', 'flyer']], FIRST = 45, SPENT = 5;
 const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: never mind */ } };
 
 export class Raid {
@@ -51,7 +52,7 @@ export class Raid {
   start() { if (this.L.length) { if (this.P) this.P.clear(); return; } const w = this.wave, c = this.count; this.fresh(); this.wave = Math.max(0, w - 1); this.count = c; if (this.on && !this.broke) setTimeout(() => { if (this.H.on && !this.H.dead) this.load(); }, 1500); }
   // the suit's off: they give up, and go. (at once: he's in a car, or in Narnia, or it's a new game)
   stop(at_once) { this.spent = false; this.hp = 1; this.fighting = false; this.due.length = 0; if (this.P) this.P.clear(); if (this.shots) this.shots.clear(); if (at_once) this.none(); else this.away(); this.v++; }
-  none() { for (const M of this.L) M.free(); this.L.length = 0; if (this.army) this.army.clear(); if (this.F) for (const S of this.sets) S.clear(); this.due.length = 0; }
+  none() { if (this.P) this.P.clear(); for (const M of this.L) M.free(); this.L.length = 0; if (this.army) this.army.clear(); if (this.F) for (const S of this.sets) S.clear(); this.due.length = 0; }
   away() { this.due.length = 0; if (this.shots) this.shots.clear(); if (this.army) this.army.away(); for (const M of this.L) if (M.F === this.F && M.st !== 'leave' && M.f.alive) { M.free(); M.vy = 0; M.set('leave'); } }
   clear() { this.stop(true); this.wave = this.count = 0; this.wait = FIRST; }
   dispose() { this.stop(true); for (const o of [this.P, this.shots, this.army, ...this.sets]) if (o) try { o.dispose(); } catch (e) { console.warn('robots', e); } this.sets.length = 0; this.F = this.P = this.shots = this.army = null; }
