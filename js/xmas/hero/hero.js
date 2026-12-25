@@ -75,7 +75,8 @@ export class Hero {
   can(id) { return !!WHO[id] && !this.busy && !this.calm && this.g.modeId === 'roam'; }
   // chosen on the wrist, on the screen, or at the trunk
   pick(id) { if (id === this.on) return; this.wear(id).then(y => { if (!y && !this.dead) { this.card.turned(); this.screen.turned(); } }); this.card.turned(); this.screen.turned(); }
-  get moves() { return this.info ? this.info.moves : []; }
+  // (his moves. One that doesn't work in the headset yet, vr: false, isn't on the wrist)
+  get moves() { const I = this.info, x = !!this.xr; if (this.mvOf !== I || this.mvXr !== x) { this.mvOf = I; this.mvXr = x; this.mv = !I ? [] : x ? I.moves.filter(m => m.vr !== false) : I.moves; } return this.mv || (this.mv = []); }
 
   // ---------------------------------------------------------------- into a suit, and out of it
   async wear(id) {
