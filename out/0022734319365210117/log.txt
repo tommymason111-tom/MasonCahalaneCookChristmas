@@ -1,2 +1,4 @@
 Z2u 14s old SAYS sharper: strips could not be checked
 Z2u 107s old in ice true food 38 neighbours 4 walls true hide undefined shaders 198 tier undefined garden -5.7,-10.4
+Z2u 200s FAILED page.evaluate: Target page, context or browser has been closed
+Z2u 200s PROBLEMS 1 warning sharper: strips could not be checked
