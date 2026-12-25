@@ -6,3 +6,5 @@ fvL_quest 260s console gave up on both.hi.tex?v=eeff00a3d4
 fvL_quest 299s console the door: open without waiting any longer for getting ready
 fvL_quest 333s console gave up on myrtle.lo.tex
 fvL_quest 339s console gave up on sandybay.hi.tex?v=30c7dbad00
+fvL_quest 371s 1 tewkes picture 22859 turned 30177 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":1109,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":415,"textures":331}}
+fvL_quest 372s console gave up on both.hi.tex?v=eeff00a3d4
