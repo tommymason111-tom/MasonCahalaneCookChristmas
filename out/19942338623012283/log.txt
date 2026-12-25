@@ -4,3 +4,5 @@ th3 6s button there: {"asked":18,"there":16,"made":38,"early":38,"left":236,"spa
 th3 8s   says sharper: strips could not be checked
 th3 9s 3 s on: {"asked":19,"there":17,"made":63,"early":63,"left":211,"spare":48}
 th3 19s last card: {"asked":68,"there":60,"made":66,"early":63,"left":208,"spare":15}
+th3 41s IN after 22.3 s
+th3 42s in: {"asked":193,"there":143,"made":145,"early":63,"left":103,"spare":11}
