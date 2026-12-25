@@ -1,0 +1,19 @@
+seat_tewkes 14s console sharper: strips could not be checked
+seat_tewkes 44s short: leaned 40 cm at a wall and back 0 0 dark there 1 after 0 feet off 0
+seat_tewkes 44s tall: leaned 40 cm at a wall and back 0 0 dark there 0 after 0 feet off 0
+seat_tewkes 44s sat on a real chair: leaned 40 cm at a wall and back 0 0 dark there 1 after 0 feet off 0
+seat_tewkes 44s four snap turns while leaning: your head stays put 0.003 turned -2.094
+seat_tewkes 44s NOT and stood up straight again off 0.525 through true
+seat_tewkes 44s the stick, after 0.021
+seat_tewkes 44s a jump while leaning 0 y 0
+seat_tewkes 44s sat on a seat, leaned, and up sat true slid 0 off 0 dark 0
+seat_tewkes 44s a menu open, leaned into a wall 0 dark 0
+seat_tewkes 44s menu shut again 0 0
+seat_tewkes 44s steps, then a lean went 0 slid 0
+seat_tewkes 44s playing as somebody smaller 0 nearer by 0.255
+seat_tewkes 44s playing as somebody bigger 0 nearer by 0.336
+seat_tewkes 44s the edge of the map eyes past it -0.1 off 0.1
+seat_tewkes 44s and back 0
+seat_tewkes 44s the edge of the map eyes past it -0.1 off 0.1
+seat_tewkes 44s and back 0
+seat_tewkes 44s PROBLEMS 1 warning sharper: strips could not be checked
