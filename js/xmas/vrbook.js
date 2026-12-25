@@ -15,7 +15,7 @@ const at = (i) => (i === 16 ? [W - 106, 98] : [X0 + CW * (i % 4 + 0.5), Y0 + RH 
 // words over as many lines as they need, as big as will fit: y down from the top. Gives back how far down they came
 function lines(g, s, y, w, z, most, font, weight) { let L; for (; ; z *= 0.95) { g.font = `${weight} ${z}px ${font}`; L = ['']; for (const q of s.split(' ')) { const t = L[L.length - 1], n = t ? t + ' ' + q : q; if (t && g.measureText(n).width > w) L.push(q); else L[L.length - 1] = n; } if (z < 15 || L.length <= most) break; } g.textAlign = 'center'; g.textBaseline = 'middle'; L.forEach((l, i) => g.fillText(l, 390, y + (i + 0.5) * z * 1.2)); return y + L.length * z * 1.2; }
 
-export function bookPanel(A, order = 9000) {
+export function bookPanel(A, order = 9000, hangs = false) {
   const tmp = document.createElement('canvas'); tmp.width = tmp.height = 200; const tg = tmp.getContext('2d'); let pages = [], was = '', over = null, P = null;
   const mark = (g, i, p) => { const [x, y] = at(i), r = D / 2;
     if (p.at) { round(tg, 200, p.icon, true); g.drawImage(tmp, x - r, y - r, D, D); V.foil(g, () => { g.beginPath(); g.arc(x, y, r - 1.5, 0, 7); }, W, H, 5); return; }
@@ -23,7 +23,7 @@ export function bookPanel(A, order = 9000) {
   const tally = (g) => { g.fillStyle = '#efe0c2'; V.rr(g, W / 2 - 132, 137, 264, 44, 22); g.fill(); g.fillStyle = V.GREEN; V.fit(g, said(count()), W / 2, 161, 240, 33, V.TEXT, 600); };
   const key = () => pages.map(p => (p.at ? 1 : 0)).join('');
   pages = list(); was = key();
-  P = new Panel({ w: W / 1000, h: H / 1000, order, px: 1200, buttons: [{ x: 44, y: H - 128, w: W - 88, h: 104, it: { name: 'Done', icon: 'back', color: V.RED }, fn: () => A.done() }],
+  P = new Panel({ hangs, w: W / 1000, h: H / 1000, order, px: 1200, buttons: [{ x: 44, y: H - 128, w: W - 88, h: 104, it: { name: 'Done', icon: 'back', color: V.RED }, fn: () => A.done() }],
     draw: (g) => { V.holly(g, 104, 98, 1.9, -0.4); if (pages.length < 17) V.holly(g, W - 104, 98, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Book of surprises', W / 2, 84, pages.length === 17 ? 500 : 540, 92, V.TITLE, 700); tally(g); pages.forEach((p, i) => mark(g, i, p)); } });
   // each round's something to point at (nothing more to draw: they're all on the card)
   for (let i = 0; i < 17; i++) { const o = new THREE.Group(), [x, y] = at(i); o.position.set((x - W / 2) / 1000, (H / 2 - y) / 1000, 0.004); P.root.add(quiet(o)); P.things.push({ o, w: D / 1000, h: D / 1000, page: i, pop: 0, off: i >= pages.length, fn: () => {} }); }
