@@ -1,0 +1,7 @@
+b14.2 15s in {"little":[true,0,100,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":153}
+b14.2 47s h boards draws 368 triangles 1423438 mid 367,1444806 {"walls":627,"near":48,"from":35,"asked":225,"hid":48,"ready":true}
+b14.2 47s v boards draws 215 triangles 640261 
+b14.2 71s h back draws 551 triangles 2304120 mid 551,2304124 {"walls":627,"near":48,"from":35,"asked":347,"hid":78,"ready":true}
+b14.2 71s v back draws 341 triangles 1105460 
+b14.2 88s h wall draws 344 triangles 1359494 mid 345,1376150 {"walls":627,"near":48,"from":35,"asked":277,"hid":110,"ready":true}
+b14.2 88s v wall draws 296 triangles 1018491 
