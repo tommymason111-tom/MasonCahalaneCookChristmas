@@ -1,7 +1,0 @@
-mv_tewkes 7s tommy roam: ready-made, 189 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
-mv_tewkes 12s karen hangry: ready-made, 117 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
-mv_tewkes 18s joan roam: ready-made, 123 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
-mv_tewkes 23s jimmy fling: ready-made, 142 ms, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
-mv_tewkes 28s lisa fling: ready-made, 126 ms, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
-mv_tewkes 28s the key is the same every time
-mv_tewkes 28s no errors
