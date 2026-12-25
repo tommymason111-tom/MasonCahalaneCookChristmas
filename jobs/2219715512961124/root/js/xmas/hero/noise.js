@@ -9,7 +9,7 @@ const air = (c, N, o, t, type, f0, f1, d, k, q = 0.8, rise = 0.25) => { const s 
 const MAKE = {
   whoosh: (c, N, o, t) => { air(c, N, o, t, 'bandpass', 260, 1500, 0.55, 0.9); air(c, N, o, t + 0.05, 'lowpass', 500, 160, 0.6, 0.5); return 0.7; },
   // (into a suit: a gust that rushes up, a soft thud, and a warm swell of light)
-  change: (c, N, o, t) => { air(c, N, o, t, 'bandpass', 220, 2400, 0.7, 1, 0.7, 0.55); air(c, N, o, t + 0.06, 'lowpass', 1300, 140, 0.8, 0.6, 0.6, 0.04); tone(c, o, t + 0.06, 'sine', 92, 38, 0.5, 0.8); for (const f of [196, 294, 392]) tone(c, o, t + 0.01, 'triangle', f * 0.5, f, 0.8, 0.09); return 1.3; },
+  change: (c, N, o, t) => { air(c, N, o, t, 'bandpass', 220, 2400, 0.7, 1, 0.7, 0.55); air(c, N, o, t + 0.3, 'lowpass', 1300, 140, 0.8, 0.6, 0.6, 0.08); tone(c, o, t + 0.3, 'sine', 92, 38, 0.5, 0.8); for (const f of [196, 294, 392]) tone(c, o, t + 0.24, 'triangle', f * 0.5, f, 0.8, 0.09); return 1.3; },
   zip: (c, N, o, t) => { air(c, N, o, t, 'bandpass', 900, 5200, 0.2, 0.7, 2.2); tone(c, o, t, 'triangle', 420, 1900, 0.17, 0.12); return 0.3; },
   thump: (c, N, o, t) => { tone(c, o, t, 'sine', 105, 34, 0.34, 1); air(c, N, o, t, 'lowpass', 420, 110, 0.3, 0.7, 0.7, 0.03); return 0.5; },
   boom: (c, N, o, t) => { tone(c, o, t, 'sine', 82, 26, 0.95, 1.1); air(c, N, o, t, 'lowpass', 900, 70, 1.1, 0.9, 0.6, 0.03); return 1.2; },

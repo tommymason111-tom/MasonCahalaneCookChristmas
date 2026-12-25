@@ -47,9 +47,9 @@ export class Theme {
 
   // ---------------------------------------------------------------- each picture
   update(dt) {
-    const H = this.H, R = H.round, c = audioCtx(); if (this.dead || !c || c.state !== 'running') return; const now = c.currentTime, yes = !H.o.carols || H.o.carols.on, id = yes ? H.next || H.on : null; heroTune.on = !!id;
+    const H = this.H, R = H.round, c = audioCtx(); if (this.dead || !c || c.state !== 'running') return; const now = c.currentTime, yes = !H.o.carols || H.o.carols.on, id = yes ? H.busy || H.on : null; heroTune.on = !!id;
     if (!id) { if (this.st !== 'off') this.stop(1.3); if (!this.asked && yes && H.still !== false && (this.idle = (this.idle || 0) + dt) > 5) { this.asked = true; this.ahead(Object.keys(MAP)); } return; } if (!this.wire(c)) return; hushCarols(1.5, true);
-    this.level(c, now); if (H.next) { if (this.st !== 'hold' || this.id !== H.next) this.hold(c, now, H.next); if (!this.roll && this.B && this.B.id === this.id) this.roll = this.play(c, 'hold', now + 0.04, 0, 1, true); return; }
+    this.level(c, now); if (H.busy) { if (this.st !== 'hold' || this.id !== H.busy) this.hold(c, now, H.busy); if (!this.roll && this.B && this.B.id === this.id) this.roll = this.play(c, 'hold', now + 0.04, 0, 1, true); return; }
     // he's in it. (Straight there, or he's changed his mind and stayed as he was)
     if (this.st === 'off' || this.id !== H.on) this.hold(c, now, H.on); if (this.st === 'hold') { this.t = (this.t || 0) + dt; if (!this.B || this.B.id !== this.id) { if (this.t > 0.7 && !this.fan) { this.fan = true; this.fanfare(c, now + 0.03); } return; } this.rise(c, now); return; }
     this.look(dt, R); if (this.st === 'end') { if (R.st !== 'end' && R.st !== 'off') { this.rise(c, now); return; } if (now > this.end) this.begin(c, now + 0.15, true); return; }      // (go again: up it comes again)

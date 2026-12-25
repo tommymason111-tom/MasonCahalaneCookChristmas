@@ -8,9 +8,9 @@ const LASTS = 15, FAR = 16, MANY = 4, Y0 = 0.2, Y1 = 1.27, TURNS = 11, _w = new 
 
 export class Parcels extends Folk {
   constructor(H, T) { super(H, FAR); this.T = T; this.on = []; this.spare = []; this.loose = []; }
-  build() { const S = this.H.g.scene; this.geo = cordGeo(300, 1, true); this.kg = knotGeo(); this.km = new THREE.MeshStandardMaterial({ color: '#a9afb5', roughness: 0.5, metalness: 0.2 });
-    for (let i = 0; i < MANY; i++) { const mat = coilMat(), coil = new THREE.Mesh(this.geo, mat), knot = new THREE.Mesh(this.kg, this.km); mat.uniforms.uTurns.value = TURNS; for (const m of [coil, knot]) { m.visible = false; m.frustumCulled = m === knot; m.userData.live = true; m.name = 'cord: tied up'; m.raycast = () => {}; S.add(m); } this.spare.push({ mat, coil, knot }); } }
-  async ready() { const g = new THREE.Group(), a = new THREE.Mesh(this.geo, (this.spare[0] || this.on[0] || this.loose[0]).mat); a.frustumCulled = false; g.add(a, new THREE.Mesh(this.kg, this.km)); await this.H.ready(g); g.clear(); }
+  async load() { const S = this.H.g.scene; this.geo = cordGeo(300, 1, true); this.kg = knotGeo(); this.km = new THREE.MeshStandardMaterial({ color: '#a9afb5', roughness: 0.5, metalness: 0.2 });
+    for (let i = 0; i < MANY; i++) { const mat = coilMat(), coil = new THREE.Mesh(this.geo, mat), knot = new THREE.Mesh(this.kg, this.km); mat.uniforms.uTurns.value = TURNS; for (const m of [coil, knot]) { m.visible = false; m.frustumCulled = m === knot; m.userData.live = true; m.name = 'cord: tied up'; m.raycast = () => {}; S.add(m); } this.spare.push({ mat, coil, knot }); }
+    const g = new THREE.Group(), a = new THREE.Mesh(this.geo, this.spare[0].mat); a.frustumCulled = false; g.add(a, new THREE.Mesh(this.kg, this.km)); await this.H.ready(g); g.clear(); }
   wrap(c, h) {
     const H = this.H; if (!this.ok(c)) return false; if (!this.spare.length && this.loose.length) this.undone(this.loose[0]); if (!this.spare.length) { this.out(this.on[0], true); } const m = this.spare.pop(); if (!m) return false; this.take(c);
     const p = { c, m, t: LASTS, k: 0, knot: 0, h, wait: c.glide ? 1.4 : 0.12, seed: Math.random() * 9, yaw: c.rag.yaw, fits: false }; this.on.push(p); p.line = this.T.shoot(h, _a.set(c.rag.root.x, this.ground(c.rag.root.x, c.rag.root.z) + 0.9, c.rag.root.z)); H.buzz(h, 0.5, 40); this.T.sound.reel(true, 1, 14); H.say('wrap', { who: c }); H.did('parcel'); return true; }
@@ -36,6 +36,5 @@ export class Parcels extends Folk {
     if (p.k >= 1) { if (was < 1) { this.H.noise('twang', _a.set(R.x, f + 1.2, R.z)); this.H.noise('tick', _a); } p.knot = Math.min(1, p.knot + dt * 4.5); m.knot.visible = true; m.knot.scale.setScalar(Math.max(0.01, back(p.knot)) * 1.15 * k); m.knot.rotation.set(0.04, r.yaw, 0.05 * Math.sin(p.t * 5.3)); m.knot.position.set(R.x + Math.sin(r.yaw) * out + U.uLean.value.x, f + (Y0 + (Y1 - Y0) * 0.72) * k, R.z + Math.cos(r.yaw) * out + U.uLean.value.y); } }
   out(p, quiet = false) { const i = this.on.indexOf(p); if (i < 0) return; this.on.splice(i, 1); const { c, m } = p; m.knot.visible = false; if (p.line && p.line.on && p.line.hand === p.h && !this.T.by) p.line.drop(); if (quiet || !m.coil.visible || p.k < 1) { m.coil.visible = false; this.spare.push(m); } else { const U = m.mat.uniforms; this.loose.push({ m, t: 0, y0: U.uY.value.x, y1: U.uY.value.y }); }
     this.free(c); if (quiet || !c.rag) return; const R = c.rag.root; this.H.noise('twang', _a.set(R.x, this.ground(R.x, R.z) + 1, R.z)); if (!c.down) this.H.say('unwrap', { who: c }); }
-  off() { for (const p of [...this.on]) this.out(p, true); for (const q of [...this.loose]) this.undone(q); }
-  dispose() { this.off(); for (const m of this.spare) { m.coil.removeFromParent(); m.knot.removeFromParent(); m.mat.dispose(); } this.spare = []; for (const o of [this.geo, this.kg, this.km]) o && o.dispose(); }
+  off() { for (const p of [...this.on]) this.out(p, true); for (const q of [...this.loose]) this.undone(q); for (const m of this.spare) { m.coil.removeFromParent(); m.knot.removeFromParent(); m.mat.dispose(); } this.spare = []; for (const o of [this.geo, this.kg, this.km]) o && o.dispose(); }
 }
