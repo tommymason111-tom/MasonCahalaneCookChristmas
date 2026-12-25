@@ -168,7 +168,7 @@ def big_fridge():
 
 # its two doors: x 0 the middle of the door, y 0 the front of the case (its outside is -y: 0.032 in front), z 0 the floor. Long steel-grey bars by the join; ice and water in the freezer's. The racks and what's in them are stood in as they were
 def bdoor(s, disp):      # s: which side its handle is
-    BK = MBLACK(); P = PLAST('bdwhite', '#eef3f5', 0.55); GK = mat('gasket', make=lambda n: dict(col=n.mix('#6b7175', '#474c50', n.noise(0.02, 3)), gloss=0.3)); HN = STEEL('bdbar', '#7a7d80', 2, 0.60, 0.8); W, Z0, Z1 = 0.4460, 0.0200, 1.7700; zc, h = (Z0 + Z1) / 2, Z1 - Z0
+    BK = MBLACK(); P = PLAST('bdwhite', '#eef3f5', 0.55); GK = mat('gasket', make=lambda n: dict(col=n.mix('#6b7175', '#474c50', n.noise(0.02, 3)), gloss=0.3)); HN = STEEL('bdbar', '#b6babd', 2, 0.52, 0.8); W, Z0, Z1 = 0.4460, 0.0200, 1.7700; zc, h = (Z0 + Z1) / 2, Z1 - Z0
     if disp:      # (the hole for the ice and water)
         dz = 1.165; frame('leaf', 0.190, 0.300, 0.010, W, h, 0.010, 0.046, BK, (0, -0.0090, zc), cz=dz - zc, bevel=0.0060)
         GB = BLACKG('dgloss', '#0a0b0d'); box('nb', (0.196, 0.004, 0.306), GB, (0, 0.0120, dz), r=0)
