@@ -5,6 +5,7 @@ import { Item } from '../foods.js';
 const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
 const G = (...L) => { const g = new THREE.Group(); for (const [geo, m, x = 0, y = 0, z = 0, rx = 0, rz = 0] of L) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); g.add(o); } return g; };
 const cyl = (a, b, h, n = 12) => new THREE.CylinderGeometry(a, b, h, n), box = (x, y, z) => new THREE.BoxGeometry(x, y, z);
+const rag = () => { const g = new THREE.PlaneGeometry(0.17, 0.22, 12, 8).translate(0, -0.075, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), d = Math.max(0, 0.035 - y) / 0.22; p.setXYZ(i, x * (0.32 + 0.6 * d), y, 0.016 * Math.sin(x * 75) * (0.7 + 0.5 * d) + 0.012 * Math.sin(y * 30)); } g.computeVertexNormals(); return g; };      // (a tea towel, bunched up where it's held)
 const item = (k) => { const o = new Item(k).obj; o.scale.setScalar(1); return o; };
 export const THINGS = {
   tea: () => item('coffee'), pint: () => item('pint'),
@@ -12,7 +13,7 @@ export const THINGS = {
   mic: () => G([cyl(0.0125, 0.0105, 0.15), mat(0x22242a)], [new THREE.SphereGeometry(0.024, 14, 10), mat(0x9aa0a8), 0, 0.09, 0], [new THREE.TorusGeometry(0.0225, 0.003, 6, 14), mat(0xd8dade), 0, 0.083, 0, Math.PI / 2]),
   cue: () => { const o = G([cyl(0.0105, 0.0145, 0.6, 10), mat(0x3a2018), 0, -0.05, 0], [cyl(0.006, 0.0105, 0.85, 10), mat(0xd8b27a), 0, 0.675, 0]); return o; },      // (held 0.35 up from the butt end)
   dart: () => G([cyl(0.0035, 0.0035, 0.05, 8), mat(0xc9a24a)], [cyl(0.0006, 0.0018, 0.03, 6), mat(0xc8ccd2), 0, 0.04, 0], [cyl(0.0016, 0.0016, 0.05, 6), mat(0x30343c), 0, -0.05, 0], [box(0.026, 0.03, 0.0008), mat(0xc4262e), 0, -0.078, 0], [box(0.0008, 0.03, 0.026), mat(0xc4262e), 0, -0.078, 0]),
-  cloth: () => G([box(0.16, 0.1, 0.012), mat(0xf2efe6)]), glass: () => G([cyl(0.036, 0.029, 0.13, 16), mat(0xdfeef2, { transparent: true, opacity: 0.42, depthWrite: false })], [cyl(0.029, 0.029, 0.012, 16), mat(0xe8f4f6, { transparent: true, opacity: 0.6, depthWrite: false }), 0, -0.058, 0]),
+  cloth: () => G([rag(), mat(0xe9eef2, { side: THREE.DoubleSide })]), glass: () => G([cyl(0.036, 0.029, 0.13, 16), mat(0xdfeef2, { transparent: true, opacity: 0.42, depthWrite: false })], [cyl(0.029, 0.029, 0.012, 16), mat(0xe8f4f6, { transparent: true, opacity: 0.6, depthWrite: false }), 0, -0.058, 0]),
   dabber: () => G([cyl(0.011, 0.011, 0.085), mat(0xd62f7a)], [cyl(0.008, 0.008, 0.02), mat(0xffffff), 0, -0.05, 0]), ticket: () => G([box(0.105, 0.0012, 0.15), mat(0xf6e27a)]),
   domino: () => G([box(0.024, 0.048, 0.008), mat(0xf4efdf)], [box(0.022, 0.0014, 0.0004), mat(0x222222), 0, 0, 0.0043]), ball: () => G([new THREE.SphereGeometry(0.021, 14, 10), mat(0xf3c623)]),
 };
