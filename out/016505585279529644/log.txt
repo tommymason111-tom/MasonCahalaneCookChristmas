@@ -1,0 +1,3 @@
+fe_c 14s console sharper: strips could not be checked
+fe_c 25s up {"state":"here","ms":12012,"worst":14.4,"over40":0,"head":1.62}
+fe_c 27s hotchocolate 0 glass | Get a red mug |  hand |  
