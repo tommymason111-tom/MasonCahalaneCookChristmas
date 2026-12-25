@@ -1,0 +1,24 @@
+l2_club 19s SAYS sharper: strips could not be checked
+l2_club 69s jump {"say":["here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6"],"secs":34,"marks":["0 jump","59 away - npc 5","1635 coming - npc 5","2257 coming - npc 3","2437 coming - npc 4","2894 coming - npc 5","3861 coming - npc 6","4411 here seen - npc 6","5243 here seen - npc 5","5370 here seen - npc 2","5509 here seen - npc 3","6366 here seen - npc 4","7198 here seen - npc 5","7533 here seen - npc 6","8828 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6","19585 inside"]}
+l2_club 69s JUMP pictures handed over: 1024x128 2048k x24, texSubImage2D 82k x12, compressedTexSubImage2D 457k x6, compressedTexSubImage2D 116k x6, texSubImage2D 64k x6, compressedTexSubImage2D 58k x5, compressedTexSubImage2D 230k x5, compressedTexSubImage2D 914k x3, compressedTexSubImage2D 1828k x3, compressedTexSubImage2D 460k x2, compressedTexSubImage2D 115k x2, compressedTexSubImage2D 30k x2
+l2_club 69s JUMP (1187 pictures, processor slowed 1x)
+   picture: middle 12.4 95th 17.4 99th 25.1 most 38.3 | over 8 1186 over 11 927 over 16 112 over 33 2 | 8 more than usual 29
+   draws 265 most 530, triangles 1476k most 2235k, shapes 526>631, pictures 354>406, programs 167>192, bits of food 36>44 (most 44, moving at once 0), bodies 152>163 contacts most 0, to the chip: pictures 73.3 MB most 2.13, shapes 0.0 MB most 0.00, asked the chip about programs most 14.9 ms
+l2_club 69s JUMP PROCESSOR TIME (1184 pictures; thread clock true)
+   picture: middle 14.1 95th 17.8 99th 22.6 most 29.3 | over 8 1184 over 11 1168 over 16 221 over 33 0 | 8 more than usual 17
+   and side work: middle 14.6 95th 19.8 99th 24.3 most 33.6 | over 8 1184 over 11 1179 over 16 333 over 33 1 | 8 more than usual 46
+   every piece of work: middle 0.2 95th 16.4 99th 19.1 most 29.3 | over 8 1188 over 11 1170 over 16 221 over 33 0 | 8 more than usual 17
+   garbage: 24 stops over 1 ms, most 10.2, 0.1 a picture
+   longest: 29.3 inside +0 | 27.2 gc 3.9 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +110 | 25.2 away - npc 5 +1521 | 24.8 inside +13057 | 24.7 away - npc 5 +1479 | 24.5 inside +12890 | 24.4 gc 10.2 here seen - npc 6 +284 | 23.8 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +4534 | 23 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +8887 | 22.9 inside +3399
+l2_club 72s back home: away
+l2_club 112s drive {"say":["here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6"],"secs":33,"marks":["92 away - npc 5","1070 away - npc 3","3013 drive off","9817 coming - npc 3","12305 here seen - npc 3","13778 at the door","14486 here seen - npc 4","15191 here seen - npc 5","15746 here seen - npc 6","18031 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6","18823 inside","19465 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 4","20162 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 5","21223 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6"]}
+l2_club 112s DRIVE pictures handed over: 1024x128 2048k x20, texSubImage2D 82k x12, compressedTexSubImage2D 457k x7, compressedTexSubImage2D 116k x7, texSubImage2D 64k x4, compressedTexSubImage2D 657k x1, compressedTexSubImage2D 166k x1, compressedTexSubImage2D 42k x1, compressedTexSubImage2D 1536k x1, texSubImage2D 1200k x1, texSubImage2D 3072k x1, texSubImage2D 332k x1
+l2_club 112s DRIVE (1022 pictures, processor slowed 1x)
+   picture: middle 14.6 95th 25.4 99th 32.3 most 51 | over 8 1017 over 11 847 over 16 390 over 33 8 | 8 more than usual 79
+   draws 245 most 483, triangles 903k most 1909k, shapes 595>684, pictures 373>413, programs 179>195, bits of food 37>44 (most 44, moving at once 0), bodies 152>163 contacts most 0, to the chip: pictures 65.0 MB most 3.01, shapes 0.0 MB most 0.00, asked the chip about programs most 13.7 ms
+l2_club 112s DRIVE PROCESSOR TIME (1021 pictures; thread clock true)
+   picture: middle 14.5 95th 18.2 99th 21.4 most 31.5 | over 8 1021 over 11 985 over 16 226 over 33 0 | 8 more than usual 6
+   and side work: middle 14.9 95th 19.4 99th 23.7 most 37.3 | over 8 1021 over 11 994 over 16 317 over 33 1 | 8 more than usual 17
+   every piece of work: middle 0.2 95th 16.7 99th 18.9 most 31.5 | over 8 1024 over 11 987 over 16 226 over 33 0 | 8 more than usual 6
+   garbage: 21 stops over 1 ms, most 22.9, 0.1 a picture
+   longest: 31.5 gc 22.9 at the door +166 | 28.5  | 24.2 away - npc 3 +714 | 23.7 away - npc 5 +317 | 23.6 drive off +1062 | 23  | 22 away - npc 5 +238 | 21.9 away - npc 5 +356 | 21.9 inside +376 | 21.6 away - npc 5 +391
