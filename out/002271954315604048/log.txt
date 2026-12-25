@@ -1,0 +1,11 @@
+Z2t 8s SAYS sharper: strips could not be checked
+Z2t 20s in xr true
+Z2t 25s time 1 mighty whole true fly:y eyes:y clap:y* bang:no punch:y* lift:no stomp:y* bend:no | walk | showing  | after off nothing (0 before) head 1.75 at 0.0,1.2 ground 0.15 floorY 0.15 own false air walk rise 0.00
+Z2t 29s time 1 tinsel whole true swing:y*0.9 zip:no0.5 parcel:y* bauble:y* yank:no dress:y* | walk | showing cord: tied up,cord: strung,glue: a splat | after off nothing (0 before) head 1.60 at 0.0,-1.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Z2t 32s time 1 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke,vanishing: flags | after off nothing (0 before) head 1.60 at 0.3,-3.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Z2t 36s time 1 sunny whole true fly:y throw:y* charge:y beam:y punch:y* lift:no stomp:y* | walk | showing  | after off nothing (0 before) head 1.60 at 0.3,-3.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Z2t 39s time 2 mighty whole true fly:y eyes:y clap:y* bang:no punch:y* lift:no stomp:y* bend:no | walk | showing  | after off nothing (0 before) head 1.60 at 0.3,-3.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Z2t 42s time 2 tinsel whole true swing:y*0.4 zip:no parcel:no bauble:y* yank:no dress:y* | walk | showing cord: strung,glue: a splat | after off nothing (0 before) head 1.60 at 0.3,-2.9 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Z2t 44s time 2 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing hero: specks,vanishing: smoke | after off nothing (0 before) head 1.60 at 0.5,-6.2 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Z2t 46s time 2 sunny whole true fly:y throw:y* charge:y beam:y punch:y* lift:no stomp:y* | walk | showing sun hero: sunglasses | after off nothing (0 before) head 1.60 at 0.5,-6.2 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Z2t 46s PROBLEMS 1 warning sharper: strips could not be checked
