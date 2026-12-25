@@ -1,0 +1,36 @@
+glight1 20s karen:sandybay:hangry: button at 2 s, title 1500 ms, last card at 9902; IN 2707 ms after the last card, 8 there
+glight1 20s    TITLE: 1503 ms, fair 1429 (ran 955, stood in line 74; graphics ran 1507, in line 130)
+glight1 20s    CARDS: 9879 ms, fair 9274 (ran 4750, stood in line 605; graphics ran 12615, in line 3083)
+glight1 20s    AFTER THE LAST: 2694 ms, fair 2462 (ran 1342, stood in line 232; graphics ran 2168, in line 716)
+glight1 20s    FIRST SECONDS: 3118 ms, fair 3055 (ran 1751, stood in line 63; graphics ran 2072, in line 169)
+glight1 20s    153 shaders; ease 104:1 700:1.5 801:1 904:1.5 1213:1 3520:1.5 3656:1 6706:1.5 6802:1 6904:1.5 7110:1 7619:1.5 7908:1.25 8009:1 8213:1.5 8406:1 8503:1.5 8802:1 8904:2.5 9009:1.5 9108:2 9332:2.5 9412:1
+glight1 20s    marks: menu-done -3366, models-in -3361, hall -3233, hall-made -3100, hall-hands -2048, level -1697, hall-up -1530, vr-click 6, vr-session 9, hall-all 59, atlas 2402, spawns 2517, photos 2566, light 3442, warmup 3442, family-ahead 3446, details 3459, warm-tex 7591, warm-refl 9119, warm-geo 9119, go 9538, warm-frame 10235, made 10251, waiting 10251, chosen 10251, family 10252, in-joan 10253, in-lisa 10256, in-tommy 10257, in-charli 10502, in-paul 10508, in-michael 10509, in-sophie 10511, in-jimmy 10523, photos-late 10524, all-in 10529, ready 10530, ready 10538, left-done 10618, walls 10976, sent 11377, nearly 12495, rehearsed 12496, vr-frame 12499
+glight1 20s    choosing: 487 pictures, gap middle 17 1in20 47 worst 153, over 50: 17 over 100: 1; own middle 1.3
+glight1 20s    lights: 100 pictures, gap middle 22 1in20 70 worst 86, over 50: 10 over 100: 0; own middle 1.1
+glight1 20s    house: 107 pictures, gap middle 26 1in20 48 worst 72, over 50: 5 over 100: 0; own middle 12.4
+glight1 20s    own in the house, each half second: 13.6 13.1 13.5 13.2 11.6 11.0
+glight1 45s karen:tewkes:hangry: button at 2 s, title 1500 ms, last card at 10052; IN 7560 ms after the last card, 8 there
+glight1 45s    TITLE: 1502 ms, fair 1059 (ran 726, stood in line 443; graphics ran 1107, in line 412)
+glight1 45s    CARDS: 10049 ms, fair 7745 (ran 4534, stood in line 2304; graphics ran 6260, in line 5045)
+glight1 45s    AFTER THE LAST: 7520 ms, fair 6198 (ran 3331, stood in line 1322; graphics ran 8539, in line 4990)
+glight1 45s    FIRST SECONDS: 3103 ms, fair 2933 (ran 1621, stood in line 170; graphics ran 1788, in line 567)
+glight1 45s    160 shaders; ease 126:1 13424:1.5 13553:1 14712:1.5 14808:1 14914:1.5 15014:2 15113:1
+glight1 45s    marks: menu-done -3292, models-in -3288, hall -3176, hall-made -2983, hall-hands -2047, level -1640, hall-up -1607, vr-click 7, vr-session 9, hall-all 114, atlas 3226, spawns 3386, photos 3465, light 4732, warmup 4732, family-ahead 4738, details 4756, warm-tex 6505, warm-refl 6512, warm-geo 6512, warm-frame 6694, level 7514, go 9761, atlas 10343, spawns 10460, photos 10488, light 10703, warmup 10703, family-ahead 10709, details 10711, warm-tex 13753, warm-refl 14915, warm-geo 14915, warm-frame 15740, made 15755, waiting 15755, chosen 15755, family 15756, in-joan 15756, in-lisa 15759, in-tommy 15760, in-charli 15761, in-paul 15766, in-michael 15776, in-sophie 15777, in-jimmy 15778, photos-late 15779, all-in 15781, ready 15781, ready 15787, left-done 15843, walls 15905, sent 16233, nearly 17478, rehearsed 17478, vr-frame 17482
+glight1 45s    choosing: 459 pictures, gap middle 19 1in20 51 worst 219, over 50: 24 over 100: 1; own middle 1.3
+glight1 45s    lights: 280 pictures, gap middle 21 1in20 69 worst 155, over 50: 28 over 100: 4; own middle 1.0
+glight1 45s    house: 97 pictures, gap middle 27 1in20 58 worst 74, over 50: 8 over 100: 0; own middle 13.3
+glight1 45s    own in the house, each half second: 16.5 13.7 12.3 15.2 13.2 13.0
+glight1 45s PROBLEMS 6 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:37089/js/pace.js?v=38d22b1d50:29:43)
+    at turn (http://localhost:37089/js/pace.js?v=38d22b1d50:30:89)
+    at async warmUp (http://localhost:37089/js/x
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:37089/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:37089/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:37089/js/pace.js?v=
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:37089/js/pace.js?v=38d22b1d50:29:43)
+    at go (http://localhost:37089/js/pace.js?v=38d22b1d50:34:25)
+    at step (http://localhost:37089/js/pace.js?v=3
