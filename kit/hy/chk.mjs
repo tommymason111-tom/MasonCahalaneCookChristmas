@@ -107,7 +107,7 @@ const _H = new THREE.Vector3(), _T = new THREE.Vector3(), _K = new THREE.Vector3
 const _X = new THREE.Vector3(1, 0, 0), _Y = new THREE.Vector3(0, 1, 0), _Z = new THREE.Vector3(0, 0, 1);
 const _F = new THREE.Quaternion(), _qi = new THREE.Quaternion();
 const _hp = { x: 0, y: 0, z: 0 }, _rk = { x: 0, y: 0, z: 0 }, _fk = { al: 0, up: 0 };
-const LEG = ['uLegL', 'lLegL', 'uLegR', 'lLegR'], SIDES = ['L', 'R'], FOREARMS = ['lArmL', 'lArmR'], SHINS = ['lLegL', 'lLegR'];
+const LEG = ['uLegL', 'lLegL', 'uLegR', 'lLegR'], SIDES = ['L', 'R'], FOREARMS = ['lArmL', 'lArmR'], UPPERS = ['uArmL', 'uArmR'], SHINS = ['lLegL', 'lLegR'];
 
 // q: turn bind direction `from` onto `to`, then twist about `to` so the bind's forward (+Z: the front of the knee) faces
 // `fwd` as nearly as it can
@@ -483,7 +483,7 @@ export class Gait {
     // (wobbly: the arms come out from the sides for balance, most in a lurch; lanky: long loose arms, elbows barely bent)
     const eB = mix3(w.elbow, 82, 92, run, spr) * D * (1 - 0.3 * lk), eV = mix3(w.bend, 10, 20, run, spr) * D * (1 + 0.4 * lk), ab = mix3(w.out, 12, 10, run, spr) * D + 28 * D * h + (10 * wob * mw + 30 * Math.abs(lu)) * D;
     const st = Math.sin(thor), ct = Math.cos(thor), lean = this.lean * 0.6, sl = Math.sin(lean), cl = Math.cos(lean);
-    for (let _i5 = 0, _n5 = SIDES; _i5 < _n5.length; _i5++) { const S = _n5[_i5];
+    for (let _i5 = 0, _n5 = SIDES; _i5 < _n5.length; _i5++) { const S = _n5[_i5], uA = UPPERS[_i5], lA = FOREARMS[_i5];
       const sx = S === 'L' ? 1 : -1, ts = mean - sx * A * ca * (sx > 0 ? w.armL : w.armR), fw = -sx * cf;
       const el = 10 * D + (eB + eV * fw - 10 * D) * mw;
       const sb = Math.sin(ab), cb = Math.cos(ab);
@@ -492,10 +492,10 @@ export class Gait {
       const ang = ts + el, cross = 0.18 * run * Math.max(0, fw) * mw;
       const ho = r.handOut ? r.handOut[S] * 0.8 * (1 - 0.7 * run) : 0;      // (the hands off the hips: shoulders.js handRoom)
       this.armDir(sx * (sb * 0.6 - cross + ho), -cb * Math.cos(ang), cb * Math.sin(ang), st, ct, sl, cl);
-      if (W > 0.999) { r.aim('uArm' + S, u0, u1, u2); r.aim('lArm' + S, _v.x, _v.y, _v.z); }
-      else { _q2.copy(P['uArm' + S]); r.aim('uArm' + S, u0, u1, u2); P['uArm' + S].copy(_q2.slerp(P['uArm' + S], W)); _q2.copy(P['lArm' + S]); r.aim('lArm' + S, _v.x, _v.y, _v.z); P['lArm' + S].copy(_q2.slerp(P['lArm' + S], W)); }
+      if (W > 0.999) { r.aim(uA, u0, u1, u2); r.aim(lA, _v.x, _v.y, _v.z); }
+      else { _q2.copy(P[uA]); r.aim(uA, u0, u1, u2); P[uA].copy(_q2.slerp(P[uA], W)); _q2.copy(P[lA]); r.aim(lA, _v.x, _v.y, _v.z); P[lA].copy(_q2.slerp(P[lA], W)); }
       // (the hand: trailing behind as it goes forward, flicking on past as it comes to the end)
-      const hp = HP && HP['lArm' + S]; if (hp && wr > 0.01) { const q = P['lArm' + S]; _q2.setFromAxisAngle(_X, sx * vh * wr * W); _qi.copy(q).invert().multiply(_q2).multiply(q); hp.q.premultiply(_qi); }
+      const hp = HP && HP[lA]; if (hp && wr > 0.01) { const q = P[lA]; _q2.setFromAxisAngle(_X, sx * vh * wr * W); _qi.copy(q).invert().multiply(_q2).multiply(q); hp.q.premultiply(_qi); }
     }
     if (this.nf > 0) this.nearFall(false);
     // hands: relaxed walking, a loose fist running
@@ -533,7 +533,7 @@ export class Gait {
   }
   // where each ankle is this frame (planted ones where they're planted, rolled; swinging ones carried with the hips)
   place() {
-    const r = this.r, [sx] = this._s || this.scales(), kH = this.kH;
+    const r = this.r, sx = (this._s || this.scales())[0], kH = this.kH;
     const yaw = r.yaw, sy_ = Math.sin(yaw), cy_ = Math.cos(yaw);
     // where each ankle is this frame (as drawn), and its pitch
     for (let i = 0; i < 2; i++) {
@@ -582,7 +582,7 @@ export class Gait {
   }
   // two-bone IK for both legs from the ankle spots; lowers the hips if a leg can't reach (no stretched legs, no sliding)
   solveLegs(dropOk) {
-    const r = this.r, P = r.pose, root = r.root, [sx] = this._s || this.scales();
+    const r = this.r, P = r.pose, root = r.root, sx = (this._s || this.scales())[0];
     const yaw = r.yaw, sn = Math.sin(yaw), cs = Math.cos(yaw), sz = r.shiftZ || 0, sw = r.swayX || 0;
     const bx = root.x + sn * sz + cs * sw, bz = root.z + cs * sz - sn * sw;
     let by = FLOOR.up + r.bob + r.rootFloor();
@@ -598,7 +598,7 @@ export class Gait {
         if (pass === 0) ft.stretch = false;
         // (a foot about to land counts more and more over the end of its swing, not all at once)
         const wk = ft.stance ? 1 : sstep(0.75, 1, ft.w);
-        if (wk > 0) { const L = leg.LM * (0.992 + 0.005 * this.idleW), dh2 = (_T.x - _H.x) ** 2 + (_T.z - _H.z) ** 2;
+        if (wk > 0) { const L = leg.LM * (0.992 + 0.005 * this.idleW), tx = _T.x - _H.x, tz = _T.z - _H.z, dh2 = tx * tx + tz * tz;
           let need = dh2 < L * L ? _H.y - (_T.y + Math.sqrt(L * L - dh2)) : 0.3 * this.kH;
           // (a planted foot that's somehow miles out of reach (another player catching up after a stall): lifted and put
           // back down under them rather than hauling the hips down after it)
@@ -621,7 +621,7 @@ export class Gait {
     }
     const dw = this.draw > 0 ? sstep(0, 1, this.draw) : 0;
     for (let i = 0; i < 2; i++) {
-      const ft = this.feet[i], leg = this.leg[i], S = i === 0 ? 'L' : 'R';
+      const ft = this.feet[i], leg = this.leg[i], qU = P[LEG[i * 2]], qL = P[LEG[i * 2 + 1]];      // (the thigh's turn, the shin's: by their names in a list, not by names stuck together afresh)
       _H.set(ft.hx, ft.hy, ft.hz); _T.set(ft.lx, ft.ly, ft.lz); if (dw) { _T.x += (ft.dx * cs - ft.dz * sn) * dw; _T.y += ft.dy * dw + 0.025 * Math.sin(Math.PI * dw); _T.z += (ft.dx * sn + ft.dz * cs) * dw; }
       const L1 = leg.L1, L2 = leg.L2;
       _n.subVectors(_T, _H); let d = _n.length(); if (d < 1e-6) { _n.set(0, -1, 0); d = 1e-6; } else _n.multiplyScalar(1 / d);
@@ -633,19 +633,19 @@ export class Gait {
       _v3.copy(_P).addScaledVector(_n, -_P.dot(_n)); if (_v3.lengthSq() < 1e-6) _v3.set(0, 0, 1); _v3.normalize();
       _K.copy(_H).addScaledVector(_n, a).addScaledVector(_v3, hh);
       _u.subVectors(_K, _H).normalize(); _s.copy(_H).addScaledVector(_n, d).sub(_K).normalize();
-      limbQuat(P['uLeg' + S], leg.vT, _u, _P);
-      limbQuat(P['lLeg' + S], leg.vS, _s, _P);
+      limbQuat(qU, leg.vT, _u, _P);
+      limbQuat(qL, leg.vS, _s, _P);
       // the foot: flat on the floor (or rolled to its pitch) whatever the shin's doing, within what an ankle can do
-      _v.copy(_Z).applyQuaternion(P['lLeg' + S]); const rigid = Math.atan2(-_v.y, Math.hypot(_v.x, _v.z)); ft.rigid = rigid;
+      _v.copy(_Z).applyQuaternion(qL); const rigid = Math.atan2(-_v.y, Math.hypot(_v.x, _v.z)); ft.rigid = rigid;
       if (!ft.stance) {        // in the air: the ankle points the toes after toe-off, comes back to neutral, then sets for landing
         const hl = 1 - 0.6 * clamp(this.c.heels || 0, 0, 1), w = ft.w, hs = ev3(ST_PITCH, 0, this.run, this.spr) * hl;
         const rel = ft.ank0 * hl * (1 - sstep(0, 0.55, w)), gw = sstep(0.6, 1, w);
         ft.pitch = (rigid + rel) * (1 - gw) + hs * gw;
       }
       ft.ankRel = ft.pitch - rigid;
-      const fp = r.footPose && r.footPose['lLeg' + S];
+      const fp = r.footPose && r.footPose[SHINS[i]];
       if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, (this.c.dress && !ft.stance ? 0 : ft.pitch) + this.tip0 * dw));      // (a long dress: the swinging foot kept flat and pointing forward)
-        fp.q.copy(P['lLeg' + S]).invert().multiply(_F);
+        fp.q.copy(qL).invert().multiply(_F);
         const amax = this.c.dress ? 1.6 : 0.85, ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > amax) fp.q.slerp(_qi.identity(), 1 - amax / ang); }
     }
   }
@@ -654,7 +654,7 @@ export class Gait {
   late() {
     const r = this.r;
     if (this.frame !== r.frameNo || !this.written) { this.relax(); return; }
-    const eye = Gait.eye; if (eye && !(this.draw > 0) && (r.root.x - eye.x) ** 2 + (r.root.z - eye.z) ** 2 > 256) return;
+    const eye = Gait.eye; if (eye && !(this.draw > 0)) { const ex = r.root.x - eye.x, ez = r.root.z - eye.z; if (ex * ex + ez * ez > 256) return; }
     const P = r.pose; for (let i = 0; i < 4; i++) { const a = P[LEG[i]], b = this.wq[i]; if (a.x !== b.x || a.y !== b.y || a.z !== b.z || a.w !== b.w) { this.relax(); return; } }
     // (nothing's moved since the legs were solved this frame (stood about, most of a crowd): they're right as they are)
     if (r.root.x === this.sx0 && r.root.z === this.sz0 && r.yaw === this.sy0 && r.bob === this.bob1 && (r.swayX || 0) === this.sw0 && (r.shiftZ || 0) === this.sh0 && r.pose.pelvis.equals(this.pq0)) return;
