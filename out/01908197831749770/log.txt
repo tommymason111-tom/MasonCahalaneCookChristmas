@@ -1,0 +1,12 @@
+FhallT2 24s visit 1: picked to in 5.9 s
+FhallT2 26s visit 1: click to first picture 10 ms
+FhallT2 26s v1 0 first 3s: 188 pictures, gap middle 16.7 1in20 32 worst 129; own middle 1.1 1in20 3.2 worst 11; between middle 15.8 1in20 31
+FhallT2 26s v1 1 start: 170 pictures, gap middle 16.7 1in20 31 worst 64; own middle 0.9 1in20 1.6 worst 4; between middle 15.8 1in20 30
+FhallT2 26s v1 2 who: 181 pictures, gap middle 16.4 1in20 37 worst 88; own middle 1.0 1in20 1.8 worst 25; between middle 15.6 1in20 36
+FhallT2 26s v1 3 house: 198 pictures, gap middle 16.7 1in20 31 worst 55; own middle 0.8 1in20 1.4 worst 2; between middle 15.9 1in20 30
+FhallT2 26s v1 4 what: 162 pictures, gap middle 17.0 1in20 33 worst 59; own middle 1.1 1in20 2.1 worst 31; between middle 15.9 1in20 33
+FhallT2 26s v1 5 lights: 199 pictures, gap middle 21.6 1in20 66 worst 137; own middle 1.1 1in20 2.0 worst 64; between middle 20.5 1in20 54
+FhallT2 26s v1 6 in: 79 pictures, gap middle 28.3 1in20 55 worst 75; own middle 14.1 1in20 25.6 worst 33; between middle 13.2 1in20 36
+FhallT2 26s longest: 137(2) sent>sent +20.0, 129(11) vr-session>level +0.0, 99(1) sent>sent +20.9, 92(64) rehearsed>vr-frame +21.5, 88(1) warm-tex>warm-geo +6.6, 88(1) warm-tex>warm-geo +17.5, 81(27) sent>sent +20.1, 70(2) sent>sent +20.6, 70(2) sent>sent +20.7, 67(1) sent>sent +20.7, 67(2) sent>sent +21.3, 66(1) ready>ready +19.1, 66(1) sent>sent +21.0, 66(25) in-lisa>in-lisa +7.6, 64(1) warmup>warmup +4.5, 64(1) photos>photos +3.8, 62(1) atlas>atlas +3.3, 59(2) level>level +15.4, 59(1) in-sophie>in-jimmy +9.6, 55(0) in-jimmy>in-jimmy +9.7, 55(1) atlas>atlas +11.9, 55(1) walls>sent +19.9
+FhallT2 27s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
