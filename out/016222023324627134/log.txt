@@ -1,0 +1,33 @@
+TT1 20s way0_0.7 {"can":true,"at":true,"d":0.7,"me":[0.7,0],"open":"n/a","tries":[[0.78,""],[0.74,""],[0.9,""],[1,""]]}
+TT1 20s way0_0.9 {"can":true,"at":true,"d":0.9,"me":[0.9,0],"open":"n/a","tries":[[0.97,""],[0.93,""],[1.07,""],[1.16,""]]}
+TT1 20s way0_1.2 {"can":true,"at":true,"d":1.02,"me":[1.02,0],"open":"n/a","tries":[[1.08,""],[1.05,""],[1.17,""],[1.26,""]]}
+TT1 20s way1_0.7 {"can":true,"at":true,"d":0.7,"me":[-0.7,0.11],"open":true,"tries":[[0.79,""],[0.72,""],[0.93,""],[1.01,""]]}
+TT1 20s way1_0.9 {"can":true,"at":true,"d":0.9,"me":[-0.9,0.11],"open":true,"tries":[[0.97,""],[0.92,""],[1.09,""],[1.16,""]]}
+TT1 20s way1_1.2 {"can":true,"at":true,"d":1.2,"me":[-1.2,0.11],"open":true,"tries":[[1.26,""],[1.21,""],[1.35,""],[1.41,""]]}
+TT1 20s way2_0.7 {"can":true,"at":true,"d":0.7,"me":[-0.7,0],"open":true,"tries":[[0.78,""],[0.74,""],[0.9,""],[1,""]]}
+TT1 20s way2_0.9 {"can":true,"at":true,"d":0.9,"me":[-0.9,0],"open":true,"tries":[[0.97,""],[0.93,""],[1.07,""],[1.16,""]]}
+TT1 20s way2_1.2 {"can":true,"at":true,"d":1.2,"me":[-1.2,0],"open":true,"tries":[[1.25,""],[1.23,""],[1.33,""],[1.41,""]]}
+TT1 20s way3_0.7 {"can":true,"at":true,"d":0.7,"me":[-0.7,0],"open":true,"tries":[[0.78,""],[0.74,""],[0.9,""],[1,""]]}
+TT1 20s way3_0.9 {"can":true,"at":true,"d":0.9,"me":[-0.9,0],"open":true,"tries":[[0.97,""],[0.93,""],[1.07,""],[1.16,""]]}
+TT1 20s way3_1.2 {"can":true,"at":true,"d":1.2,"me":[-1.2,0],"open":true,"tries":[[1.25,""],[1.23,""],[1.33,""],[1.41,""]]}
+TT1 20s way4_0.7 {"can":true,"at":true,"d":0.7,"me":[-0.7,-0.17],"open":true,"tries":[[0.8,""],[0.8,"a wardrobe//0.4/false"],[0.88,""],[1.02,""]]}
+TT1 20s way4_0.9 {"can":true,"at":true,"d":0.9,"me":[-0.9,-0.17],"open":true,"tries":[[0.98,""],[0.98,"a wardrobe//0.48/false"],[1.05,""],[1.17,""]]}
+TT1 20s way4_1.2 {"can":true,"at":true,"d":1.2,"me":[-1.2,-0.17],"open":true,"tries":[[1.26,""],[1.26,"a wardrobe//0.62/false a wardrobe//0.66/false"],[1.32,""],[1.42,""]]}
+TT1 20s way5_0.7 {"can":true,"at":true,"d":0.7,"me":[0.7,0],"open":true,"tries":[[0.78,""],[0.74,"the fridge//4.92/false a cupboard//6.49/false"],[0.9,""],[1,""]]}
+TT1 20s way5_0.9 {"can":true,"at":true,"d":0.9,"me":[0.9,0],"open":true,"tries":[[0.97,""],[0.93,"the fridge//5.03/false a cupboard//6.53/false a cupboard//6.45/false a cupboard//6.56/false"],[1.07,""],[1.16,""]]}
+TT1 20s way5_1.2 {"can":true,"at":true,"d":1.2,"me":[1.2,0],"open":true,"tries":[[1.25,"the sideboard//4.81/false"],[1.23,"the fridge//5.26/false a cupboard//8.36/false the tumble dryer//8.73/false"],[1.33,""],[1.41,""]]}
+TT1 20s way6_0.7 {"can":true,"at":true,"d":0.7,"me":[0.7,0],"open":true,"tries":[[0.78,""],[0.74,""],[0.9,""],[1,""]]}
+TT1 20s way6_0.9 {"can":true,"at":true,"d":0.9,"me":[0.9,0],"open":true,"tries":[[0.97,""],[0.93,""],[1.07,""],[1.16,""]]}
+TT1 20s way6_1.2 {"can":true,"at":true,"d":1.2,"me":[1.2,0],"open":true,"tries":[[1.25,""],[1.23,""],[1.33,""],[1.41,""]]}
+TT1 20s way7_0.7 {"can":true,"at":true,"d":0.7,"me":[0.7,0],"open":true,"tries":[[0.78,""],[0.74,"Grandad's office door//6.86/true a sideboard drawer//5.19/false a sideboard drawer//5.04/false"],[0.9,""],[1,""]]}
+TT1 20s way7_0.9 {"can":true,"at":true,"d":0.9,"me":[0.9,0],"open":true,"tries":[[0.97,""],[0.93,"Grandad's office door//8.15/true"],[1.07,""],[1.16,""]]}
+TT1 20s way7_1.2 {"can":true,"at":true,"d":1.2,"me":[1.2,0],"open":true,"tries":[[1.25,""],[1.23,""],[1.33,""],[1.41,""]]}
+TT1 20s way8_0.7 {"can":true,"at":true,"d":0.7,"me":[0.7,0],"open":true,"tries":[[0.78,""],[0.74,""],[0.9,""],[1,""]]}
+TT1 20s way8_0.9 {"can":true,"at":true,"d":0.9,"me":[0.9,0],"open":true,"tries":[[0.97,""],[0.93,""],[1.07,""],[1.16,""]]}
+TT1 20s way8_1.2 {"can":true,"at":true,"d":1.2,"me":[1.2,0],"open":true,"tries":[[1.25,""],[1.23,""],[1.33,""],[1.41,""]]}
+TT1 20s on true
+TT1 20s after ["Group gone","Group gone","Group gone","Group gone","Group gone","Sprite gone","Sprite gone","Sprite gone","Group gone","Group gone","Group gone"]
+TT1 20s soon ["Group gone","Group gone","Group gone","Group gone","Group gone","Sprite gone","Sprite gone","Sprite gone","Group gone","Group gone","Group gone"]
+TT1 20s later ["Group shown","Sprite gone","Sprite gone","Sprite gone","Sprite gone"]
+TT1 20s nogo ["Sprite gone","Sprite shown","Sprite gone","Sprite shown","Sprite gone","Sprite gone","Sprite gone","Sprite gone"]
+TT1 20s PROBLEMS 1 warning sharper: strips could not be checked
