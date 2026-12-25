@@ -1,0 +1,22 @@
+PLi 11s SAYS sharper: strips could not be checked
+PLi 11s SAYS sharper: strips could not be checked
+PLi 33s the front room blind: {"found":true,"was":0,"halfway":0,"now":0}
+PLi 42s and back: 0
+PLi 44s Nan's blind: {"found":true,"was":0,"halfway":0,"now":0}
+PLi 44s the bathroom blind: {"found":true,"was":0,"halfway":0,"now":0}
+PLi 45s the tiny mince pie: {"tapGotIt":true,"phase":"small","size":0.0331,"giant":{"indoors":true,"at":[-4.55,-3.25],"there":true,"farOff":1.08}}
+PLi 52s somebody by the shoe, the GRAB button: {"who":"paul","walkedTo":0.03,"button":"GRAB/-","got":false,"iWalked":1.03,"theyCame":0.36,"stillHeld":false}
+PLi 58s somebody by the shoe, a tap: {"who":"michael","walkedTo":0.03,"got":true,"iWalked":0.9,"theyCame":0.8,"stillHeld":true}
+PLi 59s let go: {"held":false,"state":"idle","people":[]}
+PLi 59s to the giant one: {"eye":0.06,"off":0.3}
+PLi 61s eaten, and back up: {"walkedTo":0.08,"tapGotIt":true,"going":"up","phase":null,"size":1,"eye":1.57,"indoors":true,"onFloor":true,"giantGone":true}
+PLi 63s to the day: [0,0]
+PLi 75s evening to night: {"night":1,"lamps":1,"rooms":["ready",true,1]}
+PLi 81s small hours to dawn: {"time/night/lamps/rooms":"0.73/1/1/1 0.75/0.9/0.97/1 0.77/0.8/0.93/1 0.78/0.7/0.9/1 0.8/0.52/0.68/1 0.81/0.34/0.45/0.85","up":1.5,"rooms":[true,0.31]}
+PLi 87s dawn to morning: {"time/night/lamps/rooms":"0.83/0.19/0.26/0.31 0.84/0.12/0.17/0.31 0.86/0.06/0.08/0.14","up":10.43,"rooms":[true,0.08]}
+PLi 93s morning to nearly day: {"time/night/lamps/rooms":"0.87/0/0/0.02 0.89/0/0/0.02 0.9/0/0/0 0.92/0/0/0 0.93/0/0/0 0.95/0/0/0 0.96/0/0/0 0.98/0/0/0","up":23.5,"rooms":[false,0]}
+PLi 95s over the end of the day by its own clock: {"from":0.99,"now":0.007,"night":0,"lamps":0,"gold":0,"rooms":["ready",false,0,null]}
+PLi 99s the same as the day before, lounge: {"off":1.13,"far":0,"light":[172,172]}
+PLi 99s the same as the day before, street: {"off":1.21,"far":0.01,"light":[128,127]}
+PLi 99s everybody: [[],[],8]
+PLi 99s PROBLEMS 2 warning sharper: strips could not be checked
