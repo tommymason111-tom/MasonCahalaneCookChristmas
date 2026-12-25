@@ -3,13 +3,14 @@
 // Never the family or Teddy: nothing here knows they're there, so everything goes past them.
 //   cast(o, d, max)       the first solid thing along a line: { d, point, normal, what, on }   what: 'ground', 'wall', 'home', 'car', 'post', 'nans' (Nan's own: it stops there and nothing's marked), or '' (nothing: out to max)
 //                         on: the very thing that's drawn there, that a hole can be put in (null: something's there, but only roughly: no hole)
+//   (inn, folk: the clubhouse and the neighbours, guns_club.js and guns_folk.js)
 //   aim(o, d, max, wide)  the police as well, and helped: one of them anywhere within so wide of where it's pointed counts. The same answer, with who
 import * as THREE from 'three';
 import * as things from '../../things.js';
 import { sweep } from '../../sweep.js';
 import { True } from './guns_true.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _n = V(), _t = V(), _ray = new THREE.Ray(), CELL = 64, UP = V(0, 1, 0);
-const answer = () => ({ d: 0, point: V(), normal: V(0, 1, 0), what: '', who: null, dir: V(), helped: false, on: null, glass: false, wheel: false, tyre: -1, tri: -1 });
+const answer = () => ({ d: 0, point: V(), normal: V(0, 1, 0), what: '', who: null, dir: V(), helped: false, on: null, glass: false, wheel: false, tyre: -1, tri: -1, bit: null });
 export class Hits {
   constructor(d) { this.d = d; this.room = d.g.room; this.park = this.room.park; this.true = new True(d); this.own = { colliders: null, blockers: [], n: -1 }; this.H = answer(); this.A = answer(); this.sw = {}; const B = this.room.bounds || { x0: -20, x1: 28, z0: -22, z1: 16 }; this.N = { x0: B.x0 - 1, x1: B.x1 + 1, z0: B.z0 - 1, z1: B.z1 + 1 }; }
   // a square of the park's solid things, as turned boxes (worked out once, the first time a shot goes near it)
@@ -23,7 +24,9 @@ export class Hits {
     return s.shotAt = L; }
   // where the ground is along it (steps of a few metres, then closed in on)
   floor(o, d, max) { const P = this.park, at = (t) => o.y + d.y * t - P.ground(o.x + d.x * t, o.z + d.z * t); if (d.y > 0.12) return max; let t0 = 0, a = at(0); if (a <= 0) return max; for (let t = 0; t < max;) { const step = Math.min(max - t, Math.max(1.5, Math.min(5, d.y < -0.02 ? a / -d.y * 0.98 + 0.05 : 5))); t += step; const b = at(t); if (b <= 0) { let lo = t0, hi = t; for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (at(m) > 0) lo = m; else hi = m; } return lo; } t0 = t; a = b; } return max; }
-  cast(o, d, max = 160, out = this.H) {
+  // (in the clubhouse it's what's in there: its own walls, tables and chairs, and out of the doors if they're open. guns_club.js)
+  cast(o, d, max = 160, out = this.H) { const I = this.inn; out.bit = null; if (!I || !I.club) return this.past(o, d, max, out); const t = I.in(o) ? I.cast(o, d, max, out) : -1; if (t === 0) return out; if (t > 0) { this.past(_go.copy(o).addScaledVector(d, t), d, Math.max(0.1, max - t), out); out.d += t; return out; } this.past(o, d, max, out); const u = I.door(o, d, out.d); if (u > 0) { I.cast(_go.copy(o).addScaledVector(d, u), d, Math.max(0.1, max - u), out); out.d += u; } return out; }
+  past(o, d, max, out) {
     const P = this.park, T = this.true, D = this.d.o.driving, S = T.cast(o, d, max, D && D.now); let best = max, what = '', on = null, glass = false, wheel = false; _n.set(0, 1, 0); if (S) { best = S.d; what = S.what; on = S.on; glass = S.glass; wheel = S.wheel; _n.copy(S.normal); }
     // (the ground roughly: only where the real one isn't sorted yet, or if there's nothing else at all)
     if (P) { const f = this.floor(o, d, max); if (f < best) { const s = P.sq.get((Math.floor((o.x + d.x * f) / CELL + 0.5) + 500) * 1000 + Math.floor((o.z + d.z * f) / CELL + 0.5) + 500); if (!s || !T.has(s) || !S) { best = f; what = 'ground'; on = null; _n.set(0, 1, 0); } } }
@@ -44,15 +47,15 @@ export class Hits {
     if (t0 <= 0.001) return Infinity; if (ax === 0) _t.set(sg * b.c, 0, -sg * b.s); else if (ax === 1) _t.set(0, sg, 0); else _t.set(sg * b.s, 0, sg * b.c); return t0; }
 
   // the police along it, as far as the first wall. wide: how far off (in radians) still counts as pointed at them
-  aim(o, d, max = 160, wide = 0) { const A = this.them(o, d, max, wide); if (this.police) this.police.tyre(A, o, d, max, wide); return A; }      // (or one of their tyres: guns_police.js. A.tyre says which)
+  aim(o, d, max = 160, wide = 0) { const A = this.them(o, d, max, wide); if (this.police) this.police.tyre(A, o, d, max, wide); if (this.folk) this.folk.aim(A, o, d, wide); return A; }      // (or one of their tyres: guns_police.js. A.tyre says which)
   them(o, d, max, wide) {
     const A = this.cast(o, d, max, this.A), C = this.d.cops; if (!C || !C.rayHit) return A; _ray.origin.copy(o); _ray.direction.copy(d); let h = C.rayHit(_ray, A.d); if (h) { this.took(A, h, o, d, false); if (!wide || !C.cars || !C.cars.includes(h.who)) return A; } else if (!wide) return A; const hit = !!h; let bd = 0;      // (near enough to one of them: it goes to them, if there's nothing in the way. One of them stood by their car comes before the car)
     let best = null, bk = wide; for (const list of [C.cops, C.cars]) if (list && !(hit && list === C.cars)) for (const c of list) { if (!c.on || c.mode === 'car' || c.mode === 'dead' || c.gone > 0) continue; const car = list === C.cars; if (car) _t.set(c.x, (c.y || c.pos.y) + 0.75, c.z); else if (c.chest) c.chest(_t); else continue; _t.sub(o); const l = _t.length(); if (l > 95 || l < 0.4) continue; _t.divideScalar(l); const cs = _t.dot(d); if (cs < 0.9) continue; const off = Math.max(0, Math.acos(Math.min(1, cs)) - (car ? 1.0 : 0.16) / l) + (car ? 0.012 : 0) + (c.up === false ? 0.02 : 0); if (off < bk) { bk = off; best = c; V2.copy(_t); bd = l; } }
     if (!best || (hit && best.up === false)) return A; const W = this.cast(o, V2, bd); if (W.d < bd - 0.9) return A; _ray.origin.copy(o); _ray.direction.copy(V2); h = C.rayHit(_ray, bd + 1.5); return h && !(hit && h.who !== best) ? this.took(A, h, o, V2, true) : A; }
-  took(A, h, o, d, helped) { A.d = h.d; A.point.copy(h.point); if (h.normal) A.normal.copy(h.normal); else A.normal.copy(d).negate(); A.who = h.who; A.what = 'who'; A.on = null; A.glass = A.wheel = false; A.tyre = A.tri = -1; A.dir.copy(d); A.helped = helped;
+  took(A, h, o, d, helped) { A.d = h.d; A.point.copy(h.point); if (h.normal) A.normal.copy(h.normal); else A.normal.copy(d).negate(); A.who = h.who; A.what = 'who'; A.on = A.bit = null; A.glass = A.wheel = false; A.tyre = A.tri = -1; A.dir.copy(d); A.helped = helped;
     if (h.who.isCar) { const T = this.true, W = T.W; W.d = h.d + 2.4; W.on = null; if (T.car(h.who, o, d, W)) { A.d = W.d; A.point.copy(o).addScaledVector(d, W.d); A.normal.copy(W.normal); A.on = W.on; A.glass = W.glass; A.wheel = W.wheel; A.tri = W.tri; } W.on = null; } return A; }      // (one of their cars: the very bit of it. Its box is a bit bigger than it is, and that still counts)
   // in Nan's plot: things there are hers
   nans(p) { return p.x > HERS.x0 && p.x < HERS.x1 && p.z > HERS.z0 && p.z < HERS.z1; }
 }
 const HERS = { x0: -14.7, x1: 13.8, z0: -14.0, z1: 7.4 };      // (Nan's: her drive to the side path, and the back hedge to the kerb. levels/sandybay.js)
-const KIND = /^op-(bench|bin|bollard|planter)|^statue-planter/, V2 = V(), CAR = { x: 0, z: 0, c: 1, s: 0, w: 0.9, d: 2.1, y0: 0.15, y1: 1.45, r: 2.3 };
+const KIND = /^op-(bench|bin|bollard|planter)|^statue-planter/, V2 = V(), _go = V(), CAR = { x: 0, z: 0, c: 1, s: 0, w: 0.9, d: 2.1, y0: 0.15, y1: 1.45, r: 2.3 };

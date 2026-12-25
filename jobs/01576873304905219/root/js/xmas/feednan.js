@@ -778,6 +778,7 @@ export class Hangry {
       this.nanWas = { slap: j.slap, hitBy: j.hitBy }; j.slap = () => null; j.hitBy = () => null;
       this.castWas = g.player.cast; this.castNow(); }
     this.gateWas = Character.sayGate; Character.sayGate = (c) => this.sayGate(c) && (!this.gateWas || this.gateWas(c));
+    if (g.items.halos) g.items.halos.visible = false;      // (food glows a little in the other games: in this one only what she wants does)
     this.pickWant(true); if (g.test) return;      // (the test room: there's nothing you've got to do)
     g.hud.toast(g.vr ? "Nan's hangry! Follow the lights to what she wants, then hold it to her mouth." : "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
   }
@@ -789,7 +790,7 @@ export class Hangry {
     const j = this.joan; if (j && this.nanWas) { j.slap = this.nanWas.slap; j.hitBy = this.nanWas.hitBy; this.nanWas = null; }
     if (this.castWas) { g.player.cast = this.castWas; this.castWas = null; }
     if (this.gateWas !== undefined) { Character.sayGate = this.gateWas || null; this.gateWas = undefined; }
-    this.ui && this.ui.dispose(); this.mk && this.mk.dispose(); this.glow.rest(); g.offered = g.offeredBy = null;
+    this.ui && this.ui.dispose(); this.mk && this.mk.dispose(); this.glow.rest(); if (g.items.halos) g.items.halos.visible = true; g.offered = g.offeredBy = null;
     if (j) { j.habitT = rnd(4, 9); j.waveCool = 0; }
   }
   // what she's after next, and it's put out FRESH for her, somewhere completely different from the last two: another

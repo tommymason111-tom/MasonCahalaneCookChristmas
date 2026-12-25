@@ -62,13 +62,12 @@ export class Tubs {
   // ---- where they live: Nan's tin on her little table, and (Sandy Bay) the two on the coffee table, which were ornaments till now
   setOut() {
     const g = this.g, R = g.room, L = g.loose, s = R.stash, t = s && s.tin; if (t && things.has('heroes')) { const h = 2 * HALF * BIG * t.k; this.homes.push({ type: 'nantub', x: s.x + (t.dx || 0), z: s.z, top: t.top, ry: t.ry, k: t.k }); this.home(this.homes[0]);
-      for (const it of g.items.items) if (it.type === 'qstreet' && it.resting && Math.hypot(it.pos.x - s.x, it.pos.z - s.z) < 0.13) { it.pos.y = t.top + h + it.radius; it.prev.copy(it.pos); it.upY = null; it.up = true; } }
+      for (const it of g.items.items) if (it.type === 'qstreet' && it.resting && Math.hypot(it.pos.x - s.x, it.pos.z - s.z) < 0.13) { it.pos.y = t.top + h + it.radius * 0.55; it.prev.copy(it.pos); it.upY = null; it.up = true; } }
     if (L) for (const [re, type] of [[/Heroes tub/, 'selectbox'], [/tub of Celebrations/, 'celebtub']]) { const e = L.list.find(q => re.test(q.name || '')); if (!e || (type === 'celebtub' && FOODS.celebtub.hidden)) continue;
       const c = L.centreOf(e, V()), ry = _e.setFromQuaternion(e.mesh.getWorldQuaternion(_q), 'YXZ').y; L.unbatch(e); e.mesh.removeFromParent(); L.list.splice(L.list.indexOf(e), 1); const i = R.loose.indexOf(e); if (i >= 0) { R.loose.splice(i, 1); L.n = R.loose.length; }
       const o = { type, x: c.x, z: c.z, top: c.y - e.halfY, ry, k: 1 }; this.homes.push(o); this.home(o); }
   }
-  // (stood like any other food: stand() has its middle a ball's radius up, and foods.js lowers what's drawn till its own bottom's on the table. Put at its real height as well, it went down twice)
-  home(o) { const it = this.spawn(o.type, _v.set(o.x, o.top, o.z)); if (o.k !== 1) it.setSize(o.k); stand(it, { x: o.x, z: o.z, top: o.top }); it.obj.rotation.set(0, o.ry, 0); it.spawnScale = 1; it.obj.scale.setScalar(1); it.shelf = true; o.it = it; return it; }
+  home(o) { const it = this.spawn(o.type, _v.set(o.x, o.top, o.z)); if (o.k !== 1) it.setSize(o.k); stand(it, { x: o.x, z: o.z, top: o.top }); it.pos.y = o.top + (o.type === 'celebtub' ? 0.0475 : HALF * BIG * o.k) + 0.0005; it.prev.copy(it.pos); it.obj.rotation.set(0, o.ry, 0); it.spawnScale = 1; it.obj.scale.setScalar(1); it.shelf = true; o.it = it; return it; }
   spawn(type, at, vel = null, v = null) { const I = this.g.items, was = I.__nhNoGuard; I.__nhNoGuard = true; try { return I.spawn(type, at, vel, v); } finally { I.__nhNoGuard = was; } }
 
   // ---- opening and shutting
