@@ -12,8 +12,8 @@
 //   R.add(M) one more of them about: a Mind (raid_mind.js), or anything with { f, F its set, K { tall, r, hp, heavy more than one punch, reach, hurt }, kind, st, t, hp, fly, busy, out, off, d, dx, dz, way, set(), hold(), free(), reel(), lost(), blind(), update(dt) if it wants one }.
 //            It's in R.L and f.mind till set.onDone(f, how); then it's counted.   extras: M.says(key, o) instead of the robots' lines ('raid.done', 'raid.arm'...), M.sound(id, at, k) instead of their noises ('clank' 'wreck' 'cut' 'creak' 'swipe' 'die'...), M.over(how), M.jeers [words]
 //   R.army   army.js's Army(R):  load()   turn() -> true: it's theirs, not the robots' (never the very first)   more: how many still to come   update(dt) after the minds, before the sets   away() the suit's off, off they go   clear() gone at once   won() -> true: said its own piece   dispose()
+//   R.round  round.js: the clock and the score. Told beat(M, how, at) from done(); it sets R.wait and R.wave itself, just before update (nothing comes till it's "go", then 5 to 8 s between them), and calls away() when time's up
 //   R.hurt(amount 0 to 1, from) something's hit him      R.strike(M) it's swung: was he there?      R.P.blow(at, null, r, k) a bang: whoever of them is near it (nobody else, ever)      R.gore kept, on to begin with; R.goreToggle()
-//   R.land(out, n) somewhere for the next of them to turn up, with room and sky over it; n, how many goes it's had: in front of him, then all the way round, then the lawn, then the road. Never give one up: ask again in a second (R.open(x, z) is there room just there?)
 // Nobody the first minute. Then one, a rest, then two, three, and up to five with a big one among them; never more than two at him at once. Beaten? The suit runs down for a few seconds, they stand and jeer, and he's full again: nothing's lost.
 // IN THE HEADSET nothing's ever done to what you see: being hit is a buzz, a noise, sparks on your hands and your power. None of them comes nearer than arm's length, and one behind you growls, with an arrow to say where.
 import * as THREE from 'three';
@@ -30,7 +30,7 @@ const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return 
 
 export class Raid {
   constructor(H) { this.H = H; this.on = get('xm_raid') !== '0'; this.gore = get('xm_gore') !== '0'; this.met = get('xm_raid_met') === '1'; this.L = []; this.sets = []; this.F = this.P = this.shots = this.army = null; this.din = () => {}; this.t = 0; this.fresh(); }
-  fresh() { this.wave = 0; this.count = 0; this.hp = 1; this.spent = false; this.sT = 0; this.wait = FIRST; this.due = []; this.came = 0; this.fighting = this.theirs = this.mixed = false; this.quiet = 9; this.gap = 0; this.front = 0; this.easy = 0; this.outT = 0; this.up = this.inside = false; this.under = 0; this.hurtT = 0; this.v = (this.v || 0) + 1; }
+  fresh() { this.wave = 0; this.count = 0; this.hp = 1; this.spent = false; this.sT = 0; this.wait = FIRST; this.due = []; this.fighting = this.theirs = this.mixed = false; this.quiet = 9; this.gap = 0; this.front = 0; this.easy = 0; this.outT = 0; this.up = this.inside = false; this.under = 0; this.hurtT = 0; this.v = (this.v || 0) + 1; }
   get now() { return this.L.length ? this.P : null; }
   get left() { return this.due.length + this.L.length - this.going + ((this.army && this.army.more) || 0); }
   get others() { return ARMY; }
@@ -41,7 +41,7 @@ export class Raid {
   toggle() { this.on = !this.on; put('xm_raid', this.on ? '1' : '0'); if (!this.on) { this.away(); this.fighting = false; } else { this.wait = 6; if (this.H.on) this.load(); } this.v++; return this.on; }
   goreToggle() { this.gore = !this.gore; put('xm_gore', this.gore ? '1' : '0'); this.v++; return this.gore; }
   join(S) { if (this.sets.includes(S)) return S; this.sets.push(S); S.onDone = (q, how) => this.done(q, how); S.onHit = (q, what, v) => { if (this.P) this.P.hit2(q, what, v); }; return S; }
-  add(M) { M.f.mind = M; this.L.push(M); this.came++; this.places(); this.v++; return M; }
+  add(M) { M.f.mind = M; this.L.push(M); this.places(); this.v++; return M; }
   // (what it sounds like, and what's said about it: the robots' own, unless it's got its own)
   noise(M, id, p, k) { if (M && M.sound) M.sound(id, p, k); else this.din(id, p, k); }
   say(M, k, o) { if (M && M.says) M.says(k, o); else if (!M || M.F === this.F) this.H.say(k, o); }
@@ -77,22 +77,16 @@ export class Raid {
   spot(d0, d1, o, wide = 0.9) {
     const H = this.H, e = H.eye, a0 = Math.atan2(H.look.x, H.look.z), f = H.body.floor(e.x, e.z); for (let i = 0; i < 40; i++) { const k = i / 40, a = a0 + (Math.random() - 0.5) * 2 * (wide + k * k * 2.4), d = rnd(d0, d1 + k * 5), x = e.x + Math.sin(a) * d, z = e.z + Math.cos(a) * d; if (!this.open(x, z)) continue; const y = H.body.floor(x, z); if (i < 22 && (Math.abs(y - f) > 1.5 || H.body.ray(_a.copy(e), _b.set(x - e.x, y + 1.3 - e.y, z - e.z).normalize(), d - 0.8, HIT))) continue; o.set(x, y, z); return true; }
     return false; }
-  // (anywhere: the nearest there is, of a good many looked at. R.outer's further than the house's own ground, where there is one)
-  road(o) { const H = this.H, R = H.g.room, O = R.outer || R.bounds, e = H.eye; if (!O) return false; let bd = 1e9; const x0 = Math.max(O.x0 + 2, e.x - 28), x1 = Math.min(O.x1 - 2, e.x + 28), z0 = Math.max(O.z0 + 2, e.z - 28), z1 = Math.min(O.z1 - 2, e.z + 28); if (x1 <= x0 || z1 <= z0) return false; for (let i = 0; i < 60; i++) { const x = rnd(x0, x1), z = rnd(z0, z1), d = Math.hypot(x - e.x, z - e.z); if (d < 3.6 || d >= bd || !this.open(x, z)) continue; bd = d; o.set(x, H.body.floor(x, z), z); } return bd < 1e9; }
   // (the very first: out on the lawn)
-  lawn(o) { const L = this.H.g.room.lawn, e = this.H.eye; if (!L || e.x < L.x0 - 9 || e.x > L.x1 + 9 || e.z < L.z0 - 9 || e.z > L.z1 + 9) return false; let bs = 1e9; for (let i = 0; i < 40; i++) { const x = rnd(L.x0 + 0.8, L.x1 - 0.8), z = rnd(L.z0 + 0.8, L.z1 - 0.8), d = Math.hypot(x - e.x, z - e.z), c = ((x - e.x) * this.H.look.x + (z - e.z) * this.H.look.z) / (d || 1), s = Math.abs(d - 6) - c * 4; if (d < 3.2 || s >= bs || !this.open(x, z)) continue; bs = s; o.set(x, this.H.body.floor(x, z), z); } return bs < 1e9; }
+  lawn(o) { const L = this.H.g.room.lawn, e = this.H.eye; if (!L || e.x < L.x0 - 9 || e.x > L.x1 + 9 || e.z < L.z0 - 9 || e.z > L.z1 + 9) return false; let bs = 1e9; for (let i = 0; i < 40; i++) { const x = rnd(L.x0 + 0.8, L.x1 - 0.8), z = rnd(L.z0 + 0.8, L.z1 - 0.8), d = Math.hypot(x - e.x, z - e.z), c = ((x - e.x) * this.H.look.x + (z - e.z) * this.H.look.z) / (d || 1), s = Math.abs(d - 6) - c * 4; if (d < 3.5 || s >= bs || !this.open(x, z)) continue; bs = s; o.set(x, this.H.body.floor(x, z), z); } return bs < 1e9; }
 
   // ---------------------------------------------------------------- here they come
   begin() {
-    this.came = 0;
     if (this.army && this.met && this.army.turn()) { this.fighting = this.theirs = this.mixed = true; this.v++; return; } this.theirs = false;
     const first = !this.met; this.wave++; this.fighting = true; this.v++; const lot = first ? ['walker'] : LOTS[Math.min(this.wave, LOTS.length) - 1].slice(this.easy > 1 && this.wave > 2 ? 1 : 0); this.due.length = 0; let t = 0.1; for (const k of lot) { this.due.push({ k, t, easy: first || this.wave === 1 }); t += rnd(1.3, 2.4); }
     if (this.H.o.hud && this.H.o.hud.toast) this.H.o.hud.toast(lot.includes('big') ? `Clatterjacks! ${lot.length} of them, and one's a Thumpjack` : lot.length > 1 ? `Clatterjacks! ${lot.length} of them` : 'A Clatterjack! It\'s after you', 2.6); this.H.say('raid.come'); }
-  // (somewhere for the next of them, whoever they are: n, how many goes it's had already)
-  land(o, n = 0, d0 = 6.5, d1 = 11) { return n < 2 ? this.spot(this.up ? 9 : d0, d1, o) : this.spot(this.up ? 6 : 4, 16, o, 3.15) || (n > 2 && this.lawn(o)) || (n > 3 && this.road(o)); }
   arrive(q) {
-    // (nowhere to land in front of him? Then all the way round him, nearer and further; then the lawn; then anywhere at all with sky over it, the road as well. It keeps on till it's down: none of them's ever lost, and the arrow says where)
-    const H = this.H, fly = q.k === 'flyer', o = _p, n = q.n || 0, ok = (q.easy && !this.met && this.lawn(o)) || this.land(o, n); if (!ok) { q.t = 0.8; q.n = n + 1; return; }
+    const H = this.H, fly = q.k === 'flyer', o = _p, ok = (q.easy && !this.met && this.lawn(o)) || this.spot(this.up ? 9 : 6.5, 11, o); if (!ok) { q.t = 1.5; if ((q.n = (q.n || 0) + 1) > 6) this.due.splice(this.due.indexOf(q), 1); return; }
     const f = this.F.spawn(q.k, o.x, o.z, Math.atan2(H.eye.x - o.x, H.eye.z - o.z)); if (!f) { q.t = 3; return; } this.due.splice(this.due.indexOf(q), 1); const M = this.add(new this.Mind(this, f, q.k, q.easy));
     // (down out of the sky; or, now and then, over the fence from further off)
     if (!fly && !q.easy && Math.random() < 0.4 && !this.up) { for (let i = 0; i < 12; i++) { const a = Math.atan2(o.x - H.eye.x, o.z - H.eye.z) + rnd(-0.5, 0.5), d = rnd(16, 24), x = H.eye.x + Math.sin(a) * d, z = H.eye.z + Math.cos(a) * d; if (!this.open(x, z)) continue; f.pos.set(x, H.body.floor(x, z), z); if (M.leap(o)) { this.din('spot', f.pos, 1); return; } } }
@@ -125,7 +119,7 @@ export class Raid {
   // ---------------------------------------------------------------- one less
   get going() { let n = 0; for (const M of this.L) if (M.st === 'leave' || !M.f.alive) n++; return n; }
   done(f, how) {
-    const i = this.L.findIndex(M => M.f === f); if (i < 0) return; const M = this.L[i]; if (M.gone) return; M.gone = true; M.free(); if (this.P) this.P.unhat(M); if (M.over) M.over(how); if (how === 'left' || M.st === 'leave') return; const H = this.H, mine = M.F === this.F, first = mine && !this.met; this.count++; this.v++; if (first) { this.met = true; put('xm_raid_met', '1'); } this.mid(M, _a); if (how !== 'smash') this.noise(M, 'wreck', _a, 0.8); this.noise(M, 'die', _a, 0.9); for (const h of H.hands) H.buzz(h, 0.9, 140); if (this.P) this.P.fleck(M, _a, UP, 18); this.hp = Math.min(1, this.hp + 0.12);
+    const i = this.L.findIndex(M => M.f === f); if (i < 0) return; const M = this.L[i]; if (M.gone) return; M.gone = true; M.free(); if (this.P) this.P.unhat(M); if (M.over) M.over(how); if (how === 'left' || M.st === 'leave') return; const H = this.H, mine = M.F === this.F, first = mine && !this.met; this.count++; this.v++; if (first) { this.met = true; put('xm_raid_met', '1'); } this.mid(M, _a); if (this.round) this.round.beat(M, how, _a); if (how !== 'smash') this.noise(M, 'wreck', _a, 0.8); this.noise(M, 'die', _a, 0.9); for (const h of H.hands) H.buzz(h, 0.9, 140); if (this.P) this.P.fleck(M, _a, UP, 18); this.hp = Math.min(1, this.hp + 0.12);
     if (H.on) { this.say(M, M.kind === 'big' ? 'raid.big' : how === 'cut' ? 'raid.cut' : 'raid.done', { pos: _a.clone(), must: first }); if (Math.random() < 0.35) H.noise('cheer', this.near(), 0.35); } }
   near() { const c = this.H.g.cast.find(q => q.rag && q.rag.root && q !== this.H.g.player.me && Math.hypot(q.rag.root.x - this.H.eye.x, q.rag.root.z - this.H.eye.z) < 16); return c ? _a.set(c.rag.root.x, 1.4, c.rag.root.z) : null; }
   // (an arm, a leg or its head's come off: heard, felt, and said)
@@ -143,6 +137,6 @@ export class Raid {
     if (this.army) this.army.update(dt); for (const S of this.sets) S.update(dt); }
   // left miles behind? It jumps in again near you, once you've slowed down
   far(M, dt) { if (!this.H.on || M.out || this.inside) return; const d = M.d; if (d < 38) { M.farT = 0; return; } if ((M.farT += dt) < 3 || this.H.body.vel.length() > 14 || this.under > 30 || !this.spot(8, 12, _p)) return; M.farT = 0; const p = M.f.pos; p.set(_p.x, _p.y + 30, _p.z); M.vy = M.fly ? -9 : -15; M.set('drop'); this.din('drop', _a.copy(_p).setY(_p.y + 8), 0.8); }
-  won() { this.fighting = false; if (!this.came) { this.wait = 6; if (this.army) this.army.on = false; this.v++; return; } this.wait = rnd(38, 55); if (this.easy > 0) this.easy -= 0.5; this.v++; this.din('win', null, 0.8); if (!(this.theirs && this.army && this.army.won && this.army.won())) this.H.say('raid.win', { must: true }); if (this.wave > 1) this.H.noise('cheer', this.near(), 0.6); }
+  won() { this.fighting = false; this.wait = rnd(38, 55); if (this.easy > 0) this.easy -= 0.5; this.v++; this.din('win', null, 0.8); if (!(this.theirs && this.army && this.army.won && this.army.won())) this.H.say('raid.win', { must: true }); if (this.wave > 1) this.H.noise('cheer', this.near(), 0.6); }
 }
 const _p = V(), JEERS = ['HA. HA. HA.', 'IS THAT IT?', 'NICE TIGHTS.', 'BATTERIES LOW?', 'SIT DOWN, BIG LAD.', 'WE ARE NOT IMPRESSED.'];

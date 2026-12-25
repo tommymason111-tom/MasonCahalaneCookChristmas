@@ -115,8 +115,8 @@ export class Foes {
     if (this.set.flesh) { if (f.grab) f.done = true; else this.finish(f, 'cut'); return; }
     f.sore = this.t; if (vel && vel.lengthSq() > 0.01) _a.copy(vel); else _a.copy(f.fwd).negate(); this.flinch(f, _a, 1.6, point); if (!h.head && was.head) { f.blind = 3; f.own = true; f.spinV = R(-2, 2); } if (!h.head && !h.armL && !h.armR) { this.finish(f, 'cut'); return; }
     if (K.flies) { if (!h.legL && !h.legR) this.finish(f, 'cut'); else if (!(h.legL && h.legR) && was.legL && was.legR) { f.own = true; f.down = 0; } } else if (!h.legL && !h.legR) { if (!f.crawls) { f.crawls = true; f.slow = 0.18; } } else if (!(h.legL && h.legR)) { f.slow = f.crawls ? 0.18 : 0.5; f.hopT = f.hopT || 1e-3; } if (f.crawls && !h.armL && !h.armR && !f.dead) f.dead = 1.8; }
-  fresh() { let b = null, n = 0; for (const p of this.pieces) { if (!p.on) b = b || p; else if (!p.sink) n++; } if (n >= PIECES) this.oldest(!b); if (!b) { this.oldest(true); for (const p of this.pieces) if (!p.on) b = p; } if (!b) { b = this.pieces.find(p => !p.gs && !p.held) || this.pieces.find(p => !p.gs) || this.pieces[0]; this.lose(b); } b.free(); b.on = true; return b; }
-  oldest(now) { let b = null; for (const p of this.pieces) if (p.on && p.K && !p.gs && !p.held && (now || !p.sink) && (!b || p.t > b.t)) b = p; if (b) { if (now) this.lose(b); else b.sink = 1e-3; } }
+  fresh() { let b = null, n = 0; for (const p of this.pieces) { if (!p.on) b = b || p; else if (!p.sink) n++; } if (n >= PIECES) this.oldest(!b); if (!b) { this.oldest(true); for (const p of this.pieces) if (!p.on) b = p; } if (!b) { b = this.pieces[0]; this.lose(b); } b.free(); b.on = true; return b; }
+  oldest(now) { let b = null; for (const p of this.pieces) if (p.on && p.K && !p.held && (now || !p.sink) && (!b || p.t > b.t)) b = p; if (b) { if (now) this.lose(b); else b.sink = 1e-3; } }
   lose(p) { if (!p.on) return; if (p.K) for (let i = 0; i < p.K.n; i++) if (p.slot[i] >= 0) { this.strokes[p.slot[i]] = null; this.B.free(p.slot[i]); } p.free(); }
 
   // ---------------------------------------------------------------- done for
