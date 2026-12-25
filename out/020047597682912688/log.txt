@@ -1,0 +1,26 @@
+z2 2s never answered: joan.lo.tex
+z2 2s never answered: joan.glb
+z2 9s   says gave up on joan.lo.tex
+z2 9s   says gave up on joan.glb
+z2 10s never answered: joan.lo.tex
+z2 10s never answered: joan.glb
+z2 11s   says tubs Error: called off
+    at CALLED_OFF (http://localhost:45853/js/pace.js?v=628cbaf178:33:43)
+    at turn (http://localhost:45853/js/pace.js?v=628cbaf178:34:1
+z2 17s   says gave up on joan.lo.tex
+z2 17s   says gave up on joan.glb
+z2 18s never answered: joan.lo.tex
+z2 18s never answered: joan.glb
+z2 25s   says gave up on joan.lo.tex
+z2 25s   says gave up on joan.glb
+z2 27s never answered: joan.lo.tex
+z2 27s never answered: joan.glb
+z2 33s   says the door: open without waiting any longer for people
+z2 34s   says gave up on joan.lo.tex
+z2 34s   says gave up on joan.glb
+z2 36s   says ready-made pictures Error: gone quiet: ./assets/family/astc/joan.lo.tex
+    at http://localhost:45853/js/line.js?v=cd49f8177c:46:266
+z2 36s never answered: joan.glb
+z2 43s   says gave up on joan.glb
+z2 44s never answered: joan.glb
+z2 51s   says gave up on joan.glb
