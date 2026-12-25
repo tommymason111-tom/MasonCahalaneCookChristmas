@@ -1,0 +1,24 @@
+Jasout 12s SAYS sharper: strips could not be checked
+Jasout 23s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":12357}
+Jasout 37s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+Jasout 38s 
+pistol {"shots":150,"ends":150,"through":0,"marks":116,"muzzle":5}
+took 2 s
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+Jasout 40s 
+ak {"shots":150,"ends":150,"through":0,"marks":116,"muzzle":20}
+took 2 s
+Jasout 42s 
+minigun {"shots":150,"ends":150,"through":0,"marks":112,"muzzle":38}
+took 2 s
+Jasout 43s 
+shotgun {"shots":150,"ends":1350,"through":0,"marks":1100,"muzzle":20}
+took 2 s
+Jasout 45s 
+raygun {"shots":150,"ends":150,"through":0,"marks":0,"muzzle":9}
+took 2 s
+Jasout 46s 
+rpg {"shots":150,"ends":146,"through":0,"marks":69,"muzzle":11}
+took 2 s
+Jasout 46s errors 0
+Jasout 46s PROBLEMS 1 warning sharper: strips could not be checked
