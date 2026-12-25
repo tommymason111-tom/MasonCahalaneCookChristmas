@@ -1,0 +1,5 @@
+Z2b 9s SAYS sharper: strips could not be checked
+Z2b 26s old in 149 shaders, quality medium, headset true, version 2.125.0
+Z2b 26s old opened after 26.4 s
+Z2b 46s old FIRST 20 s, turning pictures 735 usual 13.8 one in 20 21.4 one in 100 26.3 worst 30 29 28 over 13.9 48.7% over 25 10 | gaps one in 100 62.3 worst 70
+Z2b 67s old GARDEN 20 s, turning pictures 846 usual 10.9 one in 20 18.2 one in 100 23.5 worst 44 39 32 over 13.9 20.4% over 25 5 | gaps one in 100 51.7 worst 79
