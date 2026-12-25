@@ -1,4 +1,0 @@
-iw_pc 42s ok Pam (0 to the side): past after 33.5 s, stood 24.5 s, closest 0.88 m; -4.4 w, -4.2h i, -4.2h i, -4.2h i, -4.2 w, -2.4 w, -2.4h i, -2.4h i, -2.4h i, -2.4h i, -2.4h i, -1.1 w, 0.1 i, 0.2 w, 0.7 i, 0.7 i, 1.7 w; 0.0 Merry Christmas, Tommy. I'm judging the lights. Do | 10.0 Your nan offered me a chocolate. I can't be bribed | 16.0 First prize is a ham. It's always a ham.
-iw_pc 42s ok Barry (0.3 to the side): past after 12 s, stood 6.5 s, closest 1.42 m; -4.3 w, -1.5 w, -0.0h i, -0.0h i, -0.0h i, 0.3 w, 3.0 w; 2.5 Eleven thousand steps and I've only been to the po
-iw_pc 42s ok Geoff CAR in it -1.36 (-0.3 to the side): past after 13.5 s, stood 4 s, closest 9.00 m; -4.3 w, -3.8 w, -3.8 w, -3.9 w, -2.7 w, -0.9 w, 1.4 w; 
-iw_pc 42s no errors
