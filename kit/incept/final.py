@@ -4,7 +4,7 @@ T=[('c5_a',"Tommy's headset, on the chair (Tewkes Road)",(130,0,762,506)),('sa_5
 import sys,os
 s=Image.new('RGB',(W*3,(H+44)*2),(18,18,24)); d=ImageDraw.Draw(s); f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',24) if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') else ImageFont.load_default()
 for i,(n,t,c) in enumerate(T):
-    m=Image.open(P+'pics/'+n+'.jpg').convert('RGB')
+    m=Image.open(P+'keep/'+n+'.jpg').convert('RGB')
     if c: m=m.crop(c)
     a=W/H; w,h=m.size
     if w/h>a: nw=int(h*a); m=m.crop(((w-nw)//2,0,(w-nw)//2+nw,h))
