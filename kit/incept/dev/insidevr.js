@@ -1,6 +1,6 @@
 if (window.__draw) window.__draw.on = true;
 import * as THREE from 'three';
-const { XRDevice, metaQuest3 } = await import('/__iwer.js'); const dev = window.dev = new XRDevice(metaQuest3); dev.installRuntime(); try { dev.stereoEnabled = true; } catch (e) {}
+const { XRDevice, metaQuest3 } = await import('/__iwer.js'); const dev = window.dev = new XRDevice(metaQuest3, { stereoEnabled: true }); dev.installRuntime({ forceInstall: true });
 const [place = 'sandybay', me = 'sophie', look = '1'] = window.ARGS, w = (ms) => new Promise(r => setTimeout(r, ms)), OUT = window.OUT = [];
 const { makeHands, controllerOf } = await import('./js/player.js'), { Comfort } = await import('./js/xmas/vrcomfort.js'), { Inside } = await import('./js/xmas/incept/inside.js');
 const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(900, 760); document.body.appendChild(r.domElement); r.xr.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.xr.setReferenceSpaceType('local-floor'); makeHands(r);
