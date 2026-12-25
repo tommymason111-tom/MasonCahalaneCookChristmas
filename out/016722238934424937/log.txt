@@ -1,6 +1,0 @@
-wk_iphone 20s here Hettie Des* Maureen* Wilf* of Des,Maureen,Wilf
-wk_iphone 20s Des: walked 132 m in 119.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 6, put elsewhere 1, not about 0.5 s
-wk_iphone 20s Maureen: walked 156 m in 119 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 2, not about 1 s
-wk_iphone 20s Wilf: walked 145 m in 119.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 4, put elsewhere 1, not about 0.5 s
-wk_iphone 20s worst step 13.5 ms, on 5
-wk_iphone 20s PROBLEMS 1 warning sharper: strips could not be checked
