@@ -1,0 +1,1 @@
+SKYqB 52s SAYS hero mighty SyntaxError: Unexpected token '<<'
