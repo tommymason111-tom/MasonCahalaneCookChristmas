@@ -1,0 +1,3 @@
+livequestsandybay 21s in
+livequestsandybay 42s lounge {"eye":[6.45,2.25,0.15],"faces":[[43,87,135],[46,110,159]],"wall":[40,170,213],"floor":[95,173,198],"ceil":[159,171,191],"thing":[51,184,217],"all":[55,172,212],"burnt":0,"black":0.6,"dim":2.3}
+livequestsandybay 43s console gave up on joan.hi.tex
