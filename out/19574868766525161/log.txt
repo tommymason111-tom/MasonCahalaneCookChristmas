@@ -1,6 +1,0 @@
-k1.1 19s in {"little":[true,0,99,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":160}
-k1.1 32s v sb_step draws 165 triangles 782201 
-k1.1 36s v sb_step2 draws 185 triangles 684272 
-k1.1 40s v sb_deck draws 170 triangles 596839 
-k1.1 40s memory {"geometries":483,"textures":356}
-k1.1 40s PROBLEMS 1 warning sharper: strips could not be checked
