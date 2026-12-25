@@ -1,0 +1,5 @@
+e_plah 7s waits on the menu with the house up; flag: 2.94.0 at it
+e_plah 11s fine: all ready, another person (Nan) {"me":"joan","place":"tewkes","mode":"roam","gm":"joan","gmode":"roam","room":"tewkes","cast":8,"eye":1.46,"M":null,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+e_plah 20s fine: half ready, another person and Feed Nan {"me":"jimmy","place":"tewkes","mode":"hangry","gm":"jimmy","gmode":"hangry","room":"tewkes","cast":8,"eye":1.77,"M":"Hangry","nan":false,"menu":true,"load":true,"hung":false,"flag":null,"q":""}
+e_plah 34s fine: all ready for Feed Nan, then Free Roam as Lisa {"me":"lisa","place":"tewkes","mode":"roam","gm":"lisa","gmode":"roam","room":"tewkes","cast":8,"eye":1.59,"M":null,"nan":true,"menu":true,"load":true,"hung":true,"flag":null,"q":""}
+e_plah 47s fine: Feed Nan, another person {"me":"karen","place":"tewkes","mode":"hangry","gm":"karen","gmode":"hangry","room":"tewkes","cast":8,"eye":1.59,"M":"Hangry","nan":false,"menu":true,"load":true,"hung":false,"flag":null,"q":""}
