@@ -1,0 +1,2 @@
+X1i 16s {"ms":6.2,"ms2":5.6,"cast":"lisa 4.6,-12.5 | joan 3.1,-4.2 | charli -2.3,-3.9 | karen -2.7,-5.4 | paul -2.9,-5.9 | michael -2.2,-6.1 | sophie -1.8,-4.7 | jimmy -3.4,-4.8","extras":null,"again":4.4}
+X1i 16s PROBLEMS 2 warning sharper: strips could not be checked
