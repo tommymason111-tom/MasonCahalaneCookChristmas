@@ -1,7 +1,0 @@
-Brss 35s first load: most 1225 MB at 9.7s (page 531, gpu 500, net 69, browser 108); page alone most 571, gpu 500; at the end 1225 (page 531)
-Brss 35s first play: most 2936 MB at 28.4s (page 701, gpu 1908, net 79, browser 234); page alone most 822, gpu 1908; at the end 2935 (page 701)
-Brss 35s ready 9837 all in 10217
-Brss 75s second load: most 1309 MB at 4.0s (page 845, gpu 114, net 84, browser 252); page alone most 845, gpu 476; at the end 1299 (page 631)
-Brss 75s second play: most 2919 MB at 29.3s (page 729, gpu 1875, net 77, browser 223); page alone most 779, gpu 1875; at the end 2896 (page 713)
-Brss 75s ready 10617 all in 10767
-Brss 75s PROBLEMS 1 warning sharper: strips could not be checked
