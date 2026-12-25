@@ -14,7 +14,7 @@ const HEARD = { slice: ['cut', 1], wrench: ['rip', 1], crash: ['cut', 1.1], clan
 export class Squad extends Foes {
   constructor(R) {
     // (what they're heard as: not a robot's clanks and sparks)
-    const H = Object.create(R.H, { noise: { value: (id, p, k) => { const h = HEARD[id]; if (h) sound(h[0], p, h[1] * (k || 1)); else R.H.noise(id, p, k); } } }); super(H, { kinds: MEN, shape, name: 'army', most: 230, tris: 18400, bits: 3600, flesh: true, crowd: 6 }); this.raid = R; this.men = []; this.pools = []; this.w0 = V(); }
+    const H = Object.create(R.H, { noise: { value: (id, p, k) => { const h = HEARD[id]; if (h) sound(h[0], p, h[1] * (k || 1)); else R.H.noise(id, p, k); } } }); super(H, { kinds: MEN, shape, name: 'army', most: 230, tris: 20000, bits: 2600, near: 3, mids: 4, flesh: true, crowd: 6 }); this.raid = R; this.men = []; this.pools = []; this.w0 = V(); }
   get gore() { return this.raid.gore !== false; }
   async load() { await super.load(); if (!this.B) return; for (let i = 0; i < SPLATS; i++) { const s = this.B.take('bits', 1); if (s >= 0) this.pools.push({ s, on: false, p: V(), r: 0, t: 0, a: 0, wait: 0 }); }
     // (a soft dark patch under every boot, or they look to be stood on nothing: only the nearest two have a shadow off the sun)
