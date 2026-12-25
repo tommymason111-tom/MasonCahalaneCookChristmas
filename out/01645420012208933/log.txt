@@ -1,3 +1,11 @@
 nx_vr 17s in
 nx_vr 18s start [2.85,2.25,-0.75]
 nx_vr 22s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":74}
+nx_vr 23s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 26s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 29s a sweet {"n":74,"at":"sweet","held":"minihero","n2":73,"eaten":true,"after":0,"wrap":1}
+nx_vr 31s several [["minihero","minihero","minihero"],70]
+nx_vr 34s tip it up {"was":70,"left":26,"bits":26}
+nx_vr 36s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 48s radar {"asks":["ask","4.5","0.92"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"sit"],"said":["lisa: I washed last year!","joan: Is that my tin? Wait for me!","karen: You washed four forks, Lisa. I counted.","joan: You wouldn't have one going spare, would you, darling?","joan: That's my favourite! They're all my favourite.","paul: Thirty-odd years at BT. I've seen every cable in Essex. Some of them twice.","lisa: They were BIG forks.","karen: Get Michael to do it, then.","lisa: NO, Teddy. That's Nan's."]}
+nx_vr 48s PROBLEMS 1 warning sharper: strips could not be checked
