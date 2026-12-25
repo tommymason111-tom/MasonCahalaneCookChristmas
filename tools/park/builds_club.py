@@ -317,7 +317,7 @@ def terrace(far):
     for x0, x1, zc in ((15.6, 16.8, 14.0), (18.92, 20.3, 13.98)):
         F = Sf(S, zc, x0); w = x1 - x0; F.box(.05, w - .05, 0, .65, -.32, .32, 'brick', REDB, faces='flrk'); F.box(0, w, .65, .72, -.39, .39, 'render', CAPS, faces='flrkt' if far else 'flrktb'); b.solid((x0 + x1) / 2, zc, w, .8, .72); lamp(b, *((16.12, .72, 14.0) if x0 < 17 else (19.19, .72, 13.64)), .84, B_=lin('6e6965'))
     trough(b, 18.95, 13.32, .72, math.pi / 2, 3, .37); grasspot(b, 18.99, 12.5, .32, k=.8, seed=1); grasspot(b, 16.42, 13.1, .08, k=.9, seed=2)
-    for i, (x, z, h) in enumerate(((21.95, 1.35, 1.12), (22.2, 2.15, 1.18))):
+    for i, (x, z, h) in enumerate(((22.0, -.5, 1.12), (22.0, 2.9, 1.18))):      # (one each side of the way through to the pool, clear of it)
         F = Sf(S, z, x); F.box(-.2, .2, 0, .42, -.2, .2, 'plain', lin('5a5e63'), faces='flrkt'); b.solid(x, z, .44, .44, 1.1); c = v3(x, .78, z); col = [lin(q) for q in ('8fa23c', 'a9b548', '6f8a34')]; rg = np.random.default_rng(i + 40); ball(S, (x, .76, z), .3, dim(col[2], .6), lay='plain', n=0) if far else ball(S, (x, .76, z), .27, dim(col[2], .5), lay='plain', n=1)
         for k in range(40 if far else 230): a = k * 2.39996; e = math.asin(max(-.75, 1 - 1.75 * (k + .5) / (40 if far else 230))); o = v3(math.cos(a) * math.cos(e), math.sin(e), math.sin(a) * math.cos(e)); d = nrm(o + v3(*rg.uniform(-.7, .7, 3)) + UP * .3); s_ = nrm(np.cross(d, o + v3(*rg.uniform(-.3, .3, 3)))); L = rg.uniform(.09, .15) * (2 if far else 1); tuft(S, c + o * rg.uniform(.24, .4) * (h / 1.12), d, s_, L, L * .3, dim(col[k % 3], (.75 + .35 * o[1]) * rg.uniform(.8, 1.2)), 0, nrm(o + UP * .4), 'plain')
     if not far: card(Wf(S, WX - .225, 6.72), .1, .3, 1.42, 1.78, .006, 2)

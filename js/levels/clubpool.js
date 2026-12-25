@@ -18,6 +18,8 @@
 //   strike(nx, nz, v, spin, by)        the same, now, with no cue shown: for somebody who's got their own in their hands
 //   view(on), onPlay(), onBack(), onCue()      down over the white, or stood up again; PLAY POOL and BACK were pressed (if you've set them: otherwise they just happen); you've picked the cue up
 //   aiming                you're lining one up
+//   RACK, spare(at, dir, fat)     the four cues stood in the rack on the wall (the table's own metres); a second cue, shown there (null: it's not): the one on the table while yours is one off the wall, or the one in the rack you're pointing at
+//   glow(a, b)            how brightly the two of them are lit up (1: as they are)
 //   dispose()
 //
 // Nothing's worked out while they're still, and none of it's in the physics.
@@ -27,6 +29,8 @@ import { sfx } from '../audio.js';
 import { Balls, N, WHITE, BLACK, H, HA, HB, HEAD, TOP, kindOf } from './clubballs.js';
 
 const BED = POOL.bed, RAIL = POOL.rail, LONG = 1.45;
+// (as tools/park/clubin_left.py cuerack() has them: leant back against the wall a touch)
+export const RACK = [-0.27, -0.162, 0.162, 0.27].map(u => ({ at: new THREE.Vector3(3.348 - POOL.x, 0.5, 8.22 - u - POOL.z), dir: new THREE.Vector3(-0.012, 1, 0).normalize() }));
 const LAMPS = [-0.52, 0, 0.52], LAMPY = 1.86;      // (the three shades over it, along the table; where the light in them is)
 const LIT = { top: [2.7, 2.42, 1.86], low: [0.03, 0.26, 0.1], day: [0.3, 0.29, 0.27] };      // (how bright it is on the cloth, as the light worked out for the room has it: under the lamps, off the cloth, from everywhere else)
 const TINT = { red: [0.62, 0.02, 0.018], yellow: [0.86, 0.5, 0.02], black: [0.012, 0.012, 0.014], white: [0.86, 0.82, 0.7] };
@@ -76,10 +80,10 @@ export class ClubPool {
     const m = this.mat = new THREE.ShaderMaterial({ uniforms: { tRound: uniforms.tRound, uShow: uniforms.uShow }, vertexShader: VERT, fragmentShader: FRAG(room), toneMapped: false, transparent: true }); m.name = 'clubhouse: pool balls'; m.userData.eyeOwn = m.userData.keep = true; this.group = group;
     const inst = (g, n, name) => { const o = new THREE.InstancedMesh(g, m, n); o.name = name; o.userData.live = o.userData.park = true; o.frustumCulled = true; o.raycast = () => {}; o.matrixAutoUpdate = false; o.visible = false; o.renderOrder = 1; o.boundingSphere = g.boundingSphere; g.userData.keep = true; group.add(o); o.updateMatrixWorld(true); return o; };
     const bg = ballShape(), dye = new Float32Array(N * 4), cg = cueShape(); for (let i = 0; i < N; i++) dye.set([...(i === WHITE ? TINT.white : i === BLACK ? TINT.black : i < BLACK ? TINT.red : TINT.yellow), i === BLACK ? 1 : 0], i * 4);
-    bg.setAttribute('dye', new THREE.InstancedBufferAttribute(dye, 4)); cg.setAttribute('dye', new THREE.InstancedBufferAttribute(new Float32Array([1, 1, 1, 0]), 4)); this.balls = inst(bg, N, 'clubhouse: the pool balls'); this.stick = inst(cg, 1, 'clubhouse: the cue'); this.stick.frustumCulled = false;
+    bg.setAttribute('dye', new THREE.InstancedBufferAttribute(dye, 4)); this.dye = new THREE.InstancedBufferAttribute(new Float32Array([1, 1, 1, 0, 1, 1, 1, 0]), 4); this.dye.setUsage(THREE.DynamicDrawUsage); cg.setAttribute('dye', this.dye); this.balls = inst(bg, N, 'clubhouse: the pool balls'); this.stick = inst(cg, 2, 'clubhouse: the cue'); this.stick.count = 1; this.stick.frustumCulled = false;
     const t = this.sums = new Balls(); for (const k of ['x', 'z', 'y', 'vx', 'vz', 'up']) this[k] = t[k]; t.hear = (what, w, i) => this.heard(what, w, i); this.q = Array.from({ length: N }, () => new THREE.Quaternion()); this.white = { x: 0, z: 0 }; this.acc = 0;
-    this.game = null; this.turn = null; this.by = null; this.live = false; this.inHand = false; this.onShot = this.onPot = this.onPlay = this.onBack = this.onCue = this.wrong = this.who = null; this.me = null; this.asked = false; this.over = 0;
-    this.cue = { at: V(), dir: V(), to: V(), tod: V(), mode: 'rest', t: 0, hand: null }; this.t = 0; this.d = 99; this.rack(); this.restCue(true); this.draw();
+    this.game = null; this.turn = null; this.by = null; this.live = false; this.inHand = false; this.onShot = this.onPot = this.onPlay = this.onBack = this.onCue = this.wrong = this.who = this.onRack = null; this.me = null; this.asked = false; this.over = 0;
+    this.cue = { at: V(), dir: V(), to: V(), tod: V(), mode: 'rest', t: 0, hand: null, len: 1, from: null }; this.t = 0; this.d = 99; this.rack(); this.restCue(true); this.draw();
   }
   get still() { return !this.sums.moving; }
   get moving() { return this.sums.moving; }
@@ -101,9 +105,12 @@ export class ClubPool {
   click(name, v, i) { if (v < 0.03 || this.t - (this.clicked || 0) < 0.03 && v < (this.hard || 0)) return; this.clicked = this.t; this.hard = v; this.say(name, Math.min(1, 0.12 + v * 0.35), this.x[i], this.z[i]); }
 
   // lying across the end they break from, on the two long rails
-  restCue(now) { const c = this.cue; c.mode = 'rest'; c.hand = null; c.t = 0; this.home(); if (now) { c.at.copy(c.to); c.dir.copy(c.tod); c.t = 1; this.setCue(); } }
-  home() { const c = this.cue, x0 = -0.66, z0 = HEAD - 0.155, x1 = 0.77, z1 = HEAD - 0.245; c.tod.set(x1 - x0, -0.0045, z1 - z0).normalize(); c.to.set(x0, RAIL + 0.0135, z0); }
-  setCue() { const c = this.cue; _q.setFromUnitVectors(UP, c.dir); _m.compose(_p.set(c.at.x + POOL.x, c.at.y, c.at.z + POOL.z), _q, _one); this.stick.setMatrixAt(0, _m); this.stick.instanceMatrix.needsUpdate = true; }
+  // (from: which of the rack's it is, if it's one of those: it goes back there)
+  restCue(now) { const c = this.cue; c.mode = 'rest'; c.hand = null; c.t = 0; c.len = 1; this.home(); if (now) { c.at.copy(c.to); c.dir.copy(c.tod); c.t = 1; this.setCue(); } }
+  home(table = false) { const c = this.cue; if (c.from !== null && !table) { const R = RACK[c.from]; c.to.copy(R.at); c.tod.copy(R.dir); return; } const x0 = -0.66, z0 = HEAD - 0.155, x1 = 0.77, z1 = HEAD - 0.245; c.tod.set(x1 - x0, -0.0045, z1 - z0).normalize(); c.to.set(x0, RAIL + 0.0135, z0); }
+  setCue() { const c = this.cue; _q.setFromUnitVectors(UP, c.dir); _m.compose(_p.set(c.at.x + POOL.x, c.at.y, c.at.z + POOL.z), _q, _a.set(1, c.len, 1)); this.stick.setMatrixAt(0, _m); this.stick.instanceMatrix.needsUpdate = true; }      // (len: a bit longer than it is, for a white that's right across the table)
+  spare(at, dir, fat = 1) { const S = this.stick; if (!at) { if (S.count > 1) S.count = 1; return; } _q.setFromUnitVectors(UP, dir); _m.compose(_p.set(at.x + POOL.x, at.y, at.z + POOL.z), _q, _a.set(fat, 1, fat)); S.setMatrixAt(1, _m); S.instanceMatrix.needsUpdate = true; S.count = 2; }
+  glow(a, b) { const D = this.dye, A = D.array; if (A[0] === a && A[4] === b) return; A[0] = a; A[1] = 1 + (a - 1) * 0.86; A[2] = 1 + (a - 1) * 0.5; A[4] = b; A[5] = 1 + (b - 1) * 0.86; A[6] = 1 + (b - 1) * 0.5; D.needsUpdate = true; }
   draw() { this.dirty = false; const e = this.acc; for (let i = 0; i < N; i++) { const s = i === WHITE ? POOL.white / POOL.ball : 1; if (this.up[i]) _m.compose(_p.set(POOL.x + this.x[i] + this.vx[i] * e, BED + POOL.ball * s + this.y[i], POOL.z + this.z[i] + this.vz[i] * e), this.q[i], _a.setScalar(s)); else _m.makeScale(0, 0, 0).setPosition(POOL.x + 3, 0.3, POOL.z); this.balls.setMatrixAt(i, _m); } this.balls.instanceMatrix.needsUpdate = true; this.white.x = POOL.x + this.x[WHITE]; this.white.z = POOL.z + this.z[WHITE]; }
   say(name, vol, x, z) { this.group.localToWorld(_s.set(POOL.x + x, BED, POOL.z + z)); sfx(name, _s, vol); }
 
@@ -134,8 +141,10 @@ export class ClubPool {
     if (c.mode === 'shot') { c.t += dt; const T = c.t, back = T < 0.42 ? 0.05 + 0.17 * Math.sin(Math.min(1, T / 0.42) * Math.PI / 2) : T < 0.5 ? 0.22 - 0.22 * ((T - 0.42) / 0.08) ** 2 : -0.05 * Math.min(1, (T - 0.5) / 0.08);
       if (!c.hit) { this.lie(c.nx, c.nz, Math.max(0, back), c.spin, SHOT); c.to.copy(SHOT.at); c.tod.copy(SHOT.dir); } else c.to.copy(SHOT.at).addScaledVector(SHOT.dir, -back); const k = T < 0.42 ? 1 - Math.exp(-dt * 14) : 1; c.at.lerp(c.to, k); c.dir.lerp(c.tod, k).normalize(); this.setCue();
       if (!c.hit && T >= 0.5) { this.lie(c.nx, c.nz, 0, c.spin, SHOT); c.hit = true; this.strike(c.nx, c.nz, c.v, c.spin, c.by); } if (T > 0.75 && (this.still || T > 1.6)) this.restCue(); return; }
-    if (c.mode === 'rest' && c.t < 1) { c.t += dt; const k = c.t >= 1 ? 1 : 1 - Math.exp(-dt * 7); c.at.lerp(c.to, k); c.dir.lerp(c.tod, k).normalize(); if (c.t < 0.5) c.at.y += dt * 0.5; this.setCue(); }
+    if (c.mode === 'rest' && c.t < 1) { c.t += dt; const k = c.t >= 1 ? 1 : 1 - Math.exp(-dt * 7); c.at.lerp(c.to, k); c.dir.lerp(c.tod, k).normalize(); if (c.t < 0.5) c.at.y += dt * 0.5; if (c.t >= 1 && c.from !== null) this.racked(); this.setCue(); }
   }
+  // it's back in the rack: the one on the table's the one that's told where to go again
+  racked() { const c = this.cue; if (c.from === null) return; const i = c.from; c.from = null; this.home(); c.at.copy(c.to); c.dir.copy(c.tod); c.len = 1; c.t = 1; this.setCue(); this.spare(null); if (this.onRack) this.onRack(i); }
   // ---- you: fetched when you first come near
   play(dt, game, hint) { if (!this.group.visible) { this.d = 99; if (this.me && !this.left) this.me.away(); this.left = true; return; } this.left = false; if (this.me) { this.me.update(dt); return; } if (this.asked || !(this.d < 6) || !this.balls.visible) return; this.asked = true; import('../xmas/poolshot.js').then(m => { if (!this.gone) this.me = new m.PoolShot(this, game, hint); }).catch(e => console.warn('the pool table', e)); }
   // (a direction in the game's metres, as the building has it)
