@@ -1,6 +1,0 @@
-gf 15s  | 4 | 1584 | index false | layers 1 | MeshLambertMaterial |  | vc false | position/normal/uv | null | {"bag":"kwood"}
-gf 15s  | 10 | 812 | index false | layers 1 | MeshLambertMaterial |  | vc false | position/normal/uv | null | {"bag":"ktop"}
-gf 15s  | 14 | 18734 | index false | layers 1 | MeshLambertMaterial |  | vc true | position/normal/color | [0.022,0.022,0.024] | {}
-gf 15s windy indoor all | 8064 | 8064 | index false | layers 1 | MeshLambertMaterial |  | vc true | position/normal/color/aWind | [0.068,0.144,0.023] | {"windy":"indoor"}
-gf 15s stood | 240 | 56876 | index true | layers 1 | MeshLambertMaterial | things | vc false | position/normal/uv | null | {"stood":true}
-gf 15s PROBLEMS 1 warning sharper: strips could not be checked
