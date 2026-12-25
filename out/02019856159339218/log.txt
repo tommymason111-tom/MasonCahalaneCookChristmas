@@ -1,0 +1,10 @@
+ln2 40s OLD karen:tewkes:hangry: button at 5 s, title 4000 ms, last card at 16251; IN 9963 ms after the last card, 8 there
+ln2 40s    TITLE: 4004 ms, fair 2046 (ran 1082, stood in line 1958; graphics ran 5540, in line 12563)
+ln2 40s    CARDS: 16247 ms, fair 11003 (ran 5485, stood in line 5244; graphics ran 13094, in line 19318)
+ln2 40s    AFTER THE LAST: 9879 ms, fair 6827 (ran 3671, stood in line 3052; graphics ran 7248, in line 7645)
+ln2 40s    FIRST SECONDS: 3237 ms, fair 2372 (ran 1401, stood in line 865; graphics ran 1878, in line 1651)
+ln2 40s    241 shaders; early 100,148; rehearsed 115.7 94.5 38.9 28.8 30.7 32.6 19.7 11.7 18.4 11 28.8 12.7 25.3 21.5 51.3 19.4 20.6 17.2 24.9 24.3 19 24.6 22.8 25 40.9 24.4
+ln2 40s    choosing: 603 pictures, gap middle 22 1in20 65 worst 146, over 50: 60 over 100: 6; own middle 1.5
+ln2 40s    lights: 311 pictures, gap middle 27 1in20 69 worst 121, over 50: 42 over 100: 3; own middle 1.4
+ln2 40s    house: 76 pictures, gap middle 37 1in20 65 worst 75, over 50: 13 over 100: 0; own middle 20.5
+ln2 40s    own in the house, each half second: 27.5 23.7 17.5 25.0 16.5 19.2
