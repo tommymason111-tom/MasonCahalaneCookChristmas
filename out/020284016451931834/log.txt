@@ -1,0 +1,11 @@
+Pah1T 1s   says Failed to load resource: the server responded with a status of 404 (Not Found)
+Pah1T 6s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Pah1T 7s button there: {"asked":18,"there":18,"made":151,"early":151,"left":125,"spare":135}
+Pah1T 9s   says sharper: strips could not be checked
+Pah1T 11s 4 s on: {"asked":19,"there":19,"made":246,"early":246,"left":30,"spare":229}
+Pah1T 14s   says things Error: called off
+    at CALLED_OFF (http://localhost:44765/js/pace.js?v=42bbadff5d:30:43)
+    at turn (http://localhost:44765/js/pace.js?v=42bbadff5d:31:144)
+    at async step (http://localhost:44765/js/pace.js?v=42bbadff5d:36:3)
+    at async dressHouse (http://localhost:44765/js/xmas/remade
+Pah1T 16s last card: {"asked":19,"there":19,"made":246,"early":246,"left":30,"spare":229}
