@@ -1,0 +1,4 @@
+uiph 15s SAYS sharper: strips could not be checked
+uiph 37s taps {"on them":"18 of 20","4 cm beside":"17 of 20","10 cm beside":"7 of 20","25 cm beside":"0 of 20","60 cm beside":"0 of 20"}
+uiph 37s {"label":"🤖 DUSTIN","at":[144,495,126,44],"showing":"flex","over":[]}
+uiph 58s pressed ["vac","nobody",4.9]
