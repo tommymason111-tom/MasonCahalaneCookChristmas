@@ -16,8 +16,8 @@ export const polite = (c) => { const g = c.N ? c.N.g : c.g; return !g || g.me ==
 
 // what they've got for it, by how many times it's been
 function lines(c, how, n) { const T = of(c), F = mad(c), U = c.mem.used; let L = n < 2 ? T[how] || T.light : n === 2 ? [...T.again, ...T.cross] : n === 3 ? [...T.third, ...T.cross] : n < LOST_IT ? F.fury : F.mad.some(t => !U || !U.has(t)) ? F.mad : [...F.mad, ...F.fury]; if (n > 3 && !clipped(c, L)) L = [...T.cross, ...T.third, ...T.wallop]; return L; }      // (clipped: their worst has come down the line. If not, they make do)
-// (one they've not said since they last calmed down, if there is one)
-function fresh(c, L) { const U = c.mem.used || (c.mem.used = new Set()); let A = L.filter(t => !U.has(t)); if (!A.length) { for (const t of L) U.delete(t); A = L; } const t = c.pickFrom(A); U.add(t); return t; }
+// (one they've not said since they last calmed down, if there is one; if not, not the one they've only just said. just: that)
+function fresh(c, L) { const U = c.mem.used || (c.mem.used = new Set()); let A = L.filter(t => !U.has(t)); if (!A.length) { for (const t of L) U.delete(t); A = L.length > 1 ? L.filter(t => t !== c.mem.just) : L; } const t = c.pickFrom(A); U.add(t); if (L.length < 5) c.mem.just = t; return t; }
 export function cross(c, how, yelp = 0) {
   if (polite(c)) return false; const N = c.N, M = c.mem; if (N.t - (M.hitT ?? -999) > FORGET) { M.goes = 0; M.used && M.used.clear(); } if (!M.goes || N.t - M.goT > 0.9) { M.goes = (M.goes || 0) + 1; M.goT = N.t; } M.hitT = N.t; more(c, 'rude'); more(c, 'mad');
   // (whatever they were saying stops here)
@@ -59,7 +59,8 @@ export function fist(c, t) { const r = c.rag, k = Math.sin(t * 17); r.aim('uArmL
 // ...and both of them, all over the place, stood still or on the move. Walking off, it's one good "I give up" over the shoulder
 export function arms(c, t) { const r = c.rag, R = c.rage, a = Math.sin(t * 11), b = Math.sin(t * 9.1 + 1.9); if (R.off) { if (R.off < 1.3) { r.aim('uArmL', 0.62, 0.42, 0.1); r.aim('lArmL', 0.2, 1, 0.1 + a * 0.2); } return; }
   r.aim('uArmL', 0.62, 0.22 + a * 0.42, 0.55); r.aim('lArmL', 0.1 + b * 0.25, 1, 0.38 + a * 0.45); if (c.prop || c.cue) return; r.aim('uArmR', -0.62, 0.22 + b * 0.42, 0.55); r.aim('lArmR', -0.1 + a * 0.25, 1, 0.38 + b * 0.45); }
-export function clench(c) { const h = c.rag.handPose && c.rag.handPose.lArmL; if (h) { h.curl = h.index = h.mid = h.ring = h.pinky = 1.5; h.thumb = 0.8; } }
+export function clench(c) { shut(c.rag, 'lArmL'); if (c.rage && !c.prop && !c.cue) shut(c.rag, 'lArmR'); }
+function shut(r, n) { const h = r.handPose && r.handPose[n]; if (h) { h.curl = h.index = h.mid = h.ring = h.pinky = 1.5; h.thumb = 0.8; } }
 export function puddle(N) {
   const P = N.g.room.park && N.g.room.park.pool; if (!P || !P.splash) return; const was = P.splash;
   P.splash = function (x, z, k = 1) { was.call(this, x, z, k); if (k < 0.28) return; const h = N.g.player.head, you = Math.hypot(x - h.x, z - h.z) < 1.4;
