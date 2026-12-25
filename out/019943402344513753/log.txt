@@ -9,3 +9,14 @@ Po5r1b 20s    choosing: 177 pictures, gap middle 17 1in20 39 worst 114, over 50:
 Po5r1b 20s    lights: 412 pictures, gap middle 20 1in20 53 worst 98, over 50: 24 over 100: 0; own middle 0.9
 Po5r1b 20s    house: 120 pictures, gap middle 23 1in20 40 worst 57, over 50: 2 over 100: 0; own middle 11.9
 Po5r1b 20s    own in the house, each half second: 16.5 10.4 10.6 13.3 13.4 11.2
+Po5r1b 45s OLD karen:tewkes:hangry: button at 2 s, title 0 ms, last card at 4383; IN 15265 ms after the last card, 8 there
+Po5r1b 45s    TITLE: 18 ms, fair 6 (ran 9, stood in line 12; graphics ran 4, in line 12)
+Po5r1b 45s    CARDS: 4407 ms, fair 2425 (ran 1249, stood in line 1982; graphics ran 1855, in line 3257)
+Po5r1b 45s    AFTER THE LAST: 15262 ms, fair 9735 (ran 5743, stood in line 5527; graphics ran 6962, in line 8574)
+Po5r1b 45s    FIRST SECONDS: 3084 ms, fair 2277 (ran 1383, stood in line 807; graphics ran 1205, in line 1110)
+Po5r1b 45s    146 shaders; early ; rehearsed 158.2 96.1 52.2 34.9 30.2 23.4 39.4 25.8 24 12.8 17.4 14.4 18.6 15 29.2 17.4 22 19.2 11.7 15 16.2 9.6 14.2 22.7 29.4 14.3
+Po5r1b 45s    marks: menu-done -2121, models-in -2118, hall -2020, hall-made -1727, hall-hands -670, level -463, hall-up -93, vr-click 8, vr-session 12, hall-all 253, level 3075, go 3875, level 4265, atlas 8271, spawns 8495, photos 8564, light 10172, warmup 10173, warm-tex 11320, warm-refl 12636, warm-geo 12637, warm-frame 13432, ready 13449, family 13462, in-joan 13463, in-lisa 13720, in-tommy 14224, in-charli 14468, in-paul 14967, in-michael 15531, in-sophie 15743, in-jimmy 16179, photos-late 16367, details 16415, all-in 16439, ready 16439, left-done 17613, walls 17781, sent 18168, rehearsed 19537, vr-frame 19542
+Po5r1b 45s    choosing: 133 pictures, gap middle 25 1in20 89 worst 216, over 50: 21 over 100: 4; own middle 1.4
+Po5r1b 45s    lights: 548 pictures, gap middle 23 1in20 58 worst 261, over 50: 40 over 100: 5; own middle 1.0
+Po5r1b 45s    house: 88 pictures, gap middle 30 1in20 62 worst 114, over 50: 11 over 100: 1; own middle 14.8
+Po5r1b 45s    own in the house, each half second: 14.5 16.2 16.4 22.3 18.1 10.8
