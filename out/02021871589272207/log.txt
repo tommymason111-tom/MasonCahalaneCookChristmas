@@ -1,0 +1,7 @@
+NmkS 8s tommy roam: ready-made, 942 ms, key fin|map sandybay|111.fke7fw1evb68m|a900865828.6b399e5c37.13133cd049
+NmkS 14s karen hangry: ready-made, 866 ms, key fin|map sandybay|111.fke7fw1evb68m|a900865828.6b399e5c37.13133cd049
+NmkS 20s joan roam: ready-made, 840 ms, key fin|map sandybay|111.fke7fw1evb68m|a900865828.6b399e5c37.13133cd049
+NmkS 27s jimmy fling: ready-made, 1634 ms, key fin|map sandybay fling|117.13eywva16ru0yc|a900865828.6b399e5c37.13133cd049
+NmkS 35s lisa fling: ready-made, 1330 ms, key fin|map sandybay fling|117.13eywva16ru0yc|a900865828.6b399e5c37.13133cd049
+NmkS 35s the ready-made map is used every time
+NmkS 35s no errors

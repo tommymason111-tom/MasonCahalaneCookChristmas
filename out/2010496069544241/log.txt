@@ -1,3 +1,0 @@
-PCh 1s house
-PCh 2s near
-PCh 2s no errors
