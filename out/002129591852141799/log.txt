@@ -1,0 +1,6 @@
+PT1h 32s soon powers on the wrist 0 ms after the door; everybody in by then: true
+PT1h 36s open held up: was shut true, up in 83 ms; glance down 35: was shut true, up in 111 ms; glance down 42: was shut true, up in 111 ms; arms down: open false
+PT1h 37s pointing [[1,1,true,true,true],[2,2,true,true,true],[3,3,true,true,true],[4,4,true,true,true],[0,0,true,true,true],["just off the top",-1,true],["well off",-1,false,true]]
+PT1h 62s trigger ["mighty","mighty","moves"]
+PT1h 64s after [false,false,true,false]
+PT1h 64s no errors
