@@ -99,3 +99,25 @@ sm1s 1271s chip new park     979 635 910 1130 ms (4 ways) | with no grass 943 In
 sm1s 1276s chip old park     Infinity Infinity Infinity Infinity ms (4 ways) | with no grass Infinity Infinity Infinity Infinity | shaders 18
 sm1s 1276s CHIP old: Infinity ms a picture, no grass Infinity
 sm1s 1276s CHIP new: 899.4 ms a picture, no grass Infinity
+sm1s 1339s old tour pictures handed over: texSubImage2D 2048k x36, texSubImage2D 64k x23, texSubImage2D 1024k x20, compressedTexSubImage2D 116k x10, compressedTexSubImage2D 457k x9, texSubImage2D 256k x8, compressedTexSubImage2D 42k x8, compressedTexSubImage2D 58k x8, 0x8192x6x1 768k x8, 1024x128 2048k x8, texSubImage2D 313k x7, 160x160 100k x7
+sm1s 1339s old tour (940 pictures, processor slowed 1x)
+   picture: middle 8.3 95th 57.3 99th 267.8 most 2110.2 | over 8 473 over 11 344 over 16 188 over 33 94 | 8 more than usual 182
+   with work on the side: middle 0 95th 0 99th 0 most 0 | over 8 0 over 11 0 over 16 0 over 33 0 | 8 more than usual 0
+   draws 82 most 579, triangles 159k most 2771k, shapes 41>516, pictures 55>312, programs 18>172, bits of food 38>38 (most 38, moving at once 0), bodies 0>0 contacts most 0, to the chip: pictures 46.1 MB most 3.16, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+sm1s 1339s old    SLOW picture 0 at 0 ms: 20.6 itself, 0 in all; ; tex 0.00 MB buf 0.00 MB link 0 ask 0 progs 18
+        with what it calls: 
+        by itself: 
+sm1s 1339s old    SLOW picture 1 at 72 ms: 7.8 itself, 0 in all; ; tex 0.00 MB buf 0.00 MB link 0 ask 0 progs 18
+        with what it calls: 
+        by itself: 
+sm1s 1339s old    SLOW picture 2 at 95 ms: 1.2 itself, 0 in all; ; tex 0.00 MB buf 0.00 MB link 0 ask 0 progs 18
+        with what it calls: 
+        by itself: 
+sm1s 1339s old    SLOW picture 3 at 522 ms: 1.5 itself, 0 in all; ; tex 0.00 MB buf 0.00 MB link 0 ask 0 progs 18
+        with what it calls: 
+        by itself: 
+sm1s 1339s old    SLOW picture 4 at 563 ms: 1.1 itself, 0 in all; ; tex 0.00 MB buf 0.00 MB link 0 ask 0 progs 18
+        with what it calls: 
+        by itself: 
+sm1s 1339s old tour ms a picture, with what it calls: 
+      by itself: 
