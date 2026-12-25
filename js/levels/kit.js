@@ -9,10 +9,11 @@ import { quality } from '../quality.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTex, signTex, signFits, fitText, FONT } from '../textures.js';
 import { NavGrid } from '../nav.js';
-import { GlowBatch } from './glow.js';
+import { GlowBatch } from './glow.js'; import { Air } from '../air.js';
 import { onLeave, step } from '../pace.js';
 import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
 import { nosed } from './fittings.js';
+import { twins, twin } from './twin.js';
 
 // THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
 // each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
@@ -304,14 +305,14 @@ export class Kit {
     await this.mergeTexBoxes();
     await step(); this.zfixed = await this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
-    if (this.pools) this.pools.build(this.scene);
-    if (this.halos) this.halos.build(this.scene);
+    // (the halos, the pools of light, and room for whatever else hangs in the air (xmas/details_air.js): one draw)
+    if (this.pools || this.halos) { const A = this.air = new Air(this.halos ? this.halos.list : [], this.pools ? this.pools.list : [], { room: 240 }), m = A.build(this.scene); for (const g of [this.halos, this.pools]) if (g) g.mesh = m; }
     // merge the furniture in 12m patches (not one mesh for the whole level), so patches out of view aren't drawn
     const cells = new Map(), c = new THREE.Vector3();
     let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
     for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
-    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); this.scene.add(new THREE.Mesh(merge(list), walls.length ? PAINTED() : vcLambert)); await step(); }      // (a patch with painted walls in it is still one draw)
+    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); const t = twins(list), m = new THREE.Mesh(merge(t ? t.list : list), walls.length ? PAINTED() : vcLambert); this.scene.add(t ? twin(m, t) : m); await step(); }      // (a patch with painted walls in it is still one draw)
     await step(); windyFlush(this.scene); await step();
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
@@ -349,7 +350,7 @@ export class Kit {
           p.position.copy(L.l.position); p.color.copy(L.l.color); p.distance = L.l.distance; p.intensity = L.l.intensity * p.userData.w; }
       };
     }
-    room.kitLights = { lamps: this.lamps, halos: this.halos, lights, windows: this.wxWindows };      // (weather.js: a warm pool under the outdoor lamps at night)
+    room.air = this.air; room.kitLights = { lamps: this.lamps, halos: this.halos, lights, windows: this.wxWindows };      // (weather.js: a warm pool under the outdoor lamps at night)
     room.nav = new NavGrid(room);
     room.tommySpots = room.nav.sampleSpots(spotCount);
     room.zfixed = this.zfixed;

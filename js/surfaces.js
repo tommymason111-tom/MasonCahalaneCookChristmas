@@ -97,7 +97,7 @@ function open(name) {
     for (const [n, r] of T) if (r.set === S && typeof S.names[n].n === 'string') r.n = T.get(S.names[n].n).n; })();
   S.in.catch(e => { SETS.delete(name); console.warn('surfaces', name, e); }); return S;
 }
-const names = (place) => ['both', 'finish', place, place === 'tewkes' && 'mirrors', place === 'tewkes' && 'street'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
+const names = (place) => ['both', 'finish', place, { tewkes: 'mirrors', sandybay: 'mirrors_sb' }[place], place === 'tewkes' && 'street'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
 export async function ready(place) { if (!OFF && canAstc()) for (const n of names(place)) await unpack(await get(at(n + '.lo.tex'))); }      // (another house's, fetched and unzipped and no more: spare.js)
 export function start(place) { if (OFF) return; try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
@@ -108,7 +108,7 @@ export async function sharpen(renderer, { after = null, pace = null } = {}) { if
 
 // ---------------------------------------------------------------- wearing them
 export const has = (name) => T.has(name);
-export const picture = (name) => { const S = T.get(name); return S ? S.c : null; };      // (just its picture: tewkes_mirrors.js)
+export const picture = (name) => { const S = T.get(name); return S ? S.c : null; };      // (just its picture: levels/mirrors.js)
 const lin = (dye) => { if (Array.isArray(dye)) return new THREE.Color().setRGB(dye[0] / 255, dye[1] / 255, dye[2] / 255, THREE.SRGBColorSpace); return new THREE.Color(dye); };
 export function surf(name, per, old, dye = null) { const S = T.get(name); if (!S || !S.c) return old(); const key = name + ':' + JSON.stringify(dye) + ':' + per; let L = LOOKS.get(key); if (L) return L;
   const p = Array.isArray(per) ? per : [per, per], tint = dye != null ? lin(dye) : null; if (tint) { tint.r /= S.k[0]; tint.g /= S.k[1]; tint.b /= S.k[2]; }

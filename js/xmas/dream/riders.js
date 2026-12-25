@@ -69,7 +69,7 @@ export class Riders {
   }
   // somewhere to stand by the car, their side of it: as near as they can get if it's not near enough (then they wait there, and wave)
   door(car, r) {
-    const N = this.g.room.nav, C = car.C, P = r.c.rag.root; let best = null, bd = 1e9;
+    const N = this.g.room.nav, C = car.C, P = r.c.rag.root, F = this.d.o.driving.folk; let best = null, bd = 1e9; if (F && !F.inn(P.x, P.z)) { const p = car.local(0, 0, 0, _v), l = Math.hypot(P.x - p.x, P.z - p.z) || 1, w = C.W / 2 + 0.5; return { x: p.x + (P.x - p.x) / l * w, z: p.z + (P.z - p.z) / l * w, near: true }; }      // (thrown out of the last one, out in the park: straight to it)
     for (const sx of [-1, 1]) for (const lz of [-0.95, -0.1, 0.7]) { const p = car.local(sx * (C.W / 2 + 0.42), 0, lz + (r.i % 3 - 1) * 0.12, _v), k = N ? N.idx(p.x, p.z) : 0; if (N && (k < 0 || !N.free[k])) continue; const e = Math.hypot(p.x - P.x, p.z - P.z); if (e < bd) { bd = e; best = { x: p.x, z: p.z, near: true }; } }
     if (best) return best; if (!N) return { x: car.x, z: car.z, near: false };
     // (it's off their map: out to the front, spread along the pavement)
@@ -132,12 +132,15 @@ export class Riders {
   thunk() { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; f.type = 'lowpass'; f.frequency.value = 300; g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.002, t + 0.16); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + 0.2); }
   // changed cars: they all come with you
   swap(car) { this.car = car; for (const r of this.L) if (r.in) this.fit(r, car); this.thunk(); }
+  // the car they were in's gone up: out they all fly, each their own way, and they wait for the next one. soon(t, f): in a moment, one at a time. -> how many there were
+  spill(car, soon) { const P = this.g.room.park, F = this.d.o.driving.folk, L = this.car === car ? this.L.filter(r => r.in) : []; L.forEach((r, i) => soon(0.015 * i, () => { if (!r.in) return; let a = 0, far = -1; for (let k = 0; k < 5; k++) { const b = (i + k * 0.37) / L.length * 6.28 + 0.4, q = P && P.clear ? P.clear(car.x + Math.sin(b) * 2.6, car.z + Math.cos(b) * 2.6) : 1; if (q > far + 0.2) { far = q; a = b; } if (q > 0.8) break; }
+      const c = r.c, v = 2.4 + Math.random() * 1.6; this.out(r, r.was.x, r.was.z, 0); r.st = 'wait'; r.t0 = this.t + 6 + i * 0.7; r.offed = r.drag = false; r.askT = 0; r.stuck = 0; c.active = true; F.fling(c, car.x + Math.sin(a) * 1.7, car.z + Math.cos(a) * 1.7, Math.sin(a) * v, 4.6 + Math.random() * 1.6, Math.cos(a) * v); })); return L.length; }
   bump(k = 1) { this.jolt = Math.max(this.jolt, k); }
 
   update(dt, car) {
     if (!this.on) return; this.t += dt; this.jolt = Math.max(0, (this.jolt || 0) - dt * 2.2); while (this.q.length && this.q[0].t <= this.t) { const { r, k, text } = this.q.shift(); this.speak(r, k, text); }
-    if (car && this.aboard && this.car !== car) this.swap(car); const C = this.car || car; this.tick = (this.tick || 0) + dt; const slow = this.tick >= 0.25; if (slow) this.tick -= 0.25;
-    if (this.dancing) { this.sand.update(dt); this.dance(); } if (C && C.group) C.group.updateWorldMatrix(true, false); for (const r of this.L) { if (r.in) { this.put(r, C); this.look(r, C, dt); } else if (slow && this.go && car && r.st !== 'out') this.walk(r, car); }
+    if (car && this.aboard && this.car !== car && !(this.car && this.car.wreck)) this.swap(car); const C = this.car || car; this.tick = (this.tick || 0) + dt; const slow = this.tick >= 0.25; if (slow) this.tick -= 0.25;
+    if (this.dancing) { this.sand.update(dt); this.dance(); } if (C && C.group) C.group.updateWorldMatrix(true, false); for (const r of this.L) { if (r.in) { this.put(r, C); this.look(r, C, dt); } else if (slow && this.go && car && !car.wreck && r.st !== 'out') this.walk(r, car); }
     // (chatter on the way)
     if (this.quiet !== true && this.aboard >= 3 && this.t - this.sayT > 7) { const L = this.L.filter(r => r.in); this.speak(pick(L), this.d.lost || Math.random() < 0.6 ? 'ride' : 'police'); }
   }

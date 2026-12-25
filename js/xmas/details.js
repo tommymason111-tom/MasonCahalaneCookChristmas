@@ -21,6 +21,8 @@ import { build25b } from './details_25b.js';
 import { buildMore1 } from './details_more1.js';
 import { buildMore2 } from './details_more2.js';
 import { buildMore3 } from './details_more3.js';
+import { still } from './moving_bits.js';
+import { buildAir } from './details_air.js';
 // (released in batches: the first twenty-five, then the hundred more in three parts)
 // THE OWNER ASKED FOR THESE OFF (both houses): paper hats on people's heads (R21), the garden gnome (M90), litter outside (the leaves
 // skittering about, M91; the paper aeroplane in the hedge, M97), puddles (M84), the washing line (M83), the bird feeder and its blue tits
@@ -41,7 +43,7 @@ const HOMES = {
 // (and the ones that take longest to make: in the headset's hallway each of these has a picture to itself, when you're stood still)
 const LONG = new Set(['R5', 'R25', 'R19', 'R6', 'R24', 'R9', 'R12', 'M42', 'M23', 'M38', 'M43', 'M8', 'M65', 'M30', 'M32', 'M51', 'M53', 'M6', 'M52', 'M81', 'M82', 'M12', 'M44']);
 const BIG = ['M66', 'M53', 'M46', 'M13', 'M42', 'M67', 'M22', 'M43', 'M63', 'M36', 'M14', 'M16', 'M58', 'M38'];
-const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
+const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3], ['air', buildAir]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
 
 // THE HOUSE AS IT WAS BUILT: [each of the level's own shapes, where it stood, its points, its colour], written down as soon as it's finished (main.js), before there's anybody in it and before anything's moved. The map of
@@ -59,7 +61,7 @@ const whole = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const 
 function* printHouse(meshes, room, R) {
   const L = [];
   for (const m of meshes) { const g = m.geometry, mt = m.material; START(); points(m.matrixWorld.elements, 0, 16); whole([mt.color ? mt.color.getHex() : -1, mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0], 0, 2);
-    for (const a of [g.attributes.position, g.attributes.color, g.index]) { whole([a ? a.count : -1], 0, 1); if (!a) continue; const A = a === g.index && g.userData.asBuilt ? g.userData.asBuilt : a.isInterleavedBufferAttribute ? a.data.array : a.array, go = A instanceof Float32Array ? points : whole, n = A.length; for (let i = 0; i < n; i += 65536) { go(A, i, Math.min(n, i + 65536)); yield 1; } }
+    for (const a of [g.attributes.position, g.attributes.color, g.userData.asBuilt === 0 ? null : g.index]) { whole([a ? a.count : -1], 0, 1); if (!a) continue; const A = a === g.index && g.userData.asBuilt ? g.userData.asBuilt : a.isInterleavedBufferAttribute ? a.data.array : a.array, go = A instanceof Float32Array ? points : whole, n = A.length; for (let i = 0; i < n; i += 65536) { go(A, i, Math.min(n, i + 65536)); yield 1; } }
     L.push(SAID()); }
   const F = [], W = Math.ceil(R.x1 - R.x0); for (const k in R) F.push(R[k]); for (let z = R.z0 + 0.5; z < R.z1; z++) { for (let i = 0; i < W; i++) { const x = R.x0 + 0.5 + i; F.push(room.floorAt ? room.floorAt(x, z) || 0 : 0, room.indoors && room.indoors(x, z) ? 1 : 0); } yield 1; } START(); points(F, 0, F.length); L.push(SAID());
   START(); const all = L.sort().join(); whole(Array.from(all, c => c.charCodeAt(0)), 0, all.length); return meshes.length + '.' + SAID(); }
@@ -100,7 +102,7 @@ export function initDetails(game) {
     const which = 'fin|map ' + D.place + (room.flingLane ? ' fling' : ''), key = which + '|' + (yield* printHouse(meshes, room, R)) + '|' + ver('js/xmas/details_core.js', 'js/xmas/details_find.js', `js/levels/${D.place}.js`); yield 1;
     let got; getData(key).then(r => { got = r || null; }, () => { got = null; }); while (got === undefined && !D.now) yield WAIT;
     D.map = new SurfaceMap(room, R, 0.05, got && got.map && got.map.floor); yield 1;
-    const back = D.mapKept = !!(got && got.map && D.map.putBack(got.map)); D.mapKey = key; if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(room.unseen ? meshes.concat(room.unseen) : meshes); more = true; } room.unseen = null; for (const m of meshes) delete m.geometry.userData.asBuilt;      // (unseen: the plainer tree the real-needled one stands in place of, and asBuilt: what it was joined to with it still in, so it's the same house as ever: levels/stand.js)
+    const back = D.mapKept = !!(got && got.map && D.map.putBack(got.map)); D.mapKey = key; if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(room.unseen ? meshes.concat(room.unseen) : meshes); more = true; } room.unseen = null; for (const m of meshes) delete m.geometry.userData.asBuilt;      // (unseen: the plainer tree the real-needled one stands in place of, and asBuilt: what it was joined to with it still in (0: it had no list of corners then), so it's the same house as ever: levels/stand.js)
     D.keepMap = () => { if (more) keepData(key, which, { map: D.map.toKeep(), finds }); more = false; };
     const bb = new THREE.Box3();
     for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); }      // (the pickups: nothing's put in, on or under them)
@@ -124,12 +126,13 @@ export function initDetails(game) {
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
     // (the sheet everything printed is on goes to the chip first, a strip a picture: it's 16 MB. What's printed isn't seen till it's all there, as before, and what never moves goes in after it)
+    if (game.modeId !== 'fling') jobs.push(() => still(D));      // (the clock, the switches' rockers, the windmill: last in, so they know which corners of the one big shape are theirs. moving_bits.js)
     jobs.push(function* () { yield* D.sheet(); yield* D.statics.steps(); yield 1; D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.sheet = function* () { const A = D.atlas, R = game.renderer; A.finish(); if (D.now || !R) return; let go = null, sent = false; inStrips(R, A.tex, () => new Promise(r => { go = r; }), 1).then(() => { sent = true; }, () => { sent = true; });
     for (yield WAIT; !sent; yield WAIT) { if (D.now) A.tex.needsUpdate = true; if (go) { const r = go; go = null; r(); } if (D.now) return; } };
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
-  D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
+  D.puffs = new Puffs(scene, 520, false);
   D.wind = { x: 0.35, z: -0.15 };
   let cur = null, most = 0;
   D.workMs = 0;
@@ -159,7 +162,7 @@ export function initDetails(game) {
         for (const c of D.culls) { const d2 = D.cam.distanceToSquared(c.o.position), v = d2 < (c.ind === ci ? c.r2 : 16); if (c.o.visible !== v) c.o.visible = v; } }      // (the other side of a wall: only close up, through a window)      // (small things far away aren't drawn: distance culling, not less detail)
       const prof = window.__detProf;
       for (const u of D.ups) if (u.on) { const tq = prof ? performance.now() : 0; try { u.fn(dt); if (prof) { const k = u.id || '?'; prof[k] = (prof[k] || 0) + performance.now() - tq; } } catch (e) { console.warn('details tick', e); u.on = false; u.pos = u.pos || D.cam.clone().setY(-999); } }
-      D.puffs.update(dt, D.wind); D.motes.update(dt, D.wind);
+      D.puffs.update(dt, D.wind);
     },
   };
   return api;

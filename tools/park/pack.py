@@ -1,5 +1,6 @@
 # Packs the park's layers (work/<name>_c.png and _n.png, 1024 square) into assets/park/ for js/levels/park_mat.js, and writes its table of them there.
 #   python pack.py        (needs numpy pillow, and astc-encoder-py: the python that has it)      QUICK=1: rough and fast, only to have a look
+#   ONLY=tarmac,kerb python pack.py        just those (the only ones that have to be in work/), put in among the rest as they are in assets/park/
 #   park.lo.tex / park.hi.tex    phones and headsets (ASTC, straight to the chip), gzip: [length of the list, 4 bytes][the list, JSON][every size of picture, all its layers one after another]: 256 and smaller / 1024 and 512
 #   park.lo.web / park.hi.web    computers: the same start (not gzipped), then a WebP for each layer: 256 / 1024
 # Every picture goes in upside down (the bottom row first), so v goes up the picture.
@@ -54,6 +55,27 @@ def main():
             for p in P[k]: b = webp(p[j]); pics.append([wo, len(b)]); web.append(b); wo += len(b)
             whead[k] = dict(size=SIZE >> j, depth=len(P[k]), pics=pics)
         for f, h, b, z in ((f'park.{w}.tex', head, blobs, True), (f'park.{w}.web', whead, web, False)): F[f], n = write(os.path.join(OUT, f), h, b, z); print(f, round(n / 1e6, 2), 'MB', flush=True)
-    s = open(JS).read(); t = 'const TABLE = [%s], BUMPY = %d, FILES = %s;' % (', '.join(json.dumps([q['n'], q['m'], q['bump'], q['wander'], plain[i]]) for i, q in enumerate(T)), len(L['n']), json.dumps(F)); s = re.sub(r'(/\*<pack>\*/).*?(/\*</pack>\*/)', lambda m: m[1] + t + m[2], s, flags=re.S); open(JS, 'w').write(s)
-    print(len(L['c']), 'colour layers,', len(L['n']), 'with bumps; on the chip:', round(packed / 1e6, 1), 'MB packed (phones, headsets),', round(unpacked / 1e6), 'MB unpacked (computers)')
-main()
+    table(plain, F); print(len(L['c']), 'colour layers,', len(L['n']), 'with bumps; on the chip:', round(packed / 1e6, 1), 'MB packed (phones, headsets),', round(unpacked / 1e6), 'MB unpacked (computers)')
+def table(plain, F):
+    L = {'n': [t['n'] for t in T if not t.get('flat')]}; s = open(JS).read(); t = 'const TABLE = [%s], BUMPY = %d, FILES = %s;' % (', '.join(json.dumps([q['n'], q['m'], q['bump'], q['wander'], plain[i]]) for i, q in enumerate(T)), len(L['n']), json.dumps(F)); s = re.sub(r'(/\*<pack>\*/).*?(/\*</pack>\*/)', lambda m: m[1] + t + m[2], s, flags=re.S); open(JS, 'w').write(s)
+def only(names):
+    at = {'c': [t['n'] for t in T], 'n': [t['n'] for t in T if not t.get('flat')]}; new = {(n, k): sizes(read(n, k), k == 'c') for n in names for k in 'cn'}; F = {}
+    old = json.loads(re.search(r'const TABLE = (\[\[.*?\]\]), BUMPY', open(JS).read()).group(1)); plain = [q[4] for q in old]
+    for n in names: plain[at['c'].index(n)] = int(''.join('%02x' % v for v in new[n, 'c'][-1][0, 0, :3]), 16)
+    for w in ('lo', 'hi'):
+        for ext in ('tex', 'web'):
+            f = f'park.{w}.{ext}'; d = open(os.path.join(OUT, f), 'rb').read(); d = gzip.decompress(d) if ext == 'tex' else d; n0 = struct.unpack('<I', d[:4])[0]; head = json.loads(d[4:4 + n0]); body = bytearray(d[4 + n0:])
+            if ext == 'tex':
+                for k in 'cn':
+                    for s, _, o, size in head[k]['levels']:
+                        one = size // head[k]['depth']
+                        for n in names: b = enc(next(p for p in new[n, k] if p.shape[0] == s), head[k]['block'], k == 'c'); assert len(b) == one, (n, k, s, len(b), one); i = o + at[k].index(n) * one; body[i:i + one] = b
+                F[f], size = write(os.path.join(OUT, f), head, [bytes(body)], True)
+            else:
+                web, o = [], 0
+                for k in 'cn':
+                    for i, (a, size) in enumerate(head[k]['pics']): n = at[k][i]; b = webp(next(p for p in new[n, k] if p.shape[0] == head[k]['size'])) if n in names else bytes(body[a:a + size]); head[k]['pics'][i] = [o, len(b)]; web.append(b); o += len(b)
+                F[f], size = write(os.path.join(OUT, f), head, web, False)
+            print(f, round(size / 1e6, 2), 'MB', flush=True)
+    table(plain, F)
+only(os.environ['ONLY'].split(',')) if os.environ.get('ONLY') else main()

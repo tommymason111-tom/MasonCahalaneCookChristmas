@@ -86,7 +86,7 @@ export class Pointer {
     this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0030, 1, 10, 1, true), new THREE.MeshBasicMaterial({ map: line, color: 0xffd98a, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false, side: THREE.DoubleSide })); this.beam.renderOrder = 9010;
     const dot = V.paint(0.1, 0.1, (q, W) => { q.clearRect(0, 0, W, W); const r = q.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.20, 'rgba(255,240,200,1)'); r.addColorStop(0.28, 'rgba(255,190,70,0.85)'); r.addColorStop(0.55, 'rgba(255,170,50,0.28)'); r.addColorStop(1, 'rgba(255,170,50,0)'); q.fillStyle = r; q.fillRect(0, 0, W, W); }, 1280);
     this.dot = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, transparent: true, depthWrite: false, depthTest: false, toneMapped: false, fog: false })); this.dot.renderOrder = 9011;
-    R.add(this.beam, this.dot); R.traverse(o => { quiet(o); o.frustumCulled = false; }); R.visible = false; this.side = 'right'; this.down = { left: true, right: true }; this.poses = {}; this.was = null; this.at = new THREE.Vector3();
+    R.add(this.beam, this.dot); R.traverse(o => { quiet(o); o.frustumCulled = false; }); R.visible = false; this.side = 'right'; this.k = 1; this.down = { left: true, right: true }; this.poses = {}; this.was = null; this.at = new THREE.Vector3();
   }
   hide() { this.root.visible = false; this.was = null; this.down.left = this.down.right = true; this.poses = {}; }      // (a trigger that's already pulled when it comes back doesn't count)
   // what's that hand pointing at? (in: where it lands)
@@ -103,8 +103,8 @@ export class Pointer {
     if (!X[this.side]) this.side = this.side === 'right' ? 'left' : 'right'; const me = X[this.side]; this.poses = me ? { [this.side]: POSE.point, [this.side === 'right' ? 'left' : 'right']: POSE.rest } : {};
     if (!me || !me.grip.visible) { this.root.visible = false; this.last = -1; return { hot: -1, pressed: null }; }
     const i = this.ray(me, things, this.at), from = fingerTip(this.side, _a) || _a.setFromMatrixPosition(me.ctrl.matrixWorld), to = i >= 0 ? _c.copy(this.at) : _c.setFromMatrixPosition(me.ctrl.matrixWorld).add(_d.set(0, 0, -1).transformDirection(me.ctrl.matrixWorld).multiplyScalar(this.reach || 1.3));
-    _b.subVectors(to, from); const L = _b.length(); this.root.visible = L > 0.01; if (L > 0.01) { this.beam.position.copy(from).addScaledVector(_b, 0.5); this.beam.quaternion.setFromUnitVectors(UP, _b.multiplyScalar(1 / L)); this.beam.scale.set(1, L, 1); this.beam.material.opacity = i >= 0 ? 1 : 0.55; }
-    this.dot.visible = i >= 0; if (i >= 0) { this.dot.position.copy(this.at); this.dot.scale.setScalar(THREE.MathUtils.clamp(0.036 * L, 0.024, 0.07)); }
+    _b.subVectors(to, from); const L = _b.length(), S = this.k; this.root.visible = L > 0.01 * S; if (L > 0.01 * S) { this.beam.position.copy(from).addScaledVector(_b, 0.5); this.beam.quaternion.setFromUnitVectors(UP, _b.multiplyScalar(1 / L)); this.beam.scale.set(S, L, S); this.beam.material.opacity = i >= 0 ? 1 : 0.55; }
+    this.dot.visible = i >= 0; if (i >= 0) { this.dot.position.copy(this.at); this.dot.scale.setScalar(THREE.MathUtils.clamp(0.036 * L, 0.024 * S, 0.07 * S)); }
     const now = i >= 0 ? things[i] : null; if (now && now !== this.was) buzz(me, 0.25, 18); this.was = now; this.last = i;
     if (pressed && now) buzz(me, 0.7, 45); return { hot: i, pressed: pressed && now ? now : null };
   }

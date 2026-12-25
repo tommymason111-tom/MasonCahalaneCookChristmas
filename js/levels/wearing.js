@@ -23,3 +23,8 @@ export function dress(leaf, list, clear = true) {
 // WHAT'S BEHIND A DOOR, drawn only while it's open at all: hanging clothes, edge on, are thinner than a dot of the picture from across the room, and
 // specks of them showed through the shut door. (And nothing's drawn that can't be seen.) Nothing's asked while the door's still
 export function behind(door, group) { if (!door || !group) return; const sync = door.sync; group.visible = door.t > 0.001; door.sync = function () { sync.call(this); group.visible = this.t > 0.001; }; }
+// A drawer whose front has been made again: the new front goes on over the old drawer, whose contents (and old front) are drawn only while it's open at all
+export function drawer(leaf, inside, front, ry) {
+  if (!dress(leaf, [[has(front) ? front : inside, 0, 0, 0, ry]])) return false; if (!has(front) || !has(inside)) return true;
+  const g = new THREE.Group(); (leaf.group || leaf).add(g); dress(g, [[inside, 0, 0, 0, ry]]); behind(leaf, g); return true;
+}
