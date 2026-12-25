@@ -23,6 +23,8 @@ export class Body {
 
   // ---------------------------------------------------------------- a suit's on, or it's off
   on() { if (this.live) return; this.live = true; if (!this.street) { this.street = new Street(this.H); if (!this.room.park) this.FLY = ALONG; } this.street.on(); if (!this.tops) this.tops = new Tops(this.room); this.fresh = true; this.own = false; this.air = 'walk'; this.vel.set(0, 0, 0); const p = this.p; p.stride = QUICK; p.jump = () => this.H.jump(); this.stood(); }
+  // (how high everything is, worked out before anybody's looking for somewhere to come down)
+  async known() { if (!this.tops) this.tops = new Tops(this.room); await this.tops.ahead(() => this.H.room(0)); }
   // (up in the air when it comes off: he's put down on the ground under him, and never left on a roof. quick: he's into another one, and he stays where he is)
   off(quick = false) { this.unsuit(); if (!quick && this.street) this.street.off(); }
   done() { if (this.street) this.street.dispose(); }
