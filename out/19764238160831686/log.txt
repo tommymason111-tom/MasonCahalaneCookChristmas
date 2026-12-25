@@ -1,2 +1,0 @@
-fmP 16s {"ms":9.4,"ms2":4.6,"cast":"lisa 7.0,-2.3 | joan 6.1,1.1 | charli 0.1,-0.4 | karen 7.2,0.4 | paul 3.2,-0.7 | michael 3.5,0.0 | sophie 6.2,0.3 | jimmy 7.6,-1.5","extras":null,"again":3.6}
-fmP 16s PROBLEMS 2 warning sharper: strips could not be checked
