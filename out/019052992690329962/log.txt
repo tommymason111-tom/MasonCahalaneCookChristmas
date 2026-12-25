@@ -1,9 +1,0 @@
-FvrT 25s visit 1: picked to in 9.2 s; pictures looked at 272; [ms in | in the house | all of them ready to draw | still to come | why not]
-FvrT 25s    0 ms: 8|8|0|
-FvrT 25s    how far from you (m): joan 6, lisa 5.7, tommy 3.4, charli 1.3, paul 15.9, michael 3.7, sophie 9.7, jimmy 17.5
-FvrT 25s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   warning park, the far view Error: called off
-    at CALLED_OFF (http://localhost:34287/js/pace.js?v=196c22db0b:24:43)
-    at step (http://localhost:34287/js/pace.js?v=196c22db0b:29:73)
-    at async Park.distance (http://localhos
