@@ -1,2 +1,3 @@
 lg2_blgo4 24s SAYS sharper: strips could not be checked
 lg2_blgo4 25s SAYS sharper: strips could not be checked
+lg2_blgo4 37s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":14692}
