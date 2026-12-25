@@ -8,3 +8,9 @@ FB2q 148s half {"r":{"who":"ivy","y":true,"ms":3.2,"sim":5,"n":3,"comp":"0111122
 FB2q 155s half_lie {"r":1.24,"t":3.4,"still":1.2,"gone":[["ivy",false,10,"anim",71.4]]}
 FB2q 169s bang {"r":{"who":"barry","y":true,"ms":2.7,"sim":5.3,"n":6,"comp":"00122334455","tris":23999,"lod":1,"cuts":[[2,0.022,0.5],[3,0.125,-4.57],[5,0.206,3.03],[7,0.137,4.42],[9,0.137,3.68]],"joints":[0,5]}}
 FB2q 179s bang_lie {"r":2.24,"t":3.4,"still":1.1,"gone":[["barry",false,10,"anim",75.7]]}
+FB2q 192s leg {"r":{"who":"len","y":true,"ms":6.5,"sim":10.2,"n":2,"comp":"00000000011","tris":24000,"lod":1,"cuts":[[9,0.113,0.89]],"joints":[0,9]}}
+FB2q 200s leg_lie {"r":1.98,"t":3.4,"still":1.2,"gone":[["len",false,10,"anim",79.9]]}
+FB2q 204s no {"fam":"lisa:false joan:false tommy:false charli:false karen:false paul:false michael:false sophie:false teddy:false","off":false,"left":0,"r":{"who":"barry","y":true,"ms":2.5,"sim":4.6,"n":2,"comp":"01111110000","tris":23999,"lod":1,"cuts":[[1,0.247,-1.21]],"joints":[0,9]},"after":[0,false,10,["say"]],"gone":6,"stands":0,"upd":1.1,"joints":0}
+FB2q 204s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
