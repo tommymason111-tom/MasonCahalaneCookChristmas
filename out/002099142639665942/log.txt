@@ -1,0 +1,3 @@
+J1p 63s {"antics":true,"moving":24,"extras":"sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase phone scooter plug headset stars clubhouse decor glue","traffic":false,"parts":{"op-letterbox:letterbox":1,"op-doorbell:button":1,"wheelie-bin:wheelie bin":1,"sb-pedalbin:bin lid":1,"sb-pedalbin:pedal":1,"steamer:pan lid":1,"sb-loo:lid":2,"sb-loo:flush":2,"sc-looroll:paper":1,"sc-towelring:towel ring":1,"sc-standmirror:mirror":1,"sc-curtain:curtain":2,"chimes:wind chimes":1,"pendulum:pendulum":1,"fan:fan":2,"light cord:light cord":2,"light switch:light switch":2,"windmill:windmill":1}}
+J1p 64s again {"again":8,"antics":true,"moving":true,"nowhere":false}
+J1p 64s no errors
