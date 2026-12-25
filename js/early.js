@@ -17,7 +17,8 @@ function quick(R) {
   R.compile = function (o, cam, into = null) {
     if (!into || into === o || !into.isScene || !G || G.scene !== into) return real.call(this, o, cam, into); const t = performance.now(); if (of !== into || t - at > 330) { of = into; at = t; L = []; into.traverse(q => { if (q.isLight) L.push(q); }); }
     into.traverseVisible = (f) => { for (const l of L) { let q = l; while (q && q !== into && q.visible) q = q.parent; if (q === into && into.visible) f(l); } };
-    const was = this.getRenderTarget, T = to; if (T && !this.xr.isPresenting) this.getRenderTarget = () => T; try { return real.call(this, o, cam, into); } finally { this.getRenderTarget = was; delete into.traverseVisible; if (!G) { L = []; of = null; } }
+    // (and afterwards it's pointed where it really was. Something shiny has its reflections turned into a cube on the way, which "goes back to where it was pointed": by the answer above, so it was left drawing into look.js's own picture for good, and the screen stuck on the last house)
+    const was = this.getRenderTarget, T = to, at0 = was.call(this), face = this.getActiveCubeFace(), mip = this.getActiveMipmapLevel(); if (T && !this.xr.isPresenting) this.getRenderTarget = () => T; try { return real.call(this, o, cam, into); } finally { this.getRenderTarget = was; if (was.call(this) !== at0) this.setRenderTarget(at0, face, mip); delete into.traverseVisible; if (!G) { L = []; of = null; } }
   };
 }
 // just the shaders of it (true: they're made, and it's still wanted)
