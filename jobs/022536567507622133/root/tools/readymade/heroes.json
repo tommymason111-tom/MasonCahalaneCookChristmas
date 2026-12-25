@@ -1,0 +1,6 @@
+{
+  "what": "the heroes' shelves: SuperJim's hands, SpiderJim's cords and hook and glue, JimCrawler's smoke and hat, Jimtry's flowers, the things to aim at, the trunk, and the little pictures of their moves",
+  "make": "node tools/suits/shelf.mjs LIBS",
+  "files": ["assets/suits/mighty.shelf", "assets/suits/tinsel.shelf", "assets/suits/snow.shelf", "assets/suits/sunny.shelf", "assets/suits/sky.shelf", "assets/suits/trunk.shelf"],
+  "from": ["tools/suits/shelf.mjs", "js/xmas/hero/shelf.js", "js/xmas/hero/suit_work.js", "js/xmas/hero/tinsel_look.js", "js/xmas/hero/tinsel_stick.js", "js/xmas/hero/tinsel_more.js", "js/xmas/hero/snow_look.js", "js/xmas/hero/snow_hat.js", "js/xmas/hero/sunny_things.js", "js/xmas/hero/kit.js", "js/xmas/hero/beams.js", "js/xmas/hero/wardrobe.js", "js/xmas/hero/movepics.js", "js/xmas/hero/badges.js", "js/xmas/hero/card.js"]
+}
