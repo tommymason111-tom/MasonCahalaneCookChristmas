@@ -1,9 +1,0 @@
-XfS 34s built
-XfS 48s 0 sandybay picture 32292 turned 38898 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":199,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":307,"textures":218}}
-XfS 92s 1 tewkes picture 34184 turned 42137 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":610,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":351,"textures":223}}
-XfS 115s 2 sandybay picture 31815 turned 38113 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":1025,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":273,"textures":209}}
-XfS 149s 3 tewkes picture 35102 turned 43146 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":1422,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":314,"textures":219}}
-XfS 175s 4 sandybay picture 31929 turned 38089 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":1826,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":275,"textures":216}}
-XfS 207s 5 tewkes picture 33746 turned 42433 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":2223,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":306,"textures":220}}
-XfS 207s done
-XfS 207s no errors

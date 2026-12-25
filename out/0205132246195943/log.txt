@@ -19,3 +19,28 @@ n10_sandybay 87s kitchen_b draws 311 triangles 795494
 n10_sandybay 89s hall_a draws 337 triangles 985604
 n10_sandybay 91s hall_b draws 210 triangles 616357
 n10_sandybay 92s corridor_a draws 211 triangles 849796
+n10_sandybay 94s corridor_b draws 276 triangles 731892
+n10_sandybay 96s bathroom_a draws 256 triangles 898770
+n10_sandybay 98s bathroom_b draws 202 triangles 592709
+n10_sandybay 101s redBedroom_a draws 356 triangles 1020063
+n10_sandybay 102s redBedroom_b draws 161 triangles 453391
+n10_sandybay 104s ensuite_a draws 351 triangles 992019
+n10_sandybay 106s ensuite_b draws 197 triangles 559636
+n10_sandybay 108s yellowBedroom_a draws 317 triangles 994898
+n10_sandybay 110s yellowBedroom_b draws 175 triangles 508648
+n10_sandybay 112s bedrooms_a draws 306 triangles 985919
+n10_sandybay 114s bedrooms_b draws 193 triangles 514805
+n10_sandybay 116s deck_a draws 334 triangles 984638
+n10_sandybay 118s deck_b draws 354 triangles 888484
+n10_sandybay 121s garden_a draws 364 triangles 1045993
+n10_sandybay 123s garden_b draws 345 triangles 876922
+n10_sandybay 125s lawn_a draws 319 triangles 902356
+n10_sandybay 126s lawn_b draws 279 triangles 716974
+n10_sandybay 128s sheds_a draws 373 triangles 1053880
+n10_sandybay 130s sheds_b draws 149 triangles 366282
+n10_sandybay 132s drive_a draws 324 triangles 1005745
+n10_sandybay 134s drive_b draws 229 triangles 639360
+n10_sandybay 136s front_a draws 321 triangles 985563
+n10_sandybay 140s front_b draws 328 triangles 951435
+n10_sandybay 140s programs after 152
+n10_sandybay 140s PROBLEMS 1 warning sharper: strips could not be checked
