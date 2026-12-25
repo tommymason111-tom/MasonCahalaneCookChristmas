@@ -1,2 +1,12 @@
 C2b 10s old SAYS sharper: strips could not be checked
 C2b 135s old in ice true food 30 neighbours 0 walls true hide undefined shaders 198 tier undefined garden 3.3,-12.1
+C2b 277s new in ice true food 30 neighbours 1 walls true hide undefined shaders 199 tier undefined garden 3.3,-12.1
+C2b 351s AS IT IS old        usual 15.80 (each go 21.7 15.9 17.3 14.7 13.6) 1 in 20 26.10 over 13.9 68.0% of 384 | 242 draws 1085k tris, shapes sent 33k a picture | neighbours 0/0 0/0 0/0 0/0 0/0
+C2b 351s AS IT IS new        usual 16.60 (each go 23.0 15.6 16.0 20.1 13.4) 1 in 20 26.90 over 13.9 73.2% of 365 | 218 draws 1086k tris, shapes sent 32k a picture | neighbours 1/1 1/1 1/1 1/1 1/1
+C2b 351s AS IT IS new        v old, go by go: middle -0.20 (-1.3 -0.3 -0.2 1.3 5.4)
+C2b 351s AS IT IS new-ice    usual 16.30 (each go 15.4 17.0 18.5 14.4 16.3) 1 in 20 24.60 over 13.9 76.6% of 367 | 206 draws 1028k tris, shapes sent 33k a picture | neighbours 1/1 1/1 1/1 1/1 1/1
+C2b 351s AS IT IS new-ice    v old, go by go: middle 1.10 (-6.3 -0.3 1.1 1.2 2.7)
+C2b 351s AS IT IS new-food   usual 15.70 (each go 16.5 17.9 14.2 16.5 13.5) 1 in 20 24.60 over 13.9 69.1% of 382 | 203 draws 1009k tris, shapes sent 33k a picture | neighbours 1/1 1/1 1/1 1/1 1/1
+C2b 351s AS IT IS new-food   v old, go by go: middle -0.10 (-5.2 -3.1 -0.1 1.8 2.0)
+C2b 351s old 0 sent home
+C2b 351s new 1 sent home
