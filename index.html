@@ -199,7 +199,7 @@
     "./js/xmas/club_telly.js": "./js/xmas/club_telly.js?v=3984efa316",
     "./js/xmas/club_things.js": "./js/xmas/club_things.js?v=7606bb2cd0",
     "./js/xmas/club_tree.js": "./js/xmas/club_tree.js?v=8906e25061",
-    "./js/xmas/crash.js": "./js/xmas/crash.js?v=82e1811f6f",
+    "./js/xmas/crash.js": "./js/xmas/crash.js?v=bf35844689",
     "./js/xmas/crash_break.js": "./js/xmas/crash_break.js?v=9c3628df8b",
     "./js/xmas/crash_fx.js": "./js/xmas/crash_fx.js?v=86998ace51",
     "./js/xmas/crash_over.js": "./js/xmas/crash_over.js?v=6ba6d1aaf4",
@@ -369,8 +369,8 @@
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=a5a0a1ea42",
     "./js/xmas/life.js": "./js/xmas/life.js?v=8b1ea2cd2e",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=88f8ed3861",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=7bc57afda3",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=f489c112b6",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=c847339d07",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=e6b18c921b",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=171f58f11d",
     "./js/xmas/music_follow.js": "./js/xmas/music_follow.js?v=bee7d5a565",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
@@ -422,6 +422,9 @@
     "./js/xmas/teddyvoice.js": "./js/xmas/teddyvoice.js?v=0be07a8677",
     "./js/xmas/testroom.js": "./js/xmas/testroom.js?v=ce6cd673f9",
     "./js/xmas/tipsy.js": "./js/xmas/tipsy.js?v=74e3e4dadb",
+    "./js/xmas/traffic.js": "./js/xmas/traffic.js?v=88589bbcf9",
+    "./js/xmas/traffic_look.js": "./js/xmas/traffic_look.js?v=504da8b0e1",
+    "./js/xmas/traffic_ways.js": "./js/xmas/traffic_ways.js?v=b2dd4a8bfa",
     "./js/xmas/turbo.js": "./js/xmas/turbo.js?v=5a8235f55c",
     "./js/xmas/vrbook.js": "./js/xmas/vrbook.js?v=f42d198c56",
     "./js/xmas/vrcards.js": "./js/xmas/vrcards.js?v=e929cdd1a2",
@@ -442,12 +445,12 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=f489c112b6">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=e6b18c921b">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/book.js?v=3fb44ca99b">
   <link rel="modulepreload" href="./js/xmas/fingermarks.js?v=e0518f32c1">
-  <link rel="modulepreload" href="./js/xmas/main.js?v=7bc57afda3">
+  <link rel="modulepreload" href="./js/xmas/main.js?v=c847339d07">
   <link rel="modulepreload" href="./js/xmas/ledger.js?v=a5a0a1ea42">
   <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
   <link rel="modulepreload" href="./js/xmas/bar.js?v=c8704c3c3c">
@@ -620,7 +623,7 @@
   <link rel="modulepreload" href="./js/xmas/satnav.js?v=e5686e006d">
   <link rel="modulepreload" href="./js/xmas/wheel.js?v=b1e54d1eb7">
   <link rel="modulepreload" href="./js/xmas/turbo.js?v=5a8235f55c">
-  <link rel="modulepreload" href="./js/xmas/crash.js?v=82e1811f6f">
+  <link rel="modulepreload" href="./js/xmas/crash.js?v=bf35844689">
   <link rel="modulepreload" href="./js/xmas/car_family.js?v=ef14123004">
   <link rel="modulepreload" href="./js/xmas/dashkit.js?v=ba42c3a45a">
   <link rel="modulepreload" href="./js/xmas/chocshapes.js?v=67ea42f27e">
@@ -717,7 +720,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.102.0';
+    window.GAME_BUILD = '2.103.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -1504,7 +1507,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=f489c112b6"></script>
-  <script type="module" src="./js/xmas/main.js?v=7bc57afda3"></script>
+  <script type="module" src="./js/xmas/menu.js?v=e6b18c921b"></script>
+  <script type="module" src="./js/xmas/main.js?v=c847339d07"></script>
 </body>
 </html>
