@@ -31,3 +31,16 @@ Pe8n3b 166s    choosing: 349 pictures, gap middle 28 1in20 58 worst 119, over 50
 Pe8n3b 166s    lights: 659 pictures, gap middle 49 1in20 160 worst 335, over 50: 317 over 100: 99; own middle 5.1
 Pe8n3b 166s    house: 24 pictures, gap middle 119 1in20 159 worst 201, over 50: 24 over 100: 17; own middle 67.0
 Pe8n3b 166s    own in the house, each half second: 55.5 96.4 85.1 37.8 84.8 66.9
+Pe8n3b 235s OLD karen:sandybay:hangry: button at 5 s, title 1500 ms, last card at 12538; IN 45052 ms after the last card, 8 there
+Pe8n3b 235s    TITLE: 1507 ms, fair 895 (ran 865, stood in line 612; graphics ran 781, in line 947)
+Pe8n3b 235s    CARDS: 12542 ms, fair 7403 (ran 6752, stood in line 5139; graphics ran 5483, in line 6355)
+Pe8n3b 235s    AFTER THE LAST: 44929 ms, fair 29504 (ran 27227, stood in line 15425; graphics ran 18164, in line 21139)
+Pe8n3b 235s    FIRST SECONDS: 3344 ms, fair 2828 (ran 2676, stood in line 516; graphics ran 527, in line 518)
+Pe8n3b 235s    157 shaders; early 
+Pe8n3b 235s    marks: menu-done -6213, models-in -6199, hall -5991, hall-made -5384, level -4414, hall-hands -2572, hall-up -1573, vr-click 93, vr-session 104, hall-all 261, level 6528, go 11290, atlas 22099, spawns 22719, photos 23363, light 28720, warmup 28721, warm-tex 32940, warm-refl 37602, warm-geo 37602, warm-frame 40160, family 40229, in-joan 40240, ready 40308, in-lisa 41108, in-tommy 42311, in-charli 43421, in-paul 44177, in-michael 45154, in-sophie 45829, in-jimmy 46753, photos-late 47576, details 47784, all-in 47810, ready 47815, left-done 51861, walls 52639, sent 53819, rehearsed 57435, vr-frame 57453
+Pe8n3b 235s    choosing: 213 pictures, gap middle 48 1in20 135 worst 406, over 50: 97 over 100: 24; own middle 8.0
+Pe8n3b 235s    lights: 709 pictures, gap middle 55 1in20 134 worst 430, over 50: 400 over 100: 92; own middle 5.4
+Pe8n3b 235s    house: 32 pictures, gap middle 93 1in20 154 worst 176, over 50: 31 over 100: 12; own middle 62.6
+Pe8n3b 235s    own in the house, each half second: 46.2 54.6 74.7 56.3 63.9 65.9
+Pe8n3b 235s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
