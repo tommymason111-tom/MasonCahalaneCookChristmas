@@ -1,0 +1,3 @@
+XPR 12s open
+XPR 14s CON sharper: strips could not be checked
+XPR 19s CON sharper: strips could not be checked
