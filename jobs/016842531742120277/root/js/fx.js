@@ -26,6 +26,7 @@ export class Crumbs {
   }
 
   burst(pos, colors, count = 22, speed = 1.6, dir = null) {
+    const C = this._cs || (this._cs = []), nc = colors.length; for (let k = 0; k < nc && k < count; k++) (C[k] || (C[k] = new THREE.Color())).set(colors[k]);      // (each colour's name read once, not once a crumb)
     for (let k = 0; k < count; k++) {
       const i = this.next; this.next = (this.next + 1) % MAX_CRUMBS;
       this.p[i * 3] = pos.x; this.p[i * 3 + 1] = pos.y; this.p[i * 3 + 2] = pos.z;
@@ -35,7 +36,7 @@ export class Crumbs {
       this.v[i * 3] = vx * s; this.v[i * 3 + 1] = vy * s; this.v[i * 3 + 2] = vz * s;
       this.life[i] = 0.9 + Math.random() * 0.8;
       this.size[i] = 0.5 + Math.random() * 1.2;
-      this.mesh.setColorAt(i, this._c.set(colors[k % colors.length]));
+      this.mesh.setColorAt(i, C[k % nc]);
     }
     this.mesh.instanceColor.needsUpdate = true;
     this.active = 2.0;

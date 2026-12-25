@@ -43,7 +43,7 @@ export class ClubThings {
   // what that ray's on: the nearest spot (ease: how much bigger everything counts as, a metre away and further)
   pick(ease = 0) {
     AIM.s = null; AIM.t = 1e9; for (const s of this.spots) { if (s.on && !s.on()) continue; const x = _o.x - s.at.x, z = _o.z - s.at.z, a = x * s.c - z * s.s, b = _o.y - s.at.y, c = x * s.s + z * s.c, da = _d.x * s.c - _d.z * s.s, db = _d.y, dc = _d.x * s.s + _d.z * s.c, D = Math.hypot(a, b, c); if (D > s.far + s.size) continue; const e = ease * (0.4 + D * 0.6);
-      let lo = 0, hi = s.far; for (const [p, q, h] of [[a, da, s.half.x + e], [b, db, s.half.y + e], [c, dc, s.half.z + e]]) { if (Math.abs(q) < 1e-6) { if (Math.abs(p) > h) hi = -1; continue; } const t0 = (-h - p) / q, t1 = (h - p) / q; lo = Math.max(lo, Math.min(t0, t1)); hi = Math.min(hi, Math.max(t0, t1)); } if (hi < lo || lo >= AIM.t) continue; AIM.t = lo; AIM.s = s; }
+      let lo = 0, hi = s.far; for (let k = 0; k < 3; k++) { const p = k ? k > 1 ? c : b : a, q = k ? k > 1 ? dc : db : da, h = (k ? k > 1 ? s.half.z : s.half.y : s.half.x) + e; if (Math.abs(q) < 1e-6) { if (Math.abs(p) > h) hi = -1; continue; } const t0 = (-h - p) / q, t1 = (h - p) / q; lo = Math.max(lo, Math.min(t0, t1)); hi = Math.min(hi, Math.max(t0, t1)); } if (hi < lo || lo >= AIM.t) continue; AIM.t = lo; AIM.s = s; }
     if (AIM.s) AIM.at.copy(_d).multiplyScalar(AIM.t).add(_o); return AIM.s ? AIM : null;
   }
   // what a hand's on: right at it, it's that, whichever way the controller's pointing; or what it points at; or, up high, what it's nearly at
