@@ -3,3 +3,13 @@ a20.1 55s h road draws 542 triangles 2280850 mid 544,2290448 {"walls":630,"near"
 a20.1 55s v road draws 368 triangles 909821 
 a20.1 75s h kerb draws 481 triangles 2110778 mid 481,2110778 {"walls":630,"near":48,"from":36,"asked":286,"hid":50,"ready":true}
 a20.1 75s v kerb draws 312 triangles 872121 
+a20.1 92s h drive draws 375 triangles 1237652 mid 379,1256852 {"walls":630,"near":48,"from":36,"asked":231,"hid":46,"ready":true}
+a20.1 92s v drive draws 303 triangles 772301 
+a20.1 105s h far draws 263 triangles 741054 mid 263,741058 {"walls":630,"near":48,"from":36,"asked":145,"hid":16,"ready":true}
+a20.1 105s v far draws 135 triangles 349439 
+a20.1 124s h sky draws 459 triangles 1728784 mid 459,1728788 {"walls":630,"near":48,"from":36,"asked":285,"hid":57,"ready":true}
+a20.1 124s v sky draws 335 triangles 913034 
+a20.1 145s h x_rail draws 316 triangles 1504385 mid 316,1504385 {"walls":630,"near":48,"from":36,"asked":172,"hid":19,"ready":true}
+a20.1 145s v x_rail draws 163 triangles 725208 
+a20.1 145s memory {"geometries":542,"textures":384}
+a20.1 145s PROBLEMS 1 warning sharper: strips could not be checked

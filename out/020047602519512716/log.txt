@@ -1,0 +1,22 @@
+Pi1n1b 32s NEW karen:tewkes:hangry: button at 7 s, title 1500 ms, last card at 10144; IN 9643 ms after the last card, 8 there
+Pi1n1b 32s    TITLE: 1507 ms, fair 761 (ran 390, stood in line 746; graphics ran 2298, in line 4561)
+Pi1n1b 32s    CARDS: 10134 ms, fair 6357 (ran 3218, stood in line 3777; graphics ran 11730, in line 19342)
+Pi1n1b 32s    AFTER THE LAST: 9630 ms, fair 7636 (ran 4710, stood in line 1994; graphics ran 6422, in line 3884)
+Pi1n1b 32s    FIRST SECONDS: 3083 ms, fair 2523 (ran 1587, stood in line 560; graphics ran 1707, in line 1016)
+Pi1n1b 32s    153 shaders; early 61; rehearsed 130.7 40.1 28 28.5 46.5 29.1 24.1 29.2 44.6 22.5 30.2 23.4 29.8 13.3 35.9 34.2 32.4 26.8 12.6 23.2 26.6 34.8 18.8 30.6 36.9 32.7
+Pi1n1b 32s    marks: menu-done -7921, models-in -7915, hall -7789, hall-made -7546, begun -6277, files -6274, level -6201, hall-hands -3115, hall-up -1596, vr-click 14, vr-session 16, hall-all 208, atlas 6506, spawns 6637, changed 6831, put-away 6839, cleared 6889, begun 6890, files 7973, level 8016, go 9845, atlas 11387, spawns 11502, photos 11571, light 12966, warmup 12967, family-ahead 12969, details 12969, compiled 15174, linked 15213, warm-tex 15420, warm-refl 17102, warm-geo 17102, warm-frame 17842, made 17849, waiting 17849, chosen 17849, family 17849, in-joan 17850, in-lisa 17854, in-tommy 17855, in-charli 17856, in-paul 17862, in-michael 17881, in-sophie 17882, in-jimmy 17883, photos-late 17884, all-in 17910, ready 17911, ready 17915, left-done 17930, walls 18055, sent 18373, nearly 19618, rehearsed 19618, vr-frame 19627
+Pi1n1b 32s    choosing: 329 pictures, gap middle 27 1in20 63 worst 149, over 50: 37 over 100: 3; own middle 1.6
+Pi1n1b 32s    lights: 498 pictures, gap middle 17 1in20 39 worst 97, over 50: 9 over 100: 0; own middle 1.0
+Pi1n1b 32s    house: 109 pictures, gap middle 26 1in20 40 worst 56, over 50: 2 over 100: 0; own middle 13.3
+Pi1n1b 32s    own in the house, each half second: 15.7 16.9 11.5 12.0 12.0 14.0
+Pi1n1b 57s OLD karen:tewkes:hangry: button at 3 s, title 1500 ms, last card at 9743; IN 6859 ms after the last card, 8 there
+Pi1n1b 57s    TITLE: 1506 ms, fair 1027 (ran 959, stood in line 479; graphics ran 1028, in line 450)
+Pi1n1b 57s    CARDS: 9810 ms, fair 7465 (ran 4781, stood in line 2345; graphics ran 6237, in line 4257)
+Pi1n1b 57s    AFTER THE LAST: 6832 ms, fair 5125 (ran 3314, stood in line 1707; graphics ran 4285, in line 2831)
+Pi1n1b 57s    FIRST SECONDS: 3111 ms, fair 2668 (ran 1689, stood in line 443; graphics ran 1338, in line 678)
+Pi1n1b 57s    241 shaders; early 99,141; rehearsed 108.7 51.7 38.2 22.6 28.7 20.7 14.4 12.1 16.2 14.6 17.4 17.1 18.3 12.1 32.3 22.3 23.5 22.8 15.1 14.3 18.3 10.7 20.9 19 20.5 15.2
+Pi1n1b 57s    marks: menu-done -4257, models-in -4252, hall -4159, hall-made -3893, begun -2653, files -2651, level -2625, hall-hands -2277, hall-up -1667, vr-click 11, vr-session 13, hall-all 26, atlas 1182, spawns 1330, photos 1454, light 2903, warmup 2903, family-ahead 2904, details 2915, compiled 3682, linked 3721, warm-tex 3722, changed 6529, warm-refl 6533, put-away 6541, cleared 6572, begun 6572, files 7323, level 7339, go 9461, atlas 10397, spawns 10484, photos 10527, light 10816, warmup 10817, family-ahead 10817, details 10818, compiled 12836, linked 12869, warm-tex 12984, warm-refl 14172, warm-geo 14252, warm-frame 14888, made 14900, waiting 14900, chosen 14900, family 14901, in-joan 14901, in-lisa 14904, in-tommy 14905, in-charli 14910, in-paul 14921, in-michael 14922, in-sophie 14922, in-jimmy 14923, photos-late 14924, all-in 14925, ready 14926, ready 14931, left-done 14973, walls 15048, sent 15297, nearly 16498, rehearsed 16498, vr-frame 16508
+Pi1n1b 57s    choosing: 460 pictures, gap middle 18 1in20 49 worst 153, over 50: 15 over 100: 2; own middle 1.4
+Pi1n1b 57s    lights: 279 pictures, gap middle 21 1in20 52 worst 100, over 50: 15 over 100: 0; own middle 1.0
+Pi1n1b 57s    house: 101 pictures, gap middle 27 1in20 50 worst 89, over 50: 5 over 100: 0; own middle 13.9
+Pi1n1b 57s    own in the house, each half second: 16.7 15.6 13.9 20.4 12.8 11.3
