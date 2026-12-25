@@ -1,0 +1,5 @@
+Kwdq 15s SAYS sharper: strips could not be checked
+Kwdq 53s ready {"place":true,"half":0.65,"clear":[-0.4,-0.05],"doors":1,"c":[-8.84,-4.3,1,0],"xr":true}
+Kwdq 54s OK  shut: walking at it {"nearest":0.23,"on":false,"ok":true}
+Kwdq 55s OK  open, stood looking in {"said":["THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"],"on":false,"ok":true}
+Kwdq 55s OK  walking past the open door, close by {"t":[[0.36,0.41],[0.36,0.99]],"ok":true}
