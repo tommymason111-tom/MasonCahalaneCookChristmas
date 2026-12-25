@@ -84,7 +84,7 @@ const FAMILY = [
       word(g, ['BALL. BALL. BALL. BALL. BALL.', 'THERE\'S A SQUIRREL. THERE IS. LOOK.', 'A BONE, FROM ALL SIDES (PART 9 OF 40)'][n], 192, 180, 18, '#fff', { w: 366 }); ticker(g, 'WOOF  🐾  WOOF WOOF  🐾  NEXT: SOMEONE AT THE DOOR  🐾  TONIGHT: THE POSTMAN (SCARY)  🐾', t, '#b04a14'); } },
 ];
 // (mixed up, so there's never two of a kind together: one of the family's every few. Any that aren't in the list go on the end)
-const ORDER = 'quiz leftovers sprouts pigeons choc ghosts half noir weather sitcom gravy halfnine court clean snooker choir space scan drizzle western oven jimmy news poodle duchess away darts shed magic bargain queues trays nearly roast social garden bodge teddy attic depot fit morning adverts testcard goodnight'.split(' '), ALL = [...FAMILY, ...A, ...B, ...C, ...D, ...HEROES];
+const ORDER = 'quiz leftovers sprouts pigeons choc ghosts half noir binman weather sitcom gravy halfnine court clean snooker choir space scan drizzle western oven jimmy news poodle duchess away darts shed magic bargain queues trays nearly tuesday roast social garden bodge teddy attic depot fit morning adverts testcard goodnight'.split(' '), ALL = [...FAMILY, ...A, ...B, ...C, ...D, ...HEROES];
 export const SHOWS = [...ORDER.map(id => ALL.find(s => s.id === id)).filter(Boolean), ...ALL.filter(s => !ORDER.includes(s.id))];
 
 // between channels: a moment of snow
