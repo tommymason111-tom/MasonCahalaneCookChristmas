@@ -1,0 +1,92 @@
+plg_ab6 11s BEFORE SAYS sharper: strips could not be checked
+plg_ab6 50s BEFORE hero tier medium, 25021 ms, on mighty, broke false
+plg_ab6 58s BEFORE burst after the first of each, ms: all of it 2.2 on average, middle 2.1, worst 2.7; the most in one picture 2.2 on average, middle 2.1, worst 2.7
+  FIRST jet burst 8.0
+  FIRST heli burst 4.9
+  FIRST truck burst 2.8
+  jet burst 2.1
+  heli burst 2.7
+  truck burst 1.9
+plg_ab6 119s BEFORE round 7188 pictures, 3 hit; the game's part: middle 3.2, one in twenty over 4.6, one in a hundred over 6.3, slowest 10.8 10.9 11.2 11.6 12.0 12.3 13.9 14.8 15.6 16.0 20.6 23.2; over 9 ms: 14
+plg_ab6 119s BEFORE the slow ones 
+    23.3 ms: frame@main.js:1046 23.3 | @:1 23.3 | onAnimationFrame@three.module.js:27797 23.3 | onAnimationFrame@three.module.js:13612 23.3 | onDeviceFrame@__iwer.js:6134 23.3 | update@character.js:480 9.7 | c.update@ouch.js:99 9.7 | updateCast@main.js:1023 9.7 | sync@bodyquick.js:79 6.8
+        itself: Rig.hemStep@hemquick.js:6 2.9 | sync@bodyquick.js:79 1.5 | winks@teddybody.js:213 1.0 | D@rig.js:915 1.0
+    7.0 ms: frame@main.js:1046 7.0 | @:1 7.0 | onAnimationFrame@three.module.js:29961 7.0 | onAnimationFrame@three.module.js:13612 7.0 | step@teddybody.js:168 2.8 | pose@teddy.js:308 2.8 | update@teddy.js:374 2.8 | eul@teddybody.js:76 2.4 | limb@teddybody.js:273 2.4
+        itself: eul@teddybody.js:76 2.4 | update@lightfeet.js:32 1.5 | D@rig.js:915 0.7 | update@details.js:156 0.5
+    14.6 ms: frame@main.js:1046 14.6 | @:1 14.6 | onAnimationFrame@three.module.js:27797 14.6 | onAnimationFrame@three.module.js:13612 14.6 | onDeviceFrame@__iwer.js:6134 14.6 | update@raid.js:144 8.4 | guard@hero.js:169 8.4 | update@hero.js:157 8.4 | update@army_air.js:213 7.9
+        itself: gather@park_near.js:19 4.2 | far@park_near.js:20 1.8 | update@gait.js:176 1.0 | inHouse@quality.js:550 1.0
+    15.0 ms: frame@main.js:1046 15.0 | @:1 15.0 | onAnimationFrame@three.module.js:27797 15.0 | onAnimationFrame@three.module.js:13612 15.0 | onDeviceFrame@__iwer.js:6134 15.0 | update@raid.js:144 11.2 | guard@hero.js:169 11.2 | update@hero.js:157 11.2 | din@raid_sound.js:33 7.7
+        itself: createBiquadFilter@:0 3.5 | din@raid_sound.js:33 2.8 | createGain@:0 1.4 | updateWorldMatrix@three.module.js:7851 0.9
+    14.3 ms: @:1 14.3 | onAnimationFrame@three.module.js:13612 14.3 | frame@main.js:1046 13.8 | onAnimationFrame@three.module.js:29961 10.7 | setValueAtTime@:0 6.0 | setListener@audio.js:92 6.0 | onAnimationFrame@three.module.js:27797 3.6 | onDeviceFrame@__iwer.js:6134 3.6 | guard@hero.js:169 3.1
+        itself: setValueAtTime@:0 6.0 | update@rig.js:916 1.5 | turn@lot.js:34 0.6 | sort@army_air_boom.js:82 0.6
+    12.6 ms: frame@main.js:1046 12.6 | @:1 12.6 | onAnimationFrame@three.module.js:13612 12.6 | onAnimationFrame@three.module.js:29961 9.8 | guard@hero.js:169 7.8 | update@hero.js:157 7.8 | warm@crash.js:242 6.2 | getReady@crash.js:245 6.2 | tend@cars.js:37 6.2
+        itself: take@crash_over.js:191 1.1 | includeReplacer@three.module.js:19672 1.0 | late@gait.js:659 0.6 | lampPool@crash_over.js:191 0.6
+    4.0 ms: frame@main.js:1046 4.0 | @:1 4.0 | onAnimationFrame@three.module.js:27797 4.0 | onAnimationFrame@three.module.js:13612 4.0 | onDeviceFrame@__iwer.js:6134 4.0 | update@npc.js:196 3.0 | Brawl.N.update@brawl.js:55 3.0 | update@round.js:48 2.0 | update@crowd.js:206 1.5
+        itself: update@crowd.js:206 1.5 | advance@gait.js:255 0.5 | update@round.js:48 0.5 | inHouse@quality.js:550 0.5
+    20.0 ms: frame@main.js:1046 20.0 | @:1 20.0 | onAnimationFrame@three.module.js:13612 20.0 | onAnimationFrame@three.module.js:29961 12.4 | updateCast@main.js:1023 7.9 | onAnimationFrame@three.module.js:27797 7.6 | onDeviceFrame@__iwer.js:6134 7.6 | update@character.js:480 6.8 | c.update@ouch.js:99 6.8
+        itself: slerp@three.module.js:3805 3.1 | update@army_air.js:213 3.0 | move@foe_move.js:52 2.5 | turn@lot.js:59 2.5
+    9.4 ms: @:1 9.4 | onAnimationFrame@three.module.js:27797 9.4 | onAnimationFrame@three.module.js:13612 9.4 | onDeviceFrame@__iwer.js:6134 9.4 | frame@main.js:1046 9.1 | case@antics.js:163 5.7 | update@antics.js:272 5.7 | hurt@antics.js:91 4.8 | hit@ouch.js:92 2.1
+        itself: createGain@:0 1.6 | punch@audio.js:304 1.0 | off@clout.js:20 0.6 | cuddlePose@habits.js:186 0.6
+    12.0 ms: frame@main.js:1046 12.0 | @:1 12.0 | onAnimationFrame@three.module.js:29961 12.0 | onAnimationFrame@three.module.js:13612 12.0 | internalStep@cannon-es.js:12553 3.9 | step@cannon-es.js:12508 3.9 | step@physics.js:118 3.9 | updateCast@main.js:1023 2.7 | c.update@ouch.js:99 2.2
+        itself: planeOf@physfast.js:20 1.8 | computeB@cannon-es.js:6172 1.1 | build@sweep.js:12 1.0 | add@sweep.js:14 0.5
+    15.5 ms: frame@main.js:1046 15.5 | @:1 15.5 | onAnimationFrame@three.module.js:27797 15.5 | onAnimationFrame@three.module.js:13612 15.5 | onDeviceFrame@__iwer.js:6134 15.5 | update@traffic.js:145 6.3 | drive@traffic.js:52 3.0 | start@traffic.js:215 2.8 | add@traffic.js:209 2.8
+        itself: leg@traffic_ways.js:53 1.7 | drive@traffic.js:52 0.9 | Q.gather@out.js:46 0.8 | copy@three.module.js:4066 0.7
+    0.0 ms: 
+        itself: 
+    10.9 ms: frame@main.js:1046 10.9 | @:1 10.9 | onAnimationFrame@three.module.js:27797 10.9 | onAnimationFrame@three.module.js:13612 10.9 | onDeviceFrame@__iwer.js:6134 10.9 | update@character.js:480 3.0 | c.update@ouch.js:99 2.5 | updateCast@main.js:1023 2.5 | say@character.js:163 2.1
+        itself: frame@main.js:1046 0.7 | D@rig.js:915 0.6 | lineParts@narration.js:45 0.6 | update@army.js:57 0.6
+    18.2 ms: frame@main.js:1046 18.2 | @:1 18.2 | onAnimationFrame@three.module.js:13612 18.2 | onAnimationFrame@three.module.js:29961 11.9 | Ragdoll.sync@still.js:26 9.6 | update@character.js:480 9.6 | c.update@ouch.js:99 9.6 | updateCast@main.js:1023 9.6 | sync@bodyquick.js:79 8.9
+        itself: ends@hemquick.js:75 4.8 | createPanner@:0 3.5 | Rig.hemStep@hemquick.js:6 3.4 | get going@raid.js:136 1.4
+plg_ab6 119s BEFORE old files handed over 8
+plg_ab6 165s AFTER hero tier medium, 27225 ms, on mighty, broke false
+plg_ab6 174s AFTER burst after the first of each, ms: all of it 6.7 on average, middle 6.7, worst 11.9; the most in one picture 5.3 on average, middle 4.9, worst 9.7
+  FIRST jet burst 9.6, apart 0.8, apart 0.0
+  FIRST heli burst 7.2, apart 0.6, apart 0.7
+  FIRST truck burst 2.3, apart 1.9, apart 0.1
+  jet burst 2.1, apart 9.7, apart 0.1
+  heli burst 1.4, apart 0.1, apart 0.1
+  truck burst 4.9, apart 1.7, apart 0.1
+plg_ab6 235s AFTER round 6952 pictures, 3 hit; the game's part: middle 3.3, one in twenty over 6.5, one in a hundred over 11.1, slowest 24.3 24.5 24.8 25.5 25.6 25.8 25.8 27.9 39.4 50.9 52.4 63.2; over 9 ms: 141
+plg_ab6 235s AFTER the slow ones 
+    0.0 ms: 
+        itself: 
+    1.0 ms: turn@glass_live.js:145 1.0 | update@glass_live.js:144 1.0 | frame@main.js:1046 1.0 | @:1 1.0 | onAnimationFrame@three.module.js:27797 1.0 | onAnimationFrame@three.module.js:13612 1.0 | onDeviceFrame@__iwer.js:6134 1.0
+        itself: turn@glass_live.js:145 1.0
+    19.2 ms: frame@main.js:1046 19.2 | @:1 19.2 | onAnimationFrame@three.module.js:29961 19.2 | onAnimationFrame@three.module.js:13612 19.2 | update@character.js:480 5.3 | c.update@ouch.js:99 5.3 | updateCast@main.js:1023 5.3 | turn@lot.js:34 4.1 | turn@details_25b.js:243 4.1
+        itself: turn@lot.js:34 4.1 | say@character.js:163 3.4 | update@loose.js:230 1.7 | @guns_true.js:80 1.6
+    25.7 ms: @:1 25.7 | onAnimationFrame@three.module.js:27797 25.7 | onAnimationFrame@three.module.js:13612 25.7 | onDeviceFrame@__iwer.js:6134 25.7 | frame@main.js:1046 25.2 | update@raid.js:145 10.2 | guard@hero.js:169 10.2 | update@hero.js:157 10.2 | update@character.js:480 8.1
+        itself: by@details_more2.js:125 4.4 | poseBody@gait.js:426 4.0 | update@raid_powers.js:154 3.3 | update@raid_mind.js:44 2.8
+    18.6 ms: frame@main.js:1046 18.6 | @:1 18.6 | onAnimationFrame@three.module.js:27797 18.6 | onAnimationFrame@three.module.js:13612 18.6 | onDeviceFrame@__iwer.js:6134 18.6 | update@seein.js:81 6.1 | tick@board.js:21 5.2 | pos@ragdoll.js:2036 4.9 | headPos@character.js:135 4.9
+        itself: update@seein.js:81 6.1 | tick@board.js:21 5.2 | pos@ragdoll.js:2036 4.9 | push@park.js:279 0.8
+    10.0 ms: frame@main.js:1046 10.0 | @:1 10.0 | onAnimationFrame@three.module.js:29961 10.0 | onAnimationFrame@three.module.js:13612 10.0 | update@park.js:208 5.0 | room.update@sandybay.js:1419 5.0 | room.update@sandybay_garden.js:121 5.0 | gap@vrhouse.js:141 1.8 | late@vrhouse.js:184 1.8
+        itself: update@park.js:208 5.0 | gap@vrhouse.js:141 1.8 | update@foods.js:714 0.7 | update@character.js:480 0.6
+    13.7 ms: frame@main.js:1046 13.7 | @:1 13.7 | onAnimationFrame@three.module.js:13612 13.7 | onAnimationFrame@three.module.js:29961 10.8 | update@hero.js:157 7.5 | update@raid.js:145 7.0 | guard@hero.js:169 7.0 | update@foe.js:172 4.1 | update@character.js:480 2.9
+        itself: update@foe.js:172 4.1 | caps@army_air.js:219 1.9 | find@steal.js:61 1.8 | advance@gait.js:255 1.0
+    19.8 ms: frame@main.js:1046 19.8 | @:1 19.8 | onAnimationFrame@three.module.js:13612 19.8 | onAnimationFrame@three.module.js:29961 11.2 | onAnimationFrame@three.module.js:27797 8.6 | onDeviceFrame@__iwer.js:6134 8.6 | update@army_air.js:221 5.9 | update@raid.js:145 5.9 | guard@hero.js:169 5.9
+        itself: at@tops.js:30 5.5 | update@details.js:156 3.8 | update@lightfeet.js:32 2.7 | springPose@motion.js:423 2.4
+    15.0 ms: frame@main.js:1046 15.0 | @:1 15.0 | onAnimationFrame@three.module.js:29961 15.0 | onAnimationFrame@three.module.js:13612 15.0 | guard@hero.js:169 12.2 | update@hero.js:157 12.2 | move@foe_move.js:52 11.5 | update@foe.js:172 11.5 | update@army_foot.js:80 11.5
+        itself: move@foe_move.js:52 11.5 | get xr@hero.js:91 0.5 | update@rig.js:916 0.5 | E.setFromQuaternion@still.js:20 0.5
+    13.2 ms: frame@main.js:1046 13.2 | @:1 13.2 | onAnimationFrame@three.module.js:13612 13.2 | onAnimationFrame@three.module.js:29961 10.4 | guard@hero.js:169 7.7 | update@hero.js:157 7.7 | update@raid.js:145 4.9 | update@army_air.js:221 3.9 | sort@army_air_boom.js:82 3.5
+        itself: sort@army_air_boom.js:82 3.5 | put@foe_mesh.js:135 1.1 | step@cloth.js:16 1.1 | past@guns_hits.js:37 1.0
+    16.2 ms: frame@main.js:1046 16.2 | @:1 16.2 | onAnimationFrame@three.module.js:13612 16.2 | onAnimationFrame@three.module.js:29961 11.4 | guard@hero.js:169 6.6 | update@hero.js:157 6.6 | update@character.js:480 6.1 | onAnimationFrame@three.module.js:27797 4.8 | onDeviceFrame@__iwer.js:6134 4.8
+        itself: update@rig.js:916 2.7 | update@foe.js:172 2.4 | mood@teddybody.js:198 2.1 | sort@guns_true.js:56 0.9
+    21.8 ms: frame@main.js:1046 21.8 | @:1 21.8 | onAnimationFrame@three.module.js:13612 21.8 | update@hero.js:157 17.1 | guard@hero.js:169 16.7 | onAnimationFrame@three.module.js:29961 15.7 | sort@guns_true.js:56 15.0 | tick@guns_true.js:51 15.0 | sort@sky.js:27 15.0
+        itself: build@guns_true.js:18 12.6 | frame@main.js:1046 2.9 | at@guns_true.js:17 1.9 | sort@guns_true.js:56 0.5
+    9.7 ms: @:1 9.7 | onAnimationFrame@three.module.js:27797 9.7 | onAnimationFrame@three.module.js:13612 9.7 | onDeviceFrame@__iwer.js:6134 9.7 | frame@main.js:1046 9.1 | update@character.js:480 7.0 | update@npc.js:137 6.1 | update@npc.js:196 6.1 | Brawl.N.update@brawl.js:55 6.1
+        itself: D@rig.js:915 5.6 | setTimeout@:0 0.6 | ev3@gait.js:78 0.5 | c.update@ouch.js:99 0.5
+    11.4 ms: frame@main.js:1046 7.5 | @:1 7.5 | onAnimationFrame@three.module.js:29961 7.5 | onAnimationFrame@three.module.js:13612 7.5 | guard@hero.js:169 4.6 | update@hero.js:157 4.6 | (garbage collector)@:0 3.9 | build@guns_true.js:18 3.7 | sort@guns_true.js:56 3.7
+        itself: (garbage collector)@:0 3.9 | build@guns_true.js:18 3.7 | move@physfast.js:144 0.5 | front@moves.js:73 0.5
+    9.0 ms: frame@main.js:1046 9.0 | @:1 9.0 | onAnimationFrame@three.module.js:29961 9.0 | onAnimationFrame@three.module.js:13612 9.0 | update@character.js:480 3.5 | @details_25b.js:316 2.6 | update@details.js:156 2.6 | c.update@ouch.js:99 2.5 | updateCast@main.js:1023 2.5
+        itself: @details_25b.js:316 2.6 | nearBlockers@perf.js:176 1.2 | build@guns_true.js:18 1.0 | updateHand@player.js:355 0.6
+    20.6 ms: frame@main.js:1046 20.6 | @:1 20.6 | onAnimationFrame@three.module.js:13612 20.6 | onAnimationFrame@three.module.js:29961 16.8 | update@hero.js:157 7.4 | update@details.js:156 6.2 | guard@hero.js:169 5.9 | build@guns_true.js:18 4.5 | sort@guns_true.js:56 4.5
+        itself: update@details.js:156 5.7 | build@guns_true.js:18 4.5 | find@reach.js:173 2.7 | update@ownhand.js:17 0.6
+    12.5 ms: frame@main.js:1046 12.5 | @:1 12.5 | onAnimationFrame@three.module.js:27797 12.5 | onAnimationFrame@three.module.js:13612 12.5 | onDeviceFrame@__iwer.js:6134 12.5 | update@character.js:480 10.2 | update@npc.js:137 9.7 | update@npc.js:196 9.7 | Brawl.N.update@brawl.js:55 9.7
+        itself: copy@three.module.js:3476 9.2 | update@moving.js:129 0.5 | springPose@motion.js:423 0.5 | standOn@foods.js:926 0.5
+    17.2 ms: frame@main.js:1046 17.2 | @:1 17.2 | onAnimationFrame@three.module.js:29961 17.2 | onAnimationFrame@three.module.js:13612 17.2 | guard@hero.js:169 8.2 | update@hero.js:157 8.2 | update@character.js:480 7.2 | c.update@ouch.js:99 7.2 | updateCast@main.js:1023 7.2
+        itself: hands@gait.js:190 6.0 | update@army_air_boom.js:72 5.9 | sort@guns_true.js:56 1.4 | @reach.js:202 0.7
+    19.7 ms: frame@main.js:1046 19.7 | @:1 19.7 | onAnimationFrame@three.module.js:13612 19.7 | onAnimationFrame@three.module.js:29961 16.1 | update@hero.js:157 13.4 | guard@hero.js:169 12.9 | sort@guns_true.js:56 7.5 | tick@guns_true.js:51 7.5 | sort@sky.js:27 7.5
+        itself: build@guns_true.js:18 7.3 | field@park.js:276 4.2 | oneThing@reach.js:111 0.9 | at@tops.js:30 0.6
+    4.6 ms: frame@main.js:1046 4.6 | @:1 4.6 | onAnimationFrame@three.module.js:29961 4.6 | onAnimationFrame@three.module.js:13612 4.6 | @details_25b.js:316 2.4 | update@details.js:156 2.4 | update@dream.js:54 2.1 | sort@guns_true.js:56 0.1 | tick@guns_true.js:51 0.1
+        itself: @details_25b.js:316 2.4 | update@dream.js:54 2.1 | sort@guns_true.js:56 0.1
+plg_ab6 235s AFTER old files handed over 0
+plg_ab6 236s PROBLEMS 1 warning sharper: strips could not be checked
