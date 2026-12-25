@@ -1,0 +1,4 @@
+HSHQ 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+HSHQ 2s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+HSHQ 11s in {"at":[0.1,2.25,3.65],"cast":8}
+HSHQ 11s SAYS sharper: strips could not be checked
