@@ -1,9 +1,0 @@
-th1 40s at the door 0.1 3.6 road 6.9 lane 53
-th1 40s taken at -102 69.9 lives at -63 86.2
-th1 40s dropped true in driving false lost 1 live false g 
-th1 40s back home true lost 0
-th1 40s out before 0
-th1 40s left wrong 0
-th1 40s cars 3 most moving 3 ways {"road":362} overlaps {} people inside {} biggest jump 0 counts {"frights":0,"hits":0,"homes":0,"outs":0} ms each picture 0.280 worst 17.5 near/far {"near":0,"far":0}
-th1 40s again ok true traffic 3
-th1 40s no errors

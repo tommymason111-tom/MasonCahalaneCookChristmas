@@ -6,3 +6,8 @@ phLc 52s {"held":true,"word":"PHOTO","on":1,"stats":{"things":183,"hid":0,"turns
 phLc 83s {"a":[true,0],"shooting":true,"n":0,"white":1}
 phLc 103s {"took":11,"n":1,"k":0.7777777777777779}
 phLc 116s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":{"t":1798205267141,"who":"tommy","place":"sandybay"}}
+phLc 148s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
+phLc 151s {"r":[1,0],"slide":0.5833333333333335}
+phLc 182s {"m0":"cam","front":true,"live":0.8433333333333334}
+phLc 190s {"a":{"held":false,"shown":"lock||0|0","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","n":3,"film":false,"big":false},"b":{"n":24,"tex":332},"inv":163}
+phLc 190s PROBLEMS 3 warning sharper: strips could not be checked
