@@ -1,6 +1,6 @@
 // air_cost.js LABEL place=sandybay only=a,b [rounds=6] [size=560]: what a picture costs, this folder against the live game (thg/air_base.json put back in its place), both open at once on the same computer and timed turn and turn about:
 // draws, triangles, kinds of shader, the page's own time for a picture (nothing drawn), and how long the pretend graphics chip takes over one (it's worked out by the processor, so it's in proportion to the work in it, not a headset's real time)
-const fs = require('fs'), path = require('path'), { V, rooms } = require('./air_views.js'); const BASE = JSON.parse(fs.readFileSync(path.join(__dirname, 'air_base.json')));
+const fs = require('fs'), path = require('path'), { V, rooms } = require('./air_views.js'); const BASE = require('./air_base.js');
 const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
 module.exports = async (o) => { const { log, args } = o, A = Object.fromEntries(args.map(a => [a.split('=')[0], a.slice(a.indexOf('=') + 1)])), place = A.place || 'sandybay', only = (A.only || 'lounge_a').split(','), R = +(A.rounds || 6), SZ = +(A.size || 560);
   const open = async (old) => { const p = await o.fresh(); p.on('pageerror', e => log(old ? 'OLD' : 'NEW', 'PAGE ERROR', String(e.stack || e).slice(0, 400))); await p.addInitScript(() => { let s = 20251225; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });

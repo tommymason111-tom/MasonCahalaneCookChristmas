@@ -7,5 +7,5 @@ o={}
 for f in subprocess.check_output(['git','diff','--name-only','c1aa14e02','--','js'],text=True).split():
     r=subprocess.run(['git','show','c1aa14e02:'+f],capture_output=True,text=True)
     if r.returncode==0: o[f]=r.stdout
-json.dump(o,open(S+'/thg/air_base.json','w')); print(len(o),list(o))
+open(S+'/thg/air_base.js','w').write('module.exports = '+json.dumps(o)+';'); print(len(o),list(o))
 P
