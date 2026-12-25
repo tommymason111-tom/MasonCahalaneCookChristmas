@@ -8,3 +8,5 @@ B1a 120s old in 150 shaders, quality medium, headset true, version 2.128.0
 B1a 120s old opened after 17.3 s
 B1a 140s old FIRST 20 s, turning pictures 1221 usual 6.7 one in 20 11.0 one in 100 13.5 worst 28 22 20 over 13.9 0.9% over 25 1 | gaps one in 100 38.3 worst 56
 B1a 160s old GARDEN 20 s, turning pictures 1331 usual 5.1 one in 20 10.5 one in 100 14.8 worst 59 25 21 over 13.9 1.6% over 25 1 | gaps one in 100 37.7 worst 94
+B1a 200s old SUIT AND FIGHT 40 s, turning suit on 10 ms, bad 3 pictures 2865 usual 5.2 one in 20 9.4 one in 100 11.9 worst 22 19 17 over 13.9 0.3% over 25 0 | gaps one in 100 31.6 worst 41
+B1a 200s PROBLEMS 1 warning sharper: strips could not be checked
