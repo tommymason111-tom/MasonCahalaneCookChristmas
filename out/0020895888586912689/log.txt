@@ -1,0 +1,8 @@
+H1q 25s console moving: the still ones are not where they were put
+H1q 29s up {"state":"here","ms":13079,"worst":16.6,"over40":0}
+H1q 31s {"go":1,"before":{"sq":false,"held":null,"extra":false,"door":false,"part":false,"reach":true,"off":0,"it":{"type":"bar_tool","held":false}},"t":["[false,0,false,false]","[true,0,false,true]","[true,0,false,true]","[true,0,false,true]"],"after":{"sq":true,"held":null,"extra":false,"door":true,"part":false,"reach":true,"off":0,"it":{"type":"bar_tool","held":false}}}
+H1q 31s {"go":2,"before":{"sq":false,"held":null,"extra":false,"door":false,"part":false,"reach":true,"off":0,"it":{"type":"bar_tool","held":false}},"t":["[true,\"bar_tool\",false,false]","[true,\"bar_tool\",false,false]","[true,\"bar_tool\",false,false]","[true,\"bar_tool\",false,false]"],"after":{"sq":true,"held":"bar_tool","extra":false,"door":false,"part":false,"reach":true,"off":0.037,"it":{"type":"bar_tool","held":true}}}
+H1q 31s {"mum":true,"npc":true,"brawl":true,"moving":16,"extras":"sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase phone scooter"}
+H1q 32s again 8 nowhere false
+H1q 32s PROBLEMS 2 warning sharper: strips could not be checked
+   warning moving: the still ones are not where they were put
