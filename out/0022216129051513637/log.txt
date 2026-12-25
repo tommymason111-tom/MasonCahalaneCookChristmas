@@ -1,0 +1,111 @@
+D1r 50s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,reel,launch,rip
+D1r 51s --- heli stood at 14.0,1.6,12.0 grounded true
+D1r 52s here after 2.4 at 23.8,9.7,-8.3 round 23.9 m
+D1r 52s ring true
+D1r 62s fired from 21.4 m they were doing 18.3
+D1r 63s caught true
+D1r 64s   1.0 me 14.5,2.8,14.8 @7.4 on: line 10.0/8.0 it 21.0,10.8,7.7 @11.3 round over roofs 2.8
+D1r 65s   2.0 me 16.2,7.0,19.4 @5.0 on: line 8.3/8.0 it 21.3,16.1,15.0 @6.7 round over roofs 3.9
+D1r 65s   3.0 me 20.6,8.6,20.7 @4.9 on: line 8.0/8.0 it 22.5,19.4,18.4 @3.8 round over roofs 8.6
+D1r 66s   4.0 me 24.9,9.2,21.0 @3.7 on: line 8.0/8.0 it 24.6,20.2,22.5 @6.5 round over roofs 4.9
+D1r 67s   5.0 me 27.4,10.2,25.3 @8.3 on: line 8.4/8.0 it 27.1,19.8,30.9 @11.0 round over roofs 10.2
+D1r 67s   6.0 me 28.1,10.6,37.4 @15.2 on: line 8.5/8.0 it 26.1,20.1,43.0 @13.0 round over roofs 6.6
+D1r 68s   7.0 me 24.8,10.0,53.7 @17.8 on: line 8.8/8.0 it 19.7,20.4,54.5 @13.5 round over roofs 10.0
+D1r 69s   8.0 me 13.5,11.2,67.0 @17.3 on: line 9.2/8.0 it 8.9,20.7,62.6 @13.8 round over roofs 11.4
+D1r 70s   9.0 me -1.9,11.5,72.6 @15.9 on: line 8.4/8.0 it -3.8,21.6,68.6 @14.2 round over roofs 11.5
+D1r 71s   10.0 me -17.3,11.6,72.7 @15.0 on: line 8.5/8.0 it -17.7,23.1,71.3 @14.9 round over roofs 11.6
+D1r 71s   11.0 me -31.6,13.5,70.9 @14.1 on: line 8.1/8.0 it -31.9,24.9,70.8 @13.4 round over roofs 13.5
+D1r 72s   12.0 me -44.3,16.0,67.8 @13.0 on: line 8.5/8.0 it -42.8,26.7,64.1 @13.2 round over roofs 16.0
+D1r 75s   13.0 me -52.9,19.6,58.3 @14.4 on: line 8.7/8.0 it -49.6,28.4,52.7 @13.7 round over roofs 20.9
+D1r 76s   14.0 me -56.2,20.3,43.4 @16.5 on: line 8.5/8.0 it -52.4,29.7,39.2 @14.0 round over roofs 20.3
+D1r 77s   15.0 me -54.4,19.6,26.3 @17.4 on: line 8.5/8.0 it -51.2,30.6,25.3 @14.1 round over roofs 19.6
+D1r 77s   16.0 me -48.3,19.9,11.0 @15.5 on: line 8.3/8.0 it -45.9,30.9,12.3 @14.1 round over roofs 19.9
+D1r 78s   17.0 me -39.6,20.1,-0.5 @13.8 on: line 8.2/8.0 it -36.9,30.7,1.6 @14.1 round over roofs 15.7
+D1r 79s   18.0 me -28.1,19.5,-7.9 @14.2 on: line 8.3/8.0 it -24.7,29.9,-5.1 @14.2 round over roofs 19.5
+D1r 79s   19.0 me -13.4,18.6,-10.4 @15.6 on: line 8.3/8.0 it -10.5,28.7,-7.3 @14.4 round over roofs 18.5
+D1r 80s   20.0 me 2.3,16.1,-8.9 @16.1 on: line 8.2/8.0 it 3.7,27.1,-6.6 @14.3 round over roofs 16.1
+D1r 81s   21.0 me 17.2,14.2,-4.3 @15.2 on: line 8.2/8.0 it 16.9,25.3,-1.9 @14.2 round over roofs 10.8
+D1r 81s ride most speeding up 15.0 at 0.3 fastest 17.9 highest 20.4 nearest it came to his face 7.4 lowest over roofs 1.2 at 14.7,4.1,16.0 view turned 0.0000 | ride ms 0.067 worst sim 18.0 over 12: 5
+D1r 83s   22.0 me 30.3,12.7,4.3 @14.3 on: line 8.7/8.0 it 29.1,23.4,7.1 @13.9 round over roofs 12.1
+D1r 84s   23.0 me 39.9,10.7,14.0 @13.2 on: line 8.4/8.0 it 41.8,21.7,11.5 @13.8 round over roofs 9.9
+D1r 84s   24.0 me 51.9,11.6,18.9 @14.0 on: line 8.7/8.0 it 55.7,20.4,12.5 @14.3 round over roofs 7.5
+D1r 85s hauled right: W 0.6,0.0,-0.8 its way turned 60.3
+D1r 85s   25.0 me 68.4,10.6,16.0 @17.1 on: line 8.5/7.0 it 70.4,19.4,9.4 @11.8 round over roofs 10.6
+D1r 86s   26.0 me 82.1,10.2,9.0 @12.3 on: line 6.4/3.0 it 78.6,19.1,9.8 @6.2 round over roofs 10.2
+D1r 86s   27.0 me 88.5,14.7,7.2 @6.0 on: line 12.1/3.0 it 80.3,19.3,15.7 @7.3 round over roofs 14.7
+D1r 87s wound in: line 14.7 / 3.0 near false
+D1r 88s winding in most speeding up 14.4 at 24.8 fastest 17.1 highest 18.3 nearest it came to his face 6.0 lowest over roofs 7.5 at 51.3,11.5,18.8 view turned 0.0000 | ride ms 0.050 worst sim 8.7 over 12: 0
+D1r 88s   28.0 me 86.7,18.4,14.0 @12.3 on: line 14.6/3.0 it 75.5,20.1,23.2 @11.0 round over roofs 18.4
+D1r 88s let go: on false was 13.8 now -8.5,2.5,11.5
+D1r 89s   1.0 me 75.5,19.6,29.2 @16.4 off it 68.9,21.8,26.5 @3.5 round over roofs 19.6
+D1r 90s   2.0 me 65.9,9.8,42.0 @21.9 off it 70.1,21.2,24.7 @5.4 round over roofs 9.8
+D1r 90s down after 2.9 at 57.2,0.0,53.8 grounded true heli round
+D1r 90s after most speeding up 53.9 at 2.9 fastest 22.0 highest 20.2 nearest it came to his face 4.9 lowest over roofs -5.1 at 57.3,0.0,53.6 view turned 0.0000 | ride ms 0.006 worst sim 12.4 over 12: 1
+D1r 91s on again true
+D1r 95s near true 3.3
+D1r 95s yanked: on false doomed spin crew out true M {"mated":51.15835555554885}
+D1r 97s   1.0 me 17.0,12.4,47.1 @8.8 off it 16.5,21.6,58.2 @17.9 round over roofs 12.4
+D1r 98s   2.0 me 14.7,1.0,44.3 @8.2 off it 4.5,18.8,74.7 @21.6 round over roofs 1.0
+D1r 98s   3.0 me 14.0,0.0,43.4 @0.0 off it -9.4,13.6,87.0 @16.9 round over roofs 0.0
+D1r 99s   4.0 me 14.0,0.0,43.4 @0.0 off it -18.8,6.1,100.3 @20.7 round over roofs 0.0
+D1r 99s me 14.0,0.0,43.4 grounded true it gone beaten 2
+D1r 99s pulled down most speeding up 57.3 at 2.2 fastest 15.7 highest 15.0 nearest it came to his face 3.0 lowest over roofs 0.0 at 14.2,0.0,43.7 view turned 2.8296 | ride ms 0.014 worst sim 14.0 over 12: 1
+D1r 101s --- jet stood at 14.0,1.6,12.0 grounded true
+D1r 101s here after 0.9 at -12.7,34.3,-32.9 turn 61.6 m
+D1r 101s ring true
+D1r 107s fired from 56.8 m they were doing 44.0
+D1r 108s caught true
+D1r 108s   1.0 me 14.9,1.1,13.4 @6.9 on: line 32.0/9.5 it 13.6,33.6,4.7 @32.3 turn over roofs 1.1
+D1r 109s   2.0 me 21.0,8.6,22.8 @17.4 on: line 20.7/9.5 it 24.3,30.6,23.2 @11.3 turn over roofs 8.6
+D1r 110s   3.0 me 29.2,16.5,32.7 @13.1 on: line 11.6/9.5 it 32.0,29.3,31.6 @12.5 turn over roofs 13.0
+D1r 110s   4.0 me 38.4,18.3,40.6 @13.0 on: line 9.6/9.5 it 43.4,28.5,40.1 @15.9 turn over roofs 18.3
+D1r 111s   5.0 me 51.2,18.6,48.6 @17.6 on: line 9.9/9.5 it 56.8,28.4,51.5 @19.3 turn over roofs 18.6
+D1r 111s   6.0 me 67.4,19.7,61.0 @23.2 on: line 10.4/9.5 it 70.1,29.0,67.7 @22.7 turn over roofs 21.4
+D1r 112s   7.0 me 82.5,21.6,81.2 @27.3 on: line 10.5/9.5 it 81.6,30.1,89.2 @26.1 turn over roofs 21.0
+D1r 113s   8.0 me 91.8,23.3,108.4 @30.6 on: line 10.7/9.5 it 88.2,31.6,116.1 @29.5 turn over roofs 23.3
+D1r 114s   9.0 me 92.9,24.8,140.1 @32.5 on: line 10.6/9.5 it 87.0,33.3,145.9 @30.0 turn over roofs 23.3
+D1r 114s   10.0 me 84.9,26.2,171.5 @32.5 on: line 10.6/9.5 it 77.5,35.1,174.2 @30.0 turn over roofs 26.2
+D1r 115s   11.0 me 68.1,27.9,198.6 @31.6 on: line 10.6/9.5 it 60.3,36.8,198.6 @30.0 turn over roofs 23.3
+D1r 116s   12.0 me 44.5,29.5,219.1 @31.1 on: line 10.3/9.5 it 37.0,38.2,217.2 @30.0 turn over roofs 25.1
+D1r 118s   13.0 me 16.3,30.4,231.9 @31.3 on: line 10.5/9.5 it 9.3,39.2,228.5 @30.0 turn over roofs 26.3
+D1r 118s   14.0 me -14.7,30.9,236.6 @31.5 on: line 10.5/9.5 it -20.5,39.7,231.4 @30.0 turn over roofs 30.9
+D1r 119s   15.0 me -45.9,31.0,232.7 @31.5 on: line 10.5/9.5 it -49.8,39.7,225.9 @30.0 turn over roofs 30.4
+D1r 120s   16.0 me -74.6,30.6,220.1 @31.6 on: line 10.5/9.5 it -76.4,39.1,212.2 @30.0 turn over roofs 30.6
+D1r 120s   17.0 me -98.6,29.5,199.7 @31.6 on: line 10.5/9.5 it -98.1,38.0,191.7 @30.0 turn over roofs 29.5
+D1r 121s   18.0 me -115.7,27.9,173.3 @31.6 on: line 10.5/9.5 it -113.0,36.6,165.8 @30.0 turn over roofs 27.9
+D1r 121s   19.0 me -124.7,26.1,143.1 @31.6 on: line 10.4/9.5 it -120.0,34.9,136.8 @30.0 turn over roofs 21.3
+D1r 122s   20.0 me -124.7,24.3,111.7 @31.5 on: line 10.5/9.5 it -118.6,33.1,107.0 @30.0 turn over roofs 21.1
+D1r 123s   21.0 me -116.5,22.3,81.6 @31.1 on: line 10.3/9.5 it -110.1,31.4,78.3 @30.0 turn over roofs 22.3
+D1r 123s   22.0 me -101.7,20.4,54.5 @31.0 on: line 10.3/9.5 it -95.1,30.0,52.4 @30.0 turn over roofs 20.4
+D1r 124s   23.0 me -81.0,19.4,31.4 @31.1 on: line 10.4/9.5 it -73.9,28.9,31.4 @30.0 turn over roofs 19.4
+D1r 124s   24.0 me -54.9,19.3,14.5 @31.3 on: line 10.5/9.5 it -47.6,28.3,17.2 @30.0 turn over roofs 19.3
+D1r 125s   25.0 me -24.7,19.6,6.0 @31.6 on: line 10.6/9.5 it -18.4,28.3,11.0 @30.0 turn over roofs 19.6
+D1r 126s   26.0 me 6.9,19.9,6.9 @31.8 on: line 10.6/9.5 it 11.4,28.8,13.3 @30.0 turn over roofs 19.9
+D1r 126s   27.0 me 37.0,20.5,16.5 @31.2 on: line 10.3/9.5 it 39.8,29.8,22.7 @30.0 turn over roofs 17.3
+D1r 127s   28.0 me 63.7,21.1,31.8 @30.7 on: line 10.3/9.5 it 65.8,31.2,37.5 @30.0 turn over roofs 17.8
+D1r 127s   29.0 me 86.7,23.1,52.0 @30.7 on: line 10.3/9.5 it 86.9,32.9,58.6 @30.0 turn over roofs 23.1
+D1r 128s   30.0 me 103.8,25.9,77.4 @31.1 on: line 10.5/9.5 it 101.2,34.7,84.8 @30.0 turn over roofs 25.9
+D1r 129s   31.0 me 112.6,28.2,107.3 @31.7 on: line 10.6/9.5 it 107.4,36.4,114.0 @30.0 turn over roofs 27.6
+D1r 129s   32.0 me 111.8,29.4,139.0 @32.0 on: line 10.6/9.5 it 105.2,37.9,143.8 @30.0 turn over roofs 25.3
+D1r 130s   33.0 me 102.0,30.1,169.3 @31.9 on: line 10.5/9.5 it 94.6,39.0,171.7 @30.0 turn over roofs 26.0
+D1r 130s   34.0 me 84.2,30.7,195.4 @31.4 on: line 10.5/9.5 it 76.6,39.6,195.6 @30.0 turn over roofs 30.7
+D1r 131s ride most speeding up 34.4 at 1.4 fastest 32.7 highest 31.0 nearest it came to his face 7.5 lowest over roofs 0.0 at 16.5,2.9,16.0 view turned 0.0000 | ride ms 0.091 worst sim 8.5 over 12: 0
+D1r 133s   35.0 me 57.9,31.0,216.5 @31.2 on: line 10.5/9.5 it 50.3,39.7,214.5 @30.0 turn over roofs 28.0
+D1r 133s   36.0 me 28.9,30.8,228.1 @31.4 on: line 10.5/9.5 it 22.0,39.3,224.0 @30.0 turn over roofs 27.3
+D1r 134s   37.0 me -2.4,29.7,231.0 @31.6 on: line 10.5/9.5 it -7.9,38.3,225.2 @30.0 turn over roofs 29.7
+D1r 134s hauled right: W -0.4,0.0,-0.6 its way turned -49.3
+D1r 135s   38.0 me -35.8,28.1,224.0 @32.0 on: line 10.5/8.5 it -39.1,36.8,216.9 @29.6 turn over roofs 28.1
+D1r 135s   39.0 me -63.2,28.4,207.5 @31.6 on: line 7.5/4.3 it -62.9,35.1,202.1 @27.6 turn over roofs 28.4
+D1r 136s   40.0 me -83.1,29.2,184.7 @29.1 on: line 4.0/3.0 it -82.3,33.3,181.9 @29.6 turn over roofs 29.2
+D1r 136s wound in: line 3.8 / 3.0 near true
+D1r 137s winding in most speeding up 18.6 at 37.8 fastest 32.4 highest 31.0 nearest it came to his face 2.4 lowest over roofs 19.6 at -91.4,28.0,170.9 view turned 0.0000 | ride ms 0.093 worst sim 7.2 over 12: 0
+D1r 137s yanked: on false doomed roll crew out true M {"mated":102.04724444442671}
+D1r 138s   1.0 me -106.8,19.1,137.8 @23.7 off it -112.9,36.9,129.5 @35.1 turn over roofs 19.1
+D1r 139s   2.0 me -114.0,4.2,122.1 @20.3 off it -131.7,36.9,100.1 @35.1 turn over roofs 4.2
+D1r 139s   3.0 me -120.3,5.2,110.8 @8.7 off it -150.2,28.4,71.1 @37.1 turn over roofs 1.3
+D1r 140s   4.0 me -126.6,6.0,110.8 @7.3 off it -169.0,11.4,41.7 @40.8 turn over roofs 2.6
+D1r 140s me -129.3,3.2,110.8 grounded true it gone beaten 3
+D1r 140s pulled down most speeding up 205.7 at 2.8 fastest 30.5 highest 27.0 nearest it came to his face 2.4 lowest over roofs 0.1 at -129.2,3.3,110.8 view turned 1.8407 | ride ms 0.010 worst sim 7.7 over 12: 0
+D1r 142s raid true hp 1.0 suit tinsel
+D1r 142s off: list leave,leave rush true ride left in scene 3
+D1r 142s no errors
