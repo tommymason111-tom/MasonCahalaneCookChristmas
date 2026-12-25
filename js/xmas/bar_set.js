@@ -10,15 +10,19 @@ import { CLUB } from '../levels/clubspec.js';
 import { thing, Vessel, KIND, mats, matsSlow, letGo, button, isThing, inR } from './bar_things.js';
 import { SPOT, FRIDGE, NAMES } from './bar_spots.js';
 
-const V3 = THREE.Vector3, H = Math.PI / 2, nY = [0, -1, 0], X = [1, 0, 0], Z = [0, 0, 1], nZ = [0, 0, -1];
+const V3 = THREE.Vector3, H = Math.PI / 2, nY = [0, -1, 0], Y = [0, 1, 0], X = [1, 0, 0], Z = [0, 0, 1], nZ = [0, 0, -1];
 // ---------------------------------------------------------------- how they're held: one kind of thing for each way of holding (the thing's own shape goes inside it). It's gripped at nought
 const W = { w28: 0.028, w36: 0.036, w41: 0.041, stem: 0.0055, rod: 0.0115 }, never = () => {};
 { const T = {}, D = {}, box = (w, h) => () => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), new THREE.MeshBasicMaterial({ visible: false })); m.visible = false; m.raycast = never; return m; };
   const add = (id, spec, w, h, drink) => { T[id] = spec; D[id] = { name: 'Drink', radius: Math.max(0.035, Math.min(w, h) * 0.6), mass: 0.35, bites: 99, hidden: true, ...(drink ? { drink: true } : { prop: true }) }; const make = box(w, h); let got = null; EXTRA_MESH[id] = () => (got = make()); };
-  for (const k in W) { const s = { axis: nY, up: Z, at: [0, 0, 0], r: W[k] }, w = Math.max(0.05, W[k] * 2), h = k === 'rod' ? 0.2 : 0.16; add('bar_' + k, s, w, h); if (k !== 'rod' && k !== 'w28') add('barDrink_' + k, s, w, h, true); }
-  add('bar_side', { axis: nY, up: X, at: [0, 0, 0], r: 0.0115 }, 0.16, 0.2); add('bar_lay', { rest: [0, -0.008, 0.01], fwd: nZ }, 0.06, 0.05); add('bar_bit', { rest: [0, -0.012, 0], fwd: X }, 0.05, 0.05); Object.assign(FOODS, D); addHoldSpecs(T); }
-const typeOf = (P) => { const a = P.at; if (P.v && P.v.d.jug) return 'bar_side'; if (a.lies) return 'bar_lay'; if (P.v || a.h > 0.09) { const r = a.r; return r < 0.008 && P.v ? 'bar_stem' : r < 0.013 ? 'bar_rod' : r < 0.031 ? 'bar_w28' : r < 0.0385 ? 'bar_w36' : 'bar_w41'; } return a.r < 0.013 && a.h > 0.075 ? 'bar_rod' : 'bar_bit'; };
-const gripOf = (P) => { const a = P.at; if (P.v && P.v.d.jug) return [0.108, 0.115, 0]; return a.hold || [0, a.grip || 0, 0]; };
+  for (const k in W) { const s = { axis: nY, up: Z, at: [0, 0, 0], r: W[k] }, w = Math.max(0.05, W[k] * 2), h = k === 'rod' ? 0.2 : 0.16; add('bar_' + k, s, w, h); if (k !== 'rod') add('barDrink_' + k, s, w, h, true); }
+  // (a mug by its handle, the little coffee cup's between finger and thumb, a cup by its saucer, a glass with a handle with that clear of your fingers, a bowl on the flat of your hand, a lid by its edge)
+  const BY = { mug: { axis: nY, up: X, at: [0, 0, 0], r: 0.0055, on: 0.002 }, cup: { tips: 0.004, in: X, up: Y }, dish: { under: 1, at: [0, 0, 0], t: 0.014 }, ear: { axis: nY, out: X, at: [0, 0, 0], r: 0.036 } }; for (const k in BY) { add('bar_' + k, BY[k], 0.09, 0.09); add('barDrink_' + k, BY[k], 0.09, 0.09, true); }
+  add('bar_pin', { tips: 0.004, pinch: X, up: Y }, 0.05, 0.16); add('bar_thin', { axis: nY, up: Z, at: [0, 0, 0], r: 0.0045 }, 0.05, 0.2); add('bar_bowl', { palm: 1, at: [0, 0.004, 0] }, 0.09, 0.06); add('bar_lid', { axis: nY, up: Z, at: [0, 0, 0], r: 0.036 }, 0.08, 0.08); add('bar_flat', { under: 1, at: [0, 0, 0], t: 0.026 }, 0.12, 0.04);
+  add('bar_side', { axis: nY, up: X, at: [0, 0, 0], r: 0.0115 }, 0.16, 0.2); add('bar_tool', { tool: 1, axis: Z, up: Y, at: [0, 0, 0], r: 0.0075 }, 0.06, 0.05); /* its handle down through your fist, the bowl of it out ahead past your thumb */ add('bar_bit', { rest: [0, -0.012, 0], fwd: X }, 0.05, 0.05); Object.assign(FOODS, D); addHoldSpecs(T); }
+const BY = { mug: ['mug', [0.07, 0.045, 0]], pot: ['mug', [0.066, 0.056, 0]], mulled: ['mug', [0.058, 0.058, 0]], espresso: ['cup', [0.0465, 0.03, 0]], cup: ['dish', [0, 0, 0.072]], latte: ['ear', [0, 0.055, 0]], bowl: ['bowl', [0, 0, 0]], mallowjar: ['bowl', [0, 0, 0]], sugarbowl: ['bowl', [0, 0, 0]], straw: ['pin'], teabag: ['pin'], barspoon: ['thin'], shakerlid: ['lid', [0, 0.03, 0]], blendlid: ['flat', [0, -0.006, 0.074]] }, byOf = (P) => BY[P.v ? P.v.id : P.id];
+const typeOf = (P) => { const a = P.at, b = byOf(P); if (b) return 'bar_' + b[0]; if (P.v && P.v.d.jug) return 'bar_side'; if (a.lies) return 'bar_tool'; if (P.v || a.h > 0.09) { const r = a.r; return r < 0.008 && P.v ? 'bar_stem' : r < 0.013 ? 'bar_rod' : r < 0.031 ? 'bar_w28' : r < 0.0385 ? 'bar_w36' : 'bar_w41'; } return a.r < 0.013 && a.h > 0.075 ? 'bar_rod' : 'bar_bit'; };
+const gripOf = (P) => { const a = P.at, b = byOf(P); if (b && b[1]) return b[1]; if (P.v && P.v.d.jug) return [0.108, 0.115, 0]; return a.hold || [0, a.grip || 0, 0]; };
 
 // what's always out, and which way up. (turned to face you, over the counter: +z of it towards the aisle)
 const OUT = ['coffeeliq', 'advocaat', 'grenadine', 'syrup', 'limejuice', 'coconut', 'redwine', 'orange', 'pineapple', 'lemonade', 'tonic', 'soda', 'ginger', 'milk', 'cream', 'cocoatin', 'teatin', 'mallowjar', 'spicejar', 'beanjar', 'sugarbowl', 'bowl', 'base', 'blendlid', 'shakerlid', 'muddler', 'barspoon', 'scoop', 'spoon',
@@ -86,4 +90,4 @@ export class Kit {
     for (const P of this.P.values()) { this.free(P); if (P.v) P.v.dispose(); } const D = this.g.room.doors, rc = this.g.player.reach; for (const d of this.doors) { const i = D ? D.indexOf(d) : -1; if (i >= 0) D.splice(i, 1); if (rc) { for (const h of this.g.player.hands) if (h.door && h.door.d === d) h.door = null; const j = rc.doors.findIndex(q => q.d === d); if (j >= 0) { for (const Q of rc.doors[j].handles) if (Q.mesh) { Q.mesh.removeFromParent(); Q.mesh.geometry.dispose(); } rc.doors.splice(j, 1); } if (rc.todo) rc.todo = rc.todo.filter(q => q.d !== d); } }
     if (this.beaker) this.beaker.dispose(); if (this.dish) this.dish.dispose(); this.root.removeFromParent(); if (this.bm) this.bm.dispose(); for (const o of this.made) o.dispose(); for (const h of this.g.player.hands) if (h.aim) h.aim.k = h.aim.x = h.aim.H = null; this.P.clear(); this.flying.length = 0; letGo(); }
 }
-export { KIND, isThing };
+export { KIND, isThing, typeOf, gripOf };

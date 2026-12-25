@@ -15,10 +15,11 @@ import { POOL } from '../levels/clubspec.js';
 import { WHITE, N, HA, HB, HEAD } from '../levels/clubballs.js';
 import { RACK } from '../levels/clubpool.js';
 import { speed, GOLD } from './poolshot.js';
+import { Swing } from './cuewhack.js';
 
 const V = () => new THREE.Vector3(), Q4 = () => new THREE.Quaternion(), BED = POOL.bed, RAIL = POOL.rail, LONG = 1.45, REST = 0.035, GRIP = 0.3, clamp = THREE.MathUtils.clamp, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), easy = (dt, r) => 1 - Math.exp(-dt * r);
 const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _t = V(), _x = V(), _y = V(), _z = V(), _q = Q4(), _q2 = Q4(), _m = new THREE.Matrix4(), LIE = { at: V(), dir: V() }, UP = V().set(0, 1, 0);
-const SLACK = 0.03, FULL = 0.3, FAR = 4.2, REACH = 0.2, STAY = 5.5;      // (pulled less than this is nothing; this far is flat out; how far off you can point at a cue, how near one your hand has to be; and how far from the table you can take it)
+const SLACK = 0.03, FULL = 0.3, FAR = 4.2, REACH = 0.2, STAY = 5.5, ROAM = 9.3;      // (pulled less than this is nothing; this far is flat out; how far off you can point at a cue, how near one your hand has to be; and how far from the table you can take it, or to anywhere in the clubhouse while there's room enough)
 const FIST = { thumb: 0.95, index: 0.92, middle: 0.95, ring: 0.95, pinky: 0.95 }, BRIDGE = { thumb: 0.12, index: 0.16, middle: 0.06, ring: 0.05, pinky: 0.05 };
 // (how a hand's made, in its own space: hands.js tips it 1.3 forward from the controller. Which way its thumb's side, its fingers and its palm go; the hole down the middle of a fist, and the dip by the thumb a cue lies in)
 const TILT = Q4().setFromAxisAngle(V().set(1, 0, 0), 1.3), own = (x, y, z) => V().set(x, y, z).applyQuaternion(TILT), THUMB = own(0, 0, -1), AHEAD = own(0, -1, 0), HOLE = own(0, -0.012, 0.036), DIP = [own(0.037, 0, -0.016), own(-0.037, 0, -0.016)], PALM = [own(-1, 0, 0), own(1, 0, 0)];
@@ -31,7 +32,7 @@ export class PoolHands {
     this.o = V(); this.o1 = V(); this.a0 = V(); this.d0 = V(); this.ab = V(); this.ao = V(); this.raw = this.want = this.veer = 0; this.off = 0; this.el = 0.1; this.len = 1; this.t = 0; this.takenT = 0; this.onT = 0; this.btn = null; this.joinT = this.badT = this.lost = this.hit = 0; this.go = { on: false, t: 0, v: 0, from: 0 }; this.hist = Array.from({ length: 16 }, () => ({ t: -9, p: 0, u: 0, yaw: 0 })); this.hi = 0; this.carry = null; this.ray = false; this.glow = 0; this.shine = 0; this.lo = { v: 2.2, pow: -1, w: 1.25, bar: V(), ring: false }; this.racks = null; this.rackL = null; this.out = -1; this.n = told(); this.toldT = this.walked = this.blind = this.quick = this.su = this.top = this.tick = 0; this.trig = false; this.which = 1; this.look = 1; this.yaw0 = 0;
     // a button that's for the cue is the cue's before anything else gets it (once for a player, however often the clubhouse comes and goes)
     const P = this.p; if (!P._cue) { const box = P._cue = { me: null }, was = P.claim; P.claim = (h, k) => { const m = box.me; if (m && !m.dead && (h === m.h || h === m.b) && m.press(h, k)) return true; return !!(was && was(h, k)) || !!(m && !m.dead && m.press(h, k)); }; } P._cue.me = this;
-    this.T.onRack = (i) => this.racked(i);
+    this.T.onRack = (i) => this.racked(i); this.W = new Swing(this.g); this.swung = 0; this.swungT = -9; this.la = V(); this.lb = V();
   }
   dispose() { this.drop(); this.quiet(); this.dead = true; if (this.p._cue && this.p._cue.me === this) this.p._cue.me = null; if (this.T.onRack) this.T.onRack = null; this.racked(this.out); this.racks = this.rackL = null; }
   get mine() { return this.S.mine && !this.carry; }
@@ -102,35 +103,48 @@ export class PoolHands {
 
   // it's in your hand
   held(dt) {
-    const T = this.T, S = this.S, h = this.h, i = h === this.p.hands[0] ? 0 : 1, A = this.R[i], B = this.R[1 - i], c = T.cue, M = S.marks; if (h.extra !== this.tag || !h.source || T.d > STAY || this.p.flatMode) { this.drop(); return; } this.lost = A.seen ? 0 : this.lost + dt; if (this.lost > 6) { this.drop(); return; }      // (a hand down behind your hip is out of the headset's sight for a bit: that's not letting go)
+    const T = this.T, S = this.S, h = this.h, i = h === this.p.hands[0] ? 0 : 1, A = this.R[i], B = this.R[1 - i], c = T.cue, M = S.marks; if (h.extra !== this.tag || !h.source || T.d > STAY && !(T.d < ROAM && this.indoors()) || this.p.flatMode) { this.drop(); return; } this.lost = A.seen ? 0 : this.lost + dt; if (this.lost > 6) { this.drop(); return; }      // (a hand down behind your hip is out of the headset's sight for a bit: that's not letting go)
     c.t += dt; if (c.t > 0.3 && A.seen) this.bridge(dt, A, B); if (B.h.own === B.hold) B.h.own = null; if (!this.b && !B.h.extra) this.bare(B, dt);
     if (this.n < 3 && !this.b && this.S.mine && T.d < 1.4 && this.t - this.takenT > 0.7 && !this.asking && !(this.toldT > 0)) this.tell();
     // a quick click of the grip (a pinch, with your bare hands), with the cue off your other hand: put it down
     const key = this.btn, down = key && h[key]; if (key && !down) { this.btn = null; this.let(key, A); if (!this.h) return; }
     if (this.go.on) { this.drive(dt, A); return; }
+    this.swing(dt, A, B);
     const on = this.on; if (this.b) this.aim(dt, A, B); else this.on = false; if (on && !this.on) c.t = 0;
     if (this.on) { this.onT += dt; if (!this.armed && this.btn && !(this.btn === 'sq' && this.trig) && this.onT > 0.25 && this.hit <= 0) { this.armed = true; this.moved0(); } this.draw(dt, A, B); if (this.go.on || !this.on) return; S.aiming = true; const o = this.lo; o.v = this.armed && this.k > 0 ? speed(this.k) : 2.2; o.pow = this.armed && this.pull > 0.012 ? this.k : -1; o.ring = T.inHand; this.behind(REST + Math.max(0, this.pull), A.at, easy(dt, c.t < 0.22 ? 16 : 90), dt); this.show(A, B, dt); const s = _t.subVectors(B.at, c.at).dot(c.dir); o.bar.copy(c.at).addScaledVector(c.dir, clamp(s + 0.02, 0.5, LONG * c.len - 0.12)); o.bar.y += 0.075; S.lines(o); return; }
     this.onT = 0; this.k = this.pull = 0; this.armed = this.locked = false; S.aiming = false; if (this.hit > 0 && this.b) { c.t = 0; this.behind(-0.07 * clamp((0.55 - this.hit) / 0.06, 0, 1), A.at, 1, dt); this.show(A, B, dt); M.off(); return; }      // (followed through, and stopped there a moment)
     if (this.hit > 0) this.hit = 0; if (T.inHand && this.mine) { M.begin(); M.ring(T.x[WHITE], T.z[WHITE], 0.045, GOLD, 0.6); M.end(); } else M.off(); this.carryIt(dt, A, B); this.show(A, B, dt); }
-  let(key, A) { const quick = this.t - (A[key] || -9) < 0.35 && this.t - this.takenT > 1; if (this.b && this.on && this.armed) { this.armed = false; if (key === 'sel') this.trig = true; this.fire(); return; }      // (trig: they use the trigger for it, so the grip's only for holding on)
+  let(key, A) { const quick = this.t - (A[key] || -9) < 0.35 && this.t - this.swungT > 0.6 && this.t - this.takenT > 1; if (this.b && this.on && this.armed) { this.armed = false; if (key === 'sel') this.trig = true; this.fire(); return; }      // (trig: they use the trigger for it, so the grip's only for holding on)
     this.armed = false; if (quick && !this.b && !this.carry && !this.asking && (key === 'sq' || this.h.isHand) && !(this.T.inHand && this.mine)) this.drop(); }
 
   // ---------------------------------------------------------------- the other hand: is the cue lying on it?
   bridge(dt, A, B) {
     const T = this.T, c = T.cue, a = A.at, b = B.at, o = B.h; this.S.local(this.p.head, _x); const body = Math.hypot(b.x - _x.x, b.z - _x.z) < 0.26, by = Math.abs(b.x) < HA + 0.45 && Math.abs(b.z) < HB + 0.45;
     // (loll: both hands down by your sides, or thereabouts, the back one pointing nowhere near the front one: you've done with it)
-    if (this.b) { const dy = b.y - a.y, f = Math.hypot(b.x - a.x, b.z - a.z), l = Math.hypot(f, dy); let bad = false; if (o.extra !== this.btag) { this.b = null; this.part(); return; } if (!B.seen) { this.blind += dt; bad = this.blind > 2.5; } else { this.blind = 0; bad = this.asking || l < 0.15 || l > 1.45 || Math.abs(dy) > f * 1.6 || !this.on && body || this.on && this.astray(b) > 0.3; } const loll = !bad && B.seen && !this.on && this.hit <= 0 && !(Math.abs(b.x) < HA + 0.15 && Math.abs(b.z) < HB + 0.15) && _t.subVectors(b, a).dot(A.d) < l * 0.25; this.badT = bad ? this.badT + dt : loll ? this.badT + dt * 0.4 : 0; if (this.badT > 0.15) { this.part(); o.pulse(0.15, 12); } return; }
+    if (this.b) { const dy = b.y - a.y, f = Math.hypot(b.x - a.x, b.z - a.z), l = Math.hypot(f, dy); let bad = false; if (o.extra !== this.btag) { this.b = null; this.part(); return; }
+      if (!B.seen) { this.blind += dt; bad = this.blind > 2.5; } else { this.blind = 0; bad = this.asking || l < 0.15 || l > 1.45 || Math.abs(dy) > f * 1.6 || !this.on && body || this.on && this.astray(b) > 0.3; } const loll = !bad && B.seen && !this.on && this.hit <= 0 && !(Math.abs(b.x) < HA + 0.15 && Math.abs(b.z) < HB + 0.15) && _t.subVectors(b, a).dot(A.d) < l * 0.25; this.badT = bad ? this.badT + dt : loll ? this.badT + dt * 0.4 : 0; if (this.badT > 0.15) { this.part(); o.pulse(0.15, 12); } return; }
     if (!B.seen || !this.free(o) || this.carry || this.asking || body) { this.joinT = Math.min(this.joinT, 0); return; }
     const s = _t.subVectors(b, c.at).dot(c.dir), d = _t.addScaledVector(c.dir, -clamp(s, -0.35, LONG)).length(); let yes = d < (by ? 0.17 : 0.1) && s > GRIP + 0.2 && s < LONG + 0.08, sw = false;      // (by: out over the table, or nearly. Anywhere else it's got to be right on it: a hand just hanging there isn't asking)
     // (or the two of them in line with the white, one well in front of the other: whichever's nearer it is the front one)
     if (!yes && T.d < 1.3 && this.S.mine) { const wx = T.x[WHITE], wz = T.z[WHITE], da = Math.hypot(wx - a.x, wz - a.z), db = Math.hypot(wx - b.x, wz - b.z), n = db < da ? b : a, f = db < da ? a : b, df = Math.max(da, db), lx = (wx - f.x) / df, lz = (wz - f.z) / df, ex = n.x - f.x, ez = n.z - f.z, sep = ex * lx + ez * lz, side = Math.abs(ex * lz - ez * lx); yes = sep > 0.24 && sep < 1.25 && side < 0.2 && side < sep * 0.45 && df < 2.1 && n.y > BED - 0.1 && n.y < BED + 0.5 && f.y < BED + 0.75 && Math.abs(n.x) < HA + 0.4 && Math.abs(n.z) < HB + 0.4; sw = da < db; if (sw && !(d < 0.2 && s < GRIP - 0.15 && this.t - this.takenT > 1)) yes = false; }      // (this hand in front: only if the other's well and truly on the fat end)
     this.joinT = yes ? this.joinT + dt : Math.min(this.joinT, 0); if (this.joinT > (sw || !by ? 0.3 : 0.12)) { this.joinT = 0; if (sw) { const was = this.h; this.swap(o); this.join(was); } else this.join(o); } }
+  indoors() { const C = this.g.room.park && this.g.room.park.club, q = this.p.head; return !!(C && C.inside && C.inside(q.x, q.z)); }
+  // swung at somebody (cuewhack.js): never a shot, whatever's held down, and it takes a moment of holding it still before one'll count again
+  swing(dt, A, B) {
+    const h = this.h; if (this.swung > 0) this.swung -= dt; const b = this.b, k = A.seen && B.seen ? easy(dt, 8) : 1, D = this.T.cue.dir; this.la.lerp(_t.subVectors(A.at, this.o), k); _b.subVectors(_t, this.la); const wide = _b.addScaledVector(D, -_b.dot(D)).length(), gone = this.la.distanceTo(_t), still = gone < 0.04; this.lb.lerp(_t.subVectors(B.at, this.o), k); _c.subVectors(_t, this.lb);
+    // (the front hand whipped away to the side, and the back one's hardly moved: you're letting go)
+    if (b && B.seen && gone < 0.05 && this.hit <= 0 && _c.addScaledVector(D, -_c.dot(D)).length() > 0.15) { b.pulse(0.15, 12); this.part(); this.W.stop(); return; }
+    // (or the other way about: the cue's whipped off to the side and the front hand's stopped where it was. It's not holding it, only near it)
+    if (b && A.seen && B.seen && wide > 0.15 && !this.armed && this.lb.distanceTo(_t.subVectors(B.at, this.o)) < 0.05) { this.part(); this.W.stop(); return; }
+    if (!A.seen || b && (!B.seen || still) || this.asking || this.carry || this.t - this.takenT < 0.4) { this.W.stop(); return; }      // (both hands on it, and the back one's hardly moving: that's aiming, or the front one's leaving)
+    if (!b) _d.set(0, 0, -1).applyQuaternion(h.ctrl.quaternion); else if (b.isHand || h.isHand) _d.subVectors(b.pos, h.pos).applyQuaternion(_q.copy(this.p.rig.quaternion).invert()).normalize(); else _d.subVectors(b.grip.position, h.grip.position).normalize();
+    if (this.W.update(dt, h, _d, b)) { this.swung = 0.3; this.swungT = this.t; this.armed = false; if (this.on) { this.fresh(); this.T.cue.t = 0; this.S.aiming = false; } } }
   // how far a spot is off to the side of the shot
   astray(b) { const T = this.T, S = this.S; return Math.abs((b.x - T.x[WHITE]) * S.nz - (b.z - T.z[WHITE]) * S.nx); }
 
   // ---------------------------------------------------------------- the aim: the line between your hands, and through the middle of the white
   aim(dt, A, B) {
-    const T = this.T, S = this.S, a = A.at, b = B.at, was = this.on, wx = T.x[WHITE] - a.x, wz = T.z[WHITE] - a.z, dx = b.x - a.x, dz = b.z - a.z, sep = Math.hypot(dx, dz), wd = Math.hypot(wx, wz); this.on = false; if (!this.mine || this.hit > 0.15 || sep < 0.12) return;
+    const T = this.T, S = this.S, a = A.at, b = B.at, was = this.on, wx = T.x[WHITE] - a.x, wz = T.z[WHITE] - a.z, dx = b.x - a.x, dz = b.z - a.z, sep = Math.hypot(dx, dz), wd = Math.hypot(wx, wz); this.on = false; if (!this.mine || this.hit > 0.15 || this.swung > 0 || sep < 0.12) return;
     const along = (wx * dx + wz * dz) / sep, miss = Math.abs(wx * dz - wz * dx) / sep, near = (0.12 + 0.08 * Math.max(0, along - sep)) * (was ? 1.6 : 1), yl = Math.atan2(dx, dz), yw = Math.atan2(wx, wz), want = wrap(yw + wrap(yl - yw) * 0.55); if (!(along > Math.max(0.22, sep - 0.3) && along < 2.4 && a.y < BED + 0.95 && a.y > BED - 0.35)) return; if (this.locked ? Math.abs(this.yaw0) > 0.6 || miss > near * 2 : miss > near) return; this.on = true;
     if (!was) { this.raw = this.want = want; this.veer = 0; this.off = S.help(want, 2.2, 0.02); this.locked = false; this.yaw0 = 0; S.aim(this.raw + this.off); T.cue.t = 0; this.moved0(); this.h.pulse(0.12, 10); return; }
     // pulling back: it holds the line it had. Still again, drawn back, it can be put right by a bit more or less, from where it was
