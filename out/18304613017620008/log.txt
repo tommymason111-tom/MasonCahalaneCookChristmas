@@ -4,3 +4,17 @@ try2 17s
 [notice] To update, run: /tmp/pyfar/bin/python3 -m pip install --upgrade pip
 
 try2 17s python there after 17 s, cores 4
+try2 220s [   2.3] built
+[  15.0] joined
+[  15.1] seen [(24951, 20298), (1, 1), (1, 1)]
+[ 130.2] unwrapped 20300
+[ 175.7] lit walls 2048 2 covered 0.41
+[ 200.8] coloured walls 2048 4 covered 0.41
+[ 201.0] _t triangles 34753
+[ 201.0] _t triangles 2
+[ 201.0] _t triangles 2
+try2 220s back _t.npz 625
+try2 220s back walls.npz 671724
+try2 220s back walls_c.npz 3411102
+try2 220s done in 220 s
+try2 220s no errors
