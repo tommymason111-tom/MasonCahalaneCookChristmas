@@ -1,0 +1,5 @@
+a7.3 15s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":158}
+a7.3 25s v far draws 113 triangles 276331 
+a7.3 28s v reception draws 91 triangles 217328 
+a7.3 31s v club draws 115 triangles 337575 
+a7.3 33s v prom draws 78 triangles 182941 
