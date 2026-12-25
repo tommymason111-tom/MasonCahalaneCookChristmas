@@ -1,1 +1,6 @@
 cf9 0s python there after 0 s, cores 4
+cf9 391s [   3.1] hall built
+[ 389.9] done hangry (660, 672, 3)
+cf9 391s back hangry.npy 2661248
+cf9 391s done in 391 s
+cf9 391s no errors
