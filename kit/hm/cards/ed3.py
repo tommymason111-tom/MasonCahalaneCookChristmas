@@ -1,0 +1,61 @@
+p='js/xmas/vrparts.js'; t=open(p).read()
+def r(a,b):
+    global t; assert t.count(a)==1,(a[:90],t.count(a)); t=t.replace(a,b)
+r("  return artP || (artP = (async () => {\n","  return artP || (artP = (async () => {\n    getImg('bits', './assets/menu/bits.webp').then(() => V.bits(IMG.bits));      // (the fir, the holly and the wood: nobody waits for it)\n")
+r("  constructor({ w, h, draw, buttons, order = 9000, px = V.PX }) {","  // hangs: a real card in the hallway (thick, gilt, lit like the rest), not a flat one drawn over a house\n  constructor({ w, h, draw, buttons, order = 9000, px = V.PX, hangs = false }) {")
+r("this.root.visible = false; this.hot = -1;\n    this.tex = V.paint(w, h, (g, W, H) => this.print(g, W, H), px); this.card = sheet(this.tex, w, h, { order }); this.root.add(this.card);","this.root.visible = false; this.hot = -1; this.hangs = hangs;\n    this.tex = (hangs ? V.print : V.paint)(w, h, (g, W, H) => this.print(g, W, H), px); this.card = hangs ? V.cardMesh(this.tex, w, h, { shape: V.roundRectShape(w, h, 0.012) }) : sheet(this.tex, w, h, { order }); if (hangs) this.card.position.z = -0.0034; this.root.add(this.card);")
+r("  print(g, W, H) { V.paper(g, W, H, { r: 12, inset: 10 }); this.draw(g, W, H); }\n  repaint() {","  print(g, W, H) { V.paper(g, W, H, { r: 12, inset: 10 }); this.draw(g, W, H); }\n  repaint() { if (this.hangs) return V.solid(() => this.again()); this.again(); }\n  again() {")
+r("const m = o.material; if (m) { if (m.map && m.map !== GL) m.map.dispose(); m.dispose(); } }); this.things = []; }","for (const m of [].concat(o.material || [])) { if (m.shared) continue; if (m.map && m.map !== GL) m.map.dispose(); m.dispose(); } }); this.things = []; }")
+r("export function comfortPanel(A, order = 9000) {","export function comfortPanel(A, order = 9000, hangs = false) {")
+r("P = new Panel({ w: W / 1000, h: H / 1000, order, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4);","P = new Panel({ w: W / 1000, h: H / 1000, order, hangs, buttons: bs, draw: (g) => { V.holly(g, 150, 98, 1.9, -0.4);")
+open(p,'w').write(t)
+p='js/xmas/vrcards.js'; t=open(p).read()
+r("return SHX","") if 0 else None
+r("const shadowMat = () => SH || (SH = new THREE.MeshBasicMaterial({","const shadowMat = () => SH || (SH = Object.assign(new THREE.MeshBasicMaterial({")
+r("t.colorSpace = THREE.SRGBColorSpace; return t; })() }));\n// soft shadows,","t.colorSpace = THREE.SRGBColorSpace; return t; })() }), { shared: true }));\n// soft shadows,")
+r("{ name: 'ribbon and pegs' })","{ name: 'ribbon and pegs', shared: true })")
+open(p,'w').write(t)
+p='js/xmas/vrmenu.js'; t=open(p).read()
+r("import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';\n","")
+i=t.index("const pegGeo = () =>"); j=t.index("const cardArt ="); t=t[:i]+t[j:]
+r("const cardArt = (it, w, h, hot, off) => V.paint(w, h, (g, W, H) => {","const cardArt = (it, w, h, hot, off) => V.print(w, h, (g, W, H) => {")
+r("const bannerArt = ([big, small], w, h) => V.paint(w, h, (g, W, H) => { V.paper(g, W, H, { r: 9 }); V.holly(g, H * 0.30, H * 0.62, H / 62, -0.5); V.holly(g, W - H * 0.30, H * 0.62, H / 62, 0.5); g.fillStyle = V.RED; V.fit(g, big, W / 2, H * (small ? 0.42 : 0.53), W - H * 1.25, H * (small ? 0.42 : 0.56), V.TITLE, 700);","const bannerDraw = ([big, small]) => (g, W, H) => { V.paper(g, W, H, { r: 9, inset: 8 }); V.holly(g, H * 0.30, H * 0.64, H / 62, -0.5); V.holly(g, W - H * 0.30, H * 0.64, H / 62, 0.5); g.fillStyle = V.RED; V.gilded(g, big, W / 2, H * (small ? 0.42 : 0.53), W - H * 1.25, H * (small ? 0.42 : 0.56));")
+r("V.fit(g, small, W / 2, H * 0.76, W - H * 1.05, H * 0.21, V.TEXT, 600); } });","V.fit(g, small, W / 2, H * 0.76, W - H * 1.05, H * 0.21, V.TEXT, 600); } };\n// (printed again on the same sheet: the real holly's come since)\nconst reprint = (t, w, h, draw) => { const g = t.image.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.scale(V.PX / 1000, V.PX / 1000); V.solid(() => draw(g, w * 1000, h * 1000)); t.needsUpdate = true; };")
+r("const D = SCREENS[this.id], items = D.items(), root = this.root, peg = [], rows = [];\n    const hang = (tex, w, h, a, y, r, glowK) => { const o = new THREE.Group(), c = V.cardMesh(tex, w, h, { glow: glowK }); root.add(o); o.add(c); place(o, a, y, r); return [o, c]; };","const D = SCREENS[this.id], items = D.items(), root = this.root, peg = [], rows = [], dark = [];\n    const hang = (tex, w, h, a, y, r, torn) => { const o = new THREE.Group(), c = V.cardMesh(tex, w, h, { shadow: 0, torn }); root.add(o); o.add(c); place(o, a, y, r); dark.push([c, w, h]); return [o, c]; };")
+r("const [o, c] = hang(bannerArt(D.t, w, h), w, h, 0, y, R, 0.46); if (pegged)","const draw = bannerDraw(D.t), late = !V.hasBits(), tex = V.print(w, h, draw), [o, c] = hang(tex, w, h, 0, y, R, true); if (late) V.when(() => reprint(tex, w, h, draw)); if (pegged)")
+r("W, H, a, y - 0.012 * Math.cos(a * 3) - H / 2 + 0.018, R, 0.42); o.rotateZ(sw);","W, H, a, y - 0.012 * Math.cos(a * 3) - H / 2 + 0.018, R); o.rotateZ(sw);")
+r("mine.push([o, W, 0]);\n","mine.push([o, W, 0]); if (it.hero) V.when(() => { const s = V.sprig(0.30); s.position.set(0, H / 2 - 0.006, 0); c.add(s); });\n")
+i=t.index("    for (const [y, list] of rows) { const P = [new THREE.Vector3(-1.72"); j=t.index("    // back, underneath")
+t=t[:i]+"""    const rope = new V.Rope(), m = new THREE.Matrix4(), on = []; for (const [c, x, y] of peg) { on.push(at(c, x, y, 0.010)); rope.peg(m.makeTranslation(x, y, 0.010).premultiply(c.matrixWorld).premultiply(inv), on.length); }
+    for (const [i, [y, list]] of rows.entries()) { const P = [new THREE.Vector3(-1.72, y + 0.13, -0.62)], flat = []; for (const [o, w, h] of list) { flat.push([at(o, -w * 0.46, 0, 0), at(o, w * 0.46, 0, 0)]); for (const k of [-0.5, -0.36, 0.36, 0.5]) P.push(at(o, k * w * 0.99, (h ? h / 2 : 0) - 0.016 - (Math.abs(k) > 0.4 ? 0.003 : 0), 0.0085)); } P.push(new THREE.Vector3(1.72, y + 0.13, -0.62));
+      rope.ribbon(P, 0.026, (p) => { let d = 1; for (const [a, b] of flat) d = Math.min(d, Math.max(a.x - p.x, p.x - b.x, 0) / 0.09); return d; }, 260, i + 1); }
+    root.add(rope.mesh(), V.shadows(dark.map(([c, w, h]) => [new THREE.Matrix4().multiplyMatrices(inv, c.matrixWorld), w, h])));
+"""+t[j:]
+r("c = V.cardMesh(V.paint(w, h, (g, W, H) => V.BOX.button(g, 0, 0, W, H, art, false)), w, h, { glow: 0.2 }); this.root.add(o);","c = V.cardMesh(V.print(w, h, (g, W, H) => V.BOX.button(g, 0, 0, W, H, art, false)), w, h); this.root.add(o);")
+r("K.off = !!no; K.face.map = K.face.emissiveMap = no ? K.no : K.cool; }","K.off = !!no; K.face.map = no ? K.no : K.cool; }")
+r("if (K.face.map !== m) K.face.map = K.face.emissiveMap = m; }","if (K.face.map !== m) K.face.map = m; }")
+r("height: () => this.A.put(true), done: () => this.back() });","height: () => this.A.put(true), done: () => this.back() }, 9000, true);")
+r("r = this.pt.update(things); this.poses = this.pt.poses;\n","r = this.pt.update(things); this.poses = this.pt.poses; if (r.hot >= 0) V.shine(this.pt.at.x, this.pt.at.y);\n")
+r("this.map = V.paint(w, h, (g, W, H) => howCard(g, W, H, 0), 1100);","this.map = V.print(w, h, (g, W, H) => howCard(g, W, H, 0), 1100);")
+r("this.c = V.cardMesh(this.map, w, h, { glow: 0.5 });","this.c = V.cardMesh(this.map, w, h);")
+r("c = V.cardMesh(V.paint(bw, bh, (g, W, H) => V.BOX.button(g, 0, 0, W, H, { name, icon, color }, false)), bw, bh, { glow: 0.2 });","c = V.cardMesh(V.print(bw, bh, (g, W, H) => V.BOX.button(g, 0, 0, W, H, { name, icon, color }, false)), bw, bh);")
+r("g.clearRect(0, 0, this.w * 1000, this.h * 1000); howCard(g, this.w * 1000, this.h * 1000, this.i, { done: !!d }); this.map.needsUpdate","V.solid(() => howCard(g, this.w * 1000, this.h * 1000, this.i, { done: !!d })); this.map.needsUpdate")
+# the bulbs
+r("green = new THREE.MeshStandardMaterial({ color: 0x1c4a30, roughness: 0.7 }); G.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 90, 0.004, 6), green));\n","rope = new V.Rope(), m = new THREE.Matrix4(), c = new THREE.Color(), green = [0.010, 0.050, 0.022];\n  // (two green wires twisted together, and a socket with a brass screw for every bulb)\n  for (const s of [0, Math.PI]) { const P = []; for (let i = 0; i <= 220; i++) { const p = cv.getPoint(i / 220), a = i * 0.9 + s; P.push(p.add(v3(0, Math.sin(a) * 0.0024, Math.cos(a) * 0.0024))); } rope.put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 330, 0.0021, 5), m.identity(), green, 0.8, 2.5); }\n  { const cap = new THREE.LatheGeometry([[0.0001, 0.020], [0.0086, 0.020], [0.0104, 0.017], [0.0112, 0.004], [0.0118, -0.004], [0.0104, -0.005]].reverse().map(([x, y]) => new THREE.Vector2(x, y)), 14), brass = new THREE.LatheGeometry([[0.0088, -0.0005], [0.0096, -0.002], [0.0088, -0.0035], [0.0096, -0.005], [0.0088, -0.0065], [0.0096, -0.008], [0.0088, -0.010]].reverse().map(([x, y]) => new THREE.Vector2(x, y)), 14); for (const p of at) { rope.put(cap, m.makeTranslation(p.x, p.y - 0.010, p.z), green, 0.8, 2.5); rope.put(brass, m.makeTranslation(p.x, p.y - 0.012, p.z), [0.50, 0.30, 0.09], 1.6, 1.2); } }\n")
+i=t.index("  const glass = new THREE.LatheGeometry("); j=t.index("  const f = fairy(at.map(")
+t=t[:i]+"""  // (the glass: the old teardrop shape, ribbed a little by its own light. Each comes on by itself, over a moment: `glim`)
+  const glass = new THREE.LatheGeometry([[0.0001, -0.0545], [0.0042, -0.0535], [0.0088, -0.0495], [0.0140, -0.0430], [0.0185, -0.0345], [0.0208, -0.0260], [0.0205, -0.0180], [0.0172, -0.0100], [0.0122, -0.0030], [0.0094, 0.0020]].map(([x, y]) => new THREE.Vector2(x, y)), 20), glim = new THREE.InstancedBufferAttribute(new Float32Array(N), 1).setUsage(THREE.DynamicDrawUsage), lamps = new THREE.InstancedMesh(glass, V.glassMat(), N); glass.setAttribute('on', glim);
+  at.forEach((p, i) => { lamps.setMatrixAt(i, m.makeScale(1.25, 1.25, 1.25).setPosition(p.x, p.y - 0.020, p.z)); lamps.setColorAt(i, c.set(COLS[i % 5])); }); lamps.frustumCulled = false;
+"""+t[j:]
+r("f.children[0].visible = false; for (const o of [caps, lit, dull]) o.frustumCulled = false; G.add(caps, lit, dull, f);","f.children[0].visible = false; const string = rope.mesh(); string.frustumCulled = false; G.add(string, lamps, f);")
+r("const bw = 0.96, bh = 0.30, words = V.paint(bw, bh, () => {}), board = V.cardMesh(words, bw, bh, { glow: 0.5 });","const bw = 0.96, bh = 0.30, words = V.print(bw, bh, (g, W, H) => V.paper(g, W, H, { r: 12 })), board = V.cardMesh(words, bw, bh, { torn: true });")
+r("g.clearRect(0, 0, W, H); V.paper(g, W, H, { r: 12 }); g.fillStyle = V.RED; V.fit(g, big, W / 2, H * 0.36, W - 100, H * 0.34, V.TITLE, 700); g.fillStyle = '#6d4d3e'; V.fit(g, 'The door opens when the lights are all on', W / 2, H * 0.72, W - 120, H * 0.19, V.TEXT, 600); words.needsUpdate = true; };","V.solid(() => { V.paper(g, W, H, { r: 12, inset: 8 }); g.fillStyle = V.RED; V.gilded(g, big, W / 2, H * 0.36, W - 100, H * 0.34); g.fillStyle = '#6d4d3e'; V.fit(g, 'The door opens when the lights are all on', W / 2, H * 0.72, W - 120, H * 0.19, V.TEXT, 600); }); words.needsUpdate = true; };")
+r("n = -1, door = 0, on = true;","n = -1, door = 0, on = true, busy = 0;")
+r("(tips[tip] = V.paint(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200)); const M = this.tip.card.material[0]; M.map = M.emissiveMap = T; },","(tips[tip] = V.print(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200)); this.tip.card.material[0].map = T; },")
+r("this.tip = V.cardMesh(tips[tip] = V.paint(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200), tw, th, { glow: 0.5 });","this.tip = V.cardMesh(tips[tip] = V.print(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200), tw, th);")
+i=t.index("      const q = Math.round(N * k); if (q !== n) {"); j=t.index("      door += (k - door)")
+t=t[:i]+"""      const q = Math.round(N * k); if (q !== n) { n = q; busy = 1; for (let i = 0; i < N; i++) hp.setY(i, i < q ? at[i].y - 0.045 : -50); hp.needsUpdate = true; }
+      if (busy > 0) { busy -= dt; for (let i = 0; i < N; i++) { const w = i < n ? 1 : 0; glim.array[i] = busy > 0 ? glim.array[i] + (w - glim.array[i]) * Math.min(1, dt * 9) : w; } glim.needsUpdate = true; }
+"""+t[j:]
+r("for (const x of [o.material].flat()) if (x) x.dispose(); });","for (const x of [o.material].flat()) if (x && !x.shared) x.dispose(); });")
+open(p,'w').write(t)
