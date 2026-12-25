@@ -12,5 +12,5 @@ function at(c,v){c[0]=Math.atan2(v.x,v.y);return 1;}
 function sg(c,v){c[0]=Math.sign(v.x);return 1;}
 function co(c,v){c[0]=v.x>0?v.x:v.y;return 1;}
 function lp(c,v){let s=0;for(let i=0;i<3;i++)s+=v.x*i;c[0]=s;return 1;}
-const run=(f)=>{for(let i=0;i<60000;i++){v.x=i*0.37;f(c,v);}let s=0;const h=process.memoryUsage().heapUsed;for(let i=0;i<60000;i++){f(c,v);}return((process.memoryUsage().heapUsed-h)/60000).toFixed(1);};
-for(const f of[a,b,q,m,n,si,fl,ex,pw,at,sg,co,lp]){console.log(f.name,run(f),'bytes a go');}
+const run=(f)=>{for(let i=0;i<2000;i++){v.x=i*0.37;f(c,v);}let s=0;const h=process.memoryUsage().heapUsed;for(let i=0;i<2000;i++){f(c,v);}return((process.memoryUsage().heapUsed-h)/2000).toFixed(1);};
+const F={a,b,q,m,n,si,fl,ex,pw,at,sg,co,lp};const f=F[process.argv[2]];for(let i=0;i<60;i++)run(f);console.log(process.argv[2],run(f));
