@@ -1,2 +1,0 @@
-i_qo 61s FAILED page.waitForFunction: Timeout 60000ms exceeded.
-i_qo 61s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
