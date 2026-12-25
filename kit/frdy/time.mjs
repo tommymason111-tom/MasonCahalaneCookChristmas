@@ -1,0 +1,7 @@
+import fs from 'node:fs'; import zlib from 'node:zlib'; const R=process.argv[2]; const { opened, joined } = await import(R+'/js/xmas/hero/foe_pack.js'); const run=(it)=>{for(;;){const r=it.next();if(r.done)return r.value;}};
+for (const f of ['foe.bin','army_foot.bin','army.bin']) { const z=fs.readFileSync(R+'/assets/hero/'+f); let a,b,c,d,J,L; for(let i=0;i<4;i++){ a=performance.now(); const u=zlib.gunzipSync(z); const buf=u.buffer.slice(u.byteOffset,u.byteOffset+u.length); b=performance.now(); L=run(opened(buf)); c=performance.now(); J=run(joined(L)); d=performance.now(); }
+ const list={P:J.P,N:J.N,U:J.U,C:J.C,I:J.I,...(J.soft?{soft:J.soft}:{})}; const raw=Buffer.concat(Object.values(list).map(x=>Buffer.from(x.buffer,x.byteOffset,x.byteLength))); const gz=zlib.gzipSync(raw,{level:9});
+ // planes: bytes split
+ const shuf=(x,w)=>{const s=Buffer.from(x.buffer,x.byteOffset,x.byteLength),o=Buffer.alloc(s.length),n=s.length/w;for(let i=0;i<n;i++)for(let k=0;k<w;k++)o[k*n+i]=s[i*w+k];return o;};
+ let e=performance.now(); for(let i=0;i<4;i++) zlib.gunzipSync(gz); e=(performance.now()-e)/4;
+ console.log(f,'now: file',(z.length/1e3|0)+'k gunzip',(b-a).toFixed(1),'open',(c-b).toFixed(1),'join',(d-c).toFixed(1),'| raw',(raw.length/1e6).toFixed(2),'MB gz',(gz.length/1e3|0)+'k gunzip',e.toFixed(1), Object.entries(list).map(([k,x])=>k+' '+(x.byteLength/1e6).toFixed(2)+' gz '+(zlib.gzipSync(Buffer.from(x.buffer,x.byteOffset,x.byteLength),{level:9}).length/1e3|0)+'k').join(', '), 'I', J.I.constructor.name); }
