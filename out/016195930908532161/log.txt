@@ -1,0 +1,8 @@
+WBQ 17s SAYS sharper: strips could not be checked
+WBQ 28s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":12642}
+WBQ 52s 
+bar here board true
+wrist {"t":"Mojito","l":"Get a tall glass","s":"On the cloth with the clean glasses. Reach out (or point at it) and squeeze.","n":1,"of":8}
+put away false null
+WBQ 52s errors 0
+WBQ 52s PROBLEMS 1 warning sharper: strips could not be checked
