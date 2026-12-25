@@ -1,0 +1,33 @@
+mumH 99s --- 0.0 RINGS (noreason) 
+mumH 99s * start clear player 27.0 m
+mumH 99s * doorway 0 first 6 s in it 0.0, next 6 s 0.0 k talk
+mumH 99s --- 21.3 over: 21.3 s, next in 294, 0 phones out, armLate false lookOv null talkIn false
+mumH 99s --- 52.0 RINGS (noreason) after 52 s
+mumH 99s * start clear player 27.0 m
+mumH 99s * doorway 1 first 6 s in it 0.0, next 6 s 0.0 k talk
+mumH 99s --- 73.1 over: 21.1 s, next in 292, 0 phones out, armLate false lookOv null talkIn false
+mumH 99s --- 104.0 RINGS (noreason) after 52 s
+mumH 99s * start clear player 27.0 m
+mumH 99s * doorway 2 first 6 s in it 0.0, next 6 s 0.0 k talk
+mumH 99s --- 125.5 over: 21.5 s, next in 245, 0 phones out, armLate false lookOv null talkIn false
+mumH 99s --- 156.0 RINGS (noreason) after 52 s
+mumH 99s 156.0 jimmy: chatter [ringing]
+mumH 99s 161.3 joan: chatter [talk]
+mumH 99s 162.2 joan: sigh [talk]
+mumH 99s * start clear player 27.0 m
+mumH 99s * doorway 3 first 6 s in it 0.0, next 6 s 0.0 k talk
+mumH 99s --- 177.5 over: 21.5 s, next in 265, 0 phones out, armLate false lookOv null talkIn false
+mumH 99s --- 208.0 RINGS (noreason) after 52 s
+mumH 99s 208.1 joan: lovely [ringing]
+mumH 99s * start clear player 27.0 m
+mumH 99s * doorway 4 first 6 s in it 0.0, next 6 s 0.0 k talk
+mumH 99s 221.7 joan: choc [talk]
+mumH 99s --- 228.6 over: 20.6 s, next in 261, 0 phones out, armLate false lookOv null talkIn false
+mumH 99s --- 260.0 RINGS (noreason) after 52 s
+mumH 99s * start clear player 27.0 m
+mumH 99s * doorway 5 first 6 s in it 0.0, next 6 s 0.0 k talk
+mumH 99s 274.5 joan: chatter [talk]
+mumH 99s --- 280.6 over: 20.6 s, next in 282, 0 phones out, armLate false lookOv null talkIn false
+mumH 99s talking 91 s, nearest he came to you 9.00 m, in a doorway 0.0 s, frames wrong 0; update 12.9 us a frame, worst 5.70 ms; people: 
+mumH 99s slow ones (ms): 5.7 null/saying/4  saying 228.8 | 5.1 talk/her/-1 talk her 4.9 | 4.9 toear//0 toear  263.2 | 4.1 talk/saying/1 talk saying 165.5 | 3.9 null/saying/4  saying 250.6 | 1.6 ringing//0 ringing  0.0
+mumH 99s no errors
