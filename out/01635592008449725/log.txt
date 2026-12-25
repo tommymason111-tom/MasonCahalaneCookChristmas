@@ -1,0 +1,12 @@
+B_it 11s SAYS sharper: strips could not be checked
+B_it 20s in {"homes":["nantub 4.50,1.21,-3.40","selectbox 6.32,1.10,-1.14","celebtub 6.59,1.10,-1.00"],"cast":8,"npc":true,"items":37}
+B_it 31s BEFORE: stood by it pictures handed over: compressedTexSubImage2D 116k x36, compressedTexSubImage2D 457k x16, compressedTexSubImage2D 230k x8, compressedTexSubImage2D 58k x8, compressedTexSubImage2D 166k x7, compressedTexSubImage2D 42k x7, compressedTexSubImage2D 914k x6, compressedTexSubImage2D 115k x2, compressedTexSubImage2D 30k x2, compressedTexSubImage2D 86k x1, compressedTexSubImage2D 342k x1, compressedTexSubImage2D 1368k x1
+B_it 31s BEFORE: stood by it (156 pictures, processor slowed 1x)
+   picture: middle 20.8 95th 42.1 99th 52.5 most 55.9 | over 8 156 over 11 149 over 16 113 over 33 21 | 8 more than usual 33
+   draws 358 most 360, triangles 1771k most 1771k, shapes 418>421, pictures 276>281, programs 149>150, bits of food 37>37 (most 37, moving at once 0), bodies 152>152 contacts most 0, to the chip: pictures 16.5 MB most 1.28, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+B_it 31s BEFORE: stood by it PROCESSOR TIME (154 pictures; thread clock true)
+   picture: middle 15 95th 20.7 99th 23.3 most 24 | over 8 154 over 11 131 over 16 64 over 33 0 | 8 more than usual 0
+   and side work: middle 15.7 95th 21.4 99th 25.8 most 27.3 | over 8 154 over 11 139 over 16 72 over 33 0 | 8 more than usual 0
+   every piece of work: middle 0.3 95th 18.3 99th 21.4 most 24 | over 8 155 over 11 131 over 16 64 over 33 0 | 8 more than usual 0
+   garbage: 4 stops over 1 ms, most 3.4, 0.1 a picture
+   longest: 24  | 23.3  | 23  | 21.9  | 21.4  | 20.9  | 20.7  | 20.7  | 20.3  | 19.5 
