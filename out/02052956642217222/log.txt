@@ -1,0 +1,16 @@
+STARS_questsandybay 50s {"zones":{"lounge":[4.1,-5.1,9.1,2.9],"kitchen":[0,-5.1,4.1,2.9],"hall":[-4.3,-2.9,0,0.1],"corridor":[-0.7,0.1,1,2.9],"bathroom":[-4.3,0.1,-0.7,2.9],"redBedroom":[-9.4,-5.1,-4.3,-1.1],"ensuite":[-4.3,-5.1,-0.8,-1.1],"yellowBedroom":[-9.4,-1.1,-4.3,2.9],"bedrooms":[-9.4,-5.1,-4.3,2.9],"deck":[-4.7,-5.8,11.7,5.4],"garden":[-14.4,-13.1,13.7,-5.1],"lawn":[-6.1,-13,10.2,-7.7],"sheds":[-9.7,-13,-7.4,-9.3],"drive":[-14,-13.1,-9.4,7.5],"green":[-13.4,-20.4,24.6,-14.5],"front":[-9.4,5.4,11.8,7.5],"road":[-27,7.5,52.7,13]},"garden":{"x":-5.65,"z":-10.3575,"yaw":-1.5707963267948966},"start":{"x":0.06799999999999995,"z":3.6149999999999998,"yaw":0},"lawn":{"x0":-6.15,"x1":10.15,"z0":-13,"z1":-7.715},"places":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]]}
+STARS_questsandybay 50s {"verts":63936,"vis":true}
+STARS_questsandybay 67s garden grandad {"at":[1.9,1.6,-10.1],"night":1,"clouds":0.46000000834465027,"vis":true,"n":70854}
+STARS_questsandybay 68s garden archie {"at":[1.9,1.6,-10.1],"night":1,"clouds":0.46000000834465027,"vis":true,"n":79887}
+STARS_questsandybay 69s garden max {"at":[1.9,1.6,-10.1],"night":1,"clouds":0.46000000834465027,"vis":true,"n":112869}
+STARS_questsandybay 70s deck grandad {"at":[1.6,2.2,4.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":70854}
+STARS_questsandybay 71s deck archie {"at":[1.6,2.3,4.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":79887}
+STARS_questsandybay 71s deck max {"at":[1.6,2.3,4.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":112869}
+STARS_questsandybay 72s garden grandad {"at":[1.9,1.6,-10.1],"night":1,"clouds":0.46000000834465027,"vis":true,"n":70854}
+STARS_questsandybay 72s garden archie {"at":[1.9,1.6,-10.1],"night":1,"clouds":0.46000000834465027,"vis":true,"n":79887}
+STARS_questsandybay 73s garden max {"at":[1.9,1.6,-10.1],"night":1,"clouds":0.46000000834465027,"vis":true,"n":112869}
+STARS_questsandybay 73s park grandad {"at":[22,1.6,10.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":70854}
+STARS_questsandybay 74s park archie {"at":[22,1.6,10.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":79887}
+STARS_questsandybay 75s park max {"at":[22,1.6,10.4],"night":1,"clouds":0.46000000834465027,"vis":true,"n":112869}
+STARS_questsandybay 75s by day {"0":false,"1":true,"0.3":false,"0.5":true,"day":false,"gone":true}
+STARS_questsandybay 75s no errors
