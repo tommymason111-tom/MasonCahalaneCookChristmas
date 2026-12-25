@@ -1,2 +1,0 @@
-bK 29s {"key":"fin|map sandybay|117.1h1cpla184xw08|a900865828.6b399e5c37.13133cd049","kept":false,"placed":100,"skipped":["M42 a table lamp you can switch on and off: no room","M8 the After Eights: just the empty envelopes: no clear surface for it","M30 Nan's bingo dabbers and her bingo book: no clear surface for it","M65 party popper streamers on the table: no clear surface for it"]}
-bK 29s no errors
