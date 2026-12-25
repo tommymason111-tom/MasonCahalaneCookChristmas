@@ -24,8 +24,9 @@ i=s.index("  row(d, lv) {"); j=s.index("\n",i); s=s[:i]+"""  // (lv: 0 near, 1 a
   row(d, lv) { const k = d.id + lv, R = this.rows; let r = R.get(k); if (r) return r; const put = (k, r) => { R.set(k, r); this.rowsL.push(r); return r; }; if (lv === 3) return put(k, new Row(this.root, (n) => glassMesh(d, n))); if (!d.near) { NONE.clear(); return NONE; }
     if (!lv) return put(k, lotOf(this.root, d.near, true, d.id + ' near')); for (const h of HOMES) if (h.mid) { put(h.id + 1, this.across.add(h.mid)); put(h.id + 2, this.beyond.add(h.far)); } return R.get(k); }"""+s[j:]
 rep("for (const m of this.many.values()) m.dispose(); if (this.dyed)","for (const m of this.many.values()) m.dispose(); this.across.dispose(); this.beyond.dispose(); if (this.dyed)")
-# the constructor
-a="const g = farCar(); this.own.push(g);"
-w=open(S+'/nt/mine_ctor.txt').read().strip()
-k=re.search(r"\n    this\.built = null|this\.root = R",s)
-open(S+'/nt/park_mid.js','w').write(s); print('ok, constructor left')
+rep("R.name = 'park'; R.userData.live = true; R.matrixAutoUpdate = false; scene.add(R);","R.name = 'park'; R.userData.live = true; R.matrixAutoUpdate = false; scene.add(R); this.rowsL = []; this.manyL = [];\n    this.across = new Lots(R, 'park: homes across the road, and lights'); this.beyond = new Lots(R, 'park: homes and cars further off', false); const mine = (L, g) => { this.own.push(g); return L.add(g); }; this.farCars = mine(this.beyond, farCar()); this.bulbs = [0, 1, 2, 3].map(i => mine(this.across, string(i >> 1, !!(i & 1)))); this.manyL.push(...this.bulbs);")
+rep("if (!d.near) { NONE.clear(); return NONE; }","if (!d.near) return NONE;")
+rep("for (const h of HOMES) if (h.mid) {","for (const h of HOMES) if (h.mid && !R.has(h.id + 1)) {")
+rep("return R.get(k); }","return R.get(k) || NONE; }")
+rep("class Row {      // (the glass","const NONE = { list: [], n: 0, m: null, add() {}, clear() {}, show() {}, dispose() {} };      // (a home whose shape isn't here yet)\nclass Row {      // (the glass")
+open(S+'/nt/park_new.js','w').write(s); print('ok')
