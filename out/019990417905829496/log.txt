@@ -1,3 +1,0 @@
-Lw_change 31s change ok: lisa sandybay roam, in 3859 ms; there at once 8; {"me":"lisa","SEL":["lisa","sandybay","roam"],"mode":"roam","hangryOK":true,"modeOn":null,"ids":"charli jimmy joan karen michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":true,"ex":"globe mincepie party sugar","det":[1,null],"kids":595,"light":8,"bodies":null,"xr":true,"cls":"in-vr playing ready","progs":160,"tex":347,"geo":489,"obj":""}
-Lw_change 32s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
