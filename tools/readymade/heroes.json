@@ -28,9 +28,9 @@
   "assets/hands/*.glb"
  ],
  "made": {
-  "assets/suits/mighty.shelf": "4989e7390f",
+  "assets/suits/mighty.shelf": "04f7c887d2",
   "assets/suits/tinsel.shelf": "bccd6aacad",
-  "assets/suits/snow.shelf": "3b9fa94855",
+  "assets/suits/snow.shelf": "954af237af",
   "assets/suits/sunny.shelf": "7a642c61b6",
   "assets/suits/sky.shelf": "87c9df0261",
   "assets/suits/trunk.shelf": "2ad8063d16"
@@ -38,12 +38,12 @@
  "was": {
   "tools/suits/shelf.mjs": "86ae6ce2a2",
   "js/xmas/hero/shelf.js": "c2cf0240d3",
-  "js/xmas/hero/suit_work.js": "51ab9db34c",
+  "js/xmas/hero/suit_work.js": "928b823379",
   "js/xmas/hero/tinsel_look.js": "21430eae44",
   "js/xmas/hero/tinsel_stick.js": "7938471b8d",
   "js/xmas/hero/tinsel_more.js": "02e2eb7525",
-  "js/xmas/hero/snow_look.js": "f31b2d0c15",
-  "js/xmas/hero/snow_hat.js": "2e9cbde007",
+  "js/xmas/hero/snow_look.js": "8bb28501c2",
+  "js/xmas/hero/snow_hat.js": "300a3da60e",
   "js/xmas/hero/sunny_things.js": "38c2bee28f",
   "js/xmas/hero/kit.js": "13ddaede3a",
   "js/xmas/hero/beams.js": "63ccd43ebc",
