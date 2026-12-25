@@ -1,3 +1,0 @@
-d5 8s SAYS sharper: strips could not be checked
-d5 191s OLD porches: not ready, 32 people, models 3, showing false, drawn 0 ; round the park: not ready, 4 people, models 4, showing false, drawn 0 | till then 6942 pictures: worked on for 12.6 ms, slowest 43, 42, 40, 39, 39, over 13.9 34% | from one to the next: middle 24.3, longest 92, 89, 88, 87, 85, 83, over 50 ms 131 | pieces of it on the page 5705
-d5 192s PROBLEMS 1 warning sharper: strips could not be checked
