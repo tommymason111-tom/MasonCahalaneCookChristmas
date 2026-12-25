@@ -1,0 +1,3 @@
+W3tewkes 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+W3tewkes 3s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+W3tewkes 6s in {"at":[0,1.72,1.16],"cast":1}
