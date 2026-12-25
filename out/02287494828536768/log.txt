@@ -1,0 +1,2 @@
+crw3 13s SAYS sharper: strips could not be checked
+crw3 70s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"4.7","first bad guy":"4.8","army":"16.0","five":"16.4"}; now 7 bad, round run, broke false, warmed going, stages files 0, mighty 6754, bad guys 0; the 20 s after: 1113 pictures, over 25 ms 131, over 40 36, worst 119; before it: 613, 48, 5; pictures 2092, usual 7.7 one in 100 36.2
