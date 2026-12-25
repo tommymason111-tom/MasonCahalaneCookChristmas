@@ -1,0 +1,20 @@
+import { readFileSync, writeFileSync } from 'fs';
+const S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad', THREE = await import(S + '/hx/node_modules/three/build/three.module.js'), V3 = THREE.Vector3;
+const src = readFileSync(S + '/hr/wk/old_suit.js', 'utf8'), W = readFileSync(S + '/hr/wk/suit_work.js', 'utf8');
+const cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+const N = new Function(W.slice(W.indexOf('function BENCH'), W.indexOf('const WORK')) + '; return BENCH();')();
+// sleeves
+const restF = cut('function rest(s, p, N', '// (plain: with a dot'), armS = src.slice(src.indexOf("const L = ix.subarray(J.cut), arm = function*"), src.indexOf("  if (L.length) { await picture(); S.armL"));
+const now = (g) => { for (;;) { const r = g.next(); if (r.done) return r.value; } };
+for (const id of ['mighty', 'tinsel', 'snow', 'sunny']) {
+  const zip = new Blob([readFileSync(S + `/t/round/assets/suits/${id}.geo`)]), t0 = performance.now(), F = await N.open({ zip }), t1 = performance.now(), { J, P, nm, uv, ex } = F, uni = { uElb: { value: new V3() }, uUp: { value: 0.28 } };
+  const buf = await new Response(zip.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), l = new DataView(buf).getUint32(0, true), C = J.n < 65536 ? Uint16Array : Uint32Array, ix = new C(buf.slice(4 + l + J.at.ix, 4 + l + J.at.ix + J.tris * 3 * C.BYTES_PER_ELEMENT));
+  const arm = new Function('THREE', 'V3', 'uni', 'P', 'nm', 'uv', 'ex', 'ix', 'J', restF + armS + '; return arm;')(THREE, V3, uni, P, nm, uv, ex, ix, J);
+  [1, -1].forEach((s, k) => { const g = now(arm(s)), A = F.arms[k]; let worst = 0, bad = 0; for (const [n, q] of [['position', 'p'], ['normal', 'N'], ['uv', 'T'], ['aReel', 'R'], ['aUp', 'U']]) { const x = g.attributes[n].array, y = A[q]; if (x.length !== y.length) bad++; for (let i = 0; i < x.length; i++) worst = Math.max(worst, Math.abs(x[i] - y[i])); } const I = g.index.array; if (I.length !== A.I.length || I.constructor !== A.I.constructor) bad++; for (let i = 0; i < I.length; i++) if (I[i] !== A.I[i]) bad++;
+    console.log(id, s, 'points', A.p.length / 3, 'furthest out', worst, 'wrong', bad, 'elbow', uni.uElb.value.toArray().map((v, i) => Math.abs(v - (A.elb ? A.elb[i] : 0))).join(), uni.uUp.value - A.up, 'ms', (t1 - t0).toFixed(0)); }); }
+// the strong hand: a made-up one, lumpy
+const g = new THREE.SphereGeometry(0.05, 60, 60); g.scale(0.5, 0.5, 1.6); const names = ['wrist', ...['index', 'middle', 'ring', 'pinky'].flatMap(f => [f + '-finger-phalanx-proximal', f + '-finger-phalanx-intermediate'])], B = names.map((n, i) => { const b = new THREE.Bone(); b.name = n; b.position.set(0.004 * (i % 3), i ? 0.02 - 0.012 * ((i - 1) >> 1) : 0, i ? -0.02 - 0.03 * ((i - 1) % 2) : 0.06); b.updateMatrixWorld(true); return b; }), sk = new THREE.Skeleton(B), m = { geometry: g, skeleton: sk };
+g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(g.attributes.position.count * 4), 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 4), 4));
+const oldS = new Function('THREE', 'V3', 'KN', cut('function* strongMade', '// (bare hands of another colour') + '; return strongMade;')(THREE, V3, ['index', 'middle', 'ring', 'pinky']);
+const patch = readFileSync(S + '/hr/wk/patch_worker.py', 'utf8'), pl = patch.slice(patch.indexOf('const plainly'), patch.indexOf('const strongAs')), joints = new Function('THREE', 'V3', 'KN', pl + '; return joints;')(THREE, V3, ['index', 'middle', 'ring', 'pinky']);
+for (const side of ['left', 'right']) { const a = now(oldS({ hands: new Map() }, side, m)), b = N.strong(joints(side, m)); const d = (x, y) => { let w = x.length === y.length ? 0 : 1e9; for (let i = 0; i < x.length; i++) w = Math.max(w, Math.abs(x[i] - y[i])); return w; }; console.log(side, 'at', d(a.attributes.position.array, b.a), 'facing', d(a.attributes.normal.array, b.na), 'fist', d(a.morphAttributes.position[0].array, b.b), d(a.morphAttributes.normal[0].array, b.nb), 'biggest fist', Math.max(...b.b)); }
