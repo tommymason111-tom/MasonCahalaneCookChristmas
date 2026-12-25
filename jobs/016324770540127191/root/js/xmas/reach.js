@@ -9,7 +9,7 @@
 // a door's handle REALLY is (many only know the middle of the door) is found from its own mesh, a door a picture.
 import * as THREE from 'three';
 import { foodSize } from '../foods.js';
-import { more, onIt } from './stretch.js';      // (up high: your hand takes it from that bit further off)
+import { more } from './stretch.js';      // (up high: your hand takes it from that bit further off)
 
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 const _o = V(), _d = V(), _w = V(), _c = V(), _l = V(), _ld = V(), _h = V(), _u = V(), _s = V(), _e = V(), _q = Q(), _q1 = Q(), _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _b = new THREE.Box3(), _hit = V(), _ray = new THREE.Ray();
@@ -79,7 +79,6 @@ function handlesOf(d) {
     else if (at) { c.copy(at); s.x = isLid(d) ? Math.min(0.2, S.x * 0.5) : 0.03; if (!isLid(d)) s.y = 0.14; }
     else { if (far !== null) c.setComponent(far, Math.abs(comp(all.max, far)) > Math.abs(comp(all.min, far)) ? comp(all.max, far) - 0.04 : comp(all.min, far) + 0.04); s.setComponent(o1.find(i => i !== far) ?? 1, 0.14); if (far !== 1 && S.y > 1.3) c.y = all.min.y + 1.0; }
     s.setComponent(ax, comp(S, ax) + 0.008); const g = new THREE.BoxGeometry(s.x, s.y, s.z).toNonIndexed(), p = g.attributes.position, tri = []; for (let i = 0; i < p.count; i++) tri.push(p.getX(i) + c.x, p.getY(i) + c.y, p.getZ(i) + c.z); g.dispose();
-    if (slide && ax !== thin) c.setComponent(ax, slide[ax] > 0 ? comp(all.max, ax) : comp(all.min, ax));      // (a drawer with no handle: your fingers go on its front, not the middle of it)
     out.push({ c, tri, len: Math.max(s.x, s.y, s.z), made: true }); }
   return { root, box: all, handles: out };
 }
@@ -178,7 +177,7 @@ export class Reach {
     // Teddy (from across the room as well: he comes to you)
     const td = ptr && !h.teddy ? g.teddy : null; if (td && td.play.free && !(td.play.F.on && td.play.F.w.x)) { const dx = td.x - _o.x, dz = td.z - _o.z; if (dx * dx + dz * dz < 81) { _ray.origin.copy(_o); _ray.direction.copy(_d); const d = td.rayHit(_ray); if (d < 9 && d < wall + 0.15) this.put('teddy', td, null, 0.08 + d * 0.06 + (td.play.F.on ? 0.4 : 0) - (was === td ? 0.12 : 0), d, false); } }      // (while he's watching, whatever's by him comes first)
     // the best one you can get at
-    for (const e of T) { if (!e.k) break; const ok = this.ok(h, e); if (ok === false) continue; if (ok === null) { if (e.x !== was) return; } if ((e.k === 'loose' || e.k === 'item') && this.small && onIt(this.small, h, e.near ? e.d : 9)) break; A.k = e.k; A.x = e.x; A.H = e.H; A.d = e.d; A.near = e.near || e.d < 0.24; return; }
+    for (const e of T) { if (!e.k) break; const ok = this.ok(h, e); if (ok === false) continue; if (ok === null) { if (e.x !== was) return; } A.k = e.k; A.x = e.x; A.H = e.H; A.d = e.d; A.near = e.near || e.d < 0.24; return; }
     A.k = A.x = A.H = null;
   }
 

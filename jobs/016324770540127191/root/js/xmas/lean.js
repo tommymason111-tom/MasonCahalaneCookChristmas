@@ -4,13 +4,12 @@
 // Now only the stick is stopped by things. Your real head goes wherever you really put it and nothing moves: over the bar, a table, a car's door, into the fridge.
 //   - (x, z) is where you're stood. The stick moves it, with your head and the room, and it's stopped as it always was; when you lean or step it comes along behind your head as far as it can go
 //   - low things (up to 1.6 m) let you stand right up to them (NEAR); walls and tall things keep you WALL off, so your face isn't in them
-//   - a car's no wall: right up to its door, and your head can go in at the window
 //   - your eyes really in a wall, or through it: the picture goes softly dark (vrcomfort.js inside), nothing else. Step back and it's light, or push the stick and it puts you back on your own side
 //   - put down somewhere else all at once (a hop, a lift home, out of a car): that's where you're stood now, clear of whatever's there
 import { nearBlockers, NEAR_SAFE } from '../perf.js';
 import * as THREE from 'three';
 export const WALL = 0.22, NEAR = 0.1, TALL = 1.6;
-const CAR = 0.12, JUMP = 0.35, OPENS = /fridge|freezer|oven|dishwasher|washer|microwave|cupboard|drawer|wardrobe|larder|cabinet|unit/i;
+const JUMP = 0.35, OPENS = /fridge|freezer|oven|dishwasher|washer|microwave|cupboard|drawer|wardrobe|larder|cabinet|unit/i;
 const _h = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _a = { x: 0, y: 0, z: 0 }, _o = { d: 0 }, _c = { x: 0, z: 0 }, _g = { x: 0, z: 0 }, B4 = { x0: 0, x1: 0, z0: 0, z1: 0 };
 // how far along from (ax, az) to (bx, bz) it first gets into a box, 0 to 1 (2: it doesn't)
 function into(ax, az, bx, bz, b, m = 0) { let t0 = 0, t1 = 1; for (let i = 0; i < 2; i++) { const p = i ? az : ax, d = (i ? bz : bx) - p, lo = (i ? b.z0 : b.x0) + m, hi = (i ? b.z1 : b.x1) - m; if (Math.abs(d) < 1e-9) { if (p < lo || p > hi) return 2; continue; } let u = (lo - p) / d, v = (hi - p) / d; if (u > v) { const w = u; u = v; v = w; } if (u > t0) t0 = u; if (v < t1) t1 = v; if (t0 > t1) return 2; } return t0; }
@@ -29,8 +28,8 @@ export class Lean {
   house(at, list, sx, sz, over, r0) {      // (the house's walls and tall things. Its low ones don't stop you at all in the headset: you go right up to a worktop, and lean over it)
     const R = this.p.room; let far = false;
     for (let pass = 0; pass < 2; pass++) for (const b of list) { if (b.park || b.soft || !((b.y1 ?? 1) > TALL) || (b.y0 > 0 && b.y0 > this.y + 0.12)) continue;      // (y0: hung up over your head, a chandelier or the cupboards over a bed. You go under it)
-      const r1 = b.car ? CAR : r0; if (at.x < b.x0 - r1 || at.x > b.x1 + r1 || at.z < b.z0 - r1 || at.z > b.z1 + r1) continue; if (b.door && this.opens(b)) continue;
-      const nx = Math.min(b.x1, Math.max(b.x0, at.x)), nz = Math.min(b.z1, Math.max(b.z0, at.z)), dx = at.x - nx, dz = at.z - nz, d = Math.hypot(dx, dz), r = d < r1 && over ? over.near(b, r1, at.x, at.z, 'house') : r1; if (d >= r) continue;
+      if (at.x < b.x0 - r0 || at.x > b.x1 + r0 || at.z < b.z0 - r0 || at.z > b.z1 + r0) continue; if (b.door && this.opens(b)) continue;
+      const nx = Math.min(b.x1, Math.max(b.x0, at.x)), nz = Math.min(b.z1, Math.max(b.z0, at.z)), dx = at.x - nx, dz = at.z - nz, d = Math.hypot(dx, dz), r = d < r0 && over ? over.near(b, r0, at.x, at.z, 'house') : r0; if (d >= r) continue;
       if (d < 1e-4) at.z = b.z1 + r; else { at.x = nx + dx / d * r; at.z = nz + dz / d * r; } if (Math.abs(at.x - sx) > NEAR_SAFE || Math.abs(at.z - sz) > NEAR_SAFE) far = true; }
     return far; }
   opens(b) { const R = this.p.room, d = R.doors && R.doors.find(x => x.blk === b); return !!d && OPENS.test(d.name || ''); }
@@ -45,8 +44,7 @@ export class Lean {
     if (p.ghost) { const B = p.room && (p.room.outer || p.room.bounds); if (B) { _h.x = Math.min(B.x1 - 0.2, Math.max(B.x0 + 0.2, hx)); _h.z = Math.min(B.z1 - 0.2, Math.max(B.z0 + 0.2, hz)); rig.position.x += _h.x - hx; rig.position.z += _h.z - hz; } this.at(_h.x, _h.z); this.keep(l); this.see(false, false); return; }
     // how much of it was you, and how much was the room being moved (the stick, a knock, a slide down off a wall)
     const ux = l.x - this.l.x, uy = l.y - this.l.y, uz = l.z - this.l.z, dx = hx - this.hx - (e[0] * ux + e[4] * uy + e[8] * uz), dz = hz - this.hz - (e[2] * ux + e[6] * uy + e[10] * uz), D = Math.hypot(dx, dz);
-    // (further than the stick could have taken you in a picture: you've been put somewhere, through the wardrobe say, with the stick still held)
-    if (this.lost || D > (stick ? Math.max(JUMP, 14 * (p.leap.dt || 0)) : JUMP) || (p.noWalk && D > 0.02)) { this.lost = false; this.at(_h.x, _h.z); if (this.stop(this, over)) { _h.x = this.x; _h.z = this.z; } this.off = 0; }
+    if (this.lost || (D > JUMP && !stick) || (p.noWalk && D > 0.02)) { this.lost = false; this.at(_h.x, _h.z); if (this.stop(this, over)) { _h.x = this.x; _h.z = this.z; } this.off = 0; }
     else {
       let stuck = false;
       // (the room's moved: as far as your feet can go with it, and no further. Never more than it moved: a door shut on you doesn't throw the room about)
@@ -75,7 +73,7 @@ export class Lean {
   // ---- is there a wall between where you're stood and your eyes?  through: something tall.  dark: and you'd see the inside of it
   look(x, y, z) {
     const p = this.p, R = p.room, ax = this.x, az = this.z, L = Math.hypot(x - ax, z - az), k = (L + 0.02) / L, bx = ax + (x - ax) * k, bz = az + (z - az) * k; let through = false, dark = false;
-    if (R) for (const b of nearBlockers(R, x, z)) { if (b.park || b.soft || b.car || !((b.y1 ?? 1) > TALL) || y > b.y1 || (b.y0 || 0) > y) continue; const t = into(ax, az, bx, bz, b, 0.01); if (t > 1) continue; const d = R.doors && R.doors.find(o => o.blk === b), door = b.door || !!d; if (d && OPENS.test(d.name || '')) continue; through = true; if (dark) break;
+    if (R) for (const b of nearBlockers(R, x, z)) { if (b.park || b.soft || !((b.y1 ?? 1) > TALL) || y > b.y1 || (b.y0 || 0) > y) continue; const t = into(ax, az, bx, bz, b, 0.01); if (t > 1) continue; const d = R.doors && R.doors.find(o => o.blk === b), door = b.door || !!d; if (d && OPENS.test(d.name || '')) continue; through = true; if (dark) break;
       // (its box, and then what's drawn there: your head's in an open fridge, or past the side of a lampshade, and there's nothing to be dark about. Doors, and places away from the house, haven't been sorted: solid.js)
       const S = p.solid; _a.x = ax; _a.y = y; _a.z = az; if (door || !S || !S.done || x > 44 || z > 44 || x < -44 || z < -44) dark = (1 - t) * L > 0.03; else if (S.hits(_a, _h.set(bx, y, bz), L + 0.02, _o)) dark = true; }
     const P = R && R.park; if (P && !dark) { const f = y;
