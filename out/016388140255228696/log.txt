@@ -1,0 +1,17 @@
+TAP_tewkes 27s phone: counts {"door":{"all":90,"no":0},"food":{"all":30,"no":1},"loose":{"all":90,"no":14},"detail":{"all":42,"no":0},"tap":{"all":9,"no":0}} only with a door open 13 no way to tap 15
+TAP_tewkes 27s NOT ["food","qstreet",[-0.86,0.71,-5.36],[220,["food qstreet: 123","cannot reach: 72","door the wardrobe: 14","detail: 6","door the spare room door: 5"]]]
+TAP_tewkes 27s NOT ["loose","a satsuma",[-2.78,0.5,-3.24],[223,["other a satsuma: 166","other Sophie's phone: 52","door the spare room door: 5"]]]
+TAP_tewkes 27s NOT ["loose","a mug",[-1.62,0.97,-9.4],[189,["cannot reach: 64","other a mug: 50","other the kettle: 32","food choc: 17","detail () => { if (st !== 'idle') return; st = : 11"]]]
+TAP_tewkes 27s NOT ["loose","a cotton reel",[-5.6,0.95,-7.45],[149,["other a cotton reel: 72","door Grandad's office door: 45","other a folded jumper: 9","cannot reach: 8","door a cupboard: 7"]]]
+TAP_tewkes 27s NOT ["loose","a cotton reel",[-5.7,0.95,-7.39],[149,["door Grandad's office door: 60","other a cotton reel: 55","other the pin cushion: 22","other a folded jumper: 5","door a cupboard: 4"]]]
+TAP_tewkes 27s NOT ["loose","a cotton reel",[-5.65,0.95,-7.39],[152,["other a cotton reel: 77","door Grandad's office door: 54","other a folded jumper: 9","door a cupboard: 4","door the microwave: 3"]]]
+TAP_tewkes 27s NOT ["loose","a cotton reel",[-5.6,0.95,-7.39],[149,["other a cotton reel: 47","door Grandad's office door: 45","cannot reach: 40","other a folded jumper: 8","door a cupboard: 4"]]]
+TAP_tewkes 27s NOT ["loose","a pair of jeans",[-4.72,0.97,-8.69],[170,["other a folded jumper: 47","other a folded shirt: 43","cannot reach: 35","door a cupboard: 29","door Grandad's office door: 8"]]]
+TAP_tewkes 27s NOT ["loose","a folded jumper",[-4.72,0.95,-8.23],[184,["door a cupboard: 65","other a folded shirt: 34","other a folded jumper: 26","other a pair of jeans: 25","cannot reach: 12"]]]
+TAP_tewkes 27s NOT ["loose","a pair of jeans",[-4.72,1.01,-8.23],[184,["door a cupboard: 40","cannot reach: 32","other a folded shirt: 31","other a folded jumper: 31","other a cardigan: 22"]]]
+TAP_tewkes 27s NOT ["loose","a pair of jeans",[-4.72,0.94,-7.77],[192,["other a folded shirt: 44","other a cardigan: 30","cannot reach: 28","door a cupboard: 21","other a pair of jeans: 12"]]]
+TAP_tewkes 27s NOT ["loose","a folded shirt",[-4.72,1.01,-7.77],[192,["other a folded jumper: 38","cannot reach: 35","other a folded shirt: 30","other a cardigan: 23","door a cupboard: 18"]]]
+TAP_tewkes 27s NOT ["loose","a folded jumper",[-4.72,1.09,-7.77],[192,["cannot reach: 61","other a folded shirt: 47","other a cardigan: 22","door a cupboard: 18","door the fridge: 11"]]]
+TAP_tewkes 27s NOT ["loose","the spirit level",[8,0.93,-16.71],[111,["other a clamp: 77","other Grandad's drill: 24","cannot reach: 10"]]]
+TAP_tewkes 27s NOT ["loose","the snow globe",[-2.13,0.95,-0.81],[230,["detail () => { GL.shake(); if (GL.shaken) GL.sh: 230"]]]
+TAP_tewkes 27s PROBLEMS 1 warning sharper: strips could not be checked
