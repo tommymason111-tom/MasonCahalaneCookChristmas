@@ -1,0 +1,3 @@
+Nw_T2 35s T2 ok: charli tewkes hangry, in 12870 ms; there at once 8; {"me":"charli","SEL":["charli","tewkes","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"jimmy joan karen lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"undefined","det":[1,null],"kids":381,"light":0,"bodies":null,"xr":true,"cls":"in-vr playing hangry-on ready nh-on","progs":191,"tex":363,"geo":508,"obj":""}
+Nw_T2 35s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
