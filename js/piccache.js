@@ -15,9 +15,10 @@
 // if something in it is wanted and isn't kept already, and what's in it goes into the store like anything else. Each record's found
 // by its whole key (the fingerprint of the code that makes it and all), so a pack that's out of date is never used: it's just made here
 import READY from './ready.js';
-import { fetch } from './line.js';      // (each in its turn)
+import { unzip } from './sharper.js'; import { fetch } from './line.js';      // (each in its turn)
 const DB = 'xm-pics' + (typeof location !== 'undefined' && /\/quest\//.test(location.pathname) ? '-test' : ''),      // (the test page (tools/questpage.sh) keeps its own: the real game's are never swapped for a test's)
    STORE = 'pics', DBV = 1;
+const PHONE = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && !/OculusBrowser|Quest/i.test(navigator.userAgent);      // (a phone: packs unzipped by a worker, not on the page)
 const OFF = (() => { try { return /[?&]nopiccache/.test(location.search); } catch (e) { return false; } })();
 const IMPORTS = (() => { try { return JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports || {}; } catch (e) { return {}; } })();
 // a short fingerprint of the files a picture is made by ('js/levels/sandybay_tex.js', ...): their stamp.py ?v= hashes
@@ -39,7 +40,7 @@ function whole(b, A) { const w = A.BYTES_PER_ELEMENT, n = b.length / w, o = new 
 // a pack, fetched and opened: key -> record. (once: whatever's not been taken out of it is still there for whoever wants it next)
 function openPack(P) { let p = packs.get(P.f); if (p) return p;
   p = (async () => { const t0 = performance.now(), res = await (raw.get(P.f) || fetch('./' + P.f)); raw.delete(P.f); if (!res.ok) throw new Error('ready-made ' + res.status);
-    const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), from = 4 + n + ((4 - (n & 3)) & 3), T = { f32: Float32Array, u32: Uint32Array, u16: Uint16Array, u8: Uint8Array, i32: Int32Array, i16: Int16Array, i8: Int8Array, f64: Float64Array, u8c: Uint8ClampedArray };
+    const buf = await (PHONE ? unzip(await res.blob()) : new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), from = 4 + n + ((4 - (n & 3)) & 3), T = { f32: Float32Array, u32: Uint32Array, u16: Uint16Array, u8: Uint8Array, i32: Int32Array, i16: Int16Array, i8: Int8Array, f64: Float64Array, u8c: Uint8ClampedArray };
     const un = (v) => { if (v == null || typeof v !== 'object') return v; if (Array.isArray(v)) return v.map(un);
       if (v.s) return whole(new Uint8Array(buf, from + v.o, v.n), T[v.$a]); if (v.$a) return new T[v.$a](buf.slice(from + v.o, from + v.o + v.n)); if (v.$b) return new Blob([new Uint8Array(buf, from + v.o, v.n)], { type: v.$b }); const o = {}; for (const k in v) o[k] = un(v[k]); return o; };
     const m = new Map(); for (const [k, group, v] of head) m.set(k, { group, v, open: () => un(v) }); stats.packs = (stats.packs || 0) + 1; stats.packMs = Math.round((stats.packMs || 0) + performance.now() - t0); return m; })();

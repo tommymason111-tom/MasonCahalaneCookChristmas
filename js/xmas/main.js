@@ -2,6 +2,7 @@
 // The menu (menu.js) picks who you are, which house and what to play; this builds the house, brings the family in,
 // and runs the loop. The engine underneath (ragdolls, gait, physics, hands, food, level kit) is Ronnie Simulator's.
 import './ledger.js';      // (first: it lists whatever goes on the graphics chip, so a house can be cleared away completely)
+import '../picaside.js';      // (an iPhone: pictures opened off to one side)
 import '../cheapcopy.js';      // (and this: every shape copied after it is copied the quick way)
 import * as THREE from 'three';
 import { Bar } from './bar.js';
@@ -212,7 +213,7 @@ let drawnAt = -1e9;
 let ownMs = 8, gapMs = 14, gapNow = 14, tickAt = 0; const oneMs = () => 1000 / ((APP.session && APP.session.frameRate) || 72), late = () => gapNow > gapMs * 1.45, hurry = () => !!(window.XM && XM.game && XM.game.hero && XM.game.hero.hurry), sideMs = () => (hurry() ? 4 : renderer.xr.isPresenting ? Math.min(3, Math.max(0.6, oneMs() * 0.7 - ownMs)) : 3);      // (hurry: a suit's been asked for before it was all got ready: hero/hero.js)
 // (AND THE FIRST FIVE SECONDS ARE YOURS. Everything that used to wake up a second or two after you'd come in waits till they're over (calmly), and what was already on the go behind the hallway only has one picture in four)
 let inSince = 0; const hushed = () => !!inSince && performance.now() - inSince < 5000;
-const easy = async () => { await nextFrame(); if (renderer.xr.isPresenting && !hurry()) { if (hushed()) for (let i = 0; i < 3; i++) await nextFrame(); for (let i = 0; i < 6 && late(); i++) await nextFrame(); } };
+const PHONE = quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent), easy = async () => { await nextFrame(); if (renderer.xr.isPresenting && !hurry()) { if (hushed()) for (let i = 0; i < 3; i++) await nextFrame(); for (let i = 0; i < 6 && late(); i++) await nextFrame(); } else if (PHONE && !hurry()) for (let i = 0; i < 4 && late(); i++) await nextFrame(); };      // (a phone too: what's got ready on the side waits while the pictures are behind)
 const calmly = async (fn, after, dead) => { await sleep(after); while (!dead() && hushed()) { await sleep(Math.max(60, 5000 - (performance.now() - inSince) + after)); } if (!dead()) fn(); };
 whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? easy : null), sideMs);      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : easy());      // (covered: the hallway, the menu or the loading screen's in front of it all)
@@ -952,7 +953,7 @@ if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted
 if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, replay: () => replay(), placing: () => !!W.place || held, hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
 PM('light'); const lightCome = () => lit.dress(scene, step).then(() => W.dead ? false : lit.use(scene, room, { step, fade: APP.world === null || hid() ? 0 : 0.8 })).catch(e => console.warn('light', e)); const outCome = () => W.dead || lit.outside(scene, { step, fade: APP.world === null || hid() ? 0 : 0.8 }); const LIGHTIN = (lit.here() ? lightCome() : lit.come().then(ok => ok && !W.dead && lightCome())).then(outCome);      // (worked out aside while the shaders are built, and waited for before any shape goes to the chip. It's nearly always here by now. If it isn't nobody waits for it: it's faded up when it comes. Then the same out of doors)
 PM('warmup');
-const seenIn = () => quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent) && quality.postOn() && !renderer.xr.isPresenting, asSeen = (fn) => (seenIn() ? look.aside(fn) : fn());      // (a phone: into the picture the house is really drawn in. look.js)
+const seenIn = () => PHONE && quality.postOn() && !renderer.xr.isPresenting, asSeen = (fn) => (seenIn() ? look.aside(fn) : fn());      // (a phone: into the picture the house is really drawn in. look.js)
 async function warmUp(again = false) {
   warming = true; if (window.__early) window.__early.push(renderer.info.programs.length); await AHEADSH;
   let aside = null; const yieldF = async () => { if (hid()) return restChip(); if (AHEAD && W.early) return feed(); await nextFrame(); await step(); }, long = () => (hid() ? SLICE() : W.early ? 14 : 30);
