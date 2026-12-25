@@ -1,0 +1,3 @@
+WHT 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+WHT 6s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+WHT 9s in {"at":[0,1.72,1.16],"cast":0}
