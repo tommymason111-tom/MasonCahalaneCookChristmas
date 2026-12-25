@@ -58,7 +58,7 @@ import * as blackbox from './blackbox.js';      // (where it had got to, if it e
 import { inStrips, picInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
 import { earlyFor } from '../early.js';
-import { step, stepOn, another, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, another, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
@@ -188,13 +188,13 @@ const chip = renderer.getContext(); let sentMark = null;
 const chipRest = async () => { const was = sentMark; sentMark = handed() ? chip.fenceSync(chip.SYNC_GPU_COMMANDS_COMPLETE, 0) : null; if (sentMark) chip.flush(); await nextFrame();
   if (was) { for (let i = 0; i < 20 && chip.clientWaitSync(was, 0, 0) === chip.TIMEOUT_EXPIRED; i++) await nextFrame(); chip.deleteSync(was); } };
 // (and how much is enough for one picture. While you're stood in the hallway choosing, next to nothing: there's all the time in the world. Once you've chosen, a bit more. Behind the title page, more again. A phone's or computer's loading screen: no limit)
-const CHOOSING = { sh: 1, mb: 2 }, COMING = { sh: 2, mb: 6 }, TITLE = { sh: 4, mb: 16 };
+const CHOOSING = { sh: 1, mb: 2 }, COMING = { sh: 4, mb: 10 }, TITLE = { sh: 4, mb: 16 };
 setCap(() => (!APP.wait || !APP.wait.on || !renderer.xr.isPresenting ? ((AHEAD && !APP.world) || (begun && PH.early) ? TITLE : null) : APP.wait.choosing ? CHOOSING : COMING));
 const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest((APP.session && APP.session.frameRate) || 72)); };      // (and while you're choosing in the hallway, it leaves it alone when it needs it: vrwait.js)
 // (with the hallway up there's nothing to keep smooth but the hallway: as much as fits between two pictures of it, not one step a picture)
 let drawnAt = -1e9; whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? nextFrame : null));      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : nextFrame());      // (covered: the hallway, the menu or the loading screen's in front of it all)
-Ragdoll.pace = () => (covered() ? stepOn() : nextFrame());
+Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const wake = () => { drawnAt = performance.now(); nextPicture(); if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); } };      // (the bringing-in's steps: one a frame, just after it)
 function tick() {
@@ -232,12 +232,18 @@ lp(58); await breath();      // (the loading screen gets a frame between the big
 PM('atlas'); await atlasSigns(scene); mergeMaterialGroups(scene); await step();
 try { room.grass = grassTufts(scene, room); } catch (e) { console.warn('grass', e); }      // (HIGH / ULTRA: tufts of grass blowing about on the real grass) PM('player');
 await step();
+// (behind a headset's menus: one of each kind of thing at a time, as a big piece can have a dozen shaders in it, and the chip takes them one by one: chipload.js)
+function bits(o) { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; }      // (anything with a light in it: the pieces it's made of)
+function kindsIn(kinds) { return (o) => { const L = []; o.traverse(x => { for (const m of x.material && (x.isMesh || x.isPoints || x.isLine || x.isSprite) ? (Array.isArray(x.material) ? x.material : [x.material]) : []) { const g = x.geometry, k = [m.uuid, x.isInstancedMesh, !!x.instanceColor, x.isSkinnedMesh, x.isBatchedMesh, x.receiveShadow, g && Object.keys(g.attributes).length, g && !!g.morphAttributes.position].join(); if (!kinds.has(k)) { kinds.add(k); L.push(x); break; } } }); return L.map(x => ({ traverse(f) { f(x); }, traverseVisible() {} })); }; }
 room.built = await asBuilt(scene);      // (finished, and nobody in it yet: where everything stood)
 FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // (HIGH / ULTRA: softer edges, seventeen filtered samples spread over a few texels of the sun's shadow map)
   if (quality.softShadows() && room.sun && room.sun.shadow) { renderer.shadowMap.type = THREE.PCFShadowMap; room.sun.shadow.radius = 2.4; } }
 quality.attach({ renderer, scene, camera, room });
+// (THE CHIP STARTS NOW, on a headset's first house: the walls and what's stood in the rooms have the shaders they'll keep, so they're built while the food, the family's things and
+// the rest are still being made. It used to sit there with nothing to do till the whole house was finished, and then have all hundred and fifty of them to get through. After the shadows are switched on, just above: that's in every one)
+let warming = false; const AHEADSH = !AHEAD || !W.settled ? null : (async () => { const each = kindsIn(new Set()); try { while (!warming && !W.dead) { for (const o of bits(scene).flatMap(each)) { if (warming || W.dead) return; renderer.compile(o, camera, scene); if (full()) await another(); else await step(); } await another(); await another(); } } catch (e) { if (!W.dead) console.warn('ahead: shaders', e); } })();
 room.camera = camera;
 room.start = room.start || { x: 0, z: 0, yaw: 0 };
 
@@ -817,7 +823,7 @@ async function rehearse(aside, REHEARSE) {
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
   try { for (let k = 0; k < REHEARSE && !W.dead; k++) { const t0 = performance.now();
     if (k === FLOP) for (const c of cast) if ((c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false) { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); }      // ('enter': just come in, about to say hello. Everybody is, the first time)
-    frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await nextFrame(); if (k >= FL || !face()) into(aside, () => stereo.through(scene, rehCam));      // (the first few are far the slowest: half in one picture, half in the next)
+    frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3 || (waiting() && APP.wait.choosing)) await nextFrame(); if (k >= FL || !face()) into(aside, () => stereo.through(scene, rehCam));      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're still choosing a card)
     XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); if (W.at) W.at(0.96 + 0.04 * (k + 1) / REHEARSE); await nextFrame(); } }
   catch (e) { console.warn('rehearse', e); }
   finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
@@ -858,7 +864,8 @@ if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scen
 PM('light'); const lightCome = () => lit.dress(scene, step).then(() => W.dead ? false : lit.use(scene, room, { step, fade: APP.world === null || hid() ? 0 : 0.8 })).catch(e => console.warn('light', e)); const LIGHTIN = lit.here() ? lightCome() : lit.come().then(ok => ok && !W.dead && lightCome());      // (worked out aside while the shaders are built, and waited for before any shape goes to the chip. It's nearly always here by now. If it isn't nobody waits for it: it's faded up when it comes)
 PM('warmup');
 async function warmUp(again = false) {
-  let aside = null; const yieldF = async () => { if (hid()) return restChip(); if (AHEAD && W.early) return another(); await nextFrame(); await step(); }, long = () => (hid() ? (W.early ? 4 : 6) : W.early ? 8 : 30);
+  warming = true; if (window.__early) window.__early.push(renderer.info.programs.length); await AHEADSH;
+  let aside = null; const yieldF = async () => { if (hid()) return restChip(); if (AHEAD && W.early) return another(); await nextFrame(); await step(); }, long = () => (hid() ? (APP.wait.choosing ? 4 : 10) : W.early ? 14 : 30);
   const warmDraw = (fn) => (!first || renderer.xr.isPresenting ? into(aside || (aside = asideTarget()), fn) : fn());
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, again && look.rich ? { was: look.rich, yieldF } : { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
@@ -866,9 +873,7 @@ async function warmUp(again = false) {
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
-    const bits = (o) => { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; };      // (anything with a light in it: the pieces it's made of)
-    // (behind a headset's menus: one of each kind of thing at a time, as a big piece can have a dozen shaders in it, and the chip takes them one by one: chipload.js)
-    const each = (o) => { const L = []; o.traverse(x => { for (const m of x.material && (x.isMesh || x.isPoints || x.isLine || x.isSprite) ? (Array.isArray(x.material) ? x.material : [x.material]) : []) { const g = x.geometry, k = [m.uuid, x.isInstancedMesh, !!x.instanceColor, x.isSkinnedMesh, x.isBatchedMesh, x.receiveShadow, g && Object.keys(g.attributes).length, g && !!g.morphAttributes.position].join(); if (!kinds.has(k)) { kinds.add(k); L.push(x); break; } } }); return L.map(x => ({ traverse(f) { f(x); }, traverseVisible() {} })); }, kinds = new Set();
+    const each = kindsIn(new Set());
     let t0 = performance.now(); for (const o of hid() || W.early ? bits(scene).flatMap(each) : bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long() || full()) { await yieldF(); t0 = performance.now(); } }
     await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 12000))]); } catch (e) { console.warn('warm: compile', e); }
   if (lit.near()) await Promise.race([LIGHTIN, sleep(2500)]);
@@ -1376,7 +1381,7 @@ async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep
 // pressed, the rest of it as fast as it'll go. A change of mind stops it at its next step, and what there is of it is put away
 // just as a house is when you leave it)
 async function chosen() {
-  const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, fits = (p, W) => sameHouse(p, W.pick) && (!W.me || W.me === p.me), frame = () => (waiting() ? calm() : nextFrame()), bit = () => (waiting() ? SLICE() : 8);      // (with the hallway up round somebody, less at a time)
+  const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, fits = (p, W) => sameHouse(p, W.pick) && (!W.me || W.me === p.me), frame = () => (waiting() ? calm() : nextFrame()), bit = () => (waiting() ? SLICE() : 14);      // (with the hallway up round somebody, less at a time)
   let went = null, said = false, stir = () => {}, failed = 0; const hear = () => { if (waiting()) said = true; stir(); }, news = () => new Promise(r => { stir = r; }), want = () => went || allowed({ ...window.xmasSel });
   window.xmasMenu.then(p => { went = allowed(p); PM('go'); line.hurry(true); blackbox.begin([went.me, went.place, went.mode].join(' ')); stir(); }); addEventListener('xm-pick', hear); await sleep(0);
   if (!went && !APP.hallUp) await Promise.race([hallReady(), sleep(1500), news()]);      // (the hallway first: PLAY IN VR is there sooner, and the house has all the time you spend choosing)

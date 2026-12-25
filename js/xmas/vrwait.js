@@ -61,7 +61,9 @@ export class Waiting {
   }
   // how long there is between two pictures for getting a house ready, once the hallway's own drawing and a bit in hand are taken off:
   // less than that and nothing's ever held up by it
-  spare(hz = 72) { return THREE.MathUtils.clamp(1000 / hz - this.own - 3, 2.5, 9); }
+  // (once the last card's been pressed there's only the bulbs coming on to look at, and it's all about being in there sooner: two pictures' worth at a time. The headset
+  // keeps the one you've got steady in front of you in between, whichever way you turn)
+  spare(hz = 72) { return this.choosing ? THREE.MathUtils.clamp(1000 / hz - this.own - 3, 2.5, 9) : THREE.MathUtils.clamp(2000 / hz - this.own - 5, 6, 20); }
   // while you're choosing: nothing's got ready at all for the first moment you're stood in here, nor in the picture after a late one
   rest(hz = 72) { if (!this.choosing) return false; if (performance.now() < this.quiet) return true; if (this.gap > 1500 / hz && !this.rested) { this.rested = true; return true; } this.rested = false; return false; }
   // how far it's got: it only ever goes up
