@@ -1,8 +1,0 @@
-k7 10s SAYS sharper: strips could not be checked
-k7 38s pictures packed: true (real)
-k7 47s alder made in 9.0 s | ready-made in the packs: true | used it: false | longest stops in ragdoll.js: 140, 118 | fin|./assets/folk/alder.glb|19835:-1424590901:108312:91213403|v=6630aaa1e4|packe... packed
-k7 58s heather made in 9.8 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 106 | fin|./assets/folk/heather.glb|20845:189019869:107367:937587987|v=6630aaa1e4|pack... packed
-k7 67s bracken made in 8.6 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 126 | fin|./assets/folk/bracken.glb|20061:347394499:104562:1763636701|v=6630aaa1e4|pac... packed
-k7 77s linden made in 9.1 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 198, 158 | fin|./assets/folk/linden.glb|20764:129163404:107004:-902022014|v=6630aaa1e4|pack... packed
-k7 89s saved eyes|fin|./assets/folk/alder.glb|19835:- 0, eyes|fin|./assets/folk/bracken.glb|20061 0, eyes|fin|./assets/folk/hazel.glb|18100:- 0, eyes|fin|./assets/folk/heather.glb|20845 0, eyes|fin|./assets/folk/jasmine.glb|18316 0, eyes|fin|./assets/folk/linden.glb|20764: 0, eyes|fin|./assets/folk/myrtle.glb|18669: 0, fin|./assets/folk/alder.glb|19835:-14245 1880364, fin|./assets/folk/bracken.glb|20061:3473 1888160, fin|./assets/folk/hazel.glb|18100:-12105 1697004, fin|./assets/folk/heather.glb|20845:1890 1958380, fin|./assets/folk/jasmine.glb|18316:-573 1726936, fin|./assets/folk/linden.glb|20764:12916 1950796, fin|./assets/folk/myrtle.glb|18669:35997 1751864 | 4.7 MB
-k7 89s PROBLEMS 1 warning sharper: strips could not be checked

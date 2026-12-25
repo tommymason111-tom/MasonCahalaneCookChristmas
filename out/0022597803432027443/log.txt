@@ -1,0 +1,7 @@
+rdb2_t 7s the list shaders.1d319693ce.bin
+rdb2_t 7s title page up at 6.5 s: made 113 (on the title page 113), left 363, three.js asked 18, there 18
+rdb2_t 11s VR pressed at 10.6 s: made 179 (on the title page 179), left 297, three.js asked 19, there 19
+rdb2_t 11s in the hallway at 10.8 s: made 181 (on the title page 180), left 295, three.js asked 19, there 19
+rdb2_t 15s last card picked at 14.8 s: made 198 (on the title page 180), left 278, three.js asked 19, there 19
+rdb2_t 32s THROUGH THE DOOR at 31.5 s: made 260 (on the title page 180), left 205, three.js asked 161, there 145
+rdb2_t 32s from the last card to the door 16.7 s; made in the hallway 79
