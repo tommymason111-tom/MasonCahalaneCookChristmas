@@ -52,7 +52,7 @@ def tw_carver(t): dining(t, Stuff('walnut', '#6a452b'), Stuff('walnut', '#7a5335
 def tl_sofa(t):
     c = '#8a8278'; f, e, p, sm = Stuff('weave', c, 1.45), Stuff('pucker', c, 1.45), Stuff('cord', '#756d63'), Stuff('seam', c); W, D = 2.42, 0.99; A = 0.22; inner = W - 2 * A; sw = inner / 3; lump = lambda sd, a, sz: (lambda P: noise(P / np.array(sz), 1.0, sd, 2)[..., None] * a)
     for sx in (-1, 1):      # (turned feet)
-        for sy in (-1, 1): R = [(0, 0.019), (0.004, 0.0215), (0.030, 0.0245), (0.062, 0.0290), (0.070, 0.0250), (0.076, 0.0310), (0.095, 0.0315)]; t.turned([(sx * (W / 2 - 0.085), sy * (D / 2 - 0.085), z) for z, _ in R], [r for _, r in R], Stuff('walnut', '#4e3220'), 10)
+        for sy in (-1, 1): R = [(0, 0.019), (0.004, 0.0215), (0.030, 0.0245), (0.062, 0.0290), (0.070, 0.0250), (0.076, 0.0310), (0.095, 0.0315)]; t.turned([(sx * (W / 2 - 0.060), sy * (D / 2 - 0.062), z) for z, _ in R], [r for _, r in R], Stuff('walnut', '#4e3220'), 10)
     # the front of the base, sagging a little between its ends, a seam along the bottom of it, the dust sheet under
     x = np.linspace(-inner / 2 - 0.01, inner / 2 + 0.01, 10); zz = np.array([0.082, 0.092, 0.200, 0.340, 0.362]); yy = np.array([-0.468, -0.4790, -0.4815, -0.4775, -0.462]); P = np.array([[(a, b + 0.0025 * math.sin(a * 5.1 + z * 9), z) for a in x] for b, z in zip(yy, zz)]); t.grid(P, [[(a, z) for a in x] for z in zz], f)
     t.cord(np.c_[x, [-0.4800 + 0.0025 * math.sin(a * 5.1 + 0.9) for a in x], np.full(len(x), 0.104)], (0, -1, 0), 0.0036, p, close=False); u = Stuff('under', '#3a3632'); t.fan([(-W / 2 + 0.03, D / 2 - 0.03, 0.084), (W / 2 - 0.03, D / 2 - 0.03, 0.084), (W / 2 - 0.03, -D / 2 + 0.03, 0.084), (-W / 2 + 0.03, -D / 2 + 0.03, 0.084)], [(0, 0), (0.09, 0), (0.09, 0.09), (0, 0.09)], u, (0, 0, -1))
@@ -74,7 +74,7 @@ def tl_sofa(t):
         fold = lambda a, b, i=i: noise(np.stack([a, b, 0 * a], -1), (0.15, 0.13, 1), 41 + i, 2) * 0.016 - 0.007 * np.exp(-((a / 0.20) ** 2 + ((b - 0.02) / 0.11) ** 2)); wv = lambda P, i=i: P + noise(P, (0.30, 0.30, 0.2), 71 + i, 2)[..., None] * np.array([0.004, 0.007, 0.006]) - np.stack([0 * P[..., 0], 0.012 * (1 - (P[..., 0] / (sw / 2)) ** 2) * step(P[..., 1], 0.05, 0.25), 0 * P[..., 0]], -1)
         with t.at(x, 0.205, 0.645, rx=83, ry=0, rz=0):
             with t.at(rz=(i - 1) * 0.6): t.cushion(sw - 0.008, 0.496, 0.150, 0.050, f, e, p, 0.026, 0.020, fold, wv, 7, 5, low=False, **K)
-    return dict(cull=0.09, reach=0.34)
+    return dict(cull=0.09, reach=0.34, ao=0.76)
 
 # ------------------------------------------------------------------ the scatter cushions, each made round its own middle: red cable knit, a cream basket weave with wooden buttons, green velvet piped in gold
 @thing('tl-cushion-red')
