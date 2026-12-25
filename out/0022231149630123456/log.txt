@@ -1,0 +1,7 @@
+FB5c 51s in {"on":"mighty","army":true,"loaded":true,"sets":3,"bad":[],"verts":37748,"soft":true,"prog":198}
+FB5c 51s ready {"folk":true,"bits":true,"stands":7,"on":["hettie","maureen","pam","dot","geoff","des","len","ivy"],"api":"constructor,load,can,near,rouse,wake,inside,apart,cut,bit,part,gone,fright,lift,pin,let,hang,toss,tug,heave,along,silly,thump,hit,one,stagger,nan,ted,tedBy,good,aim,send,burn,smoulder,zap,note,stand,hop,pose,act,soot,tuft,puff,later,update,ram,free,drop,step,off_,mine,done,tell,seen,fence,off,dispose"}
+FB5c 61s r_beam {"who":"hettie","y":true,"mine":true,"ms":12.8,"after":{"inBits":false,"on":false,"kept":true,"backIn":36,"joints":10,"mode":"anim","busy":1}}
+FB5c 69s r_punch {"who":"maureen","y":true,"mine":true,"ms":7.6,"after":{"inBits":false,"on":false,"kept":true,"backIn":36,"joints":10,"mode":"anim","busy":2}}
+FB5c 81s r_bang {"who":"pam","y":true,"mine":true,"ms":9,"after":{"inBits":false,"on":false,"kept":true,"backIn":37,"joints":10,"mode":"anim","busy":2}}
+FB5c 81s suitoff {"on":null,"stands":0,"kits":0,"held":[1,0,0,0,1,1],"left":0}
+FB5c 81s no errors
