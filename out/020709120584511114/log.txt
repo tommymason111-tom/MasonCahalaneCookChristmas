@@ -1,3 +1,7 @@
 k7q 53s vr true
 k7q 53s look {"d":0.38,"turned":1,"see":0.95,"vis":true,"open":true,"k":1,"now":"hero","tall":0.1458,"L":["hero"]}
 k7q 84s press [{"busy":"mighty","on":null,"page":"choose","hot":1,"finger":true},null]
+k7q 118s by hand  mighty 33750
+k7q 120s one {"hits":5,"page":"moves","calls":316}
+k7q 120s off {"on":null,"page":"usual","L":["hero","teddy"]}
+k7q 120s no errors
