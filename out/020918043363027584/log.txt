@@ -1,0 +1,4 @@
+st_trunk 55s in {"at":[-2.85,2.39,3.14],"k":0,"n":7,"t":20945,"fwd":[0,0,1]}
+st_trunk 66s open 1
+st_trunk 92s touch {"tinsel":"tinsel","sunny":"tinsel"}
+st_trunk 93s no errors
