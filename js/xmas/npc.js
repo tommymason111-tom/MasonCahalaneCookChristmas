@@ -21,7 +21,7 @@ import { shapeSoon } from './moves.js';
 import { quality } from '../quality.js';
 import * as famtex from '../famtex.js';
 import { sfx } from '../audio.js';
-import { onLeave } from '../pace.js';
+import { onLeave, picture } from '../pace.js'; import { picInStrips, packedInStrips } from '../sharper.js';
 import { SMALL_DEVICE } from '../letgo.js';
 import { giveData } from '../piccache.js';
 import { FOLK_EYES } from './folk_eyes.js';      // (where each of their eyes are, found beforehand: it was a stop of its own as each one first came in)
@@ -231,6 +231,8 @@ export class Neighbours {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return null; regions(G); await pace(); if (gone()) return null;
       if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return null; } this.seat(spot); c = new Local(this, P, this.bodies[P.m], spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; if (c.rag.finKey && c.rag.rig && c.rag.rig.lids) { giveData('eyes|' + c.rag.finKey, FOLK_EYES[P.m]); c.rag.rig.lids.set(0); await pace(); } await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
+      // (and their two pictures: they went to the chip in the picture you first saw them in, and that was up to 60 thousandths of a second of it)
+      for (const t of [c.solid.map, c.solid.normalMap]) if (t && t.image && !g.renderer.properties.get(t).__webglTexture) { if (!await picInStrips(g.renderer, t, picture, () => 1, 5e5) && !await packedInStrips(g.renderer, t, picture)) g.renderer.initTexture(t); await picture(); if (gone()) throw null; }
       c.faded = 0.99; c.fade(0); c.skip = 0; famtex.settle(url, g.renderer, pace).catch(() => {}); return c;
     } catch (e) { if (c) c.dispose(); throw e; }
   }
