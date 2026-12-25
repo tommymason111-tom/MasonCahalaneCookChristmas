@@ -1,0 +1,6 @@
+QUICK 29s tommy:sandybay:roam: pressed VR to in the house 22.0 s, last card to in 17.5 s
+QUICK 29s    choosing: 146 pictures, gap middle 24 1in20 90 worst 189, over 100 ms: 4; own middle 1.2
+QUICK 29s    lights: 526 pictures, gap middle 24 1in20 81 worst 231, over 100 ms: 10; own middle 1.0
+QUICK 29s    house: 50 pictures, gap middle 59 1in20 103 worst 140, over 100 ms: 3; own middle 23.0
+QUICK 30s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
