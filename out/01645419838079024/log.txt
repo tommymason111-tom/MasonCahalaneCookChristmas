@@ -7,3 +7,6 @@ XSV 123s walk ["to go 1.18","-3.074,0.061,-2.525","-3.099,0.061,-2.397","-3.124,
 XSV 150s nearly ["view moved 0.0000",true]
 XSV 156s back ["dark at change",1,1,true,0,"free 1"]
 XSV 163s menu ["0.032",1,true,"1.42","1.00",0,true]
+XSV 168s headset off ["0.032",1,0.05,false,"0.000","1.600",0]
+XSV 168s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
