@@ -67,7 +67,7 @@ export function bothEyesAtOnce(renderer) {
 
   const draw = renderer.renderBufferDirect;
   renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
-    const ours = camera === me; if (ours && (!isReady(material, object) || (walls && walls.hides(object, material)))) return;
+    const ours = camera === me; if (ours && (!isReady(material, object) || (walls && walls.hides(object, material)))) { if (object.isSkinnedMesh) object.behindAt = performance.now(); return; }      // (behindAt: main.js, updateCast)
     const m0 = mat, o0 = thing; mat = ours ? material : null; thing = object; const c = info.render.calls, t = info.render.triangles;
     try { draw.call(renderer, camera, scene, geometry, material, object, group); } finally { mat = m0; thing = o0; }
     if (ours) { info.render.calls += info.render.calls - c; info.render.triangles += info.render.triangles - t; }      // (counted as what the chip really does)
