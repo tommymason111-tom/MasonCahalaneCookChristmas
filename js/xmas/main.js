@@ -70,6 +70,7 @@ import { tick as chalk } from './board.js';      // (the chalkboards: a line of 
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
 import { swing } from './swing.js';
+import { practise } from './practise.js';      // (a pile-up of people nobody sees, so the first one you make isn't slow)
 import { ahead, sameHouse } from './ahead.js';      // (a phone: the house got ready while you choose)
 import * as line from '../line.js';      // (what's fetched first, and what waits)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
@@ -80,7 +81,9 @@ for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: {
 
 // FASTER START: everyone's model starts downloading (and unpacking) while you're still on the menu, not after LET'S GO
 // (yours too: you're in the photos on the walls). fetchModel keeps each one, so nothing's fetched twice
+const XM_PRACTISED = window.__practised = {};
 const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMILY[id].model).catch(() => {}); }, 250);      // (once the title's drawn)
+if (!/nopractise/.test(location.search)) setTimeout(() => { XM_PRACTISED.p = practise(); }, 1500);
 // BUILT WHILE YOU CHOOSE (a headset): the house you'll most likely want (what's picked so far, starting with last time's) is
 // got ready behind the menu, a few thousandths of a second at a time, so it's there, or nearly, when you press LET'S GO. Pick
 // something else and it's called off and the right one's begun (chosen(), at the foot of this file). A phone does it too, in a way of its own
