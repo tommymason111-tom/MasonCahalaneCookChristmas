@@ -85,8 +85,6 @@ let photosIn = null; export const photos = () => Promise.race([photosIn, new Pro
 // (a picture stays unpacked after it's drawn: the same one can be asked for twice (one carpet in two rooms); release() lets them all go)
 export function take(key) { const b = mem.get(key); if (!b || !b.close) return null; stats.hits++; return b; }
 export function takeData(key) { const b = mem.get(key); if (!b || b.close) return null; mem.delete(key); stats.hits++; return b; }
-// (something small that's come ready-made some other way, put where takeData() will find it: xmas/npc.js, the neighbours' eyes)
-export function giveData(key, data) { if (data && !mem.has(key)) mem.set(key, data); }
 // draw a kept picture onto a canvas (the whole canvas): true if it was there
 export function drawKept(key, canvas) { const b = take(key); if (!b) return false;
   try { const g = canvas.getContext('2d'); g.clearRect(0, 0, canvas.width, canvas.height); g.drawImage(b, 0, 0, canvas.width, canvas.height); } catch (e) { return false; }
