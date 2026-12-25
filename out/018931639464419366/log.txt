@@ -1,0 +1,6 @@
+PEpT 9s visit 1 lisa: LET'S GO to PLAY 3479 ms; there at PLAY 0 of 8; the last 2566 ms after PLAY; {"joan":484,"tommy":756,"charli":1014,"karen":1301,"paul":1611,"michael":1900,"sophie":2231,"jimmy":2566} left 
+PEpT 9s   menu-done 0.00, models-in 0.00, level 0.20, atlas 1.22, spawns 1.46, photos 1.53, warmup 1.70, warm-tex 1.86, warm-refl 2.58, warm-geo 2.58, warm-frame 3.31, ready 3.41, family 3.46, in-joan 3.46, in-tommy 3.89, in-charli 4.21, in-karen 4.49, in-paul 4.78, in-michael 5.08, in-sophie 5.38, in-jimmy 5.71, photos-late 6.02
+PEpT 18s visit 2 lisa: LET'S GO to PLAY 535 ms; there at PLAY 0 of 8; the last 1446 ms after PLAY; {"joan":347,"tommy":532,"charli":678,"karen":862,"paul":1018,"michael":1145,"sophie":1297,"jimmy":1446} left 
+PEpT 18s   menu-done -2.48, models-in -2.48, level -2.23, atlas -0.80, spawns -0.57, photos -0.53, warmup -0.28, go 0.00, warm-tex 0.06, warm-refl 0.20, warm-geo 0.20, warm-frame 0.46, waiting 0.52, chosen 0.52, ready 0.53, family 0.62, in-joan 0.62, in-tommy 0.86, in-charli 1.06, in-karen 1.21, in-paul 1.37, in-michael 1.53, in-sophie 1.68, in-jimmy 1.83, photos-late 1.98
+PEpT 22s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
