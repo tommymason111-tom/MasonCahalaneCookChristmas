@@ -1,2 +1,17 @@
 Qboom 37s SAYS extras SyntaxError: Unexpected token '<<'
 Qboom 53s there [ 'on', true, 9, true, 213 ]
+Qboom 69s traffic [true,9] 16s
+Qboom 70s one coming along {"cl":-9,"v":3,"at":[-100.4,73.7],"home":[124.71,-7.53]} 0s
+Qboom 70s    after 0.4 more {"cars":4,"has":true,"inD":true,"lot":[-99.45,74.32,false,false],"live":{"mine":true,"loose":false,"w":false,"a":null,"y":null,"still":null,"x":-99.45,"z":74.32,"adrift":false,"harm":0,"into":0},"wrecks":[],"lost":0,"nan":false,"al":0}
+Qboom 70s    after 0.6 more {"cars":5,"has":true,"inD":true,"lot":[-97.67,74.97,false,false],"live":{"mine":true,"loose":false,"w":false,"a":null,"y":null,"still":null,"x":-97.67,"z":74.97,"adrift":false,"harm":0,"into":0},"wrecks":[],"lost":0,"nan":false,"al":0}
+Qboom 71s    after 1 more {"cars":6,"has":true,"inD":true,"lot":[-93.16,75.28,false,false],"live":{"mine":true,"loose":false,"w":false,"a":null,"y":null,"still":null,"x":-93.16,"z":75.28,"adrift":false,"harm":0,"into":0},"wrecks":[],"lost":0,"nan":false,"al":0}
+Qboom 73s    after 4 more {"cars":8,"has":true,"inD":true,"lot":[-68.08,75.23,false,false],"live":{"mine":true,"loose":false,"w":false,"a":null,"y":null,"still":null,"x":-68.08,"z":75.23,"adrift":false,"harm":0,"into":0},"wrecks":[],"lost":0,"nan":false,"al":0}
+Qboom 77s    after 8 more {"cars":9,"has":true,"inD":true,"lot":[-17.36,74.98,false,false],"live":{"mine":true,"loose":false,"w":false,"a":null,"y":null,"still":null,"x":-17.36,"z":74.98,"adrift":false,"harm":0,"into":0},"wrecks":[],"lost":0,"nan":false,"al":0}
+Qboom 77s    slow {"most":39.1,"at":6,"usual":4.6,"n":420}
+Qboom 77s 7 m from a knocked one "BROKE page.evaluate: TypeError: Cannot read properties of null (reading '0')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:354)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)" 0s
+Qboom 82s one near a blast {"a":{"mode":"hit","harm":0.5,"still":true,"x":-18.218862340412105},"mode":"road","v":6.34,"ok":true,"more":0} 5s
+Qboom 85s gone off, and back "gone" 4s
+Qboom 85s    it {"cars":9,"has":true,"inD":true,"lot":[48.23,74.66,false,false],"live":{"mine":true,"loose":false,"w":false,"a":null,"y":null,"still":null,"x":48.23,"z":74.66,"adrift":false,"harm":0.5,"into":0},"wrecks":[],"lost":0,"nan":false,"al":0}
+Qboom 85s    home [76.47962177278689,-82.18765107721917,false,true]
+Qboom 87s blow another, then all put back {"mid":[true,true],"after":[0,0,false,false],"wrecks":0} 1s
+Qboom 87s PROBLEMS 1 warning extras SyntaxError: Unexpected token '<<'
