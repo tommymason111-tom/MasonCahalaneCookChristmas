@@ -42,3 +42,5 @@ Po4r1a 183s    choosing: 116 pictures, gap middle 36 1in20 85 worst 171, over 50
 Po4r1a 183s    lights: 629 pictures, gap middle 33 1in20 79 worst 191, over 50: 116 over 100: 17; own middle 2.0
 Po4r1a 183s    house: 55 pictures, gap middle 51 1in20 88 worst 120, over 50: 28 over 100: 1; own middle 28.1
 Po4r1a 183s    own in the house, each half second: 35.5 29.3 35.9 32.9 22.6 21.2
+Po4r1a 183s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
