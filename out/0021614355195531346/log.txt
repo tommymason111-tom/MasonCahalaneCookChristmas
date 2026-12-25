@@ -1,0 +1,17 @@
+rdspT 42s ready on mighty powers true broke false
+rdspT 44s spots 
+bounds {"x0":-604.88,"x1":569.47,"z0":-247.92000000000002,"z1":675.85} lawn {"x0":-6.15,"x1":10.15,"z0":-13,"z1":-7.715}
+lawn -2 at 2.0,-12.4: inside false indoors false outT 11.2 first 20/20 spot 20/20 {"open":187,"indoors":59,"folk":14,"under":8,"top":4,"solid":28}
+lawn 0 at 2.0,-10.4: inside false indoors false outT 11.5 first 20/20 spot 20/20 {"solid":22,"indoors":70,"open":178,"under":16,"folk":9,"top":5}
+lawn 2 at 2.0,-8.4: inside false indoors false outT 11.8 first 20/20 spot 20/20 {"solid":30,"indoors":65,"open":176,"folk":17,"under":10,"top":2}
+lawn 3 at 2.0,-7.4: inside false indoors false outT 12.1 first 20/20 spot 20/20 {"open":170,"indoors":72,"top":5,"solid":24,"under":17,"folk":12}
+garden -0.3,-9.1: 20/20 9.8 m
+lawn 2.0,-10.4: 20/20 10.4 m
+sheds -8.6,-11.1: 20/20 10.3 m
+drive -11.7,-2.8: 20/20 7.8 m
+green 5.6,-17.4: 20/20 8.3 m
+front 1.2,6.4: 20/20 10.6 m
+road 12.9,10.3: 20/20 8.1 m
+anywhere open: fine at 40 of 40; poor at 
+rdspT 46s first ever 38.7 none due 0 > 38.9 none due 1 n 0 > 39.0 drop due 0 > 40.4 land due 0 > 41.5 look due 0 > 42.8 come due 0 > 43.0 go due 0 > 44.7 wind due 0 > 46.6 swing due 0 > 47.2 back due 0 > 48.5 come due 0 > 49.0 hold due 0
+rdspT 46s no errors
