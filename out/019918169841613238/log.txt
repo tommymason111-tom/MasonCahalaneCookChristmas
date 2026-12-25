@@ -18,3 +18,15 @@ LlaneF 63s    choosing: 174 pictures, gap middle 18 1in20 36 worst 158, over 50:
 LlaneF 63s    lights: 465 pictures, gap middle 26 1in20 74 worst 160, over 50: 79 over 100: 7; own middle 1.8
 LlaneF 63s    house: 56 pictures, gap middle 51 1in20 74 worst 109, over 50: 33 over 100: 1; own middle 27.4
 LlaneF 63s    own in the house, each half second: 26.5 30.3 32.3 29.6 23.3 27.9
+LlaneF 113s NEW jimmy:tewkes:roam: button at 4 s, title 0 ms, last card at 4537; IN 36518 ms after the last card, 8 there
+LlaneF 113s    TITLE: 5 ms, fair 5 (ran 2, stood in line 0; graphics ran 1, in line 3)
+LlaneF 113s    CARDS: 4529 ms, fair 2540 (ran 1607, stood in line 1989; graphics ran 2538, in line 3008)
+LlaneF 113s    AFTER THE LAST: 36426 ms, fair 21935 (ran 10793, stood in line 14491; graphics ran 26254, in line 38752)
+LlaneF 113s    FIRST SECONDS: 3444 ms, fair 1954 (ran 1007, stood in line 1490; graphics ran 1375, in line 2980)
+LlaneF 113s    143 shaders; early 68; rehearsed 236.4 104.3 95 49 49.8 30.9 47.7 32.2 38.6 25.4 42.4 22.5 48.4 36.3 60.5 39.8 40.9 49.6 55.2 48.6 45.8 47.5 52.1 42.9 64 39.4
+LlaneF 113s    choosing: 111 pictures, gap middle 36 1in20 93 worst 151, over 50: 36 over 100: 4; own middle 4.0
+LlaneF 113s    lights: 760 pictures, gap middle 38 1in20 113 worst 293, over 50: 247 over 100: 57; own middle 2.1
+LlaneF 113s    house: 31 pictures, gap middle 83 1in20 176 worst 190, over 50: 31 over 100: 12; own middle 50.0
+LlaneF 113s    own in the house, each half second: 76.3 53.8 43.7 51.0 43.8 43.4
+LlaneF 113s PROBLEMS 6 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
