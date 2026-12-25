@@ -1,0 +1,22 @@
+q5qa 65s module {"got":false,"st":"no talk","asks":0,"joan":true}
+q5qa 69s walk up "no talk"
+q5qa 78s talk {"on":false,"st":"no talk","first":null,"most":0}
+q5qa 87s heard {"t":false,"loud":0,"hush":0,"said":[],"st":"no talk"}
+q5qa 98s own line while on FAILED page.evaluate: Target crashed 
+q5qa 98s knock FAILED page.evaluate: Target crashed 
+q5qa 98s look away FAILED page.evaluate: Target crashed 
+q5qa 98s kept line after FAILED page.evaluate: Target crashed 
+q5qa 98s pause FAILED page.evaluate: Target crashed 
+q5qa 98s hidden FAILED page.evaluate: Target crashed 
+q5qa 98s B FAILED page.evaluate: Target crashed 
+q5qa 98s drop halfway FAILED page.evaluate: Target crashed 
+q5qa 98s PROBLEMS 9 CRASH
+   own line while on
+   knock
+   look away
+   kept line after
+   pause
+   hidden
+   B
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran
