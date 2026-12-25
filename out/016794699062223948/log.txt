@@ -1,0 +1,15 @@
+pl_b9_tp1 53s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_b9_tp1 53s RESULT v1 tewkes 0 Mbps menu 1500: title 464 pressed 6584 ready 13876 (7292 after) in 29384 (22800 after) all 32686 | MB down by ready 106.1 by in 107.7 files 288 total 116.3 | busy 4730 worst 1282 after ready worst 293
+pl_b9_tp1 53s  marks menu-done 6569 | models-in 6571 | level 8683 | atlas 10079 | spawns 10369 | photos 10490 | warmup 10655 | warm-tex 10952 | warm-refl 12785 | warm-geo 12785 | warm-frame 13657 | ready 13782 | family 13827 | in-lisa 13827 | in-joan 15742 | in-tommy 17792 | in-karen 19217 | in-paul 20781 | in-michael 22657 | in-sophie 24851 | in-jimmy 27097 | photos-late 29263
+pl_b9_tp1 53s  while choosing: busy 262 stops [[2176,130]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b9_tp1 53s  long 8616+1282 9898+151 10079+237 10492+287 11012+521 11535+226 11764+228 11999+232 12885+261 14083+293 15134+279 16167+212 17195+285 18107+152 19621+206 21096+220 23153+201 23464+152 25318+246 26521+292 27426+196 30070+235 31095+288 31721+172 33643+196 36437+240
+pl_b9_tp1 53s  gpu {"shaders":142,"texs":271,"geos":483,"heap":234,"peak":0,"now":0}
+pl_b9_tp1 53s  asked for before ready: things 18: 40.3; park 11: 16.7; family 9: 16.4; ready 14: 16.0; surfaces 5: 10.5; js 210: 2.4; teddy 4: 1.6; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b9_tp1 75s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_b9_tp1 75s RESULT v2 tewkes 0 Mbps menu 1500: title 378 pressed 6423 ready 14342 (7919 after) in 18759 (12336 after) all 18910 | MB down by ready 13.4 by in 13.4 files 23 total 13.4 | busy 5065 worst 1495 after ready worst 187
+pl_b9_tp1 75s  marks menu-done 6404 | models-in 6408 | level 8986 | atlas 10620 | spawns 11047 | photos 11168 | warmup 11341 | warm-tex 11744 | warm-refl 13520 | warm-geo 13520 | warm-frame 14213 | ready 14330 | family 14467 | in-lisa 14467 | in-joan 14751 | in-tommy 15059 | in-karen 15406 | in-paul 15674 | in-michael 15916 | in-sophie 16182 | in-jimmy 16292 | photos-late 18713
+pl_b9_tp1 75s  while choosing: busy 374 stops [[414,74]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b9_tp1 75s  long 8923+1495 10620+307 11170+256 11857+235 12095+225 12323+182 12508+226 13516+431 14759+181 15094+172 15990+163 16315+187 17008+159
+pl_b9_tp1 75s  gpu {"shaders":88,"texs":215,"geos":388,"heap":190,"peak":0,"now":0}
+pl_b9_tp1 75s  asked for before ready: family 18: 12.0; folk 2: 1.4; other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b9_tp1 76s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
