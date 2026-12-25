@@ -1,0 +1,9 @@
+cd_oldiphone 11s SAYS sharper: strips could not be checked
+cd_oldiphone 12s SAYS sharper: strips could not be checked
+cd_oldiphone 19s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":false}
+cd_oldiphone 37s stood: 126 pictures; work middle 10.4 1in20 13.8 worst 17; gap middle 22 1in20 31 worst 65; over 20 ms of work: 0
+cd_oldiphone 37s grab: 48 pictures; work middle 25.8 1in20 52.3 worst 91; gap middle 36 1in20 63 worst 102; over 20 ms of work: 38
+cd_oldiphone 37s thrown: 322 pictures; work middle 16.0 1in20 24.8 worst 29; gap middle 26 1in20 35 worst 57; over 20 ms of work: 71
+cd_oldiphone 37s after: 109 pictures; work middle 13.9 1in20 21.7 worst 24; gap middle 24 1in20 32 worst 36; over 20 ms of work: 11
+cd_oldiphone 37s most down at once 3 of the family; most of the others down at once 0
+cd_oldiphone 37s PROBLEMS 2 warning sharper: strips could not be checked
