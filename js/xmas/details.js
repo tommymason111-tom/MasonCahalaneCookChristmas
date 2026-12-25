@@ -117,7 +117,8 @@ export function initDetails(game) {
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
-    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; const J = () => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }; J.big = 1 + BIG.indexOf(id) || 99; jobs.push(J); };
+    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; const J = () => { const t1 = performance.now(); D.lastPos = null; D.cur = id; const end = (r) => { if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); D.times[id] = Math.round(performance.now() - t1); }, bad = (e) => { console.warn('detail ' + id, e); D.note(id, name, false, e.message); D.times[id] = Math.round(performance.now() - t1); };
+      try { const r = fn(); if (r && typeof r.next === 'function') return (function* () { try { end(yield* r); } catch (e) { bad(e); } })(); end(r); } catch (e) { bad(e); } }; J.big = 1 + BIG.indexOf(id) || 99; jobs.push(J); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)

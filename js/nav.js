@@ -3,6 +3,7 @@
 // squad can find their way round a whole pub or supermarket.
 import * as THREE from 'three';
 
+const _spot = new THREE.Vector2();
 export class NavGrid {
   constructor(room, cell = 0.3, pad = 0.28) {
     const b = room.bounds;
@@ -168,8 +169,9 @@ export class NavGrid {
       if (room) cand.push(k);
     }
     for (let tries = 0; tries < 3000 && out.length < n && cand.length; tries++) {
-      const p = this.center(cand[Math.floor(Math.random() * cand.length)]);
-      if (out.every(o => o.distanceTo(p) > minGap)) out.push(p.clone());
+      const p = this.center(cand[Math.floor(Math.random() * cand.length)], _spot); let clear = true;
+      for (let q = 0; q < out.length; q++) { const dx = out[q].x - p.x, dy = out[q].y - p.y; if (dx * dx + dy * dy <= minGap * minGap) { clear = false; break; } }      // (up to three thousand goes, each asked of all there are so far)
+      if (clear) out.push(p.clone());
     }
     return out;
   }
