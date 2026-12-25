@@ -4,3 +4,7 @@ cartaps 19s tap 211,340
 cartaps 19s ok a tap cracks it
 cartaps 29s cracked [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","BREAK IN"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
 cartaps 30s ok another breaks it, and the door opens
+cartaps 33s broken, open [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","DRIVE"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+cartaps 36s ok DRIVE gets in
+cartaps 47s in it, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+cartaps 49s ok GLOVE BOX opens it
