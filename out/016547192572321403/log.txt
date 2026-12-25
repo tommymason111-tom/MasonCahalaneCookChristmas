@@ -24,3 +24,12 @@ over_tewkes_quest 37s NOT: roof in something tall (house, 2.50 high) by 0.13 at 
 over_tewkes_quest 37s NOT: roof in something tall (house, 2.50 high) by 0.12 at 4.16,-11.09 (jump 0.00, indoors)
 over_tewkes_quest 37s kinds {"in something tall (house, # high) by #":3}
 over_tewkes_quest 37s roof worst {"side":0.045,"up":0.059,"at":["-5.3","-13.8","0.00","0.00","-0.059"],"sat":["3.93","-10.63","0.37","0.00","indoors"]}
+over_tewkes_quest 48s random walks 210 jumps 809 stuck 0 ended up stood on a table 0
+over_tewkes_quest 48s NOT: random in something tall (house, 2.50 high) by 0.13 at 4.15,-11.07 (jump 0.00, random 136)[]
+over_tewkes_quest 48s NOT: random in something tall (house, 2.50 high) by 0.13 at 4.15,-11.08 (jump 0.00, random 136)
+over_tewkes_quest 48s NOT: random in something tall (house, 2.50 high) by 0.13 at 4.15,-11.08 (jump 0.16, random 136)
+over_tewkes_quest 48s NOT: random in something tall (house, 2.50 high) by 0.13 at 4.14,-11.07 (jump 0.20, random 136)
+over_tewkes_quest 48s kinds {"in something tall (house, # high) by #":4}
+over_tewkes_quest 48s random worst {"side":0.103,"up":0.066,"at":["-4.3","-17.1","0.00","0.12","0.066"],"sat":["-6.78","11.01","0.38","0.00","random 61"]}
+over_tewkes_quest 48s finished over,on,tall,roof,random,tallwalk,dbg,spot
+over_tewkes_quest 48s no errors
