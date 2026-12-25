@@ -1,7 +1,0 @@
-PmkTi 7s tommy roam: ready-made, 861 ms, key fin|map tewkes|150.19totmuop5akg|a900865828.6b399e5c37.93673dbc9c
-PmkTi 15s karen hangry: ready-made, 1444 ms, key fin|map tewkes|150.19totmuop5akg|a900865828.6b399e5c37.93673dbc9c
-PmkTi 22s joan roam: ready-made, 843 ms, key fin|map tewkes|150.19totmuop5akg|a900865828.6b399e5c37.93673dbc9c
-PmkTi 33s jimmy fling: ready-made, 1805 ms, key fin|map tewkes fling|163.bapym0sdguuk|a900865828.6b399e5c37.93673dbc9c
-PmkTi 42s lisa fling: ready-made, 1404 ms, key fin|map tewkes fling|163.bapym0sdguuk|a900865828.6b399e5c37.93673dbc9c
-PmkTi 42s the ready-made map is used every time
-PmkTi 42s no errors
