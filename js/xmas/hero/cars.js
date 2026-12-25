@@ -9,7 +9,7 @@
 // What it's like in pieces is cars_cut.js, the burnt lines cars_hot.js. A cut one's drawn with its own paint and its own corners: four drawings for three, and black it's the same four. No more than three are ever on fire. Everything it needs is got ready a sliver a picture (tend()), and the
 // cutting's done a bit at a time while he's still burning it, so nothing stops when it comes apart.
 import * as THREE from 'three';
-import { step } from '../../pace.js'; import { sfx } from '../../audio.js';
+import { step, picture } from '../../pace.js'; import { sfx } from '../../audio.js';
 import { noise, glass } from '../crash_fx.js'; import { K as SORTS } from '../traffic_look.js';
 import { Grid, slice, DIRS } from './cars_cut.js'; import { Burns } from './cars_hot.js'; import { Piece } from './foe_bits.js'; import { Boom } from './army_air_boom.js'; import { boom } from './army_air_sound.js'; import { Sky } from './sky.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), M4 = () => new THREE.Matrix4(), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), UP = V(0, 1, 0), NONE = [], ONE = V(1, 1, 1);
@@ -31,7 +31,8 @@ export default class Cars {
   get lift() { return this.H.smash && this.H.smash.cars; }
 
   // ---------------------------------------------------------------- got ready
-  async load() { await this.B.load(); if (this.dead) return; await this.fire.load(); if (this.dead) return; this.sky = await Sky.of(this.H); this.ok = true; let t = performance.now(); while (!this.dead && this.tend(1.5)) { await step(); if (performance.now() - t > 9000) break; } }
+  // (after the suit: nothing here's ever what he's waiting for)
+  async load() { const free = async () => { while (!this.dead && this.H.busy) await picture(); return !this.dead; }; if (!await free()) return; await this.B.load(); if (!await free()) return; await this.fire.load(); if (!await free()) return; this.sky = await Sky.of(this.H); this.ok = true; const t = performance.now(); while (await free() && this.tend(1.5)) { await step(); if (performance.now() - t > 9000) break; } }
   // one thing at a time, for so many milliseconds. -> is there more to do?
   tend(ms) {
     if (this.busy || !this.ok) return !!this.busy; const D = this.D, K = this.K, I = this.I; if (!D || !K) return false; if (this.making) { const t = performance.now(); do { if (this.making.next().done) { this.making = null; break; } } while (performance.now() - t < ms); return true; }
@@ -79,7 +80,7 @@ export default class Cars {
   // a real one of its own from now on: whoever's driving is out of it first
   real(W) {
     if (W.o) { this.lift && this.lift.mine(W.o); return W.o; } const K = this.K, c = W.c; let e = W.e; if (c.traffic) { const T = this.g.traffic; if (!T || !T.wrecked) return null; const y = (c.y || 0) + 1.9; e = T.wrecked(c); if (this.shoutT <= this.t && this.g.words) { this.shoutT = this.t + 1.5; const t = OUT[this.n++ % OUT.length], x = c.x - Math.cos(c.ry) * 1.6, z = c.z + Math.sin(c.ry) * 1.6; this.later(0.5, () => this.g.words.show(t, _a.set(x, y, z), '#ffe08a', 0.26, 2.4, 'out')); } this.of.delete(c); W.e = e; this.of.set(e, W); }
-    let o = null; try { if (K.P) o = e.live && !e.live.traffic ? e.live : K.wake(e); else { const t = K.cell(e.x, e.z).L.find(t => t.kind === 'parked' && !t.gone && Math.hypot(t.x - e.x, t.z - e.z) < 0.7); o = t ? K.wake(t) : null; } } catch (x) { console.warn('hero cars', x); } if (!o || !o.body) { W.no = true; return null; } W.o = o; this.of.set(o, W); if (this.lift) this.lift.mine(o); return o; }
+    let o = null; try { if (K.P) o = e.live && !e.live.traffic ? e.live : K.wake(e); else { if (!this.I || !this.I.pieces(e.id)) return null; const t = K.cell(e.x, e.z).L.find(t => t.kind === 'parked' && !t.gone && Math.hypot(t.x - e.x, t.z - e.z) < 0.7); o = t ? K.wake(t) : null; } } catch (x) { console.warn('hero cars', x); } if (!o || !o.body) { W.no = true; return null; } W.o = o; this.of.set(o, W); if (this.lift) this.lift.mine(o); return o; }
   say(W, m, late = 0) { const o = W.o || W.c, owner = o.loose || o.traffic || W.e ? undefined : o.id, f = () => { if (this.H.say) this.H.say(m, { owner, pos: V(o.x, (o.y || 0) + 1, o.z), must: !!owner && m === 'car.boom' }); }; late ? this.later(late, f) : f(); }
   later(t, f) { this.late.push({ t, f }); }
 
