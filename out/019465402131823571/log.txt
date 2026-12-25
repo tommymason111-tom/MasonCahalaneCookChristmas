@@ -1,0 +1,10 @@
+LlaneF 20s lisa:sandybay:fling: button at 3 s, title 0 ms, last card at 3483; IN 9356 ms after the last card, 8 there
+LlaneF 20s    TITLE: 9 ms, fair 9 (ran 0, stood in line 0; graphics ran 7, in line 0)
+LlaneF 20s    CARDS: 3477 ms, fair 2858 (ran 1822, stood in line 619; graphics ran 2447, in line 1215)
+LlaneF 20s    AFTER THE LAST: 9286 ms, fair 8865 (ran 5165, stood in line 421; graphics ran 11719, in line 2144)
+LlaneF 20s    FIRST SECONDS: 3113 ms, fair 3029 (ran 1637, stood in line 84; graphics ran 1949, in line 255)
+LlaneF 20s    129 shaders; ease 
+LlaneF 20s    choosing: 169 pictures, gap middle 19 1in20 37 worst 204, over 50: 5 over 100: 2; own middle 1.3
+LlaneF 20s    lights: 408 pictures, gap middle 19 1in20 48 worst 132, over 50: 18 over 100: 2; own middle 1.0
+LlaneF 20s    house: 90 pictures, gap middle 30 1in20 55 worst 80, over 50: 7 over 100: 0; own middle 13.2
+LlaneF 20s    own in the house, each half second: 18.2 16.6 12.2 13.5 15.4 10.7
