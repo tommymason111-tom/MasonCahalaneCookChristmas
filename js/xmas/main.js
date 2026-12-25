@@ -813,8 +813,14 @@ const drawnAside = new WeakSet(), drawBytes = (g) => { let n = g.index && g.inde
 // (a shape goes to the chip the first time it's drawn, every list of numbers it's got in one go: nine megabytes for some. So they're shown to it first, as many at a time as a picture has room for, on something
 // that isn't drawn, and when it is they're there already)
 const onChip = new WeakSet(), shown = new THREE.Scene(), blank = new THREE.MeshBasicMaterial({ visible: false }); let one = null;
+const seen = (o, fn) => { fn(o); for (const c of o.children) if (c.visible) seen(c, fn); };
+// (every picture a thing's got on, added to a set)
+const KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'], picsOf = (o, texs) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) texs.add(v); } } return texs; };
+const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
+// (and its pictures: whoever's come in since they were all sent, and what they're carrying, and the last of the little details. One lot went thirteen megabytes at once, the first time it was drawn)
+async function sendPics(o, rest) { const texs = new Set(); seen(o, x => picsOf(x, texs)); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead || W.enough) return; if (full()) await rest(); } }
 async function sendShapes(o, draw, rest) {
-  const L = []; o.traverse(x => { const g = x.geometry; if (!g || !g.attributes || g.isInstancedBufferGeometry || !(x.isMesh || x.isPoints || x.isLine)) return; for (const k in g.attributes) { const a = g.attributes[k], d = a.isInterleavedBufferAttribute ? a.data : a; if (!d.array || onChip.has(d) || a.isGLBufferAttribute) continue; onChip.add(d); L.push([a, d.array.byteLength]); } });
+  const L = []; seen(o, x => { const g = x.geometry; if (!g || !g.attributes || g.isInstancedBufferGeometry || !(x.isMesh || x.isPoints || x.isLine)) return; for (const k in g.attributes) { const a = g.attributes[k], d = a.isInterleavedBufferAttribute ? a.data : a; if (!d.array || onChip.has(d) || a.isGLBufferAttribute) continue; onChip.add(d); L.push([a, d.array.byteLength]); } });
   let all = 0; for (const l of L) all += l[1]; if (all < piece(1.2e6) * 1.5) return; if (!one) { one = new THREE.Mesh(new THREE.BufferGeometry(), blank); one.frustumCulled = false; shown.add(one); }
   while (L.length) { const g = new THREE.BufferGeometry(); let n = 0, k = 0; do { const [a, b] = L.shift(); g.setAttribute('a' + k++, a); n += b; } while (L.length && n + L[0][1] < piece(1.2e6)); g.boundingSphere = new THREE.Sphere(); one.geometry = g;
     try { draw(() => renderer.render(shown, camera)); } finally { g.attributes = {}; g.dispose(); } await rest(); if (W.dead || W.enough) return; }
@@ -828,7 +834,7 @@ async function drawAside(draw, long, rest) {      // (long: how long at a time, 
     while (todo.length || part) { const some = new Set(), culled = [], out = [], much = piece(1.2e6), few = waiting() && renderer.xr.isPresenting; let n = 0;
       if (part) { some.add(part.o); } else do { const o = todo.shift(), z = sizeOf(o); if (few && z > much * 1.5) { const L = []; o.traverse(x => { if (x.isMesh || x.isPoints || x.isLine || x.isSprite) L.push(x); }); if (L.length > 1) { if (n) { todo.unshift(o); break; } part = { o, L }; some.add(o); break; } } some.add(o); drawnAside.add(o); n += z; } while (todo.length && some.size < 6 && n < much);
       if (part) { const now = new Set(); let m = 0; do { const x = part.L.shift(), g = x.geometry; now.add(x); m += g && g.attributes.position ? drawBytes(g) : 0; } while (part.L.length && m < much && now.size < 24); part.o.traverse(x => { if ((x.isMesh || x.isPoints || x.isLine || x.isSprite) && !now.has(x)) { out.push([x, x.layers.mask]); x.layers.mask = 0; } }); }
-      if (few) for (const o of some) { await sendShapes(o, draw, rest); if (W.dead || W.enough) return; }
+      if (few) for (const o of some) { await sendPics(o, rest); if (W.dead || W.enough) return; await sendShapes(o, draw, rest); if (W.dead || W.enough) return; }
       for (const o of all) { was.set(o, o.visible); o.visible = some.has(o); } scene.matrixWorldAutoUpdate = false;
       for (const o of some) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } });
       try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled) x.frustumCulled = true; for (const [x, m] of out) x.layers.mask = m; back(); }
@@ -913,10 +919,10 @@ async function warmUp(again = false) {
   if (lit.near()) await Promise.race([LIGHTIN, orOver(W, 2500)]);
   await by('the pictures of things', W, things.pictures());      // (a phone: they came while the house was being built. Nothing's been drawn, or given to the graphics chip, before this)
   lp(87); PM('warm-tex');
-  try { const texs = new Set(), KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
-    scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) texs.add(v); } } });
+  try { const texs = new Set();
+    scene.traverse(o => { picsOf(o, texs); });
     if (scene.background && scene.background.isTexture) texs.add(scene.background);
-    let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { if (!hid() && !W.early || !(await inStrips(renderer, t, yieldF) || await picInStrips(renderer, t, yieldF, () => 2) || await packedInStrips(renderer, t, yieldF))) renderer.initTexture(t); } catch (e) {} if (full() || performance.now() - t0 > (!hid() && !W.early ? 24 : hid() && W.early ? 4 : 8)) { await yieldF(); t0 = performance.now(); } }
+    let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; if (hid() || W.early) await sendPic(t, yieldF); else try { renderer.initTexture(t); } catch (e) {} if (full() || performance.now() - t0 > (!hid() && !W.early ? 24 : hid() && W.early ? 4 : 8)) { await yieldF(); t0 = performance.now(); } }
   } catch (e) { console.warn('warm: textures', e); }
   // (the reflections in the oven glass and the TV (details): their little cube maps taken now, every shader they need built)
   PM('warm-refl'); if (game.afterWarm) for (const f of game.afterWarm.splice(0)) try { warmDraw(f); } catch (e) { console.warn('warm: reflections', e); }
