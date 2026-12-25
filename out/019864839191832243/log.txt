@@ -1,0 +1,5 @@
+HvrS 39s visit 1: picked to in 18.4 s; pictures looked at 147; [ms in | in the house | all of them ready to draw | still to come | why not]
+HvrS 39s    0 ms: 8|8|0|
+HvrS 39s    how far from you (m): lisa 9.3, joan 5.1, charli 7.1, karen 4.6, paul 8.6, michael 9.1, sophie 9.7, jimmy 7.1
+HvrS 40s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
