@@ -1,1 +1,11 @@
 b12.3 19s in {"little":[true,0,100,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":160}
+b12.3 36s h along draws 1 triangles 2 mid 1,2 {"walls":627,"near":48,"from":35,"asked":278,"hid":61,"ready":true}
+b12.3 36s v along draws 333 triangles 1031419 
+b12.3 40s h sheds draws 219 triangles 644346 mid 219,644346 {"walls":627,"near":48,"from":35,"asked":278,"hid":61,"ready":true}
+b12.3 40s v sheds draws 219 triangles 644346 
+b12.3 44s h next draws 133 triangles 333617 mid 133,333617 {"walls":627,"near":48,"from":35,"asked":278,"hid":61,"ready":true}
+b12.3 44s v next draws 133 triangles 333617 
+b12.3 48s h over draws 159 triangles 575181 mid 159,575181 {"walls":627,"near":48,"from":35,"asked":278,"hid":61,"ready":true}
+b12.3 48s v over draws 159 triangles 575181 
+b12.3 48s memory {"geometries":507,"textures":366}
+b12.3 48s PROBLEMS 1 warning sharper: strips could not be checked
