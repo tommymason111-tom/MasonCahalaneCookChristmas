@@ -37,13 +37,13 @@ const HOW = {
   // Nan's plot
   roof: { sort: 'matte', big: 0.05, rows: 4, cols: 3, each: 0.10 }, brickd: { sort: 'matte', big: 0.05, rows: 12, cols: 4, bond: 0.5, each: 0.16 }, cdeck: { sort: 'out', shine: 1, big: 0.03, rows: 7, each: 0.10, boards: 1 },
   pslab: { sort: 'matte', big: 0.05, rows: 2, cols: 2, each: 0.05 }, turf: { sort: 'matte', fuzz: 0.22, big: 0.06 }, laurel: { sort: 'out', shine: 1, big: 0.10 }, hedge: { sort: 'matte', fuzz: 0.1, big: 0.12 },
-  lawn: { sort: 'matte', fuzz: 0.22, big: 0.07 }, paving: { sort: 'matte', big: 0.06, rows: 10, cols: 5, bond: 0.5, each: 0.09 }, tarmac: { sort: 'matte', fuzz: 0.25, big: 0.09 }, render: { sort: 'matte', big: 0.03 },
+  lawn: { sort: 'matte', fuzz: 0.22, big: 0.07 }, paving: { sort: 'matte', big: 0.06, rows: 10, cols: 5, bond: 0.5, each: 0.09 }, tarmac: { sort: 'matte', fuzz: 0.25, big: 0.09 }, road: { sort: 'matte', fuzz: 0.25, big: 0.09 }, render: { sort: 'matte', big: 0.03 },
   // Tewkes Road, indoors then out
   slate: { sort: 'in', shine: 0.8, big: 0.04, rows: 2, cols: 2, each: 0.10 }, metrok: { sort: 'in', shine: 1, big: 0.012, rows: 16, cols: 4, bond: 0.5, each: 0.03 }, trav: { sort: 'in', shine: 0.9, big: 0.02, rows: 4, cols: 4, each: 0.05 }, travf: { sort: 'in', shine: 0.9, big: 0.03, rows: 2, cols: 2, each: 0.05 },
   mosaic: { sort: 'in', shine: 1.2, rows: 2, cols: 16, each: 0.14 }, mosaice: { sort: 'in', shine: 1.2, rows: 2, cols: 16, each: 0.14 }, gloss: { sort: 'in', shine: 1, big: 0.01, rows: 2, cols: 2, each: 0.015 }, check: { sort: 'in', shine: 0.9, big: 0.03, rows: 4, cols: 4, each: 0.05 },
   laminate: { sort: 'in', shine: 1, big: 0.05, rows: 8, each: 0.10, boards: 1 }, granite: { sort: 'in', shine: 1.2, big: 0.06 },
   brick: { sort: 'matte', big: 0.05, rows: 8, cols: 4, bond: 0.5, each: 0.14 }, rooft: { sort: 'matte', big: 0.09 }, pave: { sort: 'matte', big: 0.09 }, slab: { sort: 'matte', big: 0.05, rows: 2, cols: 2, each: 0.06 }, drive: { sort: 'matte', big: 0.07 }, deck: { sort: 'out', shine: 0.8, big: 0.03, rows: 8, each: 0.10, boards: 1 },
-  astro: { sort: 'matte', fuzz: 0.22, big: 0.09 }, grass: { sort: 'matte', fuzz: 0.2, big: 0.13 }, frost: { sort: 'matte', fuzz: 0.25, big: 0.13 }, chips: { sort: 'matte', big: 0.05 }, lap: { sort: 'matte', big: 0.05, rows: 16, each: 0.08, boards: 1 }, board: { sort: 'matte', big: 0.03, cols: 16, each: 0.14 },
+  astro: { sort: 'matte', fuzz: 0.22, big: 0.09 }, grass: { sort: 'matte', fuzz: 0.2, big: 0.13 }, frost: { sort: 'matte', fuzz: 0.25, big: 0.13 }, chips: { sort: 'matte', big: 0.05 }, gravel: { sort: 'matte', big: 0.06 }, kerb: { sort: 'matte', big: 0.05, rows: 1, cols: 1, each: 0.13 }, lap: { sort: 'matte', big: 0.05, rows: 16, each: 0.08, boards: 1 }, board: { sort: 'matte', big: 0.03, cols: 16, each: 0.14 },
   boardb: { sort: 'out', shine: 0.8, big: 0.03, cols: 16, each: 0.14 }, shed: { sort: 'out', shine: 0.8, big: 0.03, rows: 8, each: 0.08, boards: 1 }, felt: { sort: 'matte', fuzz: 0.2, big: 0.07 }, corr: { sort: 'out', shine: 1, big: 0.03 }, clad: { sort: 'out', shine: 0.9, big: 0.012, cols: 8, each: 0.02 }, logs: { sort: 'matte', big: 0.03 }, awning: { sort: 'matte', big: 0.03 },
 };
 const GRASS = new Set(['grass', 'frost', 'lawn']);      // (real grass, not the artificial lawns: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
@@ -87,7 +87,7 @@ const setUp = (t, srgb) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.
 const levels = (F, name, k) => { const q = F.list[name] && F.list[name][k]; return q && q.l ? q.l.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) })) : []; };
 function open(name) {
   let S = SETS.get(name); if (S) return S; S = { name, pics: [] }; SETS.set(name, S); const small = canAstc(); const first = get(at(name + (small ? '.lo.tex' : '.pic.tex'))); first.catch(() => {});
-  const hold = (n, r, c, nr) => { if (c) { c.userData.surf = n; if (GRASS.has(n)) c.userData.grass = true; c.userData.mean = r.k; S.pics.push([n, 'c', c]); } if (nr) S.pics.push([n, 'n', nr]); T.set(n, { set: S, m: r.m, k: r.k, c, n: nr }); give(n, nr); };
+  const hold = (n, r, c, nr) => { if (n === 'tarmac' && PACKS['street.lo.tex']) return; if (c) { c.userData.surf = n; if (GRASS.has(n)) c.userData.grass = true; c.userData.mean = r.k; S.pics.push([n, 'c', c]); } if (nr) S.pics.push([n, 'n', nr]); T.set(n, { set: S, m: r.m, k: r.k, c, n: nr }); give(n, nr); };
   S.in = (async () => { const b = await first;
     if (small) { const L = S.lo = await unpack(b); S.names = L.list; const tex = (n, k) => { const lv = levels(L, n, k); return setUp(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[n][k].b]), k === 'c'); };
       for (const [n, r] of Object.entries(L.list)) hold(n, r, r.c ? tex(n, 'c') : null, !r.n || typeof r.n === 'string' ? null : tex(n, 'n')); if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }
@@ -96,7 +96,7 @@ function open(name) {
     for (const [n, r] of T) if (r.set === S && typeof S.names[n].n === 'string') r.n = T.get(S.names[n].n).n; })();
   S.in.catch(e => { SETS.delete(name); console.warn('surfaces', name, e); }); return S;
 }
-const names = (place) => ['both', 'finish', place, place === 'tewkes' && 'mirrors'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
+const names = (place) => ['both', 'finish', place, place === 'tewkes' && 'mirrors', place === 'tewkes' && 'street'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
 export function start(place) { if (OFF) return; try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
 export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all(want.map(n => open(n).in.catch(() => {}))); }

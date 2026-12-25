@@ -19,7 +19,7 @@ import PACKS from './thingpacks.js';
 import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
 import { sharper, unzip } from './sharper.js';
-import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
+import * as spruce from './streetfir.js'; import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['seatstk'], sandybay: ['seatssb'] };      // (HAVE: which files there are. ALSO: a house's other files: its seats and soft things)
 const NEWER = new Set(Object.values(ALSO).flat());      // (one of these has the last word on a thing that's in two)
@@ -68,7 +68,8 @@ function clear(car = false, dark = false, theirs = dark) { const had = dark ? DA
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAway, vDim;').replace('#include <clipping_planes_fragment>', 'if ( ( vAway > 0.5 ) == gl_FrontFacing ) discard;\n#include <clipping_planes_fragment>'); }
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : ROOM))
     .replace('#include <aomap_fragment>', theirs ? 'reflectedLight.directDiffuse *= 0.15;' : '#include <aomap_fragment>')      // (it shows the sky, which is no brighter for the sun being on the glass: with the sun counted in, that side of it was milky)
-    .replace('#include <envmap_fragment>', LIT + ` float thA = diffuseColor.a; outgoingLight = outgoingLight * thA + ${car ? 'thSky' : 'thRoom'}( thR, 0.96 ) * thLit * ${dark ? 'vec3( 1.0 - 0.05 * vDim, 1.0, 1.0 + 0.09 * vDim ) * ( 0.05 + 0.014 * vDim + ( 0.75 - 0.36 * vDim ) * thF )' : '( 0.05 + 0.75 * thF )'}; diffuseColor.a = saturate( thA + 0.45 * thF );`); };
+    .replace('#include <envmap_fragment>', LIT + ` float thA = diffuseColor.a; vec3 thG = ${car ? 'thSky( thR, 0.96 )' : 'thRoom( thR, 0.96 )'}; float thK = 1.0;\n${car ? '' : 'bool thBent = dot( fwidth( vNormal ), vec3( 1.0 ) ) > 1e-4; if ( ! thBent ) { thG = min( thG, vec3( 1.2 ) ); thK = min( 1.0, 0.5 / max( thLit, 0.01 ) ); }'} thG *= thK * thLit * ${dark ? 'vec3( 1.0 - 0.05 * vDim, 1.0, 1.0 + 0.09 * vDim ) * ( 0.05 + 0.014 * vDim + ( 0.75 - 0.36 * vDim ) * thF )' : '( 0.05 + 0.75 * thF )'}; ${car ? 'outgoingLight = outgoingLight * thA + thG;' : 'if ( thBent ) outgoingLight = outgoingLight * thA + thG; else {\n#ifdef TONE_MAPPING\nfloat thW = pow( thA, 2.2 );\n#else\nfloat thW = thA;\n#endif\noutgoingLight = min( outgoingLight, vec3( 1.0 ) ) * thW + thG * thG; }'} diffuseColor.a = saturate( thA + 0.45 * thF );`); };
+      // (thBent: a wine glass catches the windows as bright glints. A flat sheet, a shower screen, caught one all over at once, and the lamp by it lit it like a white wall. And squared, because what a sheet adds is added to a picture that's already been made ready for the screen, where a faint 0.06 comes out as 0.28: everything behind was washed out. Frosted bands on a sheet keep their own white, by how thick the frosting is)
   m.customProgramCacheKey = () => dark ? 'thing-pane-dark' : theirs ? 'thing-pane-theirs' : car ? 'thing-pane' : 'thing-glass'; return m; }
 export const panes = (dark = true) => clear(true, dark, true);
 const OWN = new Set();
@@ -113,19 +114,19 @@ function open(name, early = false) {      // (early: a phone's house can be begu
   S.in.catch(e => { up(); if (S.mat) for (const [t, c] of [[S.c, 150], [S.n, 128]]) { t.mipmaps = [{ width: 4, height: 4, data: new Uint8Array([252, 253, 255, 255, 255, 255, 255, 255, c, c, c, c, t === S.n ? 0 : c, t === S.n ? 0 : c, 255, 255]) }]; t.image = { width: 4, height: 4 }; setUp(t, t === S.c); } else SETS.delete(name); console.warn('things', name, e); }); return S;      // (shapes, but their pictures never came: plain grey, not black)
 }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place, ...(ALSO[place] || [])] : [])];
-export function start(place) { try { for (const n of names(place)) open(n, true); firs.start(place); } catch (e) { console.warn('things', e); } }
+export function start(place) { try { for (const n of names(place)) open(n, true); firs.start(place); spruce.start(place); } catch (e) { console.warn('things', e); } }
 // (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
 export const extra = (name, small = false) => { const S = open(name); if (small) S.small = true; return S.in; };      // (small: its half-size pictures will do, here: never the full ones, and the page's own copy goes once they're on the chip)
 export function drop(n) { const S = SETS.get(n); if (!S) return; for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); if (S.cabin) S.cabin.dispose(); } SETS.delete(n); }
 // (another house: the last one's own pictures and shapes are let go of)
 export async function load(place) { const want = names(place); for (const n of [...SETS.keys()]) if (!want.includes(n)) drop(n);
-  await Promise.all([...want.map(n => open(n, true).up), firs.load(place)]); }
-export const pictures = () => Promise.all([firs.pictures(), ...[...SETS.values()].map(S => S.in.catch(() => {}))]);
+  await Promise.all([...want.map(n => open(n, true).up), firs.load(place), spruce.load(place)]); }
+export const pictures = () => Promise.all([firs.pictures(), spruce.pictures(), ...[...SETS.values()].map(S => S.in.catch(() => {}))]);
 // (the graphics chip was taken away and given back: everything's read again)
-export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); firs.forget(); }
+export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); firs.forget(); spruce.forget(); }
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi), true); S.hi = null; if (SETS.get(S.name) !== S) continue; if (pace) await pace();
-  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list[k].block, pace, alive: () => SETS.get(S.name) === S })) break; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } await firs.sharpen(renderer, { pace }); }
+  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list[k].block, pace, alive: () => SETS.get(S.name) === S })) break; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } await firs.sharpen(renderer, { pace }); await spruce.sharpen(renderer, { pace }); }
 
 // ---------------------------------------------------------------- one of them
 export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); return t ? t.r.size : null; };
