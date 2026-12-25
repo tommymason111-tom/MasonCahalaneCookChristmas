@@ -1,0 +1,5 @@
+S1i 10s in xr false
+S1i 12s SAYS sharper: strips could not be checked
+S1i 13s time 1 mighty whole true fly:y*3.7 eyes:y*10.2 clap:y*2.9 bang:no0.9 punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at 0.0,-18.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1i 17s time 1 tinsel whole true swing:y*3.7 zip:y*7.2 parcel:no12.5 bauble:y* yank:no dress:no | walk | showing cord: the spot,cord: it sticks there,glue: a splat | after off nothing (0 before) head 1.77 at 0.0,-45.4 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1i 20s time 1 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke,vanishing: flags | after off nothing (0 before) head 1.77 at 0.0,-53.3 ground 0.00 floorY 0.00 own false air walk rise 0.00
