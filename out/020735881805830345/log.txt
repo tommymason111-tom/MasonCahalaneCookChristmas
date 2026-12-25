@@ -11,3 +11,25 @@ ny_ev 141s v tw_bed night draws 259 triangles 650881
 ny_ev 143s time ["day",0,0,0,["ready",0,true]]
 ny_ev 167s h tw_din day draws 333 triangles 1445912 mid 333,1445916 {"walls":534,"near":48,"from":81,"asked":198,"hid":45,"ready":true}
 ny_ev 167s v tw_din day draws 245 triangles 610286 
+ny_ev 170s time ["night",0.55,1,1,["ready",1,true]]
+ny_ev 188s h tw_din night draws 335 triangles 1297386 mid 340,1344982 {"walls":534,"near":48,"from":81,"asked":201,"hid":46,"ready":true}
+ny_ev 188s v tw_din night draws 249 triangles 643550 
+ny_ev 188s time ["night",0.55,1,1,["ready",1,true]]
+ny_ev 210s h tw_liv night draws 394 triangles 1414324 mid 391,1419492 {"walls":534,"near":48,"from":81,"asked":206,"hid":23,"ready":true}
+ny_ev 210s v tw_liv night draws 218 triangles 521339 
+ny_ev 211s time ["night",0.55,1,1,["ready",1,true]]
+ny_ev 227s h tw_hall night draws 313 triangles 1106145 mid 313,1106153 {"walls":534,"near":48,"from":81,"asked":179,"hid":32,"ready":true}
+ny_ev 227s v tw_hall night draws 184 triangles 502509 
+ny_ev 229s time ["day",0,0,0,["ready",0,true]]
+ny_ev 245s h tw_shed day draws 225 triangles 593950 mid 225,593954 {"walls":534,"near":48,"from":81,"asked":126,"hid":21,"ready":true}
+ny_ev 245s v tw_shed day draws 158 triangles 304880 
+ny_ev 247s time ["night",0.55,1,1,["ready",1,true]]
+ny_ev 261s h tw_shed night draws 236 triangles 634442 mid 236,634446 {"walls":534,"near":48,"from":81,"asked":131,"hid":21,"ready":true}
+ny_ev 261s v tw_shed night draws 160 triangles 261638 
+ny_ev 261s time ["night",0.55,1,1,["ready",1,true]]
+ny_ev 282s h tw_gard night draws 429 triangles 1836118 mid 429,1836130 {"walls":534,"near":48,"from":81,"asked":358,"hid":156,"ready":true}
+ny_ev 282s v tw_gard night draws 353 triangles 788088 
+ny_ev 282s memory {"geometries":552,"textures":395}
+ny_ev 282s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran
