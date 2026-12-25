@@ -1,2 +1,0 @@
-fw_ptf 15s {"ms":9.7,"ms2":3.8,"cast":"lisa 14.4,-12.0 | joan 14.9,-14.5 | charli 17.6,-13.7 | karen 15.2,-12.6 | paul 12.2,-13.7 | michael 12.7,-14.4 | sophie -2.4,-7.4 | jimmy 11.0,-11.9","extras":null,"again":3.3}
-fw_ptf 15s PROBLEMS 1 warning sharper: strips could not be checked
