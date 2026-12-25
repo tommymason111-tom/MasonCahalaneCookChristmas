@@ -2,3 +2,8 @@ h2piphone 10s ready
 h2piphone 49s full 240
 h2piphone 49s {"most":"11 samplers "}
 h2piphone 49s in
+h2piphone 58s street 8701 
+h2piphone 59s streetw 1642 
+h2piphone 62s garden 2458 
+h2piphone 68s gardenh 5862 
+h2piphone 68s PROBLEMS 2 warning sharper: strips could not be checked
