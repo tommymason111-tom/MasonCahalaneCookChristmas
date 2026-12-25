@@ -3,3 +3,11 @@ phLb 13s SAYS sharper: strips could not be checked
 phLb 13s SAYS sharper: strips could not be checked
 phLb 33s in {"stand":[6.46,1.19,-1.31],"hint":["btn-sprint","btn-zoom","btn-grab","btn-jump"]}
 phLb 58s {"held":true,"word":"PHOTO","on":1,"stats":{"things":192,"hid":0,"turns":1,"most":88.99927272727275},"walls":false,"W":[false,0],"stats2":{"things":217,"hid":0,"turns":5,"most":88.99927272727275},"ms":[18.4,9.1,7.9,7.3,7.5,14.6,9,10.6,8.8,6.8,12.5,7.5,15.1,7.6,25.5,7.6,11.3,6.5,10.4,10.6,9.2,7.6,9.8,6.9,9.2,7.2,9.9,7.2,10.9,6.6,7.6,9.1,7.6,7.1,9.1,7.9,11.3,10.7,9.9,7.5],"who":"paul","U":["btn-eat:PHOTO","btn-grab:PUT DOWN"]}
+phLb 86s {"a":[true,0],"shooting":true,"n":0,"white":1}
+phLb 103s {"took":8,"n":1,"k":0.7777777777777779}
+phLb 118s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":{"t":1798205660051,"who":"tommy","place":"sandybay"}}
+phLb 162s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
+phLb 165s {"r":[1,0],"slide":0.5833333333333335}
+phLb 196s {"m0":"cam","front":true,"live":0.5933333333333333}
+phLb 207s {"a":{"held":false,"shown":"lock||0|0","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","n":3,"film":false,"big":false},"b":{"n":24,"tex":333},"inv":163}
+phLb 208s PROBLEMS 3 warning sharper: strips could not be checked
