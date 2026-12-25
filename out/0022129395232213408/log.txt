@@ -1,1 +1,8 @@
 flu_pic3 47s facing: body yaw 5.1 head looks [-0.9,0.4] you look [-0.9,0.4] camera [-0.9,0.4] me.look [0,0.5,0,-0.8] root [2.1,-10.4] eye [2,-10.4] cast jimmy? false
+flu_pic3 73s picture flu_pc_mighty_flying
+flu_pic3 91s picture flu_pc_mighty_stopping
+flu_pic3 101s picture flu_pc_mighty_jump
+flu_pic3 114s picture flu_pc_mighty_landing
+flu_pic3 122s picture flu_pc_mighty_punch
+flu_pic3 122s flow costs 0.0156 ms
+flu_pic3 122s no errors
