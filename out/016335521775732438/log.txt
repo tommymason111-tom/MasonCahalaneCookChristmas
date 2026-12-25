@@ -1,2 +1,7 @@
 VM2 27s tommy roam: ready-made, 1177 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
 VM2 52s karen hangry: ready-made, 808 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+VM2 74s joan roam: ready-made, 867 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+VM2 94s jimmy fling: ready-made, 792 ms, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
+VM2 117s lisa fling: ready-made, 940 ms, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
+VM2 117s the ready-made map is used every time
+VM2 117s no errors
