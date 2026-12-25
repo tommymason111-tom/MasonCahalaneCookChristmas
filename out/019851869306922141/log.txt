@@ -1,1 +1,4 @@
 sl2 25s in: 140 shaders
+sl2 65s 161 after 40 s, 160 different, 8.1 MB of words
+sl2 65s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
