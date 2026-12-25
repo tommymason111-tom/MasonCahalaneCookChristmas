@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { canAstc } from '../famtex.js'; import { fetch } from '../line.js'; import { unzip } from '../sharper.js'; import { step } from '../pace.js'; import { ver } from '../piccache.js';
 
-/*<files>*/const FILES = {"headset.bin":"adb6d37693","headset.tex":"1db9e5e53a","scanner.bin":"87338dd73f","scanner.tex":"dc726c215a","suitcase.bin":"9572a9d651","suitcase.tex":"b8c1843366","tricks.bin":"9ed28b34b9","tricks.tex":"b180ebb36f","wood.bin":"fad2cfc556"};/*</files>*/
+/*<files>*/const FILES = {"headset.bin":"adb6d37693","headset.tex":"1db9e5e53a","scanner.bin":"87338dd73f","scanner.tex":"dc726c215a","suitcase.bin":"48e922d847","suitcase.tex":"b8c1843366","tricks.bin":"9ed28b34b9","tricks.tex":"b180ebb36f","wood.bin":"4d534003da"};/*</files>*/
 const NONE = (() => { try { return /[?&](noready|nomade)/.test(location.search); } catch (e) { return false; } })(), HEADSET = /OculusBrowser|Quest/i.test(typeof navigator === 'undefined' ? '' : navigator.userAgent);
 const LIST = { f32: Float32Array, u32: Uint32Array, u16: Uint16Array, i16: Int16Array, u8: Uint8Array, i8: Int8Array }, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
 const open = async (f) => { const r = await fetch(`./assets/made/${f}?v=${FILES[f]}`); if (!r.ok) throw new Error(f + ' ' + r.status); const buf = await unzip(await r.blob()), n = new DataView(buf).getUint32(0, true); return { ...JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
