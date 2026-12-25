@@ -1,0 +1,2 @@
+smksandybayiphone 21s {"ms":11.2,"ms2":5.7,"cast":"lisa -1.6,-8.2 | joan 5.9,-0.5 | charli 7.3,-7.0 | karen 5.0,0.3 | paul 7.6,-1.7 | michael 6.4,-0.1 | sophie 7.6,1.0 | jimmy 8.4,-0.9","extras":null,"again":6}
+smksandybayiphone 21s PROBLEMS 2 warning sharper: strips could not be checked

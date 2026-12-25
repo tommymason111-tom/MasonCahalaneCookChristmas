@@ -4,3 +4,5 @@ Yo2 6s button there: {"asked":18,"there":18,"made":132,"early":132,"left":144,"s
 Yo2 7s   says sharper: strips could not be checked
 Yo2 10s 4 s on: {"asked":19,"there":19,"made":239,"early":239,"left":37,"spare":222}
 Yo2 14s last card: {"asked":82,"there":77,"made":239,"early":239,"left":37,"spare":165}
+Yo2 20s IN after 6.5 s
+Yo2 20s in: {"asked":153,"there":145,"made":239,"early":239,"left":37,"spare":109}
