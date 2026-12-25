@@ -1,0 +1,3 @@
+// t_lounger.js : in the headset, jump at a sun lounger from every side, land, then walk off each way: does the stick always take you away from it?
+const fs = require('fs'); module.exports = async (o) => { const src = fs.readFileSync(__dirname + '/t_jumpover.js', 'utf8').replace("for (const k of want.length ? want", "o.J_ = { pg }; for (const k of want.length ? want"); const m = { exports: null }; new Function('module', 'require', '__dirname', 'process', src.replace("module.exports = async (T) => { const { fresh", "module.exports = async (T) => { const o = T; const { fresh"))(m, require, __dirname, process);
+  await m.exports({ ...o, args: ['sandybay', 'on'] }); };
