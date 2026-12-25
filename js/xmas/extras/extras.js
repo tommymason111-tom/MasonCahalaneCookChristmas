@@ -26,7 +26,7 @@ import * as THREE from 'three';
 import { Popup } from './popup.js';
 import { picture } from '../../pace.js'; import { shaders } from '../../early.js';
 import { found as inBook } from '../book.js';
-const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'scooter', 'plug', 'stars', 'clubhouse'];
+const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'phone', 'scooter', 'plug', 'headset', 'stars', 'clubhouse', 'decor'];
 
 export class Extras {
   static async open(g, o) { const E = new Extras(g, o); await E.load(); return E; }
@@ -45,7 +45,7 @@ export class Extras {
     if (say.title) { this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it, say.sfx); if (it.id) this.found(it.id); } }
   // (the first time each is found. It's said once there's nothing else being said, and you're back home and out of the car: never over the top of the thing itself)
   found(id) { let f = null; try { f = inBook(id, this.g.me, this.g.room.placeId); } catch (e) { console.warn('extras book', e); } if (f && f.fresh) { this.news = { id, ...f }; this.quiet = 0; } return !!(f && f.fresh); }
-  tellBook(dt) { const f = this.news, A = this.away; if (this.pop.now || this.pop.next.length || this.calm || (A && (A.on || A.busy)) || (f.id === 'stars' && this.on.has(this.by.stars))) { this.quiet = 0; return; } if ((this.quiet += dt) < 0.9) return; this.news = null;
+  tellBook(dt) { const f = this.news, A = this.away; if (this.pop.now || this.pop.next.length || this.calm || (A && (A.on || A.busy)) || (f.id === 'stars' && this.on.has(this.by.stars)) || (f.id === 'selfie' && this.by.phone && this.by.phone.up)) { this.quiet = 0; return; } if ((this.quiet += dt) < 0.9) return; this.news = null;
     this.pop.tell('📖', f.id === 'stars' ? 'In the book' : 'In the book!', f.id === 'stars' ? 'Max and Archie have a page of their own in the menu' : f.extra ? "A secret page! Hardly anybody finds that one" : f.n >= f.all ? `That's all ${f.all} surprises. You've found the lot!` : f.n === 1 ? `That's your first surprise, of ${f.all}. The book's in the menu` : `That's ${f.n} of ${f.all} surprises. The book's in the menu`, 4); }
   left(it) { const s = this.on.get(it); return s ? s.t : 0; }
   stop(it) { if (!this.on.delete(it)) return; this.pop.drop(it); try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }

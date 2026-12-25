@@ -31,6 +31,7 @@ import { PoolGame, pose as over, cue as along, down } from './npc_pool.js';
 import { sipOf } from './sips.js';
 import { Walkers } from './walkers.js'; import { ANYBODY } from './walkers_people.js'; import { ride, scoop } from './bonnet.js';
 import { ouch, loadOuch } from './ouch.js'; import { join } from './npcvoice.js'; import { kindOf } from './kinds.js';
+import { dip, lidoSpot } from './folk/lido.js';      // (the Christmas Day swimmers)
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _h = V(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const AT = './assets/folk/', IN = 42, OUT = 60, pace = () => (Ragdoll.pace ? Ragdoll.pace() : null), rnd = (a, b) => a + Math.random() * (b - a), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), pick = (L) => L[Math.floor(Math.random() * L.length)];
@@ -40,11 +41,11 @@ const POOLSIDE = [[-232.1, 85.8, 2.6, -232.5, 88.0], [-231.4, 84.1, -0.4, -231.0
 // ---------------------------------------------------------------- THEIR COLOURS
 // Two people can share a model: their clothes and hair are painted pale, and each point says which piece it is (the fourth number of _HEADW: 1 top, 2 under it, 3 trousers, 4 hair,
 // 5 shoes, in eighths). Each person's own colours are four bytes a point; nothing else about them is their own.
-const REGION = new WeakMap(), PIECE = ['', 'top', 'under', 'legs', 'hair', 'shoes'], PALE = 0.56;
+const REGION = new WeakMap(), PIECE = ['', 'top', 'under', 'legs', 'hair', 'shoes', 'hat', 'bobble', 'skin'], PALE = 0.56;
 export function regions(G) { let R = REGION.get(G); if (R !== undefined) return R; let m = null; G.scene.traverse(o => { if (o.isMesh && !m) m = o; }); const a = m && m.geometry.attributes._headw; R = null;
   if (a && a.itemSize > 3) { R = new Uint8Array(a.count); for (let i = 0; i < a.count; i++) { R[i] = Math.round(a.getW(i) * 8); a.setW(i, 0); } }      // (and wiped, once read: to the ragdoll that number's how bare a leg is)
   REGION.set(G, R); return R; }
-export function colours(R, dye, n) { const c = new Uint8Array(n * 4), k = new THREE.Color(), by = PIECE.map((p, i) => { const h = i && dye[p]; if (!h) return [191, 191, 191, 0]; k.set(h); return [Math.sqrt(k.r) * 255, Math.sqrt(k.g) * 255, Math.sqrt(k.b) * 255, i === 1 && dye.white ? 255 : 0]; });
+export function colours(R, dye, n) { const c = new Uint8Array(n * 4), k = new THREE.Color(), by = PIECE.map((p, i) => { const h = i && dye[p]; if (!h) return [191, 191, 191, 0]; k.set(h); return [Math.sqrt(k.r) * 255, Math.sqrt(k.g) * 255, Math.sqrt(k.b) * 255, (i === 1 || i === 6) && dye.white ? 255 : 0]; });
   for (let i = 0; i < n; i++) c.set(by[R[i]] || by[0], i * 4); return new THREE.BufferAttribute(c, 4, true); }
 const DYE = `{ vec3 dk = vColor.rgb * vColor.rgb * ${(1 / PALE).toFixed(3)}; diffuseColor.rgb = mix( diffuseColor.rgb * dk, diffuseColor.rgb, vColor.a * smoothstep( 0.66, 0.8, diffuseColor.g ) ); }`;      // (vColor.a: a pattern knitted in white stays white)
 export function dyed(m) { const was = m.onBeforeCompile, key = m.customProgramCacheKey.call(m); m.vertexColors = true; m.onBeforeCompile = function (s, r) { was.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', DYE); }; m.customProgramCacheKey = () => key + '|neighbours'; return m; }
@@ -72,7 +73,7 @@ export class Local extends SquadMember {
     for (const q of this.rag.list) q.body.local = true; this.mem = N.memory(P.id); this.tag = tagOf(P.name, P.color); N.g.scene.add(this.tag);
     if (P.prop === 'cue') { this.cue = new THREE.Mesh(cueShape(), cueMat()); this.cue.castShadow = true; N.g.scene.add(this.cue); } else if (P.prop) { this.prop = new Item(P.prop === 'tea' ? 'coffee' : P.prop).obj; this.prop.scale.setScalar(1); N.g.scene.add(this.prop); }
     { const R = this.rag, was = R.animate; R.animate = (...a) => { this.cup(a[0]); return was.apply(R, a); }; }
-    this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this); join(this);
+    this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this); join(this); dip(this);
   }
   // ---- words
   line(bank) { const L = bank === 'up' && this.how === 'car' && (this.P.lines.ran ? Math.random() < 0.6 && this.P.lines.ran : ANYBODY.ran) || this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }
@@ -180,6 +181,7 @@ export class Neighbours {
   memory(id) { let m = this.mem.get(id); if (!m) this.mem.set(id, m = { met: false, sore: 0, soreT: 0, gifts: 0, seen: -999, warned: false }); return m; }
   // where somebody's place is, in the game's metres
   spotOf(P) { const A = P.at; if (A.club !== undefined) { const s = CLUBSPOTS[A.club], [x, z] = clubWorld(s.x, s.z); return { x, z, yaw: s.ry + CLUB.ry, h: s.h || 0, club: true }; }
+    if (A.lido) return lidoSpot(P, this.g.room.park.pool);
     if (A.pool !== undefined) { const [x, z, yaw, x1, z1] = POOLSIDE[A.pool]; return { x, z, yaw, h: 0, way: [[x, z, yaw], [x1, z1, 1.45]] }; }
     if (A.over) { const r = this.g.room.zones.road, n = this.g.room.over || null; const x = n ? n.x : (r.x0 + r.x1) / 2 + 1.5, z = n ? n.z : r.z1 - 0.7; return { x, z, yaw: Math.PI, h: 0, way: [[x, z, Math.PI], [x + 2.2, z, Math.PI], [x - 1.8, z, Math.PI]] }; }
     return { x: A.x, z: A.z, yaw: A.yaw, h: 0, way: P.way && P.way.map((w, i) => [w[0], w[1], i ? undefined : A.yaw]) }; }
@@ -196,7 +198,7 @@ export class Neighbours {
       // (behind you, or well off: worked out every third picture, with the time saved up, as the family are)
       const dx = c.pos.x - h.x, dz = c.pos.z - h.z, d = c.off = Math.hypot(dx, dz), f = X.fwd, seen = d < 3 || !f || (dx * f.x + dz * f.z) / (d * (Math.hypot(f.x, f.z) || 1)) > 0.25; c.late += dt; if (!c.down && c.rag.mode === 'anim' && !c.have && (!seen || d > 22) && ++c.skip % 3 && c.late < 0.15) continue; const k = Math.min(0.12, c.late); c.late = 0; c.skip = 0; c.update(k, X); if (!c.down) this.mind(c, k, h, d);
       const hd = c.headPos(_h), v = c.tag; v.visible = c.faded === 1 && !c.bubble.visible && d < 9 && d > 0.6; if (v.visible) v.position.set(hd.x, hd.y + 0.27, hd.z); }
-    if (this.walkers) this.walkers.update(dt); this.cars(dt);
+    if (this.walkers) this.walkers.update(dt); if (this.lido) this.lido.update(dt, h); this.cars(dt);
     const CL = g.room.park && g.room.park.club; if (CL) this.game.update(dt, CL.near ? CL.pool : null); this.hands(h); this.chats(dt, h);
   }
   // twice a second: who should be here?
@@ -207,7 +209,7 @@ export class Neighbours {
     if (this.kept.length) this.returns(h, inClub);
     if (!B && !this.partyAsked && R.park && R.placeId !== 'tewkes' && Math.hypot(h.x - CLUB.x, h.z - CLUB.z) < 125) { this.partyAsked = true; import('./club_busy.js').then(m => { if (LIVE === this) this.party = new m.BusyClub(this); }).catch(e => console.warn('the clubhouse crowd', e)); }      // (the clubhouse, packed: club_busy.js)
     if (!this.roundAsked && R.park && R.placeId !== 'tewkes' && this.t > 6) { this.roundAsked = true; import('./round/round.js').then(m => { if (LIVE === this) this.round = new m.Round(this); }).catch(e => console.warn('round the park', e)); }      // (whoever's out on the roads: round/round.js)
-    for (const w of this.who) { const s = w.spot, c = w.c; if (c && (c.kept || c.leaving)) continue; if (s.club && B && B.has(w.P.id)) { if (c) c.fadeTo = 0; continue; } w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : 0); if (w.out) { if (w.rest) { if (c && !c.down) c.fadeTo = 0; continue; } if (!inClub) w.d = Math.min(w.d, 14); } if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
+    for (const w of this.who) { const s = w.spot, c = w.c; if (c && (c.kept || c.leaving)) continue; if (s.club && B && B.has(w.P.id)) { if (c) c.fadeTo = 0; continue; } w.d = (c ? Math.hypot(c.pos.x - h.x, c.pos.z - h.z) : Math.hypot(s.x - h.x, s.z - h.z)) - (s.club && inClub ? 100 : s.first || 0); if (w.out) { if (w.rest) { if (c && !c.down) c.fadeTo = 0; continue; } if (!inClub) w.d = Math.min(w.d, 14); } if (!c && (w.roll -= 0.5) < 0) { w.roll = rnd(120, 260); w.about = Math.random() < (w.P.odds ?? 1); } if (w.wait > 0) w.wait -= 0.5;
       if (c) { const d = w.out ? 0 : Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d > OUT || (s.club && !(club && club.near) && !c.down)) { c.fadeTo = 0; continue; } }
       else if (!w.about || w.wait > 0 || w.d > (s.club ? 26 : IN) || (w.out && s.x > 9e5) || (s.club && !(club && club.near && club.inside(s.x, s.z)))) continue; let i = 0; while (_L[i] && _L[i].d - (_L[i].c ? 4 : 0) <= w.d - (c ? 4 : 0)) i++; _L.splice(i, 0, w); }
     _L.forEach((w, i) => { const c = w.c; if (c) { if (i >= most && !c.down && !c.have && (c.off > 5 || inClub)) { c.fadeTo = 0; if (c.faded === 0) this.drop1(c); } else if (i < most && c.fadeTo === 0 && c.faded > 0) c.fadeTo = 1; } });

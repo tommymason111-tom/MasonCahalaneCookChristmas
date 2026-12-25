@@ -1,6 +1,7 @@
 # The light out of doors, cleaned up, weathered and put in small files for the game (js/lightout.js): python outpack.py <folder with what out.py lit made>  [place=sandybay_out]  [sky=how much of the sky's light, one number or red,green,blue]  [sun=red,green,blue]
 #   Tewkes Road: sky=1.03,1,0.985 sun=5.9,4.85,3.6 (plenty of light in the shade, off all that white cloud: a shaded lawn looks two thirds as bright as one with no shade at all)
 #   assets/light/tewkes_out.lo.lit: the air, and the pictures at half size: comes with the house. tewkes_out.hi.lit: the pictures full size, which follow once you're in (not on a phone)
+#   Then, for Tewkes Road: python sheds.py pack <the shed's bulb, from sheds.py bake> (a light on in the shed, and the deepest shade up a little)
 # The weather's in the same pictures, since it costs nothing there: rain down the walls under the sills and splashed up from the ground, green in the damp corners, grit in the gutter, the damp
 # drying off the road in patches. How wet the ground is goes in the pictures' fourth part, and the game shines the sky in it.
 import sys, os, json, glob, io, struct, hashlib, math; import numpy as np; A = sys.argv[1:]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bpy; from out import *; from clean import clean; from PIL import Image, ImageDraw; from scipy import ndimage; from mathutils import Vector
@@ -31,12 +32,12 @@ def ground(G, part, seed):
         dr_ = ndimage.distance_transform_edt(road) * d; along = lambda a: ndimage.gaussian_filter1d(a, 1.4 * m, axis=1); lanes = sum(np.exp(-((Z - z - 0.10 * n3.clip(-2, 2)) / 0.30) ** 2) for z in (9.55, 11.0, 12.9, 14.35)); tint(road, 0.5 + 0.5 * n1, (0.90, 0.90, 0.91)); tint(road, lanes * (0.9 + 0.3 * n1 + 0.15 * n2), (1.62, 1.60, 1.55)); tint(road, np.exp(-((Z - 12.1) / 0.22) ** 2) * (0.7 + 0.3 * n1), (0.74, 0.74, 0.76)); gut = np.exp(-dr_ / 0.22) * road; tint(road, gut * (0.6 + 0.3 * n2), (0.86, 0.84, 0.80)); silt = np.exp(-(dr_ / (0.17 + 0.07 * n1.clip(-1.6, 1.6))) ** 2); tint(road, silt * (0.55 + 0.35 * n2 + 0.2 * n4), (1.75, 1.55, 1.18)); tint(road, np.exp(-(dr_ / 0.040) ** 2), (0.34, 0.30, 0.24))
         damp = step(0.1, 1.5, n1 * 0.75 + n3 * 0.9 + 0.35 * n2 + 1.6 * gut - lanes * 0.8); pud = step(1.55, 1.95, n1 * 0.8 + n3 * 0.7 + 1.1 * np.exp(-dr_ / 0.5) + 0.12 * n4); wet = np.where(road, np.clip(0.10 + 0.52 * damp + 0.5 * pud, 0, 1), wet)
         # paving, the drive and slabs: green and black in the corners, a stain here and there, damp along the joints of it
-        p2 = pave | drive | slab; tint(p2, 0.5 + 0.35 * n1 + 0.25 * n2, (0.86, 0.85, 0.83)); tint(p2, step(0.18, 0.75, corner + 0.10 * n2) * 0.85, (0.60, 0.62, 0.52)); tint(p2, step(1.3, 2.3, n2 * 0.8 + n1 * 0.8), (0.72, 0.70, 0.67)); ed = ndimage.distance_transform_edt(p2) * d; tint(p2, np.exp(-ed / 0.10) * (0.6 + 0.4 * n2), (0.66, 0.68, 0.58))
-        d2 = step(0.5, 1.9, n1 * 0.9 + n3 * 0.7 + 0.3 * n2 + corner * 0.8); wet = np.where(p2, np.clip(0.04 + 0.42 * d2 + 0.35 * step(1.9, 2.3, n1 + n3 * 0.8 + 0.15 * n4), 0, 1), wet)
+        p2 = pave | drive | slab; KW = p2.astype('f4') * (1 if TEW else np.where(slab, 0.16, 0.6)); PW, p2 = p2, KW; tint(p2, 0.5 + 0.35 * n1 + 0.25 * n2, (0.86, 0.85, 0.83)); tint(p2, step(0.18, 0.75, corner + 0.10 * n2) * 0.85, (0.60, 0.62, 0.52)); tint(p2, step(1.3, 2.3, n2 * 0.8 + n1 * 0.8), (0.72, 0.70, 0.67)); ed = ndimage.distance_transform_edt(PW) * d; tint(p2, np.exp(-ed / 0.10) * (0.6 + 0.4 * n2), (0.66, 0.68, 0.58))
+        d2 = step(0.5, 1.9, n1 * 0.9 + n3 * 0.7 + 0.3 * n2 + corner * 0.8); wet = np.where(PW, np.clip(0.04 + 0.42 * d2 + 0.35 * step(1.9, 2.3, n1 + n3 * 0.8 + 0.15 * n4), 0, 1) * KW, wet)
         # (where a car's kept: a drip or two of oil)
         for x, z, r in (((6.7, 3.2, 0.16), (6.9, 3.5, 0.09), (-5.6, 3.4, 0.12), (2.4, 9.9, 0.11)) if TEW else ((-11.9, 2.1, 0.13), (-11.6, 2.45, 0.07))): tint(drive | road, np.exp(-(np.hypot(X - x, Z - z) / r) ** 2) * (0.7 + 0.3 * n4), (0.42, 0.42, 0.45))
         # grass: never one green; thin and brown in patches, worn by the edges
-        tint(grass, 0.5 + 0.4 * n1 + 0.25 * n2, (0.78, 0.80, 0.70)); tint(grass, step(0.6, 2.0, n3 * 0.7 + n2 * 0.7) * 0.8, (1.22, 1.02, 0.80)); tint(grass, step(0.25, 0.8, corner) * 0.7, (0.75, 0.72, 0.62)); chip = ~hard & ~grass; tint(chip, 0.5 + 0.4 * n1, (0.84, 0.83, 0.80))
+        grass = grass.astype('f4') * (1 if TEW else 0.45); tint(grass, 0.5 + 0.4 * n1 + 0.25 * n2, (0.78, 0.80, 0.70)); tint(grass, step(0.6, 2.0, n3 * 0.7 + n2 * 0.7) * 0.8, (1.22, 1.02, 0.80)); tint(grass, step(0.25, 0.8, corner) * 0.7, (0.75, 0.72, 0.62)); chip = ~hard & (grass == 0); tint(chip, 0.5 + 0.4 * n1, (0.84, 0.83, 0.80))
     if part == 'ground' and TEW: q = (X > POND[0]) & (X < POND[2]) & (Z > POND[1]) & (Z < POND[3]) & (X + Z < POND[2] + POND[3] - 0.46); wet[q] = 0.62; T[q] = 1.15      # (the fish pond: sky, but not all of it: there's a fence behind)
     T *= (1 - 0.40 * wet)[..., None]; print('   ', part, 'on open ground', np.percentile(E.reshape(-1, 3), [10, 50, 90], axis=0).round(2).tolist()); return E * T, wet
 near, wn = ground(NEAR, 'ground', 31); far, wf = ground(FAR, 'far', 57)
@@ -52,7 +53,8 @@ for i, k in enumerate(L):
     sk, su, ba = [np.maximum(cl(a), 0) for a in pic]; E = sk * SKYK + (su + ba) * SUNC; k['sun'] = int(np.percentile(su[seen], 97) > 0.03); ax = k['ax']; a, b = [q for q in range(3) if q != ax]
     if WEAR:
         T = np.ones((h, w, 3), 'f4'); d = (k['u1'] - k['u0']) / w; n1, n2 = noise((h + 8, w + 8), 60, 1.5, i)[:h, :w], noise((h + 8, w + 8), 14, 1.2, i + 999)[:h, :w]
-        def tint(q, col): np.multiply(T, 1 + (np.array(col, 'f4') - 1) * np.clip(q, 0, 1)[..., None], out=T)
+        ww = 1 if TEW else 0.5      # (Nan keeps her home at Sandy Bay washed: half as grubby)
+        def tint(q, col): np.multiply(T, 1 + (np.array(col, 'f4') - 1) * np.clip(q, 0, 1)[..., None] * ww, out=T)
         if ax != 1:      # (upright: how high up each dot is, whichever way the picture lies; streaks run down)
             hi = (1, 0) if a == 1 else (0, 1); Y = (k['u0'] + (np.arange(w) + 0.5) / w * (k['u1'] - k['u0']))[None].repeat(h, 0) if a == 1 else (k['v0'] + (np.arange(h) + 0.5) / h * (k['v1'] - k['v0']))[:, None].repeat(w, 1); ya = 1 if a == 1 else 0; na = 1 - ya; st = np.random.default_rng(i + 5).normal(size=(h if na == 0 else w,)); st = ndimage.gaussian_filter1d(st, 1.2) * 1.5 + ndimage.gaussian_filter1d(st, 5) * 2.6; st = (st[:, None] if na == 0 else st[None]) + 0.35 * n2
             tint(0.45 + 0.35 * n1 + 0.15 * n2, (0.91, 0.90, 0.88)); tint(np.exp(-np.maximum(Y, 0) / 0.16) * (0.8 + 0.3 * n2), (0.55, 0.53, 0.45)); tint(step(0.1, 1.6, st) * 0.55, (0.86, 0.86, 0.84))

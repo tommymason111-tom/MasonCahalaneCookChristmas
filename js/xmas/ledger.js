@@ -7,6 +7,8 @@
 // often only the picture on it's remembered (the soft room everything shiny reflects). And where somebody's bones are, which is tiny.
 import * as THREE from 'three';
 
+// (and what's kept whichever house you go to, put in here by whoever's keeping it: the pictures in the phone, extras/phone_roll.js)
+export const stays = new Set();
 const live = new Set(), refs = new WeakMap(), HELD = (o) => o.isBufferGeometry || o.isRenderTarget || (o.isDataTexture && o.image && o.image.width <= 64);
 { const P = THREE.EventDispatcher.prototype, add = P.addEventListener, off = P.removeEventListener;
   P.addEventListener = function (type, fn) { if (type === 'dispose' && !refs.has(this)) { const r = new WeakRef(this); if (HELD(this)) r.held = this; refs.set(this, r); live.add(r); } return add.call(this, type, fn); };
@@ -38,7 +40,7 @@ function keepSample(renderer, m) {
 // clear away everything on the chip that isn't in `keep` (a Set), a slice at a time. Says how much went
 export async function sweep(renderer, keep, pause = async () => {}) {
   keepShaders(renderer); const n = { pictures: 0, shapes: 0, materials: 0, other: 0 };
-  for (const r of [...live]) { const o = r.deref(); if (!o) { live.delete(r); continue; } if (keep.has(o) || (o.isRenderTarget && keep.has(o.texture))) continue;      // (or its picture's one that's kept)
+  for (const r of [...live]) { const o = r.deref(); if (!o) { live.delete(r); continue; } if (keep.has(o) || stays.has(o) || (o.isRenderTarget && keep.has(o.texture))) continue;      // (or its picture's one that's kept)
     if (o.isShaderMaterial && keepSample(renderer, o)) continue;
     live.delete(r); refs.delete(o); try { o.dispose(); } catch (e) { console.warn('sweep', e); }
     n[o.isTexture || o.isRenderTarget ? 'pictures' : o.isBufferGeometry ? 'shapes' : o.isMaterial ? 'materials' : 'other']++; await pause(); }

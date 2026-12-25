@@ -10,13 +10,13 @@ import { lie } from './club_lie.js';
 
 // each kind, by how high its seat is: its box (half its width, back, front, height), and what it's called
 const FLOOR = 0.016, KIND = [[0.43, [0.226, -0.292, 0.194, 0.825], 'chair'], [0.46, [0.212, -0.212, 0.212, 0.468], 'stool'], [0.6, [0.254, -0.327, 0.217, 0.927], 'chair'], [9, [0.239, -0.259, 0.224, 1.087], 'bar stool']];
-const PIECE = (i) => i < 18 ? 'north' : i < 30 ? 'south' : i < 39 ? 'bar' : i < 45 ? 'pool' : 'end', V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), M = () => new THREE.Matrix4(), _a = V(), _b = V(), _q = Q(), _m = M(), _e = new THREE.Euler();
+const PIECE = (i) => i < 18 ? 'north' : i < 30 ? 'south' : i < 39 ? 'bar' : i < 45 ? 'pool' : 'end', V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), M = () => new THREE.Matrix4(), _a = V(), _b = V(), _at = V(), _q = Q(), _m = M(), _e = new THREE.Euler();
 
 export default class {
   constructor(C) { this.C = C; this.L = C.g.loose; this.all = []; this.out = new Set(); this.due = 0; this.geo = new Map(); this.mat = null; }
   load() {
     const C = this.C, L = this.L, club = C.club; if (!L) return; const used = PEOPLE.filter(p => p.does === 'sit' && p.at.club !== undefined).map(p => PLACES[p.at.club]), G = club.group.matrixWorld, mat = this.mat = new THREE.MeshBasicMaterial(), fresh = [];
-    club.seats().forEach((s, i) => { if (s.h === 0.445) return; const [x, , z] = C.local(_a.set(s.x, 0, s.z), _a).toArray(), yaw = s.yaw - CLUB.ry; if (used.some(p => Math.hypot(p.x - x, p.z - z) < 0.45)) return;
+    club.seats().forEach((s, i) => { if (s.h === 0.445 || s.fixed) return; const [x, , z] = C.local(_a.set(s.x, 0, s.z), _a).toArray(), yaw = s.yaw - CLUB.ry; if (used.some(p => Math.hypot(p.x - x, p.z - z) < 0.45)) return;
       const [, B, name] = KIND.find(k => s.h < k[0]), [w, a, b, h] = B; let g = this.geo.get(B); if (!g) { g = new THREE.BoxGeometry(w * 2, h - FLOOR, b - a).translate(0, (h + FLOOR) / 2, (a + b) / 2); this.geo.set(B, g); }
       const mesh = new THREE.Group(), box = new THREE.Mesh(g, mat); box.visible = false; mesh.add(box); mesh.position.copy(C.world(x, 0, z, _a)); mesh.rotation.y = s.yaw; mesh.updateMatrixWorld(true); mesh.name = 'clubhouse: a ' + name;
       const e = { mesh, kind: 'furniture', name, mass: h > 1 ? 5 : 4, i, s, B, yaw, x, z, club: true }; e.pos0 = mesh.position.clone(); e.quat0 = mesh.quaternion.clone(); e.K = mesh.matrixWorld.clone().invert().multiply(G); e.W0 = mesh.matrixWorld.clone().invert(); e.seat0 = { x: s.x, z: s.z, yaw: s.yaw }; e.at0 = [x, z];
@@ -60,11 +60,14 @@ export default class {
   // nobody's got a chair through them: the one you're carrying's kept off them, and one that's thrown comes off them (an "oi", never a neighbour on the floor)
   clear(e, dt) {
     const L = this.L, c = L.centreOf(e, _a), half = (e.B[3] - FLOOR) / 2; if (e.vel && this.C.club.within(c)) { _b.copy(c); if (this.C.club.bounce(c, e.vel, 0.25)) { e.mesh.position.x += c.x - _b.x; e.mesh.position.z += c.z - _b.z; e.mesh.updateMatrixWorld(true); } if (e.lie) { const top = this.C.club.roof(c.x, c.z) - half * 0.8; if (c.y > top) { e.mesh.position.y -= c.y - top; e.mesh.updateMatrixWorld(true); if (e.vel.y > 0) e.vel.y *= -0.35; } } }      // (off the walls and the tables: it's wider than most of what's thrown. And off the ceiling; not if it's up on the roof)
+    _at.copy(c);
     if (e.lie) { const h = this.C.g.player.head, x = c.x - h.x, z = c.z - h.z, l = Math.hypot(x, z), R = 0.62; if (l < R && l > 1e-4 && c.y - half < h.y + 0.1) { const k = R - l; e.mesh.position.x += x / l * k; e.mesh.position.z += z / l * k; e.mesh.updateMatrixWorld(true); c.x += x / l * k; c.z += z / l * k; if (e.vel) { const vn = (e.vel.x * x + e.vel.z * z) / l; if (vn < 0) { e.vel.x -= x / l * vn * 1.3; e.vel.z -= z / l * vn * 1.3; } } } }      // (blown over: never on top of you)
     for (const w of this.C.people()) { if (!w.rag || !w.rag.root || Math.abs(w.pos.x - c.x) > 1.6 || Math.abs(w.pos.z - c.z) > 1.6) continue; let deep = 0, nx = 0, nz = 0, part = null;
       for (const q of w.rag.list) { const b = q.body.position; if (Math.abs(b.y - c.y) > half + 0.05) continue; const dx = c.x - b.x, dz = c.z - b.z, d = Math.hypot(dx, dz), g = (q.radius || 0.1) + 0.22 - d; if (g > deep) { deep = g; const k = d > 0.01 ? 1 / d : 0; nx = k ? dx * k : 1; nz = dz * k; part = q; } }
       if (!part) continue; const local = !this.C.g.cast.includes(w); if (e.vel) { const vn = e.vel.x * nx + e.vel.z * nz; if (local && vn < -1.2 && !(e.hit && e.hit.has(w))) { (e.hit || (e.hit = new Set())).add(w); this.C.g.sfx('thud', c, 0.5); w.hitBy(part, c.clone(), e.vel.clone().multiplyScalar(0.8), false); } if (!local && vn < -1.2) continue; if (vn < 0) { e.vel.x -= nx * vn * 1.25; e.vel.z -= nz * vn * 1.25; } }
-      e.mesh.position.x += nx * deep; e.mesh.position.z += nz * deep; e.mesh.updateMatrixWorld(true); c.x += nx * deep; c.z += nz * deep; } }
+      e.mesh.position.x += nx * deep; e.mesh.position.z += nz * deep; e.mesh.updateMatrixWorld(true); c.x += nx * deep; c.z += nz * deep; }
+    // (and shoved out of somebody's way, it's still on its own side of the wall: the walls were asked about before the shove, not after)
+    if (e.vel && (c.x !== _at.x || c.z !== _at.z)) { _b.copy(c); this.C.club.keep(c, e.vel, 0.15, _at); if (!c.equals(_b)) { e.mesh.position.add(c).sub(_b); e.mesh.updateMatrixWorld(true); } } }
   update(dt) {
     const L = this.L; if (!L) return; let one = false; for (const e of this.out) { if (e.vel || e.heldBy || L.held === e || L.flying.has(e)) { this.clear(e, dt); continue; } if (!one) { one = true; this.settle(e); } }      // (one of them put back into the room a picture: after a bang half a dozen land at once. The rest are drawn where they lie till it's their turn)
     if ((this.due -= dt) > 0) return; this.due = 0.4; const g = this.C.g, me = g.player.head; for (const e of this.all) { if (this.out.has(e)) continue; const near = Math.abs(e.mesh.position.x - me.x) < 9 && Math.abs(e.mesh.position.z - me.z) < 9, on = near && !(g.player.seated && g.player.seat === e.s) && (e.s.gone || !g.seats.taken(e.s, 'me')), i = L.list.indexOf(e); if (on === i >= 0) continue; if (on) L.list.push(e); else L.list.splice(i, 1); } }

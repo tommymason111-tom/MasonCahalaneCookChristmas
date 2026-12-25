@@ -544,6 +544,7 @@ const SOUNDS = {
   pool_plop(d, t) { tone(d, t, 'sine', 210, 640, 0.1, 0.5, 0.006); noise(d, t, 0.1, 'lowpass', 1300, 0.8, 0.4, 0.004); noise(d, t + 0.05, 0.25, 'bandpass', 2600, 0.7, 0.2, 0.02); tone(d, t + 0.14, 'sine', 420, 900, 0.05, 0.16, 0.004); },      // something small into water
   wade(d, t) { noise(d, t, 0.42, 'bandpass', 620, 0.8, 0.5, 0.14); noise(d, t + 0.12, 0.35, 'bandpass', 1900, 0.7, 0.2, 0.1); tone(d, t + 0.2, 'sine', 260 + Math.random() * 120, 520, 0.06, 0.1, 0.01); },      // pushing through it, up to your chest
   drips(d, t) { noise(d, t, 0.35, 'highpass', 2600, 0.6, 0.35, 0.03); for (let i = 0; i < 12; i++) tone(d, t + 0.1 + i * 0.09 + Math.random() * 0.07, 'sine', 700 + Math.random() * 900, 1500 + Math.random() * 700, 0.035, 0.16 * (1 - i / 14), 0.003); },      // out of it, dripping
+  teeth(d, t) { let u = t; for (let i = 0; i < 13; i++) { u += 0.034 + Math.random() * 0.022; const f = 2300 + Math.random() * 900; noise(d, u, 0.012, 'bandpass', f, 5, 0.42, 0.001); tone(d, u, 'triangle', f * 0.62, f * 0.5, 0.012, 0.16, 0.001); } },      // teeth chattering: somebody's been in the pool on Christmas Day
   // ---- behind the clubhouse bar (bar_make.js)
   ice_in(d, t) { for (let i = 0; i < 7; i++) { const u = t + i * 0.05 + Math.random() * 0.03; bell(d, u, 2500 + Math.random() * 1700, 0.12, 0.2); click(d, u, 3600, 0.25); } },      // ice into a glass
   ice_one(d, t) { bell(d, t, 2700 + Math.random() * 1500, 0.1, 0.32); click(d, t, 3400, 0.4); bell(d, t + 0.045, 3300 + Math.random() * 900, 0.06, 0.12); },      // one ice cube, on glass
@@ -1096,6 +1097,8 @@ export function duckVoice(key, secs) { const s = VPLAY.get(key); if (!s || !s._g
 // everything but the voices turned down a bit while somebody's saying something that matters, then back up again (secs: how long. 0: now)
 export function turnDown(secs, k = 0.45) { if (!ctx || hush) return; const t = ctx.currentTime; for (const b of ['fx', 'ambience', 'music']) { if (!BUS[b]) continue; const g = BUS[b].gain; g.cancelScheduledValues(t); if (secs > 0) g.setTargetAtTime(MIX[b] * k, t, 0.06); g.setTargetAtTime(MIX[b], t + Math.max(0, secs), 0.2); } }
 export const voicePlaying = (key) => VPLAY.has(key);
+// (stopped, but not with a click: down to nothing over so many seconds)
+export function fadeVoice(key, secs = 0.06) { const s = VPLAY.get(key); if (!s) return; if (!s._g || !ctx) { stopVoice(key); return; } VPLAY.delete(key); const t = ctx.currentTime, g = s._g.gain; try { g.cancelScheduledValues(t); g.setValueAtTime(s._v, t); g.linearRampToValueAtTime(0, t + secs); s.stop(t + secs + 0.01); } catch (e) {} }
 export function stopVoice(key) { const s = VPLAY.get(key); if (s) { try { s.stop(); } catch (e) {} VPLAY.delete(key); } }
 
 // ---- BOSS FIGHT music (boss.js): an original driving loop (drums, a pulsing bass, a minor-key riff), faster each phase

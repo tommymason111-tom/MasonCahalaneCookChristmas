@@ -16,17 +16,15 @@ QUICK = os.environ.get('QUICK')      # (QUICK=1: only the computers' pictures, i
 
 
 def pack_squares(items):
-    """squares (their sizes powers of two and halves between) into the smallest page they fit (2048 across, or 4096 if there are a lot): biggest first, each on a grid of its own size"""
-    for W, H in [(2048, h) for h in (256, 512, 1024, 1536, 2048, 3072)] + [(4096, h) for h in (2048, 2560, 3072, 3584, 4096, 4608, 5120)]:
-        u = 64; G = np.zeros((H // u, W // u), bool); at = {}
-        for i, s in sorted(items, key=lambda t: (-t[1], t[0])):
-            n = s // u if s % u == 0 else s // u + 1; st = max(1, {6: 2, 3: 1}.get(n, n)); done = False
-            for y in range(0, G.shape[0] - n + 1, st):
-                for x in range(0, G.shape[1] - n + 1, st):
-                    if not G[y:y + n, x:x + n].any(): G[y:y + n, x:x + n] = True; at[i] = (x * u, y * u); done = True; break
-                if done: break
-            if not done: break
-        if len(at) == len(items): return W, H, at
+    """squares into the smallest page they fit (2048 across, or 4096 if there are a lot): biggest first, each on a grid of its own size; or, if they don't fit that way, wherever there's room"""
+    for W, H in [(2048, h) for h in (256, 512, 1024, 1536, 2048, 2304, 2560, 3072)] + [(4096, h) for h in (2048, 2560, 3072, 3584, 4096, 4608, 5120)]:
+        for u in (64, 32):
+            G = np.zeros((H // u, W // u), bool); at = {}
+            for i, s in sorted(items, key=lambda t: (-t[1], t[0])):
+                n = -(-s // u); st = max(1, {6: 2, 3: 1}.get(n, n)) if u == 64 else 2 if s % 64 == 0 else 1; I = np.pad(G.astype('i4').cumsum(0).cumsum(1), ((1, 0), (1, 0))); free = np.argwhere((I[n:, n:] - I[:-n, n:] - I[n:, :-n] + I[:-n, :-n])[::st, ::st] == 0)
+                if not len(free): break
+                y, x = free[0] * st; G[y:y + n, x:x + n] = True; at[i] = (int(x) * u, int(y) * u)
+            if len(at) == len(items): return W, H, at
     raise SystemExit('too many pictures for one page')
 
 
@@ -64,6 +62,7 @@ def main():
             v, ii = D[i]['v'], D[i]['i']; uv = on(v, own(i))
             if P2(i): ii = np.concatenate([ii.astype('u4'), D[i]['i2'].astype('u4') + len(v)]); uv = np.concatenate([uv, on(D[i]['v2'], P2(i))]); v = np.concatenate([v[:, :8], D[i]['v2']])
             things[i] = dict(size=M[i]['size'], s=shape(v, ii, uv, a=D[i]['a'] if 'a' in D[i] else None)); 
+            if 'l' in D[i]: things[i]['s']['l'] = put(D[i]['l'].astype('u1')); things[i]['s']['o'] = 153      # (the inside of a car: how much daylight gets to each corner (cabin.py), and how much of the sun does, through the glass)
             if 'gv' in D[i]: things[i]['g'] = shape(D[i]['gv'], D[i]['gi'], col=True)
         new = os.path.join(WORK, 'new-' + S + ('-%d' % os.getpid() if QUICK else '')); os.makedirs(new, exist_ok=True)      # (made to one side, and all swapped in together: the shapes never go with another pack's pictures)
         n1 = write(os.path.join(new, S + '.geo.tex'), dict(w=W, h=H, **({'dyed': 1} if any('a' in t['s'] for t in things.values()) else {}), things=things), blobs); C.save(os.path.join(new, S + '_c.webp'), quality=94, method=0 if QUICK else 6); N.save(os.path.join(new, S + '_n.webp'), quality=95, method=0 if QUICK else 6)
@@ -71,7 +70,7 @@ def main():
             for f in ('.geo.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
             print(S, len(L), 'things', f'{W}x{H}', 'QUICK: computers only', flush=True); continue
         C.save(os.path.join(WORK, S + '_c.png')); N.save(os.path.join(WORK, S + '_n.png'))
-        r = subprocess.run([os.environ.get('ASTC', sys.executable), os.path.join(HERE, 'astc.py'), os.path.join(WORK, S), os.path.join(new, S), str(1024 * int(os.environ.get('LO', 640 if S == 'cars' else 1300)))], capture_output=True, text=True)
+        r = subprocess.run([os.environ.get('ASTC', sys.executable), os.path.join(HERE, 'astc.py'), os.path.join(WORK, S), os.path.join(new, S), str(1024 * int(os.environ.get('LO', {'cars': 640, 'fitsb': 600}.get(S, 1300))))], capture_output=True, text=True)
         if r.returncode: print(S, 'FAILED, left as it was: no phone pictures:', r.stderr[-300:], flush=True); continue
         for f in ('.geo.tex', '.lo.tex', '.hi.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
         sz = {f: round(os.path.getsize(os.path.join(OUT, f)) / 1e6, 2) for f in sorted(os.listdir(OUT)) if f.startswith(S)}; print(S, len(L), 'things', f'{W}x{H}', sum(t['s']['t'] + t.get('g', {}).get('t', 0) for t in things.values()), 'triangles', sz, flush=True)
