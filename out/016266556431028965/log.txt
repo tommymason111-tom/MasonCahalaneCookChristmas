@@ -1,3 +1,0 @@
-dtq 62s drove 1170 m at 13: people in front 1.2 on average, nobody in front 21% of the time (longest 3.5 s), most at once 3; put down again 45, of those close by 0; hit without trying 2
-dtq 62s step 3.4 ms in the middle, 99 in 100 under 15.8, worst 42.7; geometries/textures 410/326 508/348 506/359 506/363 506/363 506/369
-dtq 62s no errors
