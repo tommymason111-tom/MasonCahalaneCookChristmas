@@ -1,0 +1,16 @@
+ny_cl 5s 
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /tmp/nyv/bin/python3 -m pip install --upgrade pip
+
+ny_cl 20s 120 clouds
+sun [ 0.          0.64458006  1.53893434 17.48970413] sky [0.         0.61064432 0.992775   1.23974812] cover 0.18671663 streak [0.07422791 0.23181502 0.50201253 0.90608675]
+
+ny_cl 20s total 744
+drwxr-xr-x 2 root root   4096 Dec 25 12:33 .
+drwxr-xr-x 3 root root   4096 Dec 25 12:33 ..
+-rw-r--r-- 1 root root 544246 Dec 25 12:33 tw_clouds.png
+-rw-r--r-- 1 root root  46464 Dec 25 12:33 tw_clouds70.webp
+-rw-r--r-- 1 root root  60388 Dec 25 12:33 tw_clouds80.webp
+-rw-r--r-- 1 root root  95878 Dec 25 12:33 tw_clouds90.webp
+
+ny_cl 20s no errors
