@@ -32,3 +32,6 @@ scooter knocked 2.9 rideWob | knocked 0.0 rideWob | go 0.2 rideChat | go 0.0 rid
 kngo5 178s ready to time {"porches":"coming","busy":true,"people":14,"seen":5,"pictures":456,"shapes":646,"heap":576}
 kngo5 253s by the clubhouse OUT  the game 2.80 ms (worst twentieth 4.70), handing over 6.68 ms, chip 326 ms, draws 158, triangles 535438; scooters near 1 1 1 1, on foot 5 5 5 5
 kngo5 253s by the clubhouse AWAY the game 2.80 ms (worst twentieth 4.90), handing over 6.67 ms, chip 318 ms, draws 153, triangles 518540; scooters near 1 1 1 1, on foot 5 5 5 5
+kngo5 347s middle of Wave Road OUT  the game 2.80 ms (worst twentieth 3.90), handing over 7.73 ms, chip 434 ms, draws 213, triangles 821318; scooters near 3 3 2 3, on foot 5 5 5 5
+kngo5 347s middle of Wave Road AWAY the game 2.70 ms (worst twentieth 3.50), handing over 7.20 ms, chip 426 ms, draws 208, triangles 796035; scooters near 3 3 2 2, on foot 5 5 5 5
+kngo5 347s no errors
