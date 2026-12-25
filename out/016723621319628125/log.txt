@@ -1,3 +1,0 @@
-nb_fz_tg 14s console sharper: strips could not be checked
-nb_fz_tg 40s {"frames":3000,"slides":[],"jumps":[],"inside":[],"dark":49,"through":51,"homes":84,"maxoff":0.5,"far":0,"stuck":[],"darkAt":[[6.6,-14.9,6.78,-14.89],[4.29,-11.43,4.29,-11.07]],"floor":[],"spots":5,"caught":1,"n_slides":0,"n_jumps":0,"n_inside":0,"n_floor":0,"n_darkAt":2}
-nb_fz_tg 40s PROBLEMS 1 warning sharper: strips could not be checked
