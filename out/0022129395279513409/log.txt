@@ -3,3 +3,9 @@ flu_ph 24s MOVE walking: biggest change in a picture 1.2 m/s = 1% of flat out, a
 flu_ph 24s MOVE jump, walking: biggest change in a picture 1.8 m/s = 2% of flat out, at 0.1 s; speed coming in 5.8 least 6.3 most 10.3 going out 9.5 
 flu_ph 25s MOVE skip: biggest change in a picture 0.1 m/s = 0% of flat out, at 0 s; speed coming in 9.5 least 9.4 most 10 going out 10 
 flu_ph 26s MOVE skip: biggest change in a picture 2.7 m/s = 3% of flat out, at 0 s; speed coming in 10 least 10.6 most 11.6 going out 11.7 
+flu_ph 30s MOVE and down: biggest change in a picture 7 m/s = 7% of flat out, at 0.9 s; speed coming in 11.7 least 0 most 13.1 going out 0 ["touched down at",9,"along the ground, ran on",9.1,"m"]
+flu_ph 30s MOVE jump: biggest change in a picture 2.4 m/s = 2% of flat out, at 0.1 s; speed coming in 0 least 2.3 most 10.3 going out 9.6 
+flu_ph 30s MOVE vanish, in the air: biggest change in a picture 5.3 m/s = 5% of flat out, at 0 s; speed coming in 9.6 least 3.1 most 4.2 going out 3.1 
+flu_ph 32s MOVE and down: biggest change in a picture 0.5 m/s = 1% of flat out, at 0.1 s; speed coming in 3.1 least 0 most 3.2 going out 0 ["touched down at",3.1,"along the ground, ran on",0.3,"m"]
+flu_ph 32s flow costs 0.0263 ms a picture
+flu_ph 32s PROBLEMS 1 warning sharper: strips could not be checked
