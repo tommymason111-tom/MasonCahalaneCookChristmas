@@ -1,0 +1,3 @@
+#!/bin/bash
+# news.sh SECS files.. : waits, then what's come in: those files, and anything of mine sent before the restart
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; bash $S/moves/seen.sh "$@" | tr '\n' ' '; echo; cd $S/far/res; touch $S/moves/.newsfiles; find . -name log.txt -mmin -40 | xargs grep -l "^\(y_[a-z]* \|hq \|hc \|hp \|tq \|m1 \|s1 \|r[qp] \|h[1-4] \)" 2>/dev/null | while read f; do grep -q "$f" $S/moves/.newsfiles || { echo "$f" >> $S/moves/.newsfiles; echo "== $f $(stat -c %y $f | cut -c12-19)"; cut -c1-420 $f | head -30; }; done; head -1 $S/far/status.txt; wc -l < $S/far/status.txt
