@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # THE BAD GUYS' PICTURES, PACKED FOR A HEADSET'S OR A PHONE'S CHIP (ASTC), every level of them, the same size as they are: assets/hero/<set>.pics.tex, read by js/xmas/hero/foe_shape.js.
-#   python tools/foe/pics.py [foe army_foot army]      then: node tools/readycheck.mjs made foe      (needs numpy, pillow, astc-encoder-py, texture2ddecoder)
+#   python tools/foe/pics.py [foe army_foot army]      then: node tools/readycheck.mjs made foe_pics      (needs numpy, pillow, astc-encoder-py, texture2ddecoder)
 # Run it after any of their pictures is painted again (tools/foe/paint.py, tools/army/paint.py, tools/army/air/paint.py). If you don't, the game sees they're not the same and unpacks the plain ones, as it used to.
 # One file for the three of a set: gzip of [how long the list is][the list, JSON][every level, one after another]. The list says what it was made from (the first ten of each picture's sha1).
 import gzip, hashlib, io, json, os, re, struct, sys
