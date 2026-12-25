@@ -1,0 +1,8 @@
+fr 69s in it: tinsel calm false
+fr 69s stood at 14.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
+fr 69s home 24.9 -1.1 walls off: 0.42 eaves 0.0
+fr 77s at the wall 24.9 5.3 n 0.0 1.0 facing 0.0 -1.0 own false
+fr 77s hand 0.4 off my eye; wall that way 2.18 home 1.8 out of doors true q 24.95 4.84 me 24.95 5.25
+fr 84s climbed: no grip 3.6 swing, no grip 5.6 swing, no grip 7.1 swing, no grip 6.9 swing, no grip 6.4 swing, 6.8 swing, 7.4 swing, no grip 6.4 swing, 6.0 swing, 6.6 swing, 7.2 swing, no grip 6.2 swing | now 0.0 top 0.0 grounded true furthest in one picture 0.36
+fr 86s off: rope  own false left in the scene 0
+fr 86s no errors
