@@ -1,0 +1,5 @@
+j_homeq 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+j_homeq 3s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+j_homeq 16s in {"at":[0.1,2.25,3.65],"cast":8}
+j_homeq 16s SAYS sharper: strips could not be checked
+j_homeq 40s SAYS sharper: strips could not be checked
