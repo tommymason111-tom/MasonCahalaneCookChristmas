@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { vcLambert } from '../geo.js';
+import { full } from './moving_cut.js';
 const _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _1 = new THREE.Vector3(1, 1, 1), no = () => {};
 const alike = (a, b) => { const A = a.attributes, B = b.attributes, k = Object.keys(A); return !a.index && !b.index && k.length === Object.keys(B).length && k.every(n => B[n] && !A[n].isInterleavedBufferAttribute && !B[n].isInterleavedBufferAttribute && A[n].itemSize === B[n].itemSize && !!A[n].normalized === !!B[n].normalized && A[n].array.constructor === B[n].array.constructor); };
 export class Lot {
@@ -42,8 +43,6 @@ export class Lot {
 }
 
 const sent = (A, p) => { A.addUpdateRange(p.from * 3, p.n * 3); A.needsUpdate = true; };
-// (its full shape: from right across the park a headset has a lighter copy of it up, with the same corners and a list of its own. farcopy.js)
-const full = (m) => { const F = globalThis.XM && globalThis.XM.far, r = F && F.list && F.list.find(q => q.o === m); return r ? r.near : m.geometry; };
 export class Still {
   constructor(D) { this.D = D; this.list = []; this.all = []; this.n = 0; this.mesh = null; }
   add(parts, x, y, z, ry = 0) { const g = parts.length > 1 ? mergeGeometries(parts, false) : parts[0].clone(); g.rotateY(ry); g.translate(x, y, z); const p = { from: this.n, n: g.attributes.position.count, at: new THREE.Vector3(x, y, z), ry }; this.n += p.n; this.list.push(g); this.all.push(p); return p; }
