@@ -1,0 +1,4 @@
+tg1 10s selectbox ["[OPEN] selectbox -> selectbox (74 left)","[TAKE ONE] selectbox -> minihero (73 left)","[EAT] minihero EATEN in 4 -> nothing (73 left)","[EAT] nothing -> selectbox (73 left)","[TAKE ONE] selectbox -> minihero (72 left)","[EAT] minihero EATEN in 4 -> nothing (72 left)"]
+tg1 11s nantub ["[OPEN] nantub -> nantub (89 left)","[TAKE ONE] nantub -> qstreet (88 left)","[EAT] qstreet EATEN in 4 -> nothing (88 left)","[EAT] nothing -> nantub (88 left)","[TAKE ONE] nantub -> qstreet (87 left)","[EAT] qstreet EATEN in 4 -> nothing (87 left)"]
+tg1 11s celebtub ["[OPEN] celebtub -> celebtub (42 left)","[TAKE ONE] celebtub -> celebration (41 left)","[EAT] celebration EATEN in 4 -> nothing (41 left)","[EAT] nothing -> celebtub (41 left)","[TAKE ONE] celebtub -> celebration (40 left)","[EAT] celebration EATEN in 4 -> nothing (40 left)"]
+tg1 11s no errors
