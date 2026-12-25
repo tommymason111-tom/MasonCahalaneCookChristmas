@@ -9,3 +9,5 @@ phNb 103s {"n":1,"k":1,"hint":"cam|Tap the little picture to see it|0|1","book":
 phNb 135s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
 phNb 138s {"r":[1,0],"slide":0.5833333333333335}
 phNb 165s {"m0":"cam","front":true,"live":0.5933333333333333}
+phNb 174s {"a":{"held":false,"shown":"lock||0|0","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","n":3,"film":false,"big":false},"b":{"n":24,"tex":336},"inv":163}
+phNb 174s PROBLEMS 3 warning sharper: strips could not be checked
