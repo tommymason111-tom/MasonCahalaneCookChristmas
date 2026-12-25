@@ -1,0 +1,2 @@
+n1g 26s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":161}
+n1g 26s time ["night",0.55,1,1]
