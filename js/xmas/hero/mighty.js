@@ -16,7 +16,8 @@ export default class Flyer {
     { id: 'leap', name: 'GREAT JUMP', press: false, how: { vr: 'Outdoors, press A. Again in the air goes higher. Flying, it\'s a burst of speed', phone: 'Outdoors, tap JUMP. Again in the air goes higher. Flying, it\'s a burst of speed', pc: 'Outdoors, press Space. Again in the air goes higher. Flying, it\'s a burst of speed' } },
   ] };
   constructor(H) { this.H = H; this.S = null; this.F = null; this.btn = false; this.k = 0; this.heat = 0; this.at = V(); this.told = 0; }
-  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 0.95 }); this.X = new Strong(this.H, this.S); this.K = new Tricks(this.H, this.S); this.L = new Bender(this.H, this.S); this.rest = this.S.rest.then(() => (this.L ? this.L.load() : null)).then(() => { if (this.L && this.H.who === this) this.L.on(); }); }
+  async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 0.95 }); this.X = new Strong(this.H, this.S); this.K = new Tricks(this.H, this.S); this.L = new Bender(this.H, this.S); }
+  async rest() { await this.S.rest(); if (this.L) await this.L.load(); if (this.L && this.H.who === this) this.L.on(); }
   on() { this.S.start(); this.L.on(); }
   off() { this.btn = false; this.k = 0; if (this.K) this.K.off(); if (this.L) this.L.off(); if (this.X) this.X.off(); if (this.F) this.F.off(); if (this.S) this.S.stop(); }
   dispose() { if (this.L) this.L.dispose(); this.L = null; }      // (the house is shut: hero.js. He's only made once)
