@@ -1,0 +1,11 @@
+j_vocop 23s sound: running
+j_vocop 23s 8 of them ready, voices fetched for them before they're called for: 1
+j_vocop 23s ok  here: potts mensah rao small tan
+j_vocop 23s ok  30 said out loud 
+j_vocop 23s ok  shot in the middle of it: talking true, after false
+j_vocop 23s ok  a groan on the floor doesn't cut their last word off: true true; once they've finished: ouch_groan
+j_vocop 23s ok  only one of them at a time: a second line straight after is held back
+j_vocop 23s ok  the family still babble
+j_vocop 23s ok  all gone: hettie kept
+j_vocop 23s packs fetched: 6
+j_vocop 23s PROBLEMS 1 warning sharper: strips could not be checked
