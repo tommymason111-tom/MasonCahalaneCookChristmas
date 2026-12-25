@@ -3,3 +3,7 @@ LP4 90s h pt_out draws 530 triangles 2033478 mid 629,2418268 {"walls":627,"near"
 LP4 90s v pt_out draws 348 triangles 956796 
 LP4 113s h pt_in draws 370 triangles 1301301 mid 366,1304070 {"walls":627,"near":48,"from":35,"asked":196,"hid":15,"ready":true}
 LP4 113s v pt_in draws 122 triangles 385753 
+LP4 135s h pt_top draws 548 triangles 1873541 mid 546,1891018 {"walls":627,"near":48,"from":35,"asked":388,"hid":117,"ready":true}
+LP4 135s v pt_top draws 109 triangles 433402 
+LP4 135s memory {"geometries":661,"textures":406}
+LP4 135s PROBLEMS 1 warning sharper: strips could not be checked
