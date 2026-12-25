@@ -1,0 +1,3 @@
+fin_qm 16s SAYS sharper: strips could not be checked
+fin_qm 17s SAYS sharper: strips could not be checked
+fin_qm 19s SAYS sharper: strips could not be checked
