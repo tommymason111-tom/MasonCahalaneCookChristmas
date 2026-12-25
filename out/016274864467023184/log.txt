@@ -1,0 +1,5 @@
+v_beachvr2 19s {"phase":"on","in":true}
+v_beachvr2 21s {"stage":"run","risen":true}
+v_beachvr2 26s {"stage":"done","phase":"over","sandy":8}
+v_beachvr2 26s {"phase":"free","paused":false,"out":true,"eye":1.6}
+v_beachvr2 32s [["joan","2 m/s","felt it","stayed up","hits 0>0",{"up":0,"low":9,"high":0}],["tommy","5.5 m/s","felt it","ko at 0.00","hits 1>1",{"up":3.9,"low":0.05,"high":0.66}],["paul","5.5 m/s","felt it","ko at 0.23","hits 0>1",{"up":4.2,"low":0.05,"high":1.39}],["sophie","5.5 m/s","felt it","ko at 0.31","hits 0>1",{"up":4.2,"low":0.05,"high":1.33}],["michael","5.5 m/s","felt it","ko at 0.00","hits 0>1",{"up":4.1,"low":0.06,"high":1.2}]]

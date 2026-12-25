@@ -1,0 +1,7 @@
+H_tw 10s console sharper: strips could not be checked
+H_tw 15s ["the spare room door","middle",1.05,"hand off it",0,"lit","door","opened"]
+H_tw 15s ["a drawer","middle",0.75,"hand off it",0,"lit","door","opened"]
+H_tw 15s ["a drawer","low",0.48,"hand off it",0,"lit","door","opened"]
+H_tw 15s ["a drawer","low",0.21,"hand off it",0,"lit","door","opened"]
+H_tw 15s NOT ["the tree's switch","NOT anywhere to stand"]
+H_tw 15s PROBLEMS 1 warning sharper: strips could not be checked
