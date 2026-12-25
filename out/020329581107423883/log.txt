@@ -6,3 +6,16 @@ Yp5 9s 4 s on: {"asked":120,"there":111,"made":244,"early":244,"left":30,"spare"
 Yp5 12s last card: {"asked":135,"there":126,"made":244,"early":244,"left":30,"spare":121}
 Yp5 14s IN after 2.4 s
 Yp5 14s in: {"asked":153,"there":144,"made":244,"early":244,"left":30,"spare":115}
+Yp5 44s 30 s in: {"asked":202,"there":193,"made":244,"early":244,"left":30,"spare":66}
+Yp5 44s steps menu-done -7.8, models-in -7.8, hall -7.7, hall-made -7.4, begun -6.1, files -6.1, level -6.1, hall-hands -5.0, hall-up -4.2, atlas -2.5, spawns -2.4, photos -2.2, light -0.7, warmup -0.7, family-ahead -0.7, details -0.7, compiled -0.5, linked -0.5, warm-tex -0.5, vr-click 0.0, vr-session 0.0, hall-all 0.0, go 3.3, warm-refl 3.8, warm-geo 4.1, warm-frame 4.6, made 4.6, waiting 4.6, chosen 4.6, family 4.6, in-joan 4.6, in-lisa 4.6, in-charli 4.6, in-karen 4.6, in-paul 4.6, in-michael 4.6, in-sophie 4.6, in-jimmy 4.6, photos-late 4.6, all-in 4.6, ready 4.6, ready 4.7, left-done 4.7, walls 4.8, sent 4.9, nearly 5.8, rehearsed 5.8, vr-frame 5.8
+Yp5 45s 7 not there:
+Yp5 45s    MeshLambertMaterial  20088 51114 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;textur
+Yp5 45s    MeshBasicMaterial  17950 14178 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Yp5 45s    MeshBasicMaterial  17931 14159 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Yp5 45s    MeshBasicMaterial  17823 13646 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Yp5 45s    MeshPhongMaterial  20084 51572 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Yp5 45s    MeshBasicMaterial  17823 17216 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Yp5 45s    MeshBasicMaterial  17804 17197 varying in;gl_FragColor pc_fragColor;gl_FragDepthEXT gl_FragDepth;texture2D texture;textureCube texture;texture2DProj textureProj;texture2DLodEXT textureLod;texture2DProjLodEXT textureProjLod;textureCubeLodEXT textureLod;texture2
+Yp5 45s gl error 0
+Yp5 45s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
