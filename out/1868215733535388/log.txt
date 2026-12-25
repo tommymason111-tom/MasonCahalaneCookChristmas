@@ -1,0 +1,190 @@
+cNEW 55s visit 1: picked to in 36.3 s
+cNEW 58s visit 1: click to first picture 47 ms
+cNEW 58s v1 0 first 3s: 56 pictures, gap middle 46.0 1in20 143 worst 428; own middle 10.1 1in20 40.0 worst 57; between middle 34.5 1in20 134
+cNEW 58s v1 1 start: 84 pictures, gap middle 31.6 1in20 115 worst 166; own middle 6.0 1in20 31.4 worst 68; between middle 23.9 1in20 102
+cNEW 58s v1 2 who: 101 pictures, gap middle 30.4 1in20 60 worst 171; own middle 6.0 1in20 9.5 worst 14; between middle 23.4 1in20 54
+cNEW 58s v1 3 house: 123 pictures, gap middle 26.6 1in20 50 worst 103; own middle 4.9 1in20 8.6 worst 12; between middle 21.1 1in20 45
+cNEW 58s v1 4 what: 100 pictures, gap middle 28.8 1in20 72 worst 220; own middle 4.9 1in20 9.9 worst 129; between middle 23.0 1in20 63
+cNEW 58s v1 5 lights: 697 pictures, gap middle 37.6 1in20 135 worst 502; own middle 5.2 1in20 10.0 worst 136; between middle 31.8 1in20 124
+cNEW 58s v1 6 in: 26 pictures, gap middle 96.7 1in20 150 worst 559; own middle 71.2 1in20 97.6 worst 102; between middle 25.2 1in20 73
+cNEW 58s longest: 502(10) sent>sent +48.2, 428(57) vr-session>level +0.0, 378(5) photos>photos +25.3, 283(8) photos>photos +23.3, 273(9) ready>ready +43.2, 269(5) sent>sent +50.8, 246(6) photos>photos +23.8, 245(3) warm-tex>warm-geo +32.4, 220(7) level>level +14.6, 213(5) photos>photos +23.1, 210(5) sent>sent +51.2, 210(29) sent>sent +48.8, 208(6) photos>photos +22.7, 201(7) sent>sent +51.0, 199(6) in-lisa>in-lisa +35.4, 196(5) sent>sent +52.3, 196(11) sent>sent +50.0, 192(6) ready>ready +42.0, 190(4) walls>sent +48.0, 175(5) in-joan>in-joan +34.5, 174(27) level>level +3.5, 173(11) photos>photos +26.3
+cNEW 58s in 1188 pictures, own work by self time:
+    455 texSubImage2D :0
+    366 updateMatrixWorld three.module.js:7811
+    313 setProgram three.module.js:30647
+    223 uniformMatrix4fv :0
+    183 projectObject three.module.js:30184
+    159 bindVertexArray :0
+    157 multiplyMatrices three.module.js:6301
+    156 compose three.module.js:6648
+    113 update three.module.js:13833
+    106 copyArray three.module.js:18358
+    104 refreshUniformsCommon three.module.js:28060
+    102 updateMatrix three.module.js:7803
+    101 WebGLRenderer.renderBufferDirect three.module.js:29609
+    98 getParameter :0
+    90 arraysEqual three.module.js:18344
+    86 setValue three.module.js:19350
+    85 setMaterial three.module.js:23490
+    82 look stereo.js:30
+    80 refreshMaterialUniforms three.module.js:27980
+    77 bindTexture :0
+    76 setValueM4 three.module.js:18564
+    73 setFromRotationMatrix three.module.js:6967
+    72 (garbage collector) :0
+    71 uniform3f :0
+    70 needsUpdate three.module.js:15387
+    69 setTexture2D three.module.js:24770
+    66 setValueV3f three.module.js:18439
+    65 upload three.module.js:19366
+cNEW 58s between pictures:
+    17945 (program) :0
+    4202 getParameter :0
+    2929 (idle) :0
+    1046 texSubImage2D :0
+    486 (garbage collector) :0
+    306 measureText :0
+    300 getProgramParameter :0
+    279 (anon) :0
+    249 getX three.module.js:10190
+    219 compressedTexSubImage2D :0
+    166 fillRect :0
+    166 Float32BufferAttribute three.module.js:10589
+    165 angleTo three.module.js:4493
+    164 getBufferSubData :0
+    154 shaderSource :0
+    153 put :0
+    152 (anon) piccache.js:109
+    152 convertBufferAttribute three.module.js:11363
+    148 P favprops.js:67
+    138 shape things.js:89
+    134 traverse three.module.js:7759
+    132 Uint16BufferAttribute three.module.js:10406
+    126 getY three.module.js:10210
+    121 whole piccache.js:38
+    119 shapeFp quality.js:221
+    117 fastPart geo.js:32
+    117 requestAnimationFrame :0
+    117 place details_core.js:154
+    116 drawImage :0
+    114 (anon) sandybay.js:668
+    113 RoundedBoxGeometry RoundedBoxGeometry.js:43
+    111 getUv RoundedBoxGeometry.js:8
+    108 fits details_core.js:138
+    105 buildSandyBay sandybay.js:128
+    105 copy three.module.js:10045
+    105 min three.module.js:4287
+    104 list park_builds.js:55
+    103 buildPlane three.module.js:12148
+    101 mergeAttributes BufferGeometryUtils.js:302
+    99 setTimeout :0
+cNEW 58s gap 559 (own 80) +55.6: 79 onAnimationFrame three.module.js:27797 | 79 onAnimationFrame three.module.js:13612 | 79 onDeviceFrame __iwer.js:6134 | 78 frame main.js:924 | 78 tick main.js:196 | 52 WebGLRenderer.render three.module.js:29998 | 52 renderer.render stereo.js:87 | 52 R.render early.js:15 | 52 render look.js:136
+cNEW 58s gap 502 (own 10) +48.2: 412 ready main.js:835 | 407 rehearse main.js:812 | 377 frame main.js:924 | 71 updateCast main.js:901 | 66 update character.js:480 | 38 traverse three.module.js:7759 | 35 update feednan.js:963 | 35 update details.js:149 | 33 room.update sandybay_garden.js:121
+cNEW 59s gap 428 (own 57) +0.0: 126 makeWorld main.js:211 | 125 (program) :0 | 105 (idle) :0 | 92 dressFood remade.js:31 | 84 tubMesh herotub.js:117 | 60 tubLabel herotub.js:76 | 57 onDeviceFrame __iwer.js:6134 | 53 onAnimationFrame three.module.js:13612 | 52 onAnimationFrame three.module.js:27797
+cNEW 59s gap 378 (own 5) +25.3: 171 makeWorld main.js:211 | 151 Driving drive.js:94 | 126 (idle) :0 | 80 Car drive.js:42 | 63 SatNav satnav.js:70 | 55 fit satnav.js:76 | 53 portable satnav.js:239 | 48 make vrhouse.js:89 | 45 paused vrhouse.js:81
+cNEW 59s gap 283 (own 8) +23.3: 241 shapesAhead favprops.js:168 | 239 shape favprops.js:165 | 227 tree favprops.js:141 | 192 P favprops.js:67 | 144 clone three.module.js:11576 | 100 CylinderGeometry three.module.js:37973 | 97 ConeGeometry three.module.js:38259 | 34 Float32BufferAttribute three.module.js:10589 | 29 copy three.module.js:38239
+cNEW 59s gap 273 (own 9) +43.2: 230 getOn main.js:1033 | 221 J details.js:119 | 221 work2 details.js:134 | 221 work details.js:133 | 221 build details.js:148 | 219 cardStrings details_25b.js:66 | 135 wallRay details_core.js:167 | 131 wallClear details_core.js:181 | 44 intersectTriangle three.module.js:5858
+cNEW 59s gap 269 (own 5) +50.8: 212 rehearse main.js:812 | 142 frame main.js:924 | 76 internalStep cannon-es.js:12553 | 76 step cannon-es.js:12508 | 76 step physics.js:115 | 65 WebGLRenderer.render three.module.js:29998 | 65 renderer.render stereo.js:87 | 65 R.render early.js:15 | 60 S.through stereo.js:99
+cNEW 59s gap 246 (own 6) +23.8: 181 makeWorld main.js:211 | 76 Life life.js:32 | 64 Bag gestures.js:248 | 64 bag gestures.js:251 | 64 Chatting chatting.js:34 | 60 make gestures.js:242 | 53 snapMat gestures.js:207 | 52 atlas gestures.js:208 | 47 Loose loose.js:19
+cNEW 59s gap 245 (own 3) +32.4: 213 warmUp main.js:850 | 209 drawAside main.js:785 | 203 renderer.render stereo.js:87 | 203 R.render early.js:15 | 203 WebGLRenderer.render three.module.js:29998 | 200 into main.js:151 | 200 warmDraw main.js:852 | 164 renderer.renderBufferDirect stereo.js:69 | 164 WebGLRenderer.renderBufferDirect three.module.js:29609
+cNEW 59s gap 220 (own 7) +14.6: 95 (idle) :0 | 87 bath sandybay_rooms.js:336 | 78 instead stand.js:41 | 54 fluffyMat sandybay_tex.js:599 | 49 canvasTex textures.js:9 | 24 (program) :0 | 18 stroke :0 | 11 sh sandybay_tex.js:600 | 10 onDeviceFrame __iwer.js:6134
+cNEW 59s gap 213 (own 5) +23.1: 184 shape favprops.js:165 | 184 shapesAhead favprops.js:168 | 183 jingle favprops.js:129 | 106 P favprops.js:67 | 63 clone three.module.js:11576 | 40 RoundedBoxGeometry RoundedBoxGeometry.js:43 | 29 slab favprops.js:81 | 21 getUv RoundedBoxGeometry.js:8 | 20 join favprops.js:72
+cNEW 59s gap 210 (own 5) +51.2: 164 rehearse main.js:812 | 100 frame main.js:924 | 66 WebGLRenderer.render three.module.js:29998 | 66 renderer.render stereo.js:87 | 66 R.render early.js:15 | 61 S.through stereo.js:99 | 61 into main.js:151 | 40 step cannon-es.js:12508 | 40 step physics.js:115
+cNEW 59s gap 210 (own 29) +48.8: 86 rehearse main.js:812 | 84 frame main.js:924 | 44 gun scanner_shapes.js:26 | 44 load scanner.js:24 | 42 slab scanner_shapes.js:16 | 38 updateCast main.js:901 | 35 update character.js:480 | 34 onDeviceFrame __iwer.js:6134 | 30 (program) :0
+cNEW 59s gap 208 (own 6) +22.7: 174 shapesAhead favprops.js:168 | 173 shape favprops.js:165 | 162 rack favprops.js:117 | 95 P favprops.js:67 | 56 board favprops.js:117 | 55 RoundedBoxGeometry RoundedBoxGeometry.js:43 | 42 clone three.module.js:11576 | 32 slab favprops.js:81 | 28 getUv RoundedBoxGeometry.js:8
+cNEW 109s visit 2: picked to in 31.3 s
+cNEW 112s visit 2: click to first picture 314 ms
+cNEW 112s v2 0 first 3s: 63 pictures, gap middle 31.5 1in20 163 worst 246; own middle 6.9 1in20 33.6 worst 93; between middle 23.1 1in20 129
+cNEW 112s v2 1 start: 70 pictures, gap middle 32.2 1in20 177 worst 206; own middle 6.7 1in20 42.3 worst 60; between middle 25.8 1in20 142
+cNEW 112s v2 2 who: 107 pictures, gap middle 29.4 1in20 61 worst 146; own middle 5.6 1in20 10.3 worst 29; between middle 23.3 1in20 56
+cNEW 112s v2 3 house: 114 pictures, gap middle 26.6 1in20 54 worst 114; own middle 5.3 1in20 8.2 worst 13; between middle 21.3 1in20 50
+cNEW 112s v2 4 what: 93 pictures, gap middle 28.3 1in20 68 worst 178; own middle 4.8 1in20 9.8 worst 148; between middle 23.0 1in20 63
+cNEW 112s v2 5 lights: 674 pictures, gap middle 34.4 1in20 116 worst 446; own middle 4.7 1in20 8.7 worst 119; between middle 29.3 1in20 101
+cNEW 112s v2 6 in: 28 pictures, gap middle 92.7 1in20 135 worst 531; own middle 61.4 1in20 96.0 worst 100; between middle 27.3 1in20 62
+cNEW 112s longest: 446(9) sent>sent +44.3, 397(4) photos>photos +25.6, 246(19) level>level +1.7, 243(7) photos>photos +26.0, 235(7) photos>photos +24.4, 222(93) level>level +0.3, 214(9) ready>ready +40.1, 212(3) photos>photos +24.2, 210(5) photos>photos +23.4, 206(60) level>level +4.4, 198(1) warm-tex>warm-geo +31.7, 185(4) level>level +6.1, 180(38) level>level +4.0, 178(4) level>level +15.8, 178(9) sent>sent +46.3, 177(15) level>level +3.8, 176(116) vr-frame>vr-frame +48.1, 169(4) photos>photos +24.0, 169(53) atlas>atlas +22.0, 168(30) level>level +4.9, 165(11) photos>photos +26.2, 164(4) sent>sent +45.2
+cNEW 112s in 1150 pictures, own work by self time:
+    515 texSubImage2D :0
+    334 updateMatrixWorld three.module.js:7811
+    283 setProgram three.module.js:30647
+    202 uniformMatrix4fv :0
+    168 compose three.module.js:6648
+    166 projectObject three.module.js:30184
+    151 bindVertexArray :0
+    132 multiplyMatrices three.module.js:6301
+    121 copyArray three.module.js:18358
+    113 WebGLRenderer.renderBufferDirect three.module.js:29609
+    107 update three.module.js:13833
+    96 getParameter :0
+    87 refreshUniformsCommon three.module.js:28060
+    86 arraysEqual three.module.js:18344
+    83 bindTexture :0
+    79 (garbage collector) :0
+    77 setTexture2D three.module.js:24770
+    75 needsUpdate three.module.js:15387
+    73 refreshMaterialUniforms three.module.js:27980
+    72 update three.module.js:18104
+    70 setMaterial three.module.js:23490
+    69 updateMatrix three.module.js:7803
+    68 frame vrwait.js:69
+    65 setFromRotationMatrix three.module.js:6967
+    59 measureText :0
+    58 renderObject three.module.js:30469
+    56 renderer.render stereo.js:87
+    55 lamp vrcards.js:204
+cNEW 112s between pictures:
+    16595 (program) :0
+    3387 getParameter :0
+    2817 (idle) :0
+    919 texSubImage2D :0
+    406 (garbage collector) :0
+    279 measureText :0
+    259 compressedTexSubImage2D :0
+    240 getX three.module.js:10190
+    182 (anon) :0
+    154 fillRect :0
+    153 angleTo three.module.js:4493
+    145 buildSandyBay sandybay.js:128
+    144 place details_core.js:154
+    142 getUv RoundedBoxGeometry.js:8
+    141 Float32BufferAttribute three.module.js:10589
+    140 convertBufferAttribute three.module.js:11363
+    138 getY three.module.js:10210
+    137 requestAnimationFrame :0
+    135 shaderSource :0
+    128 getBufferSubData :0
+    127 fastPart geo.js:32
+    123 P favprops.js:67
+    122 getProgramParameter :0
+    121 shapeFp quality.js:221
+    117 drawImage :0
+    115 mergeAttributes BufferGeometryUtils.js:302
+    114 traverse three.module.js:7759
+    114 (anon) sandybay.js:668
+    111 Uint16BufferAttribute three.module.js:10406
+    103 fits details_core.js:138
+    101 list park_builds.js:55
+    99 part geo.js:15
+    99 shape things.js:89
+    98 copy three.module.js:10045
+    96 min three.module.js:4287
+    95 fillText :0
+    94 setXYZ three.module.js:10288
+    94 BufferAttribute three.module.js:9992
+    92 length three.module.js:4401
+    90 RoundedBoxGeometry RoundedBoxGeometry.js:43
+cNEW 112s gap 531 (own 64) +50.9: 64 onAnimationFrame three.module.js:27797 | 64 onAnimationFrame three.module.js:13612 | 64 onDeviceFrame __iwer.js:6134 | 63 tick main.js:196 | 62 frame main.js:924 | 31 WebGLRenderer.render three.module.js:29998 | 31 renderer.render stereo.js:87 | 31 R.render early.js:15 | 31 render look.js:136
+cNEW 112s gap 446 (own 9) +44.3: 381 ready main.js:835 | 376 rehearse main.js:812 | 341 frame main.js:924 | 75 updateCast main.js:901 | 71 update character.js:480 | 42 traverse three.module.js:7759 | 33 update details.js:149 | 30 keepUp foods.js:719 | 29 room.update sandybay.js:1434
+cNEW 112s gap 397 (own 4) +25.6: 172 makeWorld main.js:211 | 146 Driving drive.js:94 | 138 (idle) :0 | 88 Car drive.js:42 | 61 make vrhouse.js:89 | 57 paused vrhouse.js:81 | 56 Panel vrparts.js:50 | 51 SatNav satnav.js:70 | 47 paint vrcards.js:13
+cNEW 112s gap 246 (own 19) +1.7: 118 (idle) :0 | 75 theGates park.js:156 | 74 farShore bay.js:22 | 70 shoreTex bay.js:6 | 24 fill :0 | 22 onDeviceFrame __iwer.js:6134 | 19 onAnimationFrame three.module.js:13612 | 18 frame vrwait.js:69 | 18 tick main.js:196
+cNEW 112s gap 243 (own 7) +26.0: 127 (idle) :0 | 74 make vrhouse.js:89 | 72 comfortPanel vrparts.js:150 | 70 Panel vrparts.js:50 | 59 paint vrcards.js:13 | 51 button vrparts.js:56 | 49 face vrparts.js:57 | 28 scale :0 | 27 (program) :0
+cNEW 112s gap 235 (own 7) +24.4: 173 makeWorld main.js:211 | 65 Loose loose.js:19 | 64 refresh loose.js:28 | 59 Life life.js:32 | 48 make gestures.js:242 | 48 Bag gestures.js:248 | 48 bag gestures.js:251 | 48 Chatting chatting.js:34 | 42 atlas gestures.js:208
+cNEW 112s gap 222 (own 93) +0.3: 110 (program) :0 | 99 onDeviceFrame __iwer.js:6134 | 89 onAnimationFrame three.module.js:13612 | 88 onAnimationFrame three.module.js:27797 | 78 tick main.js:196 | 51 update carols.js:75 | 45 has carols.js:68 | 26 frame vrwait.js:69 | 25 hit carols.js:40
+cNEW 112s gap 214 (own 9) +40.1: 179 getOn main.js:1033 | 178 J details.js:119 | 178 work2 details.js:134 | 178 work details.js:133 | 178 build details.js:148 | 172 cardStrings details_25b.js:66 | 108 wallRay details_core.js:167 | 100 wallClear details_core.js:181 | 40 intersectTriangle three.module.js:5858
+cNEW 112s gap 212 (own 3) +24.2: 125 makeWorld main.js:211 | 125 Hangry feednan.js:760 | 93 FavourKit favours.js:76 | 61 (idle) :0 | 50 kitMore favours2.js:39 | 32 sheet favprops.js:44 | 27 on favprops.js:46 | 25 work ways.js:138 | 23 build ways.js:41
+cNEW 112s gap 210 (own 5) +23.4: 178 shape favprops.js:165 | 178 shapesAhead favprops.js:168 | 167 rack favprops.js:117 | 76 P favprops.js:67 | 53 RoundedBoxGeometry RoundedBoxGeometry.js:43 | 52 board favprops.js:117 | 39 clone three.module.js:11576 | 33 slab favprops.js:81 | 25 ExtrudeGeometry three.module.js:39804
+cNEW 112s gap 206 (own 60) +4.4: 74 shape park_homes.js:55 | 64 onDeviceFrame __iwer.js:6134 | 60 onAnimationFrame three.module.js:27797 | 60 onAnimationFrame three.module.js:13612 | 59 frame vrwait.js:69 | 59 tick main.js:196 | 50 make vrmenu.js:47 | 50 work vrmenu.js:45 | 50 ahead vrmenu.js:132
+cNEW 112s gap 198 (own 1) +31.7: 167 warmUp main.js:850 | 165 drawAside main.js:785 | 155 renderer.render stereo.js:87 | 155 R.render early.js:15 | 154 WebGLRenderer.render three.module.js:29998 | 151 into main.js:151 | 151 warmDraw main.js:852 | 121 WebGLRenderer.renderBufferDirect three.module.js:29609 | 121 renderer.renderBufferDirect stereo.js:69
+cNEW 113s gap 185 (own 4) +6.1: 85 distance park.js:168 | 65 openPark park.js:297 | 62 look park.js:208 | 46 set park_trees.js:111 | 18 homes park.js:212 | 15 (program) :0 | 15 lights park.js:238 | 14 show park.js:119 | 13 eaves park.js:133
+cNEW 113s gap 180 (own 38) +4.0: 75 (idle) :0 | 60 (program) :0 | 43 onDeviceFrame __iwer.js:6134 | 39 onAnimationFrame three.module.js:27797 | 39 onAnimationFrame three.module.js:13612 | 38 tick main.js:196 | 38 frame vrwait.js:69 | 31 update vrmenu.js:133 | 18 make vrmenu.js:47
+cNEW 113s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
