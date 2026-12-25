@@ -3,7 +3,7 @@
 //   3 stars   ROADBLOCKS on the road ahead of you, and strips of spikes for your tyres             heat_block.js
 //   4 stars   the HELICOPTER, with its searchlight                                                heat_heli.js
 //   5 stars   the ARMOURED VAN                                                                    heat_van.js
-//   any       what your own car's been through, and having to find another (d.wreck)               wreck.js
+//   any       what your own car's been through: only looks, it never stops (d.wreck)               wreck.js
 //
 // Each one's made ahead of need, a few thousandths of a second at a time: the next star's things begin when the one before it arrives, so nothing stops when they turn up. Everybody who
 // only ever gets one star never fetches any of it. dream.js runs this as it does its other parts (dream.heavy); cops.js asks ray() and blast() about the helicopter, as nobody's car.
