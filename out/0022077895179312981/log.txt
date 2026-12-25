@@ -1,0 +1,7 @@
+flu_pic 54s picture flu_pc_mighty_flying
+flu_pic 68s picture flu_pc_mighty_stopping
+flu_pic 77s picture flu_pc_mighty_jump
+flu_pic 83s picture flu_pc_mighty_landing
+flu_pic 90s picture flu_pc_mighty_punch
+flu_pic 90s flow costs 0.0174 ms
+flu_pic 90s no errors

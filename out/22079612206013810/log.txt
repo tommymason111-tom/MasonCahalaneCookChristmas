@@ -1,0 +1,4 @@
+pla1 12s hero there 0 ms, warmed undefined
+pla1 14s SAYS sharper: strips could not be checked
+pla1 52s warm 39527 ms done
+pla1 64s first mighty suit 3623 ms, first power 3727 ms (effects 174, solid 174, moves 600, suit 1122, pictures 3548)
