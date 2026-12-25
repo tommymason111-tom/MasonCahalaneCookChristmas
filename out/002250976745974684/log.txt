@@ -29,3 +29,7 @@ rlb_s 124s yellowBedroom: asked 2, there 0 [SINCE HE WALKED IN: asked 30, made o
 rlb_s 128s bedrooms: asked 0, there 0 [SINCE HE WALKED IN: asked 30, made on the spot 14], NOT ON THE LIST 0, on it but not made yet 0, left to make 110 || head -6.9 -1.1
 rlb_s 132s deck: asked 10, there 10 [SINCE HE WALKED IN: asked 40, made on the spot 14], NOT ON THE LIST 0, on it but not made yet 0, left to make 110 || head 3.5 -0.2
 rlb_s 138s garden: asked 0, there 0 [SINCE HE WALKED IN: asked 40, made on the spot 14], NOT ON THE LIST 0, on it but not made yet 0, left to make 110 || head -0.3 -9.1
+rlb_s 181s lawn: asked 1, there 1 [SINCE HE WALKED IN: asked 41, made on the spot 14], NOT ON THE LIST 0, on it but not made yet 0, left to make 110 || head 2.0 -10.4
+rlb_s 185s sheds: asked 4, there 4 [SINCE HE WALKED IN: asked 45, made on the spot 14], NOT ON THE LIST 0, on it but not made yet 0, left to make 110 || head -8.6 -11.1
+rlb_s 189s drive: asked 10, there 9 [SINCE HE WALKED IN: asked 55, made on the spot 15], NOT ON THE LIST 1, on it but not made yet 0, left to make 110
+     at 124.5 s in:  {HIGH_PRECISION SHADER_TYPE DOUBLE_SIDED USE_SHADOWMAP SHADOWMAP_TYPE_PCF_SOFT PREMULTIPLIED_ALPHA} isOrthographic tDogs uT |  | 2659+3445 for 2 || head -11.7 -2.8
