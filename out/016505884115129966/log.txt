@@ -38,3 +38,9 @@ nv_s 297s ok DRIVE to Escape ramp (its foot) from -462,-227 keeping left: 1106 m
 nv_s 305s ok DRIVE to Escape ramp (its foot) from -114,375: 641 m in 55 s, longest stood still 0.2 s, stopped at 86.1,-40.1
 nv_s 309s ok DRIVE to Escape ramp (its foot) from 256,154 keeping left: 332 m in 34 s, longest stood still 0.2 s, stopped at 80.8,-41.9
 nv_s 316s ok DRIVE to Escape ramp (its foot) from -283,48: 483 m in 45 s, longest stood still 0.2 s, stopped at 85.6,-40.4
+nv_s 327s ok DRIVE to Escape ramp (its foot) from 115,370 keeping left: 640 m in 63 s, longest stood still 0.2 s, stopped at 81.4,-41.6
+nv_s 330s ok AND ON to Clubhouse from Nan's house: 310 m in 31 s, longest stood still 0.4 s, stopped at -251.4,42.2
+nv_s 335s ok AND ON to Escape ramp from Nan's house: 255 m in 30 s, longest stood still 3.0 s, backed up 1 times, stopped at 190.4,13.1
+nv_s 340s ok AND ON to Escape ramp (its foot) from Nan's house: 344 m in 31 s, longest stood still 0.2 s, stopped at 85.8,-40.3
+nv_s 345s ok AND ON to Nan's house from Clubhouse: 306 m in 33 s, longest stood still 0.4 s, stopped at 3.3,11.5
+nv_s 353s ok AND ON to Escape ramp from Clubhouse: 558 m in 56 s, longest stood still 0.4 s, stopped at 189.7,12.8
