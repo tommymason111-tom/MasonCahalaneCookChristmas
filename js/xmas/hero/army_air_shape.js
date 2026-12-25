@@ -2,7 +2,7 @@
 // Made beforehand by tools/army/air (shapes.mjs the shapes, paint.py the picture, make.mjs packs them: node tools/army/air/make.mjs, then python3 tools/army/air/paint.py, then make.mjs again)
 import * as THREE from 'three';
 import { KINDS } from './army_air_kinds.js'; import { join, get, open, pic } from './foe_shape.js';
-const FILES = {"army.bin":"57d70b5ef7","army_col.webp":"d5e6e7e31b","army_nrm.webp":"003d4ce947","army_orm.webp":"54533fb71d"};      // (tools/army/air/make.mjs fills this in: what's in each, so nobody has an old one with a new one)
+const FILES = {"army.bin":"367a671f4b","army_col.webp":"d5e6e7e31b","army_nrm.webp":"003d4ce947","army_orm.webp":"54533fb71d"};      // (tools/army/air/make.mjs fills this in: what's in each, so nobody has an old one with a new one)
 const dot1 = (r, g, b) => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
 const HUE = { heli: [52, 58, 62], jet: [118, 126, 134], truck: [44, 48, 54], crew: [70, 84, 62], odds: [210, 96, 36] }, OF = { blades: [22, 22, 24], fan: [30, 30, 32], canopy: [16, 22, 28], chute: [214, 206, 188], gun: [26, 27, 30], head: [190, 190, 184], rope: [60, 58, 50] };
 // (plain boxes, one to a part, tapered so you can tell which way it's going: till there's better, or if the internet's gone)
