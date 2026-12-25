@@ -1,2 +1,6 @@
 en2 44s street perdot 7.847 small 106 ms 138 draws 235538 triangles; without the shadow picture 138 235538
 en2 59s streetw perdot 6.555 small 102 ms 141 draws 221698 triangles; without the shadow picture 141 221698
+en2 78s win perdot 7.409 small 140 ms 169 draws 441464 triangles; without the shadow picture 169 441464
+en2 92s up perdot 5.436 small 89 ms 134 draws 219864 triangles; without the shadow picture 134 219864
+en2 105s along perdot 4.721 small 72 ms 130 draws 209803 triangles; without the shadow picture 130 209803
+en2 105s PROBLEMS 1 warning sharper: strips could not be checked
