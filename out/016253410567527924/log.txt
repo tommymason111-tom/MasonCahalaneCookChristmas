@@ -11,3 +11,16 @@ b5_ic 69s JUMP PROCESSOR TIME (1263 pictures; thread clock true)
    garbage: 27 stops over 1 ms, most 12.7, 0.1 a picture
    longest: 39.9 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +8677 | 30 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +5322 | 28.7 gc 12.7 MajorGC V8.GCFinalizeMC  coming - npc 5 +607 | 26.3 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +1235 | 25.6 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +7382 | 25.2 inside +690 | 24.2 inside +5 | 23.5 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +8741 | 21.2 coming - npc 6 +872 | 20.8 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6 +3263
 b5_ic 72s back home: away
+b5_ic 113s drive {"say":["here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6"],"secs":33,"marks":["106 away - npc 6","706 away - npc 3","3035 drive off","9792 coming - npc 3","11308 here - npc 3","11357 here seen - npc 3","13754 at the door","14614 here seen - npc 4","15235 here seen - npc 5","15434 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 5","15741 here seen darts+telly+chairs+doors+lights+juke+fan+sway+tree+blinds+bingo npc 6","18785 inside"]}
+b5_ic 113s DRIVE pictures handed over: texSubImage2D 82k x12, compressedTexSubImage2D 457k x5, compressedTexSubImage2D 116k x5, texSubImage2D 64k x3, compressedTexSubImage2D 657k x1, compressedTexSubImage2D 166k x1, compressedTexSubImage2D 42k x1, compressedTexSubImage2D 1536k x1, texSubImage2D 1200k x1, texSubImage2D 3072k x1, compressedTexSubImage2D 1828k x1, texSubImage2D 4800k x1
+b5_ic 113s DRIVE (1465 pictures, processor slowed 1x)
+   picture: middle 10.2 95th 18.9 99th 25.5 most 46.7 | over 8 1263 over 11 558 over 16 140 over 33 5 | 8 more than usual 79
+   draws 273 most 443, triangles 1184k most 1965k, shapes 437>527, pictures 295>333, programs 158>174, bits of food 37>44 (most 44, moving at once 0), bodies 163>163 contacts most 0, to the chip: pictures 151.6 MB most 1.42, shapes 0.0 MB most 0.00, asked the chip about programs most 21.1 ms
+b5_ic 113s DRIVE PROCESSOR TIME (1465 pictures; thread clock true)
+   picture: middle 10.1 95th 13.7 99th 16.7 most 27.7 | over 8 1429 over 11 437 over 16 20 over 33 0 | 8 more than usual 7
+   and side work: middle 10.3 95th 14.5 99th 18.2 most 28.2 | over 8 1442 over 11 517 over 16 37 over 33 0 | 8 more than usual 15
+   every piece of work: middle 9 95th 12.8 99th 15.4 most 27.7 | over 8 1435 over 11 438 over 16 20 over 33 0 | 8 more than usual 7
+   garbage: 18 stops over 1 ms, most 12.7, 0 a picture
+   longest: 27.7 inside +6079 | 23.6 inside +8207 | 21.6  | 20.5 away - npc 6 +115 | 20.5 inside +3465 | 18.8 inside +245 | 18.2 here - npc 3 +0 | 18.1 away - npc 6 +417 | 17.4 away - npc 6 +279 | 17.2 inside +5140
+b5_ic 116s back home: away
+b5_ic 116s PROBLEMS 1 warning sharper: strips could not be checked
