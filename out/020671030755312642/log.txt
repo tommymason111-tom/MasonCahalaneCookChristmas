@@ -1,8 +1,0 @@
-SCsh5 23s in: 134 shaders
-SCsh5 63s 150 after 40 s, 149 different, 7.6 MB of words
-SCsh5 63s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   warning things Error: called off
-    at CALLED_OFF (http://localhost:39081/js/pace.js?v=42bbadff5d:30:43)
-    at turn (http://localhost:39081/js/pace.js?v=42bbadff5d:31:144)
-    at async step (http://localhost:39081/js/pace.js?v
