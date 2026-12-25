@@ -1,9 +1,0 @@
-cbf 35s {"cars":[["captur",-12.1,3.9,0],["ecosport",-3.7,8.56,1.57],["juke",4.7,8.56,1.57],["bmw",10.65,8.56,1.57]]}
-cbf 47s bmw seat draws 169 triangles 638282
-cbf 50s bmw back draws 140 triangles 404196
-cbf 53s bmw f34 draws 185 triangles 634902
-cbf 55s bmw side draws 164 triangles 528848
-cbf 57s bmw r34 draws 144 triangles 577413
-cbf 59s bmw grille draws 149 triangles 441694
-cbf 63s bmw wheel draws 289 triangles 823444
-cbf 63s PROBLEMS 1 warning sharper: strips could not be checked
