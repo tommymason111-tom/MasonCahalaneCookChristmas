@@ -1,0 +1,22 @@
+vr 10s SAYS sharper: strips could not be checked
+vr 16s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":6937}
+vr 28s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+vr 40s 
+folk ["olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.5,0.9,8.6","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5","norman stood 4.1,1,11.8"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+ok  400 shots from inside stay inside out 0 by the door or far 0
+NOT pistol knocks them over marge cross on them true true down 0 up to 0.96
+ok  ak knocks them over marge cross on them true true down 1 up to 0.96
+ok  shotgun knocks them over olive cross on them true true down 1 up to 0.96
+NOT minigun knocks them over cyril cross on them false false down 0 up to 0.96
+ok  raygun knocks them over cyril cross on them false false down 2 up to 2.04
+ok  rpg knocks them over queenie cross on them true true down 1 up to 2.23
+ok  everybody up again 4.4 s ["clive idle 4,0.9,8.6","norman idle 4.2,1,11.8","marge idle 10.6,0.7,4.7","olive idle 9.9,0.7,3.7"]
+said ["olive: Is that my cue?","olive: Leave Marge alone, you great wardrobe!","olive: Leave Marge alone, you great wardrobe!","clive: Norman! Was that your knee?","clive: Oi! That's a foul on Olive!","cyril: Ah, Tommy! Pull up a stool! Not that one. That one's mine.","clive: Norman! Was that your knee?","queenie: That's not the coffee machine again?","queenie: Did anybody see where my drink went?","clive: Norman! Was that your knee?","norman: Thunder. I should've said."]
+counted for the police 0 ,, ,,
+ok  nobody in the family can be hit 8 looked at
+ok  a bang at Nan's does nothing to them ["walk","idle","idle","idle","idle","idle","idle","idle"]
+8 ok, 2 not ["pistol knocks them over","minigun knocks them over"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+vr 40s errors 0
+vr 40s PROBLEMS 1 warning sharper: strips could not be checked
