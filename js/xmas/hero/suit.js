@@ -144,7 +144,7 @@ export default class Suit {
     const H = this.H, G = new THREE.Group(), L = [], B = S.J.bare; G.name = 'suit: ahead'; G.add(new THREE.Mesh(S.armL || new THREE.BoxGeometry(0.1, 0.1, 0.1), S.mats.arm)); if (S.armR) G.add(new THREE.Mesh(S.armR, S.mats.arm)); this.hands((s, model) => L.push([s, model]));
     for (const [s, model] of L) {
       const m = skinOf(model), D = model.userData.suited; if (!m) continue; this.bones = m; if (B && !(B.big > 1) && !B.skin) continue;
-      await H.turn(); if (H.dead) return; const own = { geometry: D ? D.geo : m.geometry, material: D ? D.mat : m.material, skeleton: m.skeleton }, k = new THREE.SkinnedMesh(B ? B.big > 1 ? await strongMade(S, s, own) : own.geometry : await soon(gloveMade(S, s, own.geometry), H.bite), B ? skinFor(S, s, own) : S.mats.hand); k.bind(m.skeleton, m.bindMatrix); G.add(k); }
+      await H.room(); if (H.dead) return; const own = { geometry: D ? D.geo : m.geometry, material: D ? D.mat : m.material, skeleton: m.skeleton }, k = new THREE.SkinnedMesh(B ? B.big > 1 ? await strongMade(S, s, own) : own.geometry : await soon(gloveMade(S, s, own.geometry), H.bite), B ? skinFor(S, s, own) : S.mats.hand); k.bind(m.skeleton, m.bindMatrix); G.add(k); }
     lap(S.id + ' hands made'); await H.ready(G); G.clear(); }
   async rest(id) { const S = this.have.get(id), m = this.bones; if (!S || !m || S.rested || this.H.dead) return; S.rested = true; const G = new THREE.Group(), b = new THREE.SkinnedMesh(S.body, S.mats.body); b.bind(m.skeleton, m.bindMatrix); b.receiveShadow = b.castShadow = true; G.add(b); await this.H.ready(G); G.clear(); }
   // (not made yet? Then it goes on the moment it is: hero.js came())
