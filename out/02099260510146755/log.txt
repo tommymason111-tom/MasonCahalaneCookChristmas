@@ -1,0 +1,2 @@
+L62i 15s {"ms":6,"ms2":5.4,"cast":"lisa -0.9,-13.1 | joan -1.3,-4.0 | charli -1.3,-3.3 | karen 1.1,-5.4 | paul -0.6,-1.9 | michael -4.9,-10.6 | sophie -1.5,-1.9 | jimmy -2.8,-4.9","extras":null,"again":3.7}
+L62i 15s PROBLEMS 2 warning sharper: strips could not be checked
