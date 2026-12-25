@@ -1,2 +1,0 @@
-csf1 21s SAYS sharper: strips could not be checked
-csf1 94s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"14.6","first bad guy":"14.6","army":"28.6","five":"29.1"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 6154; pictures 1113, usual 18.1 one in 100 59.6

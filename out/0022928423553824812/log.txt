@@ -1,0 +1,9 @@
+B2b 12s SAYS sharper: strips could not be checked
+B2b 29s old in 146 shaders, quality medium, headset true, version 2.128.0
+B2b 29s old opened after 28.6 s
+B2b 49s old FIRST 20 s, turning pictures 699 usual 14.0 one in 20 19.4 one in 100 23.1 worst 41 28 27 over 13.9 51.5% over 25 5 | gaps one in 100 64.2 worst 75
+B2b 69s old GARDEN 20 s, turning pictures 819 usual 11.8 one in 20 16.6 one in 100 18.8 worst 24 22 22 over 13.9 22.8% over 25 0 | gaps one in 100 49.6 worst 70
+B2b 109s old SUIT AND FIGHT 40 s, turning suit on 13 ms, bad 3 pictures 1209 usual 15.5 one in 20 27.7 one in 100 33.4 worst 64 48 46 over 13.9 67.2% over 25 85 | gaps one in 100 79.5 worst 123
+B2b 140s new in 149 shaders, quality medium, headset true, version 2.128.0
+B2b 140s new opened after 30.6 s
+B2b 160s new FIRST 20 s, turning pictures 613 usual 16.0 one in 20 24.1 one in 100 29.7 worst 59 52 43 over 13.9 74.4% over 25 22 | gaps one in 100 66.6 worst 90
