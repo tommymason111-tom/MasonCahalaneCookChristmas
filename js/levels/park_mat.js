@@ -29,6 +29,7 @@ export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(
 
 const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 }, tW: { value: null }, uCab: { value: new THREE.Vector4() }, uCabS: { value: new THREE.Vector4() } };
 // (the car you're in, if you are: crash.js says, every picture)
+export const CAB = { uCab: U.uCab, uCabS: U.uCabS };
 export function under(car) { const a = U.uCab.value; if (!car) { a.w = 0; return; } a.set(car.x, car.z, car.y || 0, 1); U.uCabS.value.set(Math.sin(car.ry), Math.cos(car.ry), car.C.W / 2 - 0.03, car.C.L / 2 - 0.06); }
 // how each has weathered (wear.webp, made by tools/park/wear.py): 1 mown grass, 2 rough grass, 3 sand and earth, 4 tarmac, 5 paving, 6 boards, 7 walls, 8 roofs; 0 not at all
 const WORN = { lawn: 1, rough: 2, sand: 3, mud: 3, gravel: 3, tarmac: 4, paint: 4, paving: 5, slabs: 5, kerb: 5, deck: 6, timber: 7, lap: 7, render: 7, brick: 7, stone: 7, tiles: 8, pantile: 8 }, WORNF = 'wear.webp', WORNV = /*<wear>*/'7d94d91f'/*</wear>*/, SKYF = 'clouds.webp', SKYV = /*<clouds>*/'e6b68b41'/*</clouds>*/;
