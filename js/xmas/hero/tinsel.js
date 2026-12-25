@@ -1,4 +1,4 @@
-// THE TINSELATOR (hero.js says how a hero's made). SWING's file: this is the plainest beginning of it, a rope to whatever's pointed at, to be filled in
+// THE SWINGER (hero.js says how a hero's made). SWING's file: this is the plainest beginning of it, a rope to whatever's pointed at, to be filled in
 import * as THREE from 'three';
 const _v = new THREE.Vector3();
 export default class Tinsel {
