@@ -1,0 +1,5 @@
+Znv1 35s visit 1: picked to in 13.5 s; pictures looked at 142; [ms in | in the house | all of them ready to draw | still to come | why not]
+Znv1 35s    0 ms: 8|8|0|
+Znv1 35s    how far from you (m): joan 6.4, lisa 9.4, charli 3.8, karen 7.5, paul 4.7, michael 8.8, sophie 7.6, jimmy 10
+Znv1 35s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
