@@ -2,7 +2,7 @@
 //   B = new Boom(H)   await B.load()   B.bang(at, size)   B.smoke(p, size, dark, secs)   B.fire(p, size, v)   B.spark(p, v, size, hue)   B.foam(p, size, v)   B.streak(...)   B.ring(p, size)
 //   and for things that are there all the time, asked for afresh every picture:   B.disc(p, normal, radius, how much, tail)   B.flame(p, way, long, wide, how hot)   B.lamp(p, size, r, g, b)
 // IN THE HEADSET: nothing flashes over and over, a bang's bright for a quarter of a second and never all you can see; and any bit of it within a couple of metres of your eyes fades right out.
-import * as THREE from 'three'; import { slowly } from '../../pace.js';
+import * as THREE from 'three'; import { step } from '../../pace.js';
 const MOST = 460, N = 14, rnd = (a, b) => a + Math.random() * (b - a), V = () => new THREE.Vector3(), _v = V(), clamp = THREE.MathUtils.clamp;
 const SMOKE = 0, FIRE = 1, GLOW = 2, DISC = 3, FLAME = 4, RING = 5, FOAM = 6, STREAK = 7, CONE = 8;
 // (cloudy noise, the same on every side: four lots of it, each finer than the last, in one small picture)
@@ -14,7 +14,7 @@ function* clouds(n) { const D = new Uint8Array(n * n * 4), F = new Float64Array(
     for (let y = 0; y < n; y++) { if (y % 16 === 15) yield; cloudRow(g, c, H[l], y, n, F, l === 3 && !k ? D : null); } }
     for (let y = 0; y < n; y += 32) { yield; cloudPut(F, D, k, y * n, (y + 32) * n); } }
   return D; }
-async function cloud() { const n = 128, D = await slowly(clouds(n));
+async function cloud(rest = step) { const n = 128, it = clouds(n); let q; while (!(q = it.next()).done) await rest(); const D = q.value;
   const t = new THREE.DataTexture(D, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }
 const VERT = `attribute vec4 aP, aC, aK, aD; varying vec2 vP; varying vec4 vC; varying vec4 vK; varying float vN;
 void main() { float k = aK.x; vP = position.xy * 2.0; vC = aC; vK = aK; vec4 q;
@@ -41,7 +41,7 @@ export class Boom {
   constructor(H) { this.H = H; this.L = Array.from({ length: MOST }, () => ({ k: 0, t: 0, long: 0, x: 0, y: 0, z: 0, u: 0, v: 0, w: 0, s: 0, grow: 0, fall: 0, drag: 0, r: 1, g: 1, b: 1, a: 1, q: 0, wq: 0, sd: 0, d: 0, dx: 0, dy: 1, dz: 0, len: 0, wait: 0 })); this.n = 0; this.stay = 0; this.S = new Float32Array(64 * 13); this.order = new Int16Array(MOST + 64); this.dist = new Float32Array(MOST + 64); this.t = 0; this.jobs = Array.from({ length: 4 }, () => ({ t: 9, size: 1, p: V(), n: 0 })); }
   async load() {
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); this.D = new Float32Array((MOST + 64) * 16); const I = this.I = new THREE.InstancedInterleavedBuffer(this.D, 16); I.setUsage(THREE.DynamicDrawUsage); ['aP', 'aC', 'aK', 'aD'].forEach((k, i) => g.setAttribute(k, new THREE.InterleavedBufferAttribute(I, 4, i * 4))); g.boundingSphere = new THREE.Sphere(V(), 1e5); g.instanceCount = 0;
-    this.U = { uN: { value: await cloud() }, uT: { value: 0 }, uSky: { value: new THREE.Color(1, 1, 1) } }; const m = this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.U, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, fog: false, toneMapped: false }));
+    this.U = { uN: { value: await cloud(this.H.bite || step) }, uT: { value: 0 }, uSky: { value: new THREE.Color(1, 1, 1) } }; const m = this.m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.U, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, fog: false, toneMapped: false }));
     m.name = 'army: fire and smoke'; m.renderOrder = 7; m.frustumCulled = false; m.userData.live = true; m.raycast = () => {}; const G = new THREE.Group(); G.add(m); if (this.H.ready) await this.H.ready(G); if (this.H.o && this.H.o.renderer) this.H.o.renderer.initTexture(this.U.uN.value); m.visible = false; this.H.g.scene.add(m);
     this.hemi = []; this.H.g.scene.traverse(o => { if (o.isHemisphereLight) this.hemi.push(o); }); }
   one(k, x, y, z, s, long) { let o; if (this.n < MOST) o = this.L[this.n++]; else { let b = 0; for (let i = 1; i < MOST; i += 3) if (this.L[i].t / this.L[i].long > this.L[b].t / this.L[b].long) b = i; o = this.L[b]; } o.k = k; o.t = 0; o.x = x; o.y = y; o.z = z; o.s = s; o.long = long; o.u = o.v = o.w = 0; o.grow = 0; o.fall = 0; o.drag = 1.5; o.r = o.g = o.b = 1; o.a = 1; o.q = rnd(0, 6.28); o.wq = rnd(-0.5, 0.5); o.sd = Math.random(); o.len = 0; o.wait = 0; return o; }
