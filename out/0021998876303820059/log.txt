@@ -1,0 +1,5 @@
+V2q 54s sound {"state":"running","mix":{"master":1,"music":0.8,"voices":1,"narrator":0.8,"fx":1,"ambience":0.8,"chat":1},"muted":false,"ls":[]}
+V2q 92s plain {"tag":"plain","about":"len barry des wilf ivy","state":"running","muted":false,"spoken":["len \"Alright, Jimmy. Merry Chri\"","len \"Your nan shouted \"bingo\" o\"","des \"Merry Christmas, Jimmy. Ju\"","des \"Joan does a proper cup of \"","wilf \"Merry Christmas, Jimmy. Yo\""],"says":["len:voice","len:voice","des:voice","des:voice","wilf:voice","ivy:voice"],"sfx":["det:tweet","det:robin","det:coo","det:gull","said_len","det:rustle","clap","det:squeak","said_des","said_wilf","kiss"],"packs":"len+ barry+ des+ wilf+ ivy+"}
+V2q 92s files 10 all 200 200 len.bin 200 len_rude.bin 200 barry.bin 200 barry_rude.bin 200 des.bin 200 des_rude.bin 200 wilf.bin 200 wilf_rude.bin 200 ivy.bin 200 ivy_rude.bin
+V2q 92s buses {"master":"number","music":"number","voices":"number","narrator":"number","fx":"number","ambience":"number","chat":"number"}
+V2q 92s no errors
