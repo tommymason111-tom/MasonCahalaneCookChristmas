@@ -18,7 +18,7 @@ import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
 import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
-import { sharper, unzip } from './sharper.js';
+import { sharper, unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
 import * as spruce from './streetfir.js'; import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['seatstk'], sandybay: [] };      // (HAVE: which files there are. ALSO: a house's other files: its seats and soft things)
@@ -87,8 +87,9 @@ export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m =
 
 // ---------------------------------------------------------------- fetching and unpacking
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)
-const get = async (u) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
-async function unpack(blob, big = false) { const buf = await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
+const get = (u) => once(u, async () => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; });
+const unpack = (blob, big = false) => (big ? unpackOne(blob, big) : unzipped(blob, () => unpackOne(blob, !PHONE)));      // (off to one side, but for a phone)
+async function unpackOne(blob, big) { const buf = await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const LINEAR = Uint16Array.from({ length: 256 }, (_, i) => { const c = i / 255; return Math.round((c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4) * 65535); });
 function shape(F, r) {
   const P = new Uint16Array(F.buf, F.at + r.p, r.n * 3), K = new Int8Array(F.buf, F.at + r.k, r.n * 3), I = r.n < 65536 ? new Uint16Array(F.buf, F.at + r.i, r.t * 3) : new Uint32Array(F.buf, F.at + r.i, r.t * 3), p = new Float32Array(r.n * 3), k = new Float32Array(r.n * 3), g = new THREE.BufferGeometry();
@@ -114,6 +115,8 @@ function open(name, early = false) {      // (early: a phone's house can be begu
   S.in.catch(e => { up(); if (S.mat) for (const [t, c] of [[S.c, 150], [S.n, 128]]) { t.mipmaps = [{ width: 4, height: 4, data: new Uint8Array([252, 253, 255, 255, 255, 255, 255, 255, c, c, c, c, t === S.n ? 0 : c, t === S.n ? 0 : c, 255, 255]) }]; t.image = { width: 4, height: 4 }; setUp(t, t === S.c); } else SETS.delete(name); console.warn('things', name, e); }); return S;      // (shapes, but their pictures never came: plain grey, not black)
 }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place, ...(ALSO[place] || [])] : [])];
+// (another house's, fetched and unzipped and no more: spare.js)
+export async function ready(place) { if (!canAstc()) return; for (const n of names(place)) for (const f of ['.geo.tex', '.lo.tex']) await unpack(await get(at(n + f))); await firs.ready(place); await spruce.ready(place); }
 export function start(place) { try { for (const n of names(place)) open(n, true); firs.start(place); spruce.start(place); } catch (e) { console.warn('things', e); } }
 // (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
 export const extra = (name, small = false) => { const S = open(name); if (small) S.small = true; return S.in; };      // (small: its half-size pictures will do, here: never the full ones, and the page's own copy goes once they're on the chip)

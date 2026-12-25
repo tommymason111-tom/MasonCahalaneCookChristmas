@@ -59,6 +59,7 @@ import * as blackbox from './blackbox.js';      // (where it had got to, if it e
 import { inStrips, picInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor } from '../early.js';
+import { inHand } from '../spare.js';
 import { step, still, whenStill, another, feed, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
@@ -89,7 +90,7 @@ if (!/nopractise/.test(location.search)) setTimeout(() => { XM_PRACTISED.p = pra
 // got ready behind the menu, a few thousandths of a second at a time, so it's there, or nearly, when you press LET'S GO. Pick
 // something else and it's called off and the right one's begun (chosen(), at the foot of this file). A phone does it too, in a way of its own
 // (ahead.js). Computers wait for LET'S GO as they always have
-const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasSel;
+const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasSel; if (AHEAD) inHand(true);      // (what's opened while you choose is kept in hand till you're in: spare.js)
 // (a phone or a computer: the house you'll most likely want, or the one you've just picked, put on the device while you choose. Nothing's unpacked or held
 // in the page till LET'S GO, so it's no more memory than before)
 const allowed = (p) => (p.me === 'joan' && p.mode === 'hangry' ? (p.test ? { ...p, me: 'tommy' } : { ...p, mode: 'roam' }) : p);      // (Nan can't feed herself. Well, she can. That's the problem. In the test room she's one of the people you're testing: you're Tommy)
@@ -115,7 +116,7 @@ const askAhead = (p) => { try { line.order(comeIn(p)); if (p.place === 'sandybay
 askAhead(PICK); if (AHEAD && !quality.PHONE) line.keepNext(piccache.doorFiles(PICK.place === 'tewkes' ? 'sandybay' : 'tewkes', false)).catch(() => {});
 // (they're in, with everybody there: now the full-size pictures, then what this visit fetched kept for the next one, then what the other house needs at its
 //  door, put away on the device in case. Not on a phone: it may be out and about)
-const allDown = () => { if (AHEADS) { const s = AHEADS.said(); blackbox.step(`shaders there ${s.there} of ${s.asked}`); setTimeout(() => AHEADS.keep(), 45000); } line.hurry(false); line.keepAll().catch(() => {}); if (!quality.PHONE) line.keepAhead(piccache.doorFiles(APP.pick.place === 'tewkes' ? 'sandybay' : 'tewkes', false)); };
+const allDown = () => { inHand(false); lit.putBack(); if (AHEADS) { const s = AHEADS.said(); blackbox.step(`shaders there ${s.there} of ${s.asked}`); setTimeout(() => AHEADS.keep(), 45000); } line.hurry(false); line.keepAll().catch(() => {}); if (!quality.PHONE) line.keepAhead(piccache.doorFiles(APP.pick.place === 'tewkes' ? 'sandybay' : 'tewkes', false)); };
 const lp = (p) => window.__lp && window.__lp(p);
 const breathe = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 0))));      // (let the loading screen draw before the next long step)
 window.__ls && window.__ls('family');
@@ -1434,6 +1435,8 @@ async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep
 // pressed, the rest of it as fast as it'll go. A change of mind stops it at its next step, and what there is of it is put away
 // just as a house is when you leave it)
 async function chosen() {
+  // (the house they'll most likely want is finished, and they're still at the cards: the other one's files, opened, in case it's that one after all)
+  const other = async (W) => { const p = W.pick.place === 'tewkes' ? 'sandybay' : 'tewkes', on = () => !went && !W.dead; try { for (const f of [() => things.ready(p), () => surfaces.ready(p), () => lit.ready(p)]) { if (!on()) return; await f(); await sleep(50); } } catch (e) { console.warn('the other house', e); } };
   const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, fits = (p, W) => sameHouse(p, W.pick) && (!W.me || W.me === p.me), frame = () => (waiting() ? calm() : nextFrame()), bit = () => (waiting() ? SLICE() : APP.hallUp ? 45 : 14);      // (with the hallway up round somebody, less at a time. On the title page, once the hallway's ready for you, nearly all the time there is: it's a flat page, and what's done here isn't left to do in there)
   let went = null, said = false, stir = () => {}, failed = 0; const hear = () => { if (waiting()) said = true; stir(); }, news = () => new Promise(r => { stir = r; }), want = () => went || allowed({ ...window.xmasSel });
   window.xmasMenu.then(p => { went = allowed(p); PM('go'); line.hurry(true); blackbox.begin([went.me, went.place, went.mode].join(' ')); stir(); }); addEventListener('xm-pick', hear); await sleep(0);
@@ -1443,7 +1446,7 @@ async function chosen() {
     const tell = () => { if (said || went) knew(want()); if (went) sure(want()); };
     const inHall = () => { const h = APP.wait; W.hall = true; W.at = (k) => { h.at(k); window.__lp && window.__lp(100 * k); }; W.at(W.far ? W.far() : (W.p || 0) / 200); setPace(calm, SLICE); };      // (they've gone in from the title: the bulbs come on as it's built)
     const hurry = () => { if (went && W.early) { W.early = false; if (waiting()) inHall(); else { setPace(null); window.__lp && window.__lp(W.p || 0); } } };
-    if (went && waiting()) inHall(); else setPace(went ? null : frame, bit); const done = buildWorld(pick, W).then(w => { world = w; if (waiting()) w.peopleIn.then(() => { if (!W.dead) w.nearly(); }); }, e => { wrong = e; });
+    if (went && waiting()) inHall(); else setPace(went ? null : frame, bit); const done = buildWorld(pick, W).then(w => { world = w; (waiting() ? w.peopleIn.then(() => w.nearlyIs()) : Promise.resolve()).then(() => other(W)); if (waiting()) w.peopleIn.then(() => { if (!W.dead) w.nearly(); }); }, e => { wrong = e; });
     while (fits(want(), W) && !(went && (world || wrong))) { const n = news(); tell(); hurry(); await (world || wrong ? n : Promise.race([done, n])); }
     hurry(); tell(); if (world && fits(want(), W)) { await letIn(world, true); await world.settle(want()); APP.pick = want(); return world; }
     if (wrong && fits(want(), W) && ++failed > 1) {      // (it went wrong by itself, twice: that's not a change of mind)
