@@ -1,0 +1,12 @@
+FgrT 7s first: facing you lisa 4.4 m -3 deg, michael 3.0 m -11 deg, sophie 7.0 m 21 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s again 1: facing you lisa 4.4 m -3 deg, charli 3.0 m -11 deg, paul 7.0 m 21 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s again 2: facing you tommy 4.4 m -3 deg, charli 3.0 m -11 deg, michael 7.0 m 21 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s again 3: facing you charli 4.4 m -3 deg, karen 3.0 m -11 deg, michael 7.0 m 21 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s again 4: facing you tommy 4.4 m -3 deg, charli 3.0 m -11 deg, michael 7.0 m 21 deg; nearest two 1.53 m; nearest to you 3.0; out of doors none
+FgrT 7s again 5: facing you lisa 4.4 m -3 deg, tommy 3.0 m -11 deg, charli 7.0 m 21 deg; nearest two 1.03 m; nearest to you 3.0; out of doors none
+FgrT 7s again 6: facing you lisa 4.4 m -3 deg, paul 7.0 m 21 deg, sophie 3.0 m -11 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s again 7: facing you karen 4.4 m -3 deg, michael 3.0 m -11 deg, sophie 7.0 m 21 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s again 8: facing you tommy 4.4 m -3 deg, charli 3.0 m -11 deg, michael 7.0 m 21 deg; nearest two 1.03 m; nearest to you 3.0; out of doors none
+FgrT 7s again 9: facing you lisa 18.2 m 14 deg, charli 4.4 m -3 deg, paul 3.0 m -11 deg, michael 7.0 m 21 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s again 10: facing you tommy 4.4 m -3 deg, charli 3.0 m -11 deg, karen 6.8 m 29 deg, sophie 7.0 m 21 deg; nearest two 1.08 m; nearest to you 3.0; out of doors none
+FgrT 7s no errors
