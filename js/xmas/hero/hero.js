@@ -53,7 +53,7 @@ export const WHO = {
   mighty: { id: 'mighty', name: 'SuperJim', power: 'Flying', credit: 'inspired by Superman', does: 'Flies, strong as ten, laser eyes', colours: ['#6e1a2c', '#f3e7cd', '#7a4a26'], icon: '🧨', badge: 'a cracker going bang', ready: true },
   tinsel: { id: 'tinsel', name: 'SpiderJim', power: 'Swinging', credit: 'inspired by Spider-Man', does: 'Swings on tinsel', colours: ['#1f5a3a', '#dfe6ea', '#c77b3a'], icon: '🎄', badge: 'a bauble with a zigzag', ready: true },
   snow: { id: 'snow', name: 'NightJim', power: 'Vanishing', credit: 'inspired by Nightcrawler', does: 'Vanishes, and turns up somewhere else', colours: ['#35235c', '#f6f7ff', '#a9b6e6'], icon: '❄️', badge: 'a snowflake with half of it missing', ready: true },
-  sunny: { id: 'sunny', name: 'Jimtry', power: 'Sun power', credit: 'inspired by Sentry', does: 'Powered by the sun', colours: ['#f28c1e', '#fffdf5', '#ffd36b'], icon: '🌅', badge: 'half a sun over a rooftop', ready: true },
+  sunny: { id: 'sunny', name: 'Jimtry', power: 'Sun power', credit: 'inspired by Sentry', does: 'Powered by the sun', colours: ['#f28c1e', '#fffdf5', '#ffd36b'], row: '#b9570c', icon: '🌅', badge: 'half a sun over a rooftop', ready: true },
 };
 export const ORDER = ['mighty', 'tinsel', 'snow', 'sunny'];
 
@@ -86,7 +86,7 @@ export class Hero {
       const so = this.g.solid; for (let i = 0; so && !so.done && i < 900; i++) { so.tick(this.xr ? 2 : 6); await picture(); if (gone()) return false; }      // (what's solid about the house, sorted: solid.js. The game does it when it's nothing else to do; he needs it now)
       await this.suit.load(id); const h = new m.default(this); await h.load(); if (gone()) return false;
       if (this.on) this.off(true); if (this.calm || this.g.modeId !== 'roam') { this.busy = null; return false; }
-      this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); h.on(); this.lines.on(id); this.say('on'); this.card.turned(); this.screen.turned(); return true;
+      this.on = id; this.info = m.default.info; this.who = h; this.lits.clear(); this.waits.clear(); this.body.on(); this.suit.on(id); this.smash.on(); h.on(); this.lines.on(id); this.say('on'); this.busy = null; this.card.turned(); this.screen.turned(); return true;
     } catch (e) { console.warn('hero ' + id, e); return false; } finally { if (this.busy === mine) this.busy = null; } }
   // (quick: into another one, not back to his jumper)
   off(quick = false) {
