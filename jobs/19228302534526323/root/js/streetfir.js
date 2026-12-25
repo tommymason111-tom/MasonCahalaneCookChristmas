@@ -13,7 +13,7 @@ import { sharper, unzip } from './sharper.js';
 import { makeWindy, windWeights, windDepth } from './wind.js';
 import { careful } from './xmas/blackbox.js';
 
-const BASE = './assets/things/', at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : ''), FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, ID = 'out-spruce', LIGHT = [1.85, 1.68, 1.28];
+const BASE = './assets/things/', at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : ''), FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, ID = 'out-spruce', LIGHT = [1.62, 1.55, 1.12];
 const get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(at(f)); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } } throw err; };
 const open = async (blob) => { const buf = await unzip(blob), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }, levels = (F) => F.j.levels.map(([width, height, k, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + F.j.at[k], l) }));
 let P = null, ON = null;      // (what's been fetched: its shape and its pictures; the one that's up)
