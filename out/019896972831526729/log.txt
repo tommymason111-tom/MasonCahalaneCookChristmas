@@ -1,0 +1,7 @@
+rl4 3s   says 2.9 Failed to load resource: the server responded with a status of 404 (Not Found)
+rl4 9s   says 8.4 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+rl4 10s title's button at 10.2 s, 50.4 MB
+rl4 12s   says 11.6 sharper: strips could not be checked
+rl4 16s   never answered 15.4 ://localhost:35107/assets/things/fir-street.tex?v=42d567915d
+rl4 16s last card at 16.1 s, 75.5 MB
+rl4 24s   never answered 24.0 ://localhost:35107/assets/things/fir-street.tex?v=42d567915d
