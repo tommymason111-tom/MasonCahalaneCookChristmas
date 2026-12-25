@@ -9,7 +9,7 @@ import { quality } from '../quality.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTex, signTex, signFits, fitText, FONT } from '../textures.js';
 import { NavGrid } from '../nav.js';
-import { GlowBatch } from './glow.js';
+import { GlowBatch } from './glow.js'; import { Air } from '../air.js';
 import { onLeave, step } from '../pace.js';
 import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
 import { nosed } from './fittings.js';
@@ -305,8 +305,8 @@ export class Kit {
     await this.mergeTexBoxes();
     await step(); this.zfixed = await this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
-    if (this.pools) this.pools.build(this.scene);
-    if (this.halos) this.halos.build(this.scene);
+    // (the halos, the pools of light, and room for whatever else hangs in the air (xmas/details_air.js): one draw)
+    if (this.pools || this.halos) { const A = this.air = new Air(this.halos ? this.halos.list : [], this.pools ? this.pools.list : [], { room: 240 }), m = A.build(this.scene); for (const g of [this.halos, this.pools]) if (g) g.mesh = m; }
     // merge the furniture in 12m patches (not one mesh for the whole level), so patches out of view aren't drawn
     const cells = new Map(), c = new THREE.Vector3();
     let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
@@ -350,7 +350,7 @@ export class Kit {
           p.position.copy(L.l.position); p.color.copy(L.l.color); p.distance = L.l.distance; p.intensity = L.l.intensity * p.userData.w; }
       };
     }
-    room.kitLights = { lamps: this.lamps, halos: this.halos, lights, windows: this.wxWindows };      // (weather.js: a warm pool under the outdoor lamps at night)
+    room.air = this.air; room.kitLights = { lamps: this.lamps, halos: this.halos, lights, windows: this.wxWindows };      // (weather.js: a warm pool under the outdoor lamps at night)
     room.nav = new NavGrid(room);
     room.tommySpots = room.nav.sampleSpots(spotCount);
     room.zfixed = this.zfixed;
