@@ -1,0 +1,17 @@
+dn_vr 10s SAYS sharper: strips could not be checked
+dn_vr 17s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7675}
+dn_vr 31s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+dn_vr 32s 
+SAID Forward to go, back to stop, sideways to steer
+BROKE page.evaluate: TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41703/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41703/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:41703/js/xmas/ouch.js:18:240)
+    at Local.stung (http://localhost:41703/js/xmas/npc.js?v=be4e253f42:115:225)
+    at Folk.hit (http://localhost:41703/js/xmas/dream/guns_folk.js?v=763d1acd54:28:277)
+    at Object.hit (http://localhost:41703/js/xmas/dream/guns_folk.js?v=763d1acd54:17:107)
+    at shoot (eval at evaluate (:311:30), <anonymous>:3:388)
+    at eval (eval at evaluate (:311:30), <anonymous>:6:23)
+    at async <anonymous
+dn_vr 32s errors 0
+dn_vr 32s PROBLEMS 1 warning sharper: strips could not be checked
