@@ -1,7 +1,7 @@
 // addpacks.mjs ROOT [write] : the three new ones packed just as tools/ready.mjs packs them; alder's compared with the one that's there
 import fs from 'fs'; import zlib from 'zlib'; import path from 'path'; import crypto from 'crypto';
 const ROOT = process.argv[2], write = process.argv[3] === 'write', src = fs.readFileSync(ROOT + '/js/ready.js', 'utf8'), READY = JSON.parse(src.slice(src.indexOf('export default ') + 15).trim().replace(/;$/, '')), T = fs.readFileSync(ROOT + '/tools/ready.mjs', 'utf8').split('\n');
-const L = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.dirname(process.argv[1]) + '/folk_recs.json.gz')));
+const L = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.dirname(process.argv[1]) + '/folk_recs.bin')));
 const line = (s) => { const l = T.find(x => x.startsWith(s)); if (!l) throw new Error('no ' + s); return l; };
 const short = eval('(' + line('const short = ').replace('const short = ', '').replace(/;\s*\/\/.*$/, '') + ')');
 const WHOLE = { u16: Uint16Array, u32: Uint32Array, i32: Int32Array }, gz = (b) => zlib.gzipSync(b, { level: 9 }).length;
