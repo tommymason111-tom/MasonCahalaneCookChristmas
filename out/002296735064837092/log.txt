@@ -3,3 +3,10 @@ E1b 51s old in 149 shaders, quality medium, headset true, version 2.128.0
 E1b 51s old opened after 51.3 s
 E1b 72s old FIRST 20 s, turning pictures 531 usual 19.1 one in 20 29.8 one in 100 42.5 worst 81 65 59 over 13.9 90.0% over 25 77 | gaps one in 100 84.1 worst 131
 E1b 92s old GARDEN 20 s, turning pictures 563 usual 14.9 one in 20 31.0 one in 100 43.5 worst 60 58 48 over 13.9 58.1% over 25 55 | gaps one in 100 107.5 worst 155
+E1b 132s old SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 3 pictures 1109 usual 16.5 one in 20 29.6 one in 100 38.8 worst 59 47 47 over 13.9 69.1% over 25 134 | gaps one in 100 83.4 worst 99
+E1b 163s new in 149 shaders, quality medium, headset true, version 2.129.0
+E1b 163s new opened after 31.4 s
+E1b 184s new FIRST 20 s, turning pictures 615 usual 16.3 one in 20 23.3 one in 100 29.0 worst 36 33 33 over 13.9 79.0% over 25 17 | gaps one in 100 63.4 worst 79
+E1b 204s new GARDEN 20 s, turning pictures 693 usual 12.2 one in 20 20.1 one in 100 25.1 worst 46 38 29 over 13.9 33.6% over 25 7 | gaps one in 100 63.9 worst 81
+E1b 244s new SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 3 pictures 1279 usual 13.4 one in 20 25.3 one in 100 33.5 worst 54 46 46 over 13.9 44.5% over 25 68 | gaps one in 100 74.4 worst 122
+E1b 244s PROBLEMS 1 warning sharper: strips could not be checked

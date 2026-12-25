@@ -1,0 +1,2 @@
+E1h 16s SAYS sharper: strips could not be checked
+E1h 104s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"6.9","first bad guy":"6.9","army":"50.1","five":"50.5"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 6141; pictures 1939, usual 15.7 one in 100 32.7
