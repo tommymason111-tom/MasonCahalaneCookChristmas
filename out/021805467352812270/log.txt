@@ -1,0 +1,24 @@
+nc 98s in ["mighty","powers true","in false","count Starting in 3 150.0 0 x0 wave 0 wait 44.0 fight false L  due 0 mighty walk up 0.0","no board yet"]
+nc 99s rows ["run ",2450,[["Whirrjacks",2],["Thumpjack",1],["Clatterjacks",2]],[["Best run","5 in a row"]]]
+nc 101s ON THE LAWN was going 0.0; NO BOARD end4.933333333333326 0.0 none walker:drop 0.1 none walker:leave 0.2 none walker:leave+walker:leap 1.6 none walker:leave+walker:land 1.8 arrow walker:leave+walker:land+walker:drop 2.4 arrow walker:leave+walker:look+walker:drop 3.2 none walker:leave+walker:look+walker:land 3.6 none walker:look+walker:land 3.7 none walker:come+walker:land 3.9 arrow walker:come+walker:look
+nc 101s SAYS SIM TypeError: Cannot read properties of null (reading 'things')
+    at window.POINT (eval at evaluate (:311:30), <anonymous>:8:73)
+    at J.run.fine (eval at evaluate (:311:30), <anonymous>:5:484)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:88)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27918:36)
+    at Object.onAnimationFrame [as callback] (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+    at onDeviceFrame (http://localhost:42305/__iwer.js:6264:42)
+nc 101s CON SIM TypeError: Cannot read properties of null (reading 'things')
+    at window.POINT (eval at evaluate (:311:30), <anonymous>:8:73)
+    at J.run.fine (eval at evaluate (:311:30), <anonymous>:5:484)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:88)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27918:36)
+    at Object.onAnimationFrame [as callback] (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+    at onDeviceFrame (h
+nc 101s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'root')
+    at window.PRESSED (eval at evaluate (:311:30), <anonymous>:5:560)
+    at async <anonymous>:337:30
+nc 101s PROBLEMS 1 error SIM TypeError: Cannot read properties of null (reading 'things')
+    at window.POINT (eval at evaluate (:311:30), <anonymous>:8:73)
+    at J.run.fine (eval at evaluate (:311:30), <anonymous>:5:484)
+    at loop (eval at e
