@@ -1,9 +1,0 @@
-b2_tables_2 0s python there after 0 s, cores 4
-b2_tables_2 648s [   0.6] house 314009
-[   0.6] lit by ['tables'] 8
-[ 319.5] flat things lit (992, 2048, 3)
-[ 646.9] air lit 207566
-b2_tables_2 648s back tables_2_air.npz 3810212
-b2_tables_2 648s back tables_2_flat.npz 3297249
-b2_tables_2 648s done in 648 s
-b2_tables_2 648s no errors
