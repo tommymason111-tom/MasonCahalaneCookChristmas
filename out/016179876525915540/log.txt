@@ -1,0 +1,58 @@
+NF3 18s 0.0     POP BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you.
+NF3 18s 1.9  Fennel: Aaah! You came out of the COATS!  [babble]
+NF3 18s 4.6  Fennel: I'm Fennel! Quick, have you got warm hands? The Snow Queen's FROZEN our lamp. Give it a rub!  [babble]
+NF3 18s 6.0     POP WARM UP THE LAMP! | Walk up to the frozen lamp post, or click it
+NF3 18s 6.8     (tap the lamp: true)
+NF3 18s 6.8  *** LAMP
+NF3 18s 7.3  Fennel: You did it! You DID it!  [babble]
+NF3 18s 9.6  Bramble: Ooh, the lamp's LIT! Bert! BERT! We've got company!  [babble]
+NF3 18s 13.3  *** sledge comes
+NF3 18s 13.3  Bert: Evening! Watch this. Best tail in the wood, this.  [babble]
+NF3 18s 16.9  Fennel: Shh! Bells. Oh no. It's HER.  [babble]
+NF3 18s 19.4  The Snow Queen: WHO... lit... that LAMP?  [babble]
+NF3 18s 22.0  The Snow Queen: YOU! With the warm hands! Did you even wipe your FEET?  [babble]
+NF3 18s 26.2  The Snow Queen: Right! That's it. MORE SNOW! Snow until EASTER!  [babble]
+NF3 18s 29.7  *** SNOWBALLS
+NF3 18s 29.7     POP SNOWBALL FIGHT! | Click the Snow Queen to throw one at her
+NF3 18s 29.7  Fennel: SNOWBALLS! Get her, get her, get her!  [babble]
+NF3 18s 31.6     you hit The Snow Queen
+NF3 18s 31.6  The Snow Queen: Ow! My HAIR!  [babble]
+NF3 18s 32.5     you hit The Snow Queen
+NF3 18s 33.4     you hit The Snow Queen
+NF3 18s 33.5  Bert: Ha ha! Bullseye!  [babble]
+NF3 18s 34.8  *** ROAR
+NF3 18s 37.1  The Snow Queen: Oh no. It's HIM. And I'd only just DONE the snow! Drive on. DRIVE ON!  [babble]
+NF3 18s 40.4  *** sledge goes
+NF3 18s 46.6  The Lion: Good evening, Tommy. Don't mind her. Nobody sent her a card.  [babble]
+NF3 18s 50.7  The Lion: You lit the lamp. Now, finish the job. Put your hand on my mane.  [babble]
+NF3 18s 52.3     POP STROKE THE LION | Click his mane, or walk right up to him
+NF3 18s 52.7     (stroke the lion: true)
+NF3 18s 53.4  *** BLOOM
+NF3 18s 55.1  The Lion: There. You see? You did that. Not me.  [babble]
+NF3 18s 58.4  Bramble: Don't let your dinner go cold, pet! They'll be wondering where you are!  [babble]
+NF3 18s 63.3     POP MERRY CHRISTMAS FROM THE WOOD! | Stay and chat, or throw some more snowballs. Home is back through the wardrobe
+NF3 18s 63.3  Fennel: Merry Christmas, TOMMY! Come back soon!  [babble]
+NF3 18s 67.2  Bert: Fish pie, anybody?  [babble]
+NF3 18s 67.4     POP HOME AGAIN! | You've still got snow on your shoes
+NF3 18s 67.4  --- home: on false sounds held 0/0
+NF3 18s 0.0     POP BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you.
+NF3 18s 1.9  Fennel: TOMMY! You came BACK! I knew it!  [babble]
+NF3 18s 5.0  The Lion: There you are. We kept the lamp lit.  [babble]
+NF3 18s 5.9  *** BLOOM
+NF3 18s 15.0  *** sledge comes
+NF3 18s 15.9  Bert: Uh-oh. Tummies in, everybody.  [babble]
+NF3 18s 20.4  The Snow Queen: You AGAIN! FEET!  [babble]
+NF3 18s 22.4  *** SNOWBALLS
+NF3 18s 22.4     POP SNOWBALL FIGHT! | Click the Snow Queen to throw one at her
+NF3 18s 23.9  The Snow Queen: Ow! My HAIR!  [babble]
+NF3 18s 24.4     you hit The Snow Queen
+NF3 18s 25.4     you hit The Snow Queen
+NF3 18s 26.1  The Snow Queen: How DARE you! That was COLD!  [babble]
+NF3 18s 26.3     you hit The Snow Queen
+NF3 18s 28.6  *** ROAR
+NF3 18s 30.5  The Snow Queen: Oh no. It's HIM. And I'd only just DONE the snow! Drive on. DRIVE ON!  [babble]
+NF3 18s 33.9  *** sledge goes
+NF3 18s 45.6     POP HOME AGAIN! | You've still got snow on your shoes
+NF3 18s 45.6  --- home: on false sounds held 0/0
+NF3 18s {"t":0,"pics":0,"bad":[],"raw":0,"live":true,"first":{"secs":67.4,"avg":0.91,"worst":35.7,"over12":1,"done":true,"rest":true,"keptDecoded":0},"second":{"secs":45.6,"avg":0.8,"worst":11.5,"over12":0,"done":true,"rest":true,"keptDecoded":0},"sounds":{"rustle":4,"det:rustle":16,"det:tick":13,"notify":4,"det:windchime":6,"wood:through (not here)":2,"gust":16,"wood:bleat (not here)":1,"boing":1,"wood:f1 (not here)":1,"crunch":222,"det:robin":5,"wood:f2 (not here)":1,"det:gull":9,"wood:lampon (not here)":1,"powerup":3,"wood:ice (not here)":1,"hit_glass":1,"wood:f14 (not here)":1,"hatch":1,"wood:m1 (not here)":1,"det:squeak":4,"det:wings":7,"wood:b1 (not here)":1,"det:tinkle":150,"det:chimeRod":89,"thwack":1,"land":7,"wood:sledge (not here)":2,"wood:f5 (not here)":1,"wood:q1 (not here)":1,"wood:q2 (not here)":1,"wood:q3 (not here)":1,"wood:blizzard (not here)":2,"wood:f6 (not here)":1,"throw":12,"wood:splat (not here)":12,"splat":12,"wood:q4 (not here)":2,"wood:b3 (not here)":1,"wood:roar (not here)":2,"roar":2,"wood:snort (not here)":2,"wood:snowfall (not here)":6,"wood:q7 (not here)":2,"wood:flee (not here)":2,"wood:l1 (not here)":1,"det:bark":1,"wood:l2 (not here)":1,"wood:rumble (not here)":1,"wood:bloom (not here)":2,"wood:l4 (not here)":1,"wood:m3 (not here)":1,"wood:f7 (not here)":1,"wood:b7 (not here)":1,"det:creak":2,"hit_cardboard":1,"wood:f8 (not here)":1,"wood:l6 (not here)":1,"det:ding":2,"det:plane":1,"wood:b2 (not here)":1,"wood:q8 (not here)":1,"wood:q5 (not here)":1,"det:coo":1}}
+NF3 18s PROBLEMS 2 warning sharper: strips could not be checked
