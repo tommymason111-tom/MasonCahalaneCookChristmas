@@ -1,3 +1,0 @@
-# root label N hz only seeds...
-S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; cd $S/crn; R=$1; L=$2; N=$3; hz=$4; only=$5; shift 5
-for sd in "$@"; do for T in 1 3; do TH=$S/thg ROOT=$R A="$T $sd $N $hz $only" nice -n 10 timeout 900 node --import ./reg.mjs hop.mjs 2>&1 | grep --line-buffered "T[13] \|secs\|rror" | grep --line-buffered -v "MODULE_NOT\|meshopt" > $S/crn/out_${L}_${T}_$sd.txt & done; wait; done
