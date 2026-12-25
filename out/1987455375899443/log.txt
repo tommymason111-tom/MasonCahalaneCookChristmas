@@ -1,0 +1,4 @@
+q2ipyes 7s title {"asks":0,"title":true,"ls":[null,null]}
+q2ipyes 8s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[33,164,364,46],"ear":"flex"}
+q2ipyes 11s switch 1 {"cls":"setrow row","say":"","ls":"0","asks":0,"open":0}
+q2ipyes 11s switch 2 {"cls":"setrow row on","say":"","ls":"1","asks":1,"open":0}
