@@ -1,0 +1,9 @@
+fjs 33s {"q":"medium","build":"medium","doors":["the bathroom door","the spare room door","Grandad's office door","the en-suite door","the box room door","the garden room door (left)","the garden room door (right)","Grandad's door","the sideboard","a sideboard drawer","a cupboard","the oven","the microwave","the fridge","a drawer","Nan's wardrobe","the cupboard over the bed","a wardrobe","the wardrobe","the bathroom cabinet","the washing machine","the tumble dryer","the oak cupboard","the drinks fridge","Grandad's toolbox","Grandad's shed"]}
+fjs 40s dine draws 146 triangles 390670 
+fjs 43s fire draws 264 triangles 648102 
+fjs 46s kitch draws 208 triangles 537291 
+fjs 48s nan draws 161 triangles 322243 
+fjs 50s spare draws 192 triangles 458032 
+fjs 52s study draws 169 triangles 477086 
+fjs 52s memory {"geometries":481,"textures":347}
+fjs 52s PROBLEMS 1 warning sharper: strips could not be checked
