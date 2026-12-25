@@ -14,3 +14,10 @@ s1iphone 94s sheds {"eye":[-6.8,1.6,-10.5],"faces":[[23,52,83],[40,124,193]],"wa
 s1iphone 100s drive {"eye":[-10.2,1.6,-3],"faces":[[24,60,112],[44,140,198]],"wall":[30,144,149],"floor":[117,150,206],"ceil":[13,105,117],"thing":[10,137,165],"all":[55,144,197],"burnt":0,"black":0.2,"dim":4}
 s1iphone 106s front {"eye":[1.2,1.6,6.44],"faces":[[38,121,189],[22,52,82]],"wall":[6,29,45],"floor":[68,96,124],"ceil":null,"thing":[12,51,75],"all":[13,81,112],"burnt":0,"black":4.7,"dim":19.9}
 s1iphone 112s porch {"eye":[0.1,2.25,4],"faces":[[43,144,202],[33,120,190]],"wall":[13,163,176],"floor":[36,49,113],"ceil":[10,117,161],"thing":[9,18,177],"all":[13,106,175],"burnt":0,"black":2,"dim":16.6}
+s1iphone 118s back_door {"eye":[0.4,1.93,-6.2],"faces":[[23,55,87],[26,63,112]],"wall":[24,202,241],"floor":[143,173,207],"ceil":[13,115,195],"thing":[33,148,204],"all":[32,172,240],"burnt":0,"black":1.5,"dim":4.5}
+s1iphone 123s deck_front {"eye":[7,2.25,4.3],"faces":[[35,100,190],[42,141,203]],"wall":[11,143,150],"floor":[34,56,164],"ceil":[7,16,175],"thing":[10,49,179],"all":[11,117,155],"burnt":0,"black":5.6,"dim":12.2}
+s1iphone 129s dining {"eye":[2.4,2.25,1],"faces":[[51,99,143],[38,88,130]],"wall":[28,135,225],"floor":[94,171,205],"ceil":[107,176,218],"thing":[49,126,236],"all":[37,150,224],"burnt":0,"black":1.5,"dim":4}
+s1iphone 135s kitchen_far {"eye":[2,2.25,-4],"faces":[[53,122,168],[43,103,155]],"wall":[15,72,186],"floor":[70,157,200],"ceil":[81,165,202],"thing":[30,88,237],"all":[25,109,219],"burnt":0,"black":2.9,"dim":6.6}
+s1iphone 141s walkway {"eye":[-3,1.6,-6.6],"faces":[[24,55,86],[25,61,112]],"wall":[64,233,242],"floor":[140,172,209],"ceil":[9,63,112],"thing":[25,94,223],"all":[71,191,241],"burnt":0,"black":0.5,"dim":2.1}
+s1iphone 141s PROBLEMS 14 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
