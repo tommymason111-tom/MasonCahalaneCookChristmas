@@ -17,7 +17,7 @@ export const MOST = 9, K = {
   2: { W: 1.8, L: 4.5, H: 1.44, kg: 1350, front: 1.42, rear: -1.28, track: 0.779, r: 0.318, eye: [-0.3614, 1.21, -0.11], lamps: [[0.6643, 0.68, 2.08], [0.62, 0.88, -2.16]] },
   3: { W: 1.86, L: 4.34, H: 1.625, kg: 1550, front: 1.3, rear: -1.31, track: 0.8, r: 0.35, eye: [-0.3691, 1.335, -0.17], lamps: [[0.7369, 0.80, 2.02], [0.7514, 0.93, -2.07]] },
   4: { W: 1.63, L: 3.54, H: 1.495, kg: 940, front: 1.165, rear: -1.195, track: 0.708, r: 0.283, eye: [-0.3356, 1.23, -0.142], lamps: [[0.5564, 0.70, 1.66], [0.6667, 0.88, -1.64]] } };
-const FILES = '1';      // (drivers.mjs writes this: the files' own fingerprint)
+const FILES = '97c36c8fbd';      // (drivers.mjs writes this: the files' own fingerprint)
 const NEAR = 29, FAR = 150, CLEAR = 19, CLOSE = 7, BIG = 2.5, QUADS = 11, step01 = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };      // (NEAR, CLEAR, CLOSE, BIG: seein.js's own)
 const _m = new THREE.Matrix4(), _c = new THREE.Color(), _e = new THREE.Euler(0, 0, 0, 'YXZ'), _p = new THREE.Vector3(), _d = new THREE.Vector3(), _s = new THREE.Matrix4();
 const kind = Object.values(K).map(k => new THREE.Vector4(k.front, k.rear, k.r, k.track));
@@ -62,6 +62,7 @@ function softs() {
         float k = ( 1.0 - vT.x * under ) * ( 1.0 - vT.y * cast ); gl_FragColor = vec4( 0.0, 0.0, 0.0, sh( k ) ); }` });
   m.name = 'traffic: soft'; const o = new THREE.Mesh(g, m); o.name = 'traffic: shadows and lamps'; o.renderOrder = 2; o.frustumCulled = false; o.raycast = () => {}; o.userData.live = true; void l; return { o, g, m, at, n: 0 }; }
 
+const furthest = (a, b) => b.far - a.far, _l = new THREE.Vector3(), SIDES = [-1, 1];
 export class Look {
   constructor(g, o) { this.g = g; this.o = o; this.dead = false; this.wheels = Array.from({ length: MOST }, () => new THREE.Vector4(0, 0, 1, -1)); this.pose = Array.from({ length: MOST }, () => new THREE.Vector4()); this.top = Array.from({ length: MOST }, () => new THREE.Color(1, 1, 1)); this.hair = Array.from({ length: MOST }, () => new THREE.Color(1, 1, 1)); this.G = null; this.L = []; this.order = []; this.has = [false, false, false]; this.night = 0; this.sunk = 1; this.count = { near: 0, far: 0 }; this.slot = new Array(MOST).fill(null); }
   get see() { return this.g.room.seein; }
@@ -86,8 +87,8 @@ export class Look {
 
   // ---------------------------------------------------------------- each picture
   show(cars, day) {
-    if (!this.S || this.dead) return; if (!this.G) this.join(); const cam = this.o.camera, e = cam.getWorldPosition(_p); cam.getWorldDirection(_d); const l = Math.hypot(_d.x, _d.z) || 1, fx = _d.x / l, fz = _d.z / l, up = Math.abs(_d.y) > 0.62, G = this.G, F = this.F, D = this.D, S = this.S; let near = 0, far = 0, who = 0, n = 0; const O = this.order; O.length = 0; this.night = day.night;
-    for (const c of cars) { const i = c.i, dx = c.x - e.x, dz = c.z - e.z, d = Math.hypot(dx, dz), on = d < FAR && (up ? d < 60 : dx * fx + dz * fz > 0.3 * d - 6); c.seen = on; c.far = d; const W = this.wheels[i], ids = on && d < NEAR + (c.fine ? 2 : 0) ? this.kindOf(c.n) : null; c.fine = !!ids; const mine = on && !c.apart;
+    if (!this.S || this.dead) return; if (!this.G) this.join(); const cam = this.o.camera, e = cam.getWorldPosition(_p); cam.getWorldDirection(_d); const l = Math.hypot(_d.x, _d.z) || 1, fx = _d.x / l, fz = _d.z / l, up = Math.abs(_d.y) > 0.62, G = this.G, F = this.F, D = this.D, S = this.S; let near = 0, far = 0, who = 0, n = 0, had = 0; const O = this.order; O.length = 0; this.night = day.night;
+    for (const c of cars) { const i = c.i, dx = c.x - e.x, dz = c.z - e.z, d = Math.hypot(dx, dz), on = d < FAR && (up ? d < 60 : dx * fx + dz * fz > 0.3 * d - 6); c.seen = on; c.far = d; had |= 1 << i; const W = this.wheels[i], ids = on && d < NEAR + (c.fine ? 2 : 0) ? this.kindOf(c.n) : null; c.fine = !!ids; const mine = on && !c.apart;
       W.set(c.spin % 6.2831853, c.st, c.fine && !c.apart ? BIG : 1, c.fine || c.apart ? c.n - 1 : -1); if (!on) { this.hide(i); if (c.apart) c.group.visible = false; continue; }
       _m.makeRotationFromEuler(_e.set(c.tip + c.nose, c.ry, c.lean)).setPosition(c.x, c.y, c.z); if (c.apart) { c.group.visible = true; c.group.matrixWorldNeedsUpdate = true; }
       if (mine && ids) { near++; _s.copy(_m); const q = _s.elements; for (let k = 0; k < 11; k++) if (k !== 3 && k !== 7) q[k] *= BIG; const close = c.close = d < CLOSE + (c.close ? 1.5 : 0); G.out.setMatrixAt(i, _s); G.inn.setMatrixAt(i, _s); this.shape(G.out, i, ids.out); this.shape(G.inn, i, close ? ids.whole : ids.light); if (this.slot[i] !== c) { this.slot[i] = c; G.out.setColorAt(i, _c.fromArray(c.lot.col)); F.setColorAt(i, _c); } G.out.setVisibleAt(i, true); G.inn.setVisibleAt(i, true); F.setVisibleAt(i, false); c.glassM = c.glassM || new THREE.Matrix4(); c.glassM.copy(_s); O.push(c); }
@@ -95,21 +96,22 @@ export class Look {
       // whoever's driving. (Through black glass there's nobody to be seen)
       if (D && c.who && ids && d < NEAR - 3) { who++; const E = c.C.eye; _s.makeTranslation(E[0], E[1] + (c.who.drop || 0), E[2]).premultiply(_m); { const q = _s.elements; for (let k = 0; k < 11; k++) if (k !== 3 && k !== 7) q[k] *= 1.0; } D.setMatrixAt(i, _s); this.shape(D, i, this.who[c.who.m].id); D.setVisibleAt(i, true); this.pose[i].set(c.yaw, c.nod, c.fist, c.shake); this.top[i].copy(c.who.top); this.hair[i].copy(c.who.hair); } else if (D) D.setVisibleAt(i, false);
       n = this.soft(c, d, n, day); }
-    for (let i = 0; i < MOST; i++) if (!cars.some(c => c.i === i)) { this.hide(i); this.slot[i] = null; }
+    for (let i = 0; i < MOST; i++) if (!(had >> i & 1)) { this.hide(i); this.slot[i] = null; }
     // (the glass the furthest first, and as black as seein.js would have it)
-    if (G) { O.sort((a, b) => b.far - a.far); for (let j = 0; j < MOST; j++) { const c = O[j]; if (!c) { G.glass.setVisibleAt(j, false); continue; } const dk = step01(CLEAR, NEAR - 1, c.far), k = 1 - dk * dk; G.glass.setMatrixAt(j, c.glassM); this.shape(G.glass, j, this.kindOf(c.n).glass); G.glass.setVisibleAt(j, true); G.glass.setColorAt(j, _c.setRGB(k, k, k)); } G.out.visible = G.inn.visible = G.glass.visible = near > 0; }
+    if (G) { O.sort(furthest); for (let j = 0; j < MOST; j++) { const c = O[j]; if (!c) { G.glass.setVisibleAt(j, false); continue; } const dk = step01(CLEAR, NEAR - 1, c.far), k = 1 - dk * dk; G.glass.setMatrixAt(j, c.glassM); this.shape(G.glass, j, this.kindOf(c.n).glass); G.glass.setVisibleAt(j, true); G.glass.setColorAt(j, _c.setRGB(k, k, k)); } G.out.visible = G.inn.visible = G.glass.visible = near > 0; }
     F.visible = far > 0; if (D) D.visible = who > 0; this.count.near = near; this.count.far = far; S.g.instanceCount = n; S.o.visible = n > 0; if (n) for (const k in S.at) { const a = S.at[k]; a.clearUpdateRanges(); a.addUpdateRange(0, n * 4); a.needsUpdate = true; } }
   shape(b, i, id) { if (b.getGeometryIdAt(i) !== id) { b.setGeometryIdAt(i, id); b._visibilityChanged = true; } }
   hide(i, far = false) { const G = this.G; if (G) { G.out.setVisibleAt(i, false); G.inn.setVisibleAt(i, false); } this.F.setVisibleAt(i, false); if (this.D && !far) this.D.setVisibleAt(i, false); }
   one(n, x, y, z, what, a, b, c, d, r, g, bl, w = 0) { const A = this.S.at; let k = n * 4; const p = A.at.array, q = A.box.array, t = A.tint.array; p[k] = x; q[k] = a; t[k++] = r; p[k] = y; q[k] = b; t[k++] = g; p[k] = z; q[k] = c; t[k++] = bl; p[k] = what; q[k] = d; t[k] = w; return n + 1; }
+  spot(c, u, v, h) { const s = Math.sin(c.ry), k = Math.cos(c.ry); return _l.set(c.x + u * k + v * s, c.y + h - v * Math.sin(c.tip + c.nose), c.z - u * s + v * k); }
   soft(c, d, n, day) {
-    const s = Math.sin(c.ry), k = Math.cos(c.ry), C = c.C, y = c.y; if (d < 80) n = this.one(n, c.x, y + 0.03, c.z, 1, s, k, C.W / 2, C.L / 2, 0.72, 0.62 * day.sun, 0);
-    const [P, Q] = C.lamps, e = this.o.camera ? _p : null, fwd = (e.x - c.x) * s + (e.z - c.z) * k, nt = day.night, on = c.on; if (d > 120 || !on) return n; const at = (u, v, h) => { _d.set(c.x + u * k + v * s, y + h - v * Math.sin(c.tip + c.nose), c.z - u * s + v * k); return _d; };
+    const s = Math.sin(c.ry), k = Math.cos(c.ry), C = c.C, y = c.y; if (d < 80) n = this.one(n, c.x, y + 0.03, c.z, 1, s, k, C.W / 2, C.L / 2, c.apart ? 0 : 0.72, 0.62 * day.sun, 0);      // (one that's been knocked has the family cars' own shadow under it)
+    const [P, Q] = C.lamps, e = this.o.camera ? _p : null, fwd = (e.x - c.x) * s + (e.z - c.z) * k, nt = day.night, on = c.on; if (d > 120 || !on) return n;
     if (nt > 0.15) n = this.one(n, c.x + s * (C.L / 2 - 0.1), y + 0.035, c.z + k * (C.L / 2 - 0.1), 2, s, k, 3.2, 13, 0.62 * nt, 0.55 * nt, 0.42 * nt);
-    const blink = c.ind && (c.t % 0.72) < 0.4 ? 1 : 0; for (const g of [-1, 1]) {
-      if (fwd > -0.5) { const v = at(g * P[0], P[2], P[1]), b = 0.30 + 1.1 * nt, z = 0.13 + 0.22 * nt; if (d < 90) n = this.one(n, v.x, v.y, v.z, 0, z, 0, 0, 0, b, b * 0.93, b * 0.78); if (blink && (c.ind === 2 || c.ind === g)) { const v = at(g * (P[0] + 0.10), P[2] - 0.08, P[1] - 0.03); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } }
-      if (fwd < 0.5) { const b = Math.max(c.brake, 0.45 * nt); if (b > 0.05) { const v = at(g * Q[0], Q[2], Q[1]); n = this.one(n, v.x, v.y, v.z, 0, 0.12 + 0.08 * c.brake + 0.06 * nt, 0, 0, 0, 1.35 * b, 0.05 * b, 0.03 * b); } if (blink && (c.ind === 2 || c.ind === g)) { const v = at(g * Q[0], Q[2] - 0.01, Q[1] - 0.1); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } } }
-    if (c.rev && fwd < 0.5) { const v = at(0.45, Q[2] - 0.02, Q[1] - 0.12); n = this.one(n, v.x, v.y, v.z, 0, 0.11, 0, 0, 0, 0.8, 0.8, 0.78); } return n; }
+    const blink = c.ind && (c.t % 0.72) < 0.4 ? 1 : 0; for (const g of SIDES) {
+      if (fwd > -0.5) { const v = this.spot(c, g * P[0], P[2], P[1]), b = 0.30 + 1.1 * nt, z = 0.13 + 0.22 * nt; if (d < 90) n = this.one(n, v.x, v.y, v.z, 0, z, 0, 0, 0, b, b * 0.93, b * 0.78); if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * (P[0] + 0.10), P[2] - 0.08, P[1] - 0.03); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } }
+      if (fwd < 0.5) { const b = Math.max(c.brake, 0.45 * nt); if (b > 0.05) { const v = this.spot(c, g * Q[0], Q[2], Q[1]); n = this.one(n, v.x, v.y, v.z, 0, 0.12 + 0.08 * c.brake + 0.06 * nt, 0, 0, 0, 1.35 * b, 0.05 * b, 0.03 * b); } if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * Q[0], Q[2] - 0.01, Q[1] - 0.1); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } } }
+    if (c.rev && fwd < 0.5) { const v = this.spot(c, 0.45, Q[2] - 0.02, Q[1] - 0.12); n = this.one(n, v.x, v.y, v.z, 0, 0.11, 0, 0, 0, 0.8, 0.8, 0.78); } return n; }
 
   // ---------------------------------------------------------------- one that's been hit: shapes of its own, that can be dented (crash_fx.js)
   solo(c) { if (c.apart) return true; const see = this.see && this.see.pieces('pc-car-' + c.n); if (!see) return false; const m = c.paint = rolling(see.paint, this.wheels, c.i), o = new THREE.InstancedMesh(see.out, m, 1); o.setMatrixAt(0, _m.identity()); o.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(c.lot.col), 3); o.receiveShadow = true; const add = (q, to) => { q.name = 'knocked car'; q.frustumCulled = false; q.raycast = () => {}; q.userData.live = true; to.add(q); return q; }; add(o, c.out); add(new THREE.Mesh(see.glass, see.pane), c.out).renderOrder = 3; add(new THREE.Mesh(see.inn, see.plain), c.body).receiveShadow = true; this.g.scene.add(c.group); c.apart = true; return true; }

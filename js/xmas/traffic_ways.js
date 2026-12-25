@@ -14,7 +14,7 @@
 const STEP = 0.8, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), GRIP = 1.7, EASE = 1.3, TOP = 6.6;      // (metres a second: 15 mph. The sign says 5)
 const V3 = { x: 0, z: 0, set(x, y, z) { this.x = x; this.z = z; return this; } };
 // where something stands a bit into the road (found by trying a car at every metre of every one): that lane, from here to there along it, goes this much nearer the middle
-const ROUND = { 33: [[197, 205, 0.25]], 34: [[112, 124, 0.38]], 47: [[247, 261, 0.36], [315, 327, 0.2]], 52: [[48, 62, 0.62]], 55: [[8, 17, 0.32]], 107: [[274, 280, 0.2]] };
+const ROUND = { 33: [[197, 205, 0.25]], 34: [[112, 124, 0.38]], 47: [[247, 261, 0.36], [315, 327, 0.2]], 52: [[48, 62, 0.3], [79, 111, 0.24]], 53: [[105, 138, 0.5]], 55: [[8, 19, 0.32]], 72: [[16, 22, 0.4]], 107: [[274, 280, 0.2]], 172: [[15, 23, 0.16]] };      // (52 and 53: past Nan's own front, where the family leave theirs in the road)
 
 // evenly spaced points along a line of them, with which way it goes at each, and how sharply it bends
 function even(X, Z, m) {
