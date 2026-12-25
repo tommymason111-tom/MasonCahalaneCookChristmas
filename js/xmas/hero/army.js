@@ -65,7 +65,7 @@ export class Army {
   get here() { let n = 0; for (const M of this.R.L) if (M.A === this && M.f.alive && !M.quit) n++; return n; }
 
   // ---------------------------------------------------------------- what's shouted, and what's said
-  hail(which) { let M = this.boss; if (!M || !M.f.alive || M.quit) M = this.boss = this.R.L.find(q => q.A === this && q.f.alive && !q.quit) || null; if (!M) return; const L = HAIL[which], i = this[which + 'N'] = ((this[which + 'N'] ?? (Math.random() * L.length | 0)) + 1) % L.length; sound('hail', M.f.pos, 1, 1.5); this.word(M, L[i], '#ffe9b0', 2.6); }
+  hail(which) { const X = this.H.radio; if (X && !X.hail(which)) return; let M = this.boss; if (!M || !M.f.alive || M.quit) M = this.boss = this.R.L.find(q => q.A === this && q.f.alive && !q.quit) || null; if (!M) return; const L = HAIL[which], i = this[which + 'N'] = ((this[which + 'N'] ?? (Math.random() * L.length | 0)) + 1) % L.length; sound('hail', M.f.pos, 1, 1.5); this.word(M, L[i], '#ffe9b0', 2.6); }
   word(M, text, hue = '#ffffff', secs = 1.8, size = 0.24) { const W = this.H.g.words, p = M.f.pos; if (W) W.show(text, _a.set(p.x, Math.max(p.y, M.f.mid.y - 0.98) + 2.15, p.z), hue, size, secs, 'army'); }
   says(k, o, M) { const n = FOR[k]; if (!n || (M && M.quit && n !== true)) return; if (k === 'raid.rip' && M && !M.f.armed && M.f.has.head && M.f.has.armL && M.f.has.armR && M.f.has.legL && M.f.has.legR) { this.H.say('army.gun', o); return; } this.H.say(n === true ? k : n, o); }
   bounced() { this.H.say('army.bounce'); } netted() { this.H.say('army.net', { must: true }); }
