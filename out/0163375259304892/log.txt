@@ -1,3 +1,0 @@
-PCL 19s console sharper: strips could not be checked
-PCL 49s pictures 8
-PCL 49s PROBLEMS 1 warning sharper: strips could not be checked
