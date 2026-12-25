@@ -65,7 +65,7 @@ function* corners(W) {
       if (all) w.meet[e] = [...got]; } }
 }
 
-const N = 128, _s = new THREE.Sphere(), _e = new THREE.Vector3(), vx = new Float64Array(12), vy = new Float64Array(12), vw = new Float64Array(12), ve = new Uint8Array(8), tx = new Float64Array(12), ty = new Float64Array(12), tw = new Float64Array(12), te = new Uint8Array(8), px = new Float64Array(12), py = new Float64Array(12);
+const N = 128, EDGE = 1 - 2 / N, _s = new THREE.Sphere(), _e = new THREE.Vector3(), vx = new Float64Array(12), vy = new Float64Array(12), vw = new Float64Array(12), ve = new Uint8Array(8), tx = new Float64Array(12), ty = new Float64Array(12), tw = new Float64Array(12), te = new Uint8Array(8), px = new Float64Array(12), py = new Float64Array(12);
 const LOTS = /^(loose|mover|door)-batch$/, _box = new THREE.Box3(), NOBODY = [], NONE = new Float32Array(0), _m = new THREE.Matrix4(), eA = new Float64Array(12), eB = new Float64Array(12), eC = new Float64Array(12), P3 = [0, 0, 0];
 // how much bigger than it is a thing's box is taken to be. A handle set right into a wall's face, and a panel drawn a touch nearer than it is so
 // it doesn't flicker on its door (polygonOffset), can both show at the very edge of the wall they're on. And a shader of its own may move it: a leaf in the wind
@@ -79,7 +79,7 @@ const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = 
 function alike(A, d, n) { for (let i = 0; i < n; i++) if (A[i] !== d[i]) return false; return true; }
 function over(A, d, n) { for (let i = 0; i < n; i++) d[i] = A[i]; }
 export class Walls {
-  constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1;
+  constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1; this.ring = false;      // (ring: the squares all round a thing have to be covered as well: bits.js, for a piece of one)
     this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N), v0: -1, v1: 1, v2: -1, v3: 1 })); this.box = null; }
   *find(scene) {
     const planes = new Map(), list = [], all = [];
@@ -132,12 +132,13 @@ export class Walls {
   }
   // (the house all in front of you, and not filling the view: this eye's chart is made of just where it is. v0..v3: the edges of the view, on that chart)
   // (from across the park, with other homes in the way of it: her gardens and the cars as well, or anything that's half in the garden is off the edge of the chart)
+  // (the chart's a square wider than the view all the way round, so what's right at the edge of the view has something past it to go by as well: hidesBox)
   closeUp(e) {
-    e.v0 = e.v2 = -1; e.v1 = e.v3 = 1; const m = e.m, H = this.box; let B = H; if (H && this.behind.length > 1 && this.behind[1].way > 1 && Math.hypot(Math.max(0, H[0] - e.at[0], e.at[0] - H[3]), Math.max(0, H[2] - e.at[2], e.at[2] - H[5])) > 45) { B = this.wide || (this.wide = []); B[0] = H[0] - 7; B[1] = -0.4; B[2] = H[2] - 12; B[3] = H[3] + 7; B[4] = H[4] + 2.2; B[5] = H[5] + 15; } let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; if (!B) return;
+    const m = e.m; for (let c = 0; c < 16; c += 4) { m[c] *= EDGE; m[c + 1] *= EDGE; } e.v0 = e.v2 = -EDGE; e.v1 = e.v3 = EDGE; const H = this.box; let B = H; if (H && this.behind.length > 1 && this.behind[1].way > 1 && Math.hypot(Math.max(0, H[0] - e.at[0], e.at[0] - H[3]), Math.max(0, H[2] - e.at[2], e.at[2] - H[5])) > 45) { B = this.wide || (this.wide = []); B[0] = H[0] - 7; B[1] = -0.4; B[2] = H[2] - 12; B[3] = H[3] + 7; B[4] = H[4] + 2.2; B[5] = H[5] + 15; } let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; if (!B) return;
     for (let i = 0; i < 8; i++) { const x = B[i & 1 ? 3 : 0], y = B[i & 2 ? 4 : 1], z = B[i & 4 ? 5 : 2], w = m[3] * x + m[7] * y + m[11] * z + m[15]; if (w < this.nw) return; const u = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, v = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
     if (x0 < -1) x0 = -1; if (x1 > 1) x1 = 1; if (y0 < -1) y0 = -1; if (y1 > 1) y1 = 1; if (x1 - x0 < 1e-5 || y1 - y0 < 1e-5 || x1 - x0 > 1) return;
-    const sx = 2 / (x1 - x0), sy = 2 / (y1 - y0), ox = -(x0 + x1) / 2 * sx, oy = -(y0 + y1) / 2 * sy; for (let c = 0; c < 16; c += 4) { m[c] = m[c] * sx + m[c + 3] * ox; m[c + 1] = m[c + 1] * sy + m[c + 3] * oy; }
-    e.v0 = ox - sx; e.v1 = ox + sx; e.v2 = oy - sy; e.v3 = oy + sy;
+    const sx = 2 * EDGE / (x1 - x0), sy = 2 * EDGE / (y1 - y0), ox = -(x0 + x1) / 2 * sx, oy = -(y0 + y1) / 2 * sy; for (let c = 0; c < 16; c += 4) { m[c] = m[c] * sx + m[c + 3] * ox; m[c + 1] = m[c + 1] * sy + m[c + 3] * oy; }
+    e.v0 = ox - sx * EDGE; e.v1 = ox + sx * EDGE; e.v2 = oy - sy * EDGE; e.v3 = oy + sy * EDGE;
   }
   faces(w, e) { if ((e.at[w.x] - w.c) * w.d < 0.01) return false; const L = w.srcs; for (let i = 0; i < L.length; i++) if (!L[i].ok) return false; return true; }
   // one wall on to one eye's chart: each square it covers all of gets how far away it is there (1 / distance, the furthest in that square)
@@ -168,7 +169,8 @@ export class Walls {
       if (!infront) continue; if (infront < 8) return false;
       if (x1 < E.v0 || y1 < E.v2 || x0 > E.v1 || y0 > E.v3) continue;      // (not in this eye's view at all)
       if (x0 < E.v0) x0 = E.v0; if (x1 > E.v1) x1 = E.v1; if (y0 < E.v2) y0 = E.v2; if (y1 > E.v3) y1 = E.v3; if (x0 < -1.0001 || x1 > 1.0001 || y0 < -1.0001 || y1 > 1.0001) return false;      // (some of it's in view past the edge of the chart, where there's no wall to be behind)
-      const l = Math.max(0, Math.floor((x0 * 0.5 + 0.5) * N - 0.01)), r = Math.min(N - 1, Math.floor((x1 * 0.5 + 0.5) * N + 0.01)), t = Math.max(0, Math.floor((y0 * 0.5 + 0.5) * N - 0.01)), d = Math.min(N - 1, Math.floor((y1 * 0.5 + 0.5) * N + 0.01)); near *= 1.0005;
+      let l = Math.max(0, Math.floor((x0 * 0.5 + 0.5) * N - 0.01)), r = Math.min(N - 1, Math.floor((x1 * 0.5 + 0.5) * N + 0.01)), t = Math.max(0, Math.floor((y0 * 0.5 + 0.5) * N - 0.01)), d = Math.min(N - 1, Math.floor((y1 * 0.5 + 0.5) * N + 0.01)); near *= 1.0005;
+      if (this.ring) { if (l > 0) l--; if (r < N - 1) r++; if (t > 0) t--; if (d < N - 1) d++; }
       for (let y = t; y <= d; y++) for (let o = y * N + l, z = y * N + r; o <= z; o++) if (far[o] < near) return false; }
     return true;
   }
