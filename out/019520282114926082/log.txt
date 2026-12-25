@@ -1,1 +1,14 @@
 cm_oi2 9s SAYS sharper: strips could not be checked
+cm_oi2 38s {"cx":-273.6,"cz":73.5,"came":0,"cast":8,"xr":false}
+cm_oi2 55s stood: 149 pictures; work middle 10.2 1in20 13.3 worst 20; gap middle 20 1in20 27 worst 42; over 20 ms of work: 1
+cm_oi2 55s grab: 91 pictures; work middle 10.5 1in20 14.9 worst 23; gap middle 19 1in20 24 worst 34; over 20 ms of work: 1
+cm_oi2 55s thrown: 466 pictures; work middle 10.0 1in20 14.3 worst 23; gap middle 18 1in20 23 worst 33; over 20 ms of work: 3
+cm_oi2 55s after: 148 pictures; work middle 9.5 1in20 13.5 worst 16; gap middle 17 1in20 22 worst 26; over 20 ms of work: 0
+cm_oi2 55s physics alone, ms a step: grab average 0.68 1in100 3.9 worst 8.9; thrown average 0.68 1in100 2.0 worst 2.7; after average 0.59 1in100 1.1 worst 1.7
+cm_oi2 55s stood: 267 steps; worst: 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0), 0.2 ms (0 sums, 0 touching, solving 0.0); most sums 0
+cm_oi2 55s grab: 160 steps; worst: 8.9 ms (174 sums, 8 touching, solving 3.1), 3.9 ms (177 sums, 9 touching, solving 0.9), 1.8 ms (180 sums, 10 touching, solving 1.0), 1.6 ms (162 sums, 4 touching, solving 0.7), 1.6 ms (189 sums, 13 touching, solving 0.9); most sums 189
+cm_oi2 55s thrown: 776 steps; worst: 2.7 ms (285 sums, 45 touching, solving 1.4), 2.7 ms (252 sums, 34 touching, solving 1.1), 2.6 ms (171 sums, 7 touching, solving 1.1), 2.5 ms (279 sums, 43 touching, solving 1.2), 2.5 ms (198 sums, 16 touching, solving 0.8); most sums 294
+cm_oi2 55s after: 243 steps; worst: 1.7 ms (216 sums, 22 touching, solving 0.5), 1.1 ms (213 sums, 21 touching, solving 0.3), 1.1 ms (228 sums, 26 touching, solving 0.4), 1.1 ms (255 sums, 35 touching, solving 0.3), 1.1 ms (213 sums, 21 touching, solving 0.5); most sums 261
+cm_oi2 55s nearest two 0.64 m apart, furthest from the middle 0.98
+cm_oi2 55s most down at once 3 of the family; most of the others down at once 0
+cm_oi2 55s PROBLEMS 1 warning sharper: strips could not be checked
