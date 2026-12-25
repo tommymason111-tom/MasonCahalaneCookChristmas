@@ -53,3 +53,8 @@ ny_a1 82s console WebGL: INVALID_OPERATION: useProgram: program not valid
 ny_a1 83s console WebGL: INVALID_OPERATION: useProgram: program not valid
 ny_a1 84s console WebGL: INVALID_OPERATION: useProgram: program not valid
 ny_a1 84s console WebGL: INVALID_OPERATION: useProgram: program not valid
+ny_a1 85s console WebGL: INVALID_OPERATION: useProgram: program not valid
+ny_a1 86s console WebGL: INVALID_OPERATION: useProgram: program not valid
+ny_a1 87s console WebGL: INVALID_OPERATION: useProgram: program not valid
+ny_a1 88s console WebGL: INVALID_OPERATION: useProgram: program not valid
+ny_a1 90s console WebGL: INVALID_OPERATION: useProgram: program not valid
