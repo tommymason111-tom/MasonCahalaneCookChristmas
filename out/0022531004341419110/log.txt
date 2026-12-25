@@ -12,3 +12,11 @@ frc1 262s SAYS hero, pictures foe Error: not made from this foe_col.webp
     at async Object.shape (http://localhost:43667/js/xmas/hero/foe_shape.js?v=c730936490:36:28)
     at async Foes.load (http://localhost:43667/js/xmas/hero/foe.js?v=31c0db8d92:39:15)
     at async http://localhost:43667/js/xmas/hero/raid.js?v=174cdc3ae7:53:85
+frc1 297s SAYS hero, pictures army_foot Error: not made from this army_foot_col.webp
+    at packed (http://localhost:43667/js/xmas/hero/foe_shape.js?v=c730936490:29:266)
+    at async pics (http://localhost:43667/js/xmas/hero/foe_shape.js?v=c730936490:32:59)
+    at async Promise.all (index 1)
+    at async Object.shape (http://localhost:43667/js/xmas/hero/army_foot_shape.js?v=1daedaf591:12:41)
+    at async Squad.load (http://localhost:43667/js/xmas/hero/foe.js?v=31c0db8d92:39:15)
+    at async Squad.load (http://localhost:43667/js/xmas/hero/army_foot.js?v=0f8cbedf4a:19:18)
+    at async Army.load (http://localho

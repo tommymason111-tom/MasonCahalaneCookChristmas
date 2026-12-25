@@ -1,2 +1,4 @@
 X1b 17s SAYS sharper: strips could not be checked
 X1b 119s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0"}; now 0 bad, round wait, broke false, warmed going, stages shaders 0, files 736, mighty 30142, tinsel 24512; pictures 2349, usual 18.9 one in 100 49.5
+X1b 232s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0"}; now 0 bad, round wait, broke false, warmed going, stages shaders 6415, files 0, mighty 1, tinsel 17254; pictures 3017, usual 13.5 one in 100 29.8
+X1b 233s PROBLEMS 1 warning sharper: strips could not be checked
