@@ -1,1 +1,9 @@
 b2_glow_4 0s python there after 0 s, cores 4
+b2_glow_4 493s [   1.5] house 314009
+[   1.6] lit by ['glow'] 454
+[ 334.5] flat things lit (992, 2048, 3)
+[ 491.7] air lit 207566
+b2_glow_4 493s back glow_4_air.npy 7472504
+b2_glow_4 493s back glow_4_flat.npy 12189824
+b2_glow_4 493s done in 493 s
+b2_glow_4 493s no errors
