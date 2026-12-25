@@ -7,7 +7,7 @@ def one(s,a,b):
     assert s.count(a)==1,(s.count(a),a); return s.replace(a,b)
 go('hero.js',lambda m: one(m.group(1),"import { picture, step } from","import { picture } from"))
 go('snow_hat.js',lambda m: m.group(1).replace("await H.turn()","await H.room()"))
-go('suit.js',lambda m: m.group(2))
+go('suit.js',lambda m: one(m.group(1),'await H.turn()','await H.room()'))
 def look(m):
     s=m.group(2)
     s=one(s,"import { sum } from './suit_work.js';","import { sum, words } from './suit_work.js'; import { numbers } from './shelf.js';")
@@ -16,5 +16,5 @@ def look(m):
     return s
 go('snow_look.js',look)
 s=open(T+'suit_work.js',encoding='utf8').read()
-s=one(s,"export const words = () => String(BENCH);","export const words = (kind) => { const w = String((here || (here = BENCH()))[kind]); return w; };")
+s=one(s,"export const words = () => String(BENCH);","export const words = (kind) => String((here || (here = BENCH()))[kind]);")
 open(T+'suit_work.js','w',encoding='utf8').write(s)
