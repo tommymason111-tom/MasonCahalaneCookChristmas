@@ -1,0 +1,2 @@
+ck_nih 12s {"cx":-3.1,"cz":-4.5,"came":0,"cast":8,"xr":false}
+ck_nih 13s SAYS sharper: strips could not be checked
