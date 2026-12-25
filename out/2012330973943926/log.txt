@@ -1,0 +1,2 @@
+tewkes.36 16s NEW SAYS sharper: strips could not be checked
+tewkes.36 32s NEW 90 doors, 340 boxes to walk round, shadow {"skips":29,"draws":66,"house":24,"still":115,"moving":25,"swaps":118,"copies":8}; trying 36 to 54, 2 times each
