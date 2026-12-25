@@ -215,9 +215,7 @@ export function buildMore1(D, run) {
     b.box(0.03, 0.012, 0.006, 0, 0.068, 0.02, 0xd4af37); b.cyl(0.008, 0.008, 0.06, 0.07, 0.008, 0.055, 0xd4af37, 10, [0, 0, Math.PI / 2]); b.cyl(0.006, 0.007, 0.018, 0.108, 0.008, 0.055, 0xc81a3a, 10, [0, 0, Math.PI / 2]);
   });
   // (Free Roam: it's one you can pick up, so only its place is kept for it here. extras/cheats.js)
-  // (a headset's house is made before it's known which game it's for: the one to look at's put there, and game.sure() takes it away again if it's Free Roam)
-  if (D.game.unsure && things.has('ps5-pad')) run('M25', "Jimmy's controller", () => { const s = spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; const b = D.builder(); b.thing('ps5-pad'); const o = obj(D, b, s.x, s.y, s.z, s.ry, 0); D.game.sure = (roam) => { if (!roam) return; o.removeFromParent(); o.traverse(m => { if (m.geometry) m.geometry.dispose(); }); D.game.padAt = s; }; return true; });
-  else if (D.game.modeId === 'roam' && things.has('ps5-pad')) run('M25', "Jimmy's controller", () => { const s = spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; D.game.padAt = s; return true; });
+  if (D.game.modeId === 'roam' && things.has('ps5-pad')) run('M25', "Jimmy's controller", () => { const s = spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; D.game.padAt = s; return true; });
   else P('M25', "Jimmy's controller and its cable", [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }, (b) => {
     if (b.thing('ps5-pad')) return;
     b.geo(new THREE.CapsuleGeometry(0.03, 0.08, 4, 10), 0x1a1c20, [0, 0.022, 0], [0, 0, Math.PI / 2], [1, 0.55, 1]); for (const s of [-1, 1]) b.geo(new THREE.CapsuleGeometry(0.022, 0.04, 4, 8), 0x1a1c20, [s * 0.05, 0.018, 0.03], [0.4, 0, s * 0.3], [1, 0.55, 1]);
