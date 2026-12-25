@@ -1,3 +1,13 @@
 LP2 31s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":153}
 LP2 67s h tw_road draws 523 triangles 1948113 mid 643,2121042 {"walls":534,"near":48,"from":81,"asked":350,"hid":99,"ready":true}
 LP2 67s v tw_road draws 343 triangles 807812 
+LP2 87s h tw_left draws 520 triangles 1846448 mid 520,1848240 {"walls":534,"near":48,"from":81,"asked":343,"hid":94,"ready":true}
+LP2 87s v tw_left draws 347 triangles 807314 
+LP2 102s h tw_door draws 262 triangles 854836 mid 266,874044 {"walls":534,"near":48,"from":81,"asked":138,"hid":18,"ready":true}
+LP2 102s v tw_door draws 136 triangles 255535 
+LP2 115s h tw_out draws 242 triangles 808851 mid 242,816792 {"walls":534,"near":48,"from":81,"asked":135,"hid":25,"ready":true}
+LP2 115s v tw_out draws 142 triangles 341562 
+LP2 134s h tw_top draws 438 triangles 1833372 mid 441,1862660 {"walls":534,"near":48,"from":81,"asked":351,"hid":143,"ready":true}
+LP2 134s v tw_top draws 266 triangles 701499 
+LP2 134s memory {"geometries":524,"textures":377}
+LP2 134s PROBLEMS 1 warning sharper: strips could not be checked
