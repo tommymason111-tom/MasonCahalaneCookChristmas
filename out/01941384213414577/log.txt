@@ -1,2 +1,18 @@
 s4iphone 11s ready
 s4iphone 16s in
+s4iphone 31s lounge_a 14857
+s4iphone 34s lounge_b 3070
+s4iphone 36s lounge_c 2347
+s4iphone 38s kitchen_a 1697
+s4iphone 40s kitchen_b 1977
+s4iphone 42s dining 1621
+s4iphone 44s hall 2136
+s4iphone 45s entry 1573
+s4iphone 47s red 1716
+s4iphone 49s red_b 1837
+s4iphone 50s yellow 1474
+s4iphone 52s yellow_b 1667
+s4iphone 53s bath 1405
+s4iphone 55s ensuite 1350
+s4iphone 57s tree 1706
+s4iphone 57s PROBLEMS 2 warning sharper: strips could not be checked
