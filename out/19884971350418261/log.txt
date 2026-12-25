@@ -1,0 +1,4 @@
+hB 38s run: {"p":{},"toggled":0,"ran":477,"open":true,"shut":true,"again":645}
+hB 47s a draws 129 triangles 577251 listed 278
+hB 47s memory {"geometries":415,"textures":338}
+hB 47s PROBLEMS 1 warning sharper: strips could not be checked
