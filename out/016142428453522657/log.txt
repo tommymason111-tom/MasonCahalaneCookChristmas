@@ -1,7 +1,0 @@
-fam_ip_sandybay 17s everybody in yet: false; cars you can drive: captur ecosport juke bmw
-fam_ip_sandybay 17s captur: DRIVE 16 of 16; gets you in true
-fam_ip_sandybay 17s ecosport: DRIVE 16 of 16; gets you in true
-fam_ip_sandybay 17s juke: DRIVE 16 of 16; gets you in true
-fam_ip_sandybay 17s bmw: DRIVE 16 of 16; gets you in true
-fam_ip_sandybay 17s all 64 of 64, late 0
-fam_ip_sandybay 17s PROBLEMS 1 warning sharper: strips could not be checked
