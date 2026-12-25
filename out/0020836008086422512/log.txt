@@ -1,2 +1,0 @@
-G5i 14s {"ms":5.1,"ms2":4.7,"cast":"lisa -5.2,-16.4 | joan 1.0,-3.1 | charli 0.2,-2.8 | karen 1.4,-9.0 | paul -2.5,-1.5 | michael -0.5,-2.1 | sophie 0.4,-1.8 | jimmy -4.9,-16.9","extras":null,"again":3.8}
-G5i 14s PROBLEMS 2 warning sharper: strips could not be checked
