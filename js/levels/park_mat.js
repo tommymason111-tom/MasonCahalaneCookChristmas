@@ -27,7 +27,10 @@ export const LAYERS = Object.fromEntries(TABLE.map((t, index) => [t[0], { index,
 export const water = new THREE.Vector2();
 export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(hex).getHex()) + 0;
 
-const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 }, tW: { value: null } };
+const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 }, tW: { value: null }, uCab: { value: new THREE.Vector4() }, uCabS: { value: new THREE.Vector4() } };
+// (the car you're in, if you are: crash.js says, every picture)
+export const CAB = { uCab: U.uCab, uCabS: U.uCabS };
+export function under(car) { const a = U.uCab.value; if (!car) { a.w = 0; return; } a.set(car.x, car.z, car.y || 0, 1); U.uCabS.value.set(Math.sin(car.ry), Math.cos(car.ry), car.C.W / 2 - 0.03, car.C.L / 2 - 0.06); }
 // how each has weathered (wear.webp, made by tools/park/wear.py): 1 mown grass, 2 rough grass, 3 sand and earth, 4 tarmac, 5 paving, 6 boards, 7 walls, 8 roofs; 0 not at all
 const WORN = { lawn: 1, rough: 2, sand: 3, mud: 3, gravel: 3, tarmac: 4, paint: 4, paving: 5, slabs: 5, kerb: 5, deck: 6, timber: 7, lap: 7, render: 7, brick: 7, stone: 7, tiles: 8, pantile: 8 }, WORNF = 'wear.webp', WORNV = /*<wear>*/'7d94d91f'/*</wear>*/, SKYF = 'clouds.webp', SKYV = /*<clouds>*/'e6b68b41'/*</clouds>*/;
 // (the long shade on tarmac thins out a good way off, or a car park's all black shapes from the air; and in the long shade the sky gives less: a tree or a home that hides the sun hides a good half of the sky with it. Lying ground loses the most; a wall still sees the sky across the road, and the sunny ground)
@@ -38,7 +41,7 @@ let MAT = null, GLASS = null, LOADING = null, fetched = null, lo = null, hi = nu
 
 // ---------------------------------------------------------------- how it's drawn
 const VERT = `
-attribute vec3 color; attribute float lay, part; uniform vec2 uWater;
+attribute vec3 color; attribute float lay, part; uniform vec2 uWater; uniform vec4 uCab; uniform vec4 uCabS;
 #ifdef USE_INSTANCING
   attribute vec4 home; attribute float pick;
   vec3 pkColour( float f ) { vec3 c = vec3( floor( f / 65536.0 ), mod( floor( f / 256.0 ), 256.0 ), mod( f, 256.0 ) ) / 255.0; return c * ( c * ( c * 0.305306011 + 0.682171111 ) + 0.012522878 ); }
@@ -55,7 +58,14 @@ const VERT_MAIN = `
   #else
     float pkI = 1.0;
   #endif
-  pkW = modelMatrix * pkW; vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) ); vWorn = PK_WORN[ pkL ];
+  pkW = modelMatrix * pkW;
+  // (the car you're in: grass and hedges it's on top of are flat under it, not in your lap. uCab: where it is, how high the ground is, and if there is one; uCabS: which way it points, half how wide, half how long. The car itself might be one of the park's: that's the one whose own middle's there)
+  if ( uCab.w > 0.5 ) { vec2 d = pkW.xz - uCab.xy; if ( dot( d, d ) < 9.0 && pkW.y > uCab.z + 0.2 && pkW.y < uCab.z + 1.8 && abs( d.x * uCabS.y - d.y * uCabS.x ) < uCabS.z && abs( d.x * uCabS.x + d.y * uCabS.y ) < uCabS.w ) { vec4 o = vec4( 0.0, 0.0, 0.0, 1.0 );
+    #ifdef USE_INSTANCING
+      o = instanceMatrix * o;
+    #endif
+    o = modelMatrix * o; if ( distance( o.xz, uCab.xy ) > 0.35 ) gl_Position = projectionMatrix * viewMatrix * vec4( pkW.x, uCab.z + 0.05, pkW.z, 1.0 ); } }
+  vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) ); vWorn = PK_WORN[ pkL ];
   { float s = PK_WORN[ pkL ], off = s < 5.5 ? 0.0 : floor( pkI * 7.0 ) * 1.37 + float( pkP ) * 0.61; vWear = vec3( s < 5.5 ? pkW.xz : uv * PK_METRES[ pkL ] + vec2( off, 0.0 ), pkW.y ); }
   if ( pkL == ${LAYERS.water ? LAYERS.water.index : 99} ) vPk.xy += uWater;
   if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = - 1.0; }      // (a colour lighter than its picture: kept in fours; its picture drawn softer, and dry)
@@ -130,7 +140,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => 'park-12'; return m;
+  m.customProgramCacheKey = () => 'park-13'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {

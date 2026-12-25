@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import { SUN, LIGHTS as SUNLIT, shade } from './outsun.js';
 import { fetch } from '../line.js';      // (each in its turn)
-import { HAZE } from './park_mat.js';
+import { HAZE, CAB } from './park_mat.js';
 import { canAstc } from '../famtex.js';
 import { PHONE, antialias } from '../quality.js';
 import { WIND } from '../wind.js';
@@ -42,7 +42,7 @@ async function load() {
 }
 
 // ---------------------------------------------------------------- how they're drawn
-const U = { tP: { value: null }, tQ: { value: null }, tLeaf: { value: null }, tFar: { value: null }, tFace: { value: null }, uEye: { value: new THREE.Vector3() }, uCut: { value: new THREE.Vector4(NEAR, MID, BAND, CLOSE) }, uT: WIND.time, uD: WIND.dir, uS: WIND.strength };
+const U = { ...CAB, tP: { value: null }, tQ: { value: null }, tLeaf: { value: null }, tFar: { value: null }, tFace: { value: null }, uEye: { value: new THREE.Vector3() }, uCut: { value: new THREE.Vector4(NEAR, MID, BAND, CLOSE) }, uT: WIND.time, uD: WIND.dir, uS: WIND.strength };
 const LEAF = [[1.68, 1.86, 1.75, 0.66], [0.84, 0.97, 1.6, 0.58], [1.35, 1.50, 2.0, 0.85], [0.76, 0.82, 1.05, 0.5], [0.76, 0.78, 0.95, 0.58], [0.85, 0.8, 0.7, 0.95], [1.12, 1.0, 1.0, 0.38], [0.80, 1.14, 1.1, 0.68], [0.68, 0.72, 0.85, 0.5], [0.68, 0.72, 0.85, 0.5], [0.9, 0.58, 0.7, 0.62]];
 const COMMON = `attribute vec4 at, how; uniform vec3 uEye; uniform vec4 uCut; varying vec3 vTree, vSun;
 // at: where it stands, its size.  how: which way round it is, its kind, its own tint, how far its changes are pushed out (big ones further; less than nothing: pressed flat)
@@ -57,7 +57,7 @@ vec3 reedy( float t ) { float a = 0.35 * fract( t * 5.77 + 0.13 ) + 0.65 * ( 0.5
 float off( ) { return distance( uEye.xz, at.xz ) / abs( how.w ); }`;
 // (osShade looks a stride on towards the sun by itself: taken off again)
 const HOWWIDE = `\nconst float WIDE[${N}] = float[${N}]( ${KINDS.map(k => num(k.w * 0.5 + 0.35)).join(', ')} ); const vec3 OSUP = vec3( ${SUN.toArray().map(v => num(v * 0.75)).join(', ')} );\n`;
-const VERT = `precision highp isampler2D; precision highp usampler2D; uniform isampler2D tP; uniform usampler2D tQ; uniform float uT, uS; uniform vec2 uD; varying vec2 vLeaf; ` + COMMON;
+const VERT = `precision highp isampler2D; precision highp usampler2D; uniform isampler2D tP; uniform usampler2D tQ; uniform float uT, uS; uniform vec2 uD; uniform vec4 uCab, uCabS; varying vec2 vLeaf; ` + COMMON;
 // (part: which corner of which card this is; the card shrinks about its own middle)
 const PLACE = `
   bool near = how.y < 99.5, small = how.y > 199.5; float kind = near ? how.y : small ? how.y - 200.0 : how.y - 100.0; int row = near ? int( kind + 0.5 ) * ${ROWN} : small ? ${SMALL * (ROWN + ROWM)} + ( int( kind + 0.5 ) - ${SMALL} ) * ${ROWS} : ${SMALL * ROWN} + int( kind + 0.5 ) * ${ROWM}, v = gl_VertexID, w = ( v & ~3 ) | ( ( v + 2 ) & 3 );
@@ -65,6 +65,8 @@ const PLACE = `
   float own = float( q.w & 255u ) / 255.0, leafy = float( q.w >> 8 ) / 63.0, d = off(), gone = small ? smoothstep( uCut.w, uCut.w + ${num(SBAND)}, d ) : near ? smoothstep( uCut.x, uCut.x + uCut.z, d ) : max( smoothstep( uCut.y, uCut.y + uCut.z * 1.6, d ), 1.0 - smoothstep( uCut.x - uCut.z, uCut.x, d ) ), size = 1.0 - smoothstep( own * 0.7, own * 0.7 + 0.3, gone );
   vec3 pp = mix( ( pk.xyz / 2048.0 + po ) * 0.5, pk.xyz / 2048.0, size ); float hi = pp.y; if ( how.w < 0.0 ) pp *= vec3( 1.25, 0.16, 1.25 ); vec2 fo = vec2( float( q.x & 255u ), float( q.x >> 8 ) ) / 127.5 - 1.0; vec3 pn = vec3( fo.x, 1.0 - abs( fo.x ) - abs( fo.y ), fo.y ); if ( pn.y < 0.0 ) pn.xz = ( 1.0 - abs( pn.zx ) ) * vec2( pn.x < 0.0 ? - 1.0 : 1.0, pn.z < 0.0 ? - 1.0 : 1.0 );
   float rc = cos( how.x ), rs = sin( how.x ); pp *= at.w; pp = vec3( pp.x * rc + pp.z * rs, pp.y, pp.z * rc - pp.x * rs ) + at.xyz; pn = vec3( pn.x * rc + pn.z * rs, pn.y, pn.z * rc - pn.x * rs );
+  // (leaves that'd be in the car with you: not there. park_mat.js, under())
+  if ( uCab.w > 0.5 && leafy > 0.0 && d < 40.0 ) { vec3 m = ( pk.xyz / 2048.0 + po ) * 0.5; if ( how.w < 0.0 ) m *= vec3( 1.25, 0.16, 1.25 ); m *= at.w; m = vec3( m.x * rc + m.z * rs, m.y, m.z * rc - m.x * rs ) + at.xyz; vec2 c = m.xz - uCab.xy; if ( dot( c, c ) < 9.0 && m.y > uCab.z - 0.2 && m.y < uCab.z + 1.75 && abs( c.x * uCabS.y - c.y * uCabS.x ) < uCabS.z + 0.12 && abs( c.x * uCabS.x + c.y * uCabS.y ) < uCabS.w + 0.12 ) pp = m; }
   if ( d < 60.0 ) { float ph = pp.x * 0.37 + pp.z * 0.29, g = uS * ( 0.55 + 0.45 * sin( dot( pp.xz, uD ) * 0.23 - uT * 1.7 ) * ( 0.6 + 0.4 * sin( pp.x * 0.047 - pp.z * 0.061 + uT * 0.41 ) ) ), rock = sin( uT * 1.3 + ph ) * 0.6 + sin( uT * 0.71 + ph * 1.9 ) * 0.4;
     float by = hi * hi * ( small ? ( kind < 7.5 ? 0.075 : 0.022 ) : 0.0024 ) * leafy + ( kind > 1.5 && kind < 2.5 ? leafy * 0.05 * sin( uT * 1.1 + own * 9.0 + hi * 0.8 ) : 0.0 ); pp.xz += uD * by * g * ( 0.55 + 0.45 * rock ) + vec2( - uD.y, uD.x ) * by * 0.3 * g * sin( uT * 0.93 + ph * 1.3 );
     pp += leafy * 0.012 * ( 0.3 + g ) * smoothstep( 30.0, 12.0, d ) * vec3( sin( uT * 5.3 + pp.x * 7.1 + pp.y * 5.3 ), 0.45 * sin( uT * 6.7 + pp.z * 6.1 ), cos( uT * 4.9 + pp.z * 6.9 + pp.y * 4.7 ) ); }
@@ -91,7 +93,7 @@ function make(far) {
       .replace('#include <map_fragment>', far ? `vec4 tx = texture2D( tFar, vLeaf ); { vec2 g = vLeaf * vec2( ${num(FARSHEET[0])}, ${num(FARSHEET[1])} ), w = fwidth( g ) / 3.5; g = floor( ( g + 1.7 * sin( g.yx * 0.9 ) ) / 3.5 ); float h = fract( 52.9829189 * fract( dot( g, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( h >= vCome ) discard; tx.rgb *= 1.0 + 0.5 * ( h - 0.5 ) * ( 1.0 - smoothstep( 0.35, 0.9, max( w.x, w.y ) ) ); } diffuseColor = vec4( tx.rgb * vTree, tx.a );` : 'vec4 tx = texture2D( tLeaf, vLeaf ); diffuseColor = vec4( tx.rgb * vTree, tx.a );')
       .replace('#include <alphatest_fragment>', EDGE).replace('#include <normal_fragment_begin>', far ? 'vec3 fc = texture2D( tFace, vLeaf ).xyz; float fSun = fc.z * vGlow; fc = fc * 2.0 - 1.0; fc.z = sqrt( max( 0.0, 1.0 - dot( fc.xy, fc.xy ) ) ); vec3 normal = normalize( vR * fc.x + vUp * fc.y + vF * fc.z ); vec3 nonPerturbedNormal = normal;' : 'vec3 normal = normalize( vNormal ); vec3 nonPerturbedNormal = normal;')      // (a leaf's as light from the back as from the front)
       .replace('#include <lights_lambert_pars_fragment>', LAMBERT).replace('#include <lights_fragment_begin>', far ? LIGHTS.replace('osShade( osP )', 'osShade( osP ) * fSun') : LIGHTS).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => far ? 'park-trees-far-10' : 'park-trees-10'; return m;
+  m.customProgramCacheKey = () => far ? 'park-trees-far-10' : 'park-trees-11'; return m;
 }
 // a lot of the same few corners, each lot at its own place
 function many(quads, room, stay) { const g = new THREE.InstancedBufferGeometry(), I = new Uint16Array(quads * 6); for (let i = 0; i < quads; i++) I.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6); g.setIndex(new THREE.BufferAttribute(I, 1)); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));

@@ -50,19 +50,22 @@ export class Dream {
     this.stars = Math.min(5, 1 + Math.floor(this.heat / 3 + 1e-6)); return this.stars - was; }
 
   update(dt) { if (this.dead) return; const D = this.o.driving, now = D && D.now; this.t += dt; if (this.steal) this.steal.update(dt);
-    if (this.phase === 'stolen' && now && now.stolen && Math.abs(now.v) > 1.2) this.start();      // (not ready yet: it begins as soon as it is)
+    if (this.phase === 'stolen' && now && now.stolen && Math.abs(now.v) > 1.2 && (!window.XM || XM.allIn)) this.start();      // (not ready yet, or the family are still arriving, and it's them you're to fetch: it begins as soon as they are)
     if (!this.show) return; const a = this.at; if (this._was && dt > 0) this._v.subVectors(a, this._was).divideScalar(dt); (this._was || (this._was = V())).copy(a);
     if (this.phase === 'on') { this.hurtT += dt; if (this.lost) this.top = Math.min(1, this.top + dt * 0.02); if (this.hurtT > 5) this.health = Math.max(this.health, Math.min(this.top, this.health + dt * 0.08));      // (top: half of every knock stays with you till you've lost them, so it's never a drive about for ever)
       this.chase(dt); }
     if (this.phase === 'on' || this.phase === 'over') { this.guns.update(dt); this.cops.update(dt); this.heavy.update(dt); this.nick.update(dt); this.story.update(dt); this.show.update(dt / this.slow); }
     else if (this.phase === 'free') { this.nick.update(dt); this.story.update(dt); }
-    else if (this.phase === 'stolen' && this.guns.holding) this.guns.update(dt); }      // (the glove box's pistol, in your hand before you've driven off. And the ending's in slow motion, main.js goes by `slow` too: but the show runs at the ordinary speed)
+    else if (this.phase === 'stolen' && (this.guns.have.length || this.guns.wheel && this.guns.wheel.out)) this.guns.update(dt); }      // (the glove box's pistol, in your hand before you've driven off. And the ending's in slow motion, main.js goes by `slow` too: but the show runs at the ordinary speed)
 
   // ---- main.js asks these first: true means it was ours
   tap(ray) { return !!((this.guns && this.guns.tap(ray)) || (this.steal && this.steal.tap(ray))); }      // (a tap or a click, on foot or in a car)
   button(k) { return !!((this.guns && this.guns.button(k)) || (this.steal && this.steal.button(k))); }      // (k: 'grab', 'eat', 'sit')
   press(h, k) { return !!((this.guns && this.guns.press(h, k)) || (this.steal && this.steal.press(h, k))); }      // (a headset hand's trigger ('sel') or grip ('sq') just pressed: is it for one of ours? Its going up again: watch h.sel and h.sq)
   busy(h) { return !!((this.guns && this.guns.busy(h)) || (this.steal && this.steal.busy(h))); }      // (has that hand got one of ours in it? Then its trigger isn't the horn)
+
+  // paused (main.js): there'll be no pictures of ours till it isn't, so nothing's left hanging in the air
+  hush() { if (this.guns) this.guns.hush(); }
 
   // everything put away (starting again, or leaving the house)
   stop() { const N = this.o.driving && this.o.driving.nav; if (N && N.hunt) N.hunt(false); for (const p of [this.story, this.nick, this.heavy, this.cops, this.guns, this.show, this.steal]) if (p) try { p.stop(); } catch (e) { console.warn('dream', e); } this.phase = 'off'; this.car = null; this._was = null; this.slow = 1; this.lost = false; this.health = 1; this.stars = 0; }
