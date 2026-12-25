@@ -4,7 +4,7 @@
 //   F.fine: the pictures they wear are still there (extras/scooter.js lets go of them when it's done with)
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import * as things from '../../things.js';
+import * as things from '../../things.js'; import { ownFor } from '../../perf.js';
 const MOST = 8, NEAR = 5.5, PIVOT = new THREE.Vector3(0, 0.375, 0.375), LEAN = 20 * Math.PI / 180, WHEELS = [[0.225, 0.127, 0.46, 1], [-0.225, 0.127, 0.46, 1], [0.245, 0.150, -0.38, 0], [-0.245, 0.150, -0.38, 0]], REAR = 0.150;
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion(), M = () => new THREE.Matrix4(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), _g = M(), _t = M(), _w = M(), _l = M(), _p = V(), _s = V(), _q = Q(), _r = Q(), _e = new THREE.Euler(), _c = new THREE.Color(), ONE = new THREE.Vector3(1, 1, 1), { sin, cos, PI, floor } = Math, TAU = PI * 2;
 const hash = (x, y = 0) => { const s = sin(x * 127.1 + y * 311.7) * 43758.5453; return s - floor(s); };
@@ -22,7 +22,7 @@ const start = () => ({ p: [], c: [], n: [], i: [] }), done = (o) => { const g = 
 export class Fleet {
   constructor(scene) { this.root = new THREE.Group(); this.root.name = 'scooters out and about'; this.root.matrixAutoUpdate = false; this.root.visible = false; scene.add(this.root); this.own = []; this.n = 0; this.tris = 0; }
   get fine() { const p = things.has('sc-shell') && things.parts('sc-shell'); return !!p && p[0][1] === this.mat; }
-  many(g, m, n = MOST) { const o = new THREE.InstancedMesh(g, m, n); o.instanceMatrix.setUsage(THREE.DynamicDrawUsage); o.count = 0; o.visible = false; o.frustumCulled = false; o.matrixAutoUpdate = false; o.raycast = () => {}; o.userData.live = true; this.root.add(o); return o; }
+  many(g, m, n = MOST) { const o = ownFor(new THREE.InstancedMesh(g, m, n)); o.instanceMatrix.setUsage(THREE.DynamicDrawUsage); o.count = 0; o.visible = false; o.frustumCulled = false; o.matrixAutoUpdate = false; o.raycast = () => {}; o.userData.live = true; this.root.add(o); return o; }
   async make(step) {
     const part = (id) => things.parts(id)[0], S = async (G) => { for (;;) { const r = G.next(); if (r.done) return r.value; await step(); } }; this.mat = part('sc-shell')[1]; const body = mergeGeometries(['sc-shell', 'sc-base', 'sc-seat'].map(id => part(id)[0]), false), till = part('sc-tiller')[0], wheel = part('sc-wheel')[0]; this.own.push(body); await step();
     const b2 = await S(thin(body, 0.026)), t2 = await S(thin(till, 0.022)), w2 = await S(thin(wheel, 0.03)); const b3 = await S(thin(b2, 0.062)), t3 = await S(thin(t2, 0.05)), w3 = await S(thin(w2, 0.06)); this.own.push(b2, t2, w2, b3, t3, w3); await step(); this.L = [[body, till, wheel], [b2, t2, w2], [b3, t3, w3]].map(([a, b, c]) => ({ body: this.many(a, this.mat), till: this.many(b, this.mat), wheel: this.many(c, this.mat, MOST * 4), k: 0 })); this.size = this.L.map(l => (l.body.geometry.index.count + l.till.geometry.index.count + 4 * l.wheel.geometry.index.count) / 3);

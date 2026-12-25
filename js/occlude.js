@@ -73,6 +73,9 @@ const room = (m, own) => own ? 0.15 : m.polygonOffset ? 0.06 : 0.012;
 const shown = (o) => { for (; o; o = o.parent) { if (!o.visible) return false; if (o.isScene) return true; } return false; };
 // (told whenever an attribute's really sent to the chip, as well as whoever was being told already)
 const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = function () { was.call(this); f(); }; };
+// (two lists of numbers, the same as far as n? And one written over the other)
+function alike(A, d, n) { for (let i = 0; i < n; i++) if (A[i] !== d[i]) return false; return true; }
+function over(A, d, n) { for (let i = 0; i < n; i++) d[i] = A[i]; }
 export class Walls {
   constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1;
     this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N), v0: -1, v1: 1, v2: -1, v3: 1 })); this.box = null; }
@@ -176,9 +179,9 @@ export class Walls {
   copies(scene) {
     if (!this.inst || ++this.instN > 90) { this.instN = 0; const L = this.inst = []; scene.traverse(o => { if (o.isInstancedMesh) L.push(o); }); }
     for (let _i4 = 0, _n4 = this.inst; _i4 < _n4.length; _i4++) { const o = _n4[_i4]; const a = o.instanceMatrix, n = o.count * 16; let r = this.sent.get(o); if (!r) { this.sent.set(o, r = { v: a.version, at: a.version, d: a.array.slice(0, Math.min(n, 4096)), n, boxes: null, c: null, cv: 0, cat: 0 }); onSent(a, () => { r.at = a.version; if (a.version !== r.v) r.n = -1; }); continue; }
-      if (r.v !== a.version || r.n !== n) { const A = a.array, d = r.d; let same = r.n === n && n <= d.length; for (let i = 0; same && i < n; i++) if (A[i] !== d[i]) same = false;
-        if (same) a.version = r.at; else { r.v = a.version; r.n = n; r.boxes = null; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else for (let i = 0; i < n; i++) d[i] = A[i]; } else r.d = NONE; } }
-      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; } else if (c.version !== r.cv) { const A = c.array, d = r.c; let same = m <= d.length; for (let i = 0; same && i < m; i++) if (A[i] !== d[i]) same = false; if (same) c.version = r.cat; else { r.cv = c.version; for (let i = 0; i < m && i < d.length; i++) d[i] = A[i]; } } } }
+      if (r.v !== a.version || r.n !== n) { const A = a.array, d = r.d; const same = r.n === n && n <= d.length && alike(A, d, n);
+        if (same) a.version = r.at; else { r.v = a.version; r.n = n; r.boxes = null; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else over(A, d, n); } else r.d = NONE; } }
+      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; } else if (c.version !== r.cv) { const A = c.array, d = r.c; const same = m <= d.length && alike(A, d, m); if (same) c.version = r.cat; else { r.cv = c.version; over(A, d, Math.min(m, d.length)); } } } }
   }
   hidesCopies(o, own) {
     const n = o.count, r = this.sent.get(o); if (!n) return true; if (!r || n > 64 || !(o.instanceMatrix.array)) return false; const e = o.matrixWorld.elements;

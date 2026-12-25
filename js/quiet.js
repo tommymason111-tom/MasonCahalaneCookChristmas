@@ -15,13 +15,18 @@ if (!own.quiet) { hypot.quiet = true; Math.hypot = hypot; }
 // THREE.JS'S NUMBERS. It keeps what it last sent to each place in a shader and only sends what's changed. So does this, in the very form it's sent in.
 const f32 = Math.fround, blank = (n) => new Float32Array(n).fill(NaN);
 function v1(gl, v) { const c = this.cache; if (typeof v !== 'number') { if (v === undefined && this.none) return; this.none = false; gl.uniform1f(this.addr, v); c[0] = NaN; return; } if (c[0] === f32(v)) return; this.none = false; c[0] = v; gl.uniform1fv(this.addr, c); }
-function v2(gl, v) { const c = this.cache; let x, y; if (v.isVector2 === true || v.x !== undefined) { x = f32(v.x); y = f32(v.y); } else { x = f32(v[0]); y = f32(v[1]); } if (c[0] === x && c[1] === y) return; c[0] = x; c[1] = y; gl.uniform2fv(this.addr, c); }
-function v3(gl, v) { const c = this.cache; let x, y, z; if (v.isVector3 === true) { x = f32(v.x); y = f32(v.y); z = f32(v.z); } else if (v.isColor === true) { x = f32(v.r); y = f32(v.g); z = f32(v.b); } else if (v.x !== undefined) { x = f32(v.x); y = f32(v.y); z = f32(v.z); } else if (v.r !== undefined) { x = f32(v.r); y = f32(v.g); z = f32(v.b); } else { x = f32(v[0]); y = f32(v[1]); z = f32(v[2]); }
-  if (c[0] === x && c[1] === y && c[2] === z) return; c[0] = x; c[1] = y; c[2] = z; gl.uniform3fv(this.addr, c); }
-function v4(gl, v) { const c = this.cache; let x, y, z, w; if (v.isVector4 === true || v.x !== undefined) { x = f32(v.x); y = f32(v.y); z = f32(v.z); w = f32(v.w); } else { x = f32(v[0]); y = f32(v[1]); z = f32(v[2]); w = f32(v[3]); }
-  if (c[0] === x && c[1] === y && c[2] === z && c[3] === w) return; c[0] = x; c[1] = y; c[2] = z; c[3] = w; gl.uniform4fv(this.addr, c); }
-function m3(gl, v) { const c = this.cache, e = v.elements === undefined ? v : v.elements; let i = 0; while (i < 9 && c[i] === f32(e[i])) i++; if (i === 9) return; for (i = 0; i < 9; i++) c[i] = e[i]; gl.uniformMatrix3fv(this.addr, false, c); }
-function m4(gl, v) { const c = this.cache, e = v.elements === undefined ? v : v.elements; let i = 0; while (i < 16 && c[i] === f32(e[i])) i++; if (i === 16) return; for (i = 0; i < 16; i++) c[i] = e[i]; gl.uniformMatrix4fv(this.addr, false, c); }
+// (AS: what's asked for, in the very form it's sent in: put in a list to be made that, not asked of Math.fround, which in all but the browser's quickest code wraps each number up going in and coming out)
+const AS = new Float32Array(4);
+function v2(gl, v) { const c = this.cache; if (v.isVector2 === true || v.x !== undefined) { AS[0] = v.x; AS[1] = v.y; } else { AS[0] = v[0]; AS[1] = v[1]; } if (c[0] === AS[0] && c[1] === AS[1]) return; c[0] = AS[0]; c[1] = AS[1]; gl.uniform2fv(this.addr, c); }
+function v3(gl, v) { if (v.isVector3 === true) xyz(v); else if (v.isColor === true) rgb(v); else if (v.x !== undefined) { AS[0] = v.x; AS[1] = v.y; AS[2] = v.z; } else if (v.r !== undefined) { AS[0] = v.r; AS[1] = v.g; AS[2] = v.b; } else { AS[0] = v[0]; AS[1] = v[1]; AS[2] = v[2]; }
+  const c = this.cache; if (c[0] === AS[0] && c[1] === AS[1] && c[2] === AS[2]) return; c[0] = AS[0]; c[1] = AS[1]; c[2] = AS[2]; gl.uniform3fv(this.addr, c); }
+const xyz = (v) => { AS[0] = v.x; AS[1] = v.y; AS[2] = v.z; }, rgb = (v) => { AS[0] = v.r; AS[1] = v.g; AS[2] = v.b; };
+function v4(gl, v) { const c = this.cache; if (v.isVector4 === true || v.x !== undefined) { AS[0] = v.x; AS[1] = v.y; AS[2] = v.z; AS[3] = v.w; } else { AS[0] = v[0]; AS[1] = v[1]; AS[2] = v[2]; AS[3] = v[3]; }
+  if (c[0] === AS[0] && c[1] === AS[1] && c[2] === AS[2] && c[3] === AS[3]) return; c[0] = AS[0]; c[1] = AS[1]; c[2] = AS[2]; c[3] = AS[3]; gl.uniform4fv(this.addr, c); }
+function m3(gl, v) { const c = this.cache, e = v.elements === undefined ? v : v.elements; if (table(c, e, 9)) return; gl.uniformMatrix3fv(this.addr, false, c); }
+// (the same as what's there? Written over it as it goes, if it isn't)
+function table(c, e, n) { let same = true; for (let i = 0; i < n; i++) { AS[0] = e[i]; if (c[i] !== AS[0]) { same = false; c[i] = AS[0]; } } return same; }
+function m4(gl, v) { const c = this.cache, e = v.elements === undefined ? v : v.elements; if (table(c, e, 16)) return; gl.uniformMatrix4fv(this.addr, false, c); }
 const HOW = { 0x1406: [v1, 1], 0x8b50: [v2, 2], 0x8b51: [v3, 3], 0x8b52: [v4, 4], 0x8b5b: [m3, 9], 0x8b5c: [m4, 16] };      // (one number, two, three, four; a table of nine, of sixteen. Everything else, pictures and long lists: three.js's own way)
 // LISTS SENT AS PICTURES: everybody's bones, and where each of a lot drawn as one is, every picture. Sent again, three.js makes a name out of fourteen things about it, sets it all up as if it were new, and sets six
 // things about how it's looked at, a dozen of them a picture. One it's sent before, whose numbers are all that's changed, only has its numbers sent here: the same numbers to the same place.
