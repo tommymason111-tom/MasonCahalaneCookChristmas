@@ -1,0 +1,9 @@
+Ponce2 48s NOT the one listed park/clouds.webp e6b68b41 b26455fc2c
+Ponce2 48s NOT the one listed parked/see3.tex b93784bd5e 430d53650d
+Ponce2 48s NOT the one listed parked/see2.tex b93784bd5e b2533c0df4
+Ponce2 48s NOT the one listed parked/see4.tex b93784bd5e a42bb72fe8
+Ponce2 48s NOT the one listed parked/see1.tex b93784bd5e 2b039ef0c2
+Ponce2 48s files 223 twice 0 not as listed 5 buildings []
+Ponce2 48s kept on the device 0 sw false builds null kept twice []
+Ponce2 48s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

@@ -3,3 +3,8 @@ fvN_quest 84s console gave up on hazel.lo.tex
 fvN_quest 96s console gave up on lisa.hi.tex
 fvN_quest 107s console gave up on lisa.hi.tex
 fvN_quest 120s console gave up on lisa.hi.tex
+fvN_quest 126s console gave up on myrtle.lo.tex
+fvN_quest 131s console gave up on lisa.hi.tex
+fvN_quest 136s console gave up on myrtle.lo.tex
+fvN_quest 136s 0 sandybay picture 25110 turned 30425 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":249,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":471,"textures":340}}
+fvN_quest 147s console gave up on joan.hi.tex
