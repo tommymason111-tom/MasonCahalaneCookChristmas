@@ -1,0 +1,19 @@
+ot0 56s OV front draws 316 tris 795804 over 0.903 top 255 calls 0 0.991 0 0 0 0 0 0 0 0 0 0 0.008
+ot0 57s OV bed draws 317 tris 790806 over 1.9 top 255 calls 0 0.981 0 0 0 0 0 0 0 0 0 0 0.018
+ot0 58s OV bednear draws 305 tris 768352 over 3.375 top 255 calls 0 0.968 0 0 0 0 0 0 0 0 0 0 0.031
+ot0 58s OV drive draws 319 tris 775558 over 1.998 top 255 calls 0 0.979 0 0 0 0 0 0 0 0 0 0 0.02
+ot0 59s OV privet draws 150 tris 312195 over 0.074 top 213 calls 0 0.998 0 0 0 0 0 0 0 0 0 0 0.001
+ot0 59s OV porch draws 278 tris 712508 over 4.12 top 255 calls 0 0.955 0 0 0 0 0 0 0 0 0 0 0.044
+ot0 60s OV deck draws 155 tris 301398 over 3.346 top 255 calls 0 0.973 0.001 0.001 0 0 0 0 0 0 0 0 0.023
+ot0 60s OV lawn draws 133 tris 257602 over 0.086 top 255 calls 0 0.989 0.003 0.002 0 0 0 0 0.001 0.001 0.001 0 0.001
+ot0 61s OV jasmine draws 115 tris 221236 over 0.166 top 255 calls 0 0.997 0 0 0 0 0 0 0 0 0 0 0.002
+ot0 61s OV strip draws 152 tris 291249 over 1.14 top 190 calls 0 0.984 0 0 0 0 0 0 0 0 0 0 0.015
+ot0 62s OV stripnear draws 112 tris 194951 over 0.019 top 255 calls 0 1 0 0 0 0 0 0 0 0 0 0 0
+ot0 62s OV streetl draws 113 tris 239133 over 0 top 0 calls 0 1 0 0 0 0 0 0 0 0 0 0 0
+ot0 63s OV streetr draws 106 tris 204039 over 0 top 0 calls 0 1 0 0 0 0 0 0 0 0 0 0 0
+ot0 63s OV over draws 96 tris 184468 over 0 top 0 calls 0 1 0 0 0 0 0 0 0 0 0 0 0
+ot0 64s OV lounge draws 200 tris 467769 over 4.274 top 249 calls 0 0.939 0 0 0 0 0 0 0 0 0 0 0.061
+ot0 64s OV overnear draws 78 tris 149504 over 0 top 0 calls 0 1 0 0 0 0 0 0 0 0 0 0 0
+ot0 64s rest [null,32]
+ot0 64s PROBLEMS 3383 warning sharper: strips could not be checked
+   warning twin 
