@@ -1,0 +1,7 @@
+fir_c 0s python there after 0 s, cores 4
+fir_c 3s [ c 185 347 [-0.12396465241909027, 0.165438711643219, -0.004301672801375389, 0.5386236906051636]
+[ done
+fir_c 3s back boughs.c.json 91
+fir_c 3s back c.exr 509779
+fir_c 3s done in 3 s
+fir_c 3s no errors
