@@ -1,2 +1,10 @@
 r3 75s there [ 'on', true, 9, true, 213 ]
 r3 77s R the lot of them in it {"stage":"run","in":8,"all":8,"cl":1.69,"at":[21.83,36.36]} 2s
+r3 109s   bang 1 0s
+r3 132s    mine [{"w":false,"a":null,"y":null,"still":null,"x":21.83,"z":36.36,"adrift":false,"harm":0,"into":0},{"w":true,"a":67,"y":1.14,"still":false,"x":21.34,"z":35.66,"adrift":true,"harm":0,"into":0.58},{"w":true,"a":155,"y":1.28,"still":false,"x":21.34,"z":35.66,"adrift":true,"harm":0,"into":0.58},{"w":true,"a":181,"y":0.34,"still":false,"x":21.34,"z":35.66,"adrift":true,"harm":0,"into":0.58},{"w":true,"a":180,"y":0.29,"still":true,"x":21.34,"z":35.66,"adrift":false,"harm":0,"into":0}]
+r3 132s   them {"slow":{"most":62.9,"at":15,"usual":13.4,"n":123},"stage":"collect","did":"FIND ANOTHER CAR · they're all fine","aboard":0,"them":["j wait recover 5.8m y0.8","l wait recover 3.7m y0.7","m wait recover 3.8m y0.7","s wait recover 3.3m y0.6","c wait recover 5.0m y0.7","p wait recover 2.7m y0.8","j wait recover 4.8m y0.6","k wait recover 4.3m y0.6"]} 0s
+r3 148s   another car, and in they get {"s":true,"stage":"collect","aboard":0,"all":8,"them":"j come walk anim, l come walk anim, m come walk anim, s come walk anim, c come walk anim, p come walk anim, j come walk anim, k come walk anim","old":{"w":true,"in":true}} 17s
+r3 154s   the old one goes back {"n":2,"now":2,"L":1,"D":11} 1s
+r3 156s M begun again with three of them gone up {"n":4,"L":0,"live":0,"KL":0,"back":[0,0,0],"wreck":[false,false,false]} 3s
+r3 157s   and in the house stopped "off" 1s
+r3 157s no errors
