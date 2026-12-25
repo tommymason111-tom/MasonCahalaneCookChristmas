@@ -72,7 +72,7 @@ export class Powers {
     if (q.b) { if (q.a === h) q.a = q.b; q.b = null; this.slack(q); return true; }
     const v = _a.copy(q.vt < 0.2 && q.v.lengthSq() > h.vel.lengthSq() ? q.v : h.vel), s = v.length(), M = q.M; this.letGo(M); if (s > 1.3) { v.multiplyScalar(clamp(s * 3.6, 6, 18) / s); v.y = Math.max(v.y, 0) + 2.2; this.throw(M, v); } else M.reel(0.9); return true; }
   slack(q) { q.k = 0; if (q.M.f.alive) q.M.F.tug(q.M.f, q.part === 'body' ? 'waist' : q.part, 0); }
-  throw(M, v) { M.set('thrown'); M.F.fling(M.f, v); this.din(M, 'swipe', M.f.pos, 1); this.R.say(M, 'raid.throw'); }
+  throw(M, v) { const B = this.H.body; if (B.own && !B.grounded) v.add(B.vel); M.set('thrown'); M.F.fling(M.f, v); this.din(M, 'swipe', M.f.pos, 1); this.R.say(M, 'raid.throw'); }
   letGo(M) { const q = this.held; if (q && q.M === M) { this.held = null; for (const h of [q.a, q.b]) if (h) h.strong = false; if (q.k) this.slack(q); if (M.f.alive) M.F.hold(M.f, false); this.H.lit('lift', false); this.R.v++; } M.hands = false; }
   carrying(dt) {
     const q = this.held, M = q.M, f = M.f, H = this.H, e = H.eye; q.t += dt; if (!f.alive) { this.letGo(M); return; } const mid = M.fly ? 0 : M.K.tall * 0.6;
