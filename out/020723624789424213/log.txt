@@ -4,3 +4,12 @@ C3_cost_tw 131s    without its halos and air: old 285.9 new 287.6 0.6%
 C3_cost_tw 131s street         old: 151 draws 300398 tris, js 4.40 ms, chip 289.3 ms; new: 151 draws 311430 tris, js 3.40 ms, chip 2.4 ms; chip -99.2%
 C3_cost_tw 211s    without its halos and air: old 324.9 new 331.9 2.2%
 C3_cost_tw 211s lawn           old: 321 draws 725518 tris, js 5.10 ms, chip 323.8 ms; new: 318 draws 729608 tris, js 5.00 ms, chip 328.3 ms; chip 1.4%
+C3_cost_tw 291s    without its halos and air: old 367.1 new 369.3 0.6%
+C3_cost_tw 291s lounge_a       old: 238 draws 541031 tris, js 3.20 ms, chip 365.8 ms; new: 238 draws 544773 tris, js 3.30 ms, chip 359.3 ms; chip -1.8%
+C3_cost_tw 291s ALTOGETHER     old: 236.7 draws 522316 tris, js 4.23 ms, chip 326.3 ms; new: 235.7 draws 528604 tris, js 3.90 ms, chip 230.0 ms; chip -29.5%
+C3_cost_tw 291s old programs 139
+C3_cost_tw 291s new programs 140
+C3_cost_tw 292s PROBLEMS 23 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran
