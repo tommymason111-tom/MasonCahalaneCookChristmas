@@ -1,0 +1,20 @@
+pq_no3 40s 1: picture middle 0.7 1in20 5.9 worst 13.1; step worst 13.1; touching most 33 + rubbing 66
+pq_no3 40s 2: picture middle 0.6 1in20 1.6 worst 2.7; step worst 2.7; touching most 39 + rubbing 78
+pq_no3 40s 3: picture middle 0.6 1in20 1.1 worst 2.3; step worst 1.7; touching most 35 + rubbing 70
+pq_no3 40s   1: 13.1 = near 12.2 touch 0.2 (boxes 31, 0.2) solve 0.3 (165 sums x16) move 0.1; dyn 33 at 64
+pq_no3 40s   1: 12.0 = near 0.1 touch 0.1 (boxes 40, 0.1) solve 11.4 (165 sums x16) move 0.0; dyn 33 at 7
+pq_no3 40s   1: 11.4 = near 0.0 touch 0.2 (boxes 31, 0.1) solve 0.2 (186 sums x16) move 0.0; dyn 33 at 181
+pq_no3 40s   1: 8.8 = near 0.0 touch 0.0 (boxes 41, 0.0) solve 8.4 (156 sums x16) move 0.0; dyn 33 at 18
+pq_no3 40s   1: 8.5 = near 0.0 touch 8.2 (boxes 30, 0.1) solve 0.2 (162 sums x16) move 0.0; dyn 33 at 74
+pq_no3 40s   1: 8.1 = near 0.5 touch 1.0 (boxes 41, 0.3) solve 6.2 (153 sums x16) move 0.0; dyn 33 at 20
+pq_no3 40s   1: 6.7 = near 0.0 touch 0.3 (boxes 61, 0.2) solve 0.3 (240 sums x16) move 0.0; dyn 33 at 34
+pq_no3 40s   1: 6.6 = near 0.0 touch 0.1 (boxes 42, 0.1) solve 6.4 (156 sums x16) move 0.0; dyn 33 at 17
+pq_no3 40s   1: 6.1 = near 0.1 touch 3.0 (boxes 63, 2.8) solve 0.2 (249 sums x16) move 0.0; dyn 33 at 33
+pq_no3 40s   1: 5.8 = near 0.4 touch 3.6 (boxes 35, 3.5) solve 1.1 (177 sums x16) move 0.1; dyn 33 at 0
+pq_no3 40s   1: 4.6 = near 0.0 touch 0.2 (boxes 43, 0.1) solve 1.1 (177 sums x16) move 0.0; dyn 33 at 49
+pq_no3 40s   1: 4.4 = near 0.1 touch 0.1 (boxes 43, 0.1) solve 0.4 (159 sums x16) move 0.0; dyn 33 at 13
+pq_no3 40s   1: 4.4 = near 0.0 touch 4.1 (boxes 33, 0.1) solve 0.2 (162 sums x16) move 0.0; dyn 33 at 59
+pq_no3 40s   1: 4.4 = near 0.0 touch 0.1 (boxes 31, 0.0) solve 4.2 (162 sums x16) move 0.0; dyn 33 at 75
+pq_no3 40s ALL: picture middle 0.6 1in20 2.3 1in100 8.5 worst 13.1; over 5 ms 10, over 10 ms 3 of 549; physics in all 546 ms, steps 686
+pq_no3 40s joints apart at most 0.137 m, under the floor 0.000 m, fastest 11.1 m/s, all up after 0 s: yes
+pq_no3 40s no errors
