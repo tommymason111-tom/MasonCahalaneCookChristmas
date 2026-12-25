@@ -1,0 +1,10 @@
+againquest 25s console ReferenceError: Cannot access 'held' before initialization
+    at frame (http://localhost:43073/js/xmas/main.js?v=39b704febd:929:19)
+    at Object.sim (http://localhost:43073/js/xmas/main.js?v=39b704febd:393:359)
+    at eval (eval at evaluate (:311:30), <anony
+againquest 25s ERR ReferenceError: Cannot access 'held' before initialization
+    at frame (http://localhost:43073/js/xmas/main.js?v=39b704febd:929:19)
+    at Object.sim (http://localhost:43073/js/xmas/main.js?v=39b704febd:393:359)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:208)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
