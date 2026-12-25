@@ -1,0 +1,10 @@
+B2 18s in {"park":"hi","out":false,"sky":false,"bad":[],"programs":161}
+B2 30s v sheds draws 207 triangles 601646 
+B2 34s v back draws 346 triangles 1017123 
+B2 38s v wall draws 292 triangles 921469 
+B2 40s v steps draws 343 triangles 1013701 
+B2 43s v next draws 134 triangles 343150 
+B2 46s v pebble draws 240 triangles 763823 
+B2 48s v over draws 141 triangles 459232 
+B2 48s memory {"geometries":504,"textures":358}
+B2 48s PROBLEMS 1 warning sharper: strips could not be checked
