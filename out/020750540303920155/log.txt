@@ -1,11 +1,15 @@
-ny_fcs 77s old programs 161, pictures 357, shapes 459, in the air -
-ny_fcs 77s new programs 159, pictures 355, shapes 454, in the air -
-ny_fcs 132s step       LIVE    155 draws 701755 tris, js 0.00 ms, chip 0.0 ms  shaders 163
-ny_fcs 132s step       day     153 draws 703433 tris, js 0.00 ms, chip 0.0 ms NaN% shaders 165
-ny_fcs 132s step       night   154 draws 706017 tris, js 0.00 ms, chip 0.0 ms NaN% shaders 165
-ny_fcs 132s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
-ny_fcs 132s PROBLEMS 10 warning sharper: strips could not be checked
+ny_fcs 46s old programs 161, pictures 359, shapes 455, in the air -
+ny_fcs 46s new programs 159, pictures 359, shapes 458, in the air -
+ny_fcs 101s step       LIVE    153 draws 699963 tris, js 2.90 ms, chip 426.9 ms  shaders 163
+ny_fcs 101s step       day     154 draws 702641 tris, js 2.30 ms, chip 410.9 ms -3.7% shaders 165
+ny_fcs 101s step       night   155 draws 705225 tris, js 2.10 ms, chip 409.9 ms -4.0% shaders 165
+ny_fcs 135s over       LIVE    140 draws 540018 tris, js 2.60 ms, chip 363.7 ms  shaders 164
+ny_fcs 135s over       day     141 draws 543212 tris, js 2.90 ms, chip 359.8 ms -1.1% shaders 166
+ny_fcs 135s over       night   142 draws 545796 tris, js 2.20 ms, chip 353.1 ms -2.9% shaders 166
+ny_fcs 135s ALTOGETHER LIVE    146.5 draws 619991 tris, js 2.75 ms, chip 395.3 ms 0.0%
+ny_fcs 135s ALTOGETHER day     147.5 draws 622927 tris, js 2.60 ms, chip 385.4 ms -2.5%
+ny_fcs 135s ALTOGETHER night   148.5 draws 625511 tris, js 2.15 ms, chip 381.5 ms -3.5%
+ny_fcs 135s old programs 164
+ny_fcs 135s new programs 166
+ny_fcs 136s PROBLEMS 5 warning sharper: strips could not be checked
    warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
-   warning sharpen michael TypeError: Cannot read properties of undefined (reading 'message')
-    at sharper (http://localhost:34571/js/sharper.js?v=af8f9258bd:33:113)
-    at async sharpen (http://localhost:34571/js/famtex.js?v=2ed
