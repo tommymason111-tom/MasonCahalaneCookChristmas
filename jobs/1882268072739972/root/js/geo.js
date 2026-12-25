@@ -1,6 +1,7 @@
 // Geometry helpers. Lots of coloured primitives get merged into ONE mesh with
 // vertex colours — that keeps draw calls tiny, which is what keeps the Quest at 72fps.
 import * as THREE from 'three';
+import './sunside.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
@@ -24,9 +25,12 @@ export function part(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 
   const arr = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
   g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
-  if (WIND_TAG.cur) g.userData.wind = WIND_TAG.cur; else if (LOOK.cur) LOOK.cur(g, color, geo, rot);
+  if (WIND_TAG.cur) g.userData.wind = WIND_TAG.cur; else if (LOOK.cur) LOOK.cur(g, color, geo, rot, pos);
   return g;
 }
+
+// (moved along: just its points. What it's made of is in the length of its normals (finish.js), and three's own translate() makes those all 1 again)
+export function shift(g, x, y, z) { const p = g.attributes.position, a = p.array; if (p.isInterleavedBufferAttribute || p.itemSize !== 3) return g.translate(x, y, z); for (let i = 0; i < a.length; i += 3) { a[i] += x; a[i + 1] += y; a[i + 2] += z; } p.needsUpdate = true; if (g.boundingBox) g.computeBoundingBox(); if (g.boundingSphere) g.computeBoundingSphere(); return g; }
 
 // (a primitive with just its points, normals and texture positions, the usual: unrolled from its triangle list and moved
 // into place directly on the number arrays, exactly as toNonIndexed() then applyMatrix4() would, without the texture
