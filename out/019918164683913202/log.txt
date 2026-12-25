@@ -1,0 +1,16 @@
+LhallT 31s visit 1: picked to in 11.1 s
+LhallT 34s visit 1: click to first picture 31 ms
+LhallT 34s v1 0 first 3s: 131 pictures, gap middle 24.6 1in20 45 worst 158; own middle 2.4 1in20 9.1 worst 32; between middle 22.2 1in20 41
+LhallT 34s v1 1 start: 134 pictures, gap middle 20.7 1in20 63 worst 104; own middle 1.4 1in20 5.3 worst 8; between middle 19.0 1in20 62
+LhallT 34s v1 2 who: 108 pictures, gap middle 29.0 1in20 81 worst 127; own middle 1.6 1in20 7.0 worst 26; between middle 26.0 1in20 80
+LhallT 34s v1 3 house: 166 pictures, gap middle 16.8 1in20 46 worst 70; own middle 1.3 1in20 2.5 worst 4; between middle 15.6 1in20 44
+LhallT 34s v1 4 what: 166 pictures, gap middle 17.7 1in20 30 worst 103; own middle 1.2 1in20 1.9 worst 32; between middle 16.5 1in20 28
+LhallT 34s v1 5 lights: 353 pictures, gap middle 24.3 1in20 67 worst 112; own middle 1.2 1in20 3.8 worst 87; between middle 22.4 1in20 63
+LhallT 34s v1 6 in: 55 pictures, gap middle 43.1 1in20 69 worst 84; own middle 20.9 1in20 42.6 worst 47; between middle 21.5 1in20 39
+LhallT 34s longest: 158(32) vr-session>hall-all +0.0, 127(1) photos>photos +7.9, 112(29) sent>sent +25.5, 105(87) rehearsed>vr-frame +27.1, 104(0) photos>photos +6.3, 103(1) level>level +14.8, 102(2) sent>sent +25.4, 101(1) photos>photos +6.0, 99(1) details>details +19.5, 95(2) details>details +8.8, 94(1) details>details +19.3, 88(4) details>details +8.5, 88(1) details>details +8.7, 85(2) photos>photos +6.9, 85(9) warm-tex>warm-tex +21.4, 84(5) warm-geo>warm-geo +23.8, 81(1) details>details +9.6, 80(1) warm-refl>warm-geo +23.7, 77(1) photos>details +17.8, 76(2) sent>sent +26.7, 76(2) sent>sent +26.6, 75(1) atlas>atlas +5.2
+LhallT 34s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:39497/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:39497/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:39497/js/pace.
