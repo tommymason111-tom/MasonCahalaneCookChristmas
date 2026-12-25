@@ -1,0 +1,8 @@
+sr_ph 12s SAYS sharper: strips could not be checked
+sr_ph 13s in it: tinsel pitch -0.22
+sr_ph 14s swing true
+sr_ph 14s going 0.5 3.5 swing
+sr_ph 28s down true 3.9
+sr_ph 28s stick there true wall home 0.6
+sr_ph 28s up: 3.4 2.7 3.0 3.2 3.4 3.7 3.9 climbing false
+sr_ph 31s and: 4.1 now 4.2 roof 4.2 grounded true
