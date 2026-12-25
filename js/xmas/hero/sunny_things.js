@@ -41,7 +41,7 @@ export class Things {
     const was = this.specs.L.find(e => e && e.c === c); if (was) { was.end = Math.max(was.end, was.t + secs); return false; } this.specs.put({ c, t: 0, end: secs }); if (sit) this.lounge(c, secs); return true; }
   // (their chair: a seat like any of the house's own, just behind them, so sitting down in it and getting up are the ordinary way of doing it: life.js)
   lounge(c, secs) {
-    const L = this.H.g.life; if (!L || c.neighbour || c.seated || c.down || c.state !== 'idle' || !c.life || !L.release || this.chairs.L.every(Boolean)) return; const r = c.rag.root, yaw = c.rag.yaw, x = r.x - Math.sin(yaw) * 0.22, z = r.z - Math.cos(yaw) * 0.22, y = this.ground(x, z); if (this.H.g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75) || this.near(x, z)) return;
+    const L = this.H.g.life; this.why = [!!L, c.id, c.seated, c.down, c.state, !!c.life]; if (!L || c.neighbour || c.seated || c.down || c.state !== 'idle' || !c.life || !L.release || this.chairs.L.every(Boolean)) return; const r = c.rag.root, yaw = c.rag.yaw, x = r.x - Math.sin(yaw) * 0.22, z = r.z - Math.cos(yaw) * 0.22, y = this.ground(x, z); if (this.H.g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75) || this.near(x, z)) return;
     if (c.habit) L.habits.stop(c); L.release(c); const s = { x, z, yaw, h: 0.36, who: c, deckchair: true }; c.life = { k: 'sit', seat: s, go: 0, sat: false, until: L.t + secs }; this.chairs.put({ c, s, x, y, z, ry: yaw, k: 1, t: 0, end: secs + 6 }); }
   near(x, z) { const B = this.H.g.room.blockers || []; for (const b of B) if (!b.soft && x > b.x0 - 0.45 && x < b.x1 + 0.45 && z > b.z0 - 0.45 && z < b.z1 + 0.45 && (b.y1 ?? 1) > 0.2) return true; return false; }
   update(dt, eye) {

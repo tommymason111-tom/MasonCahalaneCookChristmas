@@ -19,31 +19,31 @@
 //   idle         stood about in the suit (it says this one by itself)
 // SWINGING (tinsel)
 //   climb        up a wall, hand over hand                        flip         a flip or a roll in the air
-//   swing        the tinsel's caught and he's away                catch        the next one, with the other hand                big          the bottom of a really big one
+//   swing        the rope's caught and he's away                  catch        the next one, with the other hand                big          the bottom of a really big one
 //   miss         nothing there to stick to                        zip          straight to a spot                               yank         something whipped out of somebody's hand (who)
-//   wrap         somebody done up like a parcel (who)             unwrap       they're out of it (who)                          hang         hung gently from a branch (who)
-//   hammock      a hammock between two posts                      bounce       bouncing on it                                   bauble       a bauble bomb's burst
-//   decorated    ...and somebody's done up like a tree (who)      dress        a whole room in tinsel                           dress.car    a car in tinsel (owner)
+//   wrap         somebody tied up in cord (who)                   unwrap       they're out of it (who)                          hang         hung gently from a branch (who)
+//   hammock      a hammock between two posts                      bounce       bouncing on it                                   bauble       a glue bomb's burst (or 'glue')
+//   decorated    ...and somebody's stuck in it (who; or 'stuck')   dress        cord all round a whole room                      dress.car    ...or round a car (owner)
 //   lasso        a runaway trolley, or whatever it is, caught
 // VANISHING (snow)
-//   vanish       gone in a puff of snow, and there in another     combo        three in a row                                   boo          turned up right beside somebody (who)
+//   vanish       gone in a puff of smoke, and there in another     combo        three in a row                                   boo          turned up right beside somebody (who)
 //   take         somebody's come along (who)                      left         and been left on a roof (who)                    down         they're down off it again (who)
-//   steal        somebody's mince pie, gone (who)                 doubles      three of him, made of snow                       slump        somebody's touched one, and it's gone (who)
+//   steal        somebody's biscuit, gone (who)                   doubles      three of him, made of smoke                      slump        somebody's touched one, and it's gone (who)
 //   swap         he's changed places with somebody (who)          hat          an arm in the top hat                            hat.goose, hat.flags, hat.tape, hat.dinner    ...and what's come out of it (or 'hat' with { what: 'goose' })
-//   car.gone     a car's vanished (owner)                         car.roof     ...and it's on a roof (owner)                    storm        a snowstorm in a room
+//   car.gone     a car's vanished (owner)                         car.roof     ...and it's on a roof (owner)                    storm        a room full of smoke
 //   tidy         and everything's back where it was
 // FLYING (mighty)
 //   hover        palms down, stopped in the air                   thump        landed hard enough to rattle the ornaments       laser        the beams from his eyes
-//   candle       a candle lit                                     pop          a balloon popped                                 toast        something toasted
-//   melt         snow melted                                      cut          through a lamp post                              singed       somebody's hat's smoking (who)
-//   cracker      the giant cracker's out, and somebody has the other end (who)                  alone        it's out, and there's nobody to pull it
-//   cracked      it's gone off (who)                              bang         both fists together: wind and confetti               trick        the hat trick: three vanishings, landed
-//   blown        somebody's gone over in it (who)                 bend         a lamp post bent into a bow                      straight     and straightened out again
+//   tin          a tin can knocked off                            melon        a melon burst                                    pop          a balloon popped                                 toast        something toasted
+//   cut          through a lamp post                              singed       somebody's hat's smoking (who)
+//   bang         the huge clap, and who it's knocked over (who; or 'clap')
+//   trick        the hat trick: three vanishings, landed
+//   blown        somebody's gone over in it (who)                 bend         a lamp post tied in a knot                       straight     and straightened out again
 //   juggle       juggling the gnomes                              finger       a car on one finger (owner)
 // SUN POWER (sunny)
 //   charge       hands open to the sky, filling up                full         as full as he'll go                              ball         a ball of light
 //   beam         a long one, from both palms                      slide        a slide made of sunbeam                          warmed       somebody dried off, or warmed up (who)
-//   flowers      flowers up through the snow                      lights       every light in the house on                      shades       sunglasses and a deckchair (who)
+//   flowers      flowers up all over the lawn                     lights       every light in the house on                      shades       sunglasses and a deckchair (who)
 //   sunflowers   they've turned to look at him                    dim          running low                                      droop        run out: the slump
 //   topup        filling up again (o.by: 'fire', 'lamp', 'pie', 'sky')
 // STRONG (flying and sun power: H.smash)
