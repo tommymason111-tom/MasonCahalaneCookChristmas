@@ -1,0 +1,2 @@
+HSMT 19s {"ms":9.4,"ms2":6.5,"cast":"joan -6.4,-15.3 | lisa -2.4,-7.8 | charli -2.4,-9.9 | karen -1.4,-12.6 | paul -3.1,-4.7 | michael -2.6,-4.2 | sophie 2.3,-13.2 | jimmy -6.0,-15.8","extras":null,"again":5.6}
+HSMT 19s PROBLEMS 1 warning sharper: strips could not be checked
