@@ -1,1 +1,8 @@
 cf6 0s python there after 0 s, cores 4
+cf6 569s [   6.9] hall built
+[ 342.8] done banner_who (240, 1224, 3)
+[ 567.8] done banner_house (246, 1272, 3)
+cf6 569s back banner_house.npy 1877600
+cf6 569s back banner_who.npy 1762688
+cf6 569s done in 569 s
+cf6 569s no errors
