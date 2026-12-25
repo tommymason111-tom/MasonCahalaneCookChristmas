@@ -7,7 +7,7 @@
 //   badge(id), pic(id, move)   for the wrist card and the buttons      trunk(H)   the trunk and its rail (trunk.js puts it in the house)
 import * as THREE from 'three';
 import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { canAstc } from '../../famtex.js'; import { onLeave } from '../../pace.js';
-import { WHO, ORDER } from './who.js'; import { badge as drawBadge } from './badges.js'; import { movepic } from './movepics.js'; import { ends } from './cloth.js';
+import { WHO, ORDER } from './who.js'; import { badge as drawBadge } from './badges.js'; import { ends } from './cloth.js';
 
 const V3 = THREE.Vector3, BASE = new URL('../../../assets/suits/', import.meta.url).href, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, SETS = new Map(), PACKED = false /* true once assets/suits/<id>.tex are back (branch t-suits has them): 13.5 MB of the site, and an eighth of the room on the chip */, CH = 2, PTS = 8, _q = new THREE.Quaternion();
 // (a house shut: all of it goes)
@@ -52,9 +52,7 @@ async function get(name) { let err; for (let i = 0; i < 4; i++) { try { const r 
 const finish = (t, colour) => { t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.flipY = false; t.needsUpdate = true; return t; };
 async function pictures(id) {
   if (PACKED && canAstc()) try { const F = await unpack(id + '.tex'), tex = (k) => { const M = F.js.maps[k], lv = M.levels.map(([width, height, o, l]) => ({ width, height, data: F.b.subarray(F.o + o, F.o + o + l) })), t = finish(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[M.block]), k === 'map'); t.generateMipmaps = false; t.onUpdate = () => { t.mipmaps = []; }; return t; }; return [tex('map'), tex('nrm')]; } catch (e) { if (!e.gone) console.warn('suit ' + id, e); }      // (none packed: the plain ones, the same pictures, only bigger on the chip)
-  return Promise.all(['_c', '_n'].map((k, i) => plain(id + k + '.webp', !i))); }
-// (a plain picture, off this side's hands once it's on the chip)
-async function plain(name, colour = true) { const b = await createImageBitmap(await get(name), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = finish(new THREE.Texture(b), colour); t.premultiplyAlpha = false; t.onUpdate = () => { const im = t.image; if (im && im.close) { im.close(); t.image = { width: im.width, height: im.height }; t.onUpdate = null; } }; return t; }
+  return Promise.all(['_c', '_n'].map(async (k, i) => { const b = await createImageBitmap(await get(id + k + '.webp'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = finish(new THREE.Texture(b), !i); t.premultiplyAlpha = false; t.onUpdate = () => { const im = t.image; if (im && im.close) { im.close(); t.image = { width: im.width, height: im.height }; t.onUpdate = null; } }; return t; })); }
 // (only the suit he's in is kept: any other goes, once the last of it's off his hands. The strong ones take half a second to shrink)
 const spare = (id) => { for (const [k, p] of SETS) if (k !== id) { SETS.delete(k); setTimeout(() => p.then(drop, () => {}), 700); } };
 export function set(id) { let p = SETS.get(id); if (!p) { SETS.set(id, p = make(id)); p.catch(() => { if (SETS.get(id) === p) SETS.delete(id); }); } return p; }
@@ -114,7 +112,7 @@ const _s = new THREE.Matrix4(), _t = new THREE.Matrix4();
 const about = (M, c, k) => M.multiply(_t.makeTranslation(c.x, c.y, c.z)).multiply(_s.makeScale(k, k, k)).multiply(_t.makeTranslation(-c.x, -c.y, -c.z));
 // (dt: a bit more grown; and how much of a fist it's making)
 export function growHand(D, dt, curl) { if (D.big === 1) return; const was = D.k; D.k = Math.min(1, D.k + dt / 0.9); if (D.own && D.mid && D.k !== was) { const k = 1 + (D.big - 1) * ease(D.k); about(D.model.matrix.copy(D.own), D.mid, k); D.model.matrixWorldNeedsUpdate = true; if (D.arm) { about(D.arm.matrix.copy(D.rest), D.wr, (1 + (k - 1) * 0.3) / k); D.arm.matrixWorldNeedsUpdate = true; } } const I = D.m.morphTargetInfluences; if (I && curl != null) { const f = Math.max(0, Math.min(1, (curl - 0.5) / 0.45)); I[0] += (f - I[0]) * Math.min(1, dt * 14); } }
-export function bareHand(model, slow = false) { const D = model && model.userData.suited; if (!D) return; model.userData.suited = null; if (D.watch) D.watch.position.y = D.watchY; if (D.arm) D.arm.removeFromParent(); if (D.was) D.was.visible = true;
+export function bareHand(model, slow = false) { const D = model && model.userData.suited; if (!D) return; model.userData.suited = null; if (D.arm) D.arm.removeFromParent(); if (D.was) D.was.visible = true;
   const back = () => { if (model.userData.shrinking !== back) return; model.userData.shrinking = null; D.m.onBeforeRender = D.before; D.m.geometry = D.geo; if (D.m.material === D.S.mats.hand || D.m.material === D.S.skins.get(D.side)) D.m.material = D.mat; D.m.morphTargetInfluences = D.inf; D.m.morphTargetDictionary = D.dict; if (D.own) { model.matrix.copy(D.own); model.matrixWorldNeedsUpdate = true; } };
   D.before = D.m.onBeforeRender; model.userData.shrinking = back; if (!slow || D.big === 1 || !D.own || !D.mid) { back(); return; }
   // (the strong ones shrink back to his own over the next half a second. The suit's off by then and nobody's calling us: so it's done as the hand's drawn, and it's finished by the clock whether it's been drawn or not)
@@ -125,8 +123,6 @@ export default class Suit {
   // (your hands: the models round the controllers, and the ones that follow your real hands. [which side, the model, the end of the arm, how closed it is])
   hands(fn) { const p = this.H.g.player, L = p.ctrlHands; if (L) for (const s of SIDES) { const c = L[s]; if (c && c.ready && c.model) fn(s, c.model, c.arm, c.curl); } if (p.flatMode) for (const c of [p.flatHandL, p.flatHandModel]) if (c && c.ready && c.model) fn(c.side, c.model, c.arm, c.curl);      // (a phone's, a computer's)
     if (p.hands) for (const h of p.hands) if (h.isHand && h.hand && h.handedness && h.hand.visible) { const m = h.hand.userData.skin || (h.hand.userData.skin = skinOf(h.hand)); if (m && m.geometry.attributes.uv && m.skeleton.bones.some(b => b.name === 'wrist')) { let o = m; while (o.parent && o.parent !== h.hand) o = o.parent; fn(h.handedness, o, null, null); } } }
-  // (his watch's on that wrist, and the menu's opened by it: it sits up on top of the sleeve while he's got one on)
-  lift() { const w = this.H.g.wrist, c = w && w.case, m = c && w.worn && w.worn.model, D = m && m.userData.suited; if (!D || !D.arm || D.watch) return; const P = D.arm.children[0].geometry.attributes.position, v = new V3(), k = D.big > 1 ? (1 + (D.big - 1) * 0.3) / D.big : 1, y0 = c.position.y; let y = y0; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(D.rest).multiplyScalar(k); if (Math.abs(v.x - c.position.x) < 0.015 && Math.abs(v.z - c.position.z) < 0.020 && v.y > y) y = v.y; } D.watch = c; D.watchY = y0; c.position.y = y + 0.0008; }
   async load(id) { const S = await set(id), H = this.H, G = new THREE.Group(); G.name = 'suit: ahead'; if (H.dead) return;
     // (its shaders are made and its pictures sent now, on a stand-in for each way it's worn: nothing's left for when it goes on)
     G.add(new THREE.Mesh(S.armL || new THREE.BoxGeometry(0.1, 0.1, 0.1), S.mats.arm)); this.hands((s, model) => { const m = skinOf(model), D = model.userData.suited, geo = D ? D.geo : m.geometry; const B = S.J.bare; if (B && !(B.big > 1) && !B.skin) return; const own = { geometry: geo, material: D ? D.mat : m.material, skeleton: m.skeleton }, k = new THREE.SkinnedMesh(B ? B.big > 1 ? strongGeo(S, s, own) : geo : gloveGeo(S, s, geo), B ? skinFor(S, s, own) : S.mats.hand); k.bind(m.skeleton, m.bindMatrix); G.add(k); }); await H.ready(G); G.clear(); this.next = S; }
@@ -140,12 +136,15 @@ export default class Suit {
   pose(name) {}
   update(dt) { const S = this.S; if (!S) return; this.t += dt; const U = S.uni; U.uT.value = this.t; this.k += (this.want - this.k) * Math.min(1, dt * 6); U.uGlow.value = this.k; for (let i = 0; i < 2; i++) this.turn[i] = (this.turn[i] + (0.12 + this.fast[i]) * dt * Math.PI * 2) % (Math.PI * 2); U.uReel.value.set(this.turn[0], this.turn[1]);
     // (his hands growing; and any that have only just turned up: a controller put down and your own hands held up)
-    this.dt = dt; this.hands(this.each); this.lift(); for (const r of this.rags) if (r.suited && r.suited.ends) r.suited.ends.update(dt); }
+    this.dt = dt; this.hands(this.each); for (const r of this.rags) if (r.suited && r.suited.ends) r.suited.ends.update(dt); }
   dispose() { this.off(true); this.next = null; }
 }
 
 // ---------------------------------------------------------------- the badge, and the little pictures of what each can do
 export function badge(id) { const c = document.createElement('canvas'); c.width = c.height = 256; drawBadge(c.getContext('2d'), 256, id); return c; }
-export const pic = (id, move) => { const c = document.createElement('canvas'), W = WHO[id] || {}; c.width = c.height = 128; const g = c.getContext('2d'); if (!movepic(g, 128, move, W.row || (W.colours && W.colours[0]), W.trim)) drawBadge(g, 128, id); return c; };
-// (what's in it, and how it looks: wardrobe.js)
-export const trunk = async (H) => (await import('./wardrobe.js')).trunk(H, unpack, plain);
+export const pic = (id, move) => { const c = document.createElement('canvas'); c.width = c.height = 128; drawBadge(c.getContext('2d'), 128, id); return c; };
+export async function trunk(H) {
+  const obj = new THREE.Group(), M = (c, r = 0.7) => new THREE.MeshStandardMaterial({ color: c, roughness: r }), box = (w, h, d, m, y, to = obj) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.y = y; to.add(q); return q; }, wood = M('#5a3b28'), steel = M('#8d8478', 0.4);
+  box(0.9, 0.42, 0.5, wood, 0.21); const lid = new THREE.Group(); lid.position.set(0, 0.42, -0.25); const l = box(0.92, 0.1, 0.52, wood, 0.05, lid); l.position.z = 0.25; obj.add(lid); const rail = new THREE.Group(); obj.add(rail); box(0.86, 0.025, 0.025, steel, 0, rail);
+  const suits = ORDER.map((id, i) => { const g = new THREE.Group(), W = WHO[id]; box(0.17, 0.5, 0.1, M(W.colours[0]), -0.3, g); box(0.175, 0.07, 0.105, M(W.colours[1]), -0.24, g); g.position.x = (i - 1.5) * 0.21; g.userData.hero = id; rail.add(g); return g; });
+  const open = (k) => { lid.rotation.x = -1.9 * k; rail.position.y = 0.36 + 0.95 * k; rail.scale.setScalar(0.35 + 0.65 * k); rail.visible = k > 0.02; }; open(0); return { obj, open, suits }; }
