@@ -1,2 +1,0 @@
-stopiphone 88s {"slow":["107 0 51.5 family 11","111 0 47.9 family 2.1 park 6.2"],"first":{"n":133,"game":11.9,"draw":19.5,"cars":0.5,"nextDraw":15},"early":true,"worst":{"standing":42.4,"off to it":51.5,"round it":18.7,"beside it":10.8},"most":{"standing":565,"off to it":4588,"round it":963,"beside it":223},"shown":{"shown":4,"whole":1},"n":292}
-stopiphone 88s PROBLEMS 1 warning sharper: strips could not be checked

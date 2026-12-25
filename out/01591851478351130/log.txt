@@ -1,0 +1,4 @@
+rt_pc 43s ok 2 m/s Winnie: not hit, car went 2.3 m; worst 30 ms; said ["Ooh!"]
+rt_pc 43s ok 6 m/s Winnie: hit at 5.5/3.7, 0.7 m up, 5.8 m along, deepest in the car 0.00, up again after 4.7 s, car went 12.5 m; worst 15 ms; said ["Ooh!","Mind the geraniuuuums!","up"]
+rt_pc 43s ok 12 m/s Winnie: hit at 10.8/4.8, 0.8 m up, 4.6 m along, deepest in the car 0.14, up again after 5.7 s, car went 12.3 m; worst 14 ms; said ["Ooh!","Mind the geraniuuuums!","up"]
+rt_pc 43s no errors
