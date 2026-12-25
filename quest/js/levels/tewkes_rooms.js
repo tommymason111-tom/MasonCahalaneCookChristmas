@@ -182,7 +182,8 @@ export async function buildRooms(C, H) {
   const ST = { x: RS.x + 0.12, z: RS.z - RS.len / 2 - 0.207 };      // (between the sofa's arm and the little wall, not in either)
   instead(k, 'tl-wine-table', [ST.x, 0, ST.z, 0, { k: [0.94, 1, 0.94] }], () => { k.cyl(0.19, 0.19, 0.03, ST.x, 0.58, ST.z, MAHOG, 18, { collide: true }); k.cyl(0.025, 0.035, 0.56, ST.x, 0.29, ST.z, MAHOG, 8); k.cyl(0.15, 0.17, 0.03, ST.x, 0.015, ST.z, MAHOG, 12); }); k.blockers.push({ x0: ST.x - 0.19, x1: ST.x + 0.19, z0: ST.z - 0.19, z1: ST.z + 0.19, y1: 0.6, soft: true });
   const stash = { x: ST.x - 0.02, y: 0.69, z: ST.z + 0.03 };
-  if (!stand(k, 'heroes', stash.x + 0.03, 0.595, stash.z, 0.5, { k: 0.84 })) { const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 24, 1, true), new THREE.MeshLambertMaterial({ map: TX.tinTex() })); await step(); tin.position.set(stash.x, 0.64, stash.z); tin.rotation.y = -0.8; C.scene.add(tin);
+  if (has('heroes')) stash.tin = { dx: 0.033, top: 0.595, ry: 0.5, k: 0.84 };      // (it opens: xmas/choctub.js stands it there)
+  else { const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 24, 1, true), new THREE.MeshLambertMaterial({ map: TX.tinTex() })); await step(); tin.position.set(stash.x, 0.64, stash.z); tin.rotation.y = -0.8; C.scene.add(tin);
     k.cyl(0.103, 0.103, 0.015, stash.x, 0.69, stash.z, 0x5a1a8a, 24); k.cyl(0.07, 0.07, 0.004, stash.x, 0.699, stash.z, 0xd4af37, 18); }
   await step();
   k.label("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.12, 0.085, [ST.x + 0.05, 0.6, ST.z - 0.08], [-PI / 2, 0, 0.9], { bg: '#fffbe8', fg: '#1a3aa8', border: null, size: 48 }); await step();
@@ -381,7 +382,7 @@ export async function buildRooms(C, H) {
   k.label('PUDDING. NAN WILL SET FIRE TO IT. STAND BACK.', 0.26, 0.06, [kW + 0.46, 0.96, -7.9], [0, PI / 2, 0], { bg: '#fffbe8', fg: '#b71c1c', border: null, size: 44 }); await step();
   wsign('x', kN, 1, (D.back.a0 + D.back.a1) / 2, 2.2, 0.7, 0.12, 'JIMMY: MIND YOUR HEAD', { bg: '#ffd400', fg: '#111', border: '#111', size: 52 }); await step();
   // the HANGRY-O-METER and the break-glass box (on the wall by the living-room doorway)
-  k.label('hangry-o-meter', 0.5, 0.41, [kE - 0.014, 1.7, -6.6], [0, -PI / 2, 0], { tex: TX.hangryTex() }); await step(); k.box(0.012, 0.46, 0.56, kE - 0.004, 1.7, -6.6, 0x2a2a2a);
+  if (!stand(k, 'dt-hangry-tk', kE, 1.47, -6.6, -PI / 2)) { k.label('hangry-o-meter', 0.5, 0.41, [kE - 0.014, 1.7, -6.6], [0, -PI / 2, 0], { tex: TX.hangryTex() }); k.box(0.012, 0.46, 0.56, kE - 0.004, 1.7, -6.6, 0x2a2a2a); } await step();
   { const z = -7.15; instead(k, 'tk-breakglass', [kE - (sizeOf('tk-breakglass') || [0, 0, 0.08])[2] / 2.2, 1.37, z, -PI / 2], () => { k.box(0.06, 0.36, 0.3, kE - 0.03, 1.55, z, 0xc62828); k.box(0.004, 0.26, 0.22, kE - 0.062, 1.53, z, 0xbfe4ff); for (let i = 0; i < 6; i++) k.box(0.02, 0.03, 0.05, kE - 0.05, 1.45 + (i % 3) * 0.07, z - 0.05 + Math.floor(i / 3) * 0.08, [0xffd400, 0xff4a8a, 0x4ad8ff, 0x7aff4a, 0xff8a1a, 0x8e24aa][i], { rot: [0.5, 0, 0.3 * i] });
     k.label('IN CASE OF HANGRY NAN: BREAK GLASS (QUALITY STREET INSIDE)', 0.28, 0.08, [kE - 0.006, 1.8, z], [0, -PI / 2, 0], { bg: '#c62828', fg: '#fff', border: null, size: 46 }); }); }
   await step();
@@ -480,7 +481,7 @@ export async function buildRooms(C, H) {
       if (!has('tw-bed-spare')) { k.box(bw + 0.22, 1.3, 0.13, BX2, 0.65 + 0.1, bz0 + 0.065, 0x1a1a1c); k.box(bw + 0.26, 0.08, 0.15, BX2, 1.42, bz0 + 0.075, 0x141416); }      // the chunky faux-leather headboard, buttoned
       C.late.push({ x0: BX2 - bw / 2 - 0.15, x1: BX2 + bw / 2 + 0.15, z0: bz0, z1: bz0 + 0.17, y0: 0.6, y1: 1.65, hard: true, hung: true }); await step();      // (eye and head stop at the headboard, its corners too: between the bed and the bedsides, where nobody stands)
       if (!has('tw-bed-spare')) for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) k.parts.push(part(sph(0.014, 6, 4), 0x0a0a0a, [BX2 - bw / 2 + 0.08 + i * (bw - 0.16) / 6 + (j % 2) * 0.1, 0.8 + j * 0.18, bz0 + 0.133]));
-      k.blockers.push({ x0: BX2 - bw / 2 - 0.04, x1: BX2 + bw / 2 + 0.04, z0: bz0, z1: bz1 + 0.04, y1: 0.62 }); for (const s2 of [-1, 1]) k.seats.push({ x: BX2 + s2 * 0.35, z: bz1 - 0.2, yaw: 0, h: 0.62 });
+      k.blockers.push({ x0: BX2 - bw / 2 - 0.04, x1: BX2 + bw / 2 + 0.04, z0: bz0, z1: bz1 + 0.04, y1: 0.62 }); for (const s2 of [-1, 1]) k.seats.push({ x: BX2 + s2 * (bw / 2 - 0.2), z: bz1 - 0.8, yaw: s2 * PI / 2, h: 0.62 });      // (one each side of it: off the end, their legs went through the ottoman)
       for (const sx of [-1, 1]) { openDrawers(BX2 + sx * (bw / 2 + 0.33), bz0 + 0.38, 0, { w: 0.5, d: 0.42, h: 0.62, col: 0xf6f6f2 }); await step(); }
       { const ox = BX2, oz = bz1 + 0.27; instead(k, 'tl-ottoman', [ox, 0, oz], () => { R(ox - 0.6, oz - 0.2, ox + 0.6, oz + 0.2, 0.42, 0.21, 0x6a6c72, { collide: true }); k.box(1.22, 0.06, 0.42, ox, 0.44, oz, 0x7a7c82); }); k.blockers.push({ x0: ox - 0.62, x1: ox + 0.62, z0: oz - 0.22, z1: oz + 0.22, y1: 0.47, soft: true }); k.seats.push({ x: ox, z: oz, yaw: 0, h: 0.47 }); }   // a padded ottoman at the foot
       for (const sx of [-1, 1]) { const lx = BX2 + sx * (bw / 2 + 0.33), lz = bz0 + 0.32; if (!stand(k, 'tl-bedlamp', lx, 0.645, lz)) { k.cyl(0.07, 0.08, 0.03, lx, 0.655, lz, 0xd8d0c0, 12); k.cyl(0.012, 0.012, 0.24, lx, 0.79, lz, CHROME, 6); k.cyl(0.08, 0.13, 0.17, lx, 0.97, lz, 0xf4ecd8, 12); } k.lamp(lx, 0.94, lz, 0xffe6b8, 0.04); } }
@@ -514,7 +515,7 @@ export async function buildRooms(C, H) {
     // coat hooks by the front door, the shoe cabinet with the post on it, a mirror, the doormat
     instead(k, 'tl-coats', [x0 + 0.1 / 1.1, 0.74, -0.5, PI / 2], () => { k.box(0.025, 0.08, 0.6, x0 + 0.012, 1.72, -0.5, 0xd8d8d0); const COATS = [0x1a2a4a, 0x6a3a1a, 0x2a2a2a, 0x7a1a2a];
     COATS.forEach((col, i) => { const z = -0.74 + i * 0.16, L = 0.8 + (i % 2) * 0.12; const g = new THREE.CylinderGeometry(0.07, 0.13, L, 8); g.scale(0.7, 1, 1.2); k.parts.push(part(g, col, [x0 + 0.1, 1.66 - L / 2, z])); k.parts.push(part(sph(0.06, 8, 6), col, [x0 + 0.09, 1.68, z], [0, 0, 0], [1, 0.8, 1.3])); }); });
-    k.blockers.push({ x0, x1: x0 + 0.24, z0: -0.84, z1: -0.22, y1: 1.8, hard: true });      // (the coats: you don't walk, or look, through them)
+    k.blockers.push({ x0, x1: x0 + 0.24, z0: -0.84, z1: -0.22, y1: 1.8, hard: true }); out.coats = [{ x: x0 + 0.24, z: -0.53, nx: 1, nz: 0, w: 0.66, d: 0.24, y0: 0.72, y1: 1.72 }];      // (the coats: you don't walk, or look, through them... mostly: extras/wardrobe.js)
     { const cx = x1 - 0.26, cz = -0.62, F = frame(k, cx, cz, -PI / 2), OAKC = 0x6a4a2a, FAB = 0xc8bca8; await step();
       fixed('furniture', 'the hall stool', 4, () => {                      // the padded hall stool: sit on it to put your shoes on
       instead(k, 'tl-stool', [cx, 0, cz, -PI / 2], () => { for (const [lx, lz] of [[-0.24, -0.15], [0.24, -0.15], [-0.24, 0.15], [0.24, 0.15]]) { F.cy(0.022, 0.016, 0.16, lx, 0.08, lz, OAKC, 8); F.ball(0.025, lx, 0.16, lz, OAKC); }
@@ -741,7 +742,7 @@ export async function buildRooms(C, H) {
     { x: -2.2, z: -7.2, yaw: -PI / 2, pose: 'phone' }, { x: 0.0, z: -1.5, yaw: PI, pose: 'chat' }, { x: -1.6, z: -12.0, yaw: PI, pose: 'phone' }, { x: 0.0, z: 2.3, yaw: 0, pose: 'phone' },
     { x: 2.2, z: -4.4, yaw: PI / 2, pose: 'chat' }, { x: -6.4, z: -13.6, yaw: 0, pose: 'drink' },
   ];
-  return { noDetail: [out.fridgeBox, out.drinksBox, out.sideboardTop].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
+  return { noDetail: [out.fridgeBox, out.drinksBox, out.sideboardTop].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], coats: out.coats, fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
 }
 
 // a desk lamp (a black anglepoise): base, two arms, the shade with a warm glow

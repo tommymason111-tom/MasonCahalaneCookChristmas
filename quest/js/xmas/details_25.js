@@ -193,7 +193,7 @@ function treeLights(D) {
     const led = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2020 })); led.position.set(0.03, 0.033, -0.02); box.add(led);
     D.tick((dt) => { ledT += dt; led.material.color.setHex(MODES[mode] === 'OFF' ? 0x300808 : (Math.sin(ledT * 6) > -0.2 ? 0xff2020 : 0x601010)); }, box.position, 8);
     const btn = new THREE.Vector3(cx, cy + 0.04, cz);
-    D.taps.add({ pos: btn, r: 0.14, reach: 3, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; later(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
+    D.taps.add({ pos: btn, r: 0.14, reach: 3, hand: 0.14, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; later(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
   }
   return true;
 }
@@ -206,6 +206,7 @@ function crumbsKaren(D) {
   const crumbs = []; const piles = [];      // crumb: { x, y, z, s, c, pile }; pile: { x, y, z, n, floor, t }
   const write = () => { let k = 0; for (const c of crumbs) { if (c.s <= 0.02) continue; _m.compose(_v.set(c.x, c.y, c.z), _q.setFromEuler(c.e), _w.setScalar(c.s)); im.setMatrixAt(k, _m); im.setColorAt(k, _c.setHex(c.c)); k++; }
     im.count = k; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; };
+  const HEX = new Map(), hex = (s) => { if (typeof s !== 'string') return new THREE.Color(s).getHex(); let h = HEX.get(s); if (h === undefined) { if (HEX.size > 300) HEX.clear(); HEX.set(s, h = new THREE.Color(s).getHex()); } return h; };      // (a colour's name read once, not for every crumb)
   const drop = (pos, cols) => {
     // where they land: the surface under the mouth (a table, a worktop, a plate, the floor), a little scatter
     const M = D.map, x0 = pos.x, z0 = pos.z; let landed = 0, pile = null;
@@ -215,7 +216,7 @@ function crumbsKaren(D) {
       const y = M.top[i]; if (y > pos.y - 0.05 || M.wall[i]) continue;
       if (!pile) { pile = { x: x0, z: z0, y, n: 0, floor: M.isFloor(i), t: 0 }; piles.push(pile); }
       if (crumbs.length >= CRUMB_N) crumbs.shift();
-      crumbs.push({ x, y: y + 0.003, z, s: 0.6 + Math.random() * 0.9, c: (cols && cols.length ? new THREE.Color(cols[k % cols.length]).getHex() : 0xc8904a), e: new THREE.Euler(Math.random() * 3, Math.random() * 3, 0), pile }); pile.n++; landed++;
+      crumbs.push({ x, y: y + 0.003, z, s: 0.6 + Math.random() * 0.9, c: (cols && cols.length ? hex(cols[k % cols.length]) : 0xc8904a), e: new THREE.Euler(Math.random() * 3, Math.random() * 3, 0), pile }); pile.n++; landed++;
     }
     if (landed) write();
   };
@@ -338,6 +339,7 @@ function drippingTap(D) {
   const ring2 = ring.clone(); ring2.material = ring.material.clone(); D.scene.add(ring2);
   let st = 'form', t = 0, v = 0, rt = 9;
   D.tick((dt) => {
+    const on = !!(D.game.taps && D.game.taps.on('the kitchen')); if (drop.visible === on) { drop.visible = ring.visible = ring2.visible = !on; st = 'form'; t = -1.5; drop.position.copy(P); drop.scale.setScalar(0.4); } if (on) return;      // (it's running: taps.js)
     t += dt;
     if (st === 'form') { const k = Math.min(1, t / 3.2); drop.scale.set(0.4 + k * 0.6, 0.4 + k * 1.0, 0.4 + k * 0.6); drop.position.set(P.x, P.y - 0.004 - k * 0.004, P.z); if (t > 3.2 + Math.random() * 0.8) { st = 'fall'; t = 0; v = 0; } }
     else if (st === 'fall') { v += 9.8 * dt; drop.position.y -= v * dt; drop.scale.set(0.8, 1.6, 0.8); if (drop.position.y <= bottom + 0.004) { st = 'form'; t = 0; drop.position.copy(P); drop.scale.setScalar(0.4); D.snd('drip', _v.set(P.x, bottom, P.z), 0.55); rt = 0; } }
@@ -533,7 +535,7 @@ function phones(D) {
       if (p.buzz > 0) { p.buzz -= dt; const on = (p.buzz % 0.55) > 0.23; p.g.position.x = p.sp.x + (on ? (Math.random() - 0.5) * 0.002 : 0); p.g.position.z = p.sp.z + (on ? (Math.random() - 0.5) * 0.002 : 0); if (on) p.g.rotation.y += (Math.random() - 0.5) * 0.02; }
       if (p.lit > 0) { p.lit -= dt; const k = clamp(p.lit, 0, 1); p.screen.material.color.setScalar(0.06 + 0.94 * k); } }
   }, new THREE.Vector3(list[0].sp.x, list[0].sp.y, list[0].sp.z), 14);
-  for (const p of list) D.taps.add({ pos: new THREE.Vector3(p.sp.x, p.sp.y + 0.01, p.sp.z), r: 0.1, onTap: () => { light(p, p.msg || '(no new messages)'); toast(D, '📱 ' + p.name + '\'s phone: ' + (p.msg || 'no new messages') + (p.name === 'Lisa' ? ' (Teddy\'s the wallpaper, obviously)' : ''), 3.5); } });
+  for (const p of list) D.taps.add({ pos: new THREE.Vector3(p.sp.x, p.sp.y + 0.01, p.sp.z), r: 0.1, onTap: () => { light(p, p.msg || '(no new messages)'); toast(D, '📱 ' + (p.name === 'Sophie' ? 'Phone: ' : p.name + '\'s phone: ') + (p.msg || 'no new messages') + (p.name === 'Lisa' ? ' (Teddy\'s the wallpaper, obviously)' : ''), 3.5); } });
   D.phones = list;
   return true;
 }

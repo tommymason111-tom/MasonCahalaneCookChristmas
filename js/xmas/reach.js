@@ -60,7 +60,7 @@ function handlesOf(d) {
   const leaf = list.filter(c => comp(c.s, ax) < 0.09).sort((a, b) => area(b) - area(a))[0] || list.sort((a, b) => area(b) - area(a))[0];
   const L0 = comp(leaf.box.min, ax), L1 = comp(leaf.box.max, ax);
   // the way across from the hinge to the free edge (hinged up its side: the widest way across; hinged along the bottom, an oven's: up)
-  let far = null; if (!slide) { if (isLid(d)) far = 2; else if (d.q1) { const a = Math.abs(d.q1.y) > 0.01 ? 'y' : 'xz'; far = a === 'y' ? o1.find(i => i !== 1) : 1; } else far = 0; }
+  let far = null; if (!slide) { if (isLid(d)) far = 2; else if (d.q1) { const a = !d.drops && Math.abs(d.q1.y) > 0.01 ? 'y' : 'xz'; far = a === 'y' ? o1.find(i => i !== 1) : 1; } else far = 0; }
   const reach = far === null ? 1 : Math.max(Math.abs(comp(all.min, far)), Math.abs(comp(all.max, far)), 0.01);
   const small = list.filter(c => c !== leaf && c.b <= 0.075 && c.l >= 0.02 && c.l <= 0.75), out = [];
   for (const side of front ? [front] : [1, -1]) {

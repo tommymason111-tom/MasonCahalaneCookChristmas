@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import * as CANNON from 'cannon-es';
+import { part, merge } from '../geo.js';
 import { FOODS } from '../config.js';
 import { FAMILY, TEAMS } from './family.js';
 import { SWEETS } from './xfood.js';
@@ -14,6 +15,7 @@ const WANTS = ['qstreet', 'celebration', 'mincepie', 'choc', 'baileys', 'selectb
 const EMOJI = { qstreet: '🍬', celebration: '🍫', mincepie: '🥧', choc: '🍫', baileys: '🥛', selectbox: '🎁', sherry: '🍷', pigblanket: '🌭', roastie: '🥔', pudding: '🍮' };
 const label = (t) => (FOODS[t] && FOODS[t].label) || t;
 const nice = (t) => `${EMOJI[t] || '🍫'} ${label(t)}`;
+const called = (c) => c.id === 'joan' ? 'Nan' : c.name;      // (it's Nan)
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // Nan's numbers live with Nan's Hangry now (feednan.js, the mode itself); NanHunger below still reads them
@@ -145,8 +147,12 @@ export class Fling {
     { let a = -R; while (a < 0) { const f = yAt(a + 0.05); let b = a + 0.25; while (b < 0 && Math.abs(yAt(b + 0.05) - f) < 0.02) b += 0.25; b = Math.min(0, b);
         if (Math.abs(f - l.y) < 0.02 || b - a > 0.9) { const len = b - a, m = flat(len, W, runM, (a + b) / 2, 0, f - l.y + 0.006); const uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, ((a + b) / 2 + (uv.getX(i) - 0.5) * len + R) / R); uv.needsUpdate = true; }
         a = b; } }
-    // the THROW LINE: a bright white board across the lane, with the words painted just behind it
-    flat(0.12, W + 0.3, mat({ color: 0xffffff, emissive: 0x444444 }), 0.06, 0, 0.011);
+    // the THROW LINE: a white take-off board across the lane (painted planks, a red foul strip along the front, a bolt at each end), with the words painted just behind it
+    const boardTex = canvasTex(128, 1024, (c, w, h) => { c.fillStyle = '#f7f5ef'; c.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(110,90,60,${0.03 + Math.random() * 0.06})`; c.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 1.6, 40 + Math.random() * 220); }
+      c.fillStyle = '#d3202f'; c.fillRect(w * 0.76, 0, w * 0.24, h); c.fillStyle = 'rgba(255,255,255,0.9)'; for (let y = 0; y < h; y += 64) c.fillRect(w * 0.76, y, w * 0.24, 30); c.fillStyle = 'rgba(50,34,20,0.55)'; c.fillRect(w * 0.375, 0, 2.5, h); c.fillRect(w * 0.75, 0, 2.5, h); for (let i = 1; i < 4; i++) c.fillRect(0, h * i / 4, w * 0.75, 2.5);
+      for (let i = 0; i < 26; i++) { c.fillStyle = `rgba(90,70,45,${0.05 + Math.random() * 0.1})`; c.beginPath(); c.ellipse(Math.random() * w * 0.7, h * (0.2 + Math.random() * 0.6), 4 + Math.random() * 12, 8 + Math.random() * 26, Math.random() - 0.5, 0, 7); c.fill(); }
+      for (const y of [26, h - 26, h / 4 - 18, h / 4 + 18, h / 2 - 18, h / 2 + 18, h * 0.75 - 18, h * 0.75 + 18]) for (const x of [w * 0.19, w * 0.56]) { c.fillStyle = '#8d8f90'; c.beginPath(); c.ellipse(x, y, 7, 7 * 1.6, 0, 0, 7); c.fill(); c.fillStyle = '#4c4e50'; c.fillRect(x - 5, y - 1, 10, 2.5); } });
+    flat(0.12, W + 0.3, mat({ map: boardTex, emissive: 0x333333 }), 0.06, 0, 0.011);
     const lineTxt = canvasTex(512, 96, (c, w, h) => { c.font = '900 64px Arial Black, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffffff'; c.fillText('THROW LINE', w / 2, h / 2 + 4); });
     const lt = flat(Math.min(W, 1.7), 0.32, mat({ map: lineTxt, transparent: true }), -0.26, 0, 0.01); lt.rotation.z = 0; lt.geometry.rotateY(-Math.PI / 2);
     // the landing lane: white edge lines, a faint line across every metre and a bold one every five, and big numbers every five
@@ -163,8 +169,14 @@ export class Fling {
       for (let m = 1; m <= l.tape; m++) { const five = m % 5 === 0; c.font = `900 ${Math.round(h * (five ? 0.5 : 0.4))}px Arial Black, Arial`; c.fillStyle = five ? '#c81e1e' : '#1a1a1a'; c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText(String(m), m * pxm - 5, 4); } });
     const tapeM = flat(l.tape, TW, mat({ map: tapeTex }), l.tape / 2, -(W / 2 + 0.2), 0.012);
     tapeM.geometry.rotateY(0);
-    // a little zero end-cap where the tape starts at the line
-    flat(0.05, TW + 0.04, mat({ color: 0x9a9a9a }), 0.025, -(W / 2 + 0.2), 0.013);
+    // the reel it's pulled out of, stood at the line: a yellow case with a rubber edge, a steel hub, a winding handle and the brass lip the tape comes out of
+    { const z = -(W / 2 + 0.2), P = [], add = (g, c, p, r) => P.push(part(g, c, p, r)), X = [Math.PI / 2, 0, 0], T = 0.21;
+      add(new THREE.CylinderGeometry(0.17, 0.17, T, 32), 0xf2b90f, [-0.19, 0.182, z], X); for (const s of [-1, 1]) { add(new THREE.TorusGeometry(0.17, 0.014, 8, 36), 0x1d1e20, [-0.19, 0.182, z + s * T / 2]); add(new THREE.CylinderGeometry(0.135, 0.135, 0.004, 28), 0xffcf33, [-0.19, 0.182, z + s * (T / 2 + 0.002)], X); add(new THREE.CylinderGeometry(0.045, 0.05, 0.016, 20), 0xc9ced3, [-0.19, 0.182, z + s * (T / 2 + 0.01)], X);
+        for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; add(new THREE.CylinderGeometry(0.006, 0.006, 0.008, 6), 0x6a7076, [-0.19 + Math.cos(a) * 0.112, 0.182 + Math.sin(a) * 0.112, z + s * (T / 2 + 0.006)], X); } }
+      add(new THREE.BoxGeometry(0.12, 0.018, 0.012), 0x8d949a, [-0.145, 0.182, z - T / 2 - 0.026]); add(new THREE.CylinderGeometry(0.013, 0.015, 0.05, 12), 0x1d1e20, [-0.095, 0.182, z - T / 2 - 0.055], X);
+      add(new THREE.BoxGeometry(0.1, 0.03, T), 0x1d1e20, [-0.19, 0.015, z]); add(new THREE.BoxGeometry(0.16, 0.05, TW - 0.02), 0xf2b90f, [-0.075, 0.026, z]); add(new THREE.BoxGeometry(0.03, 0.012, TW + 0.03), 0xb98a34, [0.018, 0.017, z]);
+      for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.007, 0.007, 0.006, 8), 0x7a5215, [0.018, 0.025, z + s * TW * 0.44]);
+      const m = new THREE.Mesh(merge(P), new THREE.MeshLambertMaterial({ vertexColors: true })); m.scale.set(0.72, 0.72, 1); m.castShadow = m.receiveShadow = true; grp.add(m); }
     grp.userData.live = true; g.scene.add(grp);
   }
   // (played again where it is, no loading: main.js restartInPlace)
@@ -181,7 +193,7 @@ export class Fling {
     this.queue = g.cast.slice().sort(() => Math.random() - 0.5);
     this.queue.forEach((c, i) => this.lineUp(c, i));
     this.toStart(true); this.next();
-    g.hud.toast(g.vr ? "Grab whoever's up with the side button, run at the white line, swing and let go!" : '🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
+    g.hud.tip('fling-how', { title: 'Fling the Family', line: 'Run to the white line, swing and let go', small: 'Grab whoever\'s up with the side button', flat: '🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)' }, 6);
   }
   // (FASTER LOADING, main.js: the family come in one at a time once you're playing. Whoever arrives joins the back of the queue,
   // and if everyone here's been flung, the next one up is whoever arrives next)
@@ -214,7 +226,7 @@ export class Fling {
     if (!this.cur) { this.finishing = 1.6; return; }
     const at = this.at(-this.lane.runup + 1.1, 0.5); this.pick = { x: at.x, z: at.z };
     this.popTo(this.cur, at.x, at.z, Math.atan2(this.lane.origin.x - at.x, this.lane.origin.z - at.z));      // (straight there, facing you: nobody walks in Fling)
-    this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${this.cur.name} is up! GRAB them.`.trim(), 2.5);
+    if (!this.g.vr) this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${called(this.cur)} is up next!`.trim(), 2.5);
     this.cur.say(['Be gentle with me!', 'Oh no. Not me.', 'Go on then, I trust you.', 'Mind the shed!'][Math.floor(Math.random() * 4)], 3);
   }
   // GRAB (phone / computer): whoever's in front of you (one of the queue); THROW once you've got them
@@ -225,7 +237,7 @@ export class Fling {
     _w.set(p.fwd.x, 0, p.fwd.z).normalize();
     for (const c of this.queue) { if (this.thrown.has(c) || c.state === 'ko' || c.state === 'recover') continue; const rt = c.rag.root, dx = rt.x - p.head.x, dz = rt.z - p.head.z, d = Math.hypot(dx, dz);
       if (d < bd && (dx * _w.x + dz * _w.z) / Math.max(d, 1e-3) > 0.35) { bd = d; best = c; } }
-    if (!best) { this.g.hud.toast(this.cur ? `Get right up to ${this.cur.name} to grab them!` : 'Nobody in front of you!', 1.8); return; }
+    if (!best) { this.g.hud.toast(this.cur ? `Get right up to ${called(this.cur)} to grab them!` : 'Nobody in front of you!', 1.8); return; }
     this.grab(best);
   }
   grab(c) { this.cur = c; this.carrier.grab(c); }
@@ -287,9 +299,10 @@ export class Fling {
     // the objective line: who's up, your speed (the power) and how far to the line
     const gap = -this.along(p.head);
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
-    if (holding) g.hud.objective(`🚀 ${(this.carry || { c: this.vrHeld }).c.name} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
-    else if (c && !this.flying) g.hud.objective(`FLING THE FAMILY · ${c.name} is up · ${xr ? 'squeeze the side button to grab them' : 'GRAB them'} (${this.thrown.size + 1} of ${this.queue.length})`);
-    if (!xr) g.touch && g.touch.setGrab(this.carry ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
+    if (holding && xr) g.hud.objective(gap > -0.12 ? 'Run at the white line · Swing, and let go' : 'You\'re over the line! · Go back a bit');      // (on your wrist: only written on when it changes)
+    else if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
+    else if (c && !this.flying) g.hud.objective(`${xr ? `Grab ${called(c)} · Squeeze the side button by them` : `GRAB ${called(c)}!`} (${this.thrown.size + 1} of ${this.queue.length})`);
+    if (!xr) g.touch && g.touch.setGrab(this.carry || g.player.flatHolder?.held ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {
       const f = this.flying, fc = f.c; f.t += dt;
@@ -305,18 +318,18 @@ export class Fling {
     const g = this.g, c = f.c; this.flying = null;
     const d = Math.max(0, this.along(at)), tries = (this.tries.get(c) || 0) + 1; this.tries.set(c, tries);
     if (!f.foul && this.along(at) < 0.3 && tries < 3) {      // (didn't even reach the line: thrown from way back, or dropped. Not a fling: again)
-      g.hud.toast(`📏 ${c.name} didn't reach the line! Run right up to it and THROW. Another go.`, 3);
+      g.hud.toast(`📏 ${called(c)} didn't reach the line! Run right up to it and THROW. Another go.`, 3);
       g.words.show('SHORT!', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ffd27a', 0.24, 1.4);
     } else if (f.foul && tries < 2) {
-      g.hud.toast(`🚩 NO THROW: a foot over the line! ${c.name} gets another go.`, 3); g.sfx('whistle_ref', null, 0.7);
+      g.hud.toast(`🚩 NO THROW: a foot over the line! ${called(c)} gets another go.`, 3); g.sfx('whistle_ref', null, 0.7);
       g.words.show('NO THROW', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ff8a8a', 0.26, 1.6);
     } else {
       this.thrown.add(c);
-      const r = { name: c.name, id: c.id, d: f.foul ? 0 : d, foul: f.foul }; this.results.push(r);
+      const r = { name: called(c), id: c.id, d: f.foul ? 0 : d, foul: f.foul }; this.results.push(r);
       this.plantSign(at, r);
       g.words.show(f.foul ? 'NO THROW' : d.toFixed(1) + ' m!', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ffd400', 0.3, 2);
       const best = Math.max(...this.results.filter(x => x !== r).map(x => x.d), 0);
-      g.hud.toast(f.foul ? `🚩 ${c.name}: NO THROW (over the line again!)` : `📏 ${c.name}: ${d.toFixed(1)} m${d > best && this.results.length > 1 ? ' · NEW LEADER! 🏆' : ''}`, 3);
+      g.hud.toast(f.foul ? `🚩 ${called(c)}: NO THROW (over the line again!)` : `📏 ${called(c)}: ${d.toFixed(1)} m${d > best && this.results.length > 1 ? ' · NEW LEADER! 🏆' : ''}`, 3);
       g.sfx(d > 6 ? 'cheer' : 'crowd_ooh', null, 0.7);
       const fan = g.cast.find(x => x !== c && !x.down); fan && fan.say(d > 6 ? 'What a fling!' : d > 3 ? 'Not bad!' : 'Is that it?', 3);
       g.hud.board(this.results.slice().sort((a, b) => b.d - a.d));
@@ -328,15 +341,28 @@ export class Fling {
   // a little sign in the grass where they landed: their name and how far, facing back up the lane
   plantSign(at, r) {
     const g = this.g, l = this.lane, f = FAMILY[r.id] || {}, col = f.team === 'host' ? '#e6b422' : (TEAMS[f.team] && TEAMS[f.team].color) || '#ffd27a';
-    const tex = canvasTex(256, 160, (c, w, h) => { c.fillStyle = '#fbf6ea'; c.fillRect(0, 0, w, h); c.strokeStyle = col; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14);
-      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#222'; c.font = '900 46px Arial Black, Arial'; c.fillText(r.name, w / 2, 52, w - 30);
-      c.fillStyle = r.foul ? '#c81e1e' : '#b8001e'; c.font = `900 ${r.foul ? 36 : 54}px Arial Black, Arial`; c.fillText(r.foul ? 'NO THROW' : r.d.toFixed(1) + ' m', w / 2, 112, w - 30); });
+    // (the face: cream paint on boards, a line of their team's colour, a sprig of holly in the corners)
+    const tex = canvasTex(512, 320, (c, w, h) => { c.scale(2, 2); w /= 2; h /= 2; const bg = c.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#fffaf0'); bg.addColorStop(1, '#efe4cc'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 150; i++) { c.fillStyle = `rgba(120,86,44,${0.03 + Math.random() * 0.06})`; c.fillRect(Math.random() * w, Math.random() * h, 14 + Math.random() * 60, 0.7 + Math.random()); } c.fillStyle = 'rgba(90,60,30,0.28)'; c.fillRect(0, h / 3, w, 1); c.fillRect(0, h * 2 / 3, w, 1);
+      c.strokeStyle = col; c.lineWidth = 9; c.beginPath(); c.roundRect(8, 8, w - 16, h - 16, 9); c.stroke(); c.strokeStyle = 'rgba(70,45,20,0.45)'; c.lineWidth = 1; for (const q of [3, 13]) { c.beginPath(); c.roundRect(q, q, w - q * 2, h - q * 2, 9); c.stroke(); }
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#222'; c.font = '900 46px Arial Black, Arial'; c.fillText(r.name, w / 2, 52, w - 50);
+      c.fillStyle = r.foul ? '#c81e1e' : '#b8001e'; c.font = `900 ${r.foul ? 36 : 54}px Arial Black, Arial`; c.fillText(r.foul ? 'NO THROW' : r.d.toFixed(1) + ' m', w / 2, 112, w - 50);
+      for (const [x, y, q] of [[17, 17, 0.8], [w - 17, 17, 2.35], [17, h - 17, -0.8], [w - 17, h - 17, -2.35]]) { c.save(); c.translate(x, y); c.rotate(q); for (const s of [-0.5, 0.5]) { c.save(); c.rotate(s); c.fillStyle = '#1f6b36'; c.strokeStyle = '#0f3f1e'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(0, 0); for (const [a, b] of [[4, -4], [7, -2.4], [11, -4.4], [13, -2], [18, 0], [13, 2], [11, 4.4], [7, 2.4], [4, 4]]) c.lineTo(a, b); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(1, 0); c.lineTo(16, 0); c.strokeStyle = '#6fb27e'; c.stroke(); c.restore(); }
+        for (const [a, b] of [[0, 0], [3, -3], [3, 3]]) { c.fillStyle = '#c8102e'; c.beginPath(); c.arc(a, b, 2.4, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,0.8)'; c.beginPath(); c.arc(a - 0.7, b - 0.7, 0.7, 0, 7); c.fill(); } c.restore(); } });
     const grp = new THREE.Group(), y = g.room.floorAt ? g.room.floorAt(at.x, at.z) || 0 : 0;
-    const wood = new THREE.MeshLambertMaterial({ color: 0x8a5a32 });
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.5, 0.035), wood); post.position.y = 0.25; post.castShadow = true; grp.add(post);
-    const board = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.26, 0.02), [wood, wood, wood, wood, new THREE.MeshLambertMaterial({ map: tex }), new THREE.MeshLambertMaterial({ map: tex })]);
-    board.position.y = 0.6; board.castShadow = true; grp.add(board);
-    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshBasicMaterial({ color: col })); dot.rotation.x = -Math.PI / 2; dot.position.y = 0.015; grp.add(dot);
+    // a garden stake knocked in, its top cut to a point; the board framed in oak with a brass screw at each corner; a bow of their team's ribbon; and where they
+    // landed marked by a painted ring with the turf knocked up round the stake
+    const P = [], add = (geo, c, p, q, s) => P.push(part(geo, c, p, q, s)), team = new THREE.Color(col);
+    add(new THREE.BoxGeometry(0.036, 0.465, 0.022), 0x8a5a32, [0, 0.2325, 0]); add(new THREE.BoxGeometry(0.029, 0.465, 0.027), 0xa06d3f, [0, 0.2325, 0]); add(new THREE.BoxGeometry(0.036, 0.024, 0.022), 0x8a5a32, [0, 0.754, 0]); add(new THREE.CylinderGeometry(0.0001, 0.0252, 0.035, 4, 1), 0xa87443, [0, 0.7835, 0], [0, Math.PI / 4, 0], [1, 1, 0.62]);
+    for (const s of [-1, 1]) { add(new THREE.BoxGeometry(0.45, 0.022, 0.03), 0x7a4c26, [0, 0.6 + s * 0.133, 0]); add(new THREE.BoxGeometry(0.45, 0.008, 0.034), 0x9b6a3a, [0, 0.6 + s * 0.133, 0]); add(new THREE.BoxGeometry(0.022, 0.25, 0.03), 0x7a4c26, [s * 0.214, 0.6, 0]); add(new THREE.BoxGeometry(0.008, 0.25, 0.034), 0x9b6a3a, [s * 0.214, 0.6, 0]);
+      for (const t of [-1, 1]) for (const f of [-1, 1]) add(new THREE.CylinderGeometry(0.0065, 0.0065, 0.004, 10), 0xd9b055, [s * 0.214, 0.6 + t * 0.133, f * 0.0185], [Math.PI / 2, 0, 0]);
+      add(new THREE.TorusGeometry(0.026, 0.009, 6, 14), team, [s * 0.03, 0.445, 0.012], [0, 0, s * 0.35], [1.15, 0.72, 0.8]); add(new THREE.BoxGeometry(0.018, 0.085, 0.003), team, [s * 0.017, 0.395, 0.008], [0.06, 0, s * 0.28]); }
+    add(new THREE.SphereGeometry(0.013, 10, 8), team, [0, 0.445, 0.018]); add(new THREE.BoxGeometry(0.044, 0.02, 0.032), team, [0, 0.445, -0.002]);
+    add(new THREE.RingGeometry(0.078, 0.104, 32), team, [0, 0.013, 0], [-Math.PI / 2, 0, 0]); add(new THREE.RingGeometry(0.104, 0.112, 32), 0xffffff, [0, 0.0125, 0], [-Math.PI / 2, 0, 0]);
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, q = 0.026 + (i % 3) * 0.011; add(new THREE.IcosahedronGeometry(0.013 + (i % 4) * 0.004, 0), [0x4a3420, 0x5b4128, 0x3d2b1a][i % 3], [Math.cos(a) * q, 0.007, Math.sin(a) * q], [a, a * 2, 0], [1, 0.7, 1]); }
+    for (let i = 0; i < 16; i++) { const a = i * 1.3, q = 0.04 + (i % 4) * 0.009; add(new THREE.ConeGeometry(0.0032, 0.05 + (i % 5) * 0.012, 3), [0x4f8a34, 0x3f7429, 0x66a045][i % 3], [Math.cos(a) * q, 0.03, Math.sin(a) * q], [Math.sin(a) * 0.45, 0, -Math.cos(a) * 0.45]); }
+    const body = new THREE.Mesh(merge(P), new THREE.MeshLambertMaterial({ vertexColors: true })); body.castShadow = true; grp.add(body);
+    const face = new THREE.BoxGeometry(0.41, 0.25, 0.02), fm = new THREE.MeshLambertMaterial({ map: tex }); face.clearGroups(); { const uv = face.attributes.uv; for (let i = 0; i < 16; i++) uv.setXY(i, 0.5, 0.03); } const board = new THREE.Mesh(face, fm); board.position.y = 0.6; grp.add(board);
     grp.position.set(at.x, y, at.z); grp.rotation.y = Math.atan2(-l.dir.x, -l.dir.z);      // (the face looks back towards the run-up)
     grp.scale.setScalar(0.01); grp.userData.grow = 0; grp.userData.live = true; g.scene.add(grp); this.signs.push(grp);
     g.sfx('thud', at, 0.6);
@@ -346,7 +372,7 @@ export class Fling {
     if (this.flying) return true;
     if (this.carry) { this.throwNow(); return true; }
     if (this.thrown.has(c) || !this.queue.includes(c)) return false;
-    if (Math.hypot(c.rag.root.x - this.g.player.head.x, c.rag.root.z - this.g.player.head.z) > 2.4) { this.g.hud.toast(`Get closer to ${c.name}!`, 1.5); return true; }
+    if (Math.hypot(c.rag.root.x - this.g.player.head.x, c.rag.root.z - this.g.player.head.z) > 2.4) { this.g.hud.toast(`Get closer to ${called(c)}!`, 1.5); return true; }
     this.grab(c); return true;
   }
   finish() {

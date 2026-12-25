@@ -10,6 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { has, stand } from './stand.js';
 import { size as sizeOf, parts as thingParts } from '../things.js';
 import { stock } from './tewkes_open.js';
+import { nosed } from './fittings.js';
 import { part, merge, vcLambert } from '../geo.js';
 
 const PI = Math.PI, SC = 1.1;      // (the level's built 1.1 across and deep afterwards: tewkes.js. The things aren't: their sizes are real ones)
@@ -31,11 +32,10 @@ export function inDrawer(d, id) { const s = sizeOf(id), W = (d.w - 0.068) * SC, 
 // a worktop w x h x d (its middle at x, y, z) with an oval hole in it (its middle at hx, hz, rx across and rz deep), of the same stone as the rest: a flat top with
 // the hole, and its four edges. What's solid goes round the hole; the sink's bottom at `base`
 export function worktopHole(k, tex, w, h, d, x, y, z, tile, hx, hz, rx, rz, base) {
-  const top = new THREE.Shape(); top.moveTo(-w / 2, -d / 2); top.lineTo(w / 2, -d / 2); top.lineTo(w / 2, d / 2); top.lineTo(-w / 2, d / 2); top.closePath();
+  const r = 0.006, X = w / 2 - r, Z = d / 2 - r, top = new THREE.Shape(); top.moveTo(-X, -Z); top.lineTo(X, -Z); top.lineTo(X, Z); top.lineTo(-X, Z); top.closePath();
   const o = new THREE.Path(); o.absellipse(hx - x, z - hz, rx, rz, 0, PI * 2, true); top.holes.push(o);
   const f = new THREE.ShapeGeometry(top, 20), uv = f.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + w / 2) / tile, (uv.getY(i) + d / 2) / tile); f.rotateX(-PI / 2); f.translate(0, h / 2, 0);
-  const b = new THREE.BoxGeometry(w, h, d), bu = b.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]]; for (let q = 0; q < 6; q++) for (let i = 0; i < 4; i++) bu.setXY(q * 4 + i, bu.getX(q * 4 + i) * dims[q][0] / tile, bu.getY(q * 4 + i) * dims[q][1] / tile);
-  b.setIndex([...b.index.array].filter((_, i) => i < 12 || i >= 24)); b.clearGroups();      // (its top and bottom off)
+  const b = nosed(w, h, d, tile, r); b.setIndex([...b.index.array].slice(0, 72));      // (its edges, rolled over; not its top or its bottom)
   const m = k.texBox(0.01, 0.01, 0.01, x, y, z, tex, { tile }); m.geometry.dispose(); m.geometry = mergeGeometries([f, b], false); f.dispose(); b.dispose(); if (k.boxRec) k.boxRec.pop();
   const C = (x0, x1, y0, y1, z0, z1) => k.colliders.push({ min: new THREE.Vector3(x0, y0, z0), max: new THREE.Vector3(x1, y1, z1) }), x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, y0 = y - h / 2, y1 = y + h / 2;
   // (the bowl's sides are steps too narrow for anything to stop on, round the oval: what's dropped on the slope rolls down to the bottom. Straight

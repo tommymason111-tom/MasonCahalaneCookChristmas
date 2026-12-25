@@ -197,11 +197,14 @@ export function statue(k, kind, x, z, ry, n = 0) {
   }
   return 0.2;
 }
+const ANIMALS = new Set(['lion', 'meerkat', 'heron', 'eagle']);
 // fill a rectangle (world x0..x1, z0..z1) with LOTS of statues facing ry, keeping clear of `keep` boxes; a fountain in the
 // middle, lions guarding it, the rest crowded round. Every one sits on its footprint (they never overlap)
 export function statueGarden(k, x0, z0, x1, z1, ry, rnd, keep = []) {
-  const placed = [], free = (x, z, r) => x - r > x0 && x + r < x1 && z - r > z0 && z + r < z1 && !keep.some(b => x + r > b.x0 && x - r < b.x1 && z + r > b.z0 && z - r < b.z1) && placed.every(p => Math.hypot(p.x - x, p.z - z) > p.r + r + 0.05);
-  const put = (kind, x, z, f = ry) => { const R0 = { lion: 0.45, gnome: 0.16, cherub: 0.2, buddha: 0.4, heron: 0.2, meerkat: 0.26, eagle: 0.35, planter: 0.25, fountain: 0.65 }[kind]; if (!free(x, z, R0)) return false; statue(k, kind, x, z, f, placed.length); placed.push({ x, z, r: R0 }); k.blockers.push({ x0: x - R0 * 0.8, x1: x + R0 * 0.8, z0: z - R0 * 0.8, z1: z + R0 * 0.8, y1: 1.2 }); return true; };
+  const pen = { x0, x1, z0, z1, keep: keep.slice(), all: [] };      // (what an animal has to go by if it ever shuffled: extras/statues.js)
+  const placed = pen.all, free = (x, z, r) => x - r > x0 && x + r < x1 && z - r > z0 && z + r < z1 && !keep.some(b => x + r > b.x0 && x - r < b.x1 && z + r > b.z0 && z - r < b.z1) && placed.every(p => Math.hypot(p.x - x, p.z - z) > p.r + r + 0.05);
+  const put = (kind, x, z, f = ry) => { const R0 = { lion: 0.45, gnome: 0.16, cherub: 0.2, buddha: 0.4, heron: 0.2, meerkat: 0.26, eagle: 0.35, planter: 0.25, fountain: 0.65 }[kind]; if (!free(x, z, R0)) return false; const s0 = (k.stood || []).length; statue(k, kind, x, z, f, placed.length); const me = { x, z, r: R0 }, block = { x0: x - R0 * 0.8, x1: x + R0 * 0.8, z0: z - R0 * 0.8, z1: z + R0 * 0.8, y1: 1.2 }; placed.push(me); k.blockers.push(block);
+    if (ANIMALS.has(kind) && k.stood && k.stood.length === s0 + 1) k.stood[s0].moves = { kind, me, block, pen }; return true; };
   const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; put('fountain', mx, mz);
   for (const s of [-1, 1]) put('lion', mx + s * 1.3, mz, ry);
   const kinds = ['gnome', 'gnome', 'gnome', 'meerkat', 'cherub', 'heron', 'planter', 'eagle', 'buddha', 'gnome', 'meerkat', 'lion', 'cherub', 'gnome'];

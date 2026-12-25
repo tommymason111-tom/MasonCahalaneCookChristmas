@@ -16,6 +16,7 @@ import { takeData, keepData } from './piccache.js';
 import { picOf } from './famtex.js';
 import { letGo } from './letgo.js';
 import { partsIn } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
+import { seatCloth, seatSwing } from './seating.js';      // (sat down, a dress lies on the seat)
 import { buildCloth, clothStep, onFloor } from './skirt.js';      // (a long dress rebuilt as cloth, with legs under it: skirt.js)
 
 const SLICES = { waist: 5, neck: 3, shoulder: 3, wrist: 2, hip: 3, knee: 3, ankle: 2 };
@@ -320,8 +321,11 @@ export function eyeShapes(r, E, ov) {
 // (worked out once for each person's picture, then kept: the next house has the same faces, and on the device for next time: piccache.js)
 const EYES = new WeakMap(), icy = (v) => (v == null || typeof v !== 'object' ? v : v.isVector3 ? { $3: [v.x, v.y, v.z] } : v.isVector2 ? { $2: [v.x, v.y] } : v.isColor ? { $c: [v.r, v.g, v.b] } : Array.isArray(v) ? v.map(icy) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, icy(x)]))),
   warm = (v) => (v == null || typeof v !== 'object' ? v : v.$3 ? new THREE.Vector3(+v.$3[0], +v.$3[1], +v.$3[2]) : v.$2 ? new THREE.Vector2(+v.$2[0], +v.$2[1]) : v.$c ? new THREE.Color().setRGB(+v.$c[0], +v.$c[1], +v.$c[2], THREE.LinearSRGBColorSpace) : Array.isArray(v) ? v.map(warm) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, warm(x)])));
-const eyesOnce = (r, k, f) => { const m = r.mesh.material.map, grp = r.finKey && 'eyes|' + r.finKey.split('|')[1], key = r.finKey && 'eyes|' + r.finKey; let e = EYES.get(m); if (!e) EYES.set(m, e = (key && warm(takeData(key))) || {});
-  if (e[k]) return e[k]; const v = e[k] = f(); if (v && key && e.at && e.shape) keepData(key, grp, icy(e)); return v; };
+// (and in hand as plain numbers, once they've been worked out or fetched: somebody let go and brought back (the neighbours, the dream's people) comes with a new picture, and was measured
+// all over again in the middle of playing, a fifth of a second each)
+const SEEN = new Map();
+const eyesOnce = (r, k, f) => { const m = r.mesh.material.map, grp = r.finKey && 'eyes|' + r.finKey.split('|')[1], key = r.finKey && 'eyes|' + r.finKey; let e = EYES.get(m); if (!e) { const was = key && (takeData(key) || SEEN.get(key)); if (was) SEEN.set(key, was); EYES.set(m, e = (was && warm(was)) || {}); }
+  if (e[k]) return e[k]; const v = e[k] = f(); if (v && key && e.at && e.shape) { const was = icy(e); SEEN.set(key, was); keepData(key, grp, was); } return v; };
 function lidsFor(r) {
   const o = { v: 0, eyes: undefined, tries: 0,
     set(b) { const P = r.paint; if (!P || !P.uBlink) return;
@@ -954,6 +958,8 @@ export class Rig {
 // carry it (its target), lagging and swinging with how the hips move, kept its length from the point above, pushed off the
 // legs, and never more than a hand's width from its target. Only for people drawn lately (anyone else's hangs where the
 // skinning puts it), and at the rate the person is updated (every other frame far away or off screen: main.js).
+// (Math.sqrt, not Math.hypot, all through the part that's done every picture: hypot makes something and throws it away every time, and this was a third of all the rubbish
+//  the browser had to stop and clear up)
 Rig.prototype.hemStep = function (dt, seen) {
   const H = this.spec.hem, K = H.K, J1 = H.J + 1, N = K * J1, kH = this.spec.kH;
   let C = this.cloth;
@@ -989,20 +995,20 @@ Rig.prototype.hemStep = function (dt, seen) {
     if (C.d0 && m % J1) { const sd = C.sd[m], fs = C.wm2 ? Math.min(1, 2 * ((Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[0] + (1 - Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[1])) : 0;
       if (sd * fs > 0) for (let ci = 0; ci < H.segs.length; ci++) { if ((H.segs[ci].a[0] > 0) !== (px > 0)) continue; const A = C.seg[ci][0], B = C.seg[ci][1], r = (C.d0[m * H.segs.length + ci] + SITOFF * kH) * sd * fs;
         const ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, t = Math.min(1, Math.max(0, ((tx - A.x) * ax + (ty - A.y) * ay + (tz - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
-        const dx = tx - (A.x + ax * t), dy = ty - (A.y + ay * t), dz = tz - (A.z + az * t), d = Math.hypot(dx, dy, dz);
+        const dx = tx - (A.x + ax * t), dy = ty - (A.y + ay * t), dz = tz - (A.z + az * t), d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (d < r && d > 1e-6) { const k = r / d; tx = A.x + ax * t + dx * k; ty = A.y + ay * t + dy * k; tz = A.z + az * t + dz * k; } } }
     T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
   // (THE LEGS UNDER THE CLOTH, for a model whose clothes and legs are separate pieces (legs.js): at each ring's height, where each
   //  leg is and how thick; the cloth is never inside that, measured straight out from the dress's middle, so a thigh coming
   //  forward carries the front of the dress with it instead of coming through between two chains)
   if (H.env && H.segs) { const K2 = Math.PI / K, ry = _q.copy(this.Q[H.db]); _v.set(0, 0, 1).applyQuaternion(ry); const yaw = Math.atan2(_v.x, _v.z);
-    const PU = C.pu || (C.pu = new Float32Array(N)), PT2 = C.pt2 || (C.pt2 = new Float32Array(K));
+    const PU = C.pu || (C.pu = new Float32Array(N)), PP = C.pp || (C.pp = new Float32Array(N)), PT2 = C.pt2 || (C.pt2 = new Float32Array(K));
     if (!C.own) C.own = H.segs.map(g => { const c = H.caps.find(q => q.i === g.i); return (c ? c.own || c.r : 0.06 * kH) + 0.006 * kH; });
     if (!C.seg) C.seg = H.segs.map(() => [new THREE.Vector3(), new THREE.Vector3()]);
     H.segs.forEach((c, ci) => { this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), C.seg[ci][0]); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), C.seg[ci][1]); });
     for (let j = 1; j < J1; j++) { let ox = 0, oy = 0, oz = 0; for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3; ox += T[o]; oy += T[o + 1]; oz += T[o + 2]; } ox /= K; oy /= K; oz /= K;
       for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, ux = Math.sin(th), uz = Math.cos(th), y = T[o + 1], now = (T[o] - ox) * ux + (T[o + 2] - oz) * uz, hc = Math.max(0.02 * kH, now * K2); let far = now;
-        for (let ci = 0; ci < H.segs.length; ci++) { const s = C.sit[ci >> 1]; if (s >= 1) continue; const A = C.seg[ci][0], B = C.seg[ci][1], hx = B.x - A.x, hz = B.z - A.z, r = C.own[ci] * (1 + Math.min(0.9, (Math.hypot(hx, hz) / (Math.abs(B.y - A.y) + 1e-3)) * 0.7) * Math.abs(hx * ux + hz * uz) / (Math.hypot(hx, hz) + 1e-6)), t = (y - A.y) / ((B.y - A.y) || 1e-6); if (t < -0.05 || t > 1.04) continue; const tt = Math.min(1, Math.max(0, t));
+        for (let ci = 0; ci < H.segs.length; ci++) { const s = C.sit[ci >> 1]; if (s >= 1) continue; const A = C.seg[ci][0], B = C.seg[ci][1], hx = B.x - A.x, hz = B.z - A.z, r = C.own[ci] * (1 + Math.min(0.9, (Math.sqrt(hx * hx + hz * hz) / (Math.abs(B.y - A.y) + 1e-3)) * 0.7) * Math.abs(hx * ux + hz * uz) / (Math.sqrt(hx * hx + hz * hz) + 1e-6)), t = (y - A.y) / ((B.y - A.y) || 1e-6); if (t < -0.05 || t > 1.04) continue; const tt = Math.min(1, Math.max(0, t));
           const cx = A.x + (B.x - A.x) * tt - ox, cz = A.z + (B.z - A.z) * tt - oz, al = cx * ux + cz * uz, pe = Math.abs(cx * uz - cz * ux), w = r + hc; if (al < 0 || pe >= w) continue;
           far = Math.max(far, now + (1 - s) * (al + r * Math.sqrt(1 - (pe / w) * (pe / w)) - now)); }
         PU[k * J1 + j] = far - now; }
@@ -1010,7 +1016,8 @@ Rig.prototype.hemStep = function (dt, seen) {
       //  side part of the way, instead of one chain poking out by itself with a fold either side)
       for (let k = 0; k < K; k++) PU[k * J1 + j] = Math.max(PU[k * J1 + j], 0.9 * (j > 1 ? PU[k * J1 + j - 1] : 0));
       for (let it = 0; it < 2; it++) { for (let k = 0; k < K; k++) PT2[k] = Math.max(PU[k * J1 + j], 0.5 * PU[k * J1 + j] + 0.27 * (PU[((k + 1) % K) * J1 + j] + PU[((k + K - 1) % K) * J1 + j])); for (let k = 0; k < K; k++) PU[k * J1 + j] = PT2[k]; }
-      for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, q = PU[k * J1 + j]; if (q > 0) { T[o] += Math.sin(th) * q; T[o + 2] += Math.cos(th) * q; } } } }
+      for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, m = k * J1 + j; let q = PU[m]; if (C.sitK) { const was = PP[m], l = 1.5 * Math.min(dt, 1 / 20); q = Math.min(was + l, Math.max(was - l, q)); } PP[m] = q; if (q > 0) { T[o] += Math.sin(th) * q; T[o + 2] += Math.cos(th) * q; } } } }      // (getting up out of a seat, let out no faster than cloth falls: the thighs going from level to upright flicked it right out and back)
+  seatCloth(this.r, C, T, N, J1, seen ? Math.min(dt, 1 / 20) : 1);      // (and sat down, on the seat and over its front edge, not down through it)
   onFloor(T, N, P[0].x, P[0].z, 0.008);      // (where it should hang, where that's down through the floor: lying on it)
   const h = Math.min(dt, 1 / 20);
   let snap = !seen || !C.live || !(h > 0);
@@ -1023,10 +1030,10 @@ Rig.prototype.hemStep = function (dt, seen) {
       const f = 1 - Math.exp(-(26 - 3 * j) * h);      // (the pull to where it should hang: firmer high up, looser at the hem)
       for (let c = 0; c < 3; c++) { const x = X[o + c], v = (x - PV[o + c]) * drag; PV[o + c] = x; X[o + c] = x + v + (T[o + c] - x - v) * f; }
       // (and never faster than 1.2 m/s against where it should hang: a sudden turn can't fling it out)
-      { const ex = X[o] - PV[o] - (T[o] - PT[o]), ey = X[o + 1] - PV[o + 1] - (T[o + 1] - PT[o + 1]), ez = X[o + 2] - PV[o + 2] - (T[o + 2] - PT[o + 2]), ev = Math.hypot(ex, ey, ez);
+      { const ex = X[o] - PV[o] - (T[o] - PT[o]), ey = X[o + 1] - PV[o + 1] - (T[o + 1] - PT[o + 1]), ez = X[o + 2] - PV[o + 2] - (T[o + 2] - PT[o + 2]), ev = Math.sqrt(ex * ex + ey * ey + ez * ez);
         if (ev > vmax) { const k = 1 - vmax / ev; X[o] -= ex * k; X[o + 1] -= ey * k; X[o + 2] -= ez * k; } }
       // (its length from the point above)
-      const u = o - 3; let dx = X[o] - X[u], dy = X[o + 1] - X[u + 1], dz = X[o + 2] - X[u + 2]; const L = Math.hypot(dx, dy, dz) || 1, R = C.rest[m];
+      const u = o - 3; let dx = X[o] - X[u], dy = X[o + 1] - X[u + 1], dz = X[o + 2] - X[u + 2]; const L = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1, R = C.rest[m];
       if (L > 1.03 * R || L < 0.85 * R) { const k = Math.min(1.03 * R, Math.max(0.85 * R, L)) / L; X[o] = X[u] + dx * k; X[o + 1] = X[u + 1] + dy * k; X[o + 2] = X[u + 2] + dz * k; }
       // (off the legs)
       let room = Infinity;
@@ -1035,14 +1042,14 @@ Rig.prototype.hemStep = function (dt, seen) {
         // (and never nearer the leg than where it should hang is, up to the leg's own thickness: a dress hanging close to the leg
         //  isn't left behind for the knee or calf to come through it)
         const tt = Math.min(1, Math.max(0, ((T[o] - A.x) * ax + (T[o + 1] - A.y) * ay + (T[o + 2] - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
-        const dT = Math.hypot(T[o] - (A.x + ax * tt), T[o + 1] - (A.y + ay * tt), T[o + 2] - (A.z + az * tt)), r = Math.max(rc, Math.min(0.98 * dT, H.caps[ci].own || 0));
+        const e0 = T[o] - (A.x + ax * tt), e1 = T[o + 1] - (A.y + ay * tt), e2 = T[o + 2] - (A.z + az * tt), dT = Math.sqrt(e0 * e0 + e1 * e1 + e2 * e2), r = Math.max(rc, Math.min(0.98 * dT, H.caps[ci].own || 0));
         room = Math.min(room, dT - (H.caps[ci].own || rc));
-        dx = X[o] - (A.x + ax * t); dy = X[o + 1] - (A.y + ay * t); dz = X[o + 2] - (A.z + az * t); const d = Math.hypot(dx, dy, dz);
+        dx = X[o] - (A.x + ax * t); dy = X[o + 1] - (A.y + ay * t); dz = X[o + 2] - (A.z + az * t); const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (d < r && d > 1e-6) { const k = r / d; X[o] = A.x + ax * t + dx * k; X[o + 1] = A.y + ay * t + dy * k; X[o + 2] = A.z + az * t + dz * k; } }
       // (never far from where it should hang)
       // (as far as it hangs off the nearest leg's skin: a dress close round the calf or the back of the knee can't be left behind
       //  for the leg to come through it between the chains)
-      dx = X[o] - T[o]; dy = X[o + 1] - T[o + 1]; dz = X[o + 2] - T[o + 2]; const e = Math.hypot(dx, dy, dz), lj = lim * j / H.J * Math.min(1, Math.max(0, room / (0.06 * kH)));
+      dx = X[o] - T[o]; dy = X[o + 1] - T[o + 1]; dz = X[o + 2] - T[o + 2]; const e = Math.sqrt(dx * dx + dy * dy + dz * dz), lj = lim * j / H.J * Math.min(1, Math.max(0, room / (0.06 * kH)));
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; }
       C.lj[m] = lj;
     }
@@ -1050,20 +1057,21 @@ Rig.prototype.hemStep = function (dt, seen) {
     //  between them can't fan out into a stretched panel; then back within reach of where each should hang. Close round the
     //  legs that reach is nearly nothing, so there it stretches only as the skinning itself does, never more)
     for (let it = 0; it < 3; it++) for (let m = 0; m < N; m++) { const j = m % J1; if (!j) continue; const q = ((Math.floor(m / J1) + 1) % K) * J1 + j, a = m * 3, b = q * 3;
-      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = Math.hypot(dx, dy, dz), mx = RINGMAX * C.ring[m];
+      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz), mx = RINGMAX * C.ring[m];
       if (d > mx) { const k = 0.5 * (d - mx) / d; X[a] += dx * k; X[a + 1] += dy * k; X[a + 2] += dz * k; X[b] -= dx * k; X[b + 1] -= dy * k; X[b + 2] -= dz * k; } }
-    for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.hypot(dx, dy, dz), lj = C.lj[m];
+    for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.sqrt(dx * dx + dy * dy + dz * dz), lj = C.lj[m];
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; } }
-    PT.set(T); onFloor(X, N, P[0].x, P[0].z, 0.008);
+    PT.set(T); if (C.sitK) seatSwing(this.r, C, X, T, N, J1); onFloor(X, N, P[0].x, P[0].z, 0.008);
   }
   // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
   // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the
   // cloth, never turn it: turned about its chain on the outside, the dress's inside between the legs swung out through it)
-  const Qd = this.Q[H.db];
+  // (Folded right back on itself, as Karen's jumper is over her lap, that could turn over in a single frame as she got up: it goes round quickly instead, never at once)
+  const Qd = this.Q[H.db], SW = C.sw || (C.sw = Array.from({ length: N }, () => new THREE.Quaternion())), most = 20 * h;
   for (let m = 0; m < N; m++) { const j = m % J1, a = j ? m - 1 : m, b = j ? m : m + 1;
     _v.set(H.p[b * 3] - H.p[a * 3], H.p[b * 3 + 1] - H.p[a * 3 + 1], H.p[b * 3 + 2] - H.p[a * 3 + 2]).applyQuaternion(Qd).normalize();
     _v2.set(T[b * 3] - T[a * 3], T[b * 3 + 1] - T[a * 3 + 1], T[b * 3 + 2] - T[a * 3 + 2]).normalize();
-    _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); C.q[m].copy(_q).multiply(Qd); }
+    _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); const a2 = snap ? 0 : SW[m].angleTo(_q); if (a2 > most) SW[m].slerp(_q, most / a2); else SW[m].copy(_q); C.q[m].copy(SW[m]).multiply(Qd); }
 };
 const _qI = new THREE.Quaternion(), RINGMAX = 1.3, SITOFF = 0.015;
 // the twist of q about the axis ax (a unit vector), as a quaternion / an angle

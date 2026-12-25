@@ -68,10 +68,10 @@ export function quicker(world) {
   // ---- the solver (cannon-es's GSSolver, line for line, on plain numbers)
   const W = 32;      // for each equation: its two bodies' share of it (12), what a push along it does to them (12), then the rest
   let M = new Float64Array(W * 256), V = new Float64Array(6 * 64); const inIt = []; let mark = 0;
+  const take = (b) => { if (b._mk === mark) return; b._mk = mark; b._vi = inIt.length * 6; inIt.push(b); if (b._still && b.type === DYNAMIC) { b._still = false; b.updateInertiaWorld(true); } b.updateSolveMassProperties(); };
   world.solver.solve = function (h, w) {
     const eqs = this.equations, n = eqs.length; if (!n) return 0; if (M.length < n * W) M = new Float64Array(n * W * 2);
     mark++; inIt.length = 0;
-    const take = (b) => { if (b._mk === mark) return; b._mk = mark; b._vi = inIt.length * 6; inIt.push(b); if (b._still && b.type === DYNAMIC) { b._still = false; b.updateInertiaWorld(true); } b.updateSolveMassProperties(); };
     for (let i = 0; i < n; i++) { const c = eqs[i]; take(c.bi); take(c.bj); }
     if (V.length < inIt.length * 6) V = new Float64Array(inIt.length * 12); V.fill(0, 0, inIt.length * 6);
     for (let i = 0, o = 0; i < n; i++, o += W) { const c = eqs[i], B = c.computeB(h), K = c.computeC(), a = c.jacobianElementA, b = c.jacobianElementB, bi = c.bi, bj = c.bj;
