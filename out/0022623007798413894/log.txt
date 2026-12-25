@@ -6,3 +6,10 @@ fs1 174s    WHAT:
 fs1 202s == round: 1 pictures; the shadow 0 draws 0k triangles a picture; the house's part again in 0 of them, ; else 0 draws 0k; still 115, moving 11 | ; about: 0 (), round wait, up 0 m
 fs1 202s    WHY AGAIN: 
 fs1 202s    WHAT: 
+fs1 212s == army: 1 pictures; the shadow 0 draws 0k triangles a picture; the house's part again in 0 of them, ; else 0 draws 0k; still 115, moving 11 | ; about: 10 (heli jet jet truck shield squad soldier shield squad soldier), round run, up 0 m
+fs1 212s    WHY AGAIN: 
+fs1 212s    WHAT: 
+fs1 222s == army turn: 1 pictures; the shadow 0 draws 0k triangles a picture; the house's part again in 0 of them, ; else 0 draws 0k; still 115, moving 11 | ; about: 10 (heli jet jet truck shield squad soldier shield squad soldier), round run, up 0 m
+fs1 222s    WHY AGAIN: 
+fs1 222s    WHAT: 
+fs1 222s PROBLEMS 1 warning sharper: strips could not be checked
