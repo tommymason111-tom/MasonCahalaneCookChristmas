@@ -1,1 +1,6 @@
 pcA.2 49s in {"little":[true,44,99,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":148}
+pcA.2 64s v drive draws 1 triangles 1 
+pcA.2 69s v sheds draws 1 triangles 1 
+pcA.2 73s v over draws 1 triangles 1 
+pcA.2 73s memory {"geometries":478,"textures":302}
+pcA.2 73s no errors

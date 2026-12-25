@@ -1,0 +1,2 @@
+hqd 43s there [ true, [ [ 'left', false, true ], [ 'right', false, true ] ] ]
+hqd 49s A quick: got in and straight at it {"s1":{"off":0.034,"stuck":true,"lid":0,"gun":false},"ok":true,"ms":2124,"W":{"open":19,"none":0,"first":true},"gun":true} 5s
