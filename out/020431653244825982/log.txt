@@ -1,7 +1,0 @@
-H1quest 11s SAYS sharper: strips could not be checked
-H1quest 41s ready {"xr":true,"items":38,"hand":true}
-H1quest 42s OK  there and back with it in your hand {"type":"turkeyleg","held":true,"there":[true,true,0.58,true,1],"back":[true,true,0.58,true,0,true,true],"ok":true}
-H1quest 43s OK  thrown down there: at your feet at home {"there":true,"lies":[0.92,1.18,0.75,true,1],"back":[true,true,1.49,0.11,0],"ok":true}
-H1quest 43s OK  eaten there: another one along {"there":true,"gone":[true,0],"back":[true,false,1,true,-1],"ok":true}
-H1quest 44s OK  empty handed {"there":[true,0],"back":[true,true,0],"ok":true}
-H1quest 44s PROBLEMS 1 warning sharper: strips could not be checked
