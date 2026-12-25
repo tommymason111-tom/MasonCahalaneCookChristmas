@@ -1,7 +1,0 @@
-fir_a 0s python there after 0 s, cores 4
-fir_a 7s [ a 350 558 [-0.26847773790359497, 0.2776813209056854, -0.004138734191656113, 0.867632269859314]
-[ done
-fir_a 7s back a.exr 1629620
-fir_a 7s back boughs.a.json 91
-fir_a 7s done in 6 s
-fir_a 7s no errors
