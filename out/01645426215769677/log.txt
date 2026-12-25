@@ -1,0 +1,5 @@
+ro_iphone 29s ok 2 m/s Dot: hit at 2.0/2.4, 0.4 m up, 1.6 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.4 m; worst 28 ms; said ["OVERTAKE, then!","up"]
+ro_iphone 29s ok 6 m/s Barry: hit at 6.0/2.4, 0.4 m up, 9.9 m along, deepest in the car 0.00, up again after 5.5 s, car went 12.5 m; worst 29 ms; said ["I was mid-STEP!","up"]
+ro_iphone 29s ok 10 m/s Des: hit at 9.8/2.4, 0.6 m up, 8.6 m along, deepest in the car 0.00, up again after 5.8 s, car went 10.6 m; worst 34 ms; said ["Careful! Hot drink!","up"]
+ro_iphone 29s ok 13.4 m/s Dot: hit at 13.4/2.4, 0.6 m up, 29.5 m along, deepest in the car 0.00, up again after 6.8 s, car went 47.6 m; worst 20 ms; said ["OVERTAKE, then!","up"]
+ro_iphone 29s PROBLEMS 1 warning sharper: strips could not be checked
