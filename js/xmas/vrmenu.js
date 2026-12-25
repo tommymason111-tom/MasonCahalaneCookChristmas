@@ -177,13 +177,16 @@ export function bulbs(hall, group) {
   const print = (big) => { const cv = words.image, g = cv.getContext('2d'), k = V.PX / 1000; g.setTransform(k, 0, 0, k, 0, 0); const W = bw * 1000, H = bh * 1000; V.solid(() => { V.paper(g, W, H, { r: 12, inset: 8 }); g.fillStyle = V.RED; V.gilded(g, big, W / 2, H * 0.36, W - 100, H * 0.34); g.fillStyle = '#6d4d3e'; V.fit(g, 'The door opens when the lights are all on', W / 2, H * 0.72, W - 120, H * 0.19, V.TEXT, 600); }); words.needsUpdate = true; };
   let tips = null, tip = 0, tipT = 0, n = -1, door = 0, on = true, busy = 0; const tw = 0.62, th = 0.46;
   art().then(() => { inked = true; said = null; });
-  const makeTips = () => { tips = HOWTO.map((_, i) => null); };
+  const makeTips = () => { tips = HOWTO.map((_, i) => null); }, tipPic = (i) => tips[i] || (tips[i] = V.print(tw, th, (g, W, H) => howCard(g, W, H, i, { dots: false }), 1200)), sent = new Set();
   return {
+    // (what it'll say, and how to play, painted and on the chip before they're wanted: a bit each time it's asked, and false when there's nothing left. They were all painted, and sent, in the very picture after your last card)
+    ahead(big, send) { if (!inked) return false; if (big !== said) { said = big; print(big); sent.delete(words); return true; } if (!sent.has(words)) { sent.add(words); send(words); return true; }
+      if (!tips) makeTips(); const i = tips.findIndex(t => !t || !sent.has(t)); if (i < 0) return false; if (!tips[i]) tipPic(i); else { sent.add(tips[i]); send(tips[i]); } return true; },
     show(y) { if (on === y) return; on = y; G.visible = y; if (!y) { lamp.intensity = 0; hall.setDoor(0); door = 0; n = -1; } else { tipT = 0; tip = Math.floor(Math.random() * HOWTO.length); if (this.tip) this.pic(); } },
-    pic() { const T = tips[tip] || (tips[tip] = V.print(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200)); this.tip.card.material[0].map = T; },
+    pic() { const T = tipPic(tip); this.tip.card.material[0].map = T; },
     update(dt, k, big) {
       if (big !== said) { said = big; print(big || ''); }
-      if (inked && !this.tip) { makeTips(); this.tip = V.cardMesh(tips[tip] = V.print(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200), tw, th); G.add(this.tip); place(this.tip, 0.66, 1.42, 1.36); }
+      if (inked && !this.tip) { if (!tips) makeTips(); this.tip = V.cardMesh(tipPic(tip), tw, th); G.add(this.tip); place(this.tip, 0.66, 1.42, 1.36); }
       if (this.tip && (tipT += dt) > 4.5) { tipT = 0; tip = (tip + 1) % HOWTO.length; this.pic(); }
       const q = Math.round(N * k); if (q !== n) { n = q; busy = 1; for (let i = 0; i < N; i++) hp.setY(i, i < q ? at[i].y - 0.045 : -50); hp.needsUpdate = true; }
       if (busy > 0) { busy -= dt; for (let i = 0; i < N; i++) { const w = i < n ? 1 : 0; glim.array[i] = busy > 0 ? glim.array[i] + (w - glim.array[i]) * Math.min(1, dt * 9) : w; } glim.needsUpdate = true; }

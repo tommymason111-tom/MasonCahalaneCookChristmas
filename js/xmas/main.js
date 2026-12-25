@@ -1396,7 +1396,7 @@ function vrChoose(screen = 'house') {
 }
 // (straight in from the title: the first house is being built behind the cards, for what's picked so far)
 function vrStart() {
-  if (!looping) loopOn(); hallNow().choose('start', { pick: { ...window.xmasSel }, sofar: (p) => { Object.assign(window.xmasSel, allowed(p)); dispatchEvent(new Event('xm-pick')); }, done: (p) => { APP.wait.wait(sayWait()); window.xmasGo(allowed(p)); } });
+  if (!looping) loopOn(); hallNow().soon = sayWait(); hallNow().choose('start', { pick: { ...window.xmasSel }, sofar: (p) => { Object.assign(window.xmasSel, allowed(p)); dispatchEvent(new Event('xm-pick')); }, done: (p) => { APP.wait.wait(sayWait()); window.xmasGo(allowed(p)); } });
 }
 APP.canVR = () => APP.vrOk || (APP.vrOk = 'xr' in navigator ? navigator.xr.isSessionSupported('immersive-vr').catch(() => false) : Promise.resolve(false));      // (asked once)
 function cardsNow() { return APP.ui || (APP.ui = new HouseUi(renderer, { rest: nextFrame, comfort: comfortNow(), music: tunes, next: () => vrChoose('who'), change: () => vrChoose('house'), again: () => APP.comfort.blink(() => APP.world && APP.world.replay()), back: () => APP.world && APP.world.takeMeBack(), height: () => APP.world && APP.world.heightAgain() })); }
@@ -1499,7 +1499,7 @@ async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep
   PM('hall-made'); await Promise.race([hands, sleep(1500)]); for (let i = 0; free() && i < 60 && !(M.made && M.scr.start.done); i++) { await nextFrame(); if (free()) M.ahead(); } PM('hall-hands'); if (free()) await drawn(); PM('hall-up'); APP.hallUp = true; if (APP.onHall) APP.onHall();
   // (its full pictures: only while nobody's anywhere, or while they're stood in it. And if it wasn't here in time, it takes the plain one's place the first moment there's nobody in there)
   const quiet = async () => { while (APP.wait === h && !h.on && renderer.xr.isPresenting) await sleep(400); await nextFrame(); }, full = () => h.hall.sharpen(renderer, { pace: quiet }).catch(e => console.warn('hallway', e)); if (h.hall.life) full(); else lifeHall().then(async (ok) => { while (APP.wait === h && h.on) await sleep(700); if (ok && APP.wait === h && h.better()) { await drawn(); full(); } });
-  while (free() && !M.painted) { await nextFrame(); if (free()) M.ahead(); } if (free()) await drawn(); PM('hall-all'); })()); }
+  while (free() && !M.painted) { await nextFrame(); if (free()) M.ahead(); } while (free() && h.piece.ahead && h.piece.ahead(sayWait(), (t) => { try { renderer.initTexture(t); } catch (e) {} })) await nextFrame(); if (free()) await drawn(); PM('hall-all'); })()); }
 // (a headset: the house for what's picked so far, begun behind the menu, and begun again if that changes; then, once LET'S GO's
 // pressed, the rest of it as fast as it'll go. A change of mind stops it at its next step, and what there is of it is put away
 // just as a house is when you leave it)

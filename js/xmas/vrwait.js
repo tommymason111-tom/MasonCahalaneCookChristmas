@@ -65,6 +65,8 @@ export class Waiting {
   // (steady.js: and less while you're moving, or when one's just been late. Nothing at all for the first moment you're stood in here)
   spare(hz = 72) { return this.steady.ms(this.own, hz); }
   rest() { return this.steady.rest(performance.now()); }
+  // (the piece's own signs got ready while there are cards to pick, a bit every quarter of a second, when you're not looking round. soon: what it'll say. main.js)
+  signs(dt) { if (!this.soon || !this.piece.ahead || this.steady.moving || !this.menus.painted || (this.signT = (this.signT || 0) - dt) > 0) return; this.signT = 0.25; this.piece.ahead(this.soon, (t) => { try { this.r.initTexture(t); } catch (e) {} }); }
   // how far it's got: it only ever goes up
   at(k) { this.k = Math.max(this.k, Math.min(1, k)); }
   frame() {
@@ -72,7 +74,7 @@ export class Waiting {
     if (xr) { const c = this.r.xr.getCamera(), s = this.r.xr.getSession(); this.steady.picture(t, gap, (s && s.frameRate) || 72, { p: c.position, q: c.quaternion }, ['left', 'right'].map(k => { const h = controllerOf(k), o = h && (h.grip.visible ? h.grip : h.hand.joints && h.hand.joints.wrist); return o && o.visible ? { p: o.position } : null; }), worked() < 1 && !wasSent()); }
     const C = this.comfort, M = this.menus; if (this.place && xr) { this.place = false; if (C) C.wear(this.cam); this.stand(); standAt(this.r, this.rig, YOU.x, this.rig.position.y, YOU.z, 0); } else if (xr) this.sticks(); if (C && xr) C.update(dt, 0);
     if (!xr) { const a = innerWidth / innerHeight; if (this.cam.aspect !== a) { this.cam.aspect = a; this.cam.updateProjectionMatrix(); } }
-    this.hall.update(dt); if (this.piece.show) this.piece.show(!M.on); if (!M.on) this.piece.update(dt, this.k, this.words); M.update(dt); handsIdle(M.poses); this.r.render(this.scene, this.cam); this.own += (Math.min(12, performance.now() - t) - this.own) * 0.05;
+    this.hall.update(dt); if (this.piece.show) this.piece.show(!M.on); if (!M.on) this.piece.update(dt, this.k, this.words); else this.signs(dt); M.update(dt); handsIdle(M.poses); this.r.render(this.scene, this.cam); this.own += (Math.min(12, performance.now() - t) - this.own) * 0.05;
   }
   dispose() { this.piece.dispose(); this.env.dispose(); }
 }
