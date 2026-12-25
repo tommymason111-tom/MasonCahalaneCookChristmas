@@ -1,2 +1,0 @@
-SH7 49s programs 159
-SH7 49s PROBLEMS 1 warning sharper: strips could not be checked
