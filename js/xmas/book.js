@@ -19,7 +19,7 @@ const PAGES = [
   ['wrap', '🎁', 'Wrap somebody up', "They're a present, bow and all, till they burst out of it.", ROAM + 'take the wrapping paper by the Christmas tree round and round somebody.'],
   ['shiny', '🧽', 'The shiny floor', 'So shiny that everybody slides across it.', ROAM + 'go over the kitchen floor with the mop till it gleams.'],
   ['suitcase', '🧳', "Charli's suitcase", "Open it, and everybody's on the beach.", ROAM + 'lift the lid. Sandy Bay: at the end of the hall. Tewkes Road: in the spare room.'],
-  ['selfie', '🤳', 'Group selfie', 'Everybody runs in, squeezes up and pulls a face.', ROAM + 'hold up the phone from the little pink stand in the living room.'],
+  ['selfie', '📸', 'The phone', "It takes real pictures, and keeps them till the page is refreshed.", ROAM + 'pick up the phone on the little pink stand in the living room.'],
   ['statues', '🗿', 'The stone animals', "They creep up on you when you're not looking.", "Sandy Bay: look at the garden opposite Nan's, look away, then look back."],
   ['scooter', '🛵', 'The souped-up scooter', 'Faster than any car in the park.', "Sandy Bay, Free Roam: ride one of the scooters with flames down the side, near Nan's or outside the clubhouse."],
   ['plug', '🛁', 'The great big plug', 'Out goes all the water, and somebody pops up to say hello.', 'Sandy Bay: pull the plug at the bottom of the swimming pool.'],
