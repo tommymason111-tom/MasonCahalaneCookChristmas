@@ -2,3 +2,18 @@ FB4q 105s in {"on":"mighty","army":true,"loaded":true,"sets":3,"bad":[],"verts":
 FB4q 124s made {"on":["hettie:myrtle","barry:basil","dot:hazel","pam:jasmine","len:alder","ivy:jasmine"],"out":{"myrtle":{"L":1,"bones":114,"h":{"0":8108,"1":2153,"2":408,"3":950,"4":5318,"5":1732},"p":{"0":148,"1":2248,"2":8898,"3":554,"4":1833,"5":562,"6":1833,"7":359,"8":934,"9":373,"10":927},"e":1852},"jasmine":{"L":1,"bones":114,"h":{"0":8054,"1":2050,"3":950,"4":5530,"5":1732},"p":{"0":94,"1":1871,"2":9108,"3":571,"4":1828,"5":576,"6":1824,"7":282,"8":932,"9":303,"10":927},"e":1520},"alder":{"L":0,"bones":114,"h":{},"p":{},"e":0}},"bad":[],"upd":0.2}
 FB4q 133s arm_was {"r":"hettie"}
 FB4q 139s arm {"r":{"ms_":{"where":0.1,"hold":1,"bones":0.2,"freeze":0.1,"part":0.4,"colours":0.1,"level":0,"throw":0.2,"place":0.3,"spray":0.3,"red":0.9,"edge":0.8,"lands":0.1,"drips":0},"base":4.5,"two":4.7,"who":"hettie","y":true,"ms":3.4,"sim":5.9,"n":2,"comp":"00011000000","tris":24000,"lod":1,"cuts":[[3,0.09,5.45]],"joints":[0,9]}}
+FB4q 142s arm_lie {"r":1.51,"t":3.6,"still":1.2,"gone":[["hettie",false,10,"anim",63.2]]}
+FB4q 145s head_was {"r":"pam"}
+FB4q 151s head {"r":{"ms_":{"where":0.1,"hold":0.5,"bones":0,"freeze":0.2,"part":0.1,"colours":0,"level":0,"throw":0.1,"place":0.2,"spray":0.1,"red":0.6,"edge":0.7,"lands":0,"drips":0},"base":4.7,"two":9.1,"who":"pam","y":true,"ms":1.6,"sim":7.6,"n":2,"comp":"00100000000","tris":24000,"lod":1,"cuts":[[2,0.092,-3.17]],"joints":[0,9]}}
+FB4q 154s head_lie {"r":2.07,"t":3.6,"still":0.9,"gone":[["pam",false,10,"anim",67.9]]}
+FB4q 157s half_was {"r":"pam"}
+FB4q 163s half {"r":{"ms_":{"where":0.1,"hold":0.7,"bones":0,"freeze":0,"part":0.2,"colours":0,"level":0.1,"throw":0,"place":0.1,"spray":0.1,"red":0.5,"edge":1.8,"lands":0,"drips":0},"base":5.8,"two":5.8,"who":"pam","y":true,"ms":1.7,"sim":7.9,"n":3,"comp":"01111220000","tris":24000,"lod":1,"cuts":[[1,0.168,-0.12],[5,0.081,0.12]],"joints":[0,8]}}
+FB4q 166s half_lie {"r":1.57,"t":3.6,"still":2,"gone":[["pam",false,10,"anim",71.3]]}
+FB4q 169s bang_was {"r":"hettie"}
+FB4q 178s bang {"r":{"ms_":{"where":0.1,"hold":0.9,"bones":0.1,"freeze":0,"part":0.2,"colours":0,"level":0,"throw":0,"place":0.1,"spray":0.1,"red":0.6,"edge":1,"lands":0,"drips":0},"base":4,"two":5.1,"who":"hettie","y":true,"ms":1.9,"sim":6.1,"n":6,"comp":"00122334455","tris":10999,"lod":1,"cuts":[[2,0.135,-1.57],[3,0.126,-1.48],[5,0.093,1.1],[7,0.1,2.85],[9,0.096,2.47]],"joints":[0,5]}}
+FB4q 183s bang_lie {"r":1.57,"t":3.6,"still":0,"gone":[["pam",false,10,"anim",71.3]]}
+FB4q 187s leg_was {"r":"barry"}
+FB4q 192s leg {"r":{"ms_":{"where":0,"hold":0.6,"bones":0.2,"freeze":0.1,"part":0.1,"colours":0,"level":0,"throw":0.1,"place":0.1,"spray":0,"red":0.7,"edge":0.3,"lands":0,"drips":0},"base":7,"two":5.2,"who":"barry","y":true,"ms":1.7,"sim":5.9,"n":2,"comp":"00000000011","tris":23999,"lod":1,"cuts":[[9,0.166,3.79]],"joints":[0,9]}}
+FB4q 196s leg_lie {"r":2.07,"t":3.6,"still":0,"gone":[["hettie",false,10,"anim",77.8]]}
+FB4q 199s no {"fam":"lisa:false joan:false tommy:false charli:false karen:false paul:false michael:false sophie:false teddy:false","off":false,"left":0,"r":{"ms_":{"where":0.1,"hold":0.6,"bones":0.1,"freeze":0,"part":0.2,"colours":0,"level":0,"throw":0.1,"place":0.1,"spray":0,"red":0.9,"edge":1.1,"lands":0,"drips":0},"base":2.7,"two":4.5,"who":"hettie","y":true,"ms":2,"sim":5.2,"n":2,"comp":"01111110000","tris":24000,"lod":1,"cuts":[[1,0.235,-2.34]],"joints":[0,9]},"after":[0,false,10,["say"]],"gone":6,"stands":0,"upd":2,"joints":0}
+FB4q 199s no errors
