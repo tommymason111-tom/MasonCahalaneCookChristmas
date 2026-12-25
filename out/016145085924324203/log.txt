@@ -1,5 +1,0 @@
-rt_iphone 19s ok 2 m/s Winnie: hit at 2.9/1.4, 0.1 m up, 2.1 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 25 ms; said ["Ooh!","up"]
-rt_iphone 19s ok 6 m/s Winnie: hit at 5.5/3.7, 0.7 m up, 6.5 m along, deepest in the car 0.00, up again after 5.7 s, car went 12.0 m; worst 11 ms; said ["Ooh!","up"]
-rt_iphone 19s NOT nobody to hit at 12: blocked 0.00 road ; Winnie idle 10,17
-rt_iphone 19s PROBLEMS 2 warning sharper: strips could not be checked
-   1 wrong
