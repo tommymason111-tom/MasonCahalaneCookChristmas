@@ -1,2 +1,0 @@
-SHa 43s programs 158
-SHa 43s PROBLEMS 1 warning sharper: strips could not be checked

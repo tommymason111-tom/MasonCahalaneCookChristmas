@@ -1,0 +1,3 @@
+ABnew2 32s first load: most 1298 MB at 5.3s (page 566, gpu 527, net 79, browser 103); page alone most 617, gpu 527; at the end 1298 (page 566)
+ABnew2 32s first play: most 3634 MB at 18.3s (page 816, gpu 2405, net 87, browser 306); page alone most 1009, gpu 2405; at the end 3548 (page 798)
+ABnew2 32s ready 5452 all in 6634
