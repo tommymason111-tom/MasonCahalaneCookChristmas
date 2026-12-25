@@ -1,7 +1,0 @@
-d11 21s in {"little":[true,0,101,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
-d11 37s v road draws 367 triangles 927711 
-d11 40s v back draws 347 triangles 1112126 
-d11 44s v drive draws 310 triangles 802535 
-d11 47s v deck draws 266 triangles 900310 
-d11 47s done
-d11 47s PROBLEMS 1 warning sharper: strips could not be checked
