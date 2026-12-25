@@ -1,0 +1,8 @@
+wk_quest 60s here Maureen* Dot* Geoff* of Maureen,Dot,Geoff,Barry,Des
+wk_quest 60s Maureen: walked 154 m in 117.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 3, not about 2.5 s
+wk_quest 60s Dot: walked 232 m in 117.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 7, put elsewhere 4, not about 2.5 s
+wk_quest 60s Geoff: walked 105 m in 119 s, stood still 32.5 s (longest 7), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 1, not about 1 s
+wk_quest 60s Barry: walked 24 m in 16.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 1, put elsewhere 1, not about 103.5 s
+wk_quest 60s Des: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
+wk_quest 60s worst step 31.3 ms, on 4
+wk_quest 60s no errors
