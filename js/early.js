@@ -40,8 +40,9 @@ export async function shaders(o, on = () => true, first = NO) {
 async function sendOff(g, ok) {
   const { scene } = G, b = new THREE.BufferGeometry(), m = new THREE.MeshBasicMaterial(), q = new THREE.Mesh(b, m), L = Object.keys(g.attributes), big = (k) => { const a = g.attributes[k]; return ((a.data ? a.data.array : a.array) || L).byteLength || 0; }; m.visible = false; b.boundingSphere = new THREE.Sphere(); q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {};
   try { while (L.length) { if (!ok()) return; const now = {}; let n = 0; do { n += big(L[0]); now[L[0]] = g.attributes[L.shift()]; } while (L.length && n + big(L[0]) < 524288); b.attributes = now; scene.add(q); await picture(); } } finally { q.removeFromParent(); b.attributes = {}; b.dispose(); m.dispose(); } }
+const GONE = new WeakSet();
 export async function inParts(o, on = () => true) {
-  if (!G) return; const { scene } = G, ok = () => on() && !!G && G.scene === scene; await sendOff(o.geometry, ok);
+  if (!G) return; const { scene } = G, ok = () => on() && !!G && G.scene === scene; if (!GONE.has(o.geometry)) { await sendOff(o.geometry, ok); if (ok()) GONE.add(o.geometry); }      // (two drawings of the same lot, whole and cut: it was all sent again, for nothing, in the queue with everybody else)
   if (!ok() || o._multiDrawCount) return; const was = [o.visible, o.frustumCulled, o.castShadow, o.parent]; o.visible = true; o.frustumCulled = false; try { for (const s of was[2] ? [false, true] : [false]) { if (!ok()) return; o.castShadow = s; scene.add(o); await picture(); } } finally { [o.visible, o.frustumCulled, o.castShadow] = was; if (was[3] !== scene) { o.removeFromParent(); if (was[3]) was[3].add(o); } } }
 export async function early(o, pics = [], on = () => true, first = NO) {
   if (!await shaders(o, on, first)) return; const { renderer, scene } = G;
