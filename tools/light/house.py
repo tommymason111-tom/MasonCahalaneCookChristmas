@@ -2,8 +2,13 @@
 import gzip, json, glob, os, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = HERE + '/work'
 # how each house is measured up: the block of little boxes of light (cell: how big; box: what it covers), the light pictures (dot: metres to a dot; least: the smallest patch that has one, in square metres)
-PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12, dot=0.02, least=0.10, eave=2.46, mix=dict(sky=1.6, sun=2.4, lamps=[1.65, 1.48, 1.25], tables=1.4, glow=0.9), lights={14: dict(r=0.16), 6: dict(line=[(-3.45, 2.3, -8.8), (-2.39, 2.3, -8.8), 6], r=0.03), 12: dict(line=[(-6.6, 2.3, -8.21), (-6.11, 2.3, -8.21), 4], r=0.03), 7: dict(p=(-0.51, 2.27, -9.57), r=0.08), 11: dict(p=(3.06, 2.27, -1.32), r=0.08)},
-    # (lights: what's different about one of the house's own lamps: the chandelier's five bulbs are one light here, so it's as big as the five of them; the tubes in the kitchen and the utility room are lit all along; the round ones are up at the ceiling where they are)
+PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12, dot=0.02, least=0.10, eave=2.46, mix=dict(sky=1.6, sun=2.4, lamps=1.4, tables=1.25, glow=[0.9, 0.93, 1.1]), balance=0.5, bleed=0.7, lights={2: dict(up=0.04, r=0.08), 3: dict(up=0.04, r=0.08), 9: dict(up=0.04, r=0.08), 10: dict(up=0.04, r=0.08), 13: dict(up=0.04, r=0.08), 16: dict(up=0.04, r=0.08), 8: dict(c=(1, 0.77, 0.58), r=0.1), 14: dict(r=0.16), 4: dict(w=0.7, r=0.08), 5: dict(w=0.5, r=0.1), 6: dict(c=(1, 0.95, 0.85), line=[(-3.45, 2.3, -8.8), (-2.39, 2.3, -8.8), 6], r=0.03), 12: dict(c=(1, 0.95, 0.85), line=[(-6.6, 2.3, -8.21), (-6.11, 2.3, -8.21), 4], r=0.03), 7: dict(p=(-0.51, 2.27, -9.57), r=0.08), 11: dict(p=(3.06, 2.27, -1.32), r=0.08)},
+    # (lights: what's different about one of the house's own lamps: the chandelier's five bulbs are one light here, so it's as big as the five of them; the tubes in the kitchen and the utility room are lit all along; the round ones are up at the ceiling where they are. The oven's and the fridge's hardly get out of the door)
+    # (balance: how much of a lamp's own colour is left, as a camera would have it: 1 all, 0 none. bleed: how much colour goes from one thing to the next)
+    # (thin: what lets most of the light through: lampshades, the glass drops of the chandeliers, the front door that stands open; and hang: the paper chains and tinsel, which are little bits higher than this)
+    thin=[(x - 0.3, x + 0.3, 1.8, 2.44, z - 0.3, z + 0.3) for x, z in ((-3.19, -4.51), (-3.19, -2.09), (0, -1.32), (2.55, -4.65), (-6.51, -5.29), (-6.55, -16.63), (2.2, -8.91), (-6.39, -12.08))] + [(0.36, 0.78, 0.0, 2.2, -1.15, -0.3)], hang=1.95,
+    # (tall: where a room goes up into the roof, and how high)
+    tall=[(-8.6, -4.2, -14.4, -9.3, 3.22)],
     # (milk: roofs that let the daylight through without being clear. ways: where it comes in besides the windows the house has a list of: a corner, two edges, which way in)
     milk=[(-8.6, -4.2, 2.2, 3.3, -14.4, -9.3)], ways=[((-8.51, 3.25, -14.26), (4.24, 0, 0), (0, 0, 4.83)), ((-8.45, 1.75, -14.1), (0, 0, 4.6), (0, 0.6, 0))])}
 CUT, BASIC, CLEAR, TWO, HOLE = 1, 2, 4, 8, 16
@@ -21,6 +26,10 @@ def milky(P, what, place):
 def apart(P):
     """two flat things in exactly the same place shut each other's light out: each goes back a hair's breadth of its own"""
     n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); l = np.linalg.norm(n, axis=1); n = n / np.maximum(l, 1e-12)[:, None]; big = (np.abs(n).max(1) > 0.9999) & (l > 0.01); k = (np.arange(len(P)) // 2) % 7; return P - (n * (k * 0.0002 * big)[:, None])[:, None]
+def thin(P, m, mesh, place):
+    H = PLACES[place]; o = np.zeros(len(P), bool)
+    for x0, x1, y0, y1, z0, z1 in H.get('thin', []): o |= (P[:, :, 0].min(1) > x0) & (P[:, :, 0].max(1) < x1) & (P[:, :, 1].min(1) > y0) & (P[:, :, 1].max(1) < y1) & (P[:, :, 2].min(1) > z0) & (P[:, :, 2].max(1) < z1)
+    st = np.array(['stood' in x['name'] for x in m['meshes']])[mesh]; a = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1) / 2; return o | (st & (a < 0.0015) & (P[:, :, 1].min(1) > H.get('hang', 9)) & (P[:, :, 1].max(1) < H['eave'] + 0.3))
 def solid(m, P, C, what, mesh):
     """what light can land on: not the see-through things, the lamps themselves, the sky"""
     bad = np.array([bool(x.get('shader')) for x in m['meshes']]); ok = (what & (BASIC | CLEAR | HOLE)) == 0; ok &= ~bad[mesh]; n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); ok &= np.linalg.norm(n, axis=1) > 1e-9; return ok
@@ -28,11 +37,16 @@ def inside(m, x, z, pad=0.0):
     o = np.zeros(np.shape(x), bool)
     for _, x0, z0, x1, z1 in rooms(m): o |= (x > x0 - pad) & (x < x1 + pad) & (z > z0 - pad) & (z < z1 + pad)
     return o
+def eave(place, x, z):
+    """how high up it's still indoors"""
+    H = PLACES[place]; o = np.full(np.shape(x), H['eave'], float)
+    for x0, x1, z0, z1, y in H.get('tall', []): o = np.where((x > x0) & (x < x1) & (z > z0) & (z < z1), y, o)
+    return o
 def charts(m, P, place, ok):
     """the big flat things (walls, floors, ceilings, tops): each a rectangle on one of the six ways a thing can face. -> list of dicts: ax (which way: 0 x, 1 y, 2 z), sg, at (where the plane is), u0, v0, u1, v1 (the other two axes, in order)"""
     from scipy import ndimage
     H = PLACES[place]; dot = H['dot']; N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); L = np.linalg.norm(N, axis=1); N = N / np.maximum(L, 1e-12)[:, None]; out = []; x0, x1, y0, y1, z0, z1 = H['box']; mid = P.mean(1)
-    near = ok & (P[:, :, 0].max(1) > x0) & (P[:, :, 0].min(1) < x1) & (P[:, :, 2].max(1) > z0) & (P[:, :, 2].min(1) < z1) & (P[:, :, 1].max(1) > y0) & (P[:, :, 1].min(1) < H['eave'] + 0.02)
+    near = ok & (P[:, :, 0].max(1) > x0) & (P[:, :, 0].min(1) < x1) & (P[:, :, 2].max(1) > z0) & (P[:, :, 2].min(1) < z1) & (P[:, :, 1].max(1) > y0) & (P[:, :, 1].min(1) < eave(place, mid[:, 0], mid[:, 2]) + 0.02)
     g = 0.05
     for ax in range(3):
         a, b = [i for i in range(3) if i != ax]

@@ -31,16 +31,22 @@ def tree(P):
 def plan():
     from mathutils import Vector; from scipy import ndimage
     m, P, C, what, mesh = load(PLACE); ok = solid(m, P, C, what, mesh); say('triangles', len(P), 'solid', ok.sum()); L = charts(m, P, PLACE, ok); say('flat things', len(L)); x0, x1, y0, y1, z0, z1 = H['box']
-    s = P[ok]; c = s.mean(1); near = (c[:, 0] > x0 - 3) & (c[:, 0] < x1 + 3) & (c[:, 2] > z0 - 3) & (c[:, 2] < z1 + 3); T = tree(s[near]); say('tree', near.sum()); d = H['dot']; keep = []
+    s = P[ok]; c = s.mean(1); near = (c[:, 0] > x0 - 3) & (c[:, 0] < x1 + 3) & (c[:, 2] > z0 - 3) & (c[:, 2] < z1 + 3); T = tree(s[near]); say('tree', near.sum()); d = H['dot']; keep = []; rg = np.random.default_rng(5); R = rg.normal(size=(24, 3)); R /= np.linalg.norm(R, axis=1)[:, None]; shut = 0
+    WAYS = {}
+    for ax in range(3):
+        for sg in (1, -1): e = np.zeros(3); e[ax] = sg; WAYS[(ax, sg)] = [Vector((v if v[ax] * sg > 0 else -v) + e * 0.05) .normalized() for v in R]
     for q in L:
         d = H['dot'] * (1.0 if q['ax'] == 1 and q['sg'] > 0 else 2.0 if q['ax'] == 1 else 1.25)      # (floors and tops, where things stand, the finest; ceilings the least)
         w = max(2, int(round((q['u1'] - q['u0']) / d))) ; h = max(2, int(round((q['v1'] - q['v0']) / d))); ax, sg = q['ax'], q['sg']; a, b = [i for i in range(3) if i != ax]
         U, V = np.meshgrid(q['u0'] + (np.arange(w) + 0.5) / w * (q['u1'] - q['u0']), q['v0'] + (np.arange(h) + 0.5) / h * (q['v1'] - q['v0'])); p = np.zeros((h, w, 3)); p[..., a] = U; p[..., b] = V; p[..., ax] = q['at'] + sg * LIFT; n = np.zeros(3); n[ax] = sg; o = p + n * 0.05
         # (in a room, or it's not lit from in here)
-        r = inside(m, o[..., 0], o[..., 2]) & (p[..., 1] < H['eave']) & (p[..., 1] > -0.03); see = np.zeros((h, w), bool); nv = Vector(n)
+        top = eave(PLACE, o[..., 0], o[..., 2]); r = inside(m, o[..., 0], o[..., 2]) & (p[..., 1] < top) & (p[..., 1] > -0.03); see = np.zeros((h, w), bool); nv = Vector(n)
         # (covered: something's right on top of it; or it's the inside of something)
         for j, i in zip(*np.nonzero(r)):
             hit = T.ray_cast(Vector(p[j, i]), nv, 30.0); see[j, i] = hit[0] is None or (hit[3] > 0.012 and hit[1].dot(nv) < 0.0)
+            # (nor is it shut up inside something, where nothing's further off than half a metre whichever way it looks)
+            if see[j, i] and hit[0] is not None and hit[3] < 0.5:
+                see[j, i] = any(T.ray_cast(Vector(p[j, i]), v, 0.5)[0] is None for v in WAYS[(ax, sg)]); shut += not see[j, i]
         # (and really there: the plan's a rectangle round it)
         cov = np.zeros((h, w), bool); t2 = P[q['tris']][:, :, [a, b]]
         for t in t2:
@@ -49,11 +55,12 @@ def plan():
         if good.sum() * d * d < H['least'] * 0.6: continue
         # (cut down to what's seen)
         J, I = np.nonzero(good); j0, j1, i0, i1 = J.min(), J.max() + 1, I.min(), I.max() + 1; du, dv = (q['u1'] - q['u0']) / w, (q['v1'] - q['v0']) / h
-        out = (~r & cov & (p[..., 1] < H['eave'])).sum() / max(1, cov.sum()); far = max(abs(w / max(1, i1 - i0)), abs(h / max(1, j1 - j0)))
+        out = (~r & cov & (p[..., 1] < top)).sum() / max(1, cov.sum()); far = max(abs(w / max(1, i1 - i0)), abs(h / max(1, j1 - j0)))
         # (one that carries on out of doors is lit from the boxes: this picture's only of indoors)
         if out > 0.02 and (q['area'] < 1.5 or out > 0.3): continue
+        if out > 0.02: say('partly out of doors', ax, sg, round(q['at'], 2), [round(q[v], 2) for v in ('u0', 'v0', 'u1', 'v1')], round(out, 2))
         keep.append(dict(ax=ax, sg=sg, at=q['at'], full=[q['u0'], q['v0'], q['u1'], q['v1']], u0=q['u0'] + i0 * du, u1=q['u0'] + i1 * du, v0=q['v0'] + j0 * dv, v1=q['v0'] + j1 * dv, w=int(i1 - i0), h=int(j1 - j0), good=good[j0:j1, i0:i1], area=float(good.sum() * du * dv)))
-    say('kept', len(keep), 'square metres', round(sum(k['area'] for k in keep), 1)); at, top = pack([(k['w'] + 2, k['h'] + 2) for k in keep]); top = (top + 3) // 4 * 4; say('picture', WIDE, 'x', top, 'full', round(sum(k['w'] * k['h'] for k in keep) / WIDE / top, 2))
+    say('shut in', shut); say('kept', len(keep), 'square metres', round(sum(k['area'] for k in keep), 1)); at, top = pack([(k['w'] + 2, k['h'] + 2) for k in keep]); top = (top + 3) // 4 * 4; say('picture', WIDE, 'x', top, 'full', round(sum(k['w'] * k['h'] for k in keep) / WIDE / top, 2))
     mask = np.zeros((top, WIDE), bool)
     for k, (x, y) in zip(keep, at): k['x'], k['y'] = x + 1, y + 1; mask[y + 1:y + 1 + k['h'], x + 1:x + 1 + k['w']] = k['good']
     # the little boxes of air: which are in a room and not inside something
@@ -68,13 +75,16 @@ def plan():
     os.makedirs(WORK, exist_ok=True); np.savez_compressed(f'{WORK}/{PLACE}.plan.npz', mask=mask, air=air, dist=dist.astype('f2'), size=[nx, ny, nz]); json.dump([{a: b for a, b in k.items() if a != 'good'} for k in keep], open(f'{WORK}/{PLACE}.plan.json', 'w')); say('written')
 # ---------------------------------------------------------------- the house in Blender
 def build(layers):
-    import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; S.render.engine = 'CYCLES'; c = S.cycles; c.device = 'CPU'; S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ.get('THR', '4')); c.use_denoising = c.use_adaptive_sampling = False; c.max_bounces = 8; c.diffuse_bounces = 7; c.transparent_max_bounces = 8; c.caustics_reflective = c.caustics_refractive = False; c.use_light_tree = True; c.sample_clamp_indirect = 6
-    m, P, C, what, mesh = load(PLACE); ok = solid(m, P, C, what, mesh); milk = milky(P, what, PLACE); P, C = apart(np.concatenate([P[ok], P[milk]])), np.concatenate([C[ok], C[milk]]); nm = int(milk.sum())
+    import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; S.render.engine = 'CYCLES'; c = S.cycles; c.device = 'CPU'; S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ.get('THR', '4')); c.use_denoising = c.use_adaptive_sampling = False; c.max_bounces = 8; c.diffuse_bounces = 7; c.transparent_max_bounces = 48; c.caustics_reflective = c.caustics_refractive = False; c.use_light_tree = True; c.sample_clamp_indirect = 6
+    m, P, C, what, mesh = load(PLACE); ok = solid(m, P, C, what, mesh); milk = milky(P, what, PLACE); weak = thin(P, m, mesh, PLACE)[ok]; P, C = apart(np.concatenate([P[ok], P[milk]])), np.concatenate([C[ok], C[milk]]); nm = int(milk.sum())
     # (nothing's blacker or whiter than things really are)
-    C = np.clip(C, 0.02, 0.86); n = len(P); me = bpy.data.meshes.new('house'); me.vertices.add(n * 3); me.vertices.foreach_set('co', g2b(P).astype('f4').ravel()); me.loops.add(n * 3); me.loops.foreach_set('vertex_index', np.arange(n * 3, dtype='i4')); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, n * 3, 3, dtype='i4')); a = me.attributes.new('tint', 'FLOAT_COLOR', 'FACE'); a.data.foreach_set('color', np.concatenate([C, np.ones((n, 1), 'f4')], 1).astype('f4').ravel()); me.update()
+    C = np.clip(C, 0.02, 0.86); g = C @ np.array([0.3, 0.55, 0.15]); C = g[:, None] + (C - g[:, None]) * H.get('bleed', 1.0); n = len(P); me = bpy.data.meshes.new('house'); me.vertices.add(n * 3); me.vertices.foreach_set('co', g2b(P).astype('f4').ravel()); me.loops.add(n * 3); me.loops.foreach_set('vertex_index', np.arange(n * 3, dtype='i4')); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, n * 3, 3, dtype='i4')); a = me.attributes.new('tint', 'FLOAT_COLOR', 'FACE'); a.data.foreach_set('color', np.concatenate([C, np.ones((n, 1), 'f4')], 1).astype('f4').ravel()); me.update()
     mt = bpy.data.materials.new('house'); mt.use_nodes = True; N = mt.node_tree; N.nodes.clear(); o = N.nodes.new('ShaderNodeOutputMaterial'); d = N.nodes.new('ShaderNodeBsdfDiffuse'); t = N.nodes.new('ShaderNodeAttribute'); t.attribute_name = 'tint'; N.links.new(t.outputs['Color'], d.inputs['Color']); N.links.new(d.outputs[0], o.inputs['Surface']); me.materials.append(mt)
     mk = bpy.data.materials.new('milk'); mk.use_nodes = True; N = mk.node_tree; N.nodes.clear(); o = N.nodes.new('ShaderNodeOutputMaterial'); d = N.nodes.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (0.7, 0.72, 0.72, 1); q = N.nodes.new('ShaderNodeBsdfTranslucent'); q.inputs[0].default_value = (0.8, 0.84, 0.86, 1); x = N.nodes.new('ShaderNodeMixShader'); x.inputs[0].default_value = 0.5; N.links.new(d.outputs[0], x.inputs[1]); N.links.new(q.outputs[0], x.inputs[2]); N.links.new(x.outputs[0], o.inputs['Surface']); me.materials.append(mk)
-    if nm: mi = np.zeros(n, 'i4'); mi[-nm:] = 1; me.polygons.foreach_set('material_index', mi)
+    mw = mt.copy(); mw.name = 'thin'; N = mw.node_tree; o = next(q for q in N.nodes if q.type == 'OUTPUT_MATERIAL'); d = next(q for q in N.nodes if q.type == 'BSDF_DIFFUSE'); q = N.nodes.new('ShaderNodeBsdfTransparent'); x = N.nodes.new('ShaderNodeMixShader'); x.inputs[0].default_value = 0.6; N.links.new(d.outputs[0], x.inputs[1]); N.links.new(q.outputs[0], x.inputs[2]); N.links.new(x.outputs[0], o.inputs['Surface']); me.materials.append(mw)
+    mi = np.zeros(n, 'i4'); mi[:len(weak)][weak] = 2
+    if nm: mi[-nm:] = 1
+    me.polygons.foreach_set('material_index', mi); say('thin', int(weak.sum()), 'milky', nm)
     ob = bpy.data.objects.new('house', me); S.collection.objects.link(ob); say('house', n)
     W = bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; bg = W.node_tree.nodes.get('Background') or W.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[1].default_value = 0.0
     def point(p, col, power, r, only=None): l = bpy.data.lights.new('p', 'POINT'); l.energy = power; l.color = [max(1e-4, v) for v in col]; l.shadow_soft_size = r; l.cycles.max_bounces = 1024; q = bpy.data.objects.new('p', l); q.location = g2b(np.array(p, 'f4')).tolist(); S.collection.objects.link(q); return q
@@ -107,15 +117,18 @@ def LIGHTS(m):
         t = own.get(str(i), {})
         if 'line' in t:
             a, b, n = t['line']
-            for k in range(n): o.append(dict(p=[a[j] + (b[j] - a[j]) * k / (n - 1) for j in range(3)], c=l['c'], w=l['i'] * 9.0 / n, r=t['r'], lot='lamps'))
+            for k in range(n): o.append(dict(p=[a[j] + (b[j] - a[j]) * k / (n - 1) for j in range(3)], c=t.get('c', l['c']), w=l['i'] * 9.0 / n, r=t['r'], lot='lamps'))
             continue
-        o.append(dict(p=t.get('p', p), c=t.get('c', l['c']), w=t.get('w', l['i'] * 9.0), r=t.get('r', 0.05), lot=t.get('lot', 'glow' if l['flicker'] else 'lamps')))
+        o.append(dict(p=t.get('p', [p[0], p[1] + t.get('up', 0), p[2]]), c=t.get('c', l['c']), w=t.get('w', l['i'] * 9.0), r=t.get('r', 0.05), lot=t.get('lot', 'glow' if l['flicker'] else 'lamps')))
     at = np.array([l['p'] for l in m['lights']])     # (the lamps on tables and by beds: the game's never had light from them, only the glow of the bulb)
     for i, l in enumerate(m['lamps']):
         p = l['p']
         if x0 < p[0] < x1 and z0 < p[2] < z1 and p[1] < 2.15 and l['s'] >= 0.02 and np.linalg.norm(at - p, axis=1).min() > 0.6: o.append(dict(p=p, c=l['c'], w=7.0 if l['s'] > 0.025 else 2.5, r=l['s'], lot='tables'))
     for x, y, z, s, r, g, b, fairy in m['bulbs']:
         if x0 < x < x1 and z0 < z < z1 and y < 2.7: o.append(dict(p=[x, y, z], c=[r, g, b], w=0.32 * (s / 0.013) ** 2 if s < 0.03 else 0.6, r=max(0.004, s), lot='glow'))
+    b = H.get('balance', 1.0)
+    for q in o:
+        if q['lot'] != 'glow': v = np.maximum(np.array(q['c'], float), 0.02); v = (v / v.max()) ** b * v.max(); q['c'] = [float(z) for z in v]
     return o
 def bake_picture(bpy, S, P4, UV, w, h, kind):
     """light on little sheets (n x 4 corners, in the game's directions, facing the way they face; UV: where each is on a w x h picture)"""

@@ -68,7 +68,9 @@ ii = ndimage.distance_transform_edt(own == 0, return_distances=False, return_ind
 kp = float(min(np.percentile(B[mask], 99.9), H.get('top', 5.0))); print('pictures', w, h, 'brightest', kp, 'middling', np.median(B[mask]).round(3), B[mask].mean(0).round(3))
 rnd = rng.random((h, w, 1)); P8 = np.clip(srgb(np.clip(B / kp, 0, 1)) * 255 + rnd, 0, 255).astype('u1')      # (a grain finer than one step, so big soft shades don't show their steps)
 # ---------------- the air
-air = pl['air']; nx, ny, nz = [int(v) for v in pl['size']]; G = np.zeros((6, nx, ny, nz, 3), 'f4'); G[:, air] = np.moveaxis(total('air'), 1, 0)
+air = pl['air']; nx, ny, nz = [int(v) for v in pl['size']]; G = np.zeros((6, nx, ny, nz, 3), 'f4'); G[:, air] = np.moveaxis(total('air'), 1, 0); dist = pl['dist'].astype('f4')
+# (a gap with something close on both sides, between a coat and the wall or two things on a shelf: what's there takes the light of the room in front, not what little gets down the gap)
+tight = air & ((dist[0] + dist[1] < 0.3) | (dist[4] + dist[5] < 0.3)); ai0 = air; air = air & ~tight; print('gaps', int(tight.sum()))
 def grow(g, k, n, size=3):
     k = k.copy()
     for _ in range(n):

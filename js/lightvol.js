@@ -28,20 +28,12 @@ put('lights_fragment_begin', 'IncidentLight directLight;', `IncidentLight direct
 float xmHere = 0.0; vec3 xmLight = vec3( 0.0 ); float xmSun = 1.0; bool xmPeople = false; vec3 xmDim = vec3( 0.0 );
 #ifdef XM_LIGHT
 if ( xmA.w > 0.0 ) { mat3 xmT = transpose( mat3( viewMatrix ) ); vec3 xmN = xmT * geometryNormal, xmF = xmT * nonPerturbedNormal, xmQ = ( xmT * ( - vViewPosition - viewMatrix[ 3 ].xyz ) + xmF * xmC.z - xmA.xyz ) * xmB.xyz;
-  if ( all( lessThan( abs( xmQ - 0.5 ), vec3( 0.5 ) ) ) ) { vec3 w = xmN * xmN;
-    #ifdef USE_NORMALMAP
-    bool xmBoxes = true;
-    #else
-    bool xmBoxes = vXmLm == vec2( 0.0 );
-    #endif
-    // (a flat thing the sun gets to has it on its picture already: only somebody standing in the way is worked out as you play, and there it's no lighter than the air round it)
-    xmBoxes = xmBoxes || vXmLm.x > 0.0; vec4 s = vec4( 0.0 ), x = s, y = s, z = s;
-    if ( xmBoxes ) { if ( w.x > 0.004 ) x = xmFrom( xmQ, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.004 ) y = xmFrom( xmQ, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.004 ) z = xmFrom( xmQ, xmN.z < 0.0 ? 5.0 : 4.0 ); s = x * w.x + y * w.y + z * w.z; }
-    if ( vXmLm != vec2( 0.0 ) ) { vec3 p = texture2D( xmPic, abs( vXmLm ) ).rgb * xmC.y; xmSun = 0.0; xmPeople = vXmLm.x > 0.0; xmDim = mix( p, min( p, s.rgb * xmC.x ), min( 1.0, s.a * 2.02 ) ) * xmA.w;
-      #ifdef USE_NORMALMAP
-      vec3 f = xmF * xmF, g = x.rgb * f.x + y.rgb * f.y + z.rgb * f.z; p *= mix( 1.0, clamp( dot( s.rgb, vec3( 1.0 ) ) / max( dot( g, vec3( 1.0 ) ), 1e-4 ), 0.4, 1.8 ), xmC.w );
-      #endif
-      s = vec4( p, 1.0 ); }
+  bool xmFlat = vXmLm != vec2( 0.0 ); if ( xmFlat || all( lessThan( abs( xmQ - 0.5 ), vec3( 0.5 ) ) ) ) { vec4 s = vec4( 0.0 );
+    // (from the boxes: the ways it hardly faces at all aren't looked up, so most things take one look or two)
+    if ( ! xmFlat || vXmLm.x > 0.0 ) { vec3 w = xmN * xmN; w *= step( 0.02, w ); if ( w.x > 0.0 ) s += w.x * xmFrom( xmQ, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) s += w.y * xmFrom( xmQ, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) s += w.z * xmFrom( xmQ, xmN.z < 0.0 ? 5.0 : 4.0 ); s /= w.x + w.y + w.z; }
+    // (a flat thing: one look at its picture. Its own bumps and brush marks catch it as they would light from above and a bit to one side. If the sun gets to it that's on the picture already:
+    // only somebody standing in the way is worked out as you play, and there it's no lighter than the air round it)
+    if ( xmFlat ) { vec3 p = texture2D( xmPic, abs( vXmLm ) ).rgb * ( xmC.y * clamp( 1.0 + xmC.w * dot( xmN - xmF, vec3( 0.32, 0.70, 0.26 ) ), 0.4, 1.7 ) ); xmSun = 0.0; xmPeople = vXmLm.x > 0.0; xmDim = mix( p, min( p, s.rgb * xmC.x ), min( 1.0, s.a * 2.02 ) ) * xmA.w; s = vec4( p, 1.0 ); }
     // (anything else: how much of the sun gets to where it is comes with the air)
     else { float a = s.a; s.a = min( 1.0, a * 2.02 ); s.rgb *= xmC.x; xmSun = a < 0.5 ? 1.0 - s.a : clamp( ( a - 0.51 ) * 2.1, 0.0, 1.0 ); }
     s *= xmA.w; xmHere = s.a; xmLight = s.rgb; xmSun = mix( 1.0, xmSun, xmA.w ); } }
@@ -71,7 +63,7 @@ function bind(pic, vol) { const r = S.r, gl = S.gl, st = r.state; if (!none) { n
 
 // ---------------------------------------------------------------- the file
 let F = null;      // { place, in: a promise of { j, pic, vol } }
-export function start(place) { if (OFF || !LIGHT[place] || (F && F.place === place)) return; const f = F = { place, j: null }; f.in = (async () => { const buf = await (await fetch(`./assets/light/${place}.lit?v=${LIGHT[place]}`)).arrayBuffer(), n = new DataView(buf).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), at = 4 + n;
+export function start(place) { if (OFF || !LIGHT[place] || (F && F.place === place)) return; const f = F = { place, j: null }; f.in = (async () => { const r = await fetch(`./assets/light/${place}.lit?v=${LIGHT[place]}`); if (!r.ok) throw new Error('not there: ' + r.status); const buf = await r.arrayBuffer(), n = buf.byteLength > 8 ? new DataView(buf).getUint32(0, true) : 0; if (!n || n + 4 > buf.byteLength) throw new Error('not light'); const j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), at = 4 + n; if (at + j.bits.at + j.bits.len > buf.byteLength) throw new Error('only some of it came');
     const open = (q) => createImageBitmap(new Blob([new Uint8Array(buf, at + q.at, q.len)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); f.j = j; const [pic, boxes, there] = await Promise.all([open(j.pic), open(j.vol), new Response(new Blob([new Uint8Array(buf, at + j.bits.at, j.bits.len)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()]); f.done = true; return { j, pic, boxes, there: new Uint8Array(there) }; })(); f.in.catch(e => { console.warn('light', place, e); if (F === f) F = null; }); }
 export const here = () => !!(F && F.done), come = async () => { const f = F; if (!f) return false; try { await f.in; return F === f; } catch (e) { return false; } };      // (is it here; tell me when it is)
 const SUN = [0x80000000, 0xaa000000, 0xd5000000, 0xff000000];

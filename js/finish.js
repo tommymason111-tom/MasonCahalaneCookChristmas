@@ -18,17 +18,17 @@ export function mark(g, kind) { if (!kind || !g.attributes.normal) return g; con
 
 const VERT = `#include <beginnormal_vertex>
       vFin = vec4( position, floor( ( 1.0 - length( normal ) ) * 20.0 + 0.5 ) );`;
-// its picture is laid on flat from the side it faces. q: along x (or z), and up; for a grain or strokes running the other way, turned
+// its picture is laid on flat from the side it faces (a shape's all one thing, so a plain look at it knows how far off it is: telling it costs the headset several times as much). q: along x (or z), and up; for a grain or strokes running the other way, turned
 const NORM = `#include <normal_fragment_maps>
       float fiS = 0.0, fiG = 0.0, fiM = 0.0, fiF = 0.0; { vec3 fX = dFdx( vFin.xyz ), fY = dFdy( vFin.xyz ), eX = dFdx( - vViewPosition ), eY = dFdy( - vViewPosition ); int k = int( vFin.w + 0.5 );
       if ( k > 0 && k < 11 ) { vec3 c = abs( cross( fX, fY ) ); bool up = c.y >= max( c.x, c.z ), side = ! up && c.x > c.z; vec2 q = up ? vFin.xz : side ? vFin.zy : vFin.xy, x = up ? fX.xz : side ? fX.zy : fX.xy, y = up ? fY.xz : side ? fY.zy : fY.xy; vec3 s = vec3( 0.5 ); float d = 1.0;
         if ( k < 7 ) { int w = k < 4 ? k : k - 3; if ( w == 2 ? ! up : w == 3 && up ) { q = q.yx; x = x.yx; y = y.yx; } }
-        if ( k == 10 ) { const float z = 1.0 / 0.6; q *= z; x *= z; y *= z; s = textureGrad( suP, q, x, y ).xyz; diffuseColor.rgb *= 0.97 + 0.06 * s.z; }
-        else if ( k < 4 ) { q *= 2.0; x *= 2.0; y *= 2.0; s = textureGrad( suB, q, x, y ).xyz; diffuseColor.rgb *= 0.985 + 0.03 * s.z; fiS = 0.8; fiG = 0.50 + 0.10 * s.z; }
-        else if ( k < 7 ) { const vec2 z = vec2( 0.5, 2.0 ); float h = fract( dot( vColor, vec3( 91.7, 57.3, 33.1 ) ) ); q = q * z + vec2( h, h * 7.0 ); x *= z; y *= z; s = textureGrad( suT, q, x, y ).xyz; float t = s.z * 2.0 - 1.0; diffuseColor.rgb *= exp( t * vec3( 0.50, 0.62, 0.76 ) ); fiS = 0.9; fiG = 0.70 + 0.14 * t; }
-        else if ( k == 7 ) { s = textureGrad( suB, q * 5.0, x * 5.0, y * 5.0 ).xyz; d = 0.35; fiS = 1.0; fiG = 0.80 + 0.08 * s.z; fiM = 1.0; }
+        if ( k == 10 ) { const float z = 1.0 / 0.6; q *= z; x *= z; y *= z; s = texture2D( suP, q ).xyz; diffuseColor.rgb *= 0.97 + 0.06 * s.z; }
+        else if ( k < 4 ) { q *= 2.0; x *= 2.0; y *= 2.0; s = texture2D( suB, q ).xyz; diffuseColor.rgb *= 0.985 + 0.03 * s.z; fiS = 0.8; fiG = 0.50 + 0.10 * s.z; }
+        else if ( k < 7 ) { const vec2 z = vec2( 0.5, 2.0 ); float h = fract( dot( vColor, vec3( 91.7, 57.3, 33.1 ) ) ); q = q * z + vec2( h, h * 7.0 ); x *= z; y *= z; s = texture2D( suT, q ).xyz; float t = s.z * 2.0 - 1.0; diffuseColor.rgb *= exp( t * vec3( 0.50, 0.62, 0.76 ) ); fiS = 0.9; fiG = 0.70 + 0.14 * t; }
+        else if ( k == 7 ) { s = texture2D( suB, q * 5.0 ).xyz; d = 0.35; fiS = 1.0; fiG = 0.80 + 0.08 * s.z; fiM = 1.0; }
         else if ( k == 8 ) { fiS = 1.6; fiG = 0.93; }
-        else { q *= 4.0; x *= 4.0; y *= 4.0; s = textureGrad( suC, q, x, y ).xyz; diffuseColor.rgb *= 0.87 + 0.26 * s.z; fiF = 0.35; }
+        else { q *= 4.0; x *= 4.0; y *= 4.0; s = texture2D( suC, q ).xyz; diffuseColor.rgb *= 0.87 + 0.26 * s.z; fiF = 0.35; }
         if ( k != 8 ) { vec3 a = cross( eY, normal ), b = cross( normal, eX ), t = a * x.x + b * y.x, u = a * x.y + b * y.y; float m = d / sqrt( max( max( dot( t, t ), dot( u, u ) ), 1e-12 ) ); s.xy = s.xy * 2.0 - 1.0; normal = normalize( normal + ( t * s.x + u * s.y ) * m ); } } }`;
 // the room (or the sky) in it, blurred by how dull it is: a pale ceiling, darker walls, soft windows on every side. As bright as what's falling on it
 const SHINE = `
