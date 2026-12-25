@@ -1,7 +1,0 @@
-lk_l2 0s python there after 0 s, cores 4
-lk_l2 38s [   0.4] house 314004
-[   0.4] lit by ['sky', 'sun'] 8
-[  37.1] drawn /tmp/pyout/lk_l2/l2.png
-lk_l2 38s back l2.png 579754
-lk_l2 38s done in 38 s
-lk_l2 38s no errors
