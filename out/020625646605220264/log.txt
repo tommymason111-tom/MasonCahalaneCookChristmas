@@ -1,0 +1,172 @@
+l3 10s SAYS sharper: strips could not be checked
+l3 45s there [ true, 4, 174, 'function' ]
+l3 67s SAYS dream TypeError: Cannot read properties of null (reading '0')
+    at http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:76
+    at Array.map (<anonymous>)
+    at Wheel.make (http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:23)
+    at Guns.ready (http://localhost:38293/js/xmas/dream/guns.js?v=2b4af38425:70:938)
+    at async http://localhost:38293/js/xmas/dream/dream.js?v=2dee4c893f:33:152
+l3 74s SAYS dream TypeError: Cannot read properties of null (reading '0')
+    at http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:76
+    at Array.map (<anonymous>)
+    at Wheel.make (http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:23)
+    at Guns.ready (http://localhost:38293/js/xmas/dream/guns.js?v=2b4af38425:70:938)
+    at async http://localhost:38293/js/xmas/dream/dream.js?v=2dee4c893f:33:152
+l3 81s SAYS dream TypeError: Cannot read properties of null (reading '0')
+    at http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:76
+    at Array.map (<anonymous>)
+    at Wheel.make (http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:23)
+    at Guns.ready (http://localhost:38293/js/xmas/dream/guns.js?v=2b4af38425:70:938)
+    at async http://localhost:38293/js/xmas/dream/dream.js?v=2dee4c893f:33:152
+l3 91s SAYS dream TypeError: Cannot read properties of null (reading '0')
+    at http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:76
+    at Array.map (<anonymous>)
+    at Wheel.make (http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:23)
+    at Guns.ready (http://localhost:38293/js/xmas/dream/guns.js?v=2b4af38425:70:938)
+    at async http://localhost:38293/js/xmas/dream/dream.js?v=2dee4c893f:33:152
+l3 109s when {"guns":0,"noise":0,"fx":7203,"made":8052,"lying":8563,"keys":8563}
+l3 109s ANS {
+  out: [ [ 'lid 1', 'gun there', false, 'in hand', null ] ],
+  gun: null,
+  ready: null,
+  have: false,
+  no: 'NO GUN'
+}
+l3 109s 
+big ones:
+sat in it +102  831k 1.7ms t a note: fridge<a note: fridge<Group<Scene MeshLambertMaterial
+sat in it +103  546k 0.8ms t a note: teddy<a note: teddy<Group<Scene MeshLambertMaterial
+sat in it +134  457k 0ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +134  0k 8.5ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +143  457k 0.1ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +267  457k 0ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +267  457k 0ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +391  457k 0.3ms c init 
+sat in it +1014  12k 7.3ms t SkinnedMesh<Group<Scene MeshLambertMaterial
+sat in it +1032  258k 2ms t Mesh<headset cards<Scene MeshBasicMaterial
+sat in it +9311  1907k 34.9ms t Mesh<turbo lever<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9346  1296k 14.9ms t sat nav<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9673  344k 0.6ms t Mesh<manual or automatic<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9674  344k 4.4ms t Mesh<manual or automatic<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9680  2811k 9.3ms t how to drive<Group<car st-2<Scene MeshBasicMaterial
+sat in it +9960  1296k 11.8ms t sat nav<Group<car st-2<Scene MeshBasicMaterial
+sat in it +10731  914k 0.2ms c init 
+sat in it +10823  914k 0.2ms c init 
+sat in it +10949  457k 0.1ms c init 
+sat in it +11034  457k 0.1ms c init 
+sat in it +11126  457k 0.2ms c init 
+sat in it +11269  457k 0.1ms c init 
+sat in it +11349  457k 0.2ms c init 
+sat in it +11460  457k 0.1ms c init 
+sat in it +11534  457k 0.1ms c init 
+sat in it +12203  457k 0.1ms c init 
+sat in it +13081  457k 0.2ms c init 
+sat in it +13232  457k 0.1ms c init 
+sat in it +13346  457k 0.1ms c init 
+sat in it +13458  457k 0.1ms c init 
+sat in it +13739  457k 0.3ms c init 
+sat in it +13898  457k 0.7ms c init 
+lid 1 +413  258k 5.5ms t Mesh<headset cards<Scene MeshBasicMaterial
+lid 1 +534  1024k 4.2ms t init 
+take 1 +829  896k 0.3ms c -
+take 1 +967  3584k 2.1ms c -
+take 1 +1039  14336k 10ms c -
+take 1 +1745  577k 0.1ms c -
+take 1 +1799  2300k 0.4ms c -
+take 1 +1840  9187k 1.5ms c -
+take 1 +3543  457k 0.2ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+take 1 +3544  457k 0.2ms c SkinnedMesh<Group<Scene MeshLambertMaterial
+take 1 +9308  640k 0.1ms c -
+take 1 +9400  2560k 1.2ms c -
+take 1 +9451  10240k 1.8ms c -
+take 1 +10463  410k 0.1ms c -
+take 1 +10528  1640k 0.4ms c -
+take 1 +10570  6560k 5.5ms c -
+take 1 +10631  256k 0.6ms t init 
+take 1 +11563  261k 0.7ms t init 
+take 1 +12665  330k 0.4ms t init 
+take 1 +14349  258k 1.4ms t Mesh<headset cards<Scene MeshBasicMaterial
+take 1 +15449  9k 5.5ms t SkinnedMesh<Group<Scene MeshLambertMaterial
+take 1 +18420  258k 1.4ms t Mesh<headset cards<Scene MeshBasicMaterial
+take 1 +19359  320k 0.1ms c -
+take 1 +19359  1280k 0.2ms c -
+take 1 +19465  5120k 1ms c -
+take 1 +19502  20480k 22.7ms c -
+take 1 +20146  820k 0.2ms c -
+take 1 +20249  457k 0.2ms c -
+take 1 +20307  1828k 0.5ms c -
+take 1 +20348  3280k 0.7ms c -
+take 1 +20387  13120k 2.4ms c -
+take 1 +20576  768k 0.2ms c init 
+take 1 +20579  768k 0.1ms c -
+take 1 +20663  3072k 0.6ms c -
+take 1 +21167  457k 0.1ms c -
+take 1 +21293  1828k 0.3ms c -
+take 1 +21496  493k 0.1ms c -
+take 1 +21655  493k 0.1ms c init 
+take 1 +21655  493k 0.1ms c -
+take 1 +21748  1973k 0.4ms c -
+take 1 +26687  914k 0.2ms c -
+take 1 +26776  3650k 0.7ms c -
+take 1 +27794  914k 0.2ms c -
+take 1 +34769  4k 9.7ms t teddy<teddy<Scene teddy
+take 1 +34816  2k 6.4ms t l_handMeshNode<Armature<Scene<Group<Group MeshStandardMaterial
+take 1 +35939  4k 81.8ms t teddy<teddy<Scene teddy
+take 1 +40955  2k 5.9ms t l_handMeshNode<Armature<Scene<Group<Group MeshStandardMaterial
+l3 109s 
+usual 25.9 ms, between 56
+sat in it       166 pics  worst  374.8 (over usual: 114)  gap  489  tex 28.48MB most 6.97  shapes 0.00MB most 0.00  sub most 0.80  made 0  first used 0  ask 0.0  sound 0k
+lid 1            22 pics  worst   31.2 (over usual: 0)  gap   58  tex 0.66MB most 0.28  shapes 0.00MB most 0.00  sub most 0.00  made 0  first used 0  ask 0.0  sound 0k
+take 1          593 pics  worst 5565.1 (over usual: 163)  gap 5714  tex 17.36MB most 1.28  shapes 0.00MB most 0.00  sub most 0.02  made 0  first used 0  ask 0.0  sound 0k
+l3 109s all of it pictures handed over: compressedTexSubImage2D 116k x47, compressedTexSubImage2D 457k x26, 1024x128 2048k x8, compressedTexSubImage2D 166k x7, compressedTexSubImage2D 42k x7, compressedTexSubImage2D 230k x6, compressedTexSubImage2D 58k x6, texSubImage2D 258k x4, compressedTexSubImage2D 914k x4, compressedTexSubImage2D 32k x3, compressedTexSubImage2D 124k x3, compressedTexSubImage2D 493k x3
+l3 110s all of it (786 pictures, processor slowed 1x)
+   picture: middle 25.9 95th 80.3 99th 130.5 most 5565.1 | over 8 786 over 11 776 over 16 632 over 33 256 | 8 more than usual 244
+   with work on the side: middle 31.8 95th 101.7 99th 194.4 most 5603.9 | over 8 780 over 11 771 over 16 710 over 33 367 | 8 more than usual 354
+   draws 265 most 774, triangles 901k most 3095k, shapes 513>588, pictures 367>397, programs 175>187, bits of food 37>37 (most 37, moving at once 0), bodies 163>163 contacts most 0, to the chip: pictures 46.7 MB most 6.97, shapes 0.0 MB most 0.00, asked the chip about programs most 0 ms
+l3 110s    SLOW picture 783 at 53719 ms: 5565.1 itself, 5603.9 in all; take 1 +35422; tex 0.03 MB buf 0.00 MB link 0 ask 0 progs 187
+        with what it calls: 5571.4 onDeviceFrame __iwer.js:6134 | 5554.9 (anon) xmas/main.js:225 | 5409.3 WebGLRenderer.render 3:29998 | 5409.3 renderer.render lightvol.js:55 | 5409.3 renderer.render stereo.js:87 | 5409.3 R.render early.js:16 | 5409.3 render look.js:136 | 5166.5 R.renderBufferDirect :2 | 5107.4 renderer.renderBufferDirect stereo.js:69 | 5092.3 WebGLRenderer.renderBufferDirect 3:29609 | 4724.8 renderObjects 3:30446 | 4724.8 renderScene 3:30298 | 4713.5 renderObject 3:30469 | 2807.6 setProgram 3:30647 | 2083.6 setValueM4 3:18564 | 1735.8 setValue 3:19350 | 1436.6 f stereo.js:41 | 1395.0 look stereo.js:30 | 1094.0 setTexture2D 3:24770 | 1090.1 setValueT1 3:18794 | 1020.2 renderInstances 3:17799 | 834.4 upload 3:19366 | 763.7 uniformMatrix4fv :0 | 666.1 bindTexture 3:23648 | 652.5 sm.render quality.js:503 | 634.0 WebGLShadowMap.render 3:22381 | 634.0 base quality.js:502 | 634.0 drawCasters quality.js:471
+        by itself: 1344.9 setValueM4 3:18564 | 763.7 uniformMatrix4fv :0 | 371.3 WebGLRenderer.renderBufferDirect 3:29609 | 288.4 bindTexture :0 | 252.5 look stereo.js:30 | 227.5 bindTexture 3:23648 | 192.6 bindVertexArray :0 | 163.2 setValue 3:19350 | 150.2 activeTexture :0 | 106.1 setProgram 3:30647
+l3 110s    SLOW picture 782 at 52862 ms: 268.1 itself, 448.8 in all; take 1 +34565; tex 0.03 MB buf 0.00 MB link 0 ask 0 progs 187
+        with what it calls: 429.4 onDeviceFrame __iwer.js:6134 | 268.0 (anon) xmas/main.js:225 | 154.1 WebGLRenderer.render 3:29998 | 154.1 renderer.render lightvol.js:55 | 154.1 renderer.render stereo.js:87 | 154.1 R.render early.js:16 | 154.1 render look.js:136 | 110.5 getParameter :0 | 67.4 sm.render quality.js:503 | 60.0 R.renderBufferDirect :2 | 59.3 renderer.renderBufferDirect stereo.js:69 | 57.9 WebGLRenderer.renderBufferDirect 3:29609 | 56.8 update xmas/carols.js:75 | 55.1 sound xmas/carols.js:62 | 55.1 bell xmas/carols.js:70 | 55.1 half xmas/carols.js:84 | 53.1 setProgram 3:30647 | 52.5 WebGLShadowMap.render 3:22381 | 52.5 base quality.js:502 | 52.5 drawCasters quality.js:471 | 44.7 setValue 3:19350 | 41.3 renderObject 3:30469 | 41.3 renderObjects 3:30446 | 41.3 renderScene 3:30298 | 34.7 projectObject 3:30184 | 30.6 update 3:13833 | 30.6 update 3:18104 | 30.2 setTexture2D 3:24770
+        by itself: 110.5 getParameter :0 | 26.9 createBufferSource :0 | 23.2 viewport :0 | 17.6 onDeviceFrame __iwer.js:6134 | 16.9 bufferSubData :0 | 15.1 internalStep cannon:12553 | 13.8 XRViewerPose __iwer.js:3298 | 13.8 bindFramebuffer :0 | 12.1 texSubImage2D :0 | 11.9 bindBuffer :0
+l3 110s    SLOW picture 70 at 9640 ms: 374.8 itself, 379.9 in all; sat in it +8987; tex 3.29 MB buf 0.00 MB link 0 ask 0 progs 178
+        with what it calls: 376.1 onDeviceFrame __iwer.js:6134 | 374.8 (anon) xmas/main.js:225 | 116.0 (anon) xmas/drive.js:123 | 116.0 update xmas/vrcomfort.js:63 | 116.0 comfortTick xmas/main.js:1228 | 107.0 WebGLRenderer.render 3:29998 | 107.0 renderer.render lightvol.js:55 | 107.0 renderer.render stereo.js:87 | 107.0 R.render early.js:16 | 107.0 render look.js:136 | 78.6 R.renderBufferDirect :2 | 78.2 WebGLRenderer.renderBufferDirect 3:29609 | 78.2 renderer.renderBufferDirect stereo.js:69 | 78.1 update xmas/drive.js:179 | 75.7 setProgram 3:30647 | 58.3 renderObject 3:30469 | 58.3 renderScene 3:30298 | 57.2 renderObjects 3:30446 | 56.5 into xmas/satnav.js:82 | 50.6 gl.<computed> chipload.js:19 | 50.1 texSubImage2D :0 | 50.1 gl.<computed> :3 | 50.1 texSubImage2D 3:23734 | 50.1 uploadTexture 3:25000 | 50.1 setTexture2D 3:24770 | 50.1 setValueT1 3:18794 | 50.1 upload 3:19366 | 49.4 into xmas/wheel.js:51
+        by itself: 50.1 texSubImage2D :0 | 38.1 measureText :0 | 26.6 subVectors 3:4136 | 17.3 getProgramParameter :0 | 13.8 go xmas/crash_over.js:206 | 13.6 Object3D 3:7258 | 12.4 hands xmas/turbo.js:44 | 12.4 solid xmas/drive.js:106 | 12.3 update xmas/drive.js:179 | 9.1 depthOf quality.js:493
+l3 110s    SLOW picture 772 at 50934 ms: 137.2 itself, 264.3 in all; take 1 +32637; tex 0.03 MB buf 0.00 MB link 0 ask 0 progs 187
+        with what it calls: 197.0 onDeviceFrame __iwer.js:6134 | 143.4 (anon) xmas/main.js:225 | 68.3 WebGLRenderer.render 3:29998 | 68.3 renderer.render lightvol.js:55 | 68.3 renderer.render stereo.js:87 | 68.3 R.render early.js:16 | 68.3 render look.js:136 | 56.9 events audio.js:951 | 40.9 out audio.js:108 | 36.0 sound xmas/carols.js:62 | 36.0 bell xmas/carols.js:70 | 36.0 half xmas/carols.js:84 | 36.0 update xmas/carols.js:75 | 33.0 getParameter :0 | 28.0 renderer.renderBufferDirect stereo.js:69 | 28.0 R.renderBufferDirect :2 | 27.8 projectObject 3:30184 | 27.7 createGain :0 | 27.1 WebGLRenderer.renderBufferDirect 3:29609 | 24.4 update 3:13833 | 24.4 update 3:18104 | 22.6 update 3:17640 | 22.5 createBufferSource :0 | 22.3 renderObject 3:30469 | 22.3 renderObjects 3:30446 | 22.3 renderScene 3:30298 | 20.7 updateBuffer 3:13732 | 16.5 setProgram 3:30647
+        by itself: 33.0 getParameter :0 | 27.7 createGain :0 | 22.5 createBufferSource :0 | 11.0 bindBuffer :0 | 9.7 sound xmas/carols.js:62 | 9.5 out audio.js:108 | 8.7 bufferSubData :0 | 7.9 update xmas/drive.js:179 | 7.5 WebGLRenderer.renderBufferDirect 3:29609 | 6.8 connect :0
+l3 110s    SLOW picture 771 at 50537 ms: 71.8 itself, 208.7 in all; take 1 +32240; tex 0.03 MB buf 0.00 MB link 0 ask 0 progs 187
+        with what it calls: 164.8 onDeviceFrame __iwer.js:6134 | 71.7 (anon) xmas/main.js:225 | 56.8 getParameter :0 | 36.2 WebGLRenderer.render 3:29998 | 36.2 renderer.render lightvol.js:55 | 36.2 renderer.render stereo.js:87 | 36.2 R.render early.js:16 | 36.2 render look.js:136 | 29.6 w.onmessage xmas/dream/show_music.js:24 | 15.7 projectObject 3:30184 | 15.1 got xmas/dream/show_music.js:22 | 14.3 updateBuffer 3:13732 | 14.3 update 3:13833 | 14.3 update 3:18104 | 12.9 bufferSubData :0 | 12.9 P.bufferSubData :4 | 12.4 WebGLRenderer.renderBufferDirect 3:29609 | 12.4 renderer.renderBufferDirect stereo.js:69 | 12.4 R.renderBufferDirect :2 | 10.4 update xmas/drive.js:179 | 9.8 renderObject 3:30469 | 9.8 renderObjects 3:30446 | 9.8 renderScene 3:30298 | 9.7 update 3:17640 | 9.2 AudioBuffer :0 | 7.7 lpTick xmas/menu.js:651 | 7.1 sm.render quality.js:503 | 7.1 clear :0
+        by itself: 56.8 getParameter :0 | 14.6 w.onmessage xmas/dream/show_music.js:24 | 13.2 onDeviceFrame __iwer.js:6134 | 12.9 bufferSubData :0 | 9.2 AudioBuffer :0 | 7.1 clear :0 | 6.6 nextFrame xmas/main.js:191 | 5.8 copyToChannel :0 | 4.9 clearColor :0 | 4.7 lpTick xmas/menu.js:651
+l3 110s    SLOW picture 51 at 6350 ms: 150.2 itself, 206.1 in all; sat in it +5697; tex 0.13 MB buf 0.00 MB link 0 ask 0 progs 176
+        with what it calls: 152.7 onDeviceFrame __iwer.js:6134 | 149.7 (anon) xmas/main.js:225 | 97.0 WebGLRenderer.render 3:29998 | 97.0 renderer.render lightvol.js:55 | 97.0 renderer.render stereo.js:87 | 97.0 R.render early.js:16 | 97.0 render look.js:136 | 66.1 renderObjects 3:30446 | 66.1 renderScene 3:30298 | 65.5 renderObject 3:30469 | 59.3 R.renderBufferDirect :2 | 56.5 renderer.renderBufferDirect stereo.js:69 | 53.9 WebGLRenderer.renderBufferDirect 3:29609 | 34.0 update character.js:480 | 30.4 (garbage collector) :0 | 29.1 updateCast xmas/main.js:952 | 27.4 setProgram 3:30647 | 23.0 sim xmas/main.js:418 | 23.0 window.REALCAR :3 | 20.8 update xmas/npc.js:186 | 20.2 update xmas/npc.js:128 | 18.9 setup 3:15263 | 17.9 bindVertexArrayObject 3:15308 | 17.4 bindVertexArray :0 | 16.7 updateMatrixWorld 3:7811 | 14.1 animate ragdoll.js:1800 | 12.3 setValue 3:19350 | 12.2 setTexture2D 3:24770
+        by itself: 30.4 (garbage collector) :0 | 17.4 bindVertexArray :0 | 15.3 update xmas/npc.js:128 | 12.0 updateMatrixWorld 3:7811 | 8.9 texParameteri :0 | 8.2 Sip.late xmas/sips.js:32 | 7.7 projectObject 3:30184 | 6.4 update xmas/details_fx.js:53 | 6.3 renderObject 3:30469 | 5.4 update levels/park.js:195
+l3 110s    SLOW picture 770 at 50283 ms: 27.4 itself, 198.4 in all; take 1 +31986; tex 0.03 MB buf 0.00 MB link 0 ask 0 progs 187
+        with what it calls: 102.1 (anon) line.js:47 | 89.7 onDeviceFrame __iwer.js:6134 | 83.7 (anon) line.js:50 | 83.5 now line.js:44 | 77.0 fetch :0 | 37.9 getParameter :0 | 27.1 (anon) xmas/main.js:225 | 17.5 WebGLRenderer.render 3:29998 | 17.5 renderer.render lightvol.js:55 | 17.5 renderer.render stereo.js:87 | 17.5 R.render early.js:16 | 17.5 render look.js:136 | 7.7 multiplyMatrices 3:6301 | 7.3 Response :0 | 7.0 renderObject 3:30469 | 7.0 renderObjects 3:30446 | 7.0 renderScene 3:30298 | 6.9 R.renderBufferDirect :2 | 6.7 update character.js:480 | 6.3 renderer.renderBufferDirect stereo.js:69 | 5.8 updateMatrixWorld 3:7811 | 5.7 WebGLRenderer.renderBufferDirect 3:29609 | 5.5 clearColor :0 | 5.3 getViewerPose __iwer.js:4024 | 4.9 clear :0 | 4.8 update xmas/npc.js:186 | 4.3 update xmas/npc.js:128 | 4.2 sync ragdoll.js:1919
+        by itself: 77.0 fetch :0 | 37.9 getParameter :0 | 11.1 (anon) line.js:47 | 7.7 multiplyMatrices 3:6301 | 7.3 Response :0 | 5.5 clearColor :0 | 4.9 clear :0 | 3.8 next :0 | 3.1 blob :0 | 3.0 setFromRotationMatrix 3:6967
+l3 110s    SLOW picture 36 at 4092 ms: 90.6 itself, 194.4 in all; sat in it +3439; tex 0.13 MB buf 0.00 MB link 0 ask 0 progs 176
+        with what it calls: 128.6 onDeviceFrame __iwer.js:6134 | 94.4 (anon) xmas/main.js:225 | 54.1 R.render early.js:16 | 54.1 render look.js:136 | 53.7 WebGLRenderer.render 3:29998 | 53.7 renderer.render lightvol.js:55 | 53.7 renderer.render stereo.js:87 | 48.0 window.REALCAR :3 | 38.0 updateCast xmas/main.js:952 | 37.9 sim xmas/main.js:418 | 32.3 update character.js:480 | 31.8 R.renderBufferDirect :2 | 28.5 renderer.renderBufferDirect stereo.js:69 | 26.2 renderObject 3:30469 | 26.2 renderObjects 3:30446 | 26.2 renderScene 3:30298 | 25.6 WebGLRenderer.renderBufferDirect 3:29609 | 22.0 setProgram 3:30647 | 20.0 get depthNear __iwer.js:3166 | 16.9 fetch xmas/dream/steal.js:80 | 16.7 sync ragdoll.js:1919 | 16.7 update xmas/dream/steal.js:33 | 16.7 update xmas/dream/dream.js:57 | 16.6 Car xmas/drive.js:42 | 16.6 Stolen xmas/dream/steal_car.js:33 | 16.2 sign xmas/drive.js:34 | 15.8 (anon) xmas/drive.js:37 | 15.5 measureText :0
+        by itself: 20.0 get depthNear __iwer.js:3166 | 15.5 measureText :0 | 14.1 getParameter :0 | 8.2 D rig.js:915 | 8.0 glowT xmas/dream/steal_car.js:103 | 6.8 projectObject 3:30184 | 6.7 spring motion.js:34 | 6.2 thick xmas/floortop.js:23 | 5.9 update xmas/dream/steal_bits.js:48 | 5.8 find xmas/reach.js:142
+l3 110s    SLOW picture 57 at 7427 ms: 154.9 itself, 192 in all; sat in it +6774; tex 0.13 MB buf 0.00 MB link 0 ask 0 progs 176
+        with what it calls: 144.5 onDeviceFrame __iwer.js:6134 | 143.8 (anon) xmas/main.js:225 | 127.2 WebGLRenderer.render 3:29998 | 127.2 renderer.render lightvol.js:55 | 127.2 renderer.render stereo.js:87 | 127.2 R.render early.js:16 | 127.2 render look.js:136 | 82.9 renderObjects 3:30446 | 82.9 renderScene 3:30298 | 82.7 renderObject 3:30469 | 81.6 renderer.renderBufferDirect stereo.js:69 | 81.6 R.renderBufferDirect :2 | 79.8 WebGLRenderer.renderBufferDirect 3:29609 | 40.0 sim xmas/main.js:418 | 40.0 window.REALCAR :3 | 38.9 update character.js:480 | 38.8 look stereo.js:30 | 38.8 f stereo.js:41 | 35.6 setProgram 3:30647 | 24.8 updateCast xmas/main.js:952 | 23.0 uniformMatrix4fv :0 | 21.7 sync ragdoll.js:1919 | 18.2 render 3:17791 | 18.0 projectObject 3:30184 | 16.9 setValueM4 3:18564 | 16.7 update xmas/npc.js:186 | 16.7 viewport :0 | 16.7 viewport 3:23859
+        by itself: 23.0 uniformMatrix4fv :0 | 16.7 viewport :0 | 8.3 cullBounds ragdoll.js:1989 | 7.6 projectObject 3:30184 | 7.0 multiplyMatrices 3:6301 | 6.9 uniform3f :0 | 5.6 sandPicture xmas/extras/beach_shapes.js:28 | 4.8 updateLods quality.js:121 | 4.7 sortCasters quality.js:459 | 4.7 Rig.hemStep rig.js:963
+l3 110s    SLOW picture 781 at 52554 ms: 31.9 itself, 180.7 in all; take 1 +34256; tex 0.03 MB buf 0.00 MB link 0 ask 0 progs 187
+        with what it calls: 142.9 onDeviceFrame __iwer.js:6134 | 82.4 getParameter :0 | 32.9 (anon) xmas/main.js:225 | 20.3 WebGLRenderer.render 3:29998 | 20.3 renderer.render lightvol.js:55 | 20.3 renderer.render stereo.js:87 | 20.3 R.render early.js:16 | 20.3 render look.js:136 | 14.9 clear :0 | 14.6 ch.port1.onmessage pace.js:24 | 12.1 lpTick xmas/menu.js:651 | 11.1 turns pace.js:26 | 9.9 easy xmas/main.js:208 | 8.6 R.renderBufferDirect :2 | 8.5 nextFrame xmas/main.js:191 | 8.3 WebGLRenderer.renderBufferDirect 3:29609 | 8.3 renderer.renderBufferDirect stereo.js:69 | 6.9 renderObject 3:30469 | 6.9 renderObjects 3:30446 | 6.9 renderScene 3:30298 | 6.1 updateMatrixWorld 3:7811 | 5.5 update character.js:480 | 5.5 getBindingState 3:15320 | 5.5 setup 3:15263 | 4.9 querySelector :0 | 4.9 $ xmas/menu.js:555 | 4.7 projectObject 3:30184 | 4.4 getViewerPose __iwer.js:4024
+        by itself: 82.4 getParameter :0 | 14.9 clear :0 | 14.6 ch.port1.onmessage pace.js:24 | 5.5 getBindingState 3:15320 | 5.2 nextFrame xmas/main.js:191 | 5.2 onDeviceFrame __iwer.js:6134 | 4.9 querySelector :0 | 4.3 lpTick xmas/menu.js:651 | 3.9 multiplyMatrices 3:6301 | 3.3 setTimeout :0
+l3 110s    SLOW picture 52 at 6616 ms: 130.9 itself, 163.3 in all; sat in it +5963; tex 0.13 MB buf 0.00 MB link 0 ask 0 progs 176
+        with what it calls: 131.8 onDeviceFrame __iwer.js:6134 | 131.2 (anon) xmas/main.js:225 | 83.3 WebGLRenderer.render 3:29998 | 83.3 renderer.render lightvol.js:55 | 83.3 renderer.render stereo.js:87 | 83.3 R.render early.js:16 | 83.3 render look.js:136 | 65.5 renderObject 3:30469 | 65.5 renderObjects 3:30446 | 65.5 renderScene 3:30298 | 64.1 R.renderBufferDirect :2 | 63.4 renderer.renderBufferDirect stereo.js:69 | 62.6 update character.js:480 | 59.5 WebGLRenderer.renderBufferDirect 3:29609 | 43.5 updateCast xmas/main.js:952 | 36.7 setProgram 3:30647 | 35.9 sync ragdoll.js:1919 | 28.2 sim xmas/main.js:418 | 28.2 window.REALCAR :3 | 25.0 upload 3:19366 | 23.7 F.update motion.js:282 | 20.9 update rig.js:916 | 19.5 setTexture2D 3:24770 | 19.5 update xmas/npc.js:128 | 19.5 update xmas/npc.js:186 | 18.7 bindTexture :0 | 18.7 bindTexture 3:23648 | 18.7 setValueT1Array 3:19044
+        by itself: 18.7 bindTexture :0 | 8.8 floorDrawn ragdoll.js:1981 | 6.9 uniformMatrix4fv :0 | 6.3 viewport :0 | 5.9 update character.js:480 | 5.3 (anon) xmas/gestures.js:157 | 4.7 copy 3:3476 | 4.2 sub 3:4116 | 4.2 copy 3:4066 | 4.0 update rig.js:916
+l3 110s    SLOW picture 66 at 9098 ms: 130.5 itself, 159.2 in all; sat in it +8445; tex 0.13 MB buf 0.00 MB link 0 ask 0 progs 176
+        with what it calls: 125.4 onDeviceFrame __iwer.js:6134 | 116.2 (anon) xmas/main.js:225 | 100.3 WebGLRenderer.render 3:29998 | 100.3 renderer.render lightvol.js:55 | 100.3 renderer.render stereo.js:87 | 100.3 R.render early.js:16 | 100.3 render look.js:136 | 60.6 renderObjects 3:30446 | 60.6 renderScene 3:30298 | 44.2 renderObject 3:30469 | 38.5 R.renderBufferDirect :2 | 37.0 renderer.renderBufferDirect stereo.js:69 | 33.0 WebGLRenderer.renderBufferDirect 3:29609 | 24.9 setProgram 3:30647 | 23.9 window.REALCAR :3 | 20.3 update character.js:480 | 19.4 sim xmas/main.js:418 | 17.3 updateMatrixWorld 3:7811 | 16.2 projectObject 3:30184 | 14.8 update 3:18104 | 13.2 update 3:13833 | 13.2 update 3:17640 | 12.6 update xmas/npc.js:128 | 12.6 update xmas/npc.js:186 | 11.0 setValue 3:19350 | 9.7 setValueM4 3:18564 | 9.4 updateCast xmas/main.js:952 | 9.2 getParameter :0
+        by itself: 16.4 renderObjects 3:30446 | 13.2 update 3:13833 | 10.4 updateMatrixWorld 3:7811 | 9.2 getParameter :0 | 6.8 updateMatrix 3:7803 | 6.6 uniformMatrix4fv :0 | 4.7 renderObject 3:30469 | 4.5 w :3 | 4.3 resolve :0 | 4.0 hidesBox occlude.js:137
+l3 110s    SLOW picture 58 at 7693 ms: 123.9 itself, 159.2 in all; sat in it +7040; tex 0.13 MB buf 0.00 MB link 0 ask 0 progs 176
+        with what it calls: 129.2 onDeviceFrame __iwer.js:6134 | 126.2 (anon) xmas/main.js:225 | 83.9 WebGLRenderer.render 3:29998 | 83.9 renderer.render lightvol.js:55 | 83.9 renderer.render stereo.js:87 | 83.9 R.render early.js:16 | 83.9 render look.js:136 | 67.4 renderer.renderBufferDirect stereo.js:69 | 67.4 R.renderBufferDirect :2 | 66.2 renderObject 3:30469 | 66.2 renderObjects 3:30446 | 66.2 renderScene 3:30298 | 61.5 WebGLRenderer.renderBufferDirect 3:29609 | 39.3 update character.js:480 | 34.3 setProgram 3:30647 | 33.9 updateCast xmas/main.js:952 | 28.6 sim xmas/main.js:418 | 28.6 window.REALCAR :3 | 22.1 upload 3:19366 | 19.4 sync ragdoll.js:1919 | 12.6 setup 3:15263 | 11.7 projectObject 3:30184 | 11.4 F.update motion.js:282 | 9.6 update 3:18104 | 9.1 update player.js:277 | 8.8 setTexture2D 3:24770 | 8.8 setValueT1 3:18794 | 7.8 update xmas/extras/extras.js:52
+        by itself: 7.4 setValueAtTime :0 | 7.1 WebGLRenderer.renderBufferDirect 3:29609 | 6.8 update xmas/extras/extras.js:52 | 6.7 setValueV1f 3:18398 | 6.7 update 3:18104 | 6.6 updateMatrixWorld 3:7811 | 6.6 bindTexture :0 | 6.5 uniform4f :0 | 5.7 getBindingState 3:15320 | 4.6 (anon) ragdoll.js:1921
+l3 110s    SLOW picture 50 at 6142 ms: 66.9 itself, 153.9 in all; sat in it +5489; tex 0.13 MB buf 0.00 MB link 0 ask 0 progs 176
+        with what it calls: 80.6 onDeviceFrame __iwer.js:6134 | 67.0 sim xmas/main.js:418 | 67.0 window.REALCAR :3 | 66.3 (anon) xmas/main.js:225 | 52.2 update character.js:480 | 44.8 updateCast xmas/main.js:952 | 44.6 WebGLRenderer.render 3:29998 | 44.6 renderer.render lightvol.js:55 | 44.6 renderer.render stereo.js:87 | 44.6 R.render early.js:16 | 44.6 render look.js:136 | 23.5 R.renderBufferDirect :2 | 23.2 renderer.renderBufferDirect stereo.js:69 | 22.5 WebGLRenderer.renderBufferDirect 3:29609 | 17.5 renderObjects 3:30446 | 17.5 renderScene 3:30298 | 16.5 renderObject 3:30469 | 16.4 sync ragdoll.js:1919 | 16.0 setProgram 3:30647 | 14.3 getParameter :0 | 14.2 update rig.js:916 | 14.2 F.update motion.js:282 | 13.0 updateMatrixWorld 3:7811 | 13.0 c.idleTick xmas/life.js:59 | 11.9 animate ragdoll.js:1800 | 9.6 setValue 3:19350 | 9.4 sm.render quality.js:503 | 8.7 drawCasters quality.js:471
+        by itself: 14.3 getParameter :0 | 8.1 Rig.hemStep rig.js:963 | 7.1 updateMatrixWorld 3:7811 | 6.3 late gait.js:654 | 6.3 (anon) player.js:87 | 6.0 update levels/park.js:195 | 5.4 size chipload.js:20 | 5.3 enqueue :0 | 5.3 updateMatrix 3:7803 | 4.4 update character.js:480
+l3 110s PROBLEMS 5 warning sharper: strips could not be checked
+   warning dream TypeError: Cannot read properties of null (reading '0')
+    at http://localhost:38293/js/xmas/dream/guns_wheel.js?v=a7108bfad4:54:76
+    at Array.map (<anonymous>)
+    at Wheel.make (http://localhost:38293/js/xmas/
