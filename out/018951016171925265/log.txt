@@ -1,9 +1,0 @@
-PVT 32s visit 1: picked to in 15.6 s; pictures looked at 126; [ms in | in the house | all of them ready to draw | still to come | why not]
-PVT 32s    0 ms: 8|8|0|
-PVT 32s    how far from you (m): joan 7.4, tommy 3.1, charli 17.6, karen 10.1, paul 6.6, michael 9.8, sophie 18.3, jimmy 13.5
-PVT 33s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   warning things Error: called off
-    at CALLED_OFF (http://localhost:33729/js/pace.js?v=196c22db0b:24:43)
-    at step (http://localhost:33729/js/pace.js?v=196c22db0b:29:73)
-    at async standAll (http://localhost:33729/js/levels
