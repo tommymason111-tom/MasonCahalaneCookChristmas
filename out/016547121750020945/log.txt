@@ -1,1 +1,2 @@
 CTT2 18s SAYS sharper: strips could not be checked
+CTT2 30s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":13370}

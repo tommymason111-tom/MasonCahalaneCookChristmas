@@ -1,5 +1,0 @@
-j_run 19s ok 2 m/s Dot: hit at 2.0/2.4, 0.3 m up, 1.8 m along, deepest in the car 0.00, up again after 5.0 s, car went 2.6 m; worst 17 ms; said ["Merry Christmas! Mind the bumps!","OVERTAKE, then!","up"]
-j_run 19s ok 5 m/s Barry: hit at 5.0/2.4, 0.5 m up, 7.0 m along, deepest in the car 0.00, up again after 5.6 s, car went 9.3 m; worst 13 ms; said ["I was mid-STEP!","up"]
-j_run 19s ok 9 m/s Dot: hit at 9.0/2.4, 0.5 m up, 9.2 m along, deepest in the car 0.00, up again after 5.1 s, car went 11.6 m; worst 11 ms; said ["OVERTAKE, then!","up"]
-j_run 19s ok 13.4 m/s Barry: hit at 13.2/2.4, 0.6 m up, 12.6 m along, deepest in the car 0.00, up again after 5.2 s, car went 16.9 m; worst 13 ms; said ["I was mid-STEP!","up"]
-j_run 19s PROBLEMS 1 warning sharper: strips could not be checked
