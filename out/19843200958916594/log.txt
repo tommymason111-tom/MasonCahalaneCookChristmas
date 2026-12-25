@@ -1,1 +1,2 @@
 n4m 16s SAYS sharper: strips could not be checked
+n4m 27s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":12941}
