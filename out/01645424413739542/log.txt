@@ -1,2 +1,18 @@
 bingovr 16s SAYS sharper: strips could not be checked
 bingovr 31s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":15470}
+bingovr 103s 
+word null
+over ["bingo","bingo"] null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 22 calls 69 s; a line at 18 dabs 8 paints 33
+37 More than eleven / 73 Queen bee / 7 Lucky seven / 86 Between the sticks / 67 Made in heaven / 72 Six dozen / 26 Pick and mix / 22 Two little ducks / 55 Snakes alive / 6 Half a dozen / 16 Sweet sixteen / 25 Christmas Day!
+again play 0
+a thousand games: won 612 calls each 21.5 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingovr 103s errors 0
+bingovr 103s PROBLEMS 1 warning sharper: strips could not be checked
