@@ -1,0 +1,14 @@
+rle3 12s SAYS sharper: strips could not be checked
+rle3 148s in it mighty far view true homes true
+rle3 170s 0 m up, 42 yaw 20 (really 39, facing 27, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 5; 248 draws 958k, with it all 263 draws 1109k
+rle3 173s 0 m up, 42 yaw 140 (really 39, facing 147, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 1; 178 draws 727k, with it all 184 draws 775k
+rle3 178s 0 m up, 42 yaw 260 (really 39, facing -93, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 233 draws 1161k, with it all 246 draws 1268k
+rle3 180s 0 m up, 62 yaw 20 (really 59, facing 32, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 191 draws 720k, with it all 201 draws 856k
+rle3 182s 0 m up, 62 yaw 140 (really 59, facing 152, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 163 draws 701k, with it all 169 draws 755k
+rle3 184s 0 m up, 62 yaw 260 (really 59, facing -88, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 179 draws 792k, with it all 185 draws 879k
+rle3 185s 0 m up, 85 yaw 20 (really 82, facing 48, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 164 draws 691k, with it all 175 draws 790k
+rle3 187s 0 m up, 85 yaw 140 (really 82, facing 168, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 166 draws 722k, with it all 172 draws 807k
+rle3 188s 0 m up, 85 yaw 260 (really 82, facing -73, eyes 1.6 m up, looked again 0): different dots 0 of 352800, most 0; 169 draws 750k, with it all 176 draws 845k
+rle3 191s 0 m up, -42 yaw 20 (really -39, facing 27, eyes 1.6 m up, looked again 0): different dots 231 of 352800, most 83; 259 draws 1099k, with it all 274 draws 1252k
+rle3 193s 0 m up, -42 yaw 140 (really -39, facing 147, eyes 1.6 m up, looked again 0): different dots 261 of 352800, most 148; 187 draws 782k, with it all 198 draws 844k
+rle3 196s 0 m up, -42 yaw 260 (really -39, facing -93, eyes 1.6 m up, looked again 0): different dots 24078 of 352800, most 173; 245 draws 1215k, with it all 377 draws 1889k
