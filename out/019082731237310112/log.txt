@@ -1,0 +1,3 @@
+Rnew6 31s first load: most 1553 MB at 5.4s (page 665, gpu 652, net 78, browser 135); page alone most 671, gpu 652; at the end 1553 (page 665)
+Rnew6 31s first play: most 3632 MB at 16.0s (page 1022, gpu 2198, net 90, browser 301); page alone most 1022, gpu 2444; at the end 3547 (page 770)
+Rnew6 31s ready 5490 all in 5711

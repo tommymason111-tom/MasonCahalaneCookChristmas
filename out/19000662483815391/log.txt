@@ -1,5 +1,0 @@
-trKtold 33s {"key":"fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164","kept":true,"placed":97,"skipped":["M42 a table lamp you can switch on and off: no room","M14 the washing-up waiting by the sink: no room by the sink","R17 wind chimes: nowhere on the deck to hang them","M28 Charli's holiday fridge magnets: no fridge doors to stick them to","M68 a Santa hat on the lamp: no lamp for it"]}
-trKtold 33s PROBLEMS 1 warning the tree TypeError: Failed to fetch
-    at now (http://localhost:45817/js/line.js?v=f1a168768e:36:58)
-    at http://localhost:45817/js/line.js?v=f1a168768e:37:46
-    at async get (http://localhost:45817/js/firs.js:23:83)
