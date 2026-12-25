@@ -1,5 +1,0 @@
-ro_quest 42s ok 2 m/s Geoff: hit at 2.0/2.4, 0.3 m up, 1.7 m along, deepest in the car 0.00, up again after 4.7 s, car went 2.6 m; worst 14 ms; said ["Merry Christmas! Mind the bumps!","Are you going to the shop?","up"]
-ro_quest 42s ok 6 m/s Dot: hit at 6.0/2.4, 0.5 m up, 10.4 m along, deepest in the car 0.00, up again after 5.8 s, car went 12.5 m; worst 30 ms; said ["OVERTAKE, then!","up"]
-ro_quest 42s ok 10 m/s Dot: hit at 9.8/2.4, 0.6 m up, 8.3 m along, deepest in the car 0.00, up again after 5.3 s, car went 11.0 m; worst 7 ms; said ["OVERTAKE, then!","up"]
-ro_quest 42s ok 13.4 m/s Geoff: hit at 13.2/2.4, 0.5 m up, 11.8 m along, deepest in the car 0.00, up again after 8.6 s, car went 16.1 m; worst 12 ms; said ["Are you going to the shop?","up"]
-ro_quest 42s no errors
