@@ -7,15 +7,37 @@ PLACES = {'tewkes': dict(box=(-8.70, 5.22, -0.06, 2.70, -17.70, 0.30), cell=0.12
     # (balance: how much of a lamp's own colour is left, as a camera would have it: 1 all, 0 none. bleed: how much colour goes from one thing to the next)
     # (thin: what lets most of the light through: lampshades, the glass drops of the chandeliers, the front door that stands open; and hang: the paper chains and tinsel, which are little bits higher than this)
     thin=[(x - 0.3, x + 0.3, 1.8, 2.44, z - 0.3, z + 0.3) for x, z in ((-3.19, -4.51), (-3.19, -2.09), (0, -1.32), (2.55, -4.65), (-6.51, -5.29), (-6.55, -16.63), (2.2, -8.91), (-6.39, -12.08))] + [(0.36, 0.78, 0.0, 2.2, -1.15, -0.3)], hang=1.95,
+    # (shade: lampshades that are lit up from inside, so their own cloth glows: the middle, from how low to how high, how wide, how brightly. The two by the spare bed, and the ones that hang from the ceilings)
+    shade=[(x, 0.885, 1.057, -6.37, 0.13, (2.75, 2.25, 1.55)) for x in (1.86, 4.30)] + [(x, 1.925, 2.10, z, 0.15, (2.6, 2.2, 1.6)) for x, z in ((-3.19, -4.51), (-3.19, -2.09), (2.55, -4.65), (0, -1.32), (-6.51, -5.29), (-6.55, -16.63))],
     # (tall: where a room goes up into the roof, and how high)
     tall=[(-8.6, -4.2, -14.4, -9.3, 3.22)],
     # (milk: roofs that let the daylight through without being clear. ways: where it comes in besides the windows the house has a list of: a corner, two edges, which way in)
-    milk=[(-8.6, -4.2, 2.2, 3.3, -14.4, -9.3)], ways=[((-8.51, 3.25, -14.26), (4.24, 0, 0), (0, 0, 4.83)), ((-8.45, 1.75, -14.1), (0, 0, 4.6), (0, 0.6, 0))])}
+    milk=[(-8.6, -4.2, 2.2, 3.3, -14.4, -9.3)], ways=[((-8.51, 3.25, -14.26), (4.24, 0, 0), (0, 0, 4.83)), ((-8.45, 1.75, -14.1), (0, 0, 4.6), (0, 0.6, 0))]),
+    # (Nan's home at Sandy Bay. floor: it's up on its chassis. vault: the kitchen's and the living room's ceiling slopes up to a ridge: from x, to x, the ridge's z, how far down it each side, how high at the bottom and the top)
+    'sandybay': dict(box=(-9.42, 9.14, 0.59, 4.19, -5.08, 2.88), floor=0.65, shut=[(-0.54, 0.68, 0.65, 2.74, 2.79, 2.79), (-0.13, 0.99, 0.65, 2.74, -4.99, -4.99)], cell=0.12, dot=0.02, least=0.10, eave=2.97, vault=(0.03, 9.14, -1.1, 3.865, 2.97, 4.17), mix=dict(sky=4.4, sun=2.4, lamps=4.4, tables=1.0, glow=[0.9, 0.93, 1.1]), balance=0.35, tame=0.45, bleed=0.6,
+    # (shut: the front door and the back door)
+    # (rects: its rooms, as it has no list of its own: the lounge, the kitchen, the red and the yellow bedroom, and the hall with the two bathrooms)
+    rects=[('lounge', 4.07, -4.925, 8.98, 2.725), ('kitchen', 0.03, -4.925, 4.07, 2.725), ('red', -9.26, -4.925, -4.313, -1.1), ('yellow', -9.26, -1.1, -4.313, 2.725), ('hall', -4.313, -4.925, 0.03, 2.725)],
+    # (down: the little lights in the ceilings are what really lights it, so the four the game has in mid-air are left out: each shines down in a wide soft-edged cone)
+    down=dict(s=0.026, w=14.0, angle=125, blend=0.9, c=(1, 0.9, 0.76), r=0.035), lights={2: dict(w=0), 3: dict(w=0), 4: dict(w=0), 5: dict(w=0)}, lamps={8: dict(w=14.0), 50: dict(w=1.5), 54: dict(w=0.5), 55: dict(w=0.4), 56: dict(w=18.0), 57: dict(w=18.0)},
+    # (tint: the flat ceilings are painted a touch pink, to look white in the greenish light there was before: in this light they'd look pink, so theirs is the other way by as much. Which way it faces, from how high to how high)
+    tint=[(1, -1, 2.90, 3.0, (0.925, 1.062, 1.022))],
+    # (halos: its fairy lights are told by their glows. more: the fire's flames)
+    halos=(0.05, 0.095), more=[dict(p=[8.6, 1.5, -1.308 + z], c=[1, 0.42, 0.12], w=0.7, r=0.07, lot='glow') for z in (-0.25, 0, 0.25)],
+    # (panes: things that are bright as the sky: the skylight over the island)
+    panes=[[(1.97, 3.265, -3.86), (2.88, 3.265, -3.86), (2.88, 3.555, -2.94), (1.97, 3.555, -2.94)]],
+    thin=[(x - 0.27, x + 0.27, y - 0.3, y + 0.3, z - 0.27, z + 0.27) for x, y, z in ((8.21, 2.31, 1.98), (2.55, 2.57, 0.85), (2.55, 2.57, 1.3), (2.55, 2.57, 1.75), (1.23, 2.4, -2.76), (2.03, 2.4, -2.76), (-7.81, 1.56, -1.4), (-5.41, 1.56, -1.4), (-7.82, 1.56, -0.8), (-5.52, 1.56, -0.8), (6.11, 1.18, -1.26))], hang=2.6,
+    shade=[(x, 1.47, 1.68, z, 0.14, (2.7, 2.25, 1.6)) for x, z in ((-7.81, -1.4), (-5.41, -1.4), (-7.82, -0.8), (-5.52, -0.8))] + [(x, 2.29, 2.51, -2.76, 0.12, (2.6, 2.3, 1.8)) for x in (1.225, 2.025)],
+    # (ways: the French doors, and the glass up in the gable over them)
+    ways=[((9.05, 0.68, 0.395), (0, 0, 1.625), (0, 2.05, 0)), ((9.07, 2.97, -4.05), (0, 0, 5.9), (0, 1.18, 0))])}
 CUT, BASIC, CLEAR, TWO, HOLE = 1, 2, 4, 8, 16
 def load(place):
     m = json.load(open(f'{WORK}/{place}.json')); raw = gzip.decompress(b''.join(open(f'{WORK}/{place}.{k}.bin', 'rb').read() for k in range(len(glob.glob(f'{WORK}/{place}.[0-9]*.bin')))))
     a = np.frombuffer(raw, 'u2').reshape(-1, 12); u = np.frombuffer(raw, 'u1').reshape(-1, 24); b = m['box']; lo = np.array([b['x0'], b['y0'], b['z0']], 'f4'); hi = np.array([b['x1'], b['y1'], b['z1']], 'f4')
-    P = a[:, :9].reshape(-1, 3, 3).astype('f4') / 65535 * (hi - lo) + lo; C = (u[:, 18:21].astype('f4') / 255) ** 2; return m, P, C, u[:, 21], a[:, 11].astype(int)
+    m['rects'] = m.get('rects') or PLACES[place].get('rects'); P = a[:, :9].reshape(-1, 3, 3).astype('f4') / 65535 * (hi - lo) + lo; C = (u[:, 18:21].astype('f4') / 255) ** 2; what, mesh = u[:, 21], a[:, 11].astype(int)
+    for x0, x1, y0, y1, z0, z1 in PLACES[place].get('shut', []):      # (doors that are usually shut: anything that opens is left out of what's written down)
+        c = [(x0, y0, z0), (x1, y0, z1), (x1, y1, z1), (x0, y1, z0)]; P = np.concatenate([P, np.array([[c[0], c[1], c[2]], [c[0], c[2], c[3]]], 'f4')]); C = np.concatenate([C, np.full((2, 3), 0.7, 'f4')]); what = np.concatenate([what, np.full(2, TWO, 'u1')]); mesh = np.concatenate([mesh, np.full(2, len(m['meshes']))]); m['meshes'].append(dict(name='shut', mat=''))
+    return m, P, C, what, mesh
 def rooms(m):
     """the rooms' rectangles in the world: (name, x0, z0, x1, z1)"""
     s = m['scale']; return [(r[0], *(v * s for v in r[1:])) for r in m['rects']]
@@ -33,6 +55,9 @@ def thin(P, m, mesh, place):
 def fir(m, mesh):
     """the thick tree's sprigs: they shade the walls by it, but what's seen of a wall is seen between them, and the tree's own shade in itself is its own (js/firs.js)"""
     return np.array([x['name'] == 'the tree' for x in m['meshes']])[mesh]
+def aside(m, mesh):
+    """what's in the way of the light, but isn't on the light pictures itself"""
+    return fir(m, mesh) | np.array([x['name'] == 'shut' for x in m['meshes']])[mesh]
 def solid(m, P, C, what, mesh):
     """what light can land on: not the see-through things, the lamps themselves, the sky"""
     bad = np.array([bool(x.get('shader')) for x in m['meshes']]); ok = (what & (BASIC | CLEAR | HOLE)) == 0; ok &= ~bad[mesh]; n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); ok &= np.linalg.norm(n, axis=1) > 1e-9; return ok
@@ -44,6 +69,7 @@ def eave(place, x, z):
     """how high up it's still indoors"""
     H = PLACES[place]; o = np.full(np.shape(x), H['eave'], float)
     for x0, x1, z0, z1, y in H.get('tall', []): o = np.where((x > x0) & (x < x1) & (z > z0) & (z < z1), y, o)
+    if 'vault' in H: x0, x1, zc, half, lo, hi = H['vault']; o = np.where((x > x0) & (x < x1), lo + (hi - lo) * (1 - np.minimum(1, np.abs(np.asarray(z) - zc) / half)), o)
     return o
 def charts(m, P, place, ok):
     """the big flat things (walls, floors, ceilings, tops): each a rectangle on one of the six ways a thing can face. -> list of dicts: ax (which way: 0 x, 1 y, 2 z), sg, at (where the plane is), u0, v0, u1, v1 (the other two axes, in order)"""
