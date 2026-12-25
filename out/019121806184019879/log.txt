@@ -1,7 +1,0 @@
-OVt2 12s the oven: tapped true open true; shut box -3.672,0.83,-8.393 > -3.584,1.36,-7.755; open box -3.656,0.765,-8.393 > -3.07,0.861,-7.755; handle -3.6,1.31,-8.074 > -3.126,0.795,-8.074
-OVt2 12s    DROPPED DOWN flat: 0.096 thick, sticks out 0.51 m
-OVt2 12s    tapped again from above: true
-OVt2 12s    shut again, back where it was
-OVt2 12s    by hand to 0.25 0.5 0.9: 0.32 0.57 0.97
-OVt2 21s errors 0 
-OVt2 21s PROBLEMS 1 warning sharper: strips could not be checked
