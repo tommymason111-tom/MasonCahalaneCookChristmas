@@ -1,0 +1,2 @@
+M3 43s tommy:sandybay:roam [["in",0.67,"Joan+Charli"],"1.34 Joan+Paul",["after",0.61,"Joan+Paul"]]
+M3 43s no errors
