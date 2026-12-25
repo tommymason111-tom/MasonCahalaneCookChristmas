@@ -1,0 +1,18 @@
+Lah1 1s   says Failed to load resource: the server responded with a status of 404 (Not Found)
+Lah1 2s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Lah1 3s button there: {"asked":18,"there":10,"made":13,"early":13,"left":256,"spare":5}
+Lah1 5s   says sharper: strips could not be checked
+Lah1 6s 3 s on: {"asked":70,"there":24,"made":28,"early":28,"left":230,"spare":7}
+Lah1 8s   says warm: compile Error: called off
+    at CALLED_OFF (http://localhost:44111/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:44111/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhost:44111/js/xmas/main.js?v=6229fbda9c:884:196)
+Lah1 8s   says warm: textures Error: called off
+    at CALLED_OFF (http://localhost:44111/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:44111/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:44111/js/pace.js?v=8dcf9f3c2e:33:71)
+    at restChip (http://localhost:44111/js/xmas/main.js?v
+Lah1 9s last card: {"asked":78,"there":26,"made":30,"early":28,"left":228,"spare":13}
+Lah1 28s IN after 18.7 s
+Lah1 28s in: {"asked":199,"there":51,"made":52,"early":28,"left":116,"spare":20}
+Lah1 30s   says sharper: strips could not be checked

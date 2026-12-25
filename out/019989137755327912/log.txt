@@ -1,0 +1,17 @@
+Lnv1 2s   says 2.3 Failed to load resource: the server responded with a status of 404 (Not Found)
+Lnv1 7s   says 7.3 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+Lnv1 9s title's button at 8.6 s, 40.1 MB
+Lnv1 10s   says 10.1 sharper: strips could not be checked
+Lnv1 12s   says 12.0 park, the far view Error: called off
+    at CALLED_OFF (http://localhost:35653/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:35653/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async step (http://localhost:35653/js/pace.js?v=8dcf9f3c2e:36:3)
+    at asy
+Lnv1 13s   never answered 12.6 ://localhost:35653/assets/things/fir-street.tex?v=42d567915d
+Lnv1 13s last card at 13.2 s, 62.3 MB
+Lnv1 20s   says 19.6 gave up on fir-street.tex?v=42d567915d
+Lnv1 20s   failed 19.6 http://localhost:35653/assets/things/fir-street.tex?v=42d567915d net::ERR_ABORTED
+Lnv1 20s   never answered 20.0 ://localhost:35653/assets/things/fir-street.tex?v=42d567915d
+Lnv1 27s   says 27.0 gave up on fir-street.tex?v=42d567915d
+Lnv1 27s   failed 27.0 http://localhost:35653/assets/things/fir-street.tex?v=42d567915d net::ERR_ABORTED
+Lnv1 28s   never answered 27.8 ://localhost:35653/assets/things/fir-street.tex?v=42d567915d
