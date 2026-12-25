@@ -1,8 +1,0 @@
-sm9sn 5s SAYS sharper: strips could not be checked
-sm9sn 99s new in shaders changed badly 0, mirror true
-sm9sn 130s FAILED page.evaluate: RangeError: Maximum call stack size exceeded
-    at get alphaTest (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:9290:15)
-    at other cut-out (eval at evaluate (:311:30), <anonymous>:18:413)
-    at eval (eval at evaluate (:311:30), <anonymous>:18:539)
-    at Array.
-sm9sn 130s PROBLEMS 1 warning sharper: strips could not be checked
