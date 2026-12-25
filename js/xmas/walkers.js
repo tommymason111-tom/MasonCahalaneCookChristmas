@@ -34,7 +34,7 @@ export class Walkers {
   }
   think(h) {
     const N = this.N, f = N.g.player.fwd, fl = Math.hypot(f.x, f.z) || 1, fast = N.speed > 4; let n = 0;
-    for (const w of this.list) { const c = w.c; w.rest = n >= this.most; n++;
+    for (const w of this.list) { const c = w.c; w.rest = n >= this.most; n++; if (c && (c.kept || c.leaving)) continue;
       if (!c) { if (w.rest) { w.spot.x = 1e6; continue; } const d = Math.hypot(w.spot.x - h.x, w.spot.z - h.z); if (N.busy !== w.P && (d > 46 || d < 12) && !this.place(w, h)) w.spot.x = 1e6; continue; }
       w.spot.x = c.pos.x; w.spot.z = c.pos.z; if (c.state === 'grabbed' || c.have || w.rest) continue; const dx = c.pos.x - h.x, dz = c.pos.z - h.z, d = Math.hypot(dx, dz), a = (dx * f.x + dz * f.z) / ((d || 1) * fl), lost = d > 88 || (a < 0.1 && d > (fast ? 24 : 50)) || (w.stuck > 5 && (a < 0.2 && d > 8 || d > 34));
       if (lost) { w.gone = (w.gone || 0) + 0.5; if (w.gone > (fast ? 0.4 : 1.4) && !(c.down && d < 45) && this.place(w, h)) { this.put(w); w.gone = 0; } } else w.gone = 0; }
