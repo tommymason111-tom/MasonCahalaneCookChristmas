@@ -1,2 +1,11 @@
 lightsph 12s SAYS sharper: strips could not be checked
 lightsph 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":9989}
+lightsph 46s 
+word null null
+on false 0
+true
+back on true 1
+reset true 1
+left 0
+lightsph 46s errors 0
+lightsph 46s PROBLEMS 1 warning sharper: strips could not be checked
