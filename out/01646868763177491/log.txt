@@ -3,3 +3,19 @@ j_homeq 3s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not s
 j_homeq 16s in {"at":[0.1,2.25,3.65],"cast":8}
 j_homeq 16s SAYS sharper: strips could not be checked
 j_homeq 40s SAYS sharper: strips could not be checked
+j_homeq 75s 
+notes true
+made ["fridge","teddy","taps"] wrist [Nan's hangry!] Follow the lights to what she wants | Then hold it to her mouth | pic false buzz
+fridge [-0.005,2.135,-1.88] faces [1,0,0] {"name":"Nan wants","rows":[["A chocolate bar","on the deck",1],["Bring it to her","hold it up to her mouth"]],"foot":"Before she gets hangry!"} shown true
+teddy [-0.005,2.155,-1.405] faces [1,0,0] {"name":"Teddy","rows":[["Stroke him"],["Hand out low: his paw"],["Throw his ball"]],"foot":"No chocolate!"} shown true
+taps [3.03,1.955,-4.923] faces [0,0,1] {"name":"Kitchen tap","rows":[["Lift it for more"],["Turn it for hot"]]} shown true
+wants choc where DECK · on the table out there [Nan's hangry!] Follow the lights to what she wants | Then hold it to her mouth | pic false buzz
+item [10.34,1.17,3.96]
+then [Nan's hangry!] Follow the lights to what she wants | Then hold it to her mouth | pic false buzz
+then [Nan's hangry!] Follow the lights to what she wants | Then hold it to her mouth | pic false buzz
+then [Nan's hangry!] Follow the lights to what she wants | Then hold it to her mouth | pic false buzz
+watch open true [Nan's hangry!] Follow the lights to what she wants | Then hold it to her mouth | pic false buzz buzz 1
+put down false
+by it [Nan is hangry] He's brought his biscuit | Teddy: follow the lights | pic false buzz
+j_homeq 75s errors 0
+j_homeq 75s PROBLEMS 2 warning sharper: strips could not be checked
