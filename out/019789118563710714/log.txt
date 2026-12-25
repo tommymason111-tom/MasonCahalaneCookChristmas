@@ -1,1 +1,10 @@
 lt_sandybay_lamps_4 0s python there after 0 s, cores 4
+lt_sandybay_lamps_4 353s [   3.1] thin 32383 milky 0
+[   3.1] house 545656
+[   3.1] lit by ['lamps'] 33
+[ 172.4] flat things lit (800, 2048, 3)
+[ 349.7] air lit 192532
+lt_sandybay_lamps_4 353s back lamps_4_air.npz 3539014
+lt_sandybay_lamps_4 353s back lamps_4_flat.npz 2977864
+lt_sandybay_lamps_4 353s done in 353 s
+lt_sandybay_lamps_4 353s no errors

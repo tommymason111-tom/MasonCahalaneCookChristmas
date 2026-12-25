@@ -1,4 +1,0 @@
-dr_sandybay_54 37s 45 doors, trying 54 to 45
-dr_sandybay_54 37s go 1: before middle 0.0 1in20 0.0; opening middle 0.0 1in20 0.0 worst 0; shutting middle 0.0 1in20 0.0 worst 0
-dr_sandybay_54 37s go 2: before middle 0.0 1in20 0.0; opening middle 0.0 1in20 0.0 worst 0; shutting middle 0.0 1in20 0.0 worst 0
-dr_sandybay_54 37s no errors
