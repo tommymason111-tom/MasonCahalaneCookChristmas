@@ -1,0 +1,6 @@
+TAP_sandybay 21s phone: counts {"door":{"all":45,"no":0},"food":{"all":36,"no":1},"loose":{"all":63,"no":3},"detail":{"all":40,"no":0},"tap":{"all":10,"no":0}} only with a door open 27 no way to tap 4
+TAP_sandybay 21s NOT ["food","nantub",[4.5,1.33,-3.4],[181,["food qstreet: 123","door the living room door: 57","detail: 1"]]]
+TAP_sandybay 21s NOT ["loose","a bottle of shampoo",[-0.81,1.36,0.27],[217,["cannot reach: 89","other a bottle of bubble bath: 61","other a bottle of conditioner: 38","other a navy coat: 9","other a camel coat: 8"]]]
+TAP_sandybay 21s NOT ["loose","a bottle of conditioner",[-0.76,1.35,0.35],[226,["cannot reach: 78","other a bottle of bubble bath: 50","other a bottle of shampoo: 39","other a bottle of body wash: 24","other a navy coat: 10"]]]
+TAP_sandybay 21s NOT ["loose","the snow globe",[-0.31,1.64,-2.2],[202,["detail () => { GL.shake(); if (GL.shaken) GL.sh: 88","door the freezer's door: 41","detail () => toast(D, '🧲 Charli\\'s magnets. On: 26","door a drawer: 18","door the fridge's door: 18"]]]
+TAP_sandybay 21s PROBLEMS 2 warning sharper: strips could not be checked
