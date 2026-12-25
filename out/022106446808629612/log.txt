@@ -1,0 +1,2 @@
+thi1 15s sound { st: 'running', sr: 44100, hero: true, theme: true }
+thi1 16s SAYS sharper: strips could not be checked
