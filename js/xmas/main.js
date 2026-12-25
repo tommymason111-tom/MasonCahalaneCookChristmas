@@ -6,7 +6,7 @@ import '../cheapcopy.js';      // (and this: every shape copied after it is copi
 import * as THREE from 'three';
 import { Bar } from './bar.js';
 import { TUNING } from '../config.js';
-import { ItemManager, foodSize } from '../foods.js';
+import { ItemManager, foodSize } from '../foods.js'; import '../foodview.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
 import { readyAside, asideTick } from '../paintaside.js';
@@ -59,7 +59,7 @@ import { standAll } from '../levels/stand.js'; const TAPPED = /^(sb-(tap|basin|b
 const MOVERS = new Set(['sb-loo', 'tk-loo', 'sc-looroll', 'tl-loo-roll', 'sc-towelring', 'tl-towel-pink', 'tl-shaving-mirror', 'sc-standmirror', 'sb-pedalbin', 'tk-bin', 'steamer', 'washing-machine', 'tumble-dryer', 'sewing-machine', 'gd-chair', 'sc-curtain', 'tl-curtain-check', 'tl-pendant', 'tl-front-set', 'op-letterbox', 'op-doorbell', 'wheelie-bin']);      // (and what else has a part that moves: moving_parts.js says what, and how)
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
-import { inStrips, picInStrips, packedInStrips, bigPic } from '../sharper.js';
+import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
@@ -849,7 +849,9 @@ const onChip = new WeakSet(), shown = new THREE.Scene(), blank = new THREE.MeshB
 const seen = (o, fn) => { fn(o); for (const c of o.children) if (c.visible) seen(c, fn); };
 // (every picture a thing's got on, added to a set)
 const KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'], picsOf = (o, texs) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); for (const U of [m.uniforms, renderer.properties.has(m) && renderer.properties.get(m).uniforms]) if (U) for (const u in U) { const v = U[u] && U[u].value; if (v && v.isTexture) texs.add(v); } } return texs; };      // (and what's been worked into its shader: the park's ground, where the sun gets to)
-const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
+const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest) && !await numbersInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
+// (every picture the house has got on, a thing at a time: what's gone already isn't sent again)
+async function picsAhead(rest) { const gone = new Set(); for (const o of scene.children.slice()) { const texs = new Set(); o.traverse(x => picsOf(x, texs)); for (const t of texs) { if (gone.has(t)) continue; gone.add(t); if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead) return; if (full()) await rest(); } await step(); } }
 // (and its pictures: whoever's come in since they were all sent, and what they're carrying, and the last of the little details. One lot went thirteen megabytes at once, the first time it was drawn)
 async function sendPics(o, rest) { const texs = new Set(); seen(o, x => picsOf(x, texs)); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead || W.enough) return; if (full()) await rest(); } }
 async function sendShapes(o, draw, rest) {
@@ -900,11 +902,13 @@ async function rehearse(aside, REHEARSE) {
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
   // (the very first go at any of it takes several times as long as the next. All of it in one picture was a tenth of a second with the hallway stopped, just as the door's about to open: so the big pieces are each run once on their own first, a picture apiece)
   const once = APP.rehearsed ? [] : [(d) => player.update(d, G.time), (d) => items.update(d), (d) => physics.step(d, false), updateCast, (d) => { if (teddy) teddy.update(d); if (life) life.update(d); }, (d) => room.update && room.update(d), (d) => { lit.tick(d, cast, room.floorAt, driving && driving.cars); if (eve) eve.tick(d, driving); }, (d) => details && details.update(d), () => items.keepUp(), () => renderer.xr.isPresenting && APP.ui && APP.ui.late()];
+  // (the last card's in, so it's only the door you're waiting for: once all the way round and a few floppy ones is what the game needs, as it is for a second house. It used to be three times round, a second or more of standing there; each round's no quicker after the first six or so)
+  const LEAST = 13, door = () => AHEAD && waiting() && !APP.wait.choosing; let flop = -1;
   let last = 9;      // (how long the last look round took: two halves that'd make this picture late between them go in one each, and it's no slower for it)
   try { for (const f of once) { if (W.dead || W.enough) break; f(1 / 72); await gap(); }
-    for (let k = 0; k < REHEARSE && !W.dead && !W.enough; k++) { const t0 = performance.now();
-    if (k === FLOP) for (const c of cast) if ((c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false) { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); }      // ('enter': just come in, about to say hello. Everybody is, the first time)
-    frame(1 / 72); if (!k) await gap(); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && ((APP.wait.steady.moving && APP.wait.choosing) || performance.now() - t0 + last > 11)) await gap(); const t1 = performance.now(); if (k >= FL || !face()) into(aside, () => stereo.through(scene, rehCam)); last = performance.now() - t1;      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about at the cards: standing still, only the ones that need it)
+    for (let k = 0; k < REHEARSE && !W.dead && !W.enough && !(k >= LEAST && flop >= 0 && k - flop >= 5 && door()); k++) { const t0 = performance.now();
+    if (flop < 0 && (k === FLOP || (k >= 8 && door()))) { flop = k; for (const c of cast) if ((c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false) { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); } }      // ('enter': just come in, about to say hello. Everybody is, the first time)
+    frame(1 / 72); if (!k) await gap(); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && ((APP.wait.steady.moving && APP.wait.choosing) || performance.now() - t0 + last > 11)) await gap(); const t1 = performance.now(); if (k >= (door() ? 6 : FL) || !face()) into(aside, () => stereo.through(scene, rehCam)); last = performance.now() - t1;      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about at the cards: standing still, only the ones that need it)
     XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); if (W.at) W.at(0.96 + 0.04 * (k + 1) / REHEARSE); await gap(); } }
   catch (e) { console.warn('rehearse', e); }
   finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
@@ -964,6 +968,8 @@ async function warmUp(again = false) {
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
   // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
+  // (a headset's first house: its pictures begin to go to the chip now, beside the shaders. They used to wait till every shader was made, and the shapes till every picture had gone: each of them alone, with most of every picture of the hallway to spare. The door opened seconds later for it)
+  const BESIDE = AHEAD && !!W.settled && !again, PIX = BESIDE ? picsAhead(yieldF).catch(e => { if (!W.dead) console.warn('warm: pictures', e); }) : null;
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     const each = kindsIn(new Set());
@@ -971,7 +977,8 @@ async function warmUp(again = false) {
     PM('compiled'); await Promise.race([renderer.compileAsync(scene, camera), orOver(W, 12000)]); PM('linked'); } catch (e) { console.warn('warm: compile', e); }
   if (lit.near()) await Promise.race([LIGHTIN, orOver(W, 2500)]);
   await by('the pictures of things', W, things.pictures());      // (a phone: they came while the house was being built. Nothing's been drawn, or given to the graphics chip, before this)
-  lp(87); PM('warm-tex');
+  const shapesGo = async () => { if (AHEAD) try { for (let i = 0; i < 400 && names(); i++) await feed(); } catch (e) { if (W.dead) throw e; console.warn('warm: names', e); } PM('warm-geo'); await drawAside(warmDraw, long, yieldF); PM('shapes-gone'); }, GEO = BESIDE ? shapesGo() : null; if (GEO) GEO.catch(() => {});      // (BESIDE: its shapes, and every way of drawing it, beside the last of its pictures)
+  lp(87); PM('warm-tex'); if (PIX) await PIX;
   try { const texs = new Set();
     scene.traverse(o => { picsOf(o, texs); });
     if (scene.background && scene.background.isTexture) texs.add(scene.background);
@@ -984,8 +991,7 @@ async function warmUp(again = false) {
   // not, so each batch's shapes go up to the graphics chip and every way of drawing it is ready (the sun's shadow too), a
   // frame for the loading screen between batches, instead of all of it at once in the first frame)
   // (and what each shader calls its bits: asked the first time it's drawn, otherwise, and a big batch could ask for a dozen in the one picture)
-  if (AHEAD) try { for (let i = 0; i < 400 && names(); i++) await feed(); } catch (e) { if (W.dead) throw e; console.warn('warm: names', e); }
-  PM('warm-geo'); await drawAside(warmDraw, long, yieldF);
+  await (GEO || shapesGo());
   PM('warm-frame'); if (first && !renderer.xr.isPresenting) try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
   if (aside) aside.dispose();
   lp(90); await yieldF();
@@ -1168,6 +1174,9 @@ async function getOn(on, ms) {
     if (detKnown) { stageDetails(); more = true; } if (!more) return;
     if (W.at && details && waiting()) W.at(pending.size ? 0.5 + 0.1 * details.done : Math.min(0.95, 0.85 + 0.1 * details.done)); await (waiting() ? step() : nextFrame()); }
 }
+// (where every door's handle is, and which walls hide what's behind them: sums and nothing else, so they're done as soon as the last of the details is in, beside the shapes going to the chip. They were kept till everybody was in, and by then you were waiting at the door)
+async function handles() { const R = player.reach; if (!R || W.dead) return; do { R.ready(); await step(); } while (R.todo.length && !W.dead); }
+async function hiders() { if (!AHEAD || !stereo || stereo.hide === false || W.dead) return; const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead) { w.work(scene, Math.min(4, W.early ? 5 : SLICE())); await step(); } }
 const sharps = [], made = new Map();      // (whoever's been made, waiting off to the side to come in: id -> what comeInto needs)
 async function make(id, again = false, early = false) {      // (early: got ready before the last card, so there's no harm in leaving them for now)
   if (early) await still();      // (skinning somebody is one long job: when you're stood still)
@@ -1228,7 +1237,7 @@ if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map
   const kin = (async () => { while (came.size && !W.dead) { const id = await Promise.race([...came.values(), alone]); if (!id) break; try { const m = await make(id, false, true); if (m) made.set(id, m); } catch (e) { console.warn('ahead ' + id, e); if (W.dead) throw e; } came.delete(id); } })();
   // (somebody whose files have stopped coming: once all the rest's done and every card's been picked, five seconds of nothing coming down, or fifteen whatever, and the house is on without them. They come in by themselves after)
   const notForEver = async (rest) => { await Promise.allSettled(rest); await W.who; for (let t = 0, still = 0, was = line.came(); came.size && !W.dead; ) { await sleep(200); t += 200; still += 200; if (line.came() !== was) { was = line.came(); still = 0; } if (still < 5000 && t < 15000) continue; console.warn('the house: on without waiting for ' + [...came.keys()].join(' ')); W.alone = true; break; } on(null); };
-  if (SIDE) { game.afterWarm = null; await nextFrame(); startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
+  if (SIDE) { game.afterWarm = null; await nextFrame(); startDetails(); const bits = getOn(() => true, () => (W.early ? 5 : SLICE())).then(handles).then(hiders); if (AHEAD) notForEver([bits, WARM]); try { await Promise.all([kin, bits, WARM]); } catch (e) { W.dead = true; await Promise.allSettled([kin, bits, WARM]); throw e; } PM('made'); } else await kin;
   PM('waiting'); const p = await (AHEAD ? W.who : W.settled); if (W.dead) throw new Error('called off'); PM('chosen'); W.me = p.me; ME = SEL.me = game.me = hud.me = p.me; if (ME === 'jimmy' && p.mode === 'roam') import('./hero/hero.js').then(m => m.ahead()).catch(() => {}); SEL.test = p.test; player.head.y += eyes() - player.eyeH; player.eyeH = eyes(); fitCamera(); ORDER.splice(0, 99, ...comeIn(p)); pending.clear(); for (const id of ORDER) pending.add(id); askAhead(p); for (const [id, m] of made) if (!pending.has(id)) { made.delete(id); stage.remove(m.c.rag.group); m.c.dispose(); }      // (it's you, after all)
   if (W.alone) ORDER.sort((a, b) => made.has(b) - made.has(a));      // (whoever's here comes in first, not after somebody who may never come)
   if (AHEAD) await settle(p); else if (p.mode !== SEL.mode) { if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode; if (p.mode === 'hangry') { await shapesAhead(step); mode = new Hangry(game); } else hud.objective(''); window.XM.mode = mode; hud.setMode(p.mode); await warmUp(true); }
@@ -1257,7 +1266,7 @@ const bringing = (async () => {
   if (wantStart) startMode();
   // (the family photos still to take. Behind the headset's hallway or the loading screen, where nobody's looking, the family pose for them themselves;
   //  otherwise they're in the room with you by now, so each is loaded a second time for the studio)
-  const photos = async (rags) => { if (!room.familyPhotos) return; PM('photos-late'); try { const { paintPhotos } = await import('../portraits.js'); await paintPhotos(renderer, photosLeft.splice(0), { pause, rags, stop: () => W.dead }); } catch (e) { console.warn('photos', e); } };
+  const photos = async (rags) => { if (!room.familyPhotos || !photosLeft.length) return; PM('photos-late'); try { const { paintPhotos } = await import('../portraits.js'); await paintPhotos(renderer, photosLeft.splice(0), { pause, rags, stop: () => W.dead }); } catch (e) { console.warn('photos', e); } };
   const posing = covered(); if (posing) await photos(Object.fromEntries(cast.map(c => [FAMILY[c.id].model, c.rag])));
   allHere();
   if (!posing) await photos();
