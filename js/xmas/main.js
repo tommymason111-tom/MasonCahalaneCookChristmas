@@ -59,7 +59,7 @@ import { standAll } from '../levels/stand.js'; const TAPPED = /^(sb-(tap|basin|b
 const MOVERS = new Set(['sb-loo', 'tk-loo', 'sc-looroll', 'tl-loo-roll', 'sc-towelring', 'tl-towel-pink', 'tl-shaving-mirror', 'sc-standmirror', 'sb-pedalbin', 'tk-bin', 'steamer', 'washing-machine', 'tumble-dryer', 'sewing-machine', 'gd-chair', 'sc-curtain', 'tl-curtain-check', 'tl-pendant', 'tl-front-set', 'op-letterbox', 'op-doorbell', 'wheelie-bin']);      // (and what else has a part that moves: moving_parts.js says what, and how)
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
-import { inStrips, picInStrips, packedInStrips, bigPic } from '../sharper.js';
+import { inStrips, picInStrips, packedInStrips, numbersInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture, onShader, piece } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { inHand } from '../spare.js'; import { shapeSoon } from './moves.js';
@@ -849,7 +849,7 @@ const onChip = new WeakSet(), shown = new THREE.Scene(), blank = new THREE.MeshB
 const seen = (o, fn) => { fn(o); for (const c of o.children) if (c.visible) seen(c, fn); };
 // (every picture a thing's got on, added to a set)
 const KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'], picsOf = (o, texs) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); for (const U of [m.uniforms, renderer.properties.has(m) && renderer.properties.get(m).uniforms]) if (U) for (const u in U) { const v = U[u] && U[u].value; if (v && v.isTexture) texs.add(v); } } return texs; };      // (and what's been worked into its shader: the park's ground, where the sun gets to)
-const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
+const sendPic = async (t, rest) => { try { if (!await inStrips(renderer, t, rest) && !await picInStrips(renderer, t, rest, () => 2) && !await packedInStrips(renderer, t, rest) && !await numbersInStrips(renderer, t, rest)) renderer.initTexture(t); } catch (e) {} };
 // (and its pictures: whoever's come in since they were all sent, and what they're carrying, and the last of the little details. One lot went thirteen megabytes at once, the first time it was drawn)
 async function sendPics(o, rest) { const texs = new Set(); seen(o, x => picsOf(x, texs)); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture || !(t.version > 0)) continue; const p = renderer.properties.get(t); if (p.__webglTexture && p.__version === t.version) continue; await sendPic(t, rest); if (W.dead || W.enough) return; if (full()) await rest(); } }
 async function sendShapes(o, draw, rest) {

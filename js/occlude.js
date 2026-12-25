@@ -38,7 +38,7 @@ function* faces(mesh, src, planes) {
 function* join(planes, out) {
   const keys = [...planes.keys()];
   for (const k of keys) { yield; const m = /^(\d)([+-])(-?\d+)$/.exec(k), nb = planes.get(m[1] + m[2] + (+m[3] + 1)), all = planes.get(k).concat(nb || []); all.sort((a, b) => a.c - b.c);
-    for (let i = 0; i < all.length;) { let j = i + 1; while (j < all.length && all[j].c - all[i].c <= GAP) j++; const L = all.slice(i, j); i = j; if (nb && L.every(f => nb.includes(f))) continue;
+    for (let i = 0; i < all.length;) { yield; let j = i + 1; while (j < all.length && all[j].c - all[i].c <= GAP) j++; const L = all.slice(i, j); i = j; if (nb && L.every(f => nb.includes(f))) continue;
       const uniq = (l) => { const s = l.slice().sort((a, b) => a - b), o = [s[0]]; for (const v of s) if (v - o[o.length - 1] > GAP) o.push(v); return o; }, near = (l, v) => { let b = 0; for (let n = 1; n < l.length; n++) if (Math.abs(l[n] - v) < Math.abs(l[b] - v)) b = n; return b; };
       const U = uniq(L.flatMap(f => [f.u0, f.u1])), V = uniq(L.flatMap(f => [f.w0, f.w1])), nu = U.length - 1, nv = V.length - 1; if (nu < 1 || nv < 1) continue;
       const put = (u0, u1, w0, w1, fs) => { if (u1 - u0 < 0.5 || w1 - w0 < 0.5 || (u1 - u0) * (w1 - w0) < 0.8) return; const d = L[0].d; out.push({ x: L[0].x, d, c: d > 0 ? L[0].c : L[L.length - 1].c, u0: u0 + TINY, u1: u1 - TINY, w0: w0 + TINY, w1: w1 - TINY, srcs: [...new Set(fs.map(f => f.src))], n: 0 }); };      // (its plane: the furthest back of them)
