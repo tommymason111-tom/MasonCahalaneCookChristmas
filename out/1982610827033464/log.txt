@@ -1,0 +1,1 @@
+e_a2 75s road perdot 3.875 small 225 ms 373 draws 971659 triangles; without the shadow picture 373 971659
