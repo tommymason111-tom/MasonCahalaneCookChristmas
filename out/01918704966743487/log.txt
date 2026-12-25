@@ -1,0 +1,11 @@
+LgI 32s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+LgI 44s dining_a draws 308 triangles 842986
+LgI 45s dining_b draws 147 triangles 464904
+LgI 48s dining_c draws 172 triangles 539570
+LgI 49s dining_d draws 175 triangles 432269
+LgI 51s lounge_a draws 225 triangles 749934
+LgI 52s lounge_b draws 245 triangles 767377
+LgI 54s lounge_c draws 252 triangles 782820
+LgI 56s lounge_d draws 204 triangles 654573
+LgI 56s memory {"geometries":451,"textures":267}
+LgI 56s PROBLEMS 1 warning sharper: strips could not be checked
