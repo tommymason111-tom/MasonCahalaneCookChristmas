@@ -5,3 +5,6 @@ phL_pc 102s {"took":0,"n":1,"k":0.8000000000000002}
 phL_pc 116s {"n":1,"k":1,"hint":"cam|Click the little picture to see it|0|1","book":{"t":1798205001949,"who":"tommy","place":"sandybay"}}
 phL_pc 129s {"n":3,"mode":"roll","i":2,"word":"CAMERA","shown":"roll||3|3"}
 phL_pc 132s {"r":[1,0],"slide":0.5833333333333335}
+phL_pc 167s {"m0":"cam","front":true,"live":1}
+phL_pc 175s {"a":{"held":false,"shown":"lock||0|0","cls":"keys ready flat playing ui-grabmode ui-noeat ui-nothrow","n":3,"film":false,"big":false},"b":{"n":24,"tex":342},"inv":164}
+phL_pc 175s no errors
