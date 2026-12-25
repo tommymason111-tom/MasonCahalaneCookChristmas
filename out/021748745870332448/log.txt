@@ -1,0 +1,17 @@
+GRa 30s in {"park":"hi","kinds":[[0.159,0.3046,0.0272,0.056],[0.1351,0.3046,0.0249,0.036],[0.13,0.242,0.0437,0.054]]}
+GRa 31s time ["day",0,0]
+GRa 51s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+GRa 53s front day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":772005,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 53s time ["night",1,1]
+GRa 65s front night {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":796691,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 65s time ["day",0,0]
+GRa 78s console gave up on myrtle.hi.tex
+GRa 78s over day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1014451,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 79s time ["dusk",0.7,0.9]
+GRa 90s over dusk {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1033923,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 90s time ["night",1,1]
+GRa 101s console gave up on basil.hi.tex
+GRa 101s over night {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1034771,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 101s time ["day",0,0]
+GRa 113s feet day {"covered":0,"ground":[0,0,0],"blade":[0,0,0],"ratio":[null,null,null],"tris":1006141,"was":{"covered":0,"ratio":[null,null,null]},"times":[null,null,null],"then":[null,null,null]} 
+GRa 113s time ["day",0,0]
