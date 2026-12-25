@@ -1,0 +1,398 @@
+rb_q2 6s SAYS sharper: strips could not be checked
+rb_q2 79s WINDOW 0: 1180 pictures, 302k a picture in all, details 10.8k; {"n":1180,"done":true,"left":0,"t":64.98764444444743,"work":428,"ups":68,"on":46,"kept":true,"still":"going"}
+   everybody:
+     18.18k among levels/park_trees.js:108
+     8.22k advance gait.js:255
+     7.38k pose motion.js:166
+     6.63k XRRigidTransform http://localhost:36087/__iwer.js:2833
+     5.93k update character.js:480
+     5.76k Rig.hemStep hemquick.js:6
+     5.12k syncDraw foods.js:594
+     4.80k finger bodyquick.js:6
+     4.64k update1 foods.js:730
+     4.64k projectObject 3:30184
+     4.45k next :0
+     4.31k replace :0
+     4.18k update rig.js:916
+     3.91k hypot quiet.js:12
+     3.81k copies occlude.js:182
+     3.78k road xmas/traffic.js:67
+     3.38k oneThing xmas/reach.js:111
+     3.28k onFloor skirt.js:411
+     2.98k cutting xmas/moving_cut.js:15
+     2.94k solveLegs gait.js:589
+     2.74k solve xmas/teddybody.js:248
+     2.70k fingers motion.js:309
+     2.63k place gait.js:540
+     2.60k getPose http://localhost:36087/__iwer.js:3997
+     2.52k (anon) quality.js:461
+   details, who's called:
+     2.30k (anon) xmas/details_25b.js:245
+     1.98k (anon) xmas/details_25b.js:316
+     0.80k (anon) xmas/details_25.js:404
+     0.79k update xmas/details_fx.js:53
+     0.58k (anon) xmas/details_25b.js:380
+     0.57k (anon) xmas/details_25.js:495
+     0.31k (anon) xmas/details_25.js:343
+     0.28k (anon) xmas/details_25.js:274
+     0.26k (anon) xmas/details_more3.js:119
+     0.20k (anon) xmas/details_more3.js:40
+     0.20k (anon) xmas/details_more3.js:63
+     0.19k (anon) xmas/details_more2.js:210
+     0.14k (anon) xmas/details_25.js:533
+     0.14k (anon) xmas/details_25b.js:436
+     0.12k (anon) xmas/details_25b.js:120
+     0.12k (anon) xmas/details_25b.js:358
+     0.11k (anon) xmas/details_more3.js:99
+     0.11k (anon) xmas/details_25.js:235
+     0.11k (anon) xmas/details_more2.js:78
+     0.09k (anon) xmas/details_more3.js:70
+     0.08k (anon) xmas/details_25.js:315
+     0.08k (anon) xmas/details_25.js:573
+     0.08k (itself)
+     0.08k (anon) xmas/details_25.js:607
+     0.08k (anon) xmas/details_more2.js:197
+     0.07k (anon) xmas/details_more2.js:68
+     0.07k (anon) xmas/details_25.js:76
+     0.07k (anon) xmas/details_more2.js:126
+     0.07k (anon) xmas/details_more3.js:199
+     0.07k (anon) xmas/details_more3.js:208
+   details, chains:
+     1.51k (anon) xmas/details_25b.js:316
+     1.42k (anon) xmas/details_25b.js:245
+     0.79k update xmas/details_fx.js:53
+     0.52k (anon) xmas/details_25b.js:380
+     0.46k (anon) xmas/details_25b.js:316 < hypot quiet.js:12
+     0.43k (anon) xmas/details_25.js:495
+     0.37k (anon) xmas/details_25b.js:245 < turn xmas/details_25b.js:243 < turn xmas/lot.js:36
+     0.33k (anon) xmas/details_25b.js:245 < turn xmas/lot.js:36
+     0.33k (anon) xmas/details_25.js:404
+     0.30k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396
+     0.22k (anon) xmas/details_25.js:274
+     0.22k (anon) xmas/details_more3.js:119 < outOf xmas/clearof.js:13 < carAt xmas/clearof.js:5
+     0.19k (anon) xmas/details_25.js:343
+     0.18k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396 < hypot quiet.js:12
+     0.16k (anon) xmas/details_more2.js:210
+     0.15k (anon) xmas/details_more3.js:40
+     0.14k (anon) xmas/details_25.js:533
+     0.14k (anon) xmas/details_25.js:495 < hypot quiet.js:12
+     0.14k (anon) xmas/details_more3.js:63
+     0.12k (anon) xmas/details_25b.js:120
+     0.11k (anon) xmas/details_more3.js:99
+     0.11k (anon) xmas/details_more2.js:78
+     0.09k (anon) xmas/details_more3.js:70
+     0.08k (anon) xmas/details_25.js:315
+     0.08k (anon) xmas/details_25.js:573
+     0.08k (itself)
+     0.08k (anon) xmas/details_25b.js:436
+     0.07k (anon) xmas/details_more2.js:68 < all xmas/details_more2.js:67
+     0.07k (anon) xmas/details_25b.js:245 < next :0
+     0.07k (anon) xmas/details_25.js:607 < who xmas/details_25.js:48
+     0.07k (anon) xmas/details_25b.js:358
+     0.07k (anon) xmas/details_25b.js:380 < howOpen xmas/details_25b.js:365
+     0.07k (anon) xmas/details_more3.js:199
+     0.07k (anon) xmas/details_air.js:27
+     0.05k (anon) xmas/details_more2.js:193
+     0.05k (anon) xmas/details_25.js:235 < who xmas/details_25.js:48
+     0.05k (anon) xmas/details_25.js:343 < on xmas/taps.js:205
+     0.05k (anon) xmas/details_25b.js:245 < hypot quiet.js:12
+     0.05k (anon) xmas/details_more2.js:126 < by xmas/details_more2.js:125
+     0.05k (anon) xmas/details_more3.js:50
+rb_q2 100s WINDOW 1: 1195 pictures, 241k a picture in all, details 8.1k; {"n":1195,"done":true,"left":0,"t":85.13944444445949,"work":428,"ups":68,"on":47,"kept":true,"still":"going"}
+   everybody:
+     18.60k among levels/park_trees.js:108
+     11.43k replace :0
+     6.46k XRRigidTransform http://localhost:36087/__iwer.js:2833
+     5.60k road xmas/traffic.js:67
+     5.26k build xmas/extras/wood_look.js:149
+     4.68k update character.js:480
+     4.54k syncDraw foods.js:594
+     3.94k update1 foods.js:730
+     3.80k hypot quiet.js:12
+     3.73k copies occlude.js:182
+     3.68k advance gait.js:255
+     3.68k ground greens_sandybay.js:67
+     3.67k projectObject 3:30184
+     3.62k next :0
+     3.29k solveLegs gait.js:589
+     3.24k finger bodyquick.js:6
+     2.84k pose motion.js:166
+     2.76k update rig.js:916
+     2.73k (anon) quality.js:461
+     2.37k oneFood xmas/reach.js:103
+     2.14k Rig.hemStep hemquick.js:6
+     2.08k onFloor skirt.js:411
+     2.01k limb xmas/teddybody.js:273
+     2.00k one blades.js:53
+     1.93k sqrt :0
+   details, who's called:
+     2.45k (anon) xmas/details_25b.js:316
+     0.82k (anon) xmas/details_25b.js:245
+     0.71k update xmas/details_fx.js:53
+     0.71k (anon) xmas/details_25.js:404
+     0.52k (anon) xmas/details_25.js:495
+     0.40k (anon) xmas/details_25b.js:380
+     0.33k (anon) xmas/details_more3.js:119
+     0.20k (anon) xmas/details_25.js:235
+     0.17k (anon) xmas/details_more2.js:210
+     0.15k (anon) xmas/details_more3.js:96
+     0.13k (anon) xmas/details_more2.js:131
+     0.13k (anon) xmas/details_more3.js:63
+     0.12k (anon) xmas/details_25.js:274
+     0.12k (anon) xmas/details_25b.js:207
+     0.12k (anon) xmas/details_more3.js:40
+     0.09k (anon) xmas/details_25.js:315
+     0.09k (anon) xmas/details_25.js:533
+     0.08k (anon) xmas/details_25.js:573
+     0.05k (anon) xmas/details_25b.js:358
+     0.05k (anon) xmas/details_25.js:607
+     0.05k (anon) xmas/details_25b.js:157
+     0.05k (anon) xmas/details_more2.js:197
+     0.05k (anon) xmas/details_more3.js:50
+     0.05k (anon) xmas/details_air.js:27
+     0.05k (anon) xmas/details_25.js:429
+     0.04k (anon) xmas/details_more3.js:99
+     0.04k (anon) xmas/details_25.js:81
+     0.04k (anon) xmas/details_25b.js:120
+     0.03k (anon) xmas/details_more3.js:188
+     0.03k (anon) xmas/details_air.js:31
+   details, chains:
+     1.90k (anon) xmas/details_25b.js:316
+     0.71k update xmas/details_fx.js:53
+     0.52k (anon) xmas/details_25b.js:245
+     0.50k (anon) xmas/details_25b.js:316 < hypot quiet.js:12
+     0.42k (anon) xmas/details_25.js:404
+     0.39k (anon) xmas/details_25b.js:380
+     0.38k (anon) xmas/details_25.js:495
+     0.32k (anon) xmas/details_more3.js:119 < outOf xmas/clearof.js:13 < carAt xmas/clearof.js:5
+     0.26k (anon) xmas/details_25b.js:245 < turn xmas/lot.js:36
+     0.19k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396
+     0.15k (anon) xmas/details_more2.js:210
+     0.15k (anon) xmas/details_25.js:495 < hypot quiet.js:12
+     0.13k (anon) xmas/details_more2.js:131
+     0.13k (anon) xmas/details_more3.js:96
+     0.12k (anon) xmas/details_25b.js:207
+     0.11k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396 < hypot quiet.js:12
+     0.09k (anon) xmas/details_25.js:315
+     0.09k (anon) xmas/details_25.js:235
+     0.09k (anon) xmas/details_25.js:274
+     0.09k (anon) xmas/details_25.js:533
+     0.08k (anon) xmas/details_25.js:573
+     0.08k (anon) xmas/details_25.js:235 < who xmas/details_25.js:48
+     0.08k (anon) xmas/details_more3.js:63 < set xmas/details_25b.js:282
+     0.07k (anon) xmas/details_more3.js:40
+     0.05k (anon) xmas/details_25b.js:358
+     0.05k (anon) xmas/details_25.js:607 < who xmas/details_25.js:48
+     0.05k (anon) xmas/details_25b.js:157
+     0.05k (anon) xmas/details_more3.js:50
+     0.05k (anon) xmas/details_more3.js:63
+     0.05k (anon) xmas/details_air.js:27
+     0.04k (anon) xmas/details_more3.js:99
+     0.04k (anon) xmas/details_25b.js:120
+     0.04k (anon) xmas/details_25b.js:245 < hypot quiet.js:12
+     0.04k (anon) xmas/details_25.js:429
+     0.03k (anon) xmas/details_25.js:235 < filter :0
+     0.03k (anon) xmas/details_25b.js:316 < min :0
+     0.03k (anon) xmas/details_more2.js:197 < set xmas/details_sound.js:160
+     0.03k (anon) xmas/details_more3.js:188
+     0.03k (anon) xmas/details_air.js:31
+     0.03k (anon) xmas/details_more3.js:40 < hypot quiet.js:12
+rb_q2 120s WINDOW 2: 1175 pictures, 259k a picture in all, details 10.2k; {"n":1175,"done":true,"left":0,"t":105.36214444446247,"work":428,"ups":68,"on":52,"kept":true,"still":"done"}
+   everybody:
+     18.27k among levels/park_trees.js:108
+     6.70k update character.js:480
+     6.62k advance gait.js:255
+     6.48k XRRigidTransform http://localhost:36087/__iwer.js:2833
+     4.91k projectObject 3:30184
+     4.74k road xmas/traffic.js:67
+     4.73k finger bodyquick.js:6
+     4.67k fits xmas/details_core.js:138
+     4.43k update1 foods.js:730
+     4.13k syncDraw foods.js:594
+     4.11k update rig.js:916
+     4.05k hypot quiet.js:12
+     3.97k copies occlude.js:182
+     3.51k lay occlude.js:144
+     3.15k Rig.hemStep hemquick.js:6
+     3.00k oneFood xmas/reach.js:103
+     2.90k (anon) quality.js:461
+     2.86k next :0
+     2.81k solveLegs gait.js:589
+     2.70k onFloor skirt.js:411
+     2.62k place xmas/details_core.js:154
+     2.49k pose motion.js:166
+     2.37k solve xmas/teddybody.js:248
+     2.06k sqrt :0
+     1.96k limb xmas/teddybody.js:273
+   details, who's called:
+     2.19k (anon) xmas/details_25b.js:316
+     1.65k (anon) xmas/details_25b.js:245
+     0.98k update xmas/details_fx.js:53
+     0.67k (anon) xmas/details_25.js:404
+     0.59k (anon) xmas/details_25.js:495
+     0.53k (anon) xmas/details_25b.js:380
+     0.40k (anon) xmas/details_more3.js:119
+     0.31k (anon) xmas/details_25.js:235
+     0.29k (anon) xmas/details_more3.js:63
+     0.23k (anon) xmas/details_more2.js:210
+     0.20k (anon) xmas/details_more3.js:40
+     0.19k (anon) xmas/details_more2.js:90
+     0.19k (anon) xmas/details_25.js:274
+     0.14k (anon) xmas/details_25.js:533
+     0.11k (anon) xmas/details_more3.js:96
+     0.10k (anon) xmas/details_25.js:315
+     0.10k (anon) xmas/details_25.js:607
+     0.10k (anon) xmas/details_more3.js:70
+     0.10k (anon) xmas/details_more3.js:208
+     0.08k (anon) xmas/details_25.js:343
+     0.08k (anon) xmas/details_more2.js:193
+     0.08k (anon) xmas/details_more2.js:197
+     0.07k (anon) xmas/details_25b.js:358
+     0.07k (anon) xmas/details_25.js:573
+     0.07k (anon) xmas/details_25b.js:436
+     0.07k (anon) xmas/details_25b.js:207
+     0.07k (itself)
+     0.07k (anon) xmas/details_25b.js:120
+     0.05k (anon) xmas/details_more3.js:99
+     0.05k (anon) xmas/details_25b.js:157
+   details, chains:
+     1.54k (anon) xmas/details_25b.js:316
+     1.14k (anon) xmas/details_25b.js:245
+     0.98k update xmas/details_fx.js:53
+     0.65k (anon) xmas/details_25b.js:316 < hypot quiet.js:12
+     0.48k (anon) xmas/details_25b.js:380
+     0.41k (anon) xmas/details_25.js:495
+     0.37k (anon) xmas/details_more3.js:119 < outOf xmas/clearof.js:13 < carAt xmas/clearof.js:5
+     0.31k (anon) xmas/details_25.js:404
+     0.28k (anon) xmas/details_25b.js:245 < turn xmas/lot.js:36
+     0.22k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396
+     0.19k (anon) xmas/details_more2.js:210
+     0.18k (anon) xmas/details_25.js:495 < hypot quiet.js:12
+     0.18k (anon) xmas/details_more3.js:63
+     0.14k (anon) xmas/details_25.js:533
+     0.14k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396 < hypot quiet.js:12
+     0.14k (anon) xmas/details_more3.js:40
+     0.11k (anon) xmas/details_25.js:274
+     0.11k (anon) xmas/details_more3.js:96
+     0.10k (anon) xmas/details_25.js:235 < filter :0
+     0.10k (anon) xmas/details_25b.js:245 < turn xmas/details_25b.js:243 < turn xmas/lot.js:36
+     0.10k (anon) xmas/details_25.js:315
+     0.10k (anon) xmas/details_25.js:607
+     0.10k (anon) xmas/details_25.js:235 < who xmas/details_25.js:48
+     0.10k (anon) xmas/details_more2.js:90 < set xmas/details_sound.js:160
+     0.10k (anon) xmas/details_more3.js:70
+     0.08k (anon) xmas/details_25.js:343
+     0.08k (anon) xmas/details_more3.js:63 < set xmas/details_25b.js:282
+     0.08k (anon) xmas/details_more2.js:197 < set xmas/details_sound.js:160
+     0.07k (anon) xmas/details_25.js:573
+     0.07k (anon) xmas/details_25b.js:207
+     0.07k (itself)
+     0.07k (anon) xmas/details_25b.js:245 < hypot quiet.js:12
+     0.07k (anon) xmas/details_25b.js:120
+     0.07k (anon) xmas/details_more3.js:208
+     0.05k (anon) xmas/details_25b.js:358
+     0.05k (anon) xmas/details_more3.js:99
+     0.05k (anon) xmas/details_more2.js:193
+     0.05k (anon) xmas/details_25b.js:157
+     0.05k (anon) xmas/details_more3.js:187
+     0.05k (anon) xmas/details_more3.js:199
+rb_q2 140s WINDOW 3: 1202 pictures, 208k a picture in all, details 9.4k; {"n":1202,"done":true,"left":0,"t":125.51364444446239,"work":428,"ups":68,"on":37,"kept":true,"still":"done"}
+   everybody:
+     18.22k among levels/park_trees.js:108
+     7.08k XRRigidTransform http://localhost:36087/__iwer.js:2833
+     4.85k update1 foods.js:730
+     4.63k copies occlude.js:182
+     4.47k update character.js:480
+     4.40k syncDraw foods.js:594
+     4.10k solveLegs gait.js:589
+     4.06k projectObject 3:30184
+     3.94k advance gait.js:255
+     3.56k hypot quiet.js:12
+     3.46k road xmas/traffic.js:67
+     3.33k ground greens_sandybay.js:67
+     3.13k pose motion.js:166
+     3.12k finger bodyquick.js:6
+     3.02k oneFood xmas/reach.js:103
+     2.84k update rig.js:916
+     2.68k (anon) quality.js:461
+     2.32k fromBufferAttribute 3:4645
+     2.20k push :0
+     2.04k mound occlude.js:121
+     1.85k add 3:4076
+     1.76k onFloor skirt.js:411
+     1.61k sqrt :0
+     1.60k (anon) xmas/details_25b.js:316
+     1.56k Rig.hemStep hemquick.js:6
+   details, who's called:
+     2.21k (anon) xmas/details_25b.js:316
+     1.21k (anon) xmas/details_25b.js:245
+     1.09k update xmas/details_fx.js:53
+     0.73k (anon) xmas/details_25.js:404
+     0.53k (anon) xmas/details_25b.js:380
+     0.51k (anon) xmas/details_25.js:495
+     0.45k (anon) xmas/details_more3.js:119
+     0.21k (anon) xmas/details_more3.js:40
+     0.19k (anon) xmas/details_more2.js:90
+     0.19k (anon) xmas/details_more3.js:70
+     0.17k (anon) xmas/details_25.js:274
+     0.17k (anon) xmas/details_more2.js:210
+     0.15k (anon) xmas/details_25.js:533
+     0.13k (anon) xmas/details_25.js:235
+     0.12k (anon) xmas/details_more3.js:50
+     0.12k (anon) xmas/details_more3.js:96
+     0.11k (anon) xmas/details_more3.js:99
+     0.11k (anon) xmas/details_more3.js:63
+     0.11k (anon) xmas/details_25b.js:157
+     0.09k (anon) xmas/details_25.js:343
+     0.08k (anon) xmas/details_25.js:573
+     0.07k (anon) xmas/details_25b.js:358
+     0.07k (anon) xmas/details_25.js:315
+     0.07k (anon) xmas/details_more3.js:189
+     0.05k (anon) xmas/details_25.js:607
+     0.05k (anon) xmas/details_25b.js:207
+     0.05k (anon) xmas/details_more2.js:131
+     0.05k (anon) xmas/details_more3.js:188
+     0.04k (anon) xmas/details_more3.js:190
+     0.03k (itself)
+   details, chains:
+     1.60k (anon) xmas/details_25b.js:316
+     1.09k update xmas/details_fx.js:53
+     0.69k (anon) xmas/details_25b.js:245
+     0.55k (anon) xmas/details_25b.js:316 < hypot quiet.js:12
+     0.51k (anon) xmas/details_25b.js:380
+     0.42k (anon) xmas/details_25b.js:245 < turn xmas/lot.js:36
+     0.41k (anon) xmas/details_more3.js:119 < outOf xmas/clearof.js:13 < carAt xmas/clearof.js:5
+     0.32k (anon) xmas/details_25.js:404
+     0.28k (anon) xmas/details_25.js:495
+     0.27k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396
+     0.23k (anon) xmas/details_25.js:495 < hypot quiet.js:12
+     0.15k (anon) xmas/details_more3.js:70
+     0.13k (anon) xmas/details_25.js:533
+     0.13k (anon) xmas/details_more2.js:210
+     0.12k (anon) xmas/details_more3.js:96
+     0.12k (anon) xmas/details_25.js:404 < step xmas/details_25.js:396 < hypot quiet.js:12
+     0.11k (anon) xmas/details_more3.js:99
+     0.11k (anon) xmas/details_more3.js:40 < room.floorAt levels/sandybay.js:1398 < height levels/park.js:304 < mine.N.gather xmas/park_deck.js:43 < gather levels/park_near.js:23
+     0.09k (anon) xmas/details_25b.js:157
+     0.09k (anon) xmas/details_more3.js:50
+     0.08k (anon) xmas/details_25.js:573
+     0.08k (anon) xmas/details_25.js:235
+     0.08k (anon) xmas/details_25.js:274
+     0.08k (anon) xmas/details_25.js:343
+     0.07k (anon) xmas/details_25.js:315
+     0.07k (anon) xmas/details_more3.js:63
+     0.07k (anon) xmas/details_more3.js:189
+     0.07k (anon) xmas/details_25b.js:245 < hypot quiet.js:12
+     0.05k (anon) xmas/details_25b.js:358
+     0.05k (anon) xmas/details_25b.js:207
+     0.05k (anon) xmas/details_more2.js:90 < set xmas/details_sound.js:160
+     0.05k (anon) xmas/details_more2.js:131
+     0.05k (anon) xmas/details_more3.js:40
+     0.05k (anon) xmas/details_more3.js:188
+     0.04k (anon) xmas/details_more2.js:90 < (anon) xmas/details_fx.js:70
+     0.04k (anon) xmas/details_25.js:235 < filter :0
+     0.04k (anon) xmas/details_25.js:607 < who xmas/details_25.js:48
+     0.04k (anon) xmas/details_more2.js:90 < smooth xmas/details_core.js:21
+     0.04k (anon) xmas/details_more3.js:63 < set xmas/details_25b.js:282
+     0.04k (anon) xmas/details_more3.js:190
+rb_q2 141s PROBLEMS 1 warning sharper: strips could not be checked
