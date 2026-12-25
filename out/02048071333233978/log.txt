@@ -1,0 +1,18 @@
+ou1 56s OV front draws 318 tris 763236 over 1.913 top 255 calls 310 0 0.446 0.35 0.125 0.046 0.017 0.008 0.004 0.002 0.001 0 0
+ou1 61s OV bed draws 318 tris 748092 over 2.596 top 255 calls 310 0 0.266 0.363 0.124 0.118 0.07 0.036 0.015 0.005 0.002 0.001 0.001
+ou1 64s OV bednear draws 309 tris 736890 over 2.532 top 255 calls 301 0 0.344 0.272 0.228 0.073 0.041 0.024 0.011 0.004 0.001 0 0.001
+ou1 67s OV drive draws 319 tris 746684 over 2.294 top 255 calls 311 0 0.459 0.281 0.18 0.051 0.014 0.008 0.004 0.001 0 0 0.003
+ou1 69s OV privet draws 146 tris 281003 over 1.968 top 255 calls 141 0 0.384 0.419 0.117 0.066 0.01 0.003 0.001 0 0 0 0.001
+ou1 72s OV porch draws 277 tris 674970 over 2.508 top 255 calls 269 0 0.31 0.277 0.296 0.062 0.029 0.015 0.006 0.002 0 0 0.004
+ou1 74s OV deck draws 153 tris 267208 over 2.19 top 255 calls 148 0 0.403 0.351 0.109 0.081 0.03 0.015 0.005 0.002 0.001 0.001 0.003
+ou1 76s OV lawn draws 131 tris 221668 over 1.917 top 255 calls 127 0 0.409 0.459 0.076 0.026 0.012 0.005 0.002 0.001 0.001 0.001 0.007
+ou1 77s OV jasmine draws 113 tris 180493 over 2.084 top 88 calls 109 0 0.325 0.456 0.115 0.051 0.034 0.013 0.005 0.002 0.001 0 0
+ou1 79s OV strip draws 148 tris 256157 over 1.87 top 170 calls 144 0 0.351 0.5 0.107 0.025 0.012 0.003 0.001 0 0 0 0
+ou1 80s OV stripnear draws 111 tris 155734 over 2.189 top 9 calls 110 0 0.154 0.586 0.195 0.051 0.011 0.002 0.001 0 0 0 0
+ou1 82s OV streetl draws 112 tris 195076 over 2.737 top 12 calls 112 0 0.456 0.146 0.061 0.085 0.116 0.086 0.037 0.01 0.003 0.001 0
+ou1 83s OV streetr draws 105 tris 161886 over 1.594 top 14 calls 105 0 0.55 0.359 0.055 0.025 0.006 0.003 0.001 0 0 0 0
+ou1 84s OV over draws 94 tris 139293 over 1.728 top 10 calls 94 0 0.474 0.363 0.136 0.019 0.004 0.003 0 0 0 0 0
+ou1 86s OV lounge draws 203 tris 431764 over 3.541 top 255 calls 199 0 0.025 0.432 0.188 0.156 0.093 0.063 0.034 0.006 0.001 0 0.002
+ou1 87s OV overnear draws 76 tris 104481 over 1.627 top 9 calls 76 0 0.64 0.124 0.21 0.021 0.003 0.001 0 0 0 0 0
+ou1 87s rest [null,32]
+ou1 87s PROBLEMS 1 warning sharper: strips could not be checked
