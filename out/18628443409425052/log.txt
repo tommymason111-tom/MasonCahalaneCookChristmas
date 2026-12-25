@@ -1,1 +1,6 @@
 cf7 0s python there after 0 s, cores 4
+cf7 723s [   4.8] hall built
+[ 721.8] done sandybay (792, 864, 3)
+cf7 723s back sandybay.npy 4105856
+cf7 723s done in 723 s
+cf7 723s no errors
