@@ -1,0 +1,103 @@
+ga_2 10s console sharper: strips could not be checked
+ga_2 18s up {"state":"here","ms":8871,"worst":18.9,"over40":0,"head":1.62}
+ga_2 19s shirley 0 glass | Get a tall glass | took
+ga_2 19s shirley 0 glass | Stand it on the black mat | stood
+ga_2 20s shirley 1 ice | Lift the lid off the ice | opened
+ga_2 20s shirley 1 ice | Pick up the ice scoop | took
+ga_2 21s shirley 1 ice | Push the scoop into the ice | scooped 7
+ga_2 21s shirley 1 ice | Tip it into the glass | tipped 3,3
+ga_2 22s shirley 1 ice | Tip it into the glass | tipped 0,7
+ga_2 22s shirley 2 pour | Pick up the grenadine (the red syrup) | took
+ga_2 23s shirley 2 pour | Tip it over the glass | half 0.50
+ga_2 23s shirley 2 pour | Keep pouring... | poured
+ga_2 23s shirley 3 pour |  | waiting
+ga_2 24s shirley 3 pour | Open the tall fridge | opened
+ga_2 24s shirley 3 pour | Pick up the ginger ale | took
+ga_2 25s shirley 3 pour | Take the top off | popped by tipping
+ga_2 25s shirley 3 pour | Keep pouring... | half 0.51
+ga_2 26s shirley 3 pour | Keep pouring... | poured
+ga_2 26s shirley 4 stir |  | waiting
+ga_2 26s shirley 4 stir | Put the ginger ale down first | let go left
+ga_2 26s shirley 4 stir | Pick up the long spoon | took
+ga_2 27s shirley 4 stir | Put the spoon in the glass | stirred 0.92
+ga_2 27s shirley 4 stir | Stir: round and round | stirred 0.00
+ga_2 27s shirley 5 drop |  | waiting
+ga_2 27s shirley 5 drop | Put the long spoon down first | let go left
+ga_2 28s shirley 5 drop | Pick up a slice of lime | took
+ga_2 28s shirley 5 drop | Put it on the edge of the glass | dropped
+ga_2 28s shirley 5 drop | Pick up a cherry | took
+ga_2 29s shirley 5 drop | Drop it on the top | dropped
+ga_2 29s shirley 6  | There you are: a Shirley Temple! | took
+ga_2 29s shirley MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":0.99,"on":["limeslice","cherry"],"cubes":7,"worst":11.9,"over40":0,"avg":3.4,"frames":1265}
+ga_2 30s snowball 0 glass | Get a tall glass | took
+ga_2 31s snowball 0 glass | Stand it on the black mat | stood
+ga_2 31s snowball 1 ice | Lift the lid off the ice | opened
+ga_2 32s snowball 1 ice | Pick up the ice scoop | took
+ga_2 32s snowball 1 ice | Push the scoop into the ice | scooped 7
+ga_2 33s snowball 1 ice | Tip it into the glass | tipped 3,3
+ga_2 33s snowball 1 ice | Lovely! That's plenty | tipped 0,7
+ga_2 34s snowball 2 pour | Pick up the advocaat (the yellow one) | took
+ga_2 34s snowball 2 pour | Tip it over the glass | half 0.50
+ga_2 35s snowball 2 pour | Keep pouring... | poured
+ga_2 35s snowball 3 pour |  | waiting
+ga_2 35s snowball 3 pour | Put the advocaat down first | let go left
+ga_2 36s snowball 3 pour | Pick up the lime juice | took
+ga_2 36s snowball 3 pour | Tip it over the glass | half 0.51
+ga_2 37s snowball 3 pour | Keep pouring... | poured
+ga_2 37s snowball 4 pour |  | waiting
+ga_2 37s snowball 4 pour | Open the tall fridge | opened
+ga_2 38s snowball 4 pour | Pick up the lemonade | took
+ga_2 38s snowball 4 pour | Take the top off | popped by tipping
+ga_2 38s snowball 4 pour | Keep pouring... | half 0.51
+ga_2 39s snowball 4 pour | Keep pouring... | poured
+ga_2 39s snowball 5 stir |  | waiting
+ga_2 39s snowball 5 stir | Put the lemonade down first | let go left
+ga_2 39s snowball 5 stir | Pick up the long spoon | took
+ga_2 40s snowball 5 stir | Put the spoon in the glass | stirred 0.92
+ga_2 41s snowball 5 stir | Stir: round and round | stirred 0.00
+ga_2 41s snowball 6 drop |  | waiting
+ga_2 41s snowball 6 drop | Put the long spoon down first | let go left
+ga_2 41s snowball 6 drop | Pick up a cherry | took
+ga_2 41s snowball 6 drop | Put it on the edge of the glass | dropped
+ga_2 42s snowball 7  | There you are: a snowball! | took
+ga_2 42s snowball MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":1,"on":["cherry"],"cubes":7,"worst":10.7,"over40":0,"avg":3.2,"frames":1404}
+ga_2 43s pinacolada 0 glass | Get the big curvy glass | took
+ga_2 43s pinacolada 0 glass | Stand it on the black mat | stood
+ga_2 44s pinacolada 1 ice | Lift the lid off the ice | opened
+ga_2 44s pinacolada 1 ice | Pick up the ice scoop | took
+ga_2 45s pinacolada 1 ice | Push the scoop into the ice | scooped 7
+ga_2 45s pinacolada 1 ice | Tip it into the blender | tipped 3,3
+ga_2 46s pinacolada 1 ice | Tip it into the blender | tipped 0,7
+ga_2 46s pinacolada 2 optic | Pick up the blender jug | took
+ga_2 47s pinacolada 2 optic | Push it up under the white rum | measured
+ga_2 47s pinacolada 3 pour |  | waiting
+ga_2 47s pinacolada 3 pour | Put the ice scoop down first | let go left
+ga_2 47s pinacolada 3 pour | Pick up the coconut cream | took
+ga_2 48s pinacolada 3 pour | Tip it over the blender | half 0.50
+ga_2 49s pinacolada 3 pour | Keep pouring... | poured
+ga_2 49s pinacolada 4 pour |  | waiting
+ga_2 49s pinacolada 4 pour | Open the tall fridge | opened
+ga_2 50s pinacolada 4 pour | Pick up the pineapple juice | took
+ga_2 50s pinacolada 4 pour | Tip it over the blender | half 0.51
+ga_2 51s pinacolada 4 pour | Keep pouring... | poured
+ga_2 51s pinacolada 5 lid |  | waiting
+ga_2 51s pinacolada 5 lid | Put the pineapple juice down first | let go left
+ga_2 51s pinacolada 5 lid | Pick up the blender's lid | took
+ga_2 51s pinacolada 5 lid | Put the lid on the blender | lid true
+ga_2 51s pinacolada 5  | Press the green button | pressed
+ga_2 52s pinacolada 5  | Stand back: it's noisy | waited
+ga_2 52s pinacolada 5  | Stand back: it's noisy | waited
+ga_2 53s pinacolada 5  | Stand back: it's noisy | waited
+ga_2 53s pinacolada 6 strain |  | waiting
+ga_2 53s pinacolada 6 strain | Pull the lid off | off
+ga_2 54s pinacolada 6 strain | Pick up the blender jug | took
+ga_2 54s pinacolada 6 strain | Pour it into the glass | half 0.50
+ga_2 55s pinacolada 6 strain | Keep pouring... | poured
+ga_2 55s pinacolada 7 drop |  | waiting
+ga_2 55s pinacolada 7 drop | Pick up a wedge of pineapple | took
+ga_2 56s pinacolada 7 drop | Put it on the edge of the glass | dropped
+ga_2 56s pinacolada 7 drop | Pick up a little umbrella | took
+ga_2 56s pinacolada 7 drop | Drop it into the glass | dropped
+ga_2 56s pinacolada 8  | There you are: a piña colada! | took
+ga_2 56s pinacolada MADE {"M":false,"done":1,"held":["barDrink_w36",null],"full":0.86,"on":["pinewedge","umbrella"],"cubes":0,"worst":12.2,"over40":0,"avg":3.2,"frames":1693}
+ga_2 57s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,0 +1,2 @@
+ga_6 12s console sharper: strips could not be checked
+ga_6 20s up {"state":"here","ms":9303,"worst":22.2,"over40":0,"head":1.42}
