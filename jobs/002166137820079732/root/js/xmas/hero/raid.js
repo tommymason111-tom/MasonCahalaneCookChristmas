@@ -13,6 +13,7 @@
 //            It's in R.L and f.mind till set.onDone(f, how); then it's counted.   extras: M.says(key, o) instead of the robots' lines ('raid.done', 'raid.arm'...), M.sound(id, at, k) instead of their noises ('clank' 'wreck' 'cut' 'creak' 'swipe' 'die'...), M.over(how), M.jeers [words]
 //   R.army   army.js's Army(R):  load()   turn() -> true: it's theirs, not the robots' (never the very first)   more: how many still to come   update(dt) after the minds, before the sets   away() the suit's off, off they go   clear() gone at once   won() -> true: said its own piece   dispose()
 //   R.hurt(amount 0 to 1, from) something's hit him      R.strike(M) it's swung: was he there?      R.P.blow(at, null, r, k) a bang: whoever of them is near it (nobody else, ever)      R.gore kept, on to begin with; R.goreToggle()
+//   R.land(out, n) somewhere for the next of them to turn up, with room and sky over it; n, how many goes it's had: in front of him, then all the way round, then the lawn, then the road. Never give one up: ask again in a second (R.open(x, z) is there room just there?)
 // Nobody the first minute. Then one, a rest, then two, three, and up to five with a big one among them; never more than two at him at once. Beaten? The suit runs down for a few seconds, they stand and jeer, and he's full again: nothing's lost.
 // IN THE HEADSET nothing's ever done to what you see: being hit is a buzz, a noise, sparks on your hands and your power. None of them comes nearer than arm's length, and one behind you growls, with an arrow to say where.
 import * as THREE from 'three';
@@ -87,9 +88,11 @@ export class Raid {
     if (this.army && this.met && this.army.turn()) { this.fighting = this.theirs = this.mixed = true; this.v++; return; } this.theirs = false;
     const first = !this.met; this.wave++; this.fighting = true; this.v++; const lot = first ? ['walker'] : LOTS[Math.min(this.wave, LOTS.length) - 1].slice(this.easy > 1 && this.wave > 2 ? 1 : 0); this.due.length = 0; let t = 0.1; for (const k of lot) { this.due.push({ k, t, easy: first || this.wave === 1 }); t += rnd(1.3, 2.4); }
     if (this.H.o.hud && this.H.o.hud.toast) this.H.o.hud.toast(lot.includes('big') ? `Clatterjacks! ${lot.length} of them, and one's a Thumpjack` : lot.length > 1 ? `Clatterjacks! ${lot.length} of them` : 'A Clatterjack! It\'s after you', 2.6); this.H.say('raid.come'); }
+  // (somewhere for the next of them, whoever they are: n, how many goes it's had already)
+  land(o, n = 0, d0 = 6.5, d1 = 11) { return n < 2 ? this.spot(this.up ? 9 : d0, d1, o) : this.spot(this.up ? 6 : 4, 16, o, 3.15) || (n > 2 && this.lawn(o)) || (n > 3 && this.road(o)); }
   arrive(q) {
     // (nowhere to land in front of him? Then all the way round him, nearer and further; then the lawn; then anywhere at all with sky over it, the road as well. It keeps on till it's down: none of them's ever lost, and the arrow says where)
-    const H = this.H, fly = q.k === 'flyer', o = _p, n = q.n || 0, ok = (q.easy && !this.met && this.lawn(o)) || (n < 2 ? this.spot(this.up ? 9 : 6.5, 11, o) : this.spot(this.up ? 6 : 4, 16, o, 3.15) || (n > 2 && this.lawn(o)) || (n > 3 && this.road(o))); if (!ok) { q.t = 0.8; q.n = n + 1; return; }
+    const H = this.H, fly = q.k === 'flyer', o = _p, n = q.n || 0, ok = (q.easy && !this.met && this.lawn(o)) || this.land(o, n); if (!ok) { q.t = 0.8; q.n = n + 1; return; }
     const f = this.F.spawn(q.k, o.x, o.z, Math.atan2(H.eye.x - o.x, H.eye.z - o.z)); if (!f) { q.t = 3; return; } this.due.splice(this.due.indexOf(q), 1); const M = this.add(new this.Mind(this, f, q.k, q.easy));
     // (down out of the sky; or, now and then, over the fence from further off)
     if (!fly && !q.easy && Math.random() < 0.4 && !this.up) { for (let i = 0; i < 12; i++) { const a = Math.atan2(o.x - H.eye.x, o.z - H.eye.z) + rnd(-0.5, 0.5), d = rnd(16, 24), x = H.eye.x + Math.sin(a) * d, z = H.eye.z + Math.cos(a) * d; if (!this.open(x, z)) continue; f.pos.set(x, H.body.floor(x, z), z); if (M.leap(o)) { this.din('spot', f.pos, 1); return; } } }
@@ -140,6 +143,6 @@ export class Raid {
     if (this.army) this.army.update(dt); for (const S of this.sets) S.update(dt); }
   // left miles behind? It jumps in again near you, once you've slowed down
   far(M, dt) { if (!this.H.on || M.out || this.inside) return; const d = M.d; if (d < 38) { M.farT = 0; return; } if ((M.farT += dt) < 3 || this.H.body.vel.length() > 14 || this.under > 30 || !this.spot(8, 12, _p)) return; M.farT = 0; const p = M.f.pos; p.set(_p.x, _p.y + 30, _p.z); M.vy = M.fly ? -9 : -15; M.set('drop'); this.din('drop', _a.copy(_p).setY(_p.y + 8), 0.8); }
-  won() { this.fighting = false; if (!this.came) { this.wait = 6; this.v++; return; } this.wait = rnd(38, 55); if (this.easy > 0) this.easy -= 0.5; this.v++; this.din('win', null, 0.8); if (!(this.theirs && this.army && this.army.won && this.army.won())) this.H.say('raid.win', { must: true }); if (this.wave > 1) this.H.noise('cheer', this.near(), 0.6); }
+  won() { this.fighting = false; if (!this.came) { this.wait = 6; if (this.army) this.army.on = false; this.v++; return; } this.wait = rnd(38, 55); if (this.easy > 0) this.easy -= 0.5; this.v++; this.din('win', null, 0.8); if (!(this.theirs && this.army && this.army.won && this.army.won())) this.H.say('raid.win', { must: true }); if (this.wave > 1) this.H.noise('cheer', this.near(), 0.6); }
 }
 const _p = V(), JEERS = ['HA. HA. HA.', 'IS THAT IT?', 'NICE TIGHTS.', 'BATTERIES LOW?', 'SIT DOWN, BIG LAD.', 'WE ARE NOT IMPRESSED.'];
