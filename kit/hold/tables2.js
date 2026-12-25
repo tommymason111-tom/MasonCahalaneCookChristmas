@@ -1,0 +1,8 @@
+(() => { const J = (o) => JSON.stringify(o), out = [], D = HAND();
+ const slab = (h, t, e) => (p) => Math.max(h - p[1], e - p[0], p[1] - h - t);
+ for (const t of [0.004, 0.01, 0.018, 0.028, 0.04, 0.055]) out.push('under ' + t + ' ' + J(fit(slab(0, t, 0.006), { goal: [0.024, t + 0.009, -0.004], pull: 40, max: 0.4 })));
+ const card = (f0, t, e) => (p) => Math.max(e - p[1], f0 - p[0], p[0] - f0 - t);
+ for (const t of [0.004, 0.009, 0.015, 0.026, 0.05]) { let b = null; for (let f0 = 0.014; f0 <= 0.05; f0 += 0.006) { const s = card(f0, t, 0.012), r = fit(s, { goal: [f0 - 0.009, 0.034, 0.004], pull: 25 }); const sc = r.sc + r.ts; if (!b || sc > b.sc2) b = { ...r, sc2: sc, f0: +f0.toFixed(3) }; } out.push('card ' + t + ' ' + J(b)); }
+ const ball = (c, R) => (p) => Math.hypot(p[0]-c[0], p[1]-c[1], p[2]-c[2]) - R;
+ for (const R of [0.002, 0.005, 0.009, 0.014, 0.02, 0.027]) { let b = null; for (let x = 0.03; x <= 0.062; x += 0.008) for (let y = 0.03; y <= 0.071; y += 0.008) for (const z of [-0.004, 0.008]) { const s = ball([x, y, z], R), q = fit(s, { nothumb: true }); if (q.palm < 0 || q.index < 0.3 || q.index > 0.75) continue; let m = 1; for (const p of D.C.index[Math.round(q.index * 50)]) m = Math.min(m, s(p)); if (m > 0.002) continue; const r = fit(s, { goal: [x - R * 0.8 - 0.004, y + 0.003, z - 0.002], pull: 30, fixed: { index: q.index, middle: Math.min(q.middle, q.index + 0.06), ring: q.index + 0.12, pinky: q.index + 0.18 } }); const sc = r.ts - 0.4 * Math.abs(q.index - 0.5); if (!b || sc > b.sc2) b = { ...r, sc2: +sc.toFixed(2), c: [x, y, z].map(k => +k.toFixed(3)) }; } out.push('tips ' + R + ' ' + J(b)); }
+ return out.join('\n'); })()
