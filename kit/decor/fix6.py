@@ -2,10 +2,6 @@ def edit(f, subs):
     t=open(f).read()
     for a,b in subs: assert t.count(a)==1,(f,t.count(a),a[:90]); t=t.replace(a,b)
     open(f,'w').write(t)
-edit('kit.py',[
- ("J.sort(key=lambda i: (D.B[i]['small'], D.B[i]['k'][0] in (LEAF, TINSEL)))","hasattr(D, 'items') or J.sort(key=lambda i: (D.B[i]['small'], D.B[i]['k'][0] in (LEAF, TINSEL)))      # (the park's own order: park.py)"),
- ("        k = b['k'][0]\n        if k in (LEAF, TINSEL, LIT): continue","        k = b['k'][0]\n        if k in (LEAF, TINSEL, LIT) or b.get('lv') == 6: continue"),
-])
 edit('park.py',[
  ("# ---------------------------------------------------------------- the things people put up\nD = None\n",'''# ---------------------------------------------------------------- the things people put up
 class Round(Deck):
