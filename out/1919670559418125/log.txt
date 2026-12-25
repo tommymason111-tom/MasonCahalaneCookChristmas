@@ -1,1 +1,21 @@
 fbk1 0s python there after 0 s, cores 4
+fbk1 250s 
+fbk1 250s back sf-hob.npz 87801
+fbk1 250s back sf-hob_c.png 407262
+fbk1 250s back sf-hob_n.png 547352
+fbk1 250s back sf-oven-low.npz 22708
+fbk1 250s back sf-oven-low_c.png 28818
+fbk1 250s back sf-oven-low_n.png 74545
+fbk1 250s back sf-oven-top.npz 22659
+fbk1 250s back sf-oven-top_c.png 22605
+fbk1 250s back sf-oven-top_n.png 57595
+fbk1 250s back sf-oven.npz 84916
+fbk1 250s back sf-oven_c.png 358599
+fbk1 250s back sf-oven_n.png 418485
+fbk1 250s back v__sf-oven.png 312850
+fbk1 250s back v_sf-hob.png 136788
+fbk1 250s back v_sf-oven-low.png 21736
+fbk1 250s back v_sf-oven-top.png 22748
+fbk1 250s back v_sf-oven.png 118708
+fbk1 250s done in 250 s
+fbk1 250s no errors
