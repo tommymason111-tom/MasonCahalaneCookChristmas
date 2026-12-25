@@ -1,8 +1,0 @@
-n_reachs 12s console sharper: strips could not be checked
-n_reachs 14s console sharper: strips could not be checked
-n_reachs 23s [["details",41,true,"tubs",0,"extras","sugar,mincepie,party,globe,wardrobe,telly,cheats,scanner,wrap,shiny,suitcase,selfie,statues,scooter,plug,stars"],["inside something that opens first",[]]]
-n_reachs 23s extra wardrobe door, telly, suitcase, plug
-n_reachs 23s button party
-n_reachs 23s counts {"door":{"all":45,"oldNo":0,"nowNo":0,"lean":0},"tap":{"all":10,"oldNo":0,"nowNo":0,"lean":0},"food":{"all":37,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":63,"oldNo":4,"nowNo":0,"lean":4},"detail":{"all":40,"oldNo":1,"nowNo":0,"lean":1},"button":{"all":1,"oldNo":0,"nowNo":0,"lean":0},"extra":{"all":4,"oldNo":0,"nowNo":0,"lean":0}} checked 200
-n_reachs 23s not reachable before 5 now 0
-n_reachs 23s PROBLEMS 2 warning sharper: strips could not be checked
