@@ -1,0 +1,4 @@
+ny_gti 23s daytime                {"from":0.02,"to":0.029,"whole":{"mid":3.7,"p95":9,"p99":23,"worst":44.2},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.6},"where":[],"rooms":["wait","wait",0]}
+ny_gti 28s daytime again          {"from":0.029,"to":0.037,"whole":{"mid":3.6,"p95":10.6,"p99":17.8,"worst":26.7},"clock":{"mid":0,"p95":0.1,"p99":0.1,"worst":0.4},"where":[],"rooms":["wait","wait",0]}
+ny_gti 33s a minute in            {"from":0.049,"to":0.058,"whole":{"mid":3.4,"p95":8.8,"p99":12.7,"worst":16.3},"clock":{"mid":0,"p95":0.1,"p99":0.2,"worst":1},"where":[],"rooms":["wait","wait",0]}
+ny_gti 40s the night's file comes {"from":0.27,"to":0.286,"whole":{"mid":3.1,"p95":7,"p99":9.1,"worst":16.3},"clock":{"mid":0,"p95":0.2,"p99":1.1,"worst":6.1},"where":[[101,2.4,"ready"],[109,4,"ready"],[129,2.4,"ready"],[174,3.3,"ready"],[634,6.1,"ready"],[637,3.9,"ready"],[655,2.3,"ready"],[663,3.6,"ready"],[1161,3.1,"ready"]],"rooms":["wait","ready",0.051]}
