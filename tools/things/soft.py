@@ -184,9 +184,10 @@ class Thing:
         """a scatter cushion standing up, its front to -y: two faces plumped out, meeting at a seam, its corners drawn to points"""
         K = lambda u, v: (1 - np.abs(u) ** pts) ** full * (1 - np.abs(v) ** pts) ** full; rc = lambda u, v: 1 - corner * (np.abs(u) * np.abs(v)) ** 5
         def S(u, v, f): cu, cv = np.clip(u, -1, 1), np.clip(v, -1, 1); k = K(cu, cv); P = np.stack([cu.ravel(), cv.ravel(), 0 * cu.ravel()], 1); D = k * t / 2 + noise(P, 0.75, seed + f, 3).reshape(k.shape) * 0.012 * k + (relief(cu, cv) if relief and f < 0 else 0); return np.stack([u * w / 2 * (1 - pinch * (1 - cv * cv)) * rc(cu, cv), f * D, v * h / 2 * (1 - pinch * (1 - cu * cu)) * rc(cu, cv)], -1)
+        s.S = S
         for f, m in ((-1, n), (1, nb)):
             q = np.sin(np.linspace(-1, 1, m + 1) * math.pi / 2); q = q * 0.45 + np.linspace(-1, 1, m + 1) * 0.55; v, u = np.meshgrid(q, q, indexing='ij'); e = 0.012; ua, ub, va, vb = np.maximum(u - e, -1), np.minimum(u + e, 1), np.maximum(v - e, -1), np.minimum(v + e, 1); N = unit(np.cross(S(ub, v, f) - S(ua, v, f), S(u, vb, f) - S(u, va, f))) * -f; P = S(u, v, f); s.grid(P, np.stack([P[..., 0], P[..., 2]], -1) * uvk, stuff, N)
-        if pipe: q = np.linspace(-1, 1, n + 1)[:-1]; o = np.ones(n); u = np.r_[q, o, -q, -o]; v = np.r_[-o, q, o, -q]; P = S(u, v, -1); P[:, 1] = 0; s.cord(P, np.c_[u * (np.abs(u) > 0.99), 0 * u, v * (np.abs(v) > 0.99)], pr, pipe, cols=pc)
+        if pipe: q = np.linspace(-1, 1, n + 1); q = (np.sin(q * math.pi / 2) * 0.45 + q * 0.55 if SHEET == 'sandsheet' else q)[:-1]; o = np.ones(n); u = np.r_[q, o, -q, -o]; v = np.r_[-o, q, o, -q]; P = S(u, v, -1); P[:, 1] = 0; s.cord(P, np.c_[u * (np.abs(u) > 0.99), 0 * u, v * (np.abs(v) > 0.99)], pr, pipe, cols=pc)
         return s
     def skin(s, S, us, vs, stuff, uv=None, seam=None, out=None, tint=None, uvk=1.0, e=2e-3):
         """a soft shape S(u, v) -> points, over the lines us (across) and vs (down). seam: 'first' / 'last' if its first or last line's a seam it's gathered into (its stuff's laid from there). out: somewhere inside it, for which way it faces"""

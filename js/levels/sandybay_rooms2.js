@@ -255,7 +255,7 @@ export function polkaTable({ k, W }, x, z, w, d, h) { instead(k, 'sb-table', [x,
   k.box(w, 0.05, d, x, h - 0.025, z, 0xc08a48, { collide: true, block: true });
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.box(0.09, h - 0.05, 0.09, x + sx * (w / 2 - 0.07), (h - 0.05) / 2, z + sz * (d / 2 - 0.07), 0xc08a48);
   for (const sz of [-1, 1]) k.box(w - 0.2, 0.08, 0.03, x, h - 0.09, z + sz * (d / 2 - 0.07), 0xa8763c); });
-  tableCloth(W, 'polka', x, z, w, d, h + 0.004, 0.22, 0.4); return h + 0.004;
+  if (!stand(k, 'sb-cloth', x, h - 0.76, z, 0, { k: [w / 0.95, 1, d / 1.9] })) tableCloth(W, 'polka', x, z, w, d, h + 0.004, 0.22, 0.4); return h + 0.004;
 }
 // a CLOTH laid over a table w x d (key: its material, tile: metres to a picture): dead flat on top at y, over the edge and down by drop in soft
 // folds, each corner hanging lower in a fold of its own; its pattern runs on over the edge without a join, and it has an inside
@@ -336,7 +336,7 @@ export function nanBed({ k, W, loose }, x, zh, fd, { w = 1.6, l = 2.0 } = {}) {
   for (const s of [-1, 1]) put('satin', new THREE.BoxGeometry(0.006, 0.38, 0.48), [x + s * (w / 2 + 0.072), top - 0.115, rz], 0, 0.3);
   // pillows (white floral) against the wall, cushions propped on them
   for (const s of [-1, 1]) { const g = rbox(0.68, 0.15, 0.44, 0.07, 4); g.rotateX(fd * 0.35); put('floral', g, [x + s * 0.38, top + 0.12, Z(0.25)], 0, 0.5); } });
-  for (const [u, sz, tilt] of [[0, 0.48, 0.38]]) LZ(loose, 'soft', 'a pink corduroy cushion', 0.5, () => { const g = rbox(sz, sz * 0.92, 0.15, 0.06, 4); g.rotateX(-fd * tilt); put('cord', g, [x + u, top + 0.07 + sz * 0.42, Z(0.56)], 0, 0.25); });
+  for (const [u, sz, tilt] of [[0, 0.48, 0.38]]) LZ(loose, 'soft', 'a pink corduroy cushion', 0.5, () => { if (stand(k, 'sb-cushion-cord', x + u, top + 0.07 + sz * 0.42, Z(0.56), 0, { turn: [-fd * tilt, 0, 0] })) return; const g = rbox(sz, sz * 0.92, 0.15, 0.06, 4); g.rotateX(-fd * tilt); put('cord', g, [x + u, top + 0.07 + sz * 0.42, Z(0.56)], 0, 0.25); });
   k.blockers.push({ x0: x - w / 2 - 0.06, x1: x + w / 2 + 0.06, z0: Math.min(zh, zf), z1: Math.max(zh, zf), y1: 0.75 });
   k.colliders.push({ min: new THREE.Vector3(x - w / 2, 0, Math.min(zh, zf) + 0.05), max: new THREE.Vector3(x + w / 2, top + 0.05, Math.max(zh, zf) - 0.05) });
 }
@@ -588,6 +588,7 @@ export async function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7,
 // A PLUMP SCATTER CUSHION (upright, its faces toward ±z): soft rounded edges, both faces puffed out, a cream piping round
 // its edge, a festive band across each face (a cream stripe with little green-and-red stars), a covered button in the middle
 export function puffyCushion(k, x, y, z, col, w = 0.38, ry = 0, lean = 0) {      // (ry: which way its face turns, from +z; lean: tipped back against a sofa's back)
+  const made = { 0xc8102e: 'op-cushion-red', 0x2f6d73: 'op-cushion-teal' }[col]; if (made && w === 0.38 && stand(k, made, x, y, z, ry, { turn: [lean, 0, 0], out: true })) return;
   const t = 0.13, P2 = (g, c, pos, rot = [0, 0, 0], scl = [1, 1, 1]) => { const pg = part(g, c, pos, rot, scl); if (lean) pg.rotateX(lean); if (ry) pg.rotateY(ry); pg.translate(x, y, z); k.parts.push(pg); };
   P2(rbox(w, w, t * 0.7, 0.045, 3), col, [0, 0, 0]);                                                                   // the body
   for (const s of [-1, 1]) P2(sph(1, 16, 10), col, [0, 0, s * 0.012], [0, 0, 0], [w * 0.47, w * 0.47, t * 0.42]);  // the puffed faces

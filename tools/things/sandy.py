@@ -306,5 +306,47 @@ def decktable(t):      # its table: rattan sides wound round a frame, grey board
     for i in range(n): t.box((-X + 0.04 + W * (i + 0.5), 0, H - 0.0125), (W - 0.006, 2 * Y - 0.0805, 0.018), Stuff('paint', sl[(i * 5) % 3], 2.6), 'y', 0.0028, hide=('-z', '-y', '+y'), rnd=True)
     t.field(2 * X - 0.08, 2 * Y - 0.08, Stuff('black'), H - 0.018, 1, 'x'); t.field(2 * X - 0.06, 2 * Y - 0.06, Stuff('under', '#3a3b3d', 4), H - 0.030, 1, 'x', up=-1); return dict(ao=0.85, reach=0.22)
 
+# ------------------------------------------------------------------ the polka-dot tablecloth, and the cushions you can pick up
+@thing('sb-cloth', 'sandybay')
+def cloth(t):      # laid over the dining table: flat on top, over the edge and down 22 cm in soft folds, each corner hanging lower in a fold of its own; turned up and stitched along its hem
+    hw, hd, r, top, drop = 0.475, 0.95, 0.006, 0.7640, 0.22; pk = Stuff('polka'); E = []; s = 0.0
+    for q in range(4):      # (round its edge: a corner, then the side after it. Each point: where; which way out; how far round; how far the nearest corner; its own side)
+        cx = (hw - r) * (1 if q in (0, 3) else -1); cy = (hd - r) * (1 if q < 2 else -1); L = ((hd if q % 2 else hw) - r) * 2; d = lambda k: (math.cos(k), math.sin(k)); A = q * math.pi / 2; m = s + 0.005
+        for i in range(7): a = A + i / 6 * math.pi / 2; E.append((cx + d(a)[0] * r, cy + d(a)[1] * r, *d(a), s + i / 6 * 0.01, m, q if i < 3 else q + 0.5 if i == 3 else q + 1))
+        s += 0.01; n = round(L / 0.046); x0, y0, nx, ny = E[-1][:4]
+        for i in range(1, n): E.append((x0 - ny * L * i / n, y0 + nx * L * i / n, nx, ny, s + L * i / n, m if i / n < 0.5 else s + L + 0.005, q + 1))
+        s += L
+    E = np.array(E); bell = lambda u, k: np.exp(-(u / k) ** 2); u = np.abs(E[:, 4] - E[:, 5]); c1, c2, c = bell(u, 0.05), bell(u - 0.115, 0.055), bell(u, 0.16); g = E[:, 4] / s * math.pi * 2; wv = 0.55 * np.sin(g * 23 + 0.6) + 0.3 * np.sin(g * 37 + 2.1) + 0.25 * np.sin(g * 11 + 4); LL = drop / np.maximum(np.abs(E[:, 2]), np.abs(E[:, 3]))
+    def row(k, o, f, dn): off = o + f * (k * 0.009 + k ** 1.3 * 0.0135 * wv * (1 - c) + k * (0.052 * c1 - 0.010 * c2)); return np.stack([E[:, 0] + E[:, 2] * off, E[:, 1] + E[:, 3] * off, top - LL * k * 0.985 * (f > 0) - dn], 1)
+    R = [(0, -0.005, 0, 0), (0, 0.003, 0, 0.0014), (0.03, 0.006, 0, 0.0066), (0.36, 0.006, 1, 0), (0.70, 0.006, 1, 0), (0.925, 0.006, 1, 0), (1.0, 0.0070, 1, 0), (1.0, 0.0040, 1, -0.0015)]; P = np.array([row(*q) for q in R]); down = np.array([0, 0.008, 0.014, 0.079, 0.154, 0.2035, 0.220, 0.223])
+    Q = np.concatenate([P[:, -1:], P, P[:, :1]], 1); N = np.cross(Q[:, 2:] - Q[:, :-2], np.gradient(P, axis=0)); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-12; N *= np.sign((N * np.concatenate([np.broadcast_to(E[:, 2:4], P.shape[:2] + (2,)), np.full(P.shape[:2] + (1,), 0.6)], -1)).sum(-1, keepdims=True)); N[0] = (0, 0, 1)
+    fix = lambda uv: (tuple(np.asarray(uv).reshape(-1, 2).min(0)))
+    xs, ys = np.linspace(-hw + 0.005, hw - 0.005, 4), np.linspace(-hd + 0.005, hd - 0.005, 7); X, Y = np.meshgrid(xs, ys); uv = np.stack([X, Y], -1); t.grid(np.stack([X, Y, np.full_like(X, top)], -1), uv, pk, (0, 0, 1), at=fix(uv))
+    n = len(E)      # (each side's own pattern goes on over the edge from the top's, to the middle of the corner)
+    for q in range(4):
+        I = [i for i in range(n) if abs((E[i, 6] - q + 2) % 4 - 2) <= 0.5]; k = next((j for j in range(1, len(I)) if I[j] != I[j - 1] + 1), 0); I = I[k:] + I[:k]
+        nx, ny = round(math.cos(q * math.pi / 2)), round(math.sin(q * math.pi / 2)); a = P[2][I] @ np.array([-ny, nx, 0]); lo_ = np.linalg.norm(np.diff(P[:, I], axis=1), axis=-1); a = np.cumsum(np.r_[a[0], lo_[2]]); far = np.cumsum(np.concatenate([np.zeros((len(R), 1)), (lo_ - lo_[2]) * (u[I][1:] < 0.17)], 1), 1); far -= far[:, len(I) // 2:len(I) // 2 + 1];      # (round the corner's fold there's more cloth lower down)
+        out = (hd if nx == 0 else hw) - r + down
+        A, B = np.meshgrid(a, out); A = A + np.where(np.arange(len(R))[:, None] > 2, far, 0); uv = np.stack([A * -ny + B * nx, A * nx + B * ny], -1); t.grid(P[:, I], uv, pk, N[:, I], at=fix(uv), tint=np.where(np.arange(len(R)) == 5, 0.80, 1.0)[:, None, None] * np.ones(3))
+    return dict(floor=False, ao=0.45, reach=0.12)
+
+@thing('sb-cushion-cord', 'sandybay')
+def cushion_cord(t): c = Stuff('cordu', '#cc9294', 1.5); t.pillow(0.485, 0.450, 0.165, c, Stuff('cord', '#b07a7e'), 12, 8, seed=52, pr=0.0052, pinch=0.030, pts=3.0, pc=3, full=0.50, corner=0.08); return dict(floor=False, ao=0.45, reach=0.10)
+def festive(t, col, dark, seed):
+    """a scatter cushion for outdoors: a cream band sewn across each face with little stars on it, a covered button"""
+    dent = lambda u, v: -0.010 * np.exp(-(u ** 2 + (v - 0.16) ** 2) / 0.030); w = 0.385; t.pillow(w, w, 0.135, Stuff('weave', col, 0.9), Stuff('cord', '#f2ead6'), 12, 8, seed=seed, relief=dent, pr=0.0056, pinch=0.030, pts=3.0, pc=3, full=0.50, corner=0.08); S = t.S; band = Stuff('ticking', '#f2ead6', 2)
+    for f in (-1, 1):
+        up = lambda u, v, k: (lambda P, N: (P + N * k, N))(S(u, v, f), np.nan_to_num(unit(np.cross(S(np.minimum(u + 0.02, 1), v, f) - S(np.maximum(u - 0.02, -1), v, f), S(u, v + 0.02, f) - S(u, v - 0.02, f)))) * -f)
+        us = np.linspace(-1, 1, 13 if f < 0 else 9); us = (np.sin(us * math.pi / 2) * 0.45 + us * 0.55) * 0.9995; vs = np.array([-0.480, -0.470, -0.32, -0.170, -0.160]); V, U = np.meshgrid(vs, us, indexing='ij'); P, N = up(U, V, 0.0); lift = np.array([0.0002, 0.0014, 0.0016, 0.0014, 0.0002])[:, None, None]; t.grid(P + N * lift, np.stack([P[..., 0], P[..., 2]], -1), band, N)
+        for i in range(4):
+            u0 = -0.54 + i * 0.36; a = np.linspace(0, 2 * math.pi, 11)[:-1] + math.pi / 2; q = np.where(np.arange(10) % 2 == 0, 0.0155, 0.0066) / (w / 2); P, N = up((u0 + np.cos(a) * q)[None], (-0.32 + np.sin(a) * q)[None], 0.0024); P0, N0 = up(np.array([[u0]]), np.array([[-0.32]]), 0.0040); c = Stuff('ticking', '#2a7a3a' if i % 2 else '#c8102e', 2); k = np.arange(11) % 10
+            t.grid(np.stack([np.broadcast_to(P0[0], (11, 3)), P[0][k]]), np.stack([np.zeros((11, 2)), np.stack([np.cos(a), np.sin(a)], 1)[k] * 0.012]), c, np.stack([np.broadcast_to(N0[0], (11, 3)), N[0][k]]))
+        P, N = up(np.zeros((1, 1)), np.full((1, 1), 0.16), 0.0); p, d = P[0, 0], N[0, 0]; t.turned([p + d * k for k in (0.0, 0.003, 0.0058, 0.0070)], [0.0160, 0.0162, 0.0110, 0.0030], Stuff('weave', dark, 0.9), 10, (False, True))
+    return dict(floor=False, ao=0.45, reach=0.10)
+@thing('op-cushion-red', 'sandybay')
+def cu_red(t): return festive(t, '#c8102e', '#960c22', 61)
+@thing('op-cushion-teal', 'sandybay')
+def cu_teal(t): return festive(t, '#2f6d73', '#235257', 62)
+
 
 if __name__ == '__main__': main()

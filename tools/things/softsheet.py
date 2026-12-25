@@ -21,7 +21,7 @@ SAND = dict(
     weave=(0, 0, 512, 512, 0.156, 0.156), hide=(512, 0, 512, 512, 0.26, 0.26), plush=(1024, 0, 512, 512, 0.130, 0.130), linen=(1536, 0, 512, 512, 0.110, 0.110),
     oak=(0, 512, 512, 1024, 0.150, 0.620), rattan=(512, 512, 512, 512, 0.12, 0.12), ditsy=(1024, 512, 512, 512, 0.50, 0.50), paint=(1536, 512, 256, 1024, 0.078, 0.620), cord=(1792, 512, 64, 1024, 0.018, 0.450), seam=(1856, 512, 128, 1024, 0.036, 0.310),
     fur=(512, 1024, 512, 512, 0.20, 0.20), satin=(1024, 1024, 256, 256, 0.12, 0.12), ticking=(1280, 1024, 256, 256, 0.12, 0.12), waffle=(1024, 1280, 256, 256, 0.075, 0.075), gloss=(1280, 1280, 256, 256, 0.10, 0.10),
-    woven=(0, 1536, 512, 512, 0.176, 0.176), gather=(512, 1536, 512, 256, 0.26, 0.11), pucker=(512, 1792, 512, 256, 0.156, 0.0702), black=(1024, 1536, 256, 256, 0.10, 0.10), metal=(1280, 1536, 256, 256, 0.10, 0.10), under=(1024, 1792, 256, 256, 0.10, 0.10), teddy=(1280, 1792, 256, 104, 0.09, 0.0311), kilim=(1536, 1536, 512, 512, 0.40, 0.40))
+    woven=(0, 1536, 512, 512, 0.176, 0.176), gather=(512, 1536, 512, 256, 0.26, 0.11), pucker=(512, 1792, 512, 256, 0.156, 0.0702), black=(1024, 1536, 256, 256, 0.10, 0.10), metal=(1280, 1536, 256, 256, 0.10, 0.10), under=(1280, 1896, 256, 128, 0.10, 0.05), polka=(1024, 1792, 256, 256, 0.10, 0.10), cordu=(1984, 512, 64, 1024, 0.040, 0.640), teddy=(1280, 1792, 256, 104, 0.09, 0.0311), kilim=(1536, 1536, 512, 512, 0.40, 0.40))
 CRUMPLE = 1.0
 SHEETS = dict(softsheet=(AT, 2048, 2560), sandsheet=(SAND, 2048, 2048))
 rng = lambda s: np.random.default_rng(s)
@@ -177,6 +177,15 @@ def ditsy(h, w, mx, my):
 def check(h, w, mx, my):
     """a grey check woven on cream: one repeat of it"""
     k = 2; h2, w2 = h * k, w * k; nx = ny = 150; H, T, top = threads(h2, w2, nx, ny, 241, 0.94, 0.08, 0.4); y, x = np.mgrid[0:h2, 0:w2]; f = lambda q: ((np.abs(q - 0.30) < 0.095) * 0.62 + (np.abs(q - 0.80) < 0.025) * 0.34); s = np.where(top, f((x + 0.5) / w2), f((y + 0.5) / h2)); s = blur(s, 0.8); a, b = hexc('#eeece6'), hexc('#6e7076'); c = (a[None, None] * (1 - s[..., None]) + b[None, None] * s[..., None]) * np.exp(T * 0.05)[..., None]; p = mx / nx / 2; return c * hollow(H * p * 0.6, 4, 900)[..., None], normal(blur(H * p * 0.6, 0.7), mx, my), np.full(H.shape, 0.03), k
+def polka(h, w, mx, my):
+    """white dots printed on a pinky-red cotton tablecloth, 5 cm apart"""
+    k = 4; h2, w2 = h * k, w * k; H, T, _ = threads(h2, w2, 104, 104, 401, 0.94, 0.07, 0.4); y, x = np.mgrid[0:h2, 0:w2]; X, Y = (x + 0.5) / w2 * 0.10, (y + 0.5) / h2 * 0.10; wob = soft(h2, w2, 9, 9, 402) * 0.00012
+    r = np.floor(Y / 0.05); dx = (X - 0.0125 - r * 0.025 + 0.025) % 0.05 - 0.025; dy = Y % 0.05 - 0.025; s = np.clip((0.0072 + wob - np.hypot(dx, dy)) / 0.00022, 0, 1)[..., None]; c = hexc('#d8405e')[None, None] * (1 - s) + hexc('#fbf0f0')[None, None] * s; p = 0.10 / 104 / 2
+    a, b = normal(blur(H * p * 0.6, 1.2), mx, my); u, v = crumple(h2, w2, mx, my, 403, 0.00022); return c * (np.exp(T * 0.035) * hollow(H * p * 0.6, 7, 800))[..., None], (a + u, b + v), np.full(H.shape, 0.05), k
+def cordu(h, w, mx, my):
+    """corduroy: soft round ribs running down, 5 of them across, the ground cloth in the grooves between"""
+    k = 4; h2, w2 = h * k, w * k; y, x = np.mgrid[0:h2, 0:w2]; u = (x + 0.5) / w2 * 5 + soft(h2, w2, 60, 9, 411) * 0.025; f = np.abs(u % 1 * 2 - 1); rib = np.sqrt(np.clip(1 - (f / 0.90) ** 2.4, 0, 1)); fz = soft(h2, w2, 3.0, 0.9, 412) * 0.6 + soft(h2, w2, 1.0, 1.0, 413) * 0.4; way = cloud(h2, w2, 46, 414, 3)
+    H = rib * 0.0017 + fz * 0.00009 * rib; g = rng(415).standard_normal(5)[np.floor(u).astype(int) % 5] * 0.02; return np.repeat((0.86 * (0.52 + 0.48 * rib ** 0.8) * np.exp(fz * 0.07 + way * 0.05 + g))[..., None], 3, -1), normal(blur(H, 1.4), mx, my), 0.04 + 0.03 * rib, k
 def ticking(h, w, mx, my):
     """cotton: a fine plain weave, crumpled a little"""
     k = 2; h2, w2 = h * k, w * k; H, T, _ = threads(h2, w2, 160, 160, 251, 0.94, 0.07, 0.4); p = mx / 160 / 2; a, b = normal(blur(H * p * 0.6, 0.7), mx, my); u, v = crumple(h2, w2, mx, my, 252, 0.00040 * CRUMPLE); return np.repeat((0.95 * np.exp(T * 0.03) * hollow(H * p * 0.6, 4, 700))[..., None], 3, -1), (a + u, b + v), np.full(H.shape, 0.04), k
