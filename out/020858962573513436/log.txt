@@ -1,0 +1,14 @@
+L4xg 36s surprises {"loaded":["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny","suitcase","phone","scooter","plug","headset","stars","clubhouse","decor"],"calls":["wardrobe","suitcase","phone","clubhouse"],"other":["party"]}
+L4xg 39s right squeeze mincepie yes true let go
+L4xg 39s right squeeze cracker yes true let go
+L4xg 39s right squeeze mug yes true let go
+L4xg 39s right trigger mincepie yes true let go
+L4xg 39s right trigger cracker yes true let go
+L4xg 39s right trigger mug yes true let go
+L4xg 39s left squeeze mincepie yes true let go
+L4xg 39s left squeeze cracker yes true let go
+L4xg 39s left squeeze mug yes true let go
+L4xg 39s left trigger mincepie yes true let go
+L4xg 39s left trigger cracker yes true let go
+L4xg 39s left trigger mug yes true let go
+L4xg 39s PROBLEMS 1 warning sharper: strips could not be checked
