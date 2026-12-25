@@ -1,2 +1,15 @@
 n1g 26s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":161}
 n1g 26s time ["night",0.55,1,1]
+n1g 62s h tw_gard night draws 394 triangles 1492930 mid 394,1492934 {"walls":534,"near":48,"from":81,"asked":345,"hid":163,"ready":true}
+n1g 62s v tw_gard night draws 342 triangles 781632 
+n1g 62s time ["night",0.55,1,1]
+n1g 78s h tw_back night draws 300 triangles 1094774 mid 300,1094782 {"walls":534,"near":48,"from":81,"asked":174,"hid":42,"ready":true}
+n1g 78s v tw_back night draws 182 triangles 413589 
+n1g 79s time ["night",0.55,1,1]
+n1g 90s h tw_step night draws 232 triangles 681255 mid 236,700463 {"walls":534,"near":48,"from":81,"asked":122,"hid":15,"ready":true}
+n1g 90s v tw_step night draws 124 triangles 243092 
+n1g 90s memory {"geometries":525,"textures":381}
+n1g 90s PROBLEMS 2 warning the clouds, for the evening InvalidStateError: The source image could not be decoded.
+   warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
