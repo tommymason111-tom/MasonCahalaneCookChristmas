@@ -1,2 +1,8 @@
 r2 52s there [ 'on', true, 9, true, 213 ]
 r2 54s C one of the police [[-15.895012690636475,71.18250425422092],true,"drive",8,true] 2s
+r2 66s   rocket 1 {"hp":5.32,"mode":"drive","rockets":1,"singed":false,"slow":{"most":43,"at":1,"usual":11.2,"n":27},"on":true,"x":-20.9718439922294,"z":72.7389361422582} 1s
+r2 70s   rocket 2 {"hp":2.65,"mode":"drive","rockets":2,"singed":true,"slow":{"most":23.1,"at":1,"usual":7.8,"n":27},"on":true,"x":-26.78789174192223,"z":76.20234850481046} 0s
+r2 72s   rocket 3 {"hp":-0.03,"mode":"dead","rockets":0,"singed":false,"slow":{"most":12.4,"at":26,"usual":6.3,"n":27},"on":true,"x":-31.849939586857417,"z":80.12596943273606} 0s
+r2 77s   over {"on":true,"mode":"dead","a":180,"still":true,"y":0.33} 2s
+r2 79s   used again {"w":false,"flip":false,"mat":true,"pane":true,"pos":[0,0,0],"wh":[0,0,0]} 0s
+r2 81s no errors
