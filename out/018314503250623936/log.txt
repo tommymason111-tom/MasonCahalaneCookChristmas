@@ -1,0 +1,40 @@
+XBT 15s in [0.64,"lisa,joan,charli,karen,paul,michael,sophie,jimmy",[-4.550000000000001,2.149999999999995]]
+XBT 15s scanner tapped {"x":215,"y":364,"over":"CANVAS"}
+XBT 15s got ["Lisa's scanner",["BEEP","BEEP","flex",339,632,38]]
+XBT 15s to them 0
+XBT 15s joan tapped {"x":221,"y":384,"over":"CANVAS"}
+XBT 15s after [["joan",1]]
+XBT 16s paul tapped {"x":67,"y":354,"over":"CANVAS"}
+XBT 16s after [["joan",1],["paul",1]]
+XBT 16s lisa tapped {"x":357,"y":367,"over":"CANVAS"}
+XBT 16s after [["joan",1],["paul",1],["lisa",1]]
+XBT 16s joan tapped {"x":220,"y":369,"over":"CANVAS"}
+XBT 16s after [["joan",2],["paul",1],["lisa",1]]
+XBT 16s BEEP tapped {"x":358,"y":651}
+XBT 16s beeped [["joan",3],["paul",1],["lisa",1],[1,3,0,0,1,0,0,0]]
+XBT 17s restart with the scanner {"held":null,"sc":[-1.83,0.95,-7.9],"stickers":0,"count":0,"wr":[-3.64,0.05,-2.12],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+XBT 17s people back 1
+XBT 17s to the paper 0.64
+XBT 17s paper tapped {"x":215,"y":368,"over":"CANVAS"}
+XBT 17s got ["wrapping paper",["EAT","EAT","none",0,0,0]]
+XBT 18s to Nan [null,"WRAP"]
+XBT 18s WRAP tapped {"x":0,"y":0}
+XBT 18s turning null
+XBT 18s Nan tapped {"x":298,"y":295,"over":"CANVAS"}
+XBT 18s turn [[],null]
+XBT 18s Nan tapped {"x":299,"y":294,"over":"CANVAS"}
+XBT 18s turn [[],null]
+XBT 18s Nan tapped {"x":299,"y":294,"over":"CANVAS"}
+XBT 18s turn [[],null]
+XBT 18s Nan tapped {"x":300,"y":295,"over":"CANVAS"}
+XBT 18s turn [[],null]
+XBT 18s hop FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'b')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+XBT 19s restart with a present {"held":null,"sc":[-1.83,0.95,-7.9],"stickers":0,"count":0,"wr":[-3.64,0.05,-2.12],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+XBT 20s half wrapped 1.54
+XBT 21s restart half wrapped {"held":null,"sc":[-1.83,0.95,-7.9],"stickers":0,"count":0,"wr":[-3.64,0.05,-2.12],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+XBT 21s closing [433,407,432,418,null,false,true]
+XBT 21s PROBLEMS 2 warning sharper: strips could not be checked
+   hop
