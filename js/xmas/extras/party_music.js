@@ -92,7 +92,7 @@ export class Song {
     this.on = { t0: t, g, lp, src, k: -1, hush: 0 }; }
   // seconds since the top (below nought: it's about to). null: it isn't playing
   get at() { const c = audioCtx(); return this.on && c && c.state === 'running' ? c.currentTime - this.on.t0 : null; }
-  near(k, quiet) { const o = this.on, c = audioCtx(); if (!o || !c) return; if (c.currentTime > o.hush) { o.hush = c.currentTime + 1; hushCarols(2); } const v = this.carols && !this.carols.on ? 0 : k * (quiet ? 0.4 : 1); if (Math.abs(v - o.k) < 0.02) return; o.k = v; o.g.gain.setTargetAtTime(v, c.currentTime, 0.12); o.lp.frequency.setTargetAtTime(500 + 17500 * v * v, c.currentTime, 0.12); }
+  near(k, quiet) { const o = this.on, c = audioCtx(); if (!o || !c) return; if (c.currentTime > o.hush) { o.hush = c.currentTime + 1; hushCarols(2, k < 0.05); } const v = this.carols && !this.carols.on ? 0 : k * (quiet ? 0.4 : 1); if (Math.abs(v - o.k) < 0.02) return; o.k = v; o.g.gain.setTargetAtTime(v, c.currentTime, 0.12); o.lp.frequency.setTargetAtTime(500 + 17500 * v * v, c.currentTime, 0.12); }
   stop(secs = 0.5) { const o = this.on, c = audioCtx(); if (!o) return; this.on = null; if (!c) return; const t = c.currentTime; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0, t, secs / 3); for (const s of o.src) if (s.stop) try { s.stop(t + secs + 0.2); } catch (e) {} hushCarols(secs + 0.6); setTimeout(() => { for (const n of [...o.src, o.lp, o.g]) try { n.disconnect(); } catch (e) {} }, secs * 1000 + 500); }
   dispose() { this.stop(0.1); this.dead = true; this.quit(); this.parts = {}; }
 }
