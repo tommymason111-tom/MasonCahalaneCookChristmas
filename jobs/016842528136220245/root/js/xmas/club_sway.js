@@ -19,7 +19,7 @@ const THINGS = [
 ];
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _m = new THREE.Matrix4(), _t = new THREE.Matrix4(), _q = new THREE.Quaternion(), MAX = { flap: 1.25, hang: 0.62, pot: 0.2, nail: 0.2 };
 export default class {
-  constructor(C) { this.C = C; this.all = []; this.going = new Set(); this.hands = [0, 1].map(() => ({ p: V(), v: V(), ok: false })); }
+  constructor(C) { this.C = C; this.all = []; this.going = new Set(); this.next = []; this.hands = [0, 1].map(() => ({ p: V(), v: V(), ok: false })); }
   async load() {
     const C = this.C; for (const T of THINGS) { const part = await C.lift.finds(T.piece, { lo: T.lo, hi: T.hi }); if (!C.lift.ok) return; if (!part) { console.warn('clubhouse: nothing at', T.id, T.at); continue; } const e = { T, part, x: 0, y: 0, vx: 0, vy: 0, rest: 0, said: 0, top: V().set(...T.top), at: V().set(...T.at), wat: C.world(...T.at) }; this.all.push(e);
       if (T.id === 'lamp') continue; const crooked = () => Math.abs(e.rest) > 0.01; e.spot = C.spot({ key: 'sway ' + T.id, at: T.at, half: T.half, far: T.how === 'nail' || T.wall ? 2.6 : 3, size: Math.min(0.2, T.r), word: T.how === 'nail' ? () => crooked() ? 'STRAIGHTEN' : 'PICTURE' : null, use: (at, h) => { this.push(e, at, h); } }); }
@@ -31,14 +31,15 @@ export default class {
     this.start(e, 0.7); }
   shove(e, x, z) { if (e.T.how === 'flap') { e.vx += Math.abs(x) < e.T.go * 0.35 && Math.abs(z) > Math.abs(x) ? (Math.sign(x) || 1) * Math.hypot(x, z) * 0.5 : x; e.vy += z * 0.12; } else { e.vx += x; e.vy += z; } }
   // something's gone off in there (the secret bit), at P in the building's metres: everything that hangs swings away from it, harder the nearer, and the pictures end up crooked
-  blast(P, r, k) { let n = 0; for (const e of this.all) { const d = e.at.distanceTo(P); if (d > r) continue; const f = k * (1 - 0.8 * d / r), T = e.T; _a.subVectors(e.at, P); _a.y = 0; if (_a.lengthSq() < 0.01) _a.set(1, 0, 0); _a.normalize(); if (T.how === 'nail') { e.rest = T.tilt * (0.9 + Math.random() * 0.5) * (Math.random() < 0.5 ? -1 : 1); e.vx += Math.sign(e.rest) * T.go * f * 1.5; } else { this.shove(e, _a.x * T.go * f, _a.z * T.go * f); if (T.wall) e.vx = T.go * f; } this.start(e, n++ < 4 ? 0.6 : 0); } }
+  // (the nearest four go at once, and four a picture after that, outwards: each has to be taken out of the room's own shape first)
+  blast(P, r, k) { const L = []; for (const e of this.all) { const d = e.at.distanceTo(P); if (d > r) continue; const f = k * (1 - 0.8 * d / r), T = e.T; _a.subVectors(e.at, P); _a.y = 0; if (_a.lengthSq() < 0.01) _a.set(1, 0, 0); _a.normalize(); if (T.how === 'nail') { e.rest = T.tilt * (0.9 + Math.random() * 0.5) * (Math.random() < 0.5 ? -1 : 1); e.vx += Math.sign(e.rest) * T.go * f * 1.5; } else { this.shove(e, _a.x * T.go * f, _a.z * T.go * f); if (T.wall) e.vx = T.go * f; } L.push([d, e]); } L.sort((a, b) => a[0] - b[0]); L.forEach(([, e], i) => { if (i < 4 || this.going.has(e)) this.start(e, i < 4 ? 0.6 : 0); else if (!this.next.includes(e)) this.next.push(e); }); }
   start(e, vol) { if (vol && this.C.t - e.said > 0.25) { e.said = this.C.t; this.C.say(e.T.sfx, e.at.x, e.at.y, e.at.z, vol * (e.T.sfx === 'clack' ? 0.5 : 0.7)); } if (this.going.has(e)) return; this.going.add(e); e.part.up(); }
   // x, y: how far it's leaning (towards +x, and towards +z; a picture: round its nail)
   place(e) {
     const T = e.T; if (T.how === 'nail') _q.setFromAxisAngle(_a.set(1, 0, 0), e.x); else { const L = Math.hypot(e.x, e.y); if (L < 1e-6) _q.identity(); else { const s = T.how === 'pot' ? -1 : 1; _q.setFromAxisAngle(_a.set(-e.y / L * s, 0, e.x / L * s), L); } }
     _m.makeRotationFromQuaternion(_q); _t.makeTranslation(-e.top.x, -e.top.y, -e.top.z); _m.multiply(_t); _t.makeTranslation(e.top.x, e.top.y, e.top.z); e.part.set(_m.premultiply(_t)); }
   update(dt) {
-    const C = this.C, h = Math.min(dt, 0.05); if (C.xr) this.touch(h);
+    const C = this.C, h = Math.min(dt, 0.05); if (C.xr) this.touch(h); for (let i = 0; i < 4 && this.next.length; i++) this.start(this.next.shift(), 0);
     for (const e of this.going) { const T = e.T, w2 = T.w * T.w, f = 2 * T.z * T.w, n = Math.ceil(h / 0.012), s = h / n, top = MAX[T.how]; for (let i = 0; i < n; i++) { e.vx += (-w2 * (e.x - e.rest) - f * e.vx) * s; e.vy += (-w2 * e.y - f * e.vy) * s; e.x += e.vx * s; e.y += e.vy * s; if (T.wall && e.x < 0) { e.x = 0; e.vx = Math.abs(e.vx) * 0.35; } const L = Math.hypot(e.x, e.y); if (L > top) { e.x *= top / L; e.y *= top / L; e.vx *= 0.7; e.vy *= 0.7; } }
       if (Math.abs(e.x - e.rest) + Math.abs(e.y) < 0.004 && Math.abs(e.vx) + Math.abs(e.vy) < 0.02) { this.still(e); continue; } this.place(e); } }
   still(e) { this.going.delete(e); e.x = e.rest; e.y = e.vx = e.vy = 0; if (e.rest) { this.place(e); e.part.down(); } else e.part.home(); }
@@ -46,6 +47,6 @@ export default class {
   touch(dt) {
     const H = this.C.g.player.hands; for (let i = 0; i < 2; i++) { const h = H[i], q = this.hands[i]; if (!h || !h.tracked || !h.ctrl) { q.ok = false; continue; } h.ctrl.getWorldPosition(_b); if (q.ok) q.v.subVectors(_b, q.p).divideScalar(Math.max(0.004, dt)).clampLength(0, 4); else q.v.set(0, 0, 0); q.p.copy(_b); q.ok = true; const sp = q.v.length(); if (sp < 0.25) continue;
       for (const e of this.all) { if (e.T.how === 'nail') continue; if (Math.abs(e.wat.x - _b.x) > 1.3 || Math.abs(e.wat.z - _b.z) > 1.3) continue; this.C.local(_b, _c); const S = e.T.half, m = 0.05; if (Math.abs(_c.x - e.at.x) > S[0] + m || Math.abs(_c.y - e.at.y) > S[1] + m || Math.abs(_c.z - e.at.z) > S[2] + m) continue; const quiet = !this.going.has(e) || this.C.t - e.said > 0.6, L = Math.max(0.12, Math.abs(e.at.y - e.top.y) + 0.1), k = Math.min(1, dt * 22) * (e.T.how === 'pot' ? 0.35 : 1) / L; _a.copy(q.v).transformDirection(this.C.inv).multiplyScalar(sp); e.vx += (_a.x - e.vx * L) * k; e.vy += (_a.z - e.vy * L) * k * (e.T.how === 'flap' ? 0.15 : 1); this.start(e, quiet ? Math.min(0.8, sp * 0.4) : 0); if (quiet) h.pulse(0.2, 25); } } }
-  reset() { for (const e of this.all) { e.rest = 0; if (this.going.has(e) || e.part.out) this.still(e); else if (!e.part.m.equals(_t.identity())) e.part.home(); } }
-  dispose() { this.going.clear(); this.all.length = 0; }
+  reset() { for (const e of this.next) e.vx = e.vy = 0; this.next.length = 0; for (const e of this.all) { e.rest = 0; if (this.going.has(e) || e.part.out) this.still(e); else if (!e.part.m.equals(_t.identity())) e.part.home(); } }
+  dispose() { this.going.clear(); this.next.length = 0; this.all.length = 0; }
 }
