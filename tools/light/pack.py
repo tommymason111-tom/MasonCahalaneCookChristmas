@@ -19,6 +19,8 @@ def total(kind, grain=False):
         a = s.mean(0) * c; o = o + a
         if grain: b = (s * c) @ GRAIN; v = v + (b.var(0, ddof=1) / n if n > 1 else (0.3 * b[0]) ** 2)
         print('  ', k, kind, n, 'goes, middling', round(float(np.median(a @ GRAIN)), 3), 'on average', round(float((a @ GRAIN).mean()), 3))
+    if H.get('tame'):      # (a room lit by warm lamps looks nearly white to anybody in it: how far each dot's light is from grey, reined in)
+        l = np.maximum(o @ GRAIN, 1e-6)[..., None]; q = np.maximum(o / l, 0.02) ** float(os.environ.get('TAME', H['tame'])); o = l * q / (q @ GRAIN)[..., None]
     return (o, v) if grain else o
 srgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.power(np.maximum(v, 1e-9), 1 / 2.4) - 0.055)
 pl = np.load(f'{WORK}/{PLACE}.plan.npz'); L = json.load(open(f'{WORK}/{PLACE}.plan.json')); mask = pl['mask']; h, w = mask.shape
