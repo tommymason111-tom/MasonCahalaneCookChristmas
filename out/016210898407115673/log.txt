@@ -1,9 +1,0 @@
-R_sandybay_house 17s console sharper: strips could not be checked
-R_sandybay_house 21s [["details",42,true,"tubs",0,"extras","sugar,mincepie"]]
-R_sandybay_house 21s counts {"door":{"all":45,"oldNo":2,"nowNo":2,"lean":0},"tap":{"all":10,"oldNo":0,"nowNo":0,"lean":0},"food":{"all":38,"oldNo":0,"nowNo":0,"lean":0},"loose":{"all":56,"oldNo":3,"nowNo":1,"lean":2},"detail":{"all":41,"oldNo":1,"nowNo":1,"lean":0}} checked 190
-R_sandybay_house 21s not reachable before 6 now 4
-R_sandybay_house 21s NOT ["door","a drawer",[-0.44,0.88,-2.91],"before",9,"now",9,1015]
-R_sandybay_house 21s NOT ["door","a drawer",[3.69,0.88,-2.83],"before",9,"now",9,1150]
-R_sandybay_house 21s NOT ["loose","a present",[8.65,0.83,-4.67],"before",0.76,"now",0.76,637]
-R_sandybay_house 21s NOT ["detail","() => { mode = (mode + 1) % MODES.length; dirty = true; D.sn",[8.68,0.69,-4.5],"before",0.82,"now",0.82,689]
-R_sandybay_house 21s PROBLEMS 1 warning sharper: strips could not be checked
