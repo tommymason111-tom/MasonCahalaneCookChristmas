@@ -1,0 +1,5 @@
+a20.1 16s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a20.1 55s h road draws 542 triangles 2280850 mid 544,2290448 {"walls":630,"near":48,"from":36,"asked":368,"hid":105,"ready":true}
+a20.1 55s v road draws 368 triangles 909821 
+a20.1 75s h kerb draws 481 triangles 2110778 mid 481,2110778 {"walls":630,"near":48,"from":36,"asked":286,"hid":50,"ready":true}
+a20.1 75s v kerb draws 312 triangles 872121 
