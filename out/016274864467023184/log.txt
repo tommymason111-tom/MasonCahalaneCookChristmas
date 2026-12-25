@@ -1,8 +1,0 @@
-v_beachvr2 19s {"phase":"on","in":true}
-v_beachvr2 21s {"stage":"run","risen":true}
-v_beachvr2 26s {"stage":"done","phase":"over","sandy":8}
-v_beachvr2 26s {"phase":"free","paused":false,"out":true,"eye":1.6}
-v_beachvr2 32s [["joan","2 m/s","felt it","stayed up","hits 0>0",{"up":0,"low":9,"high":0}],["tommy","5.5 m/s","felt it","ko at 0.00","hits 1>1",{"up":3.9,"low":0.05,"high":0.66}],["paul","5.5 m/s","felt it","ko at 0.23","hits 0>1",{"up":4.2,"low":0.05,"high":1.39}],["sophie","5.5 m/s","felt it","ko at 0.31","hits 0>1",{"up":4.2,"low":0.05,"high":1.33}],["michael","5.5 m/s","felt it","ko at 0.00","hits 0>1",{"up":4.1,"low":0.06,"high":1.2}]]
-v_beachvr2 44s [["karen","squeeze","grabbed","low 0.07","let go: ko",{"up":3.1,"low":0.05,"high":1.85},"landed 2.6 m off","idle shimmy","from spot 0.0"],["jimmy","NOT HELD","ko","low 0.08","let go: ko",{"up":2.8,"low":0.05,"high":0.74},"landed 1.4 m off","idle shimmy","from spot 1.4"],["joan","squeeze","grabbed","low 0.23","let go: ko",{"up":3.5,"low":0.05,"high":2.7},"landed 2.5 m off","idle clap","from spot 2.3"]]
-v_beachvr2 45s {"allUp":{"mid":1.9,"p95":3.4},"threeDown":{"mid":2.3,"p95":3.3}}
-v_beachvr2 45s PROBLEMS 1 warning sharper: strips could not be checked
