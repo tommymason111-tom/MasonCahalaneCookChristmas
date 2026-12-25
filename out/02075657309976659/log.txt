@@ -1,3 +1,9 @@
 w1q 54s vr true
 w1q 54s look {"d":0.34,"turned":0.96,"see":0.9,"vis":true,"open":false,"k":0,"now":"hero","L":["hero"]}
 w1q 64s press no hits
+w1q 82s by hand null
+w1q 84s one {"hits":0,"page":"moves","calls":315}
+w1q 84s off {"on":null,"page":"usual","L":["hero"]}
+w1q 84s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
