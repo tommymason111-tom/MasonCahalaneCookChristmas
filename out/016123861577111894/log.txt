@@ -1,5 +1,0 @@
-ro_a 60s NOT 1.2 m/s Wilf: not hit, car went 1.2 m; worst 84 ms; said ["Merry Christmas! Mind the bumps!"]
-ro_a 60s NOT 2 m/s Wilf: not hit, car went 2.3 m; worst 23 ms; said ["Mind the cat! Well, mind ME!"]
-ro_a 60s ok 5 m/s Wilf: hit at 4.5/3.5, 0.6 m up, 7.6 m along, deepest in the car 0.00, up again after 5.3 s, car went 8.8 m; worst 17 ms; said ["Mind the cat! Well, mind ME!","up"]
-ro_a 60s ok 13.4 m/s Pam: hit at 11.6/5.1, 1.2 m up, 17.8 m along, deepest in the car 0.00, up again after 5.4 s, car went 17.1 m; worst 12 ms; said ["You've lost a mark!","up"]
-ro_a 60s PROBLEMS 1 2 wrong
