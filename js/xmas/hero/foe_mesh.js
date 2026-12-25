@@ -5,6 +5,8 @@
 //   i = B.take(kind, part)         a slot (or -1). B.copy(i) another just like it. B.free(i)
 //   B.put(i, pos, quat)            where it is.  B.glow(i, eye, hot)  how bright its lights are, how hot all of it is
 //   B.plane(i, nx, ny, nz, w, t)   cut: what's kept is where n.p + w > 0 (in the part's own space), glowing from time t.  B.burn(i, a, b, dir, t, heat) the line on it
+//   B.link(i, j)                   what slot i hangs off is slot j (-1: nothing). With `soft` on its shape's corners, that much of each goes with j, so an elbow bends without a gap
+//   o.flesh                        somebody, not something: a plain dark red end to a cut, and nothing in it glows
 //   B.show(lists)                  once a picture: which are drawn, nearest first; the first so many of them throw shadows
 import * as THREE from 'three';
 const ROW = 64, EACH = 8, PLANES = 4;
@@ -17,13 +19,30 @@ varying vec3 vL; flat varying vec4 vGlow; flat varying vec4 vA; flat varying vec
 flat varying vec4 vP0; flat varying vec4 vP1; flat varying vec4 vP2; flat varying vec4 vP3; flat varying vec4 vAge; flat varying vec3 vCam; flat varying vec3 vR0; flat varying vec3 vR1; flat varying vec3 vR2;
 #endif
 vec4 fRead( int i, int k ) { int j = i * ${EACH} + k; return texelFetch( fSlot, ivec2( j % ${ROW}, j / ${ROW} ), 0 ); }
+#ifdef FOE_SOFT
+attribute vec4 soft;
+#endif
+`;
+// (a soft joint: this much of it turns with what it hangs off, about the joint)
+const SOFT = `
+#ifdef FOE_SOFT
+mat3 fRel = mat3( 1.0 ); float fW = 0.0; if ( batchingMatrix[ 2 ].w > 0.5 ) { fRel = transpose( mat3( batchingMatrix ) ) * mat3( getBatchingMatrix( batchingMatrix[ 2 ].w - 1.0 ) ); fW = soft.x; }
+#endif
+`, BEND = `
+#ifdef FOE_SOFT
+transformed = mix( transformed, fRel * transformed, fW );
+#endif
+`, BENDN = `#include <beginnormal_vertex>
+#ifdef FOE_SOFT
+objectNormal = normalize( mix( objectNormal, fRel * objectNormal, fW ) );
+#endif
 `;
 // (the bottom row of where-it-is is always 0 0 0 1: its lights ride along there)
 const PLACE = `#include <batching_vertex>
-int fI = int( getIndirectIndex( gl_DrawID ) + 0.5 ); vGlow = vec4( batchingMatrix[ 0 ].w, batchingMatrix[ 1 ].w, batchingMatrix[ 2 ].w, float( fI ) ); batchingMatrix[ 0 ].w = 0.0; batchingMatrix[ 1 ].w = 0.0; batchingMatrix[ 2 ].w = 0.0;
+${SOFT}int fI = int( getIndirectIndex( gl_DrawID ) + 0.5 ); vGlow = vec4( batchingMatrix[ 0 ].w, batchingMatrix[ 1 ].w, batchingMatrix[ 2 ].w, float( fI ) ); batchingMatrix[ 0 ].w = 0.0; batchingMatrix[ 1 ].w = 0.0; batchingMatrix[ 2 ].w = 0.0;
 `;
 const FILL = `#include <begin_vertex>
-vL = position; vA = fRead( fI, 5 ); vB = fRead( fI, 6 ); vD = fRead( fI, 7 );
+${BEND}vL = transformed; vA = fRead( fI, 5 ); vB = fRead( fI, 6 ); vD = fRead( fI, 7 );
 #ifdef FOE_CUT
 vP0 = fRead( fI, 0 ); vP1 = fRead( fI, 1 ); vP2 = fRead( fI, 2 ); vP3 = fRead( fI, 3 ); vAge = fRead( fI, 4 ); { mat3 m = mat3( batchingMatrix ); vCam = transpose( m ) * ( cameraPosition - batchingMatrix[ 3 ].xyz ); m = mat3( viewMatrix ) * m; vR0 = m[ 0 ]; vR1 = m[ 1 ]; vR2 = m[ 2 ]; }
 #endif
@@ -63,9 +82,12 @@ const LOOK = `
 float fAO = vColor.a; vec3 fShine = texture2D( roughnessMap, vRoughnessMapUv ).rgb; { float s = vMapUv.y * 1024.0; diffuseColor.rgb *= ( s > 256.0 && s < 448.0 ) || ( s > 656.0 && s < 688.0 ) ? mix( vColor.rgb, vec3( 0.83 ), fShine.b ) : vColor.rgb; }      // (paint's its own colour; what shows where it's worn off is just metal)
  totalEmissiveRadiance += vColor.rgb * fShine.r * vGlow.x; diffuseColor.rgb *= 1.0 - fShine.r;
 #ifdef FOE_CUT
-if ( fCap > 0.5 ) { vec2 a = abs( fP.xz - vGlow.z * 0.0 ); float e = 0.0; vec3 nB = normalize( cross( dFdx( vL ), dFdy( vL ) ) ); float deep = abs( dot( vL - fP, nB ) ); e = 1.0 - clamp( deep / 0.05, 0.0, 1.0 ); vec3 c; float m, r, l; fInside( fP.xz + fP.y * 0.02, e, fP.x + fP.y + fP.z, c, m, r, l ); diffuseColor.rgb = c; metalnessFactor = m; roughnessFactor = r; fAO = 0.75; totalEmissiveRadiance = vec3( 0.0 );
-  normal = normalize( mat3( vR0, vR1, vR2 ) * fN ); float hot = 0.74 * exp( - fAge * 1.7 ) + 0.27 * exp( - fAge * 0.62 ), n = 0.8 + 0.2 * fHash( floor( fP.xz * 160.0 + fP.y * 90.0 ) ); hot *= n * ( 0.46 + 0.62 * e * e - 0.24 * l ); diffuseColor.rgb *= 1.0 - 0.9 * smoothstep( 0.02, 0.3, hot ); totalEmissiveRadiance += fHeat( hot ) * smoothstep( 4.2, 2.6, fAge ); }
-else { if ( ! gl_FrontFacing ) { diffuseColor.rgb *= 0.12; } float hot = 0.6 * exp( - fEdgeAge * 1.5 ) + 0.42 * exp( - fEdgeAge * 0.55 ); float w = exp( - fEdge * 62.0 ); totalEmissiveRadiance += fHeat( hot * w * 1.05 ) * smoothstep( 4.4, 3.0, fEdgeAge ); float burnt = smoothstep( 0.045, 0.004, fEdge ) * step( fEdgeAge, 90.0 ); diffuseColor.rgb *= 1.0 - 0.82 * burnt; roughnessFactor = mix( roughnessFactor, 0.85, burnt * 0.7 ); }
+if ( fCap > 0.5 ) { float e = 0.0; vec3 nB = normalize( cross( dFdx( vL ), dFdy( vL ) ) ); float deep = abs( dot( vL - fP, nB ) ); e = 1.0 - clamp( deep / 0.05, 0.0, 1.0 ); vec3 c; float m, r, l; fInside( fP.xz + fP.y * 0.02, e, fP.x + fP.y + fP.z, c, m, r, l ); diffuseColor.rgb = c; metalnessFactor = m; roughnessFactor = r; fAO = 0.75; totalEmissiveRadiance = vec3( 0.0 );
+#ifdef FOE_FLESH
+  { float v = fHash( floor( fP.xz * 150.0 + fP.y * 70.0 ) ), w = 0.5 + 0.5 * sin( fP.x * 90.0 + sin( fP.z * 70.0 + fP.y * 40.0 ) * 2.0 ); diffuseColor.rgb = mix( vec3( 0.085, 0.004, 0.004 ), vec3( 0.17, 0.011, 0.009 ), w * 0.7 + v * 0.3 ) * ( e > 0.84 ? 0.35 : 1.0 ); metalnessFactor = 0.0; roughnessFactor = 0.3 + 0.2 * v; }
+#endif
+  normal = normalize( mat3( vR0, vR1, vR2 ) * fN ); float hot = FOE_HOT * ( 0.74 * exp( - fAge * 1.7 ) + 0.27 * exp( - fAge * 0.62 ) ), n = 0.8 + 0.2 * fHash( floor( fP.xz * 160.0 + fP.y * 90.0 ) ); hot *= n * ( 0.46 + 0.62 * e * e - 0.24 * l ); diffuseColor.rgb *= 1.0 - 0.9 * smoothstep( 0.02, 0.3, hot ); totalEmissiveRadiance += fHeat( hot ) * smoothstep( 4.2, 2.6, fAge ); }
+else { if ( ! gl_FrontFacing ) { diffuseColor.rgb *= 0.12; } float hot = 0.6 * exp( - fEdgeAge * 1.5 ) + 0.42 * exp( - fEdgeAge * 0.55 ); float w = exp( - fEdge * 62.0 ); totalEmissiveRadiance += fHeat( FOE_HOT * hot * w * 1.05 ) * smoothstep( 4.4, 3.0, fEdgeAge ); float burnt = smoothstep( 0.045, 0.004, fEdge ) * step( fEdgeAge, 90.0 ); diffuseColor.rgb = mix( diffuseColor.rgb, FOE_STAIN, 0.82 * burnt ); roughnessFactor = mix( roughnessFactor, 0.85, burnt * 0.7 ); }
 #endif
 if ( vB.w > 0.0 && fCap < 0.5 ) { vec3 q = vL - vA.xyz, ab = vB.xyz - vA.xyz; q -= vD.xyz * dot( q, vD.xyz ); ab -= vD.xyz * dot( ab, vD.xyz ); float h = clamp( dot( q, ab ) / max( dot( ab, ab ), 1e-7 ), 0.0, 1.0 ), d = length( q - ab * h ), age = max( 0.0, fT - vA.w ), hot = vB.w * exp( - age * 1.1 ); totalEmissiveRadiance += fHeat( hot * exp( - d * d * 5200.0 ) * 1.1 + hot * 0.32 * exp( - d * 38.0 ) ); float b = smoothstep( 0.03, 0.006, d ) * vD.w; diffuseColor.rgb *= 1.0 - 0.85 * b; roughnessFactor = mix( roughnessFactor, 0.9, b ); }
 totalEmissiveRadiance += fHeat( vGlow.y ) * ( 0.75 + 0.25 * fHash( floor( vL.xy * 70.0 ) ) );
@@ -79,14 +101,14 @@ const SHINE = `#include <lights_fragment_end>
 #endif
   vec3 r = inverseTransformDirection( reflect( - geometryViewDir, normal ), viewMatrix ); vec2 ab = DFGApprox( normal, geometryViewDir, material.roughness ); reflectedLight.indirectSpecular += fSky( r, material.roughness, sky, ground ) * 0.42 * ( material.specularColor * ab.x + ab.y ); reflectedLight.indirectDiffuse *= fAO; reflectedLight.indirectSpecular *= fAO * fAO; reflectedLight.directSpecular *= mix( 1.0, fAO, 0.6 ); reflectedLight.directDiffuse *= mix( 1.0, fAO, 0.35 ); }
 `;
-function dress(m, U, cut) {
-  m.defines = { ...(m.defines || {}), ...(cut ? { FOE_CUT: 1 } : {}) }; m.customProgramCacheKey = () => 'clatterjack' + cut;
-  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <batching_vertex>', PLACE).replace('#include <begin_vertex>', FILL);
+function dress(m, U, cut, o) {
+  m.defines = { ...(m.defines || {}), ...(cut ? { FOE_CUT: 1 } : {}), ...(o.flesh ? { FOE_FLESH: 1, FOE_HOT: '0.0', FOE_STAIN: 'vec3( 0.07, 0.004, 0.004 )' } : { FOE_HOT: '1.0', FOE_STAIN: 'vec3( 0.0 )' }), ...(o.soft ? { FOE_SOFT: 1 } : {}) }; m.customProgramCacheKey = () => 'clatterjack' + cut + !!o.flesh + !!o.soft;
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <batching_vertex>', PLACE).replace('#include <beginnormal_vertex>', BENDN).replace('#include <begin_vertex>', FILL);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + PARS_F).replace('void main() {', 'void main() {\n' + START).replace('#include <color_fragment>', '').replace('#include <lights_physical_fragment>', LOOK + '#include <lights_physical_fragment>').replace('#include <lights_fragment_end>', SHINE); }; return m; }
 // (what they throw a shadow with: the same cuts in it, and a bit fatter all round, or a thin leg's is lost and it looks to be floating)
-function shadowMat(U) { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); m.customProgramCacheKey = () => 'clatterjack shade';
-  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D fSlot; varying vec3 vL; flat varying vec4 vP0; flat varying vec4 vP1; flat varying vec4 vP2; flat varying vec4 vP3; vec4 fRead( int i, int k ) { int j = i * ' + EACH + ' + k; return texelFetch( fSlot, ivec2( j % ' + ROW + ', j / ' + ROW + ' ), 0 ); }')
-      .replace('#include <batching_vertex>', '#include <batching_vertex>\nint fI = int( getIndirectIndex( gl_DrawID ) + 0.5 ); batchingMatrix[ 0 ].w = 0.0; batchingMatrix[ 1 ].w = 0.0; batchingMatrix[ 2 ].w = 0.0;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normal * 0.018; vL = position; vP0 = fRead( fI, 0 ); vP1 = fRead( fI, 1 ); vP2 = fRead( fI, 2 ); vP3 = fRead( fI, 3 );');
+function shadowMat(U, soft) { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); m.customProgramCacheKey = () => 'clatterjack shade' + !!soft; if (soft) m.defines = { ...(m.defines || {}), FOE_SOFT: 1 };
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform highp sampler2D fSlot; varying vec3 vL; flat varying vec4 vP0; flat varying vec4 vP1; flat varying vec4 vP2; flat varying vec4 vP3; vec4 fRead( int i, int k ) { int j = i * ' + EACH + ' + k; return texelFetch( fSlot, ivec2( j % ' + ROW + ', j / ' + ROW + ' ), 0 ); }\n#ifdef FOE_SOFT\nattribute vec4 soft;\n#endif\n')
+      .replace('#include <batching_vertex>', '#include <batching_vertex>\n' + SOFT + 'int fI = int( getIndirectIndex( gl_DrawID ) + 0.5 ); batchingMatrix[ 0 ].w = 0.0; batchingMatrix[ 1 ].w = 0.0; batchingMatrix[ 2 ].w = 0.0;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normal * 0.018;' + BEND + 'vL = transformed - normal * 0.018; vP0 = fRead( fI, 0 ); vP1 = fRead( fI, 1 ); vP2 = fRead( fI, 2 ); vP3 = fRead( fI, 3 );');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; flat varying vec4 vP0; flat varying vec4 vP1; flat varying vec4 vP2; flat varying vec4 vP3;').replace('void main() {', 'void main() {\nvec4 fq = vec4( vL, 1.0 ); if ( min( min( dot( vP0, fq ), dot( vP1, fq ) ), min( dot( vP2, fq ), dot( vP3, fq ) ) ) < 0.0 ) discard;'); }; return m; }
 
 class Many extends THREE.BatchedMesh {
@@ -99,10 +121,10 @@ class Many extends THREE.BatchedMesh {
 }
 const S0 = new THREE.Vector3();
 export class Batch {
-  constructor(shape, most = 320) {
+  constructor(shape, most = 320, o = {}) {
     this.shape = shape; this.most = most; const rows = Math.ceil(most * EACH / ROW), D = this.D = new Float32Array(ROW * rows * 4), t = this.tex = new THREE.DataTexture(D, ROW, rows, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; const U = this.U = { fSlot: { value: t }, fT: { value: 0 } };
-    const base = { vertexColors: true, map: shape.map, normalMap: shape.nrm, roughnessMap: shape.orm, metalnessMap: shape.orm, roughness: 1, metalness: 1, emissive: 0xffffff, emissiveIntensity: 1 }; const mk = (o, cut) => { const m = dress(new THREE.MeshStandardMaterial({ ...base, ...o }), U, cut); m.emissive.setRGB(0, 0, 0); m.normalScale.set(1, -1); return m; };
-    const a = this.whole = new Many(shape.geo, mk({}, 0), most), b = this.cut = new Many(shape.geo, mk({ side: THREE.DoubleSide }, 1), most, a); a.name = 'clatterjacks'; b.name = 'clatterjacks: cut'; this.shade = shadowMat(U); for (const m of [a, b]) { m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = this.shade; }
+    const base = { vertexColors: true, map: shape.map, normalMap: shape.nrm, roughnessMap: shape.orm, metalnessMap: shape.orm, roughness: 1, metalness: 1, emissive: 0xffffff, emissiveIntensity: 1 }; const as = { flesh: !!o.flesh, soft: !!shape.soft }, mk = (o, cut) => { const m = dress(new THREE.MeshStandardMaterial({ ...base, ...o }), U, cut, as); m.emissive.setRGB(0, 0, 0); m.normalScale.set(1, -1); return m; };
+    const a = this.whole = new Many(shape.geo, mk({}, 0), most), b = this.cut = new Many(shape.geo, mk({ side: THREE.DoubleSide }, 1), most, a); a.name = o.name || 'clatterjacks'; b.name = a.name + ': cut'; this.shade = shadowMat(U, as.soft); for (const m of [a, b]) { m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = this.shade; }
     this.M = a._matricesTexture.image.data; this.kind = new Array(most).fill(null); this.part = new Int16Array(most).fill(-1); this.planes = new Uint8Array(most); this.used = new Uint8Array(most); this.born = new Uint32Array(most); this.births = 0; this.next = 0; this.moved = this.told = true; this.a = a; this.b = b; }
   take(kind, part) { for (let k = 0; k < this.most; k++) { const i = (this.next + k) % this.most; if (this.used[i]) continue; this.next = i + 1; this.used[i] = 1; this.born[i] = ++this.births; this.kind[i] = kind; this.part[i] = part; this.planes[i] = 0; const o = i * EACH * 4; this.D.fill(0, o, o + EACH * 4); for (let q = 0; q < PLANES; q++) { this.D[o + q * 4 + 3] = 1e3; this.D[o + 16 + q] = -999; } this.D[o + 20 + 3] = -99; const m = i * 16; this.M.fill(0, m, m + 16); this.M[m + 15] = 1; this.told = true; return i; } return -1; }
   copy(i) { const j = this.take(this.kind[i], this.part[i]); if (j < 0) return j; const E = EACH * 4; this.D.copyWithin(j * E, i * E, i * E + E); this.M.copyWithin(j * 16, i * 16, i * 16 + 16); this.planes[j] = this.planes[i]; return j; }
@@ -110,6 +132,7 @@ export class Batch {
   put(i, p, q) { const M = this.M, o = i * 16, x = q.x, y = q.y, z = q.z, w = q.w, x2 = x + x, y2 = y + y, z2 = z + z, xx = x * x2, xy = x * y2, xz = x * z2, yy = y * y2, yz = y * z2, zz = z * z2, wx = w * x2, wy = w * y2, wz = w * z2;
     M[o] = 1 - yy - zz; M[o + 1] = xy + wz; M[o + 2] = xz - wy; M[o + 4] = xy - wz; M[o + 5] = 1 - xx - zz; M[o + 6] = yz + wx; M[o + 8] = xz + wy; M[o + 9] = yz - wx; M[o + 10] = 1 - xx - yy; M[o + 12] = p.x; M[o + 13] = p.y; M[o + 14] = p.z; M[o + 15] = 1; this.moved = true; }
   glow(i, eye, hot = 0) { const o = i * 16; this.M[o + 3] = eye; this.M[o + 7] = hot; }
+  link(i, j) { this.M[i * 16 + 11] = j + 1; this.moved = true; }
   plane(i, nx, ny, nz, w, t) { const k = this.planes[i]; if (k >= PLANES) return false; const o = i * EACH * 4; this.D[o + k * 4] = nx; this.D[o + k * 4 + 1] = ny; this.D[o + k * 4 + 2] = nz; this.D[o + k * 4 + 3] = w; this.D[o + 16 + k] = t; this.planes[i] = k + 1; this.told = true; return true; }
   // is this spot of it still there? (its own space)
   has(i, x, y, z, slack = 0) { const D = this.D, o = i * EACH * 4; for (let k = 0; k < this.planes[i]; k++) { const q = o + k * 4; if (D[q] * x + D[q + 1] * y + D[q + 2] * z + D[q + 3] < -slack) return false; } return true; }
