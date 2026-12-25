@@ -72,8 +72,8 @@ class Brawl {
   // light as a feather: up and off they go
   fly(c, v, sp) { const l = sp || 1; c.rag.flung = true; c.rag.shove(v.x / l * 2.6, 2.7, v.z / l * 2.6); if (!(c.air > 0)) c.air = 0.01; ouch(c, 'wah'); }
   mark(S, p) { if (!S || !p) return; S.low = /Leg|pelvis/.test(p.name); S.where = /L$/.test(p.name) ? 1 : /R$/.test(p.name) ? -1 : 0; }
-  // anybody who can get up and do something about it (still: they needn't leave where they are. Queenie's not coming out from behind the bar; but she'll look at you)
-  free(c, still = false) { return !c.gone && !c.out && !c.leaving && c.faded === 1 && !c.shot && !c.tied && (still || c.P.does !== 'serve' && kindOf(c).type !== 'scooter'); }
+  // anybody who can get up and do something about it (still: they needn't leave where they are. Queenie's not coming out from behind the bar; but she'll look at you. Dip: the Christmas swimmers, folk/lido.js, who've enough to be getting on with)
+  free(c, still = false) { return !c.gone && !c.out && !c.leaving && c.faded === 1 && !c.shot && !c.tied && !c.P.dip && (still || c.P.does !== 'serve' && kindOf(c).type !== 'scooter'); }
   cross(c, p) {
     const N = this.N, K = kindOf(c), S = c.brawl, nan = N.g.me === 'joan'; if (!this.on || !this.free(c, K.temper === 'laughs')) return; if (S) { if (S.k === 'flee' && (S.st === 'act' || S.st === 'calm')) this.bolt(S); return; }
     N.look(c, N.g.player.head, 3); if (K.temper === 'flees' || c.mem.beat && N.t - c.mem.beat < 40 && !nan) { this.start(c, 'flee'); if (K.temper !== 'flees' && c.brawl) c.brawl.open = 'more'; }
