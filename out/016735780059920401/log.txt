@@ -34,3 +34,31 @@ d_easy1 56s mojito 3  | Squash it: up and down | auto  | muddler (waiting)
 d_easy1 59s mojito 4 ice | Lift the lid off the ice |  hand |  
 d_easy1 60s mojito 4 ice | Pick up the ice scoop |  hand |  
 d_easy1 60s mojito 4  | Tip the ice into the glass | auto  | scoop (waiting)
+d_easy1 63s mojito 5 optic | Pick up the glass |  hand |  
+d_easy1 63s mojito 5  | Hold it up under the white rum | auto  | glass (waiting)
+d_easy1 65s mojito 6 pour | Open the tall fridge |  hand |  
+d_easy1 67s mojito 6 pour | Pick up the soda water |  hand |  
+d_easy1 67s mojito 6  | Pour it into the glass | auto  | soda (waiting)
+d_easy1 70s mojito 7 stir | Pick up the long spoon |  hand |  
+d_easy1 70s mojito 7  | Stir it round | auto  | barspoon (waiting)
+d_easy1 73s mojito 7 drop | Pick up a stripy straw |  hand |  
+d_easy1 73s mojito 7  | Pop it in the glass | auto  | straw (waiting)
+d_easy1 73s mojito 8  | There you are: a mojito! | auto  |  (waiting)
+d_easy1 74s mojito EASY {"made":true,"secs":45,"full":0.77,"on":["mint","limewedge","straw"],"cubes":7,"held":[null,"barDrink_w36"],"worst":45.9}
+d_easy1 76s snowball 0 glass | Get a tall glass |  hand |  
+d_easy1 77s snowball 1 ice | Lift the lid off the ice |  hand |  
+d_easy1 78s snowball 1  | Tip the ice into the glass | auto  | scoop (waiting)
+d_easy1 79s snowball 2 pour | Pick up the advocaat (the yellow one) |  hand |  
+d_easy1 79s snowball 2  | Pour it into the glass | auto  | advocaat (waiting)
+d_easy1 82s snowball 3 pour | Pick up the lime juice |  hand |  
+d_easy1 82s snowball 3  | Pour it into the glass | auto  | limejuice (waiting)
+d_easy1 84s snowball 4 pour | Open the tall fridge |  hand |  
+d_easy1 86s snowball 4 pour | Pick up the lemonade |  hand |  
+d_easy1 86s snowball 4  | Pour it into the glass | auto  | lemonade (waiting)
+d_easy1 89s snowball 5 stir | Pick up the long spoon |  hand |  
+d_easy1 89s snowball 5  | Stir it round | auto  | barspoon (waiting)
+d_easy1 92s snowball 6 drop | Pick up a cherry |  hand |  
+d_easy1 92s snowball 6  | Put it on the edge of the glass | auto  | cherry (waiting)
+d_easy1 92s snowball 7  | There you are: a snowball! | auto  |  (waiting)
+d_easy1 93s snowball EASY {"made":true,"secs":31,"full":0.8,"on":["cherry"],"cubes":5,"held":[null,"barDrink_w36"],"worst":14.6}
+d_easy1 93s PROBLEMS 1 warning sharper: strips could not be checked
