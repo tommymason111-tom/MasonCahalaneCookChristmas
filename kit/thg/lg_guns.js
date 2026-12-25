@@ -1,0 +1,3 @@
+// lg_guns.js LABEL where guns [police] [shots]: la_guns.js's firing at people, told by lg_sum.js: the first go only (the first shots of each gun). where: road or club
+const K = require('./la_kit.js'), M = require('./lg_sum.js'); module.exports = async (o) => { const src = require('fs').readFileSync(__dirname + '/la_guns.js', 'utf8').replace("require('./la_kit.js')", 'LGK'); const keep = {};
+  const LGK = { ...K, rec: K.rec, sum: (o2, name, r, w) => { M.over(o, name, r, { slow: /BEFORE/.test(name) ? 2 : +(process.env.SLOWN || 12) }); }, top: () => {} }; const m = { exports: null }; new Function('module', 'require', 'LGK', '__dirname', 'process', src)(m, require, LGK, __dirname, process); await m.exports(o); };
