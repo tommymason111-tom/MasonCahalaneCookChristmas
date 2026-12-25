@@ -1,1 +1,3 @@
 Xlightoff 12s   off: headset off: page shows  body hangry-on
+Xlightoff 33s off ok: karen sandybay hangry, in 13109 ms; there at once 8; {"me":"karen","SEL":["karen","sandybay","hangry"],"mode":"hangry","hangryOK":true,"modeOn":"Hangry","ids":"charli jimmy joan lisa michael paul sophie tommy","seen":8,"pend":[],"sure":false,"pad":false,"ex":"cheats globe mincepie party scanner sugar telly wardrobe wrap","det":[1,null],"kids":552,"light":8,"bodies":null,"xr":false,"cls":"hangry-on ready","progs":153,"tex":343,"geo":436,"obj":""}
+Xlightoff 49s   offlast: headset off: page shows  body 
