@@ -1,0 +1,2 @@
+n4sm2 25s {"ms":13.4,"ms2":12.2,"cast":"lisa -2.5,-7.8 | joan 2.8,-9.5 | charli -2.1,-4.8 | karen 0.8,-13.3 | paul 0.0,-2.2 | michael 0.4,-2.9 | sophie -2.9,-13.4 | jimmy -0.4,-0.9","extras":null,"again":9.5}
+n4sm2 25s PROBLEMS 2 warning sharper: strips could not be checked
