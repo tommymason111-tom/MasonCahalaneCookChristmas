@@ -35,3 +35,15 @@ fB8 120s x_lever40 draws 316 triangles 795543
 fB8 122s w_bath draws 258 triangles 968011 
 fB8 123s w_bath2 draws 200 triangles 652183 
 fB8 125s w_ens draws 219 triangles 655099 
+fB8 127s w_ens2 draws 298 triangles 758041 
+fB8 128s w_show draws 305 triangles 1001767 
+fB8 129s f_carpet draws 140 triangles 404079 
+fB8 130s f_wood draws 160 triangles 776599 
+fB8 131s f_herr draws 169 triangles 597005 
+fB8 132s f_wall draws 158 triangles 397019 
+fB8 133s f_bath draws 161 triangles 637748 
+fB8 134s v_fr draws 136 triangles 372511 
+fB8 136s v_fropen draws 146 triangles 396702 drinks fridge 1.7
+fB8 138s v_fr40 draws 147 triangles 399334 
+fB8 138s memory {"geometries":508,"textures":352}
+fB8 138s PROBLEMS 1 warning sharper: strips could not be checked

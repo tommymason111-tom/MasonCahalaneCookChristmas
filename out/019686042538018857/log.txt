@@ -20,3 +20,14 @@ Pg1n3a 100s    choosing: 368 pictures, gap middle 24 1in20 59 worst 158, over 50
 Pg1n3a 100s    lights: 646 pictures, gap middle 45 1in20 144 worst 458, over 50: 274 over 100: 85; own middle 4.1
 Pg1n3a 100s    house: 31 pictures, gap middle 91 1in20 163 worst 263, over 50: 31 over 100: 8; own middle 54.3
 Pg1n3a 100s    own in the house, each half second: 60.9 61.4 53.9 50.5 51.3 58.0
+Pg1n3a 155s OLD karen:sandybay:hangry: button at 4 s, title 1500 ms, last card at 11102; IN 33629 ms after the last card, 8 there
+Pg1n3a 155s    TITLE: 1514 ms, fair 847 (ran 843, stood in line 667; graphics ran 887, in line 799)
+Pg1n3a 155s    CARDS: 11098 ms, fair 7216 (ran 6787, stood in line 3882; graphics ran 4587, in line 5172)
+Pg1n3a 155s    AFTER THE LAST: 33581 ms, fair 23876 (ran 22500, stood in line 9705; graphics ran 13670, in line 14581)
+Pg1n3a 155s    FIRST SECONDS: 3264 ms, fair 2845 (ran 2691, stood in line 419; graphics ran 640, in line 450)
+Pg1n3a 155s    154 shaders; early 
+Pg1n3a 155s    marks: menu-done -5209, models-in -5204, hall -5068, hall-made -4807, level -3515, hall-hands -2308, hall-up -1560, vr-click 19, vr-session 43, hall-all 65, level 5390, go 10421, atlas 18659, spawns 19253, photos 19522, light 23430, warmup 23434, warm-tex 25463, warm-refl 29429, warm-geo 29429, warm-frame 31363, ready 31394, family 31428, in-joan 31430, in-lisa 31978, in-tommy 33262, in-charli 34155, in-paul 34550, in-michael 35391, in-sophie 35808, in-jimmy 36833, photos-late 37252, details 37463, all-in 37486, ready 37489, left-done 40837, walls 41557, sent 42141, rehearsed 44491, vr-frame 44497
+Pg1n3a 155s    choosing: 268 pictures, gap middle 36 1in20 101 worst 176, over 50: 76 over 100: 14; own middle 5.7
+Pg1n3a 155s    lights: 714 pictures, gap middle 39 1in20 100 worst 317, over 50: 221 over 100: 35; own middle 4.1
+Pg1n3a 155s    house: 40 pictures, gap middle 71 1in20 135 worst 149, over 50: 40 over 100: 6; own middle 45.3
+Pg1n3a 155s    own in the house, each half second: 46.6 45.8 44.5 47.9 48.3 44.1
