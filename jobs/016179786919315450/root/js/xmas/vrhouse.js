@@ -3,7 +3,7 @@
 //   - the end of a game: the family's board on an easel, with play again, next player and change game
 //   - Nan's Hangry: how she's doing on a card over her head, fairy lights on the floor all the way to the food, and a sign
 //   - what's just happened, on a card low in front of you for a moment
-//   - on your left wrist, when you look at it: what to do now (wrist.js), or what you're playing and which button does what
+//   - on your left wrist, when you look at it: what you're doing, and which button does what
 //   - in the test room: its board (testroom.js), and a button for it on Y's card
 // One set for as long as the page is open: whichever house you're in borrows it (join), so nothing's made again
 import * as THREE from 'three';
@@ -14,7 +14,6 @@ import { FAMILY } from './family.js';
 import { art, IMG, picture, plain, nameOf, sheet, quiet, Panel, Pointer, comfortPanel } from './vrparts.js';
 import { cross } from './ways.js';
 import { controllerOf, handsIdle } from '../player.js';
-import { Wrist } from './wrist.js';
 
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _c = new THREE.Color(), _box = new THREE.Box3(), SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp;
 // (how far off the cards are, when there's room: two metres, where they're easy on the eyes and you can see all of one without moving your head)
@@ -73,7 +72,7 @@ const _hm = new THREE.Matrix4();
 export class HouseUi {
   // A: { comfort, music(on?), resume(), next(), change(), back(), again(), height() }
   constructor(renderer, A) {
-    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.band = new Wrist(this); this.parts = [this.root, this.band.watch]; this.W = null; this.open = null; this.made = false; this.test = null; this.y = true; this.notes = []; this.hang = new Follow(); this.last = performance.now(); this.task = ''; this.H = null;
+    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.test = null; this.y = true; this.notes = []; this.hang = new Follow(); this.last = performance.now(); this.task = ''; this.H = null;
     this.here = art().then(() => this.make()).catch(e => console.warn('headset cards', e));
   }
   // Y's card. extra: one more button on it, under Resume
@@ -104,7 +103,7 @@ export class HouseUi {
     // ---- a word about what's just happened
     this.note = { w: 0.62, h: 0.115, t: 0 }; this.note.tex = V.paint(this.note.w, this.note.h, () => {}, 1200); this.note.m = sheet(this.note.tex, this.note.w, this.note.h, { r: 0.02, order: 8990 }); this.note.m.visible = false; this.note.m.frustumCulled = false; R.add(this.note.m);
     // ---- your left wrist
-    this.band.make(R);
+    this.tag = { w: 0.132, h: 0.106, key: '' }; this.tag.tex = V.paint(this.tag.w, this.tag.h, () => {}, 3000); this.tag.m = sheet(this.tag.tex, this.tag.w, this.tag.h, { r: 0.006, order: 20, over: false }); this.tag.m.position.set(0, 0.052, 0.1); this.tag.m.rotation.set(-Math.PI / 2 + 0.55, 0, 0); this.tag.m.visible = false; this.wrist.add(this.tag.m);
     await A.rest();
     this.nan = new NanCards(R); await A.rest(); this.hop = new Hop(R); this.made = true;
     if (this.W) this.warm();
@@ -116,9 +115,9 @@ export class HouseUi {
 
   // ---------------- whose house it's in ----------------
   // world: { scene, camera, player, room, game, setPaused, isPaused, hopTo }
-  join(world) { this.W = world; world.scene.add(this.root); this.hideAll(); this.band.clear(); if (this.made) this.warm(); }
-  hideAll() { this.shut(); this.notes = []; if (!this.made) return; this.note.m.visible = false; this.note.t = 0; this.nan.hide(); this.hop.hide(); this.band.shut(); this.task = ''; this.band.hide('task'); }
-  leave() { this.hideAll(); if (this.W) this.W.player.handsOff = false; this.later = 0; this.soon = false; this.off(); this.root.removeFromParent(); this.band.clear(); this.W = null; }
+  join(world) { this.W = world; world.scene.add(this.root); this.hideAll(); if (this.made) this.warm(); }
+  hideAll() { this.shut(); this.notes = []; if (!this.made) return; this.note.m.visible = false; this.note.t = 0; this.nan.hide(); this.hop.hide(); this.tag.m.visible = false; this.task = ''; }
+  leave() { this.hideAll(); if (this.W) this.W.player.handsOff = false; this.later = 0; this.soon = false; this.off(); this.root.removeFromParent(); this.wrist.removeFromParent(); this.W = null; }
   // (built off to the side with the rest of the house, so the first press of Y is as quick as the last)
   warm() { this.root.updateMatrixWorld(true); }
 
@@ -160,8 +159,8 @@ export class HouseUi {
 
   // ---------------- the little things ----------------
   say(text, secs = 3) { const s = plain(text).replace(/\bJoan\b/g, 'Nan'); if (!s || !this.made) return; const n = this.notes; if (n.length && n[n.length - 1][0] === s) return; n.push([s, clamp(secs, 2, 6)]); while (n.length > 2) n.shift(); }
-  // what you're doing now: on your wrist, "what · how many" (hud.js objective)
-  doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · '); if (s === this.task) return; this.task = s; if (!s) return this.band.hide('task'); const p = s.split(' · '), game = /^[A-Z !]+$/.test(p[0]) && p.length > 1 ? p.shift() : ''; let m, step = 0, of = 0; if ((m = / \((\d+) of (\d+)\)$/.exec(p[p.length - 1]))) { p[p.length - 1] = p[p.length - 1].slice(0, m.index); step = +m[1]; of = +m[2]; } this.band.show('task', { title: game ? game[0] + game.slice(1).toLowerCase() : 'What to do', line: p[0], small: p.slice(1).join(' · '), step, of, keep: true }); }
+  // what you're doing now, for your wrist (and said once, when it changes)
+  doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · ').replace(/^FLING THE FAMILY · /, '').replace(/ \((\d+) of (\d+)\)$/, ' · $1 of $2'); if (s === this.task) return; this.task = s; const k = s.replace(/[\d.]+/g, ''); if (k === this.taskK) return; this.taskK = k; if (s && !/ in [\d.]+ m$/.test(s) && !(this.H && this.open)) { this.notes = []; this.note.t = Math.min(this.note.t, 0.01); this.say(s.replace(/ · \d+ of \d+$/, ''), 3); } }
   tick(dt) {
     const N = this.note; if (N.t > 0) { if (this.pop && this.pop.up) N.t = Math.min(N.t, 0.3); N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
     if (N.t <= 0 && this.notes.length && !this.open && !(this.pop && this.pop.up)) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; if (!(this.pop && this.pop.here)) this.hang.fresh(); }
@@ -170,19 +169,21 @@ export class HouseUi {
   late() {
     const w = this.W; if (!this.made || !w || !w.player) return; const t = performance.now(), dt = Math.min(0.1, (t - (this.lateT || t)) / 1000), p = w.player, N = this.note; this.lateT = t;
     const X = this.pop, xs = !!X && X.here; if (xs && !this.xs && !N.m.visible) this.hang.fresh(); this.xs = xs;      // (pop: a surprise's card, extras/popup.js. It goes where these do)
-    if (N.m.visible || xs) { const K = p.scale || 1; let d = 1.6 * K; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6 * K, 0.33 * K); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); } if (X) X.at(N.m, N.m.scale.x, !!this.open); this.band.late(dt);
+    if (N.m.visible || xs) { const K = p.scale || 1; let d = 1.6 * K; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6 * K, 0.33 * K); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); } if (X) X.at(N.m, N.m.scale.x, !!this.open);
     // (a card that's up while things are still going on, the car still rolling: it's carried along as well)
     const P = this.open; if (!P || P === this.board || w.isPaused()) { this.heldP = null; return; } p.rig.updateMatrixWorld(true); if (this.heldP !== P) { this.heldP = P; P.root.updateMatrix(); this.heldM = (this.heldM || new THREE.Matrix4()).copy(p.rig.matrixWorld).invert().multiply(P.root.matrix); return; }
     _hm.multiplyMatrices(p.rig.matrixWorld, this.heldM).decompose(P.root.position, P.root.quaternion, P.root.scale);
   }
-  // ---- your wrist, when nobody's told it anything (wrist.js): what you're playing, and the buttons. mine: { key, top(g, W), keys }: the dream's own few lines at the top of it, and its buttons
-  usualKey() { const D = this.W.player && this.W.player.drive, car = D && D.now, H = car ? null : this.H, M = this.mine; return (M ? M.key : '') + (car ? `car ${car.id} ${D.wheel.manual}` : `${this.task}|${H ? H.st + ' ' + Math.round(H.v * 40) + H.what + H.where : ''}`); }
-  usual(g, W, Hh) {
-    const D = this.W.player && this.W.player.drive, car = D && D.now, H = car ? null : this.H, M = this.mine; V.paper(g, W, Hh, { r: 6, inset: 3 }); let y = 9; if (M) y = M.top(g, W); else if (car) { g.fillStyle = V.RED; V.fit(g, plain(car.C.own).replace(/^(\w)(.*?)'S CAR$/, (m, a, b) => a + b.toLowerCase() + "'s car"), W / 2, 16, W - 20, 14, V.TITLE, 700); y = 28; } else if (H) { smiley(g, 16, 18, 8.5, FACE[H.st]); g.fillStyle = V.INK; V.fit(g, FEELS[H.st], 29, 13.5, W - 38, 9, V.TEXT, 600, 'left'); bar(g, 29, 19, W - 39, 6.4, H.v); g.fillStyle = V.RED; V.fit(g, H.what, W / 2, 36, W - 16, 12, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, H.where, W / 2, 46.5, W - 16, 7.4, V.TEXT, 600); y = 54; } else { g.fillStyle = V.RED; V.fit(g, 'Merry Christmas', W / 2, 17, W - 20, 15, V.TITLE, 700); y = 30; }
-    g.strokeStyle = 'rgba(120,80,40,0.28)'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(8, y); g.lineTo(W - 8, y); g.stroke(); const keys = M && M.keys ? M.keys : car ? D.wheel.keys : [['Left stick', 'walk'], ['Right stick', 'turn'], ['Side button', 'pick up'], ['A', 'jump'], ['X', 'sit, or drive'], ['Y', 'menu']], gap = (Hh - y - 6) / keys.length; keys.forEach(([a, b], i) => { const q = y + gap * (i + 0.5) + 1; g.fillStyle = SOFT; V.fit(g, a, 10, q, W * 0.55, Math.min(8.6, gap * 0.72), V.TEXT, 500, 'left'); g.fillStyle = V.INK; V.fit(g, b, W - 10, q, W * 0.4, Math.min(8.6, gap * 0.72), V.TEXT, 600, 'right'); }); }
-  // (and on the watch itself: Nan's face, while she's hangry)
-  tiny() { return this.H && !this.mine ? 'nan' + this.H.st : ''; }
-  face(g, w, h) { if (!this.H || this.mine) return false; smiley(g, w / 2, h / 2, w * 0.42, FACE[this.H.st]); return true; }
+  // (mine: { key, top(g, W), keys }: the dream's own few lines at the top of it, and its buttons)
+  wristTick() {
+    const T = this.tag, L = controllerOf('left'), at = this.W.player && this.W.player.drive, on = L && !L.data.hand && L.grip.visible && !(at && at.wheel.arms.left.hold);      // (not while that hand's got hold of a steering wheel: it'd be over it, and the sat nav)
+    if (!on) { T.m.visible = false; return; } if (this.wrist.parent !== L.grip) L.grip.add(this.wrist);
+    // (only when you look at it, and it's turned to you, so it's never in the way)
+    T.m.updateWorldMatrix(true, false); _w.setFromMatrixPosition(T.m.matrixWorld); this.W.camera.getWorldPosition(_v); _v.sub(_w); const far = _v.length(); _u.set(0, 0, 1).transformDirection(T.m.matrixWorld); const f = _u.dot(_v) / (far || 1), look = -_w.set(0, 0, -1).transformDirection(this.W.camera.matrixWorld).dot(_v) / (far || 1), k = clamp((f - 0.45) / 0.15, 0, 1) * clamp((look - 0.80) / 0.08, 0, 1) * (far < 0.75 ? 1 : 0); T.m.visible = k > 0.02 && !this.open; T.m.material.opacity = k; if (!T.m.visible) return;
+    const D = this.W.player && this.W.player.drive, car = D && D.now, H = car ? null : this.H, M = this.mine, key = (M ? M.key : '') + (car ? `car ${car.id} ${D.wheel.manual}` : `${this.task}|${H ? H.st + ' ' + Math.round(H.v * 40) + H.what + H.where : ''}`); if (key === T.key) return; T.key = key;
+    again(T.tex, T.w, T.h, 3000, (g, W, Hh) => { V.paper(g, W, Hh, { r: 6, inset: 3 }); let y = 9; if (M) y = M.top(g, W); else if (car) { g.fillStyle = V.RED; V.fit(g, plain(car.C.own).replace(/^(\w)(.*?)'S CAR$/, (m, a, b) => a + b.toLowerCase() + "'s car"), W / 2, 16, W - 20, 14, V.TITLE, 700); y = 28; } else if (H) { smiley(g, 16, 18, 8.5, FACE[H.st]); g.fillStyle = V.INK; V.fit(g, FEELS[H.st], 29, 13.5, W - 38, 9, V.TEXT, 600, 'left'); bar(g, 29, 19, W - 39, 6.4, H.v); g.fillStyle = V.RED; V.fit(g, H.what, W / 2, 36, W - 16, 12, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, H.where, W / 2, 46.5, W - 16, 7.4, V.TEXT, 600); y = 54; } else if (this.task) { g.fillStyle = V.INK; const p = this.task.split(' · '); V.fit(g, p[0], W / 2, 15, W - 16, 10, V.TEXT, 600); if (p[1]) { g.fillStyle = SOFT; V.fit(g, p.slice(1).join(' · '), W / 2, 28, W - 16, 8.4, V.TEXT, 600); } y = 38; } else { g.fillStyle = V.RED; V.fit(g, 'Merry Christmas', W / 2, 17, W - 20, 15, V.TITLE, 700); y = 30; }
+      g.strokeStyle = 'rgba(120,80,40,0.28)'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(8, y); g.lineTo(W - 8, y); g.stroke(); const keys = M && M.keys ? M.keys : car ? D.wheel.keys : [['Left stick', 'walk'], ['Right stick', 'turn'], ['Side button', 'pick up'], ['A', 'jump'], ['X', 'sit, or drive'], ['Y', 'menu']], gap = (Hh - y - 6) / keys.length; keys.forEach(([a, b], i) => { const q = y + gap * (i + 0.5) + 1; g.fillStyle = SOFT; V.fit(g, a, 10, q, W * 0.55, Math.min(8.6, gap * 0.72), V.TEXT, 500, 'left'); g.fillStyle = V.INK; V.fit(g, b, W - 10, q, W * 0.4, Math.min(8.6, gap * 0.72), V.TEXT, 600, 'right'); }); });
+  }
 
   // ---------------- each picture, before the house's own ----------------
   update() {
@@ -195,7 +196,7 @@ export class HouseUi {
     if (this.later > 0 && (this.later -= dt) <= 0 && !this.open) this.show(this.board);
     if (this.offT > 0 && (this.offT -= dt) <= 0 && !this.open) p.handsOff = false;
     const P = this.open; if (P) { this.t += dt; const r = this.pt.update(P.things); P.point(r.hot, dt); p.handsOff = true; p.handPose = this.pt.poses; if (w.isPaused()) handsIdle(this.pt.poses); if (r.pressed && this.t > 0.2) r.pressed.fn(); }
-    this.tick(dt); if (this.test) this.test.tick(dt, w);
+    this.tick(dt); this.wristTick(); if (this.test) this.test.tick(dt, w);
     const C = this.A.comfort; if (C.hop && !P && !p.drive && !w.isPaused()) this.hop.update(this, dt); else this.hop.hide(); p.noWalk = !!C.hop;
     if (w.isPaused()) return; if (!this.fed) this.H = null, this.nan.hide(); this.fed = false;
   }

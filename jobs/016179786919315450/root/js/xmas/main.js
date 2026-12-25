@@ -326,7 +326,7 @@ const hud = new Hud({ me: ME, mode: SEL.mode, place: SEL.place, onPause: () => s
 const G = { time: 0, over: false };
 const ctx = { head: player.head, fwd: player.fwd, player, items };
 const TRY = { often: 0 };      // (what's being tried out in the test room (testroom.js). often: how often people ask, over T.dzOften's timings; 0 nobody does by themselves. It goes with the house)
-const game = { get wrist() { return this.vr ? this.vr.band : null; }, get test() { return SEL.test ? TRY : null; }, touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
+const game = { get test() { return SEL.test ? TRY : null; }, touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
   say: (id, bank, pri) => { const c = who(id); return c ? c.say(bank, pri) : false; },
   over: (title, lines, info) => gameOver(title, lines, info), afterWarm: [], get jokes() { return CRACKER_JOKES; }, grabOrThrow: () => grabOrThrow() };
 // ---------------- seats: every seat in the house (sofas, chairs, stools, the deck sofa), and who's in them ----------------
