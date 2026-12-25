@@ -126,8 +126,10 @@ export class GlassLive {
   // (one that's new: its shader's made first, and it's there a moment later)
   ok(t) { const D = t.userData; if (D.ok || D.asked) return D.ok; D.asked = true; const W = new THREE.Group(); W.add(t); shaders(W, () => !this.dead).then(() => { if (this.dead) return; this.root.add(t); D.ok = true; }).catch(() => {}); return false; }
 
-  update(dt) {
-    if (!this.me || this.sending || this.dead) return; const t0 = performance.now(), me = this.me, g = this.g; this.t += dt; me.watch(dt);
+  // (anything wrong in here, and the mirrors go back to being just the room: never the game stopped for them)
+  update(dt) { if (!this.me || this.sending || this.dead) return; try { this.turn(dt); } catch (e) { console.warn('mirror: off', e); this.dispose(); } }
+  turn(dt) {
+    const t0 = performance.now(), me = this.me, g = this.g; this.t += dt; me.watch(dt);
     const p = this.ready ? this.choose(me.eye) : null; if (!p) { if (this.on) { this.on = null; this.root.visible = false; for (const t of this.now) t.visible = false; } this.spent = 0; if (this.ready) this.dressed(dt); return; }
     if (this.on !== p.name) { if (!this.on) me.reset(); this.on = p.name; this.lookT = 0; }
     // the glass: its panes, all in the one go
