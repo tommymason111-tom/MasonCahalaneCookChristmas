@@ -1,6 +1,0 @@
-B1f 58s paul aimed at paul on the line true took true
-B1f 69s  swung: off their feet grabbed line 4.2 m off, fastest 16.4
-B1f 70s  let go: speed 13.6 state ko hand 0.8 meant 13.8
-B1f 75s  landed 16.1 m off, went up to 5.8 now at -13.0 1.2 19.5 floor 0.0 state recover
-B1f 293s FAILED page.evaluate: Target page, context or browser has been closed
-B1f 293s no errors
