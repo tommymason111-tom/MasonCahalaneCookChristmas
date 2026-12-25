@@ -192,7 +192,7 @@ export class Reach {
     for (const D of this.doors) for (const H of D.handles) H.lit = 0; const taps = this.g.taps; if (taps) taps.unlit(); if (this.g.moving) this.g.moving.unlit();
     p.hands.forEach((h, i) => { const A = h.aim, S = this.sides[i]; if (!A) return;
       if (h.door) this.holding(h, dt, off);
-      const free = !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door && !h.own;      // (own: { w, len, hold }: something that sees to itself has this hand, or it's right by it: a beer pump's handle, bar_pint.js. It's lit, and your hand's drawn to it, as a door's handle is. plain: it lights itself: a pool cue, poolhands.js)
+      const card = h.handedness === 'right' && this.g.wrist && this.g.wrist.aiming, free = !card && !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door && !h.own;      // (own: { w, len, hold }: something that sees to itself has this hand, or it's right by it: a beer pump's handle, bar_pint.js. It's lit, and your hand's drawn to it, as a door's handle is. plain: it lights itself: a pool cue, poolhands.js)
       if (free) { this.find(h); if (h.teddy && !A.near) A.k = A.x = A.H = null; } else { A.k = A.x = A.H = null; }      // (your hand's on Teddy: only what's right by it, nothing across the room)
       this.show(h, S, A, dt); this.lock(h, A, dt); });
     this.paint.opacity = (0.44 + 0.1 * this.pulse) * (p.hands.some(h => h.door) ? 0.5 : 1);

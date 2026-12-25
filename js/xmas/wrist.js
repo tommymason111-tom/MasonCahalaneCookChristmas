@@ -11,17 +11,18 @@
 //   wrist.how(id, k)                                        how far along it is, 0 to 1: a bar along the bottom (null: no bar). As often as you like: nothing's drawn again
 //   wrist.on                                                true while something's shown
 //   base: it stays underneath whatever else is asked for. paint(g, w, h): it draws itself, in a box w by h (thousandths of a metre), and says how tall it came out; mark: a canvas for the watch's own face; wrist.again(id): draw it again. tap(u, v): you've touched it
-//   there with a finger of your other hand (or pointed that hand at it from close to and squeezed); over(u, v): your finger's just off it there (null: it isn't): true if there's something there to press    (hero/card.js)
-//   wrist.finger                                            true while your other hand's at the card
+//   there with a finger of your other hand (or pointed that finger at it and pulled the trigger); over(u, v): your finger's just off it there, or pointing there (null: it isn't): true if there's something there to press    (hero/card.js)
+//   While there's something on it to press, your other hand points: a beam from the end of that finger, and a dot of light on the card where it lands. A little off the edge still counts, and it stops at the edge
+//   wrist.finger                                            true while your other hand's at the card, or pointing at it (aiming: the beam's showing, so nothing behind the card's lit up: reach.js)
 //
 // It's part of the headset's own cards (vrhouse.js), which have what's on it the rest of the time: what you're playing and which button does what, or the dream's own lines
 import * as THREE from 'three';
 import * as V from './vrcards.js';
-import { sheet, quiet, plain } from './vrparts.js';
-import { controllerOf, handsReady, fingerTip } from '../player.js';
+import { sheet, quiet, plain, Pointer, POSE } from './vrparts.js';
+import { controllerOf, handsReady, fingerTip, fingerWay } from '../player.js';
 
 const W = 0.196, H = 0.157, PX = 3600, READ = 0.45, SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp, SEEN = 'xm_wrist', NUDGE = 'Look at your left wrist';      // (metres, dots to the metre; READ: how far off it's made to be read from)
-const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _n = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _n = new THREE.Vector3(), _f = new THREE.Vector3(), _o = new THREE.Vector3(), _w = new THREE.Vector3(), UPY = new THREE.Vector3(0, 1, 0), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
 const say = (s) => plain(s).replace(/\bJoan\b/g, 'Nan');
 
 // words as big as they'll go in a box, over as many lines as it takes (most: no more than that). y: the top of the box. Gives back how tall they came out
@@ -49,14 +50,16 @@ export class Wrist {
   hide(id) { const i = this.L.findIndex(q => q.id === id); if (i < 0) return; const top = i === this.L.length - 1; this.L.splice(i, 1); if (top) { this.dirty = true; if (!this.L.length) this.news = false; } }
   how(id, k) { const q = this.L.find(e => e.id === id); if (q) q.k = k == null ? null : clamp(k, 0, 1); }
   clear() { this.L = []; this.news = false; this.dirty = true; this.shut(); }
-  shut() { this.open = false; this.finger = false; this.k = 0; this.wait = 0; if (this.made) this.card.visible = false; }
+  shut() { this.open = false; this.finger = false; this.k = 0; this.wait = 0; if (this.made) this.card.visible = false; this.unpoint(); }
+  // (that hand's its own again)
+  unpoint() { if (this.pt) this.pt.root.visible = false; this.aiming = false; const p = this.ui.W && this.ui.W.player; if (p && p.handPose === this.poses) p.handPose = null; this.su = null; }
   // there's something new to look at: a tiny buzz, and it glows till you have
   fresh() { this.news = true; this.newT = 0; this.askT = 0; }
   buzz(a, ms) { const p = this.ui.W && this.ui.W.player, h = p && p.hands && p.hands.find(q => q.handedness === 'left'); if (h && h.pulse) h.pulse(a, ms); }
 
   // ---------------------------------------------------------------- made once, with the rest of the headset's cards
   make(R) {
-    this.tex = V.paint(W, H, () => {}, PX); const m = this.card = sheet(this.tex, W, H, { r: 0.008, order: 20, over: false }); m.name = 'left wrist: the card'; m.visible = false; m.frustumCulled = false; R.add(m);
+    this.tex = V.paint(W, H, () => {}, PX); const m = this.card = sheet(this.tex, W, H, { r: 0.008, order: 20, over: false }); m.name = 'left wrist: the card'; m.visible = false; m.frustumCulled = false; R.add(m); this.pt = new Pointer(); this.pt.root.name = 'left wrist: the pointer'; R.add(this.pt.root); this.poses = { right: POSE.point };
     const bar = (c, z) => { const g = new THREE.PlaneGeometry(1, 1); g.translate(0.5, 0, 0); const q = quiet(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, transparent: true, depthWrite: false, toneMapped: false, fog: false }))); q.renderOrder = 21 + z; q.position.set(-W * 0.42, 0, 0.0008 + z * 0.0004); q.scale.set(W * 0.84, 0.0062, 1); q.visible = false; m.add(q); return q; }; this.back = bar(0xdccaa6, 0); this.fill = bar(0x1f9a52, 1);
     // the watch: put on the arm the first time the hand's there (strap)
     this.ftex = V.paint(0.03, 0.034, () => {}, 7600); this.made = true; }
@@ -87,18 +90,28 @@ export class Wrist {
     this.case.updateWorldMatrix(true, false); _a.setFromMatrixPosition(this.case.matrixWorld); cam.getWorldPosition(_c); cam.getWorldQuaternion(_q); _f.set(0, 0, -1).applyQuaternion(_q); _b.subVectors(_c, _a); const d = _b.length() / K; _b.normalize(); _n.set(0, 1, 0).transformDirection(this.case.matrixWorld); const turned = _n.dot(_b), see = -_f.dot(_b);
     // looked at: turned to you, not too far off, or brought right up. (At arm's length, doing something, it isn't.) It stays till you look away
     const was = this.open; let look; if (was) { _n.subVectors(this.card.position, _c).normalize(); look = d < 0.78 && d > 0.13 && (see > 0.9 || _f.dot(_n) > 0.965) && (turned > 0.05 || d < 0.56); } else look = see > 0.9 && d > 0.17 && (turned > 0.45 && d < 0.6 || turned > 0.0 && d < 0.46);
-    if (busy) { this.open = false; this.wait = 0; } else if (look !== was) { this.wait += dt; if (this.wait > (was ? 0.3 : 0.14)) { this.open = look; this.wait = 0; if (look) this.opened(); else if (this.now && this.now.left != null && this.readT > 0.9) this.hide(this.now.id); this.readT = 0; } } else this.wait = 0;
-    if (this.open) this.readT = (this.readT || 0) + dt; this.k = clamp(this.k + (this.open ? dt / 0.17 : -dt / 0.13), 0, 1); const M = this.card; M.visible = this.k > 0.01;
+    // (something to press on it: a glance down's enough, as at a watch, you don't have to face it; and the inside of your wrist will do. Not in the middle of doing something with that hand. It stays while you're pointing at it)
+    const N0 = this.now, L0 = p.handByHandedness('left'), idle = !!(N0 && N0.tap && L0 && !L0.held && !L0.sel); if (!look && idle) look = was ? d < 0.85 && (this.finger || see > 0.6 && (turned > 0.25 || turned < -0.35)) : !L0.sq && d > 0.15 && (see > 0.72 && turned > 0.6 && d < 0.62 || see > 0.86 && turned < -0.6 && d < 0.52);
+    if (busy) { this.open = false; this.wait = 0; } else if (look !== was) { this.wait += dt; if (this.wait > (was ? 0.35 : idle ? 0.05 : 0.14)) { this.open = look; this.wait = 0; if (look) this.opened(); else if (this.now && this.now.left != null && this.readT > 0.9) this.hide(this.now.id); this.readT = 0; } } else this.wait = 0;
+    if (this.open) this.readT = (this.readT || 0) + dt; this.k = clamp(this.k + (this.open ? dt / (idle ? 0.1 : 0.17) : -dt / 0.13), 0, 1); const M = this.card; M.visible = this.k > 0.01;
     if (M.visible) { this.print(); const e = this.k * this.k * (3 - 2 * this.k), s = clamp(d / READ, 0.62, 1.2) * K, tall = (this.tall || H) * s;
       // over the wrist as you see it, clear of your hand, and a little nearer to you than it is
       _n.set(0, 1, 0).addScaledVector(_f.set(0, 1, 0).applyQuaternion(_q), 0.5); _n.addScaledVector(_b, -_n.dot(_b)).normalize(); _a.addScaledVector(_n, 0.038 * K + tall / 2 * e).addScaledVector(_b, 0.035 * K); const r = p.rig; r.updateWorldMatrix(true, false); r.worldToLocal(_a); if (this.k < 0.3 && !this.wasUp) this.at.copy(_a); else this.at.lerp(_a, 1 - Math.exp(-dt * 22)); this.wasUp = true;      // (steadied against you, not the room: it doesn't shake with your hand, or trail as you walk)
-      M.position.copy(this.at); r.localToWorld(M.position); _b.subVectors(_c, M.position).normalize(); _a.crossVectors(_n, _b).normalize(); _n.crossVectors(_b, _a); _m.makeBasis(_a, _n, _b); M.quaternion.setFromRotationMatrix(_m); M.scale.setScalar(s * (0.25 + 0.75 * e)); M.translateY(-(H - (this.tall || H)) / 2 * M.scale.x); M.material.opacity = e; this.touch(p, M); const N = this.now, b = !!N && N.k != null; this.back.visible = this.fill.visible = b; if (b) { const c = !N.hue || N.k > 0.5 ? 0x1f9a52 : N.k > 0.25 ? 0xe08a1e : 0xc8202c; if (c !== this.fc) this.fill.material.color.setHex(this.fc = c); this.fill.scale.x = W * 0.84 * Math.max(0.001, N.k); this.back.material.opacity = this.fill.material.opacity = e; this.back.position.y = this.fill.position.y = H / 2 - (this.barY || 0); } } else this.wasUp = false;
+      M.position.copy(this.at); r.localToWorld(M.position); _b.subVectors(_c, M.position).normalize(); _a.crossVectors(_n, _b).normalize(); _n.crossVectors(_b, _a); _m.makeBasis(_a, _n, _b); M.quaternion.setFromRotationMatrix(_m); M.scale.setScalar(s * (0.25 + 0.75 * e)); M.translateY(-(H - (this.tall || H)) / 2 * M.scale.x); M.material.opacity = e; this.touch(p, M, dt); const N = this.now, b = !!N && N.k != null; this.back.visible = this.fill.visible = b; if (b) { const c = !N.hue || N.k > 0.5 ? 0x1f9a52 : N.k > 0.25 ? 0xe08a1e : 0xc8202c; if (c !== this.fc) this.fill.material.color.setHex(this.fc = c); this.fill.scale.x = W * 0.84 * Math.max(0.001, N.k); this.back.material.opacity = this.fill.material.opacity = e; this.back.position.y = this.fill.position.y = H / 2 - (this.barY || 0); } } else if (this.wasUp !== false) { this.wasUp = false; this.finger = false; this.unpoint(); }
     this.small(); this.nag(dt); }
-  // your other hand's finger on it, or that hand pointed at it from close to and its trigger squeezed: a press. (touched: once, till the finger's come away again)
-  touch(p, M) {
-    const N = this.now, h = p.handByHandedness('right'); let u = 0, v = 0, on = false, down = false; if (N && N.tap && this.k > 0.9 && h && h.tracked && !h.held && !this.ui.open) { M.updateMatrixWorld(true); const s = M.scale.x; if (!h.isHand && fingerTip('right', _a) || h.isHand && _a.copy(h.pos)) { M.worldToLocal(_a); const z = _a.z * s; if (z < 0.045 && z > -0.05) { u = _a.x; v = _a.y; on = true; if (z > 0.014) this.off = true; if (z < 0.007 && this.off !== false) { down = true; this.off = false; } } else this.off = true; if (Math.abs(u) > W / 2 + 0.01 || Math.abs(v) > H / 2 + 0.01) { on = down = false; this.off = true; } }
-      if (!on && !h.isHand) { h.ctrl.getWorldPosition(_a); h.ctrl.getWorldQuaternion(_q); _f.set(0, 0, -1).applyQuaternion(_q).add(_a); M.worldToLocal(_a); M.worldToLocal(_f); _f.sub(_a); if (_a.z > 0 && _a.z * s < 0.6 && _f.z < -1e-4) { const t = -_a.z / _f.z; u = _a.x + _f.x * t; v = _a.y + _f.y * t; on = Math.abs(u) < W / 2 && Math.abs(v) < H / 2; } } if (on && h.sel && !this.sq) down = true; this.sq = h.sel; }
-    this.finger = on; if (!N || !N.tap) return; u = (u + W / 2) * 1000; v = (H / 2 - v) * 1000; const hot = !!(N.over && N.over(on ? u : null, v)); if (hot !== this.hot) { this.hot = hot; if (hot && h && h.pulse) h.pulse(0.15, 18); } if (down) { if (h.pulse) h.pulse(0.5, 40); N.tap(u, v); } }
+  // your other hand's finger on it, or that finger pointed at it and the trigger pulled: a press. (touched: once, till the finger's come away again)
+  touch(p, M, dt) {
+    const N = this.now, h = p.handByHandedness('right'), P = this.pt, can = !!(N && N.tap && this.k > 0.6 && h && h.tracked && !h.held && !h.heldPart && !h.door && !h.extra && !h.remoteGrab && !this.ui.open); let u = 0, v = 0, on = false, down = false, beam = false;
+    if (can) { M.updateMatrixWorld(true); const s = M.scale.x, bot = H / 2 - (this.tall || H), tip = !h.isHand && fingerTip('right', _a) || h.isHand && _a.copy(h.pos); if (tip) { _o.copy(_a); M.worldToLocal(_a); const z = _a.z * s; if (z < 0.045 && z > -0.05) { u = _a.x; v = _a.y; on = true; if (z > 0.014) this.off = true; if (z < 0.007 && this.off !== false) { down = true; this.off = false; } } else this.off = true; if (Math.abs(u) > W / 2 + 0.01 || v > H / 2 + 0.01 || v < bot - 0.01) { on = down = false; this.off = true; } }
+      // pointed at it: straight on from the end of that finger, wherever it's really pointing
+      if (!on) { if (!(tip && !h.isHand && fingerWay('right', _w))) { h.ctrl.getWorldPosition(_o); h.ctrl.getWorldQuaternion(_q); _w.set(0, 0, -1).applyQuaternion(_q); } _a.copy(_o); _f.copy(_o).add(_w); M.worldToLocal(_a); M.worldToLocal(_f); _f.sub(_a).normalize(); const near = _a.z * s > 0.02 && _a.z * s < 0.95, way = -_f.z;
+        // (it's turned that way at all: that hand points, and there's a beam to steer by)
+        if (near && way > 0.12) { const t = _a.z / way, x = _a.x + _f.x * t, y = _a.y + _f.y * t, m = 0.04 / s, over = Math.max(Math.abs(x) - W / 2, y - H / 2, bot - y); beam = over < 0.26 / s; if (over < (this.su != null ? m * 1.4 : m)) { on = true; const k = this.su == null ? 1 : 1 - Math.exp(-dt * 26); this.su = this.su == null ? x : this.su + (x - this.su) * k; this.sv = k === 1 ? y : this.sv + (y - this.sv) * k; u = clamp(this.su, -W / 2 + 0.003, W / 2 - 0.003); v = clamp(this.sv, bot + 0.003, H / 2 - 0.003); } } if (!on) this.su = null; } else this.su = null;
+      if (on && h.sel && !this.sq) down = true; this.sq = h.sel;
+      if (p.handPose == null && !h.isHand) p.handPose = this.poses;
+      // what you see of it: the beam from the end of your finger, and the dot where it lands (or under your finger, touching it)
+      const K = p.scale || 1, far = this.su != null || beam && !on; P.root.visible = this.aiming = on || far; P.dot.visible = on; if (on) { P.dot.position.copy(M.localToWorld(_c.set(u, v, 0.0015))); P.dot.scale.setScalar(0.03 * K); } P.beam.visible = far; if (far) { if (!on) _c.copy(_o).addScaledVector(_w, 0.32 * K); _b.subVectors(_c, _o); const L = _b.length(); if (L > 0.004) { P.beam.position.copy(_o).addScaledVector(_b, 0.5); P.beam.quaternion.setFromUnitVectors(UPY, _b.divideScalar(L)); P.beam.scale.set(0.3 * K, L, 0.3 * K); P.beam.material.opacity = on ? 0.9 : 0.5; } else P.beam.visible = false; } } else this.unpoint();
+    this.finger = on; if (!N || !N.tap) return; u = (u + W / 2) * 1000; v = (H / 2 - v) * 1000; const hot = N.over ? N.over(on ? u : null, v) : false; if (hot !== this.hot) { this.hot = hot; this.quick = true; if (hot !== false && h && h.pulse) h.pulse(0.18, 18); } if (down) { if (h.pulse) h.pulse(0.5, 40); this.quick = true; N.tap(u, v); } }
   opened() { this.news = false; this.newT = 9; this.ui.hush(NUDGE); if (this.on && this.seen < 3) { this.seen++; try { localStorage.setItem(SEEN, String(this.seen)); } catch (e) { /* fine */ } } }
   // the buzz, the glow, and (till you've found it for yourself) being told where to look
   nag(dt) {
@@ -107,7 +120,7 @@ export class Wrist {
 
   // ---------------------------------------------------------------- the drawing: only when it's changed, and only when you can see it
   print() {
-    const N = this.now, key = N ? 'n' : 'u' + this.ui.usualKey(); if (key === this.key && !(N && this.dirty)) return; const c = performance.now(); if (N && this.key === 'n' && c - this.last < 180) return; this.last = c; this.key = key; this.dirty = false;      // (a number that's racing up is drawn a few times a second)
+    const N = this.now, key = N ? 'n' : 'u' + this.ui.usualKey(); if (key === this.key && !(N && this.dirty)) return; const c = performance.now(); if (N && this.key === 'n' && c - this.last < (this.quick ? 45 : 180)) return; this.quick = false; this.last = c; this.key = key; this.dirty = false;      // (a number that's racing up is drawn a few times a second)
     const cv = this.tex.image, g = cv.getContext('2d'), k = PX / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.scale(k, k);
     if (N && N.paint) this.tall = N.paint(g, W * 1000, H * 1000) / 1000; else if (N) this.tall = this.draw(g, W * 1000, H * 1000, N) / 1000; else { this.tall = H; const q = W * 1000 / 132; g.scale(q, q); this.ui.usual(g, 132, 106); } this.tex.needsUpdate = true; }
   // (it's as tall as what's on it)
