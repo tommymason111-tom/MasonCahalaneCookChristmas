@@ -1,0 +1,27 @@
+flT1 31s map {"x0":-47,"x1":47,"z0":-32,"z1":45} top 45 solid true park 0
+flT1 32s off the ground, every 0.3 s [0,6,14.8,24.6,35.4,38,38,38,38] {"at":[32.5,29.7,29.9],"v":[31.3,9.8,-19.2],"under":29.4,"want":38,"swift":64.4,"on":true,"two":false,"hov":false,"climb":-2.3,"cap":-2.3,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,0,0],[1,1,0]]}
+flT1 33s at the house, low least 33 most 38 mean 36.6 now [2.4,9.7,1.2]
+flT1 33s and on least 38 most 38 mean 38 now [29,8.9,5]
+flT1 34s round and at the roof least 20.2 most 35.9 mean 23.6 now [-2,13.4,1.9]
+flT1 34s and on least 37.9 most 38 mean 38 now [-32.1,10.7,-8.3]
+flT1 34s from behind least 1000000000 most 0 mean 0 now [-1.3,8.2,-1.4]
+flT1 35s turned right round least 38 most 38 mean 38 now [10.7,7,31.9]
+flT1 36s and back least 31.3 most 37.9 mean 34.1 now [-4.1,6.1,-25.4]
+flT1 37s edge x least 32.4 most 38 mean 37.7 now [20.5,9.1,-17]
+flT1 38s edge z least 35.8 most 38 mean 37.9 now [25.3,7.7,34.5]
+flT1 41s edge -x least 21.3 most 38 mean 35 now [-32.6,11.7,-11.8]
+flT1 42s corner least 32.4 most 38 mean 37.7 now [-37.3,11.3,-14]
+flT1 44s up at the top least 32.3 most 38 mean 37.8 now [24,42.3,-19.5]
+flT1 45s straight up least 25.1 most 38 mean 33.1 now [-33.6,43.9,-16.3]
+flT1 47s flat out least 46 most 53.2 mean 52.9 now [9.2,42.7,5.8]
+flT1 48s flat out at the house least 17 most 53.2 mean 40.3 now [1.4,17.2,1.9]
+flT1 48s before it goes least 28.7 most 37.1 mean 32.4 now [-37.3,14,25.1]
+flT1 48s controller lost 0.4 s 37.3 least 37.3 {"at":[-14.9,17.2,34.4],"v":[22.8,4.1,-30.1],"under":17.1,"want":38,"swift":64.4,"on":true,"two":false,"hov":false,"climb":-30.8,"cap":-65,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,1,0],[1,1,0]]}
+flT1 49s going least 38 most 38 mean 38 now [-36.5,33.8,28.3]
+flT1 49s arms out: hover [38,38,31,18.5,9.6,3.2,0,0] {"at":[-5.4,38.3,38.2],"v":[0,0,0],"under":38.3,"want":0,"swift":64.4,"on":true,"two":false,"hov":true,"climb":-33.3,"cap":-67.5,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[0,1,0],[0,1,0]]}
+flT1 50s off again least 38 most 38 mean 38 now [24.2,40.8,-24.9]
+flT1 52s let go: glides 38 38 29.5 22.6 17.1 13.1 10.5 8.9 8 6.5 5.3 4.3 3.5 2.8 2.3 1.8 1.5 1.2 down after 9 went 69.4 {"at":[23.5,0,31.3],"v":[0,0,0],"under":0,"want":0,"swift":15,"on":false,"two":false,"hov":false,"climb":-39.8,"cap":-74.1,"rose":0,"air":"walk","gr":true,"in":false,"sat":false,"G":[[0,1,0],[0,1,0]]}
+flT1 53s both fists at the wall, speed/height every 0.2 s 0/0 0/0 10.7/1.2 16.8/3.7 23.4/7.3 30.5/11.1 38/13.9 46.1/15.6 53.2/16.4 53.2/16.8 53.2/16.9 53.2/16.9 53.2/16.9 53.2/16.9 53.2/16.9 holes 0 from [3.3,-14] {"at":[-31.9,16.9,2.7],"v":[47.4,0,-24.1],"under":16.9,"want":53.2,"swift":64.4,"on":true,"two":true,"hov":false,"climb":-2.8,"cap":-2.8,"rose":0,"air":"fly","gr":false,"in":false,"sat":false,"G":[[1,1,0],[1,1,0]]}
+flT1 53s costs, ms [["lead",2305,0.021,0.7,"over 1 ms: 0"],["move",2602,0.092,4.2,"over 1 ms: 4"]]
+flT1 53s IN ALL 67 s flown, slowed 0 times
+flT1 53s no errors
