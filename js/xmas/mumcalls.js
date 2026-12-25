@@ -52,7 +52,7 @@ export class MumCalls {
     const H = g.life.habits; if (c.talkIn && g.life.talks) for (const T of g.life.talks.on.slice()) if (T === c.talkIn) g.life.talks.stop(T); if (c.habit) H.stop(c); g.life.release(c); c.glide = null; if (c.state !== 'idle') { c.state = 'idle'; c.stateT = 0; c.path = null; }
     this.ph = bag(H).get('phonePic', 'mum'); if (!this.ph) { this.next = 20; return 'every phone in the house is out'; }
     const L = CALLS.filter(q => !q.need || g.life.who(q.need)), fresh = L.filter(q => !this.had.includes(q.id)), Q = (id && CALLS.find(q => q.id === id)) || some(fresh.length ? fresh : L); this.had.push(Q.id); if (this.had.length > 12) this.had.shift();
-    this.call = Q; this.short = g.modeId === 'hangry'; this.n++; this.k = 'ringing'; this.T = this.kt = 0; this.i = 0; this.sub = ''; this.wait = 0; this.rung = 0; this.told = false; this.joined = Math.random() < 0.3; this.nodT = 9; this.walkT = rnd(0.5, 1.5); this.ph.visible = false;
+    this.call = Q; this.short = g.modeId === 'hangry'; this.n++; this.k = 'ringing'; this.T = this.kt = 0; this.i = 0; this.sub = ''; this.wait = 0; this.rung = 0; this.told = false; this.joined = Math.random() < 0.3; this.nodT = 9; this.tries = 0; this.walkT = rnd(0.5, 1.5); this.ph.visible = false;
     this.sd = stickIn(c) === 'R' ? 'L' : 'R'; this.w = this.p = this.wTo = this.pTo = 0; this.at.T.near = false; this.yaw = c.rag.yaw; c.talkIn = this.tok; c.life = this.L; c.lookOverride = 0; this.keep(c); return Q.id; }
 
   // ---------------------------------------------------------------- EVERY FRAME
@@ -92,12 +92,13 @@ export class MumCalls {
   // up and down a few steps, out of everybody's way: never in a doorway, never at you, and he shifts if you come right up to him
   stroll(c, dt) {
     if (c.state === 'walk') { c.lookOverride = null; return; } const g = this.g, near = this.dist(c) < 0.95; this.walkT -= dt; if (this.walkT > 0 && !(near && this.walkT < 3)) return;
-    const nav = g.room.nav, p = c.rag.root, h = g.player.head, T = g.life.talks, F = (x, z) => (g.room.floorAt ? g.room.floorAt(x, z) || 0 : 0), stuck = !T.clearOfDoors(p.x, p.z) || (nav && !nav.roomy(p.x, p.z)) || near; this.walkT = rnd(3.2, 6.5);
-    if (!stuck && Math.random() < 0.3) { this.yaw += rnd(-0.9, 0.9); c.lookOverride = rnd(-0.4, 0.4); return; } if (!nav) return;      // (only a turn on the spot)
-    for (let i = 0; i < 12; i++) {
+    const nav = g.room.nav, p = c.rag.root, h = g.player.head, T = g.life.talks, F = (x, z) => (g.room.floorAt ? g.room.floorAt(x, z) || 0 : 0), stuck = !T.clearOfDoors(p.x, p.z) || (nav && !nav.roomy(p.x, p.z)) || near, first = !this.tries; this.walkT = rnd(3.2, 6.5);
+    if (first && !stuck && Math.random() < 0.3) { this.yaw += rnd(-0.9, 0.9); c.lookOverride = rnd(-0.4, 0.4); return; } if (!nav) return;      // (only a turn on the spot)
+    for (let i = 0; i < 3; i++) {      // (three places a frame, for four frames at most)
       const a = c.rag.yaw + (stuck ? rnd(-3.14, 3.14) : rnd(-1.9, 1.9)), d = stuck ? rnd(0.8, 2.6) : rnd(0.7, 1.7), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d, n = nav.idx(x, z); if (n < 0 || !nav.free[n] || !nav.roomy(x, z) || !T.clearOfDoors(x, z) || (!g.life.allowed(x, z) && g.life.allowed(p.x, p.z)) || Math.abs(F(x, z) - F(p.x, p.z)) > 0.03) continue;
       const dx = x - p.x, dz = z - p.z, u = clamp(((h.x - p.x) * dx + (h.z - p.z) * dz) / (dx * dx + dz * dz), 0, 1), was = Math.hypot(h.x - p.x, h.z - p.z), off = Math.hypot(h.x - p.x - dx * u, h.z - p.z - dz * u); if (off < Math.min(1.05, was - 0.02) || Math.hypot(h.x - x, h.z - z) < 1.15) continue;
-      if (!nav.clear(_2a.set(p.x, p.z), _2b.set(x, z)) || g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75)) continue; c.goTo(x, z, 0.62); return; }
+      if (!nav.clear(_2a.set(p.x, p.z), _2b.set(x, z)) || g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75)) continue; this.tries = 0; c.goTo(x, z, 0.62); return; }
+    if ((this.tries = (this.tries || 0) + 1) < 4) { this.walkT = 0; return; } this.tries = 0;
     // (boxed in, and in the way: the nearest bit of open floor, round whatever's there)
     if (stuck && nav.roomNear) { const q = nav.roomNear(p.x, p.z, (x, z) => Math.hypot(h.x - x, h.z - z) > 1.2 && T.clearOfDoors(x, z) && (g.life.allowed(x, z) || !g.life.allowed(p.x, p.z)) && !g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.75), () => true); if (q) c.goTo(q.x, q.y, 0.7); } }
 
