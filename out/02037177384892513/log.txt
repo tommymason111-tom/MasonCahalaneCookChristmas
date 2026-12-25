@@ -1,4 +1,24 @@
-OCq2 50s sound running ouch.js in, clips 16
-OCq2 50s before they are all in: joan null
-OCq2 73s FAILED page.evaluate: Target crashed 
-OCq2 73s PROBLEMS 1 CRASH
+OCq2 30s sound running ouch.js in, clips 16
+OCq2 30s before they are all in: joan null
+OCq2 57s all in 67 of 67 (first look 16) fetched from 28.6 the rest from 43.6 to 57.1 s; memory 9.4 MB; lengths m_groan1 1.71 m_groan2 1.92 m_oof1 0.51 m_oof2 0.50 m_ow2 0.43 m_ow1 0.61 m_up 1.46 m_wah 2.10 w_groan2 1.77 w_groan1 1.66 w_oof1 0.44 w_oof2 0.65 w_ow1 0.62 w_ow2 0.69 w_wah 1.86 w_up 1.38 m_blurgh1 0.88 m_gasp1 0.87 m_long1 2.12 m_shriek1 0.77 m_yelp1 0.82 n_ooh1 0.85 n_up1 1.55 n_whee1 1.99 w_blurgh1 0.83 w_gasp1 0.59 w_long1 2.24 w_shriek1 0.67 w_yelp1 0.30 m_blurgh2 0.93 m_long2 2.01 m_up2 1.82 m_wah2 2.60 m_yelp2 0.99 n_ooh2 0.71 w_blurgh2 0.96 w_gasp2 0.52 w_up2 2.09 w_wah2 1.87 w_yelp2 0.21 m_groan3 2.29 m_oof3 0.39 m_ow3 0.86 m_wah3 1.95 m_yelp3 0.21 n_ooh3 0.54 w_groan3 2.18 w_oof3 0.24 w_ow3 0.55 w_wah3 2.14 w_yelp3 0.40 m_groan4 1.44 m_oof4 0.71 m_wah4 1.74 m_yelp4 0.28 n_ooh4 0.43 w_groan4 1.93 w_oof4 0.72 w_ow4 1.22 w_wah4 1.24 w_yelp4 0.34 m_oof5 1.90 m_wah5 1.58 n_ooh5 0.48 w_groan5 1.49 w_wah5 1.17 w_yelp5 0.69
+OCq2 57s who lisa joan jimmy
+OCq2 61s lisa     tap     slap | 0.00s ow/tap w_yelp3 (0.42s x0.95)  | said 0.40s "Tommy! You nearly hit Teddy!"
+OCq2 65s lisa     tap     slap | 0.00s ow/tap w_yelp4 (0.36s x0.94)  | said 
+OCq2 73s lisa     wallop  ko | 0.00s ow/shriek w_ow4 (1.26s x0.97), 1.37s groan/groan w_groan3 (2.38s x0.92)  | said 4.33s "Tommy! You nearly hit Teddy!"
+OCq2 76s lisa     pie     wobble | 0.00s ow/mush w_blurgh2 (1.00s x0.96)  | said 
+OCq2 80s lisa     mug     wobble | 0.00s ow/ow w_ow2 (0.71s x0.98)  | said 
+OCq2 88s lisa     fling   ko | 0.00s wah/wah w_wah (1.90s x0.98), 1.87s wah/wah w_wah3 (2.20s x0.97), 2.22s up/up w_up (1.42s x0.97)  | said 0.00s "Put me down! Karen, tell your son!" 0.51s "MICHAAAAEL—" 4.84s "I've been on my feet all week!"
+OCq2 92s joan     tap     slap | 0.00s ow/tap n_ooh1 (0.84s x1.02)  | said 0.79s "Ooh! Tommy! You cheeky monkey!"
+OCq2 96s joan     tap     slap | 0.00s ow/tap n_ooh2 (0.73s x0.98)  | said 
+OCq2 104s joan     wallop  ko | 0.00s ow/shriek n_ooh4 (0.44s x0.98), 0.74s groan/groan n_ooh3 (0.52s x1.03), 2.22s up/up n_up1 (1.60s x0.97)  | said 3.72s "Ooh! Tommy! You cheeky monkey!"
+OCq2 107s joan     pie     wobble | 0.00s ow/mush n_ooh2 (0.72s x0.99)  | said 
+OCq2 111s joan     mug     wobble | 0.00s ow/ow n_ooh1 (0.86s x0.98)  | said 0.82s "Ooh! Careful, darling!"
+OCq2 119s joan     fling   ko | 0.00s wah/wah n_whee1 (1.96s x1.02), 1.95s wah/wah n_whee1 (1.95s x1.02), 2.22s up/up n_up1 (1.61s x0.97)  | said 0.00s "Ooh! Put me down, you silly sausage!" 0.50s "Wheeeeee! Oh my goodness!" 4.23s "Ooh! Careful, darling!"
+OCq2 123s jimmy    tap     slap | 0.00s ow/tap m_gasp1 (0.96s x0.91)  | said 
+OCq2 127s jimmy    tap     slap | 0.00s ow/tap m_yelp1 (0.85s x0.96)  | said 0.81s "Tommy, mate! That's not fair, I can't duck i"
+OCq2 135s jimmy    wallop  ko | 0.00s ow/shriek m_ow3 (0.94s x0.92), 1.10s groan/groan m_groan2 (2.08s x0.92)  | said 4.34s "Tommy, mate! That's not fair, I can't duck i"
+OCq2 138s jimmy    pie     wobble | 0.00s ow/mush m_blurgh1 (0.95s x0.92)  | said 
+OCq2 142s jimmy    mug     wobble | 0.00s ow/ow m_yelp2 (1.04s x0.96)  | said 
+OCq2 150s jimmy    fling   ko | 0.00s wah/wah m_wah3 (2.15s x0.91), 1.12s oof/oof m_oof2 (0.54s x0.92), 1.85s groan/groan m_groan4 (1.56s x0.93)  | said 0.00s "How are you lifting me? I'm six foot two!" 0.51s "RAGE QUIIIIT—" 4.86s "Ow! I'm a teacher! Well, I work in a school!"
+OCq2 150s noises 28 different ones 24 same twice running 1 most at once 1
+OCq2 150s no errors
