@@ -1,0 +1,21 @@
+fbn2 0s python there after 0 s, cores 4
+fbn2 9s 
+fbn2 9s back sc-socket-steel.npz 1803
+fbn2 9s back sc-socket-steel_c.png 11944
+fbn2 9s back sc-socket-steel_n.png 11780
+fbn2 9s back sc-socket.npz 1797
+fbn2 9s back sc-socket_c.png 7600
+fbn2 9s back sc-socket_n.png 11809
+fbn2 9s back sc-steel1.npz 1751
+fbn2 9s back sc-steel1_c.png 5581
+fbn2 9s back sc-steel1_n.png 6767
+fbn2 9s back sc-switch.npz 1725
+fbn2 9s back sc-switch_c.png 3441
+fbn2 9s back sc-switch_n.png 6890
+fbn2 9s back v__sc-socket.png 175051
+fbn2 9s back v_sc-socket-steel.png 56602
+fbn2 9s back v_sc-socket.png 37566
+fbn2 9s back v_sc-steel1.png 44888
+fbn2 9s back v_sc-switch.png 30700
+fbn2 9s done in 9 s
+fbn2 9s no errors
