@@ -16,8 +16,8 @@ export const polite = (c) => { const g = c.N ? c.N.g : c.g; return !g || g.me ==
 
 // what they've got for it, by how many times it's been
 function lines(c, how, n) { const T = of(c), F = mad(c), U = c.mem.used; let L = n < 2 ? T[how] || T.light : n === 2 ? [...T.again, ...T.cross] : n === 3 ? [...T.third, ...T.cross] : n < LOST_IT ? F.fury : F.mad.some(t => !U || !U.has(t)) ? F.mad : [...F.mad, ...F.fury]; if (n > 3 && !clipped(c, L)) L = [...T.cross, ...T.third, ...T.wallop]; return L; }      // (clipped: their worst has come down the line. If not, they make do)
-// (one they've not said since they last calmed down, if there is one)
-function fresh(c, L) { const U = c.mem.used || (c.mem.used = new Set()); let A = L.filter(t => !U.has(t)); if (!A.length) { for (const t of L) U.delete(t); A = L; } const t = c.pickFrom(A); U.add(t); return t; }
+// (one they've not said since they last calmed down, if there is one; if not, not the one they've only just said. just: that)
+function fresh(c, L) { const U = c.mem.used || (c.mem.used = new Set()); let A = L.filter(t => !U.has(t)); if (!A.length) { for (const t of L) U.delete(t); A = L.length > 1 ? L.filter(t => t !== c.mem.just) : L; } const t = c.pickFrom(A); U.add(t); if (L.length < 5) c.mem.just = t; return t; }
 export function cross(c, how, yelp = 0) {
   if (polite(c)) return false; const N = c.N, M = c.mem; if (N.t - (M.hitT ?? -999) > FORGET) { M.goes = 0; M.used && M.used.clear(); } if (!M.goes || N.t - M.goT > 0.9) { M.goes = (M.goes || 0) + 1; M.goT = N.t; } M.hitT = N.t; more(c, 'rude'); more(c, 'mad');
   // (whatever they were saying stops here)
