@@ -1,2 +1,0 @@
-smf_iphone 22s {"ms":11.1,"ms2":8.8,"cast":"lisa 2.4,-5.3 | joan 5.1,-12.2 | charli -0.7,-13.3 | karen -2.8,-16.1 | paul -3.0,-12.5 | michael -1.5,-6.6 | sophie -2.5,-10.8 | jimmy -1.2,-12.0","extras":null,"again":5.7}
-smf_iphone 22s PROBLEMS 2 warning sharper: strips could not be checked
