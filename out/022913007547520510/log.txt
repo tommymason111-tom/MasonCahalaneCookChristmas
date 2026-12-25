@@ -1,0 +1,61 @@
+crd2 6s SAYS sharper: strips could not be checked
+crd2 60s medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"25.4","first bad guy":"25.4","army":"26.2","five":"26.6"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 0; pictures 4385, usual 3.7 one in 100 11.9
+crd2 60s -32.59 sh 0 title first 0
+       ... 270 more of those
+    -21.96 sh 1 title first 0
+       ... 71 more of those
+    -15.82 ready hero: specks+hero: rings begin
+    -15.68 ready hero: specks+hero: rings shaders
+    -15.68 ready hero: specks+hero: rings pictures
+    -15.68 ready hero: specks+hero: rings batching
+    -13.84 ready suit: ahead begin
+    -12.68 ready suit: ahead shaders
+    -11.76 ready suit: ahead pictures
+    -11.76 ready suit: ahead batching
+    -5.89 robots begin
+    -5.89 want 3 -1 left 16 of them 16
+    -5.89 sh 3 in first 3
+       ... 1 more of those
+    -5.66 robots files
+    -5.66 ready robots: this way begin
+    -5.66 ready robots: bolts+robots: lumps begin
+    -5.62 sh 3 in first 3
+       ... 1 more of those
+    -5.41 ready clatterjacks+clatterjacks: cut begin
+    -5.37 sh 3 in first 3
+       ... 11 more of those
+    16.43 ready robots: this way shaders
+    16.43 ready robots: this way pictures
+    16.43 ready robots: this way batching
+    16.43 robots P
+    21.79 ready robots: bolts+robots: lumps shaders
+    21.79 ready robots: bolts+robots: lumps pictures
+    21.79 ready robots: bolts+robots: lumps batching
+    21.79 robots S
+    24.48 ready clatterjacks+clatterjacks: cut shaders
+    24.48 ready clatterjacks+clatterjacks: cut pictures
+    24.48 want 3 -1 left 0 of them 0
+    24.48 want 3 2519 left 0 of them 0
+    24.48 ready clatterjacks+clatterjacks: cut batching
+    25.28 robots F
+    25.37 robots there
+    25.55 ready army: under their boots begin
+    25.55 ready army: tracers+army: canisters begin
+    25.58 ready army: under their boots shaders
+    25.59 ready army: under their boots pictures
+    25.59 ready army: under their boots batching
+    25.64 ready army: tracers+army: canisters shaders
+    25.64 ready army: tracers+army: canisters pictures
+    25.64 ready army: tracers+army: canisters batching
+    25.85 ready army+army: cut begin
+    26.10 ready army+army: cut shaders
+    26.10 ready army+army: cut pictures
+    26.10 want 3 -1 left 0 of them 0
+    26.10 want 3 2519 left 0 of them 0
+    26.10 ready army+army: cut batching
+    26.39 ready army: fire and smoke begin
+    26.42 ready army: fire and smoke shaders
+    26.42 ready army: fire and smoke pictures
+    26.42 ready army: fire and smoke batching
+    26.56 ready clatterjacks+clatterjacks: cut begin
+crd2 60s PROBLEMS 1 warning sharper: strips could not be checked
