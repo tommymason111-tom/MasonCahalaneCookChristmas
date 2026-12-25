@@ -30,3 +30,34 @@ d_easy2 75s daiquiri 2 drop | Lift the lid off the strawberries |  hand |
 d_easy2 76s daiquiri 2  | Drop them into the blender | auto  | berries (waiting)
 d_easy2 77s daiquiri 3 optic | Pick up the blender jug |  hand |  
 d_easy2 77s daiquiri 3  | Hold it up under the white rum | auto  | jug (waiting)
+d_easy2 80s daiquiri 4 pour | Pick up the lime juice |  hand |  
+d_easy2 80s daiquiri 4  | Pour it into the blender | auto  | limejuice (waiting)
+d_easy2 82s daiquiri 4 pour | Pick up the sugar syrup |  hand |  
+d_easy2 83s daiquiri 4  | Pour it into the blender | auto  | syrup (waiting)
+d_easy2 85s daiquiri 5 lid | Pick up the blender's lid |  hand |  
+d_easy2 85s daiquiri 5  | Put the lid on | auto  | blendlid (waiting)
+d_easy2 87s daiquiri 5  | Press the green button |   |  
+d_easy2 87s daiquiri 5  | Stand back: it's noisy |   |  (waiting)
+d_easy2 89s daiquiri 6 strain | Pull the lid off |  hand |  
+d_easy2 91s daiquiri 6 strain | Pick up the blender jug |  hand | blendlid 
+d_easy2 94s daiquiri 6  | Pour it into the glass | auto  | jug (waiting)
+d_easy2 97s daiquiri 7 drop | Lift the lid off the strawberries |  hand |  
+d_easy2 98s daiquiri 7  | Put it on the edge of the glass | auto  | strawberry (waiting)
+d_easy2 98s daiquiri EASY {"made":true,"secs":44,"full":0.86,"on":["strawberry"],"cubes":0,"held":[null,"barDrink_w36"],"worst":23.8}
+d_easy2 101s sunrise 0 glass | Get a tall glass |  hand |  
+d_easy2 102s sunrise 1 ice | Lift the lid off the ice |  hand |  
+d_easy2 103s sunrise 1  | Tip the ice into the glass | auto  | scoop (waiting)
+d_easy2 105s sunrise 2 optic | Pick up the glass |  hand |  
+d_easy2 105s sunrise 2  | Hold it up under the tequila | auto  | glass (waiting)
+d_easy2 107s sunrise 3 pour | Open the tall fridge |  hand |  
+d_easy2 109s sunrise 3 pour | Pick up the orange juice |  hand |  
+d_easy2 110s sunrise 3  | Pour it into the glass | auto  | orange (waiting)
+d_easy2 112s sunrise 4 pour | Pick up the grenadine (the red syrup) |  hand |  
+d_easy2 112s sunrise 4  | Pour it into the glass | auto  | grenadine (waiting)
+d_easy2 116s sunrise 5 drop | Pick up a slice of orange |  hand |  
+d_easy2 116s sunrise 5  | Put it on the edge of the glass | auto  | orangeslice (waiting)
+d_easy2 118s sunrise 5 drop | Pick up a cherry |  hand |  
+d_easy2 118s sunrise 5  | Float it on the top | auto  | cherry (waiting)
+d_easy2 119s sunrise 6  | There you are: a tequila sunrise! | auto  |  (waiting)
+d_easy2 119s sunrise EASY {"made":true,"secs":30,"full":0.91,"on":["orangeslice","cherry"],"cubes":6,"held":[null,"barDrink_w36"],"worst":31.6}
+d_easy2 119s PROBLEMS 1 warning sharper: strips could not be checked
