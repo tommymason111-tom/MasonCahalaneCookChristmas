@@ -1,0 +1,3 @@
+ipA.1 37s in {"little":[true,0,98,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":158}
+ipA.1 56s v along draws 1 triangles 1 
+ipA.1 59s v deck draws 1 triangles 1 
