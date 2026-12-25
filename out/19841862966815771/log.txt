@@ -10,3 +10,8 @@ tniphone 147s look away {"t":0,"st":{"st":"off","on":true,"able":false,"ear":fal
 tniphone 150s kept line after [[125.7,"Bingo's my night. Nobody sits in my seat","-"],[125.7,"Ooh, is that for me?","-"],[134.7,"Ooh! Tommy! You cheeky monkey!","-"]]
 tniphone 163s pause {"on":false,"now":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"s":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0}}
 tniphone 178s hidden {"on":false,"s":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0}}
+tniphone 205s B {"on":false,"off":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"kept":null,"still":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":"5.0"}}
+tniphone 213s drop halfway FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'shut')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:109)
+    at async <anonymous>:337:30
+tniphone 227s line limit {"op":{"st":"off","on":true,"able":false,"ear":false,"chip":"💬 Talk to Nan","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"💬 Talk to Nan","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":0},"lines":[[213.3,"Michael, love, you were the best postman","off"]],"rest":-1798198677,"toast":false,"tried":0}
