@@ -84,7 +84,7 @@ export default class Phone {
   kept() { Roll.add(this.g.renderer, this.big.texture); this.shooting = false; this.k = 0; this.since = 0; if (Roll.roll.length === 1) this.first = this.seen; this.count(); this.say(); this.E.found('selfie'); }
 
   update(dt) {
-    if (!this.made) this.late(); const K = this.held; if (!K || !this.done0) return; if (this.roam === !!this.gone) this.put(this.roam); if (this.gone) return; K.update(dt); if (this.g.items) this.g.items.every = !!K.h; if (!K.h) return; const p = this.g.player, U = this.u, now = performance.now(), gap = Math.min(0.2, (now - (this.last || now)) / 1000); this.last = now; if (this.vr) this.lens.ready(0.3); else this.lens.ready(0.5);
+    if (!this.made) this.late(); const K = this.held; if (!K || !this.done0) return; if (this.roam === !!this.gone) this.put(this.roam); if (this.gone) return; K.update(dt); if (!K.h) return; const p = this.g.player, U = this.u, now = performance.now(), gap = Math.min(0.2, (now - (this.last || now)) / 1000); this.last = now; if (this.vr) this.lens.ready(0.3); else this.lens.ready(0.5);
     if (K.flat) { this.raise = clamp(this.raise + dt / 0.4, 0, 1); this.lift(p, ease(this.raise)); } else this.fingers(p);
     this.wait -= dt; this.since += dt; this.seen += dt; if (!this.looked && this.mode === 'cam' && this.seen - dt <= this.first + 12 && this.seen > this.first + 12) this.say();
     // (the last picture took longer than they have been: whatever that was, it can have this one to itself as well)
