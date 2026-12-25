@@ -1,0 +1,7 @@
+q3pcT 31s fetched before everybody was in 0 
+q3pcT 31s module {"got":0.1}
+q3pcT 60s cost {"on":1.2,"out":{"sort":[57,0.026,0.2],"chip":[1032,0.007,1.1],"update":[1032,0.044,2.2],"connect":[1,0.9,0.9],"begin":[1,1.4,1.4],"heard":[142,0.113,5.7],"got":[9,0.456,0.9],"pump":[19,0.295,0.7]},"said":3,"shaders":13,"which":["MeshBasicMaterial","ShaderMaterial","MeshStandardMaterial","MeshBasicMaterial","MeshBasicMaterial","MeshLambertMaterial","MeshStandardMaterial","MeshStandardMaterial"],"tex":12}
+q3pcT 64s idle away from her {"chip":[240,0.0021,0.1],"update":[240,0.0162,0.2],"sort":[10,0.01,0.1]}
+q3pcT 66s sight {"yes":40,"no":0,"nos":[]}
+q3pcT 67s through a wall {"yes":10,"no":3,"nos":[[-8.2,-2.7,-7.3,-4.2],[7.8,-12.9,6.3,-13.8],[-4,-12.9,-4.9,-13.8]]}
+q3pcT 67s no errors
