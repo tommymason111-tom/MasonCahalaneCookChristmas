@@ -1,6 +1,0 @@
-oA_sky_ground_2 0s python there after 0 s, cores 4
-oA_sky_ground_2 215s [   1.7] house 370636
-[   1.7] lit by [] 0
-oA_sky_ground_2 215s back sky_ground_2.npz 3749150
-oA_sky_ground_2 215s done in 215 s
-oA_sky_ground_2 215s no errors
