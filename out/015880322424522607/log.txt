@@ -1,0 +1,2 @@
+gph 12s SAYS sharper: strips could not be checked
+gph 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":8505}
