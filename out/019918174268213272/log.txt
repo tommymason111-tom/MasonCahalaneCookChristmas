@@ -1,0 +1,7 @@
+LmkP 10s tommy roam: ready-made, 901 ms, key fin|map tewkes|150.19totmuop5akg|a900865828.6b399e5c37.93673dbc9c
+LmkP 16s karen hangry: ready-made, 899 ms, key fin|map tewkes|150.19totmuop5akg|a900865828.6b399e5c37.93673dbc9c
+LmkP 21s joan roam: ready-made, 728 ms, key fin|map tewkes|150.19totmuop5akg|a900865828.6b399e5c37.93673dbc9c
+LmkP 28s jimmy fling: ready-made, 1330 ms, key fin|map tewkes fling|163.bapym0sdguuk|a900865828.6b399e5c37.93673dbc9c
+LmkP 36s lisa fling: ready-made, 1077 ms, key fin|map tewkes fling|163.bapym0sdguuk|a900865828.6b399e5c37.93673dbc9c
+LmkP 36s the ready-made map is used every time
+LmkP 36s no errors
