@@ -3,3 +3,8 @@ SB6p2 61s d1 draws 241 triangles 942339
 SB6p2 65s h1 draws 212 triangles 626964
 SB6p2 68s h2 draws 188 triangles 811732
 SB6p2 70s b1 draws 199 triangles 662253
+SB6p2 72s r1 draws 162 triangles 492861
+SB6p2 74s r2 draws 185 triangles 634961
+SB6p2 77s y1 draws 174 triangles 529668
+SB6p2 77s memory {"geometries":427,"textures":248}
+SB6p2 77s PROBLEMS 2 warning sharper: strips could not be checked
