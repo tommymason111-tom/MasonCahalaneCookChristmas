@@ -19,3 +19,14 @@ fsb3 80s lounge_d draws 337 triangles 1111910
 fsb3 82s kitchen_a draws 286 triangles 1022531
 fsb3 83s kitchen_b draws 307 triangles 800797
 fsb3 84s kitchen_c draws 289 triangles 706737
+fsb3 86s kitchen_d draws 322 triangles 1075511
+fsb3 88s redBedroom_a draws 347 triangles 1119970
+fsb3 89s redBedroom_b draws 168 triangles 514359
+fsb3 91s redBedroom_c draws 312 triangles 810429
+fsb3 92s redBedroom_d draws 187 triangles 565285
+fsb3 94s yellowBedroom_a draws 305 triangles 1061994
+fsb3 95s yellowBedroom_b draws 183 triangles 560809
+fsb3 96s yellowBedroom_c draws 346 triangles 889123
+fsb3 98s yellowBedroom_d draws 190 triangles 586059
+fsb3 98s memory {"geometries":509,"textures":357}
+fsb3 98s PROBLEMS 1 warning sharper: strips could not be checked
