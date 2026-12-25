@@ -1,3 +1,0 @@
-f2_ip 9s playing at 0.0 s; cars known 213
-f2_ip 9s nearest car 18 m off; driving there 0.0, everybody in 2.8, breaking in ready 1.2, offered 1.2
-f2_ip 9s no errors
