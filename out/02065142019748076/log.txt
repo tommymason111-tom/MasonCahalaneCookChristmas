@@ -10,3 +10,22 @@ FC7 26s       heard: 0.00/0.62/ouch_ow  1.54/0.37/said_hettie
 FC7 34s --- food -> turkeyleg  goes   sore 3
 FC7 34s     4.58 hettie OUT LOUD 1.7 s: I'll be telling your nan about that!
 FC7 34s       heard: 0.08/0.66/ouch_oof
+FC7 42s --- drink -> prosecco  goes   sore 3
+FC7 42s     4.62 hettie OUT LOUD 1.5 s: Well! In my own front garden!
+FC7 42s       heard: 0.11/0.43/ouch_oof  5.06/0.37/said_hettie
+FC7 52s --- throw -> ko  goes   sore 3
+FC7 52s     0 hettie [on the floor] OUT LOUD 2.3 s: I haven't been picked up since the dance at the pier!
+FC7 52s     0.7 hettie [on the floor] bubble: Wheeeee! I mean, STOP IT!
+FC7 52s     5.24 hettie OUT LOUD 2.4 s: And me with my hair just set!
+FC7 52s       heard: 0.00/1.80/ouch_wah  0.06/0.37/ouch_wah  0.22/0.44/ouch_oof  0.66/0.37/ouch_oof  1.20/1.61/ouch_groan  1.26/0.37/ouch_groan  1.56/0.37/ouch_groan  1.85/0.37/ouch_groan  2.42/1.35/ouch_up  2.46/0.37/ouch_up  2.76/0.37/ouch_up  4.72/0.37/said_hettie  4.88/0.37/said_hettie  6.06/0.37/said_hettie  6.35/0.37/said_hettie  6.67/0.37/said_hettie  7.11/0.37/said_hettie  7.27/0.37/said_hettie  7.57/0.37/said_hettie  7.85/0.37/said_hettie  8.17/0.37/said_hettie
+FC7 59s --- car -> true  goes   sore 3
+FC7 59s     9.06 hettie OUT LOUD 3.5 s: I saw that coming, Joan. I see EVERYTHING coming. Except that.
+FC7 59s     0 hettie [on the floor] bubble: I can see my house from here!
+FC7 59s     4.8 hettie OUT LOUD 1.1 s: You could have just BEEPED!
+FC7 59s       heard: -0.00/1.84/ouch_wah  0.16/0.37/ouch_wah  0.45/0.37/ouch_wah  1.41/1.60/ouch_groan  2.68/1.34/ouch_up  4.89/0.37/said_hettie  5.06/0.37/said_hettie  5.41/0.37/said_hettie
+FC7 64s --- light -> slap  goes   sore 3
+FC7 64s     0.89 hettie OUT LOUD 1.7 s: I've written that down. I've got a little book.
+FC7 64s       heard: 0.00/0.70/ouch_ow  0.09/0.37/ouch_ow  0.26/0.37/ouch_ow  0.79/0.37/ouch_ow  0.89/1.73/ouch_ow  0.97/0.37/said_hettie  1.32/0.37/said_hettie  1.67/0.37/said_hettie  2.37/0.37/said_hettie  2.91/0.37/said_hettie  3.09/0.37/said_hettie  3.44/0.37/said_hettie  3.78/0.37/said_hettie  4.14/0.37/said_hettie  4.50/0.37/said_hettie
+FC7 69s --- light -> slap  goes   sore 3
+FC7 69s     1.77 hettie OUT LOUD 1.5 s: You stay on your side of the road.
+FC7 69s       heard: 0.00/0.60/ouch_ow  0.26/0.37/ouch_ow  2.02/0.37/said_hettie
