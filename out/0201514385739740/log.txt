@@ -1,8 +1,0 @@
-Jfnv 28s captur {"in":true,"to":0,"here":true,"eyeToScreen":0.8}
-Jfnv 52s    {"nanLeftHand":"left 0 1 to 0","roundTheWheel":0,"triggerElsewhere":"horns 1, presses 0","out":true,"poseWas":true,"poseNow":null,"screenGone":true}
-Jfnv 54s ecosport {"in":true,"to":0,"here":true,"eyeToScreen":0.83}
-Jfnv 72s    {"nanLeftHand":"left 0 1 to 0","roundTheWheel":0,"triggerElsewhere":"horns 1, presses 0","out":true,"poseWas":true,"poseNow":null,"screenGone":true}
-Jfnv 74s juke {"in":true,"to":0,"here":true,"eyeToScreen":0.84}
-Jfnv 90s    {"nanLeftHand":"left 0 1 to 0","roundTheWheel":0,"triggerElsewhere":"horns 1, presses 0","out":true,"poseWas":true,"poseNow":null,"screenGone":true}
-Jfnv 90s PROBLEMS 2 warning sharper: strips could not be checked
-   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
