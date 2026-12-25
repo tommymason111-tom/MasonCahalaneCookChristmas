@@ -31,7 +31,7 @@ export const here = () => ON;
 
 function material(t, gain) { const soft = antialias(), m = new THREE.MeshLambertMaterial({ map: t, vertexColors: true, side: THREE.DoubleSide, alphaTest: 0.45, alphaToCoverage: soft }); m.name = 'the big spruce'; m.color.setRGB(...LIGHT.map(v => v / gain));
   // (lit by which way out of the tree it is, whichever side of a bough you're on)
-  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = nonPerturbedNormal = normalize( vNormal );').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= 1.5;'); };      // (the light from the sky comes through between the needles, so its shady side's never black)
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = nonPerturbedNormal = normalize( vNormal );').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= 1.05;'); };      // (the light from the sky comes through between the needles, so its shady side's never black)
   m.customProgramCacheKey = () => 'big spruce, lit through'; return makeWindy(m); }
 const WAYS = 12, NEAR = 9;
 export function stand(id, x, y, z, scene, old) { ON = null; try { const { F: { j, buf, at: o }, t } = P, n = j.n, q = new Uint16Array(buf, o + j.at.p, n * 3), v = new Int8Array(buf, o + j.at.v, n * 4), c4 = new Uint8Array(buf, o + j.at.c, n * 4), p = new Float32Array(n * 3), k = new Float32Array(n * 3), col = new Float32Array(n * 3), C = Math.cos(old.ry || 0), S = Math.sin(old.ry || 0), sw = old.sway === true || !old.sway ? {} : old.sway;
