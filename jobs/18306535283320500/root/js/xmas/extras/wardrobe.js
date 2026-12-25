@@ -12,9 +12,11 @@ import { Away } from './away.js';
 import { FLAKE, squares, plain } from './snowfall.js';
 import { Wood, breath, ground, EDGE, LAMP, DOOR, LODGE } from './wood_look.js';
 import { Folks } from './wood_folk.js';
+import { WoodSounds } from './wood_sounds.js';
 
-// which wardrobe, in each house: the red bedroom's, the spare room's (whichever of its doors are within half a metre of here, across the floor), and how bright its light is (it's up against black mirrors at Sandy Bay)
-const WAY = { 'Sandy Bay': { at: [-8.84, -4.3], big: 1.45 }, 'Tewkes Road': { at: [0.32, -4.75], big: 1 } };
+// which wardrobe, in each house: the red bedroom's, the pair in the corner of the spare room (whichever of its doors are within half a metre of here, across the floor), and how bright its light is (it's up against black mirrors at Sandy Bay)
+const WAY = { 'Sandy Bay': { at: [-8.84, -4.3], big: 1.45 }, 'Tewkes Road': { at: [0.34, -6.07], big: 1 } };
+const SOFT = 0.75;      // (how bright the light through the cracks is: there to be spotted, not shouting)
 const V = () => new THREE.Vector3(), _v = V(), _w = V(), _o = V(), _d = V(), ray2 = new THREE.Ray(), box = new THREE.Box3(), still = () => {}, NEAR = 2.3, SEEN = 7.5, BLOWN = 34, _q = new THREE.Quaternion(), clamp = (v, a, b) => Math.max(a, Math.min(b, v));      // (NEAR: how close you're stood in front of them. SEEN: how far off the light can be seen from)
 // the draught: flakes blowing out between the coats, drifting down and gone (uN: the way out from them, uBox: how wide, how tall, the floor)
 const BLOW = `attribute vec4 iS; uniform vec3 uAt, uBox; uniform vec2 uN; uniform float uT, uK; varying vec2 vU; varying vec3 vK;
@@ -29,8 +31,8 @@ const ICON = (g, S) => { g.save(); g.beginPath(); g.arc(S / 2, S / 2, S * 0.5, 0
 export default class Wardrobe {
   constructor(E) { this.E = E; this.g = E.g; this.ways = []; this.k = 0; this.push = 0; this.told = -1e9; this.t = 0; this.puff = 0; this.armed = true; this.in = [0, 0]; this.leaks = []; this.peek = 0; }
   async load() {
-    const g = this.g, R = g.room, E = this.E; if (g.modeId !== 'roam') return; this.find(); if (!this.ways.length) return; await this.shine(); await this.crack();
-    const ua = navigator.userAgent, phone = /iPhone|iPad|Android(?!.*(Quest|Oculus))/i.test(ua) && !/Quest|OculusBrowser/i.test(ua), small = phone || /Quest|OculusBrowser/i.test(ua), W = this.W = new Wood(small); await W.build(); if (E.dead) return; const F = this.F = new Folks(W, { name: (FAMILY[g.me] || {}).name || 'friend', small: phone, get narrow() { return !g.renderer.xr.isPresenting && innerWidth < innerHeight; }, merry: () => E.tell('🦁', 'MERRY CHRISTMAS FROM THE WOOD!', 'Stay and chat, or throw some more snowballs. Home is back through the wardrobe', 6), ask: (what) => this.ask(what), buzz: (k, ms) => { if (g.renderer.xr.isPresenting) for (const q of g.player.hands) if (q.source && q.pulse) q.pulse(k, ms); } }); await F.build(breath);
+    const g = this.g, R = g.room, E = this.E; if (g.modeId !== 'roam') return; this.find(); if (!this.ways.length) return; const S = this.S = new WoodSounds(); S.fetch(); await this.shine(); await this.crack();
+    const ua = navigator.userAgent, phone = /iPhone|iPad|Android(?!.*(Quest|Oculus))/i.test(ua) && !/Quest|OculusBrowser/i.test(ua), small = phone || /Quest|OculusBrowser/i.test(ua), W = this.W = new Wood(small); await W.build(); if (E.dead) return; const F = this.F = new Folks(W, { snd: S, name: (FAMILY[g.me] || {}).name || 'friend', small: phone, get narrow() { return !g.renderer.xr.isPresenting && innerWidth < innerHeight; }, merry: () => E.tell('🦁', 'MERRY CHRISTMAS FROM THE WOOD!', 'Stay and chat, or throw some more snowballs. Home is back through the wardrobe', 6), ask: (what) => this.ask(what), buzz: (k, ms) => { if (g.renderer.xr.isPresenting) for (const q of g.player.hands) if (q.source && q.pulse) q.pulse(k, ms); } }); await F.build(breath);
     const l = LODGE, solid = [...W.blocks, { x0: LAMP[0] - 0.26, x1: LAMP[0] + 0.26, z0: LAMP[1] - 0.26, z1: LAMP[1] + 0.26, y1: 4.3 }, { x0: l[0] - 1.9, x1: l[0] + 1.35, z0: l[1] - 1.7, z1: l[1] + 1.2, y1: 3 }];
     this.P = { root: W.root, ground, bounds: EDGE, blocks: solid, flats: [[-30, 30, -34, 12, 1]], start: { x: 0, z: 2.45, yaw: 0 }, light: { sun: [1.05, 1.1, 1.4], dir: [-0.36, 0.7, -0.84], sky: [1.2, 1.32, 1.75], under: [0.85, 0.85, 1.05], haze: 0x2f4678 }, update: (dt) => this.there(dt), tap: (ray) => this.tap(ray), here: () => this.here(), left: () => this.left() };
     this.A = Away.of(E); await this.A.prepare(this.P); if (E.dead) return; { const B = this.P.room.outer; this.P.room.bounds = { ...B, x0: B.x0 - 60, x1: B.x1 + 60, z0: B.z0 - 60, z1: B.z1 + 60 }; }      // (the family can be stood further off than you can walk: alone())
@@ -76,7 +78,7 @@ export default class Wardrobe {
   }
   leak(dt, h, can) {
     for (const L of this.leaks) { const d = L.door, shut = !(d.t > 0.02) && !d.isOpen; if (!L.laid) { if (!shut) continue; this.lay(L); } const dx = h.x - L.x, dz = h.z - L.z, n = dx * L.nx + dz * L.nz, far = Math.hypot(dx, dz), on = can && shut && n > -0.2 && Math.abs(h.y - L.f - 1.4) < 1.1 ? clamp((SEEN + 0.5 - far) / 1.5, 0, 1) : 0;
-      L.k += clamp(on - L.k, -dt * (shut ? 1.5 : 6), dt * 1.1); const m = L.mesh; if (L.k < 0.004) { L.k = 0; if (m.visible) m.visible = false; continue; } m.visible = true; m.material.opacity = L.k * (0.84 + 0.11 * Math.sin(this.t * 1.3 + L.x) + 0.05 * Math.sin(this.t * 3.7)); }
+      L.k += clamp(on - L.k, -dt * (shut ? 1.5 : 6), dt * 1.1); const m = L.mesh; if (L.k < 0.004) { L.k = 0; if (m.visible) m.visible = false; continue; } m.visible = true; m.material.opacity = SOFT * L.k * (0.84 + 0.11 * Math.sin(this.t * 1.3 + L.x) + 0.05 * Math.sin(this.t * 3.7)); }
     // (stood looking at it, shut)
     const p = this.g.player; let by = false; for (const L of this.leaks) if (L.k > 0.5 && !by) { const dx = h.x - L.x, dz = h.z - L.z; by = Math.hypot(dx, dz) < 1.9 && dx * L.nx + dz * L.nz > 0 && -(p.fwd.x * L.nx + p.fwd.z * L.nz) > 0.6; }
     if (by && !this.leaks.some(L => L.door.isOpen)) { if ((this.peek += dt) > 0.9 && this.t - this.told > 90) { this.told = this.t - 60; this.E.tell('✨', "THERE'S A LIGHT IN THE WARDROBE...", 'Open it and have a look', 4); snd('windchime', _v.set(h.x, h.y, h.z), 0.3); } } else this.peek = 0;
@@ -91,7 +93,7 @@ export default class Wardrobe {
   light(dt, h, can) {
     let c = null, bd = SEEN; for (const q of this.ways) { const dx = h.x - q.x, dz = h.z - q.z, n = dx * q.nx + dz * q.nz, d = Math.hypot(dx, dz); if (d >= bd || n < -0.3 || Math.abs(h.y - q.f - 1.4) > 1.1 || (q.door && !q.door.isOpen)) continue; bd = d; c = q; } const G = this.glow; if (c && this.fits !== c && this.k > 0.02) c = null;      // (one goes out before the next comes on)
     const want = c && can ? (0.72 + 0.28 * clamp((4 - bd) / 2.5, 0, 1)) * clamp((SEEN - bd) / 1.5, 0, 1) : 0; if (c && want) this.fit(c); this.k += clamp(want - this.k, -dt * 1.5, dt * 0.9); if (this.k < 0.004) { if (G.visible) G.visible = false; return; }
-    G.visible = true; G.material.opacity = this.k * (0.86 + 0.10 * Math.sin(this.t * 1.3) + 0.04 * Math.sin(this.t * 3.7)); this.B.uT.value = this.t; this.B.uK.value = this.k * clamp((6.2 - bd) / 2, 0, 1); this.blow.visible = this.B.uK.value > 0.01;
+    G.visible = true; G.material.opacity = 0.86 * this.k * (0.86 + 0.10 * Math.sin(this.t * 1.3) + 0.04 * Math.sin(this.t * 3.7)); this.B.uT.value = this.t; this.B.uK.value = this.k * clamp((6.2 - bd) / 2, 0, 1); this.blow.visible = this.B.uK.value > 0.01;
   }
   can() { const A = this.A; return !!A && !!this.P && this.P.ready && !A.on && !A.busy && !this.E.calm && !this.g.G.over; }
   // how far along a ray it meets the coats
@@ -101,7 +103,7 @@ export default class Wardrobe {
     if (!this.P) return; this.t += dt; const p = this.g.player, h = p.head, A = this.A; if (A.on || A.busy) { if (this.glow.visible) this.glow.visible = false; for (const L of this.leaks) L.mesh.visible = false; return; }
     // the nearest you're stood in front of
     const can = this.can(); this.light(dt, h, can); this.leak(dt, h, can); let at = null, bd = NEAR; for (const c of this.ways) { const dx = h.x - c.x, dz = h.z - c.z; if (dx * dx + dz * dz > 9) continue; const n = dx * c.nx + dz * c.nz, s = Math.abs(dx * c.nz - dz * c.nx); if (n < -0.3 || s > c.w / 2 + 0.7 || Math.abs(h.y - c.f - 1.4) > 1) continue; if (c.door && !c.door.isOpen) continue; const d = Math.hypot(Math.max(0, n), Math.max(0, s - c.w / 2)); if (d < bd) { bd = d; at = c; } }
-    this.at = at; this.d = bd; if (!at) { this.armed = true; this.push = 0; return; }
+    if (at && at !== this.at) this.S.ahead(this.F.done); this.at = at; this.d = bd; if (!at) { this.armed = true; this.push = 0; return; }
     if (bd > 1.1) this.armed = true; if (!can) return;
     // the draught: a flake or two blows out, and if you stop there you're told
     if ((this.puff -= dt) < 0) { this.puff = 1.6 + Math.random() * 2.4; sfx('gust', _v.set(at.x, at.f + 1.3, at.z), 0.10); }
@@ -151,5 +153,5 @@ export default class Wardrobe {
 
   off() { this.reset(); }
   reset() { if (this.A && this.P && this.A.on === this.P) this.A.home({ now: true }); this.push = this.in[0] = this.in[1] = 0; this.armed = false; this.k = 0; if (this.glow) { this.glow.visible = false; this.glow.material.opacity = 0; } for (const L of this.leaks) { L.k = 0; L.mesh.visible = false; } }
-  dispose() { this.reset(); const R = this.g.room; if (this.tapped && R.doorTap === this.tapped) R.doorTap = this.base; if (this.F) this.F.dispose(); if (this.W) this.W.dispose(); if (this.glow) { this.glow.removeFromParent(); this.glow.geometry.dispose(); this.blow.geometry.dispose(); this.blow.material.dispose(); this.glow.material.dispose(); this.tex.dispose(); } for (const L of this.leaks) { L.mesh.removeFromParent(); L.mesh.geometry.dispose(); L.mesh.material.dispose(); } if (this.tex2) this.tex2.dispose(); this.leaks.length = 0; this.P = this.F = this.W = null; this.ways.length = 0; }
+  dispose() { this.reset(); if (this.S) this.S.drop(); const R = this.g.room; if (this.tapped && R.doorTap === this.tapped) R.doorTap = this.base; if (this.F) this.F.dispose(); if (this.W) this.W.dispose(); if (this.glow) { this.glow.removeFromParent(); this.glow.geometry.dispose(); this.blow.geometry.dispose(); this.blow.material.dispose(); this.glow.material.dispose(); this.tex.dispose(); } for (const L of this.leaks) { L.mesh.removeFromParent(); L.mesh.geometry.dispose(); L.mesh.material.dispose(); } if (this.tex2) this.tex2.dispose(); this.leaks.length = 0; this.P = this.F = this.W = null; this.ways.length = 0; }
 }
