@@ -33,3 +33,6 @@ ncQ 813s console gave up on both.hi.tex?v=eeff00a3d4
 ncQ 814s console gave up on myrtle.lo.tex
 ncQ 825s console gave up on myrtle.lo.tex
 ncQ 826s console gave up on myrtle.hi.tex
+ncQ 836s console gave up on myrtle.lo.tex
+ncQ 836s console gave up on myrtle.hi.tex
+ncQ 836s 4 sandybay picture 25878 turned 30516 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":3325,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":426,"textures":330}}
