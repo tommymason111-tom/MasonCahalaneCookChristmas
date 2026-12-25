@@ -1,0 +1,5 @@
+LvrT 30s visit 1: picked to in 10.8 s; pictures looked at 167; [ms in | in the house | all of them ready to draw | still to come | why not]
+LvrT 30s    0 ms: 8|8|0|
+LvrT 30s    how far from you (m): joan 4.7, lisa 4.2, tommy 13.9, charli 10.9, paul 17.8, michael 13.8, sophie 7.6, jimmy 6.6
+LvrT 30s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
