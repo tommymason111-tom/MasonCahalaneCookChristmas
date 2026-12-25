@@ -1,1 +1,7 @@
 dm 18s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":159}
+dm 36s v road draws 364 triangles 946549 
+dm 40s v back draws 342 triangles 1123940 
+dm 43s v drive draws 304 triangles 815265 
+dm 46s v deck draws 264 triangles 910114 
+dm 46s done
+dm 46s PROBLEMS 1 warning sharper: strips could not be checked
