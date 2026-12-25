@@ -1,7 +1,0 @@
-dpic 13s SAYS sharper: strips could not be checked
-dpic 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":8919}
-dpic 32s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
-dpic 59s ["Maureen",true]
-dpic 59s 6 pictures
-dpic 59s errors 0
-dpic 59s PROBLEMS 1 warning sharper: strips could not be checked
