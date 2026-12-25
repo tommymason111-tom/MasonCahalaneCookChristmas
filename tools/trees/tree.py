@@ -1,6 +1,6 @@
 # THE HOUSES' CHRISTMAS TREES, for the game (js/firs.js draws them). The sprigs are made by sprigs.py; this puts them on a page, then on a tree, and works out the light on every one of them.
 #   python tree.py page <shine folder> <out: assets/things> <sprigs folder...>      the page of pictures both trees share (firs.webp, firs.lo.tex, firs.hi.tex) and page.json, where everything is on it
-#   python tree.py tewkes|sandybay <out: assets/things>                              one tree (fir-<house>.tex)
+#   python tree.py tewkes|sandybay|club <out: assets/things>                         one tree (fir-<house>.tex; the clubhouse's is for ../decor/club.py, which puts it in with everything else in there: keep it out of assets)
 # <shine folder>: shine_<house>.npy, the room as something shiny on the tree sees it, taken in the game itself (six squares, plain light)
 # The game's way round: x, y up, z, in metres from the foot of the tree
 import sys, os, json, gzip, struct, math; import numpy as np; from PIL import Image
