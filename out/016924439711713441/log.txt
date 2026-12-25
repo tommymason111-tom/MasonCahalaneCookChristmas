@@ -1,0 +1,31 @@
+over_sandybay_iphone 12s the clubhouse wall by the cars 0.62 m none: 0/8 over, 8 down (up 0, most in a picture 0.048 along 0.012 up); walk: 7/7 over, 7 down (up 0.72, most in a picture 0.048 along 0.067 up); close: 7/7 over, 7 down (up 0.69, most in a picture 0.048 along 0.067 up); run: 7/7 over, 7 down (up 0.62, most in a picture 0.102 along 0.07 up)
+over_sandybay_iphone 12s the clubhouse wall by the cars worst {"side":0.101,"up":0.086,"at":["-253.4","59.2","0.00","0.00","-0.086"],"sat":["-253.03","57.49","0.00","0.00","club 0.62 run -1"]}
+over_sandybay_iphone 12s the other half of it 0.62 m none: 0/8 over, 8 down (up 0, most in a picture 0.048 along 0.012 up); walk: 8/8 over, 8 down (up 0.72, most in a picture 0.048 along 0.068 up); close: 8/8 over, 8 down (up 0.69, most in a picture 0.048 along 0.068 up); run: 8/8 over, 8 down (up 0.62, most in a picture 0.102 along 0.07 up)
+over_sandybay_iphone 12s the other half of it worst {"side":0.101,"up":0.086,"at":["-245.0","60.8","0.00","0.00","-0.086"],"sat":["-244.98","60.55","0.57","0.00","club 0.62 run -1"]}
+over_sandybay_iphone 13s the wall by the road 0.55 m none: 0/8 over, 8 down (up 0, most in a picture 0.048 along 0.012 up); walk: 8/8 over, 8 down (up 0.72, most in a picture 0.048 along 0.067 up); close: 8/8 over, 8 down (up 0.67, most in a picture 0.048 along 0.068 up); run: 8/8 over, 8 down (up 0.62, most in a picture 0.101 along 0.07 up)
+over_sandybay_iphone 13s the wall by the road worst {"side":0.101,"up":0.086,"at":["-207.4","62.6","0.00","0.00","-0.086"],"sat":["-207.37","61.02","0.00","0.00","club 0.55 run -1"]}
+over_sandybay_iphone 14s the end of it 0.55 m none: 0/8 over, 8 down (up 0, most in a picture 0.048 along 0.012 up); walk: 8/8 over, 8 down (up 0.72, most in a picture 0.048 along 0.068 up); close: 8/8 over, 8 down (up 0.67, most in a picture 0.048 along 0.068 up); run: 8/8 over, 8 down (up 0.62, most in a picture 0.101 along 0.069 up)
+over_sandybay_iphone 14s the end of it worst {"side":0.101,"up":0.086,"at":["-202.5","62.7","0.00","0.00","-0.086"],"sat":["-202.39","61.17","0.00","0.00","club 0.55 run -1"]}
+over_sandybay_iphone 15s club 0.90 high 0.2 deep {"n":3,"over":3,"down":3,"side":0.048,"up":0.065}
+over_sandybay_iphone 15s club 0.80 high 1.4 deep {"n":5,"over":5,"down":5,"side":0.048,"up":0.065}
+over_sandybay_iphone 15s club 0.72 high 0.8 deep {"n":2,"over":2,"down":2,"side":0.048,"up":0.059}
+over_sandybay_iphone 15s club 0.60 high 0.4 deep {"n":2,"over":2,"down":2,"side":0.05,"up":0.062}
+over_sandybay_iphone 15s club 0.62 high 0.2 deep {"n":4,"over":4,"down":4,"side":0.048,"up":0.067}
+over_sandybay_iphone 15s club 0.75 high 0.7 deep {"n":1,"over":1,"down":1,"side":0.048,"up":0.066}
+over_sandybay_iphone 15s club 0.90 high 0.7 deep {"n":2,"over":2,"down":2,"side":0.048,"up":0.065}
+over_sandybay_iphone 15s house 0.65 high 0.1 deep {"n":3,"over":3,"down":3,"side":0.05,"up":0.065}
+over_sandybay_iphone 15s house 0.95 high 0.4 deep {"n":1,"over":1,"down":1,"side":0.05,"up":0.067}
+over_sandybay_iphone 15s garden 0.80 high 0.3 deep {"n":2,"over":2,"down":2,"side":0.048,"up":0.067}
+over_sandybay_iphone 15s house 0.90 high 0.6 deep {"n":2,"over":2,"down":2,"side":0.05,"up":0.059}
+over_sandybay_iphone 15s the rest worst {"side":0.048,"up":0.081,"at":["-5.2","4.7","0.00","0.33","-0.081"],"sat":["-5.18","5.35","0.18","0.00","house 0.65 walk 1"]}
+over_sandybay_iphone 16s wall [["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null]]
+over_sandybay_iphone 16s table [["stood 0.46",0,true],["stood 0.76",0,true],["stood 0.76",0,true],["stood 0.46",0,true],["stood 0.46",0,true],["stood 0.76",0,true],["stood 0.76",0,true],["stood 0.46",0,true]]
+over_sandybay_iphone 16s lounger [["slid off",7,null],["slid off",7,null],["slid off",8,null],["slid off",7,null],["slid off",7,null],["slid off",7,null],["slid off",8,null],["slid off",7,null]]
+over_sandybay_iphone 16s cafe table [["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",6,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",6,null],["slid off",8,null]]
+over_sandybay_iphone 16s on top worst {"side":0.058,"up":0.087,"at":["-254.0","58.1","0.00","0.00","-0.087"],"sat":["-254.53","58.56","0.32","0.00","wall 9"]}
+over_sandybay_iphone 25s tall things 280 run and jumped at 1830 times {"club":133,"home":18,"garden":7,"house":122}
+over_sandybay_iphone 25s jolt tall [0.22,-257.14,78.65,-257.01,78.48,"jump 0.42","floor 0.00","at a club 3.00","club","was club",[["club","",3,0.22],["club","",3,0.22]]]
+over_sandybay_iphone 25s jolt tall [0.34,-232.1,102.11,-231.76,102.08,"jump 0.57","floor 0.00","at a club 2.32","","",[["club","",2.2,0.22],["club","",1.6,0.34],["club","",1.6,0.34],["club","",2.32,0.22]]]
+over_sandybay_iphone 25s tall worst {"side":0.338,"up":0.11,"at":["-7.2","-5.3","0.00","0.00","-0.110"],"sat":["-231.76","102.08","0.57","0.00","at a club 2.32"]}
+over_sandybay_iphone 26s indoors: jumps 80 highest 0.74 pictures 2850 with your eyes through a ceiling or a lintel 6
+over_sandybay_iphone 26s roof worst {"side":0.05,"up":0.099,"at":["-4.1","-3.7","0.00","0.65","-0.099"],"sat":["-4.01","1.96","0.00","0.65","indoors"]}
