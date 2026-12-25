@@ -1,5 +1,9 @@
-fvN_pc 54s built
-fvN_pc 77s 0 sandybay picture 34449 turned 38559 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":204,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":311,"textures":221}}
-fvN_pc 114s CRASHED
-fvN_pc 114s FAILED page.waitForFunction: Target crashed 
-fvN_pc 114s no errors
+fvN_pc 38s built
+fvN_pc 60s 0 sandybay picture 35477 turned 38484 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":204,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":313,"textures":222}}
+fvN_pc 109s 1 tewkes picture 34116 turned 44307 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":615,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":346,"textures":221}}
+fvN_pc 123s 2 sandybay picture 45137 turned 44375 moves {"at":"sandybay","pointed":[560,320,""],"look":true,"frame":1068,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":284,"textures":226}}
+fvN_pc 163s 3 tewkes picture 44375 turned 44375 THE SAME: STUCK {"at":"tewkes","pointed":[560,320,""],"look":true,"frame":1740,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":310,"textures":226}}
+fvN_pc 207s 4 sandybay picture 45137 turned 44375 moves {"at":"sandybay","pointed":[560,320,""],"look":true,"frame":2325,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":284,"textures":225}}
+fvN_pc 252s 5 tewkes picture 44375 turned 44375 THE SAME: STUCK {"at":"tewkes","pointed":[560,320,""],"look":true,"frame":2986,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":315,"textures":227}}
+fvN_pc 252s done
+fvN_pc 252s no errors
