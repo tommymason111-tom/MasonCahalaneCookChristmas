@@ -1,2 +1,0 @@
-crx 51s ["xr true",{"n":40,"tilt":0,"yawPerSec":1.05,"nudgeCm":2.1,"nudgeStepCm":0.53,"worstIn":0,"stuck":0,"msMean":0.43,"msMost":18.8,"over8":22,"of":4040,"knocks":482,"live":9,"pulses":0},"after 0"]
-crx 51s PROBLEMS 3 warning sharper: strips could not be checked
