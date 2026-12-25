@@ -1,0 +1,12 @@
+HhallT 39s visit 1: picked to in 19.0 s
+HhallT 42s visit 1: click to first picture 45 ms
+HhallT 42s v1 0 first 3s: 151 pictures, gap middle 20.7 1in20 45 worst 108; own middle 2.0 1in20 7.3 worst 46; between middle 18.0 1in20 42
+HhallT 42s v1 1 start: 126 pictures, gap middle 21.8 1in20 70 worst 91; own middle 1.4 1in20 4.3 worst 8; between middle 20.3 1in20 68
+HhallT 42s v1 2 who: 102 pictures, gap middle 29.7 1in20 61 worst 208; own middle 1.9 1in20 4.6 worst 8; between middle 26.8 1in20 58
+HhallT 42s v1 3 house: 145 pictures, gap middle 19.8 1in20 53 worst 149; own middle 1.4 1in20 3.9 worst 6; between middle 17.6 1in20 52
+HhallT 42s v1 4 what: 140 pictures, gap middle 20.3 1in20 45 worst 119; own middle 1.3 1in20 5.0 worst 54; between middle 19.0 1in20 43
+HhallT 42s v1 5 lights: 451 pictures, gap middle 30.5 1in20 100 worst 196; own middle 1.3 1in20 6.9 worst 117; between middle 28.8 1in20 95
+HhallT 42s v1 6 in: 34 pictures, gap middle 73.7 1in20 121 worst 137; own middle 42.3 1in20 68.4 worst 72; between middle 28.7 1in20 68
+HhallT 42s longest: 208(2) warmup>warmup +7.2, 196(2) ready>ready +30.3, 192(1) warmup>warmup +21.6, 181(1) warm-tex>warm-geo +23.3, 175(57) sent>sent +32.8, 167(1) warmup>warmup +21.0, 165(1) warmup>warmup +19.4, 160(117) rehearsed>vr-frame +35.0, 156(2) in-lisa>in-lisa +25.1, 149(34) warmup>warmup +21.2, 149(1) warm-tex>warm-geo +11.1, 147(1) sent>sent +33.0, 139(2) sent>sent +32.6, 128(3) in-joan>in-joan +24.8, 128(9) sent>sent +34.5, 127(7) warmup>warmup +19.6, 124(72) vr-frame>vr-frame +35.1, 119(1) level>level +15.1, 118(1) warmup>warmup +19.8, 109(1) ready>ready +31.1, 109(1) ready>ready +29.6, 108(46) hall-all>hall-all +0.0
+HhallT 42s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
