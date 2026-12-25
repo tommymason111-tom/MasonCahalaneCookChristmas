@@ -69,7 +69,7 @@ export const TEMPO = {
   tommy:   { f: 1.0,  antic: 0.22, ov: 1.05, ex: 1.1,  bpm: 13, lean: 1.0 },
 };
 const BASE = { f: 1, antic: 0.24, ov: 1, ex: 1, bpm: 14, lean: 1 };
-const FINGERS = ['index', 'mid', 'ring', 'pinky', 'thumb'], DRUM = ['pinky', 'ring', 'mid', 'index'], W = { index: 0, mid: 0, ring: 0, pinky: 0, thumb: 0 };
+const ARMS = ['lArmL', 'lArmR'], FINGERS = ['index', 'mid', 'ring', 'pinky', 'thumb'], DRUM = ['pinky', 'ring', 'mid', 'index'], W = { index: 0, mid: 0, ring: 0, pinky: 0, thumb: 0 };
 const F_IN = { pinky: 14, ring: 12, mid: 10.5, index: 9, thumb: 8 }, F_OUT = { index: 14, mid: 12, ring: 10.5, pinky: 9, thumb: 12 };
 // (pointing: the index pushed straight (a touch past the scan's own relaxed bend) and the others tucked in, but not so far
 //  that a coarser hand's knuckles crumple (past ~0.75; Paul's older, coarser scan from ~0.6, so his go to 0.55);
@@ -126,7 +126,7 @@ export class Motion {
     this.sq = S(); this.blinkS = S();
     // what the body's doing, measured from where it really goes (so it works whatever moved it: walking, a glide into a
     // seat, a shove)
-    this.px = null; this.pz = 0; this.pyaw = 0; this.vf = 0; this.vl = 0; this.af = 0; this.al = 0; this.afSlow = 0; this.alSlow = 0; this.wy = 0; this.ay = 0;
+    this.px = NaN; this.pz = 0; this.pyaw = 0; this.vf = 0; this.vl = 0; this.af = 0; this.al = 0; this.afSlow = 0; this.alSlow = 0; this.wy = 0; this.ay = 0;
     // breathing: each their own rate and phase
     this.bph = (h % 1000) / 1000; this.bpmK = 1 + ((h >> 5) % 7 - 3) * 0.02; this.exert = 0; this.b = 0; this.lastSpeak = 0;
     this.blinkT = 1 + (h % 30) / 10; this.blink = 0; this.blinkU = -1;
@@ -164,11 +164,11 @@ export class Motion {
 
   // ================= every frame, after the pose, before the body is placed =================
   pose(dt) {
-    const c = this.c, r = c.rag, P = r.pose; if (!P || r.mode === 'ragdoll' || c.down) { this.px = null; return; }
+    const c = this.c, r = c.rag, P = r.pose; if (!P || r.mode === 'ragdoll' || c.down) { this.px = NaN; return; }
     const fk = this.fk, ov = this.T.ov;
     // ---- what the body's really doing (in its own frame: forward, sideways, turning) ----
     const x = r.root.x, z = r.root.z, yaw = r.yaw;
-    if (this.px == null || dt <= 0 || Math.hypot(x - this.px, z - this.pz) > 0.6) { this.px = x; this.pz = z; this.pyaw = yaw; this.vf = this.vl = this.af = this.al = this.wy = this.ay = 0; }
+    if (this.px !== this.px || dt <= 0 || Math.hypot(x - this.px, z - this.pz) > 0.6) { this.px = x; this.pz = z; this.pyaw = yaw; this.vf = this.vl = this.af = this.al = this.wy = this.ay = 0; }
     else {
       const sn = Math.sin(yaw), cs = Math.cos(yaw), dx = (x - this.px) / dt, dz = (z - this.pz) / dt;
       const vf = dx * sn + dz * cs, vl = dx * cs - dz * sn, wy = clamp(wrap(yaw - this.pyaw) / dt, -8, 8);
@@ -319,7 +319,7 @@ export class Motion {
       if (this.drumU < 0 && this.drumT <= 0) { this.drumU = 0; this.drumT = 10 + Math.random() * 18; this.drumSide = (HP.lArmL && !(HP.lArmL.heldF != null && r.frameNo - HP.lArmL.heldF < 3)) ? 'lArmL' : 'lArmR'; }
     } else if (this.drumU >= 0 && this.drumU < DRUM_D - 0.55) this.drumU = DRUM_D - 0.55;      // (anything else: she stops, finishing the roll, and the hand goes down)
     if (this.drumU >= 0) { this.drumU += dt; if (this.drumU > DRUM_D) this.drumU = -1; else drum = this.drumSide; }
-    for (const n of ['lArmL', 'lArmR']) {
+    for (let i = 0; i < 2; i++) { const n = ARMS[i];
       const ax = AX[n], hp = HP[n]; if (!ax || !hp || !ax.f) continue;
       let fv = this.fv[n]; if (!fv) fv = this.fv[n] = { index: hp.curl, mid: hp.mid, ring: hp.curl, pinky: hp.curl, thumb: Math.min(0.6, 0.75 * hp.curl) };
       if ((hp.heldF != null && r.frameNo - hp.heldF < 3) || (hp.netF != null && r.frameNo - hp.netF < 3)) {      // (a grip: habits.js has them; follow it)
@@ -349,7 +349,8 @@ export class Motion {
         for (let i = 0; i < 4; i++) { const f = DRUM[i], d = (p - 0.12 - 0.12 * i) / 0.07, lift = Math.exp(-d * d); W[f] = W[f] * (1 - on) + on * (0.5 - 0.45 * lift); }
         W.thumb = W.thumb * (1 - on) + on * 0.25; }
       // each finger eased on its own (closing: little finger first; opening: the index first)
-      for (const f of FINGERS) { const v = fv[f], w = W[f], rate = fast ? 40 : (w > v ? F_IN[f] : F_OUT[f]) * this.fk, kk = dt * rate / (1 + dt * rate); fv[f] = v + (w - v) * kk; }
+      // (written out one by one: asked for by a name that changes, each number came back wrapped up, eighty of them a picture)
+      { const v = fv.index, w = W.index, rate = fast ? 40 : (w > v ? F_IN.index : F_OUT.index) * this.fk, kk = dt * rate / (1 + dt * rate); fv.index = v + (w - v) * kk; } { const v = fv.mid, w = W.mid, rate = fast ? 40 : (w > v ? F_IN.mid : F_OUT.mid) * this.fk, kk = dt * rate / (1 + dt * rate); fv.mid = v + (w - v) * kk; } { const v = fv.ring, w = W.ring, rate = fast ? 40 : (w > v ? F_IN.ring : F_OUT.ring) * this.fk, kk = dt * rate / (1 + dt * rate); fv.ring = v + (w - v) * kk; } { const v = fv.pinky, w = W.pinky, rate = fast ? 40 : (w > v ? F_IN.pinky : F_OUT.pinky) * this.fk, kk = dt * rate / (1 + dt * rate); fv.pinky = v + (w - v) * kk; } { const v = fv.thumb, w = W.thumb, rate = fast ? 40 : (w > v ? F_IN.thumb : F_OUT.thumb) * this.fk, kk = dt * rate / (1 + dt * rate); fv.thumb = v + (w - v) * kk; }
       hp.index = fv.index; hp.mid = fv.mid; hp.ring = fv.ring; hp.pinky = fv.pinky; if (ax.thumb) hp.thumb = fv.thumb;
     }
     this.stat.drum = drum ? 1 : 0;

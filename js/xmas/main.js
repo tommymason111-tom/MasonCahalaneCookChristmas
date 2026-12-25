@@ -1,6 +1,7 @@
 // CHRISTMAS DAY AT NAN'S: the game.
 // The menu (menu.js) picks who you are, which house and what to play; this builds the house, brings the family in,
 // and runs the loop. The engine underneath (ragdolls, gait, physics, hands, food, level kit) is Ronnie Simulator's.
+import '../quiet.js';       // (before anything: no rubbish made measuring how far things are)
 import './ledger.js';      // (first: it lists whatever goes on the graphics chip, so a house can be cleared away completely)
 import '../cheapcopy.js';      // (and this: every shape copied after it is copied the quick way)
 import * as THREE from 'three';

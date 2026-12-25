@@ -13,7 +13,7 @@
 //   pieces(id)      the whole car as shapes of its own, for one that's been knocked (crash.js), or null
 import * as THREE from 'three';
 import * as things from '../things.js';
-import { early } from '../early.js';
+import { early } from '../early.js'; import { ownFor } from '../perf.js';
 import { picture } from '../pace.js';
 
 const FILES = 'b93784bd5e';      // (seein.py writes this: the files' own fingerprint)
@@ -43,7 +43,7 @@ export class SeeIn {
   // which shapes there are here, and somewhere to put them: made once they're wanted
   start() {
     const L = [1, 2, 3, 4].filter(n => things.has('pc-car-' + n) && ROOM[n]); if (!L.length) { this.dead = true; return; } const of = (k) => L.reduce((a, n) => [a[0] + ROOM[n][k][0], a[1] + ROOM[n][k][1] * 3], [0, 0]), mat = things.parts('pc-car-' + L[0])[0][1], ins = things.parts('juke-in') || things.parts('captur-in'); if (!ins) { this.dead = true; return; }
-    const G = this.G = {}; for (const [k, m, o] of [['out', things.painted(mat), 0], ['inn', things.inside(ins[0][1]), 1], ['glass', things.panes(), 3]]) { const [v, i] = of(k), b = G[k] = new THREE.BatchedMesh(MOST, v, i, m); b.name = 'parked cars: ' + (k === 'inn' ? 'insides' : k === 'out' ? 'outsides' : 'glass'); b.sortObjects = b.perObjectFrustumCulled = b.frustumCulled = false; b.receiveShadow = k !== 'glass'; b.castShadow = false; b.renderOrder = o; b.raycast = () => {}; b.userData.live = b.userData.park = true; b.visible = false; b.ids = 0; }      // (only what's in front of you is ever put in, nearest first, so there's nothing for them to sort out for themselves)
+    const G = this.G = {}; for (const [k, m, o] of [['out', things.painted(mat), 0], ['inn', things.inside(ins[0][1]), 1], ['glass', things.panes(), 3]]) { const [v, i] = of(k), b = G[k] = new THREE.BatchedMesh(MOST, v, i, m); b.name = 'parked cars: ' + (k === 'inn' ? 'insides' : k === 'out' ? 'outsides' : 'glass'); b.sortObjects = b.perObjectFrustumCulled = b.frustumCulled = false; b.receiveShadow = k !== 'glass'; b.castShadow = false; b.renderOrder = o; b.raycast = () => {}; b.userData.live = b.userData.park = true; b.visible = false; b.ids = 0; ownFor(b); }      // (only what's in front of you is ever put in, nearest first, so there's nothing for them to sort out for themselves)
     for (const n of L) this.kinds.set(n, { n, ids: null, back: 0 });
   }
 
