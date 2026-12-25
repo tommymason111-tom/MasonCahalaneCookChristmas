@@ -38,6 +38,8 @@ const HOMES = {
     M25: [-0.62, 0.898, -4.94, 4.71, 0.22, 0.18] /* (on the corner of the sofa) */ },
 };
 // the big things pick their places first (a game board, the toaster, a lamp), before the small ones that fit in anywhere
+// (and the ones that take longest to make: in the headset's hallway each of these has a picture to itself, when you're stood still)
+const LONG = new Set(['R5', 'R25', 'R19', 'R6', 'R24', 'R9', 'R12', 'M42', 'M23', 'M38', 'M43', 'M8', 'M65', 'M30', 'M32', 'M51', 'M53', 'M6', 'M52', 'M81', 'M82', 'M12', 'M44']);
 const BIG = ['M66', 'M53', 'M46', 'M13', 'M42', 'M67', 'M22', 'M43', 'M63', 'M36', 'M14', 'M16', 'M58', 'M38'];
 const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
@@ -116,7 +118,8 @@ export function initDetails(game) {
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
-    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; const J = () => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }; J.big = 1 + BIG.indexOf(id) || 99; jobs.push(J); };
+    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; const J = () => { const t1 = performance.now(); D.lastPos = null; D.cur = id; const end = (r) => { if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); D.times[id] = Math.round(performance.now() - t1); }, bad = (e) => { console.warn('detail ' + id, e); D.note(id, name, false, e.message); D.times[id] = Math.round(performance.now() - t1); };
+      try { const r = fn(); if (r && typeof r.next === 'function') return (function* () { try { end(yield* r); } catch (e) { bad(e); } })(); end(r); } catch (e) { bad(e); } }; J.big = 1 + BIG.indexOf(id) || 99; J.long = LONG.has(id); jobs.push(J); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
@@ -131,9 +134,9 @@ export function initDetails(game) {
   let cur = null, most = 0;
   D.workMs = 0;
   const work = (budget) => { const st = performance.now(), end = st + budget; try { return work2(end); } finally { D.workMs += performance.now() - st; } };
-  const work2 = (end) => {
+  const work2 = (end) => { let any = false;
     while (performance.now() < end) {
-      most = Math.max(most, jobs.length); if (!cur) { const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
+      most = Math.max(most, jobs.length); if (!cur) { if (D.calm && any && jobs[0] && jobs[0].long) return true; any = true; const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
       const { done, value } = cur.next(); if (done) cur = null; else if (value === WAIT) return true; }      // (waiting for something to be read: nothing more to do in this slice)
     return true; };
   let chk = 0;
@@ -145,6 +148,7 @@ export function initDetails(game) {
     async buildAsync(slice = 28, pause = () => new Promise(r => setTimeout(r, 0)), progress = null) {
       let most = 1; while (work(slice)) { most = Math.max(most, jobs.length); if (progress) try { progress(1 - jobs.length / most); } catch (e) {} await pause(); }
       if (progress) try { progress(1); } catch (e) {} },
+    get big() { return !cur && !!jobs[0] && !!jobs[0].long; },      // (is what's next one of the long ones? D.calm: then it's left for a slice of its own)
     workMs: () => D.workMs, build: (ms) => !D.done && work(ms),      // (a slice of building and nothing else: before you're in the house: main.js)
     update(dt) {
       const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)

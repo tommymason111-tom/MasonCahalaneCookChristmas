@@ -63,19 +63,19 @@ export function cardArt(D, k) {
   });
 }
 export function cardInside(D, k) { return textCard(D, CARD_FROM[k % CARD_FROM.length], { w: 96, h: 128, bg: '#fbf8f0', fg: '#1a2a6a', hand: true, font: 'bold 18px x', pad: 8 }); }
-function cardStrings(D) {
+function* cardStrings(D) {
   const z = D.room.zones || {}, rooms = D.place === 'tewkes' ? [z.lounge, z.dining, z.hall] : [z.lounge, z.kitchen, z.hall, z.corridor, z.yellowBedroom];
   let made = 0;
   for (const rz of rooms) { if (!rz || made >= 2) continue;
     const cx = (rz.x0 + rz.x1) / 2, cz = (rz.z0 + rz.z1) / 2, fy = floorY(D, cx, cz);
-    for (const Y of [fy + 1.92, fy + 1.78]) { if (made >= 2) break;
+    for (const Y of [fy + 1.92, fy + 1.78]) { if (made >= 2) break; yield 1;
     const walls = wallsAround(D, cx, Y, cz, 6).sort((a, b) => b.d - a.d);
     let got = null;
     for (const w of walls) { const tx = -w.nz, tz = w.nx;
-      for (const half of [0.95, 0.75, 0.6]) { for (const off of [0, 0.5, -0.5, 1, -1]) { const hx = w.x + tx * off, hz = w.z + tz * off, h = D.map.wallRay(hx + w.nx * 0.3, Y, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h) continue;
+      for (const half of [0.95, 0.75, 0.6]) { for (const off of [0, 0.5, -0.5, 1, -1]) { yield 1; const hx = w.x + tx * off, hz = w.z + tz * off, h = D.map.wallRay(hx + w.nx * 0.3, Y, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h) continue;
         if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1) && clearOfSigns(D, h, half + 0.03, Y - 0.22, Y + 0.04)) { got = { h, half }; break; } } if (got) break; }
       if (got) break; }
-    if (!got) continue;
+    if (!got) continue; yield 1;
     makeString(D, got.h, got.half, Y, made * 5); made++; break; }
   }
   return made ? true : 'no clear wall for a string of cards';

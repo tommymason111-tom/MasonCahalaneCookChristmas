@@ -11,6 +11,7 @@
 //   shadeIn(mesh, shade, from)                 the first corners of a merged mesh made that much darker (down in the joints, where the light doesn't get)
 //   nosed(w, h, d, tile, r)                    a worktop w x h x d with its long and short top edges rolled over, its picture laid on as texBox does
 //   upvc(outer, cells, { T, sash })            a plastic window's frame, both faces: { geo, shade, seal }: the beads round each pane of glass, the black seals, the sashes that open standing proud
+//   flamesAhead(rest)                          (their picture's worked out dot by dot: a bit at a time, before they're wanted)
 //   flames(w, h)                               the electric fires' flames, standing up out of the logs: { mesh, update(t) } (they flicker)
 //   catchHandle()                              the handle on a window that opens
 //   sillBoard(len, d, t)                       a window board, its front edge rounded over (z 0: the wall, y 0: its top)
@@ -155,15 +156,19 @@ export function radiator(w, h, n = Math.max(6, Math.round(w / 0.054))) { const G
   const r = G.done(); r.dark = D.done(); return r; }
 
 // AN ELECTRIC FIRE'S FLAMES: tongues of light worked out dot by dot, swaying and thinning as they go up, added to the dark behind them (so the logs show through)
-let FLAME = null;
-const flamePic = () => { if (FLAME) return FLAME; const W = 448, H = 176, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), im = g.createImageData(W, H), D = im.data; let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+let FLAME = null, lighting = null;
+const flamePic = () => { if (!lighting) lighting = flaming(); while (!FLAME) lighting.next(); return FLAME; };
+export async function flamesAhead(rest) { if (!lighting) lighting = flaming(); while (!FLAME) { lighting.next(); await rest(); } }
+function* flaming() { const W = 448, H = 176, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), im = g.createImageData(W, H), D = im.data; let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const G = Array.from({ length: 1024 }, rnd), nz = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), q = (m, n) => G[((m & 31) + (n & 31) * 32)]; return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; };
   const N = 19, T = Array.from({ length: N }, (_, i) => { const x = (i + 0.5) / N, mid = 1 - Math.abs(x - 0.5) * 0.7; return { x: x + (rnd() - 0.5) * 0.03, h: (0.34 + 0.62 * rnd()) * mid, w: 0.020 + 0.022 * rnd(), a: 0.012 + 0.02 * rnd(), p: rnd() * 6.3, f: 3 + rnd() * 4 }; });
   const RAMP = [[0, 0, 0, 0], [0.18, 70, 12, 2], [0.42, 205, 62, 8], [0.66, 255, 140, 28], [0.86, 255, 206, 92], [1, 255, 240, 178]], col = (q, k) => { for (let i = 1; i < RAMP.length; i++) if (q <= RAMP[i][0]) { const a = RAMP[i - 1], b = RAMP[i], t = (q - a[0]) / (b[0] - a[0]); return a[k] + (b[k] - a[k]) * t; } return RAMP[5][k]; };
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = 1 - (y + 0.5) / H, u = (x + 0.5) / W, uu = u + (nz(u * 26, v * 5) - 0.5) * 0.030 * v; let dark = 1;
-    for (const t of T) { const e = v / t.h; if (e >= 1) continue; const wd = t.w * (0.35 + 0.65 * Math.min(1, e * 6)) * Math.pow(1 - e, 0.62), d = Math.abs(uu - t.x - t.a * Math.sin(v * t.f + t.p) * v * 1.6) / wd; if (d < 1) dark *= 1 - 0.80 * Math.pow(1 - d * d, 1.3) * Math.pow(1 - e, 0.40); }
-    const lick = 0.62 + 0.55 * nz(uu * 60, v * 7 + 9) * (0.6 + 0.4 * nz(uu * 130, v * 12)), base = 0.30 * Math.exp(-v * 9), side = Math.min(1, Math.min(u, 1 - u) * 14), q = Math.max(0, Math.min(1, ((1 - dark) * lick * 1.12 + base) * side)), o = (y * W + x) * 4; D[o] = col(q, 1); D[o + 1] = col(q, 2); D[o + 2] = col(q, 3); D[o + 3] = 255; }
-  g.putImageData(im, 0, 0); FLAME = new THREE.CanvasTexture(c); FLAME.colorSpace = THREE.SRGBColorSpace; FLAME.userData.keep = true; return FLAME; };
+  // (row: how wide each tongue is at this height, how far over it's swayed, how thin it's gone. The same all along the row, so it's only worked out once for each)
+  for (let y = 0; y < H; y++) { const v = 1 - (y + 0.5) / H, row = []; for (const t of T) { const e = v / t.h; if (e < 1) row.push(t.x, t.a * Math.sin(v * t.f + t.p) * v * 1.6, t.w * (0.35 + 0.65 * Math.min(1, e * 6)) * Math.pow(1 - e, 0.62), Math.pow(1 - e, 0.40)); } if (y % 8 === 7) yield;
+   for (let x = 0; x < W; x++) { const u = (x + 0.5) / W, uu = u + (nz(u * 26, v * 5) - 0.5) * 0.030 * v; let dark = 1;
+    for (let i = 0; i < row.length; i += 4) { const d = Math.abs(uu - row[i] - row[i + 1]) / row[i + 2]; if (d < 1) dark *= 1 - 0.80 * Math.pow(1 - d * d, 1.3) * row[i + 3]; }
+    const lick = 0.62 + 0.55 * nz(uu * 60, v * 7 + 9) * (0.6 + 0.4 * nz(uu * 130, v * 12)), base = 0.30 * Math.exp(-v * 9), side = Math.min(1, Math.min(u, 1 - u) * 14), q = Math.max(0, Math.min(1, ((1 - dark) * lick * 1.12 + base) * side)), o = (y * W + x) * 4; D[o] = col(q, 1); D[o + 1] = col(q, 2); D[o + 2] = col(q, 3); D[o + 3] = 255; } }
+  g.putImageData(im, 0, 0); FLAME = new THREE.CanvasTexture(c); FLAME.colorSpace = THREE.SRGBColorSpace; FLAME.userData.keep = true; }
 export function flames(w, h) { const g = new THREE.PlaneGeometry(w, h); g.translate(0, h / 2, 0); const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: flamePic(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
   return { mesh, update(t) { const a = Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03 + Math.sin(t * 3.1) * 0.04; mesh.scale.y = 1 + a; const c = 0.93 + a * 0.8; mesh.material.color.setRGB(c, c, c); } }; }
 
