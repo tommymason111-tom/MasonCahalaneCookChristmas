@@ -1,4 +1,11 @@
-m2 74s trolley [[1,"throw",0.48,"idle","",0,0,""],[1.4,"throw",0.88,"idle","",0,0,"f:cereal"],[1.8,"throw",0.37,"idle","",0,0,"f:cereal"],[2.3,"throw",0.87,"idle","",0,1,"l:cereal f:loaf"]]
-m2 74s trolley {"took":5.5,"left":[0,0],"shown":0,"after":[["lisa","walk",true,"sit",false,false]]}
-m2 82s FAILED page.evaluate: Target crashed 
-m2 82s PROBLEMS 1 CRASH
+m2 53s trolley [[1,"throw",0.48,"idle","",0,0,""],[1.4,"throw",0.88,"idle","",0,0,"f:cereal"],[1.8,"throw",0.37,"idle","",0,0,"f:cereal"],[2.3,"throw",0.87,"idle","",0,1,"l:cereal f:loaf"]]
+m2 53s trolley {"took":5.5,"left":[0,0],"shown":0,"after":[["lisa","idle",false,"none",false,false]]}
+m2 64s post [[0.9,"throw",0.38,"idle","",0,0,""],[1.4,"throw",0.88,"idle","",0,0,"f:parcel"],[1.8,"throw",0.32,"idle","",0,0,"f:parcel"],[2.3,"throw",0.82,"idle","",0,1,"l:parcel f:parcel"]]
+m2 64s post {"took":4.8,"left":[0,0],"shown":0,"after":[["michael","walk",true,"wander",false,false]]}
+m2 77s bag [[0.9,"whirl",0.38,"idle","",0,0,""],[1.5,"whirl",0.98,"idle","",0,0,"f:bag"],[1.9,"whirl",1.38,"idle","",0,0,"f:bag"],[2.3,"whirl",1.78,"idle","",0,0,"f:bag"]]
+m2 77s bag {"took":8.1,"left":[0,0],"shown":0,"after":[["sophie","idle",true,"none",false,false]]}
+m2 88s combo [[0.8,"pad",0.28,"idle","",0,0,"f:glove"],[1.2,"pad",0.68,"idle","",0,0,"f:glove"],[1.5,"pad",0.98,"idle","",0,0,"f:glove"],[2,"pad",1.48,"idle","",0,1,"l:glove f:glove"]]
+m2 88s combo {"took":6.3,"left":[0,0],"shown":0,"after":[["jimmy","idle",true,"none",false,false]]}
+m2 101s tin [[1,"bowl",0.48,"idle","",0,0,""],[1.8,"bowl",1.28,"idle","",0,0,""],[2.4,"bowl",1.88,"idle","",0,0,"f:tin"],[2.8,"bowl",2.28,"idle","",0,0,"f:tin"]]
+m2 101s tin {"took":10.1,"left":[0,0],"shown":0,"after":[["joan","idle",true,"none",false,false]]}
+m2 101s no errors
