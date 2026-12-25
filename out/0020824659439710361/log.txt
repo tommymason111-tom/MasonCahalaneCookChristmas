@@ -1,0 +1,5 @@
+G4p 91s {"antics":true,"moving":43,"extras":"sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase phone scooter plug headset stars clubhouse decor glue","traffic":false,"parts":{"tl-front-set:letterbox":2,"tl-front-set:door handle":2,"tl-pendant:lampshade":6,"tk-bin:bin lid":1,"tk-bin:pedal":1,"tk-loo:lid":2,"tk-loo:flush":2,"tl-shaving-mirror:shaving mirror":1,"tl-towel-pink:towel":1,"tl-loo-roll:paper":2,"washing-machine:washing":1,"washing-machine:washing machine knob":1,"tumble-dryer:washing":1,"tumble-dryer:tumble dryer knob":1,"sewing-machine:sewing machine wheel":1,"gd-chair:office chair":1,"tl-curtain-check:curtain":2,"pendulum:pendulum":1,"fan:fan":2,"light cord:light cord":2,"light switch:light switch":3,"windmill:windmill":1,"the front room blind:the front room blind":1,"the bathroom blind:the bathroom blind":1,"the office blind:the office blind":1,"the kitchen blind:the kitchen blind":1,"Nan's blind:Nan's blind":1,"the spare room blind:the spare room blind":1}}
+G4p 92s again {"again":8,"antics":true,"moving":true,"nowhere":false}
+G4p 92s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran

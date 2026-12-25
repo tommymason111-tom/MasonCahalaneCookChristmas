@@ -1,0 +1,2 @@
+kngo 47s FAILED page.waitForFunction: Target crashed 
+kngo 47s PROBLEMS 1 CRASH
