@@ -1,5 +1,0 @@
-X2fT 34s built
-X2fT 48s 0 tewkes picture 34951 turned 43576 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":158,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":353,"textures":223}}
-X2fT 82s 1 sandybay picture 31480 turned 38398 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":621,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":310,"textures":215}}
-X2fT 82s done
-X2fT 82s no errors
