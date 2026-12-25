@@ -1,1 +1,12 @@
 E1a 10s SAYS sharper: strips could not be checked
+E1a 21s new in 148 shaders, quality medium, headset true, version 2.129.0
+E1a 21s new opened after 20.5 s
+E1a 41s new FIRST 20 s, turning pictures 1311 usual 6.5 one in 20 9.5 one in 100 11.5 worst 28 18 17 over 13.9 0.5% over 25 1 | gaps one in 100 34.8 worst 44
+E1a 61s new GARDEN 20 s, turning pictures 1205 usual 6.4 one in 20 11.4 one in 100 13.8 worst 24 18 18 over 13.9 1.0% over 25 0 | gaps one in 100 41.3 worst 51
+E1a 101s new SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 8 pictures 2418 usual 7.2 one in 20 12.2 one in 100 14.8 worst 34 28 24 over 13.9 1.7% over 25 2 | gaps one in 100 35.6 worst 76
+E1a 116s old in 150 shaders, quality medium, headset true, version 2.128.0
+E1a 116s old opened after 14.8 s
+E1a 136s old FIRST 20 s, turning pictures 1277 usual 6.6 one in 20 10.5 one in 100 13.0 worst 34 29 17 over 13.9 0.7% over 25 2 | gaps one in 100 34.3 worst 58
+E1a 156s old GARDEN 20 s, turning pictures 1605 usual 4.4 one in 20 6.8 one in 100 8.9 worst 16 14 13 over 13.9 0.1% over 25 0 | gaps one in 100 27.7 worst 54
+E1a 196s old SUIT AND FIGHT 40 s, turning suit on 4 ms, bad 0 pictures 3153 usual 4.7 one in 20 7.7 one in 100 9.6 worst 22 20 16 over 13.9 0.1% over 25 0 | gaps one in 100 25.8 worst 43
+E1a 196s PROBLEMS 1 warning sharper: strips could not be checked
