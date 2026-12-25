@@ -1,0 +1,7 @@
+holdgo 57s up {"state":"here","ms":28894,"worst":27.2,"over40":0}
+holdgo 59s right {"scoop":[255.04,1.08,-123.54],"held":null,"up":1,"outY":0}
+holdgo 60s left {"scoop":[255.04,1.08,-123.54],"held":null,"up":1,"outY":0}
+holdgo 60s frames {"max":27.200000001117587,"over":0,"n":2465}
+holdgo 60s PROBLEMS 3 warning sharper: strips could not be checked
+   not held right
+   not held left
