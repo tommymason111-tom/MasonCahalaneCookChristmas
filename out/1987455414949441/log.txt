@@ -1,9 +1,0 @@
-q2pcyes 7s title {"asks":0,"title":true,"ls":[null,null]}
-q2pcyes 7s settings {"open":true,"on":"setrow row on","is":"Walk up to Nan in Free Roam and just talk. A computer makes up her answers, and what you say is sent to ElevenLabs while the green ear's showing.","box":[429,165,422,46],"ear":"flex"}
-q2pcyes 8s switch 1 {"cls":"setrow row","say":"","ls":"0","asks":0,"open":0}
-q2pcyes 9s switch 2 {"cls":"setrow row on","say":"","ls":"1","asks":1,"open":0}
-q2pcyes 30s by her {"t":0.2,"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"💬 Talk to Nan\nT","mic":0,"asks":0,"line":0,"n":0,"log":"","bub":"5.6"},"toast":"","told":false}
-q2pcyes 30s label {"x":554.6234130859375,"y":548,"width":170.953125,"height":44}
-q2pcyes 34s after {"s":{"st":"on","on":true,"able":true,"ear":true,"chip":"💬 Nan’s talking","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":"2.8"},"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"💬 Nan’s talking","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":"2.4"},"ls":["1","0"],"toast":"","lines":[[18.5,"There they all are! Oh, I've been lookin","off"],[21.2,"Tommy, my darling! Come here.","opening"],[23.9,"Dinner's at two, love.","on"]]}
-q2pcyes 35s on {"on":0.4,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"👂 Nan’s listening: just talk","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":"0.3"}}
-q2pcyes 35s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
