@@ -1,1 +1,5 @@
 fz_7 26s console sharper: strips could not be checked
+fz_7 45s up {"state":"here","ms":20709,"worst":27.6,"over40":0,"head":1.62}
+fz_7 55s ice on the floor {"s":"right","onFloor":7,"t":"Push the scoop into the ice","left":0}
+fz_7 67s away {"geo":505,"tex":347,"objs":3305,"doors":48,"items":0} {"st":"away","M":false,"H":false,"own":[false,false]}
+fz_7 74s back here hands true
