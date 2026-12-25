@@ -1,0 +1,5 @@
+y_paul 73s bucket [[0.4,"throw",0.4,"idle","",0,0,"f:duck f:mug f:gaffer f:plug f:bucket"],[0.9,"throw",0.9,"idle","",0,0,"l:duck l:mug l:gaffer f:plug f:bucket"],[1.5,"throw",1.5,"idle","",0,0,"l:duck l:mug l:gaffer l:plug"],[2.2,"throw",2.2,"idle","",0,0,"l:duck l:mug l:gaffer l:plug"],[3.2,"throw",3.2,"idle","",0,0,""]]
+y_paul 73s bucket {"took":4.2,"left":[0,0],"shown":0,"after":[["jimmy","recover",true,"none",false,false]]}
+y_paul 87s buffer [[0.4,"throw",0.4,"idle","",0,0,""],[0.9,"throw",0.9,"idle","",0,0,""],[1.5,"throw",1.5,"idle","",0,0,""],[2.2,"throw",2.2,"idle","",0,0,""],[3.2,"throw",3.2,"walk","",0,0,""]]
+y_paul 87s buffer {"took":4.2,"left":[0,0],"shown":0,"after":[["tommy","walk",true,"none",false,false]]}
+y_paul 87s no errors
