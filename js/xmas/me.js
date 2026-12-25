@@ -27,10 +27,11 @@ export class Me {
     const rag = this.rag = new Ragdoll(this.hold, NOWHERE, def.modelBody);
     // (just enough of a person for the walk to know how they go: no lurches and no fidgets of its own, or it wouldn't be you)
     this.c = { rag, t: 0, cfg: { body: def.modelBody }, walk: def.walk ? Object.assign({}, WALK, def.walk) : null, steady: def.steady || 0, lanky: def.lanky || 0, quick: def.quick || 0, heels: def.heels || 0, dress: def.dress || 0, wobble: 0, motion: null };
-    this.gait = new Gait(this.c); this.ready = false; this.s = 1; this.stand = 0; this.fresh = true; this.up = 0;
+    this.gait = new Gait(this.c); this.ready = false; this.s = 1; this.stand = 0; this.fresh = true; this.up = 0; this.bob = 0;
     this.eye = v3(); this.look = q4(); this.neck = v3(); this.eyeB = null; this.drawnAt = v3(); rag.drawnAt = this.drawnAt;
     this.arm = { L: this.side('L'), R: this.side('R') }; this.real = null; this.floor = (x, z) => (this.real ? this.real(x * this.s, z * this.s) / this.s : 0);
-    rag.armLate = () => { for (const k of ['L', 'R']) { const A = this.arm[k]; if (A.w > 0.001) handTo(this.c, k, A.T); } };
+    rag.armLate = () => { if (rag.bob < this.bob) rag.bob = this.bob;      // (a long stride drops the hips for the legs to reach (gait.js), and your head would've gone with them: it stays where it is, and a foot's a touch off the floor instead)
+      for (const k of ['L', 'R']) { const A = this.arm[k]; if (A.w > 0.001) handTo(this.c, k, A.T); } };
   }
   side(k) { return { k, name: 'lArm' + k, w: 0, on: false, raw: v3(), T: { at: v3(), on: 'fist', along: v3(), thumb: v3(), pole: v3(), w: 0 }, F: { curl: 0.2, mid: 0.2, index: 0.2, ring: 0.2, pinky: 0.2, thumb: 0.2 }, moved: v3() }; }
 
@@ -46,7 +47,8 @@ export class Me {
 
   // where your head really is, this very picture (the headset's own say: the game's camera is a picture behind it)
   head() {
-    const p = this.g.player, R = this.g.renderer, E = this.eye, Q = this.look, cams = R.xr.isPresenting ? R.xr.getCamera().cameras : null, rig = p.rig.matrixWorld; this.xr = !!cams;
+    const p = this.g.player, R = this.g.renderer, E = this.eye, Q = this.look, cams = R.xr.isPresenting ? R.xr.getCamera().cameras : null, rig = p.rig.matrixWorld; this.xr = !!cams; p.rig.updateWorldMatrix(true, false);      // (with this picture's step in it)
+   
     if (cams && cams.length) { _m.multiplyMatrices(rig, cams[0].matrix); _m.decompose(E, Q, _a); if (cams[1]) { _m.multiplyMatrices(rig, cams[1].matrix); E.lerp(_a.setFromMatrixPosition(_m), 0.5); } }
     else { p.camera.updateWorldMatrix(true, false); p.camera.matrixWorld.decompose(E, Q, _a); }
     // (what you're stood on, and how far off it you are: jumping, or flying with a suit on)
@@ -101,7 +103,7 @@ export class Me {
       const twist = this.xr ? clamp(wrap(face - r.yaw), -1, 1) * 0.35 : 0;
       r.pose.pelvis.premultiply(_q.setFromAxisAngle(X, lean * 0.5)); r.pose.chest.premultiply(_q.setFromAxisAngle(Y, twist)).premultiply(_q.setFromAxisAngle(Z, over)).premultiply(_q.setFromAxisAngle(X, lean));
       _a.subVectors(ch.a, pl.a).applyQuaternion(r.pose.pelvis); _b.subVectors(hd.a, ch.a).applyQuaternion(r.pose.chest); _c.copy(_n).sub(_a).sub(_b).sub(pl.a);
-      r.bob = clamp(_c.y, low - pl.a.y, bob + 0.03); r.swayX = _c.x; r.shiftZ = _c.z;
+      r.bob = this.bob = clamp(_c.y, low - pl.a.y, bob + 0.03); r.swayX = _c.x; r.shiftZ = _c.z;
       // your head, turned and tipped as it is
       r.pose.head.copy(_q.copy(r.yawQ).invert()).multiply(this.look);
       for (const h of [this.arm.L, this.arm.R]) { const g = h.k === 'L' ? 1 : -1, T = h.T; if (h.w <= 0) continue;
