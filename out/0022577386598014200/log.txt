@@ -1,0 +1,4 @@
+c4 22s SAYS sharper: strips could not be checked
+c4 66s NEW usual picture 26.3 | ready: true, in 39.9 s, 1026 pictures: 929 over 13.9, slowest 74.8, 74.2, 66.0, 65.7 | 153 pieces of it on the page, 919 ms in all, longest 89.3, 71.1, 70.4, 61.4 | long stops: three.module.js@267078 75, three.module.js@267078 74, three.module.js@267078 66, three.module.js@267078 66, three.module.js@267078 66
+c4 66s the same to the last number false {"alder":"3768931783 217207653 3634118767 2294 114 47 1090639929","rowan":"3273283389 2427422384 354709003 2201 114 46 2451046208"} // undefined
+c4 66s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,0 +1,2 @@
+c3 8s SAYS sharper: strips could not be checked
+c3 114s NEW usual picture 11.4 | ready: true, in 87.6 s, 3326 pictures: 1823 over 13.9, slowest 48.2, 41.7, 40.2, 40.1 | 171 pieces of it on the page, 908 ms in all, longest 100.5, 86.5, 76.7, 74.9 | long stops: __iwer.js@208220 64, __iwer.js@208220 62, __iwer.js@208220 54, __iwer.js@208220 49, __iwer.js@208220 46
