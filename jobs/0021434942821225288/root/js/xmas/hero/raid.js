@@ -13,6 +13,7 @@ const V = () => new THREE.Vector3(), _a = V(), _b = V(), _g = { x: 0, z: 0 }, HI
 const HOW = (vr, phone, pc) => ({ vr, phone, pc });
 export const RIP = { id: 'rip', name: 'RIP A ROBOT', press: false, how: HOW('Squeeze one hand on a bad robot, and pull an arm, a leg or its head off with the other. Both hands on its body: in half', 'Right by a bad robot: tap GRAB, then RIP or THROW', 'Right by a bad robot: press R, then R to rip or T to throw') };
 export const LAUNCH = { id: 'launch', name: 'LAUNCH A ROBOT', press: false, how: HOW('Point at a bad robot and hold the trigger. Swing your arm, and let go', 'Look at a bad robot and hold TIE UP. Look where you want it to go, and let go', 'Look at a bad robot and hold V. Look where you want it to go, and let go') };
+const HINT = { mighty: ['Look at it and hold both triggers', 'Look at it and hold LASER EYES'], tinsel: ['Point at it and pull the trigger. Or hold it, swing your arm, and let go', 'Look at it and tap TIE UP. Or hold it, look away, and let go'], snow: ['Point at it and squeeze: that\'s its arm gone', 'Look at it and tap STEAL: that\'s its arm gone'], sunny: ['Hold a trigger, throw at it, and let go', 'Look at it and tap SUN BALL'] };
 const LOTS = [['walker'], ['walker', 'walker'], ['walker', 'flyer', 'walker'], ['walker', 'walker', 'flyer', 'big'], ['walker', 'flyer', 'walker', 'big', 'flyer']], FIRST = 45, SPENT = 5;
 const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: never mind */ } };
 
@@ -70,7 +71,9 @@ export class Raid {
   // each has its own place round you, the nearest to where it is, and most of them in front
   places() { const L = this.L.filter(M => M.f.alive && M.st !== 'leave'), n = L.length, w = Math.min(0.85, 2.3 / Math.max(1, n)); L.sort((a, b) => turn(Math.atan2(a.f.pos.x - this.H.eye.x, a.f.pos.z - this.H.eye.z) - this.front) - turn(Math.atan2(b.f.pos.x - this.H.eye.x, b.f.pos.z - this.H.eye.z) - this.front)); L.forEach((M, i) => { M.off = (i - (n - 1) / 2) * w; }); }
   landed(M, k) { const p = M.f.pos, H = this.H, d = Math.hypot(p.x - H.eye.x, p.z - H.eye.z); this.din('land', p, k); if (H.fx && H.on) { H.fx.dust(_a.copy(p).setY(p.y + 0.05), 22, 1.3 * k + (M.kind === 'big' ? 0.6 : 0)); H.fx.ring(_a, null, 3.4 * k, '#cdbfa6', 0.6, 0.5); } if (d < 14) for (const h of H.hands) H.buzz(h, clamp(0.7 - d * 0.045, 0.1, 0.6), 70); }
-  spotted(M) { this.din('spot', M.f.pos, 1); if (this.H.fx && this.H.on) this.H.fx.glow(M.eye(_a), M.fly ? 0.3 : 0.45, '#ff5a22', 0.4); this.places(); this.H.say('raid.see'); }
+  // (the very first one: what to do about it)
+  hint() { const H = this.H, t = HINT[H.on], u = this.H.o.hud; if (this.met || this.hinted || !t || !u || !u.toast) return; this.hinted = true; u.toast(H.xr ? t[0] : t[1], 5); }
+  spotted(M) { this.hint(); this.din('spot', M.f.pos, 1); if (this.H.fx && this.H.on) this.H.fx.glow(M.eye(_a), M.fly ? 0.3 : 0.45, '#ff5a22', 0.4); this.places(); this.H.say('raid.see'); }
 
   // ---------------------------------------------------------------- whose turn is it
   mayGo(M) { if (this.gap > 0 || this.spent || !this.H.on) return false; let n = 0; for (const o of this.L) if (o.busy) n++; return n < (this.wave < 3 || this.easy > 1 ? 1 : 2); }
