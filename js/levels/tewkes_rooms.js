@@ -350,6 +350,9 @@ export async function buildRooms(C, H) {
     out.fridge = { x: fR + 0.35, z: fzc }; out.fridgeBox = { x0: kW, x1: fR + 0.05, z0: fz0, z1: fz1, y0: FB - 0.05, y1: FT + 0.05 };
     run('z', kW, 1, ZDU + IT / 2 + 0.02, tallN, { dep: fR - kW, drawers: [tallN - 0.5, tallN], what: [['tk-frypans', 'tk-casserole'], ['tk-bowls', 'tk-mugs']], full: ['tk-teatowels', 'tk-rolls', 'tk-utensils', 'tk-cutlery'] }); await step();
     wallUnit('z', kW, 1, ZDU + IT / 2 + 0.02, tallN, 1.45, 2.2, 0.32, [['tk-plates', 'tk-mugs'], ['tk-brews', 'tk-sauces']]); await step();
+    // (the units' ends, seen from the way through to the dining room: a framed cream panel on each, and the plinth turned round the corner)
+    { const e = ZDU + IT / 2 + 0.02, end = (x1, y0, y1, w = 0.07) => { const x0 = kW, a = e - 0.0095, b = e - 0.004, ym = (y0 + y1) / 2; R(x0, b, x1, e, y1 - y0, ym, CREAMU); for (const y of [y0 + w / 2, y1 - w / 2]) R(x0, a, x1, b, w, y, CREAMU); for (const x of [x0, x1 - w]) R(x, a, x + w, b, y1 - y0 - w * 2, ym, CREAMU); };
+      end(fR, 0.1, 0.88); end(kW + 0.32, 1.45, 2.2, 0.05); R(kW, e + 0.03, fR - 0.05, e + 0.05, 0.1, 0.05, 0xd8d0b6); }
     k.spawns.push(new THREE.Vector3(kW + 0.3, 0.98, ZDU + 0.35)); }
   await step();
   // the sink run under the window (between the dining doorway and the back door): the oval beige composite sink, a swan-neck tap, a plant on the sill
