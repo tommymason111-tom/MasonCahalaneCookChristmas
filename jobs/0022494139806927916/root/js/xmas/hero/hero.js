@@ -49,7 +49,7 @@
 //   H.theme     theme.js: his music, from the suit going on till time's up
 //   H.folk      folkhit.js: what his powers do to people. H.folk.hit(at, dir, how, force, { who | r }): one way in for all of it
 //   H.fx        fx.js: ring(pos, dir, size, hue), dust(pos, n, size), sparks(pos, dir, n, hue), smoke(pos, n, size), glow(pos, size, hue, secs), gust(pos, dir). H.noise(id, pos, k) noise.js: whoosh, thump, zip, pop, boom, hum...: list at the top of it
-import { PHONE } from '../../quality.js'; import { picInStrips } from '../../sharper.js';
+import { PHONE } from '../../quality.js'; import { picInStrips, packedInStrips } from '../../sharper.js';
 import * as THREE from 'three';
 import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js'; import { Round } from './round.js'; import { Theme } from './theme.js'; import { Radio } from './radio.js';
 import { shaders, inParts } from '../../early.js'; import { picture } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js';
@@ -191,7 +191,7 @@ export class Hero {
   hum(kind) { return noises.hum(kind); }
   noise(id, pos = null, k = 1) { try { noises.noise(id, pos, k); } catch (e) { /* no sound: never mind */ } }
 
-  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await picInStrips(R, t, picture, () => 1, 5e5)) R.initTexture(t); await picture(); if (this.dead) return; }      // (the army's pictures are 17 MB each, and all at once that was a stop. A strip a picture)
+  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await picInStrips(R, t, picture, () => 1, 5e5) && !await packedInStrips(R, t, picture)) R.initTexture(t); await picture(); if (this.dead) return; }      // (the army's pictures are 17 MB each, and all at once that was a stop. A strip a picture)
     const L = []; o.traverse(m => { if (m.isBatchedMesh && !L.includes(m)) L.push(m); }); for (const m of L) { await inParts(m, () => !this.dead); if (this.dead) return; } }      // (and what they're made of: 3 MB, the moment the first of them turned up)
   // a new game, out of the headset: he's himself again
   clear() { this.off(); this.theme.stop(0.4); this.raid.clear(); this.round.clear(); }
