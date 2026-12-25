@@ -1,2 +1,0 @@
-L7smokeQ 38s {"ms":7.5,"ms2":5,"cast":"lisa -2.2,-4.3 | joan 1.0,-3.2 | charli -2.5,-5.2 | karen -1.3,-4.0 | paul -1.9,-4.8 | michael 3.2,-12.2 | sophie 0.2,-2.7 | jimmy -1.7,-3.0","extras":null,"again":4}
-L7smokeQ 38s no errors
