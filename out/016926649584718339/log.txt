@@ -1,0 +1,6 @@
+e_bar 10s SAYS sharper: strips could not be checked
+e_bar 18s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8762}
+e_bar 34s 
+bar here board true
+e_bar 34s errors 0
+e_bar 34s PROBLEMS 1 warning sharper: strips could not be checked
