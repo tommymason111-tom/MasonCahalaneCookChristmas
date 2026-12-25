@@ -1,0 +1,44 @@
+cdB 10s pic start
+cdB 13s start: 5 cards pointed at, []
+cdB 14s pic start_play
+cdB 15s help > how (right)
+cdB 16s pic how
+cdB 17s pic how3
+cdB 18s 0 > start (left)
+cdB 19s comfort > comfort (right)
+cdB 24s comfort: 12 cards pointed at, []
+cdB 25s pic comfort
+cdB 26s 11 > start (right)
+cdB 27s book > book (right)
+cdB 28s pic book
+cdB 29s play > who (left)
+cdB 33s who: 10 cards pointed at, []
+cdB 34s pic who
+cdB 35s back > start (right)
+cdB 36s play > who (right)
+cdB 37s joan > house (right)
+cdB 38s house: 3 cards pointed at, []
+cdB 39s pic house
+cdB 40s tewkes > what (right)
+cdB 42s what: 4 cards pointed at, [[0,"hangry","off"]]
+cdB 43s pic what_nan
+cdB 44s back > house (right)
+cdB 45s back > who (right)
+cdB 46s tommy > house (right)
+cdB 47s sandybay > what (right)
+cdB 50s what: 5 cards pointed at, []
+cdB 50s pic what
+cdB 51s back > house (right)
+cdB 52s back > who (right)
+cdB 53s back > start (right)
+cdB 54s test > house (right)
+cdB 55s back > start (right)
+cdB 56s play > who (right)
+cdB 57s tommy > house (right)
+cdB 58s sandybay > what (right)
+cdB 61s pic lights1
+cdB 67s in: [false,true]
+cdB 67s ALL CARDS RIGHT
+cdB 67s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
