@@ -1,0 +1,11 @@
+a12.1 18s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a12.1 32s h road draws 1 triangles 2 mid 1,2 {"walls":630,"near":48,"from":36,"asked":283,"hid":66,"ready":true}
+a12.1 32s v road draws 368 triangles 925915 
+a12.1 36s h kerb draws 309 triangles 888929 mid 309,888929 {"walls":630,"near":48,"from":36,"asked":283,"hid":66,"ready":true}
+a12.1 36s v kerb draws 309 triangles 888929 
+a12.1 39s h drive draws 305 triangles 789095 mid 305,789095 {"walls":630,"near":48,"from":36,"asked":283,"hid":66,"ready":true}
+a12.1 39s v drive draws 305 triangles 789095 
+a12.1 43s h deck draws 268 triangles 901760 mid 268,901760 {"walls":630,"near":48,"from":36,"asked":283,"hid":66,"ready":true}
+a12.1 43s v deck draws 268 triangles 901760 
+a12.1 43s memory {"geometries":497,"textures":362}
+a12.1 43s PROBLEMS 1 warning sharper: strips could not be checked
