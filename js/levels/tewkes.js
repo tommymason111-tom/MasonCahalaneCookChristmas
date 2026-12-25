@@ -290,6 +290,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, away = bb.min.z > 24 || bb.min.x > 22 || bb.max.x < -22 || bb.max.z < -24;
     o.castShadow = !inside && !away && !m.transparent && !(m.isMeshBasicMaterial && !m.map); });
   ground.castShadow = false; ground.receiveShadow = true;
+  { const kb = scene.getObjectByName('the kerbs'); if (kb) kb.castShadow = false; }      // (their bit of shade's on the ground's picture already)
   scene.fog = new THREE.Fog(skypic.HAZE, 30, 75);
   room.skyRefs = { sky, clouds: sky, light: MOOD }; room.sharpen = (r, o) => skypic.sharpen(r, o);
   await step();
