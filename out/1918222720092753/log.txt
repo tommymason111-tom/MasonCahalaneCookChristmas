@@ -1,0 +1,8 @@
+fbk1 0s python there after 0 s, cores 4
+fbk1 7s 
+fbk1 7s back ft-micro-door.npz 14905
+fbk1 7s back ft-micro-door_c.png 31702
+fbk1 7s back ft-micro-door_n.png 43751
+fbk1 7s back v_ft-micro-door.png 45472
+fbk1 7s done in 7 s
+fbk1 7s no errors
