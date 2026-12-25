@@ -1,0 +1,5 @@
+se1 8s SAYS sharper: strips could not be checked
+se1 123s FAILED page.evaluate: TypeError: this.ranges[(intermediate value)(intermediate value)(intermediate value)] is not iterable (cannot read property undefined)
+    at Tree.look (http://localhost:41585/js/firs.js?v=fdffcd1bb0:119:405)
+    at M.onBeforeRender (http://localhost:41585/js/firs.js?v=fdffcd1bb0:97:86
+se1 123s PROBLEMS 1 warning sharper: strips could not be checked
