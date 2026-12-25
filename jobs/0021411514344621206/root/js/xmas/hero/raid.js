@@ -9,6 +9,10 @@
 // IN THE HEADSET nothing's ever done to what you see: being hit is a buzz, a noise, sparks on your hands and your power. None of them comes nearer than arm's length, and one behind you growls, with an arrow to say where.
 import * as THREE from 'three';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _g = { x: 0, z: 0 }, HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+// (on every hero's list of moves: hero.js)
+const HOW = (vr, phone, pc) => ({ vr, phone, pc });
+export const RIP = { id: 'rip', name: 'RIP A ROBOT', press: false, how: HOW('Squeeze one hand on a bad robot, and pull an arm, a leg or its head off with the other. Both hands on its body: in half', 'Right by a bad robot: tap GRAB, then RIP or THROW', 'Right by a bad robot: press R, then R to rip or T to throw') };
+export const LAUNCH = { id: 'launch', name: 'LAUNCH A ROBOT', press: false, how: HOW('Point at a bad robot and hold the trigger. Swing your arm, and let go', 'Look at a bad robot and hold TIE UP. Look where you want it to go, and let go', 'Look at a bad robot and hold V. Look where you want it to go, and let go') };
 const LOTS = [['walker'], ['walker', 'walker'], ['walker', 'flyer', 'walker'], ['walker', 'walker', 'flyer', 'big'], ['walker', 'flyer', 'walker', 'big', 'flyer']], FIRST = 45, SPENT = 5;
 const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: never mind */ } };
 
@@ -77,7 +81,7 @@ export class Raid {
   // it's swung. Were you still there, and was there an arm in the way?
   strike(M) {
     const H = this.H, e = H.eye, f = M.f, dx = e.x - f.pos.x, dz = e.z - f.pos.z, d = Math.hypot(dx, dz) || 1; if (this.spent || this.up || d > M.K.reach + 0.72 || Math.abs(turn(Math.atan2(dx, dz) - f.yaw)) > 0.62) { H.say('raid.dodge'); return; }
-    if (H.xr) for (const h of H.hands) { if (!h.here) continue; const x = h.palm.x - e.x, z = h.palm.z - e.z, on = -(x * dx + z * dz) / d, side = Math.abs(x * dz - z * dx) / d; if (h.palm.y > e.y - 0.5 && on > 0.16 && side < 0.36) { this.din('tang', h.palm, 1); H.buzz(h, 1, 120); if (H.fx) H.fx.sparks(h.palm, _a.set(-dx / d, 0.4, -dz / d), 10, '#ffe0a0'); M.hp -= 0.2; M.reel(1); this.F.push(f, _a.set(-dx / d, 0, -dz / d), M.kind === 'big' ? 1.2 : 2.6); H.say('raid.block'); return; } }
+    if (H.xr) for (const h of H.hands) { if (!h.here) continue; const x = h.palm.x - e.x, z = h.palm.z - e.z, on = -(x * dx + z * dz) / d, side = Math.abs(x * dz - z * dx) / d; if (h.palm.y > e.y - 0.38 && on > 0.18 && side < 0.36) { this.din('tang', h.palm, 1); H.buzz(h, 1, 120); if (H.fx) H.fx.sparks(h.palm, _a.set(-dx / d, 0.4, -dz / d), 10, '#ffe0a0'); M.hp -= 0.2; M.reel(1); this.F.push(f, _a.set(-dx / d, 0, -dz / d), M.kind === 'big' ? 1.2 : 2.6); H.say('raid.block'); return; } }
     this.hurt(M.K.hurt * (M.easy ? 0.6 : 1) * (M.armed ? 1 : 0.5), _a.set(f.pos.x, e.y - 0.4, f.pos.z)); }
   hurt(k, from) {
     if (this.spent || this.hurtT > 0 || !this.H.on) return; const H = this.H; this.hurtT = 0.45; this.hp = Math.max(0, this.hp - k); this.quiet = 0; this.v++; this.din('hurt', null, 1); for (const h of H.hands) { H.buzz(h, clamp(0.5 + k * 2, 0.5, 1), 130); if (H.fx && h.here) H.fx.sparks(h.palm, null, 7, '#ffb36b'); } if (this.hp <= 0.001) this.run(); else H.say('raid.hurt'); }
