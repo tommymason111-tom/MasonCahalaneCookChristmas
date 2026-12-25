@@ -14,7 +14,7 @@ import { folk } from './folk.js';
 import { ride, scoop } from '../bonnet.js'; import { sfx } from '../../audio.js';
 
 const CARS = [0, 1, 2, 3, 3, 3], TOP = 18.5, clamp = THREE.MathUtils.clamp, KIND = ['wail', 'neenaw', 'yelp'];
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _n = new THREE.Vector3(), _sf = new THREE.Vector3(), _at = { x: 0, z: 0 }, _l = { x: 0, z: 0 }, _d = { x: 0, z: 0 };
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _n = new THREE.Vector3(), _at = { x: 0, z: 0 }, _l = { x: 0, z: 0 }, _d = { x: 0, z: 0 };
 const slice = () => new Promise(r => (typeof requestAnimationFrame === 'function' ? setTimeout(r, 0) : r()));
 
 export class Cops {
@@ -147,9 +147,8 @@ export class Cops {
       for (const p of c.c.rag.list) { const L = this.limb(p, o, u); if (L.m < 0) continue; const q = L.e - L.r * L.r; if (q > 0) { const s = Math.sqrt(L.e) - L.r; if (s < we && L.m < max) { we = s; wd = L.m; wo = c; wp = p; } continue; } const d = L.m - Math.sqrt(-q); if (d < bd) { bd = Math.max(0, d); who = c; part = p; } } }
     if (!who && wo) { who = wo; part = wp; bd = wd; } if (!who) return null; const A = this.one = this.one || { d: 0, point: new THREE.Vector3(), normal: new THREE.Vector3(), who: null, part: '' }, q = part.body.position; A.d = bd; A.point.copy(o).addScaledVector(u, bd); A.normal.set(A.point.x - q.x, A.point.y - q.y, A.point.z - q.z).normalize(); A.who = who; A.part = part.name; return A; }
   // an explosion (kind 'blast') or a ray gun's ripple (kind 'bounce'): everybody within r metres, thrown harder the nearer they are
-  blast(point, r, power, kind = 'blast') { if (!this.running) return; const H = this.d.guns && this.d.guns.hits, safe = (p) => !!H && !!H.true && H.safe(point, p);      // (behind something solid, they never felt it)
-    if (this.d.heavy) this.d.heavy.blast(point, r, power, kind); for (const c of this.cops) { if (!c.on || c.mode === 'car' || c.gone > 0) continue; const b = c.c.rag.parts.pelvis.body.position, dx = b.x - point.x, dz = b.z - point.z, d = Math.hypot(dx, b.y - point.y, dz); if (d > r || safe(b)) continue; const k = 1 - 0.75 * d / r, l = Math.hypot(dx, dz), a = Math.random() * 6.28; c.hit({ point: null, dir: new THREE.Vector3(l > 0.05 ? dx / l : Math.sin(a), 0.5, l > 0.05 ? dz / l : Math.cos(a)), power: Math.max(kind === 'bounce' ? 0.7 : 0.6, power * k), kind }); }
-    for (const c of this.cars) { if (!c.on) continue; const dx = c.x - point.x, dz = c.z - point.z, d = Math.max(0, Math.hypot(dx, dz) - 1.4); if (d > r || safe(_sf.set(c.x, (c.y || 0) + 0.8, c.z))) continue; const l = Math.hypot(dx, dz) || 1; c.hit({ point, dir: _n.set(dx / l, 0, dz / l), power: power * (1 - 0.8 * d / r), kind }); } }
+  blast(point, r, power, kind = 'blast') { if (!this.running) return; if (this.d.heavy) this.d.heavy.blast(point, r, power, kind); for (const c of this.cops) { if (!c.on || c.mode === 'car' || c.gone > 0) continue; const b = c.c.rag.parts.pelvis.body.position, dx = b.x - point.x, dz = b.z - point.z, d = Math.hypot(dx, b.y - point.y, dz); if (d > r) continue; const k = 1 - 0.75 * d / r, l = Math.hypot(dx, dz), a = Math.random() * 6.28; c.hit({ point: null, dir: new THREE.Vector3(l > 0.05 ? dx / l : Math.sin(a), 0.5, l > 0.05 ? dz / l : Math.cos(a)), power: Math.max(kind === 'bounce' ? 0.7 : 0.6, power * k), kind }); }
+    for (const c of this.cars) { if (!c.on) continue; const dx = c.x - point.x, dz = c.z - point.z, d = Math.max(0, Math.hypot(dx, dz) - 1.4); if (d > r) continue; const l = Math.hypot(dx, dz) || 1; c.hit({ point, dir: _n.set(dx / l, 0, dz / l), power: power * (1 - 0.8 * d / r), kind }); } }
 
   // (where their cars are, for the sat nav)
   about() { const L = this.seenAt || (this.seenAt = []); L.length = 0; for (const c of this.cars) if (c.on && c.mode === 'drive' && (c.crew.length || c.waiting > 0)) L.push(c); return L; }

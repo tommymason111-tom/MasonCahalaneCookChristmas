@@ -11,7 +11,7 @@ import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
 const _sw = {}, _sf = {};
 
-const _hd = new THREE.Vector3(), _fs = new THREE.Vector3(), _fc = new THREE.Vector3(), _fc0 = new THREE.Vector3(), _fq = new THREE.Quaternion(), _gp = new THREE.Vector3(), _gq = new THREE.Quaternion(), _uq = new THREE.Quaternion(), _lq = new THREE.Quaternion(), _hv = new THREE.Vector3(), _hp = new THREE.Vector3();      // (scratch: nothing's allocated frame to frame)
+const _fs = new THREE.Vector3(), _fc = new THREE.Vector3(), _fc0 = new THREE.Vector3(), _fq = new THREE.Quaternion(), _gp = new THREE.Vector3(), _gq = new THREE.Quaternion(), _uq = new THREE.Quaternion(), _lq = new THREE.Quaternion(), _hv = new THREE.Vector3(), _hp = new THREE.Vector3();      // (scratch: nothing's allocated frame to frame)
 const _v2 = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _c = new THREE.Vector3(), _tip = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
 const ray = new THREE.Raycaster();
 
@@ -132,7 +132,7 @@ export class Loose {
   drop(vel = null) {
     const e = this.held; if (!e) return; if (e.keepsake) return this.putBack(); this.held = null; this.setLook(false); this.g.player.extraCurl = null; this.g.player.extraPose = null; this.g.player.holdSize = 0; this.g.player.handAway = false; this.g.player.twoHands = null;
     e.vel = vel ? vel.clone() : new THREE.Vector3(0, 0, 0); e.spin = vel ? new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(14, vel.length() * 2)) : new THREE.Vector3();
-    this.flying.add(e); e.let = true;
+    this.flying.add(e);
     const pl = this.g.player; if (pl.flatMode) { if (vel && vel.lengthSq() > 4) pl.swingHand && pl.swingHand(vel.length()); else pl.lowerHand && pl.lowerHand(); }      // (a throw's follow-through, or a put-down)
   }
   throw() {
@@ -260,14 +260,11 @@ export class Loose {
       const c = this.centreOf(f, _fc);
       f.vel.y -= (this.grav || 9.8) * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
       // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
-      // (just let go of, with your arm through a wall: it comes from your side of it)
-      if (f.let) f.was = null; const hand = f.let && _hd.set(p.head.x, Math.min(p.head.y, c.y + 0.1), p.head.z).distanceToSquared(c) < 3; f.let = false; if (hand && sweep(g.room, _hd, c, 0.03, _sw, true, c)) { c.copy(_sw.p); _hd.copy(c); }
       const c0 = _fc0.copy(c); _fs.copy(c); c.addScaledVector(f.vel, dt); if (f.top && !over(f.top, c, 0.1)) f.top = null;
       for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true, null, f.top && f.top.b); k++) { if (_sw.n.y > 0.7 && _sw.b.wall) { f.top = ontoTop(g.room, _sw, f.vel, f.halfY || 0.1); continue; } const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
         const rest = 1 - _sw.t; c0.copy(_sw.p); c.copy(_sw.p).addScaledVector(f.vel, dt * rest); if (!f.thud) { g.sfx('thud', c0, 0.35); f.thud = true; } }
       // (the garden's edge: nothing goes off the end of the world)
-      const B = g.room.outer || g.room.bounds, m = 0.15; if (g.room.park) { g.room.park.bounce(c, f.vel, m, hand ? _hd : f.was || _fs); (f.was || (f.was = new THREE.Vector3())).copy(c); }      // (f.was: where its middle had got to. It turns as it goes, and gets shoved off people)
-      if (B) { if (c.x < B.x0 + m) { c.x = B.x0 + m; f.vel.x = Math.abs(f.vel.x) * 0.35; } if (c.x > B.x1 - m) { c.x = B.x1 - m; f.vel.x = -Math.abs(f.vel.x) * 0.35; } if (c.z < B.z0 + m) { c.z = B.z0 + m; f.vel.z = Math.abs(f.vel.z) * 0.35; } if (c.z > B.z1 - m) { c.z = B.z1 - m; f.vel.z = -Math.abs(f.vel.z) * 0.35; } }
+      const B = g.room.outer || g.room.bounds, m = 0.15; if (g.room.park) g.room.park.bounce(c, f.vel, m); if (B) { if (c.x < B.x0 + m) { c.x = B.x0 + m; f.vel.x = Math.abs(f.vel.x) * 0.35; } if (c.x > B.x1 - m) { c.x = B.x1 - m; f.vel.x = -Math.abs(f.vel.x) * 0.35; } if (c.z < B.z0 + m) { c.z = B.z0 + m; f.vel.z = Math.abs(f.vel.z) * 0.35; } if (c.z > B.z1 - m) { c.z = B.z1 - m; f.vel.z = -Math.abs(f.vel.z) * 0.35; } }
       // it hits someone: a flinch and a word for something light, knocked flat by something heavy or fast (character.js hitBy)
       const spd = f.vel.length();
       if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;
@@ -288,7 +285,7 @@ export class Loose {
         if (Math.abs(f.vel.y) > 1.6 && !soft) { f.vel.y = -f.vel.y * 0.25; f.vel.x *= 0.5; f.vel.z *= 0.5; if (!f.thud) { g.sfx('thud', c, 0.4); f.thud = true; } }
         else { // settled: back the way up it was, turned to where it ended up (or lying however it fell: lie, a chair that's been blown over: club_chairs.js)
           _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; if (f.lie) f.lie(q); else { _e.setFromQuaternion(f.restQ, 'YXZ');
-          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); } f.vel = null; f.spin = null; f.was = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
+          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); } f.vel = null; f.spin = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
           f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); solidBox(f.mesh, _b); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
           this.place(f, c, q); this.onSettle && this.onSettle(f, yaw - (f.homeYaw || 0)); continue; }
       }

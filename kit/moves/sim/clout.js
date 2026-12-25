@@ -55,7 +55,8 @@ export class Clout {
     if (S.who) { const g = S.who.rag ? nearest(S.who, _p.copy(_a).addScaledVector(_d, len), k).g : 9; if (g > FAR + 0.03 || t > S.over || (g > S.g0 + 0.09 && t > S.over - 0.35)) { if (g < 0.15) S.rest = S.who; S.who = null; } }      // (come away again: it's a new swing)
     // (your elbow: back towards your shoulder from your hand, whichever way you're holding the controller)
     p.rig.localToWorld(_sh.copy(p.camera.position).setY(p.camera.position.y - 0.42));
-    let who = null, part = null, bg = 9, thru = false;
+    // (coming back towards you, and not flung: that's your hand on its way home, whoever's arm it brushes)
+    let who = null, part = null, bg = 9, thru = false; if (v < 3 && _p.subVectors(_sh, _a).normalize().dot(_d) > 0.55) { S.inW = S.inG = null; return; }
     for (const c of this.o.everyone()) { if (c === S.who || !c.rag) continue; const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - _a.x) > 1.6 || Math.abs(r.z - _a.z) > 1.6 || Math.abs(r.y - _a.y) > 1.7) continue; if (this.o.leave && this.o.leave(c, h, v)) continue;
       const g0 = nearest(c, _a, k).g; let g = 9, q = null; for (let j = 1; j <= n; j++) { nearest(c, _p.copy(_a).addScaledVector(_d, len * j / n), k); if (near.g < g) { g = near.g; q = near.p; } }
       const to = (g0 - g) / len; if (Math.min(g, g0) < 0.34) { S.by = c; S.byT = t; }      // (to: how straight it's coming at them: 1 right at them, 0 along beside them)
