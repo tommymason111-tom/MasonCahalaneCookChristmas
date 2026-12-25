@@ -4,3 +4,5 @@ Yp4 7s button there: {"asked":18,"there":16,"made":127,"early":127,"left":147,"s
 Yp4 9s   says sharper: strips could not be checked
 Yp4 11s 4 s on: {"asked":19,"there":17,"made":208,"early":208,"left":66,"spare":193}
 Yp4 15s last card: {"asked":19,"there":17,"made":210,"early":210,"left":64,"spare":195}
+Yp4 25s IN after 9.5 s
+Yp4 25s in: {"asked":155,"there":144,"made":211,"early":210,"left":63,"spare":82}
