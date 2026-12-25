@@ -1,4 +1,0 @@
-LSMP 37s {"ms":11.6,"ms2":8,"cast":"lisa 0.3,-0.1 | joan 4.7,0.1 | charli 7.6,-1.5 | karen 7.5,-0.5 | paul 7.5,1.9 | michael 5.8,-0.2 | sophie 1.1,-0.6 | jimmy 3.9,0.2","extras":null,"again":6.6}
-LSMP 37s no errors
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
