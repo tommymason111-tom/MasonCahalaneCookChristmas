@@ -1,0 +1,3 @@
+fa_beach 27s ready true cops true in 12099 ms
+fa_beach 29s {"phase":"on","stage":"run","aboard":8}
+fa_beach 31s {"stage":"run","set":true}
