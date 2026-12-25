@@ -225,7 +225,12 @@ export class Neighbours {
   // sat at the clubhouse: on the very chair or stool that's there, at its measured height (the clubhouse's own list: levels/clubin.js), so nobody floats over it or sinks in
   seat(s) { if (!s.club || !s.h || s.real) return; const K = this.g.room.park && this.g.room.park.club; let b = null, bd = 0.45; for (const q of K ? K.seats() : []) { const d = Math.hypot(q.x - s.x, q.z - s.z); if (d < bd) { bd = d; b = q; } } if (b) { s.x = b.x; s.z = b.z; s.yaw = b.yaw; s.h = b.h; s.front = b.front; s.info = null; s.real = true; } }
   // one of them made: fetched, skinned a step at a time, coloured, its shader made off to one side. Out of sight till it's wanted. (crowd.js makes its spare ones this way too)
+  // (nobody's model's let go of while somebody who has it is still being made, from the very start: their pictures would be off the chip and the page's own copies gone, and there'd be nothing to send)
   async make(P, spot, gone = () => false) {
+    const M = this.makes || (this.makes = new Map()), m = P.m; M.set(m, (M.get(m) || 0) + 1); let c = null;
+    try { return c = await this.made(P, spot, gone); } finally { const n = M.get(m) - 1; if (n > 0) M.set(m, n); else M.delete(m); if (!c) this.release(m); }
+  }
+  async made(P, spot, gone) {
     const g = this.g, url = AT + P.m + '.glb'; let c = null;
     try {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return null; regions(G); await pace(); if (gone()) return null;
@@ -257,12 +262,12 @@ export class Neighbours {
       this.kept.splice(i, 1); c.kept = false; c.mem.back = true; c.hp = 1; c.met = 0; c.flewT = c.boings = c.air = 0; c.moanT = undefined; c.how = null; c.path = null; c.state = 'idle'; c.stateT = 0; c.speakT = 0; c.late = 0; c.seated = false; c.faceYaw = null; c.settle = undefined; c.nextMove = 4; c.rag.group.visible = c.fx.visible = true; if (w.out) this.walkers.put(w); else { c.rag.placeAt(s.x, s.z, s.yaw); if (s.h) c.sitAt(s); c.fadeTo = 1; } this.on.push(c); return; } }
   // gone: and if nobody else has that model, the model too
   drop1(c) { if (c.crowd) return c.crowd.back(c, true); const i = this.on.indexOf(c); if (i >= 0) this.on.splice(i, 1); const l = this.kept.indexOf(c); if (l >= 0) this.kept.splice(l, 1); const j = this.all.indexOf(c); if (j >= 0) this.all.splice(j, 1); if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; if (c.w) { c.w.c = null; c.w = null; } const m = c.P.m; c.dispose(); this.release(m); }
-  release(m) { const S = this.shapes.get(m); if (!S || S.crowd > 0 || this.on.some(c => c.P.m === m) || this.kept.some(c => c.P.m === m) || (this.busy && this.busy.m === m)) return;      // (nor while somebody else who has it is on their way in: they'd arrive with no pictures, and nothing else could be drawn)
+  release(m) { const S = this.shapes.get(m); if (!S || S.crowd > 0 || (this.makes && this.makes.has(m)) || this.on.some(c => c.P.m === m) || this.kept.some(c => c.P.m === m) || (this.busy && this.busy.m === m)) return;      // (nor while somebody else who has it is on their way in: they'd arrive with no pictures, and nothing else could be drawn)
     this.shapes.delete(m); S.g0.userData.keep = false; S.g0.dispose(); forgetModel(S.url); }
   // (you've been indoors a while: everybody outside's let go. Not anybody you've brought in with you)
   tidy(R) { this.run = {}; this.busy = null; while (this.kept.length) this.drop1(this.kept[0]); for (let i = this.on.length - 1; i >= 0; i--) { const c = this.on[i]; if (!c.down && !R.indoors(c.pos.x, c.pos.z)) this.drop1(c); } for (const m of [...this.shapes.keys()]) this.release(m); }
   clear() { this.run = {}; this.busy = null; while (this.kept.length) this.drop1(this.kept[0]); while (this.on.length) this.drop1(this.on[0]); for (const m of [...this.shapes.keys()]) this.release(m); this.all.length = 0; const p = this.g.player; if (p.cast === this.all) p.cast = this.g.cast; }
-  dispose() { for (const q of [this.party, this.porch, this.round]) if (q) q.dispose(); this.party = this.porch = this.round = null; this.clear(); if (LIVE === this) LIVE = null; }
+  dispose() { for (const q of [this.party, this.porch, this.round]) if (q) q.dispose(); this.party = this.porch = this.round = null; this.makes = null; this.clear(); if (LIVE === this) LIVE = null; }
   // how much of each is drawn: only the nearest in full (the police's own sums: folk.js)
   levels() {
     this.lodDue = 0.2; const cam = this.g.camera.getWorldPosition(_a), big = !this.lite, k = big ? 2.2 : 1, most = big ? 400000 : 100000; _L.length = 0; for (const c of this.on) if (c.far) { c.off2 = cam.distanceTo(c.pos); let i = 0; while (_L[i] && _L[i].off2 < c.off2) i++; _L.splice(i, 0, c); } let sum = 0; const n = (c) => c.far[c.want].index.count / 3;
