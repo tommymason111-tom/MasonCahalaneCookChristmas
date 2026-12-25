@@ -1,0 +1,15 @@
+Jfwtewkeshangry 10s SAYS tubs Error: called off
+    at CALLED_OFF (http://localhost:34127/js/pace.js?v=42bbadff5d:30:43)
+    at turn (http://localhost:34127/js/pace.js?v=42bbadff5d:31:144)
+    at async step (http://localhost:34127/js/pace.js?v=42bbadff5d:36:3)
+    at async ready (http://localhost:34127/js/xmas/chocshapes.js
+Jfwtewkeshangry 44s {"in":0,"all in":0,"notes":0,"details":0,"taps":0.1,"turbo":6.6,"extras":8,"hung":10.3,"party button":10.8,"party ball":10.8,"solid":11,"floorSeen":11}
+Jfwtewkeshangry 44s spare 0 surprises sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase selfie scooter plug stars clubhouse | hung g R cam details on dead done | notes g R cam place mode scene P N wait was todo F
+Jfwtewkeshangry 44s dream NOT there
+Jfwtewkeshangry 44s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:34127/js/pace.js?v=42bbadff5d:30:43)
+    at turn (http://localhost:34127/js/pace.js?v=42bbadff5d:31:144)
+    at async step (http://localhost:34127/js/pace.js?v=4
+   dream
