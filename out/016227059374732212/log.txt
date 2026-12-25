@@ -1,0 +1,7 @@
+l3_guns 18s SAYS sharper: strips could not be checked
+l3_guns 41s guns {"have":[],"npc":true,"phase":"stolen"}
+l3_guns 41s FAILED page.evaluate: TypeError: Cannot set properties of undefined (setting 'z')
+    at GN.goto (eval at evaluate (:311:30), <anonymous>:5:67)
+    at eval (eval at evaluate (:311:30), <anonymous>:3:108)
+    at async <anonymous>:337:30
+l3_guns 41s PROBLEMS 1 warning sharper: strips could not be checked
