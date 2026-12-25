@@ -1,0 +1,13 @@
+Vhouse 9s SAYS sharper: strips could not be checked
+Vhouse 12s 0 {"MB":47,"buf":225.8,"els":4529,"jsl":98,"geo":385,"tex":261,"bodies":97,"joints":0,"items":30,"nodes":2642,"ls":42,"iv":12,"prog":112}
+Vhouse 27s 1 sandybay {"MB":73.2,"buf":513.9,"els":4706,"jsl":98,"geo":262,"tex":207,"bodies":108,"joints":0,"items":37,"nodes":2547,"ls":42,"iv":12,"prog":184}
+Vhouse 37s 2 tewkes {"MB":91.3,"buf":683.3,"els":4897,"jsl":102,"geo":282,"tex":213,"bodies":97,"joints":0,"items":30,"nodes":2623,"ls":42,"iv":12,"prog":203}
+Vhouse 46s 3 sandybay {"MB":77.9,"buf":524.2,"els":4717,"jsl":100,"geo":261,"tex":207,"bodies":108,"joints":0,"items":37,"nodes":2554,"ls":42,"iv":12,"prog":206}
+Vhouse 56s 4 tewkes {"MB":80.3,"buf":560.6,"els":4727,"jsl":99,"geo":283,"tex":210,"bodies":108,"joints":0,"items":30,"nodes":2751,"ls":42,"iv":12,"prog":203}
+Vhouse 65s 5 sandybay {"MB":81.2,"buf":526.6,"els":4723,"jsl":99,"geo":262,"tex":208,"bodies":108,"joints":0,"items":37,"nodes":2553,"ls":42,"iv":12,"prog":206}
+Vhouse 73s 6 tewkes {"MB":97.1,"buf":676.2,"els":4923,"jsl":101,"geo":281,"tex":210,"bodies":108,"joints":0,"items":30,"nodes":2752,"ls":42,"iv":12,"prog":203}
+Vhouse 73s house: heap 91.3 > 97.1 MB, buffers 683.3 > 676.2, geo 282 > 281, tex 213 > 210, bodies 97 > 108, listeners 102 > 101, elements 4897 > 4923, over 2
+Vhouse 73s scene: Sprite (hid) 49>54, Group (hid) 48>52
+Vhouse 73s PROBLEMS 3 warning sharper: strips could not be checked
+   heap grows 2.9 MB a time
+   bodies grow
