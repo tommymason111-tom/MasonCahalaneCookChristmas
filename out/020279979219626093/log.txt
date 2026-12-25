@@ -1,0 +1,68 @@
+swdL2 30s 1 {"at":"sandybay","target":null,"frame":738,"look":true}
+swdL2 38s left pointed elsewhere since null
+swdL2 41s 2 tewkes {"at":"tewkes","target":null,"frame":2021,"look":true}
+swdL2 47s left pointed elsewhere since [
+ 1280,
+ 720,
+ 44702,
+ [
+  [
+   "512x512 cube",
+   "at CubeCamera.update (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13027:12) < at WebGLCubeRenderTarget.fromEquirectangularTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13196:10) < at Object.get (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:16276:20) < at Object.getParameters (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20656:78)"
+  ],
+  [
+   "512x512 cube",
+   "at CubeCamera.update (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13030:12) < at WebGLCubeRenderTarget.fromEquirectangularTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13196:10) < at Object.get (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:16276:20) < at Object.getParameters (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20656:78)"
+  ],
+  [
+   "512x512 cube",
+   "at CubeCamera.update (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13033:12) < at WebGLCubeRenderTarget.fromEquirectangularTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13196:10) < at Object.get (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:16276:20) < at Object.getParameters (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20656:78)"
+  ],
+  [
+   "512x512 cube",
+   "at CubeCamera.update (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13036:12) < at WebGLCubeRenderTarget.fromEquirectangularTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13196:10) < at Object.get (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:16276:20) < at Object.getParameters (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20656:78)"
+  ],
+  [
+   "512x512 cube",
+   "at CubeCamera.update (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13039:12) < at WebGLCubeRenderTarget.fromEquirectangularTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13196:10) < at Object.get (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:16276:20) < at Object.getParameters (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20656:78)"
+  ],
+  [
+   "512x512 cube",
+   "at CubeCamera.update (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13047:12) < at WebGLCubeRenderTarget.fromEquirectangularTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13196:10) < at Object.get (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:16276:20) < at Object.getParameters (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20656:78)"
+  ]
+ ]
+]
+swdL2 50s 3 sandybay {"at":"sandybay","target":[1280,720,false,""],"frame":3464,"look":true}
+swdL2 56s left pointed elsewhere since [
+ 1280,
+ 720,
+ 50340,
+ [
+  [
+   "160x90",
+   "at Look.pass (look.js:133:56) < at Look.render (look.js:155:202) < at Object.frame (xmas/main.js:1021:27) < at tick (xmas/main.js:212:144)"
+  ],
+  [
+   "80x45",
+   "at Look.pass (look.js:133:56) < at Look.render (look.js:155:202) < at Object.frame (xmas/main.js:1021:27) < at tick (xmas/main.js:212:144)"
+  ],
+  [
+   "160x90",
+   "at Look.pass (look.js:133:56) < at Look.render (look.js:157:201) < at Object.frame (xmas/main.js:1021:27) < at tick (xmas/main.js:212:144)"
+  ],
+  [
+   "320x180",
+   "at Look.pass (look.js:133:56) < at Look.render (look.js:157:201) < at Object.frame (xmas/main.js:1021:27) < at tick (xmas/main.js:212:144)"
+  ],
+  [
+   "640x360",
+   "at Look.pass (look.js:133:56) < at Look.render (look.js:157:201) < at Object.frame (xmas/main.js:1021:27) < at tick (xmas/main.js:212:144)"
+  ],
+  [
+   "1280x720",
+   "at Look.pass (look.js:133:56) < at Look.render (look.js:161:71) < at Object.frame (xmas/main.js:1021:27) < at tick (xmas/main.js:212:144)"
+  ]
+ ]
+]
+swdL2 59s 4 tewkes {"at":"tewkes","target":[1280,720,false,""],"frame":5327,"look":true}
+swdL2 59s no errors

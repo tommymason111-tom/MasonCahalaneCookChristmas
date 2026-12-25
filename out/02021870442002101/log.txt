@@ -1,6 +1,0 @@
-NquickT 20s tommy:tewkes:roam: pressed VR to in the house 12.4 s, last card to in 8.9 s
-NquickT 20s    choosing: 171 pictures, gap middle 18 1in20 43 worst 146, over 100 ms: 2; own middle 0.9
-NquickT 20s    lights: 389 pictures, gap middle 19 1in20 49 worst 95, over 100 ms: 0; own middle 0.9
-NquickT 20s    house: 126 pictures, gap middle 22 1in20 36 worst 90, over 100 ms: 0; own middle 10.0
-NquickT 21s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
