@@ -13,11 +13,13 @@
 //
 // The visual model can be Tommy's scanned mesh (auto-skinned to one bone per
 // body) or a procedural character built from shapes (see squad.js).
+import { stand, shift, about, bend, shrink, apart, TURN } from './bonesums.js';
 import * as THREE from 'three';
 const _hm = new THREE.Matrix4(), _hm2 = new THREE.Matrix4(), _hm3 = new THREE.Matrix4(), _hp = new THREE.Vector3(), _hq = new THREE.Quaternion(), _hq2 = new THREE.Quaternion(), _hs = new THREE.Vector3();
 // a rotation q about the point p, as a matrix
 const _pmR = new THREE.Matrix4(), _pmT = new THREE.Matrix4();
 const _dp = new THREE.Vector3(), _dv1 = new THREE.Vector3(), _dv2 = new THREE.Vector3(), _dv3 = new THREE.Vector3(), _dq = new THREE.Quaternion(), _dqI = new THREE.Quaternion();      // (the dress's spring)
+const _hw = new THREE.Matrix4();
 const pivotM = (p, q) => _hm3.makeTranslation(p.x, p.y, p.z).multiply(_pmR.makeRotationFromQuaternion(q)).multiply(_pmT.makeTranslation(-p.x, -p.y, -p.z));
 import * as CANNON from 'cannon-es';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -1741,19 +1743,18 @@ export class Ragdoll {
   // root (feet) position and yaw.
   computeFK(out) {
     this.yawQ.setFromAxisAngle(Y_AXIS, this.yaw);
-    const base = _v2.set(this.root.x, FLOOR.up + this.bob + this.rootFloor(), this.root.z);
-    if (this.shiftZ) { base.x += Math.sin(this.yaw) * this.shiftZ; base.z += Math.cos(this.yaw) * this.shiftZ; }
-    if (this.swayX) { base.x += Math.cos(this.yaw) * this.swayX; base.z -= Math.sin(this.yaw) * this.swayX; }      // (the hips over the foot that's down: gait.js)
-    this.defs.forEach((d, i) => {     // parents always come first in defs
-      const o = out[i];
-      o.q.copy(this.yawQ).multiply(this.pose[d.name]);
-      if (!d.parent) _v.copy(d.a).applyQuaternion(this.yawQ).add(base);
-      else {
-        const pi = this.defs.indexOf(this.parts[d.parent].def), pd = this.defs[pi];
-        _v.copy(d.a).sub(pd.center).applyQuaternion(out[pi].q).add(out[pi].p);
-      }
-      o.p.copy(d.center).sub(d.a).applyQuaternion(o.q).add(_v);
-    });
+    // (three.js's own sums, in the same order, on plain numbers: nothing's made. up: which one each hangs from)
+    const Y = this.yawQ, yx = Y._x, yy = Y._y, yz = Y._z, yw = Y._w, D = this.defs, sy = Math.sin(this.yaw), cy = Math.cos(this.yaw); let bx = this.root.x, by = FLOOR.up + this.bob + this.rootFloor(), bz = this.root.z;
+    if (this.shiftZ) { bx += sy * this.shiftZ; bz += cy * this.shiftZ; }
+    if (this.swayX) { bx += cy * this.swayX; bz -= sy * this.swayX; }      // (the hips over the foot that's down: gait.js)
+    let up = this._up; if (!up || this._upOf !== D) { this._upOf = D; up = this._up = D.map(d => d.parent ? D.indexOf(this.parts[d.parent].def) : -1); }
+    for (let i = 0; i < D.length; i++) {     // parents always come first in defs
+      const d = D[i], o = out[i], p = this.pose[d.name], px = p._x, py = p._y, pz = p._z, pw = p._w, A = d.a, C = d.center, q = o.q, k = up[i];
+      const x = yx * pw + yw * px + yy * pz - yz * py, y = yy * pw + yw * py + yz * px - yx * pz, z = yz * pw + yw * pz + yx * py - yy * px, w = yw * pw - yx * px - yy * py - yz * pz; q._x = x; q._y = y; q._z = z; q._w = w; q._onChangeCallback();
+      let vx = A.x, vy = A.y, vz = A.z, ex, ey, ez, hx = yx, hy = yy, hz = yz, hw = yw; if (k < 0) { ex = bx; ey = by; ez = bz; } else { const pc = D[k].center, H = out[k].q, e = out[k].p; vx -= pc.x; vy -= pc.y; vz -= pc.z; hx = H._x; hy = H._y; hz = H._z; hw = H._w; ex = e.x; ey = e.y; ez = e.z; }
+      let tx = 2 * (hy * vz - hz * vy), ty = 2 * (hz * vx - hx * vz), tz = 2 * (hx * vy - hy * vx); ex = vx + hw * tx + hy * tz - hz * ty + ex; ey = vy + hw * ty + hz * tx - hx * tz + ey; ez = vz + hw * tz + hx * ty - hy * tx + ez;
+      vx = C.x - A.x; vy = C.y - A.y; vz = C.z - A.z; tx = 2 * (y * vz - z * vy); ty = 2 * (z * vx - x * vz); tz = 2 * (x * vy - y * vx); const O = o.p; O.x = vx + w * tx + y * tz - z * ty + ex; O.y = vy + w * ty + z * tx - x * tz + ey; O.z = vz + w * tz + x * ty - y * tx + ez;
+    }
     return out;
   }
 
@@ -1814,8 +1815,8 @@ export class Ragdoll {
       k = t * t * (3 - 2 * t);
     }
     const last = this._lastP || (this._lastP = this.list.map(() => null)); this.fkReady = true;
-    this.list.forEach((p, i) => {
-      const b = p.body;
+    for (let i = 0; i < this.list.length; i++) {
+      const b = this.list[i].body;
       let P = fk[i].p, Q = fk[i].q;
       if (k < 1) { P = _v.copy(this._from[i].p).lerp(fk[i].p, k); Q = _q.copy(this._from[i].q).slerp(fk[i].q, k); }
       // (blending out of a heap on the floor: a limb turning about its middle swings its end through the floor, so each part is
@@ -1824,13 +1825,11 @@ export class Ragdoll {
       // its speed is how far the ANIMATION moved it since last frame, never measured from where the body is now: the physics
       // step carries a moving body on past its spot, and measuring from there fed back on itself (an arm overshooting further
       // each frame, then swinging metres either side of the body; worst at a headset's 72/90 frames a second)
-      const L = last[i];
-      if (dt > 0 && L && L.distanceToSquared(P) < 1) b.velocity.set((P.x - L.x) / dt, (P.y - L.y) / dt, (P.z - L.z) / dt); else b.velocity.set(0, 0, 0);
-      (last[i] || (last[i] = P.clone())).copy(P);
-      b.position.set(P.x, P.y, P.z);
-      b.quaternion.set(Q.x, Q.y, Q.z, Q.w);
-      b.angularVelocity.setZero();
-    });
+      const had = last[i], L = had || (last[i] = P.clone()), v = b.velocity, u = b.angularVelocity, x = P.x, y = P.y, z = P.z, dx = L.x - x, dy = L.y - y, dz = L.z - z;
+      if (dt > 0 && had && dx * dx + dy * dy + dz * dz < 1) { v.x = (x - L.x) / dt; v.y = (y - L.y) / dt; v.z = (z - L.z) / dt; } else v.x = v.y = v.z = 0;
+      L.x = x; L.y = y; L.z = z; const p = b.position, q = b.quaternion; p.x = x; p.y = y; p.z = z; q.x = Q._x; q.y = Q._y; q.z = Q._z; q.w = Q._w;
+      u.x = u.y = u.z = 0;
+    }
     if (this.mode === 'blend' && k >= 1) this.setMode('anim');
   }
 
@@ -1918,12 +1917,9 @@ export class Ragdoll {
 
   sync() {
     if (!this.bones) return;
-    this.list.forEach((p, i) => {
-      const b = p.body, bone = this.bones[i];
-      bone.position.set(b.position.x, b.position.y, b.position.z);
-      bone.quaternion.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w);
-      bone.scale.setScalar(1);
-    });
+    // (all of this straight from one to the other: each number handed over to be set was wrapped up first, thousands a picture with everybody in)
+    for (let i = 0; i < this.list.length; i++) { const b = this.list[i].body, bone = this.bones[i], p = b.position, q = b.quaternion, P = bone.position, R = bone.quaternion, S = bone.scale;
+      P.x = p.x; P.y = p.y; P.z = p.z; R._x = q.x; R._y = q.y; R._z = q.z; R._w = q.w; R._onChangeCallback(); S.x = S.y = S.z = 1; }
     // getting fatter (players in multiplayer, as they go up the stages): the belly and waist swell, mostly forwards,
     // the hips and thighs thicken; 0 = as they are, 1 = the biggest
     // (plus a wobble when a heavy body lands on each step: gait.js)
@@ -1939,39 +1935,39 @@ export class Ragdoll {
         .multiply(_hm3.makeTranslation(a.x, a.y, a.z).multiply(_pmR.makeScale(0.001, 0.001, 0.001)).multiply(_pmT.makeTranslation(-a.x, -a.y, -a.z))).multiply(_hm2.makeTranslation(c.x, c.y, c.z));
       _hm.decompose(bone.position, bone.quaternion, bone.scale); }
     // the hands (and their fingers) ride on the forearms, turned at the wrist and curled at the knuckles as posed
-    if (this.extraBones) this.extraBones.forEach((eb, j) => {
-      const bone = this.bones[this.defs.length + j]; if (!bone) return; const b = this.parts[eb.name].body, c = this.parts[eb.name].def.center, ax = this.handAxes && this.handAxes[eb.name], hp = this.handPose && this.handPose[eb.name];
-      _hm.compose(_hp.set(b.position.x, b.position.y, b.position.z), _hq.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w), _hs.set(1, 1, 1)).multiply(_hm2.makeTranslation(-c.x, -c.y, -c.z));
+    // (the sums are bonesums.js's. A hand's own place is worked out once and all its fingers start from that)
+    const EB = this.extraBones; let was = null; if (EB) for (let j = 0; j < EB.length; j++) {
+      const eb = EB[j], bone = this.bones[this.defs.length + j]; if (!bone) continue; const name = eb.name, part = this.parts[name], b = part.body, c = part.def.center, ax = this.handAxes && this.handAxes[name], hp = this.handPose && this.handPose[name];
       // a foot: turned at the ankle (gait.js keeps it flat on the floor, rolls it heel to toe); gone with its leg if that's gone
-      if (eb.kind === 'dress') { this.swingDress(_hm); _hm.multiply(_hm2.makeTranslation(c.x, c.y, c.z)); _hm.decompose(bone.position, bone.quaternion, bone.scale); return; }
-      if (eb.kind === 'foot') { const fa = this.footAxes[eb.name], fp = this.footPose[eb.name];
-        if (fp && fp.q.w < 0.99999) _hm.multiply(pivotM(fa.ankle, fp.q));
-        if (this.partHide && this.partHide[eb.name]) { const w = this.parts[eb.name].def.a; _hm.multiply(_hm3.makeTranslation(w.x, w.y, w.z).multiply(_pmR.makeScale(0.001, 0.001, 0.001)).multiply(_pmT.makeTranslation(-w.x, -w.y, -w.z))); }
-        _hm.multiply(_hm2.makeTranslation(c.x, c.y, c.z)); _hm.decompose(bone.position, bone.quaternion, bone.scale); return; }
+      if (eb.kind === 'dress') { stand(_hm, b.position, b.quaternion, c); this.swingDress(_hm); shift(_hm, c); apart(_hm, bone); continue; }
+      if (eb.kind === 'foot') { stand(_hm, b.position, b.quaternion, c); const fa = this.footAxes[name], fp = this.footPose[name];
+        if (fp && fp.q.w < 0.99999) about(_hm, fa.ankle, fp.q);
+        if (this.partHide && this.partHide[name]) shrink(_hm, part.def.a);
+        shift(_hm, c); apart(_hm, bone); continue; }
+      if (was !== name) { was = name; stand(_hw, b.position, b.quaternion, c); if (ax && hp && hp.q.w < 0.99999) about(_hw, ax.wrist, hp.q); } _hm.copy(_hw);
       if (ax && hp) {
-        if (hp.q.w < 0.99999) _hm.multiply(pivotM(ax.wrist, hp.q));
         // (each finger on a re-cut hand bends about its own line at its own joints (handAxes.f), and takes hp.index / .ring / .pinky
         //  when they're set, else the curl; the thumb takes hp.thumb, else most of the curl, up to a little over half closed)
         const F = ax.f && (eb.kind === 'middle' ? ax.f.middle : eb.kind === 'fingers' ? ax.f[eb.finger || 'index'] : null), sg0 = eb.seg || 0;
         if (eb.kind === 'thumb' && ax.thumb) { const T = ax.thumb, c = hp.thumb != null ? hp.thumb : Math.min(0.6, 0.75 * (hp.curl || 0));
-          if (hp.opp && T.opp) _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.opp, hp.opp)));      // (OPPOSITION: the whole thumb swung across in front of the palm, towards the fingers, about the base of the thumb)
-          if (hp.swing && T.sw) { _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.sw, hp.swing))); _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.roll, hp.swing * THUMB_ROLL))); }      // (and across the palm towards the fingertips, rolling its pad round to face them)
-          if (c) { _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.bend, c * 0.5))); if (sg0 >= 1) _hm.multiply(pivotM(T.k, _hq2.setFromAxisAngle(T.bend, c * 0.6))); if (sg0 >= 2) _hm.multiply(pivotM(T.j, _hq2.setFromAxisAngle(T.bend, c * 0.8))); } }
+          if (hp.opp && T.opp) { TURN[0] = hp.opp; bend(_hm, T.c, T.opp); }      // (OPPOSITION: the whole thumb swung across in front of the palm, towards the fingers, about the base of the thumb)
+          if (hp.swing && T.sw) { TURN[0] = hp.swing; bend(_hm, T.c, T.sw); TURN[0] = hp.swing * THUMB_ROLL; bend(_hm, T.c, T.roll); }      // (and across the palm towards the fingertips, rolling its pad round to face them)
+          if (c) { TURN[0] = c * 0.5; bend(_hm, T.c, T.bend); if (sg0 >= 1) { TURN[0] = c * 0.6; bend(_hm, T.k, T.bend); } if (sg0 >= 2) { TURN[0] = c * 0.8; bend(_hm, T.j, T.bend); } } }
         const curl = eb.kind === 'fingers' ? (F && hp[eb.finger] != null ? hp[eb.finger] : hp.curl) : eb.kind === 'middle' ? hp.mid : 0;
         if (curl && F) { const a = curl * 1.55;
-          _hm.multiply(pivotM(F.k, _hq2.setFromAxisAngle(F.bend, a * 0.55)));
-          if (sg0 >= 1) _hm.multiply(pivotM(F.j2, _hq2.setFromAxisAngle(F.bend, a * 0.7)));
-          if (sg0 >= 2) _hm.multiply(pivotM(F.j3, _hq2.setFromAxisAngle(F.bend, a * 0.5))); }
+          TURN[0] = a * 0.55; bend(_hm, F.k, F.bend);
+          if (sg0 >= 1) { TURN[0] = a * 0.7; bend(_hm, F.j2, F.bend); }
+          if (sg0 >= 2) { TURN[0] = a * 0.5; bend(_hm, F.j3, F.bend); } }
         // (the knuckle takes about half the curl, each further joint a bit more, so a closing hand wraps round, not folds flat)
         else if (curl) { const sg = eb.seg || 0, a = curl * 1.55 * ax.curlSign;
-          _hm.multiply(pivotM(ax.knuckle, _hq2.setFromAxisAngle(ax.width, sg ? a * 0.55 : a * (ax.joint2 ? 0.55 : 1))));
-          if (sg >= 1) _hm.multiply(pivotM(ax.joint2, _hq2.setFromAxisAngle(ax.width, a * 0.7)));
-          if (sg >= 2) _hm.multiply(pivotM(ax.joint3, _hq2.setFromAxisAngle(ax.width, a * 0.5))); }
+          TURN[0] = sg ? a * 0.55 : a * (ax.joint2 ? 0.55 : 1); bend(_hm, ax.knuckle, ax.width);
+          if (sg >= 1) { TURN[0] = a * 0.7; bend(_hm, ax.joint2, ax.width); }
+          if (sg >= 2) { TURN[0] = a * 0.5; bend(_hm, ax.joint3, ax.width); } }
       }
       // a hand that's hidden (a gesture hand stands in for it) shrinks away into the wrist, not the middle of the arm
-      if (this.handHide[eb.name]) { const w = ax ? ax.wrist : this.parts[eb.name].def.b; _hm.multiply(_hm3.makeTranslation(w.x, w.y, w.z).multiply(_pmR.makeScale(0.001, 0.001, 0.001)).multiply(_pmT.makeTranslation(-w.x, -w.y, -w.z))); }
-      _hm.multiply(_hm2.makeTranslation(c.x, c.y, c.z)); _hm.decompose(bone.position, bone.quaternion, bone.scale);
-    });
+      if (this.handHide[name]) shrink(_hm, ax ? ax.wrist : part.def.b);
+      shift(_hm, c); apart(_hm, bone);
+    }
     if (this.rig && this.bones[this.bones.length - 1] === this.rig.bones[this.rig.bones.length - 1]) this.rig.update(Math.min(0.1, this._dt || 1 / 60));
     this.applyScale(); this.floorDrawn();
     this.cullBounds();
@@ -1979,7 +1975,7 @@ export class Ragdoll {
   // the floor they're drawn on: the lowest there is under any of them (half over the edge of a step, a leg hanging down it isn't
   // flattened on the top one), just over it. None for the pictures (no house round them) or somebody drawn bigger
   floorDrawn() {
-    if (!this.paint) return; const F = FLOOR.at; let f = Infinity; if (F && this.group.scale.y === 1) for (const p of this.list) { const y = F(p.body.position.x, p.body.position.z); if (y < f) f = y; }
+    if (!this.paint) return; const F = FLOOR.at; let f = Infinity; if (F && this.group.scale.y === 1) for (let i = 0; i < this.list.length; i++) { const p = this.list[i].body.position, y = F(p.x, p.z); if (y < f) f = y; }
     this.paint.uFloor.value = f < 1e3 ? f + 0.002 : -1e4;
   }
   // only drawn while it's in view: each frame, a ball round where the body really is (from its parts, with room for the
@@ -1989,13 +1985,13 @@ export class Ragdoll {
   cullBounds() {
     if (!this.mesh || !this.list.length) return;
     let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
-    for (const p of this.list) { const q = p.body.position; if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y; if (q.z < z0) z0 = q.z; if (q.z > z1) z1 = q.z; }
-    const S = this._cs || (this._cs = new THREE.Sphere()); S.center.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-    let r = 0; for (const p of this.list) r = Math.max(r, S.center.distanceTo(p.body.position));
+    for (let i = 0; i < this.list.length; i++) { const q = this.list[i].body.position, x = q.x, y = q.y, z = q.z; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+    const S = this._cs || (this._cs = new THREE.Sphere()), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, C = S.center; C.x = cx; C.y = cy; C.z = cz;
+    let r = 0; for (let i = 0; i < this.list.length; i++) { const q = this.list[i].body.position, dx = cx - q.x, dy = cy - q.y, dz = cz - q.z; r = Math.max(r, Math.sqrt(dx * dx + dy * dy + dz * dz)); }
     S.radius = r + 0.5 * (this.height / 1.68) * (1 + Math.max(0, this.fat || 0));
     if (!Number.isFinite(S.radius) || !Number.isFinite(S.center.x)) { S.center.set(0, 0, 0); S.radius = 1e6; }      // (never hidden by a bad number)
     // (and the box they fit in, hands, hair, clothes and all, stood on the floor: what's wholly behind a wall isn't drawn in a headset: occlude.js)
-    { const B = S.box || (S.box = new THREE.Box3()), m = 0.42 * (this.height / 1.68) * (1 + Math.max(0, this.fat || 0)), fl = FLOOR.at ? FLOOR.at(S.center.x, S.center.z) || 0 : 0; B.min.set(x0 - m, y0 - m, z0 - m); B.max.set(x1 + m, y1 + m, z1 + m); if (B.min.y < fl && y0 > fl - 0.1) B.min.y = fl + 0.001; if (S.radius > 1e5) B.makeEmpty(); }
+    { const B = S.box || (S.box = new THREE.Box3()), m = 0.42 * (this.height / 1.68) * (1 + Math.max(0, this.fat || 0)), fl = FLOOR.at ? FLOOR.at(S.center.x, S.center.z) || 0 : 0; const a = B.min, b = B.max; a.x = x0 - m; a.y = y0 - m; a.z = z0 - m; b.x = x1 + m; b.y = y1 + m; b.z = z1 + m; if (B.min.y < fl && y0 > fl - 0.1) B.min.y = fl + 0.001; if (S.radius > 1e5) B.makeEmpty(); }
     if (!this._skin || this._skinN !== this.group.children.length) { this._skinN = this.group.children.length; this._skin = []; this.group.traverse(o => { if (o.isSkinnedMesh) this._skin.push(o); }); }
     for (const m of this._skin) { m.boundingSphere = S; m.frustumCulled = true; }
   }
