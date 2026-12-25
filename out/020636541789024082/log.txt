@@ -4,3 +4,8 @@ ny_drt 44s stopped while paused {"before":0.00075,"on":true,"moved":0,"off":true
 ny_drt 44s lawns, put back [3,["fff6ec","ffd8ff","ffefff"],["ffd6ff","ffbcff","ffd0ff"]]
 ny_drt 44s a new game [0.55,0.55,"lawns as they were 3 of 3"]
 ny_drt 61s console Failed to load resource: the server responded with a status of 404 (Not Found)
+ny_drt 156s the other house [0,0.000972222222222222,"sandybay",true]
+ny_drt 162s a day there {"start":[0.004,0],"programs":281,"moved":0.0033,"day":"0/0/0/24/281 0.04/0/0/24/282 0.08/0/0/24/283 0.13/0/0/24/283 0.17/0/0/24/285 0.21/0/0/22/286 0.25/0/0/13/286 0.29/0.05/0.05/6/286 0.33/0.18/0.2/0/286 0.38/0.51/0.68/-6/286 0.42/0.85/0.95/-14/286 0.46/1/1/-20/286 0.5/1/1/-20/286 0.54/1/1/-20/286 0.58/1/1/-20/286 0.63/1/1/-20/286 0.67/1/1/-20/286 0.71/1/1/-20/286 0.75/0.9/0.97/-16/286 0.79/0.55/0.72/-5/286 0.83/0.16/0.22/4/286 0.88/0/0/12/286 0.92/0/0/21/286 0.96/0/0/24/286 0/0/0/24/286","ms":[0.0189,0.2,375],"made":["things|232|4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,2621569,134147,srgb,thing-dyed","things|229|,1,4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,129,134147,srgb,thing-cabin","things|232|4,0,0,2,0,1,0,0,0,0,2,4,0,0,0,524417,134147,srgb,thing-cabin","things: glass|241|,0,2,0,1,0,0,0,0,2,4,0,0,0,2627585,3075,srgb,thing-pane-dark","things: glass|240|0,0,2,0,1,0,0,0,0,2,4,0,0,0,6145,3075,srgb,thing-pane-theirs"],"bad":[],"err":0,"stars":false,"clouds":true}
+ny_drt 162s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 2 time(s) while this ran
