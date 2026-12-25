@@ -1,0 +1,9 @@
+Jbpick 159s 
+the rack's four found: 184+115, 184+115, 184+115, 184+115   {41 ms}
+1 m: 1.07 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true   {17 ms}
+2 m: 1.96 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true   {27 ms}
+3 m: 3.18 m to it, lit 1, 0.3 s later 0.00 cm off the hand; still there a second after letting go: true   {25 ms}
+touched it 13 cm off, five places along it, both hands, both buttons   {27 ms}
+one out of the rack and back again, all four, from 1.5 and 3 m   {28 ms}
+57 of 57 right; slowest picture after the start 30.6 ms, average 5.8   {31 ms}
+Jbpick 159s PROBLEMS 1 warning sharper: strips could not be checked
