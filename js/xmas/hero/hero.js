@@ -97,7 +97,7 @@ export class Hero {
     const ids = offered(), quiet = async () => { while (!this.dead && (this.busy || this.calm)) await new Promise(r => setTimeout(r, 400)); return !this.dead; };
     try {
       const M = {}; for (const id of ids) { M[id] = (await FILES[id]()).default; if (!await quiet()) return; } const su = await import('./suit.js'); su.fetched(ids); await this.shaders(2); if (!await quiet()) return; await this.base(); if (!await quiet()) return;
-      const sk = await import('./sky.js'); await sk.Sky.of(this); if (!await quiet()) return; await this.suit.ahead(ids); for (const id of ids) { if (!await quiet()) return; await this.card.pics.ahead(id, M[id].info.moves); } if (this.xr) await this.round.ready(); this.warmed = 'done';
+      const sk = await import('./sky.js'); await sk.Sky.of(this); if (!await quiet()) return; await this.suit.ahead(ids); for (const id of ids) if (M[id].ahead) await M[id].ahead(); for (const id of ids) { if (!await quiet()) return; await this.card.pics.ahead(id, M[id].info.moves); } if (this.xr) await this.round.ready(); this.warmed = 'done';
     } catch (e) { console.warn('hero, ahead', e); } }
   async wear(id) {
     if (!WHO[id] || this.dead) return false; if (this.on === id || this.busy === id) return true; if (this.g.modeId !== 'roam' || this.calm) return false; const mine = this.busy = id, T = this.took = [], t0 = performance.now(), lap = (n) => T.push(n + ' ' + Math.round(performance.now() - t0));      // (how long each bit of it took: for looking at)

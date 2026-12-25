@@ -204,13 +204,13 @@ export class Park {
       for (const [k, s] of this.sq) if (!s.home && Math.max(Math.abs(x - s.x), Math.abs(z - s.z)) > SEE + HALF + 20) { s.dispose(); this.sq.delete(k); this.farOut(k, false); this.dirty = true; break; } }
     // (going fast, every few metres rather than every one: at ninety metres a second that was nearly every picture. ahead: where you will be in a second, near enough. high: how far up you are, flying: no blades of grass from up there)
     const a = Math.atan2(_d.x, _d.z), A = this.at, up = Math.abs(_d.y) > 0.62; let turn = Math.abs(a - A.a); if (turn > Math.PI) turn = 2 * Math.PI - turn;
-    if (this.dirty || up !== A.up || (x - A.x) ** 2 + (z - A.z) ** 2 > (this.ahead ? Math.max(1, (this.ahead.x ** 2 + this.ahead.z ** 2) * 0.0018) : 1) || (!up && turn > 0.12)) { A.x = x; A.z = z; A.a = a; A.up = up; this.dirty = false; this.look(x, z, _d.x, _d.z, up); }
+    if (this.dirty || up !== A.up || (x - A.x) ** 2 + (z - A.z) ** 2 > (this.ahead ? Math.max(1, (this.ahead.x ** 2 + this.ahead.z ** 2) * 0.0018) : 1) || (up ? _d.x * A.dx + _d.y * A.dy + _d.z * A.dz < 0.993 : turn > 0.12)) { A.x = x; A.z = z; A.a = a; A.up = up; A.dx = _d.x; A.dy = _d.y; A.dz = _d.z; this.dirty = false; this.look(x, z, _d.x, _d.z, up, _w.y, _d.y); }
   }
   // ---- what's in front of you, and how finely
-  look(x, z, fx, fz, all) {
-    const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const ST = this.stats; ST.looks++; ST.homes = ST.things = 0; const BL = []; for (const r of this.rows.values()) r.list.length = 0; for (const m of this.many.values()) m.list.length = 0; const plates = [];
-    // (in view: within about 72 degrees of straight ahead, with its own size and the bit you can turn before the next look allowed for; looking well up or down, all round, but only what's fairly near behind you)
-    const C = 0.3, seen = (dx, dz, r) => { const d = Math.hypot(dx, dz); return all ? d < 70 || dx * fx + dz * fz > -0.25 * d : dx * fx + dz * fz > C * d - r * 1.1 - 1.5; }, D = this.dyed; if (D) for (const m of Object.values(D)) m.list.length = 0;
+  look(x, z, fx, fz, all, y = 1.6, fy = 0) {
+    const gx = fx, gz = fz, dy = (fy > 0 ? 14 : -4) - y, l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const ST = this.stats; ST.looks++; ST.homes = ST.things = 0; const BL = []; for (const r of this.rows.values()) r.list.length = 0; for (const m of this.many.values()) m.list.length = 0; const plates = [];
+    // (in view: within about 72 degrees of straight ahead, with its own size and the bit you can turn before the next look allowed for; looking well up or down, within about 75 degrees of just where you're looking, up there or down there, from the tops of the trees to the foot of the bank: it used to be nearly the whole park, all round, so every time he looked up at a helicopter there was four times as much to draw)
+    const C = 0.3, seen = (dx, dz, r) => { const d = Math.hypot(dx, dz); return all ? d < 9 + r || dx * gx + dy * fy + dz * gz > 0.26 * Math.sqrt(d * d + dy * dy) - r * 1.1 - 1.5 : dx * fx + dz * fz > C * d - r * 1.1 - 1.5; }, D = this.dyed; if (D) for (const m of Object.values(D)) m.list.length = 0;
     const homes = (L, lim) => { for (const h of L) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > lim || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;
       if (d < 62 + 70 * NIGHT.lamps.value && LIT(h.id) && !h.d.colours) this.lights(h, d);
       h.row = this.row(h.d, h.lv); h.row.list.push(h); h.on = ST.looks; BL.push(h); if (h.lv === 0 && h.d.glass) this.row(h.d, 3).list.push(h); if (d < 22 && h.num !== '?' && plates.length < 24) plates.push(h); } };
