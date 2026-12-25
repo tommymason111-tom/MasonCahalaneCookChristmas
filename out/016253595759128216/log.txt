@@ -61,3 +61,69 @@ l5_cr 64s SAYS frame TypeError: Cannot read properties of undefined (reading 'se
     at Neighbours.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:190:371)
     at Object.frame (http://localhost:41305/js/xmas/main.js?v=00686094af:947:16)
     at tick (http://localhost:41305/js/xmas/main.js?v=00686094
+l5_cr 69s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41305/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41305/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:41305/js/xmas/ouch.js:18:240)
+    at Local.launch (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:119:469)
+    at go (http://localhost:41305/js/xmas/dream/guns_folk.js?v=763d1acd54:33:133)
+    at http://localhost:41305/js/xmas/dream/guns_folk.js?v=763d1acd54:33:218
+    at Array.forEach (<anonymous>)
+    at Folk.blast (http://localhost
+l5_cr 69s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41305/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41305/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:41305/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:130:98)
+    at Neighbours.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:190:371)
+    at Object.frame (http://localhost:41305/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:41305/js/xmas/main.js?v=00686094a
+l5_cr 69s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41305/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41305/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:41305/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:129:523)
+    at Neighbours.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:190:371)
+    at Object.frame (http://localhost:41305/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:41305/js/xmas/main.js?v=00686094
+l5_cr 70s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41305/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41305/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:41305/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:129:605)
+    at Neighbours.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:190:371)
+    at Object.frame (http://localhost:41305/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:41305/js/xmas/main.js?v=00686094
+l5_cr 71s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41305/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41305/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:41305/js/xmas/ouch.js:18:240)
+    at Local.launch (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:119:469)
+    at go (http://localhost:41305/js/xmas/dream/guns_folk.js?v=763d1acd54:33:133)
+    at http://localhost:41305/js/xmas/dream/guns_folk.js?v=763d1acd54:33:218
+    at Array.forEach (<anonymous>)
+    at Folk.blast (http://localhost
+l5_cr 73s SAYS frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41305/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41305/js/character.js?v=e938254efd:135:34)
+    at ouch (http://localhost:41305/js/xmas/ouch.js:18:240)
+    at Local.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:129:605)
+    at Neighbours.update (http://localhost:41305/js/xmas/npc.js?v=be4e253f42:190:371)
+    at Object.frame (http://localhost:41305/js/xmas/main.js?v=00686094af:947:16)
+    at tick (http://localhost:41305/js/xmas/main.js?v=00686094
+l5_cr 76s club first go ["raygun: down at once 2","minigun: down at once 2","rpg: down at once 2"]
+l5_cr 76s CLUB FIRST GO pictures handed over: 1024x128 2048k x16, texSubImage2D 401k x2, texSubImage2D 1024k x1
+l5_cr 76s CLUB FIRST GO (539 pictures, processor slowed 1x)
+   picture: middle 11.4 95th 19.9 99th 24.8 most 31.3 | over 8 529 over 11 299 over 16 82 over 33 0 | 8 more than usual 28
+   draws 287 most 291, triangles 1379k most 1385k, shapes 609>625, pictures 403>406, programs 210>210, bits of food 43>43 (most 43, moving at once 0), bodies 251>251 contacts most 8, to the chip: pictures 49.9 MB most 2.12, shapes 0.0 MB most 0.00, asked the chip about programs most 1.3 ms
+l5_cr 76s CLUB FIRST GO PROCESSOR TIME (539 pictures; thread clock true)
+   picture: middle 12.4 95th 17.9 99th 20.4 most 24.3 | over 8 528 over 11 427 over 16 64 over 33 0 | 8 more than usual 10
+   and side work: middle 12.5 95th 18.6 99th 21.1 most 24.3 | over 8 528 over 11 432 over 16 75 over 33 0 | 8 more than usual 16
+   every piece of work: middle 11 95th 17 99th 19.6 most 24.3 | over 8 528 over 11 427 over 16 64 over 33 0 | 8 more than usual 10
+   garbage: 11 stops over 1 ms, most 4.1, 0 a picture
+   longest: 24.3 take out raygun +2 | 21.7 take out minigun +31 | 21.6 raygun shot 2 at marge 3.2m +835 | 21.1 raygun shot 2 at marge 3.2m +564 | 20.5 raygun shot 1 at olive 2.1m +230 | 20.4 raygun shot 1 at olive 2.1m +19 | 20.1 gc 4.1 MinorGC V8.GCScavenger  raygun shot 2 at marge 3.2m +65 | 19.9 raygun shot 2 at marge 3.2m +488 | 19.6 minigun shot 1 at marge 3.3m +318 | 19.6 raygun shot 2 at marge 3.2m +899
+l5_cr 76s club first go by shot: take out raygun: mid 16.4 most 31.3 | raygun shot 1: mid 15.5 most 28.6 | raygun shot 2: mid 17.1 most 30 | take out minigun: mid 14.7 most 24.3 | minigun shot 1: mid 11.5 most 22.8 | take out rpg: mid 10.9 most 18.7 | rpg shot 1: mid 10.4 most 20.9 | rpg shot 2: mid 10.4 most 20.4
+l5_cr 76s PROBLEMS 13 warning sharper: strips could not be checked
+   error frame TypeError: Cannot read properties of undefined (reading 'set')
+    at Ragdoll.pos (http://localhost:41305/js/ragdoll.js?v=6630aaa1e4:2036:73)
+    at Local.headPos (http://localhost:41305/js/character.js?v=e938254ef
