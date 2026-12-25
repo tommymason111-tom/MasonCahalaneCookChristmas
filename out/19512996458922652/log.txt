@@ -1,1 +1,4 @@
 h2piphone 10s ready
+h2piphone 49s full 240
+h2piphone 49s {"most":"11 samplers "}
+h2piphone 49s in

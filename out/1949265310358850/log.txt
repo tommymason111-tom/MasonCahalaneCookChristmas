@@ -31,3 +31,11 @@ fB3 114s x_sock40 draws 187 triangles 640365
 fB3 115s x_lamp draws 200 triangles 596228 
 fB3 117s x_rads40 draws 154 triangles 434916 
 fB3 118s x_tvb40 draws 164 triangles 424767 
+fB3 119s x_lever40 draws 318 triangles 795343 
+fB3 121s w_bath draws 250 triangles 969311 
+fB3 123s w_bath2 draws 200 triangles 650323 
+fB3 124s w_ens draws 222 triangles 653295 
+fB3 126s w_ens2 draws 300 triangles 757157 
+fB3 128s w_show draws 300 triangles 1003948 
+fB3 128s memory {"geometries":508,"textures":350}
+fB3 128s PROBLEMS 1 warning sharper: strips could not be checked
