@@ -1,0 +1,11 @@
+seCq 22s ready true cops true in 10676 ms
+seCq 25s {"road":242,"new":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":null,"flat":0,"hit":false}}
+seCq 30s {"minute":1,"stars":5,"life":0.3,"holes":26,"shots":243,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":["todo GET THE FAMILY · follow the sat nav to Nan's","🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Press T for TURBO","⚠️ Your car's taking a beating! It'll keep going, though","Wedged in! Gave you a push out","Ten seconds out of their sight and you've lost them","💨 There's smoke coming out of it, but it'll keep going!","You can get out and run for it: C"]}
+seCq 34s {"minute":2,"stars":5,"life":0.3,"holes":26,"shots":524,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":[]}
+seCq 39s {"minute":3,"stars":5,"life":0.3,"holes":26,"shots":674,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":["Wedged in! Gave you a push out"]}
+seCq 42s {"minute":4,"stars":5,"life":0.3,"holes":26,"shots":864,"longestStill":2.7,"notInIt":0,"same":true,"phase":"on","said":[]}
+seCq 44s {"the worst it can be, on flat tyres":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":0.3,"flat":12,"hit":false},"new":{"v1s2s3s":[4.4,8.8,13.2],"went":20,"sideways":0,"life":null,"flat":0,"hit":false},"same":true}
+seCq 45s {"rockets":5,"life":0.3,"goes":1.6,"in":true}
+seCq 45s {"out":true,"stillThere":true,"by":true,"backIn":true,"v":1.4}
+seCq 47s {"ends":"over","after":17,"said":["You're hurt. Get out of the way for a bit and you'll feel better"]}
+seCq 47s PROBLEMS 1 warning sharper: strips could not be checked
