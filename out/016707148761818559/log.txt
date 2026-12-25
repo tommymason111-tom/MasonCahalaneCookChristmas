@@ -1,0 +1,2 @@
+pl_vm_s 17s views car kitchen kitchen2 lounge door garden
+pl_vm_s 17s PROBLEMS 1 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
