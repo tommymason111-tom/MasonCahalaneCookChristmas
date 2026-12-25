@@ -1,10 +1,9 @@
-nbH 60s built
-nbH 82s 0 sandybay picture 34316 turned 38430 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":204,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":309,"textures":221}}
-nbH 165s CRASHED
-nbH 165s FAILED page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
-Call log:
-[2m  - taking page screenshot[22m
-[2m  - waiting for fonts to load...[22m
-[2m  - fonts loaded[22m
-
-nbH 165s no errors
+nbH 30s built
+nbH 50s 0 sandybay picture 34481 turned 39255 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":204,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":312,"textures":222}}
+nbH 87s 1 tewkes picture 32851 turned 43667 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":659,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":339,"textures":220}}
+nbH 114s 2 sandybay picture 33605 turned 38472 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":1079,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":279,"textures":218}}
+nbH 142s 3 tewkes picture 32693 turned 43563 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":1465,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":311,"textures":218}}
+nbH 168s 4 sandybay picture 33872 turned 39083 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":1885,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":279,"textures":217}}
+nbH 197s 5 tewkes picture 32984 turned 43447 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":2271,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":312,"textures":219}}
+nbH 197s done
+nbH 197s no errors
