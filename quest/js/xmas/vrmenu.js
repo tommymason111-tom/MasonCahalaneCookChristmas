@@ -11,6 +11,7 @@ import * as V from './vrcards.js';
 import { put, box, merged, fairy } from './vrhall.js';
 import { FAMILY } from './family.js';
 import { art, IMG, Pointer, HOWTO, howCard, comfortPanel, nameOf, glow, fitGlow } from './vrparts.js';
+import { bookPanel, CARD as BOOK } from './vrbook.js';
 import { controllerOf } from '../player.js';
 
 // a few words under each name on their card
@@ -54,12 +55,12 @@ class Screen {
     for (const [y, list] of rows) { const P = [new THREE.Vector3(-1.72, y + 0.13, -0.62)]; for (const [o, w, h] of list) for (const k of [-0.5, -0.36, 0.36, 0.5]) P.push(at(o, k * w * 0.99, (h ? h / 2 : 0) - 0.016 - (Math.abs(k) > 0.4 ? 0.003 : 0), 0.0075)); P.push(new THREE.Vector3(1.72, y + 0.13, -0.62)); const pg = PEG || (pegs([]), PEG); root.add(new THREE.Mesh(V.ribbonGeo(P, 0.024, new THREE.Vector3(0, 1, 0), 220), pg.r)); }
     { const im = pegs(peg), m = new THREE.Matrix4(); for (let i = 0; i < peg.length; i++) { im.getMatrixAt(i, m); im.setMatrixAt(i, m.premultiply(inv)); } root.add(im); }
     // back, underneath
-    const by = items.length > 5 ? 0.98 : items[0].kind === 'big' ? 0 : 1.07; if (by) this.small({ name: 'Back', icon: 'back', color: '#8a5a1a' }, 0.34, 0.108, 0, by, { back: true });
+    const by = items.length > 5 ? 0.98 : items[0].kind === 'big' ? 0 : 1.07; if (this.id === 'start') this.book = this.small(BOOK, 0.46, 0.132, 0, 1.06, { it: { id: 'book' } }); if (by) this.small({ name: 'Back', icon: 'back', color: '#8a5a1a' }, 0.34, 0.108, 0, by, { back: true });
   }
   // a small one, off the ribbons
   small(art, w, h, a, y, t) { const o = new THREE.Group(), c = V.cardMesh(V.paint(w, h, (g, W, H) => V.BOX.button(g, 0, 0, W, H, art, false)), w, h, { glow: 0.2 }); this.root.add(o); o.add(c); place(o, a, y, R - 0.06); const T = { o: c, w, h, card: { o, c, w, h, pop: 0, seed: 0, still: true }, ...t }; this.things.push(T); return T; }
   // (the test room's: looked at each time the screen comes up, as the code may only just have been typed in)
-  tests(me) { const s = this.id === 'start', on = (s || (this.id === 'what' && me !== 'joan')) && !!window.xmasTest && window.xmasTest(); if (on && !this.test) this.test = s ? this.small({ name: 'Test room', sub: 'Try things out', icon: 'board', color: V.PLUM }, 0.46, 0.132, 0, 1.06, { it: { id: 'test' } }) : this.small({ name: 'Test room', icon: 'board', color: V.PLUM }, 0.40, 0.108, 0.34, 1.07, { it: { id: 'test' } }); if (this.test) { this.test.card.off = !on; this.test.card.o.visible = on; } }
+  tests(me) { const s = this.id === 'start', on = (s || (this.id === 'what' && me !== 'joan')) && !!window.xmasTest && window.xmasTest(); if (on && !this.test) this.test = s ? this.small({ name: 'Test room', sub: 'Try things out', icon: 'board', color: V.PLUM }, 0.46, 0.132, 0.19, 1.06, { it: { id: 'test' } }) : this.small({ name: 'Test room', icon: 'board', color: V.PLUM }, 0.40, 0.108, 0.34, 1.07, { it: { id: 'test' } }); if (this.test) { this.test.card.off = !on; this.test.card.o.visible = on; } if (this.book) place(this.book.card.o, on ? -0.19 : 0, 1.06, R - 0.06); }
   show(me) { this.finish(); this.tests(me); this.root.visible = true; this.t = 0; this.hot = -1; for (const K of this.cards) { const no = K.no && me === 'joan'; K.off = !!no; K.face.map = K.face.emissiveMap = no ? K.no : K.cool; } for (const t of this.things) t.off = !!(t.card && t.card.off); }
   hide() { this.root.visible = false; }
   // (they swing on their pegs for a moment when they come out, and the one you're pointing at comes forward)
@@ -80,11 +81,12 @@ export class Menus {
   }
   open(id, o = {}) { this.o = o; this.pick = { ...o.pick }; this.on = true; this.trail = []; this.testing = false; this.wait.ready = false; this.go(id); }
   close() { this.on = false; this.want = null; this.leave(); this.pt.hide(); this.poses = {}; }
-  leave() { if (this.cur && this.scr[this.cur]) this.scr[this.cur].hide(); if (this.how) this.how.root.visible = false; if (this.comf) this.comf.root.visible = false; if (this.gold) this.gold.visible = false; this.cur = null; }
+  leave() { if (this.cur && this.scr[this.cur]) this.scr[this.cur].hide(); if (this.how) this.how.root.visible = false; if (this.comf) this.comf.root.visible = false; if (this.book) this.book.root.visible = false; if (this.gold) this.gold.visible = false; this.cur = null; }
   go(id, back = false) {
     if (!this.made) { this.want = id; return; }      // (the lettering's still on its way: a moment)
     if (this.cur && !back) this.trail.push(this.cur); this.leave(); this.cur = id; if (id === 'start') this.testing = false; this.pt.was = null; this.t = 0;
     if (id === 'how') { this.how = this.how || new HowTo(this.root); this.how.start(); } else if (id === 'comfort') { if (!this.comf) { this.comf = comfortPanel({ comfort: this.A.comfort, music: this.A.music, height: () => this.A.put(true), done: () => this.back() }); this.comf.root.position.set(0, 1.5, -1.3); this.root.add(this.comf.root); } this.comf.root.visible = true; this.comf.marks(); }
+    else if (id === 'book') { if (!this.book) { this.book = bookPanel({ done: () => this.back() }, 9000); this.book.root.position.set(0, 1.5, -1.3); this.root.add(this.book.root); } this.book.root.visible = true; this.book.marks(); }
     else this.scr[id].show(this.pick.me);
   }
   back() { const was = this.trail.pop(); if (was) this.go(was, true); else if (this.o.back) { const f = this.o.back; this.close(); f(); } }
@@ -92,7 +94,7 @@ export class Menus {
   took(it) {
     const id = this.cur, P = this.pick; if (this.A.tell) this.A.tell(it.id);
     if (it.id === 'test') { if (id !== 'start') return this.toTest(); this.testing = true; this.said({ mode: 'hangry', test: true }); this.go('house'); return; }      // (as whoever was last picked: only which house is asked)
-    if (id === 'start') { this.go({ help: 'how', comfort: 'comfort', play: 'who' }[it.id]); return; }
+    if (id === 'start') { this.go({ help: 'how', comfort: 'comfort', book: 'book', play: 'who' }[it.id]); return; }
     if (id === 'who') { P.me = it.id; this.A.put(false); if (this.o.next && !(P.me === 'joan' && P.mode === 'hangry')) { this.finish(); return; } this.said({ test: false }); this.go(this.o.next ? 'what' : 'house'); return; }
     if (id === 'house') { P.place = it.id; if (this.testing) return this.toTest(); this.said({ test: false }); this.go('what'); return; }
     P.mode = it.id; P.test = false; this.finish();
@@ -105,7 +107,7 @@ export class Menus {
   ahead() { if (!this.made) return; for (const id of ['start', 'who', 'house', 'what']) { const s = this.scr[id]; if (!s.done) { s.work(); return; } } }
   update(dt) {
     if (!this.on || !this.cur) { this.ahead(); this.pt.hide(); this.poses = {}; return; } this.t += dt;
-    const S = this.scr[this.cur], P = this.cur === 'comfort' ? this.comf : null, H = this.cur === 'how' ? this.how : null, things = S ? S.things : P ? P.things : H.things, r = this.pt.update(things); this.poses = this.pt.poses;
+    const S = this.scr[this.cur], P = this.cur === 'comfort' ? this.comf : this.cur === 'book' ? this.book : null, H = this.cur === 'how' ? this.how : null, things = S ? S.things : P ? P.things : H.things, r = this.pt.update(things); this.poses = this.pt.poses;
     if (S) { S.update(dt, r.hot); const t = things[r.hot]; this.gold.visible = !!t; if (t) { const K = t.card; if (this.gold.parent !== K.c) K.c.add(this.gold); fitGlow(this.gold, K.w, K.h, -0.012, 0.045); } if (this.t > 1.2) this.ahead(); }
     if (P) P.point(r.hot, dt); if (H && H.update(dt, r.hot)) { this.back(); return; }
     const t = r.pressed; if (!t || this.t < 0.25) return; if (S) { if (t.back) this.back(); else this.took(t.it); } else if (P) t.fn(); else if (H) { if (t.skip) this.back(); else H.next(); }

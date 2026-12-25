@@ -6,13 +6,14 @@
 // How thick it is anywhere is read off the house's own shapes (solid.js has them sorted into half-metre boxes): the first time
 // anybody needs to know about a half metre of floor, all of it's worked out in one go (a fraction of a millisecond) and kept, at
 // every 2.5 cm. Until solid.js is ready: the usual covering for in there and for out here.
+import { FLAT as F } from './solid.js';
 const TILE = 0.5, N = 20, C = TILE / N, LOWER = 0.012, FEET = 0.035, THINGS = 0.1, STEP = 0.0005, NONE = 255;      // (kept as half millimetres above floorAt - LOWER; NONE: nothing drawn there)
 export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
   const at = room.floorAt || (() => 0), tiles = new Map(), Y = new Float32Array(N * N), lo = new Float32Array(N * N), hi = new Float32Array(N * N); let kT = NaN, last = null;
   const make = (i, j) => {
     const x0 = i * TILE, z0 = j * TILE, T = new Uint8Array(N * N * 2).fill(NONE); let ymin = 1e9, ymax = -1e9; lo.fill(-1e9); hi.fill(-1e9);
     for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) { const y = Y[a + N * b] = at(x0 + (a + 0.5) * C, z0 + (b + 0.5) * C) || 0; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
-    if (solid.nx) solid.flats(x0, z0, x0 + TILE, z0 + TILE, ymin - LOWER, ymax + THINGS, (ax, ay, az, bx, by, bz, cx, cy, cz) => {
+    if (solid.nx) solid.flats(x0, z0, x0 + TILE, z0 + TILE, ymin - LOWER, ymax + THINGS, () => { const ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8];
       const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return;
       const a0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / C - 0.5)), a1 = Math.min(N - 1, Math.floor((Math.max(ax, bx, cx) - x0) / C - 0.5)), b0 = Math.max(0, Math.ceil((Math.min(az, bz, cz) - z0) / C - 0.5)), b1 = Math.min(N - 1, Math.floor((Math.max(az, bz, cz) - z0) / C - 0.5));
       for (let b = b0; b <= b1; b++) for (let a = a0; a <= a1; a++) { const px = x0 + (a + 0.5) * C - cx, pz = z0 + (b + 0.5) * C - cz, u = ((bz - cz) * px + (cx - bx) * pz) / d, w = ((cz - az) * px + (ax - cx) * pz) / d; if (u < -0.001 || w < -0.001 || u + w > 1.001) continue;
@@ -25,8 +26,7 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
     const v = T[off + Math.min(N - 1, ((x - i * TILE) / C) | 0) + N * Math.min(N - 1, ((z - j * TILE) / C) | 0)]; return v === NONE ? 0 : v * STEP - LOWER; };
   // the highest flat thing drawn at x, z, no higher than y and no more than `deep` under it: a table, a shelf, a roof, the floor itself.
   // -Infinity: nothing there. null: not known yet (solid.js is still going round the house)
-  const on = (x, z, y, deep = 6) => { if (!solid.done || !solid.nx) return null; let best = -Infinity;
-    solid.flats(x - 0.005, z - 0.005, x + 0.005, z + 0.005, y - deep, y, (ax, ay, az, bx, by, bz, cx, cy, cz) => { const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return; const px = x - cx, pz = z - cz, u = ((bz - cz) * px + (cx - bx) * pz) / d, w = ((cz - az) * px + (ax - cx) * pz) / d; if (u < -0.001 || w < -0.001 || u + w > 1.001) return; const h = u * ay + w * by + (1 - u - w) * cy; if (h <= y && h >= y - deep && h > best) best = h; });
-    return best; };
+  const O = new Float64Array(4), over = () => { const x = O[0], z = O[1], y = O[2], ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return; const px = x - cx, pz = z - cz, u = ((bz - cz) * px + (cx - bx) * pz) / d, w = ((cz - az) * px + (ax - cx) * pz) / d; if (u < -0.001 || w < -0.001 || u + w > 1.001) return; const h = u * ay + w * by + (1 - u - w) * cy; if (h <= y && h >= O[3] && h > best) best = h; }; let best = -Infinity;
+  const on = (x, z, y, deep = 6) => { if (!solid.done || !solid.nx) return null; best = -Infinity; O[0] = x; O[1] = z; O[2] = y; O[3] = y - deep; solid.flats(x - 0.005, z - 0.005, x + 0.005, z + 0.005, y - deep, y, over); return best; };
   return { on, top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), get ready() { return solid.done; }, tiles };
 }

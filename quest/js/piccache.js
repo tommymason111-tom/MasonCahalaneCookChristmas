@@ -15,6 +15,7 @@
 // if something in it is wanted and isn't kept already, and what's in it goes into the store like anything else. Each record's found
 // by its whole key (the fingerprint of the code that makes it and all), so a pack that's out of date is never used: it's just made here
 import READY from './ready.js';
+import { fetch } from './line.js';      // (each in its turn)
 const DB = 'xm-pics' + (typeof location !== 'undefined' && /\/quest\//.test(location.pathname) ? '-test' : ''),      // (the test page (tools/questpage.sh) keeps its own: the real game's are never swapped for a test's)
    STORE = 'pics', DBV = 1;
 const OFF = (() => { try { return /[?&]nopiccache/.test(location.search); } catch (e) { return false; } })();
@@ -33,29 +34,36 @@ export const short = (k) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0
   a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
 const packs = new Map(), NOPACKS = OFF || (() => { try { return /[?&]noready/.test(location.search); } catch (e) { return false; } })() || typeof DecompressionStream === 'undefined';
 const packOf = (key) => { if (NOPACKS) return null; const h = short(key); return READY.packs.find(p => p.keys.includes(h)) || null; };
+// (a list of whole numbers sent as how far each is from the one before, a byte of each at a time: tools/ready.mjs)
+function whole(b, A) { const w = A.BYTES_PER_ELEMENT, n = b.length / w, o = new A(n); if (w === 2) for (let i = 0, v = 0; i < n; i++) o[i] = v = v + (b[i] | b[n + i] << 8) & 65535; else for (let i = 0, v = 0, p = n * 2, q = n * 3; i < n; i++) o[i] = v = v + (b[i] | b[n + i] << 8 | b[p + i] << 16 | b[q + i] << 24) | 0; return o; }
 // a pack, fetched and opened: key -> record. (once: whatever's not been taken out of it is still there for whoever wants it next)
 function openPack(P) { let p = packs.get(P.f); if (p) return p;
-  p = (async () => { const t0 = performance.now(), res = await fetch('./' + P.f); if (!res.ok) throw new Error('ready-made ' + res.status);
+  p = (async () => { const t0 = performance.now(), res = await (raw.get(P.f) || fetch('./' + P.f)); raw.delete(P.f); if (!res.ok) throw new Error('ready-made ' + res.status);
     const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), from = 4 + n + ((4 - (n & 3)) & 3), T = { f32: Float32Array, u32: Uint32Array, u16: Uint16Array, u8: Uint8Array, i32: Int32Array, i16: Int16Array, i8: Int8Array, f64: Float64Array, u8c: Uint8ClampedArray };
     const un = (v) => { if (v == null || typeof v !== 'object') return v; if (Array.isArray(v)) return v.map(un);
-      if (v.$a) return new T[v.$a](buf.slice(from + v.o, from + v.o + v.n)); if (v.$b) return new Blob([new Uint8Array(buf, from + v.o, v.n)], { type: v.$b }); const o = {}; for (const k in v) o[k] = un(v[k]); return o; };
+      if (v.s) return whole(new Uint8Array(buf, from + v.o, v.n), T[v.$a]); if (v.$a) return new T[v.$a](buf.slice(from + v.o, from + v.o + v.n)); if (v.$b) return new Blob([new Uint8Array(buf, from + v.o, v.n)], { type: v.$b }); const o = {}; for (const k in v) o[k] = un(v[k]); return o; };
     const m = new Map(); for (const [k, group, v] of head) m.set(k, { group, v, open: () => un(v) }); stats.packs = (stats.packs || 0) + 1; stats.packMs = Math.round((stats.packMs || 0) + performance.now() - t0); return m; })();
   packs.set(P.f, p); p.catch((e) => { console.warn('ready-made', P.f, e.message); }); return p; }
-// (started early: the family's, one after another, while there's nothing else to wait for)
-export async function fetchReady(who = null) { if (NOPACKS) return; const kept = await keysP; for (const P of READY.packs) if (P.who && (!who || who.includes(P.who)) && !P.keys.every(h => kept.has(h))) try { await openPack(P); } catch (e) {} }
+// (fetched early, and left packed till they're wanted: the family's, in the order they'll come in, and the map of the house the little details
+//  are worked out from. Each fetched only as it was wanted, everybody waited for the internet as they came through the door)
+const raw = new Map();
+export async function fetchReady(who = [], place = null, phone = false) { if (NOPACKS) return; const kept = await keysP, L = who.map(w => READY.packs.find(P => P.who === w)); if (place) L.push(READY.packs.find(P => P.f.includes('/map-' + place + (phone ? '-phone.' : '.'))));
+  for (const P of L) if (P && !packs.has(P.f) && !raw.has(P.f) && !P.keys.every(h => kept.has(h))) { const p = fetch('./' + P.f); raw.set(P.f, p); p.then(r => { if (!r.ok) raw.delete(P.f); }, () => { raw.delete(P.f); }); } }
+// (what a house needs at its door: listed by tools/ready.mjs, for a phone and for a headset)
+export const doorFiles = (place, phone) => ((READY.door || {})[place + (phone ? '-phone' : '')] || []);
 let keysIn; const keysP = new Promise(r => { keysIn = r; });      // (what's kept already, by short key)
 // (the headset's hallway has Nan's hall floor whichever house it is, and wants it first of all)
 const HALL = /\|hall /; let hallIn; export const hallPics = new Promise(r => { hallIn = r; });
 // (again: another house in the same page (the headset): its pictures read in too, and the same house's again)
 //   tier: whose family photos to fetch, of the ready-made ones (they're taken at each device's own quality)
-export function preload({ skip = [], again = false, tier = null } = {}) {
+export function preload({ skip = [], again = false, tier = null, hall = true } = {}) {      // (hall: Nan's hall floor, on Tewkes Road too: the headset's hallway wants it, a phone has no use for it there)
   if (again) pre = null;
   return pre || (pre = (async () => { const t0 = performance.now();
-    try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, tier); return; }
+    try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, tier, hall); return; }
       // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)
       const keys = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
         rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push(c.key); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
-      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, tier);
+      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, tier, hall);
       const st = db.transaction(STORE, 'readonly').objectStore(STORE);
       const recs = await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => new Promise((res) => { try { const rq = st.get(k); rq.onsuccess = () => res([k, rq.result]); rq.onerror = () => res([k, null]); } catch (e) { res([k, null]); } })));
       await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x)) && !HALL.test(key)) return;
@@ -68,10 +76,12 @@ export function preload({ skip = [], again = false, tier = null } = {}) {
 }
 // this house's ready-made pictures and small things, if any of them aren't kept here yet. (If they're slow to come, the house isn't
 // held up for them: it's painted here, as it always was)
-async function fromPacks(have, skip, tier) { if (NOPACKS) return;
-  const want = READY.packs.filter(P => P.house && !skip.some(x => x.includes('/' + P.house)) && (!P.tier || P.tier === tier) && !P.keys.every(h => have.has(h))); if (!want.length) return;
-  const all = Promise.all(want.map(async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); if (P.house === 'hall') hallIn(); packs.delete(P.f); }));
-  await Promise.race([all.catch(() => {}), new Promise(r => setTimeout(r, 6000))]); }
+async function fromPacks(have, skip, tier, hall) { if (NOPACKS) return;
+  const want = READY.packs.filter(P => P.house && (hall || P.house !== 'hall') && !skip.some(x => x.includes('/' + P.house)) && (!P.tier || P.tier === tier) && !P.keys.every(h => have.has(h))); if (!want.length) return;
+  const one = async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); if (P.house === 'hall') hallIn(); packs.delete(P.f); }, some = (L) => Promise.all(L.map(P => one(P).catch(() => {}))), photo = (P) => /\/photos-/.test(P.f);
+  photosIn = some(want.filter(photo)); await Promise.race([some(want.filter(P => !photo(P))), new Promise(r => setTimeout(r, 6000))]); }
+// (the family photos on the walls: the last thing to go up, so the house is begun without them. Wait for this before they're wanted)
+let photosIn = null; export const photos = () => Promise.race([photosIn, new Promise(r => setTimeout(r, 6000))]);
 // (a picture stays unpacked after it's drawn: the same one can be asked for twice (one carpet in two rooms); release() lets them all go)
 export function take(key) { const b = mem.get(key); if (!b || !b.close) return null; stats.hits++; return b; }
 export function takeData(key) { const b = mem.get(key); if (!b || b.close) return null; mem.delete(key); stats.hits++; return b; }

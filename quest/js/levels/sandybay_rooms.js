@@ -79,11 +79,17 @@ export function frontDoor({ k, W }, hx, hz, ang, w, { h = 2.02, t = 0.07 } = {})
   const cres = (T, B, L, Mi) => { const s = new THREE.Shape(), c1 = [2 * L[0] - (T[0] + B[0]) / 2, 2 * L[1] - (T[1] + B[1]) / 2], c2 = [2 * Mi[0] - (T[0] + B[0]) / 2, 2 * Mi[1] - (T[1] + B[1]) / 2];
     s.moveTo(T[0], T[1]); s.quadraticCurveTo(c1[0], c1[1], B[0], B[1]); s.quadraticCurveTo(c2[0], c2[1], T[0], T[1]); return s; };
   const hs = h / 2.03, pt = (a, y) => [a * w, y * hs];
-  const glass = cres(pt(0.1, 1.82), pt(0.4, 0.2), pt(0.79, 1.0), pt(0.37, 0.98)), rim = cres(pt(0.065, 1.875), pt(0.43, 0.145), pt(0.845, 1.0), pt(0.305, 0.98));
+  const rim = cres(pt(0.065, 1.875), pt(0.43, 0.145), pt(0.845, 1.0), pt(0.305, 0.98));
+  // (smoked glass, not a hole: it's got the sky in it, paler toward the top, darker from about head height down where it's the garden across the way, and a soft slant of light over it)
+  const pane = (s) => { const T = pt(0.1, 1.82), B = pt(0.4, 0.2), side = (Q) => [2 * Q[0] - (T[0] + B[0]) / 2, 2 * Q[1] - (T[1] + B[1]) / 2], c1 = side(pt(0.79, 1.0)), c2 = side(pt(0.37, 0.98)), at = (c, q, i) => (1 - q) * (1 - q) * T[i] + 2 * q * (1 - q) * c[i] + q * q * B[i], R = 30, C = 7, v = [], ix = [];
+    for (let r = 0; r <= R; r++) for (let c = 0; c <= C; c++) { const q = r / R, f = c / C; v.push(at(c2, q, 0) * (1 - f) + at(c1, q, 0) * f, at(c2, q, 1) * (1 - f) + at(c1, q, 1) * f, s * (t / 2 + 0.004)); }
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const a = r * (C + 1) + c, b = a + C + 1; ix.push(...(s > 0 ? [a, b, a + 1, a + 1, b, b + 1] : [a, a + 1, b, a + 1, b + 1, b])); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(v.length / 3 * 2), 2)); g.setIndex(ix); g.computeVertexNormals(); const flat = g.toNonIndexed(), at0 = flat.attributes.position.array.slice(); P(k, flat, SMOKE, M);
+    const col = k.parts[k.parts.length - 1].attributes.color, lo = new THREE.Color(0x2b2a28), mid = new THREE.Color(0x5c5a56), hi = new THREE.Color(0x9d988f), x = new THREE.Color(), ss = THREE.MathUtils.smoothstep; for (let i = 0; i < col.count; i++) { const X = at0[i * 3], Y = at0[i * 3 + 1] / hs, d = X * 0.8 + Y; x.copy(lo).lerp(mid, ss(Y, 0.7, 1.3)).lerp(hi, ss(Y, 1.2, 1.85) * 0.8).lerp(hi, 0.42 * ss(d, 1.18, 1.3) * (1 - ss(d, 1.42, 1.56))); col.setXYZ(i, x.r, x.g, x.b); } };
   const mirrorShape = (sh) => { const pts = sh.getPoints(40).map(p => new THREE.Vector2(-p.x, p.y)); return new THREE.Shape(pts); };
   for (const s of [-1, 1]) {
     const face = (shape, off, col) => { const g = new THREE.ShapeGeometry(s > 0 ? shape : mirrorShape(shape), 40); if (s < 0) g.rotateY(Math.PI); g.translate(0, 0, s * (t / 2 + off)); P(k, g, col, M); };
-    face(rim, 0.002, STEEL); face(glass, 0.004, SMOKE);
+    face(rim, 0.002, STEEL); pane(s);
     // the raised moulding round the leaf's face
     const n = s * (t / 2 + 0.003), ml = 0xe6e6e3;
     P(k, new THREE.BoxGeometry(w - 0.16, 0.012, 0.004).translate(w / 2, h - 0.08, n), ml, M); P(k, new THREE.BoxGeometry(w - 0.16, 0.012, 0.004).translate(w / 2, 0.08, n), ml, M);

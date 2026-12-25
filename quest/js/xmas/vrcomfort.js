@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 
 export const FEEL = {
-  // (speed: times player.js's 2.6 metres a second. run: times that again, with the left stick clicked. The owner found the first ones slow: 0.7, 0.85 and 1)
+  // (speed: times config.js's 3.2 metres a second. run: times that again, with the left stick clicked. The owner found the first ones slow: 0.7, 0.85 and 1)
   gentle: { name: 'Gentle', speed: 1.1, run: 1.6 },
   middle: { name: 'Middle', speed: 1.3, run: 1.65 },
   quick: { name: 'Quick', speed: 1.5, run: 1.7 },
@@ -28,6 +28,7 @@ function shade() {
 export class Comfort {
   constructor(renderer) {
     this.r = renderer; this.feel = 'gentle'; this.lift = 0; this.sit = null;      // (sit: null works it out, true / false: they've said)
+    this.inside = false; this.eyes = 0;      // (inside: their real head's in a wall, and there's nothing to see in there: lean.js)
     this.dark = 0; this.todo = null; this.stoodT = 0; this.on = null;
     this.fade = shade(); this.parts = [this.fade];      // (the headset's for good, like your hands: main.js clearHouse keeps them)
     this.hop = false; this.turn = 30;      // (hop: from spot to spot instead of walking. turn: how far one flick of the right stick takes you)
@@ -44,7 +45,7 @@ export class Comfort {
   // it goes round the eyes of whoever's playing (each house has its own camera), or the hallway's
   wear(camera) {
     if (this.on === camera) return; this.on = camera; camera.add(...this.parts); }
-  takeOff() { for (const m of this.parts) { m.removeFromParent(); m.visible = false; } this.on = null; this.dark = 0; const T = this.todo; this.todo = null; if (T && T.fn) T.fn(); }
+  takeOff() { for (const m of this.parts) { m.removeFromParent(); m.visible = false; } this.on = null; this.dark = this.eyes = 0; this.inside = false; const T = this.todo; this.todo = null; if (T && T.fn) T.fn(); }
 
   // how high to stand you: from where your real head is (metres off your real floor)
   measure(eye) { const sat = this.sit ?? eye < SAT; this.lift = sat ? THREE.MathUtils.clamp(TALL - eye, 0, MOST) : 0; this.stoodT = 0; return this.lift; }
@@ -56,11 +57,14 @@ export class Comfort {
     if (this.todo && this.todo.fn) this.todo.fn();      // (one was on its way already: do it now)
     this.todo = { fn, t: 0, out: out * (1 - this.dark), hold, back };
   }
+  // dark this very picture, and softly back: when what moves you has had to happen already
+  cut({ hold = 0.08, back = 0.35 } = {}) { if (!this.r.xr.isPresenting || !this.on) return; if (this.todo && this.todo.fn) this.todo.fn(); this.dark = 1; this.todo = { fn: null, t: 0, out: 0, hold, back }; this.fade.visible = true; this.fade.material.uniforms.uK.value = 1; }
   // (each picture, in real time)
   update(dt) {
     if (!this.on) return;
     const T = this.todo; if (T) { T.t += dt; if (T.t < T.out) this.dark = Math.max(this.dark, T.t / T.out); else { this.dark = 1; if (T.fn) { const f = T.fn; T.fn = null; T.t = T.out; try { f(); } catch (e) { console.warn('comfort', e); } } else if (T.t > T.out + T.hold) { this.dark = Math.max(0, 1 - (T.t - T.out - T.hold) / T.back); if (!this.dark) this.todo = null; } } }
-    this.fade.visible = this.dark > 0; this.fade.material.uniforms.uK.value = this.dark;
+    this.eyes = this.inside ? Math.min(1, this.eyes + dt / 0.12) : Math.max(0, this.eyes - dt / 0.22); const k = Math.max(this.dark, this.eyes);
+    this.fade.visible = k > 0; this.fade.material.uniforms.uK.value = k;
   }
   // have they got up? (told their real head height while they're lifted): true once they're up and need letting down
   stood(eye, dt) { if (!this.lift || this.sit) { this.stoodT = 0; return false; } this.stoodT = eye > UP ? this.stoodT + dt : 0; return this.stoodT > 0.7; }

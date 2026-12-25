@@ -19,17 +19,17 @@ export function mark(g, kind) { if (!kind || !g.attributes.normal) return g; con
 const VERT = `#include <beginnormal_vertex>
       vFin = vec4( position, floor( ( 1.0 - length( normal ) ) * 20.0 + 0.5 ) );`;
 // its picture is laid on flat from the side it faces. q: along x (or z), and up; for a grain or strokes running the other way, turned. The strokes and rolled lines are finer than a
-// screen's dots past a few metres (under one part in a hundred of light and dark is left of them there), so from 3 m they fade out and from 4 m they aren't looked up
+// screen's dots past a few metres (under one part in a hundred of light and dark is left of them there), so from 3 m they fade out and from 4 m they aren't looked up. (A shape's all one thing, so a plain look at its picture knows how far off it is: telling it costs the headset several times as much)
 const NORM = `#include <normal_fragment_maps>
       float fiS = 0.0, fiG = 0.0, fiM = 0.0, fiF = 0.0; { vec3 fX = dFdx( vFin.xyz ), fY = dFdy( vFin.xyz ); int k = int( vFin.w + 0.5 );
       if ( k == 8 ) { fiS = 1.6; fiG = 0.93; }
       else if ( k > 0 && k < 11 ) { float fine = saturate( 4.0 - vViewPosition.z ), d = fine; bool brush = k < 4, wood = k > 3 && k < 7; vec3 s = vec3( 0.5 );
-        if ( fine > 0.0 || wood || k > 8 ) { vec3 c = abs( cross( fX, fY ) ); bool up = c.y >= max( c.x, c.z ), side = ! up && c.x > c.z; vec2 q = up ? vFin.xz : side ? vFin.zy : vFin.xy, x = up ? fX.xz : side ? fX.zy : fX.xy, y = up ? fY.xz : side ? fY.zy : fY.xy; vec3 t = viewMatrix[ side ? 2 : 0 ].xyz, u = viewMatrix[ up ? 2 : 1 ].xyz;
-          if ( k < 7 ) { int w = brush ? k : k - 3; if ( w == 2 ? ! up : w == 3 && up ) { q = q.yx; x = x.yx; y = y.yx; vec3 v = t; t = u; u = v; } }
-          if ( wood ) { const vec2 z = vec2( 0.5, 2.0 ); float h = fract( dot( vColor, vec3( 91.7, 57.3, 33.1 ) ) ); s = textureGrad( suT, q * z + vec2( h, h * 7.0 ), x * z, y * z ).xyz; }
-          else if ( k == 9 ) { s = textureGrad( suC, q * 4.0, x * 4.0, y * 4.0 ).xyz; d = 1.0; }
-          else if ( k == 10 ) { const float z = 1.0 / 0.6; s = textureGrad( suP, q * z, x * z, y * z ).xyz; d = 1.0; }
-          else { float z = brush ? 2.0 : 5.0; s = textureGrad( suB, q * z, x * z, y * z ).xyz; s.z = mix( 0.5, s.z, fine ); if ( ! brush ) d *= 0.35; }
+        if ( fine > 0.0 || wood || k > 8 ) { vec3 c = abs( cross( fX, fY ) ); bool up = c.y >= max( c.x, c.z ), side = ! up && c.x > c.z; vec2 q = up ? vFin.xz : side ? vFin.zy : vFin.xy; vec3 t = viewMatrix[ side ? 2 : 0 ].xyz, u = viewMatrix[ up ? 2 : 1 ].xyz;
+          if ( k < 7 ) { int w = brush ? k : k - 3; if ( w == 2 ? ! up : w == 3 && up ) { q = q.yx; vec3 v = t; t = u; u = v; } }
+          if ( wood ) { const vec2 z = vec2( 0.5, 2.0 ); float h = fract( dot( vColor, vec3( 91.7, 57.3, 33.1 ) ) ); s = texture2D( suT, q * z + vec2( h, h * 7.0 ) ).xyz; }
+          else if ( k == 9 ) { s = texture2D( suC, q * 4.0 ).xyz; d = 1.0; }
+          else if ( k == 10 ) { const float z = 1.0 / 0.6; s = texture2D( suP, q * z ).xyz; d = 1.0; }
+          else { float z = brush ? 2.0 : 5.0; s = texture2D( suB, q * z ).xyz; s.z = mix( 0.5, s.z, fine ); if ( ! brush ) d *= 0.35; }
           if ( d > 0.0 ) { s.xy = ( s.xy * 2.0 - 1.0 ) * d; normal = normalize( normal + t * s.x + u * s.y ); } }
         if ( brush ) { diffuseColor.rgb *= 0.985 + 0.03 * s.z; fiS = 0.8; fiG = 0.50 + 0.10 * s.z; }
         else if ( wood ) { float t = s.z * 2.0 - 1.0; diffuseColor.rgb *= exp( t * vec3( 0.50, 0.62, 0.76 ) ); fiS = 0.9; fiG = 0.70 + 0.14 * t; }

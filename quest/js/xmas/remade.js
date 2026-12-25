@@ -8,6 +8,7 @@ import { EXTRA_MESH, FOOD_BIG, forgetSizes } from '../foods.js';
 import { tubMesh } from './herotub.js';
 import { addHoldSpecs } from '../hold.js';
 import * as things from '../things.js';
+import { step } from '../pace.js';
 
 const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], nY = [0, -1, 0], nZ = [0, 0, -1], H = Math.PI / 2;
 // ---------------------------------------------------------------- food and drink, and what people hand you
@@ -61,11 +62,11 @@ function openWay(room, c, y, box, row = null) {
   if (row) { const a = row === 'z' ? [Math.PI / 2, -Math.PI / 2] : [0, Math.PI]; return far(a[0]) >= far(a[1]) ? a[0] : a[1]; }
   let sx = 0, sz = 0; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, d = far(a); sx += Math.sin(a) * d; sz += Math.cos(a) * d; } return Math.hypot(sx, sz) < 0.6 ? null : Math.atan2(sx, sz);
 }
-export function dressHouse(room, place) {
+export async function dressHouse(room, place) {
   const seen = {}, out = []; let presents = 0;
   const sets = [], at = (room.loose || []).filter(e => e && e.mesh && HOUSE.some(([re]) => re.test(e.name || ''))).map(e => { const b = boxOf(e.mesh); return { e, c: b.getCenter(new THREE.Vector3()), y: b.min.y }; });
   const rowOf = (e, c, y) => { let x = 0, z = 0, n = 0; for (const o of at) { if (o.e === e || Math.abs(o.y - y) > 0.03) continue; const dx = Math.abs(o.c.x - c.x), dz = Math.abs(o.c.z - c.z); if (Math.hypot(dx, dz) > 0.22) continue; x += dx; z += dz; n++; } return !n ? null : x > z * 3 ? 'x' : z > x * 3 ? 'z' : null; };
-  for (const e of room.loose || []) { if (!e || !e.mesh || e.remade) continue; const n = e.name || '';
+  for (const e of room.loose || []) { if (!e || !e.mesh || e.remade) continue; await step(); const n = e.name || '';
     let h = HOUSE.find(([re]) => re.test(n)); if (/^a present/.test(n)) h = [null, ['present-1', 'present-2', 'present-3', 'present-4', 'present-5', 'present-6'], { fit: 1 }];
     if (!h) continue; const o = h[2] || {}, L = [].concat(h[1]).filter(id => things.has(id)); if (!L.length) continue;
     const box = boxOf(e.mesh); if (box.isEmpty()) continue; const s0 = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()); let id = L[(seen[h[1]] = (seen[h[1]] ?? -1) + 1) % L.length], k = o.k || 1;
