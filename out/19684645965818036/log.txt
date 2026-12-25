@@ -1,0 +1,11 @@
+b12.2 15s in {"little":[true,0,100,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":157}
+b12.2 27s h boards draws 1 triangles 2 mid 1,2 {"walls":627,"near":48,"from":35,"asked":284,"hid":62,"ready":true}
+b12.2 27s v boards draws 214 triangles 639007 
+b12.2 32s h back draws 342 triangles 1104774 mid 342,1104774 {"walls":627,"near":48,"from":35,"asked":284,"hid":62,"ready":true}
+b12.2 32s v back draws 342 triangles 1104774 
+b12.2 37s h wall draws 301 triangles 1020517 mid 301,1020517 {"walls":627,"near":48,"from":35,"asked":284,"hid":62,"ready":true}
+b12.2 37s v wall draws 301 triangles 1020517 
+b12.2 41s h steps draws 368 triangles 1154287 mid 368,1154287 {"walls":627,"near":48,"from":35,"asked":284,"hid":62,"ready":true}
+b12.2 41s v steps draws 368 triangles 1154287 
+b12.2 41s memory {"geometries":504,"textures":365}
+b12.2 41s PROBLEMS 1 warning sharper: strips could not be checked
