@@ -37,13 +37,13 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 |---|---|
 | 🍫 Nan's Hangry | Nan's Hangry-o-Meter runs across the top of the screen. She says what she wants (Quality Street, a Baileys, a J2O from the outside fridge...), a pop-up says where it is and the GPS takes you there. Give it to her or throw it (she catches it); the wrong thing makes her crosser. Fill her right up to win (the clock is your score); max her out and she has to have a sit down. Every 15-30 s one of the family stops you: Nan's phone, Teddy's run off, Michael's stick, Teddy bowls you over, Karen's floor, Paul's telly, Charli's photos, Sophie's selfie, Jimmy's level. No eating, no grabbing Nan. (`js/xmas/feednan.js`) |
 | 🚀 Fling the Family | Out in the garden. Everyone's lined up beside a long-jump run-up. GRAB whoever's up, SPRINT down the run-up and THROW at the white line: the faster your run-up the further they go, plus a bit for letting go right at the line (a foot over it is a NO THROW: one more go). A measuring tape runs down the lawn and a sign goes in the grass where each person lands, with their name and the distance. Furthest fling wins. In VR: grip, run, swing and let go. |
-| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the four family cars, annoy Michael. |
+| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the four family cars, annoy Michael. Everybody's got a trick of their own (Tommy's gadgets, Lisa's trolley, Nan's chocolate tin bowling...): they'll do them to each other, and to you, so bat them back. |
 
 ## The family
 
 | | Who | |
 |---|---|---|
-| 😎 | **Tommy** | Karen and Paul's son. Marketing in London. Could rebrand Christmas. |
+| 😎 | **Tommy** | Karen and Paul's son. Marketing in London. Loves a gadget. Could rebrand Christmas. |
 | 📱 | **Charli** | Tommy's sister. Insurance in London; always off travelling. "I literally said that." |
 | 🍷 | **Karen** | Joan's daughter, Lisa's sister. Very tidy; cleans for people as her job. |
 | 🙋 | **Paul** | Karen's husband. Fixes everything on the cheap, loves a bargain, works for BT. Argues too. |
@@ -64,10 +64,10 @@ Nobody's asked about the microphone on the title page. A headset asks once, when
 
 | | |
 |---|---|
-| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A: jump. X: sit down in the seat you're by (move to stand up). Either one: get in the car you're by. **Y: the menu** (next player, change game, comfort, take me back). Point the gold beam and pull the trigger to choose from a card. Look at your left wrist for what Nan wants. |
+| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A: jump. B: your own trick. X: sit down in the seat you're by (move to stand up). Either one: get in the car you're by. **Y: the menu** (next player, change game, comfort, take me back). Point the gold beam and pull the trigger to choose from a card. Look at your left wrist for what Nan wants. |
 | **Quest (hands)** | Pinch to grab, the rest as above. |
-| **Phone / tablet** | Joystick: walk. Drag: look. Tap food or a thing: pick it up. GRAB (lights up when you aim at someone or something in reach; turns into THROW while you're holding something). EAT / PULL / DRINK / GIVE only when you're holding something to eat. SPRINT. 🔍 ZOOM (or pinch); holding a photo it's LOOK. SIT by a seat. Tap a person: nudge them (in Feed Nan, with food in your hand: give it to Nan). Fling the Family has just GRAB / THROW, JUMP and SPRINT. |
-| **Computer** | WASD / arrows, drag to look, click to pick up, E to eat, F to grab / throw, Shift to sprint, Z or the mouse wheel to zoom, C to sit. Fling: Q to grab / throw, Space to jump. |
+| **Phone / tablet** | Joystick: walk. Drag: look. Tap food or a thing: pick it up. GRAB (lights up when you aim at someone or something in reach; turns into THROW while you're holding something). EAT / PULL / DRINK / GIVE only when you're holding something to eat. SPRINT. 🔍 ZOOM (or pinch); holding a photo it's LOOK. SIT by a seat. The gold button beside SPRINT: your own trick. Tap a person: nudge them (in Feed Nan, with food in your hand: give it to Nan). Fling the Family has just GRAB / THROW, JUMP and SPRINT. |
+| **Computer** | WASD / arrows, drag to look, click to pick up, E to eat, F to grab / throw, Shift to sprint, Z or the mouse wheel to zoom, C to sit, Q for your own trick. Fling: Q to grab / throw, Space to jump. |
 
 ## The 3D models
 
@@ -118,6 +118,14 @@ Three people (five on a computer) stroll round Sandy Bay's roads at a time, out 
 other side now and then, round the corners, stopping for a chat, and round anybody or any car in their way (`js/xmas/walkers.js`). They're neighbours like
 the rest (`js/xmas/npc.js`). Drive into any of them faster than a crawl and they go over the bonnet, then get up and say what they think of it; about one in
 three jumps clear. The family are left alone: the car stops for them.
+
+### The neighbours' cars
+
+In Free Roam some of the cars parked round Sandy Bay are out on the road (five at a time in the headset and on a phone, nine on a computer), with a neighbour at the wheel:
+on the left, slowing for the bends, giving way at the junctions, stopping for anybody in the road, off their drives and home again (`js/xmas/traffic.js`; where
+they go is `traffic_ways.js`, what they look like `traffic_look.js`). Come at one fast and it brakes, hoots and swerves on to the grass, and there's a fist shaken. Hit it and it
+crumples and spins as yours does, then drives off grumbling. Each is one of the park's own (`park.cars`), borrowed and put back; the drivers are made by
+`tools/things/drivers.mjs`.
 
 ## Code map
 

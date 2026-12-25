@@ -141,7 +141,8 @@ export class Reach {
   // what this hand's pointing at, or touching
   find(h) {
     const ty = this.g.teddy; this.mouthful = ty && ty.play.F.mouth.x;      // (what Teddy's carrying: take it from him by hand, but it isn't pointed at)
-    const g = this.g, p = this.p, T = this.top, A = h.aim; for (const e of T) { e.k = null; e.c = 1e9; }
+    const g = this.g, p = this.p, T = this.top, A = h.aim, wee = p.scale < 0.5, W = wee ? 0.25 : 1, FAR = wee ? 0.75 : 7.5;      // (wee: you're the size of a toy, so near is nearer, and it isn't pointed at from across the room: extras/mincepie.js)
+    for (const e of T) { e.k = null; e.c = 1e9; }
     const ptr = !h.isHand && h.ctrl; if (ptr) { h.ctrl.getWorldPosition(_o); _d.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); } else { _o.copy(h.pos); _d.copy(p.fwd); }
     const mode = this.o.mode && this.o.mode(), want = mode && mode.wantsItem ? mode : null, was = A.x, wasH = A.H;
     // handles, and the doors they're on. (wall: how far along the line the first door is: what's behind it isn't what you're pointing at)
@@ -159,8 +160,8 @@ export class Reach {
       if (it.dead || it.heldBy || it.empty || !it.obj.visible || it.def.gun) continue;
       const at = middle(it, _im); _w.subVectors(at, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), gap = Math.min(at.distanceTo(h.pos), it.pos.distanceTo(h.pos)) - Math.min(0.12, it.radius * 0.8);
       const offer = g.offered === it, w = offer || (want && want.wantsItem(it)); let c = 1e9, near = false;
-      const nr = 0.11 + more(p, at.y); if (gap < nr) { c = Math.max(0, gap) / nr * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; }
-      if (ptr && al > 0.2 && al < 7.5 && al < wall + 0.04) { const z = foodSize(it.type), k = it.obj.scale.y, tol = (Math.max(0.075, it.radius * 1.2) + al * 0.03) * (w ? 1.7 : 1), half = Math.max(0, z.h * k / 2 - z.wide * k * 0.7);      // (as it's stood: a bottle's tall, a pie's flat. How far the beam passes from it, all the way up)
+      const nr = 0.11 * W + more(p, at.y); if (gap < nr) { c = Math.max(0, gap) / nr * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; }
+      if (ptr && al > 0.2 * W && al < FAR && al < wall + 0.04) { const z = foodSize(it.type), k = it.obj.scale.y, tol = (Math.max(0.075, it.radius * 1.2) + al * 0.03) * (w ? 1.7 : 1) * W, half = Math.max(0, z.h * k / 2 - z.wide * k * 0.7);      // (as it's stood: a bottle's tall, a pie's flat. How far the beam passes from it, all the way up)
         let off = Math.sqrt(Math.max(0, D2 - al * al)); if (half > 0.01) { _u.copy(_o).addScaledVector(_d, al).sub(at); const y = Math.max(-half, Math.min(half, _u.y)); _u.y -= y; off = Math.min(off, _u.length()); }
         const on = Math.max(0.025, z.wide * k * 0.75); if (off < tol + on) { const q = off < on ? al * 0.06 + off / on * 0.05 : 0.3 + al * 0.06 + (off - on) / tol * 0.5; if (q < c) c = q; } }
       if (c > 1e8) continue; if (w) c -= offer ? 0.7 : 0.35; if (it === was) c -= 0.12; this.put('item', it, null, c, gap, near); }
@@ -170,13 +171,13 @@ export class Reach {
       _w.subVectors(e._cw, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), R = e.size * 0.75 + 0.1; if (D2 > (4 + R) * (4 + R)) continue; const dh = e._cw.distanceTo(h.pos); let c = 1e9, gap = 9, near = false;
       const off2 = D2 - al * al, ray = ptr && al > 0 && off2 < (R + al * 0.02) * (R + al * 0.02); if (!ray && dh > R + more(p, e._cw.y)) continue;
       const hx = e.shape.size.x / 2, hy = e.shape.size.y / 2, hz = e.shape.size.z / 2, cn = e.shape.centre; _m.copy(m.matrixWorld).invert();
-      const nr = 0.08 + more(p, e._cw.y); if (dh < R + 0.02 + nr) { _l.copy(h.pos).applyMatrix4(_m).multiply(e._ws).sub(cn); gap = Math.hypot(Math.max(0, Math.abs(_l.x) - hx), Math.max(0, Math.abs(_l.y) - hy), Math.max(0, Math.abs(_l.z) - hz)); if (gap < nr) { near = true; c = gap / nr * 0.6 + 0.1 + (al > Math.sqrt(D2) * 0.4 ? 0 : 0.9) + (gap > 0.08 ? aside(p, h, e._cw) : 0); } }
+      const nr = 0.08 * W + more(p, e._cw.y); if (dh < R + 0.02 + nr) { _l.copy(h.pos).applyMatrix4(_m).multiply(e._ws).sub(cn); gap = Math.hypot(Math.max(0, Math.abs(_l.x) - hx), Math.max(0, Math.abs(_l.y) - hy), Math.max(0, Math.abs(_l.z) - hz)); if (gap < nr) { near = true; c = gap / nr * 0.6 + 0.1 + (al > Math.sqrt(D2) * 0.4 ? 0 : 0.9) + (gap > 0.08 ? aside(p, h, e._cw) : 0); } }
       if (ray) { const k = 0.015 + al * 0.012; _l.copy(_o).applyMatrix4(_m).multiply(e._ws).sub(cn); _ld.copy(_o).add(_d).applyMatrix4(_m).multiply(e._ws).sub(cn).sub(_l); _ray.origin.copy(_l); _ray.direction.copy(_ld).normalize(); _b.min.set(-hx - k, -hy - k, -hz - k); _b.max.set(hx + k, hy + k, hz + k);
-        const hit = _b.containsPoint(_l) ? _hit.copy(_l) : _ray.intersectBox(_b, _hit); if (hit) { const t = hit.distanceTo(_l); if (t < 3.6 && t < wall + 0.02) { const e2 = k * 0.2; _b.min.set(-hx - e2, -hy - e2, -hz - e2); _b.max.set(hx + e2, hy + e2, hz + e2); const on = _b.containsPoint(_l) || _ray.intersectsBox(_b), q = (on ? 0.02 : 0.3) + t * 0.06 + Math.min(1, Math.sqrt(Math.max(0, off2)) / R) * 0.1 + Math.min(0.16, e.size * 0.2);      // (on: the beam's really on it, not just by it. A satsuma before the bowl it's in)
+        const hit = _b.containsPoint(_l) ? _hit.copy(_l) : _ray.intersectBox(_b, _hit); if (hit) { const t = hit.distanceTo(_l); if (t < Math.min(3.6, FAR) && t < wall + 0.02) { const e2 = k * 0.2; _b.min.set(-hx - e2, -hy - e2, -hz - e2); _b.max.set(hx + e2, hy + e2, hz + e2); const on = _b.containsPoint(_l) || _ray.intersectsBox(_b), q = (on ? 0.02 : 0.3) + t * 0.06 + Math.min(1, Math.sqrt(Math.max(0, off2)) / R) * 0.1 + Math.min(0.16, e.size * 0.2);      // (on: the beam's really on it, not just by it. A satsuma before the bowl it's in)
           if (q < c) c = q; } } }
       if (c > 1e8) continue; if (e === was) c -= 0.12; this.put('loose', e, null, c, gap, near); }
     // Teddy (from across the room as well: he comes to you)
-    const td = ptr && !h.teddy ? g.teddy : null; if (td && td.play.free && !(td.play.F.on && td.play.F.w.x)) { const dx = td.x - _o.x, dz = td.z - _o.z; if (dx * dx + dz * dz < 81) { _ray.origin.copy(_o); _ray.direction.copy(_d); const d = td.rayHit(_ray); if (d < 9 && d < wall + 0.15) this.put('teddy', td, null, 0.08 + d * 0.06 + (td.play.F.on ? 0.4 : 0) - (was === td ? 0.12 : 0), d, false); } }      // (while he's watching, whatever's by him comes first)
+    const td = ptr && !h.teddy && !wee ? g.teddy : null; if (td && td.play.free && !(td.play.F.on && td.play.F.w.x)) { const dx = td.x - _o.x, dz = td.z - _o.z; if (dx * dx + dz * dz < 81) { _ray.origin.copy(_o); _ray.direction.copy(_d); const d = td.rayHit(_ray); if (d < 9 && d < wall + 0.15) this.put('teddy', td, null, 0.08 + d * 0.06 + (td.play.F.on ? 0.4 : 0) - (was === td ? 0.12 : 0), d, false); } }      // (while he's watching, whatever's by him comes first)
     // the best one you can get at
     for (const e of T) { if (!e.k) break; const ok = this.ok(h, e); if (ok === false) continue; if (ok === null) { if (e.x !== was) return; } if ((e.k === 'loose' || e.k === 'item') && this.small && onIt(this.small, h, e.near ? e.d : 9)) break; A.k = e.k; A.x = e.x; A.H = e.H; A.d = e.d; A.near = e.near || e.d < 0.24; return; }
     A.k = A.x = A.H = null;

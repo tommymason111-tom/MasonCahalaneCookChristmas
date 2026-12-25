@@ -7,7 +7,7 @@
 //   room.doorTap(ray, maxDist)   -> true if a door was hit (nearer than maxDist) and toggled
 //   room.doorHands(hands)        each frame in VR: player.hands ({ pos: world Vector3, sq, sel }); grab a handle to swing a door
 //   room.fixedSpawns     [{ id, pos }]: particular foods / drinks at particular spots (the fridge's drinks)
-import { size as sizeOf, build as buildThing } from '../things.js';
+import { size as sizeOf, build as buildThing, parts as thingParts } from '../things.js';
 import { has, stand, instead } from './stand.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -139,13 +139,15 @@ export function shedDoor(scene, name, x, z, w, y0) {
 // door and the drinks' spots (for room.fixedSpawns)
 export function drinksFridge(k, scene, xb, z, y0) {
   const D = 0.55, W = 0.52, H = 0.84, xf = xb + D, BL = 0x151617;
+  const REAL = has('sb-shedfridge'); instead(k, 'sb-shedfridge', [xf, y0, z, Math.PI / 2], () => {
   k.box(D, 0.03, W, xb + D / 2, y0 + 0.015, z, BL); k.box(D, 0.03, W, xb + D / 2, y0 + H - 0.015, z, BL); for (const s of [-1, 1]) k.box(D, H, 0.03, xb + D / 2, y0 + H / 2, z + s * (W / 2 - 0.015), BL); k.box(0.03, H, W, xb + 0.015, y0 + H / 2, z, BL);
   k.box(0.008, H - 0.08, W - 0.08, xb + 0.035, y0 + H / 2, z, 0xe8eef2);                                    // the white inside back
   k.box(D - 0.06, 0.08, W - 0.04, xb + D / 2 - 0.03, y0 + 0.07, z, 0x2a2c2e);                                // the compressor's step
+  });
   const shelves = [y0 + 0.13, y0 + 0.3, y0 + 0.5], spots = [];      // (room over each for what's on it: cans, J2O, the tall lemonades)
-  for (const y of shelves) { for (let i = 0; i < 9; i++) k.box(D - 0.1, 0.004, 0.004, xb + D / 2, y, z - W / 2 + 0.05 + i * (W - 0.1) / 8, 0xc8ccd0); k.box(0.006, 0.006, W - 0.06, xf - 0.06, y, z, 0xc8ccd0);
+  for (const y of shelves) { if (!REAL) for (let i = 0; i < 9; i++) k.box(D - 0.1, 0.004, 0.004, xb + D / 2, y, z - W / 2 + 0.05 + i * (W - 0.1) / 8, 0xc8ccd0); if (!REAL) k.box(0.006, 0.006, W - 0.06, xf - 0.06, y, z, 0xc8ccd0);
     k.colliders.push({ min: new THREE.Vector3(xb + 0.03, 0, z - W / 2 + 0.03), max: new THREE.Vector3(xf - 0.04, y, z + W / 2 - 0.03) }); }
-  k.lamp(xb + 0.12, y0 + H - 0.06, z, 0xe8f4ff, 0.03, true); k.box(0.2, 0.01, 0.06, xb + 0.15, y0 + H - 0.035, z, 0xf4faff);
+  k.lamp(xb + 0.12, y0 + H - 0.06, z, 0xe8f4ff, 0.03, true); if (!REAL) k.box(0.2, 0.01, 0.06, xb + 0.15, y0 + H - 0.035, z, 0xf4faff);
   const rows = [['cokezero', 0.06], ['j20', 0.07], ['lemonade', 0.11], ['beercan', 0.06]];
   shelves.forEach((y, si) => { const [id, hh] = rows[si === 2 ? 2 : si], n = id === 'lemonade' ? 3 : 4; for (let i = 0; i < n; i++) spots.push({ id: si === 0 && i > 1 ? 'beercan' : id, pos: new THREE.Vector3(xf - 0.15, y + hh + 0.004, z - W / 2 + 0.09 + i * (W - 0.18) / (n - 1)) }); });
   for (let i = 0; i < 3; i++) spots.push({ id: ['beercan', 'cokezero', 'j20'][i], pos: new THREE.Vector3(xb + 0.2, y0 + 0.13 + 0.05, z - 0.12 + i * 0.12) });
@@ -155,6 +157,7 @@ export function drinksFridge(k, scene, xb, z, y0) {
     build: (add) => { const F = 0x1a1b1d; add(new THREE.BoxGeometry(W, 0.05, 0.03), F, [W / 2, 0.025, 0]); add(new THREE.BoxGeometry(W, 0.05, 0.03), F, [W / 2, H - 0.065, 0]);
       for (const u of [0.022, W - 0.022]) add(new THREE.BoxGeometry(0.045, H - 0.04, 0.03), F, [u, (H - 0.04) / 2, 0]);
       add(new THREE.BoxGeometry(0.02, 0.5, 0.03), 0xb8bcc0, [W - 0.04, (H - 0.04) / 2, 0.035]); } });
+  if (REAL && has('sb-shedfridge-door')) { for (const c of [...door.group.children]) { door.group.remove(c); c.geometry.dispose(); } for (const [g, m] of thingParts('sb-shedfridge-door')) { const o = new THREE.Mesh(g, m); o.position.x = W / 2; o.rotation.y = Math.PI; o.receiveShadow = !m.transparent; if (m.transparent) o.renderOrder = 3; door.group.add(o); } door.handleL.z = -0.05; }      // (its bar on the outside)
   k.blockers.push({ x0: xb, x1: xf, z0: z - W / 2, z1: z + W / 2, y1: y0 + H });
   return { door, spots };
 }

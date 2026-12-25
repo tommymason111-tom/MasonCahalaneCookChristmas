@@ -6,11 +6,10 @@
 // up on the same one show the same picture. However many are on, only one's painted at a time, fifteen or so a second between them, and only the ones you can see: four cost what one does. And you only hear the
 // nearest.
 import * as THREE from 'three';
-import { SHOWS, fuzz, badge } from './extras/telly_shows.js';
-import { Air, Tunes, cues, song, pic } from './extras/telly_air.js';
+import { Air, Tunes, cues, song, pic, shows } from './extras/telly_air.js';
 import { OURS } from './club_channels.js';
 
-const ALL = [...OURS, ...SHOWS], RATE = 0.066, V = () => new THREE.Vector3(), _d = V();
+let ALL = OURS, fuzz = null, badge = null; const RATE = 0.066, V = () => new THREE.Vector3(), _d = V();
 // each screen's corners, as the room was built (the building's metres): bottom left, bottom right, top right, top left, as you look at it; and where its first channel is
 const SETS = [
   { q: [[4.946, 1.468, -9.744], [6.582, 1.468, -9.744], [6.582, 2.378, -9.744], [4.946, 2.378, -9.744]], n: 0 },
@@ -21,7 +20,7 @@ const SETS = [
 export default class {
   constructor(C) { this.C = C; this.sets = []; this.wait = 0; this.next = 0; this.F = {}; this.seen = new Set(); this.T = new Tunes(); this.up = null; }
   async load() {
-    const C = this.C; for (const S of SETS) { const q = S.q.map(p => V().set(...p)), out = V().subVectors(q[1], q[0]).cross(V().subVectors(q[3], q[0])).normalize(), at = q.reduce((a, p) => a.add(p), V()).multiplyScalar(0.25), w = q[0].distanceTo(q[1]), h = q[0].distanceTo(q[3]);
+    const m = await shows(); ALL = [...OURS, ...m.SHOWS]; fuzz = m.fuzz; badge = m.badge; const C = this.C; if (C.dead) return; for (const S of SETS) { const q = S.q.map(p => V().set(...p)), out = V().subVectors(q[1], q[0]).cross(V().subVectors(q[3], q[0])).normalize(), at = q.reduce((a, p) => a.add(p), V()).multiplyScalar(0.25), w = q[0].distanceTo(q[1]), h = q[0].distanceTo(q[3]);
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(q.flatMap(p => p.clone().addScaledVector(out, 0.003).toArray())), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeBoundingSphere(); g.userData.keep = true;
       const s = { g, m: null, at, out, w, h, ch: S.n, n: S.n, on: false, T: null, world: C.world(at.x, at.y, at.z), wout: out.clone().transformDirection(C.group.matrixWorld) }; this.sets.push(s); const ry = Math.atan2(out.x, out.z);
       C.spot({ key: 'telly', at: at.toArray(), half: [w / 2, h / 2, 0.05], ry, far: 7.5, size: Math.min(w, h) * 0.32, word: () => s.on ? 'TELLY OFF' : 'TELLY ON', hint: 'Telly: trigger for on, and the next channel. Grip for off', use: (p, h, k) => { if (s.on && (k === 'sq' || k === 'button')) this.off(s); else this.go(s); } }); } }

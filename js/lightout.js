@@ -6,24 +6,34 @@
 //   - the air: every 40 cm, how much light from the sky and off the ground comes from each of the six ways. Cars, hedges, people and everything else are lit from it, and by the sun itself as always
 // So nothing out here works out the sky, the ground's glow or the five nearest lamps for every dot any more: it looks them up, once or twice.
 //   start(place), use(S, scene, ...), forget()    lightvol.js does all these with its own;   sharpen(renderer)   main.js, once everybody's in: the full-size pictures (not on a phone)
-import * as THREE from 'three'; import { fetch } from './line.js'; import { OUT } from './lightoutpacks.js'; import { PHONE } from './quality.js';
+import * as THREE from 'three'; import { fetch } from './line.js'; import { OUT } from './lightoutpacks.js'; import { PHONE } from './quality.js'; import { light as twinLight } from './levels/twin.js';
 
 // ---------------------------------------------------------------- in the shaders (put in by lightvol.js, in the middle of its own)
 // (xmU: the air's corner and one over its size; how low it starts, one over its height, its layers, how much of all this there is; how bright the air and the pictures; the near ground: where it is on the
 // picture, its middle and half its size; the far ground: where it is on the picture, its edges; which way the sun is; the sun out here, as much brighter and whiter than the one that comes in at the windows; the mood: MOOD below)
 export const OUT_PARS = `uniform sampler3D xmOutVol; uniform sampler2D xmOutPic; uniform vec4 xmU[ 10 ];
 #define xmE xmU[ 1 ]
+vec4 xmLate = vec4( 0.0 ); float xmLateO = 0.0;      // (a wall in the sun: where its air is, looked up only if somebody's shadow turns out to be on it)
 vec3 xmAir( const in vec3 q, const in float way ) { return texture( xmOutVol, vec3( q.xy, ( way + clamp( q.z, 0.5 / xmE.z, 1.0 - 0.5 / xmE.z ) ) / 6.0 ) ).rgb; }
 // (what's seen in a wet road: the sky, paler low down, the houses over the way along the bottom of it, and the sun)
 vec3 xmSkyIn( const in vec3 r ) { return mix( vec3( 0.46, 0.46, 0.45 ), vec3( 0.15, 0.18, 0.23 ), smoothstep( 0.08, 0.75, r.y ) ) * mix( 0.35, 1.0, smoothstep( 0.04, 0.24, r.y ) ) + vec3( 1.5, 1.2, 0.85 ) * pow( saturate( dot( r, xmU[ 7 ].xyz ) ), 40.0 ); }
 `;
-export const OUT_AIR = `    if ( xmE.w > 0.0 && ( xmOut || ! xmFlat ) ) { o = xmE.w * ( 1.0 - min( 1.0, s.a * 2.02 ) ); if ( o > 0.004 ) { vec3 e = vec3( ( xmW.xz + xmF.xz * 0.25 - xmU[ 0 ].xy ) * xmU[ 0 ].zw, sqrt( clamp( ( xmW.y + xmF.y * 0.1 - xmE.x ) * xmE.y, 0.0, 1.0 ) ) );
-        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / ( w.x + w.y + w.z ) );
+export const OUT_AIR = `    if ( xmE.w > 0.0 && ( xmOut || ! xmFlat ) ) { o = xmE.w * ( 1.0 - min( 1.0, s.a * 2.02 ) );
+#if NUM_HEMI_LIGHTS == 2
+        o *= osOut;      // (Sandy Bay: it's got its own way of telling indoors from out, and this is only round Nan's. There's the plain light of the sky over the rest of the park: levels/outsun.js)
+#endif
+        if ( o > 0.004 ) { vec3 e = vec3( ( xmW.xz + xmF.xz * 0.25 - xmU[ 0 ].xy ) * xmU[ 0 ].zw, sqrt( clamp( ( xmW.y + xmF.y * 0.1 - xmE.x ) * xmE.y, 0.0, 1.0 ) ) );
+#if NUM_HEMI_LIGHTS == 2
+        o *= 1.0 - smoothstep( 0.42, 0.5, max( abs( e.x - 0.5 ), abs( e.y - 0.5 ) ) );
+#endif
+        if ( xmOut ) w = step( 0.5, xmF * xmF );      // (a wall or the ground faces one way: one look at the air, not three. Its bumps are in its picture's own light, below)
+        if ( xmOut && vXmLm.x > - 1.5 ) { xmLate = vec4( e, 1.0 + dot( w, vec3( 0.0, 2.0, 4.0 ) + step( xmF, vec3( 0.0 ) ) ) ); xmLateO = o; } else {
+        if ( w.x > 0.0 ) xmO += w.x * xmAir( e, xmN.x < 0.0 ? 1.0 : 0.0 ); if ( w.y > 0.0 ) xmO += w.y * xmAir( e, xmN.y < 0.0 ? 3.0 : 2.0 ); if ( w.z > 0.0 ) xmO += w.z * xmAir( e, xmN.z < 0.0 ? 5.0 : 4.0 ); xmO *= xmU[ 9 ].xyz * ( o * xmU[ 2 ].x / max( w.x + w.y + w.z, 0.01 ) ); }
         xmTint = mix( vec3( 1.0 ), xmU[ 8 ].xyz, o ); material.diffuseColor = mix( vec3( dot( material.diffuseColor, vec3( 0.27, 0.60, 0.13 ) ) ), material.diffuseColor, 1.0 - 0.24 * o ); } }`;
 export const OUT_FLAT = `    if ( xmOut ) { bool ground = vXmLm.x < - 1.5; vec2 u = abs( vXmLm ), g = clamp( xmW.xz, xmU[ 6 ].xy, xmU[ 6 ].zw ); if ( ground ) u = all( lessThan( abs( g - xmU[ 4 ].xy ), xmU[ 4 ].zw ) ) ? xmU[ 3 ].xy + g * xmU[ 3 ].zw : xmU[ 5 ].xy + g * xmU[ 5 ].zw;
-      vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * xmU[ 9 ].xyz * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, vec3( - 0.40, 0.45, - 0.44 ) ), 0.35, 1.9 ) );
+      vec4 c = texture2D( xmOutPic, u ); vec3 p = c.rgb * xmU[ 9 ].xyz * ( xmU[ 2 ].y * clamp( 1.0 + xmU[ 2 ].z * dot( xmN - xmF, xmU[ 7 ].xyz * vec3( 0.646, 1.13, 0.646 ) ), 0.35, 1.9 ) );
       // (where the sun gets to: only there's anybody's shadow worked out as you play)
-      xmSun = 0.0; xmPeople = ground ? dot( p, vec3( 1.0 ) ) > 1.06 * dot( xmO, vec3( 1.0 ) ) : vXmLm.x > 0.0; xmDim = mix( p, min( p, xmO ), o ) * xmE.w; s = vec4( p, 1.0 ); xmK = xmE.w;
+      xmSun = 0.0; xmPeople = ground ? dot( p, vec3( 1.0 ) ) > 1.06 * dot( xmO, vec3( 1.0 ) ) : vXmLm.x > 0.0; xmDim = ( ground ? mix( p, min( p, xmO ), o ) : p ) * xmE.w; s = vec4( p, 1.0 ); xmK = xmE.w;
       if ( ground && c.a < 0.98 ) { float q = 1.0 - c.a; vec3 V = xmT * geometryViewDir, n = normalize( mix( xmN, xmF, 0.35 + 0.6 * smoothstep( 0.5, 0.95, q ) ) ); xmShine = xmSkyIn( reflect( - V, n ) ) * xmU[ 9 ].xyz * ( ( 0.02 + 0.98 * pow( 1.0 - saturate( dot( V, n ) ), 5.0 ) ) * q * xmE.w ); } }`;
 
 // ---------------------------------------------------------------- the files
@@ -44,8 +54,8 @@ async function air(d, pace) { const { gl } = Z.S, a = d.j.air, [nx, ny, nz] = a.
 // The ground's only marked: it's laid on by where it is
 const kindOf = (o) => (Array.isArray(o.material) ? o.material[0] : o.material), whole = (a) => (!a.normalized ? 1 : a.array instanceof Int16Array ? 1 / 32767 : a.array instanceof Uint16Array ? 1 / 65535 : a.array instanceof Int8Array ? 1 / 127 : a.array instanceof Uint8Array ? 1 / 255 : 1), G = 0.004, LO = -62, M = 31000, LOW = 0.05;
 async function dress(root, step, j) { const W = j.w, H = j.h, CH = j.charts, GROUND = CH.length, at = new Uint16Array(M * 6), lists = [null], bb = new THREE.Box3(), all = []; let t0 = performance.now(), n = 0;
-  CH.forEach((c, id) => { const i = Math.floor((c[2] - LO) / G); for (const q of [i - 1, i, i + 1]) { const k = (c[0] * 2 + (c[1] > 0 ? 0 : 1)) * M + q; if (!at[k]) { at[k] = lists.length; lists.push([]); } lists[at[k]].push(id); } }); const room = (x, z) => j.rooms.some(r => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
-  root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && o.geometry && o.geometry.attributes.position && o.geometry.attributes.normal && !kindOf(o).isMeshBasicMaterial && !kindOf(o).isShaderMaterial) all.push(o); });
+  CH.forEach((c, id) => { const i = Math.floor((c[2] - LO) / G); for (const q of [i - 1, i, i + 1]) { const k = (c[0] * 2 + (c[1] > 0 ? 0 : 1)) * M + q; if (!at[k]) { at[k] = lists.length; lists.push([]); } lists[at[k]].push(id); } }); const RX = [Math.min(...j.rooms.map(r => r[0])) - 1, Math.max(...j.rooms.map(r => r[2])) + 1], room = (x, z) => j.rooms.some(r => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
+  root.updateMatrixWorld(true); root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && o.geometry && o.geometry.attributes.position && o.geometry.attributes.normal && !kindOf(o).isMeshBasicMaterial && !kindOf(o).isShaderMaterial && kindOf(o).name !== 'park') all.push(o); });
   for (const o of all) { const g = o.geometry, pa = g.attributes.position, na = g.attributes.normal, old = g.attributes.xmLm; if (g.userData.xmOut || pa.isInterleavedBufferAttribute || na.isInterleavedBufferAttribute || !pa.array || !pa.array.length || !na.array || !na.array.length) continue; let moves = false; for (let p = o; p; p = p.parent) if (p.userData && (p.userData.live || p.userData.loose)) { moves = true; break; } if (moves) continue;
     if (!g.boundingBox) g.computeBoundingBox(); bb.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (bb.max.x - bb.min.x < 0.3 && bb.max.z - bb.min.z < 0.3 && bb.max.y - bb.min.y < 0.3) continue;
     const was = old && old.array, pp = pa.array, ps = pa.itemSize, pk = whole(pa), nn = na.array, ns = na.itemSize, e = o.matrixWorld.elements, cnt = pa.count, I = g.index ? g.index.array : null, T = Math.floor((I ? I.length : cnt) / 3), way = new Int8Array(cnt).fill(-2), on = new Int16Array(T).fill(-1), X = [new Float32Array(cnt), new Float32Array(cnt), new Float32Array(cnt)]; let got = 0;
@@ -53,25 +63,26 @@ async function dress(root, step, j) { const W = j.w, H = j.h, CH = j.charts, GRO
       if (w >= 0) { const u = pp[i * ps] * pk, v = pp[i * ps + 1] * pk, s = pp[i * ps + 2] * pk; X[0][i] = e[0] * u + e[4] * v + e[8] * s + e[12]; X[1][i] = e[1] * u + e[5] * v + e[9] * s + e[13]; X[2][i] = e[2] * u + e[6] * v + e[10] * s + e[14]; } return way[i] = w; };
     for (let i = 0; i < T; i++) { if ((i & 4095) === 4095 && step && performance.now() - t0 > 8) { await step(); t0 = performance.now(); } const a = I ? I[i * 3] : i * 3, w = way[a] === -2 ? face(a) : way[a]; if (w < 0) continue; const m = w >> 1, A = X[m], here = A[a], k = Math.floor((here - LO) / G); if (k < 0 || k >= M) continue; const low = w === 2 && ((here < LOW && here > -LOW) || o.userData.lying), li = at[w * M + k]; if (!li && !low) continue;
       const q = I ? I[i * 3 + 1] : i * 3 + 1, s = I ? I[i * 3 + 2] : i * 3 + 2; if ((way[q] === -2 ? face(q) : way[q]) !== w || (way[s] === -2 ? face(s) : way[s]) !== w || Math.abs(A[q] - here) > 0.001 || Math.abs(A[s] - here) > 0.001) continue; if (was && (was[a * 2] || was[q * 2] || was[s * 2])) continue;      // (it's on the rooms' pictures already)
-      if (low) { if (!room((X[0][a] + X[0][q] + X[0][s]) / 3, (X[2][a] + X[2][q] + X[2][s]) / 3)) { on[i] = GROUND; got++; } continue; }
+      if (low) { if (Math.max(X[0][a], X[0][q], X[0][s]) > RX[1] || Math.min(X[0][a], X[0][q], X[0][s]) < RX[0] || !room((X[0][a] + X[0][q] + X[0][s]) / 3, (X[2][a] + X[2][q] + X[2][s]) / 3)) {      // (a lawn laid right under the house in one piece is still a lawn)
+        on[i] = GROUND; got++; } continue; }
       const U = X[m === 0 ? 1 : 0], V = X[m === 2 ? 1 : 2], u0 = Math.min(U[a], U[q], U[s]) + 0.003, u1 = Math.max(U[a], U[q], U[s]) - 0.003, v0 = Math.min(V[a], V[q], V[s]) + 0.003, v1 = Math.max(V[a], V[q], V[s]) - 0.003; let best = -1, size = 1e9; for (const id of lists[li]) { const c = CH[id]; if (Math.abs(here - c[2]) < 0.0022 && u0 > c[3] && u1 < c[5] && v0 > c[4] && v1 < c[6]) { const z = (c[5] - c[3]) * (c[6] - c[4]); if (z < size) { size = z; best = id; } } } if (best >= 0) { on[i] = best; got++; } }
     g.userData.xmOut = true; if (!got) continue; const whose = new Int16Array(cnt).fill(-1); if (I) for (let go = true, k = 0; go && k < 12; k++) { go = false; whose.fill(-1); for (let i = 0; i < T; i++) for (let c = 0; c < 3; c++) { const v = I[i * 3 + c]; if (whose[v] === -1) whose[v] = on[i]; else if (whose[v] !== on[i]) whose[v] = -2; if (on[i] < 0) whose[v] = -2; } for (let i = 0; i < T; i++) if (on[i] >= 0 && (whose[I[i * 3]] < 0 || whose[I[i * 3 + 1]] < 0 || whose[I[i * 3 + 2]] < 0)) { on[i] = -1; got--; go = true; } }      // (corners shared with something that isn't on the same one: neither is)
     else for (let i = 0; i < T; i++) whose[i * 3] = whose[i * 3 + 1] = whose[i * 3 + 2] = on[i];
     if (got <= 0) continue; const lm = new Int16Array(cnt * 2); if (was) lm.set(was); for (let i = 0; i < cnt; i++) { if (whose[i] === GROUND) { lm[i * 2] = lm[i * 2 + 1] = -32767; continue; } const c = CH[whose[i]]; if (!c) continue; const m = c[0], u = X[m === 0 ? 1 : 0][i], v = X[m === 2 ? 1 : 2][i]; lm[i * 2] = (Math.round((c[7] + (u - c[3]) / (c[5] - c[3]) * c[9]) / W * 16383.5) || 1) * (c[11] ? 1 : -1); lm[i * 2 + 1] = -(Math.round((c[8] + (v - c[4]) / (c[6] - c[4]) * c[10]) / H * 16383.5) || 1); }
-    n += got; g.setAttribute('xmLm', new THREE.BufferAttribute(lm, 2, true)); if (step && performance.now() - t0 > 8) { await step(); t0 = performance.now(); } }
+    n += got; g.setAttribute('xmLm', new THREE.BufferAttribute(twinLight(g, lm), 2, true)); if (step && performance.now() - t0 > 8) { await step(); t0 = performance.now(); } }
   return n; }
 // told to each shader the first time it's used, and again when anything changes (lightvol.js tell())
 function tell(p, gl) { let u = p.xmOutAt; if (!u) { u = p.xmOutAt = { U: gl.getUniformLocation(p, 'xmU') }; const a = gl.getUniformLocation(p, 'xmOutPic'), b = gl.getUniformLocation(p, 'xmOutVol'); if (a) gl.uniform1i(a, PIC); if (b) gl.uniform1i(b, VOL); } if (u.U) gl.uniform4fv(u.U, Z.U); }
 // before anything's drawn: two empty pictures in their places
 export function install(S) { Z.S = S; S.more = tell; const one = new Uint8Array(4); Z.none = [raw(S.gl.TEXTURE_2D, PIC, g => g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one)), raw(S.gl.TEXTURE_3D, VOL, g => g.texImage3D(g.TEXTURE_3D, 0, g.RGBA8, 1, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, one))]; Z.pic = Z.none[0]; Z.vol = Z.none[1]; }
 // (in real light their old colours are too strong, and black paint's never quite black: how much of each is left)
-const COLOURS = { astro: [1.06, 0.81, 0.92], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95] };
+const COLOURS = { astro: [1.06, 0.81, 0.92], grass: [1.1, 0.86, 1.15], frost: [1.16, 0.92, 0.84], brick: [0.84, 1.06, 1.16], pave: [0.88, 1.06, 1.12], drive: [1.02, 1.0, 0.95], boardb: [2.3, 2.3, 2.4], shed: [1.9, 1.9, 1.95], cdeck: [2.5, 2.35, 2.1], turf: [1.06, 1.32, 0.5], lawn: [1.06, 1.32, 0.5] };
 // put on the chip, every wall and bit of ground told where it is on the pictures, then faded up
 export async function use(S, scene, { step = null, fade = 0 } = {}) { const f = Z.F; if (!f || f.used) return false; let d; try { d = await f.in; } catch (e) { return false; } if (Z.F !== f || f.used) return false; f.used = true; const { j } = d, T0 = performance.now(), n = j.near, r = j.far, a = j.air.box, still = () => Z.F === f;
   const on = await dress(scene, step, j); if (!still()) return false;
   scene.traverse(q => { const m = q.isMesh && !Array.isArray(q.material) ? q.material : null, c = m && COLOURS[m.userData.surf]; if (c && !m.userData.muted) { m.userData.muted = true; m.color.r *= c[0]; m.color.g *= c[1]; m.color.b *= c[2]; } });
   const pic = await pictures(d, step, still); if (!pic) return false; const vol = await air(d, step); if (!still()) { S.gl.deleteTexture(pic); S.gl.deleteTexture(vol); return false; } d.buf = null; Z.pic = pic; Z.vol = vol; onto(S.gl.TEXTURE_2D, PIC, pic); onto(S.gl.TEXTURE_3D, VOL, vol); Z.j = j;
-  const lay = (q) => { const sx = q[6] / j.w / (q[2] - q[0]), sz = q[7] / j.h / (q[3] - q[1]); return [q[4] / j.w - q[0] * sx, q[5] / j.h - q[1] * sz, sx, sz]; }, m = 0.06, sun = Z.sun || [-0.6179, 0.3986, -0.6777];
+  const lay = (q) => { const sx = q[6] / j.w / (q[2] - q[0]), sz = q[7] / j.h / (q[3] - q[1]); return [q[4] / j.w - q[0] * sx, q[5] / j.h - q[1] * sz, sx, sz]; }, m = 0.06, sun = j.sunDir || [-0.6179, 0.3986, -0.6777];
   Z.U.set([a[0], a[2], 1 / (a[1] - a[0]), 1 / (a[3] - a[2]), a[4], 1 / a[5], j.air.n[1], 0, j.air.k, j.k, 1.0, 0, ...lay(n), (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, (n[2] - n[0]) / 2 - m, (n[3] - n[1]) / 2 - m, ...lay(r), r[0] + 0.2, r[1] + 0.2, r[2] - 0.2, r[3] - 0.2, ...sun, 0, ...(j.sun || [1, 1, 1]), 0]);
   Z.want = 1; Z.fade = fade; Z.U[7] = fade ? 0 : 1; S.changed(); Z.times = { use: Math.round(performance.now() - T0), flat: on }; if (Z.wait) { const w = Z.wait; Z.wait = null; w(); } return true; }
 // the colour all of it's multiplied by: white, but for the time in the dream when the light goes funny (show_dusk.js; tewkes.js hands it on)

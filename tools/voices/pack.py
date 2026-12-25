@@ -3,7 +3,7 @@
 # A pack: 4 bytes (how long the list is), the list as JSON { clips: {line's id: [where, how many bytes, how long in ms]}, swap: [[lines they've no clip of], [what they've got that'll do as well]] }, then the clips, each a whole mp3 of its own (js/xmas/npcvoice.js cuts out the one it wants).
 import subprocess, os, sys, json, struct, re, numpy as np
 from concurrent.futures import ProcessPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); D = sys.argv[1]; R = 44100; W = 441; LOUD = -17.5
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); D = sys.argv[1]; R = 44100; W = 441; LOUD = -17.5; TABLE = os.environ.get('TABLE', 'table.json'); END = '' if TABLE == 'table.json' else '_' + TABLE[:-5]      # (TABLE=rude.json: the swearing, in packs of its own: hettie_rude.bin)
 def hs(s):      # (js/voices.js lineHash)
     h = 0x811c9dc5; s = re.sub(r'\s+', ' ', s.strip()).encode('utf-16-le')
     for i in range(0, len(s), 2): h = ((h ^ (s[i] | s[i + 1] << 8)) * 0x01000193) & 0xffffffff
@@ -23,7 +23,9 @@ def runs(q):
         yield i, j, q[i]; i = j
 def one(a):
     o, src, dst = a; n = f"{o['who']}_{o['id']}"
-    a = rd(src); a -= a.mean(); e = env(a); k = np.convolve(e, np.ones(3) / 3, 'same'); th = max(k.max() * .025, 2e-4); on = np.where(k > th)[0]
+    a = rd(src)
+    if o.get('keep'): a = np.concatenate([np.concatenate([a[int(p * R):int(q * R)], np.zeros(int(.2 * R), np.float32)]) for p, q in o['keep']])      # (just these bits of it, from when to when: some came with a long wait, or a moan on the end)
+    a -= a.mean(); e = env(a); k = np.convolve(e, np.ones(3) / 3, 'same'); th = max(k.max() * .025, 2e-4); on = np.where(k > th)[0]
     # a click or a breath a good way before the first word, or after the last, isn't part of it: a bit of sound under 50 ms with a third of a second of nothing round it goes
     q = k > th; S = [(i, j) for i, j, v in runs(q) if v]
     while len(S) > 1 and S[0][1] - S[0][0] < 6 and S[1][0] - S[0][1] > 30: S.pop(0)
@@ -47,7 +49,7 @@ def one(a):
     bad = [w for w, x in (('fast', rate > 8.2), ('slow', rate < 1.7 and beats > 2 or beats <= 2 and t > 1.9), ('hush', quiet > .4), ('gap', gap > 1.2), ('flat', np.abs(b).max() < .3)) if x]
     return dict(n=n, who=o['who'], id=o['id'], raw=round(len(a) / R, 2), t=round(t, 3), start=round(i0 / R, 2), loud=round(lufs(b), 1), peak=round(float(np.abs(b).max()), 2), pitch=round(float(np.median(P))) if P else 0, rate=round(rate, 1), quiet=round(quiet, 2), gap=round(gap, 2), bad=bad, say=say)
 if __name__ == '__main__':
-    T = json.load(open(H + '/table.json')); who = sys.argv[2:]; os.makedirs(D + '/cut', exist_ok=True); os.makedirs(ROOT + '/assets/voices', exist_ok=True)
+    T = json.load(open(H + '/' + TABLE)); who = sys.argv[2:]; os.makedirs(D + '/cut', exist_ok=True); os.makedirs(ROOT + '/assets/voices', exist_ok=True)
     A = []; seen = set()
     for o in T['lines']:
         n = f"{o['who']}_{o['id']}"; f = f'{D}/raw/{n}.mp3'
@@ -67,6 +69,6 @@ if __name__ == '__main__':
         for i in L: c = open(f"{D}/cut/{i['n']}.mp3", 'rb').read(); ix[i['id']] = [len(body), len(c), round(i['t'] * 1000)]; body += c
         text = {hs(o['line']): o['line'] for o in T['lines'] if o['who'] == w}; own = lambda k: [o['line'] for o in T['lines'] if o['who'] == w and o['bank'] == T['own'].get(k) and o['id'] in ix]
         swap = [[[h for h in L2 if h not in ix], [text[h] for h in L2 if h in ix] or own(k)] for k, L2 in T['sets'].items()]
-        j = json.dumps({'clips': ix, 'swap': [s for s in swap if s[0] and s[1]]}, separators=(',', ':')).encode(); p = struct.pack('<I', len(j)) + j + body; open(f'{ROOT}/assets/voices/{w}.bin', 'wb').write(p); size += len(p); g = lambda k: sorted(i[k] for i in L); z = g('pitch')
+        j = json.dumps({'clips': ix, 'swap': [s for s in swap if s[0] and s[1]]}, separators=(',', ':')).encode(); p = struct.pack('<I', len(j)) + j + body; open(f'{ROOT}/assets/voices/{w}{END}.bin', 'wb').write(p); size += len(p); g = lambda k: sorted(i[k] for i in L); z = g('pitch')
         print(f"{w:8s} {len(L):3d} clips {sum(g('t')):6.1f}s {len(p) // 1024:4d} KB  pitch {z[len(z) // 2]}  loud {g('loud')[0]} to {g('loud')[-1]}  peak {g('peak')[-1]}  a second: {sum(i['rate'] for i in L) / len(L):.1f} beats")
     print(len(I), 'clips', round(sum(i['t'] for i in I)), 's', round(size / 1e6, 2), 'MB'); [print('LOOK', *i['bad'], i['n'], i['t'], 's rate', i['rate'], 'gap', i['gap'], 'quiet', i['quiet'], '|', i['say']) for i in I if i['bad']]

@@ -18,7 +18,8 @@ export const WIND = {
   nudge: { value: new THREE.Vector4(0, 0, 0, 0) },         // the Christmas tree: x, z, how hard it's being brushed (0..1), its radius
 };
 
-const GLSL = /* glsl */`
+// (BLOWN: xmWind(where, how far it sways and shivers), for materials of their own: greens.js)
+export const BLOWN = /* glsl */`
 uniform float uXmT; uniform vec2 uXmD; uniform float uXmS; uniform float uXmDr; uniform vec4 uXmN;
 vec3 xmWind(vec3 wp, vec2 aw) {
   float t = uXmT;
@@ -38,7 +39,7 @@ vec3 xmWind(vec3 wp, vec2 aw) {
 function patch(sh, mode, opts) {
   Object.assign(sh.uniforms, { uXmT: WIND.time, uXmD: WIND.dir, uXmS: WIND.strength, uXmDr: WIND.draught, uXmN: WIND.nudge });
   if (mode === 'height') sh.uniforms.uXmH = { value: new THREE.Vector4(opts.y0 ?? 0, opts.y1 ?? 1.5, opts.sway ?? 0.02, opts.flutter ?? 0.006) };
-  let head = GLSL + (mode === 'attr' ? '\nattribute vec2 aWind;' : '\nuniform vec4 uXmH;');
+  let head = BLOWN + (mode === 'attr' ? '\nattribute vec2 aWind;' : '\nuniform vec4 uXmH;');
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + head).replace('#include <begin_vertex>', `#include <begin_vertex>
   {
     vec4 xmWp = vec4(transformed, 1.0);
