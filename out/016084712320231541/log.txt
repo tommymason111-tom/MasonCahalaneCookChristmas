@@ -1,0 +1,2 @@
+c_new4 15s bmw CARD 37..61 left, -18..0 up, 0.8 m | sat nav 19..36 left, -18..-8 up, 0.8 m | turbo 30..53 left, -49..-18 up, 0.6 m | wheel -21..21 left, -50..-14 up, 0.5 m | switch -31..-20 left, -24..-17 up, 0.7 m | straight ahead -25..25 left, -12..15 up, 0 m | IN THE WAY OF: nothing | eyes off by 0.00
+c_new4 31s PROBLEMS 1 warning sharper: strips could not be checked
