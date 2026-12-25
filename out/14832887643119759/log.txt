@@ -1,6 +1,0 @@
-ao_iphone_sandybay 18s kinds in: 1 2 3 stage 9
-ao_iphone_sandybay 18s   kind 2 knocked: ms 24 own 7 drawing 16, K.update 1.7 | shapes 2 | shaders 138:depth,highp,srgb-lin
-ao_iphone_sandybay 18s kind 2 : quiet pictures most 12, getting ready 0 pictures, most 0; the knock 16.7 + its picture 24 = 40 ms
-ao_iphone_sandybay 18s kind 1 : quiet pictures most 13, getting ready 0 pictures, most 0; the knock 12.4 + its picture 12 = 25 ms
-ao_iphone_sandybay 18s kind 3 : quiet pictures most 11, getting ready 0 pictures, most 0; the knock 7.6 + its picture 10 = 18 ms
-ao_iphone_sandybay 18s PROBLEMS 1 warning sharper: strips could not be checked
