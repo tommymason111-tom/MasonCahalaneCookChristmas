@@ -1,2 +1,4 @@
 E1e 19s SAYS sharper: strips could not be checked
 E1e 86s new medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"1.8","first bad guy":"1.8","army":"9.4","five":"9.8"}; now 8 bad, round run, broke false, warmed going, stages files 0, mighty 0, bad guys 22525, shaders 5365; pictures 1227, usual 16.0 one in 100 38.4
+E1e 188s old medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"7.7","first bad guy":"7.7","army":"51.1","five":"51.5"}; now 5 bad, round run, broke false, warmed going, stages files 0, mighty 0; pictures 2713, usual 11.1 one in 100 26.3
+E1e 189s PROBLEMS 1 warning sharper: strips could not be checked
