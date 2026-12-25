@@ -7,9 +7,10 @@
 //
 //   const A = Away.of(E)
 //   await A.prepare(place, breath)  in your load(): ground, solid things and shaders all worked out ahead, so nothing stops when you go (breath: asked now and then, to stop for the next picture)
-//   A.go(place, { done, wait })   true if you're on your way. Then place.here(A) (put the people where you want them: A.stand, A.sit), and done()
+//   A.go(place, { done, wait, at, out, hold, back })   true if you're on your way. Then place.here(A) (put the people where you want them: A.stand, A.sit), and done()
 //                                 (wait: it isn't quite made yet. Asked once it's dark, every picture: the place, null (not yet: it stays dark), or false (it's not coming: the light's back, and you've gone nowhere))
-//   A.home({ now, done })         back again (now: this instant, no fade: a restart, the headset coming off). place.left(A) first
+//                                 (at: () => { x, z, yaw } or { x, z, turn }: come in here instead of at its start, facing yaw, or turned by so much from the way you're facing. out, hold, back: the seconds it takes to go dark, stays dark and is light again)
+//   A.home({ now, done, to, out, hold, back })   back again (to: the same as at, in the house. Or it's where you were stood) (now: this instant, no fade: a restart, the headset coming off). place.left(A) first
 //   A.on                          the place you're at, or null           A.busy   on the way
 //
 //   a place is:
@@ -32,7 +33,7 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Away {
   static of(E) { return E.away || (E.away = new Away(E)); }
-  constructor(E) { this.E = E; this.g = E.g; this.on = null; this.busy = false; this.n = 0; this.x = this.z = 0; this.log = null; this.folk = []; this.hid = []; this.keep = new Set(); this.before = new Set(); this.house = []; this.todo = null; this.k = 0; this.sheet = null; this.places = []; }
+  constructor(E) { this.E = E; this.g = E.g; this.on = null; this.busy = false; this.n = 0; this.x = this.z = 0; this.log = null; this.folk = []; this.hid = []; this.keep = new Set(); this.before = new Set(); this.house = []; this.todo = null; this.k = 0; this.sheet = null; this.places = []; this.took = new Set(); }
   get xr() { return this.g.renderer.xr.isPresenting; }
 
   // ---------------------------------------------------------------- ahead of time
@@ -50,15 +51,15 @@ export class Away {
   local(x, z, out = _w) { return out.set(x - this.x, 0, z - this.z); }
 
   // ---------------------------------------------------------------- there
-  go(P, { done, wait } = {}) {
+  go(P, { done, wait, at, out, hold, back } = {}) {
     if ((!wait && !(P && P.ready)) || this.on || this.busy || this.E.calm) return false; this.busy = true; for (const [o, s] of [...this.E.on]) if (s.kind === 'size') this.E.stop(o);      // (your own size first: nobody goes through the wardrobe as big as a mince pie)
-    this.cover(() => { this.busy = false; if (wait && !(P = wait())) return; try { this.leave(P); } catch (e) { console.warn('away', e); if (this.log) this.back(); return; } if (done) done(); }, wait && (() => wait() === null)); return true;
+    this.cover(() => { this.busy = false; if (wait && !(P = wait())) return; try { this.leave(P, at ? at() : P.start); } catch (e) { console.warn('away', e); if (this.log) this.back(); return; } if (done) done(); }, wait && (() => wait() === null), { out, hold, back }); return true;
   }
   // (one thing changed, and how to change it back)
   put(o, k, v) { if (!o) return; const d = Object.getOwnPropertyDescriptor(o, k); this.log.push(() => { if (d) Object.defineProperty(o, k, d); else delete o[k]; }); Object.defineProperty(o, k, { value: v, writable: true, configurable: true, enumerable: true }); }
   undo(fn) { this.log.push(fn); }
-  leave(P) {
-    const g = this.g, p = g.player, R = g.room, S = g.scene, I = g.items, L = g.loose, X = this.x = P.x, Z = this.z = P.z; this.empty(); this.log = [];
+  leave(P, at = P.start) {
+    const g = this.g, p = g.player, R = g.room, S = g.scene, I = g.items, L = g.loose, X = this.x = P.x, Z = this.z = P.z, T = this.took; T.clear(); for (const h of [...p.hands, p.flatHolder]) if (h && h.held && !h.held.dead && !h.held.stick && !h.held.bar && !h.held.tiny) T.add(h.held); this.empty(T); this.log = [];      // (T: the food in your hands comes with you)
     // (whatever they were all in the middle of at home is over first: a food fight, a party, squeezing in for a picture, being wrapped up)
     if (g.fight) g.fight.stop(true); for (const n of ['party', 'selfie']) { const it = this.E.by[n]; if (it && this.E.on.has(it)) this.E.stop(it); } { const w = this.E.by.wrap; if (w && w.held) { w.letGo(true); for (const p of [...w.on]) w.unbox(p, true); } }
     this.was = { x: p.head.x, z: p.head.z, rot: p.rig.rotation.y, yaw: p.flatYaw, pitch: p.flatPitch };
@@ -67,7 +68,7 @@ export class Away {
     // the ground, what's solid, the way about
     for (const k in P.room) this.put(R, k, P.room[k]); this.put(FLOOR, 'at', P.room.floorAt); if (g.crumbs) this.put(g.crumbs, 'floor', P.room.floorAt); this.put(S.userData, 'home', undefined);
     // the food and the loose things wait where they are (even something half way through the air)
-    if (I) { this.put(I, 'items', []); this.put(I, 'respawnQueue', []); this.put(I, 'minFood', 0); this.put(I, 'queueRespawn', () => {}); } if (L) this.put(L, 'flying', new Set());
+    if (I) { this.put(I, 'items', [...T]); this.put(I, 'respawnQueue', []); this.put(I, 'minFood', 0); this.put(I, 'queueRespawn', () => {}); } if (L) this.put(L, 'flying', new Set());
     if (g.tubs) this.put(g.tubs, 'update', () => {});      // (or it'd find Nan's chocolates gone, and put another tub out every time you go)
     // the physics: its walls and its ceiling are taken well out of the way, and there's ground to land on
     const phys = g.physics; if (phys) { for (const b of phys.world.bodies) { const s = b.shapes[0]; if (!s || s.type !== 2 || b.type !== 2) continue; const n = b.quaternion.vmult({ x: 0, y: 0, z: 1 }); if (n.y > 0.5) continue; const { x, y, z } = b.position; b.position.set(x - n.x * 1e5, y - n.y * 1e5, z - n.z * 1e5); b._pl = undefined; b.aabbNeedsUpdate = true; this.undo(() => { b.position.set(x, y, z); b._pl = undefined; b.aabbNeedsUpdate = true; }); }
@@ -77,22 +78,23 @@ export class Away {
     if (g.seats) { const had = g.seats.list.splice(0); g.seats.list.push(...P.seat); this.undo(() => { g.seats.list.length = 0; g.seats.list.push(...had); }); }
     if (td) { if (td.freeLisa) td.freeLisa(); td.carriedBy = null; td.stop && td.stop(); this.put(td, 'spots', P.room.nav.sampleSpots(20, 1.6)); }
     // what's drawn, and you
-    S.add(P.root); P.root.visible = true; this.undo(() => S.remove(P.root)); this.on = P; this.stand1(X + P.start.x, Z + P.start.z, P.start.yaw);
+    S.add(P.root); P.root.visible = true; this.undo(() => S.remove(P.root)); this.on = P; this.stand1(X + at.x, Z + at.z, at.yaw, null, at.turn);
     if (P.folk === false) this.folk.length = 0; let i = 0; for (const f of this.folk) { const a = i++ / Math.max(1, this.folk.length) * 6.283; this.stand(f.c, P.start.x + Math.sin(a) * 2.2, P.start.z + Math.cos(a) * 2.2, a + Math.PI); }      // (round about you, unless the place knows better)
     if (P.here) P.here(this);
     if (td && this.folk.length) { const l = g.cast.find(c => c.id === 'lisa'); td.place((l ? l.rag.root.x : X + P.start.x) + 0.8, (l ? l.rag.root.z : Z + P.start.z) - 0.6); td.setMode('follow'); }
   }
   // ---------------------------------------------------------------- and home
-  home({ now = false, done } = {}) {
+  home({ now = false, done, to, out, hold, back } = {}) {
     if (now) { this.todo = null; this.busy = false; this.dim(0); if (this.on) this.back(); if (done) done(); return true; }
-    if (!this.on || this.busy) return false; this.busy = true; this.cover(() => { this.busy = false; if (this.on) this.back(); if (done) done(); }); return true;
+    if (!this.on || this.busy) return false; this.busy = true; this.cover(() => { this.busy = false; if (this.on) this.back(to && to()); if (done) done(); }, null, { out, hold, back }); return true;
   }
-  back() {
-    const P = this.on, g = this.g, I = g.items, W = this.was, log = this.log || []; try { this.empty(); } catch (e) { console.warn('away', e); } this.unhide(); try { if (P && P.left) P.left(this); } catch (e) { console.warn('away', e); }
-    if (P && I) for (const it of I.items.slice()) I.remove(it);      // (anything of the place's own; the house's is all still waiting)
+  back(to = null) {
+    const P = this.on, g = this.g, I = g.items, W = this.was, log = this.log || [], T = this.took; try { this.empty(T); } catch (e) { console.warn('away', e); } this.unhide(); try { if (P && P.left) P.left(this); } catch (e) { console.warn('away', e); }
+    if (P && I) for (const it of I.items.slice()) if (!T.has(it)) I.remove(it);      // (anything of the place's own; the house's is all still waiting)
     this.log = null; this.on = null; for (let i = log.length - 1; i >= 0; i--) try { log[i](); } catch (e) { console.warn('away', e); }
     this.keep.clear(); this.before.clear(); this.house = []; if (!W) return; this.was = null;
-    this.stand1(W.x, W.z, null, W);
+    if (to) this.stand1(to.x, to.z, to.yaw, null, to.turn); else this.stand1(W.x, W.z, null, W);
+    if (I) for (const it of T) if (it.dead) { const i = I.items.indexOf(it); if (i >= 0) I.items.splice(i, 1); I.queueRespawn(it.type); } else if (!it.heldBy) { const h = g.player.head; it.obj.position.set(h.x, h.y - 0.6, h.z); it.prev.copy(it.obj.position); it.vel.set(0, 0, 0); it.resting = false; } T.clear();      // (eaten while you were there: there'll be another one along. Put down there: it's at your feet)
     for (const f of this.folk) { delete f.c.stayPut; f.c._seat = null; g.onFeet(f.c, f.x, f.z, f.yaw); if (f.sat) this.sitBack(f); } this.folk = [];
     const td = g.teddy; if (td && this.dog) { td.carriedBy = null; td.place(this.dog.x, this.dog.z); td.yaw = this.dog.yaw; td.setMode('follow'); } this.dog = null;
   }
@@ -106,20 +108,21 @@ export class Away {
   // sat down: h is how high the seat is off the ground there
   sit(c, x, z, yaw, h) { this.stand(c, x, z, yaw); x += this.x; z += this.z; c.rag.placeAt(x, z, yaw); c.seated = true; c.life = { k: 'sit', seat: { x, z, yaw, h, who: c }, sat: true, go: 0, until: 1e12 }; c._seat = { x, z, info: { h, table: 0, seat: null, front: 0 } }; }
 
-  // you: stood at (x, z) facing yaw (null: whichever way you were facing at home)
-  stand1(x, z, yaw, W = null) {
+  // you: stood at (x, z) facing yaw (null: whichever way you were facing at home), or turned by so much, looking up or down as you were
+  stand1(x, z, yaw, W = null, turn = null) {
     const p = this.g.player, r = p.rig, f = this.g.room.floorAt ? this.g.room.floorAt(x, z) || 0 : 0;
     { const s = p.seat; if (s || p.seatAnim || p.sitY) { p.seat = p.seatAnim = null; r.position.y += p.sitY || 0; p.sitY = 0; if (s && p.onStand) p.onStand(s); } } if (p.hopY) { r.position.y -= p.hopY; p.hopY = 0; } p.jumpY = p.jumpV = 0;
     if (W) { r.rotation.y = W.rot; if (!this.xr) { p.flatYaw = W.yaw; p.flatPitch = W.pitch; } }
+    else if (turn !== null) { if (this.xr) r.rotation.y += turn; else p.flatYaw += turn; }
     else if (this.xr) r.rotation.y += wrap(yaw - Math.atan2(-p.fwd.x, -p.fwd.z)); else { p.flatYaw = yaw - r.rotation.y; p.flatPitch = -0.08; }
     if (p.flatMode) p.camera.rotation.set(p.flatPitch, p.flatYaw, 0, 'YXZ'); r.position.y += f - (p.floorY || 0); p.floorY = f;
     r.updateMatrixWorld(true); p.camera.getWorldPosition(_v); r.position.x += x - _v.x; r.position.z += z - _v.z; r.updateMatrixWorld(true); p.camera.getWorldPosition(p.head); p.camera.getWorldDirection(p.fwd); if (p.resetHandHistory) p.resetHandHistory(); p.puSpeed = undefined;
   }
-  // nothing and nobody in your hands
-  empty() {
+  // nothing and nobody in your hands (but for what's to be kept)
+  empty(keep = null) {
     const g = this.g, p = g.player, L = g.loose;
-    for (const h of p.hands) { if (h.heldPart || h.remoteGrab || h.joint) p.releaseTommy(h); if (h.held) p.release(h, true); if (h.extra && !h.extra.gun) { if (p.releaseExtra) p.releaseExtra(h); h.extra = null; } h.door = null; }
-    if (p.flatDrop) p.flatDrop(); if (g.carrier && g.carrier.who) g.carrier.drop(); if (L && L.held) L.drop();
+    for (const h of p.hands) { if (h.heldPart || h.remoteGrab || h.joint) p.releaseTommy(h); if (h.held && !(keep && keep.has(h.held))) p.release(h, true); if (h.extra && !h.extra.gun) { if (p.releaseExtra) p.releaseExtra(h); h.extra = null; } h.door = null; }
+    if (p.flatDrop && !(keep && p.flatHolder && keep.has(p.flatHolder.held))) p.flatDrop(); if (g.carrier && g.carrier.who) g.carrier.drop(); if (L && L.held) L.drop();
   }
 
   // ---------------------------------------------------------------- the light. (Sandy Bay's sun is stronger out of doors than its lamp says, and its shade has a light of its own: levels/outsun.js. So the place looks the same whichever house you've come from)
@@ -136,7 +139,7 @@ export class Away {
     const g = this.g, S = g.scene, K = this.keep, me = this; K.clear(); this.before.clear(); const street = new Set(); for (const o of S.children) { this.before.add(o); if (!o.isLight && o !== g.player.rig) o.traverse(q => { if (q.isLight) street.add(o); }); }
     const mine = (x, deep = 1) => { if (!x || typeof x !== 'object') return; if (x.isObject3D) { let o = x; while (o.parent && o.parent !== S) o = o.parent; if (o.parent === S) K.add(street.has(o) ? x : o); return; } if (deep < 0 || x === g || x === S || x.scene === S && deep < 1) return; const list = Array.isArray(x) || x instanceof Map || x instanceof Set ? [...x.values()] : Object.values(x); if (list.length > 400) return; for (const v of list) if (v && typeof v === 'object') { if (v.isObject3D) mine(v); else if (Array.isArray(v) || v instanceof Map || v instanceof Set) mine(v, deep - 1); } };
     for (const o of S.children) if (o.isLight || o.isCamera || /^food batch$|^headset|^comfort|pop-up|^item halos|contact/.test(o.name)) K.add(o); K.add(g.player.rig); if (g.room.sun) K.add(g.room.sun.target);
-    for (const c of g.cast) { mine(c); mine(c.rag); mine(c.stick); mine(c.props); mine(c.motion); } for (const x of [g.words, g.crumbs, g.tint, g.items, g.carrier, g.teddy, g.teddy && g.teddy.body, g.teddy && g.teddy.play, g.player, g.player.reach, g.hud, this.E.pop, this.E.o.app && this.E.o.app.ui, this.E.o.zoom, g.life, g.life && g.life.habits, ...(this.E.keeps || [])]) mine(x); this.sort();
+    for (const c of g.cast) { mine(c); mine(c.rag); mine(c.stick); mine(c.props); mine(c.motion); } for (const x of [g.words, g.crumbs, g.tint, g.items, g.carrier, g.teddy, g.teddy && g.teddy.body, g.teddy && g.teddy.play, g.player, g.player.reach, g.hud, this.E.pop, this.E.o.app && this.E.o.app.ui, this.E.o.zoom, g.life, g.life && g.life.habits, ...(this.E.keeps || [])]) mine(x); for (const it of this.took) K.add(it.obj); this.sort();
     const b0 = S.onBeforeRender, a0 = S.onAfterRender; this.put(S, 'onBeforeRender', function (...a) { b0.apply(S, a); me.hide(); }); this.put(S, 'onAfterRender', function (...a) { me.unhide(); a0.apply(S, a); });
   }
   // (Tewkes Road's lights are inside the street itself, so it's the rest of the street that's hidden, thing by thing: the lights stay, the same number of them, or every shader in the game would be built again)
@@ -145,14 +148,14 @@ export class Away {
   unhide() { const H = this.hid; for (const o of H) o.visible = true; H.length = 0; }
 
   // ---------------------------------------------------------------- the dark
-  cover(fn, hold = null) {      // (hold(): true, and it stays dark)
-    if (this.xr) { const T = this.todo = { fn, hold, s: 0 }; this.E.o.app.comfort.blink(() => { if (this.todo !== T) return; if (hold && hold()) { T.dark = true; return; } this.todo = null; fn(); }, { out: OUT, hold: HOLD, back: BACK }); return; }
-    this.todo = { fn, hold, s: 0, t: 0 };
+  cover(fn, hold = null, { out = OUT, hold: h = HOLD, back = BACK } = {}) {      // (hold(): true, and it stays dark)
+    if (this.xr) { const T = this.todo = { fn, hold, s: 0, h, back }; this.E.o.app.comfort.blink(() => { if (this.todo !== T) return; if (hold && hold()) { T.dark = true; return; } this.todo = null; fn(); }, { out, hold: h, back }); return; }
+    this.todo = { fn, hold, s: 0, t: 0, out, h, back };
   }
   dim(k) { this.k = k; if (!this.sheet) { if (!k) return; const d = this.sheet = document.createElement('div'); d.id = 'away-dark'; d.style.cssText = 'position:fixed;inset:0;background:#0b0a10;pointer-events:none;z-index:6;opacity:0;visibility:hidden'; document.body.appendChild(d); } this.sheet.style.visibility = k > 0 ? 'visible' : 'hidden'; this.sheet.style.opacity = k.toFixed(3); }
   update(dt) {
-    const T = this.todo; if (T && T.dark) { this.E.o.app.comfort.cut({ hold: T.hold() ? 0.3 : HOLD, back: BACK }); if ((T.s += dt) > LONG || !T.hold()) { this.todo = null; T.fn(); } }
-    if (T && T.t !== undefined) { T.t += dt; if (T.t < OUT) this.dim(T.t / OUT); else if (T.fn && T.hold && T.hold() && (T.s += dt) < LONG) { this.dim(1); T.t = OUT; } else if (T.fn) { this.dim(1); const f = T.fn; T.fn = null; T.t = OUT; f(); } else if (T.t > OUT + HOLD) { const k = 1 - (T.t - OUT - HOLD) / BACK; this.dim(Math.max(0, k)); if (k <= 0) this.todo = null; } }
+    const T = this.todo; if (T && T.dark) { this.E.o.app.comfort.cut({ hold: T.hold() ? 0.3 : T.h, back: T.back }); if ((T.s += dt) > LONG || !T.hold()) { this.todo = null; T.fn(); } }
+    if (T && T.t !== undefined) { T.t += dt; if (T.t < T.out) this.dim(T.t / T.out); else if (T.fn && T.hold && T.hold() && (T.s += dt) < LONG) { this.dim(1); T.t = T.out; } else if (T.fn) { this.dim(1); const f = T.fn; T.fn = null; T.t = T.out; f(); } else if (T.t > T.out + T.h) { const k = 1 - (T.t - T.out - T.h) / T.back; this.dim(Math.max(0, k)); if (k <= 0) this.todo = null; } }
     if (this.on && this.E.calm) this.home({ now: true });
   }
   dispose() { this.home({ now: true }); if (this.sheet) { this.sheet.remove(); this.sheet = null; } this.places.length = 0; this.keep.clear(); this.before.clear(); this.house = []; }

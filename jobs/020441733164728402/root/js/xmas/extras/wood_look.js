@@ -15,7 +15,7 @@ const TAU = Math.PI * 2, V3 = THREE.Vector3;
 // (the house has closed with it half made: the next breath() is the last)
 let since = -1e9, bit = 1.5, stopped = false; export const hurry = (on) => { bit = on ? 9 : 1.5; };
 export const breath = async () => { if (performance.now() - since < bit) return; await picture(); if (stopped) throw new Error('the wood: not wanted now'); since = performance.now(); };
-export const LAMP = [1.5, -4.4], DOOR = [0, 4.15], LODGE = [-8.4, -8.0, Math.atan2(7.2, 5.4)], POND = [-4.9, -9.4, 3.3, 2.3], EDGE = { x0: -9.4, x1: 9.4, z0: -13.2, z1: 3.05 };
+export const LAMP = [1.5, -4.4], DOOR = [0, 4.15], LODGE = [-8.4, -8.0, Math.atan2(7.2, 5.4)], POND = [-4.9, -9.4, 3.3, 2.3], EDGE = { x0: -9.4, x1: 9.4, z0: -13.2, z1: 4.5 }, SIDE = 3.05;      // (EDGE: how far you can walk. SIDE: that way it's only between the wardrobe's own sides that you can go past here)
 // the sledge's way through the trees, and the lion's
 export const TRACK = [[40, -22], [26, -14.5], [15, -8.8], [8.8, -6.3], [3.7, -5.6]], OFF = [[-0.2, -7.0], [-2.0, -11.2], [-6.0, -14.4], [-14, -17.6], [-26, -21.5], [-44, -30]], LIONS = [[-3.2, -34], [-1.4, -24], [-2.4, -16], [-1.0, -10.8], [-0.5, -6.4]];
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -131,7 +131,8 @@ const MARK_F = LIGHT + `
     #include <colorspace_fragment>
   }`;
 // halos round what's lit, breath, smoke and flung snow (iC: how bright, how it's lit: 0 a halo, 1 a puff)
-const HAZE_V = `attribute vec4 iP, iC; varying vec2 vU; varying vec4 vC; void main() { vec4 m = viewMatrix * vec4( iP.xyz, 1.0 ); vU = position.xy * 2.0; vC = iC; m.xy += position.xy * iP.w; if ( iC.w < 0.5 ) m.xyz -= normalize( m.xyz ) * 0.25; gl_Position = projectionMatrix * m; if ( iP.w <= 0.0 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); }`;
+// (a glow fades as you come right up to it: you walk in and out through the wardrobe's, and it'd turn everything white, then go out like a switch)
+const HAZE_V = `attribute vec4 iP, iC; varying vec2 vU; varying vec4 vC; void main() { vec4 m = viewMatrix * vec4( iP.xyz, 1.0 ); vU = position.xy * 2.0; vC = iC; if ( iC.w < 0.5 ) vC.rgb *= smoothstep( 0.1, 0.36, length( m.xyz ) / max( iP.w, 0.01 ) ); m.xy += position.xy * iP.w; if ( iC.w < 0.5 ) m.xyz -= normalize( m.xyz ) * 0.25; gl_Position = projectionMatrix * m; if ( iP.w <= 0.0 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); }`;
 const HAZE_F = `varying vec2 vU; varying vec4 vC; void main() { float r = length( vU ), f = max( 0.0, 1.0 - r ); if ( vC.w < 0.5 ) { float a = f * f * ( 0.35 + 0.65 * f * f ); gl_FragColor = vec4( vC.rgb * a, 0.0 ); } else { float a = f * f * vC.a * 0.0 + smoothstep( 0.0, 0.9, f ) * ( vC.w - 1.0 ); gl_FragColor = vec4( vC.rgb * a, a ); } if ( r > 1.0 ) discard;
     #include <colorspace_fragment>
   }`;
@@ -168,7 +169,7 @@ export class Wood {
     const r = seeded(77), T = { fir0: [], fir1: [], fir2: [], far1: [] }, had = []; this.blocks = []; const tr = [...TRACK, ...OFF], clear = (x, z) => Math.hypot(x / 8.3, (z + 4.6) / 8.6) > 1 && toLine(x, z, tr) > 2.7 && toLine(x, z, LIONS) > 1.9 && Math.hypot(x - LODGE[0], z - LODGE[1]) > 3.4 && pond(x, z) > 1.35 && !(z > 1.5 && Math.abs(x) < 2.1 && z < 6);
     for (const [x, z, s] of [[-3.4, 4.6, 0.85], [3.3, 4.9, 0.95], [-5.6, 1.6, 0.8], [5.8, 0.4, 0.9], [7.4, -4.4, 1.05], [-7.9, -2.6, 0.95], [-1.9, 7.2, 1.1], [1.7, 7.6, 1.0], [5.9, 4.2, 1.15], [-6.6, 5.2, 1.1]]) { had.push([x, z]); T.fir0.push([x, z, s]); }
     for (let i = 0; i < 2600 && had.length < 190; i++) { if (!(i & 7)) await breath(); const a = r() * TAU, d = 8 + Math.pow(r(), 0.8) * 42, x = Math.sin(a) * d, z = -4.5 + Math.cos(a) * d; if (!clear(x, z)) continue; const gap = d < 20 ? 2.3 : 2.9; let ok = true; for (const [p, q] of had) if (Math.hypot(p - x, q - z) < gap) { ok = false; break; } if (!ok) continue; had.push([x, z]); T[d > 20 ? 'far1' : T.fir0.length < 18 && d < 13.5 ? 'fir0' : r() < 0.55 ? 'fir1' : 'fir2'].push([x, z, 0.75 + r() * 0.55]); }
-    this.spots = had; for (const k in T) { await breath(); const m = new THREE.InstancedMesh(this.geo(this.M[k]), this.matTree, T[k].length); for (let i = 0; i < T[k].length; i++) { if (!(i & 7)) await breath(); const [x, z, s] = T[k][i]; dummy.position.set(x, ground(x, z) - 0.04, z); dummy.rotation.set((r() - 0.5) * 0.05, r() * TAU, (r() - 0.5) * 0.05); dummy.scale.set(s, s * (0.92 + r() * 0.2), s); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); if (x > EDGE.x0 - 2 && x < EDGE.x1 + 2 && z > EDGE.z0 - 2 && z < EDGE.z1 + 2) for (const [a, b] of [[2.05, 1.0], [1.0, 2.05], [1.55, 1.55]]) this.blocks.push({ x0: x - a * s, x1: x + a * s, z0: z - b * s, z1: z + b * s, y1: 6 }); } m.frustumCulled = false; this.add(m); }
+    this.spots = had; for (const k in T) { await breath(); const m = new THREE.InstancedMesh(this.geo(this.M[k]), this.matTree, T[k].length); for (let i = 0; i < T[k].length; i++) { if (!(i & 7)) await breath(); const [x, z, s] = T[k][i]; dummy.position.set(x, ground(x, z) - 0.04, z); dummy.rotation.set((r() - 0.5) * 0.05, r() * TAU, (r() - 0.5) * 0.05); dummy.scale.set(s, s * (0.92 + r() * 0.2), s); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); if (x > EDGE.x0 - 2 && x < EDGE.x1 + 2 && z > EDGE.z0 - 2 && z < SIDE + 2) for (const [a, b] of [[2.05, 1.0], [1.0, 2.05], [1.55, 1.55]]) this.blocks.push({ x0: x - a * s, x1: x + a * s, z0: z - b * s, z1: z + b * s, y1: 6 }); } m.frustumCulled = false; this.add(m); }
     // (its lean, for the same trees every time)
   }
   async floor() {
