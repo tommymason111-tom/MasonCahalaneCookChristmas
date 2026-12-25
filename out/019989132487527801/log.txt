@@ -1,0 +1,12 @@
+LhouseS 9s SAYS sharper: strips could not be checked
+LhouseS 11s 0 {"MB":52.2,"buf":296.8,"els":4604,"jsl":110,"geo":402,"tex":264,"bodies":97,"joints":0,"items":34,"nodes":2601,"ls":41,"iv":12,"prog":126}
+LhouseS 13s 1 {"MB":54.2,"buf":290.8,"els":4635,"jsl":112,"geo":402,"tex":270,"bodies":97,"joints":0,"items":36,"nodes":2634,"ls":41,"iv":12,"prog":129}
+LhouseS 16s 2 {"MB":55.8,"buf":293.2,"els":4663,"jsl":102,"geo":402,"tex":276,"bodies":97,"joints":0,"items":36,"nodes":2684,"ls":41,"iv":12,"prog":135}
+LhouseS 18s 3 {"MB":56.1,"buf":291.1,"els":4693,"jsl":113,"geo":402,"tex":278,"bodies":97,"joints":0,"items":33,"nodes":2676,"ls":41,"iv":11,"prog":137}
+LhouseS 19s 4 {"MB":56.1,"buf":285,"els":4617,"jsl":105,"geo":402,"tex":280,"bodies":97,"joints":0,"items":36,"nodes":2686,"ls":41,"iv":11,"prog":137}
+LhouseS 21s 5 {"MB":56.6,"buf":306.8,"els":4617,"jsl":109,"geo":402,"tex":279,"bodies":97,"joints":0,"items":36,"nodes":2686,"ls":41,"iv":11,"prog":137}
+LhouseS 23s 6 {"MB":56.9,"buf":295,"els":4617,"jsl":106,"geo":402,"tex":279,"bodies":97,"joints":0,"items":36,"nodes":2686,"ls":41,"iv":11,"prog":137}
+LhouseS 23s again: heap 54.2 > 56.9 MB, buffers 290.8 > 295, geo 402 > 402, tex 270 > 279, bodies 97 > 97, listeners 112 > 106, elements 4635 > 4617, over 5
+LhouseS 23s scene: Group 165>166, Sprite (hid) 49>48, Mesh (hid) 59>60, Sprite 6>7, Group (hid) 50>58, parked cars: outsides 1>0, parked cars: outsides (hid) 0>1, extra wrapping paper 0>1
+LhouseS 23s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 1.8 a time
