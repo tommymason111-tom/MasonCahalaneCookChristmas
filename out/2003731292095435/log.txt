@@ -1,1 +1,2 @@
 i_a1 97s road perdot 4.461 small 224 ms 373 draws 970314 triangles; without the shadow picture 373 970314
+i_a1 130s kerb perdot 5.894 small 179 ms 278 draws 865024 triangles; without the shadow picture 278 865024
