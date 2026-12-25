@@ -53,7 +53,7 @@ export const WHO = {
   mighty: { id: 'mighty', name: 'SuperJim', power: 'Flying', credit: 'inspired by Superman', does: 'Flies, strong as ten, laser eyes', colours: ['#6e1a2c', '#f3e7cd', '#7a4a26'], icon: '🧨', badge: 'a cracker going bang', ready: true },
   tinsel: { id: 'tinsel', name: 'SpiderJim', power: 'Swinging', credit: 'inspired by Spider-Man', does: 'Swings on tinsel', colours: ['#1f5a3a', '#dfe6ea', '#c77b3a'], icon: '🎄', badge: 'a bauble with a zigzag', ready: true },
   snow: { id: 'snow', name: 'JimCrawler', power: 'Vanishing', credit: 'inspired by Nightcrawler', does: 'Vanishes, and turns up somewhere else', colours: ['#35235c', '#f6f7ff', '#a9b6e6'], icon: '❄️', badge: 'a snowflake with half of it missing', ready: true },
-  sunny: { id: 'sunny', name: 'Jimtry', power: 'Sun power', credit: 'inspired by Sentry', does: 'Powered by the sun', colours: ['#f28c1e', '#fffdf5', '#ffd36b'], row: '#b9570c', icon: '🌅', badge: 'half a sun over a rooftop', ready: true },
+  sunny: { id: 'sunny', name: 'Jimtry', power: 'Sun power', credit: 'inspired by Sentry', does: 'Powered by the sun', colours: ['#ffc928', '#fffdf5', '#f28c1e'], row: '#b9570c', icon: '🌅', badge: 'half a sun over a rooftop', ready: true },
 };
 export const ORDER = ['mighty', 'tinsel', 'snow', 'sunny'];
 
