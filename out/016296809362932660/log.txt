@@ -1,3 +1,0 @@
-dtq 54s drove 1170 m at 13: people in front 0.5 on average, nobody in front 52% of the time (longest 7 s), most at once 1; put down again 17, of those close by 0; hit without trying 0
-dtq 54s step 3.4 ms in the middle, 99 in 100 under 25.1, worst 122.1; geometries/textures 409/325 513/352 511/363 511/367 511/367 511/373
-dtq 54s no errors
