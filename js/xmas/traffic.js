@@ -66,7 +66,7 @@ class Motor {
   more() { const T = this.T, h = T.g.player.head; while (this.q.length < 3) { const L = this.q[this.q.length - 1]; if (this.goal && L.d === this.goal.d && !this.list.length) return; const d = this.list.length ? this.list.shift() : T.W.next(L.d, h.x, h.z); if (d < 0) return; this.q.push(T.W.leg(L.d, d)); } }
   road(dt) {
     const T = this.T, C = this.C, nose = C.L / 2 - C.front, wb = C.front - C.rear; this.roadT += dt; this.more(); let L = this.q[0], nx = this.q[1]; const to = L.len - this.s;
-    let want = L.v[Math.min(L.n - 1, Math.ceil(this.s / L.ds))] * this.brisk, stop = 1e9; if (nx) want = Math.min(want, Math.sqrt((nx.v[0] * this.brisk) ** 2 + 2.6 * to));
+    let want = L.v[Math.min(L.n - 1, Math.ceil(this.s / L.ds))] * this.brisk, stop = 1e9; if (nx) want = Math.min(want, Math.sqrt(nx.v[0] * this.brisk * (nx.v[0] * this.brisk) + 2.6 * to));
     // the give-way line
     if (nx && this.ok !== nx) { if (to < 14 + this.v * 1.5 && (this.askT -= dt) <= 0) { this.askT = 0.15; if (T.turn(this, nx)) this.ok = nx; } if (this.ok !== nx) stop = to - nose - 0.35; }
     if (!nx && !this.goal) stop = to - nose - 1;

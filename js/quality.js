@@ -457,11 +457,12 @@ function shadowSig(scene) {
 }
 // everything that casts a shadow, sorted into what's still and what's moving. Gives back a number for each lot
 function sortCasters(scene, light) {
-  SH.still.length = SH.moving.length = 0; let hs = 0, hm = 0;
+  let hs = 0, hm = 0, nS = 0, nM = 0;      // (the two lists are filled in over the last picture's: emptied first, their room was thrown away and made again, five hundred long)
   scene.traverseVisible((o) => { if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return;
     const h = whereIs(o); let w = SH.was.get(o); if (!w) SH.was.set(o, w = { h, t: STILL }); else if (w.h !== h) { w.h = h; w.t = 0; } else if (w.t < STILL) w.t++;
-    if (o.isSkinnedMesh || w.t < STILL || o.customDepthMaterial) { SH.moving.push(o); hm += h * (1 + SH.moving.length * 1e-3); }      // (a plant in the wind sways in its own shader: it's always on the move)
-    else { SH.still.push(o); hs += h * (1 + SH.still.length * 1e-3); } });
+    if (o.isSkinnedMesh || w.t < STILL || o.customDepthMaterial) { SH.moving[nM++] = o; hm += h * (1 + nM * 1e-3); }      // (a plant in the wind sways in its own shader: it's always on the move)
+    else { SH.still[nS++] = o; hs += h * (1 + nS * 1e-3); } });
+  if (SH.still.length !== nS) SH.still.length = nS; if (SH.moving.length !== nM) SH.moving.length = nM;
   const l = light.matrixWorld.elements, c = light.shadow.camera.projectionMatrix.elements, t = light.target.matrixWorld.elements;
   hs += SH.still.length * 1e6 + l[12] * 11.3 + l[13] * 12.7 + l[14] * 13.9 + t[12] * 15.1 + t[13] * 16.3 + t[14] * 17.9 + c[0] * 19.7 + c[5] * 21.1 + c[10] * 23.3 + c[12] * 25.7 + c[13] * 27.1;
   return [hs, hm + SH.moving.length * 1e6];
