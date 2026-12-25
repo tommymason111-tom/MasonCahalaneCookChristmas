@@ -822,7 +822,7 @@ let opening = null;
 function openAhead() {
   if (!mode || !mode.start || mode.started || wantStart || (SEL.mode === 'hangry' ? pending.has('joan') : pending.size)) return;
   const kept = [], hold = (o, k) => { const own = Object.prototype.hasOwnProperty.call(o, k), was = o[k]; o[k] = (...a) => { kept.push(() => o[k](...a)); return true; }; return () => { if (own) o[k] = was; else delete o[k]; }; };
-  const back = [hold(hud, 'toast'), hold(game, 'sfx'), ...cast.map(c => hold(c, 'say'))]; game.vr = APP.ui || null; try { startMode(); } finally { for (const f of back) f(); } opening = kept;
+  const back = [hold(hud, 'toast'), hold(hud, 'tip'), hold(game, 'sfx'), ...cast.map(c => hold(c, 'say'))]; game.vr = APP.ui || null; try { startMode(); } finally { for (const f of back) f(); } opening = kept;
 }
 function openTick() { const f = opening.shift(); if (!opening.length) opening = null; if (f) try { f(); } catch (e) { console.warn('opening', e); } }
 async function ready() {

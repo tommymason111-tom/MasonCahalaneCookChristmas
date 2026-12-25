@@ -160,11 +160,12 @@ export class HouseUi {
 
   // ---------------- the little things ----------------
   say(text, secs = 3) { const s = plain(text).replace(/\bJoan\b/g, 'Nan'); if (!s || !this.made) return; const n = this.notes; if (n.length && n[n.length - 1][0] === s) return; n.push([s, clamp(secs, 2, 6)]); while (n.length > 2) n.shift(); }
+  hush(s) { const N = this.note; this.notes = this.notes.filter(n => n[0] !== s); if (N && N.s === s && N.t > 0.3) N.t = 0.3; }      // (not needed any more)
   // what you're doing now: on your wrist, "what · how many" (hud.js objective)
   doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · '); if (s === this.task) return; this.task = s; if (!s) return this.band.hide('task'); const p = s.split(' · '), game = /^[A-Z !]+$/.test(p[0]) && p.length > 1 ? p.shift() : ''; let m, step = 0, of = 0; if ((m = / \((\d+) of (\d+)\)$/.exec(p[p.length - 1]))) { p[p.length - 1] = p[p.length - 1].slice(0, m.index); step = +m[1]; of = +m[2]; } this.band.show('task', { title: game ? game[0] + game.slice(1).toLowerCase() : 'What to do', line: p[0], small: p.slice(1).join(' · '), step, of, keep: true }); }
   tick(dt) {
     const N = this.note; if (N.t > 0) { if (this.pop && this.pop.up) N.t = Math.min(N.t, 0.3); N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
-    if (N.t <= 0 && this.notes.length && !this.open && !(this.pop && this.pop.up)) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 17, inset: 4 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 44, H - 17, 35); }); N.m.visible = true; N.m.material.opacity = 0; if (!(this.pop && this.pop.here)) this.hang.fresh(); }
+    if (N.t <= 0 && this.notes.length && !this.open && !(this.pop && this.pop.up)) { const [s, secs] = this.notes.shift(); N.s = s; N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 17, inset: 4 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 44, H - 17, 35); }); N.m.visible = true; N.m.material.opacity = 0; if (!(this.pop && this.pop.here)) this.hang.fresh(); }
   }
   // the last thing before the picture, when you and the car have moved: what floats goes with you (follow.js)
   late() {

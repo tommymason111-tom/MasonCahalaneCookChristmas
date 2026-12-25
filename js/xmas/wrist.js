@@ -17,7 +17,7 @@ import * as V from './vrcards.js';
 import { sheet, quiet, plain } from './vrparts.js';
 import { controllerOf, handsReady } from '../player.js';
 
-const W = 0.196, H = 0.157, PX = 3600, READ = 0.45, SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp, SEEN = 'xm_wrist';      // (metres, dots to the metre; READ: how far off it's made to be read from)
+const W = 0.196, H = 0.157, PX = 3600, READ = 0.45, SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp, SEEN = 'xm_wrist', NUDGE = 'Look at your left wrist';      // (metres, dots to the metre; READ: how far off it's made to be read from)
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _n = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
 const say = (s) => plain(s).replace(/\bJoan\b/g, 'Nan');
 
@@ -80,7 +80,7 @@ export class Wrist {
     const busy = !!(ui.open || p.drive && p.drive.wheel.arms.left.hold), K = p.scale || 1, cam = w.camera; this.t += dt; for (let i = this.L.length; i--;) { const q = this.L[i]; if (q.left != null && !(this.open && i === this.L.length - 1) && (q.left -= dt) <= 0) this.hide(q.id); }
     this.case.updateWorldMatrix(true, false); _a.setFromMatrixPosition(this.case.matrixWorld); cam.getWorldPosition(_c); cam.getWorldQuaternion(_q); _f.set(0, 0, -1).applyQuaternion(_q); _b.subVectors(_c, _a); const d = _b.length() / K; _b.normalize(); _n.set(0, 1, 0).transformDirection(this.case.matrixWorld); const turned = _n.dot(_b), see = -_f.dot(_b);
     // looked at: turned to you, not too far off, or brought right up. (At arm's length, doing something, it isn't.) It stays till you look away
-    const was = this.open; let look; if (was) { _n.subVectors(this.card.position, _c).normalize(); look = d < 0.78 && d > 0.13 && (see > 0.9 || _f.dot(_n) > 0.95) && (turned > 0.05 || d < 0.56); } else look = see > 0.9 && d > 0.17 && (turned > 0.45 && d < 0.6 || turned > 0.0 && d < 0.46);
+    const was = this.open; let look; if (was) { _n.subVectors(this.card.position, _c).normalize(); look = d < 0.78 && d > 0.13 && (see > 0.9 || _f.dot(_n) > 0.965) && (turned > 0.05 || d < 0.56); } else look = see > 0.9 && d > 0.17 && (turned > 0.45 && d < 0.6 || turned > 0.0 && d < 0.46);
     if (busy) { this.open = false; this.wait = 0; } else if (look !== was) { this.wait += dt; if (this.wait > (was ? 0.3 : 0.14)) { this.open = look; this.wait = 0; if (look) this.opened(); else if (this.now && this.now.left != null && this.readT > 0.9) this.hide(this.now.id); this.readT = 0; } } else this.wait = 0;
     if (this.open) this.readT = (this.readT || 0) + dt; this.k = clamp(this.k + (this.open ? dt / 0.17 : -dt / 0.13), 0, 1); const M = this.card; M.visible = this.k > 0.01;
     if (M.visible) { this.print(); const e = this.k * this.k * (3 - 2 * this.k), s = clamp(d / READ, 0.62, 1.2) * K, tall = (this.tall || H) * s;
@@ -88,10 +88,10 @@ export class Wrist {
       _n.set(0, 1, 0).addScaledVector(_f.set(0, 1, 0).applyQuaternion(_q), 0.5); _n.addScaledVector(_b, -_n.dot(_b)).normalize(); _a.addScaledVector(_n, 0.038 * K + tall / 2 * e).addScaledVector(_b, 0.035 * K); const r = p.rig; r.updateWorldMatrix(true, false); r.worldToLocal(_a); if (this.k < 0.3 && !this.wasUp) this.at.copy(_a); else this.at.lerp(_a, 1 - Math.exp(-dt * 22)); this.wasUp = true;      // (steadied against you, not the room: it doesn't shake with your hand, or trail as you walk)
       M.position.copy(this.at); r.localToWorld(M.position); _b.subVectors(_c, M.position).normalize(); _a.crossVectors(_n, _b).normalize(); _n.crossVectors(_b, _a); _m.makeBasis(_a, _n, _b); M.quaternion.setFromRotationMatrix(_m); M.scale.setScalar(s * (0.25 + 0.75 * e)); M.translateY(-(H - (this.tall || H)) / 2 * M.scale.x); M.material.opacity = e; const N = this.now, b = !!N && N.k != null; this.back.visible = this.fill.visible = b; if (b) { const c = !N.hue || N.k > 0.5 ? 0x1f9a52 : N.k > 0.25 ? 0xe08a1e : 0xc8202c; if (c !== this.fc) this.fill.material.color.setHex(this.fc = c); this.fill.scale.x = W * 0.84 * Math.max(0.001, N.k); this.back.material.opacity = this.fill.material.opacity = e; this.back.position.y = this.fill.position.y = H / 2 - (this.barY || 0); } } else this.wasUp = false;
     this.small(); this.nag(dt); }
-  opened() { this.news = false; this.newT = 9; if (this.on && this.seen < 3) { this.seen++; try { localStorage.setItem(SEEN, String(this.seen)); } catch (e) { /* fine */ } } }
+  opened() { this.news = false; this.newT = 9; this.ui.hush(NUDGE); if (this.on && this.seen < 3) { this.seen++; try { localStorage.setItem(SEEN, String(this.seen)); } catch (e) { /* fine */ } } }
   // the buzz, the glow, and (till you've found it for yourself) being told where to look
   nag(dt) {
-    const G = this.glow, n = this.news && !this.open; if (n) { if (this.newT === 0) this.buzz(0.28, 45); const a = this.newT; this.newT += dt; if (a < 0.16 && this.newT >= 0.16) this.buzz(0.2, 35); this.askT = (this.askT || 0) + dt; if (!this.seen && this.askT > 0.9 && (!this.told || this.askT > 14) && !this.ui.open) { this.askT = 1; this.told = true; this.ui.say('Look at your left wrist', 3.5); } }
+    const G = this.glow, n = this.news && !this.open; if (n) { if (this.newT === 0) this.buzz(0.28, 45); const a = this.newT; this.newT += dt; if (a < 0.16 && this.newT >= 0.16) this.buzz(0.2, 35); this.askT = (this.askT || 0) + dt; if (!this.seen && this.askT > 0.9 && (!this.told || this.askT > 14) && !this.ui.open) { this.askT = 1; this.told = true; this.ui.say(NUDGE, 3.5); } }
     G.visible = n; if (n) { const e = 0.5 + 0.5 * Math.sin(this.newT * 4.4 - 1.5708); G.material.opacity = (this.newT < 6 ? 0.3 + 0.7 * e : 0.22 + 0.2 * e); G.scale.setScalar(0.9 + 0.16 * e); } }
 
   // ---------------------------------------------------------------- the drawing: only when it's changed, and only when you can see it
