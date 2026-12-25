@@ -1,0 +1,8 @@
+gc2 40s in it: tinsel calm false
+gc2 41s stood at 0.0 1.6 12.0 facing -1.0 -0.0 indoors false top 0.0
+gc2 41s home 1.2 5.0 walls off: 0.42 eaves 0.0
+gc2 53s at the wall 1.2 0.6 n 0.0 1.0 facing 0.0 -1.0 own false
+gc2 53s hand 0.4 off my eye; wall that way 0.47 house 1.7 out of doors true q 1.20 0.14 me 1.20 0.56
+gc2 60s climbed: 0.6 swing, 1.2 swing, 1.8 swing, 2.5 swing, 3.1 swing, no grip 4.4 swing hop, no grip 4.3 walk | now 4.3 top 0.0 grounded true furthest in one picture 0.12
+gc2 62s off: rope  own false left in the scene 0
+gc2 62s no errors
