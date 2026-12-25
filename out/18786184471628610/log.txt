@@ -1,0 +1,10 @@
+trVold 25s old -3.4/-2.3/0.95 frames 33: 228.6 drawings 763162 triangles | stood 10.5d 271447 | windy stood 1.8d 97932
+trVold 25s FAILED page.evaluate: ReferenceError: K is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:10)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+trVold 25s PROBLEMS 2 warning the tree TypeError: Failed to fetch
+    at now (http://localhost:37785/js/line.js?v=f1a168768e:36:58)
+    at http://localhost:37785/js/line.js?v=f1a168768e:37:46
+    at async get (http://localhost:37785/js/firs.js:23:83)
+   warning sharper: strips could not be checked

@@ -1,8 +1,0 @@
-sharepc 12s pairs hettie+queenie ivy+olive len+clive harold+cyril marge+pearl norman+reg
-sharepc 16s {"id":"hettie then queenie","when":"at once","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-sharepc 20s {"id":"ivy then olive","when":"half way","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-sharepc 23s {"id":"len then clive","when":"just before","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-sharepc 28s {"id":"harold then cyril","when":"at once","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-sharepc 32s {"id":"marge then pearl","when":"half way","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-sharepc 35s {"id":"norman then reg","when":"just before","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
-sharepc 35s PROBLEMS 3 warning sharper: strips could not be checked
