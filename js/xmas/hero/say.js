@@ -97,7 +97,7 @@ export default class Say {
   later(s, c, line, pri, at) { line = this.named(line); if (!line) return; if (this.todo.length > 3) this.todo.shift(); this.todo.push({ t: this.t + s, c, line, pri, at: at ? new THREE.Vector3().copy(at) : null }); this.spoke.set(c, this.t + s); }
   speak(c, line, pri, at) { if (!line || !c || !c.rag || !c.rag.mesh || c.disposed) return; const life = this.g.life; if (!c.neighbour && life && !c.down && c.rag.mode === 'anim') { c.lookAt = (c.heroLk || (c.heroLk = new THREE.Vector3())).copy(at || this.g.player.head); c.lookUntil = life.t + 2.4; c.lookPri = 3; } if (c.say(c.neighbour && c.fill ? c.fill(line) : line, pri) && c.N) c.saidT = c.N.t; }
   // Jimmy's own words: he's you, so there's no bubble over your head. They come up where the other words do, in his voice
-  mine(line) { const g = this.g; line = this.named(line); if (!line) return; if (g.hud) g.hud.toast('“' + line + '”', clamp(1.6 + line.length * 0.045, 2.2, 4.5)); babble(_h.copy(g.player.head), Math.min(12, 3 + Math.floor(line.length / 8)), 0.75); }
+  mine(line) { const g = this.g; line = this.named(line); if (!line) return; if (g.hud) g.hud.fight('“' + line + '”', clamp(1.6 + line.length * 0.045, 2.2, 4.5)); babble(_h.copy(g.player.head), Math.min(12, 3 + Math.floor(line.length / 8)), 0.75); }
 
   update(dt) {
     this.t += dt; for (let i = this.todo.length; i--;) { const T = this.todo[i]; if (T.t > this.t) continue; this.todo.splice(i, 1); this.speak(T.c, T.line, T.pri, T.at); }

@@ -23,5 +23,10 @@
  "mensah": ["iecSUEbkr5PPgJsmxrWh", "Sean, young Black British man", 0.4, 0.45],
  "rao": ["ZTcel8Lkn2zVO3kGsfRD", "Nishma, warm, very London", 0.4, 0.45],
  "small": ["jUPSOpRcPt8GMPsWx5fy", "Ruby, young and quick", 0.36, 0.5],
- "tan": ["0tVK0eY5tzpj132PPkMX", "Jeff, easy-going, Essex", 0.4, 0.45]
+ "tan": ["0tVK0eY5tzpj132PPkMX", "Jeff, easy-going, Essex", 0.4, 0.45],
+ "control": ["x9jenUCAXACO9iVa3DKA", "Paula, home counties, calm and dry: Control, on the army's radio", 0.55, 0.25],
+ "sarge": ["kVBPcEMsUF1nsAO1oNWw", "Andy, rough, a cockney soldier: the sergeant", 0.4, 0.45],
+ "lad": ["1SgtCdnh90xU4Bpehczp", "Soifur, young, anxious, Mancunian: the new lad", 0.36, 0.5],
+ "heli": ["8jAuCTOg7BDOOZmw3vZy", "Stu, dry, west-coast Scottish: the helicopter's pilot", 0.42, 0.45],
+ "jet": ["NXaTw4ifg0LAguvKuIwZ", "Josh, terribly posh: who flies the jet", 0.42, 0.45]
 }
