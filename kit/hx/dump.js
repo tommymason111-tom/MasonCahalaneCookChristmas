@@ -1,0 +1,3 @@
+const r = await ev(() => { const R = XM.room; const z = {}; for (const k in R.zones||{}) { const q=R.zones[k]; z[k]=[q.x0,q.x1,q.z0,q.z1].map(v=>+v.toFixed(2)); }
+ return { zones: z, drinks: R.drinks, stash: R.stash, kitchen: R.kitchen, dinner: R.dinner && {table:R.dinner.table}, tree: R.tree, start: R.start, nspawns: (R.spawns||[]).length, fixed: (R.fixedSpawns||[]).map(f=>f.id+'@'+f.pos.x.toFixed(2)+','+f.pos.y.toFixed(2)+','+f.pos.z.toFixed(2)), quizhost: R.quiz&&R.quiz.host, doors:(R.doors||[]).map(d=>d.name), items: XM.items.items.length, types:[...new Set(XM.items.items.map(i=>i.type))].join(','), nav: R.nav && {cell:R.nav.cell, w:R.nav.w,h:R.nav.h, keys:Object.keys(R.nav).join(',')}, keys:Object.keys(R).join(',') }; });
+console.log(JSON.stringify(r, null, 1));
