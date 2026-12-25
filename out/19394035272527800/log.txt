@@ -1,1 +1,3 @@
 el1 58s street perdot 7.160 small 127 ms 142 draws 242133 triangles; without the shadow picture 142 242133
+el1 75s streetw perdot 6.707 small 120 ms 145 draws 228305 triangles; without the shadow picture 145 228305
+el1 95s win perdot 7.809 small 149 ms 175 draws 457742 triangles; without the shadow picture 175 457742
