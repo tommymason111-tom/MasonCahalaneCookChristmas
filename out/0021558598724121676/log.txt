@@ -1,0 +1,4 @@
+flE1 31s bounds {"x0":-14.3,"x1":14.850000000000001,"z0":-18.700000000000003,"z1":18.700000000000003,"y1":9} fog 30 75
+flE1 49s picture fl_ends_day
+flE1 57s picture fl_ends_night
+flE1 58s no errors
