@@ -191,7 +191,10 @@ def laden(fr, k, n0):
         for q in range(3 if n0 > 1 else 1): R = Matrix((x, d, z2)).transposed().to_4x4(); p = Mx.translation + d * L * (RNG.uniform(0.42, 0.62) if q == 0 else RNG.uniform(0.78, 0.95) if q == 1 else RNG.uniform(0.12, 0.35)) + V((0, 0, 0.010 * s)); inst(RNG.choice(PADS), Matrix.Translation(p) @ R @ Matrix.Rotation(RNG.gauss(0, 0.3), 4, 'Z') @ Matrix.Diagonal((s * RNG.uniform(0.7, 1.2), s * RNG.uniform(0.7, 1.15) * (1 if q == 0 else 0.62), s * RNG.uniform(0.8, 1.5), 1)), 'pad')
 def thetree():
     hall.X0, hall.Y1 = -99.0, 99.0; hall.TREE = (0.0, 0.0); n = len(FIR)
-    def go(): hall.tree(); bpy.context.view_layer.update(); laden(FIR[n:], 0.30, 1)
+    def go():
+        hall.tree(); bpy.context.view_layer.update(); L = list(FIR[n:]); laden(L, 0.30, 1)
+        for i, (key, Mx, who) in enumerate(L):      # (more green in between: out here you'd see right through it)
+            z = Mx.translation.z; o = inst(hall.sprays()[key], Matrix.Rotation(0.30 + 0.25 * RNG.random(), 4, 'Z') @ Matrix.Translation((0, 0, -0.035 if z > 0.5 else 0.04)) @ Matrix.Diagonal((0.80, 0.80, 1, 1)) @ Mx, 'fir tree'); FIR.append((key, o.matrix_world.copy(), who))
     new = group(go, T(TX, TY, -0.42, TS, 0.6))
     for o in new:
         if o.name.split('.')[0] in ('pot', 'pot line', 'moss'): bpy.data.objects.remove(o)

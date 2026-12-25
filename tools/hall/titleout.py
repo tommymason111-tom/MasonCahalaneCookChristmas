@@ -1,6 +1,6 @@
 # THE TITLE'S FILES: python titleout.py <pictures folder: tall.png, wide.png and their lights.json (tall.json, wide.json)> <buttons folder> [quality] : assets/title/*, and the lights' places and the tiny stand-ins written into index.html
 import sys, os, io, json, math, base64, random, re, numpy as np; from PIL import Image, ImageFilter
-A, B = sys.argv[1], sys.argv[2]; Q = int(sys.argv[3]) if len(sys.argv) > 3 else 58; ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); O = ROOT + '/assets/title'; os.makedirs(O, exist_ok=True); css = []
+A, B = sys.argv[1], sys.argv[2]; Q = int(sys.argv[3]) if len(sys.argv) > 3 else 90; ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); O = ROOT + '/assets/title'; os.makedirs(O, exist_ok=True); css = []
 def size(f): return round(os.path.getsize(f'{O}/{f}') / 1024)
 def lights(sh, w, h):
     """a few of the lights that can really be seen in the picture, in five lots that glow in turn (each lot is one picture that only fades up and down)"""
@@ -8,12 +8,12 @@ def lights(sh, w, h):
     def lot(P, R, col):
         x0, x1, y0, y1 = [f(q[k] for q in P) for k in (0, 1) for f in (min, max)]; m = R * 1.05; W, H = 1000, 1000 * h / w; bx = (x0 * W - m, y0 * H - m, (x1 - x0) * W + 2 * m, (y1 - y0) * H + 2 * m); s = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {bx[2]:.0f} {bx[3]:.0f}'><radialGradient id='g'><stop offset='0' stop-color='#fff8e6'/><stop offset='.16' stop-color='#ffe2a6' stop-opacity='.9'/><stop offset='.4' stop-color='{col}' stop-opacity='.32'/><stop offset='1' stop-color='{col}' stop-opacity='0'/></radialGradient><g fill='url(#g)'>" + ''.join(f"<circle cx='{q[0] * W - bx[0]:.0f}' cy='{q[1] * H - bx[1]:.0f}' r='{R * k * 9 / q[3]:.0f}'/>" for q in P for k in [r.uniform(0.7, 1.05)]) + '</g></svg>'
         s = s.replace('#', '%23').replace('<', '%3C').replace('>', '%3E'); out.append(f"left:{bx[0] / W * 100:.2f}%;top:{bx[1] / H * 100:.2f}%;width:{bx[2] / W * 100:.2f}%;height:{bx[3] / H * 100:.2f}%;background-image:url(\"data:image/svg+xml,{s}\")")
-    R = 25 if sh == 'tall' else 11
+    R = 21 if sh == 'tall' else 9.5
     for i in range(3): lot(T[i::3][:13], R, '#ffb65c')
     for i in range(2): lot(E[i::2][:16], R * 0.8, '#ffc988')
     lot(C, R * 2.1, '#ffb050'); return out
 for sh in ('tall', 'wide'):
-    p = Image.open(f'{A}/{sh}.png').convert('RGB'); w, h = p.size; p.save(f'{O}/{sh}.avif', quality=Q, speed=3, subsampling='4:2:0'); p.save(f'{O}/{sh}.webp', quality=Q + 14, method=6); s = p.resize((20, round(20 * h / w)) if sh == 'tall' else (36, round(36 * h / w)), Image.BOX); b = io.BytesIO(); s.save(b, 'WEBP', quality=50, method=6); d = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode(); print(sh, w, h, 'avif', size(sh + '.avif'), 'KB, webp', size(sh + '.webp'), 'KB, stand-in', len(d), 'letters'); K = lights(sh, w, h); rule = f"#scene .pic {{ --ar: {w / h:.5f}; background-image: url({d}); }}\n" + '\n'.join(f'#scene .l{i} {{ {k} }}' for i, k in enumerate(K)); css.append(rule if sh == 'tall' else '@media (min-aspect-ratio: 1/1) {\n' + rule + '\n}')
+    p = Image.open(f'{A}/{sh}.png').convert('RGB'); w, h = p.size; p.save(f'{O}/{sh}.avif', quality=Q, speed=3, subsampling='4:4:4'); p.save(f'{O}/{sh}.webp', quality=min(90, Q), method=6); s = p.resize((20, round(20 * h / w)) if sh == 'tall' else (36, round(36 * h / w)), Image.BOX); b = io.BytesIO(); s.save(b, 'WEBP', quality=50, method=6); d = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode(); print(sh, w, h, 'avif', size(sh + '.avif'), 'KB, webp', size(sh + '.webp'), 'KB, stand-in', len(d), 'letters'); K = lights(sh, w, h); rule = f"#scene .pic {{ --ar: {w / h:.5f}; background-image: url({d}); }}\n" + '\n'.join(f'#scene .l{i} {{ {k} }}' for i, k in enumerate(K)); css.append(rule if sh == 'tall' else '@media (min-aspect-ratio: 1/1) {\n' + rule + '\n}')
 def png(n): return Image.open(f'{B}/{n}.png').convert('RGBA')
 def save(im, n, q=84): im.save(f'{O}/{n}.webp', quality=q, method=6, alpha_quality=92, exact=False); print(n, im.size, size(n + '.webp'), 'KB')
 for n in ('red', 'green', 'blue'): a = png(n); save(a.resize((a.width * 3 // 4, a.height * 3 // 4), Image.LANCZOS), 'sign_' + n)
