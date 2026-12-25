@@ -1,2 +1,6 @@
 fxH 64s built
 fxH 82s 0 sandybay picture 32086 turned 38168 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":199,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":307,"textures":216}}
+fxH 145s 1 tewkes picture 34236 turned 44999 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":610,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":342,"textures":223}}
+fxH 184s 2 sandybay picture 32202 turned 38951 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":1003,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":275,"textures":219}}
+fxH 229s 3 tewkes picture 33463 turned 41916 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":1400,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":306,"textures":219}}
+fxH 256s 4 sandybay picture 31950 turned 38098 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":1793,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":275,"textures":215}}

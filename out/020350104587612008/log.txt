@@ -1,1 +1,5 @@
 fxU 73s built
+fxU 99s 0 sandybay picture 30739 turned 36529 moves {"at":"sandybay","pointed":"the screen","look":true,"frame":201,"xr":false,"size":[700,400],"lost":false,"chip":{"geometries":312,"textures":224}}
+fxU 167s CRASHED
+fxU 167s FAILED page.waitForFunction: Target crashed 
+fxU 167s no errors
