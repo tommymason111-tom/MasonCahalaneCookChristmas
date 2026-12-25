@@ -1,1 +1,7 @@
 L4map 16s tommy roam: ready-made, 557 ms, key fin|map sandybay|108.1574sdz1bwml6d|b81df1f7f8.6b399e5c37.8ad883da80
+L4map 27s karen hangry: ready-made, 2044 ms, key fin|map sandybay|108.1574sdz1bwml6d|b81df1f7f8.6b399e5c37.8ad883da80
+L4map 36s joan roam: ready-made, 1783 ms, key fin|map sandybay|108.1574sdz1bwml6d|b81df1f7f8.6b399e5c37.8ad883da80
+L4map 45s jimmy fling: ready-made, 1794 ms, key fin|map sandybay fling|115.guphnhk5fu12|b81df1f7f8.6b399e5c37.8ad883da80
+L4map 55s lisa fling: ready-made, 1685 ms, key fin|map sandybay fling|115.guphnhk5fu12|b81df1f7f8.6b399e5c37.8ad883da80
+L4map 55s the ready-made map is used every time
+L4map 55s PROBLEMS 1 warning sharper: strips could not be checked
