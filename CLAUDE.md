@@ -68,6 +68,9 @@ Every update bumps the version (like Ronnie Simulator).
   computer). A 10 cm map of where you can walk, made from the room's own blockers (the ones that stop the player), so a
   route never goes through a wall; doors aren't walls (it says to open a shut one). If you add furniture, give it a
   blocker and the route goes round it. `Gps` in `feednan.js` uses it; `vrhouse.js` draws the lights. (`js/nav.js` is the family's own.)
+- `js/xmas/antics.js` (everybody's own tricks: yours on Q / the gold button / B, theirs on each other and you in Free Roam, and batted back in Nan's Hangry through `favours3.js`), `antics_props.js`
+  (their things, made a bit at a time before anybody wants them), `antics_poses.js`, `antics_say.js` (their lines), `antics_sound.js`. `js/xmas/clout.js`: what counts as hitting somebody with your hands in the
+  headset. `js/xmas/gadgets.js`: Tommy's gadgets in his card and his chatter (added to family.js's, so the ready-made packs needn't be made again).
 - `js/xmas/favours.js` (how somebody stops you in Nan's Hangry, and everyone's first job for you), `favours2.js` (their second) and `favprops.js` (what they
   hand you). Every job has to work by hand in the headset, by tapping the thing itself on a phone, and with the one button.
   Michael's handshake is `favshake.js`; `favhands.js` puts somebody's hands exactly somewhere (his in yours, Jimmy's on his game).
