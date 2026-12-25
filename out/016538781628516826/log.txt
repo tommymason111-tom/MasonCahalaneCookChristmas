@@ -250,3 +250,19 @@ fe_b 95s tea 2 hot | Pick up the cup |  hand |
 fe_b 97s tea 2 hot | Stand it under the right-hand spout |  hand | glass 
 fe_b 97s tea 2  | Mind, it's hot | auto  |  (waiting)
 fe_b 99s tea 2 hot | Pick up the cup |  hand |  
+fe_b 100s tea 2 hot | Back on the brown mat with it |  hand | glass 
+fe_b 100s tea 3 stir | Pick up the spoon |  hand |  
+fe_b 102s tea 3 stir | Put the spoon in the cup |  hand | spoon 
+fe_b 102s tea 3  | Give the teabag a squash | auto  | spoon (waiting)
+fe_b 103s tea 4 pour | Pick up the milk |  hand |  
+fe_b 105s tea 4 pour | Tip it over the glass |  hand | milk 
+fe_b 105s tea 4  | Pour it into the cup | auto  | milk (waiting)
+fe_b 105s tea 5 drop | Pick up the spoon |  hand |  
+fe_b 107s tea 5 drop | Dip the spoon in the sugar |  hand | sugarspoon 
+fe_b 107s tea 5 stir | Pick up the spoon |  hand |  
+fe_b 109s tea 5 stir | Put the spoon in the cup |  hand | spoon 
+fe_b 109s tea 5  | Stir it round | auto  | spoon (waiting)
+fe_b 110s tea 6  | There you are: a cup of tea! | auto  |  (waiting)
+fe_b 110s tea EASY {"made":true,"secs":31,"full":0.77,"on":[],"cubes":0,"held":[null,"barDrink_w41"],"worst":11.5}
+fe_b 110s PROBLEMS 2 warning sharper: strips could not be checked
+   shirley not made the easy way
