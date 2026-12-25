@@ -1,5 +1,0 @@
-ro_quest 43s ok 2 m/s Des: hit at 2.0/2.4, 0.3 m up, 1.9 m along, deepest in the car 0.00, up again after 4.6 s, car went 2.5 m; worst 65 ms; said ["Merry Christmas! Mind the bumps!","Careful! Hot drink!","up"]
-ro_quest 43s ok 6 m/s Dot: hit at 6.0/2.4, 0.4 m up, 9.9 m along, deepest in the car 0.00, up again after 5.8 s, car went 12.5 m; worst 17 ms; said ["OVERTAKE, then!","up"]
-ro_quest 43s ok 10 m/s Des: hit at 10.0/2.4, 0.5 m up, 20.1 m along, deepest in the car 0.00, up again after 6.4 s, car went 26.4 m; worst 28 ms; said ["Careful! Hot drink!","up"]
-ro_quest 43s ok 13.4 m/s Pam: hit at 13.4/2.4, 0.7 m up, 28.8 m along, deepest in the car 0.00, up again after 6.4 s, car went 46.8 m; worst 7 ms; said ["You've lost a mark!","up"]
-ro_quest 43s no errors
