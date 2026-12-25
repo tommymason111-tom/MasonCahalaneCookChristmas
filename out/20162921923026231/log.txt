@@ -1,0 +1,15 @@
+RU1 12s sound running
+RU1 13s SAYS sharper: strips could not be checked
+RU1 14s in: hettie packs 48 + 11 (81 KB)
+RU1 19s --- light -> slap  goes 1  sore 1
+RU1 19s     0.01 hettie OUT LOUD 3.6 s: Hello, Tommy! I thought that was you. I'd know that walk anywhere.
+RU1 19s     0.94 hettie OUT LOUD 1.4 s: Ow! You cheeky little sod!
+RU1 19s       heard: -0.00/0.61/ouch_ow  0.04/0.37/ouch_ow  0.60/0.37/ouch_ow  0.89/0.37/ouch_ow  0.94/1.38/ouch_ow  1.12/0.37/said_hettie
+RU1 27s --- wallop -> ko  goes 2  sore 2
+RU1 27s     0.86 hettie [on the floor] OUT LOUD 1.8 s: You AGAIN? Oh, sod off!
+RU1 27s     4.55 hettie OUT LOUD 1.5 s: Bloody hell! I saw stars!
+RU1 27s       heard: -0.00/0.70/ouch_ow  0.05/0.37/ouch_ow  0.20/0.37/ouch_ow  0.39/0.37/ouch_ow  0.57/0.37/ouch_ow  1.27/0.37/said_hettie  1.45/0.37/said_hettie  1.80/0.37/said_hettie  2.16/0.37/said_hettie  5.07/0.37/said_hettie
+RU1 34s --- food -> turkeyleg  goes 3  sore 3
+RU1 34s     0.66 hettie [on the floor] OUT LOUD 1.8 s: Three times! You absolute arse!
+RU1 34s     4.61 hettie OUT LOUD 1.2 s: I'm writing that down, you git!
+RU1 34s       heard: 0.10/0.45/ouch_oof  0.69/0.37/said_hettie  1.02/0.37/said_hettie  1.37/0.37/said_hettie  1.68/0.37/said_hettie  2.01/0.37/said_hettie  2.18/0.37/said_hettie  2.36/0.37/said_hettie  2.52/0.37/said_hettie  2.70/0.37/said_hettie  3.03/0.37/said_hettie  3.36/0.37/said_hettie  3.53/0.37/said_hettie  3.68/0.37/said_hettie  4.02/0.37/said_hettie  4.69/0.37/said_hettie
