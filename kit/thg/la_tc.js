@@ -1,0 +1,1 @@
+const K = require('./la_kit.js'); module.exports = async (o) => { const pg = await K.open(o, { place: 'sandybay', mode: 'roam' }); const r = await K.rec(o, pg, async () => { await LA.wait(5000); }); K.sum(o, 'stood', r); };
