@@ -1,6 +1,0 @@
-mrq11 41s ready {"ok":true,"ms":9019,"n":{"ensuite":["-1.28 1.5 -9.57 0.79 0.58"],"spare":["2.64 1.45 -2.59 0.66 0.7"],"hall":["1.15 1.5 -0.6 0.46 0.66"],"bath":["2.75 1.52 -2.42 0.51 0.6"],"study":["-8.21 1.6 -4.62 1.1 0.72"]},"tw":9,"stand":1.600000023841858,"s":1.026957653300294,"eyeB":[-0.001,1.553,0.1]}
-mrq11 44s spare:walkcost:1.5 {"name":"spare","pose":"walkcost","walk":{"jerkMm":{"pelvis":69.5,"chest":69.5,"head":69.5,"lLegL":89.8,"lLegR":89.3},"eyesOutMm":76.6,"moved":0.02},"panes":"2.64 -2.59","on":"spare","bits":4,"away":2.92,"spent":0.24,"tris":23339,"picks":"23339","n":1,"waiting":0,"who":[],"s":1.048,"eyeOff":0.023,"handOff":[0,0],"bob":-0.03,"root":[2.54,0,-3.96],"head":[2.66,1.6,-4.09],"up":0}
-mrq11 58s drawn {"calls":234,"tris":688186}
-mrq11 61s cost spare {"pageWith":3.6,"pageWithout":3.3,"sendWith":5.3,"sendWithout":5,"glass":0.3,"ofThatYou":0.3,"tris":23339}
-mrq11 62s bath:hangtrue:1.2 {"name":"bath","pose":"hangtrue","walk":{"jerkMm":{"pelvis":69.5,"chest":69.5,"head":69.5,"lLegL":89.8,"lLegR":89.3},"eyesOutMm":76.6,"moved":0.02},"panes":"2.75 -2.42","on":"bath","bits":3,"away":2.32,"spent":0.32,"tris":54614,"picks":"23339 13761 468 14970","n":6,"waiting":0,"who":["michael","karen"],"s":1.048,"eyeOff":0,"handOff":[0.021,0.018],"bob":-0.01,"root":[2.62,0,-1.12],"head":[2.75,1.6,-1.22],"up":0}
-mrq11 75s no errors
