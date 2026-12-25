@@ -1,2 +1,23 @@
 hqd 43s there [ true, [ [ 'left', false, true ], [ 'right', false, true ] ] ]
 hqd 49s A quick: got in and straight at it {"s1":{"off":0.034,"stuck":true,"lid":0,"gun":false},"ok":true,"ms":2124,"W":{"open":19,"none":0,"first":true},"gun":true} 5s
+hqd 59s B took with the LEFT {"hold":"pistol","main":"left","left":false,"away":null,"ex":"l:gun r:-","gun":false} 1s
+hqd 60s C left fires it {"byRight":0,"byLeft":1,"st":{"hold":"pistol","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"gap":0} 1s
+hqd 69s D out of the car, across and back [{"hold":"pistol","main":"left","left":false,"away":null,"ex":"l:gun r:-"},{"near":true,"to":"right","s":{"hold":"pistol","main":"right","left":false,"away":null,"ex":"l:- r:gun"},"wrong":0,"right":1,"D0":"0.012 0.012 0 0 0 0 0 0"},{"near":true,"to":"left","s":{"hold":"pistol","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"wrong":0,"right":1,"D0":"0.01 0.01 0 0 0 0 0 0"},{"near":true,"to":"right","s":{"hold":"pistol","main":"right","left":false,"away":null,"ex":"l:- r:gun"},"wrong":0,"right":1,"D0":"0.011 0.011 0 0 0 0 0 0"}] 7s
+hqd 71s E shotgun off the wheel with a gun in the LEFT {"was":"left","a":{"hold":"shotgun","main":"right","left":false,"away":null,"ex":"l:- r:gun"}} 1s
+hqd 72s   shotgun both hands on it, then across {"d2":0.012,"both":{"hold":"shotgun","main":"right","left":true,"away":null,"ex":"l:gun r:gun"},"fired":1} 1s
+hqd 74s   shotgun to the left {"can":true,"d2":0.35,"s":{"hold":"shotgun","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"fired":1} 1s
+hqd 75s E ak off the wheel with a gun in the LEFT {"was":"left","a":{"hold":"ak","main":"right","left":false,"away":null,"ex":"l:- r:gun"}} 0s
+hqd 76s   ak both hands on it, then across {"d2":0.012,"both":{"hold":"ak","main":"right","left":true,"away":null,"ex":"l:gun r:gun"},"fired":2} 1s
+hqd 78s   ak to the left {"can":true,"d2":0.329,"s":{"hold":"ak","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"fired":2} 1s
+hqd 79s E rpg off the wheel with a gun in the LEFT {"was":"left","a":{"hold":"rpg","main":"right","left":false,"away":null,"ex":"l:- r:gun"}} 0s
+hqd 80s   rpg both hands on it, then across {"d2":0.009,"both":{"hold":"rpg","main":"right","left":true,"away":null,"ex":"l:gun r:gun"},"fired":1} 1s
+hqd 82s   rpg to the left {"can":true,"d2":0.186,"s":{"hold":"rpg","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"fired":1} 1s
+hqd 83s E raygun off the wheel with a gun in the LEFT {"was":"left","a":{"hold":"raygun","main":"right","left":false,"away":null,"ex":"l:- r:gun"}} 0s
+hqd 83s   raygun both hands on it, then across "BROKE page.evaluate: TypeError: Cannot read properties of undefined (reading 'left')\n    at help (eval at evaluate (:311:30), <anonymous>:1:579)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:13)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)" 0s
+hqd 85s   raygun to the left {"can":true,"d2":9,"s":{"hold":"raygun","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"fired":1} 1s
+hqd 86s E minigun off the wheel with a gun in the LEFT {"was":"left","a":{"hold":"minigun","main":"right","left":false,"away":null,"ex":"l:- r:gun"}} 0s
+hqd 86s   minigun both hands on it, then across "BROKE page.evaluate: TypeError: Cannot read properties of undefined (reading 'left')\n    at help (eval at evaluate (:311:30), <anonymous>:1:579)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:13)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)" 0s
+hqd 88s   minigun to the left "BROKE page.evaluate: TypeError: Cannot read properties of undefined (reading 'left')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:519)\n    at async <anonymous>:337:30" 1s
+hqd 89s F away, and out again {"a":{"hold":"minigun","main":"left","left":false,"away":null,"ex":"l:gun r:-"},"b":{"hold":null,"main":"right","left":false,"away":null,"ex":"l:- r:-"},"c":{"hold":"minigun","main":"right","left":false,"away":null,"ex":"l:- r:gun"}} 0s
+hqd 91s G back in the car: one in the box again? {"W":{"open":24,"none":0,"first":true},"gun":true,"st":{"hold":"pistol","main":"right","left":false,"away":null,"ex":"l:- r:gun"}} 2s
+hqd 91s no errors
