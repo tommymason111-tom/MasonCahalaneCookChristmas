@@ -1,0 +1,11 @@
+s0quest 10s in
+s0quest 15s street 4893 draws 144 triangles 268903
+s0quest 16s streetw 1229 draws 141 triangles 254135
+s0quest 21s front 4799 draws 345 triangles 1002877
+s0quest 22s fronte 1405 draws 350 triangles 1016565
+s0quest 23s win 1339 draws 170 triangles 486363
+s0quest 25s sun 1226 draws 163 triangles 498941
+s0quest 25s PROBLEMS 254 warning WebGL: INVALID_OPERATION: useProgram: program not valid
+   warning WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+   warning sharper: strips could not be checked
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
