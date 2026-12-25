@@ -1,0 +1,19 @@
+ob0quest 33s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+ob0quest 40s street draws 141 triangles 257062
+ob0quest 41s street_w draws 139 triangles 242336
+ob0quest 47s front draws 334 triangles 750843
+ob0quest 49s front_e draws 336 triangles 758935
+ob0quest 50s garden draws 174 triangles 463770
+ob0quest 51s garden_h draws 329 triangles 708851
+ob0quest 53s deck draws 240 triangles 581494
+ob0quest 54s side draws 220 triangles 555469
+ob0quest 55s gate draws 286 triangles 657052
+ob0quest 58s win draws 163 triangles 454175
+ob0quest 59s sun draws 172 triangles 461126
+ob0quest 60s close draws 118 triangles 220289
+ob0quest 62s hedge draws 141 triangles 282532
+ob0quest 62s memory {"geometries":488,"textures":350}
+ob0quest 62s PROBLEMS 2 warning light tewkes RangeError: Offset is outside the bounds of the DataView
+    at DataView.prototype.getUint32 (<anonymous>)
+    at http://localhost:35895/js/lightvol.js:74:268
+   warning sharper: strips could not be checked
