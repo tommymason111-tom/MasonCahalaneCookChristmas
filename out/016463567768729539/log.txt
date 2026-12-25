@@ -1,9 +1,0 @@
-ft_pc 15s start {"i":0,"t":"Get the big round gin glass","lab":"PICK IT UP","k":0,"full":0,"held":null,"yaw":1.38,"px":[1595.3,296.2,1],"drag":false,"line":false}
-ft_pc 16s glass taken by a tap {"i":0,"t":"Stand it on the black mat","lab":"PUT IT DOWN","k":0,"full":0,"held":"glass","yaw":1.38,"px":[-127.5,383.2,1],"drag":false,"line":false}
-ft_pc 16s and put down {"i":1,"t":"Get some ice with the ice scoop","lab":"PICK IT UP","k":0,"full":0,"held":null,"yaw":1.38,"px":[-128.6,422,1],"drag":false,"line":false}
-ft_pc 25s dragging {"i":1,"t":"Tip the ice into the glass","lab":"TIP IT IN","k":0,"full":0,"held":"scoop","yaw":1.19,"px":[1187.1,218.7,1],"drag":true,"line":false}
-ft_pc 28s ice in by a drag {"i":2,"t":"Pick up the glass","lab":"PICK IT UP","k":0,"full":0,"cubes":7,"held":null,"yaw":1.08,"px":[1060.5,199.1,1],"drag":false,"line":false}
-ft_pc 30s ready to pour {"i":3,"t":"Pour it into the glass","lab":"POUR IT IN","k":0,"full":0.16,"cubes":7,"held":"tonic","yaw":1.38,"px":[2455.1,389.2,1],"drag":false,"line":true}
-ft_pc 33s let go near the line {"i":4,"t":"Pick up a slice of lemon","lab":"PICK IT UP","k":0,"full":0.571,"cubes":7,"held":null,"yaw":1.38,"px":[831.3,442.8,1],"drag":false,"line":false} from 0.16 line 0.660
-ft_pc 35s made {"M":false,"done":1,"full":"0.57","on":["lemonslice"],"held":true}
-ft_pc 36s PROBLEMS 1 warning sharper: strips could not be checked
