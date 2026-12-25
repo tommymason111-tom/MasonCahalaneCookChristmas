@@ -1,0 +1,6 @@
+trKold 20s {"placed":98,"skipped":["M14 the washing-up waiting by the sink: no room by the sink","R17 wind chimes: nowhere on the deck to hang them","M28 Charli's holiday fridge magnets: no fridge doors to stick them to","M65 party popper streamers on the table: no clear surface for it"]}
+trKold 20s PROBLEMS 2 warning the tree TypeError: Failed to fetch
+    at now (http://localhost:34235/js/line.js?v=f1a168768e:36:58)
+    at http://localhost:34235/js/line.js?v=f1a168768e:37:46
+    at async get (http://localhost:34235/js/firs.js:23:83)
+   warning sharper: strips could not be checked
