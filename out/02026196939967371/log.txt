@@ -9,3 +9,8 @@ cb5 59s bmw tail draws 131 triangles 464164
 cb5 61s bmw seat draws 174 triangles 657069
 cb5 63s bmw back draws 141 triangles 415240
 cb5 65s bmw handle draws 244 triangles 750333
+cb5 67s bmw mid draws 174 triangles 616037
+cb5 69s bmw mirror draws 172 triangles 533678
+cb5 69s PROBLEMS 133 warning WebGL: INVALID_OPERATION: useProgram: program not valid
+   warning WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+   warning sharper: strips could not be checked
