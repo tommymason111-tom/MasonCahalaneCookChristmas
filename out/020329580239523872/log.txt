@@ -3,3 +3,6 @@ Yo5 6s   says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not sup
 Yo5 8s button there: {"asked":18,"there":16,"made":143,"early":143,"left":131,"spare":129}
 Yo5 9s   says sharper: strips could not be checked
 Yo5 12s 4 s on: {"asked":19,"there":17,"made":218,"early":218,"left":56,"spare":203}
+Yo5 16s last card: {"asked":60,"there":56,"made":219,"early":219,"left":55,"spare":166}
+Yo5 25s IN after 8.7 s
+Yo5 25s in: {"asked":155,"there":144,"made":220,"early":219,"left":54,"spare":91}
