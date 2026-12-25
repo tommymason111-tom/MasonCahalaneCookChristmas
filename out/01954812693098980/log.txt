@@ -9,3 +9,14 @@ Pe7n3a 56s    choosing: 298 pictures, gap middle 33 1in20 76 worst 139, over 50:
 Pe7n3a 56s    lights: 664 pictures, gap middle 44 1in20 130 worst 463, over 50: 275 over 100: 71; own middle 4.9
 Pe7n3a 56s    house: 21 pictures, gap middle 112 1in20 213 worst 353, over 50: 21 over 100: 14; own middle 68.5
 Pe7n3a 56s    own in the house, each half second: 162.7 89.4 68.1 142.0 68.0 80.3
+Pe7n3a 116s NEW karen:sandybay:hangry: button at 5 s, title 1500 ms, last card at 11799; IN 37330 ms after the last card, 8 there
+Pe7n3a 116s    TITLE: 1515 ms, fair 1010 (ran 982, stood in line 505; graphics ran 917, in line 865)
+Pe7n3a 116s    CARDS: 11834 ms, fair 8233 (ran 7678, stood in line 3601; graphics ran 5780, in line 4602)
+Pe7n3a 116s    AFTER THE LAST: 37236 ms, fair 28144 (ran 26196, stood in line 9092; graphics ran 20063, in line 14315)
+Pe7n3a 116s    FIRST SECONDS: 3214 ms, fair 3170 (ran 2995, stood in line 44; graphics ran 700, in line 221)
+Pe7n3a 116s    160 shaders; early 93
+Pe7n3a 116s    marks: menu-done -5256, models-in -5243, hall -4974, hall-made -4730, level -3426, hall-hands -2447, hall-up -1609, vr-click 10, vr-session 12, hall-all 211, go 11354, atlas 14498, spawns 14987, photos 15337, light 20645, warmup 20645, family-ahead 20652, details 20696, warm-tex 24823, warm-refl 37238, warm-geo 37238, warm-frame 40406, made 40441, waiting 40441, chosen 40441, family 40446, in-joan 40447, in-lisa 40457, in-tommy 40568, in-charli 42133, in-paul 42139, in-michael 42603, in-sophie 42605, in-jimmy 42610, photos-late 42610, all-in 42841, ready 42842, ready 42878, left-done 43232, walls 44239, sent 45814, nearly 48924, rehearsed 48924, vr-frame 48931
+Pe7n3a 116s    choosing: 267 pictures, gap middle 38 1in20 110 worst 212, over 50: 77 over 100: 16; own middle 6.5
+Pe7n3a 116s    lights: 738 pictures, gap middle 42 1in20 112 worst 336, over 50: 280 over 100: 45; own middle 4.9
+Pe7n3a 116s    house: 46 pictures, gap middle 63 1in20 84 worst 116, over 50: 46 over 100: 2; own middle 43.1
+Pe7n3a 116s    own in the house, each half second: 51.9 48.6 48.9 38.8 42.2 43.1

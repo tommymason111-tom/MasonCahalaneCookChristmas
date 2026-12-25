@@ -1,0 +1,10 @@
+flO 15s mesh - tris 956
+flO 15s mesh - tris 60
+flO 15s mesh - tris 2
+flO 15s mesh - tris 612
+flO 15s tap front true
+flO 15s open true t 1
+flO 15s tap at the note from above true
+flO 15s open false t 0
+flO 15s tap on the note, shut true open? false target 1
+flO 15s PROBLEMS 1 warning sharper: strips could not be checked
