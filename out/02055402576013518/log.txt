@@ -1,0 +1,31 @@
+SKYq 35s in mighty xr true
+SKYq 37s stood {"pos":[2,0,-10.36],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":21,"rig":0,"rot":[0,0]} {"ms":2.92,"most":7.1,"n":144}
+SKYq 38s one fist {"pos":[0.21,1.15,-9.69],"sp":5.54,"under":1.11,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":1.15,"rot":[0,0]} {"ms":2.92,"most":5.2,"n":58}
+SKYq 38s one fist {"pos":[-5.29,4.6,-7.62],"sp":11.01,"under":4.52,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":4.6,"rot":[0,0]} {"ms":3.15,"most":5.7,"n":58}
+SKYq 39s one fist {"pos":[-14.98,10.65,-3.99],"sp":19.03,"under":10.52,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":10.65,"rot":[0,0]} {"ms":3.12,"most":9.4,"n":58}
+SKYq 39s one fist {"pos":[-30.16,20.14,1.7],"sp":27.03,"under":19.95,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":19,"rig":20.14,"rot":[0,0]} {"ms":3.03,"most":6.3,"n":58}
+SKYq 40s one fist {"pos":[-49.12,31.99,8.81],"sp":30,"under":31.78,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":22,"rig":31.99,"rot":[0,0]} {"ms":3.31,"most":9.5,"n":58}
+SKYq 49s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/quest_mighty_fly1.jpg
+SKYq 49s flat out {"pos":[-65.55,36.93,14.97],"sp":34.13,"under":36.9,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":23,"rig":36.93,"rot":[0,0]} {"ms":4.37,"most":10.2,"n":43}
+SKYq 50s flat out {"pos":[-89.34,37.63,23.9],"sp":50.56,"under":37.62,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":24,"rig":37.63,"rot":[0,0]} {"ms":4.57,"most":7.8,"n":43}
+SKYq 50s flat out {"pos":[-122.65,38.46,36.39],"sp":68.24,"under":38.44,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":23,"rig":38.46,"rot":[0,0]} {"ms":4.91,"most":10.9,"n":43}
+SKYq 51s flat out {"pos":[-165.36,39.52,52.4],"sp":83.27,"under":39.73,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":27,"rig":39.52,"rot":[0,0]} {"ms":4.78,"most":10,"n":43}
+SKYq 51s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/quest_mighty_flat.jpg
+SKYq 52s flat out {"pos":[-214.35,40.73,70.77],"sp":89.98,"under":42,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":32,"rig":40.73,"rot":[0,0]} {"ms":4,"most":19,"n":43}
+SKYq 52s flat out {"pos":[-264.66,41.97,89.64],"sp":90,"under":41.94,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":33,"rig":41.97,"rot":[0,0]} {"ms":3.56,"most":6,"n":43}
+SKYq 52s looks 183 0.89 7
+SKYq 52s faces [[0.02,0.71,false,false],[0,0.71,false,false]]
+SKYq 53s hover? {"pos":[-449.7,44.53,159.03],"sp":61.83,"under":44.54,"air":"fly","on":false,"two":false,"hov":false,"gr":false,"sq":29,"rig":44.53,"rot":[0,0]}
+SKYq 62s let go: down after 13.5 {"pos":[-598.39,0,217.33],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":28,"rig":0,"rot":[0,0]}
+SKYq 62s after {"pos":[-598.39,0,217.33],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":28,"rig":0,"rot":[0,0]}
+SKYq 63s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/quest_mighty_down.jpg
+SKYq 65s round 5.27s 5.38s 5.72s 6.38s 7.56s 8.4s 12.19s 4.63p 11.37s 11.67s 6.56s 4.64s 3.7s 3.19s 2.9s 2.76s 2.74s 2.82s 3.05s 3.45s 4.18s 5.57s 8.89s 9.45s 9.42s 19.55s 11.25s 8.3s 6.79s 5.03s 7.69s 5.29s
+SKYq 66s eyes 1 solid 2.69 before {"ms":2.54,"most":5.1,"n":72} with {"ms":2.87,"most":6.8,"n":115} beams [2,44,7,0]
+SKYq 67s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/quest_mighty_eyes.jpg
+SKYq 69s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/quest_mighty_eyes_after.jpg
+SKYq 69s at sophie solid null 6.82
+SKYq 70s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/quest_mighty_person.jpg
+SKYq 71s sophie idle anim
+SKYq 71s candles 0
+SKYq 71s off {"on":null,"own":false,"stride":1,"vis":false,"rig":0}
+SKYq 71s no errors
