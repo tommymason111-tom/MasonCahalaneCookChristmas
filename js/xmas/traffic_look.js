@@ -109,7 +109,7 @@ export class Look {
     const [P, Q] = C.lamps, e = this.o.camera ? _p : null, fwd = (e.x - c.x) * s + (e.z - c.z) * k, nt = day.night, on = c.on; if (d > 120 || !on) return n;
     if (nt > 0.15) n = this.one(n, c.x + s * (C.L / 2 - 0.1), y + 0.035, c.z + k * (C.L / 2 - 0.1), 2, s, k, 3.2, 13, 0.62 * nt, 0.55 * nt, 0.42 * nt);
     const blink = c.ind && (c.t % 0.72) < 0.4 ? 1 : 0; for (const g of SIDES) {
-      if (fwd > -0.5) { const v = this.spot(c, g * P[0], P[2], P[1]), b = 0.30 + 1.1 * nt, z = 0.13 + 0.22 * nt; if (d < 90) n = this.one(n, v.x, v.y, v.z, 0, z, 0, 0, 0, b, b * 0.93, b * 0.78); if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * (P[0] + 0.10), P[2] - 0.08, P[1] - 0.03); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } }
+      if (fwd > -0.5) { const v = this.spot(c, g * P[0], P[2], P[1]), b = 0.16 + 1.24 * nt, z = 0.12 + 0.23 * nt; if (d < 90) n = this.one(n, v.x, v.y, v.z, 0, z, 0, 0, 0, b, b * 0.93, b * 0.78); if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * (P[0] + 0.10), P[2] - 0.08, P[1] - 0.03); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } }
       if (fwd < 0.5) { const b = Math.max(c.brake, 0.45 * nt); if (b > 0.05) { const v = this.spot(c, g * Q[0], Q[2], Q[1]); n = this.one(n, v.x, v.y, v.z, 0, 0.12 + 0.08 * c.brake + 0.06 * nt, 0, 0, 0, 1.35 * b, 0.05 * b, 0.03 * b); } if (blink && (c.ind === 2 || c.ind === g)) { const v = this.spot(c, g * Q[0], Q[2] - 0.01, Q[1] - 0.1); n = this.one(n, v.x, v.y, v.z, 0, 0.15, 0, 0, 0, 1.3, 0.5, 0.03); } } }
     if (c.rev && fwd < 0.5) { const v = this.spot(c, 0.45, Q[2] - 0.02, Q[1] - 0.12); n = this.one(n, v.x, v.y, v.z, 0, 0.11, 0, 0, 0, 0.8, 0.8, 0.78); } return n; }
 
