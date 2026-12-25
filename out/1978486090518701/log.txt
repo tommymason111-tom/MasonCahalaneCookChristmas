@@ -1,0 +1,292 @@
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawElementsANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawElementsANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawElementsANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawElementsANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawArraysANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawArraysANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawArraysANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawArraysANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawArraysANGLE: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+whob2 28s console WebGL: too many errors, no more errors will be reported to the console for this context.
+whob2 34s road who 100.0% cost 5.236 each 5.24 ALL | 
+whob2 159s kerb who 100.0% cost 5.603 each 5.60 ALL | 
+whob2 159s kerb who 48.4% cost 1.833 each 3.79 park MeshLambertMaterial  park-13 | 24 park: gates, from afar -13.0..13.0 0.0..3.0 -0.6..3.2
+whob2 159s kerb who 12.0% cost 0.339 each 2.82  MeshBasicMaterial map (sh) => { sh.vertexShader = sh.vertexShader.replace('#includ see-through | 1  -34.0..34.0 -2.1..34.0 -34.0..34.0
+whob2 159s kerb who 8.4% cost 0.407 each 4.86  MeshLambertMaterial map+normalMap surf-matte | 1  -14.4..13.7 -0.0..0.0 -13.8..7.5
+whob2 159s kerb who 7.4% cost 0.037 each 0.50  MeshLambertMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 6  4.3..4.8 0.3..1.9 -0.4..-0.4
+whob2 159s kerb who 5.3% cost 0.369 each 6.92  MeshLambertMaterial map+normalMap surf-out | 1  -5.6..11.7 -0.0..0.6 -6.7..5.4
+whob2 159s kerb who 4.4% cost 0.573 each 12.95 things MeshLambertMaterial map+normalMap thing-car | 8  -1.0..1.0 0.2..1.6 -2.1..2.1
+whob2 159s kerb who 3.7% cost -0.888 each -24.28  MeshLambertMaterial  finish | 4  -9.8..9.5 -0.0..4.8 -1.2..7.3
+whob2 159s kerb who 2.3% cost 0.063 each 2.77  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.7..4.7 -5.1..4.1
+whob2 159s kerb who 1.6% cost -0.420 each -26.10  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..9.5 2.9..4.7 -5.4..4.2
+whob2 159s kerb who 1.4% cost 0.440 each 30.90 park MeshLambertMaterial  park-13 | 21 park: posy -0.2..0.2 -0.0..0.2 -0.2..0.2
+whob2 159s kerb who 1.1% cost 0.057 each 5.00 things MeshLambertMaterial map+normalMap thing | 22 stood -3.2..-0.0 -0.0..1.3 13.6..16.3
+whob2 159s kerb who 0.9% cost 0.229 each 24.20  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whob2 159s kerb who 0.7% cost 0.851 each 120.42  MeshLambertMaterial  finish | 2 door-batch -1.1..1.0 -0.0..2.2 -0.9..1.1
+whob2 159s kerb who 0.6% cost 0.063 each 10.39 things: glass MeshLambertMaterial  thing-pane see-through | 4  -0.8..0.8 0.8..1.4 -2.0..2.0
+whob2 275s back who 100.0% cost 4.177 each 4.18 ALL | 
+whob2 275s back who 35.1% cost 0.366 each 1.04  MeshBasicMaterial map (sh) => { sh.vertexShader = sh.vertexShader.replace('#includ see-through | 1  -34.0..34.0 -2.1..34.0 -34.0..34.0
+whob2 275s back who 31.3% cost 0.683 each 2.18  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..13.4 -0.0..0.0 -13.1..-5.1
+whob2 275s back who 8.4% cost 0.361 each 4.30  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.7..4.7 -5.1..4.1
+whob2 275s back who 6.2% cost 0.006 each 0.10  MeshLambertMaterial map+normalMap surf-matte | 1  -14.0..11.8 0.0..0.0 -13.1..7.3
+whob2 275s back who 4.0% cost -0.658 each -16.38  MeshLambertMaterial  finish | 4  -9.8..9.5 -0.0..4.8 -1.2..7.3
+whob2 275s back who 2.9% cost 0.231 each 7.86  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..9.5 2.9..4.7 -5.4..4.2
+whob2 275s back who 2.8% cost 0.046 each 1.67  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.0..0.7 -5.1..2.9
+whob2 275s back who 2.2% cost 0.139 each 6.26 things MeshLambertMaterial map+normalMap thing | 22 stood -3.2..-0.0 -0.0..1.3 13.6..16.3
+whob2 275s back who 1.8% cost -0.041 each -2.31  MeshLambertMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 6  4.3..4.8 0.3..1.9 -0.4..-0.4
+whob2 275s back who 1.0% cost -0.030 each -3.06  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whob2 275s back who 0.9% cost 0.266 each 30.00 park MeshLambertMaterial  park-13 | 21 park: posy -0.2..0.2 -0.0..0.2 -0.2..0.2
+whob2 275s back who 0.7% cost -0.133 each -20.10  MeshLambertMaterial  finish | 2 door-batch -1.1..1.0 -0.0..2.2 -0.9..1.1
+whob2 275s back who 0.6% cost 0.106 each 17.54 things MeshLambertMaterial map+normalMap thingxmwind:attr | 1 windy stood -15.8..27.6 0.0..4.8 -16.7..7.3
+whob2 275s back who 0.4% cost 0.197 each 45.16  MeshLambertMaterial  finish | 18  -0.0..0.5 -0.0..0.8 -0.0..0.1
+whob2 281s wall who 100.0% cost 0.597 each 0.60 ALL | 
+whob2 281s PROBLEMS 254 warning sharper: strips could not be checked
+   warning [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElementsInstanced: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glDrawArrays: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawElementsANGLE: Feedback loop formed between Framebuffer and active Texture.
+   warning [.WebGL-0x10c003b5800] GL_INVALID_OPERATION: glMultiDrawArraysANGLE: Feedback loop formed between Framebuffer and active Texture.
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
