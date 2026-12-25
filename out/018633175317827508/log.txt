@@ -1,5 +1,0 @@
-bulb 33s first 2.3s 29, 2.6s 46, 11.3s 54, 13.8s 63, 15.2s 72, 16.3s 81, 16.6s 95, 19.1s 96, 19.6s 97, 20.0s 98, 20.4s 99, 20.8s 100, in 21.3 rehearsed 199.6 146.7 73.1 53.5 38.7 59 53.6 44 46.3 29.1 23.3 20.2 24 23.8 67.5 41.1 49.6 42.8 29.7 26.3 27.6 24.8 58 42.9 40.7 44.6
-bulb 58s second 0.7s 29, 1.1s 46, 6.2s 54, 8.3s 63, 9.1s 72, 9.8s 81, 10.6s 95, 12.5s 96, 13.0s 97, 13.3s 98, 13.7s 99, 14.1s 100, in 14.6 rehearsed 196 91.1 53.6 39 29.7 58.5 34 21.9 16.5 17.6 29 17.8 22.6 17.2 53.2 32.2 35.3 29.5 20 19.6 24.1 45.3 57.3 45.4 32.2 43.5
-bulb 70s change 2.9s 24, 3.1s 36, 6.4s 44, 6.7s 53, 6.8s 76, 7.0s 85, 7.1s 95, 8.8s 96, 8.9s 97, 9.1s 98, 9.2s 99, 9.3s 100, in 9.7 108 33.3 29.1 17.2 18.8 19.2 23.9 37.6 37.7 24.8 24 24.6
-bulb 70s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
