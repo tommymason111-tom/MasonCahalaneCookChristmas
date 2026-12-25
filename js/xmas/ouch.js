@@ -58,7 +58,7 @@ const idOf = (c) => c.P ? c.P.id : c.id || 'x';
 // whichever of them's been heard least lately, more or less, and never the one they did last
 function pick(sex, set, id, not) {
   const S = SETS[sex], can = (L) => L.filter(k => got.has(sex + '_' + k) && !(not && not.includes(k))); let L = can(S[set]); if (!L.length) L = can(S[set === 'mush' || set === 'tap' || set === 'shriek' ? 'ow' : 'oof']); if (!L.length) return null;
-  const M = L.filter(k => k !== last.get(id)); if (M.length) L = M; L.sort((a, b) => (used.get(sex + a) || 0) - (used.get(sex + b) || 0)); return L[Math.floor(Math.random() * Math.ceil(L.length / 2))];
+  const was = last.get(id); L = L.filter(k => k !== was); if (!L.length) L = can([...S.ow, ...S.oof]).filter(k => k !== was); if (!L.length) return null; L.sort((a, b) => (used.get(sex + a) || 0) - (used.get(sex + b) || 0)); return L[Math.floor(Math.random() * Math.ceil(L.length / 2))];
 }
 function noise(c, set, vol, kind, late = 0) {
   loadOuch(); if (!audioCtx()) return 0; const id = idOf(c), kin = !c.P && KIN[id], p = c.P && c.P.pitch || c.cfg && c.cfg.voicePitch || 1, t = now(); let n = 0; for (const [k, L] of live) if (k !== id && L.end > t) n++;
