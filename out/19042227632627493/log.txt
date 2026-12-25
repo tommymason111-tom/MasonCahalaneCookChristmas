@@ -1,0 +1,11 @@
+a5pc 9s ready
+a5pc 33s full 0
+a5pc 33s {"most":"11 samplers "}
+a5pc 33s in
+a5pc 41s street 7299 
+a5pc 43s streetw 2431 
+a5pc 51s fronte 8154 
+a5pc 54s garden 2508 
+a5pc 57s gardenh 3102 
+a5pc 60s win 2805 
+a5pc 60s no errors
