@@ -27,7 +27,7 @@ def lozenge(G, w, h, wire='#8b8d90', back='#040405', up=.006, g=.9, t=.30, m=0, 
         p.put(np.clip((1 - t - d) * min(w, h) * .5 / o.px + .5, 0, 1) * inn, wire, g, m, 0); o.h[i] += up * np.clip(1 - d, 0, 1) * inn
     return go
 def car(tex=1024, thin=1.):
-    f = solid(); K = Auto('captur', SP, f, (.915, 2.126, .50), tex); K.thin = thin; K.stuff.update(paint=('#4a4b4e', 1, 0, 1), clad=('#1b1c1e', .30, 0, .8), lampblack=('#08090a', .8, 0, 1.3), drl=('#f1f5f8', .9, 0, .8), lens=('#a9b1b8', .92, 0, 1.3), rlamp=('#7c090e', .9, 0, 1.5), brake=('#77797c', .6, 1, .7), skid=('#6f7276', .55, 0, .8)); y0 = K.S2 + K.SL - K.SR; SY = lambda y: y + y0
+    f = solid(); K = Auto('captur', SP, f, (.915, 2.126, .50), tex); K.thin = thin; K.stuff.update(paint=('#65676a', 1, 0, 1), clad=('#1b1c1e', .30, 0, .8), lampblack=('#08090a', .8, 0, 1.3), drl=('#f1f5f8', .9, 0, .8), lens=('#a9b1b8', .92, 0, 1.3), rlamp=('#7c090e', .9, 0, 1.5), brake=('#77797c', .6, 1, .7), skid=('#6f7276', .55, 0, .8)); y0 = K.S2 + K.SL - K.SR; SY = lambda y: y + y0
     Sd = lambda L: K.at('s', L); Fr = lambda L: K.at('f', L); Bk = lambda L: K.at('b', L); E = K.SM + .01
     arch = lambda c, r, a0=-.33: np.array([(SY(c) + r * math.cos(t), WR + r * math.sin(t)) for t in np.linspace(a0, math.pi - a0, 40)])
     def flare(q):      # (the wings swell over the wheels)
@@ -94,9 +94,10 @@ def car(tex=1024, thin=1.):
     BG = Polygon(rounded(np.concatenate([[(E, 1.104)], Bk([(.53, 1.108), (.590, 1.136), (.545, 1.352), (.515, 1.386)]), [(E, 1.392)]]), [0, .03, .02, .02, .02, 0], 2)).intersection(WALL); W = W.difference(BG); pt += [fill(BG.buffer(.012), '#060607', .5, 0, -.002)]; inn = BG.buffer(-.030); inn = unary_union([inn, sbox(K.SM - .06, inn.bounds[1], E, inn.bounds[3])]).intersection(BG); K.sheet(BG.difference(inn), 'glassblack', off=-.003, d=.2, edge=.12, deco=False, guide=False); glass_hole(K, inn, 'wall', '#0a0d0f', .52, off=-.003, d=.18, edge=.12)
     K.many(slab(rounded(O, .004, 1), .012, BACK @ turn(rx=-9), (0, 2.024 + .012, .985), .0035), 'satinchrome', two=False, k=2.2, smooth=30, paint=[fill(I1, '#060607', .7, 0, -.004), line(np.array([(-.0268, .0388), (.0165, -.0239)]), .004, '#0a0b0c', .4, 0, -.002), line(np.array([(.0268, -.0388), (-.0165, .0239)]), .004, '#0a0b0c', .4, 0, -.002)])
     plate(K, 'NAN', 2.142, .590, True); pt += [fill(rounded(np.concatenate([[(E, .666)], Bk([(.285, .664), (.292, .650), (.292, .525), (.285, .515)]), [(E, .513)]]), .008), '#3c3d40', .8, 0, -.004), gap(rounded(np.concatenate([[(E, .666)], Bk([(.285, .664), (.292, .650), (.292, .525), (.285, .515)]), [(E, .513)]]), .008), .004)]
-    let = lambda n, b: svg(n, 330, 110, f'<g fill="none" stroke="#e2e6e9" stroke-width="13" stroke-linejoin="round">{b}</g>'); cap = let('lcap', '<path d="M88 14H34Q12 14 12 36V74Q12 96 34 96H88"/><path d="M120 98L156 14H164L200 98M134 72H186"/><path d="M234 100V14H292Q312 14 312 34V46Q312 66 292 66H234"/>'); tur = let('ltur', '<path d="M12 14H96M54 14V98"/><path d="M126 12V74Q126 96 148 96H184Q206 96 206 74V12"/><path d="M238 100V14H296Q314 14 314 32V44Q314 62 296 62H238M282 62L316 100"/>')
-    c = Bk([(.112, .880)])[0]; B = sbox(c[0] - .068, .858, c[0] + .068, .902); W = W.difference(B)
-    for side, f_ in ((1, cap), (-1, tur)): K.sheet(B, 'paint', d=.05, edge=.08, side=side, deco=False, guide=False, k=2.3, far=True, paint=[picture(f_, c[0], .880, .118, .0393, flip=side < 0, g=.95, m=1, up=.0025)])
+    # (its name: six letters, evenly spaced right across the middle, under the badge. Each drawn in strokes, x across it and y up, in 28 x 30 mm)
+    CAR = dict(C=[[(1, 1), (.29, 1), (.08, .94), (0, .76), (0, .24), (.08, .06), (.29, 0), (1, 0)]], A=[[(0, 0), (.45, 1), (.55, 1), (1, 0)], [(.17, .31), (.83, .31)]], P=[[(0, 0), (0, 1), (.74, 1), (.94, .94), (1, .77), (1, .62), (.94, .45), (.74, .38), (0, .38)]], T=[[(0, 1), (1, 1)], [(.5, 1), (.5, 0)]], U=[[(0, 1), (0, .26), (.08, .06), (.28, 0), (.72, 0), (.92, .06), (1, .26), (1, 1)]], R=[[(0, 0), (0, 1), (.76, 1), (.94, .94), (1, .79), (1, .64), (.94, .49), (.76, .43), (0, .43)], [(.56, .43), (1, 0)]])
+    a, b = Bk([(.158, .880), (.010, .880)])[:, 0]; B = sbox(a, .858, b, .902); W = W.difference(B)
+    for side, w in ((1, 'CAP'), (-1, 'TUR')): K.sheet(B, 'paint', d=.05, edge=.08, side=side, deco=False, guide=False, k=2.3, far=True, paint=[line(Bk([(side * (.135 - .054 * (i + (side < 0) * 3) - (q[0] - .5) * .028), .865 + q[1] * .030) for q in st]), .0054, '#dfe3e6', .92, 0, .0025) for i, l in enumerate(w) for st in CAR[l]])
     rf = Polygon(Bk([(.600, .468), (.780, .470), (.790, .452), (.612, .450)])); K.sheet(rf, 'red', off=.015, d=.2, edge=.12, deco=False, guide=False); K.lip(rf, 'red', .015, .006, edge=.15, k=.4)
     pt += [line(circle(*Bk([q])[0], .012, 20), .0025, '#050506', .1, 0, -.002, close=True) for q in ((.42, .560), (.70, .585))]
     # ---- the top: screen, black roof, bonnet
@@ -120,7 +121,7 @@ def car(tex=1024, thin=1.):
     under(K, [(0, .60, -1.94, 1.98, .21, .27), (.58, .86, AF + .37, AR - .37, .21, .21)]); return K, W, TOP, dict(Sd=Sd, Fr=Fr, Bk=Bk, SY=SY, arch=arch)
 def wheel():
     """18-inch, black with five bright cut claws"""
-    W = Wheel('captur-wheel', WR, SP['wheel_w'], .240, 5, disc_=.150, dish='#08090a', lipm='black'); h = SP['wheel_w'] / 2; W.stuff['face'] = ('#e2e5e8', .66, 1, 1.1); W.stuff['blackface'] = ('#0e0f11', .9, 0, .9)
+    W = Wheel('captur-wheel', WR, SP['wheel_w'], .240, 5, disc_=.150, dish='#08090a', lipm='black'); h = SP['wheel_w'] / 2; W.stuff['face'] = ('#d4d7da', .86, 0, 1.1); W.stuff['blackface'] = ('#0e0f11', .9, 0, .9)
     W.blade([(.040, 0, .066, h - .026, .040), (.090, .004, .058, h - .022, .040), (.150, .010, .064, h - .016, .040), (.238, .018, .092, h - .008, .040)], 'blackface', 'black', both=False)
     pol = lambda L: np.array([(r * math.sin(math.radians(a)), r * math.cos(math.radians(a))) for r, a in L]); O = pol([(.236, 4), (.236, 14), (.236, 24), (.236, 34), (.236, 44), (.204, 43), (.180, 33), (.146, 22), (.108, 12), (.134, 6), (.170, 5), (.205, 3)]); V, Q, F = slab(O, .030, None, (0, 0, 0), .003)[0:1][0]; L = slab(O, .030, None, (0, 0, 0), .003); out = []
     for V, Q, F in L: V = V.copy(); r = np.hypot(V[:, 0], V[:, 1]); V[:, 2] += h - .024 + .018 * step(r, .11, .23); out.append((V, Q, F))
