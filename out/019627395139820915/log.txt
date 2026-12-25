@@ -1,0 +1,22 @@
+Pf1r1a 34s OLD karen:sandybay:hangry: button at 5 s, title 0 ms, last card at 4381; IN 20372 ms after the last card, 8 there
+Pf1r1a 34s    TITLE: 9 ms, fair 3 (ran 3, stood in line 6; graphics ran 3, in line 12)
+Pf1r1a 34s    CARDS: 4377 ms, fair 2638 (ran 1339, stood in line 1739; graphics ran 2287, in line 3190)
+Pf1r1a 34s    AFTER THE LAST: 20304 ms, fair 13864 (ran 6695, stood in line 6440; graphics ran 15282, in line 21389)
+Pf1r1a 34s    FIRST SECONDS: 3341 ms, fair 2048 (ran 869, stood in line 1293; graphics ran 1004, in line 1808)
+Pf1r1a 34s    153 shaders; early 
+Pf1r1a 34s    marks: menu-done -4799, models-in -4786, hall -4604, hall-made -4254, level -3030, hall-hands -1302, hall-up -75, vr-click 34, vr-session 38, hall-all 325, level 3040, go 3980, atlas 7967, spawns 8174, photos 8329, light 10125, warmup 10129, warm-tex 13328, warm-refl 14937, warm-geo 14940, warm-frame 16018, ready 16040, family 16046, in-joan 16047, in-lisa 16319, in-tommy 16928, in-charli 17089, in-paul 17671, in-michael 18294, in-sophie 18508, in-jimmy 19075, photos-late 19242, details 19390, all-in 19401, ready 19403, left-done 21427, walls 21688, sent 22120, rehearsed 24517, vr-frame 24530
+Pf1r1a 34s    choosing: 121 pictures, gap middle 29 1in20 77 worst 320, over 50: 24 over 100: 4; own middle 2.4
+Pf1r1a 34s    lights: 538 pictures, gap middle 29 1in20 94 worst 397, over 50: 112 over 100: 21; own middle 1.4
+Pf1r1a 34s    house: 38 pictures, gap middle 76 1in20 172 worst 186, over 50: 33 over 100: 7; own middle 33.7
+Pf1r1a 34s    own in the house, each half second: 27.3 49.1 39.8 35.0 36.2 27.4
+Pf1r1a 67s NEW karen:sandybay:hangry: button at 5 s, title 0 ms, last card at 4215; IN 19215 ms after the last card, 8 there
+Pf1r1a 67s    TITLE: 7 ms, fair 6 (ran 2, stood in line 1; graphics ran 2, in line 6)
+Pf1r1a 67s    CARDS: 4182 ms, fair 2637 (ran 1330, stood in line 1545; graphics ran 2407, in line 2907)
+Pf1r1a 67s    AFTER THE LAST: 19163 ms, fair 11890 (ran 5962, stood in line 7273; graphics ran 10810, in line 13682)
+Pf1r1a 67s    FIRST SECONDS: 3378 ms, fair 2360 (ran 1265, stood in line 1018; graphics ran 1094, in line 1336)
+Pf1r1a 67s    160 shaders; early 99
+Pf1r1a 67s    marks: menu-done -4540, models-in -4530, hall -4303, hall-made -3941, level -2741, hall-hands -935, hall-up -54, vr-click 14, vr-session 21, hall-all 208, go 3687, atlas 6091, spawns 6252, photos 6514, light 9451, warmup 9452, family-ahead 9453, details 9477, warm-tex 10610, warm-refl 17707, warm-geo 17781, warm-frame 18916, made 18947, waiting 18948, chosen 18948, family 18952, in-joan 18953, in-lisa 18960, in-tommy 18961, in-charli 19449, in-paul 19454, in-michael 19456, in-sophie 19475, in-jimmy 19476, photos-late 19478, all-in 19531, ready 19536, ready 19544, left-done 19578, walls 19909, sent 20983, nearly 23233, rehearsed 23233, vr-frame 23237
+Pf1r1a 67s    choosing: 148 pictures, gap middle 24 1in20 62 worst 214, over 50: 14 over 100: 2; own middle 1.7
+Pf1r1a 67s    lights: 407 pictures, gap middle 41 1in20 101 worst 228, over 50: 139 over 100: 23; own middle 1.5
+Pf1r1a 67s    house: 50 pictures, gap middle 55 1in20 134 worst 202, over 50: 29 over 100: 5; own middle 26.5
+Pf1r1a 67s    own in the house, each half second: 40.1 34.1 27.7 25.4 20.2 26.5
