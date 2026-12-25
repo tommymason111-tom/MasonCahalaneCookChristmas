@@ -35,7 +35,7 @@ export class Story {
   add(k, n) { if (!(n > 0)) return; this.parts[k] = (this.parts[k] || 0) + n; this.score += n; }
 
   // ---------------------------------------------------------------- it begins
-  start() { this.stage = 'go'; this.lost = false; this.t = this.T = 0; this.score = 0; this.parts = {}; this.place = this.did = null; this.car = this.D.now || this.d.car; this.R = null; this.d.ease = 1; this.up = false; this.told = {}; this.late = 0;
+  start() { this.stage = 'go'; this.t = this.T = 0; this.score = 0; this.parts = {}; this.place = this.did = null; this.car = this.D.now || this.d.car; this.R = null; this.d.ease = 1; this.up = false; this.told = {}; this.late = 0;
     this.nav(HOME); this.first = 0.9; this.todo('GET THE FAMILY · follow the sat nav to Nan\'s'); }
   // (what the ramp and the beach are made of: fetched and built out of sight, a bit at a time, while they're all getting in)
   load() { return this.loading || (this.loading = import('./leap_set.js').then(async ({ LeapSet }) => { if (this.stage === 'off') return; const s = new LeapSet(this.d); await s.ready(rest); if (this.stage === 'off') { s.dispose(); return; } this.set = s; s.onBang = (x, y, z, big) => this.bang(x, y, z, big); if (this.up) this.rise(); }).catch(e => { this.loading = null; console.warn('dream: the ramp', e); })); }
@@ -48,17 +48,13 @@ export class Story {
   rise() { if (!this.set || this.risen) return; this.risen = true; this.set.rise(2.4); const C = this.D.crash; { const L = this.set.solids(), P = this.d.g.room.park; if (C && C.more) C.more(L); if (P) P.shore = new Shore(P, L); } this.rumble(2.6); for (const h of this.d.g.player.hands) h.pulse && h.pulse(0.6, 400); this.riders.tell('ramp', 2, 1.4); this.say('🚀 THERE IT IS! Straight up it, and don\'t stop!', 5); }
   rumble(s) { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; n.loop = true; f.type = 'lowpass'; f.frequency.setValueAtTime(70, t); f.frequency.linearRampToValueAtTime(190, t + s); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.7, t + s * 0.3); g.gain.linearRampToValueAtTime(0.001, t + s); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + s); }
 
-  // ---------------------------------------------------------------- your car's had it (wreck.js says so): you need another, and so do they
-  carGone(car) { if (this.stage !== 'go' && this.stage !== 'collect' && this.stage !== 'run') return; this.lost = true; this.riders.gone(car); this.todo('FIND ANOTHER CAR'); }
-  newCar(car) { if (!this.lost || !car) return; this.lost = false; this.car = car; this.riders.next(car); this.place = null; if (this.stage === 'go') { this.nav(HOME); this.todo('GET THE FAMILY · follow the sat nav to Nan\'s'); } else if (this.stage === 'collect') { this.nav(HOME); this.count(); } else if (this.stage === 'run') { this.nav(this.up ? FOOT : UP); this.todo('ESCAPE! · get to the ramp'); } }
-
   // ---------------------------------------------------------------- each picture
   update(dt) {
-    if (this.stage === 'after') this.leaving(dt); if (this.stage === 'off') return; const d = this.d, me = this.D.now; this.t += dt; this.T += dt; if (me && !me.of && !me.wreck) { if (this.lost) this.newCar(me); this.car = me; } const c = this.car, h = d.at;
+    if (this.stage === 'after') this.leaving(dt); if (this.stage === 'off') return; const d = this.d, me = this.D.now; this.t += dt; this.T += dt; if (me && !me.of) this.car = me; const c = this.car, h = d.at;
     if (this.first > 0 && (this.first -= dt) <= 0) this.say("🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family", 7);
-    if (d.on && (this.stage === 'go' || this.stage === 'run')) this.add('Getting away', dt * PTS.second); this.riders.update(dt, this.lost ? null : c); if (this.set) this.set.update(dt, { t: this.t, car: c ? { x: c.x, y: (c.air ? c.air.y : c.y) || 0, z: c.z, ry: c.ry, v: c.v } : null, air: this.stage === 'air', landed: this.landed || null, me: me ? null : d.g.player.head });
+    if (d.on && (this.stage === 'go' || this.stage === 'run')) this.add('Getting away', dt * PTS.second); this.riders.update(dt, c); if (this.set) this.set.update(dt, { t: this.t, car: c ? { x: c.x, y: (c.air ? c.air.y : c.y) || 0, z: c.z, ry: c.ry, v: c.v } : null, air: this.stage === 'air', landed: this.landed || null, me: me ? null : d.g.player.head });
     if (this.stage === 'go') { if (Math.hypot(h.x - HOME.x, h.z - 8) < 27) this.collect(); return; }
-    if (this.stage === 'collect') { const R = this.riders; if (this.lost) return;
+    if (this.stage === 'collect') { const R = this.riders;
       if (Math.hypot(c.x - HOME.x, c.z - 8) > 45 && R.aboard < R.all && this.t - this.late > 16) { this.late = this.t; this.say(`Come back! You've left ${R.all - R.aboard === 1 ? 'somebody' : `${R.all - R.aboard} of them`} behind`, 4); this.nav(HOME); }
       // (somebody who can't get to it: they've had long enough, they're in)
       if (this.T > 85 && Math.abs(c.v) < 1 && R.gap(c, HOME.x, 8.6) < 22) { this.T = 78; const r = R.L.find(o => !o.in && !R.held(o.c)); if (r) R.board(r, c); } return; }
@@ -100,7 +96,7 @@ export class Story {
 
   // (twice a second: well away from it, and not looking back at them, they're at Nan's again. Further still, with the ramp behind you as well, and all of it's gone: it could begin again)
   leaving(dt) { if ((this.late -= dt) > 0) return; this.late = 0.5; const p = this.d.g.player, h = p.head, f = p.fwd, off = (x, z, near, far) => { const dx = x - h.x, dz = z - h.z, r = Math.hypot(dx, dz) || 1; return r > near && (r > far || (dx * f.x + dz * f.z) / r < 0.3); }, m = this.landed || LAND;
-    if (!off(m.x, m.z, 48, 170)) return; if (this.riders.on) this.riders.home(); const e = at(RAMP.L, 0, _o); if (off(m.x, m.z, 100, 230) && off(e.x, e.z, 60, 200)) this.d.wake(); }
+    if (!off(m.x, m.z, 48, 170)) return; const R = this.riders; if (R.L.some(r => R.held(r.c) || !off(r.c.rag.root.x, r.c.rag.root.z, 12, 120))) return; if (R.on) R.home(); const e = at(RAMP.L, 0, _o); if (off(m.x, m.z, 100, 230) && off(e.x, e.z, 60, 200)) this.d.wake(); }
 
   stop() { const D = this.D; if (this.stage === 'off') return; if (this.car) { this.car.ride = this.car.air = null; this.car.up = 0; } this.stage = 'off'; this.todo(''); this.riders.stop(); if (D && D.crash && D.crash.more) D.crash.more([]); if (this.d.g.room.park) this.d.g.room.park.shore = null; if (this.set) { this.set.stop && this.set.stop(); this.set.dispose(); this.set = null; } this.loading = null; this.risen = this.up = this.out = this.over = false; this.landed = null; this.R = null; this.d.ease = 1; this.d.away = false; this.place = null; }
   dispose() { this.stop(); }
