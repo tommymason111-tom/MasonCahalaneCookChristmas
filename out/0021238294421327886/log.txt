@@ -1,8 +1,0 @@
-PLb 9s SAYS sharper: strips could not be checked
-PLb 9s SAYS sharper: strips could not be checked
-PLb 15s in the front room: "NO BLIND"
-PLb 15s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'at')
-    at eval (eval at evaluate (:311:30), <anonymous>:1:63)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-PLb 15s PROBLEMS 2 warning sharper: strips could not be checked
