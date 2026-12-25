@@ -4,3 +4,5 @@ Xp2 76s new first visit 10 second 3.6 load 7.9
 Xp2 128s new first visit 13.8 second 4.6 load 9.7 
 Xp2 179s old first visit 12.5 second 5.1 load 10.5 
 Xp2 228s old first visit 10.2 second 5.6 load 10.6 
+Xp2 274s new first visit 12.7 second 3.8 load 12.8 
+Xp2 325s new first visit 13.2 second 5.3 load 12.5 

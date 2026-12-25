@@ -1,9 +1,0 @@
-V5w 40s ready [[-8.839499950408936,-4.297500014305115,1,0]]
-V5w 45s into OK {"door":{"shut":[true,0.58],"trigger":true},"said0":["BRRR! THERE'S A DRAUGHT... | It's coming from right at the back of the wardrobe, behind the coats"],"who":[-8.839499950408936,-4.297500014305115],"near":true,"hint":["BRRR! THERE'S A DRAUGHT... | It's coming from right at the back of the wardrobe, behind the coats"],"handOnly":false,"n":0,"on":true,"me":[0,2.6,4.21],"fwd":[0,0,-1],"level":[0,0,0,1],"said":["BACK OF THE WARDROBE! | You walked in between the coats, and there's a WOOD. Home is back through the wardrobe behind you."],"ok":true}
-V5w 239s meet NOT {"secs":93,"ms":27.93,"said":["MERRY CHRISTMAS FROM THE WOOD! | Stay and chat, or throw some more snowballs. Home is back through the wardrobe"],"pet":[8,"love","Bert"],"out":301,"back":[true,1300.76,23.562,0.419],"stays":false,"ok":false}
-V5w 243s globe OK {"n":35,"on":true,"lying":148,"said":["A snow globe | Give it a shake!","RUN It's snowing!"],"after":[false,false],"ok":true}
-V5w 245s leave OK {"on":true,"after":[false,false],"ok":true}
-V5w 246s PROBLEMS 2 warning sharper: strips could not be checked
-   meet
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
