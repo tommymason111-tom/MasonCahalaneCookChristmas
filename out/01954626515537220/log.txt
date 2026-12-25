@@ -1,5 +1,0 @@
-cn_oi1 11s SAYS sharper: strips could not be checked
-cn_oi1 45s FAILED page.evaluate: Error: the clubhouse never opened
-    at eval (eval at evaluate (:311:30), <anonymous>:2:668)
-    at async <anonymous>:337:30
-cn_oi1 45s PROBLEMS 1 warning sharper: strips could not be checked
