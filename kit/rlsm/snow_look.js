@@ -3,7 +3,7 @@
 import * as THREE from 'three'; import { step } from '../../pace.js';
 const rnd = (a, b) => a + Math.random() * (b - a), MANY = 480;
 // one lump of smoke: lots of round bits heaped together. Which way each bit of it faces (red and green), how deep in a crease it is (blue), how thick (alpha): so the light falls on it from where the sun is, whichever way up it's rolled
-// (worked out a row or two at a time, ahead, and only the once: all in one go it stopped everything for a tenth of a second, every time he got into the suit)
+// (worked out a row or two at a time, and only the once: all in one go it stopped everything for a tenth of a second. await it before the first Smoke)
 let LUMP = null, lumping = null; export const billows = () => lumping || (lumping = lump().catch(e => { lumping = null; throw e; }));
 async function lump() {
   const n = 160, im = { data: new Uint8ClampedArray(n * n * 4) }, B = []; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * 0.36, k = 0.055 + r() * 0.085 + (0.36 - d) * 0.16; B.push([0.5 + Math.cos(a) * d, 0.5 + Math.sin(a) * d, k, (0.36 - d) * 0.55 + r() * 0.06]); }
