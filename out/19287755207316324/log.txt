@@ -1,7 +1,0 @@
-ovJ 13s the oven: tapped true open true; shut box -3.721,0.783,-8.391 > -3.586,1.358,-7.757; open box -3.709,0.766,-8.391 > -3.073,0.906,-7.757; handle -3.6,1.31,-8.074 > -3.126,0.795,-8.074
-ovJ 13s    DROPPED DOWN flat: 0.141 thick, sticks out 0.51 m
-ovJ 13s    tapped again from above: true
-ovJ 13s    shut again, back where it was
-ovJ 13s    by hand to 0.25 0.5 0.9: 0.32 0.57 0.97
-ovJ 27s errors 0 
-ovJ 27s PROBLEMS 1 warning sharper: strips could not be checked
