@@ -1,11 +1,15 @@
-ny_fcs2 127s old programs 161, pictures 357, shapes 457, in the air -
-ny_fcs2 127s new programs 163, pictures 364, shapes 455, in the air -
-ny_fcs2 198s gard       LIVE    139 draws 381418 tris, js 6.20 ms, chip 382.9 ms  shaders 163
-ny_fcs2 198s gard       day     138 draws 382189 tris, js 4.20 ms, chip 246.2 ms -35.7% shaders 165
-ny_fcs2 198s gard       night   139 draws 384773 tris, js 3.20 ms, chip 306.9 ms -19.8% shaders 165
-ny_fcs2 214s FAILED page.evaluate: ReferenceError: XM is not defined
-    at eval (eval at evaluate (:311:30), <anonymous>:1:42)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-ny_fcs2 214s PROBLEMS 13 warning sharper: strips could not be checked
+ny_fcs2 47s old programs 161, pictures 359, shapes 457, in the air -
+ny_fcs2 47s new programs 162, pictures 357, shapes 455, in the air -
+ny_fcs2 87s gard       LIVE    138 draws 382178 tris, js 3.00 ms, chip 237.8 ms  shaders 163
+ny_fcs2 87s gard       day     134 draws 381908 tris, js 2.30 ms, chip 236.8 ms -0.4% shaders 165
+ny_fcs2 87s gard       night   135 draws 384492 tris, js 2.20 ms, chip 230.6 ms -3.0% shaders 165
+ny_fcs2 136s road       LIVE    348 draws 909983 tris, js 3.80 ms, chip 438.7 ms  shaders 164
+ny_fcs2 136s road       day     346 draws 912033 tris, js 3.50 ms, chip 439.5 ms 0.2% shaders 166
+ny_fcs2 136s road       night   347 draws 914617 tris, js 3.70 ms, chip 440.7 ms 0.5% shaders 166
+ny_fcs2 136s ALTOGETHER LIVE    243.0 draws 646081 tris, js 3.40 ms, chip 338.3 ms 0.0%
+ny_fcs2 136s ALTOGETHER day     240.0 draws 646971 tris, js 2.90 ms, chip 338.1 ms -0.0%
+ny_fcs2 136s ALTOGETHER night   241.0 draws 649555 tris, js 2.95 ms, chip 335.6 ms -0.8%
+ny_fcs2 136s old programs 164
+ny_fcs2 136s new programs 166
+ny_fcs2 137s PROBLEMS 9 warning sharper: strips could not be checked
    warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
