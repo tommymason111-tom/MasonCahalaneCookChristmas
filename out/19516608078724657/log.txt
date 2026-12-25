@@ -1,6 +1,0 @@
-sl 17s in {"little":[true,0,101,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":164}
-sl 30s v road draws 359 triangles 949664 
-sl 33s v back draws 342 triangles 1105647 
-sl 36s v deck draws 268 triangles 892001 
-sl 36s programs 83
-sl 36s PROBLEMS 1 warning sharper: strips could not be checked
