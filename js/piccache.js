@@ -56,14 +56,14 @@ let keysIn; const keysP = new Promise(r => { keysIn = r; });      // (what's kep
 const HALL = /\|hall /; let hallIn; export const hallPics = new Promise(r => { hallIn = r; });
 // (again: another house in the same page (the headset): its pictures read in too, and the same house's again)
 //   tier: whose family photos to fetch, of the ready-made ones (they're taken at each device's own quality)
-export function preload({ skip = [], again = false, tier = null } = {}) {
+export function preload({ skip = [], again = false, tier = null, hall = true } = {}) {      // (hall: Nan's hall floor, on Tewkes Road too: the headset's hallway wants it, a phone has no use for it there)
   if (again) pre = null;
   return pre || (pre = (async () => { const t0 = performance.now();
-    try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, tier); return; }
+    try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, tier, hall); return; }
       // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)
       const keys = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
         rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push(c.key); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
-      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, tier);
+      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, tier, hall);
       const st = db.transaction(STORE, 'readonly').objectStore(STORE);
       const recs = await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => new Promise((res) => { try { const rq = st.get(k); rq.onsuccess = () => res([k, rq.result]); rq.onerror = () => res([k, null]); } catch (e) { res([k, null]); } })));
       await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x)) && !HALL.test(key)) return;
@@ -76,10 +76,12 @@ export function preload({ skip = [], again = false, tier = null } = {}) {
 }
 // this house's ready-made pictures and small things, if any of them aren't kept here yet. (If they're slow to come, the house isn't
 // held up for them: it's painted here, as it always was)
-async function fromPacks(have, skip, tier) { if (NOPACKS) return;
-  const want = READY.packs.filter(P => P.house && !skip.some(x => x.includes('/' + P.house)) && (!P.tier || P.tier === tier) && !P.keys.every(h => have.has(h))); if (!want.length) return;
-  const all = Promise.all(want.map(async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); if (P.house === 'hall') hallIn(); packs.delete(P.f); }));
-  await Promise.race([all.catch(() => {}), new Promise(r => setTimeout(r, 6000))]); }
+async function fromPacks(have, skip, tier, hall) { if (NOPACKS) return;
+  const want = READY.packs.filter(P => P.house && (hall || P.house !== 'hall') && !skip.some(x => x.includes('/' + P.house)) && (!P.tier || P.tier === tier) && !P.keys.every(h => have.has(h))); if (!want.length) return;
+  const one = async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); if (P.house === 'hall') hallIn(); packs.delete(P.f); }, some = (L) => Promise.all(L.map(P => one(P).catch(() => {}))), photo = (P) => /\/photos-/.test(P.f);
+  photosIn = some(want.filter(photo)); await Promise.race([some(want.filter(P => !photo(P))), new Promise(r => setTimeout(r, 6000))]); }
+// (the family photos on the walls: the last thing to go up, so the house is begun without them. Wait for this before they're wanted)
+let photosIn = null; export const photos = () => Promise.race([photosIn, new Promise(r => setTimeout(r, 6000))]);
 // (a picture stays unpacked after it's drawn: the same one can be asked for twice (one carpet in two rooms); release() lets them all go)
 export function take(key) { const b = mem.get(key); if (!b || !b.close) return null; stats.hits++; return b; }
 export function takeData(key) { const b = mem.get(key); if (!b || b.close) return null; mem.delete(key); stats.hits++; return b; }
