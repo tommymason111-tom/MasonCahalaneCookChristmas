@@ -1,3 +1,0 @@
-nb_fz_park 14s console sharper: strips could not be checked
-nb_fz_park 41s {"frames":3000,"slides":[],"jumps":[],"inside":[],"dark":6,"through":6,"homes":49,"maxoff":0.89,"far":0,"stuck":[],"darkAt":[[-15.08,0.43,-15.26,0.44]],"floor":[],"spots":8,"caught":2,"n_slides":0,"n_jumps":0,"n_inside":0,"n_floor":0,"n_darkAt":1}
-nb_fz_park 41s PROBLEMS 1 warning sharper: strips could not be checked
