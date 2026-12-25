@@ -1,0 +1,13 @@
+g3 39s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+g3 51s hedgenear draws 115 triangles 294711
+g3 52s corner draws 117 triangles 276673
+g3 53s hedgeclose draws 118 triangles 313000
+g3 54s laurelclose draws 121 triangles 319959
+g3 56s shrubs draws 154 triangles 482010
+g3 60s bay draws 288 triangles 788054
+g3 61s rose2 draws 119 triangles 309575
+g3 61s tree2 draws 107 triangles 298625
+g3 63s fern draws 163 triangles 633289
+g3 64s palmc draws 129 triangles 374777
+g3 64s memory {"geometries":467,"textures":336}
+g3 64s PROBLEMS 1 warning sharper: strips could not be checked
