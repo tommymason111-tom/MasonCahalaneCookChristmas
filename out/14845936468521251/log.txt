@@ -1,2 +1,0 @@
-st 34s {"ms":6.9,"ms2":5,"cast":"joan 1.7,1.9 | lisa 1.2,-2.1 | charli 1.2,-7.0 | karen -6.0,-3.5 | paul 4.2,0.2 | michael 3.5,0.1 | sophie 1.5,-0.2 | jimmy -6.8,-4.1","extras":null,"again":4.5}
-st 34s no errors
