@@ -1,0 +1,10 @@
+SB5p2 35s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+SB5p2 46s d1 draws 242 triangles 940837
+SB5p2 48s h1 draws 215 triangles 650960
+SB5p2 51s h2 draws 189 triangles 835094
+SB5p2 53s b1 draws 200 triangles 663925
+SB5p2 55s r1 draws 162 triangles 493245
+SB5p2 57s r2 draws 187 triangles 636635
+SB5p2 59s y1 draws 174 triangles 530436
+SB5p2 59s memory {"geometries":426,"textures":242}
+SB5p2 59s PROBLEMS 2 warning sharper: strips could not be checked
