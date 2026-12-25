@@ -1,4 +1,0 @@
-sl2S 1s ERR SyntaxError: Unexpected token 'const'
-sl2S 91s FAILED page.waitForFunction: Timeout 90000ms exceeded.
-sl2S 91s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   PAGEERR Unexpected token 'const'
