@@ -1,0 +1,33 @@
+// WHAT THE HEROES SOUND LIKE: all made up as they're played (no files), out through the game's own sound effects. H.noise(id, pos, k)   pos: where (null: at you), k: how loud, 0 to 1
+//   whoosh, change, zip, thump, boom, pop, chime, twang, freeze, spin, bang      (one that isn't here is one of the game's own: audio.js sfx)
+//   and one that goes on: const w = H.hum('wind' | 'laser' | 'sun' | 'reel'); w.set(k) every picture, 0 to 1; w.stop()
+import { sfx, fxBus } from '../../audio.js';
+const rnd = (a, b) => a + Math.random() * (b - a); let busy = 0;
+// (a helicopter going up is half a dozen sounds at once, each of them made of ten to thirty bits: two of them there and then, and any more over the next picture or two, which you can't hear. Straight away if nobody's counting pictures: nextPicture() is raid.js's)
+let room = 2, seen = 0; const due = [];
+export function inTurn(f, missed) { const now = performance.now(); if (room > 0 || now - seen > 120) { room--; f(); } else due.push([f, now, missed]); }
+export function nextPicture() { seen = performance.now(); room = 2; while (due.length && (room > 0 || due.length > 8 || seen - due[0][1] > 50)) { const [f, t, missed] = due.shift(); if (seen - t > 400) { missed(); continue; } room--; f(); } }      // (missed: it was paused just then, and it's too late now)
+function out(B, pos) { const g = B.ctx.createGain(); let end = B.out, p = null; if (pos) { p = B.ctx.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = 3; p.rolloffFactor = 1; if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y || 0; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y || 0, pos.z); p.connect(B.out); end = p; } g.connect(end); return { g, p }; }
+const tone = (c, o, t, type, f0, f1, d, k) => { const q = c.createOscillator(), g = c.createGain(); q.type = type; q.frequency.setValueAtTime(f0, t); q.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(k, t + Math.min(0.015, d / 4)); g.gain.exponentialRampToValueAtTime(0.0008, t + d); q.connect(g); g.connect(o); q.start(t); q.stop(t + d + 0.02); };
+const air = (c, N, o, t, type, f0, f1, d, k, q = 0.8, rise = 0.25) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = N; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(k, t + d * rise); g.gain.exponentialRampToValueAtTime(0.0008, t + d); s.connect(f); f.connect(g); g.connect(o); s.start(t, Math.random() * 0.4); s.stop(t + d + 0.02); };
+const MAKE = {
+  whoosh: (c, N, o, t) => { air(c, N, o, t, 'bandpass', 260, 1500, 0.55, 0.9); air(c, N, o, t + 0.05, 'lowpass', 500, 160, 0.6, 0.5); return 0.7; },
+  // (into a suit: a gust that rushes up, a soft thud, and a warm swell of light)
+  change: (c, N, o, t) => { air(c, N, o, t, 'bandpass', 220, 2400, 0.7, 1, 0.7, 0.55); air(c, N, o, t + 0.06, 'lowpass', 1300, 140, 0.8, 0.6, 0.6, 0.04); tone(c, o, t + 0.06, 'sine', 92, 38, 0.5, 0.8); for (const f of [196, 294, 392]) tone(c, o, t + 0.01, 'triangle', f * 0.5, f, 0.8, 0.09); return 1.3; },
+  zip: (c, N, o, t) => { air(c, N, o, t, 'bandpass', 900, 5200, 0.2, 0.7, 2.2); tone(c, o, t, 'triangle', 420, 1900, 0.17, 0.12); return 0.3; },
+  thump: (c, N, o, t) => { tone(c, o, t, 'sine', 105, 34, 0.34, 1); air(c, N, o, t, 'lowpass', 420, 110, 0.3, 0.7, 0.7, 0.03); return 0.5; },
+  boom: (c, N, o, t) => { tone(c, o, t, 'sine', 82, 26, 0.95, 1.1); air(c, N, o, t, 'lowpass', 900, 70, 1.1, 0.9, 0.6, 0.03); return 1.2; },
+  bang: (c, N, o, t) => { air(c, N, o, t, 'highpass', 900, 500, 0.12, 1, 0.5, 0.02); tone(c, o, t, 'square', 210, 60, 0.12, 0.35); air(c, N, o, t + 0.02, 'lowpass', 1600, 120, 0.6, 0.5, 0.6, 0.03); return 0.8; },
+  pop: (c, N, o, t) => { tone(c, o, t, 'sine', 320, 980, 0.07, 0.6); return 0.15; },
+  chime: (c, N, o, t) => { [220, 330, 440].forEach((f, i) => tone(c, o, t + i * 0.05, 'triangle', f, f * 1.5, 0.45, 0.16)); air(c, N, o, t, 'bandpass', 700, 2600, 0.4, 0.2, 1.2, 0.5); return 0.8; },
+  twang: (c, N, o, t) => { tone(c, o, t, 'triangle', 330, 294, 0.5, 0.4); tone(c, o, t, 'sine', 662, 588, 0.35, 0.18); return 0.6; },
+  freeze: (c, N, o, t) => { air(c, N, o, t, 'highpass', 2600, 6200, 0.7, 0.35); for (let i = 0; i < 6; i++) tone(c, o, t + rnd(0, 0.5), 'sine', rnd(2200, 4800), rnd(2200, 4800), 0.12, 0.08); return 0.9; },
+  spin: (c, N, o, t) => { for (let i = 0; i < 5; i++) air(c, N, o, t + i * 0.16, 'bandpass', 420 + i * 150, 900 + i * 260, 0.2, 0.45, 1.4, 0.5); tone(c, o, t, 'triangle', 220, 1320, 0.9, 0.12); return 1.1; },
+};
+export function noise(id, pos = null, k = 1) { const f = MAKE[id]; if (!f) { sfx(id, pos, k); return; } if (typeof window !== 'undefined' && window.__sfxLog) window.__sfxLog.push('hero ' + id); const B = fxBus(); if (!B || busy > 8) return; busy++; const at = pos && { x: pos.x, y: pos.y, z: pos.z }; inTurn(() => { const { g, p } = out(B, at); g.gain.value = 0.7 * k; const d = f(B.ctx, B.noise, g, B.ctx.currentTime + 0.005); setTimeout(() => { busy--; try { g.disconnect(); if (p) p.disconnect(); } catch (e) { /* gone already */ } }, d * 1000 + 120); }, () => busy--); }
+const HUM = { wind: ['bandpass', 380, 1500, 0.5, 0], laser: ['bandpass', 2300, 2900, 0.16, 118], sun: ['lowpass', 500, 900, 0.14, 262], reel: ['bandpass', 1500, 3300, 0.22, 0] };
+export function hum(kind) {
+  const D = HUM[kind] || HUM.wind; let A = null, off = 0;
+  return { set(k) { k = Math.max(0, Math.min(1, k)); if (!A) { if (k < 0.02) return; const B = fxBus(); if (!B || !B.noise) return; const c = B.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = B.noise; s.loop = true; f.type = D[0]; f.Q.value = 0.7; f.frequency.value = D[1]; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(B.out); s.start(); A = { c, s, f, g, o: null }; if (D[4]) { const o = A.o = c.createOscillator(), og = c.createGain(); o.type = 'sawtooth'; o.frequency.value = D[4]; og.gain.value = 0.16; o.connect(og); og.connect(g); o.start(); } }
+      const t = A.c.currentTime; A.g.gain.setTargetAtTime(D[3] * k, t, 0.09); A.f.frequency.setTargetAtTime(D[1] + (D[2] - D[1]) * k, t, 0.12); if (k < 0.02) { if (++off > 90) this.stop(); } else off = 0; },
+    stop() { if (!A) return; const B = A; A = null; off = 0; const t = B.c.currentTime; B.g.gain.setTargetAtTime(0, t, 0.05); for (const n of [B.s, B.o]) if (n) try { n.stop(t + 0.4); } catch (e) { /* stopped already */ } setTimeout(() => { try { B.g.disconnect(); } catch (e) { /* gone */ } }, 600); } }; }
