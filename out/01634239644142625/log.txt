@@ -1,6 +1,0 @@
-WBBP 12s SAYS sharper: strips could not be checked
-WBBP 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":8399}
-WBBP 40s 
-bar here board true
-WBBP 40s errors 0
-WBBP 40s PROBLEMS 1 warning sharper: strips could not be checked

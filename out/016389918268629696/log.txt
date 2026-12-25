@@ -1,0 +1,13 @@
+again 35s 0 {"MB":58.5,"buf":277.8,"els":4324,"jsl":129,"geo":544,"tex":349,"bodies":108,"joints":0,"items":36,"nodes":2805,"ls":38,"iv":3,"prog":155}
+again 37s 1 {"MB":59.6,"buf":281.7,"els":4334,"jsl":130,"geo":544,"tex":353,"bodies":119,"joints":0,"items":36,"nodes":2819,"ls":38,"iv":3,"prog":168}
+again 40s 2 {"MB":63.2,"buf":285.9,"els":4341,"jsl":128,"geo":544,"tex":355,"bodies":130,"joints":0,"items":36,"nodes":2950,"ls":38,"iv":3,"prog":168}
+again 43s 3 {"MB":64.4,"buf":293.4,"els":4346,"jsl":129,"geo":544,"tex":362,"bodies":130,"joints":0,"items":36,"nodes":3116,"ls":38,"iv":3,"prog":176}
+again 45s 4 {"MB":65.6,"buf":304.3,"els":4354,"jsl":129,"geo":544,"tex":365,"bodies":141,"joints":0,"items":36,"nodes":3251,"ls":38,"iv":3,"prog":181}
+again 48s 5 {"MB":65.3,"buf":294.3,"els":4357,"jsl":128,"geo":544,"tex":367,"bodies":141,"joints":0,"items":34,"nodes":3249,"ls":38,"iv":3,"prog":182}
+again 50s 6 {"MB":66,"buf":282.5,"els":4363,"jsl":131,"geo":544,"tex":370,"bodies":141,"joints":0,"items":33,"nodes":3336,"ls":38,"iv":3,"prog":183}
+again 52s 7 {"MB":66.7,"buf":273.8,"els":4363,"jsl":130,"geo":544,"tex":370,"bodies":141,"joints":0,"items":36,"nodes":3344,"ls":38,"iv":3,"prog":183}
+again 54s 8 {"MB":67.2,"buf":273.9,"els":4363,"jsl":128,"geo":544,"tex":370,"bodies":141,"joints":0,"items":36,"nodes":3344,"ls":38,"iv":3,"prog":183}
+again 54s again: heap 59.6 > 67.2 MB, buffers 281.7 > 273.9, geo 544 > 544, tex 353 > 370, bodies 119 > 141, listeners 130 > 128, elements 4334 > 4363, over 7
+again 54s scene: Group 167>176, Sprite (hid) 59>69, loose-batch 4>5, Mesh (hid) 57>60, Group (hid) 51>55, extra Jimmy's controller 0>1, extra Lisa's scanner 0>1, extra wrapping paper 0>1, Karen's mop (hid) 0>1, Bucket of suds (hid) 0>1, shiny floor (hid) 0>1, Charli's suitcase 0>1, extra Sophie's phone 0>1, scooter 0>2, scooter (hid) 0>3
+again 54s PROBLEMS 2 textures grow 2.4 a time
+   bodies grow
