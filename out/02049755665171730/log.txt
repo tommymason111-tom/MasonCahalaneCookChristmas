@@ -28,3 +28,14 @@ n9_tewkes 80s bath_b draws 315 triangles 734928
 n9_tewkes 82s study_a draws 277 triangles 620024
 n9_tewkes 83s study_b draws 178 triangles 504509
 n9_tewkes 86s utility_a draws 334 triangles 759064
+n9_tewkes 87s utility_b draws 160 triangles 458012
+n9_tewkes 89s gardenroom_a draws 351 triangles 841450
+n9_tewkes 91s gardenroom_b draws 116 triangles 249528
+n9_tewkes 93s deck_a draws 341 triangles 774478
+n9_tewkes 95s deck_b draws 143 triangles 335702
+n9_tewkes 97s garden_a draws 205 triangles 416226
+n9_tewkes 98s garden_b draws 232 triangles 609659
+n9_tewkes 100s side_a draws 186 triangles 391183
+n9_tewkes 101s side_b draws 251 triangles 680680
+n9_tewkes 103s front_a draws 212 triangles 509961
+n9_tewkes 106s front_b draws 322 triangles 825752
