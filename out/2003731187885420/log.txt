@@ -1,0 +1,5 @@
+a20.2 24s in {"little":[true,0,102,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a20.2 58s h deck draws 449 triangles 1929834 mid 450,1936090 {"walls":630,"near":48,"from":36,"asked":264,"hid":45,"ready":true}
+a20.2 58s v deck draws 259 triangles 861889 
+a20.2 75s h boards draws 369 triangles 1361020 mid 369,1361020 {"walls":630,"near":48,"from":36,"asked":226,"hid":47,"ready":true}
+a20.2 75s v boards draws 221 triangles 661187 

@@ -1,0 +1,3 @@
+sznew 63s 1_sandybay clicked 111594 bytes {"at":"sandybay","draw":true,"frame":335,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
+sznew 80s FAILED page.waitForFunction: Target crashed 
+sznew 80s PROBLEMS 1 CRASH
