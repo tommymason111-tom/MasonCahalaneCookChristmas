@@ -7,11 +7,11 @@ const V = () => new THREE.Vector3(), _r = V(), _u = V(), _l = V(), _a = V(), _b 
 
 export default class Flyer {
   static info = { id: 'mighty', moves: [
-    { id: 'fly', name: 'FLY', big: true, hold: true, how: { vr: 'Hold a fist out in front of you and squeeze', phone: 'Hold FLY and look where you want to go', pc: 'Hold X and look where you want to go' } },
-    { id: 'eyes', name: 'LASER EYES', big: true, hold: true, how: { vr: 'Look at something and hold both triggers', phone: 'Look at something and hold LASER', pc: 'Look at something and hold C' } },
+    { id: 'fly', name: 'FLY', key: 'X', big: true, hold: true, how: { vr: 'Hold a fist out in front of you and squeeze', phone: 'Hold FLY and look where you want to go', pc: 'Hold X and look where you want to go' } },
+    { id: 'eyes', name: 'LASER EYES', key: 'C', big: true, hold: true, how: { vr: 'Look at something and hold both triggers', phone: 'Look at something and hold LASER', pc: 'Look at something and hold C' } },
     ...STRONG_MOVES,
-    { id: 'flat', name: 'FLAT OUT', how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
-    { id: 'hover', name: 'HOVER', how: { vr: 'Flying: open your hands, palms down', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
+    { id: 'flat', name: 'FLAT OUT', press: false, how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
+    { id: 'hover', name: 'HOVER', press: false, how: { vr: 'Flying: open your hands, palms down', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
   ] };
   constructor(H) { this.H = H; this.S = null; this.F = null; this.btn = false; this.k = 0; this.heat = 0; this.at = V(); this.told = 0; }
   async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 0.9 }); this.X = new Strong(this.H, this.S); }

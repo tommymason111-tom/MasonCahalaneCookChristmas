@@ -53,12 +53,12 @@ class Sound {
 
 export default class Tinsel {
   static info = { id: 'tinsel', moves: [
-    { id: 'swing', name: 'SWING', big: true, hold: true, how: { vr: 'Point up and ahead, and hold the trigger. Let go on the way up!', phone: 'Hold SWING. Let go on the way up!', pc: 'Hold it down. Let go on the way up!' } },
-    { id: 'zip', name: 'ZIP', big: true, how: { vr: 'Point at any spot and squeeze the grip', phone: 'Look at any spot and tap ZIP', pc: 'Look at any spot and press it' } },
-    { id: 'climb', name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
-    { id: 'flip', name: 'FLIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } },
-    { id: 'parcel', name: 'PARCEL', big: true, secs: 1.2, how: { vr: 'Point at somebody and pull the trigger', phone: 'Look at somebody and tap PARCEL', pc: 'Look at somebody and press it' } },
-    { id: 'reel', name: 'PULL IN', how: { vr: 'Squeeze the grip as you swing, to go faster', phone: 'Push the stick forwards as you swing', pc: 'Hold W as you swing, to go faster' } }] };
+    { id: 'swing', key: 'X', name: 'SWING', big: true, hold: true, how: { vr: 'Point up and ahead, and hold the trigger. Let go on the way up!', phone: 'Hold SWING. Let go on the way up!', pc: 'Hold it down. Let go on the way up!' } },
+    { id: 'zip', key: 'C', name: 'ZIP', big: true, how: { vr: 'Point at any spot and squeeze the grip', phone: 'Look at any spot and tap ZIP', pc: 'Look at any spot and press it' } },
+    { id: 'climb', press: false, name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
+    { id: 'flip', press: false, name: 'FLIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } },
+    { id: 'parcel', key: 'V', name: 'PARCEL', big: true, secs: 1.2, how: { vr: 'Point at somebody and pull the trigger', phone: 'Look at somebody and tap PARCEL', pc: 'Look at somebody and press it' } },
+    { id: 'reel', press: false, name: 'PULL IN', how: { vr: 'Squeeze the grip as you swing, to go faster', phone: 'Push the stick forwards as you swing', pc: 'Hold W as you swing, to go faster' } }] };
 
   constructor(H) { this.H = H; this.rope = new Rope(); this.plan = { x: 0, y: 0, z: 0, L: 0, hx: 0, hz: 0, low: 0 }; this.by = null; this.keep = V(); this.first = true; this.lean = { reel: 0, sx: 0, sz: 0 }; this.t = 0; this.hook = V(); this.high = V(); this.real = 0; this.zipping = null; this.sound = new Sound(); this.climb = new Climb(H, this); this.cur = [null, null]; this.flips = 0; this.spin = 0; this.hoopT = 0; this.aimT = 0; this.aimI = 1; this.buzzT = 0; this.fell = 0;
     const B = this.B = H.body, T = this; this.world = { get outer() { return H.g.room.outer || H.g.room.bounds; }, top(x, z) { return T.indoors ? B.floor(x, z) : B.top(x, z); } }; this.tick = (p, v, dt) => this.step(p, v, dt); }

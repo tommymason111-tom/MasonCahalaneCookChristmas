@@ -5,8 +5,8 @@
 import * as THREE from 'three';
 const V = () => new THREE.Vector3(), _d = V(), _v = V(), _p = V(), clamp = THREE.MathUtils.clamp, QUICK = 2.3;
 export const STRONG_MOVES = [
-  { id: 'punch', name: 'PUNCH', how: { vr: 'Make a fist and punch it', phone: 'Go up to it and tap PUNCH', pc: 'Go up to it and press G' } },
-  { id: 'lift', name: 'LIFT AND THROW', how: { vr: 'Reach for a car, squeeze both grips and lift. Swing and let go to throw it', phone: 'Go up to it and tap LIFT, then tap again to throw it', pc: 'Go up to it and press H, then again to throw it' } },
+  { id: 'punch', name: 'PUNCH', key: 'G', how: { vr: 'Make a fist and punch it', phone: 'Go up to it and tap PUNCH', pc: 'Go up to it and press G' } },
+  { id: 'lift', name: 'LIFT AND THROW', short: 'LIFT', key: 'H', how: { vr: 'Reach for a car, squeeze both grips and lift. Swing and let go to throw it', phone: 'Go up to it and tap LIFT, then tap again to throw it', pc: 'Go up to it and press H, then again to throw it' } },
 ];
 export class Strong {
   constructor(H, sky) { this.H = H; this.sky = sky; this.got = [false, false]; this.wait = [0, 0]; this.through = 0; this.up = false; }
