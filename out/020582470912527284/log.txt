@@ -1,1 +1,21 @@
 mv6c_sandybay 24s in
+mv6c_sandybay 50s op-letterbox letterbox
+mv6c_sandybay 51s op-doorbell button
+mv6c_sandybay 56s op-santapost sign
+mv6c_sandybay 59s wheelie-bin wheelie bin
+mv6c_sandybay 61s sb-pedalbin bin lid
+mv6c_sandybay 62s sb-pedalbin pedal
+mv6c_sandybay 63s steamer pan lid
+mv6c_sandybay 65s sb-loo lid
+mv6c_sandybay 67s sb-loo flush
+mv6c_sandybay 69s sc-looroll paper
+mv6c_sandybay 70s sc-towelring towel ring
+mv6c_sandybay 71s sc-standmirror mirror
+mv6c_sandybay 73s sc-curtain curtain
+mv6c_sandybay 74s chimes wind chimes
+mv6c_sandybay 75s pendulum pendulum
+mv6c_sandybay 76s fan fan
+mv6c_sandybay 77s light cord light cord
+mv6c_sandybay 80s light switch light switch
+mv6c_sandybay 81s windmill windmill
+mv6c_sandybay 81s no errors
