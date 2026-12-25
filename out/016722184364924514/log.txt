@@ -1,0 +1,13 @@
+mph 23s optic before {"do":"🥃 POUR WHITE RUM","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
+mph 35s optic after {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 47
+mph 36s double before {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 38s double after {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 32
+mph 40s ice before {"do":"🧊 ADD ICE","at":"145,357,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 40s ice after {"do":"","at":"","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 7
+mph 42s soda before {"do":"🥤 ADD COLA","at":"134,357,161,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 47s soda after {"do":"🫧 OPEN THE GLASSWASHER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Double white rum and cola","booze":true,"full":0.94,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 58
+mph 52s drunk {"do":"🥤 POUR COLA","at":"130,357,171,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
+mph 52s coffee before {"do":"☕ MAKE A COFFEE","at":"110,357,210,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
+mph 55s coffee after {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 16
+mph 56s milk before {"do":"🥛 ADD FROTHY MILK","at":"108,352,215,57","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 58s milk after {"do":"","at":"","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 20
