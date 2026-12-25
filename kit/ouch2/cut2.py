@@ -13,9 +13,9 @@ C = {
  'm_wah2': ('m_fall',.02,2.68,lambda b: wob(b,6.3,.03,.5)), 'm_wah3': ('m_shriek',0,2.0,lambda b: wob(b,5.6,.022,.4)), 'm_wah4': ('m_opera',0,1.78,lambda b: wob(b,5.8,.035,.35,.35)), 'm_wah5': ('m_bleat',0,1.6,lambda b: wob(b,8.6,.03,.08,.78)),
  'm_groan3': ('m_swan',0,2.4,lambda b: wob(b,4.6,.016,.8)), 'm_groan4': ('m_whim',0,1.66), 'm_up2': ('m_up',.02,2.1),
  'w_yelp1': ('w_yelp',0,.30), 'w_yelp2': ('w_yelp',.62,.86), 'w_yelp3': ('w_yelp',1.15,1.58), 'w_yelp4': ('w_yelp',1.83,2.2), 'w_yelp5': ('w_yelp',2.5,3.3), 'w_gasp1': ('w_gasp',.1,.74), 'w_gasp2': ('w_gasp',.93,1.62), 'w_shriek1': ('w_shriek',1.5,2.2,lambda b: wob(b,8,.028)), 'w_ow3': ('w_ow',0,.58), 'w_ow4': ('w_ow',.9,2.18),
- 'w_long1': ('w_long',0,2.3,lambda b: wob(b,5.2,.018,1.2)), 'w_blurgh1': ('w_bl1',0,.9), 'w_blurgh2': ('w_bl2',0,.96),
+ 'w_oof3': ('w_oof2',.55,.92), 'w_oof4': ('w_oof',.2,.95,lambda b: slide(b,1.14,.8)*np.linspace(1,.15,len(b))), 'w_long1': ('w_long',0,2.3,lambda b: wob(b,5.2,.018,1.2)), 'w_blurgh1': ('w_bl1',0,.9), 'w_blurgh2': ('w_bl2',0,.96),
  'w_wah2': ('w_shriek',.27,2.2,lambda b: wob(b,6.2,.026,.4)), 'w_wah3': ('w_opera',0,2.16), 'w_wah4': ('w_fall',.98,2.3,lambda b: wob(b,6.5,.03,.3)), 'w_wah5': ('w_fall',1.05,2.3,lambda b: wob(b,9,.032,.05,.8)),
- 'w_groan3': ('w_swan',0,2.8,lambda b: wob(b,4.8,.014,.8)), 'w_groan4': ('w_oof',.2,2.18,lambda b: wob(b,5,.02,.6)), 'w_groan5': ('w_whim',0,1.52), 'w_up2': ('w_up',.08,2.32),
+ 'w_groan3': ('w_swan',0,2.8,lambda b: wob(np.interp(np.arange(0,len(b)-1,1.28),np.arange(len(b)),b),5,.016,.7)), 'w_groan4': ('w_oof',.2,2.18,lambda b: wob(b,5,.02,.6)), 'w_groan5': ('w_whim',0,1.52), 'w_up2': ('w_up',.08,2.32),
  'n_ooh1': ('n_ooh',0,1.05), 'n_ooh2': ('n_ooh',1.8,2.68), 'n_ooh3': ('n_up',0,.54), 'n_ooh4': ('n_up',1.12,1.68), 'n_ooh5': ('n_up',.55,1.06), 'n_whee1': ('n_whee',0,2.06), 'n_up1': ('n_up',0,1.68),
 }
 os.makedirs(R+'/cut', exist_ok=True); tot = 0; secs = 0; pics = []; only = sys.argv[1:]
