@@ -1,0 +1,3 @@
+NRSS 34s first load: most 1498 MB at 8.1s (page 664, gpu 623, net 73, browser 122); page alone most 670, gpu 623; at the end 1498 (page 664)
+NRSS 34s first play: most 3679 MB at 33.1s (page 862, gpu 2425, net 82, browser 295); page alone most 945, gpu 2448; at the end 3679 (page 862)
+NRSS 34s ready 8186 all in 8423
