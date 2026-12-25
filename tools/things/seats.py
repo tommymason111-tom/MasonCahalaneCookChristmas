@@ -25,8 +25,8 @@ def dining(t, frame, edge, leg, seat, pipe, arms=False, legedge=None):
     for sx in (-1, 1):
         z = np.array([0.470, 0.505, 0.66, 0.79, 0.888]); C = np.c_[sx * (0.203 + (z - Z) * 0.018), Y(z), z]; t.bar(C, np.c_[np.full(len(z), 0.031), 0.036 - (z - Z) * 0.012], frame, ch=0.0070, edge=edge, caps=(False, False), rnd=True)
     for x in (-0.126, -0.042, 0.042, 0.126):
-        R = [(0.470, 0.0096), (0.505, 0.0100), (0.580, 0.0124), (0.646, 0.0137), (0.655, 0.0118), (0.662, 0.0112), (0.668, 0.0142), (0.6785, 0.0158), (0.689, 0.0142), (0.695, 0.0112), (0.702, 0.0118), (0.711, 0.0137), (0.790, 0.0116), (0.888, 0.0088)]
-        t.turned([(x * (1 + (z - Z) * 0.16), Y(z) + (1 - (x / 0.21) ** 2) * max(0, z - Z) / 0.43 * 0.014, z) for z, _ in R], [r for _, r in R], frame, 7)
+        R = [(0.470, 0.0096), (0.505, 0.0100), (0.580, 0.0124), (0.646, 0.0137), (0.659, 0.0112), (0.668, 0.0142), (0.6785, 0.0158), (0.689, 0.0142), (0.698, 0.0112), (0.711, 0.0137), (0.790, 0.0116), (0.888, 0.0088)]
+        t.turned([(x * (1 + (z - Z) * 0.16), Y(z) + (1 - (x / 0.21) ** 2) * max(0, z - Z) / 0.43 * 0.014, z) for z, _ in R], [r for _, r in R], frame, 6)
     # (the top rail: bowed round your back, crowned in the middle, its ends rounded off)
     u = np.array([-1, -0.988, -0.945, -0.84, -0.5, 0, 0.5, 0.84, 0.945, 0.988, 1]); e = np.clip((np.abs(u) - 0.80) / 0.20, 0, 1); h = 0.074 - 0.008 * u * u - 0.040 * e ** 4; zc = 0.918 - 0.003 * u * u - 0.003 * e ** 4; w = 0.030 - 0.016 * e ** 6
     t.bar(np.c_[u * 0.242, Y(0.92) - 0.003 + (1 - u * u) * 0.017, zc], np.c_[w, h], frame, A=(0, -1, 0), ch=0.0075, edge=edge, rnd=True, seg=1)
@@ -38,8 +38,8 @@ def dining(t, frame, edge, leg, seat, pipe, arms=False, legedge=None):
             R = [(0.470, 0.0135), (0.482, 0.0135), (0.489, 0.0132), (0.495, 0.0165), (0.507, 0.0165), (0.513, 0.0118), (0.550, 0.0148), (0.590, 0.0170), (0.630, 0.0135), (0.646, 0.0112), (0.652, 0.0155), (0.663, 0.0155), (0.669, 0.0120), (0.688, 0.0118)]; t.turned([(sx * (0.2135 + (z - 0.462) * 0.070), -0.105 - (z - 0.462) * 0.05, z) for z, _ in R], [r for _, r in R], frame, 9)
     # the pad: boxed, corded round the top and the bottom, a little hollow where you sit
     w, d, r, y0 = 0.418, 0.412, 0.050, -0.012; dome = lambda x, y, e: Z + 0.0310 + 0.0100 * (1 - np.clip(e, 0, 1) ** 4) - 0.0025 * np.exp(-((x / 0.11) ** 2 + ((y - 0.02) / 0.12) ** 2)) * (1 - e ** 2)
-    t.ring(w, d, r, [(0.003, Z + 0.001), (-0.0020, Z + 0.010), (-0.0020, Z + 0.021), (0.0035, Z + 0.0305)], seat, 4, 2, at=(0, y0, 0)); t.top(w, d, r, dome, seat, (0.0, 0.5, 0.84, 0.95, 1.0), 4, 2, (0, y0, 0), 0.0035)
-    for i, z, rr in ((0.001, Z + 0.0045, 0.0036), (0.0020, Z + 0.0305, 0.0038)): O, K = rrect(w - 2 * i, d - 2 * i, r - i, 4, 2); t.cord(np.c_[O[:, 0], O[:, 1] + y0, np.full(len(O), z)], np.c_[K, np.full(len(K), 0.35 if z > Z + 0.02 else 0.0)], rr, pipe)
+    t.ring(w, d, r, [(0.003, Z + 0.001), (-0.0020, Z + 0.010), (-0.0020, Z + 0.021), (0.0035, Z + 0.0305)], seat, 3, 2, at=(0, y0, 0)); t.top(w, d, r, dome, seat, (0.0, 0.5, 0.86, 1.0), 3, 2, (0, y0, 0), 0.0035)
+    for i, z, rr in ((0.001, Z + 0.0045, 0.0036), (0.0020, Z + 0.0305, 0.0038)): O, K = rrect(w - 2 * i, d - 2 * i, r - i, 3, 2); t.cord(np.c_[O[:, 0], O[:, 1] + y0, np.full(len(O), z)], np.c_[K, np.full(len(K), 0.35 if z > Z + 0.02 else 0.0)], rr, pipe)
 
 @thing('tw-chair')
 def tw_chair(t): dining(t, Stuff('paint', '#eae6de'), Stuff('chip', '#ebe7df'), Stuff('walnut', '#3a271b'), Stuff('weave', '#8a8a90'), Stuff('cord', '#74747b'), legedge=Stuff('walnut', '#4a3324'))

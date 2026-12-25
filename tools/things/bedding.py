@@ -3,7 +3,7 @@ import math, numpy as np
 from soft import *
 def _cloth(*a, **k): import rooms; return rooms.Cloth(*a, **k)      # (how a duvet lies over a bed and hangs down its sides: rooms.py worked it out)
 
-LEA, LEAD = Stuff('leather', '#232326', 2.2), Stuff('cord', '#101012')
+LEA, HB, LEAD = Stuff('leather', '#2b2b2f', 2.2), Stuff('leather', '#323236', 2.2), Stuff('cord', '#101012')
 def rbox(t, w, d, z0, z1, r, stuff, cy=0.0, n=2, side=1, bulge=0.0, top=True, uvk=1.0):
     """an upholstered block, its corners rounded"""
     h = z1 - z0; t.ring(w, d, r, [(0.008, z0), (0.0, z0 + 0.010), (0.0, z1 - 0.010), (0.010, z1)], stuff, n, side, at=(0, cy, 0))
@@ -41,7 +41,7 @@ def tufted(t, w, z0, z1, y, stuff, nx, dz, deep, edge, btn, zb, r=0.014):
             if i == 2 * nx - 1: R = np.array((X, mid[1]))
             f = lambda a, b: (T[None, None] * ((1 - a) * (1 - b))[..., None] + R[None, None] * (a * (1 - b))[..., None] + L[None, None] * ((1 - a) * b)[..., None] + B[None, None] * (a * b)[..., None]); G_ = lambda a, b: np.concatenate([f(a, b)[..., :1], (y + deep * (1 - H(a, b)))[..., None], f(a, b)[..., 1:]], -1); e = 0.06; A = lambda v: np.clip(v, 0.03, 0.97)
             half = T[1] == Z and j == -1 or L[0] == -X and i == -1 or R[0] == X and i == 2 * nx - 1; N = unit(np.cross(G_(A(p) + e * 0.5, A(q)) - G_(A(p) - e * 0.5, A(q)), G_(A(p), A(q) - e * 0.5) - G_(A(p), A(q) + e * 0.5))); P = G_(p, q); N = np.where(N[..., 1:2] > 0, -N, N); t.grid(P, P[..., [0, 2]], stuff, N)
-    ed = [(0.0, 0.020), (0.004, 0.008), (0.014, 0.0), (edge - 0.012, 0.0), (edge - 0.002, 0.010), (edge, deep)]; ed = np.array(ed); hh = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ed, axis=0), axis=1))]; T_ = unit(np.gradient(ed, axis=0)); xs = np.linspace(-1, 1, 5)      # (a plain roll round the outside of it)
+    ed = [(0.0, 0.032), (0.003, 0.009), (0.014, 0.0), (edge - 0.012, 0.0), (edge - 0.002, 0.010), (edge, deep)]; ed = np.array(ed); hh = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ed, axis=0), axis=1))]; T_ = unit(np.gradient(ed, axis=0)); xs = np.linspace(-1, 1, 5)      # (a plain roll round the outside of it)
     t.grid([[(x * (w / 2 - i), y + d, z1 - i) for i, d in ed] for x in xs], [[(h, x * w / 2) for h in hh] for x in xs], stuff, [[(0, -k[0], k[1] * -1 if False else -k[1]) for k in T_]] * 5)
     for s in (-1, 1): zs = np.linspace(0, 1, 4); t.grid([[(s * (w / 2 - i), y + d, z0 + (z1 - i - z0) * z) for i, d in ed] for z in zs], [[(h, z * (z1 - z0)) for h in hh] for z in zs], stuff, [[(-s * k[1], -k[0], 0) for k in T_]] * 4)
     for j in range(0, ny):
@@ -69,7 +69,7 @@ def bed_spare(t):
     rbox(t, 1.55, 1.99, 0.055, 0.350, 0.022, LEA, y0, bulge=0.003); loop(t, 1.55, 1.99, 0.336, 0.022, 0.0045, LEAD, y0, 2); castors(t, 1.55, 1.99, 0.055, y0); rbox(t, 1.51, 1.95, 0.35, 0.55, 0.04, tick, y0, bulge=0.004); loop(t, 1.512, 1.952, 0.534, 0.045, 0.0055, Stuff('cord', '#d8d8da'), y0, 2)
     C = _cloth(0.80, 0.55, 1.605, 0.60, 0.31, R=0.055, seed=22, marks=(1.025, 1.475), nx=12, ny=11); drape(t, C, wh); hem(t, C, 0.034, 0.0034, gp); strip(t, C, 0.03, 0.30, Stuff('ticking', '#efeff3', 3), 0.026, down=0.12, ny=2); strip(t, C, 1.025, 1.475, Stuff('basket', '#74767d', 1.25), 0.030, down=0.20, flat=1, snap=0.09)
     for s in (-1, 1): lying(t, (s * 0.37, 0.775, 0.765), (52, 0, s), 0.70, 0.46, 0.155, pw, gp, 61 + s); lying(t, (s * 0.365, 0.600, 0.690), (20, 0, -s * 1.5), 0.70, 0.45, 0.155, pw, gp, 71 + s)
-    t.box((0, 0.975, 0.75), (1.77, 0.10, 1.30), LEA, 'x', 0.010, hide=('-z', '-y')); t.bar([(-0.905, 0.95, 1.42), (-0.896, 0.95, 1.42), (0.896, 0.95, 1.42), (0.905, 0.95, 1.42)], [(0.120, 0.052), (0.15, 0.08), (0.15, 0.08), (0.120, 0.052)], LEA, A=(0, 1, 0), ch=0.022, rnd=True); tufted(t, 1.76, 0.11, 1.378, 0.897, Stuff('leather', '#232326', 3.0), 7, 0.18, 0.028, 0.055, Stuff('leather', '#101012'), 0.52)
+    t.box((0, 0.975, 0.75), (1.77, 0.10, 1.30), HB, 'x', 0.010, hide=('-z', '-y')); t.ring(1.81, 0.15, 0.020, [(0.020, 1.380), (0.006, 1.386), (0.0, 1.400), (0.0, 1.440), (0.006, 1.454), (0.020, 1.460)], HB, 3, 1, at=(0, 0.95, 0)); O, _ = rrect(1.77, 0.11, 0.004, 2); t.fan(np.c_[O[:, 0], O[:, 1] + 0.95, np.full(len(O), 1.460)], O, HB, (0, 0, 1)); loop(t, 1.812, 0.152, 1.4555, 0.021, 0.0036, LEAD, 0.95, 2); tufted(t, 1.76, 0.11, 1.388, 0.897, Stuff('leather', '#37373c', 3.0), 7, 0.18, 0.028, 0.055, Stuff('leather', '#26262a'), 0.52)
     return dict(cull=0.04, reach=0.32, ao=0.75)
 
 # ------------------------------------------------------------------ the ottoman at the foot of the spare bed; the dressing-table stool
@@ -120,10 +120,10 @@ def shade_(t, z0, z1, r0, r1, n, stuff, lining, trim, pleat=0.0):
         for i in range(k): q = [i, i + 1]; P = np.array([[(math.sin(a[j]) * (r + w[j]), -math.cos(a[j]) * (r + w[j]), z) for j in q] for r, z in zip(R[[0, 2]], zs[[0, 2]])]); am = (a[i] + a[i + 1]) / 2; tl = 0.55 * (1 if i % 2 else -1); nn = (math.sin(am + tl), -math.cos(am + tl), 0.35); s0 = i * rep / k; t.grid(P, [[(s0, z), (s0 + rep / k, z)] for z in (0, z1 - z0)], stuff, nn, at=(0.0 if False else None, None))
     else: t.grid([[(math.sin(q) * r, -math.cos(q) * r, z) for q in a] for r, z in zip(R, zs)], [[(q / TAU * rep, z) for q in a] for z in zs], stuff, close=True)
     b = np.linspace(0, TAU, 17); t.grid([[(math.sin(q) * (r - 0.005), -math.cos(q) * (r - 0.005), z) for q in b] for r, z in zip(R[[0, 2]], zs[[0, 2]])], [[(q * 0.015, z * 0.4) for q in b] for z in zs[[0, 2]]], lining, inside=True)
-    for z, r in ((z0, r0), (z1, r1)): q = np.linspace(0, TAU, 19)[:-1]; K = np.c_[np.sin(q), -np.cos(q), 0 * q]; t.cord(np.c_[K[:, :2] * (r + pleat * 0.6), np.full(18, z)], K, 0.0048, trim, sink=0.0, cols=3)
+    for z, r in ((z0, r0), (z1, r1)): q = np.linspace(0, TAU, 25)[:-1]; K = np.c_[np.sin(q), -np.cos(q), 0 * q]; t.cord(np.c_[K[:, :2] * (r + pleat * 0.6), np.full(24, z)], K, 0.0048, trim, sink=0.0, cols=3)
 @thing('tl-bedlamp')
 def bedlamp(t):
-    P = lambda pr, m, n, **k: t.turned([(0, 0, z) for _, z in pr], [r for r, _ in pr], m, n, **k); P([(0.078, 0), (0.081, 0.004), (0.081, 0.012), (0.074, 0.019), (0.050, 0.027), (0.030, 0.038), (0.038, 0.055), (0.042, 0.075), (0.038, 0.096), (0.024, 0.112), (0.0145, 0.124)], Stuff('gloss', '#e4dccb'), 14)
+    P = lambda pr, m, n, **k: t.turned([(0, 0, z) for _, z in pr], [r for r, _ in pr], m, n, **k); P([(0.078, 0), (0.081, 0.004), (0.081, 0.012), (0.074, 0.019), (0.050, 0.027), (0.030, 0.038), (0.038, 0.055), (0.042, 0.075), (0.038, 0.096), (0.024, 0.112), (0.0145, 0.124)], Stuff('gloss', '#e4dccb'), 20)
     P([(0.0105, 0.124), (0.013, 0.128), (0.013, 0.134), (0.0068, 0.138), (0.0068, 0.232), (0.012, 0.238), (0.0145, 0.245), (0.0145, 0.262)], CH, 9); shade_(t, 0.240, 0.412, 0.130, 0.080, 24, Stuff('linen', '#f4ecd8', 1.6), Stuff('gloss', '#fff3d8'), Stuff('cord', '#cbb98f'))
     for i in range(3): a = i * TAU / 3; t.turned([(0, 0, 0.300), (math.sin(a) * 0.05, -math.cos(a) * 0.05, 0.352), (math.sin(a) * 0.080, -math.cos(a) * 0.080, 0.408)], [0.0013] * 3, CH, 3, A=(0, 1, 0.3))
     t.turned([(0.013, -0.006, 0.25), (0.030, -0.014, 0.235), (0.032, -0.015, 0.20), (0.032, -0.015, 0.190), (0.032, -0.015, 0.186)], [0.0009, 0.0009, 0.0009, 0.0032, 0.0028], CH, 4, (False, True)); return dict(ao=0.7, reach=0.16)

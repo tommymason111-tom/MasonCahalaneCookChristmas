@@ -161,7 +161,7 @@ def rose(h, w, mx, my):
         o.append('<circle r=".27" fill="#6a030c"/><path d="M.22 .02A.22 .22 0 1 1 .02 -.22A.18 .18 0 1 1 -.14 .1A.13 .13 0 1 0 .1 -.06A.09 .09 0 1 0 -.03 .06" fill="none" stroke="#c8222e" stroke-width=".055" stroke-linecap="round"/><path d="M.24 .05A.24 .24 0 0 1 -.2 .14" fill="none" stroke="#2c0004" stroke-width=".04"/><circle r=".045" fill="#2c0004"/></g>'); return ''.join(o)
     def put(x, y, R, f): return [f(x + ox, y + oy) for ox in (-W, 0, W) for oy in (-H, 0, H) if -R < x + ox < W + R and -R < y + oy < H + R]
     for i in range(52): x, y, s, a = g.random() * W, g.random() * H, 24 + g.random() * 24, g.random() * 360; out += put(x, y, 70, lambda X, Y: '<g transform="translate(%.0f %.0f) rotate(%.0f) scale(%.0f %.0f)"><use href="#pt" fill="#8a8080" opacity=".28" transform="translate(.12 .12)"/><use href="#pt" fill="url(#p%d)"/></g>' % (X, Y, a, s, s * 1.15, i % 3))
-    for i, (x, y, R) in enumerate([(300, 250, 205), (930, 170, 160), (1530, 330, 232), (700, 690, 244), (1230, 760, 178), (1850, 790, 170), (170, 760, 140), (1080, 440, 96)]): out += put(x, y, R * 1.8, lambda X, Y: one(X, Y, R, i * 67))
+    for i, (x, y, R) in enumerate([(300, 250, 205), (930, 170, 160), (1530, 330, 232), (700, 690, 244), (1230, 760, 178), (1850, 790, 170), (170, 760, 140)]): out += put(x, y, R * 1.8, lambda X, Y: one(X, Y, R, i * 67))
     k = 2; c = picture('rose2', W, H, ''.join(out), h * k, w * k) * 0.93; f = soft(h * k, w * k, 0.8, 0.8, 221); return c * np.exp(f * 0.02)[..., None], crumple(h * k, w * k, mx, my, 222, 0.0011), np.full(f.shape, 0.05), k
 def ditsy(h, w, mx, my):
     """little pink and grey flowers all over white: Nan's bedding at Sandy Bay"""
@@ -171,7 +171,7 @@ def check(h, w, mx, my):
     k = 2; h2, w2 = h * k, w * k; nx = ny = 150; H, T, top = threads(h2, w2, nx, ny, 241, 0.94, 0.08, 0.4); y, x = np.mgrid[0:h2, 0:w2]; f = lambda q: ((np.abs(q - 0.30) < 0.095) * 0.62 + (np.abs(q - 0.80) < 0.025) * 0.34); s = np.where(top, f((x + 0.5) / w2), f((y + 0.5) / h2)); s = blur(s, 0.8); a, b = hexc('#eeece6'), hexc('#6e7076'); c = (a[None, None] * (1 - s[..., None]) + b[None, None] * s[..., None]) * np.exp(T * 0.05)[..., None]; p = mx / nx / 2; return c * hollow(H * p * 0.6, 4, 900)[..., None], normal(blur(H * p * 0.6, 0.7), mx, my), np.full(H.shape, 0.03), k
 def ticking(h, w, mx, my):
     """cotton: a fine plain weave, crumpled a little"""
-    k = 2; h2, w2 = h * k, w * k; H, T, _ = threads(h2, w2, 160, 160, 251, 0.94, 0.07, 0.4); p = mx / 160 / 2; a, b = normal(blur(H * p * 0.6, 0.7), mx, my); u, v = crumple(h2, w2, mx, my, 252, 0.00040); return np.repeat((0.86 * np.exp(T * 0.03) * hollow(H * p * 0.6, 4, 700))[..., None], 3, -1), (a + u, b + v), np.full(H.shape, 0.04), k
+    k = 2; h2, w2 = h * k, w * k; H, T, _ = threads(h2, w2, 160, 160, 251, 0.94, 0.07, 0.4); p = mx / 160 / 2; a, b = normal(blur(H * p * 0.6, 0.7), mx, my); u, v = crumple(h2, w2, mx, my, 252, 0.00040); return np.repeat((0.95 * np.exp(T * 0.03) * hollow(H * p * 0.6, 4, 700))[..., None], 3, -1), (a + u, b + v), np.full(H.shape, 0.04), k
 
 def make(names=None):
     fc, fn, fj = os.path.join(WORK, 'out', SHEET + '_c.png'), os.path.join(WORK, 'out', SHEET + '_n.png'), os.path.join(WORK, SHEET + '.json'); C, N = np.full((TALL, PAGE, 3), 128, 'u1'), np.full((TALL, PAGE, 3), (128, 128, 20), 'u1'); J = json.load(open(fj)) if os.path.exists(fj) else {}
