@@ -174,12 +174,29 @@ export class Body {
     // ---- standing and lying about: never quite still
     const idle = name === 'stand' ? 1 : name === 'sit' || name === 'beg' ? 0.7 : 0.25; T[C.ny] += (sin(t * 0.37) * 0.10 + sin(t * 0.83 + 1) * 0.05) * idle; T[C.hd] += sin(t * 0.61) * 0.035 * idle; T[C.hx] += sin(t * 0.47) * 0.006 * (name === 'stand' ? 1 : 0); T[C.hr] += sin(t * 0.47 + 0.4) * 0.02 * (name === 'stand' ? 1 : 0);
     this.gaits(dt, s, sp, mv);
+    this.eyes(dt, name, mv, snap); this.mood(name, mv);
+    // ---- things he does once. (a paw's only held up for as long as something's holding it up: every one's let go of first, so if he walks
+    // off half way through a scratch his back leg comes down with him, and doesn't stay up by his ear)
+    if (this.override) this.override.fill(null);
+    for (let i = this.acts.length - 1; i >= 0; i--) { const a = this.acts[i]; a.t += dt; if (a.t >= a.dur || (mv > 0.6 && !a.D.moving)) { this.acts.splice(i, 1); if (a.end) a.end(); continue; } a.D.do(this, a.t / a.dur, a, T, O, dt); }
+    this.springs(dt, mv, snap); this.winks(dt);
+    this.breath += dt * TAU * (w.pant > 0.3 ? 3.4 : mv > 0.5 ? 1.6 : name === 'curl' || name === 'rest' ? 0.28 : 0.42);
+    this.solve(dt, s, snap, name); this.snap = false;
+    if (s.eye) { const d = hypot(s.eye.x - s.x, s.eye.y - s.y - 0.25, s.eye.z - s.z), far = this.far ? d > 5.4 : d > 6; if (far !== this.far) { this.far = far; this.mesh.geometry.setDrawRange(...(far ? this.kit.far : this.kit.near)); } }
+  }
+
+  // (each bit of it a piece of its own: all in one, some new thing he did, a yawn, a lie down, and the browser had to start again at making the lot of it quick)
+  eyes(dt, name, mv, snap) {
+    const w = this.want, T = this.T, P = this.P;
     // ---- what he's looking at: his eyes get there first, then his head, then his neck
     let eyeY = 0, eyeP = 0; const lk = w.look;
     if (lk && name !== 'sniff' && name !== 'eat' && name !== 'curl' && name !== 'rest' && name !== 'roll') { const I = this.id; this.toMe(lk.x, lk.y, lk.z); const hx = this.X[I.head * 3], hy = this.X[I.head * 3 + 1] + 0.03, hz = this.X[I.head * 3 + 2], ty = atan2(V[0] - hx, V[2] - hz), tp = -atan2(V[1] - hy, hypot(V[0] - hx, V[2] - hz)) , body = P[C.hw] + P[C.sw], k = (w.lookK ?? 1) * (mv > 0.5 ? 0.45 : 1);
       const yy = clamp(wrap(ty - body), -1.25, 1.25), pp = clamp(tp, -0.95, 0.75); T[C.ny] = mix(T[C.ny], yy, k * (abs(wrap(ty)) > 2.5 ? 0.2 : 1)); T[C.hd] = mix(T[C.hd], pp, k); T[C.nk] = mix(T[C.nk], T[C.nk] * 0.45 + pp * 0.5, k); eyeY = clamp((yy - P[C.ny]) * 0.8, -0.24, 0.24); eyeP = clamp((pp - P[C.hd]) * 0.8, -0.16, 0.16); }
     if ((this.sacT -= dt) <= 0) { this.sacT = rnd(0.6, 2.6); const g = this.gz; g[2] = lk ? rnd(-0.04, 0.04) : rnd(-0.16, 0.16); g[3] = lk ? rnd(-0.03, 0.03) : rnd(-0.08, 0.08); }
     { const g = this.gz, k = snap ? 1 : 1 - exp(-dt * 32); g[0] += (eyeY + g[2] - g[0]) * k; g[1] += (eyeP + g[3] - g[1]) * k; }
+  }
+  mood(name, mv) {
+    const w = this.want, T = this.T, O = this.O, t = this.t;
     // ---- mood: tail, ears, mouth, eyes
     const happy = w.happy; T[C.tl] += (name === 'curl' || name === 'rest' || name === 'roll' || name === 'held' ? 0.15 : 0.62) * happy + (mv > 0.5 ? 0.42 : 0); T[C.ep] += w.ears; T[C.lid] = max(T[C.lid], w.lids); T[C.jaw] += w.mouth * 0.55;
     if (w.pant > 0) { const b = sin(this.breath) * 0.5 + 0.5; T[C.jaw] += w.pant * (0.21 + 0.06 * b); T[C.tg] += w.pant * (0.80 + 0.12 * b); T[C.hd] += w.pant * -0.05; O[C.hy] += w.pant * 0.0016 * sin(this.breath); }
@@ -187,20 +204,17 @@ export class Body {
     if (name === 'eat') { const q = sin(t * 13); O[C.hd] += 0.05 * q; O[C.jaw] += 0.16 + 0.16 * q; O[C.ny] += sin(t * 3.4) * 0.06; }
     // leaning in to a stroke, and a back leg that goes by itself when you've found the spot
     T[C.hr] += w.lean * 0.20; T[C.hx] += w.lean * 0.012; T[C.hr2] += w.lean * 0.30; T[C.ny] += w.lean * -0.10; T[C.hd] += w.leanY;
-    // ---- things he does once. (a paw's only held up for as long as something's holding it up: every one's let go of first, so if he walks
-    // off half way through a scratch his back leg comes down with him, and doesn't stay up by his ear)
-    if (this.override) this.override.fill(null);
-    for (let i = this.acts.length - 1; i >= 0; i--) { const a = this.acts[i]; a.t += dt; if (a.t >= a.dur || (mv > 0.6 && !a.D.moving)) { this.acts.splice(i, 1); if (a.end) a.end(); continue; } a.D.do(this, a.t / a.dur, a, T, O, dt); }
+  }
+  springs(dt, mv, snap) {
+    const w = this.want, T = this.T, P = this.P;
     // ---- the springs (in small enough steps to stay steady at any rate)
     const W = this.W, Z = this.Z, A = this.Vl, q = (w.quick || 1) * (mv > 0.5 ? 1.25 : 1); if (snap) { P.set(T); A.fill(0); } else for (let n = Math.ceil(dt / 0.012), h = dt / n; n > 0; n--) for (let i = 0; i < NC; i++) { const o = W[i] * q; A[i] += (o * o * (T[i] - P[i]) - 2 * Z[i] * o * A[i]) * h; P[i] += A[i] * h; }
+  }
+  winks(dt) {
     // ---- blinking: every few seconds, now and then twice
     if (this.shut > 0) { this.shut -= dt; const u = 1 - max(0, this.shut) / 0.17; this.blink = u < 0.36 ? ss(0, 0.36, u) : 1 - ss(0.42, 1, u); if (this.shut <= 0) { this.blink = 0; if (this.blinks > 0) { this.blinks--; this.blinkT = 0.07; } } }
     else if ((this.blinkT -= dt) <= 0) { this.shut = 0.17; if (!this.blinks) { this.blinks = random() < 0.22 ? 1 : 0; } this.blinkT = rnd(1.8, 5.5); }
-    this.breath += dt * TAU * (w.pant > 0.3 ? 3.4 : mv > 0.5 ? 1.6 : name === 'curl' || name === 'rest' ? 0.28 : 0.42);
-    this.solve(dt, s, snap, name); this.snap = false;
-    if (s.eye) { const d = hypot(s.eye.x - s.x, s.eye.y - s.y - 0.25, s.eye.z - s.z), far = this.far ? d > 5.4 : d > 6; if (far !== this.far) { this.far = far; this.mesh.geometry.setDrawRange(...(far ? this.kit.far : this.kit.near)); } }
   }
-
   // ---- where his paws go
   gaits(dt, s, sp, mv) {
     const T = this.T, O = this.O, tr = ss(0.62, 1.05, sp), rn = ss(1.75, 2.35, sp), k = this.snap ? 1 : 1 - exp(-dt * 6); this.gait += (tr - this.gait) * k; this.run += (rn - this.run) * k; const g = this.gait, r = this.run;
