@@ -1,0 +1,14 @@
+Gagain 8s SAYS sharper: strips could not be checked
+Gagain 10s 0 {"MB":48.1,"buf":239.8,"els":4414,"jsl":100,"geo":437,"tex":268,"bodies":108,"joints":0,"items":30,"nodes":2825,"ls":41,"iv":3,"prog":122}
+Gagain 13s 1 {"MB":51.6,"buf":241.5,"els":4423,"jsl":101,"geo":437,"tex":274,"bodies":108,"joints":0,"items":30,"nodes":2844,"ls":41,"iv":3,"prog":134}
+Gagain 16s 2 {"MB":55.1,"buf":253.8,"els":4433,"jsl":102,"geo":437,"tex":282,"bodies":108,"joints":0,"items":30,"nodes":2912,"ls":41,"iv":3,"prog":148}
+Gagain 18s 3 {"MB":55,"buf":242.4,"els":4436,"jsl":101,"geo":437,"tex":286,"bodies":108,"joints":0,"items":29,"nodes":2914,"ls":41,"iv":3,"prog":149}
+Gagain 20s 4 {"MB":55.2,"buf":262.8,"els":4436,"jsl":102,"geo":437,"tex":286,"bodies":108,"joints":0,"items":29,"nodes":2914,"ls":41,"iv":3,"prog":149}
+Gagain 23s 5 {"MB":55.8,"buf":272.3,"els":4436,"jsl":98,"geo":437,"tex":286,"bodies":108,"joints":0,"items":30,"nodes":2916,"ls":41,"iv":3,"prog":149}
+Gagain 25s 6 {"MB":55.7,"buf":233.9,"els":4436,"jsl":93,"geo":437,"tex":287,"bodies":108,"joints":0,"items":29,"nodes":2914,"ls":41,"iv":3,"prog":149}
+Gagain 27s 7 {"MB":55.9,"buf":224.9,"els":4436,"jsl":98,"geo":437,"tex":288,"bodies":108,"joints":0,"items":30,"nodes":2916,"ls":41,"iv":3,"prog":149}
+Gagain 29s 8 {"MB":56.4,"buf":225,"els":4436,"jsl":100,"geo":437,"tex":288,"bodies":108,"joints":0,"items":30,"nodes":2917,"ls":41,"iv":3,"prog":149}
+Gagain 29s again: heap 51.6 > 56.4 MB, buffers 241.5 > 225, geo 437 > 437, tex 274 > 288, bodies 108 > 108, listeners 101 > 100, elements 4423 > 4436, over 7
+Gagain 29s scene: Group 60>61, Mesh 35>38, loose-batch 3>4, Mesh (hid) 60>58, Group (hid) 50>58, hung up 0>1, extra wrapping paper 0>1, broken (hid) 0>1, Mop (hid) 0>1, Bucket of suds (hid) 0>1, shiny floor (hid) 0>1, Charli's suitcase 0>1, extra Phone 0>1
+Gagain 29s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 2.0 a time
