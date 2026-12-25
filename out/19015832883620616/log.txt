@@ -1,9 +1,0 @@
-mir_e1 64s mirrors lounge ensuite spare hall bath study garden
-mir_e1 87s lounge taken the bathroom door|the spare room door|Grandad's office door|the en-suite door|the box room door|the garden room door (left)|the garden room door (right)|Grandad's door|the sideboard|the sideboard|a sideboard drawer|a sideboard drawer|a sideboard drawer|a cupboard|a cupboard|the oven|the microwave|th
-mir_e1 105s ensuite taken 
-mir_e1 119s spare taken 
-mir_e1 130s hall taken 
-mir_e1 140s bath taken 
-mir_e1 151s study taken 
-mir_e1 158s garden taken 
-mir_e1 158s PROBLEMS 2 warning sharper: strips could not be checked
