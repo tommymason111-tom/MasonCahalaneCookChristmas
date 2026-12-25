@@ -20,3 +20,31 @@ Pe7n1b 73s    choosing: 340 pictures, gap middle 26 1in20 64 worst 148, over 50:
 Pe7n1b 73s    lights: 490 pictures, gap middle 27 1in20 97 worst 276, over 50: 97 over 100: 22; own middle 1.6
 Pe7n1b 73s    house: 63 pictures, gap middle 44 1in20 76 worst 114, over 50: 26 over 100: 2; own middle 24.0
 Pe7n1b 73s    own in the house, each half second: 30.7 28.7 29.0 26.1 17.7 19.3
+Pe7n1b 105s NEW karen:sandybay:hangry: button at 5 s, title 1500 ms, last card at 9870; IN 11686 ms after the last card, 8 there
+Pe7n1b 105s    TITLE: 1532 ms, fair 796 (ran 512, stood in line 736; graphics ran 924, in line 833)
+Pe7n1b 105s    CARDS: 9874 ms, fair 6774 (ran 3607, stood in line 3100; graphics ran 5717, in line 5759)
+Pe7n1b 105s    AFTER THE LAST: 11619 ms, fair 7794 (ran 3270, stood in line 3825; graphics ran 6561, in line 8092)
+Pe7n1b 105s    FIRST SECONDS: 3193 ms, fair 2158 (ran 1178, stood in line 1035; graphics ran 966, in line 1341)
+Pe7n1b 105s    155 shaders; early 64
+Pe7n1b 105s    marks: menu-done -5759, models-in -5741, hall -5502, hall-made -5348, level -3928, hall-hands -2647, hall-up -1560, vr-click 6, vr-session 16, hall-all 127, atlas 4618, spawns 4813, photos 5090, light 6918, warmup 6918, family-ahead 6919, details 6928, go 9397, warm-tex 11821, warm-refl 16057, warm-geo 16057, warm-frame 17212, made 17244, waiting 17245, chosen 17245, family 17247, in-joan 17252, in-lisa 17264, in-tommy 17268, in-charli 17892, in-paul 17894, in-michael 17895, in-sophie 17897, in-jimmy 17925, photos-late 17930, all-in 17962, ready 17972, ready 17987, left-done 18039, walls 18251, sent 19382, nearly 21370, rehearsed 21371, vr-frame 21376
+Pe7n1b 105s    choosing: 365 pictures, gap middle 21 1in20 69 worst 127, over 50: 42 over 100: 6; own middle 1.7
+Pe7n1b 105s    lights: 272 pictures, gap middle 37 1in20 92 worst 135, over 50: 88 over 100: 10; own middle 1.5
+Pe7n1b 105s    house: 52 pictures, gap middle 55 1in20 120 worst 165, over 50: 29 over 100: 4; own middle 26.2
+Pe7n1b 105s    own in the house, each half second: 32.3 30.6 26.2 20.4 55.2 19.0
+Pe7n1b 137s OLD karen:sandybay:hangry: button at 5 s, title 1500 ms, last card at 9974; IN 11646 ms after the last card, 8 there
+Pe7n1b 137s    TITLE: 1508 ms, fair 1016 (ran 474, stood in line 492; graphics ran 949, in line 689)
+Pe7n1b 137s    CARDS: 9965 ms, fair 6777 (ran 3860, stood in line 3188; graphics ran 5597, in line 5646)
+Pe7n1b 137s    AFTER THE LAST: 11563 ms, fair 8599 (ran 4332, stood in line 2964; graphics ran 6331, in line 6450)
+Pe7n1b 137s    FIRST SECONDS: 3196 ms, fair 2155 (ran 1256, stood in line 1041; graphics ran 997, in line 1421)
+Pe7n1b 137s    153 shaders; early 
+Pe7n1b 137s    marks: menu-done -5746, models-in -5735, hall -5566, hall-made -4967, level -3999, hall-hands -2390, hall-up -1549, vr-click 9, vr-session 13, hall-all 117, level 4725, atlas 8428, spawns 8644, photos 8767, go 9619, light 10419, warmup 10420, warm-tex 11358, warm-refl 13246, warm-geo 13247, warm-frame 14390, ready 14413, family 14421, in-joan 14423, in-lisa 14788, in-tommy 15433, in-charli 16072, in-paul 16262, in-michael 16888, in-sophie 17506, in-jimmy 17678, photos-late 18418, details 18420, all-in 18435, ready 18437, left-done 19667, walls 19811, sent 20106, rehearsed 21509, vr-frame 21519
+Pe7n1b 137s    choosing: 400 pictures, gap middle 21 1in20 52 worst 97, over 50: 24 over 100: 0; own middle 1.6
+Pe7n1b 137s    lights: 401 pictures, gap middle 22 1in20 72 worst 137, over 50: 46 over 100: 5; own middle 1.3
+Pe7n1b 137s    house: 73 pictures, gap middle 38 1in20 76 worst 82, over 50: 23 over 100: 0; own middle 19.7
+Pe7n1b 137s    own in the house, each half second: 29.4 29.1 26.3 20.4 11.7 14.0
+Pe7n1b 137s PROBLEMS 9 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:43529/_old/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:43529/_old/js/pace.js?v=196c22db0b:29:73)
+    at async dressHouse (http://localhost:435
