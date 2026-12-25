@@ -1,0 +1,3 @@
+q7qa 98s module {"got":false,"st":"no talk","asks":0,"joan":true}
+q7qa 101s walk up "no talk"
+q7qa 110s talk {"on":false,"st":"no talk","first":null,"most":0}
