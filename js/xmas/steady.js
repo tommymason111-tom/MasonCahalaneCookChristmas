@@ -15,7 +15,7 @@
 //   apart         how many pictures there have to be between one shader and the next
 //   shader()      one's been begun
 //   usual         how long a picture takes here with nothing at all going on behind it. Late means later than that: a headset that's a bit behind whatever we do isn't helped by holding back, and whoever's in it would wait for ever
-//   waited(t)     how long it is since the last card (or 0). The longer that is, the more each picture's given: a door that opens beats a perfect hallway
+//   waited(t)     how long it is since the last card (or 0). From then on each picture's given a good deal more: a door that opens beats a perfect hallway
 const LEAST = 0.25, MOST = 6, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export class Steady {
   constructor() { this.stir = 0; this.was = null; this.mbs = 2; this.fine = 0; this.lateAt = -1e9; this.late = false; this.restAt = 0; this.quiet = 0; this.held = 0; this.free = 0; this.choosing = true; this.pickedAt = 0; this.tookAt = 0; this.usual = 0; this.idle = true; this.since = 99; this.dear = 0; this.n = { pictures: 0, late: 0, held: 0, dear: 0 }; }
@@ -42,14 +42,15 @@ export class Steady {
   waited(t = performance.now()) { return this.pickedAt ? t - this.pickedAt : 0; }
   get none() { return this.choosing && this.moving && performance.now() - this.lateAt < 60; }
   // (still choosing: two while you're moving about, one if they've been late. It was a half to one, and with somebody who never stood still most of the house's pictures were left till after the last card: twelve seconds more at the door.
-  //  Once you've picked it: as much as it takes if you're stood still, as nobody can see a late one then; if you aren't, three, and more the longer you've waited)
-  get mb() { if (this.choosing) return this.moving ? clamp(this.mbs / 2, 1, 2) : clamp(this.mbs, 2, MOST); return this.moving ? clamp(this.mbs / 2 + this.waited() / 1000, 3, MOST) : MOST + 2; }
+  //  Once you've picked it the door's what's wanted: as much as it takes, moving or not)
+  get mb() { if (this.choosing) return this.moving ? clamp(this.mbs / 2, 1, 2) : clamp(this.mbs, 2, MOST); return this.moving ? MOST : MOST + 2; }
   // (a shader's made by the browser's other half, the one that hands the pictures over, so on some headsets everything waits while it is. Where they've turned out dear: fewer, further apart)
   get apart() { const dear = this.dear > 0.5; return this.choosing ? (dear ? 6 : this.moving ? 3 : 1) : dear && this.waited() < 6000 ? 2 : 1; }
   // (and how many may be being made at once: the browser's other half has more than one pair of hands. One, while you're picking cards and moving about; more once you're waiting for the door)
   get out() { return !this.choosing ? 3 : this.moving ? 1 : 2; }
   // (sums fit in what's left of a picture once the hallway's drawn, whatever your head's doing. Less just after one that was late, if you're moving and there are still cards to pick)
-  ms(own, hz) { const m = clamp(1000 / Math.min(hz, 1000 / Math.max(1, this.usual)) - own - 3, 2.5, 9); return this.choosing && this.moving && performance.now() - this.lateAt < 50 ? Math.max(2, m / 2) : m; }
+  // (and the last card picked: a steady picture with up to twenty-five thousandths of a second in it, so the door's never kept waiting for the hallway's sake)
+  ms(own, hz) { if (!this.choosing) return clamp(25 - own, 9, 18); const m = clamp(1000 / Math.min(hz, 1000 / Math.max(1, this.usual)) - own - 3, 2.5, 9); return this.choosing && this.moving && performance.now() - this.lateAt < 50 ? Math.max(2, m / 2) : m; }
   rest(t) {
     if (t < this.quiet) return true; if (this.late && this.moving && this.choosing && t - this.restAt > 150) { this.restAt = t; return true; }
     if (this.moving) { if (!this.held) this.held = t; this.free = 0; this.n.held++; } else if (++this.free > 30) this.held = 0; return false;

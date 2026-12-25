@@ -517,6 +517,7 @@ function hits() {
     if (!part) continue;
     if ((mode && mode.onHitWith && mode.onHitWith(c, it)) || (tubs && tubs.radar.caught(c, it))) continue;      // (Feed Nan: she catches it)
     _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
+    if (game.feel) game.feel('food', it.vel.length(), it.type, part);
     const res = c.hitBy(part, it.pos, _a, false);
     { const hw = hitWord(res === 'ko' ? 'heavy' : it.vel.length() * it.def.mass > 1.5 ? 'medium' : 'light', it.type); sfx(hw.sfx, it.pos, hw.vol); showHit(words, hw, it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); }
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
@@ -525,9 +526,11 @@ function hits() {
 // (the noise of a hand on somebody: open, it's a slap (slap.js, fetched once you've settled in); a fist's a punch)
 let slap = null; const wakeSlap = () => import('./slap.js').then(m => { slap = XM.slap = m; return m.load(); }).catch(e => console.warn('slap', e)), smack = (hw, part, at, speed, res, h) => (slap ? slap.land(hw, part, at, speed, res, h) : sfx(h && h.sq ? hw.sfx : 'slap', at, hw.vol));
 const smackable = () => { const D = dream && dream.cops, L = everyone(); if (!D || !D.running) return L; SM.length = 0; for (const c of L) SM.push(c); for (const o of D.cops) if (o.up || o.mode === 'down') SM.push(o.c); return SM; }, SM = [];      // (whoever a hand can land on)
+// (and the noises they make about it, the family as well as the neighbours: ouch.js. game.feel: what's hit them, so it's the right sort of yelp)
+const wakeOuch = () => import('./ouch.js').then(m => { if (!W.dead) { XM.ouch = m; m.family(game); } }).catch(e => console.warn('ouch', e));
 // VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
 const clout = new Clout(player, { everyone: smackable, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
-  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
+  hit(c, part, at, vel, speed, h) { if (game.feel) game.feel(slap && !slap.open(h) ? 'fist' : 'slap', speed, '', part); const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); smack(hw, part, at, speed, res, h); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
 player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
@@ -753,7 +756,7 @@ function startFlat() {
 // (a tap or a click on somebody; and who it only just missed: a finger's a fat thing to aim with. Within a hand's width of the outside of them, and only when there's nothing else there)
 function hitPerson(c, part, ray) {
   if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
-  const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
+  const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); if (game.feel) game.feel('slap', 0, '', part); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
   if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; smack(hw, part, _b, 4.2, res); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
 }
 function justMissed(ray, reach) {
@@ -886,7 +889,7 @@ async function rehearse(aside, REHEARSE) {
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
   try { for (let k = 0; k < REHEARSE && !W.dead && !W.enough; k++) { const t0 = performance.now();
     if (k === FLOP) for (const c of cast) if ((c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false) { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); }      // ('enter': just come in, about to say hello. Everybody is, the first time)
-    frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && APP.wait.steady.moving && (APP.wait.choosing || performance.now() - t0 > 8)) await gap(); if (k >= FL || !face()) into(aside, () => stereo.through(scene, rehCam));      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about: at the door, only the ones that need it)
+    frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k < 3) await stoodStill(); else if (waiting() && APP.wait.steady.moving && (APP.wait.choosing || performance.now() - t0 > 14)) await gap(); if (k >= FL || !face()) into(aside, () => stereo.through(scene, rehCam));      // (the first few are far the slowest: half in one picture, half in the next. All of them, if you're moving about: at the door, only the ones that need it)
     XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); if (W.at) W.at(0.96 + 0.04 * (k + 1) / REHEARSE); await gap(); } }
   catch (e) { console.warn('rehearse', e); }
   finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
@@ -914,7 +917,7 @@ async function getReady() {
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
     await Promise.race([bringing, without]); await getOn(() => !W.enough, SLICE); PM('left-done');
     // (which walls hide what's worked out here, before the door opens: occlude.js)
-    if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead && !W.enough) { w.work(scene, Math.min(4, SLICE())); await step(); } } PM('walls');
+    if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead && !W.enough) { w.work(scene, Math.min(waiting() && !APP.wait.choosing ? 12 : 4, SLICE())); await step(); } } PM('walls');
     if (SEL.test && APP.ui && APP.ui.made && APP.ui.W) try { const { TestRoom } = await import('./testroom.js'); if (!W.dead) await TestRoom.make(APP.ui, game); } catch (e) { console.warn('test room', e); }      // (its board: in with the rest, so it's drawn ahead too)
     await quality.readyShadows(step); if (sharps.length) await Promise.race([Promise.all(sharps), orOver(W, W.early ? 4000 : 600)]);
     await drawAside((fn) => into(aside, fn), SLICE, restChip); await stoodStill(); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
@@ -1241,7 +1244,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeSlap, 800, gone); calmly(wakeOuch, 2000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
