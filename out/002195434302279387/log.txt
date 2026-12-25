@@ -1,0 +1,2 @@
+Q1i 22s {"ms":9.5,"ms2":8.9,"cast":"lisa 8.0,-1.6 | joan 7.2,0.9 | charli 2.9,-0.8 | karen 8.2,-2.6 | paul 6.0,-2.2 | michael 6.0,-2.9 | sophie 7.7,0.6 | jimmy 1.9,-1.1","extras":null,"again":6.8}
+Q1i 22s PROBLEMS 2 warning sharper: strips could not be checked
