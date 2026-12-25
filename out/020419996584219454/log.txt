@@ -19,3 +19,15 @@ n5_tewkes 65s bed_b draws 248 triangles 640737
 n5_tewkes 66s ensuite_a draws 261 triangles 607469
 n5_tewkes 68s ensuite_b draws 177 triangles 435517
 n5_tewkes 70s bed2_a draws 190 triangles 454390
+n5_tewkes 71s bed2_b draws 311 triangles 727049
+n5_tewkes 73s bath_a draws 156 triangles 319491
+n5_tewkes 75s bath_b draws 305 triangles 735923
+n5_tewkes 76s study_a draws 272 triangles 625902
+n5_tewkes 78s study_b draws 167 triangles 508423
+n5_tewkes 80s utility_a draws 333 triangles 763192
+n5_tewkes 81s utility_b draws 162 triangles 466044
+n5_tewkes 84s gardenroom_a draws 348 triangles 843408
+n5_tewkes 85s gardenroom_b draws 114 triangles 249118
+n5_tewkes 87s deck_a draws 350 triangles 777597
+n5_tewkes 89s deck_b draws 141 triangles 339734
+n5_tewkes 90s garden_a draws 214 triangles 388536
