@@ -1,0 +1,16 @@
+JM_narnia 9s SAYS sharper: strips could not be checked
+JM_narnia 12s 0 {"MB":53.6,"buf":296.6,"els":4226,"jsl":89,"geo":404,"tex":249,"bodies":141,"joints":0,"items":37,"nodes":3035,"ls":40,"iv":3,"prog":131}
+JM_narnia 16s 1 {"MB":57.2,"buf":295,"els":4241,"jsl":88,"geo":404,"tex":252,"bodies":163,"joints":0,"items":36,"nodes":3298,"ls":40,"iv":3,"prog":141}
+JM_narnia 19s 2 {"MB":61.6,"buf":304.8,"els":4251,"jsl":89,"geo":404,"tex":261,"bodies":163,"joints":0,"items":36,"nodes":3357,"ls":40,"iv":3,"prog":157}
+JM_narnia 22s 3 {"MB":61.9,"buf":333.4,"els":4260,"jsl":88,"geo":404,"tex":268,"bodies":163,"joints":0,"items":36,"nodes":3415,"ls":40,"iv":3,"prog":159}
+JM_narnia 24s 4 {"MB":62.9,"buf":336.3,"els":4262,"jsl":88,"geo":404,"tex":268,"bodies":163,"joints":0,"items":34,"nodes":3413,"ls":40,"iv":3,"prog":159}
+JM_narnia 27s 5 {"MB":63.5,"buf":301.3,"els":4263,"jsl":88,"geo":404,"tex":267,"bodies":163,"joints":0,"items":34,"nodes":3413,"ls":40,"iv":3,"prog":159}
+JM_narnia 30s 6 {"MB":63,"buf":292.3,"els":4263,"jsl":88,"geo":404,"tex":267,"bodies":163,"joints":0,"items":33,"nodes":3448,"ls":40,"iv":3,"prog":159}
+JM_narnia 32s 7 {"MB":63.9,"buf":292.4,"els":4263,"jsl":88,"geo":404,"tex":267,"bodies":163,"joints":0,"items":34,"nodes":3451,"ls":40,"iv":3,"prog":159}
+JM_narnia 34s 8 {"MB":64.1,"buf":292.6,"els":4263,"jsl":86,"geo":404,"tex":267,"bodies":163,"joints":0,"items":34,"nodes":3451,"ls":40,"iv":3,"prog":159}
+JM_narnia 37s 9 {"MB":64.1,"buf":292.8,"els":4263,"jsl":86,"geo":404,"tex":267,"bodies":163,"joints":0,"items":35,"nodes":3454,"ls":40,"iv":3,"prog":159}
+JM_narnia 39s 10 {"MB":64.4,"buf":292.8,"els":4263,"jsl":86,"geo":404,"tex":267,"bodies":163,"joints":0,"items":36,"nodes":3456,"ls":40,"iv":3,"prog":159}
+JM_narnia 39s again: heap 57.2 > 64.4 MB, buffers 295 > 292.8, geo 404 > 404, tex 252 > 267, bodies 163 > 163, listeners 88 > 86, elements 4241 > 4263, over 9
+JM_narnia 39s scene: Group 176>177, Mesh 97>100, Sprite (hid) 79>77, loose-batch 4>5, Mesh (hid) 58>56, Sprite 6>8, Group (hid) 52>61, broken (hid) 3>4, extra wrapping paper 0>1, Karen's mop (hid) 0>1, Bucket of suds (hid) 0>1, Charli's suitcase 0>1, shiny floor (hid) 0>1, extra Sophie's phone 0>1, Teddy's hole (hid) 0>1, scooter 0>2, scooter (hid) 0>3
+JM_narnia 39s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 1.7 a time
