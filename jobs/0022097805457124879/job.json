@@ -1,0 +1,1 @@
+{"id": "0022097805457124879", "root": "/dev/shm/pair", "script": "thg/sm_tour.js", "args": ["sm2tn", "tewkes", "1.6", "one"], "TO": 420, "env": {"OLD": "new", "DEV": "quest"}}
