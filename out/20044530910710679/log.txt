@@ -1,0 +1,7 @@
+s2 87s bucket [[0.45,"sling",0.45,"idle","",0,0,""],[0.9,"sling",0.9,"idle","",0,0,"f:duck f:mug f:gaffer f:plug f:bucket"],[1.4,"sling",1.4,"idle","",0,0,"l:duck l:mug l:gaffer f:plug f:bucket"],[1.9,"sling",1.9,"idle","",0,0,"l:duck l:mug l:gaffer l:plug"],[3,"sling",3,"idle","",0,0,""]]
+s2 87s bucket {"took":4.8,"left":[0,0],"shown":0,"after":[["paul","idle",true,"none",false,false],["sophie","walk",true,"none",false,false]]}
+s2 109s buffer [[0.6,"point",0.6,"idle","",0,0,""],[0.8,"point",0.8,"idle","",0,0,""],[1.8,"point",1.8,"idle","",0,0,""],[3.2,"point",3.2,"idle","",0,0,""],[4,"point",4,"idle","",0,0,""]]
+s2 109s buffer {"took":4.5,"left":[0,0],"shown":0,"after":[["paul","idle",true,"talk",true,false],["karen","idle",true,"talk",true,false]]}
+s2 131s trolley [[0.7,"push",0.7,"idle","",0,0,""],[1.1,"push",1.1,"idle","",0,0,""],[1.6,"push",1.6,"ko","",0,0,""],[2.4,"push",2.4,"ko","",0,0,"l:cereal l:loaf"],[3.6,"push",3.6,"ko","",0,0,"l:cereal l:loaf l:veg l:cereal"]]
+s2 131s trolley {"took":5.1,"left":[0,0],"shown":0,"after":[["lisa","idle",true,"none",false,false],["paul","idle",true,"none",false,false]]}
+s2 131s no errors
