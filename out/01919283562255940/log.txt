@@ -1,1 +1,10 @@
 lt_tewkes_lamps_5 0s python there after 0 s, cores 4
+lt_tewkes_lamps_5 260s [   1.4] thin 61453 milky 5
+[   1.4] house 406327
+[   1.4] lit by ['lamps'] 24
+[ 113.0] flat things lit (908, 2048, 3)
+[ 259.0] air lit 207329
+lt_tewkes_lamps_5 260s back lamps_5_air.npz 3895759
+lt_tewkes_lamps_5 260s back lamps_5_flat.npz 3442305
+lt_tewkes_lamps_5 260s done in 260 s
+lt_tewkes_lamps_5 260s no errors
