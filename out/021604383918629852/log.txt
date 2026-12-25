@@ -1,8 +1,0 @@
-mri1 13s SAYS sharper: strips could not be checked
-mri1 13s SAYS sharper: strips could not be checked
-mri1 45s ready no glass file
-mri1 45s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'panes')
-    at eval (eval at evaluate (:311:30), <anonymous>:1:104)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-mri1 45s PROBLEMS 2 warning sharper: strips could not be checked
