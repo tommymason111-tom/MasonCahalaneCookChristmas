@@ -3,3 +3,12 @@ hop_sandybay_iphone 38s HOP hedge T3 72Hz: runs 30, 4.5 min, 0.91 km | over 5 cm
 hop_sandybay_iphone 41s HOP parked T3 72Hz: runs 13, 1.6 min, 0.49 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.051 at -20.87,-44.76,-0.54,17.7 | yaw 0.5 up 0.012 | deepest 0  null (its own measure 0.020 at 144.83,268.19,0.2) | held 13 times, longest to get out 0.47 s at 183.011,280.541,0.254, over 2 s 0 (straight back: longest 0.61, no good 0), lifted out 0 | scraping at 13.47 m/s | knocks 73 fell 6 | most probes 41, mean ms 0.174, over 1 ms 229, over 3 18
 hop_sandybay_iphone 52s HOP kerb T3 72Hz: runs 30, 4.5 min, 0.72 km | over 5 cm 2, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.057 at -86.27,169.47,0.72,25.5 | yaw 0.3 up 0.060 | deepest 0  null (its own measure 0.020 at 241.93,352.36,-2.98) | held 30 times, longest to get out 0.54 s at 41.668,375.999,0.034, over 2 s 0 (straight back: longest 0.76, no good 0), lifted out 0 | scraping at 8.07 m/s | knocks 196 fell 71 | most probes 71, mean ms 0.230, over 1 ms 568, over 3 55
 hop_sandybay_iphone 95s HOP about T3 72Hz: runs 30, 16.5 min, 4.76 km | over 5 cm 2, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.060 at -152.87,53.92,-2.43,14.35 | yaw 2.1 up 0.115 | deepest 0  null (its own measure 0.020 at -59.06,-18.5,0.94) | held 53 times, longest to get out 99.00 s at -25.395,-43.023,1.376, over 2 s 1 (straight back: longest 2.19, no good 6), lifted out 1 | scraping at NaN m/s | knocks 855 fell 224 | most probes 71, mean ms 0.318, over 1 ms 3693, over 3 423
+hop_sandybay_iphone 105s HOP away T3 72Hz: runs 30, 4.9 min, 0.31 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.037 at 158.94,56.4,0.02,-0.21 | yaw 0.4 up 0.037 | deepest 0  null (its own measure 0.020 at 285.96,330.54,0.68) | held 30 times, longest to get out 0.65 s at 158.909,56.366,0.014, over 2 s 0 (straight back: longest 0.68, no good 2), lifted out 0 | scraping at 3.26 m/s | knocks 70 fell 7 | most probes 69, mean ms 0.189, over 1 ms 399, over 3 35
+hop_sandybay_iphone 105s 
+END sandybay 6
+trap -25.395,-43.023,1.376 : 99,99,99,99,99
+trap LIFT from -24.995,-42.944,1.363,0.382 stick 0.0 1 : back, on, back: 1.94 lifted
+tr 0.057 D -0.098 0.226 k0 0.233 0.267 k1 0.029 0.179 v 25.5 11.1 k 0.0 0.0 -5.2 4.5 w 0.0 -0.8 give 0.002
+tr 0.060 D -0.212 0.090 k0 -0.206 -0.085 k1 -0.187 -0.046 v 14.4 11.6 k -5.4 4.7 -5.9 5.4 w 2.0 2.2 give 0.020
+tr 0.059 D 0.205 0.070 k0 0.202 -0.223 k1 0.129 -0.004 v 21.6 6.3 k 0.0 0.0 5.0 4.4 w 0.0 -0.3 give 0.018
+hop_sandybay_iphone 105s PROBLEMS 1 warning sharper: strips could not be checked
