@@ -28,7 +28,7 @@ import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Fling, Carry } from './games.js';
 import { shapesAhead } from './favprops.js';
-import { Hangry, cleanSpawns, rescueFood, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
+import { Hangry, cleanSpawns, rescueFood, boxNext, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js'; import { MusicFollow } from './music_follow.js';
 import { Teddy } from './teddy.js';
@@ -59,7 +59,7 @@ import * as blackbox from './blackbox.js';      // (where it had got to, if it e
 import { inStrips, picInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
 import { earlyFor } from '../early.js';
-import { step, another, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { shapeSoon } from './moves.js'; import { step, another, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { begin as lifeHall, here as lifeIn, forget as forgetLife } from './vrhall_life.js';
 import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
@@ -70,7 +70,7 @@ import { Reach } from './reach.js';      // (the headset: what each hand's point
 import { tick as chalk } from './board.js';      // (the chalkboards: a line of writing a picture)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
-import { swing } from './swing.js';
+import { Clout } from './clout.js';      // (your hands in the headset: what's a smack and what isn't)
 import { practise } from './practise.js';      // (a pile-up of people nobody sees, so the first one you make isn't slow)
 import { ahead, sameHouse } from './ahead.js';      // (a phone: the house got ready while you choose)
 import { shadersAhead } from '../shaderahead.js'; import * as chipLoad from '../chipload.js'; import * as line from '../line.js';      // (what's fetched first, and what waits)
@@ -200,13 +200,22 @@ const CHOOSING = { sh: 1, mb: 2 }, COMING = { sh: 2, mb: 6 }, TITLE = { sh: 4, m
 setCap(() => (!APP.wait || !APP.wait.on || !renderer.xr.isPresenting ? ((AHEAD && !APP.world) || (begun && PH.early) ? TITLE : null) : APP.wait.choosing ? CHOOSING : COMING));
 const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest((APP.session && APP.session.frameRate) || 72)); };      // (and while you're choosing in the hallway, it leaves it alone when it needs it: vrwait.js)
 // (with the hallway up there's nothing to keep smooth but the hallway: as much as fits between two pictures of it, not one step a picture)
-let drawnAt = -1e9; whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? nextFrame : null));      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
-const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : nextFrame());      // (covered: the hallway, the menu or the loading screen's in front of it all)
+let drawnAt = -1e9;
+// (IN A HEADSET, A JOB ON THE SIDE ONLY HAS WHAT THE PICTURES HAVE TO SPARE. It used to have three thousandths of a second of every one, however full they were: just after you'd come in, with the most going on, that was
+//  what tipped one after another of them over. So: how long the house takes, and how far apart they've been coming, are kept an eye on. One that's come late, and it waits till they're coming steadily again, up to six pictures)
+let ownMs = 8, gapMs = 14, gapNow = 14, tickAt = 0; const oneMs = () => 1000 / ((APP.session && APP.session.frameRate) || 72), late = () => gapNow > gapMs * 1.45, sideMs = () => (renderer.xr.isPresenting ? Math.min(3, Math.max(0.6, oneMs() * 0.7 - ownMs)) : 3);
+// (AND THE FIRST FIVE SECONDS ARE YOURS. Everything that used to wake up a second or two after you'd come in waits till they're over (calmly), and what was already on the go behind the hallway only has one picture in four)
+let inSince = 0; const hushed = () => !!inSince && performance.now() - inSince < 5000;
+const easy = async () => { await nextFrame(); if (renderer.xr.isPresenting) { if (hushed()) for (let i = 0; i < 3; i++) await nextFrame(); for (let i = 0; i < 6 && late(); i++) await nextFrame(); } };
+const calmly = async (fn, after, dead) => { await sleep(after); while (!dead() && hushed()) { await sleep(Math.max(60, 5000 - (performance.now() - inSince) + after)); } if (!dead()) fn(); };
+whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? easy : null), sideMs);      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
+const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : easy());      // (covered: the hallway, the menu or the loading screen's in front of it all)
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const wake = () => { drawnAt = performance.now(); nextPicture(); if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); } };      // (the bringing-in's steps: one a frame, just after it)
 function tick() {
   wake();
+  if (waiting() || APP.cover) inSince = 0; else if (!inSince && APP.world && !APP.menu) inSince = performance.now();
   if (waiting()) { carols.update(); APP.wait.frame(); return; }
   if (APP.menu) return;      // (the menu's up over the game: it waits, not moved on or drawn)
   if (APP.mending) return;      // (the graphics have been taken away: nothing in the house can be drawn till it's been made again)
@@ -214,7 +223,7 @@ function tick() {
 }
 // (in the headset three.js calls this for the headset's own pictures, and, if it was started once you were already in there, as it is from
 // the title, for the page's as well: the hallway and the whole house were moved on and drawn twice for every picture. Only the headset's count)
-const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if (!f && renderer.xr.isPresenting) { if (APP.away) wake(); return; } const m = APP.meter; if (m) m.begin(); try { tick(); } catch (e) { console.error('frame', e); } if (m) m.end(); }); };
+const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if (!f && renderer.xr.isPresenting) { if (APP.away) wake(); return; } const m = APP.meter, a = performance.now(); if (tickAt && a - tickAt < 400) { gapNow = a - tickAt; gapMs += (Math.min(gapNow, gapMs * 2) - gapMs) * 0.06; } tickAt = a; if (m) m.begin(); try { tick(); } catch (e) { console.error('frame', e); } if (m) m.end(); ownMs += (performance.now() - a - ownMs) * 0.12; }); };
 
 // ================================================================ A HOUSE, and everything in it
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
@@ -484,6 +493,9 @@ function wakeNpc() { if (room.indoors && room.indoors(player.head.x, player.head
 // A PROPER GAME OF POOL (poolgame.js): fetched once you're by the clubhouse's table
 let pool = null, poolAsked = false;
 function wakePool() { poolAsked = true; import('./poolgame.js').then(m => { if (!W.dead) pool = game.pool = XM.pool = new m.PoolMatch(game); }).catch(e => console.warn('the pool game', e)); }
+// TALK TO NAN, out loud (nantalk.js): fetched the first time you're near her in Free Roam, once you've been in a few seconds (arriving has enough to do). Whatever stops the game (paused, the headset off, the menu, Next Player, starting again) shuts the line and the microphone there and then
+let talk = null, talkAsked = false, talkT = 0; const quiet = (why) => { if (talk) talk.end(why); };
+function wakeTalk() { const n = who('joan'); if (!n || Math.hypot(n.rag.root.x - player.head.x, n.rag.root.z - player.head.z) > 7) return; talkAsked = true; import('./nantalk.js').then(m => { if (!W.dead) talk = XM.talk = new m.NanTalk(game); }).catch(e => console.warn('nan talk', e)); }
 // thrown things hit people (light ones shove, hard ones knock them flat); sweets thrown to Nan are caught and eaten
 function hits() {
   for (let i = items.items.length - 1; i >= 0; i--) {
@@ -500,15 +512,10 @@ function hits() {
     if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }
 }
-// VR: swinging a hand into someone
-function slaps() {
-  for (const h of player.hands) {
-    const sw = swing(h, player.rig, G.time); if (!h.tracked || h.held || h.heldPart || sw.speed < 1.4) continue;      // (your own swing, not your walking: swing.js)
-    for (const c of everyone()) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
-      const res = c.slap(part, h.pos, sw.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : sw.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); showHit(words, hw, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); h.pulse(1, 80); }
-      break; }
-  }
-}
+// VR: swinging a hand into someone (clout.js: what counts, and what doesn't)
+const clout = new Clout(player, { everyone, leave: (c) => !!(mode && mode.noGrab && mode.noGrab(c)),      // (Nan's Hangry: no slapping Nan, nor whoever's got a hand out to you)
+  hit(c, part, at, vel, speed, h) { const res = c.slap(part, at, vel); if (!res) return false; const hw = hitWord(res === 'ko' ? 'heavy' : speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, at, hw.vol); showHit(words, hw, _a.set(at.x, at.y + 0.25, at.z).clone(), c.id); h.pulse(1, 80); return true; } });
+player.swinging = (h) => clout.swinging(h);      // (a fist closed on the way in is a punch, not somebody picked up)
 
 // ---------------- phone / tablet / computer ----------------
 const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -561,13 +568,9 @@ const touch = useTouch({
     if (lh) { if (lh.d > reach) { touch.hint('Too far — walk closer'); return; } loose.grab(lh.e); return; }
     if (part) {
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
-      if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
-      const pos = part.body.position; _b.set(pos.x, pos.y, pos.z);
-      const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
-      if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; sfx(hw.sfx, _b, hw.vol); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
-      return;
+      hitPerson(c, part, ray); return;
     }
-    if (!best) return;
+    if (!best) { const m = justMissed(ray, reach + (mode && mode.tapReach || 0)); if (!m) return; hitPerson(m.c, m.part, ray); return; }      // (nothing right under it: whoever it only just missed)
     if (bd > reach) { touch.hint('Too far — walk closer'); return; }
     loose && loose.held && loose.drop();
     if (!player.canGrabNow(player.head, best.pos)) { touch.hint("Can't reach it from here"); return; }
@@ -732,6 +735,17 @@ function startFlat() {
   startMode();
 }
 
+// (a tap or a click on somebody; and who it only just missed: a finger's a fat thing to aim with. Within a hand's width of the outside of them, and only when there's nothing else there)
+function hitPerson(c, part, ray) {
+  if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
+  const pos = part.body.position; _b.set(pos.x, pos.y, pos.z); const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
+  if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; sfx(hw.sfx, _b, hw.vol); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
+}
+function justMissed(ray, reach) {
+  let got = null, bg = 0.16;
+  for (const c of everyone()) { const r = c.rag.parts.pelvis.body.position; if (Math.abs(r.x - ray.origin.x) > reach + 1 || Math.abs(r.z - ray.origin.z) > reach + 1) continue; for (const p of c.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z); const along = _a.subVectors(_b, ray.origin).dot(ray.direction); if (along < 0 || along > reach) continue; const g = Math.sqrt(ray.distanceSqToPoint(_b)) - p.radius; if (g < bg) { bg = g; got = { c, part: p }; } } }
+  return got && player.canGrabNow(player.head, got.part.body.position) ? got : null;      // (not through a wall)
+}
 game.touch = touch;
 function fitCamera() {
   const aspect = window.innerWidth / window.innerHeight; camera.aspect = aspect;
@@ -754,8 +768,8 @@ const plays = (p) => p.me === ME && p.place === SEL.place && (p.mode === SEL.mod
 function playHere(m) { SEL.test = false; SEL.mode = game.modeId = m; replay(); if (player.flatMode) touch.show(true); else startFlat(); }
 // (developer mode on a phone or computer: the test room's Nan's Hangry, begun where you're stood. Already in Nan's Hangry: that one does)
 function testHere() { if (SEL.mode === 'hangry') return true; if (SEL.mode === 'fling' || ME === 'joan') return false; if (mode && mode.dispose) mode.dispose(); SEL.test = true; SEL.mode = game.modeId = 'hangry'; mode = window.XM.mode = new Hangry(game); hud.setMode('hangry'); wantStart = false; startMode(); return true; }
-function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); if (on && dream) dream.hush(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
-function restartInPlace() { if (fight) fight.stop(true); if (pool) pool.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
+function setPaused(on) { paused = on; if (on) quiet('paused'); if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); if (on && dream) dream.hush(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function restartInPlace() { quiet('again'); if (fight) fight.stop(true); if (pool) pool.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
@@ -866,6 +880,17 @@ async function getReady() {
     await drawAside((fn) => into(aside, fn), () => 10, restChip); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
     for (let i = 0; i < 300 && W.settled && !W.early && !decided && !W.dead; i++) await sleep(15);      // (the last card's in: which game it is is being seen to this moment)
     const known = !W.settled || decided; if (known && SEL.mode === 'hangry') { openAhead(); await nextFrame(); } readyAside(); await rehearse(aside, REHEARSE); if (known && SEL.mode !== 'hangry') openAhead(); open1 = known; APP.rehearsed = true; PM('nearly'); } finally { aside.dispose(); }
+  spareTime().catch(e => { if (!W.dead) console.warn('spare time', e); });
+}
+// (EVERYTHING'S READY, AND YOU'RE STILL AT THE CARDS: the odd jobs that would come up in the first few minutes you're in there, a sliver between two pictures of the hallway. How far out everybody's clothes come, how big each
+//  loose thing is, the lever and the sat nav in the cars, and what's solid in the house. The moment the last card's pressed it stops where it is, and the rest's done once you've been in a while, as it always was)
+async function spareTime() {
+  const on = () => !W.dead && waiting() && APP.wait.choosing; await sleep(300);
+  for (const c of cast) { if (!on()) return; if (c.rag.mesh) await shapeSoon(c.rag, step); }
+  while (on() && boxNext(game)) await step();
+  if (on() && driving && !driving.early) await driving.ahead();
+  while (on() && !solid.done) { solid.tick(Math.min(1.5, SLICE())); await another(); }
+  if (!W.dead) PM('spare-time');
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
@@ -975,10 +1000,10 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   player.update(xr ? dt0 : dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); if (seein) seein.update(dt, XM.allIn); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
-  if (!room.floorSeen && XM.allIn) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
+  if (!room.floorSeen && XM.allIn && (solid.done || (!hushed() && !(xr && late())))) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
-  hits(); if (xr) slaps();
+  hits(); if (xr) clout.update(dt, G.time);
   physics.step(dt, xr && player.hands.some(h => h.heldPart));      // (one step a picture, only while you've got hold of somebody: landing, lying about and flying are as they always were)
   keepInside();
   if (room.nav) room.nav.spent = 0;
@@ -1002,6 +1027,7 @@ function frame(simDt) {
       if (d < 0.8 && !(dz && (dz.busy(cast[i]) || dz.busy(cast[j])))) { const w = cast[i].squeezing() ? cast[i] : cast[j].squeezing() ? cast[j] : null; if (w) { w.squeeze(w === cast[i] ? cast[j] : cast[i], dt); continue; } }      // (held up where there's only room for one: shoulder to shoulder, and past)
       if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / d, k = dz && dz.busy(cast[i]) ? 0 : dz && dz.busy(cast[j]) ? p : p / 2; a.root.x -= dx * k; a.root.z -= dy * k; b.root.x += dx * (p - k); b.root.z += dy * (p - k); } }
   }
+  if (talk) talk.update(dt0); else if (!talkAsked && XM.allIn && SEL.mode === 'roam' && (talkT += dt0) > 3 && !hushed()) wakeTalk();
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
   // (the little details you can press with a hand right at them. The doors are reach.js's: a handle that's lit up)
   if (xr && room.doorHands) { tapHands.length = 0; for (const h of player.hands) { h._doorWas = true; if (h.door || h.extra || h.heldPart) h._detWas = true; else tapHands.push(h); } pressHigh(player, details, tapHands); room.doorHands(tapHands); }
@@ -1148,7 +1174,7 @@ async function settle(p, last = false) {
   if (p.mode === 'hangry') { const had = new Set(scene.children); await shapesAhead(step); mode = new Hangry(game); const mine = scene.children.filter(o => !had.has(o)); for (const o of mine) { settleMaterials(o); scene.remove(o); stage.add(o); } if (mine.length) await Promise.race([renderer.compileAsync(stage, camera, scene), sleep(2000)]); for (const o of mine) if (o.parent === stage) { stage.remove(o); scene.add(o); }
     const j = who('joan'); if (j && greeters && greeters.includes('joan')) { const s = freeSpot(); onFeet(j, s.x, s.y, Math.random() * 6); try { j.rag.sync(); } catch (e) {} } }
   else hud.objective('');
-  makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (roam && extras) { extras.dispose(); extras = game.extras = null; setTimeout(wakeExtras, 1500); }      // (some of the surprises are only there in Free Roam)
+  makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (roam && extras) { extras.dispose(); extras = game.extras = null; calmly(wakeExtras, 1500, () => W.dead); }      // (some of the surprises are only there in Free Roam)
 }
 function startDetails() { PM('details'); detKnown = new Set(scene.children); if (AHEAD && W.settled) game.unsure = SEL.mode !== 'fling'; try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); } }      // (then built a few milliseconds a frame: details.update)
 const bringing = (async () => {
@@ -1169,7 +1195,7 @@ const bringing = (async () => {
   if (!posing) await photos();
   if (W.dead) return;
   if (!details) startDetails();
-  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); wakeDream(); setTimeout(wakeNotes, 1000); setTimeout(wakeTaps, 1500); setTimeout(wakeExtras, 2500); setTimeout(wakeHung, 4000); blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); { const gone = () => W.dead; calmly(wakeDream, 0, gone); calmly(wakeNotes, 1000, gone); calmly(wakeTaps, 1500, gone); calmly(wakeExtras, 2500, gone); calmly(wakeHung, 5000, gone); } blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
@@ -1202,10 +1228,10 @@ function recentred() { if (driving && driving.driving) { driving.place(true, tru
 // (sat or stood, changed in the menu, or someone else has the headset on: measured again)
 function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += (APP.comfort.measure(renderer.xr.getCamera().position.y) - was) * player.scale; player.resetHandHistory(); }); }
 function comfortTick(dt) { const C = APP.comfort; C.update(dt); if (!paused && !held && !W.place && C.stood(renderer.xr.getCamera().position.y, dt)) heightAgain(); }
-function outOfVR() { if (extras) extras.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
+function outOfVR() { quiet('out of vr'); if (extras) extras.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
 // the headset's come off for a moment (or its own menu's up): everything stops just as it is, and carries on when it's back
 let held = false;
-function hold(on) { if (held === on) return; held = on; if (on && driving) driving.wheel.letGo(true); if (!on) { clock.getDelta(); player.syncHands(); } }
+function hold(on) { if (held === on) return; held = on; if (on) quiet('held'); if (on && driving) driving.wheel.letGo(true); if (!on) { clock.getDelta(); player.syncHands(); } }
 
 // ---------------- leaving: everything in this house put away ----------------
 // (the people, the physics, the game, the sounds, the timers and the screen's bits of it; what's on the graphics chip goes next, in switchTo)
@@ -1219,6 +1245,7 @@ async function dispose() {
   tidy('fight', () => { if (fight) fight.dispose(); fight = game.fight = null; }); tidy('game', () => mode && mode.dispose && mode.dispose());
   tidy('pool', () => { if (pool) pool.dispose(); pool = game.pool = null; });
   tidy('neighbours', () => { if (npc) npc.dispose(); npc = game.npc = null; });
+  tidy('talk', () => { if (talk) talk.dispose(); talk = game.talk = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
   tidy('hung', () => { if (hung) hung.dispose(); hung = null; });
   tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('notes', () => { if (notes) notes.dispose(); notes = game.notes = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort && APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());

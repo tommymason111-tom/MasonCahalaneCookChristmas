@@ -6,9 +6,11 @@
 //   A glass or a bottle that lands hard enough is in bits. What was stood on a table goes when that does. All of it's back for a new game, or once you've gone.
 import * as THREE from 'three';
 import { CLUB } from '../levels/clubspec.js';
+import { shell } from '../levels/clubshell.js';
 import { step } from '../pace.js';
 import { lie } from './club_lie.js';
 
+const WALL = { t: 0, nx: 0, ny: 0, nz: 0, inn: false, top: false };
 const LOOSE = [      // which of the room's shapes it's in, what it is, and the box round it (tools: worked out from the shapes themselves)
   ['back','bottle',3.443,1.037,-6.768,3.497,1.259,-6.715], ['back','bottle',3.489,1.037,-6.686,3.551,1.289,-6.626], ['back','bottle',3.437,1.037,-6.608,3.506,1.274,-6.538], ['back','bottle',3.493,1.037,-6.516,3.547,1.259,-6.463],
   ['back','bottle',3.439,1.037,-6.434,3.501,1.289,-6.373], ['back','bottle',3.486,1.037,-6.355,3.556,1.274,-6.285], ['back','bottle',3.443,1.037,-6.263,3.497,1.259,-6.21], ['back','bottle',3.489,1.037,-6.181,3.551,1.289,-6.121],
@@ -82,9 +84,10 @@ export default class {
     if (this.flying.size) { const H = CLUB.ceil, club = this.C.club, n = Math.max(1, Math.ceil(Math.min(dt, 0.1) / 0.02)), s = Math.min(dt, 0.1) / n; for (const e of this.flying) { for (let i = 0; i < n && this.flying.has(e); i++) this.fly(e, s, H, club); if (!e.broken) this.place(e); } }
     if (this.due) this.gather(); }
   fly(e, dt, H, club) {
-    const p = e.p, v = e.v, big = e.kind === 'table', r = big ? 0.3 : Math.max(0.035, Math.min(e.half.x, e.half.z)); e.t += dt; v.y -= 9.8 * dt; const y0 = p.y - tall(e); p.addScaledVector(v, dt); const w = e.w.length(); if (w > 0.01) e.q.premultiply(_q.setFromAxisAngle(_a.copy(e.w).divideScalar(w), w * dt)).normalize(); const h = tall(e);
+    const p = e.p, v = e.v, big = e.kind === 'table', r = big ? 0.3 : Math.max(0.035, Math.min(e.half.x, e.half.z)); e.t += dt; v.y -= 9.8 * dt; const y0 = p.y - tall(e), x1 = p.x, y1 = p.y, z1 = p.z; p.addScaledVector(v, dt); const w = e.w.length(); if (w > 0.01) e.q.premultiply(_q.setFromAxisAngle(_a.copy(e.w).divideScalar(w), w * dt)).normalize(); const h = tall(e);
     _p.a = p.x; _p.b = p.z; if (p.x < BACK + r) { p.x = BACK + r; if (v.x < 0) { this.noise(e, -v.x); v.x *= -0.45; } }
     if (club.out(_p, r, Math.max(0.03, p.y - h + 0.03))) { p.x = _p.a; p.z = _p.b; const k = v.x * _p.nx + v.z * _p.nz; if (k < 0) { this.noise(e, -k); if (-k > (HARD[e.kind] || 99) * 0.9 && Math.random() < 0.5) { this.crash(e); return; } v.x -= _p.nx * k * 1.4; v.z -= _p.nz * k * 1.4; e.w.multiplyScalar(0.7); } }
+    if (shell(x1, y1, z1, p.x - x1, p.y - y1, p.z - z1, WALL, false) && !WALL.ny) { const k = v.x * WALL.nx + v.z * WALL.nz; p.x = x1 + (p.x - x1) * WALL.t + WALL.nx * 0.03; p.z = z1 + (p.z - z1) * WALL.t + WALL.nz * 0.03; if (k < 0) { v.x -= WALL.nx * k * 1.4; v.z -= WALL.nz * k * 1.4; } }      // (round the corner by the doors)
     const c = p.x > H.beam[0] - 0.05 && p.x < H.beam[1] + 0.05 ? H.beamY : p.x < H.beam[0] ? H.back : H.joist; if (p.y + h > c && v.y > 0) { this.noise(e, v.y); v.y *= -0.35; } if (p.y + h > c) p.y = Math.max(h, c - h);
     if (big && this.keepOff) this.keepOff(e);
     const g = this.floor(p.x, p.z, Math.max(y0, p.y - h) + 0.05); if (p.y - h > g || v.y > 0) { if (e.t < 9) return; }
