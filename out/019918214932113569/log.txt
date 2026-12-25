@@ -1,9 +1,0 @@
-xb 15s stops half way: tewkes.geo.tex?v=ee731e262a
-xb 22s   says gave up on tewkes.geo.tex?v=ee731e262a
-xb 57s karen:tewkes:hangry (got ready: sandybay): IN after 40.9 s, 8 there; 0 shaders
-xb 57s    bulbs: 0:0 13830:0.29 13997:0.3 14440:0.42 18486:0.6 34968:0.72 34996:0.85 35158:0.95 39925:1
-xb 57s    CARD-play -6097 | CARD-karen -4057 | CARD-tewkes -2319 | CARD-hangry -526 | go -318 | level 5963 | atlas 13816 | spawns 14094 | photos 14388 | light 18414 | warmup 18415 | family-ahead 18418 | details 18443 | warm-tex 28762 | warm-refl 31680 | warm-geo 32839 | warm-frame 34879 | made 34899 | waiting 34899 | chosen 34899 | family 34900 | in-joan 34901 | in-lisa 34909 | in-tommy 34931 | in-charli 34932 | in-paul 34936 | in-michael 34960 | in-sophie 34988 | in-jimmy 34990 | photos-late 34991 | all-in 34999 | ready 35001 | ready 35015 | left-done 35411 | walls 36867 | sent 37849 | nearly 40642 | rehearsed 40642 | vr-frame 40663
-xb 60s    3 s later: 8 there, all in: true
-xb 61s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked
-   warning gave up on tewkes.geo.tex?v=ee731e262a

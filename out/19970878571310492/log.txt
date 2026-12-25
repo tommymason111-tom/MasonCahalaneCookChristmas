@@ -5,3 +5,11 @@ b18.2 103s h boards draws 369 triangles 1485760 mid 369,1485760 {"walls":627,"ne
 b18.2 103s v boards draws 221 triangles 672190 
 b18.2 135s h back draws 551 triangles 2459758 mid 554,2476422 {"walls":627,"near":48,"from":35,"asked":348,"hid":77,"ready":true}
 b18.2 135s v back draws 345 triangles 1093322 
+b18.2 157s h wall draws 359 triangles 1620324 mid 359,1620332 {"walls":627,"near":48,"from":35,"asked":285,"hid":111,"ready":true}
+b18.2 157s v wall draws 301 triangles 998262 
+b18.2 168s h reception draws 154 triangles 524790 mid 154,524794 {"walls":627,"near":48,"from":35,"asked":88,"hid":16,"ready":true}
+b18.2 168s v reception draws 83 triangles 229660 
+b18.2 173s car {"id":"captur","was":[-12.1,3.9],"now":[-40,11.2,1.5707963267948966],"eye":[-40.21,1.2649999999999997,11.565]}
+b18.2 177s v car draws 405 triangles 960980 at -40.21,1.26,11.56
+b18.2 177s memory {"geometries":561,"textures":389}
+b18.2 177s PROBLEMS 1 warning sharper: strips could not be checked
