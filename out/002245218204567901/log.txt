@@ -1,1 +1,12 @@
 k6 9s SAYS sharper: strips could not be checked
+k6 22s pictures packed: true (real)
+k6 31s alder made in 8.1 s | ready-made in the packs: true | used it: true | longest stops in ragdoll.js: none over 50 ms | fin|./assets/folk/alder.glb|19835:-1424590901:108312:91213403|v=6630aaa1e4|packe... packed
+k6 36s basil made in 4.9 s | ready-made in the packs: true | used it: true | longest stops in ragdoll.js: none over 50 ms | fin|./assets/folk/basil.glb|21336:-528190392:113316:-2073285825|v=6630aaa1e4|pac... packed
+k6 44s hazel made in 6.9 s | ready-made in the packs: true | used it: true | longest stops in ragdoll.js: none over 50 ms | fin|./assets/folk/hazel.glb|18100:-1210509836:91668:-235590077|v=6630aaa1e4|pack... packed
+k6 52s jasmine made in 6.6 s | ready-made in the packs: true | used it: true | longest stops in ragdoll.js: none over 50 ms | fin|./assets/folk/jasmine.glb|18316:-573634708:96450:-1732069688|v=6630aaa1e4|pa... packed
+k6 56s myrtle made in 3.8 s | ready-made in the packs: true | used it: true | longest stops in ragdoll.js: none over 50 ms | fin|./assets/folk/myrtle.glb|18669:359973587:95214:-1823556438|v=6630aaa1e4|pack... packed
+k6 62s rowan made in 4.8 s | ready-made in the packs: true | used it: true | longest stops in ragdoll.js: none over 50 ms | fin|./assets/folk/rowan.glb|20557:2134043341:110946:-933754170|v=6630aaa1e4|pack... packed
+k6 69s heather made in 6.5 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 163 | fin|./assets/folk/heather.glb|20845:189019869:107367:937587987|v=6630aaa1e4|pack... packed
+k6 76s bracken made in 6.4 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 192 | fin|./assets/folk/bracken.glb|20061:347394499:104562:1763636701|v=6630aaa1e4|pac... packed
+k6 84s linden made in 7.3 s | ready-made in the packs: false | used it: false | longest stops in ragdoll.js: 94, 6 | fin|./assets/folk/linden.glb|20764:129163404:107004:-902022014|v=6630aaa1e4|pack... packed
+k6 84s PROBLEMS 1 warning sharper: strips could not be checked
