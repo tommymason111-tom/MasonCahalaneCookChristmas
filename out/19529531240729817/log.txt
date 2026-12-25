@@ -1,0 +1,4 @@
+dl 14s in {"little":[true,0,100,[]],"park":"hi","out":false,"sky":false,"bad":[],"programs":153}
+dl 29s v back draws 341 triangles 1080360 
+dl 29s done
+dl 29s PROBLEMS 1 warning sharper: strips could not be checked
