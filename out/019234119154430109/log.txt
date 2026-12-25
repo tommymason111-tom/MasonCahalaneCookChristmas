@@ -1,0 +1,7 @@
+f0cquest 21s in
+f0cquest 33s c_bedlamps 11673
+f0cquest 35s c_bedlamp1 2553
+f0cquest 37s c_bedlamp2 2008
+f0cquest 40s c_studylamp 1958
+f0cquest 41s c_gardenlamp 1740
+f0cquest 45s c_sofas 3565
