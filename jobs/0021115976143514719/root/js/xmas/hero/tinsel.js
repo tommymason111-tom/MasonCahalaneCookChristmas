@@ -116,7 +116,7 @@ export default class Tinsel {
     this.carry(v); this.spin = 1; this.hoopT = 1; H.noise('whoosh', null, 0.6); this.sound.reel(true, 0.8); for (const h of H.hands) H.buzz(h, 0.5, 60); H.did('flip'); return true; }
   whirl(dt) {
     if (this.spin > 0) { this.spin = Math.max(0, this.spin - dt / 0.72); if (!this.H.xr && this.spin > 0) { const e = 1 - this.spin, a = -(e * e * (3 - 2 * e)) * 6.28319, c = this.H.o.camera; if (this.way) c.rotateZ(a * this.way); else c.rotateX(a); c.updateMatrixWorld(true); } }
-    const m = this.hoop; if (this.hoopT <= 0) { m.visible = false; return; } this.hoopT = Math.max(0, this.hoopT - dt / 0.95); const e = 1 - this.hoopT, U = this.hm.uniforms, P = this.B.pos; m.visible = this.hoopT > 0; U.uC.value.copy(P); U.uGrow.value = e * 0.45; U.uY.value.set(0.35 + e * 0.5, 1.1 + e * 1.3); U.uOut.value = Math.min(1, e * 2.6) * (e > 0.75 ? 1 - (e - 0.75) * 4 : 1); U.uYaw.value = e * 11; U.uLean.value.set(0, 0); U.uT.value = this.t; }
+    const m = this.hoop; if (this.hoopT <= 0) { m.visible = false; return; } this.hoopT = Math.max(0, this.hoopT - dt / 0.95); const e = 1 - this.hoopT, U = this.hm.uniforms, P = this.B.pos; m.visible = this.hoopT > 0; U.uC.value.copy(P); U.uGrow.value = e * 0.45; U.uY.value.set(0.35 + e * 0.5, 1.1 + e * 1.3); U.uOut.value = Math.min(1, e * 2.6) * (e > 0.75 ? 1 - (e - 0.75) * 4 : 1); U.uYaw.value = e * 11; U.uLean.value.set(0, 0); }
 
   // ---------------------------------------------------------------- the swing
   swing(h) {
