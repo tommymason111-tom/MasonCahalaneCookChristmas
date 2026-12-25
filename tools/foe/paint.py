@@ -75,7 +75,8 @@ def privets(W):
             for x in (a + 9, b - 9):
                 for y in (y0 + 9, y1 - 9): W.dot(x, y, 3)
 def stencil(W):
-    W.text(340, 22, 'CJ', 44); W.text(812, 30, '07', 40); W.text(580, 120, 'KEEP CLEAR', 15); W.text(580, 138, 'MOVING PARTS', 15); W.text(890, 126, '3T', 34); W.poly([(262, 162), (286, 120), (310, 162)]); W.text(438, 136, 'OIL', 18)
+# (no writing: half the parts are the other half turned round, and it'd be back to front on those. A roundel, bars, chevrons, a warning triangle: the same either way)
+    W.dot(366, 46, 22, w=5); W.dot(366, 46, 8); [W.rect(806, y, 862, y + 6) for y in (32, 44, 56)]; [W.line([(590, y + 14), (618, y), (646, y + 14)], 6) for y in (118, 132, 146)]; W.dot(908, 144, 15, w=4); W.rect(905, 122, 911, 166); W.poly([(262, 162), (286, 120), (310, 162)]); W.poly([(276, 156), (286, 138), (296, 156)], 0); W.rect(436, 142, 476, 148)
 L, R, n1, n2, n3, sc, hh, near, rub, c = plate(192, 31, (.62, .305, .016), pboards, privets); st = draw(192, stencil); c = mix(c, np.array([.05, .05, .05], np.float32), st * step(.38, .5, n2) * .85); fade = noise(192, N, 6, 2, 35); c = mix(c, np.array([.52, .33, .07], np.float32), fade * .3)
 chip = step(.60, .635, n2 * .55 + noise(192, N, 128, 24, 36, 3) * .35 + near * .5 + sc * .18 - .03); prim = np.clip(blur(chip, 1.8) * 2.2, 0, 1) * (1 - chip); c = mix(c, np.array([.22, .075, .035], np.float32), prim * .8); bare = mix(np.array([.12, .115, .11], np.float32) * np.ones((192, N, 1), np.float32), np.array([.16, .06, .025], np.float32), step(.5, .7, noise(192, N, 40, 10, 37))); c = mix(c, bare, chip); grime = noise(192, N, 24, 2, 38); c = c * (1 - .5 * step(.5, .85, grime + near * .3))[..., None] * (1 - .6 * L)[..., None]
 put('paint', c, hh - chip * .35, np.clip(.46 + .2 * (n2 - .5) + .14 * chip + .2 * grime * .5, .2, .95), np.clip(chip * .85, 0, 1))
