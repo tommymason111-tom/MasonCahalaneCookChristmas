@@ -5,6 +5,7 @@
 //  2. Where everything is, is worked out from scratch for every picture, whether it's moved or not. Somebody who's hidden, or who's out of view and wasn't moved for this one (main.js updateCast, npc.js), is just where they
 //     were: they're gone past. The moment they're moved, or could be seen, they're done like everything else.
 //       passBy(scene)     the house's own scene (main.js)          rest(rag)     not moved for this picture, and out of view
+import './bodyquick.js';      // (first: what this adds to a body's sync() goes round that one)
 import * as THREE from 'three';
 import { Ragdoll } from './ragdoll.js';
 
