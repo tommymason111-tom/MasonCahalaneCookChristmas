@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { matrixOf } from '../levels/stand.js';
 import { snd, loop } from './details_sound.js';
 import './moving_sound.js';
-import { cutOut, cutRun } from './moving_cut.js';
+import { cutting, cutRun } from './moving_cut.js';
 import { PARTS, extras } from './moving_parts.js';
 
 const V = () => new THREE.Vector3(), clamp = (v, a, b) => v < a ? a : v > b ? b : v, TAU = Math.PI * 2;
@@ -62,7 +62,7 @@ const _m = new THREE.Matrix4(), _n = new THREE.Matrix4(), _t = new THREE.Matrix4
 
 export class Moving {
   constructor(g, o = {}) {
-    this.g = g; this.o = o; this.room = g.room; this.t = 0; this.all = []; this.near = []; this.going = new Set(); this.nearT = 0; this.dead = false; this.hands = [0, 1].map(() => ({ p: V(), v: V(), ok: false })); this.told = new Set(); this.idle = []; this.bits = []; this.jobs = []; this.waits = [];
+    this.g = g; this.o = o; this.room = g.room; this.t = 0; this.all = []; this.near = []; this.going = new Set(); this.nearT = 0; this.dead = false; this.finding = null; this.hands = [0, 1].map(() => ({ p: V(), v: V(), ok: false })); this.told = new Set(); this.idle = []; this.bits = []; this.jobs = []; this.waits = [];
     const SC = this.room.scale || 1; for (const s of this.room.stood || []) for (const T of PARTS[s.id] || []) try { this.add(s, T, matrixOf(s, SC, new THREE.Matrix4())); } catch (e) { console.warn('moving', s.id, e); }
     try { extras(this); } catch (e) { console.warn('moving things', e); }
     const base = this.base = this.room.doorTap, me = this; this.mine = function (ray, max = 3) { return (!me.dead && me.tap(ray, max)) || (base ? base.call(this, ray, max) : false); }; this.room.doorTap = this.mine; }
@@ -70,7 +70,10 @@ export class Moving {
   // (one said over and over is said once)
   say(P, name, vol = 1, gap = 0.08) { if (!name || this.t - P.said < gap) return; P.said = this.t; snd(name, P.w, vol); }
   // its own few triangles, found the first time they're wanted
-  find(P) { if (P.cut !== undefined) return P.cut; P.cut = null; if (P.bit) return null; const R = this.g.player.reach; if (P.s.run) return P.cut = cutRun(P.s.still, P.s.run, P.at, this.g.scene, R && R.paint); const m = P.s.moves; if (!m || !m.mesh || !m.mesh.geometry) return null; try { P.cut = cutOut(m.mesh, m.from, m.from + m.n, P.Mi, P.box, P.at, this.g.scene, R && R.paint, P.T.slice); if (!P.cut) console.warn('moving: nothing there', P.s.id, P.T.name); } catch (e) { console.warn('moving', P.s.id, e); } return P.cut; }
+  // (all at once, if you've touched it before it's been found: usually it's been got ready while you walked up)
+  find(P) { if (P.cut !== undefined) return P.cut; const w = this.look(P); this.seek(w, Infinity); return P.cut; }
+  look(P) { if (this.finding && this.finding.P === P) return this.finding; const R = this.g.player.reach, m = P.s.moves; return { P, w: P.bit || !(P.s.run || (m && m.mesh && m.mesh.geometry)) ? null : P.s.run ? (function* (g) { return cutRun(P.s.still, P.s.run, P.at, g.scene, R && R.paint); })(this.g) : cutting(m.mesh, m.from, m.from + m.n, P.Mi, P.box, P.at, this.g.scene, R && R.paint, P.T.slice) }; }
+  seek(F, ms) { const P = F.P, t = performance.now(); try { if (!F.w) P.cut = null; else for (;;) { const r = F.w.next(); if (r.done) { P.cut = r.value; if (!P.cut) console.warn('moving: nothing there', P.s.id, P.T.name); break; } if (performance.now() - t > ms) return; } } catch (e) { P.cut = null; console.warn('moving', P.s.id, e); } if (this.finding === F) this.finding = null; }
   go(P) { this.find(P); this.going.add(P); }
 
   // ---------------------------------------------------------------- touched
@@ -124,12 +127,12 @@ export class Moving {
 
   // ---------------------------------------------------------------- a picture's worth
   update(dt) {
-    if (dt <= 0) return; dt = Math.min(dt, 0.05); this.t += dt; if ((this.nearT -= dt) <= 0) { this.nearT = 0.25; this.around(); } if (this.near.length && this.g.renderer.xr.isPresenting) this.brush(dt); for (const b of this.bits) b.tick(dt, this); if (this.jobs.length) this.jobs = this.jobs.filter(j => !j.f(dt)); for (let i = this.waits.length - 1; i >= 0; i--) { const w = this.waits[i]; if (w && w.t <= this.t) { this.waits.splice(i, 1); w.f(); } }
+    if (dt <= 0) return; dt = Math.min(dt, 0.05); this.t += dt; if ((this.nearT -= dt) <= 0) { this.nearT = 0.25; this.around(); } if (this.near.length && this.g.renderer.xr.isPresenting) this.brush(dt); if (this.finding) this.seek(this.finding, 0.4); for (const b of this.bits) b.tick(dt, this); if (this.jobs.length) this.jobs = this.jobs.filter(j => !j.f(dt)); for (let i = this.waits.length - 1; i >= 0; i--) { const w = this.waits[i]; if (w && w.t <= this.t) { this.waits.splice(i, 1); w.f(); } }
     for (const P of this.going) { const n = Math.ceil(dt / 0.013), s = dt / n, f = HOW[P.T.how]; let done = false; for (let i = 0; i < n && !done; i++) done = f(P, s); if (P.T.also) P.T.also(P, this, dt); P.pose(); if (done && !P.held) { this.going.delete(P); if (P.cut && !P.home) P.cut.park(); } } }
   around() { const H = this.g.player.head, L = this.near; L.length = 0; for (const P of this.all) { const x = P.at.x - H.x, z = P.at.z - H.z, y = P.at.y - H.y; if (x * x + z * z < 12 && y * y < 7) L.push(P); }
     for (const P of this.idle) { const x = P.at.x - H.x, z = P.at.z - H.z, d = x * x + z * z; if (d < (P.T.idles || 5) ** 2) P.T.idle(P, this, Math.sqrt(d)); }
     // (a headset lights up what you're reaching for: found one at a time, before you get to it)
-    if (this.g.renderer.xr.isPresenting) for (const P of L) if (P.cut === undefined && !P.bit) { this.find(P); break; } }
+    if (this.g.renderer.xr.isPresenting) if (!this.finding) for (const P of L) if (P.cut === undefined && !P.bit) { this.finding = this.look(P); break; } }
   // a hand going past: what hangs is carried along with it, a wheel's sent round
   brush(dt) {
     const H = this.g.player.hands; for (let i = 0; i < 2; i++) { const h = H[i], q = this.hands[i]; if (!h || !h.tracked) { q.ok = false; continue; } if (q.ok) q.v.subVectors(h.pos, q.p).divideScalar(Math.max(0.004, dt)).clampLength(0, 4); else q.v.set(0, 0, 0); q.p.copy(h.pos); q.ok = true; const sp = q.v.length(); if (sp < 0.3 || h.door || h.held) continue;
