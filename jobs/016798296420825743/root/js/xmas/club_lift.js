@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { step } from '../pace.js';
 
-const _p = new THREE.Vector3(), _n = new THREE.Matrix3(), ONE = new THREE.Matrix4(), _b = new THREE.Box3();
+const _n = new THREE.Matrix3(), ONE = new THREE.Matrix4(), _b = new THREE.Box3();
 
 // the triangles of a shape whose joined-up pieces are all inside the box (only what's near the box is looked at)
 function inside(geo, F) {
@@ -33,6 +33,14 @@ function corners(geo, B) {
   return F;
 }
 
+// a shape's points and which way they face, moved by M (and K, for the way they face), into the big shape; lo and hi: the box round them
+function put(S, P, N, M, K, lo, hi) {
+  const V = S.v, p = S.p, n = S.n, L = V.length, m0 = M[0], m1 = M[1], m2 = M[2], m4 = M[4], m5 = M[5], m6 = M[6], m8 = M[8], m9 = M[9], m10 = M[10], m12 = M[12], m13 = M[13], m14 = M[14], k0 = K[0], k1 = K[1], k2 = K[2], k3 = K[3], k4 = K[4], k5 = K[5], k6 = K[6], k7 = K[7], k8 = K[8]; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+  for (let i = 0; i < L; i++) { const v = V[i] * 3, w = V[i] * 4, a = p[i * 3], b = p[i * 3 + 1], c = p[i * 3 + 2], x = m0 * a + m4 * b + m8 * c + m12, y = m1 * a + m5 * b + m9 * c + m13, z = m2 * a + m6 * b + m10 * c + m14; P[v] = x; P[v + 1] = y; P[v + 2] = z; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
+    const d = n[i * 4], e = n[i * 4 + 1], f = n[i * 4 + 2], q = k0 * d + k3 * e + k6 * f, r = k1 * d + k4 * e + k7 * f, s = k2 * d + k5 * e + k8 * f, l = 1 / (Math.sqrt(q * q + r * r + s * s) || 1); N[w] = q * l * 127; N[w + 1] = r * l * 127; N[w + 2] = s * l * 127; }
+  if (L) { lo.set(x0, y0, z0); hi.set(x1, y1, z1); }
+}
+
 class Part {
   constructor(L, key, sides) { this.L = L; this.key = key; this.sides = sides; this.out = false; this.hid = false; this.mesh = null; this.m = new THREE.Matrix4(); this.moved = false; }
   // (left out of the big shape: its triangles are squashed to nothing, where they are, so nothing else has to move up)
@@ -44,7 +52,8 @@ class Part {
   up() { if (this.out) return this; if (!this.hid) this.gone(true); this.hid = false; this.out = true; const m = this.mesh || this.make(); m.matrix.copy(this.m); m.visible = true; m.updateMatrixWorld(true); return this; }
   set(m) { this.m.copy(m); this.moved = true; if (this.mesh) { this.mesh.matrix.copy(m); this.mesh.updateMatrixWorld(true); } }
   // (each point where it is now, in the big shape and in the simpler one that's drawn from across the room)
-  write() { _n.getNormalMatrix(this.m); for (const S of this.sides) { const P = S.geo.attributes.position, N = S.geo.attributes.normal; let lo = 1e9, hi = 0; _b.makeEmpty(); for (let i = 0; i < S.v.length; i++) { const v = S.v[i]; _p.fromArray(S.p, i * 3).applyMatrix4(this.m); _p.toArray(P.array, v * 3); _b.expandByPoint(_p); _p.set(S.n[i * 4], S.n[i * 4 + 1], S.n[i * 4 + 2]).applyMatrix3(_n).normalize().multiplyScalar(127); N.array[v * 4] = _p.x; N.array[v * 4 + 1] = _p.y; N.array[v * 4 + 2] = _p.z; if (v < lo) lo = v; if (v > hi) hi = v; }
+  // (in plain sums: a chair's a couple of thousand of them, and there may be six chairs to put back)
+  write() { const M = this.m.elements, K = _n.getNormalMatrix(this.m).elements; for (const S of this.sides) { const P = S.geo.attributes.position, N = S.geo.attributes.normal; let lo = 1e9, hi = 0; _b.makeEmpty(); put(S, P.array, N.array, M, K, _b.min, _b.max); for (let i = 0; i < S.v.length; i++) { const v = S.v[i]; if (v < lo) lo = v; if (v > hi) hi = v; }
     P.addUpdateRange(lo * 3, (hi - lo + 1) * 3); N.addUpdateRange(lo * 4, (hi - lo + 1) * 4); P.needsUpdate = N.needsUpdate = true; S.geo.boundingBox.union(_b); S.geo.boundingBox.getBoundingSphere(S.geo.boundingSphere); } }
   down() { if (!this.out && !this.hid) return; if (this.moved) this.write(); this.gone(false); this.out = this.hid = this.moved = false; if (this.mesh) this.mesh.visible = false; }
   home() { this.m.copy(ONE); this.moved = true; if (!this.out && !this.hid) { this.write(); this.moved = false; } else this.down(); }

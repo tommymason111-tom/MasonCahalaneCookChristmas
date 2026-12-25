@@ -1,10 +1,11 @@
-// WORDS PAINTED TO ONE SIDE (headset). Every time somebody says something their speech bubble's painted and sent to the graphics chip, and so
+// WORDS PAINTED TO ONE SIDE (headset and phones). Every time somebody says something their speech bubble's painted and sent to the graphics chip, and so
 // is each new POW! and BONK!. Each held a whole picture up. Nobody notices one, but carry someone through a room full of family and
 // everybody you brush past says something: hitch after hitch, just when you're moving most.
-// So in a headset another part of the processor paints them (the very same painting), and they go up to the chip a strip a picture. A
-// bubble's up a few hundredths of a second after it's asked for. Phones, computers, and anywhere that can't do this: as they always were.
+// So in a headset, and on a phone, another part of the processor paints them (the very same painting), and they go up to the chip a strip a picture. A
+// bubble's up a few hundredths of a second after it's asked for. Computers, and anywhere that can't do this: as they always were.
 import * as THREE from 'three';
 import { fitText, roundRect, FONT } from './textures.js';
+import { PHONE } from './quality.js';
 
 // a speech bubble: d = { text, lp: lineParts(text), color, name, k (its size: 1 = 1024 x 512) }
 export function paintBubble(g, d) {
@@ -88,7 +89,7 @@ export function readyAside() { painter(); }
 export function dropAside(key) { for (const [id, j] of asked) if (j.key === key) asked.delete(id); for (let i = up.length - 1; i >= 0; i--) if (up[i].key === key) up.splice(i, 1); }
 // each picture: the next strip of whatever's painted goes up
 export function asideTick(renderer, inHeadset) {
-  on = inHeadset && !dead; if (asked.size) for (const j of asked.values()) if (++j.t > WAIT) { giveUp(); break; }
+  on = (inHeadset || PHONE) && !dead; if (asked.size) for (const j of asked.values()) if (++j.t > WAIT) { giveUp(); break; }
   const j = up[0]; if (!j) return; if (j.key && j.key.disposed) { up.shift(); return; }      // (they've gone since)
   const p = renderer.properties, gl = renderer.getContext();
   if (!p.get(j.tex).__webglTexture) { const s = j.tex.source, r = s.dataReady; s.dataReady = false; renderer.initTexture(j.tex); s.dataReady = r; return; }      // (its place on the chip made this picture, with nothing in it yet, and filled in from the next)

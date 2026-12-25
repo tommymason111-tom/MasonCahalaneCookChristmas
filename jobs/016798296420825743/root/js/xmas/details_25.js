@@ -206,6 +206,7 @@ function crumbsKaren(D) {
   const crumbs = []; const piles = [];      // crumb: { x, y, z, s, c, pile }; pile: { x, y, z, n, floor, t }
   const write = () => { let k = 0; for (const c of crumbs) { if (c.s <= 0.02) continue; _m.compose(_v.set(c.x, c.y, c.z), _q.setFromEuler(c.e), _w.setScalar(c.s)); im.setMatrixAt(k, _m); im.setColorAt(k, _c.setHex(c.c)); k++; }
     im.count = k; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; };
+  const HEX = new Map(), hex = (s) => { if (typeof s !== 'string') return new THREE.Color(s).getHex(); let h = HEX.get(s); if (h === undefined) { if (HEX.size > 300) HEX.clear(); HEX.set(s, h = new THREE.Color(s).getHex()); } return h; };      // (a colour's name read once, not for every crumb)
   const drop = (pos, cols) => {
     // where they land: the surface under the mouth (a table, a worktop, a plate, the floor), a little scatter
     const M = D.map, x0 = pos.x, z0 = pos.z; let landed = 0, pile = null;
@@ -215,7 +216,7 @@ function crumbsKaren(D) {
       const y = M.top[i]; if (y > pos.y - 0.05 || M.wall[i]) continue;
       if (!pile) { pile = { x: x0, z: z0, y, n: 0, floor: M.isFloor(i), t: 0 }; piles.push(pile); }
       if (crumbs.length >= CRUMB_N) crumbs.shift();
-      crumbs.push({ x, y: y + 0.003, z, s: 0.6 + Math.random() * 0.9, c: (cols && cols.length ? new THREE.Color(cols[k % cols.length]).getHex() : 0xc8904a), e: new THREE.Euler(Math.random() * 3, Math.random() * 3, 0), pile }); pile.n++; landed++;
+      crumbs.push({ x, y: y + 0.003, z, s: 0.6 + Math.random() * 0.9, c: (cols && cols.length ? hex(cols[k % cols.length]) : 0xc8904a), e: new THREE.Euler(Math.random() * 3, Math.random() * 3, 0), pile }); pile.n++; landed++;
     }
     if (landed) write();
   };
