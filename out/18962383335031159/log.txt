@@ -1,0 +1,17 @@
+a2quest 16s {"most":"11 samplers "}
+a2quest 16s in
+a2quest 23s street 6600 draws 146 triangles 268629
+a2quest 24s streetw 1261 draws 143 triangles 253861
+a2quest 29s front 5146 draws 347 triangles 1005938
+a2quest 31s fronte 1386 draws 352 triangles 1019626
+a2quest 32s garden 1219 draws 171 triangles 474691
+a2quest 34s gardenh 1930 draws 348 triangles 964805
+a2quest 36s deck 1767 draws 234 triangles 675869
+a2quest 37s side 1484 draws 232 triangles 672441
+a2quest 39s gate 1480 draws 273 triangles 864078
+a2quest 40s win 1455 draws 173 triangles 528632
+a2quest 42s sun 1798 draws 167 triangles 527246
+a2quest 44s close 1557 draws 121 triangles 226428
+a2quest 45s hedge 1684 draws 146 triangles 387912
+a2quest 47s down 1787 draws 310 triangles 841034
+a2quest 47s PROBLEMS 1 warning sharper: strips could not be checked
