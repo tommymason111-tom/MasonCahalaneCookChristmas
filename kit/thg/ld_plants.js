@@ -1,6 +1,7 @@
 // SANDY BAY OUT OF DOORS, LOOKED AT AS THE HEADSET DRAWS IT (or DEV=pc|iphone): pk_views.js LABEL out=<folder> [only=a,b] [size=1100x700] [extra=&x=1]. Each: stood there (so the park round it is in, and the shade drawn afresh), then a picture, its draws and triangles
 const fs = require('fs'), path = require('path');
 const V = {
+  ts_pot: [[-3.4, 1.62, 4.2], [-4.4, 0.7, 0], 75],
   ts_door: [[0, 1.62, 1.3], [-0.5, 1.4, -1], 90], ts_left: [[0, 1.62, 1.05], [-4, 1.3, 0.2], 90], ts_back: [[-0.1, 1.62, -0.3], [-1.6, 1.4, 4], 90], ts_path: [[-3.6, 1.62, 5], [-0.6, 1.2, 0.2], 80],
   pt_out: [[-252.54, 1.62, 77.34], [-243.15, 0.9, 78.81], 75], pt_in: [[-243.7, 1.62, 79.01], [-252.98, 0.9, 76.95], 75], pt_top: [[-250.03, 7, 77.51], [-248.07, 0, 77.88], 70],
   pa_out: [[-250.5, 1.62, 102], [-242, 1.0, 94.5], 80], pa_near: [[-248, 1.62, 99.8], [-240, 1.0, 93], 85], pa_in: [[-240.5, 1.62, 93.2], [-248, 1.2, 100], 85], pa_top: [[-245.5, 9, 99.5], [-245.4, 0, 97], 70],
