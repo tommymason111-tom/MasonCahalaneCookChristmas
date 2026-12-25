@@ -1,2 +1,0 @@
-newquestsandybay 736s FAILED page.waitForFunction: Timeout 100000ms exceeded.
-newquestsandybay 736s PROBLEMS 1 warning sharper: strips could not be checked
