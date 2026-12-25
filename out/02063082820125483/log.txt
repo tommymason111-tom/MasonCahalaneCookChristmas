@@ -1,0 +1,4 @@
+B2_cost_tw 41s old programs 115, pictures 236, shapes 290, in the air -
+B2_cost_tw 41s new programs 85, pictures 207, shapes 290, in the air 607
+B2_cost_tw 83s    without its halos and air: old 165.6 new 2.4 -98.6%
+B2_cost_tw 83s step           old: 97 draws 181597 tris, js 3.70 ms, chip 165.7 ms; new: 99 draws 182353 tris, js 2.20 ms, chip 1.6 ms; chip -99.0%
