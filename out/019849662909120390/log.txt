@@ -1,0 +1,13 @@
+tb 9s stops half way: tewkes.geo.tex?v=ee731e262a
+tb 16s   says gave up on tewkes.geo.tex?v=ee731e262a
+tb 33s karen:tewkes:hangry (got ready: sandybay): IN after 22.5 s, 8 there; 0 shaders
+tb 33s    bulbs: 0:0 8478:0.29 8517:0.3 8650:0.42 15184:0.5 16053:0.59 16258:0.63 16901:0.68 17490:0.72 17642:0.76 18225:0.81 18399:0.85 18573:0.95 22215:1
+tb 33s    level 6168 | atlas 8401 | spawns 8517 | photos 8581 | light 9470 | warmup 9471 | warm-tex 11717 | warm-refl 13637 | warm-geo 13637 | warm-frame 15129 | family 15146 | in-joan 15147 | ready 15172 | in-lisa 15424 | in-tommy 16029 | in-charli 16243 | in-paul 16870 | in-michael 17466 | in-sophie 17638 | in-jimmy 18194 | photos-late 18372 | details 18484 | all-in 18490 | ready 18491 | left-done 20032 | walls 20236 | sent 20728 | rehearsed 22394 | vr-frame 22402
+tb 36s    3 s later: 8 there, all in: true
+tb 37s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:40517/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:40517/js/pace.js?v=196c22db0b:29:73)
+    at async standAll (http://localhost:40517/js/levels
+   warning gave up on tewkes.geo.tex?v=ee731e262a
