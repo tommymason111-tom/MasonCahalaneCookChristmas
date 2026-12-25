@@ -54,3 +54,39 @@ const turn = (p, q, P, Q) => new THREE.Quaternion().setFromRotationMatrix(frame(
 const at = (H, f, n, a) => V().addScaledVector(H.F, f).addScaledVector(H.N, n).addScaledVector(H.A, a);
 const row = (T, r) => { let i = 0; while (i < T.length - 2 && T[i + 1][0] < r) i++; const A = T[i], B = T[i + 1], k = THREE.MathUtils.clamp((r - A[0]) / (B[0] - A[0]), 0, 1); return A.map((v, j) => v + (B[j] - v) * k); };
 const fingers = (R) => ({ thumb: R[3], index: R[4], middle: R[5], ring: R[6], pinky: R[7], opp: [R[8], R[9]], held: true });
+const TOOL = [      // (a rod lying slantwise through the fist, the first finger and thumb out along it)
+  [0.004, 0.008, -0.0030, 0.90, 0.40, 1.00, 1.00, 1.00, 0.35, 0.27], [0.0075, 0.009, -0.0011, 0.83, 0.38, 0.98, 0.90, 0.86, 0.35, 0.27], [0.0115, 0.006, 0.0031, 0.70, 0.40, 0.84, 0.80, 0.76, 0.15, 0.45], [0.016, 0.006, 0.0129, 1.00, 0.48, 0.72, 0.68, 0.66, 0.35, 0.37]];
+const SLANT = 0.42;      // (how far a tool's off the line of the fist, in radians)
+const dir = (H, up, out, back) => V().addScaledVector(UP, up).addScaledVector(H.SIDE, out).addScaledVector(AHEAD, -back).normalize();
+
+// where the hand itself goes, turned about the middle of its fist (from: two of its own ways, to: where they point)
+function seat(H, p, q, P, Q) { const c = at(H, 0.015, 0.012, MID), r = turn(p, q, P, Q); return { p: c.clone().sub(c.clone().applyQuaternion(r)), q: r }; }
+// { p, q: where it is in that hand, off the controller; pose: the fingers, and the hand's own turn } for one way of holding
+function place(s, H, k, z) {
+  const v = (a, d) => V(...(a || d)), pt = (a) => V(a[0] * k, a[1] * k, a[2] * k); let S = null, R, C, iq, ip;
+  if (s.tool) {
+    R = row(TOOL, s.r * k); const rear = V().addScaledVector(H.A, Math.cos(SLANT)).addScaledVector(H.F, -Math.sin(SLANT)), d = dir(H, 0.16, -0.30, -1);
+    S = seat(H, rear, H.F, d.clone().negate(), dir(H, -0.75, -0.30, -1)); C = at(H, R[1], R[2], MID); iq = turn(v(s.axis, Z), v(s.up, Y), d.clone().negate(), UP); ip = pt(s.at || [0, 0, 0]);
+  } else if (s.axis) {      // a fist round it
+    R = row(WRAP, s.r * k); C = at(H, R[1], R[2], s.along ?? MID); ip = pt(s.at || [0, 0, 0]);
+    S = s.hang ? seat(H, H.N, H.F, UP.clone().negate(), AHEAD) : s.cradle ? seat(H, H.N, H.F, UP, AHEAD) : seat(H, H.A, H.F, UP.clone().negate(), AHEAD);
+    iq = turn(v(s.axis), v(s.up, Z), H.A, s.hang ? H.N.clone().negate() : s.cradle ? H.N : H.F.clone().negate()).premultiply(S.q);
+  } else if (s.palm) {
+    R = [0, 0, 0, ...PALM.c]; S = seat(H, H.N, H.F, UP, dir(H, 0, -0.22, -1)); C = at(H, PALM.f, PALM.n, PALM.a); iq = turn(Y3, v(s.fwd, nZ), UP, AHEAD); ip = V(s.palm[0] * k, z.low, s.palm[1] * k);
+  } else if (s.under) {
+    const t = s.t ? s.t * k : z.h; R = row(UNDER, t); S = seat(H, H.N, H.F, UP, dir(H, 0, -0.22, -1)); C = at(H, R[1], R[2], 0.012); iq = turn(Y3, v(s.fwd, nZ), UP, AHEAD); ip = V(s.under[0] * k, z.low, s.under[1] * k);
+  } else if (s.card !== undefined) {
+    const t = s.card * k; R = row(CARD, t); S = seat(H, H.F, H.A, dir(H, -0.42, 0, -1), UP.clone().negate()); C = at(H, R[1] + t / 2, R[2], 0.02); iq = turn(v(s.front, Z), v(s.up, Y), H.F.clone().negate(), H.A.clone().negate()).premultiply(S.q); ip = pt(s.at); if (H.m < 0) { const side = V().crossVectors(v(s.up, Y), v(s.front, Z)); ip.addScaledVector(side, -2 * ip.dot(side)); }      // (the left hand has it by its other edge)
+  } else if (s.tips !== undefined) {
+    R = row(TIPS, s.tips * k); C = at(H, R[1], R[2], R[10]); S = seat(H, H.A, H.F, UP.clone().negate(), AHEAD); iq = turn(v(s.pinch, Z), v(s.up, Y), H.F, H.A.clone().negate()).premultiply(S.q); ip = pt(s.at || [0, 0, 0]);
+  } else {      // round
+    R = row(BALL, s.r * k); C = at(H, R[1], R[2], R[10]); S = seat(H, H.A, H.F, dir(H, -0.8, -0.6, 0), AHEAD); iq = turn(Y3, v(s.fwd, nZ), UP, AHEAD); ip = pt(s.at || [0, 0, 0]);
+  }
+  const p = C.applyQuaternion(S.q).add(S.p).sub(ip.applyQuaternion(iq)); return { p, q: iq, R, S };
+}
+const Y3 = V(0, 1, 0);
+// (the old way of saying it: a flat thing sat on the hand)
+function sorted(s, z) { if (!s.rest) return s; if (z.wide > 0.075 && z.h > 0.07) return { ...s, palm: [0, 0] }; if (z.wide < 0.055) return { ...s, tips: Math.min(z.h / 2, 0.02), at: [0, (z.low + z.high) / 2, 0], pinch: s.fwd[0] ? Z : X }; return { ...s, under: [0, -s.fwd[2] * z.wide * 0.94] }; }
+// both hands at once: { right: { p, q, curl, pose }, left }. z: { low, high, h, wide }, how big it really is; k: how much bigger than it was made
+export function holdOf(s, z = { low: 0, high: 0, h: 0.02, wide: 0.05 }, k = 1) {
+  const T = sorted(s, z), K = s.rest ? 1 : k, o = {}, r = place(T, HAND.right, K, z), l = place(T, HAND.left, K, z), pose = { ...fingers(r.R), seat: { right: r.S, left: l.S } }; for (const [n, g] of [['right', r], ['left', l]]) o[n] = { p: g.p, q: g.q, pose, curl: pose.middle }; return o; }
