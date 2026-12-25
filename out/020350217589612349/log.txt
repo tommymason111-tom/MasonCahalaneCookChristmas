@@ -1,2 +1,3 @@
 fxQ 24s built
 fxQ 46s console gave up on alder.lo.tex
+fxQ 76s 0 sandybay picture 24192 turned 30510 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":239,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":486,"textures":331}}
