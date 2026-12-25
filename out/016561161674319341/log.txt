@@ -10,3 +10,13 @@ fz_1 70s gandt 1 ice | Tip it into the glass | tipped 0,7
 fz_1 70s gandt 2 optic | Pick up the glass | took
 fz_1 71s gandt 2 optic | Push it up under the gin | measured
 fz_1 71s gandt 3 pour |  | waiting
+fz_1 72s gandt 3 pour | Open the tall fridge | opened
+fz_1 72s gandt 3 pour | Pick up the tonic water | took
+fz_1 73s gandt 3 pour | Take the top off | popped by tipping
+fz_1 73s gandt 3 pour | Keep pouring... | half 0.51
+fz_1 74s gandt 3 pour | Keep pouring... | poured
+fz_1 74s gandt 4 drop |  | waiting
+fz_1 74s gandt 4 drop | Put the tonic water down first | let go left
+fz_1 74s gandt 4 drop | Pick up a slice of lemon | took
+fz_1 75s gandt 4 drop | Drop it on the top | dropped
+fz_1 75s gandt 5 stir | Pick up the long spoon | took
