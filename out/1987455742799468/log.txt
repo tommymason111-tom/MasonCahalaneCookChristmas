@@ -1,6 +1,0 @@
-q3q 43s fetched before everybody was in 0 
-q3q 43s module {"got":0.3}
-q3q 63s cost {"on":1.6,"out":{"chip":[569,0.001,0.1],"update":[569,0.083,4],"sort":[35,0.029,0.2],"connect":[1,1.8,1.8],"begin":[1,2.2,2.2],"heard":[142,0.178,9.5],"got":[9,1.856,6.9],"pump":[19,1.058,6.7]},"said":3,"shaders":30,"tex":35}
-q3q 67s idle away from her {"chip":[226,0.0013,0.1],"update":[226,0.0221,0.5],"sort":[10,0.01,0.1]}
-q3q 70s sight {"yes":40,"no":0,"nos":[]}
-q3q 70s no errors
