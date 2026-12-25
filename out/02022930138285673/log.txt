@@ -1,0 +1,7 @@
+trf4 31s alder 19835 position,uv,normal,aUnder,skinIndex,skinWeight,color yaw 0 anim flipY false 577664,384000,176000,76784
+trf4 34s basil 21336 position,uv,normal,aUnder,skinIndex,skinWeight,color yaw 0 anim flipY false 604352,383984,175984,76784
+trf4 34s hazel 18100 position,uv,normal,aUnder,skinIndex,skinWeight,color yaw 0 anim flipY false 488896,384000,175984,76800
+trf4 36s jasmine 18316 position,uv,normal,aUnder,skinIndex,skinWeight,color yaw 0 anim flipY false 514400,384000,175984,76800
+trf4 38s myrtle 18669 position,uv,normal,aUnder,skinIndex,skinWeight,color yaw 0 anim flipY false 507808,384000,175984,76784
+trf4 40s rowan 20557 position,uv,normal,aUnder,skinIndex,skinWeight,color yaw 0 anim flipY false 591712,384000,176000,76800
+trf4 40s no errors
