@@ -26,15 +26,21 @@ let NOW = null; onLeave(() => { if (NOW) NOW.dispose(); NOW = null; });
 const VERT = `
   { mat4 mgP = projectionMatrix; vec4 q = gl_Position; vec3 m = vec3( ( q.x + mgP[2][0] * q.w ) / mgP[0][0], ( q.y + mgP[2][1] * q.w ) / mgP[1][1], - q.w );      // (where it is, as the eye sees it)
     vec3 n = ( viewMatrix * vec4( mgN, 0.0 ) ).xyz, c = ( viewMatrix * vec4( mgC, 1.0 ) ).xyz, a = ( viewMatrix * vec4( mgA, 0.0 ) ).xyz, u = ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz;
-    float d = dot( n, c ); m -= 2.0 * ( dot( n, m ) - d ) * n; float N = dot( n, m ); vMg = vec3( dot( m, a ), dot( m, u ), N ); fMg = vec3( dot( c, a ), dot( c, u ), d ); vMw = transpose( mat3( viewMatrix ) ) * ( m - viewMatrix[ 3 ].xyz );
+    float d = dot( n, c ); m -= 2.0 * ( dot( n, m ) - d ) * n; float N = dot( n, m ); vMg = vec3( dot( m, a ), dot( m, u ), N ); fMg = vec3( dot( c, a ), dot( c, u ), d ); vMw = transpose( mat3( viewMatrix ) ) * ( m - viewMatrix[ 3 ].xyz ); mgEye = 2.0 * d * n;
     gl_Position = mgP * vec4( m, 1.0 ); gl_Position.z = mgP[2][2] * m.z + mgP[3][2] * ( N / d + 0.04 ); }      // (as deep as the glass is there, and a hair nearer; the nearer it is the more)
 `;
+// (and three things that go by which way you're looking at them. What's tucked away behind something else (a leg up inside a dress) is pushed along your line of sight: that's the one by way of the glass. So's the way
+// a shine's seen. And the fine surface of skin and cloth is worked out from which way it runs across the picture, which is the other way about in a mirror: left as it was, every bump was a dent, and hands and shins came out dark)
+const RAY = `vec3 mgRay( vec3 p ) { vec3 n = ( viewMatrix * vec4( mgN, 0.0 ) ).xyz, c = ( viewMatrix * vec4( mgC, 1.0 ) ).xyz, m = normalize( p - 2.0 * dot( n, p - c ) * n ); return m - 2.0 * dot( n, m ) * n; }
+`;
+const seen = (F) => { const C = THREE.ShaderChunk; return F.replace('#include <normalmap_pars_fragment>', () => C.normalmap_pars_fragment.replace('vec3 N = surf_norm;', 'q0 = - q0; q1 = - q1; vec3 N = surf_norm;')).replace('#include <lights_fragment_begin>', () => C.lights_fragment_begin).replaceAll('normalize( vViewPosition )', 'normalize( vViewPosition + mgEye )'); };
 const FRAG = `
   { if ( vMg.z * fMg.z <= fMg.z * fMg.z ) discard; bool mgIn = false;      // (it's got to be behind the glass...)
     for ( int i = 0; i < ${DOORS}; i ++ ) { vec2 g = abs( vMg.xy * ( ( fMg.z - mgO[ i ] ) / vMg.z ) - fMg.xy - mgR[ i ].xy ); if ( g.x < mgR[ i ].z && g.y < mgR[ i ].w ) mgIn = true; } if ( ! mgIn ) discard;      // (...and seen through one of its panes)
     vec3 e = cameraPosition, r = vMw - e; for ( int i = 0; i < mgB; i ++ ) { vec3 p = ( mgLo[ i ].xyz - e ) / r, q = ( mgHi[ i ] - e ) / r, lo = min( p, q ), hi = max( p, q ); float t = max( lo.x, max( lo.y, lo.z ) ); if ( t > 0.0 && t < 0.985 && t < min( hi.x, min( hi.y, hi.z ) ) ) discard; } }      // (...and not behind the bed, or whatever's between: where that is in the glass)
 `;
 
+const FEET = ['lLegL', 'lLegR'], _q = new THREE.Quaternion();
 const count = (g) => Math.min(g.drawRange.count, g.index ? g.index.count : g.attributes.position.count) / 3;
 
 export class GlassLive {
@@ -49,10 +55,10 @@ export class GlassLive {
   async ahead() {
     await picture(); this.find(); if (!this.panes.length) return; await picture(); if (this.dead) return;
     const me = new Me(this.g, this.g.me); await me.load(this.g.renderer, picture); if (this.dead) { me.dispose(); return; } me.watch(0.016); me.update(0.016); this.me = me; await picture(); await this.lighter([me, ...this.g.cast]); if (this.dead) return;
-    for (const c of this.g.cast) { this.twin(c.rag.mesh); if (this.dead) return; } this.gather(me, me.hold); const W = new THREE.Group(); W.name = 'in the mirror: ahead'; for (const t of this.twins.values()) W.add(t);
+    for (const c of this.g.cast) { this.twin(c.rag.mesh); if (this.dead) return; } this.gather(me, me.hold); const W = new THREE.Group(); W.name = 'in the mirror: ahead'; for (const t of this.twins.values()) W.add(t); this.soft(); if (this.dark) W.add(this.dark);
     await shaders(W, () => !this.dead); if (this.dead) return;
     // (and its shape's sent to the chip: drawn for one picture, with no glass for any of it to be seen in)
-    for (const t of [...W.children]) { t.visible = false; t.userData.ok = true; this.root.add(t); } for (const t of this.root.children.slice()) { if (t.userData.of !== me) continue; t.visible = this.root.visible = this.sending = true; await picture(); await picture(); if (this.dead) return; t.visible = false; } this.sending = false; this.root.visible = false; this.ready = true;
+    for (const t of [...W.children]) { t.visible = false; t.userData.ok = true; this.root.add(t); } if (this.dark) this.dark.visible = true; for (const t of this.root.children.slice()) { if (t.userData.of !== me) continue; t.visible = this.root.visible = this.sending = true; await picture(); await picture(); if (this.dead) return; t.visible = false; } this.sending = false; this.root.visible = false; this.ready = true;
   }
 
   async lighter(who) {
@@ -98,8 +104,8 @@ export class GlassLive {
     let m = this.mats.get(src); if (m) { if (src.color && m.color) m.color.copy(src.color); m.opacity = src.opacity; if (src.emissive) { m.emissive.copy(src.emissive); m.emissiveIntensity = src.emissiveIntensity; } return m; }
     const ud = src.userData; src.userData = {}; try { m = src.clone(); } finally { src.userData = ud; } m.userData = { eyeOwn: true }; m.name = 'in the mirror: ' + (src.name || src.type); if (src.defines) m.defines = { ...src.defines }; const U = this.U;
     m.onBeforeCompile = (sh, r) => { src.onBeforeCompile(sh, r); Object.assign(sh.uniforms, U); const V = sh.vertexShader, e = V.lastIndexOf('}');
-      sh.vertexShader = 'uniform vec3 mgN, mgC, mgA; varying vec3 vMg, vMw; flat varying vec3 fMg;\n' + V.slice(0, e) + VERT + V.slice(e);
-      sh.fragmentShader = `uniform vec4 mgR[ ${DOORS} ], mgO, mgLo[ ${BITS} ]; uniform vec3 mgHi[ ${BITS} ]; uniform int mgB; varying vec3 vMg, vMw; flat varying vec3 fMg;\n` + sh.fragmentShader.replace(/void\s+main\s*\(\s*\)\s*\{/, (x) => x + FRAG).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb *= vec3( ' + TINT + ' );'); };
+      sh.vertexShader = 'uniform vec3 mgN, mgC, mgA; varying vec3 vMg, vMw; flat varying vec3 fMg, mgEye;\n' + RAY + V.slice(0, e).replaceAll('normalize(mvPosition.xyz)', 'mgRay(mvPosition.xyz)') + VERT + V.slice(e);
+      sh.fragmentShader = `uniform vec4 mgR[ ${DOORS} ], mgO, mgLo[ ${BITS} ]; uniform vec3 mgHi[ ${BITS} ]; uniform int mgB; varying vec3 vMg, vMw; flat varying vec3 fMg, mgEye;\n` + seen(sh.fragmentShader).replace(/void\s+main\s*\(\s*\)\s*\{/, (x) => x + FRAG).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb *= vec3( ' + TINT + ' );'); };
     m.customProgramCacheKey = () => src.customProgramCacheKey() + '|in the mirror'; this.mats.set(src, m); return m; }
   // (how the bones, the shape and the place are shared: they're the very same numbers, not a copy. But turned over, so its front's its back: `determinant` is how three.js asks)
   twin(src, me = null) {
@@ -128,12 +134,19 @@ export class GlassLive {
     let tris = 0; for (const t of this.now) { const D = t.userData, s = D.src; { const G = this.shape(D, s); if (t.geometry !== G) t.geometry = G; } t.material = this.skin(s.material); if (!this.ok(t)) continue; let v = true; for (let o = s; o; o = o.parent) { if (!o.visible) { v = false; break; } if (o === D.top) break; } t.visible = v; if (!v) continue;
       if (D.shift) { s.updateWorldMatrix(true, false); const M = D.own || (D.own = new THREE.Matrix4()); if (t.matrixWorld !== M) { M.determinant = () => (s.matrixWorld.determinant() < 0 ? 1 : -1); t.matrixWorld = M; } M.copy(s.matrixWorld); M.elements[12] += D.shift.x; M.elements[13] += D.shift.y; M.elements[14] += D.shift.z; }
       tris += count(t.geometry); }
-    this.tris = tris; this.root.visible = true; this.spent += (performance.now() - t0 - this.spent) * 0.1; }
+    if (this.dark) this.shade(me); this.tris = tris; this.root.visible = true; this.spent += (performance.now() - t0 - this.spent) * 0.1; }
   // (the shape they're drawn with: yours as it is while you're close to, a lighter one from further off; everybody else's a step lighter, and lighter still when there's a crowd in there)
   shape(D, s) { const g = s.geometry, r = D.rag, q = r && r.qlod; if (D.dog) return D.dog; if (!q || s !== r.mesh || r.suited || !q.glass) return g; return D.pick < 0 ? q.base : q.glass[D.pick] || g; }
   share() { let left = MOSTLY, n = 0; const me = this.me; for (const t of this.now) { const D = t.userData, s = D.src, r = D.rag; if (r && s === r.mesh && !r.suited && r.qlod && r.qlod.glass) { if (D.of === me) { D.pick = this.away < 1.8 ? -1 : this.away < 4.5 ? 0 : 1; left -= count(this.shape(D, s)); } else n++; } else left -= count(this.shape(D, s)); }
     if (n) for (const t of this.now) { const D = t.userData, r = D.rag; if (r && D.of !== me && D.src === r.mesh && r.qlod && r.qlod.glass) D.pick = count(r.qlod.glass[0]) <= left / n ? 0 : 1; } }
-  holding() { const p = this.g.player, f = p.flatHolder; let k = ''; for (const h of p.flatMode ? [f] : p.hands) if (h) k += (h.held && h.held.obj ? h.held.obj.id : '') + ',' + (h.extra && h.extra.mesh ? h.extra.mesh.id : '') + ';'; const l = p.flatMode && this.g.loose && this.g.loose.held; if (l && l.mesh) k += l.mesh.id; return k; }
+  // THE SOFT DARK UNDER THEM (lightfeet.js has it for the real ones, in one draw): the same again for whoever's in the glass, or they'd look laid on top of it. A small one under each shoe, that goes as it's lifted, and a wide faint one
+  soft() { const S = this.g.scene.getObjectByName('under people'); if (!S || !S.isInstancedMesh) return; const d = this.dark = new THREE.InstancedMesh(S.geometry, this.skin(S.material), (MOST + 1) * 3 + 1); d.name = 'in the mirror: under them'; d.instanceMatrix.setUsage(THREE.DynamicDrawUsage); d.matrixAutoUpdate = d.matrixWorldAutoUpdate = false; d.matrixWorld.determinant = () => -1; d.frustumCulled = false; d.renderOrder = -1; d.raycast = () => {}; d.count = 1; d.setMatrixAt(0, _m.makeScale(0, 0, 0)); d.userData = { live: true, ok: true }; d.boundingSphere = BALL; }
+  spot(x, y, z, w, l, dark, fx = 0, fz = 1, cw = 0, cl = 0) { const d = this.dark; _m.set(fz * w, cw, fx * l, x, 0, dark, 0, y, -fx * w, cl, fz * l, z, 0, 0, 0, 1); d.setMatrixAt(d.count++, _m); }
+  shade(me) { const d = this.dark, F = this.g.room.floorTop || this.g.room.floorAt; d.count = 0; this.under(me.rag, me.s, me.up, F); for (const c of this.list) { if (c.rag) { this.under(c.rag, 1, 0, F); continue; } const b = c.shade; if (!b || !b.on || !c.root.visible) continue; const w = c.root.matrixWorld.elements, n = Math.hypot(w[8], w[10]) || 1, fx = w[8] / n, fz = w[10] / n, y = F ? F.call(this.g.room, w[12], w[14]) || 0 : 0, up = Math.max(0, w[13] - y), k = 1 - up / 0.8; if (k > 0) this.spot(w[12] + fx * b.z, y + 0.0045, w[14] + fz * b.z, 0.34 * (1 + up), 0.56 * b.long * (1 + up), 0.55 * k * k, fx, fz, 0.1, 0.3); }
+    d.visible = d.count > 0; d.instanceMatrix.needsUpdate = true; }
+  under(r, s, lift, F) { const k = r.height / 1.7 * s, b = r.parts.pelvis.body.position, bx = b.x * s, bz = b.z * s, fy = F ? F.call(this.g.room, bx, bz) || 0 : 0; for (const n of FEET) { const p = r.parts[n]; if (!p) continue; const o = p.body.position; r.partQuat(n, _q); _a.copy(p.def.b).sub(p.def.center).applyQuaternion(_q).multiplyScalar(s); _b.set(0, 0, 1).applyQuaternion(_q); const up = o.y * s + lift + _a.y - 0.075 * k - fy; if (up > 0.4 || up < -0.3) continue; const h = Math.hypot(_b.x, _b.z), fx = h < 0.05 ? 0 : _b.x / h, fz = h < 0.05 ? 1 : _b.z / h, t = Math.max(0, up), g = 1 + t * 2.4, dark = 0.62 * Math.max(0, 1 - t / 0.4) ** 2; if (dark > 0.02) this.spot(o.x * s + _a.x + fx * 0.055 * k, fy + 0.0045 + 0.0004 * (this.dark.count % 5), o.z * s + _a.z + fz * 0.055 * k, 0.27 * g * k, 0.46 * g * k, dark, fx, fz); }
+    const t = Math.max(0, b.y * s + lift - fy); if (t < 1.6 * k) this.spot(bx, fy + 0.003, bz, 1.15 * k, 1.15 * k, 0.34 * Math.min(1, 1.25 - t / (1.6 * k))); }
+  holding() { const p = this.g.player, f = p.flatHolder, l = p.flatMode && this.g.loose ? this.g.loose.held : null, id = (h) => (h ? (h.held && h.held.obj ? h.held.obj.id : 0) * 7919 + (h.extra && h.extra.mesh ? h.extra.mesh.id : 0) * 31 : 0); return p.flatMode ? id(f) + (l && l.mesh ? l.mesh.id * 101 : 0) : id(p.hands[0]) + id(p.hands[1]) * 1009; }
   // what's in your hands
   hands(me) { const p = this.g.player; if (p.flatMode) { const f = p.flatHolder, l = this.g.loose && this.g.loose.held; if (f && f.held) this.gather(me, f.held.obj, me.arm.R.moved); else if (l && l.mesh) this.gather(me, l.mesh, me.arm.R.moved); return; }
     for (const h of p.hands) { const A = me.arm[h.handedness === 'left' ? 'L' : 'R']; if (h.held && h.held.obj) this.gather(me, h.held.obj, A.moved); if (h.extra && h.extra.mesh) this.gather(me, h.extra.mesh, A.moved); } }

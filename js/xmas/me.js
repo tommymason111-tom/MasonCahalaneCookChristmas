@@ -18,6 +18,9 @@ const clamp = (x, a, b) => (x < a ? a : x > b ? b : x), wrap = (a) => Math.atan2
 const NOWHERE = { STEP: 1 / 60, world: { addBody() {}, removeBody() {}, addConstraint() {}, removeConstraint() {}, addEventListener() {}, removeEventListener() {} } };
 const TIPS = { mid: 'middle-finger-phalanx-proximal', index: 'index-finger-phalanx-proximal', pinky: 'pinky-finger-phalanx-proximal' };
 
+const at = (b, o) => { b.updateWorldMatrix(true, false); return o.setFromMatrixPosition(b.matrixWorld); };
+const bent = (B, n) => { at(B[n + '-finger-phalanx-proximal'], _a); at(B[n + '-finger-phalanx-intermediate'], _b); at(B[n + '-finger-tip'], _c); _c.sub(_b); _b.sub(_a); return clamp(_b.angleTo(_c) / 2.2 + 0.05, 0, 1); };      // (how far a finger of your own is closed)
+
 export class Me {
   constructor(g, id) {
     const def = this.def = SQUAD[id]; this.g = g; this.id = id; this.hold = new THREE.Group(); this.hold.name = 'you'; this.hold.matrixAutoUpdate = false;
@@ -64,12 +67,11 @@ export class Me {
       A.low = (A.low || 0) + ((low && !eat ? 1 : 0) - (A.low || 0)) * ease(dt, 0.09); A.h = L ? null : f; }
     const on = !!bones; A.w += ((on ? 1 : 0) - A.w) * (this.fresh ? 1 : ease(dt, this.xr ? 0.05 : 0.11)); if (A.w < 0.002) A.w = 0; T.w = A.w > 0.995 ? 1 : A.w; A.on = on;
     if (!on) return;
-    const at = (b, o) => { b.updateWorldMatrix(true, false); return o.setFromMatrixPosition(b.matrixWorld); };
     at(bones[TIPS.mid], A.raw); at(bones.wrist, _a); at(bones[TIPS.index], _b); at(bones[TIPS.pinky], _c); T.along.subVectors(A.raw, _a).normalize(); T.thumb.subVectors(_b, _c).normalize();
     T.at.copy(A.raw); if (!this.xr && A.low > 0.001) { const w = A.low * (p.scale || 1); T.at.y -= 0.17 * w; }      // (on a screen it's held up where you can see it: nearer where anyone would hold it)
     T.at.y -= this.up; T.at.divideScalar(this.s);
     if (curl) { F.index = curl.index; F.mid = curl.middle; F.ring = curl.ring; F.pinky = curl.pinky; F.thumb = curl.thumb; F.curl = curl.ring; }
-    else { const bent = (n) => { const a = at(bones[n + '-finger-phalanx-proximal'], _a), b = at(bones[n + '-finger-phalanx-intermediate'], _b), c = at(bones[n + '-finger-tip'], _c); c.sub(b); b.sub(a); return clamp(b.angleTo(c) / 2.2 + 0.05, 0, 1); }; F.index = bent('index'); F.mid = bent('middle'); F.ring = bent('ring'); F.pinky = bent('pinky'); F.curl = F.ring; F.thumb = 0.3 * F.index + 0.2; }
+    else { F.index = bent(bones, 'index'); F.mid = bent(bones, 'middle'); F.ring = bent(bones, 'ring'); F.pinky = bent(bones, 'pinky'); F.curl = F.ring; F.thumb = 0.3 * F.index + 0.2; }
   }
 
   update(dt) {
