@@ -1,0 +1,12 @@
+tsB1 38s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+tsB1 54s hallA draws 302 triangles 654765
+tsB1 56s hallB draws 188 triangles 507178
+tsB1 59s loungeA draws 250 triangles 543922
+tsB1 61s loungeB draws 256 triangles 589690
+tsB1 65s loungeC draws 267 triangles 622505
+tsB1 68s kitA draws 210 triangles 519196
+tsB1 71s kitB draws 327 triangles 661352
+tsB1 73s dinA draws 158 triangles 450512
+tsB1 75s dinB draws 355 triangles 711735
+tsB1 75s memory {"geometries":446,"textures":252}
+tsB1 75s PROBLEMS 2 warning sharper: strips could not be checked
