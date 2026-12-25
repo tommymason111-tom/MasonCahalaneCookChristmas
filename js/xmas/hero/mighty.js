@@ -12,7 +12,7 @@ export default class Flyer {
     { id: 'eyes', name: 'LASER EYES', big: true, hold: true, how: { vr: 'Look at something and hold both triggers', phone: 'Look at something and hold LASER', pc: 'Look at something and hold C' } },
     ...TRICK_MOVES, ...STRONG_MOVES,
     { id: 'flat', name: 'FLAT OUT', how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
-    { id: 'hover', name: 'HOVER', how: { vr: 'Flying: open your hands, palms down', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
+    { id: 'hover', name: 'HOVER', how: { vr: 'Flying: open your hands and hold both arms out', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
   ] };
   constructor(H) { this.H = H; this.S = null; this.F = null; this.btn = false; this.k = 0; this.heat = 0; this.at = V(); this.told = 0; }
   async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 0.9 }); this.X = new Strong(this.H, this.S); this.K = new Tricks(this.H, this.S); await this.K.load(); }
@@ -24,6 +24,8 @@ export default class Flyer {
   release(h, k) { this.K.release(h, k); this.X.release(h, k); }
   button(id, down) { if (id === 'fly') return this.F.button(down); if (id === 'eyes') { this.btn = down; return true; } return this.K.button(id, down) || this.X.button(id, down); }
   update(dt) { this.F.update(dt); if (!this.K.busy) this.X.update(dt, this.F); this.K.update(dt, this.F); this.eyes(dt); this.S.update(dt); }
+
+  landed(hard) { this.F.land(hard); }
 
   // ---------------------------------------------------------------- laser eyes
   // both triggers, and neither hand a fist (that's flying). Flying with one, the other hand's trigger's enough
