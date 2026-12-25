@@ -8,3 +8,5 @@ W1b 132s new in 150 shaders, quality medium, headset true, version 2.128.0
 W1b 132s new opened after 23.1 s
 W1b 152s new FIRST 20 s, turning pictures 797 usual 12.1 one in 20 18.4 one in 100 22.5 worst 48 39 31 over 13.9 28.9% over 25 4 | gaps one in 100 53.2 worst 78
 W1b 173s new GARDEN 20 s, turning pictures 943 usual 8.8 one in 20 15.0 one in 100 17.7 worst 37 27 25 over 13.9 8.3% over 25 4 | gaps one in 100 43.6 worst 59
+W1b 213s new SUIT AND FIGHT 40 s, turning suit on 8 ms, bad 0 pictures 1805 usual 9.2 one in 20 16.2 one in 100 22.5 worst 34 31 30 over 13.9 12.2% over 25 10 | gaps one in 100 52.8 worst 101
+W1b 213s PROBLEMS 1 warning sharper: strips could not be checked
