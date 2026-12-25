@@ -37,3 +37,12 @@ ncQ 836s console gave up on myrtle.lo.tex
 ncQ 836s console gave up on myrtle.hi.tex
 ncQ 836s 4 sandybay picture 25878 turned 30516 moves {"at":"sandybay","pointed":[480,270,""],"look":false,"frame":3325,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":426,"textures":330}}
 ncQ 953s console the door: open without waiting any longer for getting ready
+ncQ 961s console gave up on both.hi.tex?v=eeff00a3d4
+ncQ 971s console gave up on cars.hi.tex?v=6de5442214
+ncQ 982s console gave up on tewkes.hi.tex?v=82549acc4d
+ncQ 990s console gave up on seatstk.hi.tex?v=59274dd40c
+ncQ 992s 5 tewkes picture 24166 turned 32303 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":3965,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":420,"textures":343}}
+ncQ 992s done
+ncQ 992s no errors
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
