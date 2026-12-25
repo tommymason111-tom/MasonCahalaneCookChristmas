@@ -718,14 +718,13 @@ export class Player {
     else this.gripLerp = 0;
     // the hand's shape: a pose per kind of grip (grips.js POSES: wrapped round a mug, a flute by the stem, a frame by its edge, a
     // plate on the flat of the hand, a sweet pinched, a cushion squeezed, a fist on a collar), eased over ~0.15 s
-    const pose = (this.reachT != null && this.reachT < 0.12) ? POSES.open : f.held ? foodPose(f.held.type) : (this.flatShape || this.extraPose || POSES.open), kk = 1 - Math.exp(-dt / 0.05);      // (reaching for it: open, then closing round it)
+    const pose = (this.reachT != null && this.reachT < 0.12) ? POSES.open : f.held ? foodPose(f.held.type) : (this.extraPose || POSES.open), kk = 1 - Math.exp(-dt / 0.05);      // (reaching for it: open, then closing round it)
     if (this.flatHandModel.ready) { for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += ((pose[n] ?? 0.3) - this.flatHandModel.curl[n]) * kk; this.flatHandModel.update(); }
     // both hands round something big: each on its side of it
     const L = this.flatGripL, two = this.twoHands;
     if (L) { L.visible = !!two;
       if (two) { this.camera.updateMatrixWorld(true); L.position.copy(this.camera.worldToLocal(_v.copy(two.left))); L.rotation.set(FLAT_REST - 0.2, -0.5, 0); g.position.copy(this.camera.worldToLocal(_v.copy(two.right))); g.rotation.set(FLAT_REST - 0.2, 0.5, 0);
         if (this.flatHandL.ready) { for (const n in this.flatHandL.curl) this.flatHandL.curl[n] += ((POSES.carry[n] ?? 0.5) - this.flatHandL.curl[n]) * kk; this.flatHandL.update(); } } }
-    if (this.flatArms) this.flatArms(g, dt);      // (a suit on: a fist out in front, both arms up... xmas/hero/arms.js)
     if (f.held && f.held.dead) f.held = null;
   }
 
