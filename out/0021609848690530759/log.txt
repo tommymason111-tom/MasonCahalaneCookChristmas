@@ -1,0 +1,26 @@
+rdcost4 7s SAYS sharper: strips could not be checked
+rdcost4 69s ready on mighty powers true broke false xr true programs 190
+rdcost4 113s one at a time 
+nobody: middle 10.7 most 15.9 (picture 152, game 7.0) 
+got ready again, drawn this time: 2189 ms, showing false
+getting ready: middle 11.2 most 22.0 (picture 0, game 5.9) NEW ? depth,highp,srgb-linear,false,,uv,false,
+nobody again: middle 10.3 most 16.3 (picture 60, game 7.2) 
+one walker (made in 0.8 ms): middle 11.5 most 16.7 (picture 52, game 8.3) 
+one walker (made in 0.7 ms): middle 12.3 most 18.2 (picture 46, game 8.3) 
+one big (made in 0.3 ms): middle 11.9 most 20.7 (picture 53, game 9.2) 
+one flyer (made in 0.5 ms): middle 12.6 most 23.5 (picture 28, game 10.3) 
+one flyer (made in 0.2 ms): middle 11.8 most 25.1 (picture 58, game 10.5) 
+fighting: middle 12.2 most 24.3 (picture 253, game 15.2) 
+cut 2.8
+arm cut: middle 13.1 most 25.6 (picture 0, game 14.6) 
+rip 1.2
+head ripped: middle 13.6 most 25.3 (picture 34, game 8.2) 
+smash 3.1
+smashed: middle 14.4 most 25.7 (picture 52, game 15.7) 
+half 2.8
+big one in half: middle 13 most 29.1 (picture 16, game 16.4) 
+shots: middle 14.1 most 30.5 (picture 56, game 10.0) 
+eyes on: middle 14.4 most 47.7 (picture 18, game 34.0) 
+fx: middle 13 most 22.5 (picture 24, game 7.8) NEW wood 86,87,highp,srgb,false,,false,false,fals ; wood firs 86,87,TREES,1,highp,srgb,false,,false,fa
+rdcost4 114s head pulled head b true k 0.00 d 0.03 grip true, , head b true k 0.01 d 0.06 grip true, , head b true k 0.03 d 0.11 grip true, , head b true k 0.14 d 0.15 grip true, , head b true k 0.30 d 0.20 grip true, , head b true k 0.46 d 0.25 grip true, , head b true k 0.62 d 0.30 grip true, , head b true k 0.79 d 0.35 grip true, , head b true k 0.96 d 0.40 grip true, , head b false k 0.00 d null grip true, IN HAND, head b false k 0.00 d null grip true, IN HAND walker:held hp 2.0 off head d 1.0 y 0.3
+rdcost4 114s PROBLEMS 1 warning sharper: strips could not be checked
