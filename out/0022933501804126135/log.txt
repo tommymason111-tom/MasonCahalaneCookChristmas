@@ -1,0 +1,9 @@
+hd4 8s SAYS sharper: strips could not be checked
+hd4 119s in {"walls":621,"near":48,"from":36,"asked":234,"hid":65,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hd4 246s front from 1.20,1.62,6.44 facing 0.20: 8 dots wrong (0 by themselves; by the dots round them 0 MISSING, 8 specks gone, 0 unsure), 61 things left out; with all of them put back 0
+      8 dots: no name (Mesh, 4 corners, MeshLambertMaterial) box 1.05,1.93,0.78 to 1.18,2.57,1.66; behind z=2.86+ x 1.03..1.81 y 0.00..3.06 of no name joined 1010
+hd4 246s front from 1.20,1.62,6.44: 5 dots: 1 missing, 4 specks gone, 0 unsure: missing eye 1 dot 59,183 was 13,10,8 (1 from its neighbours) now 24,24,20 (14)
+hd4 246s dots that differ at all, in 8 ways: 1 missing, 23 specks gone, 0 unsure
+hd4 246s looked 43 of 146 ways, 1 with something wrong
+hd4 246s    1 times: no name (Mesh, 4 corners, MeshLambertMaterial)
+hd4 246s PROBLEMS 1 warning sharper: strips could not be checked
