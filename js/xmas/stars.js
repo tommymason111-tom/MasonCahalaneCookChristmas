@@ -100,14 +100,14 @@ const PEN = { A: [0.86, '0 0 0.40 1 0.80 0 / 0.13 0.33 0.67 0.33'], G: [0.98, '0
   a: [0.66, '0.52 0.62 0.52 0 / 0.52 0.44 0.40 0.60 0.22 0.62 0.06 0.50 0.00 0.31 0.06 0.12 0.22 0.00 0.40 0.03 0.52 0.18'], c: [0.58, '0.49 0.51 0.38 0.61 0.22 0.61 0.06 0.49 0.00 0.31 0.06 0.12 0.22 0.01 0.38 0.01 0.49 0.11'], d: [0.68, '0.54 1.04 0.54 0 / 0.54 0.44 0.42 0.60 0.23 0.62 0.06 0.50 0.00 0.31 0.06 0.12 0.23 0.00 0.42 0.03 0.54 0.18'],
   e: [0.64, '0.03 0.34 0.53 0.34 0.49 0.52 0.36 0.62 0.20 0.61 0.06 0.49 0.00 0.31 0.06 0.12 0.22 0.01 0.38 0.01 0.50 0.11'], h: [0.62, '0 1.04 0 0 / 0 0.40 0.10 0.56 0.26 0.62 0.42 0.56 0.47 0.40 0.47 0'], i: [0.18, '0 0.62 0 0 / 0 0.86 0 0.88'], n: [0.62, '0 0.62 0 0 / 0 0.40 0.10 0.56 0.26 0.62 0.42 0.56 0.47 0.40 0.47 0'], r: [0.42, '0 0.62 0 0 / 0 0.36 0.10 0.54 0.22 0.62 0.34 0.61'], x: [0.60, '0 0.62 0.46 0 / 0.46 0.62 0 0'] };
 
-const VERT = `attribute vec3 side, c; attribute vec4 aa; uniform float uT, uPx; uniform vec4 uF[4]; varying vec2 vUv; varying vec3 vC; varying float vKind;
+const VERT = `attribute vec3 side, c; attribute vec4 aa; uniform float uT, uPx, uDim; uniform vec4 uF[4]; varying vec2 vUv; varying vec3 vC; varying float vKind;
   void main() { vec4 a = vec4(aa.x * 8.0, aa.y * 0.05, aa.z, aa.w * 4.0); int f = int(a.w + 0.5); vec4 F = uF[f]; vKind = a.x; vUv = uv * 2.1; float s = a.y, k = 1.0, lit = F.z;
     if (a.x < 0.5) { k = F.y * (0.7 + 1.2 * lit); }
     else if (a.x < 1.5) { s = max(f > 2 ? s : s * 1.22, uPx * 4.5); float on = smoothstep(a.z * 0.7, a.z * 0.7 + 0.3, F.x); k = on * (1.0 + 0.35 * lit) * (0.90 + 0.10 * sin(uT * (0.9 + 1.7 * fract(a.z * 37.0)) + a.z * 60.0)); }
-    else if (a.x < 2.5) { s = max(a.y, uPx * 1.35); float q = a.y / s; k = pow(q, 1.6) * smoothstep(a.z * 0.7, a.z * 0.7 + 0.3, f > 2 ? F.x : F.x * (0.68 + 0.32 * lit)) * (f > 2 ? 1.0 : 0.62 + 0.90 * lit) * (0.78 + 0.22 * sin(uT * (1.3 + 2.4 * fract(a.z * 91.0)) + a.z * 230.0)); }
+    else if (a.x < 2.5) { s = max(a.y, uPx * 1.35); float q = a.y / s; k = pow(q, 1.6) * smoothstep(a.z * 0.7, a.z * 0.7 + 0.3, f > 2 ? F.x : F.x * (0.60 + 0.40 * lit)) * (f > 2 ? 1.0 : 0.62 + 0.90 * lit) * (0.78 + 0.22 * sin(uT * (1.3 + 2.4 * fract(a.z * 91.0)) + a.z * 230.0)); }
     else if (a.x < 3.5) { s = max(a.y, uPx * 2.6); k = a.y / s * smoothstep(0.0, 0.07, F.y * 1.07 - a.z) * (0.36 + 1.0 * lit); }
     else { s = max(a.y, uPx * 1.5); k = F.w; }
-    vC = c * 2.0 * k; if (k < 0.003) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    k *= uDim; vC = c * 2.0 * k; if (k < 0.003) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     vec4 g = projectionMatrix * vec4(mat3(modelViewMatrix) * normalize(position + side * 2.1 * s), 1.0); gl_Position = vec4(g.xy, g.w * 0.99999, g.w); }`;
 const FRAG = `varying vec2 vUv; varying vec3 vC; varying float vKind;
   void main() { float v, r2 = dot(vUv, vUv), m = vUv.y * vUv.y;
@@ -176,7 +176,7 @@ const _s = new THREE.Vector2(), OFF = new Error('gone');
 export class Stars {
   constructor(scene, { place = 'tewkes', spots = null, field = 0, pace = null } = {}) {
     const P = PLACES[place] || PLACES.tewkes, S = (spots || P.spots).map(q => (q.isVector3 ? q.clone() : new THREE.Vector3(...q)).normalize()); this.night = this.clouds = 0; this.field = field; this.who = WHO.map((w) => ({ id: w.id, name: w.name, dir: S[P.who.indexOf(w.id)], stare: 0, lit: 0 }));
-    const u = this.u = { uT: { value: 0 }, uPx: { value: 0.0008 }, uF: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) } };
+    const u = this.u = { uT: { value: 0 }, uPx: { value: 0.0008 }, uDim: { value: 1 }, uF: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) } };
     const m = this.mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, premultipliedAlpha: true, toneMapped: false, fog: false });
     const o = this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), m); o.name = 'the family in the stars'; o.renderOrder = -95; o.frustumCulled = false; o.raycast = () => {}; o.userData.live = true; o.visible = false; o.castShadow = o.receiveShadow = false;
     // (how big a dot of the picture is up there, so the finest of them never flicker)
@@ -186,9 +186,10 @@ export class Stars {
   set(night, clouds = 0) { this.night = clamp(night, 0, 1); this.clouds = clamp(clouds, 0, 1); }
   update(dt, camera) {
     const N = this.night, o = this.mesh; if (N < 0.35 || !this.there) { if (o.visible) { o.visible = false; for (const w of this.who) w.stare = w.lit = 0; } return; } o.visible = true; this.u.uT.value = (this.u.uT.value + dt) % 7200;
-    const e = camera.matrixWorld.elements, l = Math.hypot(e[8], e[9], e[10]) || 1, F = this.u.uF.value, dim = 1 - 0.75 * this.clouds;
-    for (let i = 0; i < this.who.length; i++) { const w = this.who[i], near = -(e[8] * w.dir.x + e[9] * w.dir.y + e[10] * w.dir.z) / l > 0.956, up = ss(0.62 + i * 0.07, 0.86 + i * 0.07, N); w.stare = near && up > 0.6 ? Math.min(3, w.stare + dt) : Math.max(0, w.stare - dt * 2); const want = w.stare > 1.6 ? 1 : 0; w.lit += (want - w.lit) * (1 - Math.exp(-dt * (want ? 1.5 : 0.7))); F[i].set(ss(0.42 + i * 0.05, 0.82 + i * 0.05, N) * dim, up * dim, w.lit, ss(0.25, 1, w.lit) * up * dim); }
-    F[3].set(ss(0.38, 0.95, N) * dim, 0, 0, 0);
+    const e = camera.matrixWorld.elements, l = Math.hypot(e[8], e[9], e[10]) || 1, F = this.u.uF.value, dim = 1 - 0.7 * ss(0.5, 1, this.clouds); this.u.uDim.value = dim;      // (a night's ordinary bit of cloud, up to a half, doesn't dim them. How bright they are is on its own: how far they've got with coming out is F)
+   
+    for (let i = 0; i < this.who.length; i++) { const w = this.who[i], near = -(e[8] * w.dir.x + e[9] * w.dir.y + e[10] * w.dir.z) / l > 0.956, up = ss(0.62 + i * 0.07, 0.86 + i * 0.07, N); w.stare = near && up > 0.6 ? Math.min(3, w.stare + dt) : Math.max(0, w.stare - dt * 2); const want = w.stare > 1.6 ? 1 : 0; w.lit += (want - w.lit) * (1 - Math.exp(-dt * (want ? 1.5 : 0.7))); F[i].set(ss(0.42 + i * 0.05, 0.82 + i * 0.05, N), up, w.lit, ss(0.25, 1, w.lit) * up); }
+    F[3].set(ss(0.38, 0.95, N), 0, 0, 0);
     // (only the ones there's any chance of seeing from here are drawn: they're a good way apart. All in one go still)
     const G = o.geometry, B = G.userData.from; if (this.field) return; let a = 9, z = -1; for (let i = 0; i < 3; i++) { const d = this.who[i].dir; if (-(e[8] * d.x + e[9] * d.y + e[10] * d.z) / l > -0.05) { a = Math.min(a, i); z = i; } } if (z < 0) o.visible = false; else G.setDrawRange(B[a], B[z + 1] - B[a]);
   }
