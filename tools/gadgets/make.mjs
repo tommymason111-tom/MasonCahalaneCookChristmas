@@ -1,5 +1,5 @@
 // READY-MADE GADGETS -> assets/made/*.bin and *.tex, and their fingerprints in js/xmas/made.js. What's in them: the headset and its controllers, the scanner, the suitcase and its beach, the tricks' things,
-// the costume trunk, and the floor of the wood in the wardrobe. page.js has them all made by the game's own scripts, in a browser; then they're packed (the pictures by tex.py).
+// and the floor of the wood in the wardrobe. page.js has them all made by the game's own scripts, in a browser; then they're packed (the pictures by tex.py).
 // Run it again when any of the scripts named in page.js has changed (tools/readycheck.mjs says so). Until then the game goes back to making that one itself.
 //   node tools/gadgets/make.mjs LIBS       LIBS: a folder with node_modules/ (three@0.170.0, cannon-es@0.20.0, and @fontsource/roboto, @fontsource/noto-serif and @fontsource/dancing-script: a headset's own letters, which are Android's)
 //   node tools/gadgets/make.mjs pack FILE  only the packing, of what page.js gave (made on another computer)
