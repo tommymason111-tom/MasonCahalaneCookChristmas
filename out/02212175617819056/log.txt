@@ -5,3 +5,7 @@ ti_ip3 80s before from the first moment to the start button 53.8 s, from LET'S G
 ti_ip3 100s before in the game: {"playing":"ready flat playing ui-grabmode ui-noeat ui-nothrow","running":0,"menu":"none","snow":"none"}
 ti_ip3 105s after visit 1 {"shown":948,"press":656,"picture":656,"which":"tall_s.avif","titleKB":438,"titleFiles":14,"fromDevice":0,"gapMiddle":17,"gap95":17,"pictures":151,"moving":14,"tap":{"moves":6,"next":114}}
 ti_ip3 117s after visit 2 {"shown":176,"press":486,"picture":580,"which":"tall_s.avif","titleKB":438,"titleFiles":14,"fromDevice":0,"gapMiddle":17,"gap95":17,"pictures":150,"moving":14,"tap":{"moves":5,"next":96}}
+ti_ip3 130s after visit 3 {"shown":152,"press":270,"picture":484,"which":"tall_s.avif","titleKB":438,"titleFiles":14,"fromDevice":0,"gapMiddle":17,"gap95":17,"pictures":150,"moving":14,"tap":{"moves":10,"next":94}}
+ti_ip3 165s after from the first moment to the start button 38.5 s, from LET'S GO 31.5 s
+ti_ip3 196s after in the game: {"playing":"ready flat playing ui-grabmode ui-noeat ui-nothrow","running":0,"menu":"none","snow":"none"}
+ti_ip3 206s no errors
