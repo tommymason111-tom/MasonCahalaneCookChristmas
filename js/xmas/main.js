@@ -220,7 +220,8 @@ const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if 
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
 // built behind the headset's hallway). Gives back what the page needs to run it, and to clear it away (dispose)
 async function buildWorld(SEL, W) { try { return await makeWorld(SEL, W); } catch (e) { if (W.tidy) await W.tidy(); throw e; } }      // (called off, or gone wrong: as much of it as there is put away)
-async function makeWorld(SEL, W) { PM('begun');
+async function makeWorld(SEL, W) { PM('begun'); const without = new Promise(r => { W.leave = () => { W.without = true; r(); }; });      // (without: somebody whose files won't come isn't waited for any longer)
+ 
 let ME = SEL.me; const first = W.first; W.tidy = dispose; askAhead(SEL);
 // (W.early: nobody's pressed LET'S GO yet, so there's no loading screen up to keep moving, only the menu: small slices)
 // (hid: it's going on behind the headset's hallway, as every house but the first is, and the first too if they went in from the title)
@@ -880,7 +881,7 @@ async function ready() { if (!renderer.xr.isPresenting) return; await nearly(); 
 async function getReady() {
   PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
-    await bringing; await getOn(() => !W.enough, SLICE); PM('left-done');
+    await Promise.race([bringing, without]); await getOn(() => !W.enough, SLICE); PM('left-done');
     // (which walls hide what's worked out here, before the door opens: occlude.js)
     if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead && !W.enough) { w.work(scene, Math.min(4, SLICE())); await step(); } } PM('walls');
     if (SEL.test && APP.ui && APP.ui.made && APP.ui.W) try { const { TestRoom } = await import('./testroom.js'); if (!W.dead) await TestRoom.make(APP.ui, game); } catch (e) { console.warn('test room', e); }      // (its board: in with the rest, so it's drawn ahead too)
@@ -1103,6 +1104,7 @@ async function getOn(on, ms) {
 }
 const sharps = [], made = new Map();      // (whoever's been made, waiting off to the side to come in: id -> what comeInto needs)
 async function make(id, again = false, early = false) {      // (early: got ready before the last card, so there's no harm in leaving them for now)
+  if (early) await still();      // (skinning somebody is one long job: when you're stood still)
   const s0 = room.start; let gone = false;
   const c = new SquadMember(scene, room, physics, id, [s0.x, s0.z, Math.random() * 6], gameStub);
   c.fam = FAMILY[id];
@@ -1336,9 +1338,14 @@ const vrBtn = document.getElementById('enter-vr');
 // THE DOOR OPENS WHATEVER HAPPENS: everybody in and everything ready first, as ever, but nobody's left stood in the hallway by one thing that never comes. Once there's a house to go into it's twenty
 // seconds if the bulbs have stopped coming on, forty if they haven't, or five if it's somebody we're waiting for and nothing at all's coming down (not counting any with the headset off): then in you go, whoever's still on their way comes in after you, and what wasn't got ready is done as it's first seen
 async function letIn(w, only = false) {      // (only: just the people)
-  let t = 0, k = 0, at = 0, heard = 0, was = line.came(), end, r = null, what = 'people'; const all = (async () => { if (!w.W.enough) try { await w.peopleIn; } catch (e) { console.warn('people', e); } if (only) return true; what = 'getting ready'; try { await (r = w.ready()); } catch (e) { console.warn('ready', e); } return true; })();
-  const ok = await Promise.race([all, new Promise(go => { end = setInterval(() => { if (!APP.away && !document.hidden) t += 250; const n = APP.wait ? APP.wait.k : 0; if (n > k + 0.001) { k = n; at = t; } if (line.came() !== was) { was = line.came(); heard = t; } if (t >= 40000 || (t - at >= 5000 && (t >= 20000 || (what === 'people' && t - heard >= 5000)))) go(false); }, 250); })]); clearInterval(end); try { sessionStorage.removeItem('xm_rebuilt'); } catch (e) {} if (ok) return;
-  console.warn('the door: open without waiting any longer for ' + what); blackbox.step('late: ' + what); w.W.enough = true; if (r) await Promise.race([r.catch(() => {}), sleep(2000)]);
+  const W = w.W, sorry = (what) => { console.warn('the door: open without waiting any longer for ' + what); blackbox.step('late: ' + what); };
+  if (!W.without && !await inTime(w.peopleIn.catch(e => console.warn('people', e)), W.alone ? 1500 : 5000)) { sorry('people'); W.leave(); }
+  if (only) return; const r = w.ready().catch(e => console.warn('ready', e)); if (!await inTime(r)) { sorry('getting ready'); W.enough = true; await Promise.race([r, sleep(2000)]); } try { sessionStorage.removeItem('xm_rebuilt'); } catch (e) {}
+}
+// (true: p's done. False: it's not worth waiting for. quick: so long with no more bulbs and nothing coming down is enough)
+async function inTime(p, quick = 0) {
+  let t = 0, k = 0, at = 0, heard = 0, was = line.came(), end; const ok = await Promise.race([p.then(() => true), new Promise(go => { end = setInterval(() => { if (!APP.away && !document.hidden) t += 250; const n = APP.wait ? APP.wait.k : 0; if (n > k + 0.001) { k = n; at = t; } if (line.came() !== was) { was = line.came(); heard = t; }
+    if (t >= 40000 || (t - at >= 5000 && t >= 20000) || (quick && t - Math.max(at, heard) >= quick)) go(false); }, 250); })]); clearInterval(end); return ok;
 }
 // in: straight into the house if everyone's there, or the hallway till they are
 async function enterVR() {
