@@ -1,0 +1,5 @@
+ro_quest 47s ok 2 m/s Geoff: hit at 2.0/2.4, 0.2 m up, 1.6 m along, deepest in the car 0.00, up again after 5.7 s, car went 2.6 m; worst 82 ms; said ["Merry Christmas! Mind the bumps!","Are you going to the shop?","up"]
+ro_quest 47s ok 6 m/s Maureen: hit at 6.0/2.4, 0.5 m up, 9.9 m along, deepest in the car 0.00, up again after 5.6 s, car went 12.5 m; worst 26 ms; said ["Oh! Mind my envelopes!","up"]
+ro_quest 47s ok 10 m/s Geoff: hit at 10.0/2.4, 0.6 m up, 13.8 m along, deepest in the car 0.00, up again after 5.5 s, car went 16.1 m; worst 25 ms; said ["Are you going to the shop?","up"]
+ro_quest 47s ok 13.4 m/s Maureen: hit at 13.4/2.4, 0.7 m up, 25.9 m along, deepest in the car 0.04, up again after 5.2 s, car went 37.6 m; worst 34 ms; said ["Oh! Mind my envelopes!","up"]
+ro_quest 47s no errors

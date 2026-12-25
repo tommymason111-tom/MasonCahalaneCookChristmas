@@ -22,3 +22,8 @@ nav_s 151s ok DRIVE to Clubhouse from -462,-227 keeping left: 649 m in 60 s, lon
 nav_s 160s ok DRIVE to Clubhouse from -114,375: 536 m in 53 s, longest stood still 0.2 s, stopped at -256.5,42.2
 nav_s 170s ok DRIVE to Clubhouse from 256,154 keeping left: 659 m in 63 s, longest stood still 0.4 s, stopped at -250.7,42.7
 nav_s 181s ok DRIVE to Clubhouse from 115,370: 713 m in 68 s, longest stood still 0.2 s, stopped at -256.0,42.1
+nav_s 187s ok DRIVE to Clubhouse from -73,149 keeping left: 356 m in 45 s, longest stood still 0.5 s, stopped at -257.7,41.8
+nav_s 202s ok DRIVE to Escape ramp from -550,220: 967 m in 99 s, longest stood still 0.3 s, stopped at 191.3,13.6
+nav_s 210s ok DRIVE to Escape ramp from 326,473 keeping left: 551 m in 50 s, longest stood still 0.2 s, stopped at 192.0,14.4
+nav_s 212s ok DRIVE to Escape ramp from 11,-61: 195 m in 16 s, longest stood still 0.1 s, stopped at 191.5,14.5
+nav_s 230s ok DRIVE to Escape ramp from -462,-227 keeping left: 1167 m in 113 s, longest stood still 0.3 s, stopped at 192.5,14.7
