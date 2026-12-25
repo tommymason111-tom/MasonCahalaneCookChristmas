@@ -1,0 +1,5 @@
+ro_quest 40s ok 2 m/s Dot: hit at 2.0/2.4, 0.3 m up, 1.8 m along, deepest in the car 0.00, up again after 4.8 s, car went 2.5 m; worst 25 ms; said ["Merry Christmas! Mind the bumps!","OVERTAKE, then!","up"]
+ro_quest 40s ok 6 m/s Des: hit at 6.0/2.4, 0.4 m up, 6.7 m along, deepest in the car 0.00, up again after 3.9 s, car went 8.8 m; worst 61 ms; said ["Careful! Hot drink!","up"]
+ro_quest 40s ok 10 m/s Dot: hit at 10.0/2.4, 0.6 m up, 19.8 m along, deepest in the car 0.00, up again after 6.3 s, car went 29.4 m; worst 14 ms; said ["OVERTAKE, then!","up"]
+ro_quest 40s ok 13.4 m/s Maureen: hit at 13.2/2.4, 0.6 m up, 22.4 m along, deepest in the car 0.00, up again after 7.6 s, car went 28.3 m; worst 16 ms; said ["Oh! Mind my envelopes!","up"]
+ro_quest 40s no errors
