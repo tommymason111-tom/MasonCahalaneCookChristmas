@@ -1,3 +1,0 @@
-VR1 39s ok 5 m/s Wilf: hit at 5.0/2.4, 0.4 m up, 7.4 m along, deepest in the car 0.00, up again after 5.3 s, car went 9.3 m; worst 62 ms; said ["Mind the cat! Well, mind ME!","up"]
-VR1 39s ok 13.4 m/s Pam: hit at 13.4/2.4, 0.6 m up, 19.6 m along, deepest in the car 0.00, up again after 6.0 s, car went 22.4 m; worst 36 ms; said ["You've lost a mark!","up"]
-VR1 39s no errors
