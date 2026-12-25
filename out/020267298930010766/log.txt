@@ -1,0 +1,5 @@
+g3 264s family plain: 5 of 100 counted, 0 counted twice, 0 hit somebody else
+g3 264s by kind [tried, counted, twice] {"point":[5,0,0],"reach":[13,0,0],"shake":[8,1,0],"away":[5,1,0],"holdnear":[8,0,0],"past":[16,0,0],"stepin":[5,0,0],"pat":[8,0,0],"hug":[4,0,0],"wave":[8,0,0],"eat":[5,0,0],"grab":[9,2,0],"give":[4,1,0],"turn":[2,0,0]}
+g3 264s wrongly [["grab","joan",[1,1.55,"chest","slap"],0,1.23],["away","lisa",[1,1.55,"lArmR","slap"],-0.002,2.55],["give","lisa",[1,2.05,"lArmL","slap"],-0.042,2.12],["grab","michael",[1,1.55,"chest","slap"],0,1.53],["shake","joan",[1,2.45,"chest","slap"],0.185,2.57]]
+g3 264s ko 0 who ["tommy","joan","jimmy","lisa","michael","karen"]
+g3 264s no errors
