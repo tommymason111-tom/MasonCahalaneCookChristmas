@@ -1,1 +1,7 @@
 floor_14 0s python there after 0 s, cores 4
+floor_14 659s [   2.9] built
+[ 657.4] lit floor 2048 9 covered 1.0
+floor_14 659s back floor.npz 915
+floor_14 659s back floor.pic.npz 20801752
+floor_14 659s done in 658 s
+floor_14 659s no errors
