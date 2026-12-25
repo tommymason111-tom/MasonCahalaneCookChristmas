@@ -1,0 +1,3 @@
+ea 116s in it at 7.7 s (9 goes), stolen true, everybody in false, in so far 5
+ea 116s everybody in at 12.3, began at null, to fetch 0 of 8, stage off
+ea 116s PROBLEMS 1 warning sharper: strips could not be checked
