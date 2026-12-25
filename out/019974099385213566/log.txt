@@ -1,0 +1,23 @@
+y1 6s never answered: jimmy.lo.tex
+y1 6s never answered: jimmy.glb
+y1 13s   says gave up on jimmy.lo.tex
+y1 13s   says gave up on jimmy.glb
+y1 14s never answered: jimmy.lo.tex
+y1 14s never answered: jimmy.glb
+y1 21s   says gave up on jimmy.lo.tex
+y1 21s   says gave up on jimmy.glb
+y1 22s never answered: jimmy.lo.tex
+y1 22s never answered: jimmy.glb
+y1 29s   says gave up on jimmy.lo.tex
+y1 29s   says gave up on jimmy.glb
+y1 31s never answered: jimmy.lo.tex
+y1 31s never answered: jimmy.glb
+y1 38s   says gave up on jimmy.lo.tex
+y1 38s   says gave up on jimmy.glb
+y1 40s   says ready-made pictures Error: gone quiet: ./assets/family/astc/jimmy.lo.tex
+    at http://localhost:39315/js/line.js?v=cd49f8177c:46:266
+y1 40s never answered: jimmy.glb
+y1 47s   says gave up on jimmy.glb
+y1 48s never answered: jimmy.glb
+y1 55s   says gave up on jimmy.glb
+y1 56s never answered: jimmy.glb
