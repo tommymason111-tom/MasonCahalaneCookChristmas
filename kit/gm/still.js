@@ -1,0 +1,13 @@
+await sim(1);
+await ev(() => { for (const id of ['touch', 'hud']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; } for (const c of XM.cast) { c.active = false; c.life = { k: 'none' }; c.habitT = 1e9; } });
+const id = process.env.ID || 'lisa', SIDE = +(process.env.SIDE || -1);
+await ev((id) => { const T = XM.THREE, c = XM.cast.find(x => x.id === id), m = c.rag.mesh, g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, n = si.count, col = new Float32Array(n * 3), cc = new T.Color(), names = c.rag.defs.map(d => d.name).concat((c.rag.extraBones || []).map(e => e.kind + ':' + e.name));
+  const colOf = (b) => { const nm = names[b] || ''; return nm === 'foot:lLegL' ? 0xff0000 : nm === 'foot:lLegR' ? 0x0000ff : nm === 'lLegL' ? 0xff9999 : nm === 'lLegR' ? 0x9999ff : nm === 'uLegL' ? 0x00c000 : nm === 'uLegR' ? 0xc0ff00 : nm === 'pelvis' ? 0xffff00 : nm.startsWith('dress') ? 0xff8000 : 0x808080; };
+  for (let i = 0; i < n; i++) { let r = 0, gg = 0, b = 0; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (!w) continue; cc.setHex(colOf(si.getComponent(i, j))); r += cc.r * w; gg += cc.g * w; b += cc.b * w; } col[i * 3] = r; col[i * 3 + 1] = gg; col[i * 3 + 2] = b; }
+  g.setAttribute('color', new T.BufferAttribute(col, 3)); c.rag.__mats = [m.material, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })];
+  const p = XM.room.gardenStart; for (const o of XM.cast) if (o.id !== id) o.rag.placeAt(p.x + 30, p.z + 20, 0);
+  if (c.seated && c.unseat) c.unseat(); c.rag.placeAt(p.x + 2, p.z + 3, Math.PI); c.faceYaw = Math.PI; for (let i = 0; i < 60; i++) XM.sim(1 / 30); c.state = 'idle'; c.goTo(p.x + 2, p.z - 6, 0.9); for (let i = 0; i < 14; i++) XM.sim(1 / 30); }, id);
+await ev((id) => { const c = XM.cast.find(x => x.id === id); c.goTo(c.rag.root.x, c.rag.root.z, 0.9); for (let i = 0; i < 60; i++) XM.sim(1 / 30); }, id);
+const V = [[0.9, 0.2, 0.0], [0.0, 0.2, 0.9], [0.5, 0.05, 0.5], [-0.6, 0.15, -0.6]];
+for (let k = 0; k < V.length; k++) for (const mi of [0, 1]) { await ev(([id, mi, v]) => { const T = XM.THREE, c = XM.cast.find(x => x.id === id), h = c.rag.root, cm = window.__cuCam || (window.__cuCam = new T.PerspectiveCamera(35, 1, 0.01, 60)); c.rag.mesh.material = c.rag.__mats[mi];
+    const yaw = c.rag.parts.pelvis.body.quaternion, q = new T.Quaternion(yaw.x, yaw.y, yaw.z, yaw.w), off = new T.Vector3(v[0], 0, v[2]).applyQuaternion(q); cm.position.set(h.x + off.x, v[1], h.z + off.z); cm.lookAt(h.x, 0.06, h.z); cm.aspect = innerWidth / innerHeight; cm.updateProjectionMatrix(); XM.renderer.render(XM.scene, cm); }, [id, mi, V[k]]); await shot('fw_' + id + '_' + (k * 2 + mi)); }

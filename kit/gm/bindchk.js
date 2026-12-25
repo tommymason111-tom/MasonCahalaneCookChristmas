@@ -1,0 +1,2 @@
+await sim(0.5);
+console.log(await ev(() => XM.cast.map(c => { const r = c.rag, m = r.mesh; return c.id + ' ms ' + m.scale.toArray().map(x => x.toFixed(3)) + ' mp ' + m.position.toArray().map(x => x.toFixed(3)) + ' bm ' + m.bindMatrix.elements.map(x => +x.toFixed(3)).join(',') + ' g ' + r.group.position.toArray() + r.group.scale.toArray() + ' bi0 ' + m.skeleton.boneInverses[r.defs.length].elements.slice(12, 15).map(x => x.toFixed(3)) + ' bindMode ' + m.bindMode; }).join('\n')));
