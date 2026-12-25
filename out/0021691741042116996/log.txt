@@ -1,0 +1,5 @@
+aaq4 44s ready on mighty powers true broke false, loaded in 1103 ms, sets 2
+aaq4 46s jet in 4.0 s jet pass hp 2.0 off  at 10.8 m, up 9.9 v 14.3 nearest 10.8; slots 13 draws 13+0 tris 7120 bits 0 crew 0 shots 2 L 1 ends 
+aaq4 55s jet caught 0.7 s nearest 1.76 palm 1.36 reached 3 grip true held true jet pass hp 2.0 off  at 4.3 m, up 4.2 v 17.4 rope false face 0.38; slots 13 draws 13+0 tris 7120 bits 0 crew 0 shots 2 L 1 ends 
+aaq4 56s jet thrown at heli 0.2 s jet jet turn DONE doomed fuse hp -7.0 off head at 7.3 m, up 5.3 v 16.5 heli heli round DONE doomed fuse hp 1.0 off  at 11.4 m, up 7.6 v 17.3; slots 57 draws 51+4 tris 16144 bits 32 crew 3 shots 2 L 0 ends jet:smash,heli:smash
+aaq4 57s no errors

@@ -1,5 +1,0 @@
-td_new2 37s here {"secs":0,"pic":[4096,false],"points":31041,"tris":4999,"at":{"x":2,"z":-10.3575,"y":0},"lawn":"{\"x0\":-6.15,\"x1\":10.15,\"z0\":-13,\"z1\":-7.715}","garden":"{\"x\":-5.65,\"z\":-10.3575,\"yaw\":-1.5707963267948966}"}
-td_new2 58s held [true,[1.82,0.91,-9.46],[[1.8,1.15,-9.45],[2.2,1.18,-9.47]]]
-td_new2 66s lisa [true,[1.97,0.84,-10.66]]
-td_new2 70s after {"moved":6.78,"mode":"follow","y":0.66,"badShaders":0,"lost":[],"people":[]}
-td_new2 70s no errors
