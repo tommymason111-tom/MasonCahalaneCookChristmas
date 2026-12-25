@@ -1,7 +1,0 @@
-oQh 41s {"cx":-3.1,"cz":-4.5,"came":0,"cast":8,"xr":true}
-oQh 62s stood: 262 pictures; work middle 9.4 1in20 16.3 worst 27; gap middle 11 1in20 19 worst 41; over 20 ms of work: 4
-oQh 62s grab: 218 pictures; work middle 9.8 1in20 16.9 worst 23; gap middle 11 1in20 18 worst 30; over 20 ms of work: 3
-oQh 62s thrown: 1074 pictures; work middle 9.2 1in20 16.5 worst 29; gap middle 11 1in20 17 worst 38; over 20 ms of work: 5
-oQh 62s after: 332 pictures; work middle 9.6 1in20 16.2 worst 22; gap middle 10 1in20 16 worst 22; over 20 ms of work: 1
-oQh 62s most down at once 3 of the family; others down at the end 0
-oQh 62s no errors
