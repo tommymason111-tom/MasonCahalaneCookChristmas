@@ -23,7 +23,7 @@ export async function made(name) {
 }
 class Made {
   constructor(S, P) { this.S = S; this.P = P; this.told = S.told || {}; }
-  list([k, o, n]) { const A = LIST[k], a = this.S.at + o; return new A(this.S.buf.slice(a, a + n * A.BYTES_PER_ELEMENT)); }
+  list([k, o, n]) { const A = LIST[k], a = this.S.at + o; return new A(this.S.buf, a, n); }      // (looked at where it is, not copied out: they're all lined up)
   async shape(name) {
     const r = this.S.shapes[name], g = new THREE.BufferGeometry(); await step(); for (const [k, size, norm, ...L] of r.has) g.setAttribute(k, new THREE.BufferAttribute(this.list(L), size, norm)); if (r.ix) g.setIndex(new THREE.BufferAttribute(this.list(r.ix), 1));
     if (r.name) g.name = r.name; const [b, s] = r.round; g.boundingBox = new THREE.Box3(new THREE.Vector3(...b), new THREE.Vector3(...b.slice(3))); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(...s), s[3]); return g; }
