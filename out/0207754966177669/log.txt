@@ -1,4 +1,0 @@
-VsunkS 38s after 0: lisa -0.04 floor 0.65, joan 0.01 floor 0.65, charli 0.01 floor 0.65, karen 0.01 floor 0.65, paul 0.01 floor 0.65, michael 0.01 floor 0.65, sophie 0.01 floor 0.65, jimmy 0.02 floor 0.65
-VsunkS 52s after 1: lisa -0.04 floor 0.65, joan 0.01 floor 0.65, charli 0.01 floor 0.65, karen 0.01 floor 0.65, paul 0.01 floor 0.65, michael 0.01 floor 0.65, sophie 0.01 floor 0.65, jimmy 0.02 floor 0.65
-VsunkS 56s after 20: lisa 0.02 floor 0.65, joan 0.01 floor 0.65, charli 0.01 floor 0.65, karen 0.01 floor 0.65, paul 0.01 floor 0.65, michael 0.01 floor 0.65, sophie 0.01 floor 0.65, jimmy 0.02 floor 0.65
-VsunkS 58s no errors
