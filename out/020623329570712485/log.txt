@@ -28,3 +28,8 @@ ncQ 602s console gave up on cars.hi.tex?v=6de5442214
 ncQ 617s console gave up on hungtk.hi.tex?v=327f29d34d
 ncQ 658s console gave up on both.hi.tex?v=eeff00a3d4
 ncQ 664s 3 tewkes picture 23502 turned 31762 moves {"at":"tewkes","pointed":[480,270,""],"look":false,"frame":2580,"xr":true,"size":[480,270],"lost":false,"chip":{"geometries":486,"textures":349}}
+ncQ 799s console the door: open without waiting any longer for getting ready
+ncQ 813s console gave up on both.hi.tex?v=eeff00a3d4
+ncQ 814s console gave up on myrtle.lo.tex
+ncQ 825s console gave up on myrtle.lo.tex
+ncQ 826s console gave up on myrtle.hi.tex
