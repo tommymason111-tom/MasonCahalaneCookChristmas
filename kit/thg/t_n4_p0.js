@@ -1,0 +1,9 @@
+const L = require('./jc_lib.js');
+module.exports = async (o) => { const { log } = o; const place = (process.argv.slice(2).find(a => /tewkes|sandybay/.test(a)) || 'sandybay').replace(/.*(tewkes|sandybay).*/, '$1');
+  const pg = await L.open(o, { place, mode: 'roam', me: 'tommy' }); await pg.evaluate(() => J.run(4));
+  const r = await pg.evaluate(() => { const out = {}; const A = XM.room.anchors, R = XM.room; out.pie = A.pie; out.tree = R.tree; out.ct = A.coffeeTable; out.start = R.start; out.host = R.quiz && R.quiz.host; out.zones = (R.zones || []).slice(0, 14).map(z => [z.name || z.id, z.x0, z.x1, z.z0, z.z1]); out.keys = Object.keys(A);
+    out.people = XM.cast.map(c => { const m = c.rag.mesh; if (!m) return [c.id, 'no mesh']; const g = m.geometry, P = g.attributes.position, S = g.attributes.skinIndex, W = g.attributes.skinWeight; const nb = m.skeleton.bones.length; let low = 0; const by = {}; if (P.array && P.array.length) for (let i = 0; i < P.count; i++) { let b = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = W.getComponent(i, k); if (w > bw) { bw = w; b = S.getComponent(i, k); } } by[b] = (by[b] || 0) + 1; }
+      return [c.id, P.constructor.name, P.array && P.array.length, P.count, P.normalized, nb, m.bindMode, m.skeleton.bones.map((b, i) => (b.name || '?') + ':' + (by[i] || 0)).join(' '), m.scale.toArray(), c.rag.group.scale.toArray(), Object.keys(g.attributes).join(',')]; });
+    out.loose = R.loose.filter(e => e.mesh).map(e => { const b = new XM.THREE.Box3().setFromObject(e.mesh); const f = R.floorAt(b.min.x, b.min.z) || 0; return [e.name, e.kind, +(b.min.y - f).toFixed(2), +(e.size || 0).toFixed(2)]; }).filter(e => e[2] < 0.1);
+    out.food = XM.items.items.filter(i => i.pos.y < 0.3).map(i => i.type); out.npc = XM.npc ? Object.keys(XM.npc).slice(0, 20) : Object.keys(XM.game).join(' '); return out; });
+  log(JSON.stringify(r, null, 0).replace(/\],\[/g, '],\n[')); };
