@@ -31,3 +31,16 @@ Pe6r3a 153s    choosing: 100 pictures, gap middle 55 1in20 199 worst 375, over 5
 Pe6r3a 153s    lights: 787 pictures, gap middle 52 1in20 137 worst 526, over 50: 418 over 100: 97; own middle 5.2
 Pe6r3a 153s    house: 38 pictures, gap middle 78 1in20 122 worst 123, over 50: 38 over 100: 5; own middle 50.6
 Pe6r3a 153s    own in the house, each half second: 53.7 63.2 49.7 49.9 41.8 50.5
+Pe6r3a 193s NEW karen:sandybay:hangry: button at 3 s, title 0 ms, last card at 4766; IN 29284 ms after the last card, 8 there
+Pe6r3a 193s    TITLE: 2 ms, fair 2 (ran 0, stood in line 0; graphics ran 2, in line 0)
+Pe6r3a 193s    CARDS: 4780 ms, fair 4612 (ran 4319, stood in line 168; graphics ran 3064, in line 349)
+Pe6r3a 193s    AFTER THE LAST: 29212 ms, fair 28905 (ran 27107, stood in line 307; graphics ran 17732, in line 1116)
+Pe6r3a 193s    FIRST SECONDS: 3259 ms, fair 3234 (ran 3023, stood in line 25; graphics ran 875, in line 58)
+Pe6r3a 193s    168 shaders; early 97
+Pe6r3a 193s    marks: menu-done -2455, models-in -2450, hall -2307, hall-made -2128, level -771, hall-hands -713, hall-up -136, vr-click 23, vr-session 30, hall-all 54, go 4276, atlas 10816, spawns 11414, photos 11680, light 15334, warmup 15335, family-ahead 15336, details 15366, warm-tex 17901, warm-refl 26835, warm-geo 26835, warm-frame 28196, made 28232, waiting 28232, chosen 28232, family 28237, in-joan 28239, in-lisa 28254, in-tommy 28305, in-charli 28870, in-paul 28872, in-michael 28876, in-sophie 28878, in-jimmy 28881, photos-late 28883, all-in 29163, ready 29165, ready 29173, left-done 29535, walls 30106, sent 31008, nearly 33836, rehearsed 33837, vr-frame 33848
+Pe6r3a 193s    choosing: 140 pictures, gap middle 26 1in20 88 worst 181, over 50: 17 over 100: 5; own middle 4.9
+Pe6r3a 193s    lights: 831 pictures, gap middle 26 1in20 91 worst 265, over 50: 137 over 100: 30; own middle 3.3
+Pe6r3a 193s    house: 37 pictures, gap middle 77 1in20 140 worst 152, over 50: 37 over 100: 8; own middle 48.0
+Pe6r3a 193s    own in the house, each half second: 57.9 58.6 54.3 45.9 40.2 39.2
+Pe6r3a 194s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
