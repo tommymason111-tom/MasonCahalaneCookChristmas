@@ -749,9 +749,8 @@ function restartInPlace() { if (fight) fight.stop(true); if (pool) pool.stop(tru
   for (const it of items.items.slice()) if (!it.heldBy) items.remove(it); items.respawnQueue.length = 0; spreadFood();
   // everyone: on their feet, back about the house
   seatClaims.clear(); const sp = []; for (const L of [(inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5), roomy]) for (const s of L) if (Math.hypot(room.start.x - s.x, room.start.z - s.y) > 1.2 && sp.every(o => Math.hypot(o.x - s.x, o.y - s.y) > 0.9)) sp.push(s);
-  const met = []; let n = 0; drawLots(); for (const c of cast) { const g = greetSpot(c.id, met); if (g) { met.push(g); onFeet(c, g.x, g.y, g.yaw); continue; }
-    while (n < sp.length && met.some(o => Math.hypot(o.x - sp[n].x, o.y - sp[n].y) < 0.9)) n++;
-    const s = sp[n % Math.max(1, sp.length)] || { x: room.start.x + n * 0.6, y: room.start.z - 2 }; n++; onFeet(c, s.x, s.y, Math.random() * 6); }
+  const met = [], rest = []; drawLots(); for (const c of cast) { const g = greetSpot(c.id, met); if (g) { met.push(g); onFeet(c, g.x, g.y, g.yaw); } else rest.push(c); }
+  const free = sp.filter(s => met.every(o => Math.hypot(o.x - s.x, o.y - s.y) > 0.9)); rest.forEach((c, i) => { const s = free[i % Math.max(1, free.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 }; onFeet(c, s.x, s.y, Math.random() * 6); });
   sitter.seat = null; sitter.t = 30 + Math.random() * 25; if (teddy) { teddy.carriedBy = null; teddy.searching = null; teddy.freeLisa(); const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
   G.over = false; clock.getDelta();
   mode = SEL.mode === 'hangry' ? new Hangry(game) : SEL.mode === 'fling' ? new Fling(game) : null; window.XM.mode = mode; hud.setMode(SEL.mode); if (!mode) hud.objective(''); wantStart = false; startMode();      // (as soon as whoever it needs is in)
