@@ -65,8 +65,8 @@ function* corners(W) {
       if (all) w.meet[e] = [...got]; } }
 }
 
-const N = 128, _s = new THREE.Sphere(), _e = new THREE.Vector3(), vx = new Float64Array(8), vy = new Float64Array(8), vw = new Float64Array(8), ve = new Uint8Array(8), tx = new Float64Array(8), ty = new Float64Array(8), tw = new Float64Array(8), te = new Uint8Array(8), px = new Float64Array(8), py = new Float64Array(8);
-const NONE = new Float32Array(0), _m = new THREE.Matrix4(), eA = new Float64Array(8), eB = new Float64Array(8), eC = new Float64Array(8), P3 = [0, 0, 0];
+const N = 128, _s = new THREE.Sphere(), _e = new THREE.Vector3(), vx = new Float64Array(12), vy = new Float64Array(12), vw = new Float64Array(12), ve = new Uint8Array(8), tx = new Float64Array(12), ty = new Float64Array(12), tw = new Float64Array(12), te = new Uint8Array(8), px = new Float64Array(12), py = new Float64Array(12);
+const LOTS = /^(loose|mover|door)-batch$/, _box = new THREE.Box3(), NOBODY = [], NONE = new Float32Array(0), _m = new THREE.Matrix4(), eA = new Float64Array(12), eB = new Float64Array(12), eC = new Float64Array(12), P3 = [0, 0, 0];
 // how much bigger than it is a thing's box is taken to be. A handle set right into a wall's face, and a panel drawn a touch nearer than it is so
 // it doesn't flicker on its door (polygonOffset), can both show at the very edge of the wall they're on. And a shader of its own may move it: a leaf in the wind
 const room = (m, own) => own ? 0.15 : m.polygonOffset ? 0.06 : 0.012;
@@ -100,13 +100,35 @@ export class Walls {
         const p = (w.x + 1) % 3, q = (w.x + 2) % 3, u = E[p], v = E[q], du = Math.max(0, w.u0 - u, u - w.u1), dv = Math.max(0, w.w0 - v, v - w.w1), D = Math.max(0.4, d); const r = D * D + du * du + dv * dv; w.k = Math.min(9, w.u1 - w.u0) * Math.min(9, w.w1 - w.w0) * D / (r * Math.sqrt(r)); }
       const B = this.box; if (B && Math.hypot(Math.max(0, B[0] - a.x, a.x - B[3]), Math.max(0, B[2] - a.z, a.z - B[5])) > 12) for (const w of this.walls) if (w.home) w.k *= 8;      // (well away from the house: its own walls first)
       let top = 0; for (const w of this.walls) if (w.k > top) top = w.k; const least = Math.min(0.01, top * 0.02); this.near = this.walls.filter(w => w.k > least).sort((x, y) => y.k - x.k).slice(0, 48); }
+    const P = scene.userData.blocks; if (this.massAt !== this.at.x + this.at.z || this.massN !== (P ? P.n : 0)) { this.massAt = this.at.x + this.at.z; this.massN = P ? P.n : 0; this.block(P, a); } const mass = this.behind = P && this.mass.length && shown(P.root) ? this.mass : NOBODY;
     for (let k = 0; k < 2; k++) { const e = this.eye[k], A = eyes[k].proj.elements, B = eyes[k].view.elements; e.at[0] = eyes[k].at.x; e.at[1] = eyes[k].at.y; e.at[2] = eyes[k].at.z;
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) e.m[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
-      this.closeUp(e); e.far.fill(0); for (const w of this.near) this.lay(w, e); }
+      this.closeUp(e); e.far.fill(0); for (const w of this.near) this.lay(w, e); for (const h of mass) if (h.on === P.n && h.row.m && h.row.m.visible) this.mound(h, e); }
+  }
+  // THE PARK'S OTHER HOMES hide things as well. From across the park there are two or three rows of them between you and Nan's, and everything in her house was drawn behind them. Each counts as a
+  // shape a hand's width inside its walls and roof, and only hides what's further off than its furthest corner. Only the ones that are drawn, and only
+  // once you're well away from the house (scene.userData.blocks, from park.js: { root, list, n }: n goes up each time it's looked at what's in view, and a home's own `on` is the last time it was). These are the ones worth asking: in the way of the house first, then whatever takes up most of the view
+  block(P, a) {
+    const B = this.box, L = this.mass = []; if (!P || !B || Math.hypot(Math.max(0, B[0] - a.x, a.x - B[3]), Math.max(0, B[2] - a.z, a.z - B[5])) < 12) return;
+    const hx = (B[0] + B[3]) / 2 - a.x, hz = (B[2] + B[5]) / 2 - a.z, D = Math.hypot(hx, hz); for (const h of P.list) { const dx = h.x - a.x, dz = h.z - a.z, d = Math.hypot(dx, dz), on = (dx * hx + dz * hz) / D; h.way = on > 0 && on < D - 12 && Math.abs(dx * hz - dz * hx) / D < h.r + 12 ? 1 + 8 / Math.max(4, d) : d < 120 ? 8 / Math.max(4, d) : 0; if (h.way > 0.08) L.push(h); }
+    L.sort((x, y) => y.way - x.way); if (L.length > 20) L.length = 20; }
+  // one of them on to one eye's chart: the outline round its corners, all of it as far off as the furthest. (Eight for its walls, down past the ground it's stood on, and four up inside its roof)
+  mound(h, e) {
+    const m = e.m, c = Math.cos(h.ry), s = Math.sin(h.ry), w2 = h.d.size[0] / 2 - 0.15, d2 = h.d.size[1] / 2 - 0.15; let far = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let i = 0; i < 12; i++) { const k = i > 7 ? 3.4 : 0, a = i & 1 ? w2 - k : k - w2, b = i & 2 ? d2 - k : k - d2, x = h.x + a * c + b * s, y = k ? 4.2 : i & 4 ? 2.9 : -0.6, z = h.z - a * s + b * c, w = m[3] * x + m[7] * y + m[11] * z + m[15]; if (w < this.nw) return; if (w > far) far = w; const u = ((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * N, v = ((m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5 + 0.5) * N; tx[i] = u; ty[i] = v; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
+    if (x1 <= 0 || y1 <= 0 || x0 >= N || y0 >= N || x1 - x0 < 1 || y1 - y0 < 1) return;
+    // (round the outside of them, one corner after the next)
+    let at = 0, n = 0; for (let i = 1; i < 12; i++) if (tx[i] < tx[at] || (tx[i] === tx[at] && ty[i] < ty[at])) at = i; const first = at;
+    do { px[n] = tx[at]; py[n++] = ty[at]; let to = at === 0 ? 1 : 0; for (let i = 0; i < 12; i++) { if (i === at) continue; const q = (tx[to] - tx[at]) * (ty[i] - ty[at]) - (ty[to] - ty[at]) * (tx[i] - tx[at]); if (q < 0 || (q === 0 && (tx[i] - tx[at]) ** 2 + (ty[i] - ty[at]) ** 2 > (tx[to] - tx[at]) ** 2 + (ty[to] - ty[at]) ** 2)) to = i; } at = to; } while (at !== first && n < 12); if (at !== first || n < 3) return;
+    for (let i = 0; i < n; i++) { const j = i + 1 < n ? i + 1 : 0, A = py[i] - py[j], B = px[j] - px[i]; eA[i] = A; eB[i] = B; eC[i] = -(A * px[i] + B * py[i]) + Math.min(A, 0) + Math.min(B, 0); }
+    const z = 1 / far, F = e.far, r0 = Math.max(0, Math.floor(y0)), r1 = Math.min(N - 1, Math.ceil(y1) - 1);
+    for (let y = r0; y <= r1; y++) { let l = 0, r = N - 1; for (let i = 0; i < n; i++) { const A = eA[i], v = eB[i] * y + eC[i]; if (A > 1e-9) { const t = -v / A; if (t > l) l = t; } else if (A < -1e-9) { const t = v / -A; if (t < r) r = t; } else if (v < 0) { r = -1; break; } }
+      if (l > r) continue; l = Math.ceil(l - 1e-9); r = Math.floor(r + 1e-9); for (let x = l, o = y * N + l; x <= r; x++, o++) if (z > F[o]) F[o] = z; }
   }
   // (the house all in front of you, and not filling the view: this eye's chart is made of just where it is. v0..v3: the edges of the view, on that chart)
+  // (from across the park, with other homes in the way of it: her gardens and the cars as well, or anything that's half in the garden is off the edge of the chart)
   closeUp(e) {
-    e.v0 = e.v2 = -1; e.v1 = e.v3 = 1; const m = e.m, B = this.box; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; if (!B) return;
+    e.v0 = e.v2 = -1; e.v1 = e.v3 = 1; const m = e.m, H = this.box; let B = H; if (H && this.behind.length > 1 && this.behind[1].way > 1 && Math.hypot(Math.max(0, H[0] - e.at[0], e.at[0] - H[3]), Math.max(0, H[2] - e.at[2], e.at[2] - H[5])) > 45) { B = this.wide || (this.wide = []); B[0] = H[0] - 7; B[1] = -0.4; B[2] = H[2] - 12; B[3] = H[3] + 7; B[4] = H[4] + 2.2; B[5] = H[5] + 15; } let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; if (!B) return;
     for (let i = 0; i < 8; i++) { const x = B[i & 1 ? 3 : 0], y = B[i & 2 ? 4 : 1], z = B[i & 4 ? 5 : 2], w = m[3] * x + m[7] * y + m[11] * z + m[15]; if (w < this.nw) return; const u = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, v = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
     if (x0 < -1) x0 = -1; if (x1 > 1) x1 = 1; if (y0 < -1) y0 = -1; if (y1 > 1) y1 = 1; if (x1 - x0 < 1e-5 || y1 - y0 < 1e-5 || x1 - x0 > 1) return;
     const sx = 2 / (x1 - x0), sy = 2 / (y1 - y0), ox = -(x0 + x1) / 2 * sx, oy = -(y0 + y1) / 2 * sy; for (let c = 0; c < 16; c += 4) { m[c] = m[c] * sx + m[c + 3] * ox; m[c + 1] = m[c + 1] * sy + m[c + 3] * oy; }
@@ -170,8 +192,14 @@ export class Walls {
     let r = this.boxes.get(o); if (!r) { this.boxes.set(o, r = { b: new THREE.Box3(), e: new Float64Array(16).fill(NaN), g: null, v: -1, v0: -1, odd: o.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender }); return false; }      // (the first time it's drawn whatever: so everything it needs is on the chip before it's ever in sight)
     this.asked++; const h = this.look(o, m, r); if (h) this.hid++; return h;
   }
+  // (all the loose things in the house are a drawing or two, and so are its doors: gone altogether when you're across the park and every one of them's behind somebody's home. Their boxes are only put together again when one's moved)
+  hidesLot(o, r) {
+    const t = o._matricesTexture, I = o._instanceInfo; if (!t || !I || I.length > 900) return false; const e = o.matrixWorld.elements; let same = r.g === o.geometry && r.v === t.version && r.n === I.length; for (let i = 0; same && i < 16; i++) if (r.e[i] !== e[i]) same = false;
+    if (!same) { r.g = o.geometry; r.v = t.version; r.n = I.length; for (let i = 0; i < 16; i++) r.e[i] = e[i]; r.b.makeEmpty(); for (let i = 0; i < I.length; i++) { if (I[i].active === false) continue; o.getMatrixAt(i, _m); if (Math.abs(_m.determinant()) < 1e-15) continue; const b = o.getBoundingBoxAt(I[i].geometryIndex, _box); if (b) r.b.union(b.applyMatrix4(_m)); } if (!r.b.isEmpty()) r.b.applyMatrix4(o.matrixWorld).expandByScalar(0.15); }
+    return !r.b.isEmpty() && this.hidesBox(r.b);
+  }
   look(o, m, r) {
-    if (o.isBatchedMesh) return o._multiDrawCount === 0;      // (it's just looked at which of its own bits are in view, and none are)
+    if (o.isBatchedMesh) return o._multiDrawCount === 0 || this.behind.length > 0 && LOTS.test(o.name) && this.hidesLot(o, r);      // (it's just looked at which of its own bits are in view, and none are)
     if (o.isSkinnedMesh) { const w = o.matrixWorld.elements; if (w[12] || w[14]) return false;      // (drawn somewhere other than where they stand: dream/riders.js)
       const b = o.boundingSphere && o.boundingSphere.box; return !!b && o.frustumCulled && !b.isEmpty() && this.hidesBox(b); }
     const own = Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile'); if (m.isShaderMaterial || (own && !o.frustumCulled)) return false;      // (its own shader could put it anywhere)
