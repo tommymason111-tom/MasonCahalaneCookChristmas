@@ -1,1 +1,10 @@
 lt_tewkes_sky_3 0s python there after 0 s, cores 4
+lt_tewkes_sky_3 436s [   1.5] thin 61453 milky 5
+[   1.5] house 406327
+[   1.5] lit by ['sky'] 9
+[ 199.1] flat things lit (908, 2048, 3)
+[ 434.3] air lit 207329
+lt_tewkes_sky_3 436s back sky_3_air.npz 3191396
+lt_tewkes_sky_3 436s back sky_3_flat.npz 2370354
+lt_tewkes_sky_3 436s done in 436 s
+lt_tewkes_sky_3 436s no errors
