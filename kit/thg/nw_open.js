@@ -1,0 +1,7 @@
+// the Narnia wardrobe: shut from the doorway, and open from in front. nw_open.js LABEL place
+const K = require('./wl_kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'tewkes', pg = await K.open(o, place);
+  const r = await pg.evaluate(async (place) => { const E = XM.game.extras, w = E.by.wardrobe, R = XM.room, g = XM.game, out = { pics: {} }; for (let i = 0; i < 600 && !(w && w.P && w.P.ready); i++) await new Promise(r => setTimeout(r, 100)); for (let i = 0; i < 100 && !(XM.hung && XM.hung.done); i++) await new Promise(r => setTimeout(r, 100)); for (const c of g.cast) c.rag.placeAt(R.start.x + 7 + Math.random(), R.start.z + 7, 0);
+    let x = 0, z = 0; for (const c of w.ways) { x += c.x / w.ways.length; z += c.z / w.ways.length; } const V = place === 'tewkes' ? [[1.45, -5.3], [1.5, -3.6]] : [[-7.1, -4.3], [-5.8, -4.3]];
+    W.go(V[1][0], V[1][1], x, z, -0.12); W.run(2.2); out.pics.shut = W.pic(1100, 760, null, null, 70); for (const c of w.ways) if (!c.door.isOpen) c.door.toggle(); W.run(2.5); out.pics.open_far = W.pic(1100, 760, null, null, 70); W.go(V[0][0], V[0][1], x, z, -0.16); W.run(2); out.pics.open = W.pic(1100, 760, null, null, 74); out.k = [+w.k.toFixed(2), +w.glow.material.opacity.toFixed(2), w.ways.map(c => c.door.isOpen)]; return out; }, place);
+  for (const [k, u] of Object.entries(r.pics)) K.save('nwo_' + place + '_' + k, u); delete r.pics; log(JSON.stringify(r)); };

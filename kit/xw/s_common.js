@@ -1,0 +1,8 @@
+const T = await import('three'); const L = await import('/js/xmas/extras/wood_look.js'), F = await import('/js/xmas/extras/wood_folk.js');
+const w = 900, h = 560, R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(w, h); const scene = new T.Scene(); scene.background = new T.Color(0x223355);
+const W = new L.Wood(false); let t0 = performance.now(); await W.build(); W.root.position.set(700, 0, 40); scene.add(W.root); const out = { _build: performance.now() - t0 }; t0 = performance.now();
+const K = window.K = new F.Folks(W, { name: 'Tommy', small: false, merry() { out._merry = K.t; } }); await K.build(async () => {}); out._folk = performance.now() - t0; W.arrive(700, 40); K.arrive(true);
+const head = new T.Vector3(0, L.ground(0, 2.6) + 1.62, 2.6), fwd = new T.Vector3(0, 0, -1), C = new T.PerspectiveCamera(70, w / h, 0.05, 900); const said = []; const s0 = K.bub.say.bind(K.bub); K.bub.say = (who, x) => { said.push(K.t.toFixed(1) + ' ' + who.name + ': ' + x); return s0(who, x); };
+const run = (secs, st = 1 / 30) => { for (let t = 0; t < secs; t += st) { K.update(st, head, fwd); W.update(st, head); } };
+const pic = (name, from, at, fov = 70, q = 0.86) => { C.fov = fov; C.updateProjectionMatrix(); C.position.set(from[0] + 700, from[1], from[2] + 40); C.lookAt(at[0] + 700, at[1], at[2] + 40); C.updateMatrixWorld(true); scene.updateMatrixWorld(true); R.render(scene, C); out[name] = R.domElement.toDataURL('image/jpeg', q); out._info = { calls: R.info.render.calls, tris: R.info.render.triangles }; };
+const eye = (name, dx = 0, dy = -0.1, fov = 75) => pic(name, [head.x, head.y, head.z], [head.x + fwd.x + dx, head.y + dy, head.z + fwd.z], fov);

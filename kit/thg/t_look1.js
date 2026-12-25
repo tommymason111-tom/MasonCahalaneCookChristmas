@@ -1,0 +1,10 @@
+// t_look1.js LABEL place: every wardrobe door (where, how big, which way), the bedroom doors, and pictures: the tree's corner, and each bedroom wardrobe from in front
+const K = require('./wl_kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay', pg = await K.open(o, place);
+  const r = await pg.evaluate(async (place) => { const E = XM.game.extras, w = E.by.wardrobe, R = XM.room, g = XM.game, T = XM.THREE, out = { pics: {} }; for (let i = 0; i < 300 && !(w && w.ways.length && E.by.party); i++) await new Promise(r => setTimeout(r, 100)); for (let i = 0; i < 200 && !(XM.hung && XM.hung.done); i++) await new Promise(r => setTimeout(r, 100));
+    const B = new T.Box3(), f = (n) => +n.toFixed(2); out.ways = w.ways.map(c => [c.door ? c.door.name : 'open', f(c.x), f(c.z), c.nx, c.nz, f(c.w), f(c.f)]); out.zones = Object.entries(R.zones || {}).map(([n, z]) => [n, typeof z === 'function' ? 0 : JSON.stringify(z).slice(0, 120)]);
+    out.doors = (R.doors || []).filter(d => /door|wardrobe/i.test(d.name || '')).map(d => { d.group.updateWorldMatrix(true, true); B.setFromObject(d.group); return [d.name, d.isOpen, ...[B.min.x, B.max.x, B.min.y, B.max.y, B.min.z, B.max.z].map(f)]; });
+    const t = R.tree, q = E.by.party.at.room, mx = (q.x0 + q.x1) / 2, mz = (q.z0 + q.z1) / 2, fl = R.floorAt(t.x, t.z) || 0; const L = Math.hypot(mx - t.x, mz - t.z), P = (d, y) => [t.x + (mx - t.x) / L * d, fl + y, t.z + (mz - t.z) / L * d]; out.fl = f(fl);
+    out.pics.tree_far = W.pic(1000, 800, P(3.4, 1.6), [t.x, fl + 1.1, t.z], 66); out.pics.tree_near = W.pic(1000, 800, P(1.9, 1.6), [t.x, fl + 1.0, t.z], 80);
+    let i = 0; for (const c of w.ways) if (c.door && i < 6) { out.pics['way' + i] = W.pic(900, 800, [c.x + c.nx * 1.9 + c.nz * 0.5, c.f + 1.6, c.z + c.nz * 1.9 + c.nx * 0.5], [c.x, c.f + 1.05, c.z], 72); i++; } return out; }, place);
+  for (const [k, u] of Object.entries(r.pics)) K.save('lk_' + place + '_' + k, u); delete r.pics; for (const k in r) if (Array.isArray(r[k])) for (const q of r[k]) log(k, JSON.stringify(q)); else log(k, JSON.stringify(r[k])); };
