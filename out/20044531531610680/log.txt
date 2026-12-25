@@ -1,0 +1,7 @@
+s3 75s bag [[0.6,"whirl",0.6,"idle","",0,0,""],[1.1,"whirl",1.1,"idle","",0,0,""],[1.35,"whirl",1.35,"idle","",0,0,"f:bag"],[1.55,"whirl",1.55,"ko","",0,0,"f:bag"],[2,"sling",1.03,"ko","",0,0,""]]
+s3 75s bag {"took":2.5,"left":[0,0],"shown":0,"after":[["sophie","idle",true,"none",false,false],["tommy","idle",true,"none",false,false]]}
+s3 93s combo [[0.7,"pad",0.7,"idle","",0,0,""],[1.05,"pad",1.05,"idle","",0,0,""],[1.4,"pad",1.4,"idle","",0,0,""],[1.75,"pad",1.75,"idle","",0,0,""],[2.1,"pad",2.1,"ko","",0,0,""]]
+s3 93s combo {"took":3.1,"left":[0,0],"shown":0,"after":[["jimmy","idle",true,"none",false,false],["lisa","idle",true,"none",false,false]]}
+s3 111s tin [[0.6,"bowl",0.6,"idle","",0,0,""],[1.02,"bowl",1.02,"idle","",0,0,""],[1.4,"bowl",1.4,"idle","",0,0,"l:sweet"],[1.75,"bowl",1.75,"idle","",0,0,"l:sweet l:sweet2 l:sweet3 l:sweet l:sweet2"],[2.4,"bowl",2.4,"ko","",0,0,"l:sweet l:sweet2 l:sweet3 l:sweet l:sweet2 l:sweet3 l:sweet "]]
+s3 111s tin {"took":4.2,"left":[0,0],"shown":0,"after":[["joan","walk",true,"sit",false,false],["jimmy","idle",true,"none",false,false]]}
+s3 111s no errors
