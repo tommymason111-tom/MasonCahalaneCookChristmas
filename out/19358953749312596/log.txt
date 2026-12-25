@@ -1,1 +1,8 @@
 pA_sun_flat_1 0s python there after 0 s, cores 4
+pA_sun_flat_1 170s [   1.2] thin 0 milky 0
+[   1.2] house 586394
+[   1.2] lit by [] 0
+pA_sun_flat_1 170s back back_flat_1.npz 982256
+pA_sun_flat_1 170s back sun_flat_1.npz 94759
+pA_sun_flat_1 170s done in 169 s
+pA_sun_flat_1 170s no errors
