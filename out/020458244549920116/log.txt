@@ -20,3 +20,14 @@ w5Ta 86s    choosing: 315 pictures, gap middle 30 1in20 69 worst 163, over 50: 3
 w5Ta 86s    lights: 482 pictures, gap middle 31 1in20 69 worst 129, over 50: 81 over 100: 5; own middle 1.8
 w5Ta 86s    house: 71 pictures, gap middle 40 1in20 71 worst 87, over 50: 12 over 100: 0; own middle 23.1
 w5Ta 86s    own in the house, each half second: 27.6 24.7 20.7 21.0 25.7 20.1
+w5Ta 122s NEW karen:tewkes:hangry: button at 5 s, title 1500 ms, last card at 10234; IN 14017 ms after the last card, 8 there
+w5Ta 122s    TITLE: 1533 ms, fair 751 (ran 602, stood in line 782; graphics ran 782, in line 840)
+w5Ta 122s    CARDS: 10332 ms, fair 5811 (ran 3388, stood in line 4521; graphics ran 5499, in line 7344)
+w5Ta 122s    AFTER THE LAST: 13970 ms, fair 9730 (ran 6019, stood in line 4240; graphics ran 8964, in line 7107)
+w5Ta 122s    FIRST SECONDS: 3236 ms, fair 2300 (ran 1383, stood in line 936; graphics ran 1082, in line 1352)
+w5Ta 122s    184 shaders; early 134; rehearsed 150.6 88.1 38.5 32.3 50.4 22.6 26.1 22.9 24.5 22.8 26.7 16.7 18.9 21.3 32.9 36.4 55.1 32.3 18.1 19.6 30.4 12.6 19.4 20.8 20.6 26.6
+w5Ta 122s    marks: menu-done -6265, models-in -6253, hall -6017, hall-made -5695, begun -4486, files -3696, level -3563, hall-hands -2985, hall-up -1679, vr-click 10, vr-session 13, hall-all 21, atlas 4649, spawns 5036, photos 5247, changed 6715, put-away 6725, cleared 6767, begun 6768, files 7813, level 7982, go 9851, atlas 13808, spawns 14003, photos 14161, light 16089, warmup 16090, family-ahead 16091, details 16093, compiled 18197, linked 18230, warm-tex 18533, warm-refl 20092, warm-geo 20092, warm-frame 21549, made 21575, waiting 21575, chosen 21575, family 21576, in-joan 21576, in-lisa 21580, in-tommy 21586, in-charli 21600, in-paul 21601, in-michael 21602, in-sophie 21604, in-jimmy 21605, photos-late 21606, all-in 21648, ready 21649, ready 21659, left-done 21708, walls 21946, sent 22533, nearly 24133, rehearsed 24134, vr-frame 24137
+w5Ta 122s    choosing: 314 pictures, gap middle 30 1in20 64 worst 104, over 50: 33 over 100: 4; own middle 2.4
+w5Ta 122s    lights: 481 pictures, gap middle 26 1in20 56 worst 126, over 50: 45 over 100: 1; own middle 1.6
+w5Ta 122s    house: 72 pictures, gap middle 39 1in20 70 worst 73, over 50: 14 over 100: 0; own middle 20.9
+w5Ta 122s    own in the house, each half second: 25.6 19.0 24.0 20.3 23.1 15.9
