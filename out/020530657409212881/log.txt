@@ -34,3 +34,12 @@ mv5M_sandybay 66s SAYS built ReferenceError: still is not defined
     at async Promise.all (index 1)
     at async makeWorld (http://localhost:43035/js/xmas/main.js?v=f784d8a845:1164:123)
     at async buildWorld (http://localhost:43035/js/xma
+mv5M_sandybay 241s FAILED page.waitForFunction: Timeout 240000ms exceeded.
+mv5M_sandybay 241s PROBLEMS 4 warning built ahead ReferenceError: still is not defined
+    at http://localhost:43035/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:43035/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://loca
+   error built ReferenceError: still is not defined
+    at http://localhost:43035/js/xmas/details.js?v=e33362e878:124:50
+    at work2 (http://localhost:43035/js/xmas/details.js?v=e33362e878:137:111)
+    at work (http://localhost:
