@@ -1,0 +1,21 @@
+fbw1 0s python there after 0 s, cores 4
+fbw1 84s 
+fbw1 84s back dryer-door.npz 24090
+fbw1 84s back dryer-door_c.png 95946
+fbw1 84s back dryer-door_n.png 103747
+fbw1 84s back tumble-dryer.npz 53751
+fbw1 84s back tumble-dryer_c.png 397355
+fbw1 84s back tumble-dryer_n.png 287224
+fbw1 84s back v__washing-machine.png 244755
+fbw1 84s back v_dryer-door.png 63157
+fbw1 84s back v_tumble-dryer.png 61622
+fbw1 84s back v_washer-door.png 61485
+fbw1 84s back v_washing-machine.png 56868
+fbw1 84s back washer-door.npz 24038
+fbw1 84s back washer-door_c.png 96991
+fbw1 84s back washer-door_n.png 104588
+fbw1 84s back washing-machine.npz 53988
+fbw1 84s back washing-machine_c.png 388479
+fbw1 84s back washing-machine_n.png 270753
+fbw1 84s done in 84 s
+fbw1 84s no errors
