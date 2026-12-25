@@ -1,0 +1,2 @@
+MEM7 42s {"meshes":1035,"shapes":822,"triangles":1778474,"shapesMB":105.1}
+MEM7 42s PROBLEMS 1 warning sharper: strips could not be checked
