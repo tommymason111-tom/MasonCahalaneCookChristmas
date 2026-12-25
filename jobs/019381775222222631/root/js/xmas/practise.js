@@ -8,9 +8,9 @@ import { Ragdoll } from '../ragdoll.js';
 
 let done = null;
 export function practise(o = {}) { return done || (done = go(o).catch(e => { console.warn('practise', e); return { fail: String(e) }; })); }
-async function go({ ms = 3, gap = 14, steps = 260, when = () => true } = {}) {
+async function go(o) { const { ms = 3, gap = 14, steps = 260, when = () => true } = o;
   const wait = async () => { do await new Promise(r => setTimeout(r, gap)); while (!when()); }; let t0 = performance.now(), n = 0, work = 0, most = 0;
-  const rest = async () => { const t = performance.now(); if (t - t0 < ms) return; work += t - t0; most = Math.max(most, t - t0); await wait(); t0 = performance.now(); };
+  const L = o.tell ? [] : null; let q0 = 0; const rest = async () => { const t = performance.now(); if (L) L.push(+(t - Math.max(q0, t0)).toFixed(1)); q0 = t; if (t - t0 < ms) return; work += t - t0; most = Math.max(most, t - t0); await wait(); t0 = performance.now(); };
   await wait(); t0 = performance.now();
   const scene = new THREE.Scene(), room = { bounds: { x0: -2.2, x1: 2.2, z0: -2.2, z1: 2.2, y1: 2.6 }, blockers: [{ x0: 0.7, x1: 1.5, z0: 0.5, z1: 1.3, y1: 0.5 }], colliders: [] }, P = createPhysics(room), W = P.world, who = [];
   for (let i = 0; i < 7; i++) { who.push(outOfTurn(i, () => new Ragdoll(scene, P, { h: 1.6 + i * 0.04 }))); await rest(); }
@@ -22,5 +22,5 @@ async function go({ ms = 3, gap = 14, steps = 260, when = () => true } = {}) {
     for (const r of who) if (r.mode !== 'ragdoll') r.animate(1 / 72);
     P.step(1 / 72, k > steps * 0.6); await rest(); }
   for (const r of who) r.dispose(); most = Math.max(most, performance.now() - t0); work += performance.now() - t0;
-  return { work: Math.round(work), most: Math.round(most) };
+  return { work: Math.round(work), most: Math.round(most), L };
 }

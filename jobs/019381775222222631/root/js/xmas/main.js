@@ -83,7 +83,7 @@ for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: {
 // (yours too: you're in the photos on the walls). fetchModel keeps each one, so nothing's fetched twice
 const XM_PRACTISED = window.__practised = {};
 const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMILY[id].model).catch(() => {}); }, 250);      // (once the title's drawn)
-setTimeout(() => { XM_PRACTISED.p = practise(); }, 1500);
+if (!/nopractise/.test(location.search)) setTimeout(() => { XM_PRACTISED.p = practise(); }, 1500);
 // BUILT WHILE YOU CHOOSE (a headset): the house you'll most likely want (what's picked so far, starting with last time's) is
 // got ready behind the menu, a few thousandths of a second at a time, so it's there, or nearly, when you press LET'S GO. Pick
 // something else and it's called off and the right one's begun (chosen(), at the foot of this file). A phone does it too, in a way of its own
