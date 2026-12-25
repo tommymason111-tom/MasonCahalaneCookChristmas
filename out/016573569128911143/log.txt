@@ -56,3 +56,36 @@ fe_c 69s hotchocolate 2  | Pour it into the steel milk jug | auto  | milk (waiti
 fe_c 69s hotchocolate 3 steam | Pick up the steel milk jug |  hand |  
 fe_c 71s hotchocolate 3 steam | Hold it up to the thin steam pipe |  hand | pot 
 fe_c 71s hotchocolate 3  | Hold it up to the steam pipe | auto  | pot (waiting)
+fe_c 73s hotchocolate 4 strain |  |  hand |  
+fe_c 73s hotchocolate 4 strain | Pick up the steel milk jug |  hand |  
+fe_c 75s hotchocolate 4 strain | Pour it into the mug |  hand | pot 
+fe_c 75s hotchocolate 4  | Pour it into the mug | auto  | pot (waiting)
+fe_c 76s hotchocolate 5 stir | Pick up the spoon |  hand |  
+fe_c 78s hotchocolate 5 stir | Put the spoon in the mug |  hand | spoon 
+fe_c 78s hotchocolate 5  | Stir it round | auto  | spoon (waiting)
+fe_c 79s hotchocolate 6 drop | Pick up the squirty cream |  hand |  
+fe_c 81s hotchocolate 6 drop | Turn it upside down over the mug |  hand | cream 
+fe_c 81s hotchocolate 6  | Squirt it all over the top | auto  | cream (waiting)
+fe_c 82s hotchocolate 6 drop | Lift the lid off the marshmallows |  hand |  
+fe_c 82s hotchocolate 6 drop | Pick up some marshmallows |  hand |  
+fe_c 84s hotchocolate 6 drop | Drop them on the top |  hand | mallows 
+fe_c 84s hotchocolate 7  | There you are: a hot chocolate! | auto  |  (waiting)
+fe_c 84s hotchocolate EASY {"made":true,"secs":34,"full":0.8,"on":["whip","mallows"],"cubes":0,"held":[null,"barDrink_w41"],"worst":14.8}
+fe_c 85s mulledwine 0 glass | Get a glass mug |  hand |  
+fe_c 87s mulledwine 0 glass | Stand it on the brown mat |  hand | glass 
+fe_c 87s mulledwine 1 pour | Pick up the red wine |  hand |  
+fe_c 88s mulledwine 1 pour | Pull the cork out |  hand | redwine 
+fe_c 89s mulledwine 1  | Pour it into the steel milk jug | auto  | redwine (waiting)
+fe_c 90s mulledwine 2 steam | Pick up the steel milk jug |  hand |  
+fe_c 91s mulledwine 2 steam | Hold it up to the thin steam pipe |  hand | pot 
+fe_c 91s mulledwine 2  | Hold it up to the steam pipe | auto  | pot (waiting)
+fe_c 93s mulledwine 3 drop | Pick up a slice of orange |  hand |  
+fe_c 95s mulledwine 3 drop | Drop it into the glass mug |  hand | orangehot 
+fe_c 95s mulledwine 4 strain | Pick up the steel milk jug |  hand |  
+fe_c 97s mulledwine 4 strain | Pour it into the glass mug |  hand | pot 
+fe_c 97s mulledwine 4  | Pour it into the glass mug | auto  | pot (waiting)
+fe_c 98s mulledwine 5 drop | Pick up a stick of cinnamon |  hand |  
+fe_c 99s mulledwine 5 drop | Drop it into the glass mug |  hand | cinnamon 
+fe_c 100s mulledwine 6  | There you are: a mulled wine! | auto  |  (waiting)
+fe_c 100s mulledwine EASY {"made":true,"secs":25,"full":0.84,"on":["orangeslice","cinnamon"],"cubes":0,"held":[null,"barDrink_w36"],"worst":11.3}
+fe_c 100s PROBLEMS 1 warning sharper: strips could not be checked
