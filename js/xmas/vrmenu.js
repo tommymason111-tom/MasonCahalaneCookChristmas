@@ -31,6 +31,7 @@ const bannerDraw = ([big, small]) => (g, W, H) => { V.paper(g, W, H, { r: 9, ins
 const reprint = (t, w, h, draw) => { const g = t.image.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.scale(V.PX / 1000, V.PX / 1000); V.solid(() => draw(g, w * 1000, h * 1000)); t.needsUpdate = true; };
 
 // ---------------- one screen of cards ----------------
+const BEHIND = -0.0148;      // (how far back the ribbon runs)
 // built a card at a time (a generator), so it never holds a picture up
 class Screen {
   constructor(id, host) { this.id = id; this.root = new THREE.Group(); this.root.visible = false; host.add(this.root); this.cards = []; this.things = []; this.t = 9; this.hot = -1; this.job = this.make(); this.done = false; }
@@ -48,11 +49,11 @@ class Screen {
     if (items.length > 5) { bn(1.02, 0.20, 2.07); yield; yield* row(items.slice(0, 5), 1.90, 0.262, 0.355, 0.04); yield* row(items.slice(5), 1.46, 0.262, 0.355, 0.04); }
     else if (items[0].kind === 'big') { bn(1.12, 0.30, 1.95, true); yield; yield* row(items, 1.70, 0.36, 0.45, 0.10); }
     else { bn(1.06, 0.205, 2.05); yield; if (items.length === 2) yield* row(items, 1.87, 0.72, 0.66, 0.10); else yield* row(items, 1.86, 0.56, 0.55, 0.05); }
-    // the ribbons, wall to wall, through the top of every card, and the pegs
+    // the ribbons, wall to wall, a centimetre behind every card (seen only between them and past them), and the pegs that nip card and ribbon together at the top edge
     const up = root.parent; up.updateWorldMatrix(true, true); const inv = root.matrixWorld.clone().invert(), at = (o, x, y, z) => o.localToWorld(new THREE.Vector3(x, y, z)).applyMatrix4(inv);
-    const rope = new V.Rope(), m = new THREE.Matrix4(), on = []; for (const [c, x, y] of peg) { on.push(at(c, x, y, 0.010)); rope.peg(m.makeTranslation(x, y, 0.010).premultiply(c.matrixWorld).premultiply(inv), on.length); }
-    for (const [i, [y, list]] of rows.entries()) { const P = [new THREE.Vector3(-1.72, y + 0.13, -0.62)], flat = []; for (const [j, [o, w, h]] of list.entries()) { const past = 0.5 + 0.03 / w; flat.push([at(o, -w * 0.46, 0, 0), at(o, w * 0.46, 0, 0)]); for (const k of [...(j ? [] : [-past]), -0.5, -0.36, 0.36, 0.5, ...(j < list.length - 1 ? [] : [past])]) P.push(at(o, k * w * 0.99, (h ? h / 2 : 0) - 0.016 - (Math.abs(k) > 0.4 ? 0.003 : 0), 0.0085)); } P.push(new THREE.Vector3(1.72, y + 0.13, -0.62));
-      rope.ribbon(P, 0.026, (p) => { let d = 1; for (const [a, b] of flat) d = Math.min(d, Math.max(a.x - p.x, p.x - b.x, 0) / 0.09); return d; }, 200, i + 1); }
+    const rope = new V.Rope(), m = new THREE.Matrix4(), on = []; for (const [c, x, y] of peg) { on.push(at(c, x, y, 0)); rope.peg(m.makeScale(1, 1, 1.5).setPosition(x, y + 0.006, -0.0012).premultiply(c.matrixWorld).premultiply(inv), on.length); }
+    for (const [i, [y, list]] of rows.entries()) { const P = [new THREE.Vector3(-1.742, y + 0.13, -0.62)], flat = []; for (const [j, [o, w, h]] of list.entries()) { const past = 0.5 + 0.03 / w; flat.push([at(o, -w * 0.46, 0, 0), at(o, w * 0.46, 0, 0)]); for (const k of [...(j ? [] : [-past]), -0.5, -0.36, 0.36, 0.5, ...(j < list.length - 1 ? [] : [past])]) P.push(at(o, k * w * 0.99, (h ? h / 2 : 0) - 0.019, BEHIND)); } P.push(new THREE.Vector3(1.742, y + 0.13, -0.62));
+      rope.ribbon(P, 0.026, (p) => { let d = 1; for (const [a, b] of flat) d = Math.min(d, Math.max(a.x - p.x, p.x - b.x, 0) / 0.09); return d; }, 200, i + 1); for (const s of [-1, 1]) rope.stud(m.makeRotationY(-s * Math.PI / 2).setPosition(s * 1.748, y + 0.13, -0.62)); }
     root.add(rope.mesh(), V.shadows(dark.map(([c, w, h]) => [new THREE.Matrix4().multiplyMatrices(inv, c.matrixWorld), w, h])));
     // back, underneath
     const by = items.length > 5 ? 0.98 : items[0].kind === 'big' ? 0 : 1.07; if (this.id === 'start') this.book = this.small(BOOK, 0.46, 0.132, 0, 1.06, { it: { id: 'book' } }); if (by) this.small({ name: 'Back', icon: 'back', color: '#8a5a1a' }, 0.34, 0.108, 0, by, { back: true });
@@ -66,7 +67,7 @@ class Screen {
   // (they swing on their pegs for a moment when they come out, and the one you're pointing at comes forward)
   update(dt, hot) {
     this.t += dt; const s = this.t < 2.2 ? Math.exp(-this.t * 2.6) : 0;
-    this.things.forEach((t, i) => { const K = t.card, h = i === hot ? 1 : 0; K.pop += (h - K.pop) * Math.min(1, dt * 14); K.c.position.z = K.pop * 0.03; K.c.scale.setScalar(1 + K.pop * 0.04); if (!K.still) K.c.rotation.x = s ? Math.sin(this.t * 8.5 - K.seed * 0.5) * 0.16 * s : 0;
+    this.things.forEach((t, i) => { const K = t.card, h = i === hot ? 1 : 0; K.pop += (h - K.pop) * Math.min(1, dt * 14); K.c.position.z = K.pop * 0.03; K.c.scale.setScalar(1 + K.pop * 0.04); if (!K.still) { const a = K.c.rotation.x = s ? Math.sin(this.t * 8.5 - K.seed * 0.5) * 0.16 * s : 0; K.c.position.y = -K.h / 2 * Math.cos(a); K.c.position.z -= K.h / 2 * Math.sin(a); }      // (from its top edge, where the peg has it: never through the ribbon)
       if (K.warm && !K.off) { const m = h ? K.warm : K.cool; if (K.face.map !== m) K.face.map = m; } });
   }
 }
