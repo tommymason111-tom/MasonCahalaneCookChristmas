@@ -5,3 +5,7 @@ dotb 100s drive perdot 4.136 small 169 ms 277 draws 741479 triangles; without th
 dotb 115s deck perdot 4.600 small 205 ms 282 draws 918909 triangles; without the shadow picture 282 918909
 dotb 129s back perdot 4.287 small 212 ms 352 draws 1068931 triangles; without the shadow picture 352 1068931
 dotb 143s wall perdot 4.464 small 183 ms 286 draws 951709 triangles; without the shadow picture 286 951709
+dotb 154s next perdot 3.524 small 122 ms 135 draws 348681 triangles; without the shadow picture 135 348681
+dotb 164s pebble perdot 2.844 small 137 ms 197 draws 681223 triangles; without the shadow picture 197 681223
+dotb 172s far perdot 2.495 small 88 ms 104 draws 257734 triangles; without the shadow picture 104 257734
+dotb 172s PROBLEMS 1 warning sharper: strips could not be checked
