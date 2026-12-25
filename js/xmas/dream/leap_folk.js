@@ -50,7 +50,7 @@ export class SandFolk {
 
   // ---------------------------------------------------------------- each picture
   update(dt) {
-    if (!this.L.length || !(dt > 0)) return; this.t += dt; const D = this.o.driving(), car = D && D.now, me = this.g.player.head; if (car && Math.abs(D.goes || 0) > 0.5) this.aside(car, D.goes);
+    if (!this.L.length || !(dt > 0)) return; this.t += dt; const D = this.o.driving(), car = D && D.now, me = this.g.player.head; if (car && Math.abs(D.goes || 0) > 0.5 && Math.abs(car.v) < 2.2) this.aside(car, D.goes);
     for (const s of this.L) { const c = s.c, r = c.rag; this.still(c);
       if (r.mode === 'ragdoll') { if (c.habit && this.g.life) this.g.life.habits.stop(c); s.was = true; s.tries = 0; this.lie(s); this.keep(s); continue; }
       if (c.state === 'walk') continue; if (!this.idle(c) || this.o.held(c)) continue;
@@ -62,8 +62,8 @@ export class SandFolk {
   // flying, being dragged about, lying there: kept on the beach, and out of what's stood on it, a part at a time
   keep(s) { const P = this.park, H = P && P.shore; if (!P) return; for (const q of s.c.rag.list) { const p = q.body.position, v = q.body.velocity, r = Math.min(0.14, (q.radius || 0.08) * 0.8); if (!H || !H.mine(p.x, p.z)) { P.bounce(p, v, r); continue; } if (p.y > this.ground(p.x, p.z) + 2.6) continue;
     _at.x = p.x; _at.z = p.z; const g = P.good; P.good = s.good; if (H.push(_at, r) === 2) { const dx = _at.x - p.x, dz = _at.z - p.z, l = Math.hypot(dx, dz); if (l > 1e-5 && l < 1.5) { const n = (v.x * dx + v.z * dz) / l; if (n < 0) { v.x -= dx / l * n * 1.35; v.z -= dz / l * n * 1.35; } p.x = _at.x; p.z = _at.z; } } else { s.good.x = p.x; s.good.z = p.z; } P.good = g; } }
-  // you're off in the car and they're stood in front of it: everybody in the way hops to one side, all at once (drive.js waits for them)
-  aside(car, way) { const C = car.C, s = Math.sin(car.ry), k = Math.cos(car.ry), g = Math.sign(way); for (const q of this.L) { const c = q.c; if (!this.idle(c) || (q.asideT || 0) > this.t) continue; const dx = c.rag.root.x - car.x, dz = c.rag.root.z - car.z, lx = dx * k - dz * s, lz = (dx * s + dz * k) * g; if (lz < 0 || lz > C.L / 2 + 9 || Math.abs(lx) > C.W / 2 + 0.6) continue;
+  // you're off in the car and they're stood in front of it: everybody right in front of it hops to one side, all at once. (Coming at them at any speed, they've no chance: car_family.js)
+  aside(car, way) { const C = car.C, s = Math.sin(car.ry), k = Math.cos(car.ry), g = Math.sign(way); for (const q of this.L) { const c = q.c; if (!this.idle(c) || (q.asideT || 0) > this.t) continue; const dx = c.rag.root.x - car.x, dz = c.rag.root.z - car.z, lx = dx * k - dz * s, lz = (dx * s + dz * k) * g; if (lz < 0 || lz > C.L / 2 + 3.5 || Math.abs(lx) > C.W / 2 + 0.6) continue;
     q.asideT = this.t + 2.5; const H = this.g.life && this.g.life.habits; if (c.habit && H) H.stop(c); const m = (lx < 0 ? -1 : 1) * (C.W / 2 + 1.2) - lx; q.p.x = c.rag.root.x + k * m; q.p.z = c.rag.root.z - s * m; c.faceYaw = null; c.goTo(q.p.x, q.p.z, 1.6); } }
 
   // ---------------------------------------------------------------- and that's them done
