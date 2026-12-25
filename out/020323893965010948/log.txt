@@ -1,0 +1,15 @@
+j3 51s {"Z":{"lounge":[-5.37,-0.44,-7,-0.44],"hall":[-1.12,1.23,-2.51,0],"dining":[-8.38,-4.4,-14.12,-9.43],"kitchen":[-4.4,-1.4,-11.08,-7],"bed":[0.33,4.95,-11.08,-6.79],"ensuite":[-1.4,0.33,-11.08,-8.09],"bed2":[-0.44,4.95,-6.79,-2.51],"bath":[1.23,4.95,-2.51,0],"study":[-8.38,-5.37,-7,-3.52],"utility":[-8.38,-4.4,-9.43,-7],"gardenroom":[-8.38,-4.4,-17.44,-14.12],"deck":[-4.4,0.04,-17.44,-11.08],"garden":[0.04,9.35,-17.44,-11.08],"side":[4.95,9.35,-11.08,-2.2],"front":[-8.53,9.35,0,6.82],"road":[-13.2,13.2,6.82,17.38]},"q":"medium","build":"medium"}
+j3 71s frontbed draws 319 triangles 755141
+j3 73s hydrangea draws 182 triangles 450700
+j3 74s photinia draws 273 triangles 667955
+j3 76s basket draws 153 triangles 291062
+j3 77s cordy draws 214 triangles 488271
+j3 78s privetnear draws 98 triangles 141396
+j3 79s shrubs draws 119 triangles 176176
+j3 80s jasmine draws 105 triangles 158876
+j3 81s cherryup draws 111 triangles 189115
+j3 83s boxcone draws 240 triangles 612874
+j3 84s littleplant draws 234 triangles 616742
+j3 85s fartree draws 77 triangles 99102
+j3 85s memory {"geometries":471,"textures":356}
+j3 85s PROBLEMS 1 warning sharper: strips could not be checked
