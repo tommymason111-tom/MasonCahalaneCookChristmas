@@ -1,1 +1,7 @@
 fir2_b 0s python there after 0 s, cores 4
+fir2_b 29s [ b 463 923 [-0.21668682992458344, 0.18519918620586395, -0.0040929922834038734, 0.7969260215759277]
+[ done
+fir2_b 29s back b.exr 3438200
+fir2_b 29s back boughs.b.json 94
+fir2_b 29s done in 29 s
+fir2_b 29s no errors
