@@ -1,0 +1,2 @@
+hpl 41s in ["mighty",false,["walker","heli","shield","walker","squad","flyer","squad"]]
+hpl 64s no errors
