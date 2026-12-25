@@ -1,0 +1,7 @@
+PRSSPC 50s first load: most 3114 MB at 10.8s (page 1771, gpu 1133, net 70, browser 125); page alone most 1863, gpu 1133; at the end 3114 (page 1771)
+PRSSPC 50s first play: most 5443 MB at 47.5s (page 2438, gpu 2666, net 89, browser 233); page alone most 2438, gpu 2668; at the end 5442 (page 2438)
+PRSSPC 50s ready 10783 all in 24837
+PRSSPC 97s second load: most 3278 MB at 13.4s (page 1869, gpu 1135, net 76, browser 184); page alone most 2725, gpu 1135; at the end 3264 (page 1874)
+PRSSPC 97s second play: most 5096 MB at 32.0s (page 2255, gpu 2518, net 78, browser 231); page alone most 2255, gpu 2530; at the end 5089 (page 2250)
+PRSSPC 97s ready 14336 all in 18312
+PRSSPC 97s no errors
