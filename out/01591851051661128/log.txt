@@ -1,8 +1,0 @@
-wk_pc 58s here Hettie Maureen* Des* Dot* of Maureen,Des,Dot,Pam,Geoff
-wk_pc 58s Maureen: walked 155 m in 118.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 4, put elsewhere 2, not about 1.5 s
-wk_pc 58s Des: walked 120 m in 117.5 s, stood still 6.5 s (longest 6.5), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 5, put elsewhere 4, not about 2.5 s
-wk_pc 58s Dot: walked 235 m in 118.5 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 8, put elsewhere 3, not about 1.5 s
-wk_pc 58s Pam: walked 47 m in 41 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 2, put elsewhere 0, not about 79 s
-wk_pc 58s Geoff: walked 0 m in 0 s, stood still 0 s (longest 0), off the road 0 s, over the kerb 0 s (well over 0, last undefined), crossed 0, put elsewhere 0, not about 120 s
-wk_pc 58s worst step 48.1 ms, on 5
-wk_pc 58s no errors
