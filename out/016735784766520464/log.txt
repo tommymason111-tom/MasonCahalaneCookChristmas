@@ -5,3 +5,13 @@ d_chaos 27s left espressomartini 4 Pick up the ice scoop {"out":[],"fly":0,"line
 d_chaos 32s left espressomartini 6 Tip it into the shaker {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
 d_chaos 37s left espressomartini 8 Pick up the shaker {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
 d_chaos 43s left espressomartini 11 Put the ice scoop down first {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 51s left espressomartini 14 Keep pouring... {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 60s left espressomartini 17 Get the little coffee cup {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 62s left hotchocolate 3 Stand it on the brown mat {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 66s left hotchocolate 5 Open the hot chocolate tin {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 70s left hotchocolate 8 Tip it into the mug {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 76s left hotchocolate 11 Keep pouring... {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 82s left hotchocolate 14 Pick up the steel milk jug {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 86s left pinacolada 5 Push the scoop into the ice {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 93s left pinacolada 9 Push it up under the white rum {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
+d_chaos 100s left pinacolada 13 Tip it over the blender {"out":[],"fly":0,"line":false,"stream":false,"lids":[],"capsOff":0}
