@@ -1,0 +1,19 @@
+C_cost_tw 26s old programs 120, pictures 240, shapes 291, in the air -
+C_cost_tw 26s new programs 81, pictures 214, shapes 286, in the air 616
+C_cost_tw 57s    without its halos and air: old 149.3 new 5.8 -96.1%
+C_cost_tw 57s step           old: 99 draws 177827 tris, js 3.10 ms, chip 167.1 ms; new: 98 draws 177439 tris, js 2.90 ms, chip 147.1 ms; chip -12.0%
+C_cost_tw 93s    without its halos and air: old 278.9 new 287.6 3.1%
+C_cost_tw 93s street         old: 152 draws 292590 tris, js 3.20 ms, chip 283.6 ms; new: 150 draws 292168 tris, js 3.40 ms, chip 249.4 ms; chip -12.1%
+C_cost_tw 141s    without its halos and air: old 368.1 new 375.2 1.9%
+C_cost_tw 141s lounge_a       old: 235 draws 532812 tris, js 3.40 ms, chip 365.6 ms; new: 236 draws 536319 tris, js 3.50 ms, chip 383.4 ms; chip 4.9%
+C_cost_tw 185s    without its halos and air: old 407.5 new 371.8 -8.8%
+C_cost_tw 185s lounge_b       old: 237 draws 647353 tris, js 3.80 ms, chip 339.5 ms; new: 245 draws 646953 tris, js 3.70 ms, chip 386.4 ms; chip 13.8%
+C_cost_tw 248s    without its halos and air: old 597.6 new 540.3 -9.6%
+C_cost_tw 248s kitchen_a      old: 287 draws 653515 tris, js 4.50 ms, chip 513.6 ms; new: 288 draws 651953 tris, js 4.10 ms, chip 534.5 ms; chip 4.1%
+C_cost_tw 285s    without its halos and air: old 309.8 new 312.8 1.0%
+C_cost_tw 285s bed_a          old: 187 draws 347341 tris, js 3.40 ms, chip 367.6 ms; new: 182 draws 373365 tris, js 2.50 ms, chip 299.9 ms; chip -18.4%
+C_cost_tw 285s ALTOGETHER     old: 199.5 draws 441906 tris, js 3.57 ms, chip 339.5 ms; new: 199.8 draws 446366 tris, js 3.35 ms, chip 333.5 ms; chip -1.8%
+C_cost_tw 285s old programs 141
+C_cost_tw 285s new programs 142
+C_cost_tw 285s PROBLEMS 25 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

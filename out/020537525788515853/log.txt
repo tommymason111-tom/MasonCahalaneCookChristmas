@@ -1,0 +1,10 @@
+C_cost_sb 39s old programs 139, pictures 256, shapes 369, in the air -
+C_cost_sb 39s new programs 130, pictures 249, shapes 373, in the air 736
+C_cost_sb 96s    without its halos and air: old 315.5 new 334.5 6.0%
+C_cost_sb 96s step           old: 146 draws 600938 tris, js 3.30 ms, chip 337.5 ms; new: 143 draws 602840 tris, js 2.70 ms, chip 336.9 ms; chip -0.2%
+C_cost_sb 143s    without its halos and air: old 344.6 new 360.4 4.6%
+C_cost_sb 143s back           old: 319 draws 949801 tris, js 4.30 ms, chip 337.4 ms; new: 320 draws 952301 tris, js 3.80 ms, chip 346.3 ms; chip 2.6%
+C_cost_sb 170s    without its halos and air: old 229.3 new 223.7 -2.4%
+C_cost_sb 170s far            old: 109 draws 272169 tris, js 2.80 ms, chip 211.4 ms; new: 106 draws 272439 tris, js 2.50 ms, chip 194.7 ms; chip -7.9%
+C_cost_sb 218s    without its halos and air: old 446.8 new 410.7 -8.1%
+C_cost_sb 218s lounge_a       old: 208 draws 766124 tris, js 3.30 ms, chip 361.1 ms; new: 212 draws 771770 tris, js 4.10 ms, chip 389.9 ms; chip 8.0%
