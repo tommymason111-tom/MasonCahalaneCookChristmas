@@ -1,4 +1,0 @@
-ro_c 52s ok 1.5 m/s Pam: hit at 2.5/1.2, 0.1 m up, 1.6 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.1 m; worst 28 ms; said ["Merry Christmas! Mind the bumps!","You've lost a mark!","up"]
-ro_c 52s ok 6 m/s Geoff: hit at 5.3/3.7, 0.5 m up, 11.1 m along, deepest in the car 0.00, up again after 5.6 s, car went 9.1 m; worst 63 ms; said ["Are you going to the shop?","up"]
-ro_c 52s ok 20 m/s Pam: hit at 15.9/5.9, 1.8 m up, 32.0 m along, deepest in the car 0.00, up again after 7.1 s, car went 70.7 m; worst 57 ms; said ["You've lost a mark!","up"]
-ro_c 52s no errors
