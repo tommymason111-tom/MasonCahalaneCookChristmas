@@ -1,9 +1,0 @@
-icesb 7s SAYS sharper: strips could not be checked
-icesb 85s in {"walls":621,"near":48,"from":36,"asked":283,"hid":76,"ready":true} sandybay
-icesb 126s ice: 4 pieces, shown true, middles {"isBox3":true,"min":{"x":-228.49745178222656,"y":-0.09399999678134918,"z":69.09037780761719},"max":{"x":-214.888916015625,"y":-0.09399999678134918,"z":92.76040649414062}}; its picture here false
-icesb 126s from one end: the game shows it true; said to be hidden false; dots of it as in the game 13473, with nothing left out 13473, by themselves 0; 4 pieces; black dots 0 of 180000; the chip's lost false
-icesb 126s from the other end: the game shows it true; said to be hidden false; dots of it as in the game 13167, with nothing left out 13167, by themselves 0; 4 pieces; black dots 0 of 180000; the chip's lost false
-icesb 126s from one side: the game shows it true; said to be hidden false; dots of it as in the game 12753, with nothing left out 12753, by themselves 0; 4 pieces; black dots 0 of 180000; the chip's lost false
-icesb 126s from the other side: the game shows it false; said to be hidden false; dots of it as in the game 13567, with nothing left out 13567, by themselves 0; 4 pieces; black dots 0 of 180000; the chip's lost false
-icesb 126s from a corner: the game shows it true; said to be hidden false; dots of it as in the game 7678, with nothing left out 7678, by themselves 0; 4 pieces; black dots 0 of 180000; the chip's lost false
-icesb 126s PROBLEMS 1 warning sharper: strips could not be checked
