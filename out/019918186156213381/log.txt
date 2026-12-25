@@ -1,0 +1,2 @@
+LppT 9s visit 1 lisa: LET'S GO to PLAY 5385 ms; there at PLAY 8 of 8; the last 8 ms after PLAY; {"joan":8,"tommy":8,"charli":8,"karen":8,"paul":8,"michael":8,"sophie":8,"jimmy":8} left 
+LppT 9s   menu-done 0.00, models-in 0.00, level 0.21, atlas 1.49, spawns 1.81, photos 1.87, light 2.06, warmup 2.06, warm-tex 3.36, warm-refl 3.53, warm-geo 3.53, warm-frame 4.28, family 4.43, in-joan 4.43, in-tommy 4.60, in-charli 4.67, in-karen 4.74, in-paul 4.81, in-michael 4.89, in-sophie 4.95, in-jimmy 5.02, family-sent 5.08, photos-late 5.28, details 5.28, all-in 5.29, ready 5.29
