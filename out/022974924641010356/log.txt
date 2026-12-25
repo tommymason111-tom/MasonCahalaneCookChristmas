@@ -1,0 +1,228 @@
+crd4 7s SAYS sharper: strips could not be checked
+crd4 60s medium suit put on 15 s in; seconds after that: {"suit":"0.0","clock":"0.0","powers":"4.4","first bad guy":"4.5","army":"5.6","five":"6.0"}; now 8 bad, round run, broke false, warmed going, stages files 0, mighty 824, bad guys 11586, shaders 4396; pictures 2757, usual 7.1 one in 100 25.6
+crd4 60s -15.88 ready hero: specks+hero: rings begin
+    -15.87 sh:hero: specks+hero: rings has it
+    -15.87 sh:hero: light and wind waits behind hero: specks+hero: rings, 1
+    -15.78 sh:hero: specks+hero: rings asked, now made?
+    -15.78 sh:hero: light and wind has it
+    -15.73 sh:hero: specks+hero: rings made
+    -15.73 ready hero: specks+hero: rings shaders
+    -15.73 ready hero: specks+hero: rings pictures
+    -15.73 ready hero: specks+hero: rings batching
+    -15.70 sh:hero: light and wind asked, now made?
+    -15.66 sh:hero: light and wind made
+    -12.32 ready suit: ahead begin
+    -12.32 sh:suit: ahead has it
+    -10.69 sh:parked cars: outsides+Mesh+Mesh waits behind suit: ahead, 1
+    -9.38 sh:suit: ahead asked, now made?
+    -9.38 sh:parked cars: outsides+Mesh+Mesh has it
+    -9.35 sh:suit: ahead made
+    -7.62 sh:extras pop-up waits behind parked cars: outsides+Mesh+Mesh, 1
+    -7.20 ready suit: ahead shaders
+    -5.97 sh:parked cars: outsides+Mesh+Mesh asked, now made?
+    -5.97 sh:extras pop-up has it
+    -5.92 sh:parked cars: outsides+Mesh+Mesh made
+    -5.25 sh:extras pop-up asked, now made?
+    -5.22 sh:extras pop-up made
+    -5.05 ready suit: ahead pictures
+    -5.05 ready suit: ahead batching
+    -5.05 robots begin
+    -4.81 robots files
+    -4.80 ready robots: this way begin
+    -4.80 sh:robots: this way has it
+    -4.80 ready robots: bolts+robots: lumps begin
+    -4.80 sh:robots: bolts+robots: lumps waits behind robots: this way, 1
+    -4.35 ready clatterjacks+clatterjacks: cut begin
+    -4.35 sh:clatterjacks+clatterjacks: cut waits behind robots: this way, 2
+    -3.04 sh:robots: this way asked, now made?
+    -3.04 sh:robots: bolts+robots: lumps has it
+    -2.99 sh:robots: this way made
+    -2.99 ready robots: this way shaders
+    -2.99 ready robots: this way pictures
+    -2.99 ready robots: this way batching
+    -2.99 robots P
+    0.01 ready the rest of the town begin
+    0.01 sh:the rest of the town waits behind robots: bolts+robots: lumps, 2
+    1.87 sh:robots: bolts+robots: lumps asked, now made?
+    1.87 sh:clatterjacks+clatterjacks: cut has it
+    1.94 sh:robots: bolts+robots: lumps made
+    3.04 ready robots: bolts+robots: lumps shaders
+    3.04 ready robots: bolts+robots: lumps pictures
+    3.04 ready robots: bolts+robots: lumps batching
+    3.04 robots S
+    3.19 sh:clatterjacks+clatterjacks: cut asked, now made?
+    3.19 sh:the rest of the town has it
+    3.19 sh:the rest of the town asked, now made?
+    3.23 sh:clatterjacks+clatterjacks: cut made
+    3.23 sh:the rest of the town made
+    3.23 ready the rest of the town shaders
+    3.23 ready the rest of the town pictures
+    3.23 ready the rest of the town batching
+    3.98 ready clatterjacks+clatterjacks: cut shaders
+    3.98 ready clatterjacks+clatterjacks: cut pictures
+    3.98 ready clatterjacks+clatterjacks: cut batching
+    4.32 robots F
+    4.43 robots there
+    4.74 ready army: under their boots begin
+    4.74 sh:army: under their boots has it
+    4.75 ready army: tracers+army: canisters begin
+    4.75 sh:army: tracers+army: canisters waits behind army: under their boots, 1
+    4.78 sh:army: under their boots asked, now made?
+    4.78 sh:army: tracers+army: canisters has it
+    4.86 sh:army: under their boots made
+    4.86 ready army: under their boots shaders
+    4.90 sh:army: tracers+army: canisters asked, now made?
+    4.90 ready army: under their boots pictures
+    4.90 ready army: under their boots batching
+    4.95 sh:army: tracers+army: canisters made
+    4.97 ready army: tracers+army: canisters shaders
+    4.97 ready army: tracers+army: canisters pictures
+    4.97 ready army: tracers+army: canisters batching
+    5.21 ready army+army: cut begin
+    5.21 sh:army+army: cut has it
+    5.37 sh:army+army: cut asked, now made?
+    5.41 sh:army+army: cut made
+    5.48 ready army+army: cut shaders
+    5.48 ready army+army: cut pictures
+    5.48 ready army+army: cut batching
+    5.97 ready army: fire and smoke begin
+    5.97 sh:army: fire and smoke has it
+    6.01 sh:army: fire and smoke asked, now made?
+    6.06 sh:army: fire and smoke made
+    6.06 ready army: fire and smoke shaders
+    6.06 ready army: fire and smoke pictures
+    6.06 ready army: fire and smoke batching
+    6.17 ready clatterjacks+clatterjacks: cut begin
+    6.17 sh:clatterjacks+clatterjacks: cut has it
+    6.27 sh:clatterjacks+clatterjacks: cut asked, now made?
+    6.33 sh:clatterjacks+clatterjacks: cut made
+    6.39 ready clatterjacks+clatterjacks: cut shaders
+    6.39 ready clatterjacks+clatterjacks: cut pictures
+    6.39 ready clatterjacks+clatterjacks: cut batching
+    13.87 ready ++++++++ begin
+    13.87 sh:Mesh+Mesh+Mesh has it
+    14.84 ready suit: ahead begin
+    14.84 sh:suit: ahead waits behind Mesh+Mesh+Mesh, 1
+    18.35 sh:Mesh+Mesh+Mesh asked, now made?
+    18.35 sh:suit: ahead has it
+    18.38 sh:Mesh+Mesh+Mesh made
+    18.60 ready round: the board begin
+    18.60 sh:round: the board waits behind suit: ahead, 1
+    18.96 sh:suit: ahead asked, now made?
+    18.96 sh:round: the board has it
+    18.96 sh:round: the board asked, now made?
+    18.99 sh:suit: ahead made
+    18.99 sh:round: the board made
+    18.99 ready round: the board shaders
+    22.68 ready suit: ahead shaders
+    23.12 ready round: the board pictures
+    23.12 ready round: the board batching
+    23.12 ready round: the pointer begin
+    23.12 sh:round: the pointer has it
+    23.38 ready ++++++++ shaders
+    23.38 ready ++++++++ pictures
+    23.38 ready ++++++++ batching
+    23.85 sh:the tiny mince pie waits behind round: the pointer, 1
+    waits in the first 12 s: [{"n":40,"first":5744.899999991059,"owed":5232.69999999553},{"late":9,"turning":191,"both":6}]
+    0.04 waited 4386 took 64.9 HIS  q14 c0 
+    0.26 waited 4612 took 21.6 HIS  q13 c0 
+    0.43 waited 9615 took 22.1 -  q13 c0 
+    0.58 waited 4927 took 38.4 HIS  q12 c0 
+    0.90 waited 3935 took 52.1 HIS  q12 c0 
+    1.24 waited 1504 took 34.8 HIS  q12 c0 
+    1.58 waited 10521 took 28.7 -  q11 c0 
+    1.87 waited 974 took 34.2 HIS  q12 c0 turn@pace@47 < favour@pace@49
+    2.23 waited 987 took 31.1 HIS  q12 c0 turn@pace@47 < favour@pace@49
+    2.53 waited 655 took 28.9 HIS  q12 c0 turn@pace@47 < favour@pace@49
+    2.89 waited 9924 took 26.2 -  q12 c0 
+    3.04 waited 1099 took 20.6 HIS  q11 c0 turn@pace@47 < favour@pace@49
+    3.19 waited 658 took 19.2 HIS  q10 c0 turn@pace@47 < favour@pace@49
+    3.35 waited 126 took 20.3 HIS  q11 c0 turn@pace@47 < favour@pace@49
+    3.66 waited 9587 took 27.2 -  q11 c0 
+    3.98 waited 626 took 31.6 HIS  q11 c0 turn@pace@47 < favour@pace@49
+    4.31 waited 323 took 28.6 HIS  q13 c0 turn@pace@47 < favour@pace@49
+    4.58 waited 313 took 23.4 HIS  q17 c0 turn@pace@47 < favour@pace@49
+    4.91 waited 10816 took 37.6 -  q21 c0 
+    5.27 waited 972 took 25.6 HIS  q26 c0 turn@pace@47 < favour@pace@49
+    5.49 waited 1167 took 32.2 HIS  q29 c0 turn@pace@47 < favour@pace@49
+    5.73 waited 1374 took 37.9 HIS  q30 c0 turn@pace@47 < favour@pace@49
+    6.03 waited 11772 took 35.5 -  q31 c0 
+    6.33 waited 1948 took 41.4 HIS  q42 c0 turn@pace@47 < favour@pace@49
+    6.65 waited 11875 took 72.4 -  q45 c0 
+    7.15 waited 2749 took 31.1 HIS  q45 c0 turn@pace@47 < favour@pace@49
+    7.39 waited 12112 took 14.2 -  q46 c0 
+    7.67 waited 2924 took 32.3 HIS  q45 c0 turn@pace@47 < favour@pace@49
+    7.94 waited 12325 took 29.7 -  q44 c0 
+    8.16 waited 3371 took 24.0 HIS  q44 c0 turn@pace@47 < favour@pace@49
+    8.36 waited 9995 took 83.6 -  q44 c0 
+    8.82 waited 3962 took 36.9 HIS  q43 c0 turn@pace@47 < favour@pace@49
+    9.38 waited 8954 took 32.7 -  q43 c0 turn@pace@47 < picture@pace@48 < pause@main@223 < Module.sharpen@surfaces@106
+    10.75 waited 5800 took 20.4 HIS  q42 c0 turn@pace@47 < favour@pace@49
+    11.10 waited 9487 took 20.6 -  q41 c0 turn@pace@47 < step@pace@56 < shapeSoon@moves@64 < Life.update@life@247
+    11.26 waited 6050 took 29.0 HIS  q41 c0 turn@pace@47 < favour@pace@49
+    11.46 waited 8573 took 24.1 -  q42 c0 turn@pace@47 < step@pace@56 < Made.shape@made@27 < ahead@antics_props@113
+    11.64 waited 6431 took 30.7 HIS  q41 c0 turn@pace@47 < favour@pace@49
+    11.82 waited 8160 took 23.6 -  q41 c0 turn@pace@47 < picture@pace@48 < early@early@63 < SeeIn.first@seein@65
+    12.00 waited 6794 took 24.7 HIS  q40 c0 turn@pace@47 < favour@pace@49
+    12.15 waited 7718 took 19.5 -  q40 c0 turn@pace@47 < picture@pace@48 < Sky.more@sky@20 < Sky.rest@sky@18
+    12.31 waited 7103 took 27.3 HIS  q39 c0 turn@pace@47 < favour@pace@49
+    12.48 waited 8013 took 4.8 -  q39 c0 turn@pace@47 < picture@pace@48 < Round.ready@round@120
+    12.59 waited 7377 took 0.5 HIS  q38 c0 turn@pace@47 < favour@pace@49
+    12.64 waited 7730 took 31.2 -  q38 c0 turn@pace@47 < step@pace@56 < getData@piccache@128 < Ragdoll._loadModel@ragdoll@494
+    12.85 waited 7570 took 0.1 HIS  q38 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 7435 took 0.0 HIS  q37 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 7415 took 0.1 HIS  q36 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 7375 took 0.0 HIS  q35 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 7341 took 0.0 HIS  q34 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 7309 took 0.0 HIS  q33 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 7278 took 0.0 HIS  q32 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6987 took 0.0 HIS  q31 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6880 took 0.1 HIS  q30 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6687 took 0.0 HIS  q29 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6687 took 0.0 HIS  q28 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6687 took 0.0 HIS  q27 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6687 took 0.0 HIS  q26 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6685 took 0.0 HIS  q25 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6668 took 0.0 HIS  q24 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6632 took 0.1 HIS  q23 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6580 took 0.0 HIS  q22 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6546 took 0.0 HIS  q21 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6524 took 0.0 HIS  q20 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6497 took 0.0 HIS  q19 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6465 took 0.0 HIS  q18 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6427 took 0.0 HIS  q17 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6389 took 0.0 HIS  q16 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 6358 took 0.0 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    12.85 waited 1536 took 1.7 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    12.91 waited 6848 took 35.0 -  q14 c0 turn@pace@47 < picture@pace@48 < pause@main@223 < rest@sharper@24
+    13.16 waited 680 took 35.7 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    13.39 waited 6312 took 0.8 -  q15 c0 turn@pace@47 < picture@pace@48 < pause@main@223 < Module.sharpen@things@171
+    13.49 waited 819 took 30.2 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    13.69 waited 6423 took 28.6 -  q15 c0 turn@pace@47 < picture@pace@48 < MincePie.load@mincepie@45 < Extras.load@extras@36
+    13.87 waited 1018 took 30.5 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    14.09 waited 6688 took 25.0 -  q15 c0 turn@pace@47 < picture@pace@48 < Ragdoll.pause@main@223 < pace@npc@38
+    14.30 waited 1143 took 28.4 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    14.52 waited 6551 took 41.6 -  q15 c0 turn@pace@47 < step@pace@56 < stoodAt@hung@20 < Hung.load@hung@45
+    14.84 waited 1345 took 27.8 HIS  q14 c0 turn@pace@47 < favour@pace@49
+    15.19 waited 6824 took 29.4 -  q14 c0 turn@pace@47 < picture@pace@48 < Driving.ahead@drive@195
+    15.40 waited 1531 took 36.6 HIS  q14 c0 turn@pace@47 < favour@pace@49
+    15.75 waited 6363 took 35.2 -  q14 c0 turn@pace@47 < picture@pace@48 < pause@main@223 < Module.sharpen@surfaces@106
+    16.10 waited 1800 took 40.2 HIS  q14 c0 turn@pace@47 < favour@pace@49
+    17.52 waited 6348 took 25.1 -  q14 c0 turn@pace@47 < step@pace@56 < shapeSoon@moves@64 < Life.update@life@247
+    18.34 waited 2939 took 2.6 HIS  q14 c0 turn@pace@47 < favour@pace@49
+    18.41 waited 6946 took 25.3 -  q14 c0 turn@pace@47 < step@pace@56 < ahead@antics_props@113 < Antics.get@antics@41
+    18.60 waited 2492 took 26.3 HIS  q14 c0 turn@pace@47 < favour@pace@49
+    18.78 waited 6953 took 25.5 -  q14 c0 turn@pace@47 < picture@pace@48 < early@early@63 < SeeIn.first@seein@65
+    18.96 waited 609 took 29.3 HIS  q13 c0 turn@pace@47 < favour@pace@49
+    19.19 waited 7036 took 24.4 -  q15 c0 turn@pace@47 < picture@pace@48 < Kit.load@kit@37 < Sky.more@sky@20
+    19.65 waited 1269 took 23.8 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    21.32 waited 8676 took 20.9 -  q15 c0 turn@pace@47 < step@pace@56 < slowly@pace@57 < Object.some@piccache@46
+    22.68 waited 3686 took 0.6 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    22.95 waited 9968 took 25.3 -  q14 c0 turn@pace@47 < picture@pace@48 < pause@main@223 < rest@sharper@24
+    23.12 waited 4125 took 26.9 HIS  q15 c0 turn@pace@47 < favour@pace@49
+    23.31 waited 9920 took 1.0 -  q15 c0 turn@pace@47 < picture@pace@48 < pause@main@223 < rest@sharper@24
+    23.38 waited 3734 took 29.6 HIS  q14 c0 turn@pace@47 < favour@pace@49
+    23.85 waited 10153 took 27.7 -  q13 c0 turn@pace@47 < picture@pace@48 < MincePie.load@mincepie@45 < Extras.load@extras@36
+    24.11 waited 1434 took 32.8 HIS  q13 c0 turn@pace@47 < favour@pace@49
+    24.32 waited 10234 took 28.2 -  q13 c0 turn@pace@47 < picture@pace@48 < Ragdoll.pause@main@223 < pace@npc@38
+crd4 60s PROBLEMS 1 warning sharper: strips could not be checked
