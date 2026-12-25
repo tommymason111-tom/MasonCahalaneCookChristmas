@@ -8,3 +8,10 @@ cbefore4 75s ecosport f34 draws 192 triangles 646659
 cbefore4 76s ecosport side draws 166 triangles 554936
 cbefore4 78s ecosport r34 draws 139 triangles 570198
 cbefore4 80s ecosport grille draws 148 triangles 469241
+cbefore4 82s ecosport wheel draws 286 triangles 821673
+cbefore4 83s juke f34 draws 191 triangles 630809
+cbefore4 84s juke side draws 165 triangles 539096
+cbefore4 86s juke r34 draws 139 triangles 557364
+cbefore4 88s juke grille draws 150 triangles 453842
+cbefore4 89s juke wheel draws 286 triangles 815227
+cbefore4 89s PROBLEMS 1 warning sharper: strips could not be checked

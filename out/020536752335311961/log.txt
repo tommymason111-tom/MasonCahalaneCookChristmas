@@ -6,3 +6,6 @@ ny_dv 62s time ["night",0.55,1,1]
 ny_dv 82s h tw_liv night draws 349 triangles 1267567 mid 349,1267571 {"walls":534,"near":48,"from":81,"asked":183,"hid":21,"ready":true}
 ny_dv 82s v tw_liv night draws 194 triangles 456701 
 ny_dv 83s time ["night",0.55,1,1]
+ny_dv 106s h tw_kit night draws 360 triangles 1437881 mid 362,1437885 {"walls":534,"near":48,"from":81,"asked":182,"hid":15,"ready":true}
+ny_dv 106s v tw_kit night draws 187 triangles 474372 
+ny_dv 106s time ["day",0,0,0]
