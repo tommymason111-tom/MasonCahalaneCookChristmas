@@ -1,1 +1,10 @@
 lt_sandybay_sun_1 0s python there after 0 s, cores 4
+lt_sandybay_sun_1 323s [   4.8] thin 31155 milky 0
+[   4.8] house 497965
+[   4.8] lit by ['sun'] 1
+[ 156.4] flat things lit (800, 2048, 3)
+[ 321.7] air lit 192619
+lt_sandybay_sun_1 323s back sun_1_air.npz 1580865
+lt_sandybay_sun_1 323s back sun_1_flat.npz 998336
+lt_sandybay_sun_1 323s done in 323 s
+lt_sandybay_sun_1 323s no errors
