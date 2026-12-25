@@ -1,0 +1,7 @@
+mv6u_sandybay 77s in quest
+mv6u_sandybay 100s NOT  op-letterbox letterbox {"free":21,"tried":4,"did":null,"last":"lit true held true went 0.00","d":0.27}
+mv6u_sandybay 103s NOT  op-doorbell button {"free":23,"tried":4,"did":null,"last":"lit true held false went 0.00","d":0.87}
+mv6u_sandybay 104s ok   op-santapost sign {"free":32,"tried":1,"did":"pushed","last":"lit true held false went 0.02","d":0.54}
+mv6u_sandybay 105s ok   wheelie-bin wheelie bin {"free":39,"tried":1,"did":"pushed","last":"lit true held false went 1.00","d":0.65}
+mv6u_sandybay 107s ok   sb-pedalbin bin lid {"free":23,"tried":1,"did":"lit true held true went 0.51","last":"lit true held true went 0.51","d":0.69}
+mv6u_sandybay 110s NOT  sb-pedalbin pedal {"free":22,"tried":4,"did":null,"last":"lit true held false went 0.00","d":0.79}
