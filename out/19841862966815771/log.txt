@@ -1,3 +1,5 @@
 tniphone 18s SAYS sharper: strips could not be checked
 tniphone 39s module {"got":false,"st":"no talk","asks":0,"joan":true}
 tniphone 49s label {"t":false,"st":"no talk"}
+tniphone 99s chip at null
+tniphone 109s talk {"on":false,"st":"no talk","first":null,"most":0}

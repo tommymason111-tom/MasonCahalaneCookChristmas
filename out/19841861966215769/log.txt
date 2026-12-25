@@ -3,3 +3,27 @@ tnpc 46s label {"t":0,"st":{"st":"off","on":true,"able":false,"ear":false,"chip"
 tnpc 67s chip at {"x":0,"y":0,"width":170.953125,"height":44}
 tnpc 68s talk {"on":0.5,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"💬 Nan’s talking","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":"3.4"},"first":{"opening":"Hello, Tommy, my love!","who":"Tommy","who_note":"Tommy is your grandson.","house":"your park home at Sandy Bay"},"most":1}
 tnpc 71s heard {"t":2.6,"loud":12,"hush":15,"said":["Hello, Tommy, my love!","Dinner's at two, love."],"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"💬 Nan’s talking","mic":1,"asks":1,"line":1,"n":1,"log":"","bub":"3.4"}}
+tnpc 78s own line while on {"a":false,"b":true,"lines":[[77.3,"Ooh, is that for me?","off"]]}
+tnpc 82s knock {"down":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":1,"line":0,"n":1,"log":"end: paused","bub":0},"en":[],"up":3.5,"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"💬 Nan’s talking","mic":1,"asks":2,"line":1,"n":2,"log":"end: paused","bub":"3.3"},"en2":[true]}
+tnpc 88s look away {"t":5.2,"st":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":2,"line":0,"n":2,"log":"end: paused | end: left","bub":"0.3"}}
+tnpc 90s kept line after [[81.7,"Ooh! What was that for, love?","opening"],[84.4,"Dinner's at two, love.","on"],[87.4,"Dinner's at two, love.","on"]]
+tnpc 92s pause {"on":1,"now":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":3,"line":0,"n":3,"log":"end: paused | end: left | end: paused","bub":"0.3"},"s":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":3,"line":0,"n":3,"log":"end: paused | end: left | end: paused","bub":"0.3"}}
+tnpc 95s hidden {"on":0,"s":{"st":"off","on":true,"able":true,"ear":false,"chip":"","mic":0,"asks":4,"line":0,"n":4,"log":"end: paused | end: left | end: paused | end: hidden","bub":"0.3"}}
+tnpc 103s B {"on":1.1,"off":{"st":"off","on":false,"able":false,"ear":false,"chip":"🔇 Nan can’t hear you","mic":0,"asks":5,"line":0,"n":5,"log":"end: left | end: paused | end: hidden | end: switched off","bub":"0.1"},"kept":"0","still":{"st":"off","on":false,"able":false,"ear":false,"chip":"🔇 Nan can’t hear you","mic":0,"asks":5,"line":0,"n":5,"log":"end: left | end: paused | end: hidden | end: switched off","bub":0},"st":{"st":"on","on":true,"able":true,"ear":true,"chip":"💬 Nan’s talking","mic":1,"asks":6,"line":1,"n":6,"log":"end: left | end: paused | end: hidden | end: switched off","bub":"3.4"}}
+tnpc 111s drop halfway {"s":{"st":"bye","on":true,"able":false,"ear":false,"chip":"💬 Nan’s talking","mic":0,"asks":6,"line":0,"n":6,"log":"end: hidden | end: switched off | closed 1006  | failed: line","bub":"3.1"},"after":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":6,"line":0,"n":6,"log":"end: switched off | closed 1006  | failed: line | end: line","bub":"2.0"},"lines":[[104.2,"Dinner's at two, darlings. Try not to fi","off"]],"rest":115186,"tried":0}
+tnpc 128s line limit {"op":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":7,"line":0,"n":7,"log":"end: line | closed 1008 This agent has reached its daily conversation limit | failed: limit | end: limit","bub":0},"st":{"st":"off","on":true,"able":false,"ear":false,"chip":"","mic":0,"asks":7,"line":0,"n":7,"log":"end: line | closed 1008 This agent has reached its daily conversation limit | failed: limit | end: limit","bub":0},"lines":[],"rest":3588,"toast":false,"tried":0}
+tnpc 136s line refuse FAILED page.evaluate: Target crashed 
+tnpc 136s line slow FAILED page.evaluate: Target crashed 
+tnpc 136s ten times FAILED page.evaluate: Target crashed 
+tnpc 136s sess FAILED page.evaluate: Target crashed 
+tnpc 136s again FAILED page.evaluate: Target crashed 
+tnpc 136s change house FAILED page.evaluate: Target crashed 
+tnpc 136s PROBLEMS 7 CRASH
+   line refuse
+   line slow
+   ten times
+   sess
+   again
+   change house
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
