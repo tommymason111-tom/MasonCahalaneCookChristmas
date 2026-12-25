@@ -1,0 +1,26 @@
+flight1 17s karen:sandybay:hangry: button at 2 s, title 1500 ms, last card at 9527; IN 405 ms after the last card, 8 there
+flight1 17s    TITLE: 1502 ms, fair 1465 (ran 1200, stood in line 37; graphics ran 1626, in line 79)
+flight1 17s    CARDS: 9511 ms, fair 9130 (ran 4055, stood in line 381; graphics ran 11285, in line 2292)
+flight1 17s    AFTER THE LAST: 381 ms, fair 374 (ran 243, stood in line 7; graphics ran 259, in line 27)
+flight1 17s    FIRST SECONDS: 3075 ms, fair 3043 (ran 1686, stood in line 32; graphics ran 2116, in line 113)
+flight1 17s    marks: menu-done -3049, models-in -3045, hall -2962, hall-made -2810, hall-hands -1950, hall-up -1546, level -1432, vr-click 4, vr-session 7, hall-all 38, atlas 1511, spawns 1597, photos 1647, light 2290, warmup 2290, family-ahead 2294, details 2303, warm-tex 5355, warm-refl 6803, warm-geo 6803, warm-frame 7671, made 7686, waiting 7686, chosen 7686, family 7687, in-joan 7687, in-lisa 7691, in-tommy 7692, in-charli 7853, in-paul 7854, in-michael 7858, in-sophie 7858, in-jimmy 7859, photos-late 7860, all-in 7861, ready 7862, left-done 7909, walls 8026, sent 8677, go 9189, ready 9190, nearly 9544, rehearsed 9879, vr-frame 9881
+flight1 17s    choosing: 513 pictures, gap middle 17 1in20 40 worst 94, over 50: 10 over 100: 0; own middle 0.8
+flight1 17s    lights: 17 pictures, gap middle 24 1in20 51 worst 51, over 50: 1 over 100: 0; own middle 0.8
+flight1 17s    house: 146 pictures, gap middle 19 1in20 34 worst 55, over 50: 2 over 100: 0; own middle 8.6
+flight1 17s    own in the house, each half second: 9.1 8.9 9.5 9.2 7.2 7.4
+flight1 36s karen:tewkes:hangry: button at 1 s, title 1500 ms, last card at 9487; IN 2901 ms after the last card, 8 there
+flight1 36s    TITLE: 1502 ms, fair 1477 (ran 1076, stood in line 25; graphics ran 1505, in line 61)
+flight1 36s    CARDS: 9489 ms, fair 9186 (ran 4804, stood in line 303; graphics ran 7483, in line 1323)
+flight1 36s    AFTER THE LAST: 2885 ms, fair 2790 (ran 1343, stood in line 95; graphics ran 3433, in line 782)
+flight1 36s    FIRST SECONDS: 3064 ms, fair 3020 (ran 1730, stood in line 44; graphics ran 1790, in line 213)
+flight1 36s    marks: menu-done -2811, models-in -2808, hall -2694, hall-made -2573, hall-hands -1769, hall-up -1526, level -1170, vr-click 3, vr-session 5, hall-all 7, atlas 1725, spawns 1807, photos 1844, light 2477, warmup 2477, family-ahead 2481, details 2490, warm-tex 4663, warm-refl 6027, warm-geo 6027, warm-frame 6312, level 6589, atlas 8070, spawns 8123, photos 8140, light 8264, warmup 8265, family-ahead 8267, details 8269, go 9216, warm-tex 10020, warm-refl 10613, warm-geo 10613, warm-frame 11032, made 11044, waiting 11044, chosen 11044, family 11045, in-joan 11045, in-lisa 11048, in-tommy 11049, in-charli 11054, in-paul 11063, in-michael 11064, in-sophie 11064, in-jimmy 11065, photos-late 11065, all-in 11067, ready 11068, ready 11072, left-done 11113, walls 11186, sent 11397, nearly 12282, rehearsed 12282, vr-frame 12290
+flight1 36s    choosing: 552 pictures, gap middle 17 1in20 34 worst 58, over 50: 4 over 100: 0; own middle 0.7
+flight1 36s    lights: 139 pictures, gap middle 18 1in20 43 worst 78, over 50: 2 over 100: 0; own middle 0.7
+flight1 36s    house: 147 pictures, gap middle 18 1in20 33 worst 53, over 50: 2 over 100: 0; own middle 8.7
+flight1 36s    own in the house, each half second: 10.0 8.4 8.6 8.1 8.5 8.5
+flight1 36s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:34979/js/pace.js?v=38d22b1d50:29:43)
+    at turn (http://localhost:34979/js/pace.js?v=38d22b1d50:30:89)
+    at async drawAside (http://localhost:34979/j
