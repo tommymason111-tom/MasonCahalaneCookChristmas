@@ -8,3 +8,11 @@ s0iphone 31s kitchen_b 2264
 s0iphone 33s dining 1667
 s0iphone 35s hall 1869
 s0iphone 37s entry 1586
+s0iphone 38s red 1492
+s0iphone 40s red_b 1820
+s0iphone 41s yellow 1452
+s0iphone 43s yellow_b 1462
+s0iphone 44s bath 1437
+s0iphone 46s ensuite 1292
+s0iphone 47s tree 1358
+s0iphone 47s PROBLEMS 2 warning sharper: strips could not be checked
