@@ -122,7 +122,7 @@ class Local extends SquadMember {
   lost() { if (this.have) this.N.drop(this); this.waveT = this.holdT = 0; this.shot = null; this.crouchK = 0; }
   // ---- every picture
   update(dt, ctx) {
-    this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); super.update(dt, ctx); const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
+    this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); super.update(dt, ctx); if (this.rideT > 0 && this.bubble) this.bubble.material.opacity = 0; else if (this.bubble && this.bubble.material.opacity === 0) this.bubble.material.opacity = 1; const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
     // (nobody starts getting up while they're still going through the air; a ray gun's lot come back up a few times first)
     if (this.flewT > 0) { this.flewT -= dt; const r = this.rag, q = r.parts.pelvis.body; if (this.state !== 'ko') { this.flewT = 0; this.boings = 0; } else { if (r.speed() > 1.6) this.stateT = Math.min(this.stateT, 0.9); if (this.boings > 0 && this.stateT > 0.2 && q.velocity.y < 0.4 && q.position.y - (F ? F(p.x, p.z) || 0 : 0) < 0.36) { const k = [0.42, 0.62, 0.85][--this.boings]; sfx('boing', p, 0.4 + k * 0.5); for (const b of r.list) { b.body.velocity.y = Math.max(b.body.velocity.y, 6 * k); b.body.velocity.x *= 0.9; b.body.velocity.z *= 0.9; } } } }
     // (coming down: a thud, whatever's on the ground flying up, and an oof; then a groan or two, lying there; and a grunt getting up)
