@@ -1,0 +1,3 @@
+ea 115s in it at 7.7 s (10 goes), stolen true, everybody in false, in so far 6
+ea 115s everybody in at 11.3, began at 40.1, to fetch 0 of 8, stage go, phase on, ready true, still in it true
+ea 115s PROBLEMS 1 warning sharper: strips could not be checked
