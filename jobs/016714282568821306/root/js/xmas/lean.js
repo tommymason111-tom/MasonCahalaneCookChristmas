@@ -41,8 +41,7 @@ export class Lean {
   step() {
     const p = this.p, rig = p.rig, cam = p.camera, stick = this.stick; this.stick = false; if (p.seat || p.seatAnim) { this.forget(); return; }
     rig.updateMatrixWorld(true); cam.getWorldPosition(_h); if (p.zoomLean > 0.001) _h.addScaledVector(_f.set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(_q)), -p.zoomLean);
-    const over = p.leap.on ? p.leap : null, e = rig.matrixWorld.elements, l = cam.parent === rig ? _f.copy(cam.position) : rig.worldToLocal(_f.copy(_h)), hx = _h.x, hz = _h.z; this.y = _h.y - Math.max(0, p.jumpY || 0) * (p.scale || 1);      // (how high your eyes are stood up: jumping doesn't put a cupboard over your head in front of you)
-   
+    const over = p.leap.on ? p.leap : null, e = rig.matrixWorld.elements, l = cam.parent === rig ? _f.copy(cam.position) : rig.worldToLocal(_f.copy(_h)), hx = _h.x, hz = _h.z; this.y = _h.y;
     if (p.ghost) { const B = p.room && (p.room.outer || p.room.bounds); if (B) { _h.x = Math.min(B.x1 - 0.2, Math.max(B.x0 + 0.2, hx)); _h.z = Math.min(B.z1 - 0.2, Math.max(B.z0 + 0.2, hz)); rig.position.x += _h.x - hx; rig.position.z += _h.z - hz; } this.at(_h.x, _h.z); this.keep(l); this.see(false, false); return; }
     // how much of it was you, and how much was the room being moved (the stick, a knock, a slide down off a wall)
     const ux = l.x - this.l.x, uy = l.y - this.l.y, uz = l.z - this.l.z, dx = hx - this.hx - (e[0] * ux + e[4] * uy + e[8] * uz), dz = hz - this.hz - (e[2] * ux + e[6] * uy + e[10] * uz), D = Math.hypot(dx, dz);
