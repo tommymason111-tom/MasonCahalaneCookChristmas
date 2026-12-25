@@ -224,8 +224,17 @@ export class Walls {
     if (!same) { r.g = o.geometry; r.v = t.version; r.n = I.length; for (let i = 0; i < 16; i++) r.e[i] = e[i]; r.b.makeEmpty(); for (let i = 0; i < I.length; i++) { if (I[i].active === false) continue; o.getMatrixAt(i, _m); if (Math.abs(_m.determinant()) < 1e-15) continue; const b = o.getBoundingBoxAt(I[i].geometryIndex, _box); if (b) r.b.union(b.applyMatrix4(_m)); } if (!r.b.isEmpty()) r.b.applyMatrix4(o.matrixWorld).expandByScalar(0.15); }
     return !r.b.isEmpty() && this.hidesBox(r.b);
   }
+  // (and from up above the roof, each of them on its own: three.js has just listed which of its bits are in view, and the ones under the tiles are taken off that list)
+  thin(o, r) {
+    const t = o._matricesTexture, I = o._instanceInfo; if (!t || !I || I.length > 900 || !(o.perObjectFrustumCulled || o.sortObjects)) return false; const e = o.matrixWorld.elements, L = r.each || (r.each = []); let same = r.ev === t.version && r.eg === o.geometry; for (let i = 0; same && i < 16; i++) if (r.ee[i] !== e[i]) same = false;
+    if (!same) { L.length = 0; r.ev = t.version; r.eg = o.geometry; r.ee = e.slice(); }
+    const n = o._multiDrawCount, S = o._multiDrawStarts, C = o._multiDrawCounts, A = o._indirectTexture.image.data; let k = 0;
+    for (let i = 0; i < n; i++) { const j = A[i], g = I[j].geometryIndex; let q = L[j]; if (!q || q.g !== g) { q = L[j] = { g, b: new THREE.Box3() }; const b = o.getBoundingBoxAt(g, _box); if (b) { o.getMatrixAt(j, _m); q.b.copy(b).applyMatrix4(_m.premultiply(o.matrixWorld)).expandByScalar(0.06); } }
+      if (!q.b.isEmpty() && this.hidesBox(q.b)) continue; S[k] = S[i]; C[k] = C[i]; A[k++] = j; }
+    o._multiDrawCount = k; return k === 0;
+  }
   look(o, m, r) {
-    if (o.isBatchedMesh) return o._multiDrawCount === 0 || this.behind.length > 0 && LOTS.test(o.name) && this.hidesLot(o, r);      // (it's just looked at which of its own bits are in view, and none are)
+    if (o.isBatchedMesh) return o._multiDrawCount === 0 || LOTS.test(o.name) && (this.behind.length > 0 && this.hidesLot(o, r) || this.over.length > 0 && this.thin(o, r));      // (it's just looked at which of its own bits are in view, and none are)
     if (o.isSkinnedMesh) { const w = o.matrixWorld.elements; if (w[12] || w[14]) return false;      // (drawn somewhere other than where they stand: dream/riders.js)
       const b = o.boundingSphere && o.boundingSphere.box; return !!b && o.frustumCulled && !b.isEmpty() && this.hidesBox(b); }
     const own = Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile'); if (m.isShaderMaterial || (own && !o.frustumCulled)) return false;      // (its own shader could put it anywhere)
