@@ -1,9 +1,0 @@
-c1_sky_4 0s python there after 0 s, cores 4
-c1_sky_4 493s [   0.8] house 335847
-[   0.8] lit by ['sky'] 9
-[ 254.6] flat things lit (892, 2048, 3)
-[ 492.4] air lit 208176
-c1_sky_4 493s back sky_4_air.npz 3261921
-c1_sky_4 493s back sky_4_flat.npz 2413248
-c1_sky_4 493s done in 493 s
-c1_sky_4 493s no errors
