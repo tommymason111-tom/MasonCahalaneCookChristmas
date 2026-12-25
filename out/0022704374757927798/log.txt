@@ -8,3 +8,5 @@ Z1a 129s old in 153 shaders, quality medium, headset true, version 2.125.0
 Z1a 129s old opened after 22.2 s
 Z1a 149s old FIRST 20 s, turning pictures 771 usual 12.8 one in 20 20.2 one in 100 25.4 worst 40 36 29 over 13.9 38.8% over 25 8 | gaps one in 100 54.6 worst 97
 Z1a 169s old GARDEN 20 s, turning pictures 869 usual 10.4 one in 20 17.4 one in 100 22.5 worst 35 31 29 over 13.9 16.5% over 25 5 | gaps one in 100 50.9 worst 72
+Z1a 209s old SUIT AND FIGHT 40 s, turning suit on 11 ms, bad 0 pictures 1799 usual 10.8 one in 20 16.6 one in 100 20.7 worst 35 32 30 over 13.9 16.5% over 25 5 | gaps one in 100 42.4 worst 48
+Z1a 210s PROBLEMS 1 warning sharper: strips could not be checked
