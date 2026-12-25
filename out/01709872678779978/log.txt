@@ -1,1 +1,4 @@
 f_shd 23s ready true cops true in 10964 ms
+f_shd 27s {"road":242,"phase":"on","guns":true}
+f_shd 50s {"out":{"sat":{"tried":10,"shots":"2 1 1 1 1 1 1 1 1 1","notDown":0},"out 0.05 s":{"tried":10,"shots":"2 2 2 2 2 2 3 2 2","notDown":1},"out 0.15 s":{"tried":10,"shots":"2 2 2 2 2 2 2 2 2 3","notDown":0},"out 0.25 s":{"tried":10,"shots":"2 2 2 2 2 2 2 2 2 2","notDown":0},"out 0.35 s":{"tried":11,"shots":"2 2 2 2 2 2 5 2 2 2 2","notDown":0},"out 0.5 s":{"tried":12,"shots":"2 2 2 2 2 2 3 2 2 2 2 2","notDown":0},"out 0.7 s":{"tried":12,"shots":"2 2 2 2 2 2 2 2 2 2 2 2","notDown":0},"stood 1.2 s":{"tried":12,"shots":"2 2 2 2 2 2 2 2 2 2 2 3","notDown":0}},"never":[["out 0.05 s",11,3,"out",true]]}
+f_shd 50s PROBLEMS 1 warning sharper: strips could not be checked
