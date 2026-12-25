@@ -1,0 +1,22 @@
+f_next2 25s karen:sandybay:hangry: button at 2 s, title 1500 ms, last card at 10083; IN 7478 ms after the last card, 8 there
+f_next2 25s    TITLE: 1503 ms, fair 1440 (ran 996, stood in line 63; graphics ran 1480, in line 114)
+f_next2 25s    CARDS: 10079 ms, fair 9569 (ran 5324, stood in line 510; graphics ran 13607, in line 3566)
+f_next2 25s    AFTER THE LAST: 7440 ms, fair 7251 (ran 4033, stood in line 189; graphics ran 6652, in line 772)
+f_next2 25s    FIRST SECONDS: 3096 ms, fair 3049 (ran 1915, stood in line 47; graphics ran 1912, in line 175)
+f_next2 25s    marks: menu-done -3573, models-in -3569, hall -3486, hall-made -3332, hall-hands -2237, level -1926, hall-up -1576, vr-click 5, vr-session 7, hall-all 79, atlas 1958, spawns 2105, photos 2195, light 3047, warmup 3047, warm-tex 5269, warm-refl 6773, warm-geo 6773, warm-frame 6922, level 7588, atlas 9677, go 9763, spawns 9788, photos 9880, light 10062, warmup 10062, warm-tex 10273, warm-refl 11044, warm-geo 11044, warm-frame 11708, family 11725, in-joan 11725, ready 11737, in-lisa 11913, in-tommy 12510, in-charli 13053, in-paul 13626, in-michael 13814, in-sophie 14297, in-jimmy 14508, photos-late 15066, details 15081, all-in 15087, ready 15088, left-done 16015, walls 16087, sent 16298, rehearsed 17427, vr-frame 17431
+f_next2 25s    choosing: 488 pictures, gap middle 18 1in20 40 worst 190, over 50: 10 over 100: 2; own middle 1.5
+f_next2 25s    lights: 314 pictures, gap middle 19 1in20 51 worst 88, over 50: 17 over 100: 0; own middle 1.2
+f_next2 25s    house: 102 pictures, gap middle 27 1in20 44 worst 51, over 50: 2 over 100: 0; own middle 13.7
+f_next2 25s    own in the house, each half second: 17.8 15.5 13.5 13.6 13.3 12.8
+f_next2 49s karen:tewkes:hangry: button at 2 s, title 1500 ms, last card at 9636; IN 7037 ms after the last card, 8 there
+f_next2 49s    TITLE: 1502 ms, fair 1437 (ran 1054, stood in line 65; graphics ran 1463, in line 75)
+f_next2 49s    CARDS: 9638 ms, fair 9271 (ran 5341, stood in line 367; graphics ran 8788, in line 1231)
+f_next2 49s    AFTER THE LAST: 6968 ms, fair 6652 (ran 3665, stood in line 316; graphics ran 8019, in line 2285)
+f_next2 49s    FIRST SECONDS: 3104 ms, fair 3054 (ran 1940, stood in line 50; graphics ran 1773, in line 246)
+f_next2 49s    marks: menu-done -3343, models-in -3336, hall -3248, hall-made -3074, hall-hands -2031, level -1723, hall-up -1543, vr-click 5, vr-session 7, hall-all 45, atlas 2005, spawns 2123, photos 2197, light 3048, warmup 3048, warm-tex 4495, warm-refl 5745, warm-geo 5745, warm-frame 6305, level 7069, atlas 8886, spawns 8978, photos 8998, light 9143, warmup 9143, go 9221, warm-tex 10479, warm-refl 11073, warm-geo 11073, warm-frame 11537, ready 11555, family 11569, in-joan 11570, in-lisa 11698, in-tommy 12289, in-charli 12694, in-paul 12800, in-michael 13260, in-sophie 13594, in-jimmy 13665, photos-late 14160, details 14282, all-in 14288, ready 14289, left-done 15123, walls 15185, sent 15481, rehearsed 16597, vr-frame 16605
+f_next2 49s    choosing: 502 pictures, gap middle 17 1in20 41 worst 85, over 50: 10 over 100: 0; own middle 1.4
+f_next2 49s    lights: 291 pictures, gap middle 19 1in20 48 worst 105, over 50: 11 over 100: 1; own middle 1.2
+f_next2 49s    house: 97 pictures, gap middle 30 1in20 40 worst 45, over 50: 0 over 100: 0; own middle 15.3
+f_next2 49s    own in the house, each half second: 15.6 16.5 15.5 15.2 15.9 15.1
+f_next2 49s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
