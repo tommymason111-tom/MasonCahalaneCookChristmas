@@ -1,0 +1,2 @@
+// (written by tools/stamp.py: the fingerprint of each file in assets/hall/)
+export default {"firs.hi.tex": "fc37f397cb", "firs.lo.tex": "9cd4cfb5e5", "firs.webp": "d0b701bc46", "floor.hi.tex": "1a1d7ed397", "floor.lo.tex": "7d6551f7f3", "floor.webp": "5cf77e2272", "room.bin": "314e5725a1", "shine.webp": "88fb754a13", "things.hi.tex": "1bc920e798", "things.lo.tex": "b9ed338525", "things.webp": "4e899d209a", "walls.hi.tex": "edd34a3d58", "walls.lo.tex": "7d6551f7f3", "walls.webp": "75653584e3"};
