@@ -8,3 +8,5 @@ V1d 120s new in 146 shaders, quality medium, headset true, version 2.127.0
 V1d 120s new opened after 15.6 s
 V1d 140s new FIRST 20 s, turning pictures 957 usual 9.6 one in 20 14.8 one in 100 19.5 worst 30 25 25 over 13.9 7.3% over 25 1 | gaps one in 100 47.9 worst 64
 V1d 160s new GARDEN 20 s, turning pictures 917 usual 9.4 one in 20 16.5 one in 100 20.8 worst 29 27 26 over 13.9 12.0% over 25 3 | gaps one in 100 51.2 worst 73
+V1d 200s new SUIT AND FIGHT 40 s, turning suit on 12 ms, bad 3 pictures 1903 usual 9.8 one in 20 15.5 one in 100 19.8 worst 33 31 31 over 13.9 9.6% over 25 9 | gaps one in 100 48.1 worst 84
+V1d 201s PROBLEMS 1 warning sharper: strips could not be checked
