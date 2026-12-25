@@ -1,0 +1,21 @@
+n5_tewkes 5s says THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+n5_tewkes 21s programs 123 memory {"geometries":291,"textures":240}
+n5_tewkes 30s step draws 107 triangles 212313
+n5_tewkes 40s across draws 335 triangles 841851
+n5_tewkes 42s street draws 200 triangles 467896
+n5_tewkes 44s street2 draws 233 triangles 586220
+n5_tewkes 45s back draws 167 triangles 392137
+n5_tewkes 46s lawn draws 324 triangles 774696
+n5_tewkes 48s lounge_a draws 258 triangles 612415
+n5_tewkes 50s lounge_b draws 265 triangles 665863
+n5_tewkes 52s hall_a draws 174 triangles 448015
+n5_tewkes 54s hall_b draws 302 triangles 718654
+n5_tewkes 56s dining_a draws 336 triangles 806326
+n5_tewkes 57s dining_b draws 136 triangles 395251
+n5_tewkes 60s kitchen_a draws 300 triangles 710192
+n5_tewkes 62s kitchen_b draws 189 triangles 540098
+n5_tewkes 63s bed_a draws 204 triangles 459326
+n5_tewkes 65s bed_b draws 248 triangles 640737
+n5_tewkes 66s ensuite_a draws 261 triangles 607469
+n5_tewkes 68s ensuite_b draws 177 triangles 435517
+n5_tewkes 70s bed2_a draws 190 triangles 454390
