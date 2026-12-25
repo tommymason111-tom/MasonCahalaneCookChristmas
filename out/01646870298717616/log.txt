@@ -1,0 +1,3 @@
+j_shoot 21s ready true cops true in 10150 ms
+j_shoot 24s {"road":242,"phase":"on","guns":true}
+j_shoot 26s sat in it: seen and shot at 201, hit 193 (96.0%) missed by {"another of them":8} eg ["another of them",3.4,6,1.08]; others shotgun 39/40, ak 38/40, minigun 31/40, raygun 38/40, rpg 0/40; beside them 17/21; the car's own 115/115; thin air stops it 1/27
