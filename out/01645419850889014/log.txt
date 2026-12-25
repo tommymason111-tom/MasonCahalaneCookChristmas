@@ -1,8 +1,0 @@
-XWV 13s ready [[-8.839499950408936,-4.297500014305115,1,0]]
-XWV 18s into NOT {"near":false,"hint":["THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"],"outside":0,"n":201,"on":false,"me":[-8.22,2.25,-4.3],"fwd":[-1,0,0],"level":[0,0.707,0,0.707],"said":["THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"],"ok":false}
-XWV 113s meet NOT {"secs":150,"ms":8.39,"said":["THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"],"pet":[0,null,null],"out":0,"back":[false,11,1.571,0],"stays":true,"ok":false}
-XWV 117s globe OK {"n":35,"on":true,"lying":152,"said":["A snow globe | Give it a shake!","RUN It's snowing!"],"after":[false,false],"ok":true}
-XWV 119s leave OK {"on":true,"after":[false,false],"ok":true}
-XWV 120s PROBLEMS 4 warning sharper: strips could not be checked
-   into
-   meet
