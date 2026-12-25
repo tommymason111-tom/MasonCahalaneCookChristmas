@@ -1,2 +1,0 @@
-LSMQ 500s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-LSMQ 500s no errors
