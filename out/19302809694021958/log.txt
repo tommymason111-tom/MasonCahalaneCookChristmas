@@ -1,2 +1,17 @@
 os0 49s OV deck draws 154 tris 694555 over 3.171 top 255 calls 151 0 0 0.421 0.341 0.145 0.051 0.021 0.008 0.004 0.002 0.001 0.008
 os0 64s OV front draws 327 tris 921647 over 2.74 top 255 calls 316 0 0 0.769 0.086 0.054 0.044 0.021 0.012 0.006 0.003 0.002 0.004
+os0 69s OV frontnear draws 338 tris 922927 over 5.522 top 255 calls 327 0 0 0.196 0.334 0.251 0.138 0.034 0.016 0.01 0.006 0.004 0.012
+os0 72s OV drive draws 184 tris 510331 over 2.854 top 35 calls 178 0 0 0.497 0.386 0.053 0.028 0.011 0.007 0.005 0.002 0.001 0.01
+os0 74s OV hedgenear draws 117 tris 308133 over 2.856 top 36 calls 117 0 0 0.32 0.586 0.061 0.022 0.004 0.002 0.001 0.001 0 0.003
+os0 79s OV lawn draws 202 tris 626666 over 3.338 top 255 calls 196 0 0 0.444 0.498 0.021 0.012 0.008 0.005 0.002 0.001 0.001 0.006
+os0 81s OV laurelnear draws 124 tris 318100 over 2.79 top 33 calls 124 0 0 0.344 0.615 0.022 0.007 0.004 0.002 0.001 0.001 0 0.005
+os0 83s OV corner draws 115 tris 263056 over 2.828 top 14 calls 115 0 0 0.325 0.583 0.055 0.022 0.01 0.003 0.001 0.001 0 0
+os0 86s OV palm draws 166 tris 469562 over 3.462 top 40 calls 162 0 0 0.383 0.278 0.157 0.111 0.02 0.014 0.012 0.006 0.003 0.016
+os0 93s OV green draws 369 tris 1020614 over 0 top 0 calls 358 1 0 0 0 0 0 0 0 0 0 0 0
+os0 99s OV planter draws 320 tris 799152 over 3.796 top 186 calls 309 0 0 0.027 0.647 0.162 0.056 0.04 0.024 0.019 0.008 0.008 0.009
+os0 101s OV road draws 114 tris 287165 over 2.172 top 17 calls 114 0 0 0.888 0.078 0.017 0.009 0.005 0.002 0.001 0 0 0
+os0 104s OV lawnfeet draws 181 tris 688055 over 3.319 top 185 calls 178 0 0 0.575 0.191 0.137 0.072 0.015 0.002 0 0 0 0.008
+os0 110s OV lounge draws 294 tris 757267 over 6.001 top 255 calls 283 0 0 0.521 0.26 0.11 0.057 0.015 0.007 0.002 0.001 0 0.026
+os0 116s OV path draws 340 tris 1026681 over 3.72 top 255 calls 330 0 0 0.506 0.28 0.09 0.054 0.027 0.014 0.009 0.004 0.003 0.013
+os0 118s OV posy draws 106 tris 254442 over 2.332 top 34 calls 106 0 0 0.748 0.224 0.016 0.005 0.002 0.001 0.001 0 0 0.003
+os0 118s PROBLEMS 1 warning sharper: strips could not be checked
