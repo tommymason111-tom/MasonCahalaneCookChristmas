@@ -1,1 +1,1 @@
-(() => { const D = XM.driving; window.HIDE = (off) => { if (D) for (const c of D.cars) if (XM.room.park ? true : c.z > 7.5) off(c.group); }; return D ? D.cars.map(c => [c.id, +c.x.toFixed(1), +c.z.toFixed(1)]) : 0; })()
+(async () => { const D = XM.driving, park = !!XM.room.park; if (D) for (const c of D.cars) if (park || c.z > 7.5) c.group.visible = false; await FR(10); return D ? D.cars.map(c => [c.id, +c.x.toFixed(1), +c.z.toFixed(1), c.group.visible]) : 0; })()
