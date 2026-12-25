@@ -1,2 +1,79 @@
 C2a 9s old SAYS sharper: strips could not be checked
 C2a 127s old in ice true food 30 neighbours 1 walls true hide undefined shaders 210 tier undefined garden 3.3,-12.1
+C2a 273s new in ice true food 30 neighbours 0 walls true hide undefined shaders 193 tier undefined garden 3.3,-12.1
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new SAYS sharpen sophie TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:37665/js/sharper.js?v=faebbe76ae:34:113)
+    at async sharpen (http://localhost:37665/js/famtex.js?v=2ed2c3658a:84:105)
+C2a 273s new SAYS things cars TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_5x5_KHR')
+    at sharper (http://localhost:37665/js/sharper.js?v=faebbe76ae:22:148)
+    at Module.sharpen (http://localhost:37665/js/things.js?v=a643d647a1:172:114)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s old ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 273s new ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:37665/__iwer.js:6192:57)
+C2a 282s new SAYS sharpen lisa TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:37665/js/sharper.js?v=faebbe76ae:22:148)
+    at sharpen (http://localhost:37665/js/famtex.js?v=2ed2c3658a:84:111)
+C2a 282s new SAYS things tewkes TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR')
+    at sharper (http://localhost:37665/js/sharper.js?v=faebbe76ae:22:148)
+    at Module.sharpen (http://localhost:37665/js/things.js?v=a643d647a1:172:114)
+C2a 348s AS IT IS old        usual 1.90 (each go 8.8 2.6 1.3 1.7 2.1) 1 in 20 35.40 over 13.9 8.2% of 353 | 84 draws 159k tris, shapes sent 1k a picture | neighbours 0/0 0/0 0/0 0/0 0/0
+C2a 348s AS IT IS new        usual 12.70 (each go 4.3 14.9 11.0 15.5 16.2) 1 in 20 25.90 over 13.9 43.0% of 412 | 177 draws 790k tris, shapes sent 27k a picture | neighbours 0/0 0/0 0/0 0/0 0/0
+C2a 348s AS IT IS new        v old, go by go: middle 12.30 (-4.5 9.7 12.3 13.8 14.1)
+C2a 348s AS IT IS new-ice    usual 10.70 (each go 1.9 1.7 14.1 13.6 16.1) 1 in 20 20.80 over 13.9 33.6% of 449 | 173 draws 792k tris, shapes sent 19k a picture | neighbours 0/0 0/0 0/0 0/0 0/0
+C2a 348s AS IT IS new-ice    v old, go by go: middle 11.90 (-6.9 -0.9 11.9 12.8 14.0)
+C2a 348s AS IT IS new-food   usual 10.40 (each go 1.8 1.6 11.3 15.7 18.1) 1 in 20 24.50 over 13.9 32.3% of 440 | 168 draws 655k tris, shapes sent 19k a picture | neighbours 0/0 0/0 0/0 0/0 0/0
+C2a 348s AS IT IS new-food   v old, go by go: middle 10.00 (-7.0 -1.0 10.0 14.0 16.0)
+C2a 348s old 0 sent home
+C2a 348s new 0 sent home
+C2a 379s FAILED page.evaluate: Target crashed 
+C2a 379s PROBLEMS 602 warning sharper: strips could not be checked
+   PAGEERR Cannot read properties of null (reading '0')
+   warning sharpen sophie TypeError: Cannot read properties of undefined (reading 'message')
+    at sharper (http://localhost:37665/js/sharper.js?v=faebbe76ae:34:113)
+    at async sharpen (http://localhost:37665/js/famtex.js?v=2ed2
+   warning things cars TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_5x5_KHR')
+    at sharper (http://localhost:37665/js/sharper.js?v=faebbe76ae:22:148)
+    at Module.sharpen (http://localhost:37665/js/th
+   warning WebGL: INVALID_OPERATION: delete: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: bindTexture: object does not belong to this context
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
