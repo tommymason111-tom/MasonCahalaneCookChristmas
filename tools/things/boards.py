@@ -7,9 +7,8 @@ BRASS = lambda c='#cfa552': Stuff('metal', c)
 def bail(t, w, m, at=(0, 0, 0)):
     """a swan-neck drop handle, w between its bolts, on a shaped back plate; laid on z = 0, up is +y"""
     with t.at(*at):
-        o = []
-        for i in range(16): a = i / 16 * TAU; c, s = math.cos(a), math.sin(a); o.append((c * w * 0.74 * (1 - 0.10 * math.cos(4 * a)), s * w * 0.235 * (1 + 0.30 * math.cos(4 * a) * abs(s)) * (1 - 0.35 * abs(c) ** 6)))
-        o = np.array(o); k = np.r_[o, o[:1]]; n = unit(k); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]; t.fan(np.c_[o * 0.985, np.full(16, 0.0018)], o, m, (0, 0, 1)); t.grid([[(p[0] * q, p[1] * q, z) for p in k] for q, z in ((1.0, 0.0), (1.0, 0.0012), (0.985, 0.0018))], [[(l, z) for l in L] for z in (0, 0.0012, 0.002)], m, [[(a * (1 - u), b * (1 - u), u + 0.01) for a, b in n] for u in (0, 0.3, 0.8)])
+        q = [(0.0, 0.300), (0.085, 0.262), (0.165, 0.218), (0.265, 0.238), (0.385, 0.232), (0.485, 0.172), (0.575, 0.088), (0.665, 0.062)]; o = np.array([(0.735, 0)] + q[::-1] + [(-a, b) for a, b in q[1:]] + [(-0.735, 0)] + [(-a, -b * 0.92) for a, b in q[::-1]] + [(a, -b * 0.92) for a, b in q[1:]]) * w; m_ = len(o)      # (a plate cut to a curly outline)
+        k = np.r_[o, o[:1]]; n = unit(k); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]; t.fan(np.c_[o * 0.985, np.full(m_, 0.0018)], o, m, (0, 0, 1)); t.grid([[(p[0] * q, p[1] * q, z) for p in k] for q, z in ((1.0, 0.0), (1.0, 0.0012), (0.985, 0.0018))], [[(l, z) for l in L] for z in (0, 0.0012, 0.002)], m, [[(a * (1 - u), b * (1 - u), u + 0.01) for a, b in n] for u in (0, 0.3, 0.8)])
         for sx in (-1, 1): t.turned([(sx * w * 0.5, w * 0.03, z) for z in (0.0016, 0.0034, 0.0098, 0.0118, 0.0168, 0.0196)], [0.0074, 0.0042, 0.0042, 0.0070, 0.0066, 0.0003], m, 6)
         P = [(-0.5, 0.03, 0.0135), (-0.548, -0.055, 0.0140), (-0.45, -0.155, 0.0130), (-0.24, -0.205, 0.0120), (0, -0.21, 0.0120), (0.24, -0.205, 0.0120), (0.45, -0.155, 0.0130), (0.548, -0.055, 0.0140), (0.5, 0.03, 0.0135)]; C = curve([(a * w, b * w, z) for a, b, z in P], 2); C = C[[0, 1, 2, 3, 4, 6, 8, 10, 12, 13, 14, 15, 16]]; t.turned(C, [0.0022, 0.0023, 0.0024, 0.0025, 0.0026, 0.0032, 0.0040, 0.0032, 0.0026, 0.0025, 0.0024, 0.0023, 0.0022], m, 5, A=(0, 0, 1))
 def rope(t, L, r, stuff, turn=1.0):
@@ -127,7 +126,7 @@ def carcass(t, w, d, h, n):
     for s in (-1, 1): t.box((s * (w / 2 - 0.009), 0, 0.06 + (h - 0.06) / 2), (0.018, d, h - 0.06), PW, 'z', 0.0022, PC, hide=('+z', '-z', '+y'))
     t.grid([[(x, d / 2 - 0.006, z) for x in (-w / 2 + 0.018, 0, w / 2 - 0.018)] for z in (0.06, h)], [[(x, z) for x in (0, 0.05, 0.1)] for z in (0, 0.1)], ins, (0, -1, 0)); t.grid([[(x, d / 2, z) for x in (-w / 2 + 0.018, w / 2 - 0.018)] for z in (0.06, h)], [[(x, z) for x in (0, 0.07)] for z in (0, 0.5)], PW, (0, 1, 0), tint=[0.8] * 3)
     t.frame(w - 0.004, d - 0.004, [[(0.0, 0.0), (0.0, 0.046), (0.0030, 0.050), (0.0030, 0.054), (0.0010, 0.058), (0.0030, 0.063)]], PW); dh = (h - 0.08) / n
-    for i in range(n + 1): t.box((0, -d / 2 + 0.017, min(h - 0.006, 0.07 + dh * i)), (w - 0.036, 0.030, 0.012), PW, 'x', 0.0012, PC, hide=('-x', '+x', '+y'))
+    for i in range(n + 1): zr, zh = (0.07 + dh * i, 0.012) if i < n else ((h + 0.064 + dh * n) / 2, h - 0.064 - dh * n); t.box((0, -d / 2 + (0.017 if i < n else 0.010), zr), (w - 0.036, 0.030 if i < n else 0.036, zh), PW, 'x', 0.0012, PC, hide=('-x', '+x', '+y'))
     return dict(ao=0.8, reach=0.22)
 def drawerfront(t, w, h, knobs):
     """a painted front with a raised bead round it and turned brass knobs (its back at y = 0.012, its face at -0.008)"""
@@ -170,7 +169,7 @@ def gd_desk(t):
         for j in range(10):
             a, b = arc[j], arc[j + 1]; s_ = lambda p: (p[0] + (0.65 + r - p[0]) / r * -i, p[1] + (0.65 + r - p[1]) / r * -i); a, b = s_(a), s_(b); c = (0.65 - i, 0.65 - i); x_ = j < 5; t.fan([(*XY(*p), z) for p in (c, a, b)], [((p[1], p[0]) if x_ else (p[0], p[1])) for p in (c, a, b)], wd, (0, 0, up), tint=[tn] * 3)
     # the drawers at the right-hand end: a carcass on a plinth, three drawers with a bead round each, brass handles, a lock in the top one
-    t.box(A(1.35, 0.3775, 0.325), (0.40, 0.60, 0.665), bd, 'z', 0.002, hide=('+z',)); t.box(A(1.35, 0.025, 0.31), (0.37, 0.55, 0.05), dk, 'x', 0.001, hide=('+z', '-z'))
+    t.box(A(1.35, 0.3805, 0.325), (0.398, 0.60, 0.671), bd, 'z', 0.002, hide=('+z',)); t.box(A(1.35, 0.025, 0.31), (0.37, 0.55, 0.05), dk, 'x', 0.001, hide=('+z', '-z'))
     for k in range(3):
         y = 0.150 + k * 0.222
         with t.at(*A(1.35, y, 0.6430), rx=90): t.frame(0.386, 0.212, [[(0, -0.018), (0, -0.0030), (0.0010, -0.0008), (0.0030, 0)]], bd); t.field(0.380, 0.206, bd, 0, 2, 'x'); t.frame(0.352, 0.182, [[(0, 0), (0.0012, 0.0026), (0.0030, 0.0036), (0.0048, 0.0026), (0.0060, 0)]], dk); bail(t, 0.090, br, (0, 0.004, 0))
