@@ -1,0 +1,17 @@
+flu_now 65s MOVE take-off, one fist: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 46 going out 46 
+flu_now 66s MOVE a turn of 100 degrees: biggest change in a picture 1.4 m/s = 1% of flat out, at 0.1 s; speed coming in 46 least 46 most 46 going out 46 
+flu_now 67s MOVE both fists: biggest change in a picture 0.8 m/s = 1% of flat out, at 1 s; speed coming in 46 least 46 most 95 going out 95 
+flu_now 67s MOVE one fist again: biggest change in a picture 1.9 m/s = 2% of flat out, at 0.1 s; speed coming in 95 least 64.4 most 95 going out 63.9 
+flu_now 68s MOVE jump button while flying (a dash): biggest change in a picture 3.1 m/s = 3% of flat out, at 0.2 s; speed coming in 63.9 least 59.3 most 88 going out 58.7 
+flu_now 70s MOVE hands out: hover: biggest change in a picture 0.8 m/s = 1% of flat out, at 0.6 s; speed coming in 58.7 least 0.6 most 57.6 going out 0.5 
+flu_now 71s MOVE jump out of the hover: biggest change in a picture 2.4 m/s = 2% of flat out, at 0.1 s; speed coming in 0.5 least 1.4 most 19.3 going out 5 
+flu_now 72s MOVE fist out from the jump: biggest change in a picture 0.5 m/s = 1% of flat out, at 0.3 s; speed coming in 5 least 3.8 most 30 going out 30.5 
+flu_now 80s MOVE let go, glide and land: biggest change in a picture 1.3 m/s = 1% of flat out, at 0.5 s; speed coming in 30.5 least 0 most 46 going out 0 ["touched down at",0,"along the ground, ran on",0,"m"]
+flu_now 81s MOVE jump: biggest change in a picture 0.1 m/s = 0% of flat out, at 0.1 s; speed coming in 0 least 0 most 0.1 going out 0 
+flu_now 82s MOVE fist out 0.45 s into the jump: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 24.4 going out 24.8 
+flu_now 83s MOVE let go for 0.7 s: biggest change in a picture 1.4 m/s = 1% of flat out, at 0.5 s; speed coming in 24.8 least 25.8 most 44.3 going out 40.3 
+flu_now 84s MOVE jump again in the air: biggest change in a picture 2.5 m/s = 2% of flat out, at 0.1 s; speed coming in 40.3 least 35.5 most 42.6 going out 35.2 
+flu_now 88s MOVE and down: biggest change in a picture 4.3 m/s = 4% of flat out, at 5.3 s; speed coming in 35.2 least 0 most 34.8 going out 0 ["touched down at",5.2,"along the ground, ran on",0.6,"m"]
+flu_now 90s MOVE off: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 46 going out 46 
+flu_now 101s MOVE down at the ground, still going: biggest change in a picture 0.9 m/s = 1% of flat out, at 12.5 s; speed coming in 46 least 46 most 46 going out 46 ["touched down at",45.6,"along the ground, ran on",0,"m"]
+flu_now 105s MOVE off: biggest change in a picture 1.2 m/s = 1% of flat out, at 0.3 s; speed coming in 0 least 0 most 46 going out 46 
