@@ -1,0 +1,17 @@
+n1 172s family swings: 86 of 100 counted, 0 counted twice, 0 hit somebody else
+n1 172s by kind [tried, counted, twice] {"slap":[38,37,0],"chop":[15,12,0],"jab":[27,18,0],"back":[12,12,0],"upper":[8,7,0]}
+n1 172s   0.8-1.5 m/s: 9 of 13
+n1 172s   1.5-2.2 m/s: 9 of 13
+n1 172s   2.2-3.2 m/s: 26 of 31
+n1 172s   3.2-5 m/s: 42 of 43
+n1 172s   nearest -1..0.03 m: 37 of 43
+n1 172s   nearest 0.03..0.09 m: 28 of 31
+n1 172s   nearest 0.09..0.16 m: 18 of 21
+n1 172s   nearest 0.16..0.25 m: 3 of 4
+n1 172s   nearest 0.25..9 m: 0 of 1
+n1 172s   open: 54 of 65, took hold of them 0, of something else 0
+n1 172s   fist: 12 of 15, took hold of them 1, of something else 0
+n1 172s   late: 20 of 20, took hold of them 1, of something else 0
+n1 172s missed [["jab",1.3,0.05,1.08,"joan"],["slap",1.8,0.046,1.56,"karen"],["jab",2.3,0,1.96,"joan"],["jab",1.7,0.35,0,"tommy"],["upper",3.1,0.218,0,"joan"],["chop",2.5,0.159,2.76,"jimmy"],["jab",2.3,0.094,1.93,"tommy"],["jab",2.1,0,1.74,"lisa"],["jab",2.7,0.122,2.11,"joan"],["jab",1.1,0.031,0.92,"joan"],["jab",1.6,-0.037,1.39,"jimmy"],["chop",1,0,1.09,"joan"],["chop",3.7,-0.018,4.15,"michael"],["jab",1.3,0.016,1.1,"karen"]]
+n1 172s ko 8 who ["tommy","joan","jimmy","lisa","michael","karen"]
+n1 172s no errors

@@ -1,7 +1,0 @@
-synew 30s 1_sandybay clicked 17381 bytes {"at":"sandybay","frame":1589,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-synew 52s 2_tewkes clicked 16123 bytes {"at":"tewkes","frame":4107,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-synew 69s 3_sandybay clicked 17381 bytes {"at":"sandybay","frame":8228,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-synew 85s 4_tewkes clicked 16123 bytes {"at":"tewkes","frame":13867,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-synew 100s 5_sandybay clicked 17381 bytes {"at":"sandybay","frame":19330,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-synew 100s errors 0
-synew 100s no errors
