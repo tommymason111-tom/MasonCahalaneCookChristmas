@@ -1,1 +1,13 @@
 cb1 27s {"cars":[["captur",-12.1,3.9,0],["ecosport",-3.7,8.56,1.57],["juke",4.7,8.56,1.57],["bmw",10.65,8.56,1.57]]}
+cb1 40s bmw f34 draws 182 triangles 598705
+cb1 41s bmw side draws 167 triangles 554253
+cb1 43s bmw r34 draws 144 triangles 589825
+cb1 45s bmw front draws 153 triangles 502083
+cb1 47s bmw rear draws 142 triangles 596985
+cb1 49s bmw lamp draws 170 triangles 568379
+cb1 51s bmw grille draws 150 triangles 447399
+cb1 55s bmw wheel draws 293 triangles 833824
+cb1 58s bmw tail draws 130 triangles 458160
+cb1 59s bmw mirror draws 168 triangles 550708
+cb1 61s bmw handle draws 242 triangles 727663
+cb1 61s PROBLEMS 2 warning sharper: strips could not be checked
