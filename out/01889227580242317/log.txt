@@ -1,0 +1,2 @@
+FSMT 26s {"ms":17.5,"ms2":10,"cast":"joan -2.7,-4.7 | lisa -2.9,-5.3 | charli 5.4,-13.4 | karen -3.3,-5.8 | paul 1.4,-14.3 | michael -2.2,-6.3 | sophie -5.5,-12.4 | jimmy -7.3,-12.9","extras":null,"again":8.2}
+FSMT 26s PROBLEMS 1 warning sharper: strips could not be checked
