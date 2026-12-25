@@ -1,0 +1,2 @@
+mv10s_te 32s {"ms":18.8,"ms2":17.5,"cast":"lisa 5.2,-13.5 | joan -2.9,-2.6 | charli -2.4,-10.2 | karen -3.4,-5.4 | paul 0.5,-13.4 | michael -1.9,-2.6 | sophie 7.1,-11.1 | jimmy 4.8,-14.4","extras":null,"again":8.6}
+mv10s_te 32s PROBLEMS 1 warning sharper: strips could not be checked
