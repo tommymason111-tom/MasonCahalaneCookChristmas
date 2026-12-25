@@ -30,11 +30,11 @@ export default class Snow {
 
   constructor(H) { this.H = H; this.B = H.body; this.t = 0; this.by = null; this.to = V(); this.good = false; this.row = 0; this.rowT = 0; this.skips = 0; this.look = 0; this.seen = null; this.smoke = null; this.hat = new Hat(H, this); this.folk = new Folk(H, 40); this.more = new More(H, this); this.up = [false, false]; this.held = []; this.trailT = 0; }
   async load() {
-    await billows(this.H.bite); await this.H.turn(); if (this.H.dead) return; const S = this.H.g.scene, K = this.smoke = new Smoke(this.H.g); K.puff2 = (p) => K.billows(p, 13, 0.85, 1.15); S.add(K.mesh);
+    await billows(); if (this.H.dead) return; const S = this.H.g.scene, K = this.smoke = new Smoke(this.H.g); K.puff2 = (p) => K.billows(p, 13, 0.85, 1.15); S.add(K.mesh);
     this.mark = new THREE.Mesh(this.mg = new THREE.CircleGeometry(1, 48), this.mm = spotMat()); this.string = new THREE.Mesh(this.sg = trailGeo(), this.sm = trailMat()); for (const [m, n] of [[this.mark, 'the spot'], [this.string, 'the string']]) { m.name = 'vanishing: ' + n; m.visible = false; m.userData.live = true; m.raycast = () => {}; m.renderOrder = 10; S.add(m); } this.string.frustumCulled = false; this.mark.rotation.x = -Math.PI / 2;
     // (and one for whoever's about to be swapped)
     this.who = this.mark.clone(); this.who.scale.setScalar(0.55); this.who.visible = false; S.add(this.who);
-    await this.H.turn(); await this.hat.build(); await this.H.turn(); const all = new THREE.Group(); for (const m of [K.mesh, this.mark, this.string]) { const q = new THREE.Mesh(m.geometry, m.material); q.frustumCulled = false; all.add(q); } await this.H.ready(all); all.clear(); }
+    await this.H.room(); await this.hat.build(); await this.H.room(); const all = new THREE.Group(); for (const m of [K.mesh, this.mark, this.string]) { const q = new THREE.Mesh(m.geometry, m.material); q.frustumCulled = false; all.add(q); } await this.H.ready(all); all.clear(); }
   rest() { return this.hat.ready(); }      // (the smoke he goes in first; rest: what's in his hat, after it)
   on() { this.live = true; this.pace = this.H.g.player.speedMul; this.H.g.player.speedMul = QUICK; this.smoke.puff(this.B.pos, 1, true); poof(0.7); }
   off() { this.live = false; if (this.H.g.player.speedMul === QUICK) this.H.g.player.speedMul = this.pace || 1; this.by = null; for (const [c, t] of this.held) this.folk.free(c); this.held = []; this.hat.off(); this.more.off(); for (const m of [this.mark, this.string, this.who]) if (m) m.visible = false; if (this.smoke) { this.smoke.till = 0; this.smoke.mesh.visible = false; } }

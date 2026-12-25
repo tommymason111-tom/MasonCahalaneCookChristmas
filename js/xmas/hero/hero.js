@@ -52,7 +52,7 @@
 import { PHONE } from '../../quality.js'; import { picInStrips, packedInStrips } from '../../sharper.js';
 import * as THREE from 'three';
 import { Body } from './body.js'; import { Card } from './card.js'; import { Screen } from './screen.js'; import { Trunk } from './trunk.js'; import { Raid, RIP, LAUNCH } from './raid.js'; import { Round } from './round.js'; import { Theme } from './theme.js'; import { Radio } from './radio.js';
-import { shaders, inParts } from '../../early.js'; import { picture, step } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js'; import { open as shelf, shut } from './shelf.js';
+import { shaders, inParts } from '../../early.js'; import { picture } from '../../pace.js'; import * as noises from './noise.js'; import { remember, back } from './keep.js'; import { open as shelf, shut } from './shelf.js';
 
 // THE FOUR SETS OF POWERS, in the order they're offered: what each is called (the owner's own names: spelt exactly so), what it does, and who it's a nod to (plain small letters, words only). He's always Jimmy, dressed up. The suits, colours and badges are the game's own.
 // THE WORDS ARE ONLY HERE (they may change): anywhere else says H.me(id).name, and none's ever drawn into a picture. ready: he can be picked (one that isn't finished isn't offered)
@@ -80,13 +80,14 @@ export class Hero {
     // (the dream's asked first, then us, then the little surprises: player.js wire.down)
     const P = g.player, was = P.claim, H = this; this.claim = P.claim = (h, k) => !!(was && was(h, k)) || (!H.dead && H.pressed(h, k)); this.wasClaim = was; this.ups = []; this.pn = 0; let at = -1, t0 = 0, sent = 0; this.wanted = () => this.soon; if (o.shaders && o.shaders.hurry) o.shaders.hurry(this.wanted);
     // (THE NEXT PICTURE, for whoever's getting one of them ready. With nobody waiting their turn comes when it comes (pace.js), and just in the door that's up to half a second each time: everybody else is getting theirs ready too, and a suit has dozens of them. He's pressed? The very next one)
-    this.turn = async (mb = 0.25) => {
-      // (AND NOT ONE FOR EVERY LITTLE THING: there are hundreds of those, and on a headset most are over in no time. As much as a picture has room for goes in it, by the clock and by how much it is to send: mb, about how many megabytes the next bit is)
-      const s = this.soon; if (at === this.pn && performance.now() - t0 < (s ? 2 : 1) && sent + mb <= (this.hurry ? 4 : s ? 2 : 1)) { sent += mb; return; }
-      await new Promise((done, no) => { const U = this.ups, out = () => { const i = U.indexOf(out); if (i >= 0) U.splice(i, 1); done(); }; U.push(out); picture().then(out, no); });
-      if (at !== this.pn) { at = this.pn; t0 = performance.now(); sent = 0; } sent += mb; }; this.wanted.turn = () => this.turn(); this.strip = () => this.turn(1);
+    this.turn = () => new Promise((done, no) => { const U = this.ups, out = () => { const i = U.indexOf(out); if (i >= 0) U.splice(i, 1); done(); }; U.push(out); picture().then(out, no); });
+    // (AND NOT A PICTURE EACH FOR EVERY LITTLE THING: there are hundreds of those, and most are over in no time. room(mb): straight on if there's still room in this one, by the clock and by how much it's been given to send; otherwise the next.
+    //  mb: about how many megabytes the bit after it is. Not for anything that has to have been drawn once: that's turn())
+    this.room = async (mb = 0.25) => { const s = this.soon; if (at === this.pn && performance.now() - t0 < (s ? 2 : 1) && sent + mb <= (this.hurry ? 4 : s ? 2 : 1)) { sent += mb; return; }
+      await this.turn(); if (at !== this.pn) { at = this.pn; t0 = performance.now(); sent = 0; } sent += mb; };
+    this.wanted.turn = this.turn; this.wanted.room = this.room; this.strip = () => this.room(1);
     // (and in the middle of a long job: on with it, till this picture's had enough)
-    let had = 0; this.bite = async () => { if (!this.soon) return step(); if (performance.now() - had < 3) return undefined; await this.turn(); had = performance.now(); return undefined; }; }
+    this.bite = async () => { if (at === this.pn && performance.now() - t0 < (this.soon ? 3 : 1.5)) return; await this.turn(); if (at !== this.pn) { at = this.pn; t0 = performance.now(); sent = 0; } }; }
   get xr() { return this.o.renderer.xr.isPresenting; }
   // (everybody's in and it's settled down: time to get things ready. The menu's there before that: it's here as soon as you are)
   get still() { return !this.o.still || this.o.still(); }
@@ -202,7 +203,7 @@ export class Hero {
   hum(kind) { return noises.hum(kind); }
   noise(id, pos = null, k = 1) { try { noises.noise(id, pos, k); } catch (e) { /* no sound: never mind */ } }
 
-  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; if (self.__laps) self.__laps.push([o.name + ' shaders', performance.now()]); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await picInStrips(R, t, this.strip, () => 1, 5e5) && !await packedInStrips(R, t, this.strip)) R.initTexture(t); await this.turn(); if (this.dead) return; }      // (the army's pictures are 17 MB each, and all at once that was a stop. A megabyte at a time, as many as a picture has room for)
+  async ready(o) { const R = this.o.renderer, S = new Set(); await shaders(o, () => !this.dead, this.wanted); if (this.dead) return; if (self.__laps) self.__laps.push([o.name + ' shaders', performance.now()]); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap']) if (x[k] && x[k].image) S.add(x[k]); }); for (const t of S) { if (R.properties.get(t).__webglTexture && R.properties.get(t).__version === t.version) continue; if (!await picInStrips(R, t, this.strip, () => 1, 5e5) && !await packedInStrips(R, t, this.strip)) R.initTexture(t); await this.room(); if (this.dead) return; }      // (the army's pictures are 17 MB each, and all at once that was a stop. A megabyte at a time, as many as a picture has room for)
     const L = []; o.traverse(m => { if (m.isBatchedMesh && !L.includes(m)) L.push(m); }); if (L.length) await this.shaders(3, '#define USE_BATCHING'); if (this.dead) return; for (const m of L) { await inParts(m, () => !this.dead, this.wanted); if (this.dead) return; } }      // (and what they're made of: 3 MB, the moment the first of them turned up)
   // a new game, out of the headset: he's himself again
   clear() { this.off(); this.theme.stop(0.4); this.raid.clear(); this.round.clear(); }
