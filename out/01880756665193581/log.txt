@@ -1,0 +1,7 @@
+PRSS 32s first load: most 1326 MB at 5.4s (page 599, gpu 530, net 76, browser 98); page alone most 624, gpu 530; at the end 1326 (page 599)
+PRSS 32s first play: most 3701 MB at 28.6s (page 908, gpu 2381, net 91, browser 301); page alone most 1034, gpu 2409; at the end 3667 (page 902)
+PRSS 32s ready 5434 all in 6894
+PRSS 68s second load: most 1581 MB at 1.7s (page 1023, gpu 127, net 93, browser 323); page alone most 1023, gpu 534; at the end 1454 (page 692)
+PRSS 68s second play: most 3602 MB at 20.4s (page 887, gpu 2342, net 79, browser 282); page alone most 1156, gpu 2351; at the end 3583 (page 888)
+PRSS 68s ready 5699 all in 7034
+PRSS 68s PROBLEMS 1 warning sharper: strips could not be checked
