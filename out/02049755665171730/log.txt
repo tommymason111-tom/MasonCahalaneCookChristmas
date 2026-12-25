@@ -39,3 +39,7 @@ n9_tewkes 100s side_a draws 186 triangles 391183
 n9_tewkes 101s side_b draws 251 triangles 680680
 n9_tewkes 103s front_a draws 212 triangles 509961
 n9_tewkes 106s front_b draws 322 triangles 825752
+n9_tewkes 107s road_a draws 178 triangles 402434
+n9_tewkes 109s road_b draws 321 triangles 891405
+n9_tewkes 109s programs after 141
+n9_tewkes 109s PROBLEMS 1 warning sharper: strips could not be checked
