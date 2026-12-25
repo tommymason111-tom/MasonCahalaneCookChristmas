@@ -30,7 +30,7 @@ import { Fling, Carry } from './games.js';
 import { shapesAhead } from './favprops.js';
 import { Hangry, cleanSpawns, rescueFood, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
-import { Carols } from './carols.js';
+import { Carols } from './carols.js'; import { MusicFollow } from './music_follow.js';
 import { Teddy } from './teddy.js';
 import { sharpenTeddy, forgetTeddy } from './teddybody.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
@@ -765,11 +765,12 @@ function onFeet(c, x, z, yaw) {
   c.rag.placeAt(x, z, yaw);
   if (c.stick) { c.stick.sw = c.stick.swTo = 0; if (c.stick.mode !== 'hand') { c.stick.mode = 'hand'; c.stick.tipSet = false; } }
 }
+const band = new MusicFollow(carols, () => { const p = dream && dream.phase; NOW.mode = mode; NOW.over = G.over; NOW.driving = driving && driving.driving ? driving.now : null; NOW.fight = !!(fight && fight.on); NOW.seated = !!player.seated; NOW.dream = !!p && p !== 'off' && p !== 'free'; return NOW; }), NOW = {};      // (the music follows what's going on: music_follow.js)
 function gameOver(title, lines, info) {
   if (G.over) return; G.over = true;
   if (info && renderer.xr.isPresenting && APP.ui) APP.ui.results({ ...info, key: info.key + ' ' + SEL.place, me: ME });      // (the family's board, on an easel)
   hud.result(title, lines, { again: () => replay(), menu: () => toMenu() });
-  sfx('victory', null, 1);
+  if (!band.done(info)) sfx('victory', null, 1);
 }
 
 // ---------------- the loop ----------------
@@ -921,7 +922,7 @@ function windTick(dt) {
 }
 function frame(simDt) {
   const dt0 = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1), pace = extras ? extras.pace : 1, dt = pace === 1 ? dt0 : Math.min(0.06, dt0 * pace);      // (developer mode's slow motion; the dream's. pace: a sugar rush, everything going faster but the clock on it, and you in a headset: extras/sugar.js)
-  carols.update();
+  if (!(paused || held) || simDt != null) band.update(dt0); carols.update();
   const xr = renderer.xr.isPresenting;
   if (xr && vrFirst) { vrFirst = false; PM('vr-frame'); }
   if (xr) comfortTick(simDt == null ? Math.min(0.05, dt0) : dt0);
