@@ -183,7 +183,7 @@ export class Tubs {
   update(dt) {
     const g = this.g, p = this.p, I = g.items; this.carry(dt); this.radar.update(dt); this.price.update(dt);
     // first time you've one in your hands
-    if (TOLD < 1) { const xr = !p.flatMode, has = xr ? p.hands.some(h => h.tracked && isTub(h.held)) : isTub(p.flatHolder && p.flatHolder.held); if (has && g.modeId !== 'fling') { TOLD = 1; g.hud.toast(xr ? 'Take hold of the lid with your other hand, and pull' : KEYS ? 'E (or click the tub) to open it' : 'OPEN takes the lid off', 4.5); } }
+    if (TOLD < 1) { const xr = !p.flatMode, has = xr ? p.hands.some(h => h.tracked && isTub(h.held)) : isTub(p.flatHolder && p.flatHolder.held); if (has && g.modeId !== 'fling') { TOLD = 1; g.hud.tip('tub', { title: 'The chocolates', line: 'Pull the lid off with your other hand', small: 'Squeeze the side button to hold it', flat: KEYS ? 'E (or click the tub) to open it' : 'OPEN takes the lid off' }, 4.5); } }
     if (!p.flatMode && (this.wait = (this.wait || 0) - dt) < 0) { this.wait = 0.05; for (let i = 0; i < p.hands.length; i++) { const h = p.hands[i]; const n = !!(h.tracked && !h.held && !h.extra && !h.heldPart && this.at(h)); if (n && !this.near[i]) h.pulse(0.18, 14); this.near[i] = n; } }      // (a tick when your hand's at a lid, or in a tub)
     for (let i = this.open.length - 1; i >= 0; i--) { const T = this.open[i], it = T.it; T.t += dt;
       if (T.stuck) { if (!T.lid || T.lid.heldBy !== T.stuck.h) { const n = T.n; T.stuck = null; this.shutUp(T); T.n = n; } continue; }      // (let go before it was off: it's still on)

@@ -152,7 +152,7 @@ export class Chatting {
     if (S.y0 != null) S.yaw += Math.atan2(Math.sin(a - S.y0), Math.cos(a - S.y0)); S.y0 = a; const no = S.y.step(S.yaw, S.t), yes = S.p.step(Math.asin(clamp(_f.y, -1, 1)), S.t); return yes && !no ? 'yes' : no && !yes ? 'no' : null; }
   // yes or no, on a screen (Y and N on a keyboard)
   card(on) {
-    const p = this.g.player; if (!on) { if (CARD) CARD.classList.remove('on'); return; } if (!p || !p.flatMode) { if (p && this.g.hud && !this.told) { this.told = true; this.g.hud.toast('Nod, or shake your head', 3.5); } return; }
+    const p = this.g.player; if (!on) { if (CARD) CARD.classList.remove('on'); return; } if (!p || !p.flatMode) { if (p && this.g.hud && !this.told) { this.told = true; this.g.hud.tip('chat', { title: 'They\'ve asked you', line: 'Nod, or shake your head' }, 3.5); } return; }
     if (!CARD) { CARD = document.createElement('div'); CARD.id = 'chat-ask'; CARD.innerHTML = '<style>' + LOOK + '</style><button data-a="yes">Yes<kbd>Y</kbd></button><button data-a="no">No<kbd>N</kbd></button>'; document.body.appendChild(CARD); CARD.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); this.press(b.dataset.a); }); if (!Chatting.keys) { Chatting.keys = true; window.addEventListener('keydown', (e) => { if (!CARD || !CARD.classList.contains('on') || e.repeat || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) return; if (e.code === 'KeyY') Chatting.now.press('yes'); else if (e.code === 'KeyN') Chatting.now.press('no'); }); } }
     Chatting.now = this; CARD.classList.add('on'); }
   press(a) { const T = this.on.find(o => o.k === 'ask' && !o.ask.said); if (T) T.ask.press = a; else this.card(false); }
