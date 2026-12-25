@@ -1,0 +1,14 @@
+Nagain 9s SAYS sharper: strips could not be checked
+Nagain 12s 0 {"MB":46.5,"buf":223.3,"els":4465,"jsl":100,"geo":403,"tex":262,"bodies":108,"joints":0,"items":30,"nodes":2770,"ls":42,"iv":12,"prog":110}
+Nagain 16s 1 {"MB":50.8,"buf":247.2,"els":4484,"jsl":107,"geo":403,"tex":268,"bodies":108,"joints":0,"items":30,"nodes":2827,"ls":47,"iv":12,"prog":118}
+Nagain 19s 2 {"MB":53.9,"buf":267,"els":4489,"jsl":110,"geo":403,"tex":275,"bodies":108,"joints":0,"items":30,"nodes":2852,"ls":47,"iv":11,"prog":140}
+Nagain 22s 3 {"MB":54.7,"buf":276.2,"els":4499,"jsl":112,"geo":403,"tex":279,"bodies":108,"joints":0,"items":29,"nodes":2862,"ls":47,"iv":11,"prog":144}
+Nagain 25s 4 {"MB":57.7,"buf":280.5,"els":4507,"jsl":110,"geo":403,"tex":287,"bodies":108,"joints":0,"items":29,"nodes":2919,"ls":47,"iv":11,"prog":153}
+Nagain 28s 5 {"MB":56.5,"buf":256.9,"els":4510,"jsl":109,"geo":403,"tex":290,"bodies":108,"joints":0,"items":29,"nodes":2925,"ls":47,"iv":3,"prog":154}
+Nagain 30s 6 {"MB":56.5,"buf":254.2,"els":4510,"jsl":108,"geo":403,"tex":289,"bodies":108,"joints":0,"items":29,"nodes":2936,"ls":47,"iv":3,"prog":154}
+Nagain 33s 7 {"MB":56.9,"buf":263.2,"els":4510,"jsl":111,"geo":403,"tex":291,"bodies":108,"joints":0,"items":29,"nodes":2936,"ls":47,"iv":3,"prog":154}
+Nagain 35s 8 {"MB":57.7,"buf":244,"els":4510,"jsl":107,"geo":403,"tex":292,"bodies":108,"joints":0,"items":30,"nodes":2939,"ls":47,"iv":3,"prog":154}
+Nagain 35s again: heap 50.8 > 57.7 MB, buffers 247.2 > 244, geo 403 > 403, tex 268 > 292, bodies 108 > 108, listeners 107 > 107, elements 4484 > 4510, over 7
+Nagain 35s scene: Sprite (hid) 56>55, loose-batch 3>4, Mesh (hid) 55>60, Sprite 5>6, Group (hid) 50>59, parked cars: insides 1>0, parked cars: insides (hid) 0>1, snow (hid) 0>1, a draught (hid) 0>1, light through the cracks (hid) 0>2, broken (hid) 0>1, extra Jimmy's controller 0>1, extra Lisa's scanner 0>1, extra wrapping paper 0>1, Mop (hid) 0>1, Bucket of suds (hid) 0>1, shiny floor (hid) 0>1, Charli's suitcase 0>1, extra Phone 0>1, hung up 0>1
+Nagain 35s PROBLEMS 2 warning sharper: strips could not be checked
+   textures grow 3.4 a time
