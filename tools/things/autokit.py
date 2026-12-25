@@ -148,7 +148,7 @@ class Auto(Kit):
     def __init__(s, id, sp, solid, oblong, tex=1024):
         """oblong: (half-width, half-length, corners) of the rounded box the WALL is measured round"""
         Kit.__init__(s, id, tex); s.sp, s.f = sp, solid; s.SA, s.SL, s.SR = oblong; s.S1 = s.SA - s.SR; s.S2 = s.S1 + s.SR * math.pi / 2; s.S3 = s.S2 + 2 * (s.SL - s.SR); s.S4 = s.S3 + s.SR * math.pi / 2; s.SM = s.S4 + s.S1
-        s.press = []; s.press_top = []; s.ceil = None; s.turns = []; s.tree = None; s.guides = dict(wall=[], top=[]); s.deco = dict(wall=[], top=[]); s.cuts = []; s.todo = []; s.leaves = []
+        s.press = []; s.press_top = []; s.ceil = None; s.turns = []; s.tree = None; s.guides = dict(wall=[], top=[]); s.deco = dict(wall=[], top=[]); s.cuts = []; s.todo = []; s.leaves = []; s.grime = (.42, .30)
         g = np.arange(0, s.SM + .005, .01); z = np.arange(.10, 1.75, .02); S_, Z_ = np.meshgrid(g, z, indexing='ij'); P = s.wall(np.stack([S_.ravel(), Z_.ravel()], 1), bare=True)[0].reshape(len(g), len(z), 3); s.G = (g, z, P)
     def ring(s, q):
         """round the oblong: the spot, and which way's out"""
@@ -597,6 +597,15 @@ def outward(K, n=8):
     f, b = (np.bincount(I, S_[q] * A, len(K.isl)) for q in (0, 1)); t = [j for j in range(len(K.isl)) if b[j] > f[j] * 1.3 and b[j] > .02 * n * A[I == j].sum()]
     for j in t: K.isl[j]['F'] = K.isl[j]['F'][:, ::-1]; K.isl[j]['N'] = -K.isl[j]['N']
     print(f'[{K.id}: {len(t)} pieces turned the right way out', flush=True)
+_LUMPS = np.random.RandomState(11).rand(48, 48, 48).astype('f4')
+def lumps(P, *k): return sum(map_coordinates(_LUMPS, (P * np.array(k) * 2 ** i).T, order=1, mode='grid-wrap') * a for i, a in ((0, .5), (1, .3), (2, .2)))      # (lumps and bumps with no pattern to them, 0..1; k: how many to a metre, each way)
+def weather(K, P, N, m, c):
+    """what a winter's done to it, painted in: grey salty road dirt low along the sides and flung up behind the wheels, and a little frost on what faces the sky, thickest at the edges of the roof. K.grime: (how dirty, how frosty)"""
+    d_, f_ = K.grime; z, y = P[:, 2], P[:, 1]; side = 1 - .75 * step(N[:, 2], .3, .8); ok = np.isin(m, [i for i, q in enumerate(K.stuff) if q in ('paint', 'clad', 'black', 'satin', 'skid', 'silver_', 'under', 'glassblack', 'sill')]); k = (1 - sm5(z, .20, .52)) * .8
+    for a in K.sp['axle']: r = K.sp['wheel_r']; k = np.maximum(k, (1 - sm5(z, .30, .86)) * step(y, a + r * .6, a + r * 1.15) * (1 - sm5(y, a + r * 1.2, a + r * 1.2 + .62)))
+    k = np.clip(k * side * (.35 + 1.15 * lumps(P, 5, 2.2, 9)), 0, 1) * d_ * ok; f = np.clip((lumps(P, 3, 3, 3) - .38) * 3, 0, 1) * (.55 + .9 * (lumps(P, 70, 70, 70) > .56)) * sm5(N[:, 2], .72, .96) * step(z, .80, .95) * (.45 + .55 * step(np.abs(P[:, 0]), .25, .62)) * f_ * ok
+    for w, col in ((k, '#5f5a52'), (f, '#c4ced6')): c[:] = c * (1 - w[:, None]) + lin(srgb(col)) * w[:, None]
+    return np.clip(k + .6 * f, 0, 1)
 def bake(K, rays=48, ao=.85, extra=None, far=1.2, foot=(0, 0), quick=False):
     """the picture: colours (with the shade in its corners), bumps, and how shiny. extra: more triangles that only cast shade; foot: half its width and length, for the shade under it"""
     if hasattr(K, 'settle'): K.settle()
@@ -614,6 +623,7 @@ def bake(K, rays=48, ao=.85, extra=None, far=1.2, foot=(0, 0), quick=False):
         i = np.flatnonzero(o[:, 0] == k)
         if not len(i): continue
         col, gl, met, _ = K.stuff[I['m']]; D = Dots(q[i], 1 / I['g'], col, gl, met); [f(D) for f in I['paint']]; c[i], g[i], me[i], hh[i] = D.c, D.g, D.m, D.h
+    wet = weather(K, P, Nn, np.array([-1 if I.get('name') == 'stays' else list(K.stuff).index(I['m']) for I in L])[o[:, 0]], c) if getattr(K, 'grime', None) else np.zeros(n)      # (and it's duller there: the clear coat's shine goes gently)
     # bumps: from how high things were drawn, dot to dot in the same piece
     H = np.zeros((T, T)); H[on] = hh; who = np.full((T, T), -1); who[on] = o[:, 0]; G_ = np.ones((T, T)); G_[on] = np.array([I['g'] for I in L])[o[:, 0]]; nx = np.zeros((T, T)); ny = np.zeros((T, T))
     if np.abs(hh).max() > 0:
@@ -623,7 +633,7 @@ def bake(K, rays=48, ao=.85, extra=None, far=1.2, foot=(0, 0), quick=False):
     A = np.ones((T, T)); A[on] = np.clip(a, 0, 1); Z = np.zeros((T, T)); wt = np.zeros((T, T))
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1): r = np.roll(np.roll(A, dy, 0), dx, 1); sm = np.roll(np.roll(who, dy, 0), dx, 1) == who; k = (2 - abs(dy)) * (2 - abs(dx)); Z += np.where(sm, r, 0) * k; wt += sm * k
-    A = Z / np.maximum(wt, 1); A = np.clip(A * 1.04, 0, 1); A = 1 - (1 - A) * ao; C = np.zeros((T, T, 3)); C[on] = c; C *= A[..., None]; B = np.zeros((T, T)); B[on] = np.where(me > .5, .55 + .45 * np.clip(g, 0, 1), np.where(g > .985, .476, .45 * np.clip(g, 0, 1))); m = ~on
+    A = Z / np.maximum(wt, 1); A = np.clip(A * 1.04, 0, 1); A = 1 - (1 - A) * ao; C = np.zeros((T, T, 3)); C[on] = c; C *= A[..., None]; B = np.zeros((T, T)); B[on] = np.where(me > .5, .55 + .45 * np.clip(g, 0, 1), np.where(g > .985, .476 - .026 * np.clip(wet / .35, 0, 1) - .34 * np.clip(wet - .35, 0, 1), .45 * np.clip(g, 0, 1) * (1 - .7 * wet))); m = ~on
     E = enc(C); NN = np.stack([nx * .5 + .5, ny * .5 + .5, B], -1)
     if m.any(): j = distance_transform_edt(m, return_distances=False, return_indices=True); E, NN = E[tuple(j)], NN[tuple(j)]
     K.c, K.n = (np.clip(E, 0, 1) * 255 + .5).astype('u1'), (np.clip(NN, 0, 1) * 255 + .5).astype('u1'); print(f'[{K.id}: painted, {n} dots, {time.time() - t0:.0f} s', flush=True); return mm
