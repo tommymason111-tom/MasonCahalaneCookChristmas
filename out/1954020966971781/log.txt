@@ -1,0 +1,12 @@
+GhallS 24s visit 1: picked to in 4.0 s
+GhallS 27s visit 1: click to first picture 54 ms
+GhallS 27s v1 0 first 3s: 129 pictures, gap middle 24.1 1in20 47 worst 185; own middle 2.6 1in20 8.8 worst 88; between middle 21.8 1in20 41
+GhallS 27s v1 1 start: 127 pictures, gap middle 21.0 1in20 60 worst 80; own middle 1.6 1in20 6.2 worst 10; between middle 19.0 1in20 60
+GhallS 27s v1 2 who: 108 pictures, gap middle 30.0 1in20 58 worst 182; own middle 1.7 1in20 6.2 worst 11; between middle 27.2 1in20 57
+GhallS 27s v1 3 house: 119 pictures, gap middle 24.9 1in20 70 worst 165; own middle 1.6 1in20 5.6 worst 14; between middle 23.4 1in20 59
+GhallS 27s v1 4 what: 132 pictures, gap middle 19.7 1in20 47 worst 67; own middle 1.5 1in20 4.1 worst 31; between middle 18.1 1in20 44
+GhallS 27s v1 5 lights: 84 pictures, gap middle 32.6 1in20 86 worst 213; own middle 1.6 1in20 7.4 worst 131; between middle 31.1 1in20 78
+GhallS 27s v1 6 in: 31 pictures, gap middle 72.2 1in20 146 worst 170; own middle 37.6 1in20 94.1 worst 108; between middle 35.4 1in20 79
+GhallS 27s longest: 213(131) rehearsed>vr-frame +20.0, 185(88) hall-all>hall-all +0.1, 182(11) warmup>warmup +7.1, 165(1) warm-tex>warm-geo +11.1, 139(2) sent>sent +19.6, 131(39) sent>sent +18.3, 94(2) sent>sent +18.2, 86(46) vr-frame>vr-frame +20.2, 80(2) photos>photos +5.7, 79(2) sent>sent +19.1, 77(9) warmup>warmup +7.3, 77(2) warm-tex>warm-tex +10.1, 76(2) sent>sent +18.8, 75(2) photos>photos +5.2, 74(3) ready>ready +17.1, 73(1) in-lisa>in-lisa +13.2, 73(2) in-joan>in-joan +12.4, 72(14) warm-geo>warm-geo +11.2, 71(2) photos>photos +5.4, 71(12) sent>sent +18.5, 71(1) in-lisa>in-lisa +12.8, 70(2) atlas>atlas +4.7
+GhallS 27s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
