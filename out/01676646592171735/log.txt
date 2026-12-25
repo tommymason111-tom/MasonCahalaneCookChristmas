@@ -1,0 +1,16 @@
+pl_b8_house3 37s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_b8_house3 37s RESULT v1 sandybay 0 Mbps menu 1500: title 480 pressed 6574 ready 13231 (6657 after) in 16476 (9902 after) all 16661 | MB down by ready 62.9 by in 62.9 files 282 total 194.4 | busy 5294 worst 1448 after ready worst 139
+pl_b8_house3 37s  marks menu-done 6551 | models-in 6558 | level 7202 | atlas 9420 | spawns 9732 | photos 9814 | warmup 10156 | warm-tex 10914 | warm-refl 11697 | warm-geo 11697 | warm-frame 12896 | ready 13090 | family 13181 | in-lisa 13183 | in-joan 13734 | in-tommy 14242 | in-karen 14625 | in-paul 14956 | in-michael 15331 | in-sophie 15732 | in-jimmy 16107 | photos-late 16468
+pl_b8_house3 38s  while choosing: busy 115 stops [] played as [{"me":"charli","place":"sandybay","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b8_house3 38s  long 7105+318 7614+156 7833+1448 9420+215 9884+387 10286+472 10952+447 11692+319 12012+253
+pl_b8_house3 38s  gpu {"shaders":154,"texs":287,"geos":435,"heap":340,"peak":0,"now":0}
+pl_b8_house3 38s  asked for before ready: park 9: 15.5; ready 12: 13.8; things 8: 12.4; family 18: 12.0; js 210: 2.4; surfaces 2: 1.7; parked 4: 1.5; teddy 2: 1.2; faces 9: 1.1; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b8_house3 56s  map ready-made fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+pl_b8_house3 56s RESULT v2 sandybay 0 Mbps menu 1500: title 527 pressed 6575 ready 12145 (5570 after) in 14584 (8009 after) all 14819 | MB down by ready 11.9 by in 11.9 files 10 total 11.9 | busy 4029 worst 1671 after ready worst 125
+pl_b8_house3 56s  marks menu-done 6561 | models-in 6563 | level 7233 | atlas 9071 | spawns 9611 | photos 9681 | warmup 9898 | warm-tex 10322 | warm-refl 11131 | warm-geo 11131 | warm-frame 11971 | ready 12064 | family 12119 | in-lisa 12120 | in-joan 12549 | in-tommy 13068 | in-karen 13306 | in-paul 13593 | in-michael 13849 | in-sophie 14107 | in-jimmy 14337 | photos-late 14556
+pl_b8_house3 56s  while choosing: busy 154 stops [[531,81],[618,73]] played as [{"me":"charli","place":"tewkes","mode":"roam","test":false},"lisa joan tommy karen paul michael sophie jimmy",1.57,true,false,"?sw=1"]
+pl_b8_house3 56s  long 7192+1671 8863+163 9071+477 9695+274 10322+375 11111+304
+pl_b8_house3 56s  gpu {"shaders":91,"texs":217,"geos":373,"heap":220,"peak":0,"now":0}
+pl_b8_house3 56s  asked for before ready: things 4: 7.6; ready 2: 2.2; surfaces 1: 2.1; other 1: 0.0; voices 1: 0.0; js 1: 0.0
+pl_b8_house3 57s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
