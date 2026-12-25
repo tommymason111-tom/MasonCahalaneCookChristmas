@@ -14,7 +14,7 @@ import { Props } from './smash_props.js';
 export const ON = { props: true, soon: true, stomp: true };
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a)), TAU = Math.PI * 2;
-const _p = V(), _c = V(), _v = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), X = V(1, 0, 0), Z = V(0, 0, 1), FAST = 15, LATER = [22, 90];      // (LATER: seconds till it's back where it was, if you're not looking and if you are)
+const _p = V(), _c = V(), _v = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), X = V(1, 0, 0), Z = V(0, 0, 1), FAST = 13, LATER = [22, 90];      // (LATER: seconds till it's back where it was, if you're not looking and if you are)
 
 // over and over, seen from the end of it: a shape with six corners (its tyres, its waist, its roof) that's thrown up, turns, and lands on whichever comes first. (As a rocket does it to one: dream/guns_cars.js)
 class Roll {
@@ -63,7 +63,7 @@ export class Lift {
   let(h, v) { if (this.props.it) return this.props.let(h, v); const I = this.it; if (!I) return false; const hard = v && Math.hypot(v.x, v.y, v.z) > 1.4; if (!hard && h && I.hands.size > 1 && I.hands.has(h)) { I.hands.delete(h); I.two = 0; return true; } this.it = null; const { o, w } = I, R = o.roll2; w.held = false; w.t = 0; w.fly = true;
     if (!hard) { w.lay = true; w.vy = 0; return true; }
     // (what an arm does is a few metres a second: with this much behind it, it's three or four times that. Never at your own feet)
-    const k = this.xr ? 4 : 1, l = Math.hypot(v.x, v.z) * k, m = Math.min(1, FAST / Math.max(l, 1e-3)), x = v.x * k * m, z = v.z * k * m, up = clamp(v.y * (this.xr ? 1.7 : 1), 2.6, 8), s = Math.sin(o.ry), c = Math.cos(o.ry), side = x * c - z * s, T = (up + Math.sqrt(up * up + 19.6 * Math.max(0.1, R.up))) / 9.8;
+    const k = this.xr ? 4 : 1, l = Math.hypot(v.x, v.z) * k, m = clamp(l, this.xr ? Math.min(7.5, l * 4) : 0, FAST) / Math.max(l, 1e-3), x = v.x * k * m, z = v.z * k * m, up = clamp(v.y * (this.xr ? 1.7 : 1), 2.6, 8), s = Math.sin(o.ry), c = Math.cos(o.ry), side = x * c - z * s, T = (up + Math.sqrt(up * up + 19.6 * Math.max(0.1, R.up))) / 9.8;
     const go = Math.hypot(x, z), turns = Math.abs(side) > 5 ? (T > 1.25 || go > 11 ? 1 : 0) : 0, to = -(Math.sign(side) || 1) * TAU * turns; w.vx = x; w.vz = z; R.go(up, (to - R.a) / T * (turns ? 0.97 : 1), side); w.lay = false; o.kw = clamp(I.spin * 0.6 + rnd(-0.35, 0.35), -3, 3); this.K.drift(o); o.kx = x; o.kz = z; o.up = R.up; o.slip = 1; sfx('whoosh', _p.set(o.x, 2, o.z), 1); this.say('car.throw', o); return true; }
   spin(k = 1) { const I = this.it; if (!I) return false; I.spin = clamp(I.spin + 9 * k, -11, 11); I.vy = 1.6; sfx('whoosh', _p.set(I.o.x, 2, I.o.z), 0.7); this.say('car.spin', I.o); return true; }
 
@@ -96,7 +96,7 @@ export class Lift {
     if (R.up > 0.12 && !R.down) { if (Math.hypot(o.kx - w.vx, o.kz - w.vz) < 0.6) { o.kx = w.vx; o.kz = w.vz; } else { w.vx = o.kx; w.vz = o.kz; R.w *= 0.6; if (this.t - (w.hitT || -9) > 0.4) { w.hitT = this.t; this.bang(o, 5); } } o.slip = 1; }
     const hit = R.update(dt); if (hit) { this.bang(o, hit); if (K.alarms) K.alarms.start(o, rnd(6, 10)); w.vx *= 0.8; w.vz *= 0.8; o.kx = w.vx; o.kz = w.vz; o.slip = 0; } if (!(o.kx || o.kz || o.kw)) o.kw = 1e-3;
     // coming down on you? It isn't
-    if (R.up < 3.2 && this.off(o, o.C, P.head.x, P.head.z) < 0.6) { let dx = o.x - P.head.x, dz = o.z - P.head.z; const l = Math.hypot(dx, dz); if (l < 0.4) { dx = P.fwd.x; dz = P.fwd.z; } else { dx /= l; dz /= l; } o.kx = w.vx = dx * 5; o.kz = w.vz = dz * 5; }
+    if (R.up < 2.1 && this.off(o, o.C, P.head.x, P.head.z) < 0.6) { let dx = o.x - P.head.x, dz = o.z - P.head.z; const l = Math.hypot(dx, dz); if (l < 0.4) { dx = P.fwd.x; dz = P.fwd.z; } else { dx /= l; dz /= l; } if (w.vx * dx + w.vz * dz < 5) { o.kx = w.vx = dx * 5; o.kz = w.vz = dz * 5; } }      // (it's off already: let it go)
     this.shoo(o, dt); o.up = R.up; R.pose(); if (!R.still) return; o.up = 0; w.fly = false; if (R.upright) { R.a = R.p = 0; R.y = R.cy; } this.settle(w); }
   // whoever's under it, or about to be, is given a nudge out of the way
   shoo(o, dt) { if (this.t < (o.shooT || 0) || o.up > 3.4) return; o.shooT = this.t + 0.25; for (const c of [...this.g.cast, ...((this.g.npc && this.g.npc.on) || [])]) { const r = c.rag && c.rag.root; if (!r || c.id === this.g.me || c.down || Math.abs(r.x - o.x) > 4 || Math.abs(r.z - o.z) > 4 || this.off(o, o.C, r.x, r.z) > 0.7) continue; _v.set(r.x - o.x, 0, r.z - o.z); if (_v.lengthSq() < 0.01) _v.set(1, 0, 0); _v.normalize(); try { if (c.flinch) c.flinch(_v.clone(), 1); if (c.rag.mode === 'anim' && c.state !== 'grabbed') { const nx = r.x + _v.x * 0.3, nz = r.z + _v.z * 0.3, N = this.S.R.nav, k = N ? N.idx(nx, nz) : 0; if (!N || k < 0 || N.free[k]) { r.x = nx; r.z = nz; } } } catch (e) {} } }
