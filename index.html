@@ -117,7 +117,7 @@
     "./js/occlude.js": "./js/occlude.js?v=71e37f56fa",
     "./js/pace.js": "./js/pace.js?v=42bbadff5d",
     "./js/paintaside.js": "./js/paintaside.js?v=9cca0e0b17",
-    "./js/perf.js": "./js/perf.js?v=e7d62fe02c",
+    "./js/perf.js": "./js/perf.js?v=2f4e2c31ec",
     "./js/physfast.js": "./js/physfast.js?v=80165b7671",
     "./js/physics.js": "./js/physics.js?v=7a5276cf56",
     "./js/piccache.js": "./js/piccache.js?v=2c0ad73257",
@@ -332,7 +332,7 @@
     "./js/xmas/feednan.js": "./js/xmas/feednan.js?v=b81618e37b",
     "./js/xmas/fightspace.js": "./js/xmas/fightspace.js?v=f596d0170f",
     "./js/xmas/fingermarks.js": "./js/xmas/fingermarks.js?v=e0518f32c1",
-    "./js/xmas/floortop.js": "./js/xmas/floortop.js?v=726b985973",
+    "./js/xmas/floortop.js": "./js/xmas/floortop.js?v=d90cd9f872",
     "./js/xmas/folk/shoulders/alder.js": "./js/xmas/folk/shoulders/alder.js?v=0b6390eaa9",
     "./js/xmas/folk/shoulders/basil.js": "./js/xmas/folk/shoulders/basil.js?v=f20e0350cf",
     "./js/xmas/folk/shoulders/hazel.js": "./js/xmas/folk/shoulders/hazel.js?v=2f3a272b73",
@@ -370,8 +370,8 @@
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=a5a0a1ea42",
     "./js/xmas/life.js": "./js/xmas/life.js?v=8b1ea2cd2e",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=88f8ed3861",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=c847339d07",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=e6b18c921b",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=2728a3c3bb",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=90224d4fcd",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=171f58f11d",
     "./js/xmas/music_follow.js": "./js/xmas/music_follow.js?v=bee7d5a565",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
@@ -446,12 +446,12 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=e6b18c921b">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=90224d4fcd">
   <link rel="modulepreload" href="./js/xmas/family.js?v=e0e0e8ec82">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/book.js?v=3fb44ca99b">
   <link rel="modulepreload" href="./js/xmas/fingermarks.js?v=e0518f32c1">
-  <link rel="modulepreload" href="./js/xmas/main.js?v=c847339d07">
+  <link rel="modulepreload" href="./js/xmas/main.js?v=2728a3c3bb">
   <link rel="modulepreload" href="./js/xmas/ledger.js?v=a5a0a1ea42">
   <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
   <link rel="modulepreload" href="./js/xmas/bar.js?v=c8704c3c3c">
@@ -467,7 +467,7 @@
   <link rel="modulepreload" href="./js/ragdoll.js?v=6630aaa1e4">
   <link rel="modulepreload" href="./js/squad.js?v=644162fd8b">
   <link rel="modulepreload" href="./js/gait.js?v=e9add5c3f7">
-  <link rel="modulepreload" href="./js/perf.js?v=e7d62fe02c">
+  <link rel="modulepreload" href="./js/perf.js?v=2f4e2c31ec">
   <link rel="modulepreload" href="./js/stereo.js?v=3cf90efa7a">
   <link rel="modulepreload" href="./js/farcopy.js?v=3b6f820153">
   <link rel="modulepreload" href="./js/occlude.js?v=71e37f56fa">
@@ -512,7 +512,7 @@
   <link rel="modulepreload" href="./js/pace.js?v=42bbadff5d">
   <link rel="modulepreload" href="./js/xmas/vrhall_life.js?v=e1737c0f80">
   <link rel="modulepreload" href="./js/xmas/vrcomfort.js?v=d5419695f9">
-  <link rel="modulepreload" href="./js/xmas/floortop.js?v=726b985973">
+  <link rel="modulepreload" href="./js/xmas/floortop.js?v=d90cd9f872">
   <link rel="modulepreload" href="./js/xmas/stretch.js?v=dcc9c5ee3e">
   <link rel="modulepreload" href="./js/xmas/solid.js?v=83a56b3fa5">
   <link rel="modulepreload" href="./js/xmas/reach.js?v=a9b5eb0618">
@@ -1508,7 +1508,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=e6b18c921b"></script>
-  <script type="module" src="./js/xmas/main.js?v=c847339d07"></script>
+  <script type="module" src="./js/xmas/menu.js?v=90224d4fcd"></script>
+  <script type="module" src="./js/xmas/main.js?v=2728a3c3bb"></script>
 </body>
 </html>

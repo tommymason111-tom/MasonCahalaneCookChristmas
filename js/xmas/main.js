@@ -895,6 +895,7 @@ async function spareTime() {
   while (on() && boxNext(game)) await step();
   if (on() && driving && !driving.early) await driving.ahead();
   while (on() && !solid.done) { solid.tick(Math.min(1.5, SLICE())); await another(); }
+  while (on() && solid.done && !floor.lay(Math.min(1.5, SLICE()), game)) await another();
   if (!W.dead) PM('spare-time');
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
@@ -1006,7 +1007,7 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   player.update(xr ? dt0 : dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); if (traffic) traffic.update(dt); if (seein) seein.update(dt, XM.allIn); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
-  if (!room.floorSeen && XM.allIn && (solid.done || (!hushed() && !(xr && late())))) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
+  if (!room.floorSeen && XM.allIn && (floor.ready || (!hushed() && !(xr && late())))) room.floorSeen = solid.tick(xr ? 0.7 : 2) && floor.lay(xr ? 0.7 : 2, game);      // (sorting the house's shapes, for reaching: solid.js; and how thick the floor is: floortop.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) clout.update(dt, G.time);
