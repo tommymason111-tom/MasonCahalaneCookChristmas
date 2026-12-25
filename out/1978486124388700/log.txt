@@ -29,3 +29,19 @@ whoa1 287s back who 0.9% cost 0.353 each 39.70 park MeshLambertMaterial  park-19
 whoa1 287s back who 0.7% cost -0.045 each -6.86  MeshLambertMaterial  finish | 2 door-batch -1.1..1.1 -0.0..2.2 -1.0..1.1
 whoa1 287s back who 0.6% cost -0.577 each -95.63 things MeshLambertMaterial map+normalMap thingxmwind:attr | 1 windy stood -15.8..27.6 0.0..4.8 -16.7..7.3
 whoa1 287s back who 0.4% cost -0.965 each -220.69  MeshLambertMaterial  finish | 18  -0.0..0.5 -0.0..0.8 -0.0..0.1
+whoa1 410s wall who 100.0% cost 5.659 each 5.66 ALL | 
+whoa1 410s wall who 29.0% cost 1.115 each 3.84  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.7..4.7 -5.1..4.1
+whoa1 410s wall who 27.5% cost 1.108 each 4.04  MeshLambertMaterial map+normalMap surf-matte | 1  -14.0..11.8 0.0..0.0 -13.1..7.3
+whoa1 410s wall who 15.8% cost 0.251 each 1.59  MeshBasicMaterial map sky picture | 1 the sky -1.0..1.0 -0.1..1.0 -1.0..1.0
+whoa1 410s wall who 9.9% cost -1.844 each -18.56  MeshLambertMaterial  finish | 4  -9.9..9.5 -0.0..4.3 -1.1..7.3
+whoa1 410s wall who 8.8% cost 0.170 each 1.93  MeshLambertMaterial map+normalMap surf-matte | 1  -9.4..9.1 0.0..0.7 -5.1..2.9
+whoa1 410s wall who 2.2% cost -0.401 each -18.37  MeshLambertMaterial map+normalMap surf-matte | 1  -9.8..13.4 -0.0..0.0 -13.1..-5.1
+whoa1 410s wall who 1.7% cost -1.378 each -80.90  ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whoa1 410s wall who 1.5% cost -1.023 each -68.77  MeshLambertMaterial  finish | 2 door-batch -1.1..1.1 -0.0..2.2 -1.0..1.1
+whoa1 410s wall who 1.4% cost -0.908 each -67.23 things MeshLambertMaterial map+normalMap thingxmwind:attr | 1 windy stood -15.8..27.6 0.0..4.8 -16.7..7.3
+whoa1 410s wall who 0.8% cost 0.925 each 119.04 things MeshLambertMaterial map+normalMap thing | 20 stood -3.2..-0.0 -0.0..1.3 13.6..16.3
+whoa1 410s wall who 0.4% cost -0.243 each -56.49  MeshLambertMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 6  4.3..4.8 0.2..1.9 -0.4..-0.4
+whoa1 410s wall who 0.4% cost 0.107 each 24.98  MeshBasicMaterial map onBeforeCompile( /* shaderobject, renderer */ ) {} see-through | 1  -7.8..9.1 0.7..2.8 -5.0..2.8
+whoa1 410s wall who 0.1% cost 0.705 each 622.39 things MeshLambertMaterial map+normalMap thing | 63 stood -0.3..1.8 0.6..2.6 2.9..3.5
+whoa1 410s wall who 0.1% cost -1.312 each -1864.35 fairy lights ShaderMaterial  onBeforeCompile( /* shaderobject, renderer */ ) {} | 1  -1.0..1.0 -1.0..1.0 0.0..0.0
+whoa1 410s PROBLEMS 1 warning sharper: strips could not be checked
