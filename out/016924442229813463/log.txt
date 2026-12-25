@@ -1,0 +1,76 @@
+perf_quest 99s 
+stage 9 xr true
+quit called: at putAt (js/xmas/main.js?v=57802e1621:1122:43) < at W.place (js/xmas/main.js?v=57802e1621:1119:128) < at frame (js/xmas/main.js?v=57802e1621:928:24) < at Object.sim (js/xmas/main.js?v=57802e1621:391:359)
+runs 14 | pictures with a knock: n 48 middle 30.4 95% 52.1 most 56.5 | the rest: n 1072 middle 22.4 95% 41.9 most 79.8
+{"things clank":{"n":5,"most":4,"first":4,"at":" stage 9 recs 1"},"snap brick":{"n":3,"most":13.100000001490116,"first":13.1,"at":"9 bits 37 tris stage 9 recs 2"},"snap timber":{"n":9,"most":15.899999998509884,"first":15.9,"at":"25 bits 178 tris stage 9 recs 5"},"things pot":{"n":3,"most":1.2000000029802322,"first":1.2,"at":" stage 9 recs 7"},"hedge leaves":{"n":16,"most":10,"first":2.7,"at":" stage 9 recs 27"},"things leaves":{"n":1,"most":1.5,"first":1.5,"at":" stage 9 recs 24"}}
+slow ones [[1,7,"things",42.6,25.8],[2,16,"snap",37.2,23.1],[2,17,"snap",42.4,29.4],[2,19,"snap",56.5,27.2],[4,20,"snap",48.6,28.2],[4,23,"snap",28.3,14.2],[4,27,"things",31,17.2],[6,16,"hedge",30.2,14.6],[6,19,"hedge",27.2,14.5],[6,21,"hedge",26.6,15.4],[8,20,"hedge",44.9,25.5],[8,23,"hedge",30.1,11.4],[8,27,"things",32.8,13.5],[9,24,"snap",46.4,17.8],[9,26,"snap",39.9,17.5],[9,29,"snap",50.7,14.6],[9,39,"things",35.2,13.6],[9,60,"snap",39.1,22.3],[12,13,"hedge",45.2,27],[12,14,"hedge",27.1,10.4],[12,19,"hedge",39.3,14.8],[12,22,"hedge",29.2,8.8],[12,27,"hedge",39.1,13.5],[12,31,"hedge",31.5,9.9],[12,38,"hedge",54.6,24.5],[12,50,"hedge",33,11],[13,27,"snap+things",31,13.6],[13,33,"snap",27.1,12.8],[14,23,"hedge",30.4,9.1]]
+things | 43 | 26 | update 8, D.update 19, park.look 2, park.update 2, O.rec 3, thump 3, knock 9, meet 9, dents.dent 6
+snap | 37 | 23 | D.update 16, park.look 2, park.update 2, thump 1, knock 15, meet 15, O.apart 3, O.snap 13
+snap | 42 | 29 | O.update 1, update 7, D.update 19, park.look 5, park.update 5, knock 10, meet 10, dents.dent 6, O.snap 10
+snap | 57 | 27 | other 9, probe 9, O.update 1, update 2, D.update 12, park.look 2, park.update 2, meet 1
+snap | 49 | 28 | D.update 19, park.look 1, park.update 1, O.rec 7, thump 3, knock 19, meet 19, O.apart 7, O.snap 16
+snap | 28 | 14 | D.update 8, park.look 2, park.update 2, knock 2, meet 2
+things | 31 | 17 | D.update 4, park.look 1, park.update 1, knock 1, meet 1
+things | 22 | 10 | D.update 5, park.look 1, park.update 1, knock 4, meet 4
+hedge | 30 | 15 | update 8, slide 5, D.update 9, park.look 1, park.update 1, O.gives 1, knock 4, meet 5, dents.dent 3, O.hedge 1, O.flatten 3
+hedge | 22 | 13 | update 6, slide 4, D.update 6, park.look 2, park.update 2, knock 3, meet 3, O.flatten 3
+hedge | 27 | 15 | update 7, slide 2, D.update 8, park.look 2, park.update 2, knock 2, meet 2, O.flatten 2
+hedge | 27 | 15 | gather 4, cell 4, probe 4, update 6, slide 5, D.update 7, park.look 1, park.update 1, knock 2, meet 2, O.flatten 2
+things | 21 | 12 | D.update 4, park.look 4, park.update 4, knock 2, meet 3
+hedge | 45 | 26 | D.update 5, park.look 6, park.update 6, O.gives 1, knock 4, meet 4, O.hedge 1, O.flatten 2
+hedge | 30 | 11 | D.update 3, park.look 1, park.update 1, knock 2, meet 2, O.flatten 1
+things | 33 | 14 | D.update 4, park.look 2, park.update 2
+snap | 46 | 18 | D.update 8, park.look 2, park.update 2, knock 7, meet 7, O.snap 6
+snap | 40 | 18 | O.update 5, update 5, D.update 7, park.look 2, park.update 2, knock 2, meet 2, O.snap 1
+snap | 51 | 15 | D.update 3, park.look 2, park.update 2, knock 1, meet 1
+things | 35 | 14 | D.update 3, park.look 2, park.update 2, O.rec 1, knock 2, meet 2
+snap | 39 | 22 | O.update 6, update 6, slide 1, D.update 7, park.look 2, park.update 2, O.draw 5, knock 1, meet 1
+hedge | 45 | 27 | D.update 12, park.look 1, park.update 1, O.rec 9, knock 11, meet 11, O.apart 9, O.flatten 10
+hedge | 27 | 10 | D.update 3, park.look 1, park.update 1, knock 2, meet 2, O.flatten 2
+hedge | 39 | 15 | D.update 2, park.look 5, park.update 5, knock 2, meet 2, O.flatten 1
+hedge | 29 | 9 | slide 2, D.update 2, park.look 1, park.update 1, knock 2, meet 2, O.flatten 1
+hedge | 39 | 14 | D.update 4, park.look 2, park.update 2, knock 2, meet 2, O.flatten 1
+new shaders: park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; Mesh/MeshLambertMaterial ; windy stood/things+knocked over/things ; Mesh/MeshStandardMaterial ; Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial+sat nav/MeshBasicMaterial ; SkinnedMesh/MeshLambertMaterial ; stickers/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; extras clock/ShaderMaterial ; pie dust/PointsMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; Mesh/snow lying ; Mesh/snowing ; a draught/the light behind the coats+light through the cracks/light through the cracks ; Mesh/draught ; SkinnedMesh/MeshLambertMaterial ; extra Lisa's scanner/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial ; extra wrapping paper/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial ; Karen's mop/MeshPhongMaterial+Bucket of suds/MeshPhongMaterial+loose-batch/MeshPhongMaterial ; shiny floor/ShaderMaterial ; Mesh/MeshLambertMaterial+spilt sand/MeshLambertMaterial+extra Sophie's phone/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial ; parked cars: insides/things+knocked car/things ; parked cars: glass/things: glass ; knocked car/things: glass
+1 0 no knock at 49,79 {O.update 1, update 1, D.update 3, O.ask 1} ms 30 own 12 drawing 18 textures 1 shapes 0 shaders  : Mesh/MeshPhongMaterial
+1 1 no knock at 50,78 {gather 2, cell 2, probe 2, update 1, D.update 4, park.look 1, park.update 2} ms 39 own 19 drawing 20 textures 0 shapes -1 shaders 148 basic,highp,srgb,false,,=Mesh/Mesh/MeshBasicMaterial : Mesh/MeshBasicMaterial
+1 2 no knock at 51,77 {D.update 3, park.look 9, park.update 10} ms 27 own 12 drawing 15 textures 1 shapes 0 shaders  : Mesh/MeshLambertMaterial
+1 7 things at 54,74 {update 8, D.update 19, park.look 2, park.update 2, O.rec 3, thump 3, knock 9, meet 9, dents.dent 6} ms 43 own 26 drawing 17 textures 1 shapes 4 shaders snow lying149 27,28,highp,srgb,false,,=,snowing150 29,30,highp,srgb,false,,= : Mesh/MeshLambertMaterial ; park: streams/ShaderMaterial ; park: trees, near/park: trees ; park: trees, far/park: far trees ; park: the far shore/MeshBasicMaterial
+1 8 no knock at 55,73 {update 4, D.update 4, park.look 2, park.update 2} ms 70 own 33 drawing 38 textures 0 shapes 0 shaders  : Mesh/MeshLambertMaterial
+1 9 no knock at 55,73 {update 1, D.update 5, park.look 1, park.update 2} ms 37 own 23 drawing 15 textures 0 shapes -1 shaders  : Mesh/MeshLambertMaterial
+1 10 no knock at 56,72 {O.update 2, bits.update 1, update 3, D.update 6, park.look 2, park.update 2, O.ask 1} ms 32 own 23 drawing 9 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 11 no knock at 57,71 {other 2, probe 2, O.update 2, update 2, D.update 5} ms 31 own 15 drawing 16 textures 0 shapes 1 shaders  : Mesh/MeshBasicMaterial
+1 12 knocked, nothing broke at 57,71 {D.update 4, park.look 2, park.update 2, thump 2, knock 2, meet 2} ms 34 own 23 drawing 11 textures 0 shapes 0 shaders  : Mesh/MeshBasicMaterial
+1 13 no knock at 57,71 {O.update 1, update 4, D.update 4, park.look 2, park.update 6} ms 40 own 33 drawing 7 textures 0 shapes 0 shaders  : Mesh/MeshBasicMaterial
+1 14 no knock at 57,71 {D.update 1} ms 40 own 20 drawing 20 textures 0 shapes 1 shaders  : Mesh/MeshBasicMaterial
+1 15 no knock at 57,71 {} ms 29 own 10 drawing 20 textures 0 shapes 2 shaders  : Mesh/MeshBasicMaterial
+1 16 no knock at 57,71 {update 1, D.update 3} ms 49 own 24 drawing 25 textures 1 shapes 2 shaders the light behind the coats151 basic,highp,srgb,false,,=a draught/Mesh/the light behind the coats,the light behind the coats152 basic,highp,srgb,false,,=a draught/Mesh/the light behind the coats,draught153 31,30,highp,srgb,false,,=Mesh/Mesh/draught : Mesh/MeshBasicMaterial ; park: street names/MeshLambertMaterial ; park: the far shore/MeshBasicMaterial
+1 17 no knock at 57,71 {D.update 1} ms 39 own 19 drawing 21 textures 1 shapes 0 shaders  : Mesh/MeshBasicMaterial
+1 18 no knock at 57,71 {other 3, probe 3, D.update 4} ms 32 own 18 drawing 14 textures -1 shapes 0 shaders  : Mesh/MeshBasicMaterial
+1 19 no knock at 56,71 {D.update 9} ms 51 own 29 drawing 23 textures 1 shapes 1 shaders  : a note: fridge/MeshLambertMaterial
+1 20 no knock at 56,72 {} ms 26 own 8 drawing 18 textures 1 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 24 no knock at 56,72 {D.update 9} ms 55 own 30 drawing 25 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 25 no knock at 56,72 {} ms 31 own 12 drawing 19 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 26 no knock at 56,72 {} ms 30 own 4 drawing 26 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 28 no knock at 56,72 {} ms 38 own 20 drawing 18 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 29 no knock at 56,72 {} ms 28 own 17 drawing 11 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 32 no knock at 56,72 {D.update 6} ms 34 own 14 drawing 20 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 34 no knock at 56,72 {gather 6, cell 6, O.update 6, update 6, D.update 7} ms 28 own 16 drawing 12 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 35 no knock at 56,72 {D.update 8} ms 25 own 14 drawing 12 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 38 no knock at 56,72 {} ms 30 own 15 drawing 15 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 39 no knock at 56,72 {} ms 29 own 14 drawing 16 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 40 no knock at 56,72 {} ms 20 own 8 drawing 12 textures 0 shapes 0 shaders 154 32,33,onBeforeCompile( /= : a note: fridge/MeshLambertMaterial ; park: sign posts/MeshLambertMaterial ; park: gate signs/park: gate signs
+1 42 no knock at 56,72 {D.update 2} ms 27 own 17 drawing 10 textures 1 shapes 1 shaders  : a note: fridge/MeshLambertMaterial
+1 48 no knock at 56,72 {} ms 25 own 13 drawing 12 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 49 no knock at 56,72 {D.update 4} ms 38 own 25 drawing 14 textures -1 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 51 no knock at 56,72 {D.update 2} ms 28 own 15 drawing 14 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 56 no knock at 56,72 {} ms 34 own 19 drawing 15 textures 0 shapes 1 shaders  : a note: fridge/MeshLambertMaterial
+1 57 no knock at 56,72 {D.update 3} ms 67 own 45 drawing 22 textures 3 shapes 0 shaders 155 lambert,highp,srgb,false=SkinnedMesh/SkinnedMesh/MeshLambertMaterial : a note: fridge/MeshLambertMaterial
+1 58 no knock at 56,72 {} ms 26 own 12 drawing 15 textures 0 shapes 1 shaders  : a note: fridge/MeshLambertMaterial
+1 60 no knock at 56,72 {} ms 30 own 13 drawing 16 textures -1 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 65 no knock at 56,72 {D.update 4} ms 36 own 19 drawing 17 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 67 no knock at 56,72 {} ms 34 own 15 drawing 19 textures 0 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 68 no knock at 56,72 {} ms 32 own 19 drawing 13 textures 1 shapes 0 shaders  : a note: fridge/MeshLambertMaterial
+1 70 no knock at 56,72 {} ms 32 own 12 drawing 20 textures 0 shapes 0 shaders wood156 34,35,highp,srgb,false,,=,wood firs157 34,35,TREES,1,highp,srgb=,wood snow158 36,37,highp,srgb,false,,=,wood sky159 38,39,highp,srgb,false,,=,wood marks160 40,41,highp,srgb,false,,=,wood halos161 42,43,highp,srgb,false,,=,wood flowers162 34,35,BLOOM,1,highp,srgb=,wood folk163 34,35,highp,srgb,false,,=,snowballs164 basic,highp,srgb,false,,= : a note: fridge/MeshLambertMaterial ; park: gates, from afar/park ; park: posy/park ; park: gates, from afar/park ; park: posy/park ; park: yellow1 glass/park: glass ; park: pc-car-4-far/things ; park: op-bollard-far/things ; Mesh/MeshLambertMaterial ; Mesh/things ; Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; park: gates, from afar/park ; park: posy/park ; park: gates, from afar/park ; park: posy/park
+shaders made 55 textures 107 over 37
+draws 316, without what is down 308, kinds down 12
+perf_quest 99s PROBLEMS 1 warning sharper: strips could not be checked
