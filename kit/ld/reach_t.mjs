@@ -1,0 +1,7 @@
+import * as THREE from 'file:///tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/bmwk/cv/three.module.js'; import fs from 'fs';
+const src = (f) => { const s = fs.readFileSync(f, 'utf8'), a = s.indexOf('function pieces(d)'), b = s.indexOf('const comp ='); return new Function('THREE', 'const V = () => new THREE.Vector3(), isLid = () => false;' + s.slice(a, b) + '; return pieces;')(THREE); };
+const A = src('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ld/reach_old.js'), B = src('js/xmas/reach.js'); let ta = 0, tb = 0, bad = 0, n = 0;
+for (let r = 0; r < 60; r++) { const g = new THREE.Group(); g.position.set(3 + r, 1, -2); g.rotation.y = r; g.scale.setScalar(r % 3 ? 1 : 1.2); for (const G of [new THREE.BoxGeometry(0.8, 2, 0.04, 6, 12, 1), new THREE.CylinderGeometry(0.01, 0.01, 0.1, 12), new THREE.TorusGeometry(0.03, 0.005, 8, 24), new THREE.SphereGeometry(0.03, 16, 12).toNonIndexed()]) { const m = new THREE.Mesh(G); m.position.set(Math.random(), Math.random(), 0.03); m.rotation.x = Math.random(); g.add(m); }
+  const P = new THREE.Group(); P.add(g); P.updateMatrixWorld(true); const f = [A, B]; let t = performance.now(); const a = A({ group: g }); ta += performance.now() - t; t = performance.now(); const b = B({ group: g }); tb += performance.now() - t; n += a.list.length;
+  if (JSON.stringify(a.list) !== JSON.stringify(b.list)) bad++; }
+console.log('pieces', n, 'different', bad, 'old', ta.toFixed(0), 'new', tb.toFixed(0));
