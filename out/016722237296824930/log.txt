@@ -19,3 +19,8 @@ cartaps 79s yanking [["hud-pause","784,10,832,58","❚❚"],["btn-sprint","166,3
 cartaps 81s ok BREAK IN opens it in 5
 cartaps 84s ok in the second
 cartaps 90s in it, on its side [["hud-pause","784,10,832,58","❚❚"],["btn-eat","744,168,820,244","HORN"],["btn-sit","660,168,736,244","GET OUT"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","552,184,652,228","PUT AWAY"],["glovebox","39,178,139,222","#glovebox{position:fixed"]]
+cartaps 98s glove box, on its side [["hud-pause","784,10,832,58","❚❚"],["btn-eat","744,168,820,244","HORN"],["btn-sit","660,168,736,244","GET OUT"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","552,184,652,228","PUT AWAY"],["glovebox","39,178,139,222","#glovebox{position:fixed"]]
+cartaps 105s taken, on its side [["hud-pause","784,10,832,58","❚❚"],["btn-eat","744,168,820,244","HORN"],["btn-sit","660,168,736,244","GET OUT"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","552,184,652,228","PUT AWAY"]]
+cartaps 105s ok stop
+cartaps 106s saved
+cartaps 106s PROBLEMS 1 warning sharper: strips could not be checked
