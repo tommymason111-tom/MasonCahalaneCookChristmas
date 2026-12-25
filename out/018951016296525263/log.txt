@@ -1,5 +1,0 @@
-PVF 36s visit 1: picked to in 19.4 s; pictures looked at 112; [ms in | in the house | all of them ready to draw | still to come | why not]
-PVF 36s    0 ms: 8|8|0|
-PVF 36s    how far from you (m): lisa 3.3, joan 1.2, tommy 4.7, charli 2.7, karen 4.1, paul 1.5, michael 5.3, sophie 2.2
-PVF 37s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
-   warning sharper: strips could not be checked

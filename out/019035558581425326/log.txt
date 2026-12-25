@@ -1,0 +1,18 @@
+e3ppc 6s ready
+e3ppc 21s in
+e3ppc 27s living_a 5620
+e3ppc 29s living_b 2184
+e3ppc 31s kitchen_a 2218
+e3ppc 33s kitchen_b 2132
+e3ppc 35s dining_a 1627
+e3ppc 37s dining_b 2115
+e3ppc 39s hall 1531
+e3ppc 41s inner 2040
+e3ppc 43s bath 2083
+e3ppc 45s spare 1607
+e3ppc 46s nan 1841
+e3ppc 48s study 1738
+e3ppc 50s util 1587
+e3ppc 51s garden_room 1391
+e3ppc 53s tree 1544
+e3ppc 53s no errors
