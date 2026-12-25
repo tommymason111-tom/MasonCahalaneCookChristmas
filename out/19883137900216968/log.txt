@@ -1,0 +1,4 @@
+cusee2 70s 
+right two true on true cue at the bridge 0.90   {31 ms}
+left two true on true cue at the bridge 0.90   {19 ms}
+cusee2 70s PROBLEMS 1 warning sharper: strips could not be checked
