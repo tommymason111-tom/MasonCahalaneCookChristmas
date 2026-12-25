@@ -292,6 +292,14 @@ const byMat = (L) => { const M = new Map(); for (const g of L) (M.get(g.userData
 const thingMesh = (L, m) => { for (const g of L) g.userData = {}; const o = new THREE.Mesh(L.length > 1 ? mergeGeometries(L, false) : L[0], m); if (m.transparent) o.renderOrder = 3; o.castShadow = false; o.receiveShadow = false; return o; };
 const clean = (g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; };
 
+// a few little things that hardly ever move, as they stand now, in one shape a material (put in the group they're in): what's drawn till one's touched
+export function asOne(grp) {
+  grp.updateWorldMatrix(true, true); const inv = new THREE.Matrix4().copy(grp.matrixWorld).invert(), M = new Map(), out = new THREE.Group(), m4 = new THREE.Matrix4();
+  grp.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone().applyMatrix4(m4.multiplyMatrices(inv, o.matrixWorld)); g.userData = {}; (M.get(o.material) || M.set(o.material, { o, l: [] }).get(o.material)).l.push(g); });
+  for (const [mat, { o, l }] of M) { const m = new THREE.Mesh(l.length > 1 ? mergeGeometries(l, false) : l[0], mat); m.castShadow = o.castShadow; m.receiveShadow = o.receiveShadow; m.renderOrder = o.renderOrder; out.add(m); }
+  grp.add(out); return out;
+}
+
 // the static detail meshes: everything put down that never moves, merged by material (one mesh each for the whole plot)
 export class Statics {
   constructor(scene, atlas) { this.scene = scene; this.atlas = atlas; this.cells = new Map(); this.meshes = []; }
