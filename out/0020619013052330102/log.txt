@@ -1,0 +1,2 @@
+Nchp 48s built
+Nchp 154s 0 tewkes picture 35392 turned 45588 moves {"at":"tewkes","pointed":"the screen","look":true,"frame":180,"xr":false,"size":[560,320],"lost":false,"chip":{"geometries":345,"textures":227}}
