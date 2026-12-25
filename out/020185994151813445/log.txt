@@ -1,1 +1,3 @@
 LP2 31s in {"little":[true,0,98,[]],"park":"none","out":false,"sky":true,"bad":[],"programs":153}
+LP2 67s h tw_road draws 523 triangles 1948113 mid 643,2121042 {"walls":534,"near":48,"from":81,"asked":350,"hid":99,"ready":true}
+LP2 67s v tw_road draws 343 triangles 807812 

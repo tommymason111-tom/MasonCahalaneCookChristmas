@@ -1,1 +1,5 @@
 sttewkes 34s {"cars":[["captur",5,3.52,0],["ecosport",-3.96,9.97,1.57],["juke",10.34,9.97,1.57],["bmw",-9.41,9.97,1.57]],"roads":[{"x0":-1.067,"x1":7.755000000000001,"z0":0.44000000000000006,"z1":9.9},{"x0":-94.60000000000001,"x1":94.60000000000001,"z0":8.778,"z1":15.422},{"x0":-94.60000000000001,"x1":94.60000000000001,"z0":6.875000000000001,"z1":8.8,"pave":true},{"x0":-94.60000000000001,"x1":94.60000000000001,"z0":15.400000000000002,"z1":17.325000000000003,"pave":true}]}
+sttewkes 50s {"w":[1.2845243215560913,1.228759765625,1.2035154104232788],"P":[0.5,1,10],"N":192,"L":[["HemisphereLight","d8e4f4",1.25,[0,1,0]],["AmbientLight","fff0dc",0.42,[0,0,0]],["DirectionalLight","ffd8a8",2.4,[-18.5,12,-24.3]]]}
+sttewkes 50s PROBLEMS 22 warning WebGL: INVALID_OPERATION: useProgram: program not valid
+   warning WebGL: INVALID_OPERATION: getUniformLocation: program not linked
+   warning sharper: strips could not be checked
