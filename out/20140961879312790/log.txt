@@ -21,3 +21,8 @@ ny_a3 99s time ["night",0.55,1,1]
 ny_a3 125s h tw_moon night draws 386 triangles 1358584 mid 386,1358588 {"walls":534,"near":48,"from":81,"asked":274,"hid":88,"ready":true}
 ny_a3 125s v tw_moon night draws 337 triangles 1078297 
 ny_a3 125s time ["sunset",0.325,0.12,0.1]
+ny_a3 141s h tw_moon sunset draws 386 triangles 1356508 mid 386,1356516 {"walls":534,"near":48,"from":81,"asked":275,"hid":89,"ready":true}
+ny_a3 141s v tw_moon sunset draws 337 triangles 1062289 
+ny_a3 141s memory {"geometries":520,"textures":378}
+ny_a3 141s PROBLEMS 2 warning the clouds, for the evening InvalidStateError: The source image could not be decoded.
+   warning sharper: strips could not be checked
