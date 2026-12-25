@@ -1,4 +1,0 @@
-mps10s 34s spots {"at":[6.12,-1,true],"tree":[8.4,-4.26,true],"spots":[[7.65,-3.75,0.66,true],[8.25,-3.15,0.66,true],[7.35,-4.05,0.66,true],[7.05,-3.75,0.66,true],[7.05,-4.35,0.66,true],[8.55,-2.55,0.66,true]]}
-mps10s 35s small ["small","pie 7.35,-4.05","in the house true","I am at 5.55,-1.35"]
-mps10s 38s walk ["corners 3","straight line 3.24","got to 0.009","nearest 0.009","secs 6.5","stuck at 7.36,-4.05","small"]
-mps10s 38s no errors
