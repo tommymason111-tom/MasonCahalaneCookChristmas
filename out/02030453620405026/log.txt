@@ -1,0 +1,7 @@
+INCi 9s SAYS sharper: strips could not be checked
+INCi 15s made tris 9558
+INCi 15s before {"geo":385,"tex":287,"at":[5.2272325618910775,1.217,1.748013923204704]}
+INCi 25s taken true PUT IT ON
+INCi 29s on true 309 ms
+INCi 29s in {"ok":true,"ms":218,"tris":13915,"at":[5.549999999999997,0.65,0.75],"calls":5,"tri":15259,"folk":"joan 3.3,-0.4 michael 0.1,-6.9 lisa -2.9,-6.6 sophie 10.1,-7.6 jimmy 2.1,-12.9 karen -1.9,-7.9 paul 8.1,-9.9 charli 1.8,-0.4"}
+INCi 40s game {"took":147,"threw":134,"fed":113,"score":73480,"full":99,"state":"over","time":0,"best":73480,"err":[]}
