@@ -1,4 +1,0 @@
-rt_pc 40s ok 2 m/s Winnie: hit at 2.0/2.4, 0.3 m up, 1.2 m along, deepest in the car 0.00, up again after 4.7 s, car went 2.5 m; worst 31 ms; said ["Ooh!","up"]
-rt_pc 40s ok 6 m/s Winnie: hit at 6.0/2.4, 0.5 m up, 9.8 m along, deepest in the car 0.00, up again after 5.7 s, car went 12.5 m; worst 32 ms; said ["Ooh!","up"]
-rt_pc 40s ok 12 m/s Winnie: hit at 12.0/2.4, 1.7 m up, 2.4 m along, deepest in the car 0.00, up again after 5.0 s, car went 40.8 m; worst 15 ms; said ["Ooh!","up"]
-rt_pc 40s no errors
