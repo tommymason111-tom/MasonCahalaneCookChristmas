@@ -1,0 +1,7 @@
+// t_eyes_live.js LABEL : who has their eyes measured while you're playing (they should all come ready-made), and every picture read back
+const L = require('./jc_lib.js');
+module.exports = async (o) => { const { log } = o, pg = await L.open(o, { place: 'sandybay', mode: 'roam' });
+  const r = await pg.evaluate(async () => { const X = XM, R = X.room, K = R.park, out = []; const G = CanvasRenderingContext2D.prototype.getImageData; CanvasRenderingContext2D.prototype.getImageData = function (...a) { const t = performance.now(), r = G.apply(this, a); if (a[2] * a[3] > 60000) out.push([a[2] + 'x' + a[3], (performance.now() - t).toFixed(1), new Error().stack.split('\n').slice(2, 7).map(s => s.replace(/.*\/js\//, '').replace(/\?.*?:/, ':').trim()).join(' < ')]); return r; };
+    for (let i = 0; i < 60 && !X.npc; i++) { J.at(0, R.zones.road.z0 + 2, Math.PI); await J.run(0.5); await J.w(20); } const N = X.npc; for (const w of N.who) { w.about = true; w.wait = 0; } const { clubWorld } = await import('./js/levels/clubspec.js'), [px, pz] = clubWorld(-3.5, 3.6); await K.near(px, pz, 60); for (let i = 0; i < 40; i++) { J.at(px, pz); await J.run(0.8); await J.w(60); }
+    return { out, on: N.on.map(c => c.P.id + ' ' + c.rag.finKey + ' eyes ' + (c.rag.rig && c.rag.rig.lids ? c.rag.rig.lids.eyes !== undefined : c.rag.lids ? c.rag.lids.eyes !== undefined : '?')) }; });
+  r.on.forEach(x => log(x)); r.out.forEach(x => log(x.join(' | '))); };
