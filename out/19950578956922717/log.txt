@@ -1,7 +1,0 @@
-loadA 20s first ready 7323 in 10716 MB by then 1.9 MB after 9 s 1.9 532 files [] {"three.module.js":1.3}
-loadA 20s heap 603
-loadA 39s second ready 6507 in 9780 MB by then 1.9 MB after 9 s 1.9 502 files [] 
-loadA 39s heap 592
-loadA 61s third ready 7915 in 13288 MB by then 1.9 MB after 9 s 1.9 497 files [] 
-loadA 61s heap 595
-loadA 61s PROBLEMS 1 warning sharper: strips could not be checked
