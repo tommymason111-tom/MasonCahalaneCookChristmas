@@ -1,0 +1,16 @@
+VPd 9s packs asked for before anybody's about: 0
+VPd 20s sound: running
+VPd 20s ok  6 in: hettie geoff dot wilf len ivy
+VPd 20s ok  packs here: hettie geoff dot wilf len ivy, 2.26 MB
+VPd 20s ok  39 lines spoken
+VPd 20s ok  from saying it to hearing it (ms): middle 6, longest 23
+VPd 20s ok  hit by a car in the middle of it: was talking true, and after false
+VPd 20s ok  and once they're up: You could have just BEEPED! (state idle)
+VPd 20s     slapped: ouch_ow > said_hettie, the words 540 ms on: Do you MIND?
+VPd 20s     hettie told to say "Good as new. Bit of a squeak in the knee.": "I'm back! Had a sit down and a cup of tea."
+VPd 20s     hettie told to say "Who ordered the FIREWORKS?": "Well! THAT blew the cobwebs out!"
+VPd 20s     hettie told to say "OW! That STINGS!": "Oi! That's my good cardigan!"
+VPd 20s ok  6 told to talk at once: 1 heard (whoever's within 16 m), longest gap between pictures 31 ms
+VPd 20s ok  everybody gone: 0 packs kept, 0 talking
+VPd 20s packs fetched: 6 
+VPd 20s PROBLEMS 1 warning sharper: strips could not be checked
