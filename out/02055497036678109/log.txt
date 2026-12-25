@@ -7,3 +7,7 @@ cuwpc 88s after {"hits":[],"st":"you","on":true,"view":true,"going":false,"yaw":
 cuwpc 95s later {"hits":[],"st":"you","on":true,"view":true,"going":false,"yaw":-0.053,"still":true,"up":"2222222222222222","btn":true,"c":"clive","clive":"idle","says":true} {"me":true,"t":0.25000000000000006,"left":5.616666666666378}
 cuwpc 95s the shot after it: pulled to 0.84, 5.55 m/s
 cuwpc 100s his go: them button true clive
+cuwpc 105s hit in his go {"hits":["clive chest 6.2 true"],"st":"them","on":true,"view":true,"going":false,"yaw":-0.053,"still":true,"up":"2222222222222222","btn":true,"c":"norman","clive":"ko","says":false}
+cuwpc 122s it comes round again after 46 s: you
+cuwpc 122s page errors 0
+cuwpc 122s no errors
