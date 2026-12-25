@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { ahead, made, thing, put, fresh, IDS } from './antics_props.js';
 import { SAY, OI } from './antics_say.js';
+import { HIT_BY } from './family.js';
 import { loop } from './antics_sound.js';
 import { POSES } from './antics_poses.js';
 import { HABITS } from './habits.js';
@@ -89,7 +90,8 @@ export class Antics {
   // big: over they go. Never Nan (she jumps, and that's all); how: more of a push than the knock itself (up, or along)
   hurt(o, c, at, dir, big, word = null, how = null) {
     const g = this.g; if (c === ME) return this.bop(o, at, word); if (c.at) return false; if (c.id === 'joan') big = false; if (!c.rag || !c.rag.mesh) return false; const p = nearest(c, at).p || c.rag.parts.chest, was = c.down;
-    _im.copy(dir).setY(0); if (_im.lengthSq() < 1e-4) _im.set(0, 0, 1); _im.normalize(); _im.y = 0.35; _im.setLength(big ? 6.4 * c.koMul : 2.2); if (!big && p.name === 'head') _im.setLength(1.6); const res = c.hitBy(p, _a.copy(at), _im, false); if (big && how && c.rag.mode === 'ragdoll') c.rag.shove(how.x, how.y, how.z);
+    _im.copy(dir).setY(0); if (_im.lengthSq() < 1e-4) _im.set(0, 0, 1); _im.normalize(); _im.y = 0.35; _im.setLength(big ? 6.4 * c.koMul : 2.2); if (!big && p.name === 'head') _im.setLength(1.6); // (it's whoever's doing it they tell off, not you)
+    const bk = c.banks, L = o.by !== ME && HIT_BY[c.id] && HIT_BY[c.id][o.by.id]; if (L) c.banks = { ...bk, hit: L, vegHit: L }; const res = c.hitBy(p, _a.copy(at), _im, false); if (L) { c.banks = bk; if (c.pendingLine === 'hit') c.pendingLine = pick(L); } if (big && how && c.rag.mode === 'ragdoll') c.rag.shove(how.x, how.y, how.z);
     const hw = word ? { text: word[0], color: word[1], size: 0.23, sfx: word[2], vol: 0.9 } : hitWord(big ? 'heavy' : 'light', o.id); if (hw.sfx) g.sfx(hw.sfx, at, hw.vol); showHit(g.words, hw, this.top(c, v3()).add({ x: 0, y: 0.3, z: 0 }), c.id);
     if (o.by === ME) { if (g.fight && g.fight.on && !was) g.fight.point('me', c.id); if (o.hand && o.hand.pulse) o.hand.pulse(big ? 0.9 : 0.4, big ? 90 : 40); } if (!o.hits.includes(c)) o.hits.push(c); return res; }
   // you: it bounces off you, and that's all it does
@@ -167,7 +169,7 @@ export class Antics {
 
   // KAREN: round and round with the duster, and everything that comes off it goes for you. You're left spotless
   * dust(o) {
-    const g = this.g, c = o.to, d = this.get2(o, 'duster'); this.pose(o, 'spin'); o.P.curl = 0.8; const B = [], from = v3(); for (let i = 0; i < 6; i++) { const b = this.get2(o, 'fluff'); b.scale.setScalar(0.01); B.push({ b, a: i * 1.047, k: 0 }); } g.sfx('broom', this.chest(o.by, _a), 0.8); const hold = (t) => { if (o.by === ME) { this.mineAt(o, d.position, d.quaternion); d.quaternion.multiply(_q2.setFromAxisAngle(_h.set(0, 0, 1), Math.sin(t * 16) * 0.7)); } else { this.fist(o, d); if (this.up(o.by)) o.by.faceYaw = o.by.rag.yaw + 1.6; } };
+    const g = this.g, c = o.to, d = this.get2(o, 'duster'); this.pose(o, 'spin'); o.P.curl = 0.8; const B = [], from = v3(); for (let i = 0; i < 6; i++) { const b = this.get2(o, 'fluff'); b.scale.setScalar(0.01); B.push({ b, a: i * 1.047, k: 0 }); } g.sfx('broom', this.chest(o.by, _a), 0.8); const hold = (t) => { if (o.by === ME) { this.mineAt(o, d.position, d.quaternion); d.quaternion.multiply(_q2.setFromAxisAngle(_h.set(0, 0, 1), Math.sin(t * 16) * 0.7)); if (!this.vr) { d.scale.setScalar(0.6); d.position.y -= 0.05; } } else { this.fist(o, d); if (this.up(o.by)) o.by.faceYaw = o.by.rag.yaw + 1.6; } };
     for (let t = 0; t < 1.15;) { const dt = yield; t += dt; if (this.lost(o)) return; hold(t); this.chest(o.by, from); if (o.by === ME) from.addScaledVector(g.player.fwd, 0.9); for (const q of B) { q.a += dt * 8; q.k = Math.min(1, q.k + dt * 1.6); q.b.scale.setScalar(Math.max(0.01, q.k)); const R = (o.by === ME ? 0.3 : 0.55) + 0.12 * Math.sin(q.a * 1.7); q.b.position.set(from.x + Math.sin(q.a) * R, from.y - 0.1 + 0.14 * Math.sin(q.a * 2.3), from.z + Math.cos(q.a) * R); q.b.rotation.y = q.a + 1.57; } if (Math.random() < dt * 22) g.crumbs.burst(from, DUST, 3, 1.1); }
     if (o.by !== ME) { o.by.faceYaw = null; this.face(o); } g.sfx('whoosh', from, 0.6); for (const q of B) q.p = q.b.position.clone(); const seat = !!c.seated; let end = false;
     for (let t = 0; t < 2.6 && !end;) { const dt = yield; t += dt; hold(t + 2); this.chest(c, _e); const on = sm(0.35, 0.6, t), k = Math.max(0, 1 - Math.max(0, t - 2.35) * 5); for (const q of B) { q.a += dt * (6 + 5 * on); const R = 0.52 - 0.1 * on; _f.set(_e.x + Math.sin(q.a) * R, _e.y - 0.1 + 0.32 * Math.sin(q.a * 1.3), _e.z + Math.cos(q.a) * R); q.b.position.lerpVectors(q.p, _f, sm(0, 0.55, t)); q.b.rotation.y = q.a + 1.57; q.b.scale.setScalar(Math.max(0.01, k)); }
@@ -270,7 +272,7 @@ export class Antics {
   update(dt) {
     if (this.gone) return; this.t += dt; const g = this.g; if (!this.ready) { if (!this.asked && globalThis.XM && globalThis.XM.allIn && g.modeId !== 'fling' && (this.ownT += dt) > 1.5) this.get(); return; } if (this.cool > 0) this.cool -= dt; if (!(dt > 0)) return;
     if (this.L.length || this.T.length) { if (this.vr) this.swat(); for (let i = this.T.length - 1; i >= 0; i--) { const q = this.T[i]; if (!this.move(q, dt)) { const j = this.T.indexOf(q); if (j >= 0) this.T.splice(j, 1); if (!q.keep) this.gone2(q.o, q.m); q.over = true; } } }
-    for (let i = this.L.length - 1; i >= 0; i--) { const o = this.L[i]; o.t += dt; const P = o.P; P.T += dt; if (o.by !== ME) { P.w += ((P.on && !(POSES[P.pose] && P.T > POSES[P.pose].end) ? 1 : 0) - P.w) * Math.min(1, dt * 9); if (o.held && this.up(o.by) && o.id !== 'dust') this.face(o); if (o.to !== ME && o.to.rag) this.stay(o); if (!o.shouted && o.hits.length && o.t - (o.hitT || (o.hitT = o.t)) > 0.9 && this.up(o.by)) { o.shouted = true; if (!o.x.quiet) o.by.say(pick(SAY[o.id].got), 5); } }
+    for (let i = this.L.length - 1; i >= 0; i--) { const o = this.L[i]; o.t += dt; const P = o.P; P.T += dt; if (o.to !== ME && o.to.rag) this.stay(o); if (o.by !== ME) { P.w += ((P.on && !(POSES[P.pose] && P.T > POSES[P.pose].end) ? 1 : 0) - P.w) * Math.min(1, dt * 9); if (o.held && this.up(o.by) && o.id !== 'dust') this.face(o); if (!o.shouted && o.hits.length && o.t - (o.hitT || (o.hitT = o.t)) > 0.9 && this.up(o.by)) { o.shouted = true; if (!o.x.quiet) o.by.say(pick(SAY[o.id].got), 5); } }
       let r; try { r = o.gen.next(dt); } catch (e) { console.error('trick ' + o.id, e); r = { done: true }; } if (r.done || o.t > (o.need ? 90 : 25)) { this.L.splice(i, 1); this.end(o); this.oi(o); } }
     if (this.moan && (this.moan.t -= dt) < 0) { const c = this.moan.c, k = this.moan.k; this.moan = null; if (!c.down && !(c.speakT > 0)) c.say(pick(OI[k]), 4); }
     for (const b of this.blobs) if (b.visible && b.userData.on !== this.t) b.visible = false;
