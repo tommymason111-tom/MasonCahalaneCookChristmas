@@ -31,3 +31,32 @@ Pk1n1b 102s    choosing: 357 pictures, gap middle 25 1in20 63 worst 152, over 50
 Pk1n1b 102s    lights: 492 pictures, gap middle 21 1in20 48 worst 138, over 50: 21 over 100: 1; own middle 1.6
 Pk1n1b 102s    house: 85 pictures, gap middle 34 1in20 53 worst 58, over 50: 6 over 100: 0; own middle 18.9
 Pk1n1b 102s    own in the house, each half second: 22.3 21.2 18.4 18.2 17.7 22.1
+Pk1n1b 129s OLD karen:tewkes:hangry: button at 3 s, title 1500 ms, last card at 9681; IN 8659 ms after the last card, 8 there
+Pk1n1b 129s    TITLE: 1504 ms, fair 1304 (ran 1178, stood in line 200; graphics ran 1294, in line 201)
+Pk1n1b 129s    CARDS: 9697 ms, fair 8544 (ran 5901, stood in line 1153; graphics ran 7838, in line 2505)
+Pk1n1b 129s    AFTER THE LAST: 8626 ms, fair 7702 (ran 5267, stood in line 924; graphics ran 7424, in line 2495)
+Pk1n1b 129s    FIRST SECONDS: 3133 ms, fair 3075 (ran 2090, stood in line 58; graphics ran 1579, in line 198)
+Pk1n1b 129s    241 shaders; early 93,142; rehearsed 124.7 43.7 37 27.4 30.9 28.3 23.7 24.8 24 19.3 21.6 19 19.3 18.1 31.5 25.8 37.7 20.9 21 16.4 20.1 17.5 21.6 25.2 25.3 22.4
+Pk1n1b 129s    marks: menu-done -4027, models-in -4022, hall -3878, hall-made -3783, begun -2373, files -2372, level -2336, hall-hands -2212, hall-up -1645, vr-click 6, vr-session 12, hall-all 22, atlas 1947, spawns 2146, photos 2270, light 3723, warmup 3723, family-ahead 3724, details 3739, compiled 4284, linked 4307, warm-tex 4308, changed 6488, warm-refl 6494, put-away 6500, cleared 6504, begun 6504, files 7420, level 7435, go 9407, atlas 10710, spawns 10840, photos 10993, light 11417, warmup 11418, family-ahead 11418, details 11423, compiled 13470, linked 13503, warm-tex 13509, warm-refl 15132, warm-geo 15405, warm-frame 16237, made 16281, waiting 16281, chosen 16281, family 16281, in-joan 16282, in-lisa 16285, in-tommy 16287, in-charli 16300, in-paul 16319, in-michael 16324, in-sophie 16325, in-jimmy 16326, photos-late 16346, all-in 16388, ready 16389, ready 16395, left-done 16429, walls 16550, sent 16858, nearly 18244, rehearsed 18244, vr-frame 18253
+Pk1n1b 129s    choosing: 473 pictures, gap middle 18 1in20 44 worst 145, over 50: 16 over 100: 2; own middle 1.8
+Pk1n1b 129s    lights: 365 pictures, gap middle 20 1in20 49 worst 111, over 50: 15 over 100: 1; own middle 1.5
+Pk1n1b 129s    house: 93 pictures, gap middle 32 1in20 43 worst 51, over 50: 1 over 100: 0; own middle 18.0
+Pk1n1b 129s    own in the house, each half second: 19.5 18.8 17.6 17.5 16.7 19.5
+Pk1n1b 129s PROBLEMS 12 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:44567/_old/js/pace.js?v=8dcf9f3c2e:30:43)
+    at turn (http://localhost:44567/_old/js/pace.js?v=8dcf9f3c2e:31:144)
+    at async warmUp (http://localhos
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:44567/js/pace.js?v=1ad22a5a72:34:43)
+    at turn (http://localhost:44567/js/pace.js?v=1ad22a5a72:35:153)
+    at async warmUp (http://localhost:44567/js/
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:44567/js/pace.js?v=1ad22a5a72:34:43)
+    at step (http://localhost:44567/js/pace.js?v=1ad22a5a72:41:32)
+    at feed (http://localhost:44567/js/pace.js?
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:44567/_old/js/pace.js?v=8dcf9f3c2e:30:43)
+    at step (http://localhost:44567/_old/js/pace.js?v=8dcf9f3c2e:34:32)
+    at another (http://localhost:4456
