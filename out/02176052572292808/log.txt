@@ -1,0 +1,14 @@
+np 40s in ["mighty","powers true","in false","count Starting in 3 150.0 0 x0 wave 0 wait 44.0 fight false L  due 0 mighty walk up 0.0","no board yet"]
+np 40s indoors [[0.4499999999999993,-4.949999999999999],"in true","wait Go outside to start 150.0 0 x0 wave 0 wait 40.0 fight false L  due 0 mighty walk up 0.0","Go outside to start"]
+np 44s outside [["0.0 waitGet ready","0.9 countStarting in 3","1.9 countStarting in 2","2.9 countStarting in 1","3.9 run"],"first down 2.9 s after go","run  147.1 0 x0 wave 1 wait -0.0 fight true L walker:land due 0 mighty walk up 0.0","round count,round count,round count,round count,round go"]
+np 48s beaten ["walker smash done +100 x1","next lot 5.7 s after","run  141.3 100 x0 wave 2 wait -0.0 fight true L  due 2 mighty walk up 0.0","walker cut STILL UP +0 x0","walker smash done +100 x1","run  136.5 200 x1 wave 2 wait -0.0 fight true L walker:look due 0 mighty walk up 0.0"]
+np 49s another suit ["run  136.5 200 x1 wave 2 wait -0.0 fight true L walker:look due 0 mighty walk up 0.0","sunny","run  136.0 200 x1 wave 2 wait -0.0 fight true L walker:come due 0 sunny walk up 0.0"]
+np 55s the end ["end Time's up 0.0 300 x1 wave 2 wait 3.8 fight false L  due 0 sunny fly up 80.5","end Time's up 0.0 300 x1 wave 2 wait 3.0 fight false L  due 0 sunny fly up 85.1","flat",["up after 1.6"],"best 300",true,"","round tick,round tick,round tick,round tick,round tick,round tick,round tick,round points,round tick,round tick,round tick,round time",[["Clatterjacks",3]],[]]
+np 68s comes down ["end Time's up 0.0 300 x1 wave 2 wait 3.0 fight false L  due 0 sunny walk up 0.0",null,null]
+np 68s go again count Starting in 3 150.0 0 x0 wave 2 wait 2.8 fight false L  due 0 sunny walk up 0.0
+np 69s and again ["run  150.0 0 x0 wave 0 wait 1.3 fight false L  due 0 sunny walk up 0.0","end Time's up 0.0 0 x0 wave 0 wait 3.0 fight false L  due 0 sunny walk up 0.0","flat","Best so far: 300",[]]
+np 69s keep flying off  150.0 0 x0 wave 0 wait 3.0 fight false L  due 0 sunny walk up 0.0
+np 70s switched on again ["off  150.0 0 x0 wave 0 wait 3.0 fight false L  due 0 sunny walk up 0.0","run  150.0 0 x0 wave 0 wait 1.3 fight false L  due 0 sunny walk up 0.0","end Time's up 0.0 0 x0 wave 0 wait 3.0 fight false L  due 0 sunny walk up 0.0","flat"]
+np 70s take it off off  150.0 0 x0 wave 0 wait 3.0 fight false L  due 0  walk up 0.0
+np 70s last [null,"off",true,"keys ready flat playing ui-grabmode ui-noeat ui-nothrow",0]
+np 70s no errors
