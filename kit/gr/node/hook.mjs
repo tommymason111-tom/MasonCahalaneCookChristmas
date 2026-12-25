@@ -1,0 +1,3 @@
+const T = 'file:///tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/dknode/node_modules/';
+export async function resolve(s, c, n) { if (s === 'three') return { url: T + 'three/build/three.module.js', shortCircuit: true, format: 'module' }; if (s.startsWith('three/addons/')) return { url: T + 'three/examples/jsm/' + s.slice(13), shortCircuit: true, format: 'module' }; if (s === 'cannon-es') return { url: T + 'cannon-es/dist/cannon-es.js', shortCircuit: true, format: 'module' }; return n(s, c); }
+export async function load(u, c, n) { return n(u, u.endsWith('.js') ? { ...c, format: 'module' } : c); }

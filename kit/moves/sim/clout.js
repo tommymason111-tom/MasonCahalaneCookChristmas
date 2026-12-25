@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { swing } from './swing.js';
 const V = () => new THREE.Vector3(), _p = V(), _l = V(), _s = V(), _d = V(), _a = V(), _sh = V(), _hv = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix3(), _i = new THREE.Matrix4();
 // (how fast it has to be, metres a second, for how far off the outside of them the middle of your hand is as it goes by)
-const AT = [[0.05, 0.95], [0.07, 1.6], [0.12, 2], [0.2, 2.4], [0.27, 3]], FAR = AT[4][0], IN = 0.13, LATE = 0.08, TOP = 1.9, NEAR = 2.3, HUG = 2.6, HELD = 2.3, GRAZE = 1.6;      // (IN: how far inside them it'd stop, to be a hit. TOP: this quick a moment ago, and it's a hit though it's pulled; NEAR: and though it stopped just short. HUG: quicker than anybody hugs. HELD: or than anybody holds a hand out. GRAZE: slower than this along the side of them's only brushing past)
+const AT = [[0.05, 0.95], [0.07, 1.6], [0.12, 2], [0.2, 2.4], [0.27, 3]], FAR = AT[4][0], IN = 0.09, LATE = 0.08, TOP = 1.9, NEAR = 2.3, HUG = 2.6, HELD = 2.3, GRAZE = 1.6;      // (IN: how far inside them it'd stop, to be a hit. TOP: this quick a moment ago, and it's a hit though it's pulled; NEAR: and though it stopped just short. HUG: quicker than anybody hugs. HELD: or than anybody holds a hand out. GRAZE: slower than this along the side of them's only brushing past)
 const need = (g) => { if (g <= AT[0][0]) return AT[0][1]; for (let i = 1; i < AT.length; i++) if (g <= AT[i][0]) { const a = AT[i - 1], b = AT[i]; return a[1] + (b[1] - a[1]) * (g - a[0]) / (b[0] - a[0]); } return 1e9; };
 // how far a point is off the outside of one of their bits: a ball (the head), a box (the chest, the hips), or a stick with round ends (arms and legs)
 function off(p, at) {
