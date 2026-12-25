@@ -70,6 +70,24 @@ for ax, sg, a, b, c in H.get('tint', []):
     for k in L:
         if k['ax'] == ax and k['sg'] == sg and a < k['at'] < b: B[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1] *= np.array(c, 'f4')
 B = B + SUNF[..., None] * SUNC      # (the sun's own light: worked out dot by dot, so there's no grain in it)
+if H.get('joins'):      # (where two pieces of a wall or a floor meet end to end, their ends are shut in and dark, and a hair of that shows down the join: they take the light of the face they come up to)
+    R4 = lambda k: k['full']; size = lambda f: (f[2] - f[0]) * (f[3] - f[1]); J = set()
+    for i, a in enumerate(L):
+        for j, b in enumerate(L):
+            if a['sg'] == 1 and b['sg'] == -1 and a['ax'] == b['ax'] and abs(a['at'] - b['at']) < 0.004:
+                f, g = R4(a), R4(b); u, v = min(f[2], g[2]) - max(f[0], g[0]), min(f[3], g[3]) - max(f[1], g[1])
+                if u > 0 and v > 0 and u * v > 0.7 * max(size(f), size(g)): J |= {i, j}
+    C = B.copy(); done = 0
+    for i in sorted(J):
+        k = L[i]; o = [q for q in range(3) if q != k['ax']]; X, Y = np.meshgrid(np.arange(-1, k['w'] + 1), np.arange(-1, k['h'] + 1)); p = np.zeros((*X.shape, 3)); p[..., k['ax']] = k['at']; p[..., o[0]] = k['u0'] + (np.clip(X, 0, k['w'] - 1) + 0.5) / k['w'] * (k['u1'] - k['u0']); p[..., o[1]] = k['v0'] + (np.clip(Y, 0, k['h'] - 1) + 0.5) / k['h'] * (k['v1'] - k['v0'])
+        near = np.full(X.shape, 0.045); got = B[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1].copy()
+        for j, q in enumerate(L):
+            if j in J or q['ax'] == k['ax']: continue
+            a, b = [t for t in range(3) if t != q['ax']]; f = R4(q); d = np.abs(p[..., q['ax']] - q['at']); ok = (d < near) & (p[..., a] > f[0] - 0.03) & (p[..., a] < f[2] + 0.03) & (p[..., b] > f[1] - 0.03) & (p[..., b] < f[3] + 0.03)
+            if not ok.any(): continue
+            x = np.clip(((p[..., a] - q['u0']) / (q['u1'] - q['u0']) * q['w']).astype(int), 0, q['w'] - 1) + q['x']; y = np.clip(((p[..., b] - q['v0']) / (q['v1'] - q['v0']) * q['h']).astype(int), 0, q['h'] - 1) + q['y']; got[ok] = B[y, x][ok]; near = np.where(ok, d, near)
+        C[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1] = got; own[k['y'] - 1:k['y'] + k['h'] + 1, k['x'] - 1:k['x'] + k['w'] + 1] = i + 1; done += (near < 0.045).any()
+    B = C; print('joins', len(J), 'of which filled', done)
 ii = ndimage.distance_transform_edt(own == 0, return_distances=False, return_indices=True); B = B[ii[0], ii[1]]      # (and nowhere on the picture's black)
 kp = float(min(np.percentile(B[mask], 99.9), H.get('top', 5.0))); print('pictures', w, h, 'brightest', kp, 'middling', np.median(B[mask]).round(3), B[mask].mean(0).round(3))
 rnd = rng.random((h, w, 1)); P8 = np.clip(srgb(np.clip(B / kp, 0, 1)) * 255 + rnd, 0, 255).astype('u1')      # (a grain finer than one step, so big soft shades don't show their steps)
@@ -107,6 +125,7 @@ for f, (ax, sg) in enumerate(DIRS):      # (inside a wall, light for something f
             for q in (1, -1): m = moved(k, b, q); t += m; s += moved(g, b, q) * m[..., None]
         new = (t > 0) & ~k; g[new] = s[new] / t[new][:, None]; k = k | new
     k = front(k, g, 1); ok6[f] = k; G[f] = g
+if 'tintup' in H: a, c = H['tintup']; G[3] = G[3] * np.where((H['box'][2] + (np.arange(ny) + 0.5) * (H['box'][3] - H['box'][2]) / ny > a)[None, :, None, None], np.array(c, 'f4'), np.float32(1))
 for x, a, b, z, r, c in H.get('shade', []):      # (a lit lampshade: the air right round it's as bright as its cloth is with the bulb behind it, whichever way that faces)
     q = [H['box'][2 * i] + (np.arange(n) + 0.5) * (H['box'][2 * i + 1] - H['box'][2 * i]) / n for i, n in enumerate((nx, ny, nz))]; X, Y, Z = np.meshgrid(*q, indexing='ij'); k = np.clip((r + 0.26 - np.hypot(X - x, Z - z)) / 0.13, 0, 1) * np.clip((Y - a + 0.15) / 0.1, 0, 1) * np.clip((b + 0.15 - Y) / 0.1, 0, 1)
     for f in range(6): g = G[f]; g += (np.maximum(g, np.array(c, 'f4')) - g) * (k * ok6[f])[..., None]

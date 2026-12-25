@@ -50,7 +50,7 @@ class Stuff:
 
 
 class Thing:
-    def __init__(s, id, seed=None): s.id = id; s.J = json.load(open(os.path.join(WORK, SHEET + '.json'))); s.T = []; s.g = random.Random(seed if seed is not None else id); s.M = [np.eye(4)]
+    def __init__(s, id, seed=None): s.id = id; s.sheet = SHEET; s.J = json.load(open(os.path.join(WORK, SHEET + '.json'))); s.T = []; s.g = random.Random(seed if seed is not None else id); s.M = [np.eye(4)]
     # -------------------------------------------------- a patch: P (rows x columns x 3); uv the same (metres: across, along); N: which way each corner faces (or worked out)
     def grid(s, P, uv, stuff, N=None, close=False, tint=None, at=None, inside=False):
         P = np.asarray(P, 'f8'); a, b = P.shape[:2]; uv = np.array(uv, 'f8'); m = np.array(s.J[stuff.tile]['m']) * stuff.big
@@ -158,7 +158,7 @@ class Thing:
                 s.grid(P, U, stuff, N)
         return s
     # -------------------------------------------------- upholstery
-    def cushion(s, w, d, h, r, stuff, edge, pipe, crown=0.020, dome=0.012, fold=None, warp=None, nx=8, ny=7, n=3, dep=0.10, rows=(0, 0.22, 0.6, 1), pr=0.0046, bulge=0.007, wall=(0, 0.33, 0.67, 1), under=False, low=True, soft_=0.055, bigw=None):
+    def cushion(s, w, d, h, r, stuff, edge, pipe, crown=0.020, dome=0.012, fold=None, warp=None, nx=8, ny=7, n=3, dep=0.10, rows=(0, 0.22, 0.6, 1), pr=0.0046, bulge=0.007, wall=(0, 0.33, 0.67, 1), under=False, low=True, soft_=0.055, seam=None):
         """a boxed cushion, piped top and bottom, its top at +h/2: gathered along its seams (edge: the cloth next to a seam), plumped up in the middle. fold(x, y): lumps on its top; warp(P): how the whole of it's been sat on"""
         warp = warp or (lambda P: P); hw, hd = w / 2, d / 2; O, K, I = [], [], []
         for q, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
@@ -170,9 +170,13 @@ class Thing:
         def z(x, y): qx, qy = np.abs(x) - hw + r, np.abs(y) - hd + r; dist = np.minimum(np.maximum(qx, qy), 0) + np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) - r; k = 1 - np.exp(np.minimum(dist, 0.01) / soft_); return h / 2 + crown * k + dome * np.clip(1 - (x / hw) ** 2, 0, 1) * np.clip(1 - (y / hd) ** 2, 0, 1) + (fold(x, y) * np.clip(k, 0, 1) if fold else 0)
         S = lambda x, y: warp(np.stack([x, y, z(x, y)], -1)); e = 0.004; face = lambda x, y: unit(np.cross(S(x + e, y) - S(x - e, y), S(x, y + e) - S(x, y - e)))
         mu = s.J[edge.tile]['m'][0] * edge.big; k = max(1, round(L[-1] / mu)) * mu / L[-1]; R = np.array(rows)[:, None, None]; Q = O[None] * (1 - R) + I[None] * R; x, y = Q[..., 0], Q[..., 1]; uv = np.stack(np.broadcast_arrays(L[None] * k, np.array(rows)[:, None] * min(dep, s.J[edge.tile]['m'][1] * edge.big)), -1); s.grid(S(x, y), uv, edge, face(x, y), at=(None, 0))
-        y, x = np.meshgrid(np.linspace(-hd + dep, hd - dep, ny + 1), np.linspace(-hw + dep, hw - dep, nx + 1), indexing='ij'); s.grid(S(x, y), np.stack([x, y], -1), stuff, face(x, y))
+        gx, gy = np.linspace(-hw + dep, hw - dep, nx + 1), np.linspace(-hd + dep, hd - dep, ny + 1); parts = [(gx, gy, stuff, 0)]
+        if seam:      # (a seam sewn across it: ('y', where, the seam's stuff), or down it: ('x', ...))
+            ax, c0, sm = seam; b = s.J[sm.tile]['m'][0] * sm.big / 2; g = gy if ax == 'y' else gx; k = max(1, round((c0 - g[0]) / (g[-1] - g[0]) * (len(g) - 1))); lo, hi = np.linspace(g[0], c0 - b, k + 1), np.linspace(c0 + b, g[-1], max(1, len(g) - 1 - k) + 1); mid = np.array([c0 - b, c0, c0 + b]); parts = [(gx, q, f, w) if ax == 'y' else (q, gy, f, w) for q, f, w in ((lo, stuff, 0), (mid, sm, 1 if ax == 'y' else 2), (hi, stuff, 0))]
+        for px, py, f, w in parts: y, x = np.meshgrid(py, px, indexing='ij'); s.grid(S(x, y), np.stack([x, y] if not w else [y - py[0], x] if w == 1 else [x - px[0], y], -1), f, face(x, y), at=(0, None) if w else None)
         if under: O2 = O[:-1][::-1]; s.fan(warp(np.c_[O2, np.full(len(O2), -h / 2)]), O2, stuff, (0, 0, -1), tint=[0.8] * 3) if len(O2) else 0
-        H = np.array(wall); P = np.stack([np.stack([O[:, 0] + K[:, 0] * bulge * math.sin(math.pi * q), O[:, 1] + K[:, 1] * bulge * math.sin(math.pi * q), np.full(len(O), h / 2 - h * q)], -1) for q in H[::-1]]); s.grid(warp(P), np.stack(np.broadcast_arrays(L[None] * k, (1 - H[::-1])[:, None] * h), -1), stuff, close=True)
+        H = np.array(wall); P = np.stack([np.stack([O[:, 0] + K[:, 0] * bulge * math.sin(math.pi * q), O[:, 1] + K[:, 1] * bulge * math.sin(math.pi * q), np.full(len(O), h / 2 - h * q)], -1) for q in H[::-1]])
+        if len(H) > 1: s.grid(warp(P), np.stack(np.broadcast_arrays(L[None] * k, (1 - H[::-1])[:, None] * h), -1), stuff, close=True)
         for up, on in ((1, True), (-1, low)):
             if on: s.cord(warp(np.c_[O[:-1], np.full(len(O) - 1, up * h / 2)]), np.c_[K[:-1], np.full(len(K) - 1, up * 0.7)], pr, pipe)
         return s
@@ -180,10 +184,19 @@ class Thing:
         """a scatter cushion standing up, its front to -y: two faces plumped out, meeting at a seam, its corners drawn to points"""
         K = lambda u, v: (1 - np.abs(u) ** pts) ** full * (1 - np.abs(v) ** pts) ** full; rc = lambda u, v: 1 - corner * (np.abs(u) * np.abs(v)) ** 5
         def S(u, v, f): cu, cv = np.clip(u, -1, 1), np.clip(v, -1, 1); k = K(cu, cv); P = np.stack([cu.ravel(), cv.ravel(), 0 * cu.ravel()], 1); D = k * t / 2 + noise(P, 0.75, seed + f, 3).reshape(k.shape) * 0.012 * k + (relief(cu, cv) if relief and f < 0 else 0); return np.stack([u * w / 2 * (1 - pinch * (1 - cv * cv)) * rc(cu, cv), f * D, v * h / 2 * (1 - pinch * (1 - cu * cu)) * rc(cu, cv)], -1)
+        s.S = S
         for f, m in ((-1, n), (1, nb)):
             q = np.sin(np.linspace(-1, 1, m + 1) * math.pi / 2); q = q * 0.45 + np.linspace(-1, 1, m + 1) * 0.55; v, u = np.meshgrid(q, q, indexing='ij'); e = 0.012; ua, ub, va, vb = np.maximum(u - e, -1), np.minimum(u + e, 1), np.maximum(v - e, -1), np.minimum(v + e, 1); N = unit(np.cross(S(ub, v, f) - S(ua, v, f), S(u, vb, f) - S(u, va, f))) * -f; P = S(u, v, f); s.grid(P, np.stack([P[..., 0], P[..., 2]], -1) * uvk, stuff, N)
-        if pipe: q = np.linspace(-1, 1, n + 1)[:-1]; o = np.ones(n); u = np.r_[q, o, -q, -o]; v = np.r_[-o, q, o, -q]; P = S(u, v, -1); P[:, 1] = 0; s.cord(P, np.c_[u * (np.abs(u) > 0.99), 0 * u, v * (np.abs(v) > 0.99)], pr, pipe, cols=pc)
+        if pipe: q = np.linspace(-1, 1, n + 1); q = (np.sin(q * math.pi / 2) * 0.45 + q * 0.55 if SHEET == 'sandsheet' else q)[:-1]; o = np.ones(n); u = np.r_[q, o, -q, -o]; v = np.r_[-o, q, o, -q]; P = S(u, v, -1); P[:, 1] = 0; s.cord(P, np.c_[u * (np.abs(u) > 0.99), 0 * u, v * (np.abs(v) > 0.99)], pr, pipe, cols=pc)
         return s
+    def skin(s, S, us, vs, stuff, uv=None, seam=None, out=None, tint=None, uvk=1.0, e=2e-3):
+        """a soft shape S(u, v) -> points, over the lines us (across) and vs (down). seam: 'first' / 'last' if its first or last line's a seam it's gathered into (its stuff's laid from there). out: somewhere inside it, for which way it faces"""
+        us, vs = np.asarray(us, 'f8'), np.asarray(vs, 'f8'); u, v = np.meshgrid(us, vs); P = S(u, v); c = lambda a, g: np.clip(a, g.min(), g.max()); du = S(c(u + e, us), v) - S(c(u - e, us), v); dv = S(u, c(v + e, vs)) - S(u, c(v - e, vs)); N = np.cross(du, dv); l = np.linalg.norm(N, axis=-1); bad = l < 1e-9; N = unit(N)
+        if bad.any() and not bad.all(): u2, v2 = u * 0.985 + us.mean() * 0.015, v * 0.985 + vs.mean() * 0.015; N2 = unit(np.cross(S(c(u2 + e, us), v2) - S(c(u2 - e, us), v2), S(u2, c(v2 + e, vs)) - S(u2, c(v2 - e, vs)))); N[bad] = N2[bad]
+        if out is not None: N = np.where(((P - np.array(out)) * N).sum(-1).mean() < 0, -N, N)
+        if uv is None: a = np.linalg.norm(np.diff(P, axis=1), axis=-1); b = np.linalg.norm(np.diff(P, axis=0), axis=-1); A, B = np.r_[0, np.cumsum(a.max(0))], np.r_[0, np.cumsum(b.max(1))]; B = B[-1] - B if seam == 'last' else B; uv = np.stack(np.meshgrid(A, B), -1) * uvk
+        if seam: m = s.J[stuff.tile]['m'][1] * stuff.big; uv[..., 1] = np.minimum(uv[..., 1], m)
+        s.grid(P, uv, stuff, N, tint=tint, at=(None, 0) if seam else None); return s
     # -------------------------------------------------- finished: cut to the sheet, joined up, shaded
     def done(s, ao=0.85, reach=0.30, rays=96, floor=True, set='', cull=0.0, dark=(0.10, 0.0, -0.10)):
         tri = []; many = {}
@@ -200,7 +213,7 @@ class Thing:
         k = 1 - (1 - np.clip(sh * 1.05, 0, 1)) * ao; c = v[:, 8:11] * k[:, None]; c = c * (1 + (1 - k)[:, None] * np.array(dark))      # (what light there is in a crease has come off warm things)
         if cull: hid = sh[I].max(1) < cull; I = I[~hid]; use, I = np.unique(I, return_inverse=True); I = I.reshape(-1, 3); v, c = v[use], c[use]      # (what's shut in between two cushions: nobody'll ever see it)
         a = np.round(np.clip(gam(c), 0, 1) * 255).astype('u1'); P, N = v[:, :3], v[:, 3:6]; out = np.c_[P[:, 0], P[:, 2], -P[:, 1], N[:, 0], N[:, 2], -N[:, 1], v[:, 6:8]].astype('f4'); size = P.max(0) - P.min(0)
-        meta = dict(id=s.id, set=set, tex=64, pic=SHEET, size=[round(float(x), 5) for x in (size[0], size[2], size[1])], tris=len(I), glass=0); np.savez_compressed(os.path.join(WORK, 'out', s.id + '.npz'), v=out, i=I.ravel().astype('u4'), a=a, meta=json.dumps(meta)); print(f"[made] {s.id:14s} {len(I)} tris, {len(v)} points, {size[0] * 100:.1f} x {size[1] * 100:.1f} x {size[2] * 100:.1f} cm high; {many}", flush=True); return s
+        meta = dict(id=s.id, set=set, tex=64, pic=s.sheet, size=[round(float(x), 5) for x in (size[0], size[2], size[1])], tris=len(I), glass=0); np.savez_compressed(os.path.join(WORK, 'out', s.id + '.npz'), v=out, i=I.ravel().astype('u4'), a=a, meta=json.dumps(meta)); print(f"[made] {s.id:14s} {len(I)} tris, {len(v)} points, {size[0] * 100:.1f} x {size[1] * 100:.1f} x {size[2] * 100:.1f} cm high; {many}", flush=True); return s
 
 
 def _cells(q):

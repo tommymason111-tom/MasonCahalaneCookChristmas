@@ -8,7 +8,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { part, sph, cyl } from '../geo.js';
 import { mould } from './frame.js';
 import { has, stand, instead, LAMP_SHADE } from './stand.js';
-import { dress } from './wearing.js';
+import { drawer } from './wearing.js';
 import { curtainPole, plated } from './sandybay_rooms.js';
 
 export const OAK = 0xb98a4e, OAKD = 0x9a7040, CHAR = 0x3a3d42, STONE = 0x8e8f8c, CHROME = 0xd2d6da, BLK = 0x1a1b1d, WHITE = 0xf7f7f5;
@@ -334,7 +334,7 @@ export function bedside(k, x, z, ry, { lamp = true, opener = null, n = 0, loose 
         B(0.38, 0.01, 0.32, 0, y0 + 0.012, 0.02, IN); for (const s2 of [-1, 1]) B(0.01, h - 0.05, 0.32, s2 * 0.19, y0 + (h - 0.05) / 2 + 0.012, 0.02, IN); B(0.38, h - 0.05, 0.01, 0, y0 + (h - 0.05) / 2 + 0.012, -0.14, IN);
         if (r === 1) { B(0.13, 0.03, 0.19, -0.08, y0 + 0.032, 0.02, [0x2a4a7a, 0x7a2a2a][n % 2]); B(0.12, 0.002, 0.18, -0.08, y0 + 0.048, 0.02, 0xf2eee2); B(0.14, 0.025, 0.05, 0.1, y0 + 0.03, 0.05, 0x1a1b1d); }    // a paperback, a glasses case
         else for (let i = 0; i < 4; i++) B(0.07, 0.04, 0.12, -0.12 + i * 0.08, y0 + 0.037, 0.0, [0xf4f0e6, 0x3a3c40, 0xc8102e, 0x6a8ab0][(i + n) % 4]); });   // rolled socks
-      if (REAL) dress(leaf, [[r === 1 ? BITS : SOCKS, 0, 0, 0, ry]]);
+      if (REAL) drawer(leaf, r === 1 ? BITS : SOCKS, 'sc-bedside-front', ry);
     }); }
   k.colliders.push({ min: new THREE.Vector3(x - 0.22, 0.5, z - 0.2), max: new THREE.Vector3(x + 0.22, 0.55, z + 0.2) });
   k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: 0.55 });
