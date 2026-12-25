@@ -1,0 +1,7 @@
+uipc 44s taps {"on them":"18 of 20","4 cm beside":"16 of 20","10 cm beside":"6 of 20","25 cm beside":"0 of 20","60 cm beside":"0 of 20"}
+uipc 44s {"label":"🤖 DUSTIN","at":[168,648,128,44],"showing":"flex","over":["btn-sprint"]}
+uipc 58s pressed ["vac","nobody",4.9]
+uipc 65s pressed again, too soon ["nothing",null,2.5]
+uipc 65s after ["🚁 DRONE","tbtn show","idle",false]
+uipc 65s the other one ["drone","nobody",4.9]
+uipc 70s no errors
