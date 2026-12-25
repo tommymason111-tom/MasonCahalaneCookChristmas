@@ -1,0 +1,4 @@
+lk_s 17s FAILED page.evaluate: TypeError: (R.zones || []).map is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:2:188)
+    at async <anonymous>:337:30
+lk_s 17s PROBLEMS 1 warning sharper: strips could not be checked
