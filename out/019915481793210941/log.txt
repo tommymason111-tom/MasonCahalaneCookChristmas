@@ -4,3 +4,5 @@ sg2 8s button there: {"asked":18,"there":16,"made":52,"early":52,"left":222,"spa
 sg2 11s   says sharper: strips could not be checked
 sg2 11s 3 s on: {"asked":19,"there":17,"made":77,"early":77,"left":197,"spare":62}
 sg2 17s last card: {"asked":19,"there":17,"made":88,"early":78,"left":186,"spare":73}
+sg2 53s IN after 36.9 s
+sg2 53s in: {"asked":151,"there":111,"made":154,"early":78,"left":93,"spare":45}
