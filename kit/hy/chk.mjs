@@ -1,690 +1,95 @@
-// Locomotion for every body in the game (the squad, Tommy, punters, staff, other players, bots, your own body): standing,
-// walking, jogging and sprinting, with starts, stops and turns, worked out from how people really move.
-//
-// It's the base layer: legs, hips and the trunk come from here every frame, and anything else (an emote, a seat, a
-// punter's clip, a gun held up in Search & Destroy) can pose the arms, or the whole body, over the top of it.
-//
-// How it works
-//  - One phase runs round a stride (0..1). The left foot lands at 0, the right at 0.5. Each foot is on the ground for the
-//    first `duty` of its half of the cycle and in the air for the rest.
-//  - A foot on the ground is LOCKED where it landed (in the world), and the leg reaches it with two-bone IK
-//    (hip -> knee -> ankle), so nothing slides. It rolls heel -> flat -> ball the way a real foot does (the "three
-//    rockers": the foot pivots on the heel after heel strike, the shin rolls over the flat foot, then the heel lifts and
-//    it pivots on the ball until toe-off).
-//  - A foot in the air swings from where it took off to where it will land. Where it lands is planned from the speed:
-//    half a stance length ahead of where the hip will be, so the foot is under the body at mid-stance. Its path follows
-//    the hip and knee angle curves of a real swing (so a sprint gets the heel kicked up behind and the knee driven high),
-//    pinned to the exact take-off and landing spots.
-//  - How fast the feet cycle (cadence) and how long they stay down (duty factor) come from tables of real speed data,
-//    scaled for leg length (dynamic similarity), so a walk blends into a jog and a sprint with no pop.
-//  - The pelvis bobs, drops on the swing side, twists with the legs and tilts forward with speed; the chest twists the
-//    other way; the arms swing opposite to the legs with the elbows bending to ~90 degrees at a sprint; the body leans
-//    into accelerations and round corners; the head stays level.
-//  - Heavier bodies (a player's stage, a punter's gut) step shorter and quicker, plant their feet wider, swing their
-//    legs and arms out round the belly, bounce and waddle more, and land with a thud that wobbles the belly.
-//
-//  - Everyone's walk is their own (c.walk, from family.js: WALK below says what each number does): how many steps, how the
-//    hips and shoulders go, how the arms hang and how far the elbow and wrist trail behind them.
-//
-// Where the numbers come from (all turned into the tables below; nothing copied from any animation file)
-//  - Walking joint angles over the gait cycle: D. A. Winter, "The Biomechanics and Motor Control of Human Gait" (1991)
-//    and J. Perry & J. Burnfield, "Gait Analysis" (2010): hip ~30 deg flexed at heel strike, ~10 deg extended at
-//    toe-off (~62% of the cycle), peak swing flexion ~33 deg at ~85%; knee ~15-20 deg loading flexion, ~40 deg at
-//    toe-off, peak ~60-65 deg at ~73%; foot ~15-20 deg toe-up at heel strike, flat from ~15% to ~45% of stance.
-//  - Running and sprinting: T. F. Novacheck, "The biomechanics of running", Gait & Posture 7 (1998); R. A. Mann &
-//    J. Hagy, "Biomechanics of walking, running, and sprinting", Am J Sports Med 8 (1980) (swing hip flexion ~40 deg
-//    jogging, ~60 running, ~80 sprinting; swing knee flexion ~90 jogging rising to ~125-130 sprinting; stance shrinking
-//    from ~40% of the stride when jogging to under ~30% sprinting).
-//  - Walk-run transition near Froude number 0.5 (~2.1 m/s for a 0.9 m leg) and ~135-140 steps/min (R. McN. Alexander;
-//    Tudor-Locke et al. 2020); cadence ~100-120 steps/min walking, ~160-170 jogging, ~180-200 fast running.
-//  - Vertical movement of the centre of mass: ~2% of body height walking (highest at mid-stance, the inverted
-//    pendulum); 6-10 cm running (lowest at mid-stance, the spring); pelvis rotation ~4-5 deg and obliquity ~4-5 deg each
-//    way walking, more running; thorax counter-rotating; arm swing ~20 deg each way walking with ~20-30 deg of elbow
-//    bend, ~90 deg elbows running (Pontzer et al., "Control and function of arm swing in human walking and running",
-//    J Exp Biol 2009).
-//  - Procedural ideas: D. Rosen, "An Indie Approach to Procedural Animation" (GDC 2014, Overgrowth): few key poses,
-//    stride driven by real ground speed, springs for weight; foot locking with two-bone IK and planned footholds as in
-//    most procedural locomotion write-ups.
+// THE PLANTS AT NAN'S NEW HOUSE (js/greens.js grows them): her laurel hedge along the back and down the side and the clipped one by the drive, the shrubs round the home, the palms and the
+// little tree, the bay trees, the trough of winter flowers and the standard rose, the fern in the lounge and the garland over its doors. Each stands exactly where it always did and is as big
+//   TAKES     which of the things stood about are grown here instead, and which of their own triangles are kept (a pot, a trunk): (x, y, z) -> stays?
+//   grow()    makes them. S: always there; N: only close to; I: indoors
 import * as THREE from 'three';
-import { FLOOR } from './ragdoll.js';
-import { seatFeet } from './seating.js';
+import { V, U, rnd, reseed, shade, hedge, bush, trunk, Bed, OUTDOORS, daylight } from './greens.js';
+import { SUN, SUNNY, shade as LONG } from './levels/outsun.js'; import { WEAR } from './levels/park_mat.js';
+import { none, low, bits, lumps, crown } from './greens_bits.js';
+import { plan, CELL } from './blades.js'; import { slowly } from './pace.js';
 
-const D = Math.PI / 180, TAU = Math.PI * 2;
-const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
-const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const frac = (x) => x - Math.floor(x);
-const wrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
-const minJerk = (w) => w * w * w * (10 - 15 * w + 6 * w * w);       // (a foot in the air: sets off and arrives smoothly)
+export const TAKES = { 'sb-hallvase': bits(144, 12), 'sb-twigvase': bits(198), 'statue-planter': low(0.84), 'op-baytree': low(0.83), 'op-palm-1': none, 'op-palm-2': none, 'op-rose': low(0.93), 'op-planter': low(0.375), 'xd-holly': none, 'xd-garland': (x, y, z, t, g) => lumps(g)[t] > 3, 'op-shrub-1': none, 'op-shrub-2': none, 'op-shrub-3': none, 'op-tree-2': none };
+const BARK = [0.75, 0.72, 0.70], GREEN = [0.92, 1.18, 0.72], BOX = [0.70, 1.05, 0.48];
+const LAUREL = { tint: [0.90, 1.14, 0.70], wall: 'laW', size: 0.6, tufts: ['la0', 'la1', 'la2'], side: 'la2', k: 0.92, gap: 0.25, edge: 0.19 }, PRIVET = { lift: 1.12, tint: [0.70, 0.90, 0.50], wall: 'prW', size: 0.4, tufts: ['pr2'], side: 'pr2', k: 0.90, gap: 0.17, edge: 0.13 };
+const _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
 
-// ---- curves: [x, value, x, value, ...], a smooth curve through the points (flat at every peak and trough, so a peak in
-// the data is a peak in the curve, never overshot) ----
-function curve(pts, k = 1) {
-  const n = pts.length / 2, xs = new Float64Array(n), ys = new Float64Array(n), ms = new Float64Array(n);
-  for (let i = 0; i < n; i++) { xs[i] = pts[i * 2]; ys[i] = pts[i * 2 + 1] * k; }
-  for (let i = 0; i < n; i++) {
-    if (i === 0) ms[i] = (ys[1] - ys[0]) / (xs[1] - xs[0]);
-    else if (i === n - 1) ms[i] = (ys[i] - ys[i - 1]) / (xs[i] - xs[i - 1]);
-    else { const a = (ys[i] - ys[i - 1]) / (xs[i] - xs[i - 1]), b = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]); ms[i] = a * b <= 0 ? 0 : (ys[i + 1] - ys[i - 1]) / (xs[i + 1] - xs[i - 1]); }
-  }
-  return { xs, ys, ms, n };
-}
-export function ev(c, x) {
-  const xs = c.xs, n = c.n; if (x <= xs[0]) return c.ys[0]; if (x >= xs[n - 1]) return c.ys[n - 1];
-  let i = 0; while (x > xs[i + 1]) i++;
-  const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
-  return (2 * t3 - 3 * t2 + 1) * c.ys[i] + (t3 - 2 * t2 + t) * h * c.ms[i] + (-2 * t3 + 3 * t2) * c.ys[i + 1] + (t3 - t2) * h * c.ms[i + 1];
-}
-const tri = (w, r, s) => ({ w: curve(w, D), r: curve(r, D), s: curve(s, D) });
-const ev3 = (t, x, run, spr) => ev(t.w, x) * (1 - run) + (ev(t.r, x) * (1 - spr) + ev(t.s, x) * spr) * run;
-const mix3 = (w, r, s, run, spr) => w * (1 - run) + (r * (1 - spr) + s * spr) * run;
+const GROW = {
+  // (indoors: the garland along the top of the French doors, a piece at a time: fir every way out of it, and a few holly leaves)
+  'xd-garland': (S, N, { to, dir }, I) => { for (let i = 0; i < 12; i++) { const x = -0.165 + 0.345 * (i + 0.5) / 12, a = i * 2.39996 + U(-0.3, 0.3), d = dir(U(0.35, 0.8) * (i % 2 ? 1 : -1), Math.cos(a), Math.sin(a)).normalize(); I.sprig('fi0', to(x, 0, 0).addScaledVector(d, -0.012), d, dir(0, -Math.sin(a), Math.cos(a)), U(0.36, 0.48), { back: true, rows: 2, droop: 0.05, tint: [0.8, 1.05, 0.7], open: U(0.75, 1), sway: [0.1, 0.4, 0.3] }); }
+    for (const x of [-0.11, 0.0, 0.12]) { const a = U(0, 6.28); I.tuft('ho0', to(x, Math.cos(a) * 0.035, Math.sin(a) * 0.035), dir(U(-0.3, 0.3), Math.cos(a), Math.sin(a)).normalize(), U(0, 6.28), 0.42, { back: true, puff: 0.02, tint: shade([0.8, 1.05, 0.65]), sway: [0.1, 0.3, 0.3] }); } },
+  'xd-holly': (S, N, { to, dir, k }, I) => { for (const x of [-0.045, 0.045]) I.tuft('ho0', to(x, 0.014, 0), dir(x * 3, 1, U(-0.2, 0.2)).normalize(), U(0, 6.28), 0.62 * k, { back: true, puff: 0.02, tint: shade([0.8, 1.05, 0.65]), sway: [0, 0.2, 0.2] }); },
+  // (the vase in the hall: white anemones, lavender in among them. The one by the fire: bare twigs, yellow blossom on half of them, four red roses)
+  'sb-hallvase': (S, N, { to, dir, k }, I) => { for (const [x, y, z] of [[0.085, 0.325, -0.015], [0.055, 0.375, -0.105], [-0.035, 0.355, -0.08], [-0.115, 0.34, -0.025], [-0.075, 0.32, 0.055], [-0.005, 0.37, 0.12], [0.015, 0.39, 0.015]]) { const d = dir(x, 0.10, z).normalize(); I.tuft('an0', to(x, y, z), d, U(0, 6.28), 1.18 * k, { back: true, puff: -0.012, tint: shade([1, 1, 1], 0.05, 0.02), open: 1, sway: [0.05, 0.2, 0.3] }); }
+    for (const [x, y, z] of [[0.05, 0.36, -0.025], [0.035, 0.42, -0.1], [-0.025, 0.38, -0.08], [-0.065, 0.45, -0.03], [-0.12, 0.40, 0.015], [-0.06, 0.35, 0.07], [-0.005, 0.43, 0.08], [0.035, 0.38, 0.045], [0.11, 0.45, 0.02]]) { const d = dir(x, y - 0.17, z).normalize(), a = U(0, 6.28); I.sprig('lv0', to(x, y, z).addScaledVector(d, -0.243 * k), d, dir(Math.cos(a), 0, Math.sin(a)), k, { back: true, rows: 2, droop: 0, tint: [1.0, 0.95, 1.0], sway: [0.06, 0.2, 0.3] }); I.sprig('lv0', to(x, y, z).addScaledVector(d, -0.243 * k), d, dir(-Math.sin(a), 0, Math.cos(a)), k, { back: true, rows: 2, droop: 0, sway: [0.06, 0.2, 0.3] }); } },
+  'sb-twigvase': (S, N, { to, dir, k }, I) => { [[0.09, 0.95, -0.05], [-0.12, 1.07, -0.11], [0.06, 1.19, 0.24], [0.19, 1.31, -0.25], [-0.09, 1.43, 0.05], [0.14, 0.95, 0.09], [-0.07, 1.07, -0.23], [-0.15, 1.19, 0.28], [0.09, 1.31, -0.06], [-0.15, 1.43, -0.06], [0.10, 0.95, 0.22], [0.10, 1.07, -0.30], [-0.08, 1.19, 0.06], [0.16, 1.31, 0.04]].forEach(([x, y, z], i) => { const d = dir(x, y - 0.5, z), l = d.length() * k, a = i * 1.1; d.normalize(); I.sprig('tw0', to(0, 0.5, 0), d, dir(Math.cos(a), 0, Math.sin(a)), l / 0.625, { back: true, rows: 2, droop: 0.03, tint: i % 2 ? [1, 1, 1] : [0.05, 0.07, 0.8], sway: [0.10, 0.2, 0.3] }); });
+    for (const [x, y, z] of [[0.105, 0.80, -0.05], [-0.05, 0.86, -0.105], [-0.105, 0.80, 0.05], [0.055, 0.86, 0.105]]) I.tuft('ro0', to(x, y, z), dir(x, 0.06, z).normalize(), U(0, 6.28), 1.05 * k, { back: true, puff: 0.018, tint: shade([0.62, 0.018, 0.02], 0.1, 0), open: 1, sway: [0.05, 0.2, 0.3] }); },
+  'op-shrub-1': (S, N, { at, k }) => bush(S, at.x, at.y, at.z, 0.47 * k, 0.98 * k, { wall: 'laW', half: true, tint: GREEN, tufts: ['sh0'], side: 'sh1', k: 1.05, core: 0.80, low: -0.92, up: 0.45 }, 46, 44),
+  'op-shrub-2': (S, N, { at, k }) => bush(S, at.x, at.y, at.z, 0.42 * k, 0.71 * k, { wall: 'prW', half: true, tint: BOX, tufts: ['pr1', 'pr0'], side: 'pr2', k: 0.62, core: 0.95, low: -0.95, up: 0.47, clip: 0.9, stick: 0.85 }, 60, 40),
+  'op-shrub-3': (S, N, { at, k }) => bush(S, at.x, at.y, at.z, 0.50 * k, 0.60 * k, { wall: 'prW', half: true, tint: [1.5, 1.55, 1.05], tufts: ['va0'], k: 0.75, core: 0.84, low: -0.92, up: 0.44 }, 74),
+  'statue-planter': (S, N, { at, k }) => bush(S, at.x, at.y + 0.80 * k, at.z, 0.185 * k, 0.40 * k, { wall: 'prW', half: true, tint: BOX, tufts: ['pr0'], side: 'pr2', k: 0.40, core: 0.94, low: -0.9, clip: 0.9, stick: 0.85, na: 7, nb: 4 }, 36, 26),
+  'op-baytree': (S, N, { at, k }) => bush(S, at.x, at.y + 0.84 * k, at.z, 0.315 * k, 0.63 * k, { wall: 'laW', half: true, tint: GREEN, tufts: ['sh0'], side: 'sh1', k: 0.66, core: 0.90, low: -0.98, clip: 0.7, stick: 0.8 }, 50, 46),
+  'op-palm-1': (S, N, { at, k, to }) => { trunk(S, to(0, -0.02, 0), to(0.02, 1.66, 0), 0.105 * k, 0.075 * k, BARK, { round: 8 }); crown(S, to(0.02, 1.64, 0), k, 58, 0.66); },
+  'op-palm-2': (S, N, { at, k, to }) => { trunk(S, to(0, -0.02, 0), to(0.02, 1.16, 0), 0.12 * k, 0.095 * k, BARK, { round: 8 }); trunk(S, to(0.04, 1.06, -0.01), to(0.25, 2.02, -0.06), 0.07 * k, 0.055 * k, BARK, { round: 6 }); trunk(S, to(0, 1.06, 0.01), to(-0.21, 1.77, 0.08), 0.068 * k, 0.055 * k, BARK, { round: 6 }); crown(S, to(0.25, 2.0, -0.06), k, 40, 0.64); crown(S, to(-0.21, 1.75, 0.08), k, 34, 0.60); crown(S, to(0.14, 0.03, 0.12), k, 9, 0.42, { young: true }); },
+  // (the little tree out on the green: the same birch there is all over the park, drawn with them: levels/park_trees.js)
+  'op-tree-2': (S, N, { at, k, room }) => { const P = room.park; if (P) (P.more || (P.more = [])).push({ x: at.x, y: at.y, z: at.z, k: 0.80 * k, ry: 2.2, tint: 96, kind: 'pk-birch' }); },
+  'op-rose': (S, N, { at, k, to }) => { const p = to(0, 0.98, 0); bush(S, p.x, p.y, p.z, 0.22 * k, 0.42 * k, { wall: 'laW', half: true, tint: GREEN, tufts: ['sh0'], side: 'sh1', k: 0.70, core: 0.76, low: -0.95 }, 24, 30);
+    for (let i = 0; i < 13; i++) { const b = Math.asin(-0.5 + 1.45 * (i + 0.5) / 13), a = i * 2.39996 + 0.5, w = V(Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)), m = to(0, 1.19, 0).add(V(w.x * 0.235 * k, w.y * 0.23 * k, w.z * 0.235 * k)); S.tuft('ro0', m, w.clone().add(V(0, 0.25, 0)).normalize(), U(0, 6.28), U(0.85, 1.15), { out: w, tint: shade([1, 1, 1], 0.05, 0.02), open: 0.95, puff: 0.018, sway: [0.3, 0.3, 0.8] }); } },
+  // (a trough: heathers at the back, pansies along the front in three colours, a cyclamen, ivy over the edge)
+  'op-planter': (S, N, { at, to, dir }) => { const f = dir(0, 0, 1), r = dir(1, 0, 0), stand = (n, x, z, y, k, how = {}) => { const a = U(-0.5, 0.5), g = f.clone().multiplyScalar(Math.cos(a)).addScaledVector(r, Math.sin(a)); S.sprig(n, to(x, y, z), V(U(-0.12, 0.12), 1, U(-0.12, 0.12)).normalize(), g, k, { back: true, droop: 0.02, foot: 0.45, sway: [0.15, 0.35, 0.7], out: V(g.x * 0.5, 0.8, g.z * 0.5).normalize(), ...how }); };
+    for (let i = 0; i < 8; i++) stand('gr2', -0.42 + i * 0.12, U(-0.08, 0.08), 0.36, 0.9);
+    for (const [x, n] of [[-0.36, 'he0'], [-0.24, 'he0'], [-0.05, 'he1'], [0.06, 'he1'], [0.24, 'he0'], [0.36, 'he1']]) for (const z of [-0.06, 0.0]) stand(n, x + U(-0.03, 0.03), z + U(-0.02, 0.02), 0.365, 0.95);
+    for (const x of [-0.14, 0.15]) stand('cy0', x, 0.055, 0.37, 0.85, { back: true });
+    for (let i = 0; i < 17; i++) { const x = -0.45 + 0.9 * (i + 0.5) / 17, p = to(x + U(-0.015, 0.015), 0.395 + U(0, 0.05), 0.11 + U(-0.035, 0.05)), w = f.clone().add(V(U(-0.35, 0.35), U(0.35, 0.8), 0)).normalize(); S.tuft(['pa0', 'pa1', 'pa2'][i * 7 % 3], p, w, U(-0.25, 0.25), U(0.82, 1.05), { flat: true, back: true, out: V(f.x * 0.6, 0.7, f.z * 0.6).normalize(), sway: [0.15, 0.6, 0.7] }); }
+    for (let i = 0; i < 9; i++) S.tuft('pr0', to(-0.42 + i * 0.105, 0.385, 0.115 + U(-0.02, 0.02)), f.clone().multiplyScalar(0.6).add(V(U(-0.2, 0.2), 1, 0)).normalize(), U(0, 6.28), 0.42, { open: 0.7, back: true, sway: [0.05, 0.2, 0.3] });
+    for (const x of [-0.40, -0.27, -0.08, 0.08, 0.22, 0.41]) S.sprig(rnd() < 0.5 ? 'iv0' : 'iv1', to(x, 0.385, 0.205), V(U(-0.12, 0.12), -1, 0).normalize(), f.clone(), U(0.6, 0.9), { droop: -0.04, open: 0.95, sway: [0.1, 0.5, 0.5] }); } };
 
-// ---- the tables ----
-// Cadence (steps a minute) against speed (m/s, for a 0.9 m leg). Walking ~100-120, the walk-run change at ~2.1 m/s and
-// ~135-140 steps/min, jogging ~160-170, fast running ~180-200.
-export const CADENCE = curve([0, 70, 0.5, 82, 1.0, 100, 1.3, 110, 1.6, 119, 2.0, 132, 2.3, 150, 2.6, 157, 3.0, 162, 3.5, 168, 4.0, 173, 5.0, 182, 6.0, 192, 8.0, 230]);
-// Duty factor (the part of a stride a foot is on the ground): ~0.6 walking (double support), dropping under 0.5 the moment
-// it's a run (a flight phase), ~0.38 jogging, ~0.3 fast running.
-export const DUTY = curve([0, 0.66, 1.0, 0.63, 1.6, 0.61, 2.05, 0.59, 2.3, 0.41, 3.0, 0.38, 4.0, 0.34, 5.0, 0.31, 6.5, 0.28]);
-// Swing: hip flexion (+ = thigh forward) and knee flexion against swing progress (0 = toe-off, 1 = landing), in degrees.
-// Walk: Winter / Perry (60-100% of the cycle). Run and sprint: Novacheck, Mann & Hagy.
-const SW_HIP = tri([0, -5, 0.25, 10, 0.5, 25, 0.68, 33, 1, 30], [0, -12, 0.25, 12, 0.5, 40, 0.75, 56, 1, 42], [0, -20, 0.22, 16, 0.48, 64, 0.72, 80, 1, 48]);
-const SW_KNEE = tri([0, 38, 0.15, 55, 0.32, 63, 0.5, 55, 0.75, 25, 1, 4], [0, 28, 0.2, 72, 0.42, 100, 0.68, 70, 0.88, 32, 1, 18], [0, 32, 0.18, 94, 0.4, 128, 0.62, 96, 0.85, 42, 1, 22]);
-// Stance: the foot's pitch against the ground (+ = toes down) over stance (0 = landing, 1 = toe-off). A walk lands on the
-// heel toes up (~18 deg), goes flat, peels off the ball; a jog lands nearer the middle of the foot; a sprint lands on the
-// ball and the heel barely touches.
-const ST_PITCH = tri([0, -20, 0.16, 0, 0.56, 0, 0.7, 4, 0.8, 13, 0.9, 34, 1, 60], [0, -8, 0.12, 0, 0.45, 0, 0.75, 14, 1, 32], [0, 7, 0.3, 2, 0.55, 7, 0.8, 24, 1, 44]);
+// (the park's clumps of flowers, for its beds: primroses the colour of the bed, a few pansies among them; and its long grass)
+function clump() { const B = new Bed(); reseed(808); for (let i = 0; i < 9; i++) { const a = i * 2.39996, r = 0.115 * Math.sqrt(i / 9), d = V(Math.cos(a) * r * 5, 1, Math.sin(a) * r * 5).normalize(); B.tuft(i % 3 ? 'pr0' : 'hy0', V(Math.cos(a) * r, 0.075 - r * 0.25, Math.sin(a) * r), d, U(0, 6.28), i % 3 ? 0.72 : 0.62, { back: true, puff: 0.05, open: 0.62 + 0.2 * (1 - r * 8), tint: shade([0.75, 1.05, 0.6]), sway: [0.05, 0.3, 0.6] }); }
+  for (let i = 0; i < 15; i++) { const a = i * 2.39996 + 0.7, r = 0.02 + 0.155 * Math.sqrt(i / 15), d = V(Math.cos(a) * r * 4.5, 1, Math.sin(a) * r * 4.5).add(V(U(-0.2, 0.2), 0, U(-0.2, 0.2))).normalize(), p = V(Math.cos(a) * r, 0.150 - r * r * 2.4 + U(-0.01, 0.015), Math.sin(a) * r), o = d.clone().lerp(V(0, 1, 0), 0.5); if (i % 5 === 3) B.tuft(['pa0', 'pa1'][i % 2], p, d, U(-0.6, 0.6), U(0.72, 0.9), { flat: true, back: true, out: o, sway: [0.12, 0.6, 0.7] }); else B.tuft('pe0', p, d, U(0, 6.28), U(1.1, 1.45), { flat: true, back: true, out: o, dyed: true, tint: shade([1, 1, 1], 0.12, 0.03), sway: [0.12, 0.6, 0.7] }); } return B; }
+function rough() { const B = new Bed(); reseed(909); for (let i = 0; i < 3; i++) { const a = i * 1.05 + 0.3; B.sprig(i ? 'gr1' : 'gr0', V(U(-0.05, 0.05), -0.01, U(-0.05, 0.05)), V(U(-0.25, 0.25), 1, U(-0.25, 0.25)).normalize(), V(Math.sin(a), 0, Math.cos(a)), U(1.0, 1.25), { back: true, rows: 2, droop: 0.03, foot: 0.5, dyed: true, tint: shade([1, 1, 1], 0.1), open: 0.95, out: V(0, 1, 0), sway: [0.35, 0.4, 0.9] }); } return B; }
 
-// ---- a walk of your own ----  (c.walk: any of these; the rest as here. An ordinary, unhurried adult)
-// cad: steps a minute (x) at the same speed (more = shorter, quicker steps). hip / twist: how much the hips drop and turn (x). sway: side to side (x).
-// chest: how much the shoulders turn against the hips (x). roll: the shoulders rocking (degrees). arm: how far the arms swing (x); armL / armR: each (x, nobody's
-// are the same). out: how far the arms hang from the sides, elbow / bend: how bent the elbow is and how much more as the arm comes forward (degrees). drag: how
-// long after the upper arm the forearm goes (a share of a stride), wrist: how far the hand trails (degrees). curl: how curled the fingers hang. lean: the trunk
-// forward (degrees). chin: the chin up or down (radians, + = down). bounce: up and down (x). toe: the toes turned out (radians). wide: the feet further apart (metres)
-export const WALK = Object.freeze({ cad: 1, hip: 1, twist: 1, sway: 1, chest: 1, roll: 0, arm: 1, armL: 1, armR: 1, out: 8, elbow: 20, bend: 13, drag: 0.055, wrist: 9, curl: 0.2, lean: 3, chin: 0, bounce: 1, toe: 0, wide: 0 });
+const LIGHT = OUTDOORS(`uniform sampler2D osField; uniform vec4 osAt; uniform vec2 osHigh;
+float far( vec3 p, out float sky ) { vec3 q = p + uTo; vec2 s = textureLod( osField, ( q.xz - osAt.xy ) * osAt.zw, 0.0 ).rg; sky = mix( s.g, 1.0, smoothstep( 0.1, 2.3, p.y ) ); return 1.0 - smoothstep( - 0.12, 0.3, s.r * osHigh.y + osHigh.x - q.y ); }`);
 
-const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
-const _H = new THREE.Vector3(), _T = new THREE.Vector3(), _K = new THREE.Vector3(), _P = new THREE.Vector3(), _n = new THREE.Vector3(), _u = new THREE.Vector3(), _s = new THREE.Vector3();
-const _X = new THREE.Vector3(1, 0, 0), _Y = new THREE.Vector3(0, 1, 0), _Z = new THREE.Vector3(0, 0, 1);
-const _F = new THREE.Quaternion(), _qi = new THREE.Quaternion();
-const _hp = { x: 0, y: 0, z: 0 }, _rk = { x: 0, y: 0, z: 0 }, _fk = { al: 0, up: 0 };
-const LEG = ['uLegL', 'lLegL', 'uLegR', 'lLegR'], SIDES = ['L', 'R'], FOREARMS = ['lArmL', 'lArmR'], UPPERS = ['uArmL', 'uArmR'], SHINS = ['lLegL', 'lLegR'];
+// THE FERN in the lounge's front corner: it's a mesh of its own, so where it stands is read off that
+function fern(scene, I, gone) { let m = null; scene.traverse(o => { if (o.isMesh && o.userData.windy === 'indoor' && !o.userData.stood) m = o; }); if (!m) return; const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox.clone().applyMatrix4(m.matrixWorld), p = g.attributes.position; let y = 0, n = 0, x = 0, z = 0; for (let i = 0; i < 36; i++) { x += p.getX(i); y += p.getY(i); z += p.getZ(i); n++; } const at = V(x / n, y / n, z / n).applyMatrix4(m.matrixWorld); at.x = (b.min.x + b.max.x) / 2; at.z = (b.min.z + b.max.z) / 2; gone(m); reseed(417);
+  for (let i = 0; i < 30; i++) { const q = i / 30, a = i * 2.39996 + U(-0.2, 0.2), up = 1.42 - q * 0.80 + U(-0.1, 0.1), d = V(Math.cos(a) * Math.cos(up), Math.sin(up), Math.sin(a) * Math.cos(up)); I.sprig('fe0', V(at.x + d.x * 0.05, at.y - 0.02, at.z + d.z * 0.05), d, V(-d.x, 0.9, -d.z).normalize(), (0.85 + 0.55 * Math.min(1, q * 1.8)) * U(0.9, 1.1), { back: true, droop: 0.12 + 0.42 * q, foot: 0.45, tint: shade([0.62, 0.70, 0.50], 0.14), open: 1 - 0.2 * q, sway: [0.35, 0.4, 0.9], out: V(d.x * 0.4, 0.9, d.z * 0.4).normalize() }); } }
 
-// q: turn bind direction `from` onto `to`, then twist about `to` so the bind's forward (+Z: the front of the knee) faces
-// `fwd` as nearly as it can
-function limbQuat(q, from, to, fwd) {
-  q.setFromUnitVectors(from, to);
-  _v.copy(_Z).applyQuaternion(q); _v.addScaledVector(to, -_v.dot(to));
-  _v2.copy(fwd).addScaledVector(to, -fwd.dot(to));
-  if (_v.lengthSq() < 1e-8 || _v2.lengthSq() < 1e-8) return q;
-  _v.normalize(); _v2.normalize();
-  const ang = Math.atan2(_v3.crossVectors(_v, _v2).dot(to), _v.dot(_v2));
-  return q.premultiply(_q2.setFromAxisAngle(to, ang));
-}
+// WHAT'S GRASS (js/blades.js): her front lawn, the artificial grass round the back (shorter, and all one height), and the park's own out past them
+const FLAT = /^(lawn|turf|paving|slab|tarmac|kerb|gravel|tng)/;
+// (a picture's colour on the whole. k: a blade's roots are dark, so a bit more of it than the ground. MOWN: the park's lawns, as its map tints them: tools/parkmap/land.py's 2.05, 1.3 and 1.15 times the picture)
+const MOWN = [0.1294 * 2.05 * 1.06, 0.2415 * 1.3 * 1.03, 0.0446 * 1.15 * 1.2];
+const shown = (m) => { const t = m && m.map; let k = t && t.userData.mean; if (!k && t && t.image) { const q = document.createElement('canvas'); q.width = q.height = 1; const g = q.getContext('2d', { willReadFrequently: true }); try { g.drawImage(t.image, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data, a = new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace); k = [a.r, a.g, a.b]; } catch (e) { k = null; } } return k || [0.15, 0.36, 0.027]; };
+function* ground(room, scene, boxes) { const L = [], M = [null, null], B = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }; scene.traverse(o => { const k = o.isMesh && o.userData.bag; if (!k || !FLAT.test(k)) return; const n = k === 'lawn' ? 1 : k === 'turf' ? 2 : 0; L.push([o, n]); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); if (n) { M[n - 1] = o.material; const b = o.geometry.boundingBox; B.x0 = Math.min(B.x0, b.min.x); B.x1 = Math.max(B.x1, b.max.x); B.z0 = Math.min(B.z0, b.min.z); B.z1 = Math.max(B.z1, b.max.z); o.material.map && (o.material.map.userData.grass = false); } });
+  yield; const G = yield* plan(B, 0.1, L), K = G.kind, W = G.W, bay = room.park; for (let i = 0; i < K.length; i++) { if (!(i & 255)) yield; if (!K[i]) continue; const x = G.x0 + (i % W + 0.5) * 0.1, z = G.z0 + ((i / W | 0) + 0.5) * 0.1; if (room.floorAt(x, z) > 0.02 || boxes.some(b => x > b[0] - 0.02 && x < b[1] + 0.02 && z > b[2] - 0.02 && z < b[3] + 0.02)) K[i] = 0; }
+  const in_ = K.slice(); for (let i = 0; i < K.length; i++) if (K[i] && !(K[i - 1] && K[i + 1] && K[i - W] && K[i + W])) in_[i] = 0;      // (a hand's breadth in from every edge)
+  if (bay) bay.ownGrass = true; const at = (x, z) => bay.kindAt(x, z);
+  return { G, kinds: [{ of: M[0], colour: shown(M[0]), k: [1.05, 1.05, 1.06], h: 0.060 }, { of: M[1], colour: shown(M[1]), k: [1.07, 1.06, 1.07], h: 0.038 }, { colour: MOWN, h: 0.060 }], wear: WEAR, ground(a, b, o) { const x = (a + 0.5) * CELL, z = (b + 0.5) * CELL, i = G.at(x, z); if (i >= 0) { o.kind = in_[i]; o.y = G.top[i]; return; } if (bay && at(x, z) === 2 && at(x - 0.6, z) === 2 && at(x + 0.6, z) === 2 && at(x, z - 0.6) === 2 && at(x, z + 0.6) === 2) { o.kind = 3; o.y = bay.height(x, z); } } }; }
+// (along every edge of it: longer grass the mower can't get at against a wall, a post or a hedge, a few blades hanging over a path; and last autumn's leaves blown in under the hedges and into the corners)
+function* edges(N, G, boxes, room) { const { W, H, kind: K } = G; reseed(9091); const tall = (x, z) => room.floorAt(x, z) > 0.1 || boxes.some(b => x > b[0] && x < b[1] && z > b[2] && z < b[3]);
+  for (let v = 1; v < H - 1; v++) for (let u = 1; u < W - 1; u++) { const i = v * W + u; if (!(i & 63)) yield; if (!K[i]) continue; const x = G.x0 + (u + 0.5) * 0.1, z = G.z0 + (v + 0.5) * 0.1; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { if (K[i + a + b * W]) continue; const wall = tall(x + a * 0.12, z + b * 0.12), real = K[i] === 1; if (rnd() > (wall ? 0.62 : 0.42)) continue; const f = V(-a, 0, -b), y = G.top[i]; N.sprig(wall && real ? (rnd() < 0.4 ? 'gr0' : 'gr2') : 'gr2', V(x + a * (wall ? 0.035 : 0.03) + (b ? U(-0.05, 0.05) : 0), y - 0.004, z + b * (wall ? 0.035 : 0.03) + (a ? U(-0.05, 0.05) : 0)), V((wall ? -a : a) * U(0.15, 0.6), 1, (wall ? -b : b) * U(0.15, 0.6)).normalize(), f, wall ? U(0.55, 0.95) * (real ? 1 : 0.6) : U(0.4, 0.7), { back: true, rows: 2, droop: 0.02, foot: 0.6, tint: shade([0.70, 1.0, 0.42], 0.14, 0.06), open: 0.95, out: V(0, 1, 0), sway: [0.10, 0.3, 0.8], gone: U(3.2, 5.5) }); } }
+  for (const b of boxes) { const n = Math.round(((b[1] - b[0]) + (b[3] - b[2])) * 2 * 1.6); for (let i = 0; i < n; i++) { if (!(i & 15)) yield; const L = b[1] - b[0], D = b[3] - b[2], s = rnd() * 2 * (L + D), o = Math.abs(rnd() - rnd()) * 0.42 + 0.02, [x, z] = s < L ? [b[0] + s, b[2] - o] : s < 2 * L ? [b[0] + s - L, b[3] + o] : s < 2 * L + D ? [b[0] - o, b[2] + s - 2 * L] : [b[1] + o, b[2] + s - 2 * L - D]; fallen(N, G, boxes, room, x, z); } }
+  for (const [x, z, r] of HEAPS(boxes, room)) { yield; for (let i = 0; i < 16; i++) { const a = U(0, 6.28), d = r * Math.abs(rnd() - rnd()); fallen(N, G, boxes, room, x + Math.cos(a) * d, z + Math.sin(a) * d); } } }
+const HEAPS = (boxes) => boxes.flatMap(b => boxes.filter(c => c !== b).flatMap(c => [[b[0], b[3]], [b[1], b[3]], [b[0], b[2]], [b[1], b[2]]].filter(([x, z]) => x > c[0] - 0.3 && x < c[1] + 0.3 && z > c[2] - 0.3 && z < c[3] + 0.3).map(([x, z]) => [x + Math.sign((b[0] + b[1]) / 2 - x) * 0 + 0, z, 0.7])));
+function fallen(N, G, boxes, room, x, z) { const i = G.at(x, z); if (i < 0 || room.floorAt(x, z) > 0.02 || boxes.some(b => x > b[0] && x < b[1] && z > b[2] && z < b[3])) return; const n = ['le0', 'le1', 'le2', 'le3'][rnd() * 4 | 0]; N.tuft(n, V(x, Math.max(0, G.top[i]) + U(0.008, 0.022), z), V(U(-0.35, 0.35), 1, U(-0.35, 0.35)).normalize(), U(0, 6.28), U(0.7, 1.05), { back: true, puff: 0.008, tint: shade([0.8, 0.8, 0.8], 0.2), sway: [0, 0.06, 0.1], gone: U(3.5, 6.5) }); }
 
-function makeFoot(side) {
-  return { side, stance: true, ph: 0, phL: 0, w: 0,
-    px: 0, py: 0, pz: 0, pyaw: 0,                  // where it's planted (the ankle with the foot flat; x, z in the world as drawn)
-    tx: 0, ty: 0, tz: 0, tyaw: 0,                  // where it'll land
-    x0: 0, y0: 0, z0: 0, pitch0: 0, ank0: 0,       // where it took off from
-    ax: 0, ay: 0, az: 0, pitch: 0, fyaw: 0,        // this frame: the ankle, the foot's pitch (+ = toes down) and which way it points
-    rigid: 0, ankRel: 0 };
-}
-
-export class Gait {
-  // where the player is looking from (Character.update keeps it): a long way off, a body skips the second placing of its
-  // legs each frame (a planted foot may shift by one frame's step there, never building up: not visible that far away)
-  static eye = null;
-  constructor(c) {
-    this.c = c; const r = this.r = c.rag; r.legIK = this;
-    this.ph = 0.05; this.frame = -1; this.lastT = null; this.reset = true; this.hard = true;
-    this.vx = 0; this.vz = 0; this.vb = 0; this.acc = 0; this.accL = 0; this.yawRate = 0; this.lastYaw = 0; this.lx = 0; this.lz = 0;
-    this.run = 0; this.spr = 0; this.duty = 0.66; this.f = 0; this.moveW = 0; this.idleW = 1; this.heavy = 0; this.shift = 0; this.need = false;
-    this.draw = 0; this.tip0 = 0; this.wasSat = false; this.up = false; this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
-    this.feet = [makeFoot(1), makeFoot(-1)];
-    this.wq = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
-    this.written = false; this.curlF = -1; this.footUp = [0, 0]; this.fUp = [0, 0]; this.footF = -9;      // (a foot tapping, up on their toes, back on their heels: a move's say (xmas/moves.js), radians, heels up +, toes up -)
-    this.gk = undefined; this.geom();
-  }
-  // the leg's measurements, from the body's bind pose (and its feet, once the model's loaded)
-  geom() {
-    const r = this.r, P = r.parts, kH = r.height / 1.68; this.gk = r.footAxes;
-    const pel = P.pelvis.def; this.pelA = pel.a.clone(); this.kH = kH;
-    this.leg = ['L', 'R'].map((S) => {
-      const u = P['uLeg' + S].def, l = P['lLeg' + S].def, fa = r.footAxes && r.footAxes['lLeg' + S];
-      const ank = fa ? fa.ankle.clone() : l.b.clone(), sole = fa ? fa.sole : Math.min(0, l.b.y - 0.04 * kH);
-      const heelZ = fa ? fa.heel : ank.z - 0.055 * kH, ballZ = fa ? fa.ball : ank.z + 0.12 * kH;
-      // (the straightest the knee goes: the scan's own leg as it stood. Where the scan's knee is a little forward of the line
-      //  from hip to ankle (Sophie's, Nan's), a leg pulled dead straight bent the knee backwards past it, 9 to 12 degrees)
-      const hk = u.b.clone().sub(u.a), ha = ank.clone().sub(u.a), fwd = hk.z - ha.z * hk.dot(ha) / Math.max(1e-6, ha.lengthSq()), dRest = ha.length();
-      const LM = fwd > 0.002 * kH ? Math.min(dRest, u.a.distanceTo(u.b) + l.a.distanceTo(ank)) : u.a.distanceTo(u.b) + l.a.distanceTo(ank);
-      return { hip: u.a.clone(), knee: u.b.clone(), ank, L1: u.a.distanceTo(u.b), L2: l.a.distanceTo(ank), LM,
-        vT: u.b.clone().sub(u.a).normalize(), vS: ank.clone().sub(l.a).normalize(),
-        heel: new THREE.Vector3(0, sole - ank.y, heelZ - ank.z), ball: new THREE.Vector3(0, sole - ank.y, ballZ - ank.z), foot: !!fa };
-    });
-    // (HOW HIGH THEY STAND. The scans stood with their feet well apart (Jimmy's a good half metre): brought in under them, the leg's up to 3 cm longer than the hips were high, and
-    //  the knees folded to use it up, stood or walking, everyone a little bit skiing. So the hips are as high as the leg makes them)
-    { const l = this.leg[0], L = l.LM * 0.991, V = this.V = l.hip.y - l.ank.y, dx = 0.04 * kH, dz = Math.max(l.ank.z, -0.05 * kH); this.Lw = L; const Ls = l.LM * 0.9965; this.rise = clamp(Math.sqrt(Ls * Ls - dx * dx - dz * dz) - V, 0, 0.045 * kH); }
-    this.legLen = this.leg[0].hip.y;
-    this.norm = Math.sqrt(0.9 / Math.max(0.3, this.legLen));        // (dynamic similarity: a short leg at the same speed is going "faster")
-  }
-  // which way round the floor is at a point
-  floorAt(x, z) { return FLOOR.at ? FLOOR.at(x, z) : 0; }
-
-  // Run once a frame, from setIdlePose / walkPose (the first call in a frame moves things on; any more just pose again)
-  // walking: the walk owns the trunk and arms (blend < 1 eases them in over whatever's posed already: another player's
-  // body setting off from a fidget). Stood (setIdlePose), they're eased in by how fast they're really going
-  update(dt, walking = false, blend = 1) {
-    this.blend = clamp(blend, 0, 1);
-    const r = this.r, c = this.c;
-    if (r.footAxes !== this.gk) { this.geom(); this.reset = true; }
-    if (dt == null) { const t = c.t || 0; dt = this.lastT == null ? 0 : clamp(t - this.lastT, 0, 0.1); this.lastT = t; } else this.lastT = c.t;
-    if (this.frame !== r.frameNo) { this.frame = r.frameNo; this.advance(clamp(dt, 0, 0.1)); }
-    this.hands(clamp(dt, 0, 0.1));
-    this.poseBody(walking);
-    this.solve();
-  }
-
-  // HANDS THAT HANG: a scan's hands are as they were held out for it, so with the arm down they faced backwards and stuck out from the wrist like a penguin's. Turned at the
-  // forearm so the thumb's to the front and the palm nearly to the thigh, and let drop straight: worked out once for each hand. Only while it's got nothing to do: with something
-  // in it, in the middle of a habit or sat down it's as it was, and whoever turns it this frame (a wave, a handshake) sets it over the top
-  hands(dt) {
-    const r = this.r, c = this.c, HP = r.handPose, AX = r.handAxes; if (!HP || !AX) return;
-    if (this.hangFor !== AX.lArmR) { this.hangFor = AX.lArmR; this.hang = null; }
-    for (let i = 0; i < 2; i++) { const n = FOREARMS[i], hp = HP[n], ax = AX[n]; if (!hp) continue; if (!ax) { hp.q.identity(); continue; }
-      const H = this.hang || (this.hang = [null, null]), g = i === 0 ? 1 : -1; let h = H[i];
-      if (!h) { h = H[i] = { q: new THREE.Quaternion(), k: 1 }; _q.setFromUnitVectors(_v.copy(r.parts[n].def.dir), _v2.set(0, -1, 0)); _v3.copy(ax.palm).applyQuaternion(_q);
-        const a = wrap(Math.atan2(_v3.x, _v3.z) + g * Math.PI / 2), t = clamp(g * a, -1.2, 0.35);      // (how far round from facing the thigh the palm is: - = towards the back)
-        _q2.setFromAxisAngle(_Y, g * clamp(-0.4 - t, 0, 0.9)); _v.copy(ax.along).applyQuaternion(_q).applyQuaternion(_q2); _F.setFromUnitVectors(_v, _v2.set(g * 0.05, -1, 0.1).normalize());
-        _F.slerp(_qi.identity(), 0.25).multiply(_q2); h.q.copy(_q).invert().multiply(_F).multiply(_q); h.t = t; }
-      const held = hp.heldF != null && r.frameNo - hp.heldF < 3, stk = c.stick && c.stick.mode === 'hand' && i === (c.stick.sw > 0.5 ? 0 : 1);
-      const on = !(held || stk || c.seated || c.habit || (c.motion && c.motion.drumU >= 0 && c.motion.drumSide === n) || (c.emote && c.emote.active) || (hp.netF != null && r.frameNo - hp.netF < 3));
-      h.k += ((on ? 1 : 0) - h.k) * (1 - Math.exp(-dt * 7)); hp.q.identity(); if (h.k > 0.01) hp.q.slerp(h.q, h.k); }
-  }
-
-  // the body's scale as drawn (a player's stage, a boss): the planning's done as drawn, the legs solved in the body
-  scales() { const g = this.r.group, o = this._sc || (this._sc = [1, 1]); o[0] = g ? g.scale.x || 1 : 1; o[1] = g ? g.scale.y || 1 : 1; return o; }
-
-  neutral(foot, rx, rz, yaw, out) {
-    const leg = this.leg[foot.side > 0 ? 0 : 1], kH = this.kH, h = this.heavy, run = this.run, spr = this.spr, mw = this.moveW;
-    // how far out from the middle each foot lands: walking a little inside the hips, running nearly in a line, a big belly
-    // further out (the legs go round it)
-    const narrow = mix3(0.035, 0.06, 0.075, run, spr) * kH * mw;
-    const ax = this.r.splayed ? Math.min(Math.abs(leg.ank.x), Math.abs(leg.hip.x) + 0.035 * kH) : Math.abs(leg.ank.x);      // (a scan stood with its feet apart: stood under the hips)
-    const x = foot.side * Math.max(0.02 * kH, ax - 0.03 * clamp(this.c.dress || 0, 0, 1) * kH - narrow + 0.07 * h * kH + 0.01 * (1 - mw) * kH + (this.c.walk || WALK).wide * mw * (1 - run));
-    // (WHERE THE FEET GO, FRONT TO BACK: under the hips. The scans' ankles are marked anything from 3 to 10 cm behind them (Jimmy's most): walked like that, every foot landed
-    //  nearly underneath and was left half a metre behind, the hips dragged down after it and the knees never straightened. Stood, the ankle's a hand's breadth behind at most)
-    const z = Math.max(leg.ank.z, -0.05 * kH) * (1 - 0.65 * mw) + (this.c.motion ? foot.side * this.c.motion.asym.side * 0.014 * kH * (1 - mw) : 0);      // (nobody stands with their toes in a line)
-    const sx = this._s[0];
-    const s = Math.sin(yaw), cy = Math.cos(yaw);
-    out.x = rx + (x * cy + z * s) * sx; out.z = rz + (-x * s + z * cy) * sx;
-    out.yaw = yaw + foot.side * (0.12 * h + (this.c.walk || WALK).toe * (0.5 + 0.5 * mw));
-    return out;
-  }
-
-  doReset() {
-    const r = this.r; this.reset = false; this._s = this.scales(); this.resetAt = r.frameNo;
-    for (let _i1 = 0, _n1 = this.feet; _i1 < _n1.length; _i1++) { const f = _n1[_i1];
-      const n = this.neutral(f, r.root.x, r.root.z, r.yaw, _rk); this.clearStep(f, n);
-      f.px = f.tx = f.ax = n.x; f.pz = f.tz = f.az = n.z; f.pyaw = f.tyaw = f.fyaw = n.yaw;
-      f.py = f.ty = f.ay = this.floorAt(n.x, n.z) + FLOOR.up + this.leg[0].ank.y; f.stance = true; f.pitch = 0; f.w = 0;
-    }
-    this.lx = r.root.x; this.lz = r.root.z; this.lastYaw = r.yaw;
-    // (only the feet are put back under them: how fast they were going, and so how the arms and trunk move, carries on
-    // smoothly. Another player catching up after a stall jumps a metre or two, and their arms snapped down to their sides)
-    if (this.hard) { this.ph = 0.05; this.vx = this.vz = this.vb = 0; this.idleW = 1; this.moveW = 0; this.hard = false; }
-  }
-
-  // ---- moving on: speed, the phase, the feet ----
-  advance(dt) {
-    this.dtLast = dt; this.dropPrev = this.dropFinal || 0;      // (how far the hips were lowered last frame, as it was drawn)
-    const r = this.r, c = this.c, root = r.root;
-    this._s = this.scales(); const sx = this._s[0], sy = this._s[1];
-    const jump = Math.hypot(root.x - this.lx, root.z - this.lz);
-    // (placed somewhere new, getting up or sat down: start again stood still; only a jump on its own (another player's body
-    // catching up after a stall) keeps how fast they were going)
-    if (r.mode !== 'anim' || !r._lastP || c.seated) this.hard = true;
-    if (this.reset || this.hard || jump > 1.2 * sx) this.doReset();
-    // (GETTING UP: the feet are drawn back under them from where they were as they sat, not there all at once)
-    if (c.seated) this.wasSat = true; else if (this.wasSat) { this.wasSat = false; if (r.mode === 'anim' && c._sit) this.drawFeet(); } else if (this.draw > 0) this.draw = r.mode === 'anim' ? Math.max(0, this.draw - dt / 0.42) : 0;
-    // (and where the way up's straight ahead, their feet stay where they're planted till the hips have come out over them)
-    if (this.up) { const sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = !!c.glide && r.mode === 'anim' && !c.down && !c.seated && (root.x - this.feet[0].px) * sn + (root.z - this.feet[0].pz) * cs < 0 && (root.x - this.feet[1].px) * sn + (root.z - this.feet[1].pz) * cs < 0; }
-    // how fast and which way: what they're asked to walk at (the squad), or else how far they really went (other players)
-    // (what they're asked to walk at is exact, unless they're not really getting there: walking into a wall or a table,
-    // where the feet would otherwise stride along on the spot)
-    let vx = this.vx, vz = this.vz; const mv = r.moveVel;
-    if (dt > 0) { vx = (root.x - this.lx) / dt; vz = (root.z - this.lz) / dt; }
-    // (how fast they really went, smoothed over a few frames: one frame's movement over the next frame's time is noisy
-    // when frame times vary)
-    if (dt > 0) this.meas += (Math.hypot(vx, vz) - this.meas) * (1 - Math.exp(-dt / 0.25));
-    const m2 = mv ? mv.x * mv.x + mv.z * mv.z : 0;
-    if (m2 > 1e-6 && (this.meas > 0.4 * Math.sqrt(m2) || this.mvT < 0.4)) { vx = mv.x; vz = mv.z; }
-    this.mvT = m2 > 1e-6 ? (this.mvT || 0) + dt : 0;
-    const k = dt > 0 ? 1 - Math.exp(-dt / 0.1) : 0;
-    this.vx += (vx - this.vx) * k; this.vz += (vz - this.vz) * k;
-    this.lx = root.x; this.lz = root.z;
-    if (dt > 0) { const yr = wrap(r.yaw - this.lastYaw) / dt; this.yawRate += (clamp(yr, -8, 8) - this.yawRate) * (1 - Math.exp(-dt / 0.15)); }
-    this.lastYaw = r.yaw;
-    const vd = Math.hypot(this.vx, this.vz), vb = vd / sx, vn = vd / sy * this.norm;
-    if (dt > 0) { const a = (vb - this.vb) / dt; this.acc += (clamp(a, -12, 12) - this.acc) * (1 - Math.exp(-dt / 0.2)); }
-    this.vb = vb; this.vn = vn;
-    const g = c.cfg && c.cfg.body && c.cfg.body.girth || 1;
-    this.heavy = clamp(Math.max(r.fat || 0, c.heavy || 0, (g - 1.1) * 1.8), 0, 1);
-    const h = this.heavy;
-    // (walk / jog / sprint by speed, eased: a speed that jumps about (another player's after a stall) never snaps the arms)
-    const kb = dt > 0 ? 1 - Math.exp(-dt / 0.2) : 0;
-    this.run += (sstep(1.95, 2.35, vn) - this.run) * kb; this.spr += (sstep(3.4, 4.8, vn) - this.spr) * kb;
-    this.moveW += (sstep(0.05, 0.55, vb) - this.moveW) * (dt > 0 ? 1 - Math.exp(-dt / 0.12) : 0);
-    // heavier: shorter, quicker steps (the same speed), and longer on the ground
-    let f = ev(CADENCE, vn) / 120 * (1 + 0.2 * h);
-    // WOBBLY (Michael): an unsteady walk, never quite in time, and every few seconds a lurch to one side he catches
-    // himself from. LANKY (Jimmy): long loping strides, fewer of them
-    const wob = clamp(c.wobble || 0, 0, 2), lk = clamp(c.lanky || 0, 0, 1);
-    this.wt = (this.wt || 0) + dt;
-    if (wob > 0) {
-      f *= 1 + 0.1 * wob * Math.sin(this.wt * 1.7) * Math.sin(this.wt * 0.63 + 1);
-      this.lurchT = (this.lurchT == null ? 2 + Math.random() * 4 : this.lurchT) - dt * this.moveW;
-      if (this.lurchT <= 0) { this.lurchT = 2.5 + Math.random() * 4; this.lurchV = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.5) * wob; }
-      // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
-      // a staggered catch-step or two, and he's back. He never goes over on his own
-      this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
-      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand || c.habit.d.mv);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down. Nor half way through a wave, or a look at his watch: they'd be cut off short)
-      if (this.nfT <= 0 && holding) this.nfT = 2 + Math.random() * 4;      // (and not the moment it's down either)
-      if (this.nfT <= 0 && !this.nf && !holding && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
-      if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
-        else if (this.nf < 0.55 && dt > 0) { const p = 0.75 * (1 - this.nf / 0.55), y = r.yaw;      // (pitched over: the body carried a step or two sideways and on, the feet catch up)
-          root.x += (Math.cos(y) * this.nfSide * 0.8 + Math.sin(y) * 0.45) * p * dt; root.z += (-Math.sin(y) * this.nfSide * 0.8 + Math.cos(y) * 0.45) * p * dt; } }
-      // (a spring: kicks over, overshoots a touch on the way back, settles)
-      if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
-    }
-    if (lk > 0) f *= 1 - 0.12 * lk;
-    if (c.quick > 0) f *= 1 + 0.28 * clamp(c.quick, 0, 1);
-    if (c.walk) f *= 1 + (c.walk.cad - 1) * (1 - this.run);
-    if (c.cadenceMul) f *= c.cadenceMul;      // (everyone's own stride: a few more, shorter steps or fewer, longer ones at the same speed)
-    const dr = clamp(c.dress || 0, 0, 1); if (dr > 0) f *= 1 + 0.5 * dr;      // (DRESS (a long tight dress): short quick steps)      // (QUICK (Nan): quick little steps, the same speed in more of them)
-    this.duty = clamp(ev(DUTY, vn) + 0.05 * h * this.run, 0.25, 0.7);
-    const feet = this.feet, anySwing = !feet[0].stance || !feet[1].stance;
-    // stood still: only step when a foot's been left behind (turning on the spot, a shove) or one's still in the air
-    // (THE LAST STEP: just stopped, the foot that's behind comes up beside the other, as anyone's does; left where they were, people stood about mid-stride with their knees bent)
-    let err = 0; this.stopT = vb > 0.3 || Math.abs(this.yawRate) > 0.4 ? 0 : (this.stopT || 0) + dt; const tol = this.stopT < 1.6 ? 0.05 : 0.13; this.tol = tol;
-    if (vb < 0.3) for (let _i2 = 0, _n2 = feet; _i2 < _n2.length; _i2++) { const ft = _n2[_i2]; const n = this.neutral(ft, root.x, root.z, r.yaw, _rk); ft.err = Math.max((Math.hypot(n.x - ft.px, n.z - ft.pz) - (ft.off || 0)) / sx / this.kH, Math.abs(wrap(n.yaw - ft.pyaw)) * 0.4); err = Math.max(err, ft.err); }
-    this.need = !this.up && (vb > 0.07 || anySwing || err > tol);      // (turned ~19 deg past a planted foot: it steps round: the body waits for it, character.js turnSmooth)
-    if (this.need && vb < 0.45) f = Math.max(f, 0.85 + 0.35 * clamp((err - 0.13) / 0.2, 0, 1));        // (a step on the spot is a brisk one; brisker turning a long way)
-    this.f = f;
-    if (this.need) this.ph = frac(this.ph + f * dt);
-    this.idleW += ((vb < 0.07 && !anySwing ? 1 : 0) - this.idleW) * (dt > 0 ? 1 - Math.exp(-dt / 0.2) : 0);
-    { const on = r.frameNo - this.footF <= 2 ? 1 - clamp(c.dress || 0, 0, 1) : 0, kf = dt > 0 ? 1 - Math.exp(-dt * 24) : 0; for (let i = 0; i < 2; i++) { const v = this.fUp[i] + (this.footUp[i] * on - this.fUp[i]) * kf; this.fUp[i] = Math.abs(v) < 1e-4 ? 0 : v; } }
-    // leaning into a speed-up, back out of a slow-down; banking into a turn (v·ω/g)
-    this.accL += (clamp(Math.atan(this.acc / 9.81) * 0.7, -0.2, 0.3) - this.accL) * (dt > 0 ? 1 - Math.exp(-dt / 0.15) : 0);
-    this.bank = clamp(vb * this.yawRate / 9.81 * 0.8, -0.32, 0.32) * this.moveW;
-    // the trunk's lean: a little walking, more running, a big one sprinting (plus the speed-up lean); a big belly leans back
-    const leanW = ((mix3((c.walk || WALK).lean, 10, 22, this.run, this.spr) * D - 3 * D * h * (1 - this.run)) + this.accL) * this.moveW;
-    this.lean += (leanW - this.lean) * (dt > 0 ? 1 - Math.exp(-dt / 0.12) : 0);
-    // the thud of landing (heavier: a bigger one), on a spring
-    if (dt > 0) { this.thudV += (-120 * this.thud - 14 * this.thudV) * dt; this.thud += this.thudV * dt; }
-    const Tst = this.duty / Math.max(0.3, f);
-    for (let _i3 = 0, _n3 = feet; _i3 < _n3.length; _i3++) { const ft = _n3[_i3];
-      const phf = frac(this.ph + (ft.side > 0 ? 0 : 0.5)), prev = ft.ph; ft.ph = phf;
-      if (ft.stance) {
-        // at full stretch behind (the hips would have to drop to keep it down) or left behind altogether: up it comes now,
-        // as a real leg does when it runs out of reach (so a fast run spends less of its stride on the ground)
-        const far = ft.stretch || Math.hypot(ft.px - root.x, ft.pz - root.z) / sx > (this.leg[0].L1 + this.leg[0].L2) * 1.05;
-        if (this.need && (phf >= this.duty || far) && (vb >= 0.07 || far || ft.err > tol * 0.7)) this.lift(ft, phf);      // (stood: only the foot that's out of place)
-      } else {
-        const wrapped = phf < prev - 0.3;
-        ft.w = wrapped ? 1 : Math.max(ft.w, clamp((phf - ft.phL) / Math.max(0.05, 1 - ft.phL), 0, 1));
-        if (ft.w < 0.85) this.target(ft, phf, f, Tst);
-        if (ft.w >= 1) this.land(ft);
-      }
-    }
-  }
-  lift(ft, phf) { ft.stance = false; ft.phL = Math.min(phf, 0.97); ft.w = 0; ft.x0 = ft.ax; ft.y0 = ft.ay; ft.z0 = ft.az; ft.pitch0 = ft.pitch; ft.ank0 = ft.ankRel; this.target(ft, phf, this.f, this.duty / Math.max(0.3, this.f));
-    const i = ft.side > 0 ? 0 : 1, sx = this._s[0]; this.swingPoint(ft, i, 0, _P);
-    // (a foot that leaves the floor at full stretch: taken from just within the leg's reach, never stretching it)
-    const hp = this._hip, dx = (ft.ax - hp.x) / sx, dy = ft.ay - hp.y, dz = (ft.az - hp.z) / sx, d = Math.hypot(dx, dy, dz), L = (this.leg[i].L1 + this.leg[i].L2) * 0.995;
-    if (d > L) { const k = L / d; ft.ax = hp.x + dx * k * sx; ft.ay = hp.y + dy * k; ft.az = hp.z + dz * k * sx; }
-    ft.o0x = ft.ax - _P.x; ft.o0y = ft.ay - _P.y; ft.o0z = ft.az - _P.z; }
-  // where a leg's hip is this frame (as drawn), from the pose as it stands
-  hipAt(leg) {
-    const r = this.r, root = r.root, sx = this._s[0], sn = Math.sin(r.yaw), cs = Math.cos(r.yaw), sz = r.shiftZ || 0, sw = r.swayX || 0;
-    _H.copy(leg.hip).sub(this.pelA).applyQuaternion(r.pose.pelvis).add(this.pelA);
-    _hp.x = root.x + (sn * sz + cs * sw + _H.x * cs + _H.z * sn) * sx; _hp.z = root.z + (cs * sz - sn * sw - _H.x * sn + _H.z * cs) * sx; return (_hp.y = FLOOR.up + r.bob + r.rootFloor() + _H.y);
-  }
-  // the swinging ankle w of the way through its swing, by the swing curves, from where the hip is now (x, z as drawn)
-  swingPoint(ft, i, w, out) {
-    const r = this.r, P = r.pose, root = r.root, sx = this._s[0], leg = this.leg[i], yaw = r.yaw, sn = Math.sin(yaw), cs = Math.cos(yaw);
-    _H.copy(leg.hip).sub(this.pelA).applyQuaternion(P.pelvis).add(this.pelA);
-    const sz = r.shiftZ || 0, sw = r.swayX || 0, by = FLOOR.up + r.bob + r.rootFloor();
-    const hx = sn * sz + cs * sw + _H.x * cs + _H.z * sn, hz = cs * sz - sn * sw - _H.x * sn + _H.z * cs;
-    // which way it swings: the way they're going (or towards where it'll land, stepping on the spot)
-    let dx = sn, dz = cs; const v = this.vb;
-    // (the one turning into the other as they slow down or set off: changed over at a line, a foot in the air as somebody came to a stop getting up out of a chair jumped half a metre. And a step that starts out going nowhere much is a step forwards, till it's going somewhere)
-    const k = sstep(0.06, 0.5, v); if (k < 1) { const ex = ft.tx - ft.x0, ez = ft.tz - ft.z0, l = Math.hypot(ex, ez); const e = sstep(0.02, 0.09, l / this.kH); if (e > 0) { dx += (ex / l - dx) * e; dz += (ez / l - dz) * e; } }
-    if (k > 0) { const l = Math.hypot(this.vx, this.vz) || 1; dx += (this.vx / l - dx) * k; dz += (this.vz / l - dz) * k; }
-    const amp = clamp(this.vn / 1.3, 0.3, 1) * (0.4 + 0.6 * Math.max(0, dx * sn + dz * cs)) * (1 + 0.22 * clamp(this.c.lanky || 0, 0, 1));
-    this.swingFK(w, leg, amp, _fk);
-    const hp = this._hip || (this._hip = { x: 0, y: 0, z: 0 }); hp.x = root.x + hx * sx; hp.y = by + _H.y; hp.z = root.z + hz * sx;
-    out.x = hp.x + dx * _fk.al * sx; out.z = hp.z + dz * _fk.al * sx; out.y = hp.y + _fk.up;
-    return out;
-  }
-  land(ft) {
-    ft.stance = true; ft.w = 0; ft.px = ft.tx; ft.pz = ft.tz; ft.py = ft.ty; ft.pyaw = ft.tyaw;
-    this.thudV -= (0.05 + 0.3 * this.heavy) * Math.min(1.5, this.vb * 0.6) * this.kH;
-  }
-  // where the foot in the air will land: under where the hip will be at mid-stance
-  target(ft, phf, f, Tst) {
-    const r = this.r, tr = Math.max(0, 1 - phf) / Math.max(0.3, f);
-    // (stepping round on the spot: the foot lands turned on towards where they're turning to, an open step, so each step
-    // takes a good share of the turn; character.js turnSmooth holds the hips within reach of the planted foot)
-    const ta = this.vb < 0.3 && r.turnAheadF != null && r.frameNo - r.turnAheadF <= 2 ? clamp(r.turnAhead || 0, -0.7, 0.7) : 0;
-    const yawT = r.yaw + (Math.abs(ta) > Math.abs(this.yawRate * tr) ? ta : clamp(this.yawRate * tr, -0.6, 0.6));
-    // (the foot lands ahead of the hip by a share of the ground it covers in stance: about half walking, less running,
-    // ~1/3 sprinting: runners land nearly under themselves and push off a long way behind; never so far it overstrides)
-    const fwdShare = mix3(0.5, 0.38, 0.32, this.run, this.spr), reach = this.leg[0].L1 + this.leg[0].L2;
-    // (walking: half a step ahead of the hips, so with both feet down they're as far in front as behind and the hips are over the middle)
-    const half = (0.28 / Math.max(0.3, f)) * (1 - this.run) + Tst * fwdShare * this.run;
-    const ahead = this.vb > 0.07 ? tr + Math.min(half, 0.42 * reach / Math.max(0.1, this.vb)) : 0;
-    const n = this.neutral(ft, r.root.x + this.vx * ahead, r.root.z + this.vz * ahead, yawT, _rk);
-    this.clearStep(ft, n);
-    ft.tx = n.x; ft.tz = n.z; ft.tyaw = n.yaw; ft.ty = this.floorAt(n.x, n.z) + FLOOR.up + this.leg[0].ank.y;
-  }
-  // AT A STEP: a foot that would land with its toes in the riser comes down just short of it, or all the way up on it, whichever's
-  // nearer; one that would come down off a step with its heel still in it lands a little further out. (ft.off: how far it was moved)
-  clearStep(ft, n) {
-    ft.off = 0; if (!FLOOR.at || (this.r.skirt > 0 && this.r.skirt < 0.1)) return;      // (in a dress down to the floor (Lisa, Sophie) the hem hides it, and a higher step put the knee through the cloth)
-    const leg = this.leg[ft.side > 0 ? 0 : 1], sx = this._s[0], ux = Math.sin(n.yaw), uz = Math.cos(n.yaw), toe = (leg.ball.z + 0.055 * this.kH) * sx, heel = (leg.heel.z - 0.01 * this.kH) * sx;
-    const f = this.floorAt(n.x, n.z), hi = f + 0.04, up = (d) => { const y = this.floorAt(n.x + ux * d, n.z + uz * d); return y > hi && y < f + 0.3; };
-    let d = 0;
-    if (up(toe)) { let e = toe; while (e > 0.02 && up(e - 0.02)) e -= 0.02; const back = toe - e + 0.02, on = e - heel + 0.01; d = back <= on ? -back : on; }      // (e: where the riser is, ahead of the ankle)
-    else if (up(heel)) { let e = heel; while (e < -0.02 && up(e + 0.02)) e += 0.02; d = e - heel + 0.02; }
-    if (d) { d = clamp(d, -0.16, 0.16); n.x += ux * d; n.z += uz * d; ft.off = Math.abs(d); }
-  }
-
-  // the ankle of a planted foot, rolled to `pitch` round its heel (toes up) or its ball (heel up)
-  rocker(ft, leg, px, py, pz, yaw, pitch, out) {
-    const C = pitch < 0 ? leg.heel : leg.ball, cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const ry = C.y * cp - C.z * sp, rz = C.y * sp + C.z * cp;
-    const dy = C.y - ry, dz = C.z - rz, sx = this._s[0];
-    out.x = px + dz * Math.sin(yaw) * sx; out.z = pz + dz * Math.cos(yaw) * sx; out.y = py + dy;
-    return out;
-  }
-  // the swing's shape, from the hip and knee curves: ankle along / up from the hip, in the leg's own plane
-  swingFK(w, leg, amp, out) {
-    // (a heavy body lifts its knees less: up to ~45% less hip flexion at the biggest. A big belly stops a high knee in real
-    // life, and on the model a thigh driven up into the belly folded the shorts up through the shirt)
-    const dr = clamp(this.c.dress || 0, 0, 1); let a = ev3(SW_HIP, w, this.run, this.spr) * amp * (1 - 0.45 * dr); if (a > 0) a *= 1 - 0.45 * this.heavy;
-    const kn = ev3(SW_KNEE, w, this.run, this.spr) * amp * (1 - 0.15 * this.heavy) * (1 - 0.4 * clamp(this.c.heels || 0, 0, 1)) * (1 - 0.5 * dr);      // (in heels and a long dress: a smaller kick-up of the heel)
-    out.al = leg.L1 * Math.sin(a) + leg.L2 * Math.sin(a - kn); out.up = -leg.L1 * Math.cos(a) - leg.L2 * Math.cos(a - kn);
-    return out;
-  }
-
-  // ---- this frame's pose: hips, trunk, arms ----
-  poseBody(walking) {
-    const r = this.r, c = this.c, P = r.pose, kH = this.kH, run = this.run, spr = this.spr, mw = this.moveW, h = this.heavy;
-    const w = c.walk || WALK, wk = 1 - run;
-    const ph = this.ph, m = this.duty * 0.5 * run + 0.28 * wk, cyc = Math.cos(TAU * ph), side = Math.cos(TAU * (ph - m)), dbl = Math.cos(2 * TAU * (ph - m));      // (m: when the hips are over the foot)
-    // the pelvis: twists with the legs, drops on the swinging side, tips forward with speed (and a belly makes it all bigger)
-    const stdy = 1 - 0.35 * clamp(c.steady || 0, 0, 1);      // (a steadier walk: less twist and drop of the hips, e.g. Michael with his stick)
-    const drs = 1 - 0.6 * clamp(c.dress || 0, 0, 1);
-    const pYaw = -mix3(5 * w.twist, 7, 9, run, spr) * D * cyc * mw * stdy * drs;
-    // (stood: CONTRAPPOSTO, the hip dropping ~3.7 deg on the free leg's side with the live layer (motion.js), ~2.6 without)
-    const cp = c.motion ? 1.45 : 1;
-    const obl = mix3(4 * w.hip, 6, 5, run, spr) * D * (1 + h) * side * mw * stdy * drs - this.shift * 0.045 * cp * (1 - mw);
-    const ck = clamp(c.crouchK || 0, 0, 1);      // (crouched: set by a mode, e.g. Search & Destroy; the hips go down, the feet stay planted, so the knees bend)
-    const tilt = (mix3(2, 7, 12, run, spr) + mix3(1.5, 2.5, 3, run, spr) * dbl) * D * mw + 22 * D * ck;
-    const roll = -this.bank;
-    const wob = clamp(c.wobble || 0, 0, 2), lk = clamp(c.lanky || 0, 0, 1), wt = this.wt || 0, lu = wob > 0 ? (this.lurch || 0) * Math.max(mw, this.nf > 0 ? Math.sin(Math.PI * Math.min(1, this.nf / 1.6)) : 0) : 0;
-    // (wobbly: an uneven drift, side to side and fore and aft, that never repeats, plus the lurch)
-    const wn = wob > 0 ? (Math.sin(wt * 1.13) * 0.6 + Math.sin(wt * 2.71 + 2) * 0.4) * wob * mw : 0, wf = wob > 0 ? Math.sin(wt * 0.87 + 4) * Math.sin(wt * 1.9) * wob * mw : 0;
-    this.wn = wn; this.wf = wf; this.lu = lu;
-    P.pelvis.setFromAxisAngle(_Y, pYaw * (1 + 0.5 * lk)).multiply(_q.setFromAxisAngle(_Z, obl * (1 + 0.8 * wob) + roll * 0.8 + 5 * D * wn + 9 * D * lu)).multiply(_q.setFromAxisAngle(_X, tilt));
-    // side to side over the foot that's down (a waddle when heavy), into a turn, and the weight on one leg stood still
-    r.swayX = (mix3(0.022 * w.sway, 0.01, 0.006, run, spr) + 0.05 * h + 0.012 * wob) * kH * side * mw + this.bank * this.leg[0].hip.y * 0.6 - this.shift * 0.022 * cp * kH * (1 - mw)
-      + (0.03 * wn + 0.05 * lu) * kH;
-    // up and down: highest at mid-stance walking (vaulting over the leg), lowest at mid-stance running (the spring), a
-    // bit lower overall running; heavier bounces more
-    const amp = 1 + 0.7 * h + 0.7 * lk;
-    // (walking: straight from the leg, a compass's two legs: with both feet down the hips are as low as the front leg reaches, a touch of knee to spare, and over the foot
-    //  they're as high as it stands. So a long stride rises and falls further, a short quick one hardly at all, and nobody has to be hauled down to reach the floor)
-    const L = this.Lw, V = this.V, xf = Math.min(0.55 * L, 0.21 * this.vb / Math.max(0.3, this.f || 1)), top = clamp(L - V - 0.002 * kH, -0.012 * kH, 0.04 * kH), low = Math.min(top, Math.max(top - 0.045 * kH, Math.sqrt(L * L - xf * xf) - V + 0.01 * kH));
-    const bw = (top + low) * 0.5 + (top - low) * 0.5 * dbl * (0.8 + 0.2 * w.bounce) + 0.004 * kH * (w.bounce - 1) * dbl, br = (-mix3(0.035, 0.035, 0.027, 1, spr) * amp * dbl - mix3(0.03, 0.03, 0.05, 1, spr)) * kH;
-    r.bob = (bw * (1 - run) + br * run) * mw - 0.008 * kH * Math.abs(this.shift) * (1 - mw) + this.thud - 0.3 * kH * ck + this.rise * ((1 - mw) + mw * run) * (1 - ck);
-    r.jiggle = h > 0.02 ? clamp(-this.thud / kH * 6 * h, -0.25, 0.25) : 0;
-    this.upper(walking);
-  }
-  // a near fall (wobbly: see advance): the arms windmill for balance over whatever they were doing, eased in and out; stood
-  // still, the chest pitches over to the side too (walking, the lurch does that)
-  nearFall(stood) {
-    const r = this.r, P = r.pose, k = this.nf / 1.6, b = Math.sin(Math.PI * Math.min(1, k * 1.4)) ** 0.7;
-    for (let _i4 = 0, _n4 = SIDES; _i4 < _n4.length; _i4++) { const S = _n4[_i4]; const sx = S === 'L' ? 1 : -1, a = this.nf * 12 + (S === 'L' ? 0 : 2.2);
-      _q2.copy(P['uArm' + S]); r.aim('uArm' + S, sx * 0.85, 0.35 + 0.55 * Math.sin(a), 0.6 * Math.cos(a)); P['uArm' + S].copy(_q2.slerp(P['uArm' + S], b));
-      _q2.copy(P['lArm' + S]); r.aim('lArm' + S, sx * 0.7, 0.55 + 0.5 * Math.sin(a + 0.7), 0.6 * Math.cos(a + 0.7)); P['lArm' + S].copy(_q2.slerp(P['lArm' + S], b)); }
-    if (stood) P.chest.premultiply(_q.setFromAxisAngle(_Z, -(this.lurch || 0) * 7 * D * b));
-  }
-  upper(walking) {
-    const r = this.r, c = this.c, P = r.pose, run = this.run, spr = this.spr, mw = this.moveW, h = this.heavy;
-    if (mw < 0.002 && !walking) { this.curlTo(0); if (this.nf > 0) this.nearFall(true); return; }
-    const ph = this.ph, cyc = Math.cos(TAU * ph);
-    // the chest: turns against the pelvis, leans with speed (a big lean at a sprint) and into a speed-up, banks into turns
-    const w = c.walk || WALK, wk = 1 - run, sd = Math.cos(TAU * (ph - 0.28));
-    const thor = mix3(6.5 * w.chest, 10, 14, run, spr) * D * cyc * mw;
-    const wob = clamp(c.wobble || 0, 0, 2), lk = clamp(c.lanky || 0, 0, 1), wn = this.wn || 0, wf = this.wf || 0, lu = this.lu || 0;
-    // (wobbly: the chest rocks over the hips and throws the other way to catch a lurch; lanky: a slight stoop, the head
-    // poked forward, as tall people do)
-    _q.setFromAxisAngle(_Y, thor * (1 + 0.4 * lk)).multiply(_q2.setFromAxisAngle(_X, this.lean + (4 * lk * mw + 5 * wf) * D)).multiply(_qi.setFromAxisAngle(_Z, -this.bank * 0.5 - (7 * wn + 6 * lu + (1.2 + w.roll) * sd * wk * mw) * D));      // (and the shoulders dip a little over the foot that's down, against the hips)
-    const W = walking ? this.blend : mw;
-    if (W > 0.999) P.chest.copy(_q); else P.chest.slerp(_q, W);
-    // the arms: opposite to the legs (a touch behind them), out round a belly; elbows bend more the faster, most when the
-    // arm's forward (hand up by the chin at a sprint, down by the hip at the back)
-    const ca = Math.cos(TAU * (ph - mix3(-0.05, -0.15, -0.19, run, spr))),      // (the arm's furthest back as its thigh's furthest forward: late in the swing, and later the faster)
-      A = mix3(19 * w.arm, 32, 50, run, spr) * D * mw * (1 - 0.25 * h) * (1 - 0.3 * clamp(c.steady || 0, 0, 1)) * (1 + 0.25 * lk) * (wk * clamp(0.45 + 0.55 * this.vb, 0.5, 1.25) + run), mean = mix3(-5, 3, -3, run, spr) * D * mw;
-    // (THE ARM'S A WHIP, not a stick: the forearm goes a moment after the upper arm and the hand a moment after that, so the elbow's still straightening as the arm starts
-    //  forward and still bent as it starts back, and the hand trails whichever way it's going: how long after, and how far, is their own)
-    const dg = w.drag * wk + 0.02 * run, cf = Math.cos(TAU * (ph - mix3(-0.05, -0.15, -0.19, run, spr) - dg)), vh = Math.sin(TAU * (ph - mix3(-0.05, -0.15, -0.19, run, spr) - dg * 1.7)), wr = w.wrist * D * mw * wk * (1 + 0.6 * lk), HP = r.handPose;
-    // (wobbly: the arms come out from the sides for balance, most in a lurch; lanky: long loose arms, elbows barely bent)
-    const eB = mix3(w.elbow, 82, 92, run, spr) * D * (1 - 0.3 * lk), eV = mix3(w.bend, 10, 20, run, spr) * D * (1 + 0.4 * lk), ab = mix3(w.out, 12, 10, run, spr) * D + 28 * D * h + (10 * wob * mw + 30 * Math.abs(lu)) * D;
-    const st = Math.sin(thor), ct = Math.cos(thor), lean = this.lean * 0.6, sl = Math.sin(lean), cl = Math.cos(lean);
-    for (let _i5 = 0, _n5 = SIDES; _i5 < _n5.length; _i5++) { const S = _n5[_i5], uA = UPPERS[_i5], lA = FOREARMS[_i5];
-      const sx = S === 'L' ? 1 : -1, ts = mean - sx * A * ca * (sx > 0 ? w.armL : w.armR), fw = -sx * cf;
-      const el = 10 * D + (eB + eV * fw - 10 * D) * mw;
-      const sb = Math.sin(ab), cb = Math.cos(ab);
-      this.armDir(sx * sb, -cb * Math.cos(ts), cb * Math.sin(ts), st, ct, sl, cl);
-      const u0 = _v.x, u1 = _v.y, u2 = _v.z;
-      const ang = ts + el, cross = 0.18 * run * Math.max(0, fw) * mw;
-      const ho = r.handOut ? r.handOut[S] * 0.8 * (1 - 0.7 * run) : 0;      // (the hands off the hips: shoulders.js handRoom)
-      this.armDir(sx * (sb * 0.6 - cross + ho), -cb * Math.cos(ang), cb * Math.sin(ang), st, ct, sl, cl);
-      if (W > 0.999) { r.aim(uA, u0, u1, u2); r.aim(lA, _v.x, _v.y, _v.z); }
-      else { _q2.copy(P[uA]); r.aim(uA, u0, u1, u2); P[uA].copy(_q2.slerp(P[uA], W)); _q2.copy(P[lA]); r.aim(lA, _v.x, _v.y, _v.z); P[lA].copy(_q2.slerp(P[lA], W)); }
-      // (the hand: trailing behind as it goes forward, flicking on past as it comes to the end)
-      const hp = HP && HP[lA]; if (hp && wr > 0.01) { const q = P[lA]; _q2.setFromAxisAngle(_X, sx * vh * wr * W); _qi.copy(q).invert().multiply(_q2).multiply(q); hp.q.premultiply(_qi); }
-    }
-    if (this.nf > 0) this.nearFall(false);
-    // hands: relaxed walking, a loose fist running
-    this.curlTo((w.curl + (0.52 - w.curl) * run) * mw);
-    // the head stays level and looks where it's going (it's posed on its own, not carried by the chest)
-    if (walking) { const he = this.he || (this.he = { yaw: 0, pitch: 0 }), h0 = c.headExtra && c.headExtra !== he ? c.headExtra : null;
-      const y = -thor * 0.25, pt = -0.02 + 0.1 * spr * mw + 0.03 * run * mw + (0.05 * clamp(c.lanky || 0, 0, 1) + w.chin) * mw;
-      he.yaw = h0 ? (h0.yaw || 0) + (y - (h0.yaw || 0)) * W : y; he.pitch = h0 ? (h0.pitch || 0) + (pt - (h0.pitch || 0)) * W : pt; c.headExtra = he; }
-  }
-  armDir(x, y, z, st, ct, sl, cl) {
-    // carried by the chest's lean (partly) and twist
-    const y1 = y * cl - z * sl, z1 = y * sl + z * cl;
-    return _v.set(x * ct + z1 * st, y1, -x * st + z1 * ct);
-  }
-  // (anything posed after this, an emote's hands or a VR player's own fingers, sets its own curl over the top)
-  // The fingers, eased from wherever they are. Not while another player's own fingers are coming in over the network
-  // (main.js marks the frame it set them: netF): written over every frame, a tracked hand's fingers snapped. Anything
-  // posed after this (an emote's hands) sets its own curl over the top
-  curlTo(want) {
-    const hp = this.r.handPose; if (!hp || this.curlF === this.frame) return; this.curlF = this.frame;
-    for (let _i6 = 0, _n6 = FOREARMS; _i6 < _n6.length; _i6++) { const n = _n6[_i6]; const p = hp[n]; if (!p || (p.netF != null && this.r.frameNo - p.netF < 3) || (p.heldF != null && this.r.frameNo - p.heldF < 3)) continue;      // (or something's in that hand: habits.js closes it round it)
-      p.curl += (want - p.curl) * 0.15; if (p.mid != null) p.mid += (want - p.mid) * 0.15; }      // (the middle finger with the others)
-  }
-
-
-  // ---- the legs: each ankle where it should be this frame, then two-bone IK, then the foot ----
-  solve() {
-    const r = this.r, P = r.pose;
-    this.place();
-    this.bob0 = r.bob; this.solveLegs(true); this.bob1 = r.bob; this.dropFinal = this.dropNow;
-    this.sx0 = r.root.x; this.sz0 = r.root.z; this.sy0 = r.yaw; this.sw0 = r.swayX || 0; this.sh0 = r.shiftZ || 0; (this.pq0 || (this.pq0 = new THREE.Quaternion())).copy(P.pelvis);
-    // (what we wrote, to know next time if anyone's posed the legs over us)
-    for (let i = 0; i < 4; i++) this.wq[i].copy(P[LEG[i]]);
-    this.written = true;
-  }
-  // where each ankle is this frame (planted ones where they're planted, rolled; swinging ones carried with the hips)
-  place() {
-    const r = this.r, sx = (this._s || this.scales())[0], kH = this.kH;
-    const yaw = r.yaw, sy_ = Math.sin(yaw), cy_ = Math.cos(yaw);
-    // where each ankle is this frame (as drawn), and its pitch
-    for (let i = 0; i < 2; i++) {
-      const ft = this.feet[i], leg = this.leg[i];
-      if (ft.stance) {
-        const u = clamp(ft.ph / Math.max(0.05, this.duty), 0, 1);
-        let pitch = ev3(ST_PITCH, u, this.run, this.spr) * (1 - this.idleW) * Math.min(1, this.moveW * 2 + 0.3) * (1 - 0.6 * clamp(this.c.heels || 0, 0, 1)) * (1 - clamp(this.c.dress || 0, 0, 1));      // (in heels: the foot rolls much less, heel to toe; in a long dress, not at all)
-        if (this.fUp[i]) pitch += this.fUp[i] * this.idleW;
-        if (!leg.foot) pitch = clamp(ft.rigid, -0.5, 0.6);        // (no ankle in this body: the whole foot rolls as the shin tips)
-        this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, pitch, _rk);
-        // (THE HEEL COMES UP when the leg behind runs out: as far as it takes for it to reach, so the hips ride on over the ball of the foot and aren't pulled down to it)
-        if (leg.foot && u > 0.4 && this.moveW > 0.3 && !(this.c.glide && this.vx * sy_ + this.vz * cy_ < 0.7 * Math.hypot(this.vx, this.vz))) {      // (not going sideways out of a chair: there's no rolling over a foot that way)
-          const hy = this.hipAt(leg), hp = _hp, Lr = leg.LM * 0.988; let dx = (_rk.x - hp.x) / sx, dz = (_rk.z - hp.z) / sx, dy = _rk.y - hy;
-          if (dx * dx + dy * dy + dz * dz > Lr * Lr && dx * sy_ + dz * cy_ < 0) { let a = Math.max(0, pitch), b = 1.15;
-            for (let k = 0; k < 6; k++) { const q = (a + b) * 0.5; this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, q, _rk); dx = (_rk.x - hp.x) / sx; dz = (_rk.z - hp.z) / sx; dy = _rk.y - hy; if (dx * dx + dy * dy + dz * dz > Lr * Lr) a = q; else b = q; }
-            pitch = Math.max(pitch, Math.min(b, Math.max(0, ft.pitch) + 9 * (this.dtLast || 0.016))); this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, pitch, _rk); } }
-        ft.ax = _rk.x; ft.ay = _rk.y; ft.az = _rk.z; ft.pitch = pitch; ft.fyaw = ft.pyaw;
-      } else {
-        // in the air: the hip's own swing (the hip and knee curves, so it's always in reach: the heel kicks up behind, the
-        // knee drives through), carried along with the hips, eased from where it took off to where it'll land
-        const w = ft.w, s = minJerk(w);
-        const hs = leg.foot ? ev3(ST_PITCH, 0, this.run, this.spr) : clamp(ft.rigid, -0.5, 0.6);
-        this.rocker(ft, leg, ft.tx, ft.ty, ft.tz, ft.tyaw, hs, _rk);
-        const x1 = _rk.x, y1 = _rk.y, z1 = _rk.z, tr = (1 - w) * (1 - ft.phL) / Math.max(0.3, this.f);
-        this.swingPoint(ft, i, 1, _P); const o1x = x1 - _P.x - this.vx * tr, o1y = y1 - _P.y, o1z = z1 - _P.z - this.vz * tr;
-        this.swingPoint(ft, i, w, _P);
-        const out = 0.05 * this.heavy * kH * Math.sin(Math.PI * w) * ft.side;       // (round the belly)
-        ft.ax = _P.x + ft.o0x * (1 - s) + o1x * s + out * cy_ * sx;
-        ft.az = _P.z + ft.o0z * (1 - s) + o1z * s - out * sy_ * sx;
-        // (never through the floor: at least a little clearance mid-swing)
-        // (up a step it's lifted first and then put forward, down one it's put out first and then lowered: not through the edge of it)
-        const up = y1 - ft.y0, hy = Math.abs(up) < 0.05 ? s : minJerk(up > 0 ? Math.min(1, w / 0.55) : Math.max(0, (w - 0.45) / 0.55));
-        ft.ay = Math.max(_P.y + ft.o0y * (1 - s) + o1y * s, ft.y0 + up * hy + 0.035 * kH * Math.sin(Math.PI * w));
-        ft.fyaw = ft.pyaw + wrap(ft.tyaw - ft.pyaw) * s;
-      }
-    }
-  }
-  // how far each ankle is now from where it'll be stood (solveLegs brings it in as draw goes 1 to 0)
-  drawFeet() {
-    const r = this.r; this.draw = 1; this.tip0 = this.c._sit.tip || 0;
-    for (let i = 0; i < 2; i++) { const p = r.parts[i ? 'lLegR' : 'lLegL'], ft = this.feet[i], q = p.body.quaternion, b = p.body.position; _v.copy(this.leg[i].ank).sub(p.def.center).applyQuaternion(_q.set(q.x, q.y, q.z, q.w));
-      ft.dx = b.x + _v.x - ft.ax; ft.dy = b.y + _v.y - ft.ay; ft.dz = b.z + _v.z - ft.az; if (Math.hypot(ft.dx, ft.dy, ft.dz) > 0.9) this.draw = 0; }
-    // (GETTING UP FORWARDS with both feet on the floor: that's where they stand till the hips are over them. Drawn back under the hips, still over the seat, their legs went down through the bed)
-    const g = this.c.glide, sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = this.draw > 0 && !!g && (g.x - g.x0) * sn + (g.z - g.z0) * cs > 0.4 && this.feet.every(f => Math.abs(f.dy) < 0.09 && f.dx * sn + f.dz * cs > 0.1);
-    if (this.up) for (let _i7 = 0, _n7 = this.feet; _i7 < _n7.length; _i7++) { const ft = _n7[_i7]; ft.px = ft.tx = ft.ax += ft.dx; ft.pz = ft.tz = ft.az += ft.dz; ft.dx = ft.dz = 0; }
-  }
-  // two-bone IK for both legs from the ankle spots; lowers the hips if a leg can't reach (no stretched legs, no sliding)
-  solveLegs(dropOk) {
-    const r = this.r, P = r.pose, root = r.root, sx = (this._s || this.scales())[0];
-    const yaw = r.yaw, sn = Math.sin(yaw), cs = Math.cos(yaw), sz = r.shiftZ || 0, sw = r.swayX || 0;
-    const bx = root.x + sn * sz + cs * sw, bz = root.z + cs * sz - sn * sw;
-    let by = FLOOR.up + r.bob + r.rootFloor();
-    // hips and ankles in the body's own frame
-    for (let pass = 0; pass < 2; pass++) {
-      let drop = 0;
-      for (let i = 0; i < 2; i++) {
-        const ft = this.feet[i], leg = this.leg[i];
-        _H.copy(leg.hip).sub(this.pelA).applyQuaternion(P.pelvis).add(this.pelA);
-        const wx = root.x + (ft.ax - root.x) / sx - bx, wz = root.z + (ft.az - root.z) / sx - bz;
-        _T.set(wx * cs - wz * sn, ft.ay - by, wx * sn + wz * cs);
-        ft.lx = _T.x; ft.ly = _T.y; ft.lz = _T.z; ft.hx = _H.x; ft.hy = _H.y; ft.hz = _H.z;
-        if (pass === 0) ft.stretch = false;
-        // (a foot about to land counts more and more over the end of its swing, not all at once)
-        const wk = ft.stance ? 1 : sstep(0.75, 1, ft.w);
-        if (wk > 0) { const L = leg.LM * (0.992 + 0.005 * this.idleW), tx = _T.x - _H.x, tz = _T.z - _H.z, dh2 = tx * tx + tz * tz;
-          let need = dh2 < L * L ? _H.y - (_T.y + Math.sqrt(L * L - dh2)) : 0.3 * this.kH;
-          // (a planted foot that's somehow miles out of reach (another player catching up after a stall): lifted and put
-          // back down under them rather than hauling the hips down after it)
-          if (pass === 0 && ft.stance && need > (this.c.glide ? 0.035 : 0.15) * this.kH) ft.stretch = true;      // (sooner getting up out of a chair: their hips went down a foot after it first)
-          const behind = ft.stance && _T.z < _H.z;
-          if (behind) { need = Math.min(need, 0.085 * this.kH);       // (a trailing leg never drags the hips right down: it's about to lift)
-            // (and lifts a couple of frames early rather than late: near full stretch what it needs grows fast)
-            const dh = Math.sqrt(dh2) + this.vb * 0.012, nAhead = dh < L ? _H.y - (_T.y + Math.sqrt(L * L - dh * dh)) : 1;
-            if (pass === 0 && nAhead > 0.075 * this.kH) ft.stretch = true; }
-          drop = Math.max(drop, need * wk); }
-      }
-      // (lowered no faster than ~2 m/s more than last frame: a foot left far behind (another player catching up after a stall)
-      // is lifted and put down again under them, never the whole body dropping a quarter of a metre in one frame)
-      if (pass === 0) this.dropNow = 0;
-      // (and let back up no faster than ~1.2 m/s: when a stretched leg lifts off, the hips rise smoothly, never pop up)
-      if (pass === 0 && dropOk) { const dp = this.dropPrev || 0, st = this.dtLast || 0.016;
-        const d = Math.max(0, Math.min(drop, 0.3 * this.kH, dp + 2 * st + 0.004), dp - 1.2 * st - 0.002);
-        if (d > 1e-4) { this.dropNow = d; r.bob -= d; by -= d; continue; } }
-      break;
-    }
-    const dw = this.draw > 0 ? sstep(0, 1, this.draw) : 0;
-    for (let i = 0; i < 2; i++) {
-      const ft = this.feet[i], leg = this.leg[i], qU = P[LEG[i * 2]], qL = P[LEG[i * 2 + 1]];      // (the thigh's turn, the shin's: by their names in a list, not by names stuck together afresh)
-      _H.set(ft.hx, ft.hy, ft.hz); _T.set(ft.lx, ft.ly, ft.lz); if (dw) { _T.x += (ft.dx * cs - ft.dz * sn) * dw; _T.y += ft.dy * dw + 0.025 * Math.sin(Math.PI * dw); _T.z += (ft.dx * sn + ft.dz * cs) * dw; }
-      const L1 = leg.L1, L2 = leg.L2;
-      _n.subVectors(_T, _H); let d = _n.length(); if (d < 1e-6) { _n.set(0, -1, 0); d = 1e-6; } else _n.multiplyScalar(1 / d);
-      d = clamp(d, Math.abs(L1 - L2) + 1e-3, leg.LM * 0.9995);
-      const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, L1 * L1 - a * a));
-      // the knee points where the foot does (out a little round a belly)
-      const fy = (ft.fyaw - r.yaw) * (1 - dw);
-      _P.set(Math.sin(fy) + ft.side * 0.25 * this.heavy * (1 - dw), 0, Math.cos(fy));
-      _v3.copy(_P).addScaledVector(_n, -_P.dot(_n)); if (_v3.lengthSq() < 1e-6) _v3.set(0, 0, 1); _v3.normalize();
-      _K.copy(_H).addScaledVector(_n, a).addScaledVector(_v3, hh);
-      _u.subVectors(_K, _H).normalize(); _s.copy(_H).addScaledVector(_n, d).sub(_K).normalize();
-      limbQuat(qU, leg.vT, _u, _P);
-      limbQuat(qL, leg.vS, _s, _P);
-      // the foot: flat on the floor (or rolled to its pitch) whatever the shin's doing, within what an ankle can do
-      _v.copy(_Z).applyQuaternion(qL); const rigid = Math.atan2(-_v.y, Math.hypot(_v.x, _v.z)); ft.rigid = rigid;
-      if (!ft.stance) {        // in the air: the ankle points the toes after toe-off, comes back to neutral, then sets for landing
-        const hl = 1 - 0.6 * clamp(this.c.heels || 0, 0, 1), w = ft.w, hs = ev3(ST_PITCH, 0, this.run, this.spr) * hl;
-        const rel = ft.ank0 * hl * (1 - sstep(0, 0.55, w)), gw = sstep(0.6, 1, w);
-        ft.pitch = (rigid + rel) * (1 - gw) + hs * gw;
-      }
-      ft.ankRel = ft.pitch - rigid;
-      const fp = r.footPose && r.footPose[SHINS[i]];
-      if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, (this.c.dress && !ft.stance ? 0 : ft.pitch) + this.tip0 * dw));      // (a long dress: the swinging foot kept flat and pointing forward)
-        fp.q.copy(qL).invert().multiply(_F);
-        const amax = this.c.dress ? 1.6 : 0.85, ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > amax) fp.q.slerp(_qi.identity(), 1 - amax / ang); }
-    }
-  }
-  // Called by the ragdoll just before it places the body (after the walking's moved it): the legs again, from where it
-  // really is now, if nobody's posed over them. Otherwise the feet ease back to plain
-  late() {
-    const r = this.r;
-    if (this.frame !== r.frameNo || !this.written) { this.relax(); return; }
-    const eye = Gait.eye; if (eye && !(this.draw > 0)) { const ex = r.root.x - eye.x, ez = r.root.z - eye.z; if (ex * ex + ez * ez > 256) return; }
-    const P = r.pose; for (let i = 0; i < 4; i++) { const a = P[LEG[i]], b = this.wq[i]; if (a.x !== b.x || a.y !== b.y || a.z !== b.z || a.w !== b.w) { this.relax(); return; } }
-    // (nothing's moved since the legs were solved this frame (stood about, most of a crowd): they're right as they are)
-    if (r.root.x === this.sx0 && r.root.z === this.sz0 && r.yaw === this.sy0 && r.bob === this.bob1 && (r.swayX || 0) === this.sw0 && (r.shiftZ || 0) === this.sh0 && r.pose.pelvis.equals(this.pq0)) return;
-    if (r.bob === this.bob1) r.bob = this.bob0;        // (the hips' own height again, before this frame's lowering, if nobody's changed it)
-    if (this.need) this.place();       // (a swinging foot goes with the hips, which have moved on, and so does a heel that's coming up)
-    this.solveLegs(true); this.bob1 = r.bob; this.dropFinal = this.dropNow;
-    for (let i = 0; i < 4; i++) this.wq[i].copy(P[LEG[i]]);
-  }
-  owns(name) { const i = LEG.indexOf(name); if (i < 0 || !this.written || this.frame !== this.r.frameNo) return false; const a = this.r.pose[name], b = this.wq[i]; return a.x === b.x && a.y === b.y && a.z === b.z && a.w === b.w; }
-  relax() {
-    const r = this.r; if (r.swayX) r.swayX *= 0.8; if (Math.abs(r.swayX) < 1e-4) r.swayX = 0; r.jiggle = 0;
-    if (this.c.seated && !this.c.down && r.mode === 'anim' && this.c._sit) { seatFeet(this.c); return; }      // (sat down: flat on the floor)
-    if (r.footPose) for (const n in r.footPose) { const q = r.footPose[n].q; if (q.w < 0.99999) q.slerp(_qi.identity(), 0.2); }
-  }
-}
-
-// A body copied part by part from someone else's game (the host's squad on a guest's): no gait runs here, so its feet are
-// set from its shins: flat on the floor when they're down there, the ankle easing back to plain in the air
-const _qs = new THREE.Quaternion(), _qf = new THREE.Quaternion();
-export function netFeet(r) {
-  if (!r.footPose || !r.footAxes) return;
-  for (let _i8 = 0, _n8 = SHINS; _i8 < _n8.length; _i8++) { const name = _n8[_i8];
-    const fp = r.footPose[name], fa = r.footAxes[name], part = r.parts[name]; if (!fp || !fa || !part) continue;
-    const b = part.body, q = b.quaternion; _qs.set(q.x, q.y, q.z, q.w);
-    _v.copy(fa.ankle).sub(part.def.center).applyQuaternion(_qs);
-    const ay = b.position.y + _v.y, fl = FLOOR.at ? FLOOR.at(b.position.x + _v.x, b.position.z + _v.z) : 0;
-    const down = 1 - sstep(0.04, 0.12, ay - (fl + FLOOR.up + fa.ankle.y));
-    _v.copy(_Z).applyQuaternion(_qs); const yaw = Math.atan2(_v.x, _v.z);
-    _qf.setFromAxisAngle(_Y, yaw); _qf.premultiply(_q.copy(_qs).invert());          // (flat, pointing where the shin does)
-    fp.q.copy(_qi.identity()).slerp(_qf, down);
-    const ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > 0.85) fp.q.slerp(_qi.identity(), 1 - 0.85 / ang);
-  }
+export async function grow({ room, scene, list, S, N, I, step, gone }) {
+  const P = room.park; if (P) P.more = null;
+  // (her hedges are boxes on the plan: where each is, and how high, is read off them)
+  const W = []; scene.traverse(o => { if (o.isMesh && (o.userData.bag === 'laurel' || o.userData.bag === 'hedge')) W.push(o); }); const boxes = [];
+  for (const m of W) { const p = m.geometry.attributes.position, n = m.geometry.index ? 24 : 36; for (let i = 0; i + n <= p.count; i += n) { const b = new THREE.Box3(); for (let j = i; j < i + n; j++) b.expandByPoint(_p.fromBufferAttribute(p, j)); boxes.push([b.min.x, b.max.x, b.min.z, b.max.z, b.max.y, m.userData.bag]); } gone(m); }
+  const covered = (x, z, me) => boxes.some(b => b !== me && x > b[0] && x < b[1] && z > b[2] && z < b[3]);
+  for (const b of boxes) await slowly(hedge(S, N, b.slice(0, 5), b[5] === 'laurel' ? LAUREL : PRIVET, (x, z) => !covered(x, z, b)));
+  // (and the sprigs that were along the top of them)
+  const old = []; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !o.isBatchedMesh && o.geometry.attributes.color && !o.userData.stood && o.material.vertexColors) old.push(o); });
+  for (const o of old) { const p = o.geometry.attributes.position, c = o.geometry.attributes.color, I = o.geometry.index, at = I ? (i) => I.array[i] : (i) => i; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const near = boxes.filter(b => o.geometry.boundingBox.intersectsBox(new THREE.Box3(V(b[0] - 0.1, b[4] - 0.3, b[2] - 0.1), V(b[1] + 0.1, b[4] + 0.1, b[3] + 0.1)))); if (!near.length) continue; await step();
+    const drop = new Uint8Array((I ? I.count : p.count) / 3); let n = 0; for (let t = 0; t < drop.length; t++) { const i = at(t * 3); if (c.getY(i) < c.getX(i) * 1.15 || c.getY(i) < c.getZ(i) * 1.5) continue; for (const b of near) { let k = 0; for (; k < 3; k++) { const q = at(t * 3 + k), x = p.getX(q), y = p.getY(q), z = p.getZ(q); if (x < b[0] - 0.2 || x > b[1] + 0.2 || z < b[2] - 0.2 || z > b[3] + 0.2 || y > b[4] + 0.2 || y < 0.12) break; } if (k === 3) { drop[t] = 1; n++; break; } } } if (n) gone(o, 0, 0, (t) => !drop[t]); }
+  for (const { s, m } of list) { await step(); m.decompose(_p, _q, _s); reseed(_p.x * 311 + _p.z * 97 + 3); const q = _q.clone(), M = m.clone(); GROW[s.id](S, N, { s, room, at: _p.clone(), k: _s.y, to: (x, y, z) => V(x, y, z).applyMatrix4(M), dir: (x, y, z) => V(x, y, z).applyQuaternion(q) }, I); }
+  await step(); fern(scene, I, gone); await step();
+  const lawn = await slowly(ground(room, scene, boxes)); await slowly(edges(N, lawn.G, boxes, room));
+  // (and one of each of the kinds there are along the rest of the park's roads)
+  const lone = {}; for (const id of ['op-palm-1', 'op-palm-2', 'op-baytree', 'op-rose', 'op-planter', 'statue-planter']) { await step(); const B = lone[id] = new Bed(); reseed(id.length * 77 + 5); GROW[id](B, B, { at: V(0, 0, 0), k: 1, to: V, dir: V }, B); }
+  await step(); lone.posy = clump(); lone.tuft = rough();
+  if (P && P.more && P.wood) await slowly(P.treesBit(P.wood));
+  return { light: LIGHT, lawn, lone, back: () => { if (P && P.more) { P.more = null; if (P.wood) P.trees(P.wood); } if (P) P.ownGrass = false; }, sunny: SUNNY, sky: scene.getObjectByName('the sky, out of doors'), uniforms: daylight(SUN, [1.43, 1.57, 1.86], [0.86, 0.74, 0.54], LONG.uniforms) };
 }
