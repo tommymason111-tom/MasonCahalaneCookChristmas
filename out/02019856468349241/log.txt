@@ -1,0 +1,36 @@
+z6 2s never answered: joan.lo.tex
+z6 2s never answered: joan.glb
+z6 9s   says gave up on joan.lo.tex
+z6 9s   says gave up on joan.glb
+z6 10s never answered: joan.lo.tex
+z6 10s never answered: joan.glb
+z6 17s   says gave up on joan.lo.tex
+z6 17s   says gave up on joan.glb
+z6 18s never answered: joan.lo.tex
+z6 18s never answered: joan.glb
+z6 25s   says gave up on joan.lo.tex
+z6 25s   says gave up on joan.glb
+z6 27s never answered: joan.lo.tex
+z6 27s never answered: joan.glb
+z6 32s   says the door: open without waiting any longer for people
+z6 34s   says gave up on joan.lo.tex
+z6 34s   says gave up on joan.glb
+z6 35s karen:tewkes:hangry (got ready: sandybay): IN after 22.5 s, 7 there; 0 shaders
+z6 35s    bulbs: 0:0 1037:0.29 1138:0.3 1226:0.42 1874:0.6 18278:0.81 20917:0.96 22252:1
+z6 35s    CARD-play -5611 | atlas -4255 | spawns -4100 | photos -3875 | CARD-karen -3793 | CARD-tewkes -2110 | changed -1947 | put-away -1937 | cleared -1800 | begun -1799 | files -1299 | level -1276 | CARD-hangry -506 | go -335 | atlas 1018 | spawns 1156 | photos 1191 | light 1834 | warmup 1834 | family-ahead 1835 | details 1835 | compiled 2351 | linked 2382 | warm-tex 2384 | warm-refl 4220 | warm-geo 4220 | warm-frame 7423 | made 18222 | waiting 18222 | chosen 18222 | family 18229 | in-lisa 18235 | in-tommy 18237 | in-charli 18246 | in-paul 18259 | in-michael 18260 | in-sophie 18261 | in-jimmy 18263 | in-joan 18267 | ready 19983 | ready 19994 | left-done 20042 | walls 20235 | sent 20901 | nearly 22432 | rehearsed 22432 | vr-frame 22439
+z6 37s   says ready-made pictures Error: gone quiet: ./assets/family/astc/joan.lo.tex
+    at http://localhost:40739/js/line.js?v=cd49f8177c:46:266
+z6 37s never answered: joan.glb
+z6 38s    3 s later: 7 there, all in: false
+z6 38s PROBLEMS 14 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning gave up on joan.lo.tex
+   warning gave up on joan.glb
+   warning tubs Error: called off
+    at CALLED_OFF (http://localhost:40739/js/pace.js?v=6b4f3e4249:35:43)
+    at turn (http://localhost:40739/js/pace.js?v=6b4f3e4249:36:153)
+    at async step (http://localhost:40739/js/pace.js?v=6
+   warning the house: on without waiting for joan
+   warning the door: open without waiting any longer for people
+   warning ready-made pictures Error: gone quiet: ./assets/family/astc/joan.lo.tex
+    at http://localhost:40739/js/line.js?v=cd49f8177c:46:266
