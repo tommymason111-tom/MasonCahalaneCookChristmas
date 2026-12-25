@@ -1,4 +1,0 @@
-sm1 40s ERR SyntaxError: Unexpected token 'const'
-sm1 280s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-sm1 280s PROBLEMS 2 PAGEERR Unexpected token 'const'
-   page error
