@@ -1,0 +1,15 @@
+livequest 44s full 240
+livequest 44s {"most":"6 samplers "}
+livequest 44s in
+livequest 51s street 7423 draws 148 triangles 244367
+livequest 53s streetw 1449 draws 145 triangles 229599
+livequest 60s front 7643 draws 367 triangles 1020403
+livequest 62s fronte 1690 draws 372 triangles 1034091
+livequest 63s garden 1381 draws 173 triangles 438645
+livequest 65s gardenh 1613 draws 368 triangles 979870
+livequest 67s win 1666 draws 174 triangles 464561
+livequest 69s spruce 2058 draws 293 triangles 879063
+livequest 70s kerb 1478 draws 233 triangles 605420
+livequest 72s kerbl 1297 draws 171 triangles 293130
+livequest 73s bed 1803 draws 138 triangles 236088
+livequest 73s PROBLEMS 1 warning sharper: strips could not be checked
