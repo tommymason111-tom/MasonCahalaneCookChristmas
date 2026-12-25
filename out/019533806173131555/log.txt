@@ -20,3 +20,14 @@ Pe6r3b 102s    choosing: 121 pictures, gap middle 38 1in20 111 worst 238, over 5
 Pe6r3b 102s    lights: 719 pictures, gap middle 46 1in20 142 worst 563, over 50: 319 over 100: 82; own middle 4.4
 Pe6r3b 102s    house: 23 pictures, gap middle 117 1in20 192 worst 230, over 50: 23 over 100: 20; own middle 73.7
 Pe6r3b 102s    own in the house, each half second: 105.2 53.4 71.8 70.2 100.3 73.7
+Pe6r3b 171s NEW karen:sandybay:hangry: button at 3 s, title 0 ms, last card at 5412; IN 55474 ms after the last card, 8 there
+Pe6r3b 171s    TITLE: 1 ms, fair -2 (ran 0, stood in line 3; graphics ran 1, in line 0)
+Pe6r3b 171s    CARDS: 5363 ms, fair 4155 (ran 3919, stood in line 1208; graphics ran 2908, in line 1765)
+Pe6r3b 171s    AFTER THE LAST: 55483 ms, fair 33991 (ran 31125, stood in line 21492; graphics ran 24814, in line 29028)
+Pe6r3b 171s    FIRST SECONDS: 3358 ms, fair 2475 (ran 2298, stood in line 883; graphics ran 431, in line 748)
+Pe6r3b 171s    164 shaders; early 100
+Pe6r3b 171s    marks: menu-done -2996, models-in -2990, hall -2873, hall-made -2531, level -1318, hall-hands -741, hall-up -161, vr-click 30, vr-session 39, hall-all 58, go 4671, atlas 14185, spawns 15170, photos 15830, light 23246, warmup 23246, family-ahead 23249, details 23280, warm-tex 25716, warm-refl 43632, warm-geo 43632, warm-frame 47830, made 47963, waiting 47964, chosen 47964, family 47976, in-joan 47981, in-lisa 48125, in-tommy 48236, in-charli 50056, in-paul 50589, in-michael 50590, in-sophie 50590, in-jimmy 50603, photos-late 50976, all-in 51119, ready 51126, ready 51144, left-done 52033, walls 54452, sent 56203, nearly 60601, rehearsed 60602, vr-frame 60615
+Pe6r3b 171s    choosing: 125 pictures, gap middle 34 1in20 98 worst 326, over 50: 32 over 100: 6; own middle 5.0
+Pe6r3b 171s    lights: 849 pictures, gap middle 54 1in20 145 worst 369, over 50: 487 over 100: 117; own middle 5.7
+Pe6r3b 171s    house: 24 pictures, gap middle 123 1in20 182 worst 273, over 50: 24 over 100: 17; own middle 77.6
+Pe6r3b 171s    own in the house, each half second: 66.5 86.3 87.3 84.8 87.9 69.5
