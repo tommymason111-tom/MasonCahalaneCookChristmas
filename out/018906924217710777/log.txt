@@ -1,0 +1,3 @@
+ABold1 33s first load: most 1211 MB at 6.2s (page 528, gpu 510, net 70, browser 88); page alone most 555, gpu 510; at the end 1211 (page 528)
+ABold1 33s first play: most 3538 MB at 19.5s (page 995, gpu 2159, net 76, browser 293); page alone most 1014, gpu 2378; at the end 3523 (page 778)
+ABold1 33s ready 6333 all in 7673
