@@ -1,0 +1,2 @@
+csg2 8s SAYS sharper: strips could not be checked
+csg2 94s new medium {"suit":0,"bad guy":0,"army":0.9,"five":1.3,"all warmed":33.8} ALL 55/s usual 19.5 1in20 33.2 1in100 43.5 worst 62 66 66 | over 25 ms: 1131, over 40: 65 | 0-15s: 54/s usual 19.7 1in20 36.0 1in100 51.3 worst 60 61 62 | 15-30s: 54/s usual 19.6 1in20 33.5 1in100 41.2 worst 54 55 66 | 30-45s: 54/s usual 20.1 1in20 33.4 1in100 42.9 worst 55 60 66 | 45-60s: 55/s usual 19.7 1in20 33.9 1in100 41.8 worst 47 48 57 | 60-75s: 56/s usual 19.2 1in20 31.4 1in100 39.4 worst 44 45 51
