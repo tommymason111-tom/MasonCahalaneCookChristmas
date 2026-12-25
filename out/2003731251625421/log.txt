@@ -1,1 +1,5 @@
 a20.3 16s in {"little":[true,0,102,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":161}
+a20.3 49s h along draws 481 triangles 2214798 mid 485,2236800 {"walls":630,"near":48,"from":36,"asked":296,"hid":62,"ready":true}
+a20.3 49s v along draws 339 triangles 1015875 
+a20.3 67s h sheds draws 373 triangles 1218526 mid 373,1218526 {"walls":630,"near":48,"from":36,"asked":205,"hid":24,"ready":true}
+a20.3 67s v sheds draws 217 triangles 637102 
