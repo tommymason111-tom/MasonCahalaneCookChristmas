@@ -1,5 +1,0 @@
-tlFx 24s {"before":false,"got":true,"near":true,"d":2.4040798641734598,"keep":true}
-tlFx 31s {"out":["quiz"],"pictures":434,"painted":92,"sent":91,"both":0,"paintMs":[8.6,0.4],"otherMs":[5.8,0]}
-tlFx 39s {"n":20697,"worst":["32 0 1 drizzle 7.5 ","10.1 0 1 ghosts 0.3 cut","9.1 0 1 morning 18.7 ","8.6 0 1 space 3.1 ","8.2 0 1 darts 14.4 ","7.9 0 1 clean 0.3 cut","7.7 0 1 sitcom 0.3 cut","7.4 0 1 attic 0.3 cut","7.3 0 0 queues 1.6 ","7.1 0 1 space 1.6 "],"p99":1,"p95":0.2,"mean":0.063}
-tlFx 39s errors 1
-tlFx 39s PROBLEMS 1 warning sharper: strips could not be checked

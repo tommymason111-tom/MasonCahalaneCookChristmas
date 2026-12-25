@@ -1,0 +1,12 @@
+st_hands 33s in {"held":["left:turkeyleg","right:choc"],"look":[{"side":"left","up":true,"m":["MeshStandardMaterial#20:9043","MeshStandardMaterial#21:1040","MeshStandardMaterial#627:560","MeshStandardMaterial#628:0","MeshStandardMaterial#628:56","MeshBasicMaterial#629:26","MeshBasicMaterial#630:2"]},{"side":"right","up":true,"m":["MeshStandardMaterial#24:9043","MeshStandardMaterial#25:1040"]}]}
+st_hands 56s mighty {"on":null,"held":["left:turkeyleg","right:choc"],"look":[{"side":"left","up":true,"m":["MeshStandardMaterial#20:9043","MeshStandardMaterial#21:1040","MeshStandardMaterial#627:560","MeshStandardMaterial#628:0","MeshStandardMaterial#628:56","MeshBasicMaterial#629:26","MeshBasicMaterial#630:2"]},{"side":"right","up":true,"m":["MeshStandardMaterial#24:9043","MeshStandardMaterial#25:1040"]}]}
+st_hands 71s tinsel {"on":"tinsel","held":["left:turkeyleg","right:choc"],"look":[{"side":"left","up":true,"m":["suit: hand#773:9043","MeshStandardMaterial#627:560","MeshStandardMaterial#628:0","MeshStandardMaterial#628:56","MeshBasicMaterial#629:26","MeshBasicMaterial#630:2","suit: arm#774:4672"]},{"side":"right","up":true,"m":["suit: hand#773:9043","suit: arm#774:4672"]}]}
+st_hands 75s snow {"on":"snow","held":["left:turkeyleg","right:choc"],"look":[{"side":"left","up":true,"m":["suit: his own hand#803:9043","MeshStandardMaterial#627:560","MeshStandardMaterial#628:0","MeshStandardMaterial#628:56","MeshBasicMaterial#629:26","MeshBasicMaterial#630:2","suit: arm#802:2024"]},{"side":"right","up":true,"m":["suit: his own hand#804:9043","suit: arm#802:2024"]}]}
+st_hands 78s sunny {"on":"sunny","held":["left:turkeyleg","right:choc"],"look":[{"side":"left","up":true,"m":["suit: hand#834:9043","MeshStandardMaterial#627:560","MeshStandardMaterial#628:0","MeshStandardMaterial#628:56","MeshBasicMaterial#629:26","MeshBasicMaterial#630:2","suit: arm#835:2128"]},{"side":"right","up":true,"m":["suit: hand#834:9043","suit: arm#835:2128"]}]}
+st_hands 78s off {"on":null,"held":["left:turkeyleg","right:choc"],"same":true,"look":""}
+st_hands 81s again tinsel ok {"on":null,"bare":true,"a":"","left":["hero: specks","hero: rings","hero: light and wind","hero: the trunk"]}
+st_hands 93s FAILED page.evaluate: TypeError: Cannot set properties of null (setting 'textContent')
+    at Hud.toast (http://localhost:36019/js/xmas/hud.js?v=455078213e:62:46)
+    at hud.toast (http://localhost:36019/js/xmas/details_more2.js?v=48be62d2c6:131:41)
+    at Hud.tip (http://localhost:36019/js/xmas/hud.js?v=4
+st_hands 93s no errors
