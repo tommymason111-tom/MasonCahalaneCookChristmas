@@ -1,0 +1,2 @@
+pl_vb_t 6s views car kitchen kitchen2 lounge door garden
+pl_vb_t 6s no errors
