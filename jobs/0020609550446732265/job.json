@@ -1,1 +1,0 @@
-{"id": "0020609550446732265", "root": "/dev/shm/j2101", "script": "thg/t_smoke.js", "args": ["NsquestS", "sandybay", "roam"], "TO": 330, "env": {"DEV": "quest"}}
