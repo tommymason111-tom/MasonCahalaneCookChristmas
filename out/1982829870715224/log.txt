@@ -1,4 +1,0 @@
-pcL3 38s run: 1
-pcL3 49s a draws 140 triangles 586635 listed 298
-pcL3 49s memory {"geometries":383,"textures":246}
-pcL3 49s PROBLEMS 2 warning sharper: strips could not be checked
