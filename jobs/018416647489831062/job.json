@@ -1,0 +1,1 @@
+{"id": "018416647489831062", "root": "/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/light", "script": "thg/t_py.js", "args": ["lk_l4", "lk_l4", "tools/light/bake.py", "look", "tewkes", "sky,sun", "40", "@OUT/l4.png", "-4.9", "1.6", "-10", "-7.6", "0.95", "-13.4", "80"], "TO": 1500, "env": {"SLOW": "3", "DEV": "pc"}}
