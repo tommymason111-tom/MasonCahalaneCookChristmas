@@ -1,0 +1,4 @@
+m2 74s trolley [[1,"throw",0.48,"idle","",0,0,""],[1.4,"throw",0.88,"idle","",0,0,"f:cereal"],[1.8,"throw",0.37,"idle","",0,0,"f:cereal"],[2.3,"throw",0.87,"idle","",0,1,"l:cereal f:loaf"]]
+m2 74s trolley {"took":5.5,"left":[0,0],"shown":0,"after":[["lisa","walk",true,"sit",false,false]]}
+m2 82s FAILED page.evaluate: Target crashed 
+m2 82s PROBLEMS 1 CRASH
