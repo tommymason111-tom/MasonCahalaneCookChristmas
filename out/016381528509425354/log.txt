@@ -1,0 +1,9 @@
+ld_s20 31s first sandybay 20 Mbps page 3303 ready 17214 in 24657 | MB before ready 1.9 files 250 to in 0.0 after 0.0 | busy before ready 2781 to in 193 worst 894 q null
+ld_s20 31s  times []
+ld_s20 31s  before ready: js 208 files 1.88; other 2 files 0.00; photos 3 files 0.00; voices 1 files 0.00; teddy 2 files 0.00; things 6 files 0.00; ready packs 5 files 0.00; surfaces 2 files 0.00; park 8 files 0.00; family 11 files 0.00; hands 2 files 0.00
+ld_s20 31s  biggest: 1.31 build/three.module.js @185; 0.35 dist/cannon-es.js @185; 0.11 loaders/GLTFLoader.js @183; 0.03 meshoptimizer@0.22.0/meshopt_simplifier.module.js @3118; 0.03 utils/BufferGeometryUtils.js @185; 0.02 libs/meshopt_decoder.module.js @185; 0.01 objects/Sky.js @185; 0.00 geometries/RoundedBoxGeometry.js @185; 0.00 webxr/XRHandMeshModel.js @472; 0.00 webxr/XRHandPrimitiveModel.js @469; 0.00 webxr/XRHandModelFactory.js @182; 0.00 index.html @63; 0.00 xmas/blackbox.js @185; 0.00 xmas/fingermarks.js @186
+ld_s20 55s second sandybay 20 Mbps page 3631 ready 15852 in 18413 | MB before ready 1.9 files 248 to in 0.0 after 0.0 | busy before ready 2348 to in 134 worst 1106 q null
+ld_s20 55s  times []
+ld_s20 55s  before ready: js 208 files 1.88; other 2 files 0.00; photos 3 files 0.00; voices 1 files 0.00; teddy 2 files 0.00; things 6 files 0.00; surfaces 2 files 0.00; park 8 files 0.00; family 13 files 0.00; hands 2 files 0.00; faces 1 files 0.00
+ld_s20 55s  biggest: 1.31 build/three.module.js @401; 0.35 dist/cannon-es.js @401; 0.11 loaders/GLTFLoader.js @401; 0.03 meshoptimizer@0.22.0/meshopt_simplifier.module.js @3368; 0.03 utils/BufferGeometryUtils.js @401; 0.02 libs/meshopt_decoder.module.js @401; 0.01 objects/Sky.js @401; 0.00 geometries/RoundedBoxGeometry.js @401; 0.00 webxr/XRHandMeshModel.js @745; 0.00 webxr/XRHandPrimitiveModel.js @738; 0.00 webxr/XRHandModelFactory.js @401; 0.00 index.html @62; 0.00 xmas/fingermarks.js @431; 0.00 xmas/blackbox.js @431
+ld_s20 55s no errors
