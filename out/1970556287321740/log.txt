@@ -1,6 +1,0 @@
-sbpack 0s python there after 0 s, cores 4
-sbpack 2s [pack] Traceback (most recent call last): /   File "/tmp/far/root0/tools/things/pack.py", line 80, in <module> /     if __name__ == '__main__': main() /                                ~~~~^^ /   File "/tmp/far/root0/tools/things/pack.py", line 39, in main /     os.makedirs(OUT, exist_ok=True); src = os.path.join(WORK, 'out'); ids = sorted(f[:-4] for f in os.listdir(src) if f.endswith('.npz')); where = {}; [where.setdefault(i, set()).add(s) for s, l in SETS.items() if s != 'skip' for i in l]; where = {i: {'both'} if 'both' in s else s for i, s in where.items()}      # (one that's on each house's list goes in each one's file: the parked cars) /                                                                                                    ~~~~~~~~~~^^^^^ / FileNotFoundError: [Errno 2] No such file or directory: '/tmp/far/root0/tools/things/work/out' /  2 s
-[notice] A new release of pip is available: 26.3 -> 26.3.1
-[notice] To update, run: /tmp/pyfar/bin/python -m pip install --upgrade pip
-sbpack 2s done in 2 s
-sbpack 2s no errors
