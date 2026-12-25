@@ -1,0 +1,2 @@
+sharequest 12s pairs hettie+queenie ivy+olive len+clive harold+cyril marge+pearl norman+reg
+sharequest 15s {"id":"hettie then queenie","when":"at once","same":true,"kind":"packed","left":0,"onchip":true,"err":null,"after":0}
