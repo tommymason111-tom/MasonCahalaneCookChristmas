@@ -2,6 +2,7 @@
 // some of them a twentieth of a second long.
 //   await sum('open', { zip })     a suit's .geo file (a Blob) -> { J, P, nm, uv, ex, ix, si, sw, arms: [left, right] or null }
 //   await sum('strong', hand)               a hand and where its joints are (suit.js strongGeo) -> { a, na, b, nb }: how it looks stronger, and what a fist adds
+//   await sum('lump')                      -> { D }: the picture of a lump of smoke
 //   sumNow('strong', hand)                  the same this instant, here
 // (no workers to be had, or one that's gone wrong? Done here)
 function BENCH() {
@@ -19,6 +20,14 @@ function BENCH() {
   const arm = (s, L, P, nm, uv, ex) => { const seen = new Map(), I = [], p = [], N = [], T = [], R = []; for (let i = 0; i < L.length; i += 3) for (const c of s > 0 ? [0, 1, 2] : [0, 2, 1]) { const w = L[i + c]; let k = seen.get(w); if (k == null) { seen.set(w, k = p.length / 3); p.push(s * P[w * 3], P[w * 3 + 2], -P[w * 3 + 1]); N.push(s * nm[w * 4], nm[w * 4 + 2], -nm[w * 4 + 1], 0); T.push(uv[w * 2], uv[w * 2 + 1]); R.push(ex[w * 4] < -0.5 ? (s > 0 ? 1 : 2) : 0); } I.push(k); }
     const { U, elb, up } = rest(s, p, N, T, R, I); return { p: new Float32Array(p), N: new Int8Array(N), T: new Uint16Array(T), R: new Float32Array(R), U: new Float32Array(U), I: p.length / 3 < 65536 ? new Uint16Array(I) : new Uint32Array(I), elb, up }; };
   return {
+    // (a lump of JimCrawler's smoke: snow_look.js says what's in it)
+    lump() {
+      const n = 160, im = { data: new Uint8ClampedArray(n * n * 4) }, B = []; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * 0.36, k = 0.055 + r() * 0.085 + (0.36 - d) * 0.16; B.push([0.5 + Math.cos(a) * d, 0.5 + Math.sin(a) * d, k, (0.36 - d) * 0.55 + r() * 0.06]); }
+      for (let y = 0; y < n; y++) { for (let x = 0; x < n; x++) { const u = (x + 0.5) / n, v = 1 - (y + 0.5) / n; let nx = 0, ny = 0, w = 0, top = 0, thick = 0; for (const [bx, by, br, bz] of B) { const dx = (u - bx) / br, dy = (v - by) / br, q = 1 - dx * dx - dy * dy; if (q <= 0) continue; const z = bz + Math.sqrt(q) * br, k = Math.exp(z * 46); nx += dx * k; ny += dy * k; w += k; top = Math.max(top, z); thick += (1 - thick) * Math.min(1, q * 1.5) * 0.8; }
+        const o = (y * n + x) * 4, e = Math.max(0, 1 - Math.hypot(u - 0.5, v - 0.5) * 2.03); im.data[o] = 127.5 + 127 * (w ? nx / w : 0); im.data[o + 1] = 127.5 + 127 * (w ? ny / w : 0); im.data[o + 2] = 255 * Math.min(1, top / 0.36); im.data[o + 3] = 255 * Math.min(1, thick * Math.min(1, e * 4)); } }
+      // (where there's none of it, it still faces you: or the edges come out dark)
+      for (let i = 0; i < n * n; i++) if (im.data[i * 4 + 3] < 2) im.data[i * 4 + 3] = 1;
+      return { D: im.data }; },
     async open({ zip }) {
       const buf = await new Response(zip.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), l = new DataView(buf).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, l))), o = 4 + l, n = J.n, at = J.at, A = (C, k, c, L = n) => new C(buf.slice(o + at[k], o + at[k] + L * c * C.BYTES_PER_ELEMENT));
       const q = A(Uint16Array, 'pos', 3), P = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) { const c = i % 3; P[i] = J.lo[c] + q[i] / 65535 * (J.hi[c] - J.lo[c]); } const nm = A(Int8Array, 'nrm', 4), uv = A(Uint16Array, 'uv', 2), ex = A(Float32Array, 'ex', 4), all = A(n < 65536 ? Uint16Array : Uint32Array, 'ix', 3, J.tris), L = all.subarray(J.cut);
