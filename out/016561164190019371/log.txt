@@ -1,0 +1,2 @@
+fz_4 17s console sharper: strips could not be checked
+fz_4 37s up {"state":"here","ms":21059,"worst":44.4,"over40":1,"head":1.62}

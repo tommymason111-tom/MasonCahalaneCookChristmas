@@ -1,5 +1,0 @@
-ro_quest 55s ok 2 m/s Barry: hit at 2.0/2.4, 0.4 m up, 1.5 m along, deepest in the car 0.00, up again after 4.5 s, car went 2.5 m; worst 110 ms; said ["Merry Christmas! Mind the bumps!","I was mid-STEP!","up"]
-ro_quest 55s ok 6 m/s Dot: hit at 6.0/2.4, 0.4 m up, 10.2 m along, deepest in the car 0.00, up again after 5.8 s, car went 12.5 m; worst 32 ms; said ["OVERTAKE, then!","up"]
-ro_quest 55s ok 10 m/s Barry: hit at 10.0/2.4, 0.6 m up, 21.4 m along, deepest in the car 0.00, up again after 6.7 s, car went 27.7 m; worst 14 ms; said ["I was mid-STEP!","up"]
-ro_quest 55s ok 13.4 m/s Dot: hit at 13.4/2.4, 0.7 m up, 28.8 m along, deepest in the car 0.00, up again after 6.6 s, car went 50.5 m; worst 21 ms; said ["OVERTAKE, then!","up"]
-ro_quest 55s no errors
