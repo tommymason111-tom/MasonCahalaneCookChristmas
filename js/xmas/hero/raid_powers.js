@@ -152,7 +152,9 @@ export class Powers {
       if (H.xr) for (const h of H.hands) { this.wait[h.i] -= dt; if (!h.here || h.full || h.strong || this.wait[h.i] > 0) continue; const s = h.vel.length(); if (s < (h.fist ? 1.7 : 3)) continue;      // (not just reaching for it)
         const n = F.near(h.palm, 0.17); if (!n || !n.f || !this.live(n.f) || this.mind(n.f).st === 'held') continue; this.wait[h.i] = 0.35; H.buzz(h, 1, 100); this.punch(n.f, n.part, n.point, _c.copy(h.vel).divideScalar(s), clamp(s / (this.strong() ? 2.6 : 3.4), 0.6, 1.9)); H.did(this.strong() ? 'punch' : 'hit'); }
       // going fast enough, he's a cannonball
-      const sp = B.vel.length(); if (sp > 6.2 && B.air !== 'walk') { _d.copy(B.vel).divideScalar(sp); _a.copy(B.pos).setY(B.pos.y + 0.9).addScaledVector(_d, 0.5 + sp * dt * 0.5); const n = F.near(_a, 0.95 + sp * dt * 0.5); if (n && n.f && this.live(n.f)) { for (const h of H.hands) H.buzz(h, 1, 160); this.punch(n.f, n.part, n.point, _d, sp > 9 ? 3 : 1.7); H.say('raid.ram'); } }
+      const sv = B.vel.length(), sp = this.sp = Math.max(sv, (this.sp || 0) - 26 * dt); if (sp > 6.2 && sv > 2.5 && B.air !== 'walk') { _d.copy(B.vel).divideScalar(sv); _a.copy(B.pos).setY(B.pos.y + 0.9).addScaledVector(_d, 0.5 + sp * dt * 0.5); const n = F.near(_a, 0.95 + sp * dt * 0.5); if (n && n.f && this.live(n.f)) { for (const h of H.hands) H.buzz(h, 1, 160); this.punch(n.f, n.part, n.point, _d, sp > 9 ? 3 : 1.7); H.say('raid.ram'); } }
+      // a ball of light that's near enough: that'll do
+      const W = H.who; if (W && W.balls && W.bloom) for (const b of W.balls) if (b.on && b.t > 0.04) { const n = F.near(b.p, 0.7); if (n && n.f && this.live(n.f)) { b.on = false; W.bloom(b.p, UP, b.k); } }
       // a car coming
       const C = H.smash && H.smash.cars; if (C) { for (const w of C.L) if (w.fly && !w.lay && w.o) this.lump(w.o.x, w.o.z, (w.o.up || 0) + 0.8, w.vx, w.vz, 2.1); for (const q of C.props.flying) if (q.m && q.m.p) this.lump(q.m.p.x, q.m.p.z, q.m.p.y, q.m.v.x, q.m.v.z, 1.1); } }
     this.point(dt); }
