@@ -47,7 +47,7 @@ export class GlassLive {
   constructor(g) {
     this.g = g; this.dead = false; this.root = new THREE.Group(); this.root.name = 'in the mirror'; this.root.userData.live = true; this.root.visible = false; this.root.matrixAutoUpdate = false; g.scene.add(this.root);
     this.U = { mgN: { value: v3() }, mgC: { value: v3() }, mgA: { value: v3() }, mgR: { value: Array.from({ length: DOORS }, () => new THREE.Vector4(0, 0, -1, -1)) }, mgO: { value: new THREE.Vector4() }, mgLo: { value: Array.from({ length: BITS }, () => new THREE.Vector4()) }, mgHi: { value: Array.from({ length: BITS }, () => v3()) }, mgB: { value: 0 } };
-    this.mats = new Map(); this.twins = new Map(); this.panes = null; this.on = null; this.me = null; this.t = 0; this.lookT = 0; this.who = []; this.spent = 0; this.tris = 0; NOW = this;
+    this.mats = new Map(); this.twins = new Map(); this.panes = null; this.on = null; this.me = null; this.t = 0; this.lookT = 0; this.who = []; this.spent = 0; this.tris = 0; this.wait = 1.5; NOW = this;
     this.ahead().catch(e => console.warn('mirror', e));
   }
 
@@ -97,6 +97,11 @@ export class GlassLive {
       { const d = Math.sqrt(dd); if (d > R && Math.acos(Math.max(-1, Math.min(1, -_a.dot(F) / d))) - Math.asin(R / d) > wide) continue; } const q = p.hw * p.hh * (d0 + 0.2) / Math.pow(dd + 0.05, 1.5) * (this.on === p.name ? 1.6 : 1); if (q > bs) { bs = q; best = p; } }
     return best; }
 
+  // a suit's gone on (or come off), and there's no mirror about: a moment later, whoever you are in the glass gets changed too, and it's sent to the chip, so it's all done by the time you go and look
+  dressed(dt) { const me = this.me, H = this.g.hero, S = H && H.on && H.suit && H.suit.S ? H.suit : null, id = S ? S.id : null; if (me.wearing === id || this.changing) { this.wait = 1.5; return; } if (me.wearing == null && id == null) return; if ((this.wait -= dt) > 0) return; this.changing = true; this.change().catch(() => {}).then(() => { this.changing = false; }); }
+  async change() { const me = this.me; me.suit(); const D = me.rag.suited, t = D && this.twin(D.k, me); if (!t || t.userData.ok) return; if (!t.userData.asked) this.ok(t); for (let i = 0; i < 600 && !t.userData.ok && !this.dead; i++) await picture(); if (this.dead || this.on || !t.userData.ok || t.userData.src !== D.k) return;
+    for (const r of this.U.mgR.value) r.set(0, 0, -1, -1); this.sending = t.visible = this.root.visible = true; await picture(); await picture(); this.sending = false; if (this.dead) return; if (!this.on) { t.visible = false; this.root.visible = false; } }
+
   // ---------------- the people ----------------
   // what somebody's drawn with, turned over: their own skin (whatever's been done to it), and TURN on the end
   skin(src) {
@@ -121,7 +126,7 @@ export class GlassLive {
 
   update(dt) {
     if (!this.me || this.sending || this.dead) return; const t0 = performance.now(), me = this.me, g = this.g; this.t += dt; me.watch(dt);
-    const p = this.ready ? this.choose(me.eye) : null; if (!p) { if (this.on) { this.on = null; this.root.visible = false; for (const t of this.now) t.visible = false; } this.spent = 0; return; }
+    const p = this.ready ? this.choose(me.eye) : null; if (!p) { if (this.on) { this.on = null; this.root.visible = false; for (const t of this.now) t.visible = false; } this.spent = 0; if (this.ready) this.dressed(dt); return; }
     if (this.on !== p.name) { if (!this.on) me.reset(); this.on = p.name; this.lookT = 0; }
     // the glass: its panes, all in the one go
     const U = this.U, N = p.N, C = U.mgC.value; U.mgN.value.copy(N); U.mgA.value.copy(p.ax); let front = -1e9, n = 0; const L = this.panes; for (const q of L) if (q.name === p.name) { this.place(q); q.d = q.c.dot(N); if (Math.abs(q.d - p.c.dot(N)) < 0.12) front = Math.max(front, q.d); }
@@ -130,13 +135,14 @@ export class GlassLive {
     me.update(Math.min(dt, 0.06)); me.drawnAt.copy(me.rag.root).multiplyScalar(me.s); this.away = 2 * _a.subVectors(me.eye, C).dot(N); me.drawnAt.addScaledVector(N, -this.away);      // (how far off you look)
     // who else: whoever's in the room with it, and would show
     if ((this.lookT -= dt) <= 0 || !this.list) { this.lookT = 0.2; this.list = this.others(p, C, N, me.eye); this.stale = true; this.between(p, C, N, me); }
-    if (this.stale || (this.held !== this.holding())) { this.stale = false; this.held = this.holding(); this.seen++; for (const t of this.now) t.visible = false; this.now.length = 0; this.gather(me, me.hold); this.hands(me); for (const c of this.list) this.person(c); this.tidy(); this.share(); }
+    if (this.stale || this.held !== this.holding() || this.suit !== me.rag.suited) { this.suit = me.rag.suited; this.stale = false; this.held = this.holding(); this.seen++; for (const t of this.now) t.visible = false; this.now.length = 0; this.gather(me, me.hold); this.hands(me); for (const c of this.list) this.person(c); this.tidy(); this.share(); }
     let tris = 0; for (const t of this.now) { const D = t.userData, s = D.src; { const G = this.shape(D, s); if (t.geometry !== G) t.geometry = G; } t.material = this.skin(s.material); if (!this.ok(t)) continue; let v = true; for (let o = s; o; o = o.parent) { if (!o.visible) { v = false; break; } if (o === D.top) break; } t.visible = v; if (!v) continue;
       if (D.shift) { s.updateWorldMatrix(true, false); const M = D.own || (D.own = new THREE.Matrix4()); if (t.matrixWorld !== M) { M.determinant = () => (s.matrixWorld.determinant() < 0 ? 1 : -1); t.matrixWorld = M; } M.copy(s.matrixWorld); M.elements[12] += D.shift.x; M.elements[13] += D.shift.y; M.elements[14] += D.shift.z; }
       tris += count(t.geometry); }
     if (this.dark) this.shade(me); this.tris = tris; this.root.visible = true; this.spent += (performance.now() - t0 - this.spent) * 0.1; }
   // (the shape they're drawn with: yours as it is while you're close to, a lighter one from further off; everybody else's a step lighter, and lighter still when there's a crowd in there)
-  shape(D, s) { const g = s.geometry, r = D.rag, q = r && r.qlod; if (D.dog) return D.dog; if (!q || s !== r.mesh || r.suited || !q.glass) return g; return D.pick < 0 ? q.base : q.glass[D.pick] || g; }
+  // (and with a suit just gone on, his own clothes till the suit's ready to be drawn in there: under it there's only his head and his hands)
+  shape(D, s) { const g = s.geometry, r = D.rag, q = r && r.qlod; if (D.dog) return D.dog; if (r && r.suited && s === r.mesh) { const t = this.twins.get(r.suited.k); if (!t || !t.userData.ok) return r.suited.was || g; } if (!q || s !== r.mesh || r.suited || !q.glass) return g; return D.pick < 0 ? q.base : q.glass[D.pick] || g; }
   share() { let left = MOSTLY, n = 0; const me = this.me; for (const t of this.now) { const D = t.userData, s = D.src, r = D.rag; if (r && s === r.mesh && !r.suited && r.qlod && r.qlod.glass) { if (D.of === me) { D.pick = this.away < 1.8 ? -1 : this.away < 4.5 ? 0 : 1; left -= count(this.shape(D, s)); } else n++; } else left -= count(this.shape(D, s)); }
     if (n) for (const t of this.now) { const D = t.userData, r = D.rag; if (r && D.of !== me && D.src === r.mesh && r.qlod && r.qlod.glass) D.pick = count(r.qlod.glass[0]) <= left / n ? 0 : 1; } }
   // THE SOFT DARK UNDER THEM (lightfeet.js has it for the real ones, in one draw): the same again for whoever's in the glass, or they'd look laid on top of it. A small one under each shoe, that goes as it's lifted, and a wide faint one
@@ -155,8 +161,11 @@ export class GlassLive {
       const on = (x, z) => x > b.x0 - 0.12 && x < b.x1 + 0.12 && z > b.z0 - 0.12 && z < b.z1 + 0.12; if (on(me.rag.root.x * me.s, me.rag.root.z * me.s) || this.list.some(c => (c.rag ? on(c.rag.root.x, c.rag.root.z) : on(c.x, c.z)))) continue; L.push([Math.hypot(cx - me.eye.x, cz - me.eye.z), b, y1]); }
     L.sort((a, b) => a[0] - b[0]); for (const [, b, y1] of L.slice(0, BITS)) { const lo = U.mgLo.value[n], hi = U.mgHi.value[n++]; lo.set(b.x0, y0 - 0.5, b.z0, 0); hi.set(b.x1, y1, b.z1); const k = 2 * ((b.x0 - C.x) * N.x + (b.z0 - C.z) * N.z), j = 2 * ((b.x1 - C.x) * N.x + (b.z1 - C.z) * N.z), ax = lo.x - k * N.x, bx = hi.x - j * N.x, az = lo.z - k * N.z, bz = hi.z - j * N.z; lo.x = Math.min(ax, bx); hi.x = Math.max(ax, bx); lo.z = Math.min(az, bz); hi.z = Math.max(az, bz); }
     U.mgB.value = n; this.bits = n; }
+  // in the room with it, or in its doorway: not just the other side of the wall
+  inside({ lo, hi }, p) { const qx = Math.min(hi.x - 0.2, Math.max(lo.x + 0.2, p.x)), qz = Math.min(hi.z - 0.2, Math.max(lo.z + 0.2, p.z)), out = Math.max(lo.x - p.x, p.x - hi.x, lo.z - p.z, p.z - hi.z); if (out < 0.02) return true; if (out > 0.9) return false;
+    const y = lo.y + 1.2, dx = qx - p.x, dz = qz - p.z; for (const c of this.g.room.colliders || []) { const a = c.min, b = c.max; if (!a || a.y > y || b.y < y) continue; let t0 = 0, t1 = 1; if (Math.abs(dx) < 1e-6) { if (p.x < a.x || p.x > b.x) continue; } else { const u = (a.x - p.x) / dx, v = (b.x - p.x) / dx; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)); } if (Math.abs(dz) < 1e-6) { if (p.z < a.z || p.z > b.z) continue; } else { const u = (a.z - p.z) / dz, v = (b.z - p.z) / dz; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)); } if (t0 <= t1) return false; } return true; }
   others(p, C, N, E) {
-    const A = p.A, L = [], all = this.g.teddy ? [...this.g.cast, this.g.teddy] : this.g.cast; for (const c of all) { const r = c.rag, pos = r ? r.parts.pelvis.body.position : _e.set(c.x, (c.at.y || 0) + 0.25, c.z); if (!(r ? r.mesh : c.root)) continue; if (A.lo && (pos.x < A.lo.x - 0.35 || pos.x > A.hi.x + 0.35 || pos.z < A.lo.z - 0.35 || pos.z > A.hi.z + 0.35)) continue;
+    const A = p.A, L = [], all = this.g.teddy ? [...this.g.cast, this.g.teddy] : this.g.cast; for (const c of all) { const r = c.rag, pos = r ? r.parts.pelvis.body.position : _e.set(c.x, (c.at.y || 0) + 0.25, c.z); if (!(r ? r.mesh : c.root)) continue; if (A.lo && !this.inside(A, pos)) continue;
       _p.set(pos.x, pos.y, pos.z); const s = _a.subVectors(_p, C).dot(N), e = _b.subVectors(E, C).dot(N); if (s < 0.05) continue; _p.addScaledVector(N, -2 * s); const k = e / (e + s); _c.copy(_p).sub(E).multiplyScalar(k).add(E); const R = (r ? 1.05 : 0.45) * k + 0.08; let in_ = false;
       for (const q of this.panes) if (q.name === p.name && Math.abs(_a.subVectors(_c, q.c).dot(p.ax)) < q.hw + R && Math.abs(_a.y) < q.hh + R) in_ = true; if (in_) L.push([_p.distanceToSquared(E), c]); }
     return L.sort((a, b) => a[0] - b[0]).slice(0, MOST).map(x => x[1]); }
