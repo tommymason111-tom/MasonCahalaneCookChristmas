@@ -1,1 +1,11 @@
 a13.1 35s in {"little":[true,0,100,[]],"park":"hi","out":true,"sky":true,"bad":[],"programs":165}
+a13.1 54s h road draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":287,"hid":65,"ready":true}
+a13.1 54s v road draws 368 triangles 925085 
+a13.1 59s h kerb draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":287,"hid":65,"ready":true}
+a13.1 59s v kerb draws 311 triangles 888835 
+a13.1 63s h drive draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":287,"hid":65,"ready":true}
+a13.1 63s v drive draws 305 triangles 788267 
+a13.1 68s h deck draws 0 triangles 0 mid 0,0 {"walls":630,"near":48,"from":36,"asked":287,"hid":65,"ready":true}
+a13.1 68s v deck draws 269 triangles 901662 
+a13.1 68s memory {"geometries":497,"textures":366}
+a13.1 68s PROBLEMS 1 warning sharper: strips could not be checked
