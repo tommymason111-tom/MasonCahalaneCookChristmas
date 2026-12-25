@@ -34,7 +34,7 @@ export class Things {
   take(k) { const L = this.free[k]; return L && L.length ? L.pop() : null; }
   put(m) { if (!m) return; m.visible = false; this.free[m.name].push(m); }
   // stars, out of wherever that landed: up, round and away from you
-  burst(p, dx, dz, n = 5) { let k = 0; for (const o of this.stars) { if (o.t < 1.1) continue; if (k++ >= n) break; const a = k / n * 6.28; o.t = 0; o.vx = dx * 0.55 + Math.cos(a) * 0.75 * dz; o.vz = dz * 0.55 - Math.cos(a) * 0.75 * dx; o.vy = 1.5 + Math.sin(a) * 0.55; o.s.position.set(p.x, p.y, p.z); o.s.visible = true; } }
+  burst(p, dx, dz, n = 5) { let k = 0; for (const o of this.stars) { if (o.t < 1.1) continue; if (k++ >= n) break; const a = k / n * 6.28; o.t = 0; o.vx = dx * 0.55 + Math.cos(a) * 0.75 * dz; o.vz = dz * 0.55 - Math.cos(a) * 0.75 * dx; o.vy = 1.5 + Math.sin(a) * 0.55; o.s.position.set(p.x, p.y, p.z); o.s.scale.setScalar(0.001); o.s.visible = true; } }
   update(dt) { for (const o of this.stars) { if (o.t >= 1.1) continue; o.t += dt; const s = o.s; if (o.t >= 1.1) { s.visible = false; continue; } o.vy -= 3.4 * dt; s.position.x += o.vx * dt; s.position.y += o.vy * dt; s.position.z += o.vz * dt; const k = o.t < 0.12 ? o.t / 0.12 : o.t > 0.8 ? (1.1 - o.t) / 0.3 : 1; s.scale.setScalar(0.085 * k + 0.001); } }
   dispose() { this.gone = true; this.root.removeFromParent(); for (const G of this.geos) G.dispose(); if (this.tex) this.tex.dispose(); if (this.starMat) this.starMat.dispose(); this.stars.length = 0; }
 }

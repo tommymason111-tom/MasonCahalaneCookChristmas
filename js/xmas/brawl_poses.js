@@ -11,8 +11,8 @@ import { chestTurn } from './habits.js';
 import { kit } from './moves.js';
 import { fingersTo } from './handto.js';
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), { arm, sm } = kit, sin = Math.sin, cos = Math.cos, PI = Math.PI;
-const F = { curl: 0, thumb: 0 }, hand = (S, sd, k, th = k * 0.55) => { F.curl = k; F.thumb = th; fingersTo(S.c.rag, sd, F, S.dt || 0.016, 18); };
-export const fist = (S, sd) => hand(S, sd, 1.5, 0.8), open = (S, sd) => hand(S, sd, 0.06, 0.1);
+const F = { curl: 0, thumb: 0, opp: 0, swing: 0 }, hand = (S, sd, k, th = k * 0.55, opp = 0, sw = 0) => { F.curl = k; F.thumb = th; F.opp = opp; F.swing = sw; fingersTo(S.c.rag, sd, F, S.dt || 0.016, 18); };
+export const fist = (S, sd) => hand(S, sd, 1.5, 1.6, 1.1, 0.5), open = (S, sd) => hand(S, sd, 0.06, 0.1);
 const lean = (r, a, e) => chestTurn(r, X, a * e), twist = (r, a, e) => chestTurn(r, Y, a * e), tip = (r, a, e) => chestTurn(r, Z, a * e);      // (forward; round to the left; over to one side)
 const head = (S, yaw, pitch, roll = 0) => { const h = S.hx; h.yaw = yaw; h.pitch = pitch; h.roll = roll; S.c.headExtra = h; };
 const crouch = (S, k) => { S.c.crouchK = k * S.e; };
@@ -36,8 +36,8 @@ export const WIND = {
   kungfu(S, r, u, t, e) { const k = sm(0.45, 0.8, u), f = sin(t * 13) * (1 - k); arm(r, 'L', 1, 0.45 + 0.35 * f, 0.15 + 0.7 * k, 0.6 - 0.6 * k, 0.6 + 0.4 * f, 0.2 + 0.8 * k, e); arm(r, 'R', 1 - 0.55 * k, 0.45 + 0.35 * f + 0.4 * k, 0.15 - 0.4 * k, 0.6 - 0.9 * k, 0.8, 0.2 - 0.5 * k, e); lean(r, -0.1 * k, e); twist(r, -0.5 * k, e); crouch(S, 0.42 * (1 - sm(0, 0.3, u)) + 0.3 * k); head(S, 0, -0.08); open(S, 'L'); open(S, 'R'); },
   // round and round over the head
   handbag(S, r, u, t, e) { const a = u * u * PI * 6; arm(r, 'L', 0.55, -0.35, 0.7, 0, 0.5, 0.9, e); arm(r, 'R', 0.42, 0.75, 0.05, 0.22 * cos(a), 1, 0.22 * sin(a), e); lean(r, -0.12 * u, e); tip(r, 0.1 * sin(a), e); twist(r, -0.35 * u, e); crouch(S, 0.12 * u); head(S, 0, -0.12); fist(S, 'R'); },
-  // both hands on it, up over the shoulder
-  paper(S, r, u, t, e) { const k = sm(0, 0.6, u), w = 0.06 * sin(t * 22) * k; arm(r, 'L', 0.1, -0.3 + 0.75 * k, 0.7, -0.75, 0.3 + 0.5 * k, 0.4 - 0.5 * k, e); arm(r, 'R', 0.5, -0.6 + 1.2 * k, 0.1 + w, -0.2, 0.5 + 0.6 * k, 0.3 - 0.75 * k + w, e); lean(r, -0.18 * k, e); twist(r, -0.4 * k, e); crouch(S, 0.1 * k); head(S, 0, -0.1); fist(S, 'R'); hand(S, 'L', 0.9); },
+  // up over the shoulder, and the other hand out in front, measuring you up
+  paper(S, r, u, t, e) { const k = sm(0, 0.6, u), w = 0.06 * sin(t * 22) * k; arm(r, 'L', 0.16, -0.4 + 0.12 * k, 1, 0.02, 0.05 + 0.2 * k, 1, e); arm(r, 'R', 0.5, -0.6 + 1.2 * k, 0.1 + w, -0.2, 0.5 + 0.6 * k, 0.3 - 0.75 * k + w, e); lean(r, -0.18 * k, e); twist(r, -0.4 * k, e); crouch(S, 0.1 * k); head(S, 0, -0.1); fist(S, 'R'); open(S, 'L'); },
   stick(S, r, u, t, e) { const a = u * PI * 5, k = sm(0.6, 0.95, u); STAND.stick(S, r, t, e); arm(r, 'R', 0.25 + 0.4 * k, -0.3 - 0.3 * k, 0.85 - 1.3 * k, 0.3 * sin(a) * (1 - k), 0.12 + 0.3 * cos(a) * (1 - k), 1, e); twist(r, -0.3 * k, e); fist(S, 'R'); },
   // (a strong one: hands rubbed together, and then the pair of them drawn back)
   shove(S, r, u, t, e) { const k = sm(0.5, 0.85, u), a = 0.14 * sin(t * 20) * (1 - k); for (const s of ['L', 'R']) { arm(r, s, 0.18 + 0.3 * k, -0.75 + 0.2 * k, 0.6 - 0.9 * k, -0.42 + 0.35 * k, 0.12 + 0.35 * k, 1 - 0.35 * k + (s === 'L' ? a : -a), e); open(S, s); } lean(r, -0.14 * k + 0.05, e); crouch(S, 0.25 * k); head(S, 0, 0.05); },

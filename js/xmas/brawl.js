@@ -65,7 +65,7 @@ class Brawl {
     const K = kindOf(c), sp = v.length(), S = c.brawl, mul = c.koMul = 0.6 + K.strong * 1.4; if (S && S.k === 'fight' && !c.down) return this.struck(S, p, at, v, sp, was);
     const stood = !c.down, r = was.call(c, p, at, v); if (!r) return r;
     if (!stood) { if (S && S.act === 'dead') S.poke = true; return r; }
-    if (r === 'ko') { if (K.strong <= 0.36) this.fly(c, v, sp); } else if (K.strong >= 0.7 && sp < 2.75 * mul) { c.flinchDir = null; if (!S && !c.seated && this.free(c)) { this.start(c, 'stare'); this.mark(c.brawl, p); return r; } }
+    if (r === 'ko') { if (K.strong <= 0.36) this.fly(c, v, sp); } else if (K.strong >= 0.7 && sp < 2.75 * mul) { c.flinchDir = null; if (!S && !c.seated && this.free(c, true)) { this.start(c, 'stare'); this.mark(c.brawl, p); return r; } }
     this.cross(c, p); return r;
   }
   // (something thrown at them: the same)
@@ -73,10 +73,10 @@ class Brawl {
   // light as a feather: up and off they go
   fly(c, v, sp) { const l = sp || 1; c.rag.flung = true; c.rag.shove(v.x / l * 2.6, 2.7, v.z / l * 2.6); if (!(c.air > 0)) c.air = 0.01; ouch(c, 'wah'); }
   mark(S, p) { if (!S || !p) return; S.low = /Leg|pelvis/.test(p.name); S.where = /L$/.test(p.name) ? 1 : /R$/.test(p.name) ? -1 : 0; }
-  // anybody who can get up and do something about it
-  free(c) { return !c.gone && !c.out && !c.leaving && c.faded === 1 && !c.shot && c.P.does !== 'serve' && kindOf(c).type !== 'scooter' && !c.tied; }
+  // anybody who can get up and do something about it (still: they needn't leave where they are. Queenie's not coming out from behind the bar; but she'll look at you)
+  free(c, still = false) { return !c.gone && !c.out && !c.leaving && c.faded === 1 && !c.shot && !c.tied && (still || c.P.does !== 'serve' && kindOf(c).type !== 'scooter'); }
   cross(c, p) {
-    const N = this.N, K = kindOf(c), S = c.brawl, nan = N.g.me === 'joan'; if (!this.on || !this.free(c)) return; if (S) { if (S.k === 'flee' && (S.st === 'act' || S.st === 'calm')) this.bolt(S); return; }
+    const N = this.N, K = kindOf(c), S = c.brawl, nan = N.g.me === 'joan'; if (!this.on || !this.free(c, K.temper === 'laughs')) return; if (S) { if (S.k === 'flee' && (S.st === 'act' || S.st === 'calm')) this.bolt(S); return; }
     N.look(c, N.g.player.head, 3); if (K.temper === 'flees' || c.mem.beat && N.t - c.mem.beat < 40 && !nan) { this.start(c, 'flee'); if (K.temper !== 'flees' && c.brawl) c.brawl.open = 'more'; }
     else if (K.temper === 'fights') { if (nan) this.say(c, 'nan'); else if (this.fighting() < MOST) { this.start(c, 'fight'); this.mark(c.brawl, p); } } else if (K.temper === 'laughs') { if (!c.down) this.start(c, 'laugh'); }
     // (whoever they're with isn't having that)
@@ -84,7 +84,7 @@ class Brawl {
   }
   fighting() { let n = 0; for (const S of this.L) if (S.k === 'fight' && S.st !== 'leave' && S.st !== 'over' && S.st !== 'win') n++; return n; }
   start(c, k) {
-    if (c.brawl || !this.on || !this.free(c)) return null; const K = kindOf(c), hx = { yaw: 0, pitch: 0, roll: 0 };
+    if (c.brawl || !this.on || !this.free(c, k === 'stare' || k === 'laugh')) return null; const K = kindOf(c), hx = { yaw: 0, pitch: 0, roll: 0 };
     const S = c.brawl = { c, k, K, how: K.how || 'boxer', st: '', t: 0, T: 0, e: 0, dt: 0, hx, dur: 1, got: 0, tired: 0, won: 0, n: 0, d: 9, rel: 0, where: 0, low: false, look: 0, met: false, gap: 0, slot: 1, vx: 0, vz: 0, spin: 0, nx: 0, mx: c.pos.x, mz: c.pos.z, mt: 0, stuck: 0, mv: '', af: '', end: '', act: '', open: '', who: '', o: null, zig: Math.random() < 0.5 ? 1 : -1, zt: 0, ran: 0, trip: 0, poke: false, guarded: false, prop: null, pd: V().set(0, -1, 0), pv: V(), to: V(), sw: 0,
       R: { at: V(), on: 'knuckles', along: V(), thumb: V(), pole: V(), w: 0 }, Q: { at: V(), on: 'palm', along: V(), thumb: V(), pole: V(), w: 0 }, late: null }; S.late = (dt) => this.arm(S, dt);
     this.L.push(S); c.faceYaw = null; c.waveT = c.holdT = 0; c.path = null; if (c.w) c.w.hold = 1; if (this.N.scene2 && this.N.scene2.who.includes(c)) this.N.scene2 = null; if (c.have) this.N.drop(c); if (k !== 'laugh' && c.seated && !c.down && c.unseat) c.unseat();
@@ -99,7 +99,7 @@ class Brawl {
   drop(S) { this.rest(S); const c = S.c, i = this.L.indexOf(S); if (i >= 0) this.L.splice(i, 1); if (c.brawl === S) c.brawl = null; c.crouchK = 0; }
   stop() { while (this.L.length) { const S = this.L[0]; if (!S.c.gone) S.c.faceYaw = null; this.drop(S); } }
   say(c, k, who = '') { const O = PEOPLE[c.P.id], L = O && O[k] || SAY[k]; if (!L || c.gone || c.state === 'grabbed') return; if (c.cross && (k === 'roused' || k === 'still' || k === 'run' || k === 'hit' || k === 'laugh')) return; c.speakT = min(c.speakT, 0.05); if (c.say(c.fill(c.pickFrom(L), who), 5)) { c.saidT = this.N.t; this.N.quiet = max(this.N.quiet, 2.6); c.met = c.met || this.N.t; } }      // (c.cross: they've something better to say already, rude.js)
-  word(w, c, size = 0.22, life = 1, up = 0.36) { const W = WORDS.find(q => q[0] === w); this.N.g.words.show(w, c.headPos(_a).add(_b.set(0, up, 0)), W ? W[1] : COL.say, size, life, 'hit:' + c.id); }
+  word(w, c, size = 0.2, life = 0.9, up = 0.3) { const W = WORDS.find(q => q[0] === w); this.N.g.words.show(w, c.headPos(_a).add(_b.set(0, up, 0)), W ? W[1] : COL.say, size, life, 'hit:' + c.id); }
 
   // ---------------------------------------------------------------- EVERY PICTURE
   update(dt) {
@@ -121,7 +121,7 @@ class Brawl {
   // are they getting anywhere? how many times they've been found not to be
   moving(S) { const p = S.c.rag.root; if (this.t - S.mt > 0.8) { S.stuck = hypot(p.x - S.mx, p.z - S.mz) < 0.3 && this.t - S.mt < 2 ? S.stuck + 1 : 0; S.mt = this.t; S.mx = p.x; S.mz = p.z; } return S.stuck; }
 
-  still(S, h) { const c = S.c; S.dur = 2.7; this.stand(c); this.face(S, h.x, h.z); if (S.t > 0.95) this.eye(S, h); else c.lookUntil = 0; if (!S.met && S.t > 1.8) { S.met = true; this.say(c, 'still'); } if (S.t < S.dur) return; if (S.K.temper === 'fights' && this.N.g.me !== 'joan' && this.fighting() < MOST) { S.k = 'fight'; S.met = false; this.to(S, 'roused'); } else if (S.K.temper === 'flees') { S.k = 'flee'; S.met = false; this.to(S, 'jolt'); } else if (S.K.temper === 'laughs') { S.k = 'laugh'; S.t = 0; S.met = false; } else this.finish(S); }
+  still(S, h) { const c = S.c; S.dur = 2.7; this.stand(c); this.face(S, h.x, h.z); if (S.t > 0.95) this.eye(S, h); else c.lookUntil = 0; if (!S.met && S.t > 1.8) { S.met = true; this.say(c, 'still'); } if (S.t < S.dur) return; if (!this.free(c)) this.finish(S); else if (S.K.temper === 'fights' && this.N.g.me !== 'joan' && this.fighting() < MOST) { S.k = 'fight'; S.met = false; this.to(S, 'roused'); } else if (S.K.temper === 'flees') { S.k = 'flee'; S.met = false; this.to(S, 'jolt'); } else if (S.K.temper === 'laughs') { S.k = 'laugh'; S.t = 0; S.met = false; } else this.finish(S); }
   haha(S) { const c = S.c, h = this.N.g.player.head; S.dur = 3.4; this.stand(c); this.face(S, h.x, h.z); if (c.seated) c.faceYaw = c.home.yaw; this.eye(S, h); if (!S.met && S.t > 0.25) { S.met = true; this.say(c, 'laugh'); } if (S.t > S.dur) this.finish(S); }
 
   // ---------------------------------------------------------------- THE FIGHT
@@ -139,10 +139,10 @@ class Brawl {
         if (S.t < S.dur) break; S.met = false; if (S.how === 'handbag' || S.how === 'paper') S.prop = this.T.take(S.how); if (K.strong >= 0.8 && !S.o && this.wrong(S)) break; this.to(S, 'come'); S.stuck = 0; S.mt = this.t; break;
       case 'come': { if ((S.nx -= dt) <= 0) { S.nx = 0.15; const q = this.spot(S, h, _c), l = hypot(q.x - p.x, q.z - p.z); if (l < 0.4 && S.d < REACH + 0.5 || this.moving(S) > 1 && S.d < 2.4) { this.stand(c); this.to(S, 'stance'); S.gap = rnd(0.5, 1); break; } if (S.stuck > 3 || S.t > 14) { this.say(c, 'storm'); this.off(S, 'huff'); break; } this.go(c, q.x, q.z, S.d > 4 ? 2.1 : 1.45); } } break;
       case 'stance': { this.stand(c); this.shuffle(S, h, dt, 1.1); if (S.d > REACH + 1.1) { this.to(S, 'come'); break; } if (this.xr && this.shoved(S)) break; S.gap -= dt;
-        if (S.gap > 0 || this.turn || S.d > REACH + 0.45 || S.d < 0.95 || abs(S.rel) > 0.75 || P.menuLock || P.handsOff || P.seatAnim) break; this.turn = S; S.guarded = false; S.n++; S.mv = K.strong >= 0.72 && S.n % 3 === 2 ? 'shove' : S.how; this.to(S, 'wind', S.n === 1 && this.told < 3 ? WINDS + 0.45 : WINDS); this.word(this.xr ? 'HANDS UP!' : 'BLOCK!', c, 0.2, S.dur + 0.1, 0.42); if (S.n === 1) this.say(c, S.mv === 'kungfu' ? 'kungfu' : 'wind'); sfx(S.how === 'handbag' || S.how === 'boxer' ? 'grow' : 'magic_up', c.pos, 0.4); } break;
+        if (S.gap > 0 || this.turn || S.d > REACH + 0.45 || S.d < 0.95 || abs(S.rel) > 0.75 || P.menuLock || P.handsOff || P.seatAnim) break; this.turn = S; S.guarded = false; S.n++; S.mv = K.strong >= 0.72 && S.n % 3 === 2 ? 'shove' : S.how; this.to(S, 'wind', S.n === 1 && this.told < 3 ? WINDS + 0.45 : WINDS); c.speakT = min(c.speakT, 0.05); this.word(S.n % 4 === 3 ? 'HERE IT COMES!' : this.xr ? 'HANDS UP!' : 'BLOCK!', c, 0.2, S.dur * 1.5, 0.2); sfx(S.how === 'handbag' || S.how === 'boxer' ? 'grow' : 'magic_up', c.pos, 0.4); } break;
       case 'wind': this.shuffle(S, h, dt, 0.5); if (this.xr && this.shoved(S)) break; { const n = S.how === 'boxer' ? 3 : S.how === 'handbag' ? 3 : 0, k = Math.floor((S.t / S.dur) ** 2 * n); if (k > S.sw) { sfx('whoosh', c.pos, 0.25 + 0.15 * k); } S.sw = k; } if (S.t < S.dur) break; S.sw = 0; this.aim(S, h); this.to(S, 'swing', SWING); r.armLate = S.late; sfx('whoosh', c.pos, 0.7); break;
       case 'swing': if (S.t >= S.dur) this.lands(S, h); break;
-      case 'after': if (S.spin > 0) { const w = min(S.spin, dt * 8.4); S.spin -= w; c.faceYaw = r.yaw = r.yaw - w; } if (S.af !== 'missed' || S.spin <= 0) this.shuffle(S, h, dt, S.af === 'landed' ? 0.4 : 0.9); if (S.t < S.dur) break; S.af = '';
+      case 'after': if (S.spin > 0) { const w = min(S.spin, dt * 8.4); S.spin -= w; c.faceYaw = r.yaw = r.yaw - w; } if (S.af !== 'missed' || S.d < REACH) this.shuffle(S, h, dt, S.af === 'landed' ? 0.4 : 0.9); if (S.t < S.dur) break; S.af = '';
         if (S.won >= LAND) { this.to(S, 'win', 2.4); this.say(c, 'won'); sfx('fanfare', c.pos, 0.35); if (S.prop) { this.T.put(S.prop); S.prop = null; } } else if (S.got + S.tired * 0.75 >= LAND) this.over(S); else { this.to(S, 'stance'); S.gap = two ? rnd(0.3, 0.9) : rnd(0.8, 1.6); } break;
       case 'over': this.stand(c); this.shuffle(S, h, dt, 0.8); if (S.end === 'shake' && !S.met && this.xr) for (const q of P.hands) if (q.tracked && r.grip('lArmR', _a).distanceTo(q.pos) < 0.17) { this.shook(S); q.pulse && q.pulse(0.6, 120); break; } if (S.t > S.dur) this.off(S, S.end === 'storm' ? 'huff' : 'walk'); break;
       case 'win': this.stand(c); if (S.t > S.dur) this.off(S, 'strut'); break;
@@ -159,7 +159,7 @@ class Brawl {
     if (S.mv === 'shove') for (const [T, s] of [[R, -1], [Q, 1]]) { T.on = 'palm'; T.at.set(S.to.x - dx * 0.04 - dz * -0.13 * s, S.to.y, S.to.z - dz * 0.04 + dx * -0.13 * s); T.along.set(dx * 0.35, 1, dz * 0.35); T.thumb.set(-dz * -s, 0, dx * -s); T.pole.set(dz * -s, -0.6, -dx * -s); } }
   // the very last thing done to their arms before they're drawn: the swing itself
   arm(S, dt) { const c = S.c, r = c.rag, R = S.R, Q = S.Q; if (r.mode !== 'anim' || c.down || S.k !== 'fight') { R.w = Q.w = 0; r.armLate = null; return; }
-    if (S.st === 'swing') { const u = min(1, S.t / S.dur); R.w = u * u * (3 - 2 * u); } else R.w = max(0, R.w - dt / (S.af === 'blocked' ? 0.12 : 0.3)); Q.w = S.mv === 'shove' ? R.w : 0; if (R.w <= 0) { r.armLate = null; R.near = Q.near = false; return; } handTo(c, 'R', R); if (Q.w > 0) handTo(c, 'L', Q); }
+    if (S.st === 'swing') { const u = min(1, S.t / S.dur); R.w = u * u * (3 - 2 * u); } else R.w = max(0, R.w - dt / (S.af === 'blocked' ? 0.12 : 0.3)); Q.w = S.mv === 'shove' ? R.w : 0; if (R.w <= 0) { if (S.st === 'swing') return; r.armLate = null; R.near = Q.near = false; return; } handTo(c, 'R', R); if (Q.w > 0) handTo(c, 'L', Q); }
   // DID IT LAND? Hands up in front of you, ducked, stepped back, or bonk
   lands(S, h) {
     const N = this.N, P = N.g.player, c = S.c, dx = sin(S.a), dz = cos(S.a), k = this.size; let hand = null, how = 'landed';
@@ -167,9 +167,10 @@ class Brawl {
     this.turn = null; if (this.told < 3 && how !== 'landed') this.told++;
     if (S.mv === 'shove' && (how === 'landed' || how === 'blocked')) {      // (they push, and it's them that goes backwards)
       S.vx += dx * 5.4; S.vz += dz * 5.4; S.tired++; this.after(S, 'pushed', 1.7); this.word('OOF!', c, 0.22); sfx('tackle', S.to, 0.6); sfx('skid', c.pos, 0.35); N.later(0.8, () => !c.gone && !c.down && this.say(c, 'shoved')); for (const q of P.hands || []) q.tracked && q.pulse && q.pulse(0.5, 90); if (!this.xr) this.guardT = max(this.guardT, 0.25); return; }
-    if (how === 'landed') { S.won++; const w = pick(['BONK!', 'BOINK!', 'DOINK!']); N.g.words.show(w, _a.copy(S.to).add(_b.set(0, 0.16, 0)), COL.bad, 0.2, 1); sfx('bonk', S.to, 0.8); this.T.burst(S.to, dx, dz, 6); this.knock(dx, dz); this.after(S, 'landed'); if (S.won < LAND) N.later(0.35, () => !c.gone && this.say(c, 'landed')); if (!this.xr) P.shake && P.shake(0.35); else for (const q of P.hands) q.tracked && q.pulse && q.pulse(0.8, 130); return; }
-    S.tired++; if (how === 'blocked') { this.word('BLOCKED!', c, 0.22); sfx('blocked', S.to, 0.75); sfx('hit_soft', S.to, 0.6); if (hand && hand.pulse) hand.pulse(1, 90); this.after(S, 'blocked'); ouch(c, 'ow', 0.7); S.vx += dx * 0.9; S.vz += dz * 0.9; N.later(0.7, () => !c.gone && !c.down && this.say(c, 'blocked')); }
-    else { this.word(how === 'ducked' ? 'DUCKED!' : 'MISSED!', c, 0.22); sfx('boing', c.pos, 0.5); this.after(S, 'missed'); S.spin = Math.PI * 2; N.later(1, () => !c.gone && !c.down && this.say(c, 'missed')); }
+    if (how === 'landed') { S.won++; const w = pick(['BONK!', 'BOINK!', 'DOINK!']); N.g.words.show(w, _a.copy(S.to).add(_b.set(dx * 0.3, 0, dz * 0.3)), COL.bad, 0.2, 0.9); sfx('bonk', S.to, 0.8); this.T.burst(S.to, dx, dz, 6); this.knock(dx, dz); this.after(S, 'landed'); if (S.won < LAND) N.later(0.75, () => !c.gone && this.say(c, 'landed')); if (!this.xr) P.shake && P.shake(0.35); else for (const q of P.hands) q.tracked && q.pulse && q.pulse(0.8, 130); return; }
+    S.tired++; if (how === 'blocked') { this.word('BLOCKED!', c, 0.22); sfx('blocked', S.to, 0.75); sfx('hit_soft', S.to, 0.6); if (hand && hand.pulse) hand.pulse(1, 90); this.after(S, 'blocked'); ouch(c, 'ow', 0.7); S.vx += dx * 0.9; S.vz += dz * 0.9; N.later(0.85, () => !c.gone && !c.down && this.say(c, 'blocked')); }
+    else { this.word(how === 'ducked' ? 'DUCKED!' : 'MISSED!', c, 0.22); sfx('boing', c.pos, 0.5); this.after(S, 'missed'); S.spin = Math.PI * 2; if (S.d < 2) { S.vx += dx * 2.4; S.vz += dz * 2.4; }      // (back out of reach first: that's a wide old turn)
+      N.later(1, () => !c.gone && !c.down && this.say(c, 'missed')); }
   }
   after(S, af, dur = LONG[af]) { S.af = af; this.to(S, 'after', dur); if (this.turn === S) this.turn = null; }
   get size() { return this.N.g.player.scale || 1; }
