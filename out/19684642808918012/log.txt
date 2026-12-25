@@ -5,3 +5,7 @@ a12.3 43s h sheds draws 220 triangles 656144 mid 220,656144 {"walls":630,"near":
 a12.3 43s v sheds draws 220 triangles 656144 
 a12.3 47s h next draws 134 triangles 331359 mid 134,331359 {"walls":630,"near":48,"from":36,"asked":278,"hid":63,"ready":true}
 a12.3 47s v next draws 134 triangles 331359 
+a12.3 51s h over draws 158 triangles 569697 mid 158,569697 {"walls":630,"near":48,"from":36,"asked":278,"hid":63,"ready":true}
+a12.3 51s v over draws 158 triangles 569697 
+a12.3 51s memory {"geometries":514,"textures":372}
+a12.3 51s PROBLEMS 1 warning sharper: strips could not be checked
