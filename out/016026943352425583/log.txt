@@ -1,3 +1,0 @@
-fi_pc 30s playing at 0.0 s; cars known 213
-fi_pc 30s nearest car 18 m off; driving there 0.0, everybody in 20.1, breaking in ready 20.4, offered 20.4
-fi_pc 30s no errors
