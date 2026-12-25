@@ -1,0 +1,14 @@
+Kpool 123s 
+clive true norman false   {20 ms}
+the card: Who are you playing? ; the cue stood up 0.99
+playing You v Clive state told
+my go: You break. Hit it hard! ; on the wrist and on the board
+foul: Foul!   {25 ms}
+two false on false in hand true mine true near 2 hands off false carrying true
+the white, pointed at with the cue hand (two false on false ): from 0.00,-0.58 to 0.20 -0.70
+9 goes of mine, 6 of theirs; state told
+hands as they were: 1.000 0.000 | 1.000 0.000
+29 of 29 right; average picture 3.7
+Kpool 123s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
