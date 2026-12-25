@@ -1,7 +1,0 @@
-XW 21s extras ["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny"]
-XW 21s ways [["the wardrobe",-8.84,-4.3,1,0,1.31,0.65]]
-XW 21s stood {"x":-7.89,"z":-4.29,"y":2.22,"yaw":1.57}
-XW 21s near false
-XW 21s hint ["POP THERE'S A LIGHT IN THE WARDROBE... | Open it and have a look"]
-XW 21s there {"on":false,"at":[-8.61,-4.29,2.24],"fwd":[-0.99,-0.1,0],"said":[],"folk":[["lisa",7,1],["joan",6,1],["charli",8,1]],"drawn":0}
-XW 21s PROBLEMS 1 warning sharper: strips could not be checked

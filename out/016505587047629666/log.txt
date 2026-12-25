@@ -1,0 +1,12 @@
+ft_18 14s console sharper: strips could not be checked
+ft_18 30s up {"state":"here","ms":16853,"worst":49.5,"over40":1,"head":1.62}
+ft_18 31s mojito 0 glass | Get a tall glass | took
+ft_18 32s mojito 0 glass | Stand it on the black mat | stood
+ft_18 32s mojito 0 glass | Stand it on the black mat | waiting
+ft_18 32s mojito 1 drop | Pick up a sprig of mint | took
+ft_18 33s mojito 1 drop | Drop it into the glass | dropped
+ft_18 33s mojito 1 drop | Pick up a wedge of lime | took
+ft_18 33s mojito 1 drop | Drop it into the glass | dropped
+ft_18 34s mojito 1 drop | Drop it into the glass | dropped
+ft_18 34s mojito 2 pour | Pick up the sugar syrup | took
+ft_18 35s mojito 2 pour | Tip it over the glass | half 0.50
