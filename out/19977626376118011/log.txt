@@ -1,0 +1,11 @@
+michaelpostpaul 88s [0.35,"throw",0.35,0.97,1,"idle","",0,0,""]
+michaelpostpaul 88s [0.6,"throw",0.6,1,1,"idle","",0,0,""]
+michaelpostpaul 88s [0.75,"throw",0.75,1,1,"idle","",0,0,"fly:parcel"]
+michaelpostpaul 88s [1,"throw",0.2,1,2,"idle","",0,0,"fly:parcel"]
+michaelpostpaul 88s [1.7,"throw",0.9,1,2,"idle","",0,0,"loose:parcel fly:parcel"]
+michaelpostpaul 88s [2.1,"throw",0.5,1,3,"walk","",0,0,"loose:parcel loose:parcel"]
+michaelpostpaul 88s [2.3,"throw",0.7,1,3,"walk","",0,0,"loose:parcel loose:parcel fly:parcel"]
+michaelpostpaul 88s [2.6,"throw",1,1,2,"walk","",0,0,"loose:parcel fly:parcel"]
+michaelpostpaul 88s [3,"throw",1.35,0.85,2,"ko","over",0,0,"loose:parcel loose:parcel"]
+michaelpostpaul 88s {"bs":64,"left":0,"things":0,"after":[["michael","idle",true,"none",false],["paul","walk",true,"sit",false]]}
+michaelpostpaul 88s no errors
