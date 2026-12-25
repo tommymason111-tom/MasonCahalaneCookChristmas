@@ -122,10 +122,18 @@ function condensation(parts, n = BEADS.length) {
 let _hi = null, _low = null;
 export function pintGeo() {
   if (_hi) return _hi;
-  const p = [glassBase(), stoutBody(), headBand(), headDome(), rimBand(), bulgeLine(),
-    shine(-0.066, 0.066, 0.75, 0.1, C.shine), shine(-0.05, 0.045, 0.83, 0.035, C.shine2, 0.0006), shine(-0.06, 0.06, -2.3, 0.07, C.shine)];
-  harp(p); word(p); condensation(p);
+  const p = []; for (const _ of bits(p));
   _hi = merge(p); _hi.userData.shared = true; _hi.userData.pint = 'hi'; return _hi;
+}
+function* bits(p) {
+  p.push(glassBase()); yield; p.push(stoutBody()); yield; p.push(headBand(), headDome(), rimBand(), bulgeLine()); yield;
+  p.push(shine(-0.066, 0.066, 0.75, 0.1, C.shine), shine(-0.05, 0.045, 0.83, 0.035, C.shine2, 0.0006), shine(-0.06, 0.06, -2.3, 0.07, C.shine)); yield;
+  harp(p); yield; word(p); yield; condensation(p); yield;
+}
+// (both of them made ahead a bit at a time, with a breather between: the first neighbour with a pint in their hand held the picture up while it was shaped)
+export async function pintSoon(step) {
+  if (!_hi) { const p = []; for (const _ of bits(p)) await step(); if (!_hi) { _hi = merge(p); _hi.userData.shared = true; _hi.userData.pint = 'hi'; } await step(); }
+  if (!_low) { pintGeoLow(); await step(); }
 }
 export function pintGeoLow() {
   if (_low) return _low;

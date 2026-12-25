@@ -903,6 +903,8 @@ function outer(it) {
   const seen = new Set(), Q = []; for (let d = 0; d < n; d++) { const k = P[d * 3] + ',' + P[d * 3 + 1] + ',' + P[d * 3 + 2]; if (!seen.has(k)) { seen.add(k); Q.push(P[d * 3], P[d * 3 + 1], P[d * 3 + 2]); } }
   OUTER.set(key, S = { p: new Float32Array(Q), reach: reach || it.radius }); return S;
 }
+// (the same beforehand, while it's all loading: a tub's took as long as half a picture, the moment you first picked one up)
+export const outline = (type, variant = 0) => outer({ type, variant, radius: FOODS[type].radius });
 // how far its deepest corner is down in the floor (minus, or 0: none of it is). Each corner against the floor right under it; but a
 // floor well over the one under its middle is the side of a step, not something it's sunk in
 function sunk(it, floor) {

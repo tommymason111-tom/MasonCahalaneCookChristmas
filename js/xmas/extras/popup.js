@@ -55,29 +55,30 @@ export class Popup {
   tell(icon, title, line = '', secs = 4, who = null, snd = 'notify') {
     title = String(title); line = String(line || ''); const N = this.now; if (N && N.title === title && N.line === line) { this.t = 0; N.secs = Math.max(N.secs, secs); N.who = who || N.who; return; }
     const T = { icon, title, line, secs: clamp(secs, 2, 8), who, snd }; if (N && this.t < 1.4) { this.next.push(T); if (this.next.length > 2) this.next.shift(); return; } this.show(T); }
-  show(T) { this.now = T; this.t = 0; const vr = this.E.o.hud.vr; sfx(T.snd, null, 0.6); if (vr) this.print(T, vr); else this.page(T); }
-  gone() { const N = this.now; this.now = null; if (this.box) this.box.classList.remove('on'); const T = this.next.shift(); if (T) this.show(T); return N; }
+  show(T) { this.now = T; this.t = 0; const vr = this.E.o.hud.vr; sfx(T.snd, null, 0.6); this.job = vr ? this.print(T) : this.page(T); }      // (a bit each picture: update(). Drawn all at once, the picture you ate your third sweet in was half as long again)
+  gone() { const N = this.now; this.now = this.job = null; if (this.box) this.box.classList.remove('on'); const T = this.next.shift(); if (T) this.show(T); return N; }
   // (it's been stopped short: what it said about itself isn't so any more)
   drop(it) { if (this.next.length) this.next = this.next.filter(T => T.who !== it); if (this.now && this.now.who === it) this.gone(); }
-  clear() { this.next.length = 0; this.now = null; if (this.box) this.box.classList.remove('on'); for (const d of this.dials.splice(0)) this.off(d); if (this.G) { this.G.visible = false; for (const m of this.G.children) m.visible = false; } this.k = 0; }
+  clear() { this.next.length = 0; this.now = this.job = null; if (this.box) this.box.classList.remove('on'); for (const d of this.dials.splice(0)) this.off(d); if (this.G) { this.G.visible = false; for (const m of this.G.children) m.visible = false; } this.k = 0; }
   dispose() { this.clear(); const vr = this.vr; if (vr && vr.pop === this) vr.pop = null; this.vr = null; for (const e of [this.box, this.row, this.css]) if (e) e.remove(); this.box = this.row = null; if (this.G) { this.G.removeFromParent(); for (const m of this.G.children) { m.geometry.dispose(); const t = m.material.uniforms ? m.material.uniforms.map.value : m.material.map; t.dispose(); m.material.dispose(); } this.G = null; } }
 
   // ---------------- each picture ----------------
   // on: what's going on (extras.js E.on)
   update(on) {
     const n = performance.now(), dt = Math.min(0.1, (n - this.last) / 1000); this.last = n; const vr = this.E.o.hud.vr || null; if (vr !== this.vr) { this.clear(); if (this.vr && this.vr.pop === this) this.vr.pop = null; this.vr = vr; if (vr) { vr.pop = this; this.make(); } }
+    if (this.job && this.job.next().done) this.job = null;
     if (this.now && ((this.t += dt) > this.now.secs || (this.next.length && this.t > 1.4))) this.gone();
     // (a clock for each thing that's on, but not for the one whose card's still up: that's on the card)
     if (on.size || this.dials.length) { const up = this.now && this.now.who; for (let i = this.dials.length; i--;) if (!on.has(this.dials[i].who) || this.dials[i].who === up) { this.off(this.dials[i]); this.dials.splice(i, 1); }
       for (const [it, s] of on) { if (it === up || s.all > LONG || !s.icon) continue; let d = null; for (const q of this.dials) if (q.who === it) d = q; if (!d) { if (this.dials.length >= MANY) continue; d = { who: it, icon: s.icon, k: -1 }; this.dials.push(d); this.mark(d, vr); } this.dial(d, s, vr); } }
-    if (this.now && !vr) { const s = on.get(this.now.who); this.turn(this.ring, s && s.all < LONG ? s.t / s.all : 1); if (++this.n % 12 === 0) this.E.o.hud.clearOf(this.box); }
+    if (this.now && !vr && this.ring) { const s = on.get(this.now.who); this.turn(this.ring, s && s.all < LONG ? s.t / s.all : 1); if (++this.n % 12 === 0) this.E.o.hud.clearOf(this.box); }
     if (vr) this.fade(dt, on); }
   turn(e, k) { k = Math.round(k * 200) / 200; if (e._k !== k) { e._k = k; e.style.setProperty('--k', k); } }
 
   // ---------------- on the page ----------------
-  page(T) {
-    const R = this.E.o.hud.root; if (!this.box) { this.css = el('style', '', R); this.css.textContent = CSS; this.box = el('div', '', R); this.box.id = 'xpop'; this.ring = el('div', 'xd', this.box); this.cv = el('canvas', '', this.ring); this.cv.width = this.cv.height = 240; const w = el('div', '', this.box); this.ti = el('b', '', w); this.li = el('span', '', w); }
-    round(this.cv.getContext('2d'), 240, T.icon); this.ti.textContent = T.title; this.li.textContent = mine(T.line); this.box.classList.remove('on'); void this.box.offsetWidth; this.box.classList.add('on'); this.E.o.hud.clearOf(this.box); }
+  * page(T) {
+    const R = this.E.o.hud.root; if (!this.box) { this.css = el('style', '', R); this.css.textContent = CSS; this.box = el('div', '', R); this.box.id = 'xpop'; this.ring = el('div', 'xd', this.box); this.cv = el('canvas', '', this.ring); this.cv.width = this.cv.height = 240; const w = el('div', '', this.box); this.ti = el('b', '', w); this.li = el('span', '', w); yield; }
+    round(this.cv.getContext('2d'), 240, T.icon); yield; this.ti.textContent = T.title; this.li.textContent = mine(T.line); this.box.classList.remove('on'); void this.box.offsetWidth; this.box.classList.add('on'); this.E.o.hud.clearOf(this.box); }
   mark(d, vr) { if (vr) { d.m = this.G && this.G.children.slice(1).find(m => !m.userData.d); if (d.m) { d.m.userData.d = d; this.pic(d.m, d.icon, true); d.x = null; } return; }
     if (!this.row) { if (!this.box) { this.css = this.css || el('style', '', this.E.o.hud.root); this.css.textContent = CSS; } this.row = el('div', '', this.E.o.hud.root); this.row.id = 'xds'; } d.e = el('div', 'xd', this.row); const c = el('canvas', '', d.e); c.width = c.height = 128; round(c.getContext('2d'), 128, d.icon, true); }
   off(d) { if (d.e) { d.e.remove(); d.e = null; } if (d.m) { d.m.userData.d = null; d.m.visible = false; d.m = null; } }
@@ -89,11 +90,11 @@ export class Popup {
     for (let i = 0; i < MANY + 1; i++) { const q = document.createElement('canvas'); q.width = q.height = 200; const x = new THREE.CanvasTexture(q); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms: { map: { value: x }, uK: { value: 1 }, uA: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); m.renderOrder = 8992; m.frustumCulled = false; m.scale.setScalar(DIAL); m.visible = false; m.name = 'extras clock'; G.add(m); }
     this.big = G.children[1]; this.big.userData.d = this; this.big.position.set(-CARD.w / 2 + 0.102, c.position.y, 0.002); this.big.scale.setScalar(CARD.pic); G.traverse(quiet); this.E.g.scene.add(G); return G; }
   pic(m, icon, small) { const t = m.material.uniforms.map.value; round(t.image.getContext('2d'), 200, icon, small); t.needsUpdate = true; }
-  print(T) { this.make(); const t = this.card.material.map, g = t.image.getContext('2d'), k = CARD.px / 1000, W = CARD.w * 1000, H = CARD.h * 1000, x = 200, w = W - x - 34; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, t.image.width, t.image.height); g.drawImage(paper(), 0, 0); g.scale(k, k); g.textAlign = 'left'; g.textBaseline = 'middle';
-    const ti = plain(T.title), li = plain(T.line), a = words(g, ti, x, null, w - 24, 66, V.TITLE, 700, li ? 1 : 2), b = li ? words(g, li, x, null, w, 31, V.TEXT, 500) + 8 : 0, y = (H - a - b) / 2 + 2; g.fillStyle = V.RED; words(g, ti, x, y, w - 24, 66, V.TITLE, 700, li ? 1 : 2); if (li) { g.fillStyle = '#5a3a2c'; words(g, li, x, y + a + 8, w, 31, V.TEXT, 500); } t.needsUpdate = true; this.pic(this.big, T.icon); }
+  * print(T) { this.make(); paper(); yield; const t = this.card.material.map, g = t.image.getContext('2d'), k = CARD.px / 1000, W = CARD.w * 1000, H = CARD.h * 1000, x = 200, w = W - x - 34; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, t.image.width, t.image.height); g.drawImage(paper(), 0, 0); g.scale(k, k); g.textAlign = 'left'; g.textBaseline = 'middle';
+    const ti = plain(T.title), li = plain(T.line), a = words(g, ti, x, null, w - 24, 66, V.TITLE, 700, li ? 1 : 2), b = li ? words(g, li, x, null, w, 31, V.TEXT, 500) + 8 : 0, y = (H - a - b) / 2 + 2; g.fillStyle = V.RED; words(g, ti, x, y, w - 24, 66, V.TITLE, 700, li ? 1 : 2); if (li) { g.fillStyle = '#5a3a2c'; words(g, li, x, y + a + 8, w, 31, V.TEXT, 500); } yield; this.pic(this.big, T.icon); t.needsUpdate = true; }
   get up() { return !!(this.now && this.vr); }      // (the other words wait for it: vrhouse.js)
   get here() { return !!(this.G && this.vr && (this.k > 0 || this.dials.length)); }
-  fade(dt, on) { const G = this.G; if (!G) return; this.k = clamp(this.k + (this.now ? dt / 0.25 : -dt / 0.3), 0, 1); const k = ease(this.k), s = this.now && on.get(this.now.who); this.card.visible = this.big.visible = this.k > 0; this.card.material.opacity = k; const U = this.big.material.uniforms; U.uA.value = k; if (this.now) U.uK.value = s && s.all < LONG ? s.t / s.all : 1; const z = 0.96 + 0.04 * k; this.card.scale.setScalar(z);
+  fade(dt, on) { const G = this.G; if (!G) return; if (!this.job) this.k = clamp(this.k + (this.now ? dt / 0.25 : -dt / 0.3), 0, 1); const k = ease(this.k), s = this.now && on.get(this.now.who); this.card.visible = this.big.visible = this.k > 0; this.card.material.opacity = k; const U = this.big.material.uniforms; U.uA.value = k; if (this.now) U.uK.value = s && s.all < LONG ? s.t / s.all : 1; const z = 0.96 + 0.04 * k; this.card.scale.setScalar(z);
     let i = 0; for (const d of this.dials) { const m = d.m; if (!m) continue; const x = REST - i++ * (DIAL + 0.014); d.x = d.x == null ? x : d.x + (x - d.x) * Math.min(1, dt * 8); d.a = Math.min(1, (d.a || 0) + dt / 0.3); m.position.set(d.x, 0, 0); m.visible = true; m.material.uniforms.uK.value = d.k; m.material.uniforms.uA.value = ease(d.a); m.scale.setScalar(DIAL * (d.end ? 1 + 0.07 * (0.5 - 0.5 * Math.cos(this.last * 0.009)) : 1)); } }
   // the last thing before the picture (vrhouse.js late): where the words go, m, and how big things look from there, s
   at(m, s, open) { if (open !== this.menu) { this.menu = open; if (open) this.E.card(); } const G = this.G; if (!G) return; G.visible = this.here && !open; if (!G.visible) return; G.position.copy(m.position); G.quaternion.copy(m.quaternion); G.scale.setScalar(s); }

@@ -14,7 +14,9 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(
 const TRIES = 4, ASKS = 6, RINGS = [0.3, 0.6, 0.95], _pane = V(), _su = V(), _sv = V(), _X = V(1, 0, 0);
 const answer = () => ({ d: 0, point: V(), normal: V(0, 1, 0), what: '', who: null, dir: V(), helped: false, on: null, glass: false, wheel: false, tyre: -1, tri: -1, bit: null, pane: null });      // (pane: the first window it goes through on its way to somebody, if that's a car of yours)
 export class Hits {
-  constructor(d) { this.d = d; this.room = d.g.room; this.park = this.room.park; this.true = new True(d); this.own = { colliders: null, blockers: [], n: -1 }; this.H = answer(); this.A = answer(); this.near = []; this.sw = {}; const B = this.room.bounds || { x0: -20, x1: 28, z0: -22, z1: 16 }; this.N = { x0: B.x0 - 1, x1: B.x1 + 1, z0: B.z0 - 1, z1: B.z1 + 1 }; }
+  constructor(d) { this.d = d; this.room = d.g.room; this.park = this.room.park; this.true = new True(d); this.own = { colliders: null, blockers: [], n: -1 }; this.H = answer(); this.A = answer(); this.near = []; this.kinds = 0; this.sw = {}; const B = this.room.bounds || { x0: -20, x1: 28, z0: -22, z1: 16 }; this.N = { x0: B.x0 - 1, x1: B.x1 + 1, z0: B.z0 - 1, z1: B.z1 + 1 }; }
+  // (what the first shot wants, got ready beforehand: one square's boxes, or one lot of Nan's own, in a picture. All of it at once was a picture three times as long, the moment you took a gun out. True: did some)
+  soon(at) { const P = this.park, H = this.hers(); if (!H.__sweep) { sweep(H, _a.copy(at), _b.copy(at).setY(at.y + 0.1), 0.01, this.sw); return true; } if (!P) return false; if (this.kinds < FIRM.length) { things.parts(FIRM[this.kinds++]); return true; } for (const s of P.sq.values()) if (!s.shotAt && Math.max(Math.abs(s.x - at.x), Math.abs(s.z - at.z)) < 230) { this.boxes(s); this.true.hard(s); return true; } return false; }
   // a square of the park's solid things, as turned boxes (worked out once, the first time a shot goes near it)
   boxes(s) { if (s.shotAt) return s.shotAt; const L = [], put = (x, z, ry, w, d, y0, y1, what, of = null) => { if (w > 0 && d > 0 && y1 > y0) L.push({ of, x, z, c: Math.cos(ry), s: Math.sin(ry), w: w / 2, d: d / 2, y0, y1, r: Math.hypot(w, d) / 2, what }); };
     for (const h of s.homes) { const q = h.d.solids || [], c = Math.cos(h.ry), n = Math.sin(h.ry), one = (x0, x1, z0, z1, y0, y1) => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; put(h.x + x * c + z * n, h.z - x * n + z * c, h.ry, x1 - x0, z1 - z0, y0, y1, 'home', h); };
@@ -83,5 +85,6 @@ export class Hits {
   // in Nan's plot: things there are hers
   nans(p) { return p.x > HERS.x0 && p.x < HERS.x1 && p.z > HERS.z0 && p.z < HERS.z1; }
 }
+const FIRM = ['pc-car-1', 'pc-car-2', 'pc-car-3', 'pc-car-4', 'op-bench', 'op-bin', 'op-bollard', 'op-planter', 'statue-planter'];      // (soon(): the cars and things about the park a shot can meet: guns_true.js's KINDS)
 const HERS = { x0: -14.7, x1: 13.8, z0: -14.0, z1: 7.4 };      // (Nan's: her drive to the side path, and the back hedge to the kerb. levels/sandybay.js)
 const KIND = /^op-(bench|bin|bollard|planter)|^statue-planter/, V2 = V(), _go = V(), CAR = { x: 0, z: 0, c: 1, s: 0, w: 0.9, d: 2.1, y0: 0.15, y1: 1.45, r: 2.3 };

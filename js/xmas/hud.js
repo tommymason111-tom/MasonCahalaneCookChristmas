@@ -89,5 +89,6 @@ export class Hud {
     $('#rs-lines').innerHTML = lines.map(l => `<div class="rl">${esc(l)}</div>`).join('');
     r.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) act[b.dataset.r](); };
   }
-  update() { if (this._tt) this.placeToast(); }
+  // (looked at eight times a second, not every picture: measuring the page makes the browser lay it all out again there and then)
+  update() { if (!this._tt) return; const now = performance.now(); if (now - (this._pt || 0) < 125) return; this._pt = now; this.placeToast(); }
 }

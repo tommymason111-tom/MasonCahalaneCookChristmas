@@ -8,7 +8,7 @@
 // swapped for one with nothing on top and a heap inside, one drawing, a sweet fewer each time (setDrawRange).
 import * as THREE from 'three';
 import { FOODS } from '../config.js';
-import { EXTRA_MESH } from '../foods.js';
+import { EXTRA_MESH, outline } from '../foods.js';
 import { fxBus } from '../audio.js';
 import { addHoldSpecs } from '../hold.js';
 import * as things from '../things.js';
@@ -52,7 +52,7 @@ let TOLD = 0;      // (how it's done: said the first time you've a tub in your h
 function toMouth(h, p) { const t = p && p.flatMode ? p.flatEatT : -1; if (t > 0.12 && this.heldBy === p.flatHolder) this.obj.position.lerp(p.mouth, Math.min(1, (t - 0.12) / 0.16) * 0.85); }
 export class Tubs {
   // the shapes made first, a tub at a time (they take a moment: never while you're playing)
-  static async make(g) { for (const k of ['selectbox', 'nantub', ...(things.has('celebtub') ? ['celebtub'] : [])]) { await ready(k); await step(); } for (let i = 0; i < 6; i++) miniBar(i); wrapper(); for (let i = 0; i < 3; i++) EXTRA_MESH.chlid(i); await step(); FOODS.celebtub.hidden = !things.has('celebtub'); return new Tubs(g); }
+  static async make(g) { for (const k of ['selectbox', 'nantub', ...(things.has('celebtub') ? ['celebtub'] : [])]) { await ready(k); await step(); outline(k); await step(); } for (let i = 0; i < 6; i++) { miniBar(i); outline('minihero', i); } wrapper(); outline('sweetwrap'); await step(); for (let i = 0; i < 3; i++) { EXTRA_MESH.chlid(i); outline('chlid', i); await step(); } await step(); FOODS.celebtub.hidden = !things.has('celebtub'); return new Tubs(g); }
   constructor(g) {
     this.g = g; this.p = g.player; this.open = []; this.lids = []; this.bits = []; this.pool = { selectbox: [], nantub: [], celebtub: [] }; this.arm = { isArm: true, held: null, pulse() {} }; this.heard = null; this.wait = 0; this.near = [false, false]; this.homeT = 1; this.homes = [];
     const I = g.items, rm = I.remove.bind(I); I.remove = (it) => { if (it.tub) this.forget(it); if (it.onPlace && (it.type === 'chlid' || it.fromTub)) it.onPlace = null; it.fromTub = false; rm(it); };

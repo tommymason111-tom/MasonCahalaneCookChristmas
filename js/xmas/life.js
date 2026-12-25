@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import { Habits } from './habits.js';
 import { BirdPair } from './birdpair.js';
 import { Chatting } from './chatting.js';      // (them talking to each other)
-import { findWall, movesClock } from './moves.js';
+import { findWall, movesClock, shapeSoon } from './moves.js'; import { step } from '../pace.js';
 import './sips.js';      // (how anybody drinks anything)
 import { fitSeats } from '../seating.js';
 
@@ -244,7 +244,7 @@ export class Life {
     for (const c of this.g.cast) if (!c.active || !this.on) this.habits.tick(c, dt);
     this.habits.greet(dt); this.bird.update(dt); this.talks.update(dt); this.react(dt);
     for (const c of this.g.cast) if (this.t > c.lookNext) this.look(c);
-    if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); }
+    if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); if (!this.sizing) { const c = this.g.cast.find(c => c.rag.mesh && !c.rag._mvShape); if (c) { this.sizing = true; shapeSoon(c.rag, step).catch(() => {}).then(() => { this.sizing = false; }); } } }
   }
   // WHO THEY LOOK AT (every second or so each, staggered): someone who's just gone over, something flying at them, Teddy
   // dashing past, whoever's talking near them (or the one they're chatting with), you if you're close; else nothing in

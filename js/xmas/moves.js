@@ -60,9 +60,13 @@ const talkTo = (c, bank) => sayB(c, bank);
 
 // ---- the shape of them: how far forward and how far out their clothes come at each height, off their own model, once ----
 const NX = 20, NY = 48;
-function shape(r) {
-  if (r._mvShape) return r._mvShape; const H = r.height, P = r.mesh.geometry.attributes.position, f = new Float32Array(NX * NY).fill(-9), s = new Float32Array(NY), b = new Float32Array(NY).fill(9), sh = r.parts.uArmL.def.a, top = sh.y - 0.09 * H / 1.68, wx = Math.abs(sh.x);
-  for (let i = 0, n = P.count; i < n; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), ax = Math.abs(x); if (ax > 0.3 || y < 0 || (y > top && ax > wx * 0.75)) continue; const j = Math.min(NY - 1, (y / H * NY) | 0), k = clamp(((x + 0.25) / 0.5 * NX) | 0, 0, NX - 1); if (z > f[j * NX + k]) f[j * NX + k] = z; if (z < b[j] && ax < 0.06) b[j] = z; if (ax > s[j] && Math.abs(z) < 0.09) s[j] = ax; }
+function shape(r) { if (r._mvShape) return r._mvShape; const G = shaping(r); for (;;) { const q = G.next(); if (q.done) return q.value; } }
+// (the same beforehand, on the side, so the first hand to a face or a tummy isn't a picture on its own. step(): waits its turn)
+export async function shapeSoon(r, step) { if (r._mvShape || !r.mesh) return; const G = shaping(r); while (!r._mvShape && !G.next().done) await step(); }
+function* shaping(r) {
+  const H = r.height, P = r.mesh.geometry.attributes.position, f = new Float32Array(NX * NY).fill(-9), s = new Float32Array(NY), b = new Float32Array(NY).fill(9), sh = r.parts.uArmL.def.a, top = sh.y - 0.09 * H / 1.68, wx = Math.abs(sh.x);
+  const A = P.array, w = P.itemSize, flat = !P.isInterleavedBufferAttribute && !P.normalized && A instanceof Float32Array;      // (straight off the list: thirty thousand corners, the first time they move their hands, was a picture on its own)
+  for (let i = 0, n = P.count; i < n; i++) { if (i % 6000 === 5999) yield; const x = flat ? A[i * w] : P.getX(i), y = flat ? A[i * w + 1] : P.getY(i), z = flat ? A[i * w + 2] : P.getZ(i), ax = Math.abs(x); if (ax > 0.3 || y < 0 || (y > top && ax > wx * 0.75)) continue; const j = Math.min(NY - 1, (y / H * NY) | 0), k = clamp(((x + 0.25) / 0.5 * NX) | 0, 0, NX - 1); if (z > f[j * NX + k]) f[j * NX + k] = z; if (z < b[j] && ax < 0.06) b[j] = z; if (ax > s[j] && Math.abs(z) < 0.09) s[j] = ax; }
   // (a square no corner of the model happened to fall in, or only one from the back of them, isn't a hole in their front: it's as far out as what's round it.
   //  Karen's jumper has big plain triangles over the tummy, and a hand laid there went in through her to the back)
   const F = f.slice(), mid = NX / 2; for (let j = 1; j < NY - 1; j++) for (let k = mid - 5; k < mid + 5; k++) { const q = j * NX + k; let hi = -9; for (let a = -1; a <= 1; a++) for (let d = -1; d <= 1; d++) hi = Math.max(hi, F[q + a * NX + d]); if (hi > -5 && F[q] < hi - 0.05) f[q] = hi - 0.005; }
