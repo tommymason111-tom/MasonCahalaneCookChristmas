@@ -1,2 +1,0 @@
-NSMS 20s {"ms":9.5,"ms2":6.3,"cast":"lisa 1.7,0.7 | joan 2.9,-0.2 | charli 8.0,0.2 | karen 8.5,0.3 | paul 6.5,0.3 | michael 7.1,0.4 | sophie 6.6,1.2 | jimmy 5.7,1.2","extras":null,"again":5.9}
-NSMS 20s PROBLEMS 2 warning sharper: strips could not be checked
