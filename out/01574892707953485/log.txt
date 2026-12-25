@@ -1,0 +1,25 @@
+tb_tr 28s start 28 things looked at; tubs selectbox 0, nantub 0
+tb_tr 28s look {"t":"baileys","gap":-0.397,"high":0.29,"at":[-3.83,0.857,-7.61],"home":false}
+tb_tr 28s look {"t":"lemonade","gap":-0.277,"high":0.19,"at":[-7.79,0.097,-14.83],"home":false}
+tb_tr 28s look {"t":"lemonade","gap":-0.277,"high":0.19,"at":[-7.79,0.097,-14.7],"home":false}
+tb_tr 28s look {"t":"beercan","gap":-0.277,"high":0.165,"at":[-7.79,0.097,-14.56],"home":false}
+tb_tr 28s look {"t":"j20","gap":-0.239,"high":0.211,"at":[-7.79,0.375,-14.97],"home":false}
+tb_tr 28s look {"t":"beercan","gap":-0.239,"high":0.165,"at":[-7.79,0.375,-14.83],"home":false}
+tb_tr 28s look {"t":"cokezero","gap":-0.239,"high":0.122,"at":[-7.79,0.375,-14.7],"home":false}
+tb_tr 28s look {"t":"j20","gap":-0.239,"high":0.211,"at":[-7.79,0.375,-14.56],"home":false}
+tb_tr 28s on the tin qstreet
+tb_tr 28s on the tin qstreet
+tb_tr 34s selectbox 0.740 pos 0.868 | nantub 0.595 pos 0.697 // constructor setOut home spawn on size openUp shell fill shutUp forget lidAt makeLid popped wake tell putLid take press at ride hand aimed clear busy word act one tap carry bite emptied rustle update
+tb_tr 34s a new go: null
+tb_tr 36s new go 28 things looked at; tubs selectbox 0, nantub 0
+tb_tr 36s look {"t":"baileys","gap":-0.397,"high":0.29,"at":[-3.83,0.857,-7.61],"home":false}
+tb_tr 36s look {"t":"lemonade","gap":-0.277,"high":0.19,"at":[-7.79,0.097,-14.83],"home":false}
+tb_tr 36s look {"t":"lemonade","gap":-0.277,"high":0.19,"at":[-7.79,0.097,-14.7],"home":false}
+tb_tr 36s look {"t":"beercan","gap":-0.277,"high":0.165,"at":[-7.79,0.097,-14.56],"home":false}
+tb_tr 36s look {"t":"j20","gap":-0.239,"high":0.211,"at":[-7.79,0.375,-14.97],"home":false}
+tb_tr 36s look {"t":"beercan","gap":-0.239,"high":0.165,"at":[-7.79,0.375,-14.83],"home":false}
+tb_tr 36s look {"t":"cokezero","gap":-0.239,"high":0.122,"at":[-7.79,0.375,-14.7],"home":false}
+tb_tr 36s look {"t":"j20","gap":-0.239,"high":0.211,"at":[-7.79,0.375,-14.56],"home":false}
+tb_tr 36s on the tin qstreet
+tb_tr 36s on the tin qstreet
+tb_tr 36s no errors
