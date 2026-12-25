@@ -1,0 +1,3 @@
+sandybay 8s SAYS sharper: strips could not be checked
+sandybay 47s jasmine 5 ms: let go of, made, pictures gone 0, shape kept true | myrtle is out already | myrtle 40 ms: held on to, made, pictures gone 0, shape kept true | alder 120 ms: let go of, FAILED Cannot read properties of undefined (reading 'width') | rowan 300 ms: let go of, FAILED Cannot read properties of undefined (reading 'width') | hazel is out already | hazel 700 ms: held on to, made, pictures gone 0, shape kept true
+sandybay 47s PROBLEMS 1 warning sharper: strips could not be checked
