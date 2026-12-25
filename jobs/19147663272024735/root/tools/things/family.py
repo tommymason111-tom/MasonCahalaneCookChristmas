@@ -532,12 +532,12 @@ def fire(W, H, D, shelf, pebbles=False):
     sheet('bed', bed, (420, 50), (30, 4), EM, smooth=180)
     if pebbles:      # (smooth dark ones, heaped along it two and three deep, the glow coming up between them)
         def stone(n):
-            x, y, z = n.xyz(); i = n.noise(0.045, 2, 0.4); c = n.ramp(n.add(n.mul(i, 0.8), n.mul(n.noise(0.0022, 4, 0.7), 0.2)), [(0.32, '#1c1e22'), (0.48, '#34373d'), (0.62, '#4d5159'), (0.76, '#6d727a')]); glow = n.map(n.math('SUBTRACT', z, n.mul(n.noise(0.02, 3), 0.012)), z0 + 0.001, z0 + 0.022, 1, 0)
+            x, y, z = n.xyz(); i = n.noise(0.045, 2, 0.4); c = n.ramp(n.add(n.mul(i, 0.8), n.mul(n.noise(0.0022, 4, 0.7), 0.2)), [(0.32, '#1c1e22'), (0.48, '#34373d'), (0.62, '#4d5159'), (0.76, '#6d727a')]); glow = n.map(n.math('SUBTRACT', z, n.mul(n.noise(0.02, 3), 0.012)), z0 - 0.002, z0 + 0.018, 1, 0)
             return dict(col=n.mix(c, '#ff7a1c', n.mul(glow, 0.72)), gloss=0.46, bump=n.bump(n.noise(0.0016, 4, 0.7), 0.00025))
         ST = mat('stone', make=stone, texel=1.3); g = random.Random(11); ym = (yf + yr) / 2; k = 0
-        for row, (n, dy, up, big) in enumerate(((17, -0.022, 0.0125, 1.0), (16, 0.012, 0.0190, 1.05), (11, -0.004, 0.0345, 0.95), (4, 0.010, 0.0480, 0.85))):
+        for row, (n, dy, up, big) in enumerate(((17, -0.022, 0.0125, 1.0), (16, 0.012, 0.0170, 1.05), (11, -0.004, 0.0300, 0.95), (3, 0.008, 0.0425, 0.85))):
             for i in range(n):
-                w = xi * 2 - 0.050; x = -w / 2 + w * (i + 0.5) / n + g.uniform(-0.008, 0.008) + (0.16 if row == 3 else 0); a = math.radians(g.uniform(-55, 55)); tl = math.radians(g.uniform(-16, 16)); R_ = [g.uniform(0.0205, 0.0290) * big, g.uniform(0.0165, 0.0205) * big, g.uniform(0.0125, 0.0165) * big]; c = (x, min(yr - 0.022, max(yf + 0.020, ym + dy + g.uniform(-0.004, 0.004))), float(hz(np.array(x), np.array(ym + dy))) + up); q = k * 1.7; k += 1
+                w = xi * 2 - 0.054; w *= 0.52 if row == 3 else 1; x = -w / 2 + w * (i + 0.5) / n + g.uniform(-0.008, 0.008) ; a = math.radians(g.uniform(-55, 55)); tl = math.radians(g.uniform(-16, 16)); R_ = [g.uniform(0.0205, 0.0290) * big, g.uniform(0.0165, 0.0205) * big, g.uniform(0.0125, 0.0165) * big]; c = (x, min(yr - 0.022, max(yf + 0.020, ym + dy + g.uniform(-0.004, 0.004))), float(hz(np.array(x), np.array(ym + dy))) + up); q = k * 1.7; k += 1
                 def pb(U, V, fine, a=a, tl=tl, R_=R_, c=c, q=q):
                     A = (1 - U) * TAU; B_ = (V - 0.5) * math.pi; sq = 1 + 0.09 * np.sin(A * 2 + q) + 0.05 * np.sin(A * 3 + q * 2) * np.cos(B_); X_ = R_[0] * np.cos(B_) * np.cos(A) * sq; Y_ = R_[1] * np.cos(B_) * np.sin(A) * sq; Z_ = R_[2] * np.sin(B_) + X_ * math.tan(tl)
                     return c[0] + X_ * math.cos(a) - Y_ * math.sin(a), np.minimum(yr - 0.001, c[1] + X_ * math.sin(a) + Y_ * math.cos(a)), c[2] + Z_
