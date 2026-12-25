@@ -1,0 +1,24 @@
+fkq6 52s here {"n":260,"lite":true,"on":[],"who":[["bev",true,0,-7.009924624543134],["trev",true,0,8.491712323268953],["cedric",true,0,5.758048651498568],["lynn",true,0,-2.9783723130701736],["nige",true,0,-0.17616863261771165],["walt",true,0,-1.0943058495790892]]}
+fkq6 52s 1.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 53s 2.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 53s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 53s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 57s pic all
+fkq6 58s 3.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 58s 4.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 58s bev nobody
+fkq6 58s 5.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 58s 6.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 58s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 58s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 59s pic fight
+fkq6 59s 7.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 59s 8.0 bev  n0 idle (-7.6,-3.2) y0.00
+fkq6 59s end {"lost":[],"said":[],"bombs":0,"ready":true,"lit":16777215}
+fkq6 61s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 61s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 62s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 62s SAYS THREE.WebGLRenderer: Can't change size while VR device is presenting.
+fkq6 63s cost {"on":[],"with":[2,3.4],"noNeighbours":[2,3.2],"water":null,"drawn":[112,343890],"noWater":[112,343890]}
+fkq6 63s fling {"id":"nige","fail":"not here"}
+fkq6 63s PROBLEMS 8 warning THREE.WebGLRenderer: Can't change size while VR device is presenting.
