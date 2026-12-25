@@ -1,0 +1,2 @@
+FL_reachbase_sandybay_park 30s walk sandybay park 4 fingerprint -353532465 points 600 clamp ms mean 0.0134 p99 0.100 some [[23.3098,37.6922,0],[31.8512,10.3009,-0.068],[14.4002,27.6429,-0.068],[18.5073,3.6552,-0.068]]
+FL_reachbase_sandybay_park 30s no errors

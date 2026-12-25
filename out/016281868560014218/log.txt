@@ -1,7 +1,0 @@
-VP3 35s packs asked for before anybody's about: 0
-VP3 51s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'set')
-    at Ragdoll.pos (http://localhost:36343/js/ragdoll.js?v=6630aaa1e4:2036:73)
-    at Local.headPos (http://localhost:36343/js/character.js?v=e938254efd:135:34)
-    at eval (eval at evaluate (:311:30), <anonymous>:15:201)
-
-VP3 51s no errors
