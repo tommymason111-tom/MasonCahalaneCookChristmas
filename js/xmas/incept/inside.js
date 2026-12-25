@@ -75,7 +75,7 @@ export class Inside {
 
   // ------------------------------------------------ the headset: both hands, and walking about
   grips(dt) {
-    let near = 0; for (const h of this.hands) { const X = controllerOf(h.side), src = X && X.data; h.on = false; h.down = h.up = false; if (!src) { if (h.hold && this.w) this.w.letGo(h, _v.set(0, 0, 0)); h.was = h.shut = false; continue; } let press = false;
+    let near = 0; for (const h of this.hands) { const X = controllerOf(h.side), src = X && X.data; h.on = false; h.down = h.up = false; if (!src) { if (h.hold && this.w) this.w.letGo(h, _v.set(0, 0, 0)); h.was = h.shut = false; continue; } let press = false; h.bare = !!src.hand;
       if (src.hand) { const j = X.hand.joints, a = j['index-finger-tip'], b = j['thumb-tip'], wr = j.wrist; if (a && b && wr && a.visible && wr.visible) { a.getWorldPosition(h.p); h.p.add(b.getWorldPosition(_v)).multiplyScalar(0.5); wr.getWorldQuaternion(h.q); _v.set(0, 0, 0.07).applyQuaternion(h.q); h.p.add(_v); h.on = true; } press = h.pinch; }
       else { const G = X.grip.visible ? X.grip : X.ctrl; if (G.visible) { G.matrixWorld.decompose(h.p, h.q, _s); if (X.ctrl.visible) X.ctrl.matrixWorld.decompose(_v, h.q, _s); h.on = true; } const b = src.gamepad && src.gamepad.buttons; press = !!(b && ((b[0] && b[0].pressed) || (b[1] && b[1].pressed))); }
       if (X.ctrl.visible) { X.ctrl.matrixWorld.decompose(h.o, _q, _s); h.d.set(0, 0, -1).applyQuaternion(_q); } else { h.o.copy(h.p); h.d.set(0, 0, -1).applyQuaternion(h.q); }
