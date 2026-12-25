@@ -20,7 +20,6 @@ export default class SunHero {
     ...STRONG_MOVES,
     { id: 'flat', name: 'FLAT OUT', press: false, how: { vr: 'Flying: put both fists out in front', phone: 'Flying: push the stick up as well', pc: 'Flying: hold W as well' } },
     { id: 'hover', name: 'HOVER', press: false, how: { vr: 'Flying: open your hands and hold both arms out', phone: 'Flying: pull the stick back', pc: 'Flying: hold S' } },
-    { id: 'leap', name: 'GREAT JUMP', press: false, how: { vr: 'Outdoors, press A. Again in the air goes higher', phone: 'Outdoors, tap JUMP. Again in the air goes higher', pc: 'Outdoors, press Space. Again in the air goes higher' } },
   ] };
   constructor(H) { this.H = H; this.S = this.F = this.T = null; this.E = 0.7; this.shown = -1; this.flat = false; this.balls = Array.from({ length: BALLS }, () => ({ p: V(), v: V(), t: 0, on: false, k: 1 })); this.grow = [0, 0]; this.btn = { charge: false, beam: false }; this.bk = 0; this.trail = 0; this.acc = 0; this.wasFull = false; this.palm = V(); this.lampT = 0; this.heat = 0; this.petals = 0; }
   async load() { this.S = await Sky.of(this.H); this.F = new Flight(this.H, this.S, { flat: 1.1 }); this.T = new Things(this.H, this.S); this.X = new Strong(this.H, this.S); await early(this.T.root, [], () => !this.H.dead); }
@@ -31,7 +30,6 @@ export default class SunHero {
   ate(def) { if (/pie|tea|coffee|chocolate|soup|gravy|pudding|roast|turkey|mulled|pizza/i.test(def.name || def.id || '')) { this.add(0.3); this.S.snd.bloom(); this.H.say('topup'); } }
 
   press(h, k) { if (this.F.air) return true; if (!this.flat && this.X.press(h, k)) return true; if (k === 'grip') return h.out > 0.4 && h.dir.y > -0.5 && !this.handy(h); return !this.handy(h); }
-  jump() { return !this.flat && this.F.bound(12); }
   landed(hard) { this.F.land(hard); if (hard > 8 && !this.flat) this.X.stamp(Math.min(2, hard / 9)); }
   handy(h) { const a = h.raw && h.raw.aim; return !!(a && a.near); }
   release(h, k) { this.X.release(h, k); if (k === 'trigger') this.let(h); }
