@@ -1,0 +1,134 @@
+plg_before 92s quiet 60 s, xr true, ready: sugar 0.1, mincepie 0.1, party 0.1, globe 0.1, wardrobe 3.2, telly 3.5, cheats 3.7, scanner 5.9, wrap 8.4, shiny 8.8, suitcase 27.9, phone 29.0, scooter 29.1, plug 29.3, headset 35.6, stars 35.7, clubhouse 35.8, decor 36.1, glue 37.8, comics 37.9 | places in: road roadw roade way green back
+  longest pieces: 12.8 scanner_shapes.js:35<scanner.js:27<extras.js:36
+    11.0 scanner_shapes.js:32<scanner.js:27<extras.js:36
+    8.7 scanner_shapes.js:36<scanner.js:27<extras.js:36
+    7.8 wardrobe.js:55<trunk.js:13
+    6.3 beach_shapes.js:25<beach_shapes.js:28<beach_shapes.js:219<beach.js:28<suitcase.js:33
+    5.8 beach_shapes.js:28<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+    5.7 wardrobe.js:25<wardrobe.js:55<trunk.js:13
+    5.4 beach_shapes.js:134<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+    5.3 beach_shapes.js:111<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+    4.8 scanner_shapes.js:46<scanner.js:27<extras.js:36
+    4.5 antics_props.js:112<antics.js:41<antics.js:273<main.js:1075<main.js:227
+    4.5 antics_props.js:112<antics.js:41
+    4.5 beach_shapes.js:27<beach_shapes.js:29<beach_shapes.js:220<beach.js:28<suitcase.js:33
+    4.3 antics_props.js:112<antics.js:41
+    4.3 beach_shapes.js:117<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+    3.8 antics_props.js:112<antics.js:41
+    3.1 beach_shapes.js:110<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+    3.0 beach_shapes.js:116<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+    2.8 antics_props.js:112<antics.js:41
+    2.7 scanner_shapes.js:43<scanner.js:27<extras.js:36
+    2.6 antics_props.js:112<antics.js:41
+    2.6 antics_props.js:112<antics.js:41
+    2.6 beach_shapes.js:134<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+    2.6 beach_shapes.js:134<beach_shapes.js:219<beach.js:28<suitcase.js:33<extras.js:36
+  the page held up longest: 227@0.6 156@36.1 156@9.7 133@32.0 115@1.6 114@1.0 110@18.6 107@24.9 96@10.4 86@43.5 79@0.4 78@25.6 75@19.2 66@0.8
+plg_before 92s BY FILE, ms with all it calls 
+    142 antics_props.js
+    44 trunk.js
+    18 dream.js
+    16 decor_look.js
+    14 park_deck.js
+    13 antics.js
+    6 held.js
+plg_before 92s BY FUNCTION 
+    138 antics_props.js ahead:112
+    40 antics_props.js P:44
+    40 trunk.js find:18
+    22 trunk.js hit:20
+    20 antics_props.js glove:102
+    17 dream.js update:54
+    17 antics_props.js :19
+    15 antics_props.js case:70
+    15 antics_props.js fit:15
+    13 decor_look.js shape:75
+    10 antics_props.js trolley:87
+    8 antics.js get:39
+    8 trunk.js clear:36
+    7 park_deck.js open:39
+    7 antics_props.js vac:55
+    7 antics_props.js pad:101
+    7 trunk.js put:12
+    7 antics_props.js drone:63
+    6 antics_props.js bar:87
+    6 antics_props.js bag:98
+    5 trunk.js flood:36
+    5 park_deck.js mine.N.gather:43
+    5 antics.js update:272
+    3 antics_props.js brush:61
+    3 held.js Held:17
+    3 antics_props.js :27
+    3 antics_props.js thing:116
+    2 antics_props.js bucket:80
+    2 antics_props.js :25
+    2 antics_props.js duster:75
+    2 antics_props.js parcel:95
+    2 antics_props.js sprout:68
+    2 antics_props.js :31
+    2 antics_props.js tin:105
+    2 antics_props.js plug:83
+    2 antics_props.js :30
+    2 antics_props.js fluff:78
+    2 held.js update:31
+    1 antics_props.js veg:92
+    1 antics_props.js :26
+    1 held.js :1
+    1 decor_look.js lights:99
+    1 antics_props.js :28
+    1 park_deck.js update:30
+    1 decor_look.js still:74
+    1 antics_props.js remote:85
+    1 antics_props.js :29
+    1 dream.js get on:22
+    1 antics_props.js blades:66
+    1 antics_props.js put:117
+    1 antics_props.js :24
+    1 antics_props.js duck:81
+    1 antics_props.js loaf:93
+    1 antics_props.js :23
+    1 antics_props.js lid:106
+    0 trunk.js :29
+plg_before 92s WHERE IT GOES 
+    30 antics_props.js P:44 <- P
+    20 trunk.js hit:20 <- hits
+    15 antics_props.js fit:15 <- measureText
+    13 decor_look.js shape:75 <- shape
+    10 dream.js update:54 <- update
+    7 antics_props.js ahead:112 <- step
+    7 trunk.js find:18 <- find
+    6 antics_props.js ahead:112 <- setFromBufferAttribute
+    5 trunk.js flood:36 <- flood
+    5 antics.js update:272 <- update
+    4 antics_props.js P:44 <- Uint16BufferAttribute
+    3 antics_props.js P:44 <- applyMatrix4
+    3 dream.js update:54 <- find
+    3 antics_props.js glove:102 <- Uint16BufferAttribute
+    3 antics_props.js ahead:112 <- mergeGeometries
+    3 antics_props.js ahead:112 <- getX
+    2 trunk.js clear:36 <- clear
+    2 trunk.js find:18 <- now
+    2 antics_props.js sprout:68 <- SphereGeometry
+    2 antics_props.js glove:102 <- glove
+    2 dream.js update:54 <- onFoot
+    2 park_deck.js open:39 <- open
+    2 antics_props.js case:70 <- angleTo
+    2 antics_props.js ahead:112 <- mergeAttributes
+    2 antics_props.js case:70 <- clamp
+    2 antics_props.js fluff:78 <- fluff
+    2 dream.js update:54 <- get stunned
+    2 park_deck.js mine.N.gather:43 <- gather
+    2 trunk.js put:12 <- put
+    2 antics_props.js drone:63 <- getUv
+    2 park_deck.js mine.N.gather:43 <- mine.N.gather
+    2 park_deck.js open:39 <- getProgram
+    2 held.js update:31 <- update
+    2 antics_props.js P:44 <- arrayNeedsUint32
+    1 antics_props.js thing:116 <- add
+    1 antics_props.js bag:98 <- convertBufferAttribute
+    1 antics.js get:39 <- into.traverseVisible
+    1 antics_props.js ahead:112 <- ahead
+    1 antics_props.js pad:101 <- pad
+    1 antics_props.js case:70 <- RoundedBoxGeometry
+plg_before 92s fetched parked/see3.tex 369K, park/builds.tex 895K, park/builds.webp 94K, things/scooter.geo.tex 261K, things/scooter_c.webp 308K, things/scooter_n.webp 370K, parked/see2.tex 345K, parked/see4.tex 367K, folk/rowan.glb 1031K, theme/mighty.opus 579K, parked/see1.tex 370K, voices/geoff.bin 238K, voices/geoff_rude.bin 100K, theme/tinsel.opus 523K, theme/snow.opus 676K, sounds/ouch/m_blurgh1.mp3 6K, theme/sunny.opus 642K, sounds/ouch/m_gasp1.mp3 6K, sounds/ouch/m_long1.mp3 13K, sounds/ouch/m_shriek1.mp3 5K, sounds/ouch/m_yelp1.mp3 5K, sounds/ouch/n_ooh1.mp3 6K, sounds/ouch/n_up1.mp3 10K, suits/trunk.geo 191K, suits/trunk.webp 320K, sounds/ouch/n_whee1.mp3 12K, sounds/ouch/w_blurgh1.mp3 5K, sounds/ouch/w_gasp1.mp3 4K, sounds/ouch/w_long1.mp3 14K, suits/mighty.geo 326K, suits/tinsel.geo 410K, suits/tinsel_c.webp 789K, suits/tinsel_n.webp 468K, suits/mighty_c.webp 1004K, sounds/ouch/w_shriek1.mp3 4K, sounds/ouch/w_yelp1.mp3 2K, suits/mighty_n.webp 478K, suits/tinsel.geo 410K, suits/tinsel_c.webp 789K, sounds/ouch/m_blurgh2.mp3 6K, suits/tinsel_n.webp 468K, suits/snow.geo 321K, sounds/ouch/m_long2.mp3 12K, suits/snow_c.webp 528K, suits/snow_n.webp 124K, suits/sunny.geo 326K, suits/sunny_c.webp 1168K, suits/sunny_n.webp 274K, sounds/ouch/m_up2.mp3 11K, sounds/ouch/m_wah2.mp3 16K, sounds/ouch/m_yelp2.mp3 6K, sounds/ouch/n_ooh2.mp3 5K, sounds/ouch/w_blurgh2.mp3 6K, sounds/ouch/w_gasp2.mp3 4K, sounds/ouch/w_up2.mp3 13K, folk/hazel.glb 1099K, voices/dot.bin 269K, sounds/ouch/w_wah2.mp3 12K, voices/dot_rude.bin 115K, sounds/ouch/w_yelp2.mp3 2K, folk/crowd/round_hazel.bin 131K, sounds/ouch/m_groan3.mp3 14K, sounds/ouch/m_oof3.mp3 3K, sounds/ouch/m_ow3.mp3 6K, sounds/ouch/m_wah3.mp3 12K, sounds/ouch/m_yelp3.mp3 2K, folk/crowd/stroll_hazel.bin 177K, suits/snow.geo 321K, suits/snow_c.webp 528K, suits/snow_n.webp 124K, sounds/ouch/n_ooh3.mp3 4K, sounds/ouch/w_groan3.mp3 13K, sounds/ouch/w_oof3.mp3 2K, folk/crowd/family_hazel.bin 198K, sounds/ouch/w_ow3.mp3 4K, sounds/ouch/w_wah3.mp3 13K, sounds/ouch/w_yelp3.mp3 3K, sounds/ouch/m_groan4.mp3 9K, sounds/ouch/m_oof4.mp3 5K, sounds/ouch/m_wah4.mp3 11K, sounds/wood/through.mp3 20K, sounds/wood/f1.mp3 23K, sounds/wood/wood.mp3 71K, sounds/wood/bleat.mp3 7K, sounds/wood/f2.mp3 42K, sounds/wood/lampon.mp3 15K, sounds/wood/ice.mp3 13K, sounds/wood/f14.mp3 20K, sounds/wood/m1.mp3 29K, wood/wood.bin 1468K, sounds/wood/b1.mp3 26K, sounds/wood/sledge.mp3 28K, sounds/wood/f3.mp3 26K, sounds/wood/f5.mp3 25K, sounds/wood/q1.mp3 20K, sounds/ouch/m_yelp4.mp3 2K, sounds/wood/q2.mp3 32K, sounds/wood/q3.mp3 34K, sounds/wood/blizzard.mp3 21K, sounds/wood/splat.mp3 5K, sounds/wood/f6.mp3 20K, sounds/wood/q4.mp3 19K, sounds/wood/q5.mp3 21K, sounds/wood/q6.mp3 18K, sounds/wood/m2.mp3 19K, sounds/wood/b3.mp3 16K, sounds/wood/roar.mp3 37K, sounds/wood/snowfall.mp3 12K, sounds/wood/q7.mp3 45K, sounds/wood/flee.mp3 32K, sounds/wood/snort.mp3 9K, sounds/wood/l1.mp3 38K, sounds/ouch/n_ooh4.mp3 3K, sounds/wood/l2.mp3 42K, sounds/wood/rumble.mp3 23K, sounds/wood/bloom.mp3 40K, sounds/wood/l4.mp3 31K, sounds/wood/m3.mp3 27K, sounds/wood/f7.mp3 24K, sounds/wood/b7.mp3 10K, sounds/wood/f8.mp3 26K, sounds/wood/l6.mp3 23K, sounds/wood/l5.mp3 30K, sounds/wood/b2.mp3 18K, sounds/wood/q8.mp3 17K, sounds/wood/b4.mp3 34K, sounds/wood/b5.mp3 24K, sounds/wood/b6.mp3 23K, sounds/wood/f10.mp3 33K, sounds/wood/f11.mp3 23K, sounds/wood/f12.mp3 23K, sounds/wood/f13.mp3 20K, sounds/wood/f4.mp3 27K, sounds/wood/f9.mp3 26K, sounds/ouch/w_groan4.mp3 12K, sounds/wood/l10.mp3 29K, sounds/wood/l3.mp3 32K, sounds/wood/l7.mp3 40K, sounds/wood/l8.mp3 33K, sounds/wood/l9.mp3 35K, sounds/wood/m4.mp3 36K, sounds/wood/m5.mp3 20K, sounds/wood/m6.mp3 28K, sounds/wood/q10.mp3 23K, folk/myrtle.glb 1378K, sounds/wood/q9.mp3 23K, sounds/ouch/w_oof4.mp3 5K, voices/maureen.bin 284K, voices/maureen_rude.bin 107K, sounds/ouch/w_ow4.mp3 8K, sounds/ouch/w_wah4.mp3 8K, sounds/ouch/w_yelp4.mp3 3K, sounds/ouch/m_oof5.mp3 12K, sounds/ouch/m_wah5.mp3 10K, sounds/ouch/n_ooh5.mp3 3K, sounds/ouch/w_groan5.mp3 9K, sounds/ouch/w_wah5.mp3 7K, sounds/ouch/w_yelp5.mp3 5K, folk/crowd/round_basil.bin 134K, folk/crowd/core_myrtle.bin 546K, folk/crowd/stroll_basil.bin 132K, suits/sunny.geo 326K, suits/sunny_c.webp 1168K, suits/sunny_n.webp 274K, folk/crowd/park_myrtle.bin 97K, folk/crowd/family_basil.bin 193K, folk/jasmine.glb 991K, voices/ivy.bin 472K, voices/ivy_rude.bin 123K, folk/basil.glb 1035K, folk/crowd/core_alder.bin 530K, folk/crowd/round_myrtle.bin 136K, folk/crowd/park_alder.bin 86K, park/deck_road.tex 645K, park/decor.webp 142K, folk/crowd/stroll_myrtle.bin 238K, park/deck_back.tex 535K, park/deck_roade.tex 33K, park/deck_roadw.tex 181K, folk/crowd/round_jasmine.bin 137K, park/deck_way.tex 945K, folk/crowd/stroll_jasmine.bin 234K, park/deck_green.tex 173K, folk/crowd/family_jasmine.bin 196K, folk/crowd/core_hazel.bin 520K, folk/crowd/park_hazel.bin 103K, folk/crowd/core_basil.bin 537K, folk/crowd/stroll_alder.bin 212K, folk/crowd/park_basil.bin 89K, folk/crowd/family_alder.bin 198K, folk/crowd/family_rowan.bin 179K, folk/crowd/core_jasmine.bin 538K, folk/crowd/park_jasmine.bin 99K, parked/drivers.tex 184K, parked/drivers.webp 132K
+plg_before 92s no errors
