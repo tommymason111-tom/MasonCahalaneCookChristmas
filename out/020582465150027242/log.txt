@@ -1,0 +1,14 @@
+mv6M_sandybay 64s in sandybay quest
+mv6M_sandybay 147s VIEW lounge draws 474.3 tris 2067429
+VIEW kitchen draws 477.5 tris 2056914
+VIEW hall draws 474.3 tris 1892112
+VIEW bathroom draws 474.3 tris 1884615
+VIEW yellowBedroom draws 465.3 tris 1881843
+VIEW deck draws 489.8 tris 1973279
+VIEW lawn draws 470.3 tris 1915902
+VIEW front draws 466.0 tris 1941538
+PROGRAMS 184 geometries 558 textures 384
+TIME kitchen 3.400 (moving things off 3.300)
+TIME bathroom 2.700 (moving things off 2.900)
+ITS OWN 0.1100 ms a picture, worst 5.10
+mv6M_sandybay 147s no errors
