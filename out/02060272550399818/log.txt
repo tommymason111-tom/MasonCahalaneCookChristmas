@@ -1,0 +1,14 @@
+fkbake6 28s basil 6421ms bones 114 rows 235 0.45 -> 0.09 MB
+fkbake6 28s basil sweep 40, basil bbq 79, basil bbqTell 61, basil sing 55
+fkbake6 28s {"m":"basil","bones":114,"rows":235,"live":5,"up":0.94,"rest":0,"H":0,"head":2,"neck":[0,1.51,0.041],"jaw":53,"names":["pelvis","chest","head","uArmL","lArmL","uArmR","lArmR","uLegL","lLegL","uLegR","lLegR","handL","handR","indexL1","middleL1","indexL2","middleL2","indexL3","middleL3","ringL1","ringL2","ringL3","pinkyL1","pinkyL2","pinkyL3","thumbL1","thumbL2","thumbL3","indexR1","middleR1","indexR2","middleR2","indexR3","middleR3","ringR1","ringR2","ringR3","pinkyR1","pinkyR2","pinkyR3","thumbR1","thumbR2","thumbR3","footL","footR","spine1","spine2","spine3","spine4","spine5","neck1","neck2","neck3","jaw","cheekL","cheekR","breath","belly","uArmRollL","clavicleL","shoulderL1","shoulderL2","shoulderL3","uArmTwistL1","uArmTwistL2","forearmTwistL1","forearmTwistL2","wristRollL","wristL1","wristL2","thighRollL","hipL1","hipL2","hipL3","thighTwistL1","thighTwistL2","kneeL1","kneeL2","kneeL3","patellaL","shinTwistL1","shinTwistL2","ankleRollL","ankleL1","ankleL2","toesL","uArmRollR","clavicleR","shoulderR1","shoulderR2","shoulderR3","uArmTwistR1","uArmTwistR2","forearmTwistR1","forearmTwistR2","wristRollR","wristR1","wristR2","thighRollR","hipR1","hipR2","hipR3","thighTwistR1","thighTwistR2","kneeR1","kneeR2","kneeR3","patellaR","shinTwistR1","shinTwistR2","ankleRollR","ankleR1","ankleR2","toesR"],"moves":{"sweep":{"at":5,"n":40,"s":2.8,"things":["broom"]},"bbq":{"at":45,"n":79,"s":6,"things":["tray"]},"bbqTell":{"at":124,"n":61,"s":4.6,"once":1,"things":["tongs"]},"sing":{"at":185,"n":55,"s":6,"things":["carols"]}}}
+fkbake6 35s rowan 7234ms bones 114 rows 404 0.76 -> 0.15 MB
+fkbake6 35s rowan tangle 89, rowan seed 73, rowan fence 50, rowan fenceTalk 61, rowan dogWalk 22, rowan dogStand 49, rowan jog 28, rowan puff 32
+fkbake6 42s myrtle 6134ms bones 114 rows 367 0.70 -> 0.10 MB
+fkbake6 42s myrtle rock 36, myrtle rugTea 73, myrtle rugWave 36, myrtle knit 35, myrtle fence 50, myrtle fenceTalk 61, myrtle sing 55, myrtle armR 21
+fkbake6 48s jasmine 5866ms bones 114 rows 342 0.65 -> 0.10 MB
+fkbake6 48s jasmine rock 36, jasmine rugTea 73, jasmine rugWave 36, jasmine seed 73, jasmine sing 55, jasmine dogWalk 20, jasmine dogStand 49
+fkbake6 54s hazel 5918ms bones 114 rows 270 0.51 -> 0.11 MB
+fkbake6 54s hazel bauble 91, hazel sweep 40, hazel conduct 57, hazel ride 46, hazel rideWave 36
+fkbake6 60s alder 6082ms bones 114 rows 260 0.49 -> 0.09 MB
+fkbake6 60s alder tangle 89, alder pilot 64, alder pilotDuck 30, alder sing 55, alder armL 22
+fkbake6 60s no errors
