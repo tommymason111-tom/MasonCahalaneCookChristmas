@@ -14,6 +14,7 @@
 // The parts each have  constructor(dream), async ready(), start(), update(dt), stop(), dispose()  and what's written at the
 // top of each file. Nobody's hurt by it who's in the family: guns do nothing to them, or to Teddy, or to Nan's house.
 import * as THREE from 'three';
+import { step } from '../../pace.js';
 const V = () => new THREE.Vector3();
 export class Dream {
   // g: main.js's game (g.player, g.cast, g.room, g.scene, g.physics, g.teddy). o: { driving, camera, renderer, hud, app, touch, carols, loose, hint(t), hold(on), restart(), xr() }
@@ -28,7 +29,7 @@ export class Dream {
   // steal.js: you're sat in a stolen car
   stolen(car) { if (this.phase === 'free' && car !== this.car) { this.car = car; this.wake(); } this.car = car; if (this.phase === 'off') this.phase = 'stolen'; this.load(); }
   load() { return this.loading || (this.loading = (async () => { const [a, b, c, e, f, h] = await Promise.all([import('./guns.js'), import('./cops.js'), import('./show.js'), import('./steal_police.js'), import('./story.js'), import('./heat.js')]); if (this.dead) return;
-    this.guns = new a.Guns(this); this.cops = new b.Cops(this); this.show = new c.Show(this); await Promise.all([this.guns.ready(), this.cops.ready(), this.show.ready()]); if (this.dead) return; e.make(this.cops.kit); this.nick = new e.Nick(this); this.story = new f.Story(this); this.heavy = new h.Heat(this); this.isReady = true; })().catch(e => { console.warn('dream', e); for (const k of ['guns', 'cops', 'show']) { const p = this[k]; this[k] = null; if (p) try { p.dispose(); } catch (x) {} } this.loading = null; })); }      // (it didn't all get here: steal.js asks again in a few seconds)
+    this.guns = new a.Guns(this); this.cops = new b.Cops(this); this.show = new c.Show(this); await Promise.all([this.guns.ready(), this.cops.ready(), this.show.ready()]); if (this.dead) return; for (const _ of e.making(this.cops.kit)) { await step(); if (this.dead) return; } this.nick = new e.Nick(this); this.story = new f.Story(this); this.heavy = new h.Heat(this); this.isReady = true; })().catch(e => { console.warn('dream', e); for (const k of ['guns', 'cops', 'show']) { const p = this[k]; this[k] = null; if (p) try { p.dispose(); } catch (x) {} } this.loading = null; })); }      // (it didn't all get here: steal.js asks again in a few seconds)
   // you've got out of one you took: what was in its glove box is yours, had out or not (guns.js yours()), as soon as they're ready. (There's still one in there if you hadn't: steal.js stock())
   out(c) { if (this.phase !== 'on' && this.phase !== 'stolen') return; this.owed = true; this.load(); c.lidTo = 0; c.stuck = null; }
   // you've driven off

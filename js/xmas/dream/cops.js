@@ -11,11 +11,11 @@ import { Kit, CopCar, Way, PC } from './cops_car.js';
 import { Cop } from './cops_foot.js';
 import { noise } from './cops_sound.js';
 import { folk } from './folk.js';
-import { ride, scoop } from '../bonnet.js'; import { sfx } from '../../audio.js';
+import { ride, scoop } from '../bonnet.js'; import { sfx } from '../../audio.js'; import { step as slice } from '../../pace.js';
 
 const CARS = [0, 1, 2, 3, 3, 3], TOP = 18.5, clamp = THREE.MathUtils.clamp, KIND = ['wail', 'neenaw', 'yelp'];
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _n = new THREE.Vector3(), _sf = new THREE.Vector3(), _at = { x: 0, z: 0 }, _l = { x: 0, z: 0 }, _d = { x: 0, z: 0 };
-const slice = () => new Promise(r => (typeof requestAnimationFrame === 'function' ? setTimeout(r, 0) : r()));
+
 
 export class Cops {
   constructor(d) { this.d = d; const g = d.g, D = this.driving = d.o.driving; this.park = g.room.park; this.map = D.nav && D.nav.map; this.roads = D.roads; this.cars = []; this.cops = []; this.you = { x: 0, y: 0, z: 0, vx: 0, vz: 0, v: 0, ry: 0, car: null, at: new THREE.Vector3() }; this.last = { x: 0, z: 0 }; this.lost = false; this.running = false; this.ground = (x, z) => this.park.ground(x, z); this.t = 0; }

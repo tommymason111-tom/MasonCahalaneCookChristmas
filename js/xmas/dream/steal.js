@@ -33,7 +33,7 @@ export class Steal {
     if (this.dead || !this.park) return; this.t += dt; const D = this.D, p = this.p, now = D.now, K = this.K, inn = now && now.stolen ? now : null, lock = p.menuLock || D.busy || p.stunned || this.d.phase === 'over';
     if (inn !== this.inn) { this.inn = inn; if (inn) this.sat(inn); else this.unsat(); }
     if (now) { if (this.near) this.leave(); if (inn) this.inside(inn, dt, lock); } else this.onFoot(dt, lock);
-    if (K) { K.shards.update(dt); K.tossed.update(dt); K.alarm.update(dt, p.head); } for (let i = this.cars.length - 1; i >= 0; i--) this.each(this.cars[i], dt); for (const h of p.hands) this.seat(h, dt);
+    if (K) { K.gaps.update(); K.shards.update(dt); K.tossed.update(dt); K.alarm.update(dt, p.head); } for (let i = this.cars.length - 1; i >= 0; i--) this.each(this.cars[i], dt); for (const h of p.hands) this.seat(h, dt);
   }
   each(c, dt) {
     const B = this.arms, A = B.left.hold && B.left.T.car === c ? B.left : B.right.hold && B.right.T.car === c ? B.right : null; c.both(() => { if (c.swing(dt, A && c.side === c.T.side && !c.locked && A.a != null ? A.a : null)) sfx('hit_metal', c.outOf(_p.set(...c.M.I.handle), _p), 0.35);
