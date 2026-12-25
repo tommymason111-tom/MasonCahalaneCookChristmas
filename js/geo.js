@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import './sunside.js';
 import { mark as twinMark } from './levels/twin.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeAttributes } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
 
@@ -58,6 +58,12 @@ function fastPart(geo, m) {
   return g;
 }
 
+// (three's own mergeGeometries, the same to the last number, a list of numbers at a time (pace.js slowly()): a room's worth in one go held up the headset's hallway. What's out of the ordinary is left to three's)
+export function* joined(list) { const a = list[0], names = Object.keys(a.attributes), ix = !!a.index, plain = (g) => !!g.index === ix && !(ix && g.index.isInterleavedBufferAttribute) && !Object.keys(g.morphAttributes).length && Object.keys(g.attributes).length === names.length && names.every(k => g.attributes[k]);
+  if (!list.every(plain)) return mergeGeometries(list, false); const g = new THREE.BufferGeometry(); yield;
+  if (ix) { let n = 0, from = 0, top = 0, o = 0; for (const q of list) n += q.index.count; const I = new Uint32Array(n); for (const q of list) { const A = q.index.array; for (let j = 0; j < A.length; j++) { const v = A[j] + from; I[o++] = v; if (v > top) top = v; } from += q.attributes.position.count; yield; } g.setIndex(new THREE.BufferAttribute(top >= 65535 ? I : new Uint16Array(I), 1)); }
+  for (const k of names) { yield; const m = mergeAttributes(list.map(q => q.attributes[k])); if (!m) return null; g.setAttribute(k, m); } return g; }
+export function* mergeBit(parts) { const g = yield* joined(parts); parts.forEach(p => p.dispose()); yield; g.computeBoundingSphere(); return g; }
 export function merge(parts) {
   const g = mergeGeometries(parts, false);
   parts.forEach(p => p.dispose());

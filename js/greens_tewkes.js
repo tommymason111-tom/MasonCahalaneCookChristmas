@@ -4,7 +4,7 @@
 //   TAKES     which of the things stood about are grown here instead, and which of their own triangles are kept (a trunk, a vase): (x, y, z) -> stays?
 //   grow()    makes them. S: always there or only close to; I: indoors
 import * as THREE from 'three';
-import { V, U, rnd, reseed, shade, thin, hedge, bush, Bed, OUTDOORS, daylight } from './greens.js';
+import { V, U, rnd, reseed, shade, thin, hedge, bush, Bed, OUTDOORS, daylight } from './greens.js'; import { slowly } from './pace.js';
 import { none, bits, big, first, middles, crown, rose } from './greens_bits.js';
 import AT from './greenpage.js'; import { MOOD } from './lightout.js';
 
@@ -57,7 +57,7 @@ function edges(S, room, SC) { reseed(6160); const blade = (x, z, f, tall) => { i
 export async function grow({ room, scene, list, S, I, step }) { const SC = room.scale || 1, gold = new THREE.Box3(), done = [];
   for (const { s, m, g } of list) { await step(); m.decompose(_p, _q, _s); const q = _q.clone(), M = m.clone(); if (/^out-privet/.test(s.id)) { gold.union(new THREE.Box3(V(-0.59, 0, -0.33), V(0.59, 1.49, 0.33)).applyMatrix4(M)); done.push(s); continue; }
     reseed(_p.x * 311 + _p.z * 97 + 3); GROW[s.id](S, { at: _p.clone(), k: _s.y, kx: _s.x, g, to: (x, y, z) => V(x, y, z).applyMatrix4(M), dir: (x, y, z) => V(x, y, z).applyQuaternion(q) }, I); }
-  if (done.length) { const { min: a, max: b } = gold; hedge(S, S, [a.x, b.x, a.z, b.z, b.y - 0.03, a.y], { hue: GOLD, lift: 1.0, wall: 'prW', size: 0.4, tufts: ['pr2'], side: 'pr2', k: 0.85, gap: 0.125, edge: 0.10 }); await step(); }
-  if (room.floorAt) { fallen(S, room, SC); edges(S, room, SC); }
+  if (done.length) { const { min: a, max: b } = gold; await slowly(hedge(S, S, [a.x, b.x, a.z, b.z, b.y - 0.03, a.y], { hue: GOLD, lift: 1.0, wall: 'prW', size: 0.4, tufts: ['pr2'], side: 'pr2', k: 0.85, gap: 0.125, edge: 0.10 })); }
+  if (room.floorAt) { await step(); fallen(S, room, SC); await step(); edges(S, room, SC); await step(); }
   const L = room.sun; L.updateWorldMatrix(true, false); L.target.updateWorldMatrix(true, false); const sun = L.getWorldPosition(V()).sub(L.target.getWorldPosition(V())).normalize();
   return { light: OUTDOORS(), mood: MOOD, uniforms: daylight(sun, [1.25, 1.35, 1.5], [0.62, 0.62, 0.48]) }; }
