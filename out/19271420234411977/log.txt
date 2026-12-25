@@ -1,0 +1,15 @@
+vis_quest 49s visit 1 to sandybay: 1059 things, 1938385 triangles, 160 pictures worn, shapes on the chip 569, pictures 386
+vis_quest 119s visit 1 to tewkes: 1219 things, 1809958 triangles, 177 pictures worn, shapes on the chip 596, pictures 374 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vis_quest 171s visit 2 to sandybay: 1099 things, 2097210 triangles, 162 pictures worn, shapes on the chip 550, pictures 377
+vis_quest 171s    new: park: clubhouse near, park: clubhouse glass, park: door, park: door glass, park: clubhouse far, park: terrace near, park: terrace far, park: annexe near, park: annexe far, park: changing near, park: changing far, park: pool near
+vis_quest 171s    against the first visit, bits of 256 gone dark / changed: kitchen-2.1 0/5, corridor-0 0/5, ensuite-0 0/4, lounge-2.1 0/3, hall-4.2 0/3, lounge-4.2 0/2
+vis_quest 221s visit 2 to tewkes: 1213 things, 1806784 triangles, 177 pictures worn, shapes on the chip 559, pictures 367 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vis_quest 221s    against the first visit, bits of 256 gone dark / changed: kitchen-2.1 1/2, lounge-0 0/16, bed2-0 0/12, bath-2.1 0/9, hall-4.2 0/7, bed-2.1 0/7
+vis_quest 275s visit 3 to sandybay: 1133 things, 2202381 triangles, 160 pictures worn, shapes on the chip 547, pictures 374
+vis_quest 275s    new: park: clubhouse near, park: clubhouse glass, park: door, park: door glass, park: clubhouse far, park: terrace near, park: terrace far, park: annexe near, park: annexe far, park: changing near, park: changing far, park: pool near
+vis_quest 275s    against the first visit, bits of 256 gone dark / changed: ensuite-2.1 0/7, ensuite-0 0/4, lounge-0 0/3, lounge-4.2 0/3, hall-0 0/2, hall-4.2 0/2
+vis_quest 338s visit 3 to tewkes: 1218 things, 1811654 triangles, 176 pictures worn, shapes on the chip 560, pictures 371 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vis_quest 338s    against the first visit, bits of 256 gone dark / changed: kitchen-2.1 2/6, kitchen-0 1/6, lounge-0 0/19, bath-2.1 0/12, study-0 0/5, bed-2.1 0/3
+vis_quest 338s PROBLEMS 12 visit 1 tewkes: no shape 
+   visit 2 tewkes: no shape 
+   visit 3 tewkes: no shape 
