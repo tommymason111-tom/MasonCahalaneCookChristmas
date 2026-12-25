@@ -1,0 +1,5 @@
+og4 67s OV deck draws 145 tris 634872 over 0.832 top 255 calls 0 0.992 0 0 0 0 0 0 0 0 0 0 0.008
+og4 76s OV front draws 290 tris 909266 over 1.065 top 255 calls 0 0.982 0.001 0.001 0 0 0 0 0 0 0 0 0.015
+og4 78s OV frontnear draws 297 tris 910875 over 2.669 top 255 calls 0 0.965 0 0.003 0 0 0.001 0 0 0 0 0 0.029
+og4 79s OV drive draws 173 tris 460497 over 0.483 top 255 calls 0 0.991 0 0 0 0 0 0 0 0 0 0 0.008
+og4 79s OV hedgenear draws 104 tris 283540 over 0 top 0 calls 0 1 0 0 0 0 0 0 0 0 0 0 0
