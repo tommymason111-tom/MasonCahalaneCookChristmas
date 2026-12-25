@@ -1,0 +1,18 @@
+n4 12s SAYS sharper: strips could not be checked
+n4 74s BEFORE packed true | usual picture 14.1, slowest of 200 26.5 | 
+   alder (about already): got ready in 150 pictures, slowest 33.0 | first seen: 12.7 (drawing 7.6), 15.9 (drawing 10.6), 15.8 (drawing 8.9) | 
+   basil: got ready in 236 pictures, slowest 32.0 | first seen: 13.5 (drawing 8.7), 19.0 (drawing 11.8), 19.9 (drawing 9.9) | 
+   hazel: got ready in 164 pictures, slowest 29.4 | first seen: 12.8 (drawing 7.6), 15.3 (drawing 8.6), 13.0 (drawing 7.7) | 
+   jasmine (about already): got ready in 168 pictures, slowest 31.7 | first seen: 17.4 (drawing 9.8), 18.6 (drawing 11.4), 15.3 (drawing 9.2) | 
+   myrtle (about already): got ready in 124 pictures, slowest 43.4 | first seen: 13.4 (drawing 6.6), 24.3 (drawing 10.4), 13.6 (drawing 7.9) | 
+   rowan: got ready in 204 pictures, slowest 40.8 | first seen: 11.0 (drawing 7.1), 16.7 (drawing 10.0), 11.4 (drawing 7.2) | 
+   the first pictures of the 3 new ones: middle 16.7, worst 19.9 ms | getting them ready: middle 32.0, worst 40.8 ms
+n4 170s AFTER packed true | usual picture 13.0, slowest of 200 23.5 | 
+   alder: got ready in 364 pictures, slowest 36.8 | first seen: 16.7 (drawing 9.2), 22.5 (drawing 12.0), 15.6 (drawing 10.0) | 
+   basil: got ready in 400 pictures, slowest 42.6 | first seen: 14.8 (drawing 8.9), 15.1 (drawing 9.3), 9.6 (drawing 5.7) | 
+   hazel: got ready in 316 pictures, slowest 42.2 | first seen: 12.6 (drawing 8.2), 13.9 (drawing 9.2), 18.1 (drawing 10.5) | 
+   jasmine: got ready in 310 pictures, slowest 75.4 | first seen: 15.9 (drawing 9.4), 32.5 (drawing 24.4), 18.1 (drawing 11.1) | 
+   myrtle (about already): got ready in 120 pictures, slowest 39.7 | first seen: 13.1 (drawing 8.4), 12.8 (drawing 9.0), 14.5 (drawing 10.3) | 
+   rowan: got ready in 306 pictures, slowest 42.0 | first seen: 14.1 (drawing 9.3), 14.3 (drawing 9.9), 13.7 (drawing 8.5) | 
+   the first pictures of the 5 new ones: middle 18.1, worst 32.5 ms | getting them ready: middle 42.2, worst 75.4 ms
+n4 171s PROBLEMS 1 warning sharper: strips could not be checked

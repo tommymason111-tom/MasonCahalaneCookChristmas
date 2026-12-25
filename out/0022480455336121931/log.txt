@@ -1,1 +1,10 @@
 sandybay 14s SAYS sharper: strips could not be checked
+sandybay 28s old in 140 shaders, quality medium, headset true, version 2.121.0
+sandybay 28s old opened after 28.3 s
+sandybay 48s old FIRST 20 s, turning pictures 647 usual 15.1 one in 20 26.5 one in 100 33.4 worst 46 46 41 over 13.9 60.7% over 25 44 | gaps one in 100 75.4 worst 121
+sandybay 68s old GARDEN 20 s, turning pictures 716 usual 12.7 one in 20 21.5 one in 100 28.2 worst 36 34 31 over 13.9 38.5% over 25 14 | gaps one in 100 61.7 worst 126
+sandybay 108s old SUIT AND FIGHT 40 s, turning suit on 7 ms, bad 0 pictures 1513 usual 12.3 one in 20 19.8 one in 100 25.4 worst 39 36 36 over 13.9 34.3% over 25 18 | gaps one in 100 61.6 worst 124
+sandybay 133s new in 155 shaders, quality medium, headset true, version 2.125.0
+sandybay 133s new opened after 23.5 s
+sandybay 153s new FIRST 20 s, turning pictures 694 usual 14.5 one in 20 22.5 one in 100 29.0 worst 33 33 33 over 13.9 56.1% over 25 20 | gaps one in 100 66.4 worst 84
+sandybay 173s new GARDEN 20 s, turning pictures 775 usual 11.1 one in 20 20.7 one in 100 30.6 worst 38 36 34 over 13.9 25.8% over 25 13 | gaps one in 100 62.0 worst 87
