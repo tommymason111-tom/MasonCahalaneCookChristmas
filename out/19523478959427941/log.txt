@@ -4,3 +4,6 @@ n8six 47s fire draws 253 triangles 627361
 n8six 50s kitch draws 194 triangles 527043 
 n8six 52s nan draws 150 triangles 280455 
 n8six 55s spare draws 187 triangles 444982 
+n8six 57s study draws 164 triangles 452303 
+n8six 57s memory {"geometries":476,"textures":353}
+n8six 57s PROBLEMS 1 warning sharper: strips could not be checked
