@@ -1,0 +1,5 @@
+R_sandybay_club 15s console sharper: strips could not be checked
+R_sandybay_club 30s FAILED page.evaluate: TypeError: C.spots is not iterable
+    at eval (eval at evaluate (:311:30), <anonymous>:6:88)
+    at async <anonymous>:337:30
+R_sandybay_club 30s PROBLEMS 1 warning sharper: strips could not be checked
