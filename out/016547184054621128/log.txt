@@ -1,0 +1,4 @@
+XPR 11s open
+XPR 13s CON sharper: strips could not be checked
+XPR 17s CON sharper: strips could not be checked
+XPR 72s {"out":["0: 17.2,4.6 y 0 road 2.1 clear 2.1 into 0 beside true homes 7 seen true blocks 1 you 18.5,6.5","1: -28,-22.6 y 0 road 1.75 clear 1.86 into 0 beside true homes 8 seen true blocks 1 you -29.3,-24.5","2: -123.6,27.6 y 0 road 1.21 clear 1.21 into 0 beside true homes 5 seen true blocks 4 you -122.68,29.71","3: -254.3,70.46 y 0 road 0.39 clear 6.35 into 0.35 beside true homes 0 seen true blocks 4 you -252.1,69.02","4: -254.53,71.69 y 0 road 0.08 clear 6.35 into 0.35 beside true homes 0 seen true blocks 4 you -252.44,70.88"]}
