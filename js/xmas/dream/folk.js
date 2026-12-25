@@ -13,7 +13,7 @@ import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../../ragdoll.js';
 import { quality } from '../../quality.js';
 import * as famtex from '../../famtex.js';
 import { babble } from '../../audio.js';
-import { onLeave } from '../../pace.js';
+import { onLeave } from '../../pace.js'; import { join, said } from '../npcvoice.js';
 
 const V = () => new THREE.Vector3(), Qt = () => new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _p = V(), _s = V(), _s2 = V(), _q = Qt(), _q2 = Qt(), _q3 = Qt(), _qy = Qt(), _m = new THREE.Matrix4(), _h = V();
@@ -105,7 +105,7 @@ class Folk extends Character {
   lookAt(p) { this.look = p; }
   hand(s = 'R') { const r = this.rag, i = (r.extraBones || []).findIndex(e => e.kind === 'hand' && e.name === 'lArm' + s); return i < 0 ? r.bones[r.list.indexOf(r.parts['lArm' + s])] : r.bones[r.defs.length + i]; }
   gripAt(s = 'R') { const f = this.fist(s); return { pos: f.pos, quat: f.q }; }
-  say(k, force = false) { const L = this.bank[k]; if (!L) return super.say(k, force === false ? null : force); if (!force && clock < quietTill) return false; const t = this.pickFrom(L); quietTill = clock + 2.4 + t.length * 0.03; this.showLine(t, 3); if (this.g.camera && this.headPos(_h).distanceTo(this.g.camera.getWorldPosition(_a)) < 30) babble(_h, Math.min(14, 4 + Math.floor(t.length / 8)), this.P.pitch); return true; }
+  say(k, force = false) { const L = this.bank[k]; if (!L) return super.say(k, force === false ? null : force); if (!force && clock < quietTill) return false; const t = this.pickFrom(L); quietTill = clock + 2.4 + t.length * 0.03; if (said(this, t, (d) => { quietTill = Math.max(quietTill, clock + d + 0.6); this.showLine(t, 3, d); })) return true; this.showLine(t, 3); if (this.g.camera && this.headPos(_h).distanceTo(this.g.camera.getWorldPosition(_a)) < 30) babble(_h, Math.min(14, 4 + Math.floor(t.length / 8)), this.P.pitch); return true; }
   show(on) { this.shown = on; const r = this.rag; r.group.visible = on; this.fx.visible = on; if (!on) { this.bubble.visible = false; this.speakT = 0; for (const s of this.stars) s.visible = false; } else this.fade(1); }
   fade(k) { if (k === this.faded) return; this.faded = k; const m = this.rag.mesh, f = this.see; if (m) { m.material = k < 1 ? f : this.solid; m.visible = k > 0.01; } if (f) f.opacity = k; this.fx.children[0].material.opacity = k; }
   // how much of them is drawn (folk.levels): the same points, fewer triangles
@@ -173,7 +173,7 @@ export const folk = {
     for (let q = 1; q < 3 && sum > most; q++) for (let i = _L.length - 1; i > 0 && sum > most; i--) { const c = _L[i]; if (c.want <= q && c.want < c.far.length - 1) { sum -= n(c); c.want++; sum += n(c); } }
     for (const c of _L) c.level(c.want); this.tris = sum; _L.length = 0;
   },
-  make(i, o = {}) { const id = PEOPLE[((i % PEOPLE.length) + PEOPLE.length) % PEOPLE.length].id, L = this.pool; let k = L.findIndex(c => c.P.id === id); if (k < 0) k = 0; const c = L.splice(k, 1)[0]; if (!c) throw new Error('folk: only ' + HOW_MANY + ' of them'); c.show(true); return c; },
+  make(i, o = {}) { const id = PEOPLE[((i % PEOPLE.length) + PEOPLE.length) % PEOPLE.length].id, L = this.pool; let k = L.findIndex(c => c.P.id === id); if (k < 0) k = 0; const c = L.splice(k, 1)[0]; if (!c) throw new Error('folk: only ' + HOW_MANY + ' of them'); join(c); c.show(true); return c; },
   dispose() { const w = this.g && this.g.physics && this.g.physics.world; this.g = this.loading = this.run = null; for (const c of [...this.all]) c.dispose();
     if (w) w.addBodyEvent.body = w.removeBodyEvent.body = null;      // (cannon remembers the last body put in and taken out: enough to keep one whole person in memory)
     this.all.length = this.pool.length = 0; for (const L of this.shapes.values()) for (const x of L) { x.userData.keep = false; x.dispose(); } this.shapes.clear(); if (this.had) for (const P of PEOPLE) forgetModel(AT + P.id + '.glb'); this.had = false; },
