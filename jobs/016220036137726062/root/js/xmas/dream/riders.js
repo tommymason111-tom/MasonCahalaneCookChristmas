@@ -5,17 +5,16 @@
 //   update(dt, car)  each picture: walking, getting in, and everybody in it going where it goes
 //   aboard, all    how many are in, and how many there are to get
 //   tell(k)        a couple of them say something: 'ride', 'police', 'ramp', 'air', 'land'
-//   party(place)   out they all get, and dance: place(i, how many) says where
-//   gone(car)      the car's had it: out they all tumble, not a scratch on them, and they keep near you while you look for another
-//   next(car)      ...and they all pile into this one
+//   party(place)   out they all get, and dance: place(i, how many) says where. From then on they're really there (leap_folk.js)
 //   stop()         everyone's back to how they were
 //
 // HOW THEY'RE SAT: a person in the game's a body stood on the ground, and nothing about it likes going at forty miles an hour up a ramp. So whoever's in the car is really
 // sat quite still, in an ordinary seat, inside a home nobody can get into, and it's only the picture of them that's put in the car: turned, tipped, laid across somebody's lap. They
-// talk, blink and look about as ever. (The beach is a long way off their map as well: there they're really dancing in Nan's front room.) Where they say things from goes with the picture (headPos), so the words and the voice come out of the car.
+// talk, blink and look about as ever. Where they say things from goes with the picture (headPos), so the words and the voice come out of the car.
 import * as THREE from 'three';
 import { fxBus } from '../../audio.js';
 import PARK from '../../levels/parkroads.js';
+import { SandFolk } from './leap_folk.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), rnd = (a, b) => a + Math.random() * (b - a), pick = (L) => L[Math.floor(Math.random() * L.length)], clamp = THREE.MathUtils.clamp;
 const _v = V(), _a = V(), _m = new THREE.Matrix4(), _n = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q3 = V(), _e = new THREE.Euler(), HIP = 0.11;      // (HIP: how far above what they're sat on the middle of their hips is)
@@ -45,17 +44,12 @@ const SAY = {
 };
 const TOP = ["Sorry! Sorry! Was that your ear?", "Don't mind me, I'll go on top!", "Breathe IN, everyone!", "Whose knee is this?", "Is there a seat? No? Lap it is, then."], DRAG = ["All right, all right, I'm COMING!", "I can walk, you know!", "Oi! Mind the jumper!", "Is this how you treat your family?"], DRAG_NAN = ["Ooh, a lift! Thank you, my darling.", "You are strong, aren't you?"];
 
-// the car's gone up in smoke (nobody's hurt), and what they get up to while they're waiting for another
-const GONE = { joan: ["Never mind, darling. Nobody's hurt, that's the main thing.", "The chocolates are safe! I've got them here."], karen: ["Is everybody all right? Mind that glass!", "Well, it was filthy anyway."], paul: ["I can fix that. Give me ten minutes and a roll of tape.", "That'll buff out."], lisa: ["Has everybody got their bags?", "That one's going in the reduced aisle."], michael: ["Sorry we missed you! Your car's been left with a neighbour.", "Everybody out! End of the line!"],
-  tommy: ["That was SICK. Right, next car!", "Please tell me somebody filmed that."], charli: ["That's what we call a total loss.", "I'm not doing the paperwork for that."], sophie: ["Shall I just get us an Uber?", "I am NOT walking home in these."], jimmy: ["It's fine, just grab another one.", "Game over for that one. New car, same mission!"] };
-const WAIT = { joan: ['wave', 'clap'], michael: ['wave', 'laugh'], jimmy: ['point', 'laugh'], sophie: ['laugh', 'wave'], charli: ['stretch', 'point'], tommy: ['laugh', 'point', 'jabs'], paul: ['point', 'stretch'], karen: ['point', 'wave'], lisa: ['point', 'laugh'] };
-
 const MOVES = { joan: ['shimmy', 'conduct', 'clap'], michael: ['shimmy', 'wave', 'clap'], jimmy: ['floss', 'shimmy'], sophie: ['shimmy', 'shimmy', 'clap'], charli: ['shimmy', 'clap'], tommy: ['floss', 'jabs', 'shimmy'], paul: ['clap', 'shimmy'], karen: ['clap', 'shimmy', 'laugh'], lisa: ['laugh', 'shimmy', 'clap'] };
 // a quiet spot for each of them: down the middle of a home near Nan's. (Inside where they're allowed to walk, B: any further off and they're fetched back, and the picture of them with them)
 function spots(B) { const inn = ([x, z, ry, L]) => [-1, 1].every(s => { const px = x + Math.cos(ry) * s * (L / 2 - 1), pz = z - Math.sin(ry) * s * (L / 2 - 1); return px > B.x0 + 1 && px < B.x1 - 1 && pz > B.z0 + 1 && pz < B.z1 - 1; }), [x, z, ry, L] = PARK.homes.find(h => Math.hypot(h[0], h[1]) > 14 && inn(h)) || PARK.homes[0], out = [], n = 9; for (let i = 0; i < n; i++) { const d = (i / (n - 1) - 0.5) * (L - 4); out.push([x + Math.cos(ry) * d, z - Math.sin(ry) * d]); } return out; }
 
 export class Riders {
-  constructor(d) { this.d = d; this.g = d.g; this.L = []; this.t = 0; this.car = null; this.on = false; this.sayT = 0; this.said = {}; this.spots = null; this.go = false; this.trail = []; }
+  constructor(d) { this.d = d; this.g = d.g; this.L = []; this.t = 0; this.car = null; this.on = false; this.sayT = 0; this.said = {}; this.spots = null; this.go = false; this.sand = new SandFolk(d.g, { held: (c) => this.held(c), letGo: (c) => this.letGo(c), driving: () => d.o.driving }); }
   get all() { return this.L.length; }
   get aboard() { let n = 0; for (const r of this.L) if (r.in) n++; return n; }
   get life() { return this.g.life; }
@@ -103,7 +97,7 @@ export class Riders {
 
   // ---------------------------------------------------------------- in they get
   seat(r) { const taken = (s) => this.L.some(o => o.in === s), id = r.c.id, has = (q) => this.L.some(o => o.c.id === q && !o.in); if (id === 'joan' && !taken(FRONT)) return FRONT; if (!has('joan') && !taken(FRONT)) return FRONT; if (id === 'michael' && !taken(BACK[0])) return BACK[0]; for (const s of BACK) if (!taken(s) && !(s === BACK[0] && id !== 'michael' && has('michael'))) return s; for (const s of (r.c.rag.height || 0) > 1.8 ? TALL : PILE) if (!taken(s)) return s; return BACK[0]; }
-  board(r, car, again = false) {
+  board(r, car) {
     const c = r.c, s = this.seat(r), [x, z] = this.spots[r.i], R = c.rag; this.letGo(c); this.g.onFeet(c, x, z, 0); r.in = s; r.st = 'in'; this.car = car; r.at = [x, z];
     this.fit(r, car); const sh = r.sh;
     c.busyHands = true;      // (no waving their arms about when they talk: there's no room, it'd be through the roof)
@@ -111,7 +105,7 @@ export class Riders {
     r.tag = c.tag; if (c.tag) { c.tag.visible = false; c.tag = null; } this.away(c); R.drawnAt = new THREE.Vector3(); const base = Object.getPrototypeOf(c).headPos; c.headPos = (out) => base.call(c, out).applyMatrix4(R.group.matrix);
     r.bob = Math.random() * 9;
     car.group.updateWorldMatrix(true, false); this.put(r, car); this.thunk();      // (where the car is now, not where it was last drawn: or they'd trail along behind it)
-    if (again) { if (Math.random() < 0.3) this.speak(r, 'in', s.k ? pick(TOP) : null); return; } this.speak(r, 'in', s.k && Math.random() < 0.55 ? pick(TOP) : null); if (this.onIn) this.onIn(this.aboard, this.all, c);
+    this.speak(r, 'in', s.k && Math.random() < 0.55 ? pick(TOP) : null); if (this.onIn) this.onIn(this.aboard, this.all, c);
   }
   // HOW THEY FIT, whoever it is, in whichever car: up against the backrest and leaning back as far as it does, further down in the seat the taller they are till their head's under the roof, and their feet on its floor.
   // r.p: their hips, r.q: which way up they are, r.sh: how high the seat they're really on has to be for their legs to come out right, r.nod: how far they bend their neck to see where they're going
@@ -133,45 +127,28 @@ export class Riders {
   // from now on their picture's put where we say
   away(c) { c.rag.group.matrixAutoUpdate = false; }
   // the picture of them, where the car is. (They jiggle about a bit over the bumps, each in their own time)
-  put(r, car) { const s = r.in; if (s.dance) return; const G = r.c.rag.group, fy = this.g.room.floorAt ? this.g.room.floorAt(r.at[0], r.at[1]) || 0 : 0, k = Math.min(1, Math.abs(car.v) / 13), j = k * 0.008 * Math.sin(this.t * 17 + r.bob) + this.jolt * 0.05 * Math.sin(this.t * 31 + r.bob);
+  put(r, car) { const s = r.in, G = r.c.rag.group, fy = this.g.room.floorAt ? this.g.room.floorAt(r.at[0], r.at[1]) || 0 : 0, k = Math.min(1, Math.abs(car.v) / 13), j = k * 0.008 * Math.sin(this.t * 17 + r.bob) + this.jolt * 0.05 * Math.sin(this.t * 31 + r.bob);
     _m.compose(_a.set(r.p.x, r.p.y + j, r.p.z), r.q, _v.set(1, 1, 1)); _n.makeTranslation(-r.at[0], -(fy + r.sh + HIP), -r.at[1]); G.matrix.multiplyMatrices(car.group.matrixWorld, _m).multiply(_n); G.matrixWorldNeedsUpdate = true; r.c.rag.drawnAt.set(car.x, (car.y || 0) + 1, car.z); }
   thunk() { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; f.type = 'lowpass'; f.frequency.value = 300; g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.002, t + 0.16); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + 0.2); }
   // changed cars: they all come with you
-  swap(car) { this.car = car; for (const r of this.L) if (r.in && !r.in.dance) this.fit(r, car); this.thunk(); }
+  swap(car) { this.car = car; for (const r of this.L) if (r.in) this.fit(r, car); this.thunk(); }
   bump(k = 1) { this.jolt = Math.max(this.jolt, k); }
 
   update(dt, car) {
     if (!this.on) return; this.t += dt; this.jolt = Math.max(0, (this.jolt || 0) - dt * 2.2); while (this.q.length && this.q[0].t <= this.t) { const { r, k, text } = this.q.shift(); this.speak(r, k, text); }
-    { const h = this.g.player.head, T = this.trail, e = T[T.length - 1]; if (!e || Math.hypot(h.x - e.x, h.z - e.z) > 0.6) { T.push({ x: h.x, z: h.z }); if (T.length > 60) T.shift(); } } if (car && this.aboard && this.car !== car) this.swap(car); const C = this.car || car; this.tick = (this.tick || 0) + dt; const slow = this.tick >= 0.25; if (slow) this.tick -= 0.25;
-    if (this.dancing) this.dance(); if (this.waiting) this.follow(dt); else if (this.car) for (const r of this.L) if (r.hop && this.t >= r.hop) this.hop(r, this.car); if (C && C.group) C.group.updateWorldMatrix(true, false); for (const r of this.L) { if (r.in) { this.put(r, C); if (!r.in.dance) this.look(r, C, dt); } else if (slow && this.go && car && r.st !== 'out') this.walk(r, car); }
+    if (car && this.aboard && this.car !== car) this.swap(car); const C = this.car || car; this.tick = (this.tick || 0) + dt; const slow = this.tick >= 0.25; if (slow) this.tick -= 0.25;
+    if (this.dancing) { this.sand.update(dt); this.dance(); } if (C && C.group) C.group.updateWorldMatrix(true, false); for (const r of this.L) { if (r.in) { this.put(r, C); this.look(r, C, dt); } else if (slow && this.go && car && r.st !== 'out') this.walk(r, car); }
     // (chatter on the way)
-    if (this.quiet !== true && !this.waiting && this.aboard >= 3 && this.t - this.sayT > 7) { const L = this.L.filter(r => r.in); this.speak(pick(L), this.d.lost || Math.random() < 0.6 ? 'ride' : 'police'); }
+    if (this.quiet !== true && this.aboard >= 3 && this.t - this.sayT > 7) { const L = this.L.filter(r => r.in); this.speak(pick(L), this.d.lost || Math.random() < 0.6 ? 'ride' : 'police'); }
   }
 
   // ---------------------------------------------------------------- and out
   out(r, x, z, yaw) { const c = r.c, R = c.rag; R.group.matrixAutoUpdate = true; R.group.matrix.identity(); R.group.position.set(0, 0, 0); R.group.rotation.set(0, 0, 0); R.group.scale.set(1, 1, 1); R.group.matrixWorldNeedsUpdate = true; R.drawnAt = null; delete c.headPos; c.lookOverride = null; c.sacAt = 0; r.lookT = 0; c.busyHands = false; if (c.habit && this.life) this.life.habits.stop(c); if (r.tag) { c.tag = r.tag; r.tag = null; } c._seat = null; r.in = null; r.st = 'out'; this.g.onFeet(c, x, z, yaw); }
-  // out on the sand, spread about, and dancing. place(i, n): where
-  party(place) { const L = this.L.filter(r => r.in); this.moves = MOVES; L.forEach((r, i) => this.stand(r, place(i, L.length), i)); this.waiting = false; this.dancing = true; this.tell('land', 3, 1.3); }
-  // on their feet somewhere they can't really walk to: stood quite safely where they started from, and it's the picture of them that's there
-  stand(r, p, i = 0) { const c = r.c, tag = r.tag; r.tag = null; this.out(r, r.was.x, r.was.z, 0); r.tag = tag || c.tag; if (c.tag) { c.tag.visible = false; c.tag = null; } this.away(c); r.in = { dance: true }; r.st = 'in'; r.danceT = this.t + i * 0.35; c.active = false; c.nextMove = 1e9; c.faceYaw = 0; c.habitT = 1e9; c.life = { k: 'none', until: 1e12 };
-    const G = c.rag.group, base = Object.getPrototypeOf(c).headPos; c.rag.drawnAt = new THREE.Vector3(); c.headPos = (out) => base.call(c, out).applyMatrix4(G.matrix); this.spot(r, p); }
-  spot(r, p) { const G = r.c.rag.group, R = this.g.room, fy = R.floorAt ? R.floorAt(r.was.x, r.was.z) || 0 : 0; r.dance = p; _m.compose(_a.set(p.x, R.park ? R.park.ground(p.x, p.z) : 0, p.z), turn(p.yaw), _v.set(1, 1, 1)); G.matrix.copy(_m).multiply(_n.makeTranslation(-r.was.x, -fy, -r.was.z)); G.matrixWorldNeedsUpdate = true; r.c.rag.drawnAt.set(p.x, 1, p.z); }
-  // THE CAR'S HAD IT. They stand where you've just been (so there's nothing in the way there), a bit back from it, looking at you
-  gone(car) { const L = this.L.filter(r => r.in && !r.in.dance); this.wreck = car; if (!L.length) return; const P = this.behind(L.length, 4.2); this.moves = WAIT; L.forEach((r, i) => this.stand(r, P[i], i)); this.waiting = this.dancing = true; this.followT = 1; this.thunk(); const T = [...L].sort(() => Math.random() - 0.5).slice(0, 3); this.q = T.map((r, i) => ({ r, k: 'gone', text: pick(GONE[r.c.id] || GONE.tommy), t: this.t + 0.8 + i * 2 })); }
-  // n places along the way you've come, at least `off` from you and from the wreck
-  behind(n, off) { const h = this.g.player.head, W = this.wreck, T = this.trail, out = []; let last = null; for (let i = T.length - 1; i >= 0 && out.length < n; i--) { const p = T[i]; if (Math.hypot(p.x - h.x, p.z - h.z) < off || (W && Math.hypot(p.x - W.x, p.z - W.z) < 4.2) || (last && Math.hypot(p.x - last.x, p.z - last.z) < 0.85)) continue; last = p; const s = out.length % 2 ? 0.42 : -0.42, dx = h.x - p.x, dz = h.z - p.z, d = Math.hypot(dx, dz) || 1; out.push({ x: p.x + dz / d * s, z: p.z - dx / d * s, yaw: Math.atan2(dx, dz) }); }
-    // (you've hardly been anywhere: the rest of them in a ring round the last of those)
-    const m = last || h; for (let i = 0; out.length < n; i++) { const a = i * 2.4, r = (last ? 1 : off) + i * 0.12, x = m.x + Math.sin(a) * r, z = m.z + Math.cos(a) * r; out.push({ x, z, yaw: Math.atan2(h.x - x, h.z - z) }); } return out; }
-  // they keep up: whenever they've been left behind and you're not looking at them, nor at where they'll be, they've caught up. And they always face you
-  follow(dt) { const h = this.g.player.head; if ((this.followT -= dt) > 0) return; this.followT = 0.5; const L = this.L.filter(r => r.dance && !r.hop); if (!L.length) return; const sees = (p) => { const dx = p.x - h.x, dz = p.z - h.z, d = Math.hypot(dx, dz) || 1, f = this.g.player.fwd; return d < 60 && (dx * f.x + dz * f.z) / d > 0.35; };
-    for (const r of L) if (!r.c.habit) { const p = r.dance, yaw = Math.atan2(h.x - p.x, h.z - p.z), d = Math.atan2(Math.sin(yaw - p.yaw), Math.cos(yaw - p.yaw)); if (Math.abs(d) > 0.5) this.spot(r, { x: p.x, z: p.z, yaw: p.yaw + clamp(d, -0.5, 0.5) }); }
-    let near = 1e9; for (const r of L) near = Math.min(near, Math.hypot(r.dance.x - h.x, r.dance.z - h.z)); if (near < 9 || L.some(r => sees(r.dance))) return; const P = this.behind(L.length, 3); if (P.some(sees)) return; L.forEach((r, i) => this.spot(r, P[i])); }
-  // ANOTHER ONE. In they all get, Nan first (she's in the front)
-  next(car) { this.wreck = null; const L = this.L.filter(r => r.dance).sort((a, b) => (b.c.id === 'joan') - (a.c.id === 'joan') || (b.c.id === 'michael') - (a.c.id === 'michael') || a.i - b.i); this.car = car; this.waiting = this.dancing = false; if (this.q) this.q.length = 0; L.forEach((r, i) => { r.hop = this.t + 0.35 + i * 0.28; }); }
-  hop(r, car) { r.hop = 0; r.dance = null; const c = r.c; if (c.habit && this.life) this.life.habits.stop(c); this.out(r, r.was.x, r.was.z, 0); this.board(r, car, true); }
+  // out on the sand, spread about, and dancing: on their own two feet, there for anything you like to do to them. place(i, n): where
+  party(place) { const L = this.L.filter(r => r.in); L.forEach((r, i) => { const p = place(i, L.length); this.out(r, r.was.x, r.was.z, 0); this.sand.add(r.c, p); r.dance = p; r.danceT = this.t + i * 0.35; r.c.habitT = 1e9; }); this.dancing = true; this.tell('land', 3, 1.3); }
   // one move after another, everybody with their own favourites
-  dance() { const H = this.life && this.life.habits; if (!H) return; for (const r of this.L) { const c = r.c; if (!r.dance || c.habit || this.t < r.danceT || c.down) continue; r.danceT = this.t + (this.waiting ? 1.5 + Math.random() * 4 : 0.15 + Math.random() * 0.5); const L = (this.moves || MOVES)[c.id] || ['shimmy', 'clap']; H.start(c, L[r.n = ((r.n ?? r.i) + 1) % L.length]); c.habitT = 1e9; } }
+  dance() { const H = this.life && this.life.habits; if (!H) return; for (const r of this.L) { const c = r.c; if (!r.dance || c.habit || this.t < r.danceT) continue; if (!this.sand.idle(c) || c.speakT > 0.5 && c.upAt > c.t - 3) { r.danceT = this.t + 1 + Math.random(); continue; } r.danceT = this.t + 0.15 + Math.random() * 0.5; const L = MOVES[c.id] || ['shimmy', 'clap']; H.start(c, L[r.n = ((r.n ?? r.i) + 1) % L.length]); c.habitT = 1e9; } }
   // everybody back where they were at Nan's
-  home() { for (const r of this.L) { if (r.in) this.out(r, r.was.x, r.was.z, r.was.yaw); else this.g.onFeet(r.c, r.was.x, r.was.z, r.was.yaw); } this.stop(); }
-  stop() { for (const r of this.L) { if (r.in) this.out(r, r.was.x, r.was.z, r.was.yaw); r.c.active = true; r.c.habitT = 3 + Math.random() * 6; r.c.nextMove = 2 + Math.random() * 3; } this.L = []; this.on = this.go = this.dancing = this.waiting = false; this.wreck = null; this.trail.length = 0; this.car = null; this.q = []; this.quiet = false; this.jolt = 0; }
+  home() { this.sand.stop(); for (const r of this.L) { if (r.in) this.out(r, r.was.x, r.was.z, r.was.yaw); else this.g.onFeet(r.c, r.was.x, r.was.z, r.was.yaw); } this.stop(); }
+  stop() { const sandy = this.sand.on; this.sand.stop(); for (const r of this.L) { if (r.in) this.out(r, r.was.x, r.was.z, r.was.yaw); else if (sandy) this.g.onFeet(r.c, r.was.x, r.was.z, r.was.yaw); r.c.active = true; r.c.habitT = 3 + Math.random() * 6; r.c.nextMove = 2 + Math.random() * 3; } this.L = []; this.on = this.go = this.dancing = false; this.car = null; this.q = []; this.quiet = false; this.jolt = 0; }
 }
