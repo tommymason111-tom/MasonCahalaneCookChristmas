@@ -1,0 +1,4 @@
+dn1 50s street perdot 6.730 small 118 ms 138 draws 241279 triangles; without the shadow picture 138 241279
+dn1 65s streetw perdot 6.249 small 99 ms 141 draws 227439 triangles; without the shadow picture 141 227439
+dn1 90s front perdot 5.408 small 211 ms 353 draws 724850 triangles; without the shadow picture 353 724850
+dn1 107s fronte perdot 5.358 small 195 ms 353 draws 732890 triangles; without the shadow picture 353 732890
