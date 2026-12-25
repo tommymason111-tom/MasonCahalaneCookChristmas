@@ -1,0 +1,4 @@
+gf 18s  | 580 | 6048 | index false | layers 1 | MeshLambertMaterial |  | vc true | position/normal/color | [0.062,0.198,0.03] | {"tile":true}
+gf 18s  | 600 | 1412 | index false | layers 1 | MeshLambertMaterial |  | vc true | position/normal/color | [0.021,0.084,0.017] | {"tile":true}
+gf 18s the plants | 443 | 11680 | index true | layers 1 | ShaderMaterial | the plants | vc false | position/uv/aN/aO/aC/aW | null | {"greens":true}
+gf 18s PROBLEMS 1 warning sharper: strips could not be checked
