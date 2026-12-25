@@ -14,8 +14,9 @@
 //     t: the texture (CompressedTexture); hi, lo: its levels, biggest first ({ width, height, data }); block: how many dots across an ASTC block is
 //     pace: the wait for the next picture; fade: seconds (0: nobody's looking); alive(): is it still wanted? Says true if it got there
 import * as THREE from 'three';
+import { piece, roomy } from './chipload.js';
 const STRIP = 524288;      // (half a megabyte a picture: 8 MB is in within a quarter of a second at 72 a second)
-const WHOLE = 'xm_whole'; let whole = false; try { whole = localStorage.getItem(WHOLE) === '1'; } catch (e) {}      // (this device doesn't take strips: found out once, remembered)
+const WHOLE = 'xm_whole', TAKES = 'xm_strips'; let whole = false, takes = false; try { whole = localStorage.getItem(WHOLE) === '1'; takes = localStorage.getItem(TAKES) === '1'; } catch (e) {}      // (this device doesn't take strips, or it does: found out once, remembered)
 export const how = { strips: 0, whole: 0, soft: 0, why: [], most: [0, 0, 0] }; try { window.__sharp = how; } catch (e) {}      // (how each one went, for the test report)
 export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 0.25, alive = () => true } = {}) {
   const gl = renderer.getContext(), st = renderer.state, P = renderer.properties, ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${block}x${block}_KHR`], n = hi.length, all = hi.concat(lo);
@@ -27,14 +28,14 @@ export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 
     const wrap = (w) => (w === THREE.RepeatWrapping ? gl.REPEAT : w === THREE.MirroredRepeatWrapping ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE), fine = gl.getExtension('EXT_texture_filter_anisotropic');
     on(); gl.texStorage2D(gl.TEXTURE_2D, all.length, fmt, hi[0].width, hi[0].height); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap(t.wrapS)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap(t.wrapT));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (fine && t.anisotropy > 1) gl.texParameterf(gl.TEXTURE_2D, fine.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(t.anisotropy, renderer.capabilities.getMaxAnisotropy()));
-    for (let k = all.length - 1; k >= 0; k--) { const m = all[k], row = Math.ceil(m.width / block) * 16, rows = Math.ceil(m.height / block), each = strips ? Math.max(1, Math.floor(STRIP / row)) : rows;
+    for (let k = all.length - 1; k >= 0; k--) { const m = all[k], row = Math.ceil(m.width / block) * 16, rows = Math.ceil(m.height / block), each = strips ? Math.max(1, Math.floor(piece(STRIP) / row)) : rows;
       if (each >= rows) { if (k < n) { await rest(); if (!ok()) { off(); return false; } } on(); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, 0, m.width, m.height, fmt, m.data); continue; }
       for (let y = 0; y < rows; y += each) { await rest(); if (!ok()) { off(); return false; } on(); const to = Math.min(rows, y + each); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, y * block, m.width, Math.min(m.height, to * block) - y * block, fmt, m.data.subarray(y * row, to * row)); } }
     let good = null; try { good = await rightly(renderer, tex, t, n, rest); } catch (e) { how.why.push(String(e.message || e).slice(0, 80)); } if (!ok()) { off(); return false; }
     // (it couldn't be told: strips aren't to be trusted then, but whole levels are how it always went)
     if (good === false || (good === null && strips)) { off(); console.warn('sharper: ' + (strips ? 'strips' : 'whole') + (good === false ? ' came out wrong' : ' could not be checked')); continue; }
     const sharp = (l) => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MIN_LOD, l); }, mine = () => alive() && P.get(t).__webglTexture === tex;
-    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; how[strips ? 'strips' : 'whole']++;
+    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; how[strips ? 'strips' : 'whole']++; if (strips && !takes) { takes = true; try { localStorage.setItem(TAKES, '1'); } catch (e) {} }
     if (!strips && !whole) { whole = true; try { localStorage.setItem(WHOLE, '1'); } catch (e) {} }
     if (fade && pace) for (const t0 = performance.now(); ;) { await rest(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
     return true;
@@ -68,29 +69,49 @@ void main() { vec2 uv = gl_FragCoord.xy / 64.0; float purple = 0.0, dark = 0.0, 
 let strip = null;
 //   mb: how much at a time
 export async function inStrips(renderer, t, pace, mb = 2) {
-  const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (typeof HTMLCanvasElement === 'undefined' || !(c instanceof HTMLCanvasElement) || c.width * c.height < 786432 || c.width > 2048 || c.height > 4096 || t.format !== THREE.RGBAFormat || t.type !== THREE.UnsignedByteType || t.isCubeTexture || P.get(t).__webglTexture || !t.source.dataReady || !t.version) return false;
+  const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (typeof HTMLCanvasElement === 'undefined' || !(c instanceof HTMLCanvasElement) || c.width * c.height < Math.min(786432, piece(1e9) / 4) || c.width > 4096 || c.height > 4096 || t.format !== THREE.RGBAFormat || t.type !== THREE.UnsignedByteType || t.isCubeTexture || P.get(t).__webglTexture || !t.source.dataReady || !t.version) return false;
   // (what's to be done once it's on the chip waits till it is: letting its canvas go (letgo.js), done as its empty place was made, would leave nothing to send)
   const v = t.version, W = c.width, H = c.height, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture; if (!at) return false;
-  if (!strip) strip = document.createElement('canvas').getContext('2d'); const each = Math.max(64, Math.floor(mb * 262144 / W)), mine = () => P.get(t).__webglTexture === at && t.version === v;
-  for (let y = 0; y < H; y += each) { if (y) await pace(); if (!mine()) return true; const h = Math.min(each, H - y), s = strip; if (s.canvas.width !== W || s.canvas.height !== h) { s.canvas.width = W; s.canvas.height = h; } s.globalCompositeOperation = 'copy'; s.drawImage(c, 0, y, W, h, 0, 0, W, h);
+  if (!strip) strip = document.createElement('canvas').getContext('2d'); const each = () => Math.max(16, Math.floor(piece(mb * 1048576) / 4 / W)), mine = () => P.get(t).__webglTexture === at && t.version === v;
+  for (let y = 0, h = 0; y < H; y += h) { if (y && !roomy()) await pace(); if (!mine()) return true; h = Math.min(each(), H - y); const s = strip; if (s.canvas.width !== W || s.canvas.height !== h) { s.canvas.width = W; s.canvas.height = h; } s.globalCompositeOperation = 'copy'; s.drawImage(c, 0, y, W, h, 0, 0, W, h);
     st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, t.flipY); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, t.premultiplyAlpha); gl.pixelStorei(gl.UNPACK_ALIGNMENT, t.unpackAlignment); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
     st.texSubImage2D(gl.TEXTURE_2D, 0, 0, t.flipY ? H - y - h : y, gl.RGBA, gl.UNSIGNED_BYTE, s.canvas); }
   if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } if (after && t.onUpdate === after) after(t); return true;
+}
+
+// THE SAME FOR A PICTURE THAT'S PACKED FOR THE CHIP (ASTC), and never been on it: a few rows of blocks at a time, but only on a device that's shown it puts them together right (sharper(), above:
+// xm_strips). Anywhere else, a level a rest. Says false if it isn't one, or it's small
+export async function packedInStrips(renderer, t, pace) {
+  if (!t.isCompressedTexture || t.isCompressedArrayTexture || t.isCubeTexture || t.format === THREE.RGBAFormat || !t.mipmaps || !t.mipmaps.length || !t.mipmaps[0].data || !t.source.dataReady || !t.version) return false; const P = renderer.properties, gl = renderer.getContext(), st = renderer.state, L = t.mipmaps, big = L[0].data.byteLength;
+  const at4 = /ASTC_(\d+)x(\d+)/.exec(Object.keys(THREE).find(k => k.startsWith('RGBA_ASTC_') && THREE[k] === t.format) || ''); if (!at4 || big < Math.min(1.5e6, piece(1e9)) || P.get(t).__webglTexture) return false;
+  const v = t.version, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture, mine = () => P.get(t).__webglTexture === at && t.version === v; if (!at) return false;
+  const bw = +at4[1], bh = +at4[2], ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${bw}x${bh}_KHR`]; let first = true;
+  for (let k = L.length - 1; k >= 0; k--) { const m = L[k], row = Math.ceil(m.width / bw) * 16, rows = Math.ceil(m.height / bh); for (let y = 0, each = 0; y < rows; y += each) { each = takes ? Math.max(1, Math.floor(piece(1048576) / row)) : rows; if (!first && row * Math.min(each, rows) > 60000 && !roomy()) await pace(); first = false; if (!mine()) return true; const to = Math.min(rows, y + each);
+    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, y * bh, m.width, Math.min(m.height, to * bh) - y * bh, fmt, y || to < rows ? m.data.subarray(y * row, to * row) : m.data); } }
+  if (after && t.onUpdate === after) after(t); return true;
+}
+// A BLOCK OF LAYERS (the light in the air: lightvol.js), a few layers at a time
+export async function layersIn(renderer, t, pace) {
+  const i = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (!t.isData3DTexture || !pace || !i.data || i.data.byteLength < Math.min(1.5e6, piece(1e9)) || P.get(t).__webglTexture) { renderer.initTexture(t); return; }
+  const v = t.version, one = i.width * i.height * 4; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; } const at = P.get(t).__webglTexture;
+  for (let z = 0, n = 0; z < i.depth; z += n) { if (z && !roomy()) await pace(); if (P.get(t).__webglTexture !== at || t.version !== v) return; n = Math.min(i.depth - z, Math.max(1, Math.floor(piece(1048576) / one)));
+    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_3D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+    gl.texSubImage3D(gl.TEXTURE_3D, 0, 0, 0, z, i.width, i.height, n, gl.RGBA, gl.UNSIGNED_BYTE, i.data.subarray(z * one, (z + n) * one)); }
 }
 
 // THE SAME FOR AN UNPACKED PICTURE FROM A FILE (a computer: the family's are 4096 dots wide, up to 48 MB each): straight out of the picture, a strip a rest, nothing copied in between.
 // Once it's begun it's always finished (even if pace says it's all called off): a picture half on the chip would be drawn that way by whoever used it next
 //   mb()                    how much can go in this picture (nobody playing yet: all of it, 'Infinity')
 //   bigPic(renderer, t)     is it one of those, and not on the chip yet?
-export const bigPic = (renderer, t) => { const c = t.image; return typeof ImageBitmap !== 'undefined' && c instanceof ImageBitmap && c.width * c.height >= 2e6 && !t.isCubeTexture && t.format === THREE.RGBAFormat && t.type === THREE.UnsignedByteType && !renderer.properties.get(t).__webglTexture && t.source.dataReady && t.version > 0; };
+export const bigPic = (renderer, t) => { const c = t.image; return typeof ImageBitmap !== 'undefined' && c instanceof ImageBitmap && c.width * c.height >= Math.min(2e6, piece(1e9) / 4) && !t.isCubeTexture && t.format === THREE.RGBAFormat && t.type === THREE.UnsignedByteType && !renderer.properties.get(t).__webglTexture && t.source.dataReady && t.version > 0; };
 export async function picInStrips(renderer, t, pace, mb = () => 16) {
   if (!bigPic(renderer, t)) return false; const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties;
   const v = t.version, W = c.width, H = c.height, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture; if (!at) return false;
   const mine = () => P.get(t).__webglTexture === at && t.version === v; let off = null, h = 0;
-  for (let y = 0; y < H; y += h) { if (!off) try { await pace(); } catch (e) { off = e; } if (!mine()) break; h = Math.min(off ? H : Math.max(64, Math.floor(mb() * 262144 / W)), H - y);
+  for (let y = 0; y < H; y += h) { if (!off && !roomy()) try { await pace(); } catch (e) { off = e; } if (!mine()) break; h = Math.min(off ? H : Math.max(16, Math.floor(piece(mb() * 1048576) / 4 / W)), H - y);
     st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
     gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); try { st.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, W, h, gl.RGBA, gl.UNSIGNED_BYTE, c); } finally { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); } }
-  if (mine()) { if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { if (!off && h < H) try { await pace(); } catch (e) { off = e; } if (mine()) { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } } if (after && t.onUpdate === after) after(t); }
+  if (mine()) { if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { if (!off && h < H && !roomy()) try { await pace(); } catch (e) { off = e; } if (mine()) { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } } if (after && t.onUpdate === after) after(t); }
   if (off) throw off; return true;
 }
 

@@ -1,4 +1,4 @@
-// WHAT OPENS AND MOVES ON THE FAMILY'S CARS: the doors, the boot (its cover going up with it), the bonnet, the windows, the wipers.
+// WHAT OPENS AND MOVES ON THE FAMILY'S CARS: the doors, the boot (its cover going up with it), the bonnet, the windows, the wipers, the front brakes round with their wheels.
 // Each car's still one drawing, one more for its glass and one for its inside, however much of it's open: a door is a run of that drawing's corners (tools/things/autokit.py puts each one's together, and says in
 // the pack where it hangs and how far it goes: 'mv'), and only that run's turned here, and only while it's moving. Stood still, open or shut, it costs nothing.
 //
@@ -20,9 +20,10 @@ function thud(low, loud, long) { const B = fxBus(); if (!B) return; const { ctx,
 export class CarParts {
   // (null: a car nothing opens on)
   static of(car) { const P = new CarParts(car); return P.L.length ? P : null; }
-  constructor(car) { this.car = car; this.L = []; this.P = {}; this.busy = false; this.sweeps = 0; this.wt = 0;
+  constructor(car) { this.car = car; this.L = []; this.P = {}; this.busy = false; this.sweeps = 0; this.wt = 0; this.st = 0;
     for (const o of [car.out, car.in]) if (o) for (const mesh of o.children) { const mv = mesh.geometry && mesh.geometry.userData.mv; if (!mv) continue; const glass = !!mesh.geometry.userData.pane; for (const n in mv) { const r = glass ? mv[n].g : mv[n].r; if (!r || !r[1]) continue;
-      let p = this.P[n]; if (!p) { p = this.P[n] = { n, at: mv[n].at, ax: mv[n].ax, to: THREE.MathUtils.degToRad(mv[n].to), lid: !n.startsWith('wipe'), k: 0, want: 0, wait: 0, a: 0, was: 0, down: 0, drop: 0, had: 0, runs: [], mid: null, most: 1 }; this.L.push(p); } p.runs.push({ mesh, glass, from: r[0], n: r[1], P: null, N: null, B: null }); } }
+      let p = this.P[n]; if (!p) { p = this.P[n] = { n, at: mv[n].at, ax: mv[n].ax, to: THREE.MathUtils.degToRad(mv[n].to), lid: !/^(wipe|cal)/.test(n), wipe: n.startsWith('wipe'), k: 0, want: 0, wait: 0, a: 0, was: 0, down: 0, drop: 0, had: 0, runs: [], mid: null, most: 1 }; this.L.push(p); } p.runs.push({ mesh, glass, from: r[0], n: r[1], P: null, N: null, B: null }); } }
+    this.cal = this.L.filter(p => p.n.startsWith('cal'));
   }
   open(n, k = 1) { const p = this.P[n]; if (!p || this.car.jam) return false; p.most = k; if (!p.want) thud(1400, 0.10, 0.05); p.want = 1; p.wait = 0; this.busy = true; if (n === 'boot') this.open('shelf'); return true; }
   shut(n) { for (const p of this.L) if (n ? p.n === n || (n === 'boot' && p.n === 'shelf') : p.lid) p.want = 0; this.busy = true; }
@@ -47,7 +48,7 @@ export class CarParts {
   inside(ray) { const C = this.car.C; this.mine(ray); const s = Math.sign(_r.direction.x); if (Math.abs(_r.direction.x) < 0.35) return false; const t = (s * (C.W / 2 - 0.16) - _r.origin.x) / _r.direction.x, y = _r.origin.y + t * _r.direction.y, z = _r.origin.z + t * _r.direction.z; if (t < 0 || t > 2 || y < 0.98 || y > C.H - 0.1 || z > 0.62 || z < -1.15) return false;
     const p = this.P[(z > -0.32 ? 'doorF' : 'doorR') + (s < 0 ? '2' : '')]; if (!p || !p.runs.some(r => r.glass)) return false; p.drop = p.drop ? 0 : 1; this.busy = true; thud(700, 0.05, 0.9); return true; }
   wipe(n = 3) { if (this.P.wipe0) { this.sweeps = n; this.busy = true; } }
-  settle() { for (const p of this.L) { if (p.was || p.had) { for (const r of p.runs) { const g = r.mesh.geometry.attributes; g.position.array.set(r.P, r.from * 3); g.normal.array.set(r.N, r.from * 3); send(g.position, r.from * 3, r.n * 3); send(g.normal, r.from * 3, r.n * 3); } this.busy = true; p.was = p.had = 0; } for (const r of p.runs) for (const k of ['position', 'normal']) { const a = r.mesh.geometry.attributes[k]; if (a.updateRanges.length) send(a, 0, a.array.length); } } }      // (and the whole of it's sent: whoever's asked is about to change the rest)
+  settle() { this.st = 0; for (const p of this.L) { if (p.was || p.had) { for (const r of p.runs) { const g = r.mesh.geometry.attributes; g.position.array.set(r.P, r.from * 3); g.normal.array.set(r.N, r.from * 3); send(g.position, r.from * 3, r.n * 3); send(g.normal, r.from * 3, r.n * 3); } this.busy = true; p.was = p.had = 0; } for (const r of p.runs) for (const k of ['position', 'normal']) { const a = r.mesh.geometry.attributes[k]; if (a.updateRanges.length) send(a, 0, a.array.length); } } }      // (and the whole of it's sent: whoever's asked is about to change the rest)
   // one part turned to where it's got to: from its corners as they're made, never from where they were a moment ago
   pose(p) { if (p.a === p.was && p.down === p.had) return; this.turn(p, p.a); const [cx, cy, cz] = p.at, m0 = M[0], m1 = M[1], m2 = M[2], m3 = M[3], m4 = M[4], m5 = M[5], m6 = M[6], m7 = M[7], m8 = M[8];
     for (const r of p.runs) { const g = r.mesh.geometry.attributes, A = g.position.array, K = g.normal.array, f = r.from * 3, n = r.n * 3; if (!r.P) { r.P = new Float32Array(n); r.N = new Float32Array(n); } if (!p.was && !p.had) for (let i = 0; i < n; i++) { r.P[i] = A[f + i]; r.N[i] = K[f + i]; } if (r.glass && p.down && !r.B) r.B = this.sill(r); const P = r.P, N = r.N, B = r.glass && p.down ? r.B : null, w = p.down;
@@ -56,9 +57,9 @@ export class CarParts {
   // (a window goes down by its corners sliding to the sill below each of them: where that is)
   sill(r) { const P = r.P, B = new Float32Array(r.n * 2); for (let i = 0; i < r.n; i++) { let b = i; for (let j = 0; j < r.n; j++) if (Math.abs(P[j * 3 + 2] - P[i * 3 + 2]) < 0.07 && P[j * 3 + 1] < P[b * 3 + 1]) b = j; B[i * 2] = P[b * 3]; B[i * 2 + 1] = P[b * 3 + 1]; } return B; }
   // d: how far off you are
-  update(dt, d) { if (!this.busy) return; const car = this.car; if (d > GONE) { for (const p of this.L) { p.k = p.want = p.drop = p.down = p.a = 0; this.pose(p); } this.sweeps = this.wt = 0; this.busy = false; return; } if (d > FAR || Math.abs(car.v) > 0.6) for (const p of this.L) if (p.lid) p.want = 0; let on = false;
+  update(dt, d) { const car = this.car; if (d < GONE && this.cal.length && Math.abs(car.st - this.st) > 0.004) { this.st = car.st; for (const p of this.cal) { p.a = -car.st * p.ax[1]; this.pose(p); } } if (!this.busy) return; if (d > GONE) { this.st = 0; for (const p of this.L) { p.k = p.want = p.drop = p.down = p.a = 0; this.pose(p); } this.sweeps = this.wt = 0; this.busy = false; return; } if (d > FAR || Math.abs(car.v) > 0.6) for (const p of this.L) if (p.lid) p.want = 0; let on = false;
     for (const p of this.L) { if (!p.lid) continue; const to = p.want ? p.most : 0; if (p.k !== to) { if (p.wait > 0) p.wait -= dt; else { const v = dt / (TAKES[p.n] || 0.6) * (to ? 1 : 1.25); p.k = p.k < to ? Math.min(to, p.k + v) : Math.max(to, p.k - v); if (!p.k && p.n !== 'shelf') { const big = !p.n.startsWith('door'); thud(big ? 260 : 340, clamp(0.55 - d * 0.05, 0.1, 0.5), big ? 0.22 : 0.17); } } } p.a = p.to * smooth(p.k);
       if (p.down !== p.drop) p.down = p.down < p.drop ? Math.min(p.drop, p.down + dt / 1.3) : Math.max(p.drop, p.down - dt / 1.3); if (p.k || p.down || p.want) on = true; this.pose(p); }
-    if (this.sweeps) { on = true; this.wt += dt / 1.25; if (this.wt >= 1) { this.wt = 0; this.sweeps--; } const k = this.sweeps ? 0.5 - 0.5 * Math.cos(this.wt * Math.PI * 2) : 0; for (const p of this.L) if (!p.lid) { p.a = p.to * k; this.pose(p); } }
+    if (this.sweeps) { on = true; this.wt += dt / 1.25; if (this.wt >= 1) { this.wt = 0; this.sweeps--; } const k = this.sweeps ? 0.5 - 0.5 * Math.cos(this.wt * Math.PI * 2) : 0; for (const p of this.L) if (p.wipe) { p.a = p.to * k; this.pose(p); } }
     if (!on) this.busy = false; }
 }

@@ -40,6 +40,8 @@ export function join(c) {
   if (c.neighbour) c.say = (t, pri) => say.call(c, instead(c, t), pri);
   c.dispose = () => { if (c.vo) { quiet(c); c.vo = null; if (here.get(id) === c) here.delete(id); if (--K.n <= 0 && packs.get(id) === K) packs.delete(id); } return end.call(c); };
 }
+// (somebody else now, or gone from a crowd: crowd.js)
+export function leave(c) { const V = c.vo; if (!V) return; quiet(c); c.vo = null; if (here.get(V.K.id) === c) here.delete(V.K.id); if (--V.K.n <= 0 && packs.get(V.K.id) === V.K) packs.delete(V.K.id); for (const k of ['pickFrom', 'fill', 'say', 'dispose']) delete c[k]; }
 const idOf = (V, t) => lineHash(V.tpl && V.tpl[0] === t ? V.tpl[1] : t);
 function instead(c, t) { const V = c.vo, K = V && V.K; if (!K || !K.clips || typeof t !== 'string' || c.banks && c.banks[t]) return t; const h = idOf(V, t); if (find(K, h)) return t; for (const [no, yes] of K.swap) if (no.includes(h)) { const s = yes[Math.floor(Math.random() * yes.length)]; return s.includes('{') ? c.fill(s, V.whom) : s; } return t; }
 
