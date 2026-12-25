@@ -1,0 +1,11 @@
+S1j 8s in xr false
+S1j 11s SAYS sharper: strips could not be checked
+S1j 13s time 1 mighty whole true fly:y*4.2 eyes:y*2.7 clap:y*0.9 bang:no punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at -0.0,-7.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 16s time 1 tinsel whole true swing:y*0.8 zip:y*7.1 parcel:no bauble:y* yank:no dress:no | walk | showing cord: it sticks there,glue: a splat | after off nothing (0 before) head 1.77 at 0.3,-15.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 18s time 1 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.77 at 0.3,-15.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 21s time 1 sunny whole true fly:y*9.5 throw:y*21.5 charge:y*8.0 beam:y* punch:y* lift:no stomp:y* | walk | showing sun hero: flowers,sun hero: sunflowers | after off nothing (0 before) head 1.77 at 13.9,12.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 22s time 2 mighty whole true fly:y*9.9 eyes:y*21.7 clap:y*11.1 bang:no5.3 punch:y*1.5 lift:no0.9 stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at -13.3,12.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 25s time 2 tinsel whole true swing:y*3.7 zip:y*7.8 parcel:no9.1 bauble:y*21.0 yank:no dress:no | walk | showing cord,cord: hook,cord: splayed out,cord: it sticks there,glue: a splat | after off nothing (0 before) head 1.77 at -13.3,7.0 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 26s time 2 snow whole true vanish:y* swap:no hat:y* steal:no storm:y* | walk | showing vanishing: smoke | after off nothing (0 before) head 1.77 at -13.3,7.0 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 27s time 2 sunny whole true fly:y*8.0 throw:y*21.4 charge:y*9.2 beam:y*4.2 punch:y*1.5 lift:no1.0 stomp:y* | walk | showing hero: bits,sun hero: flowers,sun hero: sunflowers | after off nothing (0 before) head 1.77 at 13.9,12.5 ground 0.00 floorY 0.00 own false air walk rise 0.00
+S1j 27s PROBLEMS 1 warning sharper: strips could not be checked
