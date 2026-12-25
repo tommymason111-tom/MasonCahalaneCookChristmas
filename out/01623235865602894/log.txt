@@ -1,0 +1,22 @@
+TW0 27s extras ["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner"]
+TW0 27s ways [["coats",-0.22,1.85,1,0,0.66,0.65],["the wardrobe",-8.84,-4.3,1,0,1.31,0.65]]
+TW0 27s stood {"x":0.73,"z":1.85,"y":2.22,"yaw":1.57}
+TW0 27s near ["r_handMeshNode/Group/MeshStandardMaterial/false/1/0.5","Mesh/Group/MeshStandardMaterial/true/1/0.5","Mesh/Group/MeshLambertMaterial/false/1/0.6","Mesh/Group/MeshLambertMaterial/false/1/0.6"]
+TW0 27s hint ["POP BRRR! THERE'S A DRAUGHT... | It's coming from behind the coats. Push through them!"]
+TW0 27s there {"on":true,"at":[0,2.45,2.57],"fwd":[0,-0.08,-1],"said":["POP BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you."],"folk":[["lisa",-6,46],["joan",-4,46],["charli",-3,46]],"drawn":8}
+TW0 27s story {"done":true,"ms":0.67,"rest":true}
+TW0 27s draw [193,710610]
+TW0 27s tap {"hit":true,"says":"The Lion"}
+TW0 27s edge [5.55,-3,2.59]
+TW0 27s home {"on":false,"busy":false,"took":0.93,"was":{"x":0.48,"z":1.85,"y":2.22,"yaw":1.57},"now":{"x":0,"z":1.85,"y":2.22,"yaw":1.57},"said":["POP HOME AGAIN! | You've still got snow on your shoes"],"diff":[]}
+TW0 27s again false
+TW0 27s tapped true
+TW0 27s back2 true
+TW0 27s cleared {"moved":[],"on":false,"was":{"x":0.58,"z":1.85,"y":2.22,"yaw":1.57},"now":{"x":0.58,"z":1.85,"y":2.22,"yaw":1.57},"diff":[]}
+TW0 27s mid true
+TW0 27s midAfter {"on":false,"busy":false,"diff":[]}
+TW0 27s there3 true
+TW0 27s calm {"on":false,"diff":["shown: 390 -> 383"]}
+TW0 27s there4 true
+TW0 27s gone {"on":false,"wood":false,"glow":false,"tap":true,"diff":["room.doorTap: (ray, reach = 3) => { if (this.can() && this.at && this.d <  -> (ray, max = 3) => {\n      if (!this.dead && this.live()) { c"]}
+TW0 27s PROBLEMS 1 warning sharper: strips could not be checked
