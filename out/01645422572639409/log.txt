@@ -1,0 +1,11 @@
+lightsvr 22s SAYS sharper: strips could not be checked
+lightsvr 36s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":14988}
+lightsvr 65s 
+lit [null,"lights"]
+on false 0
+lamp [null,"lamp"]
+back on true 1
+reset true 1
+left 0
+lightsvr 65s errors 0
+lightsvr 65s PROBLEMS 1 warning sharper: strips could not be checked
