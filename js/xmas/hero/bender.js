@@ -28,6 +28,6 @@ export class Bender {
   update(dt) {
     if (!this.m || !this.m.visible) return; const was = this.k; if (this.want != null) { const d = this.want - this.k, s = dt * 3.4; if (Math.abs(d) <= s) { this.k = this.want; this.want = null; this.said(); } else this.k += Math.sign(d) * s; }
     const h = this.hand; if (h) { if (!h.here || !h.grip) { this.hand = null; this.said(); } else { _s.copy(h.palm).sub(this.m.position); const u = Math.hypot(_s.x, _s.z); if (Math.abs(this.k) < 0.12 && u > 0.05) this.a = Math.atan2(_s.z, _s.x); const x = _s.x * Math.cos(this.a) + _s.z * Math.sin(this.a), f = 2 * Math.atan2(x, Math.max(0.02, _s.y - Y0)), want = clamp(f * (Y1 - Y0) / clamp(this.hu - Y0, 0.3, Y1 - Y0), -MOST, MOST), s = dt * 4.5; this.k += clamp(want - this.k, -s, s); if (Math.abs(this.k) < 0.05) this.k = 0; } }
-    const go = Math.abs(this.k - was); if (go > 1e-4) { this.shape(); this.creak = (this.creak || 0) + go; if (this.creak > 0.22) { this.creak = 0; this.H.noise('creak', this.m.position, 0.7); if (h) this.H.buzz(h, 0.5, 35); } } }
+    const go = Math.abs(this.k - was); if (go > 1e-4) { this.shape(); this.creak = (this.creak || 0) + go; if (this.creak > 0.22) { this.creak = 0; this.H.noise('ratchet', this.m.position, 0.4); if (h) this.H.buzz(h, 0.5, 35); } } }
   dispose() { this.off(); if (this.m) { this.geo.dispose(); this.m.material.dispose(); this.m.removeFromParent(); this.m = null; } }
 }
