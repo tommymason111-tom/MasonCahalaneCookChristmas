@@ -1,2 +1,0 @@
-l3_tq 46s {"ways":[["the wardrobe",0.32,-5.08],["the wardrobe",0.32,-4.42]],"leaks":[["the wardrobe",true,0.32,-5.08],["the wardrobe",true,0.32,-4.42]],"shut1.4":[[1,true],[1,true]],"shut3":[[1,true],[1,true]],"hallAt":false,"open":[[true,true],[0,0],1,true,1.2],"tap":true,"in":true,"home":true,"wall":[[-0.5,"?",-0.4962],[0,"tewkes living",0.0037]],"btnTap":true,"going":true,"stopped":true}
-l3_tq 46s PROBLEMS 2 warning sharper: strips could not be checked
