@@ -11,7 +11,7 @@
 //   seeThrough(on)                   the clubhouse's glass: clear (once there's an inside to see), or dark
 //   forgetBuilds()                   the graphics chip was taken away and given back: the sheet's read again by the next loadBuilds()
 import * as THREE from 'three';
-import { NIGHT } from '../nightly.js'; import { LAYERS, material, water, glass, sunny } from './park_mat.js';
+import { LAYERS, material, water, glass, sunny } from './park_mat.js';
 import { canAstc } from '../famtex.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { step } from '../pace.js';
@@ -67,12 +67,12 @@ function signs() { if (!SIGN) { SIGN = new THREE.MeshLambertMaterial({ vertexCol
 // the pool's water, near: you see the tiles through it, bent about and laced with light; the sky at a slant. It moves with the park's other water (PM.water)
 function ripples() {
   if (WATER) return WATER; const m = WATER = new THREE.MeshLambertMaterial({ color: 0x00c4f0, emissive: 0x0090c4, transparent: true, opacity: 0.88, depthWrite: false }); m.name = 'park: pool water'; m.userData.eyeOwn = true; m.userData.keep = true;
-  m.onBeforeCompile = (sh) => { sunny(sh, 0.75); sh.uniforms.uWater = { value: water }; sh.uniforms.uSkyNow = NIGHT.sky; sh.uniforms.uNightNow = NIGHT.night; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position.xz;');
+  m.onBeforeCompile = (sh) => { sunny(sh, 0.75); sh.uniforms.uWater = { value: water }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position.xz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec2 vAt; uniform vec2 uWater; uniform vec3 uSkyNow; uniform float uNightNow;
+      varying vec2 vAt; uniform vec2 uWater;
       vec2 wave( vec2 p ) { vec2 t = uWater * 24.0, g = vec2( 0.0 ); g += vec2( 0.8, 0.6 ) * cos( dot( p, vec2( 0.8, 0.6 ) ) * 3.1 + t.x + sin( p.y * 0.9 ) ); g += vec2( - 0.5, 0.87 ) * cos( dot( p, vec2( - 0.5, 0.87 ) ) * 4.3 - t.y * 1.3 + sin( p.x * 1.1 ) * 1.3 ); g += vec2( 0.95, - 0.3 ) * cos( dot( p, vec2( 0.95, - 0.3 ) ) * 6.7 + t.x * 1.7 + sin( p.y * 2.0 ) ) * 0.6; return g; }`)
       .replace('#include <normal_fragment_maps>', `vec2 gw = wave( vAt ) * 0.022 / ( 1.0 + length( vViewPosition ) * 0.05 ); normal = normalize( ( viewMatrix * vec4( - gw.x, 1.0, - gw.y, 0.0 ) ).xyz );`)
-      .replace('#include <envmap_fragment>', `vec3 pv = normalize( vViewPosition ); float fr = 0.03 + 0.9 * pow( 1.0 - saturate( dot( pv, normal ) ), 4.0 ); vec3 rr = ( vec4( reflect( - pv, normal ), 0.0 ) * viewMatrix ).xyz; vec3 sky = uSkyNow * mix( vec3( 0.3, 0.45, 1.25 ), vec3( 0.03, 0.3, 0.85 ), smoothstep( 0.05, 0.6, rr.y ) );
+      .replace('#include <envmap_fragment>', `vec3 pv = normalize( vViewPosition ); float fr = 0.03 + 0.9 * pow( 1.0 - saturate( dot( pv, normal ) ), 4.0 ); vec3 rr = ( vec4( reflect( - pv, normal ), 0.0 ) * viewMatrix ).xyz; vec3 sky = mix( vec3( 0.3, 0.45, 1.25 ), vec3( 0.03, 0.3, 0.85 ), smoothstep( 0.05, 0.6, rr.y ) );
         vec2 along = vec2( rr.x * 0.98257 + rr.z * 0.18591, rr.z * 0.98257 - rr.x * 0.18591 );      // (the row of poplars down the far side, upside down in it: where the look off the water meets their row, and how tall they are there)
         if ( along.x > 0.02 ) { float far = ( 15.8 - vAt.x ) / along.x, at = vAt.y + along.y * far; vec4 u = ( at + vec4( 17.7, 7.2, 1.8, - 4.8 ) ) / vec4( 3.7, 1.7, 3.0, 1.9 ); vec4 tall = vec4( 16.5, 9.2, 13.0, 10.9 ) * sqrt( max( vec4( 0.0 ), 1.0 - u * u ) ); sky = mix( sky, vec3( 0.03, 0.07, 0.03 ), 0.85 * smoothstep( - 0.7, 0.7, max( max( tall.x, tall.y ), max( tall.z, tall.w ) ) - max( 0.0, rr.y ) * far ) ); }
         vec2 q = vAt * 1.35 + uWater * 3.0, k = q + 0.35 * vec2( sin( q.y * 2.1 + uWater.x * 20.0 ), cos( q.x * 2.3 - uWater.y * 20.0 ) ); float lace = pow( 1.0 - abs( sin( k.x * 2.2 + sin( k.y * 1.7 ) ) * sin( k.y * 2.4 + cos( k.x * 1.9 ) ) ), 9.0 ) * exp( - length( vViewPosition ) * 0.13 );
@@ -80,14 +80,13 @@ function ripples() {
         float chop = sin( dot( vAt, vec2( 4.9, 2.1 ) ) + uWater.x * 40.0 + 2.6 * sin( vAt.y * 1.3 + 1.1 * sin( vAt.x * 0.7 ) ) ) * sin( dot( vAt, vec2( - 2.3, 5.7 ) ) - uWater.y * 40.0 + 2.4 * sin( vAt.x * 0.9 + sin( vAt.y * 0.6 ) ) ); float some = smoothstep( - 0.5, 0.6, sin( vAt.x * 0.71 + 1.7 * sin( vAt.y * 0.43 + uWater.x * 6.0 ) ) * sin( vAt.y * 0.53 - 1.3 * sin( vAt.x * 0.37 ) ) ); vec2 n = q * 2.8; float net = abs( sin( n.x * 1.1 + n.y * 0.35 + 1.5 * sin( n.y * 0.9 + 1.3 * sin( n.x * 0.53 + 0.4 + uWater.x * 9.0 ) ) ) * sin( n.y * 1.5 - n.x * 0.3 + 1.5 * sin( n.x * 0.8 + 1.2 * sin( n.y * 0.61 - uWater.y * 9.0 ) ) ) ); outgoingLight *= vec3( 1.0 + 0.06 * chop ) + ( vec3( 0.34, 0.30, 0.22 ) * pow( 1.0 - net, 6.0 ) - vec3( 0.0, 0.20, 0.08 ) * smoothstep( 0.35, 1.0, net ) ) * ( 0.3 + 0.7 * some );      // (and the ripples themselves: a net of light, broken up, bright in some places and hardly there in others)
         vec2 way = along / max( 0.001, length( along ) ), gap = ( vec2( 7.2, 12.32 ) - vAt * sign( way ) ) / max( abs( way ), vec2( 0.001 ) ); float si = sqrt( max( 0.0, 1.0 - rr.y * rr.y ) ) / 1.33, deep = smoothstep( 0.12, - 0.12, min( gap.x, gap.y ) - 1.35 * si / sqrt( 1.0 - si * si ) );      // (looking in at a slant you see the pool's far wall down through the water, before you see the floor: a strip of deep blue along the far side, whichever side you're on)
         outgoingLight = mix( mix( outgoingLight, outgoingLight * vec3( 1.0, 1.16, 1.5 ) - vec3( 0.27, 0.0, 0.0 ), smoothstep( 0.08, 0.3, dot( pv, normal ) ) ), vec3( - 0.12, 0.09, 0.62 ), deep ); diffuseColor.a = mix( diffuseColor.a, 1.0, deep );      // (red below nothing: the picture's own toning whitens any bright blue, and this takes that off again, so it's azure)
-        outgoingLight *= 1.0 - 0.42 * uNightNow;      // (at night it's lit from under the water, and only by that)
-        float al = fr + diffuseColor.a * ( 1.0 - fr ); outgoingLight = mix( outgoingLight, vec3( 0.03, 0.2, 0.42 ), rim * 0.55 ); outgoingLight = mix( outgoingLight * 0.9 + vec3( 0.55, 0.75, 0.8 ) * ( lace * 0.4 + bar * 0.09 ) * mix( vec3( 1.0 ), uSkyNow, 0.7 ), sky, fr / al ); diffuseColor.a = min( 1.0, al + lace * 0.12 + bar * 0.1 + rim * 0.2 );`); };
-  m.customProgramCacheKey = () => 'park-pool-16'; return m;
+        float al = fr + diffuseColor.a * ( 1.0 - fr ); outgoingLight = mix( outgoingLight, vec3( 0.03, 0.2, 0.42 ), rim * 0.55 ); outgoingLight = mix( outgoingLight * 0.9 + vec3( 0.55, 0.75, 0.8 ) * ( lace * 0.4 + bar * 0.09 ), sky, fr / al ); diffuseColor.a = min( 1.0, al + lace * 0.12 + bar * 0.1 + rim * 0.2 );`); };
+  m.customProgramCacheKey = () => 'park-pool-15'; return m;
 }
 // ---- glass: clear or dark; and the clubhouse's doors
 // (the windows on the terrace: what's in front of them, mirrored where it really is for your own eyes: the paving, two rows of picnic benches, the brick wall and its railings, the trees and the sky. Dark behind till there's an inside to see)
 const TERRACE = `
-  varying vec3 vWp, vWn; uniform vec3 uSkyIs; uniform float uLampsOn;
+  varying vec3 vWp, vWn;
   vec3 terrace( vec3 o, vec3 r, vec3 n, float far ) {
     float k = max( 0.03, dot( r, n ) ), y = r.y / k; vec3 s = vec3( - n.z, 0.0, n.x ); float a = dot( r, s ) / k, at = dot( o - vec3( - 269.46, 0.0, 72.61 ), s ), px = ( far + 9.0 ) * 0.0012 / max( 0.25, k );
     float tree = 0.115 + 0.05 * sin( a * 1.9 + 0.6 ) + 0.035 * sin( a * 4.7 + sin( a * 2.0 ) * 2.0 ) + 0.05 * sin( a * 61.0 + sin( y * 37.0 + a * 9.0 ) * 2.5 ) * sin( a * 23.0 - y * 31.0 ); vec3 c = mix( vec3( 0.62, 0.6, 0.57 ), vec3( 0.38, 0.44, 0.53 ), smoothstep( 0.05, 0.9, y ) );
@@ -104,13 +103,13 @@ const TERRACE = `
 const PANES = [null, null];
 function windows() {      // ([0] dark behind, [1] seen through)
   const i = clear ? 1 : 0; if (PANES[i]) return PANES[i]; const m = PANES[i] = new THREE.MeshBasicMaterial(clear ? { transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true } : {}); m.name = 'park: terrace windows'; m.userData.eyeOwn = true; m.userData.keep = true;
-  m.onBeforeCompile = (sh) => { sh.uniforms.uSkyIs = NIGHT.sky; sh.uniforms.uLampsOn = NIGHT.lamps; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp, vWn;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvWp = ( modelMatrix * vec4( position, 1.0 ) ).xyz; vWn = mat3( modelMatrix ) * normal;');
+  m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp, vWn;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvWp = ( modelMatrix * vec4( position, 1.0 ) ).xyz; vWn = mat3( modelMatrix ) * normal;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + TERRACE).replace('#include <envmap_fragment>', `
       vec3 wn = normalize( vWn ), see = vWp - cameraPosition; float off = length( see ), out_ = gl_FrontFacing ? 1.0 : 0.0; see /= off; vec2 bow = sin( vWp.xz * 2.7 + vWp.y * 1.9 ) * 0.002; vec3 r = reflect( see, normalize( wn + vec3( bow.x, bow.y * 0.6, bow.y ) ) );
       float fr = mix( 0.09, 0.32, out_ ); fr += ( 1.0 - fr ) * pow( 1.0 - min( 1.0, abs( dot( see, wn ) ) ), 5.0 ) * mix( 0.4, 1.0, out_ ); vec3 mir = out_ > 0.5 ? terrace( vWp, r, wn, off ) : vec3( 0.1, 0.085, 0.07 );
-      float up = out_ * step( 2.6, vWp.y ); mir = mix( mir, vec3( 0.80, 0.76, 0.70 ) * ( 0.8 + 0.09 * ( vWp.y - 2.6 ) + 0.05 * sin( vWp.y * 5.0 + dot( vWp.xz, vec2( 1.7, 2.3 ) ) ) ), up ); fr = mix( fr, 0.62, up ); mir *= out_ > 0.5 ? uSkyIs : vec3( 1.0 );      // (the gable's lights, high up, have nothing in them but cloud)
-      ${clear ? 'float a = mix( fr + 0.05, 1.0 - ( 1.0 - fr ) * mix( 0.36, 0.2, up ), out_ ); outgoingLight = mir * mix( 1.0, fr / a, out_ ); diffuseColor.a = a;' : 'outgoingLight = mix( mix( vec3( 0.022, 0.019, 0.017 ), vec3( 0.86, 0.50, 0.22 ) * ( 0.62 + 0.25 * sin( dot( vWp.xz, vec2( 0.9, 1.3 ) ) ) * sin( vWp.y * 1.7 ) ), smoothstep( 0.35, 0.45, uLampsOn ) ), mir, fr );'}`); };
-  m.customProgramCacheKey = () => 'park-windows-4' + i; return m;
+      float up = out_ * step( 2.6, vWp.y ); mir = mix( mir, vec3( 0.80, 0.76, 0.70 ) * ( 0.8 + 0.09 * ( vWp.y - 2.6 ) + 0.05 * sin( vWp.y * 5.0 + dot( vWp.xz, vec2( 1.7, 2.3 ) ) ) ), up ); fr = mix( fr, 0.62, up );      // (the gable's lights, high up, have nothing in them but cloud)
+      ${clear ? 'float a = mix( fr + 0.05, 1.0 - ( 1.0 - fr ) * mix( 0.36, 0.2, up ), out_ ); outgoingLight = mir * mix( 1.0, fr / a, out_ ); diffuseColor.a = a;' : 'outgoingLight = mix( vec3( 0.022, 0.019, 0.017 ), mir, fr );'}`); };
+  m.customProgramCacheKey = () => 'park-windows-3' + i; return m;
 }
 let panes = [], clear = false;   // (held loosely: a list that held them tightly kept every house you'd left in memory)
  const pane = (g, name) => { const m = new THREE.Mesh(g, windows()); m.name = name; if (clear) m.renderOrder = 2; panes.push(new WeakRef(m)); return m; };
