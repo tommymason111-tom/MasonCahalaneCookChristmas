@@ -10,7 +10,7 @@ import { floorY, toast } from './details_25.js';
 
 // each window the sun gets in at: the middle of its glass, how far along x and z and how tall it is, how far the light goes before it lands, how strong it is
 const SHAFTS = {
-  sandybay: [[-6.64, 2.125, -4.87, 1.95, 0, 1.1, 3.6, 0.11], [2.3, 2.05, -4.87, 1.1, 0, 0.7, 2.3, 0.06], [2.425, 3.42, -3.35, 0.9, 0.5, 0.45, 3.6, 0.10], [7.1, 2.08, -4.87, 0.95, 0, 0.8, 3.6, 0.07], [8.35, 1.71, -4.87, 0.75, 0, 2.0, 3.0, 0.07]],      // (the red bedroom, the kitchen's window and its roof window, the lounge's back window and its glass door)
+  sandybay: [[2.425, 3.42, -3.35, 0.9, 0.5, 0.45, 3.6, 0.12], [-6.64, 2.125, -4.87, 1.95, 0, 1.1, 3.6, 0.11], [2.3, 2.05, -4.87, 1.1, 0, 0.7, 2.3, 0.06], [7.1, 2.08, -4.87, 0.95, 0, 0.8, 3.6, 0.07], [8.35, 1.71, -4.87, 0.75, 0, 2.0, 3.0, 0.07]],      // (the kitchen's roof window (its patch is where Archie's spot is), the red bedroom, the kitchen's other window, the lounge's back window and its glass door)
   tewkes: [[2.805, 1.525, -10.95, 1.7, 0, 1.12, 3.4, 0.13], [-3.674, 1.58, -10.95, 0.72, 0, 0.96, 2.6, 0.08], [-6.39, 2.37, -15.78, 1.3, 0.75, 0.05, 2.5, 0.12]],      // (Nan's bedroom, the kitchen, the garden room's roof light)
 };
 const DUSTY = 8;      // (motes to a shaft)
@@ -38,7 +38,7 @@ export function buildAir(D, run) {
   run('A5', 'a bit of dirt washed up along the kerbs', () => { if (D.place !== 'tewkes') return 'the park has its own'; const R = rng(31), LEN = 9, S = room.scale || 1; for (const [z, s, gap] of [[8 * S, 1, [-52, -45.5]], [14 * S, -1, [51, 58]]]) for (let x = -56; x < 60; x += LEN) { const m = x + LEN / 2; if (m + LEN / 2 > gap[0] && m - LEN / 2 < gap[1]) continue; if (A.add('strip', { x: m, y: 0.0065 + R() * 0.001, z, along: [-s * LEN * 1.12, 0, 0], size: 0.34 + R() * 0.16, col: 0x26221c, k: 0.42 }) < 0) return 'full'; } return true; });
   run('A4', "grit kicked up by a car's back wheels", () => { let acc = 0, was = 0; const G = { vx: 0, vy: 0, vz: 0, rise: -0.12, drag: 1.9, life: 1, s0: 0.1, s1: 0.5, a: 0.1, color: 0, fadeIn: 0.1, wind: 0.3 };      // (the same note every time: nothing to tidy up after)
     D.tick((dt) => { const V = globalThis.XM && XM.driving, c = V && V.driving && V.now; if (!c || !c.v || c.ride) { was = 0; return; } const v = Math.abs(c.v), soft = V.soft, hard = Math.abs(c.v - was) / Math.max(dt, 1e-3) > 5; was = c.v; if (v < 2) return;
-      acc += dt * Math.min(26, (soft ? 1.5 : 0.5) * v + (hard ? 10 : 0)); const sn = Math.sin(c.ry), cs = Math.cos(c.ry), k = Math.min(1, v / 9); G.color = soft ? 0x8f8468 : 0xc4c0b6; G.a = (soft ? 0.2 : 0.12) * (0.5 + 0.5 * k); G.s1 = 0.45 + 0.5 * k;
+      acc += dt * Math.min(26, (soft ? 1.6 : 0.9) * v + (hard ? 10 : 0)); const sn = Math.sin(c.ry), cs = Math.cos(c.ry), k = Math.min(1, v / 9); G.color = soft ? 0x8f8468 : 0xd2cfc6; G.a = (soft ? 0.24 : 0.19) * (0.5 + 0.5 * k); G.s1 = 0.45 + 0.5 * k;
       while (acc > 1) { acc--; const s = Math.random() < 0.5 ? -0.72 : 0.72, b = -1.35 * Math.sign(c.v) - Math.random() * 0.3, x = c.x + sn * b + cs * s, z = c.z + cs * b - sn * s; G.vx = sn * c.v * 0.18 + (Math.random() - 0.5) * 0.5; G.vz = cs * c.v * 0.18 + (Math.random() - 0.5) * 0.5; G.vy = 0.25 + Math.random() * 0.4 * k; G.life = 0.7 + Math.random() * 0.8;
         D.puffs.emit(x, ((room.floorAt && room.floorAt(x, z)) || 0) + 0.06, z, G); } }); return true; });
 }

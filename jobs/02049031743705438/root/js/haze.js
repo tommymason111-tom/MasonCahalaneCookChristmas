@@ -7,9 +7,9 @@
 // (two of three.js's hemisphere lights: levels/outsun.js), anywhere else it's Tewkes Road's.
 import * as THREE from 'three';
 const C = THREE.ShaderChunk, put = (k, a, b) => { if (C[k].includes(a)) C[k] = C[k].replace(a, b); else console.warn('haze: no ' + a.slice(0, 40) + ' in ' + k); };
-// LOW: how much thicker it is on the ground, and how quickly it thins going up (a metre's worth, as a power of two). MORE: and how much quicker it comes on the further off you look, so what's near is as clear as ever)
-const f = (v) => v.toFixed(3), SB = { low: 1.7, thin: 0.42, more: 0.0065, sun: [0.5735, -0.8192] }, TW = { low: 0.22, thin: 0.36, sun: [-0.6738, -0.7390] };
-const at = (P) => `vFogDepth *= ( 1.0 + ${f(P.low)} * exp2( - ${f(P.thin)} * max( airV.y, 0.0 ) ) )${P.more ? ` * ( 1.0 + ${P.more} * vFogDepth )` : ''}; vAirSun = airV.w * ( airS.x * ${f(P.sun[0])} + airS.y * ${f(P.sun[1])} );`;
+// LOW: how much thicker it is on the ground, and how quickly it thins going up (a metre's worth, as a power of two).
+const f = (v) => v.toFixed(3), SB = { low: 3.0, thin: 0.5, sun: [0.5735, -0.8192] }, TW = { low: 0.22, thin: 0.36, sun: [-0.6738, -0.7390] };
+const at = (P) => `vFogDepth *= ( 1.0 + ${f(P.low)} * exp2( - ${f(P.thin)} * max( airV.y, 0.0 ) ) ); vAirSun = airV.w * ( airS.x * ${f(P.sun[0])} + airS.y * ${f(P.sun[1])} );`;
 put('fog_pars_vertex', 'varying float vFogDepth;', 'varying float vFogDepth; varying float vAirSun;');
 put('fog_pars_fragment', 'varying float vFogDepth;', 'varying float vFogDepth; varying float vAirSun;');
 put('fog_vertex', 'vFogDepth = - mvPosition.z;', `vFogDepth = - mvPosition.z;
