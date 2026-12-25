@@ -1,5 +1,0 @@
-y_tommy 75s vac [[0.4,"throw",0.4,"idle","",0,0,""],[0.9,"throw",0.9,"idle","",0,0,""],[1.5,"throw",1.5,"idle","",0,0,""],[2.2,"throw",2.2,"ko","",0,0,""],[3.2,"throw",3.2,"ko","",0,0,""]]
-y_tommy 75s vac {"took":5.2,"left":[0,0],"shown":0,"after":[["sophie","idle",true,"none",false,false]]}
-y_tommy 91s drone [[0.4,"pad",0.4,"idle","",0,0,""],[0.9,"pad",0.9,"idle","",0,0,""],[1.5,"pad",1.5,"idle","",0,0,"l:sprout f:sprout"],[2.2,"pad",2.2,"idle","",0,0,"l:sprout l:sprout l:sprout l:sprout f:sprout"],[3.2,"pad",3.2,"ko","",0,0,"l:sprout l:sprout l:sprout l:sprout"]]
-y_tommy 91s drone {"took":4.5,"left":[0,0],"shown":0,"after":[["paul","walk",true,"none",false,false]]}
-y_tommy 92s no errors
