@@ -1,0 +1,13 @@
+os0 46s OV deck draws 153 tris 696015 over 0 top 0 calls 150 1 0 0 0 0 0 0 0 0 0 0 0
+os0 55s OV front draws 326 tris 923533 over 0 top 0 calls 315 1 0 0 0 0 0 0 0 0 0 0 0
+os0 58s OV frontnear draws 333 tris 922199 over 0 top 0 calls 322 1 0 0 0 0 0 0 0 0 0 0 0
+os0 59s OV drive draws 181 tris 510811 over 0 top 0 calls 175 1 0 0 0 0 0 0 0 0 0 0 0
+os0 60s OV hedgenear draws 116 tris 309589 over 0 top 0 calls 116 1 0 0 0 0 0 0 0 0 0 0 0
+os0 63s OV lawn draws 199 tris 627146 over 0 top 0 calls 193 1 0 0 0 0 0 0 0 0 0 0 0
+os0 64s OV laurelnear draws 122 tris 318838 over 0 top 0 calls 122 1 0 0 0 0 0 0 0 0 0 0 0
+os0 65s OV corner draws 114 tris 264510 over 0 top 0 calls 114 1 0 0 0 0 0 0 0 0 0 0 0
+os0 66s OV palm draws 163 tris 470042 over 0 top 0 calls 159 1 0 0 0 0 0 0 0 0 0 0 0
+os0 69s OV green draws 368 tris 1020730 over 0 top 0 calls 357 1 0 0 0 0 0 0 0 0 0 0 0
+os0 72s OV planter draws 318 tris 800636 over 0 top 0 calls 307 1 0 0 0 0 0 0 0 0 0 0 0
+os0 73s OV road draws 111 tris 288619 over 0 top 0 calls 111 1 0 0 0 0 0 0 0 0 0 0 0
+os0 75s OV lawnfeet draws 183 tris 689521 over 0 top 0 calls 180 1 0 0 0 0 0 0 0 0 0 0 0
