@@ -1,0 +1,8 @@
+cB 0s python there after 0 s, cores 4
+cB 16s [  10.3] hall built
+  File "/tmp/far/root0/tools/cards/make.py", line 92, in <module>
+  File "/tmp/far/root0/tools/cards/make.py", line 80, in shot
+AttributeError: 'Scene' object has no attribute 'pixel_aspect_y'
+EXIT 1 
+cB 16s done in 15 s
+cB 16s no errors
