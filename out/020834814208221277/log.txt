@@ -16,3 +16,24 @@ f2p 50s CON suit tinsel: its packed picture, so the plain one Error: tinsel.tex 
     at async Promise.all (index 1)
     at async make (http://localhost:37295/js/xmas/hero/suit.js:58:27)
 f2p 78s tinsel ["mighty",33072,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]
+f2p 85s tinsel move ["mighty walk 3.3,0,-12.1 0","mighty swing 3.3,2.7,-12.1 1.7"]
+f2p 87s tinsel down mighty walk 3.3,0,-12.1 0
+f2p 89s snow ["snow",1599,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]
+f2p 91s snow move ["snow walk 3.3,0,-12.1 0","snow walk 3.3,0.5,-16.9 0"]
+f2p 106s snow down snow walk 3.3,0.5,-16.9 0
+f2p 112s CON hero sunny Error: sunny.geo 404
+    at get (http://localhost:37295/js/xmas/hero/suit.js:51:126)
+    at async unpack (http://localhost:37295/js/xmas/hero/suit.js:50:68)
+    at async Promise.all (index 0)
+    at async make (http://localhost:37295/js/xmas/hero/suit.js:58:27)
+f2p 112s CON suit sunny: its packed picture, so the plain one Error: sunny.tex 404
+    at get (http://localhost:37295/js/xmas/hero/suit.js:51:126)
+    at async unpack (http://localhost:37295/js/xmas/hero/suit.js:50:68)
+    at async pictures (http://localhost:37295/js/xmas/hero/suit.js:54:34)
+    at async Promise.all (index 1)
+    at async make (http://localhost:37295/js/xmas/hero/suit.js:58:27)
+f2p 139s sunny ["snow",32444,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]
+f2p 142s sunny move ["snow walk 3.3,0,-12.1 0","snow walk 3.3,0,-12.1 0"]
+f2p 143s sunny down snow walk 3.3,0,-12.1 0
+f2p 143s off [null,true,["right:MeshStandardMaterial+MeshStandardMaterial","left:MeshStandardMaterial+MeshStandardMaterial"]]
+f2p 144s PROBLEMS 2 warning sharper: strips could not be checked
