@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import { piece } from './chipload.js';
 const STRIP = 524288;      // (half a megabyte a picture: 8 MB is in within a quarter of a second at 72 a second)
-const WHOLE = 'xm_whole'; let whole = false; try { whole = localStorage.getItem(WHOLE) === '1'; } catch (e) {}      // (this device doesn't take strips: found out once, remembered)
+const WHOLE = 'xm_whole', TAKES = 'xm_strips'; let whole = false, takes = false; try { whole = localStorage.getItem(WHOLE) === '1'; takes = localStorage.getItem(TAKES) === '1'; } catch (e) {}      // (this device doesn't take strips, or it does: found out once, remembered)
 export const how = { strips: 0, whole: 0, soft: 0, why: [], most: [0, 0, 0] }; try { window.__sharp = how; } catch (e) {}      // (how each one went, for the test report)
 export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 0.25, alive = () => true } = {}) {
   const gl = renderer.getContext(), st = renderer.state, P = renderer.properties, ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${block}x${block}_KHR`], n = hi.length, all = hi.concat(lo);
@@ -35,7 +35,7 @@ export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 
     // (it couldn't be told: strips aren't to be trusted then, but whole levels are how it always went)
     if (good === false || (good === null && strips)) { off(); console.warn('sharper: ' + (strips ? 'strips' : 'whole') + (good === false ? ' came out wrong' : ' could not be checked')); continue; }
     const sharp = (l) => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MIN_LOD, l); }, mine = () => alive() && P.get(t).__webglTexture === tex;
-    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; how[strips ? 'strips' : 'whole']++;
+    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; how[strips ? 'strips' : 'whole']++; if (strips && !takes) { takes = true; try { localStorage.setItem(TAKES, '1'); } catch (e) {} }
     if (!strips && !whole) { whole = true; try { localStorage.setItem(WHOLE, '1'); } catch (e) {} }
     if (fade && pace) for (const t0 = performance.now(); ;) { await rest(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
     return true;
@@ -77,6 +77,26 @@ export async function inStrips(renderer, t, pace, mb = 2) {
     st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, t.flipY); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, t.premultiplyAlpha); gl.pixelStorei(gl.UNPACK_ALIGNMENT, t.unpackAlignment); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
     st.texSubImage2D(gl.TEXTURE_2D, 0, 0, t.flipY ? H - y - h : y, gl.RGBA, gl.UNSIGNED_BYTE, s.canvas); }
   if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } if (after && t.onUpdate === after) after(t); return true;
+}
+
+// THE SAME FOR A PICTURE THAT'S PACKED FOR THE CHIP (ASTC), and never been on it: a few rows of blocks at a time, but only on a device that's shown it puts them together right (sharper(), above:
+// xm_strips). Anywhere else, a level a rest. Says false if it isn't one, or it's small
+export async function packedInStrips(renderer, t, pace) {
+  if (!t.isCompressedTexture || t.isCompressedArrayTexture || t.isCubeTexture || t.format === THREE.RGBAFormat || !t.mipmaps || !t.mipmaps.length || !t.mipmaps[0].data || !t.source.dataReady || !t.version) return false; const P = renderer.properties, gl = renderer.getContext(), st = renderer.state, L = t.mipmaps, big = L[0].data.byteLength;
+  const at4 = /ASTC_(\d+)x(\d+)/.exec(Object.keys(THREE).find(k => k.startsWith('RGBA_ASTC_') && THREE[k] === t.format) || ''); if (!at4 || big < Math.min(1.5e6, piece(1e9)) || P.get(t).__webglTexture) return false;
+  const v = t.version, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture, mine = () => P.get(t).__webglTexture === at && t.version === v; if (!at) return false;
+  const bw = +at4[1], bh = +at4[2], ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${bw}x${bh}_KHR`]; let first = true;
+  for (let k = L.length - 1; k >= 0; k--) { const m = L[k], row = Math.ceil(m.width / bw) * 16, rows = Math.ceil(m.height / bh); for (let y = 0, each = 0; y < rows; y += each) { each = takes ? Math.max(1, Math.floor(piece(1048576) / row)) : rows; if (!first && row * Math.min(each, rows) > 60000) await pace(); first = false; if (!mine()) return true; const to = Math.min(rows, y + each);
+    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, y * bh, m.width, Math.min(m.height, to * bh) - y * bh, fmt, y || to < rows ? m.data.subarray(y * row, to * row) : m.data); } }
+  if (after && t.onUpdate === after) after(t); return true;
+}
+// A BLOCK OF LAYERS (the light in the air: lightvol.js), a few layers at a time
+export async function layersIn(renderer, t, pace) {
+  const i = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (!t.isData3DTexture || !pace || !i.data || i.data.byteLength < Math.min(1.5e6, piece(1e9)) || P.get(t).__webglTexture) { renderer.initTexture(t); return; }
+  const v = t.version, one = i.width * i.height * 4; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; } const at = P.get(t).__webglTexture;
+  for (let z = 0, n = 0; z < i.depth; z += n) { if (z) await pace(); if (P.get(t).__webglTexture !== at || t.version !== v) return; n = Math.min(i.depth - z, Math.max(1, Math.floor(piece(1048576) / one)));
+    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_3D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+    gl.texSubImage3D(gl.TEXTURE_3D, 0, 0, 0, z, i.width, i.height, n, gl.RGBA, gl.UNSIGNED_BYTE, i.data.subarray(z * one, (z + n) * one)); }
 }
 
 // THE SAME FOR AN UNPACKED PICTURE FROM A FILE (a computer: the family's are 4096 dots wide, up to 48 MB each): straight out of the picture, a strip a rest, nothing copied in between.

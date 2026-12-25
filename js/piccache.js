@@ -108,7 +108,12 @@ export function keep(key, group, canvas) {
   if (w && typeof createImageBitmap === 'function') { createImageBitmap(canvas).then((bmp) => { const id = ++wid; waiting.set(id, { key, group }); w.postMessage({ id, bmp }, [bmp]); }).catch(() => {}); return; }
   try { canvas.toBlob((blob) => { if (blob) put(key, group, { blob, group, t: Date.now() }); }, 'image/png'); } catch (e) {}
 }
-function put(key, group, rec) { open().then((db) => { if (!db) return; try {
+// (handing the device something to keep holds everything up while it's copied: everybody's skins at once were a quarter of a second, in the headset's hallway. There, they wait till you're in and
+// playing, one every half a second. quietNow(fn): fn() says whether now's a good time; nobody's said: straight away, as ever)
+let good = null, late = 0; const toKeep = []; export const quietNow = (fn) => { good = fn; };
+const putSome = () => { late = 0; if (!good || good()) { const q = toKeep.shift(); if (q) putNow(...q); } if (toKeep.length) late = setTimeout(putSome, 500); };
+function put(...q) { if (!good) { putNow(...q); return; } toKeep.push(q); if (!late) late = setTimeout(putSome, 500); }
+function putNow(key, group, rec) { open().then((db) => { if (!db) return; try {
   const st = db.transaction(STORE, 'readwrite').objectStore(STORE); const old = group && groups.get(group);
   if (old && old !== key) st.delete(old); if (group) groups.set(group, key); st.put(rec, key); stats.kept++;
 } catch (e) {} }); }

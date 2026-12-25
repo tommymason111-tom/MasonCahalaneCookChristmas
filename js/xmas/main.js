@@ -2,6 +2,7 @@
 // The menu (menu.js) picks who you are, which house and what to play; this builds the house, brings the family in,
 // and runs the loop. The engine underneath (ragdolls, gait, physics, hands, food, level kit) is Ronnie Simulator's.
 import './ledger.js';      // (first: it lists whatever goes on the graphics chip, so a house can be cleared away completely)
+import '../cheapcopy.js';      // (and this: every shape copied after it is copied the quick way)
 import * as THREE from 'three';
 import { Bar } from './bar.js';
 import { TUNING } from '../config.js';
@@ -197,7 +198,7 @@ const chipRest = async () => { const was = sentMark; sentMark = handed() ? chip.
 // (and how much is enough for one picture. While you're stood in the hallway, next to nothing: one shader, and none till it's done, and as much else as pictures turn out to have room for (steady.js). Behind the title page, a lot more. A phone's or computer's loading screen: no limit)
 const HALLWAY = { sh: 1, mb: 0.25, apart: 3 }, TITLE = { sh: 4, mb: 16 }; onShader(() => { if (APP.wait) APP.wait.steady.shader(); });
 setCap(() => (!APP.wait || !APP.wait.on || !renderer.xr.isPresenting ? ((AHEAD && !APP.world) || (begun && PH.early) ? TITLE : null) : Object.assign(HALLWAY, { mb: APP.wait.steady.mb, apart: APP.wait.steady.apart, no: APP.wait.steady.none })));
-const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest()); }, calmly = async () => { if (!waiting() || !renderer.xr.isPresenting) return nextFrame(); do await calm(); while (waiting() && renderer.xr.isPresenting && !APP.wait.steady.still); }; whenStill(() => !waiting() || !renderer.xr.isPresenting || APP.wait.steady.still);      // (and the hallway's left alone when it needs it: vrwait.js)
+const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest()); }, calmly = async () => { if (!waiting() || !renderer.xr.isPresenting) return nextFrame(); do await calm(); while (waiting() && renderer.xr.isPresenting && !APP.wait.steady.still); }; if (AHEAD) piccache.quietNow(() => !APP.busy && !waiting()); whenStill(() => { if (!waiting() || !renderer.xr.isPresenting) return true; const s = APP.wait.steady, ok = s.still; if (ok) s.took(); return ok; });      // (and the hallway's left alone when it needs it: vrwait.js)
 // (with the hallway up there's nothing to keep smooth but the hallway: as much as fits between two pictures of it, not one step a picture)
 let drawnAt = -1e9; whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? nextFrame : null));      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : nextFrame());      // (covered: the hallway, the menu or the loading screen's in front of it all)
@@ -382,7 +383,7 @@ const seats = {
 };
 game.seats = seats;
 let mode = null;
-if (SEL.mode === 'hangry') { await shapesAhead(step); }      // (what they hand you: made one at a time, before it's all put together)
+if (SEL.mode === 'hangry') { await shapesAhead(still); }      // (what they hand you: made one at a time, before it's all put together)
 await step(); if (SEL.mode === 'hangry') mode = new Hangry(game);
 else if (SEL.mode === 'fling') mode = new Fling(game);
 await step();
@@ -392,11 +393,11 @@ let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('ted
 // (Lisa's not here yet (bringIn, below): Teddy waits at the far end of the house from you, not at your feet)
 if (teddy && !who('lisa')) try { const far = (inside.length ? inside : spots0).slice().sort((p, q) => Math.hypot(q.x - room.start.x, q.y - room.start.z) - Math.hypot(p.x - room.start.x, p.y - room.start.z))[0]; if (far) teddy.place(far.x, far.y); } catch (e) {}
 game.teddy = teddy;
-await step(); let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
-await step(); let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
+await still(); let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
+await still(); let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
 game.loose = loose; spawnGuard.loose = loose;
 await step(); let fight = null; try { fight = new FoodFight(game); } catch (e) { console.warn('food fight', e); } game.fight = fight;
-await step(); if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
+await still(); if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
 room.built = room.built.filter(([m]) => m.visible);      // (and a front that's drawn with the rest has never been on the details' map)
 // a chair (or stool) that's picked up stops being a seat till it's put down again, the right way up, wherever it lands
 if (loose) {
@@ -615,7 +616,7 @@ player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if ((drivi
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
-await step(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
+await still(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 const seein = room.seein = room.park || room.parked ? new SeeIn({ scene, renderer, camera, room }) : null;
 // (a secret, at Sandy Bay: dream/dream.js)
 let farCopies = null; let dream = null; player.claim = (h, k) => !!(dream && SEL.mode === 'roam' && dream.press(h, k));      // (here before any of the surprises put themselves in front of it, whichever of them's in first)
@@ -806,6 +807,15 @@ function gameOver(title, lines, info) {
 //  A little: by how much there is to send, so one big thing never brings five more with it)
 const restChip = () => (waiting() ? another() : step());      // (behind the headset's hallway)
 const drawnAside = new WeakSet(), drawBytes = (g) => { let n = g.index && g.index.array ? g.index.array.byteLength : 0; for (const k in g.attributes) { const A = g.attributes[k], a = A.array || (A.data && A.data.array); if (a) n += a.byteLength; } return n; }, sizeOf = (o) => { let n = 0; o.traverse(x => { if (x.geometry) n += drawBytes(x.geometry); }); return n; };
+// (a shape goes to the chip the first time it's drawn, every list of numbers it's got in one go: nine megabytes for some. So they're shown to it first, as many at a time as a picture has room for, on something
+// that isn't drawn, and when it is they're there already)
+const onChip = new WeakSet(), shown = new THREE.Scene(), blank = new THREE.MeshBasicMaterial({ visible: false }); let one = null;
+async function sendShapes(o, draw, rest) {
+  const L = []; o.traverse(x => { const g = x.geometry; if (!g || !g.attributes || g.isInstancedBufferGeometry || !(x.isMesh || x.isPoints || x.isLine)) return; for (const k in g.attributes) { const a = g.attributes[k], d = a.isInterleavedBufferAttribute ? a.data : a; if (!d.array || onChip.has(d) || a.isGLBufferAttribute) continue; onChip.add(d); L.push([a, d.array.byteLength]); } });
+  let all = 0; for (const l of L) all += l[1]; if (all < piece(1.2e6) * 1.5) return; if (!one) { one = new THREE.Mesh(new THREE.BufferGeometry(), blank); one.frustumCulled = false; shown.add(one); }
+  while (L.length) { const g = new THREE.BufferGeometry(); let n = 0, k = 0; do { const [a, b] = L.shift(); g.setAttribute('a' + k++, a); n += b; } while (L.length && n + L[0][1] < piece(1.2e6)); g.boundingSphere = new THREE.Sphere(); one.geometry = g;
+    try { draw(() => renderer.render(shown, camera)); } finally { g.attributes = {}; g.dispose(); } await rest(); if (W.dead || W.enough) return; }
+}
 async function drawAside(draw, long, rest) {      // (long: how long at a time, asked again each time: it may change)
   try { const kids = scene.children.slice(), was = new Map(), lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; };
     const all = kids.filter(o => (o.visible || o.userData.drawAhead) && !lit(o)), todo = all.filter(o => !drawnAside.has(o)), back = () => { for (const [o, v] of was) o.visible = v; was.clear(); scene.matrixWorldAutoUpdate = true; };      // (as it was found just before: the rest of the house is being got on with in between)
@@ -815,6 +825,7 @@ async function drawAside(draw, long, rest) {      // (long: how long at a time, 
     while (todo.length || part) { const some = new Set(), culled = [], out = [], much = piece(1.2e6), few = much < 1.2e6; let n = 0;
       if (part) { some.add(part.o); } else do { const o = todo.shift(), z = sizeOf(o); if (few && z > much * 1.5) { const L = []; o.traverse(x => { if (x.isMesh || x.isPoints || x.isLine || x.isSprite) L.push(x); }); if (L.length > 1) { if (n) { todo.unshift(o); break; } part = { o, L }; some.add(o); break; } } some.add(o); drawnAside.add(o); n += z; } while (todo.length && some.size < 6 && n < much);
       if (part) { const now = new Set(); let m = 0; do { const x = part.L.shift(), g = x.geometry; now.add(x); m += g && g.attributes.position ? drawBytes(g) : 0; } while (part.L.length && m < much && now.size < 24); part.o.traverse(x => { if ((x.isMesh || x.isPoints || x.isLine || x.isSprite) && !now.has(x)) { out.push([x, x.layers.mask]); x.layers.mask = 0; } }); }
+      if (few) for (const o of some) { await sendShapes(o, draw, rest); if (W.dead || W.enough) return; }
       for (const o of all) { was.set(o, o.visible); o.visible = some.has(o); } scene.matrixWorldAutoUpdate = false;
       for (const o of some) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } });
       try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled) x.frustumCulled = true; for (const [x, m] of out) x.layers.mask = m; back(); }
@@ -902,7 +913,7 @@ async function warmUp(again = false) {
   try { const texs = new Set(), KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
     scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) texs.add(v); } } });
     if (scene.background && scene.background.isTexture) texs.add(scene.background);
-    let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { if (!hid() && !W.early || !await inStrips(renderer, t, yieldF)) renderer.initTexture(t); } catch (e) {} if (full() || performance.now() - t0 > (!hid() && !W.early ? 24 : hid() && W.early ? 4 : 8)) { await yieldF(); t0 = performance.now(); } }
+    let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { if (!hid() && !W.early || !(await inStrips(renderer, t, yieldF) || await picInStrips(renderer, t, yieldF, () => 2) || await packedInStrips(renderer, t, yieldF))) renderer.initTexture(t); } catch (e) {} if (full() || performance.now() - t0 > (!hid() && !W.early ? 24 : hid() && W.early ? 4 : 8)) { await yieldF(); t0 = performance.now(); } }
   } catch (e) { console.warn('warm: textures', e); }
   // (the reflections in the oven glass and the TV (details): their little cube maps taken now, every shader they need built)
   PM('warm-refl'); if (game.afterWarm) for (const f of game.afterWarm.splice(0)) try { warmDraw(f); } catch (e) { console.warn('warm: reflections', e); }
@@ -1085,7 +1096,7 @@ function stageDetails() {
 // WHAT'S LEFT (the little details, and everyone's grip on the things they might hold): got on with while you're still choosing, on the
 // ready screen and behind the headset's hallway, so none of it's left to do in the first moments you're stood in the house
 async function getOn(on, ms) {
-  for (;;) { if (W.dead || !on()) return; let more = false;
+  for (;;) { if (W.dead || !on()) return; let more = false; if (details) { details.D.calm = waiting(); if (details.D.calm && details.big) { await still(); if (W.dead || !on()) return; } }      // (one of the long ones: when you're stood still, and on its own)
     if (details && !details.ready) { details.build(typeof ms === 'function' ? ms() : ms); more = true; } else if (life && life.habits && life.habits.fitSome(typeof ms === 'function' ? ms() : ms)) more = true;
     if (detKnown) { stageDetails(); more = true; } if (!more) return;
     if (W.at && details && waiting()) W.at(pending.size ? 0.5 + 0.1 * details.done : Math.min(0.95, 0.85 + 0.1 * details.done)); await (waiting() ? step() : nextFrame()); }
@@ -1160,7 +1171,7 @@ if (W.settled) { W.up = true; PM('family-ahead'); const came = new Map(ORDER.map
 let decided = false; function makeSure(last) { if (!last) return; decided = true; if (game.sure) { game.sure(SEL.mode === 'roam'); game.sure = null; } }
 async function settle(p, last = false) {
   SEL.test = !!p.test; if (p.mode === SEL.mode) { makeSure(last); return; } const roam = SEL.mode === 'roam' || p.mode === 'roam'; if (mode && mode.dispose) mode.dispose(); mode = null; SEL.mode = game.modeId = p.mode;
-  if (p.mode === 'hangry') { const had = new Set(scene.children); await shapesAhead(step); mode = new Hangry(game); const mine = scene.children.filter(o => !had.has(o)); for (const o of mine) { settleMaterials(o); scene.remove(o); stage.add(o); } if (mine.length) await Promise.race([shadersFor(stage), sleep(2000)]); for (const o of mine) if (o.parent === stage) { stage.remove(o); scene.add(o); }
+  if (p.mode === 'hangry') { const had = new Set(scene.children); await shapesAhead(still); mode = new Hangry(game); const mine = scene.children.filter(o => !had.has(o)); for (const o of mine) { settleMaterials(o); scene.remove(o); stage.add(o); } if (mine.length) await Promise.race([shadersFor(stage), sleep(2000)]); for (const o of mine) if (o.parent === stage) { stage.remove(o); scene.add(o); }
     const j = who('joan'); if (j && greeters && greeters.includes('joan')) { const s = freeSpot(); onFeet(j, s.x, s.y, Math.random() * 6); try { j.rag.sync(); } catch (e) {} } }
   else hud.objective('');
   makeSure(last); window.XM.mode = mode; hud.setMode(p.mode); if (roam && extras) { extras.dispose(); extras = game.extras = null; setTimeout(wakeExtras, 1500); }      // (some of the surprises are only there in Free Roam)
