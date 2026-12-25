@@ -1,0 +1,41 @@
+rm5 2s   says 2.3 Failed to load resource: the server responded with a status of 404 (Not Found)
+rm5 6s   says 5.9 THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+rm5 7s title's button at 6.7 s, 33.6 MB
+rm5 7s   says 7.1 sharper: strips could not be checked
+rm5 10s   never answered 9.9 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 11s last card at 11.1 s, 54.2 MB
+rm5 12s   never answered 12.0 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 17s   says 16.9 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 17s   failed 16.9 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 18s   never answered 17.4 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 19s   says 19.0 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 19s   failed 19.0 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 20s   never answered 19.5 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 25s   says 24.4 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 25s   failed 24.4 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 26s   never answered 25.5 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 27s   says 26.5 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 27s   failed 26.5 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 28s   never answered 27.5 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 33s   says 32.5 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 33s   failed 32.5 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 34s   never answered 34.0 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 35s   says 34.5 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 35s   failed 34.6 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 36s   never answered 36.0 ://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a
+rm5 41s   says 41.0 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 41s   failed 41.0 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 43s   says 43.0 things tewkes Error: gone quiet: ./assets/things/tewkes.geo.tex?v=ee731e262a
+    at http://localhost:37517/js/line.js?v=bfeaae774e:41:266
+rm5 43s   says 43.0 gave up on tewkes.geo.tex?v=ee731e262a
+rm5 43s   failed 43.1 http://localhost:37517/assets/things/tewkes.geo.tex?v=ee731e262a net::ERR_ABORTED
+rm5 45s   says 45.0 things tewkes Error: gone quiet: ./assets/things/tewkes.geo.tex?v=ee731e262a
+    at http://localhost:37517/js/line.js?v=bfeaae774e:41:266
+rm5 91s IN after 80.2 s, 266.5 MB
+rm5 91s steps menu-done -4.4, models-in -4.4, hall -4.2, hall-made -3.3, hall-hands -0.8, hall-up -0.0, vr-click 0.0, vr-session 0.0, hall-all 0.2, level 1.8, go 3.7, level 38.4, atlas 48.2, spawns 48.5, photos 48.8, light 50.2, warmup 50.2, warm-tex 55.6, warm-refl 58.4, warm-geo 58.4, warm-frame 59.9, ready 59.9, family 59.9, in-lisa 59.9, in-joan 60.4, in-charli 61.2, in-karen 61.7, in-paul 62.5, in-michael 63.4, in-sophie 64.0, in-jimmy 65.0, photos-late 65.3, details 65.5, all-in 65.5, ready 65.5, left-done 76.3, walls 77.7, sent 79.3, rehearsed 84.3, vr-frame 84.3
+rm5 91s still coming: //localhost:37517/assets/things/sandybay.hi.tex?v=30c7dbad00
+rm5 93s PROBLEMS 12 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning gave up on tewkes.geo.tex?v=ee731e262a
+   warning things tewkes Error: gone quiet: ./assets/things/tewkes.geo.tex?v=ee731e262a
+    at http://localhost:37517/js/line.js?v=bfeaae774e:41:266
