@@ -1,2 +1,28 @@
 treevr 16s SAYS sharper: strips could not be checked
 treevr 26s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":11425}
+treevr 51s 
+bulbs ["128/64","128/64","128/56","128/56"] presents ["red 68/36","green 68/36","blue 68/36","gold 68/36"]
+over ["tree","tree"] null
+mode 1 [1,1,0,0]
+goes round [0,1,1,0]
+over ["tree","tree"] null
+mode 2 [1,1,1,1]
+over ["tree","tree"] null
+mode 0 [0,0,0,0]
+over ["tree","gift"] null
+red going true true
+still 0 false
+over ["tree","gift"] null
+green going true true
+still 0 false
+over ["tree","gift"] null
+blue going false false
+still 0 false
+over ["tree","gift"] null
+gold going false false
+still 0 false
+a hand through it rings true
+reset 0 [0,0,0,0] [false,false,false,false]
+left 0
+treevr 51s errors 0
+treevr 51s PROBLEMS 1 warning sharper: strips could not be checked
