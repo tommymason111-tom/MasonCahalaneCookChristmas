@@ -1,5 +1,0 @@
-szold 74s 1_sandybay clicked 106906 bytes {"at":"sandybay","draw":true,"frame":243,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-szold 196s 2_tewkes clicked 115605 bytes {"at":"tewkes","draw":true,"frame":500,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-szold 229s 3_sandybay clicked 116921 bytes {"at":"sandybay","draw":true,"frame":1685,"calls":1,"size":[1280,720],"shown":1280,"lost":false}
-szold 969s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-szold 969s no errors
