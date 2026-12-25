@@ -1,2 +1,18 @@
 bingovr 14s SAYS sharper: strips could not be checked
 bingovr 28s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":14052}
+bingovr 101s 
+word null
+over ["bingo","bingo"] null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 19 calls 59 s; a line at 16 dabs 7 paints 29
+86 Between the sticks / 50 Half a century / 9 Doctor's orders / 83 Time for tea / 20 One score / 13 Unlucky for some / 15 Young and keen / 67 Made in heaven / 62 Tickety-boo / 42 Winnie the Pooh / 32 Buckle my shoe / 64 Red raw
+again play 0
+a thousand games: won 609 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingovr 101s errors 0
+bingovr 101s PROBLEMS 1 warning sharper: strips could not be checked
