@@ -1,6 +1,0 @@
-dcq3 247s door: live 127 draws 579k, with mine 133 draws 693k (mine 6 and 114k); handing it over 4.80 to 4.80 ms; pretend chip 593 to 624 ms
-dcq3 247s long: live 218 draws 857k, with mine 224 draws 969k (mine 6 and 111k); handing it over 5.90 to 5.40 ms; pretend chip 735 to 772 ms
-dcq3 247s bar: live 191 draws 735k, with mine 196 draws 841k (mine 5 and 106k); handing it over 5.30 to 5.00 ms; pretend chip 641 to 668 ms
-dcq3 247s tree: live 134 draws 564k, with mine 140 draws 678k (mine 6 and 114k); handing it over 4.90 to 4.50 ms; pretend chip 572 to 655 ms
-dcq3 247s santa: live 410 draws 1043k, with mine 414 draws 1110k (mine 4 and 67k); handing it over 8.50 to 7.70 ms; pretend chip 660 to 723 ms
-dcq3 247s no errors
