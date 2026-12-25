@@ -1,1 +1,11 @@
 a17.3 14s in {"little":[true,0,100,["M8 the After Eights: just the empty envelopes: no clear surface for it"]],"park":"hi","out":true,"sky":true,"bad":[],"programs":158}
+a17.3 49s h along draws 479 triangles 2219622 mid 487,2269430 {"walls":630,"near":48,"from":36,"asked":299,"hid":64,"ready":true}
+a17.3 49s v along draws 339 triangles 1014013 
+a17.3 64s h sheds draws 375 triangles 1229326 mid 375,1229326 {"walls":630,"near":48,"from":36,"asked":207,"hid":25,"ready":true}
+a17.3 64s v sheds draws 218 triangles 637704 
+a17.3 86s h steps draws 383 triangles 2004090 mid 407,2027086 {"walls":630,"near":48,"from":36,"asked":269,"hid":81,"ready":true}
+a17.3 86s v steps draws 370 triangles 1143861 
+a17.3 98s h next draws 240 triangles 719644 mid 240,719644 {"walls":630,"near":48,"from":36,"asked":133,"hid":16,"ready":true}
+a17.3 98s v next draws 133 triangles 331633 
+a17.3 109s h pebble draws 302 triangles 1047770 mid 302,1047778 {"walls":630,"near":48,"from":36,"asked":168,"hid":21,"ready":true}
+a17.3 109s v pebble draws 243 triangles 762306 
