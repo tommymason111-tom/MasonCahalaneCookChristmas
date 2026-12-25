@@ -1,0 +1,4 @@
+sf_ph 16s SAYS sharper: strips could not be checked
+sf_ph 19s paul button true on true
+sf_ph 21s  held and turned: state grabbed line 5.0
+sf_ph 24s  landed 0.9 m off, up to 4.7 floor 0.0 state recover
