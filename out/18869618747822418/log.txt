@@ -1,1 +1,7 @@
 oA_sun_ground_2 0s python there after 0 s, cores 4
+oA_sun_ground_2 240s [   1.4] house 370636
+[   1.4] lit by [] 0
+oA_sun_ground_2 240s back back_ground_2.npz 4391205
+oA_sun_ground_2 240s back sun_ground_2.npz 284494
+oA_sun_ground_2 240s done in 240 s
+oA_sun_ground_2 240s no errors
