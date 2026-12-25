@@ -1,0 +1,1 @@
+Ztvp 57s in {"shown0":1,"early":[false,true,false],"after":[true,"quiz"],"at":[2.4108955680410533,true],"size":[1.342,0.69],"word":"CHANNEL","U":["btn-eat:CHANNEL","btn-sprint:🏃 SPRINT","btn-zoom:🔍 ZOOM","btn-grab:THROW","btn-jump:JUMP"],"hooks":["Nan's remote"]}
