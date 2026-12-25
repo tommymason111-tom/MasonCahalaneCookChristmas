@@ -1,4 +1,0 @@
-iw_quest 43s ok Maureen (0 to the side): past after 24.5 s, stood 16.5 s, closest 0.90 m; -4.3 w, -4.2h i, -4.2h i, -4.2h i, -3.2 w, -1.9h i, -1.9h i, -1.9h i, -1.9 w, 0.1 w, 0.1 w, 0.7 w, 2.8 w; 8.5 Last year's Christmas cards. They were in the iron
-iw_quest 43s ok Dot (0.3 to the side): past after 31 s, stood 25.5 s, closest 0.91 m; -3.9 w, -3.8h i, -3.8h i, -3.8 w, -1.8h i, -1.8h i, -1.8h i, -1.8h i, -1.8h i, -1.8h i, -0.4 w, 0.2 i, 0.2 w, 0.8 i, 0.8 i, 1.6 w; 7.5 Your nan came with me once. As far as the biscuits | 13.0 I overtook the milk float this morning. He tried t
-iw_quest 43s ok Geoff CAR in it -0.14 (-0.3 to the side): past after 12.5 s, stood 4.5 s, closest 9.00 m; -4.4 w, -2.1 w, -0.1 w, 0.9 i, 0.9 i, 0.9 w, 2.6 w; 
-iw_quest 43s no errors

@@ -1,0 +1,12 @@
+cB 0s python there after 0 s, cores 4
+cB 147s [   6.6] hall built
+[  55.5] done help (270, 216, 3)
+[ 109.9] done comfort (270, 216, 3)
+[ 131.6] done book (79, 276, 3)
+[ 144.7] done back (65, 204, 3)
+cB 147s back back.npy 79688
+cB 147s back book.npy 130952
+cB 147s back comfort.npy 350048
+cB 147s back help.npy 350048
+cB 147s done in 146 s
+cB 147s no errors
