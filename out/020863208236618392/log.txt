@@ -1,0 +1,35 @@
+mv12_te 48s in tewkes
+mv12_te 64s tl-front-set letterbox out, up, down: 1.00>0.00 1.00>0.00 1.00>0.00
+mv12_te 64s tl-front-set door handle out, up, down: 1.00>0.00 0.59>0.00 1.00>0.00
+mv12_te 64s tl-front-set letterbox out, up, down: 0.90>0.00 1.00>0.00 1.00>0.00
+mv12_te 64s tl-front-set door handle out, up, down: 1.00>0.00 0.59>0.00 1.00>0.00
+mv12_te 64s the front room blind found, turned 0 to 1.00
+mv12_te 64s the bathroom blind found, turned 0 to 1.00
+mv12_te 64s the office blind found, turned 0 to 1.00
+mv12_te 64s the kitchen blind NOT FOUND null
+mv12_te 64s    tewkes out0,0 9846 Float32Array r 17.1 near 180 top 0 foot 0 [["1.09",72],["1.07",72],["1.08",18],["1.02",18]]
+mv12_te 64s    tewkes kitchen 16938 Float32Array r 2.7 near 5122 top 246 foot 612 [["1.79",604],["1.80",530],["1.67",360],["1.81",266],["1.78",232],["2.14",224]]
+mv12_te 64s     627 Float32Array no colour r 3.5 near 79 top 0 foot 0 [["0.92",60],["0.91",12],["0.88",7]]
+mv12_te 64s    stood 10356 Float32Array indexed no colour r 15.3 near 814 top 14 foot 0 [["2.29",53],["2.11",53],["2.37",50],["2.34",49],["2.39",46],["2.36",40]]
+mv12_te 64s    stood 36157 Float32Array indexed no colour r 2.6 near 1448 top 0 foot 0 [["1.21",179],["1.20",162],["1.16",147],["0.92",124],["0.93",103],["1.17",99]]
+mv12_te 64s    stood 23958 Float32Array indexed no colour r 12.9 near 1302 top 0 foot 0 [["1.11",298],["1.13",198],["1.14",188],["1.12",178],["0.92",130],["1.10",38]]
+mv12_te 64s     621 Float32Array indexed clear r 0.1 near 621 top 0 foot 0 [["0.92",141],["1.15",112],["0.93",80],["1.03",68],["1.04",28],["1.05",28]]
+mv12_te 64s    details things 25662 Float32Array indexed no colour live r 6.4 near 637 top 0 foot 0 [["1.16",306],["1.15",184],["1.17",89],["1.14",32],["1.12",15],["1.13",9]]
+mv12_te 64s    a note: taps 300 Float32Array no colour live unmeasured near 174 top 0 foot 0 [["1.48",22],["1.46",21],["1.44",21],["1.42",21],["1.40",21],["1.38",21]]
+mv12_te 64s    wants -11.077 1.636 2.136 -4.103 0.858 10.000
+mv12_te 64s Nan's blind NOT FOUND null
+mv12_te 64s     420 Float32Array live r 0.2 near 420 top 0 foot 0 [["1.16",105],["0.97",90],["0.95",54],["1.17",51],["1.15",36],["1.18",18]]
+mv12_te 64s     420 Float32Array live r 0.1 near 420 top 0 foot 0 [["1.10",105],["0.97",90],["0.95",54],["1.11",51],["1.09",36],["1.12",18]]
+mv12_te 64s    tewkes out0,0 9846 Float32Array r 17.1 near 396 top 0 foot 0 [["0.94",198],["0.95",180],["0.89",18]]
+mv12_te 64s    tewkes nan 18498 Float32Array r 3.1 near 7404 top 462 foot 1260 [["1.76",792],["1.66",792],["1.78",678],["1.77",654],["2.16",440],["1.74",432]]
+mv12_te 64s    stood 21162 Float32Array indexed no colour r 7.8 near 632 top 0 foot 0 [["1.19",56],["1.24",55],["1.17",53],["1.15",50],["1.12",49],["1.23",49]]
+mv12_te 64s    stood 23958 Float32Array indexed no colour r 12.9 near 6928 top 0 foot 0 [["2.20",1437],["2.21",1027],["2.22",871],["2.23",830],["2.24",533],["2.25",448]]
+mv12_te 64s    wants -11.077 1.627 2.156 1.870 1.870 22.000
+mv12_te 64s the spare room blind NOT FOUND undefined
+mv12_te 64s    tewkes out0,0 9846 Float32Array r 17.1 near 432 top 0 foot 198 [["0.94",216],["0.95",198],["0.89",18]]
+mv12_te 64s    tewkes bed2 13908 Float32Array r 3.4 near 7476 top 480 foot 1503 [["0.98",828],["1.76",792],["1.78",678],["1.77",654],["0.95",631],["2.16",458]]
+mv12_te 64s    stood 15797 Float32Array indexed r 2.7 near 120 top 0 foot 0 [["2.24",42],["2.26",30],["2.25",24],["2.23",24]]
+mv12_te 64s    wants 4.950 0.954 2.156 -5.940 1.980 23.000
+mv12_te 64s new pieces 18, triangles 780
+mv12_te 77s no picture of clock
+mv12_te 80s no errors
