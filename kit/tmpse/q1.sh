@@ -13,3 +13,5 @@ r pc nodraw n_cha t_chase.js seGb
 r pc nodraw n_ovr crw_over.js seGc
 r iphone nodraw n_whp se_wheel.js seGd
 r quest nodraw n_whv se_wheel_vr.js seGe
+r quest draw n_tipvr se_tip_vr.js seGf
+r pc nodraw n_down se_shoot.js seGg 3 down
