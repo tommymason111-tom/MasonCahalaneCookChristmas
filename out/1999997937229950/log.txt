@@ -1,15 +1,15 @@
-cunb0 73s 
+cunb0 54s 
 at 0 s: shots 0 potted 0 left 15 who 
 at 40 s: shots 0 potted 0 left 15 who 
-at 80 s: shots 1 potted 0 left 15 who 
-at 120 s: shots 4 potted 2 left 13 who 
-at 160 s: shots 6 potted 2 left 13 who 
-at 200 s: shots 8 potted 2 left 13 who 
-shots 11 potted 2 hardest 3.57 white went down false picture mean 2.39 worst 75.7
-cunb0 78s last ball potted: on the table now 16 white 2
-cunb0 78s button true
-cunb0 78s P: {"on":false,"yaw":"0.000","lock":false}
-cunb0 78s drag 80: 0.000
-cunb0 78s left arrow half a second: 0.000
-cunb0 78s FAILED Cannot read properties of null (reading 'x')
-cunb0 78s no errors
+at 80 s: shots 2 potted 0 left 15 who 
+at 120 s: shots 4 potted 1 left 14 who 
+at 160 s: shots 6 potted 1 left 14 who 
+at 200 s: shots 8 potted 1 left 14 who 
+shots 11 potted 1 hardest 3.57 white went down false picture mean 1.96 worst 111.7
+cunb0 57s last ball potted: on the table now 16 white 2
+cunb0 57s button true
+cunb0 57s P: {"on":false,"yaw":"0.000","lock":false}
+cunb0 57s drag 80: 0.000
+cunb0 57s left arrow half a second: 0.000
+cunb0 57s FAILED Cannot read properties of null (reading 'x')
+cunb0 57s no errors
