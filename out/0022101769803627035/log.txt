@@ -1,3 +1,8 @@
-flu_pic2 44s facing: body yaw 2 head looks [0.9,-0.4] you look [-0.9,0.4] camera [-0.9,0.4] me.look [0,0.8,0,0.5] root [1.9,-10.4] eye [2,-10.4] cast jimmy? false
-flu_pic2 89s FAILED page.evaluate: Target crashed 
-flu_pic2 89s PROBLEMS 1 CRASH
+flu_pic2 29s facing: body yaw 2 head looks [0.9,-0.4] you look [-0.9,0.4] camera [-0.9,0.4] me.look [0,0.8,0,0.5] root [1.9,-10.4] eye [2,-10.4] cast jimmy? false
+flu_pic2 54s picture flu_pc_mighty_flying
+flu_pic2 68s picture flu_pc_mighty_stopping
+flu_pic2 78s picture flu_pc_mighty_jump
+flu_pic2 90s picture flu_pc_mighty_landing
+flu_pic2 98s picture flu_pc_mighty_punch
+flu_pic2 98s flow costs 0.019 ms
+flu_pic2 98s no errors
