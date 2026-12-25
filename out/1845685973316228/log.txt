@@ -1,1 +1,9 @@
 b2_sun_4 0s python there after 0 s, cores 4
+b2_sun_4 171s [   1.6] house 314009
+[   1.6] lit by ['sun'] 1
+[  92.8] flat things lit (992, 2048, 3)
+[ 169.8] air lit 207566
+b2_sun_4 171s back sun_4_air.npy 7472504
+b2_sun_4 172s back sun_4_flat.npy 12189824
+b2_sun_4 172s done in 171 s
+b2_sun_4 172s no errors
