@@ -1,1 +1,2 @@
 treevr 16s SAYS sharper: strips could not be checked
+treevr 26s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":11425}
