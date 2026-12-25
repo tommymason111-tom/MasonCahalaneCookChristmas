@@ -1,1 +1,10 @@
 Tnew2 30s visit 1: picked to in 11.5 s
+Tnew2 32s visit 1: click to first picture 25 ms
+Tnew2 32s v1 0 first 3s: 142 pictures, gap middle 18.5 1in20 51 worst 196; own middle 1.3 1in20 9.8 worst 19; between middle 17.0 1in20 45
+Tnew2 32s v1 1 start: 145 pictures, gap middle 20.3 1in20 54 worst 64; own middle 1.0 1in20 4.2 worst 20; between middle 19.1 1in20 50
+Tnew2 32s v1 2 who: 150 pictures, gap middle 19.7 1in20 43 worst 116; own middle 1.2 1in20 4.1 worst 15; between middle 18.4 1in20 42
+Tnew2 32s v1 3 house: 182 pictures, gap middle 17.6 1in20 40 worst 67; own middle 1.0 1in20 3.1 worst 12; between middle 16.7 1in20 38
+Tnew2 32s v1 4 what: 155 pictures, gap middle 17.0 1in20 42 worst 65; own middle 0.9 1in20 2.1 worst 45; between middle 16.1 1in20 39
+Tnew2 32s v1 5 lights: 407 pictures, gap middle 20.3 1in20 61 worst 173; own middle 0.9 1in20 3.5 worst 71; between middle 19.3 1in20 60
+Tnew2 32s v1 6 in: 62 pictures, gap middle 33.8 1in20 78 worst 111; own middle 14.1 1in20 32.2 worst 52; between middle 18.3 1in20 48
+Tnew2 32s longest: 196(17) vr-session>level +0.0, 173(54) sent>sent +26.1, 122(71) rehearsed>vr-frame +27.5, 116(1) warm-tex>warm-geo +9.6, 114(1) walls>sent +25.9, 99(1) sent>sent +27.1, 92(1) ready>ready +24.3, 91(1) warm-tex>warm-geo +19.9, 88(1) level>level +1.1, 86(1) sent>sent +26.8, 83(1) ready>ready +24.5, 83(1) warm-geo>warm-geo +20.4, 82(0) warm-frame>warm-frame +10.1, 78(1) warmup>warmup +18.6, 78(11) in-joan>in-joan +20.9, 76(1) ready>ready +24.2, 73(1) ready>ready +25.0, 73(1) ready>ready +24.1, 73(5) level>level +1.8, 72(4) walls>walls +25.5, 69(5) atlas>spawns +17.8, 67(1) warm-frame>warm-frame +10.7
