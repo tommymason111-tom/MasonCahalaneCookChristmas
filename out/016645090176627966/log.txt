@@ -1,0 +1,13 @@
+pl_b5_s_20_go 44s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_b5_s_20_go 44s RESULT v1 sandybay 20 Mbps go: ready 16734 in 23551 all 23882 | MB down by ready 36.3 by in 53.1 files 257 total 102.1 | busy 3831 worst 1178 after ready worst 136
+pl_b5_s_20_go 44s  marks menu-done 1355 | models-in 1358 | level 10076 | atlas 13440 | spawns 13709 | photos 13772 | warmup 13995 | warm-tex 14658 | warm-refl 15512 | warm-geo 15512 | warm-frame 16466 | ready 16599 | family 16687 | in-lisa 16688 | in-joan 20582 | in-tommy 20975 | in-karen 21302 | in-paul 21653 | in-michael 22097 | in-sophie 22443 | in-jimmy 22812 | photos-late 23499
+pl_b5_s_20_go 44s  long 10004+280 12124+1178 13440+206 13775+304 14146+357 14704+396 15492+200
+pl_b5_s_20_go 44s  gpu {"shaders":154,"texs":280,"geos":421,"heap":328,"peak":0,"now":0}
+pl_b5_s_20_go 44s  asked for before ready: things 6: 11.2; family 16: 10.7; park 8: 10.4; ready 5: 5.9; js 210: 2.4; surfaces 2: 1.7; teddy 2: 1.2; hands 2: 0.9; photos 3: 0.3; other 2: 0.0; voices 1: 0.0
+pl_b5_s_20_go 54s  map ready-made fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+pl_b5_s_20_go 54s RESULT v2 sandybay 20 Mbps go: ready 4510 in 6355 all 6458 | MB down by ready 0.0 by in 0.0 files 2 total 5.6 | busy 2848 worst 1018 after ready worst 82
+pl_b5_s_20_go 54s  marks menu-done 468 | models-in 470 | level 1093 | atlas 2860 | spawns 3117 | photos 3204 | warmup 3461 | warm-tex 3663 | warm-refl 3852 | warm-geo 3853 | warm-frame 4316 | ready 4393 | family 4459 | in-lisa 4460 | in-joan 4897 | in-tommy 5185 | in-karen 5363 | in-paul 5548 | in-michael 5758 | in-sophie 5970 | in-jimmy 6144 | photos-late 6337
+pl_b5_s_20_go 54s  long 87+159 1051+204 1693+1018 2860+188 3252+330 3926+229
+pl_b5_s_20_go 54s  gpu {"shaders":101,"texs":206,"geos":338,"heap":283,"peak":0,"now":0}
+pl_b5_s_20_go 54s  asked for before ready: other 1: 0.0; voices 1: 0.0
+pl_b5_s_20_go 55s PROBLEMS 1 warning sharper: strips could not be checked
