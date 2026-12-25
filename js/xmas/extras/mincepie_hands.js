@@ -11,7 +11,7 @@ import * as CANNON from 'cannon-es';
 import { foodSize } from '../../foods.js';
 import { sfx } from '../../audio.js';
 
-const V = () => new THREE.Vector3(), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), PEOPLE = 0.085, THINGS = 0.2, TOUCH = 0.022, FORCE = 1500, FROM = 0.5;      // (metres: how far off you can take hold of somebody, and a thing, on a screen; how near your hand has to be in the headset. FORCE: how hard the hold pulls. FROM: how much of a throw you've kept)
+const V = () => new THREE.Vector3(), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), PEOPLE = 0.085, ROUND = 0.1, THINGS = 0.2, TOUCH = 0.022, FORCE = 1500, FROM = 0.5;      // (metres: how far off you can take hold of somebody, somebody who isn't quite where you're looking, and a thing, on a screen; how near your hand has to be in the headset. FORCE: how hard the hold pulls. FROM: how much of a throw you've kept)
 const _p = V(), _l = V(), _w = V(), _d = V(), _n = V(), _f = V(), _u = V(), _at = V(), _to = V(), _q = new THREE.Quaternion(), _r = new THREE.Ray(), _box = new THREE.Box3(), HIT = { c: null, part: null, d: 0, at: V() }, Y = new THREE.Vector3(0, 1, 0);
 
 // how far a point (in that part's own space, from its middle) is from the part: a box along the bone, a ball for a head
@@ -50,10 +50,11 @@ export class Hands {
   // (each picture, once: whoever's within a couple of steps of you, theirs)
   round() { const h = this.P.head, A = this.P.cast || this.g.cast, N = this.near; N.length = 0; for (const c of A) { const r = c.rag; if (!r || !r.mesh) continue; const b = r.parts.pelvis.body.position; if (Math.abs(b.x - h.x) < 1.3 && Math.abs(b.z - h.z) < 1.3 && Math.abs(b.y - h.y) < 2.4) N.push(c); } return N; }
   // the bit of anybody nearest to p, if it's within r: HIT { c, part, d, at }. (dir: only what's that way from p)
-  find(p, r, dir = null) {
+  // (wide: anybody who isn't behind you, however far up or down it is, and anybody you're touching. Right up against a shoe, the nearest bit of it's hardly ever dead ahead)
+  find(p, r, dir = null, wide = false) {
     let b = null; for (const c of this.near) for (const part of c.rag.list) { const B = part.body, D = part.def; if (Math.hypot(B.position.x - p.x, B.position.y - p.y, B.position.z - p.z) > part.radius * 1.8 + r + 0.2) continue;
       _q.set(B.quaternion.x, B.quaternion.y, B.quaternion.z, B.quaternion.w).invert(); _l.set(p.x - B.position.x, p.y - B.position.y, p.z - B.position.z).applyQuaternion(_q); let d = gap(D, _l); const F = c.rag.footAxes && c.rag.footAxes[part.name]; if (F) d = Math.min(d, shoe(F, D, _l)); if (d > r || (b && d >= b.d)) continue;
-      if (dir) { this.onto(c, part, _l, d, p, _w); _d.subVectors(_w, p); if (_d.lengthSq() > 1e-6 && _d.normalize().dot(dir) < 0.35) continue; } b = HIT; b.c = c; b.part = part; b.d = d; }
+      if (dir) { this.onto(c, part, _l, d, p, _w); _d.subVectors(_w, p); if (wide) { if (d > 0.03 && _d.x * dir.x + _d.z * dir.z < -0.2 * Math.hypot(_d.x, _d.z) * Math.hypot(dir.x, dir.z)) continue; } else if (_d.lengthSq() > 1e-6 && _d.normalize().dot(dir) < 0.35) continue; } b = HIT; b.c = c; b.part = part; b.d = d; }
     if (b) { const B = b.part.body; _q.set(B.quaternion.x, B.quaternion.y, B.quaternion.z, B.quaternion.w).invert(); _l.set(p.x - B.position.x, p.y - B.position.y, p.z - B.position.z).applyQuaternion(_q); this.onto(b.c, b.part, _l, b.d, p, b.at); } return b; }
   // (from p, the nearest point on them: downhill, the way the distance falls)
   onto(c, part, l, d, p, out) { const D = part.def, F = c.rag.footAxes && c.rag.footAxes[part.name], f = (v) => (F ? Math.min(gap(D, v), shoe(F, D, v)) : gap(D, v)), e = 0.002, x = l.x, y = l.y, z = l.z; _n.set(f(l.set(x + e, y, z)) - f(l.set(x - e, y, z)), f(l.set(x, y + e, z)) - f(l.set(x, y - e, z)), f(l.set(x, y, z + e)) - f(l.set(x, y, z - e))); l.set(x, y, z); if (_n.lengthSq() < 1e-12) return out.copy(p); const B = part.body; return out.copy(p).addScaledVector(_n.normalize().applyQuaternion(_f4.set(B.quaternion.x, B.quaternion.y, B.quaternion.z, B.quaternion.w)), -d); }
@@ -85,7 +86,7 @@ export class Hands {
     const P = this.P, C = this.C; if (C && C.who) return null; const f = _u.copy(dir); this.round(); let H = this.find(from, PEOPLE, f), b = null, s = -1; const best = H && { c: H.c, d: H.d };
     for (const it of this.g.items.items) { if (it.dead || it.heldBy || !it.obj.visible) continue; _d.subVectors(it.pos, from); const L = _d.length(), d = Math.max(0, L - it.radius); if (d > THINGS || (best && d > best.d)) continue; const k = L < 0.05 ? 1 : _d.dot(f) / L, w = k - d * 2; if (k > 0.72 && w > s && this.clear(from, it.pos)) { s = w; b = { it }; } }
     if (this.L) for (const e of this.L.list) { if (e === this.L.held || e.heldBy) continue; const c = this.L.centreOf(e, _w), D = c.distanceTo(from); if (D > THINGS + e.size * 0.87) continue; const B = this.boxOf(e), d = B.distanceToPoint(from); if (d > THINGS || (best && d > best.d)) continue; _r.origin.copy(from); _r.direction.copy(f); const at = _r.intersectBox(B, _to), k = at ? 1 : _d.subVectors(c, from).dot(f) / Math.max(D, 1e-4), w = k - d * 2 - Math.min(0.3, e.size * 0.1); if (k > 0.72 && w > s && (d < 0.004 || this.clear(from, at || B.clampPoint(from, _to)))) { s = w; b = { e }; } }
-    return b || best; }
+    if (!b && !best && dir === P.fwd && (H = this.find(from, ROUND, f, true))) return { c: H.c, d: H.d }; return b || best; }      // (GRAB's never pressed for nothing with somebody stood right by you)
   boxOf(e) { let q = this.boxes.get(e); const p = e.mesh.position; if (!q || q.x !== p.x || q.y !== p.y || q.z !== p.z) { this.boxes.set(e, q = { x: p.x, y: p.y, z: p.z, B: (q && q.B) || new THREE.Box3() }); q.B.setFromObject(e.mesh); } return q.B; }
   hint(t) { const H = this.M.E.o.touch; if (H && H.hint) H.hint(t); }
   button() {
