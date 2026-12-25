@@ -11,15 +11,15 @@ import ROADS from '../levels/parkroads.js';
 import { WALKERS, ANYBODY } from './walkers_people.js';
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, _p = { x: 0, z: 0, ux: 0, uz: 0 }, _q = { x: 0, z: 0, ux: 0, uz: 0 }, LEAD = 3.2;
 let NET = null;      // the roads: each edge its line, how far along it each point is, and what meets at each end
-function net() { if (NET) return NET; const at = ROADS.nodes.map(() => []), E = []; ROADS.edges.forEach(([a, b, , w, mid, how]) => { const L = [...ROADS.nodes[a], ...mid, ...ROADS.nodes[b]], cum = [0]; for (let k = 2; k < L.length; k += 2) cum.push(cum[k / 2 - 1] + Math.hypot(L[k] - L[k - 2], L[k + 1] - L[k - 1])); const e = { i: E.length, a, b, w, L, cum, len: cum[cum.length - 1] }; if (how === 1 || e.len < 1) return; E.push(e); at[a].push(e); at[b].push(e); }); return (NET = { E, at }); }
-function along(e, s, o) { const C = e.cum; let k = 1; while (k < C.length - 1 && C[k] < s) k++; const l = C[k] - C[k - 1] || 1, t = clamp((s - C[k - 1]) / l, 0, 1), i = k * 2, dx = e.L[i] - e.L[i - 2], dz = e.L[i + 1] - e.L[i - 1]; o.x = e.L[i - 2] + dx * t; o.z = e.L[i - 1] + dz * t; o.ux = dx / l; o.uz = dz / l; return o; }
+export function net() { if (NET) return NET; const at = ROADS.nodes.map(() => []), E = []; ROADS.edges.forEach(([a, b, , w, mid, how]) => { const L = [...ROADS.nodes[a], ...mid, ...ROADS.nodes[b]], cum = [0]; for (let k = 2; k < L.length; k += 2) cum.push(cum[k / 2 - 1] + Math.hypot(L[k] - L[k - 2], L[k + 1] - L[k - 1])); const e = { i: E.length, a, b, w, L, cum, len: cum[cum.length - 1] }; if (how === 1 || e.len < 1) return; E.push(e); at[a].push(e); at[b].push(e); }); return (NET = { E, at }); }
+export function along(e, s, o) { const C = e.cum; let k = 1; while (k < C.length - 1 && C[k] < s) k++; const l = C[k] - C[k - 1] || 1, t = clamp((s - C[k - 1]) / l, 0, 1), i = k * 2, dx = e.L[i] - e.L[i - 2], dz = e.L[i + 1] - e.L[i - 1]; o.x = e.L[i - 2] + dx * t; o.z = e.L[i - 1] + dz * t; o.ux = dx / l; o.uz = dz / l; return o; }
 
 export class Walkers {
   constructor(N) {
     this.N = N; this.park = N.g.room.park; this.t = 0; const L = [...WALKERS].sort(() => Math.random() - 0.5).slice(0, N.lite ? 3 : 5);
     this.list = L.map(P => { const w = { P: { ...P, does: 'walk', lines: { ...ANYBODY, ...P.lines } }, spot: { x: 1e6, z: 1e6, yaw: 0, h: 0, way: [] }, about: true, roll: 1e12, wait: rnd(0, 1.5), out: true, e: null, s: 0, dir: 1, side: 1, lat: 1, crossT: rnd(6, 20), hold: 0, stuck: 0 }; N.who.push(w); return w; });
   }
-  get most() { const d = this.N.g.dream; return d && d.on ? 2 : this.N.lite ? 3 : 5; }
+  get most() { const d = this.N.g.dream; return d && d.on ? 2 : this.N.lite ? this.N.round && this.N.round.state === 'on' ? 1 : 3 : 5; }      // (one, once there are the ones on their scooters as well: round/round.js)
   // how far out from the middle: just in from the edge, as far as there's road there
   edge(e, s, dir, side) { let o = clamp(e.w / 2 - 0.55, 1.1, 4.2); along(e, s, _q); for (let k = 0; k < 3; k++, o *= 0.6) { const f = this.park.road(_q.x - _q.uz * dir * side * o, _q.z + _q.ux * dir * side * o); if (f > 0.1 || f < -8) break; } return o; }
   // where they'd be s along it, lat across (-1..1: the left edge to the right one, the way they're going)

@@ -22,7 +22,7 @@ def solid():
 ridge = ns((-2.5, .36), (-1.9, .47), (-1.1, .66), (-.5, .74))
 
 def car(tex=1024, thin=1.):
-    f = solid(); K = Auto('bmw', SP, f, (.965, 2.552, .55), tex); K.thin = thin; K.stuff.update(paint=('#0a1024', 1, 0, 1), lampblack=('#08090a', .8, 0, 1.3), drl=('#eef3f7', .9, 0, .8), brow=('#8f959b', .62, 1, 1), fin=('#c9ced3', .8, 0, 1), rlamp=('#7c090e', .9, 0, 1.5), brake=('#1246b4', .85, 0, .9), inlay=('#1b1c20', .55, 0, .8)); y0 = K.S2 + K.SL - K.SR; SY = lambda y: y + y0      # (y along the side -> s)
+    f = solid(); K = Auto('bmw', SP, f, (.965, 2.552, .55), tex); K.thin = thin; K.grime = (.18, .26); K.stuff.update(paint=('#0a1024', 1, 0, 1), lampblack=('#08090a', .8, 0, 1.3), drl=('#eef3f7', .9, 0, .8), brow=('#8f959b', .62, 1, 1), fin=('#c9ced3', .8, 0, 1), rlamp=('#7c090e', .9, 0, 1.5), brake=('#1246b4', .85, 0, .9), inlay=('#1b1c20', .55, 0, .8)); y0 = K.S2 + K.SL - K.SR; SY = lambda y: y + y0      # (y along the side -> s)
     Sd = lambda L: K.at('s', L); Fr = lambda L: K.at('f', L); Bk = lambda L: K.at('b', L)
     arch = lambda c, r, a0=-.6: np.array([(SY(c) + r * math.cos(t), WR + r * math.sin(t)) for t in np.linspace(a0, math.pi - a0, 40)])
     BS = ns((0, .705), (5.55, .705), (5.75, .700), (5.95, .672), (6.11, .635), (6.30, .612), (6.562, .606))      # (the step where the bootlid shuts down on to the back bumper)
@@ -125,8 +125,12 @@ def car(tex=1024, thin=1.):
     fl = rounded(Sd([(1.372, 1.076), (1.575, 1.086), (1.625, 1.045), (1.612, .930), (1.392, .918), (1.352, .985)]), [.02, .05, .03, .02, .03, .03], 3); fb = Polygon(fl).buffer(.03).envelope
     if W.contains(fb): W = W.difference(fb); K.sheet(fb, 'paint', side=1, d=.12); K.sheet(fb, 'paint', side=-1, d=.12, paint=[gap(fl, .0045, True)])
     # ---- the blue brakes (they don't go round, so they're the car's)
-    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .066, .150), .014, turn(rx=k * 14), (SP['track'] + .040, c - k * .138, WR + .040)), 'brake', smooth=30, k=.8)
+    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .066, .150), .014, turn(rx=k * 14), (SP['track'] + .040, c - k * .138, WR + .040)), 'brake', part='calF' if k < 0 else '', smooth=30, k=.8); K.moves['calF'] = dict(at=(SP['track'], AF, WR), ax=(0, 0, 1), to=0, two=True)      # (the front ones turn with their wheels)
     # ---- the wheels' hollows and the bottom
+    # ---- what opens: the doors (no frame round their glass), the big lid at the back, window and all, the bonnet; and what's under them
+    K.doors_(0); K.boot_([(0, .604), (.30, .610), (.596, .710), (.640, .82), (.660, .90), (.664, 1.03), (.648, 1.08), (.612, 1.125), (.612, 1.16), (0, 1.16)], (0, 1.475, 1.45), (1, 0, 0), 56, back=2.0, top=unary_union([BG.buffer(.016), sbox(-.01, 2.0, .612, 2.75)]))
+    K.bonnet_(np.array([(.730, -.915), (.775, -1.02), (.815, -1.25), (.838, -1.55), (.832, -1.80), (.800, -2.02), (.755, -2.15)]), lambda x: -1.075 + .34 * np.asarray(x) ** 2, [(0, .768), (.30, .770), (.48, .762), (.56, .770), (.90, .822), (1.25, .885)], (0, -1.00, .98), lamps=[LP])
+    K.engine(-2.30, -1.16, hw=.70, cover=(.46, .66)); K.load(1.36, 2.22, .52, .56, .606, [('tools', .22, 2.06, 0), ('red', -.24, 1.98, 10), ('leaf', -.22, 1.62, -8), ('gold', .08, 1.74, 16), ('rug', .30, 1.62, 0)])
     for c in (AF, AR): wells(K, c, .382, low=.19)
     under(K, [(0, .62, -2.30, 2.32, .20, .26), (.60, .905, AF + .36, AR - .36, .19, .19)])
     return K, W, TOP, dict(Sd=Sd, Fr=Fr, Bk=Bk, SY=SY, BS=BS, arch=arch)

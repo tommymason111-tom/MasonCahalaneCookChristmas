@@ -253,7 +253,7 @@ def bake(D, near, rooms=None, rays=20, reach=.5, dark=.86, bright=.0016, seen=No
     M = D.all(); P, N, K = M['p'], M['n'], M['k']; Q, T, o = [], [], 0
     for b in D.B:
         k = b['k'][0]
-        if k in (LEAF, TINSEL, LIT): continue
+        if k in (LEAF, TINSEL, LIT) or b.get('lv') == 6: continue
         if k in BALLS: r = b['r']; v = b['p'][0] + np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]) * r * .9; t = np.array([(a, c, e) for a in (0, 1) for c in (2, 3) for e in (4, 5)])
         else: v, t = b['p'], b['t']
         Q.append(v); T.append(t + o); o += len(v)
@@ -284,7 +284,7 @@ def pack(D, L, G, parts):
         d = np.ascontiguousarray(a).tobytes(); d += b'\0' * (-len(d) % 4); blob.append(d); o += len(d); return o - len(d)
     st = np.r_[0, np.cumsum([len(b['p']) for b in D.B])]; M = D.all()
     for name, f in parts:
-        J = [i for i, b in enumerate(D.B) if f(b)]; J.sort(key=lambda i: (D.B[i]['small'], D.B[i]['k'][0] in (LEAF, TINSEL)))
+        J = [i for i, b in enumerate(D.B) if f(b)]; hasattr(D, 'items') or J.sort(key=lambda i: (D.B[i]['small'], D.B[i]['k'][0] in (LEAF, TINSEL)))      # (the park's own order: park.py)
         if not J: continue
         c = np.concatenate([np.arange(st[i], st[i + 1]) for i in J]); n = len(c); at = np.r_[0, np.cumsum([len(D.B[i]['p']) for i in J])]; I = np.concatenate([D.B[i]['t'] + a for i, a in zip(J, at)]); big = sum(len(D.B[i]['t']) for i in J if not D.B[i]['small']); p = M['p'][c]; lo, hi = p.min(0) - .01, p.max(0) + .01
         k = M['k'][c]; sd = M['sd'][c].copy(); m = np.isin(k, (LEAF, TINSEL)); sd[m, :3] /= .2
@@ -306,7 +306,7 @@ def save(path, D, L, G, parts, extra=None, more=None):
     h = json.dumps(J, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4); open(path, 'wb').write(gzip.compress(struct.pack('<I', len(h)) + h + b''.join(blob), 9, mtime=0)); print(os.path.basename(path), os.path.getsize(path), 'bytes; lights', len(D.bulbs), 'marks', len(D.marks))
 def prints(out):
     """each file's fingerprint, into js/xmas/decor_look.js"""
-    import hashlib, re; js = os.path.join(HERE, '../../js/xmas/decor_look.js'); F = {f: hashlib.md5(open(f'{out}/{f}', 'rb').read()).hexdigest()[:8] for f in ('decor.webp', 'decor.tex', 'clubdeck.tex', 'parkdeck.tex') if os.path.exists(f'{out}/{f}')}; t = open(js).read(); open(js, 'w').write(re.sub(r'(/\*<files>\*/).*?(/\*</files>\*/)', lambda m: m[1] + 'const FILES = ' + json.dumps(F) + ';' + m[2], t, flags=re.S))
+    import hashlib, re; js = os.path.join(HERE, '../../js/xmas/decor_look.js'); F = {f: hashlib.md5(open(f'{out}/{f}', 'rb').read()).hexdigest()[:8] for f in ('decor.webp', 'decor.tex', 'clubdeck.tex', *sorted(q for q in os.listdir(out) if q.startswith('deck_') and q.endswith('.tex'))) if os.path.exists(f'{out}/{f}')}; t = open(js).read(); open(js, 'w').write(re.sub(r'(/\*<files>\*/).*?(/\*</files>\*/)', lambda m: m[1] + 'const FILES = ' + json.dumps(F) + ';' + m[2], t, flags=re.S))
 def pictures(page, out, name):
     """the printed things' picture: for phones and headsets (small sizes and big ones together), and for computers"""
     from PIL import Image; import astc_encoder as A

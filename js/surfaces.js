@@ -12,7 +12,7 @@
 //   sharpen(renderer)                     phones and headsets: the full-size pictures, once they're here
 import * as THREE from 'three';
 import { canAstc } from './famtex.js';
-import { unzip } from './sharper.js';
+import { unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
 import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { vcLambert } from './geo.js';
@@ -80,9 +80,10 @@ function dress(m, L, stripe) { const name = L.name, h = HOW[name] || { sort: 'ma
 
 // ---------------------------------------------------------------- fetching and unpacking (as js/things.js does)
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');
-const get = async (u) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
+const get = (u) => once(u, async () => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; });
 const list = (buf) => { const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
-const unpack = async (blob, big = false) => list(await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()));
+const unpack = (blob, big = false) => (big ? unpackOne(blob, big) : unzipped(blob, () => unpackOne(blob, !PHONE)));
+const unpackOne = async (blob, big) => list(await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()));
 const setUp = (t, srgb) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };
 const levels = (F, name, k) => { const q = F.list[name] && F.list[name][k]; return q && q.l ? q.l.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) })) : []; };
 function open(name) {
@@ -97,6 +98,7 @@ function open(name) {
   S.in.catch(e => { SETS.delete(name); console.warn('surfaces', name, e); }); return S;
 }
 const names = (place) => ['both', 'finish', place, { tewkes: 'mirrors', sandybay: 'mirrors_sb' }[place], place === 'tewkes' && 'street'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
+export async function ready(place) { if (!OFF && canAstc()) for (const n of names(place)) await unpack(await get(at(n + '.lo.tex'))); }      // (another house's, fetched and unzipped and no more: spare.js)
 export function start(place) { if (OFF) return; try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
 export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all(want.map(n => open(n).in.catch(() => {}))); }

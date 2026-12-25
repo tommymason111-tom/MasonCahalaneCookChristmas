@@ -65,7 +65,7 @@ export default class Tinsel {
   static info = { id: 'tinsel', moves: [
     { id: 'swing', key: 'X', name: 'SWING', big: true, hold: true, how: { vr: 'Point up and ahead, and hold the trigger. Let go on the way up!', phone: 'Hold SWING. Let go on the way up!', pc: 'Hold it down. Let go on the way up!' } },
     { id: 'zip', key: 'C', name: 'ZIP', big: true, how: { vr: 'Point at any spot and squeeze the grip', phone: 'Look at any spot and tap ZIP', pc: 'Look at any spot and press it' } },
-    { id: 'climb', press: false, vr: false /* his hands don't grip in the headset yet */, name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
+    { id: 'climb', press: false, name: 'CLIMB', how: { vr: 'Put a hand on a wall outside, squeeze the grip and pull. Then the other hand', phone: 'Walk at a wall outside and keep going', pc: 'Walk at a wall outside and keep going' } },
     { id: 'flip', press: false, name: 'FLIP', how: { vr: 'Press jump when you\'re in the air', phone: 'Tap JUMP when you\'re in the air', pc: 'Press Space when you\'re in the air' } },
     { id: 'parcel', key: 'V', name: 'TIE UP', big: true, secs: 1.2, how: { vr: 'Point at somebody and pull the trigger', phone: 'Look at somebody and tap TIE UP', pc: 'Look at somebody and press it' } },
     { id: 'bauble', name: 'GLUE BALL', key: 'B', secs: 0.5, how: { vr: 'Point down at the ground, or at a table, and pull the trigger', phone: 'Look where you want it and tap', pc: 'Look where you want it and press B' } },
@@ -89,7 +89,7 @@ export default class Tinsel {
 
   // ---------------------------------------------------------------- what's pressed
   press(h, k) {
-    if (k === 'grip' && this.by !== h && this.climb.grab(h)) return true; if (k === 'trigger') { 
+    if (k === 'grip' && this.by !== h && (this.climb.grab(h) || this.climb.missed(h))) return true; if (k === 'trigger') { 
       // (both arms straight out to the sides is roping the place: it waits for the other trigger. In the air, everything's a swing)
       if (!this.flying) { if (this.sideways(h) && this.sideways(this.H.hands[1 - h.i])) { this.wide[h.i] = true; if (this.wide[1 - h.i]) { this.wide[0] = this.wide[1] = false; this.more.all(h); } return true; } const c = this.parcels.aimed(h); if (c) { this.parcels.wrap(c, h); return true; } const it = h.aim.y < 0.3 && this.more.thing(h.palm, h.aim); if (it) return this.more.yank(it, h); if (h.aim.y < -0.12) return this.more.bomb(h, h.palm, h.aim); } else { const c = h.aim.y < 0.1 && this.parcels.aimed(h, h.palm, h.aim, 0.03); if (c) { this.parcels.wrap(c, h); return true; } }
       this.swing(h); return true; }

@@ -116,8 +116,12 @@ def car(tex=1024, thin=1.):
     q = Sd([(-.912, .918)])[0]; P, N = K.wall([q], .001); K.many(lathe([(.012, .010), (.030, .008), (.036, 0)], 16, facing(N[0]), P[0]), 'black', k=1.2, smooth=40, far=False, paint=[]); K.many(boxy((.052, .010, .006), .002, facing(N[0]), P[0] + N[0] * .011), 'silver', far=False, k=.8)
     fl = rounded(Sd([(1.500, 1.035), (1.640, 1.042), (1.632, .905), (1.508, .898)]), .025, 3); fb = Polygon(fl).buffer(.028).envelope      # (the fuel flap, on the right only)
     if W.contains(fb): W = W.difference(fb); K.sheet(fb, 'paint', side=1, d=.12); K.sheet(fb, 'paint', side=-1, d=.12, paint=[gap(fl, .0045, True)])
-    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .062, .125), .014, turn(rx=k * 14), (SP['track'] + .030, c - k * .112, WR + .036)), 'brake', smooth=30, k=.8, far=False)
+    for c, k in ((AF, -1), (AR, 1)): K.many(boxy((.050, .062, .125), .014, turn(rx=k * 14), (SP['track'] + .030, c - k * .112, WR + .036)), 'brake', part='calF' if k < 0 else '', smooth=30, k=.8, far=False); K.moves['calF'] = dict(at=(SP['track'], AF, WR), ax=(0, 0, 1), to=0, two=True)      # (the front ones turn with their wheels)
     for c, q in ((AF, RF), (AR, RR)): wells(K, c, q[0], low=.20)
+    # ---- what opens: the doors, the boot, the bonnet; and what's under them
+    K.doors_(); K.boot_([(0, .684), (.35, .688), (.60, .700), (.698, .735), (.704, .80), (.690, .90), (.690, 1.075), (.660, 1.14), (.630, 1.28), (.590, 1.392), (.0, 1.43)], (0, 1.600, 1.425), (1, 0, 0), 78, over=(1.583, 1.385))
+    K.bonnet_(np.array([(.742, -.900), (.772, -1.02), (.792, -1.25), (.790, -1.50), (.772, -1.72), (.735, -1.90)]), lambda x: -1.02 + .30 * np.asarray(x) ** 2, np.concatenate([[(0, .8965)], Fr([(.20, .8965), (.452, .890), (.62, .906), (.76, .925)])]), (0, -.96, .97), lamps=[LP])
+    K.engine(-1.93, -1.10); K.load(1.20, 1.88, .50, .63, .690, [('red', -.26, 1.62, 8), ('leaf', .10, 1.55, -14), ('gold', .30, 1.72, 20), ('bag', .30, 1.40, 4), ('rug', -.24, 1.35, 0)])
     under(K, [(0, .60, -1.94, 1.98, .21, .27), (.58, .86, AF + .37, AR - .37, .21, .21)]); return K, W, TOP, dict(Sd=Sd, Fr=Fr, Bk=Bk, SY=SY, arch=arch)
 def wheel():
     """18-inch, black with five bright cut claws"""
