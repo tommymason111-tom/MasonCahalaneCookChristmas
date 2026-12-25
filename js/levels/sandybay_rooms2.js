@@ -6,7 +6,7 @@
 // eyelet curtains and vertical blinds, the radiator with the airer over it, the telly in the corner, the heart on the door).
 // Built at floor level (y = 0). The textured / shiny parts go into the level's Bag by key (one draw each).
 import { has, stand, instead, LAMP_SHADE } from './stand.js';
-import { dress, behind } from './wearing.js';
+import { dress, behind, drawer } from './wearing.js';
 import { along } from './hang.js';
 import { size as sizeOf } from '../things.js';
 import { parts as thingParts } from '../things.js';
@@ -347,7 +347,7 @@ export function greyChest({ k, W, opener }, c, a, d, { w = 0.8, dep = 0.42, h = 
   for (let i = 0; i < 3; i++) { if (REAL && i < 2) continue; const y = 0.1 + i * 0.23 + 0.11, front = () => { k.box(w - 0.04, 0.21, 0.012, a, y, c + d * (dep + 0.006), 0x969899); chromeBox(W, 0.14, 0.014, 0.02, a, y + 0.05, c + d * (dep + 0.022)); };
     if (opener && i === 2) { const leaf = opener('a drawer', [a, y, c + d * dep], { slide: [0, 0, d * 0.32] }, () => { front(); const D = dep - 0.06; k.box(w - 0.08, 0.012, D, a, y - 0.09, c + d * (dep - D / 2), 0xe6e4df); for (const s2 of [-1, 1]) k.box(0.012, 0.15, D, a + s2 * (w / 2 - 0.05), y - 0.02, c + d * (dep - D / 2), 0xe6e4df);
       for (let j = 0; j < 6; j++) k.parts.push(part(rbox(0.12, 0.05, 0.1, 0.02), [0xf4f0f2, 0xc87a9a, 0x8a8e92, 0xe8d8c8, 0x2a2a2e, 0xb3142a][j], [a - 0.25 + (j % 3) * 0.2, y - 0.055, c + d * (dep - 0.12 - Math.floor(j / 3) * 0.14)])); });
-      if (REAL) dress(leaf, [['sc-chest-drawer', 0, 0, 0, FACE]]); }
+      if (REAL) drawer(leaf, 'sc-chest-drawer', 'sc-chest-front', FACE); }
     else front(); }
   const y = h + 0.025, LK = 0.74; instead(k, ['lamp-base', 'lamp-shade', 'sc-dresser', 'sc-standmirror'], [[a - w * 0.32, y, z, 0.3, { k: LK }], [a - w * 0.32, y + LAMP_SHADE * LK, z, 0.3, { k: LK }], [a, y, z, FACE], [a + w * 0.33, y, z, FACE]], () => { k.cyl(0.05, 0.06, 0.2, a - w * 0.32, y + 0.1, z, 0xf2f2f0, 12); k.cyl(0.1, 0.13, 0.14, a - w * 0.32, y + 0.27, z, 0xf6f0e4, 16); k.lamp(a - w * 0.32, y + 0.24, z, 0xffe6b8, 0.0, true);
   [[0.05, 0x2a6a9a, 0.12], [0.1, 0xf4f4f2, 0.16], [0.15, 0xc8508a, 0.1], [0.2, 0x1a1a1a, 0.14]].forEach(([u, col, hh]) => k.cyl(0.022, 0.022, hh, a + u, y + hh / 2, z - d * 0.08, col, 10));

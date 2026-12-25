@@ -21,7 +21,7 @@ import { fetch } from './line.js';      // (each in its turn)
 import { sharper, unzip } from './sharper.js';
 import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 
-const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['seatstk'], sandybay: [] };      // (HAVE: which files there are. ALSO: a house's other files: its seats and soft things)
+const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'], ALSO = { tewkes: ['seatstk'], sandybay: ['seatssb'] };      // (HAVE: which files there are. ALSO: a house's other files: its seats and soft things)
 const NEWER = new Set(Object.values(ALSO).flat());      // (one of these has the last word on a thing that's in two)
 const SETS = new Map(), T = new Map(), MADE = new Map();      // (a file's name -> its pictures and material; a thing -> its shape; a shape turned or sized some way)
 

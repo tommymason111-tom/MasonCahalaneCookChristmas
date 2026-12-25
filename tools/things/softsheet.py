@@ -16,6 +16,14 @@ AT = dict(
     chip=(1792, 512, 64, 1024, 0.012, 0.310), cord=(1856, 512, 64, 1024, 0.018, 0.450), seam=(1920, 512, 128, 1024, 0.036, 0.310),
     black=(0, 1536, 256, 256, 0.10, 0.10), metal=(256, 1536, 256, 256, 0.10, 0.10), leather=(512, 1536, 512, 512, 0.16, 0.16), cane=(1024, 1536, 512, 512, 0.10, 0.10), pucker=(1536, 1536, 512, 256, 0.156, 0.0702), basket=(1536, 1792, 256, 256, 0.072, 0.072), fleece=(1792, 1792, 256, 256, 0.090, 0.090), under=(0, 1792, 256, 256, 0.10, 0.10), gloss=(256, 1792, 256, 256, 0.10, 0.10),
     rose=(0, 2048, 1024, 512, 1.40, 0.6832), ditsy=(1024, 2048, 512, 512, 0.50, 0.50), veneer=(1536, 2048, 256, 512, 0.164, 0.488), check=(1792, 2048, 256, 256, 0.25, 0.25), ticking=(1792, 2304, 256, 256, 0.12, 0.12))
+# (Sandy Bay's: a sheet of its own, with what's in that house and nothing that isn't)
+SAND = dict(
+    weave=(0, 0, 512, 512, 0.156, 0.156), hide=(512, 0, 512, 512, 0.26, 0.26), plush=(1024, 0, 512, 512, 0.130, 0.130), linen=(1536, 0, 512, 512, 0.110, 0.110),
+    oak=(0, 512, 512, 1024, 0.150, 0.620), rattan=(512, 512, 512, 512, 0.12, 0.12), ditsy=(1024, 512, 512, 512, 0.50, 0.50), paint=(1536, 512, 256, 1024, 0.078, 0.620), cord=(1792, 512, 64, 1024, 0.018, 0.450), seam=(1856, 512, 128, 1024, 0.036, 0.310),
+    fur=(512, 1024, 512, 512, 0.20, 0.20), satin=(1024, 1024, 256, 256, 0.12, 0.12), ticking=(1280, 1024, 256, 256, 0.12, 0.12), waffle=(1024, 1280, 256, 256, 0.075, 0.075), gloss=(1280, 1280, 256, 256, 0.10, 0.10),
+    woven=(0, 1536, 512, 512, 0.176, 0.176), gather=(512, 1536, 512, 256, 0.26, 0.11), pucker=(512, 1792, 512, 256, 0.156, 0.0702), black=(1024, 1536, 256, 256, 0.10, 0.10), metal=(1280, 1536, 256, 256, 0.10, 0.10), under=(1024, 1792, 256, 256, 0.10, 0.10), teddy=(1280, 1792, 256, 104, 0.09, 0.0311), kilim=(1536, 1536, 512, 512, 0.40, 0.40))
+CRUMPLE = 1.0
+SHEETS = dict(softsheet=(AT, 2048, 2560), sandsheet=(SAND, 2048, 2048))
 rng = lambda s: np.random.default_rng(s)
 lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 gam = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.clip(c, 0, None) ** (1 / 2.4) - 0.055)
@@ -64,7 +72,7 @@ def linen(h, w, mx, my):
     k = 2; H, T, top = threads(h * k, w * k, 150, 150, 31, 0.95, 0.10, 0.42, 2.0); p = mx / 150 / 2; H = H * p * 0.5; n = normal(blur(H, 0.8), mx, my); d = hollow(H, 4, 1500); t = 0.86 * np.exp(T * 0.060 + cloud(h * k, w * k, 140, 34) * 0.02); return np.stack([t, t, t * 0.992], -1) * d[..., None], n, np.full(H.shape, 0.035), k
 def plush(h, w, mx, my):
     """velvet: short pile, brushed this way and that"""
-    k = 2; h2, w2 = h * k, w * k; f = soft(h2, w2, 1.5, 0.8, 41) * 0.6 + soft(h2, w2, 0.8, 0.8, 42) * 0.5; way = cloud(h2, w2, 60, 43, 3); H = f * 0.00006 + way * 0.00022; n = normal(H, mx, my); t = 0.74 * np.exp(f * 0.10 + way * 0.13); return np.repeat(t[..., None], 3, -1), n, np.full(H.shape, 0.05) + step(way, 0, 2) * 0.04, k
+    k = 2; h2, w2 = h * k, w * k; f = soft(h2, w2, 1.5, 0.8, 41) * 0.6 + soft(h2, w2, 0.8, 0.8, 42) * 0.5; way = cloud(h2, w2, 60, 43, 3); q = 1 if CRUMPLE == 1 else 0.35; H = f * 0.00006 + way * 0.00022 * q; n = normal(H, mx, my); t = 0.74 * np.exp(f * 0.10 + way * 0.13 * q); return np.repeat(t[..., None], 3, -1), n, np.full(H.shape, 0.05) + step(way, 0, 2) * 0.04, k
 def knit(h, w, mx, my):
     """a cable-knit cushion: plaits of thick wool between ribs of plain stitches"""
     k = 2; h2, w2 = h * k, w * k; y, x = np.mgrid[0:h2, 0:w2]; X, Y = (x + 0.5) / w2, (y + 0.5) / h2; reps = 3; q = X * reps % 1; H = np.full((h2, w2), -0.004); turns = 4; col = np.zeros((h2, w2))
@@ -171,14 +179,54 @@ def check(h, w, mx, my):
     k = 2; h2, w2 = h * k, w * k; nx = ny = 150; H, T, top = threads(h2, w2, nx, ny, 241, 0.94, 0.08, 0.4); y, x = np.mgrid[0:h2, 0:w2]; f = lambda q: ((np.abs(q - 0.30) < 0.095) * 0.62 + (np.abs(q - 0.80) < 0.025) * 0.34); s = np.where(top, f((x + 0.5) / w2), f((y + 0.5) / h2)); s = blur(s, 0.8); a, b = hexc('#eeece6'), hexc('#6e7076'); c = (a[None, None] * (1 - s[..., None]) + b[None, None] * s[..., None]) * np.exp(T * 0.05)[..., None]; p = mx / nx / 2; return c * hollow(H * p * 0.6, 4, 900)[..., None], normal(blur(H * p * 0.6, 0.7), mx, my), np.full(H.shape, 0.03), k
 def ticking(h, w, mx, my):
     """cotton: a fine plain weave, crumpled a little"""
-    k = 2; h2, w2 = h * k, w * k; H, T, _ = threads(h2, w2, 160, 160, 251, 0.94, 0.07, 0.4); p = mx / 160 / 2; a, b = normal(blur(H * p * 0.6, 0.7), mx, my); u, v = crumple(h2, w2, mx, my, 252, 0.00040); return np.repeat((0.95 * np.exp(T * 0.03) * hollow(H * p * 0.6, 4, 700))[..., None], 3, -1), (a + u, b + v), np.full(H.shape, 0.04), k
+    k = 2; h2, w2 = h * k, w * k; H, T, _ = threads(h2, w2, 160, 160, 251, 0.94, 0.07, 0.4); p = mx / 160 / 2; a, b = normal(blur(H * p * 0.6, 0.7), mx, my); u, v = crumple(h2, w2, mx, my, 252, 0.00040 * CRUMPLE); return np.repeat((0.95 * np.exp(T * 0.03) * hollow(H * p * 0.6, 4, 700))[..., None], 3, -1), (a + u, b + v), np.full(H.shape, 0.04), k
 
-def make(names=None):
+def ends(q, *A):
+    """a piece that doesn't join on to itself down the page: its first and last q dots are like the ones next to them"""
+    for a in A: a[:q] = a[q]; a[-q:] = a[-q - 1]
+def hide(h, w, mx, my):
+    """a leather sofa: soft, a fine pebbled grain, creased where it's been sat on year after year"""
+    k = 2; h2, w2 = h * k, w * k; a = np.abs(soft(h2, w2, 2.6, 2.6, 301)); b = np.abs(soft(h2, w2, 4.0, 4.0, 302)); G_ = np.minimum(step(a, 0, 0.6), step(b, 0, 0.5)); line = lambda f, s: np.exp(-(np.abs(f) / s) ** 1.2); where = lambda sd: step(cloud(h2, w2, 90, sd, 2), -0.2, 1.3)
+    cr = sum(line(soft(h2, w2, p, q, 310 + i * 3) + soft(h2, w2, 9, 9, 311 + i * 3) * 0.10, s) * where(312 + i * 3) * d for i, (p, q, s, d) in enumerate(((10, 120, 0.16, 0.55), (120, 10, 0.16, 0.40), (22, 90, 0.12, 0.8)))); cr = blur(cr, 2.2); body = cloud(h2, w2, 60, 330, 3)
+    H = G_ * 0.000075 - np.clip(cr, 0, 1.4) * 0.00020 + body * 0.00020; n = normal(blur(H, 0.8), mx, my); t = 0.88 * (0.90 + 0.10 * G_) * np.exp(cloud(h2, w2, 130, 331, 3) * 0.022) * (1 - 0.05 * np.clip(cr, 0, 1.2)); red = np.clip(cr, 0, 1); return np.stack([t, t * (0.995 - red * 0.01), t * (0.985 - red * 0.03)], -1), n, np.clip(0.225 + 0.05 * G_ + body * 0.012 - 0.03 * red, 0, 0.44), k
+def gather(h, w, mx, my):
+    """the same leather where it's drawn up into a seam (at the top of it): soft folds running out from it"""
+    k = 2; h2, w2 = h * k, w * k; Y = (np.mgrid[0:h2, 0:w2][0] + 0.5) / h2 * my; a = np.abs(soft(h2, w2, 2.6, 2.6, 341)); G_ = step(a, 0, 0.6); long_ = 0.5 + 0.5 * np.clip(soft(1, w2, 1, w2 / 22, 342), -1, 1); wob = soft(h2, w2, h2 / 4, w2 / 34, 343); f2 = soft(h2, w2, h2 / 2.4, w2 / 58, 344); fade = step(my - Y, 0.004, 0.045); F = (wob * 0.00190 * np.exp(-Y / (0.012 + 0.026 * long_)) + f2 * 0.00060 * np.exp(-Y / 0.010)) * fade
+    H = F + G_ * 0.000075; n = normal(blur(H, 0.8), mx, my); d = np.clip(1 + (F - blur(F, 4, 46)) * 150, 0.72, 1.05); t = 0.88 * (0.90 + 0.10 * G_) * d * (1 - 0.16 * np.exp(-Y / 0.004)); red = np.clip(1 - d, 0, 1); n = [q.copy() for q in n]; ends(8, t, red, *n); return np.stack([t, t * (0.995 - red * 0.05), t * (0.985 - red * 0.14)], -1), n, np.clip(0.225 + 0.05 * G_ - red * 0.1, 0, 0.44), k
+def rattan(h, w, mx, my):
+    """garden furniture's: flat strips of it woven over and under in pairs, a line or two down each"""
+    k = 2; h2, w2 = h * k, w * k; y, x = np.mgrid[0:h2, 0:w2]; NX, NY = 10, 20; u, v = (x + 0.5) / w2 * NX, (y + 0.5) / h2 * NY; i, j = np.floor(u).astype(int), np.floor(v).astype(int); fu, fv = u % 1 * 2 - 1, v % 1 * 2 - 1; g = rng(351); s = np.where((i + j) % 2 == 0, 1.0, -1.0); px_, py_ = mx / NX, my / NY; prof = lambda q, r: np.where(np.abs(q) < r, (1 - (np.abs(q) / r) ** 6), -3)
+    ha = prof(fv, 0.86) * 0.0011 + s * 0.0010 * np.cos(fu * math.pi / 2); hb = prof(fu, 0.62) * 0.0011 - s * 0.0010 * np.cos(fv * math.pi / 2); top = ha >= hb; H = np.maximum(np.maximum(ha, hb), -0.0022); ln = np.where(top, np.cos(fv * math.pi * 3), np.cos(fu * math.pi * 3)) ** 8; H = H - ln * 0.00010; tone = np.where(top, g.standard_normal(NY)[j % NY], g.standard_normal(NX)[i % NX]) * 0.10; fib = np.where(top, soft(h2, w2, 0.9, 50, 352), soft(h2, w2, 50, 0.9, 353)); n = normal(blur(H, 1.2) + fib * 0.000012, mx, my); deep = np.clip(1 + (H - blur(H, 14)) * 330, 0.25, 1.06) * (0.4 + 0.6 * step(H, -0.0018, 0.0006)); return np.repeat((0.78 * np.exp(tone + fib * 0.03) * deep)[..., None], 3, -1), n, np.full(H.shape, 0.26), k
+def fur(h, w, mx, my):
+    """a dog's bed: long soft pile in clumps, lying every way"""
+    k = 2; h2, w2 = h * k, w * k; ang = cloud(h2, w2, 60, 361, 2) * 1.6; y, x = np.mgrid[0:h2, 0:w2].astype('f4'); a = soft(h2, w2, 1.1, 1.1, 362); s = a.copy()
+    for q in range(1, 9): s += map_coordinates(a, [(y + np.sin(ang) * q * 2.6) % h2, (x + np.cos(ang) * q * 2.6) % w2], order=1, mode='grid-wrap') + map_coordinates(a, [(y - np.sin(ang) * q * 2.6) % h2, (x - np.cos(ang) * q * 2.6) % w2], order=1, mode='grid-wrap')
+    s = (s - s.mean()) / s.std(); c = cloud(h2, w2, 22, 363, 3); H = c * 0.0022 + s * 0.00022; n = normal(blur(H, 0.8), mx, my); t = 0.74 * np.exp(c * 0.13 + s * 0.085) * hollow(c * 0.0022, 26, 120); return np.repeat(t[..., None], 3, -1), n, np.full(H.shape, 0.03), k
+def satin(h, w, mx, my):
+    """a satin runner: a fine twill with a sheen, crushed a little"""
+    k = 2; h2, w2 = h * k, w * k; a = soft(h2, w2, 3.2, 26, 371); b = soft(h2, w2, 1.0, 12, 372); c = cloud(h2, w2, 26, 373, 2, ax=0.35); H = a * 0.000035 + b * 0.000012 + c * 0.00040; n = normal(H, mx, my); return np.repeat((0.78 * np.exp(a * 0.03 + b * 0.025 + c * 0.05))[..., None], 3, -1), n, np.clip(0.27 + a * 0.012 + c * 0.03, 0.1, 0.44), k
+def woven(h, w, mx, my):
+    """a flat-woven cotton rug: fat ribs across, thick soft yarn"""
+    k = 2; h2, w2 = h * k, w * k; NY, NX = 32, 44; y, x = np.mgrid[0:h2, 0:w2]; u = (x + 0.5) / w2 * NX + soft(h2, w2, 30, 12, 381) * 0.08; v = (y + 0.5) / h2 * NY + soft(h2, w2, 7, 40, 382) * 0.07; i, j = np.floor(u).astype(int), np.floor(v).astype(int); fv = v % 1 * 2 - 1; s = np.where(j % 2 == 0, 1.0, -1.0); up = np.cos((u + (j % 2)) * math.pi); H = np.sqrt(np.clip(1 - (fv / 0.99) ** 2, 0, 1)) * 0.0019 + np.abs(up) ** 0.7 * 0.0011; tw = np.sin((fv * 0.8 + u * 1.6) * math.pi * 2); fz = soft(h2, w2, 0.9, 0.9, 383); H = blur(H + tw * 0.00016, 1.3) + fz * 0.00003; g = rng(384); tone = g.standard_normal(NY)[j % NY] * 0.035; n = normal(H, mx, my); t = 0.86 * np.exp(tone + fz * 0.05 + tw * 0.02 + cloud(h2, w2, 80, 385, 2) * 0.03); return np.stack([t, t * 0.993, t * 0.97], -1) * hollow(H, 9, 300)[..., None], n, np.full(H.shape, 0.02), k
+def teddy(h, w, mx, my):
+    """the label on the dog's bed"""
+    k = 2; b = f'<rect width="500" height="173" fill="#f3ead6"/><rect x="12" y="12" width="476" height="149" rx="14" fill="none" stroke="#8a5a2c" stroke-width="6" stroke-dasharray="18 10"/><text x="210" y="120" font-size="110" font-family="Fredoka" font-weight="700" text-anchor="middle" fill="#5a3a1c">Teddy</text><g transform="translate(420 92)" fill="#5a3a1c"><ellipse rx="22" ry="18" cy="14"/><circle cx="-24" cy="-10" r="9"/><circle cx="-8" cy="-24" r="9"/><circle cx="10" cy="-24" r="9"/><circle cx="25" cy="-10" r="9"/></g>'; c = picture('teddy2', 500, 173, b, h * k, w * k) * 0.95; H, _, _ = threads(h * k, w * k, 110, 38, 391, 0.94, 0.05, 0.4); return c * hollow(H * 0.0002, 4, 700)[..., None], normal(H * 0.00016, mx, my), np.full(H.shape, 0.05), k
+def kilim(h, w, mx, my):
+    """the yellow bedroom's rug: cream, gold diamonds woven into it, their edges stepping from thread to thread"""
+    c, n, g, k = woven(h, w, mx, my); h2, w2 = h * k, w * k; NY, NX = 72, 98; y, x = np.mgrid[0:h2, 0:w2]; v = (y + 0.5) / h2 * NY; u = (x + 0.5) / w2 * NX; X = (np.floor(u / 2 + 0.5) * 2 / NX) % 1; Y = ((np.floor(v / 2) * 2 + 1) / NY) % 1; d = np.abs(X - 0.5) + np.abs(Y - 0.5); fv = v % 1 * 2 - 1; up = np.cos((u + (np.floor(v).astype(int) % 2)) * math.pi)
+    H = np.sqrt(np.clip(1 - (fv / 0.99) ** 2, 0, 1)) * 0.0019 + np.abs(up) ** 0.7 * 0.0011; tw = np.sin((fv * 0.8 + u * 1.6) * math.pi * 2); fz = soft(h2, w2, 0.9, 0.9, 398); H = blur(H + tw * 0.00016, 1.2) + fz * 0.00003; g_ = rng(399); tone = g_.standard_normal(NY)[np.floor(v).astype(int) % NY] * 0.035; m1 = np.exp(-(np.maximum(0, np.abs(d - 0.36) - 0.022) / 0.004) ** 2)[..., None]; m2 = (d < 0.11)[..., None] * 1.0; base = hexc('#f6eed6') * (1 - m1) + hexc('#e2c987') * m1; base = base * (1 - m2) + hexc('#d9b765') * m2; e = np.exp(tone + fz * 0.05 + tw * 0.02 + cloud(h2, w2, 80, 397, 2) * 0.03) * 0.97
+    return base * (e * hollow(H, 9, 300))[..., None], normal(H, mx, my), np.full(H.shape, 0.02), k
+def waffle(h, w, mx, my):
+    """a waffle-weave blanket: little square dips between raised threads"""
+    k = 2; h2, w2 = h * k, w * k; N = 7; y, x = np.mgrid[0:h2, 0:w2]; u = (x + 0.5) / w2 * N + soft(h2, w2, 30, 30, 401) * 0.05; v = (y + 0.5) / h2 * N + soft(h2, w2, 30, 30, 402) * 0.05; a, b = np.abs(u % 1 - 0.5) * 2, np.abs(v % 1 - 0.5) * 2; H = np.maximum(a, b) ** 1.6 * 0.0026; T = np.sin(u * 7 * math.pi * 2) * 0.5 * (a > b) + np.sin(v * 7 * math.pi * 2) * 0.5 * (b >= a); fz = soft(h2, w2, 0.9, 0.9, 403); H = blur(H, 2) + T * 0.00012 + fz * 0.00004; n = normal(H, mx, my); t = 0.86 * np.exp(fz * 0.05 + T * 0.03); return np.stack([t, t * 0.992, t * 0.965], -1) * np.clip(hollow(H, 16, 200), 0.45, 1.1)[..., None], n, np.full(H.shape, 0.02), k
+
+def make(names=None, SHEET='softsheet'):
+    global CRUMPLE; AT, PAGE, TALL = SHEETS[SHEET]; CRUMPLE = 0.55 if SHEET == 'sandsheet' else 1.0      # (Sandy Bay's sheets have been ironed)
     fc, fn, fj = os.path.join(WORK, 'out', SHEET + '_c.png'), os.path.join(WORK, 'out', SHEET + '_n.png'), os.path.join(WORK, SHEET + '.json'); C, N = np.full((TALL, PAGE, 3), 128, 'u1'), np.full((TALL, PAGE, 3), (128, 128, 20), 'u1'); J = json.load(open(fj)) if os.path.exists(fj) else {}
     for f, A in ((fc, C), (fn, N)):
         if os.path.exists(f): o = np.array(Image.open(f).convert('RGB'))[:TALL]; A[:len(o)] = o
     for nm in names or AT:
-        X, Y, W, H, mx, my = AT[nm]; w, h = W - 2 * G, H - 2 * G; c, (nx, ny), g, k = globals()[nm](h, w, mx, my); c = shrink(c, k); nx, ny = shrink(nx, k), shrink(ny, k); g = shrink(np.broadcast_to(g, (h * k, w * k)), k); c = gam(np.clip(c, 0, 1)); n = np.stack([nx * 0.5 + 0.5, ny * 0.5 + 0.5, np.clip(g, 0, 1)], -1); pad = lambda a: np.pad(a, ((G, G), (G, G), (0, 0)), 'wrap'); C[Y:Y + H, X:X + W] = np.round(pad(c) * 255); N[Y:Y + H, X:X + W] = np.round(np.clip(pad(n), 0, 1) * 255); J[nm] = dict(m=[mx, my], mean=[round(float(v), 4) for v in lin(c).mean((0, 1))]); print('[sheet]', nm, J[nm]['mean'], flush=True)
+        X, Y, W, H, mx, my = AT[nm]; w, h = W - 2 * G, H - 2 * G; c, (nx, ny), g, k = globals()[nm](h, w, mx, my); c = shrink(c, k); nx, ny = shrink(nx, k), shrink(ny, k); g = shrink(np.broadcast_to(g, (h * k, w * k)), k); c = gam(np.clip(c, 0, 1)); n = np.stack([nx * 0.5 + 0.5, ny * 0.5 + 0.5, np.clip(g, 0, 1)], -1); pad = lambda a: np.pad(a, ((G, G), (G, G), (0, 0)), 'wrap') if nm not in ('gather',) else np.pad(np.pad(a, ((0, 0), (G, G), (0, 0)), 'wrap'), ((G, G), (0, 0), (0, 0)), 'edge'); C[Y:Y + H, X:X + W] = np.round(pad(c) * 255); N[Y:Y + H, X:X + W] = np.round(np.clip(pad(n), 0, 1) * 255); J[nm] = dict(m=[mx, my], mean=[round(float(v), 4) for v in lin(c).mean((0, 1))]); print('[sheet]', nm, J[nm]['mean'], flush=True)
     J = {nm: dict(q, at=[(AT[nm][0] + G) / PAGE, (AT[nm][1] + G) / TALL, (AT[nm][2] - 2 * G) / PAGE, (AT[nm][3] - 2 * G) / TALL]) for nm, q in J.items() if nm in AT}
     Image.fromarray(C).save(fc); Image.fromarray(N).save(fn); json.dump(J, open(fj, 'w'))
-if __name__ == '__main__': make(sys.argv[1:])
+if __name__ == '__main__': a = sys.argv[1:]; sand = a[:1] == ['sandsheet']; make(a[1:] if sand else a, 'sandsheet' if sand else 'softsheet')      # (python softsheet.py sandsheet [names]: Sandy Bay's)

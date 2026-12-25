@@ -62,8 +62,6 @@
 "sb-barlamp",
 "sb-tripod",
 "sb-twigvase",
-"sb-foldchair",
-"sb-dogbed",
 "sb-sweets",
 "sb-settop",
 "sb-switch-brass",
@@ -72,7 +70,6 @@
 "sb-hallvase",
 "sb-hallmirror",
 "sb-doorrack",
-"sb-sidetable",
 "sb-plantpot"
 ]
 }
