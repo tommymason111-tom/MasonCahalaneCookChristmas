@@ -1,0 +1,3 @@
+vis_iphone 15s SAYS sharper: strips could not be checked
+vis_iphone 16s SAYS sharper: strips could not be checked
+vis_iphone 17s SAYS sharper: strips could not be checked
