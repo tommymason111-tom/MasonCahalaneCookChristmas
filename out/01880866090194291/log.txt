@@ -1,1 +1,9 @@
 c2_tables_1 0s python there after 0 s, cores 4
+c2_tables_1 410s [   0.9] house 335847
+[   0.9] lit by ['tables'] 8
+[ 240.4] flat things lit (900, 2048, 3)
+[ 409.4] air lit 208176
+c2_tables_1 410s back tables_1_air.npz 3814456
+c2_tables_1 410s back tables_1_flat.npz 3168027
+c2_tables_1 410s done in 410 s
+c2_tables_1 410s no errors
