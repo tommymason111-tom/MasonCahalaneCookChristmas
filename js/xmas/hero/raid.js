@@ -17,7 +17,7 @@
 //   R.land(out, n) somewhere for the next of them to turn up, with room and sky over it; n, how many goes it's had: in front of him, then all the way round, then the lawn, then the road. Never give one up: ask again in a second (R.open(x, z) is there room just there?)
 // Nobody the first minute. Then one, a rest, then two, three, and up to five with a big one among them; never more than two at him at once. Beaten? The suit runs down for a few seconds, they stand and jeer, and he's full again: nothing's lost.
 // IN THE HEADSET nothing's ever done to what you see: being hit is a buzz, a noise, sparks on your hands and your power. None of them comes nearer than arm's length, and one behind you growls, with an arrow to say where.
-import * as THREE from 'three';
+import * as THREE from 'three'; import { favouring } from '../../pace.js';
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _g = { x: 0, z: 0 }, HIT = {}, UP = V().set(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const ARMY = true;      // (true once army.js is there: then it's all 'bad guys', not just robots)
 // (on every hero's list of moves: hero.js)
@@ -56,7 +56,7 @@ export class Raid {
   async robots() {
     const H = this.H; H.shaders(3); const [f, m, p, s, d, l, y] = await Promise.all([import('./foe.js'), import('./raid_mind.js'), import('./raid_powers.js'), import('./raid_shots.js'), import('./raid_sound.js'), import('./raid_lines.js'), import('./lines.js')]); if (H.dead) return; Object.assign(y.SAY, l.RAID); this.din = d.din; this.Mind = m.Mind;
     const F = new (f.Foes || f.default)(H), P = new p.Powers(this), S = new s.Shots(this), over = () => { if (H.dead) for (const o of [S, P, F]) o.dispose(); return H.dead; };
-    await Promise.all([F.load(), P.load(), S.load()]); if (over()) return;      // (side by side: it's the waiting that takes the time, a picture for each bit of it, not the work)
+    await favouring(() => Promise.all([F.load(), P.load(), S.load()])); if (over()) return;      // (side by side: it's the waiting that takes the time, a picture for each bit of it, not the work)
     await this.first(F, ['walker', 'flyer', 'big']); if (over()) return; this.join(F); F.onStep = (q, l, k) => { if (q.kind !== 'big' && q.d2 < 200) this.din('step', l.p, Math.min(0.5, 0.25 + k * 0.2), 0.06); }; this.F = F; this.shots = S; this.P = P; }
   async rest() {
     const H = this.H, F = this.F; if (!ARMY || !F || H.dead) return; let A = null; try { A = new (await import('./army.js')).Army(this); await A.load(true); if (H.dead) { A.dispose(); return; } const had = new Set([F]); for (const q of this.sets) if (!had.has(q)) { had.add(q); await this.first(q); } if (H.dead) { A.dispose(); return; } this.army = A;
