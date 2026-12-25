@@ -1,2 +1,0 @@
-SAME3 181s {"had":true,"mats":464,"tries":"10000000000100000000000000000000","skipping":"49 of 49","then":"49 of 98","names":["hallA","hallB","loungeA","kitA","dinA","deckA","sideA","frontA"],"twice":["0/0","0/0","0/0","0/0","0/0","0/0","0/0","0/0"],"remade":["0/0","0/0","0/0","0/0","0/0","0/0","0/0","0/0"],"old":["0/0","0/0","0/0","0/0","0/0","0/0","0/0","0/0"]}
-SAME3 181s PROBLEMS 1 warning sharper: strips could not be checked
