@@ -33,8 +33,8 @@ else:
     def lumps(n, seed, warp):      # (rounded lumps, n of them)
         g = np.random.default_rng(seed); wp = [noise((N, N), 1.9, 5, seed * 7 + s) * warp for s in (1, 2)]; d, _ = cKDTree(g.random((n, 2)) * N, boxsize=N).query(np.stack([(X + wp[0]) % N, (Y + wp[1]) % N], -1), k=1, workers=-1); return 1 - np.clip(d / (N / math.sqrt(n)), 0, 1.2)
     # (bunches several kilometres across; in them heaps of three sizes, one on another; and frayed at the edges)
-    base = 0.36 * noise((N, N), 1.5, 3, 31) + 0.80 * lumps(170, 3, 26) + 0.42 * lumps(900, 4, 12) + 0.24 * lumps(5200, 5, 5) + 0.05 * noise((N, N), 1.1, 40, 6); base = (base - np.quantile(base, 1 - float(os.environ.get('COVER', '0.33')))) / base.std()
-    n3 = noise((N, N, NZ), 1.9, 16, 7); z = (np.arange(NZ) + 0.5) / NZ; D = base[..., None] - 1.75 * z ** 1.3 + 0.26 * n3 * (0.35 + 0.65 * z); D = np.clip(D * 2.6, 0, 1) * np.clip(z / 0.10, 0.25, 1); np.save(f, D.astype('f2')); print('cloud over', float((D.max(-1) > 0.15).mean()))
+    base = 0.36 * noise((N, N), 1.5, 3, 31) + 0.80 * lumps(170, 3, 26) + 0.42 * lumps(900, 4, 12) + 0.17 * lumps(5200, 5, 5) + 0.05 * noise((N, N), 1.1, 40, 6); base = (base - np.quantile(base, 1 - float(os.environ.get('COVER', '0.33')))) / base.std()
+    n3 = noise((N, N, NZ), 1.45, 56, 7); z = (np.arange(NZ) + 0.5) / NZ; D = base[..., None] - 1.75 * z ** 1.3 + 0.21 * n3 * (0.4 + 0.6 * z); D = np.clip(D * 2.6, 0, 1) * np.clip(z / 0.10, 0.25, 1); np.save(f, D.astype('f2')); print('cloud over', float((D.max(-1) > 0.15).mean()))
 D = D.astype('f4'); EXT = 0.017      # (how fast it swallows light, a metre)
 big = noise((512, 512), 1.9, 2, 11); far1, far2 = [ndimage.gaussian_filter(noise((512, 512), 2.6, 2, s), 3, mode='wrap') for s in (12, 13)]; STEP = DEEP / NZ
 def at(a, p, order=1): return ndimage.map_coordinates(a, p, order=order, mode='grid-wrap')
@@ -50,9 +50,9 @@ def clouds(d, cov):
     jit = np.random.default_rng(3).random((h, w)).astype('f4'); n = NZ * 2; mid = SUN * (BASE + DEEP / 2) / SUN[1]
     for i in range(n):
         z = (i + jit) / n; H = BASE + DEEP * z; s = dist(H); x, y = d[..., 0] * s, d[..., 2] * s; q = [x / 420, y / 420]; ax, ay = at(far1, q) * 3600, at(far2, q) * 3600      # (pulled about over the country)
-        c = at(big, [x / 260, y / 260]) * 0.22 + cov - 0.9 * np.exp(-((x - mid[0]) ** 2 + (y - mid[2]) ** 2) / 1500 ** 2)      # (thicker here, thinner there; none in front of the sun)
+        c = at(big, [x / 260, y / 260]) * 0.22 + cov - 0.9 * np.exp(-((x - mid[0]) ** 2 + (y - mid[2]) ** 2) / 1500 ** 2) - 0.55 * np.clip((s - 7000) / 26000, 0, 1) ** 0.7      # (thicker here, thinner there; none in front of the sun; and fewer a long way off, or they'd stand in rows along the bottom)
         p = [(x + ax) / CELL, (y + ay) / CELL, np.clip(z * NZ - 0.5, 0, NZ - 1)]; q = at(D, p); de = np.clip(q + c * (q > 0.001), 0, 1.0); st = np.minimum(DEEP / n / up, 700.0); a = 1 - np.exp(-de * EXT * st); o = at(sh, p) * np.clip(1 + c, 0.1, 1.3)
-        sun = 4 * math.pi * (ph[0] * np.exp(-o) + 0.55 * ph[1] * np.exp(-o * 0.32) + 0.34 * ph[2] * np.exp(-o * 0.08)); S += t * a * sun; K += t * a * (0.45 + 0.55 * z); t *= 1 - a
+        sun = 4 * math.pi * (ph[0] * np.exp(-o) + 0.55 * ph[1] * np.exp(-o * 0.32) + 0.62 * ph[2] * np.exp(-o * 0.07)); S += t * a * sun; K += t * a * (0.45 + 0.55 * z); t *= 1 - a
     return t, S, K, dist(BASE)
 def streaks(d):
     """thin ice, high up: combed out by the wind"""
@@ -60,13 +60,13 @@ def streaks(d):
     a = at(n1, [u / 150 + w1 * 0.4, v / 34 + w1]); b = at(n2, [u / 420, v / 300]); o = np.clip(0.30 + 0.30 * a + 0.26 * b, 0, 1.6) ** 1.5; return 1 - np.exp(-o * 0.34 / np.maximum(up, 0.16) * 0.55)
 def sky(w, h, cov=0.0):
     d = ways(w, h); o = air(d); mu = d @ SUN; ang = np.degrees(np.arccos(np.clip(mu, -1, 1))); k = 1.0 / np.median(o[-1 - h // 3]); o = o * k
-    up = np.maximum(d[..., 1], 0); sunc = np.array([1.0, 0.905, 0.76]); SUNL = 2.3; sky0 = np.array([0.62, 0.78, 1.0]) * 0.62      # (how bright the sun is on the clouds, and the sky behind them on their other side)
-    haze = np.array([0.93, 0.96, 1.0]) * 1.42 + np.array([1.0, 0.86, 0.66]) * (0.55 * np.exp(-ang / 38) + 0.9 * np.exp(-ang / 11))[..., None]
-    y = (o @ np.array([0.25, 0.6, 0.15]))[..., None]; o = (o * 0.80 + y * 0.20) * np.array([1.0, 1.02, 1.02]); hz = np.exp(-up / 0.10)[..., None] * 0.86; o = o * (1 - hz) + haze * hz
+    up = np.maximum(d[..., 1], 0); sunc = np.array([1.0, 0.905, 0.76]); SUNL = 2.3; sky0 = np.array([0.66, 0.80, 1.0]) * 0.85      # (how bright the sun is on the clouds, and the sky behind them on their other side)
+    haze = np.array([0.74, 0.88, 1.0]) * 1.46 + np.array([1.0, 0.86, 0.66]) * (0.55 * np.exp(-ang / 38) + 0.9 * np.exp(-ang / 11))[..., None]
+    y = (o @ np.array([0.25, 0.6, 0.15]))[..., None]; o = (o * 0.88 + y * 0.12) * np.array([1.0, 1.03, 1.03]) * 1.45 + np.array([0.03, 0.045, 0.06]); hz = np.exp(-up / 0.085)[..., None] * 0.80; o = o * (1 - hz) + haze * hz
     # (the glow round the sun, through the haze and the thin ice; the sun itself's a soft small disc too bright to look at)
     glow = 0.9 * np.exp(-ang / 13) + 2.6 * np.exp(-(ang / 4.2)) + 26 * np.exp(-(ang / 1.35) ** 2) ; o = o + glow[..., None] * np.array([1.0, 0.90, 0.72])
     s = streaks(d)[..., None]; o = o * (1 - s) + s * (np.array([0.93, 0.96, 1.0]) * 0.95 + sunc * (1.3 * np.exp(-ang / 16) + 0.25)[..., None]) + s * 9 * np.exp(-(ang / 2.0) ** 2)[..., None] * sunc
-    t, S, K, far = clouds(d, cov); lit = S[..., None] * sunc * SUNL * 0.32 + K[..., None] * sky0 * 1.25; f = np.exp(-far / 30000)[..., None]; c = lit * f + (1 - t)[..., None] * haze * (1 - f); T = t[..., None]; T = np.where(d[..., 1:2] < 0.0, 1.0, T); o = o * T + c
+    t, S, K, far = clouds(d, cov); lit = S[..., None] * sunc * SUNL * 0.62 + K[..., None] * sky0 * 1.25; f = np.exp(-far / 22000)[..., None]; c = lit * f + (1 - t)[..., None] * haze * (1 - f); T = t[..., None]; T = np.where(d[..., 1:2] < 0.0, 1.0, T); o = o * T + c
     lo = np.clip((d[..., 1:2] - 0.004) / 0.035, 0, 1); lo = lo * lo * (3 - 2 * lo); g = (haze * 0.97); return o * lo + g * (1 - lo), t      # (under the horizon: haze)
 def seen(o, ex=0.62):      # (as a camera has it: gently rolled off at the top, so the glow goes to white without an edge)
     x = np.maximum(o, 0) * ex; m = x.max(-1, keepdims=True); y = x * (1 + x / 7.5 ** 2) / (1 + x * 0.62); m2 = m * (1 + m / 7.5 ** 2) / (1 + m * 0.62); y = 0.55 * y + 0.45 * x / np.maximum(m, 1e-6) * m2; y = np.clip(y, 0, 1); return np.where(y < 0.0031308, y * 12.92, 1.055 * y ** (1 / 2.4) - 0.055)
