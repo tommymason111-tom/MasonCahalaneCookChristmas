@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { letGoAfterUpload } from './letgo.js';
 import { step, onLeave } from './pace.js';
+import { drawOrder, byDepth } from './nearest.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const regrouped = new Map();      // geometry uuid + which material each part uses -> the rearranged copy (shared)
@@ -226,6 +227,9 @@ export function settleMaterials(root) {
     o.material = Array.isArray(o.material) ? o.material.map(m => sameFor(m, o)) : sameFor(o.material, o);
     for (const m of [].concat(o.material)) if (m && m.transparent && m.side === THREE.DoubleSide) m.forceSinglePass = true; }
 }
+// (a lot drawn as one, put in order nearest first by three.js: the same order, out of lists that are kept)
+{ const P = THREE.BatchedMesh.prototype, was = P.onBeforeRender; let through = false; const sorts = (l) => byDepth(l, through);
+  if (was && !P.keptSort) { P.keptSort = true; P.onBeforeRender = function (r, scene, cam, geo, m, group) { through = m.transparent; const own = this.customSort; if (own === null) this.customSort = sorts; was.call(this, r, scene, cam, geo, m, group); if (own === null) this.customSort = null; }; } }
 // ...and the solid things are drawn shader by shader (they were in the order their materials were made, so the shader kept
 // changing back and forth). They hide each other by depth, so the order can't be seen
 export function sortByShader(renderer) {
@@ -234,4 +238,7 @@ export function sortByShader(renderer) {
   const kind = (o) => o.isInstancedMesh ? 1 : o.isBatchedMesh ? 2 : o.isSkinnedMesh ? 3 : 0;
   renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.material.__shader ?? rank(a.material)) - (b.material.__shader ?? rank(b.material)) || a.material.id - b.material.id || kind(a.object) - kind(b.object) || (a.z < b.z ? -1 : a.z > b.z ? 1 : a.id - b.id));      // (1 or -1, not how much further: a number with a point in it was made and thrown away for every pair)
   renderer.setTransparentSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.z < b.z ? 1 : a.z > b.z ? -1 : a.id - b.id));      // (three.js's own order, asked the same way)
+  // (and the sorting itself out of lists that are kept: nearest.js. The two above are for if a newer three.js keeps its lists somewhere else)
+  const LS = renderer.renderLists, get = LS && LS.get; if (!get) return; const solid = function () { drawOrder(this, false, rank, kind); return this; }, clear = function () { drawOrder(this, true); return this; };
+  LS.get = function (scene, deep) { const l = get.call(this, scene, deep); if (!l.kept && l.opaque && l.transparent && l.transmissive) { l.kept = true; l.opaque.sort = solid; l.transmissive.sort = l.transparent.sort = clear; } return l; };
 }
