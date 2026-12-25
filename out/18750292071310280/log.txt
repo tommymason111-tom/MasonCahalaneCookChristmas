@@ -1,0 +1,10 @@
+SB1p2 35s {"Z":{"lounge":[4.07,9.12,-5.06,2.86],"kitchen":[0.03,4.07,-5.06,2.86],"hall":[-4.31,0.03,-2.86,0.15],"corridor":[-0.72,1.03,0.15,2.86],"bathroom":[-4.31,-0.72,0.15,2.86],"redBedroom":[-9.4,-4.31,-5.06,-1.1],"ensuite":[-4.31,-0.81,-5.06,-1.1],"yellowBedroom":[-9.4,-4.31,-1.1,2.86],"bedrooms":[-9.4,-4.31,-5.06,2.86],"deck":[-4.73,11.72,-5.82,5.37],"garden":[-14.4,13.72,-13.1,-5.06],"lawn":[-6.15,10.15,-13,-7.71],"sheds":[-9.7,-7.45,-12.98,-9.28],"drive":[-14,-9.42,-13.1,7.5],"green":[-13.4,24.6,-20.4,-14.5],"front":[-9.42,11.82,5.37,7.5],"road":[-27,52.7,7.5,13]},"q":"medium","build":"medium"}
+SB1p2 47s d1 draws 241 triangles 931937
+SB1p2 50s h1 draws 209 triangles 629986
+SB1p2 52s h2 draws 190 triangles 800192
+SB1p2 54s b1 draws 197 triangles 651895
+SB1p2 56s r1 draws 161 triangles 486535
+SB1p2 59s r2 draws 185 triangles 629293
+SB1p2 61s y1 draws 172 triangles 522926
+SB1p2 61s memory {"geometries":430,"textures":242}
+SB1p2 61s PROBLEMS 2 warning sharper: strips could not be checked
