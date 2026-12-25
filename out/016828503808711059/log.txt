@@ -1,2 +1,5 @@
 lg2_p10qcn 21s SAYS sharper: strips could not be checked
 lg2_p10qcn 45s guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"npc":true,"phase":"stolen"}
+lg2_p10qcn 63s club {"on":["olive idle 1.0 1.9m","marge idle 1.0 3.1m","clive walk 1.0 7.9m","cyril idle 1.0 8.4m","queenie idle 1.0 9.4m","norman idle 1.0 10.9m"],"club":"here"}
+lg2_p10qcn 71s club BEFORE: nothing going on ORDINARY 12.3 | 95th 18 99th 20 MOST 20.6 | 171 pictures | over 8 more than ordinary 1 | garbage: 2 stops over 1 ms, most 2.3, 4.5 in all, 0.03 a picture
+lg2_p10qcn 71s club BEFORE: nothing going on by shot (most, without garbage): : 20.6 (20.6)
