@@ -1,0 +1,2 @@
+wSame2 10s SAYS sharper: strips could not be checked
+wSame2 78s {"where":"wave","out":"on/on/7","waited":45,"best":[1240,1.6,334],"far":[15,7,3],"walls":{"done":true,"on":true,"ready":true,"pictures":0,"asked":386,"hid":221},"secs":55}
