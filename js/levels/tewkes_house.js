@@ -17,7 +17,8 @@ import { tileTex } from './kit.js';
 import { part } from '../geo.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { houseDoor } from './tewkes_open.js';
-import { start as startLooks, mouldings, slats, polycarb } from './tewkes_looks.js';
+import { ceiling, ready as finished } from '../finish.js';
+import { start as startLooks, mouldings, slats, polycarb, skylight } from './tewkes_looks.js';
 
 // a big heavy door: Sandy Bay's SwingDoor with its own (slower) speed, and a blocker that's there while it's shut and gone once it's open
 export class HeavyDoor extends SwingDoor {
@@ -44,7 +45,7 @@ export async function buildHouse(C) {
   const BRICK = C.mats.BRICK, REND = surf('render', 1.2, TX.renderTex, '#ecebe5'); await step();
   const doorMat = new THREE.MeshLambertMaterial({ map: TX.doorTex() }); await step();
   const blindMat = new THREE.MeshLambertMaterial({ map: TX.blindsTex(), transparent: true, alphaTest: 0.3, side: THREE.DoubleSide });
-  const ceilMat = new THREE.MeshLambertMaterial({ color: 0xf8f7f2, emissive: 0x403e38, side: THREE.DoubleSide });
+  const ceilMat = new THREE.MeshLambertMaterial({ color: 0xf8f7f2, emissive: 0x403e38, side: THREE.DoubleSide }); if (finished()) ceiling(ceilMat);
   await step();
   const glassMat = C.mats.glassMat, frostMat = C.mats.frostMat;
   const frontGlass = new THREE.MeshBasicMaterial({ map: TX.frontGlassTex(), color: 0xc8c8c8 });
@@ -352,7 +353,7 @@ export async function buildHouse(C) {
     k.texBox(0.14, 0.14, GD1 - GD0, XDK, H - 0.07, (GD0 + GD1) / 2, CLAD, { tile: 0.8 });      // (the clad header over Grandad's door: no strip of sky over it)
     k.box(XDK - W + 0.3, 0.12, ZDN - ZPN + 0.25, (W + XDK) / 2, H + 0.06, (ZPN + ZDN) / 2 - 0.05, 0x3a3a3c); k.box(XDK - W + 0.32, 0.16, 0.04, (W + XDK) / 2, H + 0.02, ZPN - 0.13, WHITE); k.box(0.04, 0.16, ZDN - ZPN + 0.25, XDK + 0.16, H + 0.02, (ZPN + ZDN) / 2, WHITE);
     k.box(XDK - W - 0.1, CEIL - H + 0.2, 0.12, (W + XDK) / 2, H - 0.06, ZDN, 0xf4f0e6);
-    { const cx = (W + XDK) / 2, cz = (ZPN + ZDN) / 2; Q.add(new THREE.MeshBasicMaterial({ color: 0xdceaf6 }), 1.2, 0.7, cx, CEIL - 0.004, cz, 0, PI / 2); for (const [w, d, dx, dz] of [[1.3, 0.05, 0, 0.375], [1.3, 0.05, 0, -0.375], [0.05, 0.8, 0.625, 0], [0.05, 0.8, -0.625, 0]]) k.box(w, 0.06, d, cx + dx, CEIL - 0.03, cz + dz, WHITE);
+    { const cx = (W + XDK) / 2, cz = (ZPN + ZDN) / 2; Q.add(skylight(), 1.2, 0.7, cx, CEIL - 0.004, cz, 0, PI / 2); for (const [w, d, dx, dz] of [[1.3, 0.05, 0, 0.375], [1.3, 0.05, 0, -0.375], [0.05, 0.8, 0.625, 0], [0.05, 0.8, -0.625, 0]]) k.box(w, 0.06, d, cx + dx, CEIL - 0.03, cz + dz, WHITE);
       k.box(1.3, 0.1, 0.8, cx, H + 0.16, cz, 0xe8eef2); await step(); k.light(cx, 1.9, cz, 0xe8f2ff, 1.6, 4.5); await step(); }                                              // the roof light
     // GRANDAD'S DOOR: the big white clad door at the deck end of the garden room (he built it). It swings out, slowly (it's heavy),
     // hinged on the fence side, right round flat against the fence; tap it, or grab it in VR. It starts shut

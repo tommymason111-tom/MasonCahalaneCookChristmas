@@ -43,6 +43,11 @@ export function wear(m) { const was = m.onBeforeCompile && Object.prototype.hasO
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n  varying vec4 vFin; uniform sampler2D suP, suT, suB, suC;').replace('#include <normal_fragment_maps>', NORM).replace('#include <envmap_fragment>', SHINE); };
   m.customProgramCacheKey = () => 'finish'; m.userData.solid = true; return m; }      // (solid: it's where it says it is, so it hides what's behind it: occlude.js)
 wear(vcLambert);
+// a ceiling (flat, and no colours of its own shapes): the same rolled plaster as the walls, laid on by where it is
+export function ceiling(m) { m.onBeforeCompile = (sh) => { sh.uniforms.suP = U.suP; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n  varying vec2 vCe;').replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCe = position.xz / 0.6;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n  varying vec2 vCe; uniform sampler2D suP;').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec3 s = texture2D( suP, vCe ).xyz; diffuseColor.rgb *= 0.965 + 0.07 * s.z; s.xy = s.xy * 2.0 - 1.0; normal = normalize( normal + ( viewMatrix[ 0 ].xyz * s.x + viewMatrix[ 2 ].xyz * s.y ) * 1.2 ); }`); };
+  m.customProgramCacheKey = () => 'finish-ceiling'; return m; }
 
 // ---------------------------------------------------------------- a box with its edges rounded over: r metres. The big faces are flat; the light rolls round the edges
 export function eased(w, h, d, r) { const X = w / 2, Y = h / 2, Z = d / 2, P = [], N = [], S = [X, Y, Z];

@@ -74,3 +74,11 @@ export function cabFront(add, w, h, t, [cx, cy, cz], fz, col, panel, { ins = 0.0
   for (const [L, c] of [[F, col], [B, panel], [V, panel]]) { if (!L.length) continue; const q = L.length / 6, pos = new Float32Array(q * 3), nor = new Float32Array(q * 3); for (let i = 0; i < q; i++) for (let j = 0; j < 3; j++) { pos[i * 3 + j] = L[i * 6 + j]; nor[i * 3 + j] = L[i * 6 + 3 + j]; }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); of(COLOURS[col] || 'paint', () => add(G, L === V ? dark(c) : c, [cx, cy, cz], [0, fz > 0 ? 0 : Math.PI, 0])); } }
 const dark = (c) => new THREE.Color(c).multiplyScalar(0.80);      // (down in the joints, where the light doesn't get)
+
+// THE GARDEN ROOM'S ROOF LIGHT: a winter sky a long way over it (so it stays put behind the frame as you walk under), and the pane's own pale edges
+export function skylight() { const m = new THREE.MeshBasicMaterial({ color: 0xffffff }); m.name = 'roof light'; m.defines = { USE_UV: '' }; m.userData.eyeOwn = true;
+  m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n  varying vec3 vSk;').replace('#include <project_vertex>', '#include <project_vertex>\n  vSk = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz - cameraPosition;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n  varying vec3 vSk;').replace('#include <map_fragment>', `
+      { vec2 q = vSk.xz / max( vSk.y, 0.05 ) * 1.6 + vec2( 1.7, 0.4 ); float n = 0.0, a = 0.5; for ( int i = 0; i < 4; i ++ ) { n += a * sin( q.x + 1.3 * sin( q.y * 1.1 + float( i ) ) ) * sin( q.y * 1.2 + 1.7 * sin( q.x * 0.7 + 2.0 * float( i ) ) ); q = mat2( 1.6, 1.2, - 1.2, 1.6 ) * q; a *= 0.5; }
+        vec2 e = smoothstep( vec2( 0.0 ), vec2( 0.03, 0.05 ), min( vUv, 1.0 - vUv ) ); diffuseColor.rgb = mix( vec3( 0.60, 0.76, 0.95 ), vec3( 0.98, 0.98, 0.97 ), smoothstep( - 0.15, 0.45, n ) ) * mix( 0.72, 1.0, e.x * e.y ); }`); };
+  m.customProgramCacheKey = () => 'tewkes-skylight'; return m; }
