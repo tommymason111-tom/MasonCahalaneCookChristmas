@@ -6,8 +6,8 @@ import * as THREE from 'three';
 import { early } from '../../early.js'; import { HABITS } from '../habits.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _c = V(), _d = V(), X = V(1, 0, 0), UP = V(0, 1, 0), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a), LONG = 1.5;
 export const TRICK_MOVES = [
-  { id: 'bang', name: 'BIG BANG', big: true, how: { vr: 'Bring both fists together, quickly', phone: 'Tap BIG BANG', pc: 'Press V' } },
-  { id: 'cracker', name: 'GIANT CRACKER', how: { vr: 'Squeeze by your belt buckle, then hold it out to somebody and pull', phone: 'Tap CRACKER near somebody, then tap again to pull', pc: 'Press B near somebody, then again to pull' } },
+  { id: 'bang', name: 'BIG BANG', key: 'V', big: true, how: { vr: 'Bring both fists together, quickly', phone: 'Tap BIG BANG', pc: 'Press V' } },
+  { id: 'cracker', name: 'GIANT CRACKER', key: 'B', how: { vr: 'Squeeze by your belt buckle, then hold it out to somebody and pull', phone: 'Tap CRACKER near somebody, then tap again to pull', pc: 'Press B near somebody, then again to pull' } },
 ];
 const _q = new THREE.Quaternion(), mix = (r, n, x, y, z, k) => { if (k <= 0.001) return; const p = r.pose[n]; _q.copy(p); r.aim(n, x, y, z); if (k < 0.999) p.copy(_q.slerp(p, k)); };
 // one arm out, holding their end; leaning back on it as it's pulled
