@@ -1,0 +1,4 @@
+await sim(0.5);
+console.log(await ev(() => XM.cast.map(c => { const r = c.rag, g = r.mesh.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, p = g.attributes.position, hi = r.defs.findIndex(d => d.name === 'head'), kH = r.height / 1.68, A = r.defs[hi].a;
+  let part = 0, far = 0, back = 0, full = 0; for (let i = 0; i < p.count; i++) { let w = 0; for (let j = 0; j < 4; j++) if (si.getComponent(i, j) === hi) w += sw.getComponent(i, j); if (!w) continue; const rh = Math.hypot(p.getX(i) - A.x, p.getZ(i) - A.z); if (w > 0.99) full++; else { part++; if (rh > 0.08 * kH) far++; if (p.getZ(i) < A.z - 0.05 * kH && Math.abs(p.getX(i)) > 0.06 * kH) back++; } }
+  return c.id + ' headFull ' + full + ' partial ' + part + ' partialFar ' + far + ' partialBackSide ' + back + ' neckY ' + A.y.toFixed(3); }).join('\n')));

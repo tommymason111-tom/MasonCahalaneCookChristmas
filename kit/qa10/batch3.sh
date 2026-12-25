@@ -1,0 +1,5 @@
+cd /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/qa10
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/wt10 TAG=N13 IDS=sophie SCEN=sit,stride,walk,run,lie timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=sandybay&mode=roam" "" 1280 720 dr.js > N13.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/wt10 TAG=N13_tw IDS=sophie SCEN=tw timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=tewkes&mode=roam" "" 1280 720 dr.js > N13_tw.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/wt10 TAG=CU13 IDS=sophie timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=sandybay&mode=roam" "" 1280 720 cu.js > CU12.log 2>&1
+ROOT=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/wt10 TAG=ST13 IDS=sophie,lisa,joan timeout 1500 node run.cjs "/index.html?go=1&me=tommy&place=sandybay&mode=roam" "" 1280 720 stand.js > ST12.log 2>&1
