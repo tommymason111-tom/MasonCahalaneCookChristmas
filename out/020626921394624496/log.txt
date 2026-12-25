@@ -1,4 +1,12 @@
-s1q 50s in {"on":"tinsel","xr":true}
-s1q 52s a [["swing",[0,2.1,12.6],8.1,true]]
-s1q 62s FAILED page.evaluate: Target crashed 
-s1q 62s PROBLEMS 1 CRASH
+s1q 44s in {"on":"tinsel","xr":true}
+s1q 44s a [["swing",[0,2.1,12.6],8.1,true]]
+s1q 55s a2 ["swing",[0,1,5.6],0.8,true]
+s1q 56s a3 ["swing",[0,1.2,5.6],0.2,true]
+s1q 57s a4 ["swing",[0,1.2,5.6],0.9,true]
+s1q 59s land [false,[0,0,5.6],0]
+s1q 59s b [["swing",[0,2.6,14.7],6.7,true]]
+s1q 60s b2 ["swing",[0,4.2,17.6],6.1,true]
+s1q 61s b3 ["swing",[0,5.4,21],8.2,true]
+s1q 62s b4 ["swing",[0,4.3,29.9],20.3,true]
+s1q 64s land [false,[0.2,-1.5,59],-1.5486515400275056]
+s1q 64s no errors
