@@ -105,3 +105,6 @@ fz_3 74s hotchocolate 7  | There you are: a hot chocolate! | missed null aim doo
 fz_3 74s hotchocolate 7  | There you are: a hot chocolate! | missed null aim door
 fz_3 74s hotchocolate 7  | There you are: a hot chocolate! | missed null aim door
 fz_3 75s hotchocolate 7  | There you are: a hot chocolate! | missed null aim door
+fz_3 75s hotchocolate 7  | There you are: a hot chocolate! | took
+fz_3 75s hotchocolate MADE {"M":false,"done":1,"held":["barDrink_w41",null],"full":0.8,"on":["whip","mallows"],"cubes":0,"worst":23.6,"over40":0,"avg":4.1,"frames":1512}
+fz_3 76s PROBLEMS 1 warning sharper: strips could not be checked
