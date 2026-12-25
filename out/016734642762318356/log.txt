@@ -1,9 +1,0 @@
-d_mk1 23s console sharper: strips could not be checked
-d_mk1 24s console sharper: strips could not be checked
-d_mk1 44s up {"state":"here","ms":22917,"worst":20.5,"over40":0,"head":1.62}
-d_mk1 44s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'kind')
-    at new Make (http://localhost:33025/js/xmas/bar_make.js?v=4d63df6fef:20:263)
-    at Bar.pick (http://localhost:33025/js/xmas/bar.js?v=c8704c3c3c:48:214)
-    at eval (eval at evaluate (:311:30), <anonymous>:1:200)
-    
-d_mk1 44s PROBLEMS 2 warning sharper: strips could not be checked

@@ -1,0 +1,22 @@
+lg2_bp5n 11s SAYS sharper: strips could not be checked
+lg2_bp5n 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo","boards"],"ms":9576}
+lg2_bp5n 33s dream {"phase":"stolen","have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"rpg","driving":false,"club":true,"things":true,"npc":true}
+lg2_bp5n 45s 
+folk ["pam stood -0.3,0.8,-31.8","olive sat 9.9,0.7,3.7","marge sat 10.6,0.7,4.7","clive stood 4.1,0.9,8.5","cyril sat 6.5,0.9,-6","queenie stood 5,0.8,-6.5"]
+bits {"on":true,"n":117,"kinds":{"table":19,"bottle":45,"glass":29,"cup":14,"jar":2,"mat":3,"card":1,"gift":4},"tris":26541,"thin":42,"chairs":41,"ready":41,"none":[],"out":0}
+ok  400 shots from inside stay inside out 0 by the door or far 0
+NOT pistol knocks them over olive cross on them true true down 0 up to 0.96
+ok  ak knocks them over olive cross on them true true down 1 up to 0.96
+ok  shotgun knocks them over clive cross on them true true down 1 up to 1.08
+NOT minigun knocks them over pam cross on them true true down 0 up to 0.81
+ok  raygun knocks them over pam cross on them true true down 1 up to 2.93
+NOT rpg: somebody to shoot at
+ok  everybody up again 0.0 s []
+said ["olive: Joan and me tried to find somebody a boyfriend last week. He was a lamp post in a hat. Lovely posture.","marge: SHHH!","marge: Put Olive DOWN! In the correct PLACE!","marge: Put Olive DOWN! In the correct PLACE!","cyril: Not me. I've only had the one.","queenie: That's not the coffee machine again?","marge: Put Clive DOWN! In the correct PLACE!","pam: No! No fireworks! That's against the rules!","pam: Ooh! My sit-upon!"]
+counted for the police 0 ,, ,,
+ok  nobody in the family can be hit 8 looked at
+ok  a bang at Nan's does nothing to them ["idle","idle","walk","walk","idle","idle","idle","idle"]
+7 ok, 3 not ["pistol knocks them over","minigun knocks them over","rpg: somebody to shoot at"]
+SAID Forward to go, back to stop, sideways to steer / Hold SWAP for the weapon wheel: all six guns are in it
+lg2_bp5n 45s errors 0
+lg2_bp5n 45s PROBLEMS 1 warning sharper: strips could not be checked
