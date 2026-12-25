@@ -7,3 +7,13 @@ rk2 10s   says 9.5 park, the far view Error: called off
     at step (http://localhost:32871/js/pace.js?v=196c22db0b:29:73)
     at async Park.distance (http://localhost:32871/js/levels/park.js?v=ac9242861c:1
 rk2 12s last card at 12.2 s, 59.6 MB
+rk2 44s chip: {"links":148,"mb":347,"busy":19.1,"behind":1.9} ready ext false
+rk2 44s IN after 31.7 s, 143.7 MB
+rk2 44s steps menu-done -5.2, models-in -5.1, hall -5.0, hall-made -4.0, hall-hands -0.8, hall-up -0.1, vr-click 0.0, vr-session 0.0, hall-all 0.2, level 0.9, go 3.7, level 6.6, level 11.7, atlas 14.2, spawns 14.3, photos 14.3, light 15.3, warmup 15.3, warm-tex 24.6, warm-refl 26.8, warm-geo 26.8, warm-frame 28.4, ready 28.4, family 28.4, in-joan 28.4, in-lisa 28.6, in-tommy 28.8, in-charli 28.9, in-paul 29.0, in-michael 29.1, in-sophie 29.3, in-jimmy 29.4, photos-late 29.6, details 29.6, all-in 29.6, ready 29.6, left-done 32.6, walls 32.7, sent 33.7, rehearsed 35.8, vr-frame 35.8
+rk2 44s still coming: http://localhost:32871/assets/family/astc/charli.hi.tex, //localhost:32871/js/xmas/extras/telly_shows.js?v=db0222274b
+rk2 46s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning park, the far view Error: called off
+    at CALLED_OFF (http://localhost:32871/js/pace.js?v=196c22db0b:24:43)
+    at step (http://localhost:32871/js/pace.js?v=196c22db0b:29:73)
+    at async Park.distance (http://localhos
