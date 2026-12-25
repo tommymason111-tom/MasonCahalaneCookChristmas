@@ -1,0 +1,17 @@
+poolring 40s {"me":true,"view":true,"d":0.582500000000004,"button":true}
+poolring 41s ok {"h":0,"off":0,"hit":0,"rings":0,"len":0.318,"fade":0.15}
+poolring 41s ok {"h":0,"off":0.35,"hit":0,"rings":0,"len":0.197,"fade":0.15}
+poolring 41s ok {"h":1,"off":0,"hit":0,"rings":0,"len":0.318,"fade":0.15}
+poolring 41s ok {"h":1,"off":0.35,"hit":0,"rings":0,"len":0.321,"fade":0.15}
+poolring 41s ok {"h":2,"off":0,"hit":0,"rings":0,"len":0.318,"fade":0.15}
+poolring 41s ok {"h":2,"off":0.35,"hit":0,"rings":0,"len":0.321,"fade":0.15}
+poolring 41s ok {"h":3,"off":0,"hit":0,"rings":0,"len":0.318,"fade":0.15}
+poolring 41s ok {"h":3,"off":0.35,"hit":0,"rings":0,"len":0.197,"fade":0.15}
+poolring 41s ok {"h":4,"off":0,"hit":0,"rings":0,"len":0.332,"fade":0.15}
+poolring 41s ok {"h":4,"off":0.35,"hit":0,"rings":0,"len":0.353,"fade":0.15}
+poolring 41s ok {"h":5,"off":0,"hit":0,"rings":0,"len":0.332,"fade":0.15}
+poolring 41s ok {"h":5,"off":0.35,"hit":0,"rings":0,"len":0.353,"fade":0.15}
+poolring 48s pic ring
+poolring 49s pic ringtop
+poolring 49s errs 0
+poolring 49s no errors
