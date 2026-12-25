@@ -1,0 +1,157 @@
+f1p 15s SAYS sharper: strips could not be checked
+f1p 16s SAYS sharper: strips could not be checked
+f1p 19s in [true,false,"[\"left:\",\"right:\"]"]
+f1p 19s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 19s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 19s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 19s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
+f1p 20s SAYS SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+f1p 20s CON SIM TypeError: The provided float value is non-finite.
+    at setListener (http://localhost:42397/js/audio.js?v=6c71af57c8:95:17)
+    at frame (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:1051:3)
+    at Object.sim (http://localhost:42397/js/xmas/main.js?v=2728a3c3bb:418:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/th
