@@ -1,1 +1,4 @@
 csh6 9s SAYS sharper: strips could not be checked
+csh6 86s made walls true
+csh6 86s walls-sandybay 297 kB
+csh6 86s PROBLEMS 1 warning sharper: strips could not be checked
