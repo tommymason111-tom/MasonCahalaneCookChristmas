@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { swing } from './swing.js';
 const V = () => new THREE.Vector3(), _p = V(), _l = V(), _s = V(), _d = V(), _a = V(), _sh = V(), _hv = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix3(), _i = new THREE.Matrix4();
 // (how fast it has to be, metres a second, for how far off the outside of them the middle of your hand is as it goes by)
-const AT = [[0.05, 0.95], [0.07, 1.6], [0.12, 2], [0.2, 2.4], [0.27, 3]], FAR = AT[4][0], IN = 0.11, LATE = 0.05, TOP = 2.8, HUG = 2.6;      // (IN: how far inside them it'd stop, to be a hit. TOP: this quick a moment ago, and it's a hit though it's pulled. HUG: quicker than anybody hugs)
+const AT = [[0.05, 0.95], [0.07, 1.6], [0.12, 2], [0.2, 2.4], [0.27, 3]], FAR = AT[4][0], IN = 0.13, LATE = 0.06, TOP = 1.9, HUG = 2.6;      // (IN: how far inside them it'd stop, to be a hit. TOP: this quick a moment ago, and it's a hit though it's pulled. HUG: quicker than anybody hugs)
 const need = (g) => { if (g <= AT[0][0]) return AT[0][1]; for (let i = 1; i < AT.length; i++) if (g <= AT[i][0]) { const a = AT[i - 1], b = AT[i]; return a[1] + (b[1] - a[1]) * (g - a[0]) / (b[0] - a[0]); } return 1e9; };
 // how far a point is off the outside of one of their bits: a ball (the head), a box (the chest, the hips), or a stick with round ends (arms and legs)
 function off(p, at) {
@@ -27,7 +27,7 @@ export function nearest(c, at, k = 1) { near.p = null; near.g = 9; for (const p 
 
 export class Clout {
   // o: { everyone(), leave(c, h): not them (Nan, in Nan's Hangry; whoever's hand you're shaking), hit(c, part, at, vel, speed, h) -> did it land? }
-  constructor(player, o) { this.p = player; this.o = o; this.t = 0; this.me = { at: V(), was: V(), yaw: 0, vx: 0, vz: 0, w: 0, on: false }; this.all = player.hands.map(() => ({ was: V(), at: V(), on: false, busy: 0, lost: 0, v: 0, who: null, g0: 0, over: 0, top: 0, stop: 9, inG: null, inL: 0, shut: 0, by: null, byT: 0, rest: null, inn: V(), inW: null, inT: 0 })); }
+  constructor(player, o) { this.p = player; this.o = o; this.t = 0; this.me = { at: V(), was: V(), yaw: 0, vx: 0, vz: 0, w: 0, on: false }; this.all = player.hands.map(() => ({ was: V(), at: V(), on: false, busy: 0, lost: 0, v: 0, who: null, g0: 0, over: 0, top: 0, topT: 0, stop: 9, inG: null, inL: 0, shut: 0, by: null, byT: 0, rest: null, inn: V(), inW: null, inT: 0 })); }
   // how fast you're moving yourself, in your own room: stepping, and turning round
   self(dt) { const M = this.me, c = this.p.camera; _p.set(0, 0, -1).applyQuaternion(c.quaternion); const y = Math.atan2(_p.x, _p.z), k = Math.min(1, dt * 22); if (M.on && dt > 0 && dt < 0.2) { let w = y - M.yaw; if (w > Math.PI) w -= Math.PI * 2; else if (w < -Math.PI) w += Math.PI * 2; M.w += (w / dt - M.w) * k; M.vx += ((c.position.x - M.was.x) / dt - M.vx) * k; M.vz += ((c.position.z - M.was.z) / dt - M.vz) * k; } else M.w = M.vx = M.vz = 0; M.on = true; M.yaw = y; M.was.copy(c.position); }
   // the grip's gone down: is this a punch on its way to somebody? (then nobody's picked up, and it lands)
@@ -42,9 +42,9 @@ export class Clout {
       // what your hand's doing that you're not: your steps and your turning round taken off (only so far off, for somebody who throws all of themselves into it)
       // (over the last three pictures, as well as swing.js's five: a jab's over in a tenth of a second. Never only the last one: they don't come evenly)
       const rx = S.at.x - p.camera.position.x, rz = S.at.z - p.camera.position.z, l = sw.p.length, a = sw.p[(sw.i + l - 1) % l], b = sw.p[(sw.i + l - 4) % l], d3 = sw.t[(sw.i + l - 1) % l] - sw.t[(sw.i + l - 4) % l], ok = d3 > 0.005 && d3 < 0.3;
-      if (S.at.distanceToSquared(S.was) > 0.09) S.lost = S.busy = t + 0.14, S.top = 0;      // (gone and come back somewhere else in one picture: the headset lost sight of it for a moment. Not a swing)
+      if (S.at.distanceToSquared(S.was) > 0.09) S.lost = S.busy = t + 0.14;      // (gone and come back somewhere else in one picture: the headset lost sight of it for a moment. Not a swing)
       if (ok) _hv.subVectors(a, b).multiplyScalar(1 / d3); else _hv.set(0, 0, 0); const all = Math.max(sw.speed, Math.min(_hv.length(), sw.speed * 1.5)); _hv.x -= M.vx + M.w * rz; _hv.z -= M.vz - M.w * rx; const own = _hv.length(), v = Math.max(Math.min(all, own * 1.15), all - 1.1); S.v = v;
-      S.top = Math.max(v, S.top - dt * (S.top > 1 ? S.top * 2.2 : 3)); S.shut = h.sq || h.sel ? S.shut + dt : 0;      // (top: the quickest it's been, forgotten over a quarter of a second or so)
+      if (S.lost > t) S.top = 0; else if (v > S.top || t - S.topT > 0.25) { S.top = v; S.topT = t; } S.shut = h.sq || h.sel ? S.shut + dt : 0;      // (top: the quickest it's been in the last quarter of a second)
       // (slowing down like that, how much further before it's stopped? From the last two pictures' worth against the two before)
       const i0 = (sw.i + l - 1) % l, i1 = (sw.i + l - 3) % l, i2 = (sw.i + l - 5) % l, d1 = sw.t[i0] - sw.t[i1], d2 = sw.t[i1] - sw.t[i2]; S.stop = 9; if (d1 > 0.005 && d2 > 0.005 && d1 + d2 < 0.3) { const v1 = sw.p[i0].distanceTo(sw.p[i1]) / d1, off = (sw.p[i1].distanceTo(sw.p[i2]) / d2 - v1) * 2 / (d1 + d2); if (off > 0.5) { const w = Math.max(0, v1 - off * d1 / 2); S.stop = w * w / (2 * off); } }
       if (v > 0.6 || S.who || t - S.byT < 0.5) this.path(h, S, v, sw, rig, t); S.was.copy(S.at);
@@ -66,7 +66,7 @@ export class Clout {
       const quick = S.top >= TOP && g <= 0.16; if (v < need(g) * (quick ? 0.55 : 1)) continue;
       if (g <= 0.05) { if (S.inG !== c) { S.inG = c; S.inL = 0; } S.inL += len; if (!(quick || v > 2.4) && (S.inL < LATE || S.stop < IN * (S.shut > 0.12 ? 0.6 : 1) + g)) continue; }      // (it's there: and, if it's a slow one, it has been for a couple of pictures)
       else if (to > 0.5 && v < 3.2 && S.stop > g + 0.02) continue;      // (not yet, but it's on its way in: see where it's stopping when it gets there)
-      else if ((g > 0.14 && to < 0.45) || (v < S.top * 0.76 && !quick)) continue;      // (going by, or pulled just short of them)
+      else if ((g > 0.14 && to < 0.45) || (v < S.top * 0.76 && !quick) || (v < 2.4 && !quick && S.stop < 0.3)) continue;      // (going by, or pulled just short of them)
       if (g < bg) { bg = g; who = c; part = q; } }
     if (!who || (S.busy > t && (v < 2.6 || S.lost > t)) || (v < HUG && this.all.some(q => q !== S && q.on && q.by === who && t - q.byT < 0.25 && q.v > 0.35))) return;
     S.inW = S.inG = null; p.rig.localToWorld(_p.copy(S.at)); const u = Math.max(1.55, sw.speed); _hv.copy(sw.speed > 0.5 ? sw.vel : _d).setLength(u);
