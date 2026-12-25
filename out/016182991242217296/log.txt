@@ -1,1 +1,3 @@
 l1_road_raygun 12s SAYS sharper: strips could not be checked
+l1_road_raygun 600s FAILED page.evaluate: Target page, context or browser has been closed
+l1_road_raygun 600s PROBLEMS 1 warning sharper: strips could not be checked
