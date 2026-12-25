@@ -1,4 +1,0 @@
-BWL2 39s getting winnie
-BWL2 42s shot hands up, paper
-BWL2 51s {"got":{},"ready":true,"nav":1.600000023841858,"start":true,"err":"EncodingError: The source image cannot be decoded."}
-BWL2 51s no errors
