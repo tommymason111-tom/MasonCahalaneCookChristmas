@@ -6,7 +6,7 @@
 //   glow(k)             how lit up it is, 0 to 1 (the rays on the sun one's chest come on one after another, from the middle out)       spin(hand, speed)   the reels on the swinger's wrists: turns a second
 //   badge(id), pic(id, move)   for the wrist card and the buttons      trunk(H)   the trunk and its rail (trunk.js puts it in the house)
 import * as THREE from 'three';
-import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { canAstc } from '../../famtex.js'; import { onLeave, step } from '../../pace.js';
+import { fetch } from '../../line.js'; import { unzip } from '../../sharper.js'; import { canAstc } from '../../famtex.js'; import { onLeave } from '../../pace.js';
 import { sum, sumNow } from './suit_work.js'; import { WHO, ORDER } from './who.js'; import { badge as drawBadge } from './badges.js'; import { movepic } from './movepics.js'; import { ends } from './cloth.js';
 
 const V3 = THREE.Vector3, BASE = new URL('../../../assets/suits/', import.meta.url).href, FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, SETS = new Map(), PACKED = true /* assets/suits/<id>.tex: an eighth of the room on the chip that the plain pictures take (tools/suits/pack.py) */, CH = 2, PTS = 8, _q = new THREE.Quaternion();
@@ -141,10 +141,10 @@ export default class Suit {
   drop(id) { const p = SETS.get(id); this.have.delete(id); SETS.delete(id); if (p) setTimeout(() => p.then(drop, () => {}), 700); }
   // (its shaders are made and its pictures sent now, on a stand-in for each way it's worn: nothing's left for when it goes on. His own hands and sleeves first; rest(): the whole of him, for the mirrors)
   async fit(S) {
-    const H = this.H, turn = () => (H.hurry ? H.turn() : step()), G = new THREE.Group(), L = [], B = S.J.bare; G.name = 'suit: ahead'; G.add(new THREE.Mesh(S.armL || new THREE.BoxGeometry(0.1, 0.1, 0.1), S.mats.arm)); if (S.armR) G.add(new THREE.Mesh(S.armR, S.mats.arm)); this.hands((s, model) => L.push([s, model]));
+    const H = this.H, G = new THREE.Group(), L = [], B = S.J.bare; G.name = 'suit: ahead'; G.add(new THREE.Mesh(S.armL || new THREE.BoxGeometry(0.1, 0.1, 0.1), S.mats.arm)); if (S.armR) G.add(new THREE.Mesh(S.armR, S.mats.arm)); this.hands((s, model) => L.push([s, model]));
     for (const [s, model] of L) {
       const m = skinOf(model), D = model.userData.suited; if (!m) continue; this.bones = m; if (B && !(B.big > 1) && !B.skin) continue;
-      await H.turn(); if (H.dead) return; const own = { geometry: D ? D.geo : m.geometry, material: D ? D.mat : m.material, skeleton: m.skeleton }, k = new THREE.SkinnedMesh(B ? B.big > 1 ? await strongMade(S, s, own) : own.geometry : await soon(gloveMade(S, s, own.geometry), turn), B ? skinFor(S, s, own) : S.mats.hand); k.bind(m.skeleton, m.bindMatrix); G.add(k); }
+      await H.turn(); if (H.dead) return; const own = { geometry: D ? D.geo : m.geometry, material: D ? D.mat : m.material, skeleton: m.skeleton }, k = new THREE.SkinnedMesh(B ? B.big > 1 ? await strongMade(S, s, own) : own.geometry : await soon(gloveMade(S, s, own.geometry), H.bite), B ? skinFor(S, s, own) : S.mats.hand); k.bind(m.skeleton, m.bindMatrix); G.add(k); }
     lap(S.id + ' hands made'); await H.ready(G); G.clear(); }
   async rest(id) { const S = this.have.get(id), m = this.bones; if (!S || !m || S.rested || this.H.dead) return; S.rested = true; const G = new THREE.Group(), b = new THREE.SkinnedMesh(S.body, S.mats.body); b.bind(m.skeleton, m.bindMatrix); b.receiveShadow = b.castShadow = true; G.add(b); await this.H.ready(G); G.clear(); }
   // (not made yet? Then it goes on the moment it is: hero.js came())
