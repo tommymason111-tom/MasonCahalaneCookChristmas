@@ -33,7 +33,15 @@ const next = () => {
   const w = wait.shift(); far++; w.go().finally(() => { far--; next(); }); };
 export function job(fn, rank = 5, u = '') { return new Promise((done, no) => { const w = { rank, u, n: n++, go: () => Promise.resolve().then(fn).then(done, no) }; let i = wait.length; while (i && (wait[i - 1].rank > rank)) i--; wait.splice(i, 0, w); if (!soon) { soon = true; queueMicrotask(() => { soon = false; next(); }); } }); }      // (once everything asked for in the same breath has been: the first of them isn't always the one that matters)
 const web = globalThis.fetch.bind(globalThis);
-export const now = async (url, how) => { const r = await web(url, how); if (!r.ok) return r; return new Response(await r.blob(), { status: r.status, headers: r.headers }); };
+// (a headset: one that's gone quiet for seven seconds, before it answers or half way through, is given up on, and whoever wanted it asks again. It used to be waited for for ever, with you stood in
+// the hallway. The seconds are counted one by one, so a moment when the page itself was busy isn't held against it. came(): how much has come down so far, in pieces: is anything still moving?)
+const WATCH = /OculusBrowser|Quest/i.test((globalThis.navigator || {}).userAgent || '') && typeof TransformStream !== 'undefined'; let pieces = 0; export const came = () => pieces;
+export const now = async (url, how) => {
+  if (!WATCH) { const r = await web(url, how); if (!r.ok) return r; return new Response(await r.blob(), { status: r.status, headers: r.headers }); }
+  const c = new AbortController(); let quiet = 0, end; const more = () => { quiet = 0; pieces++; }, stop = new Promise((_, no) => { end = setInterval(() => { if (document.hidden || ++quiet < 7) return; console.warn('gave up on ' + String(url).split('/').pop()); no(new Error('gone quiet: ' + url)); c.abort(); }, 1000); });
+  const all = (async () => { const r = await web(url, { ...how, signal: c.signal }); more(); if (!r.ok || !r.body) return r;
+    const b = await new Response(r.body.pipeThrough(new TransformStream({ transform(x, o) { more(); o.enqueue(x); } })), { headers: r.headers }).blob(); return new Response(b, { status: r.status, headers: r.headers }); })();
+  all.catch(() => {}); try { return await Promise.race([all, stop]); } finally { clearInterval(end); } };
 export const fetch = (url, how) => job(() => now(url, how), rankOf(String(url)), String(url));
 export function hurry(on) { held = on ? performance.now() + 30000 : 0; if (tm) { clearTimeout(tm); tm = 0; } next(); }      // (never for longer than half a minute, whatever goes wrong)
 
