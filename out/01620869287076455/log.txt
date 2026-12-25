@@ -1,5 +1,0 @@
-r3_a 50s FAILED page.evaluate: TypeError: Failed to execute 'setTargetAtTime' on 'AudioParam': The provided float value is non-finite.
-    at Noise.set (http://localhost:43765/js/xmas/drive.js?v=55a4826a76:85:555)
-    at Driving.update (http://localhost:43765/js/xmas/drive.js?v=55a4826a76:217:549)
-    at frame (htt
-r3_a 50s no errors
