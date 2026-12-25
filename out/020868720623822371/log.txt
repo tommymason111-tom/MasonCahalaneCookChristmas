@@ -1,0 +1,32 @@
+SKYp3 40s in mighty xr true
+SKYp3 41s stood {"pos":[2,0,-10.36],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":21,"rig":0,"rot":[0,0]} {"ms":3.73,"most":7.5,"n":144}
+SKYp3 42s one fist {"pos":[0.83,0.77,-9.92],"sp":4.47,"under":0.73,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":0.77,"rot":[0,0]} {"ms":3.96,"most":11,"n":58}
+SKYp3 43s one fist {"pos":[-4,3.8,-8.11],"sp":9.91,"under":3.72,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":3.8,"rot":[0,0]} {"ms":3.64,"most":7.1,"n":58}
+SKYp3 43s one fist {"pos":[-12.72,9.25,-4.84],"sp":17.36,"under":9.12,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":21,"rig":9.25,"rot":[0,0]} {"ms":3.76,"most":10.7,"n":58}
+SKYp3 44s one fist {"pos":[-26.89,18.1,0.48],"sp":25.75,"under":13.73,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":20,"rig":18.1,"rot":[0,0]} {"ms":3.74,"most":7.5,"n":58}
+SKYp3 44s one fist {"pos":[-45.42,29.69,7.42],"sp":29.99,"under":29.47,"air":"fly","on":true,"two":false,"hov":false,"gr":false,"sq":22,"rig":29.69,"rot":[0,0]} {"ms":3.89,"most":6.7,"n":58}
+SKYp3 50s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/e_quest_mighty_fly1.jpg
+SKYp3 50s flat out {"pos":[-61.77,34.59,13.56],"sp":33.74,"under":34.56,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":23,"rig":34.59,"rot":[0,0]} {"ms":4.46,"most":6.9,"n":43}
+SKYp3 51s flat out {"pos":[-84.61,35.23,22.12],"sp":47.48,"under":30.8,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":25,"rig":35.23,"rot":[0,0]} {"ms":3.52,"most":10.4,"n":43}
+SKYp3 51s flat out {"pos":[-115.44,36,33.68],"sp":62.5,"under":35.98,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":23,"rig":36,"rot":[0,0]} {"ms":4.26,"most":19.3,"n":43}
+SKYp3 51s flat out {"pos":[-154.26,36.96,48.24],"sp":75.28,"under":38.65,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":27,"rig":36.96,"rot":[0,0]} {"ms":3.5,"most":4.9,"n":43}
+SKYp3 52s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/e_quest_mighty_flat.jpg
+SKYp3 52s flat out {"pos":[-198.42,38.05,64.8],"sp":80.99,"under":38.02,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":31,"rig":38.05,"rot":[0,0]} {"ms":4.03,"most":11.8,"n":43}
+SKYp3 52s flat out {"pos":[-243.7,39.17,81.78],"sp":81,"under":38.95,"air":"fly","on":true,"two":true,"hov":false,"gr":false,"sq":32,"rig":39.17,"rot":[0,0]} {"ms":3.73,"most":8.8,"n":43}
+SKYp3 53s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/e_quest_mighty_flatdown.jpg
+SKYp3 53s looks 107 0.55 6
+SKYp3 53s faces [[0.02,1,false,false],[0,1,false,false]]
+SKYp3 54s hover? {"pos":[-408.68,43.25,143.65],"sp":50.2,"under":43.24,"air":"fly","on":true,"two":false,"hov":true,"gr":false,"sq":32,"rig":43.25,"rot":[0,0]}
+SKYp3 62s let go: down after 12 {"pos":[-473.05,0,167.78],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":25,"rig":0,"rot":[0,0]}
+SKYp3 62s after {"pos":[-473.05,0,167.78],"sp":0,"under":0,"air":"walk","on":false,"two":false,"hov":false,"gr":true,"sq":25,"rig":0,"rot":[0,0]}
+SKYp3 63s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/e_quest_mighty_down.jpg
+SKYp3 65s round 5.27s 2.92p 2.37p 6.38s 7.56s 8.4s 12.19s 11.53s 11.37s 1.06k 1.05k 4.64s 3.7s 3.19s 2.9s 2.74s 2.74s 2.82s 3.05s 3.45s 4.18s 5.57s 8.89s 1.01k 9.42s 19.55s 11.25s 8.3s 6.79s 5.03s 7.69s 5.29s
+SKYp3 66s eyes 1 solid 5.31 before {"ms":3.09,"most":5.2,"n":72} with {"ms":3.25,"most":7.5,"n":115} beams [2,46,69,0,1]
+SKYp3 74s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/e_quest_mighty_eyes.jpg
+SKYp3 75s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/e_quest_mighty_eyes_after.jpg
+SKYp3 75s at karen person karen 2.03
+SKYp3 76s picture /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../sky/e_quest_mighty_person.jpg
+SKYp3 77s karen idle anim
+SKYp3 77s candles 0
+SKYp3 77s off {"on":null,"own":false,"stride":1,"vis":false,"rig":0}
+SKYp3 77s no errors
