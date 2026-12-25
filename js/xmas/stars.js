@@ -103,8 +103,8 @@ const PEN = { A: [0.86, '0 0 0.40 1 0.80 0 / 0.13 0.33 0.67 0.33'], G: [0.98, '0
 const VERT = `attribute vec3 side, c; attribute vec4 aa; uniform float uT, uPx; uniform vec4 uF[4]; varying vec2 vUv; varying vec3 vC; varying float vKind;
   void main() { vec4 a = vec4(aa.x * 8.0, aa.y * 0.05, aa.z, aa.w * 4.0); int f = int(a.w + 0.5); vec4 F = uF[f]; vKind = a.x; vUv = uv * 2.1; float s = a.y, k = 1.0, lit = F.z;
     if (a.x < 0.5) { k = F.y * (0.7 + 1.2 * lit); }
-    else if (a.x < 1.5) { s = max(s, uPx * 4.5); float on = smoothstep(a.z * 0.7, a.z * 0.7 + 0.3, F.x); k = on * (1.0 + 0.35 * lit) * (0.90 + 0.10 * sin(uT * (0.9 + 1.7 * fract(a.z * 37.0)) + a.z * 60.0)); }
-    else if (a.x < 2.5) { s = max(a.y, uPx * 1.35); float q = a.y / s; k = pow(q, 1.6) * smoothstep(a.z * 0.7, a.z * 0.7 + 0.3, f > 2 ? F.x : F.x * (0.68 + 0.32 * lit)) * (f > 2 ? 1.0 : 0.80 + 0.76 * lit) * (0.78 + 0.22 * sin(uT * (1.3 + 2.4 * fract(a.z * 91.0)) + a.z * 230.0)); }
+    else if (a.x < 1.5) { s = max(f > 2 ? s : s * 1.22, uPx * 4.5); float on = smoothstep(a.z * 0.7, a.z * 0.7 + 0.3, F.x); k = on * (1.0 + 0.35 * lit) * (0.90 + 0.10 * sin(uT * (0.9 + 1.7 * fract(a.z * 37.0)) + a.z * 60.0)); }
+    else if (a.x < 2.5) { s = max(a.y, uPx * 1.35); float q = a.y / s; k = pow(q, 1.6) * smoothstep(a.z * 0.7, a.z * 0.7 + 0.3, f > 2 ? F.x : F.x * (0.68 + 0.32 * lit)) * (f > 2 ? 1.0 : 0.62 + 0.90 * lit) * (0.78 + 0.22 * sin(uT * (1.3 + 2.4 * fract(a.z * 91.0)) + a.z * 230.0)); }
     else if (a.x < 3.5) { s = max(a.y, uPx * 2.6); k = a.y / s * smoothstep(0.0, 0.07, F.y * 1.07 - a.z) * (0.36 + 1.0 * lit); }
     else { s = max(a.y, uPx * 1.5); k = F.w; }
     vC = c * 2.0 * k; if (k < 0.003) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -125,7 +125,7 @@ const inside = (P, x, y) => { let on = false; for (let i = 0, j = P.length - 2; 
 
 // everything's written straight into small whole numbers as it goes (a dot is 36 bytes), and it rests between bits (breathe): nothing's worked out in one long go
 class Ink {
-  constructor() { this.n = this.m = this.room = 0; this.from = []; this.more(68000); }
+  constructor() { this.n = this.m = this.room = 0; this.from = []; this.more(65500); }
   more(room) { const was = this.p ? [this.p, this.s, this.u, this.a, this.c, this.i] : null; this.room = room; this.p = new Int16Array(room * 4); this.s = new Int16Array(room * 4); this.u = new Int16Array(room * 2); this.a = new Uint16Array(room * 4); this.c = new Uint16Array(room * 4); this.i = new Uint32Array(room * 2); if (was) [this.p, this.s, this.u, this.a, this.c, this.i].forEach((q, k) => q.set(was[k])); }
   v(d, x, y, z, u, w, kind, size, t, f, c, b) { const n = this.n; if (n + 8 > this.room) this.more(Math.round(this.room * 1.4)); const i = n * 4, S = 32767, U = 65535; this.p[i] = d.x * S; this.p[i + 1] = d.y * S; this.p[i + 2] = d.z * S; this.s[i] = x / FAR * S; this.s[i + 1] = y / FAR * S; this.s[i + 2] = z / FAR * S; this.u[n * 2] = u / FAR * S; this.u[n * 2 + 1] = w / FAR * S; this.a[i] = kind / 8 * U; this.a[i + 1] = Math.min(1, size / 0.05) * U; this.a[i + 2] = Math.min(1, t) * U; this.a[i + 3] = f / 4 * U; this.c[i] = Math.min(1, c[0] * b / 2) * U; this.c[i + 1] = Math.min(1, c[1] * b / 2) * U; this.c[i + 2] = Math.min(1, c[2] * b / 2) * U; this.n++; return n; }
   tri(a, b, c) { if (this.m + 3 > this.i.length) this.more(Math.round(this.room * 1.4)); this.i[this.m++] = a; this.i[this.m++] = b; this.i[this.m++] = c; }
