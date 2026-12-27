@@ -116,3 +116,85 @@ ct9 281s old pic e2night_room2 near black 10.7% (first time 0.4%), purple 0.0%, 
 ct9 281s old e2night garden 
 ct9 282s old pic e2night_out near black 13.8% (first time 14.0%), purple 0.0%, bright 58
 ct9 282s old e2night worn 309, on the chip 450, never filled 0; files let go of 0, 0 MB: all right
+ct9 290s old e2day dark 0.00, t 0.00
+ct9 290s old e2day light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":50,"told":0,"errs2":0}
+ct9 291s old e2day turn 0 8.6,-3.2
+ct9 292s old pic e2day_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 153
+ct9 293s old e2day turn 1 8.6,-3.2
+ct9 295s old pic e2day_room1 near black 0.2% (first time 0.4%), purple 0.0%, bright 166
+ct9 295s old e2day turn 2 8.6,-3.2
+ct9 297s old pic e2day_room2 near black 0.2% (first time 0.4%), purple 0.0%, bright 167
+ct9 297s old e2day garden 
+ct9 298s old pic e2day_out near black 0.0% (first time 14.0%), purple 0.0%, bright 160
+ct9 298s old e2day worn 380, on the chip 505, never filled 0; files let go of 0, 0 MB: all right
+ct9 311s new hands ok
+ct9 371s new sharp {"strips":0,"whole":21,"soft":0,"why":0,"most":[0,0,0]}
+ct9 371s new first turn 0 8.6,-3.2
+ct9 382s new pic first_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 152
+ct9 382s new first turn 1 8.6,-3.2
+ct9 388s new pic first_room1 near black 0.4% (first time 0.4%), purple 0.0%, bright 166
+ct9 388s new first turn 2 8.6,-3.2
+ct9 392s new pic first_room2 near black 0.3% (first time 0.3%), purple 0.0%, bright 164
+ct9 392s new first turn 3 8.6,-3.2
+ct9 393s new pic first_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 175
+ct9 393s new first garden 
+ct9 395s new pic first_garden near black 0.0% (first time 0.0%), purple 0.0%, bright 169
+ct9 395s new first joan 
+ct9 396s new pic first_joan near black 0.1% (first time 0.1%), purple 0.0%, bright 177
+ct9 396s new first michael 
+ct9 398s new pic first_michael near black 0.1% (first time 0.1%), purple 0.0%, bright 164
+ct9 398s new first charli 
+ct9 399s new pic first_charli near black 1.4% (first time 1.4%), purple 0.0%, bright 167
+ct9 399s new first worn 316, on the chip 471, never filled 0; files let go of 17, 150 MB: all right
+ct9 399s new first light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":6,"told":6,"errs2":0}
+ct9 416s new e1night dark 1.00, t 0.55
+ct9 416s new e1night light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":false,"picBound":true,"volThere":true,"volInPlace":false,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0,"wornMean":0,"shaders":6,"told":0,"errs2":0}
+ct9 417s new e1night turn 0 8.6,-3.2
+ct9 419s new pic e1night_room0 near black 1.2% (first time 0.0%), purple 0.0%, bright 149
+ct9 419s new e1night turn 1 8.6,-3.2
+ct9 422s new pic e1night_room1 near black 22.9% (first time 0.4%), purple 0.0%, bright 118   <<< DARK OR PURPLE
+ct9 422s new e1night turn 2 8.6,-3.2
+ct9 424s new pic e1night_room2 near black 11.5% (first time 0.3%), purple 0.0%, bright 117
+ct9 424s new e1night garden 
+ct9 425s new pic e1night_out near black 13.8% (first time 13.8%), purple 0.0%, bright 58
+ct9 425s new e1night worn 348, on the chip 508, never filled 0; files let go of 27, 220 MB: all right
+ct9 434s new e1day dark 0.00, t 0.00
+ct9 434s new e1day light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":6,"told":0,"errs2":0}
+ct9 434s new e1day turn 0 8.6,-3.2
+ct9 436s new pic e1day_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 152
+ct9 436s new e1day turn 1 8.6,-3.2
+ct9 440s new pic e1day_room1 near black 0.4% (first time 0.4%), purple 0.0%, bright 166
+ct9 440s new e1day turn 2 8.6,-3.2
+ct9 441s new pic e1day_room2 near black 2.1% (first time 0.3%), purple 0.0%, bright 162
+ct9 442s new e1day garden 
+ct9 443s new pic e1day_out near black 0.0% (first time 13.8%), purple 0.0%, bright 160
+ct9 443s new e1day worn 388, on the chip 553, never filled 0; files let go of 34, 258 MB: all right
+ct9 443s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s SAYS sharpen charli TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_6x6_KHR')
+    at sharper (http://localhost:34309/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:34309/js/famtex.js?v=2ed2c3658a:84:111)
+    at async http://localhost:34309/js/famtex.js?v=2ed2c3658a:95:118
+    at async Promise.all (index 3)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 444s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 456s new lost back in 9 s
+ct9 456s new hands ok
