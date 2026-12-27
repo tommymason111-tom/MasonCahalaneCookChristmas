@@ -35,6 +35,15 @@ export function windyMerge(scene, list, key = '') {
   for (const [kind, ps] of groups) { if (PER_PATCH) addWindy(scene, kind, ps, key); else (WIND_POOL.get(kind) || WIND_POOL.set(kind, []).get(kind)).push(...ps); }
   return still;
 }
+// HOW BIG EACH SIGN'S WORDS CAME OUT, kept on the device: finding the biggest letters that fit means measuring the words at six or seven sizes, and measuring at a size
+// that's not been used yet is slow. Next time each one's drawn at the size it was, straight off: the very same picture. (Letters differ from one device to the next, so nothing can
+// come ready-made with the game; if this device's own ever change, how wide a line of them is says so, and it all starts again)
+const SIGNS = 'xm_signs'; let SG = null, sgNew = false;
+function signs() { if (SG) return SG; SG = new Map(); try { const g = document.createElement('canvas').getContext('2d'); g.font = `900 100px ${FONT}`; const like = [g.measureText('Merry Christmas from Nan, 25').width, g.measureText('gjWM&!?').width].join(), J = JSON.parse(localStorage.getItem(SIGNS) || 'null'); if (J && J.like === like) SG = new Map(J.L); SG.like = like; } catch (e) {} return SG; }
+// (up: how many times it was made taller, down: how many steps smaller its letters are than asked for. tex: the one just drawn; its canvas still has their size on it. The smallest there is may be one that didn't fit at all: that one's looked for again each time)
+function signWas(id, up, tex, size) { const m = /(\d+(?:\.\d+)?)px/.exec(tex.image.getContext('2d').font), down = m ? Math.round((size - m[1]) / 2) : 1e9; if (down < 0 || down >= Math.ceil((size - 6) / 2) - 1) return; SG.set(id, [up, down]); if (!sgNew) { sgNew = true; setTimeout(signsKept, 3000); } }
+function signsKept() { sgNew = false; if (SG.like) try { localStorage.setItem(SIGNS, JSON.stringify({ like: SG.like, L: [...SG].slice(-600) })); } catch (e) {} }
+
 export class Kit {
   constructor(scene, bounds) {
     looks(null); this.scene = scene;
@@ -185,8 +194,10 @@ export class Kit {
     if (!tex) {
       const W = Math.max(512, Math.min(1024, Math.round(w * 420 / 64) * 64)), size = (opts.size || 64) * W / 512, minPx = Math.max(12, W / w * 0.035);   // ~420px a metre; letters at least 3.5cm tall
       const px = (hh) => Math.max(64, Math.min(2048, Math.round(W * hh / w / 16) * 16));
-      const h0 = h; if (!opts.title) for (let i = 0; i < 4 && h < h0 * 1.3 && !signFits(text, W, px(h), size, minPx); i++) h = Math.min(h0 * 1.3, h * 1.1);   // a little taller if it helps
-      tex = signTex(text, { w: W, h: px(h), bg: opts.bg, fg: opts.fg, border: opts.border === undefined ? '#c0392b' : opts.border, size, title: opts.title, minSize: 6, paper: !opts.glow && w >= 0.14, tape: !opts.glow && opts.border !== undefined && w >= 0.2 && Math.abs(rot[0]) < 0.5 ? Math.min(W * 0.05, W / w * 0.022) : 0 });                       // ...then smaller letters: never cut off
+      const h0 = h, id = opts.title ? null : [text, W, w, h, size].join('|'), had = id && signs().get(id), taller = () => { h = Math.min(h0 * 1.3, h * 1.1); };
+      if (had) for (let i = 0; i < had[0]; i++) taller(); else if (id) for (let i = 0; i < 4 && h < h0 * 1.3 && !signFits(text, W, px(h), size, minPx); i++) taller();   // a little taller if it helps
+      tex = signTex(text, { w: W, h: px(h), bg: opts.bg, fg: opts.fg, border: opts.border === undefined ? '#c0392b' : opts.border, size: had ? size - 2 * had[1] : size, title: opts.title, minSize: had ? size - 2 * had[1] - 1.9 : 6, paper: !opts.glow && w >= 0.14, tape: !opts.glow && opts.border !== undefined && w >= 0.2 && Math.abs(rot[0]) < 0.5 ? Math.min(W * 0.05, W / w * 0.022) : 0 });                       // ...then smaller letters: never cut off
+      if (id && !had) signWas(id, Math.round(Math.log(h / h0) / Math.log(1.1)), tex, size);
     }
     const key = w + 'x' + h;
     if (!this.geoCache.has(key)) this.geoCache.set(key, new THREE.PlaneGeometry(w, h));

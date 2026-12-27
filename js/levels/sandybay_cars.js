@@ -3,10 +3,10 @@
 // blue Nissan and Nan's own Micra are nissan.js's.) ecosport(k, x, z, ry): x, z = the middle on the ground; ry = which
 // way the nose points (0 = +z).
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from '../roundbox.js';
 import { part } from '../geo.js';
 
-const rbox = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
+const rbox = (w, h, d, r) => roundedBox(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 export function ecosport(k, x, z, ry, { color = 0x16171a, plate = 'K4REN' } = {}) {
   if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const L = 4.1, W = 1.77, c = Math.cos(ry), s = Math.sin(ry), at = (lx, ly, lz) => [x + lx * c + lz * s, ly, z - lx * s + lz * c];

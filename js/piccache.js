@@ -5,6 +5,7 @@
 // the code that paints it, so any change to that code paints it afresh; the copy it replaces is thrown away. Nothing is
 // kept in a private window or wherever storage is blocked: everything's just painted as before.
 //   await preload()             before the level's built (everything kept is read and unpacked, off the main thread)
+//   await ahead(...)            another house's as well, one at a time, while the first one's still up
 //   drawKept(key, canvas)       draw a kept one instead of painting it (false if there isn't one)
 //   keep(key, group, canvas)    keep a freshly painted one (group: what it is, without the fingerprint, so the old one goes)
 //   takeData / keepData         the same for plain data (typed arrays: a lighter copy of someone's shape, quality.js)
@@ -58,19 +59,25 @@ let keysIn; const keysP = new Promise(r => { keysIn = r; });      // (what's kep
 const HALL = /\|hall /; let hallIn; export const hallPics = new Promise(r => { hallIn = r; });
 // (again: another house in the same page (the headset): its pictures read in too, and the same house's again)
 //   tier: whose family photos to fetch, of the ready-made ones (they're taken at each device's own quality)
+const keysOf = (db) => new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
+  rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push(c.key); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
+// (one that's in already is left alone: another house wants most of the same ones again. coming: one that's on its way)
+const coming = new Map(), readIn = (st, key, skip) => { if (mem.has(key)) return null; let p = coming.get(key); if (p) return p;
+  p = new Promise((res) => { try { const rq = st.get(key); rq.onsuccess = () => res(rq.result); rq.onerror = () => res(null); } catch (e) { res(null); } }).then(async (v) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x)) && !HALL.test(key)) return;
+    if (v.data) { mem.set(key, v.data); stats.n++; return; } try { mem.set(key, await createImageBitmap(v.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} }).finally(() => coming.delete(key)); coming.set(key, p); return p; };
+// (the headset, while there are still cards to pick: turn() is waited for before each. False from it: it's not wanted any more)
+const spare = new Set();      // (packs opened in case, let go of with the rest)
+export async function ahead({ skip = [], tier = null, hall = true, turn }) { const db = await open(); if (!db || !(await turn())) return; const keys = await keysOf(db), have = new Set(keys.map(k => short(String(k))));
+  for (const k of keys) { const s = String(k); if (s.startsWith('fin|') || mem.has(k) || (skip.some(x => s.includes(x)) && !HALL.test(s))) continue; if (!(await turn())) return; await readIn(db.transaction(STORE, 'readonly').objectStore(STORE), k, skip); }
+  if (await turn()) for (const P of wanted(have, skip, tier, hall)) { spare.add(P.f); await openPack(P).catch(() => {}); if (!(await turn())) return; } }
 export function preload({ skip = [], again = false, tier = null, hall = true } = {}) {      // (hall: Nan's hall floor, on Tewkes Road too: the headset's hallway wants it, a phone has no use for it there)
   if (again) pre = null;
   return pre || (pre = (async () => { const t0 = performance.now(); if (!OFF) import('./keeper.js').then(m => m.wake()).catch(() => {});
     try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, tier, hall); return; }
       // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)
-      const keys = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
-        rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push(c.key); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
-      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, tier, hall);
+      const keys = await keysOf(db), have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, tier, hall);
       const st = db.transaction(STORE, 'readonly').objectStore(STORE);
-      const recs = await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => new Promise((res) => { try { const rq = st.get(k); rq.onsuccess = () => res([k, rq.result]); rq.onerror = () => res([k, null]); } catch (e) { res([k, null]); } })));
-      await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x)) && !HALL.test(key)) return;
-        if (v.data) { mem.set(key, v.data); stats.n++; return; }
-        try { mem.set(key, await createImageBitmap(v.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} }));
+      await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => readIn(st, k, skip)));
       for (const k of keys) if (String(k).startsWith('fin|')) { const g = String(k).split('|').slice(0, 2).join('|'); groups.set(g, k); }
       if ([...keys].some(k => HALL.test(k))) hallIn(); await packed;
     } catch (e) { keysIn(new Set()); } hallIn();
@@ -78,8 +85,8 @@ export function preload({ skip = [], again = false, tier = null, hall = true } =
 }
 // this house's ready-made pictures and small things, if any of them aren't kept here yet. (If they're slow to come, the house isn't
 // held up for them: it's painted here, as it always was)
-async function fromPacks(have, skip, tier, hall) { if (NOPACKS) return;
-  const want = READY.packs.filter(P => P.house && (hall || P.house !== 'hall') && !skip.some(x => x.includes('/' + P.house)) && (!P.tier || P.tier === tier) && !P.keys.every(h => have.has(h))); if (!want.length) return;
+const wanted = (have, skip, tier, hall) => (NOPACKS ? [] : READY.packs.filter(P => P.house && (hall || P.house !== 'hall') && !skip.some(x => x.includes('/' + P.house)) && (!P.tier || P.tier === tier) && !P.keys.every(h => have.has(h))));
+async function fromPacks(have, skip, tier, hall) { const want = wanted(have, skip, tier, hall); if (!want.length) return;
   const one = async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); if (P.house === 'hall') hallIn(); packs.delete(P.f); }, some = (L) => Promise.all(L.map(P => one(P).catch(() => {}))), photo = (P) => /\/photos-/.test(P.f);
   photosIn = some(want.filter(photo)); await Promise.race([some(want.filter(P => !photo(P))), new Promise(r => setTimeout(r, 6000))]); }
 // (the family photos on the walls: the last thing to go up, so the house is begun without them. Wait for this before they're wanted)
@@ -139,4 +146,4 @@ export function keepGeo(key, group, g) { keepData(key, group, { at: Object.entri
 export function takeGeo(key, THREE) { const d = takeData(key); if (!d || !d.at) return null; const g = new THREE.BufferGeometry(); for (const a of d.at) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.size, a.norm)); if (d.index) g.setIndex(new THREE.BufferAttribute(d.index, 1)); return g; }
 // pictures unpacked but never asked for this time (another house's, an old one): let go of their memory once loading's done.
 // (the plain data stays: it's small, and it's the family's shapes, who only come in once the house is up)
-export function release() { for (const [k, b] of [...mem]) if (b.close) { try { b.close(); } catch (e) {} mem.delete(k); } }
+export function release() { for (const [k, b] of [...mem]) if (b.close) { try { b.close(); } catch (e) {} mem.delete(k); } for (const f of spare) packs.delete(f); spare.clear(); }

@@ -3,6 +3,7 @@
 // under 2 MB between them); the park's one material is park_mat.js, its homes park_homes.js, its clubhouse and other buildings park_builds.js.
 //
 //   startPark()                  begin fetching what's round Nan's
+//   parkAhead(scene)             begin making what's round Nan's: openPark() waits for what's left of it
 //   const P = await openPark(scene, { x, z })      the squares round (x, z), ready to look at
 //   P.update(dt, cam)            each picture: squares ahead of you come in (one at most in any picture), ones left well behind go
 //   P.push(at, r, up, rc)        keeps you at { x, z } out of whatever's solid out there (true: it moved you): r off it, rc off a car, up how high you're stood (park_near.js)
@@ -329,5 +330,10 @@ export class Park {
   dispose() { this.dead = true; this.scene.userData.blocks = null; if (this.club) this.club.dispose(); this.pool.dispose(); this.forest.dispose(); for (const g of this.gates) g.dispose(); for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); this.across.dispose(); this.beyond.dispose(); if (this.sorts) for (const s of this.sorts.values()) s.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) if (o) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); if (this.postM) { this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); } this.root.removeFromParent(); }
 }
 const by = (x, z, far) => BUILDS.some(b => Math.hypot(b.x - x, b.z - z) - b.r < far);      // (is one of them that near?)
-let CUR = null; onLeave(() => { if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); for (const q of DOORS) { q.m = null; q.open = 0; } });
-export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await P.theGates(); await orOff(Promise.all([PM.load(), shade.load(MAP.shade), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })])); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }
+let CUR = null, early = null; onLeave(() => { early = null; if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); for (const q of DOORS) { q.m = null; q.open = 0; } });
+const laid = async (scene, x, z, far) => { startPark(); const P = CUR = new Park(scene); await P.theGates(); await orOff(Promise.all([PM.load(), shade.load(MAP.shade), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })])); return P; };
+// (AHEAD: everything out there but the cars and pots needs nothing the house does, so it's begun while the house's own files are still coming, when there was nothing being made at all (main.js). Round Nan's, that is: 0, 0)
+export function parkAhead(scene) { const p = laid(scene, 0, 0, 40); early = { scene, p }; p.catch(() => {}); return p; }
+export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { const e = early; early = null; const P = await (e && e.scene === scene && !x && !z ? e.p : laid(scene, x, z, far));
+  if (e) { const C = scene.children, own = new Set([P.root, ...[...P.sq.values()].map(s => s.mesh)]), L = C.filter(o => own.has(o)); C.splice(0, C.length, ...C.filter(o => !own.has(o)), ...L); }      // (in the order they'd have been in: after the sky)
+  pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }

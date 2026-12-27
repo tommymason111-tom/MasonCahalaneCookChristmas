@@ -8,14 +8,14 @@ import * as THREE from 'three';
 import { louvres } from './joinery.js';
 import { silvery } from './mirrors.js';
 import { step } from '../pace.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from '../roundbox.js';
 import { part, sph } from '../geo.js';
 import { bulb } from './sandybay_props.js';
 import { has, stand, instead, hollowed } from './stand.js';
 import { dress } from './wearing.js';
 import * as TX from './sandybay_tex.js';
 
-export const rbox = (w, h, d, r = 0.03, seg = 3) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
+export const rbox = (w, h, d, r = 0.03, seg = 3) => roundedBox(w, h, d, seg, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 const xf = (g, pos, rot, scl) => { g.applyMatrix4(_m.compose(_v.set(...(pos || [0, 0, 0])), _q.setFromEuler(_e.set(...(rot || [0, 0, 0]))), _s.set(...(scl || [1, 1, 1])))); return g; };
 // a shiny / textured piece into the bag: keeps (or adds) UVs

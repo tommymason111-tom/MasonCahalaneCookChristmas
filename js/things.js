@@ -18,7 +18,7 @@ import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
 import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
-import { picture } from './pace.js'; import { sharper, unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
+import { picture } from './pace.js'; import { sharper, unzip, bits } from './sharper.js'; import { once, unzipped } from './spare.js';
 import * as round from './roundroom.js'; import { thinned, through } from './thin.js';      // (the room that's in a shiny thing; what the light comes through)
 import * as spruce from './streetfir.js'; import * as firs from './firs.js';      // (the Christmas trees: fetched with everything else here, and drawn their own way)
 import * as greens from './greens.js';      // (the hedges, shrubs, pots and house plants, grown a leaf at a time)
@@ -138,7 +138,7 @@ function shape(F, r) {
   const { x: cx, y: cy, z: cz } = s.center; let R = 0; for (let i = 0; i < m; i += 3) { const x = cx - p[i], y = cy - p[i + 1], z = cz - p[i + 2], q = x * x + y * y + z * z; if (q > R) R = q; } s.radius = Math.sqrt(R); return g;
 }
 const setUp = (t, srgb) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.flipY = false; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };
-const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
+const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => (F.get ? { width, height, o, l } : { width, height, data: new Uint8Array(F.buf, F.at + o, l) }));      // (F.get: it's being opened a bit at a time, and this is where they are in it)
 function open(name, early = false) {      // (early: a phone's house can be begun with their shapes alone)
   let S = SETS.get(name); if (S) return S; S = { name, mat: null }; SETS.set(name, S); const small = canAstc();
   S.fetch = [get(at(name + '.geo.tex')), ...(small ? [get(at(name + '.lo.tex'))] : [get(at(name + '_c.webp')), get(at(name + '_n.webp'))])]; for (const p of S.fetch) p.catch(() => {});
@@ -156,7 +156,7 @@ function plain(t) { t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.genera
 let onStreet = ''; async function street(place) { if (place !== 'sandybay' && place !== 'tewkes' || onStreet === place) return; onStreet = place; try { const t = plain(new THREE.Texture(await createImageBitmap(await get(at('street_' + place + '.webp')), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))); if (onStreet !== place) return; const was = STREET.value; STREET.value = t; was.dispose(); } catch (e) { onStreet = ''; console.warn('things', e); } }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place, ...(ALSO[place] || [])] : [])];
 // (another house's, fetched and unzipped and no more: spare.js)
-export async function ready(place) { if (!canAstc()) return; for (const n of names(place)) for (const f of ['.geo.tex', '.lo.tex']) await unpack(await get(at(n + f))); await firs.ready(place); await spruce.ready(place); }
+export async function ready(place, turn = async () => true) { if (!canAstc()) return; for (const n of names(place)) for (const f of ['.geo.tex', '.lo.tex']) if (await turn()) await unpack(await get(at(n + f))); if (!(await turn())) return; await get(at('street_' + place + '.webp')); await firs.ready(place); await spruce.ready(place); if (await turn()) await greens.ready(place); }
 export function start(place) { try { for (const n of names(place)) open(n, true); street(place); firs.start(place); spruce.start(place); greens.start(place); } catch (e) { console.warn('things', e); } }
 // (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
 export const extra = (name, small = false) => { const S = open(name); if (small) S.small = true; return S.in; };      // (small: its half-size pictures will do, here: never the full ones, and the page's own copy goes once they're on the chip)
@@ -168,8 +168,8 @@ export const pictures = () => Promise.all([firs.pictures(), spruce.pictures(), g
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); firs.forget(); spruce.forget(); greens.forget(); }
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
-export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi), true); S.hi = null; if (SETS.get(S.name) !== S) continue; if (pace) await pace();
-  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list[k].block, pace, alive: () => SETS.get(S.name) === S })) break; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } await firs.sharpen(renderer, { pace }); await spruce.sharpen(renderer, { pace }); await greens.sharpen(renderer, { pace }); }
+export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; let F = null; try { const b = await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi); S.hi = null; F = PHONE && b.size > 4e6 ? await bits(b) : await unpack(b, true); if (SETS.get(S.name) !== S) continue; if (pace) await pace();      // (a phone's big ones, a bit at a time as they're sent: the house's own are 41 MB opened)
+  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list[k].block, pace, alive: () => SETS.get(S.name) === S, from: F.get ? F : null })) break; } S.lo = null; } catch (e) { console.warn('things', S.name, e); } finally { if (F && F.end) F.end(); F = null; } } await firs.sharpen(renderer, { pace }); await spruce.sharpen(renderer, { pace }); await greens.sharpen(renderer, { pace }); }
 
 // ---------------------------------------------------------------- one of them
 export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); return t ? t.r.size : null; };

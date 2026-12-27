@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { archway } from './joinery.js';
 import { ARCH } from './sandybay_looks.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from '../roundbox.js';
 import { part, sph, cyl } from '../geo.js';
 import { mould } from './frame.js';
 import { has, stand, instead, LAMP_SHADE } from './stand.js';
@@ -12,7 +12,7 @@ import { drawer } from './wearing.js';
 import { curtainPole, plated } from './sandybay_rooms.js';
 
 export const OAK = 0xb98a4e, OAKD = 0x9a7040, CHAR = 0x3a3d42, STONE = 0x8e8f8c, CHROME = 0xd2d6da, BLK = 0x1a1b1d, WHITE = 0xf7f7f5;
-const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
+const rbox = (w, h, d, r = 0.04) => roundedBox(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 // local -> world helpers for a piece at (x, z) facing ry (local +z = the front)
 function frame(x, z, ry) { const c = Math.cos(ry), s = Math.sin(ry); return { at: (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c], c, s }; }
 function rotBlock(k, x, z, ry, w, d, y1) { const c = Math.abs(Math.cos(ry)), s = Math.abs(Math.sin(ry)), hx = c * w / 2 + s * d / 2, hz = s * w / 2 + c * d / 2; k.blockers.push({ x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz, y1 }); }

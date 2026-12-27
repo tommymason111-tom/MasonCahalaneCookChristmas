@@ -10,34 +10,38 @@
 // If they don't match, it's sent again a whole level at a time, the way it always was before; if that's no good either, the small one stays: soft, but right)
 //
 //   await unzip(blob)      its bytes, unzipped off to one side (at the bottom)
-//   await sharper(renderer, t, hi, lo, { block, pace, fade, alive })
+//   await bits(blob)       the same, but only ever a bit of it at a time (at the bottom)
+//   await sharper(renderer, t, hi, lo, { block, pace, fade, alive, from })
 //     t: the texture (CompressedTexture); hi, lo: its levels, biggest first ({ width, height, data }); block: how many dots across an ASTC block is
 //     pace: the wait for the next picture; fade: seconds (0: nobody's looking); alive(): is it still wanted? Says true if it got there
+//     from: what bits() gave. hi's levels say where they are in it then ({ width, height, o, l }), and each strip's opened just before it's sent
 import * as THREE from 'three';
-import { piece, roomy } from './chipload.js'; import { keeping } from './spare.js';
+import { piece, roomy } from './chipload.js'; import { keeping } from './spare.js'; import { whenFree } from './handsfull.js';
 const STRIP = 524288;      // (half a megabyte a picture: 8 MB is in within a quarter of a second at 72 a second)
 const WHOLE = 'xm_whole', TAKES = 'xm_strips'; let whole = false, takes = false; try { whole = localStorage.getItem(WHOLE) === '1'; takes = localStorage.getItem(TAKES) === '1'; } catch (e) {}      // (this device doesn't take strips, or it does: found out once, remembered)
 export const how = { strips: 0, whole: 0, soft: 0, why: [], most: [0, 0, 0] }; try { window.__sharp = how; } catch (e) {}      // (how each one went, for the test report)
-export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 0.25, alive = () => true } = {}) {
+export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 0.25, alive = () => true, from = null } = {}) {
   const gl = renderer.getContext(), st = renderer.state, P = renderer.properties, ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${block}x${block}_KHR`], n = hi.length, all = hi.concat(lo);
   // (called off halfway, say, and pace won't wait any more: it's still a strip at a time)
-  const rest = async () => { if (!pace) return; try { await pace(); } catch (e) { await new Promise(r => setTimeout(r, 14)); } };
+  const next = async () => { if (!pace) return; try { await pace(); } catch (e) { await new Promise(r => setTimeout(r, 14)); } }, rest = () => (pace ? whenFree(next) : next());      // (never while he's got hold of somebody, or has just hit them: handsfull.js)
   if (!alive()) return false; if (!P.get(t).__webglTexture) renderer.initTexture(t); const was = P.get(t).__webglTexture, ok = () => alive() && !!was && P.get(t).__webglTexture === was;
   for (const strips of whole ? [false] : [true, false]) {
     if (!ok()) return false; const tex = gl.createTexture(), on = () => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); }, off = () => { st.unbindTexture(); gl.deleteTexture(tex); };
     const wrap = (w) => (w === THREE.RepeatWrapping ? gl.REPEAT : w === THREE.MirroredRepeatWrapping ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE), fine = gl.getExtension('EXT_texture_filter_anisotropic');
     on(); gl.texStorage2D(gl.TEXTURE_2D, all.length, fmt, hi[0].width, hi[0].height); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap(t.wrapS)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap(t.wrapT));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (fine && t.anisotropy > 1) gl.texParameterf(gl.TEXTURE_2D, fine.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(t.anisotropy, renderer.capabilities.getMaxAnisotropy()));
-    for (let k = all.length - 1; k >= 0; k--) { const m = all[k], row = Math.ceil(m.width / block) * 16, rows = Math.ceil(m.height / block), each = strips ? Math.max(1, Math.floor(piece(STRIP) / row)) : rows;
-      if (each >= rows) { if (k < n) { await rest(); if (!ok()) { off(); return false; } } on(); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, 0, m.width, m.height, fmt, m.data); continue; }
-      for (let y = 0; y < rows; y += each) { await rest(); if (!ok()) { off(); return false; } on(); const to = Math.min(rows, y + each); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, y * block, m.width, Math.min(m.height, to * block) - y * block, fmt, m.data.subarray(y * row, to * row)); } }
+    // (the small one's levels, then its own: the smallest first, or, a bit at a time, in the order they're in the file. The bit's asked for first, then the wait for the next picture: it's there by then)
+    try { for (let j = 0; j < all.length; j++) { const k = from && j >= all.length - n ? j - all.length + n : all.length - 1 - j, m = all[k], row = Math.ceil(m.width / block) * 16, rows = Math.ceil(m.height / block), each = strips ? Math.max(1, Math.floor(piece(STRIP) / row)) : rows, far = from && k < n;
+      if (each >= rows) { const d = far ? await from.get(m.o, m.l) : m.data; if (k < n) { await rest(); if (!ok()) { off(); return false; } } on(); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, 0, m.width, m.height, fmt, d); continue; }
+      for (let y = 0; y < rows; y += each) { const to = Math.min(rows, y + each), d = far ? await from.get(m.o + y * row, (to - y) * row) : null; await rest(); if (!ok()) { off(); return false; } on(); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, y * block, m.width, Math.min(m.height, to * block) - y * block, fmt, d || m.data.subarray(y * row, to * row)); } }
+    } catch (e) { off(); throw e; }
     let good = null; try { good = await rightly(renderer, tex, t, n, rest); } catch (e) { how.why.push(String(e.message || e).slice(0, 80)); } if (!ok()) { off(); return false; }
     // (it couldn't be told: strips aren't to be trusted then, but whole levels are how it always went)
     if (good === false || (good === null && strips)) { off(); console.warn('sharper: ' + (strips ? 'strips' : 'whole') + (good === false ? ' came out wrong' : ' could not be checked')); continue; }
     const sharp = (l) => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MIN_LOD, l); }, mine = () => alive() && P.get(t).__webglTexture === tex;
-    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; allSent(hi); how[strips ? 'strips' : 'whole']++; if (strips && !takes) { takes = true; try { localStorage.setItem(TAKES, '1'); } catch (e) {} }
+    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; if (!from) allSent(hi); how[strips ? 'strips' : 'whole']++; if (strips && !takes) { takes = true; try { localStorage.setItem(TAKES, '1'); } catch (e) {} }
     if (!strips && !whole) { whole = true; try { localStorage.setItem(WHOLE, '1'); } catch (e) {} }
-    if (fade && pace) for (const t0 = performance.now(); ;) { await rest(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
+    if (fade && pace) for (const t0 = performance.now(); ;) { await next(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
     return true;
   }
   how.soft++; return false;
@@ -61,7 +65,7 @@ void main() { vec2 uv = gl_FragCoord.xy / 64.0; float purple = 0.0, dark = 0.0, 
   col = vec4( purple, dark, off, 0.5 ); }` }), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), s = new THREE.Scene(); q.frustumCulled = false; s.add(q); for (const o of [q.geometry, m]) o.userData.keep = true;
     LOOK = { s, m, hi: new THREE.Texture(), cam: new THREE.Camera() }; }
   const L = LOOK, rt = new THREE.WebGLRenderTarget(64, 64, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), px = new Uint8Array(64 * 64 * 4), P = renderer.properties, gl = renderer.getContext();
-  try { try { await renderer.compileAsync(L.s, L.cam); } catch (e) {}
+  try { await rest(); try { await renderer.compileAsync(L.s, L.cam); } catch (e) {}      // (not in the same picture as the last strip)
     for (let go = 0; go < 4; go++) { await rest(); let q; const o = renderer.getRenderTarget(), xr = renderer.xr.enabled, hi = L.hi; if (!P.get(t).__webglTexture) return null; P.get(hi).__webglTexture = tex; L.m.uniforms.hi.value = hi; L.m.uniforms.lo.value = t; L.m.uniforms.n.value = n;
       renderer.xr.enabled = false; renderer.setRenderTarget(rt); try { renderer.render(L.s, L.cam); q = askBack(gl); } finally { renderer.setRenderTarget(o); renderer.xr.enabled = xr; P.get(hi).__webglTexture = undefined; L.m.uniforms.hi.value = L.m.uniforms.lo.value = null; }
       if (!await readBack(gl, q, px, rest)) return null;
@@ -141,18 +145,41 @@ export async function picInStrips(renderer, t, pace, mb = () => 16, least = 2e6)
 // AND UNZIPPED OUT OF THE WAY: unzip(blob) gives back its bytes (an ArrayBuffer), as new Response(stream).arrayBuffer() would. On the page the biggest
 // (43 MB) held up a picture for over a tenth of a second; a worker does it instead and hands the memory over as it is, with no copy made. It's let go of
 // once there's been nothing for it to do for a bit. (No workers to be had, or one that's gone wrong or gone quiet: done here, as it always was)
+//
+// AND BITS OF IT. The things' sharp pictures are 41 MB opened, and a phone was holding all of that while it was sent to the chip half a megabyte at a time (and for a moment twice: the browser gathers up what comes out, then puts it end to end).
+// So bits(blob) opens only what's about to be sent. What it gives:
+//   F.list                 what's written at the front of it
+//   await F.get(o, l)      those bytes of it, counting from after that. They're only there till the next is asked for: it's the same half a megabyte every time, handed to and fro, so nothing's left lying about for an older phone to clear up.
+//                          Asked for in the order they're in the file (if not, it starts again from the top to get to them)
+//   F.end()                finished with
+// (these four are the worker's, and the page's own if there's no worker to be had. The file's read half a megabyte at a time too, when there's room for it: some browsers' stream() of a file hands over the lot at once)
+const flow = (b) => { let at = 0; return new ReadableStream({ async pull(c) { if (at >= b.size) return c.close(); const to = Math.min(b.size, at + 524288), a = await b.slice(at, to).arrayBuffer(); at = to; c.enqueue(new Uint8Array(a)); } }).pipeThrough(new DecompressionStream('gzip')).getReader(); };
+const start = (b) => ({ r: flow(b), left: null, at: 0 });      // (left: what's come out and hasn't been wanted yet. at: how far through it is)
+const fill = async (o, a, n) => { for (let i = 0; i < n;) { if (!o.left) { const q = await o.r.read(); if (q.done) throw new Error('there is no more'); o.left = q.value; } const k = Math.min(o.left.length, n - i); if (a) a.set(k < o.left.length ? o.left.subarray(0, k) : o.left, i); o.left = k < o.left.length ? o.left.subarray(k) : null; i += k; } o.at += n; return a; };      // (the next n of it, into a. No a: passed over)
+const allOf = async (b) => { const n = new DataView(await b.slice(b.size - 4).arrayBuffer()).getUint32(0, true), o = start(b), a = await fill(o, new Uint8Array(n), n); for (let q = { value: o.left }; q && !q.done; q = await o.r.read()) if (q.value && q.value.length) throw new Error('there is more'); return a.buffer; };      // (a gzip says at its end how much there is in it: so it's one list, the right size from the start)
 const here = (blob) => new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-const WORK = "onmessage = async (e) => { const [n, b] = e.data; try { const a = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); postMessage([n, a], [a]); } catch (x) { postMessage([n, null]); } }";
-let W = null, count = 0, idle = 0; const asked = new Map(), opened = new WeakSet();      // (opened: what's been given back, to be let go of when it's finished with)
-const letGo = () => { if (W) W.terminate(); W = null; for (const [, no] of asked.values()) no(); asked.clear(); };
+const WORK = `const flow = ${flow}, start = ${start}, fill = ${fill}, allOf = ${allOf}, files = new Map(), open = new Map();
+onmessage = async (e) => { const [n, b, id, at, len, buf] = e.data; try {
+  if (!id) { let a = null; if (b.size > 3e6) try { a = await allOf(b); } catch (x) {} if (!a) a = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); postMessage([n, a], [a]); return; }
+  let o = open.get(id); if (!n) { files.delete(id); open.delete(id); if (o) o.r.cancel().catch(() => {}); return; }
+  if (b) files.set(id, b); if (!o || at < o.at) { if (o) o.r.cancel().catch(() => {}); open.set(id, o = start(files.get(id))); }
+  if (at > o.at) await fill(o, null, at - o.at); const a = buf || new ArrayBuffer(len); await fill(o, new Uint8Array(a, 0, len), len); postMessage([n, a], [a]);
+} catch (x) { open.delete(id); if (n) postMessage([n, null]); } }`;
+let W = null, count = 0, idle = 0, flows = 0; const asked = new Map(), opened = new WeakSet();      // (opened: what's been given back, to be let go of when it's finished with. flows: how many are being opened a bit at a time)
+const letGo = () => { if (W) W.terminate(); W = null; for (const [, no] of asked.values()) no(); asked.clear(); }, idler = () => { clearTimeout(idle); if (!asked.size && !flows) idle = setTimeout(letGo, 3000); };
+const worker = () => { if (W) return W; const u = URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 5000); W.onerror = letGo; W.onmessage = (e) => { const [n, a] = e.data, q = asked.get(n); asked.delete(n); idler(); if (q) a ? q[0](a) : q[1](); }; return W; };
+const ask = (m, give = []) => new Promise((done, no) => { clearTimeout(idle); const w = worker(), n = ++count, late = setTimeout(() => asked.has(n) && letGo(), 8000); asked.set(n, [(a) => { clearTimeout(late); done(a); }, () => { clearTimeout(late); no(new Error('the worker')); }]); w.postMessage([n, ...m], give); });
 // FINISHED WITH: once every picture in it's on the chip, the bytes unzip() gave are let go of there and then. Left for the browser to notice, thirty megabytes here and twenty there add up till it has to stop
 // and clear up (a thirtieth of a second, whatever you're in the middle of). Nothing that was in it can be read afterwards, so only for what nobody'll want again
 //   (sharper() does it itself, when all but the list at the front of what unzip() gave has gone to the chip)
 const sent = new WeakMap(); const allSent = (hi) => { const b = hi[0].data.buffer; if (!b || !b.byteLength || !opened.has(b)) return; let n = sent.get(b) || 0; for (const m of hi) n += m.data.byteLength; sent.set(b, n); if (b.byteLength - n < 65536 && !keeping()) spent(b); };
 export const spent = (b) => { try { const a = b && (b.buffer || b); if (a && a.byteLength && a.transfer) a.transfer(0); } catch (e) {} };
-export async function unzip(blob) {
-  try { return await new Promise((done, no) => {
-    clearTimeout(idle); if (!W) { const u = URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 5000); W.onerror = letGo;
-      W.onmessage = (e) => { const [n, a] = e.data, q = asked.get(n); asked.delete(n); if (!asked.size) { clearTimeout(idle); idle = setTimeout(letGo, 3000); } if (a) opened.add(a); if (q) a ? q[0](a) : q[1](); }; }
-    const n = ++count, late = setTimeout(() => asked.has(n) && letGo(), 8000); asked.set(n, [(a) => { clearTimeout(late); done(a); }, () => { clearTimeout(late); no(); }]); W.postMessage([n, blob]); }); } catch (e) { return here(blob); }
+export async function unzip(blob) { try { const a = await ask([blob]); opened.add(a); return a; } catch (e) { return here(blob); } }
+export async function bits(blob) {
+  const id = ++count; let told = null, buf = null, own = null, over = false; flows++;      // (told: the worker that's been given the file. own: it's being done here, as there isn't one or it's gone wrong twice)
+  const take = async (at, len) => { if (over) throw new Error('finished with');
+    for (let go = 0; go < 2 && !own; go++) try { const w = worker(), b = told === w ? null : blob, had = buf && buf.byteLength >= len ? buf : null; told = w; buf = null; buf = await ask([b, id, at, len, had], had ? [had] : []); return new Uint8Array(buf, 0, len); } catch (e) { told = null; }
+    if (!own || at < own.at) own = start(blob); if (at > own.at) await fill(own, null, at - own.at); if (!buf || buf.byteLength < len) buf = new ArrayBuffer(len); return fill(own, new Uint8Array(buf, 0, len), len); };
+  const end = () => { if (over) return; over = true; buf = null; flows--; if (W && told === W) W.postMessage([0, null, id]); if (own) own.r.cancel().catch(() => {}); idler(); };
+  try { const h = await take(0, 4), n = new DataView(h.buffer, h.byteOffset, 4).getUint32(0, true), list = JSON.parse(new TextDecoder().decode(await take(4, n))); return { list, get: (o, l) => take(4 + n + o, l), end }; } catch (e) { end(); throw e; }
 }

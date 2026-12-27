@@ -6,6 +6,7 @@
 import { Chalkboard, Signs } from './board.js';
 import { ROUND } from './club_darts.js';
 import { KEYS } from './hud.js';
+import { picture } from '../pace.js';
 
 const DARTS = { at: [11.41, 1.5, 13.397], ry: Math.PI, w: 0.64, h: 0.86 }, POOL = { at: [3.303, 1.62, 12.38], ry: Math.PI / 2, w: 1.24, h: 0.98 };
 const LITTLE = [{ at: [7.918, 1.235, -1.671], ry: Math.atan2(0.8, 0.6), w: 0.3, h: 0.15 }, { at: [7.951, 1.13, 7.915], ry: Math.PI / 2, w: 0.36, h: 0.17 }, { at: [6.52, 1.262, 13.397], ry: Math.PI, w: 0.42, h: 0.17 }, { at: [5.764, 1.29, -9.797], ry: 0, w: 0.42, h: 0.17 }];
@@ -19,7 +20,7 @@ export function goFor(S) {
 
 export default class {
   constructor(C) { this.C = C; this.wait = 0; this.D = this.P = this.S = null; this.wrist = ''; this.k = 1; }
-  async load() { const C = this.C, rest = () => new Promise(r => setTimeout(r, 20)), into = C.group; this.D = new Chalkboard({ into, ...DARTS, px: 900, name: 'clubhouse: how to play darts', seed: 6 }); await rest(); this.P = new Chalkboard({ into, ...POOL, px: 640, name: 'clubhouse: how to play pool', seed: 8 }); await rest(); this.S = new Signs({ into, list: LITTLE, name: 'clubhouse: little signs' }); this.words(); for (const b of [this.D, this.P, this.S]) { b.dim(this.k); await C.E.ready(b.sheet); await C.E.ready(b.wood); } }
+  async load() { const C = this.C, rest = () => new Promise(r => setTimeout(r, 20)).then(picture), into = C.group; this.D = new Chalkboard({ into, ...DARTS, px: 900, name: 'clubhouse: how to play darts', seed: 6 }); await rest(); this.P = new Chalkboard({ into, ...POOL, px: 640, name: 'clubhouse: how to play pool', seed: 8 }); await rest(); this.S = new Signs({ into, list: LITTLE, name: 'clubhouse: little signs' }); this.words(); for (const b of [this.D, this.P, this.S]) { b.dim(this.k); await C.E.ready(b.sheet); await C.E.ready(b.wood); } }
 
   words() { const xr = this.C.xr, tap = xr ? 'press' : 'tap'; this.S.set([[`Jukebox: ${tap} a song`, `${tap} it again to stop`], ['Bingo!', xr ? 'point at the board and press' : 'tap the board to play'], xr ? ['Trigger: next channel', 'side button: off'] : ['Telly', 'tap it for the next channel'], xr ? ['Trigger: next channel', 'side button: off'] : ['Telly', 'tap it for the next channel']]); this.darts(); this.pool(); }
   darts() {

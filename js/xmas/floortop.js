@@ -30,9 +30,9 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
     if (!open) return room.indoors && room.indoors(x, z) ? usual.in : usual.out;
     const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = (i + 4096) * 8192 + j + 4096; let T = last; if (key !== kT) { T = tiles.get(key); if (!T) tiles.set(key, T = make(i, j)); kT = key; last = T; }
     const v = T[off + Math.min(N - 1, ((x - i * TILE) / C) | 0) + N * Math.min(N - 1, ((z - j * TILE) / C) | 0)]; return v === NONE ? 0 : v * STEP - LOWER; };
-  // this many milliseconds more of the ones that are about to be asked for. True once they're all there (by then people have walked on a bit: round again, till there's next to nothing left)
-  const lay = (ms, game) => { if (open) return true; if (!solid.done) return false; const end = performance.now() + ms; for (;;) {
-    if (!todo) { const S = new Set(); wanted(game, (x, z) => { const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = (i + 4096) * 8192 + j + 4096; if (!tiles.has(key)) S.add(key); }); if (S.size < 3) return open = true; todo = [...S]; if (performance.now() > end) return false; }
+  // this many milliseconds more of the ones that are about to be asked for. True once they're all there (by then people have walked on a bit: round again, till there's next to nothing left. early: they're not all in yet, so nobody's told)
+  const lay = (ms, game, early = false) => { if (open) return true; if (!solid.done) return false; const end = performance.now() + ms; for (;;) {
+    if (!todo) { const S = new Set(); wanted(game, (x, z) => { const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = (i + 4096) * 8192 + j + 4096; if (!tiles.has(key)) S.add(key); }); if (S.size < 3) return early || (open = true); todo = [...S]; if (performance.now() > end) return false; }
     while (todo.length) { const key = todo.pop(); if (!tiles.has(key)) { const j = key % 8192; tiles.set(key, make((key - j) / 8192 - 4096, j - 4096)); if (performance.now() > end) return false; } } todo = null; } };
   // the highest flat thing drawn at x, z, no higher than y and no more than `deep` under it: a table, a shelf, a roof, the floor itself.
   // -Infinity: nothing there. null: not known yet (solid.js is still going round the house)

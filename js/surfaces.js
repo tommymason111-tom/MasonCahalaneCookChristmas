@@ -12,7 +12,7 @@
 //   sharpen(renderer)                     phones and headsets: the full-size pictures, once they're here
 import * as THREE from 'three';
 import { canAstc } from './famtex.js';
-import { unzip, spent } from './sharper.js'; import { once, unzipped } from './spare.js';
+import { unzip, spent, bits } from './sharper.js'; import { once, unzipped } from './spare.js';
 import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { vcLambert } from './geo.js';
@@ -97,13 +97,15 @@ function open(name) {
   S.in.catch(e => { SETS.delete(name); console.warn('surfaces', name, e); }); return S;
 }
 const names = (place) => ['both', 'finish', place, { tewkes: 'mirrors', sandybay: 'mirrors_sb' }[place], place === 'tewkes' && 'street'].filter(n => n && (PACKS[n + '.lo.tex'] || PACKS[n + '.pic.tex']));
-export async function ready(place) { if (!OFF && canAstc()) for (const n of names(place)) await unpack(await get(at(n + '.lo.tex'))); }      // (another house's, fetched and unzipped and no more: spare.js)
+export async function ready(place, turn = async () => true) { if (!OFF && canAstc()) for (const n of names(place)) if (await turn()) await unpack(await get(at(n + '.lo.tex'))); if (await turn()) await round.ready(place); }      // (another house's, fetched and unzipped and no more: spare.js)
 export function start(place) { if (OFF) return; if (place) round.start(place); try { for (const n of names(place)) open(n); } catch (e) { console.warn('surfaces', e); } }
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
 export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all([...want.map(n => open(n).in.catch(() => {})), round.load(place)]); }
 export function forget() { for (const S of [...SETS.values()]) drop(S); LOOKS.clear(); round.forget(); }
-export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi), true); S.hi = null;
-  for (const [n, k, t] of S.pics) { if (SETS.get(S.name) !== S) break; const hi = levels(F, n, k); if (!hi.length) continue; if (pace) { await pace(); if (SETS.get(S.name) !== S) break; } t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, n, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } spent(F.buf); S.lo = F = null; } catch (e) { console.warn('surfaces', S.name, e); } } }
+export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; let F = null; try { const b = await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi); S.hi = null; F = PHONE && b.size > 4e6 ? await bits(b) : await unpack(b, true);
+  // (a phone's big ones, a picture at a time as they're sent, so they're gone through in the order they're in the file)
+  const where = ([n, k]) => { const q = F.list[n] && F.list[n][k]; return q && q.l ? q.l[0][2] : -1; }, one = async (n, k) => { if (!F.get) return levels(F, n, k); const L = F.list[n] && F.list[n][k] && F.list[n][k].l || []; if (!L.length) return []; const o = L[0][2], d = await F.get(o, L.reduce((s, q) => Math.max(s, q[2] + q[3]), 0) - o); return L.map(([width, height, q, l]) => ({ width, height, data: d.subarray(q - o, q - o + l) })); };
+  for (const [n, k, t] of F.get ? S.pics.slice().sort((a, b) => where(a) - where(b)) : S.pics) { if (SETS.get(S.name) !== S) break; const hi = await one(n, k); if (!hi.length) continue; if (pace) { await pace(); if (SETS.get(S.name) !== S) break; } t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, n, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } spent(F.buf); S.lo = null; } catch (e) { console.warn('surfaces', S.name, e); } finally { if (F && F.end) F.end(); F = null; } } }
 
 // ---------------------------------------------------------------- wearing them
 export const has = (name) => T.has(name);

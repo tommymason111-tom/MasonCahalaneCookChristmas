@@ -77,6 +77,8 @@ function wordTex(word, color) {
   return t;
 }
 
+// (they each have a picture from the start, with nothing on it: with none at all, the first word on each of the six had three.js work its shader out again there and then)
+const BLANK = new THREE.DataTexture(new Uint8Array(4), 1, 1); BLANK.colorSpace = THREE.SRGBColorSpace; BLANK.needsUpdate = true;
 const _wv = new THREE.Vector3(), _wc = new THREE.Vector3();
 export class Words {
   constructor(scene) {
@@ -84,12 +86,12 @@ export class Words {
     this.live = [];
     this.scene = scene;
     for (let i = 0; i < 6; i++) {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false }));
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: BLANK, transparent: true, depthTest: false, depthWrite: false }));
       s.renderOrder = 10; s.visible = false; scene.add(s); this.pool.push(s);
     }
   }
-  // (painted before it's wanted: the food fight's, foodfight.js)
-  ready(word, color = '#ffd400') { wordTex(word, color); }
+  // (painted before it's wanted: the food fight's, foodfight.js; a phone's first few, main.js)
+  ready(word, color = '#ffd400') { return wordTex(word, color); }
   // slot: words of the same kind (the snack word, the +N, a combo) replace each other: the old one goes quickly. And no
   // word lands on top of another still showing: it's moved up, in screen terms, until it's clear (eating fast used to
   // stack the snack word, the +N and the combo all on top of each other). Needs this.camera for that (set by main.js)
@@ -97,7 +99,7 @@ export class Words {
     if (slot) for (const w of this.live) if (w.slot === slot && w.life - w.t > 0.12) { w.life = w.t + 0.12; w.slot = null; }
     const s = this.pool.pop() || this.live.shift()?.s;
     if (!s) return;
-    if (!s.material.map) s.material.needsUpdate = true; s.material.map = wordTex(word, color);
+    s.material.map = wordTex(word, color);
     s.material.opacity = 1;
     s.position.copy(pos);
     s.visible = !s.material.map.userData.wait;
