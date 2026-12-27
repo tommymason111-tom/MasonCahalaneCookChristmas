@@ -1,0 +1,155 @@
+nd2 5s SAYS sharper: strips could not be checked
+nd2 111s in {"walls":621,"near":48,"from":36,"asked":118,"hid":70,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+nd2 111s headset true
+nd2 125s how the doors stand: shed 1 0.04, shed 2 0.04, drinks fridge 0.03, the sideboard 0.00, the sideboard 0.00, a kitchen cupboard 0.00, a drawer 0.00, a drawer 0.00, a drawer 0.00, a wall cupboard 0.00, the dishwasher 0.00, a kitchen cupboard 0.00, a wall cupboard 0.00, a wall cupboard 0.00, a kitchen cupboard 0.00, a drawer 0.00, a drawer 0.00, a drawer 0.00, the oven 0.00, the oven 0.00, the freezer's door 0.00, the fridge's door 0.00, the living room door 0.00, the living room door 0.00, the airing cupboard 0.00, the back door 0.00, the front door 0.00, the vanity cupboard 0.00, the vanity cupboard 0.00, the wardrobe 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, a bedside drawer 0.00, the red bedroom door 0.00, the yellow bedroom door 0.00, the en-suite door 0.00, the bathroom door 0.00, the French doors 0.00, the French doors 0.00
+nd2 133s WHOSE, from the deck, as the doors stand, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 143s WHOSE, from the deck: the front door, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 145s WHOSE, from the deck: the front door, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 148s WHOSE, from the deck: the front door, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 150s WHOSE, from the deck: the front door, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 153s WHOSE, from the deck: the front door, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 155s WHOSE, from the deck: the front door, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 158s WHOSE, from the deck: the front door, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 161s WHOSE, from the deck: shed 1, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 163s WHOSE, from the deck: shed 1, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 166s WHOSE, from the deck: shed 1, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 168s WHOSE, from the deck: shed 1, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 171s WHOSE, from the deck: shed 1, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 174s WHOSE, from the deck: shed 1, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 176s WHOSE, from the deck: shed 1, from 5.40,2.25,5.00: REALLY THERE: 1 dots of no name (39522 corners) [offset none, side 0]
+nd2 176s doors 45
+nd2 229s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: THROUGH A SOLID WALL: 1 dots of door-batch (11604 corners) number 23 [offset none, side 0], which is 14.91 m off or more, and what is round it 0.76 m
+         THROUGH A SOLID WALL: 4 dots of stood (58227 corners) [offset none, side 2], which is 9.40 m off or more, and what is round it 0.82 m
+nd2 238s WRONG a door: shed 1, picture 10: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       5 dots, 46 things with some left out
+         4 dots: stood (Mesh, 58227 corners, MeshLambertMaterial things own shader)
+              piece 45 of 144: 4 dots: not hidden when asked again
+         1 dots: door-batch (Mesh, 11604 corners, MeshLambertMaterial own shader)
+nd2 239s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 249s WRONG a door: shed 1, picture 11: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       5 dots, 46 things with some left out
+         4 dots: stood (Mesh, 58227 corners, MeshLambertMaterial things own shader)
+              piece 45 of 144: 4 dots: not hidden when asked again
+         1 dots: door-batch (Mesh, 11604 corners, MeshLambertMaterial own shader)
+nd2 250s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 251s WRONG a door: shed 1, picture 12: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       right again by the next picture
+nd2 252s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 252s WRONG a door: shed 1, picture 13: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       right again by the next picture
+nd2 254s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 254s WRONG a door: shed 1, picture 14: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       right again by the next picture
+nd2 256s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 256s WRONG a door: shed 1, picture 15: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       right again by the next picture
+nd2 258s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 258s WRONG a door: shed 1, picture 16: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       right again by the next picture
+nd2 259s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 260s WRONG a door: shed 1, picture 17: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       right again by the next picture
+nd2 261s WHOSE, a door: shed 1, from -9.52,1.60,-11.99: (not asked whose: enough of them asked already)
+nd2 262s WRONG a door: shed 1, picture 18: 5 dots (as things were: 0; the next picture of it: 5) from -9.52,1.60,-11.99: BY HOW FAR OFF: 0 REAL, 0 through a gap, 5 on the glass; 0 REALLY MISSING, 5 pinpricks; by the dots round them 0 MISSING, 5 specks gone, 0 unsure
+         ON THE GLASS at eye 1 dot 279,170: was 65,65,67
+         ON THE GLASS at eye 0 dot 278,171: was 133,102,68
+         ON THE GLASS at eye 0 dot 279,171: was 255,255,239
+         ON THE GLASS at eye 1 dot 278,171: was 6,7,12
+         ON THE GLASS at eye 1 dot 279,171: was 255,255,230
+         pinprick eye 1 dot 279,170 was 65,65,67 now 36,27,15: stood -8.59,1.62,-11.23 then stood -8.52,1.62,-11.18
+         pinprick eye 0 dot 278,171 was 133,102,68 now 29,20,11: stood -8.51,1.63,-11.23 then stood -8.44,1.63,-11.18
+         pinprick eye 0 dot 279,171 was 255,255,239 now 30,21,11: stood -8.52,1.63,-11.23 then stood -8.45,1.63,-11.18
+         pinprick eye 1 dot 278,171 was 6,7,12 now 38,28,16: stood -8.58,1.63,-11.23 then stood -8.51,1.63,-11.18
+         pinprick eye 1 dot 279,171 was 255,255,230 now 36,26,15: stood -8.58,1.62,-11.23 then stood -8.52,1.63,-11.18
+       right again by the next picture
+nd2 262s from the deck, as the doors stand: 1 pictures, 0 wrong (most dots 1; as things were most 0)
+nd2 262s from the deck: the front door: 7 pictures, 0 wrong (most dots 1; as things were most 0)
+nd2 262s from the deck: shed 1: 7 pictures, 0 wrong (most dots 1; as things were most 0)
+nd2 262s a door: the front door: 18 pictures, 0 wrong (most dots 0; as things were most 0)
+nd2 262s a door: shed 1: 18 pictures, 9 wrong (most dots 5; as things were most 0)
+nd2 262s ALL: 51 pictures looked at, 9 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 0 real, 0 through a gap, 60 on the glass (of those asked whose they are: 5 were showing THROUGH A SOLID WALL, 15 are REALLY THERE; 24 pictures had some); by the dots round them: 0 missing, 45 specks gone, 0 unsure; {"made":134,"pieces":2900,"waiting":0}
+nd2 262s picture rd_nd2_0.png from the deck, as the doors stand 1 
+      1 dots; drawn again with everything 0 different
+      IT IS no name (Mesh, 39522 corners, MeshLambertMaterial own shader), 1 dots; see-through false, side 0, drawn 0
+         dot 278,131 eye 1: at 7.09,1.74,2.86, 2.75 m off; the triangle 5.95,0.00,2.86 | 7.80,0.00,2.86 | 7.80,3.07,2.86
+nd2 262s PROBLEMS 1 warning sharper: strips could not be checked
