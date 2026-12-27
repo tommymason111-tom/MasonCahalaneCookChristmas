@@ -1,0 +1,2 @@
+// each.js FILE name... : how much of an ordinary picture each of these is (mean, over all of them)
+const A = require('../thg/cs_an.js'); const [f, ...N] = process.argv.slice(2); const { T } = A.look(A.load(f), { log() {} }); for (const n of N) { let s = 0, c = 0, full = new Map(); for (const P of T) for (const [k, v] of P.F) if (k.startsWith(n)) { s += v; full.set(k, (full.get(k) || 0) + v); } console.log(n, (s / T.length).toFixed(2), 'ms a picture', [...full].map(([k, v]) => k + ' ' + (v / T.length).toFixed(2)).join(', ').slice(0, 300)); }
