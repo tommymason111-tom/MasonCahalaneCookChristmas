@@ -93,7 +93,7 @@ export function move(f, dt, F) {
     _h.copy(l.p); _h.y += K.sole; _q.setFromAxisAngle(Y, l.yaw).multiply(_r.setFromAxisAngle(X, l.pitch)); if (l.pitch) { _h.y += abs(sin(l.pitch)) * K.sole * 1.3; } const FQ = _FQ.copy(_q); bones(P[th], _HP.copy(_h), K.thigh, K.shin, _FW.set(sin((l.yaw + f.yawD) / 2) + cy * 0.12 * l.k, 0, cos((l.yaw + f.yawD) / 2) - sy * 0.12 * l.k), Qs[th], Qs[sh]); place(f, sh, P[sh]); place(f, ft, P[ft]); Qs[ft].copy(FQ); }
 
   // ---- flung: the whole of it turning over about its middle
-  if (f.air) { _HP.copy(f.pos); _HP.y += K.hip; for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { P[i].sub(_HP).applyQuaternion(f.air.q).add(_HP); Qs[i].premultiply(f.air.q); } }
+  { const A = f.air || f.tow; if (A) { _HP.copy(f.pos); _HP.y += K.flies ? 0 : K.hip; for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { P[i].sub(_HP).applyQuaternion(A.q).add(_HP); Qs[i].premultiply(A.q); } } }
   // ---- over it goes, all of a piece, about its feet
   if (f.tipA) { _q.setFromAxisAngle(f.tipAxis, f.tipA); _HP.set(f.pos.x, fy, f.pos.z); const up = abs(sin(f.tipA)) * 0.17 * (K.hip ? K.hip / 0.9 : 0.6) + (f.tipY || 0); for (let i = 0; i < K.n; i++) if (f.slot[i] >= 0) { P[i].sub(_HP).applyQuaternion(_q).add(_HP); P[i].y += up; Qs[i].premultiply(_q); } }
 }
