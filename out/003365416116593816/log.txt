@@ -1,0 +1,2 @@
+cd1 4s now SAYS sharper: strips could not be checked
+cd1 17s now in after 17 s; tier undefined, touch 0, 1024x640
