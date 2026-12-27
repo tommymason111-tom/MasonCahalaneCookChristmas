@@ -20,7 +20,8 @@ export function piecemeal(R, scene, g, on, wait) { let p = GOING.get(g); if (p) 
 async function send(R, scene, g, on, wait) {
   door(R.getContext()); const b = new THREE.BufferGeometry(), m = new THREE.MeshBasicMaterial(), q = new THREE.Mesh(b, m), tick = new THREE.BufferAttribute(new Uint8Array(4), 4), L = loads(g), part = new Set(); let there = false; tick.onUpload(() => { there = true; });
   m.visible = false; b.boundingSphere = new THREE.Sphere(); q.name = 'getting ready'; q.userData.live = true; q.frustumCulled = q.matrixAutoUpdate = false; q.raycast = () => {};
-  try { for (const l of L) { if (!on()) return false; const now = { tick }, first = [], done = []; let i = 0;
+  try { for (const a of Object.values(g.attributes)) while (HALF.has(a)) { if (!on()) return false; await wait(); await nap(5); }      // (somebody else's shape has the same list, and it's on its way)
+    for (const l of L) { if (!on()) return false; const now = { tick }, first = [], done = []; let i = 0;
       for (const [a, at, z, all] of l) { if (z < all) { if (part.has(a) === false && at === 0) { ROOM.set(a.array, z); part.add(a); HALF.add(a); first.push(a); } else if (part.has(a)) { const e = a.array.BYTES_PER_ELEMENT; a.addUpdateRange(at / e, z / e); a.needsUpdate = true; if (at + z === all) done.push(a); } else continue; } now['l' + i++] = a; }
       if (!i) continue; tick.needsUpdate = true; there = false; b.attributes = now; if (!q.parent) scene.add(q); for (let k = 0; !there && k < 3; k++) { await wait(); if (!there) await nap(5); } if (!there) return false;
       for (const a of first) if (ROOM.delete(a.array)) done.push(a); for (const a of done) { part.delete(a); HALF.delete(a); } }      // (its room wasn't asked for: it was there already, all of it)
