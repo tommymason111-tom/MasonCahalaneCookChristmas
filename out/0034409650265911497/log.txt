@@ -1,0 +1,6 @@
+NLIVE 7s SAYS sharper: strips could not be checked
+NLIVE 91s going down {"keys":["DAY","TIMES","dream","hold","mixed","on","set","tick","now"],"st":[0.55,1,1],"shaders":[169,171],"fresh":"light through the cracks light through the cracks","rooms":true,"lamps":true,"stops":0,"worst":[]}
+NLIVE 92s rooms {"state":"ready","k":1,"on":true,"n":38,"strips":8,"lots":45}
+NLIVE 101s people [[],[],8]
+NLIVE 102s again {"again":8,"nowhere":false,"night":true}
+NLIVE 102s PROBLEMS 1 warning sharper: strips could not be checked
