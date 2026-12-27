@@ -1,2 +1,8 @@
-pq1 17s SAYS sharper: strips could not be checked
-pq1 55s in walls found at 51550 ms (looked from 51550), pieces ready at 51550; {"walls":621,"near":48,"from":36,"asked":110,"hid":54,"ready":true}{"made":124,"pieces":2906,"waiting":0} many true presenting false zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
+pq1 20s SAYS sharper: strips could not be checked
+pq1 57s in walls found at 46308 ms (looked from 46308), pieces ready at 46308; {"walls":621,"near":48,"from":36,"asked":111,"hid":52,"ready":true}{"made":127,"pieces":2824,"waiting":0} many true presenting false zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
+pq1 148s looked 31 of 144 ways: 1 with more than 3 dots different, 3 with any; dots in all {"missing":0,"speck":8,"unsure":0} of 86000 a picture
+pq1 148s bedrooms -6.9,1.6,-1.1 facing 4.13: 4 dots differ (0 by themselves), the first picture of it 0: {"missing":0,"speck":4,"unsure":0}
+pq1 148s out (13 ways): draws 146 > 92, triangles 640k > 349k
+pq1 148s in (16 ways): draws 150 > 91, triangles 677k > 316k
+pq1 148s air (2 ways): draws 304 > 244, triangles 1293k > 1052k
+pq1 148s PROBLEMS 1 warning sharper: strips could not be checked
