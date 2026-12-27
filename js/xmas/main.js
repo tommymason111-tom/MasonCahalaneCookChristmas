@@ -1550,14 +1550,17 @@ async function chosen() {
 }
 // (a phone: the house begun behind the menu, ahead.js. Once LET'S GO's pressed, what's left of it as fast as it'll go. If it's another house they want, what there is of this one is put away and that one's begun, there
 // and then, while they're still choosing. It used to be left till LET'S GO, and the whole page loaded again: four to seven seconds of it)
+// (HOW OFTEN: twice, and the page starts afresh for the next, as it always used to: that one's left till LET'S GO, which loads it again. A little of the phone's memory goes each time, and a phone that's short of it shuts the game
+//  with no warning. One that's shut it in the last day starts afresh every time)
 async function readyAhead(pick) {
+  const most = blackbox.lately() ? 0 : 2; let changes = 0; const afresh = (p) => { location.href = addressOf(p); };
   let went = null, W = null; const wrong = () => { if (!W || W.off) return; W.off = W.dead = true; const p = went || PH.now(); line.guess(null); itsThis(p.place); callOff(true); W.sure(p); };      // (another house after all: it stops at its next step)
-  PH.settled.then(p => { went = p; PM('go'); setPace(null); blackbox.begin([p.me, p.place, p.mode].join(' ')); W.early = false; if (W.off || !sameHouse(p, W.pick)) { window.__lp && window.__lp(0); wrong(); return; } window.__lp && window.__lp(W.p || 0); W.sure(p); });
-  try { for (let again = false; ; again = true) {
-    begun = pick = APP.pick = { ...pick }; const w = W = { first: true, early: !went, again, pick }; let sure, bad = null; w.settled = new Promise(r => { sure = r; }); w.sure = sure; if (went) sure(went); else PH.change(pick, () => { if (W === w) wrong(); }, () => (w.up ? 900 : 350));      // (it's all there? Then it's kept a bit longer, in case they come back to it)
+  PH.settled.then(p => { went = p; PM('go'); setPace(null); blackbox.begin([p.me, p.place, p.mode].join(' ')); W.early = false; if (changes >= most && (W.off || !sameHouse(p, W.pick))) { afresh(p); return; } if (W.off || !sameHouse(p, W.pick)) { window.__lp && window.__lp(0); wrong(); return; } window.__lp && window.__lp(W.p || 0); W.sure(p); });
+  try { for (let again = false; ; again = true) { if (again) changes++;
+    begun = pick = APP.pick = { ...pick }; const w = W = { first: true, early: !went, again, pick }; let sure, bad = null; w.settled = new Promise(r => { sure = r; }); w.sure = sure; if (went) sure(went); else PH.change(pick, () => { if (W !== w || (changes >= most && w.up)) return; if (changes >= most) begun = null; wrong(); if (!begun) soon(); }, () => (w.up ? 900 : 350));      // (it's all there? Then it's kept a bit longer, in case they come back to it)
     setPace(went ? null : nextFrame, 8); const world = await buildWorld(pick, w).catch(e => { bad = e; return null; }); if (world) { APP.pick = pick; return world; }
-    callOff(false); if (!w.off) { console.warn('built ahead', bad); W.off = true; setPace(null); const p = await PH.settled; location.href = addressOf(p); return new Promise(() => {}); }      // (it went wrong by itself: LET'S GO loads the page again, as a phone always used to)
-    PM('put-away'); piccache.release(); await clearHouse(null); PM('cleared'); pick = went || PH.now();
+    callOff(false); if (!w.off) { console.warn('built ahead', bad); W.off = true; setPace(null); afresh(await PH.settled); return new Promise(() => {}); }      // (it went wrong by itself: LET'S GO loads the page again, as a phone always used to)
+    PM('put-away'); piccache.release(); await clearHouse(null); PM('cleared'); if (changes >= most) { PH.over(); setPace(null); afresh(await PH.settled); return new Promise(() => {}); } pick = went || PH.now();
   } } finally { PH.over(); }
 }
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)

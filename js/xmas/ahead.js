@@ -7,6 +7,7 @@
 //   (A phone that's been told to save data still waits: xm-sure, menu.js)
 //   Another house after all? What there is of this one is put away, and the right one's begun there and then (main.js, readyAhead()). It used to be left till LET'S GO, which loaded the page again with the right one, as the menu
 //   still does in the middle of a game (a phone's slow to give back the memory of a house that's been played in). Here nobody's been in, it's never more than a bit of one house at a time, and it's a little over what a fresh page takes.
+//   Twice, that is: after that, or on a phone that's shut the game by itself in the last day, it's left till LET'S GO and the page is loaded again.
 //   And if the page ever closes by itself while it's at this (a phone short of memory), it isn't done again on that phone till the next version.
 //
 //   ahead(on, allowed)    null if there's none of this to be done (not a phone, or LET'S GO's been pressed: ?go=1). Otherwise:
