@@ -1,0 +1,5 @@
+G2y 15s SAYS sharper: strips could not be checked
+G2y 41s old in 143 shaders, quality medium, headset true, version 2.128.0
+G2y 41s old opened after 40.7 s
+G2y 61s old FIRST 20 s, turning pictures 617 usual 16.3 one in 20 28.7 one in 100 37.3 worst 54 48 45 over 13.9 69.2% over 25 65 | gaps one in 100 72.9 worst 80
+G2y 81s old GARDEN 20 s, turning pictures 617 usual 14.2 one in 20 28.3 one in 100 37.3 worst 45 43 42 over 13.9 52.8% over 25 55 | gaps one in 100 82.1 worst 148

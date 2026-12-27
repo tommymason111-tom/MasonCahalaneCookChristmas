@@ -1,2 +1,68 @@
 ru1 14s SAYS sharper: strips could not be checked
 ru1 171s in suits going walls 621 new one function old one undefined zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
+ru1 201s garden garden: old 332 draws 1861k triangles, 54.4 left out; new 346 draws 2023k triangles, 63.1 left out
+   old     291 pictures: usual 21.40 average 24.22 one in 20 42.00 over 13.9 96.9%
+   new     299 pictures: usual 21.20 average 22.87 one in 20 37.40 over 13.9 94.0%
+ru1 201s garden thousandths of a ms a picture: old all 27774, the walls' own 89; new all 25965, the walls' own 699
+      0 / 173  hides occlude.js:234
+      0 / 162  look occlude.js:248
+      0 / 103  which occlude.js:207
+      1 / 41  copies occlude.js:220
+      0 / 36  begin occlude.js:99
+      0 / 25  faces occlude.js:144
+      13 / 18  c.personalityPose xmas/habits.js:570
+      0 / 18  closeUp occlude.js:137
+      16 / 8  pumpFits xmas/habits.js:555
+      14 / 11  place xmas/habits.js:655
+      2 / 14  (anon) xmas/moving_bits.js:81
+      9 / 10  free xmas/habits.js:590
+      0 / 9  again occlude.js:184
+      1 / 9  sure occlude.js:146
+      7 / 8  pose xmas/habits.js:639
+      1 / 7  greet xmas/habits.js:631
+      0 / 7  layAll occlude.js:212
+      0 / 7  covers occlude.js:197
+ru1 231s lounge lounge: old 322 draws 1789k triangles, 64.9 left out; new 332 draws 1772k triangles, 74.7 left out
+   old     262 pictures: usual 25.10 average 27.83 one in 20 47.90 over 13.9 100.0%
+   new     258 pictures: usual 23.50 average 26.90 one in 20 45.20 over 13.9 99.6%
+ru1 231s lounge thousandths of a ms a picture: old all 31638, the walls' own 180; new all 31023, the walls' own 832
+      0 / 248  hides occlude.js:234
+      0 / 112  look occlude.js:248
+      0 / 72  which occlude.js:207
+      59 / 20  pose xmas/habits.js:639
+      18 / 55  place xmas/habits.js:655
+      0 / 32  copies occlude.js:220
+      0 / 31  begin occlude.js:99
+      0 / 29  faces occlude.js:144
+      26 / 17  pumpFits xmas/habits.js:555
+      1 / 20  sees xmas/habits.js:629
+      0 / 19  alike occlude.js:79
+      18 / 14  c.personalityPose xmas/habits.js:570
+      0 / 17  a.onUploadCallback occlude.js:77
+      17 / 9  tick xmas/habits.js:609
+      0 / 16  sure occlude.js:146
+      0 / 15  layAll occlude.js:212
+      5 / 15  free xmas/habits.js:590
+      0 / 15  aimMix xmas/habits.js:38
+ru1 261s road road: old 393 draws 1858k triangles, 51.8 left out; new 433 draws 2149k triangles, 71.7 left out
+   old     280 pictures: usual 22.50 average 24.09 one in 20 37.40 over 13.9 98.2%
+   new     258 pictures: usual 25.70 average 26.74 one in 20 39.20 over 13.9 99.6%
+ru1 261s road thousandths of a ms a picture: old all 28178, the walls' own 164; new all 31306, the walls' own 891
+      1 / 291  hides occlude.js:234
+      1 / 122  look occlude.js:248
+      0 / 83  which occlude.js:207
+      11 / 36  pumpFits xmas/habits.js:555
+      1 / 34  copies occlude.js:220
+      20 / 30  c.personalityPose xmas/habits.js:570
+      0 / 28  covers occlude.js:197
+      14 / 28  free xmas/habits.js:590
+      28 / 14  pose xmas/habits.js:639
+      19 / 27  place xmas/habits.js:655
+      0 / 26  chestTurn xmas/habits.js:49
+      22 / 5  tick xmas/habits.js:609
+      0 / 22  begin occlude.js:99
+      0 / 22  dig occlude.js:193
+      0 / 21  faces occlude.js:144
+      7 / 12  c.afterUpdate xmas/habits.js:571
+      0 / 10  alone occlude.js:196
+      0 / 9  hidesCopies occlude.js:227
