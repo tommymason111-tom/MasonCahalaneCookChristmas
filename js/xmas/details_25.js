@@ -114,18 +114,19 @@ export function turkeyModel(b) {
 
 // ================================================================ 2. THE TREE'S LIGHTS
 const MODES = ['STEADY', 'TWINKLE', 'CHASE', 'SLOW GLOW', 'FLASH', 'WAVES', 'OFF'];
-function treeLights(D) {
+function* treeLights(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const bulbs = [], halos = [], M4 = new THREE.Matrix4(), V = new THREE.Vector3();
-  D.scene.traverse(o => {
+  const all = []; D.scene.traverse(o => { if (o.isMesh && (o.isInstancedMesh || (o.geometry && o.geometry.isInstancedBufferGeometry))) all.push(o); });
+  for (const o of all) { yield 1;
     if (o.isInstancedMesh && o.instanceColor && !o.userData.details && !o.userData.lampBalls) { o.updateWorldMatrix(true, false);
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); V.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld);
         if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) { const c = new THREE.Color(); o.getColorAt(i, c); bulbs.push({ m: o, i, c, y: V.y, a: Math.atan2(V.z - T.z, V.x - T.x) }); } } }
     const g = o.geometry; if (o.isMesh && g && g.isInstancedBufferGeometry && g.attributes.iPos && g.attributes.iColor && o.material.uniforms && o.material.uniforms.uFlat && o.material.uniforms.uFlat.value === 0) { o.updateWorldMatrix(true, false);
       const P = g.attributes.iPos, C = g.attributes.iColor;
       for (let i = 0; i < g.instanceCount; i++) { if (g.attributes.iTo && g.attributes.iTo.getW(i) !== 1) continue; V.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) halos.push({ g, i, c: [C.getX(i), C.getY(i), C.getZ(i)], y: V.y }); } }
-  });
-  if (bulbs.length < 10) return 'no bulbs found on the tree';
+  }
+  yield 1; if (bulbs.length < 10) return 'no bulbs found on the tree';
   bulbs.sort((a, b) => a.y - b.y); const y0 = bulbs[0].y, y1 = bulbs[bulbs.length - 1].y;
   bulbs.forEach((b, k) => { b.k = k; b.u = (b.y - y0) / Math.max(0.1, y1 - y0); b.ph = Math.random() * TAU; b.half = k % 2; });
   let mode = D.place === 'tewkes' ? 1 : 0, ledT = 0; const meshes = new Set(bulbs.map(b => b.m)), hg = new Set(halos.map(h => h.g));
@@ -157,6 +158,7 @@ function treeLights(D) {
   if (fl && fl.update) { const base = fl.update.bind(fl); fl.update = (t) => { const k = fl._t; base(t); if (fl._t % 3 === 0 && fl._t !== k) dirty = true; apply(D.t); }; }
   D.tick(() => { if (!fl || !fl.update) apply(D.t); }, new THREE.Vector3(T.x, 1.2, T.z), 22);
   D.treeMode = () => MODES[mode];
+  yield 1;
   // THE PLUG AND THE CONTROLLER: a double socket on the wall nearest the tree, the plug in it, the flex down to the
   // floor and the little controller box (8 FUNCTIONS, a button, a red light) lying by the pot
   const fy = floorY(D, T.x, T.z);
@@ -167,7 +169,7 @@ function treeLights(D) {
     for (const off of [0.75, -0.75, 1.0, -1.0, 0.55, -0.55, 1.3, -1.3]) { const hx = w.x + tx * off, hz = w.z + tz * off; const h = D.map.wallRay(hx + w.nx * 0.3, fy + 0.32, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || D.room.indoors(h.x + h.nx * 0.15, h.z + h.nz * 0.15) !== tIn) continue;
       if (D.map.wallClear(h, 0.09, fy + 0.26, fy + 0.38, 0.06)) { sock = h; break; } }
     if (sock) break; }
-  const b = D.builder(); let box = null;
+  yield 1; const b = D.builder(); let box = null;
   if (sock) {
     const ry = Math.atan2(sock.nx, sock.nz), sy = fy + 0.32;
     if (!b.thing('xd-socket')) { b.box(0.146, 0.086, 0.01, 0, 0, 0.005, 0xf6f6f2);
@@ -283,7 +285,7 @@ function teddyTail(D) {
 }
 
 // ================================================================ 5. CONDENSATION ON THE WINDOWS
-function condensation(D) {
+function* condensation(D) {
   const panes = windowPanes(D); if (!panes.length) return 'no window glass found';
   const kz = D.room.zones && D.room.zones.kitchen;
   const pos = [], uv = [], sz = [], kit = [];
@@ -294,7 +296,7 @@ function condensation(D) {
     for (const [a, b] of corners) { pos.push(c.x + u.x * a * hw, c.y + b * hh, c.z + u.z * a * hw); uv.push((a + 1) / 2, (b + 1) / 2); sz.push(p.w, p.h); kit.push(k); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('aSize', new THREE.Float32BufferAttribute(sz, 2)); g.setAttribute('aKit', new THREE.Float32BufferAttribute(kit, 1));
-  const tex = mistTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  yield 1; const tex = yield* mistTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uMist: { value: 0.5 }, uKit: { value: 0 }, uT: { value: 0 }, map: { value: tex } },
     vertexShader: `attribute vec2 aSize; attribute float aKit; varying vec2 vUv; varying vec2 vSz; varying float vK; void main() { vUv = uv; vSz = aSize; vK = aKit; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform float uMist, uKit, uT; uniform sampler2D map; varying vec2 vUv; varying vec2 vSz; varying float vK;
@@ -316,20 +318,19 @@ function condensation(D) {
   D.panes = panes;
   return true;
 }
-function mistTex() {
+function* mistTex() {
   // r: beads of water; g: soft cloudy noise; b: runs (thin streaks where a bead ran down)
-  return ownTex(256, 256, (g, w, h) => {
-    const img = g.createImageData(w, h), d = img.data, R = rng(77);
-    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
-    for (let k = 0; k < w * h; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
-    for (let n = 0; n < 900; n++) { const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
-    for (let n = 0; n < 26; n++) { const x = R() * w | 0, y0 = R() * h | 0, L = 20 + R() * 80; for (let j = 0; j < L; j++) { const k = (((y0 + j) % h) * w + ((x + Math.round(Math.sin(j * 0.2) * 1.2) + w) % w)) * 4; d[k + 2] = 255; } }
-    g.putImageData(img, 0, 0);
-  });
+  // (sixteen rows of it at a time: the lot was a picture and a half's worth, in the first few seconds)
+  const w = 256, h = 256, img = new ImageData(w, h), d = img.data, R = rng(77);
+  const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { if (!(j & 15)) yield 1; const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
+  for (let k = 0; k < w * h; k++) { if (!(k & 4095)) yield 1; d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
+  for (let n = 0; n < 900; n++) { if (!(n & 31)) yield 1; const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
+  for (let n = 0; n < 26; n++) { const x = R() * w | 0, y0 = R() * h | 0, L = 20 + R() * 80; for (let j = 0; j < L; j++) { const k = (((y0 + j) % h) * w + ((x + Math.round(Math.sin(j * 0.2) * 1.2) + w) % w)) * 4; d[k + 2] = 255; } }
+  yield 1; return ownTex(w, h, (g) => g.putImageData(img, 0, 0));
 }
 
 // ================================================================ 6. THE DRIPPING TAP (Paul fixed it)
-function drippingTap(D) {
+function* drippingTap(D) {
   const s = sinkTap(D); if (!s) return 'no kitchen sink found';
   if (!s.spout) return 'no tap found over the sink';
   const sp = s.spout, P = new THREE.Vector3(sp.x, sp.y - 0.004, sp.z), bottom = sp.floorY + 0.004;
@@ -348,6 +349,7 @@ function drippingTap(D) {
     rt += dt; const a = Math.min(1, rt / 0.8);
     ring.scale.setScalar(0.004 + a * 0.05); ring.material.opacity = 0.5 * (1 - a); ring2.scale.setScalar(0.002 + Math.max(0, a - 0.25) * 0.05); ring2.material.opacity = 0.35 * (1 - a);
   }, P, 7);
+  yield 1;
   // PAUL'S FIX: garden string wound round the tap's neck, a brown luggage tag on it, and his note on the side
   const tp = s.tap || { x: sp.x, z: sp.z, y: sp.y + 0.06 }, b = D.builder();
   const nx = tp.x, nz = tp.z, ny = Math.min(tp.y - 0.05, sp.y + 0.05);
@@ -356,7 +358,7 @@ function drippingTap(D) {
   const tag = textCard(D, 'FIXED. DON\'T TOUCH. — PAUL', { w: 160, h: 96, bg: '#c9a46a', fg: '#2a1a0a', hand: true, font: 'bold 26px x' });
   b.geo(new THREE.CylinderGeometry(0.0008, 0.0008, 0.05, 3), 0xc9b48a, [nx + Math.sin(ax) * 0.02, ny - 0.04, nz + Math.cos(ax) * 0.02]);
   b.print(tag, 0.05, 0.03, [nx + Math.sin(ax) * 0.022, ny - 0.075, nz + Math.cos(ax) * 0.022], [0, ax, 0.12]); }
-  D.statics.add(b);
+  D.statics.add(b); yield 1;
   // his note, stuck to the splashback / window behind the tap if there's a wall there
   const w = wallsAround(D, nx, s.top + 0.25, nz, 0.7).sort((a, c) => a.d - c.d)[0];
   if (w) { const nb = D.builder(), note = textCard(D, 'DO NOT TOUCH THE TAP. I HAVE FIXED IT. IT JUST NEEDS TO SETTLE. — Paul x', { w: 256, h: 200, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 30px x' });
@@ -506,7 +508,7 @@ function wrapping(D) {
 // ================================================================ 10. PHONES ON THE SIDE (buzzing, lighting up)
 const MSGS = [['Sophie', 'The girls: "brunch on the 27th?? 🥂"', '#e85a9a'], ['Jimmy', 'Squad: "you on tonight? 🎮"', '#3a8ae8'], ['Lisa', 'Asda rota: "Boxing Day 7am"', '#2a9a4a'], ['Charli', 'Flight: "Check in for TFS opens"', '#e8a02a'],
   ['Tommy', 'Slack: "quick one about Jan…"', '#8a4ae8'], ['Karen', 'Clients: "can you do the 2nd?"', '#2aa8a8'], ['Paul', 'DEALS: "-70% today only!!"', '#e83a3a'], ['Joan', 'Maureen: "Bingo Weds? x"', '#c8a02a']];
-function phones(D) {
+function* phones(D) {
   const ct = coffeeTable(D), sideSpots = [];
   // the side: a sideboard / worktop / table that's not the dinner table (or the coffee table, if that's all there is)
   const kc = D.room.kitchen && D.room.kitchen.counter, lz = D.room.zones && D.room.zones.lounge;
@@ -515,11 +517,11 @@ function phones(D) {
   if (ct) sideSpots.unshift([ct.cx, ct.cz, 0.5]);
   const owners = D.place === 'tewkes' ? [1, 0, 3] : [0, 1, 6];
   const list = []; let si = 0;
-  for (const oi of owners) {
+  for (const oi of owners) { yield 1;
     let sp = null; for (let t = 0; t < sideSpots.length && !sp; t++) { const [x, z, rad] = sideSpots[(si + t) % sideSpots.length]; const fy0 = floorY(D, x, z); sp = D.map.place(x, z, 0.09, 0.17, 0.05, { rad, notFloor: true, lo: fy0 + 0.35, hi: fy0 + 1.15, ry: Math.random() * TAU, phase: Math.random() * 6 }); } si++;
-    if (!sp) continue;
+    if (!sp) continue; yield 1;
     const [name, , accent] = MSGS[oi];
-    const scr = ownTex(128, 256, (g, w, h) => drawLock(g, w, h, name, null, accent, false));
+    const scr = ownTex(128, 256, (g, w, h) => drawLock(g, w, h, name, null, accent, false)); yield 1;
     const b = D.builder(), real = b.thing('xd-phone-' + (name === 'Sophie' ? 'pink' : name === 'Jimmy' ? 'black' : 'navy')); if (!real) { b.box(0.075, 0.008, 0.155, 0, 0.004, 0, name === 'Sophie' ? 0xe8a0c0 : name === 'Jimmy' ? 0x202428 : 0x2a3a4a);      // the case
     b.box(0.07, 0.0015, 0.15, 0, 0.0085, 0, 0x0c0e12); }
     if (name === 'Sophie' && !real) for (let i = 0; i < 18; i++) b.box(0.006, 0.0012, 0.006, (Math.random() - 0.5) * 0.06, 0.0015, (Math.random() - 0.5) * 0.14, 0xfff0f8);      // (glitter on the back)
