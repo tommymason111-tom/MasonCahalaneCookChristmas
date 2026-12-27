@@ -5,7 +5,14 @@
   "assets/hall"
  ],
  "from": [
-  "tools/hall/*"
+  "tools/hall/bake.py",
+  "tools/hall/clean.py",
+  "tools/hall/even.py",
+  "tools/hall/fir.py",
+  "tools/hall/hall.py",
+  "tools/hall/kit.py",
+  "tools/hall/pack.py",
+  "tools/hall/pics.py"
  ],
  "since": "2c7b90994"
 }
