@@ -6,6 +6,7 @@
 // it's turned, those few corners are left out of the room and a copy of them is drawn, turned.
 //   new Taps(game, { renderer, camera, touch, loose })   .update(dt)   .on('the kitchen') -> is it running?   .dispose()
 //   for the hands (reach.js): .offer(...)  .take(h, H, near)  .hold(h, dt, off)
+import { busyHands } from './atit.js';
 import * as THREE from 'three';
 import { matrixOf } from '../levels/stand.js';
 import * as things from '../things.js';
@@ -205,7 +206,7 @@ export class Taps {
   on(name) { return this.all.some(U => U.name === name && (U.k > 0.02 || U.f > 0.02)); }
   update(dt) {
     this.t += dt; if ((this.clubT = (this.clubT || 0) - dt) <= 0) { this.clubT = 0.5; try { this.club(); if (this.bar && this.bar.far && this.g.player.reach && this.bar.mid.distanceToSquared(this.g.player.head) < 20) { this.bar.far = false; this.clubHandles(this.bar); } } catch (e) { console.warn('the bar sink', e); } } if (this.said > 0) this.said -= dt; if (this.soon && (this.soon.t -= dt) <= 0) { const { c, s } = this.soon; this.soon = null; if (!c.down) c.say(s, 3); }
-    if (this.wait.length && this.g.player.reach) { const H = this.wait.pop(); if (H.cut === undefined) try { this.find(H); } catch (e) { console.warn('tap handle', H.U.id, e); H.cut = null; } }
+    if (this.wait.length && this.g.player.reach && !busyHands()) { const H = this.wait.pop(); if (H.cut === undefined) try { this.find(H); } catch (e) { console.warn('tap handle', H.U.id, e); H.cut = null; } }
     if (!this.live || dt <= 0) return; let busy = false; for (const B of this.bowls.values()) { B.in = 0; B.n = 0; }
     this.nearT -= dt; if (this.nearT <= 0) { this.nearT = 0.25; this.around(); }
     for (const U of this.all) if (this.run(U, dt)) busy = true; for (const B of this.bowls.values()) if (this.lie(B, dt)) busy = true; if (this.full.size && this.cups(dt)) busy = true; if (!busy) this.live = false; }

@@ -11,7 +11,7 @@
 // one atlas texture; the moving ones are their own small meshes and only update while you're near enough to see them.
 import * as THREE from 'three';
 import { getData, keepData, ver } from '../piccache.js';
-import { step } from '../pace.js';
+import { step } from '../pace.js'; import { busyHands } from './atit.js';
 import { inStrips } from '../sharper.js';
 import { SurfaceMap, levelMeshes, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
 import { Puffs } from './details_fx.js';
@@ -154,7 +154,7 @@ export function initDetails(game) {
     get big() { return !cur && !!jobs[0] && !!jobs[0].long; },      // (is what's next one of the long ones? D.calm: then it's left for a slice of its own)
     workMs: () => D.workMs, build: (ms) => !D.done && work(ms),      // (a slice of building and nothing else: before you're in the house: main.js)
     update(dt) {
-      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
+      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !busyHands() && !(xr && D.t < 0.5) && !(game.extras && game.extras.away && game.extras.away.on)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do. Off at the beach, the house isn't the house: extras/away.js. It's got on with when you're home)
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
       if ((chk -= dt) <= 0) { chk = 0.25; const U = D.ups, C = D.culls; for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r; }
