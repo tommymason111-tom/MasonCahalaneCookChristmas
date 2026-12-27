@@ -898,10 +898,10 @@ async function drawAside(draw, long, wait, stop = null) {      // (long: how lon
 }
 // (your hands, drawn once in this house's light, with their shadow, and the ring, line and glow that show what they're pointing at. They're the ones you've got in the hallway: lent for the one drawing, and given straight back)
 function handsSeen(draw) {
-  const L = Object.values(player.ctrlHands || {}).filter(h => h && h.ready).map(h => [h.root, h.root.parent, h.root.visible]); if (!L.length) return;
+  const L = Object.values(player.ctrlHands || {}).filter(h => h && h.ready).map(h => [h.root, h.root.parent, h.root.visible]); if (!L.length) return; const band = APP.ui && APP.ui.band, watch = band && band.ahead ? band.ahead() : null, wore = !!watch && watch.visible;      // (and your watch, that's on the left one)
   const lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; }, mine = player.reach ? player.reach.made.filter(o => o.parent === scene).map(o => [o, o.visible]) : [], off = scene.children.filter(o => o.visible && !lit(o)), culled = [], cast2 = [];
-  try { for (const o of off) o.visible = false; for (const [o] of mine) o.visible = true; for (const [r] of L) { scene.add(r); r.visible = true; r.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } if (x.isSkinnedMesh && !x.castShadow) { x.castShadow = true; cast2.push(x); } }); } draw(() => renderer.render(scene, camera)); }
-  finally { for (const x of culled) x.frustumCulled = true; for (const x of cast2) x.castShadow = false; for (const [r, p, v] of L) { r.visible = v; if (p) p.add(r); else scene.remove(r); } for (const [o, v] of mine) o.visible = v; for (const o of off) o.visible = true; }
+  try { for (const o of off) o.visible = false; for (const [o] of mine) o.visible = true; if (watch) watch.visible = true; for (const [r] of L) { scene.add(r); r.visible = true; r.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } if (x.isSkinnedMesh && !x.castShadow) { x.castShadow = true; cast2.push(x); } }); } draw(() => renderer.render(scene, camera)); }
+  finally { for (const x of culled) x.frustumCulled = true; for (const x of cast2) x.castShadow = false; if (watch) watch.visible = wore; for (const [r, p, v] of L) { r.visible = v; if (p) p.add(r); else scene.remove(r); } for (const [o, v] of mine) o.visible = v; for (const o of off) o.visible = true; }
 }
 // READY FOR YOU: with the hallway still up and everyone in, everything your first picture of the house needs is made and sent:
 // the family (their shapes, pictures and shadows), and your hands as they look in this house's light. So the first picture is
@@ -915,7 +915,7 @@ function handsSeen(draw) {
 const REHEARSE = APP.rehearsed ? 12 : 26, FLOP = APP.rehearsed ? 7 : 14, rehCam = camera.clone(false); XM.rehearsed = [];
 // (what can be practised before there's anybody in the house, and what can't)
 const ALONE = [(d) => player.update(d, G.time), (d) => items.update(d), (d) => physics.step(d, false), (d) => { if (teddy) teddy.update(d); if (life) life.update(d); }, (d) => room.update && room.update(d), (d) => { lit.tick(d, cast, room.floorAt, driving && driving.cars); if (eve) eve.tick(d, driving); }, () => items.keepUp()];
-const ONCE = APP.rehearsed ? [] : [...ALONE, updateCast, (d) => details && details.update(d), () => renderer.xr.isPresenting && APP.ui && APP.ui.late()];
+const ONCE = APP.rehearsed ? [] : [...ALONE, updateCast, (d) => details && details.update(d), () => renderer.xr.isPresenting && APP.ui && APP.ui.late(), () => renderer.xr.isPresenting && player.reach && player.reach.practise()];
 // (PRACTISED WHILE THE CHIP'S BUSY. The house's pictures go to the chip so much a picture, a couple of seconds of it with little else to do, and all of this used to wait till the end of that, with you at the door. So what can be is begun beside
 //  them, or while you're at the cards: sums only, nothing's drawn, one piece a picture and never two, in its turn with everything else that's going on; the first go at each, the long one, when you're stood still. Four times round. Whatever's not had
 //  its first go by the time everybody's in has it then, as it always did)
@@ -960,7 +960,7 @@ async function ready() { if (!renderer.xr.isPresenting) return; await nearly(); 
   try { if (!open1) { await drawAside((fn) => into(aside, fn), SLICE, restChip); await stoodStill(); openAhead(); await stoodStill(); await rehearse(aside, 8); } PM('rehearsed'); }
   catch (e) { console.warn('ready', e); } finally { aside.dispose(); allDown(); if (!renderer.xr.isPresenting) game.vr = null; } }
 async function getReady() {
-  PM('ready'); const aside = asideTarget();
+  PM('ready'); const aside = asideTarget(); if (APP.ui && APP.ui.band) APP.ui.band.ahead();      // (your watch goes on now, so it's got ready along with the hand it's on)
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
     await Promise.race([bringing, without]); await getOn(() => !W.enough, SLICE); PM('left-done');
     // (which walls hide what's worked out here, before the door opens: occlude.js)
