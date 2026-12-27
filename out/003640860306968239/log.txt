@@ -1,0 +1,10 @@
+hswingA 6s SAYS sharper: strips could not be checked
+hswingA 20s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,cord,hang,shot,reel,launch,rip
+hswingA 20s --- sandybay
+hswingA 20s THREW in sandybay TypeError: f is not a function
+    at wrap (eval at evaluate (:311:30), <anonymous>:22:200)
+    at eval (eval at evaluate (:311:30), <anonymous>:46:46)
+    at async <anonymous>:337:30
+hswingA 20s worst picture 7.1 ms, over 12: 0
+hswingA 20s off, left in the scene 0
+hswingA 20s PROBLEMS 1 warning sharper: strips could not be checked

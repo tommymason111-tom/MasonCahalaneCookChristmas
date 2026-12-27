@@ -1,0 +1,1 @@
+nn3 5s SAYS sharper: strips could not be checked
