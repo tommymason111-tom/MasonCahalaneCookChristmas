@@ -4,25 +4,28 @@
 //   tops.ray(from, dir, far, out)   the first of them that way
 // Nan's own house, its garden and Tewkes Road are solid.js's, every triangle of them; this is the park beyond. A home's roof is worked out once for each of the five kinds of home, from its plainest shape, the first time one's near; so's each of the big buildings
 import * as THREE from 'three';
-import { KINDS } from '../../levels/park_treeshape.js';
-const _v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], TC = 24, NO = -99;
+import { KINDS } from '../../levels/park_treeshape.js'; import { straight } from '../../pace.js';
+const TC = 24, NO = -99;
 
-// the tops of a shape's triangles, on a square grid
+// the tops of a shape's triangles, on a square grid. (*of: a bit at a time)
+const heights = (geo, m, cell) => straight(new Heights().of(geo, m, cell));
 class Heights {
-  constructor(geo, m, cell) {
-    const P = geo.attributes.position, I = geo.index, n = I ? I.count : P.count; let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; const v = _v[0]; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); if (m) v.applyMatrix4(m); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); }
+  *of(geo, m, cell) {
+    const _v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], P = geo.attributes.position, I = geo.index, n = I ? I.count : P.count; let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; const v = _v[0]; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); if (m) v.applyMatrix4(m); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); if (i % 4000 === 3999) yield; } yield;
     this.c = cell; this.x0 = x0; this.z0 = z0; const w = this.w = Math.max(1, Math.min(400, Math.ceil((x1 - x0) / cell))), d = this.d = Math.max(1, Math.min(400, Math.ceil((z1 - z0) / cell))), H = this.H = new Float32Array(w * d).fill(NO);
-    for (let i = 0; i + 2 < n; i += 3) { for (let k = 0; k < 3; k++) { _v[k].fromBufferAttribute(P, I ? I.getX(i + k) : i + k); if (m) _v[k].applyMatrix4(m); } const [a, b, c] = _v, D = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z); if (Math.abs(D) < 1e-6) continue;
+    for (let i = 0; i + 2 < n; i += 3) { if (i % 900 === 897) yield; for (let k = 0; k < 3; k++) { _v[k].fromBufferAttribute(P, I ? I.getX(i + k) : i + k); if (m) _v[k].applyMatrix4(m); } const [a, b, c] = _v, D = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z); if (Math.abs(D) < 1e-6) continue;
       const lo = (p, q, r, o) => Math.max(0, Math.floor((Math.min(p, q, r) - o) / cell)), hi = (p, q, r, o, N) => Math.min(N - 1, Math.floor((Math.max(p, q, r) - o) / cell)), e = -0.02;
-      for (let j = lo(a.z, b.z, c.z, z0), J = hi(a.z, b.z, c.z, z0, d); j <= J; j++) for (let i2 = lo(a.x, b.x, c.x, x0), X = hi(a.x, b.x, c.x, x0, w); i2 <= X; i2++) { const px = x0 + (i2 + 0.5) * cell, pz = z0 + (j + 0.5) * cell, s = ((b.z - c.z) * (px - c.x) + (c.x - b.x) * (pz - c.z)) / D, t = ((c.z - a.z) * (px - c.x) + (a.x - c.x) * (pz - c.z)) / D, u = 1 - s - t; if (s < e || t < e || u < e) continue; const y = s * a.y + t * b.y + u * c.y, o = j * w + i2; if (y > H[o]) H[o] = y; } } }
+      for (let j = lo(a.z, b.z, c.z, z0), J = hi(a.z, b.z, c.z, z0, d); j <= J; j++) for (let i2 = lo(a.x, b.x, c.x, x0), X = hi(a.x, b.x, c.x, x0, w); i2 <= X; i2++) { const px = x0 + (i2 + 0.5) * cell, pz = z0 + (j + 0.5) * cell, s = ((b.z - c.z) * (px - c.x) + (c.x - b.x) * (pz - c.z)) / D, t = ((c.z - a.z) * (px - c.x) + (a.x - c.x) * (pz - c.z)) / D, u = 1 - s - t; if (s < e || t < e || u < e) continue; const y = s * a.y + t * b.y + u * c.y, o = j * w + i2; if (y > H[o]) H[o] = y; } } return this; }
   // (between four cells where they're all part of it; else the nearest)
   at(x, z) { const u = (x - this.x0) / this.c - 0.5, v = (z - this.z0) / this.c - 0.5, i = Math.floor(u), j = Math.floor(v), { w, d, H } = this; if (i >= 0 && j >= 0 && i + 1 < w && j + 1 < d) { const o = j * w + i, a = H[o], b = H[o + 1], c = H[o + w], e = H[o + w + 1]; if (Math.max(a, b, c, e) - Math.min(a, b, c, e) < 1.2) { const p = u - i, q = v - j; return (a * (1 - p) + b * p) * (1 - q) + (c * (1 - p) + e * p) * q; } } const a = Math.round(u), b = Math.round(v); return a >= 0 && b >= 0 && a < w && b < d ? H[b * w + a] : NO; }
 }
 
 export class Tops {
   constructor(room) { this.room = room; this.P = room.park || null; this.kinds = new Map(); this.big = new Map(); this.what = ''; this.tree = null; this.trees = null; this.from = null; this.o = { x: 0, y: 0, z: 0 }; }
-  home(d) { let m = this.kinds.get(d.id); if (!m) { const g = d.far || d.mid || d.near; if (!g) return null; m = new Heights(g, null, 0.25); this.kinds.set(d.id, m); } return m; }
-  build(b) { let m = this.big.get(b); if (m === undefined) { const L = []; b.m[1].updateMatrixWorld(true); b.m[1].traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.position && !(o.material && o.material.transparent)) L.push(new Heights(o.geometry, o.matrixWorld, 0.4)); }); this.big.set(b, m = L); } return m; }
+  home(d) { let m = this.kinds.get(d.id); if (!m) { const g = d.far || d.mid || d.near; if (!g) return null; m = heights(g, null, 0.25); this.kinds.set(d.id, m); } return m; }
+  build(b) { let m = this.big.get(b); if (m === undefined) { const L = []; b.m[1].updateMatrixWorld(true); b.m[1].traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.position && !(o.material && o.material.transparent)) L.push(heights(o.geometry, o.matrixWorld, 0.4)); }); this.big.set(b, m = L); } return m; }
+  // (before he's ever put a suit on: the roof of each kind of home there is, and where the trees are. Asked for the first time as he took off, or by whoever was coming for him, each was up to ten thousandths of a second)
+  *ahead() { const P = this.P; if (!P) return; for (const h of P.homes || []) { const d = h && h.d, g = d && !this.kinds.has(d.id) && (d.far || d.mid || d.near); if (!g) continue; yield; const m = yield* new Heights().of(g, null, 0.25); if (!this.kinds.has(d.id)) this.kinds.set(d.id, m); } yield; this.wood(); }
   // (the trees, a square of land at a time)
   wood() { const F = this.P.forest; if (!F || this.from === F.cells) return; this.from = F.cells; const M = this.trees = new Map(); for (const c of F.cells) for (const t of c.L) { if (t.small || t.kind >= KINDS.length) continue; const K = KINDS[t.kind], h = K.h * t.k, r = Math.min(K.w * 0.42, K.h * 0.36) * t.k, q = { x: t.x, z: t.z, y: t.y, h, r, cy: t.y + h - r * 1.05, trunk: 0.1 + 0.02 * h }, k = Math.floor(t.x / TC) * 4096 + Math.floor(t.z / TC); let L = M.get(k); if (!L) M.set(k, L = []); L.push(q); } }
   near(x, z) { this.wood(); const O = this.found || (this.found = []); O.length = 0; const M = this.trees; if (!M) return O; const i0 = Math.floor((x - 5) / TC), i1 = Math.floor((x + 5) / TC), j0 = Math.floor((z - 5) / TC), j1 = Math.floor((z + 5) / TC); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const L = M.get(i * 4096 + j); if (L) for (const t of L) if (Math.abs(t.x - x) < 5 && Math.abs(t.z - z) < 5) O.push(t); } return O; }
