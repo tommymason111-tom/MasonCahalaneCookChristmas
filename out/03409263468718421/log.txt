@@ -17,3 +17,81 @@ plq1s 77s now0 the shadow (shapes inside alone draws skips, all draws skips) the
      10.7 punch a bad guy: 0 0 0 0 0 2023 36 > 0 0 0 0 0 2024 36 > 0 0 0 0 0 2025 36
 plq1s 77s now0 dearest: 28.9 to the neighbours #1 | 25.6 suit on #1 | 25.3 to the neighbours #1 | 23.4 to the neighbours #1 | 18.7 carry #1 | 15.3 to the neighbours #1 | 14.5 suit on #1 | 14.3 suit on #1 | 13.8 to the neighbours #1 | 12.6 to the lawn #1 | 12.4 to the neighbours #1 | 11.3 pick up #1 | 10.9 getting there #1 | 10.7 punch a bad guy #1
 plq1s 77s now0 told: neighbour 1: nobody
+plq1s 244s before1 pics 3579  usual 10.3  pic 9.7  p95 18.0  p99 24.3  most 49.4  o5 114  o10 29  o20 6  sum5 477.0  gc 232.8  gcm 26.9 old files 30
+plq1s 244s before1 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     34.1 to the neighbours: 0 0 0 0 0 490 36 > 0 0 0 0 0 491 36 > 0 0 0 0 0 492 36
+     32.7 suit on: 0 0 0 0 0 3489 36 > 0 0 0 0 0 3490 36 > 0 0 0 0 0 3491 36
+     26.5 to the neighbours: 0 0 0 0 0 815 36 > 0 0 0 0 0 816 36 > 0 0 0 0 0 817 36
+     26.3 to the neighbours: 0 0 0 0 0 303 36 > 0 0 0 0 0 304 36 > 0 0 0 0 0 305 36
+     22.6 to the neighbours: 0 0 0 0 0 476 36 > 0 0 0 0 0 477 36 > 0 0 0 0 0 478 36
+     20.8 to the neighbours: 0 0 0 0 0 1032 36 > 0 0 0 0 0 1033 36 > 0 0 0 0 0 1034 36
+     19.0 to the neighbours: 0 0 0 0 0 320 36 > 0 0 0 0 0 321 36 > 0 0 0 0 0 322 36
+     18.0 to the lawn: 0 0 0 0 0 3481 36 > 0 0 0 0 0 3482 36 > 0 0 0 0 0 3483 36
+     17.9 to the neighbours: 0 0 0 0 0 1752 36 > 0 0 0 0 0 1753 36 > 0 0 0 0 0 1754 36
+     16.9 to the neighbours: 0 0 0 0 0 830 36 > 0 0 0 0 0 831 36 > 0 0 0 0 0 832 36
+     16.9 getting there: 0 0 0 0 0 127 36 > 0 0 0 0 0 128 36 > 0 0 0 0 0 129 36
+     16.5 punch: 0 0 0 0 0 252 36 > 0 0 0 0 0 253 36 > 0 0 0 0 0 254 36
+     15.3 getting there: 0 0 0 0 0 126 36 > 0 0 0 0 0 127 36 > 0 0 0 0 0 128 36
+     14.5 suit on: 0 0 0 0 0 3492 36 > 0 0 0 0 0 3493 36 > 0 0 0 0 0 3494 36
+plq1s 244s before1 dearest: 34.1 to the neighbours #1 | 32.7 suit on #1 | 26.5 to the neighbours #1 | 26.3 to the neighbours #1 | 22.6 to the neighbours #1 | 20.8 to the neighbours #1 | 19.0 to the neighbours #1 | 18.0 to the lawn #1 | 17.9 to the neighbours #1 | 16.9 to the neighbours #1 | 16.9 getting there #1 | 16.5 punch #1 | 15.3 getting there #1 | 14.5 suit on #1
+plq1s 244s before1 told: 
+plq1s 325s before2 pics 1802  usual 11.6  pic 10.7  p95 19.1  p99 27.4  most 44.2  o5 77  o10 30  o20 8  sum5 411.7  gc 161.3  gcm 24.6 old files 30
+plq1s 325s before2 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     27.9 suit on: 0 0 0 0 0 1708 36 > 0 0 0 0 0 1709 36 > 0 0 0 0 0 1710 36
+     27.5 to the neighbours: 0 0 0 0 0 729 36 > 0 0 0 0 0 730 36 > 0 0 0 0 0 731 36
+     27.4 to the neighbours: 0 0 0 0 0 1322 36 > 0 0 0 0 0 1323 36 > 0 0 0 0 0 1324 36
+     24.7 to the neighbours: 0 0 0 0 0 415 36 > 0 0 0 0 0 416 36 > 0 0 0 0 0 417 36
+     23.3 to the neighbours: 0 0 0 0 0 542 36 > 0 0 0 0 0 543 36 > 0 0 0 0 0 544 36
+     22.5 to the neighbours: 0 0 0 0 0 615 36 > 0 0 0 0 0 616 36 > 0 0 0 0 0 617 36
+     21.7 to the neighbours: 0 0 0 0 0 874 36 > 0 0 0 0 0 875 36 > 0 0 0 0 0 876 36
+     20.7 suit on: 0 0 0 0 0 1722 36 > 0 0 0 0 0 1723 36 > 0 0 0 0 0 1724 36
+     18.5 getting there: 0 0 0 0 0 1606 36 > 0 0 0 0 0 1607 36 > 0 0 0 0 0 1608 36
+     17.2 to the neighbours: 0 0 0 0 0 1168 36 > 0 0 0 0 0 1169 36 > 0 0 0 0 0 1170 36
+     16.1 to the lawn: 0 0 0 0 0 1693 36 > 0 0 0 0 0 1694 36 > 0 0 0 0 0 1695 36
+     14.6 suit on: 0 0 0 0 0 1709 36 > 0 0 0 0 0 1710 36 > 0 0 0 0 0 1711 36
+     14.1 to the neighbours: 0 0 0 0 0 1243 36 > 0 0 0 0 0 1244 36 > 0 0 0 0 0 1245 36
+     14.0 to the neighbours: 0 0 0 0 0 875 36 > 0 0 0 0 0 876 36 > 0 0 0 0 0 877 36
+plq1s 325s before2 dearest: 27.9 suit on #1 | 27.5 to the neighbours #1 | 27.4 to the neighbours #1 | 24.7 to the neighbours #1 | 23.3 to the neighbours #1 | 22.5 to the neighbours #1 | 21.7 to the neighbours #1 | 20.7 suit on #1 | 18.5 getting there #1 | 17.2 to the neighbours #1 | 16.1 to the lawn #1 | 14.6 suit on #1 | 14.1 to the neighbours #1 | 14.0 to the neighbours #1
+plq1s 325s before2 told: neighbour 1: nobody
+plq1s 471s now3 pics 3789  usual 10.7  pic 10.1  p95 18.2  p99 24.8  most 49.3  o5 143  o10 42  o20 7  sum5 583.3  gc 255.3  gcm 32.0 old files 0
+plq1s 471s now3 the shadow (shapes inside alone draws skips, all draws skips) the picture before, that one, the next:
+     25.4 getting there: 0 0 0 0 0 346 36 > 0 0 0 0 0 347 36 > 0 0 0 0 0 348 36
+     23.7 to the lawn: 0 0 0 0 0 3769 36 > 0 0 0 0 0 3770 36 > 0 0 0 0 0 3771 36
+     23.3 suit on: 0 0 0 0 0 3795 36 > 0 0 0 0 0 3796 36 > 0 0 0 0 0 3797 36
+     22.8 suit on: 0 0 0 0 0 3778 36 > 0 0 0 0 0 3779 36 > 0 0 0 0 0 3780 36
+     22.0 to the neighbours: 0 0 0 0 0 465 36 > 0 0 0 0 0 466 36 > 0 0 0 0 0 467 36
+     21.5 to the neighbours: 0 0 0 0 0 656 36 > 0 0 0 0 0 657 36 > 0 0 0 0 0 658 36
+     20.2 to the neighbours: 0 0 0 0 0 2062 36 > 0 0 0 0 0 2063 36 > 0 0 0 0 0 2064 36
+     18.2 to the neighbours: 0 0 0 0 0 1617 36 > 0 0 0 0 0 1618 36 > 0 0 0 0 0 1619 36
+     17.6 to the neighbours: 0 0 0 0 0 1311 36 > 0 0 0 0 0 1312 36 > 0 0 0 0 0 1313 36
+     17.5 to the neighbours: 0 0 0 0 0 790 36 > 0 0 0 0 0 791 36 > 0 0 0 0 0 792 36
+     17.2 to the neighbours: 0 0 0 0 0 1516 36 > 0 0 0 0 0 1517 36 > 0 0 0 0 0 1518 36
+     17.0 to the neighbours: 0 0 0 0 0 1139 36 > 0 0 0 0 0 1140 36 > 0 0 0 0 0 1141 36
+     16.1 suit on: 0 0 0 0 0 3782 36 > 0 0 0 0 0 3783 36 > 0 0 0 0 0 3784 36
+     14.9 to the neighbours: 0 0 0 0 0 935 36 > 0 0 0 0 0 936 36 > 0 0 0 0 0 937 36
+plq1s 471s now3 dearest: 25.4 getting there #1 | 23.7 to the lawn #1 | 23.3 suit on #1 | 22.8 suit on #1 | 22.0 to the neighbours #1 | 21.5 to the neighbours #1 | 20.2 to the neighbours #1 | 18.2 to the neighbours #1 | 17.6 to the neighbours #1 | 17.5 to the neighbours #1 | 17.2 to the neighbours #1 | 17.0 to the neighbours #1 | 16.1 suit on #1 | 14.9 to the neighbours #1
+plq1s 471s now3 told: neighbour 1: nobody
+plq1s 471s getting there        now: 10.9/25.4    before: 16.9/18.5
+plq1s 471s pick up              now: 11.3/10.6    before: 9.3/12.4
+plq1s 471s carry                now: 18.7/5.5    before: 6.5/6.4
+plq1s 471s throw                now: 5.9/9.8    before: 14.1/12.0
+plq1s 471s punch                now: 10.2/5.9    before: 16.5/13.5
+plq1s 471s slap                 now: 10.3/6.3    before: 7.4/6.3
+plq1s 471s to the neighbours    now: 28.9/22.0    before: 34.1/27.5
+plq1s 471s neighbour punch      now: 6.9/12.1    before: 9.6
+plq1s 471s to the lawn          now: 12.6/23.7    before: 18.0/16.1
+plq1s 471s suit on              now: 25.6/23.3    before: 32.7/27.9
+plq1s 471s punch a bad guy      now: 10.7/10.7    before: 12.9/11.4
+plq1s 471s suit off             now: 10.6/5.4    before: 5.9/7.7
+plq1s 471s end                  now: 0.0/3.7    before: 0.6/1.2
+plq1s 471s usual                now: 11.6/10.7 = 11.1    before: 10.3/11.6 = 10.9
+plq1s 471s p95                  now: 17.0/18.2 = 17.6    before: 18.0/19.1 = 18.6
+plq1s 471s p99                  now: 23.5/24.8 = 24.1    before: 24.3/27.4 = 25.9
+plq1s 471s o5                   now: 61.0/143.0 = 102.0    before: 114.0/77.0 = 95.5
+plq1s 471s o10                  now: 17.0/42.0 = 29.5    before: 29.0/30.0 = 29.5
+plq1s 471s o20                  now: 4.0/7.0 = 5.5    before: 6.0/8.0 = 7.0
+plq1s 471s sum5                 now: 274.8/583.3 = 429.1    before: 477.0/411.7 = 444.3
+plq1s 471s gc                   now: 122.4/255.3 = 188.9    before: 232.8/161.3 = 197.1
+plq1s 471s PROBLEMS 1 warning sharper: strips could not be checked
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
