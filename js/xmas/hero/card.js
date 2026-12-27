@@ -24,7 +24,8 @@ export class Card {
   // a suit's gone on, or come off
   turned() { this.page = this.H.on ? 'moves' : 'choose'; this.from = 0; this.hot = -1; this.sig = -1; this.up = false; }
   update(dt) {
-    const H = this.H, w = H.g.wrist, on = !!w && H.xr && !H.calm && H.g.modeId === 'roam'; if (!on) { if (this.w) { this.w.hide('hero'); this.w = null; this.up = false; } return; }
+    const H = this.H, w = H.g.wrist, on = !!w && H.xr && !H.calm && H.g.modeId === 'roam'; if (!on) { if (this.w) { this.w.full = false; this.w.hide('hero'); this.w = null; this.up = false; } return; }
+    w.full = !!(H.who && H.who.full);      // (both his hands on a cord, one right by the other's wrist: that's not him reading it, and TAKE IT OFF is on it)
     if (this.w !== w) { this.w = w; this.up = false; } if (!this.pics.going && (w.open || H.warmed)) this.pics.start(); this.t += dt;
     // (what's lit, and how ready each is: drawn again only when that's changed)
     let s = this.pics.v; if (this.page === 'moves' || this.page === 'one') { const L = H.moves; for (let i = 0; i < L.length; i++) s = (s * 23 + (H.isLit(L[i].id) ? 11 : 0) + Math.round((H.waits.has(L[i].id) ? H.waits.get(L[i].id) : 1) * 10)) % 1000003; } if (H.raid) s = (s * 31 + (H.raid.on ? 5 : 0) + (H.raid.gore ? 3 : 0) + (H.raid.left || 0) * 7 + Math.round((H.raid.hp || 0) * 24)) % 1000003; if (H.round) s = (s * 31 + H.round.v) % 1000003; if (H.next) s += 7; if (s !== this.sig) { this.sig = s; this.again(); }
