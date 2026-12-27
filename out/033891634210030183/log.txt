@@ -18,3 +18,15 @@ iL_iphone 72s 1. tewkes all ready behind the menu: pictures and shapes 272 MB (m
 iL_iphone 72s       clocks 4, ears 52, sounds going 0
 iL_iphone 87s 2. sandybay all ready behind the menu: pictures and shapes 376 MB (most 395; bmp 0, cv 50, tex 216, rb 52, buf 58), page's own 75 + 229, whole browser 1655; pictures 212 shapes 212 shaders 153, page bits 2987; still held: none
 iL_iphone 87s       clocks 4, ears 52, sounds going 0
+iL_iphone 95s 3. tewkes all ready behind the menu: pictures and shapes 272 MB (most 395; bmp 0, cv 33, tex 152, rb 46, buf 42), page's own 73 + 193, whole browser 1484; pictures 184 shapes 263 shaders 151, page bits 2987; still held: none
+iL_iphone 95s       clocks 4, ears 52, sounds going 0
+iL_iphone 103s 4. sandybay all ready behind the menu: pictures and shapes 377 MB (most 422; bmp 0, cv 50, tex 216, rb 52, buf 59), page's own 78 + 229, whole browser 1678; pictures 212 shapes 212 shaders 153, page bits 2987; still held: none
+iL_iphone 103s       clocks 4, ears 52, sounds going 0
+iL_iphone 112s in at sandybay after 0.2 s, 6 s of it: pictures and shapes 577 MB (most 577; bmp 0, cv 55, tex 368, rb 52, buf 102), page's own 98 + 343, whole browser 2596; pictures 406 shapes 336 shaders 190, page bits 3137; still held: 4 XM, 4 room, 4 scene, 4 physics, 4 player, 4 items
+iL_iphone 112s       clocks 11, ears 55, sounds going 17
+iL_iphone 112s       every since: +7 js/xmas/main.js:145:82 < new Promise (<anonymous>)
+iL_iphone 112s       ears since: +1 hookWake (js/audio.js:36:12) < initAudio (js/audio.js:42:3) ; +3 hookWake (js/audio.js:37:67) < initAudio (js/audio.js:42:3) ; +1 Screen.make (js/xmas/hero/screen.js:39:133) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:177) < Screen.update (js/xmas/hero/screen.js:59:28) ; +1 Screen.make (js/xmas/hero/screen.js:39:219) < Screen.update (js/xmas/hero/screen.js:59:28) ; -1 ahead (js/xmas/ahead.js:26:117) < async js/xmas/main.js:104:12 ; -1 ahead (js/xmas/ahead.js:26:162) < async js/xmas/main.js:104:12 ; -1 ahead (js/xmas/ahead.js:29:248) < async js/xmas/main.js:104:12 ; -1 js/xmas/main.js:107:56
+iL_iphone 112s       loops since: +3 Object.set (js/xmas/details_sound.js:163:119) < Object.fn (js/xmas/details_more2.js:197:61) ; +2 Carols.sound (js/xmas/carols.js:68:162) < Carols.bell (js/xmas/carols.js:74:42) ; +12 tone (js/xmas/details_sound.js:21:86) < bell (js/xmas/details_sound.js:25:115)
+iL_iphone 112s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+iL_iphone 112s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
