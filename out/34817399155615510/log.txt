@@ -1,0 +1,13 @@
+sololl3 8s SAYS sharper: strips could not be checked
+sololl3 156s in headset true; 3225 things put in place both ways: 0 numbers different, (0 that three.js's own way did not give the same twice)
+sololl3 233s lounge 
+   old   584 pictures: usual 10.80 average 11.27 one in 20 15.80 over 13.9 10.1% over 11.1 44.0% | 270 draws 1475k | moved 6.91 of the family a picture; within 5 m 4.77, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 13.6 11.2 10.6 9.8 10.5 11.0 10.4 12.1
+   both  586 pictures: usual 10.70 average 11.01 one in 20 14.20 over 13.9 7.3% over 11.1 42.2% | 272 draws 1480k | moved 6.81 of the family a picture; within 5 m 4.76, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 12.3 11.6 9.8 10.0 10.6 10.5 10.1 12.7
+   eye   572 pictures: usual 11.30 average 11.67 one in 20 15.20 over 13.9 11.7% over 11.1 53.3% | 271 draws 1474k | moved 6.85 of the family a picture; within 5 m 4.95, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 13.0 11.1 11.7 10.2 11.1 11.4 10.5 12.4
+   put   583 pictures: usual 10.70 average 11.19 one in 20 15.50 over 13.9 8.2% over 11.1 41.0% | 271 draws 1475k | moved 6.86 of the family a picture; within 5 m 4.88, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 13.5 11.3 9.9 9.5 10.3 11.2 10.0 11.9
+sololl3 309s garden 
+   old   647 pictures: usual 8.60 average 9.14 one in 20 13.10 over 13.9 3.2% over 11.1 17.9% | 230 draws 1015k | moved 4.47 of the family a picture; within 5 m 0.09, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 9.4 8.2 10.8 7.5 10.5 7.7 9.7 7.9
+   both  670 pictures: usual 8.40 average 8.82 one in 20 12.20 over 13.9 0.9% over 11.1 13.6% | 232 draws 1026k | moved 4.47 of the family a picture; within 5 m 0.00, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 8.9 8.5 9.4 7.2 10.4 7.6 9.8 8.1
+   eye   666 pictures: usual 8.40 average 8.86 one in 20 12.40 over 13.9 1.7% over 11.1 14.4% | 230 draws 1016k | moved 4.47 of the family a picture; within 5 m 0.00, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 9.2 8.6 9.7 7.3 10.2 7.1 10.0 7.8
+   put   668 pictures: usual 8.30 average 8.78 one in 20 12.40 over 13.9 0.9% over 11.1 14.8% | 230 draws 1015k | moved 4.35 of the family a picture; within 5 m 0.00, left till later 0.00, IN VIEW AND NOT MOVED 0 {} | go by go 8.9 8.1 10.5 7.6 10.1 7.3 9.3 7.4
+sololl3 309s PROBLEMS 1 warning sharper: strips could not be checked
