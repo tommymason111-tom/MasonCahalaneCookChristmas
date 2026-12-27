@@ -1,5 +1,0 @@
-cl2 16s SAYS sharper: strips could not be checked
-cl2 145s SAYS sunside: the lighting code has changed
-cl2 153s sandybay {"old":{"bits":331,"worstBit":"0.90","pictures":331,"worst":"0.90 0.80 0.50 0.50 0.40","all":"5.7","same":true},"now":{"bits":2909,"worstBit":"0.20","pictures":2,"worst":"0.60 0.40","all":"1.0","same":true},"sameAnswer":true,"ans":{"old":"[21,[[8.25,-3.15,0.66],[7.35,-3.75,0.66],[8.55,-2.85,0.66],[7.95,-2.85,0.66],[8.25,-2.55,0.66],[6.75,-3.75,0.66]],[[4.5975,-1.858,2.32,0.855,0.7265],[6.8733,2.1675,2.22,0.855,0.7265]],{\"x\":4.849999999999999,\"z\":-1.358}]","now":"[21,[[8.25,-3.15,0.66],[7.35,-3.75,0.66],[8.55,-2.85,0.66],[7.95,-2.85,0.66],[8.25,-2.55,0.66],[6.75,-3.75,0.66]],[[4.5975,-1.858,2.32,0.855,0.7265],[6.8733,2.1675,2.22,0.855,0.7265]],{\"x\":4.849999999999999,\"z\":-1.358}]"}}
-cl2 154s PROBLEMS 2 warning sharper: strips could not be checked
-   warning sunside: the lighting code has changed
