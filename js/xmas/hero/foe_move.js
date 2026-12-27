@@ -112,8 +112,10 @@ function grip(f, dt, F, pose, sy, cy) {
   const u2 = at.uarmL, e2 = at.farmL, h2 = at.handL; if (!(f.slot[u2] >= 0 && f.slot[e2] >= 0 && f.slot[h2] >= 0)) return; _G.fromArray(G.fore).applyQuaternion(Qs[h]).add(P[h]); _GL.set(cy * 0.6, -0.8, -sy * 0.6); bones(P[u2], _G, K.upper, K.fore, _GL, _g1, _g2); _g1.multiply(ROUND); _g2.multiply(ROUND); Qs[u2].slerp(_g1, w); place(f, e2, P[e2]); Qs[e2].slerp(_g2, w); place(f, h2, P[h2]); hang(f, h2, _q.setFromAxisAngle(X, -0.25)); }
 const _FQ = Q(), _HP = V(), _FW = V();
 // (where a part's joint is; and the part itself, turned like that)
-function place(f, i, out) { const p = f.K.parts[i]; out.set(p.at[0], p.at[1], p.at[2]); if (f.open[i]) { const k = f.open[i] * GAP * (f.kind === 'big' ? 1.6 : 1), id = p.limb; if (id === 'body' || id === 'head') out.y += k; else if (id[0] === 'a') out.x += k * (p.at[0] > 0 ? 1 : -1); else { out.y -= k; out.x += k * 0.25 * (p.at[0] > 0 ? 1 : -1); } } return out.applyQuaternion(f.Q[p.up]).add(f.P[p.up]); }
-function hang(f, i, q) { place(f, i, f.P[i]); f.Q[i].copy(f.Q[f.K.parts[i].up]).multiply(q); }
+// (in plain numbers: they're asked for twenty times over for every one of them, every picture, and each number handed to something else is one made to be thrown away)
+function place(f, i, out) { const p = f.K.parts[i], at = p.at, q = f.Q[p.up], P = f.P[p.up]; let a = at[0], b = at[1]; const c = at[2]; if (f.open[i]) { const k = f.open[i] * GAP * (f.kind === 'big' ? 1.6 : 1), id = p.limb; if (id === 'body' || id === 'head') b += k; else if (id[0] === 'a') a += k * (at[0] > 0 ? 1 : -1); else { b -= k; a += k * 0.25 * (at[0] > 0 ? 1 : -1); } }
+  const x = q.x, y = q.y, z = q.z, w = q.w, tx = 2 * (y * c - z * b), ty = 2 * (z * a - x * c), tz = 2 * (x * b - y * a); out.x = a + w * tx + y * tz - z * ty + P.x; out.y = b + w * ty + z * tx - x * tz + P.y; out.z = c + w * tz + x * ty - y * tx + P.z; return out; }
+function hang(f, i, q) { place(f, i, f.P[i]); const a = f.Q[f.K.parts[i].up], o = f.Q[i], ax = a.x, ay = a.y, az = a.z, aw = a.w, bx = q.x, by = q.y, bz = q.z, bw = q.w; o.x = ax * bw + aw * bx + ay * bz - az * by; o.y = ay * bw + aw * by + az * bx - ax * bz; o.z = az * bw + aw * bz + ax * by - ay * bx; o.w = aw * bw - ax * bx - ay * by - az * bz; }
 export { place, hang }; export const GAP = 0.13;      // (how far a joint opens before it goes)
 
 // ---------------------------------------------------------------- the feet
