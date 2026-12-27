@@ -1,1 +1,17 @@
 so2t 13s SAYS sharper: strips could not be checked
+so2t 95s tewkes, 2048: put together after 0.0 s: {"shapes":4,"inside":91,"alone":71,"draws":1546,"skips":16}
+so2t 95s nothing: was 24 drawn of 24, usual 146 draws (most 146), 479k triangles, 2.60 ms (most 7.1) || now 25 drawn of 25, usual 51 draws (most 59), 496k triangles, 2.00 ms (most 5.7)
+so2t 95s a door opened: was 24 drawn of 24, usual 147 draws (most 147), 480k triangles, 3.30 ms (most 9.4) || now 23 drawn of 23, usual 59 draws (most 60), 496k triangles, 2.00 ms (most 9.7)
+so2t 95s shut again: was 23 drawn of 23, usual 147 draws (most 147), 480k triangles, 2.40 ms (most 7.2) || now 21 drawn of 21, usual 52 draws (most 60), 496k triangles, 2.60 ms (most 6.8)
+so2t 95s picked up: was 24 drawn of 24, usual 147 draws (most 147), 480k triangles, 3.00 ms (most 6.6) || now 22 drawn of 22, usual 59 draws (most 60), 496k triangles, 2.10 ms (most 7.3)
+so2t 95s thrown: was 27 drawn of 27, usual 147 draws (most 147), 481k triangles, 2.00 ms (most 4.1) || now 20 drawn of 20, usual 59 draws (most 59), 496k triangles, 2.60 ms (most 9.5)
+so2t 95s {"shapes":5,"inside":100,"alone":65,"draws":1682,"skips":16}
+so2t 95s BY THEMSELVES: MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | MeshLambertMaterial | tewkes out-1,1 | MeshLambertMaterial | windy stood | windy stood | windy stood | windy stood | the big spruce | windy stood | stood | windy stood | windy stood | windy stood | windy stood | windy stood | stood | windy stood | windy stood | stood | windy stood | windy stood | windy stood | stood | windy stood | windy stood | windy stood | windy stood | windy stood | windy stood | the plants | MeshPhongMaterial | MeshPhongMaterial | MeshPhongMaterial | shadows together | shadows together | shadows together | shadows together | shadows together | r_handMeshNode[person] | teddy[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | MeshLambertMaterial[person] | in the mirror[person] | MeshLambertMaterial[lots] | MeshLambertMaterial[lots] | MeshBasicMaterial[lots] | car captur[lots] | car ecosport[lots] | car juke[lots] | car bmw[lots] | mover-batch[batch] | mover-batch[batch] | mover-batch[batch] | loose-batch[batch]
+so2t 95s LOOK: 169933 of 1363033 not the very same number, 4 of them by over 5 mm (the rest at most 2.970 mm)
+so2t 95s LOOK: 169946 of 1362033 not the very same number, 4 of them by over 5 mm (the rest at most 2.970 mm)
+so2t 95s LOOK: 169937 of 1362045 not the very same number, 4 of them by over 5 mm (the rest at most 2.970 mm)
+so2t 95s LOOK: 169957 of 1361781 not the very same number, 4 of them by over 5 mm (the rest at most 2.970 mm)
+so2t 95s LOOK: 169955 of 1361784 not the very same number, 4 of them by over 5 mm (the rest at most 2.970 mm)
+so2t 95s LOOK: 169947 of 1361770 not the very same number, 4 of them by over 5 mm (the rest at most 2.970 mm)
+so2t 95s lost false
+so2t 95s PROBLEMS 1 warning sharper: strips could not be checked
