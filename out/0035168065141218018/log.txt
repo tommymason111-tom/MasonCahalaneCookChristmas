@@ -1,0 +1,3 @@
+Q1i 10s in xr false
+Q1i 13s time 1 mighty whole true fly:y*3.7 eyes:y*10.2 clap:y*2.9 bang:no0.9 punch:y* lift:no stomp:y* bend:no | walk | showing hero: marks | after off nothing (0 before) head 1.77 at 0.0,-18.1 ground 0.00 floorY 0.00 own false air walk rise 0.00
+Q1i 16s time 1 tinsel whole true swing:y*3.7 zip:y*7.2 parcel:no12.5 bauble:y* yank:no dress:no | walk | showing cord: the spot,cord: it sticks there,glue: a splat | after off nothing (0 before) head 1.77 at 0.0,-45.4 ground 0.00 floorY 0.00 own false air walk rise 0.00
