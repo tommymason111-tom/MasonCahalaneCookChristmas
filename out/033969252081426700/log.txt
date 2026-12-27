@@ -8,3 +8,37 @@ plc2t 113s before1 told: suit another tinsel: whole true after 8 ms
 plc2t 171s before2 pics 1000  usual 16.5  pic 15.0  p95 27.3  p99 31.9  most 48.4  o5 86  o10 23  o20 1  sum5 278.2  gc 152.2  gcm 28.3 old files 31
 plc2t 171s before2 dearest: 22.3 suit punch #1 | 19.9 slap #1 | 18.1 suit on #1 | 16.6 suit on #1 | 16.0 getting there #1 | 12.6 carry #1 | 12.0 getting there #1 | 11.7 suit punch #4 | 11.7 getting there #1 | 11.6 throw #1 | 11.5 suit menu on #1 | 11.4 suit punch #3 | 11.1 suit punch #1 | 11.0 neighbour carry #1
 plc2t 171s before2 told: suit another tinsel: whole true after 4 ms
+plc2t 216s now3 pics 725  usual 16.7  pic 15.4  p95 26.2  p99 31.4  most 43.3  o5 90  o10 18  o20 0  sum5 260.8  gc 115.9  gcm 21.5 old files 0
+plc2t 216s now3 dearest: 16.6 suit another #1 | 16.3 suit on #1 | 16.3 thing thrown #1 | 15.3 suit menu another #1 | 14.7 slap #1 | 14.6 food thrown #1 | 14.2 suit menu on #1 | 14.0 suit menu another #1 | 12.8 carry #1 | 12.0 suit another #1 | 11.4 nudge #1 | 10.7 suit menu another #1 | 10.6 suit punch #1 | 10.5 suit menu another #1
+plc2t 216s now3 told: suit another tinsel: whole true after 9 ms
+plc2t 216s getting there        now: 12.5/8.0    before: 11.9/16.0
+plc2t 216s pick up              now: 4.3/4.3    before: 7.8/7.0
+plc2t 216s carry                now: 6.1/12.8    before: 5.2/12.6
+plc2t 216s throw                now: 10.3/7.1    before: 16.7/11.6
+plc2t 216s slap                 now: 9.5/14.7    before: 20.0/19.9
+plc2t 216s nudge                now: 7.3/11.4    before: 4.0/3.0
+plc2t 216s thing up             now: 10.0/4.4    before: 7.0/2.7
+plc2t 216s thing thrown         now: 11.5/16.3    before: 16.2/7.6
+plc2t 216s food up              now: 6.0/8.9    before: 7.4/5.6
+plc2t 216s food thrown          now: 4.3/14.6    before: 8.8/5.0
+plc2t 216s neighbour slap       now: 8.5    before: 6.1/9.6
+plc2t 216s neighbour nudge      now: 4.9    before: 4.8/4.4
+plc2t 216s neighbour pick up    now: 3.2    before: 8.7/5.1
+plc2t 216s neighbour carry      now: 3.6    before: 7.7/11.0
+plc2t 216s neighbour throw      now: 8.6    before: 10.3/6.7
+plc2t 216s suit menu on         now: 5.7/14.2    before: 5.6/11.5
+plc2t 216s suit on              now: 24.2/16.3    before: 22.5/18.1
+plc2t 216s suit punch           now: 19.0/10.6    before: 13.7/22.3
+plc2t 216s suit menu another    now: 8.4/15.3    before: 7.7/8.0
+plc2t 216s suit another         now: 14.0/16.6    before: 9.2/10.4
+plc2t 216s suit off             now: 9.0/8.0    before: 8.4/10.0
+plc2t 216s end                  now: 0.0/0.9    before: 0.0/0.0
+plc2t 216s usual                now: 13.7/16.7 = 15.2    before: 17.1/16.5 = 16.8
+plc2t 216s p95                  now: 22.3/26.2 = 24.3    before: 27.2/27.3 = 27.2
+plc2t 216s p99                  now: 29.1/31.4 = 30.2    before: 33.7/31.9 = 32.8
+plc2t 216s o5                   now: 69.0/90.0 = 79.5    before: 117.0/86.0 = 101.5
+plc2t 216s o10                  now: 12.0/18.0 = 15.0    before: 22.0/23.0 = 22.5
+plc2t 216s o20                  now: 1.0/0.0 = 0.5    before: 1.0/1.0 = 1.0
+plc2t 216s sum5                 now: 197.6/260.8 = 229.2    before: 368.2/278.2 = 323.2
+plc2t 216s gc                   now: 152.6/115.9 = 134.2    before: 164.3/152.2 = 158.3
+plc2t 216s PROBLEMS 1 warning sharper: strips could not be checked
