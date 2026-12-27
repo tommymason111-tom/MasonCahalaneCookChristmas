@@ -69,6 +69,8 @@ export class Hud {
   //  middle of the game's own picture: up to 15 thousandths of a second on a phone, every time there was something to say. It's still fading in, so nobody sees it moved)
   placeSoon() { if (this._pl) return; this._pl = true; requestAnimationFrame(() => setTimeout(() => { this._pl = false; this.placeToast(); }, 0)); }
   placeToast() { const t = $('#hud-toast'); if (t.classList.contains('on')) this.clearOf(t, $('#xpop.on')); }
+  // (the same for anything else there's more than one word of: a surprise's pop-up, extras/popup.js, which was asked where it was in the middle of every twelfth picture)
+  clearSoon(t) { if (t._cs) return; t._cs = true; requestAnimationFrame(() => setTimeout(() => { t._cs = false; if (t.isConnected) this.clearOf(t); }, 0)); }
   // (t moved down below any of them it'd be over. also: one more to keep clear of: a toast goes under a surprise's pop-up, extras/popup.js)
   clearOf(t, also) { t.style.top = ''; const r0 = t.getBoundingClientRect(); let top = r0.top;
     for (const el of [$('#hud-top'), $('#hud-hangry'), $('#hud-board'), $('#nh-gps'), $('#nh-want.on'), $('#nh-dzb'), $('#satnav'), $('#hint.on'), also]) { if (!el || el.hidden || !el.getClientRects().length) continue; const r = el.getBoundingClientRect(); if (r.height && r.left < r0.right && r.right > r0.left && r.bottom + 8 > top && r.top < top + r0.height) top = r.bottom + 8; }
