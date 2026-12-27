@@ -39,11 +39,11 @@ export function bothEyesAtOnce(renderer) {
   // the chip's own drawing calls: once for whichever eye it's already looking through, then over to the other
   function twice(host, name) {
     const real = host[name]; if (!real || real.__two) return;
-    const f = function (a, b, c, d, e, g, h, i) {
-      if (!mat) return real.call(this, a, b, c, d, e, g, h, i);
+    const f = function (a, b, c, d, e, g, h, i, j) {
+      if (!mat) return real.call(this, a, b, c, d, e, g, h, i, j);
       const U = P.get(mat).currentProgram.getUniforms().map, own = same && (shiny(mat) || !!withEye(thing));
-      look(cur, U, own); real.call(this, a, b, c, d, e, g, h, i); cur = 1 - cur;
-      look(cur, U, own); real.call(this, a, b, c, d, e, g, h, i);
+      look(cur, U, own); real.call(this, a, b, c, d, e, g, h, i, j); cur = 1 - cur;
+      look(cur, U, own); real.call(this, a, b, c, d, e, g, h, i, j);
     };
     f.__two = true; host[name] = f;
   }
@@ -51,7 +51,7 @@ export function bothEyesAtOnce(renderer) {
   // (if the graphics are taken away and given back, three.js starts all its notes again, and the many-things-at-once call is a new
   // one too: so they're looked up again whenever they've changed)
   function gotIt() { if (P === renderer.properties) return; P = renderer.properties; st = renderer.state; info = renderer.info; waiting.clear(); quiet(renderer);      // (and three.js's numbers go to the chip without any rubbish made)
-    const md = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL']) twice(md, n); }
+    const md = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL', 'multiDrawElementsInstancedWEBGL']) twice(md, n); }
 
   // (new things: noted as they're missed, built between pictures, a few thousandths of a second's worth at a time)
   const waiting = new Map(), missed = []; let late = 0;
