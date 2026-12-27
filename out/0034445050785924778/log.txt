@@ -1,0 +1,15 @@
+jo7t 10s SAYS sharper: strips could not be checked
+jo7t 99s in tewkes, 1024, after 8.1 s: 75 things in the kept ones; to start: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 37, moving 17]
+jo7t 133s turn: garden: 8 looks as you turn, 0 wrong ; in 80 pictures the house again 0, the loose lot 0, added 2, moving 23; pieces {"made":147,"pieces":2711,"waiting":0}
+jo7t 133s turn: lounge: 8 looks as you turn, 0 wrong ; in 136 pictures the house again 0, the loose lot 0, added 1, moving 16; pieces {"made":147,"pieces":2711,"waiting":0}
+jo7t 133s turn: kitchen: 8 looks as you turn, 0 wrong ; in 89 pictures the house again 0, the loose lot 0, added 1, moving 20; pieces {"made":149,"pieces":2743,"waiting":0}
+jo7t 133s turn: hall: 8 looks as you turn, 0 wrong ; in 126 pictures the house again 0, the loose lot 0, added 1, moving 16; pieces {"made":151,"pieces":2775,"waiting":0}
+jo7t 133s turn: front: 8 looks as you turn, 0 wrong ; in 129 pictures the house again 0, the loose lot 0, added 1, moving 17; pieces {"made":153,"pieces":2807,"waiting":0}
+jo7t 137s car: 4 cars: C,D,id,x,z,ry,home,v,st,roll,blocks,group,body,out,low,in,rim,steerG,wheels,tyres,skin,todo,spin,sign,xr,dial,parts,y,tip,lean
+jo7t 137s car: car captur, of it in the kept ones 1
+jo7t 137s car: driven six metres: itself changed 1157 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 38, moving 18]
+jo7t 137s car:    parked there: itself changed 1243 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 39, moving 18]
+jo7t 137s car:    back: itself changed 1310 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 38, moving 19]
+jo7t 137s THE LIST, against going through everything, every picture {"n":1078,"bad":0,"most":138,"what":[]}
+jo7t 138s ALL {"looks":44,"any":0,"f5":0,"f50":0} lost false
+jo7t 138s PROBLEMS 1 warning sharper: strips could not be checked

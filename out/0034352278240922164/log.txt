@@ -1,7 +1,0 @@
-phT1 20s tewkes new /index.html 7 taps basin-top:72/44/811350313 | out-tap:48/32/191270615 | tk-basin:42/32/522074007 | tk-bath:150/100/612330461 | tk-bath:150/100/673828765 | tk-sink:50/36/510040783+50/36/578893013
-phT1 38s tewkes old /_old/index.html 7 taps basin-top:72/44/811350313 | out-tap:48/32/191270615 | tk-basin:42/32/522074007 | tk-bath:150/100/612330461 | tk-bath:150/100/673828765 | tk-sink:50/36/510040783+50/36/578893013
-phT1 38s tewkes THE SAME true
-phT1 60s sandybay new /index.html 7 taps basin-top:72/44/471940777 | op-hose:30/16/817931388 | sb-basin:48/32/785941047 | sb-bath:106/84/970167269+106/84/545554277 | sb-shower:87/98/790710554+87/98/173547290 | sb-shower:87/98/980572762+87/98/363409498
-phT1 77s sandybay old /_old/index.html 7 taps basin-top:72/44/471940777 | op-hose:30/16/817931388 | sb-basin:48/32/785941047 | sb-bath:106/84/970167269+106/84/545554277 | sb-shower:87/98/790710554+87/98/173547290 | sb-shower:87/98/980572762+87/98/363409498
-phT1 77s sandybay THE SAME true
-phT1 77s PROBLEMS 1 warning sharper: strips could not be checked
