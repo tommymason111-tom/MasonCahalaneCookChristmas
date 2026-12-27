@@ -1,1 +1,2 @@
 hr5 7s SAYS sharper: strips could not be checked
+hr5 115s in {"walls":534,"near":48,"from":81,"asked":214,"hid":109,"ready":true} home undefined

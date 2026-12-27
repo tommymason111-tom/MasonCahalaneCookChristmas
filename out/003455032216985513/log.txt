@@ -11,3 +11,12 @@ phW10 70s new:fling the menu: pictures 242, usual 16.7, over 25: 1, over 50: 0, 
 phW10 70s new:fling held by the menu {"heap":318,"js":45,"shapes":61,"pics":234,"all":614} and once in {"heap":377,"js":57,"shapes":94,"pics":364,"all":835}
 phW10 70s new:fling placed 103, ticking 68, solid 181/181/858534/18157374127, floor 0.398, pad kept false, sure true, fling, 8 people, 542 in the scene; not placed A5 a bit of dirt washed up along the kerbs: the park has its own | M30 Nan's bingo dabbers and her bingo book: no clear surface for it | M42 a table lamp you can switch on and off: no room | M63 the Christmas pudding (tap: light the brandy): no room | M65 party popper streamers on the table: no clear surface for it
 phW10 70s new:fling against the other: only here M24,M8 | only there none | scene Group 218 v 217
+phW10 93s new:change changed tewkes
+phW10 105s new:change and back sandybay
+phW10 113s new:change held by the menu {"heap":330,"js":52,"shapes":62,"pics":234,"all":626}
+phW10 115s new:change at PLAY: details 100%, solid true, floor false, go +1, chosen +1, family +14, in-lisa +17, in-joan +23, in-tommy +25, in-charli +26, in-karen +27, in-paul +31, in-michael +32, in-sophie +33, family-sent +33, all-in +295, ready +312
+phW10 119s new:change LET'S GO to the ready screen 0.49 s, everything made 2.3 s after it
+phW10 119s new:change the menu: pictures 1177, usual 18.6, over 25: 316, over 50: 88, longest 1069 | the list had this house's by 30353 {"asked":264,"there":254,"made":520,"early":520,"named":181,"nameMs":1563,"left":193,"spare":157}, now {"asked":276,"there":266,"made":520,"early":520,"named":209,"nameMs":1647,"left":193,"spare":145} | waiting +0, details +15, spare-time +8016
+phW10 119s new:change placed 103, ticking 68, solid 181/181/820153/17517383908, floor 0.398, pad kept true, sure true, roam, 8 people, 544 in the scene; not placed A5 a bit of dirt washed up along the kerbs: the park has its own | M30 Nan's bingo dabbers and her bingo book: no clear surface for it | M42 a table lamp you can switch on and off: no room | M63 the Christmas pudding (tap: light the brandy): no room | M65 party popper streamers on the table: no clear surface for it
+phW10 120s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
