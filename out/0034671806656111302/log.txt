@@ -1,1 +1,2 @@
 pn2 15s SAYS sharper: strips could not be checked
+pn2 68s in walls found at 64991 ms (looked from 64991), pieces ready at 64991; {"walls":534,"near":48,"from":81,"asked":184,"hid":90,"ready":true}{"made":140,"pieces":2666,"waiting":0} many true presenting false zones lounge,hall,dining,kitchen,bed,ensuite,bed2,bath,study,utility,gardenroom,deck,garden,side,front,road
