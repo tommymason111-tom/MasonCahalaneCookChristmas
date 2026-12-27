@@ -985,7 +985,7 @@ async function spareTime() {
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
-if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, replay: () => replay(), placing: () => !!W.place || held, hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
+if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, replay: () => replay(), placing: () => !!W.place || held, special: () => !!hero && hero.special(0, true), hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
 PM('light'); const lightCome = () => lit.dress(scene, step).then(() => W.dead ? false : lit.use(scene, room, { step, fade: APP.world === null || hid() ? 0 : 0.8 })).catch(e => console.warn('light', e)); const outCome = () => W.dead || lit.outside(scene, { step, fade: APP.world === null || hid() ? 0 : 0.8 }); const LIGHTIN = (lit.here() ? lightCome() : lit.come().then(ok => ok && !W.dead && lightCome())).then(outCome);      // (worked out aside while the shaders are built, and waited for before any shape goes to the chip. It's nearly always here by now. If it isn't nobody waits for it: it's faded up when it comes. Then the same out of doors)
 PM('warmup');
 const seenIn = () => PHONE && quality.postOn() && !renderer.xr.isPresenting, asSeen = (fn) => (seenIn() ? look.aside(fn) : fn());      // (a phone: into the picture the house is really drawn in. look.js)
@@ -1145,7 +1145,7 @@ function frame(simDt) {
   if (xr && APP.ui) APP.ui.late();
   if (glassy) glassy.update(dt);      // (you, and whoever's in the room, in the mirrors: levels/glass_live.js. Last of all: everything's where it'll be drawn)
   if (PHONE && details && details.ready && !letPicsGo(scene)) letShapesGo(scene);      // (what the chip's got and nobody's going to paint on, or look at, again: picsgo.js, shapesgo.js)
-  if (simDt == null) look.render(scene, camera);
+  if (simDt == null) { if (hero) hero.tilt(true); look.render(scene, camera); if (hero) hero.tilt(false); }
 }
 function wakeGlass() { if (glassy || W.dead) return; import('../levels/glass_live.js').then(m => { if (!W.dead) glassy = XM.glass = new m.GlassLive(game); }).catch(e => console.warn('mirrors', e)); }
 

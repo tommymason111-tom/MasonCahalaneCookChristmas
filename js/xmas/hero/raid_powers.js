@@ -4,7 +4,7 @@
 //   ALL FOUR    Q.grab(hand) / Q.release(hand): got hold of, pulled to bits, thrown      on a screen Q.hug(), Q.tear(), Q.hurl()
 //   STRONG      Q.see(from, dir, far)   Q.hit(from, dir, power, reach)   Q.blow(at, dir, r, k)   Q.stomp(k)      and thrown cars (it looks for those itself)
 //   SUN         Q.ball(at, k)
-//   SWINGING    Q.rope(hand, from, way, wide) / Q.unrope(hand): a tap ties it up, held and swung it's launched   Q.yank(...)   Q.glue(at)   Q.zip(from, way, out)
+//   SWINGING    Q.rope(hand, from, way, wide) / Q.unrope(hand): a tap ties it up, held and swung it's launched   Q.yank(...)   Q.zip(from, way, out)
 //   VANISHING   Q.vanished(from, to)   Q.swap(...)   Q.steal(...)   Q.hatOn(...)
 import * as THREE from 'three';
 import { Sets } from './raid_sets.js';
@@ -104,6 +104,8 @@ export class Powers {
 
   // ---------------------------------------------------------------- THE LINE ON ONE (SpiderJim): hold the trigger and it stays on. Swing your arm and off its feet it goes, round on the end of it; let go, and it's launched. Only a tap: tied up
   rope(h, from, way, wide = 0.08) { const M = this.aim(from, way, 26, wide), W = this.H.who; if (!M || !W || !W.shoot || M.st === 'held' || M.st === 'drop' || M.st === 'thrown') return false; if (this.roped) this.unrope(this.roped.h); const l = W.shoot(h, this.R.mid(M, V())); this.roped = { M, h, l, t: 0, was: M.st, L: clamp(this.R.mid(M, _a).distanceTo(this.H.eye), 3, 9), big: Math.max(0, M.K.r - 0.7), up: false, v: V(), pv: V(), pt: 9 }; if (W.sound) W.sound.reel(true, 1, 12); this.H.buzz(h, 0.6, 45); return true; }
+  // (is there a line on that one? A robot's or a soldier's is tinsel_fling.js's: it's only what's got an engine that comes through here)
+  towed(M) { const W = this.H.who; return !!(this.roped && this.roped.M === M) || !!(W && W.folk && W.folk.has && W.folk.has(M)); }
   roping(dt) {
     const q = this.roped, H = this.H, M = q.M, f = M.f, h = q.h, e = H.eye; q.t += dt; q.pt += dt; if (!f.alive || !H.who || !H.who.shoot || !h.here) { this.roped = null; if (q.l) q.l.drop(); return; } if (q.l && q.l.on && q.l.hand === h) this.R.mid(M, q.l.end); const s = h.vel.length(); if (H.xr && (s > q.pv.length() || q.pt > 0.32)) { q.pv.copy(h.vel); q.pt = 0; }
     if (!q.up) { if (q.t > 0.22 && M.st !== 'tied' && M.st !== 'roped') M.hold('roped', 1e9); if (H.xr ? s < 1.5 || q.t < 0.1 : q.t < 0.32) return; q.up = true; if (M.cord) this.uncord(M); M.hold('roped', 1e9); M.F.hold(f, true, null); q.v.copy(f.vel); this.din(M, 'swipe', f.pos, 1); H.noise('twang', f.pos, 0.8); H.buzz(h, 0.8, 80); }
@@ -119,7 +121,7 @@ export class Powers {
   // it's come down on something: in bits, and so's whoever it came down on
   hit2(f, what, speed) { const M = this.mind(f); if (!M || M.st !== 'thrown') return; const o = typeof what === 'object' ? what : null; if (o && o.alive && this.live(o)) { this.mind(o).mated = this.R.t; this.punch(o, 'torso', o.mid || o.pos, _c.copy(f.pos).sub(o.pos).negate().setY(0.3), 3); this.R.say(M, 'raid.mate'); } if (this.H.fx) this.H.fx.dust(_a.copy(f.pos).setY(this.H.body.floor(f.pos.x, f.pos.z) + 0.05), 14, 1.2); if (f.alive && (speed > 5 || o)) this.punch(f, 'torso', this.R.mid(M, _b), _d.set(0, 1, 0), 9); }
 
-  // ---------------------------------------------------------------- cord and glue (tinsel.js)
+  // ---------------------------------------------------------------- cord (tinsel.js)
   wrap(M, h) { const W = this.H.who; if (!W || !W.parcels) return false; if (M.F.carries) return this.pull(M, h); const m = W.parcels.spare.pop(); M.hold('tied', M.K.heavy ? 5 : 11); if (m) { M.cord = { m, k: 0, W }; const U = m.mat.uniforms; U.uP.value.fill(M.K.heavy ? 0.46 : M.fly ? 0.27 : 0.29); U.uGrow.value = 0; U.uLong.value = 14; }
     this.line(h, M, 0.7); this.H.buzz(h, 0.6, 50); if (W.sound) W.sound.reel(true, 1, 14); this.din(M, 'clank', M.f.pos, 0.4); this.H.did('parcel'); this.R.say(M, 'raid.tie'); return true; }
   uncord(M) { const c = M.cord; M.cord = null; if (!c) return; c.m.coil.visible = c.m.knot.visible = false; if (c.W.parcels && c.W === this.H.who) c.W.parcels.spare.push(c.m); }
@@ -128,9 +130,6 @@ export class Powers {
   // yanked clean off its feet, towards you. (Tied up already? It lands in bits)
   yank(h, from, way, wide = 0.1) { const M = this.aim(from, way, 20, wide); return M ? this.pull(M, h) : false; }
   pull(M, h) { const H = this.H; if (M.st === 'held' || M.st === 'drop') return false; const tied = M.st === 'tied' || !!M.cord; this.line(h, M, 0.35); if (H.who.sound) H.who.sound.reel(false, 1.1); H.buzz(h, 0.8, 70); _c.subVectors(H.eye, M.f.pos).setY(0).normalize().setY(0.35); H.did('yank'); this.R.say(M, 'raid.yank'); this.punch(M.f, 'torso', this.R.mid(M, _b), _c, tied ? 9 : 1.1); return true; }
-  glue(at) { let any = false; for (const M of this.R.L) { if (M.fly || !M.f.alive || M.st === 'held' || M.st === 'leave') continue; const p = M.f.pos; if (Math.hypot(p.x - at.x, p.z - at.z) > 2.1 + M.K.r || Math.abs(p.y - at.y) > 2.4) continue; M.hold('stuck', M.K.heavy ? 5 : 9); any = true; const W = this.H.who; if (W && W.more && W.more.splat) W.more.splat(_a.set(p.x, p.y, p.z), UP, 1.05, 12); } if (any) this.H.say('raid.glue'); return any; }
-  // (thrown at one: at its feet)
-  foot(from, way, out) { const M = this.aim(from, way, 24, 0.12); if (!M || M.fly) return false; out.copy(M.f.pos); return true; }
   // (pointed right at one: straight at it, feet first)
   zip(from, way, out) { const M = this.aim(from, way, 60, 0.05); if (!M) return null; out.copy(M.f.pos); if (M.fly) out.y -= 0.6; this.zipped = M; return out; }
   zipping() { const M = this.zipped, Z = this.H.who && this.H.who.zipping, p = M.f.pos, P = this.H.body.pos; if (!Z || !M.f.alive) { this.zipped = null; return; } Z.x1 = p.x; Z.y1 = p.y - (M.fly ? 0.6 : 0); Z.z1 = p.z; if (Math.hypot(p.x - P.x, p.z - P.z) > 1.35 + Math.max(0, M.K.r - 0.7) || Math.abs(p.y - P.y) > Math.max(2, M.K.r)) return; this.zipped = null; for (const h of this.H.hands) this.H.buzz(h, 1, 150); this.punch(M.f, 'torso', this.R.mid(M, _b), _c.set(p.x - P.x, 0.2, p.z - P.z), 2.2); this.R.say(M, 'raid.ram'); }
