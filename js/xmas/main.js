@@ -764,6 +764,7 @@ async function handAhead() {
   for (const t of pics) { if (off()) return; renderer.initTexture(t); await nextFrame(); } if (off()) return;
   for (const g of shapes) g.setDrawRange(0, 0); camera.add(r); try { await nextFrame(); await nextFrame(); } finally { for (const g of shapes) g.setDrawRange(0, Infinity); if (r.parent === camera) camera.remove(r); }      // (drawn, none of it, for a picture)
   if (off()) return; readyAside(); await nextFrame(); if (off()) return; await player.flatHandLeft();      // (and whoever paints the speech bubbles, and your other hand: each was a late picture of its own, just after you were in)
+  for (const w of [['GOT YOU!', '#ffd400'], ['THROW!', '#ff5a36'], ['NUDGE!', '#ff5a36']]) { await nextFrame(); if (off()) return; renderer.initTexture(words.ready(...w)); }      // (and what comes up the first time you pick somebody up, throw them or give them a nudge)
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
 function startFlat() {
