@@ -69,3 +69,98 @@ ct12 174s new pic e1day_out near black 0.2% (first time 2.3%), purple 0.0%, brig
 ct12 174s new e1day worn 335, on the chip 484, never filled 0; files let go of 28, 210 MB: all right
 ct12 185s new change to sandybay 11 s, sandybay
 ct12 185s new hands ok
+ct12 245s new visit1 turn 0 8.6,-3.2
+ct12 253s new pic visit1_room0 near black 0.0% (first time 1.5%), purple 0.0%, bright 152
+ct12 254s new visit1 turn 1 8.6,-3.2
+ct12 257s new pic visit1_room1 near black 0.2% (first time 3.6%), purple 0.0%, bright 167
+ct12 258s new visit1 turn 2 8.6,-3.2
+ct12 260s new pic visit1_room2 near black 0.4% (first time 2.3%), purple 0.0%, bright 165
+ct12 260s new visit1 turn 3 8.6,-3.2
+ct12 264s new pic visit1_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 175
+ct12 264s new visit1 garden 
+ct12 265s new pic visit1_garden near black 0.0% (first time 5.1%), purple 0.0%, bright 169
+ct12 265s new visit1 joan 
+ct12 267s new pic visit1_joan near black 0.0% (first time 4.3%), purple 0.0%, bright 182
+ct12 267s new visit1 michael 
+ct12 268s new pic visit1_michael near black 2.9% (first time 2.1%), purple 0.0%, bright 130
+ct12 268s new visit1 charli 
+ct12 269s new pic visit1_charli near black 0.2% (first time 9.3%), purple 0.0%, bright 171
+ct12 269s new visit 1 worn 306, on the chip 428, never filled 0; files let go of 44, 349 MB: all right
+ct12 269s new visit1 suits here
+ct12 269s new visit1 mighty 1 mighty true
+ct12 271s new pic visit1_suit_mighty_1 near black 0.1% (first time 9.3%), purple 0.0%, bright 170
+ct12 275s new visit1 tinsel 1 tinsel true
+ct12 276s new pic visit1_suit_tinsel_1 near black 0.0% (first time 10.0%), purple 0.0%, bright 163
+ct12 277s new visit1 snow 1 snow true
+ct12 279s new pic visit1_suit_snow_1 near black 0.1% (first time 9.8%), purple 0.0%, bright 169
+ct12 279s new visit1 sunny 1 sunny true
+ct12 281s new pic visit1_suit_sunny_1 near black 0.1% (first time 9.9%), purple 0.0%, bright 177
+ct12 281s new visit1 off 
+ct12 281s new visit1 after the suits worn 315, on the chip 436, never filled 0; files let go of 45, 352 MB: all right
+ct12 281s SAYS the crowd's moves, unpacked here Error: gone quiet
+    at letGo (http://localhost:36089/js/xmas/crowd_table.js?v=94cb393188:32:115)
+    at nextHouse (http://localhost:36089/js/pace.js?v=2a95373092:65:72)
+    at Object.dispose (http://localhost:36089/js/xmas/main.js?v=53bceb2900:1346:21)
+    at async switchTo (http://localhost:36089/js/xmas/main.js?v=53bceb2900:1385:55)
+    at async eval (eval at evaluate (:311:30), <anonymous>:1:166)
+    at async <anonymous>:337:30
+ct12 281s SAYS hero mighty TypeError: Cannot read properties of null (reading 'rest')
+    at http://localhost:36089/js/xmas/hero/hero.js?v=339bbd65ba:124:146
+ct12 281s SAYS hero sunny TypeError: Cannot read properties of null (reading 'rest')
+    at http://localhost:36089/js/xmas/hero/hero.js?v=339bbd65ba:124:146
+ct12 281s SAYS traffic Error: no cars
+    at Look.load (http://localhost:36089/js/xmas/traffic_look.js?v=504da8b0e1:72:196)
+    at Traffic.open (http://localhost:36089/js/xmas/traffic.js?v=072c633028:138:203)
+ct12 289s new change to tewkes 8 s, tewkes
+ct12 289s new hands ok
+ct12 349s new visit2 turn 0 -3.7,-5.1
+ct12 353s new pic visit2_room0 near black 1.5% (first time 1.5%), purple 0.0%, bright 143
+ct12 353s new visit2 turn 1 -3.7,-5.1
+ct12 355s new pic visit2_room1 near black 3.6% (first time 3.6%), purple 0.0%, bright 177
+ct12 355s new visit2 turn 2 -3.7,-5.1
+ct12 356s SAYS extras wardrobe Error: the wood: not wanted now
+    at breath (http://localhost:36089/js/xmas/extras/wood_look.js?v=b3e0830511:18:118)
+    at async Wardrobe.shine (http://localhost:36089/js/xmas/extras/wardrobe.js?v=27a08644a9:77:209)
+    at async Wardrobe.load (http://localhost:36089/js/xmas/extras/wardrobe.js?v=27a08644a9:41:165)
+    at async Extras.load (http://localhost:36089/js/xmas/extras/extras.js?v=1c8ff802b4:36:201)
+ct12 356s new pic visit2_room2 near black 2.3% (first time 2.3%), purple 0.0%, bright 174
+ct12 357s new visit2 turn 3 -3.7,-5.1
+ct12 358s new pic visit2_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 174
+ct12 358s new visit2 garden 
+ct12 360s new pic visit2_garden near black 4.4% (first time 5.1%), purple 0.0%, bright 133
+ct12 360s new visit2 joan 
+ct12 361s new pic visit2_joan near black 0.2% (first time 4.3%), purple 0.0%, bright 166
+ct12 361s new visit2 michael 
+ct12 362s new pic visit2_michael near black 2.3% (first time 2.1%), purple 0.0%, bright 164
+ct12 362s new visit2 charli 
+ct12 364s new pic visit2_charli near black 0.0% (first time 9.3%), purple 0.0%, bright 191
+ct12 364s new visit 2 worn 313, on the chip 423, never filled 0; files let go of 55, 393 MB: all right
+ct12 364s new visit2 suits here
+ct12 364s new visit2 mighty 1 mighty true
+ct12 365s new pic visit2_suit_mighty_1 near black 1.0% (first time 9.3%), purple 0.0%, bright 181
+ct12 366s new visit2 tinsel 1 tinsel true
+ct12 367s new pic visit2_suit_tinsel_1 near black 0.9% (first time 10.0%), purple 0.0%, bright 174
+ct12 368s new visit2 snow 1 snow true
+ct12 370s new pic visit2_suit_snow_1 near black 2.7% (first time 9.8%), purple 0.0%, bright 174
+ct12 370s new visit2 sunny 1 sunny true
+ct12 372s new pic visit2_suit_sunny_1 near black 2.5% (first time 9.9%), purple 0.0%, bright 184
+ct12 372s new visit2 off 
+ct12 372s new visit2 after the suits worn 319, on the chip 433, never filled 0; files let go of 56, 422 MB: all right
+ct12 373s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36089/__iwer.js:6192:57)
+ct12 373s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36089/__iwer.js:6192:57)
+ct12 373s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36089/__iwer.js:6192:57)
+ct12 373s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36089/__iwer.js:6192:57)
+ct12 373s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36089/__iwer.js:6192:57)
+ct12 373s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:36089/__iwer.js:6192:57)
+ct12 373s SAYS sharper: strips could not be checked
+ct12 373s SAYS things cars TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_5x5_KHR')
+    at sharper (http://localhost:36089/js/sharper.js?v=d72912d560:22:148)
+    at Module.sharpen (http://localhost:36089/js/things.js?v=a643d647a1:172:114)
+ct12 391s new lost back in 10.6 s
+ct12 391s new hands ok
