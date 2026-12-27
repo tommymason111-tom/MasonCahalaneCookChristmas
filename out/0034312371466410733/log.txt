@@ -1,2 +1,18 @@
 pe1 8s SAYS sharper: strips could not be checked
 pe1 131s in {"walls":621,"near":48,"from":36,"asked":152,"hid":68,"ready":true} doors 45 people 8 headset true
+pe1 359s 33 walks to choose from; huge heads true; 8 people
+pe1 359s    shed 1, as you are, lisa: left out in 0 of 30 pictures, first drawn at 0; most dots different 0, in 0 pictures any
+pe1 359s    shed 2, you a toy, joan: left out in 0 of 30 pictures, first drawn at 0; most dots different 0, in 0 pictures any
+pe1 359s    the freezer's door, you three times the size, tommy: left out in 30 of 30 pictures, first drawn at -1; most dots different 0, in 0 pictures any
+pe1 359s    the living room door, their heads huge, charli: left out in 0 of 30 pictures, first drawn at 0; most dots different 2, in 30 pictures any
+pe1 359s    the living room door, as you are, karen: left out in 10 of 30 pictures, first drawn at 0; most dots different 0, in 0 pictures any
+pe1 359s    the back door, you a toy, paul: left out in 20 of 30 pictures, first drawn at 20; most dots different 0, in 0 pictures any
+pe1 359s    the front door, you three times the size, michael: left out in 0 of 30 pictures, first drawn at 0; most dots different 8, in 11 pictures any
+      WRONG picture 10: 8 dots (0 by themselves), they were drawn
+      WRONG picture 20: 8 dots (0 by themselves), they were drawn
+pe1 359s    the red bedroom door, their heads huge, sophie: left out in 30 of 30 pictures, first drawn at -1; most dots different 0, in 0 pictures any
+pe1 359s    the yellow bedroom door, as you are, lisa: left out in 6 of 30 pictures, first drawn at 0; most dots different 1, in 30 pictures any
+pe1 359s    the bathroom door, you a toy, joan: left out in 30 of 30 pictures, first drawn at -1; most dots different 0, in 0 pictures any
+pe1 359s    the French doors, you three times the size, tommy: left out in 20 of 30 pictures, first drawn at 0; most dots different 0, in 0 pictures any
+pe1 359s ALL: 330 pictures, 2 with something wrong, most dots 8; they were left out in 146; came out from behind something in 4 walks
+pe1 359s PROBLEMS 1 warning sharper: strips could not be checked

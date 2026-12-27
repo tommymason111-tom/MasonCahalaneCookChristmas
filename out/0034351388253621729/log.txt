@@ -2,3 +2,117 @@ ct9 9s SAYS sharper: strips could not be checked
 ct9 26s old hands ok
 ct9 86s old sharp {"strips":0,"whole":17,"soft":0,"why":0,"most":[0,0,0]}
 ct9 87s old first turn 0 8.6,-3.2
+ct9 100s old pic first_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 152
+ct9 100s old first turn 1 8.6,-3.2
+ct9 104s old pic first_room1 near black 0.4% (first time 0.4%), purple 0.0%, bright 167
+ct9 104s old first turn 2 8.6,-3.2
+ct9 107s old pic first_room2 near black 0.4% (first time 0.4%), purple 0.0%, bright 164
+ct9 107s old first turn 3 8.6,-3.2
+ct9 108s old pic first_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 175
+ct9 108s old first garden 
+ct9 110s old pic first_garden near black 0.0% (first time 0.0%), purple 0.0%, bright 169
+ct9 110s old first joan 
+ct9 111s old pic first_joan near black 0.1% (first time 0.1%), purple 0.0%, bright 165
+ct9 111s old first michael 
+ct9 113s old pic first_michael near black 2.4% (first time 2.4%), purple 0.0%, bright 157
+ct9 113s old first charli 
+ct9 114s old pic first_charli near black 2.0% (first time 2.0%), purple 0.0%, bright 156
+ct9 114s old first worn 307, on the chip 463, never filled 0; files let go of 0, 0 MB: all right
+ct9 114s old first light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":1,"told":1,"errs2":0}
+ct9 132s old e1night dark 1.00, t 0.55
+ct9 132s old e1night light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":false,"picBound":true,"volThere":true,"volInPlace":false,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0,"wornMean":0,"shaders":1,"told":0,"errs2":0}
+ct9 132s old e1night turn 0 8.6,-3.2
+ct9 134s old pic e1night_room0 near black 1.2% (first time 0.0%), purple 0.0%, bright 149
+ct9 134s old e1night turn 1 8.6,-3.2
+ct9 136s old pic e1night_room1 near black 22.0% (first time 0.4%), purple 0.0%, bright 118   <<< DARK OR PURPLE
+ct9 137s old e1night turn 2 8.6,-3.2
+ct9 138s old pic e1night_room2 near black 10.7% (first time 0.4%), purple 0.0%, bright 119
+ct9 138s old e1night garden 
+ct9 139s old pic e1night_out near black 14.0% (first time 14.0%), purple 0.0%, bright 58
+ct9 139s old e1night worn 339, on the chip 517, never filled 0; files let go of 0, 0 MB: all right
+ct9 148s old e1day dark 0.00, t 0.00
+ct9 149s old e1day light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":1,"told":0,"errs2":0}
+ct9 149s old e1day turn 0 8.6,-3.2
+ct9 151s old pic e1day_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 152
+ct9 151s old e1day turn 1 8.6,-3.2
+ct9 154s old pic e1day_room1 near black 0.0% (first time 0.4%), purple 0.0%, bright 168
+ct9 154s old e1day turn 2 8.6,-3.2
+ct9 155s old pic e1day_room2 near black 0.6% (first time 0.4%), purple 0.0%, bright 164
+ct9 155s old e1day garden 
+ct9 157s old pic e1day_out near black 0.0% (first time 14.0%), purple 0.0%, bright 160
+ct9 157s old e1day worn 387, on the chip 549, never filled 0; files let go of 0, 0 MB: all right
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s SAYS sharpen paul TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_6x6_KHR')
+    at sharper (http://localhost:34309/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:34309/_old/js/famtex.js?v=2ed2c3658a:84:111)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s SAYS sharpen joan TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:34309/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:34309/_old/js/famtex.js?v=2ed2c3658a:84:111)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34309/__iwer.js:6192:57)
+ct9 157s SAYS sharpen karen TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR')
+    at sharper (http://localhost:34309/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:34309/_old/js/famtex.js?v=2ed2c3658a:84:111)
+    at async http://localhost:34309/_old/js/famtex.js?v=2ed2c3658a:95:118
+    at async Promise.all (index 4)
+ct9 170s old lost back in 9.1 s
+ct9 170s old hands ok
+ct9 230s old back turn 0 8.6,-3.2
+ct9 241s old pic back_room0 near black 0.0% (first time 0.0%), purple 0.0%, bright 152
+ct9 241s old back turn 1 8.6,-3.2
+ct9 246s old pic back_room1 near black 0.5% (first time 0.4%), purple 0.0%, bright 164
+ct9 246s old back turn 2 8.6,-3.2
+ct9 250s old pic back_room2 near black 0.2% (first time 0.4%), purple 0.0%, bright 166
+ct9 250s old back turn 3 8.6,-3.2
+ct9 251s old pic back_room3 near black 0.0% (first time 0.0%), purple 0.0%, bright 175
+ct9 251s old back garden 
+ct9 253s old pic back_garden near black 0.0% (first time 0.0%), purple 0.0%, bright 169
+ct9 253s old back joan 
+ct9 254s old pic back_joan near black 0.0% (first time 0.1%), purple 0.0%, bright 185
+ct9 254s old back michael 
+ct9 255s old pic back_michael near black 2.4% (first time 2.4%), purple 0.0%, bright 160
+ct9 256s old back charli 
+ct9 258s old pic back_charli near black 1.2% (first time 2.0%), purple 0.0%, bright 167
+ct9 258s old given back worn 318, on the chip 441, never filled 0; files let go of 0, 0 MB: all right
+ct9 260s old given back light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[1282],"picThere":true,"picInPlace":true,"picBound":true,"volThere":true,"volInPlace":true,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0.9825,"wornMean":126.8,"shaders":47,"told":46,"errs2":0}
+ct9 260s old back suits here
+ct9 260s old back mighty 1 mighty true
+ct9 262s old pic back_suit_mighty_1 near black 1.5% (first time 1.5%), purple 0.0%, bright 156
+ct9 262s old back tinsel 1 tinsel true
+ct9 264s old pic back_suit_tinsel_1 near black 1.4% (first time 1.4%), purple 0.0%, bright 150
+ct9 264s old back snow 1 snow true
+ct9 266s old pic back_suit_snow_1 near black 1.5% (first time 1.5%), purple 0.0%, bright 153
+ct9 266s old back sunny 1 sunny true
+ct9 267s old pic back_suit_sunny_1 near black 1.5% (first time 1.5%), purple 0.0%, bright 162
+ct9 268s old back mighty 2 mighty true
+ct9 268s old back tinsel 2 tinsel true
+ct9 268s old back snow 2 snow true
+ct9 268s old back sunny 2 sunny true
+ct9 268s old back off 
+ct9 268s old back after the suits worn 320, on the chip 449, never filled 0; files let go of 0, 0 MB: all right
+ct9 276s old e2night dark 1.00, t 0.55
+ct9 276s old e2night light {"on":true,"amount":1,"scene":true,"C":[7,5,0.05,1],"pic":true,"vol":true,"lost":false,"errs":[],"picThere":true,"picInPlace":false,"picBound":true,"volThere":true,"volInPlace":false,"volBound":true,"dayFb":true,"size":[2048,800],"dayLit":0.9825,"dayMean":126.8,"wornFb":true,"wornLit":0,"wornMean":0,"shaders":48,"told":0,"errs2":0}
+ct9 276s old e2night turn 0 8.6,-3.2
+ct9 277s old pic e2night_room0 near black 1.2% (first time 0.0%), purple 0.0%, bright 149
+ct9 277s old e2night turn 1 8.6,-3.2
+ct9 279s old pic e2night_room1 near black 26.3% (first time 0.4%), purple 0.0%, bright 111   <<< DARK OR PURPLE
+ct9 280s old e2night turn 2 8.6,-3.2
+ct9 281s old pic e2night_room2 near black 10.7% (first time 0.4%), purple 0.0%, bright 119
+ct9 281s old e2night garden 
+ct9 282s old pic e2night_out near black 13.8% (first time 14.0%), purple 0.0%, bright 58
+ct9 282s old e2night worn 309, on the chip 450, never filled 0; files let go of 0, 0 MB: all right
