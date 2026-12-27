@@ -13,3 +13,22 @@ ct6 161s new first garden
 ct6 163s new first joan 
 ct6 167s new first michael 
 ct6 170s new first charli 
+ct6 174s new first worn 267, on the chip 463, never filled 0; files let go of 26, 221 MB: all right
+ct6 174s new first suits here
+ct6 174s new first mighty 1 mighty true
+ct6 178s new first tinsel 1 tinsel true
+ct6 182s new first snow 1 snow true
+ct6 186s new first sunny 1 sunny true
+ct6 189s new first mighty 2 mighty true
+ct6 190s new first tinsel 2 tinsel true
+ct6 190s new first snow 2 snow true
+ct6 190s new first sunny 2 sunny true
+ct6 190s new first mighty 3 mighty true
+ct6 195s new first tinsel 3 tinsel true
+ct6 199s new first snow 3 snow true
+ct6 203s new first sunny 3 sunny true
+ct6 207s new first off 
+ct6 207s new first after the suits worn 272, on the chip 462, never filled 0; files let go of 26, 221 MB: all right
+ct6 208s page loaded alhost:37983/index.html?go=1&me=jimmy&place=tewkes&mode=roam
+ct6 209s new lost: the page loaded again http://localhost:37983/index.html?go=1&me=jimmy&place=tewkes&mode=roam
+ct6 308s new back turn 0 -3.7,-5.1

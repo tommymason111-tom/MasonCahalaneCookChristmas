@@ -1,0 +1,9 @@
+soloMT_iphone 0s   (files not kept by the tester)
+soloMT_iphone 19s OLD 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 276; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 49 + 175, whole browser 1259 (main 86, zygote 6+6, gpu-process 552, renderer 529, utility 67+13); pictures 183 shapes 261 shaders 90 (on the chip 287), page bits 2995; still held: none
+soloMT_iphone 19s       clocks 4, ears 52, sounds going 0
+soloMT_iphone 78s OLD in at tewkes after 1.0 s, till all its pictures are in: pictures and shapes 759 MB (most 759; bmp 0, cv 49, tex 562, rb 46, buf 102), page's own 84 + 319, whole browser 3690 (main 296, zygote , gpu-process 2577, renderer 738, utility 60+12); pictures 443 shapes 457 shaders 200 (on the chip 431), page bits 3151; still held: 1 XM, 1 room, 1 scene, 1 physics, 1 player, 1 items
+soloMT_iphone 78s       clocks 3, ears 62, sounds going 8
+soloMT_iphone 78s    ! warning [.WebGL-0x179c0128c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+soloMT_iphone 78s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+soloMT_iphone 78s    ! warning [.WebGL-0x179c0128c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+soloMT_iphone 78s   (files not kept by the tester)
