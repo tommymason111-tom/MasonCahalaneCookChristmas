@@ -9,6 +9,7 @@
 // a door's handle REALLY is (many only know the middle of the door) is found from its own mesh, a door a picture.
 import * as THREE from 'three';
 import { foodSize } from '../foods.js';
+import { Kept, begin, nums, list, said } from '../lasttime.js'; import { ver } from '../piccache.js';
 import { onIt, aside } from './stretch.js';      // (up high: your hand takes it from that bit further off)
 
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
@@ -84,6 +85,12 @@ function handlesOf(d) {
     out.push({ c, tri, len: Math.max(s.x, s.y, s.z), made: true }); }
   return { root, box: all, handles: out };
 }
+// KEPT FROM LAST TIME (lasttime.js): the very same door in the very same place has its handles where they were. printOf(): everything handlesOf() and pieces() go by. As words: the door's box, then each handle's middle, how long it is, whether it had to be made up, and
+// its corners (none at all: it's got nothing to take hold of)
+function printOf(d) { const root = isLid(d) ? d.pivot : d.group; root.updateWorldMatrix(true, true); begin(); nums(...root.matrixWorld.elements, isLid(d), d.travel != null, !!d.drops); for (const v of [d.slide, d.q1, d.handleL]) v ? nums(v.x, v.y, v.z, v.w ?? 1) : nums(0);
+  root.traverse(o => { if (!o.isMesh || o.userData.reach || !o.geometry || !o.geometry.attributes.position) return; const p = o.geometry.attributes.position, ix = o.geometry.index, D = p.isInterleavedBufferAttribute ? p.data : null; nums(...o.matrixWorld.elements, p.count, p.itemSize, p.normalized, D ? p.offset : -1, D ? D.stride : -1); list((D || p).array); list(ix && ix.array); }); return said(); }
+const inWords = (r) => { if (!r) return new Uint32Array(0); const D = Float64Array.from([...r.box.min, ...r.box.max, ...r.handles.flatMap(h => [...h.c, h.len, h.made ? 1 : 0, h.tri.length])]), F = new Float32Array(r.handles.flatMap(h => h.tri)), W = new Uint32Array(1 + D.length * 2 + F.length); W[0] = D.length; W.set(new Uint32Array(D.buffer), 1); W.set(new Uint32Array(F.buffer), 1 + D.length * 2); return W; };
+function outOfWords(d, W) { if (!W.length) return null; const n = W[0], D = new Float64Array(W.slice(1, 1 + n * 2).buffer), out = []; let at = 1 + n * 2; for (let i = 6; i < n; i += 6) { const k = D[i + 5], h = { c: V().fromArray(D, i), tri: new Float32Array(W.slice(at, at + k).buffer), len: D[i + 3] }; if (D[i + 4]) h.made = true; at += k; out.push(h); } return { root: isLid(d) ? d.pivot : d.group, box: new THREE.Box3(V().fromArray(D, 0), V().fromArray(D, 3)), handles: out }; }
 
 // the middle of a bit of food as you see it (a bottle's is well above where it stands)
 const _im = new THREE.Vector3(), middle = (it, out) => { out.copy(it.pos); const c = it.obj.children[0], z = c && foodSize(it.type); if (z && it.up) out.y += (c.position.y + (z.low + z.high) / 2) * it.obj.scale.y; return out; };
@@ -120,7 +127,7 @@ function oneThing(me, h, e, ptr, was, g, p) { if (e.heldBy || e === g.loose.held
 export class Reach {
   // g: main.js's game. o: { mode() -> the game being played, fling }
   constructor(g, o = {}) {
-    this.g = g; this.o = o; this.p = g.player; this.t = 0; this.doors = []; this.todo = null; this.made = [];
+    this.g = g; this.o = o; this.p = g.player; this.t = 0; this.doors = []; this.todo = null; this.made = []; this.kept = new Kept('handles ' + g.room.placeId, ver('js/xmas/reach.js'));
     // the handle's paint and its glow (one each for the two hands), and a line and a ring for things
     this.paint = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.5, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, fog: false });
     const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.3, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
@@ -144,9 +151,9 @@ export class Reach {
   ready() {
     const src = this.g.room.doors || []; if (!this.todo) { const h = this.p.head; this.todo = src.map(d => { const c = d.group.getWorldPosition(V()); return { d, q: Math.hypot(c.x - h.x, c.z - h.z) }; }).sort((a, b) => b.q - a.q); }
     const n = this.todo.pop(); if (!n) return; const d = n.d; if (this.doors.some(D => D.d === d)) return;
-    let r = null; try { r = handlesOf(d); } catch (e) { console.warn('handle', d.name, e); } if (!r) return;
+    const K = this.kept; let r = null; try { const p = printOf(d), had = K.get(p); r = had ? outOfWords(d, had) : handlesOf(d); if (!had) K.set(p, inWords(r)); } catch (e) { console.warn('handle', d.name, e); } if (!this.todo.length) K.save().catch(() => {}); if (!r) return;
     const D = { d, root: r.root, box: r.box, handles: r.handles, mid: V(), size: 0, u: NaN, inv: new THREE.Matrix4(), blocked: 0, at: -9 };
-    for (const H of D.handles) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(H.tri), 3)); H.tri = null; H.D = D;
+    for (const H of D.handles) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(H.tri instanceof Float32Array ? H.tri : new Float32Array(H.tri), 3)); H.tri = null; H.D = D;
       const m = H.mesh = new THREE.Mesh(g, this.paint); m.visible = false; m.renderOrder = 3; m.raycast = never; m.userData.live = m.userData.reach = true; r.root.add(m); H.w = V(); }
     this.doors.push(D);
   }

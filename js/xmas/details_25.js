@@ -321,15 +321,17 @@ function* condensation(D) {
   D.panes = panes;
   return true;
 }
-// (a few lines of it at a time: every yield is somewhere it can stop for the next picture)
+// (a few lines of it at a time: every yield is somewhere it can stop for the next picture. The long loops are functions of their own: the browser never gets one quick inside something that stops and starts)
+const mistRow = (cloud, across, at, down, by) => { for (let i = 0; i < across.length; i++) cloud[at + i] += (across[i] * down * 0.5 + 0.5) / by; }, mistOn = (d, cloud) => { for (let k = 0; k < cloud.length; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; } };
+const mistBead = (d, w, h, x, y, r) => { for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } };
 function* mistTex() {
   // r: beads of water; g: soft cloudy noise; b: runs (thin streaks where a bead ran down)
   let g; const w = 256, h = 256, t = ownTex(w, h, (q) => { g = q; });
   {
     const img = g.createImageData(w, h), d = img.data, R = rng(77);
-    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { if (j % 64 === 63) yield 1; const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
-    yield 1; for (let k = 0; k < w * h; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
-    for (let n = 0; n < 900; n++) { if (n % 150 === 0) yield 1; const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
+    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { if (j % 64 === 63) yield 1; mistRow(cloud, across, j * w, Math.cos(j / h * TAU * s + o * 2), o + 1.5); } }
+    yield 1; mistOn(d, cloud);
+    for (let n = 0; n < 900; n++) { if (n % 150 === 0) yield 1; const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; mistBead(d, w, h, x, y, r); }
     for (let n = 0; n < 26; n++) { const x = R() * w | 0, y0 = R() * h | 0, L = 20 + R() * 80; for (let j = 0; j < L; j++) { const k = (((y0 + j) % h) * w + ((x + Math.round(Math.sin(j * 0.2) * 1.2) + w) % w)) * 4; d[k + 2] = 255; } }
     yield 1; g.putImageData(img, 0, 0);
   }
