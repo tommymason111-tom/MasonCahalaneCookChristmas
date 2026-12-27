@@ -1,0 +1,9 @@
+SV3 6s in
+SV3 7s SAYS sharper: strips could not be checked
+SV3 111s lounge facing 3.34 pitch -0.12: 0 dots (most 0), straight from the last view 822 (most 124); by themselves 0; kept 102 of 157
+SV3 111s hall facing 2.29 pitch 0.25: 0 dots (most 0), straight from the last view 2679 (most 204); by themselves 0; kept 77 of 157
+SV3 111s hall facing 3.34 pitch -0.12: 0 dots (most 0), straight from the last view 1206 (most 203); by themselves 0; kept 102 of 157
+SV3 111s dining facing 1.25 pitch -0.6: 0 dots (most 0), straight from the last view 19393 (most 191); by themselves 0; kept 44 of 157
+SV3 111s dining facing 4.39 pitch -0.6: 0 dots (most 0), straight from the last view 172 (most 142); by themselves 0; kept 132 of 157
+SV3 111s 752x1293, looked 31 of 132 ways: 5 different, 0 dots. Square out of view in 0; else 87 of 157 things kept. A picture: all 244 draws 615k, new 189 draws 476k; {"skips":21,"draws":380,"house":0,"still":0,"moving":0,"swaps":2732,"copies":8}
+SV3 112s PROBLEMS 1 warning sharper: strips could not be checked
