@@ -1,0 +1,4 @@
+plc3s 16s now0 SAYS sharper: strips could not be checked
+plc3s 57s now0 pics 962  usual 15.7  pic 14.3  p95 23.6  p99 29.2  most 40.9  o5 75  o10 19  o20 2  sum5 268.1  gc 155.8  gcm 24.8 old files 0
+plc3s 57s now0 dearest: 25.4 suit on #1 | 20.8 suit another #1 | 19.6 suit punch #1 | 17.0 suit on #1 | 16.6 suit on #1 | 14.2 getting there #1 | 12.4 suit another #1 | 12.4 getting there #1 | 12.3 neighbour throw #1 | 12.1 neighbour carry #1 | 11.9 neighbour pick up #1 | 11.8 suit on #1 | 11.5 neighbour pick up #1 | 11.5 nudge #1
+plc3s 57s now0 told: slap 1: charli not down, walk / suit another tinsel: whole true after 5 ms

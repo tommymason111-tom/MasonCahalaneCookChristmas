@@ -1,0 +1,18 @@
+st3s 10s SAYS sharper: strips could not be checked
+st3s 100s in sandybay, 1024, after 8.0 s: 71 things in the kept ones; to start: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 71, loose 40, moving 5]
+st3s 125s shoved: 5 to choose from
+st3s 125s shoved: stood 3.2,1.3,2.6 shoved a metre: itself changed 1736 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 69, loose 40, moving 7]
+st3s 125s shoved:    stood there a while: itself changed 98 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 40, moving 6]
+st3s 125s shoved:    taken away: itself changed 1134 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 6]
+st3s 125s shoved:    back where it was: itself changed 1164 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 7]
+st3s 125s shoved:    a while after: itself changed 91 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 7]
+st3s 125s shoved: no name 3.5,1.2,2.5 shoved a metre: itself changed 83 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 69, loose 39, moving 8]
+st3s 125s shoved:    stood there a while: itself changed 46 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 40, moving 6]
+st3s 125s shoved:    taken away: itself changed 10 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 6]
+st3s 125s shoved:    back where it was: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 7]
+st3s 125s shoved:    a while after: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 7]
+st3s 125s shoved: no name 3.1,2.0,1.4 shoved a metre: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 69, loose 39, moving 8]
+st3s 125s shoved:    stood there a while: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 40, moving 6]
+st3s 125s shoved:    taken away: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 6]
+st3s 125s shoved:    back where it was: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 7]
+st3s 125s shoved:    a while after: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 70, loose 39, moving 7]

@@ -1,2 +1,20 @@
 ln1 7s SAYS sharper: strips could not be checked
 ln1 117s in {"walls":534,"near":48,"from":81,"asked":154,"hid":109,"ready":true} home undefined
+ln1 270s the light: gold, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: gold, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: sunset, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: sunset, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: dusk, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: dusk, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: night, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: night, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: 0.7, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: 0.7, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: 0.9, that picture: 4 pictures, 0 wrong (most dots 0; as things were most 1)
+ln1 270s the light: 0.9, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: dawn, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: dawn, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: day, that picture: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s the light: day, a bit after: 4 pictures, 0 wrong (most dots 1; as things were most 1)
+ln1 270s ALL: 64 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 0 specks gone, 0 unsure; "no pieces in this one"
+ln1 270s PROBLEMS 1 warning sharper: strips could not be checked
