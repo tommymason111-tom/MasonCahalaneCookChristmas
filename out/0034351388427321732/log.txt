@@ -1,0 +1,7 @@
+ct10 8s SAYS sharper: strips could not be checked
+ct10 31s new hands ok
+ct10 91s new sharp {"strips":0,"whole":23,"soft":0,"why":0,"most":[0,0,0]}
+ct10 91s new first turn 0 8.6,-3.2
+ct10 107s SAYS WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+ct10 108s new pic first_room0 near black 100.0% (first time 100.0%), purple 0.0%, bright 0   <<< DARK OR PURPLE
+ct10 108s new first turn 1 8.6,-3.2

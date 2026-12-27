@@ -1,0 +1,46 @@
+ct7 4s SAYS sharper: strips could not be checked
+ct7 16s old hands ok
+ct7 86s old sharp {"strips":0,"whole":22,"soft":0,"why":0,"most":[0,0,0]}
+ct7 86s old first turn 0 8.6,-3.2
+ct7 97s old first turn 1 8.6,-3.2
+ct7 103s old first turn 2 8.6,-3.2
+ct7 106s old first turn 3 8.6,-3.2
+ct7 108s old first garden 
+ct7 113s old first joan 
+ct7 114s old first michael 
+ct7 116s old first charli 
+ct7 117s old first worn 322, on the chip 462, never filled 0; files let go of 0, 0 MB: all right
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s SAYS sharpen basil TypeError: Cannot read properties of null (reading 'COMPRESSED_SRGB8_ALPHA8_ASTC_6x6_KHR')
+    at sharper (http://localhost:38657/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:38657/_old/js/famtex.js?v=2ed2c3658a:84:111)
+    at async Module.settle (http://localhost:38657/_old/js/famtex.js?v=2ed2c3658a:88:123)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 118s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38657/__iwer.js:6192:57)
+ct7 119s SAYS sharpen karen TypeError: Cannot read properties of null (reading 'COMPRESSED_RGBA_ASTC_6x6_KHR')
+    at sharper (http://localhost:38657/_old/js/sharper.js?v=d72912d560:22:148)
+    at sharpen (http://localhost:38657/_old/js/famtex.js?v=2ed2c3658a:84:111)
+ct7 119s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 119s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 119s SAYS WebGL: INVALID_OPERATION: delete: object does not belong to this context
+ct7 136s old lost back in 12.3 s
+ct7 136s old hands ok
+ct7 206s old back turn 0 8.6,-3.2
+ct7 224s old back turn 1 8.6,-3.2
