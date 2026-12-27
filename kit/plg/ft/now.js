@@ -39,16 +39,15 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
   const O = new Float64Array(4), over = () => { const x = O[0], z = O[1], y = O[2], ax = F[0], ay = F[1], az = F[2], bx = F[3], by = F[4], bz = F[5], cx = F[6], cy = F[7], cz = F[8], d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return; const px = x - cx, pz = z - cz, u = ((bz - cz) * px + (cx - bx) * pz) / d, w = ((cz - az) * px + (ax - cx) * pz) / d; if (u < -0.001 || w < -0.001 || u + w > 1.001) return; const h = u * ay + w * by + (1 - u - w) * cy; if (h <= y && h >= O[3] && h > best) best = h; }; let best = -Infinity;
   // (a bit of food come down on a table asks about each of its corners, dozens of them, every picture till it's still, and each one went through everything in that half metre of the house:
   //  up to ten thousandths of a second. So what's flat and facing up in one of solid.js's half metres is gone through the once, and sorted into ten centimetres by ten: the rest of them only have
-  //  what's over those to look through. Out in the garden that's a handful, out of thousands. over() lets a thing count a thousandth of its size past its edge)
+  //  what's over those to look through, from the ground to the roof (something falling asks lower down each time). Out in the garden that's a handful, out of thousands. over() lets a thing count a thousandth of its size past its edge)
   const LISTS = new Map(), K = 5; let L = null, qx = 0, qz = 0;
   const pick = () => { const x1 = Math.max(F[0], F[3], F[6]), x0 = Math.min(F[0], F[3], F[6]), z1 = Math.max(F[2], F[5], F[8]), z0 = Math.min(F[2], F[5], F[8]), ex = (x1 - x0) * 0.002, ez = (z1 - z0) * 0.002;
     const a0 = Math.max(0, Math.floor((x0 - ex - qx) / TILE * K)), a1 = Math.min(K - 1, Math.floor((x1 + ex - qx) / TILE * K)), b0 = Math.max(0, Math.floor((z0 - ez - qz) / TILE * K)), b1 = Math.min(K - 1, Math.floor((z1 + ez - qz) / TILE * K));
     for (let b = b0; b <= b1; b++) for (let a = a0; a <= a1; a++) { const l = L[a + K * b]; for (let i = 0; i < 9; i++) l.push(F[i]); } };
   const on = (x, z, y, deep = 6) => { if (!solid.done || !solid.nx) return null; best = -Infinity; O[0] = x; O[1] = z; O[2] = y; O[3] = y - deep;
-    const gx = (x - solid.x0) / TILE, gz = (z - solid.z0) / TILE, i = Math.floor(gx), j = Math.floor(gz), a = Math.floor((y - deep) * 2), b = Math.ceil(y * 2); if (!(i >= 0 && j >= 0 && i < solid.nx && j < solid.nz)) return best;
-    if (!(i < 4096 && j < 4096 && a > -60 && b < 190)) { solid.flats(x - 0.005, z - 0.005, x + 0.005, z + 0.005, y - deep, y, over); return best; }
-    const key = ((i * 4096 + j) * 256 + a + 64) * 256 + b + 64; let T = LISTS.get(key);
-    if (!T) { if (LISTS.size > 160) LISTS.clear(); L = []; for (let n = 0; n < K * K; n++) L.push([]); qx = solid.x0 + i * TILE; qz = solid.z0 + j * TILE; solid.flats(qx + 1e-6, qz + 1e-6, qx + TILE - 1e-6, qz + TILE - 1e-6, a / 2, b / 2, pick); LISTS.set(key, T = L.map(l => Float64Array.from(l))); L = null; }
+    const gx = (x - solid.x0) / TILE, gz = (z - solid.z0) / TILE, i = Math.floor(gx), j = Math.floor(gz); if (!(i >= 0 && j >= 0 && i < solid.nx && j < solid.nz)) return best;
+    const key = i * 65536 + j; let T = LISTS.get(key);
+    if (!T) { if (LISTS.size > 160) LISTS.clear(); L = []; for (let n = 0; n < K * K; n++) L.push([]); qx = solid.x0 + i * TILE; qz = solid.z0 + j * TILE; solid.flats(qx + 1e-6, qz + 1e-6, qx + TILE - 1e-6, qz + TILE - 1e-6, -1e6, 1e6, pick); LISTS.set(key, T = L.map(l => Float64Array.from(l))); L = null; }
     const M = T[Math.min(K - 1, Math.floor((gx - i) * K)) + K * Math.min(K - 1, Math.floor((gz - j) * K))]; for (let k = 0; k < M.length; k += 9) { for (let q = 0; q < 9; q++) F[q] = M[k + q]; over(); } return best; };
   return { on, top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), lay, get ready() { return open; }, tiles };
 }
