@@ -1,0 +1,5 @@
+G2x 7s SAYS sharper: strips could not be checked
+G2x 19s new in 146 shaders, quality medium, headset true, version 2.129.0
+G2x 19s new opened after 18.9 s
+G2x 39s new FIRST 20 s, turning pictures 896 usual 9.6 one in 20 20.9 one in 100 31.7 worst 59 37 36 over 13.9 20.0% over 25 21 | gaps one in 100 69.9 worst 143
+G2x 59s new GARDEN 20 s, turning pictures 1090 usual 8.2 one in 20 14.6 one in 100 18.7 worst 26 25 25 over 13.9 6.3% over 25 1 | gaps one in 100 46.7 worst 85
