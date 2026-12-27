@@ -24,7 +24,7 @@ export class Grip {
   press(h) {
     const T = this.T, S = T.lean, m = this.main, d = this.far(h); if (d > 8 && !(T.ride.on && m)) return false; if (d > 0.14 && !T.ride.on && T.climb.grab(h)) return true; const ride = T.ride.on;
     if (d > REACH) { if (!ride && d > NEAR) return false; this.wind(true); return true; }
-    if (!this.n) { this.haul = this.v = 0; this.calm = false; } this.on[h.i] = true; this.n = +this.on[0] + +this.on[1]; this.was[h.i].subVectors(h.palm, this.H.eye); if (m === h && h.trigger) this.wind(true); else if (!ride && T.B.vel.lengthSq() < 30) this.calm = true;
+    if (!this.n) { this.haul = this.v = 0; this.calm = false; } this.on[h.i] = true; this.n = +this.on[0] + +this.on[1]; if (m === h && h.trigger) this.wind(true); else if (!ride && T.B.vel.lengthSq() < 30) this.calm = true;
     this.H.buzz(h, 0.7, 30); this.H.noise('tick', h.palm, 0.7); if (m !== h) this.H.did('cord'); return true; }
   wind(on) { const T = this.T; if (T.ride.on) T.ride.reel = on ? 1 : 0; else T.lean.reel = on ? 1 : 0; this.H.lit('reel', on); }
   // something's come up. The line's let go of only when nothing's holding it: not his trigger, nor either grip
@@ -44,14 +44,14 @@ export class Grip {
   update(dt) {
     const T = this.T, H = this.H, B = T.B, l = this.line, ride = T.ride.on; if (this.n && (!l || !H.xr)) this.free(); this.tight += ((this.n ? 1 : 0) - this.tight) * Math.min(1, dt * 5); this.pump = 0;
     if (this.n) {
-      const u = this.up.copy(l.end); u.x -= B.pos.x; u.y -= B.pos.y + HOLD; u.z -= B.pos.z; u.normalize(); let pull = 0; for (const h of H.hands) if (this.on[h.i]) { _b.subVectors(h.palm, H.eye); _c.subVectors(_b, this.was[h.i]); if (_c.lengthSq() < 0.09) pull -= _c.dot(u); this.was[h.i].copy(_b); } pull /= this.n;
+      const u = this.up.copy(l.end); u.x -= B.pos.x; u.y -= B.pos.y + HOLD; u.z -= B.pos.z; u.normalize(); let pull = 0, all = 0, m = this.main; for (const h of H.hands) if (this.on[h.i] || (h === m && h.trigger)) { _c.subVectors(h.palm, H.eye).sub(this.was[h.i]); if (_c.lengthSq() < 0.09) { const d = -_c.dot(u); pull += d * Math.abs(d); all += Math.abs(d); } } pull = all > 1e-5 ? pull / all : 0; const both = this.n > 1 || (m.trigger && !this.on[m.i]);      // (whichever hand's doing the pulling's the one that counts)
       // (going along on a good swing a pull's worth more, and pushing the hand up for another go doesn't let any out. Slowly, it's hand over hand, as far as the hand goes and no more)
-      const k = ride || this.calm ? 0 : ease((B.vel.length() - 6) / 8); this.v += (pull / Math.max(dt, 1e-3) - this.v) * Math.min(1, dt * 16); this.haul = clamp(this.haul + pull * (pull > 0 ? 1 + k * (this.n > 1 ? 5 : 3) : 1 - k), -0.6, 0.9 + k); if (this.n > 1) this.pump = k * clamp((this.v - 0.3) / 1.2, 0, 1);
+      const k = ride || this.calm ? 0 : ease((B.vel.length() - 6) / 8); this.v += (pull / Math.max(dt, 1e-3) - this.v) * Math.min(1, dt * 16); this.haul = clamp(this.haul + pull * (pull > 0 ? 1 + k * (both ? 5 : 3) : 1 - k), -0.6, 0.9 + k); if (both) this.pump = k * clamp((this.v - 0.3) / 1.2, 0, 1);
       if (!ride && !(this.main.trigger)) this.calm = this.calm || B.vel.lengthSq() < 64; }
-    this.dress(dt, l); }
+    for (const h of H.hands) this.was[h.i].subVectors(h.palm, H.eye); this.dress(dt, l); }
   // the cord as his hands have it: from what it's stuck to down to whichever of them is higher, on to the other one, and the rest hangs down under him and trails
   dress(dt, l) {
-    const [mid, tail] = this.bits, H = this.H, T = this.T, xr = H.xr; if (!tail) return; const go = !!l && l.caught && (this.n > 0 || (!xr && T.climbing > 0.5)); this.shown = clamp(this.shown + (go ? dt : -dt) / 0.25, 0, 1); if (!l || !this.shown) { mid.visible = tail.visible = false; return; }
+    const [mid, tail] = this.bits, H = this.H, T = this.T, xr = H.xr; if (!tail) return; const go = !!l && l.caught && (this.n > 0 || (!xr && (T.climbing > 0.5 || T.both > 0.5))); this.shown = clamp(this.shown + (go ? dt : -dt) / 0.25, 0, 1); if (!l || !this.shown) { mid.visible = tail.visible = false; return; }
     const m = this.main, o = H.hands[1 - m.i], two = this.on[o.i] && (this.on[m.i] || m.trigger) || (!xr && go); let top = m, bot = m; if (two) { if (o.palm.distanceToSquared(l.end) < m.palm.distanceToSquared(l.end)) top = o; else bot = o; } if (l.mode === 'held') l.hand = top;
     mid.visible = two; if (two) { const U = mid.material.uniforms; U.uT.value = T.t; U.uA.value.copy(bot.palm); U.uB.value.copy(top.palm); U.uOut.value = 9; U.uSag.value = 0.015; }
     // (left behind by how he's going, and it swings: a spring, about straight down)
