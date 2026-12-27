@@ -1,0 +1,1 @@
+plc7t 10s before0 SAYS sharper: strips could not be checked

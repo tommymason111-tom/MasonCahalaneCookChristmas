@@ -1,1 +1,25 @@
 jo6t 10s SAYS sharper: strips could not be checked
+jo6t 97s in tewkes, 1024, after 8.1 s: 74 things in the kept ones; to start: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 40, moving 18]
+jo6t 124s SAYS frame TypeError: Cannot read properties of undefined (reading 'width')
+    at uploadTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25207:82)
+    at WebGLTextures.setTexture2D (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:24790:5)
+    at T.setTexture2D (http://localhost:37271/js/quiet.js?v=c24a7e452b:40:256)
+    at SingleUniform.setValueT1 [as setValue] (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18819:11)
+    at WebGLUniforms.upload (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19376:7)
+    at setProgram (
+jo6t 131s turn: garden: 8 looks as you turn, 0 wrong ; in 75 pictures the house again 0, the loose lot 0, added 3, moving 23; pieces {"made":147,"pieces":2713,"waiting":0}
+jo6t 131s turn: lounge: 8 looks as you turn, 0 wrong ; in 111 pictures the house again 0, the loose lot 0, added 1, moving 20; pieces {"made":147,"pieces":2713,"waiting":0}
+jo6t 131s turn: kitchen: 8 looks as you turn, 0 wrong ; in 91 pictures the house again 0, the loose lot 0, added 1, moving 20; pieces {"made":148,"pieces":2729,"waiting":0}
+jo6t 131s turn: hall: 8 looks as you turn, 0 wrong ; in 110 pictures the house again 0, the loose lot 0, added 0, moving 19; pieces {"made":150,"pieces":2761,"waiting":0}
+jo6t 131s turn: front: 8 looks as you turn, 0 wrong ; in 106 pictures the house again 0, the loose lot 0, added 2, moving 18; pieces {"made":152,"pieces":2793,"waiting":0}
+jo6t 136s car: 4 cars: C,D,id,x,z,ry,home,v,st,roll,blocks,group,body,out,low,in,rim,steerG,wheels,tyres,skin,todo,spin,sign,xr,dial,parts,y,tip,lean
+jo6t 136s car: car captur, of it in the kept ones 1
+jo6t 136s car: driven six metres: itself changed 1260 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 39, moving 20]
+jo6t 136s car:    parked there: itself changed 1346 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 79, loose 39, moving 18]
+jo6t 136s car:    back: itself changed 1299 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 39, moving 19]
+jo6t 136s THE LIST, against going through everything, every picture {"n":932,"bad":62,"most":143,"what":["123439 not in mine:  | only in mine: SkinnedMesh<Group of - there true | 136,137","123483 not in mine:  | only in mine: SkinnedMesh<Group of - there true | 136,137","123535 not in mine:  | only in mine: SkinnedMesh<Group of - there true | 136,137","123580 not in mine:  | only in mine: SkinnedMesh<Group of - there true | 136,137","123619 not in mine:  | only in mine: SkinnedMesh<Group of - there true | 136,137"]}
+jo6t 136s ALL {"looks":44,"any":0,"f5":0,"f50":0} lost false
+jo6t 136s PROBLEMS 2 warning sharper: strips could not be checked
+   error frame TypeError: Cannot read properties of undefined (reading 'width')
+    at uploadTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25207:82)
+    at WebGLTextures.setTexture2D (https://cdn.jsdel
