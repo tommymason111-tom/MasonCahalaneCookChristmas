@@ -1,0 +1,10 @@
+hr1 8s SAYS sharper: strips could not be checked
+hr1 118s in {"walls":621,"near":48,"from":36,"asked":163,"hid":66,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hr1 229s front from 1.20,1.62,6.44 facing 0.20: 10 dots wrong (0 by themselves; by the dots round them 0 MISSING, 10 specks gone, 0 unsure), 70 things left out; with all of them put back 0
+      10 dots: no name (Mesh, 4 corners, MeshLambertMaterial) box 1.05,1.93,0.78 to 1.18,2.57,1.66; behind z=2.86+ x 1.03..1.81 y 0.00..3.06 of no name joined 1010
+hr1 229s front from 1.20,1.62,6.44: 6 dots: 1 missing, 5 specks gone, 0 unsure: missing eye 1 dot 59,183 was 13,10,8 (1 from its neighbours) now 24,24,20 (14)
+hr1 229s road from 12.85,1.62,10.25: 5 dots: 0 missing, 4 specks gone, 1 unsure: unsure eye 1 dot 296,160 was 87,47,17 (67 from its neighbours) now 66,63,54 (31)
+hr1 229s dots that differ at all, in 11 ways: 1 missing, 34 specks gone, 1 unsure
+hr1 229s looked 50 of 50 ways, 1 with something wrong, 0 came out blank
+hr1 229s    1 times: no name (Mesh, 4 corners, MeshLambertMaterial)
+hr1 229s PROBLEMS 1 warning sharper: strips could not be checked
