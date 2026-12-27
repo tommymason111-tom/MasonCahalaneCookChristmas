@@ -1,1 +1,4 @@
 nn3 5s SAYS sharper: strips could not be checked
+nn3 97s in {"walls":621,"near":48,"from":36,"asked":114,"hid":59,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+nn3 97s headset true
+nn3 97s doors 45
