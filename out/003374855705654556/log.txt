@@ -1,1 +1,2 @@
 ru1 14s SAYS sharper: strips could not be checked
+ru1 171s in suits going walls 621 new one function old one undefined zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
