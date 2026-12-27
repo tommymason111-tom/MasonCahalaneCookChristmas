@@ -498,37 +498,37 @@ function* doormats(D) {
 // ================================================================ 25. REFLECTIONS IN THE TV
 function reflections(D) {
   const r = D.game.renderer; if (!r) return 'no renderer';
-  const tv = D.room.quiz && D.room.quiz.tv; let n = 0;
+  const tv = D.room.quiz && D.room.quiz.tv, SHINE = 0.32; let n = 0;
   // (the room seen from the glass: a little cube map, taken here, while the loading screen's up: the details are built there
   // now, and taking it the first time you came near stopped the game for a moment to draw the room six times)
   // (FASTER LOADING, perf agent: the little cube map is drawn the way the screen is (toned and in sRGB, flagged like a
   // headset's target), so it's drawn with the very shaders the screen already uses: before, the six faces needed a second,
   // linear copy of nearly every shader in the house built for them (~50 more, on the loading screen). The glass reads it
   // back to linear (envSrgb below))
-  const envAt = (p) => { const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; const snap = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); };
+  const envAt = (p, m) => { m.reflectivity = 0; const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; const snap = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); m.reflectivity = SHINE; };
     // (and it's taken once the loading screen has built every shader and sent every picture (main.js afterWarm), so the six
     // faces draw straight away rather than each one stopping to build what it needs)
     // (GET IN SOONER: the details are built while you're playing now, so the six faces are drawn one at a time, a few frames apart, not
     // all at once: one glass, then the next, once everything else is in, so what they show is the finished room)
     // (and for a headset they're drawn behind the hallway, before the door opens: main.js, rehearse. Each is the whole house once more)
     // (its shadows are the ones the last picture had, a sixtieth of a second old. Everything that casts one was being drawn all over again for each bit, near enough a third of what it took)
-    // (while you're playing, a sixteenth of one at a time: the same picture but for a dot or two, and only what's in that bit of it is drawn for it.)
+    // (while you're playing, a sixteenth of one at a time: the same picture but for a dot or two, and only what's in that bit of it is drawn for it. The glass is plain black till the whole of it's there, so nobody sees it half done)
     const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, q = 0, wait = 30;
       const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0) return; go(true); }), go = (bit = false) => { const cam = cc.children[f], N = 16, x = q % 4 * N, y = (q >> 2) * N, last = !bit || q === 15; let left = false; D.mirror = rt; wait = 1; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
         const rt0 = r.getRenderTarget(), face0 = r.getActiveCubeFace(), mip0 = r.getActiveMipmapLevel(), xr0 = r.xr.enabled, gm = rt.texture.generateMipmaps;
         r.xr.enabled = false; if (f < 5 || !last) rt.texture.generateMipmaps = false; if (bit) { cam.setViewOffset(64, 64, x, y, N, N); rt.viewport.set(x, 64 - N - y, N, N); rt.scissor.copy(rt.viewport); rt.scissorTest = true; } const sm = r.shadowMap, cast = sm.render; if (bit && D.room.sun && D.room.sun.shadow && D.room.sun.shadow.map) sm.render = () => {}; r.setRenderTarget(rt, f, 0); const mw = D.scene.matrixWorldAutoUpdate; D.scene.matrixWorldAutoUpdate = false; try { r.render(D.scene, cam); } finally { sm.render = cast; D.scene.matrixWorldAutoUpdate = mw; }      // (where everything is was worked out for the picture you've just had: not again for this)
         rt.texture.generateMipmaps = gm; if (bit) { cam.clearViewOffset(); rt.viewport.set(0, 0, 64, 64); rt.scissor.set(0, 0, 64, 64); rt.scissorTest = false; }
-        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; left = true; } if (!last && !left) { q++; return; } q = 0; if (++f > 5) { u.on = false; D.mirror = null; } };
+        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; left = true; } if (!last && !left) { q++; return; } q = 0; if (++f > 5) { u.on = false; D.mirror = null; m.reflectivity = SHINE; } };
       (D.mirrors || (D.mirrors = [])).push(() => { if (f > 5) return false; go(); wait = 60; return true; }); };
     if (D.game.afterWarm) D.game.afterWarm.push(snap); else faces(); return rt.texture; };
   const envSrgb = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <envmap_fragment>', THREE.ShaderChunk.envmap_fragment.replace(/(vec4 envColor = textureCube\([^;]*;)/, '$1 envColor = sRGBTransferEOTF( envColor );')); }; m.customProgramCacheKey = () => 'xm-envsrgb'; return m; };
   if (tv) {
     const ry = tv.ry || 0, nx = Math.sin(ry), nz = Math.cos(ry), c = new THREE.Vector3(tv.x + nx * 0.006, tv.y, tv.z + nz * 0.006);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(tv.w || 1.2, tv.h || 0.7), envSrgb(new THREE.MeshPhongMaterial({ color: 0x050607, envMap: null, reflectivity: 0.32, combine: THREE.MixOperation, shininess: 140, specular: 0x333333 })));
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(tv.w || 1.2, tv.h || 0.7), envSrgb(new THREE.MeshPhongMaterial({ color: 0x050607, envMap: null, reflectivity: SHINE, combine: THREE.MixOperation, shininess: 140, specular: 0x333333 })));
     glass.position.copy(c); glass.rotation.y = ry; glass.visible = false; glass.userData.details = true; D.scene.add(glass);
-    try { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5)); } catch (e) {}
+    try { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5), glass.material); } catch (e) {}
     let on = true, babT = 2, stT = 30;
-    D.taps.add({ pos: c, r: Math.min(tv.w || 1.2, tv.h || 0.7) * 0.5, reach: 6, onTap: () => { on = !on; if (!on && !glass.material.envMap) { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5)); glass.material.needsUpdate = true; } glass.visible = !on; D.snd('click', c, 0.6); toast(D, on ? '📺 TV on' : '📺 TV off (look: you can see the room in it)', 2.5); if (on) D.snd('tvSting', c, 0.4); } });
+    D.taps.add({ pos: c, r: Math.min(tv.w || 1.2, tv.h || 0.7) * 0.5, reach: 6, onTap: () => { on = !on; if (!on && !glass.material.envMap) { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5), glass.material); glass.material.needsUpdate = true; } glass.visible = !on; D.snd('click', c, 0.6); toast(D, on ? '📺 TV on' : '📺 TV off (look: you can see the room in it)', 2.5); if (on) D.snd('tvSting', c, 0.4); } });
     D.tick((dt) => { D.tvOn = on; if (!on) return; if ((babT -= dt) < 0) { babT = 1.4 + Math.random() * 1.6; if (D.near(c, 7)) D.tvBabble(c, 0.25); } if ((stT -= dt) < 0) { stT = 40 + Math.random() * 40; if (D.near(c, 7)) D.snd('tvSting', c, 0.25); } }, c, 9);
     n++;
   }
