@@ -129,7 +129,7 @@ export async function getData(key) { try { const db = await open();
   // (ready-made: with it come the small things about the same person: their eyes, their grips, their lighter copies)
   const m = await openPack(P), q = m.get(key); if (!q) return null; for (const [k, x] of m) if (k !== key && !mem.has(k) && !x.out) { await step(); const r = await x.some(); if (x.out) continue; x.out = true; mem.set(k, r.data || null); put(k, x.group, { ...r, group: x.group, t: Date.now() }); }
   const r = await q.some(); stats.hits++; put(key, q.group, { data: r.data, group: q.group, t: Date.now() }); if (db) packs.delete(P.f); return r.data;
-} catch (e) { return null; } }
+} catch (e) { if (e && e.message === 'called off') throw e; return null; } }      // (called off half way through: that's not "there isn't one". Whoever it was for made it all again from nothing, a second and more of somebody's skin, for a house that was on its way out: pace.js)
 // a shape: only its lists of numbers (and which triangles)
 export function keepGeo(key, group, g) { keepData(key, group, { at: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array.slice(), size: a.itemSize, norm: a.normalized })), index: g.index ? g.index.array.slice() : null }); }
 export function takeGeo(key, THREE) { const d = takeData(key); if (!d || !d.at) return null; const g = new THREE.BufferGeometry(); for (const a of d.at) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.size, a.norm)); if (d.index) g.setIndex(new THREE.BufferAttribute(d.index, 1)); return g; }
