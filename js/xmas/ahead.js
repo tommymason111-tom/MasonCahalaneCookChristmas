@@ -23,8 +23,8 @@ export async function ahead(on, allowed) {
   // ("at it": written down for as long as it's going on, and rubbed out when it's done or the page is left, or put away for a while. So if it's there next time, the page closed by itself)
   let busy = false; const mark = () => put(busy && !document.hidden ? V + ' at it' : null), gone = () => put(null); addEventListener('pagehide', gone); document.addEventListener('visibilitychange', mark);
   const now = () => allowed({ ...window.xmasSel }), sure = window.xmasSure ? Promise.resolve() : new Promise(r => addEventListener('xm-sure', r, { once: true }));
-  const A = { settled, get early() { return !went; }, begin: Promise.race([settled, sure.then(() => new Promise(r => setTimeout(r, 60))).then(now)]).then(p => { busy = true; mark(); return went || p; }),
-    change(pick, fn) { let t = 0; const hear = () => { clearTimeout(t); if (!went && !sameHouse(now(), pick)) t = setTimeout(() => { if (!went && !sameHouse(now(), pick)) { removeEventListener('xm-pick', hear); fn(); } }, 700); }; addEventListener('xm-pick', hear); settled.then(() => { clearTimeout(t); removeEventListener('xm-pick', hear); }); },
+  const A = { settled, now, get early() { return !went; }, begin: Promise.race([settled, sure.then(() => new Promise(r => setTimeout(r, 60))).then(now)]).then(p => { busy = true; mark(); return went || p; }),
+    change(pick, fn) { let t = 0; const hear = () => { clearTimeout(t); if (!went && !sameHouse(now(), pick)) t = setTimeout(() => { if (!went && !sameHouse(now(), pick)) { removeEventListener('xm-pick', hear); fn(); } }, 350); }; addEventListener('xm-pick', hear); settled.then(() => { clearTimeout(t); removeEventListener('xm-pick', hear); }); },
     never() { busy = false; put(V + ' never'); removeEventListener('pagehide', gone); document.removeEventListener('visibilitychange', mark); },      // (it asked too much of this phone)
     over() { if (!busy) return; busy = false; put(null); removeEventListener('pagehide', gone); document.removeEventListener('visibilitychange', mark); } };
   return A;
