@@ -1,6 +1,6 @@
-plm3 14s SAYS sharper: strips could not be checked
-plm3 306s ready {"ok":true,"ms":273579,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.600000023841858,"s":0.9130596192780313,"eyeB":[0.011,1.747,0.11]}
-plm3 306s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'toFixed')
+plm3 8s SAYS sharper: strips could not be checked
+plm3 154s ready {"ok":true,"ms":135716,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.600000023841858,"s":0.9130596192780313,"eyeB":[0.011,1.747,0.11]}
+plm3 154s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'toFixed')
     at eval (eval at evaluate (:311:30), <anonymous>:24:401)
     at async <anonymous>:337:30
-plm3 306s PROBLEMS 1 warning sharper: strips could not be checked
+plm3 154s PROBLEMS 1 warning sharper: strips could not be checked
