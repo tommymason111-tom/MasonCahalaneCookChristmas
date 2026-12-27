@@ -1,0 +1,3 @@
+const v8=require('v8'),fs=require('fs');const read=require(process.argv[2]);
+const SETS=new Map();SETS.set('a',{F:{buf:new ArrayBuffer(5e6)},lo:Promise.resolve({buf:new Uint8Array(3e6)})});class Mesh{constructor(){this.geometry={attributes:{position:{array:new Float32Array(1e6)}}};}} globalThis.scene={children:[new Mesh(),new Mesh()]};const f=(()=>{const held=new Float32Array(5e5);return()=>held;})();globalThis.ff=f;module.exports={SETS};
+const p=v8.writeHeapSnapshot(process.argv[3]);const R=read(fs.readFileSync(p,'utf8'));console.log(R.nodes,R.all,R.lists,R.types);console.log(R.groups.slice(0,8));fs.unlinkSync(p);

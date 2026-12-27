@@ -1,0 +1,2 @@
+# cysnap.sh NAME [REF] [OLD]   snap.sh, but its _old is $S/hr/OLD, or there's none at all. Never itself: a copy that links to itself is sent 41 times over (27 Dec)
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; bash $S/hr/snap.sh $1 $2; rm -f $S/hr/$1/_old $S/hr/$1/quest $S/hr/$1/docs $S/hr/$1/tools; [ -n "$3" ] && { [ "$3" = "$1" ] && { echo "NOT ITSELF"; exit 1; }; [ -L $S/hr/$3/_old ] && { echo "$3 has an _old of its own"; exit 1; }; ln -sfn $S/hr/$3 $S/hr/$1/_old; }; exit 0
