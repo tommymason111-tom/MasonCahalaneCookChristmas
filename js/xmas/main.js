@@ -209,7 +209,7 @@ const chipRest = async () => { const was = sentMark; sentMark = handed() ? chip.
 // (and how much is enough for one picture. While you're stood in the hallway, next to nothing: one shader, and none till it's done, and as much else as pictures turn out to have room for (steady.js). Behind the title page, a lot more. A phone's or computer's loading screen: no limit)
 const HALLWAY = { sh: 1, mb: 2, apart: 1, out: 1 }, TITLE = { sh: 4, mb: 16 }; onShader(() => { if (APP.wait) APP.wait.steady.shader(); });
 setCap(() => (!APP.wait || !APP.wait.on || !renderer.xr.isPresenting ? ((AHEAD && !APP.world) || (begun && PH.early) ? TITLE : null) : Object.assign(HALLWAY, { sh: APP.wait.steady.out > 2 ? 2 : 1, mb: APP.wait.steady.mb, apart: APP.wait.steady.apart, out: APP.wait.steady.out, no: APP.wait.steady.none })));
-const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest()); }, stoodStill = async () => { if (!waiting() || !renderer.xr.isPresenting) return nextFrame(); do await calm(); while (waiting() && renderer.xr.isPresenting && !APP.wait.steady.still); }; if (AHEAD) { let inFor = 0; piccache.quietNow(() => { if (document.hidden || APP.away) return 'all'; if (!renderer.xr.isPresenting) return true; if (APP.busy || waiting() || !(window.XM && XM.allIn)) { inFor = 0; return false; } const t = performance.now(); if (!inFor) inFor = t; return t - inFor > 15000 && APP.gap < 1400 / ((APP.session && APP.session.frameRate) || 72) && myTurn('keep'); }); }      // (what's kept on the device for next time: not till you've been in fifteen seconds, and not in a picture that's late. Took the headset off? All of it)
+const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest()); }, stoodStill = async () => { if (!waiting() || !renderer.xr.isPresenting) return nextFrame(); do await calm(); while (waiting() && renderer.xr.isPresenting && !APP.wait.steady.still); }; if (AHEAD) { let inFor = 0; piccache.quietNow(() => { if (document.hidden || APP.away) return 'all'; if (!renderer.xr.isPresenting) return true; if (APP.busy || waiting() || !(window.XM && XM.allIn)) { inFor = 0; return false; } const t = performance.now(); if (!inFor) inFor = t; return t - inFor > 15000 && APP.gap < 1400 / ((APP.session && APP.session.frameRate) || 72) && !handsFull() && myTurn('keep'); }); }      // (what's kept on the device for next time: not till you've been in fifteen seconds, and not in a picture that's late, nor while you're turning fast, nor with somebody in your hands. Took the headset off? All of it)
   whenStill(() => { if (!waiting() || !renderer.xr.isPresenting) return true; const s = APP.wait.steady, ok = s.still; if (ok) s.took(); return ok; });      // (and the hallway's left alone when it needs it: vrwait.js)
 // (with the hallway up there's nothing to keep smooth but the hallway: as much as fits between two pictures of it, not one step a picture)
 let drawnAt = -1e9;
@@ -226,7 +226,7 @@ const PHONE = quality.PHONE && !/OculusBrowser|Quest/i.test(navigator.userAgent)
 const calmly = async (fn, after, dead) => { await sleep(after); while (!dead() && hushed()) { await sleep(Math.max(60, 5000 - (performance.now() - inSince) + after)); } if (!dead()) fn(); };
 whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? easy : null), sideMs, { on: () => renderer.xr.isPresenting && !hurry(), ok: () => !hushed() && !late() && !turning(), asked: () => !!(XM.game.hero && XM.game.hero.wanted()) });      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
 // (a phone: what's kept for next time goes in one at a time as well: a few a second while the menu's up; once you're in, not for five seconds, then one every half a second, never in a picture that's late. Each used to go the moment it was ready, and that was mostly just after you'd come in)
-if (PHONE) { let last = 0; piccache.quietNow(() => { if (document.hidden) return 'all'; const t = performance.now(); if (inSince && (hushed() || late() || t - last < 450)) return false; last = t; return true; }, 120); }
+if (PHONE) { let last = 0; piccache.quietNow(() => { if (document.hidden) return 'all'; const t = performance.now(); if (inSince && (hushed() || late() || handsFull() || t - last < 450)) return false; last = t; return true; }, 120); }
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), covered = () => waiting() || APP.cover, pause = () => (covered() ? step() : renderer.xr.isPresenting && !APP.busy && window.XM && XM.allIn ? itsTurn() : easy());      // (covered: the hallway, the menu or the loading screen's in front of it all)
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -1431,7 +1431,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
     blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch'); line.hurry(true);
     const page = !renderer.xr.isPresenting && !waiting(); APP.cover = page; const hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
-    if (!fresh) T.cleared = await clearHouse(APP.wait); else forgetChip(); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
+    if (!fresh) T.cleared = await clearHouse(APP.wait, to.place); else forgetChip(); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
     hall.at(0.05); APP.pick = to;
     const world = await buildWorld(to, page ? { first: true, again: true } : { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');      // (on a screen: just as the first one's built)
     if (page) await everybody(world); else await letIn(world); lap('people');
@@ -1444,9 +1444,10 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
 // (a screen: the loading screen stays till every one of them's in the house. Not for ever, though: if somebody's still coming down after 40 seconds, on a connection that's all but gone, you're let in and they follow)
 const everybody = (w) => Promise.race([w.peopleIn, sleep(40000)]);
 // (everything the old house had on the graphics chip: all but the hallway, your hands, the page's own things and the family's pictures)
-async function clearHouse(hall) {
-  things.forget(); surfaces.forget(); lit.forget(); forgetTeddy(); forgetLife();      // (read again from what's kept on the device)
-  const keep = new Set(); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
+// (next: a headset, which house is next. The pictures that one has as well stay where they are: things.js)
+async function clearHouse(hall, next = null) {
+  const there = (t) => !!renderer.properties.get(t).__webglTexture, stay = [things, surfaces].flatMap(k => k.forget(AHEAD ? next : null, there)); lit.forget(); forgetTeddy(); forgetLife();      // (read again from what's kept on the device)
+  const keep = new Set(stay); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
   for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); if (APP.ui) for (const o of APP.ui.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
   for (const id of FAMILY_IDS) { const g = await Promise.race([fetchModel(FAMILY[id].model).catch(() => null), sleep(0).then(() => null)]); for (const t of g ? [g.__skin && g.__skin.map, g.__skin && g.__skin.alphaMap, g.__normal] : []) if (t) keep.add(t); }
@@ -1595,7 +1596,7 @@ async function chosen() {
       console.error('built', wrong); blackbox.step('could not build'); if (AHEAD && went) { let n = 0; try { n = +sessionStorage.getItem('xm_rebuilt') || 0; sessionStorage.setItem('xm_rebuilt', n + 1); } catch (e) { n = 1; } location.href = n ? location.pathname : addressOf(pick); await new Promise(() => {}); } throw wrong; }
     if (wrong) console.warn('built ahead', wrong);
     PM('changed'); W.dead = true; itsThis(want().place); callOff(true); setPace(null); knew(want()); sure(want()); await done; if (world) await Promise.race([world.nearlyIs(), sleep(3000)]); callOff(false); if (world) await world.dispose();
-    PM('put-away'); setPace(went && !waiting() ? null : frame, bit); await clearHouse(APP.wait); PM('cleared');
+    PM('put-away'); setPace(went && !waiting() ? null : frame, bit); await clearHouse(APP.wait, want().place); PM('cleared');
     while (!went && !waiting()) { const was = want(); await Promise.race([sleep(350), news()]); if (same(was, want())) break; }      // (they've settled on it, not just passing through. The cards in the hallway are only ever pressed on purpose)
   } } finally { setPace(null); removeEventListener('xm-pick', hear); removeEventListener('xm-lean', lean); }
 }
