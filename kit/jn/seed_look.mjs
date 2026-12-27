@@ -1,0 +1,4 @@
+// which shapes are the same each visit, whatever the luck? every shape's name, how many corners, and md5 of position+normal+index+matrixWorld
+import fs from 'node:fs'; import crypto from 'node:crypto'; const { scene } = globalThis.HOUSE, out = []; scene.updateMatrixWorld(true);
+scene.traverse(o => { if (!o.isMesh || !o.geometry?.attributes?.position || o.isInstancedMesh || o.isSkinnedMesh) return; const g = o.geometry, h = crypto.createHash('md5'); for (const a of [g.attributes.position, g.attributes.normal, g.index]) if (a) { const q = a.array || a.data.array; h.update(Buffer.from(q.buffer, q.byteOffset, q.byteLength)); } h.update(o.matrixWorld.elements.join()); out.push([h.digest('hex').slice(0, 14), g.attributes.position.count, o.name || '-'].join(' ')); });
+fs.writeFileSync(process.env.SEEN, out.join('\n'));
