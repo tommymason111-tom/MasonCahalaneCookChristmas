@@ -1,1 +1,9 @@
 sc1t 9s SAYS sharper: strips could not be checked
+sc1t 123s before the old way has been used at all: its own house drawings {"skips":0,"draws":0,"house":0,"still":0,"moving":0,"swaps":0,"copies":8}, textures 416, new {"skips":27,"draws":3508,"house":16,"loose":22,"added":33,"inHouse":75,"inLoose":40,"moving":20,"one":{"shapes":0,"inside":0,"alone":0,"draws":0,"skips":0},"lists":0}
+sc1t 123s tewkes 1024; the door the garden room door (left); of the ordinary: MeshLambertMaterial
+sc1t 123s the lot that moves: mover-batch
+sc1t 123s USUAL, somebody moving: was middle 0.10 ms, quickest 0.00, one in ten over 0.20; 0 draws, 0k triangles (264) || now middle 0.10 ms, quickest 0.00, one in ten over 0.20; 0 draws, 0k triangles (264)
+sc1t 123s A DOOR OR A THING SETS OFF: was middle 1.10 ms, quickest 1.00, one in ten over 1.40; 129 draws, 353k triangles (24) || now middle 0.60 ms, quickest 0.50, one in ten over 0.70; 20 draws, 151k triangles (24)
+sc1t 123s MEMORY: the shadow itself 8.0 MB (4 bytes of picture and 4 of depth a dot); kept beside it, new: 8.0 + 8.0 MB; the joined shapes 0.00 MB; textures 417, shapes 529
+sc1t 123s LEAVING THE HOUSE: kept ones let go 2 of 2, joined shapes 0 of 0; left behind: 0 and 0, scene let go let go
+sc1t 123s PROBLEMS 1 warning sharper: strips could not be checked
