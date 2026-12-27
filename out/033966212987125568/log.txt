@@ -1,0 +1,3 @@
+kLo2_iphone 0s   (files not kept by the tester)
+kLo2_iphone 11s OLD 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 295; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 50 + 175, whole browser 1367 (main 115, zygote 10+10, gpu-process 565, renderer 571, utility 75+20); pictures 183 shapes 263 shaders 90 (on the chip 308), page bits 2987; still held: none
+kLo2_iphone 11s       clocks 4, ears 52, sounds going 0
