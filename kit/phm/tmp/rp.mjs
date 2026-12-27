@@ -1,0 +1,3 @@
+import fs from 'fs'; import zlib from 'zlib'; const A = process.argv[2]; let tot = 0;
+for (const f of fs.readdirSync(A).filter(f => /\.bin$/.test(f) && !/shaders/.test(f))) { const b = zlib.gunzipSync(fs.readFileSync(A + '/' + f)), n = b.readUInt32LE(0), h = JSON.parse(b.subarray(4, 4 + n)); const size = (v) => (v == null || typeof v !== 'object' ? 0 : Array.isArray(v) ? v.reduce((s, x) => s + size(x), 0) : v.$a || v.$b ? v.n : Object.values(v).reduce((s, x) => s + size(x), 0));
+  tot += b.length; console.log(f.slice(0, 26).padEnd(27), (b.length / 1048576).toFixed(1), h.map(([k, g, v]) => String(g).slice(0, 46) + ' ' + (size(v) / 1048576).toFixed(2)).join(' ; ')); } console.log((tot / 1048576).toFixed(1));
