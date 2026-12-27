@@ -1,1 +1,4 @@
 L1t 15s SAYS sharper: strips could not be checked
+L1t 33s old in 147 shaders, quality medium, headset true, version 2.130.0
+L1t 33s old opened after 32.7 s
+L1t 53s old FIRST 20 s, turning pictures 681 usual 12.9 one in 20 28.9 one in 100 38.9 worst 44 43 41 over 13.9 44.2% over 25 56 | gaps one in 100 83.5 worst 112
