@@ -34,5 +34,5 @@ export class Bar {
   // each little step of him
   step(P, v, dt) {
     const f = this.T.ride.f, w = f.vel; this.k = Math.min(1, this.k + dt / 0.45); _a.set(0, 0, 0); for (let i = 0; i < 2; i++) if (this.on[i]) { this.w[i].addScaledVector(w, dt); _a.add(this.w[i]).sub(this.o[i]); } _a.divideScalar(this.n || 1).add(this.s).sub(P);
-    const o = 5 + 12 * this.k; _a.multiplyScalar(o * o).addScaledVector(_b.subVectors(w, v), 1.7 * o); const m = _a.length(); if (m > 70) _a.multiplyScalar(70 / m); v.addScaledVector(_a, dt); this.T.ride.r = this.T.ride.L = 0.95; }
+    const o = 5 + 16 * this.k; _a.multiplyScalar(o * o).addScaledVector(_b.subVectors(w, v), 1.7 * o); const m = _a.length(); if (m > 70) _a.multiplyScalar(70 / m); v.addScaledVector(_a, dt); this.T.ride.r = this.T.ride.L = 0.95; }
 }

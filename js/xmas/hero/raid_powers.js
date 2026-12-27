@@ -157,10 +157,10 @@ export class Powers {
     if (this.capM) { const M = this.capM, c = this.cap; if (!M.f.alive || M.f.has.head === false) this.unhat(M); else { const y = M.fly ? 0.5 : M.K.tall * 0.93; c.position.set(M.f.pos.x, M.f.pos.y + y, M.f.pos.z); c.rotation.set(Math.PI, M.f.yaw, 0.08 * Math.sin(this.t * 5)); c.scale.setScalar(M.K.heavy ? 1.6 : 1.15); } }
     if (H.on && !R.spent) {
       // a quick hand
-      if (H.xr) for (const h of H.hands) { this.wait[h.i] -= dt; if (!h.here || h.full || h.strong || this.wait[h.i] > 0) continue; const s = h.vel.length(); if (s < (h.fist ? 1.7 : 3)) continue;      // (not just reaching for it)
+      if (H.xr && !(H.who && H.who.clings)) for (const h of H.hands) { this.wait[h.i] -= dt; if (!h.here || h.full || h.strong || this.wait[h.i] > 0) continue; const s = h.vel.length(); if (s < (h.fist ? 1.7 : 3)) continue;      // (not just reaching for it)
         const n = F.near(h.palm, 0.17); if (!n || !n.f || !this.live(n.f) || this.mind(n.f).st === 'held') continue; this.wait[h.i] = 0.35; H.buzz(h, 1, 100); this.punch(n.f, n.part, n.point, _c.copy(h.vel).divideScalar(s), clamp(s / (this.strong() ? 2.6 : 3.4), 0.6, 1.9)); H.did(this.strong() ? 'punch' : 'hit'); }
-      // going fast enough, he's a cannonball
-      const sv = B.vel.length(), sp = this.sp = Math.max(sv, (this.sp || 0) - 26 * dt); if (sp > 6.2 && sv > 2.5 && B.air !== 'walk') { _d.copy(B.vel).divideScalar(sv); _a.copy(B.pos).setY(B.pos.y + 0.9).addScaledVector(_d, 0.5 + sp * dt * 0.5); const n = F.near(_a, 0.95 + sp * dt * 0.5); if (n && n.f && this.live(n.f)) { for (const h of H.hands) H.buzz(h, 1, 160); this.punch(n.f, n.part, n.point, _d, sp > 9 ? 3 : 1.7); R.say(this.mind(n.f), 'raid.ram'); } }
+      // going fast enough, he's a cannonball. (Not into the one he's hanging from, or going along with)
+      const sv = B.vel.length(), sp = this.sp = Math.max(sv, (this.sp || 0) - 26 * dt); if (sp > 6.2 && sv > 2.5 && B.air !== 'walk') { _d.copy(B.vel).divideScalar(sv); _a.copy(B.pos).setY(B.pos.y + 0.9).addScaledVector(_d, 0.5 + sp * dt * 0.5); const n = F.near(_a, 0.95 + sp * dt * 0.5); if (n && n.f && this.live(n.f) && !n.f.ride && !(n.f.K.flies && n.f.vel && B.vel.distanceTo(n.f.vel) < 6.2)) { for (const h of H.hands) H.buzz(h, 1, 160); this.punch(n.f, n.part, n.point, _d, sp > 9 ? 3 : 1.7); R.say(this.mind(n.f), 'raid.ram'); } }
       // a ball of light that's near enough: that'll do
       const W = H.who; if (W && W.balls && W.bloom) for (const b of W.balls) if (b.on && b.t > 0.04) { const n = F.near(b.p, 0.7); if (n && n.f && this.live(n.f)) { b.on = false; W.bloom(b.p, UP, b.k); } }
       // a car coming

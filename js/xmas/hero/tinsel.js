@@ -127,6 +127,8 @@ export default class Tinsel {
   unzip(h, now = false) { const Z = this.zipping; if (!Z || Z.h !== h || !(Z.wall || now)) return false; this.zipping = null; const l = this.cur[h.i]; if (l) { l.leave(this.B.vel, this.B.floor(l.end.x, l.end.z)); this.cur[h.i] = null; } const v = _b.copy(this.B.vel), P = this.B.pos; if (v.length() < 9) { v.set(Z.x1 - P.x, Z.y1 - P.y, Z.z1 - P.z).setLength(9); v.y = Math.max(v.y, 2) + 2; } this.carry(v); return true; }
   // (his hands are full: the card on his wrist stays shut, card.js)
   get full() { const h = this.H.hands; return this.grip.n > 0 || this.bar.n > 0 || this.shot.on || (this.busy && h[0].palm.distanceToSquared(h[1].palm) < 0.16); }
+  // (hung from a line or a machine by his hands: the grip's for holding on, not for picking the machine up. hero.js pressed)
+  get clings() { return this.ride.on || this.grip.n > 0; }
   get busy() { return !!(this.by || this.zipping || this.ride.on); }
 
   // ---------------------------------------------------------------- jump: always gets him away. Off the wall, off the line, or in the air a flip (two of them, till he's caught something or landed)

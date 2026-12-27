@@ -190,7 +190,7 @@ export class Hero {
   // a button's gone down in the headset. (player.js hands this over before it picks anything up)
   pressed(r, k) {
     if (!this.xr) return false; if (r.handedness === 'right' && this.g.wrist && this.g.wrist.finger) return true; if (this.guard(this.round, 'pressed', r, k)) return true; if (!this.on || this.calm || this.raid.spent || this.g.player.menuLock) return false; const h = this.hands[r.handedness === 'right' ? 1 : 0], key = k === 'sel' ? 'trigger' : 'grip'; if (r.held || r.heldPart || r.extra || r.door || r.teddy || r.remoteGrab) return false; if (!(this.who && this.who.F && this.who.F.air) && this.touching(r)) return false;      // (flying past somebody's not picking them up)
-    h[key] = true; h.fist = r.isHand ? h.trigger : h.trigger && h.grip; const Q = this.raid.now, y = !!(Q && (key === 'grip' || r.isHand) && this.guard(Q, 'grab', h)) || !!this.guard(this.who, 'press', h, key); if (y) h.mine[key] = true; return y; }
+    h[key] = true; h.fist = r.isHand ? h.trigger : h.trigger && h.grip; const Q = this.who && this.who.clings ? null : this.raid.now, y = !!(Q && (key === 'grip' || r.isHand) && this.guard(Q, 'grab', h)) || !!this.guard(this.who, 'press', h, key); if (y) h.mine[key] = true; return y; }
   // (its own hand's right on something you'd pick up, or on somebody: that comes first)
   touching(r) { const p = this.g.player, R = 0.13; for (const it of this.g.items.items) if (!it.dead && !it.heldBy && it.pos.distanceToSquared(r.pos) < R * R) return true; for (const c of p.cast || []) if (c.partAt(r.pos, 0.05)) return true; return false; }
   buzz(h, a = 0.4, ms = 40) { if (h && h.raw && h.raw.pulse) h.raw.pulse(a, ms); }
