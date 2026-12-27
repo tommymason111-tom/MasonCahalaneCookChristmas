@@ -1,0 +1,75 @@
+phW7 19s old:trace THE LONGEST at the menu:
+   750 ms at +1850, busy 748: 748.2 getProgramParameter :0 ; 748.2 name _old/js/shaderahead.js:46 ; 748.2 run _old/js/shaderahead.js:69
+        itself: 748.2 getProgramParameter :0
+   206 ms at +401, busy 195: 194.9 getProgramParameter :0 ; 194.9 name _old/js/shaderahead.js:46 ; 194.9 run _old/js/shaderahead.js:69
+        itself: 194.9 getProgramParameter :0
+   61 ms at +1274, busy 0: 
+        itself: 
+   58 ms at +1558, busy 5: 0.9 copy _old/js/keeper.js:19 ; 0.9 slowly _old/js/pace.js:59 ; 0.9 keepAway _old/js/keeper.js:23 ; 0.9 (anon) _old/js/piccache.js:122
+        itself: 0.9 copy _old/js/keeper.js:19
+   57 ms at +4065, busy 8: 5.0 copy _old/js/keeper.js:19 ; 5.0 slowly _old/js/pace.js:59
+        itself: 5.0 copy _old/js/keeper.js:19
+   55 ms at +3791, busy 4: 3.3 (anon) _old/js/piccache.js:122 ; 3.0 copy _old/js/keeper.js:19 ; 3.0 slowly _old/js/pace.js:59 ; 3.0 keepAway _old/js/keeper.js:23
+        itself: 3.0 copy _old/js/keeper.js:19
+   52 ms at +2679, busy 0: 
+        itself: 
+   49 ms at +3713, busy 5: 
+        itself: 
+   47 ms at +2859, busy 0: 
+        itself: 
+   46 ms at +3000, busy 0: 
+        itself: 
+   43 ms at +1036, busy 8: 8.1 run _old/js/shaderahead.js:69 ; 7.8 make _old/js/shaderahead.js:59 ; 5.8 shaderSource :0 ; 5.8 (anon) _old/js/shaderahead.js:59 ; 2.0 linkProgram :0
+        itself: 5.8 shaderSource :0 ; 2.0 linkProgram :0
+   42 ms at +1335, busy 2: 
+        itself: 
+   40 ms at +4484, busy 4: 
+        itself: 
+   40 ms at +2639, busy 0: 
+        itself: 
+   39 ms at +1080, busy 0: 
+        itself: 
+   39 ms at +2962, busy 0: 
+        itself: 
+   38 ms at +3116, busy 0: 
+        itself: 
+   37 ms at +4027, busy 6: 
+        itself: 
+   37 ms at +2784, busy 0: 
+        itself: 
+   36 ms at +4692, busy 0: 
+        itself: 
+   36 ms at +3508, busy 1: 
+        itself: 
+   35 ms at +1401, busy 11: 5.9 requestAnimationFrame :0 ; 5.9 f :6 ; 5.0 run _old/js/shaderahead.js:69 ; 4.7 shaderSource :0 ; 4.7 (anon) _old/js/shaderahead.js:59 ; 4.7 make _old/js/shaderahead.js:59
+        itself: 5.9 requestAnimationFrame :0 ; 4.7 shaderSource :0
+   35 ms at +2927, busy 0: 
+        itself: 
+   35 ms at +1142, busy 0: 
+        itself: 
+   34 ms at +3590, busy 1: 
+        itself: 
+   33 ms at +1637, busy 1: 
+        itself: 
+   33 ms at +3223, busy 0: 
+        itself: 
+   33 ms at +1214, busy 1: 0.9 shaderSource :0 ; 0.9 (anon) _old/js/shaderahead.js:59 ; 0.9 make _old/js/shaderahead.js:59 ; 0.9 run _old/js/shaderahead.js:69
+        itself: 0.9 shaderSource :0
+   33 ms at +954, busy 1: 
+        itself: 
+   33 ms at +1177, busy 0: 
+        itself: 
+phW7 19s old:trace ALL OF IT, busy 1733: 1262.3 run _old/js/shaderahead.js:69 ; 1175.5 name _old/js/shaderahead.js:46 ; 1164.4 getProgramParameter :0 ; 40.1 make _old/js/shaderahead.js:59 ; 37.1 shaderSource :0 ; 37.1 (anon) _old/js/shaderahead.js:59 ; 23.1 copy _old/js/keeper.js:19 ; 23.1 slowly _old/js/pace.js:59 ; 22.7 made _old/js/shaderahead.js:58 ; 22.6 keepAway _old/js/keeper.js:23 ; 20.5 key _old/js/shaderahead.js:21 ; 16.7 (garbage collector) :0 ; 16.4 (anon) _old/js/keeper.js:23 ; 16.4 postMessage :0 ; 13.7 f :6 ; 8.8 requestAnimationFrame :0 ; 8.6 putAway _old/js/piccache.js:122 ; 8.6 putSome _old/js/piccache.js:117 ; 8.0 (anon) _old/js/piccache.js:122 ; 7.2 C :1 ; 5.2 find _old/js/shaderahead.js:74 ; 4.6 getUniformLocation :0 ; 4.2 setTimeout :0 ; 3.6 rest _old/js/shaderahead.js:62 ; 3.1 (anon) _old/js/shaderahead.js:62 ; 3.0 how _old/js/xmas/main.js:170 ; 2.6 also _old/js/xmas/main.js:170 ; 2.4 now :0 ; 2.2 (anon) _old/js/shaderahead.js:72 ; 2.0 W.onmessage _old/js/keeper.js:17 ; 2.0 linkProgram :0 ; 1.7 flush :0 ; 1.6 getActiveUniform :0 ; 1.4 lpTick _old/js/xmas/menu.js:701 ; 1.2 ours _old/js/shaderahead.js:80 ; 1.1 (anon) _old/js/shaderahead.js:76 ; 1.0 chipBegun _old/js/chipload.js:29 ; 1.0 getElementById :0 ; 0.9 text _old/js/shaderahead.js:55 ; 0.7 mine _old/js/shaderahead.js:74
+phW7 21s old:trace SAYS warning sharper: strips could not be checked
+phW7 39s old:trace LET'S GO to the ready screen 0.23 s, everything made 6.8 s after it
+phW7 39s old:trace the menu: pictures 425, usual 16.7, over 25: 65, over 50: 8, longest 750 | the list had this house's by undefined, now {"asked":92,"there":92,"made":231,"early":231,"named":122,"nameMs":1190,"left":221,"spare":141} | waiting +0
+phW7 39s old:trace held by the menu {"heap":212,"js":37,"shapes":41,"pics":159,"all":412} and once in {"heap":401,"js":60,"shapes":85,"pics":547,"all":1033}
+phW7 39s old:trace placed 101, ticking 71, solid 181/181/629757/17565806006, floor 0.0089, pad kept true, sure true, roam, 8 people, 501 in the scene; not placed M14 the washing-up waiting by the sink: no room by the sink | M28 Charli's holiday fridge magnets: no fridge doors to stick them to | M65 party popper streamers on the table: no clear surface for it | R10 phones buzzing on the side: nowhere to put the phones | R17 wind chimes: nowhere on the deck to hang them
+phW7 55s new:change changed sandybay
+phW7 61s new:change and back tewkes
+phW7 66s new:change held by the menu {"heap":291,"js":48,"shapes":45,"pics":182,"all":517}
+phW7 74s new:change LET'S GO to the ready screen 0.26 s, everything made 5.4 s after it
+phW7 74s new:change the menu: pictures 1038, usual 16.7, over 25: 73, over 50: 16, longest 310 | the list had this house's by 17994 {"asked":261,"there":254,"made":487,"early":487,"named":218,"nameMs":883,"left":219,"spare":139}, now {"asked":275,"there":268,"made":487,"early":487,"named":252,"nameMs":951,"left":219,"spare":125} | waiting +0, details +13, details-ahead +4230, spare-time +5049
+phW7 74s new:change placed 102, ticking 72, solid 181/181/641377/17761406500, floor 0.0089, pad kept true, sure true, roam, 8 people, 397 in the scene; not placed M14 the washing-up waiting by the sink: no room by the sink | M28 Charli's holiday fridge magnets: no fridge doors to stick them to | M65 party popper streamers on the table: no clear surface for it | R17 wind chimes: nowhere on the deck to hang them
+phW7 76s PROBLEMS 3 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
