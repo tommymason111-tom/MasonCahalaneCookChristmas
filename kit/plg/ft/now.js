@@ -40,10 +40,11 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
   // (a bit of food come down on a table asks about each of its corners, dozens of them, every picture till it's still, and each one went through everything in that half metre of the house:
   //  up to ten thousandths of a second. So what's flat and facing up over ten centimetres of it is picked out the once, and the rest of them only have that to look through)
   const LISTS = new Map(), CH = 0.1; let L = [];
-  const pick = () => { for (let i = 0; i < 9; i++) L.push(F[i]); };
+  //  (what isn't over any of those ten centimetres is left out: solid.js only knows which half metre a thing's in. Out in the garden that was thousands of them. over() lets a thing count a thousandth of its size past its edge)
+  let qx = 0, qz = 0; const pick = () => { const x1 = Math.max(F[0], F[3], F[6]), x0 = Math.min(F[0], F[3], F[6]), z1 = Math.max(F[2], F[5], F[8]), z0 = Math.min(F[2], F[5], F[8]), ex = (x1 - x0) * 0.002, ez = (z1 - z0) * 0.002; if (x1 + ex < qx || x0 - ex > qx + CH || z1 + ez < qz || z0 - ez > qz + CH) return; for (let i = 0; i < 9; i++) L.push(F[i]); };
   const on = (x, z, y, deep = 6) => { if (!solid.done || !solid.nx) return null; best = -Infinity; O[0] = x; O[1] = z; O[2] = y; O[3] = y - deep;
     const i = Math.floor(x / CH), j = Math.floor(z / CH), a = Math.floor((y - deep) * 2), b = Math.ceil(y * 2); if (!(i > -4096 && i < 4096 && j > -4096 && j < 4096 && a > -60 && b < 190)) { solid.flats(x - 0.005, z - 0.005, x + 0.005, z + 0.005, y - deep, y, over); return best; }
-    const key = (((i + 4096) * 8192 + j + 4096) * 256 + a + 64) * 256 + b + 64; let T = LISTS.get(key); if (!T) { if (LISTS.size > 600) LISTS.clear(); L = []; solid.flats(i * CH - 0.005, j * CH - 0.005, i * CH + CH + 0.005, j * CH + CH + 0.005, a / 2, b / 2, pick); LISTS.set(key, T = Float64Array.from(L)); }
+    const key = (((i + 4096) * 8192 + j + 4096) * 256 + a + 64) * 256 + b + 64; let T = LISTS.get(key); if (!T) { if (LISTS.size > 600) LISTS.clear(); L = []; qx = i * CH; qz = j * CH; solid.flats(qx - 0.005, qz - 0.005, qx + CH + 0.005, qz + CH + 0.005, a / 2, b / 2, pick); LISTS.set(key, T = Float64Array.from(L)); }
     for (let k = 0; k < T.length; k += 9) { for (let q = 0; q < 9; q++) F[q] = T[k + q]; over(); } return best; };
   return { on, top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), lay, get ready() { return open; }, tiles };
 }
