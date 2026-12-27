@@ -19,7 +19,7 @@ import { initAudio, sfx, setListener, setAmbience, setMuted, audioCtx, sleepAudi
 import { createPhysics, forget } from '../physics.js';
 import { setupTouch } from '../touch.js';
 import { fetchModel, forgetModels, FLOOR, Ragdoll } from '../ragdoll.js';
-import { passBy, rest } from '../still.js';
+import { passBy, rest } from '../still.js'; import { roundBehind } from './outofeye.js';
 import { SQUAD, SquadMember } from '../squad.js';
 import { Gait } from '../gait.js';
 import { mergeMaterialGroups, atlasSigns, settleMaterials, sortByShader } from '../perf.js';
@@ -1027,18 +1027,18 @@ function keepInside() {
 // SMOOTHER: the family's animation in full for anyone you can see or who's near you; anyone out of view and over 5 m away
 // (behind you, in another room) is moved every other picture instead, or over 10 m away, too far off for their shadow to be seen either, one in three at sixty a second and one in four in a
 // headset (never more than a fifteenth of a second at once), with the time saved up, so they walk and turn exactly as far; and the very picture they come into view they're brought up to date.
-// In view but wholly behind a wall as it was last drawn (stereo.js), or a speck sixty metres off: every other one. Nobody you can see is ever touched, nor anyone flying, being carried or getting up
+// In view but wholly behind a wall as it was last drawn (stereo.js), or a speck sixty metres off: every other one. In a headset, somebody close by indoors but round behind you: outofeye.js. Nobody you can see is ever touched, nor anyone flying, being carried or getting up
 const _cfr = new THREE.Frustum(), _cpm = new THREE.Matrix4(), _csp = new THREE.Sphere(); let castTick = 0, uiTick = 0;
 function updateCast(dt) {
   castTick++;
   const xr = renderer.xr.isPresenting, cam = xr ? renderer.xr.getCamera() : camera, few = dt < 0.0155 ? 4 : dt < 0.021 ? 3 : 2, now = performance.now();
   _cpm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); _cfr.setFromProjectionMatrix(_cpm); _csp.radius = xr ? 3 : 1.8;
-  for (let i = 0; i < cast.length; i++) { const c = cast[i], r = c.rag; let far = 0, seen = false;
+  for (let i = 0; i < cast.length; i++) { const c = cast[i], r = c.rag; let far = 0, seen = false, away = 0;
     let full = r.mode !== 'anim' || !r.mesh || (carrier && carrier.who === c) || c.glide;
-    if (!full) { const dx = r.root.x - player.head.x, dz = r.root.z - player.head.z; far = dx * dx + dz * dz; full = far < 25; }
-    if (!full) { _csp.center.set(r.root.x, (FLOOR.at ? FLOOR.at(r.root.x, r.root.z) || 0 : 0) + 0.9, r.root.z); seen = _cfr.intersectsSphere(_csp); full = seen && far < 3600 && !(now - r.mesh.behindAt < 24); }
+    if (!full) { const dx = r.root.x - player.head.x, dz = r.root.z - player.head.z; far = dx * dx + dz * dz; if (xr && far < 100) away = roundBehind(c, far, game, _cfr, few, glassy); full = far < 25 && !away; }
+    if (!full && !away) { _csp.center.set(r.root.x, (FLOOR.at ? FLOOR.at(r.root.x, r.root.z) || 0 : 0) + 0.9, r.root.z); seen = _cfr.intersectsSphere(_csp); full = seen && far < 3600 && !(now - r.mesh.behindAt < 24); }
     const acc = (c._lodDt || 0) + dt;
-    if (full || (castTick + i) % (seen || far < 100 ? 2 : few) === 0 || acc > 0.07) { c._lodDt = 0; c.update(Math.min(acc, 0.1), ctx); } else { c._lodDt = acc; if (!seen) rest(r); } }
+    if (full || (castTick + i) % (away || (seen || far < 100 ? 2 : few)) === 0 || acc > 0.07) { c._lodDt = 0; c.update(Math.min(acc, 0.1), ctx); } else { c._lodDt = acc; if (!seen) rest(r); } }
 }
 // THE WIND (wind.js): its clock; the draught (a door to the garden open: the indoor plants stir) and the Christmas tree's
 // shiver when someone brushes past it
