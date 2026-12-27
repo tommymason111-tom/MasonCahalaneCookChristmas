@@ -1,0 +1,9 @@
+N33pair 6s SAYS sharper: strips could not be checked
+N33pair 15s old open 147 shaders, headset true
+N33pair 33s new open 147 shaders, headset true
+N33pair 131s == START old: usual 11.80 (thinking 4.70, drawing 7.10) one in 20 17.9 late 25.8% draws 354 triangles 1739k | new: usual 10.50 (thinking 4.00, drawing 6.50) one in 20 14.6 late 7.4% draws 317 triangles 1602k | new minus old, each round: -2.6 -2.0 -0.1 -2.4 -1.9 -0.6
+N33pair 186s == GARDEN old: usual 9.30 (thinking 3.30, drawing 6.00) one in 20 13.9 late 5.3% draws 281 triangles 1267k | new: usual 9.10 (thinking 3.20, drawing 5.90) one in 20 14.3 late 7.3% draws 260 triangles 1184k | new minus old, each round: -0.8 0.0 -0.5 -0.5 -0.5 -0.4
+N33pair 195s old suit on mighty, bad 7
+N33pair 204s new suit on mighty, bad 7
+N33pair 258s == SUIT old: usual 8.80 (thinking 3.40, drawing 5.40) one in 20 13.0 late 2.8% draws 297 triangles 1413k | new: usual 9.50 (thinking 3.70, drawing 5.80) one in 20 14.1 late 5.4% draws 284 triangles 1417k | new minus old, each round: 0.1 0.4 1.7 1.0 0.6 0.8
+N33pair 259s PROBLEMS 1 warning sharper: strips could not be checked
