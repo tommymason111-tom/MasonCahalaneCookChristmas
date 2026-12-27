@@ -1,0 +1,2 @@
+kMn3_iphone 23s 1. tewkes all ready behind the menu: pictures and shapes 272 MB (most 274; bmp 0, cv 33, tex 152, rb 46, buf 41), page's own 50 + 175, whole browser 1229 (main 96, zygote 6+7, gpu-process 560, renderer 481, utility 66+13); pictures 183 shapes 261 shaders 90, page bits 2987; still held: none
+kMn3_iphone 23s       clocks 4, ears 52, sounds going 0
