@@ -1,0 +1,3 @@
+// node pl_big.js FILE [min=6] [re=.] : the longest any one function (with what it calls) took in one picture, biggest first; only the outermost that matches are worth cutting
+const A = require('./pl_an.js'), [f, min = 6, re = '.', leg = ''] = process.argv.slice(2), R = new RegExp(re), { T } = A.look(A.load(f), { log: () => {} }), m = new Map(); for (const P of T) for (const [n, v] of P.F) if (R.test(n) && v >= +min) { const e = m.get(n) || [0, 0, 0, '']; e[1]++; e[2] += v; if (v > e[0]) { e[0] = v; e[3] = `${P.leg || '-'} #${P.no || 0} at ${((P.t - T[0].t) / 1000).toFixed(1)} s`; } m.set(n, e); }
+for (const [n, e] of [...m].sort((a, b) => b[1][0] - a[1][0]).slice(0, 90)) console.log(e[0].toFixed(1).padStart(6), 'x' + e[1], n, '  ', e[3]);
