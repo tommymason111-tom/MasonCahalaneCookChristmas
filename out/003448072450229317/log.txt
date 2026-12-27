@@ -1,1 +1,1 @@
-sg6 11s SAYS sharper: strips could not be checked
+sg6 6s SAYS sharper: strips could not be checked
