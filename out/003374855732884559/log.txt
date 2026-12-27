@@ -1,1 +1,46 @@
 ru2 7s SAYS sharper: strips could not be checked
+ru2 151s in suits going walls 534 new one function old one undefined zones lounge,hall,dining,kitchen,bed,ensuite,bed2,bath,study,utility,gardenroom,deck,garden,side,front,road
+ru2 181s garden garden: old 344 draws 1173k triangles, 94.2 left out; new 364 draws 1329k triangles, 103.4 left out
+   old     371 pictures: usual 16.30 average 18.02 one in 20 30.00 over 13.9 69.5%
+   new     381 pictures: usual 15.70 average 17.31 one in 20 28.30 over 13.9 68.2%
+ru2 181s garden thousandths of a ms a picture: old all 20133, the walls' own 72; new all 19857, the walls' own 670
+      0 / 171  hides occlude.js:234
+      0 / 109  look occlude.js:248
+      0 / 74  which occlude.js:207
+      17 / 37  c.personalityPose xmas/habits.js:570
+      0 / 36  faces occlude.js:144
+      0 / 29  hidesCopies occlude.js:227
+      9 / 27  place xmas/habits.js:655
+      0 / 24  copies occlude.js:220
+      0 / 23  fit occlude.js:202
+      0 / 21  alone occlude.js:196
+      18 / 9  pose xmas/habits.js:639
+      0 / 17  again occlude.js:184
+      0 / 17  sure occlude.js:146
+      0 / 15  shown occlude.js:75
+      0 / 13  begin occlude.js:99
+      6 / 10  pumpFits xmas/habits.js:555
+      4 / 1  tick xmas/moving_bits.js:106
+      0 / 4  over occlude.js:80
+ru2 211s lounge lounge: old 299 draws 988k triangles, 51.7 left out; new 329 draws 1111k triangles, 58.6 left out
+   old     368 pictures: usual 16.20 average 17.69 one in 20 29.80 over 13.9 66.8%
+   new     394 pictures: usual 15.20 average 16.46 one in 20 27.60 over 13.9 60.2%
+ru2 211s lounge thousandths of a ms a picture: old all 20325, the walls' own 96; new all 18846, the walls' own 345
+      0 / 96  hides occlude.js:234
+      0 / 54  look occlude.js:248
+      26 / 3  place xmas/habits.js:655
+      0 / 23  which occlude.js:207
+      0 / 22  begin occlude.js:99
+      16 / 5  free xmas/habits.js:590
+      0 / 14  copies occlude.js:220
+      5 / 14  pose xmas/habits.js:639
+      0 / 13  shown occlude.js:75
+      12 / 4  tick xmas/habits.js:609
+      0 / 12  sure occlude.js:146
+      4 / 11  c.personalityPose xmas/habits.js:570
+      0 / 10  alone occlude.js:196
+      8 / 9  pumpFits xmas/habits.js:555
+      1 / 8  c.afterUpdate xmas/habits.js:571
+      0 / 7  fit occlude.js:202
+      3 / 6  gripArm xmas/habits.js:270
+      6 / 0  (anon) xmas/moving_bits.js:106
