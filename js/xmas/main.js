@@ -274,7 +274,7 @@ if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type =
   if (quality.softShadows() && room.sun && room.sun.shadow) { renderer.shadowMap.type = THREE.PCFShadowMap; room.sun.shadow.radius = 2.4; } }
 let eve = null; try { eve = room.evening = new Evening({ scene, room, camera, renderer, slow: true, elsewhere: () => !!(game.extras && game.extras.away && game.extras.away.on) }); } catch (e) { console.warn('the evening', e); }
 if (eve) try { await slowly(eve.more); } catch (e) { console.warn('the evening', e); eve = room.evening = null; }
-quality.attach({ renderer, scene, camera, room }); keepShade(renderer);      // (the sun's shadow: a door or a mug moving isn't the whole house drawn into it again)
+quality.attach({ renderer, scene, camera, room }); if (!PHONE) keepShade(renderer);      // (the sun's shadow: a door or a mug moving isn't the whole house drawn into it again. Not on a phone, where the first ten seconds were slower for it)
 // (what a shader calls its things: the first draw asks, and waits for the answer. Asked here once it's built, a couple of thousandths of a second's worth at a time. True: there's more to ask, or one not built yet)
 const asked = new WeakSet(), names = () => { let left = false; const t0 = performance.now(); for (const p of renderer.info.programs) if (p.program && !asked.has(p)) { if (!p.isReady()) { left = true; continue; } if (performance.now() - t0 > 2) return true; asked.add(p); p.getUniforms(); p.getAttributes(); } return left; };
 // (something stood off to the side has its shaders built: all listed at once and left to it; or, with the hallway up, one, and the next once that's done and there's room for it: steady.js)
