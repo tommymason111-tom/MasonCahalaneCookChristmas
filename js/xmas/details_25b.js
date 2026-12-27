@@ -80,11 +80,11 @@ function* cardStrings(D) {
         if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1) && clearOfSigns(D, h, half + 0.03, Y - 0.22, Y + 0.04)) { got = { h, half }; break; } } if (got) break; }
       if (got) break; }
     if (!got) continue; yield 1;
-    makeString(D, got.h, got.half, Y, made * 5); made++; break; }
+    yield* makeString(D, got.h, got.half, Y, made * 5); made++; break; }
   }
   return made ? true : 'no clear wall for a string of cards';
 }
-function makeString(D, h, half, Y, k0) {
+function* makeString(D, h, half, Y, k0) {
   const ry = Math.atan2(h.nx, h.nz), tx = Math.cos(ry), tz = -Math.sin(ry), n = Math.max(4, Math.round(half * 2 / 0.17));
   // the ribbon (red, sagging), two brass pins
   const rib = D.builder(), pts = [];
@@ -95,7 +95,7 @@ function makeString(D, h, half, Y, k0) {
   // the cards: each folded over the ribbon (the picture hanging on the room's side, the message behind), all in one mesh that
   // sways in the shader (each card about its own fold)
   const pos = [], uvs = [], piv = [], ph = [], nor = [];
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; i++) { yield 1;
     const u = (i + 0.5) / n, s = (u - 0.5) * 2 * half * 0.92, py = Y - Math.sin(u * Math.PI) * 0.07 + 0.002;
     const P = new THREE.Vector3(h.x + tx * s + h.nx * 0.025, py, h.z + tz * s + h.nz * 0.025), w = 0.1, hh = 0.13, k = k0 + i;
     const front = cardArt(D, k), inside = cardInside(D, k), ang = 0.1 + (i % 3) * 0.03;
@@ -108,7 +108,7 @@ function makeString(D, h, half, Y, k0) {
     }
     D.taps.add({ pos: P.clone().add(new THREE.Vector3(h.nx * 0.03, -0.06, h.nz * 0.03)), r: 0.07, onTap: () => { amps[i] = 0.5; toast(D, '💌 "' + CARD_FROM[k % CARD_FROM.length] + '"', 3.5); D.snd('rustle', P, 0.3); } });
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  yield 1; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('aPiv', new THREE.Float32BufferAttribute(piv, 3)); g.setAttribute('aPh', new THREE.Float32BufferAttribute(ph, 1));
   const amps = new Float32Array(n).fill(0.02), aAmp = new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3), 1); g.setAttribute('aAmp', aAmp);
   const perCard = pos.length / 3 / n;
@@ -463,14 +463,14 @@ function needles(D) {
 }
 
 // ================================================================ 24. DOORMATS
-function doormats(D) {
+function* doormats(D) {
   let n = 0; const M = D.map;
-  const mat = (x, z, y, ry, text, w = 0.7, d = 0.42, existing = false) => {
+  const mat = function* (x, z, y, ry, text, w = 0.7, d = 0.42, existing = false) { yield 1;
     const real = !existing && things.has('xd-doormat');      // (the coir mat's modelled: just its words are printed on it)
     const uv = print(D, 256, 154, (g, W, H) => { g.fillStyle = existing ? 'rgba(0,0,0,0)' : '#8a6a3e'; if (real) g.clearRect(0, 0, W, H); else g.fillRect(0, 0, W, H); if (!existing && !real) { for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${60 + Math.random() * 60},${40 + Math.random() * 40},20,0.35)`; g.fillRect(Math.random() * W, Math.random() * H, 2, 5); } g.strokeStyle = '#3a2a14'; g.lineWidth = 8; g.strokeRect(8, 8, W - 16, H - 16); }
       g.fillStyle = '#2a1a0a'; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = text.split('\n'); let s = 40; g.font = `900 ${s}px Arial Black, Arial`; while (L.some(l => g.measureText(l).width > W - 40) && s > 14) { s -= 2; g.font = `900 ${s}px Arial Black, Arial`; }
       L.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (L.length - 1) / 2) * s * 1.1)); });
-    const b = D.builder(); if (real) b.thing('xd-doormat', [0, 0, 0], [0, 0, 0], w / 0.7); else if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : real ? 0.0182 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
+    yield 1; const b = D.builder(); if (real) b.thing('xd-doormat', [0, 0, 0], [0, 0, 0], w / 0.7); else if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : real ? 0.0182 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
   };
   // the front: a mat already there gets lettering on it; otherwise one's put down outside the door
   const fd = D.frontDoor || frontDoor(D);
@@ -478,20 +478,20 @@ function doormats(D) {
     let found = null; for (let r = 0; r < 0.5 && !found; r += 0.05) for (let a = 0; a < TAU; a += 0.4) { const x = ox + Math.cos(a) * r, z = oz + Math.sin(a) * r, i = M.idx(x, z); if (i < 0) continue; const c = M.col[i], R = (c >> 16) & 255, G = (c >> 8) & 255, B = c & 255; const h = M.top[i] - M.floor[i];
       if (R > 140 && R < 200 && G > 110 && G < 160 && B > 60 && B < 120 && h > 0.005 && h < 0.04) { found = { x, z, y: M.top[i] }; break; } }
     const has = D.place === 'sandybay';      // (Sandy Bay's front mat already says WIPE YOUR FEET, MICHAEL)
-    if (found) mat(found.x, found.z, found.y + 0.0005, ry, 'OH NO,\nNOT YOU AGAIN', 0.66, 0.4, true);
-    else if (!has) { const sp = M.place(ox, oz, 0.72, 0.44, 0.03, { rad: 0.3, ry, floorOnly: false, tol: 0.006 }); if (sp) mat(sp.x, sp.z, sp.y, ry, 'NAN\'S HOUSE\nSHOES OFF · HUGS ON'); } }
+    if (found) yield* mat(found.x, found.z, found.y + 0.0005, ry, 'OH NO,\nNOT YOU AGAIN', 0.66, 0.4, true);
+    else if (!has) { const sp = M.place(ox, oz, 0.72, 0.44, 0.03, { rad: 0.3, ry, floorOnly: false, tol: 0.006 }); if (sp) yield* mat(sp.x, sp.z, sp.y, ry, 'NAN\'S HOUSE\nSHOES OFF · HUGS ON'); } }
   // the back door, the French doors / garden room doors: one each, on the floor outside (from the level's door anchors when it
   // gives them); a mat may lie where a door swings over it (it's flat), never in a keep-clear box
   const texts = ['WIPE YOUR PAWS,\nTEDDY', 'COME IN, THE\nKETTLE\'S ON', 'GO AWAY\n(UNLESS YOU\'VE GOT CHOCOLATE)'];
   const AD = D.room.anchors ? [D.room.anchors.frenchDoors, D.room.anchors.backDoor].filter(d => d && isFinite(d.x) && isFinite(d.inX)) : [];
   let ti = 0;
   for (const d of AD) { const ry = Math.atan2(-d.inX, -d.inZ), x = d.x - d.inX * 0.5, z = d.z - d.inZ * 0.5;
-    const sp = M.place(x, z, 0.7, 0.42, 0.03, { rad: 0.35, ry, tol: 0.008, allowSoft: true, anySide: true, inside: (xx, zz) => !D.room.indoors(xx, zz) }); if (sp) mat(sp.x, sp.z, sp.y, ry, texts[ti++ % texts.length]); }
+    const sp = M.place(x, z, 0.7, 0.42, 0.03, { rad: 0.35, ry, tol: 0.008, allowSoft: true, anySide: true, inside: (xx, zz) => !D.room.indoors(xx, zz) }); if (sp) yield* mat(sp.x, sp.z, sp.y, ry, texts[ti++ % texts.length]); }
   if (!AD.length) {
     const outsideDoors = (D.room.doors || []).filter(d => /garden room|french|back/i.test(d.name || '') && d.group);
     const spots = outsideDoors.map(d => worldPos(d.group, new THREE.Vector3()));
     for (const p of spots.slice(0, 2)) { if (D.room.indoors(p.x, p.z)) { let best = null; for (const [dx, dz] of [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]]) if (!D.room.indoors(p.x + dx, p.z + dz)) best = [dx, dz]; if (!best) continue; p.x += best[0]; p.z += best[1]; }
-      const ry = Math.random() < 0.5 ? 0 : Math.PI / 2, sp = M.place(p.x, p.z, 0.7, 0.42, 0.03, { rad: 0.5, ry, turns: true, tol: 0.006, allowSoft: true }); if (sp) mat(sp.x, sp.z, sp.y, sp.ry, texts[ti++ % texts.length]); } }
+      const ry = Math.random() < 0.5 ? 0 : Math.PI / 2, sp = M.place(p.x, p.z, 0.7, 0.42, 0.03, { rad: 0.5, ry, turns: true, tol: 0.006, allowSoft: true }); if (sp) yield* mat(sp.x, sp.z, sp.y, sp.ry, texts[ti++ % texts.length]); } }
   return n ? true : 'no floor at the doors';
 }
 
