@@ -14,3 +14,29 @@ hK_quest 137s OLD HEADSET jimmy:tewkes:roam SECOND VISIT (last time jimmy:sandyb
 hK_quest 137s    from opening: menu-done 1.25, models-in 1.27, hall 1.43, hall-made 1.80, begun 2.94, files 3.26, level 3.36, hall-hands 3.74, hall-up 4.61, vr-click 5.70, vr-session 5.70, hall-all 5.76, atlas 10.42, spawns 11.02, photos 11.29, changed 12.67, light 12.76, warmup 12.76, put-away 12.80, warm-geo 12.81, warm-tex 12.81, shapes-gone 12.81, warm-refl 12.81, warm-frame 12.81, cleared 12.86, begun 12.86, files 13.77, level 13.79
 hK_quest 137s    after it: (pressed) 2784 | atlas 146 | spawns 131 | photos 923 | light 0 | warmup 1 | family-ahead 41 | details 2484 | compiled 34 | linked 526 | warm-geo 3 | warm-tex 2284 | warm-refl 17 | shapes-gone 0 | warm-frame 822 | made 0 | waiting 0 | chosen 12 | family 1 | in-lisa 2 | in-joan 18 | in-tommy 13 | in-charli 4 | in-karen 1 | in-paul 4 | in-michael 1 | in-sophie 1 | all-in 1 | ready 11 | ready 61 | left-done 0 | walls 419 | sent 1281 | nearly 1 | rehearsed 4 | vr-frame -2
 hK_quest 137s    the first 3 s in: pictures 81, over 13.9 ms of the page's own 79 (45 at 0.00, 40 at 0.07, 36 at 0.13, 38 at 0.18, 22 at 0.23, 17 at 0.27, 21 at 0.30, 28 at 0.34, 30 at 0.39, 15 at 0.44, 19 at 0.47, 26 at 0.51); jobs over 50 ms 5 (58 at -0.00, 56 at 0.07, 52 at 0.17, 54 at 1.60, 63 at 2.51). While choosing: jobs over 50 ms 10, worst 66
+hK_quest 171s NEW HEADSET jimmy:tewkes:roam SECOND VISIT (last time jimmy:sandybay:roam), 2.5 s a card: LAST BUTTON TO IN 14.15 s. The first button could be pressed 5.20 s after opening; the last was 16.47 s after. 8 there. Fetched: 100.5 MB before the last button, 4.9 after it, 10.4 once in
+hK_quest 171s    from opening: menu-done 1.16, models-in 1.17, hall 1.36, hall-made 1.90, begun 2.88, files 2.99, level 3.11, hall-hands 4.19, hall-up 5.02, vr-click 6.16, vr-session 6.16, hall-all 6.18, atlas 11.43, spawns 12.00, photos 12.36, changed 13.48, put-away 13.51, cleared 13.55, begun 13.55, files 14.37, level 14.38
+hK_quest 171s    after it: (pressed) 2544 | atlas 256 | spawns 137 | photos 1113 | light 1 | warmup 1 | family-ahead 28 | details 1108 | compiled 79 | linked 2542 | warm-geo 7 | warm-tex 1340 | warm-refl 1544 | shapes-gone 0 | warm-frame 676 | made 0 | waiting 0 | chosen 11 | family 2 | in-lisa 40 | in-joan 3 | in-tommy 1 | in-charli 3 | in-karen 11 | in-paul 56 | in-michael 4 | in-sophie 7 | all-in 1 | ready 28 | ready 97 | left-done 0 | walls 708 | sent 1799 | nearly 1 | rehearsed 4 | vr-frame -1
+hK_quest 171s    the first 3 s in: pictures 63, over 13.9 ms of the page's own 61 (64 at 0.00, 41 at 0.09, 47 at 0.18, 21 at 0.26, 21 at 0.33, 39 at 0.39, 38 at 0.45, 15 at 0.51, 14 at 0.55, 18 at 0.58, 26 at 0.63, 23 at 0.67); jobs over 50 ms 13 (80 at -0.00, 63 at 0.09, 65 at 0.18, 51 at 0.26, 57 at 0.38, 63 at 0.44, 51 at 0.89, 51 at 1.12, 71 at 1.80, 86 at 1.95, 81 at 2.53, 62 at 2.61, 78 at 2.68). While choosing: jobs over 50 ms 12, worst 70
+hK_quest 171s PROBLEMS 11 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning stars Error: called off
+    at CALLED_OFF (http://localhost:45451/_old/js/pace.js?v=2a95373092:48:43)
+    at turn (http://localhost:45451/_old/js/pace.js?v=2a95373092:49:208)
+    at async step (http://localhost:45451/_ol
+   warning light Error: called off
+    at CALLED_OFF (http://localhost:45451/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:45451/js/pace.js?v=6aca8a6b6f:56:32)
+    at Module.dress (http://localhost:45451/js/lightvol.
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:45451/js/pace.js?v=6aca8a6b6f:48:43)
+    at step (http://localhost:45451/js/pace.js?v=6aca8a6b6f:56:32)
+    at feed (http://localhost:45451/js/pace.js?v
+   warning light Error: called off
+    at CALLED_OFF (http://localhost:45451/_old/js/pace.js?v=2a95373092:48:43)
+    at step (http://localhost:45451/_old/js/pace.js?v=2a95373092:56:32)
+    at Module.dress (http://localhost:45451/_o
+   warning warm: compile Error: called off
+    at CALLED_OFF (http://localhost:45451/_old/js/pace.js?v=2a95373092:48:43)
+    at step (http://localhost:45451/_old/js/pace.js?v=2a95373092:56:32)
+    at feed (http://localhost:45451/_o
