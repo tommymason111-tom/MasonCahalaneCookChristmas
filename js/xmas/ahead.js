@@ -25,8 +25,10 @@ export async function ahead(on, allowed) {
   // ("at it": written down for as long as it's going on, and rubbed out when it's done or the page is left, or put away for a while. So if it's there next time, the page closed by itself)
   let busy = false; const mark = () => put(busy && !document.hidden ? V + ' at it' : null), gone = () => put(null); addEventListener('pagehide', gone); document.addEventListener('visibilitychange', mark);
   const now = () => allowed({ ...window.xmasSel }), sure = window.xmasSure || !saving() ? Promise.resolve() : new Promise(r => addEventListener('xm-sure', r, { once: true }));
+  // (one pair of ears for all of it, and it lets go of each house as it's done with. It used to keep one a house till LET'S GO, and each of those kept hold of its whole house: three changes of mind and there were three of them still in the phone's memory)
+  let watch = null, t = 0; const other = (w) => watch === w && !went && !sameHouse(now(), w.pick), hear = () => { const w = watch; clearTimeout(t); if (w && other(w)) t = setTimeout(() => { if (other(w)) { watch = null; w.fn(); } }, w.soon()); }; addEventListener('xm-pick', hear); settled.then(() => { watch = null; clearTimeout(t); removeEventListener('xm-pick', hear); });
   const A = { settled, now, get early() { return !went; }, begin: Promise.race([settled, sure.then(() => new Promise(r => setTimeout(r, 60))).then(now)]).then(p => { busy = true; mark(); return went || p; }),
-    change(pick, fn, soon = () => 350) { let t = 0; const hear = () => { clearTimeout(t); if (!went && !sameHouse(now(), pick)) t = setTimeout(() => { if (!went && !sameHouse(now(), pick)) { removeEventListener('xm-pick', hear); fn(); } }, soon()); }; addEventListener('xm-pick', hear); settled.then(() => { clearTimeout(t); removeEventListener('xm-pick', hear); }); },
+    change(pick, fn, soon = () => 350) { watch = { pick, fn, soon }; },
     never() { busy = false; put(V + ' never'); removeEventListener('pagehide', gone); document.removeEventListener('visibilitychange', mark); },      // (it asked too much of this phone)
     over() { if (!busy) return; busy = false; put(null); removeEventListener('pagehide', gone); document.removeEventListener('visibilitychange', mark); } };
   return A;
