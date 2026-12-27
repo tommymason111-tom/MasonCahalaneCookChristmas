@@ -1,0 +1,9 @@
+qC_iphone 21s tewkes/roam/sandybay: in after 6.5 s; at tewkes, roam, 8 there, everybody in true; begun 1, put away 0, PAGE LOADED AGAIN; most 425 MB, now 425, pictures 334 shapes 390 things 369
+qC_iphone 21s    ! warning [.WebGL-0x11840358e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+qC_iphone 21s    ! warning [.WebGL-0x118403590e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+qC_iphone 21s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+qC_iphone 21s    ! warning [.WebGL-0x118403590e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+qC_iphone 37s sandybay/roam/sandybay: in after 1.3 s; at sandybay, roam, 8 there, everybody in true; begun 1, put away 0; most 557 MB, now 557, pictures 369 shapes 282 things 475
+qC_iphone 37s    ! warning THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+qC_iphone 37s PROBLEMS 4 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
