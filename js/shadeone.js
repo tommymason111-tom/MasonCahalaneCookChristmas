@@ -6,6 +6,7 @@
 //     .info()                                         { shapes, inside, alone, draws, skips }
 import * as THREE from 'three';
 import { slowly } from './pace.js';
+import { casters } from './casters.js';
 
 const STILL = 60, CALM = 120, FEW = 8, VERTS = 30000, TRIS = 60000, NONE = THREE.Object3D.prototype.onBeforeShadow, TURNED = { 0: THREE.BackSide, 1: THREE.FrontSide, 2: THREE.DoubleSide }, _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _f = new THREE.Frustum();      // (what's too far off for the sun's picture is left out: three.js skips it by itself)
 const vertsOf = (g) => g.attributes.position.count, long = (g) => (g.index ? g.index.count : vertsOf(g)), sideOf = (m) => (m.shadowSide !== null ? m.shadowSide : TURNED[m.side]);
@@ -15,7 +16,7 @@ export class Together {
   // could it go in with the rest: one plain material with no holes in it, nothing that changes its shape, and nothing it does itself just for the shadow
   plain(o) { const g = o.geometry, m = o.material; return !!o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && !Array.isArray(m) && !o.customDepthMaterial && o.onBeforeShadow === NONE && !this.holed(m) && !m.wireframe && !g.morphAttributes.position && !g.isInstancedBufferGeometry && g.attributes.position && !g.attributes.position.isInterleavedBufferAttribute && vertsOf(g) <= VERTS; }
   one(o) {
-    if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return; const h = this.whereIs(o); this.sum += h * (1 + ++this.k * 1e-3);
+    const k = o.material, h = this.whereIs(o) + (k.side || 0) * 0.71 + (k.alphaTest || 0) * 0.77; this.sum += h * (1 + ++this.k * 1e-3);
     let w = this.was.get(o); if (!w) { this.was.set(o, w = { o, h, t: 0, rest: STILL, seen: 0, in: null, start: 0, count: 0, fits: this.plain(o) }); this.fresh++; } else if (w.h !== h) { w.h = h; w.t = 0; if (w.in) { this.out(w); if (w.rest < 2000) w.rest *= 2; } w.fits = this.plain(o); } else if (w.t < w.rest) w.t++;
     w.seen = this.turn; if (w.in) return; this.list.push(o); if (w.fits && w.t >= w.rest && o.material.visible) this.waiting++;
   }
@@ -27,7 +28,7 @@ export class Together {
   leave() { this.empty(); this.list.length = 0; this.scene = this.was = this.light = null; this.sig = NaN; this.calm = 0; }
   sort(scene) {
     if (this.scene !== scene) { this.empty(); this.scene = scene; this.was = new WeakMap(); this.calm = 0; this.sig = NaN; }
-    this.turn++; this.list.length = this.k = this.sum = this.fresh = this.waiting = 0; scene.traverseVisible(this.each);
+    this.turn++; this.list.length = this.k = this.sum = this.fresh = this.waiting = 0; casters(scene, this.each);
     for (let i = this.shapes.length; i--;) { const q = this.shapes[i]; for (const w of q.of) if (w.seen !== this.turn) { this.out(w); w.t = 0; if (!this.shapes.includes(q)) break; } }      // (gone, or put out of sight)
     if (this.fresh > 3) this.calm = 0; else this.calm++;
     if (this.waiting >= FEW && this.calm > CALM && !this.busy && !this.off) { this.busy = true; slowly(this.making()).catch(() => false).then((ok) => { this.busy = false; if (!ok) this.calm = -600; }); }
