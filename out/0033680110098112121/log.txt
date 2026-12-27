@@ -1,1 +1,2 @@
 cf1 20s now SAYS sharper: strips could not be checked
+cf1 44s now in after 44 s; tier undefined, touch 0, 1024x640
