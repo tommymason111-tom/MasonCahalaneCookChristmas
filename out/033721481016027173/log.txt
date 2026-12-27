@@ -11,3 +11,41 @@ gASEC_iphone_tewkes 122s NEW IPHONE jimmy:tewkes:roam SECOND VISIT (last time ji
 gASEC_iphone_tewkes 122s    from opening: menu-done 0.93, models-in 0.94, begun 1.06, files 1.31, level 1.39, put-away 6.98, cleared 7.00, begun 7.00, files 7.44, level 7.45, atlas 12.10, spawns 12.87, photos 12.98, light 13.73, warmup 13.73, compiled 14.80, linked 14.83, warm-tex 15.00, warm-refl 16.31, warm-geo 16.31, shapes-gone 17.94, warm-frame 17.94, family-ahead 18.10, waiting 18.79
 gASEC_iphone_tewkes 122s    after it: (pressed) 3 | chosen 18 | family 1 | in-lisa 16 | in-joan 2 | in-tommy 1 | in-charli 1 | in-karen 2 | in-paul 1 | in-michael 1 | in-sophie 1 | family-sent 451 | details 19 | all-in 7 | ready 53
 gASEC_iphone_tewkes 122s    the first 1.5 s in: pictures 19, over 16.7 ms of the page's own 17 (97 at 0.34, 55 at 0.48, 43 at 0.59, 58 at 0.66, 28 at 0.75, 37 at 0.82, 58 at 0.89, 47 at 0.98, 82 at 1.13, 51 at 1.25, 38 at 1.38, 21 at 1.44); jobs over 50 ms 14 (283 at -0.00, 120 at 0.34, 80 at 0.48, 56 at 0.59, 79 at 0.66, 56 at 0.75, 58 at 0.82, 76 at 0.88, 67 at 0.98, 112 at 1.13, 82 at 1.25, 55 at 1.38, 59 at 1.52, 111 at 1.64). While choosing: jobs over 50 ms 16, worst 419
+gASEC_iphone_tewkes 193s   (not all of it ready in 60 s)
+gASEC_iphone_tewkes 203s OLD IPHONE jimmy:tewkes:roam SECOND VISIT (last time jimmy:sandybay:roam), 2.5 s a card, then all the time it wants: LAST BUTTON TO IN 7.43 s (the page was loaded again) (LET'S GO to the ready screen 7.42, PLAY to in 0.01). The first button could be pressed 0.00 s after opening; the last was -0.00 s after. 8 there. Fetched: 0.0 MB before the last button, 40.7 after it, 27.7 once in
+gASEC_iphone_tewkes 203s    from opening: 
+gASEC_iphone_tewkes 203s    after it: (pressed) 924 | menu-done 2 | models-in 135 | begun 690 | files 59 | level 1951 | atlas 413 | spawns 213 | photos 355 | light 0 | warmup 394 | compiled 51 | linked 132 | warm-tex 241 | warm-refl 0 | warm-geo 673 | shapes-gone 0 | warm-frame 101 | family 1 | in-lisa 193 | in-joan 90 | in-tommy 67 | in-charli 89 | in-karen 76 | in-paul 55 | in-michael 66 | in-sophie 88 | family-sent 232 | details 6 | all-in 3 | ready 133
+gASEC_iphone_tewkes 203s    the first 1.5 s in: pictures 28, over 16.7 ms of the page's own 27 (45 at 0.12, 36 at 0.19, 28 at 0.25, 20 at 0.30, 29 at 0.34, 29 at 0.39, 40 at 0.43, 24 at 0.48, 49 at 0.58, 21 at 0.71, 23 at 0.77, 37 at 0.82); jobs over 50 ms 7 (105 at -0.00, 54 at 0.12, 66 at 0.48, 79 at 0.58, 51 at 0.98, 71 at 1.34, 66 at 1.42). While choosing: jobs over 50 ms 0, worst 0
+gASEC_iphone_tewkes 224s NEW IPHONE jimmy:tewkes:roam SECOND VISIT (last time jimmy:sandybay:roam), 2.5 s a card, then all the time it wants: LAST BUTTON TO IN 0.83 s (LET'S GO to the ready screen 0.82, PLAY to in 0.01). The first button could be pressed 1.19 s after opening; the last was 18.43 s after. 8 there. Fetched: 79.2 MB before the last button, 0.8 after it, 16.3 once in
+gASEC_iphone_tewkes 224s    from opening: menu-done 1.10, models-in 1.12, begun 1.31, files 1.87, level 1.93, put-away 7.16, cleared 7.19, begun 7.19, files 7.72, level 7.73, atlas 12.20, spawns 13.04, photos 13.38, light 14.04, warmup 14.04, compiled 14.91, linked 14.95, warm-tex 15.18, warm-refl 16.33, warm-geo 16.33, shapes-gone 17.64, warm-frame 17.64, family-ahead 17.75, waiting 18.42
+gASEC_iphone_tewkes 224s    after it: (pressed) 1 | chosen 35 | family 1 | in-lisa 2 | in-joan 8 | in-tommy 1 | in-charli 5 | in-karen 1 | in-paul 1 | in-michael 1 | in-sophie 7 | family-sent 562 | details 27 | all-in 1 | ready 179
+gASEC_iphone_tewkes 224s    the first 1.5 s in: pictures 20, over 16.7 ms of the page's own 18 (74 at 0.18, 46 at 0.29, 55 at 0.36, 52 at 0.47, 45 at 0.55, 59 at 0.63, 29 at 0.74, 75 at 0.87, 39 at 1.00, 31 at 1.09, 49 at 1.16, 41 at 1.25); jobs over 50 ms 15 (157 at -0.00, 86 at 0.18, 60 at 0.29, 72 at 0.36, 68 at 0.47, 62 at 0.55, 84 at 0.63, 79 at 0.74, 99 at 0.87, 51 at 1.00, 57 at 1.08, 61 at 1.16, 72 at 1.25, 57 at 1.38). While choosing: jobs over 50 ms 17, worst 405
+gASEC_iphone_tewkes 224s PROBLEMS 12 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning light out of doors Error: called off
+    at CALLED_OFF (http://localhost:33201/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:33201/_old/js/pace.js?v=2a95373092:54:32)
+    at air (http://localhost:3320
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:33201/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:33201/_old/js/pace.js?v=2a95373092:54:32)
+    at yieldF (http://localhost:33201
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:33201/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:33201/_old/js/pace.js?v=2a95373092:54:32)
+    at yieldF (http://localhost:33201/
+   warning the plants Error: called off
+    at CALLED_OFF (http://localhost:33201/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:33201/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:33201/js/pace.
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:33201/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:33201/js/pace.js?v=2a95373092:54:32)
+    at standAll (http://localhost:33201/js/levels/stand
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:33201/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:33201/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:33201/_o
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:33201/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:33201/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:33201/js/pace.js?v
