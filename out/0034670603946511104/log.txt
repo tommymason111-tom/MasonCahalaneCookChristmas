@@ -3,3 +3,10 @@ soloone1 131s sandybay in sandybay, headset, shadow 1024, door shed 1, thing a l
 soloone1 244s sandybay STANDING was: usual 13.20, 1 in 20 21.60, over 13.9 41.5% of 1104, 257 draws; shadow 0.50 ms, 3 draws; each go 13.8 14.7 16.2 11.8 13.1 13.9 13.5 13.9 13.7 11.1 12.4 13.0
 soloone1 244s sandybay STANDING now: usual 13.00, 1 in 20 21.00, over 13.9 37.8% of 1120, 256 draws; shadow 0.50 ms, 3 draws; each go 13.4 12.8 12.3 13.2 12.5 11.8 13.7 14.1 12.7 14.8 11.6 12.8
 soloone1 244s sandybay STANDING now less was, go by go: middle -0.50; dearer in 4 of 12 (-3.9 -2.1 -1.9 -1.0 -0.8 -0.6 -0.4 -0.2 0.2 0.2 1.4 3.7)
+soloone1 406s sandybay thing: in the hand both ways 0 times of 8
+soloone1 406s sandybay door opened was: worst picture 19.30 (33.6 31.4 20.5 16.0 13.9 19.3 15.5 17.9), usual 12.90, late 85 of 305; shadow: most draws 132, average 12; most 3.10 ms, average 0.73
+soloone1 406s sandybay door opened now: worst picture 24.60 (25.7 26.7 21.0 24.6 29.7 14.4 21.2 23.9), usual 14.70, late 165 of 280; shadow: most draws 45, average 8; most 2.00 ms, average 0.74
+soloone1 406s sandybay door opened now less was, worst picture, go by go: middle 3.10 (-7.9 -4.9 -4.7 0.5 5.7 6.0 8.6 15.8)
+soloone1 406s sandybay door shut was: worst picture 20.50 (40.4 22.2 19.0 17.5 15.3 28.1 17.5 20.5), usual 13.50, late 95 of 309; shadow: most draws 132, average 7; most 2.30 ms, average 0.66
+soloone1 406s sandybay door shut now: worst picture 23.70 (30.7 23.7 25.4 23.8 23.6 17.5 20.4 18.4), usual 14.80, late 164 of 278; shadow: most draws 7, average 7; most 4.10 ms, average 0.90
+soloone1 406s sandybay door shut now less was, worst picture, go by go: middle 2.20 (-10.6 -9.7 -2.1 1.5 2.9 6.3 6.4 8.3)
