@@ -1,3 +1,51 @@
 dd2 5s SAYS sharper: strips could not be checked
-dd2 72s in {"walls":621,"near":48,"from":36,"asked":127,"hid":73,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
-dd2 72s headset true
+dd2 110s in {"walls":621,"near":48,"from":36,"asked":161,"hid":70,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+dd2 110s headset true
+dd2 294s doors 45
+dd2 294s REAL a door: shed 1, picture 10, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 11, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 12, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 13, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 14, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 15, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 16, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 17, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s REAL a door: shed 1, picture 18, from -9.52,1.60,-11.99: 3 dots (as things were 0): 3 REAL, 0 through a gap
+         SOMETHING REAL at eye 0 dot 299,182: 0.05 m off, what is round it 0.82 m; was 115,121,124 now 30,21,11
+         SOMETHING REAL at eye 1 dot 298,182: 0.05 m off, what is round it 0.76 m; was 7,7,7 now 37,27,15
+         SOMETHING REAL at eye 1 dot 299,182: 0.05 m off, what is round it 0.75 m; was 7,7,7 now 36,27,15
+dd2 294s a door: shed 1: 18 pictures, 0 wrong (most dots 3; as things were most 0)
+dd2 294s a door: shed 2: 18 pictures, 0 wrong (most dots 0; as things were most 0)
+dd2 294s ALL: 36 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 27 real, 0 through a gap; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":132,"pieces":2893,"waiting":0}
+dd2 294s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34021/__iwer.js:6192:57)
+dd2 294s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:34021/__iwer.js:6192:57)
+dd2 294s PROBLEMS 3 warning sharper: strips could not be checked
+   PAGEERR Cannot read properties of null (reading '0')
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
