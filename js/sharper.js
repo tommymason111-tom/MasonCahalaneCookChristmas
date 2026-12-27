@@ -16,14 +16,14 @@
 //     pace: the wait for the next picture; fade: seconds (0: nobody's looking); alive(): is it still wanted? Says true if it got there
 //     from: what bits() gave. hi's levels say where they are in it then ({ width, height, o, l }), and each strip's opened just before it's sent
 import * as THREE from 'three';
-import { piece, roomy } from './chipload.js'; import { keeping } from './spare.js';
+import { piece, roomy } from './chipload.js'; import { keeping } from './spare.js'; import { whenFree } from './handsfull.js';
 const STRIP = 524288;      // (half a megabyte a picture: 8 MB is in within a quarter of a second at 72 a second)
 const WHOLE = 'xm_whole', TAKES = 'xm_strips'; let whole = false, takes = false; try { whole = localStorage.getItem(WHOLE) === '1'; takes = localStorage.getItem(TAKES) === '1'; } catch (e) {}      // (this device doesn't take strips, or it does: found out once, remembered)
 export const how = { strips: 0, whole: 0, soft: 0, why: [], most: [0, 0, 0] }; try { window.__sharp = how; } catch (e) {}      // (how each one went, for the test report)
 export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 0.25, alive = () => true, from = null } = {}) {
   const gl = renderer.getContext(), st = renderer.state, P = renderer.properties, ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${block}x${block}_KHR`], n = hi.length, all = hi.concat(lo);
   // (called off halfway, say, and pace won't wait any more: it's still a strip at a time)
-  const rest = async () => { if (!pace) return; try { await pace(); } catch (e) { await new Promise(r => setTimeout(r, 14)); } };
+  const next = async () => { if (!pace) return; try { await pace(); } catch (e) { await new Promise(r => setTimeout(r, 14)); } }, rest = () => (pace ? whenFree(next) : next());      // (never while he's got hold of somebody, or has just hit them: handsfull.js)
   if (!alive()) return false; if (!P.get(t).__webglTexture) renderer.initTexture(t); const was = P.get(t).__webglTexture, ok = () => alive() && !!was && P.get(t).__webglTexture === was;
   for (const strips of whole ? [false] : [true, false]) {
     if (!ok()) return false; const tex = gl.createTexture(), on = () => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); }, off = () => { st.unbindTexture(); gl.deleteTexture(tex); };
@@ -41,7 +41,7 @@ export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 
     const sharp = (l) => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MIN_LOD, l); }, mine = () => alive() && P.get(t).__webglTexture === tex;
     if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; if (!from) allSent(hi); how[strips ? 'strips' : 'whole']++; if (strips && !takes) { takes = true; try { localStorage.setItem(TAKES, '1'); } catch (e) {} }
     if (!strips && !whole) { whole = true; try { localStorage.setItem(WHOLE, '1'); } catch (e) {} }
-    if (fade && pace) for (const t0 = performance.now(); ;) { await rest(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
+    if (fade && pace) for (const t0 = performance.now(); ;) { await next(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
     return true;
   }
   how.soft++; return false;
@@ -65,7 +65,7 @@ void main() { vec2 uv = gl_FragCoord.xy / 64.0; float purple = 0.0, dark = 0.0, 
   col = vec4( purple, dark, off, 0.5 ); }` }), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), s = new THREE.Scene(); q.frustumCulled = false; s.add(q); for (const o of [q.geometry, m]) o.userData.keep = true;
     LOOK = { s, m, hi: new THREE.Texture(), cam: new THREE.Camera() }; }
   const L = LOOK, rt = new THREE.WebGLRenderTarget(64, 64, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), px = new Uint8Array(64 * 64 * 4), P = renderer.properties, gl = renderer.getContext();
-  try { try { await renderer.compileAsync(L.s, L.cam); } catch (e) {}
+  try { await rest(); try { await renderer.compileAsync(L.s, L.cam); } catch (e) {}      // (not in the same picture as the last strip)
     for (let go = 0; go < 4; go++) { await rest(); let q; const o = renderer.getRenderTarget(), xr = renderer.xr.enabled, hi = L.hi; if (!P.get(t).__webglTexture) return null; P.get(hi).__webglTexture = tex; L.m.uniforms.hi.value = hi; L.m.uniforms.lo.value = t; L.m.uniforms.n.value = n;
       renderer.xr.enabled = false; renderer.setRenderTarget(rt); try { renderer.render(L.s, L.cam); q = askBack(gl); } finally { renderer.setRenderTarget(o); renderer.xr.enabled = xr; P.get(hi).__webglTexture = undefined; L.m.uniforms.hi.value = L.m.uniforms.lo.value = null; }
       if (!await readBack(gl, q, px, rest)) return null;

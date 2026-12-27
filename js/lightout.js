@@ -6,7 +6,7 @@
 //   - the air: every 40 cm, how much light from the sky and off the ground comes from each of the six ways. Cars, hedges, people and everything else are lit from it, and by the sun itself as always
 // So nothing out here works out the sky, the ground's glow or the five nearest lamps for every dot any more: it looks them up, once or twice.
 //   start(place), use(S, scene, ...), forget()    lightvol.js does all these with its own;   sharpen(renderer)   main.js, once everybody's in: the full-size pictures (not on a phone)
-import * as THREE from 'three'; import { fetch } from './line.js'; import { OUT } from './lightoutpacks.js'; import { PHONE } from './quality.js'; import { light as twinLight } from './levels/twin.js';
+import * as THREE from 'three'; import { fetch } from './line.js'; import { once } from './spare.js'; import { OUT } from './lightoutpacks.js'; import { PHONE } from './quality.js'; import { light as twinLight } from './levels/twin.js';
 
 // ---------------------------------------------------------------- in the shaders (put in by lightvol.js, in the middle of its own)
 // (xmU: the air's corner and one over its size; how low it starts, one over its height, its layers, how much of all this there is; how bright the air and the pictures; the near ground: where it is on the
@@ -38,8 +38,9 @@ export const OUT_FLAT = `    if ( xmOut ) { bool ground = vXmLm.x < - 1.5; vec2 
 
 // ---------------------------------------------------------------- the files
 const Z = { S: null, F: null, pic: null, vol: null, U: new Float32Array(40).fill(1, 36), want: 0, fade: 0, j: null, times: {} }, PIC = 13, VOL = 12, open = (b) => createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+export const ready = async (place) => { if (OUT[place]) await once('out ' + place, () => file(place, 'lo')); };      // (another house's, read and no more: spare.js)
 async function file(place, size) { const buf = await (await fetch(`./assets/light/${place}_out.${size}.lit?v=${OUT[place][size]}`)).arrayBuffer(), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
-export function start(place) { if (!OUT[place] || (Z.F && Z.F.place === place)) return; const f = Z.F = { place }; f.in = file(place, 'lo').then(d => (f.done = true, d)); f.in.catch(e => { console.warn('light out of doors', e); if (Z.F === f) Z.F = null; }); }
+export function start(place) { if (!OUT[place] || (Z.F && Z.F.place === place)) return; const f = Z.F = { place }; f.in = once('out ' + place, () => file(place, 'lo')).then(d => (f.done = true, d)); f.in.catch(e => { console.warn('light out of doors', e); if (Z.F === f) Z.F = null; }); }
 export const here = () => !!(Z.F && Z.F.done);
 // (where a spot of ground is on the pictures, for something that's to be in the same light as it: hero/street.js. Nothing, till they're in)
 export const spotOf = (x, z) => (Z.S && Z.U[22] ? [Z.U[20] + x * Z.U[22], Z.U[21] + z * Z.U[23]] : null);

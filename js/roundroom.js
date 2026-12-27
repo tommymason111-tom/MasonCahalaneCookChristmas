@@ -6,7 +6,7 @@
 //   U, SEE               what a shader needs. rrIn(p): how much of the real room there is to show here; rrSee(p, r, blur): what's along r from p. As bright as 1 all told, so times how lit it is there
 //   outside(p)           which of the pictures is the out-of-doors one nearest p (xmas/ice.js)
 import * as THREE from 'three';
-import ROUND from './roundpacks.js'; import PACKS from './surfpacks.js'; import { MOOD } from './lightout.js'; import { fetch } from './line.js';      // (each in its turn)
+import ROUND from './roundpacks.js'; import PACKS from './surfpacks.js'; import { MOOD } from './lightout.js'; import { once } from './spare.js'; import { fetch } from './line.js';      // (each in its turn)
 const V4 = THREE.Vector4, blank = () => { const t = new THREE.DataArrayTexture(new Uint8Array([90, 90, 90, 255]), 1, 1, 1); t.userData.keep = true; t.needsUpdate = true; return t; };
 export const U = { rrT: { value: blank() }, rrA: { value: new V4(0, 0, 0, 0) }, rrB: { value: new V4(1, 1, 1, 0) }, rrC: { value: new V4(0, 0, 0, 0) } };      // (A: the room's near corner, and its layer. B: its far one, and how much. C: where it was taken from, and, if it's out of doors, how light it is out there)
 // (the picture's an octahedron opened out: up is the middle, down the four corners. Kept as the root of an eighth, so a window's still bright)
@@ -26,8 +26,11 @@ const room = ([name, lo, hi, c, lit], i) => ({ name, lo, hi, c, i, lit, out: /ga
 function wear(all, n) { const t = F.tex = new THREE.DataArrayTexture(all, n, n, F.rooms.length); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.userData.keep = true; t.needsUpdate = true; U.rrT.value = t; }
 export function put(place, rooms, all, n) { forget(); F = { place, rooms: rooms.map(room), tex: null }; wear(all, n); }      // (freshly taken ones, to look at before they're packed)
 export function start(place) { const P = ROUND[place]; if (OFF || !P || (F && F.place === place)) return; forget(); const f = F = { place, rooms: P.rooms.map(room), tex: null };
-  f.in = (async () => { const r = await fetch(`./assets/surfaces/round_${place}.webp?v=${PACKS[`round_${place}.webp`] || P.v}`); if (!r.ok) throw new Error('round ' + r.status); const b = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), n = P.size, k = b.width / n, c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(b, 0, 0); b.close();
-    const all = new Uint8Array(n * n * 4 * f.rooms.length); f.rooms.forEach((q, i) => all.set(g.getImageData(i % k * n, Math.floor(i / k) * n, n, n).data, i * n * n * 4)); if (F === f) wear(all, n); })().catch(e => { if (F === f) F = null; console.warn('round', e); }); }
+  f.in = read(place).then(({ all, n }) => { if (F === f) wear(all, n); }).catch(e => { if (F === f) F = null; console.warn('round', e); }); }
+// (another house's, read and no more: spare.js)
+export const ready = async (place) => { if (!OFF && ROUND[place]) await read(place); };
+const read = (place) => once('round ' + place, async () => { const P = ROUND[place], r = await fetch(`./assets/surfaces/round_${place}.webp?v=${PACKS[`round_${place}.webp`] || P.v}`); if (!r.ok) throw new Error('round ' + r.status); const b = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), n = P.size, k = b.width / n, c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(b, 0, 0); b.close();
+    const all = new Uint8Array(n * n * 4 * P.rooms.length); P.rooms.forEach((q, i) => all.set(g.getImageData(i % k * n, Math.floor(i / k) * n, n, n).data, i * n * n * 4)); return { all, n }; });
 export async function load(place) { start(place); if (F) await F.in; }
 export function forget() { if (F && F.tex) { F.tex.dispose(); U.rrT.value = blank(); } F = at = want = null; amount = 0; U.rrB.value.w = 0; }
 const into = (q, p, m) => p.x > q.lo[0] - m && p.x < q.hi[0] + m && p.z > q.lo[2] - m && p.z < q.hi[2] + m && p.y < q.hi[1] + 1;

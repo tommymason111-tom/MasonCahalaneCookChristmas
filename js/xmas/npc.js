@@ -19,9 +19,9 @@ import { Item } from '../foods.js';
 import { pintSoon } from '../pint.js';
 import { shapeSoon } from './moves.js';
 import { quality } from '../quality.js';
-import * as famtex from '../famtex.js'; import { early } from '../early.js';
+import * as famtex from '../famtex.js'; import { early } from '../early.js'; import { piecemeal } from '../piecemeal.js';
 import { sfx } from '../audio.js';
-import { onLeave } from '../pace.js';
+import { onLeave, picture } from '../pace.js'; import { whenFree } from '../handsfull.js';
 import { SMALL_DEVICE } from '../letgo.js';
 import { giveData } from '../piccache.js';
 import { FOLK_EYES } from './folk_eyes.js';      // (where each of their eyes are, found beforehand: it was a stop of its own as each one first came in)
@@ -237,6 +237,7 @@ export class Neighbours {
       if (P.prop === 'pint') { await pintSoon(pace); if (gone()) return null; } this.seat(spot); c = new Local(this, P, this.bodies[P.m], spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; if (c.rag.finKey && c.rag.rig && c.rag.rig.lids) { giveData('eyes|' + c.rag.finKey, FOLK_EYES[P.m]); c.rag.rig.lids.set(0); await pace(); } await shapeSoon(c.rag, pace); if (gone()) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       if (!(c.solid.map && c.solid.map.userData.astc)) { const S = this.shapes.get(P.m); if (S) S.crowd = (S.crowd || 0) + 1; try { await early(c.rag.mesh, [], () => !gone()); } finally { if (S) S.crowd--; } if (gone()) throw null; }      // (plain pictures, 32 MB of them, and their shape: to the chip a bit at a time, or they'd all go in the first picture you see them in. A headset's come packed, and small: they're no trouble, and waiting for this only kept whoever it was from coming)
+      else { const S = this.shapes.get(P.m); if (S) { S.crowd = (S.crowd || 0) + 1; try { await piecemeal(g.renderer, g.scene, S.g0, () => !gone(), () => whenFree(picture)); } finally { S.crowd--; } } if (gone()) throw null; }      // (but their shape's over a megabyte, and it did go in the first picture: so that's sent by itself, in three)
       c.faded = 0.99; c.fade(0); c.skip = 0; famtex.settle(url, g.renderer, pace).catch(() => {}).then(() => { const S = famtex.setOf(url); if (S && S.full) S.hi = null; }); return c;      // (S.hi: the file it came in, not wanted once it's sent)
     } catch (e) { if (c) c.dispose(); throw e; }
   }

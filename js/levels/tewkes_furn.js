@@ -6,11 +6,11 @@
 // hand side seen from behind... (it's just a turn: at(lx, lz) = (x + lx cos f + lz sin f, z - lx sin f + lz cos f)).
 import * as THREE from 'three';
 import { step } from '../pace.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from '../roundbox.js';
 import { part, sph } from '../geo.js';
 
 export const TEAK = 0x7a4a26, TEAKD = 0x5a3418, BRASS = 0xc9a24a, AVOCADO = 0x8c9a58, CHROME = 0xd0d4d8, WHITE = 0xf4f2ec;
-const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
+const rbox = (w, h, d, r = 0.04) => roundedBox(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 export const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
 const _q = new THREE.Quaternion(), _e = new THREE.Euler();
 

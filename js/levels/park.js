@@ -3,6 +3,7 @@
 // under 2 MB between them); the park's one material is park_mat.js, its homes park_homes.js, its clubhouse and other buildings park_builds.js.
 //
 //   startPark()                  begin fetching what's round Nan's
+//   parkAhead(scene)             begin making what's round Nan's: openPark() waits for what's left of it
 //   const P = await openPark(scene, { x, z })      the squares round (x, z), ready to look at
 //   P.update(dt, cam)            each picture: squares ahead of you come in (one at most in any picture), ones left well behind go
 //   P.push(at, r, up, rc)        keeps you at { x, z } out of whatever's solid out there (true: it moved you): r off it, rc off a car, up how high you're stood (park_near.js)
@@ -19,7 +20,7 @@
 import * as THREE from 'three';
 import * as PM from './park_mat.js';
 import { ClubInside } from './clubin.js';
-import { HOMES, COLOURS, homeById, startHomes, loadHomes, putHome, glassMesh } from './park_homes.js'; import { Lots, Sorts } from './park_lots.js';
+import { HOMES, COLOURS, homeById, startHomes, loadHomes, putHome, glassMesh } from './park_homes.js'; import { Lots, Sorts } from './park_lots.js'; import { Ground } from './park_ground.js';
 import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
@@ -36,6 +37,7 @@ import { ParkTrees, startTrees } from './park_trees.js';
 import { kept } from '../greens.js';
 import { fetch } from '../line.js';      // (each in its turn)
 
+const HEADSET = typeof navigator !== 'undefined' && /OculusBrowser|Quest/i.test(navigator.userAgent);
 const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 100, LAG = 3, UP = CELL + 1; export const GRID = { HALF, GR, NG };      // (GRID: how what's solid is written down; and a car that's `taken` isn't drawn: dream/steal_park.js (the dream))
 const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K(...k.split(',').map(Number))));
 const CARS = [0xf4f4f2, 0xf4f4f2, 0x8e9095, 0x8e9095, 0x6a6e73, 0x55595e, 0x2a2c30, 0x2a2c30, 0x1d2f52, 0x27467c, 0x7a1f22, 0x9a2a26, 0x3f5a48, 0x8fa3ab, 0xc9b99a, 0x5b3a2e];
@@ -59,14 +61,14 @@ const bare = () => {};      // (no ray needs to look at it. Out here, not made w
 // ---------------------------------------------------------------- one square
 const PLAIN = PM.LAYERS.plain || { index: 0, metres: 1 }, LAYER = MAP.layers.map(n => n.startsWith('t:') ? (([, b, ...c]) => ({ ...PM.LAYERS[b], col: c.map(v => v / 4), part: 8 }))(n.split(':')) : n.startsWith('c:') ? { ...PLAIN, col: new THREE.Color(parseInt(n.slice(2), 16)).toArray() } : PM.LAYERS[n] || PLAIN);
 class Square {
-  constructor(i, j, buf) { if (buf) for (const _ of this.build(i, j, buf)); }
+  constructor(i, j, buf, G = null) { this.G = G; this.seat = null; if (buf) for (const _ of this.build(i, j, buf)); }      // (G: the ground, all the squares in one drawing: park_ground.js)
   // (a bit at a time: driving along at speed, a whole one in one picture was a picture that came late)
   *build(i, j, buf) {
     this.i = i; this.j = j; this.x = i * CELL; this.z = j * CELL; const n = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); let at = 4 + n;
     const take = (T, len) => { const a = new T(buf, at, len); at += (a.byteLength + 3) & ~3; return a; }, V = H.v;
     const P = take(Int16Array, V * 3), U = take(Int16Array, V * 2), I = take(Uint16Array, H.i), N = take(Int8Array, V * 3), L = take(Uint8Array, V * 2);
     this.walk = take(Int8Array, NG * NG).slice(); this.drive = take(Int8Array, NG * NG).slice(); this.kind = take(Uint8Array, CELL * CELL).slice(); this.up = H.up ? take(Int8Array, UP * UP).slice() : null;      // (how high the ground is, a metre apart: the dike's banks, the bank up to the sea wall, the beach. Flat, and none kept, everywhere else)
-    const p = new Float32Array(V * 3), nm = new Int8Array(V * 4), uv = new Float32Array(V * 2), c = new Uint8Array(V * 4), lp = new Uint8Array(V * 4); let y0 = 0, y1 = 0;
+    const { p, nm, uv, c, lp } = (this.seat = this.G && this.G.room(V, H.i)) || { p: new Float32Array(V * 3), nm: new Int8Array(V * 4), uv: new Float32Array(V * 2), c: new Uint8Array(V * 4), lp: new Uint8Array(V * 4) }; let y0 = 0, y1 = 0;
     for (let q = 0; q < V; q++) { if (q % 1500 === 1499) yield; const a = q * 3, l = LAYER[L[q * 2]] || LAYER[0], s = Math.min(255, L[q * 2 + 1] * 2 - 1), y = P[a + 1] * 0.002; p[a] = P[a] * 0.01; p[a + 1] = y; p[a + 2] = P[a + 2] * 0.01; if (y < y0) y0 = y; if (y > y1) y1 = y;
       for (let k = 0; k < 3; k++) nm[q * 4 + k] = N[a + k]; uv[q * 2] = U[q * 2] * 0.01 / l.metres; uv[q * 2 + 1] = U[q * 2 + 1] * 0.01 / l.metres; const C = l.col; if (C) { for (let k = 0; k < 3; k++) c[q * 4 + k] = Math.min(255, Math.max(0, s) * C[k]); } else c[q * 4] = c[q * 4 + 1] = c[q * 4 + 2] = Math.max(0, s); c[q * 4 + 3] = 255; lp[q * 4] = l.index; lp[q * 4 + 1] = l.part || 0; }
     yield; const g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(lp, 4); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nm, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(c, 4, true));
@@ -81,7 +83,7 @@ class Square {
   high(x, z) { const F = this.up; if (!F) return 0; const u = Math.min(CELL - 0.001, Math.max(0, x - this.x + HALF)), v = Math.min(CELL - 0.001, Math.max(0, z - this.z + HALF)), a = u | 0, b = v | 0, p = u - a, q = v - b, o = b * UP + a; return ((F[o] * (1 - p) + F[o + 1] * p) * (1 - q) + (F[o + UP] * (1 - p) + F[o + UP + 1] * p) * q) * 0.02; }
   // (its triangles come in three lots: what's only drawn from a way off, what always is, what's only drawn close to)
   fine(on) { if (on === this.close) return; this.close = on; const [f, c, n] = this.n; if (on) this.mesh.geometry.setDrawRange(f, c + n); else this.mesh.geometry.setDrawRange(0, f + c); }
-  dispose() { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); }
+  dispose() { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); if (this.seat) this.G.out(this.seat); this.seat = null; }
 }
 const box = (q) => ({ ...q, c: Math.cos(q.ry), s: Math.sin(q.ry), r: Math.hypot(q.w, q.d) / 2 }), SOLIDS = [...BUILDS, ...(MAP.gate ? [{ solids: gateSolids(MAP.gate) }] : []), ...(MAP.gate2 ? [{ solids: parkGatesSolids(MAP.gate2) }] : [])].flatMap(b => b.solids.map(box)).concat(DOORS.map(d => { const u = d.s * 0.4575; return { ...box({ x: d.x + Math.sin(d.ry) * u, z: d.z + Math.cos(d.ry) * u, w: 0.05, d: 0.915, ry: d.ry, y1: 2.1 }), door: d }; }));      // (rails, planters, bins, flagpoles, the gates' piers and railings, the clubhouse's doors: turned boxes)
 const PLACES = [['club', '🎄 The clubhouse', -250, 87], ['pool', '🏊 The pool', -236, 97], ['reception', '📮 The reception', -268, 175], ['sales', '🏡 The sales office', -164, 132], ['wayin', '🚧 The way in', -474, 99], ['water', '🦆 By the water', -60, 63], ['prom', '🌊 The sea wall', -17, -103], ['beach', '🏖️ The beach', -17, -119], ['pebble', '🛣️ Pebble Road', 6, -23.3]];
@@ -156,6 +158,7 @@ export class Park {
     const R = this.root = new THREE.Group(); R.name = 'park'; R.userData.live = true; R.matrixAutoUpdate = false; scene.add(R); this.rowsL = []; this.manyL = [];
     this.across = new Lots(R, 'park: homes across the road, and lights'); this.beyond = new Lots(R, 'park: homes and cars further off', false); const mine = (L, g) => { this.own.push(g); return L.add(g); }; this.farCars = mine(this.beyond, farCar()); this.bulbs = [0, 1, 2, 3].map(i => mine(this.across, string(i >> 1, !!(i & 1)))); this.manyL.push(...this.bulbs);
     const [a, b, c, d] = [0, 1, 2, 3].map(i => [MAP.page[i * 2], MAP.page[i * 2 + 1]]), xs = [a, b, c, d].map(p => p[0]), zs = [a, b, c, d].map(p => p[1]); this.outer = { x0: Math.min(...xs) + MAP.limit, x1: Math.max(...xs) - MAP.limit, z0: Math.min(...zs) + MAP.limit, z1: Math.max(...zs) - MAP.limit };
+    this.turf = PHONE && !HEADSET ? null : new Ground(R);      // (a phone's short of room before it's short of time: a square at a time there, as it was)
     this.water(); this.forest = new ParkTrees(R); this.gates = []; this.movers = [];      // (movers: the car being driven, drive.js: the gates open for it)
   }
   // (each of the gates, then the lamps, on its own: all at once they held up the headset's hallway for a tenth of a second)
@@ -196,14 +199,14 @@ export class Park {
   // ---- squares coming and going
   want(x, z, far) { const L = []; for (let i = Math.floor((x - far) / CELL + 0.5); i <= Math.floor((x + far) / CELL + 0.5); i++) for (let j = Math.floor((z - far) / CELL + 0.5); j <= Math.floor((z + far) / CELL + 0.5); j++) { if (!ALL.has(K(i, j))) continue; const d = Math.hypot(Math.max(0, Math.abs(x - i * CELL) - HALF), Math.max(0, Math.abs(z - j * CELL) - HALF)); if (d < far) L.push([d, i, j]); } return L.sort((a, b) => a[0] - b[0]); }
   fetch(i, j) { const k = K(i, j); if (this.sq.has(k)) return null; let c = this.coming.get(k); if (!c) { c = unsqueeze(i, j).then(b => { if (!this.dead) this.ready.push([k, i, j, b]); }, e => { this.coming.delete(k); this.wait = this.t + 3; console.warn('park square', i, j, e); }); this.coming.set(k, c); } return c; }
-  put(k, i, j, b) { this.coming.delete(k); if (this.dead || this.sq.has(k)) return; const s = b instanceof Square ? b : new Square(i, j, b); this.sq.set(k, s); if (this.onSquare) this.onSquare(s); this.farOut(k, true); (s.home ? this.scene : this.root).add(s.mesh); this.dirty = true; this.last = null; if (!this.homes) { const L = []; for (const q of this.sq.values()) for (const t of q.things) if (t.tree) L.push({ x: t.x, z: t.z, y: t.y, k: t.k, ry: t.ry, tint: t.tint, kind: grown(t.id, t.tint) }); this.trees(L); } }
+  put(k, i, j, b) { this.coming.delete(k); if (this.dead || this.sq.has(k)) return; const s = b instanceof Square ? b : new Square(i, j, b, this.turf); this.sq.set(k, s); if (this.onSquare) this.onSquare(s); this.farOut(k, true); (s.home ? this.scene : this.root).add(s.mesh); if (s.seat) this.turf.put(s.seat, s.mesh); this.dirty = true; this.last = null; if (!this.homes) { const L = []; for (const q of this.sq.values()) for (const t of q.things) if (t.tree) L.push({ x: t.x, z: t.z, y: t.y, k: t.k, ry: t.ry, tint: t.tint, kind: grown(t.id, t.tint) }); this.trees(L); } }
   // (the buildings first: while you're waited for, still at the old place, the squares fetched for the new one can be tidied away again)
   async near(x, z, far) { if (!this.built && by(x, z, far)) await this.buildings().catch(e => console.warn('park buildings', e)); await Promise.all(this.want(x, z, far).map(([, i, j]) => this.fetch(i, j))); { const h = this.half; if (h) { this.half = null; while (!h.it.next().done); this.put(h.k, h.i, h.j, h.s); await step(); } } while (this.ready.length) { this.put(...this.ready.shift()); await step(); } }
 
   update(dt, cam) {
     if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); this.forest.tick(dt, cam); for (const g of this.gates) g.update(dt, x, z, this.movers, this.under); if (this.built) doors(_w, dt); this.pool.update(dt, x, z);
     if (this.built) { if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z, this.ahead ? Math.hypot(this.ahead.x, this.ahead.z) * 1.5 : 0); }      // (the inside of the clubhouse: clubin.js)
-    if (this.half || this.ready.length) { let h = this.half; if (!h) { const [k, i, j, b] = this.ready.shift(), s = new Square(i, j, null); h = this.half = { k, i, j, s, it: s.build(i, j, b) }; } const t = performance.now(); while (performance.now() - t < 1.5) if (h.it.next().done) { this.half = null; this.put(h.k, h.i, h.j, h.s); break; } }
+    if (this.half || this.ready.length) { let h = this.half; if (!h) { const [k, i, j, b] = this.ready.shift(), s = new Square(i, j, null, this.turf); h = this.half = { k, i, j, s, it: s.build(i, j, b) }; } const t = performance.now(); while (performance.now() - t < 1.5) if (h.all || (h.all = h.it.next().done)) { if (this.turf && this.turf.more(h.s)) break; this.half = null; this.put(h.k, h.i, h.j, h.s); break; } }
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
     if (!this.built && !(this.askB > this.t)) { this.askB = this.t + 1.5; if (by(x, z, 170)) this.buildings().catch(e => { this.askB = this.t + 6; console.warn('park buildings', e); }); }      // (on your way there already: they jump the queue)
@@ -327,8 +330,13 @@ export class Park {
   // places to be put down at (the dev panel)
   get places() { return PLACES; }
   homesNear(x, z, r) { const L = []; for (const s of this.sq.values()) for (const h of s.homes) if (Math.hypot(h.x - x, h.z - z) < r) L.push(h); return L; }
-  dispose() { this.dead = true; this.scene.userData.blocks = null; if (this.club) this.club.dispose(); this.pool.dispose(); this.forest.dispose(); for (const g of this.gates) g.dispose(); for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); this.across.dispose(); this.beyond.dispose(); if (this.sorts) for (const s of this.sorts.values()) s.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) if (o) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); if (this.postM) { this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); } this.root.removeFromParent(); }
+  dispose() { this.dead = true; this.scene.userData.blocks = null; if (this.club) this.club.dispose(); this.pool.dispose(); this.forest.dispose(); for (const g of this.gates) g.dispose(); for (const s of this.sq.values()) s.dispose(); this.sq.clear(); if (this.turf) this.turf.dispose(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); this.across.dispose(); this.beyond.dispose(); if (this.sorts) for (const s of this.sorts.values()) s.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) if (o) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); if (this.postM) { this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); } this.root.removeFromParent(); }
 }
 const by = (x, z, far) => BUILDS.some(b => Math.hypot(b.x - x, b.z - z) - b.r < far);      // (is one of them that near?)
-let CUR = null; onLeave(() => { if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); for (const q of DOORS) { q.m = null; q.open = 0; } });
-export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await P.theGates(); await orOff(Promise.all([PM.load(), shade.load(MAP.shade), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })])); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }
+let CUR = null, early = null; onLeave(() => { early = null; if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); for (const q of DOORS) { q.m = null; q.open = 0; } });
+const laid = async (scene, x, z, far) => { startPark(); const P = CUR = new Park(scene); await P.theGates(); await orOff(Promise.all([PM.load(), shade.load(MAP.shade), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })])); return P; };
+// (AHEAD: everything out there but the cars and pots needs nothing the house does, so it's begun while the house's own files are still coming, when there was nothing being made at all (main.js). Round Nan's, that is: 0, 0)
+export function parkAhead(scene) { const p = laid(scene, 0, 0, 40); early = { scene, p }; p.catch(() => {}); return p; }
+export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { const e = early; early = null; const P = await (e && e.scene === scene && !x && !z ? e.p : laid(scene, x, z, far));
+  if (e) { const C = scene.children, own = new Set([P.root, ...[...P.sq.values()].map(s => s.mesh)]), L = C.filter(o => own.has(o)); C.splice(0, C.length, ...C.filter(o => !own.has(o)), ...L); }      // (in the order they'd have been in: after the sky)
+  pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }

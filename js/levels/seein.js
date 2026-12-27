@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import * as things from '../things.js';
 import { early } from '../early.js'; import { ownFor } from '../perf.js';
-import { picture } from '../pace.js';
+import { picture } from '../pace.js'; import { handsFull } from '../handsfull.js';
 
 const FILES = 'b93784bd5e';      // (seein.py writes this: the files' own fingerprint)
 const ROOM = {1: {out: [11535, 10236], inn: [19648, 16935], glass: [1244, 1352]}, 2: {out: [10923, 9925], inn: [18437, 15631], glass: [994, 1020]}, 3: {out: [11402, 10260], inn: [20199, 16925], glass: [1302, 1432]}, 4: {out: [10907, 9721], inn: [20156, 16809], glass: [1288, 1444]}};      // (and this: how many corners and triangles each has)
@@ -79,8 +79,8 @@ export class SeeIn {
   shade(t, i, now = false) { const S = this.slots[i], k = 1 - t.dark * t.dark; if (now || Math.abs(k - S.k) > 0.003 || (k !== S.k && (k === 0 || k === 1))) { S.k = k; this.G.glass.setColorAt(MOST - 1 - i, _c.setRGB(k, k, k)); } }
 
   update(dt, on = true) {
-    if (this.dead) return; if (this.wake && !--this.wake) for (const k in this.G) if (!this.count.shown) this.G[k].visible = false; if (!on) return; this.t += dt; const go = this.next; if (go) { this.next = null; go(); }
-    const e = this.camera.getWorldPosition(_p); if (this.t > 4 && !this.job && !(this.askT > this.t)) { this.askT = this.t + 0.3; if (!this.G) this.start(); if (!this.dead) this.ask(e.x, e.z); }
+    if (this.dead) return; if (this.wake && !--this.wake) for (const k in this.G) if (!this.count.shown) this.G[k].visible = false; if (!on) return; this.t += dt; const full = !!(this.next || !this.job) && handsFull(), go = full ? null : this.next; if (go) { this.next = null; go(); }      // (full: he's got hold of somebody. It can wait: handsfull.js)
+    const e = this.camera.getWorldPosition(_p); if (this.t > 4 && !full && !this.job && !(this.askT > this.t)) { this.askT = this.t + 0.3; if (!this.G) this.start(); if (!this.dead) this.ask(e.x, e.z); }
     if (!this.G) return; if (this.cars) this.look(e);
     const L = this.shown; if (L) for (let i = 0; i < L.length; i++) { const t = L[i], to = step01(CLEAR, FROM - 1, Math.hypot(t.x - e.x, t.z - e.z)); if (t.dark === to) continue; t.dark = t.dark > to ? Math.max(to, t.dark - dt * 1.3) : to; this.shade(t, i); } }
 

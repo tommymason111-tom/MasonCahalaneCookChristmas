@@ -11,6 +11,7 @@
 // Teddy come first. ON A SCREEN it's a tap (or the button, while you're looking at it).
 //   each class: constructor(C), async load(), update(dt), and if it wants them press(h, k), tap(ray), word, sit(), dim(k) (the lights: 1 on, less off), reset(), dispose()
 import * as THREE from 'three';
+import { picture } from '../pace.js';
 import { sfx } from '../audio.js';
 import { more } from './stretch.js';
 import { Lift } from './club_lift.js';
@@ -22,7 +23,7 @@ export { free };
 
 export class ClubThings {
   constructor(E, club) { this.E = E; this.g = E.g; this.club = club; this.group = club.group; this.lift = new Lift(club); this.spots = []; this.parts = []; this.by = {}; this.t = 0; this.told = new Set(); this.over = [null, null]; this.look = null; this.lookT = 0; this.inv = club.group.matrixWorld.clone().invert(); this.me = V(); this.dead = false; }
-  async load() { const rest = () => new Promise(r => setTimeout(r, 30)); for (const n of WHAT) { try { const m = await import(`./club_${n}.js`); if (this.dead || !this.lift.ok) return; const it = new m.default(this); if (it.load) await it.load(); if (this.dead || !this.lift.ok) { it.dispose && it.dispose(); return; } this.parts.push(it); this.by[n] = it; } catch (e) { console.warn('clubhouse ' + n, e); } await rest(); } }
+  async load() { const rest = () => new Promise(r => setTimeout(r, 30)).then(picture); for (const n of WHAT) { try { const m = await import(`./club_${n}.js`); if (this.dead || !this.lift.ok) return; const it = new m.default(this); if (it.load) await it.load(); if (this.dead || !this.lift.ok) { it.dispose && it.dispose(); return; } this.parts.push(it); this.by[n] = it; } catch (e) { console.warn('clubhouse ' + n, e); } await rest(); } }
   get xr() { return this.g.renderer.xr.isPresenting; }
   get calm() { return this.E.calm; }
 
