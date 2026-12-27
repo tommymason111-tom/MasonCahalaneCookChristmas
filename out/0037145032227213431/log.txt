@@ -1,0 +1,7 @@
+suitB 4s SAYS sharper: strips could not be checked
+suitB 14s old open 147 shaders, headset true
+suitB 28s new open 147 shaders, headset true
+suitB 61s old suit on mighty, bad 7
+suitB 72s new suit on mighty, bad 7
+suitB 144s == SUIT old: usual 6.90 (thinking 2.70, drawing 4.20) one in 20 11.3 late 0.3% draws 280 triangles 1314k | new: usual 7.70 (thinking 2.90, drawing 4.80) one in 20 11.9 late 0.6% draws 280 triangles 1315k | new minus old, each round: -0.6 0.8 -0.8 0.3 0.9 -0.4 0.0 0.8
+suitB 145s PROBLEMS 1 warning sharper: strips could not be checked
