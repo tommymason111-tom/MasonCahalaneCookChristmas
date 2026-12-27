@@ -1,3 +1,4 @@
 soloP1t 12s SAYS sharper: strips could not be checked
 soloP1t 31s old open 146 shaders, headset true
 soloP1t 73s new open 148 shaders, headset true
+soloP1t 176s == START old: usual 13.50 (thinking 4.60, drawing 8.90) one in 20 38.9 late 45.3% draws 272 triangles 1016k | new: usual 13.50 (thinking 4.40, drawing 9.10) one in 20 22.8 late 45.3% draws 270 triangles 987k | new minus old, each round: -2.8 -1.0 0.7 0.6 0.0 0.0
