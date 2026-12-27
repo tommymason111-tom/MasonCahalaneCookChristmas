@@ -7,3 +7,4 @@ L1t 113s old SUIT AND FIGHT 40 s, turning suit on 15 ms, bad 3 pictures 1646 usu
 L1t 134s new in 148 shaders, quality medium, headset true, version 2.130.0
 L1t 134s new opened after 20.5 s
 L1t 154s new FIRST 20 s, turning pictures 851 usual 10.3 one in 20 16.9 one in 100 21.2 worst 28 27 24 over 13.9 14.5% over 25 2 | gaps one in 100 52.9 worst 76
+L1t 174s new GARDEN 20 s, turning pictures 769 usual 11.7 one in 20 19.5 one in 100 28.1 worst 73 37 37 over 13.9 25.7% over 25 11 | gaps one in 100 59.8 worst 93
