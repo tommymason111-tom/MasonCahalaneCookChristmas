@@ -1,0 +1,9 @@
+pn1 9s SAYS sharper: strips could not be checked
+pn1 55s in walls found at 51409 ms (looked from 51409), pieces ready at 51409; {"walls":621,"near":48,"from":36,"asked":115,"hid":59,"ready":true}{"made":129,"pieces":2923,"waiting":0} many true presenting false zones lounge,kitchen,hall,corridor,bathroom,redBedroom,ensuite,yellowBedroom,bedrooms,deck,garden,lawn,sheds,drive,green,front,road
+pn1 184s looked 72 of 72 ways: 1 with more than 3 dots different, 8 with any; dots in all {"missing":0,"speck":17,"unsure":0} of 86000 a picture
+pn1 184s ensuite -2.6,1.6,-3.1 facing 1.77: 5 dots differ (0 by themselves), the first picture of it 5: {"missing":0,"speck":5,"unsure":0}
+pn1 184s draws: middle 142 (most 313) > 81 (most 257); triangles: middle 591230 (most 1484991) > 242531 (most 1202274); more than before in 0 views, less in 72
+pn1 184s out (31 ways): draws 138 > 82, triangles 598k > 297k
+pn1 184s in (36 ways): draws 155 > 86, triangles 704k > 282k
+pn1 184s air (5 ways): draws 298 > 243, triangles 1304k > 1039k
+pn1 184s PROBLEMS 1 warning sharper: strips could not be checked
