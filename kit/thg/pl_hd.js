@@ -46,3 +46,4 @@ const ACT = async ([place, N, which]) => { const X = XM, R = X.room, P = X.playe
     await wear('mighty', 'suit on', 3500); LA.mark('getting there'); for (let k = 1; k <= 4; k++) { const c = await some(fam); if (!c) { say('nobody to punch'); break; } look(() => chest(c)); await W(200); LA.mark(`suit punch #${k}`); const m = H.screen.able.find(q => /punch|clap|throw/i.test(q.id)) || H.screen.able[2]; if (k === 1) say('moves ' + H.screen.able.map(q => q.id).join() + ', used ' + m.id); H.screen.press(m.id, true, 't'); await W(120); H.screen.lift('t'); await W(1300); LA.mark('getting there'); }
     LA.mark('to the lawn'); J.at(x, z, 0); await wear('tinsel', 'suit another', 3500); const O = ['snow', 'sunny', 'mighty', 'tinsel']; for (let k = 1; k <= N; k++) await wear(O[(k - 1) % 4], `suit change #${k}`, 900); LA.mark('suit off'); H.off(); await W(1500); }
   LA.mark('end'); LA.each = null; return out; };
+module.exports.PAGE = PAGE; module.exports.ACT = ACT;
