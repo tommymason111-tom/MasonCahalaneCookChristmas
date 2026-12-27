@@ -1,2 +1,88 @@
 ds1 8s SAYS sharper: strips could not be checked
 ds1 115s in {"walls":621,"near":48,"from":36,"asked":150,"hid":66,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+ds1 333s walls ready to smash true after 45856 ms (no suit needed: the wall's punched directly)
+ds1 333s walls he could smash 18
+ds1 333s WRONG the wall coming down, that very picture, picture 17: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 43,34,28: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 57,42,33: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 27,25,22: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 40,30,26: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 41,30,22: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       8 dots, 58 things with some left out
+         8 dots: door-batch (Mesh, 6432 corners, MeshLambertMaterial own shader)
+ds1 333s WRONG the wall coming down, that very picture, picture 18: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 27,23,21: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 54,41,34: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 27,24,22: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 29,25,23: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 35,26,20: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       8 dots, 58 things with some left out
+         8 dots: door-batch (Mesh, 6432 corners, MeshLambertMaterial own shader)
+ds1 333s WRONG the wall coming down, that very picture, picture 19: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 25,21,19: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 28,24,22: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 26,22,20: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 27,23,21: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 30,23,18: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds1 333s WRONG the wall coming down, that very picture, picture 20: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 23,19,17: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 28,24,21: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 27,23,20: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 29,25,23: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 31,23,18: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds1 333s WRONG the wall coming down, that very picture, picture 21: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 22,18,16: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 28,24,20: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 27,23,21: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 33,27,25: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 31,23,18: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds1 333s WRONG the wall coming down, that very picture, picture 22: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 21,18,16: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 28,23,20: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 28,24,21: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 36,29,26: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 29,22,18: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds1 333s WRONG the wall coming down, that very picture, picture 23: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 21,17,15: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 27,23,20: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 27,23,21: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 36,29,26: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 28,22,17: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds1 333s WRONG the hole just made, picture 4: 8 dots (as things were: 0; the next picture of it: 8) from 5.40,2.25,5.00: 0 REALLY MISSING, 8 pinpricks; by the dots round them 0 MISSING, 8 specks gone, 0 unsure
+         pinprick eye 1 dot 7,150 was 85,54,26 now 20,17,15: stood 1.65,1.64,2.98 then stood 1.64,1.64,2.97
+         pinprick eye 1 dot 6,154 was 255,168,38 now 27,23,20: stood 1.65,1.73,2.98 then stood 1.48,1.71,2.89
+         pinprick eye 1 dot 5,158 was 255,178,69 now 27,23,21: stood 1.65,1.83,2.98 then stood 1.48,1.81,2.89
+         pinprick eye 1 dot 4,162 was 255,182,70 now 38,30,26: stood 1.65,1.92,2.98 then stood 1.48,1.90,2.89
+         pinprick eye 1 dot 3,166 was 255,179,69 now 29,22,18: no name 1.48,1.99,2.89 then no name 1.43,1.99,2.86
+       right again by the next picture
+ds1 333s holes made 4, only a thud 0
+ds1 333s the wall coming down, that very picture: 23 pictures, 7 wrong (most dots 8; as things were most 0)
+ds1 333s the hole just made: 4 pictures, 1 wrong (most dots 8; as things were most 0)
+ds1 333s through the hole, first look from there: 20 pictures, 0 wrong (most dots 10; as things were most 10)
+ds1 333s through the hole, after eight pictures: 20 pictures, 0 wrong (most dots 10; as things were most 10)
+ds1 333s through the hole, once its pieces are looked at again: 4 pictures, 0 wrong (most dots 6; as things were most 5)
+ds1 333s the wall mended, that very picture: 4 pictures, 0 wrong (most dots 6; as things were most 5)
+ds1 333s the wall mended, a second after: 4 pictures, 0 wrong (most dots 6; as things were most 5)
+ds1 333s ALL: 79 pictures looked at, 8 wrong, 0 dots of a left-out piece that was nearest; by the dots round them: 0 missing, 64 specks gone, 0 unsure; {"made":158,"pieces":3830,"waiting":0}
+ds1 333s picture rd_ds1_0.png the wall coming down, that very picture 17 
+      dot 7,150 eye 1: door-batch number 21, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 29, box -3.37,0.81,0.20,-3.18,2.51,1.33, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 6, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: loose-batch number 21, box -0.73,1.16,1.78,-0.22,2.33,1.92, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.61,2.89
+      dot 6,154 eye 1: door-batch number 24, box -5.74,0.71,-0.96,-5.29,0.95,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.42,1.74
+      dot 5,158 eye 1: door-batch number 25, box -5.74,0.95,-0.96,-5.29,1.19,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.56,1.74
+      dot 5,158 eye 1: loose-batch number 22, box -0.73,1.53,1.91,-0.22,2.33,2.04, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.81,2.89
+ds1 333s picture rd_ds1_1.png the wall coming down, that very picture 18 
+      dot 7,150 eye 1: door-batch number 21, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 29, box -3.37,0.81,0.20,-3.18,2.51,1.33, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: door-batch number 6, box -3.31,0.64,0.21,-3.25,2.69,1.37, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.27,1.74
+      dot 7,150 eye 1: loose-batch number 21, box -0.73,1.16,1.78,-0.22,2.33,1.92, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.61,2.89
+      dot 6,154 eye 1: door-batch number 24, box -5.74,0.71,-0.96,-5.29,0.95,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.42,1.74
+      dot 5,158 eye 1: door-batch number 25, box -5.74,0.95,-0.96,-5.29,1.19,-0.56, says behind x=-0.68 facing 1 from 0.65,0.20 to 2.95,2.72 of no name; that line meets the wall at -0.68,1.56,1.74
+      dot 5,158 eye 1: loose-batch number 22, box -0.73,1.53,1.91,-0.22,2.33,2.04, says behind z=2.89 facing 1 from 0.67,0.00 to 1.81,3.07 of no name,no name; that line meets the wall at 1.48,1.81,2.89
+ds1 333s PROBLEMS 1 warning sharper: strips could not be checked
