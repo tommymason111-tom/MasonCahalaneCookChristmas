@@ -461,21 +461,21 @@ export function paperUV(D, k) {
       else if (kind === 'reindeer') { g.beginPath(); g.ellipse(x, y + 4, 8, 5, 0, 0, TAU); g.fill(); g.fillRect(x + 5, y - 6, 3, 8); g.fillRect(x - 6, y + 6, 2, 6); g.fillRect(x + 4, y + 6, 2, 6); }
       else { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); } } });
 }
-function wrapping(D) {
+function* wrapping(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const M = D.map, R = rng(D.place === 'tewkes' ? 31 : 17); let n = 0;
   const fy = floorY(D, T.x, T.z);
   const tIn = D.room.indoors(T.x, T.z), side = (x, z) => D.room.indoors(x, z) === tIn;      // (the tree's side of the wall, never out through the window)
   const floorNearStuff = (x, z) => { if (!side(x, z)) return false; for (let a = 0; a < TAU; a += 0.8) { const i = M.idx(x + Math.cos(a) * 0.35, z + Math.sin(a) * 0.35); if (i >= 0 && !M.isFloor(i)) return true; } return false; };
   // torn flat sheets (printed paper, creased), lying on the floor
-  for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
+  for (let k = 0; k < 4; k++) { yield 1; const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.32, 0.24, 0.02, { rad: 0.5, floorOnly: true, ry, inside: floorNearStuff, phase: R() * 6, anySide: true }); if (!sp) continue;
     const b = D.builder(); if (b.thing('xd-paper-' + ['stars', 'snow', 'stripe', 'deer'][k], [0, 0.001, 0])) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
     const uv = paperUV(D, k + 1), g = quadGeo(0.32, 0.24, uv), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.abs(Math.sin(x * 14 + y * 9)) * 0.008); } g.computeVertexNormals();
     g.rotateX(-Math.PI / 2); g.translate(0, 0.003, 0); b.tx.push(g); put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // ribbons curling across the floor, and stick-on bows
-  for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.6 + R() * 0.9;
+  for (let k = 0; k < 4; k++) { yield 1; const a = R() * TAU, r = 0.6 + R() * 0.9;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.24, 0.1, 0.03, { rad: 0.6, floorOnly: true, ry: R() * TAU, inside: side, anySide: true }); if (!sp) continue;
     const b = D.builder(), col = [0xd4af37, 0xc8102e, 0xc0c8d0, 0x2a8a4a][k], bx = k < 3 ? R() * 0.1 - 0.05 : 0; if (b.thing('xd-ribbon-' + (k + 1))) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
     const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24; pts.push(new THREE.Vector3(-0.12 + u * 0.24, 0.006 + Math.max(0, Math.sin(u * 9)) * 0.012 * (1 - u), Math.sin(u * 7 + k) * 0.035)); }
@@ -484,7 +484,7 @@ function wrapping(D) {
     put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // CRUMPLED BALLS of paper: they roll when anyone walks through them (a rustle)
   const balls = []; let ballGeo = null;
-  for (let k = 0; k < 7; k++) { const a = R() * TAU, r = 0.6 + R() * 1.0;
+  for (let k = 0; k < 7; k++) { yield 1; const a = R() * TAU, r = 0.6 + R() * 1.0;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.11, 0.11, 0.1, { rad: 0.6, floorOnly: true, mark: false, inside: side, anySide: true }); if (!sp) continue;
     const g = new THREE.IcosahedronGeometry(0.05, 1), p = g.attributes.position; const r2 = rng(k * 13 + 5);
     for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i); const s = 0.7 + r2() * 0.5; p.setXYZ(i, _v.x * s, _v.y * s * 0.85, _v.z * s); }
