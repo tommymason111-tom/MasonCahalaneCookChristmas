@@ -1,2 +1,26 @@
 sh3 9s SAYS sharper: strips could not be checked
 sh3 64s in {"made":125,"pieces":2912,"waiting":0} headset false
+sh3 150s the shadow's 2048 across, its count to begin with {"skips":0,"draws":0,"house":0,"loose":0,"added":0,"inHouse":0,"inLoose":0,"moving":0,"one":{"shapes":5,"inside":88,"alone":56,"draws":3120,"skips":17},"lists":0}
+sh3 150s garden
+      left out: 0 pictures, phone 264
+      all of it: 0 pictures, phone 260
+      left out: 0 pictures, phone 269
+      all of it: 0 pictures, phone 262
+sh3 150s    garden 0: 27322 dots of the shadow different from one drawn from nothing (most 255), 513496 dots have something in them; drawn from nothing: {"phone":1}
+sh3 150s    garden 1: 27322 dots of the shadow different from one drawn from nothing (most 255), 513516 dots have something in them; drawn from nothing: {"phone":1}
+sh3 150s lounge
+      left out: 0 pictures, phone 254
+      all of it: 0 pictures, phone 266
+      left out: 0 pictures, phone 268
+      all of it: 0 pictures, phone 271
+sh3 150s    lounge 0: 23281 dots of the shadow different from one drawn from nothing (most 255), 514981 dots have something in them; drawn from nothing: {"phone":1}
+sh3 150s    lounge 1: 28933 dots of the shadow different from one drawn from nothing (most 255), 514960 dots have something in them; drawn from nothing: {"phone":1}
+sh3 150s front
+      left out: 0 pictures, phone 45
+      all of it: 0 pictures, phone 17
+      left out: 0 pictures, phone 14
+      all of it: 0 pictures, phone 265
+sh3 150s    front 0: 26005 dots of the shadow different from one drawn from nothing (most 255), 515292 dots have something in them; drawn from nothing: {"phone":1}
+sh3 150s    front 1: 29007 dots of the shadow different from one drawn from nothing (most 255), 515274 dots have something in them; drawn from nothing: {"phone":1}
+sh3 150s at the end {"skips":0,"draws":0,"house":0,"loose":0,"added":0,"inHouse":0,"inLoose":0,"moving":0,"one":{"shapes":0,"inside":0,"alone":149,"draws":6335,"skips":23},"lists":0}
+sh3 150s PROBLEMS 1 warning sharper: strips could not be checked
