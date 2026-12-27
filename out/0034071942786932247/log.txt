@@ -1,1 +1,2 @@
 sh1 19s SAYS sharper: strips could not be checked
+sh1 160s in {"made":130,"pieces":2870,"waiting":0} headset true
