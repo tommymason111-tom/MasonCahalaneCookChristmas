@@ -20,7 +20,7 @@
   "assets/made/headset.bin": "adb6d37693",
   "assets/made/scanner.bin": "e0eb3cbb1b",
   "assets/made/suitcase.bin": "48e922d847",
-  "assets/made/tricks.bin": "9ed28b34b9",
+  "assets/made/tricks.bin": "629147485c",
   "assets/made/wood.bin": "4d534003da",
   "assets/made/headset.tex": "1db9e5e53a",
   "assets/made/scanner.tex": "dc726c215a",
@@ -36,9 +36,9 @@
   "js/xmas/extras/scanner_prices.js": "08dbbb1571",
   "js/xmas/extras/beach_shapes.js": "13f6d2b4ae",
   "js/xmas/dream/leap_shape.js": "91cc2e3fa5",
-  "js/xmas/antics_props.js": "e3ec31c586",
+  "js/xmas/antics_props.js": "2a82fc9525",
   "js/xmas/favprops.js": "434a31aa7d",
   "js/xmas/extras/wood_look.js": "b3e0830511"
  },
- "same": "the scanner's price sheet stops for breath every two prices, not every row: what it draws is the same"
+ "same": "antics_props.js: only how the size of the lettering is looked for has changed; the same size every time (6,160 tried, none different)"
 }
