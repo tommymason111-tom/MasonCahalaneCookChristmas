@@ -53,7 +53,7 @@ export class Round {
   update(dt) {
     const H = this.H, R = H.raid; if (!H.on) { if (this.st !== 'off') this.clear(); return; }
     if (this.st === 'end') { if (R.fighting) { R.fighting = false; R.away(); } R.wait = Math.max(R.wait, 3); this.board(dt); this.show(); return; }
-    if (!R.on || R.broke) { if (this.st !== 'off') { this.fresh('off'); this.show(); } return; } this.rest = false; if (this.st === 'off') this.fresh('wait'); const stop = this.choosing;
+    if (!R.on || R.broke) { if (this.st !== 'off') { this.fresh('off'); this.show(); } return; } this.rest = false; if (this.st === 'off') { if (H.worn < 2) return; this.fresh('wait'); } const stop = this.choosing;
     if (this.st === 'wait') { if (R.P && !R.spent) this.go(); }
     else if (!stop) {
       this.left -= dt; this.t += dt; if (this.run && (this.runT -= dt) <= 0) { this.run = 0; this.v++; } R.wave = Math.max(R.wave, 1 + Math.floor(this.t / HARDER)); const b = R.inside; if (b !== this.in) { if (this.in != null) this.tell(b ? 'in' : 'out'); this.in = b; }
