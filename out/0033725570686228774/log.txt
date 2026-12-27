@@ -132,3 +132,50 @@ ch1 76s SAYS frame TypeError: Cannot read properties of null (reading 'fog')
     at setProgram (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30817:15)
     at WebGLRenderer.renderBufferDirect (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29615:20)
     at renderer.renderBufferDirect (http://local
+ch1 81s stood indoors, looking about: 258 pictures, 2.1 looked up again a picture
+   0.35 MeshLambertMaterial "park" on batch+col4 "park: blue1 near < park" rt xr: alphas
+   0.35 MeshLambertMaterial "park" on batch+col4 "park: blue2 near < park" rt xr: alphas
+   0.35 MeshLambertMaterial "park" on batch+col4 "park: homes across the road, and lights < park" rt xr: alphas
+   0.35 MeshLambertMaterial "park" on batch+col4 "park: homes and cars further off < park" rt xr: alphas
+   0.32 MeshLambertMaterial "park" on batch+col4 "park: red1 near < park" rt xr: alphas
+   0.11 MeshLambertMaterial "" on  "" rt xr: lights 23
+   0.09 MeshLambertMaterial "park" on batch+col4 "park: yellow1 near < park" rt xr: alphas
+   0.03 MeshLambertMaterial "" on  "signs" rt xr: lights 23
+   0.02 MeshLambertMaterial "" on skin+morph "" rt xr: lights 23
+   0.01 MeshPhongMaterial "" on  "" rt xr: lights 23
+   0.01 MeshLambertMaterial "" on batch "door-batch" rt xr: lights 23
+   0.01 MeshLambertMaterial "" on inst+ic "" rt xr: lights 23
+   0.01 MeshStandardMaterial "" on +col4 "forearm < wrist < Armature < Scene" rt xr: lights 23
+   0.00 RawShaderMaterial "" on  "" rt 64: colour space srgb > srgb-linear
+   0.00 MeshStandardMaterial "" on skin "l_handMeshNode < Armature < Scene" rt xr: lights 23
+   0.00 MeshStandardMaterial "" on skin "r_handMeshNode < Armature < Scene" rt xr: lights 23
+   0.00 MeshLambertMaterial "park: trees" on  "park: trees < park" rt xr: lights 23
+   0.00 MeshLambertMaterial "" on  "park: street names < park" rt xr: lights 23
+   0.00 MeshLambertMaterial "" on inst "park: sign posts < park" rt xr: lights 23
+   0.00 MeshLambertMaterial "park" on +col4 "park ground" rt xr: alphas
+   0.00 MeshLambertMaterial "things" on batch "park: parked cars < park" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on batch "park: things about < park" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on batch "birds" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on inst+ic "park: op-baytree < park" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on inst+ic "" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on +col4 "stood" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on  "stood" rt xr: colour space srgb-linear > srgb
+   0.00 MeshLambertMaterial "things" on  "stood" rt xr: lights 23
+   0.00 MeshLambertMaterial "" on +col3 "the clock going" rt xr: lights 23
+   0.00 MeshLambertMaterial "" on +col3 "" rt xr: lights 23
+   0.00 MeshLambertMaterial "" on  "a note: fridge < a note: fridge" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on batch+col4 "door-batch" rt xr: lights 23
+   0.00 MeshLambertMaterial "" on batch+col3 "door-batch" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on  "windy stood" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on inst "car ecosport" rt xr: lights 23
+   0.00 MeshLambertMaterial "things" on inst "food batch" rt xr: lights 23
+   0.00 MeshLambertMaterial "park: far trees" on  "park: trees, far < park" rt xr: lights 23
+   0.00 MeshLambertMaterial "things: glass" on batch+col4 "loose-batch" rt xr: lights 23
+   0.00 MeshLambertMaterial "things: glass" on +col4 "" rt xr: lights 23
+   0.00 MeshLambertMaterial "park: glass" on inst "park: blue2 glass < park" rt xr: lights 23
+ch1 91s out the front: 376 pictures, 0.0 looked up again a picture
+   
+ch1 92s PROBLEMS 545 warning sharper: strips could not be checked
+   error frame TypeError: Cannot read properties of null (reading 'fog')
+    at p.customProgramCacheKey (eval at evaluate (:311:30), <anonymous>:3:1083)
+    at Object.getParameters (https://cdn.jsdelivr.net/npm/three@0.170.0/buil
