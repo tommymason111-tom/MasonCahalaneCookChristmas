@@ -2,3 +2,16 @@ eA_quest_tewkes 41s OLD HEADSET jimmy:tewkes:roam FIRST VISIT at 50 Mbps, 2.5 s 
 eA_quest_tewkes 41s    had got to: hall-all 9.09, files 10.60, level 10.68, changed 16.07, put-away 16.08, cleared 16.13, begun 16.13
 eA_quest_tewkes 41s    after it: (pressed) 962 | files 9 | level 3101 | atlas 152 | spawns 156 | photos 1772 | light 0 | warmup 1 | family-ahead 28 | details 1214 | compiled 49 | linked 1637 | warm-geo 3 | warm-tex 425 | warm-refl 882 | shapes-gone 0 | warm-frame 18 | made 0 | waiting 0 | chosen 1 | family 1 | in-joan 3 | in-lisa 1 | in-tommy 1 | in-charli 1 | in-karen 5 | in-paul 1 | in-michael 1 | in-sophie 1 | all-in 0 | ready 5 | ready 26 | left-done 0 | walls 323 | sent 923 | nearly 0 | rehearsed 4 | vr-frame -3
 eA_quest_tewkes 41s    the first 10 s in: pictures 356, over 13.9 ms of the page's own 106 (26 at 0.00, 16 at 0.04, 14 at 0.07, 14 at 0.14, 18 at 0.23, 17 at 0.26, 15 at 0.34, 14 at 0.44, 15 at 0.52, 15 at 0.55, 29 at 0.59, 14 at 0.64); jobs over 50 ms 6 (52 at 0.57, 55 at 0.88, 51 at 2.34, 53 at 3.42, 51 at 3.50, 65 at 7.15). While choosing: jobs over 50 ms 11, worst 92
+eA_quest_tewkes 66s OLD HEADSET jimmy:tewkes:roam SECOND VISIT, 2.5 s a card: LAST BUTTON TO IN 0.27 s. The first button could be pressed 2.87 s after opening; the last was 14.11 s after. 8 there. Fetched: 92.5 MB before the last button, 0.0 after it, 37.8 once in
+eA_quest_tewkes 66s    had got to: in-michael 12.53, in-sophie 12.53, all-in 12.53, ready 12.54, left-done 12.60, walls 12.60, sent 12.93
+eA_quest_tewkes 66s    after it: (pressed) 2 | ready 200 | nearly 59 | rehearsed 6 | vr-frame -2
+eA_quest_tewkes 66s    the first 10 s in: pictures 379, over 13.9 ms of the page's own 95 (25 at 0.00, 15 at 0.04, 16 at 0.07, 21 at 0.10, 17 at 0.14, 15 at 0.61, 18 at 0.64, 15 at 0.78, 14 at 0.90, 24 at 0.94, 24 at 0.98, 14 at 1.07); jobs over 50 ms 2 (56 at 1.46, 52 at 9.47). While choosing: jobs over 50 ms 7, worst 75
+eA_quest_tewkes 66s PROBLEMS 5 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:43977/_old/js/pace.js?v=2a95373092:46:43)
+    at turn (http://localhost:43977/_old/js/pace.js?v=2a95373092:47:208)
+    at async step (http://localhost:43977/_o
+   warning rehearse TypeError: Cannot read properties of undefined (reading 'isInterleavedBufferAttribute')
+    at Walls.look (http://localhost:43977/_old/js/occlude.js?v=ec6d2aa6fd:217:75)
+    at Walls.hides (http://localhost:4397
