@@ -1,0 +1,2 @@
+dr2 8s SAYS sharper: strips could not be checked
+dr2 134s in {"walls":621,"near":48,"from":36,"asked":116,"hid":59,"ready":true} headset true
