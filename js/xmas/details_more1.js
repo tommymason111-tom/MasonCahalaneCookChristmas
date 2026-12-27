@@ -48,25 +48,26 @@ const inBath = (D, x, z) => { const B = D._baths || (D._baths = Object.entries(D
 const home = (D) => { const H = D.homes[D.cur]; if (!H) return null; const [x, y, z, ry = 0] = H; delete D.homes[D.cur]; return { x, y: y ?? floorY(D, x, z), z, ry }; };
 // (the map's own place(), for a spot either side of a wall, and the same one it'd find. It tries tens of thousands of places, and nearly all of them are the wrong height, or the floor when it's a top that's wanted: that's known from the one square
 //  under its middle, before anything's asked about which room it's in. Asked the other way about, one ornament held up three pictures of the headset's hallway)
-function seek(M, x, z, w, d, h, o) {
-  const { top, floor, nx, nz, x0, z0, cell } = M, { rad, ry, step, phase, lo, hi, inside } = o, tries = [ry, ry + Math.PI / 2];
+// (and a few rings at a time: every yield is somewhere it can stop for the next picture)
+function* seek(M, x, z, w, d, h, o) {
+  const { top, floor, nx, nz, x0, z0, cell } = M, { rad, ry, step, phase, lo, hi, inside } = o, tries = [ry, ry + Math.PI / 2]; let tried = 0;
   for (let r = 0; r <= rad + 1e-6; r += step) { const n = r === 0 ? 1 : Math.max(6, Math.round(TAU * r / step));
     for (let k = 0; k < n; k++) { const a = k / n * TAU + phase, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, i = Math.floor((px - x0) / cell), j = Math.floor((pz - z0) / cell); if (i < 0 || j < 0 || i >= nx || j >= nz) continue;
       const c = j * nx + i, y = top[c], up = Math.abs(y - floor[c]); if (y < lo || y > hi || (o.floorOnly && up > 0.02) || (o.notFloor && up < 0.05) || (inside && !inside(px, pz))) continue;
-      for (const t of tries) { const at = M.fits(px, pz, w, d, t, h, o); if (at != null) { M.mark(px, pz, w, d, t); return { x: px, y: at, z: pz, ry: t }; } } } }
+      for (const t of tries) { const at = M.fits(px, pz, w, d, t, h, o); if (at != null) { M.mark(px, pz, w, d, t); return { x: px, y: at, z: pz, ry: t }; } } } if ((tried += n) > 60) { tried = 0; yield 1; } }
   return null; }
-export function spot(D, list, w, d, h, o = {}) {
+export function* spot(D, list, w, d, h, o = {}) {
   // (a place of its own in this house, kept clear for it: details.js HOMES: one spot each)
   const H = home(D); if (H) return H;
   for (const a of list) { if (!a) continue; const [x, z, rad = 1] = a; const fy = floorY(D, x, z);
-    const s = seek(D.map, x, z, w, d, h, { rad: o.rad ?? rad, ry: o.ry ?? Math.random() * TAU, turns: true, phase: Math.random() * 6, margin: o.margin ?? 0.01, step: rad > 1.5 ? 0.07 : 0.05, notFloor: !o.floor, floorOnly: !!o.floor, lo: o.lo != null ? fy + o.lo : -9, hi: o.hi != null ? fy + o.hi : 99, inside: o.outdoor ? o.inside : (xx, zz) => D.room.indoors(xx, zz) && !inBath(D, xx, zz) && (!o.inside || o.inside(xx, zz)), tol: o.tol ?? 0.01, bed: o.bed, anySide: true });
-    if (s) return s; }
+    const s = yield* seek(D.map, x, z, w, d, h, { rad: o.rad ?? rad, ry: o.ry ?? Math.random() * TAU, turns: true, phase: Math.random() * 6, margin: o.margin ?? 0.01, step: rad > 1.5 ? 0.07 : 0.05, notFloor: !o.floor, floorOnly: !!o.floor, lo: o.lo != null ? fy + o.lo : -9, hi: o.hi != null ? fy + o.hi : 99, inside: o.outdoor ? o.inside : (xx, zz) => D.room.indoors(xx, zz) && !inBath(D, xx, zz) && (!o.inside || o.inside(xx, zz)), tol: o.tol ?? 0.01, bed: o.bed, anySide: true });
+    yield 1; if (s) return s; }
   // the room it belongs in is full: the nearest other room with a free surface (the bedrooms, the spare room...)
   if (o.anywhere === false) return null;
   // (never on a bed: the owner wants the beds left clear)
   const first = list.find(Boolean), zs = Object.entries(D.room.zones || {}).filter(([k, z]) => !/bath|ensuite|wc|loo|toilet|shower|bedrooms/i.test(k) && D.room.indoors((z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2) && (z.x1 - z.x0) * (z.z1 - z.z0) < 60).map(([, z]) => z);
   if (first) zs.sort((a, b) => Math.hypot((a.x0 + a.x1) / 2 - first[0], (a.z0 + a.z1) / 2 - first[1]) - Math.hypot((b.x0 + b.x1) / 2 - first[0], (b.z0 + b.z1) / 2 - first[1]));
-  for (const z of zs) { const s = spot(D, [[(z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2, Math.max(z.x1 - z.x0, z.z1 - z.z0) / 2]], w, d, h, { ...o, anywhere: false, rad: undefined, inside: (x, zz) => x > z.x0 && x < z.x1 && zz > z.z0 && zz < z.z1 && (!o.inside || o.inside(x, zz)) }); if (s) return s; }
+  for (const z of zs) { const s = yield* spot(D, [[(z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2, Math.max(z.x1 - z.x0, z.z1 - z.z0) / 2]], w, d, h, { ...o, anywhere: false, rad: undefined, inside: (x, zz) => x > z.x0 && x < z.x1 && zz > z.z0 && zz < z.z1 && (!o.inside || o.inside(x, zz)) }); if (s) return s; }
   return null;
 }
 // something with a front (a photo in a frame): turned right round if that way it'd be showing the room its back
@@ -85,7 +86,7 @@ const hugging = (D, r = 0.32) => (x, z) => { for (let a = 0; a < TAU; a += 0.6) 
 grandadPhoto();      // (asked for as soon as this file's here: it has to have come by the time its frame's drawn, or the frame just says 'Grandad')
 export function buildMore1(D, run) {
   const A = anchors(D);
-  const P = (id, name, list, w, d, h, o, model) => run(id, name, () => { const s = spot(D, list, w, d, h, o); if (!s) return 'no clear surface for it'; const b = D.builder(); const r = model(b, s); if (r && r.obj) { obj(D, b, s.x, s.y, s.z, s.ry); } else put(D, b, s.x, s.y, s.z, s.ry); if (r && r.after) r.after(s); return true; });
+  const P = (id, name, list, w, d, h, o, model) => run(id, name, function* () { const s = yield* spot(D, list, w, d, h, o); if (!s) return 'no clear surface for it'; const b = D.builder(); const r = model(b, s); yield 1; if (r && r.obj) { obj(D, b, s.x, s.y, s.z, s.ry); } else put(D, b, s.x, s.y, s.z, s.ry); if (r && r.after) r.after(s); return true; });
   const lounge = [A.ct, A.lounge && [...A.lounge, 2.4]], side = [A.lounge && [...A.lounge, 2.6], A.ct, A.kc];
 
   P('M1', 'a selection box, half eaten', [A.ct, A.tree, ...lounge], ...sz(['choc-box'], 0.3, 0.2, 0.05), { lo: 0.2, hi: 1.1, inside: offTable(D) }, (b) => {
@@ -205,7 +206,7 @@ export function buildMore1(D, run) {
     b.cyl(0.028, 0.03, 0.17, -0.09, 0.185, 0.04, 0xf4f4f4, 10); b.box(0.04, 0.03, 0.02, -0.09, 0.28, 0.04, 0xe83a3a); b.cyl(0.03, 0.03, 0.15, 0.09, 0.175, -0.04, 0xf0d020, 10);
     b.box(0.09, 0.03, 0.06, 0.08, 0.11, 0.05, 0x3a7ae8); b.box(0.09, 0.04, 0.06, -0.07, 0.115, -0.05, 0xf6d21a);      // a sponge, a cloth
   });
-  run('M21', "Lisa's phone, Teddy on the wallpaper", () => { const s = spot(D, [A.host, ...side], 0.08, 0.16, 0.04, { lo: 0.3, hi: 1.2 }); if (!s) return 'no room';
+  run('M21', "Lisa's phone, Teddy on the wallpaper", function* () { const s = yield* spot(D, [A.host, ...side], 0.08, 0.16, 0.04, { lo: 0.3, hi: 1.2 }); if (!s) return 'no room';
     const tex = (() => { const t = new THREE.CanvasTexture(Object.assign(document.createElement('canvas'), { width: 128, height: 256 })); drawLock(t.image.getContext('2d'), 128, 256, 'Lisa', 'Karen: "is Teddy coming? bring his jumper x"', '#2a9a4a', true); t.colorSpace = THREE.SRGBColorSpace; return t; })();
     const b = D.builder(); if (!b.thing('xd-phone-green')) b.box(0.074, 0.009, 0.152, 0, 0.0045, 0, 0x2a9a4a); const g = obj(D, b, s.x, s.y, s.z, s.ry);
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.14), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.0095; scr.material.color.setScalar(0.08); g.add(scr);
@@ -229,8 +230,8 @@ export function buildMore1(D, run) {
   });
   // (Free Roam: it's one you can pick up, so only its place is kept for it here. extras/cheats.js)
   // (a headset's house is made before it's known which game it's for: the one to look at's put there, and game.sure() takes it away again if it's Free Roam)
-  if (D.game.unsure && things.has('ps5-pad')) run('M25', "Jimmy's controller", () => { const s = spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; const b = D.builder(); b.thing('ps5-pad'); const o = obj(D, b, s.x, s.y, s.z, s.ry, 0); D.game.sure = (roam) => { if (!roam) return; o.removeFromParent(); o.traverse(m => { if (m.geometry) m.geometry.dispose(); }); D.game.padAt = s; }; return true; });
-  else if (D.game.modeId === 'roam' && things.has('ps5-pad')) run('M25', "Jimmy's controller", () => { const s = spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; D.game.padAt = s; return true; });
+  if (D.game.unsure && things.has('ps5-pad')) run('M25', "Jimmy's controller", function* () { const s = yield* spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; const b = D.builder(); b.thing('ps5-pad'); const o = obj(D, b, s.x, s.y, s.z, s.ry, 0); D.game.sure = (roam) => { if (!roam) return; o.removeFromParent(); o.traverse(m => { if (m.geometry) m.geometry.dispose(); }); D.game.padAt = s; }; return true; });
+  else if (D.game.modeId === 'roam' && things.has('ps5-pad')) run('M25', "Jimmy's controller", function* () { const s = yield* spot(D, [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }); if (!s) return 'no clear surface for it'; D.game.padAt = s; return true; });
   else P('M25', "Jimmy's controller and its cable", [A.ct, A.lounge && [...A.lounge, 2.5]], ...sz(['ps5-pad'], 0.17, 0.12, 0.06), { lo: 0.3, hi: 0.9 }, (b) => {
     if (b.thing('ps5-pad')) return;
     b.geo(new THREE.CapsuleGeometry(0.03, 0.08, 4, 10), 0x1a1c20, [0, 0.022, 0], [0, 0, Math.PI / 2], [1, 0.55, 1]); for (const s of [-1, 1]) b.geo(new THREE.CapsuleGeometry(0.022, 0.04, 4, 8), 0x1a1c20, [s * 0.05, 0.018, 0.03], [0.4, 0, s * 0.3], [1, 0.55, 1]);
@@ -265,7 +266,7 @@ export function buildMore1(D, run) {
       D.taps.add({ pos: new THREE.Vector3(FF.x + FF.nx * 0.03, FF.y0 + FF.h * 0.6, FF.cz), r: 0.3, onTap: () => toast(D, '🧲 Charli\'s magnets. One from everywhere. "I\'ve been more places than you lot."', 3) });
       D.lastPos = [FF.x, FF.y0 + FF.h * 0.6, FF.cz]; return n ? true : 'no fridge doors'; }
     return 'no fridge doors to stick them to'; });      // (only ever on a door that carries them round with it: on the old house's, they stayed hanging in the air when it opened)
-  run('M29', "Tommy and Tasha's photo", () => { const s = spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room'; toRoom(D, s);
+  run('M29', "Tommy and Tasha's photo", function* () { const s = yield* spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room'; toRoom(D, s);
     const pic = print(D, 160, 120, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9ad0f0'); gr.addColorStop(0.6, '#f0e0b0'); gr.addColorStop(1, '#e8c890'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       for (const [x, c, hc] of [[62, '#2a4a8a', '#4a2a1a'], [98, '#c83a5a', '#c89a5a']]) { g.fillStyle = c; g.fillRect(x - 12, 58, 24, 40); g.fillStyle = '#f1c3a5'; g.beginPath(); g.arc(x, 46, 11, 0, TAU); g.fill(); g.fillStyle = hc; g.beginPath(); g.arc(x, 41, 11, Math.PI, 0); g.fill(); }
       g.fillStyle = '#fff'; g.font = 'italic bold 13px Georgia'; g.textAlign = 'center'; g.fillText('Tommy & Tasha ♥', w / 2, h - 8); });
@@ -288,7 +289,7 @@ export function buildMore1(D, run) {
     b.box(0.15, 0.006, 0.18, 0, 0.003, 0, 0xf6f4ee); b.flat(pg, 0.145, 0.175, 0, 0.0065, 0, 0);
     for (const s of [-1, 1]) b.geo(new THREE.TorusGeometry(0.02, 0.0025, 5, 16), 0x8a3a6a, [0.05 + s * 0.023, 0.012, 0.06], [Math.PI / 2 - 0.2, 0, 0]); b.box(0.008, 0.002, 0.003, 0.05, 0.014, 0.06, 0x8a3a6a); b.cyl(0.003, 0.004, 0.13, 0.1, 0.004, -0.02, 0x2a2a2a, 6, [Math.PI / 2, 0, 0.3]);
   });
-  run('M33', D.place === 'tewkes' ? "Grandad's flat cap and scarf, kept by the door" : "Grandad's photo with a sprig of holly", () => {
+  run('M33', D.place === 'tewkes' ? "Grandad's flat cap and scarf, kept by the door" : "Grandad's photo with a sprig of holly", function* () {
     if (D.place === 'tewkes') { const fd = A.fd; if (!fd) return 'no front door'; const Y = fd.y + 1.62;
       for (const far of [0.9, 0.75, 1.05, 1.2, 1.35, 0.6, 1.5, 1.7, 1.9, 2.1, 2.3]) for (const s of [1, -1]) { const hx = fd.x + fd.inX * far + fd.inZ * s * 0.2, hz = fd.z + fd.inZ * far - fd.inX * s * 0.2; for (const w of wallsAround(D, hx, Y, hz, 1.2)) { if (!D.map.wallClear(w, 0.15, Y - 0.6, Y + 0.08, 0.2) || !clearOfSigns(D, w, 0.15, Y - 0.6, Y + 0.08)) continue;
         const b = D.builder(); if (!b.thing('xd-pegs')) { b.box(0.24, 0.05, 0.02, 0, 0, 0.01, 0x6a4a2a); for (const k of [-0.07, 0.07]) b.cyl(0.006, 0.006, 0.05, k, 0, 0.04, 0xd4af37, 6, [Math.PI / 2, 0, 0]); }
@@ -296,7 +297,7 @@ export function buildMore1(D, run) {
         else { b.geo(new THREE.SphereGeometry(0.1, 14, 8, 0, TAU, 0, Math.PI / 2), 0x6a6050, [-0.07, -0.02, 0.09], [-0.25, 0, 0], [1, 0.5, 1.15]); b.box(0.12, 0.008, 0.06, -0.07, -0.03, 0.17, 0x5a5040, [-0.25, 0, 0]);      // his flat cap (tweed)
         b.box(0.07, 0.5, 0.012, 0.07, -0.25, 0.05, 0x8a1a2a); for (let i = 0; i < 6; i++) b.box(0.072, 0.012, 0.013, 0.07, -0.05 - i * 0.08, 0.05, 0x1a3a1a); b.box(0.07, 0.04, 0.012, 0.07, -0.52, 0.05, 0x8a1a2a); }
         put(D, b, w.x, Y, w.z, Math.atan2(w.nx, w.nz)); D.taps.add({ pos: new THREE.Vector3(w.x + w.nx * 0.1, Y - 0.1, w.z + w.nz * 0.1), r: 0.15, onTap: () => toast(D, '🧢 Grandad\'s cap and scarf. Still on his hook. Nan wouldn\'t have it any other way.', 4) }); return true; } } return 'no wall by the door'; }
-    const s = spot(D, side, 0.17, 0.08, 0.24, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
+    const s = yield* spot(D, side, 0.17, 0.08, 0.24, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
     const pic = print(D, 192, 248, (g, w, h) => { const im = grandadPhoto(); if (im) { const sw = im.naturalWidth * 0.74, sh = sw * h / w; g.imageSmoothingQuality = 'high'; g.drawImage(im, im.naturalWidth * 0.1, 0, sw, sh, 0, 0, w, h); return; }
       g.fillStyle = '#e8dcc4'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a2a1a'; g.font = 'italic 24px Georgia'; g.textAlign = 'center'; g.fillText('Grandad', w / 2, h / 2); });
     const b = D.builder(); b.print(pic, 0.12, 0.155, [0, 0.1, 0.0085], [-0.15, 0, 0]); if (!b.thing('xd-frame-grandad')) { b.box(0.15, 0.19, 0.014, 0, 0.1, 0, 0xc8a050, [-0.15, 0, 0]); b.box(0.012, 0.16, 0.01, 0, 0.08, -0.05, 0xc8a050, [0.5, 0, 0]);

@@ -35,7 +35,10 @@ export async function shaders(o, on = () => true, first = NO) {
     for (const m of S.values()) { const n = renderer.info.programs.length; try { renderer.compile({ traverse(f) { f(m); }, traverseVisible() {} }, camera, scene); } catch (e) {} if (renderer.info.programs.length > n) await picture(); if (Q.L.length && !first() && Q.L.some(r => r.first())) { const w = mine(Q, first, true); next(); await w; } if (!on() || !G || G.scene !== scene) return false; } } finally { next(); } }
   await renderer.compileAsync(o, camera, scene).catch(() => {});
   // (and what each shader calls its bits: asked the first time it's drawn, otherwise, all of them in the one picture)
-  { const S = new Set(); o.traverse(m => { for (const x of [].concat(m.material || [])) S.add(x); }); for (const m of S) for (const p of [...(renderer.properties.get(m).programs || new Map()).values()]) { if (!on() || !G || G.scene !== scene) return false; if (!p.program || !p.isReady()) continue; const t0 = performance.now(); p.getUniforms(); p.getAttributes(); if (performance.now() - t0 > 0.5) await picture(); } }
+  // (a phone: not till they've had a second to be finished in, or this is where everything waits for them. Unless he's stood waiting for it)
+  { const S = new Set(); o.traverse(m => { for (const x of [].concat(m.material || [])) S.add(x); });
+    if (PHONE && !HEADSET && !first()) { let last = 0; for (const m of S) for (const p of [...(renderer.properties.get(m).programs || new Map()).values()]) { const q = p.program && (p.program.xmAs || p.program); if (q && !q.xmTold && !q.xmNames) last = Math.max(last, q.xmSent || 0); } const left = last + 1000 - performance.now(); if (left > 0) await new Promise(r => setTimeout(r, left)); if (!on() || !G || G.scene !== scene) return false; }
+    for (const m of S) for (const p of [...(renderer.properties.get(m).programs || new Map()).values()]) { if (!on() || !G || G.scene !== scene) return false; if (!p.program || !p.isReady()) continue; const t0 = performance.now(); p.getUniforms(); p.getAttributes(); if (performance.now() - t0 > 0.5) await picture(); } }
   return on() && !!G && G.scene === scene;
 }
 // (a shape's lists of numbers, up to half a megabyte of them to a picture. By a stand-in that's never seen: nothing's drawn of it, so there's no shader wanted either, but its numbers have gone)

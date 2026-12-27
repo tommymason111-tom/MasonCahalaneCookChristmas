@@ -80,25 +80,25 @@ function* cardStrings(D) {
         if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1) && clearOfSigns(D, h, half + 0.03, Y - 0.22, Y + 0.04)) { got = { h, half }; break; } } if (got) break; }
       if (got) break; }
     if (!got) continue; yield 1;
-    makeString(D, got.h, got.half, Y, made * 5); made++; break; }
+    yield* makeString(D, got.h, got.half, Y, made * 5); made++; break; }
   }
   return made ? true : 'no clear wall for a string of cards';
 }
-function makeString(D, h, half, Y, k0) {
+function* makeString(D, h, half, Y, k0) {
   const ry = Math.atan2(h.nx, h.nz), tx = Math.cos(ry), tz = -Math.sin(ry), n = Math.max(4, Math.round(half * 2 / 0.17));
   // the ribbon (red, sagging), two brass pins
   const rib = D.builder(), pts = [];
   for (let i = 0; i <= 20; i++) { const u = i / 20, s = (u - 0.5) * 2 * half; pts.push(new THREE.Vector3(h.x + tx * s + h.nx * 0.025, Y - Math.sin(u * Math.PI) * 0.07, h.z + tz * s + h.nz * 0.025)); }
   rib.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.0025, 4), 0xc8102e);
   for (const s of [-1, 1]) rib.cyl(0.005, 0.005, 0.025, h.x + tx * s * half + h.nx * 0.012, Y, h.z + tz * s * half + h.nz * 0.012, 0xd4af37, 6, [Math.PI / 2, 0, ry]);
-  D.statics.add(rib);
+  D.statics.add(rib); yield 1;
   // the cards: each folded over the ribbon (the picture hanging on the room's side, the message behind), all in one mesh that
   // sways in the shader (each card about its own fold)
   const pos = [], uvs = [], piv = [], ph = [], nor = [];
   for (let i = 0; i < n; i++) {
     const u = (i + 0.5) / n, s = (u - 0.5) * 2 * half * 0.92, py = Y - Math.sin(u * Math.PI) * 0.07 + 0.002;
     const P = new THREE.Vector3(h.x + tx * s + h.nx * 0.025, py, h.z + tz * s + h.nz * 0.025), w = 0.1, hh = 0.13, k = k0 + i;
-    const front = cardArt(D, k), inside = cardInside(D, k), ang = 0.1 + (i % 3) * 0.03;
+    const front = cardArt(D, k); yield 1; const inside = cardInside(D, k), ang = 0.1 + (i % 3) * 0.03;
     for (const [side, uv, flip] of [[1, front, false], [1, inside, true], [-1, inside, false], [-1, front, true]]) {
       const g = quadGeo(w, hh, uv, flip); g.translate(0, -hh / 2, 0); if (flip) g.rotateY(Math.PI);
       g.rotateX(side * ang); g.translate(0, 0, side * (flip ? -0.0006 : 0.0006)); g.rotateY(ry); g.translate(P.x, P.y, P.z);
@@ -106,7 +106,7 @@ function makeString(D, h, half, Y, k0) {
       for (const j of idx) { pos.push(p.getX(j), p.getY(j), p.getZ(j)); uvs.push(a.getX(j), a.getY(j)); nor.push(nn.getX(j), nn.getY(j), nn.getZ(j)); piv.push(P.x, P.y, P.z); ph.push(i * 1.7); }
       if (side < 0 && !flip) break;
     }
-    D.taps.add({ pos: P.clone().add(new THREE.Vector3(h.nx * 0.03, -0.06, h.nz * 0.03)), r: 0.07, onTap: () => { amps[i] = 0.5; toast(D, '💌 "' + CARD_FROM[k % CARD_FROM.length] + '"', 3.5); D.snd('rustle', P, 0.3); } });
+    D.taps.add({ pos: P.clone().add(new THREE.Vector3(h.nx * 0.03, -0.06, h.nz * 0.03)), r: 0.07, onTap: () => { amps[i] = 0.5; toast(D, '💌 "' + CARD_FROM[k % CARD_FROM.length] + '"', 3.5); D.snd('rustle', P, 0.3); } }); yield 1;
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('aPiv', new THREE.Float32BufferAttribute(piv, 3)); g.setAttribute('aPh', new THREE.Float32BufferAttribute(ph, 1));
@@ -216,7 +216,7 @@ function letterbox(D) {
 }
 
 // ================================================================ 17. WIND CHIMES
-function windChimes(D) {
+function* windChimes(D) {
   const dz = D.room.zones && D.room.zones.deck; if (!dz) return 'no deck';
   const M = D.map; let spot = null;
   // somewhere on the deck with a roof edge or the eaves overhead (between 2 and 3.2 m up) to hang them from, not in the way
@@ -229,18 +229,18 @@ function windChimes(D) {
   if (!spot) { for (let z = dz.z0 + 0.3; z < dz.z1 - 0.3 && !spot; z += 0.25) for (let x = dz.x0 + 0.3; x < dz.x1 - 0.3; x += 0.25) { if (D.room.indoors(x, z)) continue; const fl = floorY(D, x, z);
       for (const w of wallsAround(D, x, fl + 2.1, z, 0.7)) { if (!D.room.indoors(w.x - w.nx * 0.2, w.z - w.nz * 0.2)) continue; const hx = w.x + w.nx * 0.42, hz = w.z + w.nz * 0.42, i = M.idx(hx, hz); if (i < 0 || M.above[i] - fl < 2.3 || Math.abs(M.top[i] - fl) > 0.02) continue;
         if (!D.map.wallClear(w, 0.05, fl + 2.05, fl + 2.2, 0.45)) continue; spot = { x: hx, z: hz, y: fl + 2.18, fl }; bracket = w; break; } if (spot) break; } }
-  if (!spot) return 'nowhere on the deck to hang them';
+  if (!spot) return 'nowhere on the deck to hang them'; yield 1;
   if (bracket) { const b = D.builder(), ry = Math.atan2(bracket.nx, bracket.nz); b.box(0.06, 0.1, 0.012, 0, 0, 0.006, 0x1a1a1a); b.box(0.012, 0.012, 0.44, 0, 0.0, 0.22, 0x1a1a1a); b.geo(new THREE.TorusGeometry(0.03, 0.006, 5, 10, Math.PI), 0x1a1a1a, [0, -0.03, 0.42], [0, Math.PI / 2, 0]); put(D, b, bracket.x, spot.y, bracket.z, ry); spot.y -= 0.06; }
   // the chime: a wooden top, six silver tubes of different lengths on cords, a striker and a wind sail
   // (drawn along with the doors, so nothing extra to draw, and not at all from further off than you'd see them: lot.js)
   const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6, at = new THREE.Vector3(spot.x, spot.y, spot.z), lot = new Lot(D.scene, 'the wind chimes', 24, real ? things.parts('chime-top')[0][1] : undefined);
   const got = (id, f) => { const g = things.parts(id)[0][0].clone(); if (f) f(g); return g; };
-  lot.add(real ? [got('chime-top')] : [part(new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]), part(new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0])], at.x, at.y, at.z);
+  yield 1; lot.add(real ? [got('chime-top')] : [part(new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]), part(new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0])], at.x, at.y, at.z);
   const tubes = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, L = real ? 0.352 * [0.9, 0.85, 0.94, 0.8, 1][i] : 0.22 + i * 0.045;
     const p = lot.add(real ? [got('chime-tube', (g) => { g.scale(1, L / 0.352, 1); g.rotateY(Math.PI / 2 - a); })] : [part(new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]), part(new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0])], at.x + Math.cos(a) * 0.055, at.y - 0.14, at.z + Math.sin(a) * 0.055);
-    tubes.push({ p, a, vx: 0, vz: 0, rx: 0, rz: 0 }); }
+    tubes.push({ p, a, vx: 0, vz: 0, rx: 0, rz: 0 }); yield 1; }
   const strk = lot.add(real ? [got('chime-striker', (g) => g.translate(0, -0.211, 0)), got('chime-sail')] : [part(new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]), part(new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]), part(new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]), part(new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0])], at.x, at.y - 0.14, at.z);
-  lot.build(); D.chimes = { at, lot, push(x, z) { svx += x; svz += z; } }; const E = new THREE.Euler(), q = new THREE.Quaternion(), turn = (p, x, z) => lot.turn(p, q.setFromEuler(E.set(x, 0, z))); let lookT = 0;      // (push: a hand through them, moving_bits.js)
+  yield 1; lot.build(); D.chimes = { at, lot, push(x, z) { svx += x; svz += z; } }; const E = new THREE.Euler(), q = new THREE.Quaternion(), turn = (p, x, z) => lot.turn(p, q.setFromEuler(E.set(x, 0, z))); let lookT = 0;      // (push: a hand through them, moving_bits.js)
   let gust = 0, gT = 3, sx = 0, sz = 0, svx = 0, svz = 0, cool = 0;
   D.tick((dt) => {
     if ((lookT -= dt) < 0) { lookT = 0.3; lot.look(D.cam); } if (!lot.on) return; const by = D.near(at, 9);      // (from further off nobody can see them stir)
@@ -514,7 +514,8 @@ function reflections(D) {
     const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, wait = 30;
       const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0) return; go(); }), go = () => { D.mirror = rt; wait = 3; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
         const rt0 = r.getRenderTarget(), face0 = r.getActiveCubeFace(), mip0 = r.getActiveMipmapLevel(), xr0 = r.xr.enabled, gm = rt.texture.generateMipmaps;
-        r.xr.enabled = false; if (f < 5) rt.texture.generateMipmaps = false; r.setRenderTarget(rt, f, 0); r.render(D.scene, cc.children[f]); rt.texture.generateMipmaps = gm;
+        r.xr.enabled = false; if (f < 5) rt.texture.generateMipmaps = false; r.setRenderTarget(rt, f, 0); const mw = D.scene.matrixWorldAutoUpdate; D.scene.matrixWorldAutoUpdate = false; try { r.render(D.scene, cc.children[f]); } finally { D.scene.matrixWorldAutoUpdate = mw; } rt.texture.generateMipmaps = gm;      // (where everything is was worked out for the picture you've just had: not again for this)
+       
         r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; } if (++f > 5) { u.on = false; D.mirror = null; } };
       (D.mirrors || (D.mirrors = [])).push(() => { if (f > 5) return false; go(); wait = 60; return true; }); };
     if (D.game.afterWarm) D.game.afterWarm.push(snap); else faces(); return rt.texture; };

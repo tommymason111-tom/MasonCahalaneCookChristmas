@@ -283,7 +283,7 @@ function teddyTail(D) {
 }
 
 // ================================================================ 5. CONDENSATION ON THE WINDOWS
-function condensation(D) {
+function* condensation(D) {
   const panes = windowPanes(D); if (!panes.length) return 'no window glass found';
   const kz = D.room.zones && D.room.zones.kitchen;
   const pos = [], uv = [], sz = [], kit = [];
@@ -294,7 +294,7 @@ function condensation(D) {
     for (const [a, b] of corners) { pos.push(c.x + u.x * a * hw, c.y + b * hh, c.z + u.z * a * hw); uv.push((a + 1) / 2, (b + 1) / 2); sz.push(p.w, p.h); kit.push(k); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('aSize', new THREE.Float32BufferAttribute(sz, 2)); g.setAttribute('aKit', new THREE.Float32BufferAttribute(kit, 1));
-  const tex = mistTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  yield 1; const tex = yield* mistTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uMist: { value: 0.5 }, uKit: { value: 0 }, uT: { value: 0 }, map: { value: tex } },
     vertexShader: `attribute vec2 aSize; attribute float aKit; varying vec2 vUv; varying vec2 vSz; varying float vK; void main() { vUv = uv; vSz = aSize; vK = aKit; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform float uMist, uKit, uT; uniform sampler2D map; varying vec2 vUv; varying vec2 vSz; varying float vK;
@@ -316,22 +316,25 @@ function condensation(D) {
   D.panes = panes;
   return true;
 }
-function mistTex() {
+// (a few lines of it at a time: every yield is somewhere it can stop for the next picture)
+function* mistTex() {
   // r: beads of water; g: soft cloudy noise; b: runs (thin streaks where a bead ran down)
-  return ownTex(256, 256, (g, w, h) => {
+  let g; const w = 256, h = 256, t = ownTex(w, h, (q) => { g = q; });
+  {
     const img = g.createImageData(w, h), d = img.data, R = rng(77);
-    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
-    for (let k = 0; k < w * h; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
-    for (let n = 0; n < 900; n++) { const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
+    const cloud = new Float32Array(w * h), across = new Float64Array(w); for (let o = 0; o < 4; o++) { const s = 4 << o; for (let i = 0; i < w; i++) across[i] = Math.sin(i / w * TAU * s * (0.7 + o * 0.2) + o); for (let j = 0; j < h; j++) { if (j % 64 === 63) yield 1; const down = Math.cos(j / h * TAU * s + o * 2); for (let i = 0; i < w; i++) cloud[j * w + i] += (across[i] * down * 0.5 + 0.5) / (o + 1.5); } }
+    yield 1; for (let k = 0; k < w * h; k++) { d[k * 4 + 1] = Math.min(255, cloud[k] * 120); d[k * 4 + 3] = 255; }
+    for (let n = 0; n < 900; n++) { if (n % 150 === 0) yield 1; const x = R() * w | 0, y = R() * h | 0, r = 1 + R() * 2.2; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const dd = Math.hypot(i, j); if (dd > r) continue; const k = (((y + j + h) % h) * w + ((x + i + w) % w)) * 4; d[k] = Math.max(d[k], 255 * (1 - dd / r)); } }
     for (let n = 0; n < 26; n++) { const x = R() * w | 0, y0 = R() * h | 0, L = 20 + R() * 80; for (let j = 0; j < L; j++) { const k = (((y0 + j) % h) * w + ((x + Math.round(Math.sin(j * 0.2) * 1.2) + w) % w)) * 4; d[k + 2] = 255; } }
-    g.putImageData(img, 0, 0);
-  });
+    yield 1; g.putImageData(img, 0, 0);
+  }
+  return t;
 }
 
 // ================================================================ 6. THE DRIPPING TAP (Paul fixed it)
-function drippingTap(D) {
+function* drippingTap(D) {
   const s = sinkTap(D); if (!s) return 'no kitchen sink found';
-  if (!s.spout) return 'no tap found over the sink';
+  if (!s.spout) return 'no tap found over the sink'; yield 1;
   const sp = s.spout, P = new THREE.Vector3(sp.x, sp.y - 0.004, sp.z), bottom = sp.floorY + 0.004;
   D.sink = s; if (s.x0 != null && s.x1 - s.x0 < 0.8) D.map.mark((s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2, s.x1 - s.x0 + 0.1, s.z1 - s.z0 + 0.1); else D.map.mark(sp.x, sp.z, 1.2, 1.2);      // (the bowl (and the drainer, if we don't know where it is): nothing's put down in the sink)
   // the drop (forms, swells, falls) and the ripple where it lands
@@ -348,6 +351,7 @@ function drippingTap(D) {
     rt += dt; const a = Math.min(1, rt / 0.8);
     ring.scale.setScalar(0.004 + a * 0.05); ring.material.opacity = 0.5 * (1 - a); ring2.scale.setScalar(0.002 + Math.max(0, a - 0.25) * 0.05); ring2.material.opacity = 0.35 * (1 - a);
   }, P, 7);
+  yield 1;
   // PAUL'S FIX: garden string wound round the tap's neck, a brown luggage tag on it, and his note on the side
   const tp = s.tap || { x: sp.x, z: sp.z, y: sp.y + 0.06 }, b = D.builder();
   const nx = tp.x, nz = tp.z, ny = Math.min(tp.y - 0.05, sp.y + 0.05);
@@ -359,6 +363,7 @@ function drippingTap(D) {
   D.statics.add(b);
   // his note, stuck to the splashback / window behind the tap if there's a wall there
   const w = wallsAround(D, nx, s.top + 0.25, nz, 0.7).sort((a, c) => a.d - c.d)[0];
+  yield 1;
   if (w) { const nb = D.builder(), note = textCard(D, 'DO NOT TOUCH THE TAP. I HAVE FIXED IT. IT JUST NEEDS TO SETTLE. — Paul x', { w: 256, h: 200, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 30px x' });
     const ry = Math.atan2(w.nx, w.nz); nb.print(note, 0.12, 0.094, [0, 0, 0.003], [0, 0, -0.06]); if (!nb.thing('xd-tape', [0, 0.045, 0.0032], [0, 0, 0.3])) nb.box(0.03, 0.012, 0.001, 0, 0.045, 0.0045, 0xe8eef0, [0, 0, 0.3]);
     const ox = w.x + Math.cos(ry) * 0.18, oz = w.z - Math.sin(ry) * 0.18;
@@ -506,7 +511,7 @@ function wrapping(D) {
 // ================================================================ 10. PHONES ON THE SIDE (buzzing, lighting up)
 const MSGS = [['Sophie', 'The girls: "brunch on the 27th?? 🥂"', '#e85a9a'], ['Jimmy', 'Squad: "you on tonight? 🎮"', '#3a8ae8'], ['Lisa', 'Asda rota: "Boxing Day 7am"', '#2a9a4a'], ['Charli', 'Flight: "Check in for TFS opens"', '#e8a02a'],
   ['Tommy', 'Slack: "quick one about Jan…"', '#8a4ae8'], ['Karen', 'Clients: "can you do the 2nd?"', '#2aa8a8'], ['Paul', 'DEALS: "-70% today only!!"', '#e83a3a'], ['Joan', 'Maureen: "Bingo Weds? x"', '#c8a02a']];
-function phones(D) {
+function* phones(D) {
   const ct = coffeeTable(D), sideSpots = [];
   // the side: a sideboard / worktop / table that's not the dinner table (or the coffee table, if that's all there is)
   const kc = D.room.kitchen && D.room.kitchen.counter, lz = D.room.zones && D.room.zones.lounge;
@@ -517,9 +522,9 @@ function phones(D) {
   const list = []; let si = 0;
   for (const oi of owners) {
     let sp = null; for (let t = 0; t < sideSpots.length && !sp; t++) { const [x, z, rad] = sideSpots[(si + t) % sideSpots.length]; const fy0 = floorY(D, x, z); sp = D.map.place(x, z, 0.09, 0.17, 0.05, { rad, notFloor: true, lo: fy0 + 0.35, hi: fy0 + 1.15, ry: Math.random() * TAU, phase: Math.random() * 6 }); } si++;
-    if (!sp) continue;
+    yield 1; if (!sp) continue;
     const [name, , accent] = MSGS[oi];
-    const scr = ownTex(128, 256, (g, w, h) => drawLock(g, w, h, name, null, accent, false));
+    const scr = ownTex(128, 256, (g, w, h) => drawLock(g, w, h, name, null, accent, false)); yield 1;
     const b = D.builder(), real = b.thing('xd-phone-' + (name === 'Sophie' ? 'pink' : name === 'Jimmy' ? 'black' : 'navy')); if (!real) { b.box(0.075, 0.008, 0.155, 0, 0.004, 0, name === 'Sophie' ? 0xe8a0c0 : name === 'Jimmy' ? 0x202428 : 0x2a3a4a);      // the case
     b.box(0.07, 0.0015, 0.15, 0, 0.0085, 0, 0x0c0e12); }
     if (name === 'Sophie' && !real) for (let i = 0; i < 18; i++) b.box(0.006, 0.0012, 0.006, (Math.random() - 0.5) * 0.06, 0.0015, (Math.random() - 0.5) * 0.14, 0xfff0f8);      // (glitter on the back)
@@ -549,13 +554,13 @@ export function drawLock(g, w, h, name, msg, accent, lit) {
 }
 
 // ================================================================ 11. TEA RINGS ON THE COFFEE TABLE
-function teaRings(D) {
+function* teaRings(D) {
   const ct = coffeeTable(D); if (!ct) return 'no coffee table found';
-  const uvs = [0, 1, 2].map(k => print(D, 96, 96, (g, w, h) => { g.clearRect(0, 0, w, h); const R2 = rng(k * 7 + 3); g.lineCap = 'round';
+  const uvs = []; for (const k of [0, 1, 2]) { uvs.push(print(D, 96, 96, (g, w, h) => { g.clearRect(0, 0, w, h); const R2 = rng(k * 7 + 3); g.lineCap = 'round';
     for (let r = 0; r < (k === 2 ? 2 : 1); r++) { const cx = w / 2 + (r ? 10 : 0), cy = h / 2 + (r ? -6 : 0), rad = 34 - r * 2; for (let i = 0; i < 70; i++) { const a0 = i / 70 * TAU, a1 = a0 + 0.12; g.strokeStyle = `rgba(${164 + R2() * 22 | 0},${128 + R2() * 20 | 0},${82 + R2() * 18 | 0},${k === 1 && a0 > 4 ? 0.2 : 0.95})`; g.lineWidth = 2.6 + R2() * 2.6; g.beginPath(); g.arc(cx, cy, rad + R2() * 1.5, a0, a1); g.stroke(); }
-      g.fillStyle = 'rgba(140,95,50,0.08)'; g.beginPath(); g.arc(cx, cy, rad - 2, 0, TAU); g.fill(); } }));
+      g.fillStyle = 'rgba(140,95,50,0.08)'; g.beginPath(); g.arc(cx, cy, rad - 2, 0, TAU); g.fill(); } })); yield 1; }
   let n = 0; const b = D.builder();
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < 5; k++) { yield 1;
     const x = ct.x0 + 0.08 + Math.random() * Math.max(0.01, ct.x1 - ct.x0 - 0.16), z = ct.z0 + 0.08 + Math.random() * Math.max(0.01, ct.z1 - ct.z0 - 0.16);
     const sp = D.map.place(x, z, 0.085, 0.085, 0.01, { rad: 0.25, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0.005 }) || D.map.place(x, z, 0.085, 0.085, 0.004, { rad: 0.3, lo: ct.y - 0.01, hi: ct.y + 0.01, tol: 0.006, margin: 0, allowUsed: true }); if (!sp || sp.x < ct.x0 + 0.055 || sp.x > ct.x1 - 0.055 || sp.z < ct.z0 + 0.055 || sp.z > ct.z1 - 0.055) continue;      // (never hanging over the edge)
     b.flat(uvs[k % 3], 0.085, 0.085, sp.x, sp.y + 0.0012, sp.z, Math.random() * TAU); n++;

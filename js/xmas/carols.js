@@ -39,7 +39,7 @@ let quiet = 0, other = 0; export const hushCarols = (secs, hero = false) => { co
 // ---------------------------------------------------------------- what it's played on
 const ROUND = 100, LEN = 16384;      // (exactly a hundred times round, so it loops without a join: 3.01 and a half come out whole as well)
 // (each is made a bit at a time: every yield is somewhere it can stop for the next picture)
-const wave = function* (ctx, parts) { const b = ctx.createBuffer(1, LEN, ctx.sampleRate), d = b.getChannelData(0); for (const [mul, a] of parts) { const w = 2 * Math.PI * Math.round(mul * ROUND) / LEN, k = 2 * Math.cos(w); let s1 = 0, s2 = -Math.sin(w); for (let i = 0; i < LEN; i++) { if (!(i & 4095)) yield; d[i] += a * s1; const s = k * s1 - s2; s2 = s1; s1 = s; } } return b; };
+const wave = function* (ctx, parts) { const b = ctx.createBuffer(1, LEN, ctx.sampleRate), d = b.getChannelData(0); for (const [mul, a] of parts) { const w = 2 * Math.PI * Math.round(mul * ROUND) / LEN, k = 2 * Math.cos(w); let s1 = 0, s2 = -Math.sin(w); for (let i = 0; i < LEN; i++) { if (!(i & 511)) yield; d[i] += a * s1; const s = k * s1 - s2; s2 = s1; s1 = s; } } return b; };
 const hit = function* (ctx, secs, f) { const n = Math.ceil(secs * ctx.sampleRate), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let was = 0; for (let i = 0; i < n; i++) { if (!(i & 511)) yield; const r = Math.random() * 2 - 1; d[i] = f(i / ctx.sampleRate, r - was) * Math.min(1, i / 40) * Math.min(1, (n - i) / 200); was = r; } return b; };
 const TAU = Math.PI * 2, TRI = 8 / (Math.PI * Math.PI);
 const KIT = {
