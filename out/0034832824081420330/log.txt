@@ -1,3 +1,12 @@
 dd1 4s SAYS sharper: strips could not be checked
 dd1 58s in {"walls":534,"near":48,"from":81,"asked":160,"hid":110,"ready":true} home undefined
 dd1 58s headset true
+dd1 220s a door: the bathroom door: 18 pictures, 0 wrong (most dots 3; as things were most 0)
+dd1 220s a door: the spare room door: 18 pictures, 0 wrong (most dots 10; as things were most 8)
+dd1 220s a door: Grandad's office door: 18 pictures, 0 wrong (most dots 24; as things were most 21)
+dd1 220s a door: the en-suite door: 18 pictures, 0 wrong (most dots 3; as things were most 2)
+dd1 220s a door: the box room door: 18 pictures, 0 wrong (most dots 0; as things were most 0)
+dd1 220s a door: the garden room door (left): 18 pictures, 0 wrong (most dots 0; as things were most 0)
+dd1 220s a door: the garden room door (right): 18 pictures, 0 wrong (most dots 2; as things were most 0)
+dd1 220s ALL: 126 pictures looked at, 0 wrong, 0 dots of a left-out piece that was nearest; BY HOW FAR OFF: 0 real, 0 through a gap; by the dots round them: 0 missing, 0 specks gone, 0 unsure; {"made":146,"pieces":2685,"waiting":0}
+dd1 220s PROBLEMS 1 warning sharper: strips could not be checked
