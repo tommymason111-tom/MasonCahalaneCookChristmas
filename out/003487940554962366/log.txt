@@ -12,3 +12,8 @@ rc3_t 122s more:  NO cars part NO neighbour part false {wall: no way to} {really
 rc3_t 122s after more at 122.3 s: the list has made 370 (126 early), 92 left; three.js asked for 215, there 182
 rc3_t 127s hole: hole false, holes now 0 | 105 s in
 rc3_t 127s after hole at 126.9 s: the list has made 370 (126 early), 92 left; three.js asked for 215, there 182
+rc3_t 203s the rest of three minutes: 44 more looks round | 181 s in
+rc3_t 203s THREE MINUTES IN at 202.8 s: the list has made 370 (126 early), 92 left; three.js asked for 220, there 187
+rc3_t 204s SAVED 403 shaders; made on the spot from the door on: 18, in the first 25 s 12
+rc3_t 204s PROBLEMS 2 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked

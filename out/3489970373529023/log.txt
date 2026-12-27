@@ -1,0 +1,5 @@
+rcp_s 1s the list shaders-phone.6c2d88489b.bin
+rcp_s 8s the ready page at 8.2 s: the list has made 59 (59 early), 353 left; three.js asked for 97, there 54
+rcp_s 12s PLAY pressed at 11.3 s: the list has made 166 (166 early), 244 left; three.js asked for 100, there 57
+rcp_s 12s THROUGH THE DOOR at 11.5 s: the list has made 171 (171 early), 239 left; three.js asked for 101, there 58
+rcp_s 12s GAME IS ON buildTier high, in the headset false
