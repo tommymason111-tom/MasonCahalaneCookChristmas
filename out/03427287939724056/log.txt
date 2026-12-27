@@ -1,0 +1,4 @@
+pll2 8s before SAYS sharper: strips could not be checked
+pll2 38s before {"found":[true,true],"detailsDone":true,"tv":true,"pictures":700,"withABitOfTheGlassDrawnFirst":0,"picturesWithNoGrass":0,"glassKeptBlack":0,"shine":0.32,"wholeAfterPictures":1}
+pll2 71s now {"found":[true,true],"detailsDone":true,"tv":true,"pictures":700,"withABitOfTheGlassDrawnFirst":0,"picturesWithNoGrass":0,"glassKeptBlack":0,"shine":0.32,"wholeAfterPictures":1}
+pll2 72s PROBLEMS 1 warning sharper: strips could not be checked
