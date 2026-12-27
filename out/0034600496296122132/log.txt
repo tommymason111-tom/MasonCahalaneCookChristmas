@@ -1,1 +1,34 @@
 jo9t 8s SAYS sharper: strips could not be checked
+jo9t 98s in tewkes, 1024, after 8.1 s: 74 things in the kept ones; to start: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 20]
+jo9t 104s list: put in, the same picture: itself changed 1489 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 21]
+jo9t 104s list: told not to cast one: itself changed 1721 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 20]
+jo9t 104s list: told to again: itself changed 1489 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 21]
+jo9t 104s list:    a while after: itself changed 403 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 21]
+jo9t 104s list: told not to, once it had settled: itself changed 1489 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 20]
+jo9t 104s list: what it hangs from hidden: itself changed 451 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 20]
+jo9t 104s list: and shown: itself changed 1489 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 21]
+jo9t 104s list: hung from somewhere else: itself changed 0 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 21]
+jo9t 104s list: taken out: itself changed 1489 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 20]
+jo9t 104s list: 3 bits of food dropped: itself changed 528 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 20]
+jo9t 104s list: and gone: itself changed 489 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 37, moving 20]
+jo9t 170s gone: 1 neighbours out after 60 s
+jo9t 170s gone: myrtle gone (nobody else with that model: true), still in the house false: list wrong in 0 of 45 pictures; errors 0 
+jo9t 170s gone: nobody left
+jo9t 204s turn: garden: 8 looks as you turn, 0 wrong ; in 114 pictures the house again 0, the loose lot 0, added 2, moving 20; pieces {"made":146,"pieces":2706,"waiting":0}
+jo9t 204s turn: lounge: 8 looks as you turn, 0 wrong ; in 85 pictures the house again 0, the loose lot 0, added 1, moving 24; pieces {"made":146,"pieces":2706,"waiting":0}
+jo9t 204s turn: kitchen: 8 looks as you turn, 0 wrong ; in 79 pictures the house again 0, the loose lot 0, added 0, moving 26; pieces {"made":148,"pieces":2738,"waiting":0}
+jo9t 204s turn: hall: 8 looks as you turn, 0 wrong ; in 72 pictures the house again 0, the loose lot 0, added 0, moving 26; pieces {"made":150,"pieces":2770,"waiting":0}
+jo9t 204s turn: front: 8 looks as you turn, 0 wrong ; in 103 pictures the house again 0, the loose lot 0, added 2, moving 20; pieces {"made":152,"pieces":2802,"waiting":0}
+jo9t 221s suit: strong suit on mighty: itself changed 1282 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 23]
+jo9t 221s suit: tinsel on tinsel: itself changed 2096 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 23]
+jo9t 221s suit: snow on snow: itself changed 1589 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 23]
+jo9t 221s suit: sunny on sunny: itself changed 1290 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 23]
+jo9t 221s suit: mighty on mighty: itself changed 1156 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 78, loose 40, moving 23]
+jo9t 226s car: 4 cars: C,D,id,x,z,ry,home,v,st,roll,blocks,group,body,out,low,in,rim,steerG,wheels,tyres,skin,todo,spin,sign,xr,dial,parts,y,tip,lean
+jo9t 226s car: car captur, of it in the kept ones 1
+jo9t 226s car: driven six metres: itself changed 5395 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 39, moving 26]
+jo9t 226s car:    parked there: itself changed 9984 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 39, moving 26]
+jo9t 226s car:    back: itself changed 9955 dots by over 5 cm || the game's own against one from nothing: 0 not the same, 0 by over 5 mm, 0 by over 5 cm  [house 77, loose 39, moving 26]
+jo9t 226s THE LIST, against going through everything, every picture {"n":2276,"bad":0,"most":142,"what":[]}
+jo9t 226s ALL {"looks":61,"any":0,"f5":0,"f50":0} lost false
+jo9t 226s PROBLEMS 1 warning sharper: strips could not be checked
