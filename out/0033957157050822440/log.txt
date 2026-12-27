@@ -1,1 +1,15 @@
 hn2 12s SAYS sharper: strips could not be checked
+hn2 130s in {"walls":621,"near":48,"from":36,"asked":116,"hid":58,"ready":true} home [-9.7025,9.4225,-5.364999999999999,3.1649999999999996]
+hn2 273s corridor from 0.20,1.62,1.40 facing 0.20: 92 dots wrong (0 by themselves; by the dots round them 0 MISSING, 92 specks gone, 0 unsure), 48 things left out; with all of them put back 0
+      26 dots: signs (Mesh, 6 corners, MeshLambertMaterial) not hidden when asked again
+      52 dots: signs (Mesh, 18 corners, MeshLambertMaterial) not hidden when asked again
+      14 dots: signs (Mesh, 6 corners, MeshLambertMaterial) not hidden when asked again
+hn2 273s corridor from 0.20,1.62,1.40 facing 5.70: 111 dots wrong (0 by themselves; by the dots round them 0 MISSING, 111 specks gone, 0 unsure), 74 things left out; with all of them put back 0
+      31 dots: signs (Mesh, 6 corners, MeshLambertMaterial) not hidden when asked again
+      61 dots: signs (Mesh, 18 corners, MeshLambertMaterial) not hidden when asked again
+      19 dots: signs (Mesh, 6 corners, MeshLambertMaterial) 
+hn2 273s dots that differ at all, in 2 ways: 0 missing, 203 specks gone, 0 unsure
+hn2 273s looked 48 of 48 ways, 2 with something wrong, 0 came out blank
+hn2 273s    4 times: signs (Mesh, 6 corners, MeshLambertMaterial)
+hn2 273s    2 times: signs (Mesh, 18 corners, MeshLambertMaterial)
+hn2 273s PROBLEMS 1 warning sharper: strips could not be checked
