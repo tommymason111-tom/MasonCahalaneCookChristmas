@@ -3,11 +3,11 @@
 // drawers, handles, kick plinth), a TV with a picture on, stair carpet with brass rods, a
 // boarded fence, wheelie bins.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from '../roundbox.js';
 import { part, cyl } from '../geo.js';
 import { canvasTex } from '../textures.js';
 
-const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
+const rbox = (w, h, d, r = 0.04) => roundedBox(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
 
 // a sofa (or armchair when seats = 1). Faces local -z, like the chairs; ry turns it.

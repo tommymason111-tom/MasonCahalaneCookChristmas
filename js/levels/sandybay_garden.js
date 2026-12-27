@@ -10,10 +10,10 @@
 import { size as sizeOf, build as buildThing, parts as thingParts } from '../things.js';
 import { has, stand, instead } from './stand.js';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from '../roundbox.js';
 import { part, merge, vcLambert, sph } from '../geo.js';
 
-const rbox = (w, h, d, r = 0.03) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
+const rbox = (w, h, d, r = 0.03) => roundedBox(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3();
 
 export class SwingDoor {
