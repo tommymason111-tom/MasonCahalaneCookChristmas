@@ -1,5 +1,0 @@
-plg1 11s before SAYS sharper: strips could not be checked
-plg1 40s before SAYS sharper: strips could not be checked
-plg1 51s before {"found":[true,true],"detailsDone":true,"tv":true,"pictures":700,"withABitOfTheGlassDrawnFirst":6,"picturesWithNoGrass":6,"glassKeptBlack":0,"shine":0.32,"wholeAfterPictures":1,"colours":3109,"sum":89835836}
-plg1 122s now {"found":[true,true],"detailsDone":true,"tv":true,"pictures":700,"withABitOfTheGlassDrawnFirst":24,"picturesWithNoGrass":0,"glassKeptBlack":49,"shine":0.32,"wholeAfterPictures":49,"colours":3074,"sum":90404027}
-plg1 122s PROBLEMS 2 warning sharper: strips could not be checked
