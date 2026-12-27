@@ -1,0 +1,20 @@
+joinP2 6s SAYS sharper: strips could not be checked
+joinP2 91s told:
+   sunny: on true
+   one hand's beam: full after 114 ms, right 1.00 left 0.00
+   two apart: 1.00,1.00 joined 0.00
+   two together: joined 1.00, sun 0.86
+   B held 0.2: on true size 0.08 radius 0.08; fired true, went 25.57 m; menu up false; sun 0.97; down: nobody
+   Y held 3.2: on true size 1.00 radius 0.55; fired true, went 2.30 m; menu up false; sun 0.71; down: nobody
+   a full pulse at a walker 3.06 m off: alive false; bad ones 5 -> 3
+   cars: false live undefined ok undefined, 0 about
+   no car to be seen
+   sunbeam down across a helicopter 18.17 m off: done for true at 366 ms, bits 0 -> 1, crew out true
+   mighty: on true
+   no other car to be seen
+   took hold of a shield: true, st held, alive true, its middle never over 0.46 m from the hand
+   pulled its uarmL: bits on it 16 -> 12; still held true
+   pulled its uarmR: bits on it 12 -> 9; still held true
+   let go of: st reel, alive false
+   took hold of charli: true, chest never over 0.08 m from the hand
+joinP2 91s PROBLEMS 1 warning sharper: strips could not be checked
