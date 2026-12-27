@@ -1,0 +1,9 @@
+FL1 8s SAYS sharper: strips could not be checked
+FL1 69s floor seen false
+FL1 69s round you: 0 new of 144, 100.00 millionths each
+FL1 69s garden: 0 new of 144, 0.00 millionths each
+FL1 69s front: 0 new of 144, 500.00 millionths each
+FL1 69s road: 0 new of 144, 400.00 millionths each
+FL1 69s lounge: 0 new of 144, 0.00 millionths each
+FL1 69s a fight, 2160 pictures: 634 new half metres, in 413 of the pictures, most 25; bad guys 8, suit mighty
+FL1 69s PROBLEMS 1 warning sharper: strips could not be checked
