@@ -211,7 +211,8 @@ export class Walls {
     const own = Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile'); if (m.isShaderMaterial || (own && !o.frustumCulled)) return false;      // (its own shader could put it anywhere)
     if (o.isInstancedMesh) return this.hidesCopies(o, own);
     if (!o.frustumCulled && !o.isSprite && (r.odd || !o.isMesh)) return false;
-    const g = o.geometry, e = o.matrixWorld.elements, P = g.attributes.position, v = P ? P.version : 0; let same = r.g === g && r.v === v; for (let i = 0; same && i < 16; i++) if (r.e[i] !== e[i]) same = false;
+    const g = o.geometry, e = o.matrixWorld.elements, P = g.attributes.position, v = P ? P.version : 0; if (!P && !o.isSprite) return false;      // (nothing to it yet: early.js, sending a shape off a bit at a time. It used to stop the practice look round where it was)
+    let same = r.g === g && r.v === v; for (let i = 0; same && i < 16; i++) if (r.e[i] !== e[i]) same = false;
     if (!same) { if (r.g !== g) { r.g = g; r.v0 = v; } r.v = v; for (let i = 0; i < 16; i++) r.e[i] = e[i];
       if (o.isSprite) { _e.setFromMatrixPosition(o.matrixWorld); const k = 0.75 * o.matrixWorld.getMaxScaleOnAxis() * (1 + 2 * Math.hypot(o.center.x - 0.5, o.center.y - 0.5)); r.b.min.copy(_e).addScalar(-k); r.b.max.copy(_e).addScalar(k); }
       else if (!o.isMesh || g.morphAttributes.position || v !== r.v0 || P.isInterleavedBufferAttribute && !P.data.array) r.b.makeEmpty();      // (a shape that's being changed as it goes along: never)
