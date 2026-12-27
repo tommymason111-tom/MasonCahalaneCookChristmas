@@ -1,1 +1,9 @@
 plm4 14s SAYS sharper: strips could not be checked
+plm4 410s ready {"ok":true,"ms":378057,"n":{"red":["-8.84 1.76 -4.3 1.25 2.15","-8.87 1.76 -3.04 1.24 2.15","-8.84 1.76 -1.79 1.25 2.15"],"lounge":["6.15 2.25 -4.9 0.82 0.92"],"hall":["-1.44 2.27 0.09 0.52 0.77"],"ensuite":["-0.88 2.15 -4.22 0.54 0.7"],"bath":["-4.25 2.27 1.44 2.06 0.6"],"yellow":["-8.81 1.8 -0.57 0.89 2.17","-8.78 1.8 0.37 0.89 2.17","-8.81 1.8 1.31 0.89 2.17","-8.78 1.8 2.25 0.89 2.17"]},"tw":9,"stand":1.600000023841858,"s":0.9130596192780313,"eyeB":[0.011,1.747,0.11]}
+plm4 411s red:wave {"name":"red","pose":"wave","panes":"-8.84 -4.3 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":2.52,"spent":0.34,"tris":27641,"picks":"27641","n":1,"waiting":0,"who":[],"s":0.924,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-8.09,0,-4.66],"head":[-7.54,2.25,-4.3],"up":0}
+plm4 430s drawn {"calls":1,"tris":2}
+plm4 433s red:family {"name":"red","pose":"family","panes":"-8.84 -4.3 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":2.52,"spent":0.48,"tris":55962,"picks":"27641 4999 23322","n":3,"waiting":0,"who":["teddy","joan"],"s":0.924,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-8.08,0,-4.66],"head":[-7.54,2.25,-4.3],"up":0}
+plm4 443s drawn {"calls":200,"tris":1019330}
+plm4 447s red:walk {"name":"red","pose":"walk","walk":{"jerkMm":{"REAL":5.4,"pelvis":3.2,"chest":4.3,"head":5.4,"lLegL":34.9,"lLegR":36.6},"when":{"REAL":"61","pelvis":"61","chest":"61","head":"61","lLegL":"271","lLegR":"127"},"eyesOutMm":0,"farAt":"284 bob 0.01 ground 0.65 up 0.00","floors":[0.65]},"panes":"-8.84 -4.3 | -8.87 -3.04 | -8.84 -1.79","on":"red","bits":4,"away":2.52,"spent":0.37,"tris":32640,"picks":"27641 4999","n":2,"waiting":0,"who":["teddy"],"s":0.924,"eyeOff":0,"handOff":[0,0],"bob":0,"root":[-8.08,0,-4.64],"head":[-7.54,2.25,-4.28],"up":0}
+plm4 455s drawn {"calls":208,"tris":883568}
+plm4 455s PROBLEMS 1 warning sharper: strips could not be checked
