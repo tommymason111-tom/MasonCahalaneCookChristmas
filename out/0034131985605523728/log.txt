@@ -1,2 +1,9 @@
 solo_gs1 10s old SAYS sharper: strips could not be checked
 solo_gs1 133s old in ice true food 37 neighbours 2 walls true hide undefined shaders 199 tier undefined garden -5.7,-10.4
+solo_gs1 269s new in ice true food 37 neighbours 2 walls true hide undefined shaders 196 tier undefined garden -5.7,-10.4
+solo_gs1 436s FAILED page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+[pid=30772][err] [1227/031700.506439:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=30772][err] [1227/0
+solo_gs1 436s PROBLEMS 1 warning sharper: strips could not be checked
