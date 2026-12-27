@@ -1,0 +1,19 @@
+hswingE 5s SAYS sharper: strips could not be checked
+hswingE 15s in it tinsel air true moves swing,zip,climb,flip,parcel,bauble,yank,dress,hitch,cord,hang,shot,reel,launch,rip
+hswingE 15s --- heli suit tinsel
+hswingE 18s on true line 8.0/8.0
+hswingE 18s held by the grip alone true false,true
+hswingE 20s climbed from 8.0 to 2.9 in 8 pulls, slips 1 really 3.1 | 7.5 3.0 biggest step 0.28 m, most push 36.0 on false
+hswingE 20s caught up: line 3.1/2.9 on false false,false spot -1.0,-1.7,0.1
+hswingE 20s skid is 4.4 m off his eye
+hswingE 21s one hand 0 false,false after 60 pictures, line gone true
+hswingE 22s hanging 0 his hand is 49.66 m off the skid, me -12.6 biggest step 0.30 m, most push 526.0
+hswingE 22s NOT HANGING
+hswingE 22s --- jet suit tinsel
+hswingE 25s on true line 12.3/9.5
+hswingE 25s held by the grip alone true false,true
+hswingE 28s climbed from 9.5 to 2.7 in 12 pulls, slips 1 really 3.0 | 9.4 5.8 biggest step 0.47 m, most push 35.6 on false
+hswingE 28s jet: taken hold? 0 line still false on false
+hswingE 29s worst picture 12.0 ms, over 12: 0
+hswingE 29s off, left in the scene 0
+hswingE 29s PROBLEMS 1 warning sharper: strips could not be checked
