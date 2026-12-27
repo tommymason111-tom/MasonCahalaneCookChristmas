@@ -1,0 +1,30 @@
+gMS_iphone_tewkes 15s NEW IPHONE jimmy:sandybay:roam FIRST VISIT, 2.5 s a card, then all the time it wants: LAST BUTTON TO IN 0.63 s (LET'S GO to the ready screen 0.61, PLAY to in 0.02). The first button could be pressed 1.10 s after opening; the last was 12.85 s after. 8 there. Fetched: 69.7 MB before the last button, 16.3 after it, 22.0 once in
+gMS_iphone_tewkes 15s    from opening: menu-done 0.89, models-in 0.90, begun 1.02, files 1.60, level 1.68, atlas 5.73, spawns 6.08, photos 6.22, light 7.00, warmup 7.00, compiled 9.09, linked 9.12, warm-tex 9.20, warm-refl 11.11, warm-geo 11.11, shapes-gone 11.99, warm-frame 11.99, family-ahead 12.12, waiting 12.76
+gMS_iphone_tewkes 15s    after it: (pressed) 1 | chosen 29 | compiled 26 | linked 0 | warm-tex 69 | warm-refl 0 | warm-geo 3 | shapes-gone 0 | warm-frame 58 | family 1 | in-lisa 8 | in-joan 1 | in-tommy 185 | in-charli 2 | in-karen 2 | in-paul 1 | in-michael 1 | in-sophie 2 | family-sent 208 | details 9 | all-in 1 | ready 21
+gMS_iphone_tewkes 15s    the first 1.5 s in: pictures 37, over 16.7 ms of the page's own 17 (39 at 0.20, 32 at 0.26, 35 at 0.31, 29 at 0.37, 23 at 0.41, 31 at 0.45, 20 at 0.49, 40 at 0.53, 24 at 0.60, 44 at 0.73, 17 at 0.83, 17 at 1.31); jobs over 50 ms 4 (179 at -0.00, 66 at 0.53, 88 at 0.60, 63 at 0.73). While choosing: jobs over 50 ms 11, worst 568
+gMS_iphone_tewkes 15s    memory, pictures and shapes: most 530 MB (at ready: bmp 53 cv 67 tex 270 rb 52 buf 88), at the end 526, the page's own things 357
+gMS_iphone_tewkes 86s   (not all of it ready in 60 s)
+gMS_iphone_tewkes 100s OLD IPHONE jimmy:tewkes:roam SECOND VISIT (last time jimmy:sandybay:roam), 2.5 s a card, then all the time it wants: LAST BUTTON TO IN 12.27 s (the page was loaded again) (LET'S GO to the ready screen 12.22, PLAY to in 0.05). The first button could be pressed 0.00 s after opening; the last was -0.01 s after. 8 there. Fetched: 0.0 MB before the last button, 43.8 after it, 24.4 once in
+gMS_iphone_tewkes 100s    from opening: 
+gMS_iphone_tewkes 100s    after it: (pressed) 1355 | menu-done 2 | models-in 96 | begun 664 | files 93 | level 2695 | atlas 537 | spawns 218 | photos 412 | light 3 | warmup 264 | compiled 44 | linked 2030 | warm-tex 552 | warm-refl 0 | warm-geo 1674 | shapes-gone 4 | warm-frame 257 | family 3 | in-lisa 234 | in-joan 160 | in-tommy 83 | in-charli 78 | in-karen 87 | in-paul 85 | in-michael 96 | in-sophie 78 | family-sent 380 | details 26 | all-in 2 | ready 61
+gMS_iphone_tewkes 100s    the first 1.5 s in: pictures 25, over 16.7 ms of the page's own 22 (82 at 0.25, 33 at 0.36, 44 at 0.43, 27 at 0.50, 50 at 0.54, 38 at 0.61, 38 at 0.67, 57 at 0.75, 35 at 0.87, 35 at 0.93, 20 at 1.01, 21 at 1.05); jobs over 50 ms 11 (222 at -0.00, 91 at 0.25, 50 at 0.36, 57 at 0.43, 60 at 0.54, 51 at 0.61, 83 at 0.75, 53 at 0.87, 71 at 0.93, 53 at 1.50, 51 at 1.63). While choosing: jobs over 50 ms 0, worst 0
+gMS_iphone_tewkes 100s    memory, pictures and shapes: most 434 MB (at ready: bmp 53 cv 72 tex 194 rb 46 buf 70), at the end 430, the page's own things 265
+gMS_iphone_tewkes 121s NEW IPHONE jimmy:tewkes:roam SECOND VISIT (last time jimmy:sandybay:roam), 2.5 s a card, then all the time it wants: LAST BUTTON TO IN 0.57 s (LET'S GO to the ready screen 0.54, PLAY to in 0.02). The first button could be pressed 1.90 s after opening; the last was 17.73 s after. 8 there. Fetched: 81.1 MB before the last button, 0.8 after it, 20.7 once in
+gMS_iphone_tewkes 121s    from opening: menu-done 1.72, models-in 1.72, begun 1.86, files 2.45, level 2.60, put-away 7.85, cleared 7.86, begun 7.86, files 8.26, level 8.34, atlas 12.33, spawns 12.94, photos 13.20, light 13.83, warmup 13.83, compiled 14.69, linked 14.74, warm-tex 14.91, warm-refl 16.06, warm-geo 16.06, shapes-gone 16.89, warm-frame 16.89, family-ahead 17.05, waiting 17.70
+gMS_iphone_tewkes 121s    after it: (pressed) 1 | chosen 18 | family 1 | in-lisa 19 | in-joan 2 | in-tommy 1 | in-charli 1 | in-karen 1 | in-paul 1 | in-michael 1 | in-sophie 2 | family-sent 309 | details 21 | all-in 4 | ready 186
+gMS_iphone_tewkes 121s    the first 1.5 s in: pictures 26, over 16.7 ms of the page's own 21 (45 at 0.20, 41 at 0.27, 51 at 0.34, 38 at 0.42, 42 at 0.48, 37 at 0.56, 42 at 0.62, 77 at 0.72, 25 at 0.85, 29 at 0.91, 25 at 0.96, 32 at 1.01); jobs over 50 ms 9 (174 at -0.00, 56 at 0.20, 55 at 0.27, 74 at 0.34, 52 at 0.42, 69 at 0.48, 54 at 0.62, 99 at 0.72, 53 at 1.32). While choosing: jobs over 50 ms 15, worst 475
+gMS_iphone_tewkes 121s    memory, pictures and shapes: most 472 MB (at ready: bmp 53 cv 109 tex 194 rb 46 buf 71), at the end 472, the page's own things 285
+gMS_iphone_tewkes 121s PROBLEMS 7 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
+   warning warm: textures Error: called off
+    at CALLED_OFF (http://localhost:46565/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:46565/_old/js/pace.js?v=2a95373092:54:32)
+    at yieldF (http://localhost:46565
+   warning warm: batches Error: called off
+    at CALLED_OFF (http://localhost:46565/_old/js/pace.js?v=2a95373092:46:43)
+    at step (http://localhost:46565/_old/js/pace.js?v=2a95373092:54:32)
+    at yieldF (http://localhost:46565/
+   warning things Error: called off
+    at CALLED_OFF (http://localhost:46565/js/pace.js?v=6aca8a6b6f:48:43)
+    at turn (http://localhost:46565/js/pace.js?v=6aca8a6b6f:49:208)
+    at async step (http://localhost:46565/js/pace.js?v
