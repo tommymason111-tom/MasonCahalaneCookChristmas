@@ -1,0 +1,10 @@
+const cp=require('child_process'),R=process.argv[2];
+const old=cp.execSync('git show ecc575a6e:js/levels/fittings.js',{cwd:R}).toString(), nw=require('fs').readFileSync(R+'/js/levels/fittings.js','utf8');
+const cut=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);return s.slice(i,j)};
+const mk=(src)=>{let D;const THREE={CanvasTexture:class{constructor(){this.userData={}}}};const document={createElement:()=>({getContext:()=>({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData:(im)=>{D=im.data}})})};
+ const f=new Function('THREE','document',src.replace(/export /g,'')+';return flamePic;')(THREE,document);const t=performance.now();f();return [D,performance.now()-t]};
+const A=mk(cut(old,'let FLAME = null;','export function flames(')),B=mk(cut(nw,'let FLAME = null','export function flames('));
+let d=0;for(let i=0;i<A[0].length;i++)if(A[0][i]!==B[0][i])d++;console.log('flames: different bytes',d,'of',A[0].length,'ms',A[1].toFixed(0),'->',B[1].toFixed(0));
+const o2=cp.execSync('git show ecc575a6e:js/xmas/details_25.js',{cwd:R}).toString(),n2=require('fs').readFileSync(R+'/js/xmas/details_25.js','utf8');
+const m=(src)=>{let D;const ownTex=(w,h,fn)=>{fn({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData:(im)=>{D=im.data}},w,h)};const rng=(s)=>()=>(s=(s*16807)%2147483647)/2147483647;const f=new Function('ownTex','rng','TAU',cut(src,'function mistTex()','// =====')+';return mistTex;')(ownTex,rng,Math.PI*2);const t=performance.now();f();return [D,performance.now()-t]};
+const C=m(o2),E=m(n2);d=0;for(let i=0;i<C[0].length;i++)if(C[0][i]!==E[0][i])d++;console.log('mist: different bytes',d,'ms',C[1].toFixed(0),'->',E[1].toFixed(0));
