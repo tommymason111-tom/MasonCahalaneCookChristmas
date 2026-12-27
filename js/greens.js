@@ -15,7 +15,7 @@ import { antialias, PHONE } from './quality.js';
 import PACKS from './thingpacks.js';
 import AT from './greenpage.js';
 import { fetch } from './line.js';      // (each in its turn)
-import { sharper, unzip } from './sharper.js';
+import { sharper, unzip } from './sharper.js'; import { once, unzipped } from './spare.js';
 import { WIND, BLOWN } from './wind.js';
 import { careful } from './xmas/blackbox.js';
 import { step, slowly, straight } from './pace.js';
@@ -24,12 +24,13 @@ import { LEAN, HEAD, roomLight, roomUniforms, lampsOf, lampsAt } from './firs.js
 
 const BASE = './assets/things/', at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : ''), FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
 const HOUSES = { sandybay: () => import('./greens_sandybay.js'), tewkes: () => import('./greens_tewkes.js') };
-const get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(at(f)); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } } throw err; };
-const open = async (blob) => { const buf = await unzip(blob), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }, levels = (F) => F.j.levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
+const get = (f) => once(at(f), async () => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(at(f)); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } } throw err; });
+const open = (blob) => unzipped(blob, () => opened(blob)), opened = async (blob) => { const buf = await unzip(blob), n = new DataView(buf).getUint32(0, true); return { j: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }, levels = (F) => F.j.levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
 const setUp = (t) => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.userData.keep = true; t.needsUpdate = true; return t; };
 let P = null, ON = null, HOUSE = null;      // (the pictures; what's planted; the house's own list of plants)
 export function start(place) { if (!HOUSES[place] || P) return; const me = P = { t: null }; me.in = (async () => { if (canAstc()) { const F = await open(await get('greens.lo.tex')), lv = me.lo = levels(F); me.block = F.j.block; me.t = setUp(new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[me.block])); if (!careful()) { me.hi = PHONE ? 'later' : get('greens.hi.tex'); if (!PHONE) me.hi.catch(() => {}); } }
   else me.t = setUp(new THREE.Texture(await createImageBitmap(await get('greens.webp'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))); me.ok = true; })(); me.in.catch(e => { console.warn('the plants', e); if (P === me) P = null; }); }
+export const ready = async (place) => { if (!HOUSES[place]) return; if (canAstc()) await open(await get('greens.lo.tex')); await HOUSES[place](); };      // (another house's, fetched and unzipped and no more: spare.js)
 export const load = async (place) => { ON = HOUSE = null; if (!HOUSES[place]) return; start(place); try { HOUSE = await HOUSES[place](); } catch (e) { console.warn('the plants', e); } };
 export const takes = (id) => !!(P && HOUSE && HOUSE.TAKES && id in HOUSE.TAKES), keeps = (id) => HOUSE.TAKES[id];
 // (a thing's own shape with only what's kept of it: the pot a plant's in)

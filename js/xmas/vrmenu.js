@@ -134,6 +134,8 @@ export class Menus {
     if (!this.on || !this.cur) { this.ahead(); this.renew(dt, -1); this.pt.hide(); this.poses = {}; return; } this.t += dt;
     const S = this.scr[this.cur], P = this.cur === 'comfort' ? this.comf : this.cur === 'book' ? this.book : null, H = this.cur === 'how' ? this.how : null, things = S ? S.things : P ? P.things : H.things, r = this.pt.update(things); this.poses = this.pt.poses; if (r.hot >= 0) V.shine(this.pt.at.x, this.pt.at.y);
     if (S) { S.update(dt, r.hot); const t = things[r.hot]; this.gold.visible = !!t; if (t) { const K = t.card; if (this.gold.parent !== K.c) K.c.add(this.gold); fitGlow(this.gold, K.w, K.h, -0.012, 0.045); } if (this.t > 1.2) this.ahead(); } this.renew(dt, S ? r.hot : -1);
+    // (a card that's been pointed at for a moment, not just swept over: whoever wants to know is told, once. That's a second or so before it's pressed)
+    if (S && this.o.lean) { const k = things[r.hot] && things[r.hot].it ? this.cur + ' ' + things[r.hot].it.id : ''; if (k !== this.leanOn) { this.leanOn = k; this.leanT = 0; } else if (k && this.leanT >= 0 && (this.leanT += dt) > 0.12) { this.leanT = -1; this.o.lean(...k.split(' ')); } }
     if (P) P.point(r.hot, dt); if (H && H.update(dt, r.hot)) { this.back(); return; }
     const t = r.pressed; if (!t || this.t < 0.25) return; if (S) { if (t.back) this.back(); else this.took(t.it); } else if (P) t.fn(); else if (H) { if (t.skip) this.back(); else H.next(); }
   }
